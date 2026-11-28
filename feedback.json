@@ -12048,5 +12048,45 @@
   "at": 1795867227896,
   "render": "2026-11-28 12:50",
   "fixedAt": 1795868204642
+ },
+ "cldu7y64wgmx0dkouv": {
+  "ep": "060",
+  "time": "1:03",
+  "sec": 63,
+  "tags": [],
+  "note": "need retake of these lines",
+  "fixed": false,
+  "at": 1795868227543,
+  "render": "2026-11-28 13:16"
+ },
+ "8fage1fh3tmx0dleuy": {
+  "ep": "060",
+  "time": "1:49",
+  "sec": 109,
+  "tags": [],
+  "note": "polish and a bit slower",
+  "fixed": false,
+  "at": 1795868261242,
+  "render": "2026-11-28 13:16"
+ },
+ "fptiddl1t1mx0dlwcy": {
+  "ep": "060",
+  "time": "2:03",
+  "sec": 123,
+  "tags": [],
+  "note": "remove the plop sound",
+  "fixed": false,
+  "at": 1795868283922,
+  "render": "2026-11-28 13:16"
+ },
+ "io9vqnrllumx0dn0op": {
+  "ep": "060",
+  "time": "3:01",
+  "sec": 181,
+  "tags": [],
+  "note": "polish water, there is an gap between water and tap",
+  "fixed": false,
+  "at": 1795868336185,
+  "render": "2026-11-28 13:16"
  }
 }
