@@ -12340,5 +12340,55 @@
   "fixed": false,
   "at": 1795873268555,
   "render": "2026-11-28 14:34 (?prov=l standard: värmen i tre steg, glass på näsan, fjärilen, större sol)"
+ },
+ "7mqwn7p2pgmx0hax73": {
+  "ep": "055",
+  "time": "1:01",
+  "sec": 61,
+  "tags": [],
+  "note": "make toothbrush obvisly too small",
+  "fixed": false,
+  "at": 1795874490255,
+  "render": "2026-11-28 14:36 (Feedback 28/11 omgång 2: blåbären mindre och runda bakom borsten, mindre mugg och tub, öronen utan flik (ny vridpunkt), kameran lite upp. Förhandsvisning (--snabb).)"
+ },
+ "vjwij4ffb9mx0hb1oj": {
+  "ep": "055",
+  "time": "1:02",
+  "sec": 62,
+  "tags": [],
+  "note": "and cuo too",
+  "fixed": false,
+  "at": 1795874496067,
+  "render": "2026-11-28 14:36 (Feedback 28/11 omgång 2: blåbären mindre och runda bakom borsten, mindre mugg och tub, öronen utan flik (ny vridpunkt), kameran lite upp. Förhandsvisning (--snabb).)"
+ },
+ "gzetklm3a6mx0hb9qg": {
+  "ep": "055",
+  "time": "1:02",
+  "sec": 62,
+  "tags": [],
+  "note": "fix sink tap looks clipped at top",
+  "fixed": false,
+  "at": 1795874506504,
+  "render": "2026-11-28 14:36 (Feedback 28/11 omgång 2: blåbären mindre och runda bakom borsten, mindre mugg och tub, öronen utan flik (ny vridpunkt), kameran lite upp. Förhandsvisning (--snabb).)"
+ },
+ "uks1m156b3mx0hbh6c": {
+  "ep": "055",
+  "time": "1:00",
+  "sec": 60,
+  "tags": [],
+  "note": "ears look broken here",
+  "fixed": false,
+  "at": 1795874516148,
+  "render": "2026-11-28 14:36 (Feedback 28/11 omgång 2: blåbären mindre och runda bakom borsten, mindre mugg och tub, öronen utan flik (ny vridpunkt), kameran lite upp. Förhandsvisning (--snabb).)"
+ },
+ "m8t5vkyzgmmx0hccg7": {
+  "ep": "055",
+  "time": "1:41",
+  "sec": 101,
+  "tags": [],
+  "note": "scenes are a bit flshy and jagged here",
+  "fixed": false,
+  "at": 1795874556679,
+  "render": "2026-11-28 14:36 (Feedback 28/11 omgång 2: blåbären mindre och runda bakom borsten, mindre mugg och tub, öronen utan flik (ny vridpunkt), kameran lite upp. Förhandsvisning (--snabb).)"
  }
 }
