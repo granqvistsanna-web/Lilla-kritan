@@ -56,6 +56,21 @@ export const ROST = [
   ['47-hej-da-lovhogen', 1.47, 'Hej då, lövhögen!'],
   ['48-hej-da-svampen', 1.46, 'Hej då, svampen!'],
   ['49-vi-ses-snart', 3.07, 'Hej då! Vi ses snart!'],
+  // regndelen (Sanna 28/11 "some other fall sign such as light rain falling and hopping in water puddle", "Ja, med stövlar"): Sannas v4-tagning
+  ['50-droppe-pa-nosen', 2.24, 'Oj! En droppe på nosen!'],
+  ['51-nu-regnar-det', 3.03, 'Nu regnar det. Dropp, dropp, dropp.'],
+  ['52-tycker-du-om-regn', 2.02, 'Räven, tycker du om regn?'],
+  ['53-tassarna-blota', 2.30, 'Oj, nu blir tassarna blöta.'],
+  ['54-kritan-ritar-gult', 2.70, 'Titta, nu ritar kritan något gult …'],
+  ['55-gula-stovlar', 2.62, 'Gula stövlar! Varsågod, räven.'],
+  ['56-en-stovel-pa', 3.45, 'En stövel på … och en stövel till. Så där.'],
+  ['57-en-vattenpol', 2.99, 'Titta, en vattenpöl!'],
+  ['58-hoppa-i-vattenpolen', 1.68, 'Ska du hoppa i vattenpölen?'],
+  ['59-hopp-plask', 2.58, 'En gång till … hopp … plask!'],
+  ['60-vad-det-skvatter', 2.08, 'Vad det skvätter!'],
+  ['61-nu-slutar-regnet', 3.33, 'Nu slutar regnet. Titta, där kommer solen.'],
+  ['62-hej-da-vattenpolen', 1.52, 'Hej då, vattenpölen!'],
+  ['63-hopp-plask-1', 1.27, 'Hopp … plask!'],   // 062:s tagning av samma replik
 ];
 export const L = n => ROST[n - 1][1];
 
@@ -154,19 +169,53 @@ export const RADER = [
   { id: '22c', d: 0.4 + L(41) + 0.4 + L(42) + 1.0, plats: 'Räven och svampen, halvbild', malin: [[41, 0.4], [42, 0.4 + L(41) + 0.4]], ljud: [R('7b', 0.4 + L(41) + 0.4 + L(42) + 0.2)],
     bild: 'Räven skakar lugnt på huvudet, sedan lutar den sig fram och tittar på svampen med stora ögon. Ingen rädd min', ljudtext: 'rav-gullig-7b', s: { vy: 'rav-svamp' } },
 
+  // --- Regnet, stövlarna och vattenpölen ---
+  { id: 'r1', d: 1.2 + L(50) + 0.8, plats: 'Räven vid svampen, närbild', malin: [[50, 1.2]], ljud: [['regn-droppar/regn-droppar-1-stark', 0.7, 0.5, { langd: 1.0, fade: 0.4 }], R('3b', 1.2 + L(50) + 0.2)],
+    bild: 'En enda stor droppe faller och landar på rävens nos. Räven blinkar till, kisar mot nosen och blir förvånad, inte rädd', ljudtext: 'en droppe, rav-gullig-3b', s: { vy: 'droppe', plats: 'svamp' } },
+  { id: 'r2', d: 0.6 + L(51) + 1.6, plats: 'Uppslaget, bred', malin: [[51, 0.6]], ljud: [['regn/regn-4', 0, 2.4, { langd: 60, fade: 2.5, loop: true, fadeIn: 2.0 }], ['regn-droppar/regn-droppar-1-stark', 0.2, 0.4]],
+    bild: 'Himlen och molnen blir grå, ett lugnt regn faller över uppslaget med små ringar där dropparna landar. Räven går tillbaka till mitten', ljudtext: 'regn lågt till rad r9', s: { vy: 'bred', plats: 'mitt', regn: true } },
+  { id: 'r3', d: 0.3 + L(52) + SVAR + 0.2, plats: 'Räven, närbild', malin: [[52, 0.3]], ljud: [R('7d', 0.3 + L(52) + 0.2)],
+    bild: 'Räven tittar upp mot dropparna. Pausen: funderar och nickar', ljudtext: 'rav-gullig-7d', s: { vy: 'nara' } },
+  { id: 'r3b', d: 1.2 + L(53) + 0.8, plats: 'Rävens plats, halvbild', malin: [[53, 1.2]], ljud: [['regn-droppar/regn-droppar-1-stark', 0.2, 0.35], R('6c', 1.2 + L(53) + 0.2)],
+    bild: 'Räven lyfter en tass, sedan den andra, och tittar ner. Små droppar faller av', ljudtext: 'droppar, rav-gullig-6c', s: { vy: 'halv' } },
+  { id: 'r4', d: 0.4 + L(54) + 0.6 + L(16) + GISS, plats: 'Gräset bredvid räven, nära', malin: [[54, 0.4], [16, 0.4 + L(54) + 0.6]], ljud: [['krita-ritar/krita-ritar-3', 0.2]],
+    bild: 'Kritan ritar stövlarnas konturer, kanterna och sulorna. Gisspaus 3 s, kritan svajar', ljudtext: 'kritan ritar', s: { vy: 'halsduk', kritan: true } },
+  { id: 'r5', d: 0.6 + L(55) + 1.0, plats: 'Gräset bredvid räven, nära', malin: [[55, 0.6]], ljud: [['glitter/glitter-1', 0.1], R('2c', 0.6 + L(55) + 0.2)],
+    bild: 'Stövlarna fylls i, gula. Räven blir jätteglad', ljudtext: 'glitter, rav-gullig-2c', s: { kritan: false } },
+  { id: 'r5b', d: 0.3 + L(18) + 1.0, plats: 'Räven, närbild', malin: [[18, 0.3]], ljud: [R('7c', 0.3 + L(18) + 0.2)],
+    bild: 'Räven nickar', ljudtext: 'rav-gullig-7c', s: { vy: 'nara' } },
+  { id: 'r6', d: 0.8 + L(56) + 0.8, plats: 'Gräset bredvid räven, nära', malin: [[56, 0.8]], ljud: [['swoosh/swoosh-1', 0.3, 0.5], ['pop/pop-3', 0.8 + 0.75, 0.5], ['swoosh/swoosh-1', 0.8 + 1.1, 0.5], ['pop/pop-1', 0.8 + 2.3, 0.5]],
+    bild: 'En stövel i taget glider i en låg båge till rävens fot och sitter på. "Så där": räven tittar ner, jätteglad', ljudtext: 'swoosh, pop ×2', s: { vy: 'halsduk' } },
+  { id: 'r7', d: 1.6 + L(57) + 0.8, plats: 'Pölen framför räven', malin: [[57, 1.6]], ljud: [['regn-droppar/regn-droppar-1-stark', 0.1, 0.45], ['glimt/glimt-2', 1.6]],
+    bild: 'En vattenpöl växer på marken bredvid räven, dropparna ritar ringar i den', ljudtext: 'droppar, glimt', s: { vy: 'pol' } },
+  { id: 'r7b', d: 0.3 + L(58) + SVAR + L(24) + 0.6, plats: 'Pölen framför räven', malin: [[58, 0.3], [24, 0.3 + L(58) + SVAR]], ljud: [R('2', 0.3 + L(58) + 0.2)],
+    bild: 'Räven tittar på oss. Pausen: förtjust, nick', ljudtext: 'rav-gullig-2', s: { vy: 'pol' } },
+  { id: 'r8', d: 0.8 + L(63) + 1.0, plats: 'Pölen framför räven', malin: [[63, 0.8]], ljud: [['hopp-mjuk/hopp-mjuk-2', 0.85], ['plask/plask-3', 0.8 + 0.62, 0.8], ['plask-stor/plask-stor-3', 0.8 + 0.62, 0.25], ['rav-fniss/rav-fniss-2', 0.8 + L(63) + 0.3]],
+    bild: 'Räven hukar och hoppar lugnt i pölen. På *"plask"* skvätter det runda droppar åt sidorna och ringar växer ut', ljudtext: 'hopp-mjuk, plask, rav-fniss', s: {} },
+  { id: 'r8b', d: 0.5 + L(59) + 0.6, plats: 'Pölen framför räven', malin: [[59, 0.5]], ljud: [['hopp-mjuk/hopp-mjuk-3', 0.5 + 1.17], ['plask/plask-1', 0.5 + 1.83, 1.0], ['plask-stor/plask-stor-3', 0.5 + 1.83, 0.25]],
+    bild: 'En gång till, rakt upp och ner i pölen, lite högre', ljudtext: 'hopp-mjuk, plask', s: {} },
+  { id: 'r8c', d: 0.4 + L(60) + 1.0, plats: 'Räven i pölen, närbild', malin: [[60, 0.4]], ljud: [['rav-fniss/rav-fniss-3', 0.4 + L(60) + 0.1]],
+    bild: 'Räven skrattar', ljudtext: 'rav-fniss', s: { vy: 'nara', plats: 'pol' } },
+  { id: 'r9', d: 0.8 + L(61) + 1.6, plats: 'Uppslaget med himlen', malin: [[61, 0.8]], ljud: [['glitter/glitter-2', 0.8 + 2.2, 0.6], R('4d', 0.8 + L(61) + 0.4)],
+    bild: 'Regnet tunnas ut och slutar, himlen ljusnar. På *"där kommer solen"* går solen upp på himlen och ljuset blir varmt. Räven tittar upp', ljudtext: 'regnet tonar ut, glitter, rav-gullig-4d', s: { vy: 'sol', regn: false } },
+  { id: 'r9b', d: 2.6, plats: 'Pölen framför räven', malin: [], ljud: [['glimt/glimt-1', 0.6], ['hopp-mjuk/hopp-mjuk-4', 2.75, 0.5]],
+    bild: 'Solen speglar sig i pölen. Räven tittar ner på den, sedan på oss, och kliver ur pölen med ett litet hopp', ljudtext: 'glimt, hopp-mjuk litet', s: { vy: 'pol', plats: 'mitt' } },
+
   // --- Hej då ---
   { id: '23', d: 0.2 + L(43) + SVAR, plats: 'Räven, närbild', malin: [[43, 0.2]], ljud: [R('2d', 0.2 + L(43) + 0.2)],
     bild: 'Räven tittar på oss. Pausen: förtjust, nick', ljudtext: 'rav-gullig-2d', s: { vy: 'nara' } },
   { id: '24', d: 0.5 + L(44) + 1.2, plats: 'Uppslaget, närmare halvbild', malin: [[44, 0.5]], ljud: [R('8', 0.5 + L(44) + 0.2)],
     bild: 'Räven vinkar lugnt (armen ut förbi kanten)', ljudtext: 'rav-gullig-8 (hej då)', s: { vy: 'hejda' } },
   { id: '24b', d: 0.3 + L(45) + 0.6, plats: 'Ekens stam, halvbild', malin: [[45, 0.3]], ljud: [['hopp-mjuk/hopp-mjuk-4', 0.4, 0.6], ['glimt/glimt-1', 0.5]],
-    bild: 'Ekorren gör ett glatt skutt', ljudtext: 'hopp-mjuk, glimt', s: { vy: 'stam' } },
+    bild: 'Ekorren gör ett glatt skutt', ljudtext: 'hopp-mjuk, glimt', s: { vy: 'ekorrhej' } },
   { id: '24c', d: 0.3 + L(46) + 0.6, plats: 'Eken, halvbild', malin: [[46, 0.3]], ljud: [['glimt/glimt-2', 0.5]],
     bild: 'Löven i kronan och på marken glimtar', ljudtext: 'glimt', s: { vy: 'ek' } },
   { id: '24d', d: 0.3 + L(47) + 0.6, plats: 'Lövhögen, halvbild', malin: [[47, 0.3]], ljud: [['prassel-lov/prassel-lov-1', 0.3, 0.5]],
     bild: 'Lövhögen prasslar lite, ett par löv lyfter och lägger sig', ljudtext: 'prassel-lov', s: { vy: 'hog' } },
   { id: '24e', d: 0.3 + L(48) + 0.6, plats: 'Stubben, halvbild', malin: [[48, 0.3]], ljud: [['glimt/glimt-1', 0.5]],
-    bild: 'Svampen studsar', ljudtext: 'glimt', s: { vy: 'stubbe' } },
+    bild: 'Svampen studsar', ljudtext: 'glimt', s: { vy: 'svamphej' } },
+  { id: '24f', d: 0.3 + L(62) + 0.6, plats: 'Pölen framför räven', malin: [[62, 0.3]], ljud: [['regn-droppar/regn-droppar-1-stark', 0.3, 0.3, { langd: 1.4, fade: 0.5 }], ['glimt/glimt-2', 0.5]],
+    bild: 'En ring i pölen, solen glittrar i den', ljudtext: 'en droppe, glimt', s: { vy: 'pol' } },
   { id: '25', d: 0.3 + L(49) + 1.4, plats: 'Uppslaget, halvbild', malin: [[49, 0.3]], ljud: [R('8b', 0.3 + L(49) + 0.2)],
     bild: 'Räven vinkar klart', ljudtext: 'rav-gullig-8b', s: { vy: 'hejda' } },
   { id: '26', d: 3.05, plats: 'Skrivbordet, kameran glider ut', ljud: [['prassel-tyg/prassel-tyg-1', 0.8], ['landa-mjuk/landa-mjuk-1', 1.3]],   // SLUTET i uppslag.js (Sanna 28/11 "more snappy"): d = langd, ljuden vid prassel och landa
@@ -176,3 +225,5 @@ RADER.reduce((f, r) => (r.s = { ...f, ...r.s }), START);
 // Lugnt tempo (manus: GLES 1,1 s, reaktionsslaget i slutet av varje rad; öppningen och slutet utan)
 export const GLES = 1.1;
 for (const r of RADER) if (!['00', '01a', '01b', '02', '26'].includes(r.id)) r.d += GLES;
+// regnljudet varar från rad r2 tills regnet tunnats ut i rad r9
+RADER.find(r => r.id === 'r2').ljud[0][3].langd = RADER.slice(RADER.findIndex(r => r.id === 'r2'), RADER.findIndex(r => r.id === 'r9')).reduce((a, r) => a + r.d, 0) + 2.6;

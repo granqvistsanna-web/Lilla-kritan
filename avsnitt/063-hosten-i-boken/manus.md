@@ -116,18 +116,52 @@ Lilla Kritans logotyp 1 s, sedan skrivbordet med den stängda bruna boken (recep
 | 22 | Halvbild mot stubben: svampens röda hatt syns lite över gräset från rad 18 (kortet halvt uppfällt, aldrig gömt). Barnet gissar (3 s) | Titta, vad växer där? *(gisspaus 3 s)* | – |
 | 22b | Svampens kort fälls upp helt på *"svamp"* med `pop`. Räven vänder sig dit, svampen studsar lite | En svamp! En röd svamp med vita prickar. | `pop` |
 | 22c | Halvbild, räven skakar lugnt på huvudet, sedan lutar den sig fram och tittar | Den är giftig. Den ska man inte äta. Men man kan titta på den. | `rav-gullig-7b` |
+| r1 | Räven vid svampen, närbild. En enda stor droppe faller och landar på rävens nos. Räven blinkar till, kisar mot nosen och blir förvånad, inte rädd | Oj! En droppe på nosen! | en droppe, rav-gullig-3b |
+| r2 | Uppslaget, bred. Himlen och molnen blir grå, ett lugnt regn faller över uppslaget med små ringar där dropparna landar. Räven går tillbaka till mitten | Nu regnar det. Dropp, dropp, dropp. | regn lågt till rad r9 |
+| r3 ✱ | Räven, närbild. Räven tittar upp mot dropparna. Pausen: funderar och nickar | Räven, tycker du om regn? | rav-gullig-7d |
+| r3b | Rävens plats, halvbild. Räven lyfter en tass, sedan den andra, och tittar ner. Små droppar faller av | Oj, nu blir tassarna blöta. | droppar, rav-gullig-6c |
+| r4 | Gräset bredvid räven, nära. Kritan ritar stövlarnas konturer, kanterna och sulorna. Gisspaus 3 s, kritan svajar | Titta, nu ritar kritan något gult … Vad blir det? | kritan ritar |
+| r5 | Gräset bredvid räven, nära. Stövlarna fylls i, gula. Räven blir jätteglad | Gula stövlar! Varsågod, räven. | glitter, rav-gullig-2c |
+| r5b | Räven, närbild. Räven nickar | Tack, kritan! | rav-gullig-7c |
+| r6 | Gräset bredvid räven, nära. En stövel i taget glider i en låg båge till rävens fot och sitter på. "Så där": räven tittar ner, jätteglad | En stövel på … och en stövel till. Så där. | swoosh, pop ×2 |
+| r7 | Pölen framför räven. En vattenpöl växer på marken bredvid räven, dropparna ritar ringar i den | Titta, en vattenpöl! | droppar, glimt |
+| r7b ✱ | Pölen framför räven. Räven tittar på oss. Pausen: förtjust, nick | Ska du hoppa i vattenpölen? Ja, bra idé! | rav-gullig-2 |
+| r8 | Pölen framför räven. Räven hukar och hoppar lugnt i pölen. På *"plask"* skvätter det runda droppar åt sidorna och ringar växer ut | Hopp … plask! | hopp-mjuk, plask, rav-fniss |
+| r8b | Pölen framför räven. En gång till, rakt upp och ner i pölen, lite högre | En gång till … hopp … plask! | hopp-mjuk, plask |
+| r8c | Räven i pölen, närbild. Räven skrattar | Vad det skvätter! | rav-fniss |
+| r9 | Uppslaget med himlen. Regnet tunnas ut och slutar, himlen ljusnar. På *"där kommer solen"* går solen upp på himlen och ljuset blir varmt. Räven tittar upp | Nu slutar regnet. Titta, där kommer solen. | regnet tonar ut, glitter, rav-gullig-4d |
+| r9b ✱ | Pölen framför räven. Solen speglar sig i pölen. Räven tittar ner på den, sedan på oss, och kliver ur pölen med ett litet hopp | – | glimt, hopp-mjuk litet |
 | 23 ✱ | Närbild, räven tittar på oss | Var det en fin höstdag, räven? *(paus: förtjust, nick)* | `rav-gullig-2d` |
 | 24 | Närmare halvbild, räven vinkar lugnt (armen ut förbi kanten) | Hej då, räven! | `rav-gullig-8` (hej då) |
 | 24b | Ekorren skuttar | Hej då, ekorren! | `glimt` |
 | 24c | Eken, löven glimtar | Hej då, löven! | `glimt` |
 | 24d | Lövhögen, den prasslar lite | Hej då, lövhögen! | `prassel-lov` |
 | 24e | Svampen studsar | Hej då, svampen! | `glimt` |
+| 24f | Pölen framför räven. En ring i pölen, solen glittrar i den | Hej då, vattenpölen! | en droppe, glimt |
 | 25 | Halvbild, räven vinkar klart | Hej då! Vi ses snart! | `rav-gullig-8b` |
 | 26 | Kameran glider ut ur boken. Korten fälls ner, räven först, pärmen slås igen | – | `prassel-tyg`, `landa-mjuk` |
 
 (Rad 14 och 14b, tittut, är strukna av Sanna. Numren står kvar så att raderna stämmer med den förra planen.)
 
 **Längd:** 49 röstfiler och ca 40 bilder. Uppskattat 3:05–3:20 med det lugna tempot (`GLES` 1,1 s, tre gisspauser och två tittpauser på 3 s). Det är i överkanten av receptets spann. Receptet siktar på 2:30–3:15.
+
+**Regndelen (Sanna 2026-11-28, *"some other fall sign such as light rain falling and hopping in water puddle"*, *"Ja, med stövlar"*):** raderna r1–r9b och 24f, ca 1:25. Filmen blir ca 4:33 (scenen). Replikerna 50–62 är Sannas tagning i Eleven **v4** (`ljud/malin-tagning-regn.mp3`, numren som lästes upp är bortklippta, *"Ha ha"* i 60 finns inte med). `63-hopp-plask-1` är 062:s *"Hopp … plask!"*:
+
+```
+[surprised] Oj! En droppe på nosen!
+[warmly] Nu regnar det. Dropp, dropp, dropp.
+[curious] Räven, tycker du om regn?
+[warmly] Oj, nu blir tassarna blöta.
+[curious] Titta, nu ritar kritan något gult …
+[happy] Gula stövlar! Varsågod, räven.
+[warmly] En stövel på … och en stövel till. Så där.
+[happy] Titta, en vattenpöl!
+[cheerfully] Ska du hoppa i vattenpölen?
+[playfully] En gång till … hopp … plask!
+[chuckles] Vad det skvätter!
+[warmly] Nu slutar regnet. Titta, där kommer solen.
+[warmly] Hej då, vattenpölen!
+```
 
 **Short:** uppslag 15–17 (lövhögen) och 20–21d (ekollonen och ekorren), ca 40 s.
 

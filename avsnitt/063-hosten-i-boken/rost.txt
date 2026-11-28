@@ -47,3 +47,17 @@
 47-hej-da-lovhogen  [warmly] Hej då, lövhögen!
 48-hej-da-svampen  [warmly] Hej då, svampen!
 49-vi-ses-snart  [warmly] Hej då! Vi ses snart! [giggles]
+50-droppe-pa-nosen  [surprised] Oj! En droppe på nosen!
+51-nu-regnar-det  [warmly] Nu regnar det. Dropp, dropp, dropp.
+52-tycker-du-om-regn  [curious] Räven, tycker du om regn?
+53-tassarna-blota  [warmly] Oj, nu blir tassarna blöta.
+54-kritan-ritar-gult  [curious] Titta, nu ritar kritan något gult …
+55-gula-stovlar  [happy] Gula stövlar! Varsågod, räven.
+56-en-stovel-pa  [warmly] En stövel på … och en stövel till. Så där.
+57-en-vattenpol  [happy] Titta, en vattenpöl!
+58-hoppa-i-vattenpolen  [cheerfully] Ska du hoppa i vattenpölen?
+59-hopp-plask  [playfully] En gång till … hopp … plask!
+60-vad-det-skvatter  [chuckles] Vad det skvätter!
+61-nu-slutar-regnet  [warmly] Nu slutar regnet. Titta, där kommer solen.
+62-hej-da-vattenpolen  [warmly] Hej då, vattenpölen!
+63-hopp-plask-1  [happily] Hopp … plask!
