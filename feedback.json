@@ -12143,9 +12143,10 @@
   "sec": 52,
   "tags": [],
   "note": "make it smaller and polish the blue, make cup small too",
-  "fixed": false,
+  "fixed": true,
   "at": 1795872341093,
-  "render": "2026-11-28 13:58"
+  "render": "2026-11-28 13:58",
+  "fixedAt": 1795873019979
  },
  "uqhfgj0j1bmx0g1mmn": {
   "ep": "055",
@@ -12153,9 +12154,10 @@
   "sec": 156,
   "tags": [],
   "note": "the blue overlap brust, should be behind brush",
-  "fixed": false,
+  "fixed": true,
   "at": 1795872377039,
-  "render": "2026-11-28 13:58"
+  "render": "2026-11-28 13:58",
+  "fixedAt": 1795873019979
  },
  "qqer52bv5hmx0g1yyi": {
   "ep": "055",
@@ -12163,9 +12165,10 @@
   "sec": 185,
   "tags": [],
   "note": "use updated fox ears and tail",
-  "fixed": false,
+  "fixed": true,
   "at": 1795872393018,
-  "render": "2026-11-28 13:58"
+  "render": "2026-11-28 13:58",
+  "fixedAt": 1795873019979
  },
  "jcpb7vjtgnmx0g27we": {
   "ep": "055",
@@ -12173,8 +12176,9 @@
   "sec": 189,
   "tags": [],
   "note": "move camera up a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1795872404606,
-  "render": "2026-11-28 13:58"
+  "render": "2026-11-28 13:58",
+  "fixedAt": 1795873019979
  }
 }
