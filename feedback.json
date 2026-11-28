@@ -12654,5 +12654,535 @@
   "at": 1795865645342,
   "render": "2026-11-28 06:40",
   "fixedAt": 1795890224651
+ },
+ "attgora-J01-1": {
+  "ep": "J01",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn. Går ut först: 1 dec 05:00.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J01-2": {
+  "ep": "J01",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "GÖRA (Claude): ladda upp och schemalägg alla 24 luckor (N dec kl. 05:00) efter Godkänn. Inget ligger uppe än. Kolla att spellistan finns.",
+  "fixed": false,
+  "at": 2,
+  "render": ""
+ },
+ "attgora-J01-3": {
+  "ep": "J01",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): gamla uppladdningar: ska utkastet \"Lucka 3 Hunden och jätteflingan\" och den privata shorten \"Lucka 1: Kritan ritar en stjärna\" bort? Shortsplanen gäller också de gamla luckorna.",
+  "fixed": false,
+  "at": 3,
+  "render": ""
+ },
+ "attgora-J02-1": {
+  "ep": "J02",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J03-1": {
+  "ep": "J03",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J06-1": {
+  "ep": "J06",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J07-1": {
+  "ep": "J07",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J08-1": {
+  "ep": "J08",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J10-1": {
+  "ep": "J10",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J11-1": {
+  "ep": "J11",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J16-1": {
+  "ep": "J16",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J17-1": {
+  "ep": "J17",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J18-1": {
+  "ep": "J18",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J19-1": {
+  "ep": "J19",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J20-1": {
+  "ep": "J20",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J22-1": {
+  "ep": "J22",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J23-1": {
+  "ep": "J23",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J24-1": {
+  "ep": "J24",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J04-1": {
+  "ep": "J04",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): filmen står som godkänd av dig 27/11 i julkalendertabellen. Tryck Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J05-1": {
+  "ep": "J05",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): filmen står som godkänd av dig 27/11 i julkalendertabellen. Tryck Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J15-1": {
+  "ep": "J15",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): filmen står som godkänd av dig 27/11 i julkalendertabellen. Tryck Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J09-1": {
+  "ep": "J09",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): godkänd 20/11, ombyggd med irisslutet 27/11. Kolla slutet, sedan Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J12-1": {
+  "ep": "J12",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): ny v3-film 28/11 (1:44), efter ditt ja 27/11. Titta, sedan Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J13-1": {
+  "ep": "J13",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): nya Gröna sången (014 v2), slutfilmen 27/11, sedan Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J14-1": {
+  "ep": "J14",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): du godkände förhandsvisningen 27/11. Kolla slutfilmen, sedan Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-J21-1": {
+  "ep": "J21",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): bara ritintrot är omrenderat, inte resten av 019. Räcker det? Väntar på ditt ja.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-P-jul-1": {
+  "ep": "P-jul",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "GÖRA (Claude): skriv YouTube-text (finns bara för Vanliga), sedan ladda upp. Filmen är klar sedan 18/11, inte på YouTube.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-014-1": {
+  "ep": "014",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): nya versionen (v2). Ska den ersätta den som ligger ute? Det blir en ny uppladdning.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-057-1": {
+  "ep": "057",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): slutfilmen. Text och miniatyr finns: redo att ladda upp efter Godkänn.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-059-1": {
+  "ep": "059",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): renderingen 27/11.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-059-2": {
+  "ep": "059",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "GÖRA (Claude): efter Godkänn: sätt ihop film/, gör miniatyr, mät om kapitlen.",
+  "fixed": false,
+  "at": 2,
+  "render": ""
+ },
+ "attgora-T-grisen-1": {
+  "ep": "T-grisen",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): v3, 28/11.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-T-bjornen-1": {
+  "ep": "T-bjornen",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): v3, 28/11.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-061-1": {
+  "ep": "061",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): renderingen 28/11 säger att tassarna (1:00) är fixade. Din anteckning gäller renderingen 27/11: bocka av om den stämmer.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-062-1": {
+  "ep": "062",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): nya förhandsvisningen 28/11. Din anteckning vid 2:33 gäller renderingen 27/11: kolla grodan.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-062-2": {
+  "ep": "062",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "GÖRA (Claude): efter Godkänn: slutrendering, YouTube-text, miniatyr.",
+  "fixed": false,
+  "at": 2,
+  "render": ""
+ },
+ "attgora-058-1": {
+  "ep": "058",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): förhandsvisningen 28/11.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-058-2": {
+  "ep": "058",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "GÖRA (Claude): efter Godkänn: ny slutrendering, räkna om kapitel och undertexter.",
+  "fixed": false,
+  "at": 2,
+  "render": ""
+ },
+ "attgora-055-1": {
+  "ep": "055",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): slutrenderingen 28/11.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-055-2": {
+  "ep": "055",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "GÖRA (Claude): efter Godkänn: sätt ihop film/, uppdatera YouTube-texten (gäller gamla filmen).",
+  "fixed": false,
+  "at": 2,
+  "render": ""
+ },
+ "attgora-ABC-f3-1": {
+  "ep": "ABC-f3",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): första förhandsvisningen 28/11.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-063-1": {
+  "ep": "063",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): förhandsvisningen 28/11.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-063-2": {
+  "ep": "063",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "GÖRA (Claude): efter Godkänn: slutrendering, YouTube-text, miniatyr.",
+  "fixed": false,
+  "at": 2,
+  "render": ""
+ },
+ "attgora-064-1": {
+  "ep": "064",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): förhandsvisningen 28/11.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-064-2": {
+  "ep": "064",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "GÖRA (Claude): efter Godkänn: slutrendering, kolla YouTube-texten.",
+  "fixed": false,
+  "at": 2,
+  "render": ""
+ },
+ "attgora-065-1": {
+  "ep": "065",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): förhandsvisningen 28/11.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-065-2": {
+  "ep": "065",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "GÖRA (Claude): efter Godkänn: slutrendering, YouTube-text, miniatyr.",
+  "fixed": false,
+  "at": 2,
+  "render": ""
+ },
+ "attgora-060-1": {
+  "ep": "060",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): förhandsvisningen 28/11.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-060-2": {
+  "ep": "060",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "GÖRA (Claude): efter Godkänn: slutrendering, YouTube-text, miniatyr.",
+  "fixed": false,
+  "at": 2,
+  "render": ""
+ },
+ "attgora-006-1": {
+  "ep": "006",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): v2, förhandsvisningen 28/11. Ska den ersätta den som ligger ute? Det blir en ny uppladdning.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-GA-apple-1": {
+  "ep": "GA-apple",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): alla åtta Gissa årstider (stående och liggande).",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-GB-a-1": {
+  "ep": "GB-a",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): alla stående A–E: de har flaggan på slutet kvar, som du tog bort i de liggande. Ska den bort här också?",
+  "fixed": false,
+  "at": 1,
+  "render": ""
+ },
+ "attgora-G-ankunge-1": {
+  "ep": "G-ankunge",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "KOLLA (Sanna): alla fem liggande A–E (utan flagga). GB-…-16x9 är äldre kopior.",
+  "fixed": false,
+  "at": 1,
+  "render": ""
  }
 }
