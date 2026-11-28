@@ -1418,8 +1418,10 @@
   "duration": 235.4,
   "rendered": "2026-11-27 17:57 (slutrendering: glaset bakom ljusstaken, hunden håller glaset, inåkning i letbilden)",
   "file": "produktion/youtube/shorts/jul/07-hunden-ater-julmat/07-hunden-ater-julmat.mp4",
-  "status": "granska",
-  "name": "Hunden äter julmat"
+  "status": "schemalagd",
+  "name": "Hunden äter julmat",
+  "publish": "2026-12-07 05:00",
+  "youtube": "https://youtu.be/iG7q7gqFrlk"
  },
  "J13": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J13-1127-1814.mp4",
