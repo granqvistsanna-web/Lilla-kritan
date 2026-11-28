@@ -13887,9 +13887,10 @@
   "sec": 149,
   "tags": [],
   "note": "show all in frame",
-  "fixed": false,
+  "fixed": true,
   "at": 1795901748029,
-  "render": "2026-11-28 18:22 (bokserien: räven går in på löven, uttryck och push in, siffror som klistermärken, tydligare löv på marken (förhandsvisning))"
+  "render": "2026-11-28 18:22 (bokserien: räven går in på löven, uttryck och push in, siffror som klistermärken, tydligare löv på marken (förhandsvisning))",
+  "fixedAt": 1795905946245
  },
  "qks6aqz87lmx0xjc02": {
   "ep": "063",
@@ -13897,9 +13898,10 @@
   "sec": 125,
   "tags": [],
   "note": "show leaves better in frame",
-  "fixed": false,
+  "fixed": true,
   "at": 1795901756546,
-  "render": "2026-11-28 18:22 (bokserien: räven går in på löven, uttryck och push in, siffror som klistermärken, tydligare löv på marken (förhandsvisning))"
+  "render": "2026-11-28 18:22 (bokserien: räven går in på löven, uttryck och push in, siffror som klistermärken, tydligare löv på marken (förhandsvisning))",
+  "fixedAt": 1795905946245
  },
  "7vf2c1b4gpmx0xjna8": {
   "ep": "063",
@@ -13907,9 +13909,10 @@
   "sec": 99,
   "tags": [],
   "note": "create new lövhög using flow please",
-  "fixed": false,
+  "fixed": true,
   "at": 1795901771168,
-  "render": "2026-11-28 18:22 (bokserien: räven går in på löven, uttryck och push in, siffror som klistermärken, tydligare löv på marken (förhandsvisning))"
+  "render": "2026-11-28 18:22 (bokserien: räven går in på löven, uttryck och push in, siffror som klistermärken, tydligare löv på marken (förhandsvisning))",
+  "fixedAt": 1795905946245
  },
  "by1gksefbhmx0xk1kb": {
   "ep": "063",
@@ -13917,9 +13920,10 @@
   "sec": 179,
   "tags": [],
   "note": "cluster of mushrooms please",
-  "fixed": false,
+  "fixed": true,
   "at": 1795901789675,
-  "render": "2026-11-28 18:22 (bokserien: räven går in på löven, uttryck och push in, siffror som klistermärken, tydligare löv på marken (förhandsvisning))"
+  "render": "2026-11-28 18:22 (bokserien: räven går in på löven, uttryck och push in, siffror som klistermärken, tydligare löv på marken (förhandsvisning))",
+  "fixedAt": 1795905946245
  },
  "bb83v3t25rmx0xk9yb": {
   "ep": "063",
@@ -13927,9 +13931,10 @@
   "sec": -1,
   "tags": [],
   "note": "replace bush to new one please",
-  "fixed": false,
+  "fixed": true,
   "at": 1795901800547,
-  "render": "2026-11-28 18:22 (bokserien: räven går in på löven, uttryck och push in, siffror som klistermärken, tydligare löv på marken (förhandsvisning))"
+  "render": "2026-11-28 18:22 (bokserien: räven går in på löven, uttryck och push in, siffror som klistermärken, tydligare löv på marken (förhandsvisning))",
+  "fixedAt": 1795905946245
  },
  "v6h0qxypm0mx0wsx44": {
   "ep": "065",
