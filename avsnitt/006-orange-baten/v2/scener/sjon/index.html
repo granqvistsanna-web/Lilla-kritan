@@ -64,7 +64,7 @@ const titta = ([f, p], mal, k = 1) => mal ? tittaPa(f, p, FACE, mal, k) : [f, p]
 const B_X = 960, B_Y = 760;
 const REF0 = [61.3, 105.0];   // refrängernas början (avsnittstid)   // båtens vattenlinje mitt
 
-let B, FIA, LF, FAGELP;   // båten (kit.js), Fias grupp och rigg, fågeln på fören (refräng 2)
+let B, FIA, LF;   // båten (kit.js), Fias grupp och rigg
 const G = n => B.L.param(n), BP = (a, b, k = 1) => B.L.blandaPose(a, b, k), BF = (a, b, k) => B.L.blanda(a, b, k);
 const NEU = () => ({ ...B.L.POSE0 });
 // pekar med en arm: höger = Disas egen pekpose, vänster = samma speglad; huvudet vänds dit (aldrig bada: båda armarna på en sida)
@@ -89,7 +89,7 @@ function refrang(E, nr) {
       return [{ ...f, titt: [lerp(f.titt[0], 22, k), lerp(f.titt[1], -20, k)] }, { ...p, rikt: lerp(p.rikt, 0.7, k), upp: lerp(p.upp, 0.75, k), luta: 3 * k }]; }),   // kawaii (1 och 2 av 3)
     R(9.2, `${nr}e`, REF, tl => [G('jatteglad'), { ...NEU(), armar: Array(2).fill(30 * pulsar(tl, [2 * SLAG, 3 * SLAG], 0.4)) }]),
     // "Titta ut!": pekar åt höger, dit fågeln flyger in, och följer den med blicken tills den flyger ut
-    R(11.5, `${nr}f`, TITTA_K, tl => titta([G('nyfiken'), pekH(del(0, 0.4, tl))], fagelXY(E + 11.5 + tl), del(0, 0.3, tl))),
+    R(11.5, `${nr}f`, TITTA_K, tl => titta([G('nyfiken'), pekH(del(0, 0.4, tl))], (q => q ? [Math.max(q[0], 1300), q[1]] : [1500, 560])(fagelXY(E + 11.5 + tl)), del(0, 0.3, tl))),
   ];
 }
 
@@ -133,7 +133,9 @@ const S = [
     const f0 = B.L.blanda(BF('glad', 'forvanad', pulsar(E, [77.95], 0.35)), G('fnissig'), del(78.25, 78.4, E) * (1 - del(78.6, 78.8, E))), p0 = { ...BP('neutral', 'pekar'), luta: 3 * sk };
     const [f, p] = titta([f0, p0], fiskXY(E) || [1560, 830], mot);
     return E > 78.8 && E < 80.4 ? B.L.nicka(f, p, E - 78.8) : [f, p]; }],
-  [80.9, '06b', FISK_K, 0, tl => titta([G('jatteglad'), klapp(0.5 + tl)], fiskXY(80.9 + tl), 0.7)],   // klapp 81.4, 81.9, 82.4 = fiskens plask
+  // ett enda stort hopp (Sanna 28/11 vid 1:21 "bigger jump dont have to be on beat"): förvånad medan fisken är i luften, armarna upp när den plaskar ner
+  [80.9, '06b', FISK_K, 0, tl => titta([tl < 1.3 ? BF('glad', 'forvanad', del(0.25, 0.5, tl)) : BF('forvanad', 'jatteglad', del(1.3, 1.5, tl)),
+    { ...NEU(), armar: Array(2).fill(34 * pulsar(tl, [1.35], 0.7)) }], fiskXY(80.9 + tl) || [1690, 860], del(0, 0.3, tl))],
   // fågeln flyger in (82.9–85.4): nyfiken, följer den med blicken, förvånad när den stannar framför fören
   [82.7, '07', HEL, 1, tl => titta([BF('nyfiken', 'forvanad', del(2.5, 2.9, tl)), NEU()], fagelXY(82.7 + tl), del(0.3, 0.8, tl))],
   // pekar på fågeln, tittar på tittaren (nickar) och tillbaka
@@ -223,9 +225,9 @@ function fia(E) {
 const FISK = '/assets/rekvisita/fisk-orange-v2/cut/fisk-orange-v2.png', FS = 0.4, VY = 860, FS_R = 0.25, VY_R = 720;   // vattenytan framför båten / bakom
 // hopp: [start, längd, x0, x1, höjd]
 const EKO = REF0.map(r => [0.576, 1.73, 4.6 + 0.576, 4.6 + 1.73].map(d => r + d - 0.1));
-const FISKREF = EKO[0].map((t, i) => [t, 0.6, i % 2 ? 1372 : 1340, i % 2 ? 1340 : 1372, 110]);   // bara refräng 1; i refräng 2 hoppar fågeln
-const FISKHOPP = [[75.3, 1.4, 1400, 1560, 300], [81.15, 0.5, 1560, 1650, 130], [81.65, 0.5, 1650, 1570, 130], [82.15, 0.5, 1570, 1670, 130]];
-const BOB = [1560, 76.7, 81.15], BOB_SKUTT = 78.0;   // 06a: fisken guppar där den landade, och skuttar till på stället (QA 2026-11-28)
+const FISKREF = EKO[0].map((t, i) => [t, 0.6, i % 2 ? 1372 : 1340, i % 2 ? 1340 : 1372, 110]);   // bara refräng 1; i refräng 2 flyger fågeln förbi
+const FISKHOPP = [[75.3, 1.4, 1400, 1560, 300], [81.1, 1.2, 1545, 1690, 410]];
+const BOB = [1560, 76.7, 81.1], BOB_SKUTT = 78.0;   // 06a: fisken guppar där den landade, och skuttar till på stället (QA 2026-11-28)
 function hoppXY(E, [t0, D, x0, x1, H], vy) { const u = (E - t0) / D; if (u < 0 || u > 1) return null;
   return [lerp(x0, x1, u), vy + 40 * (vy === VY ? 1 : 0.6) - (H + 40) * 4 * u * (1 - u), Math.atan2((H + 40) * 4 * (1 - 2 * u), (x1 - x0)) * -180 / Math.PI * 0.7]; }
 const bobK = E => del(76.9, 77.4, E) * (1 - del(80.9, 81.15, E));
@@ -240,9 +242,9 @@ function fisk(E) {
     <image href="${FISK}" x="-378" y="-287" width="756" height="574"/>
     <ellipse cx="${620 - 378}" cy="${250 - 287}" rx="24" ry="30" fill="#2a1d1a"/><circle cx="${614 - 378}" cy="${240 - 287}" r="8" fill="#fff"/>
     <path d="M${650 - 378} ${318 - 287} Q${676 - 378} ${342 - 287} ${702 - 378} ${314 - 287}" fill="none" stroke="#3a2a22" stroke-width="9" stroke-linecap="round"/></g>`;
-  for (const hp of FISKHOPP) { const [t0, D, x0, x1] = hp, q = hoppXY(E, hp, VY);
+  for (const hp of FISKHOPP) { const [t0, D, x0, x1, H] = hp, q = hoppXY(E, hp, VY);
     if (q) h = rita(q[0], q[1], kl(q[2], -40, 40), x1 >= x0 ? 1 : -1);
-    [[t0 - 0.05, x0], [t0 + D - 0.08, x1]].forEach(([tp, xp]) => { const w = (E - tp) / 0.7; if (w > 0 && w < 1) plask += plaskRita(xp, VY, w); }); }
+    [[t0 - 0.05, x0], [t0 + D - 0.08, x1]].forEach(([tp, xp]) => { const w = (E - tp) / 0.7; if (w > 0 && w < 1) plask += plaskRita(xp, VY, w, H > 400 ? 1.4 : 1); }); }
   for (const hp of FISKREF) { const [t0, D, x0, x1] = hp, q = hoppXY(E, hp, VY_R);
     if (q) hb = rita(q[0], q[1], kl(q[2], -40, 40), x1 >= x0 ? 1 : -1, FS_R);
     [[t0 - 0.05, x0], [t0 + D - 0.08, x1]].forEach(([tp, xp]) => { const w = (E - tp) / 0.7; if (w > 0 && w < 1) hb += plaskRita(xp, VY_R, w, 0.55); }); }
@@ -258,12 +260,11 @@ function fisk(E) {
 // --- Fågeln (07–08): flyger in från höger (vänd åt vänster), flaxar på stället framför fören, flyger ut uppåt i 08 -------------
 // QA 2026-11-27: SVAV längre in (förut 1360: vingen klipptes av högerkanten). "Titta ut!" (05f/09f): fågeln flyger in från höger
 // dit Disa pekar, flaxar där en stund och flyger ut till höger (förut bakom hennes huvud, av överkanten).
-// Refräng 2 (QA 2026-11-27, en liten variation): fågeln flyger in på första raden och sitter på fören, hoppar och flaxar på ekona,
-// och lyfter på "Titta ut!".
+// Refräng 1 har ingen fågel (Sanna 28/11 vid 1:13 "skip bird here"). Refräng 2 (Sanna 28/11 vid 1:49 "add more movement to bird, maybe just
+// flying past"): fågeln flyger förbi bakom Disa i en mjuk vågbana, från vänster till höger, tre gånger: rad 1, rad 3 och "Titta ut!".
 const FLADDER = 87.2;   // 07a: fågeln fladdrar upp och ner igen (QA 2026-11-28)
 const FAGEL = '/assets/rekvisita/fagel-orange-v2/delar/', FG = 0.26, FAGEL_IN = [82.9, 85.4], FAGEL_UT = [92.6, 95.0], SVAV = [1300, 455];
-const FAGEL_F = REF0.map(r => [r + 11.6, r + 13.8]), TITTA_P = [1350, 470];
-const R2_IN = [105.0, 106.3], FOR_P = [FOREN[0] + 6, FOREN[1] - 36], FGP = 0.2;   // fören i båtens koordinater
+const FLYG = [[105.4, 2.6, 415, 24], [109.3, 2.5, 400, 30], [116.15, 2.5, 420, 34]];   // [start, längd, y, vågens höjd], alltid vänd åt höger, glad
 // glad (Sanna 28/11 "make it look happy" vid 1:55): rosa kind alltid; g = 1 ger ett glatt stängt öga (en båge) i stället för det runda.
 // rot: lutar lite längs flygbanan (högst ca 12°), vänds aldrig.
 const fagelSvg = (x, y, sk, sy, vand = -1, g = 0, rot = 0) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${(vand * sk).toFixed(3)} ${sk.toFixed(3)}) translate(-511 -511)">
@@ -273,48 +274,34 @@ const fagelSvg = (x, y, sk, sy, vand = -1, g = 0, rot = 0) => `<g transform="tra
     ${g > 0.5 ? '<path d="M797 662 Q818 634 839 662" fill="none" stroke="#2a1d1a" stroke-width="11" stroke-linecap="round"/>'
       : '<ellipse cx="818" cy="655" rx="15" ry="18" fill="#2a1d1a"/><circle cx="814" cy="648" r="5" fill="#fff"/>'}</g>`;
 const flax = (E, fr = 2.5) => 0.65 + 0.35 * Math.cos(2 * Math.PI * fr * E);
-// Refräng 2, "Titta ut!" (Sanna 28/11 vid 1:55: bättre flygtur, glad): fågeln lyfter från fören, flyger en mjuk båge upp, en
-// glad liten lov runt Disas pekande tass (vågbana, aldrig vänd: hela tiden mot höger) och glider ut uppe till höger.
-// Catmull-Rom genom punkterna, jämn fart; u i sekunder från radens början (2,2 s).
-const R2_BANA = (f) => [f, [1330, 440], [1410, 385], [1470, 415], [1660, 320]];
-function fagelR2(u, forP) {
-  const P = R2_BANA(forP), n = P.length - 1, x = kl(u / 2.2) ** 1.15 * n, i = Math.min(n - 1, Math.floor(x)), t = x - i;
-  const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(n, i + 2)];
-  return [0, 1].map(k => 0.5 * (2 * p1[k] + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t * t + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t * t * t));
-}
+const flygP = (E, [t0, D, y, a]) => { const u = (E - t0) / D; return u < 0 || u > 1 ? null : [lerp(360, 1780, u), y + a * Math.sin(2 * Math.PI * 1.5 * u + 0.6) - 50 * u * u]; };
 function fagelXY(E) {   // fågelns mitt i scenen, eller null
-  const forP = batPunkt(B_X, B_Y, FOR_P);
-  const ff = FAGEL_F.find(([a, b]) => E >= a && E <= b);
-  if (ff && ff[0] > 100) return fagelR2(E - ff[0], forP);
-  if (ff) { const u = (E - ff[0]) / (ff[1] - ff[0]), fran = [1760, 420];
-    if (u < 0.35) { const m = mjuk(u / 0.35); return [lerp(fran[0], TITTA_P[0], m), lerp(fran[1], TITTA_P[1], m) - 50 * Math.sin(Math.PI * m)]; }
-    if (u < 0.65) return [TITTA_P[0], TITTA_P[1] + 10 * Math.sin(E * 4.2)];
-    const m = mjuk((u - 0.65) / 0.35); return [lerp(TITTA_P[0], 1780, m), lerp(TITTA_P[1], 380, m)]; }
-  if (E >= R2_IN[0] && E < FAGEL_F[1][0]) { if (E >= R2_IN[1]) return forP;
-    const m = mjuk((E - R2_IN[0]) / (R2_IN[1] - R2_IN[0])); return [lerp(1190, forP[0], m), lerp(120, forP[1], m)]; }   // in ovanifrån, snett ner mot fören (aldrig över Disas ansikte), vänd åt höger som på fören
+  for (const f of FLYG) { const q = flygP(E, f); if (q) return q; }
   if (E < FAGEL_IN[0] || E > FAGEL_UT[1]) return null;
   if (E < FAGEL_IN[1]) { const u = mjuk((E - FAGEL_IN[0]) / (FAGEL_IN[1] - FAGEL_IN[0])); return [lerp(2150, SVAV[0], u), lerp(300, SVAV[1], u) - 60 * Math.sin(Math.PI * u)]; }
   if (E > FAGEL_UT[0]) { const u = mjuk((E - FAGEL_UT[0]) / (FAGEL_UT[1] - FAGEL_UT[0])); return [lerp(SVAV[0], 2200, u), lerp(SVAV[1], 80, u)]; }
   return [SVAV[0], SVAV[1] + 14 * Math.sin(E * 4.2) - 55 * pulsar(E, [FLADDER], 0.75)];
 }
 function fagel(E) {
-  $('fagelbak').innerHTML = ''; FAGELP.innerHTML = '';
-  // refräng 2: sitter på fören (i båtens grupp, gungar med), vingen hopfälld, hoppar och flaxar på ekona
-  if (E >= R2_IN[1] && E < FAGEL_F[1][0]) { const hopp = pulsar(E, EKO[1], 0.45);
-    FAGELP.innerHTML = fagelSvg(FOR_P[0], FOR_P[1] - 34 * hopp, FGP, hopp > 0.05 ? flax(E, 4) : 0.45 + 0.04 * Math.sin(E * 3), 1, hopp > 0.05 ? 1 : 0); $('fagel').innerHTML = ''; return; }
-  const ff2 = FAGEL_F[1];
-  if (E >= ff2[0] && E <= ff2[1]) {   // refräng 2: flygturen, vänd åt höger hela tiden, glad, lutar längs banan
-    const q = fagelXY(E), q2 = fagelXY(Math.min(E + 0.05, ff2[1])), rot = kl(Math.atan2(q2[1] - q[1], q2[0] - q[0] + 1e-3) * 180 / Math.PI * 0.4, -12, 12);
-    $('fagel').innerHTML = fagelSvg(q[0], q[1], lerp(FGP, 0.24, mjuk((E - ff2[0]) / 0.5)), flax(E, 3), 1, 1, rot); return; }
-  const q = fagelXY(E); if (!q) { $('fagel').innerHTML = ''; return; }
-  const ff = FAGEL_F.find(([a, b]) => E >= a && E <= b), inR2 = E >= R2_IN[0] && E < R2_IN[1];
-  const ut = (ff && E > ff[0] + 0.65 * (ff[1] - ff[0])) || E > FAGEL_UT[0];   // vänd åt höger när den flyger ut
+  $('fagelbak').innerHTML = ''; $('fagel').innerHTML = '';
+  const q = fagelXY(E); if (!q) return;
+  const fl = FLYG.find(f => flygP(E, f));
+  if (fl) { const q2 = flygP(E + 0.04, fl) || q, q1 = flygP(E - 0.04, fl) || q, rot = kl(Math.atan2(q2[1] - q1[1], q2[0] - q1[0]) * 180 / Math.PI * 0.6, -12, 12);
+    $('fagelbak').innerHTML = fagelSvg(q[0], q[1], 0.24, flax(E, 3), 1, 1, rot); return; }   // bakom Disa och båten, lutar längs banan
   const fr = (E >= 90 && E < 92.3) || (E >= FLADDER && E < FLADDER + 0.75) ? 3 : 2;   // flaxar 2 gånger/s, 3 på pip
-  $('fagel').innerHTML = fagelSvg(q[0], q[1], ff ? 0.24 : inR2 ? lerp(FG, FGP, mjuk((E - R2_IN[0]) / 1.3)) : FG, flax(E, ff ? 2.5 : fr), ut || inR2 ? 1 : -1, inR2 ? 1 : 0);
+  $('fagel').innerHTML = fagelSvg(q[0], q[1], FG, flax(E, fr), E > FAGEL_UT[0] ? 1 : -1);   // vänd åt höger när den flyger ut
 }
 
 // --- Apelsinbubblan (05d/09d): poppar upp till höger med glitter, står kvar raden ut och nästa, poppar bort ---------------------
 const APELSIN = '/assets/rekvisita/apelsin-v2/cut/apelsin-v2.png', BUB = [1272, 450], BUB_S = 0.55;   // QA 2026-11-28: lägre och mindre, mellan hennes taggar och solen (förut [1245, 375] i skala 0,7: skymde solens strålar)
+// Ansiktet (Sanna 28/11 vid 1:12 "add winky face to orange"): glada ögon och mun från början, blinkar med höger öga på rad 5 (u 2,6–4,2).
+function apelsinAnsikte(u) {
+  const k = kl((u - 2.6) / 0.1) * (1 - kl((u - 4.2) / 0.1)), ry = 17 * (1 - k);
+  const oga = (x, r) => `<ellipse cx="${x}" cy="-2" rx="14" ry="${r.toFixed(1)}" fill="#2a1d1a"/>${r > 10 ? `<circle cx="${x - 4}" cy="-8" r="5" fill="#fff"/>` : ''}`;
+  return oga(-38, 17) + (ry > 4 ? oga(38, ry) : '<path d="M20 2 Q38 -18 56 2" fill="none" stroke="#2a1d1a" stroke-width="8" stroke-linecap="round"/>')
+    + `<ellipse cx="-64" cy="28" rx="15" ry="10" fill="#F0605A" opacity="0.55"/><ellipse cx="64" cy="28" rx="15" ry="10" fill="#F0605A" opacity="0.55"/>
+    <path d="M-20 26 Q0 ${(46 + 8 * k).toFixed(0)} 20 26" fill="none" stroke="#2a1d1a" stroke-width="8" stroke-linecap="round"/>`;
+}
 function bubbla(E) {
   let h = '';
   for (const t0 of [61.3 + 6.9, 105 + 6.9]) {
@@ -322,7 +309,7 @@ function bubbla(E) {
     const s = (ut > 0 ? 1 - mjuk(ut / 0.35) : pop(u * 0.9)) * (1 + 0.02 * Math.sin(E * 6));
     h += `<g transform="translate(${BUB[0]} ${BUB[1]}) scale(${Math.max(0, BUB_S * s).toFixed(3)})">
       <path d="M-60 100 L-150 190 L-10 118Z" fill="#fff"/><circle r="150" fill="#fff"/><circle r="138" fill="#FFF3E2"/>
-      <image href="${APELSIN}" x="-117" y="-107" width="234" height="214"/></g>`;
+      <image href="${APELSIN}" x="-117" y="-107" width="234" height="214"/>${apelsinAnsikte(E - t0)}</g>`;
     h += gnistor(BUB[0], BUB[1], 170 * BUB_S, u);
   }
   // "Västen är orange – och flaggan med!" (08b, Sanna 28/11): glitter på västens båda sidor, sedan på flaggan (halva storleken, kameran är nära)
@@ -386,7 +373,7 @@ function rita(t) {
 const EF = 'assets/ljud/effekter/';
 function ljud() {
   const ut = [];
-  FISKHOPP.forEach(([t0, D], i) => ut.push({ t: t0 + D - 0.1, fil: EF + `plask/plask-${1 + i % 2}.m4a`, vol: i ? 0.6 : 0.9 }));
+  FISKHOPP.forEach(([t0, D], i) => ut.push({ t: t0 + D - 0.1, fil: EF + `plask/plask-${1 + i % 2}.m4a`, vol: 0.9 }));
   ut.push({ t: FAGEL_IN[0], fil: EF + 'vingflax/vingflax-1.m4a', vol: 0.5 });
   FISKREF.forEach(([t0, D]) => ut.push({ t: t0 + D - 0.1, fil: EF + 'plask/plask-2.m4a', vol: 0.4 }));
   REF0.forEach(r => ut.push({ t: BAGE_RIT(r)[0], fil: EF + 'krita-ritar/krita-ritar-1.m4a', vol: 0.8, langd: 1.6, loop: true, fade: 0.3 }, { t: BAGE_RIT(r)[1], fil: EF + 'tindra/tindra-3.m4a', vol: 0.5 }));
@@ -406,7 +393,6 @@ window.ready = (async () => {
   FIA = { g: document.createElementNS(NS, 'g'), blinka: skapaBlinka(23) }; B.mast.appendChild(FIA.g);
   FIA.fig = LF.figur(0, 0, FIA_SK, FIA.g);
   FIA.fig.querySelectorAll('.skugga').forEach(e => e.style.display = 'none');
-  FAGELP = document.createElementNS(NS, 'g'); B.mast.appendChild(FAGELP);
   await bilderKlara(['/assets/bakgrunder/sjon-v2/sjon-v2.png', FISK, APELSIN, FAGEL + 'fagel-vinge.png', FAGEL + 'fagel-kropp.png', KORN]);   // kastar om en bild inte laddas (QA 2026-11-28)
   window.LJUD = ljud();
   const q = new URLSearchParams(location.search).get('t');

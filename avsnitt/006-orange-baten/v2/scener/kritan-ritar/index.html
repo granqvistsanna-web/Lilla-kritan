@@ -16,7 +16,7 @@
   </defs>
   <g id="kamera">
     <rect x="-200" y="-200" width="2320" height="1480" fill="#FBF7EE"/>
-    <g filter="url(#boil)"><g id="teckning"></g><g id="gnistor"></g><g id="kritan"></g></g>
+    <g filter="url(#boil)"><g id="vatten"></g><g id="teckning"></g><g id="gnistor"></g><g id="kritan"></g></g>
   </g>
   <g id="ram"></g>
 </svg>
@@ -61,6 +61,7 @@ function rita(t) {
         <path d="M60 -170 Q0 ${-160 + fl} -70 ${-130 + fl * 0.6} Q0 ${-110 + fl} 60 -90Z" fill="#FF7A21" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
         <image href="${BATEN}" width="883" height="325"/></g>
       ${B.html}${D.html}${A.html}</g>`;
+  vatten(E);
   // kritan: kontur, glider till relingen och ritar detaljerna, glider i en båge till stången, ritar flaggan, väntar, flyger ut
   // glidningen är lång (2,8 s): en hög, lugn båge över papperet med kritans svaj, så att den aldrig står still
   const glid = (P0, P1, G) => { const m = mjuk((E - G[0]) / (G[1] - G[0])), b = Math.sin(Math.PI * m);
@@ -75,6 +76,20 @@ function rita(t) {
   const [cx, cy] = E < ZOOM[0] ? [960, 540] : kamMix([960, 540], [BX + 480 * PS, BY + 170 * PS], (E - ZOOM[0]) / (ZOOM[1] - ZOOM[0]));
   kamera(cx, cy, z, E);
   orangesvep(0.5 + t / 1.6);   // introts orange kritsvep glider undan åt höger
+}
+// Vattnet (Sanna 28/11 vid 0:28 "add water below boat"): när båten är ifylld breder ett blått kritvatten ut sig inifrån under den, i sjöbildens
+// blå, med en vågig kant, vita kritvågor som glider och skum längs skrovets botten (som båten på sjön). Skrovets botten ligger strax under ytan.
+const VATTEN = [28.6, 29.8], YTA = 760, SKUM = BY + 313 * PS - 8;
+function vatten(E) {
+  const k = mjuk((E - VATTEN[0]) / (VATTEN[1] - VATTEN[0])); if (k <= 0) { $('vatten').innerHTML = ''; return; }
+  let d = 'M-300 1400'; for (let x = -300; x <= 2220; x += 30) d += ` L${x} ${(YTA + 7 * Math.sin(x * 0.013 + E * 1.5) + 4 * Math.sin(x * 0.031 - E)).toFixed(1)}`;
+  const vag = Array.from({ length: 16 }, (_, i) => { const r = n => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1, y = YTA + 45 + 250 * (i + r(1)) / 16, s = 0.7 + (y - YTA) / 300,
+    x = ((2300 * r(2) - E * 40 * s) % 2300 + 2300) % 2300 - 180, w = 34 * s, dy = 6 * Math.sin(E * 1.6 + 6.28 * r(3));
+    return `<path d="M${(x - w).toFixed(1)} ${(y + dy).toFixed(1)} q${(w / 2).toFixed(1)} ${(-12 * s).toFixed(1)} ${w.toFixed(1)} 0 t${w.toFixed(1)} 0" fill="none" stroke="#fff" stroke-width="${(5 * s).toFixed(1)}" stroke-linecap="round" opacity="0.7"/>`; }).join('');
+  $('vatten').innerHTML = `<defs><clipPath id="vfy"><ellipse cx="960" cy="${YTA}" rx="${(1500 * k).toFixed(0)}" ry="${(480 * k).toFixed(0)}"/></clipPath></defs>
+    <g clip-path="url(#vfy)"><path d="${d} L2220 1400Z" fill="#56A7D4"/>${vag}</g>`;
+  let f = ''; for (let x = BX + 90; x <= BX + 820 * PS; x += 20) f += `${f ? ' L' : 'M'}${x.toFixed(0)} ${(SKUM + 4 * Math.sin(x / 34 + E * 4)).toFixed(1)}`;
+  $('teckning').insertAdjacentHTML('beforeend', `<path d="${f}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="36 26" stroke-dashoffset="${(E * 60).toFixed(0)}" opacity="${(0.85 * del(VATTEN[1] - 0.3, VATTEN[1] + 0.3, E)).toFixed(2)}"/>`);
 }
 // gissningen: kryper in 12 %; zoom in i båten på "Tut-tut, nu kör vi!" (accelererar in, klippet till sjön sker i full fart)
 const pulsar = (E, ts, d) => ts.reduce((a, t0) => a + (E >= t0 && E < t0 + d ? Math.sin(Math.PI * (E - t0) / d) : 0), 0);

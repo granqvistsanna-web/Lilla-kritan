@@ -14,8 +14,12 @@ langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
 T=film/.tmp; rm -rf $T; mkdir -p $T
 KORT_IN=0.75
 ffmpeg -loglevel error -y -ss $KORT_IN -i $PREN/prenumerera.mp4 -an -c:v libx264 -preset veryfast -crf 18 $T/kort.mp4
-{ echo "file '../../intro/intro.mp4'"; for s in "${SCENER[@]}"; do echo "file '../../scener/$s/$s.mp4'"; done; echo "file 'kort.mp4'"; } > $T/lista.txt
-ffmpeg -loglevel error -y -f concat -safe 0 -i $T/lista.txt -an -vf "scale=1920:1080,fps=30,format=yuv420p" -c:v libx264 -preset veryfast -crf 20 $T/bild.mp4
+# Varje del räknas om för sig till begränsat färgomfång: introt är yuvj420p (fullt), molnets scener yuv420p (begränsat). Concat-demuxern
+# läste alla som introt och gjorde molnets scener grå (slutrenderingen 2026-11-28).
+DELAR=(intro/intro.mp4); for s in "${SCENER[@]}"; do DELAR+=(scener/$s/$s.mp4); done; DELAR+=($T/kort.mp4)
+vin=(); vf=""; vl=""; m=0
+for f in "${DELAR[@]}"; do vin+=(-i "$f"); vf="$vf[$m:v]scale=1920:1080:out_range=tv,fps=30,format=yuv420p,setsar=1[v$m];"; vl="$vl[v$m]"; m=$((m+1)); done
+ffmpeg -loglevel error -y "${vin[@]}" -filter_complex "${vf}${vl}concat=n=$m:v=1:a=0[v]" -map "[v]" -c:v libx264 -preset veryfast -crf 20 $T/bild.mp4
 TOT=$(langd $T/bild.mp4)
 ST="aformat=sample_rates=48000:channel_layouts=stereo"
 in=(-i intro/jingel.m4a -i intro/intro-effekter.wav -i ../sang.m4a)

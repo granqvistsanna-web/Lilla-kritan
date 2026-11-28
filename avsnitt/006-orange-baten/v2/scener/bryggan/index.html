@@ -18,6 +18,7 @@
   </defs>
   <g id="kamera">
     <image href="/assets/bakgrunder/sjon-v2/sjon-v2.png" width="1920" height="1080"/>
+    <g id="havet"></g>
     <g filter="url(#boil)">
       <g id="vagor"></g>
       <g id="ringar"></g>
@@ -267,7 +268,7 @@ const LIV = [[119.4, 0.6], [125.2, 0], [128.2, 0.4], [129.3, 0.15], [130.4, 0.4]
 function rita(t) {
   if (!B || !A?.fig) return;
   const E = E0 + t;
-  $('vagor').innerHTML = vagor(E);
+  havRor('vatten', E); $('vagor').innerHTML = vagor(E);
   const [[df, dp], [af, ap]] = lage(E);
   const blink = skott(S, E).tl > 0.4;   // ingen blinkning precis efter ett klipp (QA 2026-11-27: halvslutna ögon vid 2:05.67 såg ut som en övertoning)
   batRita(B, E, { x: batX(E), y: B_Y, s: E * 140, fart: batFart(E), f: df, p: dp, blink, liv: livAt(LIV, E) });
@@ -313,6 +314,7 @@ window.ready = (async () => {
     <g id="korgen-applet"><image href="${APPLE}" x="${KX - 34 - 729 * 0.075 / 2}" y="${RIM - 20 - 836 * 0.075 / 2}" width="${729 * 0.075}" height="${836 * 0.075}"/></g>
     <g id="korgen-apelsin">${apelsinBild(...KORG_APELSIN)}</g>
     ${korg(' clip-path="url(#korgfram)"')}`;
+  $('havet').innerHTML = havVatten('vatten');
   B = await batBygg($('batlager'));
   LA = await v2rigg('ankan-agda');
   A = { g: $('agda'), blinka: skapaBlinka(37) };

@@ -31,7 +31,7 @@
   <g id="kamera">
     <g id="disco"><image href="../lager/disco-orange.png" width="1920" height="1080"/>   <!-- 013:s disco-rod.png omfärgad till orange (mallen) -->
     <g id="ljus"></g></g>
-    <g id="hav" style="display:none"><image href="/assets/bakgrunder/sjon-v2/sjon-v2.png" width="1920" height="1080"/><g id="vagor"></g></g>
+    <g id="hav" style="display:none"><image href="/assets/bakgrunder/sjon-v2/sjon-v2.png" width="1920" height="1080"/><g id="havet"></g><g id="vagor"></g></g>
     <g filter="url(#boil)">
       <g id="kula"></g>
       <g id="ikoner"></g>
@@ -343,7 +343,7 @@ function rita(t) {
   const hav = E >= HEJ;
   $('disco').style.display = hav ? 'none' : ''; $('hav').style.display = hav ? '' : 'none';
   ['kula', 'ikoner', 'ikonstor'].forEach(id => $(id).style.display = hav ? 'none' : '');
-  if (hav) $('vagor').innerHTML = vagor(E); else { ljus(E); ikoner(E); }
+  if (hav) { havRor('vatten', E); $('vagor').innerHTML = vagor(E); } else { ljus(E); ikoner(E); }
   E_nu = E;
   for (const [n, F] of Object.entries(FIG)) {
     F.g.style.display = syns(n, E) ? '' : 'none'; if (!syns(n, E)) continue;
@@ -392,6 +392,7 @@ window.ready = (async () => {
     if (n === 'fia') F.fig.querySelectorAll('.skugga').forEach(e => e.style.display = 'none');
     if (n === 'disa') { BAT.yttre = document.createElementNS(NS, 'g'); BAT.yttre.setAttribute('transform', `scale(${BAT_S})`);
       $('figurer').prepend(BAT.yttre); Object.assign(BAT, await batBygg(BAT.yttre)); } }   // längst bak: båten kör bakom Gurra
+  $('havet').innerHTML = havVatten('vatten');
   await bilderKlara([LAGER + 'disco-orange.png', LAGER + 'discokula-orange.png', R + 'fisk-orange-v2/cut/fisk-orange-v2.png', R + 'fagel-orange-v2/delar/fagel-hel.png', '/assets/bakgrunder/sjon-v2/sjon-v2.png']);   // kastar om en bild inte laddas (QA 2026-11-28)
   window.LJUD = ljud();
   const q = new URLSearchParams(location.search).get('t');
