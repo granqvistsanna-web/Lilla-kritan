@@ -1776,9 +1776,9 @@
   "approved": 1795809521253
  },
  "062": {
-  "duration": 228.2,
-  "rendered": "2026-11-28 18:24 (Bokserien 28/11: grodan hoppar in i bild, fler uttryck, sex lugna zoomar, siffrorna 1 och 2 vid tornen (snabb förhandsvisning))",
-  "file": "avsnitt/062-sommaren-i-boken/scener/boken/boken.mp4",
+  "duration": 234.9,
+  "rendered": "2026-11-28 22:13 (slutrendering, ny öppning)",
+  "file": "avsnitt/062-sommaren-i-boken/film/avsnitt-062.mp4",
   "status": "granska",
   "name": "062 Sommaren i boken",
   "stills": [
@@ -1795,7 +1795,7 @@
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/062-1127-1456-3.jpg"
    }
   ],
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/062-1128-1823.mp4"
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/062-1128-2213.mp4"
  },
  "ABC-SH-a1": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-SH-a1-1127-1518.mp4",
