@@ -2050,5 +2050,13 @@
   "file": "produktion/youtube/shorts/gissa/bokstaver/eka/eka-staende.mp4",
   "status": "granska",
   "name": "Gissa E Ekan"
+ },
+ "GB-e-16x9": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/GB-e-16x9-1128-1833.mp4",
+  "duration": 28.0,
+  "rendered": "2026-11-28 18:33",
+  "file": "produktion/youtube/shorts/gissa/bokstaver/eka/eka-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa E Ekan 16:9"
  }
 }
