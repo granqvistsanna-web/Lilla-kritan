@@ -1,0 +1,75 @@
+01-titta-en-bok  [warmly] Titta, en bok.
+02-ska-vi-se  [curious] Ska vi se vad som finns i den?
+03-boken-oppnar  [softly] Boken öppnar sig.
+04-vinter-i-boken  [warmly] Det är vinter i boken. Snön ligger vit på marken.
+05-hej-kaninen  [warmly] Där kommer kaninen. Hej, kaninen! Hej, hej!
+06-vad-vill-du  [curious] Vad vill du göra i snön i dag?
+07-vill-aka-pulka  [warmly] Jaså, du vill åka pulka.
+08-ingen-pulka  [curious] Men du har ju ingen pulka.
+09-dar-kommer-kritan  [softly] Titta, där kommer kritan.
+10-hm  [curious] Hm …
+11-en-pulka  [warmly] En pulka! En röd pulka.
+12-varsagod-pulkan  [warmly] Varsågod, kaninen.
+13-tack-pulkan  [warmly] Tack, kritan!
+14-sitter-du-bra  [curious] Sitter du bra?
+15-nerfor-backen  [warmly] Då är det dags att åka nedför backen.
+16-klara-fardiga-ak  [playfully] Klara, färdiga … åk! Wiii!
+17-heja-kaninen  [warmly] Heja kaninen!
+18-vanten-flyger  [surprised] Hoppsan! Där flög en vante av tassen!
+19-var-tog-vanten-vagen  [curious] Var tog vanten vägen, kaninen?
+20-den-ar-borta  [warmly] Den är borta.
+21-kanns-det-kallt  [curious] Känns det kallt?
+22-hjalps-at  [softly] Vi hjälps åt att hitta vanten.
+23-vem-piper  [curious] Vem är det som piper?
+24-en-gul-fagel  [warmly] En gul fågel. Den sitter i trädet.
+25-hej-fageln  [warmly] Hej, lilla fågeln!
+26-ser-du-vanten  [curious] Ser du den rosa vanten?
+27-uppe-pa-grenen  [warmly] Där! Uppe på grenen.
+28-en-liten-kvist  [softly] Vanten fastnade på en liten kvist.
+29-tassen-stracks  [softly] Tassen sträcks upp mot vanten.
+30-nar-du  [curious] Når du?
+31-nastan  [softly] Nästan. Men inte riktigt.
+32-vad-gor-vi  [curious] Hm … vad gör vi nu?
+33-kritan-har-en-ide  [warmly] Kritan har en idé.
+34-kritan-ritar-pallen  [curious] Titta, kritan ritar något.
+35-en-pall  [warmly] En pall!
+36-varsagod-pallen  [warmly] Varsågod, kaninen.
+37-tack-for-pallen  [warmly] Tack för pallen, kritan!
+38-ett-steg  [warmly] Ett steg.
+39-tva-steg  [warmly] Två steg.
+40-nu-nar-du  [warmly] Nu når du!
+41-forsiktigt  [softly] Försiktigt nu, kaninen.
+42-lite-sno  [surprised] Men oj … där kommer lite snö.
+43-rakt-pa-nosen  [chuckles] Rakt på nosen!
+44-skakar-av-snon  [softly] Kaninen skakar av sig snön.
+45-nu-har-du-vanten  [softly] Nu har du vanten.
+46-vanten-pa-igen  [warmly] Så där. Vanten är på igen. Bra jobbat, kaninen!
+47-en-vante-tva-vantar  [warmly] En vante. Två vantar.
+48-varma-tassar  [softly] Båda tassarna är varma.
+49-dags-for-paus  [curious] Vad säger du, kaninen? Dags för en liten paus?
+50-en-fikapaus  [warmly] Ja, en fikapaus i snön.
+51-tillbaka-till-pulkan  [softly] Kaninen går tillbaka och sätter sig på pulkan.
+52-kritan-ritar-igen  [curious] Men titta. Kritan ritar igen.
+53-vad-blir-det  [curious] Hm … vad blir det den här gången?
+54-en-mugg  [warmly] En mugg!
+55-lite-anga  [softly] Det stiger lite ånga ur den.
+56-varm-choklad  [warmly] Muggen är full med varm choklad.
+57-varsagod-chokladen  [warmly] Varsågod, kaninen.
+58-tack-chokladen  [warmly] Tack, kritan!
+59-muggen-mellan-tassarna  [softly] Kaninen håller muggen mellan tassarna.
+60-blaser-lite  [softly] Först blåser kaninen lite.
+61-en-liten-klunk  [softly] Sedan en liten klunk.
+62-gott-med-choklad  [warmly] Mmm. Gott med varm choklad.
+63-suckar-nojt  [softly] Kaninen sänker muggen och suckar nöjt.
+64-fageln-piper-igen  [curious] Hör du? Fågeln piper igen.
+65-fikapaus-med-sallskap  [softly] En fikapaus med sällskap.
+66-fagelmat  [curious] Titta! Kritan ritar lite fågelmat.
+67-fikapaus-med-sallskap-igen  [softly] En fikapaus med sällskap.
+68-dags-att-saga-hej-da  [warmly] Det är dags att säga hej då.
+69-hej-da-fageln  [warmly] Hej då, lilla fågeln.
+70-hej-da-tradet  [warmly] Hej då, trädet.
+71-hej-da-kritan  [softly] Hej då, kritan. Tack för hjälpen.
+72-hej-da-pulkan  [warmly] Hej då, pulkan.
+73-hej-da-kaninen  [warmly] Och hej då, kaninen!
+74-stanger-boken  [softly] Nu stänger vi boken.
+75-vi-ses-snart  [warmly] Hej då! Vi ses snart!

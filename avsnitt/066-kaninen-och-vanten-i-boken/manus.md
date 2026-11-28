@@ -1,0 +1,198 @@
+# Avsnitt 066 – Kaninen och vanten i boken
+
+Färdigt manus från Sanna · 2026-11-28. Den numrerade listan till delningen är [rost.txt](rost.txt).
+
+## Status
+
+| Steg | Status och underlag |
+|---|---|
+| 1 · Manus | **Klart från Sanna:** ”manus ready” och replikerna nedan. Endast stavning och skiljetecken har rättats i lästexten. |
+| 2 · Material och uppslag | Befintlig kanin, pulka, rosa vantar, pall, mugg och gul fågel används. En liten åkbar snöbacke byggs på vänster sida i uppslaget. Material och kontakter återstår att granska i stillbilder. |
+| 3 · Röst | Malins tagning 1 mottagen: **147,487 s**, 44,1 kHz mono MP3. Arkiverad som `produktion/ljud-original/roster/066/malin-tagning-1.mp3`. Delning och kontroll pågår. |
+| 4 · Ljud | Befintlig vintermatta, kaninpip, fågelpip och bokljud. |
+| 5–6 · Rörelseprov | **Uttryckligen beställt av Sanna:** ”start moton too”. Ett första rörelseprov görs nu; beställningen är inte ett slutgodkännande av layout eller film. |
+
+## Berättelse och uppslag
+
+Kaninen vill åka pulka. Kritan ritar pulkan och kaninen åker nedför en **kort verklig snöbacke i uppslaget**, från vänster mot det plana mittfältet. Vanten lossnar och fastnar synligt i trädet till höger. Fågeln piper; barnet ser vanten. Kritan ritar en pall som kaninen kliver upp på och hämtar vanten. Lite snö landar på nosen. Tillbaka på den parkerade pulkan blir det fika: kritan ritar varm choklad och sedan lite fågelmat, så att fågeln också får fika.
+
+- Ett enda bokuppslag. Blå pärm med pulkans siluett. Ingen separat logotypöppning.
+- En riggad kanin och en liten gul fågel. Kaninen pratar inte med ord.
+- Fyra teckningar enligt Sannas manus: **pulka, pall, chokladmugg och fågelmat**. Detta ersätter första planens tre teckningar.
+- Snöbacken är en liten egen uppfälld form med användbar ovansida på vänster del av sidan. De bakre kullkorten är fortfarande landskapskuliss. Pulkan och kaninen följer backens verkliga höjd, sedan stannar de på sidan.
+- Trädet står till höger och vanten hänger kvar på samma kvist. Pallen placeras under kvisten utan att skymma pulkan. Fågeln sitter synlig från början; under fikat kommer den ner till fröna.
+- Fågelmaten är en liten hög frön på snön nära kaninen. Fågeln pickar där. Den får inte choklad.
+- Stillbilder ska kontrollera kaninens sits, medarnas kontakt med backen, vantens bana från tassen till kvisten, tassen före/efter pallen och muggens kontakt med munnen.
+
+## Gissa, lära, lugnt
+
+Tre sekunders gisspaus vid pulkans, pallens och muggens kontur, samt efter ”Vem är det som piper?”. Tre sekunder för att se den synliga rosa vanten. Fågelmaten ritas på sin replik; ingen extra fråga läggs till.
+
+Bilderna visar **röd pulka, gul fågel, rosa vante, ett/två steg och en/två vantar** på rätt ord. Lugn rörelse och en sak i taget. Kaninen blåser själv före första klunken. Malin talar normalt efter att en beskriven rörelse har börjat; frågor kommer först.
+
+## Repliker – Sannas färdiga version
+
+```text
+[warmly] Titta, en bok.
+
+[curious] Ska vi se vad som finns i den?
+
+[softly] Boken öppnar sig.
+
+[warmly] Det är vinter i boken. Snön ligger vit på marken.
+
+[warmly] Där kommer kaninen. Hej, kaninen! Hej, hej!
+
+[curious] Vad vill du göra i snön i dag?
+
+[warmly] Jaså, du vill åka pulka.
+
+[curious] Men du har ju ingen pulka.
+
+[softly] Titta, där kommer kritan.
+
+[curious] Hm …
+
+[warmly] En pulka! En röd pulka.
+
+[warmly] Varsågod, kaninen.
+
+[warmly] Tack, kritan!
+
+[curious] Sitter du bra?
+
+[warmly] Då är det dags att åka nedför backen.
+
+[playfully] Klara, färdiga … åk! Wiii!
+
+[warmly] Heja kaninen!
+
+[surprised] Hoppsan! Där flög en vante av tassen!
+
+[curious] Var tog vanten vägen, kaninen?
+
+[warmly] Den är borta.
+
+[curious] Känns det kallt?
+
+[softly] Vi hjälps åt att hitta vanten.
+
+[curious] Vem är det som piper?
+
+[warmly] En gul fågel. Den sitter i trädet.
+
+[warmly] Hej, lilla fågeln!
+
+[curious] Ser du den rosa vanten?
+
+[warmly] Där! Uppe på grenen.
+
+[softly] Vanten fastnade på en liten kvist.
+
+[softly] Tassen sträcks upp mot vanten.
+
+[curious] Når du?
+
+[softly] Nästan. Men inte riktigt.
+
+[curious] Hm … vad gör vi nu?
+
+[warmly] Kritan har en idé.
+
+[curious] Titta, kritan ritar något.
+
+[warmly] En pall!
+
+[warmly] Varsågod, kaninen.
+
+[warmly] Tack för pallen, kritan!
+
+[warmly] Ett steg.
+
+[warmly] Två steg.
+
+[warmly] Nu når du!
+
+[softly] Försiktigt nu, kaninen.
+
+[surprised] Men oj … där kommer lite snö.
+
+[chuckles] Rakt på nosen!
+
+[softly] Kaninen skakar av sig snön.
+
+[softly] Nu har du vanten.
+
+[warmly] Så där. Vanten är på igen. Bra jobbat, kaninen!
+
+[warmly] En vante. Två vantar.
+
+[softly] Båda tassarna är varma.
+
+[curious] Vad säger du, kaninen? Dags för en liten paus?
+
+[warmly] Ja, en fikapaus i snön.
+
+[softly] Kaninen går tillbaka och sätter sig på pulkan.
+
+[curious] Men titta. Kritan ritar igen.
+
+[curious] Hm … vad blir det den här gången?
+
+[warmly] En mugg!
+
+[softly] Det stiger lite ånga ur den.
+
+[warmly] Muggen är full med varm choklad.
+
+[warmly] Varsågod, kaninen.
+
+[warmly] Tack, kritan!
+
+[softly] Kaninen håller muggen mellan tassarna.
+
+[softly] Först blåser kaninen lite.
+
+[softly] Sedan en liten klunk.
+
+[warmly] Mmm. Gott med varm choklad.
+
+[softly] Kaninen sänker muggen och suckar nöjt.
+
+[curious] Hör du? Fågeln piper igen.
+
+[softly] En fikapaus med sällskap.
+
+[curious] Titta! Kritan ritar lite fågelmat.
+
+[softly] En fikapaus med sällskap.
+
+[warmly] Det är dags att säga hej då.
+
+[warmly] Hej då, lilla fågeln.
+
+[warmly] Hej då, trädet.
+
+[softly] Hej då, kritan. Tack för hjälpen.
+
+[warmly] Hej då, pulkan.
+
+[warmly] Och hej då, kaninen!
+
+[softly] Nu stänger vi boken.
+
+[warmly] Hej då! Vi ses snart!
+```
+
+## Inläsning och redaktionella noteringar
+
+- ”Nu ha du vanten” är rättat till ”Nu har du vanten”, ”kritab” till ”kritan”, ”ner för” till ”nedför” och ”Försiktig nu kaninen” till ”Försiktigt nu, kaninen” i lästexten. **Den levererade inspelningen ändras inte av dessa texträttningar.** Röstkontrollen ska markera hörbara avvikelser och eventuella omtag.
+- Båda förekomsterna av **”En fikapaus med sällskap”** är kvar, precis som i Sannas version: först kaninen med fågeln, sedan båda som fikar efter fågelmaten.
+- ”Den är borta” betyder här borta från tassen; vanten hålls synlig för barnet på grenen.
+- Alla repliker har kvar Sannas känslotaggar och ordning. Ingen replik om nya djur, platser eller föremål har lagts till.
+
+## Tid och nästa kontroll
+
+Den hela rösttagningen är **2:27,487** inklusive sina pauser. Det är **inte filmens längd**. Filmens tid räknas efter delning ur varje röstfils längd, luft mellan replikerna, gisspauserna, ritandet och de tysta rörelserna. Första planens budget på 152,05 s är inaktuell efter det längre manuset och den fjärde teckningen.
+
+Rörelseprovet görs på Sannas uttryckliga begäran medan rösten delas. Det är ett lokalt arbetsprov. Layout, rekvisitakonturer, röstkontroll och kontakterna behöver fortfarande granskas innan en slutrendering.

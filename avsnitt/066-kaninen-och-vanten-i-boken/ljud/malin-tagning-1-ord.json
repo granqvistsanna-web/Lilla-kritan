@@ -1,0 +1,3849 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | DOTPROD = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/Users/sannagranqvist/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin",
+		"language": "sv",
+		"translate": false
+	},
+	"result": {
+		"language": "sv"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,070"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 70
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,070",
+				"to": "00:00:00,870"
+			},
+			"offsets": {
+				"from": 70,
+				"to": 870
+			},
+			"text": " Titta,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,870",
+				"to": "00:00:00,910"
+			},
+			"offsets": {
+				"from": 870,
+				"to": 910
+			},
+			"text": " en"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,910",
+				"to": "00:00:01,560"
+			},
+			"offsets": {
+				"from": 910,
+				"to": 1560
+			},
+			"text": " bok!"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,560",
+				"to": "00:00:01,770"
+			},
+			"offsets": {
+				"from": 1560,
+				"to": 1770
+			},
+			"text": " Ska"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,770",
+				"to": "00:00:02,030"
+			},
+			"offsets": {
+				"from": 1770,
+				"to": 2030
+			},
+			"text": " vi"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,030",
+				"to": "00:00:02,060"
+			},
+			"offsets": {
+				"from": 2030,
+				"to": 2060
+			},
+			"text": " se"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,060",
+				"to": "00:00:02,260"
+			},
+			"offsets": {
+				"from": 2060,
+				"to": 2260
+			},
+			"text": " vad"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,260",
+				"to": "00:00:02,470"
+			},
+			"offsets": {
+				"from": 2260,
+				"to": 2470
+			},
+			"text": " som"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,470",
+				"to": "00:00:02,820"
+			},
+			"offsets": {
+				"from": 2470,
+				"to": 2820
+			},
+			"text": " finns"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,820",
+				"to": "00:00:02,960"
+			},
+			"offsets": {
+				"from": 2820,
+				"to": 2960
+			},
+			"text": " i"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,960",
+				"to": "00:00:03,340"
+			},
+			"offsets": {
+				"from": 2960,
+				"to": 3340
+			},
+			"text": " den?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,740",
+				"to": "00:00:03,810"
+			},
+			"offsets": {
+				"from": 3740,
+				"to": 3810
+			},
+			"text": " Boken"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,810",
+				"to": "00:00:04,610"
+			},
+			"offsets": {
+				"from": 3810,
+				"to": 4610
+			},
+			"text": " öppnar"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,610",
+				"to": "00:00:04,940"
+			},
+			"offsets": {
+				"from": 4610,
+				"to": 4940
+			},
+			"text": " sig."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,440",
+				"to": "00:00:05,440"
+			},
+			"offsets": {
+				"from": 5440,
+				"to": 5440
+			},
+			"text": " Det"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,440",
+				"to": "00:00:05,480"
+			},
+			"offsets": {
+				"from": 5440,
+				"to": 5480
+			},
+			"text": " är"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,480",
+				"to": "00:00:05,920"
+			},
+			"offsets": {
+				"from": 5480,
+				"to": 5920
+			},
+			"text": " vinter"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,920",
+				"to": "00:00:06,010"
+			},
+			"offsets": {
+				"from": 5920,
+				"to": 6010
+			},
+			"text": " i"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,010",
+				"to": "00:00:06,730"
+			},
+			"offsets": {
+				"from": 6010,
+				"to": 6730
+			},
+			"text": " boken."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,730",
+				"to": "00:00:07,480"
+			},
+			"offsets": {
+				"from": 6730,
+				"to": 7480
+			},
+			"text": " Snön"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,480",
+				"to": "00:00:07,650"
+			},
+			"offsets": {
+				"from": 7480,
+				"to": 7650
+			},
+			"text": " ligger"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,650",
+				"to": "00:00:07,920"
+			},
+			"offsets": {
+				"from": 7650,
+				"to": 7920
+			},
+			"text": " vit"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,920",
+				"to": "00:00:08,100"
+			},
+			"offsets": {
+				"from": 7920,
+				"to": 8100
+			},
+			"text": " på"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,100",
+				"to": "00:00:08,960"
+			},
+			"offsets": {
+				"from": 8100,
+				"to": 8960
+			},
+			"text": " marken."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,400",
+				"to": "00:00:09,470"
+			},
+			"offsets": {
+				"from": 9400,
+				"to": 9470
+			},
+			"text": " Där"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,470",
+				"to": "00:00:09,590"
+			},
+			"offsets": {
+				"from": 9470,
+				"to": 9590
+			},
+			"text": " kommer"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,590",
+				"to": "00:00:10,320"
+			},
+			"offsets": {
+				"from": 9590,
+				"to": 10320
+			},
+			"text": " kaninen."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,320",
+				"to": "00:00:10,570"
+			},
+			"offsets": {
+				"from": 10320,
+				"to": 10570
+			},
+			"text": " Hej"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,570",
+				"to": "00:00:11,460"
+			},
+			"offsets": {
+				"from": 10570,
+				"to": 11460
+			},
+			"text": " kaninen!"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,460",
+				"to": "00:00:11,760"
+			},
+			"offsets": {
+				"from": 11460,
+				"to": 11760
+			},
+			"text": " Hej"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,760",
+				"to": "00:00:12,220"
+			},
+			"offsets": {
+				"from": 11760,
+				"to": 12220
+			},
+			"text": " hej!"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,560",
+				"to": "00:00:12,630"
+			},
+			"offsets": {
+				"from": 12560,
+				"to": 12630
+			},
+			"text": " Vad"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,630",
+				"to": "00:00:12,680"
+			},
+			"offsets": {
+				"from": 12630,
+				"to": 12680
+			},
+			"text": " vill"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,680",
+				"to": "00:00:12,960"
+			},
+			"offsets": {
+				"from": 12680,
+				"to": 12960
+			},
+			"text": " du"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,960",
+				"to": "00:00:13,070"
+			},
+			"offsets": {
+				"from": 12960,
+				"to": 13070
+			},
+			"text": " göra"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,070",
+				"to": "00:00:13,130"
+			},
+			"offsets": {
+				"from": 13070,
+				"to": 13130
+			},
+			"text": " i"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,130",
+				"to": "00:00:13,430"
+			},
+			"offsets": {
+				"from": 13130,
+				"to": 13430
+			},
+			"text": " snön"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,430",
+				"to": "00:00:13,900"
+			},
+			"offsets": {
+				"from": 13430,
+				"to": 13900
+			},
+			"text": " idag?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:14,420",
+				"to": "00:00:14,490"
+			},
+			"offsets": {
+				"from": 14420,
+				"to": 14490
+			},
+			"text": " Jaså,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:14,490",
+				"to": "00:00:14,820"
+			},
+			"offsets": {
+				"from": 14490,
+				"to": 14820
+			},
+			"text": " du"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:14,820",
+				"to": "00:00:15,030"
+			},
+			"offsets": {
+				"from": 14820,
+				"to": 15030
+			},
+			"text": " vill"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,030",
+				"to": "00:00:15,320"
+			},
+			"offsets": {
+				"from": 15030,
+				"to": 15320
+			},
+			"text": " åka"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,320",
+				"to": "00:00:16,140"
+			},
+			"offsets": {
+				"from": 15320,
+				"to": 16140
+			},
+			"text": " pulka."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,140",
+				"to": "00:00:16,480"
+			},
+			"offsets": {
+				"from": 16140,
+				"to": 16480
+			},
+			"text": " Men"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,480",
+				"to": "00:00:16,570"
+			},
+			"offsets": {
+				"from": 16480,
+				"to": 16570
+			},
+			"text": " du"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,570",
+				"to": "00:00:16,830"
+			},
+			"offsets": {
+				"from": 16570,
+				"to": 16830
+			},
+			"text": " har"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,830",
+				"to": "00:00:17,000"
+			},
+			"offsets": {
+				"from": 16830,
+				"to": 17000
+			},
+			"text": " ju"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:17,000",
+				"to": "00:00:17,430"
+			},
+			"offsets": {
+				"from": 17000,
+				"to": 17430
+			},
+			"text": " ingen"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:17,430",
+				"to": "00:00:18,140"
+			},
+			"offsets": {
+				"from": 17430,
+				"to": 18140
+			},
+			"text": " pulka."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:18,620",
+				"to": "00:00:18,710"
+			},
+			"offsets": {
+				"from": 18620,
+				"to": 18710
+			},
+			"text": " Titta,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:18,710",
+				"to": "00:00:19,020"
+			},
+			"offsets": {
+				"from": 18710,
+				"to": 19020
+			},
+			"text": " där"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,020",
+				"to": "00:00:19,490"
+			},
+			"offsets": {
+				"from": 19020,
+				"to": 19490
+			},
+			"text": " kommer"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,490",
+				"to": "00:00:20,220"
+			},
+			"offsets": {
+				"from": 19490,
+				"to": 20220
+			},
+			"text": " kritan."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,640",
+				"to": "00:00:20,830"
+			},
+			"offsets": {
+				"from": 20640,
+				"to": 20830
+			},
+			"text": " Hmm,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,830",
+				"to": "00:00:21,080"
+			},
+			"offsets": {
+				"from": 20830,
+				"to": 21080
+			},
+			"text": " en"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:21,080",
+				"to": "00:00:22,050"
+			},
+			"offsets": {
+				"from": 21080,
+				"to": 22050
+			},
+			"text": " pulka!"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,050",
+				"to": "00:00:22,310"
+			},
+			"offsets": {
+				"from": 22050,
+				"to": 22310
+			},
+			"text": " En"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,310",
+				"to": "00:00:22,700"
+			},
+			"offsets": {
+				"from": 22310,
+				"to": 22700
+			},
+			"text": " röd"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,700",
+				"to": "00:00:23,720"
+			},
+			"offsets": {
+				"from": 22700,
+				"to": 23720
+			},
+			"text": " pulka!"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,180",
+				"to": "00:00:24,330"
+			},
+			"offsets": {
+				"from": 24180,
+				"to": 24330
+			},
+			"text": " Varsågod"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,330",
+				"to": "00:00:25,160"
+			},
+			"offsets": {
+				"from": 24330,
+				"to": 25160
+			},
+			"text": " kaninen!"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,160",
+				"to": "00:00:25,540"
+			},
+			"offsets": {
+				"from": 25160,
+				"to": 25540
+			},
+			"text": " Tack"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,540",
+				"to": "00:00:26,360"
+			},
+			"offsets": {
+				"from": 25540,
+				"to": 26360
+			},
+			"text": " kritan!"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:26,360",
+				"to": "00:00:26,790"
+			},
+			"offsets": {
+				"from": 26360,
+				"to": 26790
+			},
+			"text": " Sitter"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:26,790",
+				"to": "00:00:26,930"
+			},
+			"offsets": {
+				"from": 26790,
+				"to": 26930
+			},
+			"text": " du"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:26,930",
+				"to": "00:00:27,350"
+			},
+			"offsets": {
+				"from": 26930,
+				"to": 27350
+			},
+			"text": " bra?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:27,350",
+				"to": "00:00:27,490"
+			},
+			"offsets": {
+				"from": 27350,
+				"to": 27490
+			},
+			"text": " Då"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:27,490",
+				"to": "00:00:27,630"
+			},
+			"offsets": {
+				"from": 27490,
+				"to": 27630
+			},
+			"text": " är"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:27,630",
+				"to": "00:00:27,830"
+			},
+			"offsets": {
+				"from": 27630,
+				"to": 27830
+			},
+			"text": " det"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:27,830",
+				"to": "00:00:28,120"
+			},
+			"offsets": {
+				"from": 27830,
+				"to": 28120
+			},
+			"text": " dags"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:28,120",
+				"to": "00:00:28,400"
+			},
+			"offsets": {
+				"from": 28120,
+				"to": 28400
+			},
+			"text": " att"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:28,400",
+				"to": "00:00:28,540"
+			},
+			"offsets": {
+				"from": 28400,
+				"to": 28540
+			},
+			"text": " åka"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:28,540",
+				"to": "00:00:28,750"
+			},
+			"offsets": {
+				"from": 28540,
+				"to": 28750
+			},
+			"text": " ner"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:28,750",
+				"to": "00:00:28,960"
+			},
+			"offsets": {
+				"from": 28750,
+				"to": 28960
+			},
+			"text": " för"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:28,960",
+				"to": "00:00:29,700"
+			},
+			"offsets": {
+				"from": 28960,
+				"to": 29700
+			},
+			"text": " backen."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:30,000",
+				"to": "00:00:30,070"
+			},
+			"offsets": {
+				"from": 30000,
+				"to": 30070
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:30,070",
+				"to": "00:00:30,870"
+			},
+			"offsets": {
+				"from": 30070,
+				"to": 30870
+			},
+			"text": " Klara,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:30,870",
+				"to": "00:00:31,980"
+			},
+			"offsets": {
+				"from": 30870,
+				"to": 31980
+			},
+			"text": " färdiga,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:31,980",
+				"to": "00:00:32,520"
+			},
+			"offsets": {
+				"from": 31980,
+				"to": 32520
+			},
+			"text": " åk!"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:32,820",
+				"to": "00:00:33,260"
+			},
+			"offsets": {
+				"from": 32820,
+				"to": 33260
+			},
+			"text": " Wee!"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:33,260",
+				"to": "00:00:33,730"
+			},
+			"offsets": {
+				"from": 33260,
+				"to": 33730
+			},
+			"text": " Heja"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:33,730",
+				"to": "00:00:34,940"
+			},
+			"offsets": {
+				"from": 33730,
+				"to": 34940
+			},
+			"text": " kaninen!"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:35,340",
+				"to": "00:00:35,740"
+			},
+			"offsets": {
+				"from": 35340,
+				"to": 35740
+			},
+			"text": " Hoppsan!"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:35,740",
+				"to": "00:00:35,930"
+			},
+			"offsets": {
+				"from": 35740,
+				"to": 35930
+			},
+			"text": " Där"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:35,930",
+				"to": "00:00:36,230"
+			},
+			"offsets": {
+				"from": 35930,
+				"to": 36230
+			},
+			"text": " flög"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:36,230",
+				"to": "00:00:36,450"
+			},
+			"offsets": {
+				"from": 36230,
+				"to": 36450
+			},
+			"text": " en"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:36,450",
+				"to": "00:00:36,770"
+			},
+			"offsets": {
+				"from": 36450,
+				"to": 36770
+			},
+			"text": " vante"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:36,770",
+				"to": "00:00:36,910"
+			},
+			"offsets": {
+				"from": 36770,
+				"to": 36910
+			},
+			"text": " av"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:36,910",
+				"to": "00:00:37,680"
+			},
+			"offsets": {
+				"from": 36910,
+				"to": 37680
+			},
+			"text": " tassen."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:38,140",
+				"to": "00:00:38,140"
+			},
+			"offsets": {
+				"from": 38140,
+				"to": 38140
+			},
+			"text": " Var"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:38,140",
+				"to": "00:00:38,200"
+			},
+			"offsets": {
+				"from": 38140,
+				"to": 38200
+			},
+			"text": " tog"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:38,200",
+				"to": "00:00:38,580"
+			},
+			"offsets": {
+				"from": 38200,
+				"to": 38580
+			},
+			"text": " vanten"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:38,580",
+				"to": "00:00:39,010"
+			},
+			"offsets": {
+				"from": 38580,
+				"to": 39010
+			},
+			"text": " vägen"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:39,010",
+				"to": "00:00:39,750"
+			},
+			"offsets": {
+				"from": 39010,
+				"to": 39750
+			},
+			"text": " kaninen?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:39,750",
+				"to": "00:00:40,150"
+			},
+			"offsets": {
+				"from": 39750,
+				"to": 40150
+			},
+			"text": " Den"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:40,150",
+				"to": "00:00:40,200"
+			},
+			"offsets": {
+				"from": 40150,
+				"to": 40200
+			},
+			"text": " är"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:40,200",
+				"to": "00:00:40,820"
+			},
+			"offsets": {
+				"from": 40200,
+				"to": 40820
+			},
+			"text": " borta."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:41,300",
+				"to": "00:00:41,370"
+			},
+			"offsets": {
+				"from": 41300,
+				"to": 41370
+			},
+			"text": " Känns"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:41,370",
+				"to": "00:00:41,370"
+			},
+			"offsets": {
+				"from": 41370,
+				"to": 41370
+			},
+			"text": " det"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:41,370",
+				"to": "00:00:42,150"
+			},
+			"offsets": {
+				"from": 41370,
+				"to": 42150
+			},
+			"text": " kallt?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:42,150",
+				"to": "00:00:42,170"
+			},
+			"offsets": {
+				"from": 42150,
+				"to": 42170
+			},
+			"text": " Det"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:42,170",
+				"to": "00:00:42,570"
+			},
+			"offsets": {
+				"from": 42170,
+				"to": 42570
+			},
+			"text": " hjälps"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:42,570",
+				"to": "00:00:42,700"
+			},
+			"offsets": {
+				"from": 42570,
+				"to": 42700
+			},
+			"text": " åt"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:42,700",
+				"to": "00:00:42,920"
+			},
+			"offsets": {
+				"from": 42700,
+				"to": 42920
+			},
+			"text": " att"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:42,920",
+				"to": "00:00:43,340"
+			},
+			"offsets": {
+				"from": 42920,
+				"to": 43340
+			},
+			"text": " hitta"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:43,340",
+				"to": "00:00:43,980"
+			},
+			"offsets": {
+				"from": 43340,
+				"to": 43980
+			},
+			"text": " vanten."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:44,460",
+				"to": "00:00:44,460"
+			},
+			"offsets": {
+				"from": 44460,
+				"to": 44460
+			},
+			"text": " Vem"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:44,460",
+				"to": "00:00:44,530"
+			},
+			"offsets": {
+				"from": 44460,
+				"to": 44530
+			},
+			"text": " är"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:44,530",
+				"to": "00:00:44,620"
+			},
+			"offsets": {
+				"from": 44530,
+				"to": 44620
+			},
+			"text": " det"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:44,620",
+				"to": "00:00:44,860"
+			},
+			"offsets": {
+				"from": 44620,
+				"to": 44860
+			},
+			"text": " som"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:44,860",
+				"to": "00:00:45,590"
+			},
+			"offsets": {
+				"from": 44860,
+				"to": 45590
+			},
+			"text": " piper?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:45,590",
+				"to": "00:00:45,750"
+			},
+			"offsets": {
+				"from": 45590,
+				"to": 45750
+			},
+			"text": " En"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:45,750",
+				"to": "00:00:46,090"
+			},
+			"offsets": {
+				"from": 45750,
+				"to": 46090
+			},
+			"text": " gul"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:46,090",
+				"to": "00:00:46,980"
+			},
+			"offsets": {
+				"from": 46090,
+				"to": 46980
+			},
+			"text": " fågel."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:46,980",
+				"to": "00:00:47,230"
+			},
+			"offsets": {
+				"from": 46980,
+				"to": 47230
+			},
+			"text": " Den"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:47,230",
+				"to": "00:00:47,640"
+			},
+			"offsets": {
+				"from": 47230,
+				"to": 47640
+			},
+			"text": " sitter"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:47,640",
+				"to": "00:00:47,700"
+			},
+			"offsets": {
+				"from": 47640,
+				"to": 47700
+			},
+			"text": " i"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:47,700",
+				"to": "00:00:48,380"
+			},
+			"offsets": {
+				"from": 47700,
+				"to": 48380
+			},
+			"text": " trädet."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:48,760",
+				"to": "00:00:48,760"
+			},
+			"offsets": {
+				"from": 48760,
+				"to": 48760
+			},
+			"text": " Hej"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:48,760",
+				"to": "00:00:49,160"
+			},
+			"offsets": {
+				"from": 48760,
+				"to": 49160
+			},
+			"text": " lilla"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:49,160",
+				"to": "00:00:49,760"
+			},
+			"offsets": {
+				"from": 49160,
+				"to": 49760
+			},
+			"text": " fågeln!"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:49,760",
+				"to": "00:00:49,980"
+			},
+			"offsets": {
+				"from": 49760,
+				"to": 49980
+			},
+			"text": " Ser"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:49,980",
+				"to": "00:00:50,120"
+			},
+			"offsets": {
+				"from": 49980,
+				"to": 50120
+			},
+			"text": " du"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:50,120",
+				"to": "00:00:50,350"
+			},
+			"offsets": {
+				"from": 50120,
+				"to": 50350
+			},
+			"text": " den"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:50,350",
+				"to": "00:00:50,710"
+			},
+			"offsets": {
+				"from": 50350,
+				"to": 50710
+			},
+			"text": " rosa"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:50,710",
+				"to": "00:00:51,360"
+			},
+			"offsets": {
+				"from": 50710,
+				"to": 51360
+			},
+			"text": " vanten?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:51,840",
+				"to": "00:00:51,910"
+			},
+			"offsets": {
+				"from": 51840,
+				"to": 51910
+			},
+			"text": " Där!"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:51,910",
+				"to": "00:00:52,290"
+			},
+			"offsets": {
+				"from": 51910,
+				"to": 52290
+			},
+			"text": " Uppe"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:52,290",
+				"to": "00:00:52,710"
+			},
+			"offsets": {
+				"from": 52290,
+				"to": 52710
+			},
+			"text": " på"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:52,710",
+				"to": "00:00:53,360"
+			},
+			"offsets": {
+				"from": 52710,
+				"to": 53360
+			},
+			"text": " grenen!"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:53,360",
+				"to": "00:00:53,800"
+			},
+			"offsets": {
+				"from": 53360,
+				"to": 53800
+			},
+			"text": " Vanten"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:53,800",
+				"to": "00:00:54,390"
+			},
+			"offsets": {
+				"from": 53800,
+				"to": 54390
+			},
+			"text": " fastnade"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:54,390",
+				"to": "00:00:54,540"
+			},
+			"offsets": {
+				"from": 54390,
+				"to": 54540
+			},
+			"text": " på"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:54,540",
+				"to": "00:00:54,690"
+			},
+			"offsets": {
+				"from": 54540,
+				"to": 54690
+			},
+			"text": " en"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:54,690",
+				"to": "00:00:55,050"
+			},
+			"offsets": {
+				"from": 54690,
+				"to": 55050
+			},
+			"text": " liten"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:55,050",
+				"to": "00:00:55,720"
+			},
+			"offsets": {
+				"from": 55050,
+				"to": 55720
+			},
+			"text": " kvist."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:56,140",
+				"to": "00:00:56,210"
+			},
+			"offsets": {
+				"from": 56140,
+				"to": 56210
+			},
+			"text": " Tassen"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:56,210",
+				"to": "00:00:56,670"
+			},
+			"offsets": {
+				"from": 56210,
+				"to": 56670
+			},
+			"text": " sträcks"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:56,670",
+				"to": "00:00:57,010"
+			},
+			"offsets": {
+				"from": 56670,
+				"to": 57010
+			},
+			"text": " upp"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:57,010",
+				"to": "00:00:57,110"
+			},
+			"offsets": {
+				"from": 57010,
+				"to": 57110
+			},
+			"text": " mot"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:57,110",
+				"to": "00:00:57,810"
+			},
+			"offsets": {
+				"from": 57110,
+				"to": 57810
+			},
+			"text": " vanten."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:57,810",
+				"to": "00:00:58,200"
+			},
+			"offsets": {
+				"from": 57810,
+				"to": 58200
+			},
+			"text": " Når"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:58,200",
+				"to": "00:00:58,740"
+			},
+			"offsets": {
+				"from": 58200,
+				"to": 58740
+			},
+			"text": " du?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:59,200",
+				"to": "00:00:59,270"
+			},
+			"offsets": {
+				"from": 59200,
+				"to": 59270
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:59,270",
+				"to": "00:01:00,040"
+			},
+			"offsets": {
+				"from": 59270,
+				"to": 60040
+			},
+			"text": " Nästan,"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:00,040",
+				"to": "00:01:00,070"
+			},
+			"offsets": {
+				"from": 60040,
+				"to": 60070
+			},
+			"text": " men"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:00,070",
+				"to": "00:01:00,350"
+			},
+			"offsets": {
+				"from": 60070,
+				"to": 60350
+			},
+			"text": " inte"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:00,350",
+				"to": "00:01:01,160"
+			},
+			"offsets": {
+				"from": 60350,
+				"to": 61160
+			},
+			"text": " riktigt."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:01,560",
+				"to": "00:01:01,660"
+			},
+			"offsets": {
+				"from": 61560,
+				"to": 61660
+			},
+			"text": " Hmm,"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:01,660",
+				"to": "00:01:01,960"
+			},
+			"offsets": {
+				"from": 61660,
+				"to": 61960
+			},
+			"text": " vad"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:01,960",
+				"to": "00:01:02,430"
+			},
+			"offsets": {
+				"from": 61960,
+				"to": 62430
+			},
+			"text": " gör"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:02,430",
+				"to": "00:01:02,460"
+			},
+			"offsets": {
+				"from": 62430,
+				"to": 62460
+			},
+			"text": " vi"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:02,460",
+				"to": "00:01:03,000"
+			},
+			"offsets": {
+				"from": 62460,
+				"to": 63000
+			},
+			"text": " nu?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:03,420",
+				"to": "00:01:03,540"
+			},
+			"offsets": {
+				"from": 63420,
+				"to": 63540
+			},
+			"text": " Kritan"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:03,540",
+				"to": "00:01:03,820"
+			},
+			"offsets": {
+				"from": 63540,
+				"to": 63820
+			},
+			"text": " har"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:03,820",
+				"to": "00:01:04,260"
+			},
+			"offsets": {
+				"from": 63820,
+				"to": 64260
+			},
+			"text": " en"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:04,260",
+				"to": "00:01:04,540"
+			},
+			"offsets": {
+				"from": 64260,
+				"to": 64540
+			},
+			"text": " idé."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:04,940",
+				"to": "00:01:05,140"
+			},
+			"offsets": {
+				"from": 64940,
+				"to": 65140
+			},
+			"text": " Titta,"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:05,140",
+				"to": "00:01:05,740"
+			},
+			"offsets": {
+				"from": 65140,
+				"to": 65740
+			},
+			"text": " kritan"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:05,740",
+				"to": "00:01:06,090"
+			},
+			"offsets": {
+				"from": 65740,
+				"to": 66090
+			},
+			"text": " ritar"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:06,090",
+				"to": "00:01:06,820"
+			},
+			"offsets": {
+				"from": 66090,
+				"to": 66820
+			},
+			"text": " något."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:07,160",
+				"to": "00:01:07,230"
+			},
+			"offsets": {
+				"from": 67160,
+				"to": 67230
+			},
+			"text": " En"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:07,230",
+				"to": "00:01:07,820"
+			},
+			"offsets": {
+				"from": 67230,
+				"to": 67820
+			},
+			"text": " pall!"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:08,240",
+				"to": "00:01:08,430"
+			},
+			"offsets": {
+				"from": 68240,
+				"to": 68430
+			},
+			"text": " Varsågod"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:08,430",
+				"to": "00:01:09,260"
+			},
+			"offsets": {
+				"from": 68430,
+				"to": 69260
+			},
+			"text": " kaninen!"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:09,660",
+				"to": "00:01:09,730"
+			},
+			"offsets": {
+				"from": 69660,
+				"to": 69730
+			},
+			"text": " Tack"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:09,730",
+				"to": "00:01:09,800"
+			},
+			"offsets": {
+				"from": 69730,
+				"to": 69800
+			},
+			"text": " för"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:09,800",
+				"to": "00:01:10,530"
+			},
+			"offsets": {
+				"from": 69800,
+				"to": 70530
+			},
+			"text": " pallen"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:10,530",
+				"to": "00:01:10,980"
+			},
+			"offsets": {
+				"from": 70530,
+				"to": 70980
+			},
+			"text": " kritan!"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:11,360",
+				"to": "00:01:11,430"
+			},
+			"offsets": {
+				"from": 71360,
+				"to": 71430
+			},
+			"text": " Ett"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:11,430",
+				"to": "00:01:12,020"
+			},
+			"offsets": {
+				"from": 71430,
+				"to": 72020
+			},
+			"text": " steg."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:12,380",
+				"to": "00:01:12,450"
+			},
+			"offsets": {
+				"from": 72380,
+				"to": 72450
+			},
+			"text": " Två"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:12,450",
+				"to": "00:01:13,140"
+			},
+			"offsets": {
+				"from": 72450,
+				"to": 73140
+			},
+			"text": " steg."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:13,480",
+				"to": "00:01:13,550"
+			},
+			"offsets": {
+				"from": 73480,
+				"to": 73550
+			},
+			"text": " Nu"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:13,550",
+				"to": "00:01:13,660"
+			},
+			"offsets": {
+				"from": 73550,
+				"to": 73660
+			},
+			"text": " når"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:13,660",
+				"to": "00:01:14,200"
+			},
+			"offsets": {
+				"from": 73660,
+				"to": 74200
+			},
+			"text": " du!"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:14,560",
+				"to": "00:01:14,960"
+			},
+			"offsets": {
+				"from": 74560,
+				"to": 74960
+			},
+			"text": " Försiktig"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:14,960",
+				"to": "00:01:14,970"
+			},
+			"offsets": {
+				"from": 74960,
+				"to": 74970
+			},
+			"text": " nu"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:14,970",
+				"to": "00:01:15,720"
+			},
+			"offsets": {
+				"from": 74970,
+				"to": 75720
+			},
+			"text": " kaninen."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:16,140",
+				"to": "00:01:16,200"
+			},
+			"offsets": {
+				"from": 76140,
+				"to": 76200
+			},
+			"text": " Men"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:16,200",
+				"to": "00:01:16,680"
+			},
+			"offsets": {
+				"from": 76200,
+				"to": 76680
+			},
+			"text": " oj!"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:17,020",
+				"to": "00:01:17,090"
+			},
+			"offsets": {
+				"from": 77020,
+				"to": 77090
+			},
+			"text": " Där"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:17,090",
+				"to": "00:01:17,420"
+			},
+			"offsets": {
+				"from": 77090,
+				"to": 77420
+			},
+			"text": " kommer"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:17,420",
+				"to": "00:01:17,630"
+			},
+			"offsets": {
+				"from": 77420,
+				"to": 77630
+			},
+			"text": " lite"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:17,630",
+				"to": "00:01:18,100"
+			},
+			"offsets": {
+				"from": 77630,
+				"to": 78100
+			},
+			"text": " snö!"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:18,440",
+				"to": "00:01:18,510"
+			},
+			"offsets": {
+				"from": 78440,
+				"to": 78510
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:01:18,510",
+				"to": "00:01:18,840"
+			},
+			"offsets": {
+				"from": 78510,
+				"to": 78840
+			},
+			"text": " Rakt"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:18,840",
+				"to": "00:01:19,310"
+			},
+			"offsets": {
+				"from": 78840,
+				"to": 79310
+			},
+			"text": " på"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:19,310",
+				"to": "00:01:19,840"
+			},
+			"offsets": {
+				"from": 79310,
+				"to": 79840
+			},
+			"text": " nosen."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:20,220",
+				"to": "00:01:20,400"
+			},
+			"offsets": {
+				"from": 80220,
+				"to": 80400
+			},
+			"text": " Kaninen"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:20,400",
+				"to": "00:01:21,040"
+			},
+			"offsets": {
+				"from": 80400,
+				"to": 81040
+			},
+			"text": " skakar"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:21,040",
+				"to": "00:01:21,090"
+			},
+			"offsets": {
+				"from": 81040,
+				"to": 81090
+			},
+			"text": " av"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:21,090",
+				"to": "00:01:21,350"
+			},
+			"offsets": {
+				"from": 81090,
+				"to": 81350
+			},
+			"text": " sig"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:21,350",
+				"to": "00:01:21,860"
+			},
+			"offsets": {
+				"from": 81350,
+				"to": 81860
+			},
+			"text": " snön."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:22,240",
+				"to": "00:01:22,280"
+			},
+			"offsets": {
+				"from": 82240,
+				"to": 82280
+			},
+			"text": " Nu"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:22,280",
+				"to": "00:01:22,310"
+			},
+			"offsets": {
+				"from": 82280,
+				"to": 82310
+			},
+			"text": " har"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:22,310",
+				"to": "00:01:22,450"
+			},
+			"offsets": {
+				"from": 82310,
+				"to": 82450
+			},
+			"text": " du"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:22,450",
+				"to": "00:01:23,240"
+			},
+			"offsets": {
+				"from": 82450,
+				"to": 83240
+			},
+			"text": " vanten."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:23,700",
+				"to": "00:01:24,260"
+			},
+			"offsets": {
+				"from": 83700,
+				"to": 84260
+			},
+			"text": " Sådär!"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:24,500",
+				"to": "00:01:24,680"
+			},
+			"offsets": {
+				"from": 84500,
+				"to": 84680
+			},
+			"text": " Vanten"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:24,680",
+				"to": "00:01:24,900"
+			},
+			"offsets": {
+				"from": 84680,
+				"to": 84900
+			},
+			"text": " är"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:24,900",
+				"to": "00:01:24,960"
+			},
+			"offsets": {
+				"from": 84900,
+				"to": 84960
+			},
+			"text": " på"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:24,960",
+				"to": "00:01:25,480"
+			},
+			"offsets": {
+				"from": 84960,
+				"to": 85480
+			},
+			"text": " igen."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:25,780",
+				"to": "00:01:25,850"
+			},
+			"offsets": {
+				"from": 85780,
+				"to": 85850
+			},
+			"text": " Bra"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:25,850",
+				"to": "00:01:26,200"
+			},
+			"offsets": {
+				"from": 85850,
+				"to": 86200
+			},
+			"text": " jobbat"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:26,200",
+				"to": "00:01:27,020"
+			},
+			"offsets": {
+				"from": 86200,
+				"to": 87020
+			},
+			"text": " kaninen!"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:27,440",
+				"to": "00:01:27,440"
+			},
+			"offsets": {
+				"from": 87440,
+				"to": 87440
+			},
+			"text": " En"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:27,440",
+				"to": "00:01:28,100"
+			},
+			"offsets": {
+				"from": 87440,
+				"to": 88100
+			},
+			"text": " vante."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:28,500",
+				"to": "00:01:28,500"
+			},
+			"offsets": {
+				"from": 88500,
+				"to": 88500
+			},
+			"text": " Två"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:28,500",
+				"to": "00:01:29,320"
+			},
+			"offsets": {
+				"from": 88500,
+				"to": 89320
+			},
+			"text": " vantar."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:29,660",
+				"to": "00:01:29,720"
+			},
+			"offsets": {
+				"from": 89660,
+				"to": 89720
+			},
+			"text": " Båda"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:29,720",
+				"to": "00:01:30,280"
+			},
+			"offsets": {
+				"from": 89720,
+				"to": 90280
+			},
+			"text": " tassarna"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:30,280",
+				"to": "00:01:30,530"
+			},
+			"offsets": {
+				"from": 90280,
+				"to": 90530
+			},
+			"text": " är"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:30,530",
+				"to": "00:01:31,100"
+			},
+			"offsets": {
+				"from": 90530,
+				"to": 91100
+			},
+			"text": " varma."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:31,480",
+				"to": "00:01:31,550"
+			},
+			"offsets": {
+				"from": 91480,
+				"to": 91550
+			},
+			"text": " Vad"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:31,550",
+				"to": "00:01:31,610"
+			},
+			"offsets": {
+				"from": 91550,
+				"to": 91610
+			},
+			"text": " säger"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:31,610",
+				"to": "00:01:31,880"
+			},
+			"offsets": {
+				"from": 91610,
+				"to": 91880
+			},
+			"text": " du"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:31,880",
+				"to": "00:01:32,400"
+			},
+			"offsets": {
+				"from": 91880,
+				"to": 92400
+			},
+			"text": " kaninen?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:32,720",
+				"to": "00:01:32,790"
+			},
+			"offsets": {
+				"from": 92720,
+				"to": 92790
+			},
+			"text": " Dags"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:32,790",
+				"to": "00:01:32,850"
+			},
+			"offsets": {
+				"from": 92790,
+				"to": 92850
+			},
+			"text": " för"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:32,850",
+				"to": "00:01:33,040"
+			},
+			"offsets": {
+				"from": 92850,
+				"to": 93040
+			},
+			"text": " en"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:33,040",
+				"to": "00:01:33,300"
+			},
+			"offsets": {
+				"from": 93040,
+				"to": 93300
+			},
+			"text": " liten"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:33,300",
+				"to": "00:01:33,800"
+			},
+			"offsets": {
+				"from": 93300,
+				"to": 93800
+			},
+			"text": " paus?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:34,160",
+				"to": "00:01:34,230"
+			},
+			"offsets": {
+				"from": 94160,
+				"to": 94230
+			},
+			"text": " Ja,"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:34,230",
+				"to": "00:01:34,560"
+			},
+			"offsets": {
+				"from": 94230,
+				"to": 94560
+			},
+			"text": " en"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:34,560",
+				"to": "00:01:35,340"
+			},
+			"offsets": {
+				"from": 94560,
+				"to": 95340
+			},
+			"text": " fikapaus"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:35,340",
+				"to": "00:01:35,450"
+			},
+			"offsets": {
+				"from": 95340,
+				"to": 95450
+			},
+			"text": " i"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:35,450",
+				"to": "00:01:36,240"
+			},
+			"offsets": {
+				"from": 95450,
+				"to": 96240
+			},
+			"text": " snön."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:36,620",
+				"to": "00:01:36,690"
+			},
+			"offsets": {
+				"from": 96620,
+				"to": 96690
+			},
+			"text": " Kaninen"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:36,690",
+				"to": "00:01:37,020"
+			},
+			"offsets": {
+				"from": 96690,
+				"to": 97020
+			},
+			"text": " går"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:37,020",
+				"to": "00:01:37,490"
+			},
+			"offsets": {
+				"from": 97020,
+				"to": 97490
+			},
+			"text": " tillbaka"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:37,490",
+				"to": "00:01:37,620"
+			},
+			"offsets": {
+				"from": 97490,
+				"to": 97620
+			},
+			"text": " och"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:37,620",
+				"to": "00:01:38,000"
+			},
+			"offsets": {
+				"from": 97620,
+				"to": 98000
+			},
+			"text": " sätter"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:38,000",
+				"to": "00:01:38,210"
+			},
+			"offsets": {
+				"from": 98000,
+				"to": 98210
+			},
+			"text": " sig"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:38,210",
+				"to": "00:01:38,340"
+			},
+			"offsets": {
+				"from": 98210,
+				"to": 98340
+			},
+			"text": " på"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:38,340",
+				"to": "00:01:39,000"
+			},
+			"offsets": {
+				"from": 98340,
+				"to": 99000
+			},
+			"text": " pulkan."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:39,380",
+				"to": "00:01:39,380"
+			},
+			"offsets": {
+				"from": 99380,
+				"to": 99380
+			},
+			"text": " Men"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:39,380",
+				"to": "00:01:40,060"
+			},
+			"offsets": {
+				"from": 99380,
+				"to": 100060
+			},
+			"text": " titta!"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:40,400",
+				"to": "00:01:40,550"
+			},
+			"offsets": {
+				"from": 100400,
+				"to": 100550
+			},
+			"text": " Kritan"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:40,550",
+				"to": "00:01:40,960"
+			},
+			"offsets": {
+				"from": 100550,
+				"to": 100960
+			},
+			"text": " ritar"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:40,960",
+				"to": "00:01:41,580"
+			},
+			"offsets": {
+				"from": 100960,
+				"to": 101580
+			},
+			"text": " igen."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:42,000",
+				"to": "00:01:42,070"
+			},
+			"offsets": {
+				"from": 102000,
+				"to": 102070
+			},
+			"text": " Hmm,"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:42,070",
+				"to": "00:01:42,160"
+			},
+			"offsets": {
+				"from": 102070,
+				"to": 102160
+			},
+			"text": " vad"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:42,160",
+				"to": "00:01:42,450"
+			},
+			"offsets": {
+				"from": 102160,
+				"to": 102450
+			},
+			"text": " blir"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:42,450",
+				"to": "00:01:42,870"
+			},
+			"offsets": {
+				"from": 102450,
+				"to": 102870
+			},
+			"text": " det"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:42,870",
+				"to": "00:01:42,890"
+			},
+			"offsets": {
+				"from": 102870,
+				"to": 102890
+			},
+			"text": " den"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:42,890",
+				"to": "00:01:43,130"
+			},
+			"offsets": {
+				"from": 102890,
+				"to": 103130
+			},
+			"text": " här"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:43,130",
+				"to": "00:01:43,800"
+			},
+			"offsets": {
+				"from": 103130,
+				"to": 103800
+			},
+			"text": " gången?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:44,140",
+				"to": "00:01:44,160"
+			},
+			"offsets": {
+				"from": 104140,
+				"to": 104160
+			},
+			"text": " En"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:44,160",
+				"to": "00:01:44,880"
+			},
+			"offsets": {
+				"from": 104160,
+				"to": 104880
+			},
+			"text": " mugg!"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:44,880",
+				"to": "00:01:44,950"
+			},
+			"offsets": {
+				"from": 104880,
+				"to": 104950
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:01:44,950",
+				"to": "00:01:45,260"
+			},
+			"offsets": {
+				"from": 104950,
+				"to": 105260
+			},
+			"text": " Det"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:45,260",
+				"to": "00:01:45,750"
+			},
+			"offsets": {
+				"from": 105260,
+				"to": 105750
+			},
+			"text": " stiger"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:45,750",
+				"to": "00:01:45,860"
+			},
+			"offsets": {
+				"from": 105750,
+				"to": 105860
+			},
+			"text": " lite"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:45,860",
+				"to": "00:01:46,150"
+			},
+			"offsets": {
+				"from": 105860,
+				"to": 106150
+			},
+			"text": " ånga"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:46,150",
+				"to": "00:01:46,290"
+			},
+			"offsets": {
+				"from": 106150,
+				"to": 106290
+			},
+			"text": " ur"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:46,290",
+				"to": "00:01:46,800"
+			},
+			"offsets": {
+				"from": 106290,
+				"to": 106800
+			},
+			"text": " den."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:47,200",
+				"to": "00:01:47,310"
+			},
+			"offsets": {
+				"from": 107200,
+				"to": 107310
+			},
+			"text": " Muggen"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:47,310",
+				"to": "00:01:47,600"
+			},
+			"offsets": {
+				"from": 107310,
+				"to": 107600
+			},
+			"text": " är"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:47,600",
+				"to": "00:01:48,070"
+			},
+			"offsets": {
+				"from": 107600,
+				"to": 108070
+			},
+			"text": " full"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:48,070",
+				"to": "00:01:48,080"
+			},
+			"offsets": {
+				"from": 108070,
+				"to": 108080
+			},
+			"text": " med"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:48,080",
+				"to": "00:01:48,420"
+			},
+			"offsets": {
+				"from": 108080,
+				"to": 108420
+			},
+			"text": " varm"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:48,420",
+				"to": "00:01:49,320"
+			},
+			"offsets": {
+				"from": 108420,
+				"to": 109320
+			},
+			"text": " choklad."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:49,700",
+				"to": "00:01:49,900"
+			},
+			"offsets": {
+				"from": 109700,
+				"to": 109900
+			},
+			"text": " Varsågod"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:49,900",
+				"to": "00:01:50,700"
+			},
+			"offsets": {
+				"from": 109900,
+				"to": 110700
+			},
+			"text": " kaninen!"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:51,100",
+				"to": "00:01:51,170"
+			},
+			"offsets": {
+				"from": 111100,
+				"to": 111170
+			},
+			"text": " Tack"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:51,170",
+				"to": "00:01:51,980"
+			},
+			"offsets": {
+				"from": 111170,
+				"to": 111980
+			},
+			"text": " kritan!"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:52,380",
+				"to": "00:01:52,450"
+			},
+			"offsets": {
+				"from": 112380,
+				"to": 112450
+			},
+			"text": " Kaninen"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:52,450",
+				"to": "00:01:52,820"
+			},
+			"offsets": {
+				"from": 112450,
+				"to": 112820
+			},
+			"text": " håller"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:52,820",
+				"to": "00:01:53,250"
+			},
+			"offsets": {
+				"from": 112820,
+				"to": 113250
+			},
+			"text": " muggen"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:53,250",
+				"to": "00:01:53,590"
+			},
+			"offsets": {
+				"from": 113250,
+				"to": 113590
+			},
+			"text": " mellan"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:53,590",
+				"to": "00:01:54,340"
+			},
+			"offsets": {
+				"from": 113590,
+				"to": 114340
+			},
+			"text": " tassarna."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:54,800",
+				"to": "00:01:54,870"
+			},
+			"offsets": {
+				"from": 114800,
+				"to": 114870
+			},
+			"text": " Först"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:54,870",
+				"to": "00:01:55,220"
+			},
+			"offsets": {
+				"from": 114870,
+				"to": 115220
+			},
+			"text": " blåser"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:55,220",
+				"to": "00:01:55,780"
+			},
+			"offsets": {
+				"from": 115220,
+				"to": 115780
+			},
+			"text": " kaninen"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:55,780",
+				"to": "00:01:56,360"
+			},
+			"offsets": {
+				"from": 115780,
+				"to": 116360
+			},
+			"text": " lite."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:56,840",
+				"to": "00:01:56,910"
+			},
+			"offsets": {
+				"from": 116840,
+				"to": 116910
+			},
+			"text": " Sedan"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:56,910",
+				"to": "00:01:56,940"
+			},
+			"offsets": {
+				"from": 116910,
+				"to": 116940
+			},
+			"text": " en"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:56,940",
+				"to": "00:01:57,350"
+			},
+			"offsets": {
+				"from": 116940,
+				"to": 117350
+			},
+			"text": " liten"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:57,350",
+				"to": "00:01:58,060"
+			},
+			"offsets": {
+				"from": 117350,
+				"to": 118060
+			},
+			"text": " klunk."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:58,500",
+				"to": "00:01:58,590"
+			},
+			"offsets": {
+				"from": 118500,
+				"to": 118590
+			},
+			"text": " Hmm,"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:58,590",
+				"to": "00:01:59,010"
+			},
+			"offsets": {
+				"from": 118590,
+				"to": 119010
+			},
+			"text": " gott"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:59,010",
+				"to": "00:01:59,370"
+			},
+			"offsets": {
+				"from": 119010,
+				"to": 119370
+			},
+			"text": " med"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:59,370",
+				"to": "00:01:59,750"
+			},
+			"offsets": {
+				"from": 119370,
+				"to": 119750
+			},
+			"text": " varm"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:59,750",
+				"to": "00:02:00,860"
+			},
+			"offsets": {
+				"from": 119750,
+				"to": 120860
+			},
+			"text": " choklad."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:01,240",
+				"to": "00:02:01,420"
+			},
+			"offsets": {
+				"from": 121240,
+				"to": 121420
+			},
+			"text": " Kaninen"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:01,420",
+				"to": "00:02:02,110"
+			},
+			"offsets": {
+				"from": 121420,
+				"to": 122110
+			},
+			"text": " sänker"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:02,110",
+				"to": "00:02:02,380"
+			},
+			"offsets": {
+				"from": 122110,
+				"to": 122380
+			},
+			"text": " muggen"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:02,380",
+				"to": "00:02:02,620"
+			},
+			"offsets": {
+				"from": 122380,
+				"to": 122620
+			},
+			"text": " och"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:02,620",
+				"to": "00:02:03,100"
+			},
+			"offsets": {
+				"from": 122620,
+				"to": 123100
+			},
+			"text": " suckar"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:03,100",
+				"to": "00:02:03,740"
+			},
+			"offsets": {
+				"from": 123100,
+				"to": 123740
+			},
+			"text": " nöjt."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:04,140",
+				"to": "00:02:04,210"
+			},
+			"offsets": {
+				"from": 124140,
+				"to": 124210
+			},
+			"text": " Hör"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:04,210",
+				"to": "00:02:04,520"
+			},
+			"offsets": {
+				"from": 124210,
+				"to": 124520
+			},
+			"text": " du?"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:04,820",
+				"to": "00:02:04,890"
+			},
+			"offsets": {
+				"from": 124820,
+				"to": 124890
+			},
+			"text": " Fågen"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:04,890",
+				"to": "00:02:05,250"
+			},
+			"offsets": {
+				"from": 124890,
+				"to": 125250
+			},
+			"text": " piper"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:05,250",
+				"to": "00:02:05,800"
+			},
+			"offsets": {
+				"from": 125250,
+				"to": 125800
+			},
+			"text": " igen."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:06,200",
+				"to": "00:02:06,250"
+			},
+			"offsets": {
+				"from": 126200,
+				"to": 126250
+			},
+			"text": " En"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:06,250",
+				"to": "00:02:06,680"
+			},
+			"offsets": {
+				"from": 126250,
+				"to": 126680
+			},
+			"text": " fikapaus"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:06,680",
+				"to": "00:02:07,040"
+			},
+			"offsets": {
+				"from": 126680,
+				"to": 127040
+			},
+			"text": " med"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:07,040",
+				"to": "00:02:07,960"
+			},
+			"offsets": {
+				"from": 127040,
+				"to": 127960
+			},
+			"text": " sällskap."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:08,320",
+				"to": "00:02:08,680"
+			},
+			"offsets": {
+				"from": 128320,
+				"to": 128680
+			},
+			"text": " Titta!"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:09,080",
+				"to": "00:02:09,150"
+			},
+			"offsets": {
+				"from": 129080,
+				"to": 129150
+			},
+			"text": " Kritan"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:09,150",
+				"to": "00:02:09,560"
+			},
+			"offsets": {
+				"from": 129150,
+				"to": 129560
+			},
+			"text": " ritar"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:09,560",
+				"to": "00:02:09,950"
+			},
+			"offsets": {
+				"from": 129560,
+				"to": 129950
+			},
+			"text": " lite"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:09,950",
+				"to": "00:02:10,820"
+			},
+			"offsets": {
+				"from": 129950,
+				"to": 130820
+			},
+			"text": " fågelmat."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:10,820",
+				"to": "00:02:11,000"
+			},
+			"offsets": {
+				"from": 130820,
+				"to": 131000
+			},
+			"text": " En"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:11,000",
+				"to": "00:02:11,720"
+			},
+			"offsets": {
+				"from": 131000,
+				"to": 131720
+			},
+			"text": " fikapaus"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:11,720",
+				"to": "00:02:11,990"
+			},
+			"offsets": {
+				"from": 131720,
+				"to": 131990
+			},
+			"text": " med"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:11,990",
+				"to": "00:02:13,020"
+			},
+			"offsets": {
+				"from": 131990,
+				"to": 133020
+			},
+			"text": " sällskap."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:13,360",
+				"to": "00:02:13,360"
+			},
+			"offsets": {
+				"from": 133360,
+				"to": 133360
+			},
+			"text": " Det"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:13,360",
+				"to": "00:02:13,410"
+			},
+			"offsets": {
+				"from": 133360,
+				"to": 133410
+			},
+			"text": " är"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:13,410",
+				"to": "00:02:13,760"
+			},
+			"offsets": {
+				"from": 133410,
+				"to": 133760
+			},
+			"text": " dags"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:13,760",
+				"to": "00:02:13,810"
+			},
+			"offsets": {
+				"from": 133760,
+				"to": 133810
+			},
+			"text": " att"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:13,810",
+				"to": "00:02:14,210"
+			},
+			"offsets": {
+				"from": 133810,
+				"to": 134210
+			},
+			"text": " säga"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:14,210",
+				"to": "00:02:14,270"
+			},
+			"offsets": {
+				"from": 134210,
+				"to": 134270
+			},
+			"text": " hej"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:14,270",
+				"to": "00:02:14,680"
+			},
+			"offsets": {
+				"from": 134270,
+				"to": 134680
+			},
+			"text": " då."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:14,880",
+				"to": "00:02:14,950"
+			},
+			"offsets": {
+				"from": 134880,
+				"to": 134950
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:02:14,950",
+				"to": "00:02:15,100"
+			},
+			"offsets": {
+				"from": 134950,
+				"to": 135100
+			},
+			"text": " Hej"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:15,100",
+				"to": "00:02:15,280"
+			},
+			"offsets": {
+				"from": 135100,
+				"to": 135280
+			},
+			"text": " då"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:15,280",
+				"to": "00:02:15,740"
+			},
+			"offsets": {
+				"from": 135280,
+				"to": 135740
+			},
+			"text": " lilla"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:15,740",
+				"to": "00:02:16,280"
+			},
+			"offsets": {
+				"from": 135740,
+				"to": 136280
+			},
+			"text": " fågeln."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:16,660",
+				"to": "00:02:16,730"
+			},
+			"offsets": {
+				"from": 136660,
+				"to": 136730
+			},
+			"text": " Hej"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:16,730",
+				"to": "00:02:16,780"
+			},
+			"offsets": {
+				"from": 136730,
+				"to": 136780
+			},
+			"text": " då"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:16,780",
+				"to": "00:02:17,680"
+			},
+			"offsets": {
+				"from": 136780,
+				"to": 137680
+			},
+			"text": " trädet."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:18,080",
+				"to": "00:02:18,130"
+			},
+			"offsets": {
+				"from": 138080,
+				"to": 138130
+			},
+			"text": " Hej"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:18,130",
+				"to": "00:02:18,150"
+			},
+			"offsets": {
+				"from": 138130,
+				"to": 138150
+			},
+			"text": " då"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:18,150",
+				"to": "00:02:18,940"
+			},
+			"offsets": {
+				"from": 138150,
+				"to": 138940
+			},
+			"text": " kritab."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:19,220",
+				"to": "00:02:19,290"
+			},
+			"offsets": {
+				"from": 139220,
+				"to": 139290
+			},
+			"text": " Tack"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:19,290",
+				"to": "00:02:19,390"
+			},
+			"offsets": {
+				"from": 139290,
+				"to": 139390
+			},
+			"text": " för"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:19,390",
+				"to": "00:02:20,060"
+			},
+			"offsets": {
+				"from": 139390,
+				"to": 140060
+			},
+			"text": " hjälpen."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:20,460",
+				"to": "00:02:20,510"
+			},
+			"offsets": {
+				"from": 140460,
+				"to": 140510
+			},
+			"text": " Hej"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:20,510",
+				"to": "00:02:20,530"
+			},
+			"offsets": {
+				"from": 140510,
+				"to": 140530
+			},
+			"text": " då"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:20,530",
+				"to": "00:02:21,340"
+			},
+			"offsets": {
+				"from": 140530,
+				"to": 141340
+			},
+			"text": " pulkan."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:21,840",
+				"to": "00:02:21,870"
+			},
+			"offsets": {
+				"from": 141840,
+				"to": 141870
+			},
+			"text": " Och"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:21,870",
+				"to": "00:02:21,970"
+			},
+			"offsets": {
+				"from": 141870,
+				"to": 141970
+			},
+			"text": " hej"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:21,970",
+				"to": "00:02:22,240"
+			},
+			"offsets": {
+				"from": 141970,
+				"to": 142240
+			},
+			"text": " då"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:22,240",
+				"to": "00:02:23,300"
+			},
+			"offsets": {
+				"from": 142240,
+				"to": 143300
+			},
+			"text": " kaninen."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:23,960",
+				"to": "00:02:23,960"
+			},
+			"offsets": {
+				"from": 143960,
+				"to": 143960
+			},
+			"text": " Nu"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:23,960",
+				"to": "00:02:24,110"
+			},
+			"offsets": {
+				"from": 143960,
+				"to": 144110
+			},
+			"text": " stänger"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:24,110",
+				"to": "00:02:24,360"
+			},
+			"offsets": {
+				"from": 144110,
+				"to": 144360
+			},
+			"text": " vi"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:24,360",
+				"to": "00:02:25,040"
+			},
+			"offsets": {
+				"from": 144360,
+				"to": 145040
+			},
+			"text": " boken."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:25,600",
+				"to": "00:02:25,660"
+			},
+			"offsets": {
+				"from": 145600,
+				"to": 145660
+			},
+			"text": " Hej"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:25,660",
+				"to": "00:02:26,040"
+			},
+			"offsets": {
+				"from": 145660,
+				"to": 146040
+			},
+			"text": " då!"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:26,380",
+				"to": "00:02:26,440"
+			},
+			"offsets": {
+				"from": 146380,
+				"to": 146440
+			},
+			"text": " Vi"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:26,440",
+				"to": "00:02:26,450"
+			},
+			"offsets": {
+				"from": 146440,
+				"to": 146450
+			},
+			"text": " ses"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:26,450",
+				"to": "00:02:27,100"
+			},
+			"offsets": {
+				"from": 146450,
+				"to": 147100
+			},
+			"text": " snart!"
+		}
+	]
+}
