@@ -129,7 +129,7 @@ const K_HEL = [1, 960, 540], K_HEL_LEK = [1, WW - 960, 540], K_LEK2 = [1.8, ST[0
 const T_FOLJ = [3.3, 6.9], foljKam = T => { const m = del(T_FOLJ[0], T_FOLJ[1], T); return [lerp(2.0, 1.1, m), lerp(ST1[0] - 55, 1100, m), lerp(705, 560, m)]; };
 const HALV = ([x, fot], dx = 0) => [1.6, x + dx, fot - 200];
 const NARA = ([x, fot], dy = 0) => [2.4, x, fot - 250 + dy];
-const POTTAKAM = (z = 1.9, dy = 0) => [z, POTTA[0] + 40, GOLV - 190 + dy];
+const POTTAKAM = (z = 1.9, dy = -45) => [z, POTTA[0] + 40, GOLV - 190 + dy];
 const ANS = (pos, sitter = false) => () => { const [x, y] = iFig(pos, [512, 440]); return [2.6, x, y + (sitter ? 24 : 0)]; };
 const NARA_BOK = () => [3.0, ...iFig(B_POTTA, [512, 520])];
 const K_FLIK = [2.4, RULLE[0] - 10, GOLV - 170];   // närbild på rullen på pallen
@@ -303,9 +303,17 @@ const vick = (tl, a, b, per = 0.8, amp = 1) => { const e = amp * del(a, a + 0.2,
 // ett lugnt skutt från a till b (fötterna), landar vid t1
 function skutt(a, b, tl, t1, d = 0.45, h = 60) {
   const u = kl((tl - (t1 - d)) / d);
+  if (u > 0 && u < 1) LUFT_U = u;   // läses av lage(): luftposen (luftPose) läggs på alla skutt
   const x = 0.75 * u + 0.25 * mjuk(u);   // jämn fart i luften (bara lite mjukt i ändarna), så att bågen inte får hörn (Sanna 28/11: "jumping looks a bit jagged")
   return { pos: [lerp(a[0], b[0], x), lerp(a[1], b[1], x) - h * Math.sin(Math.PI * u)], luft: u > 0 && u < 1, u,
     strack: -0.06 * bump(t1 - d - 0.2, t1 - d + 0.02, tl) + 0.04 * Math.sin(Math.PI * u) * (u > 0 && u < 1 ? 1 : 0) - 0.05 * bump(t1 - 0.02, t1 + 0.28, tl) };
+}
+// i luften (som riggens hoppa i rigg-motor.js, mindre): fötterna dras upp, armarna lyfts lite, öronen släpar efter farten
+// (uppåt vid avstampet, nedåt före landningen). Allt mjukas in och ut i ändarna, så att avstamp och landning blir rena (Sanna 28/11: "polish walking and jump")
+let LUFT_U = null;
+function luftPose(p, u) {
+  const k = mjuk(kl(u / 0.15)) * mjuk(kl((1 - u) / 0.15)), s = Math.sin(Math.PI * u), ora = -12 * (1 - 2 * u) * k;
+  return { ...p, armar: (p.armar || [0, 0]).map(a => a + 12 * s * k), benY: (p.benY || [0, 0]).map(b => b - 22 * k), oron: (p.oron || [0, 0]).map(o => o + ora) };
 }
 // flera skutt i rad: pts = platser, lands = när varje skutt landar
 // Nästa skutt tar över när dess avstamp börjar (förut 0,3 s efter förra landningen: tätt efter varandra stod figuren still
@@ -343,7 +351,7 @@ function rulleNu(t) {
 }
 // pottan: { pos: [x, fot] | 'tass', rot, lager }
 function pottaNu(t) {
-  if (t < s_('7') + 1.0) return { pos: POTTA, lager: 'bak' };
+  if (t < s_('7') + 1.45) return { pos: POTTA, lager: 'bak' };   // framför kaninen först när den är över pottan i sista skuttet
   const s = s_('23');
   if (t < s + 0.2) return { pos: POTTA };
   if (t < s + 2.7) {
@@ -418,7 +426,7 @@ const RS = {
   '4': (tl, d) => { const v = vick(tl, 0.1, 3.0, 0.5);
     return { kam: NARA(ST1, 20), pos: [ST1[0] + v.dx, ST1[1] + v.dy], f: F('kawaii', { titt: [0, -4] }), p: P({ luta: v.luta, oron: [-12, -12] }) }; },
   // nickar, tittar mot pottan, skuttar runt bollen till dess högra sida
-  '4b': (tl, d) => { const h = hoppa(tl, [ST1, [2525, GOLV], [2280, GOLV], [2035, GOLV], STA2], [3.8, 4.3, 4.8, 5.3], 0.42, 55), puff = bump(2.95, 3.4, tl);
+  '4b': (tl, d) => { const h = hoppa(tl, [ST1, [2525, GOLV], [2280, GOLV], [2035, GOLV], STA2], [3.8, 4.3, 4.8, 5.3], 0.42, 68), puff = bump(2.95, 3.4, tl);
     let [f, p] = nick(F('glad', { titt: [-14 * del(1.2, 1.6, tl), 4] }), P({ rikt: -0.3 * del(1.2, 1.6, tl) - 0.25 * del(2.6, 2.9, tl), luta: -7 * puff, strack: h.strack, svans: vipp(tl, 0.1, 1.2) }), tl - 0.1, 1.0);
     return { kam: foljKam(tl), folj: true, pos: [h.pos[0] - 8 * puff, h.pos[1]], luft: h.luft, f, p }; },
   // puffar bollen med foten till pottan; närbild bollen vid pottan
@@ -427,12 +435,10 @@ const RS = {
   '6': (tl, d) => { const ja = 0.3 + LN(12) + 0.25, [f, p] = nick(F(tl < ja ? 'nyfiken' : 'glad', { titt: [-14, lerp(10, 4, del(0.8, 1.3, tl))] }), P({ rikt: -0.4, svans: vipp(tl, ja, 1.4) }), tl - ja);
     return { kam: [1.6, 1480, 705], pos: STA2, f, p }; },
   // skuttar till pottan (över bollen) och sätter sig
-  '7': (tl, d) => { const h = hoppa(tl, [STA2, [1560, GOLV], B_POTTA], [0.65, 1.15], [0.42, 0.5], [60, 110]), sit = del(0.85, 1.2, tl);
-    return { kam: K_HEL, pos: h.pos, luft: h.luft, f: F('glad', { titt: [-10 * (1 - sit), 0] }), p: L.blandaPose(P({ rikt: -0.4, strack: h.strack }), SIT(), sit) }; },
+  // tre jämna skutt framför toaletten (förut ett långt språng på 560 px över den, Sanna 28/11), sist ett högre skutt ner i pottan
+  '7': (tl, d) => { const h = hoppa(tl, [STA2, [1560, GOLV], [1330, GOLV], B_POTTA], [0.6, 1.1, 1.75], [0.4, 0.4, 0.5], [45, 45, 130]), sit = del(1.5, 1.9, tl);
+    return { kam: [1, 1080, 540], pos: h.pos, luft: h.luft, f: F('glad', { titt: [-10 * (1 - sit), 0] }), p: L.blandaPose(P({ rikt: -0.4, strack: h.strack }), SIT(), sit) }; },
 
-  // vänta, vänta – första gången
-  '8': (tl, d) => { const inget = 0.8 + 1.25, u = del(inget, inget + 0.5, tl);
-    return { kam: POTTAKAM(), pos: B_POTTA, f: F(tl < inget ? 'lyssnar' : 'nyfiken', { titt: [0, tl < 0.6 ? 12 : 0] }), p: SIT({ oron: [lerp(-12, 12, u), lerp(-12, 12, u)] }) }; },
   '8r': (tl, d) => ({ kam: POTTAKAM(2.7, -60), pos: B_POTTA, f: F('nyfiken'), p: SIT({ oron: [-10, 4], luta: 3 * del(0, 0.4, tl) }) }),
   // tittar mot bollen, lyfter sig lite och sätter sig igen, öronen på sned
   '9': (tl, d) => { const l = bump(1.0, 2.2, tl);
@@ -536,11 +542,13 @@ const RS = {
 
 function lage(t) {
   let i = RAD.findIndex(r => t < r.s + r.d); if (i < 0) i = RAD.length - 1;
-  const r = RAD[i], tl = t - r.s, st = RS[r.id](tl, r.d);
+  LUFT_U = null;
+  const r = RAD[i], tl = t - r.s, st = RS[r.id](tl, r.d), lu = LUFT_U;
   if (i > 0 && st.f) {   // ansikte och pose blandas mjukt in från förra radens slut (0,45 s)
     const fr = RAD[i - 1], f0 = RS[fr.id](fr.d, fr.d), gb = del(0, 0.45, tl);
     if (f0.f && gb < 1) { st.f = L.blanda(f0.f, st.f, gb); st.p = L.blandaPose(f0.p, st.p, gb); }
   }
+  if (st.luft && lu != null && st.p) st.p = luftPose(st.p, lu);
   return { ...st, id: r.id, tl, d: r.d };
 }
 

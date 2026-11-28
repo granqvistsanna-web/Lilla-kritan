@@ -32,7 +32,7 @@ const server = createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': TYP[extname(fil)] || 'application/octet-stream' }); res.end(data); }
   catch { console.error('saknas:', req.url); res.writeHead(404); res.end(); }
 }).listen(0);
-const url = `http://localhost:${server.address().port}/${relative(ROT, dir)}/index.html${EN ? '?en' : ''}`;
+const url = `http://localhost:${server.address().port}/${relative(ROT, dir)}/index.html${EN ? '?en' : ''}${(q => q ? (EN ? '&' : '?') + q : '')(new URLSearchParams(Object.entries({ mini: process.env.MINI, stor: process.env.STOR }).filter(([, v]) => v)).toString())}`;   // MINI=0.4: stillbildsprov av muggens storlek i 055
 
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: VY });

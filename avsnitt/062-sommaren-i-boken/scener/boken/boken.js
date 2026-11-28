@@ -137,7 +137,7 @@ if (LUFT) {
 }   // ?prov=l: dammen lite mindre (Sanna 28/11), bladen ryms fortfarande
 // runda 8 (2:02 "avoid overlap with leaf when grodan badar"): blad 1 och badet isär, och simvarvet smalare (se grodPos)
 const BLADPOS = { 1: LUFT ? [-0.32, 0.1] : [-0.24, 0.08], 2: LUFT ? [0.4, -0.02] : [0.45, -0.07],   // ?prov=l: blad 2 lite inåt, inte under den upphöjda kanten
-  3: BLOM ? [0.76, -0.2] : [0.79, 0.04], bad: LUFT ? [0.04, -0.02] : [0.1, 0.0], kant3: [0.6, -0.06], sand: [-0.36, 0.62] };   // sand: bredvid hinken (utkast B)   // 3 = stranden vid blommorna, bad = mitt i dammen
+  3: BLOM ? [0.76, -0.2] : [0.79, 0.04], bad: LUFT ? [0.04, -0.02] : [0.1, 0.0], kant3: [0.6, -0.06], sand: [-0.36, 0.62], sand0: [-0.12, 0.62] };   // sand0: där hon landar i rad 22 (runda 9), sedan går hon med hinken till sand   // sand: bredvid hinken (utkast B)   // 3 = stranden vid blommorna, bad = mitt i dammen
 platt(BLAD, 0.3, ...BLADPOS[1], undefined, SIDA + 0.003); platt(BLAD, 0.3, ...BLADPOS[2], undefined, SIDA + 0.003);
 // runda 7: stenen flyttad från äppelträdets fot (trädet borta) till högra foten på trädet längst till vänster
 // runda 6: näckrosen in från bildens underkant, vass 1 ut ur dammens kant (stod i den); stenen vid (−0,52, −0,45) hamnade bakom vass 2, så den står kvar
@@ -192,7 +192,9 @@ const HH = HINKEN.h, HW = HH * 290 / 404, hpx = (px, py) => v3((px / 290 - 0.5) 
 const SPADE_MITT = [SPADE_RUTA[0] + SPADE_RUTA[2] / 2, SPADE_RUTA[1] + SPADE_RUTA[3] / 2];
 const SPADEKORT = (() => { const g = new THREE.PlaneGeometry(SPADE_RUTA[2] * HH / 404, SPADE_RUTA[3] * HH / 404), map = tex(SPADE_C);
   const m = skugga(new THREE.Mesh(g, urklipp(map))); m.customDepthMaterial = djup(map); m.position.copy(hpx(203.5 + SPADE_MITT[0], 103.6 + SPADE_MITT[1])).setZ(-0.003); HINKEN.m.add(m); return m; })();
-const SPADE_VILA = SPADEKORT.position.clone();
+// runda 9 (Sanna 28/11 "place spade in front of hink too"): spaden står lutad mot hinkens framsida, hela spaden syns, i början och när den läggs tillbaka
+const SPADE_VILA = hpx(232, 262).setZ(0.012), SPADE_VILA_V = 0.42; SPADEKORT.position.copy(SPADE_VILA); SPADEKORT.rotation.z = SPADE_VILA_V;
+const HINK_Y = HINKEN.m.position.y, HINK_START = [HINKEN.x + BLADPOS.sand0[0] - BLADPOS.sand[0], HINKEN.z];   // runda 9: hinken står först till vänster om där grodan landar
 const SANDKULLE = (() => { const w = 220, h = 90, c = duk(w, h), x = c.getContext('2d'), form = r => { x.beginPath(); x.ellipse(110, 70, 100 - r, 62 - r, 0, Math.PI, 0); x.ellipse(110, 70, 100 - r, 14 - r, 0, 0, Math.PI); };
   x.fillStyle = '#9A7436'; form(0); x.fill();
   const g = duk(w, h); kritYta(g.getContext('2d'), w, h, '#E9C877', '#F4DC9C', '#D2AA5A', 0.7);
@@ -352,17 +354,19 @@ const HOPP = [
   // utkast B: över bladen till sandhörnet (rad 22)
   { t0: S('22') + 0.1, t1: S('22') + 0.6, fran: BLADPOS[3], till: BLADPOS[2], h: 0.1 },
   { t0: S('22') + 0.75, t1: S('22') + 1.45, fran: BLADPOS[2], till: BLADPOS[1], h: 0.16 },
-  { t0: S('22') + 1.6, t1: S('22') + 2.3, fran: BLADPOS[1], till: BLADPOS.sand, h: 0.14 },
+  { t0: S('22') + 1.6, t1: S('22') + 2.3, fran: BLADPOS[1], till: BLADPOS.sand0, h: 0.14 },   // runda 9: landar till höger om hinken
 ];
 // runda 8 (Sanna 28/11, 2:33 "better rig and walking for frog"): från dammkanten går hon till blommorna med riggens gångcykel (L.steg, som 065)
 const GA = { t0: S('20') + 1.05, t1: S('20') + 2.45, fran: BLADPOS.kant3, till: BLADPOS[3], h: 0, ga: true };
+// runda 9: med hinken i handen till sandhögen (rad 22c), samma gångcykel
+const GA2 = { t0: S('22c') + 0.5, t1: S('22c') + 2.45, fran: BLADPOS.sand0, till: BLADPOS.sand, h: 0, ga: true };
 // utkast A: grodan simmar ett varv i dammen (rad 15c) och plaskar med händerna (rad 15d, på "Plask, plask, plask!")
 const SIM = [S('15c') + 0.3, S('15c') + 0.3 + 0.4 + LN(47) + 1.4], PLASK3 = [0, 1, 2].map(i => S('15d') + RR['15d'].malin[1][1] + 0.1 + i * LN(49) / 3);
 // simtagen bryter ytan: armarna 45 ± 38° (förut 18 ± 18, under vattnet; QA 28/11 R1)
 const simU = t => k01((t - SIM[0]) / (SIM[1] - SIM[0]));
 function grodPos(t) {
   let [x, z] = BLADPOS[1], y = 0;
-  for (const H of [...HOPP.slice(0, 3), GA, ...HOPP.slice(3)]) { if (t >= H.t1) [x, z] = H.till; else if (t >= H.t0) { const u = (t - H.t0) / (H.t1 - H.t0), m = H.ga ? 0.15 * u + 0.85 * mjuk(u) : mjuk(u);
+  for (const H of [...HOPP.slice(0, 3), GA, ...HOPP.slice(3), GA2]) { if (t >= H.t1) [x, z] = H.till; else if (t >= H.t0) { const u = (t - H.t0) / (H.t1 - H.t0), m = H.ga ? 0.15 * u + 0.85 * mjuk(u) : mjuk(u);
     x = lerp(H.fran[0], H.till[0], m); z = lerp(H.fran[1], H.till[1], m); y = H.h * Math.sin(Math.PI * u); } }
   for (const K of SKUTT) { const u = (t - K.t0) / K.d; if (u > 0 && u < 1) y += K.h * Math.sin(Math.PI * u); }
   { const u = mjuk(simU(t)) * 2 * Math.PI; x += (LUFT ? 0.06 : 0.13) * Math.sin(u); z -= 0.06 * (1 - Math.cos(u)); }   // runda 8: smalare, inte in under bladen   // ett varv, tillbaka där hon började
@@ -381,14 +385,17 @@ const SJUNK = BAD === 4 ? 300 : BAD === 3 ? 0 : BAD === 2 ? 170 : 250, VATTEN = 
 const sjunk = t => (SJUNK * (1 - 0.3 * bump(SIM[0] - 0.4, PLASK3[2] + 0.7, t, 0.5)) + (BAD === 4 ? 10 * Math.sin(t * 2.2) : 0)) * mjuk((t - PLASK - 0.05) / 0.7) * (1 - (BAD === 4 ? mjuk((t - HOPP[1].t0 + 0.2) / 0.32) : mjuk((t - (HOPP[1].t0 - 0.75)) / 0.45)));   // bad 4: upp ur vattnet i själva hoppet, aldrig stående på vattnet
 const GLIDA = [S('11') + 0.1, S('11') + 0.9], MUMS = S('11') + 0.6 + 2.1, KON_UT = S('13') + 3.3;   // KON_UT: allt är uppätet, handen tom när sista tuggan är klar (3,3, förut 3,5: vita kantbitar, QA 28/11 F6)   // glassen till handen, tuggan på "Mums", struten släpps
 // grodan lägger spaden i hinken när slottet står (storyboarden 22g), sedan klappar hon (QA 28/11 F5); riggens klapp möts vid 1, 1,5 och 2 s
-const SPADE_HEM = [UPP_SLOTT + 0.45, UPP_SLOTT + 1.05], KLAPP = SPADE_HEM[1] - 0.45;
-// utkast B: spaden ur hinken till handen, skoporna, hinken som vänds över sandhögen och lyfts på "lyft!"
-const SPADE_TA = [S('22c') + 0.1, S('22c') + 0.8];
-const SKOPA = [[S('22c') + 0.9, 0.9], [S('22c') + 2.0, 0.9], [S('22f') + 0.05, 0.7]];   // [start, längd]: armen upp över hinken, sanden faller i
+// runda 9 (3:10 "a bit slower"): spaden läggs framför hinken senare och lugnare, klappen efter
+const SPADE_HEM = [UPP_SLOTT + 0.85, UPP_SLOTT + 1.65], KLAPP = UPP_SLOTT + 1.2;
+// runda 9 (Sanna 28/11 "frog can carry hink and go to sand to gräva a bit more"): grodan tar hinken i vänster hand (BAR[0]–[1]), går
+// till sandhögen (GA2) och ställer ner den (BAR[2]–[3]) på hinkens plats; sedan spaden ur hinken och fyra skopor ur högen
+const BAR = [S('22c') + 0.1, S('22c') + 0.5, S('22c') + 2.45, S('22c') + 2.85];
+const SPADE_TA = [S('22c') + 2.95, S('22c') + 3.65];
+const SKOPA = [...[0, 1, 2, 3].map(k => [S('22c') + 3.9 + k, 0.95]), [S('22f') + 0.05, 0.7]];   // [start, längd]: spaden ner i högen, upp över hinken, sanden faller i
 const HINKFLYG = [S('22d') + 0.25, S('22f') + 0.8].map((f0, i) => { const id = ['22d', '22f'][i], n = [54, 56][i], land = f0 + 0.9;
   const lyft = Math.max(land + 0.35, S(id) + RR[id].malin[0][1] + LN(n) - 0.25); return { f0, land, lyft, tx: TORN_X[i], ut: lyft + 0.45, hem: lyft + 1.35 }; });
 const klar = i => SKOPA[i][0] + 0.75 * SKOPA[i][1];   // sanden har fallit i hinken
-const sandFyll = t => t < HINKFLYG[0].land ? (t > klar(0)) * 0.55 + (t > klar(1)) * 0.45 : t < HINKFLYG[1].land ? (t > klar(2)) * 1 : 0;
+const sandFyll = t => t < HINKFLYG[0].land ? [0, 1, 2, 3].reduce((a, i) => a + (t > klar(i)) * 0.25, 0) : t < HINKFLYG[1].land ? (t > klar(4)) * 1 : 0;
 function vink(f, p, tl, d, stor = false) {   // armen bakom kroppen, snett upp och ut förbi kanten (som grodans testfilm, lugnare takt)
   if (tl < 0 || tl > d) return [f, p];
   // hej då (stor): armen högre och tydligare vift, så att vinkningen syns i halvbilden (Sanna 27/11 "wave good bye")
@@ -508,8 +515,14 @@ function grodan(t) {
     case '22b': f = { ...f, titt: [0, 0] }; [f, p] = nick(f, p, tl - (SVAR('22b', 51) - r.s + 0.2)); break;
     case '22c': case '22d': case '22e': case '22f': {
       p.rikt = -0.35;
+      // runda 9: bär hinken (vänster arm lite ut, hon lutar åt hinken), går med riggens gångcykel
+      const bar = bump(BAR[0], BAR[3], t, 0.3), g = bump(GA2.t0, GA2.t1, t, 0.25);
+      p.armar = [p.armar[0] + 18 * bar, p.armar[1]]; p.luta = (p.luta || 0) + 3 * bar - 4 * (bump(BAR[0], BAR[1] + 0.1, t, 0.15) + bump(BAR[2] - 0.1, BAR[3], t, 0.15));   // böjer sig när hon tar och ställer ner hinken
+      if (g > 0) { const [, ps] = L.steg(t, 0.5 * g, -g); p = { ...p, ...ps, armar: [p.armar[0], lerp(p.armar[1], ps.armar?.[1] ?? p.armar[1], g)] }; f = { ...f, titt: [-6 * g, 2] }; }
       const ta = bump(SPADE_TA[0], SPADE_TA[1] + 0.1, t, 0.25); p.armar = [p.armar[0] + 30 * ta, p.armar[1]];   // tar spaden ur hinken
-      for (const [a, d] of SKOPA) { const u = (t - a) / d; if (u > 0 && u < 1) { p.armar = [p.armar[0] + 42 * Math.sin(Math.PI * u), p.armar[1]]; p.luta = (p.luta || 0) - 3 * Math.sin(Math.PI * u); } }
+      // gräver: spaden ner i högen (armen ner och ut, hon lutar sig mot högen), sedan upp över hinken
+      for (const [a, d] of SKOPA) { const u = (t - a) / d; if (u > 0 && u < 1) { const ner = Math.sin(Math.PI * k01(u / 0.45)), upp = Math.sin(Math.PI * k01((u - 0.35) / 0.65));
+        p.armar = [p.armar[0] - 14 * ner + 46 * upp, p.armar[1] + 8 * ner]; p.luta = (p.luta || 0) - 7 * ner - 3 * upp; } }
       for (const F of HINKFLYG) { const k = bump(F.f0, F.land, t, 0.3) + bump(F.lyft - 0.1, F.ut + 0.1, t, 0.15);   // lyfter med i luften
         p.armar = [p.armar[0] + 30 * k, p.armar[1] + 30 * k]; f = L.blanda(f, 'jatteglad', mjuk((t - F.lyft) / 0.3) * (1 - mjuk((t - F.hem) / 0.5))); }
       if (id === '22e') p.rikt = -0.5;
@@ -565,7 +578,14 @@ function bygge(t) {
   // hinken: lyfts i en båge (först i sidled, sedan bakåt, så att den aldrig går genom grodan eller sandhögen), vänds upp och ner och
   // landar med öppningen på sandhögens topp framför tornets plats; lyfts rakt upp på "lyft!" och flyger tillbaka
   const hm = HINKEN.m, F = HINKFLYG.find(F => t >= F.f0 && t < F.hem), C0 = v3(HINKEN.x, SIDA + HH / 2, HINKEN.z), yr = HH * (404 - 150) / 404;
-  if (!F) { hm.rotation.z = 0; hm.position.x = HINKEN.x; hm.position.z = HINKEN.z; }
+  if (!F) { hm.rotation.z = 0;
+    // runda 9: grodan bär hinken från HINK_START till hinkens plats (BAR), handtaget i vänster hand, framför henne
+    let [x, y, z] = t < BAR[2] ? [HINK_START[0], HINK_Y, HINK_START[1]] : [HINKEN.x, HINK_Y, HINKEN.z];
+    if (t >= BAR[0] && t < BAR[3]) { const [gx, gy, gz] = grodPos(t), h = fig2varld(window.HAND.l, v3(gx, GRODKORT.y + gy, gz)), b = [h.x + 0.01, Math.max(HINK_Y + 0.004, h.y - 0.82 * HH), gz + 0.05];
+      const k = t < BAR[1] ? mjuk((t - BAR[0]) / (BAR[1] - BAR[0])) : t >= BAR[2] ? 1 - mjuk((t - BAR[2]) / (BAR[3] - BAR[2])) : 1;
+      x = lerp(x, b[0], k); y = lerp(y, b[1], k); z = lerp(z, b[2], k); }
+    hm.position.set(x, y, z);
+    if (HINKEN.flik) { HINKEN.flik.position.x = x; HINKEN.flik.position.z = z + 0.012; if (t >= BAR[0] && t < BAR[3]) HINKEN.flik.visible = false; } }
   else {
     const C1 = v3(F.tx, KULLE_Y + yr - HH / 2, SLOTTET.z + 0.012), A = C1.clone().setY(C1.y + 0.14); let C, th;
     if (t < F.land) { const u = (t - F.f0) / (F.land - F.f0); th = Math.PI * mjuk(u);
@@ -578,13 +598,13 @@ function bygge(t) {
   if (HINKEN.flik && F) HINKEN.flik.visible = false;
   // spaden: upp ur hinken först (över kanten), sedan bakåt till grodans hand; riggens spade tar över i handen
   // tillbaka i hinken på 22g (samma båge baklänges)
-  SPADEKORT.visible = t < SPADE_TA[1] || t >= SPADE_HEM[0]; SPADEKORT.position.copy(SPADE_VILA); SPADEKORT.rotation.z = 0;
+  SPADEKORT.visible = t < SPADE_TA[1] || t >= SPADE_HEM[0]; SPADEKORT.position.copy(SPADE_VILA); SPADEKORT.rotation.z = SPADE_VILA_V;
   const SF = t < SPADE_TA[1] ? SPADE_TA : SPADE_HEM;
   if (t >= SF[0] && t < SF[1]) { const u = SF === SPADE_TA ? (t - SF[0]) / (SF[1] - SF[0]) : 1 - (t - SF[0]) / (SF[1] - SF[0]), k = HH / 404, [gx, gy, gz] = grodPos(t);
     const hand = fig2varld(window.HAND.l, v3(gx, GRODKORT.y + gy, gz)); const a = -SPADE_V * Math.PI / 180, ox = SPADE_MITT[0] * k, oy = -SPADE_MITT[1] * k;   // kortet vrids till handens vinkel under flygningen
     hand.x += ox * Math.cos(a) - oy * Math.sin(a); hand.y += ox * Math.sin(a) + oy * Math.cos(a);   // kortets mitt i förhållande till greppet (handen)
     hm.updateMatrixWorld(true); const mal = hm.worldToLocal(hand);
-    SPADEKORT.position.set(lerp(SPADE_VILA.x, mal.x, mjuk(u)), lerp(SPADE_VILA.y, mal.y, mjuk(u)) + 0.12 * Math.sin(Math.PI * u), lerp(SPADE_VILA.z, mal.z, mjuk((u - 0.4) / 0.6))); SPADEKORT.rotation.z = a * mjuk(u); }
+    SPADEKORT.position.set(lerp(SPADE_VILA.x, mal.x, mjuk(u)), lerp(SPADE_VILA.y, mal.y, mjuk(u)) + 0.12 * Math.sin(Math.PI * u), lerp(SPADE_VILA.z, mal.z, mjuk((u - 0.4) / 0.6))); SPADEKORT.rotation.z = lerp(SPADE_VILA_V, a, mjuk(u)); }
   // sanden i hinken och kornen som faller från spaden
   const fy = sandFyll(t); SANDKULLE.visible = fy > 0 && !F; SANDKULLE.scale.y = 0.35 + 0.65 * fy;
   const sk = SKOPA.find(([a, d]) => t > a + 0.45 * d && t < a + d + 0.1); SANDKORN.visible = !!sk && !F;

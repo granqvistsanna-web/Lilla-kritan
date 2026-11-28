@@ -76,6 +76,11 @@ const FLINGAN = pa(FLINGA, FL.h, FL.x, FL.upp, 0.012);
 const GRANAR = [[-0.7, -0.2, 0.62], [-0.93, -0.3, 0.5]].map(([x, z, h]) => kort(GRAN_S.T, h, x, z));
 const TR = { x: 0.4, z: -0.16, h: 0.8 }, TRADET = kort(TRAD_S.T, TR.h, TR.x, TR.z, { vaj: 1 }), TS = TR.h / TH;
 const MARKEN = platt(MARK_S.T, 2.26, 0, 0.0, 1.5, SIDA + 0.0004);
+// förgrund och mitt (Sanna 28/11 "a few more assets, maybe fg … the snow bit not the others"): två snödrivor fram, en driva och en snötuss bakom kaninen (förgrunden ensam syntes knappt i närbilderna),
+// utanför kaninens vägar, bollarna och pannbandets teckning. Växer in med snön, fälls ner med de andra korten när boken stängs. [bild, x, z, höjd, spegel]
+const DRIVA = await lad(B + 'julskogen-saker/snodriva.png');
+const FRAM = [[DRIVA, -0.8, 0.4, 0.14, false], [DRIVA, 0.6, 0.5, 0.12, true], [DRIVA, -0.12, -0.1, 0.11, true], [TUSS, 0.2, -0.03, 0.065, false]]
+  .map(([b, x, z, h, sp]) => { const k = kort(b, h, x, z, { flik: false }); if (sp) k.m.scale.x = -1; k.sp = sp ? -1 : 1; return k; });
 
 // ---- fåglarna (043:s fagel.js) på trädets grenar: barn till trädkortet, så att de fälls upp och ner med det ----
 const FB = { x: -150, y: -330, w: 1100, h: 1050 }, FE = 0.07 / 689, FAGEL_F = ['rod', 'bla', 'gul'];
@@ -120,7 +125,9 @@ L.rita(G, L.NEUTRAL, L.POSE0);
 
 // ---- pannbandets kort, snöbollarna, snögubben, snötussen ----
 const PBPOS = [-0.22, 0.37], PBW = 402 * 0.34 / (FOT - TOPP), PB_STOR = 2.1;   // 28/11: större (teckningen var en smal remsa) och längre åt vänster, fritt från kaninens fötter   // lika bred som bandet på huvudet (bildens x 308–710): inget byte när kortet når fram
-const PBKORT = kort(PANNBAND, PBW * PANNBAND.image.height / PANNBAND.image.width, ...PBPOS, { y: SIDA + 0.003 });
+// Sanna 28/11 "dont draw laying down": vid fötterna såg det breda bandet ut som en matta på snön. Nu ritas det i luften bredvid kaninen
+// (kritan-ritar: stående plan mot kameran), utan flik och markskugga, och glider därifrån till huvudet.
+const PB_LUFT = 0.24, PBKORT = kort(PANNBAND, PBW * PANNBAND.image.height / PANNBAND.image.width, ...PBPOS, { y: SIDA + PB_LUFT, flik: false });
 // den stora rullas längst bort (mot granarna), de mindre stannar före den: ingen boll rullar genom en annan
 const BOLLPOS = [[-0.5, 0.2, 0.15], [-0.33, 0.2, 0.115], [-0.18, 0.2, 0.085]];   // 28/11: snögubben närmare kaninen
 const BOLLTEX = BOLLPOS.map(() => { const T = SNOBOLL.clone(); T.center.set(0.5, 0.5); T.needsUpdate = true; return T; });   // egen textur per boll, så att den kan rulla
@@ -351,7 +358,7 @@ async function ritaKanin(t) {
 
 // ---- korten: upp när boken öppnas, ner när den stängs (det främsta först, så att inget går genom något) ----
 const FALL = fallning(satt, OPPNA, STANG, { ner: SLUTET.ner, parm: SLUTET.parm, slag: true });   // slutet ur uppslag.js (Sanna 28/11 "more snappy")
-const ORDNING = FALL.upp([...BAK, ...GRANAR, TRADET]);
+const ORDNING = FALL.upp([...BAK, ...GRANAR, TRADET, ...FRAM]);
 KANKORT.upp = KANIN_UPP - 0.6; SNOGUBBEN.upp = ROLL[0].a - 0.6;   // står redan när de syns (kaninen utanför bild; bollarna står upp i gruppen GUBB från första rullningen)
 KANKORT.z = PLATS['vid-bollar'][1];   // där kaninen står när boken stängs
 FALL.ner([...ORDNING, KANKORT, SNOGUBBEN]);
@@ -395,6 +402,7 @@ async function bildruta(t) {
   // snön växer in: kullarna, granarna och trädet uppifrån, marken nerifrån
   const sk = k01((t - SNO[0]) / (SNO[1] - SNO[0])), kort1 = mjuk(k01((sk - 0.25) / 0.75));
   MARK_S.satt(mjuk(k01(sk / 0.7))); KBAK_S.satt(kort1); KFRAM_S.satt(kort1); GRAN_S.satt(kort1); TRAD_S.satt(kort1);
+  for (const k of FRAM) { const g = mjuk(k01((sk - 0.35) / 0.65)); k.m.visible = g > 0; k.m.scale.set(k.sp * (0.6 + 0.4 * g), g, 1); }   // drivorna växer upp ur snön
   // snöflingan på himlen
   FLINGAN.visible = t >= FL_KLAR - 0.05; FLINGAN.rotation.y = 0.05 * Math.sin((t - FL_KLAR) * 1.2) * k01((t - FL_KLAR) / 0.8);
   FLINGAN.scale.setScalar(1 + 0.06 * bump(MAL('24b', 40) + 0.3, MAL('24b', 40) + 1.0, t, 0.2));
@@ -416,11 +424,11 @@ async function bildruta(t) {
     m.material.opacity = k01((i + 1 - nf) * -1 + 1) * k01(y / 0.05); });
   // pannbandet: ligger (bildsidan upp) där kritan ritar det, reser sig, glider i en båge till huvudet
   // pannbandet: står (som teckningen, kritans regel 3) när fyllningen är klar och studsar lite på popen, glider sedan i en båge till huvudet
-  { const K = PBKORT; K.m.visible = t >= PB_KLAR - 0.05 && t < PB_GLID[1]; K.flik.visible = K.m.visible && t < PB_GLID[0];
+  { const K = PBKORT; K.m.visible = t >= PB_KLAR - 0.05 && t < PB_GLID[1]; 
     K.m.rotation.x = 0; K.m.position.set(K.x, K.y, K.z); K.m.scale.setScalar(PB_STOR * (1 + 0.06 * bump(PB_UPP - 0.05, PB_UPP + 0.3, t, 0.12)));
     if (t >= PB_GLID[0] && t < PB_GLID[1]) { const u = mjuk((t - PB_GLID[0]) / (PB_GLID[1] - PB_GLID[0])), mal = fig2varld([509, 324 - 150]);
       K.m.position.set(lerp(K.x, mal.x, u), lerp(K.y, mal.y, mjuk(u * 1.6)) + 0.02 * Math.sin(Math.PI * u), lerp(K.z, mal.z + 0.004, u)); K.m.scale.setScalar(lerp(PB_STOR, 1, u)); }   // upp först, sedan in över huvudet: inte framför ansiktet
-    K.m.castShadow = t < PB_GLID[0]; }   // ingen skugga över ansiktet när det flyger
+    K.m.castShadow = false; }   // ingen skugga över ansiktet när det flyger
   // snöbollarna: rullas från kaninens tassar åt vänster, växer och stannar på "snöboll"; studsar på "En, två, tre"
   const R16 = [MAL('16b', 28) + ORD.en, MAL('16b', 28) + ORD.tva, MAL('16b', 28) + ORD.tre];
   BOLLAR.forEach((k, i) => { const Q = ROLL[i], [bx, bz, bh] = BOLLPOS[i];

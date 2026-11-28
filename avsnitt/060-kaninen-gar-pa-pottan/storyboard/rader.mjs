@@ -105,12 +105,10 @@ export const RADER = [
     bild: 'Kaninen puffar bollen med foten, den rullar och stannar tätt intill pottan. Närbild på bollen vid pottan', ljudtext: '`rull` kort, `kanin-gullig-5`', ansikte: 'nyfiken' },
   { id: '6', d: 0.3 + L(12) + SVAR + L(13) + 0.6, plats: 'Halvnära', malin: [[12, 0.3], [13, 0.3 + L(12) + SVAR]], ljud: [NY('ja-2', 0.6 + L(12))],
     bild: 'Kaninen tittar på bollen, sedan på pottan. **Pausen:** nickar, öronen vippar', ljudtext: '`kanin-ny-ja-2`', ansikte: 'nyfiken → glad' },
-  { id: '7', d: 1.4 + L(14) + 0.6, plats: 'Badrummet, helbild', malin: [[14, 1.4]], ljud: [HOPP(4, 0.2), LANDA(1, 1.0)],
+  { id: '7', d: 2.1 + L(14) + 0.6, plats: 'Badrummet, helbild', malin: [[14, 2.1]], ljud: [HOPP(4, 0.15), TASS(1, 0.6, 0.35), TASS(2, 1.1, 0.35), HOPP(2, 1.3), LANDA(1, 1.75)],   // tre skutt till pottan (Sanna 28/11)
     bild: 'Kaninen skuttar upp och sätter sig på pottan (posen `sitter`, pottan framför benen)', ljudtext: '`hopp-mjuk`, `landa-mjuk`', ansikte: 'glad' },
 
   // --- Vänta, vänta: första gången och kritan ritar boken ---
-  { id: '8', d: 0.8 + L(15) + 1.0, plats: 'Halvnära', malin: [[15, 0.8]],
-    bild: 'Kaninen sitter, tittar ner, tittar upp, öronen lyssnar. På *"inget än"* sjunker öronen', ljudtext: 'tyst', ansikte: 'lyssnar → öronen ner' },
   { id: '8r', d: R + 0.6, plats: 'Närbild (reaktionsslag)', ljud: [GU('gullig-7', 0.2)],
     bild: 'Kaninen tittar frågande på oss', ljudtext: '`kanin-gullig-7` (*hm-hm?*)', ansikte: 'frågande' },
   { id: '9', d: 0.6 + L(16) + 1.4, plats: 'Halvnära', malin: [[16, 0.6]], ljud: [NY('trumpen-2', 0.8 + L(16), 0.6)],

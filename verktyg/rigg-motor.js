@@ -916,7 +916,8 @@ const borsteBild = href => `<g class="borste"><image href="${href}" width="877" 
 const BORSTL = Math.hypot(TANDMUN.grep[0] - TANDMUN.huvud[0], TANDMUN.grep[1] - TANDMUN.huvud[1]) * TANDMUN.sk;
 const borstMal = (p, cx, mun) => { const { ovre, nedre, th } = tandMatt(mun);
   return [cx + p.borstX * mun[0], (ovre + nedre) / 2 + p.borstY * (nedre - ovre - th) / 2 + p.borstNer]; };
-const borstGrepp = (mal, lut) => [mal[0] - BORSTL * Math.cos(lut * Math.PI / 180), mal[1] - BORSTL * Math.sin(lut * Math.PI / 180)];
+// TANDMUN.langd (standard 1): borsten kortare/längre kring greppet, så att tassen flyttar med (055:s pyttelilla borste, Sanna 28/11)
+const borstGrepp = (mal, lut) => { const l = BORSTL * (TANDMUN.langd ?? 1); return [mal[0] - l * Math.cos(lut * Math.PI / 180), mal[1] - l * Math.sin(lut * Math.PI / 180)]; };
 // Borstarmens förskjutning [dx, y0] så att handen (0,8 av armens längd) hamnar i greppet; blandas in med posens borste 0–1.
 const borstArm = (p, grepp, arm, vinkel, [px, py], sx, dx, y0) => { const v = (arm.axel + vinkel) * Math.PI / 180;
   return [mix(dx, grepp[0] - 0.8 * arm.L * Math.cos(v) - px - (sx - 1) * (px - 512), p.borste), mix(y0, grepp[1] - 0.8 * arm.L * Math.sin(v) - py, p.borste)]; };
@@ -925,7 +926,7 @@ const borstArm = (p, grepp, arm, vinkel, [px, py], sx, dx, y0) => { const v = (a
 const borsteRita = (fig, p, [gx, gy], mal) => { const B = TANDMUN, e = fig.querySelector('.borste');
   e.querySelector('.skum').setAttribute('transform', `translate(118 40) scale(${kl(0, 1, p.skum || 0)}) translate(-118 -40)`);
   const vin = (Math.atan2(mal[1] - gy, mal[0] - gx) - Math.atan2(B.huvud[1] - B.grep[1], B.grep[0] - B.huvud[0])) * 180 / Math.PI + p.borstV;
-  e.setAttribute('transform', `translate(${gx} ${gy}) rotate(${vin}) scale(${-B.sk} ${B.sk}) translate(${-B.grep[0]} ${-B.grep[1]})`);
+  e.setAttribute('transform', `translate(${gx} ${gy}) rotate(${vin}) scale(${-B.sk * (B.langd ?? 1)} ${B.sk * (B.langd ?? 1)}) translate(${-B.grep[0]} ${-B.grep[1]})`);
   e.setAttribute('opacity', p.borste > 0.5 && p.fram[0] > 0.85 ? 1 : 0);
   // Bubblorna (posens bubblor = { k: styrka 0–1, t: sekunder }): sex små bubblor stiger lugnt från borsthuvudet och tonar bort
   // TANDMUN.bubbDx = sidoförskjutning i px högst upp för figurer med något rakt ovanför munnen (röda dinons noshorn): bubblorna driver ut åt sidan medan de stiger

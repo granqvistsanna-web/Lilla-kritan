@@ -176,17 +176,21 @@ export const RADER = [
     bild: 'Hela uppslaget medan grodan hoppar över bladen, kameran glider med till sandhörnet när hon landar bredvid hinken. Sandhögen utan slott, hinken med spaden', ljudtext: 'hopp ×3, landa-mjuk, nyfiket kvak', s: { vy: 'bygge', blad: 'sand', luktar: false } },
   { id: '22b', d: 0.2 + L(51) + SVAR + L(52) + 0.8, plats: 'Sandhörnet, halvbild', malin: [[51, 0.2], [52, 0.2 + L(51) + SVAR]], ljud: [G('groda-fortjust-3', 0.2 + L(51) + 0.2)],
     bild: 'Grodan tittar på oss. Pausen: glatt kvak, nick', ljudtext: 'kvak-dubbel (förtjust)', s: {} },
-  { id: '22c', d: 0.9 + L(53) + 1.3, plats: 'Sandhörnet, halvbild', malin: [[53, 0.9]], ljud: [['swoosh/swoosh-1', 0.1], ['grav/grav-1', 1.25], ['sand/sand-1', 1.55], ['grav/grav-1', 2.35], ['sand/sand-2', 2.65]],
-    bild: 'Grodan tar spaden ur hinken och fyller hinken med sand, två skopor. Sanden syns i hinken', ljudtext: 'swoosh, gräv + sand ×2', s: {} },
+  // runda 9 (Sanna 28/11 "frog can carry hink and go to sand to gräva a bit more", "scene will be a bit longer"): grodan bär hinken till
+  // sandhögen, ställer ner den, tar spaden och gräver fyra skopor ur högen
+  { id: '22c', d: 3.4 + L(53) + 2.6, plats: 'Sandhörnet, halvbild', malin: [[53, 3.4]],
+    ljud: [['swoosh/swoosh-1', 0.25], ['hink-dunk/hink-dunk-1', 2.75], ['swoosh/swoosh-1', 3.0], ...[0, 1, 2, 3].flatMap(k => [['grav/grav-1', 3.9 + k + 0.1], [`sand/sand-${k % 3 + 1}`, 3.9 + k + 0.6]])],
+    bild: 'Grodan tar hinken i handen och bär den till sandhögen, ställer ner den bredvid högen, tar spaden ur hinken och gräver i högen: fyra skopor sand i hinken. Sanden syns i hinken', ljudtext: 'swoosh, hink-dunk, swoosh, gräv + sand ×4', s: {} },
   { id: '22d', d: 0.4 + L(54) + 1.0, plats: 'Sandhörnet, halvbild', malin: [[54, 0.4]], ljud: [['swoosh/swoosh-1', 0.15], ['hink-dunk/hink-dunk-1', 1.15], ['pop/pop-1', 0.4 + L(54) - 0.2]],
     bild: 'Hinken lyfts upp och vänds över sandhögen (dunk). På "lyft!" lyfts den, och ett torn står kvar', ljudtext: 'swoosh, hink-dunk, pop på "lyft"', s: {} },
   { id: '22e', d: 0.5 + L(55) + 1.2, plats: 'Tornet, närbild', malin: [[55, 0.5]], ljud: [['glimt/glimt-1', 0.5], G('groda-fortjust-1', 0.5 + L(55) + 0.2)],
     bild: 'Närbild på tornet, som glimtar. Hinken flyger tillbaka bakom bilden', ljudtext: 'glimt, kvak-dubbel (förtjust)', s: { vy: 'torn' } },
   { id: '22f', d: 0.4 + L(56) + 1.0, plats: 'Sandhörnet, halvbild', malin: [[56, 0.4]], ljud: [['grav/grav-1', 0.25], ['sand/sand-3', 0.5], ['swoosh/swoosh-1', 0.8], ['hink-dunk/hink-dunk-1', 1.7], ['pop/pop-2', 0.4 + L(56) - 0.2]],
     bild: 'En skopa till, hinken vänds på andra sidan om mitten, och på "lyft!" står torn två kvar', ljudtext: 'gräv, sand, swoosh, hink-dunk, pop', s: { vy: 'bygge' } },
-  { id: '22g', d: 0.4 + L(57) + 0.4 + L(36) + 1.6, plats: 'Sandhörnet, halvbild', malin: [[57, 0.4], [36, 0.4 + L(57) + 0.4]],
-    ljud: [['glimt/glimt-1', 0.45], ['glimt/glimt-2', 0.4 + L(57) * 0.5], ['swoosh/swoosh-1', 0.4 + L(57) + 0.4 - 0.05], ['pop/pop-3', 0.4 + L(57) + 0.4 + 0.9], ['tindra/tindra-2', 0.4 + L(57) + 0.4 + 1.2],
-      ['swoosh/swoosh-1', 0.4 + L(57) + 0.4 + 1.45], ['klapp/klapp-1', 0.4 + L(57) + 0.4 + 2.6], G('groda-fniss-2', 0.4 + L(57) + 0.4 + 3.2)],   // spaden i hinken, sedan klappen (QA 28/11 F5)
+  // runda 9 (Sanna 28/11, 3:10 "a bit slower"): längre paus före "Titta, ett sandslott!" (kritan flyger in lugnare) och längre efteråt
+  { id: '22g', d: 0.4 + L(57) + 1.2 + L(36) + 2.6, plats: 'Sandhörnet, halvbild', malin: [[57, 0.4], [36, 0.4 + L(57) + 1.2]],
+    ljud: [['glimt/glimt-1', 0.45], ['glimt/glimt-2', 0.4 + L(57) * 0.5], ['swoosh/swoosh-1', 0.4 + L(57) + 1.2 - 0.6], ['pop/pop-3', 0.4 + L(57) + 1.2 + 0.9], ['tindra/tindra-2', 0.4 + L(57) + 1.2 + 1.3],
+      ['swoosh/swoosh-1', 0.4 + L(57) + 1.2 + 1.85], ['klapp/klapp-1', 0.4 + L(57) + 1.2 + 3.2], G('groda-fniss-2', 0.4 + L(57) + 1.2 + 3.8)],   // spaden framför hinken, sedan klappen (QA 28/11 F5)
     bild: 'Tornen (vanliga hinktorn) glimtar på "ett" och "två". Kritan flyger in, knackar på högen och i ett puff blir den ett sandslott på "sandslott", sedan lägger grodan spaden i hinken (swoosh) och klappar', ljudtext: 'glimt ×2, pop och tindra på "sandslott", klapp, olle-fniss', s: { slott: true } },
   { id: '23', d: 0.2 + L(37) + 1.4, plats: 'Grodan, närbild', malin: [[37, 0.2]], ljud: [G('groda-fortjust-2', 0.2 + L(37) + 0.2)],
     bild: 'Grodan tittar på oss. Pausen: glatt kvak, nick', ljudtext: 'kvak-dubbel (förtjust)', s: { vy: 'nara3' } },

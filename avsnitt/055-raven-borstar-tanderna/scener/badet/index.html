@@ -64,19 +64,21 @@ const bump = (a, b, t) => (t <= a || t >= b) ? 0 : Math.sin(Math.PI * (t - a) / 
 const PLATTA = A + 'bakgrunder/badrummet/badrummet-v1.jpeg';
 const HK = 0.68, HANDFAT = { bild: R + 'handfatet/cut/handfatet-utan-kran.png', W: 802 * HK, H: (772 - 177) * HK, kantY: 177 * HK };
 const PALL = R + 'pall/cut/pall.png', PALL_LAG = [190, 272], PALL_HOG = [555, 66];
-const MUGG = R + 'tandborstmuggen/cut/tandborstmuggen.png', MUGG_WH = [758, 768], MK = 0.09, DM = 768 * (0.14 - MK);   // 0,17 → 0,14 → 0,115 → 0,09 (Sanna 28/11: mindre mugg, tre gånger: "obviously too small"); DM: så mycket lägre muggens kant är
+const MINI = +(new URLSearchParams(location.search).get('mini') ?? 0.35);   // muggen, den lilla borsten och tuben ännu mindre (Sanna 28/11 omgång 4: "much smaller, still looks normal sized"); ?mini= för stillbildsprov
+const MUGG = R + 'tandborstmuggen/cut/tandborstmuggen.png', MUGG_WH = [758, 768], MK = 0.09 * MINI;   // 0,17 → 0,14 → 0,115 → 0,09 → × MINI
 const LITEN = SAK + 'tandborsten-tunn.png', STOR = R + 'tandborste-stor/cut/tandborste-stor.png', BW = [877, 238];
-const TUB = SAK + 'tandkramen-tunn.png', TUB_WH = [386, 741], TK = 0.082;   // 0,13 → 0,105 → 0,082 med muggen, så att tuben fortfarande göms bakom den
+const TUB = SAK + 'tandkramen-tunn.png', TUB_WH = [386, 741], TK = 0.082 * MINI;   // 0,13 → 0,105 → 0,082 med muggen, så att tuben fortfarande göms bakom den
 const KONTUR = '/avsnitt/055-raven-borstar-tanderna/storyboard/tandborste-kontur.json';
-const LK = 0.085, SK = 0.27, GREPP = [800, 120], HUVUD = [90, 119];   // borstarnas skala (den lilla 0,15 → 0,12 → 0,085, Sanna 28/11 "obviously too small"; den stora 2,25 ×), skaftets ände och borsthuvudet i bilden
+const STORF = +(new URLSearchParams(location.search).get('stor') ?? 1.2);   // den stora borsten 1,2 × (Sanna 28/11 omgång 4; prov ?stor=)
+const LK = 0.085 * MINI, SK = 0.27 * STORF, GREPP = [800, 120], HUVUD = [90, 119];   // borstarnas skala (den lilla 0,15 → 0,12 → 0,085, Sanna 28/11 "obviously too small"; den stora 2,25 ×), skaftets ände och borsthuvudet i bilden
 const GOLV = 905, GS = 0.59;
 const HX = 1100, RIM = GOLV - HANDFAT.H, FATKANT = 700, BX = HX - 30;
 const STA = [520, GOLV];
 const MUGGX = HX - 205, MW = MUGG_WH[0] * MK, MH = MUGG_WH[1] * MK, TUBX0 = HX - 120, TW = TUB_WH[0] * TK, TH = TUB_WH[1] * TK;
 const LIGG = [HX + 100, RIM - 4, 0, SK];                                  // den stora borsten liggande på läppen: [greppets x, y, vinkel, skala]
-const I_MUGG = [MUGGX + 5, RIM - 66 + DM, 100, LK];                            // den lilla i muggen (bakom muggens framsida)
-const STOR_MUGG = [MUGGX + 11, RIM - 88 + DM, 98, SK];                        // den stora vilar i muggen: skaftet når botten, huvudet högt över kanten
-const BAKOM = [MUGGX + MW / 2 - TW / 2 + 18, RIM + 4, -8];                 // tuben bakom muggen: korken sticker fram vid högra sidan
+const I_MUGG = [MUGGX + 5 * MINI, RIM + 6 - 33.6 * MINI, 100, LK];                            // den lilla i muggen (bakom muggens framsida)
+const STOR_MUGG = [MUGGX + 11 * MINI, RIM + 6 - 55.6 * MINI, 98, SK];                        // den stora vilar i muggen: skaftet når botten, huvudet högt över kanten
+const BAKOM = [MUGGX + MW / 2 - TW / 2 + 18 * MINI, RIM + 4, -8];                 // tuben bakom muggen: korken sticker fram vid högra sidan
 const TASS_L = [168, 655], HA = 125;   // HA: vänstra armen lyft ut förbi kroppens kant (som vinkningen), så att tassen och saken syns                                                 // vänstra tassen i riggens ruta (där en sak hålls)
 let VID, PALL_KS, PALL_X0, PALL_Y0, STEG1;
 
@@ -211,7 +213,8 @@ function rav([x, fot], f, p, { bakom = false, bar = null, hall = null, smet = 0 
 // riggens borste (posen borstar): den lilla eller den stora (1,45 × kring borsthuvudet), med tandkrämen i samma pixlar
 function riggBorste(stor, pasta = 0) {
   const e = G.querySelector('.borste'), i = e?.querySelector('image'); if (!i) return;
-  const tr = stor ? `translate(${HUVUD[0]} ${HUVUD[1]}) scale(1.45) translate(${-HUVUD[0]} ${-HUVUD[1]})` : '';
+  const tr = stor ? `translate(${HUVUD[0]} ${HUVUD[1]}) scale(${1.45 * STORF}) translate(${-HUVUD[0]} ${-HUVUD[1]})` : '';
+  if (L.TANDMUN) L.TANDMUN.langd = stor ? 1 : MINI;   // den lilla: kortare kring greppet, tassen följer med upp mot munnen
   i.setAttribute('href', stor ? STOR : LITEN); i.setAttribute('transform', tr);
   let pg = e.querySelector('.pasta'); if (!pg) { i.insertAdjacentHTML('afterend', '<g class="pasta"></g>'); pg = e.querySelector('.pasta'); }
   pg.setAttribute('transform', tr); pg.innerHTML = PASTA(pasta);
@@ -317,7 +320,7 @@ const S = {
   '9': (tl, d) => { const m = 0.8, li = bump(m + 0.15, m + 1.75, tl), st = bump(m + 1.85, m + 3.3, tl), ut = m + LN(23) + 0.9;
     return BAD({ kam: [2.0, MUGGX + 70, RIM - 175],   // en bild hela raden (förut tre klipp på 5 s; Sanna 28/11 "flashy and jagged")
        f: tl > ut ? F('blinkar') : F('glad', { titt: [-12, 4 - 8 * st] }), p: P({ armar: [HA - 14 + 16 * st, 0], rikt: -0.3, oron: [-8 * (li + st), -8 * (li + st)] }),
-      hall: { href: STOR, v: 90, s: SK * (1 + 0.06 * st) }, riggB: { stor: true, syns: false }, hartKlipp: true, kant: { litenDy: 30 * li, litenV: 3 * Math.sin(2 * Math.PI * 0.8 * tl) * li }, litenSkim: 0.55 * li, storSkim: 0.55 * st }); },
+      hall: { href: STOR, v: 90, s: SK * (1 + 0.06 * st) }, riggB: { stor: true, syns: false }, hartKlipp: true, kant: { litenDy: 30 * MINI * li, litenV: 3 * Math.sin(2 * Math.PI * 0.8 * tl) * li }, litenSkim: 0.55 * li, storSkim: 0.55 * st }); },
   // borsten kittlar på nosen två gånger, räven blundar och fnissar; skaftet stöter till tuben, som glider bakom muggen;
   // sedan läggs borsten på läppen
   '10': (tl, d) => { const kit = bump(0.2, 0.8, tl) + bump(0.9, 1.5, tl) + bump(2.7, 3.3, tl), sa = M('10', 24), r = kl((tl - 1.6) / 0.8), ner = kl((tl - (d - 1.4)) / 0.9);
@@ -444,7 +447,7 @@ function ritaBad(st, t) {
     if (f > 0) lagg('krita', gnistor(LUFT[0], LUFT[1], 160, t - T_LUFT.ut[0]));
   }
   if (st.skimLuft) skimmer(LUFT[0], LUFT[1], st.skimLuft, 1.2);
-  if (st.litenSkim > 0.01) { const [hx, hy] = huvudPos([I_MUGG[0], I_MUGG[1] - 30 * st.litenSkim / 0.55, I_MUGG[2], LK]); glod(hx, hy, 70, st.litenSkim); skimmer(hx, hy, st.litenSkim, 1.1); }
+  if (st.litenSkim > 0.01) { const [hx, hy] = huvudPos([I_MUGG[0], I_MUGG[1] - 30 * MINI * st.litenSkim / 0.55, I_MUGG[2], LK]); glod(hx, hy, 70, st.litenSkim); skimmer(hx, hy, st.litenSkim, 1.1); }
   if (st.storSkim > 0.01) { const c = ISCEN(SAKG.querySelector('image')); glod(c.x, c.y - 40, 130, st.storSkim); skimmer(c.x, c.y - 40, st.storSkim, 1.6); }
   // skimmer på korken, på de rena tänderna, tandglimten
   if (st.korkSkim) skimmer(BAKOM[0] + TW / 2 + 6, RIM - 12, st.korkSkim, 0.4);
