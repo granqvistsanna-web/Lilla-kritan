@@ -1497,9 +1497,11 @@
   "duration": 244.2,
   "rendered": "2026-11-27 11:29 (slutrendering 27/11)",
   "file": "produktion/youtube/shorts/jul/15-lammet-bakar-pepparkakor/15-lammet-bakar-pepparkakor.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Lammet bakar pepparkakor",
-  "approved": 1795781461497
+  "approved": 1795781461497,
+  "publish": "2026-12-15 05:00",
+  "youtube": "https://youtu.be/LBNEKn0oUSk"
  },
  "J16": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J16-1127-1730.mp4",
