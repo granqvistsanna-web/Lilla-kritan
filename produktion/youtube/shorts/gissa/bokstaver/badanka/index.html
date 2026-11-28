@@ -12,7 +12,7 @@
 const { spiral, sick, ruta, FARG: F } = gissa;
 const REK = 'assets/rekvisita/badanka/cut/badanka';
 const R = ruta(716, 661, [2, 2, 713, 658], 560);
-gissa.kor({ flagga: true,
+gissa.kor({
   rost: 2, svar: 'En badanka!', saga: 'Badankan piper.', lat: 'badanka-pip', latText: 'Pip', fragaFore: 'nabb',
   bokstav: { tecken: 'B', ljud: 'assets/ljud/roster/alfabet/abc-b-recept-3/x-glad.m4a' },
   bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala, oga: [...R.i1024(250, 140), 20] },
