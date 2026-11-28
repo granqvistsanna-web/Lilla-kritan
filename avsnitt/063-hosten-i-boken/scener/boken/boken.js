@@ -120,8 +120,8 @@ function lovSkugga(map) {   // mjuk mörk siluett, samma ruta som lovKant + 2 ×
   x.globalCompositeOperation = 'source-in'; x.fillStyle = 'rgba(60,42,12,0.5)'; x.fillRect(0, 0, c.width, c.height); return tex(c);
 }
 const LOVH_MARK = 0.18;
-const MARKLOV = [[LOV_R, -0.5, 0.33, 1.3, 'saturate(1.4) contrast(1.12)'], [LOV_G, 0.0, 0.5, -0.4, 'saturate(1.35) contrast(1.15)'],
-  [LOV_B, -0.3, 0.5, 0.3, 'saturate(1.35) contrast(1.25) brightness(0.86)']].map(([m, x, z, rz, ton]) => {
+const MARKLOV = [[LOV_R, -0.42, 0.4, 0.4, 'saturate(1.4) contrast(1.12)'], [LOV_G, -0.03, 0.54, -0.4, 'saturate(1.35) contrast(1.15)'],
+  [LOV_B, -0.21, 0.51, -0.25, 'saturate(1.35) contrast(1.25) brightness(0.86)']].map(([m, x, z, rz, ton]) => {
   const map = lovKant(m, ton), h = LOVH_MARK * map.image.height / m.image.height, k = kort(map, h, x, z + h / 2, { flik: false });
   k.m.rotation.set(-Math.PI / 2, 0, rz); k.m.position.y = SIDA + 0.0015; k.y = k.m.position.y;
   const sk = lovSkugga(m), hs = h * sk.image.height / map.image.height, ws = hs * sk.image.width / sk.image.height, g = new THREE.PlaneGeometry(ws, hs); g.translate(0, h / 2, 0);
@@ -436,7 +436,7 @@ async function bildruta(t) {
   // markens löv studsar på sina färgord (rad 19b)
   const ORD = ORD_LOV, hejLov = MAL('24c', 46) + 0.3;
   MARKLOV.forEach((k, i) => { const h = Math.max(bump(ORD[i], ORD[i] + 0.6, t, 0.2), 0.7 * bump(hejLov + i * 0.12, hejLov + 0.6 + i * 0.12, t, 0.2));
-    k.m.position.y = k.y + 0.03 * h; k.m.rotation.x = -Math.PI / 2 + 0.7 * h; k.m.scale.setScalar(1 + 0.2 * h); });   // lyfter lite och tippar upp mot oss på färgordet
+    k.m.position.y = k.y + 0.03 * h; k.m.rotation.x = -Math.PI / 2 + 0.35 * h; k.m.scale.setScalar(1 + 0.12 * h); });   // lövet är större nu: lugnare lyft   // lyfter lite och tippar upp mot oss på färgordet
   // ekorren
   { const [x, y, z] = ekorrPos(t); EKORREN.m.position.set(x, SIDA + y, z);
     const bl = ((t + 1.3) % 3.6) < 0.14; EKORREN.m.material.map = EKORREN.m.customDepthMaterial.map = bl ? EKORRE_BLUND : EKORRE; }

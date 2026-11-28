@@ -4,6 +4,8 @@
 
 **Feedback grind 6 (Sanna 2026-11-27):** eken är **grön** från början (`popupbok/bilder/ek-gron.png`, `ek.png` i ek-host:s ruta) och höstfärgen breder ut sig från kritans löv på *"Så många löv … röda och gula"*, lövet sitter kvar i kronan. Därför är rad 02 bara *"Titta, trädet."* (`03-titta-tradet.m4a`, klippt ur `03-var-ar-loven`). Räkningen går fortare (`34-vi-raknar-snabb.m4a`, pauserna kortade, −1,1 s) och siffrorna 1, 2, 3 ritas i krita över ekollonen. Räven darrar mindre, löven på huvudet faller av när den luktar på ekollonen, svampen fälls upp på *"Titta, vid stubben"* och glimtarnas gnistor är mindre. Längd 3:44,5.
 
+**Bokserien gemensamt (Sanna 2026-11-28, samma i 062–065):** räven **går in** i rad 07 från vänster på löven (6 steg ur sträckan som 062, ett lövprassel per steg ur `ljud/lovsteg-1–4`), stannar, tittar sig omkring och sedan jätteglad på oss; Malins hej 0,55 s efter stoppet (raden 2,4 s längre). Uttryck som skiftar i varje rad och reaktionsslaget som tonar in i nästa rad, riktiga steg i alla gångar, lugna push in i rad 07, 12, 13b, 17, 22c och 23. Siffrorna på ekollonen är det delade klistermärket (`verktyg/klistermarke.js`, som 065). Löven på marken (*"need to be more visible"*): 0,18 stora, starkare färg, vit kant och kontaktskugga, utspridda på fri mark till vänster om räven (före och efter i `prov/fore-efter/`).
+
 | | |
 |---|---|
 | **Titel** | Hösten i boken (avsnitt 63) |
