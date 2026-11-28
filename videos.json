@@ -1469,8 +1469,10 @@
   "duration": 157.0,
   "rendered": "2026-11-27 10:24 (slutrendering 27/11 med irisslutet: dörren stänger över scenen, inget svart)",
   "file": "produktion/youtube/shorts/jul/21-blinka-lilla-stjarna/21-blinka-lilla-stjarna.mp4",
-  "status": "granska",
-  "name": "Blinka lilla stjärna"
+  "status": "schemalagd",
+  "name": "Blinka lilla stjärna",
+  "publish": "2026-12-11 05:00",
+  "youtube": "https://youtu.be/onKvKdOnAEc"
  },
  "J14": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J14-1127-1106.mp4",
