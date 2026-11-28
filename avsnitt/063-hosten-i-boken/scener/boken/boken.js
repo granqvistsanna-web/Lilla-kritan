@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { duk, kritYta, tex, trim, skrivbord, skapaBok, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, bild, lad, ruta, dataUrl, kontur, bredare, urklipp, djup, mark, mat, vik, stall, kortmotor,
-  PARM, SLUTET, fallning, figurKort, vink, gaRikt, kritan, ljuset, djupskarpa, kamera, starta } from '/produktion/three-rum/popupbok/uppslag.js';
+  PARM, SLUTET, fallning, figurKort, renaOgon, vink, gaRikt, kritan, ljuset, djupskarpa, kamera, starta } from '/produktion/three-rum/popupbok/uppslag.js';
 import { halsduk } from '/avsnitt/063-hosten-i-boken/prov/halsduk/halsduk.js';
 
 // Luftigare uppslag (Sanna 28/11 "clean up höst too", samma recept som 062 och 065): inga granar, två gula lövträd ut mot sidorna
@@ -343,7 +343,7 @@ function raven(t) {
   const reak = (rr, x) => { const RE = REAKTION[rr.id], k = RE ? bump(rr.d - GLES - 0.15, rr.d + 0.35, x, 0.3) : 0; if (k > 0) { f = L.blanda(f, RE, 0.9 * k); p.luta = (p.luta || 0) + (RAD.indexOf(rr) % 2 ? 2.5 : -2.5) * k; } };
   const fo = RAD[RAD.indexOf(r) - 1]; reak(r, tl); if (fo && tl < 0.4) reak(fo, tl + fo.d);
   p.strack = (p.strack || 0) + 0.006 * Math.sin(t * 2.4);   // andas
-  return [BL(f, t), p];
+  return [renaOgon(BL, f, t), p];
 }
 
 async function ritaRav(t) {
