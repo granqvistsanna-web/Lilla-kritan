@@ -12562,8 +12562,9 @@
   "sec": 225,
   "tags": [],
   "note": "consider how outro and intro can be a bit more magical",
-  "fixed": false,
+  "fixed": true,
   "at": 1795881905862,
-  "render": "2026-11-28 16:58 (runda 9: grodan bär hinken till sanden och gräver fyra skopor, spaden framför hinken, sandslottsbilden lägre och framifrån, solen blinkar och skuttar, svag doft när grodan luktar på blommorna; plus runda 8 (stenar, träd, blommor, fjäril, buske))"
+  "render": "2026-11-28 16:58 (runda 9: grodan bär hinken till sanden och gräver fyra skopor, spaden framför hinken, sandslottsbilden lägre och framifrån, solen blinkar och skuttar, svag doft när grodan luktar på blommorna; plus runda 8 (stenar, träd, blommor, fjäril, buske))",
+  "fixedAt": 1795886411969
  }
 }
