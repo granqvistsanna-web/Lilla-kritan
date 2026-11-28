@@ -1922,5 +1922,13 @@
   "file": "produktion/youtube/shorts/gissa/arstider/blomma/blomma-staende.mp4",
   "status": "granska",
   "name": "Gissa årstider: blomma"
+ },
+ "GA-fagel": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/GA-fagel-1128-1725.mp4",
+  "duration": 22.0,
+  "rendered": "2026-11-28 17:25",
+  "file": "produktion/youtube/shorts/gissa/arstider/fagel/fagel-staende.mp4",
+  "status": "granska",
+  "name": "Gissa årstider: fågel"
  }
 }
