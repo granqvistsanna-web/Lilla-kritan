@@ -13268,9 +13268,10 @@
   "sec": -1,
   "tags": [],
   "note": "better sound effect for rolling ball sounds like klot. better animation for vicka. more keep close crop for the first scene.",
-  "fixed": false,
+  "fixed": true,
   "at": 1795883003085,
-  "render": "2026-11-28 16:18 (Feedback 0:55: skutten fria från bollen, landar sittande i pottan; badrumsljudet borta)"
+  "render": "2026-11-28 16:18 (Feedback 0:55: skutten fria från bollen, landar sittande i pottan; badrumsljudet borta)",
+  "fixedAt": 1795894854251
  },
  "qi0ftprr7zmx0mfdne": {
   "ep": "060",
@@ -13278,9 +13279,10 @@
   "sec": 183,
   "tags": [],
   "note": "polish tvätta",
-  "fixed": false,
+  "fixed": true,
   "at": 1795883096281,
-  "render": "2026-11-28 16:18 (Feedback 0:55: skutten fria från bollen, landar sittande i pottan; badrumsljudet borta)"
+  "render": "2026-11-28 16:18 (Feedback 0:55: skutten fria från bollen, landar sittande i pottan; badrumsljudet borta)",
+  "fixedAt": 1795894854251
  },
  "6cp7uw4tsbmx0stkpa": {
   "ep": "060",
@@ -13288,8 +13290,9 @@
   "sec": 43,
   "tags": [],
   "note": "more fluid animation and motion for bunny",
-  "fixed": false,
+  "fixed": true,
   "at": 1795893836302,
-  "render": "2026-11-28 18:34 (Förhandsvisning (--snabb): lättare rullljud (plastboll), vicket med fötterna kvar, lekscenen i halvnära, tvätta med skum och bubblor)"
+  "render": "2026-11-28 18:34 (Förhandsvisning (--snabb): lättare rullljud (plastboll), vicket med fötterna kvar, lekscenen i halvnära, tvätta med skum och bubblor)",
+  "fixedAt": 1795894854251
  }
 }
