@@ -57,7 +57,7 @@ h2.sec:first-of-type { margin-top: 0; }
 .tab[aria-current="true"] .cnt:not(.hot) { background: var(--wash); }
 .cnt.hot { background: var(--ink); color: var(--on-ink); }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-5); flex: none; display: inline-block; }
-.dot.granska { background: var(--ember); } .dot.pagar { background: var(--warn); } .dot.klar { background: var(--ok); } .dot.live { background: var(--signal); } .dot.arkiv, .dot.plan { background: var(--rule); }
+.dot.granska { background: var(--ember); } .dot.pagar { background: var(--warn); } .dot.klar { background: var(--ok); } .dot.schemalagd { background: var(--signal); } .dot.live { background: var(--signal); } .dot.arkiv, .dot.plan { background: var(--rule); }
 .num { font: 500 12px var(--font-code); color: var(--ink-4); }
 .btn { font: 500 14px var(--font-ui); border: 0; border-radius: var(--r-pill); height: var(--h-button); padding: 0 var(--s-8); cursor: pointer; background: var(--ink); color: var(--on-ink); display: inline-flex; align-items: center; justify-content: center; gap: var(--s-3); white-space: nowrap; text-decoration: none;
   transition: transform var(--t-press) var(--spring), background var(--t-color), opacity var(--t-color); }
@@ -331,7 +331,7 @@ const GROUPS = [
     ["023","Björnen tvättar händerna"],["024","Lammet klär på sig"] ]},
 ];
 
-const STATUSES = [["plan","Plan"],["pagar","Pågår"],["granska","Granska"],["klar","Klar att publicera"],["live","Live"],["arkiv","Arkiv"]];
+const STATUSES = [["plan","Plan"],["pagar","Pågår"],["granska","Granska"],["klar","Klar att publicera"],["schemalagd","Schemalagd"],["live","Live"],["arkiv","Arkiv"]];
 // Five quick tags. Older notes carry the detailed keys below; they still show with their old names.
 const TAGS = [["bild","Bild"],["ljud","Ljud"],["tempo","Tempo"],["text","Text"],["bra","Bra, behåll!"]];
 const OLD = { "vit-kant":["bild","Vit kant för tjock"], stump:["bild","Stump/rot syns"], arm:["bild","Arm/vinkel konstig"], ansikte:["bild","Ansikte/ögon/mun"],
@@ -375,6 +375,8 @@ const shortName = id => /^B-/.test(id) ? titleOf(id) : nameOf(id);
 const titleOf = id => /^B-|-bg$/.test(id) ? nameOf(id).replace(/^(Inne|Ute) · /, "") : id + " " + nameOf(id);
 const statusOf = id => V(id).status || { "Väntar på granskning": "granska", "Pågår": "pagar", "Julkalender": "granska", "Live": "live" }[(ALL.find(e => e.id === id) || {}).group] || "plan";
 const statusName = st => (STATUSES.find(s => s[0] === st) || [, st])[1];
+// "Schemalagd 1 dec 05:00": publish = "2026-12-01 05:00"
+const statusText = id => { const st = statusOf(id), p = st === "schemalagd" && rDate(V(id).publish); return statusName(st) + (p ? " " + p.toLocaleDateString("sv", { day: "numeric", month: "short" }).replace(".", "") + " " + p.toLocaleTimeString("sv", { hour: "2-digit", minute: "2-digit" }) : ""); };
 const hasMedia = id => !!(V(id).video || (V(id).stills || []).length);
 const isPick = id => id.endsWith("-bg");
 // Open = not fixed, and not a pure "Bra, behåll!" note (a note with no tags counts)
@@ -478,22 +480,22 @@ const approvedAt = id => V(id).approved || +(rDate(V(id).rendered) || 0);
 const ready = () => ALL.filter(e => !isBg(e.id) && !isShort(e.id) && statusOf(e.id) === "klar").sort((a, b) => approvedAt(a.id) - approvedAt(b.id));
 function renderPub() {
   const r = ready();
-  $("#pubLead").textContent = !loaded ? "Laddar…" : r.length ? `${r.length} godkända, i den ordning de godkändes. Sätt status Live när de är uppe.` : "";
+  $("#pubLead").textContent = !loaded ? "Laddar…" : r.length ? `${r.length} godkända, i den ordning de godkändes. Sätt status Schemalagd eller Live när de är uppe.` : "";
   const groups = ORDER.map(t => [t, r.filter(e => typeOf(e.id) === t)]).filter(g => g[1].length);
   put($("#pubBody"), groups.length ? groups.map(([t, eps]) => `<h2 class="sec">${TYPES.find(x => x[0] === t)[1]} <span class="cnt">${eps.length}</span></h2><div class="cards">${eps.map(card).join("")}</div>`).join("")
     : `<div class="empty">${loaded ? "Inget godkänt än. Tryck Godkänn på en video när den är klar." : "Laddar…"}</div>`);
 }
-// Julkalendern: lucka 1–24 as a checklist. Done = Klar att publicera or Live.
+// Julkalendern: lucka 1–24 as a checklist. Done = Schemalagd or Live on YouTube.
 const JUL = Array.from({ length: 24 }, (_, i) => "J" + String(i + 1).padStart(2, "0"));
-const julIsDone = id => ["klar", "live"].includes(statusOf(id));
+const julIsDone = id => ["schemalagd", "live"].includes(statusOf(id));
 const julDone = () => JUL.filter(julIsDone).length;
 function renderJul() {
   const made = JUL.filter(id => ALL.find(e => e.id === id));
-  $("#julLead").textContent = !loaded ? "Laddar…" : `${julDone()} av 24 luckor klara. ${made.length - julDone()} på gång, ${24 - made.length} öppna.`;
+  $("#julLead").textContent = !loaded ? "Laddar…" : `${julDone()} av 24 schemalagda eller live på YouTube. ${made.filter(id => statusOf(id) === "klar").length} godkända men inte uppladdade, ${made.filter(id => statusOf(id) === "granska").length} att granska.`;
   put($("#julRows"), JUL.map(id => { const has = ALL.find(e => e.id === id), st = statusOf(id), ok = julIsDone(id), c = openItems().filter(i => i.ep === id).length, nm = nameOf(id);
     return `<button class="vrow jrow${ok ? " done" : ""}" type="button" ${has ? `data-go="${id}"` : "disabled"}><span class="tick${ok ? " on" : ""}" aria-label="${ok ? "Klar" : "Inte klar"}"></span>
       <span class="name"><span class="num">${+id.slice(1)}</span>&nbsp; ${has && nm !== id ? esc(nm) : has ? "Namn saknas" : "Öppen lucka"}</span>
-      <span class="st">${has ? `<span class="dot ${st}"></span>${esc(statusName(st))}` : ""}</span>
+      <span class="st">${has ? `<span class="dot ${st}"></span>${esc(st === "klar" ? "Godkänd, inte uppladdad" : statusText(id))}` : ""}</span>
       <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join(""));
 }
 // Shorts: egen flik så att avsnittsvyerna bara handlar om avsnitten. Parkerade (arkiv) shorts visas inte.
@@ -511,7 +513,7 @@ function renderShorts() {
   $("#shortsLead").textContent = !loaded ? "Laddar…" : w.length + f.length ? `${w.length + f.length} väntar på granskning, ${open.length} öppna kommentarer.` : open.length ? `${open.length} öppna kommentarer.` : "Inget att granska just nu.";
   const rows = list => list.map(e => { const st = statusOf(e.id), d = rDate(V(e.id).rendered), c = open.filter(i => i.ep === e.id).length;
     return `<button class="vrow" type="button" data-go="${esc(e.id)}"><span class="num"></span><span class="name">${esc(shortName(e.id))}</span>
-      <span class="st"><span class="dot ${st}"></span>${esc(statusName(st))}</span><span class="when">${d ? esc(when(d, true)) : V(e.id).youtube ? "på YouTube" : "–"}</span>
+      <span class="st"><span class="dot ${st}"></span>${esc(statusText(e.id))}</span><span class="when">${d ? esc(when(d, true)) : V(e.id).youtube ? "på YouTube" : "–"}</span>
       <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join("");
   put($("#shortsBody"),
     (open.length ? `<h2 class="sec">Öppen feedback <span class="cnt hot">${open.length}</span></h2><div class="panel">${eps.map(ep => `<div class="todo-ep"><h3><button type="button" data-go="${esc(ep)}">${esc(shortName(ep))}</button><span class="dot ${statusOf(ep)}"></span><span class="cnt">${open.filter(i => i.ep === ep).length}</span></h3>${open.filter(i => i.ep === ep).sort(bySec).map(i => itemRow(i, false)).join("")}</div>`).join("")}</div>` : "")
@@ -532,7 +534,7 @@ function renderAlla() {
   const n = id => openItems().filter(i => i.ep === id).length;
   put($("#rows"), list.length ? list.map(e => { const st = statusOf(e.id), d = rDate(V(e.id).rendered), c = n(e.id);
     return `<button class="vrow" type="button" data-go="${esc(e.id)}"><span class="num">${/^B-/.test(e.id) ? "" : esc(e.id)}</span><span class="name">${esc(shortName(e.id))}</span>
-      <span class="st"><span class="dot ${st}"></span>${esc(statusName(st))}</span><span class="when">${d ? esc(when(d, true)) : V(e.id).youtube ? "på YouTube" : "–"}</span>
+      <span class="st"><span class="dot ${st}"></span>${esc(statusText(e.id))}</span><span class="when">${d ? esc(when(d, true)) : V(e.id).youtube ? "på YouTube" : "–"}</span>
       <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join("") : `<div class="empty">Inget matchar.</div>`);
 }
 $("#filters").addEventListener("click", e => { const b = e.target.closest("[data-filter]"); if (b) { filter = b.dataset.filter; renderAlla(); } });
@@ -565,14 +567,14 @@ function renderVideo() {
   $("#backBtn").textContent = "← " + { granska: "Att granska", todo: "Att göra", publicera: "Att publicera", jul: "Julkalendern", shorts: "Shorts", alla: "Alla videor", assets: "Assets" }[from];
   $("#epTitle").textContent = titleOf(id);
   const st = statusOf(id), d = rDate(v.rendered);
-  $("#epMeta").innerHTML = `<span><span class="dot ${st}"></span> ${esc(statusName(st))}</span>` + (d ? `<span>Renderad <b>${esc(when(d))}</b>${rNote(v.rendered) ? " · " + esc(rNote(v.rendered)) : ""}</span>` : "")
+  $("#epMeta").innerHTML = `<span><span class="dot ${st}"></span> ${esc(statusText(id))}</span>` + (d ? `<span>Renderad <b>${esc(when(d))}</b>${rNote(v.rendered) ? " · " + esc(rNote(v.rendered)) : ""}</span>` : "")
     + (v.duration ? `<span>Längd <b>${fmt(v.duration)}</b></span>` : "") + (isNew(id) ? `<span class="pill ink">Ny rendering</span>` : "")
     + (V(id + "-bg").stills ? `<a class="chip" href="#${esc(id)}-bg">${picked(id + "-bg") ? "Bakgrund: " + esc(picked(id + "-bg").pick) : "Välj bakgrund"} →</a>` : "");
   $("#statusPick").innerHTML = STATUSES.map(([k, l]) => `<option value="${k}"${k === st ? " selected" : ""}>${l}</option>`).join("");
   $("#statusPick").disabled = !db;
-  $("#approveBtn").textContent = st === "klar" ? "✓ Godkänd" : st === "live" ? "Live" : "Godkänn";
+  $("#approveBtn").textContent = st === "klar" ? "✓ Godkänd" : ["live", "schemalagd"].includes(st) ? statusText(id) : "Godkänn";
   $("#approveBtn").className = st === "klar" ? "btn" : "btn ghost";
-  $("#approveBtn").disabled = st === "live" || isPick(id) || !db;
+  $("#approveBtn").disabled = ["live", "schemalagd"].includes(st) || isPick(id) || !db;
   $("#approveBtn").title = st === "klar" ? "Klicka för att ångra" : "Klar att publicera, flyttas till Att publicera";
   $("#file").textContent = v.file ? "Fil: " + v.file : "";
   $("#ytLink").hidden = !v.youtube; if (v.youtube) $("#ytLink").href = v.youtube;
@@ -582,7 +584,7 @@ function renderVideo() {
     shownVideo = key;
     $("#player").hidden = !v.video && !!(v.stills || []).length;
     $("#player").innerHTML = v.video ? `<video id="vid" controls preload="metadata" playsinline src="${esc(v.video)}"></video>`
-      : `<div class="none">${!loaded ? "Laddar…" : v.youtube ? `Den här videon är live.<br><a href="${esc(v.youtube)}" target="_blank" rel="noopener">Öppna på YouTube</a>` : "Ingen film uppladdad än."}</div>`;
+      : `<div class="none">${!loaded ? "Laddar…" : v.youtube ? `Den här videon ligger på YouTube.<br><a href="${esc(v.youtube)}" target="_blank" rel="noopener">Öppna på YouTube</a>` : "Ingen film uppladdad än."}</div>`;
     const vid = $("#vid"); if (vid) vid.addEventListener("loadedmetadata", () => { renderMarks(); if (pendingSeek != null) { vid.currentTime = pendingSeek; pendingSeek = null; } });
   }
   const vid = $("#vid");
@@ -762,7 +764,7 @@ const LOCAL = "lk-feedback-lokal", remote = { feedback: {}, videos: {} };
 const readLocal = () => { try { return JSON.parse(localStorage.getItem(LOCAL)) || { feedback: {}, videos: {} }; } catch (e) { return { feedback: {}, videos: {} }; } };
 // A browser copy of a video is a whole old document: take only its status, and only while it is about the render on GitHub.
 // Never undo Live with a Godkänd or Att granska from before it went up.
-const pickVideo = (r, m) => !r ? m : r.rendered !== m.rendered || (r.status === "live" && ["klar", "granska"].includes(m.status)) ? r : { ...r, status: m.status, approved: m.approved };
+const pickVideo = (r, m) => !r ? m : r.rendered !== m.rendered || (["live", "schemalagd"].includes(r.status) && ["klar", "granska"].includes(m.status)) ? r : { ...r, status: m.status, approved: m.approved };
 const merge = (r, l = {}, vid = false) => { const d = { ...r }; for (const k in l) l[k] === null ? delete d[k] : d[k] = vid ? pickVideo(r[k], l[k]) : l[k]; return d; };
 const localMutate = async (name, fn) => {
   const l = readLocal(), d = JSON.parse(JSON.stringify(merge(remote[name], l[name], name === "videos"))); fn(d);

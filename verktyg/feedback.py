@@ -7,7 +7,7 @@ media: releasen `forhandsvisningar`. Kräver gh (inloggad) och ffmpeg.
   python3 verktyg/feedback.py lokal < inklistrat.txt   lägg upp det sidan sparat i webbläsaren (```lk-lokal-blocket)
   python3 verktyg/feedback.py video EP FIL [--namn N] [--status granska] [--not "ny backe"]
                                                      gör förhandsvideo (640 px), ladda upp, uppdatera videos.json
-  python3 verktyg/feedback.py status STATUS EP [EP ...]   sätt status (plan/pagar/granska/klar/live/arkiv) på videodokument
+  python3 verktyg/feedback.py status STATUS EP [EP ...]   sätt status (plan/pagar/granska/klar/schemalagd/live/arkiv) på videodokument
   python3 verktyg/feedback.py bilder EP FIL [FIL ...] [--etikett "0:29" ...] [--namn N] [--rader]
                                                      stillbilder i stället för film (bakgrunder, luckor)
 """
@@ -90,7 +90,7 @@ def cmd_lokal(a):
                 if m is None:
                     d.pop(k, None)
                 elif name == "videos" and r:   # same rule as pickVideo on the page: only status, only for the render on GitHub
-                    if r.get("rendered") == m.get("rendered") and not (r.get("status") == "live" and m.get("status") in ("klar", "granska")):
+                    if r.get("rendered") == m.get("rendered") and not (r.get("status") in ("live", "schemalagd") and m.get("status") in ("klar", "granska")):
                         r.update(status=m.get("status"), approved=m.get("approved"))
                 elif not (name == "feedback" and r and r.get("fixed") and (r.get("fixedAt") or 1) > (m.get("fixedAt") or 0)):
                     d[k] = m
@@ -115,6 +115,10 @@ def cmd_status(a):
             if e not in d:
                 raise SystemExit(f"finns inte: {e}")
             d[e]["status"] = a.status
+            if a.publicering:
+                d[e]["publish"] = a.publicering
+            if a.youtube:
+                d[e]["youtube"] = a.youtube
             if a.status == "klar":
                 d[e].setdefault("approved", int(time.time() * 1000))  # Att publicera sorterar på godkänt-tiden
     mutate("videos", fn, f"videos status {a.status}: {', '.join(a.ep)}")
@@ -166,12 +170,13 @@ s = p.add_subparsers(required=True)
 x = s.add_parser("lista"); x.add_argument("ep", nargs="?"); x.set_defaults(f=cmd_lista)
 x = s.add_parser("lokal"); x.set_defaults(f=cmd_lokal)
 x = s.add_parser("fixad"); x.add_argument("id", nargs="+"); x.set_defaults(f=cmd_fixad)
-x = s.add_parser("status"); x.add_argument("status", choices=["plan", "pagar", "granska", "klar", "live", "arkiv"])
+x = s.add_parser("status"); x.add_argument("status", choices=["plan", "pagar", "granska", "klar", "schemalagd", "live", "arkiv"])
 x.add_argument("ep", nargs="+"); x.set_defaults(f=cmd_status)
+x.add_argument("--publicering", help='när den går ut, "2026-12-01 05:00"'); x.add_argument("--youtube", help="länken")
 for name, f in (("video", cmd_video), ("bilder", cmd_bilder)):
     x = s.add_parser(name); x.add_argument("ep")
     x.add_argument("fil", nargs="+" if name == "bilder" else None)
-    x.add_argument("--namn"); x.add_argument("--status", choices=["plan", "pagar", "granska", "klar", "live", "arkiv"])
+    x.add_argument("--namn"); x.add_argument("--status", choices=["plan", "pagar", "granska", "klar", "schemalagd", "live", "arkiv"])
     x.add_argument("--not", dest="not_", default="", help="kort notis efter tiden, t.ex. 'förhandsvisning, utan ljud'")
     x.set_defaults(f=f)
 s.choices["video"].add_argument("--utan-bilder", action="store_true", help="ta bort gamla stillbilder")
