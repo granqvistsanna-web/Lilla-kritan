@@ -36,7 +36,7 @@
 36-luktar-skog  [happy sigh] Mmm … de luktar skog.
 37-ekorren-samlar  [warmly] Ekorren tycker om ekollon. Den samlar dem till vintern.
 38-hej-ekorren  [happy] Titta, där är den ju! Hej, ekorren! Hej, hej!
-39-vad-vaxer-dar  [curious] Titta, vid stubben. Vad växer där?
+39-vad-vaxer-dar  [curious] Titta, vad växer där?
 40-en-svamp  [happy] En svamp! En röd svamp med vita prickar.
 41-giftig  [warmly] Den är giftig. Den ska man inte äta.
 42-titta-pa-den  [warmly] Men man kan titta på den.

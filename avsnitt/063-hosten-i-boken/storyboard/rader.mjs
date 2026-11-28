@@ -45,7 +45,7 @@ export const ROST = [
   ['36-luktar-skog', 2.29, 'Mmm … de luktar skog.'],
   ['37-ekorren-samlar', 4.17, 'Ekorren tycker om ekollon. Den samlar dem till vintern.'],
   ['38-hej-ekorren', 4.49, 'Titta, där är den ju! Hej, ekorren! Hej, hej!'],
-  ['39-vad-vaxer-dar', 3.15, 'Titta, vid stubben. Vad växer där?'],
+  ['39-vad-vaxer-dar', 1.9, 'Titta, vad växer där?'],
   ['40-en-svamp', 4.16, 'En svamp! En röd svamp med vita prickar.'],
   ['41-giftig', 2.92, 'Den är giftig. Den ska man inte äta.'],
   ['42-titta-pa-den', 1.72, 'Men man kan titta på den.'],
@@ -90,8 +90,8 @@ export const RADER = [
     bild: 'Ett löv lossnar ur kronan och singlar sakta ner till marken, sedan ett till', ljudtext: 'prassel-lov svagt', s: { falla: 2 } },
 
   // --- Hej, räven ---
-  { id: '07', d: 0.7 + L(10) + 1.2, plats: 'Rävens plats, halvbild', malin: [[10, 0.7]], ljud: [['pop/pop-2', 0.2], R(1, 0.7 + L(10) + 0.2)],
-    bild: 'Rävens kort fälls upp mitt fram med en liten efterstudsning. Räven vinkar, svansen viftar', ljudtext: 'pop, rav-gullig-1 (hej)', s: { vy: 'halv', rav: 'uppe', falla: 1 } },
+  { id: '07', d: 3.1 + L(10) + 1.2, plats: 'Rävens plats, halvbild', malin: [[10, 3.1]], ljud: [R(1, 3.1 + L(10) + 0.2)],   // stegljuden (lövprassel per steg) räknas ur gången i boken.js
+    bild: 'Räven går lugnt in i bilden från vänster på löven (6 steg, ca 2,4 s), stannar mitt fram med en liten sättning, tittar sig omkring och sedan glad på oss. Hej 0,55 s efter att den stannat, sedan vinkar räven, svansen viftar (Sanna 28/11: samma entré i alla bokavsnitt)', ljudtext: 'lövprassel per steg, rav-gullig-1 (hej)', s: { vy: 'halv', rav: 'uppe', falla: 1 } },
   { id: '07b', d: 0.2 + L(11) + SVAR, plats: 'Rävens plats, halvbild', malin: [[11, 0.2]], ljud: [R('2', 0.2 + L(11) + 0.2)],
     bild: 'Räven tittar upp på ett fallande löv och följer det med blicken ner till marken. Pausen: förtjust', ljudtext: 'rav-gullig-2 (förtjust)', s: {} },
 

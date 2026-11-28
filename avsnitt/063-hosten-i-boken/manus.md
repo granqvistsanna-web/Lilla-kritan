@@ -111,7 +111,7 @@ Lilla Kritans logotyp 1 s, sedan skrivbordet med den stängda bruna boken (recep
 | 21b | Närbild, räven luktar, nosen ner, blundar | Mmm … de luktar skog. | `nos`, mysig suck |
 | 21c | Halvbild mot ekollonen och ekens stam. Ekorrens svans syns lite bakom stammen (aldrig gömd) | Ekorren tycker om ekollon. Den samlar dem till vintern. | – |
 | 21d | Samma: ekorrens kort fälls upp bredvid stammen på *"Titta"* med `pop`, två små skutt fram till ekollonen, den tar ett och skuttar tillbaka till stammen. Räven vinkar till den på *"Hej, ekorren"* | Titta, där är den ju! Hej, ekorren! Hej, hej! | `pop`, `hopp-mjuk` litet, `rav-gullig-1b` |
-| 22 | Halvbild mot stubben: svampens röda hatt syns lite över gräset från rad 18 (kortet halvt uppfällt, aldrig gömt). Barnet gissar (3 s) | Titta, vid stubben. Vad växer där? *(gisspaus 3 s)* | – |
+| 22 | Halvbild mot stubben: svampens röda hatt syns lite över gräset från rad 18 (kortet halvt uppfällt, aldrig gömt). Barnet gissar (3 s) | Titta, vad växer där? *(gisspaus 3 s)* | – |
 | 22b | Svampens kort fälls upp helt på *"svamp"* med `pop`. Räven vänder sig dit, svampen studsar lite | En svamp! En röd svamp med vita prickar. | `pop` |
 | 22c | Halvbild, räven skakar lugnt på huvudet, sedan lutar den sig fram och tittar | Den är giftig. Den ska man inte äta. Men man kan titta på den. | `rav-gullig-7b` |
 | 23 ✱ | Närbild, räven tittar på oss | Var det en fin höstdag, räven? *(paus: förtjust, nick)* | `rav-gullig-2d` |
@@ -172,7 +172,7 @@ Malin – Professional Swedish Narration, Eleven v3, stability 0,5, similarity 0
 [happy sigh] Mmm … de luktar skog.
 [warmly] Ekorren tycker om ekollon. Den samlar dem till vintern.
 [happy] Titta, där är den ju! Hej, ekorren! Hej, hej!
-[curious] Titta, vid stubben. Vad växer där?
+[curious] Titta, vad växer där?
 [happy] En svamp! En röd svamp med vita prickar.
 [warmly] Den är giftig. Den ska man inte äta.
 [warmly] Men man kan titta på den.
