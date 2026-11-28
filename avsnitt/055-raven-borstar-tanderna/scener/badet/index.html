@@ -13,7 +13,9 @@
      Rendera: node avsnitt/055-raven-borstar-tanderna/scener/render.mjs avsnitt/055-raven-borstar-tanderna/scener/badet [--snabb].
      Bara hårda klipp; den enda åkningen är zoomen in i teckningen. Kritan är liten, utan ansikte, knackar aldrig.
      Omgång 6 (Sanna 28/11): borstarna i tre färger (liten turkos, jättestor lila, lagom röd — LAGOM/LAGOM_LIGG i saker/),
-     borsten lutar aldrig in över huvudet i rad 10, och den liggande borsten är platt (rondell i stället för uppåtstickande block). -->
+     borsten lutar aldrig in över huvudet i rad 10, och den liggande borsten är platt (rondell i stället för uppåtstickande block).
+     Omgång 7 (Sanna 28/11, feedback 2:18): tandkrämstuben står synlig bakom muggen (toppen och sidan syns) i stället för
+     att ligga platt gömd — "make it more visible, toothpaste standing next to cup". Malins "Bakom muggen!" stämmer fortfarande. -->
 <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
   <defs>
     <filter id="boil" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="5000">
@@ -72,7 +74,7 @@ const LITEN = SAK + 'tandborsten-tunn.png', STOR = R + 'tandborste-stor/cut/tand
 // omgång 6 (Sanna 28/11): tre olika färger — den lilla turkos, den jättestora lila (STOR), den lagom röd;
 // den lagom ligger platt på läppen i en variant utan uppåtstickande block ("polish laying down toothbrush")
 const LAGOM = SAK + 'stora-tandborsten-4-rod.png', LAGOM_LIGG = SAK + 'stora-tandborsten-4-rod-liggande.png', PAD_DY = 118;   // PAD_DY: pastan på rondellen (bildens y)
-const TUB = SAK + 'tandkramen-tunn.png', TUB_WH = [386, 741], TK = 0.13;   // normal storlek igen (Sanna 28/11 omgång 5: "make toothpaste normal size"); göms liggande bakom muggen (BAKOM)
+const TUB = SAK + 'tandkramen-tunn.png', TUB_WH = [386, 741], TK = 0.13;   // normal storlek igen (Sanna 28/11 omgång 5: "make toothpaste normal size"); står bakom muggen (BAKOM)
 const KONTUR = '/avsnitt/055-raven-borstar-tanderna/storyboard/tandborste-kontur.json';
 const STORF = +(new URLSearchParams(location.search).get('stor') ?? 0.9);   // den stora borsten 1,2 × (Sanna 28/11 omgång 4) → 0,9 (omgång 5: "a bit smaller, a bit more normal size"); prov ?stor=
 const LK = 0.075, SK = 0.27 * STORF, GREPP = [800, 120], HUVUD = [90, 119];   // borstarnas skala (den lilla 0,15 → 0,12 → 0,085, Sanna 28/11 "obviously too small" → 0,055 utan MINI (omgång 5: "still looks normal size when brushing") → 0,075 ("looks too tiny"); den stora 2,25 ×), skaftets ände och borsthuvudet i bilden
@@ -84,7 +86,7 @@ const LIGG = [HX + 130, RIM - 4, 0, SK];   // 100 → 130: den större stora bor
 const I_MUGG = [MUGGX + 5 * MINI, RIM - 32, 100, LK];   // greppet högt i muggen, så att den korta borstens huvud sticker upp över kanten                            // den lilla i muggen (bakom muggens framsida)
 const STOR_MUGG = [MUGGX + 11 * MINI, RIM + 6 - 55.6 * MINI, 98, SK];                        // den stora vilar i muggen: skaftet når botten, huvudet högt över kanten
 const liggY = v => RIM + 4 - TW / 2 * Math.abs(Math.sin(v * Math.PI / 180));   // tubens kork-punkt så att tuben vilar på läppen vid lutningen v
-const BAKOM = [MUGGX + MW / 2 + 14, liggY(-90), -90];                 // tuben ligger bakom muggen (välter i rad 10): korken sticker fram vid högra sidan
+const BAKOM = [MUGGX + MW / 2 + 14, RIM + 4, 0];                      // tuben står bakom muggen (åker dit i rad 10): toppen och högra sidan syns (Sanna 28/11 omgång 6: "make it more visible, toothpaste standing next to cup")
 const TASS_L = [168, 655], HA = 125;   // HA: vänstra armen lyft ut förbi kroppens kant (som vinkningen), så att tassen och saken syns                                                 // vänstra tassen i riggens ruta (där en sak hålls)
 let VID, PALL_KS, PALL_X0, PALL_Y0, STEG1;
 
@@ -359,14 +361,14 @@ const S = {
   // tittar åt vänster, sedan åt höger (ögonen, huvudet vänds inte)
   '12': (tl, d) => { const v = del(0.5, 0.9, tl) - 2 * del(1.5, 2.0, tl) + del(d - 0.8, d - 0.3, tl);
     return BAD({ kam: K_ANS(), f: F('nyfiken', { titt: [-16 * v, 4] }), p: P({ oron: [-4 + 10 * v, -4 - 10 * v], svans: vipp(tl, 1.0) }), kant: { tub: 'bakom', stor: LIGG }, platt: true }); },
-  // frågan i bred bild, efter 1,5 s klipp till närbild på muggen: korken sticker fram; efter 3 s skimrar den svagt
+  // frågan i bred bild, efter 1,5 s klipp till närbild på muggen: tuben står bakom och sticker upp ovanför den; efter 3 s skimrar den svagt
   '13': (tl, d) => { const g = tl - (0.3 + LN(28) + 3.0);
-    return BAD({ kam: tl < 1.5 ? K_HALV : K_MUGG, f: F('nyfiken', { titt: [-10, 8] }), p: P(), kant: { tub: 'bakom', stor: LIGG }, platt: true, korkSkim: 0.4 * del(0, 0.6, g) }); },
-  // korken skimrar tydligt; klipp ut: tuben glider fram bakom muggen till tassen, ett litet glatt skutt; reaktionen i närbild
+    return BAD({ kam: tl < 1.5 ? K_HALV : K_MUGG, f: F('nyfiken', { titt: [-10, 8] }), p: P(), kant: { tub: 'bakom', stor: LIGG }, platt: true, tubSkim: 0.4 * del(0, 0.6, g) }); },
+  // tuben skimrar tydligt; klipp ut: tuben glider fram bakom muggen till tassen, ett litet glatt skutt; reaktionen i närbild
   '14': (tl, d) => { const c1 = 0.6, c2 = d - 1.0, u = kl((tl - 0.8) / 0.7), arm = del(0.7, 1.3, tl);
     const kam = tl < c1 ? K_MUGG : tl < c2 ? K_HALV : K_ANS();
     const p = skutt(P({ armar: [100 * arm, 0], oron: [-12, -12], svans: vipp(tl, 1.4, 2) }), tl, 1.6);
-    return BAD({ kam, f: F(tl < c1 ? 'nyfiken' : 'jatteglad'), p, kant: { tub: u <= 0 ? 'bakom' : null, stor: LIGG }, platt: true, korkSkim: tl < c1 ? 0.4 + 0.5 * del(0, 0.3, tl) : 0,
+    return BAD({ kam, f: F(tl < c1 ? 'nyfiken' : 'jatteglad'), p, kant: { tub: u <= 0 ? 'bakom' : null, stor: LIGG }, platt: true, tubSkim: tl < c1 ? 0.4 + 0.5 * del(0, 0.3, tl) : 0,
       tubFlyg: u > 0 && u < 1 ? u : null, hall: u >= 1 ? { tub: true } : null }); },
   // tätt på borsthuvudet: tuben lutar och kläms, en rand tandkräm växer på borsten på "plutt!"; sedan lyfts tuben ur bild
   '15': (tl, d) => { const p = 0.3 + PLUTT;
@@ -467,7 +469,7 @@ function ritaBad(st, t) {
   if (st.litenSkim > 0.01) { const [hx, hy] = huvudPos([I_MUGG[0], I_MUGG[1] - 30 * MINI * st.litenSkim / 0.55, I_MUGG[2], LK]); glod(hx, hy, 70, st.litenSkim); skimmer(hx, hy, st.litenSkim, 1.1); }
   if (st.storSkim > 0.01) { const c = ISCEN(SAKG.querySelector('image')); glod(c.x, c.y - 40, 130, st.storSkim); skimmer(c.x, c.y - 40, st.storSkim, 1.6); }
   // skimmer på korken, på de rena tänderna, tandglimten
-  if (st.korkSkim) skimmer(BAKOM[0] - 6, BAKOM[1], st.korkSkim, 0.4);
+  if (st.tubSkim) skimmer(BAKOM[0] + 8, RIM + 4 - TH * 0.82, st.tubSkim, 0.5);   // på den stående tubens synliga överdel
   if (st.rentSkim && st.rentSkim[1] > 0.02) { const tander = [...G.querySelectorAll('.tand')];
     st.rentSkim[0].forEach(j => { const e = tander[j]; if (e && +e.getAttribute('opacity') >= 0.5) { const c = ISCEN(e); lagg('fram', kritGnista(c.x, c.y - 4, 8 * st.rentSkim[1])); } }); }
   if (st.glimt) tandglimt(t);
