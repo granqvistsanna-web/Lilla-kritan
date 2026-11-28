@@ -316,8 +316,7 @@ window.ready = (async () => {
     if (n === 'fia') F.fig.querySelectorAll('.skugga').forEach(e => e.style.display = 'none');
     if (n === 'disa') { BAT.yttre = document.createElementNS(NS, 'g'); BAT.yttre.setAttribute('transform', `scale(${BAT_S})`);
       $('figurer').prepend(BAT.yttre); Object.assign(BAT, await batBygg(BAT.yttre)); } }   // längst bak: båten kör bakom Gurra
-  await Promise.all([LAGER + 'disco-orange.png', LAGER + 'discokula-orange.png', R + 'fisk-orange-v2/cut/fisk-orange-v2.png', R + 'fagel-orange-v2/delar/fagel-hel.png']
-    .map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; })));
+  await bilderKlara([LAGER + 'disco-orange.png', LAGER + 'discokula-orange.png', R + 'fisk-orange-v2/cut/fisk-orange-v2.png', R + 'fagel-orange-v2/delar/fagel-hel.png']);   // kastar om en bild inte laddas (QA 2026-11-28)
   window.LJUD = ljud();
   const q = new URLSearchParams(location.search).get('t');
   rita(q ? +q - E0 : 0);

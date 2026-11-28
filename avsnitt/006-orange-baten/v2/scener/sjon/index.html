@@ -384,8 +384,7 @@ window.ready = (async () => {
   FIA.fig = LF.figur(0, 0, FIA_SK, FIA.g);
   FIA.fig.querySelectorAll('.skugga').forEach(e => e.style.display = 'none');
   FAGELP = document.createElementNS(NS, 'g'); B.mast.appendChild(FAGELP);
-  await Promise.all(['/assets/bakgrunder/sjon-v2/sjon-v2.png', FISK, APELSIN, FAGEL + 'fagel-vinge.png', FAGEL + 'fagel-kropp.png', KORN]
-    .map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; })));
+  await bilderKlara(['/assets/bakgrunder/sjon-v2/sjon-v2.png', FISK, APELSIN, FAGEL + 'fagel-vinge.png', FAGEL + 'fagel-kropp.png', KORN]);   // kastar om en bild inte laddas (QA 2026-11-28)
   window.LJUD = ljud();
   const q = new URLSearchParams(location.search).get('t');
   rita(q ? +q - E0 : 0);

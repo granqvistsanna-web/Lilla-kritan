@@ -302,8 +302,7 @@ window.ready = (async () => {
   A = { g: $('agda'), blinka: skapaBlinka(37) };
   A.fig = LA.figur(0, 0, AS, A.g);
   A.fig.querySelectorAll('.skugga').forEach(e => e.style.display = 'none');
-  await Promise.all([BRYGGA, KORG, APELSIN, BANAN, APPLE, KORN, '/assets/bakgrunder/sjon-v2/sjon-v2.png']
-    .map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; })));
+  await bilderKlara([BRYGGA, KORG, APELSIN, BANAN, APPLE, KORN, '/assets/bakgrunder/sjon-v2/sjon-v2.png']);   // kastar om en bild inte laddas (QA 2026-11-28)
   window.LJUD = ljud();
   const q = new URLSearchParams(location.search).get('t');
   rita(q ? +q - E0 : 0);
