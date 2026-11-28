@@ -1420,9 +1420,11 @@
   "duration": 218.4,
   "rendered": "2026-11-27 18:15 (Nya Gröna sången (014 v2, slutrenderad): Fia, starkare blå himmel som blir grön, grodans hopp och trafikljuset. 3D-dörren och irisslutet som förut: dörren stänger över traktorn.)",
   "file": "produktion/youtube/shorts/jul/13-grona-sangen/13-grona-sangen.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Gröna sången",
-  "approved": 1795804294729
+  "approved": 1795804294729,
+  "publish": "2026-12-13 05:00",
+  "youtube": "https://youtu.be/wYJ_7jiIYXI"
  },
  "J10": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J10-1127-0939.mp4",
