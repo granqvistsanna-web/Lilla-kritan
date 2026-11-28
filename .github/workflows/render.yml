@@ -14,10 +14,28 @@ run-name: Rendera ${{ inputs.scen }} ${{ inputs.flaggor }} (${{ inputs.bitar }} 
 jobs:
   bitar:
     runs-on: ubuntu-24.04   # inte latest: 26.04 saknar Playwrights typsnittspaket (2026-11-16)
-    outputs: { lista: '${{ steps.l.outputs.lista }}' }
+    outputs: { lista: '${{ steps.l.outputs.lista }}', vecka: '${{ steps.l.outputs.vecka }}' }
     steps:
       - id: l
-        run: echo "lista=$(seq 0 $(( ${{ inputs.bitar }} - 1 )) | jq -sc .)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "lista=$(seq 0 $(( ${{ inputs.bitar }} - 1 )) | jq -sc .)" >> "$GITHUB_OUTPUT"
+          echo "vecka=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+
+  # Sparar repots .git i Actions-cachen en gång i veckan (ca 6,5 GB, gränsen är 10 GB). Bitarna hämtar den i stället för
+  # att checka ut 6,5 GB från GitHub (150–234 s per maskin 27/11) och hämtar bara de nya committarna ovanpå.
+  cache:
+    needs: bitar
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/cache/restore@v4
+        id: c
+        with: { path: .git, key: 'git-${{ needs.bitar.outputs.vecka }}', lookup-only: true }
+      - if: steps.c.outputs.cache-hit != 'true'
+        uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - if: steps.c.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with: { path: .git, key: 'git-${{ needs.bitar.outputs.vecka }}' }
 
   rendera:
     needs: bitar
@@ -31,9 +49,12 @@ jobs:
       PLAYWRIGHT_MJS: /tmp/pw/node_modules/playwright/index.mjs
     steps:
       # Hela repot: gles checkout (utan mix-1:s 800 MB kritsvepsbilder) provades 27/11 och blev inte snabbare,
-      # eftersom git då hämtar filerna en och en.
+      # eftersom git då hämtar filerna en och en. I stället: veckans .git ur cachen (se jobbet cache), sedan hämtar
+      # checkout bara det nya. clean: false, annars checkar den först ut den gamla versionen i onödan.
+      - uses: actions/cache/restore@v4
+        with: { path: .git, key: 'git-${{ needs.bitar.outputs.vecka }}', restore-keys: git- }
       - uses: actions/checkout@v4
-        with: { fetch-depth: 1 }
+        with: { fetch-depth: 1, clean: false }
       - uses: actions/cache@v4
         with: { path: ~/.cache/ms-playwright, key: chromium-pw-1.49.1 }
       - uses: actions/setup-node@v4
