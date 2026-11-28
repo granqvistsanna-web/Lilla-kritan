@@ -2114,5 +2114,13 @@
   "file": "produktion/youtube/shorts/gissa/arstider/glass/glass-liggande.mp4",
   "status": "granska",
   "name": "Gissa glass 16:9"
+ },
+ "GA-apple-16x9": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/GA-apple-16x9-1128-1835.mp4",
+  "duration": 22.0,
+  "rendered": "2026-11-28 18:35",
+  "file": "produktion/youtube/shorts/gissa/arstider/apple/apple-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa apple 16:9"
  }
 }
