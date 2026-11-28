@@ -11,6 +11,8 @@ echo "$n längd $D  $(ffmpeg -hide_banner -i "$f" -af ebur128=peak=true -f null 
 echo " svart: $(ffmpeg -hide_banner -i "$f" -vf "blackdetect=d=0.3:pix_th=0.12:pic_th=0.97" -an -f null - 2>&1 | grep -o 'black_start:[0-9.]* black_end:[0-9.]*' | tr '\n' ';')"
 echo " fryst >3s: $(ffmpeg -hide_banner -i "$f" -vf "freezedetect=n=0.001:d=3" -an -f null - 2>&1 | grep -o 'freeze_start: [0-9.]*\|freeze_duration: [0-9.]*' | tr '\n' ' ')"
 echo " tyst >3s: $(ffmpeg -hide_banner -i "$f" -af silencedetect=n=-50dB:d=3 -vn -f null - 2>&1 | grep -o 'silence_start: [0-9.]*\|silence_duration: [0-9.]*' | tr '\n' ' ')"
+# delar med olika färgomfång (molnets tv, lokala pc) fogade med -c copy: grått i spelare och vid omkodning. Rättas med out_range=tv på varje del i satt-ihop.sh (2026-11-28).
+echo " färgomfång: $(ffprobe -v error -skip_frame nokey -select_streams v:0 -show_entries frame=pts_time,color_range -of csv=p=0 "$f" | awk -F, '$2!=s{r=r sprintf(" %s från %.1fs", $2, $1); s=$2; n++} END{if(n>1) print "blandat:" r}')"
 python3 "$(dirname "$0")/qa-scen.py" "$f"
 for k in $(seq 1 19); do t=$(echo "$D*$k/20" | bc -l); ffmpeg -loglevel error -y -ss $t -i "$f" -frames:v 1 -vf scale=384:-1 $T/$(printf %02d $k).jpg; done
 ffmpeg -loglevel error -y -ss $(echo "$D-1.4" | bc) -i "$f" -frames:v 1 -vf scale=384:-1 $T/20.jpg
