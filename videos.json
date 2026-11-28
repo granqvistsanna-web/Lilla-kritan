@@ -2074,5 +2074,13 @@
   "file": "produktion/youtube/shorts/gissa/arstider/lov/lov-liggande.mp4",
   "status": "granska",
   "name": "Gissa lov 16:9"
+ },
+ "GA-snogubbe-16x9": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/GA-snogubbe-16x9-1128-1834.mp4",
+  "duration": 27.1,
+  "rendered": "2026-11-28 18:34",
+  "file": "produktion/youtube/shorts/gissa/arstider/snogubbe/snogubbe-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa snogubbe 16:9"
  }
 }
