@@ -2169,5 +2169,12 @@
   "rendered": "2026-11-28 19:48 (Nytt tema: frukt och grönsaker)",
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/majs/majs-staende.mp4",
   "status": "granska"
+ },
+ "gissa-ananas": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-ananas-1128-1948.mp4",
+  "duration": 21.8,
+  "rendered": "2026-11-28 19:48 (Nytt tema: frukt och grönsaker)",
+  "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/ananas/ananas-staende.mp4",
+  "status": "granska"
  }
 }
