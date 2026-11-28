@@ -33,7 +33,7 @@ const server = createServer(async (req, res) => {
 const url = `http://localhost:${server.address().port}/${relative(ROT, dir)}/index.html?${[snabb ? 'snabb' : '', FRAGA].filter(Boolean).join('&')}`;
 
 // KRITA_GL: grafikläge, t.ex. swiftshader (CPU, som molnet utan GPU) eller vulkan/gl-egl (Linux med GPU); standard metal (Mac)
-const b = await chromium.launch({ args: [`--use-angle=${process.env.KRITA_GL || 'metal'}`, '--enable-gpu', '--ignore-gpu-blocklist'] });
+const b = await chromium.launch({ channel: process.env.KRITA_KANAL || undefined, args: [`--use-angle=${process.env.KRITA_GL || 'metal'}`, '--enable-gpu', '--ignore-gpu-blocklist'] });   // KRITA_KANAL=chromium: hela Chromium (GPU i Linux) i stället för headless shell
 const p = await b.newPage({ viewport: VY });
 p.on('pageerror', e => console.error('sidfel:', e.message));
 p.on('console', m => { if (m.type() === 'error') console.error('konsol:', m.text()); });
