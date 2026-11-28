@@ -14,7 +14,11 @@ export const LUFT = (new URLSearchParams(location.search).get('prov') ?? 'l').in
 // dx flyttar den så att foten hamnar på samma punkt, höjden i samma px-skala som den stående.
 export const TH = LUFT ? 0.3 : 0.38, TPOS = { rod: [-0.42, 0.0], gul: [0.0, -0.02], lila: [0.42, 0.06] }, FOTFR = { rod: 0.396, gul: 0.388, lila: 0.404 };
 // de små blommorna med djuren, utspridda framför till höger (inte framför musen)
-export const ROSA = [0.9, 0.18], GULA = [0.8, 0.5];
+// ?insekter=tulpan|buske (Sanna 28/11 "polish flowers in spring with the bugs … a little garden or a bush with flowers", "they could also
+// show on the tulips that were watered"): tulpan = fjärilen på den lila och nyckelpigan på den gulas blad, småblommorna borta;
+// buske = busken med de två småblommorna tätt framför, en liten rabatt till höger. Utan parameter: som förut.
+export const INSEKTER = new URLSearchParams(location.search).get('insekter') || (LUFT ? 'tulpan' : 'gammal');   // Sanna 28/11 valde tulpan ("Top row is A")
+export const ROSA = INSEKTER === 'buske' ? [0.79, 0.25] : [0.9, 0.18], GULA = INSEKTER === 'buske' ? [0.95, 0.29] : [0.8, 0.5], BUSKPOS = [0.87, 0.13];
 // kannan: kritans teckning i gräset till höger om musen, sedan i handen, sedan tillbaka i gräset (rad 20)
 export const KANNAPOS = [0.42, 0.42], KH = 0.097;
 // lövträdet med fågelboet i grenklykan (BO_OFF: boets plats på trädkortet)
@@ -25,7 +29,8 @@ export const GREN = new URLSearchParams(location.search).get('gren') || 'flow'; 
 export const TRADET = [-0.68, -0.24], BO_OFF = GREN === 'kod' ? v3(0.214, 0.356, 0.03) : GREN === 'flow' ? v3(0.195, 0.329, 0.03) : v3(0.05, 0.4, 0.03),
   BOPOS = [TRADET[0] + BO_OFF.x, SIDA + BO_OFF.y, TRADET[1] + BO_OFF.z];   // flow: klykan vid px (715, 685) i trad-gren.png (synligt 98–797 × 67–1136)
 // musen: höjden (öronen till fötterna) och platserna, till vänster om blomman den vattnar, kannan i höger hand
-export const MH = LUFT ? 0.235 : 0.26, MUSPOS = { start: [0.27, 0.27], rod: [-0.66, 0.22], gul: [-0.22, 0.2], lila: [0.2, 0.26], blommor: [0.56, 0.28] };
+export const MH = LUFT ? 0.28 : 0.26, MUSPOS = LUFT ? { start: [0.27, 0.27], rod: [-0.58, 0.07], gul: [-0.16, 0.05], lila: [0.26, 0.13], blommor: INSEKTER === 'tulpan' ? [0.64, 0.2] : [0.56, 0.28] }   // Sanna 28/11 "mouse closer to tulips": närmare i sidled och djupled
+  : { start: [0.27, 0.27], rod: [-0.66, 0.22], gul: [-0.22, 0.2], lila: [0.2, 0.26], blommor: [0.56, 0.28] };
 
 export async function byggUppslaget(scen) {
   const [STEN, GRAN, BUSKE, TRAD1, APPEL, EK, HIMMEL, KULLE_BAK, KULLE_FRAM, MOLN1, MOLN2, MOLN3, SOL, BO, ROSA_B, GULA_B] = await Promise.all([
@@ -45,20 +50,23 @@ export async function byggUppslaget(scen) {
   pa(bredare(HIMMEL, 1.5), 2.03, 0, 0.07 + 2.03 / 2, 0.004, 2.3 * BOK);
   // solen: högt upp till höger. ?prov=l (Sanna 28/11 feedback 2:32 "happy face on sun, bigger sun, lower sun a bit", och "another sun
   // with sun lights further away"): sjon-saker/sol-orange.png (strålarna fria från skivan), glatt ansikte i kod som 062:s sol, lite lägre; 0,5 hög som 062:s (Sanna 28/11 "bigger sun" igen)
-  const SOLEN = LUFT ? pa(tex(trim(solAnsikte(await bild(B + 'sjon-saker/sol-orange.png'), 511, 512, 1.36))), 0.5, 0.18, 1.05) : pa(SOL, 0.24, 0.18, 1.15);
+  // bokens gemensamma sol (popupbok/bilder/sol-bok.png, Flow, gul i stället för orange; Sanna 28/11 "new sun please, polsh sun all use same sun", "more yellow sun")
+  const SOLEN = LUFT ? pa(tex(trim(solAnsikte(await bild(P + 'sol-bok.png'), 512, 512, 1.37))), 0.5, 0.18, 1.05) : pa(SOL, 0.24, 0.18, 1.15);
   // ?prov=l: molnen 6 mm framför solen (glider förbi framför den, ingen z-fight med den större solen), de två närmaste startar utanför den
-  const MOLNEN = [[MOLN1, 0.22, -0.7, 1.0], [MOLN2, 0.16, LUFT ? -0.34 : -0.2, 1.22], [MOLN3, 0.13, LUFT ? 0.62 : 0.3, 1.08]].map(([m, h, x, y], i) => ({ m: pa(m, h, x, y, LUFT ? 0.016 : 0.01), x, i }));
+  // Sanna 28/11 "no cloud overlap for any videos, no cloud over sun": molnen drev förr 0,01–0,012/s åt var sitt håll och gled in i varandra.
+  // Nu fasta platser fria från varandra (och solen), eget djup per moln och bara en lugn gungning ±0,05, som 062.
+  const MOLNEN = [[MOLN1, 0.22, -0.7, 1.0], [MOLN2, 0.16, -0.34, 1.22], [MOLN3, 0.13, 0.62, 1.08]].map(([m, h, x, y], i) => ({ m: pa(m, h, x, y, 0.016 + 0.006 * i), x, i }));
   // granarna och två lövträd ut mot kanterna; lövträdet med boet står till vänster (storyboarden)
   // runda 2 (som 062 runda 2–5, Sanna 28/11): större träd ut mot sidorna (inget träd bakom tulpanerna), en sten vid två trädfötter
-  const SKOG = LUFT ? [[-1.3, -0.42, 0.6, TRAD1], [0.98, -0.42, 0.58, TRAD1], [1.42, -0.34, 0.5, TRAD1],   // mellanstora: vårens kamera är låg, större träd blev stammar utan krona; framför den främre kullen (z −0,47)
+  // tre lite olika träd (Flow-varianter av trad.png, Sanna 28/11 "mix up trees ... slightly different")
+  const [TV1, TV2, TV3] = await Promise.all([1, 2, 3].map(i => lad(P + 'trad-var-' + i + '.png')));
+  const SKOG = LUFT ? [[-1.3, -0.42, 0.6, TV1], [0.98, -0.42, 0.58, TV2], [1.42, -0.34, 0.5, TV3],   // mellanstora: vårens kamera är låg, större träd blev stammar utan krona; framför den främre kullen (z −0,47)
     [-0.98, -0.2, 0.1, STEN], [0.8, -0.32, 0.07, STEN]].map(([x, z, h, m]) => kort(m, h, x, z)) : [[-1.0, -0.4, 0.5, GRAN], [-1.24, -0.42, 0.56, GRAN], [-1.42, -0.16, 0.44, GRAN], [-0.36, -0.42, 0.44, EK], [0.28, -0.42, 0.5, GRAN],
     [0.56, -0.36, 0.48, APPEL], [0.82, -0.38, 0.56, GRAN], [1.06, -0.42, 0.46, EK], [1.24, -0.36, 0.52, GRAN], [1.42, -0.2, 0.46, GRAN]].map(([x, z, h, m]) => kort(m, h, x, z));
   const LOVTRAD = kort(GREN === 'kod' ? await grenKod() : GREN === 'flow' ? await lad(P + 'trad-gren.png') : TRAD1, 0.78, ...TRADET);
-  const BUSKE_K = kort(BUSKE, 0.26, 1.06, -0.12, LUFT ? { flik: false } : {}); if (LUFT) BUSKE_K.m.visible = false;
-  // marken: vårgrönt kritark med små vita prickblommor
-  platt(tex(mark('#7CCB4E', '#A2DE72', '#5DB040', (x, Wc, D) => {
-    x.fillStyle = '#FFFDF4'; for (let i = 0; i < 200; i++) { const px = 60 + ((i * 733) % (Wc - 120)), py = 60 + ((i * 397) % (D - 120)); x.beginPath(); x.arc(px, py, 4 + (i % 3) * 2, 0, 7); x.fill();
-      if (i % 4 === 0) { x.fillStyle = '#F6D24A'; x.beginPath(); x.arc(px, py, 2.5, 0, 7); x.fill(); x.fillStyle = '#FFFDF4'; } } })), 2.26 * BOK, 0, 0.0, 1.5 * BOK, SIDA + 0.0004);
+  const BUSKE_K = INSEKTER === 'buske' ? kort(BUSKE, 0.2, ...BUSKPOS) : kort(BUSKE, 0.26, 1.06, -0.12, LUFT ? { flik: false } : {}); if (LUFT && INSEKTER !== 'buske') BUSKE_K.m.visible = false;
+  // marken: vårgrönt kritark, inga prickar (Sanna 28/11: "remove the white dots from spring grass")
+  platt(tex(mark('#7CCB4E', '#A2DE72', '#5DB040')), 2.26 * BOK, 0, 0.0, 1.5 * BOK, SIDA + 0.0004);
   const TULPAN = {};
   for (const f of ['rod', 'gul', 'lila']) {
     const [x, z] = TPOS[f], hb = TB[f].hanger.map, hh = TH * hb.image.height / TB[f].uppe.map.image.height, hw = hh * hb.image.width / hb.image.height;
@@ -80,7 +88,7 @@ export async function byggUppslaget(scen) {
   const VY = {
     bred: () => [v3(0, 0.7, 1.8), v3(0, 0.3, -0.2), 32],
     rabatt: () => LUFT ? [v3(0.07, 0.48, 1.3), v3(0.06, 0.21, 0.05), 30] : [v3(0.07, 0.42, 1.3), v3(0.06, 0.15, 0.05), 30],   // ?prov=l (0:07 "move camera up a bit")   // den lila hela, också när den hänger åt höger
-    'rabatt-hej': () => [v3(0.1, 0.42, 1.3), v3(0.1, 0.15, 0.05), 35],   // rad 26b: hela rabatten och musen vid blommorna (före gången)
+    'rabatt-hej': () => INSEKTER === 'tulpan' ? [v3(0.15, 0.42, 1.3), v3(0.15, 0.15, 0.05), 35] : [v3(0.1, 0.42, 1.3), v3(0.1, 0.15, 0.05), 35],   // rad 26b: hela rabatten och musen vid blommorna (före gången)
     'rabatt-hel': () => [v3(0.04, 0.42, 1.38), v3(0.04, 0.2, 0.04), 32],
     // teckningen står mot kameran (uppslag.js staende()): ?prov=l framifrån och lite ovanför, tulpanen hel med luft ovanför
     'gul-rita': () => LUFT ? [v3(0.0, 0.33, 0.84), v3(0.0, 0.19, -0.02), 30] : [v3(0.02, 0.66, 0.5), v3(0.0, 0.02, -0.19), 30],
@@ -90,10 +98,10 @@ export async function byggUppslaget(scen) {
     'halv-sol': () => { scen.updateMatrixWorld(true); const s = SOLEN.getWorldPosition(v3()), m = v3(0.1, 0.17, 0.05).lerp(s, LUFT ? 0.68 : 0.5); return [v3(m.x, 0.52, 1.3), m, 30]; },   // solen hel, tulpanerna nedtill, musen utanför (inte halva huvudet)
     nara: g => [g.clone().add(v3(0.05, 0.2, 0.52)), g.clone().add(v3(0.03, 0.15, 0)), 30],   // musen ca 85 % av bildhöjden (062)
     kanna: () => [v3(KANNAPOS[0] - 0.07, 0.33, KANNAPOS[1] + 0.64), v3(KANNAPOS[0] - 0.07, 0.15, KANNAPOS[1] - 0.06), 30],   // lägre och närmare: kannan större, musens öron med
-    uppslag: () => [v3(0.55, 0.5, 1.45), v3(0.55, 0.15, 0.25), 32],   // rad 21: lila, musen och båda blommorna med djuren
-    fjaril: () => [v3(ROSA[0] - 0.02, 0.3, ROSA[1] + 0.5), v3(ROSA[0] - 0.02, 0.14, ROSA[1]), 26],
-    nyckelpiga: () => [v3(GULA[0] - 0.12, 0.26, GULA[1] + 0.36), v3(GULA[0] + 0.01, 0.13, GULA[1]), 20],   // snett från vänster: musen (bakom till vänster) hamnar utanför bild
-    insekter: () => [v3(0.86, 0.3, 0.86), v3(0.85, 0.12, 0.32), 30],
+    uppslag: () => INSEKTER === 'tulpan' ? [v3(0.22, 0.5, 1.45), v3(0.22, 0.15, 0.2), 32] : [v3(0.55, 0.5, 1.45), v3(0.55, 0.15, 0.25), 32],   // rad 21: lila, musen och båda blommorna med djuren
+    fjaril: () => INSEKTER === 'tulpan' ? [v3(0.41, 0.42, 0.74), v3(0.42, 0.25, 0.06), 26] : [v3(ROSA[0] - 0.02, 0.3, ROSA[1] + 0.5), v3(ROSA[0] - 0.02, 0.14, ROSA[1]), 26],
+    nyckelpiga: () => INSEKTER === 'tulpan' ? [v3(-0.08, 0.3, 0.66), v3(-0.02, 0.15, -0.02), 24] : [v3(GULA[0] - 0.12, 0.26, GULA[1] + 0.36), v3(GULA[0] + 0.01, 0.13, GULA[1]), 20],   // snett från vänster: musen (bakom till vänster) hamnar utanför bild
+    insekter: () => INSEKTER === 'tulpan' ? [v3(0.13, 0.4, 0.98), v3(0.13, 0.17, 0.02), 30] : [v3(0.86, 0.3, 0.86), v3(0.85, 0.12, 0.32), 30],   // tulpan: den gula och den lila med djuren
     trad: () => [v3(-0.98, 0.5, 0.5), v3(-0.64, 0.42, -0.2), 30],   // snett från vänster: boet större, den röda tulpanen utanför bild
     bo: () => [v3(BOPOS[0] + 0.1, BOPOS[1] + 0.06, BOPOS[2] + 0.55), v3(...BOPOS).add(v3(0, 0.03, 0)), 26],
     'bo-nara': () => [v3(BOPOS[0] + 0.04, BOPOS[1] + 0.06, BOPOS[2] + 0.34), v3(...BOPOS).add(v3(0, 0.04, 0)), 22],
