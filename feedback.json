@@ -13500,9 +13500,10 @@
   "sec": 92,
   "tags": [],
   "note": "make them al diffrent colors so lagom is red",
-  "fixed": false,
+  "fixed": true,
   "at": 1795896625492,
-  "render": "2026-11-28 17:06 (Slutrendering i molnet (1920×1080, 30 fps) av omgång 5: jättestor tandborste mot väggen, sedan en lagom; Tack, kritan!; muggscenen borttagen.)"
+  "render": "2026-11-28 17:06 (Slutrendering i molnet (1920×1080, 30 fps) av omgång 5: jättestor tandborste mot väggen, sedan en lagom; Tack, kritan!; muggscenen borttagen.)",
+  "fixedAt": 1795898908573
  },
  "rukbux2aramx0ui7f7": {
   "ep": "055",
@@ -13510,9 +13511,10 @@
   "sec": 120,
   "tags": [],
   "note": "skip this touch head scene",
-  "fixed": false,
+  "fixed": true,
   "at": 1795896665107,
-  "render": "2026-11-28 17:06 (Slutrendering i molnet (1920×1080, 30 fps) av omgång 5: jättestor tandborste mot väggen, sedan en lagom; Tack, kritan!; muggscenen borttagen.)"
+  "render": "2026-11-28 17:06 (Slutrendering i molnet (1920×1080, 30 fps) av omgång 5: jättestor tandborste mot väggen, sedan en lagom; Tack, kritan!; muggscenen borttagen.)",
+  "fixedAt": 1795898908573
  },
  "xljxghb4emx0uipmi": {
   "ep": "055",
@@ -13520,8 +13522,9 @@
   "sec": 179,
   "tags": [],
   "note": "polish laying down toothbrusg",
-  "fixed": false,
+  "fixed": true,
   "at": 1795896688698,
-  "render": "2026-11-28 17:06 (Slutrendering i molnet (1920×1080, 30 fps) av omgång 5: jättestor tandborste mot väggen, sedan en lagom; Tack, kritan!; muggscenen borttagen.)"
+  "render": "2026-11-28 17:06 (Slutrendering i molnet (1920×1080, 30 fps) av omgång 5: jättestor tandborste mot väggen, sedan en lagom; Tack, kritan!; muggscenen borttagen.)",
+  "fixedAt": 1795898908573
  }
 }
