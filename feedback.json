@@ -11978,9 +11978,10 @@
   "sec": 72,
   "tags": [],
   "note": "polish feet I still see old rig feet moving and new feet dont move at all",
-  "fixed": false,
+  "fixed": true,
   "at": 1795867048025,
-  "render": "2026-11-28 12:50"
+  "render": "2026-11-28 12:50",
+  "fixedAt": 1795868204642
  },
  "8gliz82o4smx0cw5o0": {
   "ep": "060",
@@ -11988,9 +11989,10 @@
   "sec": 60,
   "tags": [],
   "note": "make toapapper moe visable, not hide behind toilet can sit on a pall, draw in code",
-  "fixed": false,
+  "fixed": true,
   "at": 1795867082928,
-  "render": "2026-11-28 12:50"
+  "render": "2026-11-28 12:50",
+  "fixedAt": 1795868204642
  },
  "vqkbdrit7wmx0cwjha": {
   "ep": "060",
@@ -11998,9 +12000,10 @@
   "sec": 98,
   "tags": [],
   "note": "remove the little round hands on book",
-  "fixed": false,
+  "fixed": true,
   "at": 1795867100830,
-  "render": "2026-11-28 12:50"
+  "render": "2026-11-28 12:50",
+  "fixedAt": 1795868204642
  },
  "7sm89xtnlcmx0cwnxf": {
   "ep": "060",
@@ -12008,9 +12011,10 @@
   "sec": 98,
   "tags": [],
   "note": "polish inside book",
-  "fixed": false,
+  "fixed": true,
   "at": 1795867106595,
-  "render": "2026-11-28 12:50"
+  "render": "2026-11-28 12:50",
+  "fixedAt": 1795868204642
  },
  "mybeg54a7omx0cx080": {
   "ep": "060",
@@ -12018,9 +12022,10 @@
   "sec": 122,
   "tags": [],
   "note": "no shaking please and add pea sound",
-  "fixed": false,
+  "fixed": true,
   "at": 1795867122528,
-  "render": "2026-11-28 12:50"
+  "render": "2026-11-28 12:50",
+  "fixedAt": 1795868204642
  },
  "r1zjwhbfi1mx0cxwff": {
   "ep": "060",
@@ -12028,9 +12033,10 @@
   "sec": 189,
   "tags": [],
   "note": "this needs polish, looks super odd",
-  "fixed": false,
+  "fixed": true,
   "at": 1795867164267,
-  "render": "2026-11-28 12:50"
+  "render": "2026-11-28 12:50",
+  "fixedAt": 1795868204642
  },
  "47sohhrvl7mx0cz9iw": {
   "ep": "060",
@@ -12038,8 +12044,9 @@
   "sec": 172,
   "tags": [],
   "note": "place back potty in middle so star scene is potty in middle",
-  "fixed": false,
+  "fixed": true,
   "at": 1795867227896,
-  "render": "2026-11-28 12:50"
+  "render": "2026-11-28 12:50",
+  "fixedAt": 1795868204642
  }
 }
