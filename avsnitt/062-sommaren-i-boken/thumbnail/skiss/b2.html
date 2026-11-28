@@ -1,0 +1,93 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Skiss runda 2 (Sanna 28/11 "B", "sketch more options", "consider high performing thumbnails for youtube"): fyra varianter av B, uppslaget,
+     med det som brukar ge klick för små barn: ett stort glatt ansikte, mättade färger mot YouTubes vita/mörka flöde, få saker,
+     figuren som bryter ramen (djup), saken man vill ha (glassen) intill ansiktet, högst tre ord. ?v=2..5 visar en ensam. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=block">
+<style>
+  :root { --or: #E8683A; --mork: #C24A1E; --papper: #FBEBD3; --himmel: #47B4F0; }
+  body { margin: 0; background: #f4f1ea; font-family: Fredoka, sans-serif; }
+  .rad { display: flex; gap: 28px; align-items: flex-start; padding: 20px; }
+  .liten { width: 168px; height: 94.5px; overflow: hidden; border-radius: 6px; flex: none; }
+  .liten .m { transform: scale(.13125); transform-origin: 0 0; }
+  .m { width: 1280px; height: 720px; position: relative; overflow: hidden; flex: none; }
+  .abs { position: absolute; }
+  .tex { position: absolute; inset: 0; background: url(/verktyg/miniatyr-textur.png) center / cover; mix-blend-mode: soft-light; opacity: .9; }
+  .tra { background: url(/verktyg/miniatyr-bok-tra.jpg) center / cover; }
+  .sky { background: radial-gradient(circle at 70% 20%, #7FD0FA, var(--himmel) 60%); }
+  .groda { position: absolute; filter: drop-shadow(0 10px 14px rgba(0,0,0,.28)); }
+  .glass { position: absolute; filter: drop-shadow(0 6px 8px rgba(0,0,0,.25)); }
+  .sol { position: absolute; }
+  .sol img, .sol svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .titel { position: absolute; text-align: center; color: var(--mork); }
+  .titel b { display: block; font-weight: 700; line-height: 1; }
+  .titel span { display: block; font-weight: 600; }
+  /* boken platt på bordet, sedd lite uppifrån: pärmen, två sidor och bladkanterna */
+  .bok { position: absolute; background: var(--or); border-radius: 16px; box-shadow: 0 16px 28px rgba(40,20,5,.45); overflow: hidden; }
+  .sida { position: absolute; background: var(--papper); }
+  .rygg { position: absolute; width: 70px; background: linear-gradient(90deg, transparent, rgba(110,60,20,.35) 48%, rgba(110,60,20,.35) 52%, transparent); }
+  .kant { position: absolute; height: 12px; background: repeating-linear-gradient(180deg, #fff 0 2px, #e3d6bd 2px 4px); }
+  .scen { position: absolute; overflow: hidden; background: url(hjalte.jpg) no-repeat; }
+</style>
+<body>
+<template id="solen"><img src="/assets/bakgrunder/sjon-saker/sol-orange.png"><svg viewBox="0 0 1024 1024"><g transform="translate(511 512) scale(1.36) translate(-433 -434)">
+  <ellipse cx="305" cy="484" rx="42" ry="28" fill="rgba(236,92,96,.55)"/><ellipse cx="561" cy="484" rx="42" ry="28" fill="rgba(236,92,96,.55)"/>
+  <ellipse cx="355" cy="404" rx="24" ry="32" fill="#3A2414"/><ellipse cx="511" cy="404" rx="24" ry="32" fill="#3A2414"/>
+  <circle cx="363" cy="392" r="9" fill="#fff"/><circle cx="519" cy="392" r="9" fill="#fff"/>
+  <path d="M384 491 A62 62 0 0 0 482 491" fill="none" stroke="#3A2414" stroke-width="16" stroke-linecap="round"/></g></svg></template>
+
+<!-- B2: pop-up ur boken på bordet -->
+<template id="v2"><div class="m tra">
+  <div class="bok" style="left:40px;top:360px;width:1200px;height:330px"><div class="tex"></div></div>
+  <div class="kant" style="left:56px;top:668px;width:1168px"></div>
+  <div class="sida" style="left:56px;top:374px;width:584px;height:294px;border-radius:8px 0 0 8px"></div>
+  <div class="scen" style="left:640px;top:374px;width:584px;height:294px;border-radius:0 8px 8px 0;background-image:url(damm.jpg);background-size:1100px 619px;background-position:-60px -200px"></div>
+  <div class="rygg" style="left:605px;top:374px;height:294px"></div>
+  <div class="titel" style="left:56px;width:584px;top:430px"><b style="font-size:96px">Sommaren</b><span style="font-size:66px">i boken</span></div>
+  <div class="sol" style="left:1000px;top:30px;width:250px;height:250px" data-sol></div>
+  <img class="groda" src="groda-hurra.png" style="left:640px;top:70px;width:560px">
+  <img class="glass" src="/assets/rekvisita/glass-rosa/cut/glass-rosa.png" style="left:605px;top:250px;height:190px;transform:rotate(-14deg)">
+</div></template>
+
+<!-- B3: samma pop-up, men på sommarhimmel i stället för bordet -->
+<template id="v3"><div class="m sky">
+  <div class="sol" style="left:40px;top:-40px;width:330px;height:330px" data-sol></div>
+  <div class="bok" style="left:40px;top:380px;width:1200px;height:320px"><div class="tex"></div></div>
+  <div class="kant" style="left:56px;top:688px;width:1168px"></div>
+  <div class="sida" style="left:56px;top:394px;width:584px;height:294px;border-radius:8px 0 0 8px"></div>
+  <div class="scen" style="left:640px;top:394px;width:584px;height:294px;border-radius:0 8px 8px 0;background-image:url(damm.jpg);background-size:1100px 619px;background-position:-60px -200px"></div>
+  <div class="rygg" style="left:605px;top:394px;height:294px"></div>
+  <div class="titel" style="left:56px;width:584px;top:440px"><b style="font-size:96px">Sommaren</b><span style="font-size:66px">i boken</span></div>
+  <img class="groda" src="groda-hurra.png" style="left:640px;top:60px;width:580px">
+  <img class="glass" src="/assets/rekvisita/glass-rosa/cut/glass-rosa.png" style="left:610px;top:250px;height:200px;transform:rotate(-14deg)">
+</div></template>
+
+<!-- B4: pärmen står upp till vänster med titeln, grodan stor till höger med glassen, sommarhimmel -->
+<template id="v4"><div class="m sky">
+  <div class="sol" style="left:1010px;top:-50px;width:300px;height:300px" data-sol></div>
+  <div class="bok" style="left:46px;top:70px;width:440px;height:590px;transform:rotate(-4deg);border-radius:10px 18px 18px 10px;border:8px solid #fff"><div class="tex"></div>
+    <div class="abs" style="inset:22px;border:4px dashed rgba(251,235,211,.85);border-radius:10px"></div>
+    <div class="abs" style="left:120px;top:60px;width:200px;height:200px;border-radius:50%;background:var(--papper)"><div class="abs" style="inset:22px;background:var(--mork);-webkit-mask:url(/assets/rekvisita/sol-gul/cut/sol-gul.png) center/contain no-repeat"></div></div>
+    <div class="titel" style="left:0;width:424px;top:300px;color:#fff;text-shadow:0 4px 0 var(--mork)"><b style="font-size:84px">Sommaren</b><span style="font-size:62px">i boken</span></div></div>
+  <img class="groda" src="groda-hurra.png" style="left:560px;top:120px;width:620px">
+  <img class="glass" src="/assets/rekvisita/glass-rosa/cut/glass-rosa.png" style="left:525px;top:300px;height:210px;transform:rotate(-14deg)">
+</div></template>
+
+<!-- B5: ansiktet stort ur filmen, en liten öppen bok som seriens märke nere till vänster -->
+<template id="v5"><div class="m" style="background:url(hjalte.jpg) no-repeat;background-size:2300px 1294px;background-position:-640px -120px">
+  <div class="abs" style="left:28px;top:400px;transform:rotate(-6deg)">
+    <div class="bok" style="position:relative;width:500px;height:270px;border:8px solid #fff"><div class="tex"></div>
+      <div class="sida" style="left:14px;top:14px;width:456px;height:226px;border-radius:6px"></div>
+      <div class="rygg" style="left:207px;top:14px;height:226px"></div>
+      <div class="titel" style="left:14px;width:456px;top:40px"><b style="font-size:82px">Sommaren</b><span style="font-size:60px">i boken</span></div></div></div>
+  <div class="sol" style="left:30px;top:20px;width:260px;height:260px" data-sol></div>
+</div></template>
+
+<div id="ut"></div>
+<script>
+  const v = new URLSearchParams(location.search).get('v'), ut = document.getElementById('ut');
+  const ny = id => { const f = document.getElementById('v' + id).content.cloneNode(true); f.querySelectorAll('[data-sol]').forEach(s => s.append(document.getElementById('solen').content.cloneNode(true))); return f; };
+  if (v) { document.body.style.background = 'none'; ut.append(ny(v)); }
+  else for (const id of '2345') { const r = document.createElement('div'); r.className = 'rad'; const l = document.createElement('div'); l.className = 'liten'; l.append(ny(id)); r.append(ny(id), l); ut.append(r); }
+  document.fonts.load('700 100px Fredoka', 'Sommaren i boken').then(() => document.body.dataset.klar = 1);
+</script>

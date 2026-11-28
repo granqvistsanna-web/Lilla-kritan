@@ -27,9 +27,11 @@ tittut({
   // medan grisen gömmer sig, så att barnet inte ser var; Malin gissar, saker skakar och fnissar i tur och ordning (bus), sedan rätt sak och kiken.
   // Avviker från tittut.md (inget blunda, inga falska ledtrådar) på Sannas begäran.
   blunda: true, bortaRundor: [0, 2], igenRundor: [1],
+  busTid: 2.1, busKik: 1.2, svarPaus: 0.7, reaktion: 0.8,   // Sanna 2026-11-28: "bit too fast at times"
+  uttryck: true, sakKant: true,                              // "more face expressions", "better outline of tree"
   bus: [['gran'], ['sack'], ['pepparkakshus', 'gran']],   // runda 1 huset (Malin: "bakom trädet?"), 2 granen, 3 säcken
   skakar: ['pepparkakshus', 'gran', 'sack'],
-  snoHatt: { runda: 1, at: [470, 95, 1.5], av: 1.75 },   // av: på "Skaka bort snön!"
+  snoHatt: { runda: 1, at: [500, 190, 1.6], av: 1.75 },   // av: på "Skaka bort snön!"
   plats: 'julskogen',
   platta: 'assets/bakgrunder/vinterkvallen-tom/vinterkvallen-tom.jpeg',   // Sanna 2026-11-27: "use bg vinterkvällen tom" (blå kväll, platt snö på y ca 820, bakgrunder/vinterkvallen.md); 28/11 tillbaka efter ett kort byte till julskogen
   badd: 'assets/ljud/musik/jul/karol-up-on-the-housetop-slinga.m4a', baddVol: 0.2,   // QA 2026-11-27 (J12): "xmas soundtrack on low" (Sanna), fyller hålen av tystnad
@@ -46,6 +48,9 @@ tittut({
     pepparkakshus: [560, 945, { h: 460, farg: '#B5743B', inSida: true }],   // vänster, bakom gången; inSida (QA 2026-11-27, som björnen): går runt hörnet och in bakom, inget högt hopp över taket
     snogubbe:      [235, 990, { h: 560, farg: '#F7F9FC', fil: 'assets/rekvisita/snogubbe/cut/snogubbe.png' }],   // x 160 → 235 (QA 2026-11-27: klipptes av vid vänsterkanten); ny stor sak (rekvisita/snogubbe.md, lucka 8), står bara i bild
     gran:          [1420, 900, { h: 1450, farg: '#397653' }],  // höger, toppen tydligt utanför bild (Sanna 2026-11-19 J12 1:00: "bigger tree, better crop"; förr h 1100, bara spetsen avskuren)
+    // snödrivan under granens vänstra grenar (Sanna 2026-11-28: "mask cover bottom part"): döljer grisens nedre halva när den kikar
+    // fram mellan huset och granen; pynt, inget hinder på vägen
+    snodriva:      [870, 935, { h: 235, farg: '#F7F9FC', fil: 'assets/bakgrunder/julskogen-saker/snodriva.png', pynt: true }],
     sack:          [1690, 950, { h: 420, farg: '#D9382E', inSida: true }],   // inSida: QA 2026-11-27, inget högt hopp in i säcken   // framför granens nedersta gren till höger
   },
   retas: 'oron',                  // första kiken är öronspetsarna (grisens hängöron), sedan huvudet
@@ -60,7 +65,7 @@ tittut({
   tittutSen: 0.3,
   narbild: 1.7,
   reaktioner: true,
-  reaktion: 0.3,                  // v3 2026-11-28: 0,6 → 0,3, kortare
+  // reaktion: 0.3 (v3), nu 0.8 ovan                  // v3 2026-11-28: 0,6 → 0,3, kortare
   rost: 'gris-jul-v4',  // v3: gris-jul-v3               // egna repliker (rost.txt här)
   rundor: [
     ['pepparkakshus', 'ur'],

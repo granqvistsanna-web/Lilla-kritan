@@ -27,6 +27,7 @@
       <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 0 0 0 1.2"/>
       <feComposite in="SourceGraphic" operator="in"/>
     </filter>
+    <radialGradient id="glod"><stop offset="0" stop-color="#fff3c0" stop-opacity="0.9"/><stop offset="1" stop-color="#fff3c0" stop-opacity="0"/></radialGradient>
     <radialGradient id="vinjett" cx="50%" cy="50%" r="75%"><stop offset="0.55" stop-color="#3a2410" stop-opacity="0"/><stop offset="1" stop-color="#3a2410" stop-opacity="0.14"/></radialGradient>
     <!-- tandkrämstuben (rekvisita/tandkramen, 386 × 741, står på korken): korken är bilden under y 594 -->
     <clipPath id="tubkork"><rect x="0" y="594" width="386" height="160"/></clipPath>
@@ -61,20 +62,20 @@ const bump = (a, b, t) => (t <= a || t >= b) ? 0 : Math.sin(Math.PI * (t - a) / 
 
 // --- Filer och mått (som storyboarden) -------------------------------------------------------------------------------------
 const PLATTA = A + 'bakgrunder/badrummet/badrummet-v1.jpeg';
-const HK = 0.68, HANDFAT = { bild: R + 'handfatet/cut/handfatet.png', W: 802 * HK, H: (772 - 177) * HK, kantY: 177 * HK };
+const HK = 0.68, HANDFAT = { bild: R + 'handfatet/cut/handfatet-utan-kran.png', W: 802 * HK, H: (772 - 177) * HK, kantY: 177 * HK };
 const PALL = R + 'pall/cut/pall.png', PALL_LAG = [190, 272], PALL_HOG = [555, 66];
-const MUGG = R + 'tandborstmuggen/cut/tandborstmuggen.png', MUGG_WH = [758, 768], MK = 0.17;
+const MUGG = R + 'tandborstmuggen/cut/tandborstmuggen.png', MUGG_WH = [758, 768], MK = 0.14;   // 0,17 → 0,14 (Sanna 28/11: mindre mugg)
 const LITEN = SAK + 'tandborsten-tunn.png', STOR = R + 'tandborste-stor/cut/tandborste-stor.png', BW = [877, 238];
 const TUB = SAK + 'tandkramen-tunn.png', TUB_WH = [386, 741], TK = 0.13;
 const KONTUR = '/avsnitt/055-raven-borstar-tanderna/storyboard/tandborste-kontur.json';
-const LK = 0.15, SK = 0.27, GREPP = [800, 120], HUVUD = [90, 119];   // borstarnas skala (den stora 1,8 ×), skaftets ände och borsthuvudet i bilden
+const LK = 0.12, SK = 0.27, GREPP = [800, 120], HUVUD = [90, 119];   // borstarnas skala (den lilla 0,15 → 0,12, Sanna 28/11; den stora 2,25 ×), skaftets ände och borsthuvudet i bilden
 const GOLV = 905, GS = 0.59;
 const HX = 1100, RIM = GOLV - HANDFAT.H, FATKANT = 700, BX = HX - 30;
 const STA = [520, GOLV];
 const MUGGX = HX - 205, MW = MUGG_WH[0] * MK, MH = MUGG_WH[1] * MK, TUBX0 = HX - 120, TW = TUB_WH[0] * TK, TH = TUB_WH[1] * TK;
 const LIGG = [HX + 100, RIM - 4, 0, SK];                                  // den stora borsten liggande på läppen: [greppets x, y, vinkel, skala]
-const I_MUGG = [MUGGX + 8, RIM - 62, 100, LK];                            // den lilla i muggen (bakom muggens framsida)
-const STOR_MUGG = [MUGGX + 18, RIM - 112, 98, SK];                        // den stora vilar i muggen: skaftet når botten, huvudet högt över kanten
+const I_MUGG = [MUGGX + 8, RIM - 50, 100, LK];                            // den lilla i muggen (bakom muggens framsida)
+const STOR_MUGG = [MUGGX + 16, RIM - 88, 98, SK];                        // den stora vilar i muggen: skaftet når botten, huvudet högt över kanten
 const BAKOM = [MUGGX + MW / 2 - TW / 2 + 18, RIM + 4, -8];                 // tuben bakom muggen: korken sticker fram vid högra sidan
 const TASS_L = [168, 655], HA = 125;   // HA: vänstra armen lyft ut förbi kroppens kant (som vinkningen), så att tassen och saken syns                                                 // vänstra tassen i riggens ruta (där en sak hålls)
 let VID, PALL_KS, PALL_X0, PALL_Y0, STEG1;
@@ -101,21 +102,19 @@ const K_KLAM = [3.6, LIGG[0] - SK * (GREPP[0] - HUVUD[0]) + 20, RIM - 40];   // 
 const NOS_Y = -2.2;   // borstY på nosen (rad 10, kittlet)
 const K_LUFT = [1.6, HX + 60, RIM - 170];                                    // kritan ritar den stora borsten bredvid räven
 
-// --- Badrummet med den omritade kranen (som 030–033 och 038) -------------------------------------------------------------
-const KRAN_D = 'M698 168 L698 72 C698 30 672 14 646 14 C619 14 600 31 600 58 L600 72';
-const KRANBILD = `<g id="kran"><rect x="664" y="156" width="68" height="24" rx="11" fill="#a9bfcf"/>
-  <path d="${KRAN_D}" fill="none" stroke="#9fb6c8" stroke-width="40" stroke-linecap="round"/>
-  <path d="${KRAN_D}" fill="none" stroke="#d6e4ee" stroke-width="31" stroke-linecap="round"/>
-  <path d="M687 158 L687 74 C687 42 668 27 646 26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
-  <rect x="585" y="64" width="30" height="20" rx="7" fill="#9fb6c8"/><rect x="589" y="67" width="22" height="13" rx="5" fill="#c3d5e2"/>
-  ${[[660, 150], [736, 150]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="24" fill="#e0705a"/><circle cx="${x}" cy="${y}" r="20" fill="#f08e76"/><circle cx="${x - 8}" cy="${y - 8}" r="6" fill="#fff" opacity="0.75"/>`).join('')}</g>`;
+// --- Badrummet: kranen i kod som 060 (Sanna 28/11 "polish tap of sink": slät svanhals, två röda vred, vit kant), i handfatsbildens koordinater
+const KRAN_D = 'M690 176 V64 C690 24 667 12 642 12 C614 12 598 32 598 60';
+const KRANBILD = `${[655, 727].map(x => `<circle cx="${x}" cy="152" r="27" fill="#fff"/>`).join('')}<path d="${KRAN_D}" fill="none" stroke="#fff" stroke-width="48"/>
+  <path d="${KRAN_D}" fill="none" stroke="#8E9BAA" stroke-width="36"/><path d="${KRAN_D}" fill="none" stroke="#B7C2CE" stroke-width="27"/>
+  <path d="M681 158 V66 C681 36 664 22 642 22" fill="none" stroke="#E2E8EE" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+  <ellipse cx="598" cy="61" rx="17" ry="5" fill="#7F8C9B"/><rect x="662" y="164" width="56" height="14" rx="7" fill="#9AA6B4"/>
+  ${[655, 727].map(x => `<circle cx="${x}" cy="152" r="21" fill="#E2654C" stroke="#C04F3B" stroke-width="3"/><circle cx="${x - 7}" cy="144" r="6" fill="#F5A08C"/>`).join('')}`;
 function badrum() {
   const { W, kantY } = HANDFAT;
   $('platta').innerHTML = `<image href="${PLATTA}" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/>`;
   $('pall').innerHTML = `<image href="${PALL}" x="${f1(PALL_X0)}" y="${f1(PALL_Y0)}" width="${f1(781 * PALL_KS)}" height="${f1(551 * PALL_KS)}"/>`;
   lagg('bak', `<ellipse cx="${HX}" cy="${GOLV + 4}" rx="${f1(W * 0.3)}" ry="14" fill="#000" opacity="0.07"/>`);
-  $('kar').innerHTML = `<defs><mask id="utan-kran" maskUnits="userSpaceOnUse" x="-50" y="-50" width="900" height="900"><rect x="-50" y="-50" width="900" height="900" fill="#fff"/><rect x="560" y="-50" width="300" height="218" fill="#000"/></mask></defs>
-    <g transform="translate(${f1(HX - W / 2)} ${f1(RIM - kantY)}) scale(${HK})"><image href="${HANDFAT.bild}" width="802" height="775" mask="url(#utan-kran)"/>${KRANBILD}</g>`;
+  $('kar').innerHTML = `<g transform="translate(${f1(HX - W / 2)} ${f1(RIM - kantY)}) scale(${HK})"><image href="${HANDFAT.bild}" width="802" height="775"/>${KRANBILD}</g>`;
 }
 
 // --- Borstarna, tuben, tandkrämen --------------------------------------------------------------------------------------------
@@ -144,12 +143,12 @@ function urKopp(fran, till, u, over = 112) {
 const bana = (a, b, u, h = 70) => { const k = mjuk(u); return [lerp(a[0], b[0], k), lerp(a[1], b[1], k) - h * Math.sin(Math.PI * kl(u)), lerp(a[2], b[2], k), lerp(a[3], b[3], k)]; };
 
 // kanten: muggen med den lilla borsten (liten), tuben, den stora borsten (stor = [x, y, v, s]; storBak = i muggen, bakom framsidan)
-function kanten({ liten = true, tub: tp = 'bredvid', stor = null, storBak = false, litenFri = null, litenBak = null, pasta = 0 } = {}) {
+function kanten({ litenDy = 0, litenV = 0, liten = true, tub: tp = 'bredvid', stor = null, storBak = false, litenFri = null, litenBak = null, pasta = 0 } = {}) {
   let h = '';
   const tubPos = tp === 'bredvid' ? [TUBX0, RIM + 4, 0] : tp === 'bakom' ? BAKOM : Array.isArray(tp) ? tp : null;
   const bakomMugg = tubPos && tubPos[0] < MUGGX + MW / 2 + TW / 2 - 4;   // tuben i muggens höjd ritas bakom den (rullar, ligger bakom)
   if (tubPos && bakomMugg) h += tub(tubPos);
-  if (liten) h += borste(LITEN, I_MUGG);
+  if (liten) h += borste(LITEN, [I_MUGG[0], I_MUGG[1] - litenDy, I_MUGG[2] + litenV, I_MUGG[3]]);
   if (litenBak) h += borste(LITEN, litenBak);
   if (stor && storBak) h += borste(STOR, stor, pasta);
   h += `<image href="${MUGG}" x="${f1(MUGGX - MW / 2)}" y="${f1(RIM + 6 - MH)}" width="${f1(MW)}" height="${f1(MH)}"/>`;
@@ -163,6 +162,10 @@ function kanten({ liten = true, tub: tp = 'bredvid', stor = null, storBak = fals
 const stjarna = (x, y, r, o = 1) => `<path transform="translate(${f1(x)} ${f1(y)}) scale(${r.toFixed(2)})" opacity="${kl(o).toFixed(2)}" d="M0 -1 L.2 -.2 L1 0 L.2 .2 L0 1 L-.2 .2 L-1 0 L-.2 -.2Z" fill="#fff6c8" stroke="#e6b422" stroke-width=".06"/>`;
 function skimmer(x, y, k, vidd = 1) { if (k <= 0.01) return;
   lagg('fram', [[-1, -0.7, 1], [1.1, -0.4, 0.8], [0.2, 1.1, 0.7], [-1.2, 0.8, 0.6]].map(([dx, dy, s], i) => stjarna(x + dx * 40 * vidd, y + dy * 34 * vidd, 16 * s * k * vidd * (0.75 + 0.25 * Math.sin(TT * 3 + i * 1.7)), 0.4 + k)).join('')); }
+// borsthuvudets plats i scenen för en borste i [x, y, v, s] (greppet i x, y)
+const huvudPos = ([x, y, v, s]) => { const a = v * Math.PI / 180, dx = (HUVUD[0] - GREPP[0]) * s, dy = (HUVUD[1] - GREPP[1]) * s; return [x + dx * Math.cos(a) - dy * Math.sin(a), y + dx * Math.sin(a) + dy * Math.cos(a)]; };
+// ett mjukt varmt sken runt en sak som nämns (bilden på orden)
+const glod = (x, y, r, k) => lagg('fram', `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="url(#glod)" opacity="${(0.75 * kl(k)).toFixed(2)}" style="mix-blend-mode:screen"/>`);
 const kritGnista = (x, y, r) => { if (r < 0.8) return ''; const d = `M0 -1 Q.16 -.16 1 0 Q.16 .16 0 1 Q-.16 .16 -1 0 Q-.16 -.16 0 -1Z`, g = `transform="translate(${f1(x)} ${f1(y)}) scale(${r.toFixed(2)})"`;
   return `<g ${g} stroke-linejoin="round"><path d="${d}" fill="#fff" stroke="#fff" stroke-width="${(0.5 + 3 / r).toFixed(3)}"/><path d="${d}" fill="#9fd3f2"/><path d="${d}" fill="#d4ecfa" filter="url(#smakrita)"/><path d="${d}" transform="scale(.5)" fill="#fff"/></g>`; };
 const GLIMT_P = 1.15, GLIMT_ORD = [1, 3, 0, 2];
@@ -174,7 +177,8 @@ function tandglimt(t) { const inv = $('kamera').getScreenCTM().inverse(), u = t 
 // --- Räven ------------------------------------------------------------------------------------------------------------------
 // Blåbären: på tänderna 0, 1, 3 (övre raden) och 4, 6, 7 (nedre). "Uppe" tar 0 och 3, "nere" 4 och 7, "längst fram" 1 och 6,
 // alla borta på "tre" (RENT = [rad, tänder]). Tänderna (tander 0 matt … 1 blank) blir blanka på samma ord.
-const BLA = [1, 1, 0, 1, 1, 0, 1, 1], RENT = { '17': [0, 3], '18': [4, 7], '19': [1, 2, 5, 6] };
+const BLA = [1, 1, 1, 1, 1, 1, 1, 1],   // blåbär på alla tänder (Sanna 28/11: more blue)
+      RENT = { '17': [0, 3], '18': [4, 7], '19': [1, 2, 5, 6] };
 const ISCEN = el => { const inv = $('kamera').getScreenCTM().inverse(), r = el.getBoundingClientRect(); return new DOMPoint(r.x + r.width / 2, r.y + r.height / 2).matrixTransform(inv); };
 function rav([x, fot], f, p, { bakom = false, bar = null, hall = null } = {}) {
   $('figurer').appendChild(G);
@@ -185,13 +189,16 @@ function rav([x, fot], f, p, { bakom = false, bar = null, hall = null } = {}) {
   const arm = [...G.querySelectorAll('.arm-l')].find(e => e.getAttribute('opacity') !== '0');
   if (hall && arm) { arm.parentNode.insertBefore(SAKG, arm); SAKG.setAttribute('transform', arm.getAttribute('transform') || '');
     const m = SAKG.getCTM(), g = G.getCTM(), vr = (Math.atan2(m.b, m.a) - Math.atan2(g.b, g.a)) * 180 / Math.PI;   // vinkeln i bilden, inte armens
-    SAKG.innerHTML = borste(hall.href, [TASS_L[0], TASS_L[1], hall.v - vr, hall.s / GS], hall.pasta || 0); }
+    SAKG.innerHTML = hall.tub   // tuben i tassen (Sanna 28/11 polish: tassen framför tuben, inte tuben svävande framför allt)
+      ? `<g transform="translate(${TASS_L[0]} ${TASS_L[1]}) rotate(${f1(-vr)}) scale(${(1 / GS).toFixed(4)})">${tub([0, TH * 0.45, 0])}</g>`
+      : borste(hall.href, [TASS_L[0], TASS_L[1], hall.v - vr, hall.s / GS], hall.pasta || 0); }
   else SAKG.innerHTML = '';
   // blåbären (bar[8] 0–1 per tand) på tänderna som syns
   if (bar) G.querySelectorAll('.tand').forEach((e, j) => { if (!(bar[j] > 0.02) || +e.getAttribute('opacity') < 0.5) return;
-    const c = ISCEN(e), r = e.getBoundingClientRect().width / $('kamera').getScreenCTM().a * 0.2 * (0.6 + 0.4 * bar[j]);
-    lagg('fram', `<g opacity="${kl(bar[j] * 1.5).toFixed(2)}">` + [[0, 0, 1], [0.9, 0.5, 0.7], [-0.6, 0.7, 0.55]].map(([dx, dy, k]) =>
-      `<circle cx="${f1(c.x + dx * r)}" cy="${f1(c.y + dy * r)}" r="${f1(k * r)}" fill="${j % 2 ? '#3B4A8C' : '#6A4C93'}"/>`).join('') + '</g>'); });
+    const c = ISCEN(e), r = e.getBoundingClientRect().width / $('kamera').getScreenCTM().a * 0.72 * (0.6 + 0.4 * bar[j]);   // större och blåare (Sanna 28/11)
+    lagg('fram', `<g opacity="${kl(bar[j] * 1.5).toFixed(2)}">` + [[0, 0.45, 0.85], [0.3, 0.75, 0.6], [-0.3, 0.8, 0.55]].map(([dx, dy, k]) =>
+      `<circle cx="${f1(c.x + dx * r)}" cy="${f1(c.y + dy * r)}" r="${f1(k * r)}" fill="${j % 2 ? '#2C46A8' : '#3550C4'}"/>`).join('') +
+      `<circle cx="${f1(c.x - 0.25 * r)}" cy="${f1(c.y + 0.2 * r)}" r="${f1(0.22 * r)}" fill="#8FA8F0"/></g>`); });
 }
 // riggens borste (posen borstar): den lilla eller den stora (1,45 × kring borsthuvudet), med tandkrämen i samma pixlar
 function riggBorste(stor, pasta = 0) {
@@ -297,7 +304,11 @@ const S = {
   '8b': (tl, d) => { const sv = 0.6 + LN(21), [f, p] = nick(F(tl > M('8b', 22) ? 'jatteglad' : 'glad'), BORST(0.1 + 0.05 * Math.sin(tl * 2), -0.2, { borstNer: 0 }), tl - sv);
     return BAD({ kam: K_ANS(), f, p, riggB: { stor: true } }); },
   // den stora borsten upprätt bredvid muggen med den lilla: en liten och en stor
-  '9': (tl, d) => BAD({ kam: tl > 0.8 + LN(23) ? K_ANS() : K_HALV, f: tl > 0.8 + LN(23) ? F('blinkar') : F('glad', { titt: [-12, 4] }), p: P({ armar: [HA - 14, 0], rikt: -0.3 }), hall: { href: STOR, v: 90, s: SK } }),
+  // på orden (Sanna 28/11 "highlight small and big more clear"): "liten" – den lilla stiger ur muggen och skimrar; "stor" – den stora lyfts, växer lite och skimrar
+  '9': (tl, d) => { const m = 0.8, li = bump(m + 0.15, m + 1.75, tl), st = bump(m + 1.85, m + 3.3, tl), ut = m + LN(23) + 0.9;
+    return BAD({ kam: tl < m - 0.1 ? K_HALV : tl < ut ? [2.0, MUGGX + 70, RIM - 175] : K_ANS(),   // närmare på borstarna medan Malin säger dem
+       f: tl > ut ? F('blinkar') : F('glad', { titt: [-12, 4 - 8 * st] }), p: P({ armar: [HA - 14 + 16 * st, 0], rikt: -0.3, oron: [-8 * (li + st), -8 * (li + st)] }),
+      hall: { href: STOR, v: 90, s: SK * (1 + 0.1 * st) }, kant: { litenDy: 38 * li, litenV: 7 * Math.sin(2 * Math.PI * 1.6 * tl) * li }, litenSkim: li, storSkim: st }); },
   // borsten kittlar på nosen två gånger, räven blundar och fnissar; skaftet stöter till tuben, som glider bakom muggen;
   // sedan läggs borsten på läppen
   '10': (tl, d) => { const kit = bump(0.2, 0.8, tl) + bump(0.9, 1.5, tl) + bump(2.7, 3.3, tl), sa = M('10', 24), r = kl((tl - 1.6) / 0.8), ner = kl((tl - (d - 1.4)) / 0.9);
@@ -322,9 +333,9 @@ const S = {
   // korken skimrar tydligt; klipp ut: tuben glider fram bakom muggen till tassen, ett litet glatt skutt; reaktionen i närbild
   '14': (tl, d) => { const c1 = 0.6, c2 = d - 1.0, u = kl((tl - 0.8) / 0.7), arm = del(0.7, 1.3, tl);
     const kam = tl < c1 ? K_MUGG : tl < c2 ? K_HALV : K_ANS();
-    const p = skutt(P({ armar: [HA * arm, 0], oron: [-12, -12], svans: vipp(tl, 1.4, 2) }), tl, 1.6);
+    const p = skutt(P({ armar: [100 * arm, 0], oron: [-12, -12], svans: vipp(tl, 1.4, 2) }), tl, 1.6);
     return BAD({ kam, f: F(tl < c1 ? 'nyfiken' : 'jatteglad'), p, kant: { tub: u <= 0 ? 'bakom' : null, stor: LIGG }, korkSkim: tl < c1 ? 0.4 + 0.5 * del(0, 0.3, tl) : 0,
-      tubFlyg: u > 0 && u < 1 ? u : null, tubHall: u >= 1 }); },
+      tubFlyg: u > 0 && u < 1 ? u : null, hall: u >= 1 ? { tub: true } : null }); },
   // tätt på borsthuvudet: tuben lutar och kläms, en rand tandkräm växer på borsten på "plutt!"; sedan lyfts tuben ur bild
   '15': (tl, d) => { const p = 0.3 + PLUTT;
     return BAD({ kam: K_KLAM, f: F('glad'), p: P(), kant: { tub: null, stor: LIGG, pasta: del(p - 0.25, p + 0.35, tl) }, klam: [del(0.0, 0.6, tl), bump(p - 0.4, p + 0.5, tl), del(p + 0.7, p + 1.2, tl)] }); },
@@ -409,7 +420,6 @@ function ritaBad(st, t) {
     q[1] = Math.min(q[1], RIM - 8); kt.stor = q; kt.pasta = 1; }   // aldrig under läppen
   if (st.tubFlyg != null) kt.tub = bana(BAKOM, [...riggTassTub(), 0], st.tubFlyg, 60);
   kanten(kt);
-  if (st.tubHall) { const [x, y] = riggTassTub(); lagg('fram', tub([x, y, 0])); }
   // tuben kläms över borsthuvudet (rad 15): den kommer in, lutar, kläms, lyfts ur bild
   if (st.klam) { const [in_, klam, ut] = st.klam, hx = LIGG[0] - SK * (GREPP[0] - HUVUD[0]);   // öppningen strax över borsthuvudet, tuben snett upp åt höger
     lagg('kanten', tub([hx + 10 + 60 * (1 - in_) + 40 * ut, RIM - 50 - 120 * (1 - in_) - 260 * ut, 60 - 12 * in_], { oppen: true, sx: 1 - 0.18 * klam })); }
@@ -424,6 +434,8 @@ function ritaBad(st, t) {
     if (f > 0) lagg('krita', gnistor(LUFT[0], LUFT[1], 160, t - T_LUFT.ut[0]));
   }
   if (st.skimLuft) skimmer(LUFT[0], LUFT[1], st.skimLuft, 1.2);
+  if (st.litenSkim > 0.01) { const [hx, hy] = huvudPos([I_MUGG[0], I_MUGG[1] - 38 * st.litenSkim, I_MUGG[2], LK]); glod(hx, hy, 70, st.litenSkim); skimmer(hx, hy, st.litenSkim, 1.1); }
+  if (st.storSkim > 0.01) { const c = ISCEN(SAKG.querySelector('image')); glod(c.x, c.y - 40, 130, st.storSkim); skimmer(c.x, c.y - 40, st.storSkim, 1.6); }
   // skimmer på korken, på de rena tänderna, tandglimten
   if (st.korkSkim) skimmer(BAKOM[0] + TW / 2 + 6, RIM - 12, st.korkSkim, 0.4);
   if (st.rentSkim && st.rentSkim[1] > 0.02) { const tander = [...G.querySelectorAll('.tand')];

@@ -162,12 +162,15 @@ async function tittut(g) {
     const [x, y, sk = 1] = g.snoHatt.at;
     snoHatt = el('g', { opacity: 0 }, fig.kropp);
     const inre = el('g', { transform: `translate(${x} ${y}) scale(${sk})` }, snoHatt);
-    // en mjuk snöklump: kontur i ljusblått, vit fyllning, lite skugga nertill
-    el('path', { d: 'M-118 26 Q-130 -8 -92 -18 Q-84 -58 -40 -52 Q-14 -86 30 -62 Q74 -70 84 -30 Q128 -22 116 22 Q60 44 0 40 Q-60 46 -118 26Z',
-      fill: '#FFFFFF', stroke: '#C9DAEA', 'stroke-width': 9, 'stroke-linejoin': 'round' }, inre);
-    el('path', { d: 'M-96 22 Q-40 34 20 30 Q70 28 100 16', fill: 'none', stroke: '#E3ECF5', 'stroke-width': 12, 'stroke-linecap': 'round' }, inre);
-    for (const [cx, cy, r] of [[-128, 52, 16], [-96, 70, 11], [118, 48, 14], [92, 72, 10], [-30, 60, 9], [40, 64, 12]])   // smulor som hänger nedanför
-      el('circle', { cx, cy, r, fill: '#FFFFFF', stroke: '#C9DAEA', 'stroke-width': 5 }, inre);
+    // en snöhätta som ligger över luvan (Sanna 2026-11-28: "better snow on head"): tjock knölig kupol med tre droppar som hänger
+    // ihop med den, ljusblå skugga längs underkanten och några glittriga prickar. Figurens vita kant går runt den
+    el('path', { d: 'M-120 20 C-130 -20 -100 -40 -78 -36 C-70 -70 -30 -82 -8 -62 C10 -90 62 -84 70 -52 C100 -62 130 -34 118 -4 C130 10 124 30 112 34 '
+      + 'C108 60 86 64 80 40 C64 46 40 44 30 44 C28 74 -2 76 -4 46 C-30 48 -60 46 -76 40 C-82 64 -110 62 -106 36 C-116 34 -122 28 -120 20Z',
+      fill: '#FFFFFF' }, inre);
+    el('path', { d: 'M-108 24 C-60 38 40 38 112 22', fill: 'none', stroke: '#D7E4F1', 'stroke-width': 16, 'stroke-linecap': 'round' }, inre);
+    for (const [cx, cy] of [[-95, 46], [12, 52], [94, 46]]) el('ellipse', { cx, cy, rx: 7, ry: 10, fill: '#DDE8F4' }, inre);   // dropparnas skugga
+    el('path', { d: 'M-70 -22 C-52 -44 -24 -50 0 -42', fill: 'none', stroke: '#EEF4FA', 'stroke-width': 10, 'stroke-linecap': 'round' }, inre);
+    for (const [cx, cy, r] of [[-40, -20, 4], [38, -30, 5], [84, -10, 3.5], [-88, 4, 3.5]]) el('circle', { cx, cy, r, fill: '#BFD4EA' }, inre);
   }
   const figB = (fig.F.bbox[2] - fig.F.bbox[0]) * H / (fig.F.bbox[3] - fig.F.bbox[1]);   // figurens bredd i bild
   // skuggan på marken (Sanna 2026-11-07): mjuk oval under fötterna, mindre och svagare ju högre den skuttar, så att hoppen syns
@@ -186,7 +189,9 @@ async function tittut(g) {
     const rader = r.rader.map(([py, l, rr]) => [y + s * (py - r.y1), x + s * (l - mx), x + s * (rr - mx)]);
     const fx0 = x + s * (r.fx0 - mx), fx1 = x + s * (r.fx1 - mx);   // den del som står på marken (stammen, inte kronan)
     // opt.gom (stöveln, Sanna 2026-11-11): figuren gömmer sig så många px åt sidan från bildens mitt (bakom skaftet, inte tån)
-    SAKER[namn] = { namn, x: x + (opt.gom ?? 0), gom: opt.gom, vick: opt.vick, inSida: opt.inSida, mark: [x + s * (r.gx0 - mx), x + s * (r.gx1 - mx)], rotter: opt.rotter, y, h, w: fx1 - fx0, x0: fx0, x1: fx1, kontur, rader, yttre, inre, farg: opt.farg ?? '#7FB069' };
+    // g.sakKant (grisen v4, Sanna 2026-11-28: "better outline of tree"): vita kanten enligt vita-kanter-regeln också på sakerna, lösa kritsmulor bort
+    if (g.sakKant && window.kant && opt.kant !== false) kant.lagg(inre, { rensa: 4 });
+    SAKER[namn] = { namn, x: x + (opt.gom ?? 0), gom: opt.gom, vick: opt.vick, inSida: opt.inSida, pynt: opt.pynt, mark: [x + s * (r.gx0 - mx), x + s * (r.gx1 - mx)], rotter: opt.rotter, y, h, w: fx1 - fx0, x0: fx0, x1: fx1, kontur, rader, yttre, inre, farg: opt.farg ?? '#7FB069' };
   }
   const ordning = Object.keys(SAKER);
   const DJUP = Object.values(SAKER).sort((a, b) => a.y - b.y);   // längst bak först
@@ -367,7 +372,7 @@ async function tittut(g) {
     let p = fran;
     // hög sak: fram till stammen på den sida där det finns plats, så att den aldrig kliver över stenen bredvid (Sanna 2026-11-07: 1:27)
     const hogX = sd => clamp(kantVid(sak, sak.y - H * 0.6, sd) + sd * figB * 0.45, figB * 0.6, 1920 - figB * 0.6);
-    const trangt = x => Math.max(0, ...DJUP.filter(s => s !== sak && !s.hog).map(s => s.w / 2 + figB / 2 - Math.abs(x - s.x)));   // hur mycket den skulle överlappa
+    const trangt = x => Math.max(0, ...DJUP.filter(s => s !== sak && !s.hog && !s.pynt).map(s => s.w / 2 + figB / 2 - Math.abs(x - s.x)));   // hur mycket den skulle överlappa
     const hogSida = trangt(hogX(R.dir0)) < trangt(hogX(-R.dir0)) ? R.dir0 : -R.dir0;
     const malX = R.hog ? hogX(hogSida) : beside(sak, -R.dir0);
     if (franTopp) {   // hoppar ner bredvid, eller direkt dit den ska om det är närmare
@@ -411,7 +416,7 @@ async function tittut(g) {
       for (const namn of g.bus[i]) {
         const s = SAKER[namn]; if (!s) continue;
         fx(u, PRASSEL[namn] ?? 'prassel-buske', 1.1); fx(u + 0.15, FNISS, 0.8); R.letaSteg.push({ sak: s, t: u - 0.9, skak: u });
-        steg([u + 0.75, u + 1.3], 2, 0.22); u += 1.5;   // springer vidare till nästa sak
+        const BT = g.busTid ?? 1.5; steg([u + BT * 0.5, u + BT * 0.87], 2, 0.22); u += BT;   // springer vidare till nästa sak (g.busTid: lugnare)
       }
       R.busSlut = u; e = Math.max(e, u - 0.2);
     }
@@ -430,7 +435,7 @@ async function tittut(g) {
     // retas två gånger, lugnare (Sanna 2026-11-07: mer retsamt och långsammare bakom varje sak)
     // g.retasSkala (hunden, Sanna 2026-11-11: för tyst runt 1:15): kortare kikar där inget sägs; rundan med "Jag ser…" behåller full tid
     const rs = i % 4 === 3 ? 1 : g.retasSkala ?? 1;
-    R.retas = [Math.max(e, R.paus + (g.enKik ? 0.3 : 0.9)) + (g.bus ? 0.8 : 0), 0]; R.retas[1] = R.retas[0] + 2.3 * rs;   // v3: frågan ligger redan i borta-repliken, kiken kommer strax efter   // g.bus: rätt sak skakar först i helbilden, sedan klipp till kiken
+    R.retas = [Math.max(e, R.paus + (g.enKik ? 0.3 : 0.9)) + (g.bus ? g.busKik ?? 0.8 : 0), 0]; R.retas[1] = R.retas[0] + 2.3 * rs;   // v3: frågan ligger redan i borta-repliken, kiken kommer strax efter   // g.bus: rätt sak skakar först i helbilden, sedan klipp till kiken
     R.retas2 = [R.retas[1] + 0.4 * rs, R.retas[1] + 2.3 * rs];
     if (g.enKik) R.retas2 = [R.retas[1], R.retas[1]];   // v3 (format/tittut.md): en kik per paus
     if (R.leta) {   // tofsen kikar upp och vickar medan Malin ser den, sedan ropar vi tittut tillsammans
@@ -455,7 +460,7 @@ async function tittut(g) {
     // fjärde värdet 'sidor': huvudet tittar fram på ena sidan, dyker undan och tittar fram på den andra, fyra gånger (Sanna 2026-11-07)
     if (kikar === 'sidor') R.kik = R.kik2 = 'sidor';
     fx(R.retas[0] + 0.8, FNISS, 0.55); if (!R.leta && !g.enKik) fx(R.retas2[0] + 0.7, FNISS, 0.5);
-    R.skakar = (g.skakar ?? []).includes(ut.namn) ? R.retas[0] - (g.bus ? 1.0 : 0.2) : null;
+    R.skakar = (g.skakar ?? []).includes(ut.namn) ? R.retas[0] - (g.bus ? (g.busKik ?? 0.8) + 0.2 : 0.2) : null;
     if (R.skakar != null) fx(R.skakar, PRASSEL[ut.namn] ?? 'prassel-buske', 1.1);
     e = R.retas2[1];
     // "Tittut!": repliken startar så att "ut" hörs i samma ögonblick som huvudet poppar upp (Sanna 2026-11-07)
@@ -486,7 +491,7 @@ async function tittut(g) {
     const efter = R.leta ? SM['hittade-1'] : g.samtal && i === 3 && SM['sag-du-1'] ? SM['sag-du-1']
       : g.svarVarje ? dar() : i % 4 === 1 || (g.darVarje && i % 4 === 3) ? dar() : i % 4 === 2 ? busig() : null;
     // v3 svarVarje: "Där är du! …" medan ansiktet syns, inte efter hoppet (granskning 2026-11-28: för mycket väntan); snörundan efter hoppet, efter "Snö på huvudet!"
-    const efterT = R.hittade ?? (g.svarVarje && !R.busigFil ? e + 0.35 : Math.max(R.ljud + 1.0, R.hopp[1] + (VE ?? 0.3)));
+    const efterT = R.hittade ?? (g.svarVarje && !R.busigFil ? e + (g.svarPaus ?? 0.35) : Math.max(R.ljud + 1.0, R.hopp[1] + (VE ?? 0.3)));
     e = sag(efterT, efter);
     // v3 g.snoHatt (Sanna 2026-11-28): i den rundan kommer figuren fram med snö på huvudet, Malin skrattar (busig) och den skakar av sig snön
     if (g.snoHatt?.runda === i) { R.hattAv = g.snoHatt.av != null && efter ? efterT + g.snoHatt.av : e + 0.2;   // snoHatt.av: snön skakas av så här långt in i repliken (v4: på "Skaka bort snön!")
@@ -935,11 +940,24 @@ async function tittut(g) {
   function ansikte(t, L) {
     const b = BLA.find(([a, c]) => t >= a && t < c);
     if (b) return { ogon: g.glad ? 'open' : 'happy', mun: 0.6 + 0.35 * Math.sin(Math.PI * del(b[0], b[1], t)) };   // Hugo pratar med öppna ögon (Sanna 2026-11-10)
+    // g.uttryck (grisen v4, Sanna 2026-11-28: "more face expressions"): finalen nyfiken nära kameran, glad när den dyker, förvånad på poppet
+    const F = T.final;
+    if (g.uttryck && F && t >= F.a && t < F.b) return t < F.nar[1] + 0.6 ? { ogon: 'open', mun: 0.3 } : t < F.upp ? { ogon: 'happy', mun: 0.5 } : t < F.upp + 0.8 ? { ogon: 'big', mun: 0.9 } : { ogon: 'happy', mun: 0.6 };
     const R = T.rundor.find(R => t >= R.tittut && t < R.slut);
     if (R) {
       const u = t - R.tittut;
       if (u < (g.reaktioner ? 0.9 : 0.4)) return { ogon: 'big', mun: 0.9 };   // g.reaktioner: förvånad längre (Sanna 2026-11-19: "more reaction faces")
       if (u < 1.6) return { ogon: 'open', mun: 0.55 + 0.15 * Math.sin(u * 18) * (u > 0.7 ? 1 : 0) };   // fnissar
+      if (g.uttryck) {
+        // snörundan: stora ögon och litet "o" medan snön ligger kvar (tittar åt sidorna), glad när den skakats av
+        if (R.hattAv && t < R.hattAv) return { ogon: 'big', mun: 0.1, titt: 0.6 * Math.sin(t * 2.2) };
+        if (R.hattAv && t < R.hattAv + 1.0) return { ogon: 'happy', mun: 0.6 };
+        // annars skiftar det: fniss med glada ögon, tittar runt, ett leende och en blinkning (ingen blinkning med ena ögat, 2026-11-07)
+        const v = (u - 1.6) % 2.6;
+        if (v < 0.7) return { ogon: 'happy', mun: 0.55 };
+        if (v < 1.6) return { ogon: 'open', mun: 0.3, titt: 0.7 * Math.sin((u - 1.6) * 2.4) };
+        return { ogon: 'open', mun: 0.45, blink: v > 2.3 && v < 2.45 ? 1 : 0 };
+      }
       // öppna ögon och tittar på barnet; glada (stängda) bara medan den fnissar (Sanna 2026-11-10: blundade för ofta)
       const fn = R.fniss2 && t > R.fniss2 && t < R.fniss2 + 0.8;
       return { ogon: fn ? 'happy' : 'open', mun: 0.25 + (fn ? 0.3 : 0), blink: ((t + 0.7) % 3.7) < 0.15 ? 1 : 0 };

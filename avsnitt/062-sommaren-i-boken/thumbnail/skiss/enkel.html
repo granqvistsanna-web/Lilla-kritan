@@ -1,0 +1,60 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Titeln (Sanna 28/11 "think about clear title too"): seriens namn litet, årstiden stort, som Kritans ABC.
+     Skiss runda 3 (Sanna 28/11 "hmmm no lets rethink this, more simple"): tre enkla, två–tre saker var. ?v=1..3 visar en ensam. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=block">
+<style>
+  :root { --or: #E8683A; --mork: #B8431A; --papper: #FBEBD3; }
+  body { margin: 0; background: #f4f1ea; font-family: Fredoka, sans-serif; }
+  .rad { display: flex; gap: 28px; align-items: flex-start; padding: 20px; }
+  .liten { width: 168px; height: 94.5px; overflow: hidden; border-radius: 6px; flex: none; }
+  .liten .m { transform: scale(.13125); transform-origin: 0 0; }
+  .m { width: 1280px; height: 720px; position: relative; overflow: hidden; flex: none; }
+  .abs { position: absolute; }
+  .tex { position: absolute; inset: 0; background: url(/verktyg/miniatyr-textur.png) center / cover; mix-blend-mode: soft-light; opacity: .9; }
+  .groda { position: absolute; filter: drop-shadow(0 10px 14px rgba(0,0,0,.25)); }
+  .titel { position: absolute; color: #fff; }
+  .titel b { display: block; font-weight: 700; line-height: .95; }
+  .titel span { display: block; font-weight: 600; }
+  .titel .serie { display: inline-block; font-size: 52px; padding: 6px 26px 10px; border-radius: 40px; background: #fff; color: var(--mork); text-shadow: none; margin: 0 0 6px 8px; }
+  .sol { position: absolute; } .sol img, .sol svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+</style>
+<body>
+<template id="solen"><img src="/assets/bakgrunder/sjon-saker/sol-orange.png"><svg viewBox="0 0 1024 1024"><g transform="translate(511 512) scale(1.36) translate(-433 -434)">
+  <ellipse cx="305" cy="484" rx="42" ry="28" fill="rgba(236,92,96,.55)"/><ellipse cx="561" cy="484" rx="42" ry="28" fill="rgba(236,92,96,.55)"/>
+  <ellipse cx="355" cy="404" rx="24" ry="32" fill="#3A2414"/><ellipse cx="511" cy="404" rx="24" ry="32" fill="#3A2414"/>
+  <circle cx="363" cy="392" r="9" fill="#fff"/><circle cx="519" cy="392" r="9" fill="#fff"/>
+  <path d="M384 491 A62 62 0 0 0 482 491" fill="none" stroke="#3A2414" stroke-width="16" stroke-linecap="round"/></g></svg></template>
+
+<!-- E1: bara pärmen. Hela bilden är bokens orange pärm med titeln; grodan kikar upp över pärmens överkant till höger. -->
+<template id="v1"><div class="m" style="background:#47B4F0">
+  <div class="abs" style="left:-20px;top:250px;width:1320px;height:520px;background:var(--or);border-radius:22px;box-shadow:0 -6px 20px rgba(0,0,0,.2)"><div class="tex"></div>
+    <div class="abs" style="inset:26px;border:5px dashed rgba(251,235,211,.85);border-radius:14px"></div></div>
+  <img class="groda" src="groda-hurra.png" style="left:700px;top:20px;width:470px">
+  <div class="titel" style="left:60px;top:330px;text-shadow:0 5px 0 var(--mork)"><span class="serie">Kritans bok</span><b style="font-size:172px">Sommar</b></div>
+</div></template>
+
+<!-- E2: en sida i boken. Krämpapper med bokens orange kant, grodan och solen som på en sida, titeln i pärmens färg. -->
+<template id="v2"><div class="m" style="background:var(--or)"><div class="tex"></div>
+  <div class="abs" style="left:28px;top:28px;right:28px;bottom:28px;background:var(--papper);border-radius:14px;box-shadow:inset 0 0 0 4px rgba(184,67,26,.25)"></div>
+  <div class="sol" style="left:90px;top:50px;width:230px;height:230px" data-sol></div>
+  <img class="groda" src="groda-hurra.png" style="left:720px;top:110px;width:520px">
+  <div class="titel" style="left:70px;top:300px;color:var(--mork)"><span class="serie">Kritans bok</span><b style="font-size:172px">Sommar</b></div>
+</div></template>
+
+<!-- E3: ingen bok i bilden, bara årstiden: himmel, solen, grodan och titeln. Boken finns i titeln. -->
+<template id="v3"><div class="m" style="background:radial-gradient(circle at 75% 25%, #7FD0FA, #3FAAE8 70%)">
+  <div class="sol" style="left:60px;top:40px;width:300px;height:300px" data-sol></div>
+  <div class="abs" style="left:0;right:0;bottom:0;height:150px;background:#5DBB4A;border-top:8px solid #fff"></div>
+  <img class="groda" src="groda-hurra.png" style="left:690px;top:80px;width:560px">
+  <div class="titel" style="left:50px;top:310px;text-shadow:0 5px 0 rgba(20,70,120,.55)"><span class="serie">Kritans bok</span><b style="font-size:172px">Sommar</b></div>
+</div></template>
+
+<div id="ut"></div>
+<script>
+  const v = new URLSearchParams(location.search).get('v'), ut = document.getElementById('ut');
+  const ny = id => { const f = document.getElementById('v' + id).content.cloneNode(true); f.querySelectorAll('[data-sol]').forEach(s => s.append(document.getElementById('solen').content.cloneNode(true))); return f; };
+  if (v) { document.body.style.background = 'none'; ut.append(ny(v)); }
+  else for (const id of '123') { const r = document.createElement('div'); r.className = 'rad'; const l = document.createElement('div'); l.className = 'liten'; l.append(ny(id)); r.append(ny(id), l); ut.append(r); }
+  document.fonts.load('700 100px Fredoka', 'Sommaren i boken').then(() => document.body.dataset.klar = 1);
+</script>
