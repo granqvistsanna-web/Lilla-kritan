@@ -1467,9 +1467,11 @@
   "duration": 161.2,
   "rendered": "2026-11-27 11:07 (slutrendering 27/11)",
   "file": "produktion/youtube/shorts/jul/11-roda-sangen/11-roda-sangen.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Röda sången",
-  "approved": 1795781471617
+  "approved": 1795781471617,
+  "publish": "2026-12-14 05:00",
+  "youtube": "https://youtu.be/URkmk2Hkdgo"
  },
  "J08": {
   "rendered": "2026-11-27 18:06 (slutrendering 27/11: katten bär påsen och kvistarna, kritan flyger ut i helbilden, klappen som i 053, moroten i bild)",
