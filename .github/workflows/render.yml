@@ -8,6 +8,7 @@ on:
       scen: { description: 'Scenmapp, t.ex. avsnitt/004-bussen-badar/scener/korscen-1', required: true }
       bitar: { description: 'Antal bitar (en maskin var, högst 20 samtidigt)', default: '16' }
       flaggor: { description: 'Flaggor till render.mjs, t.ex. --en eller --snabb', default: '' }
+      samtidigt: { description: 'Delbitar samtidigt per maskin (en Chromium var, maskinen har 4 kärnor)', default: '3' }
 permissions: { contents: read }
 run-name: Rendera ${{ inputs.scen }} ${{ inputs.flaggor }} (${{ inputs.bitar }} bitar)
 
@@ -65,15 +66,24 @@ jobs:
           npm i -s --prefix /tmp/pw playwright@1.49.1
           npx --prefix /tmp/pw playwright install --with-deps chromium   # hoppar över nedladdningen när cachen finns
           command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+      # Varje maskin kör K delbitar samtidigt (en Chromium var): en sida ritar bildrutorna en i taget och använder
+      # bara ca en av maskinens 4 kärnor (three.js i mjukvara på Linux). Delbitarna sätts ihop till del-$I.mp4.
       - name: Rendera bit ${{ matrix.i }}
+        env: { K: '${{ inputs.samtidigt }}' }
         run: |
           R="$(dirname "$SCEN")/render.mjs"
           node "$R" "$SCEN" $FLAGGOR --langd | tail -1 > info.json
-          read FRAN TILL < <(node -e 'const {langd,fps}=require("./info.json"),f=Math.round(langd*fps),g=i=>+(Math.round(i*f/+process.env.N)/fps).toFixed(6);console.log(g(+process.env.I),g(+process.env.I+1))')
-          echo "bit $I: $FRAN–$TILL s"
-          node "$R" "$SCEN" $FLAGGOR --fran "$FRAN" --till "$TILL" --ut "$PWD/del-$I.mp4" 2> logg.txt || { cat logg.txt; exit 1; }
+          for k in $(seq 0 $((K - 1))); do
+            read FRAN TILL < <(J=$((I * K + k)) node -e 'const {langd,fps}=require("./info.json"),f=Math.round(langd*fps),m=+process.env.N*+process.env.K,g=i=>+(Math.round(i*f/m)/fps).toFixed(6);console.log(g(+process.env.J),g(+process.env.J+1))')
+            echo "bit $I.$k: $FRAN–$TILL s"
+            node "$R" "$SCEN" $FLAGGOR --fran "$FRAN" --till "$TILL" --ut "$PWD/sub-$k.mp4" 2> logg-$k.txt &
+          done
+          FEL=0; for p in $(jobs -p); do wait "$p" || FEL=1; done
+          cat logg-*.txt > logg.txt
+          if [ "$FEL" = 1 ] || grep -q '^sidfel:' logg.txt; then cat logg.txt; exit 1; fi
           grep '^saknas:' logg.txt | sort -u > saknas-$I.txt || true
-          if grep -q '^sidfel:' logg.txt; then cat logg.txt; exit 1; fi
+          for k in $(seq 0 $((K - 1))); do echo "file '$PWD/sub-$k.mp4'"; done > sub.txt
+          ffmpeg -loglevel error -y -f concat -safe 0 -i sub.txt -an -c copy "del-$I.mp4"
       - uses: actions/upload-artifact@v4
         with:
           name: del-${{ matrix.i }}
