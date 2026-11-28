@@ -12,8 +12,8 @@
     "ear-l": {
       "fil": "cut/rut-ear-l.png",
       "vridpunkt": [
-        347,
-        230
+        293,
+        318
       ]
     },
     "leg-l": {
@@ -26,8 +26,8 @@
     "ear-r": {
       "fil": "cut/rut-ear-r.png",
       "vridpunkt": [
-        669,
-        230
+        723,
+        318
       ]
     },
     "arm-r": {
