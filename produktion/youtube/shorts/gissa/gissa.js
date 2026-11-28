@@ -99,6 +99,7 @@ const langd = async (fil, reserv) => {
   }
   return reserv;
 };
+const RITB = 1.2;   // sekunder för kritan att rita bokstaven på märket (Gissa A–E)
 const effekt = n => `assets/ljud/effekter/${n}/${n}-1.m4a`;
 
 // g: { svar, saga ("Kon säger muu.", berättaren före lätet; valfri), lat (effektmapp, t.ex. 'mu'), latText (talsyntes i förhandsvisningen), fragaFore (strecket som frågan
@@ -135,8 +136,8 @@ async function kor(g) {
     #tid{font-variant-numeric:tabular-nums} .zon{display:none} .visa-zon .zon{display:block}</style>`);
   document.body.innerHTML = `<svg viewBox="0 0 ${VW} ${VH}" xmlns="${NS}"><defs>${DEFS}</defs>
     <rect width="${VW}" height="${VH}" fill="#FBF7EE"/><rect width="${VW}" height="${VH}" filter="url(#korn)"/>
-    <g transform="${LIGG ? `translate(960 560) scale(${(g.skala ?? 1.2) * LIGG_SKALA})` : `translate(540 860) scale(${g.skala ?? 1.2})`} translate(${-(g.mitt ?? [603, 950])[0]} ${-(g.mitt ?? [603, 950])[1]})">
-      <g filter="url(#boil)"><g id="ritning"></g></g><g filter="url(#boil)"><g id="krita"></g></g></g>
+    <g id="marke"></g><g transform="${LIGG ? `translate(960 560) scale(${(g.skala ?? 1.2) * LIGG_SKALA})` : `translate(540 860) scale(${g.skala ?? 1.2})`} translate(${-(g.mitt ?? [603, 950])[0]} ${-(g.mitt ?? [603, 950])[1]})">
+      <g filter="url(#boil)"><g id="ritning"></g></g><g filter="url(#boil)"><g id="krita"></g></g></g><g id="flagga"></g>
     ${LIGG ? '' : `<g class="zon"><rect y="1440" width="1080" height="480" fill="#e5302a" opacity=".12"/>
       <line x1="0" x2="1080" y1="1440" y2="1440" stroke="#e5302a" stroke-width="3" stroke-dasharray="14 10"/></g>`}</svg>`;
   const defs = document.querySelector('defs'), ritning = document.getElementById('ritning'), kritaG = document.getElementById('krita');
@@ -181,11 +182,19 @@ async function kor(g) {
   T.tyst = Math.max(T.klar, T.fraga + dFraga) + 0.3;   // pausen börjar när både teckningen och frågan är klara
   T.svar = T.tyst + PAUS;
   T.saga = T.svar + Math.max(1.0, dSvar + 0.5);   // "Kon säger muu." medan saken står still, sedan det riktiga lätet (namnet sägs inte en gång till)
-  T.lat = (g.saga ? T.saga + dSaga : T.saga) + 0.5;
+  // bokstav: { tecken: 'A', ljud }: efter sagoraden slås bokstaven upp som klistermärke i hörnet (verktyg/klistermarke.js, kräver
+  // kritan-ritar.js) och säger sin bokstav med ABC:s bokstavsröst; sedan lätet. Text i bild: medvetet undantag (format/shorts.md)
+  const dBok = g.bokstav ? await langd(g.bokstav.ljud, 0.7) : 0, efterSaga = (g.saga ? T.saga + dSaga : T.saga) + 0.5;
+  T.bokstav = efterSaga - 0.1;   // märket landar tomt; kritan flyger dit (0,5 s) och ritar bokstaven (RITB), och sedan säger den sin bokstav
+  T.bokRit = [T.bokstav + 0.5, T.bokstav + 0.5 + RITB]; T.bokSag = T.bokRit[1] + 0.15;
+  T.lat = g.bokstav ? T.bokSag + dBok + 0.5 : efterSaga;
   T.liv = [T.lat + 0.5, T.lat + 0.5 + (BANA.at(-1)?.t1 ?? g.liv?.sek ?? 3.5)];
   T.ut = g.liv ? [T.liv[1], T.liv[1] + (['gunga', 'yra', 'glida', 'blinka'].includes(g.liv.typ) ? 1 : 0)] : [T.lat + 1.5, T.lat + 2.5];   // det som stannar i bild tonar bort
   T.hejda = T.ut[1] - 0.8;   // "Hej då!" medan saken försvinner
-  const SLUT = MIX ? Math.max(T.ut[1] + MIX_SLUT, HEJ ? T.hejda + dHejda + 0.4 : 0) : Math.max(T.ut[1] + 0.5, T.hejda + dHejda + 0.4);
+  // flagga: true – Lilla Kritans flagga (rekvisita flagga-kritan) poppar upp på det tomma papperet och vajar som avslutning (inte i mix/kalender)
+  const FL = g.flagga && !MIX && !N;
+  if (FL) T.flagga = [T.ut[1] + 0.2, T.ut[1] + 3.4];
+  const SLUT = MIX ? Math.max(T.ut[1] + MIX_SLUT, HEJ ? T.hejda + dHejda + 0.4 : 0) : Math.max(T.ut[1] + 0.5, T.hejda + dHejda + 0.4, FL ? T.flagga[1] + 0.3 : 0);
   // kalendern: luckan stängs över det tomma papperet; kritan poppar fram bakom luckan när den öppnas
   const DURATION = KAL ? KAL.slut(T.ut[1] + 0.2) : SLUT, KRITA_IN = MIX ? MIX_KRITA : KAL ? KAL.oppnar + 0.3 : 0;
 
@@ -218,6 +227,7 @@ async function kor(g) {
     <g filter="url(#vax)"><use class="farg" href="#krita-form"/>
     <path d="M-19 -78 Q0 -84 19 -78 L19 -232 Q0 -238 -19 -232 Z" fill="#fff" opacity=".35"/></g></g>`;
   const kritfarg = f => f === FARG.svart ? '#3B3431' : f;
+  const MK = {};   // klistermärkets linjeände (ut.spets), för kritan
   const VANTA = LIGG ? [1150, 820] : [930, 560], UT = [1250, 300];   // 16:9: kritan väntar till höger om teckningen (ovanför klipps den)
 
   function kritan(t) {
@@ -230,8 +240,17 @@ async function kor(g) {
       return { p: [lerp(q[0], r[0], k), lerp(q[1], r[1], k) - 50 * Math.sin(Math.PI * k)], farg };
     }
     // gissningspausen: kritan väntar uppe till höger och gungar lugnt, och efter svaret lyfter den ut (före livet)
-    const slut = drag[sist].spets(1), k = inUt(del([T.klar, T.klar + 0.8], t)), u = inUt(del([T.saga + 0.3, T.lat], t)) ** 1.6;
+    const slut = drag[sist].spets(1), k = inUt(del([T.klar, T.klar + 0.8], t)), u = g.bokstav ? 0 : inUt(del([T.saga + 0.3, T.lat], t)) ** 1.6;
     const vila = [lerp(slut[0], VANTA[0], k), lerp(slut[1], VANTA[1], k) + Math.sin(t * 3.7) * 7 * k];
+    // bokstaven: kritan flyger i en båge till märket, ritar bokstaven med spetsen i linjens ände och lyfter sedan ut
+    if (g.bokstav && t >= T.bokstav && MK.spets) {
+      const SKL = (g.skala ?? 1.2) * (LIGG ? LIGG_SKALA : 1), [mx, my] = g.mitt ?? [603, 950], [cx, cy] = LIGG ? [960, 560] : [540, 860];
+      const sp = [(MK.spets[0] - cx) / SKL + mx, (MK.spets[1] - cy) / SKL + my], [a, b] = T.bokRit, LIN = '#6B3F1D';
+      if (t < a) { const e = inUt(del([T.bokstav, a], t)); return { p: [lerp(vila[0], sp[0], e), lerp(vila[1], sp[1], e) - 80 * Math.sin(Math.PI * e)], farg: LIN }; }
+      if (t < b) return { p: [sp[0], sp[1] + Math.sin(t * 107) * 1.2], farg: LIN };
+      const e = inUt(del([b + 0.2, T.lat], t)) ** 1.6;
+      return { p: [lerp(sp[0], UT[0], e), lerp(sp[1], UT[1], e)], syns: e < 1, farg: LIN };
+    }
     return { p: [lerp(vila[0], UT[0], u), lerp(vila[1], UT[1], u)], syns: u < 1, farg: S.at(-1)[2] };
   }
 
@@ -364,7 +383,32 @@ async function kor(g) {
     throw new Error(`liv.typ "${L.typ}" finns inte än; se gissa-teckningen/SKILL.md`);
   }
 
+  // flaggan: stången (x < 290 i bildens px) står still, duken är 24 lodräta remsor som vajar mer ju längre från stången
+  const FLF = '/assets/rekvisita/flagga-kritan/cut/flagga-kritan.png', FLN = 24, FLX = [290, 862];
+  const flaggaG = document.getElementById('flagga');
+  if (FL) {
+    const bild = (k, x0, x1) => `<clipPath id="fl${k}"><rect x="${x0}" y="0" width="${x1 - x0}" height="1024"/></clipPath>
+      <image href="${FLF}" width="1024" height="1024" clip-path="url(#fl${k})"/>`;
+    const w = (FLX[1] - FLX[0]) / FLN;
+    flaggaG.innerHTML = `<g>${bild('s', 0, FLX[0] + 1)}${Array.from({ length: FLN }, (_, i) =>
+      `<g class="remsa">${bild(i, FLX[0] + i * w, FLX[0] + (i + 1) * w + 1)}</g>`).join('')}</g>`;
+  }
+  const remsor = [...flaggaG.querySelectorAll('.remsa')];
+  function flagga(t) {
+    const syns = FL && t >= T.flagga[0];
+    flaggaG.style.display = syns ? '' : 'none';
+    if (!syns) return;
+    const a = clamp((t - T.flagga[0]) / 0.45), pop = 1 + 2.2 * (a - 1) ** 3 + 1.2 * (a - 1) ** 2;   // easeOutBack
+    const [cx, cy, sk] = LIGG ? [960, 540, 0.62] : [540, 860, 0.66];
+    flaggaG.firstChild.setAttribute('transform', `translate(${cx} ${cy}) scale(${(sk * Math.max(0, pop)).toFixed(3)}) translate(-520 -510)`);
+    flaggaG.style.opacity = 1 - clamp((t - T.flagga[1] + 0.5) / 0.5);
+    const u = t - T.flagga[0];
+    remsor.forEach((e, i) => e.setAttribute('transform',
+      `translate(0 ${(16 * Math.sin(2 * Math.PI * 1.1 * u - i * 0.32) * (i + 1) / FLN).toFixed(2)})`));
+  }
+
   function rita(t) {
+    flagga(t);
     for (const [id] of S) drag[id].rita(inUt(del(T[id], t)));
     // svaret: teckningen poppar och får den vita kanten; på lätet ett litet hopp, sedan blir den levande
     const p = t > T.svar ? 1 + 0.08 * Math.sin(Math.PI * clamp((t - T.svar) / 0.5)) : 1;
@@ -372,6 +416,8 @@ async function kor(g) {
     t >= T.svar ? kantG.setAttribute('filter', KANT) : kantG.removeAttribute('filter');
     ritning.setAttribute('transform', `translate(${mx + L.dx} ${my + 290 + hopp + L.dy}) rotate(${L.vrid}) scale(${p * (L.skala ?? 1)}) translate(${-mx} ${-my - 290})`);
     KAL?.rita(t);
+    if (g.bokstav) document.getElementById('marke').innerHTML = klistermarke(t, { x: LIGG ? 1720 : 210, y: LIGG ? 210 : 330, d: LIGG ? 230 : 260,
+      t0: T.bokstav, t1: T.ut[1], bokstav: g.bokstav.tecken, tilt: -5, ritFran: 0.5, ritSek: RITB, ut: MK });
     (g.liv?.ben ?? []).forEach((par, i) => par.forEach(id => {
       const [x, y] = drag[id].spets(0);
       drag[id].setAttribute('transform', `rotate(${(i ? -L.ben : L.ben).toFixed(2)} ${x} ${y})`);
@@ -423,7 +469,9 @@ async function kor(g) {
     { t: T.svar, fil: effekt('pop'), vol: 0.7 }, { t: T.svar + 0.1, fil: effekt('pling'), vol: 0.5 },
     { t: T.svar, fil: `${rmapp}svar.m4a`, vol: 2.5, tal: g.svar },
     ...(g.saga ? [{ t: T.saga, fil: `${rmapp}saga.m4a`, vol: 2.5, tal: g.saga }] : []),
+    ...(g.bokstav ? [{ t: T.bokstav, fil: effekt('pop'), vol: 0.6 }, { t: T.bokSag, fil: g.bokstav.ljud, vol: 2.5, tal: g.bokstav.tecken }] : []),
     { t: T.lat, fil: effekt(g.lat), vol: 1.5, tal: g.latText },
+    ...(FL ? [{ t: T.flagga[0], fil: effekt('pop'), vol: 0.6 }, { t: T.flagga[0] + 0.2, fil: effekt('sus'), vol: 0.8, fade: 0.6, langd: 2.8 }] : []),
     ...(g.liv?.ljud ? [{ t: T.liv[0] + (g.liv.pick ?? 0) * 0.6, fil: effekt(g.liv.ljud), loop: true, langd: T.liv[1] - T.liv[0] - (g.liv.pick ?? 0) * 0.6, vol: 1.5, fade: 0.6 }] : []),
     ...Array.from({ length: g.liv?.pick ?? 0 }, (_, i) => ({ t: T.liv[0] + i * 0.6 + 0.3, fil: effekt('pick'), vol: 1.5 })),   // näbben i marken
     ...BANA.filter(b => b.ljud).map(b => ({   // studsa: ljudet när skuttet landar; kor: i början, eller mitt på guppet; hall: när sanden börjar rinna

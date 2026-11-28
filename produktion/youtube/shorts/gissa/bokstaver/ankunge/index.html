@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen A – ankunge</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script src="/verktyg/klistermarke.js"></script>
+<script>
+// Bokstäverna, A: en gul ankunge från sidan. Först en rund gul kropp (en boll? ett ägg?), ett litet huvud och två korta ben,
+// och frågan kommer före den orange näbben. Efter sagoraden slås A upp som klistermärke och säger "A!".
+// Sist tultar ankungen ut åt höger med små snabba steg.
+const { spiral, sick, FARG: F } = gissa;
+gissa.kor({ flagga: true,
+  rost: 1, svar: 'En ankunge!', saga: 'Ankungen säger pip.', lat: 'pip', latText: 'Pip pip', fragaFore: 'nabb',
+  bokstav: { tecken: 'A', ljud: 'assets/ljud/roster/alfabet/abc-a-recept-3/a-glad.m4a' },
+  // bilden är spårad från teckningen (samma form), utan öga: ögat ritas i kod och blinkar, och benen är egna bilder som går
+  bild: { fil: 'assets/rekvisita/ankunge-gul/cut/ankunge-gul.png', x: -185, y: 152, skala: 1.493, oga: [592, 345, 11],
+    ben: [[['assets/rekvisita/ankunge-gul/cut/ankunge-gul-ben1.png', [471, 672]]], [['assets/rekvisita/ankunge-gul/cut/ankunge-gul-ben2.png', [550, 671]]]] },
+  liv: { typ: 'ga', ben: [['ben1'], ['ben2']], ljud: 'smasteg', takt: 3.4, studs: 6, vagga: 3, sek: 3.2 },
+  streck: [
+    ['kropp', 'M330 960 C330 860 450 820 580 830 C700 840 780 900 790 990 C800 1090 700 1150 560 1150 C420 1150 330 1080 330 960 Z', F.svart, 16, 1.4],
+    ['gul', sick(320, 800, 820, 1160, 16), F.gul, 30, 1.0, 'kropp'],
+    ['huvud', 'M760 685 C820 685 865 730 865 790 C865 850 820 895 760 895 C700 895 655 850 655 790 C655 730 700 685 760 685 Z', F.svart, 16, 0.9],
+    ['huvudgul', sick(645, 875, 675, 905, 16), F.gul, 30, 0.6, 'huvud'],
+    ['ben1', 'M520 1150 L516 1225 M492 1230 L546 1230', F.orange, 12, 0.3],
+    ['ben2', 'M630 1148 L634 1225 M610 1230 L664 1230', F.orange, 12, 0.3],
+    ['nabb', 'M858 772 L935 795 L860 820 Z', F.svart, 10, 0.4],
+    ['nabbfarg', sick(855, 940, 765, 825, 10), F.orange, 18, 0.25, 'nabb'],
+    ['stjart', 'M342 930 L285 875 L350 990', F.svart, 12, 0.3],
+    ['vinge', 'M470 950 C520 900 640 910 660 980 C600 1010 520 1000 470 950 Z', F.svart, 10, 0.5],
+    ['oga', spiral(785, 770, 11, 1.6), F.svart, 10, 0.15],
+  ],
+});
+</script>

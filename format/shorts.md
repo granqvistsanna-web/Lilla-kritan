@@ -30,7 +30,7 @@ Teckningarna ritas i kod med krita och vit kant (`verktyg/kant.js`, andel 0,025)
 4. **Namnet en gång, och lite tal.** Svaret (*"En ko!"*) räcker; *"Det är en ko."* togs bort 2026-11-07 så att det blir mindre prat. Barnet hör ordet och ser saken samtidigt, och samlingen tar andra steget.
 5. **Gissningen är en inbjudan, inte ett prov.** Svaret kommer alltid, och ingen gissning är fel. Pausen är 4 s (regel 4 i `regler.md`).
 6. **Ordningen gör gissningen.** Rita först det som kan vara många saker (en låda på ben), sedan ledtrådar (fläckarna) och det som avgör sist (huvudet med hornen), medan frågan ställs.
-7. **Lugnt tempo.** En krita, inga blinkningar, inga snabba klipp, ingen text i bild.
+7. **Lugnt tempo.** En krita, inga blinkningar, inga snabba klipp, ingen text i bild. Undantag (Sanna 2026-11-28): i bokstavsserien (`gissa/bokstaver/`, A–E) slås bokstaven upp som klistermärke i hörnet *efter* svaret och sagoraden och säger sin bokstav ("A!"), så att den aldrig avslöjar något.
 
 Andra steget i namngivningen (*"Var är kon?"*) kräver flera saker att välja bland. Det passar i ett samlingsavsnitt per tema: alla teckningarna efter varandra, och sist tre bredvid varandra med frågan, en paus, och sedan hoppar rätt sak.
 

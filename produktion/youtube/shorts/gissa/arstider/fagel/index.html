@@ -10,7 +10,7 @@
 const { sick, spiral, ruta, FARG: F } = gissa;
 const REK = 'assets/rekvisita/smafaglar/cut/fagel-rod-hel';
 const R = ruta(801, 689, [2, 2, 798, 686], 560);
-gissa.kor({
+gissa.kor({ flagga: true,
   rost: 1, svar: 'En fågel!', saga: 'Fågeln säger pip.', lat: 'fagel-pip', latText: 'Pip pip', fragaFore: 'nabb',
   en: { svar: 'A bird!', saga: 'The bird says tweet.', latText: 'Tweet tweet' },
   bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala, oga: [...R.i1024(632, 237), 26] },

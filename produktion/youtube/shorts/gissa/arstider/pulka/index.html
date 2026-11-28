@@ -9,7 +9,7 @@
 const { ruta, FARG: F } = gissa;
 const REK = 'assets/rekvisita/pulka/cut/pulka-utan-snore';
 const R = ruta(1024, 572, [95, 175, 846, 402]);
-gissa.kor({
+gissa.kor({ flagga: true,
   rost: 4, svar: 'En pulka!', saga: 'Pulkan åker i snön.', lat: 'pulka-glid', latText: 'Swisch', fragaFore: 'mede',
   en: { svar: 'A sled!', saga: 'The sled slides in the snow.', latText: 'Swish' },
   bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala },

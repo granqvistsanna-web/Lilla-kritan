@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen C – cykelhjälm</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script src="/verktyg/klistermarke.js"></script>
+<script>
+// Bokstäverna, C: en blå cykelhjälm från sidan, skärmen åt höger. Först en blå halvcirkel (en skål? en boll?) och ränderna,
+// och frågan kommer före remmarna och spännet. Efter sagoraden slås C upp som klistermärke och säger "C!".
+// Sist skuttar hjälmen ut åt höger.
+const { sick, FARG: F } = gissa;
+gissa.kor({ flagga: true,
+  rost: 3, svar: 'En cykelhjälm!', saga: 'Hjälmen sitter på huvudet.', lat: 'lampa-klick', latText: 'Klick', fragaFore: 'rem1',
+  bokstav: { tecken: 'C', ljud: 'assets/ljud/roster/alfabet/abc-c-recept-3/x-glad.m4a' },
+  // bilden är spårad från teckningen (samma form), utan öga: ögat ritas i kod och blinkar, och benen är egna bilder som går
+  bild: { fil: 'assets/rekvisita/cykelhjalm-bla/cut/cykelhjalm-bla.png', x: -191, y: 138, skala: 1.478 },
+  liv: { typ: 'ga', ben: [], studs: 30, takt: 1.8, vagga: 3, sek: 3.6 },
+  streck: [
+    ['skal', 'M290 1090 C280 860 440 720 610 715 C790 712 920 840 935 1000 C945 1050 930 1075 900 1090 Z', F.svart, 16, 1.5],
+    ['bla', sick(270, 950, 700, 1100, 16), F.bla, 30, 1.1, 'skal'],
+    ['rand1', 'M400 900 C440 830 510 790 580 780', '#FFFFFF', 22, 0.4],
+    ['rand2', 'M650 780 C730 790 800 840 840 900', '#FFFFFF', 22, 0.4],
+    ['skarm', 'M905 1010 L990 1028 L984 1058 L915 1066', F.svart, 12, 0.4],
+    ['rem1', 'M400 1092 C420 1140 480 1170 548 1176', F.svart, 10, 0.35],
+    ['rem2', 'M800 1092 C780 1140 700 1170 592 1176', F.svart, 10, 0.35],
+    ['spanne', 'M548 1162 L592 1162 L592 1192 L548 1192 Z', F.svart, 10, 0.3],
+  ],
+});
+</script>

@@ -240,3 +240,15 @@ Ljudeffekter som redan finns och används: `swoosh` (in i och ut ur luckan), `di
 | `arstider/glass` | `[happy] En glass!` | `[playful] Glassen är god.` | `mums` / skuttar ut (`ga`) |
 | `arstider/apple` | `[happy] Ett äpple!` | `[warm] Äpplet rullar.` | `apple-studs` / `studsa`, `rull` |
 | `arstider/lov` | `[happy] Ett löv!` | `[warm] Lövet faller.` | `prassel-lov` / `falla` |
+
+## Bokstäverna A–E (2026-11-28)
+
+Fem Shorts i `bokstaver/`, toppvalet per bokstav ur `plan-abc-a-e.md`. Efter sagoraden slås bokstaven upp som klistermärke (`gissa.kor({ bokstav: { tecken, ljud } })`, `verktyg/klistermarke.js`) och säger sin bokstav med ABC:s röst (`abc-a-recept-3/a-glad`, `abc-b|c|d-recept-3/x-glad`, `abc-e-recept-3-v2/x-glad`). Malins repliker gjordes via ElevenLabs-API:t (Eleven v3; "En ankunge!" med Multilingual v2, v3 mumlade ordet). Renderas både stående och liggande (16:9).
+
+| Short | `svar.m4a` | `saga.m4a` | Lätet / livet |
+|---|---|---|---|
+| `bokstaver/ankunge` (A) | `En ankunge!` | `[playful] Ankungen säger pip.` | `pip` / `ga`, `smasteg` |
+| `bokstaver/badanka` (B) | `[happy] En badanka!` | `[playful] Badankan piper.` | `badanka-pip` / `flyta` åt vänster |
+| `bokstaver/cykelhjalm` (C) | `[happy] En cykelhjälm!` | `[warm] Hjälmen sitter på huvudet.` | `lampa-klick` / skuttar ut (`ga`) |
+| `bokstaver/drake` (D) | `[happy] En drake!` | `[warm] Draken flyger.` | `sus` / `flyga` |
+| `bokstaver/eka` (E) | `[happy] En eka!` | `[warm] Ekan guppar på vattnet.` | `plask` / `flyta`, `vagor` |

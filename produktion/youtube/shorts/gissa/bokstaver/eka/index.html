@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen E – eka</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script src="/verktyg/klistermarke.js"></script>
+<script>
+// Bokstäverna, E: en brun eka (roddbåt) på vattnet, fören åt höger. Först en blå våg och ett brunt skrov (en skål?), och
+// frågan kommer före de två årorna. Efter sagoraden slås E upp som klistermärke och säger "E!". Sist guppar ekan och glider
+// ut åt höger med vattnet.
+const { sick, FARG: F } = gissa;
+gissa.kor({ flagga: true,
+  rost: 5, svar: 'En eka!', saga: 'Ekan guppar på vattnet.', lat: 'plask', latText: 'Plask', fragaFore: 'ara1',
+  bokstav: { tecken: 'E', ljud: 'assets/ljud/roster/alfabet/abc-e-recept-3-v2/x-glad.m4a' },
+  // bilden är spårad från teckningen (samma form), utan öga: ögat ritas i kod och blinkar, och benen är egna bilder som går
+  bild: { fil: 'assets/rekvisita/eka-brun/cut/eka-brun.png', x: 97, y: 569, skala: 0.917 },
+  liv: { typ: 'flyta', ljud: 'vagor', bana: [[1.8, 0], [3, 1100]] },
+  streck: [
+    ['vatten', 'M240 1185 C320 1155 400 1215 480 1185 C560 1155 640 1215 720 1185 C800 1155 880 1215 960 1185', F.bla, 14, 1.0],
+    ['skrov', 'M300 1000 L910 1000 C880 1110 800 1160 600 1160 C420 1160 330 1110 300 1000 Z', F.svart, 16, 1.4],
+    ['brun', sick(290, 920, 990, 1170, 16), F.brun, 30, 1.0, 'skrov'],
+    ['planka', 'M330 1060 L880 1060', '#7A5236', 10, 0.4],
+    ['ara1', 'M480 940 L268 1180', '#7A5236', 16, 0.45],
+    ['blad1', 'M275 1168 C255 1158 225 1190 235 1215 C255 1226 282 1200 275 1168 Z', F.svart, 10, 0.25],
+    ['ara2', 'M730 940 L942 1180', '#7A5236', 16, 0.45],
+    ['blad2', 'M935 1168 C955 1158 985 1190 975 1215 C955 1226 928 1200 935 1168 Z', F.svart, 10, 0.25],
+  ],
+});
+</script>

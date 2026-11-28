@@ -120,6 +120,44 @@ NYA = [
                   (0, 'kalken-bradar', '[curious] Brädor av trä.'), (4, 'kalken-medar', '[excited] Två medar!'),
                   (3, 'kalken-boj', '[excited] En böj!')],
          svar=('en-kalke', '[excited] En kälke!'), levande='kora', ljud='glid'),
+    # ---------- Mix 6 (Sanna 2026-11-28) ----------
+    # SNITT OCH BITNUMMER ÄR PRELIMINÄRA: läggs om för hand när Sannas Flow-bilder finns i bilder/cut/.
+    dict(namn='badankan', bild=B + 'badanka.png', bg=(246, 214, 222), hojd=1.0, yfast=0.5,
+         snitt=dict(y=0.45, topp=0.55, botten=(0.33, 0.66)),
+         ordning=[(2, 'badankan-gult', '[curious] Något gult.'), (3, 'badankan-runt', '[curious] Något runt.'),
+                  (4, 'badankan-vinge', '[curious] En liten vinge.'), (0, 'badankan-oga', '[curious] Ett litet öga.'),
+                  (1, 'badankan-nabb', '[happy] En orange näbb!')],
+         svar=('en-badanka', '[happy] En badanka!'), levande='gunga', ljud='badanka-pip'),
+    dict(namn='paraplyet', bild=B + 'paraply.png', bg=(246, 228, 170), hojd=1.0, yfast=0.5,
+         snitt=dict(y=0.50, topp=0.50, botten=(0.33, 0.66)),
+         ordning=[(0, 'paraplyet-rott', '[curious] Något rött.'), (1, 'paraplyet-prickar', '[curious] Vita prickar!'),
+                  (2, 'paraplyet-spets', '[curious] En liten spets.'), (3, 'paraplyet-pinne', '[curious] En pinne.'),
+                  (4, 'paraplyet-handtag', '[happy] Ett böjt handtag!')],
+         svar=('ett-paraply', '[happy] Ett paraply!'), levande='gunga', ljud='regn-droppar'),
+    dict(namn='tandborsten', bild=B + 'tandborste.png', bg=(246, 228, 170), hojd=1.0, yfast=0.5,
+         snitt=dict(y=0.50, topp=0.50, botten=(0.33, 0.66)),
+         ordning=[(2, 'tandborsten-blatt', '[curious] Något blått.'), (3, 'tandborsten-langt', '[curious] Något långt.'),
+                  (0, 'tandborsten-gult', '[curious] Lite gult.'), (4, 'tandborsten-stran', '[curious] Vita strån!'),
+                  (1, 'tandborsten-tandkram', '[happy] Tandkräm!')],
+         svar=('en-tandborste', '[happy] En tandborste!'), levande='gunga', ljud='borsta'),
+    dict(namn='vattenkannan', bild=B + 'vattenkanna.png', bg=(246, 214, 222), hojd=1.0, yfast=0.5,
+         snitt=dict(y=0.45, topp=0.45, botten=(0.33, 0.66)),
+         ordning=[(3, 'vattenkannan-gront', '[curious] Något grönt.'), (2, 'vattenkannan-runt', '[curious] Något runt.'),
+                  (0, 'vattenkannan-handtag', '[curious] Ett handtag.'), (1, 'vattenkannan-pip', '[curious] En lång pip.'),
+                  (4, 'vattenkannan-droppar', '[happy] Vattendroppar!')],
+         svar=('en-vattenkanna', '[happy] En vattenkanna!'), levande='gunga', ljud='plask'),
+    dict(namn='glassen', bild=B + 'glass.png', bg=(200, 222, 246), hojd=1.0, yfast=0.5,
+         snitt=dict(y=0.45, topp=0.50, botten=(0.33, 0.66)),
+         ordning=[(0, 'glassen-rosa', '[curious] Något rosa.'), (1, 'glassen-runt', '[curious] Något runt.'),
+                  (2, 'glassen-prickar', '[curious] Små färgprickar!'), (4, 'glassen-rutor', '[curious] Rutor.'),
+                  (3, 'glassen-strut', '[happy] En strut!')],
+         svar=('en-glass', '[happy] En glass!'), levande='studsa', ljud='mums'),
+    dict(namn='vanten', bild=B + 'vante.png', bg=(204, 230, 200), hojd=1.0, yfast=0.5,
+         snitt=dict(y=0.50, topp=0.50, botten=(0.33, 0.66)),
+         ordning=[(1, 'vanten-rott', '[curious] Något rött.'), (2, 'vanten-mjukt', '[curious] Något mjukt.'),
+                  (3, 'vanten-prickar', '[curious] Vita prickar.'), (4, 'vanten-kant', '[curious] En vit kant.'),
+                  (0, 'vanten-tumme', '[happy] En tumme!')],
+         svar=('en-vante', '[happy] En vante!'), levande='studsa', ljud='klapp'),
 ]
 
 FILMER = {
@@ -127,6 +165,8 @@ FILMER = {
     'pussel-jul': ['pepparkakan', 'julgranen', 'tomten', 'tomteluvan', 'snoflingan', 'snogubben', 'julklappen', 'groten', 'julskinkan', 'kalken'],
     'pussel-mix-5': ['applet', 'kaninen', 'kon', 'katten'],   # Mix 5: fyra vanliga pussel (2026-11-18)
     'pussel-mix-5b': ['bilen', 'grisen', 'hunden'],   # Mix 5, andra pusselstunden
+    'pussel-mix-6': ['badankan', 'paraplyet', 'tandborsten'],   # Mix 6, nya pussel (Sanna 2026-11-28)
+    'pussel-mix-6b': ['vattenkannan', 'glassen', 'vanten'],   # Mix 6, andra pusselstunden
     'pussel-lucka-13': ['pepparkakan', 'tomten', 'kalken'],
     'pussel-lucka-10': ['julgranen', 'snogubben', 'julklappen'],   # julkalenderns lucka 10 (Sanna 2026-11-19: ett till julpussel)   # julkalenderns lucka 13 (Sanna 2026-11-17: tre pussel i stället för Lucia)
 }

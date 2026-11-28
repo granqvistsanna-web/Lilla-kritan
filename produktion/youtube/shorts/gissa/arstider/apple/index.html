@@ -9,7 +9,7 @@
 const { sick, spiral, ruta, FARG: F } = gissa;
 const REK = 'assets/rekvisita/applet-rott/cut/applet-rott-v3-tunn';
 const R = ruta(729, 836, [20, 13, 708, 808]);
-gissa.kor({
+gissa.kor({ flagga: true,
   rost: 3, svar: 'Ett äpple!', saga: 'Äpplet rullar.', lat: 'apple-studs', latText: 'Duns', fragaFore: 'stjalk',
   en: { svar: 'An apple!', saga: 'The apple rolls.', latText: 'Thud' },
   bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala },

@@ -20,3 +20,5 @@ Kroppen utan vinge (image2image på bilden ovan):
 ```prompt
 Image 1 is the exact source: redraw the SAME picture pixel for pixel, same size, same position, same colours, same crayon texture and same white sticker border, with only one change: the long darker orange wing on the back is completely removed. Where the wing was, the bird's back is simply the smooth continuous golden orange body (#F7A23B) with its soft curved top edge and the white sticker border following that edge. Keep the yellow beak, the forked tail and the body shape exactly as they are. No wing, no stump, no eye, no face, no legs, no text. Plain pure solid white background, no shadow.
 ```
+
+**I Kritans ABC: F (recept 3), 2026-11-28:** ord 2, fågeln som flyger ikapp med fjärilen. Spegelvänd kopia i `assets/rekvisita/fagel-abc/cut/` (så att den tittar åt vänster, mot fjärilen): `fagel-abc-body.png` (kroppen utan vinge), `fagel-abc-vinge.png` (vingen, roten i (510, 613)), `fagel-abc-hel.png` och `fagel-abc-hel-kontur.json` (konturen som kritan ritar). Ögat ritas i kod i (206, 655). Inga nya bilder.

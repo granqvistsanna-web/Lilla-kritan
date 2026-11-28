@@ -10,7 +10,7 @@ const { sick, ruta, FARG: F } = gissa;
 const REK = 'assets/rekvisita/glass-rosa/cut/glass-rosa';
 const K = await (await fetch('/' + REK + '-kontur.json')).json();
 const R = ruta(252, 427, [14, 14, 237, 412], 640), D = K.detaljer;
-gissa.kor({
+gissa.kor({ flagga: true,
   rost: 2, svar: 'En glass!', saga: 'Glassen är god.', lat: 'mums', latText: 'Mums', fragaFore: 'kula',
   en: { svar: 'An ice cream!', saga: 'The ice cream is yummy.', latText: 'Yum' },
   bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala },

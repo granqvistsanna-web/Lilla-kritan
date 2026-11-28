@@ -11,7 +11,7 @@ const { sick, ruta, FARG: F } = gissa;
 const REK = 'assets/rekvisita/sol-gul/cut/sol-gul';
 const K = await (await fetch('/' + REK + '-kontur.json')).json();
 const R = ruta(866, 869, [12, 12, 853, 856]);
-gissa.kor({
+gissa.kor({ flagga: true,
   rost: 1, svar: 'En sol!', saga: 'Solen lyser.', lat: 'tindra', latText: 'Pling', fragaFore: 'str1',
   en: { svar: 'A sun!', saga: 'The sun is shining.', latText: 'Ting' },
   bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala },

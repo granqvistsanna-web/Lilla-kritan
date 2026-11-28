@@ -77,6 +77,14 @@ De nya bokstäverna börjar efter A–E, en i taget i alfabetisk ordning, samma 
 
 ✅ = referensark klart. Utan ✅ finns riggen men den är inte godkänd, så Sanna godkänner den innan den blir kompis.
 
+**F, G och H (Sanna 2026-11-28: "Looks good, start F").** Den felritade är ett djur som redan finns (kon ur B, katten ur E, grisen ur D), så bara ord 2 och 3 kan behöva nya bilder. Olika viljor i varje bokstav.
+
+| | Kompisen | Viljan | Ritas fel | Ord 2 | Ord 3 | Mur | Nya bilder |
+|---|---|---|---|---|---|---|---|
+| **F** | fjärilen `fjarilen-fia` ✅ | vill flyga ikapp | kon (*"Kon kan inte flyga!"*) | fågeln (`fagel-orange-v2`), de flyger tillsammans | flaggan, målet de flyger till | fjäril, fågel, flagga | flaggan. Filten gick bort (Sanna 2026-11-28: svår att animera på fjärilen). Manus: `abc-f-recept-3/manus.md` |
+| **G** | grisen `grisen-greta` ✅ | vill leka, har ingen kompis | katten | grodan, de hoppar tillsammans | glassen, de är varma efter leken | gris, groda, glass | grodan från sidan, glassen |
+| **H** | hunden `hunden-hugo` (referensarket måste godkännas först) | solen är het | grisen | hatten landar på hundens huvud | humlan surrar in och landar på hatten | hund, hatt, humla | hatten, humlan från sidan |
+
 ## Slutet och ljudkartan (samma i varje bokstav, 2026-11-22)
 
 > **Uppdaterat 2026-11-24 (E):** bokstaven säger bara sin bokstav i fem toner (`x-glad`, `x-halsar`, `x-ja`, `x-nej`, `x-undrar`, Olivias röst), aldrig ord som *"b, b, boll!"* eller *"Hej!"*. Den tycker till efter varje ord (`x-ja` / `x-nej`) och Malin säger vad den menar; i slutet `x-ja`, och `x-halsar` samtidigt som Malins *"Hej då!"*. Malins frågor nedan (*"Hur låter C i clown?"*) och märkets ord går bort. Se *E:s riktning* i `format/abc-recept-3-kompisen-vill.md`. Tabellerna nedan är historik.

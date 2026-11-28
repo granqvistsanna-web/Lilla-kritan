@@ -177,4 +177,40 @@ kalken-bradar        [curious] Brädor av trä.
 kalken-medar         [excited] Två medar!
 kalken-boj           [excited] En böj!
 en-kalke             [excited] En kälke!
+badankan-gult        [curious] Något gult.
+badankan-runt        [curious] Något runt.
+badankan-vinge       [curious] En liten vinge.
+badankan-oga         [curious] Ett litet öga.
+badankan-nabb        [happy] En orange näbb!
+en-badanka           [happy] En badanka!
+paraplyet-rott       [curious] Något rött.
+paraplyet-prickar    [curious] Vita prickar!
+paraplyet-spets      [curious] En liten spets.
+paraplyet-pinne      [curious] En pinne.
+paraplyet-handtag    [happy] Ett böjt handtag!
+ett-paraply          [happy] Ett paraply!
+tandborsten-blatt    [curious] Något blått.
+tandborsten-langt    [curious] Något långt.
+tandborsten-gult     [curious] Lite gult.
+tandborsten-stran    [curious] Vita strån!
+tandborsten-tandkram [happy] Tandkräm!
+en-tandborste        [happy] En tandborste!
+vattenkannan-gront   [curious] Något grönt.
+vattenkannan-runt    [curious] Något runt.
+vattenkannan-handtag [curious] Ett handtag.
+vattenkannan-pip     [curious] En lång pip.
+vattenkannan-droppar [happy] Vattendroppar!
+en-vattenkanna       [happy] En vattenkanna!
+glassen-rosa         [curious] Något rosa.
+glassen-runt         [curious] Något runt.
+glassen-prickar      [curious] Små färgprickar!
+glassen-rutor        [curious] Rutor.
+glassen-strut        [happy] En strut!
+en-glass             [happy] En glass!
+vanten-rott          [curious] Något rött.
+vanten-mjukt         [curious] Något mjukt.
+vanten-prickar       [curious] Vita prickar.
+vanten-kant          [curious] En vit kant.
+vanten-tumme         [happy] En tumme!
+en-vante             [happy] En vante!
 sa-fint-hej-da       [warm] Så fint! Hej då!

@@ -13,7 +13,7 @@ const R = ruta(1024, 1371, [157, 91, 865, 1280], 740), SNO = '#DCE9F6';
 const ell = (cx, cy, rx, ry) => `M${cx - rx} ${cy} C${cx - rx} ${cy - 0.55 * ry} ${cx - 0.55 * rx} ${cy - ry} ${cx} ${cy - ry} C${cx + 0.55 * rx} ${cy - ry} ${cx + rx} ${cy - 0.55 * ry} ${cx + rx} ${cy}`
   + ` C${cx + rx} ${cy + 0.55 * ry} ${cx + 0.55 * rx} ${cy + ry} ${cx} ${cy + ry} C${cx - 0.55 * rx} ${cy + ry} ${cx - rx} ${cy + 0.55 * ry} ${cx - rx} ${cy} Z`;
 const prick = (id, x, y) => [id, R.pa(spiral(x, y, 17)), F.svart, 10, 0.15];
-gissa.kor({
+gissa.kor({ flagga: true,
   rost: 3, svar: 'En snögubbe!', saga: 'Snögubben hoppar i snön.', lat: 'sno-duns', latText: 'Duns', fragaFore: 'huvud',
   en: { svar: 'A snowman!', saga: 'The snowman jumps in the snow.', latText: 'Thump' },
   bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala },

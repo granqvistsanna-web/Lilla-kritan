@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen B – badanka</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script src="/verktyg/klistermarke.js"></script>
+<script type="module">
+// Bokstäverna, B: badankan (rekvisita badanka, 020), tittar åt vänster. Först en rund gul kropp, sedan huvudet, och frågan
+// kommer före den orange näbben. Ritad i bildens px (gissa.ruta), ögat ritas i kod och blinkar. Efter sagoraden slås B upp
+// som klistermärke och säger "B!". Sist guppar badankan och glider ut åt vänster, dit den tittar.
+const { spiral, sick, ruta, FARG: F } = gissa;
+const REK = 'assets/rekvisita/badanka/cut/badanka';
+const R = ruta(716, 661, [2, 2, 713, 658], 560);
+gissa.kor({ flagga: true,
+  rost: 2, svar: 'En badanka!', saga: 'Badankan piper.', lat: 'badanka-pip', latText: 'Pip', fragaFore: 'nabb',
+  bokstav: { tecken: 'B', ljud: 'assets/ljud/roster/alfabet/abc-b-recept-3/x-glad.m4a' },
+  bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala, oga: [...R.i1024(250, 140), 20] },
+  liv: { typ: 'flyta', riktning: -1, ljud: 'vagor', bana: [[1.8, 0], [3, 1100]] },
+  streck: [
+    ['kropp', R.pa('M160 300 C80 380 70 530 150 595 C240 660 520 665 625 600 C705 545 712 420 695 300 C690 255 685 240 668 235 C640 260 615 300 585 300 C530 275 460 262 395 272'), F.svart, 16, 1.6],
+    ['gul', R.pa(sick(60, 716, 230, 665, R.steg)), F.gul, 30, 1.0, 'kropp'],
+    ['huvud', R.pa('M395 272 C410 250 440 210 440 150 C440 70 380 5 290 5 C220 5 150 40 120 120 C100 180 110 250 160 300'), F.svart, 16, 1.1],
+    ['huvudgul', R.pa(sick(95, 445, 0, 305, R.steg)), F.gul, 30, 0.6, 'huvud'],
+    ['nabb', R.pa('M125 160 C80 150 22 160 6 190 C20 230 80 245 152 225 Z'), F.svart, 12, 0.5],
+    ['nabbfarg', R.pa(sick(0, 160, 145, 250, R.steg / 2)), F.orange, 22, 0.3, 'nabb'],
+    ['oga', R.pa(spiral(250, 140, 14)), F.svart, 10, 0.15],
+  ],
+});
+</script>

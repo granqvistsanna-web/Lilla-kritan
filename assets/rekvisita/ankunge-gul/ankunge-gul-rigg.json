@@ -1,0 +1,29 @@
+{
+ "kropp": "cut/ankunge-gul.png",
+ "ben": {
+  "ben1": [
+   "assets/rekvisita/ankunge-gul/cut/ankunge-gul-ben1.png",
+   [
+    471,
+    672
+   ]
+  ],
+  "ben2": [
+   "assets/rekvisita/ankunge-gul/cut/ankunge-gul-ben2.png",
+   [
+    550,
+    671
+   ]
+  ]
+ },
+ "oga": [
+  [
+   650,
+   413,
+   11
+  ]
+ ],
+ "x": -185.21123687287735,
+ "y": 152.44233577459136,
+ "skala": 1.4925447455142586
+}

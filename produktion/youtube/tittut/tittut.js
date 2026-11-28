@@ -296,6 +296,7 @@ async function tittut(g) {
     'kanin-lekplats/tittut-5.m4a': 2.36,
     'gris-jul-v3/tittut-1.m4a': 0.2, 'gris-jul-v3/tittut-2.m4a': 0.2, 'gris-jul-v3/tittut-3.m4a': 0.2, 'gris-jul-v3/tittut-4.m4a': 0.3,   // v3 2026-11-28 (ljudnivån, "tt"-pausen)
     'gris-jul-v4/tittut-1.m4a': 0.3, 'gris-jul-v4/tittut-2.m4a': 0.32, 'gris-jul-v4/tittut-3.m4a': 0.27, 'gris-jul-v4/tittut-4.m4a': 0.24,   // v4 2026-11-28 (whisper i hela tagningen)
+    'bjorn-julskog-v3/tittut-1.m4a': 0.99, 'bjorn-julskog-v3/tittut-2.m4a': 0.57, 'bjorn-julskog-v3/tittut-3.m4a': 1.68, 'bjorn-julskog-v3/tittut-4.m4a': 0.21,   // kopior av bjorn-julskog/tittut-1, -2, -5, -4 (Sanna 2026-11-28)
     'bjorn-jul-v3/tittut-1.m4a': 0.2, 'bjorn-jul-v3/tittut-2.m4a': 0.2, 'bjorn-jul-v3/tittut-3.m4a': 0.2, 'bjorn-jul-v3/tittut-4.m4a': 0.3 };   // tittut-2 och -5: tagning 3 (sanden i stöveln ställe)   // "ut" mätt i ljudet (stavelsens början), whispers ord kom för sent i 1–2
   const POPP = 0.2;
   // g.samtal (björnen i julskogen, Sanna 2026-11-19: "more conversation", "engaging child find bear at end"): Malin pratar med barnet

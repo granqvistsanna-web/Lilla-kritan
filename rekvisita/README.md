@@ -83,6 +83,10 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Orange ekorren | [ekorre-orange.md](ekorre-orange.md) | Shorts: gissa teckningen |
 | Orange katten | [katt-orange.md](katt-orange.md) | Shorts: gissa teckningen |
 | Röda båten | [bat-rod.md](bat-rod.md) | Shorts: gissa teckningen |
+| Gula ankungen | [ankunge-gul.md](ankunge-gul.md) | Shorts: gissa teckningen (bokstäverna) |
+| Blå cykelhjälmen | [cykelhjalm-bla.md](cykelhjalm-bla.md) | Shorts: gissa teckningen (bokstäverna) |
+| Röda draken | [drake-rod.md](drake-rod.md) | Shorts: gissa teckningen (bokstäverna) |
+| Bruna ekan | [eka-brun.md](eka-brun.md) | Shorts: gissa teckningen (bokstäverna) |
 | Röda bussen (v2) | [buss-rod.md](buss-rod.md) | 013 |
 | Röda cykeln | [cykel-rod.md](cykel-rod.md) | Shorts: gissa teckningen |
 | Röda cykeln (v2) | [cykel-v2.md](cykel-v2.md) | Kritans ABC C, recept 3 |
@@ -198,6 +202,8 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Ekorren (ABC) | [ekorre-abc.md](ekorre-abc.md) | Kritans ABC: E (provet av recept 3) |
 | Katten (ABC) | [katt-abc.md](katt-abc.md) | Kritans ABC: E (provet av recept 3) |
 | Kon (ABC) | [ko-abc.md](ko-abc.md) | Kritans ABC: B (recept 3) |
+| Flaggan (ABC) | [flagga-abc.md](flagga-abc.md) | Kritans ABC: F (recept 3) |
+| Lilla Kritans flagga | [flagga-kritan.md](flagga-kritan.md) | Gissa teckningen: avslutningen (A–E, Årstiderna) |
 | Enhörningen | [enhorning.md](enhorning.md) | Kritans ABC: E |
 | Eken | [ek.md](ek.md) | Kritans ABC: E |
 | Emun | [emu.md](emu.md) | Kritans ABC: E |

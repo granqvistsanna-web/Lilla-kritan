@@ -148,6 +148,15 @@ function plaskRita(x, y, w, s = 1) {
   return ring + dr + '</g>';
 }
 
+// Vågorna (Sanna 28/11 vid 2:25 "waves on the sea move a little"): vita krit-vågor på vattnet som gungar lugnt upp och ner,
+// glider lite i sidled och ändrar form, var och en i egen fas. Används i bryggan och i hej då på sjön (discot).
+const VAGOR = Array.from({ length: 26 }, (_, i) => { const r = n => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
+  const y = 625 + 440 * r(1) ** 1.25; return [60 + 1800 * r(2), y, (0.55 + 0.9 * (y - 600) / 480) * (0.8 + 0.4 * r(3)), 6.28 * r(4)]; });
+function vagor(E) {
+  return VAGOR.map(([x, y, s, f]) => { const a = E * 1.6 + f, dx = 14 * Math.sin(E * 0.5 + f) * s, dy = 5 * Math.sin(a) * s, b = 9 + 5 * Math.sin(a * 0.8);
+    const w = 34 * s; return `<path d="M${(x + dx - w).toFixed(1)} ${(y + dy).toFixed(1)} q${(w / 2).toFixed(1)} ${(-b * s).toFixed(1)} ${w.toFixed(1)} 0 t${w.toFixed(1)} 0" fill="none" stroke="#fff" stroke-width="${(5 * s).toFixed(1)}" stroke-linecap="round" opacity="${(0.55 + 0.2 * Math.sin(a * 0.7)).toFixed(2)}"/>`; }).join('');
+}
+
 // En punkt (x, y) i elementet el:s egna koordinater, i gruppen g:s koordinater (t.ex. tassens spets på en riggarm).
 const punkt = (g, el, x, y) => new DOMPoint(x, y).matrixTransform(g.getCTM().inverse().multiply(el.getCTM()));
 

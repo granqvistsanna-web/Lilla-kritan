@@ -1,0 +1,60 @@
+p-hej-hej  [warm] Hej på dig!
+p-kritan-ritar  [warm] Titta, kritan ritar något åt oss.
+p-bokstaven-f  [happy] Det är bokstaven F!
+n-hej-f  [warm] Hej, lilla F!
+n-ska-vi-leka  [curious] Vill du leka med oss, F?
+n-ja-vad-kul  [happy] Ja! Vad roligt!
+n-vad-ritar-nu  [curious] Och nu, vad ritar kritan?
+p-hmm  [curious] Hmm …   (E:s klipp)
+p-vem  [curious] Vem är det?   (E:s klipp)
+p-fjaril  [happy] En fjäril!
+p-f-f-fjaril  [playful] F, fff, fjäril!
+p-fjaril-f  [happy] Fjäril! Det börjar på F.
+n-hej-fjarilen  [warm] Hej hej, fjärilen!
+n-vill-flyga  [warm] Fjärilen vill flyga ikapp.
+n-ingen-att-flyga  [warm] Men fjärilen är alldeles ensam.
+n-rita-kompis  [playful] Kritan, rita en kompis till fjärilen!
+n-vad-sa-du  [curious] Vad viskar du, fjärilen?
+n-maste-f  [curious] Ska kompisen börja på bokstaven F?
+n-kan-du-kritan  [playful] Klarar du det, kritan?
+n-nu-ritar  [curious] Nu får vi se.
+p-ko  [curious] Ko?   (B:s klipp)
+p-en-ko  [surprised] Oj, en ko!
+n-busiga  [laughs] Ha ha! Kritan busar!
+n-ko-flyga  [playful] Kon kan ju inte flyga!
+p-ko-inte  [playful] Ko börjar inte på F.
+p-hej-da-kon  [warm] Ha det bra, kon!
+p-engang  [happy] Vi försöker en gång till!
+n-kompis-pa-f  [playful] En kompis som börjar på F, tack!
+p-fagel  [happy] En fågel!
+p-f-f-fagel  [playful] F, fff, fågel!
+p-ocksa-fagel  [warm] Fågel börjar också på F. Precis som fjäril!
+n-hej-fageln  [warm] Välkommen, fågeln!
+n-vill-du-flyga  [curious] Vill du flyga ikapp med fjärilen?
+n-fageln-flyger  [playful] Fågeln flyger först.
+n-fjarilen-flyger  [happy] Nu fjärilen!
+n-flaxa  [playful] Flaxa, flaxa, flaxa!
+n-vart  [curious] Men vart ska de flyga?
+n-rita-flyga-till  [playful] Kritan, rita något att flyga till!
+p-vad-blir  [curious] Vad blir det?   (E:s klipp)
+p-flagga  [happy] En flagga!
+p-f-f-flagga  [playful] F, fff, flagga!
+p-ocksa-flagga  [warm] Och flagga börjar också på F!
+n-flyg-till  [happy] Ett, två, tre … flyg!
+n-bada-framme  [happy] Båda är framme samtidigt!
+p-nuleker  [happy] Nu ska vi leka en lek!
+n-titta-noga-1  [curious] Titta riktigt noga.
+n-var-ar-fjarilen  [curious] Var gömmer sig fjärilen?
+n-dar-ar-den  [happy] Där! Där är fjärilen!
+p-entill  [curious] Oj, vem kom där?
+p-vilken  [curious] Vilken kloss ska bort?
+p-inte-f  [curious] Vilken börjar inte på F?
+n-tre-pa-f  [warm] Fjäril, fågel, flagga.
+p-alla-f  [warm] Alla tre börjar på F!
+p-nu-dansar  [happy] Nu blir det disco!
+n-fjarilen-dansar  [happy] Titta, fjärilen dansar!
+n-fageln-snurrar  [playful] Fågeln snurrar runt!
+n-flaggan-snurrar  [playful] Och flaggan snurrar!
+n-allt-for-idag  [warm] Nu är vi klara för i dag.
+n-vad-kul  [warm] Tack för att du lekte med F!
+p-hej-da-slut  [warm] Hej då! Vi ses!

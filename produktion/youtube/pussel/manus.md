@@ -60,6 +60,21 @@ Frågan *"Hmm … vad blir det?"* kommer efter bit 3.
 
 Bilderna: Sannas Flow-bilder 2026-11-16 i `bilder/original/`, urklippta med `verktyg/egen_kant.py` till `bilder/cut/`.
 
+## Film 3: Mix 6 (6 pussel, två block)
+
+2026-11-28 (Sanna: "Make new puzzles"): sex nya saker som hör till avsnitten i Mix 6. Block 1 `pussel-mix-6`: badankan, paraplyet, tandborsten. Block 2 `pussel-mix-6b`: vattenkannan, glassen, vanten. Bilderna gör Sanna i Flow (prompterna under *Bilder*, Mix 6). Malins 36 repliker inspelade 28/11 (ElevenLabs v3, `[happy]` i stället för `[excited]`, tagning a i `produktion/ljud-original/roster/pussel/mix6-del*-a.mp3`), provlyssna: `provlyssna-mix-6.m4a`.
+
+| # | Pussel | Bit 1 | Bit 2 | Bit 3 | Bit 4 | Bit 5 (avgör) | Svar | Levande | Bakgrund |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Badankan (054) | Något gult. | Något runt. | En liten vinge. | Ett litet öga. | En orange näbb! | En badanka! | gunga, pip | ljust rosa |
+| 2 | Paraplyet (065) | Något rött. | Vita prickar! | En liten spets. | En pinne. | Ett böjt handtag! | Ett paraply! | gunga, regndroppar | ljust gult |
+| 3 | Tandborsten (049) | Något blått. | Något långt. | Lite gult. | Vita strån! | Tandkräm! | En tandborste! | gunga, borsta | ljust gult |
+| 4 | Vattenkannan (065) | Något grönt. | Något runt. | Ett handtag. | En lång pip. | Vattendroppar! | En vattenkanna! | gunga, plask | ljust rosa |
+| 5 | Glassen (062) | Något rosa. | Något runt. | Små färgprickar! | Rutor. | En strut! | En glass! | studsa, mums | ljust blått |
+| 6 | Vanten (064) | Något rött. | Något mjukt. | Vita prickar. | En vit kant. | En tumme! | En vante! | studsa, klapp | ljust grönt |
+
+Frågan *"Hmm … vad blir det?"* kommer efter bit 3. Repliker att spela in: 30 ledtrådar + 6 svar (resten finns redan).
+
 ## Bilder
 
 **Nya bilder (13):** äpplet, bilen, kon, grisen, katten, hunden, traktorn, flygplanet, brandbilen, pepparkaksgubben, julgranen, julklappen, kälken. De gamla är v1-krita och ser grova ut bredvid julbilderna, och några saknar en ledtråd (granen har ingen stjärna, paketet ingen rosett, pepparkaksgubben inget ansikte, kälken är för låg och bred för brickan).
@@ -97,3 +112,17 @@ Motiv per bild (mitt i prompten):
 | Julgranen | simple Christmas tree with three soft rounded green tiers (#2F7D4A), a small brown trunk, five round red baubles (#D8352A) spread over the branches and a big yellow five-pointed star (#F5C542) on top |
 | Julklappen | wrapped Christmas present box, a little wider than tall, red paper (#D8352A), a yellow ribbon (#F5C542) crossing the front vertically and horizontally, a big yellow bow with two loops sitting on top of the box |
 | Kälken | small wooden toy sled seen from the side, facing right, a chunky red seat board, brown wooden runners with a big round upward curl at the front right, two short brown posts, and a yellow rope looped from the front curl, compact and not too wide |
+
+
+### Mix 6 (2026-11-28)
+
+Samma början och slut som ovan, motivet i mitten.
+
+| Pussel | Motiv |
+|---|---|
+| Badankan | cute round yellow rubber duck toy (#F5C842) seen exactly from the side, facing right, a small round wing on its side, one tiny black dot eye, a short round orange beak (#F08A2E), no water |
+| Paraplyet | open red umbrella (#D8352A) seen from the side, a round dome canopy with soft scallops along the bottom edge and a few big white dots, a small pointed tip on top, a straight thin brown shaft and a curved hook handle at the bottom |
+| Tandborsten | one chubby toddler toothbrush lying flat, seen from the side: a thick rounded light blue handle (#5BA4E0) at the left with one small yellow grip patch, a short head at the right with a tuft of white bristles standing up, and a fat blob of white and mint green toothpaste on top of the bristles |
+| Vattenkannan | chubby green watering can (#4FA35A) seen exactly from the side, a round body, a big curved handle on top at the left, a long thin spout at the right with a round yellow sprinkler head, three light blue water drops falling from it |
+| Glassen | ice cream cone seen from the front, standing upright: one big round pink scoop (#F2A0B5) with tiny colourful sprinkles, on a light brown waffle cone with a criss-cross pattern |
+| Vanten | one chubby red knitted mitten (#D8352A) seen flat from the front, the thumb sticking out to the left, a row of small white dots across the middle and a thick white cuff at the bottom |
