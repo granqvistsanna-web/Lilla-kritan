@@ -1486,10 +1486,12 @@
  "J08": {
   "rendered": "2026-11-27 18:06 (slutrendering 27/11: katten bär påsen och kvistarna, kritan flyger ut i helbilden, klappen som i 053, moroten i bild)",
   "file": "produktion/youtube/shorts/jul/08-katten-snogubbe/08-katten-snogubbe.mp4",
-  "status": "granska",
+  "status": "schemalagd",
   "name": "Katten gör en snögubbe",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J08-1127-1805.mp4",
-  "duration": 273.7
+  "duration": 273.7,
+  "publish": "2026-12-08 05:00",
+  "youtube": "https://youtu.be/9QsAWlncXcQ"
  },
  "J09": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J09-1127-1129.mp4",
