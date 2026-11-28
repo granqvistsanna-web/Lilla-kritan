@@ -59,7 +59,9 @@ const { insida, satt } = await skapaBok(scen, { farg: '#8A5A34', figur: LOV_I, d
 const { kort, platt, pa } = kortmotor(scen, insida, { kskugga: ['52,40,14', 0.42, 0.16] });
 const BAK = [kort(bredare(KULLE_BAK, 5.2), 2.15 / 5.2, 0, -0.6), kort(bredare(KULLE_FRAM, 6.2), 1.95 / 6.2, 0.05, -0.47)];
 pa(bredare(HIMMEL, 1.5), 1.53, 0, 0.07 + 1.53 / 2, 0.004, LUFT ? 2.5 : 2.3, '#E4EAEC');   // ?prov=l: bredare, granarna dolde förut pärmens kant bredvid himlen   // höstljus: svalare och lite blekare
-const MOLNEN = [[MOLN1, 0.22, -0.66, 0.9], [MOLN2, 0.16, -0.26, 1.05], [MOLN3, 0.13, 0.62, 1.0]].map(([m, h, x, y], i) => ({ m: pa(m, h, x, y), x, i }));
+// Sanna 28/11 "no cloud overlap for any videos, no cloud over sun": molnen drev förr 0,01–0,012/s åt var sitt håll och gled in i varandra.
+// Nu fasta platser fria från varandra (och solen), eget djup per moln och bara en lugn gungning ±0,05, som 062.
+const MOLNEN = [[MOLN1, 0.22, -0.66, 0.9], [MOLN2, 0.16, -0.2, 1.05], [MOLN3, 0.13, 0.62, 1.0]].map(([m, h, x, y], i) => ({ m: pa(m, h, x, y, 0.016 + 0.006 * i), x, i }));
 const SKOG = LUFT ? [kort(TRAD, 0.78, -1.18, -0.43, { vaj: 3 }), kort(STEN, 0.08, -1.04, -0.36)]   // vänster ram och stenarna vid trädens fötter
   : [[-1.0, -0.36, 0.5], [-0.8, -0.42, 0.6], [0.88, -0.38, 0.56], [1.02, -0.32, 0.44]].map(([x, z, h]) => kort(GRAN, h, x, z));
 const TRADET = LUFT ? kort(TRAD, 0.92, 0.98, -0.43, { vaj: 1 }) : kort(TRAD, 0.62, 0.42, -0.4, { vaj: 1 });   // större (Sanna 28/11 "make tree larger")
@@ -320,7 +322,7 @@ function lov(t) {
   if (w8 >= w13) { VIND.scale.setScalar(1); VIND.position.set(-0.25 + 0.5 * k01(((t - MAL('08', 12)) % 4) / 4), SIDA + 0.42, 0.15); }
   else { const h = fig2varld([430, 700]), u = k01((t - MAL('13b', 21) - 0.6) / 2.6);   // rad 13b är en närbild: en mindre krumelur blåser förbi rävens halsduk
     VIND.scale.setScalar(0.32); VIND.position.set(h.x - 0.2 + 0.4 * u, h.y, h.z + 0.08); }
-  for (const k of MOLNEN) k.m.position.x = k.x + 0.012 * t * (k.i % 2 ? -1 : 1) * (1 + k.i * 0.3) + 0.06 * k01((t - MAL('08', 12)) / 3);
+  for (const k of MOLNEN) k.m.position.x = k.x + 0.05 * Math.sin(t * 0.06 * (1 + 0.3 * k.i) + 2 * k.i) + 0.06 * k01((t - MAL('08', 12)) / 3);
   TRADET.m.rotation.z = 0.025 * Math.sin(t * 1.1) + 0.03 * w * Math.sin(t * 4);
 }
 function puff(t) {   // andningspuffen vid nosen (rad 09): ut från nosen, fram och lite åt sidan, under ögonen

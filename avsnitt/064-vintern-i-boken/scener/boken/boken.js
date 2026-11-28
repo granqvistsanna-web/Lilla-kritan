@@ -68,7 +68,9 @@ const BAK = [kort(KBAK_S.T, 2.15 / 5.2, 0, -0.6), kort(KFRAM_S.T, 1.95 / 6.2, 0.
 BAK.forEach(k => k.m.receiveShadow = false);   // annars blev granarnas och trädets skuggor grå spökträd på de snöiga kullarna
 const VHIMMEL = (() => { const c = frost(HIMMEL.image), x = c.getContext('2d'); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = 0.35; x.fillStyle = '#F2F6FA'; x.fillRect(0, 0, c.width, c.height); return tex(bredareC(c, 1.5)); })();
 pa(VHIMMEL, 1.53, 0, 0.01 + 1.53 / 2, 0.004, 2.3);   // vinterhimmel: blekare, kallare
-const MOLNEN = [[MOLN1, 0.22, -0.66, 0.9], [MOLN2, 0.16, -0.36, 1.08], [MOLN3, 0.13, 0.66, 1.0]].map(([m, h, x, y], i) => ({ m: pa(m, h, x, y), x, i }));
+// Sanna 28/11 "no cloud overlap for any videos, no cloud over sun": molnen drev förr 0,01–0,012/s åt var sitt håll och gled in i varandra.
+// Nu fasta platser fria från varandra (och solen), eget djup per moln och bara en lugn gungning ±0,05, som 062.
+const MOLNEN = [[MOLN1, 0.22, -0.66, 0.9], [MOLN2, 0.16, -0.3, 1.14], [MOLN3, 0.13, 0.66, 1.0]].map(([m, h, x, y], i) => ({ m: pa(m, h, x, y, 0.016 + 0.006 * i), x, i }));
 const FL = { x: 0.12, upp: 1.12, h: 0.26 };   // snöflingan på himlen (kritans första teckning)
 const FLINGAN = pa(FLINGA, FL.h, FL.x, FL.upp, 0.012);
 const GRANAR = [[-0.7, -0.2, 0.62], [-0.93, -0.3, 0.5]].map(([x, z, h]) => kort(GRAN_S.T, h, x, z));
@@ -396,7 +398,7 @@ async function bildruta(t) {
   // snöflingan på himlen
   FLINGAN.visible = t >= FL_KLAR - 0.05; FLINGAN.rotation.y = 0.05 * Math.sin((t - FL_KLAR) * 1.2) * k01((t - FL_KLAR) / 0.8);
   FLINGAN.scale.setScalar(1 + 0.06 * bump(MAL('24b', 40) + 0.3, MAL('24b', 40) + 1.0, t, 0.2));
-  for (const k of MOLNEN) k.m.position.x = k.x + 0.01 * t * (k.i % 2 ? -1 : 1) * (1 + k.i * 0.3);
+  for (const k of MOLNEN) k.m.position.x = k.x + 0.05 * Math.sin(t * 0.06 * (1 + 0.3 * k.i) + 2 * k.i);
   // fåglarna: sitter på sina grenar (ovanpå snön), lyfter vingen, piper, studsar
   for (const F of FAGLAR) {
     const p = sittplats(F.i, kort1), lyft = FAGEL_LYFT.filter(([a, i]) => i === F.i).reduce((m, [a]) => Math.max(m, bump(a, a + 0.7, t, 0.15)), 0);
