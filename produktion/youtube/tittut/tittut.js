@@ -258,8 +258,8 @@ async function tittut(g) {
   const alla = async (namn, mapp = EGEN ?? ROST) => (await Promise.all(Array.from({ length: VARIANTER }, (_, i) => `${mapp}/${namn}-${((EGEN ? 1 : nr) - 1 + i) % VARIANTER + 1}.m4a`)
     .map(async f => (await finns(f)) ? f : null))).filter(Boolean);
   const ett = async f => (await finns(f)) ? f : null;
-  const [BORTOR, TITTUTS, HEJDOR, IGENS, DARS, BUSIGA, SAGS, LEK, IGEN, SLUT, GOMMA, KUL, HEJHEJ, NARAR] = await Promise.all(
-    ['borta', 'tittut', 'hej-da', 'borta-igen', 'dar-ar-du', 'busig', 'jag-sag-nagot', 'lek', 'igen', 'slut', 'gomma', 'kul', 'hej-hej', 'nara'].map(n => alla(n)));
+  const [BORTOR, TITTUTS, HEJDOR, IGENS, DARS, BUSIGA, SAGS, LEK, IGEN, SLUT, GOMMA, KUL, HEJHEJ, NARAR, FRAGOR, BLUNDOR] = await Promise.all(
+    ['borta', 'tittut', 'hej-da', 'borta-igen', 'dar-ar-du', 'busig', 'jag-sag-nagot', 'lek', 'igen', 'slut', 'gomma', 'kul', 'hej-hej', 'nara', 'fraga', 'blunda'].map(n => alla(n)));
   // gamla tagningar (hmm, "Hej då lammet!") borttagna (Sanna 2026-11-07: stack ut för mycket); "Hej kaninen!" kvar
   const HEJ = await ett(`${ROST}/${djur}-hej.m4a`);
   // g.hejdaDjur (hunden, Sanna 2026-11-11: "säg hej då tydligare"): "Hej då hunden!" som första hej då, filmens hej-da-tagning på kortet
@@ -271,10 +271,10 @@ async function tittut(g) {
   const ny = lista => () => { const f = lista.find(f => f && !anvand.has(f)); if (f) anvand.add(f); return f ?? null; };
   const borta = ny(BORTOR), bortaIgen = ny(IGENS), tittutR = ny(TITTUTS), dar = ny(DARS), busig = ny(BUSIGA), gomma = g.gomma === false ? () => null : ny(GOMMA),   // g.gomma false (björnen, Sanna 2026-11-19): ingen "Var gömmer du dig nu?"
    
-    sagNagot = ny(SAGS), igen = ny(IGEN);
+    sagNagot = ny(SAGS), igen = ny(IGEN), fraga = ny(FRAGOR);
   const LANGD = {};
   await Promise.all([...new Set([...BORTOR, ...TITTUTS, ...HEJDOR2, ...IGENS, ...DARS, ...BUSIGA, ...SAGS, ...LEK, ...IGEN, ...SLUT,
-    ...GOMMA, ...KUL, ...HEJHEJ, ...NARAR, HEJ, HEJDA].filter(Boolean))].map(async f => { LANGD[f] = await langd(f, 1); }));
+    ...GOMMA, ...KUL, ...HEJHEJ, ...NARAR, ...FRAGOR, ...BLUNDOR, HEJ, HEJDA].filter(Boolean))].map(async f => { LANGD[f] = await langd(f, 1); }));
   // när "ut" i "Tittut!" börjar i varje tagning (whisper, ordtider), och hur långt in i 'fram' huvudet syns
   const UT = { 'kanin/tittut-1.m4a': 0.61, 'kanin/tittut-2.m4a': 0.56, 'kanin/tittut-3.m4a': 0.61, 'kanin/tittut-4.m4a': 0.3,
     'kanin/tittut-5.m4a': 0.91, 'kanin/tittut-6.m4a': 1.04, 'lamm/tittut-1.m4a': 0.8, 'lamm/tittut-2.m4a': 0.5,
@@ -290,6 +290,7 @@ async function tittut(g) {
     'kanin-lekplats/tittut-1.m4a': 1.32, 'kanin-lekplats/tittut-2.m4a': 0.83, 'kanin-lekplats/tittut-3.m4a': 0.91,   // Malin 2026-11-11, tagning 1: "ut" efter skrattet/fnisset, mätt i ljudet
     'kanin-lekplats/tittut-5.m4a': 2.36,
     'gris-jul-v3/tittut-1.m4a': 0.2, 'gris-jul-v3/tittut-2.m4a': 0.2, 'gris-jul-v3/tittut-3.m4a': 0.2, 'gris-jul-v3/tittut-4.m4a': 0.3,   // v3 2026-11-28 (ljudnivån, "tt"-pausen)
+    'gris-jul-v4/tittut-1.m4a': 0.3, 'gris-jul-v4/tittut-2.m4a': 0.32, 'gris-jul-v4/tittut-3.m4a': 0.27, 'gris-jul-v4/tittut-4.m4a': 0.24,   // v4 2026-11-28 (whisper i hela tagningen)
     'bjorn-jul-v3/tittut-1.m4a': 0.2, 'bjorn-jul-v3/tittut-2.m4a': 0.2, 'bjorn-jul-v3/tittut-3.m4a': 0.2, 'bjorn-jul-v3/tittut-4.m4a': 0.3 };   // tittut-2 och -5: tagning 3 (sanden i stöveln ställe)   // "ut" mätt i ljudet (stavelsens början), whispers ord kom för sent i 1–2
   const POPP = 0.2;
   // g.samtal (björnen i julskogen, Sanna 2026-11-19: "more conversation", "engaging child find bear at end"): Malin pratar med barnet
@@ -348,6 +349,10 @@ async function tittut(g) {
   }
   e = sag(e, g.kul === false ? null : ny(KUL)());   // v3 (granskning 2026-11-28): utan "Okej! Vad roligt!", kortare hej
   t = Math.max(T.vinka[1], e) + 0.8;
+  // g.blunda (grisen v4, Sanna 2026-11-28: "add blunda segment so viewer dont see where animal hides"): "Göm dig! Jag blundar!",
+  // bilden blir mörkblå med två slutna ögon medan figuren springer och gömmer sig (bara tassar och fniss hörs). Varje runda.
+  // Bryter mot tittut.md:s "inget blunda" (2026-11-06), på Sannas begäran för den här filmen.
+  if (g.blunda) { const f = ny(BLUNDOR)(); const b0 = Math.max(T.vinka[1] - 1.0, e + ANDAS); sag(b0, f); t = b0 + (f ? Math.min(1.0, LANGD[f] * 0.5) : 0) + 0.3; }
 
   let fran = START, franTopp = null, varv = -1;   // franTopp: saken figuren står bakom med huvudet över (efter 'upp')
   const VARV = g.varv ?? 3;
@@ -355,7 +360,7 @@ async function tittut(g) {
     const sak = SAKER[namn], ut = SAKER[framVid ?? namn];
     const R = { i, namn, rorelse, sak, ut, fran, franTopp, hog: hog(sak) };
     const nyttVarv = Math.floor(i * VARV / g.rundor.length);
-    if (nyttVarv !== varv && i > 0) { const f = igen(); if (f) { R.igen = t; t = sag(t, f) + 0.2; fx(R.igen, 'boing', 0.5); } }   // "En gång till!"
+    if (g.igenRundor ? g.igenRundor.includes(i) : nyttVarv !== varv && i > 0) { const f = igen(); if (f) { R.igen = t; t = sag(t, f) + 0.2; fx(R.igen, 'boing', 0.5); } }   // "En gång till!"
     varv = nyttVarv;
     // vägen dit: hoppar fram över saken den stod bakom, skuttar lugnt i gången framför sakerna, stannar och blinkar
     R.dir0 = Math.sign(sak.x - fran[0]) || 1;
@@ -372,22 +377,25 @@ async function tittut(g) {
     }
     R.vagFran = p; R.vagTill = [malX, RAD];
     const d = Math.abs(malX - p[0]) + Math.abs(RAD - p[1]);
-    R.ga = [t, t + (1.8 + d / 240) * (g.lugn ?? 1) * (g.smyg ? 1.25 : 1)];   // g.smyg: smyger på tå, lite långsammare   // lugnare skutt (Sanna 2026-11-07); g.lugn > 1 går ännu lugnare
+    // g.blunda: allt bakom de slutna ögonen, så snabbt (BL gånger tiden); bara tassarna och ett fniss hörs
+    const BL = g.blunda ? 0.4 : 1;
+    R.ga = [t, t + Math.max(g.blunda ? 0.9 : 0, (1.8 + d / 240) * (g.lugn ?? 1) * (g.smyg ? 1.25 : 1) * BL)];   // g.smyg: smyger på tå, lite långsammare   // lugnare skutt (Sanna 2026-11-07); g.lugn > 1 går ännu lugnare
     R.skutt = Math.max(2, Math.round(d / 240)); steg(R.ga, R.skutt, 0.3, g.smyg ? 'smyg' : null);
     if (g.smyg) fx(R.ga[1] + 0.15, 'nos', 0.7);   // nosar vid gömstället (Hugo; tyst tills familjen finns)
-    R.blick = [R.ga[1], R.ga[1] + 0.85];                    // tittar busigt på barnet och hukar
-    if (i % 2) fx(R.blick[0] + 0.45, FNISS, 0.9);   // fnissen lite senare (Sanna 2026-11-07: kom för tidigt)
+    R.blick = [R.ga[1], R.ga[1] + 0.85 * BL];                    // tittar busigt på barnet och hukar
+    if (i % 2 || g.blunda) fx(R.blick[0] + 0.45 * BL, FNISS, 0.9);   // fnissen lite senare (Sanna 2026-11-07: kom för tidigt)
     // in bakom: låga saker hoppar den över och ner bakom; höga går den fram till och glider in bakom från sidan
-    if (R.hog) { R.upp = [R.blick[1], R.blick[1] + 1.6]; R.ner = [R.upp[1], R.upp[1] + 1.7]; steg(R.upp, 2, 0.25); }
+    if (R.hog) { R.upp = [R.blick[1], R.blick[1] + 1.6 * BL]; R.ner = [R.upp[1], R.upp[1] + 1.7 * BL]; steg(R.upp, 2, 0.25); }
     // opt.inSida (pepparkakshuset i julskogen, Sanna 2026-11-15: "bear going through items such as house"): en låg sak som figuren
     // inte hoppar över; den går runt hörnet och in bakom saken, och hukar sig först när den är helt bakom
-    else if (sak.inSida) { R.upp = [R.blick[1], R.blick[1] + 1.4]; R.ner = [R.upp[1], R.upp[1] + 2.2]; steg(R.upp, 2, 0.25); steg([R.ner[0], R.ner[0] + 1.4], 3, 0.22); }
-    else { R.ner = [R.blick[1], R.blick[1] + 1.7]; hupp(R.ner[0]); }
+    else if (sak.inSida) { R.upp = [R.blick[1], R.blick[1] + 1.4 * BL]; R.ner = [R.upp[1], R.upp[1] + 2.2 * BL]; steg(R.upp, 2, 0.25); steg([R.ner[0], R.ner[0] + 1.4 * BL], 3, 0.22); }
+    else { R.ner = [R.blick[1], R.blick[1] + 1.7 * BL]; hupp(R.ner[0]); }
+    if (g.blunda) R.blunda = [R.ga[0] - 0.3, R.ner[1] + 0.45];   // ögonen öppnas när figuren är helt gömd
     fx(R.ner[0] + 0.2, 'swoosh', 0.5);
     if (!R.hog && PRASSEL[sak.namn]) fx(R.ner[1] - 0.35, PRASSEL[sak.namn], 0.6);
     // repliker: varje fil en gång. "Borta!" / "Borta igen!", en fråga ibland, och en retning mitt i pausen
     // "borta" bara varannan runda (Sanna 2026-11-07: för tjatigt); filen tas ändå varje runda så att tagningarna följer gömställena
-    const bortaFil = i % 3 ? (bortaIgen() ?? borta()) : (borta() ?? bortaIgen());
+    const bortaFil = g.bortaRundor ? (g.bortaRundor.includes(i) ? borta() : null) : i % 3 ? (bortaIgen() ?? borta()) : (borta() ?? bortaIgen());   // g.bortaRundor: rundorna med "Borta!", filerna i ordning
     // g.bortaVarje (hunden, Sanna 2026-11-11: för tyst mellan replikerna): filmens egna borta-repliker nämner gömstället, så alla sägs
     // g.voEfter (grisen i julskogen, Sanna 2026-11-19 J12: "match VO with animations"): Malins repliker kommer så här långt efter att rörelsen
     // landat (minnet "Malin efter handlingen": 0,4–0,8 s), i stället för samtidigt. Utan g.voEfter är tiderna som förut
@@ -395,6 +403,18 @@ async function tittut(g) {
     R.borta = R.ner[1] + (VE ?? -0.05); e = sag(R.borta, i % 2 === 0 || g.bortaVarje ? bortaFil : null);
     R.paus = e + ANDAS;
     e = sag(R.paus, i === 0 ? gomma() : null);   // "Var gömmer du dig nu?" när den just gömt sig första gången
+    if (g.blunda) { const f = fraga(); if (f) e = sag(bortaFil ? e : R.borta, f); }   // v4: Malin gissar ("Hmm, bakom trädet kanske?")
+    // g.bus (grisen v4, Sanna 2026-11-28: "more teasing like sounds and shakes, going between objects"): efter frågan skakar andra saker
+    // med ett fniss, och tassar hörs mellan dem, innan rätt sak skakar och kiken kommer. Sakerna står i halvbild, så gömstället syns inte förrän det skakar
+    if (g.bus?.[i]?.length) {
+      let u = e + 0.25; R.letaSteg = [];
+      for (const namn of g.bus[i]) {
+        const s = SAKER[namn]; if (!s) continue;
+        fx(u, PRASSEL[namn] ?? 'prassel-buske', 1.1); fx(u + 0.15, FNISS, 0.8); R.letaSteg.push({ sak: s, t: u - 0.9, skak: u });
+        steg([u + 0.75, u + 1.3], 2, 0.22); u += 1.5;   // springer vidare till nästa sak
+      }
+      R.busSlut = u; e = Math.max(e, u - 0.2);
+    }
     if (i === 0 && SM['var-ar-1']) e = sag(e, SM['var-ar-1']) + 1.2;   // "Var är björnen? Ser du?" och tid att svara
     // sista rundan med g.samtal: vi letar. Malin frågar vid granen och säcken (de skakar, tomma), sedan syns mössans tofs över saken
     R.leta = !!(g.samtal && SM['leta-1'] && i === g.rundor.length - 1);
@@ -410,7 +430,7 @@ async function tittut(g) {
     // retas två gånger, lugnare (Sanna 2026-11-07: mer retsamt och långsammare bakom varje sak)
     // g.retasSkala (hunden, Sanna 2026-11-11: för tyst runt 1:15): kortare kikar där inget sägs; rundan med "Jag ser…" behåller full tid
     const rs = i % 4 === 3 ? 1 : g.retasSkala ?? 1;
-    R.retas = [Math.max(e, R.paus + (g.enKik ? 0.3 : 0.9)), 0]; R.retas[1] = R.retas[0] + 2.3 * rs;   // v3: frågan ligger redan i borta-repliken, kiken kommer strax efter
+    R.retas = [Math.max(e, R.paus + (g.enKik ? 0.3 : 0.9)) + (g.bus ? 0.8 : 0), 0]; R.retas[1] = R.retas[0] + 2.3 * rs;   // v3: frågan ligger redan i borta-repliken, kiken kommer strax efter   // g.bus: rätt sak skakar först i helbilden, sedan klipp till kiken
     R.retas2 = [R.retas[1] + 0.4 * rs, R.retas[1] + 2.3 * rs];
     if (g.enKik) R.retas2 = [R.retas[1], R.retas[1]];   // v3 (format/tittut.md): en kik per paus
     if (R.leta) {   // tofsen kikar upp och vickar medan Malin ser den, sedan ropar vi tittut tillsammans
@@ -435,7 +455,7 @@ async function tittut(g) {
     // fjärde värdet 'sidor': huvudet tittar fram på ena sidan, dyker undan och tittar fram på den andra, fyra gånger (Sanna 2026-11-07)
     if (kikar === 'sidor') R.kik = R.kik2 = 'sidor';
     fx(R.retas[0] + 0.8, FNISS, 0.55); if (!R.leta && !g.enKik) fx(R.retas2[0] + 0.7, FNISS, 0.5);
-    R.skakar = (g.skakar ?? []).includes(ut.namn) ? R.retas[0] - 0.2 : null;
+    R.skakar = (g.skakar ?? []).includes(ut.namn) ? R.retas[0] - (g.bus ? 1.0 : 0.2) : null;
     if (R.skakar != null) fx(R.skakar, PRASSEL[ut.namn] ?? 'prassel-buske', 1.1);
     e = R.retas2[1];
     // "Tittut!": repliken startar så att "ut" hörs i samma ögonblick som huvudet poppar upp (Sanna 2026-11-07)
@@ -466,9 +486,11 @@ async function tittut(g) {
     const efter = R.leta ? SM['hittade-1'] : g.samtal && i === 3 && SM['sag-du-1'] ? SM['sag-du-1']
       : g.svarVarje ? dar() : i % 4 === 1 || (g.darVarje && i % 4 === 3) ? dar() : i % 4 === 2 ? busig() : null;
     // v3 svarVarje: "Där är du! …" medan ansiktet syns, inte efter hoppet (granskning 2026-11-28: för mycket väntan); snörundan efter hoppet, efter "Snö på huvudet!"
-    e = sag(R.hittade ?? (g.svarVarje && !R.busigFil ? e + 0.35 : Math.max(R.ljud + 1.0, R.hopp[1] + (VE ?? 0.3))), efter);
+    const efterT = R.hittade ?? (g.svarVarje && !R.busigFil ? e + 0.35 : Math.max(R.ljud + 1.0, R.hopp[1] + (VE ?? 0.3)));
+    e = sag(efterT, efter);
     // v3 g.snoHatt (Sanna 2026-11-28): i den rundan kommer figuren fram med snö på huvudet, Malin skrattar (busig) och den skakar av sig snön
-    if (g.snoHatt?.runda === i) { R.hattAv = e + 0.2; fx(R.hattAv + 0.1, 'swoosh', 0.4); e = R.hattAv + 0.9; }   // "Under granen!", sedan skakar den av sig snön
+    if (g.snoHatt?.runda === i) { R.hattAv = g.snoHatt.av != null && efter ? efterT + g.snoHatt.av : e + 0.2;   // snoHatt.av: snön skakas av så här långt in i repliken (v4: på "Skaka bort snön!")
+       fx(R.hattAv + 0.1, 'swoosh', 0.4); e = Math.max(e, R.hattAv + 0.9); }   // "Under granen!", sedan skakar den av sig snön
     // flåsar glatt efter hoppet (Hugo), sedan fnisset: bara när ingen replik kommer, annars pratar han i munnen på berättaren
     if (!efter) { if (g.glad) fx(R.hopp[1] + 0.15, 'flamt-valp', 0.6); R.fniss2 = R.hopp[1] + (g.glad ? 1.6 : 0.6); fx(R.fniss2, FNISS, 1.0); e = Math.max(e, R.fniss2 + 0.8); }
     R.slut = Math.max(R.hopp[1] + 1.0, e + 0.5) + (g.reaktion ?? 0);   // g.reaktion: ett reaktionsslag i närbild efter hoppet (björnen 2026-11-19)
@@ -565,6 +587,7 @@ async function tittut(g) {
     const inom_ = Object.values(SAKER).filter(s => s === R.sak || s === R.ut || (!s.hog && s.vid[1] > x0 && s.vid[0] < x1));
     const topp = Math.min(...inom_.map(s => s.hog ? s.y - H * 1.1 : hogsta(s) - H - 90)), cy = (topp + RAD) / 2 + 30;
     const z = clamp(1080 / (RAD - topp + 200), 1, R.ut === R.sak ? 1.2 : 1.08);
+    if (g.blunda) { KAMERA.push([R.ga[0], ...KAMERA.at(-1).slice(1)], [R.ga[0] + 0.05, 960, 540, 1], [R.retas[0] - 0.34, 960, 540, 1]); continue; }   // blunda: klipp till helbild bakom ögonen, så att gömstället inte syns
     KAMERA.push([R.ga[0] - 0.2, ...KAMERA.at(-1).slice(1)], [Math.min(R.ga[0] + 1.2, R.ga[1]), cx, cy, z], [R.slut - 0.2, cx, cy, z]);   // hela vägen i bild
   }
   KAMERA.push([T.mitt[0] + 0.4, ...KAMERA.at(-1).slice(1)], [T.mitt[1] + 0.3, MITT[0], halv(MITT[1]), ZD], [T.ga[0] + 0.6, MITT[0], halv(MITT[1]), ZD], [T.ga[1], 960, 540, 1]);
@@ -589,6 +612,27 @@ async function tittut(g) {
       <feColorMatrix type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.47  0 0 0 0 0.36  1.1 0 0 0 -0.47"/>
     </filter>`);
   const kortG = el('g', { transform: `scale(${S})` }, lager.overst), papper = el('g', {}, kortG);
+  // g.blunda: ögonen sluts. Mjukt nattblått (aldrig svart) över hela bilden och två slutna kritögon med fransar som andas lite
+  let blundaG = null, blundaO = null;
+  if (g.blunda) {
+    blundaG = el('g', { transform: `scale(${S})`, opacity: 0 }, lager.overst); lager.overst.insertBefore(blundaG, kortG);
+    el('rect', { x: -60, y: -60, width: 2040, height: 1200, fill: '#2A3D6E' }, blundaG);
+    el('rect', { x: -60, y: -60, width: 2040, height: 1200, filter: 'url(#kort-korn)', opacity: 0.5 }, blundaG);
+    blundaO = el('g', { filter: 'url(#kort-vax)' }, blundaG);
+    for (const x of [790, 1130]) {
+      const o = el('g', { transform: `translate(${x} 520)` }, blundaO);
+      el('path', { d: 'M -95 0 Q 0 70 95 0', fill: 'none', stroke: '#FBF7EE', 'stroke-width': 18, 'stroke-linecap': 'round' }, o);
+      for (const [fx_, fy, dx, dy] of [[-62, 30, -22, 34], [0, 36, 0, 40], [62, 30, 22, 34]])
+        el('path', { d: `M ${fx_} ${fy} l ${dx} ${dy}`, stroke: '#FBF7EE', 'stroke-width': 12, 'stroke-linecap': 'round' }, o);
+    }
+  }
+  const blunda = t => {
+    if (!blundaG) return;
+    const R = T.rundor.find(R => R.blunda && t >= R.blunda[0] && t < R.blunda[1]);
+    const k = R ? Math.min(del(R.blunda[0], R.blunda[0] + 0.3, t), 1 - del(R.blunda[1] - 0.4, R.blunda[1], t)) : 0;
+    blundaG.setAttribute('opacity', (0.96 * mjuk(Math.max(0, k))).toFixed(3));
+    if (R) blundaO.setAttribute('transform', `translate(960 540) scale(${(1 + 0.03 * Math.sin((t - R.blunda[0]) * 5)).toFixed(3)}) translate(-960 -540)`);
+  };
   el('rect', { x: -60, y: -60, width: 2040, height: 1200, fill: '#FBF7EE' }, papper);
   el('rect', { x: -60, y: -60, width: 2040, height: 1200, filter: 'url(#kort-korn)' }, papper);
   const ORD_Y = 640, KLIPP_Y = ORD_Y - 80;   // figuren syns bara ovanför mitten av bokstäverna, som bakom ordet
@@ -1027,7 +1071,7 @@ async function tittut(g) {
       st.setAttribute('opacity', (0.85 * sk).toFixed(2));
       st.setAttribute('transform', `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${(k * 30).toFixed(1)}) scale(${(24 * sk).toFixed(1)})`);
     }));
-    kort(t);
+    kort(t); blunda(t);
 
     if (snoHatt && FLINGOR) {   // snöflingor som faller från grenarna när figuren kommer fram, och när den skakar av sig snön
       const R = T.rundor[g.snoHatt.runda];
@@ -1133,6 +1177,7 @@ async function tittut(g) {
       if (g.klippKamera) {   // v3: klipp i stället för zoom. Halvnära när den gömmer sig, närbild på gömstället i pausen, ansiktet på "ut", tillbaka vid hoppet
         const pf = lage(R.tittut + 1.0), ans = [pf.x, pf.y + (pf.sjunk ?? 0) - H * 0.72, 2.2], k = R.tittut + POPP + (g.tittutSen ?? 0);
         nya.push([R.retas[0] - 0.33, ...vid], [R.retas[0] - 0.3, ...nar], [k - 0.03, ...nar], [k, ...ans], [R.ansSlut - 0.03, ...ans], [R.ansSlut, ...nar], [R.slut - 1.0, ...nar]);
+        if (g.blunda) nya.push([(T.rundor[R.i + 1]?.ga[0] ?? T.mitt[0] + 0.4) - 0.02, ...nar]);   // blunda: håll bilden tills ögonen sluts, ingen långsam utzoom
         continue;
       }
       nya.push([R.retas[0] - 0.8, ...vid], [R.retas[0] + 0.1, ...nar], [R.slut - 1.0, ...nar]);
