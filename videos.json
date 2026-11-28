@@ -1556,8 +1556,10 @@
   "duration": 315.8,
   "rendered": "2026-11-27 17:47 (Slutrendering 27/11 (scenen i molnet): kritan ritar bussen via kritan-ritar.js med kritljud hela ritandet, kaninen klipps inte, hoppet in i bussen, utsikten utan katten, kaninen i halvnära, hjärtat, knappen, kramen, bara farmor (ny tagning Farmors hus!))",
   "file": "produktion/youtube/shorts/jul/19-katten-aker-buss/19-katten-aker-buss.mp4",
-  "status": "granska",
-  "name": "Katten åker buss"
+  "status": "schemalagd",
+  "name": "Katten åker buss",
+  "publish": "2026-12-19 05:00",
+  "youtube": "https://youtu.be/GvR6pmhHoZU"
  },
  "ABC-e3-tiny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-e3-tiny-1121-0410.mp4",
