@@ -2010,5 +2010,13 @@
   "file": "produktion/youtube/shorts/gissa/bokstaver/badanka/badanka-liggande.mp4",
   "status": "granska",
   "name": "Gissa B Badankan 16:9"
+ },
+ "GB-c": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/GB-c-1128-1833.mp4",
+  "duration": 26.2,
+  "rendered": "2026-11-28 18:33 (flaggan vajar på slutet)",
+  "file": "produktion/youtube/shorts/gissa/bokstaver/cykelhjalm/cykelhjalm-staende.mp4",
+  "status": "granska",
+  "name": "Gissa C Cykelhjälmen"
  }
 }
