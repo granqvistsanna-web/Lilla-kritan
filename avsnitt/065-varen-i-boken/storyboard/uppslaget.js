@@ -45,8 +45,9 @@ export async function byggUppslaget(scen) {
   const { insida, satt } = await skapaBok(scen, { farg: '#4FA845', figur: TB.gul.knopp.i, doodles: true, oppna: PARM, storlek: BOK });
   // molnen och solen kastar skugga på himlen (paSkuggsida, som 062). dx i kort() flyttar bilden i sidled (den hängande tulpanens fot
   // sitter inte mitt i bilden).
-  const { kort, platt, pa } = kortmotor(scen, insida, { kskugga: ['28,52,18', 0.42, 0.16], paSkuggsida: true });
+  const { kort, platt, pa, KSKUGGA } = kortmotor(scen, insida, { kskugga: ['28,52,18', 0.55, 0.26], paSkuggsida: true, mjuk: true });   // Sanna 28/11 "polish shadows"
   const BAK = [kort(bredare(KULLE_BAK, 5.2 * BOK), 2.15 / 5.2, 0, -0.6), kort(bredare(KULLE_FRAM, 6.2 * BOK), 1.95 / 6.2, 0.05, -0.47)];
+  for (const k of BAK) { k.m.receiveShadow = false; }   // trädens stora mörka skuggor på kullarna bort (som 062, 064)
   pa(bredare(HIMMEL, 1.5), 2.03, 0, 0.07 + 2.03 / 2, 0.004, 2.3 * BOK);
   // solen: högt upp till höger. ?prov=l (Sanna 28/11 feedback 2:32 "happy face on sun, bigger sun, lower sun a bit", och "another sun
   // with sun lights further away"): sjon-saker/sol-orange.png (strålarna fria från skivan), glatt ansikte i kod som 062:s sol, lite lägre; 0,5 hög som 062:s (Sanna 28/11 "bigger sun" igen)
@@ -59,8 +60,11 @@ export async function byggUppslaget(scen) {
   // granarna och två lövträd ut mot kanterna; lövträdet med boet står till vänster (storyboarden)
   // runda 2 (som 062 runda 2–5, Sanna 28/11): större träd ut mot sidorna (inget träd bakom tulpanerna), en sten vid två trädfötter
   // tre lite olika träd (Flow-varianter av trad.png, Sanna 28/11 "mix up trees ... slightly different")
-  const [TV1, TV2, TV3] = await Promise.all([1, 2, 3].map(i => lad(P + 'trad-var-' + i + '.png')));
-  const SKOG = LUFT ? [[-1.3, -0.42, 0.6, TV1], [0.98, -0.42, 0.58, TV2], [1.42, -0.34, 0.5, TV3],   // mellanstora: vårens kamera är låg, större träd blev stammar utan krona; framför den främre kullen (z −0,47)
+  // Sanna 28/11 3:49 "bigger tree in bg": trädet till höger 0,72 högt med kortare stam (260 rader ur den raka delen av stammen), så att den
+  // stora kronan syns i musens halvbilder och inte bara en stam
+  const [TV1, TV2H, TV3] = await Promise.all([1, 2, 3].map(i => lad(P + 'trad-var-' + i + '.png')));
+  const TV2 = tex(kortStam(TV2H.image, 620, 260));
+  const SKOG = LUFT ? [[-1.3, -0.42, 0.6, TV1], [0.96, -0.42, 0.72, TV2], [1.5, -0.34, 0.5, TV3],   // mellanstora: vårens kamera är låg, större träd blev stammar utan krona; framför den främre kullen (z −0,47)
     [-0.98, -0.2, 0.1, STEN], [0.8, -0.32, 0.07, STEN]].map(([x, z, h, m]) => kort(m, h, x, z)) : [[-1.0, -0.4, 0.5, GRAN], [-1.24, -0.42, 0.56, GRAN], [-1.42, -0.16, 0.44, GRAN], [-0.36, -0.42, 0.44, EK], [0.28, -0.42, 0.5, GRAN],
     [0.56, -0.36, 0.48, APPEL], [0.82, -0.38, 0.56, GRAN], [1.06, -0.42, 0.46, EK], [1.24, -0.36, 0.52, GRAN], [1.42, -0.2, 0.46, GRAN]].map(([x, z, h, m]) => kort(m, h, x, z));
   const LOVTRAD = kort(GREN === 'kod' ? await grenKod() : GREN === 'flow' ? await lad(P + 'trad-gren.png') : TRAD1, 0.78, ...TRADET);
@@ -74,7 +78,7 @@ export async function byggUppslaget(scen) {
     TULPAN[f] = { knopp, uppe, hanger, x, z, krona: v3(x + (f === 'gul' ? 0 : 0), SIDA + TH * 0.78, z + 0.01), kronaH: v3(x + 0.33 * hw, SIDA + hh * 0.5, z + 0.01) };
   }
   // den gula ritas av kritan: kortet ligger platt bakåt från foten (bildsidan upp) tills det fälls upp (som 062:s glass)
-  const GUL_R = ruta(TB.gul.uppe.i);
+  const GUL_R = ruta(TB.gul.knopp.i);   // kritan ritar knoppen (Sanna 28/11 0:07: "draw a flower with knopp and then slå ut")
   const ROSA_K = kort(ROSA_B, LUFT ? 0.16 : 0.18, ...ROSA), GULA_K = kort(GULA_B, LUFT ? 0.125 : 0.14, ...GULA);
   const KANNA_K = kort(KANNA, KH, ...KANNAPOS);
   const KANNA_R = ruta(KANNA_I);
@@ -100,7 +104,7 @@ export async function byggUppslaget(scen) {
     kanna: () => [v3(KANNAPOS[0] - 0.07, 0.33, KANNAPOS[1] + 0.64), v3(KANNAPOS[0] - 0.07, 0.15, KANNAPOS[1] - 0.06), 30],   // lägre och närmare: kannan större, musens öron med
     uppslag: () => INSEKTER === 'tulpan' ? [v3(0.22, 0.5, 1.45), v3(0.22, 0.15, 0.2), 32] : [v3(0.55, 0.5, 1.45), v3(0.55, 0.15, 0.25), 32],   // rad 21: lila, musen och båda blommorna med djuren
     fjaril: () => INSEKTER === 'tulpan' ? [v3(0.41, 0.42, 0.74), v3(0.42, 0.25, 0.06), 26] : [v3(ROSA[0] - 0.02, 0.3, ROSA[1] + 0.5), v3(ROSA[0] - 0.02, 0.14, ROSA[1]), 26],
-    nyckelpiga: () => INSEKTER === 'tulpan' ? [v3(-0.08, 0.3, 0.66), v3(-0.02, 0.15, -0.02), 24] : [v3(GULA[0] - 0.12, 0.26, GULA[1] + 0.36), v3(GULA[0] + 0.01, 0.13, GULA[1]), 20],   // snett från vänster: musen (bakom till vänster) hamnar utanför bild
+    nyckelpiga: () => INSEKTER === 'tulpan' ? [v3(-0.08, 0.23, 0.5), v3(-0.03, 0.13, -0.02), 24] : [v3(GULA[0] - 0.12, 0.26, GULA[1] + 0.36), v3(GULA[0] + 0.01, 0.13, GULA[1]), 20],   // snett från vänster: musen (bakom till vänster) hamnar utanför bild
     insekter: () => INSEKTER === 'tulpan' ? [v3(0.13, 0.4, 0.98), v3(0.13, 0.17, 0.02), 30] : [v3(0.86, 0.3, 0.86), v3(0.85, 0.12, 0.32), 30],   // tulpan: den gula och den lila med djuren
     trad: () => [v3(-0.98, 0.5, 0.5), v3(-0.64, 0.42, -0.2), 30],   // snett från vänster: boet större, den röda tulpanen utanför bild
     bo: () => [v3(BOPOS[0] + 0.1, BOPOS[1] + 0.06, BOPOS[2] + 0.55), v3(...BOPOS).add(v3(0, 0.03, 0)), 26],
@@ -108,7 +112,7 @@ export async function byggUppslaget(scen) {
     hejda: g => [g.clone().add(v3(-0.06, 0.28, 0.8)), g.clone().add(v3(-0.02, 0.15, -0.1)), 32],   // närmare, så att vinkningen syns
     slut: () => [v3(0, 2.55, 4.05), v3(0, 0.12, -0.12), 32],   // hela den stängda boken, centrerad (bordets höjd)
   };
-  return { insida, satt, kort, platt, pa, TB, KANNA_I, KANNA, BAK, SOLEN, MOLNEN, SKOG, LOVTRAD, BUSKE_K, TULPAN, GUL_R, ROSA_K, GULA_K, KANNA_K, KANNA_R, BOET, VY };
+  return { insida, satt, kort, platt, pa, TB, KANNA_I, KANNA, BAK, SOLEN, MOLNEN, SKOG, LOVTRAD, BUSKE_K, TULPAN, GUL_R, KSKUGGA, ROSA_K, GULA_K, KANNA_K, KANNA_R, BOET, VY };
 }
 
 // solens ansikte (062 scener/boken/boken.js SOL_C, skivans r ca 250 px; k skalar till en annan skiva): ögon med glans, rosiga kinder, leende.
@@ -120,6 +124,13 @@ function solAnsikte(i, cx, cy, k) {
   x.fillStyle = '#3A2414'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * 78, cy - 30, 24, 32, 0, 0, 7); x.fill(); }
   x.fillStyle = '#FFF'; for (const s of [-1, 1]) { x.beginPath(); x.arc(cx + s * 78 + 8, cy - 42, 9, 0, 7); x.fill(); }
   x.strokeStyle = '#3A2414'; x.lineWidth = 16; x.lineCap = 'round'; x.beginPath(); x.arc(cx, cy + 22, 62, 0.22 * Math.PI, 0.78 * Math.PI); x.stroke();
+  return c;
+}
+
+// ett träd med kortare stam: allt under rad y0 trycks ihop n rader (ingen skarv)
+function kortStam(i, y0, n) {
+  const c = duk(i.width, i.height - n), x = c.getContext('2d');
+  x.drawImage(i, 0, 0, i.width, y0, 0, 0, i.width, y0); x.drawImage(i, 0, y0, i.width, i.height - y0, 0, y0, i.width, i.height - y0 - n);
   return c;
 }
 

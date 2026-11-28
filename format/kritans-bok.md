@@ -156,7 +156,7 @@ Börja från en kopia av **065:s eller 064:s** `scener/` och `storyboard/` (de n
 - **Dammen (062):** kanten är upphöjd (Sanna 28/11: *"raise edge for pond a bit"*), en oval ring i `ExtrudeGeometry` ovanpå bildens vita kant, 0,008 hög med en mörkare krämvit sida (`#CFC4AA`, 0,012 såg ut som ett fat), så att vattnet ligger nedsänkt. Vassen och stenarna står **nära dammen men utanför kanten** (inget går genom ringen) och **skymmer inte varandra**: en sten som hamnar bakom vassen flyttas.
 - **Sakerna barnet ska hitta står utspridda,** inte i en rad där de skymmer varandra (runda 5), och syns hela tiden.
 - **En sak står på något:** sandslottet får en sandfläck under sig, en sak på gräset står på marken med sin kontaktskugga (runda 5).
-- **Kontaktskugga, inte vikflik:** en mjuk rund skugga vid kortets fot. Den gröna vikfliken såg ut som en fyrkantig skugga (Sanna 27/11).
+- **Kontaktskugga, inte vikflik:** en mjuk rund skugga vid kortets fot. Den gröna vikfliken såg ut som en fyrkantig skugga (Sanna 27/11). `kortmotor(…, { mjuk: true })` (065, Sanna 28/11 *"polish shadows"*) gör den så bred som foten och tonar ut den åt alla håll. Kortens baksidor behöver också `customDepthMaterial`, annars får skärpedjupet en fyrkantig ruta runt kortet (065 `boken.js`, vid `djupskarpa`).
 - **Enskilda blomurklipp** i stället för en blomgrupp (runda 4): ett uppslag blir levande av några olika sorter.
 - **Små djur och insekter sitter på något som betyder något** (Sanna 28/11), till exempel på tulpanerna som just vattnats, inte löst i gräset.
 - Siluetten på pärmen är **temats huvudsak**, inte figuren (runda 5: *"book cover silhouette should be sun"*). `skapaBok(scen, { farg, figur: <huvudsakens urklipp> })`. Välj en form som går att känna igen som siluett: solen, lövet och snöflingan gör det, men 065:s tulpan i knopp blir en klump. Titta på pärmen i liten storlek (miniatyrens storlek) innan den bestäms.
@@ -252,7 +252,7 @@ Det som är gemensamt för bokavsnitten ligger i **`produktion/three-rum/popupbo
 | `rader(await import('…/rader.mjs'))` | radernas tider: `RAD`, `S(id)`, `LN(n)`, `MAL(id, n)` (när repliken börjar), `SVAR(id, n)` (figurens svar 0,2 s efter repliken), `rad(t)`, `DURATION` |
 | `scenen()` | renderaren, scenen och kameran (`?snabb` ger 960 × 540) |
 | `bild`, `lad`, `ruta`, `dataUrl`, `kontur`, `bredare`, `mark(färg, ljus, mörk)` | bilderna: urklipp som textur, bildens synliga ruta (till kritans kontur), `kontur.json`, kullar och himmel utdragna på bredden, markarket |
-| `kortmotor(scen, insida, { kskugga, paSkuggsida })` | `kort()` (står, med vit baksida och kontaktskugga), `platt()` (ligger på sidan), `pa()` (på pärmens insida). `vik(k, e)` och `stall(k, e)` fäller kortet |
+| `kortmotor(scen, insida, { kskugga, paSkuggsida, mjuk })` | `kort()` (står, med vit baksida och kontaktskugga), `platt()` (ligger på sidan), `pa()` (på pärmens insida). `vik(k, e)` och `stall(k, e)` fäller kortet |
 | `fallning(satt, OPPNA, STANG, { slag })` | `upp(korten)` (bakifrån och fram när pärmen slås upp), `ner(korten)` (framifrån när boken stängs), `e(k, t)` (hur uppfällt kortet är), `parm(t)` |
 | `figurKort(scen, cam, L, G, { fot, topp, hojd })` | v2-riggen på ett kort: `#kort` → textur varje bildruta (`textur(t)`), boil 2,5 px och vit kant 3 px i bild räknat mot kamerans avstånd, `fig2varld`, `nick`. `vink()` och `gaRikt()` för figurer som 063 och 064 |
 | `kritan(cam)` | `teckning(namn, bild, drag, ruta, yta, tider, fyllning, väntplats)`, `rita(t)` för `#ov`, `glimt(t, t0, punkt)` (gnistor på en sak), `skarm`, `affin` |

@@ -15,14 +15,14 @@ const VY = { ...BOKVYER, ...U.VY }; VY.in = VY.bred; VY.logga = VY.bord;
 const PROV = '/avsnitt/065-varen-i-boken/prov/insekter/bilder/';
 const [MUS_B, FJARIL_B, PIGA_B] = await Promise.all(['/assets/karaktarer/musen-mille/cut/musen-mille.png', PROV + 'fjaril-flow.png', PROV + 'nyckelpiga-flow.png'].map(lad));
 // kritans teckning: konturen och detaljstrecken ur kontur.json, i bildens egna mått, liggande där scenen ritar den (platt bakåt från foten)
-async function teckning(sak, h, [x, z]) {
-  const drag = await kontur(`${RQ}${sak}/cut/${sak}-kontur.json`), i = await bild(`${RQ}${sak}/cut/${sak}.png`);
+async function teckning(sak, h, [x, z], fil = `${RQ}${sak}/cut/${sak}`) {
+  const drag = await kontur(fil + '-kontur.json'), i = await bild(fil + '.png');
   const c = duk(i.width, i.height), q = c.getContext('2d');
   q.strokeStyle = '#3a2a20'; q.lineWidth = i.height / 70; q.lineCap = q.lineJoin = 'round';
   for (const d of drag) q.stroke(new Path2D(d));
   const map = tex(trim(c)); return platt(map, h * map.image.width / map.image.height, x, z - h / 2, h, SIDA + 0.002);
 }
-const TKONTUR = await teckning('tulpan-gul', TH, TPOS.gul), KKONTUR = await teckning('vattenkanna', KH, KANNAPOS);
+const TKONTUR = await teckning('tulpan-gul', TH, TPOS.gul, '/produktion/three-rum/popupbok/bilder/tulpan-gul-knopp'), KKONTUR = await teckning('vattenkanna', KH, KANNAPOS);
 function siffra(n) {   // siffrorna 1, 2, 3 i krita (mörk linje, vit kant)
   const c = duk(220, 260), x = c.getContext('2d'); x.font = 'bold 220px "Fredoka", "Comic Sans MS", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
   x.lineJoin = 'round'; x.strokeStyle = '#FFF'; x.lineWidth = 26; x.strokeText(n, 110, 140); x.fillStyle = '#3a2a20'; x.fillText(n, 110, 140); return tex(c);

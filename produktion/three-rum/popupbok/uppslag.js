@@ -77,10 +77,23 @@ export function mark(farg, ljus, mork, rita) {
 // kskugga: kontaktskuggans färg och täckning vid kortets fot, ['28,52,18', 0,42, 0,16] (mitten, 55 % ut).
 // paSkuggsida: true ger korten på pärmen (pa) samma material som de stående korten, så att de kastar skugga på himlen (062, 065);
 // utan den kastar de ingen, och pa kan ta en färgton (063, 064).
+// mjuk (065, Sanna 28/11 "polish shadows"): skuggan är en hel ellips som tonar ut åt alla håll (den gamla är klippt rakt av fram och bak),
+// mörkast tätt under foten, och så bred som kortets fot i bilden (inte som hela kronan).
 export const vik = (k, e) => { k.m.rotation.x = Math.PI / 2 * (1 - e); k.m.position.y = k.y + k.hog * (1 - k01(e * 4)); };   // e 0 = nedfälld framåt, 1 = står
 export const stall = (k, e) => { vik(k, e); if (k.flik) k.flik.visible = e > 0.6; };   // kontaktskuggan bara när kortet står
-export function kortmotor(scen, insida, { kskugga: [rgb, a0, a1], paSkuggsida = false }) {
-  const KSKUGGA = (() => { const c = duk(256, 64), x = c.getContext('2d'), g = x.createRadialGradient(128, 32, 0, 128, 32, 128);
+export function fotbredd(i) {   // fotens [vänster, höger] (0–1) i bildens nedersta 5 %
+  const c = duk(i.width, i.height), x = c.getContext('2d'); x.drawImage(i, 0, 0);
+  const n = Math.max(2, Math.round(i.height * 0.05)), a = x.getImageData(0, i.height - n, i.width, n).data; let x0 = i.width, x1 = 0;
+  for (let k = 0; k < i.width * n; k++) if (a[k * 4 + 3] > 128) { x0 = Math.min(x0, k % i.width); x1 = Math.max(x1, k % i.width); }
+  return x1 > x0 ? [x0 / i.width, (x1 + 1) / i.width] : [0, 1];
+}
+export function kortmotor(scen, insida, { kskugga: [rgb, a0, a1], paSkuggsida = false, mjuk: MJUK = false }) {
+  const KSKUGGA = (() => { if (MJUK) { const c = duk(256, 128), x = c.getContext('2d'), d = x.createImageData(256, 128);
+      const [r, g, b] = rgb.split(',').map(Number);
+      for (let y = 0; y < 128; y++) for (let u = 0; u < 256; u++) { const e = Math.hypot((u - 127.5) / 127, (y - 63.5) / 63), i = (y * 256 + u) * 4;
+        d.data.set([r, g, b, 255 * (a1 * mjuk(1 - e) + (a0 - a1) * mjuk(1 - e * 1.7))], i); }
+      x.putImageData(d, 0, 0); return new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }); }
+    const c = duk(256, 64), x = c.getContext('2d'), g = x.createRadialGradient(128, 32, 0, 128, 32, 128);
     g.addColorStop(0, `rgba(${rgb},${a0})`); g.addColorStop(0.55, `rgba(${rgb},${a1})`); g.addColorStop(1, `rgba(${rgb},0)`);
     x.fillStyle = g; x.fillRect(0, 0, 256, 64); return new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }); })();
   // kort: står på sidan med foten i (x, z). o: y, flik: false (ingen kontaktskugga), vaj (vajar, fas), dx (flyttar bilden i sidled)
@@ -90,8 +103,9 @@ export function kortmotor(scen, insida, { kskugga: [rgb, a0, a1], paSkuggsida = 
     m.add(new THREE.Mesh(g, baksida(map)));
     m.position.set(x, o.y ?? SIDA, z); scen.add(m);
     const k = { m, x, y: m.position.y, z, h, w, hog: 0.002, vaj: o.vaj };
-    if (o.flik !== false) { const f = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.9, 0.07), KSKUGGA); f.rotation.x = -Math.PI / 2;
-      f.position.set(x, SIDA + 0.0009, z + 0.012); f.renderOrder = 1; scen.add(f); k.flik = f; }
+    if (o.flik !== false) { const [f0, f1] = MJUK ? fotbredd(map.image) : [0, 1], fb = (f1 - f0) * w;
+      const f = new THREE.Mesh(MJUK ? new THREE.PlaneGeometry(fb * 1.35, Math.min(0.09, 0.035 + fb * 0.22)) : new THREE.PlaneGeometry(w * 0.9, 0.07), KSKUGGA); f.rotation.x = -Math.PI / 2;
+      f.position.set(MJUK ? x + (o.dx ?? 0) + ((f0 + f1) / 2 - 0.5) * w : x, SIDA + 0.0009, z + (MJUK ? 0.004 : 0.012)); f.renderOrder = 1; scen.add(f); k.flik = f; }
     return k;
   }
   function platt(map, w, x, z, d = w * map.image.height / map.image.width, y = SIDA + 0.001) {   // ligger på sidan
@@ -101,7 +115,7 @@ export function kortmotor(scen, insida, { kskugga: [rgb, a0, a1], paSkuggsida = 
     const m = skugga(new THREE.Mesh(new THREE.PlaneGeometry(w, h), paSkuggsida ? urklipp(map) : mat(map, { alphaTest: 0.5, alphaToCoverage: true, ...(farg && { color: farg }) })));
     m.customDepthMaterial = djup(map); m.rotation.x = Math.PI / 2; m.position.set(x, -ut, upp); insida.add(m); return m;
   }
-  return { kort, platt, pa };
+  return { kort, platt, pa, KSKUGGA };
 }
 
 // ---- ordningen: korten upp bakifrån och fram när pärmen slås upp, ner framifrån när boken stängs ----

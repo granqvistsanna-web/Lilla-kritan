@@ -5,19 +5,21 @@
 // s = bildens läge i boken (scen.js läser det).
 //
 // Malins repliker, uppmätta (ffprobe, −3 dBFS, Sannas tagning 1 2026-11-27, grind 3). Text ur ../rost.txt.
+// 02, 04, 05 och 11 omklippta 28/11 (Sanna 0:12 "VO clipped here on kritan ri (CUT) tar"): tagningen var delad inne i ordet, så att
+// "tar" låg i början av 05, "k" ur "bok" i 02 och slutet av "vår" i 11.
 export const UPPSKATTAD = false;
 export const ROST = [
   ['01-titta-en-bok', 1.43, 'Titta! En bok.'],
-  ['02-var-i-boken', 2.16, 'Det är vår i boken.'],
+  ['02-var-i-boken', 1.96, 'Det är vår i boken.'],
   ['03-var-ar-blommorna', 3.07, 'Gräset är grönt. Men var är blommorna?'],
-  ['04-kritan-ritar', 1.07, 'Kritan ritar …'],
-  ['05-vad-blir-det', 3.18, 'Hm … vad blir det nu?'],
+  ['04-kritan-ritar', 1.50, 'Kritan ritar …'],
+  ['05-vad-blir-det', 2.25, 'Hm … vad blir det nu?'],
   ['06-en-gul-tulpan', 1.58, 'En gul tulpan!'],
   ['07-knopparna-blir-blommor', 2.51, 'Titta. Knopparna blir blommor.'],
   ['08-hej-musen', 1.91, 'Hej, musen! Hej, hej!'],
   ['09-tycker-du-om-blommorna', 1.32, 'Tycker du om blommorna?'],
-  ['10-nu-ar-det-var', 1.49, 'Ja, nu är det vår!'],
-  ['11-solen-skiner', 2.25, 'Solen skiner.'],
+  ['10-nu-ar-det-var', 1.77, 'Ja, nu är det vår!'],
+  ['11-solen-skiner', 1.98, 'Solen skiner.'],
   ['12-blommorna-hanger-ner', 1.54, 'Men blommorna hänger ner.'],
   ['13-behover-vatten', 3.18, 'De är törstiga. Blommor behöver vatten.'],
   ['14-vad-gor-vi-nu', 1.84, 'Hm … vad gör vi nu?'],
@@ -64,9 +66,9 @@ const SVAR = 1.6;   // musens svar i pausen mellan Malins fråga och hennes reak
 const VATTEN = 'regn-droppar/regn-droppar-1-stark';   // kopia +26 dB (originalet −52 LUFS hördes inte)
 
 // Lägena. Varje rad ändrar bara det som är nytt, resten ärvs från raden före.
-// rod/gul/lila: 'knopp' | 'uppe' | 'hanger' | 'kontur' (bara gul: kritans teckning) · kanna: 'nej' | 'kontur' | 'gras' | 'hand'
+// rod/gul/lila: 'nej' | 'knopp' | 'uppe' | 'hanger' | 'kontur' (bara gul: kritans teckning) · kanna: 'nej' | 'kontur' | 'gras' | 'hand'
 // droppar: false | 'fotter' | 'rod' | 'gul' | 'lila' · fjaril: 'blomma' | 'huvud' · siffra: '' | '1' | '2' | '3' | '123'
-const START = { vy: 'bord', parm: 0, kort: 0, rod: 'knopp', gul: 'knopp', lila: 'knopp', mus: 'nere', pos: 'start', kanna: 'nej',
+const START = { vy: 'bord', parm: 0, kort: 0, rod: 'nej', gul: 'nej', lila: 'nej', mus: 'nere', pos: 'start', kanna: 'nej',
   droppar: false, fjaril: 'blomma', siffra: '', kritan: false };
 
 export const RADER = [
@@ -75,16 +77,16 @@ export const RADER = [
   // --- Boken öppnas ---
   { id: '01', d: 0.3 + L(1) + 0.3, plats: 'Skrivbordet, helbild', malin: [[1, 0.3]], ljud: [['fagelkvitter/fagelkvitter-1', 0], ['glimt/glimt-1', 0.2]],
     bild: 'Den stängda gröna boken med tulpanknoppen, ljuset glimtar långsamt över pärmen', ljudtext: 'fågelkvitter mjukt, glimt', s: { ...START } },
-  { id: '02', d: 0.5 + L(2) + 0.4, plats: 'Skrivbordet, kameran börjar glida in', malin: [[2, 0.5]], ljud: [['prassel-tyg/prassel-tyg-1', 0], ['pop/pop-1', 0.6]],
-    bild: 'Pärmen slås upp, korten fälls upp bakifrån och fram. Tulpanerna står som gröna knoppar, musens kort ligger kvar nedfällt', ljudtext: 'prassel-tyg, pop mjukt', s: { vy: 'in', parm: 1, kort: 1 } },
+  { id: '02', d: 0.7 + L(2) + 0.4, plats: 'Skrivbordet, kameran börjar glida in', malin: [[2, 0.7]], ljud: [['prassel-tyg/prassel-tyg-1', 0], ['pop/pop-1', 0.6]],
+    bild: 'Pärmen slås upp, korten fälls upp bakifrån och fram. Gräset är tomt, inga blommor än (Sanna 28/11 "first no flowers then, so logic is better")', ljudtext: 'prassel-tyg, pop mjukt', s: { vy: 'in', parm: 1, kort: 1 } },
   { id: '03', d: 0.2 + L(3) + 0.6, plats: 'Rabatten, halvbild', malin: [[3, 0.2]],
-    bild: 'Kameran glider in och stannar vid rabatten. Tre gröna knoppar, gräset, himlen', ljudtext: '–', s: { vy: 'rabatt' } },
+    bild: 'Kameran glider in och stannar vid det tomma gräset och himlen', ljudtext: '–', s: { vy: 'rabatt' } },
   { id: '04', d: 0.4 + L(4) + 0.6 + L(5) + 3.0, plats: 'Rabattens mitt, nära', malin: [[4, 0.4], [5, 0.4 + L(4) + 0.6]], ljud: [['krita-ritar/krita-ritar-1', 0.2]],
-    bild: 'Kritan ritar tulpanens kontur mitt i rabatten (där den mittersta knoppen stod): kronan, sedan stjälken och två blad. Gissning 1: paus 3 s, kritan svajar', ljudtext: 'kritan ritar', s: { vy: 'gul-rita', gul: 'kontur', kritan: true } },
-  { id: '05', d: 0.5 + L(6) + 0.8, plats: 'Rabattens mitt, nära', malin: [[6, 0.5]], ljud: [['glitter/glitter-1', 0.1], ['pop/pop-2', 0.85]],
-    bild: 'Tulpanen fylls i inifrån och kortet fälls upp: en gul tulpan', ljudtext: 'glitter, pop mjukt', s: { vy: 'gul-nara', gul: 'uppe', kritan: false } },
-  { id: '05b', d: 1.6 + L(7) + 0.6, plats: 'Rabatten, halvbild', malin: [[7, 1.6]], ljud: [['glimt/glimt-1', 0.3], ['glimt/glimt-2', 1.3]],
-    bild: 'Den röda och den lila knoppen slår ut, en i taget (1 s mellan), med en liten pop-skala', ljudtext: 'glimt ×2', s: { vy: 'rabatt', rod: 'uppe', lila: 'uppe' } },
+    bild: 'Kritan ritar en tulpanknopp mitt i gräset: knoppen, stjälken och två blad. Gissning 1: paus 3 s, kritan svajar', ljudtext: 'kritan ritar', s: { vy: 'gul-rita', gul: 'kontur', kritan: true } },
+  { id: '05', d: 1.8 + L(6) + 0.8, plats: 'Rabattens mitt, nära', malin: [[6, 1.8]], ljud: [['glitter/glitter-1', 0.1], ['pop/pop-2', 1.3], ['glimt/glimt-1', 1.35]],
+    bild: 'Knoppen fylls i inifrån, slår ut (1,3 s) och blir en gul tulpan. Malin efter', ljudtext: 'glitter, pop mjukt', s: { vy: 'gul-nara', gul: 'uppe', kritan: false } },
+  { id: '05b', d: 1.8 + L(7) + 1.0, plats: 'Rabatten, halvbild', malin: [[7, 1.8]], ljud: [['pop/pop-1', 0.8], ['pop/pop-1', 1.25], ['glimt/glimt-1', 3.2], ['glimt/glimt-2', 3.8]],
+    bild: 'En röd och en lila knopp växer upp ur gräset, och på "blir blommor" slår de ut, en i taget', ljudtext: 'glimt ×2', s: { vy: 'rabatt', rod: 'uppe', lila: 'uppe' } },
 
   // --- Hej, musen ---
   // Sanna 28/11 (alla fyra bokavsnitten, som 064:s kanin "have bunny walk in view"): musen går in i bild från höger i gräset framför
@@ -94,7 +96,7 @@ export const RADER = [
     bild: 'Musen går lugnt in i bild från höger i gräset framför rabatten (ca 2,3 s, ett mjukt steg per steg), stannar, tittar på blommorna och sedan glad på oss. Hej, och musen vinkar (armen bakom kroppen)', ljudtext: 'tass per steg, mus-hej', s: { vy: 'halv', mus: 'uppe' } },
   { id: '06b', d: 0.2 + L(9) + SVAR + L(10) + 0.8, plats: 'Musen, halvbild', malin: [[9, 0.2], [10, 0.2 + L(9) + SVAR]], ljud: [M('mus-fortjust-3', 0.2 + L(9) + 0.2)],
     bild: 'Musen tittar på blommorna och sedan på oss. Pausen: förtjust pip, nick', ljudtext: 'mus-fortjust', s: {} },
-  { id: '07', d: 1.0 + L(11) + 0.6, plats: 'Solen och rabatten, halvbild', malin: [[11, 1.0]], ljud: [['tindra/tindra-2', 0.3]],
+  { id: '07', d: 1.27 + L(11) + 0.6, plats: 'Solen och rabatten, halvbild', malin: [[11, 1.27]], ljud: [['tindra/tindra-2', 0.3]],
     bild: 'Solen glimtar högt uppe till höger, paus 1 s', ljudtext: 'tindra svagt', s: { vy: 'halv-sol' } },
   { id: '07b', d: 1.2 + L(12) + 1.2, plats: 'Rabatten, halvbild', malin: [[12, 1.2]],
     bild: 'Tulpanerna hänger sakta ner, en i taget (röd, gul, lila, 1 s mellan), med en långsam vickning', ljudtext: '–', s: { vy: 'rabatt', rod: 'hanger', gul: 'hanger', lila: 'hanger' } },

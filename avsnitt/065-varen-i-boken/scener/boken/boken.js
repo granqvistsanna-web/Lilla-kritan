@@ -24,12 +24,11 @@ const HEJ_BLOMMOR = ORD('26b', 45, 0.3), HEJ_FJARIL = ORD('26c', 46, 0.45), HEJ_
 const SC = scenen(), { scen, cam } = SC;
 
 // ---- uppslaget: boken, korten, koordinaterna och vyerna ur storyboard/uppslaget.js (samma som storyboarden) ----
-const { insida, satt, kort, BAK, SOLEN, MOLNEN, SKOG, LOVTRAD, BUSKE_K, TULPAN, GUL_R, ROSA_K, GULA_K, KANNA_K, KANNA_R, BOET, VY } = await byggUppslaget(scen);
-const KONTUR = Object.fromEntries(await Promise.all(['tulpan-gul', 'vattenkanna'].map(async s => [s, await kontur(`${RQ}${s}/cut/${s}-kontur.json`)])));
-// den gula tulpanens detaljstreck (Sanna 28/11 0:14 "polish drawing, the lines looks odd"): konturen ger stjälken två linjer, så inget
-// tredje streck i stjälken; inga mittnerver (bladen är så smala i bild att de blev dubbellinjer); bara de två korta kronbladslinjerna
-// från skårorna (tulpan-gul.png px 95/172, y 56)
-KONTUR['tulpan-gul'] = [KONTUR['tulpan-gul'][0], 'M95 56 Q100 96 106 128', 'M172 56 Q168 96 162 128'];
+const { insida, satt, kort, BAK, SOLEN, MOLNEN, SKOG, LOVTRAD, BUSKE_K, TULPAN, TB, GUL_R, KSKUGGA, ROSA_K, GULA_K, KANNA_K, KANNA_R, BOET, VY } = await byggUppslaget(scen);
+const KNOPP_BILD = '/produktion/three-rum/popupbok/bilder/tulpan-gul-knopp';
+const KONTUR = { knopp: await kontur(KNOPP_BILD + '-kontur.json'), vattenkanna: await kontur(`${RQ}vattenkanna/cut/vattenkanna-kontur.json`) };
+// knoppens detaljstreck, mätta i tulpan-gul-knopp.png: den gula toppens v och vecket mitt på knoppen
+KONTUR.knopp = [KONTUR.knopp[0], 'M118 27 Q123 42 128 60 Q137 44 142 28', 'M125 64 Q98 136 118 202'];
 const KANNA_URL = await dataUrl(RQ + 'vattenkanna/cut/vattenkanna.png');
 
 // ---- fjärilen och nyckelpigan: ritade i kod (prov/insekter/prov.js, Sanna valde kod 2026-11-27) ----
@@ -51,20 +50,33 @@ function krit(x, f, farg, ljus, mork) {
   y.globalCompositeOperation = 'destination-in'; y.drawImage(m, 0, 0); x.drawImage(c, 0, 0);
 }
 const vit = (x, f) => { f(x); x.fillStyle = '#FFF'; x.fill(); x.strokeStyle = '#FFF'; x.lineWidth = KANT * 2; x.lineJoin = 'round'; x.stroke(); };
-function nyckelpiga(steg) {   // uppifrån, huvudet uppåt; steg 0/1 växlar benen
-  const c = duk(300, 340), x = c.getContext('2d'), cx = 150, cy = 195;
-  const ben = [-1, 1].flatMap(s => [-50, 0, 50].map((dy, i) => { const v = (i - 1) * 0.35 + ((i + steg) % 2 ? 0.18 : -0.18) * s;
-    return [[cx + s * 70, cy + dy], [cx + s * (70 + 38 * Math.cos(v)), cy + dy + 38 * Math.sin(v) * s]]; }));
-  const ant = [-1, 1].map(s => [[cx + s * 18, 92], [cx + s * 34, 62], [cx + s * 48, 58]]);
-  const kropp = y => blob(y, cx, cy, 92, 100), huvud = y => blob(y, cx, 104, 44, 34);
-  x.save(); x.strokeStyle = '#FFF'; x.lineCap = 'round'; x.lineWidth = 12 + KANT * 2; for (const p of [...ben, ...ant]) { x.beginPath(); x.moveTo(...p[0]); p.slice(1).forEach(q => x.lineTo(...q)); x.stroke(); }
-  vit(x, kropp); vit(x, huvud); x.restore();
-  for (const p of [...ben, ...ant]) streck(x, p, 10, '#231A16');
-  krit(x, huvud, '#231A16', '#3A302A', '#120C0A');
-  krit(x, kropp, '#E8322E', '#F25A4A', '#C42420');
-  streck(x, [[cx, 102], [cx, 292]], 7, '#231A16');
-  for (const [dx, dy, r] of [[-48, -42, 15], [48, -42, 15], [-58, 10, 16], [58, 10, 16], [-42, 58, 14], [42, 58, 14]]) krit(x, y => blob(y, cx + dx, cy + dy, r, r, 0, 20), '#231A16', '#3A302A', '#120C0A');
-  return c;
+// nyckelpigan (Sanna 28/11 2:47 "polish nyckelpiga"): rund kupa med en ljusare och en mörkare sida i kritan, ett svart halsparti med två
+// vita fläckar, litet huvud med klubbor på antennerna, skarven som öppnar sig lite nedtill, sju jämna prickar och sex korta böjda ben
+function nyckelpiga(steg) {   // uppifrån, huvudet uppåt; steg 0/1 växlar benen (tre och tre)
+  const K2 = 2, c = duk(300 * K2, 340 * K2), x = c.getContext('2d'), cx = 150, cy = 205, B0 = BOIL; x.scale(K2, K2); BOIL = B0 * 0.6;
+  const ben = [-1, 1].flatMap(s => [-52, 2, 54].map((dy, i) => { const g = ((i + steg) % 2 ? 1 : -1) * (s > 0 ? 1 : -1) * 7, r = [84, 96, 80][i];
+    return [[cx + s * (r - 16), cy + dy], [cx + s * (r + 14), cy + dy * 1.12 - 6 + g], [cx + s * (r + 24), cy + dy * 1.3 + 12 + g]]; }));
+  const ant = [-1, 1].map(s => [[cx + s * 14, 82], [cx + s * 25, 56], [cx + s * 42, 46]]);
+  const kropp = y => blob(y, cx, cy, 98, 96), hals = y => blob(y, cx, 122, 62, 34), huvud = y => blob(y, cx, 92, 34, 24);
+  const bage = (y, p) => { y.beginPath(); y.moveTo(...p[0]); y.quadraticCurveTo(...p[1], ...p[2]); };
+  x.save(); x.strokeStyle = x.fillStyle = '#FFF'; x.lineCap = x.lineJoin = 'round'; x.lineWidth = 13 + KANT * 2; for (const p of ben) { bage(x, p); x.stroke(); }
+  x.lineWidth = 8 + KANT * 2; for (const p of ant) { bage(x, p); x.stroke(); x.beginPath(); x.arc(...p[2], 7 + KANT, 0, 7); x.fill(); }
+  vit(x, kropp); vit(x, hals); vit(x, huvud); x.restore();
+  x.save(); x.strokeStyle = x.fillStyle = '#2A1F1A'; x.lineCap = 'round'; x.lineWidth = 13; for (const p of ben) { bage(x, p); x.stroke(); }
+  x.lineWidth = 8; for (const p of ant) { bage(x, p); x.stroke(); x.beginPath(); x.arc(...p[2], 7, 0, 7); x.fill(); } x.restore();
+  const kr = (f, ...q) => { const d = duk(300, 340); krit(d.getContext('2d'), f, ...q); x.drawImage(d, 0, 0, 300, 340); };
+  kr(huvud, '#2A1F1A', '#3A302A', '#1C1410'); kr(hals, '#2A1F1A', '#3A302A', '#1C1410');
+  x.fillStyle = '#FFF3E2'; for (const s of [-1, 1]) { blob(x, cx + s * 40, 114, 11, 9, s * 0.5, 20); x.fill(); }
+  kr(kropp, '#E8322E', '#F4594A', '#CE2823');
+  x.save(); kropp(x); x.clip();   // kupan: en mjuk mörkare kant nedtill till höger och en kritglans uppe till vänster
+  const g = x.createRadialGradient(cx - 26, cy - 34, 30, cx, cy, 108); g.addColorStop(0, 'rgba(255,130,105,0.32)'); g.addColorStop(0.55, 'rgba(255,130,105,0)'); g.addColorStop(0.78, 'rgba(120,10,10,0)'); g.addColorStop(1, 'rgba(120,10,10,0.3)');
+  x.fillStyle = g; x.fillRect(0, 0, 300, 340);
+  x.fillStyle = '#2A1F1A'; x.beginPath(); x.moveTo(cx - 3, cy - 98); x.lineTo(cx + 3, cy - 98); x.lineTo(cx + 2.5, cy + 60); x.lineTo(cx + 9, cy + 98); x.lineTo(cx - 9, cy + 98); x.lineTo(cx - 2.5, cy + 60); x.fill();
+  blob(x, cx, cy - 72, 21, 19, 0, 28); x.fill();
+  for (const [dx, dy, r] of [[-46, -30, 17], [46, -30, 17], [-60, 24, 15], [60, 24, 15], [-32, 60, 14], [32, 60, 14]]) { blob(x, cx + dx, cy + dy, r, r, 0, 28); x.fill(); }
+  x.restore();
+  x.strokeStyle = 'rgba(255,225,210,0.75)'; x.lineWidth = 8; x.lineCap = 'round'; x.beginPath(); x.arc(cx, cy, 78, Math.PI * 1.13, Math.PI * 1.27); x.stroke();
+  BOIL = B0; return c;
 }
 function vinge(s) {   // en vinge (s = -1 vänster, 1 höger), roten vid x = 0 för höger, x = W för vänster
   const c = duk(230, 300), x = c.getContext('2d'), r = s > 0 ? 18 : 212, u = (dx, dy) => [r + s * dx, dy];
@@ -81,11 +93,89 @@ function fjarilKropp() {
   for (const p of a) streck(x, p, 8, '#4A2A18'); streck(x, k, 26, '#5A341E');
   return c;
 }
+// ---- tulpanerna i rörelse (Sanna 28/11 0:07 "knopp and then slå ut", 0:49 "can transition to hängande blomma be better"): mellan bilderna
+// knopp, uppe och hänger ritas blomman i kod på ett eget kort med samma fot och skala. k 0 = uppe, 1 = hänger: stjälken böjer sig (varje
+// bits riktning och längd tonas), kronan följer stjälkens ände, bladen viker sig. Slår ut: kronan växer fram ur knoppen. I ändlägena
+// tonas den riktiga bilden in i samma duk, så bytet syns inte. Punkterna är mätta i bilderna (px från foten, y neråt).
+const MD = { W: 560, H: 490, fx: 230, fy: 480 };
+const hamta = i => i.image ?? i;
+const VAG = {   // [punkt, halva bredden]
+  stam: [[[0, -14], [0, -60], [0, -105], [0, -150], [0, -185], [0, -210], [0, -234]], [[-1, -14], [-2, -110], [0, -200], [20, -290], [70, -350], [126, -328], [152, -278]]],
+  v: [[[-18, -22], [-50, -82], [-77, -137], [-97, -185], [-108, -216]], [[-24, -22], [-56, -100], [-80, -162], [-124, -138], [-158, -80]]],
+  h: [[[18, -22], [50, -82], [77, -137], [97, -187], [109, -220]], [[14, -22], [34, -84], [62, -122], [98, -92], [140, -32]]],
+}, BR = { stam: [[12, 12, 11, 11, 11, 11, 11], [12, 12, 11, 11, 12, 11, 11]], v: [[10, 23, 25, 20, 5], [12, 22, 25, 25, 6]], h: [[10, 23, 25, 20, 5], [12, 22, 23, 22, 6]] };
+function bojd(n, k, sx = 1) {   // vägen vid k: bitarnas vinkel och längd tonas, summeras från foten
+  const [A, B] = VAG[n], Bx = B.map(([x, y]) => [x * sx, y]), P = [[lerp(A[0][0], Bx[0][0], k), lerp(A[0][1], Bx[0][1], k)]];
+  for (let i = 1; i < A.length; i++) { const d = (p, q) => [Math.atan2(q[1] - p[1], q[0] - p[0]), Math.hypot(q[0] - p[0], q[1] - p[1])];
+    const [a0, l0] = d(A[i - 1], A[i]), [a1, l1] = d(Bx[i - 1], Bx[i]); let da = a1 - a0; da = Math.atan2(Math.sin(da), Math.cos(da));
+    const a = a0 + da * k, l = lerp(l0, l1, k), q = P.at(-1); P.push([q[0] + l * Math.cos(a), q[1] + l * Math.sin(a)]); }
+  return P;
+}
+function band(P, W) {   // ett band med mjuk mittlinje och bredden W: en sluten kontur
+  const cr = (a, b, c, d, u) => 0.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u ** 3), M = [], n = P.length - 1;
+  for (let i = 0; i < n; i++) for (let j = 0; j < 10 + (i === n - 1 ? 1 : 0); j++) { const u = j / 10, g = q => P[kl(0, n, q)];
+    M.push([0, 1].map(e => cr(g(i - 1)[e], g(i)[e], g(i + 1)[e], g(i + 2)[e], u)).concat(lerp(W[i], W[Math.min(n, i + 1)], mjuk(u)))); }
+  const V = [], H = []; M.forEach(([x, y, w], i) => { const a = M[Math.max(0, i - 1)], b = M[Math.min(M.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l;
+    V.push([x + nx * w, y + ny * w]); H.unshift([x - nx * w, y - ny * w]); });
+  return new Path2D('M' + [...V, ...H].map(q => q.map(v => v.toFixed(1)).join(' ')).join('L') + 'Z');
+}
+const GRON = (() => { const c = duk(MD.W, MD.H), x = c.getContext('2d'); kritYta(x, MD.W, MD.H, '#54B350', '#74C56C', '#479E45', 1.2); return c; })();
+const MORF = {};
+for (const fl of ['rod', 'gul', 'lila']) {
+  const T = TULPAN[fl], c = duk(MD.W, MD.H), k = kort(tex(c), TH * MD.H / hamta(T.uppe.m.material.map).height, T.x, T.z, { flik: false });
+  // bilderna (beskurna som korten) och var foten sitter i dem; korten är centrerade kring foten, den hängande kring FOTFR
+  const bi = l => hamta(T[l].m.material.map), hb = bi('hanger'), hfx = hb.width / 2 - (k0 => (T.hanger.m.geometry.computeBoundingBox(), (T.hanger.m.geometry.boundingBox.min.x + T.hanger.m.geometry.boundingBox.max.x) / 2 / k0))(T.hanger.h / hb.height);
+  k.m.geometry.translate((MD.W / 2 - MD.fx) * k.h / MD.H, -(MD.H - MD.fy) * k.h / MD.H, 0);
+  // kronorna: den öppna ur uppe (rad 0–205), den hängande ur hänger (allt som inte är grönt, till höger), knoppen ur knopp
+  const klipp = (i, x0, y0, w, h) => {   // urklippet, bara det som hänger ihop med mitten (bladspetsarna i rutan bort)
+    const d = duk(w, h), q = d.getContext('2d'); q.drawImage(i, -x0, -y0); const D = q.getImageData(0, 0, w, h), a = D.data, sett = new Uint8Array(w * h), ko = [Math.floor(h / 2) * w + Math.floor(w / 2)];
+    while (ko.length) { const p = ko.pop(); if (sett[p] || a[p * 4 + 3] < 8) continue; sett[p] = 1; const px = p % w; if (px) ko.push(p - 1); if (px < w - 1) ko.push(p + 1); if (p >= w) ko.push(p - w); if (p < w * (h - 1)) ko.push(p + w); }
+    for (let p = 0; p < w * h; p++) if (!sett[p]) a[p * 4 + 3] = 0; q.putImageData(D, 0, 0); return d; };
+  const u = bi('uppe'), kn = bi('knopp'), KY = 204, hx0 = Math.round(hb.width * 0.6), kronaH = klipp(hb, hx0, 82, hb.width - hx0, 184);
+  MORF[fl] = { c, k, u, kn, hb, hfx, KY, krona: klipp(u, 0, 0, u.width, KY), knopp: klipp(kn, 0, 0, kn.width, KY), kronaH, hx0, sx: fl === 'rod' ? 1 : fl === 'gul' ? 0.93 : 0.91, nyckel: '' };
+  k.m.visible = false;
+}
+function ritaMorf(fl, n, v) {   // n: 'ut' (v 0 knopp → 1 uppe) eller 'boj' (v 0 uppe → 1 hänger, kan gå lite över)
+  const M = MORF[fl], ny = n + v.toFixed(3); if (ny === M.nyckel) return; M.nyckel = ny;
+  const x = M.c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.clearRect(0, 0, MD.W, MD.H); x.translate(MD.fx, MD.fy);
+  const ub = -M.u.height;   // uppe-bildens överkant från foten
+  if (n === 'ut') {   // stjälken och bladen stilla, kronan öppnar sig ur knoppen med en liten överslagning
+    const R = M.u.height - M.KY; x.drawImage(M.u, 0, M.KY, M.u.width, R, -M.u.width / 2, -R, M.u.width, R);
+    const o = reser(k01((v - 0.22) / 0.78)), tryck = bump(0, 0.3, v, 0.15), kb = ub + M.KY + 1;
+    const lagg = (b, sx, sy, a) => { x.save(); x.globalAlpha = a; x.translate(0, kb); x.scale(sx, sy); x.drawImage(b, -b.width / 2, -b.height); x.restore(); };
+    if (v > 0.22) lagg(M.krona, lerp(0.6, 1, o), lerp(0.88, 1, o), 1);
+    const ner = mjuk((v - 0.26) / 0.36);   // det gröna höljet drar sig ner mot foten av kronan (tonas inte, då blev det brunt)
+    if (ner < 1) lagg(M.knopp, (1 + 0.07 * tryck + 0.1 * k01((v - 0.22) / 0.2)) * (1 - 0.65 * ner), (1 - 0.07 * tryck) * (1 - 0.92 * ner), 1);
+  } else {
+    const k = v, S = bojd('stam', k, M.sx), vl = bojd('v', k), hl = bojd('h', k), W = e => BR[e][0].map((a, i) => lerp(a, BR[e][1][i], kl(0, 1, k)));
+    const delar = [band(vl, W('v')), band(hl, W('h')), band(S, W('stam'))];
+    x.fillStyle = x.strokeStyle = '#FFF'; x.lineJoin = 'round'; x.lineWidth = 10; for (const d of delar) { x.stroke(d); x.fill(d); }
+    // foten (platta) ur bilden, stilla
+    x.drawImage(M.u, 0, M.u.height - 36, M.u.width, 36, -M.u.width / 2, -36, M.u.width, 36);
+    for (const d of delar) { x.save(); x.clip(d); x.drawImage(GRON, -MD.fx, -MD.fy); x.restore(); }
+    // kronan vid stjälkens ände: den öppna roteras och smalnar, den hängande tonas in i samma läge (båda växer ur fästet)
+    const [ax, ay] = S.at(-1), [bx, by] = S.at(-2), kk = kl(0, 1.1, k), vink = lerp(-Math.PI / 2, 72 * Math.PI / 180, kk) + 0;
+    const till = mjuk((k - 0.45) / 0.45);
+    x.save(); x.translate(ax, ay); x.rotate(vink + Math.PI / 2); x.scale(lerp(1, 0.8, kk), lerp(1, 0.88, kk)); x.globalAlpha = till > 0.98 ? 0 : 1; x.drawImage(M.krona, -M.krona.width / 2, 6 - M.krona.height); x.restore();
+    const fa = [152 * M.sx, -278];   // fästet i den hängande bilden
+    x.save(); x.globalAlpha = till; x.translate(ax, ay); x.rotate((k - 1) * 162 * Math.PI / 180); x.translate(-fa[0], -fa[1]);
+    x.beginPath(); x.rect(M.hx0 - M.hfx, -M.hb.height + 82, 300, 184); x.clip(); x.drawImage(M.kronaH, M.hx0 - M.hfx, -M.hb.height + 82); x.restore();
+    // ändlägena: den riktiga bilden tonas in
+    const a0 = 1 - k01(k / 0.025), a1 = k01((k - 0.975) / 0.025);
+    if (a0 > 0) { x.globalAlpha = a0; x.drawImage(M.u, -M.u.width / 2, ub); }
+    if (a1 > 0) { x.globalAlpha = a1; x.drawImage(M.hb, -M.hfx, -M.hb.height); }
+    x.globalAlpha = 1;
+  }
+  M.k.m.material.map.needsUpdate = true;
+}
 const insMat = map => new THREE.MeshLambertMaterial({ map, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide });
-const plan = (c, w, h) => { const map = tex(c), m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), insMat(map)); m.castShadow = true; m.customDepthMaterial = djup(map); return m; };
+const plan = (c, w, h) => { const map = tex(c), m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), insMat(map)); m.customDepthMaterial = djup(map); return m; };
 const byt = (m, c) => { m.material.map.image = c; m.material.map.needsUpdate = true; m.customDepthMaterial.map = m.material.map; };
-const NH = 0.05, FH = 0.075;
+const NH = 0.045, FH = 0.056;   // fjärilen 0,075 → 0,056 (Sanna 28/11 2:53 "smaller butterfly")
 const NYCKELPIGA = plan(nyckelpiga(0), NH * 300 / 340, NH); scen.add(NYCKELPIGA);
+// insekterna kastar ingen hård skugga på blomman och musens panna (Sanna 28/11 "polish shadows"), bara en liten mjuk fläck under
+const INSKUGGA = (w, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), KSKUGGA); m.renderOrder = 2; scen.add(m); return m; };
+const NSK = INSKUGGA(NH * 0.95, NH * 0.95), FSK = INSKUGGA(FH * 0.9, FH * 0.75);
 const FJARIL = new THREE.Group(), VL = new THREE.Group(), VR = new THREE.Group();
 const vl = plan(vinge(-1), FH * 230 / 300, FH), vr = plan(vinge(1), FH * 230 / 300, FH), kr = plan(fjarilKropp(), FH * 120 / 340, FH);
 vl.geometry.translate(-FH * 230 / 300 / 2, 0, 0); vr.geometry.translate(FH * 230 / 300 / 2, 0, 0); kr.position.z = 0.001;
@@ -137,10 +227,14 @@ G.insertAdjacentHTML('beforeend', '<g id="dropparG"></g>');
 L.rita(G, L.NEUTRAL, L.POSE0);
 // baksidan grön medan kortet ligger nedfällt i gräset (före rad 06), och en kontaktskugga under fötterna som under de andra korten
 const MUSBAK = mus.children[0].material;
-const MUSFLIK = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.07), ROSA_K.flik.material); MUSFLIK.rotation.x = -Math.PI / 2; MUSFLIK.renderOrder = 1; scen.add(MUSFLIK);
+const MUSFLIK = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.05), KSKUGGA); MUSFLIK.rotation.x = -Math.PI / 2; MUSFLIK.renderOrder = 1; scen.add(MUSFLIK);
 
 // ---- ljuset och skärpedjupet ----
-ljuset(scen);
+// Sanna 28/11 "polish shadows": mjukare kant på skuggorna (PCF med radie, PCFSoft har ingen)
+SC.R.shadowMap.type = THREE.PCFShadowMap;
+{ const { ljus } = ljuset(scen); ljus.shadow.radius = 7; ljus.shadow.mapSize.set(2048, 2048); }
+// kortens vita baksidor får också bildens form i djupet (annars syns en fyrkantig ruta med annan skärpa runt blommorna)
+scen.traverse(o => { const m = o.material; if (o.isMesh && !o.customDepthMaterial && m?.alphaTest && m.map && m.side === THREE.BackSide) o.customDepthMaterial = djup(m.map); });
 const DOF = djupskarpa(SC);
 
 // ---- tiderna ----
@@ -153,6 +247,7 @@ const MUS_NER = STANG + SLUTET.ner[0];   // musen fälls ner först (SLUTET)
 const FALL = fallning(satt, OPPNA, STANG, { ner: SLUTET.ner, parm: SLUTET.parm, slag: true });   // slutet ur uppslag.js (Sanna 28/11 "more snappy")
 const ORDNING = FALL.upp([...BAK, ...SKOG, LOVTRAD, BUSKE_K, ...['rod', 'gul', 'lila'].map(SLOT), ROSA_K, GULA_K]);
 FALL.ner([...ORDNING, KANNA_K]);
+for (const f of ['rod', 'gul', 'lila']) SLOT(f).upp = -10;   // tulpanerna står (osynliga) tills de ritas eller växer upp
 // musen går in i bild (Sanna 28/11, samma entré i alla fyra bokavsnitten, som 064:s kanin): kortet står redan, musen är osynlig till rad 06
 // och kommer in från höger i gräset framför rabatten (där inget kort står i vägen), 6 lugna steg, stannar på sin plats med en liten settle
 const IN = { t0: S('06') + 0.2, t1: S('06') + 2.5, fran: [0.8, MUSPOS.start[1]], till: MUSPOS.start };
@@ -163,10 +258,13 @@ const gaFas = (H, t) => gaN(H) * gaM(H, t) / 2.4;   // tiden till L.steg: ett st
 // ett mjukt tass-ljud där en fot sätts ner (stegfasen byter steg), lågt
 const STEGLJUD = []; { let fore = 0; for (let t = IN.t0; t <= IN.t1 + 1e-6; t += 1 / 240) { const n = Math.floor(gaFas(IN, t) * 2.4 + 1e-6); if (n > fore) { fore = n;
   STEGLJUD.push({ t, fil: `assets/ljud/effekter/tass/tass-${(n - 1) % 6 + 1}.m4a`, vol: 0.32 }); } } }
-// den gula: knoppen fälls ner när kritan kommer (rad 04), teckningen ligger på sidan, fylls i och fälls upp (rad 05)
-const GUL_NER = S('04') + 0.05, GUL_KLAR = S('05') + 0.7, GUL_UPP = S('05') + 0.95;
-// knopparna slår ut (rad 05b), blommorna hänger (rad 07b), reser sig på "upp"
-const SLAR_UT = { rod: S('05b') + 0.3, lila: S('05b') + 1.3 }, HANGER = { rod: S('07b') + 1.1, gul: S('07b') + 2.1, lila: S('07b') + 3.1 };   // efter kamerans glidning
+// tulpanerna (Sanna 28/11 0:07): gräset är tomt, kritan ritar den gula knoppen (04–05), den slår ut. De två andra knopparna växer upp ur
+// gräset (05b) och slår ut på "blir blommor". Sedan hänger de ner, en efter en (07b), och reser sig på "upp"
+const GUL_KLAR = S('05') + 0.7, GUL_UPP = S('05') + 0.95, UT_D = 0.75;
+const VAXER = { rod: S('05b') + 0.8, lila: S('05b') + 1.25 }, SLAR_UT = { gul: S('05') + 1.25, rod: S('05b') + 3.1, lila: S('05b') + 3.7 };
+const FINNS = { gul: GUL_KLAR - 0.05, ...VAXER };
+const HANGER = { rod: S('07b') + 0.9, gul: S('07b') + 1.5, lila: S('07b') + 2.1 }, HANG_D = 1.5, UPP_D = 0.75;
+const UPP0 = fl => UPP[fl] - 0.3;   // börjar resa sig strax före "upp"
 // kannan: ritas (09), fylls och fälls upp (10), glider till handen (12), ställs tillbaka i gräset (20)
 const KANNA_KLAR = S('10') + 0.55, KANNA_UPP = S('10') + 0.75, GLIDA = [S('12') + 0.1, S('12') + 0.9], SATT_NER = [S('19b') + 2.5, S('19b') + 3.3];   // efter "Tre!", inte under rad 20:s glidning
 const SIDAN = S('13');   // kannan byter hand vid klippet till rad 13
@@ -198,10 +296,11 @@ const HEJ = [[MAL('06', 8) + 0.3, S('06b') - 0.4, 1, false],   // efter "Hej, mu
 // ---- kritan ritar ----
 const KR = kritan(cam), { skarm } = KR;
 { const a = S('04'), b = S('05'), c = S('09'), d = S('10');
-  KR.teckning('tulpan-gul', RQ + 'tulpan-gul/cut/tulpan-gul.png', KONTUR['tulpan-gul'], GUL_R, TULPAN.gul.uppe.m,
+  KR.teckning('tulpan-gul', KNOPP_BILD + '.png', KONTUR.knopp, GUL_R, TULPAN.gul.knopp.m,
     { in: [a + 0.5, a + 0.9], rit: [a + 1.0, a + 4.3], vanta: [a + 4.4, a + 5.1], ut: [b + 0.1, b + 0.9] }, [b + 0.1, b + 0.7], [330, -60]);
   KR.teckning('vattenkanna', RQ + 'vattenkanna/cut/vattenkanna.png', KONTUR.vattenkanna, KANNA_R, KANNA_K.m,
     { in: [c + 0.1, c + 0.5], rit: [c + 0.6, c + 3.2], vanta: [c + 3.3, c + 4.0], ut: [d + 0.1, d + 0.9] }, [d + 0.05, d + 0.55], [300, 20]); }
+KR.RIT[0].farg = linjeFarg(TB.gul.uppe.map.image);   // knoppens linje i den gula blommans mörka ton (mörkgrönt syntes inte mot kullen)
 // siffrorna 1, 2, 3 (Sanna 28/11 1:46 "thicker number with white circle number"): det delade klistermärket (skillen klistermarken,
 // verktyg/klistermarke.js, som 063): vit kant, gyllene platta, tjock kritsiffra, slås upp på ordet snett ovanför kronan till höger (rakt ovanför hamnade i bildkanten i halvbilderna), aldrig över blomman eller musen
 function siffror(t) {
@@ -366,23 +465,23 @@ async function bildruta(t) {
   const svaj = t >= S('20') && t < S('21') || t >= S('26b') && t < S('26c') ? 1 : 0;
   ['rod', 'gul', 'lila'].forEach((fl, i) => {
     const T = TULPAN[fl], e = fallE(T.knopp);
-    let lage = 'knopp';
-    if (fl === 'gul') lage = t < GUL_NER ? 'knopp' : t < HANGER.gul ? 'uppe' : t < UPP.gul ? 'hanger' : 'uppe';
-    else lage = t < SLAR_UT[fl] ? 'knopp' : t < HANGER[fl] ? 'uppe' : t < UPP[fl] ? 'hanger' : 'uppe';
-    for (const l of ['knopp', 'uppe', 'hanger']) { const k = T[l]; k.m.visible = l === lage; vik(k, e); k.m.rotation.z = 0; k.m.scale.setScalar(1); k.m.material.emissive.setScalar(0); }
-    if (fl === 'gul') {   // knoppen fälls ner, teckningen ligger platt bakåt, fylls i och fälls upp
-      const kn = T.knopp; if (t >= GUL_NER && t < GUL_NER + 0.4) { const u = mjuk((t - GUL_NER) / 0.4); kn.m.visible = true; kn.m.rotation.x = -Math.PI / 2 * u; kn.m.scale.setScalar(1 - 0.9 * u); }   // bakåt (mot teckningen) och krymper: ingen krämvit baksida
-      if (t >= GUL_NER && t < GUL_UPP + 0.5) { const u = T.uppe.m, up = LUFT ? 1 : reser((t - GUL_UPP) / 0.45);
-        u.visible = t >= GUL_KLAR - 0.05; u.rotation.x = -Math.PI / 2 * (1 - up); u.position.y = SIDA + 0.0025 * (1 - up);
-        // ?prov=l: kritan ritar stående (uppslag.js staende()), så kortet står redan där teckningen fylldes; ett litet pop på pop-ljudet
-        if (LUFT) u.scale.setScalar(1 + 0.06 * bump(GUL_UPP - 0.1, GUL_UPP + 0.35, t, 0.15)); }
-      if (T.knopp.flik) T.knopp.flik.visible = t < GUL_NER || t > GUL_UPP + 0.25 ? T.knopp.flik.visible : false;
-    }
-    const k = T[lage].m;
-    // pop när knoppen slår ut (0,9 → 1,0), långsam vickning när den hänger, liten vickning när den reser sig
-    if (SLAR_UT[fl] && t >= SLAR_UT[fl] && t < SLAR_UT[fl] + 0.6) k.scale.setScalar(0.9 + 0.1 * reser((t - SLAR_UT[fl]) / 0.45));
-    if (lage === 'hanger') { const u = t - HANGER[fl]; k.rotation.z = -0.07 * Math.exp(-u * 2.5) * Math.sin(u * 7) ; }
-    if (lage === 'uppe' && t >= UPP[fl]) { const u = t - UPP[fl]; k.rotation.z += 0.06 * Math.exp(-u * 3) * Math.sin(u * 9); k.scale.setScalar(1 + 0.06 * bump(UPP[fl], UPP[fl] + 0.6, t, 0.2)); }
+    const FI = t >= FINNS[fl];
+    const lage = t < SLAR_UT[fl] ? 'knopp' : t < HANGER[fl] ? 'uppe' : t < UPP0(fl) + UPP_D * 0.6 ? 'hanger' : 'uppe';
+    for (const l of ['knopp', 'uppe', 'hanger']) { const k = T[l]; k.m.visible = FI && l === lage; vik(k, e); k.m.rotation.z = 0; k.m.scale.setScalar(1); k.m.material.emissive.setScalar(0); }
+    const vx = VAXER[fl] ? reser((t - VAXER[fl]) / 0.7) : 1;   // knoppen växer upp ur gräset
+    if (T.knopp.flik) { T.knopp.flik.visible &&= FI; T.knopp.flik.scale.setScalar(k01(vx)); }
+    const k = T[lage].m, MO = MORF[fl].k.m; MO.visible = false;
+    if (lage === 'knopp' && VAXER[fl]) k.scale.set(0.6 + 0.4 * vx, Math.max(0.02, vx), 1);
+    if (fl === 'gul' && t < SLAR_UT.gul) k.scale.setScalar(1 + 0.05 * bump(GUL_UPP - 0.2, GUL_UPP + 0.2, t, 0.15));
+    // mellan bilderna ritas blomman i rörelse: slår ut, hänger ner, reser sig (eftergungningen i den riktiga bilden efteråt)
+    const ut = (t - SLAR_UT[fl]) / UT_D, hg = (t - HANGER[fl]) / HANG_D, re = (t - UPP0(fl)) / UPP_D;
+    let mo = null;
+    if (ut >= 0 && ut < 1) mo = ['ut', ut];
+    else if (hg >= 0 && hg < 1) mo = ['boj', mjuk(hg)];
+    else if (re >= 0 && re < 1) mo = ['boj', 1 - mjuk(re)];
+    if (mo && FI) { ritaMorf(fl, ...mo); for (const l of ['knopp', 'uppe', 'hanger']) T[l].m.visible = false; MO.visible = true; MO.rotation.x = T.uppe.m.rotation.x; MO.position.copy(T.uppe.m.position); }
+    if (lage === 'uppe' && !mo && t >= UPP[fl]) { const u = t - UPP0(fl) - UPP_D; k.rotation.z += 0.035 * Math.exp(-u * 3) * Math.sin(u * 8); }
+    if (lage === 'hanger' && !mo) { const u = t - HANGER[fl] - HANG_D; k.rotation.z = -0.025 * Math.exp(-u * 2) * Math.sin(u * 6); }
     if (svaj && lage === 'uppe') k.rotation.z += 0.03 * Math.sin(t * 1.6 + i * 2.1);
     if (t >= HEJ_BLOMMOR - 0.2 && t < HEJ_BLOMMOR + 1.2) k.scale.setScalar(1 + 0.07 * glimt(t, HEJ_BLOMMOR + i * 0.12));
   });
@@ -392,7 +491,7 @@ async function bildruta(t) {
   // musens kort: fälls upp sist (rad 06) med en efterstudsning, ner först när boken stängs
   vik(MUSKORT, 1 - mjuk((t - MUS_NER) / 0.35)); mus.visible = t >= IN.t0 - 0.01;   // står redan, osynlig tills musen går in (rad 06)
   MUSBAK.emissive.set('#F4ECDD');
-  { const e = mus.rotation.x < 0.3 && mus.visible, [x, y, z] = musPos(t); MUSFLIK.visible = e; MUSFLIK.position.set(x, SIDA + 0.0009, z + 0.012); MUSFLIK.scale.setScalar(1 - 4 * y); }
+  { const e = mus.rotation.x < 0.3 && mus.visible, [x, y, z] = musPos(t); MUSFLIK.visible = e; MUSFLIK.position.set(x, SIDA + 0.0009, z + 0.003); MUSFLIK.scale.setScalar(1 - 4 * y); }
   // solen glimtar (rad 07, 20b)
   SOLEN.scale.setScalar(1 + 0.1 * Math.max(glimt(t, S('07') + 0.3, 0.8), glimt(t, S('20b') + 0.2, 0.8)));
   SOLEN.rotation.z = 0.04 * Math.sin(t * 1.1);   // vajar lugnt fram och tillbaka (±2°), snurrar aldrig
@@ -437,8 +536,13 @@ async function bildruta(t) {
   const kryp = Math.max(bump(S('22b') + 0.2, S('22b') + 2.6, t, 0.3), bump(S('26c') + 0.2, S('26c') + 2.0, t, 0.3), TUL ? bump(KRYP_IN[0], KRYP_IN[1], t, 0.15) : 0);
   const ki = TUL ? mjuk((t - KRYP_IN[0]) / (KRYP_IN[1] - KRYP_IN[0])) : 1;   // tulpan: kryper upp ur gräset på bladet
   const kx = 0.014 * Math.sin(Math.min(t - S('22b'), 9) * 0.9) * (t > S('22b') ? 1 : 0);
-  NYCKELPIGA.position.copy(TUL ? NK.m.localToWorld(v3(lerp(-0.02, -0.05, ki) + kx * 0.5, lerp(0.008, TH * 0.22, ki), 0.02)) : GULA_K.m.localToWorld(v3(kx, 0.1, 0.02))); NYCKELPIGA.rotation.set(NK.m.rotation.x - 0.5, 0, 0);
+  // mitt på den gulas vänstra blad, vriden längs bladet (27° åt vänster), kryper uppåt längs det (aldrig utanför bladets kant)
+  const bu = lerp(0.3, 0.56, ki) + (TUL ? 0.5 * kx / 0.014 * 0.1 : 0);   // läget längs bladet, 0 vid foten, 1 i spetsen
+  const bl = TH / 432, bp = (u, z) => v3((-24 - 66 * u) * bl, (28 + 190 * u) * bl, z);
+  NYCKELPIGA.position.copy(TUL ? NK.m.localToWorld(bp(bu, 0.012)) : GULA_K.m.localToWorld(v3(kx, 0.1, 0.02))); NYCKELPIGA.rotation.set(NK.m.rotation.x, 0, TUL ? 0.47 : 0);
+  if (TUL) { NSK.position.copy(NK.m.localToWorld(bp(bu, 0.004).add(v3(0.003, -0.004, 0)))); NSK.rotation.set(NK.m.rotation.x, 0, 0.47); }
   NYCKELPIGA.scale.setScalar(1 + 0.15 * Math.max(glimt(t, ORD_PIGA), glimt(t, HEJ_PIGA))); NYCKELPIGA.visible = NK.m.visible && NK.m.rotation.x < 1.5 && (!TUL || t >= KRYP_IN[0]);
+  NSK.visible = NYCKELPIGA.visible; FSK.visible = FJARIL.visible && !flyger && !inflyg; FSK.position.copy(FJARIL.position).add(v3(0.002, -0.006, -0.009)); FSK.rotation.copy(FJARIL.rotation);
   ritaInsekter(t, kryp > 0.1 ? Math.floor(t * 4) % 2 : 0);
   await ritaMus(t);
   // kannan glider till handen och tillbaka: målet är kannans fot i riggen just nu (KFOT, räknad i ritaMus), lite framför kortet
@@ -450,18 +554,20 @@ async function bildruta(t) {
   scen.updateMatrixWorld(true);
   // kritan, siffrorna och glimtarnas gnistor i #ov
   let ov = KR.rita(t) + siffror(t);
-  const gn = (t0, p, R = 90, n = 4) => KR.glimt(t, t0, p, R, n);
-  ov += gn(SLAR_UT.rod, TULPAN.rod.krona) + gn(SLAR_UT.lila, TULPAN.lila.krona);
+  // Sanna 28/11 0:24 "smaller sparkles": stjärnorna 0,55 av den delade storleken, ringen runt saken nästan lika stor
+  const liten = (x, y, R, tt, n, k = 0.55) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k})">${gnistor(0, 0, R * 0.9 / k, tt, n)}</g>`;
+  const gn = (t0, p, R = 90, n = 4) => { if (t < t0 || t > t0 + 1.2) return ''; const [x, y] = skarm(p); return liten(x, y, R, t - t0, n); };
+  ov += gn(SLAR_UT.rod + 0.4, TULPAN.rod.krona) + gn(SLAR_UT.lila + 0.4, TULPAN.lila.krona);
   for (const fl of ['rod', 'gul', 'lila']) ov += gn(UPP[fl], TULPAN[fl].krona, 110, 5);
   SOLEN.updateMatrixWorld(true); const solp = SOLEN.getWorldPosition(v3());
   ov += gn(S('07') + 0.3, solp, 130, 5) + gn(S('20b') + 0.2, solp, 130, 5);
-  if (t > sk0 && t < S('19')) { const [x, y] = skarm(TULPAN.lila.kronaH); ov += gnistor(x, y, 110, (t - sk0) % 1.2, 4); }
+  if (t > sk0 && t < S('19')) { const [x, y] = skarm(TULPAN.lila.kronaH); ov += liten(x, y, 110, (t - sk0) % 1.2, 4); }
   ov += ['rod', 'gul', 'lila'].map((fl, i) => gn(S('20b') + 1.1 + i * 0.15, TULPAN[fl].krona) + gn(HEJ_BLOMMOR + i * 0.12, TULPAN[fl].krona)).join('');
   ov += gn(ORD_FJARIL, FJARIL.position, 70) + gn(HEJ_FJARIL, FJARIL.position, 70) + gn(ORD_PIGA, NYCKELPIGA.position, 60) + gn(HEJ_PIGA, NYCKELPIGA.position, 60);
   const bop = BOET.m.localToWorld(v3(0, 0.045, 0.005)); ov += gn(ORD_BO, bop, 110, 5) + gn(HEJ_BO, bop, 110, 5);
   // äggen glimtar ett i taget (rad 24c): ett mjukt ljus och små gnistor på varje ägg
   AGG.forEach((a, i) => { if (t < a || t > a + 1.0) return; const p = BOET.m.localToWorld(v3((-0.25 + 0.25 * i) * 0.085 * 404 / 293, 0.085 * 0.72, 0.006)), [x, y] = skarm(p), k = bump(a, a + 0.9, t, 0.25);
-    ov += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(40 * k).toFixed(1)}" fill="#FFF" opacity="${(0.35 * k).toFixed(2)}"/>` + gnistor(x, y, 60, t - a, 3); });
+    ov += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(40 * k).toFixed(1)}" fill="#FFF" opacity="${(0.35 * k).toFixed(2)}"/>` + liten(x, y, 60, t - a, 3); });
   $('ov').innerHTML = ov;
   DOF.komp.render();
 }

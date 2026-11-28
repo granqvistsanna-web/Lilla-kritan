@@ -51,11 +51,11 @@ Alla rörelser börjar före Malins replik (0,4–0,8 s in eller när de har lan
 
 | Rörelse | Hur |
 |---|---|
-| Boken öppnas | som 062: kameran driver mot den gröna boken, pärmen slås upp (0,9 s), korten fälls upp bakifrån och fram (ca 0,8 s), tulpanerna står som gröna knoppar, musens kort ligger kvar nedfällt. `prassel-tyg` |
+| Boken öppnas | som 062: kameran driver mot den gröna boken, pärmen slås upp (0,9 s), korten fälls upp bakifrån och fram (ca 0,8 s), gräset är tomt, musens kort ligger kvar nedfällt. `prassel-tyg` |
 | Kritan ritar tulpanen | den gula, på sidan mitt i rabatten (nära bild), via `verktyg/kritan-ritar.js`: kronan som kontur, stjälken och två blad som detaljstreck, 2–6 streck ur bilden. Gisspaus 3 s, kritan svajar. Tulpanen fylls i inifrån, `glitter`, kortet fälls upp med `pop` |
 | Knopparna slår ut | den röda och den lila, en i taget (0,6 s mellan): knoppen byts mot den utslagna med en liten pop-skala (0,9 → 1,0), `pop` mjukt och `glimt` på var |
 | Musens kort fälls upp | sist, med en liten efterstudsning, `pop`. Musen står i gräset framför rabatten |
-| Blommorna hänger | solen glimtar, sedan hänger tulpanerna en i taget (röd, gul, lila, 0,5 s mellan): bildbyte till den hängande med en långsam vickning (ca 0,8 s), inget ljud. Musen tittar på dem, öronen sjunker lite (`oron` lågt), huvudet på sned |
+| Blommorna hänger | solen glimtar, sedan hänger tulpanerna en i taget (röd, gul, lila, 0,5 s mellan): stjälken böjs över i en rörelse (1,5 s var), bladen följer, och reser sig baklänges (Sanna 28/11), inget ljud. Musen tittar på dem, öronen sjunker lite (`oron` lågt), huvudet på sned |
 | Vattenkannan i handen | kortet fälls ner, kannan glider i en båge till handens spets. Tassen ritas framför handtaget, mörkare kritkant på armen (receptets "hålla en sak"). Kannan är liten, ungefär som musens kropp |
 | Vatten på fötterna | musen lutar kannan lite för tidigt: några droppar ur pipen landar på fötterna (droppar i kod med en tydlig väg: pipen → fötterna, delar sig, borta), `droppar`. Musen tittar ner, gör två små skutt |
 | Vattna, vattna … upp | musen går lugnt till blomman med små steg (svansen vickar i takt), lutar kannan, en båge av droppar faller på blomman på *"vattna, vattna"* (`porl`). **På ordet "upp"** reser sig blomman (bildbyte tillbaka till den utslagna, en liten vickning), `glimt`, och en liten siffra i krita (1, 2, 3) glimtar vid blomman |
@@ -79,10 +79,10 @@ Lilla Kritans logotyp 1 s, sedan skrivbordet med den stängda gröna boken. Inge
 |---|---|---|---|
 | 01 | Helbild, skrivbordet: den stängda gröna boken med tulpanknoppen, ljuset glimtar långsamt över pärmen | Titta! En bok. | `fagelkvitter` mjukt, `glimt` |
 | 02 | Pärmen slås upp, korten fälls upp, kameran glider långsamt in | Det är vår i boken. | `prassel-tyg`, `pop` mjukt |
-| 03 | Kameran stannar vid rabatten. Tre gröna knoppar, gräset, himlen | Gräset är grönt. Men var är blommorna? | – |
-| 04 | Kritan kommer in och ritar tulpanens kontur mitt i rabatten, svajar sedan. **Gissning 1** | Kritan ritar … *(paus)* Hm … vad blir det nu? *(gisspaus 3 s)* | `krita-ritar` |
-| 05 | Tulpanen fylls i långsamt, kortet fälls upp | En gul tulpan! | `glitter`, `pop` mjukt |
-| 05b | Halvbild, den röda och den lila knoppen öppnar sig sakta, en i taget (1 s var) | Titta. Knopparna blir blommor. | `glimt` ×2 |
+| 03 | Kameran stannar vid rabatten. Gräset är tomt: inga blommor, inga knoppar (Sanna 28/11) | Gräset är grönt. Men var är blommorna? | – |
+| 04 | Kritan kommer in och ritar en tulpan i knopp (konturen och två detaljstreck) mitt i rabatten, svajar sedan. **Gissning 1** | Kritan ritar … *(paus)* Hm … vad blir det nu? *(gisspaus 3 s)* | `krita-ritar` |
+| 05 | Knoppen fylls i, kortet fälls upp och knoppen slår ut i gult: höljet drar sig ner, kronan öppnar sig | En gul tulpan! | `glitter`, `pop` mjukt |
+| 05b | Halvbild, två knoppar till växer upp ur gräset (röd, lila). De slår ut en i taget på *"blir blommor"* | Titta. Knopparna blir blommor. | `glimt` ×2 |
 | 06 | Halvbild, musens kort fälls upp i gräset. Musen vinkar | Hej, musen! Hej, hej! | `pop`, `mus-hej` |
 | 06b ✱ | Samma, musen tittar på blommorna och sedan på oss. **Pausen:** förtjust pip | Tycker du om blommorna? *(paus: förtjust pip, nick)* Ja, nu är det vår! | `mus-fortjust` |
 | 07 | Halvbild mot solen och rabatten: solen glimtar. Paus 1 s | Solen skiner. | `tindra` svagt |
