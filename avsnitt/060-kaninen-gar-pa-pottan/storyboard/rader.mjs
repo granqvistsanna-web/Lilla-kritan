@@ -125,7 +125,7 @@ export const RADER = [
     bild: '**Pausen:** kaninen nickar två gånger, nosen puffar', ljudtext: '`kanin-ny-ja-3`', ansikte: 'glad' },
 
   // --- Vänta, vänta: andra och tredje gången ---
-  { id: '14', d: 2.08, plats: 'Halvnära',   // repliken "Vänta … inget än" borttagen (Sanna 28/11)
+  { id: '14', d: 2.08, plats: 'Halvnära', ljud: [GU('gullig-7', 0.5)],   // repliken "Vänta … inget än" borttagen (Sanna 28/11)
     bild: 'Kaninen sänker boken lite, sitter stilla, öronen lyssnar. På *"inget än"* sjunker öronen, kaninen rycker på axlarna och tittar i boken igen', ljudtext: 'tyst, bara badrumsljudet', ansikte: 'lyssnar → öronen ner' },
   { id: '15', d: 6.65, plats: 'Närbild boken', malin: [[24, 2.15]], ljud: [BLAD(0.6), GU('gullig-2', 5.25)],
     bild: 'Sidan vänds. Nytt uppslag: en liten kanin som sitter på en röd potta', ljudtext: '`blad`, `kanin-gullig-2`', ansikte: 'förtjust' },

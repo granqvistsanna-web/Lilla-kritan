@@ -228,9 +228,9 @@ function bokBak([x, y], b, oppen = 1, lager = 'saker') {
   lagg(lager, html);
 }
 // inklippt närbild på uppslaget i tassarna, över hela bilden (kameran bakom står i helbild så att line boil blir 2,5 px)
-function inlaga(bild, vand) {
+function inlaga(bild, vand, u = 0) {   // u: sekunder in, boken växer långsamt så att bilden aldrig står helt still
   lagg('inlaga', `<rect x="-50" y="-50" width="2020" height="1180" fill="#E9D6BC"/><ellipse cx="960" cy="1180" rx="1150" ry="520" fill="#d9bf9e" opacity="0.55"/>`);
-  uppslag([960, 545], 1300, bild, { vand, lager: 'inlaga' });
+  uppslag([960, 545], 1290 + 14 * u, bild, { vand, lager: 'inlaga' });
 }
 
 // --- Kritan ritar en sak (kontur ur cut/*-kontur.json + detaljstreck, fyllning inifrån) ------------------------------------------
@@ -657,7 +657,7 @@ function ritaBadrum(st, t) {
       sak('saker', 'bok', lerp(BOK_VID[0], ux, mjuk(u)), lerp(BOK_VID[1], uy + 50, mjuk(u)) - 50 * Math.sin(Math.PI * u), h); }
     if (bk.var === 'oppen') bokBak(bk.pos, bk.b, bk.oppen ?? 1);
   }
-  if (st.inlaga) inlaga(st.inlaga.bild, st.inlaga.vand || 0);
+  if (st.inlaga) inlaga(st.inlaga.bild, st.inlaga.vand || 0, st.tl);
   // stjärnan
   const sj = stjNu(t);
   if (sj) {
