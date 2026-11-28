@@ -138,3 +138,13 @@ Mätt på körning 45979442239 (8 bitar): checkout 150–234 s per maskin (repot
 - **Gles checkout provad och borttagen:** utan `mix-1/kritsvep/bilder-opak/` (800 MB) tog checkout ändå ca 220 s, eftersom git med `--filter=blob:none` hämtar filerna en och en.
 - **Microsofts apt-källa tas bort** före installationen. Den gav 403 den 27/11 och stoppade alla bitar.
 - **Chromium cachas** (`~/.cache/ms-playwright`, nyckel per Playwright-version). Systempaketen installeras fortfarande varje gång.
+
+## Hetzner Cloud provat och avfärdat (2026-11-28)
+
+Pilot med 062 Sommaren i boken (214 s, 6 410 bildrutor) med `render-delat.mjs --bitar 16` på en egen server i Helsingfors. Installation 52 s, klon av repot (12 GB) 4 min, en gång per server.
+
+- **cpx62** (16 delade kärnor, €0,18/h), 16 bitar samtidigt: ca 20 MB bildrutor/min, last 85. Hela scenen hade tagit ca 2,5 h.
+- **ccx43** (16 egna kärnor, €0,38/h), 8 bitar samtidigt: ca 11 MB/min.
+- Större (ccx53/ccx63) gick inte: nya konton har en låg gräns för egna kärnor. Även 48 kärnor hade bara kommit ner till ca 50 min, mot 40 min gratis i Actions (16 maskiner à 4 kärnor).
+
+Slutsats: three.js ritas i mjukvara utan GPU, så det är antalet kärnor som avgör, och Actions ger flest gratis. Hetzner är bara värt det med en GPU-server (GEX, månadspris). Inga servrar eller snapshots finns kvar; SSH-nyckeln `lilla-kritan` och hcloud-kontexten `lilla-kritan` finns kvar. Kostnad ca €0,30.
