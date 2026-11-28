@@ -13997,9 +13997,10 @@
   "sec": 191,
   "tags": [],
   "note": "remove du puffar på trädet med tassen",
-  "fixed": false,
+  "fixed": true,
   "at": 1795903938791,
-  "render": "2026-11-28 22:53 (snabb: feedback 28/11 kväll – fler ansikten (2:02), hinken ner på marken och äpplet plockas upp (3:56), inzoomning och skratt på gunganden (4:11))"
+  "render": "2026-11-28 22:53 (snabb: feedback 28/11 kväll – fler ansikten (2:02), hinken ner på marken och äpplet plockas upp (3:56), inzoomning och skratt på gunganden (4:11))",
+  "fixedAt": 1795905112997
  },
  "53jrxifc8lmx0yugi2": {
   "ep": "058",
@@ -14007,9 +14008,10 @@
   "sec": 136,
   "tags": [],
   "note": "lower ball to the ground",
-  "fixed": false,
+  "fixed": true,
   "at": 1795903955210,
-  "render": "2026-11-28 22:53 (snabb: feedback 28/11 kväll – fler ansikten (2:02), hinken ner på marken och äpplet plockas upp (3:56), inzoomning och skratt på gunganden (4:11))"
+  "render": "2026-11-28 22:53 (snabb: feedback 28/11 kväll – fler ansikten (2:02), hinken ner på marken och äpplet plockas upp (3:56), inzoomning och skratt på gunganden (4:11))",
+  "fixedAt": 1795905112997
  },
  "ur1vw3q8vumx0yv377": {
   "ep": "058",
@@ -14017,9 +14019,10 @@
   "sec": 160,
   "tags": [],
   "note": "avoid going trough tree",
-  "fixed": false,
+  "fixed": true,
   "at": 1795903984627,
-  "render": "2026-11-28 22:53 (snabb: feedback 28/11 kväll – fler ansikten (2:02), hinken ner på marken och äpplet plockas upp (3:56), inzoomning och skratt på gunganden (4:11))"
+  "render": "2026-11-28 22:53 (snabb: feedback 28/11 kväll – fler ansikten (2:02), hinken ner på marken och äpplet plockas upp (3:56), inzoomning och skratt på gunganden (4:11))",
+  "fixedAt": 1795905112997
  },
  "4at84gpl4xmx0yvell": {
   "ep": "058",
@@ -14027,9 +14030,10 @@
   "sec": 85,
   "tags": [],
   "note": "throw up ball bounce on head",
-  "fixed": false,
+  "fixed": true,
   "at": 1795903999401,
-  "render": "2026-11-28 22:53 (snabb: feedback 28/11 kväll – fler ansikten (2:02), hinken ner på marken och äpplet plockas upp (3:56), inzoomning och skratt på gunganden (4:11))"
+  "render": "2026-11-28 22:53 (snabb: feedback 28/11 kväll – fler ansikten (2:02), hinken ner på marken och äpplet plockas upp (3:56), inzoomning och skratt på gunganden (4:11))",
+  "fixedAt": 1795905112997
  },
  "xa36afs31wmx0yx7it": {
   "ep": "058",
@@ -14037,8 +14041,9 @@
   "sec": 274,
   "tags": [],
   "note": "panda hold ball while gunag",
-  "fixed": false,
+  "fixed": true,
   "at": 1795904083541,
-  "render": "2026-11-28 22:53 (snabb: feedback 28/11 kväll – fler ansikten (2:02), hinken ner på marken och äpplet plockas upp (3:56), inzoomning och skratt på gunganden (4:11))"
+  "render": "2026-11-28 22:53 (snabb: feedback 28/11 kväll – fler ansikten (2:02), hinken ner på marken och äpplet plockas upp (3:56), inzoomning och skratt på gunganden (4:11))",
+  "fixedAt": 1795905112997
  }
 }
