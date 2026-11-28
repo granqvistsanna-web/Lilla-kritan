@@ -8,7 +8,7 @@ Förlagan för berättelsen är `avsnitt/062-sommaren-i-boken/` (grind 6, runda 
 
 | Del | 062 | Scentid (s), runda 7 |
 |---|---|---|
-| Intro | Lilla Kritans logotyp 1 s. Inget *"Djuren hittar på!"*-kort och inget ritintro på papper: boken är introt | före scenen |
+| Intro | Ingen logotyp: filmen börjar direkt med boken (Sanna 28/11: *"remove the intro showing lilla kritan and start with book"*). Inget *"Djuren hittar på!"*-kort och inget ritintro på papper: boken är introt | – |
 | Boken öppnas | skrivbordet med den stängda boken (temats huvudsak i siluett på pärmen). Kameran driver lugnt mot boken, pärmen slås upp (0,9 s), korten fälls upp bakifrån och fram (ca 0,8 s), kameran glider in i boken (ca 4 s). *"Titta! En bok."* – *"Oj! Det är sommar i boken!"* | 0–10 |
 | Något saknas | *"Himlen är blå. Men var är solen?"* Kritan ritar temats huvudsak inne i boken (solen på himlen), gisspaus 3 s, den fylls i | 10–22 |
 | Hej, figuren | figurens kort fälls upp sist med ett `pop`. Hej, samtal (Malin frågar, figuren svarar i pausen) | 22–33 |
