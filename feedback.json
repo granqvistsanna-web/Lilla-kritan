@@ -13583,5 +13583,15 @@
   "at": 1795897355030,
   "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)",
   "fixedAt": 1795900527252
+ },
+ "si4gg9zrzrmx0anmvb": {
+  "ep": "063",
+  "time": "3:08",
+  "sec": 188,
+  "tags": [],
+  "note": "make svamp smaller remove stubbe.",
+  "fixed": false,
+  "at": 1795863326087,
+  "render": "2026-11-28 08:09 (slutrendering (molnet) med logotyp och prenumerera, alla djup-QA-fynd rättade, 3:53)"
  }
 }
