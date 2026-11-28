@@ -160,6 +160,7 @@ const GUL_NER = S('04') + 0.05, GUL_KLAR = S('05') + 0.7, GUL_UPP = S('05') + 0.
 const SLAR_UT = { rod: S('05b') + 0.3, lila: S('05b') + 1.3 }, HANGER = { rod: S('07b') + 1.1, gul: S('07b') + 2.1, lila: S('07b') + 3.1 };   // efter kamerans glidning
 // kannan: ritas (09), fylls och fälls upp (10), glider till handen (12), ställs tillbaka i gräset (20)
 const KANNA_KLAR = S('10') + 0.55, KANNA_UPP = S('10') + 0.75, GLIDA = [S('12') + 0.1, S('12') + 0.9], SATT_NER = [S('19b') + 2.5, S('19b') + 3.3];   // efter "Tre!", inte under rad 20:s glidning
+const SIDAN = S('13');   // kannan byter hand vid klippet till rad 13
 const FOTLUT = [S('12') + 0.9, S('12') + 1.55];   // lutar kannan för tidigt (först när den är i handen)
 const FOTDROPPAR = [1.0, 1.15, 1.3].map(s => S('12') + s);   // ur pipen när kannan är i handen (GLIDA[1]), landar 0,35 s senare med droppljuden
 // vattna: kannan lutas, dropparna faller i en båge på blomman, den reser sig på "upp"
@@ -269,7 +270,11 @@ function musen(t) {
   for (const K of SKUTT) p = L.blandaPose(p, 'huka', 0.5 * bump(K.t0 - 0.18, K.t0 + 0.03, t, 0.1) + 0.35 * bump(K.t0 + K.d - 0.02, K.t0 + K.d + 0.18, t, 0.08));
   // kannan: vänster arm kommer fram över magen medan kannan glider till handen (riggens bara med fram, efter gången) och går tillbaka när den ställs ner
   const fk = t < GLIDA[0] ? 0 : t < GLIDA[1] ? mjuk((t - GLIDA[0]) / (GLIDA[1] - GLIDA[0])) : t < SATT_NER[0] ? 1 : 1 - mjuk((t - SATT_NER[0]) / (SATT_NER[1] - SATT_NER[0]));
-  if (fk > 0) [f, p] = L.ARMROR.bara(f, p, fk, { fram: true, hand: 0 });
+  // från rad 13 (klipp) håller musen kannan i höger hand ut åt sidan mot tulpanen (Sanna 28/11 "maybe change hand to get better aim"):
+  // armen lyfts när den vattnar, så att pipen står över bladen och vattnet faller rakt ner i plantan; rad 12 (fötterna) framför magen
+  const lyft = Math.max(0, ...Object.values(VATTNA).map(([a, b]) => bump(a - 0.15, b + 0.5, t, 0.4)));
+  window.HAND.bara = 14 + 64 * lyft;
+  if (fk > 0) [f, p] = t < SIDAN ? L.ARMROR.bara(f, p, fk, { fram: true, hand: 0 }) : L.ARMROR.bara(f, p, fk, { hand: 1 });
   p.sakV = 34 * lut;
   // reaktionsslaget i radens slut (GLES)
   const RE = REAKTION[id];
@@ -308,7 +313,7 @@ async function ritaMus(t) {
 // vattnet ur kannan (Sanna 28/11 "calmer better water animation", "match water animation with water sound"): en jämn, lugn stråle
 // av små droppar ur pipen i en båge ner till stjälkens fot. En droppe var 0,06 s medan kannan är helt lutad (STRALE), 0,5 s i luften,
 // tunnare i början och slutet, landar med en liten tryckning. Vattenljudet går från första droppen landar till sista (ljudet nedan).
-const FLYG_V = 0.5, TAKT_V = 0.06;
+const FLYG_V = 0.38, TAKT_V = 0.045;   // tätare: läses som en stråle
 const STRALE = Object.fromEntries(Object.entries(VATTNA).map(([f, [a, b]]) => [f, [a + 0.35, b + 0.05]]));
 const DROPPAR = new THREE.Group();
 for (let i = 0; i < 12; i++) DROPPAR.add(new THREE.Mesh(new THREE.SphereGeometry(0.0072, 12, 10), mat(null, { color: '#BFE6FF', emissive: '#3f86c0', emissiveIntensity: 0.35 })));
@@ -316,13 +321,13 @@ scen.add(DROPPAR);
 function vattna(t) {
   DROPPAR.visible = false; DROPPAR.children.forEach(d => { d.visible = false; }); if (!PIPV) return;
   const e = Object.entries(STRALE).find(([, [a, b]]) => t >= a && t < b + FLYG_V); if (!e) return;
-  const [fl, [a, b]] = e, T = TULPAN[fl], mal = v3(T.x - 0.012, SIDA + 0.018, T.z + 0.03);
+  const [fl, [a, b]] = e, T = TULPAN[fl], mal = v3(PIPV.x + 0.018, SIDA + 0.03, T.z + 0.025);   // rakt ner från pipen på bladen
   DROPPAR.visible = true;
   for (let k = Math.max(0, Math.ceil((t - FLYG_V - a) / TAKT_V)); a + k * TAKT_V <= Math.min(t, b); k++) {
     const s = a + k * TAKT_V, u = (t - s) / FLYG_V, d = DROPPAR.children[k % 12];
     const r = 0.55 + 0.45 * mjuk((s - a) / 0.3) * mjuk((b - s) / 0.3), plask = k01((u - 0.88) / 0.12);
     d.visible = true;
-    d.position.set(lerp(PIPV.x, mal.x, u), PIPV.y + (mal.y - PIPV.y) * u * u + 0.02 * u * (1 - u), lerp(PIPV.z, mal.z, mjuk((u - 0.6) / 0.4)));   // bakåt mot stjälken först när strålen är förbi musens kropp och svans
+    d.position.set(lerp(PIPV.x, mal.x, u), PIPV.y + (mal.y - PIPV.y) * u * u, lerp(PIPV.z, mal.z, u));   // faller med tyngden ur pipen (Sanna 28/11 "looks like water flying to flower")
     d.scale.set(r * (1 + 0.5 * plask), r * (1.25 - 0.25 * u - 0.6 * plask), r);   // lite avlång i fallet, trycks platt när den landar
   }
 }
