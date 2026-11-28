@@ -63,7 +63,7 @@ Filmerna ligger i `export/9x12/gissa-<ord>.mp4` (1080×1440). Bara svenska än: 
 
 ## Frukt och grönsaker · Fruit and Vegetables
 
-Filmerna ligger i `frukt-och-gronsaker/<ord>/<ord>-staende.mp4` (1080×1920). Bara svenska än. Spellista `Gissa teckningen – Frukt och grönsaker` (engelska `Guess the Drawing – Fruit and Vegetables`). Lite svårare gissningar: det som ritas före frågan pekar åt fel håll.
+Filmerna ligger i `frukt-och-gronsaker/<ord>/<ord>-liggande.mp4` (1920×1080, liggande enligt Sanna 2026-11-28 — inga stående versioner av det här temat). Bara svenska än. Spellista `Gissa teckningen – Frukt och grönsaker` (engelska `Guess the Drawing – Fruit and Vegetables`). Lite svårare gissningar: det som ritas före frågan pekar åt fel håll.
 
 | Short | Emoji | Svenska | English |
 |---|---|---|---|
