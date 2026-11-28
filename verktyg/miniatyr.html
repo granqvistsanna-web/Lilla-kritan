@@ -64,7 +64,7 @@ const MINIATYRER = [
   { id:'jk-09', ut:'produktion/youtube/shorts/jul/09-kaninen-badar-varmt/thumbnail', bild:'produktion/youtube/shorts/jul/09-kaninen-badar-varmt/thumbnail/miniatyr-utan-text.png', farg:'#2F7D4A', jul:{ lucka:9 },
     sv:{ tid:'3:54', titel:['Kaninen','badar varmt'], yt:'Lucka 9 🛁 Kaninen badar varmt | Lilla Kritans julkalender' } },
   { id:'jk-10', ut:'produktion/youtube/shorts/jul/10-tre-pussel-till/thumbnail', bild:'produktion/youtube/shorts/jul/10-tre-pussel-till/thumbnail/miniatyr-utan-text.png', farg:'#C8332B', jul:{ lucka:10 },   // pusslet vid 1:08: snögubben, spegelvänd
-    sv:{ tid:'2:07', titel:['Fler','julpussel'], yt:'Lucka 10 🧩 Tre julpussel till | Lilla Kritans julkalender' } },
+    sv:{ tid:'2:07', titel:['Tre','julpussel','till'], yt:'Lucka 10 🧩 Tre julpussel till | Lilla Kritans julkalender' } },
   { id:'jk-11', ut:'produktion/youtube/shorts/jul/21-blinka-lilla-stjarna/thumbnail', bild:'avsnitt/016-blinka-lilla-stjarna/thumbnail/miniatyr-utan-text.png', farg:'#2F7D4A', jul:{ lucka:11 },
     sv:{ tid:'2:37', titel:['Blinka','lilla stjärna'], yt:'Lucka 11 ⭐ Blinka lilla stjärna | Lilla Kritans julkalender' } },
   { id:'jk-12', ut:'produktion/youtube/shorts/jul/12-tittut-grisen/thumbnail', bild:'produktion/youtube/shorts/jul/12-tittut-grisen/thumbnail/miniatyr-utan-text.png', farg:'#C8332B', hjalte:[1.4, 640, 693], jul:{ lucka:12 },   // tittut-filmen vid 2:49
@@ -79,7 +79,7 @@ const MINIATYRER = [
     sv:{ tid:'4:31', titel:['Grisen matar','fåglarna'], yt:'Lucka 16 🐦 Grisen matar fåglarna | Lilla Kritans julkalender' } },
   { id:'jk-17', ut:'produktion/youtube/shorts/jul/17-hunden-gar-pa-pottan/thumbnail', bild:'produktion/youtube/shorts/jul/17-hunden-gar-pa-pottan/thumbnail/miniatyr-utan-text.png', farg:'#2F7D4A', jul:{ lucka:17 },
     sv:{ tid:'4:00', titel:['Hunden','på pottan'], yt:'Lucka 17 🐶 Hunden går på pottan | Lilla Kritans julkalender' } },
-  { id:'jk-18', ut:'produktion/youtube/shorts/jul/14-bruna-sangen/thumbnail', bild:'avsnitt/007-bruna-ladbilen/thumbnail/miniatyr-utan-text.png', farg:'#C8332B', hjalte:[1.12, 945, 650], jul:{ lucka:18 },
+  { id:'jk-18', ut:'produktion/youtube/shorts/jul/14-bruna-sangen/thumbnail', bild:'produktion/youtube/shorts/jul/14-bruna-sangen/thumbnail/miniatyr-utan-text.png', farg:'#C8332B', jul:{ lucka:18 },   // filmen vid 0:59, flyttad 120 px åt höger: grodan kör, lammet på flaket
     sv:{ tid:'3:51', titel:['Bruna','sången'], yt:'Lucka 18 🤎 Bruna sången | Lilla Kritans julkalender' } },
   { id:'jk-19', ut:'produktion/youtube/shorts/jul/19-katten-aker-buss/thumbnail', bild:'produktion/youtube/shorts/jul/19-katten-aker-buss/thumbnail/miniatyr-utan-text.png', farg:'#2F7D4A', jul:{ lucka:19 },
     sv:{ tid:'5:16', titel:['Katten','åker buss'], yt:'Lucka 19 🚌 Katten åker buss | Lilla Kritans julkalender' } },
@@ -264,6 +264,8 @@ const MINIATYRER = [
     sv:{ tid:'60:00', cirkel:['1','timme'], titel:['Sov gott','vaggvisor','på piano'], yt:'Sov gott 🌙🐰 | 1 timme vaggvisor på piano att somna till – kaninen sover | lilla kritan' } },   // bara svenska
   { id:'pussel-vanliga', bild:'produktion/youtube/pussel/thumbnail/miniatyr-utan-text.png', farg:'#8A6BC4', hjalte:[1.1, 640, 640],   // bildrutan 2:42,85 ur pussel-vanliga.mp4: kons ansiktsbit svävar över hålet i brickan; lila som kons pusselbakgrund
     sv:{ tid:'8:17', titel:['Pussel','att gissa'], yt:'Lägg pussel! 🧩 Gissa vad det blir – 11 pussel för barn | Lilla Kritan' } },   // bara svenska
+  { id:'pussel-jul', ut:'produktion/youtube/pussel/thumbnail-jul', bild:'produktion/youtube/pussel/thumbnail-jul/miniatyr-utan-text.png', farg:'#C8332B',   // bildrutan 3:45 (225 s) ur pussel-jul.mp4: snögubben stor och glad med gnistor; röd strimma som tomteluvan/halsduken
+    sv:{ tid:'6:29', titel:['Julpussel','att gissa'], yt:'Lägg julpussel! 🧩 Gissa vad det blir – 10 pussel för barn | Lilla Kritan' } },   // bara svenska
   { id:'tittut-mix', ut:'produktion/youtube/mix/tittut-mix/thumbnail', bild:'produktion/youtube/tittut/skogen-gron/lammet-ludde/thumbnail/miniatyr-utan-text.png', farg:'#3B8FE0', hjalte:[1.1, 645, 630],   // 2026-11-22: lammet skrattar i gröna skogen; blå strimma (inte lammets röda), så att mixen skiljer sig från avsnittet
     sv:{ tid:'13:15', titel:['Tittut!','alla lekarna'], yt:'Tittut med alla djuren! 🐰🐶🐑🐷🐆 13 minuter tittut för små barn | lilla kritan' } },
   { id:'vardagsberattelser-mix', ut:'produktion/youtube/mix/vardagsberattelser-mix/thumbnail', bild:'avsnitt/022-kaninen-ater-frukost/thumbnail/miniatyr-utan-text.png', farg:'#4FAE4A',   // 2026-11-22: kaninen ler vid frukostbordet; grön strimma (022 själv är röd)

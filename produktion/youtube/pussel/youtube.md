@@ -64,7 +64,7 @@ Kapitlen är mätta 2026-11-28 ur bildrutorna i filmen: varje kapitel börjar n�
 
 Ljudkredit: ingen CC BY. Musiken är `karol-up-on-the-housetop-slinga` (instrumental julkarol). Tomtens ho-ho är `hoho-tomte-3` (CC0, Bollenator), bjällrorna är CC0 (beerbelly38). **Att dubbelkolla:** ursprunget för karol-inspelningen är inte dokumenterat i repot (den dokumenterade YouTube-nedladdningen ligger i `inte-egen/` och används inte) – verifiera källan före uppladdning.
 
-Miniatyr: saknas än – görs med `verktyg/miniatyr-render.mjs` när en hjältebild (bildruta ur filmen) valts, samma upplägg som Vanliga.
+Miniatyr: `thumbnail-jul/miniatyr-strimma.png` (färgstrimman, röd, "6 min", `node verktyg/miniatyr-render.mjs pussel-jul`; hjälten är bildrutan 3:45 ur filmen: snögubben stor och glad med gnistor).
 
 ### Titel
 
