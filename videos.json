@@ -1480,9 +1480,11 @@
   "duration": 234.8,
   "rendered": "2026-11-27 11:29 (irisslutet 27/11: dörren stänger över scenen, inget svart)",
   "file": "produktion/youtube/shorts/jul/09-kaninen-badar-varmt/09-kaninen-badar-varmt.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Kaninen badar varmt",
-  "approved": 1795781457119
+  "approved": 1795781457119,
+  "publish": "2026-12-09 05:00",
+  "youtube": "https://youtu.be/_w1nz4iETU8"
  },
  "J15": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J15-1127-1128.mp4",
