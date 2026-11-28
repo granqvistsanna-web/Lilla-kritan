@@ -306,7 +306,7 @@ function fagel(E) {
     FAGELP.innerHTML = fagelSvg(FOR_P[0], FOR_P[1] - 34 * hopp, FGP, hopp > 0.05 ? flax(E, 4) : 0.45 + 0.04 * Math.sin(E * 3), 1, hopp > 0.05 ? 1 : 0); $('fagel').innerHTML = ''; return; }
   const ff2 = FAGEL_F[1];
   if (E >= ff2[0] && E <= ff2[1]) {   // refräng 2: flygturen, vänd åt höger hela tiden, glad, lutar längs banan
-    const q = fagelXY(E), q2 = fagelXY(E + 0.05), rot = kl(Math.atan2(q2[1] - q[1], q2[0] - q[0] + 1e-3) * 180 / Math.PI * 0.4, -12, 12);
+    const q = fagelXY(E), q2 = fagelXY(Math.min(E + 0.05, ff2[1])), rot = kl(Math.atan2(q2[1] - q[1], q2[0] - q[0] + 1e-3) * 180 / Math.PI * 0.4, -12, 12);
     $('fagel').innerHTML = fagelSvg(q[0], q[1], lerp(FGP, 0.24, mjuk((E - ff2[0]) / 0.5)), flax(E, 3), 1, 1, rot); return; }
   const q = fagelXY(E); if (!q) { $('fagel').innerHTML = ''; return; }
   const ff = FAGEL_F.find(([a, b]) => E >= a && E <= b), inR2 = E >= R2_IN[0] && E < R2_IN[1];
