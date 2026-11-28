@@ -4,9 +4,9 @@
 <body>
 <!-- 006 v2, scen kritan-ritar: storyboard-v2 01a–01e, avsnittstid 0:09.0–0:33.2 (sångtid 0:00–0:24.2). Introts kritsvep slutar här.
      Den delade koden verktyg/kritan-ritar.js (skillen kritan-ritar): båtens kontur i ett drag (2,8 s), flaggstången och flaggan på
-     "vad kan det vara?", gissningspausen (kritan svajar på väntplatsen, kameran kryper in 12 %), "En båt!": v2-båten fylls i inifrån
-     med gnistor, kritan flyger ut, båten gungar. "Tut-tut, nu kör vi!": kameran åker in i båten (zoom in), sjön tar vid.
-     Konturen: assets/rekvisita/orange-baten-v2/cut/orange-baten-v2-kontur.json (verktyg/kontur.py --krymp 9). -->
+     "vad kan det vara?", blå kritvågor under skrovet före gissningen (Sanna 28/11 vid 0:24), gissningspausen (kritan knackar),
+     "En båt!": v2-båten fylls i inifrån med gnistor, kritan flyger ut, båten gungar. "Tut-tut, nu kör vi!": kameran åker in i båten
+     (zoom in), sjön tar vid. Konturen: assets/rekvisita/orange-baten-v2/cut/orange-baten-v2-kontur.json (verktyg/kontur.py --krymp 9). -->
 <svg id="scen" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <filter id="boil" filterUnits="userSpaceOnUse" x="-100" y="-100" width="2120" height="1280">
@@ -39,9 +39,14 @@ const DETALJ_DRAG = ['M846 44 Q790 66 700 86 Q600 104 450 116 Q260 124 100 122',
 // Tider (avsnittstid), spridda över de sjungna raderna (QA 2026-11-27: teckningen var klar 17.4 och sedan svajade bara kritan
 // i 10,5 s): konturen på "Kritan ritar …" 9.8–13.0; kritan svävar långsamt över papperet till detaljerna 13.0–15.8; detaljerna på
 // första "vad kan det vara?" 15.8–19.4; svävar till stången 19.4–22.2; stången och flaggan på andra "vad kan det vara?" 22.2–24.2;
-// väntar 24.4–25.2 och knackar två gånger på papperet i gissningspausen (KNACK); svaret 28.1: fyllning 0,7 s, kritan ut 28.1–28.9.
-const T = { in: [9.3, 9.75], rit: [9.8, 24.2], vanta: [24.4, 25.2], ut: [28.1, 28.9] }, R1 = [9.8, 13.0], GLID0 = [13.0, 15.8], RD = [15.8, 19.4], GLID = [19.4, 22.2], R2 = [22.2, 24.2];
-const KNACK = [25.9, 26.8];
+// sedan blå kritvågor under skrovet (Sanna 28/11 vid 0:24 "add ocean waves in drawing") 24.5–26.1, glider till väntplatsen och
+// knackar två gånger på papperet i gissningspausen (KNACK 26.95 och 27.45); svaret 28.1: fyllning 0,7 s, kritan ut 28.1–28.9.
+const T = { in: [9.3, 9.75], rit: [9.8, 24.2], vanta: [26.2, 27.0], ut: [28.1, 28.9] }, R1 = [9.8, 13.0], GLID0 = [13.0, 15.8], RD = [15.8, 19.4], GLID = [19.4, 22.2], R2 = [22.2, 24.2];
+const GLID2 = [24.2, 24.5], RV = [24.5, 26.1], KNACK = [26.95, 27.45];
+// Vågorna: blå kritvågor under skrovet (skrovets botten ligger på y ≈ 313 i konturkoordinater), en lång linje och en kort,
+// i samma blå som vattnet som breder ut sig på svaret. En sista ledtråd före gissningen.
+const VAG_FARG = '#1D587C';
+const VAG_DRAG = ['M-80 348 q55 -24 110 0 t110 0 t110 0 t110 0 t110 0 t110 0 t110 0 t110 0 t110 0', 'M180 392 q45 -18 90 0 t90 0'];
 const SVAR = 28.1, KRYP = [22.2, 28.1], ZOOM = [31.4, 33.2];
 let KONTUR;
 
@@ -50,8 +55,8 @@ function rita(t) {
   const E = E0 + t;
   const k1 = ritfart((E - R1[0]) / (R1[1] - R1[0])), k2 = ritfart((E - R2[0]) / (R2[1] - R2[0])), f = kl((E - SVAR) / 0.7);
   const st = `fill="none" stroke="${LINJE}" stroke-width="${(KRITAN.BRED / PS).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" opacity="${linjeOpacitet(f).toFixed(3)}"`;
-  const kd = ritfart((E - RD[0]) / (RD[1] - RD[0]));
-  const A = ritBana([KONTUR.d], k1, { attr: st, t }), D = ritBana(DETALJ_DRAG, kd, { attr: st, t }), B = ritBana(FLAGG_DRAG, k2, { attr: st, t });
+  const kd = ritfart((E - RD[0]) / (RD[1] - RD[0])), kv = ritfart((E - RV[0]) / (RV[1] - RV[0]));
+  const A = ritBana([KONTUR.d], k1, { attr: st, t }), D = ritBana(DETALJ_DRAG, kd, { attr: st, t }), B = ritBana(FLAGG_DRAG, k2, { attr: st, t }), V = ritBana(VAG_DRAG, kv, { attr: st, farg: VAG_FARG, t });
   // båten gungar till på svaret, sedan lugnt
   const gung = E > SVAR + 0.2 ? 3 * Math.sin((E - SVAR - 0.2) * 5) * Math.exp(-(E - SVAR - 0.2) * 1.5) + 0.8 * Math.sin(E * 1.7) : 0;
   const fl = Math.sin(E * 6) * 10 * f;
@@ -60,15 +65,16 @@ function rita(t) {
       <g clip-path="url(#fy)"><path d="M60 90 L60 -170" stroke="#8a5a36" stroke-width="12" stroke-linecap="round"/>
         <path d="M60 -170 Q0 ${-160 + fl} -70 ${-130 + fl * 0.6} Q0 ${-110 + fl} 60 -90Z" fill="#FF7A21" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
         <image href="${BATEN}" width="883" height="325"/></g>
-      ${B.html}${D.html}${A.html}</g>`;
+      ${B.html}${V.html}${D.html}${A.html}</g>`;
   vatten(E);
   // kritan: kontur, glider till relingen och ritar detaljerna, glider i en båge till stången, ritar flaggan, väntar, flyger ut
   // glidningen är lång (2,8 s): en hög, lugn båge över papperet med kritans svaj, så att den aldrig står still
   const glid = (P0, P1, G) => { const m = mjuk((E - G[0]) / (G[1] - G[0])), b = Math.sin(Math.PI * m);
     return [lerp(P0[0], P1[0], m) + 6 / PS * b * Math.sin(E * 1.2), lerp(P0[1], P1[1], m) - 110 / PS * b + 5 / PS * b * Math.sin(E * 1.7)]; };
-  const spets = E < R1[1] ? A.spets : E < RD[0] ? glid(A.slut, D.start, GLID0) : E < RD[1] ? D.spets : E < R2[0] ? glid(D.slut, B.start, GLID) : B.spets;
+  const spets = E < R1[1] ? A.spets : E < RD[0] ? glid(A.slut, D.start, GLID0) : E < RD[1] ? D.spets : E < R2[0] ? glid(D.slut, B.start, GLID)
+    : E < RV[0] ? glid(B.slut, V.start, GLID2) : V.spets;
   const z = zoomAt(E);
-  const kr = kritaFas(E, T, { start: tillScen(A.start), spets: tillScen(spets), slut: tillScen(B.slut), vanta: [1500, 330], s: KRITAN.SKALA_PAPPER / z });
+  const kr = kritaFas(E, T, { start: tillScen(A.start), spets: tillScen(spets), slut: tillScen(V.slut), vanta: [1500, 330], s: KRITAN.SKALA_PAPPER / z });
   // väntplatsen bredvid fören, hela kritan i bild även när den knackar (QA 2026-11-28: [1640, 250] gled ut över högerkanten)
   if (kr) { const kn = pulsar(E, KNACK, 0.32); kr.y += 34 * kn; kr.v -= 6 * kn; }   // knackar på papperet: spetsen ner och upp
   $('kritan').innerHTML = kr ? kritaBild(kr.x, kr.y, kr) : '';
