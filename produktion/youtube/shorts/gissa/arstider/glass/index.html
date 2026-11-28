@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – glass</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+// Årstiderna, sommar: en rosa glass i strut. Först en spetsig strut med rutor (en hatt? en morot?), och frågan kommer före
+// den runda rosa kulan. Ritat i bildens px (glass-rosa och dess kontur-fil). Sist skuttar glassen ut åt höger.
+const { sick, ruta, FARG: F } = gissa;
+const REK = 'assets/rekvisita/glass-rosa/cut/glass-rosa';
+const K = await (await fetch('/' + REK + '-kontur.json')).json();
+const R = ruta(252, 427, [14, 14, 237, 412], 640), D = K.detaljer;
+gissa.kor({
+  rost: 2, svar: 'En glass!', saga: 'Glassen är god.', lat: 'mums', latText: 'Mums', fragaFore: 'kula',
+  en: { svar: 'An ice cream!', saga: 'The ice cream is yummy.', latText: 'Yum' },
+  bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala },
+  liv: { typ: 'ga', ben: [], studs: 30, takt: 1.8, vagga: 3, sek: 4 },
+  streck: [
+    ['strut', R.pa('M62 212 L127 404 L192 212'), F.svart, 14, 0.9],
+    ['strutfarg', R.pa(sick(55, 200, 205, 410, R.steg)), '#E2B27A', 30, 0.6, 'strut'],
+    ['ruta1', R.pa(D[1]), F.brun, 8, 0.25],
+    ['ruta2', R.pa(D[2]), F.brun, 8, 0.25],
+    ['kula', R.pa('M62 212 C20 180 18 30 127 22 C236 30 234 180 192 212'), F.svart, 14, 1.0],
+    ['rosa', R.pa(sick(15, 240, 15, 215, R.steg)), '#F2A0B5', 30, 0.8, 'kula'],
+    ['kant', R.pa(D[0]), '#D9708A', 10, 0.4],
+  ],
+});
+</script>

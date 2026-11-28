@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – snögubbe</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+// Årstiderna, vinter: en snögubbe. Först en stor rund boll och en mindre ovanpå med tre knappar (snöbollar? en mage?), och
+// frågan kommer före huvudet, ögonen, moroten och halsduken. Ritat i bildens px (snogubbe). Sist hoppar snögubben två
+// gånger på stället så att snön yr, och hoppar sedan ut åt höger.
+const { sick, spiral, ruta, FARG: F } = gissa;
+const REK = 'assets/rekvisita/snogubbe/cut/snogubbe';
+const R = ruta(1024, 1371, [157, 91, 865, 1280], 740), SNO = '#DCE9F6';
+const ell = (cx, cy, rx, ry) => `M${cx - rx} ${cy} C${cx - rx} ${cy - 0.55 * ry} ${cx - 0.55 * rx} ${cy - ry} ${cx} ${cy - ry} C${cx + 0.55 * rx} ${cy - ry} ${cx + rx} ${cy - 0.55 * ry} ${cx + rx} ${cy}`
+  + ` C${cx + rx} ${cy + 0.55 * ry} ${cx + 0.55 * rx} ${cy + ry} ${cx} ${cy + ry} C${cx - 0.55 * rx} ${cy + ry} ${cx - rx} ${cy + 0.55 * ry} ${cx - rx} ${cy} Z`;
+const prick = (id, x, y) => [id, R.pa(spiral(x, y, 17)), F.svart, 10, 0.15];
+gissa.kor({
+  rost: 3, svar: 'En snögubbe!', saga: 'Snögubben hoppar i snön.', lat: 'sno-duns', latText: 'Duns', fragaFore: 'huvud',
+  en: { svar: 'A snowman!', saga: 'The snowman jumps in the snow.', latText: 'Thump' },
+  bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala },
+  liv: { typ: 'hoppa', farg: '#A9C6E8', sand: R.P(512, 1270), horn: R.P(860, 1280), bana: [
+    [0.6, 0], [0.6, 0, 'sno-duns'], [0.6, 0, 'sno-duns'],   // två hopp på stället, snön yr
+    [0.6, 250], [0.7, 1150, 'sno-duns'],                    // två hopp ut till höger
+  ] },
+  streck: [
+    ['nere', R.pa(ell(512, 1030, 345, 250)), F.svart, 16, 1.3],
+    ['vit1', R.pa(sick(160, 870, 775, 1285, R.steg)), SNO, 30, 0.8, 'nere'],
+    ['mitten', R.pa(ell(515, 700, 285, 190)), F.svart, 16, 1.1],
+    ['vit2', R.pa(sick(225, 805, 505, 895, R.steg)), SNO, 30, 0.7, 'mitten'],
+    prick('knapp1', 512, 635), prick('knapp2', 512, 720), prick('knapp3', 512, 800),
+    ['huvud', R.pa(ell(512, 305, 220, 215)), F.svart, 16, 1.0],
+    ['vit3', R.pa(sick(285, 740, 85, 525, R.steg)), SNO, 30, 0.6, 'huvud'],
+    prick('oga1', 425, 285), prick('oga2', 603, 282),
+    ['morot', R.pa('M500 350 C520 318 600 330 652 347 C600 362 530 378 500 350 Z'), F.svart, 10, 0.3],
+    ['morotfarg', R.pa(sick(495, 655, 315, 380, R.steg / 2)), F.orange, 20, 0.2, 'morot'],
+    ['halsduk', R.pa('M298 462 C420 492 600 482 715 450 L728 520 C600 556 420 560 296 524 Z'), F.svart, 12, 0.7],
+    ['halsfarg', R.pa(sick(290, 735, 445, 565, R.steg)), F.rod, 30, 0.4, 'halsduk'],
+    ['snibb', R.pa('M602 545 L615 728 L738 712 L718 532 Z'), F.svart, 12, 0.4],
+    ['snibbfarg', R.pa(sick(600, 740, 525, 730, R.steg)), F.rod, 30, 0.3, 'snibb'],
+  ],
+});
+</script>

@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – äpple</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+// Årstiderna, höst: ett rött äpple. Först en rund form med en grop upptill (en boll? ett hjärta?), den fylls röd, och frågan
+// kommer före stjälken och bladet. Ritat i bildens px (applet-rott-v3-tunn). Sist studsar äpplet och rullar ut åt höger.
+const { sick, spiral, ruta, FARG: F } = gissa;
+const REK = 'assets/rekvisita/applet-rott/cut/applet-rott-v3-tunn';
+const R = ruta(729, 836, [20, 13, 708, 808]);
+gissa.kor({
+  rost: 3, svar: 'Ett äpple!', saga: 'Äpplet rullar.', lat: 'apple-studs', latText: 'Duns', fragaFore: 'stjalk',
+  en: { svar: 'An apple!', saga: 'The apple rolls.', latText: 'Thud' },
+  bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala },
+  liv: { typ: 'studsa', mitt: R.P(370, 500), radie: 330 * R.f, ljud: 'rull', bana: [
+    [0.7, 0, 'apple-studs', 70],   // ett litet skutt på stället
+    [2.6, 1100, null, 0],          // rullar ut åt höger
+  ] },
+  streck: [
+    ['kropp', R.pa('M335 232 C260 190 130 180 75 280 C20 380 40 560 100 680 C150 790 270 800 330 785 C370 775 420 775 460 785 C540 800 640 780 680 640 C720 520 710 360 660 280 C600 190 450 185 335 232 Z'), F.svart, 16, 1.5],
+    ['rod', R.pa(sick(30, 715, 175, 805, R.steg)), F.rod, 30, 1.1, 'kropp'],
+    ['glans', R.pa(spiral(170, 320, 38)), '#F4B6B0', 12, 0.3],
+    ['stjalk', R.pa('M352 232 C345 180 335 140 325 105'), F.brun, 18, 0.35],
+    ['blad', R.pa('M368 222 C390 140 450 60 548 32 C545 120 480 200 368 222 Z'), F.svart, 12, 0.6],
+    ['bladfarg', R.pa(sick(360, 555, 25, 230, R.steg / 2)), F.gron, 24, 0.4, 'blad'],
+  ],
+});
+</script>

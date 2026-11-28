@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – löv</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+// Årstiderna, höst: ett orange löv. Först en pinne (stjälken och mittnerven), sedan nerverna (ett träd? ett fiskben?),
+// och frågan kommer före konturen med de spetsiga flikarna. Ritat i bildens px (lov-orange, nerverna ur kontur-filen).
+// Sist seglar lövet ner och ut ur bild i lugna svängar (falla).
+const { sick, ruta, FARG: F } = gissa;
+const REK = 'assets/rekvisita/lov/cut/lov-orange';
+const K = await (await fetch('/' + REK + '-kontur.json')).json();
+const R = ruta(730, 809, [18, 18, 710, 789]);
+gissa.kor({
+  rost: 2, svar: 'Ett löv!', saga: 'Lövet faller.', lat: 'prassel-lov', latText: 'Prassel', fragaFore: 'kontur',
+  en: { svar: 'A leaf!', saga: 'The leaf is falling.', latText: 'Rustle' },
+  bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala },
+  liv: { typ: 'falla', sek: 4.2 },
+  streck: [
+    ['stjalk', R.pa('M368 640 L370 770'), F.brun, 30, 0.3],
+    ['mittnerv', R.pa(K.detaljer[0]), F.rod, 12, 0.6],
+    ...K.detaljer.slice(1).map((d, i) => ['nerv' + (i + 1), R.pa(d), F.rod, 12, 0.4]),
+    ['kontur', R.pa(K.d), F.svart, 14, 1.8],
+    ['orange', R.pa(sick(18, 712, 18, 650, R.steg)), F.orange, 30, 1.0, 'kontur'],
+    ['brun', R.pa(sick(320, 415, 630, 790, R.steg / 2)), F.brun, 24, 0.3, 'kontur'],
+  ],
+});
+</script>

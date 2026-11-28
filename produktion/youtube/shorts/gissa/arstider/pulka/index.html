@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – pulka</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+// Årstiderna, vinter: en pulka (kälke) från sidan. Först en röd sits på två korta ben (en bänk? ett bord?), och frågan
+// kommer före meden som svänger upp framtill. Ritat i bildens px (pulka-utan-snore). Sist åker pulkan ut åt höger.
+const { ruta, FARG: F } = gissa;
+const REK = 'assets/rekvisita/pulka/cut/pulka-utan-snore';
+const R = ruta(1024, 572, [95, 175, 846, 402]);
+gissa.kor({
+  rost: 4, svar: 'En pulka!', saga: 'Pulkan åker i snön.', lat: 'pulka-glid', latText: 'Swisch', fragaFore: 'mede',
+  en: { svar: 'A sled!', saga: 'The sled slides in the snow.', latText: 'Swish' },
+  bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala },
+  liv: { typ: 'kor', hjul: [], bana: [[3.2, 1100, 'pulka-glid']] },
+  streck: [
+    ['sits', R.pa('M130 262 L712 262'), F.rod, 34, 0.7],
+    ['ben1', R.pa('M232 280 L232 330'), F.brun, 26, 0.25],
+    ['ben2', R.pa('M615 280 L615 330'), F.brun, 26, 0.25],
+    ['mede', R.pa('M120 372 L680 372 C780 372 815 300 800 240 C790 205 765 195 742 205'), F.brun, 38, 1.1],
+    ['list', R.pa('M160 340 L690 340'), F.brun, 26, 0.5],
+  ],
+});
+</script>

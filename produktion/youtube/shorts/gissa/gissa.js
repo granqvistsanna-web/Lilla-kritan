@@ -37,6 +37,15 @@ function sick(x0, x1, y0, y1, steg = 24) {   // fyller en yta med sicksack fram 
   for (let x = x0, upp = false; x < x1; x += steg, upp = !upp) d += ` L${x + steg / 2} ${upp ? y0 : y1}`;
   return d;
 }
+// ruta: lägger en urklippt bild (w × h px, alfans bbox [x0, y0, x1, y1]) i teckningens ruta, mitt på x 605 med botten på
+// y 1240, högst `hojd` hög och 760 bred. Ger bild-läget (x, y, skala) och pa(d): en path ritad i bildens egna px flyttas dit,
+// så att teckningen ligger exakt på bilden. i1024 ger bildens px i 1024-rutan (för oga och sving), steg sicksackens täthet.
+function ruta(w, h, [x0, y0, x1, y1], hojd = 620) {
+  const f = Math.min(760 / (x1 - x0), hojd / (y1 - y0)), s0 = 1024 / Math.max(w, h), X = 605 - f * (x0 + x1) / 2, Y = 1240 - f * y1;
+  const ox = (1024 - w * s0) / 2, oy = (1024 - h * s0) / 2, P = (u, v) => [X + f * u, Y + f * v];
+  return { x: X - f / s0 * ox, y: Y - f / s0 * oy, skala: f / s0, f, P, steg: 16 / f, i1024: (u, v) => [ox + u * s0, oy + v * s0],
+    pa: d => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, u, v) => P(+u, +v).map(n => n.toFixed(1)).join(' ')) };
+}
 function streck(parent, d, farg, bredd) {   // som streck() i 006:s kritan-ritar
   const p = el('path', { d, fill: 'none', stroke: farg, 'stroke-width': bredd, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, parent);
   p.L = p.getTotalLength(); p.setAttribute('stroke-dasharray', `${p.L} ${p.L + 1}`);
@@ -260,8 +269,8 @@ async function kor(g) {
     // sanden rinner ut i en stråle och blir en liten hög på marken, och den reser sig igen; högen tonar bort i sista steget
     if (L.typ === 'hoppa') {
       const tt = t - T.liv[0], b = BANA.find(b => tt < b.t1) ?? BANA.at(-1), kb = del([b.t0, b.t1], tt), [sx, sy] = L.sand;
-      L.sandG ??= ritning.parentNode.insertBefore(el('g', { filter: 'url(#vax)' }), ritning);   // bakom och utanför ritning: ingen vit kant, sanden stannar där den kom, och hinken hoppar framför högen
-      const SAND = '#D9AE6A';   // sandfärgad krita
+      L.sandG ??= ritning.parentNode.insertBefore(el('g', { filter: 'url(#vax)' }), L.farg ? ritning.nextSibling : ritning);   // snö (farg) framför; sand bakom och utanför ritning: ingen vit kant, sanden stannar där den kom, och hinken hoppar framför högen
+      const SAND = L.farg ?? '#D9AE6A';   // sandfärgad krita (farg: snö för snögubben)
       let svg = BANA.slice(1).filter((b, i) => !b.hopp && BANA[i].hopp !== 'hall').flatMap(({ t0, dx0 }) => [-1.6, -0.9, -0.3, 0.3, 0.9, 1.6].map(v => {
         const u = tt - t0, upp = 640 - 90 * Math.abs(v), uMax = upp / 1400;   // sekunder sedan landningen; slut när den är nere i hinken
         return u < 0 || u > uMax ? '' : `<circle cx="${sx + r * dx0 + v * (30 + 200 * u)}" cy="${sy - upp * u + 1400 * u * u}"
@@ -346,6 +355,11 @@ async function kor(g) {
     if (L.typ === 'blinka') {
       const tt = t - T.liv[0], b = BANA.find(b => tt < b.t1) ?? BANA.at(-1), kb = del([b.t0, b.t1], tt), s = 0.1 * Math.sin(Math.PI * kb) ** 2;
       return { dx: 0, dy: s * ((g.mitt ?? [603, 950])[1] + 290 - L.mitt[1]), vrid: 4 * Math.sin(2 * Math.PI * kb), ben: 0, skala: 1 + s };
+    }
+    // falla: seglar lugnt ner och ut ur bild i pendelsvängar, som ett löv (liv.sek); lutar åt det håll den svänger
+    if (L.typ === 'falla') {
+      const s = Math.sin(3 * Math.PI * k) * clamp(k / 0.15);
+      return { dx: 160 * BRED * s, dy: 1300 * k * k, vrid: 14 * s, ben: 0 };
     }
     throw new Error(`liv.typ "${L.typ}" finns inte än; se gissa-teckningen/SKILL.md`);
   }
@@ -454,5 +468,5 @@ async function kor(g) {
   requestAnimationFrame(ruta);
 }
 
-window.gissa = { kor, spiral, sick, FARG, streck, DEFS, boil };   // streck och DEFS: ABC-provet (alfabet/abc-prov)
+window.gissa = { kor, spiral, sick, ruta, FARG, streck, DEFS, boil };   // streck och DEFS: ABC-provet (alfabet/abc-prov)
 })();

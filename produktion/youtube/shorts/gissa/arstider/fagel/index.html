@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – fågel</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+// Årstiderna, vår: en liten röd fågel från sidan (småfåglarnas röda, 043). Först en rund röd boll med en stjärt och två
+// tunna ben, och frågan kommer före näbben, vingen och ögat. Ritat i bildens px (fagel-rod-hel, utan öga: ögat ritas i kod
+// och blinkar). Sist skuttar fågeln fram, lyfter och flyger ut uppe till höger.
+const { sick, spiral, ruta, FARG: F } = gissa;
+const REK = 'assets/rekvisita/smafaglar/cut/fagel-rod-hel';
+const R = ruta(801, 689, [2, 2, 798, 686], 560);
+gissa.kor({
+  rost: 1, svar: 'En fågel!', saga: 'Fågeln säger pip.', lat: 'fagel-pip', latText: 'Pip pip', fragaFore: 'nabb',
+  en: { svar: 'A bird!', saga: 'The bird says tweet.', latText: 'Tweet tweet' },
+  bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala, oga: [...R.i1024(632, 237), 26] },
+  liv: { typ: 'flyga', ljud: 'vingflax', sek: 3.6 },
+  streck: [
+    ['kropp', R.pa('M210 330 C200 150 350 22 510 20 C660 18 742 120 742 280 C742 430 640 535 470 538 C320 540 215 470 210 330 Z'), F.svart, 16, 1.4],
+    ['rod', R.pa(sick(200, 750, 15, 545, R.steg)), '#D9483B', 30, 1.0, 'kropp'],
+    ['stjart', R.pa('M222 405 L60 465 C20 485 30 545 75 550 L240 495'), F.svart, 14, 0.6],
+    ['stjartfarg', R.pa(sick(25, 245, 400, 555, R.steg)), '#A8443A', 26, 0.4, 'stjart'],
+    ['ben1', R.pa('M415 540 L415 640 M395 645 L440 645'), F.gra, 10, 0.3],
+    ['ben2', R.pa('M510 545 L510 635 M495 640 L545 640'), F.gra, 10, 0.3],
+    ['nabb', R.pa('M740 160 L782 178 L740 196'), F.svart, 10, 0.3],
+    ['nabbfarg', R.pa(sick(735, 785, 155, 200, R.steg / 3)), F.gra, 14, 0.2, 'nabb'],
+    ['vinge', R.pa('M255 360 C270 280 420 230 495 245 C505 320 470 390 380 410 C320 415 250 400 255 360 Z'), F.svart, 12, 0.8],
+    ['vingfarg', R.pa(sick(245, 505, 230, 420, R.steg)), '#9E3A30', 26, 0.5, 'vinge'],
+    ['oga', R.pa(spiral(632, 237, 18)), F.svart, 10, 0.15],
+  ],
+});
+</script>

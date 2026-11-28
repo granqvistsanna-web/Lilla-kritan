@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – sol</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+// Årstiderna, sommar: en gul sol. Först en rund ring (en boll? ett äpple?), den fylls gul, och frågan kommer före strålarna.
+// Teckningen ritas i bildens egna px (sol-gul, kontur och strålar ur sol-gul-kontur.json), så den blir exakt bilden på svaret.
+// Sist tindrar solen två gånger och tonar bort.
+const { sick, ruta, FARG: F } = gissa;
+const REK = 'assets/rekvisita/sol-gul/cut/sol-gul';
+const K = await (await fetch('/' + REK + '-kontur.json')).json();
+const R = ruta(866, 869, [12, 12, 853, 856]);
+gissa.kor({
+  rost: 1, svar: 'En sol!', saga: 'Solen lyser.', lat: 'tindra', latText: 'Pling', fragaFore: 'str1',
+  en: { svar: 'A sun!', saga: 'The sun is shining.', latText: 'Ting' },
+  bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala },
+  liv: { typ: 'blinka', mitt: R.P(434, 435), bana: [[1.2, 0, 'glimt'], [1.2, 0], [1.2, 0, 'glimt']] },
+  streck: [
+    ['sol', R.pa(K.d), F.svart, 16, 1.4],
+    ['gul', R.pa(sick(160, 710, 160, 710, R.steg)), F.gul, 30, 1.0, 'sol'],
+    ...K.detaljer.map((d, i) => ['str' + (i + 1), R.pa(d), F.orange, 40, 0.25]),   // tolv strålar medsols från toppen
+  ],
+});
+</script>

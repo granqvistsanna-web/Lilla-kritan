@@ -225,3 +225,18 @@ Luckorna ligger i `produktion/youtube/shorts/jul/`. Kalendern (`jul/lucka.js`) h
 Lucka 2 (lammet leker tittut) använder tittut-seriens repliker i `assets/ljud/roster/tittut/`, inga nya.
 
 Ljudeffekter som redan finns och används: `swoosh` (in i och ut ur luckan), `ding` (luckan öppnas), `glimt` och `glitter` (stjärnan), `ba` och `ba-fniss` (lammet). Musiken är Gissas bädd, `assets/ljud/musik/abc-bad-lang.m4a`: ingen ny musik.
+
+## Årstiderna (2026-11-28)
+
+Åtta Shorts i `arstider/`, två per årstid. Bilderna är befintliga urklipp i `assets/rekvisita/` (teckningen ritas i bildens egna px med `gissa.ruta()`, så den blir exakt bilden). Alla ljudeffekter finns redan. Malin, Eleven v3, samma inställningar som ovan. Sparas som `svar.m4a` och `saga.m4a` i Shortens mapp.
+
+| Short | `svar.m4a` | `saga.m4a` | Lätet / livet |
+|---|---|---|---|
+| `arstider/snogubbe` | `[happy] En snögubbe!` | `[playful] Snögubben hoppar i snön.` | `sno-duns` / `hoppa` med snö |
+| `arstider/pulka` | `[happy] En pulka!` | `[warm] Pulkan åker i snön.` | `pulka-glid` / `kor` |
+| `arstider/blomma` | `[happy] En blomma!` | `[warm] Blomman dansar i vinden.` | `sus` / `gunga` kring foten |
+| `arstider/fagel` | `[happy] En fågel!` | `[playful] Fågeln säger pip.` | `fagel-pip` / `flyga`, `vingflax` |
+| `arstider/sol` | `[happy] En sol!` | `[warm] Solen lyser.` | `tindra` / `blinka`, `glimt` |
+| `arstider/glass` | `[happy] En glass!` | `[playful] Glassen är god.` | `mums` / skuttar ut (`ga`) |
+| `arstider/apple` | `[happy] Ett äpple!` | `[warm] Äpplet rullar.` | `apple-studs` / `studsa`, `rull` |
+| `arstider/lov` | `[happy] Ett löv!` | `[warm] Lövet faller.` | `prassel-lov` / `falla` |

@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – blomma</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+// Årstiderna, vår: en gul tulpan. Först en grön stjälk och två blad (gräs? en planta?), frågan kommer före konturen med
+// den gula koppen. Ritat i bildens px (tulpan-gul och dess kontur-fil). Sist dansar blomman i vinden kring sin fot och tonar bort.
+const { sick, ruta, FARG: F } = gissa;
+const REK = 'assets/rekvisita/tulpan-gul/cut/tulpan-gul';
+const K = await (await fetch('/' + REK + '-kontur.json')).json();
+const R = ruta(266, 461, [15, 15, 250, 445], 640), D = K.detaljer;
+const ALLA = ['stjalk', 'blad1', 'blad2', 'kontur', 'gul', 'gron', 'kronblad1', 'kronblad2'];
+gissa.kor({
+  rost: 5, svar: 'En blomma!', saga: 'Blomman dansar i vinden.', lat: 'sus', latText: 'Sus', fragaFore: 'kontur',
+  en: { svar: 'A flower!', saga: 'The flower dances in the wind.', latText: 'Whoosh' },
+  // hela bilden gungar (sving) kring foten, som teckningen
+  bild: { x: R.x, y: R.y, skala: R.skala, sving: [REK + '.png', R.i1024(134, 440)] },
+  liv: { typ: 'gunga', del: ALLA, vridpunkt: R.P(134, 440), sek: 4.5 },
+  streck: [
+    ['stjalk', R.pa(D[2]), F.gron, 18, 0.5],
+    ['blad1', R.pa(D[3]), F.gron, 18, 0.4],
+    ['blad2', R.pa(D[4]), F.gron, 18, 0.4],
+    ['kontur', R.pa(K.d), F.svart, 12, 1.8],
+    ['gul', R.pa(sick(10, 256, 10, 205, R.steg)), F.gul, 30, 0.8, 'kontur'],
+    ['gron', R.pa(sick(10, 256, 205, 450, R.steg)), F.gron, 30, 0.8, 'kontur'],
+    ['kronblad1', R.pa(D[0]), F.orange, 10, 0.25],
+    ['kronblad2', R.pa(D[1]), F.orange, 10, 0.25],
+  ],
+});
+</script>
