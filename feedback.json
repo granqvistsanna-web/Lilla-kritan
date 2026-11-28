@@ -12447,5 +12447,25 @@
   "at": 1795875610474,
   "render": "2026-11-28 15:16 (Feedback 28/11 omgång 3: öronen sitter fast när räven är ledsen, pyttelilla borste och mugg (tydligt för små), kranens topp inte avklippt, rad 9 i en lugn bild, blått runt munnen som räven slickar bort. Förhandsvisning (--snabb).)",
   "fixedAt": 1795876696982
+ },
+ "6vmizzqza5mx0hv4sr": {
+  "ep": "060",
+  "time": "0:55",
+  "sec": 55,
+  "tags": [],
+  "note": "a bit polish walking and jump on potty",
+  "fixed": false,
+  "at": 1795875433227,
+  "render": "2026-11-28 15:08 (Feedback 1:06: första Vänta inget än borttagen, kameran vid pottan höjd)"
+ },
+ "e3i2wgl615mx0jcpbt": {
+  "ep": "060",
+  "time": "0:55",
+  "sec": 55,
+  "tags": [],
+  "note": "remove bathroom water sound bg",
+  "fixed": false,
+  "at": 1795877932600,
+  "render": "2026-11-28 15:52 (Feedback 0:55: tre jämna skutt till pottan, luftpose i alla skutt)"
  }
 }
