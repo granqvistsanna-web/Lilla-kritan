@@ -13261,5 +13261,35 @@
   "at": 1795893547680,
   "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)",
   "fixedAt": 1795894012014
+ },
+ "k5uvnhuh0emx0mddqm": {
+  "ep": "060",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "better sound effect for rolling ball sounds like klot. better animation for vicka. more keep close crop for the first scene.",
+  "fixed": false,
+  "at": 1795883003085,
+  "render": "2026-11-28 16:18 (Feedback 0:55: skutten fria från bollen, landar sittande i pottan; badrumsljudet borta)"
+ },
+ "qi0ftprr7zmx0mfdne": {
+  "ep": "060",
+  "time": "3:03",
+  "sec": 183,
+  "tags": [],
+  "note": "polish tvätta",
+  "fixed": false,
+  "at": 1795883096281,
+  "render": "2026-11-28 16:18 (Feedback 0:55: skutten fria från bollen, landar sittande i pottan; badrumsljudet borta)"
+ },
+ "6cp7uw4tsbmx0stkpa": {
+  "ep": "060",
+  "time": "0:43",
+  "sec": 43,
+  "tags": [],
+  "note": "more fluid animation and motion for bunny",
+  "fixed": false,
+  "at": 1795893836302,
+  "render": "2026-11-28 18:34 (Förhandsvisning (--snabb): lättare rullljud (plastboll), vicket med fötterna kvar, lekscenen i halvnära, tvätta med skum och bubblor)"
  }
 }
