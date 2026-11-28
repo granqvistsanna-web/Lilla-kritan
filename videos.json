@@ -1970,5 +1970,13 @@
   "file": "produktion/youtube/shorts/gissa/bokstaver/drake/drake-liggande.mp4",
   "status": "granska",
   "name": "Gissa teckningen D – drake (liggande)"
+ },
+ "G-eka": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/G-eka-1128-1828.mp4",
+  "duration": 28.0,
+  "rendered": "2026-11-28 18:29",
+  "file": "produktion/youtube/shorts/gissa/bokstaver/eka/eka-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa teckningen E – eka (liggande)"
  }
 }
