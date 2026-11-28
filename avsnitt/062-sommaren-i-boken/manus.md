@@ -265,3 +265,21 @@ Båda tillsammans gör filmen ca 35 s längre (2:48 → ca 3:25). Ingen ny musik
 **Värmen i tre steg (Sanna 2026-11-28):** *"make the summer heat impact feel bigger … skönt i solen, oj nu blev det lite varmt, grodan svettas, oj då, det vore skönt med något svalkande"*. Raderna 06–07b är omskrivna: skönt (bara varmt ljus, grodan blundar), lite varmt (ljuset blir hett och orange, två värmestreck), svettas (fyra streck, svett, fläktar sig), något svalkande (grodan tittar bort mot gräset, sedan ritar kritan glassen). Det heta ljuset svalnar när grodan plaskar i dammen. Replikerna 10, 11, 12 och 13 används inte längre. Nya repliker 58–63 i `rost-5.txt` (tagning 5, inspelad 2026-11-28, `produktion/ljud-original/roster/062/malin-tagning-5.mp3`).
 
 **Runda 8 (Sanna 2026-11-28):** *"oj is too dramatic"*, *"maybe just remove oj nu blev det lite varmt"*. Rad 06b och replik 60 utgår. Replik 61 används utan "Oj då!" (`64-grodan-svettas.m4a`, klippt i pausen, ingen ny tagning). Värmen kommer nu lugnt i rad 07: varmt ljus, värmestreck och röda kinder, sedan svetten på "svettas".
+
+**Runda 12 (Sannas feedback 2026-11-28):** Rad 06–07b säger nu hela värmen utan ledande frågor: *"Grodan solar sig. Så skönt!"* … *"Oj då. Grodan svettas. Blev det lite för varmt i solen?"* … *"Hmm … det vore skönt med något svalkande."* Glassen ritas utan rån. Rad 14: grodan doppar en tå före *"Ska du svalka dig i dammen?"*. Rad 15: två knäböj och en djup huka före hoppet. Gnistorna sitter på blommorna och kameran går närmare. Ny rad 21b (favoriten). 22b: grodan gräver en skopa före *"Ska du bygga ett sandslott?"*, fyra och tre skopor i 22c och 22f, kritan ritar slottet i 4,3 s (22g). Nya rader 23b och 23c (vila, sov gott). Solens strålar rör sig. Ögonen byter direkt mellan öppna och slutna (3:26: de tonades, så mörka ögon syntes igenom). Scenen är 4:30.
+
+Nya repliker 65–75 i `rost-6.txt` (tagning 6, ElevenLabs **v4**, `produktion/ljud-original/roster/062/malin-tagning-6.mp3`); replikerna i 06–07b ersätter 58–64:
+
+```
+65-grodan-solar-sig  [happy] Grodan solar sig.
+66-sa-skont  [happy sigh] Så skönt!
+67-oj-da-svettas  [gently] Oj då. Grodan svettas.
+68-lite-for-varmt  [curious] Blev det lite för varmt i solen?
+69-hmm-svalkande  [thoughtful] Hmm … det vore skönt med något svalkande.
+70-vilken-favorit  [curious] Vilken är din favorit, grodan?
+71-den-gula  [warmly] Den gula? Ja, den är fin.
+72-lika-fina  [giggles] Jag tycker alla är lika fina, faktiskt.
+73-vad-sa-du-vila  [curious] Vad sa du, grodan? Vill du vila nu?
+74-lang-dag  [warmly] Ja, det har varit en lång dag. Bra idé!
+75-sov-gott  [softly] Ha det så bra, grodan. Sov gott!
+```

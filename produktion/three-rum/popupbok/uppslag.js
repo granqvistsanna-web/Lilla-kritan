@@ -139,6 +139,15 @@ export function fallning(satt, OPPNA, STANG, { ner: [n0, nd] = [0.3, 0.5], parm 
   };
 }
 
+// ögonen byter direkt mellan öppna och slutna (Sanna 2026-11-28, 062 3:26: "hint of dark eyes"): riggarnas sov tonas mot ögat, och locket visar
+// en mörk strimma halvvägs. Blinkningen blir u-bågen i stället. Sist i figurens ansikte: return [renaOgon(BL, f, t), p]
+export function renaOgon(BL, f, t, gladTonas = false) {   // gladTonas: riggar som tonar även bågen (musen, grodan)
+  const skarp = k => +(k > 0.5), lista = Array.isArray(f.sov);
+  f = { ...f, sov: lista ? f.sov.map(skarp) : skarp(f.sov || 0), glad: gladTonas ? f.glad.map(skarp) : f.glad };
+  const g = BL(f, t), blink = g.lock.some((l, i) => l > f.lock[i] + 0.05 && l > 0.3);
+  return { ...g, lock: f.lock, sov: blink ? (lista ? [1, 1] : 1) : f.sov };
+}
+
 // ---- figuren: v2-riggen ritad i #kort varje bildruta och lagd som textur på ett kort ----
 // Avsnittet skapar riggen (L = await v2rigg(…), G = L.figur(512, fot, 1, $('figurer'))), lägger in sitt eget i G (saker i handen,
 // kläder, masker) och anropar sedan figurKort. hojd: figurens höjd i världen från topp till fot (riggens px). Efteråt: L.rita(G, …).

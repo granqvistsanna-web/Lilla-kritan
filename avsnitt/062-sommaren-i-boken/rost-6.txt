@@ -1,0 +1,11 @@
+65-grodan-solar-sig  [happy] Grodan solar sig.
+66-sa-skont  [happy sigh] Så skönt!
+67-oj-da-svettas  [gently] Oj då. Grodan svettas.
+68-lite-for-varmt  [curious] Blev det lite för varmt i solen?
+69-hmm-svalkande  [thoughtful] Hmm … det vore skönt med något svalkande.
+70-vilken-favorit  [curious] Vilken är din favorit, grodan?
+71-den-gula  [warmly] Den gula? Ja, den är fin.
+72-lika-fina  [giggles] Jag tycker alla är lika fina, faktiskt.
+73-vad-sa-du-vila  [curious] Vad sa du, grodan? Vill du vila nu?
+74-lang-dag  [warmly] Ja, det har varit en lång dag. Bra idé!
+75-sov-gott  [softly] Ha det så bra, grodan. Sov gott!
