@@ -1717,9 +1717,9 @@
   "name": "Räven plockar blåbär"
  },
  "062": {
-  "duration": 232.8,
-  "rendered": "2026-11-28 15:05 (utan Lilla Kritan-introt, börjar med boken (gamla solen; nya solen, större stenar och vita blommor i grupp kommer i nästa rendering))",
-  "file": "avsnitt/062-sommaren-i-boken/film/avsnitt-062.mp4",
+  "duration": 227.3,
+  "rendered": "2026-11-28 15:21 (runda 8: utan Oj-repliken, glassen fälls inte upp, sten och vita blommor bakom dammen, grodan går till blommorna, närbild per färg, hinktorn som kritan puffar till slott (förhandsvisning --snabb))",
+  "file": "avsnitt/062-sommaren-i-boken/film/avsnitt-062-prov.mp4",
   "status": "granska",
   "name": "062 Sommaren i boken",
   "stills": [
@@ -1736,7 +1736,7 @@
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/062-1127-1456-3.jpg"
    }
   ],
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/062-1128-1505.mp4"
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/062-1128-1520.mp4"
  },
  "ABC-SH-a1": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-SH-a1-1127-1518.mp4",
