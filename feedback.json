@@ -11971,5 +11971,75 @@
   "at": 1795856667988,
   "render": "2026-11-28 09:12 (slutrendering (lokalt) med logotyp och prenumerera, alla djup-QA-fynd rättade, 4:02)",
   "fixedAt": 1795862875714
+ },
+ "jeullavo61mx0cveqh": {
+  "ep": "060",
+  "time": "1:12",
+  "sec": 72,
+  "tags": [],
+  "note": "polish feet I still see old rig feet moving and new feet dont move at all",
+  "fixed": false,
+  "at": 1795867048025,
+  "render": "2026-11-28 12:50"
+ },
+ "8gliz82o4smx0cw5o0": {
+  "ep": "060",
+  "time": "1:00",
+  "sec": 60,
+  "tags": [],
+  "note": "make toapapper moe visable, not hide behind toilet can sit on a pall, draw in code",
+  "fixed": false,
+  "at": 1795867082928,
+  "render": "2026-11-28 12:50"
+ },
+ "vqkbdrit7wmx0cwjha": {
+  "ep": "060",
+  "time": "1:38",
+  "sec": 98,
+  "tags": [],
+  "note": "remove the little round hands on book",
+  "fixed": false,
+  "at": 1795867100830,
+  "render": "2026-11-28 12:50"
+ },
+ "7sm89xtnlcmx0cwnxf": {
+  "ep": "060",
+  "time": "1:38",
+  "sec": 98,
+  "tags": [],
+  "note": "polish inside book",
+  "fixed": false,
+  "at": 1795867106595,
+  "render": "2026-11-28 12:50"
+ },
+ "mybeg54a7omx0cx080": {
+  "ep": "060",
+  "time": "2:02",
+  "sec": 122,
+  "tags": [],
+  "note": "no shaking please and add pea sound",
+  "fixed": false,
+  "at": 1795867122528,
+  "render": "2026-11-28 12:50"
+ },
+ "r1zjwhbfi1mx0cxwff": {
+  "ep": "060",
+  "time": "3:09",
+  "sec": 189,
+  "tags": [],
+  "note": "this needs polish, looks super odd",
+  "fixed": false,
+  "at": 1795867164267,
+  "render": "2026-11-28 12:50"
+ },
+ "47sohhrvl7mx0cz9iw": {
+  "ep": "060",
+  "time": "2:52",
+  "sec": 172,
+  "tags": [],
+  "note": "place back potty in middle so star scene is potty in middle",
+  "fixed": false,
+  "at": 1795867227896,
+  "render": "2026-11-28 12:50"
  }
 }
