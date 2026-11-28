@@ -1938,5 +1938,13 @@
   "file": "produktion/youtube/shorts/gissa/arstider/glass/glass-staende.mp4",
   "status": "granska",
   "name": "Gissa årstider: glass"
+ },
+ "GA-apple": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/GA-apple-1128-1725.mp4",
+  "duration": 18.8,
+  "rendered": "2026-11-28 17:25",
+  "file": "produktion/youtube/shorts/gissa/arstider/apple/apple-staende.mp4",
+  "status": "granska",
+  "name": "Gissa årstider: äpple"
  }
 }
