@@ -13546,9 +13546,10 @@
   "sec": 199,
   "tags": [],
   "note": "better transitions of dancing characters in and out here",
-  "fixed": false,
+  "fixed": true,
   "at": 1795897294182,
-  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)"
+  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)",
+  "fixedAt": 1795900529398
  },
  "z5itjeg8phmx0uvyg6": {
   "ep": "006",
