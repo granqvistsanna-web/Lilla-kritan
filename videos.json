@@ -1946,5 +1946,13 @@
   "file": "produktion/youtube/shorts/gissa/arstider/apple/apple-staende.mp4",
   "status": "granska",
   "name": "Gissa årstider: äpple"
+ },
+ "G-ankunge": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/G-ankunge-1128-1828.mp4",
+  "duration": 26.4,
+  "rendered": "2026-11-28 18:28",
+  "file": "produktion/youtube/shorts/gissa/bokstaver/ankunge/ankunge-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa teckningen A – ankunge (liggande)"
  }
 }
