@@ -1450,9 +1450,11 @@
   "duration": 215.6,
   "rendered": "2026-11-27 14:19 (--snabb QA 27/11: ritintrot ritas nu med kritan-ritar.js (kontur + mitten och kronbladens skarvar, fylls inifrån på \"En blomma!\"), krita-ritar-ljud i st.f. skrrrt; irisslutet: 3D-dörren stänger över ballongen, inget svart; nya 3D-introt (tindra). Bara ritintrot omrenderat, resten av 019 som 25/11. Inte slutrenderad.)",
   "file": "produktion/youtube/shorts/jul/18-rosa-sangen/18-rosa-sangen.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Rosa sången",
-  "approved": 1795786491821
+  "approved": 1795786491821,
+  "publish": "2026-12-21 05:00",
+  "youtube": "https://youtu.be/McA6p__W26U"
  },
  "J11": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J11-1127-1024.mp4",
