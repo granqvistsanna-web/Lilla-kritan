@@ -13594,5 +13594,15 @@
   "at": 1795863326087,
   "render": "2026-11-28 08:09 (slutrendering (molnet) med logotyp och prenumerera, alla djup-QA-fynd rättade, 3:53)",
   "fixedAt": 1795901115996
+ },
+ "8uce1qscp3mx0x3a64": {
+  "ep": "055",
+  "time": "2:18",
+  "sec": 138,
+  "tags": [],
+  "note": "make ut more visable toothpaste like standing next to cup",
+  "fixed": false,
+  "at": 1795901007676,
+  "render": "2026-11-28 21:47 (omgång 6: tre färger (lagom röd), ingen borste mot huvudet, platt liggande borste)"
  }
 }
