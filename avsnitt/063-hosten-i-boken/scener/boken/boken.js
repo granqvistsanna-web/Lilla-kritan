@@ -11,7 +11,7 @@ import { halsduk, halsdukPa } from '/avsnitt/063-hosten-i-boken/prov/halsduk/hal
 // Luftigare uppslag (Sanna 28/11 "clean up höst too", samma recept som 062 och 065): inga granar, två gula lövträd ut mot sidorna
 // som ramar (det bakom högen flyttat ut till höger) med en sten vid foten, eken × 0,85 på samma plats (dess händelser oförändrade), lövhögen
 // × 0,8, räven × 0,9, sakerna × 0,85, ekollonen mindre och förskjutna, kameran lite längre bort
-const LUFT = !(new URLSearchParams(location.search).get('prov') || '').includes('f');   // gäller (Sanna 28/11 "Yes, make default"); ?prov=f visar det gamla
+const LUFT = (new URLSearchParams(location.search).get('prov') || '') !== 'gammal';   // gäller (Sanna 28/11 "Yes, make default"); ?prov=gammal visar det gamla
 const L85 = LUFT ? 0.85 : 1, KDRAG = LUFT ? 1.065 : 1;
 
 // ---- raderna ----
