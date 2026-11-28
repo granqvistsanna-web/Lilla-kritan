@@ -53,10 +53,11 @@
   "duration": 220.5,
   "file": "avsnitt/014-grona-traktorn/film/avsnitt-014-v2-grovklipp.mp4",
   "rendered": "2026-11-27 14:08 (Feedback 27/11: Fia i stället för humlan med ett mjukt varv (0:38), starkare blå himmel som blir grön i refrängerna (0:56), grodans hopp på sångens 'hopp' (1:08), trafikljuset växer mjukt upp ur marken (1:09). --snabb.)",
-  "status": "granska",
+  "status": "klar",
   "youtube": "https://youtu.be/t9DABoy7yw4",
   "name": "Gröna sången",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/014-1127-1408.mp4"
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/014-1127-1408.mp4",
+  "approved": 1795785220318
  },
  "015": {
   "duration": 89.5,
@@ -1045,7 +1046,7 @@
   "duration": 272.8,
   "file": "produktion/youtube/shorts/jul/20-kaninen-aker-pulka/20-kaninen-aker-pulka.mp4",
   "rendered": "2026-11-27 11:20 (slutrendering 27/11)",
-  "status": "granska",
+  "status": "klar",
   "stills": [
    {
     "label": "0:38",
@@ -1074,7 +1075,8 @@
   ],
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J01-1127-1119.mp4",
   "videoId": "d9317d5aeafb90b0249f9fa3fd410530",
-  "name": "Kaninen åker pulka"
+  "name": "Kaninen åker pulka",
+  "approved": 1795781467033
  },
  "JP-bjornen-fyra-ljus-bg": {
   "layout": "rader",
@@ -1374,20 +1376,22 @@
   "name": "Jul (parkerad): Hunden snögubbe – bakgrund"
  },
  "J06": {
-  "status": "granska",
+  "status": "klar",
   "name": "Katten hittar julklappar",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J06-1127-1207.mp4",
   "duration": 255.3,
   "rendered": "2026-11-27 12:07 (slutrendering 27/11)",
-  "file": "produktion/youtube/shorts/jul/06-katten-hittar-julklappar/06-katten-hittar-julklappar.mp4"
+  "file": "produktion/youtube/shorts/jul/06-katten-hittar-julklappar/06-katten-hittar-julklappar.mp4",
+  "approved": 1795780614078
  },
  "J03": {
-  "status": "granska",
+  "status": "klar",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J03-1127-1118.mp4",
   "duration": 239.7,
   "rendered": "2026-11-27 11:19 (slutrendering 27/11)",
   "file": "produktion/youtube/shorts/jul/21-leoparden-gar-och-lagger-sig/21-leoparden-gar-och-lagger-sig.mp4",
-  "name": "Leoparden går och lägger sig"
+  "name": "Leoparden går och lägger sig",
+  "approved": 1795781537502
  },
  "J12": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J12-1128-1156.mp4",
@@ -1410,16 +1414,18 @@
   "duration": 218.4,
   "rendered": "2026-11-27 18:15 (Nya Gröna sången (014 v2, slutrenderad): Fia, starkare blå himmel som blir grön, grodans hopp och trafikljuset. 3D-dörren och irisslutet som förut: dörren stänger över traktorn.)",
   "file": "produktion/youtube/shorts/jul/13-grona-sangen/13-grona-sangen.mp4",
-  "status": "granska",
-  "name": "Gröna sången"
+  "status": "klar",
+  "name": "Gröna sången",
+  "approved": 1795804294729
  },
  "J10": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J10-1127-0939.mp4",
   "duration": 127.4,
   "rendered": "2026-11-27 09:40 (slutrendering 27/11)",
   "file": "produktion/youtube/shorts/jul/10-tre-pussel-till/10-tre-pussel-till.mp4",
-  "status": "granska",
-  "name": "Tre pussel till"
+  "status": "klar",
+  "name": "Tre pussel till",
+  "approved": 1795769794168
  },
  "J18": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J18-1127-1707.mp4",
@@ -1434,8 +1440,9 @@
   "duration": 215.6,
   "rendered": "2026-11-27 14:19 (--snabb QA 27/11: ritintrot ritas nu med kritan-ritar.js (kontur + mitten och kronbladens skarvar, fylls inifrån på \"En blomma!\"), krita-ritar-ljud i st.f. skrrrt; irisslutet: 3D-dörren stänger över ballongen, inget svart; nya 3D-introt (tindra). Bara ritintrot omrenderat, resten av 019 som 25/11. Inte slutrenderad.)",
   "file": "produktion/youtube/shorts/jul/18-rosa-sangen/18-rosa-sangen.mp4",
-  "status": "granska",
-  "name": "Rosa sången"
+  "status": "klar",
+  "name": "Rosa sången",
+  "approved": 1795786491821
  },
  "J11": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J11-1127-1024.mp4",
@@ -1450,8 +1457,9 @@
   "duration": 161.2,
   "rendered": "2026-11-27 11:07 (slutrendering 27/11)",
   "file": "produktion/youtube/shorts/jul/11-roda-sangen/11-roda-sangen.mp4",
-  "status": "granska",
-  "name": "Röda sången"
+  "status": "klar",
+  "name": "Röda sången",
+  "approved": 1795781471617
  },
  "J08": {
   "rendered": "2026-11-27 18:06 (slutrendering 27/11: katten bär påsen och kvistarna, kritan flyger ut i helbilden, klappen som i 053, moroten i bild)",
@@ -1466,16 +1474,18 @@
   "duration": 234.8,
   "rendered": "2026-11-27 11:29 (irisslutet 27/11: dörren stänger över scenen, inget svart)",
   "file": "produktion/youtube/shorts/jul/09-kaninen-badar-varmt/09-kaninen-badar-varmt.mp4",
-  "status": "granska",
-  "name": "Kaninen badar varmt"
+  "status": "klar",
+  "name": "Kaninen badar varmt",
+  "approved": 1795781457119
  },
  "J15": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J15-1127-1128.mp4",
   "duration": 244.2,
   "rendered": "2026-11-27 11:29 (slutrendering 27/11)",
   "file": "produktion/youtube/shorts/jul/15-lammet-bakar-pepparkakor/15-lammet-bakar-pepparkakor.mp4",
-  "status": "granska",
-  "name": "Lammet bakar pepparkakor"
+  "status": "klar",
+  "name": "Lammet bakar pepparkakor",
+  "approved": 1795781461497
  },
  "J16": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J16-1127-1730.mp4",
@@ -1713,8 +1723,9 @@
   "duration": 187.9,
   "rendered": "2026-11-27 20:19 (Rättat 27/11: bären som rullar iväg syns (större, långsammare, kameran visar marken); räven plockar varje bär med tassen på lilla och stora busken (tre per buske, ett per plocka); blått utsmetat på nos och alla tänder)",
   "file": "avsnitt/059-raven-plockar-blabar/scener/skogen/skogen.mp4",
-  "status": "granska",
-  "name": "Räven plockar blåbär"
+  "status": "klar",
+  "name": "Räven plockar blåbär",
+  "approved": 1795809521253
  },
  "062": {
   "duration": 228.2,
