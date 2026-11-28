@@ -1906,5 +1906,13 @@
   "file": "produktion/youtube/shorts/gissa/arstider/snogubbe/snogubbe-staende.mp4",
   "status": "granska",
   "name": "Gissa årstider: snögubbe"
+ },
+ "GA-pulka": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/GA-pulka-1128-1725.mp4",
+  "duration": 20.5,
+  "rendered": "2026-11-28 17:25",
+  "file": "produktion/youtube/shorts/gissa/arstider/pulka/pulka-staende.mp4",
+  "status": "granska",
+  "name": "Gissa årstider: pulka"
  }
 }
