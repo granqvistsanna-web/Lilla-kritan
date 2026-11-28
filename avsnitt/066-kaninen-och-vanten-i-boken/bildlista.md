@@ -29,7 +29,7 @@
 
 ## Pulkabacken
 
-`kod/pulkabacke.js` bygger en liten backe med en kritmålad, böjd pappersfront och en verklig snöig ovansida. Pulka och kanin följer samma höjdfunktion, och två medspår växer fram bakom dem. Backen står på vänster del av sidan och planar ut före trädet. Den ersätter inte de stående kullarna i bakgrunden.
+`kod/pulkabacke.js` bygger en bred, rundad snökulle som är en del av marken. Uppgången till vänster och den längre åksidan möts i en mjuk krönkurva; hela ytan rundas också i djupled, och foten tonar in i snömarken. Ingen plan eller lodrät rampfront finns kvar. Pulka och kanin följer samma höjdfunktion, och två medspår växer fram bakom dem. Backen står på vänster del av sidan och planar ut före trädet. Den ersätter inte de stående kullarna i bakgrunden. En liten bula nära åksidans slut ger en lätt knyck som får vanten att lossna. Kaninen går uppför vänstersidan och följer dess höjdkurva. Kaninen sitter över den målade sitsens mitt, stövelsulorna hålls mot sitsens ovansida och kaninen lutar med pulkan.
 
 ## Förgrund och väder
 
@@ -43,3 +43,7 @@
 Stillbilder har renderats i den riktiga boken för entré, pulkåkning, vanten på grenen, pallen, drickandet och fågelns fika. De finns under `scener/boken/stills/` (gitignorerade som projektets andra renderade stillbilder). Rörelseprovet är ett arbetsprov: vantens överlämning till tassen, koppens tvåhandsgrepp och de sista kamerautsiktarna behöver fortsatt puts och Sannas granskning.
 
 Inga nya bilder har genererats och inga delade motorfiler eller filer i 064 har ändrats för 066.
+
+## Senaste putsningen, 2026-11-29
+
+Fyra mindre snöträd står längs den bakre åsens profil, med rötterna förankrade i åsen. Den gemensamma gula boksolen står lågt över snökullarna och är fri från molnen. Kaninens underliggande nakna fötter döljs under stövlarna, som i 039. Stillbilder kontrollerar gång uppför kullen, den centrerade sittställningen och sulornas kontakt genom åket.

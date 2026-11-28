@@ -4,7 +4,7 @@ import { SIDA, duk, tex } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, v3, rader, scenen, kontur, vik, stall, PARM, SLUTET, fallning, figurKort, vink, kritan, ljuset, djupskarpa, kamera,
   starta, mjuk, bump, lerp, dataUrl, djup } from '/produktion/three-rum/popupbok/uppslag.js';
 import { FH, PLATS, KVIST, SRC, backeY, byggUppslaget } from '../../storyboard/uppslaget.js';
-import { backeLutning } from '../../kod/pulkabacke.js';
+import { backeLutning, BUMP_X } from '../../kod/pulkabacke.js';
 
 const RD=rader(await import('../../storyboard/rader.mjs')), {RAD,S,LN,MAL,SVAR,DURATION,rad,ROSTMAPP,MATTA}=RD;
 const SC=scenen(), {scen,cam}=SC, U=await byggUppslaget(scen);
@@ -24,14 +24,15 @@ for(const img of [...G.querySelectorAll('image.arm-l,image.arm-l2,image.arm-r,im
 }
 const KL='/avsnitt/039-kaninen-aker-pulka/klader-lager/';
 for(const img of [...G.querySelectorAll('image.leg-l,image.leg-r')]){const cl=img.getAttribute('class'),n=cl.endsWith('l')?'l':'r',g=document.createElementNS('http://www.w3.org/2000/svg','g');
-  g.setAttribute('class',cl);img.setAttribute('class','klatt-ben');img.replaceWith(g);g.appendChild(img);
-  g.insertAdjacentHTML('beforeend',`<image href="${KL}byxa-${n}.png" width="1024" height="1024"/><image href="${KL}stovel-${n}.png" width="1024" height="1024"/>`);}
+  g.setAttribute('class',cl);img.setAttribute('class','klatt-ben');img.setAttribute('display','none');img.replaceWith(g);g.appendChild(img);
+  g.insertAdjacentHTML('beforeend',`<image href="${KL}byxa-${n}.png" width="1024" height="1024"/><image class="stovel-${n}" href="${KL}stovel-${n}.png" width="1024" height="1024"/>`);}
 G.querySelector('.mage').insertAdjacentHTML('afterend',`<image href="${KL}overall-kropp.png" width="1024" height="1024"/><image href="${KL}pannband.png" width="1024" height="1024"/>`);
 // Muggens grepp och läppkontakt använder motorns beprövade sak- och drickrörelser.
 const cup=L.sakBild(U.muggBild,U.muggI.width,U.muggI.height,{grepp:[705,330],greppFram:[40,360],fot:[300,640],skala:0.27,folj:0,kant:7,mun:[300,62]});
 cup.svg+='<g class="choklad-anga" fill="none" stroke="#EDF3F8" stroke-width="14" stroke-linecap="round"><path d="M230 10 Q194 -30 232 -70 Q265 -106 231 -142"/><path d="M370 0 Q407 -40 371 -82 Q340 -117 369 -158"/></g>';
 L.sakIn(G,cup);
-const FIG=await figurKort(scen,cam,L,G,{fot:FOT,topp:31,hojd:FH}), {m:kanin,BL,nick,fig2varld}=FIG;
+const FIG=await figurKort(scen,cam,L,G,{fot:FOT,topp:31,hojd:FH}), {m:kanin,BL,nick}=FIG;
+const fig2varld=([x,y])=>{kanin.updateMatrixWorld(true);return kanin.localToWorld(v3((x-512)*E,(FOT-y)*E,0.01));};
 L.rita(G,L.NEUTRAL,L.POSE0);
 ljuset(scen,{himmel:['#F3F8FF','#C7D9EB',2.1],sol:['#FFFAF2',2.0]});
 const DOF=djupskarpa(SC), OPPNA=s(3), STANG=S('slut');
@@ -71,24 +72,27 @@ const TUSS=U.kort(await (await import('/produktion/three-rum/popupbok/uppslag.js
 const STEAM=Array.from({length:2},(_,i)=>{const points=Array.from({length:19},(_,j)=>v3(Math.sin(j/18*8+i)*0.004, j/18*0.055,0));
   const f=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color:'#E5EDF5',transparent:true,opacity:0.65}));scen.add(f);return f;});
 
-const rideA=m(16)+1.98, rideB=s(19)-0.25, lose=m(18)+0.55, land=lose+0.85;
+function invMjuk(v){let a=0,b=1;for(let i=0;i<24;i++){const c=(a+b)/2;if(mjuk(c)<v)a=c;else b=c;}return (a+b)/2;}
+const rideA=m(16)+1.98,rideB=s(19)-0.25,lose=rideA+(rideB-rideA)*invMjuk((BUMP_X+0.84)/0.76),land=lose+0.85;
 const handoff=m(40)+0.35, restored=m(46)+0.35, sitFika=s(51)+3.2, cupIn=m(59)-0.15, cupDown=s(68)-0.4;
 function pulkaPos(t){const q=e(t,rideA,rideB);return v3(lerp(-0.84,-0.08,q),SIDA+backeY(lerp(-0.84,-0.08,q)),0.35);}
+function sittPunkt(t){const p=pulkaPos(t),a=t<rideB?backeLutning(p.x):0,x=U.SITS.x,y=U.SITS.y-48*E;return v3(p.x+x*Math.cos(a)-y*Math.sin(a),p.y+x*Math.sin(a)+y*Math.cos(a),p.z+0.015);}
+const SEAT_START=sittPunkt(0).toArray(),SEAT_END=sittPunkt(rideB+1).toArray();
 // Kontinuerlig gång och trappsteg i världsenheter. Fötterna landar på de målade stegytorna.
 const paths=[
-  [s(5)-0.3,s(5)+1.7,[-1.25,SIDA+backeY(-1.25),0.30],[-1.01,SIDA+backeY(-1.01),0.30],true],
-  [s(14),s(14)+1.3,[-1.01,SIDA+backeY(-1.01),0.30],[-0.91,SIDA+backeY(-0.84)+0.055,0.365],false],
-  [s(19)-0.1,s(19)+1.4,[-0.15,SIDA+0.055,0.365],[0.07,SIDA,0.37],false],
+  [s(5)-0.3,s(5)+2.6,[-1.55,SIDA+backeY(-1.55),0.35],[-1.01,SIDA+backeY(-1.01),0.30],true],
+  [s(14),s(14)+1.3,[-1.01,SIDA+backeY(-1.01),0.30],SEAT_START,false],
+  [s(19)-0.1,s(19)+1.4,SEAT_END,[0.07,SIDA,0.37],false],
   [s(28),s(29)-0.1,[0.07,SIDA,0.37],[0.37,SIDA,0.29],true],
   [s(38),s(38)+1.2,[0.37,SIDA,0.29],[0.25,SIDA+0.068,0.29],false],
   [s(39),s(39)+1.2,[0.25,SIDA+0.068,0.29],[0.36,SIDA+0.14,0.29],false],
   [s(45),s(45)+1.0,[0.36,SIDA+0.14,0.29],[0.25,SIDA+0.068,0.29],false],
   [s(45)+1.2,s(45)+2.2,[0.25,SIDA+0.068,0.29],[0.16,SIDA,0.36],false],
   [s(51),s(51)+2.4,[0.16,SIDA,0.36],[-0.20,SIDA,0.37],true],
-  [s(51)+2.6,sitFika,[-0.20,SIDA,0.37],[-0.15,SIDA+0.055,0.365],false],
+  [s(51)+2.6,sitFika,[-0.20,SIDA,0.37],SEAT_END,false],
 ];
-function bodyPos(t){if(t>=rideA&&t<s(19)-0.1){const p=pulkaPos(t);p.x-=0.07;p.y+=0.055;p.z+=0.015;return p;}
-  let p=v3(-1.25,SIDA+backeY(-1.25),0.30);for(const [a,b,f,g,walk] of paths){if(t<a)break;const u=e(t,a,b);p=v3(...f).lerp(v3(...g),u);if(!walk)p.y+=Math.sin(Math.PI*u)*0.018;}return p;}
+function bodyPos(t){if(t>=rideA&&t<s(19)-0.1)return sittPunkt(t);
+  let p=v3(-1.55,SIDA+backeY(-1.55),0.35);for(const [a,b,f,g,walk] of paths){if(t<a)break;const u=e(t,a,b);p=v3(...f).lerp(v3(...g),u);if(walk&&a<s(6))p.y=SIDA+backeY(p.x);if(!walk)p.y+=Math.sin(Math.PI*u)*0.018;}return p;}
 function rawPose(t){const n=+rad(t).id||76;let f=L.blanda('neutral','glad',0.9),p={...L.POSE0,armar:[-25,-25],fram:[0,0]};
   for(const [a,b,x,y,walk] of paths)if(walk&&t>a&&t<b){const dist=Math.abs(y[0]-x[0]),u=e(t,a,b),phase=u*dist/0.055;
     const fp=L.steg(phase,Math.min(1,gate(t,a,b)*1.4),Math.sign(y[0]-x[0]));f=fp[0];p=fp[1];}
@@ -113,6 +117,7 @@ function rawPose(t){const n=+rad(t).id||76;let f=L.blanda('neutral','glad',0.9),
     p.armar=[p.armar[0],-124];p.fram=[p.fram[0],1];
   }
   if(n===64||n===65||n===67)f={...f,titt:[16,-8]};
+  const knyck=gate(t,lose-0.38,lose+0.65);if(knyck>0){p.luta=(p.luta||0)+2.4*Math.sin((t-lose)*7)*knyck;f=L.blanda(f,'forvanad',0.6*knyck);}
   const live=L.vila(f,p,t);f=live[0];p=live[1];p.strack=(p.strack||0)+0.006*Math.sin(t*2.4);
   return [f,p];
 }
@@ -127,7 +132,7 @@ async function bildruta(t){
   MOLN.forEach(o=>{o.m.position.x=o.x+0.025*Math.sin(t*0.06+o.n*2);});
   const pp=pulkaPos(t);PULKA.m.position.copy(pp);PULKA.y=pp.y;PULKA.m.visible=t>=DRAW.pulka.fyll[1]-0.1;
   vik(PULKA,FALL.e(PULKA,t,1)); PULKA.m.rotation.z=t<rideB?backeLutning(pp.x):0;
-  U.BACKEN.tracks.forEach(track=>track.geometry.setDrawRange(0,Math.round(90*e(t,rideA,rideB))));
+  U.BACKEN.tracks.forEach(track=>track.geometry.setDrawRange(0,Math.round(110*e(t,rideA,rideB))));
   if(PULKA.flik){PULKA.flik.visible=PULKA.m.visible&&t<STANG;PULKA.flik.position.set(pp.x,pp.y+0.001,pp.z+0.007);}
   for(const name of ['pall','mugg','mat']){const D=DRAW[name],K=D.k;K.m.visible=t>D.fyll[1]-0.05;vik(K,FALL.e(K,t,1));
     if(K.flik)K.flik.visible=K.m.visible&&t<STANG;}
@@ -139,7 +144,16 @@ async function bildruta(t){
   if(t>=STANG)vik(MAT,FALL.e(MAT,t,1));
 
   kanin.position.copy(bodyPos(t));FIG.y=kanin.position.y;vik(FIG,FALL.e(FIG,t,1));kanin.visible=t>=FIG.upp;
+  const sitter=(t>s(14)&&t<s(19)-0.1)||t>sitFika;
+  kanin.rotation.z=sitter&&t<rideB?backeLutning(pp.x):0;
   const [f,p]=pose(t);L.rita(G,f,p);
+  if(sitter&&t<STANG){
+    // Stövelsulorna ligger på sitsens verkliga ovansida, inte på ett fristående skärmläge.
+    p.benY=[...(p.benY||[0,0])];const k=t<s(19)?e(t,s(14),s(14)+1.2):e(t,sitFika-0.4,sitFika);
+    [['l',357,991],['r',684,982]].forEach(([n,x,y],i)=>{const el=G.querySelector('.stovel-'+n),mt=DOMMatrix.fromMatrix(G.getCTM()).inverse().multiply(DOMMatrix.fromMatrix(el.getCTM())),q=mt.transformPoint(new DOMPoint(x,y)),foot=fig2varld([q.x,q.y]);
+      PULKA.m.updateMatrixWorld(true);const local=PULKA.m.worldToLocal(foot.clone()),target=PULKA.m.localToWorld(v3(local.x,U.SITS.y+0.001,local.z));p.benY[i]-=(target.y-foot.y)/(E*Math.cos(kanin.rotation.z))*k;});
+    L.rita(G,f,p);
+  }
   const lost=t>=lose&&t<restored;G.querySelectorAll('.vante-r').forEach(el=>el.setAttribute('display',lost?'none':'inline'));
   const cupHeld=t>=cupIn&&t<cupDown;
   G.querySelectorAll('.sak-plats').forEach(el=>{if(!cupHeld)el.setAttribute('display','none');});
@@ -170,6 +184,6 @@ let prev='';for(const r of RAD){if(r.id==='01'){KAM.oppning(r.s,s(3)+1.0,'in');p
   if(+r.id<=3)continue;if(r.id==='slut'){KAM.slutet(r.s,insida);continue;}
   const name=r.st.vy;if(name===prev)continue;glid(r.s,1.2,name);prev=name;}
 const VOL=f=>/kanin/.test(f)?1.2:/fagel-pip/.test(f)?0.65:/glitter/.test(f)?0.55:0.7;
-kanin.position.copy(bodyPos(lose-0.001));L.rita(G,...pose(lose-0.001));const FLY_START=hand('r').clone();
+kanin.position.copy(bodyPos(lose-0.001));kanin.rotation.z=backeLutning(pulkaPos(lose).x);L.rita(G,...pose(lose-0.001));const FLY_START=hand('r').clone();
 window.PROV={ride:[rideA,rideB],vante:[lose,land],pall:[s(38),s(42)],fika:[s(60),s(63)],fagelmat:[s(66),s(68)],status:'Första rörelseprov, ej slutgodkänt'};
 starta(RD,KAM.plan(DURATION),bildruta,{rost:ROSTMAPP,vol:VOL,matta:MATTA,RIT:KR.RIT});

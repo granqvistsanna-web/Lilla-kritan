@@ -6,7 +6,7 @@ Lokalt rörelseprov · uppdaterat 2026-11-29. Inte en slutgodkänd film.
 - **Röst:** 75 m4a-filer under `assets/ljud/roster/kaninen-och-vanten-i-boken/`, toppnormaliserade mot −3 dBFS. Hela originalet och de obehandlade delningarna är bevarade i `produktion/ljud-original/roster/066/` (gitignorerade enligt projektet).
 - **Kontroll:** `ljud/rostkontroll-slut.txt` visar inga tvära filklipp. Skarvarna 13/14 och 21/22 är omdelade och kontrollerade. Rad 22 transkriberas fortfarande ”Det hjälps åt …”, rad 71 ”Hej då, kritab …”; lyssning och eventuella omtag återstår. Åk-ordets start är uppmätt till 1,98 s in i fil 16.
 - **Miljö:** samma himmelbehandling, kullbilder, snöiga granar, snödrivor, snötuss och träd som 064. Bredare för att rymma pulkbacken och fika. 064 är inte ändrat.
-- **Pulka:** befintligt urklipp och kontur **utan rep**, även på pärmen. Egen kritmålad vikbacke med åkbar ovansida och medspår.
+- **Pulka:** befintligt urklipp och kontur **utan rep**, även på pärmen. Bred, rundad snökulle med mjuk uppgång, åkbar ovansida och medspår. En liten bula ger knycken som lossar vanten.
 - **Kläder:** pannbandet från 064 och overall, rosa vantar samt stövlar från 039. Den låsta riggen ändras inte.
 - **Förgrund:** låga snödrivor och snötäckta stenar, utanför åkvägen. Lätt, glest snöfall.
 - **Bildkontroll:** stillbilder från entré, pulkåkning, vanten, pallen, drickandet och fågelns fika. Första ljudsatta rörelseutdraget: `scener/boken/boken-60-71.mp4` (gitignorerat).
@@ -26,3 +26,9 @@ node avsnitt/066-kaninen-och-vanten-i-boken/scener/render.mjs avsnitt/066-kanine
 ```
 
 `kod/normalisera-rost.py` bevarar den första delningen och kan återställa normaliseringssteget från originalen. Återanvänd de befintliga filerna i det vanliga arbetet; normalisera inte om i onödan.
+
+## Senaste rörelseputsningen och testrender
+
+Kaninen sitter nu över sitsens uppmätta mitt, lutar med pulkan och har stövelsulorna förankrade mot sitsens ovansida. Nakna fötter bakom stövlarna är dolda. Fler mindre bakgrundsträd är förankrade i den snöiga åsen; en låg gul sol står över den. Den gamla plana rampfronten är ersatt av en rundad snöterräng med mjuka kanter runt hela foten.
+
+På Sannas uttryckliga begäran startas en hel testrender i 960 × 540, 15 fps, med ljud. `kod/starta-testrender.py` väntar först på datorns övriga bokrenderingar och kör sedan `render-delat.mjs --snabb --bitar 4 --samtidigt 2`. Aktuellt läge finns i `prov/testrender-status.json`, renderloggen i `prov/testrender.log`, den färdiga testfilmen i `scener/boken/boken.mp4`. Runtimefilerna är gitignorerade. Ingen slutrendering eller publicering är beställd.

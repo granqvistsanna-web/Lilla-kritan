@@ -14,7 +14,7 @@ Färdigt manus från Sanna · 2026-11-28. Den numrerade listan till delningen ä
 
 ## Berättelse och uppslag
 
-Kaninen vill åka pulka. Kritan ritar pulkan och kaninen åker nedför en **kort verklig snöbacke i uppslaget**, från vänster mot det plana mittfältet. Vanten lossnar och fastnar synligt i trädet till höger. Fågeln piper; barnet ser vanten. Kritan ritar en pall som kaninen kliver upp på och hämtar vanten. Lite snö landar på nosen. Tillbaka på den parkerade pulkan blir det fika: kritan ritar varm choklad och sedan lite fågelmat, så att fågeln också får fika.
+Kaninen vill åka pulka. Kritan ritar pulkan och kaninen åker nedför en **bred, rundad snökulle i uppslaget**, från vänster mot det plana mittfältet. Vanten lossnar och fastnar synligt i trädet till höger. Fågeln piper; barnet ser vanten. Kritan ritar en pall som kaninen kliver upp på och hämtar vanten. Lite snö landar på nosen. Tillbaka på den parkerade pulkan blir det fika: kritan ritar varm choklad och sedan lite fågelmat, så att fågeln också får fika.
 
 - Ett enda bokuppslag. Blå pärm med pulkans siluett. Ingen separat logotypöppning.
 - En riggad kanin och en liten gul fågel. Kaninen pratar inte med ord. Kaninen bär pannbandet från 064 samt overall och stövlar från 039 från entrén.
@@ -201,3 +201,5 @@ Rörelseprovet görs på Sannas uttryckliga begäran medan rösten delas. Det ä
 ## Rörelseprov 2026-11-29
 
 Scenen har nu en sökbar tidslinje med uppmätta längder för 75 röstfiler och återanvänder vintermiljön från 064. Första provets längd är cirka **4:43 för bokscenen**, inklusive den föreslagna luften och ritpauserna, före prenumerera-kort och outro. Det är en arbetslängd för Sannas längre manus, inte en slutgodkänd klippning. Ett kort ljudsatt pulkaprov renderas separat före en hel förhandsvisning.
+
+Sannas fortsatta motionfeedback, 2026-11-29: fler träd i bakgrunden, en låg sol, mjuk snökulle som kaninen kan gå uppför, fötterna förankrade på pulkan och kaninen mitt över sitsen. Bulan nära kullens fot är nu orsaken till att vanten lossnar. Inga nya repliker behövs. Sanna: ”no question starrt test render when ready”.

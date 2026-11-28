@@ -3,3 +3,5 @@
 /scener/boken/stills/
 /scener/boken/*.mp4
 /scener/boken/*-effekter.wav
+/prov/testrender*.log
+/prov/testrender-status.json
