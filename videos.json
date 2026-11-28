@@ -1890,5 +1890,13 @@
   "file": "produktion/youtube/shorts/gissa/arstider/sol/sol-staende.mp4",
   "status": "granska",
   "name": "Gissa årstider: sol"
+ },
+ "GA-lov": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/GA-lov-1128-1725.mp4",
+  "duration": 20.7,
+  "rendered": "2026-11-28 17:25",
+  "file": "produktion/youtube/shorts/gissa/arstider/lov/lov-staende.mp4",
+  "status": "granska",
+  "name": "Gissa årstider: löv"
  }
 }
