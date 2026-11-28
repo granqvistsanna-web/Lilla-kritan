@@ -2,7 +2,7 @@
 
 Kanal: **lilla kritan**. Alla 24 luckor omskrivna 2026-11-28 i ordningen i `julkalender-parkerade.md`, ur det som sägs i de färdiga filmerna (whisper large-v3-turbo på berättelserna, pusslen och tittut; sångerna ur avsnittens egna texter). Ändras en film: läs om texten.
 
-**Läge 2026-11-28: ingen lucka är uppladdad eller schemalagd** (kontrollerat i Studio). Kvar sedan tidigare: utkastet *Lucka 3 Hunden och jätteflingan* (pNgiK6-L8n4) och den privata shorten *Lucka 1: Kritan ritar en stjärna* (4H19UM90HFA), båda med gamla luckor. De gamla texterna finns i git.
+**Läge 2026-11-28: lucka 1, 3, 6, 9, 10, 13, 14, 15 och 21 är uppladdade och schemalagda** (kontrollerat i Studio); de andra 15 är inte uppladdade. Kvar sedan tidigare: utkastet *Lucka 3 Hunden och jätteflingan* (pNgiK6-L8n4) och den privata shorten *Lucka 1: Kritan ritar en stjärna* (4H19UM90HFA), båda med gamla luckor. De gamla texterna finns i git.
 
 Samma för alla:
 
@@ -17,7 +17,7 @@ Samma för alla:
 ## Lucka 1 – 1 dec 05:00
 
 Fil: `20-kaninen-aker-pulka/20-kaninen-aker-pulka.mp4` (4:33). Miniatyr: `20-kaninen-aker-pulka/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/DCJFVL8bZiA – schemalagd 1 dec 2026 kl. 05:00
 
 ```
 Lucka 1 🛷 Kaninen åker pulka | Lilla Kritans julkalender
@@ -61,7 +61,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 3 – 3 dec 05:00
 
 Fil: `21-leoparden-gar-och-lagger-sig/21-leoparden-gar-och-lagger-sig.mp4` (4:00). Miniatyr: `21-leoparden-gar-och-lagger-sig/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/m-0m5dIefeI – schemalagd 3 dec 2026 kl. 05:00
 
 ```
 Lucka 3 🌙 Leoparden går och lägger sig | Lilla Kritans julkalender
@@ -126,7 +126,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 6 – 6 dec 05:00
 
 Fil: `06-katten-hittar-julklappar/06-katten-hittar-julklappar.mp4` (4:15). Miniatyr: `06-katten-hittar-julklappar/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/3xo2oE-Uvkw – schemalagd 6 dec 2026 kl. 05:00
 
 ```
 Lucka 6 🎁 Katten hittar julklappar | Lilla Kritans julkalender
@@ -195,7 +195,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 9 – 9 dec 05:00
 
 Fil: `09-kaninen-badar-varmt/09-kaninen-badar-varmt.mp4` (3:55). Miniatyr: `09-kaninen-badar-varmt/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/_w1nz4iETU8 – schemalagd 9 dec 2026 kl. 05:00
 
 ```
 Lucka 9 🛁 Kaninen badar varmt | Lilla Kritans julkalender
@@ -216,7 +216,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 10 – 10 dec 05:00
 
 Fil: `10-tre-pussel-till/10-tre-pussel-till.mp4` (2:07). Miniatyr: `10-tre-pussel-till/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/70KpMAQVZXU – schemalagd 10 dec 2026 kl. 05:00
 
 ```
 Lucka 10 🧩 Tre julpussel till | Lilla Kritans julkalender
@@ -281,7 +281,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 13 – 13 dec 05:00
 
 Fil: `13-grona-sangen/13-grona-sangen.mp4` (3:38). Miniatyr: `13-grona-sangen/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/wYJ_7jiIYXI – schemalagd 13 dec 2026 kl. 05:00
 
 ```
 Lucka 13 💚 Gröna sången | Lilla Kritans julkalender
@@ -304,7 +304,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 14 – 14 dec 05:00
 
 Fil: `11-roda-sangen/11-roda-sangen.mp4` (2:41). Miniatyr: `11-roda-sangen/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/URkmk2Hkdgo – schemalagd 14 dec 2026 kl. 05:00
 
 ```
 Lucka 14 ❤️ Röda sången | Lilla Kritans julkalender
@@ -327,7 +327,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 15 – 15 dec 05:00
 
 Fil: `15-lammet-bakar-pepparkakor/15-lammet-bakar-pepparkakor.mp4` (4:04). Miniatyr: `15-lammet-bakar-pepparkakor/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/LBNEKn0oUSk – schemalagd 15 dec 2026 kl. 05:00
 
 ```
 Lucka 15 🍪 Lammet bakar pepparkakor | Lilla Kritans julkalender
@@ -459,7 +459,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 21 – 21 dec 05:00
 
 Fil: `18-rosa-sangen/18-rosa-sangen.mp4` (3:36). Miniatyr: `18-rosa-sangen/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/McA6p__W26U – schemalagd 21 dec 2026 kl. 05:00
 
 ```
 Lucka 21 💗 Rosa sången | Lilla Kritans julkalender
