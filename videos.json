@@ -1667,8 +1667,10 @@
   "duration": 245.4,
   "rendered": "2026-11-27 17:13 (slutrendering 27/11: scenen från molnet, luckan med irisslutet, paketet i lucka 24, kort avsked)",
   "file": "produktion/youtube/shorts/jul/24-bjornen-vaknar-pa-julafton/24-bjornen-vaknar-pa-julafton.mp4",
-  "status": "granska",
-  "name": "Leoparden vaknar på julafton"
+  "status": "schemalagd",
+  "name": "Leoparden vaknar på julafton",
+  "publish": "2026-12-24 05:00",
+  "youtube": "https://youtu.be/FhvnLbnOOAI"
  },
  "MIX-5": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/MIX-5-1125-1955.mp4",
