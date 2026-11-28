@@ -430,7 +430,7 @@ const VY = {
   nos: g => [g.clone().add(v3(-0.07, 0.22, 0.8)), g.clone().add(v3(-0.07, 0.17, 0)), 28],   // räven hel och ekollonen vid fötterna (21b: räven luktar på dem, QA förbättring 4)
   bred: () => [v3(0, 0.6, 1.8), v3(0, 0.34, -0.2), LUFT ? 26 : 28],   // ?prov=l: pärmens kant syntes nere till vänster utan granarna
   halsduk: () => [v3(-0.06, 0.36, 1.12), v3(-0.06, 0.17, 0.26), 30],   // hela räven och halsduken på marken
-  hog: () => [v3(HOG.x - 0.14, 0.5, HOG.z + 1.08), v3(HOG.x - 0.14, 0.25, HOG.z + 0.02), 30],   // vidare än storyboarden: hoppet syns helt
+  hog: () => LUFT ? [v3(HOG.x - 0.2, 0.46, HOG.z + 1.08), v3(HOG.x - 0.2, 0.23, HOG.z + 0.02), 28] : [v3(HOG.x - 0.14, 0.5, HOG.z + 1.08), v3(HOG.x - 0.14, 0.25, HOG.z + 0.02), 30],   // utan trädet vid stubben syntes sidkanten och bordet till höger   // vidare än storyboarden: hoppet syns helt
   uppslag: () => [v3(0, 0.98, 1.8), v3(0, 0.12, 0.0), LUFT ? 25 : 28],   // ?prov=l: utan granarna syntes bordet uppe till vänster   // fov 28: bokens kant syns inte
   ekmark: () => [v3(-0.3, 0.42, 0.95), v3(-0.33, 0.13, 0.02), 30],
   ekollon: () => [v3(-0.38, 0.22, 0.42), v3(-0.38, 0.1, 0.06), 28],
