@@ -12397,9 +12397,10 @@
   "sec": 66,
   "tags": [],
   "note": "raise camera",
-  "fixed": false,
+  "fixed": true,
   "at": 1795873457771,
-  "render": "2026-11-28 14:27 (Slutrenderad: längre rum (kaninen leker mitt i bild, skuttar in i badrummet), nya Vänta-tagningar, jämna skutt, bladvändningen, inget plopp, vattnet vid kranen, handduken)"
+  "render": "2026-11-28 14:27 (Slutrenderad: längre rum (kaninen leker mitt i bild, skuttar in i badrummet), nya Vänta-tagningar, jämna skutt, bladvändningen, inget plopp, vattnet vid kranen, handduken)",
+  "fixedAt": 1795874848331
  },
  "5ltk34km8ymx0gpavi": {
   "ep": "060",
@@ -12407,8 +12408,9 @@
   "sec": 66,
   "tags": [],
   "note": "remove this vänta inget än",
-  "fixed": false,
+  "fixed": true,
   "at": 1795873481550,
-  "render": "2026-11-28 14:27 (Slutrenderad: längre rum (kaninen leker mitt i bild, skuttar in i badrummet), nya Vänta-tagningar, jämna skutt, bladvändningen, inget plopp, vattnet vid kranen, handduken)"
+  "render": "2026-11-28 14:27 (Slutrenderad: längre rum (kaninen leker mitt i bild, skuttar in i badrummet), nya Vänta-tagningar, jämna skutt, bladvändningen, inget plopp, vattnet vid kranen, handduken)",
+  "fixedAt": 1795874848331
  }
 }
