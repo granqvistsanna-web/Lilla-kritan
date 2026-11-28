@@ -13601,8 +13601,9 @@
   "sec": 138,
   "tags": [],
   "note": "make ut more visable toothpaste like standing next to cup",
-  "fixed": false,
+  "fixed": true,
   "at": 1795901007676,
-  "render": "2026-11-28 21:47 (omgång 6: tre färger (lagom röd), ingen borste mot huvudet, platt liggande borste)"
+  "render": "2026-11-28 21:47 (omgång 6: tre färger (lagom röd), ingen borste mot huvudet, platt liggande borste)",
+  "fixedAt": 1795901511325
  }
 }
