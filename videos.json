@@ -1429,9 +1429,11 @@
   "duration": 127.4,
   "rendered": "2026-11-27 09:40 (slutrendering 27/11)",
   "file": "produktion/youtube/shorts/jul/10-tre-pussel-till/10-tre-pussel-till.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Tre pussel till",
-  "approved": 1795769794168
+  "approved": 1795769794168,
+  "publish": "2026-12-10 05:00",
+  "youtube": "https://youtu.be/70KpMAQVZXU"
  },
  "J18": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J18-1127-1707.mp4",
