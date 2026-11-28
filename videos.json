@@ -1378,13 +1378,15 @@
   "name": "Jul (parkerad): Hunden snögubbe – bakgrund"
  },
  "J06": {
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Katten hittar julklappar",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J06-1127-1207.mp4",
   "duration": 255.3,
   "rendered": "2026-11-27 12:07 (slutrendering 27/11)",
   "file": "produktion/youtube/shorts/jul/06-katten-hittar-julklappar/06-katten-hittar-julklappar.mp4",
-  "approved": 1795780614078
+  "approved": 1795780614078,
+  "publish": "2026-12-06 05:00",
+  "youtube": "https://youtu.be/3xo2oE-Uvkw"
  },
  "J03": {
   "status": "schemalagd",
