@@ -1657,8 +1657,10 @@
   "duration": 191.9,
   "rendered": "2026-11-27 17:24 (Slutrendering 27/11 (scenen i molnet, luckan lokalt): närbilder på tittut (öronen syns) och tornet högst upp, sedan kaninens reaktion; julgransbubblan på 'julgran'; kritan via kritan-ritar.js; irisslutet. 191,9 s, −16,1 LUFS)",
   "file": "produktion/youtube/shorts/jul/23-kaninen-bygger-torn/23-kaninen-bygger-torn.mp4",
-  "status": "granska",
-  "name": "Kaninen bygger torn i snön"
+  "status": "schemalagd",
+  "name": "Kaninen bygger torn i snön",
+  "publish": "2026-12-23 05:00",
+  "youtube": "https://youtu.be/e1LlQmoK09k"
  },
  "J24": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J24-1127-1712.mp4",
