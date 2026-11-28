@@ -762,7 +762,7 @@
   "duration": 185.7,
   "file": "produktion/youtube/shorts/jul/05-grisen-pulka/05-grisen-pulka.mp4",
   "rendered": "2026-11-27 08:21 (QA 26/11 fixad: björnen bär säcken till nosen, björnen bakom pulkan när den knuffar, drivan ur snön, större kullåk, tydligare fast-läge)",
-  "status": "granska",
+  "status": "schemalagd",
   "stills": [
    {
     "label": "0:29",
@@ -791,7 +791,9 @@
   ],
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J04-1127-0820.mp4",
   "videoId": "088d118be17591e25241f4de714abb2b",
-  "name": "Grisen åker pulka"
+  "name": "Grisen åker pulka",
+  "publish": "2026-12-04 05:00",
+  "youtube": "https://youtu.be/_198_mDERu8"
  },
  "J04-bg": {
   "layout": "rader",
