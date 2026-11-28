@@ -206,7 +206,7 @@ const HOPP = [
   { t0: MAL('16b', 26) + 0.55, t1: MAL('16b', 26) + 1.05, fran: PLATS.hog, till: PLATS.hog, h: 0.14, xz: [0, 1] },   // en gång till … hopp! landar på "hopp" (ordet 0,80–1,64 s in), som rad 16
   { t0: S('17') - 0.8, t1: S('17') - 0.1, fran: PLATS.hog, till: PLATS['framfor-hog'], h: 0.165, xz: [0.35, 1] },   // ut ur högen, över främre halvan, i högens vy: landar före klippet till närbilden
   { t0: MAL('r8', 63) + 0.07, t1: MAL('r8', 63) + 0.64, fran: PLATS.mitt, till: PLATS.pol, h: 0.05, xz: [0.1, 0.95] },   // i pölen, landar på "plask"
-  { t0: MAL('r8b', 59) + 1.25, t1: MAL('r8b', 59) + 1.85, fran: PLATS.pol, till: PLATS.pol, h: 0.065, xz: [0, 1] },
+  { t0: MAL('r8b', 59) + 1.28, t1: MAL('r8b', 59) + 1.88, fran: PLATS.pol, till: PLATS.pol, h: 0.065, xz: [0, 1] },
   { t0: S('r9b') + 2.75, t1: S('r9b') + 3.2, fran: PLATS.pol, till: PLATS.mitt, h: 0.03, xz: [0.1, 0.9] },   // kliver ur med ett litet hopp
 ];
 const GA = [   // går lugnt: [start, slut, från, till]

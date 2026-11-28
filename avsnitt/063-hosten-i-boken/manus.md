@@ -128,7 +128,7 @@ Lilla Kritans logotyp 1 s, sedan skrivbordet med den stängda bruna boken (recep
 | r7b ✱ | Pölen framför räven. Räven tittar på oss. Pausen: förtjust, nick | Ska du hoppa i vattenpölen? Ja, bra idé! | rav-gullig-2 |
 | r8 | Pölen framför räven. Räven hukar och hoppar lugnt i pölen. På *"plask"* skvätter det runda droppar åt sidorna och ringar växer ut | Hopp … plask! | hopp-mjuk, plask, rav-fniss |
 | r8b | Pölen framför räven. En gång till, rakt upp och ner i pölen, lite högre | En gång till … hopp … plask! | hopp-mjuk, plask |
-| r8c | Räven i pölen, närbild. Räven skrattar | Vad det skvätter! | rav-fniss |
+| r8c | Räven i pölen, närbild. Räven skrattar | Ha ha, vad det skvätter! | rav-fniss |
 | r9 | Uppslaget med himlen. Regnet tunnas ut och slutar, himlen ljusnar. På *"där kommer solen"* går solen upp på himlen och ljuset blir varmt. Räven tittar upp | Nu slutar regnet. Titta, där kommer solen. | regnet tonar ut, glitter, rav-gullig-4d |
 | r9b ✱ | Pölen framför räven. Solen speglar sig i pölen. Räven tittar ner på den, sedan på oss, och kliver ur pölen med ett litet hopp | – | glimt, hopp-mjuk litet |
 | 23 ✱ | Närbild, räven tittar på oss | Var det en fin höstdag, räven? *(paus: förtjust, nick)* | `rav-gullig-2d` |
@@ -145,7 +145,7 @@ Lilla Kritans logotyp 1 s, sedan skrivbordet med den stängda bruna boken (recep
 
 **Längd:** 49 röstfiler och ca 40 bilder. Uppskattat 3:05–3:20 med det lugna tempot (`GLES` 1,1 s, tre gisspauser och två tittpauser på 3 s). Det är i överkanten av receptets spann. Receptet siktar på 2:30–3:15.
 
-**Regndelen (Sanna 2026-11-28, *"some other fall sign such as light rain falling and hopping in water puddle"*, *"Ja, med stövlar"*):** raderna r1–r9b och 24f, ca 1:25. Filmen blir ca 4:33 (scenen). Replikerna 50–62 är Sannas tagning i Eleven **v4** (`ljud/malin-tagning-regn.mp3`, numren som lästes upp är bortklippta, *"Ha ha"* i 60 finns inte med). `63-hopp-plask-1` är 062:s *"Hopp … plask!"*:
+**Regndelen (Sanna 2026-11-28, *"some other fall sign such as light rain falling and hopping in water puddle"*, *"Ja, med stövlar"*):** raderna r1–r9b och 24f, ca 1:25. Filmen blir ca 4:33 (scenen). Replikerna 50–62 är Sannas andra tagning i Eleven **v4** (`ljud/malin-tagning-regn.mp3`, bytt 2026-11-29 på Sannas *"Ja, byt"*; den första är `malin-tagning-regn-1.mp3`). Numren som lästes upp är bortklippta. `63-hopp-plask-1` är 062:s *"Hopp … plask!"*:
 
 ```
 [surprised] Oj! En droppe på nosen!
@@ -158,7 +158,7 @@ Lilla Kritans logotyp 1 s, sedan skrivbordet med den stängda bruna boken (recep
 [happy] Titta, en vattenpöl!
 [cheerfully] Ska du hoppa i vattenpölen?
 [playfully] En gång till … hopp … plask!
-[chuckles] Vad det skvätter!
+[chuckles] Ha ha, vad det skvätter!
 [warmly] Nu slutar regnet. Titta, där kommer solen.
 [warmly] Hej då, vattenpölen!
 ```

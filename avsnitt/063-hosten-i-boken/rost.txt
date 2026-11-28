@@ -57,7 +57,7 @@
 57-en-vattenpol  [happy] Titta, en vattenpöl!
 58-hoppa-i-vattenpolen  [cheerfully] Ska du hoppa i vattenpölen?
 59-hopp-plask  [playfully] En gång till … hopp … plask!
-60-vad-det-skvatter  [chuckles] Vad det skvätter!
+60-vad-det-skvatter  [chuckles] Ha ha, vad det skvätter!
 61-nu-slutar-regnet  [warmly] Nu slutar regnet. Titta, där kommer solen.
 62-hej-da-vattenpolen  [warmly] Hej då, vattenpölen!
 63-hopp-plask-1  [happily] Hopp … plask!
