@@ -13590,8 +13590,9 @@
   "sec": 188,
   "tags": [],
   "note": "make svamp smaller remove stubbe.",
-  "fixed": false,
+  "fixed": true,
   "at": 1795863326087,
-  "render": "2026-11-28 08:09 (slutrendering (molnet) med logotyp och prenumerera, alla djup-QA-fynd rättade, 3:53)"
+  "render": "2026-11-28 08:09 (slutrendering (molnet) med logotyp och prenumerera, alla djup-QA-fynd rättade, 3:53)",
+  "fixedAt": 1795901115996
  }
 }
