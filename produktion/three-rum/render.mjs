@@ -32,7 +32,8 @@ const server = createServer(async (req, res) => {
 }).listen(0);
 const url = `http://localhost:${server.address().port}/${relative(ROT, dir)}/index.html?${[snabb ? 'snabb' : '', FRAGA].filter(Boolean).join('&')}`;
 
-const b = await chromium.launch({ args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
+// KRITA_GL: grafikläge, t.ex. swiftshader (CPU, som molnet utan GPU) eller vulkan/gl-egl (Linux med GPU); standard metal (Mac)
+const b = await chromium.launch({ args: [`--use-angle=${process.env.KRITA_GL || 'metal'}`, '--enable-gpu', '--ignore-gpu-blocklist'] });
 const p = await b.newPage({ viewport: VY });
 p.on('pageerror', e => console.error('sidfel:', e.message));
 p.on('console', m => { if (m.type() === 'error') console.error('konsol:', m.text()); });
