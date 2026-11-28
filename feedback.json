@@ -13568,9 +13568,10 @@
   "sec": 220,
   "tags": [],
   "note": "more happy face, maybe happy jump and orange fish",
-  "fixed": false,
+  "fixed": true,
   "at": 1795897335122,
-  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)"
+  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)",
+  "fixedAt": 1795900533262
  },
  "0pw47j4xasmx0uwzrr": {
   "ep": "006",
