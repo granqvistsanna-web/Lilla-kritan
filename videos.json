@@ -1994,5 +1994,13 @@
   "file": "produktion/youtube/shorts/gissa/bokstaver/ankunge/ankunge-liggande.mp4",
   "status": "granska",
   "name": "Gissa A Ankungen 16:9"
+ },
+ "GB-b": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/GB-b-1128-1832.mp4",
+  "duration": 27.8,
+  "rendered": "2026-11-28 18:33 (flaggan vajar på slutet)",
+  "file": "produktion/youtube/shorts/gissa/bokstaver/badanka/badanka-staende.mp4",
+  "status": "granska",
+  "name": "Gissa B Badankan"
  }
 }
