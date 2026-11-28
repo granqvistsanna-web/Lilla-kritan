@@ -20,7 +20,7 @@ Förlagan för berättelsen är `avsnitt/062-sommaren-i-boken/` (grind 6, runda 
 | Hej då | hej då till figuren och till varje sak i boken, sedan *"Hej då! Vi ses snart!"* | 187–211 |
 | Boken stängs | kameran glider ut (0,9 s), korten fälls ner i omvänd ordning (figuren först), pärmen slår igen med en liten studs (1,3 s), kameran åker upp över den stängda boken mot medaljongen och kritirisen sluter sig runt den till svart (3,05 s). Prenumerera-kortet öppnar sig ur svart med samma iris (`SLUTET`, Sanna 28/11) | 211–214 |
 
-**Längden:** 062 är 3:34 i runda 7 (2:16 i animatiken, den har vuxit med badet, sandslottet och hej då). De godkända animatikerna för 063–065 är 3:48, 3:21 och 3:55 med loggan (*"Behåll 3:55"*, Sanna 27/11). Räkna med **3:15–4:00**, och **räkna längden ur raderna** innan du lovar något: röstfilernas längd + `GLES` × antalet rader + gisspauserna (3 s var) + öppningens och stängningens rörelse. 065 uppskattades till 3:00–3:15 och blev 3:55, för `GLES` 1,0 s på 43 rader (43 s) räknades inte med. Prenumerera-kortet och outrot läggs på efter stängningen som i alla avsnitt (`format/intro-outro.md`).
+**Längden:** 062 är 3:34 i runda 7 (2:16 i animatiken, den har vuxit med badet, sandslottet och hej då). De godkända animatikerna för 063–065 är 3:48, 3:21 och 3:55 med loggan (*"Behåll 3:55"*, Sanna 27/11), alltså 1 s kortare nu när loggan är borta: filmens tid är scenens tid, utan +1 s. Räkna med **3:15–4:00**, och **räkna längden ur raderna** innan du lovar något: röstfilernas längd + `GLES` × antalet rader + gisspauserna (3 s var) + öppningens och stängningens rörelse. 065 uppskattades till 3:00–3:15 och blev 3:55, för `GLES` 1,0 s på 43 rader (43 s) räknades inte med. Prenumerera-kortet och outrot läggs på efter stängningen som i alla avsnitt (`format/intro-outro.md`).
 
 ## Filerna
 
@@ -108,8 +108,8 @@ Bilderbokens sex grindar i samma ordning, med Sannas ja vid varje. Det som är a
 | 3 | Rösten | som bilderboken |
 | 4 | Ljuden | som bilderboken. Befintliga ljud först (062–065 använde bara befintliga). En matta under hela scenen som passar temat |
 | 5 | Animatik | stillbilderna ritas i three.js-boken (`storyboard/scen.js`), inte i 2D. Figuren är ett platt kort |
-| 6a | **Stillbilder ur scenen** | innan någon rörelse putsas och innan någon film renderas: **en stillbild per rad ur den riktiga scenen**, med riggen på kortet, i ett kontaktark. Här ser Sanna layouten, skalan, vyerna, bokens kanter och färgerna. 062:s runda 3–5 handlade nästan bara om sådant (större bok, sakerna utspridda, större sol, hela uppslaget i bild, kameran högre), och varje runda kostade en hel förhandsvisning. Gå igenom *Bokkollen* (under Scenen) på stillbilderna först |
-| 6b | Förhandsvisning | `boken.js` med `--snabb` (se *Rendera*). **Är en del osäker** (062:s bad), gör ett **stillbildsprov** först: varianter bakom en URL-parameter (`?bad=2`, `?prov=s`), stillbilder sida vid sida, och Sanna väljer innan rörelsen putsas |
+| 6a | **Stillbilder ur scenen** | innan någon rörelse putsas och innan någon film renderas (Sanna 28/11: *"design each with stills for a faster workflow before rerendering"*): **en stillbild per rad ur den riktiga scenen**, med riggen på kortet, i ett kontaktark. Här ser Sanna layouten, skalan, vyerna, bokens kanter och färgerna. 062:s runda 3–5 handlade nästan bara om sådant (större bok, sakerna utspridda, större sol, hela uppslaget i bild, kameran högre), och varje runda kostade en hel förhandsvisning. Gå igenom *Bokkollen* (under Scenen) på stillbilderna först |
+| 6b | Förhandsvisning | `boken.js` med `--snabb` (se *Rendera*). **Är en del osäker** (062:s bad), gör ett **stillbildsprov** först: varianter bakom en URL-parameter (`?bad=2`, `?prov=s`), stillbilder sida vid sida, och Sanna väljer innan rörelsen putsas. **En ny layout** går på samma sätt bakom `?prov=l` (062:s och 065:s luftiga uppslag 28/11). När Sanna säger ja (*"Yes, make default"*, 28/11) blir den standard och den gamla flyttar till `?prov=gammal` (`const LUFT = (Q.get('prov') || '') !== 'gammal'`, som 063; inte `.includes('l')`, för *gammal* innehåller ett l), så att renderaren och molnet ger den godkända utan parameter |
 
 **Ritas i kod eller bild (Sanna 2026-11-27, *"consider what can be drawn in code"*):** det som är litet, finns i många exemplar och rör sig ritas i kod (fallande löv, snö, droppar, vindkrumelurer, fjärilen, nyckelpigan, snön som växer in på granen). Det som är stort, står stilla och ska se ut som en kritbild är bilder (landskapskorten, träden, kritans två teckningar, sakerna barnet säger färgen på i närbild). Kod-sakerna får samma utseende som bilderna: `kritYta()` för fyllningen, vit kant enligt `verktyg/kant.js`, boil 2,5 px i bild och kontaktskuggan under. Formerna finns i `avsnitt/065-varen-i-boken/prov/insekter/prov.js` (`blob()`, `krit()`, `vit()`), och 063:s `bildlista.md` har en tabell att utgå från.
 
@@ -127,7 +127,7 @@ Börja från en kopia av **065:s eller 064:s** `scener/` och `storyboard/` (de n
 | Kortmotorn: `kort()`, `vik()`, `reser()`, `platt()`, `pa()` (på pärmens insida), `bredare()`, vit baksida, kontaktskuggan `KSKUGGA` | ja | – |
 | Ordningen: korten upp bakifrån och fram när pärmen öppnas, ner framifrån när den stängs (`ORDNING`, `NER`), figuren upp sist och ner först | ja | vilka kort som är med |
 | Marken: gräsarket i `kritYta` med rundade hörn | formen | färgen (gräs, snö, löv, sand) |
-| Uppslagets layout: himmel och moln på pärmen, kullar längst bak, träd, buskar, platta saker (dammen, bladen), korten fram | strukturen | bilderna och koordinaterna |
+| Uppslagets layout: himmel, sol och moln på pärmen, kullar längst bak, några lövträd och stenar ut mot kanterna, platta saker (dammen, bladen), korten fram | strukturen | bilderna och koordinaterna |
 | Figuren: v2-riggen ritad i `#kort` varje bildruta och lagd som textur på ett kort (som Kanel i lekrummet), boil 2,5 px och vit kant 3 px i bild räknat mot kamerans avstånd, `fig2varld` för saker i handen | ja | riggens mapp, `HAND` om figuren saknar referensark, kortets höjd |
 | Figurens platser och hopp (`BLADPOS`, `HOPP`, `SKUTT`, `grodPos`) | hoppmotorn | platserna |
 | Figurens rörelser per rad (`switch (id)` i `grodan(t)`), `REAKTION` (reaktionsslaget i radens slut) | mönstret, `vink()`, `nick`, `blicka` | varje rad |
@@ -141,13 +141,24 @@ Börja från en kopia av **065:s eller 064:s** `scener/` och `storyboard/` (de n
 ### Uppslaget
 
 - **Boken fyller bilden.** Inne i boken ska kanterna och bordet inte synas, utom i öppningen och stängningen (runda 5: *"can book be bigger so I don't see the edges outside book?"*). Gör boken större eller vyerna snävare hellre än att visa skrivbordet bakom. Det här missas lätt i vyer nära sidans kant och hörn: i förhandsvisningarna 27/11 syntes bordet eller sidans kant i 062 (sandhörnet), 063 (helbilden och vyn vid eken) och 064 (trädet med fåglarna). Se *Bokkollen*.
-- **Bredare bild, sakerna i skala.** Uppslaget ska kännas som ett landskap, inte några stora saker på ett bord (runda 4). Prova med `?prov=s` (sakerna × 0,72) om bilden känns trång.
+- **Bredare bild, sakerna i skala.** Uppslaget ska kännas som ett landskap, inte några stora saker på ett bord (runda 4).
+- **Luftigt uppslag (Sanna 28/11: *"remove all pine trees, remove bush, make flowers smaller, all content a bit smaller"*, och *"clean up höst too"*).** Gäller alla bokavsnitt, förlagor `LUFT` i 062:s `boken.js` och 065:s `storyboard/uppslaget.js`:
+  - **Inga granar och inga buskar** som utfyllnad. Några få **mellanstora lövträd ut mot sidornas kanter** (062: två, 063: ett plus eken, 065: tre plus boträdet), blandade med en sten eller två vid trädfötterna. Inget träd bakom det barnet ska titta på. En sak som berättelsen använder får stå kvar (064:s snöiga granar, där snötussen glider av grenen), och en enstaka liten buske där Sanna ber om den (062 runda 8: *"add a bush to the left"*).
+  - **Allt lite mindre, så att sidan känns större:** 062 sakerna × 0,85 och blommorna × 0,75, 065 tulpanerna 0,30 i stället för 0,38 och musen × 0,9, och kameran lite längre bort (`KDRAG` 1,065 i 063).
+  - **Inte rörigt bakom figuren** (062 runda 7: *"bg is a bit cluttered rmove bush and apple tree"*). Ta hellre bort ett kort än flytta det.
+  - **Låg kamera (våren):** stora träd blir stammar utan krona i bild, så välj mellanstora (065: 0,5–0,6). Träd med z < −0,46 hamnar bakom den främre kullen (z −0,47) och syns inte; ställ dem framför den.
+- **Olika träd, inte samma bild om och om igen.** Använd varianter av `trad.png` (Flow-edits med samma form): `popupbok/bilder/trad-var-1.png`, `-2`, `-3` (065). Trädet med fågelboet är Flow-trädet med en gren, `trad-gren.png`, med boet i grenens klyka (065, *"need new tree for bird nest … maybe a branch"*, Sanna 28/11: Flow-grenen gäller, `?gren=kod` är provet).
+- **Inga vita prickblommor på markarket.** Vårens ca 200 vita prickar i gräset såg ut som konfetti och togs bort (Sanna 28/11: *"remove the white dots from spring grass"*). Marken är ett rent kritark i `mark()`; liv på marken ger några riktiga urklipp (grästuvor, en sten), inte prickar.
 - **Temats huvudsak är stor** och syns tydligt (runda 5: solen större, gärna med ett enkelt ansikte). Den **gungar lugnt, den snurrar inte**, och det som ritas runt den i kod följer bilden (runda 6: solens strålar som bilden).
-- **Sakerna barnet hittar är små nog att få plats** bredvid varandra (runda 6: mindre blommor).
+- **En sol för alla bokavsnitt** (Sanna 28/11: *"new sun please, polsh sun all use same sun"*, *"more yellow sun"*): samma putsade, gula (inte orange) sol, `popupbok/bilder/sol-bok.png`, med ansiktet ritat i kod (`solAnsikte(bild, 512, 512, 1.37)` i 065:s `uppslaget.js`: ögon med glans, rosiga kinder, leende), 0,5 hög, högt upp till höger. Gör ingen egen sol per avsnitt.
+- **Molnen krockar aldrig** (Sanna 28/11: *"avoid cloud overlapping sun or eachother they are causing glitches"*, *"no cloud overlap for any videos, no cloud over sun"*). Inget moln över ett annat moln eller solen, i någon film. Molnen står på **fasta platser** fria från varandra och solens skiva, har **eget djup** på pärmen (`pa(m, h, x, y, 0.016 + 0.006 * i)`) och **gungar bara lugnt ±0,05** (`k.x + 0.05 * Math.sin(t * 0.06 * (1 + 0.3 * k.i) + 2 * k.i)`). De driver aldrig: 0,012/s gav 2,6 enheter på en film, och molnen gled in i solen och flimrade (062 runda 8, commit 5e46f304 för 063 och 064).
+- **Sakerna barnet hittar är små nog att få plats** bredvid varandra (runda 6: mindre blommor), med jämna mellanrum (062: två förskjutna rader, ca 0,24 isär, *"space flowers better"*).
+- **Dammen (062):** kanten är upphöjd (Sanna 28/11: *"raise edge for pond a bit"*), en oval ring i `ExtrudeGeometry` ovanpå bildens vita kant, 0,008 hög med en mörkare krämvit sida (`#CFC4AA`, 0,012 såg ut som ett fat), så att vattnet ligger nedsänkt. Vassen och stenarna står **nära dammen men utanför kanten** (inget går genom ringen) och **skymmer inte varandra**: en sten som hamnar bakom vassen flyttas.
 - **Sakerna barnet ska hitta står utspridda,** inte i en rad där de skymmer varandra (runda 5), och syns hela tiden.
 - **En sak står på något:** sandslottet får en sandfläck under sig, en sak på gräset står på marken med sin kontaktskugga (runda 5).
 - **Kontaktskugga, inte vikflik:** en mjuk rund skugga vid kortets fot. Den gröna vikfliken såg ut som en fyrkantig skugga (Sanna 27/11).
-- **Lövträd bland granarna** och enskilda blomurklipp i stället för en blomgrupp (runda 4): ett uppslag blir levande av några olika sorter.
+- **Enskilda blomurklipp** i stället för en blomgrupp (runda 4): ett uppslag blir levande av några olika sorter.
+- **Små djur och insekter sitter på något som betyder något** (Sanna 28/11), till exempel på tulpanerna som just vattnats, inte löst i gräset.
 - Siluetten på pärmen är **temats huvudsak**, inte figuren (runda 5: *"book cover silhouette should be sun"*). `skapaBok(scen, { farg, figur: <huvudsakens urklipp> })`. Välj en form som går att känna igen som siluett: solen, lövet och snöflingan gör det, men 065:s tulpan i knopp blir en klump. Titta på pärmen i liten storlek (miniatyrens storlek) innan den bestäms.
 - **Korten ska passa temat.** Ett kort som lånas från ett annat avsnitt kan ha fel årstid: 065:s vår har äppelträd med röda äpplen och en ek med ekollon. Gå igenom varje lånat kort i grind 2.
 - **Vinjetten får temats ton** (064: kall blågrå i stället för varm brun), högst 0,14.
@@ -167,6 +178,7 @@ Börja från en kopia av **065:s eller 064:s** `scener/` och `storyboard/` (de n
 - **Ringar på vattnet** när figuren hoppar: få, lugna, svaga, och **under** bladen, aldrig över dem (runda 5).
 - **Figuren sjunker inte** genom sidan. 062 slutade med **bad 4** (Sanna 27/11 *"make bad 4"*): figuren badar utan vågkort, vattenlinjen ligger i kortets fot och en vattenkant ritas framför kroppen, och i runda 7 simmar hon ett varv och plaskar. Bad 3 (figuren på ett tredje blad, vattnet ringar sig runt bladet) och vågkortet framför figuren (bad 1–2) valdes bort. 063 löser samma sak för lövhögen genom att dela den i en bakre och en främre halva.
 - **Droppar** har en tydlig väg: faller på huvudet, delar sig, rinner ner. Slumpade droppar *"make little sense"* (runda 3).
+- **Effekten på sitt ljud** (Sanna 28/11): vattnet ur kannan, stänk och droppar syns när ljudet hörs, och ljudet läggs på det ögonblick dropparna landar (065: `FOTDROPPAR` landar 0,35 s efter pipen, med droppljuden).
 - Ett nytt väder (snö, regn, löv) är ett lager av små platta kort eller sfärer i kod som faller långsamt och lägger sig **på** sidan, aldrig genom den.
 
 ### Inget går genom något
@@ -186,6 +198,7 @@ Gå igenom stillbilderna i grind 6a och förhandsvisningen med den här listan, 
 4. **Den vita kanten syns** mot det som ligger bakom, också på ljus mark (se *Puts att pröva*).
 5. **Längden** stämmer med det som räknats ur raderna.
 6. **Årstiden:** inget lånat kort säger emot temat.
+7. **Luften:** inga granar eller buskar som utfyllnad, inte samma trädbild två gånger, inga prickar på marken, inget moln över ett annat moln eller solen (titta i början och slutet av varje vy med himmel), och vassen, stenarna och blommorna skymmer inte varandra.
 
 ### Kameran
 
@@ -218,12 +231,12 @@ Den första teckningen ritas på pärmens insida (himlen), den andra i uppslaget
 
 Det här syntes när de fyra förhandsvisningarna lades bredvid varandra. Pröva var och en som ett stillbildsprov (med och utan, sida vid sida) och låt Sanna välja, innan det blir en regel ovan.
 
-- **Tom mark.** I halvbilderna är marken ofta nästan halva bilden i en enda ton (063:s senapsgula, 064:s vita). 065:s små vita blommor i gräset visar lösningen: strö temats småsaker över marken (tuvor, små löv, stenar, snödrivor), ge marken en svag variation i tonen, och ställ två–tre kort i förgrunden vid bildens kanter så att bilden får djup och oskärpa fram.
+- **Tom mark.** I halvbilderna är marken ofta nästan halva bilden i en enda ton (063:s senapsgula, 064:s vita). Inte prickar (vårens vita prickar togs bort 28/11, se *Uppslaget*), men några riktiga urklipp i förgrunden vid bildens kanter (062 och 063 fick grästuvor ur `gras.png` och en sten 28/11, *"some small grass fg assets"*), och en svag variation i markens ton.
 - **Ljus mark (snö, sand, en ljus färg).** 064:s snö blir helt vit, utan kritstreck, och den vita kanten runt kaninen och snöbollarna försvinner. Förslag: blåaktigt benvit mark med synliga kritstreck, mjuka blå kontaktskuggor, och en svag blågrå skugga utanför den vita kanten.
-- **Skuggor på korten längst bak.** 063:s ek och 064:s granar kastar stora skuggor över kullarna. Förslag: himlen och kullarna tar inte emot skuggor (`receiveShadow = false`), marken och korten fram gör det.
+- **Skuggor på korten längst bak.** 063:s ek och 064:s granar kastar stora skuggor över kullarna. 062:s luftiga uppslag och 064 har nu `receiveShadow = false` på kullarna (062 lägger också den bakre kullen i dis, `#D8E6D2`). Pröva samma i 063 och 065.
 - **Läget före förändringen.** 064 före snön är avmättat i kod och blir grågrönt och ser ofärdigt ut. Förslag: flytta färgtonen mot kallt blågrönt i stället för att ta bort färgen, eller gör en Flow-edit med samma form som 063:s höstkullar.
 - **Armarna i vila.** Räven och kaninen står med armarna rakt ut i de flesta bilder. Förslag: en vilopose med armarna snett nedåt, och lyft dem bara för en gest. Samma målade armar i en bit, inga böjda.
-- **Stam utan krona.** I närbilder på saker på marken bredvid ett högt kort (063:s ekollon och svamp) fyller en avklippt stam övre delen av bilden. Förslag: flytta kameran i sidled eller ge kortet mer oskärpa.
+- **Stam utan krona.** I närbilder på saker på marken bredvid ett högt kort (063:s ekollon och svamp) fyller en avklippt stam övre delen av bilden. Förslag: flytta kameran i sidled eller ge kortet mer oskärpa. Med låg kamera är det regel att välja mellanstora träd (se *Uppslaget*).
 - **Papperskorn över bilden.** Bokfilmerna har inget papperskorn över hela bilden, som julkalendern får i masteringen (0,45). Pröva det i `film/satt-ihop.sh`, inte i scenen.
 
 ## 4. Ljudet
@@ -288,5 +301,5 @@ De fyra årstiderna är gjorda (raderna visar hur avsnitten blev, inte de först
 - `uppslag.js` och `avsnitt/_mall-kritans-bok/` finns inte än (avsnitt 5). Arbetet är startat i en egen session 2026-11-27.
 - Bokkollen i `verktyg/qa-scen.py` (`--bok`: kanten, skuggorna, längden) finns inte än, listan under *Bokkollen* görs för hand.
 - Punkterna under *Puts att pröva* är förslag och väntar på Sannas val.
-- **Kritan (2026-11-28):** de nya reglerna under *Kritan ritar i boken* är godkända (ark i `produktion/three-rum/popupbok/krita-prov/`). 063 och 064 renderas om med dem. **062 och 065 renderas om efter layoutrundan** (luftigare uppslag, 065 bakom `?prov=l`), i samma rendering. 064:s pannband ska fällas ner efter fyllningen (regel 3) och vattenkannans detaljstreck göras större (regel 4) innan de avsnitten renderas nästa gång.
+- **Kritan (2026-11-28):** de nya reglerna under *Kritan ritar i boken* är godkända (ark i `produktion/three-rum/popupbok/krita-prov/`). 063 och 064 renderas om med dem. **062 och 065 renderas om efter layoutrundan** i samma rendering. Det luftiga uppslaget är standard i 062, 063 och 065 sedan 28/11. Det gamla ligger bakom `?prov=gammal` i 063, bakom `?prov=` (tomt) i 062, och i 065 når `?prov=gammal` det inte, för `LUFT` i `uppslaget.js` testar `.includes('l')`. 064:s pannband ska fällas ner efter fyllningen (regel 3) och vattenkannans detaljstreck göras större (regel 4) innan de avsnitten renderas nästa gång.
 - Namnet på serien i bild och på YouTube (*Kritans bok*) är inte bestämt.
