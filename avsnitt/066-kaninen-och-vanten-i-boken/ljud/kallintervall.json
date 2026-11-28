@@ -1,0 +1,452 @@
+[
+  {
+    "fil": "01-titta-en-bok",
+    "text": "Titta, en bok.",
+    "start": 0.0,
+    "slut": 1.812
+  },
+  {
+    "fil": "02-ska-vi-se",
+    "text": "Ska vi se vad som finns i den?",
+    "start": 1.812,
+    "slut": 3.586
+  },
+  {
+    "fil": "03-boken-oppnar",
+    "text": "Boken öppnar sig.",
+    "start": 3.586,
+    "slut": 5.172
+  },
+  {
+    "fil": "04-vinter-i-boken",
+    "text": "Det är vinter i boken. Snön ligger vit på marken.",
+    "start": 5.172,
+    "slut": 9.153
+  },
+  {
+    "fil": "05-hej-kaninen",
+    "text": "Där kommer kaninen. Hej, kaninen! Hej, hej!",
+    "start": 9.153,
+    "slut": 12.378
+  },
+  {
+    "fil": "06-vad-vill-du",
+    "text": "Vad vill du göra i snön i dag?",
+    "start": 12.378,
+    "slut": 14.161
+  },
+  {
+    "fil": "07-vill-aka-pulka",
+    "text": "Jaså, du vill åka pulka.",
+    "start": 14.161,
+    "slut": 16.14
+  },
+  {
+    "fil": "08-ingen-pulka",
+    "text": "Men du har ju ingen pulka.",
+    "start": 16.14,
+    "slut": 18.4
+  },
+  {
+    "fil": "09-dar-kommer-kritan",
+    "text": "Titta, där kommer kritan.",
+    "start": 18.4,
+    "slut": 20.441
+  },
+  {
+    "fil": "10-hm",
+    "text": "Hm …",
+    "start": 20.441,
+    "slut": 20.83
+  },
+  {
+    "fil": "11-en-pulka",
+    "text": "En pulka! En röd pulka.",
+    "start": 20.83,
+    "slut": 23.94
+  },
+  {
+    "fil": "12-varsagod-pulkan",
+    "text": "Varsågod, kaninen.",
+    "start": 23.94,
+    "slut": 25.358
+  },
+  {
+    "fil": "13-tack-pulkan",
+    "text": "Tack, kritan!",
+    "start": 25.358,
+    "slut": 26.45
+  },
+  {
+    "fil": "14-sitter-du-bra",
+    "text": "Sitter du bra?",
+    "start": 26.45,
+    "slut": 27.35
+  },
+  {
+    "fil": "15-nerfor-backen",
+    "text": "Då är det dags att åka nedför backen.",
+    "start": 27.35,
+    "slut": 29.855
+  },
+  {
+    "fil": "16-klara-fardiga-ak",
+    "text": "Klara, färdiga … åk! Wiii!",
+    "start": 29.855,
+    "slut": 33.26
+  },
+  {
+    "fil": "17-heja-kaninen",
+    "text": "Heja kaninen!",
+    "start": 33.26,
+    "slut": 35.191
+  },
+  {
+    "fil": "18-vanten-flyger",
+    "text": "Hoppsan! Där flög en vante av tassen!",
+    "start": 35.191,
+    "slut": 37.967
+  },
+  {
+    "fil": "19-var-tog-vanten-vagen",
+    "text": "Var tog vanten vägen, kaninen?",
+    "start": 37.967,
+    "slut": 39.75
+  },
+  {
+    "fil": "20-den-ar-borta",
+    "text": "Den är borta.",
+    "start": 39.75,
+    "slut": 41.078
+  },
+  {
+    "fil": "21-kanns-det-kallt",
+    "text": "Känns det kallt?",
+    "start": 41.078,
+    "slut": 42.15
+  },
+  {
+    "fil": "22-hjalps-at",
+    "text": "Vi hjälps åt att hitta vanten.",
+    "start": 42.15,
+    "slut": 44.227
+  },
+  {
+    "fil": "23-vem-piper",
+    "text": "Vem är det som piper?",
+    "start": 44.227,
+    "slut": 45.728
+  },
+  {
+    "fil": "24-en-gul-fagel",
+    "text": "En gul fågel. Den sitter i trädet.",
+    "start": 45.728,
+    "slut": 48.51
+  },
+  {
+    "fil": "25-hej-fageln",
+    "text": "Hej, lilla fågeln!",
+    "start": 48.51,
+    "slut": 49.935
+  },
+  {
+    "fil": "26-ser-du-vanten",
+    "text": "Ser du den rosa vanten?",
+    "start": 49.935,
+    "slut": 51.657
+  },
+  {
+    "fil": "27-uppe-pa-grenen",
+    "text": "Där! Uppe på grenen.",
+    "start": 51.657,
+    "slut": 53.538
+  },
+  {
+    "fil": "28-en-liten-kvist",
+    "text": "Vanten fastnade på en liten kvist.",
+    "start": 53.538,
+    "slut": 55.771
+  },
+  {
+    "fil": "29-tassen-stracks",
+    "text": "Tassen sträcks upp mot vanten.",
+    "start": 55.771,
+    "slut": 58.026
+  },
+  {
+    "fil": "30-nar-du",
+    "text": "Når du?",
+    "start": 58.026,
+    "slut": 58.963
+  },
+  {
+    "fil": "31-nastan",
+    "text": "Nästan. Men inte riktigt.",
+    "start": 58.963,
+    "slut": 61.293
+  },
+  {
+    "fil": "32-vad-gor-vi",
+    "text": "Hm … vad gör vi nu?",
+    "start": 61.293,
+    "slut": 63.211
+  },
+  {
+    "fil": "33-kritan-har-en-ide",
+    "text": "Kritan har en idé.",
+    "start": 63.211,
+    "slut": 64.731
+  },
+  {
+    "fil": "34-kritan-ritar-pallen",
+    "text": "Titta, kritan ritar något.",
+    "start": 64.731,
+    "slut": 67.009
+  },
+  {
+    "fil": "35-en-pall",
+    "text": "En pall!",
+    "start": 67.009,
+    "slut": 68.064
+  },
+  {
+    "fil": "36-varsagod-pallen",
+    "text": "Varsågod, kaninen.",
+    "start": 68.064,
+    "slut": 69.493
+  },
+  {
+    "fil": "37-tack-for-pallen",
+    "text": "Tack för pallen, kritan!",
+    "start": 69.493,
+    "slut": 71.173
+  },
+  {
+    "fil": "38-ett-steg",
+    "text": "Ett steg.",
+    "start": 71.173,
+    "slut": 72.157
+  },
+  {
+    "fil": "39-tva-steg",
+    "text": "Två steg.",
+    "start": 72.157,
+    "slut": 73.286
+  },
+  {
+    "fil": "40-nu-nar-du",
+    "text": "Nu når du!",
+    "start": 73.286,
+    "slut": 74.399
+  },
+  {
+    "fil": "41-forsiktigt",
+    "text": "Försiktigt nu, kaninen.",
+    "start": 74.399,
+    "slut": 75.931
+  },
+  {
+    "fil": "42-lite-sno",
+    "text": "Men oj … där kommer lite snö.",
+    "start": 75.931,
+    "slut": 78.252
+  },
+  {
+    "fil": "43-rakt-pa-nosen",
+    "text": "Rakt på nosen!",
+    "start": 78.252,
+    "slut": 80.049
+  },
+  {
+    "fil": "44-skakar-av-snon",
+    "text": "Kaninen skakar av sig snön.",
+    "start": 80.049,
+    "slut": 82.073
+  },
+  {
+    "fil": "45-nu-har-du-vanten",
+    "text": "Nu har du vanten.",
+    "start": 82.073,
+    "slut": 83.487
+  },
+  {
+    "fil": "46-vanten-pa-igen",
+    "text": "Så där. Vanten är på igen. Bra jobbat, kaninen!",
+    "start": 83.487,
+    "slut": 87.265
+  },
+  {
+    "fil": "47-en-vante-tva-vantar",
+    "text": "En vante. Två vantar.",
+    "start": 87.265,
+    "slut": 89.471
+  },
+  {
+    "fil": "48-varma-tassar",
+    "text": "Båda tassarna är varma.",
+    "start": 89.471,
+    "slut": 91.272
+  },
+  {
+    "fil": "49-dags-for-paus",
+    "text": "Vad säger du, kaninen? Dags för en liten paus?",
+    "start": 91.272,
+    "slut": 93.95
+  },
+  {
+    "fil": "50-en-fikapaus",
+    "text": "Ja, en fikapaus i snön.",
+    "start": 93.95,
+    "slut": 96.424
+  },
+  {
+    "fil": "51-tillbaka-till-pulkan",
+    "text": "Kaninen går tillbaka och sätter sig på pulkan.",
+    "start": 96.424,
+    "slut": 99.221
+  },
+  {
+    "fil": "52-kritan-ritar-igen",
+    "text": "Men titta. Kritan ritar igen.",
+    "start": 99.221,
+    "slut": 101.822
+  },
+  {
+    "fil": "53-vad-blir-det",
+    "text": "Hm … vad blir det den här gången?",
+    "start": 101.822,
+    "slut": 103.983
+  },
+  {
+    "fil": "54-en-mugg",
+    "text": "En mugg!",
+    "start": 103.983,
+    "slut": 105.099
+  },
+  {
+    "fil": "55-lite-anga",
+    "text": "Det stiger lite ånga ur den.",
+    "start": 105.099,
+    "slut": 106.963
+  },
+  {
+    "fil": "56-varm-choklad",
+    "text": "Muggen är full med varm choklad.",
+    "start": 106.963,
+    "slut": 109.468
+  },
+  {
+    "fil": "57-varsagod-chokladen",
+    "text": "Varsågod, kaninen.",
+    "start": 109.468,
+    "slut": 110.92
+  },
+  {
+    "fil": "58-tack-chokladen",
+    "text": "Tack, kritan!",
+    "start": 110.92,
+    "slut": 112.193
+  },
+  {
+    "fil": "59-muggen-mellan-tassarna",
+    "text": "Kaninen håller muggen mellan tassarna.",
+    "start": 112.193,
+    "slut": 114.569
+  },
+  {
+    "fil": "60-blaser-lite",
+    "text": "Först blåser kaninen lite.",
+    "start": 114.569,
+    "slut": 116.594
+  },
+  {
+    "fil": "61-en-liten-klunk",
+    "text": "Sedan en liten klunk.",
+    "start": 116.594,
+    "slut": 118.263
+  },
+  {
+    "fil": "62-gott-med-choklad",
+    "text": "Mmm. Gott med varm choklad.",
+    "start": 118.263,
+    "slut": 121.004
+  },
+  {
+    "fil": "63-suckar-nojt",
+    "text": "Kaninen sänker muggen och suckar nöjt.",
+    "start": 121.004,
+    "slut": 123.933
+  },
+  {
+    "fil": "64-fageln-piper-igen",
+    "text": "Hör du? Fågeln piper igen.",
+    "start": 123.933,
+    "slut": 125.991
+  },
+  {
+    "fil": "65-fikapaus-med-sallskap",
+    "text": "En fikapaus med sällskap.",
+    "start": 125.991,
+    "slut": 128.15
+  },
+  {
+    "fil": "66-fagelmat",
+    "text": "Titta! Kritan ritar lite fågelmat.",
+    "start": 128.15,
+    "slut": 131.035
+  },
+  {
+    "fil": "67-fikapaus-med-sallskap-igen",
+    "text": "En fikapaus med sällskap.",
+    "start": 131.035,
+    "slut": 133.199
+  },
+  {
+    "fil": "68-dags-att-saga-hej-da",
+    "text": "Det är dags att säga hej då.",
+    "start": 133.199,
+    "slut": 134.903
+  },
+  {
+    "fil": "69-hej-da-fageln",
+    "text": "Hej då, lilla fågeln.",
+    "start": 134.903,
+    "slut": 136.492
+  },
+  {
+    "fil": "70-hej-da-tradet",
+    "text": "Hej då, trädet.",
+    "start": 136.492,
+    "slut": 137.805
+  },
+  {
+    "fil": "71-hej-da-kritan",
+    "text": "Hej då, kritan. Tack för hjälpen.",
+    "start": 137.805,
+    "slut": 140.251
+  },
+  {
+    "fil": "72-hej-da-pulkan",
+    "text": "Hej då, pulkan.",
+    "start": 140.251,
+    "slut": 141.612
+  },
+  {
+    "fil": "73-hej-da-kaninen",
+    "text": "Och hej då, kaninen!",
+    "start": 141.612,
+    "slut": 143.716
+  },
+  {
+    "fil": "74-stanger-boken",
+    "text": "Nu stänger vi boken.",
+    "start": 143.716,
+    "slut": 145.287
+  },
+  {
+    "fil": "75-vi-ses-snart",
+    "text": "Hej då! Vi ses snart!",
+    "start": 145.287,
+    "slut": 147.487313
+  }
+]

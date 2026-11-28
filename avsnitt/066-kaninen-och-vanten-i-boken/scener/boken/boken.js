@@ -4,6 +4,7 @@ import { SIDA, duk, tex } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, v3, rader, scenen, kontur, vik, stall, PARM, SLUTET, fallning, figurKort, vink, kritan, ljuset, djupskarpa, kamera,
   starta, mjuk, bump, lerp, dataUrl, djup } from '/produktion/three-rum/popupbok/uppslag.js';
 import { FH, PLATS, KVIST, SRC, backeY, byggUppslaget } from '../../storyboard/uppslaget.js';
+import { backeLutning } from '../../kod/pulkabacke.js';
 
 const RD=rader(await import('../../storyboard/rader.mjs')), {RAD,S,LN,MAL,SVAR,DURATION,rad,ROSTMAPP,MATTA}=RD;
 const SC=scenen(), {scen,cam}=SC, U=await byggUppslaget(scen);
@@ -17,9 +18,15 @@ const A=L.ARMROR, E=FH/(FOT-31);
 for(const img of [...G.querySelectorAll('image.arm-l,image.arm-l2,image.arm-r,image.arm-r2')]){
   const cl=img.getAttribute('class'), n=cl.includes('arm-l')?'l':'r', group=document.createElementNS('http://www.w3.org/2000/svg','g');
   group.setAttribute('class',cl); img.setAttribute('class','vante-armbild'); img.replaceWith(group);group.appendChild(img);
+  group.insertAdjacentHTML('beforeend',`<image href="/avsnitt/039-kaninen-aker-pulka/klader-lager/overall-arm-${n}.png" width="1024" height="1024"/>`);
   const src=`/assets/rekvisita/tumvantar-rosa/cut/tumvante-rosa-${n==='r'?1:2}.png`;
   group.insertAdjacentHTML('beforeend',`<image class="vante-${n}" href="${src}" width="448" height="685" transform="translate(${L.HAND[n][0]} ${L.HAND[n][1]}) rotate(${n==='r'?135:-135}) scale(.26) translate(-224 -620)"/>`);
 }
+const KL='/avsnitt/039-kaninen-aker-pulka/klader-lager/';
+for(const img of [...G.querySelectorAll('image.leg-l,image.leg-r')]){const cl=img.getAttribute('class'),n=cl.endsWith('l')?'l':'r',g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.setAttribute('class',cl);img.setAttribute('class','klatt-ben');img.replaceWith(g);g.appendChild(img);
+  g.insertAdjacentHTML('beforeend',`<image href="${KL}byxa-${n}.png" width="1024" height="1024"/><image href="${KL}stovel-${n}.png" width="1024" height="1024"/>`);}
+G.querySelector('.mage').insertAdjacentHTML('afterend',`<image href="${KL}overall-kropp.png" width="1024" height="1024"/><image href="${KL}pannband.png" width="1024" height="1024"/>`);
 // Muggens grepp och läppkontakt använder motorns beprövade sak- och drickrörelser.
 const cup=L.sakBild(U.muggBild,U.muggI.width,U.muggI.height,{grepp:[705,330],greppFram:[40,360],fot:[300,640],skala:0.27,folj:0,kant:7,mun:[300,62]});
 cup.svg+='<g class="choklad-anga" fill="none" stroke="#EDF3F8" stroke-width="14" stroke-linecap="round"><path d="M230 10 Q194 -30 232 -70 Q265 -106 231 -142"/><path d="M370 0 Q407 -40 371 -82 Q340 -117 369 -158"/></g>';
@@ -29,7 +36,7 @@ L.rita(G,L.NEUTRAL,L.POSE0);
 ljuset(scen,{himmel:['#F3F8FF','#C7D9EB',2.1],sol:['#FFFAF2',2.0]});
 const DOF=djupskarpa(SC), OPPNA=s(3), STANG=S('slut');
 const FALL=fallning(satt,OPPNA,STANG,{ner:SLUTET.ner,parm:SLUTET.parm,slag:true});
-const FAST=FALL.upp([...BAK,TRAD]);
+const FAST=FALL.upp([...BAK,TRAD,...U.VINTERKORT]);
 FALL.ner([...FAST,PULKA,PALL,MUGG,MAT,VANTE,FIG]); FIG.upp=s(5)-0.3;
 // Kritan ritar fyra saker; alla använder den delade ritmotorn och sina verkliga konturer.
 const KR=kritan(cam), DRAWS=[['pulka',10,11],['pall',34,35],['mugg',53,54],['mat',66,67]];
@@ -59,18 +66,18 @@ async function drawBird(t){const fly=gate(t,s(67),s(67)+2.3),pick=t>s(67)+2.3&&t
 
 // Glesa flingor, med fasta frön och ytor som tar emot dem. Inga slumpanrop i bildrutan.
 const snowGeo=new THREE.SphereGeometry(0.0032,6,4),snowMat=new THREE.MeshBasicMaterial({color:'#FFFFFF',transparent:true,opacity:0.8});
-const FLAKES=Array.from({length:18},(_,i)=>{const f=new THREE.Mesh(snowGeo,snowMat.clone());scen.add(f);return {f,x:-1.23+(i*0.317)%2.45,z:-0.32+(i*0.179)%1.02,fas:(i*0.731)%8};});
+const FLAKES=Array.from({length:12},(_,i)=>{const f=new THREE.Mesh(snowGeo,snowMat.clone());scen.add(f);return {f,x:-1.25+(i*0.317)%2.5,z:-0.32+(i*0.179)%1.02,fas:(i*0.931)%10};});
 const TUSS=U.kort(await (await import('/produktion/three-rum/popupbok/uppslag.js')).lad('/assets/rekvisita/snotuss/cut/snotuss.png'),0.031,0,0,{flik:false});
 const STEAM=Array.from({length:2},(_,i)=>{const points=Array.from({length:19},(_,j)=>v3(Math.sin(j/18*8+i)*0.004, j/18*0.055,0));
   const f=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color:'#E5EDF5',transparent:true,opacity:0.65}));scen.add(f);return f;});
 
-const rideA=m(16)+0.90, rideB=s(19)-0.25, lose=m(18)+0.55, land=lose+0.85;
+const rideA=m(16)+1.98, rideB=s(19)-0.25, lose=m(18)+0.55, land=lose+0.85;
 const handoff=m(40)+0.35, restored=m(46)+0.35, sitFika=s(51)+3.2, cupIn=m(59)-0.15, cupDown=s(68)-0.4;
 function pulkaPos(t){const q=e(t,rideA,rideB);return v3(lerp(-0.84,-0.08,q),SIDA+backeY(lerp(-0.84,-0.08,q)),0.35);}
 // Kontinuerlig gång och trappsteg i världsenheter. Fötterna landar på de målade stegytorna.
 const paths=[
-  [s(5)-0.3,s(5)+1.7,[-1.25,SIDA,0.30],[-1.01,SIDA,0.30],true],
-  [s(14),s(14)+1.3,[-1.01,SIDA,0.30],[-0.91,SIDA+backeY(-0.84)+0.055,0.365],false],
+  [s(5)-0.3,s(5)+1.7,[-1.25,SIDA+backeY(-1.25),0.30],[-1.01,SIDA+backeY(-1.01),0.30],true],
+  [s(14),s(14)+1.3,[-1.01,SIDA+backeY(-1.01),0.30],[-0.91,SIDA+backeY(-0.84)+0.055,0.365],false],
   [s(19)-0.1,s(19)+1.4,[-0.15,SIDA+0.055,0.365],[0.07,SIDA,0.37],false],
   [s(28),s(29)-0.1,[0.07,SIDA,0.37],[0.37,SIDA,0.29],true],
   [s(38),s(38)+1.2,[0.37,SIDA,0.29],[0.25,SIDA+0.068,0.29],false],
@@ -81,7 +88,7 @@ const paths=[
   [s(51)+2.6,sitFika,[-0.20,SIDA,0.37],[-0.15,SIDA+0.055,0.365],false],
 ];
 function bodyPos(t){if(t>=rideA&&t<s(19)-0.1){const p=pulkaPos(t);p.x-=0.07;p.y+=0.055;p.z+=0.015;return p;}
-  let p=v3(-1.25,SIDA,0.30);for(const [a,b,f,g,walk] of paths){if(t<a)break;const u=e(t,a,b);p=v3(...f).lerp(v3(...g),u);if(!walk)p.y+=Math.sin(Math.PI*u)*0.018;}return p;}
+  let p=v3(-1.25,SIDA+backeY(-1.25),0.30);for(const [a,b,f,g,walk] of paths){if(t<a)break;const u=e(t,a,b);p=v3(...f).lerp(v3(...g),u);if(!walk)p.y+=Math.sin(Math.PI*u)*0.018;}return p;}
 function rawPose(t){const n=+rad(t).id||76;let f=L.blanda('neutral','glad',0.9),p={...L.POSE0,armar:[-25,-25],fram:[0,0]};
   for(const [a,b,x,y,walk] of paths)if(walk&&t>a&&t<b){const dist=Math.abs(y[0]-x[0]),u=e(t,a,b),phase=u*dist/0.055;
     const fp=L.steg(phase,Math.min(1,gate(t,a,b)*1.4),Math.sign(y[0]-x[0]));f=fp[0];p=fp[1];}
@@ -103,6 +110,7 @@ function rawPose(t){const n=+rad(t).id||76;let f=L.blanda('neutral','glad',0.9),
     if(n===61){const q=L.ataDel('dricka',t-s(61),5.2);f=q[0];p={...p,...q[1]};}
     if(n>=62)f=L.blanda(f,'jatteglad',0.8);
     p={...p,...L.POSER.sitter,benFram:1,ben:[20,20],benY:[-28,-28],hall:p.hall,fram:p.fram,armar:p.armar,hand:1};
+    p.armar=[p.armar[0],-124];p.fram=[p.fram[0],1];
   }
   if(n===64||n===65||n===67)f={...f,titt:[16,-8]};
   const live=L.vila(f,p,t);f=live[0];p=live[1];p.strack=(p.strack||0)+0.006*Math.sin(t*2.4);
@@ -118,7 +126,8 @@ async function bildruta(t){
   RAMP.scale.y=e(t,OPPNA+0.5,OPPNA+1.4)*(1-e(t,STANG+0.4,STANG+0.9));
   MOLN.forEach(o=>{o.m.position.x=o.x+0.025*Math.sin(t*0.06+o.n*2);});
   const pp=pulkaPos(t);PULKA.m.position.copy(pp);PULKA.y=pp.y;PULKA.m.visible=t>=DRAW.pulka.fyll[1]-0.1;
-  vik(PULKA,FALL.e(PULKA,t,1)); PULKA.m.rotation.z=t<rideB?-Math.atan(0.25)*(1-e(t,rideB-0.8,rideB)):0;
+  vik(PULKA,FALL.e(PULKA,t,1)); PULKA.m.rotation.z=t<rideB?backeLutning(pp.x):0;
+  U.BACKEN.tracks.forEach(track=>track.geometry.setDrawRange(0,Math.round(90*e(t,rideA,rideB))));
   if(PULKA.flik){PULKA.flik.visible=PULKA.m.visible&&t<STANG;PULKA.flik.position.set(pp.x,pp.y+0.001,pp.z+0.007);}
   for(const name of ['pall','mugg','mat']){const D=DRAW[name],K=D.k;K.m.visible=t>D.fyll[1]-0.05;vik(K,FALL.e(K,t,1));
     if(K.flik)K.flik.visible=K.m.visible&&t<STANG;}
@@ -137,21 +146,22 @@ async function bildruta(t){
   G.querySelectorAll('.choklad-anga').forEach(el=>el.setAttribute('opacity',String(0.5+0.15*Math.sin(t*1.3))));
   const h=hand('r');
   VANTE.m.visible=lost;
-  if(t<land){const a=hand('r'),u=e(t,lose,land),end=KVIST.clone();VANTE.m.position.copy(a.lerp(end,u));VANTE.m.position.y+=Math.sin(Math.PI*u)*0.065;VANTE.m.rotation.z=Math.PI*u;}
+  if(t<land){const u=e(t,lose,land),end=KVIST.clone();VANTE.m.position.copy(FLY_START.clone().lerp(end,u));VANTE.m.position.y+=Math.sin(Math.PI*u)*0.065;VANTE.m.rotation.z=Math.PI*u;}
   else if(t<handoff){VANTE.m.position.copy(KVIST);VANTE.m.rotation.z=Math.PI;}
-  else {VANTE.m.position.copy(h);VANTE.m.rotation.z=0.8*(1-e(t,handoff,restored));}
+  else {VANTE.m.position.copy(KVIST.clone().lerp(h,e(t,handoff,handoff+0.4)));VANTE.m.rotation.z=0.8*(1-e(t,handoff,restored));}
   VANTE.m.rotation.x=0;
   const sn0=m(42)+0.25,sn1=m(43)+0.15,sn2=s(44)+0.55,sn3=sn2+0.8;
   TUSS.m.visible=t>=sn0&&t<sn3+0.5;const nose=fig2varld([512,425]);
   if(t<sn1){const u=e(t,sn0,sn1);TUSS.m.position.copy(KVIST.clone().lerp(nose,u));}
   else if(t<sn2)TUSS.m.position.copy(nose);
   else {const u=e(t,sn2,sn3);TUSS.m.position.copy(nose);TUSS.m.position.x+=u*0.12;TUSS.m.position.y=lerp(nose.y,SIDA,u);}
-  FLAKES.forEach(({f,x,z,fas})=>{const u=((t+fas)%8)/8;f.visible=t>OPPNA+1.2&&t<STANG;f.position.set(x+0.02*Math.sin(t*0.3+fas),SIDA+(1-u)*0.95,z);f.material.opacity=0.7*Math.min(1,u*12,(1-u)*12);});
+  FLAKES.forEach(({f,x,z,fas})=>{const u=((t+fas)%10)/10;f.visible=t>OPPNA+1.2&&t<STANG;f.position.set(x+0.02*Math.sin(t*0.3+fas),SIDA+(1-u)*0.95,z);f.material.opacity=0.7*Math.min(1,u*12,(1-u)*12);});
   STEAM.forEach((st,i)=>{st.visible=t>=m(55)&&t<cupIn;st.position.set(-0.28+(i-0.5)*0.018,SIDA+0.16+0.075,0.395);st.material.opacity=0.45+0.12*Math.sin(t*1.4+i);});
   await drawBird(t);await FIG.textur(t);
   DOF.fokus(KAM.aktiv(t));scen.updateMatrixWorld(true);
   let ov=KR.rita(t);if(t>=m(27)&&t<m(27)+1.1)ov+=KR.glimt(t,m(27),KVIST,45,3);
   $('ov').innerHTML=ov;DOF.komp.render();
+  window.KONTAKT={t,rad:rad(t).id,fot:kanin.position.toArray(),tass:h.toArray(),kvist:KVIST.toArray(),avstand:h.distanceTo(KVIST)};
 }
 
 satt(PARM[1]);scen.updateMatrixWorld(true);
@@ -160,5 +170,6 @@ let prev='';for(const r of RAD){if(r.id==='01'){KAM.oppning(r.s,s(3)+1.0,'in');p
   if(+r.id<=3)continue;if(r.id==='slut'){KAM.slutet(r.s,insida);continue;}
   const name=r.st.vy;if(name===prev)continue;glid(r.s,1.2,name);prev=name;}
 const VOL=f=>/kanin/.test(f)?1.2:/fagel-pip/.test(f)?0.65:/glitter/.test(f)?0.55:0.7;
+kanin.position.copy(bodyPos(lose-0.001));L.rita(G,...pose(lose-0.001));const FLY_START=hand('r').clone();
 window.PROV={ride:[rideA,rideB],vante:[lose,land],pall:[s(38),s(42)],fika:[s(60),s(63)],fagelmat:[s(66),s(68)],status:'Första rörelseprov, ej slutgodkänt'};
 starta(RD,KAM.plan(DURATION),bildruta,{rost:ROSTMAPP,vol:VOL,matta:MATTA,RIT:KR.RIT});

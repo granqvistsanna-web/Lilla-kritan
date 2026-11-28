@@ -1,0 +1,452 @@
+[
+  {
+    "fil": "01-titta-en-bok",
+    "forra_toppen": -5.4,
+    "gain_db": 2.4,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "02-ska-vi-se",
+    "forra_toppen": -2.7,
+    "gain_db": -0.3,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "03-boken-oppnar",
+    "forra_toppen": -8.3,
+    "gain_db": 5.3,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "04-vinter-i-boken",
+    "forra_toppen": -1.3,
+    "gain_db": -1.7,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "05-hej-kaninen",
+    "forra_toppen": -1.4,
+    "gain_db": -1.6,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "06-vad-vill-du",
+    "forra_toppen": -5.5,
+    "gain_db": 2.5,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "07-vill-aka-pulka",
+    "forra_toppen": -5.9,
+    "gain_db": 2.9,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "08-ingen-pulka",
+    "forra_toppen": -7.7,
+    "gain_db": 4.7,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "09-dar-kommer-kritan",
+    "forra_toppen": -7.6,
+    "gain_db": 4.6,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "10-hm",
+    "forra_toppen": -12.1,
+    "gain_db": 9.1,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "11-en-pulka",
+    "forra_toppen": -1.4,
+    "gain_db": -1.6,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "12-varsagod-pulkan",
+    "forra_toppen": -1.8,
+    "gain_db": -1.2,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "13-tack-pulkan",
+    "forra_toppen": -2.0,
+    "gain_db": -1.0,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "14-sitter-du-bra",
+    "forra_toppen": -5.3,
+    "gain_db": 2.3,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "15-nerfor-backen",
+    "forra_toppen": -2.1,
+    "gain_db": -0.9,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "16-klara-fardiga-ak",
+    "forra_toppen": -2.3,
+    "gain_db": -0.7,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "17-heja-kaninen",
+    "forra_toppen": -1.7,
+    "gain_db": -1.3,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "18-vanten-flyger",
+    "forra_toppen": -1.4,
+    "gain_db": -1.6,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "19-var-tog-vanten-vagen",
+    "forra_toppen": -5.3,
+    "gain_db": 2.3,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "20-den-ar-borta",
+    "forra_toppen": -14.9,
+    "gain_db": 11.9,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "21-kanns-det-kallt",
+    "forra_toppen": -9.3,
+    "gain_db": 6.3,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "22-hjalps-at",
+    "forra_toppen": -6.9,
+    "gain_db": 3.9,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "23-vem-piper",
+    "forra_toppen": -6.9,
+    "gain_db": 3.9,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "24-en-gul-fagel",
+    "forra_toppen": -3.1,
+    "gain_db": 0.1,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "25-hej-fageln",
+    "forra_toppen": -3.2,
+    "gain_db": 0.2,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "26-ser-du-vanten",
+    "forra_toppen": -6.8,
+    "gain_db": 3.8,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "27-uppe-pa-grenen",
+    "forra_toppen": -1.5,
+    "gain_db": -1.5,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "28-en-liten-kvist",
+    "forra_toppen": -8.8,
+    "gain_db": 5.8,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "29-tassen-stracks",
+    "forra_toppen": -10.5,
+    "gain_db": 7.5,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "30-nar-du",
+    "forra_toppen": -6.6,
+    "gain_db": 3.6,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "31-nastan",
+    "forra_toppen": -11.7,
+    "gain_db": 8.7,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "32-vad-gor-vi",
+    "forra_toppen": -8.9,
+    "gain_db": 5.9,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "33-kritan-har-en-ide",
+    "forra_toppen": -2.1,
+    "gain_db": -0.9,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "34-kritan-ritar-pallen",
+    "forra_toppen": -7.4,
+    "gain_db": 4.4,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "35-en-pall",
+    "forra_toppen": -1.4,
+    "gain_db": -1.6,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "36-varsagod-pallen",
+    "forra_toppen": -1.7,
+    "gain_db": -1.3,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "37-tack-for-pallen",
+    "forra_toppen": -1.1,
+    "gain_db": -1.9,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "38-ett-steg",
+    "forra_toppen": -9.8,
+    "gain_db": 6.8,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "39-tva-steg",
+    "forra_toppen": -6.5,
+    "gain_db": 3.5,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "40-nu-nar-du",
+    "forra_toppen": -4.3,
+    "gain_db": 1.3,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "41-forsiktigt",
+    "forra_toppen": -10.6,
+    "gain_db": 7.6,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "42-lite-sno",
+    "forra_toppen": -2.3,
+    "gain_db": -0.7,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "43-rakt-pa-nosen",
+    "forra_toppen": -0.3,
+    "gain_db": -2.7,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "44-skakar-av-snon",
+    "forra_toppen": -10.8,
+    "gain_db": 7.8,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "45-nu-har-du-vanten",
+    "forra_toppen": -9.1,
+    "gain_db": 6.1,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "46-vanten-pa-igen",
+    "forra_toppen": -1.2,
+    "gain_db": -1.8,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "47-en-vante-tva-vantar",
+    "forra_toppen": -4.8,
+    "gain_db": 1.8,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "48-varma-tassar",
+    "forra_toppen": -13.9,
+    "gain_db": 10.9,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "49-dags-for-paus",
+    "forra_toppen": -4.1,
+    "gain_db": 1.1,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "50-en-fikapaus",
+    "forra_toppen": -3.5,
+    "gain_db": 0.5,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "51-tillbaka-till-pulkan",
+    "forra_toppen": -10.9,
+    "gain_db": 7.9,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "52-kritan-ritar-igen",
+    "forra_toppen": -6.8,
+    "gain_db": 3.8,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "53-vad-blir-det",
+    "forra_toppen": -8.2,
+    "gain_db": 5.2,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "54-en-mugg",
+    "forra_toppen": -1.7,
+    "gain_db": -1.3,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "55-lite-anga",
+    "forra_toppen": -10.0,
+    "gain_db": 7.0,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "56-varm-choklad",
+    "forra_toppen": -2.5,
+    "gain_db": -0.5,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "57-varsagod-chokladen",
+    "forra_toppen": -1.6,
+    "gain_db": -1.4,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "58-tack-chokladen",
+    "forra_toppen": -2.8,
+    "gain_db": -0.2,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "59-muggen-mellan-tassarna",
+    "forra_toppen": -10.5,
+    "gain_db": 7.5,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "60-blaser-lite",
+    "forra_toppen": -8.5,
+    "gain_db": 5.5,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "61-en-liten-klunk",
+    "forra_toppen": -11.7,
+    "gain_db": 8.7,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "62-gott-med-choklad",
+    "forra_toppen": -1.5,
+    "gain_db": -1.5,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "63-suckar-nojt",
+    "forra_toppen": -12.3,
+    "gain_db": 9.3,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "64-fageln-piper-igen",
+    "forra_toppen": -7.0,
+    "gain_db": 4.0,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "65-fikapaus-med-sallskap",
+    "forra_toppen": -6.4,
+    "gain_db": 3.4,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "66-fagelmat",
+    "forra_toppen": -7.5,
+    "gain_db": 4.5,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "67-fikapaus-med-sallskap-igen",
+    "forra_toppen": -8.7,
+    "gain_db": 5.7,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "68-dags-att-saga-hej-da",
+    "forra_toppen": -5.6,
+    "gain_db": 2.6,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "69-hej-da-fageln",
+    "forra_toppen": -5.4,
+    "gain_db": 2.4,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "70-hej-da-tradet",
+    "forra_toppen": -5.8,
+    "gain_db": 2.8,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "71-hej-da-kritan",
+    "forra_toppen": -10.1,
+    "gain_db": 7.1,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "72-hej-da-pulkan",
+    "forra_toppen": -3.5,
+    "gain_db": 0.5,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "73-hej-da-kaninen",
+    "forra_toppen": -1.8,
+    "gain_db": -1.2,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "74-stanger-boken",
+    "forra_toppen": -14.0,
+    "gain_db": 11.0,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  },
+  {
+    "fil": "75-vi-ses-snart",
+    "forra_toppen": -2.2,
+    "gain_db": -0.8,
+    "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
+  }
+]

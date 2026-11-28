@@ -7,8 +7,8 @@ Färdigt manus från Sanna · 2026-11-28. Den numrerade listan till delningen ä
 | Steg | Status och underlag |
 |---|---|
 | 1 · Manus | **Klart från Sanna:** ”manus ready” och replikerna nedan. Endast stavning och skiljetecken har rättats i lästexten. |
-| 2 · Material och uppslag | Befintlig kanin, pulka, rosa vantar, pall, mugg och gul fågel används. En liten åkbar snöbacke byggs på vänster sida i uppslaget. Material och kontakter återstår att granska i stillbilder. |
-| 3 · Röst | Malins tagning 1 mottagen: **147,487 s**, 44,1 kHz mono MP3. Arkiverad som `produktion/ljud-original/roster/066/malin-tagning-1.mp3`. Delning och kontroll pågår. |
+| 2 · Material och uppslag | Befintlig kanin, pulka, rosa vantar, pall, mugg och gul fågel används. En liten åkbar snöbacke byggs på vänster sida i uppslaget. Stillbilder är renderade för kontroll. Vintermiljön återanvänder delarna från 064; materiallistan finns i `bildlista.md`. |
+| 3 · Röst | Malins tagning 1 mottagen: **147,487 s**, 44,1 kHz mono MP3. Arkiverad som `produktion/ljud-original/roster/066/malin-tagning-1.mp3`. Tagningen är delad i 75 filer och toppnormaliserad mot −3 dBFS. Röstkontrollen dokumenteras i `ljud/rostkontroll-slut.txt`; lyssning på rad 22 och ett eventuellt omtag av avskedsraden återstår. |
 | 4 · Ljud | Befintlig vintermatta, kaninpip, fågelpip och bokljud. |
 | 5–6 · Rörelseprov | **Uttryckligen beställt av Sanna:** ”start moton too”. Ett första rörelseprov görs nu; beställningen är inte ett slutgodkännande av layout eller film. |
 
@@ -17,7 +17,8 @@ Färdigt manus från Sanna · 2026-11-28. Den numrerade listan till delningen ä
 Kaninen vill åka pulka. Kritan ritar pulkan och kaninen åker nedför en **kort verklig snöbacke i uppslaget**, från vänster mot det plana mittfältet. Vanten lossnar och fastnar synligt i trädet till höger. Fågeln piper; barnet ser vanten. Kritan ritar en pall som kaninen kliver upp på och hämtar vanten. Lite snö landar på nosen. Tillbaka på den parkerade pulkan blir det fika: kritan ritar varm choklad och sedan lite fågelmat, så att fågeln också får fika.
 
 - Ett enda bokuppslag. Blå pärm med pulkans siluett. Ingen separat logotypöppning.
-- En riggad kanin och en liten gul fågel. Kaninen pratar inte med ord.
+- En riggad kanin och en liten gul fågel. Kaninen pratar inte med ord. Kaninen bär pannbandet från 064 samt overall och stövlar från 039 från entrén.
+- Pulkan har inget rep, enligt Sannas senaste instruktion. Lätt snöfall, snödrivor och snötäckta stenar finns också i förgrunden.
 - Fyra teckningar enligt Sannas manus: **pulka, pall, chokladmugg och fågelmat**. Detta ersätter första planens tre teckningar.
 - Snöbacken är en liten egen uppfälld form med användbar ovansida på vänster del av sidan. De bakre kullkorten är fortfarande landskapskuliss. Pulkan och kaninen följer backens verkliga höjd, sedan stannar de på sidan.
 - Trädet står till höger och vanten hänger kvar på samma kvist. Pallen placeras under kvisten utan att skymma pulkan. Fågeln sitter synlig från början; under fikat kommer den ner till fröna.
@@ -196,3 +197,7 @@ Bilderna visar **röd pulka, gul fågel, rosa vante, ett/två steg och en/två v
 Den hela rösttagningen är **2:27,487** inklusive sina pauser. Det är **inte filmens längd**. Filmens tid räknas efter delning ur varje röstfils längd, luft mellan replikerna, gisspauserna, ritandet och de tysta rörelserna. Första planens budget på 152,05 s är inaktuell efter det längre manuset och den fjärde teckningen.
 
 Rörelseprovet görs på Sannas uttryckliga begäran medan rösten delas. Det är ett lokalt arbetsprov. Layout, rekvisitakonturer, röstkontroll och kontakterna behöver fortfarande granskas innan en slutrendering.
+
+## Rörelseprov 2026-11-29
+
+Scenen har nu en sökbar tidslinje med uppmätta längder för 75 röstfiler och återanvänder vintermiljön från 064. Första provets längd är cirka **4:43 för bokscenen**, inklusive den föreslagna luften och ritpauserna, före prenumerera-kort och outro. Det är en arbetslängd för Sannas längre manus, inte en slutgodkänd klippning. Ett kort ljudsatt pulkaprov renderas separat före en hel förhandsvisning.

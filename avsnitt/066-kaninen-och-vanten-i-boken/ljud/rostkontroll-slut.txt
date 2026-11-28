@@ -1,0 +1,13 @@
+Antal röstfiler: 75
+Vågformskontroll: []
+13-tack-pulkan.m4a : tack kritan
+14-sitter-du-bra.m4a : sitter du bra
+16-klara-fardiga-ak.m4a : klara färdiga åk
+21-kanns-det-kallt.m4a : känns det kallt
+22-hjalps-at.m4a : det hjälps åt att hitta vanten
+71-hej-da-kritan.m4a : hej då kritab tack för hjälpen
+Ordtider: [00:00:00.000 --> 00:00:00.120]
+[00:00:00.120 --> 00:00:00.960]   Klara,
+[00:00:00.960 --> 00:00:01.980]   färdiga,
+[00:00:01.980 --> 00:00:02.560]   åk!
+[00:00:02.820 --> 00:00:03.280]   Wee!
