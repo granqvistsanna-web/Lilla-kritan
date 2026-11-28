@@ -89,6 +89,9 @@ def cmd_lokal(a):
                 r = d.get(k)
                 if m is None:
                     d.pop(k, None)
+                elif name == "videos" and r:   # same rule as pickVideo on the page: only status, only for the render on GitHub
+                    if r.get("rendered") == m.get("rendered") and not (r.get("status") == "live" and m.get("status") in ("klar", "granska")):
+                        r.update(status=m.get("status"), approved=m.get("approved"))
                 elif not (name == "feedback" and r and r.get("fixed") and (r.get("fixedAt") or 1) > (m.get("fixedAt") or 0)):
                     d[k] = m
         mutate(name, fn, f"{name}: {len(diff)} från webbläsaren")

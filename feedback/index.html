@@ -724,9 +724,12 @@ const writer = makeWriter((...a) => mutate(...a).catch(err => { if (!/nyckeln/.t
 // The local copy keeps only what differs from GitHub; null marks something removed here.
 const LOCAL = "lk-feedback-lokal", remote = { feedback: {}, videos: {} };
 const readLocal = () => { try { return JSON.parse(localStorage.getItem(LOCAL)) || { feedback: {}, videos: {} }; } catch (e) { return { feedback: {}, videos: {} }; } };
-const merge = (r, l = {}) => { const d = { ...r }; for (const k in l) l[k] === null ? delete d[k] : d[k] = l[k]; return d; };
+// A browser copy of a video is a whole old document: take only its status, and only while it is about the render on GitHub.
+// Never undo Live with a Godkänd or Att granska from before it went up.
+const pickVideo = (r, m) => !r ? m : r.rendered !== m.rendered || (r.status === "live" && ["klar", "granska"].includes(m.status)) ? r : { ...r, status: m.status, approved: m.approved };
+const merge = (r, l = {}, vid = false) => { const d = { ...r }; for (const k in l) l[k] === null ? delete d[k] : d[k] = vid ? pickVideo(r[k], l[k]) : l[k]; return d; };
 const localMutate = async (name, fn) => {
-  const l = readLocal(), d = JSON.parse(JSON.stringify(merge(remote[name], l[name]))); fn(d);
+  const l = readLocal(), d = JSON.parse(JSON.stringify(merge(remote[name], l[name], name === "videos"))); fn(d);
   const diff = {}; for (const k in d) if (JSON.stringify(d[k]) !== JSON.stringify(remote[name][k])) diff[k] = d[k];
   for (const k in remote[name]) if (!(k in d)) diff[k] = null;
   l[name] = diff; try { localStorage.setItem(LOCAL, JSON.stringify(l)); } catch (e) { throw new Error("webbläsaren sparar inte"); }
@@ -751,7 +754,7 @@ async function sendLocal() {
     const diff = l[name] || {}, n = Object.keys(diff).length; if (!n) continue;
     await mutate(name, d => { for (const k in diff) { const m = diff[k], r = d[k];
       if (m === null) delete d[k];
-      else if (!(name === "feedback" && r && r.fixed && (r.fixedAt || 1) > (m.fixedAt || 0))) d[k] = m; } },
+      else if (!(name === "feedback" && r && r.fixed && (r.fixedAt || 1) > (m.fixedAt || 0))) d[k] = name === "videos" ? pickVideo(r, m) : m; } },
       `${name}: ${n} sparade i webbläsaren skickade upp`);
     l[name] = {}; try { localStorage.setItem(LOCAL, JSON.stringify(l)); } catch (e) {}
     toast(`${n} ${name === "feedback" ? "kommentarer" : "videoändringar"} från webbläsaren skickade till GitHub`);
@@ -774,7 +777,7 @@ async function loadNow() {
     if (!token && l.feedback) { for (const k in l.feedback) { const r = f.data[k], m = l.feedback[k];
       if (r && m && ((r.fixed && (r.fixedAt || 1) > (m.fixedAt || 0)) || JSON.stringify(r) === JSON.stringify(m))) delete l.feedback[k]; }
       try { localStorage.setItem(LOCAL, JSON.stringify(l)); } catch (e) {} }
-    store.feedback = merge(f.data, l.feedback); store.videos = merge(v.data, l.videos);
+    store.feedback = merge(f.data, l.feedback); store.videos = merge(v.data, l.videos, true);
     db = token ? writer : localWriter;
     $("#dbStatus").textContent = token ? "" : "Sparas i den här webbläsaren. Det du skriver kopieras också direkt, klistra in det hos Claude.";
     apply();
