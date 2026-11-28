@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { duk, kritYta, tex, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, kl, k01, lerp, mjuk, bump, reser, v3, rader, scenen, dataUrl, kontur, mat, djup, vik, stall, PARM, fallning, figurKort,
   kritan, ljuset, djupskarpa, kamera, starta, SLUTET } from '/produktion/three-rum/popupbok/uppslag.js';
-import { RQ, KH, BO_OFF, MH, TH, MUSPOS, LUFT, byggUppslaget } from '/avsnitt/065-varen-i-boken/storyboard/uppslaget.js';
+import { RQ, KH, BO_OFF, MH, TH, MUSPOS, LUFT, INSEKTER, byggUppslaget } from '/avsnitt/065-varen-i-boken/storyboard/uppslaget.js';
 
 // ---- raderna ----
 const RD = rader(await import('/avsnitt/065-varen-i-boken/storyboard/rader.mjs')), { RAD, RR, S, LN, MAL, SVAR, DURATION, rad, GLES } = RD;
@@ -101,14 +101,20 @@ function ritaInsekter(t, steg) {   // ny brusbild 6 gånger/s, kanten och boilen
 // ---- fågeln vid boet (Sanna 28/11 3:16 "Incl bird in scene too"): 043:s fagel.js som 064:s tre fåglar (kroppen urklippt, vinge,
 // näbb och öga i kod). En liten gul fågel på boets bortre kant till höger, bakom äggen (boet täcker fötterna), näbben utåt. Piper på
 // fagel-pip (rad 24 och 24d) med ett litet hopp, blinkar ibland. Följer trädet som boet.
-const FB = { x: -150, y: -330, w: 1100, h: 1050 }, FE = 0.04 / 689, FAGEL_PLATS = v3(0.046, 0.048, -0.004);   // fötterna i boets ruta (boets fot = 0)
+const FB = { x: -150, y: -330, w: 1100, h: 1050 }, FE = 0.058 / 689, FAGEL_PLATS = v3(0.046, 0.048, -0.004);   // fötterna i boets ruta (boets fot = 0)
 const FAGEL_URL = await dataUrl(`${RQ}smafaglar/cut/fagel-kropp-gul-kod.png`);
 const FAGEL = (() => { const c = duk(440, 420), T = tex(c), g = new THREE.PlaneGeometry(FB.w * FE, FB.h * FE);
   g.translate((FB.x + FB.w / 2 - 400) * FE, (689 - (FB.y + FB.h / 2)) * FE, 0);   // origo i fötterna
   const m = new THREE.Mesh(g, mat(T, { alphaTest: 0.5, side: THREE.DoubleSide })); m.castShadow = true; m.customDepthMaterial = djup(T); scen.add(m);
   return { c, T, m, nyckel: '', img: new Image() }; })();
+// fågeln flyger (Sanna 28/11 "bird flying around in spring"): på rad 20b, under solen, lyfter ur boet, ut framför trädet och i en mjuk
+// båge över himlen ut till höger (näbben åt höger, vänds aldrig). Utanför bild till rad 22, då sitter den i boet igen (trädet syns inte där emellan).
+// Lyfter först (y) och går sedan fram (z +0,1, framför alla träd, moln och solen), så att den aldrig går genom boet, trädet eller himlen.
+const FAGEL_FLYG = [S('20b') + 1.3, S('20b') + 5.6], FAGEL_HEM = S('22');
+const fagelBana = (P0, u) => v3(P0.x + 1.6 * (0.35 * u * u + 0.65 * u), P0.y + 0.2 * Math.sin(Math.PI / 2 * Math.min(1, u / 0.45)) + 0.02 * Math.sin(2 * Math.PI * 1.6 * u) * k01(u / 0.3),
+  P0.z + 0.35 * mjuk((u - 0.06) / 0.4));   // närmare kameran: större i bild
 async function ritaFagel(o) {   // ritar om bara när läget ändras (064)
-  const F = FAGEL, q = { flax: 0, oppen: +o.oppen.toFixed(2), blink: +o.blink.toFixed(1), t: 0 }, n = JSON.stringify(q);
+  const F = FAGEL, q = { flax: +(o.flax || 0).toFixed(2), oppen: +o.oppen.toFixed(2), blink: +o.blink.toFixed(1), t: o.flax > 0.01 ? +o.t.toFixed(3) : 0 }, n = JSON.stringify(q);
   if (n === F.nyckel) return; F.nyckel = n;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${FB.x} ${FB.y} ${FB.w} ${FB.h}" width="440" height="420">${window.fagelSvg('gul', { ...q, href: FAGEL_URL })}</svg>`;
   const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); F.img.src = url; await F.img.decode(); URL.revokeObjectURL(url);
@@ -160,7 +166,7 @@ const FOTDROPPAR = [1.0, 1.15, 1.3].map(s => S('12') + s);   // ur pipen när ka
 const VATTNA = { rod: [S('14') + 0.1, UPP.rod], gul: [S('15') + 1.0, UPP.gul], lila: [S('19') + 1.0, UPP.lila] };
 // musens platser och promenader (storyboardens MUSPOS): till vänster om blomman den vattnar, kannan i höger hand
 const GA = [[S('13') + 3.0, S('14') - 0.05, 'start', 'rod'], [S('15') - 0.7, S('15') + 0.9, 'rod', 'gul'], [S('19') - 0.7, S('19') + 0.9, 'gul', 'lila'],
-  [S('21') + 0.1, S('21') + 1.9, 'lila', 'blommor'], [S('26b') + 1.5, S('26b') + 3.0, 'blommor', 'start']];   // 21: kameran följer med, pausen stilla; 26b: hem efter "Hej då, blommorna!"
+  [S('21') + 0.1, S('21') + 1.9, 'lila', 'blommor'], ...(INSEKTER === 'tulpan' ? [] : [[S('26b') + 1.5, S('26b') + 3.0, 'blommor', 'start']])];   // tulpan: musen stannar till höger om den lila (hemma skymde den djuren)   // 21: kameran följer med, pausen stilla; 26b: hem efter "Hej då, blommorna!"
 const SKUTT = [{ t0: S('12b') + 0.15, d: 0.38, h: 0.03 }, { t0: S('12b') + 0.6, d: 0.34, h: 0.022 }];   // två små glädjeskutt
 function musPos(t) {
   let [x, z] = MUSPOS.start, y = 0;
@@ -171,6 +177,7 @@ function musPos(t) {
 }
 const gar = t => { for (const [a, b, f, g] of GA) if (t > a - 0.25 && t < b + 0.25) return { k: bump(a, b, t, 0.25), dir: Math.sign(MUSPOS[g][0] - MUSPOS[f][0]) }; return null; };
 // fjärilen: flyger till huvudet (rad 23) och tillbaka (rad 23b)
+const INFLYG = [S('21') + 0.6, S('21') + 2.4], KRYP_IN = [S('21') + 1.2, S('21') + 3.2];   // tulpan: djuren kommer till de vattnade tulpanerna
 const FLYG = [[S('23') + 0.2, S('23') + 1.4], [S('23b') + 2.4, S('23b') + 3.4]];
 const HUVUD = [512, 212];   // mellan öronen, huvudets topp
 const KLAPP = S('20') + 0.3 + LN(31) + 0.1 - 1.0;   // riggens klapp möts vid 1, 1,5 och 2 s
@@ -298,19 +305,30 @@ async function ritaMus(t) {
   await MUSKORT.textur(t);
 }
 
-// vattnet ur kannan: små droppar i en båge från pipen ner på bladen vid stjälkens fot, framför kortet
+// vattnet ur kannan (Sanna 28/11 "calmer better water animation", "match water animation with water sound"): en jämn, lugn stråle
+// av små droppar ur pipen i en båge ner till stjälkens fot. En droppe var 0,06 s medan kannan är helt lutad (STRALE), 0,5 s i luften,
+// tunnare i början och slutet, landar med en liten tryckning. Vattenljudet går från första droppen landar till sista (ljudet nedan).
+const FLYG_V = 0.5, TAKT_V = 0.06;
+const STRALE = Object.fromEntries(Object.entries(VATTNA).map(([f, [a, b]]) => [f, [a + 0.35, b + 0.05]]));
 const DROPPAR = new THREE.Group();
-for (let i = 0; i < 12; i++) DROPPAR.add(new THREE.Mesh(new THREE.SphereGeometry(0.013 + 0.003 * (i % 2), 12, 10), mat(null, { color: '#BFE6FF', emissive: '#3f86c0', emissiveIntensity: 0.35 })));
+for (let i = 0; i < 12; i++) DROPPAR.add(new THREE.Mesh(new THREE.SphereGeometry(0.0072, 12, 10), mat(null, { color: '#BFE6FF', emissive: '#3f86c0', emissiveIntensity: 0.35 })));
 scen.add(DROPPAR);
 function vattna(t) {
-  DROPPAR.visible = false; if (!PIPV) return;
-  const e = Object.entries(VATTNA).find(([, [a, b]]) => t > a + 0.3 && t < b + 0.35); if (!e) return;
-  const [fl, [a, b]] = e, T = TULPAN[fl], mal = v3(T.x - 0.03, SIDA + 0.055, T.z + 0.02);
+  DROPPAR.visible = false; DROPPAR.children.forEach(d => { d.visible = false; }); if (!PIPV) return;
+  const e = Object.entries(STRALE).find(([, [a, b]]) => t >= a && t < b + FLYG_V); if (!e) return;
+  const [fl, [a, b]] = e, T = TULPAN[fl], mal = v3(T.x - 0.012, SIDA + 0.018, T.z + 0.03);
   DROPPAR.visible = true;
-  DROPPAR.children.forEach((d, i) => { const t0 = a + 0.3 + i * 0.09, u = ((t - t0) * 1.6) % 1;   // en droppe i taget, 0,6 s i luften
-    d.visible = t >= t0 && t - (t - t0) % 0.625 < b - 0.05; if (!d.visible) return;
-    d.position.set(lerp(PIPV.x, mal.x, u) + 0.004 * Math.sin(i * 2.3), lerp(PIPV.y, mal.y, u * u) + 0.03 * Math.sin(Math.PI * u) * (1 - u), lerp(PIPV.z, mal.z, u)); });
+  for (let k = Math.max(0, Math.ceil((t - FLYG_V - a) / TAKT_V)); a + k * TAKT_V <= Math.min(t, b); k++) {
+    const s = a + k * TAKT_V, u = (t - s) / FLYG_V, d = DROPPAR.children[k % 12];
+    const r = 0.55 + 0.45 * mjuk((s - a) / 0.3) * mjuk((b - s) / 0.3), plask = k01((u - 0.88) / 0.12);
+    d.visible = true;
+    d.position.set(lerp(PIPV.x, mal.x, u), PIPV.y + (mal.y - PIPV.y) * u * u + 0.02 * u * (1 - u), lerp(PIPV.z, mal.z, mjuk((u - 0.6) / 0.4)));   // bakåt mot stjälken först när strålen är förbi musens kropp och svans
+    d.scale.set(r * (1 + 0.5 * plask), r * (1.25 - 0.25 * u - 0.6 * plask), r);   // lite avlång i fallet, trycks platt när den landar
+  }
 }
+// vattenljudet följer strålen: in när första droppen landar, ut när den sista har landat (i stället för radernas fasta 5,4 s)
+for (const r of RAD) if (r.ljud) r.ljud = r.ljud.filter(l => !/regn-droppar-1-stark/.test(l[0]));
+const VATTENLJUD = Object.values(STRALE).map(([a, b]) => ({ t: a + FLYG_V * 0.85, fil: 'assets/ljud/effekter/regn-droppar/regn-droppar-1-stark.m4a', vol: 2.0, langd: b - a + 0.25, fadeIn: 0.15, fade: 0.35 }));
 
 const glimt = (t, a, d = 0.6) => bump(a, a + d, t, 0.2);
 const PIP_T = ['24', '24d'].map(id => S(id) + RR[id].ljud.find(l => /fagel-pip/.test(l[0]))[1]);
@@ -352,7 +370,7 @@ async function bildruta(t) {
   // solen glimtar (rad 07, 20b)
   SOLEN.scale.setScalar(1 + 0.1 * Math.max(glimt(t, S('07') + 0.3, 0.8), glimt(t, S('20b') + 0.2, 0.8)));
   SOLEN.rotation.z = 0.04 * Math.sin(t * 1.1);   // vajar lugnt fram och tillbaka (±2°), snurrar aldrig
-  for (const k of MOLNEN) k.m.position.x = k.x + 0.012 * t * (k.i % 2 ? -1 : 1) * (1 + k.i * 0.3);
+  for (const k of MOLNEN) k.m.position.x = k.x + 0.05 * Math.sin(t * 0.06 * (1 + 0.3 * k.i) + 2 * k.i);
   // kannan: ligger platt där kritan ritade den, reser sig, glider till handen; ställs tillbaka i gräset (rad 20)
   const K = KANNA_K, ke = fallE(K);
   K.m.scale.setScalar(1); K.m.position.set(K.x, K.y, K.z); K.m.visible = t >= KANNA_KLAR - 0.05 && (t < GLIDA[1] || t >= SATT_NER[1] - 0.02);
@@ -366,25 +384,35 @@ async function bildruta(t) {
     for (const a of PIP_T) if (t > a && t < a + 1.6) BOET.m.rotation.z = 0.06 * Math.exp(-(t - a) * 2.5) * Math.sin((t - a) * 11);   // äggen gungar när fågeln piper
     // fågeln: piper (näbben öppnas två gånger) och hoppar lite på varje pip
     const pip = Math.max(0, ...PIP_T.map(a => Math.max(bump(a, a + 0.22, t, 0.07), bump(a + 0.32, a + 0.54, t, 0.07)))), hopp = Math.max(0, ...PIP_T.map(a => bump(a - 0.05, a + 0.35, t, 0.12)));
-    FAGEL.m.position.copy(LOVTRAD.m.localToWorld(BO_OFF.clone().add(FAGEL_PLATS))).add(v3(0, 0.008 * hopp, 0)); FAGEL.m.rotation.x = LOVTRAD.m.rotation.x;
-    FAGEL.m.scale.set(1, 1 + 0.05 * hopp, 1); FAGEL.m.visible = BOET.m.visible;
-    await ritaFagel({ oppen: pip, blink: (t % 3.7) < 0.12 ? 1 : 0 }); }
+    const P0 = LOVTRAD.m.localToWorld(BO_OFF.clone().add(FAGEL_PLATS)), fl = t >= FAGEL_FLYG[0] && t < FAGEL_FLYG[1];
+    FAGEL.m.position.copy(fl ? fagelBana(P0, (t - FAGEL_FLYG[0]) / (FAGEL_FLYG[1] - FAGEL_FLYG[0])) : P0.add(v3(0, 0.008 * hopp, 0))); FAGEL.m.rotation.x = fl ? 0 : LOVTRAD.m.rotation.x;
+    FAGEL.m.scale.set(1, 1 + 0.05 * hopp, 1); FAGEL.m.visible = BOET.m.visible && !(t >= FAGEL_FLYG[1] && t < FAGEL_HEM);
+    const fk = fl ? mjuk((t - FAGEL_FLYG[0]) / 0.3) : 0;   // vingarna kommer igång mjukt, 2,4 slag/s (fagel.js slår 4/s, tiden × 0,6)
+    await ritaFagel({ oppen: pip, blink: (t % 3.7) < 0.12 ? 1 : 0, flax: 0.5 * fk, t: t * 0.6 }); }
   // fjärilen: på den rosa blomman (fälls med den), vingarna fälls sakta; flyger till huvudet och tillbaka
-  ROSA_K.m.updateMatrixWorld(true); GULA_K.m.updateMatrixWorld(true);
-  const paRosa = ROSA_K.m.localToWorld(v3(0, 0.12, 0.022)), paHuvud = fig2varld(HUVUD).add(v3(0, FH * 0.32, 0.022));   // 2 cm framför kortet: lutningen och vingarna går aldrig in i det
+  // ?insekter=tulpan: fjärilen på den lila tulpanens krona och nyckelpigan på den gulas vänstra blad (de vattnade), småblommorna borta
+  const TUL = INSEKTER === 'tulpan', FK = TUL ? TULPAN.lila.uppe : ROSA_K, NK = TUL ? TULPAN.gul.uppe : GULA_K;
+  if (TUL) for (const K of [ROSA_K, GULA_K]) { K.m.visible = false; if (K.flik) K.flik.visible = false; }
+  FK.m.updateMatrixWorld(true); NK.m.updateMatrixWorld(true);
+  const paRosa = TUL ? FK.m.localToWorld(v3(0.004, TH * 0.9, 0.022)) : ROSA_K.m.localToWorld(v3(0, 0.12, 0.022)), paHuvud = fig2varld(HUVUD).add(v3(0, FH * 0.32, 0.022));   // 2 cm framför kortet: lutningen och vingarna går aldrig in i det
   const flyger = FLYG.find(([a, b]) => t >= a && t < b), paHuvudet = t >= FLYG[0][1] && t < FLYG[1][0];
   let fp = paHuvudet ? paHuvud : paRosa, flaxa = 0.12 + 0.32 * (0.5 - 0.5 * Math.cos(2 * Math.PI * 0.35 * t));
+  // tulpan: djuren kommer som tack för vattnet (rad 21): fjärilen flyger in uppifrån höger i en mjuk båge och landar på den lila
+  const inflyg = TUL && t >= INFLYG[0] && t < INFLYG[1];
+  if (inflyg) { const u = (t - INFLYG[0]) / (INFLYG[1] - INFLYG[0]), p0 = paRosa.clone().add(v3(0.55, 0.28, 0.12));
+    fp = p0.lerp(paRosa, mjuk(u)); fp.y += 0.06 * Math.sin(Math.PI * u); flaxa = 0.25 + 0.55 * (0.5 - 0.5 * Math.cos(2 * Math.PI * 3 * (t - INFLYG[0]))); }
   if (flyger) { const [a, b] = flyger, u = (t - a) / (b - a), [p0, p1] = flyger === FLYG[0] ? [paRosa, paHuvud] : [paHuvud, paRosa];
     fp = p0.clone().lerp(p1, mjuk(u)); fp.y += 0.12 * Math.sin(Math.PI * u); flaxa = 0.25 + 0.55 * (0.5 - 0.5 * Math.cos(2 * Math.PI * 3 * (t - a))); }
-  FJARIL.position.copy(fp); FJARIL.rotation.set(paHuvudet || flyger ? -0.25 : ROSA_K.m.rotation.x - 0.25, 0, flyger ? 0.15 * Math.sin(t * 4) : 0);
+  FJARIL.position.copy(fp); FJARIL.rotation.set(paHuvudet || flyger || inflyg ? -0.25 : FK.m.rotation.x - 0.25, 0, flyger || inflyg ? 0.15 * Math.sin(t * 4) : 0);
   VL.rotation.y = flaxa; VR.rotation.y = -flaxa;   // vingarna fälls fram mot kameran, inte bakåt in i blomkortet (Sanna 28/11 2:42 "butterfly looks clipped": blomman skar av dem)
   FJARIL.scale.setScalar(1 + 0.15 * Math.max(glimt(t, ORD_FJARIL), glimt(t, HEJ_FJARIL)));
-  FJARIL.visible = ROSA_K.m.rotation.x < 1.5 || paHuvudet || !!flyger;
+  FJARIL.visible = (FK.m.visible && FK.m.rotation.x < 1.5 && (!TUL || t >= INFLYG[1])) || paHuvudet || !!flyger || inflyg;
   // nyckelpigan på de gula blommorna: kryper lite (benen växlar 4 gånger/s) på rad 22b och 26c
-  const kryp = Math.max(bump(S('22b') + 0.2, S('22b') + 2.6, t, 0.3), bump(S('26c') + 0.2, S('26c') + 2.0, t, 0.3));
+  const kryp = Math.max(bump(S('22b') + 0.2, S('22b') + 2.6, t, 0.3), bump(S('26c') + 0.2, S('26c') + 2.0, t, 0.3), TUL ? bump(KRYP_IN[0], KRYP_IN[1], t, 0.15) : 0);
+  const ki = TUL ? mjuk((t - KRYP_IN[0]) / (KRYP_IN[1] - KRYP_IN[0])) : 1;   // tulpan: kryper upp ur gräset på bladet
   const kx = 0.014 * Math.sin(Math.min(t - S('22b'), 9) * 0.9) * (t > S('22b') ? 1 : 0);
-  NYCKELPIGA.position.copy(GULA_K.m.localToWorld(v3(kx, 0.1, 0.02))); NYCKELPIGA.rotation.set(GULA_K.m.rotation.x - 0.5, 0, 0);
-  NYCKELPIGA.scale.setScalar(1 + 0.15 * Math.max(glimt(t, ORD_PIGA), glimt(t, HEJ_PIGA))); NYCKELPIGA.visible = GULA_K.m.rotation.x < 1.5;
+  NYCKELPIGA.position.copy(TUL ? NK.m.localToWorld(v3(lerp(-0.02, -0.05, ki) + kx * 0.5, lerp(0.008, TH * 0.22, ki), 0.02)) : GULA_K.m.localToWorld(v3(kx, 0.1, 0.02))); NYCKELPIGA.rotation.set(NK.m.rotation.x - 0.5, 0, 0);
+  NYCKELPIGA.scale.setScalar(1 + 0.15 * Math.max(glimt(t, ORD_PIGA), glimt(t, HEJ_PIGA))); NYCKELPIGA.visible = NK.m.visible && NK.m.rotation.x < 1.5 && (!TUL || t >= KRYP_IN[0]);
   ritaInsekter(t, kryp > 0.1 ? Math.floor(t * 4) % 2 : 0);
   await ritaMus(t);
   // kannan glider till handen och tillbaka: målet är kannans fot i riggen just nu (KFOT, räknad i ritaMus), lite framför kortet
@@ -422,7 +450,7 @@ const gPos = n => v3(MUSPOS[n][0], SIDA, MUSPOS[n][1]);
 let forra = '';
 for (const r of RAD) {
   // nyckeln: bara vyer som följer musen (halv, nara, hejda) byts när musen flyttar; annars startade samma vy om (ryck i pushen)
-  const namn = r.st.vy === 'in' ? 'bred' : r.st.vy, g = gPos(r.st.pos), key = namn + (KAM.VY[namn].length ? r.st.pos : '');
+  const namn = r.st.vy === 'in' ? 'bred' : r.st.vy, g = gPos(INSEKTER === 'tulpan' && r.s >= S('26b') && r.st.pos === 'start' ? 'blommor' : r.st.pos), key = namn + (KAM.VY[namn].length ? r.st.pos : '');
   if (r.id === '01') { KAM.oppning(r.s, S('02') + 0.9, 'bred'); forra = 'bred'; continue; }
   if (r.id === '02') continue;
   if (r.id === '05') { vy(GUL_UPP - 0.05, 'gul-nara', g); forra = key; continue; }   // fyllningen ses uppifrån, klipp när kortet reser sig
@@ -448,4 +476,4 @@ const VOL = f => /mus-|oj-oj|ooh/.test(f) ? musVol(f) : /regn-droppar-1-stark/.t
   : /(pop|swoosh|hopp-mjuk|landa-mjuk)/.test(f) ? 0.7 : /regn-droppar|fagel-pip/.test(f) ? 0.5 : /droppar/.test(f) ? 0.8 : 1.0;
 // mattan: kopian +22,8 dB (−26,8 LUFS som 062:s skogsljud), vol 0,4 ger pauser runt −42 LUFS
 starta(RD, planK, bildruta, { rost: 'varen-i-boken', vol: VOL, matta: ['fagelkvitter/fagelkvitter-1-stark', 0.4], RIT: KR.RIT,
-  extra: [0.5, 1.0].map((k, i) => ({ t: KLAPP + 1.0 + k, fil: `assets/ljud/effekter/klapp/klapp-${2 - i}.m4a`, vol: 1.0 })) });   // riggens andra och tredje klapp
+  extra: [...VATTENLJUD, ...[0.5, 1.0].map((k, i) => ({ t: KLAPP + 1.0 + k, fil: `assets/ljud/effekter/klapp/klapp-${2 - i}.m4a`, vol: 1.0 }))] });   // riggens andra och tredje klapp
