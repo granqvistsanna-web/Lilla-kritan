@@ -148,3 +148,28 @@ Pilot med 062 Sommaren i boken (214 s, 6 410 bildrutor) med `render-delat.mjs --
 - Större (ccx53/ccx63) gick inte: nya konton har en låg gräns för egna kärnor. Även 48 kärnor hade bara kommit ner till ca 50 min, mot 40 min gratis i Actions (16 maskiner à 4 kärnor).
 
 Slutsats: three.js ritas i mjukvara utan GPU, så det är antalet kärnor som avgör, och Actions ger flest gratis. Hetzner är bara värt det med en GPU-server (GEX, månadspris). Inga servrar eller snapshots finns kvar; SSH-nyckeln `lilla-kritan` och hcloud-kontexten `lilla-kritan` finns kvar. Kostnad ca €0,30.
+
+## Tre delbitar per maskin (2026-11-28)
+
+`render.yml` har `samtidigt` (standard 3): varje maskin kör tre delbitar samtidigt, en Chromium var, och sätter ihop dem till sin bit. En Chromium ritar bildrutorna en i taget. Mätt på 004 korscen-1 med 4 bitar: långsammaste biten 296 → 188 s, snittet 208 → 153 s (25–35 % snabbare). Varje delbit startar en egen Chromium (15–20 s), så vinsten är mindre för korta bitar. `samtidigt=1` ger det gamla beteendet.
+
+## GPU-prov på GitHubs Tesla T4 (2026-11-28)
+
+Organisationen `lilla-kritan` (Team-planen, $4/mån) har GPU-maskinen `gpu-t4` (4 kärnor, 1 × Tesla T4, $0,052/min, budget för Actions $10/mån med stopp). Huvudrepot ligger kvar på det personliga kontot, eftersom feedbacksidans adress annars ändras. Bara repon i organisationen får använda maskinen, så GPU-arbetsflödena ligger i `lilla-kritan/gpu-prov` (privat) och checkar ut Lilla-kritan: `gpu-prov.yml` (provet) och `render-gpu.yml` (hel scen, samma bitar som `render.yml`). `bash verktyg/molnrender.sh <scen> --gpu` startar `render-gpu.yml`.
+
+`three-rum/render.mjs` väljer grafikläge med `KRITA_GL` (standard `metal` på Mac) och `KRITA_KANAL=chromium` (hela Chromium i stället för headless shell).
+
+Prov 46150945523, 062 Sommaren i boken, 60 bildrutor (62–64 s):
+
+| Läge | WebGL fick | 60 bildrutor | SSIM mot CPU |
+|---|---|---|---|
+| `swiftshader` (CPU, som gratismaskinerna) | SwiftShader | 425 s | – |
+| `chromium` + `default` | SwiftShader (ingen GPU) | 422 s | 0,992 |
+| `chromium` + `vulkan` | Tesla T4 | 88 s | **0,53, ritar fel** |
+| **`chromium` + `gl-egl`** | Tesla T4 | **55 s** | **0,991** |
+
+Hela bit 0 av 16 (0–14,13 s, 424 bildrutor) med `gl-egl`: **381 s mot 1 954 s på CPU (5,1×)**, SSIM 0,988 mot den färdiga filmen. Checkout av repot tar ca 200 s och installationen ca 60 s per maskin.
+
+På Macen (Metal) mot SwiftShader: 48 mot 233 s för samma 60 bildrutor (ca 5×), samma bild (SSIM 0,99).
+
+**Kostnad:** hela 062 på T4 uppskattades till ca 15–20 min och ca $11 (16 maskiner à 10–17 min, varje maskin debiteras per påbörjad minut), mot 1 h 43 min och $0 på gratismaskinerna. **Sanna 28/11: för dyrt, hela 062 renderades inte på GPU.** Gratismaskinerna (CPU) gäller fortfarande. Billigare GPU-vägar om tiden behöver ner: Macens egen GPU (ca 0,6 s/bildruta, 062 ≈ 1 h lokalt), eller en hyrd GPU-server per timme, där en maskin kör flera Chromium samtidigt.

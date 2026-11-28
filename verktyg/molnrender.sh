@@ -1,6 +1,7 @@
 #!/bin/bash
 # Renderar en kodscen i molnet (GitHub Actions, .github/workflows/render.yml) och lägger in filmen som render-delat.mjs gör.
-#   bash verktyg/molnrender.sh <scenmapp> [--bitar 16] [--ut fil.mp4] [flaggor till render.mjs: --en …]
+#   bash verktyg/molnrender.sh <scenmapp> [--bitar 16] [--gpu] [--ut fil.mp4] [flaggor till render.mjs: --en …]
+# --gpu: render-gpu.yml i lilla-kritan/gpu-prov (Tesla T4, betalt per minut, budget i org:en) i stället för render.yml.
 # Molnet ser bara det som är pushat: skriptet stoppar om scenens avsnitt, verktyg/ eller assets/ skiljer sig från origin.
 # Efteråt: stoppar om en fil som saknades i molnet finns lokalt (inte pushad), flyttar den gamla filmen till aldre/,
 # lägger in den nya och skriver effekt-wav:en lokalt och lägger den på som filmens ljud (AAC 192k, som render-delat.mjs;
@@ -8,8 +9,8 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 SCEN=${1:?användning: bash verktyg/molnrender.sh <scenmapp> [--bitar 16] [--ut fil.mp4] [--en …]}; shift
-SCEN=${SCEN%/}; BITAR=16; UT=; FLAGGOR=()
-while [ $# -gt 0 ]; do case $1 in --bitar) BITAR=$2; shift 2;; --ut) UT=$(cd "$(dirname "$2")" && pwd)/$(basename "$2"); shift 2;; *) FLAGGOR+=("$1"); shift;; esac; done
+SCEN=${SCEN%/}; BITAR=16; UT=; FLAGGOR=(); REPO=$(gh repo view --json nameWithOwner -q .nameWithOwner); WF=render.yml; EXTRA=()
+while [ $# -gt 0 ]; do case $1 in --bitar) BITAR=$2; shift 2;; --gpu) REPO=lilla-kritan/gpu-prov; WF=render-gpu.yml; shift;; --ut) UT=$(cd "$(dirname "$2")" && pwd)/$(basename "$2"); shift 2;; *) FLAGGOR+=("$1"); shift;; esac; done
 R=$(dirname "$SCEN")/render.mjs; AVSNITT=$(dirname "$(dirname "$SCEN")")
 [ -f "$SCEN/index.html" ] && [ -f "$R" ] || { echo "ingen kodscen: $SCEN"; exit 1; }
 
@@ -24,26 +25,27 @@ if [ -n "$ANDRAT" ]; then echo "Molnet skulle rendera en annan version. Committa
 STD=$(node "$R" "$SCEN" "${FLAGGOR[@]+"${FLAGGOR[@]}"}" --langd 2>/dev/null | tail -1 | node -pe 'JSON.parse(require("fs").readFileSync(0)).ut')
 UT=${UT:-$STD}
 START=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-gh workflow run render.yml --ref "$GREN" -f scen="$SCEN" -f bitar="$BITAR" -f flaggor="${FLAGGOR[*]+"${FLAGGOR[*]}"}"
+[ "$WF" = render-gpu.yml ] && EXTRA=(-f ref="$GREN") || EXTRA=(--ref "$GREN")
+gh workflow run "$WF" -R "$REPO" "${EXTRA[@]}" -f scen="$SCEN" -f bitar="$BITAR" -f flaggor="${FLAGGOR[*]+"${FLAGGOR[*]}"}"
 ID=
 for _ in $(seq 20); do
   sleep 3
-  ID=$(gh run list -w render.yml -e workflow_dispatch -L 10 --json databaseId,createdAt,displayTitle \
+  ID=$(gh run list -R "$REPO" -w "$WF" -e workflow_dispatch -L 10 --json databaseId,createdAt,displayTitle \
     --jq "[.[] | select(.createdAt >= \"$START\" and (.displayTitle | contains(\"$SCEN\")))] | last | .databaseId // empty")
   [ -n "$ID" ] && break
 done
 [ -n "$ID" ] || { echo "hittade inte körningen"; exit 1; }
-echo "molnet renderar: https://github.com/$(gh repo view --json nameWithOwner -q .nameWithOwner)/actions/runs/$ID"
+echo "molnet renderar: https://github.com/$REPO/actions/runs/$ID"
 # Vänta med ett anrop varannan minut (inte gh run watch, som frågar var tredje sekund och tömde API-gränsen när många
 # luckor renderades samtidigt, 2026-11-16). Misslyckade anrop (t.ex. gränsen nådd) räknas som "inte klar än".
 while :; do
   sleep "${VANTA:-120}"
-  LAGE=$(gh run view "$ID" --json status,conclusion -q '.status + " " + .conclusion' 2>/dev/null) || continue
-  case $LAGE in completed\ success) break ;; completed\ *) gh run view "$ID" --log-failed | tail -30; exit 1 ;; esac
+  LAGE=$(gh run view "$ID" -R "$REPO" --json status,conclusion -q '.status + " " + .conclusion' 2>/dev/null) || continue
+  case $LAGE in completed\ success) break ;; completed\ *) gh run view "$ID" -R "$REPO" --log-failed | tail -30; exit 1 ;; esac
 done
 
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
-gh run download "$ID" -n film -D "$TMP"
+gh run download "$ID" -R "$REPO" -n film -D "$TMP"
 LOKALT=$(sed -n 's/^saknas: \/*//p' "$TMP/saknas.txt" | while read -r f; do [ -e "$f" ] && echo "$f"; done || true)
 if [ -n "$LOKALT" ]; then echo "Saknades i molnet men finns lokalt (inte pushat?), filmen läggs inte in:"; echo "$LOKALT"; exit 1; fi
 
