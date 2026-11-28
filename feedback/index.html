@@ -224,6 +224,7 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
       <button class="tab" type="button" data-tab="todo">Att göra <span class="cnt" id="nTodo"></span></button>
       <button class="tab" type="button" data-tab="publicera">Publicera <span class="cnt" id="nPub"></span></button>
       <button class="tab" type="button" data-tab="jul">Jul <span class="cnt" id="nJul"></span></button>
+      <button class="tab" type="button" data-tab="shorts">Shorts <span class="cnt" id="nShorts"></span></button>
       <button class="tab" type="button" data-tab="alla">Alla videor</button>
       <button class="tab" type="button" data-tab="assets">Assets</button>
     </nav>
@@ -253,6 +254,11 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
   <section class="view" id="v-jul" hidden>
     <div class="vhead"><div><h1>Julkalendern</h1><p class="lead" id="julLead"></p></div></div>
     <div class="panel"><div class="rows" id="julRows"></div></div>
+  </section>
+
+  <section class="view" id="v-shorts" hidden>
+    <div class="vhead"><div><h1>Shorts</h1><p class="lead" id="shortsLead"></p></div></div>
+    <div id="shortsBody"></div>
   </section>
 
   <section class="view" id="v-alla" hidden>
@@ -336,10 +342,12 @@ const OLD = { "vit-kant":["bild","Vit kant för tjock"], stump:["bild","Stump/ro
 const catOf = k => TAGS.some(t => t[0] === k) ? k : (OLD[k] || [""])[0];
 const tagName = k => (TAGS.find(t => t[0] === k) || [, (OLD[k] || [, k])[1]])[1];
 const TYPES = [["alla","Alla"],["avsnitt","Avsnitt"],["jul","Julkalender"],["bg","Bakgrunder"],["ovrigt","Övrigt"],["arkiv","Arkiv"]];
+// Shorts (ABC, Gissa, Tittut, julpromo) har egna id-prefix och hålls borta från avsnittsvyerna
+const isShort = id => /^(ABC(-SH)?|GA|GB|G|JP|T)-/.test(id) || id.startsWith("gissa-");
 const typeOf = id => /^\d{3}/.test(id) ? "avsnitt" : /^J\d\d/.test(id) ? "jul" : id.startsWith("B-") ? "bg" : "ovrigt";
 const ORDER = ["avsnitt", "jul", "ovrigt", "bg"];
 
-const LISTS = ["granska", "todo", "publicera", "jul", "alla", "assets"];
+const LISTS = ["granska", "todo", "publicera", "jul", "shorts", "alla", "assets"];
 let ALL = GROUPS.flatMap(g => g.eps.map(e => ({ id: e[0], name: e[1], group: g.name })));
 let items = [], videos = {}, db = null, loaded = false;
 let view = "granska", from = "granska", filter = "alla";
@@ -383,8 +391,8 @@ function isNew(id) {
 const byNewest = (a, b) => (rDate(V(b.id).rendered) || 0) - (rDate(V(a.id).rendered) || 0);
 const byType = (a, b) => ORDER.indexOf(typeOf(a.id)) - ORDER.indexOf(typeOf(b.id)) || a.id.localeCompare(b.id, "sv");
 const isBg = id => typeOf(id) === "bg" || isPick(id);
-const fresh = () => ALL.filter(e => !isBg(e.id) && isNew(e.id)).sort(byNewest);
-const waiting = () => ALL.filter(e => !isBg(e.id) && statusOf(e.id) === "granska" && hasMedia(e.id) && !isNew(e.id)).sort(byType);
+const fresh = () => ALL.filter(e => !isBg(e.id) && !isShort(e.id) && isNew(e.id)).sort(byNewest);
+const waiting = () => ALL.filter(e => !isBg(e.id) && !isShort(e.id) && statusOf(e.id) === "granska" && hasMedia(e.id) && !isNew(e.id)).sort(byType);
 function toast(msg) { document.querySelectorAll(".toast").forEach(t => t.remove()); const d = document.createElement("div"); d.className = "toast"; d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 1800); }
 // Only touch the DOM when the markup changed, so the minute refresh doesn't reload thumbnails or reset scroll
 function put(el, html) { if (el._h !== html) { el._h = html; el.innerHTML = html; lazy(el); } }
@@ -406,11 +414,12 @@ document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click",
 
 function render() {
   const isList = LISTS.includes(view);
-  const nf = fresh().length, nw = waiting().length, nt = openItems().length;
+  const nf = fresh().length, nw = waiting().length, nt = openItems().filter(i => !isShort(i.ep)).length;
   $("#nGranska").textContent = nf || nw || ""; $("#nGranska").className = "cnt" + (nf ? " hot" : "");
   $("#nTodo").textContent = nt || "";
   $("#nPub").textContent = ready().length || "";
   $("#nJul").textContent = julDone() + "/24";
+  $("#nShorts").textContent = shortsWaiting() || "";
   document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-current", String(b.dataset.tab === (isList ? view : from))));
   for (const v of [...LISTS, "video"]) $("#v-" + v).hidden = v !== (isList ? view : "video");
   updated();
@@ -418,6 +427,7 @@ function render() {
   else if (view === "todo") renderTodo();
   else if (view === "publicera") renderPub();
   else if (view === "jul") renderJul();
+  else if (view === "shorts") renderShorts();
   else if (view === "alla") renderAlla();
   else if (view === "assets") renderAssets();
   else renderVideo();
@@ -457,7 +467,7 @@ function itemRow(i, withDel) {
 }
 const bySec = (a, b) => (a.sec - b.sec) || ((a.at || 0) - (b.at || 0));
 function renderTodo() {
-  const open = openItems(), eps = [...new Set(open.map(i => i.ep))].map(id => ({ id })).sort(byType);
+  const open = openItems().filter(i => !isShort(i.ep)), eps = [...new Set(open.map(i => i.ep))].map(id => ({ id })).sort(byType);
   $("#todoLead").textContent = !loaded ? "Laddar…" : open.length ? `${open.length} öppna i ${eps.length} ${eps.length === 1 ? "video" : "videor"}. Bocka av när det är fixat.` : "";
   put($("#todoBody"), eps.length ? eps.map(e => `<div class="todo-ep"><h3><button type="button" data-go="${esc(e.id)}">${esc(titleOf(e.id))}</button><span class="dot ${statusOf(e.id)}"></span><span class="cnt">${open.filter(i => i.ep === e.id).length}</span></h3>
     ${open.filter(i => i.ep === e.id).sort(bySec).map(i => itemRow(i, false)).join("")}</div>`).join("")
@@ -465,7 +475,7 @@ function renderTodo() {
 }
 // Att publicera: approved videos (status klar), oldest approval first = the publishing queue
 const approvedAt = id => V(id).approved || +(rDate(V(id).rendered) || 0);
-const ready = () => ALL.filter(e => !isBg(e.id) && statusOf(e.id) === "klar").sort((a, b) => approvedAt(a.id) - approvedAt(b.id));
+const ready = () => ALL.filter(e => !isBg(e.id) && !isShort(e.id) && statusOf(e.id) === "klar").sort((a, b) => approvedAt(a.id) - approvedAt(b.id));
 function renderPub() {
   const r = ready();
   $("#pubLead").textContent = !loaded ? "Laddar…" : r.length ? `${r.length} godkända, i den ordning de godkändes. Sätt status Live när de är uppe.` : "";
@@ -486,9 +496,35 @@ function renderJul() {
       <span class="st">${has ? `<span class="dot ${st}"></span>${esc(statusName(st))}` : ""}</span>
       <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join(""));
 }
+// Shorts: egen flik så att avsnittsvyerna bara handlar om avsnitten. Parkerade (arkiv) shorts visas inte.
+const shortsAll = () => ALL.filter(e => isShort(e.id) && statusOf(e.id) !== "arkiv");
+const shortsWaiting = () => shortsAll().filter(e => statusOf(e.id) === "granska" && hasMedia(e.id)).length;
+function renderShorts() {
+  const sh = shortsAll();
+  const f = sh.filter(e => isNew(e.id)).sort(byNewest);
+  const w = sh.filter(e => statusOf(e.id) === "granska" && hasMedia(e.id) && !isNew(e.id)).sort(byNewest);
+  const k = sh.filter(e => statusOf(e.id) === "klar").sort((a, b) => approvedAt(a.id) - approvedAt(b.id));
+  const live = sh.filter(e => statusOf(e.id) === "live").sort((a, b) => a.id.localeCompare(b.id, "sv"));
+  const rest = sh.filter(e => !["granska", "klar", "live"].includes(statusOf(e.id)) || (statusOf(e.id) === "granska" && !hasMedia(e.id))).sort((a, b) => a.id.localeCompare(b.id, "sv"));
+  const open = openItems().filter(i => isShort(i.ep));
+  const eps = [...new Set(open.map(i => i.ep))].sort();
+  $("#shortsLead").textContent = !loaded ? "Laddar…" : w.length + f.length ? `${w.length + f.length} väntar på granskning, ${open.length} öppna kommentarer.` : open.length ? `${open.length} öppna kommentarer.` : "Inget att granska just nu.";
+  const rows = list => list.map(e => { const st = statusOf(e.id), d = rDate(V(e.id).rendered), c = open.filter(i => i.ep === e.id).length;
+    return `<button class="vrow" type="button" data-go="${esc(e.id)}"><span class="num"></span><span class="name">${esc(shortName(e.id))}</span>
+      <span class="st"><span class="dot ${st}"></span>${esc(statusName(st))}</span><span class="when">${d ? esc(when(d, true)) : V(e.id).youtube ? "på YouTube" : "–"}</span>
+      <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join("");
+  put($("#shortsBody"),
+    (open.length ? `<h2 class="sec">Öppen feedback <span class="cnt hot">${open.length}</span></h2><div class="panel">${eps.map(ep => `<div class="todo-ep"><h3><button type="button" data-go="${esc(ep)}">${esc(shortName(ep))}</button><span class="dot ${statusOf(ep)}"></span><span class="cnt">${open.filter(i => i.ep === ep).length}</span></h3>${open.filter(i => i.ep === ep).sort(bySec).map(i => itemRow(i, false)).join("")}</div>`).join("")}</div>` : "")
+    + (f.length ? `<h2 class="sec">Nya renderingar <span class="cnt hot">${f.length}</span></h2><div class="cards">${f.map(card).join("")}</div>` : "")
+    + (w.length ? `<h2 class="sec">Väntar på granskning <span class="cnt">${w.length}</span></h2><div class="cards">${w.map(card).join("")}</div>` : "")
+    + (k.length ? `<h2 class="sec">Klar att publicera <span class="cnt">${k.length}</span></h2><div class="cards">${k.map(card).join("")}</div>` : "")
+    + (live.length ? `<h2 class="sec">Live <span class="cnt">${live.length}</span></h2><div class="panel"><div class="rows">${rows(live)}</div></div>` : "")
+    + (rest.length ? `<h2 class="sec">Övriga <span class="cnt">${rest.length}</span></h2><div class="panel"><div class="rows">${rows(rest)}</div></div>` : "")
+    || `<div class="empty">Inga shorts än.</div>`);
+}
 function renderAlla() {
-  // Archived (old) videos only show under the Arkiv chip
-  const inF = (e, k) => k === "arkiv" ? statusOf(e.id) === "arkiv" : statusOf(e.id) !== "arkiv" && (k === "alla" || typeOf(e.id) === k);
+  // Archived (old) videos only show under the Arkiv chip; shorts have their own tab
+  const inF = (e, k) => k === "arkiv" ? statusOf(e.id) === "arkiv" && !isShort(e.id) : statusOf(e.id) !== "arkiv" && !isShort(e.id) && (k === "alla" || typeOf(e.id) === k);
   put($("#fchips"), TYPES.map(([k, l]) => `<button class="chip" type="button" data-filter="${k}" aria-pressed="${k === filter}">${l} <span class="cnt">${ALL.filter(e => inF(e, k)).length}</span></button>`).join(""));
   const q = fold($("#q").value).trim();
   const list = ALL.filter(e => inF(e, filter) && (!q || fold(e.id + " " + e.name).includes(q))).sort(byType);
@@ -526,7 +562,7 @@ function renderVideo() {
   const id = view, v = V(id);
   if (!ALL.find(e => e.id === id)) { $("#epTitle").textContent = loaded ? "Hittar inte " + id : "Laddar…";
     for (const s of ["#epMeta", "#player", "#marks", "#pics", "#comments"]) put($(s), ""); shownVideo = null; return; }
-  $("#backBtn").textContent = "← " + { granska: "Att granska", todo: "Att göra", publicera: "Att publicera", jul: "Julkalendern", alla: "Alla videor", assets: "Assets" }[from];
+  $("#backBtn").textContent = "← " + { granska: "Att granska", todo: "Att göra", publicera: "Att publicera", jul: "Julkalendern", shorts: "Shorts", alla: "Alla videor", assets: "Assets" }[from];
   $("#epTitle").textContent = titleOf(id);
   const st = statusOf(id), d = rDate(v.rendered);
   $("#epMeta").innerHTML = `<span><span class="dot ${st}"></span> ${esc(statusName(st))}</span>` + (d ? `<span>Renderad <b>${esc(when(d))}</b>${rNote(v.rendered) ? " · " + esc(rNote(v.rendered)) : ""}</span>` : "")
