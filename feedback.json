@@ -12573,9 +12573,10 @@
   "sec": 115,
   "tags": [],
   "note": "improve bird animation flyaround and look happy",
-  "fixed": false,
+  "fixed": true,
   "at": 1795865476113,
-  "render": "2026-11-28 06:40"
+  "render": "2026-11-28 06:40",
+  "fixedAt": 1795890224651
  },
  "2su65ji5xsmx0by6hb": {
   "ep": "006",
@@ -12583,9 +12584,10 @@
   "sec": 125,
   "tags": [],
   "note": "close up zoom on apelsin in basket",
-  "fixed": false,
+  "fixed": true,
   "at": 1795865497679,
-  "render": "2026-11-28 06:40"
+  "render": "2026-11-28 06:40",
+  "fixedAt": 1795890224651
  },
  "sfyzpf8r0lmx0byt4l": {
   "ep": "006",
@@ -12593,9 +12595,10 @@
   "sec": 145,
   "tags": [],
   "note": "slight animation to waves on oceon",
-  "fixed": false,
+  "fixed": true,
   "at": 1795865527029,
-  "render": "2026-11-28 06:40"
+  "render": "2026-11-28 06:40",
+  "fixedAt": 1795890224651
  },
  "0ast4hrd8gmx0bz52o": {
   "ep": "006",
@@ -12603,9 +12606,10 @@
   "sec": 151,
   "tags": [],
   "note": "thinking face",
-  "fixed": false,
+  "fixed": true,
   "at": 1795865542512,
-  "render": "2026-11-28 06:40"
+  "render": "2026-11-28 06:40",
+  "fixedAt": 1795890224651
  },
  "il6dfim72umx0bzxe4": {
   "ep": "006",
@@ -12613,9 +12617,10 @@
   "sec": 178,
   "tags": [],
   "note": "better frog entrance",
-  "fixed": false,
+  "fixed": true,
   "at": 1795865579212,
-  "render": "2026-11-28 06:40"
+  "render": "2026-11-28 06:40",
+  "fixedAt": 1795890224651
  },
  "tit5buuovvmx0c08ft": {
   "ep": "006",
@@ -12623,9 +12628,10 @@
   "sec": 185,
   "tags": [],
   "note": "better entrance of fia",
-  "fixed": false,
+  "fixed": true,
   "at": 1795865593529,
-  "render": "2026-11-28 06:40"
+  "render": "2026-11-28 06:40",
+  "fixedAt": 1795890224651
  },
  "6w5wmvovipmx0c0rl3": {
   "ep": "006",
@@ -12633,9 +12639,10 @@
   "sec": 202,
   "tags": [],
   "note": "on words no animals just word in center like red song",
-  "fixed": false,
+  "fixed": true,
   "at": 1795865618343,
-  "render": "2026-11-28 06:40"
+  "render": "2026-11-28 06:40",
+  "fixedAt": 1795890224651
  },
  "ac74ud9y3jmx0c1cf2": {
   "ep": "006",
@@ -12643,8 +12650,9 @@
   "sec": 212,
   "tags": [],
   "note": "better transition from dino on boat, and change to oceon",
-  "fixed": false,
+  "fixed": true,
   "at": 1795865645342,
-  "render": "2026-11-28 06:40"
+  "render": "2026-11-28 06:40",
+  "fixedAt": 1795890224651
  }
 }
