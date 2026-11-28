@@ -1,0 +1,58 @@
+# YouTube – Avsnitt 065 Våren i boken
+
+Kanal: **lilla kritan**. Fil: `film/avsnitt-065.mp4` (ca 4:05, scenen och prenumerera-kortet sist, ingen logga). Undertexter: `film/avsnitt-065.sv.srt` (Malins exakta repliker, tider från scenens radtider). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans bok, "Vår", musen och vattenkannan). Ställ in **Ja, det är gjort för barn**.
+
+En bilderbok utan sång, berättad i den uppfällbara boken (Kritans bok, som 062–064): Malin berättar och musen svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
+
+Kapitlen är scenens radtider, avrundat nedåt, minst 10 s per kapitel och det första på 0:00. Ändras filmen: mät om. Inga ljud kräver kredit (`fagel-pip-1` är CC0, övriga CC0, ElevenLabs eller egna enligt `assets/ljud/effekter/README.md`).
+
+## Titel
+
+```
+Våren i boken 🌷🐭 | Bilderbok för de minsta – kritan ritar en tulpan | Lilla Kritan
+```
+
+## Beskrivning
+
+```
+Boken öppnas, och det är vår. Gräset är grönt, men var är blommorna? Kritan ritar en knopp, och den slår ut: en gul tulpan! Musen kommer, och solen skiner. Men blommorna hänger ner, de är törstiga. Då ritar kritan en vattenkanna. Tack, kritan! Oj, vatten på fötterna! Sedan vattnar musen den röda, den gula och den lila blomman, en i taget, tills alla står upp. På blommorna sitter en fjäril och en nyckelpiga, och i trädet finns ett fågelbo med tre små ägg.
+
+En bilderbok i vaxkrita för de minsta, ungefär 1–3 år. Berättaren pratar med musen, och musen svarar med glada små ljud. Gissa med: vad ritar kritan? Vilken blomma är törstig? Vad finns i trädet? Lär er att blommor behöver vatten och sol, räkna till tre och säg färgerna röd, gul och lila.
+
+0:00 Titta! En bok om våren
+0:09 Kritan ritar – vad blir det?
+0:23 Knopparna blir blommor
+0:33 Hej, musen!
+0:44 Solen skiner, men blommorna hänger ner
+1:04 Kritan ritar en vattenkanna – tack!
+1:21 Oj! Vatten på fötterna!
+1:34 Ska du vattna blommorna?
+1:49 Den gula reser sig – två!
+2:04 Vilken blomma är törstig?
+2:24 En, två, tre – alla står upp
+2:38 Ser du några små djur?
+2:54 Fjärilen sitter på huvudet
+3:04 Titta upp i trädet – ett fågelbo!
+3:25 En fin vårdag – hej då!
+
+Lilla Kritan är tecknade sånger och berättelser i vaxkrita för små barn: en sak i taget och mycket upprepning.
+
+Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berättelser för de minsta.
+
+#bilderbok #barnprogram #lillakritan
+```
+
+## Taggar
+
+```
+bilderbok, bilderbok för barn, saga för barn, berättelse för barn, högläsning, tecknat för barn, barnprogram, svenska barnprogram, för de minsta, småbarn, 1 år, 2 år, 3 år, vår, våren, blommor, tulpan, tulpaner, vattna blommor, vattenkanna, mus, musen, fjäril, nyckelpiga, fågelbo, färger, röd gul lila, räkna till tre, interaktivt för barn, gissa, bok, popup-bok, uppfällbar bok, kritans bok, lilla kritan
+```
+
+## Inställningar
+
+- Målgrupp: Ja, det är gjort för barn
+- Spellistor: **lilla kritan – alla avsnitt** och **Vardagsberättelser** (bilderböckerna, som 064; ingen egen spellista för Kritans bok är bestämd)
+- Kategori: samma som 020
+- Språk: svenska
+- Undertexter: `film/avsnitt-065.sv.srt` (svenska)
+- Synlighet: Offentlig

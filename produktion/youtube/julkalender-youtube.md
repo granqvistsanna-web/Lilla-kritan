@@ -2,7 +2,7 @@
 
 Kanal: **lilla kritan**. Alla 24 luckor omskrivna 2026-11-28 i ordningen i `julkalender-parkerade.md`, ur det som sägs i de färdiga filmerna (whisper large-v3-turbo på berättelserna, pusslen och tittut; sångerna ur avsnittens egna texter). Ändras en film: läs om texten.
 
-**Läge 2026-11-28: lucka 1, 3, 6, 9, 10, 13, 14, 15 och 21 är uppladdade och schemalagda** (kontrollerat i Studio); de andra 15 är inte uppladdade. Kvar sedan tidigare: utkastet *Lucka 3 Hunden och jätteflingan* (pNgiK6-L8n4) och den privata shorten *Lucka 1: Kritan ritar en stjärna* (4H19UM90HFA), båda med gamla luckor. De gamla texterna finns i git.
+**Läge 2026-11-28: alla 24 luckor är uppladdade och schemalagda** (kontrollerat i Studio). Kvar sedan tidigare: utkastet *Lucka 3 Hunden och jätteflingan* (pNgiK6-L8n4) och den privata shorten *Lucka 1: Kritan ritar en stjärna* (4H19UM90HFA), båda med gamla luckor. De gamla texterna finns i git.
 
 Samma för alla:
 
@@ -38,7 +38,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 2 – 2 dec 05:00
 
 Fil: `07-lammet-julkula/07-lammet-julkula.mp4` (2:45). Miniatyr: `07-lammet-julkula/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/PDS61AbBal8 – schemalagd 2 dec 2026 kl. 05:00
 
 ```
 Lucka 2 🎄 Lammet och julkulan | Lilla Kritans julkalender
@@ -84,7 +84,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 4 – 4 dec 05:00
 
 Fil: `05-grisen-pulka/05-grisen-pulka.mp4` (3:06). Miniatyr: `05-grisen-pulka/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/_198_mDERu8 – schemalagd 4 dec 2026 kl. 05:00
 
 ```
 Lucka 4 🛷 Grisen åker pulka | Lilla Kritans julkalender
@@ -105,7 +105,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 5 – 5 dec 05:00
 
 Fil: `13-tre-pussel/13-tre-pussel.mp4` (2:09). Miniatyr: `13-tre-pussel/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/V9ORbmcpfgU – schemalagd 5 dec 2026 kl. 05:00
 
 ```
 Lucka 5 🧩 Tre julpussel | Lilla Kritans julkalender
@@ -149,7 +149,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 7 – 7 dec 05:00
 
 Fil: `07-hunden-ater-julmat/07-hunden-ater-julmat.mp4` (3:55). Miniatyr: `07-hunden-ater-julmat/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/iG7q7gqFrlk – schemalagd 7 dec 2026 kl. 05:00
 
 ```
 Lucka 7 🍖 Hunden äter julmat | Lilla Kritans julkalender
@@ -172,7 +172,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 8 – 8 dec 05:00
 
 Fil: `08-katten-snogubbe/08-katten-snogubbe.mp4` (4:34). Miniatyr: `08-katten-snogubbe/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/9QsAWlncXcQ – schemalagd 8 dec 2026 kl. 05:00
 
 ```
 Lucka 8 ⛄ Katten gör en snögubbe | Lilla Kritans julkalender
@@ -237,7 +237,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 11 – 11 dec 05:00
 
 Fil: `21-blinka-lilla-stjarna/21-blinka-lilla-stjarna.mp4` (2:37). Miniatyr: `21-blinka-lilla-stjarna/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/onKvKdOnAEc – schemalagd 11 dec 2026 kl. 05:00
 
 ```
 Lucka 11 ⭐ Blinka lilla stjärna | Lilla Kritans julkalender
@@ -260,7 +260,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 12 – 12 dec 05:00
 
 Fil: `12-tittut-grisen/12-tittut-grisen.mp4` (1:44). Miniatyr: `12-tittut-grisen/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/L4kWxeWetlA – schemalagd 12 dec 2026 kl. 05:00
 
 ```
 Lucka 12 🐷 Tittut i julskogen | Lilla Kritans julkalender
@@ -348,7 +348,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 16 – 16 dec 05:00
 
 Fil: `16-grisen-matar-faglarna/16-grisen-matar-faglarna.mp4` (4:31). Miniatyr: `16-grisen-matar-faglarna/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/0Q97GT8Ype0 – schemalagd 16 dec 2026 kl. 05:00
 
 ```
 Lucka 16 🐦 Grisen matar fåglarna | Lilla Kritans julkalender
@@ -371,7 +371,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 17 – 17 dec 05:00
 
 Fil: `17-hunden-gar-pa-pottan/17-hunden-gar-pa-pottan.mp4` (4:00). Miniatyr: `17-hunden-gar-pa-pottan/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/DCWq-BQ9_EA – schemalagd 17 dec 2026 kl. 05:00
 
 ```
 Lucka 17 🐶 Hunden går på pottan | Lilla Kritans julkalender
@@ -392,7 +392,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 18 – 18 dec 05:00
 
 Fil: `14-bruna-sangen/14-bruna-sangen.mp4` (3:52). Miniatyr: `14-bruna-sangen/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/g-mQmDT9b1k – schemalagd 18 dec 2026 kl. 05:00
 
 ```
 Lucka 18 🤎 Bruna sången | Lilla Kritans julkalender
@@ -415,7 +415,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 19 – 19 dec 05:00
 
 Fil: `19-katten-aker-buss/19-katten-aker-buss.mp4` (5:16). Miniatyr: `19-katten-aker-buss/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/GvR6pmhHoZU – schemalagd 19 dec 2026 kl. 05:00
 
 ```
 Lucka 19 🚌 Katten åker buss | Lilla Kritans julkalender
@@ -438,7 +438,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 20 – 20 dec 05:00
 
 Fil: `17-borsta-borsta-jul/17-borsta-borsta-jul.mp4` (3:00). Miniatyr: `17-borsta-borsta-jul/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/7pFNFLrypvY – schemalagd 20 dec 2026 kl. 05:00 (rättad film, uppladdad 2026-11-28: kattens munnärbild utan ljus ram). Gamla versionen syIyaqX8UeQ är raderad.
 
 ```
 Lucka 20 🪥 Borsta, borsta jul | Lilla Kritans julkalender
@@ -484,7 +484,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 22 – 22 dec 05:00
 
 Fil: `22-musen-pyntar-granen/22-musen-pyntar-granen.mp4` (4:29). Miniatyr: `22-musen-pyntar-granen/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/OX1ma_y3Qt8 – schemalagd 22 dec 2026 kl. 05:00
 
 ```
 Lucka 22 🎄 Musen pyntar granen | Lilla Kritans julkalender
@@ -505,7 +505,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 23 – 23 dec 05:00
 
 Fil: `23-kaninen-bygger-torn/23-kaninen-bygger-torn.mp4` (3:12). Miniatyr: `23-kaninen-bygger-torn/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/e1LlQmoK09k – schemalagd 23 dec 2026 kl. 05:00
 
 ```
 Lucka 23 ❄️ Kaninen bygger torn | Lilla Kritans julkalender
@@ -528,7 +528,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Lucka 24 – 24 dec 05:00
 
 Fil: `24-bjornen-vaknar-pa-julafton/24-bjornen-vaknar-pa-julafton.mp4` (4:05). Miniatyr: `24-bjornen-vaknar-pa-julafton/thumbnail/miniatyr-strimma.png`
-YouTube: **inte uppladdad**
+YouTube: https://youtu.be/FhvnLbnOOAI – schemalagd 24 dec 2026 kl. 05:00
 
 ```
 Lucka 24 🎁 Leoparden vaknar på julafton | Lilla Kritans julkalender

@@ -759,38 +759,14 @@ function fjaril(t) {
   FVL.rotation.y = -flaxa; FVR.rotation.y = flaxa; fRita(t);
 }
 // ---- runda 10 (Sanna 28/11, 3:45 "consider how outro and intro can be a bit more magical", valde "glow and sparkles") ----
-// Öppningen: ett svagt varmt sken ur sidorna medan pärmen slås upp. Slutet: ett puff när korten fälls ner, skenet ur springan när pärmen faller, ett stänk ur kanten när den
-// slår igen och en glimt i medaljongen innan kritirisen. Gnistorna är krit-gnistornas form (kritan-ritar.js _gnistaD), gula med vit kant,
-// i bildens px (lika stora oavsett kamera). Bara i 062 tills Sanna har sett det; sedan kan det flyttas till uppslag.js för 063–065.
-const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-const gnista = (x, y, r, rot, op = 1) => r > 0.5 ? `<path d="${_gnistaD(x, y, r)}" fill="#ffd23f" stroke="#fff" stroke-width="${(r * 0.14).toFixed(1)}" stroke-linejoin="round" paint-order="stroke" opacity="${op.toFixed(2)}" transform="rotate(${rot.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>` : '';
-// ett puff: n gnistor som sprids ut och stiger från en punkt i världen (0 … 1,1 s efter t0)
-function gnistPuff(t, t0, p, { n = 3, R = 34, r = 16, upp = 46, fro = 0 } = {}) {
-  const u = (t - t0) / 1.1; if (u <= 0 || u >= 1) return '';
-  const [cx, cy] = skarm(p); let h = '';
-  for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (i - (n - 1) / 2) * 1.1 + 0.5 * (hash(fro + i) - 0.5), v = 0.7 + 0.5 * hash(fro + i + 9), e = 1 - (1 - u) ** 2;
-    h += gnista(cx + R * v * e * Math.cos(a), cy + R * v * e * Math.sin(a) - upp * u, r * (0.7 + 0.5 * hash(fro + i + 3)) * Math.sin(Math.PI * Math.min(1, u * 1.8)), 40 * u + 90 * hash(fro + i)); }
-  return h;
-}
-const MAGI_SIDA = v3(0, SIDA, 0.15), MAGI_KANT = v3(0, SIDA + 0.03, 0.95);   // uppslagets mitt, och framkanten där pärmen slår igen
-const MAGI_KORT = ORDNING.filter(k => !BAK.includes(k) && !TUVOR.includes(k));   // kullarna och grästuvorna utan puff (för många samtidigt)
+// Kvar: bara ett svagt varmt sken medan pärmen slås upp. Gnistorna och skenet när boken öppnas och stängs togs bort (Sanna 28/11: "too much", "remove the gold sparkles and glow when the book closes").
+const MAGI_SIDA = v3(0, SIDA, 0.15);   // uppslagets mitt
 function skenet(p, R, op) { if (op <= 0.01) return ''; const [x, y] = skarm(p);
   return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${R}" ry="${(R * 0.62).toFixed(0)}" fill="url(#magiSken)" opacity="${op.toFixed(3)}"/>`; }
 function magi(t) {
   let h = '<defs><radialGradient id="magiSken"><stop offset="0" stop-color="#FFF4C8" stop-opacity="0.85"/><stop offset="0.45" stop-color="#FFE39A" stop-opacity="0.35"/><stop offset="1" stop-color="#FFD873" stop-opacity="0"/></radialGradient></defs>';
   // öppningen: bara ett svagt sken medan pärmen går upp; gnistorna och guldstoftet togs bort (Sanna 28/11 "magic sparkle and shine on open is too much")
   h += skenet(MAGI_SIDA, 900, 0.35 * bump(OPPNA + 0.15, OPPNA + 2.2, t, 0.7));
-  // slutet: ett puff när varje kort fälls ner, skenet ur springan medan pärmen faller, ett stänk när den slår igen, glimten i medaljongen
-  if (t > STANG) {
-    MAGI_KORT.forEach((k, i) => { if (t > k.ner && t < k.ner + 1.5) h += gnistPuff(t, k.ner + 0.1, k.m.localToWorld(v3(0, k.h * 0.5, 0)), { n: 3, R: 44, r: 21, upp: 80, fro: 300 + i * 5 }); });
-    const P0 = STANG + SLUTET.parm[0], P1 = STANG + SLUTET.parm[1];
-    h += skenet(MAGI_KANT, 820, 0.9 * bump(P0 - 0.3, P1 + 0.25, t, 0.35));
-    const [kx, ky] = skarm(MAGI_KANT), u = (t - P1) / 1.0;
-    if (u > 0 && u < 1) for (let i = 0; i < 9; i++) { const a = Math.PI * (1.08 + 0.84 * i / 8), v = 0.75 + 0.5 * hash(i + 50), e = 1 - (1 - u) ** 3;
-      h += gnista(kx + 420 * v * e * Math.cos(a), ky + 170 * v * e * Math.sin(a) - 80 * u, 28 * Math.sin(Math.PI * Math.min(1, u * 1.6)), 120 * u + 40 * i); }
-    const g = (t - STANG - SLUTET.iris[0] + 0.55) / 0.7;   // medaljongen glimtar när kameran är framme, före irisen
-    if (g > 0 && g < 1) { const [mx, my] = [960, 540]; h += gnista(mx + 150, my - 120, 50 * Math.sin(Math.PI * g), 90 * g) + gnista(mx - 135, my + 95, 32 * Math.sin(Math.PI * k01(g * 1.3 - 0.2)), 60 * g); }
-  }
   return h;
 }
 async function bildruta(t) {
@@ -873,7 +849,7 @@ async function bildruta(t) {
   const blomMitt = BLOM ? BLOMS_K[2].m : BLOMMOR_BAK.m;
   if (t > sk0 && t < S('19')) ov += gn(sk0, blomMitt);
   if (t >= S('19') && t < S('19') + 2.5) ov += gn(S('19'), BLOM ? blomMitt : BLOMMOR_UPPE.m);
-  ov += magi(t);   // runda 10: sken och gnistor när boken öppnas och stängs
+  ov += magi(t);   // svagt sken när boken öppnas
   ov += siffror(t) + puff(t);   // siffrorna på "Ett, två torn!"; runda 8: kritan gör högen till ett slott
   ov += doft(t);   // runda 9: doften från blomman när grodan luktar
   $('ov').innerHTML = ov;

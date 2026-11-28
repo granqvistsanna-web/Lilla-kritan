@@ -1,8 +1,12 @@
 # Borsta, borsta jul (038) – fyra Shorts
 
-**Uppladdade 20 nov 2026 som privata** (släpps när 038 publiceras; lägg då in Hela sången-länken i beskrivningarna; gjorda för barn, spellistan Korta klipp, svenska undertexter): Borsta jul 1 https://youtube.com/shorts/0e9p-urWYkg · Borsta jul 2 https://youtube.com/shorts/KJG9IG9c00I · Borsta jul 3 https://youtube.com/shorts/eGDqMKNMG5s · Borsta jul 4 https://youtube.com/shorts/xhAx23tSsj8
+**Schemalagda 20 dec 2026 kl. 17:00** (uppladdade 2026-11-28, kontrollerade i Studio; gjorda för barn, spellistan Korta klipp, svenska undertexter): Borsta jul 1 https://youtube.com/shorts/rx_nqCG1QAw · Borsta jul 2 https://youtube.com/shorts/Zn90aAmQ2RA · Borsta jul 3 https://youtube.com/shorts/NOMwCz5kJYA · Borsta jul 4 https://youtube.com/shorts/fh2cOiDRgYM
 
-Klippta ur `avsnitt/038-borsta-borsta-jul/film/avsnitt-038.mp4` med `klipp.sh`: stående 1080×1920 över hela skärmen, renderat ur avsnittets egna kodscener med figuren i mitten (`staende.sh`, `verktyg/render-staende.mjs`), ljudet oförändrat ur filmen, 0,3 s toning. Undertexter: `.srt` bredvid varje film. Hela avsnittet är inte publicerat än: byt `{LANK_038}` mot länken när det är uppe.
+Gamla versioner från 20 nov är raderade på YouTube 2026-11-28 (0e9p-urWYkg · KJG9IG9c00I · eGDqMKNMG5s · xhAx23tSsj8).
+
+**Omgjorda 2026-11-28** ur 038:s slutrendering från 27/11 (samma tider, ljud och undertexter; kaninens munnärbilder centrerade, gruppbilderna klipper mellan djuren). Kattens munnärbilder utan ljus ram runt bilden (scenen rättad). Gamla filer i `aldre/` tills de nya är godkända.
+
+Klippta ur `avsnitt/038-borsta-borsta-jul/film/avsnitt-038.mp4` med `klipp.sh`: stående 1080×1920 över hela skärmen, renderat ur avsnittets egna kodscener med figuren i mitten (`staende.sh`, `verktyg/render-staende.mjs`), ljudet oförändrat ur filmen, 0,3 s toning. Undertexter: `.srt` bredvid varje film. **Schemaläggs 20 dec 2026 kl. 17:00** (Sanna 2026-11-28), samma dag som lucka 20. När lucka 20 är uppladdad: lägg in länken efter raden om lucka 20 i beskrivningarna.
 
 **Samma för alla:** Gjort för barn: **Ja**. Språk: svenska. Spellista: **Korta klipp – lilla kritan**. Undertexter → Ladda upp fil → Med tidskoder. Relaterad video: Borsta, borsta (038). Uppladdning: kopior under 10 MB för Chrome vid behov (se iCloud `Lilla Kritan/Shorts/`).
 
@@ -20,7 +24,9 @@ Tandborstsång för barn – borsta tänderna med katten, som har tomteluva!
 
 Hej, katten! Gapa stort och borsta uppe och nere, en gång till – rena tänder, hurra!
 
-Hela sången: {LANK_038}
+Hela sången finns i lucka 20 i Lilla Kritans julkalender.
+
+Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berättelser för de minsta.
 
 #shorts #barnsång #borstatänderna #julsång #lillakritan
 ```
@@ -35,7 +41,9 @@ Tandborstsång för barn – borsta tänderna med kaninen i julen!
 
 Hej, kaninen! Borsta uppe, borsta nere, och en gång till. Rena tänder, hurra!
 
-Hela sången: {LANK_038}
+Hela sången finns i lucka 20 i Lilla Kritans julkalender.
+
+Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berättelser för de minsta.
 
 #shorts #barnsång #borstatänderna #julsång #lillakritan
 ```
@@ -50,7 +58,9 @@ Tandborstsång för barn – borsta tänderna med pandan i julen!
 
 Hej, pandan! Gapa stort, dansa med i mellanspelet och borsta sedan uppe och nere – två gånger!
 
-Hela sången: {LANK_038}
+Hela sången finns i lucka 20 i Lilla Kritans julkalender.
+
+Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berättelser för de minsta.
 
 #shorts #barnsång #borstatänderna #julsång #lillakritan
 ```
@@ -65,7 +75,9 @@ Tandborstsång för barn – alla borstar tänderna och önskar god jul!
 
 Katten, kaninen och pandan borstar tillsammans. Var är tänderna? Där är de! God jul och hej då!
 
-Hela sången: {LANK_038}
+Hela sången finns i lucka 20 i Lilla Kritans julkalender.
+
+Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berättelser för de minsta.
 
 #shorts #barnsång #borstatänderna #julsång #lillakritan
 ```

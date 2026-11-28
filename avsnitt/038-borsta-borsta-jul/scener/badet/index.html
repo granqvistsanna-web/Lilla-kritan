@@ -90,6 +90,8 @@ function kamera([z, cx, cy]) {
   KAM = [z, tx, ty];
   $('kamera').setAttribute('transform', `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${z.toFixed(4)})`);
   $('brus').nextElementSibling.setAttribute('scale', (2.5 / z).toFixed(2));   // line boil 2,5 px i bild (CLAUDE.md)
+  // kattens munutsnitt: tunnas erode räknar bildkanten som figurens kant, så en vit ram ritades runt bilden (Sanna 28/11). Pandan rörs inte (där syns ingen ram, och nosstrecket ändras).
+  const F = FIG[0]; if (F.tunnEl) z > 3 ? F.tunnEl.removeAttribute('filter') : F.tunnEl.setAttribute('filter', F.tunnFilter);
 }
 const skarm = ([x, y]) => [KAM[1] + x * KAM[0], KAM[2] + y * KAM[0]];
 const iFig = (x, [px, py], L) => [x + (px - 512) * SK, MARK + (py - L.FOTTER) * SK];
@@ -620,7 +622,7 @@ window.ready = (async () => {
     F.L = await v2rigg(F.slug); F.G = F.L.figur(512, F.L.FOTTER, 1, $('gomda')); F.blinka = skapaBlinka(31 + 7 * n);
     F.G.querySelector('.kropp').insertAdjacentHTML('beforeend', '<g class="pynt"></g>');
     F.G.querySelector('.borste image').setAttribute('href', BORSTE);       // riggens borstbild pekar relativt figurens sida
-    if (F.tunna) tunna(F.G.children[1], F.tunna);
+    if (F.tunna) { F.tunnEl = F.G.children[1]; tunna(F.tunnEl, F.tunna); F.tunnFilter = F.tunnEl.getAttribute('filter'); }
     window.kant?.lagg(F.G.children[1]);                                    // figuren utan skuggan (annars får skuggan en kant)
   }
   badrum(); kamera(K_HEL);
