@@ -121,41 +121,47 @@ NYA = [
                   (3, 'kalken-boj', '[excited] En böj!')],
          svar=('en-kalke', '[excited] En kälke!'), levande='kora', ljud='glid'),
     # ---------- Mix 6 (Sanna 2026-11-28) ----------
-    # SNITT OCH BITNUMMER ÄR PRELIMINÄRA: läggs om för hand när Sannas Flow-bilder finns i bilder/cut/.
-    dict(namn='badankan', bild=B + 'badanka.png', bg=(246, 214, 222), hojd=1.0, yfast=0.5,
-         snitt=dict(y=0.45, topp=0.55, botten=(0.33, 0.66)),
-         ordning=[(2, 'badankan-gult', '[curious] Något gult.'), (3, 'badankan-runt', '[curious] Något runt.'),
-                  (4, 'badankan-vinge', '[curious] En liten vinge.'), (0, 'badankan-oga', '[curious] Ett litet öga.'),
+    # Snitten handlagda 2026-11-28 mot rutnät (remsor/rutnat-*.png). Bilderna: Sannas Flow-bilder 28/11.
+    dict(namn='badankan', bild=B + 'badanka.png', bg=(246, 214, 222), hojd=0.94, yfast=0.5,
+         snitt=dict(y=0.38, topp=0.68, botten=(0.33, 0.62), agare=dict(h2=1)),   # h2: hakan hör till näbb-biten, inte till "runt"
+         # 2: stjärten (gult)  4: rumpan (runt)  3: vingen  0: ögat  1: näbben (avgör)
+         ordning=[(2, 'badankan-gult', '[curious] Något gult.'), (4, 'badankan-runt', '[curious] Något runt.'),
+                  (3, 'badankan-vinge', '[curious] En liten vinge.'), (0, 'badankan-oga', '[curious] Ett litet öga.'),
                   (1, 'badankan-nabb', '[happy] En orange näbb!')],
          svar=('en-badanka', '[happy] En badanka!'), levande='gunga', ljud='badanka-pip'),
-    dict(namn='paraplyet', bild=B + 'paraply.png', bg=(246, 228, 170), hojd=1.0, yfast=0.5,
-         snitt=dict(y=0.50, topp=0.50, botten=(0.33, 0.66)),
-         ordning=[(0, 'paraplyet-rott', '[curious] Något rött.'), (1, 'paraplyet-prickar', '[curious] Vita prickar!'),
-                  (2, 'paraplyet-spets', '[curious] En liten spets.'), (3, 'paraplyet-pinne', '[curious] En pinne.'),
-                  (4, 'paraplyet-handtag', '[happy] Ett böjt handtag!')],
+    dict(namn='paraplyet', bild=B + 'paraply.png', bg=(246, 228, 170), hojd=0.94, yfast=0.5,
+         snitt=dict(y=0.45, topp=0.42, botten=(0.33, 0.62), agare=dict(h1=1, h2=1)),   # h1: skaftets topp hör till pinne-biten
+         # 4: högra hörnet (rött)  0: vänstra prickarna  2: vänstra spetsen  1: lilla pinnen upptill  3: skaft+handtag (avgör)
+         ordning=[(4, 'paraplyet-rott', '[curious] Något rött.'), (0, 'paraplyet-prickar', '[curious] Vita prickar!'),
+                  (2, 'paraplyet-spets', '[curious] En liten spets.'), (1, 'paraplyet-pinne', '[curious] En pinne.'),
+                  (3, 'paraplyet-handtag', '[happy] Ett böjt handtag!')],
          svar=('ett-paraply', '[happy] Ett paraply!'), levande='gunga', ljud='regn-droppar'),
     dict(namn='tandborsten', bild=B + 'tandborste.png', bg=(246, 228, 170), hojd=1.0, yfast=0.5,
-         snitt=dict(y=0.50, topp=0.50, botten=(0.33, 0.66)),
-         ordning=[(2, 'tandborsten-blatt', '[curious] Något blått.'), (3, 'tandborsten-langt', '[curious] Något långt.'),
-                  (0, 'tandborsten-gult', '[curious] Lite gult.'), (4, 'tandborsten-stran', '[curious] Vita strån!'),
+         snitt=dict(y=0.55, topp=0.64, botten=(0.30, 0.60), agare=dict(topp=1, h2=1)),   # topp/h2: tandkrämen och stråna hålls ur grannbitarna
+         # 2: handtagets ände (blått)  0: hela längden (långt)  3: greppet (gult)  4: stråna  1: tandkrämen (avgör)
+         ordning=[(2, 'tandborsten-blatt', '[curious] Något blått.'), (0, 'tandborsten-langt', '[curious] Något långt.'),
+                  (3, 'tandborsten-gult', '[curious] Lite gult.'), (4, 'tandborsten-stran', '[curious] Vita strån!'),
                   (1, 'tandborsten-tandkram', '[happy] Tandkräm!')],
          svar=('en-tandborste', '[happy] En tandborste!'), levande='gunga', ljud='borsta'),
     dict(namn='vattenkannan', bild=B + 'vattenkanna.png', bg=(246, 214, 222), hojd=1.0, yfast=0.5,
-         snitt=dict(y=0.45, topp=0.45, botten=(0.33, 0.66)),
-         ordning=[(3, 'vattenkannan-gront', '[curious] Något grönt.'), (2, 'vattenkannan-runt', '[curious] Något runt.'),
-                  (0, 'vattenkannan-handtag', '[curious] Ett handtag.'), (1, 'vattenkannan-pip', '[curious] En lång pip.'),
+         snitt=dict(y=0.28, topp=0.50, botten=(0.30, 0.52), agare=dict(h0=2)),   # h0: handtagets ögla hör till handtags-biten; dropparna helt i bit 4
+         # 0: kannans topp (grönt)  3: magen (runt)  2: handtaget  1: pipens topp  4: dropparna (avgör)
+         ordning=[(0, 'vattenkannan-gront', '[curious] Något grönt.'), (3, 'vattenkannan-runt', '[curious] Något runt.'),
+                  (2, 'vattenkannan-handtag', '[curious] Ett handtag.'), (1, 'vattenkannan-pip', '[curious] En lång pip.'),
                   (4, 'vattenkannan-droppar', '[happy] Vattendroppar!')],
          svar=('en-vattenkanna', '[happy] En vattenkanna!'), levande='gunga', ljud='plask'),
-    dict(namn='glassen', bild=B + 'glass.png', bg=(200, 222, 246), hojd=1.0, yfast=0.5,
-         snitt=dict(y=0.45, topp=0.50, botten=(0.33, 0.66)),
-         ordning=[(0, 'glassen-rosa', '[curious] Något rosa.'), (1, 'glassen-runt', '[curious] Något runt.'),
-                  (2, 'glassen-prickar', '[curious] Små färgprickar!'), (4, 'glassen-rutor', '[curious] Rutor.'),
+    dict(namn='glassen', bild=B + 'glass.png', bg=(200, 222, 246), hojd=0.94, yfast=0.5,
+         snitt=dict(y=0.42, topp=0.52, botten=(0.48, 0.64)),   # strutens spets ligger helt i bit 3
+         # 0: vänstra kulan (rosa)  4: högra droppen (runt)  1: strösslet  2: våffelkanten (rutor)  3: struten med spets (avgör)
+         ordning=[(0, 'glassen-rosa', '[curious] Något rosa.'), (4, 'glassen-runt', '[curious] Något runt.'),
+                  (1, 'glassen-prickar', '[curious] Små färgprickar!'), (2, 'glassen-rutor', '[curious] Rutor.'),
                   (3, 'glassen-strut', '[happy] En strut!')],
          svar=('en-glass', '[happy] En glass!'), levande='studsa', ljud='mums'),
-    dict(namn='vanten', bild=B + 'vante.png', bg=(204, 230, 200), hojd=1.0, yfast=0.5,
-         snitt=dict(y=0.50, topp=0.50, botten=(0.33, 0.66)),
-         ordning=[(1, 'vanten-rott', '[curious] Något rött.'), (2, 'vanten-mjukt', '[curious] Något mjukt.'),
-                  (3, 'vanten-prickar', '[curious] Vita prickar.'), (4, 'vanten-kant', '[curious] En vit kant.'),
+    dict(namn='vanten', bild=B + 'vante.png', bg=(204, 230, 200), hojd=0.94, yfast=0.5,
+         snitt=dict(y=0.68, topp=0.35, botten=(0.35, 0.65)),   # tummen hel i bit 0, mudden mitt i bit 3
+         # 4: höger nederkant (rött)  2: vänster nederkant (mjukt)  1: prickraden  3: vita mudden  0: tummen (avgör)
+         ordning=[(4, 'vanten-rott', '[curious] Något rött.'), (2, 'vanten-mjukt', '[curious] Något mjukt.'),
+                  (1, 'vanten-prickar', '[curious] Vita prickar.'), (3, 'vanten-kant', '[curious] En vit kant.'),
                   (0, 'vanten-tumme', '[happy] En tumme!')],
          svar=('en-vante', '[happy] En vante!'), levande='studsa', ljud='klapp'),
 ]
