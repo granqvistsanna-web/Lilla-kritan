@@ -1844,9 +1844,9 @@
   "approved": 1795805314782
  },
  "063": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/063-1128-0809.mp4",
-  "duration": 232.9,
-  "rendered": "2026-11-28 08:09 (slutrendering (molnet) med logotyp och prenumerera, alla djup-QA-fynd rättade, 3:53)",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/063-1128-1556.mp4",
+  "duration": 231.3,
+  "rendered": "2026-11-28 15:57 (slutrendering (GPU) utan logotyp: molnen fria, eken mindre och längre in, gula trädet in, förgrund inom sidan, stubben större, ny rävsvans, 3:51)",
   "file": "avsnitt/063-hosten-i-boken/film/avsnitt-063.mp4",
   "status": "granska",
   "name": "063 Hösten i boken"
