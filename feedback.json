@@ -13202,9 +13202,10 @@
   "sec": 28,
   "tags": [],
   "note": "add water below boat",
-  "fixed": false,
+  "fixed": true,
   "at": 1795893375065,
-  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)"
+  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)",
+  "fixedAt": 1795894012014
  },
  "wsh9165atfmx0skww1": {
   "ep": "006",
@@ -13212,9 +13213,10 @@
   "sec": 72,
   "tags": [],
   "note": "Add winky face to orange",
-  "fixed": false,
+  "fixed": true,
   "at": 1795893432193,
-  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)"
+  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)",
+  "fixedAt": 1795894012014
  },
  "12zd66oeb0mx0sliwq": {
   "ep": "006",
@@ -13222,9 +13224,10 @@
   "sec": 73,
   "tags": [],
   "note": "skip bird here",
-  "fixed": false,
+  "fixed": true,
   "at": 1795893460730,
-  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)"
+  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)",
+  "fixedAt": 1795894012014
  },
  "ldjp80sz4tmx0slyio": {
   "ep": "006",
@@ -13232,9 +13235,10 @@
   "sec": 81,
   "tags": [],
   "note": "bigger jump dont have to be on beat",
-  "fixed": false,
+  "fixed": true,
   "at": 1795893480960,
-  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)"
+  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)",
+  "fixedAt": 1795894012014
  },
  "m2mqf1qsn9mx0smtg7": {
   "ep": "006",
@@ -13242,9 +13246,10 @@
   "sec": 109,
   "tags": [],
   "note": "add more movement to bird, maybe just flying past",
-  "fixed": false,
+  "fixed": true,
   "at": 1795893521047,
-  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)"
+  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)",
+  "fixedAt": 1795894012014
  },
  "91i1jyjt9fmx0sne00": {
   "ep": "006",
@@ -13252,8 +13257,9 @@
   "sec": 142,
   "tags": [],
   "note": "waves still not moving",
-  "fixed": false,
+  "fixed": true,
   "at": 1795893547680,
-  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)"
+  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)",
+  "fixedAt": 1795894012014
  }
 }
