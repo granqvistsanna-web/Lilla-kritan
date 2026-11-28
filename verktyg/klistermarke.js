@@ -8,10 +8,11 @@
 //     x, y    märkets mitt i px när det sitter      d  märkets diameter i px (med den vita kanten)
 //     t0      ordet: märket landar och fastnar (faller in 0,18 s före), siffran/bokstaven ritas 0,4 s från t0
 //     t1      borta: allt tonas ut de sista 0,3 s
-//     siffra  '1', '2' eller '3' (färdiga banor, 063)
+//     siffra  '1', '2' eller '3' (färdiga banor, 063)      bokstav  'A'–'E' (färdiga banor, MARKE_BOKSTAVER)
 //     drag    egna banor i en 100 × 140-ruta (bokstav, annan siffra), mitt = banornas mitt i x
 //     bild    en urklippt sak (url) i stället för linjen; hb = höjd/bredd (standard 1)
 //     skiva   plattans färg innanför den vita kanten: standard ljust gyllene (063), får följa avsnittets färger (013 '#FCE4E2')
+//     ritFran, ritSek  bokstaven/siffran ritas från t0 + ritFran under ritSek s (standard 0 och 0,4)   ut  {} får ut.spets: linjens ände i px
 //     tilt    grader, varje märke lite snett (013: −5, 4, −4, 5)          gung  lugnt gung medan det sitter (013: ja)
 //     gnistor tre små gula gnistor runt märket när det landar (standard ja)
 //
@@ -34,6 +35,14 @@ const MARKE_SIFFROR = {   // samma banor som 063 och 065, i en 100 × 140-ruta; 
   3: { drag: ['M22 26 C44 4 90 12 82 44 C77 64 52 68 44 68 C62 68 92 76 86 102 C80 136 30 136 16 112'], mitt: 53 },
 };
 
+const MARKE_BOKSTAVER = {   // versaler i samma 100 × 140-ruta, raka kritdrag (Gissa teckningen A–E, 2026-11-28)
+  A: { drag: ['M14 132 L50 10 L86 132', 'M30 84 L70 84'], mitt: 50 },
+  B: { drag: ['M24 10 L24 130', 'M24 10 C70 6 86 22 84 40 C82 62 60 70 26 70 C74 68 92 82 90 102 C88 126 64 132 24 130'], mitt: 55 },
+  C: { drag: ['M86 34 C76 10 52 6 38 12 C14 22 10 54 12 76 C14 112 34 132 56 132 C72 132 84 122 88 106'], mitt: 50 },
+  D: { drag: ['M22 10 L22 130', 'M22 10 C70 8 90 40 90 70 C90 104 68 130 22 130'], mitt: 56 },
+  E: { drag: ['M84 10 L22 10 L22 130 L84 130', 'M22 70 L72 70'], mitt: 53 },
+};
+
 const _mk01 = x => Math.max(0, Math.min(1, x));
 
 // 013:s slagUpp: faller in ovanifrån och krymper till rätt storlek, landar och trycks ihop mot underkanten, vickar till och lugnar sig
@@ -49,19 +58,23 @@ const _stj = (x, y, r) => `M${x} ${y - r}Q${x + r * 0.16} ${y - r * 0.16} ${x + 
 const MARKE_DEFS = `<filter id="mk-kant" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="${MARKE.VAG}"/></filter>`
   + `<filter id="mk-skugga" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${MARKE.SKUGGA_BLUR}"/></filter>`;
 
-function klistermarke(t, { x, y, d, t0, t1 = Infinity, siffra, drag, mitt = 50, bild, hb = 1, skiva = MARKE.SKIVA, linje = MARKE.LINJE, tilt = 0, gung = true, gnistor = true }) {
+function klistermarke(t, { x, y, d, t0, t1 = Infinity, siffra, bokstav, drag, mitt = 50, ritFran = 0, ritSek = MARKE.RIT, ut = null, bild, hb = 1, skiva = MARKE.SKIVA, linje = MARKE.LINJE, tilt = 0, gung = true, gnistor = true }) {
   const q = t - t0;
   if (q < -MARKE.FALL || t > t1) return '';
   const { R } = MARKE, s = d / (2 * R), op = _mk01((t1 - t) / MARKE.UT), u = markeSlag(q), f = v => (+v).toFixed(2);
   if (gung && q > 0) { u.rot += 1.2 * Math.sin(1.9 * t + x * 0.01); u.dy += 3 * Math.sin(1.9 * t + x * 0.01); }   // lugnt gung, inte i takt med något
   const KANT = (MARKE.KANT_BAS + MARKE.KANT_ANDEL * d) / s;   // i märkets enheter
   if (siffra) ({ drag, mitt } = MARKE_SIFFROR[siffra]);
+  if (bokstav) ({ drag, mitt } = MARKE_BOKSTAVER[bokstav]);
   let inne = '';
   if (bild) { const b = 2 * (R - KANT) * MARKE.BILD / Math.max(1, hb), h = b * hb;
     inne = `<image href="${bild}" x="${f(-b / 2)}" y="${f(-h / 2)}" width="${f(b)}" height="${f(h)}"/>`; }
   else if (drag) { const k = 2 * R * MARKE.ANDEL / 140;   // linjen ritas streck för streck i kritans vaxkrita (ritBana)
     inne = `<g transform="scale(${f(k)}) translate(${-mitt} -70)">`
-      + ritBana(drag, ritfart(q / MARKE.RIT), { t, attr: `fill="none" stroke="${linje}" stroke-width="${f(MARKE.BRED / k)}" stroke-linecap="round" stroke-linejoin="round"` }).html + '</g>'; }
+      + (rb => {   // ut.spets: linjens ände i skärmens px, så att kritan kan rita bokstaven (Gissa A–E); gung och studs räknas inte
+        if (ut) { const lx = k * (rb.spets[0] - mitt), ly = R + (k * (rb.spets[1] - 70) - R) * u.sy, a = (tilt + u.rot) * Math.PI / 180, px = s * lx * u.sx, py = s * ly;
+          ut.spets = [x + px * Math.cos(a) - py * Math.sin(a), y + u.dy * s + px * Math.sin(a) + py * Math.cos(a)]; }
+        return rb.html; })(ritBana(drag, ritfart((q - ritFran) / ritSek), { t, attr: `fill="none" stroke="${linje}" stroke-width="${f(MARKE.BRED / k)}" stroke-linecap="round" stroke-linejoin="round"` })) + '</g>'; }
   let h = `<g opacity="${f(op)}" transform="translate(${f(x)} ${f(y + u.dy * s)}) rotate(${f(tilt + u.rot)}) scale(${f(s)}) translate(0 ${R}) scale(${f(u.sx)} ${f(u.sy)}) translate(0 ${-R})">`
     + `<defs>${MARKE_DEFS}</defs>`
     + `<circle cx="${MARKE.SKUGGA_XY[0]}" cy="${MARKE.SKUGGA_XY[1]}" r="${R}" fill="${MARKE.SKUGGA}" filter="url(#mk-skugga)"/>`
@@ -72,4 +85,4 @@ function klistermarke(t, { x, y, d, t0, t1 = Infinity, siffra, drag, mitt = 50, 
   return h;
 }
 
-if (typeof window !== 'undefined') Object.assign(window, { MARKE, MARKE_SIFFROR, klistermarke, markeSlag, markePoppa });
+if (typeof window !== 'undefined') Object.assign(window, { MARKE, MARKE_SIFFROR, MARKE_BOKSTAVER, klistermarke, markeSlag, markePoppa });

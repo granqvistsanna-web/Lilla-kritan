@@ -181,7 +181,8 @@ export function kritan(cam) {
   }
   const RIT = [], KS = KRITAN.SKALA_SCEN * 1.25;   // kritan i närbild
   // drag: konturen ur kontur(); r: ruta(bilden); mesh: ytan (eller t => ytan); T: { in, rit, vanta, ut }; fyll: [start, slut]; vanta: [dx, dy] i bild
-  const teckning = (namn, href, drag, r, mesh, T, fyll, vanta) => RIT.push({ namn, href, drag, r, mesh, T, fyll, vanta });
+  // o.tona: hur länge den ifyllda bilden tonas över i 3D-ytan (s, standard 0,2; 062:s glass 0,6, så att ljusets färgskillnad inte hoppar)
+  const teckning = (namn, href, drag, r, mesh, T, fyll, vanta, o = {}) => RIT.push({ namn, href, drag, r, mesh, T, fyll, vanta, tona: o.tona ?? 0.2 });
   if (typeof window !== 'undefined') window.KRITA_RIT = RIT;   // render.mjs --krita läser tiderna (stillbilder av kritan före en omrendering)
   // Kritan ritar alltid på ett stående plan mot kameran (Sanna 2026-11-28: saker som ritades liggande i boken fick en konstig vinkel):
   // teckningen står på sakens fotpunkt i sakens storlek (bildens bredd på ytan), utan lutning, och ingen tagning ritar på en liggande yta.
@@ -194,13 +195,13 @@ export function kritan(cam) {
     let h = '';
     for (const D of RIT) {
       const { T, fyll: [f0, f1], r } = D;
-      if (t < T.in[0] || t > Math.max(T.ut[1], f1 + 0.5)) continue;
+      if (t < T.in[0] || t > Math.max(T.ut[1], f1 + Math.max(0.5, D.tona))) continue;
       const mesh = typeof D.mesh === 'function' ? D.mesh(t) : D.mesh;
       D.farg ??= linjeFarg(mesh.material?.map?.image ?? mesh.children?.find(c => c.material?.map)?.material.map.image);
       const A = staende(mesh, r), f = k01((t - f0) / (f1 - f0)), k = ritfart((t - T.rit[0]) / (T.rit[1] - T.rit[0]));
       // linjens bredd i bildens px (inte non-scaling-stroke: då räknas strecket i skärmens px och linjen springer före kritan)
       const Rb = ritBana(D.drag, k, { t, farg: D.farg, attr: `fill="none" stroke="${D.farg}" stroke-width="${(KRITAN.BRED_BOK / A.s).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"` });
-      const cx = r.W / 2, cy = r.H / 2, op = 1 - k01((t - f1) / 0.2), M = `matrix(${A.m.map(x => x.toFixed(4)).join(' ')})`;
+      const cx = r.W / 2, cy = r.H / 2, op = 1 - k01((t - f1) / D.tona), M = `matrix(${A.m.map(x => x.toFixed(4)).join(' ')})`;
       if (f > 0 && op > 0) h += `<g transform="${M}">` + fyllMask('fy' + D.namn, cx, cy, Math.hypot(r.W, r.H) / 2, f) + `<image href="${D.href}" width="${r.W}" height="${r.H}" opacity="${op.toFixed(3)}" ${f < 1 ? `clip-path="url(#fy${D.namn})"` : ''}/></g>`;
       if (k > 0 && f < 1) h += `<g opacity="${linjeOpacitet(f).toFixed(2)}"><g transform="${M}">${Rb.html}</g></g>`;   // vaxkornet lägger ritBana själv
       const [sx, sy] = A.p([cx, cy]), kr = kritaFas(t, T, { start: A.p(Rb.start), spets: A.p(Rb.spets), slut: A.p(Rb.slut), vanta: [sx + D.vanta[0], sy + D.vanta[1]], s: KS });

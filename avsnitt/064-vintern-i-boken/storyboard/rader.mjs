@@ -58,17 +58,28 @@ export const ROST = [
   ['37e-tva-armar', 1.78, 'Två armar av pinnar.'],
   ['37f-rod-halsduk', 3.00, 'Och en röd halsduk, så att snögubben inte fryser.'],
   ['37g-vad-fin', 1.86, 'Vad fin snögubben blev!'],
+  // den längre snögubben (Sanna 28/11: kaninen hittar delarna själv, kritan ritar moroten, snögubben blir levande): ElevenLabs v3-API, Malin, stability 0,5, similarity 0,75, topp −3 dB
+  ['44-dar-ar-tva-stenar', 1.92, 'Där är två stenar!'],
+  ['45-dar-ar-tva-pinnar', 1.30, 'Där är två pinnar!'],
+  ['46-ingen-nasa', 2.00, 'Men snögubben har ingen näsa.'],
+  ['47-en-morot', 1.68, 'En morot!'],
+  ['48-snogubben-blinkar', 2.47, 'Oj! Snögubben blinkar!'],
 ];
 export const L = n => ROST[n - 1][1];
 // ordens tider i sina filer (whisper, s)
 const ORD = { snoflinga: 0.37, knarr1: 0.06, knarr2: 0.73, plopp1: 0.05, plopp2: 0.15, snoboll: 1.2, stor: 0.22, mellan: 1.11, liten: 2.4,
   en: 0.06, tva: 0.72, tre: 1.15, rod: 0.26, bla: 0.27, gul: 0.49, snogubbe: 0.75,
-  ogon: 0.33, morot: 0.35, armar: 0.24, halsduk: 0.6, fin: 0.44 };
+  ogon: 0.33, morot: 0.35, armar: 0.24, halsduk: 0.6, fin: 0.44,
+  stenar: 0.61, pinnar: 0.72, morot2: 0.48, blinkar: 1.81 };
 
 // Kaninens röst (grind 4, ljud-effekter.md): kanin-gullig, kanin-ny, kanin-tack; aldrig samma två rader i följd
 const K = (fil, o) => [(fil.startsWith('kanin-ny') ? 'kanin-ny/' : fil.startsWith('kanin-tack') ? 'kanin-tack/' : 'kanin-gullig/') + fil, o];
 const SVAR = 1.6;   // kaninens svar i pausen mellan Malins fråga och hennes reaktion (som 062 och 063)
 const GISS = 3.0;   // gisspausen (manus: alltid 3 s)
+// snögubbens rad 22c–22f: gångarnas och upplockningarnas längd (boken.js räknar samma tider ur raderna)
+export const GA_STEN = 2.0, GA_TILL = 2.2, GA_PINNE = 2.6, GA_RUNT = 2.6, PLOCK = 2.2;
+// ett knarr per steg i en gång som börjar a s in i raden och tar d s (n steg)
+const STEG = (a, d, n) => Array.from({ length: n }, (_, i) => ['knarr-sno/knarr-sno-' + (1 + i % 4), a + d * (i + 0.6) / (n + 0.4), 0.35]);
 export const MATTA = ['vinterljud/vinterljud-2', 0.25];   // mattan under hela scenen (bygg.mjs slingar den)
 
 // Lägena. Varje rad ändrar bara det som är nytt, resten ärvs från raden före.
@@ -172,20 +183,40 @@ export const RADER = [
       ['glimt/glimt-2', 1.9 + ORD.snogubbe], K('kanin-ny-jippi-1', 1.9 + L(37) + 0.2)],
     bild: 'Bollarna staplas: den mellersta hoppar i en båge upp på den stora (duns), sedan den lilla upp på den mellersta (duns). Tornet glimtar på *"snögubbe"* (Sanna 28/11: "better assemble animation")', ljudtext: 'swoosh, sno-duns ×2, glimt, kanin-ny-jippi-1', s: { bollar: 0, gubbe: true, glimt: null } },
 
-  // --- Snögubbens ansikte, armar och halsduk (Sanna 28/11: "consider longer video with adding nose eyes arms"). Varje del poppar på sitt ord ---
-  { id: '22b', d: 0.3 + L(44) + 1.2, plats: 'Snögubben, halvbild', malin: [[44, 0.3]], ljud: [K('kanin-gullig-7', 0.3 + L(44) + 0.3)],
-    bild: 'Kameran glider nära tornet (huvudet och den mellersta bollen). Kaninen tittar på det och lutar huvudet (frågande pip)', ljudtext: 'kanin-gullig-7', s: { vy: 'gubbnara' } },
-  { id: '22c', d: 0.3 + L(45) + 0.6, plats: 'Snögubben, nära', malin: [[45, 0.3]], ljud: [['pop/pop-1', 0.3 + ORD.ogon, 0.5], ['pop/pop-2', 0.3 + ORD.ogon + 0.18, 0.5]],
-    bild: 'Två ögon poppar upp på huvudet, ett i taget, på *"ögon"*', ljudtext: 'pop ×2', s: {} },
-  { id: '22d', d: 0.3 + L(46) + 0.8, plats: 'Snögubben, nära', malin: [[46, 0.3]], ljud: [['pop/pop-2', 0.3 + ORD.morot, 0.6], K('kanin-ny-fniss-1', 0.3 + L(46) + 0.2)],
-    bild: 'Moroten poppar ut som näsa på *"morot"*. Kaninen fnissar', ljudtext: 'pop, kanin-ny-fniss-1', s: {} },
-  { id: '22e', d: 0.3 + L(47) + 0.8, plats: 'Snögubben, nära', malin: [[47, 0.3]], ljud: [['pop/pop-1', 0.3 + ORD.armar, 0.5], ['pop/pop-2', 0.3 + ORD.armar + 0.25, 0.5]],
-    bild: 'Två pinnarmar poppar ut ur den mellersta bollen, en i taget, på *"armar"*', ljudtext: 'pop ×2', s: {} },
-  { id: '22f', d: 0.3 + L(48) + 0.8, plats: 'Snögubben, nära', malin: [[48, 0.3]], ljud: [['swoosh/swoosh-1', 0.3 + ORD.halsduk - 0.1, 0.35], ['pop/pop-1', 0.3 + ORD.halsduk + 0.1, 0.5]],
+  // --- Snögubben får ansikte, armar och näsa (Sanna 28/11: "the bunny FINDS the parts itself"). Kaninen hittar två stenar i snön
+  // (ligger där från början) och sätter dem som ögon, hämtar två pinnar vid granarna och sticker in dem som armar; ingen näsa:
+  // kritan ritar en morot, kaninen sätter den på. Sedan halsduken som förut, och snögubben blir levande (blinkar, vinkar). ---
+  { id: '22b', d: 0.3 + L(44) + 1.2, plats: 'Snögubben, nära', malin: [[44, 0.3]], ljud: [K('kanin-gullig-7', 0.3 + L(44) + 0.3)],
+    bild: 'Kameran glider nära snögubben, kaninen går fram till den. Kaninen tittar på huvudet och lutar huvudet (frågande pip)', ljudtext: 'kanin-gullig-7', s: { vy: 'gubbnara', plats: 'vid-gubbe' } },
+  { id: '22c', d: 1.8 + L(50) + 0.3 + GA_STEN + PLOCK + 0.4, plats: 'Snöfältet, halvbild', malin: [[50, 1.8]],
+    ljud: [...STEG(1.8 + L(50) + 0.3, GA_STEN, 4), ['knarr-sno/knarr-sno-1', 1.8 + L(50) + 0.3 + GA_STEN + 0.9, 0.5], K('kanin-ny-ja-1', 1.8 + L(50) + 0.3 + GA_STEN + PLOCK - 0.1)],
+    bild: 'Kaninen tittar sig omkring (vänster, höger) och får syn på två små stenar i snön (de har legat där hela tiden). Efter *"stenar"* går den dit, böjer sig och plockar upp dem', ljudtext: 'knarr-sno per steg, kanin-ny-ja-1', s: { vy: 'stenar', plats: 'stenar' } },
+  { id: '22d', d: GA_TILL + 2.3 + L(45) + 1.0, plats: 'Snögubben, nära', malin: [[45, GA_TILL + 2.3]],
+    ljud: [...STEG(0, GA_TILL, 4), ['pop/pop-1', GA_TILL + 0.95, 0.6], ['pop/pop-2', GA_TILL + 1.65, 0.6], K('kanin-ny-fniss-1', GA_TILL + 2.3 + L(45) + 0.2)],
+    bild: 'Kaninen bär stenarna till snögubben, sträcker upp tassen och sätter dem som ögon, en i taget (pop). Snögubben tittar. Kameran skjuter sakta in mot ansiktet', ljudtext: 'knarr-sno, pop ×2, kanin-ny-fniss-1', s: { vy: 'gubbnara', plats: 'gubbe-h' } },
+  { id: '22e', d: 1.4 + L(51) + 0.3 + GA_PINNE + PLOCK + 0.4, plats: 'Granarna, halvbild', malin: [[51, 1.4]],
+    ljud: [...STEG(1.4 + L(51) + 0.3, GA_PINNE, 6), ['knarr-sno/knarr-sno-1', 1.4 + L(51) + 0.3 + GA_PINNE + 0.9, 0.5], K('kanin-ny-fortjust-2', 1.4 + L(51) + 0.3 + GA_PINNE + PLOCK - 0.1)],
+    bild: 'Kaninen tittar bort mot granarna, där ligger två pinnar i snön. Den går dit (framför snögubben, aldrig genom den), böjer sig och plockar upp dem', ljudtext: 'knarr-sno per steg, kanin-ny-fortjust-2', s: { vy: 'pinnar', plats: 'pinnar' } },
+  { id: '22f', d: 1.2 + GA_RUNT + 1.4 + L(47) + 1.0, plats: 'Snögubben, halvbild', malin: [[47, 1.2 + GA_RUNT + 1.4]],
+    ljud: [['sno-duns/sno-duns-1', 0.95, 0.5], ...STEG(1.2, GA_RUNT, 6), ['sno-duns/sno-duns-2', 1.2 + GA_RUNT + 0.85, 0.5], K('kanin-ny-jippi-1', 1.2 + GA_RUNT + 1.4 + L(47) + 0.2)],
+    bild: 'Kaninen sticker in den första pinnen i den mellersta bollen (bildens vänstra sida), går framför snögubben till andra sidan och sticker in den andra. Efter båda: *"Två armar av pinnar."*', ljudtext: 'sno-duns ×2, knarr-sno, kanin-ny-jippi-1', s: { vy: 'gubbkanin', plats: 'gubbe-h' } },
+  { id: '22g', d: 0.3 + L(52) + 1.4, plats: 'Snögubben, nära', malin: [[52, 0.3]], ljud: [K('kanin-ny-fragande-1', 0.3 + L(52) + 0.3)],
+    bild: 'Kaninen tittar på snögubbens ansikte och lutar huvudet: ingen näsa (frågande pip)', ljudtext: 'kanin-ny-fragande-1', s: { vy: 'gubbnara' } },
+  { id: '22h', d: 0.4 + L(16) + 0.8 + L(5) + GISS, plats: 'Över snögubben, närbild', malin: [[16, 0.4], [5, 0.4 + L(16) + 0.8]], ljud: [['krita-ritar/krita-ritar-1', 0.2]],
+    bild: '**Gissa 5.** Kritan ritar moroten stående i luften mellan kaninen och snögubben: konturen, bladen och två ränder. Gisspaus 3 s, kritan svajar', ljudtext: 'kritan ritar', s: { vy: 'morot', kritan: true } },
+  { id: '22i', d: 0.6 + L(53) + 0.5 + L(18) + 1.2, plats: 'Över snögubben, närbild', malin: [[53, 0.6], [18, 0.6 + L(53) + 0.5]],
+    ljud: [['glitter/glitter-2', 0.1], ['pop/pop-2', 0.65], K('kanin-tack-1', 0.6 + L(53) + 0.5 + L(18) + 0.2)],
+    bild: 'Moroten fylls i inifrån och studsar lite. *"En morot!"* *"Tack, kritan!"*, kaninen nickar', ljudtext: 'glitter, pop, kanin-tack-1', s: { kritan: false } },
+  { id: '22j', d: 2.6 + L(46) + 1.0, plats: 'Snögubben, nära', malin: [[46, 2.6]], ljud: [['swoosh/swoosh-1', 0.5, 0.3], ['pop/pop-1', 2.1, 0.6], K('kanin-ny-fniss-2', 2.6 + L(46) + 0.2)],
+    bild: 'Kaninen sträcker upp tassen, moroten glider ner i den. Kaninen sätter den mitt i snögubbens ansikte (pop). *"… och en morot till näsa!"*', ljudtext: 'swoosh, pop, kanin-ny-fniss-2', s: { vy: 'gubbnara' } },
+  { id: '22k', d: 0.3 + L(48) + 0.8, plats: 'Snögubben, nära', malin: [[48, 0.3]], ljud: [['swoosh/swoosh-1', 0.3 + ORD.halsduk - 0.1, 0.35], ['pop/pop-1', 0.3 + ORD.halsduk + 0.1, 0.5]],
     bild: 'Den röda halsduken lindas om halsen på *"halsduk"*', ljudtext: 'swoosh, pop', s: {} },
-  { id: '22g', d: 0.3 + L(49) + 1.8, plats: 'Snöbollarna, halvbild', malin: [[49, 0.3]],
+  { id: '22l', d: 0.3 + L(49) + 1.8, plats: 'Snöbollarna, halvbild', malin: [[49, 0.3]],
     ljud: [['glitter/glitter-3', 0.3 + ORD.fin], ['klapp/klapp-1', 0.3 + L(49) + 0.15], ['klapp/klapp-2', 0.3 + L(49) + 0.65], ['klapp/klapp-1', 0.3 + L(49) + 1.15], K('kanin-ny-fniss-2', 0.3 + L(49) + 0.6)],
     bild: 'Snögubben studsar lite och glittrar på *"fin"*. Kaninen klappar', ljudtext: 'glitter, klapp ×3, kanin-ny-fniss-2', s: { vy: 'gubbkanin' } },
+  { id: '22m', d: 1.9 + L(54) + 2.2, plats: 'Snögubben, nära', malin: [[54, 1.9]],
+    ljud: [['tindra/tindra-3', 0.35, 0.6], ['tindra/tindra-4', 1.15, 0.7], K('kanin-gullig-2', 1.55), ['glitter/glitter-1', 1.9 + L(54) - 0.2, 0.6], K('kanin-ny-fniss-1', 1.9 + L(54) + 0.9)],
+    bild: 'Snögubben lever: den blinkar med båda ögonen, sedan **blinkar den åt kaninen** med ett öga (tindra). Kaninen blir förvånad. Efter *"blinkar"* vinkar snögubben lugnt med ena pinnarmen och gungar lite glatt på stället (ingen snurr, inga hopp). Kaninen skrattar. Kameran skjuter sakta in', ljudtext: 'tindra ×2, kanin-gullig-2, glitter, kanin-ny-fniss-1', s: { vy: 'gubbansikte' } },
 
   // --- Hej då ---
   { id: '23', d: 0.2 + L(38) + SVAR, plats: 'Kaninen, närbild', malin: [[38, 0.2]], ljud: [K('kanin-ny-jippi-2', 0.2 + L(38) + 0.2)],
