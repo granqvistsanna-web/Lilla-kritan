@@ -12454,9 +12454,10 @@
   "sec": 55,
   "tags": [],
   "note": "a bit polish walking and jump on potty",
-  "fixed": false,
+  "fixed": true,
   "at": 1795875433227,
-  "render": "2026-11-28 15:08 (Feedback 1:06: första Vänta inget än borttagen, kameran vid pottan höjd)"
+  "render": "2026-11-28 15:08 (Feedback 1:06: första Vänta inget än borttagen, kameran vid pottan höjd)",
+  "fixedAt": 1795879115386
  },
  "e3i2wgl615mx0jcpbt": {
   "ep": "060",
@@ -12464,8 +12465,9 @@
   "sec": 55,
   "tags": [],
   "note": "remove bathroom water sound bg",
-  "fixed": false,
+  "fixed": true,
   "at": 1795877932600,
-  "render": "2026-11-28 15:52 (Feedback 0:55: tre jämna skutt till pottan, luftpose i alla skutt)"
+  "render": "2026-11-28 15:52 (Feedback 0:55: tre jämna skutt till pottan, luftpose i alla skutt)",
+  "fixedAt": 1795879115386
  }
 }
