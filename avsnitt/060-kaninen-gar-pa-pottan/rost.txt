@@ -17,11 +17,10 @@
 17-kritan-ritar-nagot  [happy] Titta! Kritan ritar något vid pottan.
 18-en-bok  [happy] En bok! En bilderbok! Varsågod, kaninen.
 19-tack-kritan-1  [happy] Tack, kritan!
-20-en-morot  [happy] Du tittar i boken. Oj! En morot!
+20-oj-en-morot  [happy] Oj! En morot!
 21-tycker-du-om-morotter  [curious] Tycker du om morötter?
 22-morotter-ar-goda  [chuckles] Ja, morötter är goda!
-23-vanta-inget-an-2  [playfully] Vänta … inget än.
-24-kanin-pa-potta  [happy] Du vänder blad. Titta! En liten kanin på en potta.
+24-titta-kanin-pa-potta  [happy] Titta! En liten kanin på en potta.
 25-precis-som-du  [laughs] Precis som du!
 26-vanta-3  [playfully] Vänta, vänta …
 27-kissade-i-pottan  [happy] Ja! Du kissade i pottan!

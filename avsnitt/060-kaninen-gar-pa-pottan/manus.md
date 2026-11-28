@@ -87,10 +87,10 @@ Uppställning (förslag, bestäms i animatiken): från vänster handfatet med pa
 | 10 | Utsnittet vid pottan. Kritan kommer in uppe till höger och ritar en bok bredvid kaninen: pärmen, ryggen, en liten bild på framsidan. Väntar och svävar | Titta! Kritan ritar något vid pottan. *(gisspaus 3 s)* | `krita-ritar`, nyfiket `kanin-ny-sniff` |
 | 11 | Boken fylls i inifrån, glimt. Kritan flyger ut. Närbild: kaninens ögon glittrar, öronen rakt upp | En bok! En bilderbok! Varsågod, kaninen. | `glitter`, `kanin-ny-fortjust` |
 | 12 | Kaninen tittar på boken, sedan upp dit kritan flög ut. Nickar, öronen vippar | Tack, kritan! *(Sanna 2026-11-27, i stället för "Ska vi säga tack?" + "Tack!")* | nyfiket `kanin-gullig-5b`, `kanin-tack` efter repliken |
-| 13 | Halvnära. Kaninen tar boken och öppnar den. Klipp till närbild på uppslaget: en stor morot | *(när boken är öppen)* Du tittar i boken. Oj! En morot! | `blad`, `kanin-ny-mmm` |
+| 13 | Halvnära. Kaninen tar boken och öppnar den. Klipp till närbild på uppslaget: en stor morot | *(när boken är öppen)* Oj! En morot! | `blad`, `kanin-ny-mmm` |
 | 13b | Närbild på kaninen bakom boken. **Pausen:** nickar två gånger, nosen puffar | Tycker du om morötter? *(paus: ja-ljud)* Ja, morötter är goda! | `kanin-ny-ja` (annan tagning) |
 | 14 | Halvnära. Kaninen sänker boken lite, sitter stilla, öronen lyssnar. Tyst. På *"inget än"* sjunker öronen, kaninen rycker på axlarna och tittar i boken igen | Vänta, vänta … inget än. | – (tyst, bara `badrumsljud`) |
-| 15 | Närbild på boken: sidan vänds. Nytt uppslag: en liten kanin som sitter på en röd potta | *(när bladet är vänt)* Du vänder blad. Titta! En liten kanin på en potta. | `blad`, förtjust `kanin-gullig-2` |
+| 15 | Närbild på boken: sidan vänds. Nytt uppslag: en liten kanin som sitter på en röd potta | *(när bladet är vänt)* Titta! En liten kanin på en potta. | `blad`, förtjust `kanin-gullig-2` |
 | 15b | Närbild. Kaninen tittar på bilden, sedan ner på sin egen potta, sedan på oss. Fnissar | Precis som du! | `kanin-ny-fniss` (fniss) |
 | 16 | **Annorlunda än 8 och 14, så att barnet hör att något är på väg:** kaninen lägger ner boken och sitter helt stilla. Kameran glider långsamt in från halvnära mot närbild (push 2 s). Öronen sjunker inte som förut utan reser sig sakta, ögonen blir stora. Badrumsljudet tonas ner nästan helt. Efter repliken ca 1 s tyst, sedan **ljudet `plink`**: 0,3 s helt stilla, förvånat ansikte, öronen rakt upp. Malin säger inte *plink* | Vänta, vänta … | `plink` efter pausen |
 | 16b | Närbild (reaktionsslag, ingen replik, ca 2 s): ögonen halvslutna, öronen sjunker, mysig suck. Sedan öppna jätteglada ögon | – | mysig suck `kanin-gullig-4` |
@@ -147,11 +147,11 @@ Malin – Professional Swedish Narration, Eleven v3, stability 0,5, similarity 0
 [happy] Titta! Kritan ritar något vid pottan.
 [happy] En bok! En bilderbok! Varsågod, kaninen.
 [happy] Tack, kritan!
-[happy] Du tittar i boken. Oj! En morot!
+[happy] Oj! En morot!
 [curious] Tycker du om morötter?
 [chuckles] Ja, morötter är goda!
-[playfully] Vänta, vänta … inget än.
-[happy] Du vänder blad. Titta! En liten kanin på en potta.
+[playfully] Vänta, vänta … inget än.  ← borttagen (Sanna 28/11)
+[happy] Titta! En liten kanin på en potta.
 [laughs] Precis som du!
 [playfully] Vänta, vänta …
 [happy] Ja! Du kissade i pottan!

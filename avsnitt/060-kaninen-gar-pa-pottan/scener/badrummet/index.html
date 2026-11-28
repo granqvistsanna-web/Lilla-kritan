@@ -85,7 +85,7 @@ const KRAN_SVG = `${[655, 727].map(x => `<circle cx="${x}" cy="152" r="27" fill=
   <path d="M681 158 V66 C681 36 664 22 642 22" fill="none" stroke="#E2E8EE" stroke-width="6" stroke-linecap="round" opacity=".85"/>
   <ellipse cx="598" cy="61" rx="17" ry="5" fill="#7F8C9B"/><rect x="662" y="164" width="56" height="14" rx="7" fill="#9AA6B4"/>
   ${[655, 727].map(x => `<circle cx="${x}" cy="152" r="21" fill="#E2654C" stroke="#C04F3B" stroke-width="3"/><circle cx="${x - 7}" cy="144" r="6" fill="#F5A08C"/>`).join('')}`;
-const HANDDUK_POS = [600, 130, 250];
+const HANDDUK_POS = [625, 58, 324];   // större (Sanna 28/11: "bigger towel")
 const TOA = [1420, GOLV + 4, 500], TOA_KNAPP = [1420, GOLV + 4 - 500 + 22];   // till höger om pottan, större (Sanna 28/11)
 const POTTA = [1000, GOLV + 4, 160], POTTA_SLUT = [1790, GOLV + 4, 160];   // pottan mitt i bild, mindre (Sanna 28/11); efter tömningen står den till höger om toaletten   // bredare än kroppen, kaninen sjunker ner i den (Flow-förlagan referens/potta-still-1-v1, 28/11)   // större potta så att kaninen sitter i den (Sanna 27/11)   // pottan ställs ner bredvid toaletten efter tömningen (rad 23)
 const BD = 72, BY = GOLV - BD / 2 + 3;
@@ -127,6 +127,20 @@ function kamera([zoom, cx, cy]) {
 const K_HEL = [1, 960, 540], K_HEL_LEK = [1, WW - 960, 540], K_LEK2 = [1.8, ST[0] - 40, 705];
 // rad 4b–5: kameran följer kaninen åt vänster och drar ut till hela badrummet (ett skott, ingen egen djup-rörelse)
 const T_FOLJ = [3.3, 6.9], foljKam = T => { const m = del(T_FOLJ[0], T_FOLJ[1], T); return [lerp(2.0, 1.1, m), lerp(ST1[0] - 55, 1100, m), lerp(705, 560, m)]; };
+// rad 1–1b: samma skott; kameran drar ut lite när bollen sparkas upp, så att bollen ovanför öronen får plats
+const LEKKAM = tl => { const m = del(1.3, 2.4, tl); return [lerp(K_LEK2[0], 1.5, m), lerp(K_LEK2[1], ST[0] - 40, m), lerp(K_LEK2[2], 648, m)]; };
+// bollen sparkas upp (rad 1b) och studsar på huvudet mellan öronen (Sanna 28/11: "bounce ball on head"): första studsen, sista, tid mellan dem
+const NICKBOLL = [2.6, 4.7, 0.7], T_SPARK = 1.95, T_FALL = 5.5, HUVUD = () => GOLV - 387 - BD / 2 - 6;
+function bollNu(t) {
+  const tl = t - s_('1b'), [T0, T1, N] = NICKBOLL, x0 = bollX(t);
+  if (tl <= T_SPARK || t >= s_('1r')) return { x: x0, y: BY, spinn: 0 };
+  const bez = (a, b, c, u) => [0, 1].map(i => (1 - u) ** 2 * a[i] + 2 * u * (1 - u) * b[i] + u * u * c[i]), hy = HUVUD(), hx = k => ST[0] + (k % 2 ? 9 : -9);   // bezier med jämn u = en kastparabel
+  const n = Math.round((T1 - T0) / N), spinn = 260 * (Math.min(tl, T_FALL) - T_SPARK), GL = [ST[0] - 175, BY];
+  if (tl < T0) { const [x, y] = bez([x0, BY], [ST[0] - 330, hy - 420], [hx(0), hy], (tl - T_SPARK) / (T0 - T_SPARK)); return { x, y, spinn }; }
+  if (tl < T1) { const k = Math.floor((tl - T0) / N), u = (tl - T0) / N - k; return { x: lerp(hx(k), hx(k + 1), u), y: hy - 4 * 105 * u * (1 - u), spinn }; }
+  if (tl < T_FALL) { const [x, y] = bez([hx(n), hy], [ST[0] - 150, hy - 260], GL, (tl - T1) / (T_FALL - T1)); return { x, y, spinn }; }
+  const u = kl((tl - T_FALL) / 0.36); return { x: GL[0] - 45 * u, y: BY - 4 * 46 * u * (1 - u), spinn: spinn - 40 * u };
+}
 const HALV = ([x, fot], dx = 0) => [1.6, x + dx, fot - 200];
 const NARA = ([x, fot], dy = 0) => [2.4, x, fot - 250 + dy];
 const POTTAKAM = (z = 1.9, dy = -45) => [z, POTTA[0] + 40, GOLV - 190 + dy];
@@ -143,8 +157,8 @@ const sak = (lager, namn, x, fot, hojd, { rot = 0, o = 1 } = {}) => { const [f, 
   lagg(lager, `<image href="${f}" width="${w}" height="${h}" opacity="${kl(o).toFixed(2)}" transform="${sakT(namn, x, fot, hojd, rot).t}"${namn === 'rulle' ? ' filter="url(#rullkant)"' : ''}/>`); };   // toarullen får en blå kant, annars försvinner den mot golvet (Sanna 28/11)
 const skugga = (lager, x, fot, rx, o = 0.2) => lagg(lager, `<ellipse cx="${f1(x)}" cy="${f1(fot - 2)}" rx="${f1(rx)}" ry="${f1(rx * 0.12)}" fill="#3a2a1a" opacity="${o}" filter="url(#mjukskugga)"/>`);
 // den blå bollen i kod (rekvisita/boll-bla.md): klarblå, en bred vit svängd rand som snurrar när den rullar
-function boll([x, y], lager = 'saker') {
-  const r = BD / 2, v = (x - 1310) / r * 57.3; skugga('mitt', x, GOLV + 4, r * 0.85);
+function boll([x, y], lager = 'saker', spinn = 0) {
+  const r = BD / 2, v = (x - 1310) / r * 57.3 + spinn, h = kl((BY - y) / 400); skugga('mitt', x, GOLV + 4, r * 0.85 * (1 - 0.4 * h), 0.2 * (1 - 0.7 * h));
   lagg(lager, `<g transform="rotate(${f1(v)} ${f1(x)} ${f1(y)})"><circle cx="${f1(x)}" cy="${f1(y)}" r="${r + 4}" fill="#fff"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="#2F6FD6"/>
     <path d="M${f1(x - r * 0.95)} ${f1(y - r * 0.05)} Q${f1(x)} ${f1(y + r * 0.35)} ${f1(x + r * 0.95)} ${f1(y - r * 0.05)}" fill="none" stroke="#fff" stroke-width="${r * 0.32}" stroke-linecap="round" opacity=".92"/></g>`);
 }
@@ -256,10 +270,15 @@ function ritaPapper(st, t) {
 }
 
 // --- Kaninen ---------------------------------------------------------------------------------------------------------------
+// svansen: scenens egen kopia (svans.png, ljus rot utan den bruna kroppsbiten) som vrids kring roten inne i kroppen, så att den kan vifta synligt (Sanna 28/11: "polish tail")
+const SVANS = '/avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet/svans.png', SVANSROT = [706, 714];
 function kanin([x, fot], f, p, { luft = false, dold = false, sitter = false } = {}) {
   $('figurer').appendChild(G);
   G.setAttribute('transform', `translate(${f1(x)} ${f1(fot)}) scale(${DS}) translate(-512 ${-L.FOTTER})`);
-  L.rita(G, f, p);
+  L.rita(G, f, { ...p, svans: 0 });
+  { const e = G.querySelector('.tail'), [rx, ry] = SVANSROT, v = p.svans || 0, k = 1 + 0.004 * Math.abs(v) + 0.012 * Math.sin(TT * 1.75);
+    if (e.getAttribute('href') !== SVANS) e.setAttribute('href', SVANS);
+    e.setAttribute('transform', `${e.getAttribute('transform') || ''} translate(${rx} ${ry}) rotate(${f1(v)}) scale(${k.toFixed(3)}) translate(${-rx} ${-ry})`); }
   const sk = G.querySelector('.skugga');
   if (sk) { sk.setAttribute('fill', '#3a2a1a'); sk.setAttribute('filter', 'url(#mjukskugga)'); sk.setAttribute('opacity', luft || dold ? 0 : (2.2 * +sk.getAttribute('opacity')).toFixed(3)); }
   G.querySelectorAll('.leg-l,.leg-r,.tail').forEach(e => dold ? e.setAttribute('visibility', 'hidden') : e.removeAttribute('visibility'));
@@ -291,6 +310,8 @@ const POSE = (n, o = {}) => ({ ...L.POSE0, ...L.POSER[n], ...o });
 const SIT = (o = {}) => POSE('sitter', { armar: [-30, -30], ...o });   // armarna vilar ner mot pottans kant
 const GLADA = ['glad', 'jatteglad', 'fnissig', 'stolt', 'flinar'];
 const F = (n, o = {}) => ({ ...L.blanda('neutral', n, 1), ...(GLADA.includes(n) ? { glad: [0, 0] } : {}), ...o });
+// ansikten som går mjukt över i varandra: [[0, ansikte], [från, ansikte], …], d = hur lång övergången är (Sanna 28/11: "more fluid transition of kawaii eyes")
+const F2 = (tl, lista, d = 0.5) => lista.slice(1).reduce((f, [a, g]) => L.blanda(f, g, del(a, a + d, tl)), lista[0][1]);
 const vink = (tl, v, o = {}, fart = 1.1) => P({ luta: -3 * v, ...o, armar: [o.armar?.[0] ?? 0, v * (86 + 14 * Math.sin(2 * Math.PI * fart * tl))] });   // högra armen bakom kroppen, snett ut förbi kanten
 const nick = (f, p, tl, d = 1.2, n = 2) => tl > 0 && tl < d ? L.nicka(f, p, tl, d, n) : [f, p];
 const vipp = (tl, a, d = 1.4) => 12 * Math.sin(2 * Math.PI * (tl - a) / 0.8) * bump(a, a + d, tl);
@@ -302,8 +323,11 @@ const oronV = (tl, a, b, h = 12) => -h * del(a, a + 0.3, tl) * (1 - del(b, b + 0
 // en liten dipp mitt emellan och öronen hänger efter (som riggens dansa). Förut gled hela figuren i sidled (Sanna 28/11: "better animation for vicka").
 const vick = (tl, a, b, per = 0.8, amp = 1) => { const e = amp * mjuk(del(a, a + 0.35, tl)) * (1 - mjuk(del(b - 0.35, b, tl))), fi = 2 * Math.PI * (tl - a) / per,
     s = Math.sin(fi) * e, eft = Math.sin(fi - 0.9) * e, studs = (1 - Math.cos(2 * fi)) / 2 * e;
-  return { luta: 6 * s, x: 14 * s, lyft: 7 * studs - 4 * e, benY: [-20 * Math.max(0, s), -20 * Math.max(0, -s)], ben: [6 * Math.max(0, s), 6 * Math.max(0, -s)], oron: [7 * eft, -7 * eft] }; };
-const vickPose = (v, o = {}) => ({ luta: v.luta, x: v.x, lyft: v.lyft, benY: v.benY, ben: v.ben, ...o, oron: (o.oron || [0, 0]).map((a, i) => a + v.oron[i]) });
+  return { luta: 6 * s, x: 14 * s, lyft: 7 * studs - 4 * e, benY: [-20 * Math.max(0, s), -20 * Math.max(0, -s)], ben: [6 * Math.max(0, s), 6 * Math.max(0, -s)], oron: [7 * eft, -7 * eft],
+    svans: 15 * Math.sin(fi - 1.3) * e + 4 * Math.sin(2 * fi - 0.6) * e }; };   // svansen släpar efter kroppen och slår ett litet eget slag
+const vickPose = (v, o = {}) => ({ luta: v.luta, x: v.x, lyft: v.lyft, benY: v.benY, ben: v.ben, svans: v.svans, ...o, oron: (o.oron || [0, 0]).map((a, i) => a + v.oron[i]) });
+// två vickningar ovanpå varandra (huvudvicket klingar av i en lugnare svaj – rörelsen tar aldrig stopp, Sanna 28/11: "0:43 more fluid animation")
+const vickAdd = (v, w) => ({ luta: v.luta + w.luta, x: v.x + w.x, lyft: v.lyft + w.lyft, benY: v.benY.map((b, i) => b + w.benY[i]), ben: v.ben.map((b, i) => b + w.ben[i]), oron: v.oron.map((o, i) => o + w.oron[i]), svans: v.svans + w.svans });
 const K_VICK = [2.0, ST[0], GOLV - 215];   // vickandet: hela kaninen med fötterna i bild
 // ett lugnt skutt från a till b (fötterna), landar vid t1
 function skutt(a, b, tl, t1, d = 0.45, h = 60) {
@@ -335,7 +359,7 @@ function hoppa(tl, pts, lands, d = 0.45, h = 50) {
 // bollen: x över hela filmen
 function bollX(t) {
   const segs = [   // [start, slut, från, till]
-    [s_('1b') + 1.9, s_('1b') + 2.5, 1720 + D, 1705 + D], [s_('3a') + 0.4, s_('3a') + 0.75, 1705 + D, 1697 + D], [s_('3a') + 0.75, s_('3a') + 1.05, 1697 + D, 1707 + D],
+    [s_('1r'), s_('1r') + 0.01, 1720 + D, 1705 + D], [s_('3a') + 0.4, s_('3a') + 0.75, 1705 + D, 1697 + D], [s_('3a') + 0.75, s_('3a') + 1.05, 1697 + D, 1707 + D],
     [s_('4b') + 3.25, T_STOT(), 1707 + D, STOT_X, 0.7], [T_STOT(), T_STOT() + 3.9, STOT_X, BOLL_P],   // bollen stöter i pallens ben i farten, tappar fart och rullar vidare
     [T29_PUFF() - 0.05, T29_PUFF() + 0.9, BOLL_P, 1520]];
   let x = 1720 + D;
@@ -414,10 +438,14 @@ const RS = {
   // skuttar in från höger till bollen, stannar och vinkar; "hej" efter Malin. Halvnära (K_LEK2) från början, ingen helbild i lekscenen (Sanna 28/11: "keep the first scene in close crop")
   '1': (tl, d) => { const h = hoppa(tl, [[3900, GOLV], [3600, GOLV], [3300, GOLV], [3020, GOLV], ST], [0.55, 0.95, 1.35, 1.75], 0.38, 50), v = del(2.0, 2.4, tl) - del(d - 0.7, d - 0.2, tl);
     let p = P({ rikt: -0.5 * (1 - del(1.8, 2.1, tl)), strack: h.strack }); if (v > 0) p = L.blandaPose(p, vink(tl, 1), v);
-    return { kam: K_LEK2, pos: h.pos, luft: h.luft, vitIn: 1 - del(0, 0.4, tl), f: F(tl > M('1', 4) + LN(4) ? 'jatteglad' : 'glad'), p: { ...p, svans: vipp(tl, 2.2, 2) } }; },
+    return { kam: K_LEK2, folj: true, pos: h.pos, luft: h.luft, vitIn: 1 - del(0, 0.4, tl), f: F(tl > M('1', 4) + LN(4) ? 'jatteglad' : 'glad'), p: { ...p, svans: vipp(tl, 2.2, 2) } }; },
   // vad gör du? tittar på oss; pausen: puffar bollen med foten
-  '1b': (tl, d) => { const pf = bump(1.7, 2.3, tl);
-    return { kam: K_LEK2, pos: [ST[0] + 10 * pf, ST[1]], f: tl < 1.9 ? F('nyfiken') : F('jatteglad', { titt: [10 * (1 - del(2.6, 3.0, tl)), 6 * (1 - del(2.6, 3.0, tl))] }), p: P({ luta: 7 * pf, rikt: 0.3, svans: vipp(tl, 2.0, 1.6) }) }; },
+  '1b': (tl, d) => { const pf = bump(1.7, 2.3, tl), [T0, T1, N] = NICKBOLL, pa = del(1.7, 2.2, tl) * (1 - del(T1, T1 + 0.5, tl)),
+      gung = -1.4 * Math.cos(Math.PI * (tl - T0) / N) * del(T0 - 0.4, T0, tl) * (1 - del(T1, T1 + 0.4, tl));
+    let tr = 0, lag = 0; for (let k = 0; T0 + k * N <= T1 + 0.01; k++) { tr += bump(T0 + k * N - 0.01, T0 + k * N + 0.28, tl); lag += bump(T0 + k * N + 0.05, T0 + k * N + 0.42, tl); }   // trycks ihop när bollen tar i, öronen fjädrar efter
+    return { kam: LEKKAM(tl), folj: true, pos: ST, f: F2(tl, [[0, F('nyfiken')], [1.7, F('jatteglad', { titt: [-8, -10] })], [T0, F('jatteglad', { titt: [0, -14] })], [T1 + 0.15, F('jatteglad', { titt: [-12, 8] })]], 0.4),
+      p: P({ luta: -5 * pf + gung, benY: [-26 * bump(1.8, 2.15, tl), 0], ben: [12 * bump(1.8, 2.15, tl), 0], upp: 0.3 * pa * (1 - tr), strack: -0.05 * tr, armar: [14 * pa + 10 * lag, 14 * pa + 10 * lag],
+        oron: [10 * pa + 8 * lag, 10 * pa + 8 * lag], svans: vipp(tl, 2.0, 3.6) }) }; },
   '1r': (tl, d) => ({ kam: ANS(ST), pos: ST, f: F('jatteglad'), p: P({ oron: [-10 * bump(0, 0.6, tl), -10 * bump(0.1, 0.7, tl)], svans: vipp(tl, 0, 0.8) }) }),
   // vickar från fot till fot; pausen: tittar på bollen, skakar lite på huvudet
   '2': (tl, d) => { const v = vick(tl, 0.1, 3.2), sv = 0.4 + LN(7); let f = tl < sv ? F('nyfiken') : F('ledsen', { titt: [10, 6] }), p = P(vickPose(v, { oron: [-8, -8] }));
@@ -427,12 +455,18 @@ const RS = {
   '3a': (tl, d) => { const h = skutt(ST, ST1, tl, 0.4, 0.35, 16);
     return { kam: K_LEK2, pos: h.pos, luft: h.luft, f: tl < 0.9 + LN(8) - 0.2 ? F('glad', { titt: [12, 4] }) : F('fnissig'), p: P({ rikt: 0.5, luta: 6 * bump(0.3, 0.7, tl), strack: h.strack, svans: vipp(tl, 3.6, 1.4) }) }; },
   '3b': (tl, d) => ({ kam: K_LEK2, pos: ST1, f: F('fnissig', { titt: [-14, 8] }), p: P({ rikt: -0.3 }) }),   // bollen stöter inte längre till toarullen (den står i badrummet)
-  // vickar igen, snabbare, stora ögon
-  '4': (tl, d) => { const v = vick(tl, 0.1, 3.0, 0.5);
+  // vickar igen, snabbare, stora ögon; vicket klingar av i en långsam otålig svaj i stället för att stanna (Sanna 28/11: "0:43 more fluid")
+  '4': (tl, d) => { const v = vickAdd(vick(tl, 0.1, 3.0, 0.5), vick(tl, 2.8, d - 0.05, 1.1, 0.3));
     return { kam: [K_VICK[0], ST1[0], K_VICK[2]], pos: ST1, f: F('kawaii', { titt: [0, -4] }), p: P(vickPose(v, { oron: [-12, -12] })) }; },
   // nickar, tittar mot pottan, skuttar runt bollen till dess högra sida
-  '4b': (tl, d) => { const h = hoppa(tl, [ST1, [2525, GOLV], [2280, GOLV], [2035, GOLV], STA2], [3.8, 4.3, 4.8, 5.3], 0.42, 68), puff = bump(2.95, 3.4, tl);
-    let [f, p] = nick(F('glad', { titt: [-14 * del(1.2, 1.6, tl), 4] }), P({ rikt: -0.3 * del(1.2, 1.6, tl) - 0.25 * del(2.6, 2.9, tl), luta: -7 * puff, strack: h.strack, svans: vipp(tl, 0.1, 1.2) }), tl - 0.1, 1.0);
+  // Levande hela raden (Sanna 28/11: "0:43 more fluid animation and motion for bunny"): nicken får en liten hukning per nick,
+  // en otålig svaj medan den tittar mot pottan, armarna gungar lite, öronen reser sig före skutten,
+  // och skutten har varierad takt och höjd i stället för fyra lika (ljuden i ljud() följer samma tider)
+  '4b': (tl, d) => { const h = hoppa(tl, [ST1, [2525, GOLV], [2280, GOLV], [2035, GOLV], STA2], [3.7, 4.25, 4.9, 5.35], [0.42, 0.44, 0.48, 0.42], [55, 70, 78, 60]), puff = bump(2.95, 3.4, tl);
+    const sv = vick(tl, 1.4, 3.45, 1.1, 0.3), upp = del(2.4, 3.1, tl);
+    let [f, p] = nick(F('glad', { titt: [-14 * del(1.2, 1.6, tl), 4] }), P({ rikt: -0.3 * del(1.2, 1.6, tl) - 0.25 * del(2.6, 2.9, tl),
+      luta: -7 * puff + sv.luta, x: sv.x, lyft: sv.lyft, benY: sv.benY, ben: sv.ben, armar: [-8 + 4 * Math.sin(tl * 2.6), -8 - 4 * Math.sin(tl * 2.6)],
+      strack: h.strack - 0.04 * bump(0.15, 0.55, tl) - 0.04 * bump(0.55, 0.95, tl), svans: vipp(tl, 0.1, 1.2) + sv.svans, oron: [sv.oron[0] - 8 * upp, sv.oron[1] - 8 * upp] }), tl - 0.1, 1.0);
     return { kam: foljKam(tl), folj: true, pos: [h.pos[0] - 8 * puff, h.pos[1]], luft: h.luft, f, p }; },
   // puffar bollen med foten till pottan; närbild bollen vid pottan
   '5': (tl, d) => ({ kam: tl < 1.5 ? foljKam(RR['4b'].d + tl) : [2.0, 1210, GOLV - 150], folj: tl < 1.5, pos: STA2, f: F('nyfiken', { titt: [-14, 8] }), p: P({ rikt: -0.5 }) }),
@@ -454,24 +488,27 @@ const RS = {
   '10': (tl, d) => ({ kam: POTTAKAM(2.1), pos: B_POTTA, f: F('nyfiken', { titt: [-14, 10] }), p: SIT({ rikt: -0.3, oron: [-6 * Math.sin(tl * 2) ** 2, 0] }) }),
   // boken fylls i, glimt; ögonen glittrar
   '11': (tl, d) => { const nara = tl > 0.6 + LN(18) + 0.2;
-    return { kam: nara ? ANS(B_POTTA, true) : POTTAKAM(2.1), pos: B_POTTA, f: tl < 0.7 ? F('nyfiken', { titt: [-14, 10] }) : F('kawaii', { titt: [-10, 8] }), p: SIT({ rikt: -0.3, oron: [-14 * del(0.8, 1.1, tl), -14 * del(0.8, 1.1, tl)] }),
+    return { kam: nara ? ANS(B_POTTA, true) : POTTAKAM(2.1), pos: B_POTTA, f: F2(tl, [[0, F('nyfiken', { titt: [-14, 10] })], [0.6, F('kawaii', { titt: [-10, 8] })]]), p: SIT({ rikt: -0.3, oron: [-14 * del(0.8, 1.1, tl), -14 * del(0.8, 1.1, tl)] }),
       skim: [[BOK_VID[0], BOK_VID[1] - 60, 0.7 * bump(0.6, 3.0, tl), 0.9]] }; },
   // tittar på boken, sedan upp dit kritan flög; nickar på "Tack, kritan!"
   '12': (tl, d) => { const t = 0.7 + LN(19), [f, p] = nick(F(tl > t ? 'jatteglad' : 'glad', { titt: tl < 0.5 ? [-14, 10] : [12, -12] }), SIT({ svans: vipp(tl, t, 1.4) }), tl - t);
     return { kam: POTTAKAM(), pos: B_POTTA, f, p }; },
   // tar boken och öppnar den; klipp till uppslaget
-  '13': (tl, d) => ({ kam: tl < 2.4 || tl > 5.2 ? POTTAKAM() : K_HEL, inlaga: tl >= 2.4 && tl <= 5.2 && { bild: 'morot' }, pos: B_POTTA, f: F('glad', { titt: [0, 14] }), p: L.blandaPose(SIT(), SIT(BOKARM), del(0.05, 0.45, tl)) }),
+  '13': (tl, d) => ({ kam: tl < 1.8 || tl > 4.6 ? POTTAKAM() : K_HEL, inlaga: tl >= 1.8 && tl <= 4.6 && { bild: 'morot' }, pos: B_POTTA, f: F('glad', { titt: [0, 14] }), p: L.blandaPose(SIT(), SIT(BOKARM), del(0.05, 0.45, tl)) }),
   '13b': (tl, d) => { const sv = 0.3 + LN(21) + 0.1, [f, p] = nick(F('glad'), SIT(BOKARM), tl - sv, 1.3, 2); return { kam: NARA_BOK(), pos: B_POTTA, f, p }; },
 
-  // vänta, vänta – andra gången
-  '14': (tl, d) => { const inget = 0.8 + 1.2, u = del(inget, inget + 0.5, tl), ax = bump(inget + 0.5, inget + 1.2, tl);
-    return { kam: POTTAKAM(), pos: B_POTTA, f: F(tl < inget ? 'lyssnar' : 'nyfiken', { titt: [0, tl > inget + 1.2 ? 14 : 0] }), p: SIT({ ...BOKARM, strack: 0.04 * ax, upp: 0.3 * ax, oron: [lerp(-10, 10, u), lerp(-10, 10, u)] }) }; },
+  // sitter och väntar, tittar upp och ner i boken igen; ingen replik (Sanna 28/11: "remove vänta inget än")
+  '14': (tl, d) => ({ kam: POTTAKAM(), pos: B_POTTA, f: F2(tl, [[0, F('nyfiken', { titt: [0, 4] })], [1.0, F('glad', { titt: [0, 14] })]]),
+    p: SIT({ ...BOKARM, luta: 2 * Math.sin(Math.PI * tl / 1.0) * bump(0, d, tl), oron: [-10 * bump(0.1, 1.4, tl), -10 * bump(0.2, 1.5, tl)] }) }),
   // sidan vänds: en liten kanin på en potta
-  '15': (tl, d) => ({ kam: tl < 0.6 || tl > 5.4 ? [2.6, ...iFig(B_POTTA, [512, 575])] : K_HEL, inlaga: tl >= 0.6 && tl <= 5.4 && { bild: 'morot', vand: del(1.0, 2.5, tl) }, pos: B_POTTA, f: F(tl < 1.0 ? 'nyfiken' : 'kawaii', { titt: [0, 14] }), p: SIT(BOKARM) }),
-  '15b': (tl, d) => ({ kam: NARA_BOK(), pos: B_POTTA, f: F(tl < 0.6 + LN(25) - 0.1 ? 'kawaii' : 'fnissig', { titt: tl < 0.6 ? [0, 12] : tl < 1.2 ? [0, 18] : [0, 0] }), p: SIT({ ...BOKARM, svans: vipp(tl, 1.6, 1.2) }) }),
-  // tredje gången: lägger ner boken, helt stilla, öronen reser sig; kisset porlar, plink
+  // samma utsnitt som 15b efter inlagan, så att kawaii-ögonen inte hoppar i ett klipp; ansiktena går mjukt i varandra (Sanna 28/11)
+  '15': (tl, d) => ({ kam: tl < 0.4 || tl > 5.1 ? NARA_BOK() : K_HEL, inlaga: tl >= 0.4 && tl <= 5.1 && { bild: 'morot', vand: del(0.7, 2.1, tl) }, pos: B_POTTA, f: F2(tl, [[0, F('nyfiken', { titt: [0, 14] })], [1.0, F('kawaii', { titt: [0, 12] })]]), p: SIT(BOKARM) }),
+  '15b': (tl, d) => { const up = del(0.9, 1.4, tl), fn = 0.6 + LN(25) - 0.25, sk = Math.abs(Math.sin(Math.PI * (tl - fn) / 0.36)) * bump(fn, fn + 1.44, tl);
+    return { kam: NARA_BOK(), pos: B_POTTA, f: F2(tl, [[0, F('kawaii', { titt: [0, 12] })], [0.4, F('kawaii', { titt: [0, 18] })], [0.95, F('kawaii', { titt: [0, 0] })], [fn, F('fnissig')]], 0.55),
+      p: SIT({ ...BOKARM, oron: [-9 * up + 5 * sk, -9 * up + 5 * sk], strack: 0.015 * sk, luta: 1.5 * Math.sin((tl - fn) * 4) * bump(fn, fn + 1.4, tl), svans: vipp(tl, 1.6, 1.2) }) }; },
+  // tredje gången: lägger ner boken, helt stilla, öronen reser sig; kisset porlar
   '16': (tl, d) => { const pl = 1.2 + LN(26) + 1.0, up = del(1.0, pl, tl);   // fast utsnitt, ingen egen push: den gav ett nytt skott per bildruta och skakade (Sanna 28/11)
-    return { kam: [2.5, POTTA[0] + 40, GOLV - 240], stilla: true, pos: B_POTTA, f: tl < pl ? F('nyfiken', { titt: [0, 0] }) : F('forvanad'), p: SIT({ ...(tl < 0.35 ? BOKARM : {}), oron: [lerp(6, -14, up) - 8 * del(pl, pl + 0.15, tl), lerp(6, -14, up) - 8 * del(pl, pl + 0.15, tl)] }) }; },
+    return { kam: [2.0, POTTA[0] + 40, GOLV - 215], stilla: true, pos: B_POTTA, f: F2(tl, [[0, F('glad')], [0.2, F('nyfiken', { titt: [0, 0] })], [pl, F('forvanad')]], 0.3), p: L.blandaPose(SIT(BOKARM), SIT({ oron: [lerp(6, -14, up) - 8 * del(pl, pl + 0.15, tl), lerp(6, -14, up) - 8 * del(pl, pl + 0.15, tl)] }), del(0.1, 0.6, tl)) }; },
   '16b': (tl, d) => ({ kam: POTTAKAM(2.8, -70), pos: B_POTTA, f: tl < 1.4 ? F('somnig', { le: 1, lock: [0.5 * del(0.2, 0.5, tl), 0.5 * del(0.2, 0.5, tl)] }) : F('jatteglad'), p: SIT({ oron: [8 * bump(0.3, 1.5, tl), 8 * bump(0.3, 1.5, tl)] }) }),
   '17': (tl, d) => ({ kam: POTTAKAM(), pos: B_POTTA, spark: bump(0.3, 2.2, tl), f: F('jatteglad'), p: SIT({ oron: [-8 * bump(0.2, 0.8, tl), -8 * bump(0.3, 0.9, tl)], svans: vipp(tl, 0.2, 1.6) }),
     skim: [[B_POTTA[0], GOLV - 470, 0.6 * bump(0.2, 1.8, tl), 1.2]] }),
@@ -509,12 +546,14 @@ const RS = {
     return { kam: tl < fn ? [2.0, TOA[0] + 60, GOLV - 260] : ANS(TOA_STA), pos: [TOA_STA[0] + 6 * ry, TOA_STA[1] - 10 * ry], f: tl < 0.35 ? F('glad', { titt: [-14, -8] }) : tl < fn ? F('forvanad', { titt: [-10, -4] }) : F('fnissig'),
       p: P({ rikt: -0.5, armar: [KNAPP_ARM * mjuk(tr * 1.6), 0], oron: [-14 * del(0.35, 0.5, tl) * (1 - del(2.0, 2.6, tl)), -14 * del(0.35, 0.5, tl) * (1 - del(2.0, 2.6, tl))] }) }; },
   // vinkar till kisset; tar sedan pottan och skuttar tillbaka med den till mitten, ställer ner den (Sanna 28/11: pottan mitt i bild till stjärnan)
-  '24b': (tl, d) => { const v = del(0.2, 0.5, tl) * (1 - del(1.6, 2.0, tl)), h = hoppa(tl, [TOA_STA, [1240, GOLV], [POTTA[0], GOLV], [1190, GOLV]], [3.0, 3.6, 4.75], [0.42, 0.42, 0.35], [110, 60, 26]);   // sist ett litet skutt bakåt, fri från pottan
+  // sedan skuttar den vidare: till vänster om pottan, fram till handfatet och upp på pallen bakom det (Sanna 28/11: "better transition up to sink")
+  '24b': (tl, d) => { const v = del(0.2, 0.5, tl) * (1 - del(1.6, 2.0, tl)), h = hoppa(tl, [TOA_STA, [1240, GOLV], [POTTA[0], GOLV], [785, GOLV], [675, GOLV], VID], [3.0, 3.6, 4.85, 5.6, 6.6], [0.42, 0.42, 0.42, 0.4, 0.6], [110, 60, 44, 40, 110]);
     let p = L.blandaPose(P({ rikt: -0.4 }), vink(tl, 1, { rikt: -0.4 }), v);
     p = L.blandaPose(p, P({ rikt: 0.6, armar: [6, 30], luta: 4 }), del(2.0, 2.3, tl) * (1 - del(2.5, 2.7, tl)));
     p = L.blandaPose(p, POSE('magen', { rikt: -0.5, strack: h.strack }), del(2.5, 2.7, tl) * (1 - del(3.9, 4.3, tl)));
-    if (tl > 3.9) p = L.blandaPose(p, P({ rikt: 0, strack: -0.03 * bump(3.9, 4.4, tl) }), del(3.9, 4.3, tl));
-    return { kam: tl < 2.0 ? [2.0, TOA[0] + 60, GOLV - 260] : K_HEL, pos: h.pos, luft: h.luft, f: F(tl < 4.2 ? 'glad' : 'stolt', { titt: tl < 2.0 ? [-10, 0] : tl < 2.6 ? [14, 8] : tl < 4.2 ? [-12, 10] : [0, 0] }), p: { ...p, svans: vipp(tl, 4.3, 0.7) } }; },
+    if (tl > 3.9) p = L.blandaPose(p, P({ rikt: -0.5 * (1 - del(6.3, 6.8, tl)), strack: h.strack }), del(3.9, 4.3, tl));
+    return { kam: tl < 2.0 ? [2.0, TOA[0] + 60, GOLV - 260] : K_HEL, pall: tl > 5, dold: tl > 6.45, pos: h.pos, luft: h.luft,
+      f: F2(tl, [[0, F('glad', { titt: [-10, 0] })], [1.9, F('glad', { titt: [14, 8] })], [2.5, F('glad', { titt: [-12, 10] })], [4.2, F('stolt', { titt: [-8, 0] })], [4.9, F('glad', { titt: [-14, -8] })], [6.6, F('glad', { titt: [6, 10] })]], 0.35), p: { ...p, svans: vipp(tl, 4.3, 0.7) } }; },
   // på pallen bakom handfatet: kranen rinner, tvål, skum
   // Tassarna gnuggas nere i handfatet under strålen (den ena upp när den andra går ner; riggens raka armar kan inte mötas ovanför kanten),
   // skummet växer upp över kanten mellan tassarna och små bubblor stiger;
@@ -522,7 +561,7 @@ const RS = {
   '25': (tl, d) => { const gn = Math.sin(tl * 11) * del(1.0, 1.4, tl) * (1 - del(d - 0.9, d - 0.5, tl)),
       tv = 1 + LN(37) - 1.3, gung = Math.sin(2 * Math.PI * (tl - tv) / 0.55) * bump(tv, tv + 1.2, tl), a = -20;
     return { kam: [2.4, BX + 60, RIM - 90], pall: true, pos: VID, dold: true, f: F(tl > tv - 0.2 && tl < tv + 1.3 ? 'jatteglad' : 'glad', { titt: [6, 16] }),
-      p: P({ armar: [a + 9 * gn, a - 9 * gn], fram: [1, 1], rikt: 0.3, luta: 3 + 4 * gung, lyft: -6 * Math.abs(gung), oron: [5 * gung, -5 * gung] }), kran: 1, skum: del(1.2, 3.2, tl) }; },
+      p: P({ armar: [a + 9 * gn, a - 9 * gn], fram: [1, 1], rikt: 0.3, luta: 3 + 4 * gung, lyft: -6 * Math.abs(gung), oron: [5 * gung, -5 * gung] }), kran: 1, skum: del(0.9, 2.8, tl) }; },
   // torkar tassarna: handduken kommer från kroken och gnids mellan tassarna ovanför handfatet; nära på ansiktet när det är klart (Sanna 28/11: "looks super odd")
   '26': (tl, d) => { const nara = tl > Math.max(1.0 + LN(38) - 0.3, 4.0), g = Math.sin(tl * 8) * bump(1.6, 3.3, tl), upp = del(1.0, 1.5, tl) * (1 - del(3.4, 3.9, tl));
     return { kam: nara ? ANS(VID) : [2.2, BX + 90, RIM - 120], pall: true, pos: VID, dold: true, f: nara ? F('somnig', { le: 1, lock: [0.45, 0.45] }) : F('glad', { titt: tl < 1.4 ? [12, -10] : [4, 12] }),
@@ -532,7 +571,7 @@ const RS = {
   '27': (tl, d) => { const h = hoppa(tl, [VID, [560, GOLV], [POTTA[0] - 230, GOLV], STJ_STA], [0.6, 1.15, 1.75], [0.45, 0.45, 0.5], [140, 40, 150]);
     return { kam: tl < 1.9 ? K_HEL : K_STJ, pall: tl < 0.38, dold: tl < 0.3, pos: h.pos, luft: h.luft, f: F('nyfiken', { titt: tl < 1.6 ? [10, 0] : [-12, -10] }), p: P({ rikt: tl < 1.3 ? 0.5 : -0.5 * del(1.6, 1.9, tl), strack: h.strack }) }; },
   '28': (tl, d) => { const nara = tl > 0.8 + LN(40) - 0.4;
-    return { kam: nara ? ANS(STJ_STA) : K_STJ, pos: STJ_STA, f: tl < 0.6 ? F('nyfiken', { titt: [-12, -10] }) : F('kawaii', { titt: [-12, tl < 3 ? -8 : 6] }),
+    return { kam: nara ? ANS(STJ_STA) : K_STJ, pos: STJ_STA, f: F2(tl, [[0, F('nyfiken', { titt: [-12, -10] })], [0.5, F('kawaii', { titt: [-12, -8] })], [2.8, F('kawaii', { titt: [-12, 6] })]]),
       p: P({ rikt: -0.5, armar: [lerp(6, 50, del(2.4, 2.9, tl)), 6] }), skim: [[STJ_RIT[0], STJ_RIT[1] - 60, 0.8 * bump(0.1, 2.0, tl), 1.1]] }; },
   // pausen: tittar på stjärnan, sedan på pottan, pekar; trycker fast stjärnan på pottan
   '28b': (tl, d) => { const sv = 0.3 + LN(41), k = T_KLISTRA() - s_('28b'), pek = del(sv + 0.6, sv + 0.9, tl) * (1 - del(sv + 1.6 + LN(42) - 0.4, sv + 1.6 + LN(42), tl));
@@ -600,7 +639,7 @@ function ritaBadrum(st, t) {
     const sj = stjNu(t);
     if (sj?.var === 'potta') sak('saker', 'stjarna', ...STJ_POTTA); }
   // bollen
-  boll([bollX(t), BY]);
+  { const b = bollNu(t); boll([b.x, b.y], 'saker', b.spinn); }
   // toarullen i tassen (rad 21–22)
   if (ru.tass) { const [tx, ty] = tass('r'), h = lerp(95, 62, ru.u), p0 = [RULLE[0] - 6, RULLE[1]], p1 = [tx, ty + 34];
     const pp = ru.u < 1 ? [lerp(p0[0], p1[0], mjuk(ru.u)), lerp(p0[1], p1[1], mjuk(ru.u)) - 40 * Math.sin(Math.PI * ru.u)] : p1;
@@ -632,7 +671,7 @@ function ritaBadrum(st, t) {
   if (t >= T_STJ.in[0] && t < T_STJ.ut[1]) { const pts = ritSak('saker', 'stjarna', STJ_RIT, (t - T_STJ.rit[0]) / (T_STJ.rit[1] - T_STJ.rit[0]), 0, { rita: false });
     kritanVid(t, T_STJ, pts, [POTTA[0] - 200, GOLV - 390]); }
   // kranen, skummet, dropparna, handduken (rad 25–26)
-  if (st.kran) { const [x, y] = KRAN, [, py] = tass('r'), y1 = Math.min(RIM + 4, py - 6), w = 10;   // strålen landar på tassarna (Sanna 27/11: "better tap")
+  if (st.kran) { const [x, y] = KRAN, [, py] = tass('r'), y1 = Math.min(RIM + 4, Math.max(py - 6, y + 26)), w = 10;   // strålen landar på tassarna (Sanna 27/11: "better tap"); alltid minst en kort synlig stråle (Sanna 28/11: "polish tvätta")
     lagg('fram', `<path d="M${f1(x - w)} ${f1(y - 6)} Q${f1(x - w - 3)} ${f1((y + y1) / 2)} ${f1(x - w + 1)} ${f1(y1)} L${f1(x + w - 1)} ${f1(y1)} Q${f1(x + w + 3)} ${f1((y + y1) / 2)} ${f1(x + w)} ${f1(y - 6)}Z" fill="#a9dcf0" opacity="0.92"/>
       <path d="M${f1(x - 3)} ${f1(y + 2)} V${f1(y1 - 6)}" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>`
       + [0, 1, 2, 3, 4].map(i => { const u = ((TT * 2.2 + i / 5) % 1), a = (i % 2 ? 1 : -1) * (0.6 + 0.25 * i); return `<circle cx="${f1(x + a * 26 * u)}" cy="${f1(y1 - 18 * Math.sin(Math.PI * u))}" r="${f1(4 * (1 - u) + 1.5)}" fill="#a9dcf0"/>`; }).join('')); }
@@ -643,8 +682,8 @@ function ritaBadrum(st, t) {
   if (st.id === '26') { const tl = st.tl;
     [0.1, 0.4, 0.7].forEach(a => { const u = (tl - a) / 0.35; if (u > 0 && u < 1) lagg('fram', `<ellipse cx="${f1(KRAN[0])}" cy="${f1(KRAN[1] + 14 + u * (RIM - KRAN[1] - 10))}" rx="5" ry="7" fill="#a9dcf0"/>`); });
     if (tl >= 1.2 && tl <= 3.9) { const [hx, hy, hh] = HANDDUK_POS, hw = hh * HANDDUK[1] / HANDDUK[2], [px, py] = tassMitt(), gn = bump(1.6, 3.3, tl);   // handduken gnider mellan tassarna ovanför kanten (Sanna 27/11)
-      const k = lerp(1, 0.6, u0(tl)), u = u0(tl), cx = lerp(hx, px + 18 * Math.sin(tl * 8) * gn, u), cy = lerp(hy + hh / 2, RIM - 26, u) - 40 * Math.sin(Math.PI * u), vr = 90 * mjuk(u);   // handduken över kanten, runt tassarna
-      $('kar').insertAdjacentHTML('afterbegin', `<image href="${HANDDUK[0]}" x="${f1(cx - hw * k / 2)}" y="${f1(cy - hh * k / 2)}" width="${f1(hw * k)}" height="${f1(hh * k)}" transform="rotate(${f1(vr + 9 * Math.sin(tl * 8) * gn)} ${f1(cx)} ${f1(cy)})"/>`
+      const k = lerp(1, 0.78, u0(tl)), u = u0(tl), cx = lerp(hx, px + 18 * Math.sin(tl * 8) * gn, u), cy = lerp(hy + hh / 2, RIM - 10, u) - 40 * Math.sin(Math.PI * u), vr = 90 * mjuk(u);   // handduken över kanten, runt tassarna
+      $('kar').insertAdjacentHTML('afterbegin', `<image href="${HANDDUK[0]}" x="${f1(cx - hw * k / 2)}" y="${f1(cy - hh * k / 2)}" width="${f1(hw * k)}" height="${f1(hh * k)}" transform="rotate(${f1(vr + 5 * Math.sin(tl * 8) * gn)} ${f1(cx)} ${f1(cy)})"/>`
       ); } }
   (st.skim || []).forEach(([x, y, k, v]) => skimmer(x, y, k, v));
   // kritirisen runt kaninen, pottan och bollen: radien 1400 → 360 på 1,5 s, står 0,4 s, → 0 på 0,6 s; sedan svart
@@ -680,13 +719,18 @@ function ljud() {
   const rit = (T, n) => ut.push({ t: T.rit[0], fil: E + `krita-ritar/krita-ritar-${n}.m4a`, vol: 1.2, langd: T.rit[1] - T.rit[0] + 0.3, loop: true, fade: 0.4 });
   rit(T_RIT, 1); rit(T_BOK, 2); rit(T_STJ, 3);
   // skutten tillbaka från badkaret (rad 21) och pottan som landar
-  // skutten in i badrummet (rad 4b landar 3,8 4,3 4,8 5,3): ett mjukt avstamp före varje skutt, tass vid landningarna, mjuk landning sist
-  [3.8, 4.3, 4.8, 5.3].forEach((l, i) => ut.push({ t: s_('4b') + l - 0.45, fil: E + `hopp-mjuk/hopp-mjuk-${i + 1}.m4a`, vol: 0.3 / 0.7 },
+  // skutten in i badrummet (rad 4b landar 3,7 4,25 4,9 5,35): ett mjukt avstamp före varje skutt, tass vid landningarna, mjuk landning sist
+  [3.7, 4.25, 4.9, 5.35].forEach((l, i) => ut.push({ t: s_('4b') + l - 0.45, fil: E + `hopp-mjuk/hopp-mjuk-${i + 1}.m4a`, vol: 0.3 / 0.7 },
     i < 3 ? { t: s_('4b') + l, fil: E + `tass/tass-${i + 1}.m4a`, vol: 0.4 / 0.7 } : { t: s_('4b') + l, fil: E + 'landa-mjuk/landa-mjuk-1.m4a', vol: 0.45 / 0.7 }));
   ut.push({ t: s_('4b') + 3.3, fil: E + 'rull/rull-2.m4a', vol: 0.6 / 0.7, langd: 1.6 }, { t: T_STOT(), fil: E + 'landa-mjuk/landa-mjuk-2.m4a', vol: 0.35 / 0.7 }, { t: T_STOT() + 0.3, fil: E + 'rull/rull-2.m4a', vol: 0.5 / 0.7, langd: 1.4 });
   ut.push({ t: s_('21') + 2.3, fil: E + 'hopp-mjuk/hopp-mjuk-2.m4a', vol: 0.4 / 0.7 }, { t: s_('21') + 3.35, fil: E + 'landa-mjuk/landa-mjuk-1.m4a', vol: 0.5 / 0.7 },
     { t: T29_PUFF(), fil: E + 'rull/rull-2.m4a', vol: 0.6 / 0.7, langd: 0.9 },
     // rad 24b: pottan lyfts, två skutt till mitten, pottan ställs ner
+    // rad 24b: vidare till handfatet och upp på pallen; rad 1b: bollen på huvudet och i golvet
+    ...[[4.4, 'hopp-mjuk/hopp-mjuk-2', 0.35], [4.85, 'tass/tass-2', 0.4], [5.2, 'hopp-mjuk/hopp-mjuk-1', 0.35], [5.6, 'tass/tass-3', 0.4], [6.0, 'hopp-mjuk/hopp-mjuk-4', 0.4], [6.6, 'landa-mjuk/landa-mjuk-1', 0.45]]
+      .map(([o, f, v]) => ({ t: s_('24b') + o, fil: E + f + '.m4a', vol: v / 0.7 })),
+    ...[...Array.from({ length: Math.round((NICKBOLL[1] - NICKBOLL[0]) / NICKBOLL[2]) + 1 }, (_, k) => [NICKBOLL[0] + k * NICKBOLL[2], k % 4 + 1, 0.4]), [T_FALL, 2, 0.45], [T_FALL + 0.36, 3, 0.25]]
+      .map(([o, n, v]) => ({ t: s_('1b') + o, fil: E + `studs/studs-${n}.m4a`, vol: v / 0.7 })),
     ...[[2.55, 'hopp-mjuk/hopp-mjuk-1', 0.4], [3.0, 'landa-mjuk/landa-mjuk-1', 0.45], [3.15, 'hopp-mjuk/hopp-mjuk-3', 0.4], [3.6, 'landa-mjuk/landa-mjuk-2', 0.45], [4.25, 'landa-mjuk/landa-mjuk-1', 0.35]]
       .map(([o, f, v]) => ({ t: s_('24b') + o, fil: E + f + '.m4a', vol: v / 0.7 })));
   // inget badrumsljud (vattnet) i bakgrunden (Sanna 28/11: "remove bathroom water sound bg")
