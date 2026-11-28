@@ -27,6 +27,7 @@ const fr = v => v - Math.floor(v);
 const h = (i, k = 0) => fr(Math.sin(i * 127.1 + k * 311.7 + 17.3) * 43758.5453);   // fast "slump" per index
 const f1 = v => (+v).toFixed(1), f3 = v => (+v).toFixed(3);
 
+let VB = W;   // världens bredd: djup.bredd = … när rummet är längre än bilden (060, Sanna 28/11)
 let svg, defs, SK = [], BAS = [1, W / 2, H / 2], NY = BAS, T = 0, nr = 0;
 
 function init(s) {
@@ -81,7 +82,7 @@ function kamera(K, t, typ) {
 }
 // var kameran faktiskt tittar (som scenernas kamera(): utsnittet stannar inne i bilden)
 function centrum([z, cx, cy]) {
-  const tx = Math.max(W - W * z, Math.min(0, W / 2 - cx * z)), ty = Math.max(H - H * z, Math.min(0, H / 2 - cy * z));
+  const tx = Math.max(W - VB * z, Math.min(0, W / 2 - cx * z)), ty = Math.max(H - H * z, Math.min(0, H / 2 - cy * z));
   return [(W / 2 - tx) / z, (H / 2 - ty) / z];
 }
 // lagrets extra flytt för djupet p, i scenens koordinater (inuti kamera-gruppen)
@@ -244,6 +245,6 @@ function skugga({ x, golv, hojd = 0, r, o = 0.26, vard = 0, p = vard }) {
 // en sak (bild eller SVG-text) placerad efter studs(): vrids kring mitten, squash mot golvet
 const sak = (s, inne, r) => `<g transform="translate(${f1(s.x)} ${f1(s.y + r)}) scale(${f3(s.sx)} ${f3(s.sy)}) translate(0 ${f1(-r)}) rotate(${f1(s.rot)})">${inne}</g>`;
 
-window.djup = { init, skott, kamera, rorelse, centrum, lagerTr, ram, ramp, regn, sno, lampsken, anga, skum, tvalbubblor, bubbla, strale, studs, skugga, sak, glimt,
+window.djup = { set bredd(v) { VB = v; }, init, skott, kamera, rorelse, centrum, lagerTr, ram, ramp, regn, sno, lampsken, anga, skum, tvalbubblor, bubbla, strale, studs, skugga, sak, glimt,
   get skottLista() { return SK; } };
 })();

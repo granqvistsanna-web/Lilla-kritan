@@ -12,7 +12,7 @@
 12-satta-dig-pa-pottan 1.67
 13-ja-vad-bra 1.23
 14-nu-sitter-du 1.52
-15-vanta-inget-an-1 2.09
+15-vanta-inget-an-1 1.48
 16-svart-att-sitta-still 2.93
 17-kritan-ritar-nagot 3.01
 18-en-bok 4.42
@@ -20,15 +20,15 @@
 20-en-morot 4.40
 21-tycker-du-om-morotter 1.49
 22-morotter-ar-goda 2.43
-23-vanta-inget-an-2 1.94
+23-vanta-inget-an-2 1.88
 24-kanin-pa-potta 4.55
 25-precis-som-du 1.12
-26-vanta-3 1.02
+26-vanta-3 2.16
 27-kissade-i-pottan 2.61
 28-sa-bra 1.38
 29-var-ar-toarullen 4.50
 30-kan-du-hjalpa 3.37
-31-ja-dar-bakom-badkaret 2.79
+31-ja-dar-bakom-toaletten 2.39
 32-hamtar-toarullen 3.12
 33-torka-klart 5.50
 34-tommer-pottan 2.08

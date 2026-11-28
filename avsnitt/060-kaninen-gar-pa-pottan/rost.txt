@@ -12,7 +12,7 @@
 12-satta-dig-pa-pottan  [warmly] Ska du sätta dig på pottan nu?
 13-ja-vad-bra  [happy] Ja, vad bra!
 14-nu-sitter-du  [warmly] Nu sitter du på pottan.
-15-vanta-inget-an-1  [curious] Vänta, vänta … inget än.
+15-vanta-inget-an-1  [curious] Vänta … inget än.
 16-svart-att-sitta-still  [warmly] Hm. Det är svårt att sitta still och vänta.
 17-kritan-ritar-nagot  [happy] Titta! Kritan ritar något vid pottan.
 18-en-bok  [happy] En bok! En bilderbok! Varsågod, kaninen.
@@ -20,7 +20,7 @@
 20-en-morot  [happy] Du tittar i boken. Oj! En morot!
 21-tycker-du-om-morotter  [curious] Tycker du om morötter?
 22-morotter-ar-goda  [chuckles] Ja, morötter är goda!
-23-vanta-inget-an-2  [playfully] Vänta, vänta … inget än.
+23-vanta-inget-an-2  [playfully] Vänta … inget än.
 24-kanin-pa-potta  [happy] Du vänder blad. Titta! En liten kanin på en potta.
 25-precis-som-du  [laughs] Precis som du!
 26-vanta-3  [playfully] Vänta, vänta …
@@ -28,7 +28,7 @@
 28-sa-bra  [warmly] Så bra, kaninen!
 29-var-ar-toarullen  [curious] Nu behöver du papper. Men … var är toarullen?
 30-kan-du-hjalpa  [warmly] Kan du hjälpa kaninen? Var är toarullen?
-31-ja-dar-bakom-badkaret  [happy] Ja, där! Bakom badkaret!
+31-ja-dar-bakom-toaletten  [happy] Ja, där! Bakom toaletten!
 32-hamtar-toarullen  [cheerfully] Du hämtar toarullen. Hopp, hopp!
 33-torka-klart  [warmly] Nu torkar du dig med papperet. Torka, torka … klart!
 34-tommer-pottan  [cheerfully] Nu tömmer du pottan i toaletten.
