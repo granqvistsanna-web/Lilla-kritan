@@ -12557,17 +12557,6 @@
   "render": "2026-11-28 16:58 (runda 9: grodan bär hinken till sanden och gräver fyra skopor, spaden framför hinken, sandslottsbilden lägre och framifrån, solen blinkar och skuttar, svag doft när grodan luktar på blommorna; plus runda 8 (stenar, träd, blommor, fjäril, buske))",
   "fixedAt": 1795883575141
  },
- "8nsfuf28q6mx0lpv46": {
-  "ep": "062",
-  "time": "3:45",
-  "sec": 225,
-  "tags": [],
-  "note": "consider how outro and intro can be a bit more magical",
-  "fixed": true,
-  "at": 1795881905862,
-  "render": "2026-11-28 16:58 (runda 9: grodan bär hinken till sanden och gräver fyra skopor, spaden framför hinken, sandslottsbilden lägre och framifrån, solen blinkar och skuttar, svag doft när grodan luktar på blommorna; plus runda 8 (stenar, träd, blommor, fjäril, buske))",
-  "fixedAt": 1795886411969
- },
  "1l5man4wycmx0bxpu9": {
   "ep": "006",
   "time": "1:55",
@@ -13771,5 +13760,125 @@
   "at": 1795897471390,
   "render": "2026-11-28 16:21 (snabb: feedback 28/11 – trampar och skuttar, markerar gunganden och sandlådan, äpplet rullar med vinden, hinken på pinne)",
   "fixedAt": 1795902822736
+ },
+ "sy6z0ekegpmx0wz5nb": {
+  "ep": "062",
+  "time": "3:26",
+  "sec": 206,
+  "tags": [],
+  "note": "why does hint of dark eyes show when character close eyes?",
+  "fixed": false,
+  "at": 1795900815191,
+  "render": "2026-11-28 22:13 (slutrendering, ny öppning)"
+ },
+ "5iq240g0zgmx0x0tq4": {
+  "ep": "062",
+  "time": "3:22",
+  "sec": 202,
+  "tags": [],
+  "note": "how can be make clip a bit longer?",
+  "fixed": false,
+  "at": 1795900893052,
+  "render": "2026-11-28 22:13 (slutrendering, ny öppning)"
+ },
+ "3uu3ehqyq3mx0y4zyh": {
+  "ep": "062",
+  "time": "0:40",
+  "sec": 40,
+  "tags": [],
+  "note": "lets change up mnaus a bit. remove ledande fråogr. är det skönt i solen groda? and maybe more like groda solar sig, så skönt. ojdå. grodan svettas. blev det lite för varmt i solen? hmm",
+  "fixed": false,
+  "at": 1795902767369,
+  "render": "2026-11-28 22:39 (stängningen utan gnistor och sken)"
+ },
+ "hcbxxwihigmx0y6ioq": {
+  "ep": "062",
+  "time": "1:00",
+  "sec": 60,
+  "tags": [],
+  "note": "no inner lines pattern rån needed",
+  "fixed": false,
+  "at": 1795902838298,
+  "render": "2026-11-28 22:39 (stängningen utan gnistor och sken)"
+ },
+ "261ytbst62mx0y7igk": {
+  "ep": "062",
+  "time": "1:40",
+  "sec": 100,
+  "tags": [],
+  "note": "maybe frog dips a toe in water before malin say ska du svalka dig i dammen",
+  "fixed": false,
+  "at": 1795902884660,
+  "render": "2026-11-28 22:39 (stängningen utan gnistor och sken)"
+ },
+ "rf8txfvszvmx0y7yuq": {
+  "ep": "062",
+  "time": "1:46",
+  "sec": 106,
+  "tags": [],
+  "note": "can we add some anticipation before jumping in",
+  "fixed": false,
+  "at": 1795902905906,
+  "render": "2026-11-28 22:39 (stängningen utan gnistor och sken)"
+ },
+ "3xv4ztn80wmx0y8qb1": {
+  "ep": "062",
+  "time": "2:16",
+  "sec": 136,
+  "tags": [],
+  "note": "position sparkles better and zoom in on flowers",
+  "fixed": false,
+  "at": 1795902941485,
+  "render": "2026-11-28 22:39 (stängningen utan gnistor och sken)"
+ },
+ "osrwfcrnqlmx0y9skh": {
+  "ep": "062",
+  "time": "2:34",
+  "sec": 154,
+  "tags": [],
+  "note": "maybe add to frog, vilken är din favorit? den gula ja den är fin jag tycker alla är lika fina faktiskt hehe.",
+  "fixed": false,
+  "at": 1795902991073,
+  "render": "2026-11-28 22:39 (stängningen utan gnistor och sken)"
+ },
+ "p0tn5zfg7lmx0ya8nb": {
+  "ep": "062",
+  "time": "2:46",
+  "sec": 166,
+  "tags": [],
+  "note": "start building before malin say ska du bygga ett sandslott groda",
+  "fixed": false,
+  "at": 1795903011911,
+  "render": "2026-11-28 22:39 (stängningen utan gnistor och sken)"
+ },
+ "3pwosod4zpmx0yapmv": {
+  "ep": "062",
+  "time": "3:09",
+  "sec": 189,
+  "tags": [],
+  "note": "dig longer",
+  "fixed": false,
+  "at": 1795903033927,
+  "render": "2026-11-28 22:39 (stängningen utan gnistor och sken)"
+ },
+ "foh563uz3tmx0yaz4j": {
+  "ep": "062",
+  "time": "3:17",
+  "sec": 197,
+  "tags": [],
+  "note": "longer drawing before sandslott comes",
+  "fixed": false,
+  "at": 1795903046227,
+  "render": "2026-11-28 22:39 (stängningen utan gnistor och sken)"
+ },
+ "5wlv5kerfmmx0ybx1i": {
+  "ep": "062",
+  "time": "3:19",
+  "sec": 199,
+  "tags": [],
+  "note": "add some transition line like, vad sa du grodan, vill du vila nu. ja det har varit en lång dag, bra ide. ha det så bra grodan sov gott.",
+  "fixed": false,
+  "at": 1795903090182,
+  "render": "2026-11-28 22:39 (stängningen utan gnistor och sken)"
  }
 }
