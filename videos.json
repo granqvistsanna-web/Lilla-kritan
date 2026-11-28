@@ -1452,8 +1452,10 @@
   "duration": 231.6,
   "rendered": "2026-11-27 17:11 (Slutrendering 27/11: 007 v2 renderad i molnet (1920×1080); trädtoppens flisa i vänsterkanten borta (1:31–1:34); grodan åker på 'Åka rutschkana', lammet klättrar efter helt i bild; kolahavet på 'Kolahavet', lammet på 'Uppför trappan'; irisslutet, 3D-dörren stänger över discot, inget svart)",
   "file": "produktion/youtube/shorts/jul/14-bruna-sangen/14-bruna-sangen.mp4",
-  "status": "granska",
-  "name": "Bruna sången"
+  "status": "schemalagd",
+  "name": "Bruna sången",
+  "publish": "2026-12-18 05:00",
+  "youtube": "https://youtu.be/g-mQmDT9b1k"
  },
  "J21": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J21-1127-1419.mp4",
