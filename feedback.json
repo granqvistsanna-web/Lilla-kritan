@@ -13143,9 +13143,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): förhandsvisningen 28/11.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795899687035
  },
  "attgora-060-2": {
   "ep": "060",
@@ -13153,9 +13154,10 @@
   "sec": -1,
   "tags": [],
   "note": "GÖRA (Claude): efter Godkänn: slutrendering, YouTube-text, miniatyr.",
-  "fixed": false,
+  "fixed": true,
   "at": 2,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795899687036
  },
  "attgora-006-1": {
   "ep": "006",
