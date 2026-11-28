@@ -87,8 +87,11 @@ export const RADER = [
     bild: 'Den röda och den lila knoppen slår ut, en i taget (1 s mellan), med en liten pop-skala', ljudtext: 'glimt ×2', s: { vy: 'rabatt', rod: 'uppe', lila: 'uppe' } },
 
   // --- Hej, musen ---
-  { id: '06', d: 0.7 + L(8) + 1.2, plats: 'Musen framför rabatten, halvbild', malin: [[8, 0.7]], ljud: [['pop/pop-1', 0.2], M('mus-hej-1', 0.7 + L(8) + 0.2)],
-    bild: 'Musens kort fälls upp i gräset framför rabatten, med en liten efterstudsning. Musen vinkar (armen bakom kroppen)', ljudtext: 'pop, mus-hej', s: { vy: 'halv', mus: 'uppe' } },
+  // Sanna 28/11 (alla fyra bokavsnitten, som 064:s kanin "have bunny walk in view"): musen går in i bild från höger i gräset framför
+  // rabatten (6 lugna steg, 0,2–2,5 s, ett mjukt tass-ljud per steg läggs i scenen), stannar, tittar på blommorna och sedan glad på oss.
+  // Malin 0,6 s efter att den stannat.
+  { id: '06', d: 3.1 + L(8) + 1.2, plats: 'Musen framför rabatten, halvbild', malin: [[8, 3.1]], ljud: [M('mus-hej-1', 3.1 + L(8) + 0.2)],
+    bild: 'Musen går lugnt in i bild från höger i gräset framför rabatten (ca 2,3 s, ett mjukt steg per steg), stannar, tittar på blommorna och sedan glad på oss. Hej, och musen vinkar (armen bakom kroppen)', ljudtext: 'tass per steg, mus-hej', s: { vy: 'halv', mus: 'uppe' } },
   { id: '06b', d: 0.2 + L(9) + SVAR + L(10) + 0.8, plats: 'Musen, halvbild', malin: [[9, 0.2], [10, 0.2 + L(9) + SVAR]], ljud: [M('mus-fortjust-3', 0.2 + L(9) + 0.2)],
     bild: 'Musen tittar på blommorna och sedan på oss. Pausen: förtjust pip, nick', ljudtext: 'mus-fortjust', s: {} },
   { id: '07', d: 1.0 + L(11) + 0.6, plats: 'Solen och rabatten, halvbild', malin: [[11, 1.0]], ljud: [['tindra/tindra-2', 0.3]],
