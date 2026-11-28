@@ -217,7 +217,7 @@
   "file": "avsnitt/035-katten-hittar-julklappar/film/avsnitt-035.mp4",
   "name": "Katten hittar julklappar",
   "rendered": "2026-11-14 11:03",
-  "status": "klar",
+  "status": "arkiv",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/035-v7.mp4"
  },
  "036": {
@@ -225,7 +225,7 @@
   "file": "avsnitt/036-hunden-ater-julmat/film/avsnitt-036.mp4",
   "name": "Hunden äter julmat",
   "rendered": "2026-11-18 20:57 (ögon och spårad teckning i ritintrot, kritan följer skinkans kant, hunden nickar på Tack!, klockan 16:03)",
-  "status": "klar",
+  "status": "arkiv",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/036-1118-2057.mp4"
  },
  "037": {
@@ -241,7 +241,7 @@
   "file": "avsnitt/038-borsta-borsta-jul/film/avsnitt-038.mp4",
   "name": "Borsta, borsta (jul)",
   "rendered": "2026-11-18 09:45 (halsduken nästan dubbelt så stor)",
-  "status": "klar",
+  "status": "arkiv",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/038-1118-0945.mp4",
   "videoId": "7468fae7ad62b2785333fdf1fc8c8dd0"
  },
@@ -1343,7 +1343,7 @@
   "duration": 263.8,
   "rendered": "2026-11-18 20:55 (julkarolen börjar medan kritan ritar vantarna; ligger nu i julkalendern som lucka 20)",
   "file": "avsnitt/039-kaninen-aker-pulka/film/avsnitt-039.mp4",
-  "status": "klar",
+  "status": "arkiv",
   "name": "Kaninen åker pulka"
  },
  "JP-hunden-snogubbe-bg": {
@@ -1725,7 +1725,7 @@
   "duration": 228.7,
   "rendered": "2026-11-26 18:36 (feedback 26/11 16:20: inga vinkstreck, fisken tydligare (1:16–1:23), fler uttryck 1:32–1:39, dansmärket uppe till vänster 3:00–3:19, mindre glans på kulan, lugnare och mjukare rörelser)",
   "file": "avsnitt/006-orange-baten/v2/film/avsnitt-006-v2-grovklipp.mp4",
-  "status": "granska",
+  "status": "arkiv",
   "name": "006 v2 Orangea sången"
  },
  "014-v2": {
