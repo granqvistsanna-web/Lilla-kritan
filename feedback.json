@@ -11759,9 +11759,10 @@
   "sec": 148,
   "tags": [],
   "note": "smaller sparkles overall",
-  "fixed": false,
+  "fixed": true,
   "at": 1795853722816,
-  "render": "2026-11-28 09:06 (ny slutrendering 28/11 (uppslag.js, boken.js))"
+  "render": "2026-11-28 09:06 (ny slutrendering 28/11 (uppslag.js, boken.js))",
+  "fixedAt": 1795883554172
  },
  "cbyix7d5nhmx04zr64": {
   "ep": "064",
@@ -11769,9 +11770,10 @@
   "sec": 10,
   "tags": [],
   "note": "polish drawing of snowflake. how can it be better. more synced lines with crayon motion, no need for inner drawing, just outline is fine.",
-  "fixed": false,
+  "fixed": true,
   "at": 1795853813836,
-  "render": "2026-11-28 09:06 (ny slutrendering 28/11 (uppslag.js, boken.js))"
+  "render": "2026-11-28 09:06 (ny slutrendering 28/11 (uppslag.js, boken.js))",
+  "fixedAt": 1795883554172
  },
  "b1ob2zozrrmx04zzba": {
   "ep": "064",
@@ -11779,9 +11781,10 @@
   "sec": 26,
   "tags": [],
   "note": "zoom out a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1795853824390,
-  "render": "2026-11-28 09:06 (ny slutrendering 28/11 (uppslag.js, boken.js))"
+  "render": "2026-11-28 09:06 (ny slutrendering 28/11 (uppslag.js, boken.js))",
+  "fixedAt": 1795883554172
  },
  "38ylmwsu7gmx050lz5": {
   "ep": "064",
@@ -11789,9 +11792,10 @@
   "sec": 31,
   "tags": [],
   "note": "have bunny walk in view, better walking rig",
-  "fixed": false,
+  "fixed": true,
   "at": 1795853853761,
-  "render": "2026-11-28 09:06 (ny slutrendering 28/11 (uppslag.js, boken.js))"
+  "render": "2026-11-28 09:06 (ny slutrendering 28/11 (uppslag.js, boken.js))",
+  "fixedAt": 1795883554172
  },
  "qbifbzmb9omx050u7c": {
   "ep": "064",
@@ -11799,9 +11803,10 @@
   "sec": 63,
   "tags": [],
   "note": "polish drawing",
-  "fixed": false,
+  "fixed": true,
   "at": 1795853864424,
-  "render": "2026-11-28 09:06 (ny slutrendering 28/11 (uppslag.js, boken.js))"
+  "render": "2026-11-28 09:06 (ny slutrendering 28/11 (uppslag.js, boken.js))",
+  "fixedAt": 1795883554172
  },
  "vdwoqgkt8mmx0514xd": {
   "ep": "064",
@@ -11809,9 +11814,10 @@
   "sec": 77,
   "tags": [],
   "note": "polish fotsteg i snön",
-  "fixed": false,
+  "fixed": true,
   "at": 1795853878321,
-  "render": "2026-11-28 09:06 (ny slutrendering 28/11 (uppslag.js, boken.js))"
+  "render": "2026-11-28 09:06 (ny slutrendering 28/11 (uppslag.js, boken.js))",
+  "fixedAt": 1795883554172
  },
  "s452pf7emmmx051t20": {
   "ep": "064",
@@ -11819,9 +11825,10 @@
   "sec": 130,
   "tags": [],
   "note": "better assemble animation of the 3 snöbollar and consider longer video with adding nose eyes arms and so on",
-  "fixed": false,
+  "fixed": true,
   "at": 1795853909592,
-  "render": "2026-11-28 09:06 (ny slutrendering 28/11 (uppslag.js, boken.js))"
+  "render": "2026-11-28 09:06 (ny slutrendering 28/11 (uppslag.js, boken.js))",
+  "fixedAt": 1795883554172
  },
  "9i1ep1a9l6mx052c66": {
   "ep": "064",
@@ -11829,9 +11836,10 @@
   "sec": 201,
   "tags": [],
   "note": "faster outro",
-  "fixed": false,
+  "fixed": true,
   "at": 1795853934366,
-  "render": "2026-11-28 09:06 (ny slutrendering 28/11 (uppslag.js, boken.js))"
+  "render": "2026-11-28 09:06 (ny slutrendering 28/11 (uppslag.js, boken.js))",
+  "fixedAt": 1795883554172
  },
  "tv3gvtgt9nmx052v0e": {
   "ep": "064",
@@ -11839,9 +11847,10 @@
   "sec": -1,
   "tags": [],
   "note": "remove lilla kritan intro and start with book",
-  "fixed": false,
+  "fixed": true,
   "at": 1795853958782,
-  "render": "2026-11-28 09:06 (ny slutrendering 28/11 (uppslag.js, boken.js))"
+  "render": "2026-11-28 09:06 (ny slutrendering 28/11 (uppslag.js, boken.js))",
+  "fixedAt": 1795883554172
  },
  "fc21wm4japmx0577z5": {
   "ep": "063",
