@@ -1874,5 +1874,13 @@
   "file": "produktion/youtube/shorts/jul/06-tittut-bjornen/06-tittut-bjornen.mp4",
   "status": "granska",
   "name": "Jul (parkerad): Tittut björnen"
+ },
+ "ABC-f3": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-f3-1128-1712.mp4",
+  "duration": 269.1,
+  "rendered": "2026-11-28 17:12 (första förhandsvisningen)",
+  "file": "produktion/youtube/alfabet/abc-f-recept-3/abc-f-recept-3.mp4",
+  "status": "granska",
+  "name": "Kritans ABC F (recept 3) – fjärilen flyger ikapp"
  }
 }
