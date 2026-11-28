@@ -12180,5 +12180,165 @@
   "at": 1795872404606,
   "render": "2026-11-28 13:58",
   "fixedAt": 1795873019979
+ },
+ "omleojgznsmx0gdikf": {
+  "ep": "062",
+  "time": "0:39",
+  "sec": 39,
+  "tags": [],
+  "note": "butterfly smaller more in bg",
+  "fixed": false,
+  "at": 1795872931647,
+  "render": "2026-11-28 14:34 (?prov=l standard: värmen i tre steg, glass på näsan, fjärilen, större sol)"
+ },
+ "mh7pakxdvcmx0gdwcz": {
+  "ep": "062",
+  "time": "0:39",
+  "sec": 39,
+  "tags": [],
+  "note": "avoid cloud overlapping sun or eachother they are causing gliteches",
+  "fixed": false,
+  "at": 1795872949523,
+  "render": "2026-11-28 14:34 (?prov=l standard: värmen i tre steg, glass på näsan, fjärilen, större sol)"
+ },
+ "31wj5xinummx0ge9lb": {
+  "ep": "062",
+  "time": "0:44",
+  "sec": 44,
+  "tags": [],
+  "note": "oj is too dramatic, need to polish manus",
+  "fixed": false,
+  "at": 1795872966670,
+  "render": "2026-11-28 14:34 (?prov=l standard: värmen i tre steg, glass på näsan, fjärilen, större sol)"
+ },
+ "7348vd2egnmx0geqq9": {
+  "ep": "062",
+  "time": "0:53",
+  "sec": 53,
+  "tags": [],
+  "note": "maybe just remove oj nu blev det lute varmt",
+  "fixed": false,
+  "at": 1795872988881,
+  "render": "2026-11-28 14:34 (?prov=l standard: värmen i tre steg, glass på näsan, fjärilen, större sol)"
+ },
+ "r4pu9w9jjfmx0gff33": {
+  "ep": "062",
+  "time": "1:03",
+  "sec": 63,
+  "tags": [],
+  "note": "add a bush to the left so there is one more object i the bg",
+  "fixed": false,
+  "at": 1795873020447,
+  "render": "2026-11-28 14:34 (?prov=l standard: värmen i tre steg, glass på näsan, fjärilen, större sol)"
+ },
+ "91aszkzioomx0gfo89": {
+  "ep": "062",
+  "time": "1:07",
+  "sec": 67,
+  "tags": [],
+  "note": "avoid the folding up animation",
+  "fixed": false,
+  "at": 1795873032297,
+  "render": "2026-11-28 14:34 (?prov=l standard: värmen i tre steg, glass på näsan, fjärilen, större sol)"
+ },
+ "3nr1llydrnmx0gg62a": {
+  "ep": "062",
+  "time": "1:15",
+  "sec": 75,
+  "tags": [],
+  "note": "polish transition from behind frog hand icecream",
+  "fixed": false,
+  "at": 1795873055409,
+  "render": "2026-11-28 14:34 (?prov=l standard: värmen i tre steg, glass på näsan, fjärilen, större sol)"
+ },
+ "5s46jkd1mxmx0ggdtg": {
+  "ep": "062",
+  "time": "1:21",
+  "sec": 81,
+  "tags": [],
+  "note": "nodding",
+  "fixed": false,
+  "at": 1795873065460,
+  "render": "2026-11-28 14:34 (?prov=l standard: värmen i tre steg, glass på näsan, fjärilen, större sol)"
+ },
+ "4wn2b5eprvmx0gh9zj": {
+  "ep": "062",
+  "time": "1:50",
+  "sec": 110,
+  "tags": [],
+  "note": "add another stone behind damm",
+  "fixed": false,
+  "at": 1795873107151,
+  "render": "2026-11-28 14:34 (?prov=l standard: värmen i tre steg, glass på näsan, fjärilen, större sol)"
+ },
+ "31qmewxmagmx0ghlej": {
+  "ep": "062",
+  "time": "1:54",
+  "sec": 114,
+  "tags": [],
+  "note": "drops falling from above look odd remove",
+  "fixed": false,
+  "at": 1795873121947,
+  "render": "2026-11-28 14:34 (?prov=l standard: värmen i tre steg, glass på näsan, fjärilen, större sol)"
+ },
+ "fj115g28mrmx0gi0a6": {
+  "ep": "062",
+  "time": "2:02",
+  "sec": 122,
+  "tags": [],
+  "note": "avoid overlap with leaf when grodan badar",
+  "fixed": false,
+  "at": 1795873141230,
+  "render": "2026-11-28 14:34 (?prov=l standard: värmen i tre steg, glass på näsan, fjärilen, större sol)"
+ },
+ "dda5tgnkrsmx0gik28": {
+  "ep": "062",
+  "time": "2:10",
+  "sec": 130,
+  "tags": [],
+  "note": "add 2 flowers behind damm small in bg, butterfly can hover them",
+  "fixed": false,
+  "at": 1795873166864,
+  "render": "2026-11-28 14:34 (?prov=l standard: värmen i tre steg, glass på näsan, fjärilen, större sol)"
+ },
+ "yekhnurjr5mx0giss4": {
+  "ep": "062",
+  "time": "2:13",
+  "sec": 133,
+  "tags": [],
+  "note": "avoid ripple to the grass",
+  "fixed": false,
+  "at": 1795873178164,
+  "render": "2026-11-28 14:34 (?prov=l standard: värmen i tre steg, glass på näsan, fjärilen, större sol)"
+ },
+ "5x1l2d0l3jmx0gj6b1": {
+  "ep": "062",
+  "time": "2:28",
+  "sec": 148,
+  "tags": [],
+  "note": "show blommor when they are mentioned",
+  "fixed": false,
+  "at": 1795873195693,
+  "render": "2026-11-28 14:34 (?prov=l standard: värmen i tre steg, glass på näsan, fjärilen, större sol)"
+ },
+ "4zsfupcog0mx0gjzv5": {
+  "ep": "062",
+  "time": "3:04",
+  "sec": 184,
+  "tags": [],
+  "note": "better agle here so the sand is more visable",
+  "fixed": false,
+  "at": 1795873234001,
+  "render": "2026-11-28 14:34 (?prov=l standard: värmen i tre steg, glass på näsan, fjärilen, större sol)"
+ },
+ "qn2oqf9gpfmx0gkqiz": {
+  "ep": "062",
+  "time": "3:12",
+  "sec": 192,
+  "tags": [],
+  "note": "make first hinks just normal hink shape and then kritan make it to a castle, in a puff anmation kind off",
+  "fixed": false,
+  "at": 1795873268555,
+  "render": "2026-11-28 14:34 (?prov=l standard: värmen i tre steg, glass på näsan, fjärilen, större sol)"
  }
 }
