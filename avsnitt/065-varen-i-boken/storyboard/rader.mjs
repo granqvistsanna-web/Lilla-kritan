@@ -57,6 +57,9 @@ export const ROST = [
   ['46-hej-da-fjarilen', 3.67, 'Hej då, fjärilen! Hej då, nyckelpigan!'],
   ['47-hej-da-fagelboet', 1.56, 'Hej då, fågelboet!'],
   ['48-vi-ses-snart', 3.90, 'Hej då! Vi ses snart!'],
+  // ur 043 (Malins färdiga tagningar, samma röst): räknar ungarna och mammans mask (Sanna 28/11 3:24 och 3:32)
+  ['19-en-tva-tre-faglar', 3.14, 'En fågel … två fåglar … tre fåglar!'],
+  ['20-lilla-fageln-ocksa', 2.58, 'Nu får den lilla fågeln också. Mums!'],
 ];
 export const L = n => ROST[n - 1][1];
 
@@ -80,7 +83,7 @@ export const RADER = [
   { id: '02', d: 0.7 + L(2) + 0.4, plats: 'Skrivbordet, kameran börjar glida in', malin: [[2, 0.7]], ljud: [['prassel-tyg/prassel-tyg-1', 0], ['pop/pop-1', 0.6]],
     bild: 'Pärmen slås upp, korten fälls upp bakifrån och fram. Gräset är tomt, inga blommor än (Sanna 28/11 "first no flowers then, so logic is better")', ljudtext: 'prassel-tyg, pop mjukt', s: { vy: 'in', parm: 1, kort: 1 } },
   { id: '03', d: 0.2 + L(3) + 0.6, plats: 'Rabatten, halvbild', malin: [[3, 0.2]],
-    bild: 'Kameran glider in och stannar vid det tomma gräset och himlen', ljudtext: '–', s: { vy: 'rabatt' } },
+    bild: 'Kameran glider i en enda lång rörelse in mot det tomma gräset, ända fram till där kritan ska rita', ljudtext: '–', s: { vy: 'rabatt' } },
   { id: '04', d: 0.4 + L(4) + 0.6 + L(5) + 3.0, plats: 'Rabattens mitt, nära', malin: [[4, 0.4], [5, 0.4 + L(4) + 0.6]], ljud: [['krita-ritar/krita-ritar-1', 0.2]],
     bild: 'Kritan ritar en tulpanknopp mitt i gräset: knoppen, stjälken och två blad. Gissning 1: paus 3 s, kritan svajar', ljudtext: 'kritan ritar', s: { vy: 'gul-rita', gul: 'kontur', kritan: true } },
   { id: '05', d: 1.8 + L(6) + 0.8, plats: 'Rabattens mitt, nära', malin: [[6, 1.8]], ljud: [['glitter/glitter-1', 0.1], ['pop/pop-2', 1.3], ['glimt/glimt-1', 1.35]],
@@ -115,9 +118,9 @@ export const RADER = [
   { id: '12', d: 1.6 + L(18) + 1.2, plats: 'Musen, halvbild', malin: [[18, 1.6]],
     ljud: [['swoosh/swoosh-1', 0.1], ['droppar/droppar-1', 1.35], ['droppar/droppar-1', 1.5], ['droppar/droppar-1', 1.65], M('oj-oj-1', 1.6 + L(18) + 0.2)],
     bild: 'Kannan glider i en båge till musens hand. Musen lutar den för tidigt: några droppar ur pipen landar på fötterna', ljudtext: 'swoosh mjukt, droppar ×3, oj-oj (förvånad)', s: { vy: 'halv', kanna: 'hand', droppar: 'fotter' } },
-  { id: '12b', d: 0.5 + L(19) + 2.6, plats: 'Musen, halvbild', malin: [[19, 0.5]],
+  { id: '12b', d: 0.5 + L(19) + 3.2, plats: 'Musen, halvbild', malin: [[19, 0.5]],
     ljud: [['hopp-mjuk/hopp-mjuk-1', 0.15], ['hopp-mjuk/hopp-mjuk-2', 0.55], M('mus-fniss-4', 0.5 + L(19) + 0.1)],
-    bild: 'Musen tittar ner på fötterna, skakar en fot lite och gör två små skutt', ljudtext: 'hopp-mjuk ×2, mus-fniss (långt)', s: { droppar: false } },
+    bild: 'Musen tittar ner på fötterna, skakar en fot lite och gör två små skutt. Sedan byter kannan hand framför magen: vänster hand för den in mot mitten, händerna möts, höger hand tar den ut åt sidan', ljudtext: 'hopp-mjuk ×2, mus-fniss (långt)', s: { droppar: false } },
 
   // --- Vattna, vattna … upp! ---
   { id: '13', d: 0.2 + L(20) + SVAR + L(21) + 0.6, plats: 'Musen och den röda, halvbild', malin: [[20, 0.2], [21, 0.2 + L(20) + SVAR]], ljud: [M('mus-fortjust-2', 0.2 + L(20) + 0.2)],
@@ -167,6 +170,14 @@ export const RADER = [
     bild: 'Äggen glimtar ett i taget på "ett, två, tre"', ljudtext: 'glimt ×3 svagt', s: { vy: 'bo-nara' } },
   { id: '24d', d: 0.5 + L(41) + 1.2, plats: 'Boet, närbild', malin: [[41, 0.5]], ljud: [['fagel-pip/fagel-pip-1', 0.1], M('mus-pratar-1', 0.5 + L(41) + 0.2)],
     bild: 'En fågel piper svagt i trädet', ljudtext: 'fågel-pip svagt, mus-pratar (mysigt)', s: {} },
+
+  // Sanna 28/11 3:24 "eggs hatch and small bird babies pop out", 3:32 "mother bird might feed baby birds worm"
+  { id: '24e', d: 0.5 + 7.0 + L(49) + 1.6, plats: 'Boet, nära', malin: [[49, 7.2]], ljud: [['glimt/glimt-1', 7.2, 0.4], ['glimt/glimt-2', 8.25, 0.4], ['glimt/glimt-1', 9.3, 0.4], ['vingflax/vingflax-2', 11.4]],
+    bild: 'Äggen kläcks, ett i taget från vänster: det vickar, en spricka växer fram, och en liten röd fågelunge kommer upp med den övre skalhalvan som hatt. Den lilla mössan tippar av, mittens unge behåller sin. Ungarna tittar på varandra och på oss, och Malin räknar dem. Sist flyger mamman iväg efter mat', ljudtext: 'knack lågt, knaster, pop, ungarnas pip, vingflax', s: { vy: 'bo-ungar' } },
+  { id: '24f', d: 2.0, plats: 'Musen, närbild', ljud: [M('mus-fortjust-2', 0.5)],
+    bild: 'Musen tittar upp mot boet, överraskad och sedan kawaii', ljudtext: 'mus-fortjust', s: { vy: 'nara' } },
+  { id: '24g', d: 8.6, plats: 'Boet, nära', malin: [[50, 5.3]], ljud: [['vingflax/vingflax-1', 0.3], ['slurp/slurp-6', 2.95], ['slurp/slurp-5', 4.6], ['slurp/slurp-6', 6.95]],
+    bild: 'Mamman kommer tillbaka med tre små maskar i näbben, landar på boets kant och matar ungarna, en i taget (hon skuttar fram längs kanten). Ungarna gapar, sväljer och blir glada', ljudtext: 'vingflax, slurp lågt, ungarnas pip', s: { vy: 'bo-ungar' } },
 
   // --- Hej då ---
   { id: '25', d: 0.2 + L(42) + SVAR + L(43) + 0.8, plats: 'Musen, närbild', malin: [[42, 0.2], [43, 0.2 + L(42) + SVAR]], ljud: [M('mus-suck-1', 0.2 + L(42) + 0.2)],

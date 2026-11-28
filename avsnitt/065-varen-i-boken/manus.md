@@ -115,6 +115,9 @@ Lilla Kritans logotyp 1 s, sedan skrivbordet med den stängda gröna boken. Inge
 | 24b | Närmare, boet glimtar på sitt ord. Musen `kawaii` | Ett fågelbo! | `glimt`, `mus-fortjust` |
 | 24c | Närbild på boet, äggen glimtar ett i taget | Ett, två, tre små ägg. | `glimt` ×3 svagt |
 | 24d | Samma, en fågel piper svagt i trädet | På våren lägger fåglarna ägg. | `fagel-pip` svagt, mysigt pip |
+| 24e | Närbild på boet, kameran glider närmare. Äggen vickar, spricker och kläcks ett i taget (Sanna 28/11). Ungarna ser ut mot oss och på varandra. Mamman flyger iväg | En fågel … två fåglar … tre fåglar! *(lånad ur 043)* | `knack`, `knaster`, `pop`, `fagelunge-pip`, `vingflax` |
+| 24f | Musen närbild, överraskad och sedan glad | – | `mus-fortjust` |
+| 24g | Boet: mamman kommer med tre maskar och matar ungarna, en i taget (Sanna 28/11) | Nu får den lilla fågeln också. Mums! *(lånad ur 043)* | `vingflax`, `slurp`, `fagelunge-pip` |
 | 25 ✱ | Närbild, musen tittar på oss | Var det en fin vårdag, musen? *(paus: glatt pip, nick)* Ja, det tycker jag! | `mus-suck` (mysig) |
 | 26 | Halvbild, musen vinkar (armen bakom kroppen) | Hej då, musen! | `mus-hejda` |
 | 26b | Rabatten, tulpanerna vajar och glimtar på sitt ord | Hej då, blommorna! | `glimt` |

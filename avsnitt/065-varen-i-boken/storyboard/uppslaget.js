@@ -52,7 +52,8 @@ export async function byggUppslaget(scen) {
   // solen: högt upp till höger. ?prov=l (Sanna 28/11 feedback 2:32 "happy face on sun, bigger sun, lower sun a bit", och "another sun
   // with sun lights further away"): sjon-saker/sol-orange.png (strålarna fria från skivan), glatt ansikte i kod som 062:s sol, lite lägre; 0,5 hög som 062:s (Sanna 28/11 "bigger sun" igen)
   // bokens gemensamma sol (popupbok/bilder/sol-bok.png, Flow, gul i stället för orange; Sanna 28/11 "new sun please, polsh sun all use same sun", "more yellow sun")
-  const SOLEN = LUFT ? pa(tex(trim(solAnsikte(await bild(P + 'sol-bok.png'), 512, 512, 1.37))), 0.5, 0.18, 1.05) : pa(SOL, 0.24, 0.18, 1.15);
+  const SOLBILD = LUFT && await bild(P + 'sol-bok.png'), solMin = o => trim(solAnsikte(SOLBILD, 512, 512, 1.37, o));   // solMin: solens bild med uttryck (glad, gap, blink)
+  const SOLEN = LUFT ? pa(tex(solMin()), 0.5, 0.18, 1.05) : pa(SOL, 0.24, 0.18, 1.15);
   // ?prov=l: molnen 6 mm framför solen (glider förbi framför den, ingen z-fight med den större solen), de två närmaste startar utanför den
   // Sanna 28/11 "no cloud overlap for any videos, no cloud over sun": molnen drev förr 0,01–0,012/s åt var sitt håll och gled in i varandra.
   // Nu fasta platser fria från varandra (och solen), eget djup per moln och bara en lugn gungning ±0,05, som 062.
@@ -109,21 +110,32 @@ export async function byggUppslaget(scen) {
     trad: () => [v3(-0.98, 0.5, 0.5), v3(-0.64, 0.42, -0.2), 30],   // snett från vänster: boet större, den röda tulpanen utanför bild
     bo: () => [v3(BOPOS[0] + 0.1, BOPOS[1] + 0.06, BOPOS[2] + 0.55), v3(...BOPOS).add(v3(0, 0.03, 0)), 26],
     'bo-nara': () => [v3(BOPOS[0] + 0.04, BOPOS[1] + 0.06, BOPOS[2] + 0.34), v3(...BOPOS).add(v3(0, 0.04, 0)), 22],
+    'bo-ungar': () => [v3(BOPOS[0] + 0.02, BOPOS[1] + 0.075, BOPOS[2] + 0.36), v3(...BOPOS).add(v3(0.004, 0.056, 0)), 23],   // äggen kläcks: ungarna och mamman på kanten hela i bild
     hejda: g => [g.clone().add(v3(-0.06, 0.28, 0.8)), g.clone().add(v3(-0.02, 0.15, -0.1)), 32],   // närmare, så att vinkningen syns
     slut: () => [v3(0, 2.55, 4.05), v3(0, 0.12, -0.12), 32],   // hela den stängda boken, centrerad (bordets höjd)
   };
-  return { insida, satt, kort, platt, pa, TB, KANNA_I, KANNA, BAK, SOLEN, MOLNEN, SKOG, LOVTRAD, BUSKE_K, TULPAN, GUL_R, KSKUGGA, ROSA_K, GULA_K, KANNA_K, KANNA_R, BOET, VY };
+  return { insida, satt, kort, platt, pa, TB, KANNA_I, KANNA, BAK, SOLEN, MOLNEN, SKOG, LOVTRAD, BUSKE_K, TULPAN, GUL_R, KSKUGGA, ROSA_K, GULA_K, KANNA_K, KANNA_R, BOET, BO, solMin, VY };
 }
 
 // solens ansikte (062 scener/boken/boken.js SOL_C, skivans r ca 250 px; k skalar till en annan skiva): ögon med glans, rosiga kinder, leende.
 // sol-orange.png: skivan i (511, 512), r ca 340 px (k 1,36)
-function solAnsikte(i, cx, cy, k) {
+// o (Sanna 28/11 0:47 "add more expression/personality, happy face or wink eye"): glad 0–1 (kinderna upp och rödare, större leende), gap 0–1
+// (öppen mun), blink [v, h] 0–1 (1 = ögat stängt i en glad båge)
+function solAnsikte(i, cx, cy, k, { glad = 0, gap = 0, blink = [0, 0] } = {}) {
   const c = duk(i.width, i.height), x = c.getContext('2d'); x.drawImage(i, 0, 0);
   x.translate(cx, cy); x.scale(k, k); x.translate(-433, -434); cx = 433; cy = 434;
-  x.fillStyle = 'rgba(236,92,96,0.5)'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * 128, cy + 50, 42, 28, 0, 0, 7); x.fill(); }
-  x.fillStyle = '#3A2414'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * 78, cy - 30, 24, 32, 0, 0, 7); x.fill(); }
-  x.fillStyle = '#FFF'; for (const s of [-1, 1]) { x.beginPath(); x.arc(cx + s * 78 + 8, cy - 42, 9, 0, 7); x.fill(); }
-  x.strokeStyle = '#3A2414'; x.lineWidth = 16; x.lineCap = 'round'; x.beginPath(); x.arc(cx, cy + 22, 62, 0.22 * Math.PI, 0.78 * Math.PI); x.stroke();
+  x.lineCap = x.lineJoin = 'round';
+  x.fillStyle = `rgba(236,92,96,${0.5 + 0.2 * glad})`; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * 128, cy + 50 - 8 * glad, 42 + 6 * glad, 28 + 4 * glad, 0, 0, 7); x.fill(); }
+  [-1, 1].forEach((s, j) => { const b = blink[j], ex = cx + s * 78, ey = cy - 30;
+    if (b > 0.55) { x.strokeStyle = '#3A2414'; x.lineWidth = 15; x.beginPath(); x.arc(ex, ey + 18 + 10 * (1 - b), 31, Math.PI * 1.16, Math.PI * 1.84); x.stroke(); return; }
+    x.fillStyle = '#3A2414'; x.beginPath(); x.ellipse(ex, ey, 24 + 3 * glad, (32 + 3 * glad) * (1 - 0.9 * b), 0, 0, 7); x.fill();
+    x.fillStyle = '#FFF'; if (b < 0.3) { x.beginPath(); x.arc(ex + 8, ey - 12, 9 + 2 * glad, 0, 7); x.fill(); } });
+  // munnen: leendet växer, gap öppnar den nedåt (halvmåne med tunga)
+  const mr = 62 + 16 * glad, v0 = 0.22 - 0.07 * glad;
+  if (gap > 0.03) { const mx = mr * Math.cos(v0 * Math.PI), my = cy + 22 + mr * Math.sin(v0 * Math.PI) - 8 * gap, dj = 30 + 46 * gap, m = new Path2D(`M${cx - mx} ${my}Q${cx} ${my + 14} ${cx + mx} ${my}Q${cx + mx * 0.85} ${my + dj} ${cx} ${my + dj}Q${cx - mx * 0.85} ${my + dj} ${cx - mx} ${my}Z`); x.save();
+    x.fillStyle = '#7A2A1C'; x.fill(m); x.clip(m); x.fillStyle = '#F0807A'; x.beginPath(); x.ellipse(cx, my + dj + 6, mx * 0.62, dj * 0.5, 0, 0, 7); x.fill(); x.restore();
+    x.strokeStyle = '#3A2414'; x.lineWidth = 12; x.stroke(m); }
+  else { x.strokeStyle = '#3A2414'; x.lineWidth = 16; x.beginPath(); x.arc(cx, cy + 22, mr, v0 * Math.PI, (1 - v0) * Math.PI); x.stroke(); }
   return c;
 }
 

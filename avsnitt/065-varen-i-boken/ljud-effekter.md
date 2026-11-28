@@ -74,6 +74,7 @@ Aldrig samma fil två gånger i rad. Förtjust varvas mellan tagning 1–4.
 |---|---|---|
 | vattnandet (*"Vattna, vattna"*) | **förslag `regn-droppar-1`** (en båge av droppar på blomman), lågt. Alternativ: `porl-1` (mycket tyst porl, 1,6 s) | 14, 15, 19 |
 | dropparna på fötterna | `droppar-1`, 3 st i följd | 12 |
+| ungarna i boet (Sanna 28/11) | `knack`, `knaster`, `pop`, `fagelunge-pip-1..3` (ljusare `fagel-pip`, CC0), `vingflax`, `slurp` | 24e, 24g, 26d |
 | fågeln i trädet | `fagel-pip-1` (CC0; inte 5, den kräver kredit) | 24, 24d, 26d |
 | matta | `fagelkvitter-1` lågt under hela scenen | hela |
 | övriga | `pop`, `prassel-tyg`, `glimt`, `glitter`, `tindra`, `krita-ritar`, `landa-mjuk`, `swoosh`, `klapp` som i manuset | – |
