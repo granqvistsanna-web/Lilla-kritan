@@ -80,7 +80,7 @@ function refrang(E, nr) {
     R(0, `${nr}a`, REF, tl => [G('jatteglad'), BP('neutral', 'hurra', upp(tl))]),
     // kritan ritar regnbågen över henne (E + 2.4–4.0): hon tittar upp, förvånad, sedan jätteglad (QA 2026-11-27)
     R(2.3, `${nr}b`, REF, tl => [tl < 1.0 ? BF('glad', 'forvanad', del(0.15, 0.45, tl)) : BF('forvanad', 'jatteglad', del(1.0, 1.4, tl)),
-      { ...BP('neutral', 'magen'), luta: 4 * Math.sin(Math.PI * tl / (2 * SLAG)), upp: 0.6 * del(0.1, 0.5, tl) * (1 - del(1.8, 2.3, tl)) }]),
+      { ...BP('neutral', 'magen'), upp: 0.6 * del(0.1, 0.5, tl) * (1 - del(1.8, 2.3, tl)) }]),
     R(4.6, `${nr}c`, REF, tl => [G('jatteglad'), BP('neutral', 'hurra', upp(tl))]),
     // pekar på bubblan och tittar upp på den (förut tittade hon ner: upp −0,6). QA 2026-11-28: kawaii-ögonen är helsvarta med
     // glitter, så en liten blick (titt 16/13) läste som att hon tittade in i kameran; nu vänds huvudet tydligt upp mot bubblan
@@ -176,8 +176,6 @@ function lage(E) {
   // Riggens vink (som vinkningen, minnet vinkande-arm-bakom-kroppen) håller armen synlig; den tonas in mellan 12° och 24°.
   const A = Math.max(...[0, 1].map(i => (f.armar?.[i] || 0) + (p.armar?.[i] || 0)));
   p = { ...p, vink: Math.max(p.vink || 0, mjuk((A - 12) / 12)) };
-  // utanför refrängerna gungar hon lugnt med i takten (ett gung på två slag, ±1,2°), så att hon aldrig står helt still
-  if (!ref) p.luta = (p.luta || 0) + 1.2 * Math.sin(Math.PI * (E - REF0[0]) / SLAG);
   return [f, p];
 }
 function kam(E) {
@@ -366,13 +364,16 @@ function varld(E) {
   if (k < 1) { const [x, y] = bageP(k, 52); $('bagekrita').innerHTML = kritaBild(x, y, { s: KRITAN.SKALA_PAPPER / 1.35, v: 125 }); }
 }
 
+// hur mycket Disa gungar i takten (batLiv, kit.js): mest i refrängerna, mindre när hon pekar, tittar och tänker
+const LIV = [[33.2, 0.6], [35.2, 0.5], [39.3, 0.7], [47.6, 0.8], [51.2, 0.4], [61.3, 1], [72.8, 0.6], [77.5, 0.5], [80.9, 0.7], [82.7, 0.6], [92.3, 0.5], [94.6, 0.35],
+  [99.0, 0.6], [103.0, 0.8], [105.0, 1], [111.6, 0.3], [116.5, 0.6]];
 function rita(t) {
   if (!B || !FIA?.fig) return;
   const E = E0 + t, fart = fartAt(E), s = strAt(E);
   $('sjon').setAttribute('transform', `translate(${-Math.round(s % 1918)} 0)`);
   varld(E);
   const [f, p] = lage(E);
-  batRita(B, E, { x: B_X, y: B_Y, s, fart, hopp: hoppAt(E), f, p, fl: 1 + 1.2 * del(100.8, 101.2, E) * (1 - del(102.6, 103.0, E)) });   // flaggan fladdrar extra på "och flaggan med!"
+  batRita(B, E, { x: B_X, y: B_Y, s, fart, hopp: hoppAt(E), f, p, liv: livAt(LIV, E), fl: 1 + 1.2 * del(100.8, 101.2, E) * (1 - del(102.6, 103.0, E)) });   // flaggan fladdrar extra på "och flaggan med!"
   fia(E); fisk(E); fagel(E); bubbla(E);
   const [cx, cy, z] = kam(E); kamera(cx, cy, z, E);
   orangesvep((E - 118.6) / 1.6);

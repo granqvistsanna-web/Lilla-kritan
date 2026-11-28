@@ -19,5 +19,5 @@ En ananas!
 Ananasen är söt.
 
 6
-00:00:19,515 --> 00:00:21,746
+00:00:19,215 --> 00:00:21,446
 Tack för att du gissade! Hej då!

@@ -265,6 +265,6 @@ Sagoraderna varierar: smak, färg, en lekfull iakttagelse, en handling (som glas
 | `frukt-och-gronsaker/paprika` | `[happy] En paprika!` | `[warm] Paprikan är röd.` | `hopp-mjuk` / hoppar ut (`ga`) |
 | `frukt-och-gronsaker/broccoli` | `[happy] En broccoli!` | `[playful] Broccolin ser ut som ett träd.` | `hopp-mjuk` / hoppar ut (`ga`) |
 | `frukt-och-gronsaker/majs` | `[happy] En majskolv!` | `[playful] Majskolven hoppar.` | `hopp-mjuk` / hoppar ut (`ga`) |
-| `frukt-och-gronsaker/ananas` | `[happy] En ananas!` | `[warm] Ananasen är söt.` | `hopp-mjuk` / skuttar ut (`skutta`) |
+| `frukt-och-gronsaker/ananas` | `[happy] En ananas!` | `[warm] Ananasen är söt.` | `hopp-mjuk` / hoppar ut (`ga`) |
 
 Engelska (`en/svar.m4a`, `en/saga.m4a`): `A pear!` / `The pear is yummy.`, `A bell pepper!` / `The pepper is red.`, `A broccoli!` / `The broccoli looks like a tree.`, `A corn cob!` / `The corn cob hops.`, `A pineapple!` / `The pineapple is sweet.`

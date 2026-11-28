@@ -159,7 +159,7 @@ Save as `assets/ljud/musik/gissa-bad.m4a`. At 100 BPM a bar is 2.4 s: bar 1 is t
 | paprika | `hopp-mjuk` ✓ | hops out | `ga` ✓, `ben: []`, `studs: 22` |
 | broccoli | `hopp-mjuk` ✓ | hops out | `ga` ✓, `ben: []`, `studs: 18` |
 | majskolv | `hopp-mjuk` ✓ | hops out | `ga` ✓, `ben: []`, `studs: 20` |
-| ananas | `hopp-mjuk` ✓ | skips out | `skutta` ✓, `ben: []`, `hopp: 5` |
+| ananas | `hopp-mjuk` ✓ | hops out | `ga` ✓, `ben: []`, `studs: 26` |
 
 **Existing image first (årstiderna, 2026-11-28):** when the thing already has a cut-out in `assets/rekvisita/`, skip the Flow tracing and draw *on the image*: `const R = gissa.ruta(w, h, alphaBbox, hojd)` places the picture (`bild: { fil, x: R.x, y: R.y, skala: R.skala }`) and `R.pa(d)` moves a path written in the image's own px into the drawing, so the drawing lands exactly on the picture. Fills: `R.pa(sick(x0, x1, y0, y1, R.steg))`; points: `R.P(x, y)`; eyes and pivots in the 1024 box: `R.i1024(x, y)`. Props with a `*-kontur.json` (kritan-ritar) give the outline (`K.d`) and detail strokes (`K.detaljer`) for free (`<script type="module">` and `await fetch`). Reference: `arstider/`.
 

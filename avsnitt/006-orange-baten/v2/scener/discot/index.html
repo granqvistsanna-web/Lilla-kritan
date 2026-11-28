@@ -62,7 +62,7 @@ const FIG = {
 };
 // Solona (QA 2026-11-27, punkt 25): figurerna står så brett att en närbild skär grannen mitt itu, så kameran glider bara in
 // lite mot den som dansar och alla är hela i bild (Gurra 146–608, Disa 665–1271, Agda 1300–1718, Fia 1545–1860 × 140–415).
-const HEL = [960, 540, 1], GURRA = [870, 600, 1.12], FIAK = [1020, 500, 1.08], AGDAK = [1000, 560, 1.1], ALLA = [960, 570, 1.05];
+const HEL = [960, 540, 1], GURRA = [905, 571, 1.06], FIAK = [960, 540, 1], AGDAK = [1000, 566, 1.05], ALLA = [960, 570, 1.05];
 const KAMKF = [[180.2, GURRA], [182.6, FIAK], [184.8, AGDAK], [186.7, HEL]];
 function soloKam(E) { let k = ALLA; for (const [a, m] of KAMKF) k = kamMix(k, m, (E - a + 0.3) / 0.9); return k; }
 
@@ -79,28 +79,26 @@ const EKO = [[SL(222), 'gurra'], [SL(226), 'fia'], [SL(230), 'agda'], [SL(234), 
 const eko = E => { for (const [a, n] of EKO) if (E >= a && E < a + EKO_D) return [n, E - a]; return null; };
 const MITT = { gurra: [380, 590], disa: [960, 615], agda: [1510, 590], fia: [1640, 290] };   // ungefär ansiktena (blicken, kameran)
 function ekoKam(E) {
-  let cx = 940; for (const [a, n] of EKO) cx = lerp(cx, kl(MITT[n][0], 940, 1031), del(a - 0.4, a + 0.6, E));   // 1031: Gurra hel
-  return [cx, 520, lerp(1, 1.08, del(188.2, 190.0, E) * (1 - del(197.4, 199.0, E)))];
+  let z = 1; for (const [a, n] of EKO) z = lerp(z, n === 'fia' ? 1 : 1.05, del(a - 0.4, a + 0.6, E));   // Fias ögla går högt: helbild. Fötterna alltid i bild (dansstegen)
+  z = lerp(z, 1, del(197.4, 199.0, E)); return [lerp(960, 1000, (z - 1) / 0.05), lerp(540, 566, (z - 1) / 0.05), z];
 }
 // Hej då på sjön (Sanna 28/11 vid 3:32: "better transition from the dino on the boat, change it to the sea"): det orangea
 // kritsvepet byter plats till sjön (sjon-v2, vågorna rör sig). Disa kör in i båten från vänster och stannar och vinkar, Agda
 // flyter i vattnet bredvid och vinkar, Fia fladdrar ovanför flaggan (tre figurer, format/regler.md). Grodan är kvar i discot.
 // Alla lika stora (format/bildutsnitt.md): Disa i båten 0,5 × 1,25 ≈ 0,63, Agda 0,72 × 0,8 ≈ 0,58 (som i bryggan), Fia som i discot.
-const FIA_HAV = [217.0, 218.4];
 const BAT_S = 1.25, BAT_Y = 860, BAT_IN = [HEJ, 214.6], VINK0 = { disa: 214.4, agda: 216.8, fia: 218.6 };   // en i taget, när kameran kommit fram
 const HAV = { agda: [1480, 1040, 0.8], fia: [600, 420, 1] }, HAV_VL = 885, HAV_MITT = { agda: [1480, 690], fia: [600, 370] };   // Fia lägre: hel i sin halvnära
 const batX = E => lerp(-700, 880, 1 - (1 - kl((E - BAT_IN[0]) / (BAT_IN[1] - BAT_IN[0]))) ** 3) + 18 * kl(E - BAT_IN[1]) / 7;
 const BATFACE = () => [batX(E_nu) - 8, 490], BAT = {};
 let E_nu = 0;
 // Kameran (polish 2026-11-28, "zoom in camera, more engaging"): halvnära på Disa och Agda i danspausen när Agda landat, ut till
-// alla före grodan skuttar in; en lugn inåkning på "Orange är bästa färgen"; på sjön glider kameran till den som vinkar
-// (Disa, Agda, Fia) och ut till helbild på slutet. Varje glidning ca 1 s med mjuk start och stopp (lugnt, inte studsigt).
+// alla före grodan skuttar in; en lugn inåkning på "Orange är bästa färgen"; på sjön en lugn inåkning
+// på alla tre medan de vinkar och ut till helbild på slutet. Varje glidning 1–2 s med mjuk start och stopp (lugnt, inte studsigt).
 const TVA = [1200, 600, 1.5], MAGEN = [950, 560, 1.06];
-// sjön: Disa, Agda, Fia, alla. Fia fladdrar in uppifrån vänster först inför sin egen vinkning (FIA_HAV), så att hon aldrig
-// skärs av överkanten i Disas och Agdas halvnära.
-const HJ = [[214.3, [900, 650, 1.5]], [216.4, [1280, 650, 1.5]], [218.2, [820, 480, 1.4]], [220.0, HEL]];
+// sjön: en lugn inåkning där alla tre är hela i bild medan de vinkar en i taget, sedan ut till helbild
+const HJ = [[214.3, [1095, 490, 1.25], 1.8], [219.8, HEL, 1.4]];
 const mixa = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
-function hejKam(E) { let k = HEL; for (const [a, m] of HJ) k = mixa(k, m, del(a, a + 1.0, E)); return k; }
+function hejKam(E) { let k = HEL; for (const [a, m, d] of HJ) k = mixa(k, m, del(a, a + d, E)); return k; }
 const kamAt = E => E >= HEJ ? hejKam(E)
   : E < 179.9 ? mixa(mixa(HEL, TVA, del(174.3, 175.3, E)), ALLA, del(177.6, 178.5, E))
   : E < 187.3 ? soloKam(E) : E < 199.0 ? ekoKam(E) : E >= 207.8 ? mixa(HEL, MAGEN, del(207.8, 211.5, E)) : HEL;
@@ -140,40 +138,56 @@ function ogon(n, L, f, p, E) {
   return tittaPa(g, pg, MITT[n], MITT[GRANNE[n][Math.floor(varv / 2) % 2]], k);
 }
 
+// Dansen (Sanna 28/11 "improve dancing"): alla i takt åt samma håll, ett steg åt sidan per slag (tyngden landar på slaget, knäna
+// mjuka, andra foten lyfts), armarna turas om i fyra slag och är sedan uppe i fyra slag (56° med riggens vink: vid 100° lossnar armarna från kroppen). amp < 1: de som tittar på dansar
+// med mindre steg och utan hurra. Grunden (armar, svans, öron) är riggens dansa, mittdelen (T 1–2), satt på sångens slag.
+const SLAGNR = E => (E - B0) / SLAG;
+function dans(n, L, E, amp = 1) {
+  const x = SLAGNR(E), s = Math.sin(Math.PI / 2 * Math.cos(Math.PI * x)), ner = (1 + Math.cos(2 * Math.PI * x)) / 2;   // s ±1 och ner 1 på slaget
+  if (n === 'fia') { const [f, p] = L.ROR.flaxa(E); return [f, { ...p, x: 40 * amp * s, luta: 7 * amp * s, lyft: p.lyft + 18 * amp * ner }]; }
+  const [f, p] = L.ROR.dansa(1 + (((x / 2 + 0.25) % 1) + 1) % 1), c = ((x % 8) + 8) % 8, upp = amp < 1 ? 0 : del(4, 5, c) * (1 - del(7, 8, c));
+  return [f, { ...p, x: 36 * amp * s, luta: 4 * amp * s, boj: (p.boj || 0) * amp, lyft: -16 * amp * (1 - ner), strack: -0.028 * amp * ner, bred: 0.018 * amp * ner,
+    armar: p.armar.map((a, i) => lerp(a * amp, 56 + 6 * s * (i ? -1 : 1), upp)), vink: upp, ben: p.ben.map(a => a * amp), benY: [-30 * amp * Math.max(0, s), -30 * amp * Math.max(0, -s)] }];
+}
+// Hoppet: riggens hopp utan vilan, ett per två slag, landar på slaget. Klappen: händerna möts på varje slag.
+const hopp = (L, E) => { const p = L.ROR.hoppa((((SLAGNR(E) / 2) % 1 + 1) % 1 * 1.65 + 1.35) % 1.65)[1]; return { ...p, lyft: 0.7 * p.lyft }; };   // 0,7: når inte upp i dansmärket
+const klapp = (L, E) => L.ROR.klappa(1 + (((SLAGNR(E) + 0.5) % 3 + 3) % 3 - 0.5) * 0.5)[1];
+// Ögonen är alltid helt öppna eller helt glada bågar (kläms ihop och byts, som Disas rigg), aldrig båda halvgenomskinliga.
+const rentOga = f => { const g = f.glad, m = Math.max(...g); return m < 0.5 ? { ...f, glad: [0, 0], ogonS: [f.ogonS[0], f.ogonS[1] * (1 - m)] } : { ...f, glad: [1, 1] }; };
+
 // Varje figurs [ansikte, pose, dx, dy] vid avsnittstid E (dx, dy flyttar gruppen; poserna tar figurens egen rigg).
 function lage(n, F, E) {
-  const L = F.L, P = o => ({ ...L.POSE0, ...o }), takt = (E - B0) / (2 * SLAG);   // dansa: ett gung per två slag
+  const L = F.L, P = o => ({ ...L.POSE0, ...o });
   const tittaUpp = E >= 199.0 && E < 207.8, magen = E >= 207.8 && E < 212.4, hej = E >= HEJ;
   if (hej) {   // tittar på båten som kör in, sedan på tittaren och vinkar en i taget (riggens vink, kit.js), öppna ögon
-    const u = Math.max(0, E - VINK0[n]), k = 1 - del(VINK0[n] - 0.5, VINK0[n], E), fran = HAV_MITT[n];
+    const u = Math.max(0, E - VINK0[n]), k = 1 - del(VINK0[n] - 0.5, VINK0[n], E), medBat = n === 'fia' ? batX(E) - 880 : 0, fran = [HAV_MITT[n][0] + medBat, HAV_MITT[n][1]];   // Fia följer med båten in, ovanför flaggan: täcker aldrig Disa
     if (n === 'fia') { const [, p] = L.ROR.flaxa(E), [f2, p2] = tittaPa(L.param('glad'), p, fran, BATFACE(), k);
-      const w = 1 - mjuk((E - FIA_HAV[0]) / (FIA_HAV[1] - FIA_HAV[0]));   // in uppifrån vänster i en mjuk båge
-    return [f2, p2, -380 * w, -560 * w + 40 * Math.sin(Math.PI * (1 - w)) + 12 * Math.sin(E * 2.4) - 34 * Math.sin(Math.PI * kl(u / 0.9)) - 22 * Math.sin(Math.PI * kl((u - 0.9) / 0.9))]; }   // svävar, två små lyft
+      return [f2, p2, medBat, 12 * Math.sin(E * 2.4) - 34 * Math.sin(Math.PI * kl(u / 0.9)) - 22 * Math.sin(Math.PI * kl((u - 0.9) / 0.9))]; }   // svävar, två små lyft
     const [f2, p2] = tittaPa(L.param('glad'), P(vink(u, 6, { bas: 60, amp: 15 })), fran, BATFACE(), k);
     return [f2, p2, 0, 7 * Math.sin(E * 2.1)];   // Agda guppar på vågorna
   }
-  if (magen) { const p = { ...L.blandaPose('neutral', 'magen', 1), luta: 3 * Math.sin(Math.PI * (E - B0) / (2 * SLAG)) };
-    // "som en fin apelsin!": alla tittar upp på apelsinen i bågen och ler stort
-    const k = del(209.7, 210.2, E), [f2, p2] = tittaPa(L.blanda('glad', 'jatteglad', k * 0.6), p, MITT[n], [IKON_X[3], ikonY(IKON_X[3])], k);
+  if (magen) { const p = { ...dans(n, L, E, 0.7)[1], ...(n === 'fia' ? {} : (({ armar, fram, klapp }) => ({ armar, fram, klapp, vink: 0 }))(L.blandaPose('neutral', 'magen', 1))) };   // samma steg, händerna på magen
+    // "som en fin apelsin!": alla tittar upp på apelsinen i bågen med öppna ögon och ler sedan stort (hela uttrycket, aldrig halvvägs: då syns dubbla ögon)
+    const k = del(209.7, 210.2, E), [f2, p2] = tittaPa(L.blanda('glad', 'jatteglad', E < 211 ? 0 : 1), p, MITT[n], [IKON_X[3], ikonY(IKON_X[3])], k);
     return [f2, p2, 0, 0]; }
   const ek = E >= 187.3 && E < 199.0 ? eko(E) : null;
   const ogla = u => { const a = mjuk(kl(u / (4 * SLAG))) * 2 * Math.PI, [, p] = L.ROR.flaxa(E);   // ögla på fyra slag, aldrig vänd
     return [L.param('glad'), p, -65 * Math.sin(a), -65 + 65 * Math.cos(a)]; };
   if (ek && ek[0] === n) {   // ekots drag (punkt 3), öppna ögon
     const u = ek[1];
-    if (n === 'gurra') { const [, p] = L.ROR.hoppa(u * 2.08); return [L.param('glad'), p, 0, 0]; }
+    if (n === 'gurra') return [L.param('jatteglad'), hopp(L, E), 0, 0];
     if (n === 'fia') return ogla(u);
-    if (n === 'agda') { const [, p] = L.ROR.klappa(((u + 0.5) % 1.5) + 0.5); return [L.param('glad'), p, 0, 0]; }
+    if (n === 'agda') return [L.param('glad'), klapp(L, E), 0, 0];
     const k = del(0, 0.4, u) * (1 - del(EKO_D - 0.45, EKO_D, u)), fi = 2 * Math.PI * slagFas(E);   // Disa: hurra, studsar på slaget
-    return [L.param('glad'), P({ armar: [100 * k, 100 * k], strack: 0.03 * k, oron: [-6 * k, -6 * k], lyft: -14 * k * (1 - Math.cos(fi)) / 2 }), 0, 0];
+    return [L.param('glad'), P({ armar: [58 * k, 58 * k], vink: k, strack: 0.03 * k, oron: [-6 * k, -6 * k], lyft: -14 * k * (1 - Math.cos(fi)) / 2 }), 0, 0];
   }
   if (ek) {   // de andra gungar lugnt och tittar på den som dansar
-    const p0 = n === 'fia' ? L.ROR.flaxa(E)[1] : { ...P({}), luta: 2 * Math.sin(E * 2) };
+    const p0 = dans(n, L, E, 0.6)[1];
     const [f, p] = tittaPa(L.param('glad'), p0, MITT[n], MITT[ek[0]]); return [f, p, 0, 0];
   }
   if (n === 'fia') {
     if (E < 185.4 && E >= 182.6) return ogla(E - 182.8);   // solot 182.8–185.1, sedan svävar hon
-    const [f0, p0] = L.ROR.flaxa(E), [f, p] = tittaUpp ? [L.param('forvanad'), p0] : ogon(n, L, f0, p0, E);
+    const [f0, p0] = dans(n, L, E, tittaUpp ? 0.5 : 1), [f, p] = tittaUpp ? [L.param('forvanad'), p0] : ogon(n, L, f0, p0, E);
     return [f, { ...p, upp: tittaUpp ? -1 : (p.upp || 0) }, 0, 0];
   }
   if (n === 'gurra' && E < GURRA_IN[1]) {   // två hopp in från vänster, saktar in mot landningen, tittar på tittaren
@@ -186,18 +200,14 @@ function lage(n, F, E) {
     return [L.param('jatteglad'), P({ armar: [50, 50] }), (1 - x) * 900, -360 * Math.sin(Math.PI * u)]; }
   const solo = { gurra: [180.2, 182.6], agda: [184.8, 187.3] }[n];
   if (solo && E >= solo[0] && E < solo[1]) {
-    if (n === 'gurra') { const [f, p] = L.ROR.hoppa((E - solo[0]) * 2.08); return [f, p, 0, 0]; }   // ett hopp per två slag
-    const [, p] = L.ROR.klappa(((E - solo[0] + 0.5) % 1.5) + 0.5); return [L.param('glad'), p, 0, 0];   // klapp på slagen, öppna ögon (punkt 14)
+    if (n === 'gurra') return [L.param('jatteglad'), hopp(L, E), 0, 0];   // ett hopp per två slag
+    return [L.param('glad'), klapp(L, E), 0, 0];   // klapp på slagen, öppna ögon (punkt 14)
   }
-  // dansar (i solot för någon annan: lugnt gung). Riggens dansa tonas ut till stillastående var 4:e sekund och har ett ryck
-  // (hoppet på sjätte studsen), så här används bara mittdelen (T 1–2, full styrka) som en jämn slinga, och studsen är mjuk
-  // (1 − cos) i stället för |sin| (Sanna 2026-11-26 "improve dino dancing more smooth").
-  const fas = ((takt % 1) + 1) % 1, [f, p0] = L.ROR.dansa(1 + fas), fi = 2 * Math.PI * fas;
-  const p = { ...p0, lyft: -12 * (1 - Math.cos(2 * fi)) / 2, strack: 0.02 * (1 - Math.cos(2 * fi)) / 2 };
+  const [f, p] = dans(n, L, E);   // i solot för någon annan: mindre steg
   const iSolo = E >= 180.2 && E < 187.3;
   if (tittaUpp) { const k = del(199.0, 199.6, E); return [L.blanda('forvanad', 'glad', del(199.6, 200.2, E)), { ...p, armar: p.armar.map(a => a * (1 - k)), upp: -k }, 0, 0]; }
   if (iSolo) { const s = SOLIST(E), mal = s === 'fia' ? [MITT.fia[0] - 65 * Math.sin(2 * Math.PI * mjuk(kl((E - 182.8) / (4 * SLAG)))), MITT.fia[1] - 65 + 65 * Math.cos(2 * Math.PI * mjuk(kl((E - 182.8) / (4 * SLAG))))] : MITT[s];
-    return [...tittaPa(L.param('glad'), { ...P({}), luta: 2 * Math.sin(E * 2) }, MITT[n], mal, del(180.2, 180.6, E)), 0, 0]; }   // tittar på den som dansar
+    return [...tittaPa(L.param('glad'), dans(n, L, E, 0.6)[1], MITT[n], mal, del(180.2, 180.6, E)), 0, 0]; }   // tittar på den som dansar
   if (E >= GURRA_IN[0] && E < GURRA_IN[1] + 0.3 && n !== 'gurra') {   // Disa och Agda tittar på grodan som skuttar in
     const k = del(GURRA_IN[0], GURRA_IN[0] + 0.4, E) * (1 - del(GURRA_IN[1], GURRA_IN[1] + 0.3, E)), [f2, p2] = ogon(n, L, f, p, E);
     return [...tittaPa(f2, p2, MITT[n], [MITT.gurra[0] - 500 * (1 - del(GURRA_IN[0], GURRA_IN[1], E)), MITT.gurra[1]], k), 0, 0]; }
@@ -337,7 +347,7 @@ function rita(t) {
   E_nu = E;
   for (const [n, F] of Object.entries(FIG)) {
     F.g.style.display = syns(n, E) ? '' : 'none'; if (!syns(n, E)) continue;
-    const [f0, p, dx, dy] = lageMjuk(n, F, E), f = hav ? f0 : reaktion(n, F.L, f0, E);
+    const [f0, p, dx, dy] = lageMjuk(n, F, E), f = rentOga(hav ? f0 : reaktion(n, F.L, f0, E));
     const [hx, hy, hs] = hav ? HAV[n] : [F.x, F.y, 1], [lx, ly] = hav ? [0, 0] : listaDy(n, E);
     F.g.setAttribute('transform', `translate(${(hx + dx + lx).toFixed(1)} ${(hy + dy + ly).toFixed(1)}) scale(${hs})`);
     F.L.rita(F.fig, F.blinka(f, E), p);
@@ -350,7 +360,7 @@ function rita(t) {
   if (E >= HEJ) {   // Disa i båten: kör in, tittar framåt, sedan på tittaren och vinkar med vänster arm (vinkV, kit.js), öppna ögon
     const u = Math.max(0, E - VINK0.disa), k = del(VINK0.disa - 0.5, VINK0.disa, E), fart = 1 - del(BAT_IN[1] - 0.8, BAT_IN[1] + 0.4, E);
     const p = { ...BAT.L.POSE0, ...vinkV(u, 7.5, { bas: 62 }) }, f = BAT.L.param('glad');
-    batRita(BAT, E, { x: batX(E) / BAT_S, y: BAT_Y / BAT_S, s: batX(E) / BAT_S, fart: 0.2 + 0.8 * fart, f: { ...f, titt: [10 * (1 - k), 0] }, p });
+    batRita(BAT, E, { x: batX(E) / BAT_S, y: BAT_Y / BAT_S, s: batX(E) / BAT_S, fart: 0.2 + 0.8 * fart, f: { ...f, titt: [10 * (1 - k), 0] }, p, liv: 0.6 });
   }
   const [cx, cy, z] = kamAt(E); kamera(cx, cy, z, E);
   symbol(E);

@@ -94,15 +94,29 @@ async function batBygg(parent) {
   return B;
 }
 
+// Liv (Sanna 28/11 "much better, can we apply this fluid motion to dino in rest of clip too"): discots dans för Disa sittande i båten,
+// ovanpå skottets egen pose: tyngden gungar åt sidan på varje slag, kroppen sjunker mjukt på slaget, huvudet följer lite efter,
+// svansen och lediga armar sist. k 0–1 styr hur mycket (1 refrängen, ca 0,5 när hon pekar eller tittar, ca 0,15 ledsen: bara andning).
+// Armar i pekande, vinkning, klapp och grepp (över 14°, vink, fram) rörs inte, så att handen träffar det den ska.
+const livAt = (T, E) => { let k = T[0][1]; for (const [a, v] of T) k = lerp(k, v, del(a - 0.3, a + 0.5, E)); return k; };   // [[avsnittstid, k], …], glider mellan
+function batLiv(p, E, k) {
+  if (!k) return p;
+  const x = (E - 61.3) / SLAG, gung = u => Math.sin(Math.PI / 2 * Math.cos(Math.PI * u)), s = gung(x), e = gung(x - 0.22), ee = gung(x - 0.4), ner = (1 + Math.cos(2 * Math.PI * x)) / 2;
+  const ledig = i => (1 - kl(p.vink || 0)) * (1 - kl(p.fram[i])) * (1 - mjuk((Math.abs(p.armar[i]) - 4) / 10));   // 1 = armen hänger, 0 = används; mjukt däremellan
+  return { ...p, x: (p.x || 0) + 14 * k * s, luta: (p.luta || 0) + 3.2 * k * s, strack: (p.strack || 0) + k * (0.012 - 0.034 * ner), bred: (p.bred || 0) + 0.016 * k * ner,
+    rikt: (p.rikt || 0) + 0.1 * k * e, upp: (p.upp || 0) + 0.12 * k * (0.5 - ner), svans: (p.svans || 0) + 7 * k * ee,
+    armar: p.armar.map((a, i) => a + 7 * k * ee * (i ? -1 : 1) * ledig(i)) };
+}
+
 // x, y: var skrovets botten mitt ligger (vattenlinjen). s: hur långt båten kört (skummet och flaggan), fart 0–1, hopp px uppåt.
-function batRita(B, t, { x = 960, y = 760, s = 0, fart = 1, hopp = 0, f, p, fl = 1, blink = true }) {
+function batRita(B, t, { x = 960, y = 760, s = 0, fart = 1, hopp = 0, f, p, fl = 1, blink = true, liv = 0 }) {
   const gung = Math.sin(t * 2.2) * 5 * (0.4 + 0.6 * fart) - hopp, lut = Math.sin(t * 1.7) * 1.2;
   B.g.setAttribute('transform', `translate(${(x - BW / 2).toFixed(1)} ${(y - BH + gung).toFixed(1)}) rotate(${lut.toFixed(2)} ${BW / 2} ${BH - 20})`);
   const v = Math.sin(t * 6) * 10 * (0.5 + 0.5 * fart) * fl;   // fl > 1: fladdrar extra ("och flaggan med!")
   B.flagga.setAttribute('d', `M60 -170 Q0 ${-160 + v} -70 ${-130 + v * 0.6} Q0 ${-110 + v} 60 -90Z`);   // fladdrar bakåt, båten kör åt höger
   let d = ''; for (let x0 = 90 * BS; x0 <= 820 * BS; x0 += 15) d += `${d ? ' L' : 'M'}${x0.toFixed(0)} ${(BH - 8 + Math.sin(x0 / 30 + t * 4) * 3).toFixed(1)}`;
   B.vag.setAttribute('d', d); B.vag.setAttribute('stroke-dashoffset', (s * 0.85).toFixed(1)); B.vag.setAttribute('opacity', (0.25 + 0.6 * fart).toFixed(2));
-  B.L.rita(B.fig, blink ? B.blinka(f, t) : f, p);   // inga rörelsestreck när hon vinkar (Sanna 2026-11-26)
+  B.L.rita(B.fig, blink ? B.blinka(f, t) : f, batLiv(p, t, liv));   // inga rörelsestreck när hon vinkar (Sanna 2026-11-26)
 }
 // En punkt i båtens koordinater → scenens (utan gungningen, räcker för att sikta).
 const batPunkt = (x, y, [lx, ly]) => [x - BW / 2 + lx, y - BH + ly];

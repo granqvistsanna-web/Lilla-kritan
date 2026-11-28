@@ -261,13 +261,16 @@ function rundRing(E) {
       stroke-dasharray="${k.toFixed(3)} 1" opacity="${(0.85 * o).toFixed(2)}" transform="rotate(-100 ${cx.toFixed(1)} ${cy.toFixed(1)})" filter="url(#kritring)"/>`; }).join('');
 }
 
+// hur mycket Disa gungar i takten (batLiv, kit.js): stilla när tassen ritar ringarna (11b), nästan stilla när hon skakar på huvudet, bara andning när hon är ledsen
+const LIV = [[119.4, 0.6], [125.2, 0], [128.2, 0.4], [129.3, 0.15], [130.4, 0.4], [131.5, 0.15], [132.4, 0.5], [138.0, 0.2], [142.6, 0.12], [154.3, 0.3], [156.6, 0.6],
+  [158.0, 0.8], [160.0, 0.6], [164.4, 0.4], [166.8, 0.6], [168.2, 0.9]];
 function rita(t) {
   if (!B || !A?.fig) return;
   const E = E0 + t;
   $('vagor').innerHTML = vagor(E);
   const [[df, dp], [af, ap]] = lage(E);
   const blink = skott(S, E).tl > 0.4;   // ingen blinkning precis efter ett klipp (QA 2026-11-27: halvslutna ögon vid 2:05.67 såg ut som en övertoning)
-  batRita(B, E, { x: batX(E), y: B_Y, s: E * 140, fart: batFart(E), f: df, p: dp, blink });
+  batRita(B, E, { x: batX(E), y: B_Y, s: E * 140, fart: batFart(E), f: df, p: dp, blink, liv: livAt(LIV, E) });
   const [x, y, vatten, sk0, off = 110] = agdaPlats(E);
   const sk = sk0 ?? agdaSkala(y);
   A.g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sk.toFixed(3)})`);
@@ -278,7 +281,7 @@ function rita(t) {
   if (E >= RUND[0] - 0.5 && E < RUND[2] + 2) {   // ringens mitt: handen i grundposen (utan cirkeln)
     const p0 = { ...rundPose(RUND[0] + 0.001), armY: 0, armar: [46, 0] }; B.L.rita(B.fig, df, p0);
     const q = punkt($('fram'), B.fig.querySelector('.arm-l'), 1024 - DHAND[0], DHAND[1]); RUND_C = [q.x, q.y + 18];
-    batRita(B, E, { x: batX(E), y: B_Y, s: E * 140, fart: batFart(E), f: df, p: dp, blink }); }
+    batRita(B, E, { x: batX(E), y: B_Y, s: E * 140, fart: batFart(E), f: df, p: dp, blink, liv: livAt(LIV, E) }); }
   fram(E);
   const ks = skott(S, E), [cx, cy, z] = typeof ks.s[2] === 'function' ? ks.s[2](ks.tl) : ks.s[2]; kamera(cx, cy, z, E);
   orangesvep(E < 140 ? (E - 118.6) / 1.6 : (E - 169.8) / 1.6);   // in från sjön, och ut till discot (klippet 170.6)
