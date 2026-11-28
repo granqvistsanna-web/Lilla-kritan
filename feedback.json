@@ -12973,9 +12973,10 @@
   "sec": -1,
   "tags": [],
   "note": "GÖRA (Claude): efter Godkänn: sätt ihop film/, gör miniatyr, mät om kapitlen.",
-  "fixed": false,
+  "fixed": true,
   "at": 2,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795902872932
  },
  "attgora-T-grisen-1": {
   "ep": "T-grisen",
