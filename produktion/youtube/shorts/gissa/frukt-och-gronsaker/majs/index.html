@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – majskolv</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script>
+// Frukt och grönsaker: en majskolv. Först två gröna blad (en blomma?), sedan den gula kolven mellan dem (en banan?),
+// och frågan kommer före raderna och kärnorna som avslöjar majsen. Sist hoppar kolven ut åt höger.
+// Ljud: svar.m4a och saga.m4a i den här mappen (ElevenLabs), ljudet i assets/ljud/effekter/hopp-mjuk/.
+const { sick, FARG: F } = gissa;
+gissa.kor({
+  rost: 4, svar: 'En majskolv!', saga: 'Majskolven hoppar.', lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'rader',
+  en: { svar: 'A corn cob!', saga: 'The corn cob hops.', latText: 'Hop' },
+  liv: { typ: 'ga', ben: [], studs: 20, takt: 2.0, vagga: 3, sek: 4.5 },
+  streck: [
+    ['blad1', 'M575 1238 C505 1150 445 1010 442 845 C440 790 450 748 466 726 C505 810 562 955 600 1120 L608 1238 Z', F.svart, 14, 1.3],
+    ['blad1farg', sick(444, 610, 728, 1240, 22), F.gron, 24, 0.8, 'blad1'],
+    ['blad2', 'M625 1238 C695 1150 755 1010 758 845 C760 790 750 748 734 726 C695 810 638 955 600 1120 L592 1238 Z', F.svart, 14, 1.3],
+    ['blad2farg', sick(592, 756, 728, 1240, 22), F.gron, 24, 0.8, 'blad2'],
+    ['kolv', 'M600 700 C562 762 548 900 556 1050 C562 1150 576 1212 600 1232 C624 1212 638 1150 644 1050 C652 900 638 762 600 700 Z', F.svart, 16, 1.6],
+    ['gul', sick(552, 648, 702, 1234, 20), F.gul, 26, 0.9, 'kolv'],
+    ['rader', 'M584 725 C576 860 576 1010 586 1175 M616 725 C624 860 624 1010 614 1175', F.brun, 9, 0.8],
+    ['karnor', 'M570 790 C590 806 610 806 630 790 M564 880 C590 898 610 898 636 880 M562 970 C590 988 610 988 638 970 M566 1060 C590 1076 610 1076 634 1060 M574 1145 C592 1160 608 1160 626 1145', F.brun, 9, 0.9],
+  ],
+});
+</script>

@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – päron</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script>
+// Frukt och grönsaker: ett grönt päron. Först en rund grön kula (ett äpple? en boll?), och frågan kommer
+// före den smala halsen som avslöjar päronet. Sist studsar päronet och rullar ut åt höger, som äpplet i årstiderna.
+// Ljud: svar.m4a och saga.m4a i den här mappen (ElevenLabs), ljudet i assets/ljud/effekter/studs/ och rull/.
+const { spiral, sick, FARG: F } = gissa;
+gissa.kor({
+  rost: 1, svar: 'Ett päron!', saga: 'Päronet är gott.', lat: 'studs', latText: 'Duns', fragaFore: 'hals',
+  en: { svar: 'A pear!', saga: 'The pear is yummy.', latText: 'Thud' },
+  liv: { typ: 'studsa', mitt: [600, 1045], radie: 200, ljud: 'rull', bana: [
+    [0.8, 0, 'studs', 70],   // ett litet skutt på stället
+    [2.8, 1100, null, 0],    // rullar ut åt höger
+  ] },
+  streck: [
+    ['kropp', 'M600 858 C500 838 398 925 392 1045 C386 1165 480 1242 600 1242 C720 1242 814 1165 808 1045 C802 925 700 838 600 858 Z', F.svart, 16, 1.8],
+    ['gron', sick(392, 808, 850, 1242), F.gron, 30, 1.4, 'kropp'],
+    ['glans', spiral(495, 1010, 38), '#B9DBA0', 12, 0.4],
+    ['hals', 'M512 872 C538 800 552 728 564 666 C572 636 628 636 636 666 C648 728 662 800 688 872', F.svart, 14, 0.9],
+    ['halsfarg', sick(514, 688, 640, 874, 18), F.gron, 22, 0.6, 'hals'],
+    ['stjalk', 'M600 662 C596 632 592 606 584 586', F.brun, 14, 0.4],
+    ['blad', 'M614 654 C642 592 692 548 752 532 C748 602 692 652 614 654 Z', F.svart, 12, 0.8],
+    ['bladfarg', sick(612, 754, 530, 656, 16), F.gron, 18, 0.5, 'blad'],
+  ],
+});
+</script>

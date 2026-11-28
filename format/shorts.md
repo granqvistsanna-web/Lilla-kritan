@@ -98,6 +98,14 @@ En enda rörelse, som den riktiga saken gör. Samma regel som i avsnitten: urkli
 | igelkott | nosar och tultar lugnt ut |
 | ekorre | prasslar och skuttar ut |
 
+| Frukt och grönsaker | Blir levande |
+|---|---|
+| päron | studsar en gång och rullar ut åt höger |
+| paprika | hoppar ut åt höger |
+| broccoli | hoppar ut åt höger |
+| majskolv | hoppar ut åt höger |
+| ananas | skuttar ut åt höger |
+
 ## Godnattsagan
 
 Telefonen blir en bilderbok. Varje **sida** är en stillbild med en kort rad text. **En inläst röst berättar** (en tagning per sida), och texten står kvar i bild så att en förälder kan läsa med eller läsa själv med ljudet av. En liten sak rör sig långsamt och en mjuk instrumental slinga ligger under. Sist släcks ljuset och bilden tonas till svart.

@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – broccoli</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script>
+// Frukt och grönsaker: en broccoli. Först en stam och en grön molnkrona (ett träd!), och frågan kommer före de små
+// mörka bukettsnirklarna som avslöjar broccolin. Sist hoppar den ut åt höger.
+// Ljud: svar.m4a och saga.m4a i den här mappen (ElevenLabs), ljudet i assets/ljud/effekter/hopp-mjuk/.
+const { spiral, sick, FARG: F } = gissa;
+gissa.kor({
+  rost: 3, svar: 'En broccoli!', saga: 'Broccolin ser ut som ett träd.', lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'buketter',
+  en: { svar: 'A broccoli!', saga: 'The broccoli looks like a tree.', latText: 'Hop' },
+  liv: { typ: 'ga', ben: [], studs: 18, takt: 1.8, vagga: 4, sek: 4.5 },
+  streck: [
+    ['stam', 'M568 1240 C572 1130 580 1050 564 965 C554 922 548 892 542 870 L658 870 C652 892 646 922 636 965 C620 1050 628 1130 632 1240 Z', F.svart, 14, 1.2],
+    ['stamfarg', sick(544, 658, 868, 1242, 20), '#B9DBA0', 22, 0.8, 'stam'],
+    ['krona', 'M600 662 C545 640 478 658 450 712 C402 726 388 792 412 840 C396 896 432 952 492 962 C514 1000 572 1012 612 988 C660 1014 728 1000 748 956 C804 942 824 878 796 832 C816 778 782 718 722 712 C698 668 648 648 600 662 Z', F.svart, 16, 1.9],
+    ['gron', sick(392, 822, 644, 1012), F.gron, 30, 1.4, 'krona'],
+    ['buketter', spiral(505, 795, 26, 2.0) + ' ' + spiral(625, 758, 30, 2.0) + ' ' + spiral(715, 825, 24, 2.0) + ' ' + spiral(560, 898, 22, 2.0) + ' ' + spiral(675, 905, 26, 2.0), '#2E7D32', 10, 1.0],
+  ],
+});
+</script>

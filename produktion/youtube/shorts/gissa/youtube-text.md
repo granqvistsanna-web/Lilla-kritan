@@ -61,6 +61,18 @@ Filmerna ligger i `export/9x12/gissa-<ord>.mp4` (1080×1440). Bara svenska än: 
 | igelkott | 🦔 | `Kritan ritar en brun kulle med en spetsig nos och korta ben … vad blir det? Gissa i pausen och se igelkotten nosa och tulta iväg!` | `The crayon draws a brown hill with a pointy nose and four short legs … what can it be? Guess in the pause, sniff with the hedgehog and watch it toddle away!` |
 | ekorre | 🐿️ | `Kritan ritar en orange kropp och ett runt huvud med små öron … vad blir det? Gissa i pausen och se ekorren skutta iväg!` | `The crayon draws an orange body, a round head and two little ears … what can it be? Guess in the pause and watch the squirrel skip away!` |
 
+## Frukt och grönsaker · Fruit and Vegetables
+
+Filmerna ligger i `frukt-och-gronsaker/<ord>/<ord>-staende.mp4` (1080×1920). Bara svenska än. Spellista `Gissa teckningen – Frukt och grönsaker` (engelska `Guess the Drawing – Fruit and Vegetables`). Lite svårare gissningar: det som ritas före frågan pekar åt fel håll.
+
+| Short | Emoji | Svenska | English |
+|---|---|---|---|
+| paron | 🍐 | `Kritan ritar en rund grön kula … vad blir det? Gissa i pausen, och se den lilla frukten studsa och rulla iväg!` | `The crayon draws a round green ball … what can it be? Guess in the pause, and watch the little fruit bounce and roll away!` |
+| paprika | 🫑 | `Kritan ritar en rund röd kropp med skåror … vad blir det? Gissa i pausen, och hoppa med när den hoppar iväg!` | `The crayon draws a round red body with grooves … what can it be? Guess in the pause, and hop along as it hops away!` |
+| broccoli | 🥦 | `Kritan ritar en stam och ett grönt moln … vad blir det? Gissa i pausen, och se det lilla trädet hoppa iväg!` | `The crayon draws a trunk and a green cloud … what can it be? Guess in the pause, and watch the little tree hop away!` |
+| majs | 🌽 | `Kritan ritar två gröna blad och något gult emellan … vad blir det? Gissa i pausen, och se den gula hoppa iväg!` | `The crayon draws two green leaves and something yellow in between … what can it be? Guess in the pause, and watch it hop away!` |
+| ananas | 🍍 | `Kritan ritar en gul oval med bruna rutor … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a yellow oval with brown squares … what can it be? Guess in the pause, and watch it skip away!` |
+
 ## Uppladdade
 
 | Short | Språk | Länk | Datum |

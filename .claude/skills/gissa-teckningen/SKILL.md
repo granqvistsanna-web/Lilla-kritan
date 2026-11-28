@@ -153,6 +153,14 @@ Save as `assets/ljud/musik/gissa-bad.m4a`. At 100 BPM a bar is 2.4 s: bar 1 is t
 | äpple | `apple-studs` ✓ | one bounce, rolls out | `studsa` ✓, `rull` ✓ |
 | löv | `prassel-lov` ✓ | sails down and out in calm swings | `falla` ✓ built (2026-11-28) |
 
+| Frukt och grönsaker (2026-11-28) | `lat` | Comes alive | `liv` |
+|---|---|---|---|
+| päron | `studs` ✓ | one bounce, rolls out | `studsa` ✓, `rull` ✓ |
+| paprika | `hopp-mjuk` ✓ | hops out | `ga` ✓, `ben: []`, `studs: 22` |
+| broccoli | `hopp-mjuk` ✓ | hops out | `ga` ✓, `ben: []`, `studs: 18` |
+| majskolv | `hopp-mjuk` ✓ | hops out | `ga` ✓, `ben: []`, `studs: 20` |
+| ananas | `hopp-mjuk` ✓ | skips out | `skutta` ✓, `ben: []`, `hopp: 5` |
+
 **Existing image first (årstiderna, 2026-11-28):** when the thing already has a cut-out in `assets/rekvisita/`, skip the Flow tracing and draw *on the image*: `const R = gissa.ruta(w, h, alphaBbox, hojd)` places the picture (`bild: { fil, x: R.x, y: R.y, skala: R.skala }`) and `R.pa(d)` moves a path written in the image's own px into the drawing, so the drawing lands exactly on the picture. Fills: `R.pa(sick(x0, x1, y0, y1, R.steg))`; points: `R.P(x, y)`; eyes and pivots in the 1024 box: `R.i1024(x, y)`. Props with a `*-kontur.json` (kritan-ritar) give the outline (`K.d`) and detail strokes (`K.detaljer`) for free (`<script type="module">` and `await fetch`). Reference: `arstider/`.
 
 **Letter sticker (bokstäverna A–E, 2026-11-28):** `bokstav: { tecken: 'A', ljud: '<ABC letter voice>' }` slaps the letter up as an empty sticker in the corner after the saga line; the crayon flies there and draws the letter stroke by stroke (`RITB` = 1.2 s, the tip follows `klistermarke`'s `ut.spets`), then the letter (top left in 9:16, top right in 16:9; `verktyg/klistermarke.js` with its `MARKE_BOKSTAVER`, so load `kritan-ritar.js` and `klistermarke.js`), says the letter, and fades with the thing. It is a deliberate exception to "no text in the picture" (`format/shorts.md`). Reference: `bokstaver/`. Every Gissa Short can also be rendered 16:9 with `render.mjs <dir> --liggande`.

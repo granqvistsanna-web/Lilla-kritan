@@ -252,3 +252,19 @@ Fem Shorts i `bokstaver/`, toppvalet per bokstav ur `plan-abc-a-e.md`. Efter sag
 | `bokstaver/cykelhjalm` (C) | `[happy] En cykelhjälm!` | `[warm] Hjälmen sitter på huvudet.` | `lampa-klick` / skuttar ut (`ga`) |
 | `bokstaver/drake` (D) | `[happy] En drake!` | `[warm] Draken flyger.` | `sus` / `flyga` |
 | `bokstaver/eka` (E) | `[happy] En eka!` | `[warm] Ekan guppar på vattnet.` | `plask` / `flyta`, `vagor` |
+
+## Frukt och grönsaker (2026-11-28)
+
+Fem Shorts i `frukt-och-gronsaker/`, lite svårare gissningar: ordningen leder åt fel håll (päronets kula ser ut som ett äpple, broccolin som ett träd, majsens blad som en blomma). Tecknade helt i kod, inga urklipp. Alla ljudeffekter finns redan (`studs`, `rull`, `hopp-mjuk`). Malin, Eleven v3, samma inställningar som ovan. Sparas som `svar.m4a` och `saga.m4a` i Shortens mapp.
+
+Sagoraderna varierar: smak, färg, en lekfull iakttagelse, en handling (som glassens *"Glassen är god."*), så att inte alla handlar om rörelsen.
+
+| Short | `svar.m4a` | `saga.m4a` | Lätet / livet |
+|---|---|---|---|
+| `frukt-och-gronsaker/paron` | `[happy] Ett päron!` | `[warm] Päronet är gott.` | `studs` / `studsa`, `rull` |
+| `frukt-och-gronsaker/paprika` | `[happy] En paprika!` | `[warm] Paprikan är röd.` | `hopp-mjuk` / hoppar ut (`ga`) |
+| `frukt-och-gronsaker/broccoli` | `[happy] En broccoli!` | `[playful] Broccolin ser ut som ett träd.` | `hopp-mjuk` / hoppar ut (`ga`) |
+| `frukt-och-gronsaker/majs` | `[happy] En majskolv!` | `[playful] Majskolven hoppar.` | `hopp-mjuk` / hoppar ut (`ga`) |
+| `frukt-och-gronsaker/ananas` | `[happy] En ananas!` | `[warm] Ananasen är söt.` | `hopp-mjuk` / skuttar ut (`skutta`) |
+
+Engelska (`en/svar.m4a`, `en/saga.m4a`): `A pear!` / `The pear is yummy.`, `A bell pepper!` / `The pepper is red.`, `A broccoli!` / `The broccoli looks like a tree.`, `A corn cob!` / `The corn cob hops.`, `A pineapple!` / `The pineapple is sweet.`
