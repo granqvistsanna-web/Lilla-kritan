@@ -11717,9 +11717,10 @@
   "sec": 153,
   "tags": [],
   "note": "better rig and walking for frog",
-  "fixed": false,
+  "fixed": true,
   "at": 1795804168746,
-  "render": "2026-11-27 19:12 (Runda 7: grodan badar och simmar ett varv, plaskar; grodan bygger sandslottet (spaden, hinken vänds, två torn, hela slottet). Tagning 4 inne. --snabb)"
+  "render": "2026-11-27 19:12 (Runda 7: grodan badar och simmar ett varv, plaskar; grodan bygger sandslottet (spaden, hinken vänds, två torn, hela slottet). Tagning 4 inne. --snabb)",
+  "fixedAt": 1795891783683
  },
  "hlgmym80w9mwzbgice": {
   "ep": "062",
