@@ -2141,5 +2141,12 @@
   "file": "produktion/youtube/shorts/gissa/bokstaver/badanka/badanka-liggande.mp4",
   "status": "granska",
   "name": "Gissa teckningen B – badanka (liggande)"
+ },
+ "gissa-paron": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-paron-1128-1947.mp4",
+  "duration": 21.5,
+  "rendered": "2026-11-28 19:47 (Nytt tema: frukt och grönsaker)",
+  "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/paron/paron-staende.mp4",
+  "status": "granska"
  }
 }
