@@ -2042,5 +2042,13 @@
   "file": "produktion/youtube/shorts/gissa/bokstaver/drake/drake-liggande.mp4",
   "status": "granska",
   "name": "Gissa D Draken 16:9"
+ },
+ "GB-e": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/GB-e-1128-1833.mp4",
+  "duration": 28.0,
+  "rendered": "2026-11-28 18:33 (flaggan vajar på slutet)",
+  "file": "produktion/youtube/shorts/gissa/bokstaver/eka/eka-staende.mp4",
+  "status": "granska",
+  "name": "Gissa E Ekan"
  }
 }
