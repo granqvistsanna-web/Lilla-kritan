@@ -1681,11 +1681,11 @@
   "name": "Mix 5: Sjung, pussla och gissa"
  },
  "J20": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J20-1127-1817.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J20-1128-2137.mp4",
   "duration": 180.4,
-  "rendered": "2026-11-27 18:17 (Slutrendering 27/11: scenen från molnet (1080p), introt slutrenderat, fran 8.8 med förspelet, pallen flyttad åt vänster så att kaninen och pandan kliver upp utan foten framför pallen. qa-film.sh ren, täta bilder runt pallen och borsten kollade.)",
+  "rendered": "2026-11-28 21:37 (28/11: ljusa ramen runt bilden i kattens munnärbilder borta (bara de två bitarna omrenderade))",
   "file": "produktion/youtube/shorts/jul/17-borsta-borsta-jul/17-borsta-borsta-jul.mp4",
-  "status": "schemalagd",
+  "status": "granska",
   "name": "Borsta, borsta jul",
   "publish": "2026-12-20 05:00",
   "youtube": "https://youtu.be/syIyaqX8UeQ"
