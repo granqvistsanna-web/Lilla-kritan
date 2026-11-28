@@ -12347,9 +12347,10 @@
   "sec": 61,
   "tags": [],
   "note": "make toothbrush obvisly too small",
-  "fixed": false,
+  "fixed": true,
   "at": 1795874490255,
-  "render": "2026-11-28 14:36 (Feedback 28/11 omgång 2: blåbären mindre och runda bakom borsten, mindre mugg och tub, öronen utan flik (ny vridpunkt), kameran lite upp. Förhandsvisning (--snabb).)"
+  "render": "2026-11-28 14:36 (Feedback 28/11 omgång 2: blåbären mindre och runda bakom borsten, mindre mugg och tub, öronen utan flik (ny vridpunkt), kameran lite upp. Förhandsvisning (--snabb).)",
+  "fixedAt": 1795875376398
  },
  "vjwij4ffb9mx0hb1oj": {
   "ep": "055",
@@ -12357,9 +12358,10 @@
   "sec": 62,
   "tags": [],
   "note": "and cuo too",
-  "fixed": false,
+  "fixed": true,
   "at": 1795874496067,
-  "render": "2026-11-28 14:36 (Feedback 28/11 omgång 2: blåbären mindre och runda bakom borsten, mindre mugg och tub, öronen utan flik (ny vridpunkt), kameran lite upp. Förhandsvisning (--snabb).)"
+  "render": "2026-11-28 14:36 (Feedback 28/11 omgång 2: blåbären mindre och runda bakom borsten, mindre mugg och tub, öronen utan flik (ny vridpunkt), kameran lite upp. Förhandsvisning (--snabb).)",
+  "fixedAt": 1795875376398
  },
  "gzetklm3a6mx0hb9qg": {
   "ep": "055",
@@ -12367,9 +12369,10 @@
   "sec": 62,
   "tags": [],
   "note": "fix sink tap looks clipped at top",
-  "fixed": false,
+  "fixed": true,
   "at": 1795874506504,
-  "render": "2026-11-28 14:36 (Feedback 28/11 omgång 2: blåbären mindre och runda bakom borsten, mindre mugg och tub, öronen utan flik (ny vridpunkt), kameran lite upp. Förhandsvisning (--snabb).)"
+  "render": "2026-11-28 14:36 (Feedback 28/11 omgång 2: blåbären mindre och runda bakom borsten, mindre mugg och tub, öronen utan flik (ny vridpunkt), kameran lite upp. Förhandsvisning (--snabb).)",
+  "fixedAt": 1795875376398
  },
  "uks1m156b3mx0hbh6c": {
   "ep": "055",
@@ -12377,9 +12380,10 @@
   "sec": 60,
   "tags": [],
   "note": "ears look broken here",
-  "fixed": false,
+  "fixed": true,
   "at": 1795874516148,
-  "render": "2026-11-28 14:36 (Feedback 28/11 omgång 2: blåbären mindre och runda bakom borsten, mindre mugg och tub, öronen utan flik (ny vridpunkt), kameran lite upp. Förhandsvisning (--snabb).)"
+  "render": "2026-11-28 14:36 (Feedback 28/11 omgång 2: blåbären mindre och runda bakom borsten, mindre mugg och tub, öronen utan flik (ny vridpunkt), kameran lite upp. Förhandsvisning (--snabb).)",
+  "fixedAt": 1795875376398
  },
  "m8t5vkyzgmmx0hccg7": {
   "ep": "055",
@@ -12387,9 +12391,10 @@
   "sec": 101,
   "tags": [],
   "note": "scenes are a bit flshy and jagged here",
-  "fixed": false,
+  "fixed": true,
   "at": 1795874556679,
-  "render": "2026-11-28 14:36 (Feedback 28/11 omgång 2: blåbären mindre och runda bakom borsten, mindre mugg och tub, öronen utan flik (ny vridpunkt), kameran lite upp. Förhandsvisning (--snabb).)"
+  "render": "2026-11-28 14:36 (Feedback 28/11 omgång 2: blåbären mindre och runda bakom borsten, mindre mugg och tub, öronen utan flik (ny vridpunkt), kameran lite upp. Förhandsvisning (--snabb).)",
+  "fixedAt": 1795875376398
  },
  "up1c3gkpd0mx0gosiz": {
   "ep": "060",
