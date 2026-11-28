@@ -1,0 +1,75 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Kritans bok-miniatyren (Sanna 2026-11-28 valde skiss E3, "just the season", för alla årstider; serien får flera avsnitt per årstid):
+     årstidens himmel och mark, årstidens märke uppe till vänster, avsnittets hjälte stor och glad till höger (klippt ur dess uttryck.html
+     med verktyg/figur-klipp.mjs), titeln "Kritans bok" litet i en vit etikett och årstiden stort (Sanna: "think about clear title").
+     Ingen längd (korta avsnitt). Skisserna: avsnitt/062-sommaren-i-boken/thumbnail/skiss/ (enkel.html).
+     Rendera: node verktyg/miniatyr-bok-render.mjs [id …] → <ut>/miniatyr-bok.png. ?id=062 visar en ensam, utan id alla i full storlek och i 168 px. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=block">
+<style>
+  body { margin: 0; background: #e6e6e6; font-family: Fredoka, sans-serif; }
+  .rad { display: flex; gap: 28px; align-items: flex-start; padding: 20px; }
+  .liten { width: 168px; height: 94.5px; overflow: hidden; border-radius: 6px; flex: none; }
+  .liten .m { transform: scale(.13125); transform-origin: 0 0; }
+  .m { width: 1280px; height: 720px; position: relative; overflow: hidden; flex: none; }
+  .abs { position: absolute; }
+  .mark { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; border-top: 8px solid #fff; }
+  .hjalte, .sak { position: absolute; filter: drop-shadow(0 10px 14px rgba(0,0,0,.25)); }
+  .marke { position: absolute; left: 60px; top: 40px; width: 300px; height: 300px; }
+  .marke img, .marke svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0,0,0,.18)); }
+  .titel { position: absolute; left: 50px; top: 310px; color: #fff; }
+  .titel b { display: block; font-weight: 700; font-size: 172px; line-height: .95; }
+  .serie { display: inline-block; font-size: 52px; font-weight: 600; padding: 6px 26px 10px; border-radius: 40px; background: #fff; margin: 0 0 6px 8px; }
+</style>
+<body>
+<template id="solansikte"><svg viewBox="0 0 1024 1024"><g transform="translate(511 512) scale(1.36) translate(-433 -434)">
+  <ellipse cx="305" cy="484" rx="42" ry="28" fill="rgba(236,92,96,.55)"/><ellipse cx="561" cy="484" rx="42" ry="28" fill="rgba(236,92,96,.55)"/>
+  <ellipse cx="355" cy="404" rx="24" ry="32" fill="#3A2414"/><ellipse cx="511" cy="404" rx="24" ry="32" fill="#3A2414"/>
+  <circle cx="363" cy="392" r="9" fill="#fff"/><circle cx="519" cy="392" r="9" fill="#fff"/>
+  <path d="M384 491 A62 62 0 0 0 482 491" fill="none" stroke="#3A2414" stroke-width="16" stroke-linecap="round"/></g></svg></template>
+<div id="ut"></div>
+<script>
+  // årstiderna: himmel (två toner, ljusast uppe till höger), mark, titelns skugga, etikettens text (pärmens färg), märket
+  const ARSTID = {
+    sommar: { ord: 'Sommar', himmel: ['#7FD0FA', '#3FAAE8'], mark: '#5DBB4A', skugga: 'rgba(20,70,120,.55)', serie: '#C24A1E',   // pärmen #E8683A
+              marke: '/assets/bakgrunder/sjon-saker/sol-orange.png', ansikte: true },   // vårens och sommarens sol med ansiktet (som i filmen)
+    host:   { ord: 'Höst', himmel: ['#A9DCE3', '#5AA6B8'], mark: '#C9712E', skugga: 'rgba(20,70,80,.55)', serie: '#8A5A34',        // blågrön himmel så att den orange räven syns
+              marke: '/assets/rekvisita/lov/cut/lov-orange.png', vrid: -18 },
+    vinter: { ord: 'Vinter', himmel: ['#B9E2FA', '#5E9FD8'], mark: '#F4F8FF', skugga: 'rgba(30,60,120,.55)', serie: '#3F7FC4',
+              marke: '/assets/rekvisita/snoflinga/cut/snoflinga.png' },
+    var:    { ord: 'Vår', himmel: ['#A6E0F7', '#56B8E8'], mark: '#7CCB5A', skugga: 'rgba(20,80,110,.55)', serie: '#3D8A35',          // pärmen #4FA845
+              marke: '/assets/rekvisita/tulpan-gul/cut/tulpan-gul.png' },
+  };
+  // avsnitten: hjälten ur thumbnail/hjalte-klipp.png, hojd i px (fötterna vid botten 665), x = hjältens mitt.
+  // Flera avsnitt per årstid skiljs åt av hjälten, posen och avsnittets sak (sak: bild, h höjd, x mitt, y nederkant, vrid, fram = framför hjälten) bredvid hjälten.
+  const BOK = [
+    { id: '062', arstid: 'sommar', ut: 'avsnitt/062-sommaren-i-boken/thumbnail', hojd: 560, x: 970,
+      sak: { bild: '/assets/rekvisita/glass-rosa/cut/glass-rosa.png', h: 210, x: 775, y: 500, vrid: -12, fram: 1 } },
+    { id: '063', arstid: 'host',   ut: 'avsnitt/063-hosten-i-boken/thumbnail',   hojd: 570, x: 970 },
+    { id: '064', arstid: 'vinter', ut: 'avsnitt/064-vintern-i-boken/thumbnail',  hojd: 580, x: 970 },
+    { id: '065', arstid: 'var',    ut: 'avsnitt/065-varen-i-boken/thumbnail',    hojd: 560, x: 970 },
+  ];
+  // ?exempel: påhittade sommaravsnitt bredvid 062, bara för att visa hur serien ser ut (renderas inte)
+  const SKISS = '/avsnitt/062-sommaren-i-boken/thumbnail/skiss/exempel';
+  const EXEMPEL = [
+    { id: 'ex-sand', arstid: 'sommar', hjalte: `${SKISS}/grisen.png`, hojd: 540, x: 930,
+      sak: { bild: '/assets/rekvisita/sandslott/cut/sandslott.png', h: 190, x: 1150, y: 705, fram: 1 } },
+    { id: 'ex-bad', arstid: 'sommar', hjalte: `${SKISS}/ankan.png`, hojd: 520, x: 990,
+      sak: { bild: '/assets/rekvisita/badring/cut/badring.png', h: 170, x: 985, y: 610, vrid: -6, fram: 1 } },
+  ];
+  const ny = r => { const a = ARSTID[r.arstid], m = document.createElement('div'); m.className = 'm';
+    m.style.background = `radial-gradient(circle at 75% 25%, ${a.himmel[0]}, ${a.himmel[1]} 70%)`;
+    m.innerHTML = `<div class="mark" style="background:${a.mark}"></div>
+      <div class="marke" style="transform:rotate(${a.vrid || 0}deg)"><img src="${a.marke}"></div>
+      ${r.sak ? `<img class="sak" src="${r.sak.bild}" style="height:${r.sak.h}px;bottom:${720 - r.sak.y}px;left:${r.sak.x}px;transform:translateX(-50%) rotate(${r.sak.vrid || 0}deg);z-index:${r.sak.fram ? 1 : 0}">` : ''}
+      <img class="hjalte" src="${r.hjalte || `/${r.ut}/hjalte-klipp.png`}" style="height:${r.hojd}px;bottom:${720 - 665}px;left:${r.x}px;transform:translateX(-50%)">
+      <div class="titel" style="text-shadow:0 5px 0 ${a.skugga}"><span class="serie" style="color:${a.serie}">Kritans bok</span><b>${a.ord}</b></div>`;
+    if (a.ansikte) m.querySelector('.marke').append(document.getElementById('solansikte').content.cloneNode(true));
+    return m; };
+  window.BOK = BOK;
+  const q = new URLSearchParams(location.search), id = q.get('id'), ut = document.getElementById('ut');
+  const lista = q.has('exempel') ? [BOK[0], ...EXEMPEL] : BOK;
+  if (id) { document.body.style.background = 'none'; ut.append(ny(lista.find(r => r.id === id))); }
+  else for (const r of lista) { const d = document.createElement('div'); d.className = 'rad'; const l = document.createElement('div'); l.className = 'liten'; l.append(ny(r)); d.append(ny(r), l); ut.append(d); }
+  document.fonts.load('700 100px Fredoka', 'Kritans bok Sommar Höst Vinter Vår').then(() => document.body.dataset.klar = 1);
+</script>
