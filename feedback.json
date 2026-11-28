@@ -13390,9 +13390,10 @@
   "sec": 14,
   "tags": [],
   "note": "vo clipped a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1795873731121,
-  "render": "2026-11-28 13:58"
+  "render": "2026-11-28 13:58",
+  "fixedAt": 1795899113308
  },
  "rpw8twckmjmx0ifs6s": {
   "ep": "065",
@@ -13400,9 +13401,10 @@
   "sec": 40,
   "tags": [],
   "note": "the word vår a bit clipped here",
-  "fixed": false,
+  "fixed": true,
   "at": 1795876396660,
-  "render": "2026-11-28 15:05"
+  "render": "2026-11-28 15:05",
+  "fixedAt": 1795899113308
  },
  "jpzlkghjg7mx0u7nhl": {
   "ep": "065",
@@ -13410,9 +13412,10 @@
   "sec": 7,
   "tags": [],
   "note": "first no flowers then, so logic is better. now the flowers with knopp show but then go away and kritan ritar a tulip. that makes no sese. maybe no flowers then draw a flower with knopp and then slå ut? what do you think?",
-  "fixed": false,
+  "fixed": true,
   "at": 1795896172713,
-  "render": "2026-11-28 18:32"
+  "render": "2026-11-28 18:32",
+  "fixedAt": 1795899113308
  },
  "tbgesb6nr8mx0u84uv": {
   "ep": "065",
@@ -13420,9 +13423,10 @@
   "sec": 12,
   "tags": [],
   "note": "VO clipped here on kritan ri (CUT) tar",
-  "fixed": false,
+  "fixed": true,
   "at": 1795896195223,
-  "render": "2026-11-28 18:32"
+  "render": "2026-11-28 18:32",
+  "fixedAt": 1795899113308
  },
  "3wmjj9hkermx0u8dl8": {
   "ep": "065",
@@ -13430,9 +13434,10 @@
   "sec": 24,
   "tags": [],
   "note": "smaller sparkles",
-  "fixed": false,
+  "fixed": true,
   "at": 1795896206540,
-  "render": "2026-11-28 18:32"
+  "render": "2026-11-28 18:32",
+  "fixedAt": 1795899113308
  },
  "b4x5vl7eqvmx0u8ony": {
   "ep": "065",
@@ -13440,9 +13445,10 @@
   "sec": 30,
   "tags": [],
   "note": "mouse walk in like the rule says.",
-  "fixed": false,
+  "fixed": true,
   "at": 1795896220894,
-  "render": "2026-11-28 18:32"
+  "render": "2026-11-28 18:32",
+  "fixedAt": 1795899113308
  },
  "cd7xve9k18mx0u96pu": {
   "ep": "065",
@@ -13450,9 +13456,10 @@
   "sec": -1,
   "tags": [],
   "note": "polish shadows",
-  "fixed": false,
+  "fixed": true,
   "at": 1795896244290,
-  "render": "2026-11-28 18:32"
+  "render": "2026-11-28 18:32",
+  "fixedAt": 1795899113308
  },
  "9w8rjuh5m7mx0u9rka": {
   "ep": "065",
@@ -13460,9 +13467,10 @@
   "sec": 49,
   "tags": [],
   "note": "can transition to hängande blomma be better somehow",
-  "fixed": false,
+  "fixed": true,
   "at": 1795896271306,
-  "render": "2026-11-28 18:32"
+  "render": "2026-11-28 18:32",
+  "fixedAt": 1795899113308
  },
  "3b506nz907mx0uak8c": {
   "ep": "065",
@@ -13470,9 +13478,10 @@
   "sec": 167,
   "tags": [],
   "note": "polish nyckelpiga",
-  "fixed": false,
+  "fixed": true,
   "at": 1795896308460,
-  "render": "2026-11-28 18:32"
+  "render": "2026-11-28 18:32",
+  "fixedAt": 1795899113308
  },
  "vu5by7f8pgmx0uaqxr": {
   "ep": "065",
@@ -13480,9 +13489,10 @@
   "sec": 173,
   "tags": [],
   "note": "smaller butterfly",
-  "fixed": false,
+  "fixed": true,
   "at": 1795896317151,
-  "render": "2026-11-28 18:32"
+  "render": "2026-11-28 18:32",
+  "fixedAt": 1795899113308
  },
  "ck756r5awmmx0ubbrn": {
   "ep": "065",
@@ -13490,9 +13500,10 @@
   "sec": 229,
   "tags": [],
   "note": "bigger tree in bg",
-  "fixed": false,
+  "fixed": true,
   "at": 1795896344147,
-  "render": "2026-11-28 18:32"
+  "render": "2026-11-28 18:32",
+  "fixedAt": 1795899113308
  },
  "xxq80f2rkjmx0uhcus": {
   "ep": "055",
