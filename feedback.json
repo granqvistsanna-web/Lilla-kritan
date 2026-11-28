@@ -12566,5 +12566,85 @@
   "at": 1795881905862,
   "render": "2026-11-28 16:58 (runda 9: grodan bär hinken till sanden och gräver fyra skopor, spaden framför hinken, sandslottsbilden lägre och framifrån, solen blinkar och skuttar, svag doft när grodan luktar på blommorna; plus runda 8 (stenar, träd, blommor, fjäril, buske))",
   "fixedAt": 1795886411969
+ },
+ "1l5man4wycmx0bxpu9": {
+  "ep": "006",
+  "time": "1:55",
+  "sec": 115,
+  "tags": [],
+  "note": "improve bird animation flyaround and look happy",
+  "fixed": false,
+  "at": 1795865476113,
+  "render": "2026-11-28 06:40"
+ },
+ "2su65ji5xsmx0by6hb": {
+  "ep": "006",
+  "time": "2:05",
+  "sec": 125,
+  "tags": [],
+  "note": "close up zoom on apelsin in basket",
+  "fixed": false,
+  "at": 1795865497679,
+  "render": "2026-11-28 06:40"
+ },
+ "sfyzpf8r0lmx0byt4l": {
+  "ep": "006",
+  "time": "2:25",
+  "sec": 145,
+  "tags": [],
+  "note": "slight animation to waves on oceon",
+  "fixed": false,
+  "at": 1795865527029,
+  "render": "2026-11-28 06:40"
+ },
+ "0ast4hrd8gmx0bz52o": {
+  "ep": "006",
+  "time": "2:31",
+  "sec": 151,
+  "tags": [],
+  "note": "thinking face",
+  "fixed": false,
+  "at": 1795865542512,
+  "render": "2026-11-28 06:40"
+ },
+ "il6dfim72umx0bzxe4": {
+  "ep": "006",
+  "time": "2:58",
+  "sec": 178,
+  "tags": [],
+  "note": "better frog entrance",
+  "fixed": false,
+  "at": 1795865579212,
+  "render": "2026-11-28 06:40"
+ },
+ "tit5buuovvmx0c08ft": {
+  "ep": "006",
+  "time": "3:05",
+  "sec": 185,
+  "tags": [],
+  "note": "better entrance of fia",
+  "fixed": false,
+  "at": 1795865593529,
+  "render": "2026-11-28 06:40"
+ },
+ "6w5wmvovipmx0c0rl3": {
+  "ep": "006",
+  "time": "3:22",
+  "sec": 202,
+  "tags": [],
+  "note": "on words no animals just word in center like red song",
+  "fixed": false,
+  "at": 1795865618343,
+  "render": "2026-11-28 06:40"
+ },
+ "ac74ud9y3jmx0c1cf2": {
+  "ep": "006",
+  "time": "3:32",
+  "sec": 212,
+  "tags": [],
+  "note": "better transition from dino on boat, and change to oceon",
+  "fixed": false,
+  "at": 1795865645342,
+  "render": "2026-11-28 06:40"
  }
 }
