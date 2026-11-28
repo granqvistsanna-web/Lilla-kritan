@@ -4,3 +4,4 @@
 61-grodan-svettas  [gently] Grodan svettas. Oj då!
 62-for-varmt  [curious] Är det för varmt nu?
 63-nagot-svalkande  [warmly] Det vore skönt med något svalkande!
+# runda 8 (Sanna 28/11): 60 utgår ("oj is too dramatic"); 61 används utan "Oj då!" som 64-grodan-svettas (klippt, ingen ny tagning)

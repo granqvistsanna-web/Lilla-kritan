@@ -75,6 +75,9 @@ export const ROST = [
   ['61-grodan-svettas', 2.48, 'Grodan svettas. Oj då!'],
   ['62-for-varmt', 1.20, 'Är det för varmt nu?'],
   ['63-nagot-svalkande', 2.03, 'Det vore skönt med något svalkande!'],
+  // runda 8 (Sanna 28/11, 0:44 "oj is too dramatic", 0:53 "maybe just remove oj nu blev det lite varmt"): 60 utgår, och 61 utan "Oj då!"
+  // (klippt i pausen vid 1,33 s ur 61-grodan-svettas.m4a, originalet orört)
+  ['64-grodan-svettas', 1.45, 'Grodan svettas.'],
 ];
 export const L = n => ROST[n - 1][1];
 
@@ -105,21 +108,19 @@ export const RADER = [
     bild: 'Grodan står på bladet (kortet fälldes upp med boken). Grodan vinkar', ljudtext: 'pop, kvak (hej)', s: { vy: 'halv', groda: 'uppe', vink: true } },
   { id: '05b', d: 0.2 + L(8) + SVAR + L(9) + 0.8, plats: 'Grodans blad, halvbild', malin: [[8, 0.2], [9, 0.2 + L(8) + SVAR]], ljud: [G('groda-fortjust-1', 0.2 + L(8) + 0.2)],
     bild: 'Grodan tittar runt och sedan på oss. Pausen: glatt kvak', ljudtext: 'kvak-dubbel (förtjust)', s: { vink: false } },
-  // värmen i tre steg (Sanna 28/11): skönt i solen → lite varmt (värmestreck) → grodan svettas (svettdroppar, fläktar sig) → något svalkande
+  // värmen (Sanna 28/11, runda 8 utan "Oj!"): skönt i solen → grodan svettas (värmestreck, ljuset hett) (svettdroppar, fläktar sig) → något svalkande
   { id: '06', d: 0.6 + L(58) + SVAR + L(59) + 0.8, plats: 'Grodans blad, halvbild', malin: [[58, 0.6], [59, 0.6 + L(58) + SVAR]], ljud: [['tindra/tindra-2', 0.2], G('groda-mysig-suck-3', 0.6 + L(58) + 0.2)],
     bild: 'Grodan tittar upp mot solen, ljuset blir varmare. Pausen: grodan blundar och suckar mysigt, solen värmer gott', ljudtext: 'tindra svagt, mus-suck (mysig)', s: { vy: 'halv-sol' } },
-  { id: '06b', d: 0.6 + L(60) + 1.4, plats: 'Grodan, närbild', malin: [[60, 0.6]], ljud: [G('oj-oj-1', 0.6 + L(60) + 0.2)],
-    bild: 'Ljuset blir hett och orange. Grodan slår upp ögonen, förvånad; värmestreck börjar stiga över huvudet, kinderna blir röda', ljudtext: 'oj-oj (förvånad)', s: { vy: 'nara' } },
-  { id: '07', d: 0.6 + L(61) + 1.6, plats: 'Grodan, närbild', malin: [[61, 0.6]], ljud: [G('groda-mysig-suck-2', 0.6 + L(61) + 0.2)],
-    bild: 'Svettdroppar rinner från pannan, fler värmestreck. Grodan torkar pannan och fläktar sig med handen, suckar', ljudtext: 'gran-suck (puh)', s: {} },
+  { id: '07', d: 1.2 + L(64) + 1.6, plats: 'Grodan, närbild', malin: [[64, 1.2]], ljud: [G('groda-mysig-suck-2', 1.2 + L(64) + 0.2)],
+    bild: 'Ljuset blir varmt och orange, värmestreck stiger, kinderna blir röda. Svettdroppar rinner från pannan, fler värmestreck. Grodan torkar pannan och fläktar sig med handen, suckar', ljudtext: 'gran-suck (puh)', s: { vy: 'nara' } },
   { id: '07b', d: 0.2 + L(62) + SVAR + L(63) + 0.8, plats: 'Grodan, närbild', malin: [[62, 0.2], [63, 0.2 + L(62) + SVAR]], ljud: [G('groda-nyfiken-1', 0.2 + L(62) + 0.2)],
     bild: 'Grodan tittar på oss. Pausen: trött kvak och en nick. Sedan tittar hon runt efter något svalt', ljudtext: 'kvak (trött)', s: {} },
 
   // --- Glassen ---
   { id: '08', d: 0.4 + L(14) + 3.0, plats: 'Gräset vid dammen, nära', malin: [[14, 0.4]], ljud: [['krita-ritar/krita-ritar-1', 0.2]],
     bild: 'Kritan ritar en glass på gräset bredvid grodan: konturen, skarven, två våffelstreck. Gisspaus 3 s', ljudtext: 'kritan ritar', s: { vy: 'glass', glass: 'kontur', kritan: true } },
-  { id: '09', d: 0.6 + L(15) + 1.2, plats: 'Gräset vid dammen, nära', malin: [[15, 0.6]], ljud: [['glitter/glitter-1', 0.1], ['pop/pop-2', 0.85], G('groda-fortjust-2', 0.6 + L(15) + 0.2)],
-    bild: 'Glassen fylls i, kortet fälls upp. Grodan ser den, stora glada ögon', ljudtext: 'glitter, pop, kvak-dubbel (förtjust)', s: { glass: 'kort', kritan: false } },
+  { id: '09', d: 0.6 + L(15) + 1.2, plats: 'Gräset vid dammen, nära', malin: [[15, 0.6]], ljud: [['glitter/glitter-1', 0.1], G('groda-fortjust-2', 0.6 + L(15) + 0.2)],   // runda 8: inget pop, glassen fälls inte upp längre
+    bild: 'Glassen fylls i och står där kritan ritade den. Grodan ser den, stora glada ögon', ljudtext: 'glitter, pop, kvak-dubbel (förtjust)', s: { glass: 'kort', kritan: false } },
   { id: '10', d: 0.3 + L(16) + 1.2, plats: 'Grodan, närbild', malin: [[16, 0.3]], ljud: [G('groda-prat-1', 0.3 + L(16) + 0.2)],
     bild: 'Grodan nickar', ljudtext: 'kvak (glad)', s: { vy: 'nara' } },
   { id: '11', d: 0.6 + L(17) + 0.8, plats: 'Grodans blad, halvbild', malin: [[17, 0.6]], ljud: [['swoosh/swoosh-1', 0.1], ['slick/slick-1', 0.6 + 2.1]],
@@ -184,9 +185,9 @@ export const RADER = [
   { id: '22f', d: 0.4 + L(56) + 1.0, plats: 'Sandhörnet, halvbild', malin: [[56, 0.4]], ljud: [['grav/grav-1', 0.25], ['sand/sand-3', 0.5], ['swoosh/swoosh-1', 0.8], ['hink-dunk/hink-dunk-1', 1.7], ['pop/pop-2', 0.4 + L(56) - 0.2]],
     bild: 'En skopa till, hinken vänds på andra sidan om mitten, och på "lyft!" står torn två kvar', ljudtext: 'gräv, sand, swoosh, hink-dunk, pop', s: { vy: 'bygge' } },
   { id: '22g', d: 0.4 + L(57) + 0.4 + L(36) + 1.6, plats: 'Sandhörnet, halvbild', malin: [[57, 0.4], [36, 0.4 + L(57) + 0.4]],
-    ljud: [['glimt/glimt-1', 0.45], ['glimt/glimt-2', 0.4 + L(57) * 0.5], ['pop/pop-3', 0.4 + L(57) + 0.4 + 1.0], ['tindra/tindra-2', 0.4 + L(57) + 0.4 + 1.2],
+    ljud: [['glimt/glimt-1', 0.45], ['glimt/glimt-2', 0.4 + L(57) * 0.5], ['swoosh/swoosh-1', 0.4 + L(57) + 0.4 - 0.05], ['pop/pop-3', 0.4 + L(57) + 0.4 + 0.9], ['tindra/tindra-2', 0.4 + L(57) + 0.4 + 1.2],
       ['swoosh/swoosh-1', 0.4 + L(57) + 0.4 + 1.45], ['klapp/klapp-1', 0.4 + L(57) + 0.4 + 2.6], G('groda-fniss-2', 0.4 + L(57) + 0.4 + 3.2)],   // spaden i hinken, sedan klappen (QA 28/11 F5)
-    bild: 'Tornen glimtar på "ett" och "två". Hela slottet reser sig på "sandslott", sedan lägger grodan spaden i hinken (swoosh) och klappar', ljudtext: 'glimt ×2, pop och tindra på "sandslott", klapp, olle-fniss', s: { slott: true } },
+    bild: 'Tornen (vanliga hinktorn) glimtar på "ett" och "två". Kritan flyger in, knackar på högen och i ett puff blir den ett sandslott på "sandslott", sedan lägger grodan spaden i hinken (swoosh) och klappar', ljudtext: 'glimt ×2, pop och tindra på "sandslott", klapp, olle-fniss', s: { slott: true } },
   { id: '23', d: 0.2 + L(37) + 1.4, plats: 'Grodan, närbild', malin: [[37, 0.2]], ljud: [G('groda-fortjust-2', 0.2 + L(37) + 0.2)],
     bild: 'Grodan tittar på oss. Pausen: glatt kvak, nick', ljudtext: 'kvak-dubbel (förtjust)', s: { vy: 'nara3' } },
   { id: '24', d: 0.5 + L(38) + 1.4, plats: 'Uppslaget, halvbild', malin: [[38, 0.5]], ljud: [['glimt/glimt-2', 0.5 + 1.2], G('groda-hejda-1', 0.5 + L(38) + 0.2)],

@@ -25,7 +25,7 @@ Alla rörelser börjar före Malins replik (0,4–0,8 s in eller när de har lan
 | Boken öppnas | som prov 2: pärmen slås upp till stående (0,9 s) med himlen på insidan, alla kort fälls upp tätt efter varandra (ca 0,8 s), grodans kort ligger kvar nedfällt. `prassel-tyg` |
 | Kameran glider in | en lång, lugn glidning från bordet in i boken (ca 4 s), sedan klipp |
 | Kritan ritar på himlen | kritan (liten, utan ansikte, via `verktyg/kritan-ritar.js`) ritar solens kontur på himlen: cirkeln och strålarna, 2–6 detaljstreck mätta ur bilden. Gisspaus 3 s, kritan svajar. Solen fylls i inifrån, `glitter`, och ljuset blir varmare |
-| Kritan ritar på sidan | samma, en glass på gräset bredvid dammen: strutens kontur, rutmönstret som två streck, kulan. Gisspaus 3 s. Teckningen fylls i, och kortet fälls upp med ett `pop` |
+| Kritan ritar på sidan | samma, en glass på gräset bredvid dammen: strutens kontur, rutmönstret som två streck, kulan. Gisspaus 3 s. Teckningen fylls i och glassen står där kritan ritade den (runda 8: ingen uppfällning) |
 | Grodans kort fälls upp | som de andra korten, med en liten efterstudsning, `pop`. Grodan står på sitt näckrosblad |
 | Varm | ljuset blir varmare (gradering), grodan tittar upp mot solen (`rikt` uppåt), kinderna rosigare, en lugn suck med axlarna nedåt. Inget svettigt eller ledset |
 | Glassen i handen | glassen glider i en båge till handen och är ca en tredjedel av grodans höjd (`GS` 0,75). Tassen ritas framför struten, armen får en mörkare kritkant (receptets "hålla en sak") |
@@ -35,7 +35,7 @@ Alla rörelser börjar före Malins replik (0,4–0,8 s in eller när de har lan
 | Hopp … plask | grodan hukar, ett lugnt hopp i en båge ut i dammen. **På ordet "plask"** landar hon mitt i vattnet och sjunker ner till axlarna (bad 4), vattnet stänker och ringar sig, `plask`. Droppar faller på grodan, som blundar glatt |
 | Badar | hon simmar ett varv (helbild, simtagen syns över ytan) och plaskar med händerna på *"Plask, plask, plask!"*; upp ur vattnet i själva hoppet upp på bladet |
 | Blommorna | fyra enskilda blommor (röd, gul, lila, rosa) står vid stranden från början. De skimrar svagt när barnet letar, tydligt på *"Ja, där är blommorna!"*, och varje blomma studsar på sitt färgord. Grodans ansikte och blommorna är i samma bild |
-| Sandslottet | grodan tar spaden ur hinken, fyller hinken, vänder den över sandhögen och lyfter på *"lyft!"* (två torn). Hela slottet reser sig **på ordet** "sandslott", grodan lägger spaden i hinken och klappar. Grodan vänder sig mot det (riktningsposen, figuren speglas aldrig) |
+| Sandslottet | grodan tar spaden ur hinken, fyller hinken, vänder den över sandhögen och lyfter på *"lyft!"* (två vanliga hinktorn). Kritan flyger in, knackar på högen och i ett puff blir den ett sandslott **på ordet** "sandslott", grodan lägger spaden i hinken och klappar. Grodan vänder sig mot det (riktningsposen, figuren speglas aldrig) |
 | Luktar | grodan lutar sig mot blommorna, blundar, en lugn suck |
 | Vinkar | armen bakom kroppen, snett ut förbi kanten, hela armen syns |
 | Boken stängs | kameran glider ut till bordet (1,5 s) medan korten fälls ner (grodan först, det som reste sig sist ligger underst), sedan slås pärmen igen (0,7 s) och den stängda boken står kvar mitt i bild ca 1 s med en svag push in. Ersätter kritirisen (Öppet 2) |
@@ -58,11 +58,10 @@ Lilla Kritans logotyp 1 s, sedan skrivbordet med den stängda boken. Inget kort 
 | 05 | Halvbild, grodans kort fälls upp på sitt blad. Grodan vinkar | Hej, grodan! Hej, hej! | `pop`, kvak hej |
 | 05b ✱ | Samma, grodan tittar runt och sedan på oss. **Pausen:** glatt kvak | Hur är det, grodan? *(paus: glatt kvak)* Jaså, du tycker om sommaren! | förtjust kvak |
 | 06 ✱ | Halvbild, grodan tittar upp mot solen, ljuset blir varmare. **Pausen:** grodan blundar och suckar mysigt | Är det skönt i solen, grodan? *(paus: mysig suck)* Mmm, solen värmer så gott. | `tindra` svagt, mysig suck |
-| 06b | Närbild, ljuset blir hett och orange. Grodan slår upp ögonen, två värmestreck stiger, kinderna blir röda | Oj! Nu blev det lite varmt. | oj-oj (förvånad) |
-| 07 | Närbild, svettdroppar rinner från pannan, fyra värmestreck. Grodan torkar pannan och fläktar sig | Grodan svettas. Oj då! | suck (puh) |
+| 07 | Närbild, ljuset blir varmt och orange, värmestreck stiger, kinderna rodnar. Svettdroppar rinner från pannan. Grodan torkar pannan och fläktar sig | Grodan svettas. | suck (puh) |
 | 07b ✱ | Samma, grodan tittar på oss. **Pausen:** trött kvak och en nick, sedan tittar hon bort mot gräset | Är det för varmt nu? *(paus: trött kvak)* Det vore skönt med något svalkande! | trött kvak |
 | 08 | Kritan kommer in och ritar en glass på gräset bredvid grodan (nära bild), svajar | Titta! Kritan ritar något. *(gisspaus 3 s)* | `krita-ritar` |
-| 09 | Glassen fylls i, kortet fälls upp. Grodan ser den, stora glada ögon (kawaii) | En glass! Varsågod, grodan. | `glitter`, `pop`, förtjust kvak |
+| 09 | Glassen fylls i och står kvar. Grodan ser den, stora glada ögon (kawaii) | En glass! Varsågod, grodan. | `glitter`, förtjust kvak |
 | 10 | Närbild, grodan nickar | Tack, kritan! | glatt kvak |
 | 11 | Halvbild: glassen glider till grodans hand. Grodan smakar, en bit av kulan är borta på *"Mums"* | Grodan smakar på glassen. Mums! | `swoosh` mjukt, `slick` |
 | 11b ✱ | Närbild, grodan blundar glatt. **Pausen:** mysigt kvak | Är glassen kall och god? *(paus: mysigt kvak)* Mmm, kall glass när det är varmt! | mysig suck |
@@ -105,8 +104,7 @@ Malin – Professional Swedish Narration, Eleven v3, stability 0,5, similarity 0
 [happy] Jaså, du tycker om sommaren!
 [warmly] Är det skönt i solen, grodan?
 [happy sigh] Mmm, solen värmer så gott.
-[surprised] Oj! Nu blev det lite varmt.
-[gently] Grodan svettas. Oj då!
+[gently] Grodan svettas.
 [curious] Är det för varmt nu?
 [warmly] Det vore skönt med något svalkande!
 [happy] Titta! Kritan ritar något.
@@ -265,3 +263,5 @@ Nya repliker (ElevenLabs v3, Natural):
 Båda tillsammans gör filmen ca 35 s längre (2:48 → ca 3:25). Ingen ny musik.
 
 **Värmen i tre steg (Sanna 2026-11-28):** *"make the summer heat impact feel bigger … skönt i solen, oj nu blev det lite varmt, grodan svettas, oj då, det vore skönt med något svalkande"*. Raderna 06–07b är omskrivna: skönt (bara varmt ljus, grodan blundar), lite varmt (ljuset blir hett och orange, två värmestreck), svettas (fyra streck, svett, fläktar sig), något svalkande (grodan tittar bort mot gräset, sedan ritar kritan glassen). Det heta ljuset svalnar när grodan plaskar i dammen. Replikerna 10, 11, 12 och 13 används inte längre. Nya repliker 58–63 i `rost-5.txt` (tagning 5, inspelad 2026-11-28, `produktion/ljud-original/roster/062/malin-tagning-5.mp3`).
+
+**Runda 8 (Sanna 2026-11-28):** *"oj is too dramatic"*, *"maybe just remove oj nu blev det lite varmt"*. Rad 06b och replik 60 utgår. Replik 61 används utan "Oj då!" (`64-grodan-svettas.m4a`, klippt i pausen, ingen ny tagning). Värmen kommer nu lugnt i rad 07: varmt ljus, värmestreck och röda kinder, sedan svetten på "svettas".
