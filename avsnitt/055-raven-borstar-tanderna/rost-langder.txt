@@ -40,3 +40,11 @@
 40-vad-kul	1.29
 41-hej-da-raven	3.41
 42-vi-ses-snart	1.9
+43-jattestor	2.85
+44-for-stor	3.9
+45-en-till	1.6
+46-lagom-tandborste	2.6
+47-tack-kritan	1.04
+48-lagom-nu	1.54
+49-tre-tandborstar	3.44
+50-hej-da-tandborstarna	2.21

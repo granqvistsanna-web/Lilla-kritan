@@ -313,3 +313,26 @@ Sanna om 052–057: *"overall more reactions, close crops, character expressions
 - **Ljud:**
   - Rävens svar växlar mellan känslorna, så att två rader i rad aldrig har samma känsla (7b 3b, 8b 7c, 9 4d, 6 7c, 10 3c på det tredje kittlet).
   - Nya effekter: glas-klirr när den lilla borsten går ner i muggen, vick när den stora vickar, glimt på de blanka tänderna, och skrubb under borstningen, där borstljudet växlar mellan borsta-1 och borsta-4.
+
+## Omgång 5 (2026-11-28): för stor, sedan lagom
+
+Sanna: *"maybe kritan ritar en tandborste som är för stor och sen en tandborste som är lagom"* och *"skip the cup thing"*. Godkänd med "Yes, go ahead".
+
+- **Rad 7a–7e:** kritan ritar först en jättestor tandborste (3 × den lagom) i luften bredvid räven. Den sjunker till tassen och räven vacklar. Borsthuvudet täcker hela ansiktet när räven försöker (närbild, fniss), och räven ställer den mot väggen till vänster om handfatet, där den står kvar. Sedan ritar kritan en till: den lagom (lila), som räven borstar med.
+- **Rad 8:** Malin säger direkt *"Tack, kritan!"* (ersätter *"Ska vi säga tack?" … "Tack!"*, regeln från 27/11).
+- **Rad 9:** de tre borstarna i en bild, var och en skimrar på sitt ord.
+- **Rad 21 borttagen** (den stora får inte plats i muggen). Efter borstningen ligger den lagom borsten på läppen.
+- **Storlekar:** den lilla 0,075, muggen `MINI` 0,95, tuben normal (0,13, ligger bakom muggen), den lagom 0,243 (`STORF` 0,9), den jättestora 3 × den lagom.
+
+Nya repliker (`rost-omgang5.txt`, filerna 43–50; de gamla 18–21, 23, 37, 38 och 41 används inte längre):
+
+```
+[surprised] Oj! En jättestor tandborste!
+[laughs] Den är för stor! Den får inte plats i munnen.
+[curious] Kritan ritar en till …
+[happy] En lagom tandborste! Varsågod, räven.
+[happy] Tack, kritan!
+[curious] Är tandborsten lagom nu?
+[warmly] En liten … en jättestor … och en lagom!
+[happy] Hej då, räven! Hej då, tandborstarna!
+```

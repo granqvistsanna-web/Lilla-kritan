@@ -50,6 +50,16 @@ export const ROST = [
   ['40-vad-kul', 1.29, 'Ja, vad kul!'],
   ['41-hej-da-raven', 3.41, 'Hej då, räven! Hej då, stora tandborsten!'],
   ['42-vi-ses-snart', 1.90, 'Hej då! Vi ses snart!'],
+  // Omgång 5 (Sanna 2026-11-28): kritan ritar först en för stor tandborste, sedan en lagom; muggscenen (37–38) borttagen.
+  // 46–50 ersätter 18–21, 23 och 41 i filmen (de gamla filerna ligger kvar). Tagningen 2026-11-28 (Sannas egen, malin-omgang5.mp3), −3 dBFS.
+  ['43-jattestor', 2.85, 'Oj! En jättestor tandborste!'],
+  ['44-for-stor', 3.90, 'Den är för stor! Den får inte plats i munnen.'],
+  ['45-en-till', 1.60, 'Kritan ritar en till …'],
+  ['46-lagom-tandborste', 2.60, 'En lagom tandborste! Varsågod, räven.'],
+  ['47-tack-kritan', 1.04, 'Tack, kritan!'],
+  ['48-lagom-nu', 1.54, 'Är tandborsten lagom nu?'],
+  ['49-tre-tandborstar', 3.44, 'En liten … en jättestor … och en lagom!'],
+  ['50-hej-da-tandborstarna', 2.21, 'Hej då, räven! Hej då, tandborstarna!'],
 ];
 export const L = n => ROST[n - 1][1];
 // var räkneorden börjar i replikerna (whisper ord för ord, ../manus.md grind 3): ett borstdrag per ord, blåbären borta på "tre".
@@ -98,19 +108,25 @@ export const RADER = [
   { id: '6', d: 0.8 + L(16) + 1.2, plats: 'Badrummet, halvbild → närbild ansiktet', malin: [[16, 0.8]], ljud: [['glas-klirr/glas-klirr-1', 0.85, 0.35], RAV('7c', 1.0 + L(16))],
     bild: 'Räven lägger tillbaka den lilla borsten i muggen (bakom muggens framsida) och tittar på oss', ljudtext: 'tyst, blinkar', ansikte: 'nyfiken' },
 
-  // --- Kritan ritar en stor tandborste ---
-  { id: '7a', d: 0.3 + L(17) + 0.3 + 3.0 + 3.0, plats: 'Saken som ritas (nära)', malin: [[17, 0.3]], ljud: [['krita-ritar/krita-ritar-2', 0.6 + L(17)]],
-    bild: 'Kritan flyger in och ritar en stor tandborste i luften bredvid räven: skaftet, halsen, borstblocket (3 s). Gisspaus 3 s, kritan svajar', ljudtext: 'kritan ritar', ansikte: 'nyfiken, tittar dit' },
-  { id: '7b', d: 0.6 + L(18) + 1.0, plats: 'Samma', malin: [[18, 0.6]], ljud: [['glitter/glitter-2', 0.0], RAV('3b', 0.9 + L(18))],
-    bild: 'Den lila borsten fylls i inifrån och sjunker lugnt till rävens tass. *Varsågod*', ljudtext: 'glitter, rav-gullig-2c', ansikte: 'kawaii-ögon' },
-  { id: '8', d: 0.2 + L(19) + 2.5 + L(20) + 0.9, plats: 'Badrummet, halvbild', malin: [[19, 0.2], [20, 0.2 + L(19) + 2.5]], ljud: [RAV('2d', 0.4 + L(19) + 2.5 + L(20))],
-    bild: 'Räven med den stora borsten. Paus 2,5 s: barnet säger tack. Nickar direkt på *Tack!*', ljudtext: 'rav-gullig-2d (förtjust)', ansikte: 'nyfiken → jätteglad' },
-  { id: '8b', d: 0.6 + L(21) + SVAR + L(22) + 0.8, plats: 'Närbild ansiktet', malin: [[21, 0.6], [22, 0.6 + L(21) + SVAR]], ljud: [RAV('7c', 0.9 + L(21))],
-    bild: 'Räven håller den stora borsten framför nosen: den räcker över hela raden tänder', ljudtext: 'rav-gullig-2, nickar', ansikte: 'glad' },
+  // --- Kritan ritar en jättestor tandborste (för stor), sedan en lagom (omgång 5, Sanna 2026-11-28) ---
+  { id: '7a', d: 0.3 + L(17) + 0.3 + 3.0 + 3.0, plats: 'Saken som ritas (bred)', malin: [[17, 0.3]], ljud: [['krita-ritar/krita-ritar-2', 0.6 + L(17)]],
+    bild: 'Kritan flyger in och ritar en jättestor tandborste i luften bredvid räven, högre än räven (3 s). Gisspaus 3 s, kritan svajar', ljudtext: 'kritan ritar', ansikte: 'nyfiken, tittar dit' },
+  { id: '7b', d: 1.4 + L(43) + 1.0, plats: 'Samma', malin: [[43, 1.4]], ljud: [['glitter/glitter-2', 0.0], ['swoosh/swoosh-2', 0.9, 0.6], RAV('5', 1.7 + L(43))],
+    bild: 'Den jättestora borsten fylls i inifrån och sjunker till rävens tass; räven vacklar under den. Rörelsen först, sedan Malin', ljudtext: 'glitter, swoosh, rav-gullig-5', ansikte: 'förvånad' },
+  { id: '7c', d: 1.0 + L(44) + 2.0, plats: 'Närbild ansiktet → halvbild', malin: [[44, 1.0]], ljud: [RAVFNISS(0.4), ['vick/vick-1', 0.9 + L(44) + 0.3, 0.5]],
+    bild: 'Räven för borsthuvudet mot munnen: det täcker hela ansiktet. Fniss. Sedan ställer räven den jättestora borsten mot väggen bredvid handfatet', ljudtext: 'rav-fniss, vick när den lutas mot väggen', ansikte: 'fnissig' },
+  { id: '7d', d: 0.3 + L(45) + 0.3 + 3.0 + 1.2, plats: 'Saken som ritas (nära)', malin: [[45, 0.3]], ljud: [['krita-ritar/krita-ritar-1', 0.6 + L(45)]],
+    bild: 'Kritan flyger in igen och ritar en lagom tandborste i luften bredvid räven (3 s), väntar kort', ljudtext: 'kritan ritar', ansikte: 'nyfiken, tittar dit' },
+  { id: '7e', d: 0.6 + L(46) + 1.0, plats: 'Samma', malin: [[46, 0.6]], ljud: [['glitter/glitter-2', 0.0], RAV('3b', 0.9 + L(46))],
+    bild: 'Den lila lagom borsten fylls i inifrån och sjunker lugnt till rävens tass. *Varsågod*', ljudtext: 'glitter, rav-gullig-3b', ansikte: 'kawaii-ögon' },
+  { id: '8', d: 0.3 + L(47) + 1.2, plats: 'Badrummet, halvbild', malin: [[47, 0.3]], ljud: [RAV('2d', 0.5 + L(47))],
+    bild: 'Malin säger direkt *Tack, kritan!*; räven nickar glatt med borsten', ljudtext: 'rav-gullig-2d (förtjust)', ansikte: 'jätteglad' },
+  { id: '8b', d: 0.6 + L(48) + SVAR + L(22) + 0.8, plats: 'Närbild ansiktet', malin: [[48, 0.6], [22, 0.6 + L(48) + SVAR]], ljud: [RAV('7c', 0.9 + L(48))],
+    bild: 'Räven håller den lagom borsten framför nosen: den räcker över hela raden tänder', ljudtext: 'rav-gullig-7c, nickar', ansikte: 'glad' },
 
-  // --- Leken: liten och stor, borsten kittlar, tandkrämen rullar bort ---
-  { id: '9', d: 0.6 + L(23) + 1.5, plats: 'Badrummet, halvbild → närbild ansiktet', malin: [[23, 0.6]], ljud: [RAV('4d', 0.9 + L(23))],
-    bild: 'Den stora borsten bredvid muggen med den lilla', ljudtext: 'rav-gullig-7b (pratar)', ansikte: 'glad' },
+  // --- Leken: liten, jättestor och lagom, borsten kittlar, tandkrämen rullar bort ---
+  { id: '9', d: 0.6 + L(49) + 1.5, plats: 'Badrummet, bred halvbild', malin: [[49, 0.6]], ljud: [RAV('4d', 0.9 + L(49))],
+    bild: 'De tre borstarna på rad: den lilla i muggen skimrar på *liten*, den jättestora vid väggen på *jättestor*, den lagom i tassen på *lagom*', ljudtext: 'rav-gullig-4d', ansikte: 'glad' },
   { id: '10', d: 3.0 + L(24) + 1.2, plats: 'Närbild ansiktet → halvbild → närbild', malin: [[24, 3.0]], ljud: [RAVFNISS(0.3), ['rull/rull-1', 1.6, 0.5], RAV('3c', 2.8)],
     bild: 'Borsten kittlar på nosen två gånger, räven blundar och fnissar. Skaftet stöter till tuben, som rullar bakom muggen: korken sticker fram. Fnisset först (blundar, öronen bakåt, svansen viftar lugnt), sedan Malin. **Shorten börjar här**', ljudtext: 'rav-fniss (långt), rull lågt', ansikte: 'fnissig, blundar' },
   { id: '11', d: 0.3 + L(25) + 1.0 + L(26) + 1.2, plats: 'Halvbild → närbild ansiktet (klipp)', malin: [[25, 0.3], [26, 0.3 + L(25) + 1.0]], ljud: [RAV('5c', 0.6 + L(25) + 1.0 + L(26))],
@@ -138,12 +154,10 @@ export const RADER = [
   { id: '20b', d: 0.3 + L(35) + SVAR + L(36) + 0.8, plats: 'Samma', malin: [[35, 0.3], [36, 0.3 + L(35) + SVAR]], ljud: [RAV('4c', 0.6 + L(35))],
     bild: 'Räven blundar nöjt och slickar sig om nosen', ljudtext: 'rav-gullig-4c (mysig suck)', ansikte: 'blundar, ler' },
 
-  // --- Den stora får inte plats, hej då ---
-  { id: '21', d: 1.2 + L(37) + 1.6 + L(38) + 0.8, plats: 'Närbild muggen → ansiktet → halvbild', malin: [[37, 1.2], [38, 1.2 + L(37) + 1.6]], ljud: [['plupp/plupp-2', 0.5, 0.5], ['vick/vick-1', 0.6, 0.5], RAV('3', 1.4 + L(37))],
-    bild: 'Räven sätter den stora borsten i muggen: den vilar på kanten och vickar. Sedan lägger räven den på kanten bredvid muggen. Vicket först, klipp till närbild ansiktet på det korta fnisset (blundar, öronen vippar), sedan Malin', ljudtext: 'plupp när den vickar, rav-gullig-3 (kort fniss)', ansikte: 'fnissig → glad' },
+  // --- Hej då (rad 21, muggen, borttagen i omgång 5) ---
   { id: '21b', d: 0.3 + L(39) + SVAR + L(40) + 0.9, plats: 'Samma', malin: [[39, 0.3], [40, 0.3 + L(39) + SVAR]], ljud: [RAV('2d', 0.6 + L(39))],
     bild: 'Räven tittar åt vänster mot dörren och tillbaka, öronen upp, ett lugnt glatt skutt', ljudtext: 'rav-gullig-2d', ansikte: 'jätteglad' },
-  { id: '22', d: 0.7 + L(41) + 1.6, plats: 'Samma', malin: [[41, 0.7]], ljud: [RAV('8', 1.0 + L(41))],
+  { id: '22', d: 0.7 + L(50) + 1.6, plats: 'Samma', malin: [[50, 0.7]], ljud: [RAV('8', 1.0 + L(50))],
     bild: 'Räven vinkar (armen bakom kroppen, snett ut förbi kanten), borstarna på kanten. **Hej då med vinkning**', ljudtext: 'rav-gullig-8 (hej då)', ansikte: 'jätteglad' },
   { id: '23', d: 0.3 + L(42) + 1.4, plats: 'Samma', malin: [[42, 0.3]], ljud: [RAV('8b', 0.6 + L(42))],
     bild: 'Räven vinkar klart, armen sjunker', ljudtext: 'rav-gullig-8b', ansikte: 'glad' },

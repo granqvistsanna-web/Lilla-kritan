@@ -1,0 +1,8 @@
+43-jattestor  [surprised] Oj! En jättestor tandborste!
+44-for-stor  [laughs] Den är för stor! Den får inte plats i munnen.
+45-en-till  [curious] Kritan ritar en till …
+46-lagom-tandborste  [happy] En lagom tandborste! Varsågod, räven.
+47-tack-kritan  [happy] Tack, kritan!
+48-lagom-nu  [curious] Är tandborsten lagom nu?
+49-tre-tandborstar  [warmly] En liten … en jättestor … och en lagom!
+50-hej-da-tandborstarna  [happy] Hej då, räven! Hej då, tandborstarna!
