@@ -2224,5 +2224,13 @@
   "rendered": "2026-11-28 19:58 (Liggande 16:9 (ersätter den stående förhandsvisningen))",
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/ananas/ananas-liggande.mp4",
   "status": "granska"
+ },
+ "PUSSEL-mix-6": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/PUSSEL-mix-6-1128-2110.mp4",
+  "duration": 45.2,
+  "rendered": "2026-11-28 21:10 (prov 28/11: ett av sex nya pussel, remsor med alla snitt ligger som bilder)",
+  "file": "produktion/youtube/pussel/pussel-test.mp4",
+  "status": "granska",
+  "name": "Pussel Mix 6: prov på glassen"
  }
 }
