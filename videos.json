@@ -1410,8 +1410,10 @@
   "duration": 104.5,
   "rendered": "2026-11-28 11:56 (Tittut v3 (bakom/under/i, snö på huvudet, närbilder, final mot kameran) i luckan, 1:44,5, -16,1 LUFS)",
   "file": "produktion/youtube/shorts/jul/12-tittut-grisen/12-tittut-grisen.mp4",
-  "status": "granska",
-  "name": "Tittut grisen"
+  "status": "schemalagd",
+  "name": "Tittut grisen",
+  "publish": "2026-12-12 05:00",
+  "youtube": "https://youtu.be/L4kWxeWetlA"
  },
  "J07": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J07-1127-1757.mp4",
