@@ -9,7 +9,7 @@ Förlagan för berättelsen är `avsnitt/062-sommaren-i-boken/` (grind 6, runda 
 | Del | 062 | Scentid (s), runda 7 |
 |---|---|---|
 | Intro | Ingen logotyp: filmen börjar direkt med boken (Sanna 28/11: *"remove the intro showing lilla kritan and start with book"*). Inget *"Djuren hittar på!"*-kort och inget ritintro på papper: boken är introt | – |
-| Boken öppnas | skrivbordet med den stängda boken (temats huvudsak i siluett på pärmen). Kameran driver lugnt mot boken, pärmen slås upp (0,9 s), korten fälls upp bakifrån och fram (ca 0,8 s), kameran glider in i boken (ca 4 s). *"Titta! En bok."* – *"Oj! Det är sommar i boken!"* | 0–10 |
+| Boken öppnas | skrivbordet med den stängda boken (temats huvudsak i siluett på pärmen). Kameran driver lugnt mot boken, pärmen slås upp (0,9 s), korten fälls upp bakifrån och fram (ca 0,8 s), kameran glider in i boken. *"Titta! En bok."* – *"Oj! Det är sommar i boken!"* Inga gnistor när boken öppnas och bara ett svagt sken (Sanna 28/11 *"too much"*). Kameran åker sedan dit det som sägs finns: i 062 upp till himlen på *"Himlen är blå"* (2,6 s), inget klipp, och kritan ritar i samma bild. Fjärilen lyfter från en blomma och leder kameran upp, molnen gör ett litet skutt när den har landat (godkänt 28/11) | 0–10 |
 | Något saknas | *"Himlen är blå. Men var är solen?"* Kritan ritar temats huvudsak inne i boken (solen på himlen), gisspaus 3 s, den fylls i | 10–22 |
 | Hej, figuren | figurens kort fälls upp sist med ett `pop`. Hej, samtal (Malin frågar, figuren svarar i pausen) | 22–33 |
 | Problemet | temat ger problemet (för varmt). Inget trots: figuren vill, men något i temat är svårt | 33–46 |

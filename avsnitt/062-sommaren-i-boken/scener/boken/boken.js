@@ -36,7 +36,7 @@ const [STEN, TRAD1, APPEL, EK, ...BLOMS] = await Promise.all([B + 'skogen-saker/
   ...['blomma-rod/cut/blomma-rod', 'blommor-gula/cut/blomma-gul-2', 'blomma-rosa/cut/blomma-lila', 'blomma-rosa/cut/blomma-rosa'].map(n => RQ + n + '.png'), B + 'vagen-saker/blomma-vit.png'].map(lad));
 const [SOL_PARM, SOL_I, GLASS_I] = await Promise.all([bild(RQ + 'sol-gul/cut/sol-gul.png'), bild('/produktion/three-rum/popupbok/bilder/sol-bok.png'), bild(RQ + 'glass-rosa/cut/glass-rosa.png')]);
 // samma sol som våren (065, Sanna 28/11 "same sun as spring", "bigger sun"); den delade bokens sol sol-bok.png (Sanna 28/11 "polish sun all use same sun",
-// "more yellow sun", mellersta förslaget): skivan i (512, 512) r ca 351 px, 8 smala strålar r 355–502 i samma vinklar som sol-orange.png.
+// "more yellow sun", mellersta förslaget): skivan i (512, 512) r ca 262 px, 8 runda strålar r 280–437 (nya formen 28/11).
 // Ansiktet ritas i den gamla solens mått (skiva r ca 250 kring 433/434) och skalas 1,37 till den nya skivan, som solAnsikte i 065. Pärmens siluett är kvar.
 const SOL_ANS = x => { x.translate(512, 512); x.scale(1.37, 1.37); x.translate(-433, -434); };
 // solen med ansikte (Sanna 27/11 runda 4 "bigger sun with face"): ögon med glans, rosiga kinder och ett leende på skivan (r ca 260 px)
@@ -60,10 +60,10 @@ const SOL_BLINKA = (() => { const c = duk(SOL_C.width, SOL_C.height), x = c.getC
   x.beginPath(); x.ellipse(cx + 78, cy - 32, 30, 38, 0, 0, 7); x.fill();
   x.strokeStyle = '#3A2414'; x.lineWidth = 12; x.lineCap = 'round'; x.beginPath(); x.arc(cx + 78, cy - 40, 22, 0.15 * Math.PI, 0.85 * Math.PI); x.stroke();
   return tex(trim(c)); })();
-const KONTUR = Object.fromEntries(await Promise.all(['sol-gul', 'glass-rosa'].map(async s => [s, await kontur(s === 'sol-gul' ? '/avsnitt/062-sommaren-i-boken/kod/sol-bok-kontur.json' : `${RQ}${s}/cut/${s}-kontur.json`)])));
-// kritan ritar skivans kontur (kod/sol-bok-kontur.json, kontur.py --krymp 10 på skivan utan strålar) och sedan strålarna medurs från toppen, så att teckningen blir bilden
-KONTUR['sol-gul'] = [KONTUR['sol-gul'][0], ...Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4, u = [Math.sin(a), -Math.cos(a)];   // vårens sol: 8 smala strålar, r 355–502 (mätta i sol-bok.png), ett streck var medurs från toppen
-  const P = r => `${(512 + r * u[0]).toFixed(1)} ${(512 + r * u[1]).toFixed(1)}`; return `M${P(382)} L${P(488)}`; })];
+const KONTUR = Object.fromEntries(await Promise.all(['sol-gul', 'glass-rosa'].map(async s => [s, await kontur(s === 'sol-gul' ? '/produktion/three-rum/popupbok/bilder/sol-bok-kontur.json' : `${RQ}${s}/cut/${s}-kontur.json`)])));
+// kritan ritar skivans kontur (bilder/sol-bok-kontur.json, den nya solen 28/11) och sedan strålarna medurs från toppen, så att teckningen blir bilden
+KONTUR['sol-gul'] = [KONTUR['sol-gul'][0], ...Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4, u = [Math.sin(a), -Math.cos(a)];   // 8 runda strålar, r 280–437, 52 breda (mätta i sol-bok.png), ett slutet streck var från insidan
+  const P = (r, k) => `${(512 + r * u[0] - k * u[1]).toFixed(1)} ${(512 + r * u[1] + k * u[0]).toFixed(1)}`, b = 25; return `M${P(305, -b)} L${P(410, -b)} A${b} ${b} 0 0 1 ${P(410, b)} L${P(305, b)} A${b} ${b} 0 0 1 ${P(305, -b)}`; })];
 // den tomma struten: glassen utan kulan (kulan slutar ca y 200 i bilden)
 const KON_C = duk(GLASS_I.width, GLASS_I.height); { const x = KON_C.getContext('2d'); x.drawImage(GLASS_I, 0, 0); x.clearRect(0, 0, KON_C.width, 196); }
 const KON = tex(trim(KON_C));
@@ -110,7 +110,8 @@ const SOLEN = pa(SOL, 0.7, 0.12, 0.9);   // större (runda 4; vårens sol med sm
 // runda 8 (Sanna 28/11, 0:39 "avoid cloud overlapping sun or eachother they are causing glitches"): molnen låg på samma djup som solen och
 // drev 0,012/s åt var sitt håll (2,6 enheter på filmen), så de gled in i solen och i varandra och flimrade. Nu eget djup per moln, platser
 // fria från solen (skivan x −0,23 … 0,47) och varandra, och bara en lugn gungning ±0,05.
-const MOLNEN = [[MOLN1, 0.22, -0.78, 0.92], [MOLN2, 0.16, -0.5, 1.26], [MOLN3, 0.13, 0.74, 1.02]].map(([m, h, x, y], i) => ({ m: pa(m, h, x, y, 0.016 + 0.006 * i), x, i }));
+const MOLNEN = [[MOLN1, 0.22, -0.78, 0.92], [MOLN2, 0.16, -0.5, 1.26], [MOLN3, 0.13, 0.74, 1.02]].map(([m, h, x, y], i) => ({ m: pa(m, h, x, y, 0.016 + 0.006 * i), x, z: 0, i }));
+for (const k of MOLNEN) k.z = k.m.position.z;   // höjden på pärmen är z (y är djupet)
 // runda 5: fler träd ut mot de större sidornas kanter
 // runda 2 (Sanna 28/11 "trees can be bigger, vass smaller, a stone in front of a tree"): större träd ut mot sidorna, eken till höger om blad 2
 // (grodan stod grönt på grönt framför den), vassen vid dammens kant (vänster och bakre), en sten vid foten av äppelträdet och en liten vid trädet längst till höger
@@ -335,7 +336,7 @@ const DOF = djupskarpa(SC);
 // ---- korten: upp när boken öppnas, ner när den stängs ----
 // Det kort som reser sig först ligger överst i högen; när boken stängs fälls de ner i omvänd ordning (det främsta först),
 // så att inget kort går genom ett annat. Grodan reser sig sist (rad 05) och fälls därför ner först.
-const OPPNA = S('01b'), STANG = S('26');
+const OPPNA = S('01b'), STANG = S('26'), MOLNSKUTT = S('02') + 2.15;
 // runda 5 (Sanna 27/11 "flip up all", "flip up frog too"): allt fälls upp när boken öppnas, också sandslottet och grodan
 // pärmen slås igen först när kameran är ute (QA 28/11 F2; uppslag.js 1,05/1,75 som standard)
 const FALL = fallning(satt, OPPNA, STANG, { ner: SLUTET.ner, parm: SLUTET.parm, slag: true });   // slutet ur uppslag.js (Sanna 28/11 "more snappy")
@@ -350,7 +351,7 @@ BLOMMOR_UPPE.upp = UPP_BLOMMOR;
 const KR = kritan(cam), { skarm } = KR;
 { const a = S('03'), b = S('04'), c = S('08'), d = S('09');
   KR.teckning('sol-gul', SOL_URL, KONTUR['sol-gul'], SOL_R, () => SOLEN,
-    { in: [a + 0.1, a + 0.5], rit: [a + 0.6, a + 5.0], vanta: [a + 5.1, a + 5.8], ut: [b + 0.1, b + 0.9] }, [b, b + 0.8], [440, -40]);   // lugnare (strålarna är längre streck), väntar längre från strålarna
+    { in: [a + 0.1, a + 0.5], rit: [a + 0.6, a + 5.7], vanta: [a + 5.8, a + 6.4], ut: [b + 0.1, b + 0.9] }, [b, b + 0.8], [440, -40]);   // lugnare (strålarna är längre streck), väntar längre från strålarna
   KR.teckning('glass-rosa', RQ + 'glass-rosa/cut/glass-rosa.png', KONTUR['glass-rosa'], GLASS_R, () => GLASSKORT.m,
     { in: [c + 0.1, c + 0.5], rit: [c + 0.6, c + 2.8], vanta: [c + 2.9, c + 3.6], ut: [d, d + 0.8] }, [d, d + 0.5], [280, 60], { tona: 0.6 }); }   // runda 10: mjukare över i kortet   // väntar till höger om glassen, under grodan (glassen flyttad, runda 5)
 const SOL_KLAR = S('04') + 0.8, GLASS_KLAR = S('09') + 0.5, GLASS_UPP = S('09') + 0.75;   // fyllningens slut
@@ -403,7 +404,7 @@ const sjunk = t => (SJUNK * (1 - 0.3 * bump(SIM[0] - 0.4, PLASK3[2] + 0.7, t, 0.
 const GLIDA = [S('11') + 0.1, S('11') + 0.9], MUMS = S('11') + 0.6 + 2.1, KON_UT = S('13') + 3.3;   // KON_UT: allt är uppätet, handen tom när sista tuggan är klar (3,3, förut 3,5: vita kantbitar, QA 28/11 F6)   // glassen till handen, tuggan på "Mums", struten släpps
 // grodan lägger spaden i hinken när slottet står (storyboarden 22g), sedan klappar hon (QA 28/11 F5); riggens klapp möts vid 1, 1,5 och 2 s
 // runda 9 (3:10 "a bit slower"): spaden läggs framför hinken senare och lugnare, klappen efter
-const KLIV02 = 1.3, KLAPP10 = 0;   // runda 10: kamerans glidning i rad 02 och klappen i rad 10 (s in i raden)
+const KLAPP10 = 0;   // runda 10: klappen i rad 10 (s in i raden)
 const SPADE_HEM = [UPP_SLOTT + 0.85, UPP_SLOTT + 1.65], KLAPP = UPP_SLOTT + 1.2;
 // runda 9 (Sanna 28/11 "frog can carry hink and go to sand to gräva a bit more"): grodan tar hinken i vänster hand (BAR[0]–[1]), går
 // till sandhögen (GA2) och ställer ner den (BAR[2]–[3]) på hinkens plats; sedan spaden ur hinken och fyra skopor ur högen
@@ -727,10 +728,17 @@ async function ritaGroda(t) {
 // fjärilens väg: spår av nycklar [t, plats (x, höjd över sidan, z), läge]; f = flyger dit, h = svävar (små lugna öglor), s = sitter (vingarna fälls sakta).
 // Mellan spåren är den utanför bild. Platserna ligger bakom grodan och högt över hennes hopp (Inget går genom något).
 const FP = (x, y, z) => v3(x, SIDA + y, z), BLOM_ROSA = BLOMS_K[3], VASS1 = SMATT[1];
+const FTIDIG = BLOMS_K[2].upp + 0.25;   // fjärilen växer fram när den lila blomman reser sig
 const FSPAR = LUFT ? (() => { const rosa = () => { const p = BLOM_ROSA.m.getWorldPosition(v3()); return v3(p.x, SIDA + 0.165 * 0.9 * STOR * 0.86 + 0.02, p.z + 0.045); },   // runda 10 (2:33 "butterfly looks a bit clipped"): vingarnas nederkant gick in bakom kronbladen; 0,045 framför kortet och 0,02 högre
   vidGrodan = () => groda.getWorldPosition(v3()).add(v3(-0.36, 0.3, -0.48)),
   vass = () => { const p = VASS1.m.getWorldPosition(v3()); return v3(p.x + 0.01, SIDA + 0.28 * STOR * 0.9, p.z + 0.01); };
+  const lila = () => { const p = BLOMS_K[2].m.getWorldPosition(v3()); return v3(p.x, SIDA + 0.165 * 0.9 * STOR * 0.86 + 0.02, p.z + 0.045); };
+  // öppningen (Sanna 28/11 "Yes, add both"): sitter på den lila blomman när korten rest sig, leder kameran upp till himlen i rad 02, svävar där och
+  // flyger ut till vänster innan kritan ritar
+  satt(PARM[1]); scen.updateMatrixWorld(true);
+  const sol = SOLEN.getWorldPosition(v3()), uppe = v3(sol.x + 0.02, sol.y - 0.14, sol.z + 0.5);
   return [
+    [[FTIDIG, lila(), 's'], [S('02') - 0.35, lila(), 'f'], [S('02') + 2.1, uppe, 'h'], [S('03') - 0.45, uppe, 'f'], [S('03') + 1.0, v3(sol.x - 0.9, sol.y - 0.2, sol.z + 0.5), 'f']],
     [[S('05') + 0.3, FP(-1.4, 0.5, -0.2), 'f'], [S('05') + 3.2, vidGrodan, 'h'], [S('08') - 0.4, vidGrodan, 'f'], [S('08') + 1.8, FP(-1.5, 0.55, -0.3), 'f']],   // hej grodan, värmen: svävar snett bakom henne, till vänster om huvudet
     (([a, b]) => [[S('14'), FP(-1.55, 0.42, -0.2), 'f'], [S('14') + 4.5, a, 'h'], [S('16') - 0.2, a, 'f'], [S('16') + 1.6, b, 'h'], [S('18') - 0.4, b, 'f'], [S('18') + 1.8, FP(-1.6, 0.5, -0.3), 'f']])
       ([[-0.07, -0.37], [-0.22, -0.38]].map(([x, z]) => FP(x, 0.12, z + 0.01))),   // dammen, badet: svävar över de vita blommorna bakom dammen (runda 8; runda 9: blommorna i en grupp, så fjärilen stannar vid den)
@@ -746,13 +754,12 @@ const fLage = t => { for (const sp of FSPAR) { if (t < sp[0][0] || t >= sp.at(-1
 function fjaril(t) {
   const l = LUFT && fLage(t); FJARIL.visible = !!l; if (!l) return;
   FJARIL.position.copy(l.p); FJARIL.quaternion.copy(cam.quaternion);   // i närbilder mindre, så den aldrig blir större än grodans öga
-  FJARIL.scale.setScalar(Math.min(1, 0.35 + l.p.clone().sub(cam.position).dot(cam.getWorldDirection(v3())) / 1.6)); FJARIL.rotateX(-0.25); if (l.lage === 'f') FJARIL.rotateZ(0.12 * Math.sin(t * 4));
+  FJARIL.scale.setScalar(Math.min(1, 0.35 + l.p.clone().sub(cam.position).dot(cam.getWorldDirection(v3())) / 1.6)); FJARIL.rotateX(-0.25); FJARIL.scale.multiplyScalar(Math.max(0.01, reser((t - FTIDIG) / 0.4))); if (l.lage === 'f') FJARIL.rotateZ(0.12 * Math.sin(t * 4));
   const flaxa = l.lage === 's' ? 0.12 + 0.32 * (0.5 - 0.5 * Math.cos(2 * Math.PI * 0.35 * t)) : 0.25 + 0.55 * (0.5 - 0.5 * Math.cos(2 * Math.PI * (l.lage === 'h' ? 2.2 : 3) * t));
   FVL.rotation.y = -flaxa; FVR.rotation.y = flaxa; fRita(t);
 }
 // ---- runda 10 (Sanna 28/11, 3:45 "consider how outro and intro can be a bit more magical", valde "glow and sparkles") ----
-// Öppningen: ett varmt sken stiger ur sidorna medan pärmen slås upp, varje kort ger ett litet puff av krit-gnistor när det står och
-// guldstoft stiger ur uppslaget. Slutet: ett puff när korten fälls ner, skenet ur springan när pärmen faller, ett stänk ur kanten när den
+// Öppningen: ett svagt varmt sken ur sidorna medan pärmen slås upp. Slutet: ett puff när korten fälls ner, skenet ur springan när pärmen faller, ett stänk ur kanten när den
 // slår igen och en glimt i medaljongen innan kritirisen. Gnistorna är krit-gnistornas form (kritan-ritar.js _gnistaD), gula med vit kant,
 // i bildens px (lika stora oavsett kamera). Bara i 062 tills Sanna har sett det; sedan kan det flyttas till uppslag.js för 063–065.
 const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -771,12 +778,8 @@ function skenet(p, R, op) { if (op <= 0.01) return ''; const [x, y] = skarm(p);
   return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${R}" ry="${(R * 0.62).toFixed(0)}" fill="url(#magiSken)" opacity="${op.toFixed(3)}"/>`; }
 function magi(t) {
   let h = '<defs><radialGradient id="magiSken"><stop offset="0" stop-color="#FFF4C8" stop-opacity="0.85"/><stop offset="0.45" stop-color="#FFE39A" stop-opacity="0.35"/><stop offset="1" stop-color="#FFD873" stop-opacity="0"/></radialGradient></defs>';
-  // öppningen: skenet stiger ur sidorna medan pärmen går upp och korten reser sig, sedan tonar det bort
-  h += skenet(MAGI_SIDA, 900, 0.95 * bump(OPPNA + 0.15, OPPNA + 3.0, t, 0.7));
-  MAGI_KORT.forEach((k, i) => { if (t > k.upp && t < k.upp + 1.6) h += gnistPuff(t, k.upp + 0.3, k.m.localToWorld(v3(0, k.h * 0.9, 0)), { n: 3, R: 46, r: 22, upp: 60, fro: i * 7 }); });
-  for (let i = 0; i < 16; i++) { const t0 = OPPNA + 0.4 + i * 0.14, u = (t - t0) / 2.4; if (u <= 0 || u >= 1) continue;   // guldstoft som stiger ur uppslaget
-    const [x, y] = skarm(v3((hash(i) - 0.5) * 1.8, SIDA + 0.02, (hash(i + 20) - 0.3) * 0.9));
-    h += gnista(x + 26 * Math.sin(u * 5 + i), y - 300 * u, 19 * Math.sin(Math.PI * u), 60 * u + 30 * i, 0.95); }
+  // öppningen: bara ett svagt sken medan pärmen går upp; gnistorna och guldstoftet togs bort (Sanna 28/11 "magic sparkle and shine on open is too much")
+  h += skenet(MAGI_SIDA, 900, 0.35 * bump(OPPNA + 0.15, OPPNA + 2.2, t, 0.7));
   // slutet: ett puff när varje kort fälls ner, skenet ur springan medan pärmen faller, ett stänk när den slår igen, glimten i medaljongen
   if (t > STANG) {
     MAGI_KORT.forEach((k, i) => { if (t > k.ner && t < k.ner + 1.5) h += gnistPuff(t, k.ner + 0.1, k.m.localToWorld(v3(0, k.h * 0.5, 0)), { n: 3, R: 44, r: 21, upp: 80, fro: 300 + i * 5 }); });
@@ -822,7 +825,9 @@ async function bildruta(t) {
   groda.visible = t >= S('05') - 0.02; vik(GRODKORT, 1 - mjuk((t - STANG - 0.25) / 0.35));
   // solen: syns när fyllningen är klar
   SOLEN.visible = t >= SOL_KLAR - 0.05; SOLEN.rotation.z = 0.035 * Math.sin((t - SOL_KLAR) * 0.7) * k01((t - SOL_KLAR) / 1.5) + 0.06 * Math.sin(2 * Math.PI * 2 * (t - S('06') - 0.6)) * bump(S('06') + 0.6, S('06') + 1.6, t, 0.25);   // runda 9: gungar glatt på "skönt i solen"   // gungar lugnt ±2° (runda 5, Sanna 27/11 "sun face tilt too much": den snurrade förut hela tiden)
-  for (const k of MOLNEN) k.m.position.x = k.x + 0.05 * Math.sin(t * 0.06 * (1 + 0.3 * k.i) + 2 * k.i);
+  // rad 02 "Himlen är blå": molnen gör ett litet mjukt skutt när kameran har landat, vänster sedan höger (Sanna 28/11)
+  for (const k of MOLNEN) { const u = t - MOLNSKUTT - 0.18 * k.i, h = bump(0, 0.5, u, 0.25) + 0.3 * bump(0.5, 0.85, u, 0.17), tr = 0.3 * bump(0.42, 0.62, u, 0.1);
+    k.m.position.x = k.x + 0.05 * Math.sin(t * 0.06 * (1 + 0.3 * k.i) + 2 * k.i); k.m.position.z = k.z + 0.04 * h; k.m.scale.set(1 + 0.04 * h + 0.15 * tr, 1 + 0.04 * h - 0.25 * tr, 1); }
   // varmare ljus när solen kommer (rad 04) och ännu varmare när den skiner (rad 06)
   const varm = 0.55 * mjuk((t - SOL_KLAR + 0.3) / 1.2) + 0.45 * mjuk((t - S('06') - 0.2) / 1.5);
   // för varmt (rad 06b, Sanna 28/11): ljuset blir hett och orange, och svalnar först när grodan plaskar i dammen
@@ -916,7 +921,7 @@ const ALIAS = { halv2: 'halv', nara2: 'nara', nara3: 'nara', logga: 'bord', 'bus
 satt(PARM[1]); scen.updateMatrixWorld(true);   // himlens vy mäts med pärmen uppe
 // kameran 0,09 högre än vyns plats (Sanna 27/11), utom i klippet till himlen
 const blurFor = n => /nara/.test(n) ? 0.008 : /halv|glass|blommor/.test(n) ? 0.006 : 0.003;
-const KAM = kamera(cam, VY, { lyft: (n, glider) => glider || n !== 'himmel' ? 0.09 : 0, blur: blurFor }), { vy, glid } = KAM;
+const KAM = kamera(cam, VY, { lyft: n => n !== 'himmel' ? 0.09 : 0, blur: blurFor }), { vy, glid } = KAM;
 // mjuka byten (Sanna 27/11 "more smooth camera shots"): i stället för ett klipp glider kameran från förra vyns läge till nästa vy
 const GLID = { '06': [0, 1.0], '07': [0, 1.1] };   // 05: klipp från solen till grodan (glidningen svängde ut förbi den större pärmen, runda 5)   // [start rel. radens början, längd]
 let forra = '';
@@ -926,9 +931,8 @@ for (const r of RAD) {
   const bp = BLADPOS[r.st.blad], g = v3(bp[0], SIDA, bp[1]), key = namn + r.st.blad;
   // introt: kameran driver lugnt runt och in mot boken redan medan den är stängd (Sanna 27/11 "slight camera movement, faster intro"),
   // en lång lugn glidning in i boken (ca 4 s), sedan står kameran och andas
-  if (r.id === '01a') { const bredL = KAM.oppning(r.s, S('01b') + 0.9, 'bred');
-    vy(S('02') + 1.0, 'bred', g, { P: KAM.P0, fran: bredL, till: skjut(bredL), mal: v3(0, 0.36, -0.25) });
-    glid(S('02') + KLIV02 - 0.2, 1.7, 'halv', v3(BLADPOS[1][0], SIDA, BLADPOS[1][1])); forra = 'halv1'; continue; }   // kameran glider in mot det tomma bladet (entrén, grodan hoppar in i rad 05)
+  // rad 02 "Himlen är blå": kameran åker upp till himlen på orden och stannar där när kritan ritar solen, inget klipp (Sanna 28/11; förut ner mot bladet)
+  if (r.id === '01a') { KAM.oppning(r.s, S('01b') + 0.6, 'bred'); glid(S('02') - 0.1, 2.6, 'himmel', g); forra = 'himmel' + r.st.blad; continue; }
   if (r.id === '01b' || r.id === '02') continue;
   // ut ur boken: kameran är ute vid slut innan pärmen faller, sedan en långsam push in mot den stängda boken (QA 28/11 F2, uppslag.js klar)
   if (r.id === '26') { KAM.slutet(r.s, insida); continue; }   // ut ur boken, pärmen slår igen, kameran åker upp mot medaljongen, kritirisen sluter sig (Sanna 28/11)
@@ -972,7 +976,8 @@ const dB = x => 10 ** (x / 20);
 starta(RD, plan, bildruta, { matta: ['skogsljud/skogsljud-1', 0.3], RIT: KR.RIT,
   vol: f => { const b = f.split('/').pop(); return b in FIGUR_DB ? 2.5 * dB(FIGUR_DB[b]) : VOL(f); },
   rost: n => UPPSKATTAD && n >= 47 ? 'avsnitt/062-sommaren-i-boken/ljud/platshallare' : 'assets/ljud/roster/sommaren-i-boken',
-  extra: [...[0.5, 1.0].map((k, i) => ({ t: KLAPP + 1.0 + k, fil: `assets/ljud/effekter/klapp/klapp-${2 - i}.m4a`, vol: 1.0 })),   // riggens andra och tredje klapp
+  extra: [...[0.18, 0.36].map((k, i) => ({ t: MOLNSKUTT + k, fil: `assets/ljud/effekter/hopp-mjuk/hopp-mjuk-${1 + i}.m4a`, vol: 0.3 })),   // molnens skutt, lågt under Malin
+    ...[0.5, 1.0].map((k, i) => ({ t: KLAPP + 1.0 + k, fil: `assets/ljud/effekter/klapp/klapp-${2 - i}.m4a`, vol: 1.0 })),   // riggens andra och tredje klapp
     ...[1.0, 1.5, 2.0].map((k, i) => ({ t: S('10') + KLAPP10 + k, fil: `assets/ljud/effekter/klapp/klapp-${1 + i % 2}.m4a`, vol: 0.8 }))] });   // runda 10: klappen i rad 10
 // starta ger Malin 2,5 för alla filer: varje röstfil får här sin förstärkning ur ROST_DB
 { const N = new Map(RD.ROST.map(([fil], i) => [fil, i + 1]));

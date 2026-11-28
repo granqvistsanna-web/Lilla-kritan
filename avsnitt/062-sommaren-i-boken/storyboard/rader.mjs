@@ -98,7 +98,7 @@ export const RADER = [
   { id: '01b', d: 0.5 + L(2) + 0.4, plats: 'Skrivbordet, kameran börjar glida in', malin: [[2, 0.5]], ljud: [['prassel-tyg/prassel-tyg-1', 0], ['pop/pop-1', 0.6]],
     bild: 'Pärmen slås upp till stående med himlen på insidan, alla kort fälls upp, också grodan och sandslottet (Sanna 27/11 runda 5 "flip up all")', ljudtext: 'prassel-tyg, pop mjukt', s: { vy: 'in', parm: 1, kort: 1 } },
   { id: '02', d: 0.2 + L(3) + 0.6, plats: 'Inne i boken, bred', malin: [[3, 0.2]],
-    bild: 'Kameran har glidit in och stannar. Himlen är tom, molnen glider', ljudtext: '–', s: { vy: 'bred' } },
+    bild: 'Kameran åker upp från landskapet till himlen på "Himlen är blå" och stannar där. Himlen är tom, molnen glider', ljudtext: '–', s: { vy: 'bred' } },
   { id: '03', d: 0.4 + L(4) + 0.6 + L(5) + 3.0, plats: 'Himlen, nära', malin: [[4, 0.4], [5, 0.4 + L(4) + 0.6]], ljud: [['krita-ritar/krita-ritar-1', 0.2]],
     bild: 'Kritan ritar solens kontur på himlen: skivan, sedan tolv strålar. Gisspaus 3 s, kritan svajar', ljudtext: 'kritan ritar', s: { vy: 'himmel', sol: 'kontur', kritan: true } },
   { id: '04', d: 0.5 + L(6) + 0.8, plats: 'Himlen, nära', malin: [[6, 0.5]], ljud: [['glitter/glitter-1', 0.1], ['tindra/tindra-2', 0.3]],
