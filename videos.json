@@ -1978,5 +1978,13 @@
   "file": "produktion/youtube/shorts/gissa/bokstaver/eka/eka-liggande.mp4",
   "status": "granska",
   "name": "Gissa teckningen E – eka (liggande)"
+ },
+ "GB-a": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/GB-a-1128-1832.mp4",
+  "duration": 26.4,
+  "rendered": "2026-11-28 18:32 (flaggan vajar på slutet)",
+  "file": "produktion/youtube/shorts/gissa/bokstaver/ankunge/ankunge-staende.mp4",
+  "status": "granska",
+  "name": "Gissa A Ankungen"
  }
 }
