@@ -2227,14 +2227,34 @@
  },
  "PUSSEL-mix-6": {
   "duration": 45.2,
-  "rendered": "2026-11-28 21:12",
+  "rendered": "2026-11-28 21:14",
   "file": "produktion/youtube/pussel/pussel-test.mp4",
   "status": "granska",
   "name": "Pussel Mix 6: prov på glassen",
   "stills": [
    {
+    "label": "badankan",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/PUSSEL-mix-6-1128-2114-1.png"
+   },
+   {
+    "label": "paraplyet",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/PUSSEL-mix-6-1128-2114-2.png"
+   },
+   {
+    "label": "tandborsten",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/PUSSEL-mix-6-1128-2114-3.png"
+   },
+   {
+    "label": "vattenkannan",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/PUSSEL-mix-6-1128-2114-4.png"
+   },
+   {
+    "label": "glassen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/PUSSEL-mix-6-1128-2114-5.png"
+   },
+   {
     "label": "vanten",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/PUSSEL-mix-6-1128-2112-1.png"
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/PUSSEL-mix-6-1128-2114-6.png"
    }
   ]
  }
