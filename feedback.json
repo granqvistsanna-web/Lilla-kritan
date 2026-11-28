@@ -13195,5 +13195,65 @@
   "fixed": false,
   "at": 1,
   "render": ""
+ },
+ "06dtyfz7eimx0sjot5": {
+  "ep": "006",
+  "time": "0:28",
+  "sec": 28,
+  "tags": [],
+  "note": "add water below boat",
+  "fixed": false,
+  "at": 1795893375065,
+  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)"
+ },
+ "wsh9165atfmx0skww1": {
+  "ep": "006",
+  "time": "1:12",
+  "sec": 72,
+  "tags": [],
+  "note": "Add winky face to orange",
+  "fixed": false,
+  "at": 1795893432193,
+  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)"
+ },
+ "12zd66oeb0mx0sliwq": {
+  "ep": "006",
+  "time": "1:13",
+  "sec": 73,
+  "tags": [],
+  "note": "skip bird here",
+  "fixed": false,
+  "at": 1795893460730,
+  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)"
+ },
+ "ldjp80sz4tmx0slyio": {
+  "ep": "006",
+  "time": "1:21",
+  "sec": 81,
+  "tags": [],
+  "note": "bigger jump dont have to be on beat",
+  "fixed": false,
+  "at": 1795893480960,
+  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)"
+ },
+ "m2mqf1qsn9mx0smtg7": {
+  "ep": "006",
+  "time": "1:49",
+  "sec": 109,
+  "tags": [],
+  "note": "add more movement to bird, maybe just flying past",
+  "fixed": false,
+  "at": 1795893521047,
+  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)"
+ },
+ "91i1jyjt9fmx0sne00": {
+  "ep": "006",
+  "time": "2:22",
+  "sec": 142,
+  "tags": [],
+  "note": "waves still not moving",
+  "fixed": false,
+  "at": 1795893547680,
+  "render": "2026-11-28 18:45 (feedback 28/11: fågeln, apelsinen i korgen, vågor, tänker, grodan och fjärilen in, listan som 013, hej då på sjön)"
  }
 }
