@@ -12661,9 +12661,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn. Går ut först: 1 dec 05:00.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795891440641
  },
  "attgora-J01-2": {
   "ep": "J01",
@@ -12690,7 +12691,7 @@
   "time": "",
   "sec": -1,
   "tags": [],
-  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "note": "KOLLA (Sanna): du godkände 27/11 09:55, men filmen är omrenderad 11-27 15:46. Titta igen, sedan Godkänn.",
   "fixed": false,
   "at": 1,
   "render": ""
@@ -12701,9 +12702,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795891440641
  },
  "attgora-J06-1": {
   "ep": "J06",
@@ -12711,16 +12713,17 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795891440641
  },
  "attgora-J07-1": {
   "ep": "J07",
   "time": "",
   "sec": -1,
   "tags": [],
-  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "note": "KOLLA (Sanna): du godkände 27/11 13:12, men filmen är omrenderad 11-27 17:57. Titta igen, sedan Godkänn.",
   "fixed": false,
   "at": 1,
   "render": ""
@@ -12730,7 +12733,7 @@
   "time": "",
   "sec": -1,
   "tags": [],
-  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "note": "KOLLA (Sanna): du godkände 27/11 12:57, men filmen är omrenderad 11-27 18:06. Titta igen, sedan Godkänn.",
   "fixed": false,
   "at": 1,
   "render": ""
@@ -12741,16 +12744,17 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795891440641
  },
  "attgora-J11-1": {
   "ep": "J11",
   "time": "",
   "sec": -1,
   "tags": [],
-  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "note": "KOLLA (Sanna): du godkände 27/11 10:21, men filmen är omrenderad 11-27 10:24. Titta igen, sedan Godkänn.",
   "fixed": false,
   "at": 1,
   "render": ""
@@ -12760,7 +12764,7 @@
   "time": "",
   "sec": -1,
   "tags": [],
-  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "note": "KOLLA (Sanna): du godkände 27/11 14:34, men filmen är omrenderad 11-27 17:30. Titta igen, sedan Godkänn.",
   "fixed": false,
   "at": 1,
   "render": ""
@@ -12770,7 +12774,7 @@
   "time": "",
   "sec": -1,
   "tags": [],
-  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "note": "KOLLA (Sanna): du godkände 27/11 14:34, men filmen är omrenderad 11-27 15:49. Titta igen, sedan Godkänn.",
   "fixed": false,
   "at": 1,
   "render": ""
@@ -12780,7 +12784,7 @@
   "time": "",
   "sec": -1,
   "tags": [],
-  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "note": "KOLLA (Sanna): du godkände 27/11 14:13, men filmen är omrenderad 11-27 17:11. Titta igen, sedan Godkänn.",
   "fixed": false,
   "at": 1,
   "render": ""
@@ -12790,7 +12794,7 @@
   "time": "",
   "sec": -1,
   "tags": [],
-  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "note": "KOLLA (Sanna): du godkände 27/11 16:12, men filmen är omrenderad 11-27 17:47. Titta igen, sedan Godkänn.",
   "fixed": false,
   "at": 1,
   "render": ""
@@ -12800,7 +12804,7 @@
   "time": "",
   "sec": -1,
   "tags": [],
-  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "note": "KOLLA (Sanna): du godkände 27/11 14:52, men filmen är omrenderad 11-27 18:17. Titta igen, sedan Godkänn.",
   "fixed": false,
   "at": 1,
   "render": ""
@@ -12810,7 +12814,7 @@
   "time": "",
   "sec": -1,
   "tags": [],
-  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "note": "KOLLA (Sanna): du godkände 27/11 14:34, men filmen är omrenderad 11-27 16:07. Titta igen, sedan Godkänn.",
   "fixed": false,
   "at": 1,
   "render": ""
@@ -12820,7 +12824,7 @@
   "time": "",
   "sec": -1,
   "tags": [],
-  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "note": "KOLLA (Sanna): du godkände 27/11 14:13, men filmen är omrenderad 11-27 17:24. Titta igen, sedan Godkänn.",
   "fixed": false,
   "at": 1,
   "render": ""
@@ -12830,7 +12834,7 @@
   "time": "",
   "sec": -1,
   "tags": [],
-  "note": "KOLLA (Sanna): slutfilmen 27/11, sedan Godkänn.",
+  "note": "KOLLA (Sanna): du godkände 27/11 14:34, men filmen är omrenderad 11-27 17:13. Titta igen, sedan Godkänn.",
   "fixed": false,
   "at": 1,
   "render": ""
@@ -12861,9 +12865,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): filmen står som godkänd av dig 27/11 i julkalendertabellen. Tryck Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795891440641
  },
  "attgora-J09-1": {
   "ep": "J09",
@@ -12871,16 +12876,17 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): godkänd 20/11, ombyggd med irisslutet 27/11. Kolla slutet, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795891440641
  },
  "attgora-J12-1": {
   "ep": "J12",
   "time": "",
   "sec": -1,
   "tags": [],
-  "note": "KOLLA (Sanna): ny v3-film 28/11 (1:44), efter ditt ja 27/11. Titta, sedan Godkänn.",
+  "note": "KOLLA (Sanna): du godkände 27/11 20:57, men filmen är omrenderad 11-28 11:56. Titta igen, sedan Godkänn.",
   "fixed": false,
   "at": 1,
   "render": ""
@@ -12891,9 +12897,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): nya Gröna sången (014 v2), slutfilmen 27/11, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795891440641
  },
  "attgora-J14-1": {
   "ep": "J14",
@@ -12901,9 +12908,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): du godkände förhandsvisningen 27/11. Kolla slutfilmen, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795891440641
  },
  "attgora-J21-1": {
   "ep": "J21",
@@ -12911,9 +12919,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): bara ritintrot är omrenderat, inte resten av 019. Räcker det? Väntar på ditt ja.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795891440641
  },
  "attgora-P-jul-1": {
   "ep": "P-jul",
@@ -12940,7 +12949,7 @@
   "time": "",
   "sec": -1,
   "tags": [],
-  "note": "KOLLA (Sanna): slutfilmen. Text och miniatyr finns: redo att ladda upp efter Godkänn.",
+  "note": "KOLLA (Sanna): du godkände 27/11 09:37, men filmen är omrenderad 11-27 16:00. Titta igen, sedan Godkänn.",
   "fixed": false,
   "at": 1,
   "render": ""
@@ -12951,9 +12960,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): renderingen 27/11.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795891440641
  },
  "attgora-059-2": {
   "ep": "059",
@@ -12990,7 +13000,7 @@
   "time": "",
   "sec": -1,
   "tags": [],
-  "note": "KOLLA (Sanna): renderingen 28/11 säger att tassarna (1:00) är fixade. Din anteckning gäller renderingen 27/11: bocka av om den stämmer.",
+  "note": "KOLLA (Sanna): du godkände 27/11 21:52, men filmen är omrenderad 11-28 11:27. Titta igen, sedan Godkänn.",
   "fixed": false,
   "at": 1,
   "render": ""
@@ -13020,7 +13030,7 @@
   "time": "",
   "sec": -1,
   "tags": [],
-  "note": "KOLLA (Sanna): förhandsvisningen 28/11.",
+  "note": "KOLLA (Sanna): du godkände 27/11 22:11, men filmen är omrenderad 11-28 16:21. Titta igen, sedan Godkänn.",
   "fixed": false,
   "at": 1,
   "render": ""
