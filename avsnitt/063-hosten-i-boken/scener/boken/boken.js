@@ -25,7 +25,7 @@ const P = '/produktion/three-rum/popupbok/bilder/', B = '/assets/bakgrunder/', R
 const [GRAN, STEN, HIMMEL, KULLE_BAK, KULLE_FRAM, MOLN1, MOLN2, MOLN3, EK_GRON, EK_HOST, TRAD, LOVHOG, SVAMP, EKOLLON, STUBBE,
   LOV_R, LOV_G, LOV_B] = await Promise.all([
   B + 'skogen-gron-saker/gran.png', B + 'skogen-saker/sten.png',
-  ...['himmel', 'kulle-bak-host', 'kulle-fram-host', 'moln-stor', 'moln-mellan', 'moln-liten', 'ek-gron', 'ek-host', 'trad-gult', 'lovhog', 'svamp', 'ekollon'].map(n => P + n + '.png'),
+  ...['himmel', 'kulle-bak-host', 'kulle-fram-host', 'moln-stor', 'moln-mellan', 'moln-liten', 'ek-gron', 'ek-host', 'trad-gult', LUFT ? 'lovhog-bok' : 'lovhog', LUFT ? 'svampklase' : 'svamp', 'ekollon'].map(n => P + n + '.png'),
   RQ + 'stubbe/cut/stubbe.png', ...['rott', 'gult', 'brunt'].map(n => `${RQ}lov/cut/lov-${n}.png`)].map(lad));
 const [LOV_I, EKORRE_I] = await Promise.all([bild(RQ + 'lov/cut/lov-orange.png'), bild(RQ + 'ekorre-orange/cut/ekorre-orange.png')]);
 const LOV_O = tex(trim(LOV_I));
@@ -91,16 +91,21 @@ platt(tex(mark('#B99A45', '#CDB264', '#8F8A3A')), 2.26, 0, 0.0, 1.5, SIDA + 0.00
 const STUBBEN = kort(STUBBE, LUFT ? 0.2 : 0.17, LUFT ? 0.88 : 0.78, LUFT ? -0.22 : -0.08);   // ?prov=l: bakom svampen och fri från trädstammen (Sanna 28/11 "polish position of stubbe")   // Sanna 28/11 "move stubbe more to the right"
 if (LUFT) { STUBBEN.m.visible = false; if (STUBBEN.flik) STUBBEN.flik.visible = false; }   // stubben borta och svampen mindre (Sanna 28/11, 3:08)
 // svampen en bit till vänster om stubben med luft emellan (Sanna 28/11 "move mushroom more to the left", "create some air between them")
-const SVAMPEN = kort(SVAMP, LUFT ? 0.085 : 0.17, LUFT ? 0.76 : 0.74, 0.16, { flik: false });   // Sanna 28/11 "make svamp smaller"   // 0,13 skymdes av svansen (QA förbättring 5); en bit åt höger så att den står bredvid räven, inte framför benen
-const HOG = { x: 0.37, z: 0.34 }, HOGH = LUFT ? 0.256 : 0.32;   // "en stor lövhög": nästan lika hög som räven (0,26 var mindre än räven), fri från svampen och räven på mitten
+const SVAMPEN = kort(SVAMP, LUFT ? 0.125 : 0.17, LUFT ? 0.8 : 0.74, 0.16, { flik: false });   // Sanna 28/11 "cluster of mushrooms": en klase om fyra i en bild (Flow)   // Sanna 28/11 "make svamp smaller"   // 0,13 skymdes av svansen (QA förbättring 5); en bit åt höger så att den står bredvid räven, inte framför benen
+const HOG = { x: LUFT ? 0.355 : 0.37, z: 0.34 }, HOGH = LUFT ? 0.222 : 0.32;   // "en stor lövhög": nästan lika hög som räven (0,26 var mindre än räven), fri från svampen och räven på mitten
 const HOGBAK = kort(LOVHOG, HOGH, HOG.x, HOG.z), HOGFRAM = kort(nedre(LOVHOG, 0.5), HOGH * (0.5 + NEDRE_KANT), HOG.x, HOG.z + 0.06, { flik: false });
 const EKOLLON_POS = LUFT ? [[-0.53, 0.03], [-0.38, 0.13], [-0.23, 0.04]] : [[-0.5, 0.06], [-0.38, 0.1], [-0.26, 0.05]];   // ?prov=l: förskjutna, inte på en rad
 const EKOLLONEN = EKOLLON_POS.map(([x, z]) => kort(EKOLLON, LUFT ? 0.042 : 0.05, x, z, { flik: false }));
+// Sanna 28/11 "3 separate ekollon" och "slight different angle": tre olika ekollon, lutade åt olika håll runt sin mitt, så att de ligger på marken
+if (LUFT) (await Promise.all(['rund', 'smal', 'skaft'].map(n => lad(P + `ekollon-${n}.png`)))).forEach((map, i) => {
+  const h = [0.052, 0.056, 0.058][i], w = h * map.image.width / map.image.height, a = [0.3, -0.22, 0.42][i], { m } = EKOLLONEN[i];
+  const g = new THREE.PlaneGeometry(w, h); g.rotateZ(a); g.translate(0, Math.hypot(w / 2 * Math.sin(a), h / 2 * Math.cos(a)) * 0.97, 0);
+  const k = kort(map, h, ...EKOLLON_POS[i], { flik: false }); scen.remove(m); k.m.geometry = g; k.m.children.forEach(c => { if (c.geometry?.type === 'PlaneGeometry') c.geometry = g; }); EKOLLONEN[i] = k; });
 // förgrund (Sanna 28/11 "need more fg assets", som 062:s tuvor): grästuvor och små stenar längs sidans främre del och kanterna,
 // utanför lövhögen, rävens vägar och ekollonen; busken bakom stubben döljer sidans kant till höger. [bild, höjd, x, z]
-const [GRAS, BUSKE] = LUFT ? await Promise.all(['/assets/stiltest-premium/cut/egen/gras.png', B + 'skogen-saker/buske.png'].map(lad)) : [];
+const [GRAS, BUSKE] = LUFT ? await Promise.all(['/assets/stiltest-premium/cut/egen/gras.png', P + 'buske-host.png'].map(lad)) : [];
 const FORGRUND = LUFT ? [[GRAS, 0.13, -0.9, 0.42], [GRAS, 0.11, -0.94, -0.02], [GRAS, 0.15, -0.6, 0.5], [STEN, 0.06, -0.44, 0.58],
-  [GRAS, 0.12, 0.26, 0.62], [STEN, 0.05, 0.62, 0.56], [GRAS, 0.13, 0.9, 0.4], [BUSKE, 0.26, 0.98, -0.4]].map(([m, h, x, z]) => kort(m, h, x, z)) : [];   // Sanna 28/11 "a bit less grass, and nothing outside book": allt inom sidan
+  [GRAS, 0.12, 0.26, 0.62], [STEN, 0.05, 0.62, 0.56], [GRAS, 0.13, 0.9, 0.4], [BUSKE, 0.26, 0.96, -0.4]].map(([m, h, x, z]) => kort(m, h, x, z)) : [];   // Sanna 28/11 "a bit less grass, and nothing outside book": allt inom sidan
 const EKORREN = kort(EKORRE, 0.15 * L85, EK.x - 0.1, EK.z - 0.06, { flik: false });
 // tre löv på marken, stående kort (0,07 platta syntes inte, QA förbättring 1): det röda vid eken, det gula framme till höger (framför högen, inte framför räven), det bruna vid stubben mellan räven och svampen (syns också i helbilden i rad 19)
 // Sanna 28/11 "the leaves on ground need to be more visible": större (0,18 i stället för 0,136), starkare färg (det bruna mörkare mot den
@@ -176,12 +181,12 @@ ljuset(scen, { himmel: ['#FFF8EC', '#D8B892', 2.2], sol: ['#FFE8CC', 2.2] });
 const DOF = djupskarpa(SC);
 
 // ---- rävens platser och rörelser ----
-const PLATS = { in: [-0.64, 0.2], mitt: [0.08, 0.2], 'fore-hog': [0.06, 0.48], hog: [HOG.x, HOG.z + 0.02], 'framfor-hog': [0.14, 0.42], ekollon: [-0.11, 0.15], svamp: LUFT ? [0.57, 0.04] : [0.5, 0.06] };   // ekollon: så att det tredje ekollonet syns bredvid räven
+const PLATS = { in: [-0.64, 0.2], mitt: [0.08, 0.2], 'fore-hog': [0.06, 0.48], hog: [HOG.x, HOG.z + 0.02], 'framfor-hog': [0.14, 0.42], ekollon: [-0.11, 0.15], svamp: LUFT ? [0.6, 0.04] : [0.5, 0.06] };   // ekollon: så att det tredje ekollonet syns bredvid räven
 // hopp: xz flyttas inom [xz0, xz1] av hoppet (in i högen: först fram, sedan rakt ner; ut ur högen: först upp, sedan fram)
 const HOPP = [
-  { t0: S('16') + 0.1, t1: S('16') + 0.55 + 0.25, fran: PLATS['fore-hog'], till: PLATS.hog, h: 0.22, xz: [0.15, 0.75] },   // in i högen över främre halvan, landar på "Hopp!"
-  { t0: MAL('16b', 26) + 0.55, t1: MAL('16b', 26) + 1.05, fran: PLATS.hog, till: PLATS.hog, h: 0.16, xz: [0, 1] },   // en gång till … hopp! landar på "hopp" (ordet 0,80–1,64 s in), som rad 16
-  { t0: S('17') - 0.8, t1: S('17') - 0.1, fran: PLATS.hog, till: PLATS['framfor-hog'], h: 0.24, xz: [0.35, 1] },   // ut ur högen, över främre halvan, i högens vy: landar före klippet till närbilden
+  { t0: S('16') + 0.1, t1: S('16') + 0.55 + 0.25, fran: PLATS['fore-hog'], till: PLATS.hog, h: 0.165, xz: [0.15, 0.75] },   // in i högen över främre halvan, landar på "Hopp!"
+  { t0: MAL('16b', 26) + 0.55, t1: MAL('16b', 26) + 1.05, fran: PLATS.hog, till: PLATS.hog, h: 0.14, xz: [0, 1] },   // en gång till … hopp! landar på "hopp" (ordet 0,80–1,64 s in), som rad 16
+  { t0: S('17') - 0.8, t1: S('17') - 0.1, fran: PLATS.hog, till: PLATS['framfor-hog'], h: 0.165, xz: [0.35, 1] },   // ut ur högen, över främre halvan, i högens vy: landar före klippet till närbilden
 ];
 const GA = [   // går lugnt: [start, slut, från, till]
   [S('07') + 0.15, S('07') + 2.55, PLATS.in, PLATS.mitt],   // entrén (Sanna 28/11, samma i alla bokavsnitt): in i halvbilden från vänster, där marken är fri (högen står till höger)
@@ -304,7 +309,7 @@ async function ritaRav(t) {
     im.setAttribute('transform', `translate(${x0 + sid * 70 * Math.sin(Math.PI * u)} ${lerp(y0, FOT - 30, u * u)}) rotate(${r0 + sid * 200 * u}) scale(1 ${(1 - 0.6 * k01((t - a - 0.8) / 0.2)).toFixed(2)})`); im.setAttribute('opacity', (1 - k01((t - a - 1.0) / 0.4)).toFixed(2)); });
   // lövhögen: figuren nedåt i kortet, allt under kortets fot klipps bort
   const sj = SJUNK * iHogen(t); $('figurer').setAttribute('transform', `translate(0 ${sj.toFixed(1)})`);
-  $('vattenKant').setAttribute('d', sj > 0.5 ? `M-400 -400H1600V${(FOT - 200 * iHogen(t)).toFixed(1)}H-400Z` : 'M-400 -400H1600V2000H-400Z'); $('vattenYta').innerHTML = '';
+  $('vattenKant').setAttribute('d', sj > 0.5 ? `M-400 -400H1600V${(FOT - 200 * iHogen(t) * k01(1 - ravPos(t)[1] / 0.1)).toFixed(1)}H-400Z` : 'M-400 -400H1600V2000H-400Z'); $('vattenYta').innerHTML = '';
   await RAVKORT.textur(t);
 }
 
@@ -479,13 +484,13 @@ const VY = {
   nos: g => [g.clone().add(v3(-0.07, 0.22, 0.8)), g.clone().add(v3(-0.07, 0.17, 0)), 28],   // räven hel och ekollonen vid fötterna (21b: räven luktar på dem, QA förbättring 4)
   bred: () => [v3(0, 0.6, 1.8), v3(0, 0.34, -0.2), LUFT ? 26 : 28],   // ?prov=l: pärmens kant syntes nere till vänster utan granarna
   halsduk: () => [v3(-0.06, 0.36, 1.12), v3(-0.06, 0.17, 0.26), 30],   // hela räven och halsduken på marken
-  hog: () => LUFT ? [v3(HOG.x - 0.2, 0.46, HOG.z + 1.08), v3(HOG.x - 0.2, 0.23, HOG.z + 0.02), 28] : [v3(HOG.x - 0.14, 0.5, HOG.z + 1.08), v3(HOG.x - 0.14, 0.25, HOG.z + 0.02), 30],   // utan trädet vid stubben syntes sidkanten och bordet till höger   // vidare än storyboarden: hoppet syns helt
-  uppslag: () => [v3(0, 0.98, 1.8), v3(0, 0.12, 0.0), LUFT ? 25 : 28],   // ?prov=l: utan granarna syntes bordet uppe till vänster   // fov 28: bokens kant syns inte
-  ekmark: () => [v3(-0.3, 0.42, 0.95), v3(-0.33, 0.13, 0.02), 30],
-  ekollon: () => [v3(-0.38, 0.22, 0.42), v3(-0.38, 0.1, 0.06), 28],
+  hog: () => LUFT ? [v3(HOG.x - 0.13, 0.46, HOG.z + 1.16), v3(HOG.x - 0.21, 0.27, HOG.z + 0.02), 29.5] : [v3(HOG.x - 0.14, 0.5, HOG.z + 1.08), v3(HOG.x - 0.14, 0.25, HOG.z + 0.02), 30],   // utan trädet vid stubben syntes sidkanten och bordet till höger   // vidare än storyboarden: hoppet syns helt
+  uppslag: () => LUFT ? [v3(-0.07, 0.93, 1.78), v3(-0.05, 0.12, 0.22), 22] : [v3(0, 0.98, 1.8), v3(0, 0.12, 0.0), 28],   // Sanna 28/11 "show leaves better in frame": lägre och närmare, så att löven på marken ligger mitt i bilden  // fov 28: bokens kant syns inte
+  ekmark: () => LUFT ? [v3(-0.36, 0.42, 0.95), v3(-0.29, 0.13, 0.02), 30] : [v3(-0.3, 0.42, 0.95), v3(-0.33, 0.13, 0.02), 30],
+  ekollon: () => LUFT ? [v3(-0.325, 0.24, 0.6), v3(-0.325, 0.11, 0.06), 28] : [v3(-0.38, 0.22, 0.42), v3(-0.38, 0.1, 0.06), 28],   // Sanna 28/11 "show all in frame": alla tre ekollonen och siffrorna 1–3
   stam: () => [v3(-0.3, 0.42, 0.95), v3(-0.3, 0.2, -0.04), 30],   // ekorren vid stammen och hela räven vid ekollonen
   stubbe: () => LUFT ? [v3(0.62, 0.4, 1.1), v3(0.5, 0.2, 0.0), 26] : [v3(0.72, 0.4, 1.1), v3(0.48, 0.2, 0.0), 28],   // tittar lite åt vänster (sidans högra kant syns inte); räven ryms vid svampen (22b, 24e)
-  'rav-svamp': () => LUFT ? [v3(0.6, 0.42, 1.02), v3(0.52, 0.2, 0.08), 28] : [v3(0.68, 0.42, 1.0), v3(0.5, 0.2, 0.08), 30],
+  'rav-svamp': () => LUFT ? [v3(0.74, 0.42, 1.04), v3(0.57, 0.18, 0.08), 28] : [v3(0.68, 0.42, 1.0), v3(0.5, 0.2, 0.08), 30],
   hejda: g => [g.clone().add(v3(0.18, 0.34, 0.95)), g.clone().add(v3(-0.18, 0.2, -0.3)), 32],
   slut: () => [v3(-0.1, 2.3, 2.9), v3(0, 0.1, 0.05), 32],   // den stängda boken hel och i mitten, också efter pushen (062:s läge skar pärmens främre hörn)
 };
