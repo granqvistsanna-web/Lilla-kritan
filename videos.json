@@ -2034,5 +2034,13 @@
   "file": "produktion/youtube/shorts/gissa/bokstaver/drake/drake-staende.mp4",
   "status": "granska",
   "name": "Gissa D Draken"
+ },
+ "GB-d-16x9": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/GB-d-16x9-1128-1833.mp4",
+  "duration": 26.9,
+  "rendered": "2026-11-28 18:33",
+  "file": "produktion/youtube/shorts/gissa/bokstaver/drake/drake-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa D Draken 16:9"
  }
 }
