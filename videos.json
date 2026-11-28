@@ -1524,8 +1524,10 @@
   "duration": 271.2,
   "rendered": "2026-11-27 17:30 (Slutrendering 27/11 (scenen i molnet): fågelholken hel (ny platta, holken speglad och 70 px till vänster), [excited] kvar enligt Sanna, plus QA-rättningarna 27/11)",
   "file": "produktion/youtube/shorts/jul/16-grisen-matar-faglarna/16-grisen-matar-faglarna.mp4",
-  "status": "granska",
-  "name": "Grisen matar fåglarna"
+  "status": "schemalagd",
+  "name": "Grisen matar fåglarna",
+  "publish": "2026-12-16 05:00",
+  "youtube": "https://youtu.be/0Q97GT8Ype0"
  },
  "J17": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J17-1127-1548.mp4",
