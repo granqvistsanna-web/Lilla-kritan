@@ -185,7 +185,7 @@ export const RADER = [
     bild: 'Den röda halsduken lindas om halsen på *"halsduk"*', ljudtext: 'swoosh, pop', s: {} },
   { id: '22g', d: 0.3 + L(49) + 1.8, plats: 'Snöbollarna, halvbild', malin: [[49, 0.3]],
     ljud: [['glitter/glitter-3', 0.3 + ORD.fin], ['klapp/klapp-1', 0.3 + L(49) + 0.15], ['klapp/klapp-2', 0.3 + L(49) + 0.65], ['klapp/klapp-1', 0.3 + L(49) + 1.15], K('kanin-ny-fniss-2', 0.3 + L(49) + 0.6)],
-    bild: 'Snögubben studsar lite och glittrar på *"fin"*. Kaninen klappar', ljudtext: 'glitter, klapp ×3, kanin-ny-fniss-2', s: { vy: 'bollar' } },
+    bild: 'Snögubben studsar lite och glittrar på *"fin"*. Kaninen klappar', ljudtext: 'glitter, klapp ×3, kanin-ny-fniss-2', s: { vy: 'gubbkanin' } },
 
   // --- Hej då ---
   { id: '23', d: 0.2 + L(38) + SVAR, plats: 'Kaninen, närbild', malin: [[38, 0.2]], ljud: [K('kanin-ny-jippi-2', 0.2 + L(38) + 0.2)],
