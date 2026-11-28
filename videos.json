@@ -1534,8 +1534,10 @@
   "duration": 239.7,
   "rendered": "2026-11-27 15:49 (Slutrendering 27/11 (molnet, 1080p): alla QA-rättningar från förhandsvisningen, irisslutet med 3D-stängning, 239,7 s, −16,0 LUFS)",
   "file": "produktion/youtube/shorts/jul/17-hunden-gar-pa-pottan/17-hunden-gar-pa-pottan.mp4",
-  "status": "granska",
-  "name": "Hunden går på pottan"
+  "status": "schemalagd",
+  "name": "Hunden går på pottan",
+  "publish": "2026-12-17 05:00",
+  "youtube": "https://youtu.be/DCWq-BQ9_EA"
  },
  "ABC-e3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-e3-1126-0853.mp4",
