@@ -1,6 +1,6 @@
 ---
 name: lk-figur
-description: Rig, pose and animate a Lilla Kritan ("LK") character in art direction v2, the way Kanel the bunny was done. Parts in a 1024 rig with pivots, movable tummy and muzzle patches, face measured and drawn in code, the pose()/ansikte() blend API, the direction pose, sitting and gripping in a vehicle, deterministic render(t) animation (ears lag, tail wiggle, blink, walk, hop, wave, follow camera, boil), vehicle motion, and Playwright + ffmpeg rendering, plus the gotchas hit along the way. Use when the user says "lk character", "lk figur", "ny figur", "ny lk-figur", "new character for lilla kritan", "v2 character", "v2-figur", "rigga figur", "rig a character", "animera figuren", "animate the character", "pose", "riktningspose", "make a character in art direction v2", or puts a character in a vehicle.
+description: Rig, pose and animate a Lilla Kritan ("LK") character in art direction v2, the way Kanel the bunny was done. Parts in a 1024 rig with pivots, movable tummy and muzzle patches, face measured and drawn in code, the pose()/ansikte() blend API, the direction pose, sitting and gripping in a vehicle, deterministic render(t) animation (ears lag, tail wiggle, blink, walk, hop, wave, follow camera, boil), vehicle motion, and Playwright + ffmpeg rendering, plus the gotchas hit along the way. Use when the user says "lk character", "lk figur", "ny figur", "ny lk-figur", "new character for lilla kritan", "v2 character", "v2-figur", "rigga figur", "rig a character", "animera figuren", "animate the character", "pose", "riktningspose", "make a character in art direction v2", or puts a character in a vehicle. Also for dance or fluid movement on the beat ("dans", "dansar i takt", "discot", "improve dancing", "fluid motion", "flytande rörelse").
 ---
 
 # LK figur: rig, pose, animate (art direction v2)
@@ -161,7 +161,7 @@ const LANGD = AVSNITT.reduce((s, [d]) => s + d, 0), lage = filmSekvens(AVSNITT, 
 - [ ] Nothing is frozen. A held pose still breathes, and the tail and ears keep their rest sway; only blink and boil moving reads as a still image.
 - [ ] The eyes go first: `titt` leads a walk, reach or turn by about 0.2 s.
 - [ ] A loop does not repeat bar for bar for more than about 4 s without an accent.
-- [ ] Still inside the user's rules: one-piece arms (no bent arms, no lag or settle on arms), no spins or flips, calm hops, arms slide in and out behind the body.
+- [ ] Still inside the user's rules: one-piece arms (no bent arms, no lag or settle on arms; the only exception is a whole, free arm swaying ≤ 7° in the beat, see 3c), no spins or flips, calm hops, arms slide in and out behind the body.
 
 **Motion fixes in every rig (2026-11-10, user-approved on the owl first; before/after film `assets/karaktarer/ugglan-ulla/premium/ulla-fore-efter.mp4`).** Port these when a rig or an episode engine is copied:
 - `hoppa`: `kant = mjuk(l/0.1)·mjuk((1−l)/0.1)`, `fart = |1−2l|·kant`; stretch `sy = 0.1·fart`, `sx = −0.075·fart` (Mor 0.075/−0.0625), feet `−30·kant`, ear lag `vy·kant`, happy eyes `kant`. Nothing switches on in one frame, and the stretch is biggest at takeoff and landing, none at the top.
@@ -204,6 +204,31 @@ Shake: fades in 0.35 s / out 0.45 s, gaze follows (`titt` 9 px), body leans ≤ 
 - On in `?rorelse=` and `?film=1`; `?mesh=0` turns it off. Not yet in episodes. Clothes (`troja`) stay affine and don't follow `bula`.
 
 **Not covered yet:** `fjarilen-fia` (flies, other moves), Humle's film (it has none). Kanel's own `vinka`/`stilla`, Hugo's sequencer and Fia's film are still per-figure copies.
+
+## 3c. Flytande dans och rörelse i takt (006 v2, 2026-11-28)
+
+**Godkänt av Sanna 28/11:** dansen i 006:s discot (efter *"improve dancing"*): *"much better, can we apply this fluid motion to dino in rest of clip too"*. Därför fick Disa samma rörelse i båten. Det utförandet är levererat som förhandsvisning men inte uttryckligen godkänt. Resten nedan (värden, fallgropar) är Claudes slutsatser ur arbetet.
+
+Kopiera koden: `dans`, `hopp`, `klapp`, `rentOga`, `lageMjuk` i `avsnitt/006-orange-baten/v2/scener/discot/index.html`; `livAt`, `batLiv` i `scener/kit.js`; `LIV` i `sjon/` och `bryggan/index.html`. Det är lugn rörelse, inte studs: små vinklar, målade armar i en bit, inga fjädrar, ingen figur snurrar eller vänds.
+
+- **Takten mäts ur sången.** 006: `x = (E − 61.3) / 0.576` (avsnittstid, slag nr x). Kontrollera rutnätet på flera ställen; i 006 stämde det tydligt i danspausen (187–199 s), oklarare på andra ställen.
+- **Tyngden landar på slaget.** Åt sidan: `s = sin(π/2 · cos(πx))`, ±1 på slaget, alla åt samma håll. Ner: `ner = (1 + cos(2πx)) / 2`, 1 på slaget.
+
+| | Stående (`dans`, full styrka) | Sittande i båt (`batLiv`, k = 1) |
+|---|---|---|
+| Sidled, lutning | 36 px, 4° (Fia flyger: 40 px, 7°, sjunker 18 px) | 14 px, 3,2° |
+| Sjunker | `strack −0.028·ner`, `bred 0.018·ner`, `lyft −16·(1 − ner)`, en fot lyfts 30 px | `strack 0.012 − 0.034·ner`, `bred 0.016·ner` |
+| Huvudet | följer kroppen | `rikt 0.1·e`, `upp 0.12·(0.5 − ner)` |
+| Svans, armar | riggens `ROR.dansa`, satt på slagen | svans 7°, lediga armar 7° |
+| Armar upp | 4 slag turas om, 4 slag uppe: 56° ± 6°, `vink: 1` | – |
+
+- **Följer efter i fas, inte med fjäder** (`batLiv`): samma gung som kroppen, huvudet 0,22 slag senare (`e`), svans och lediga armar 0,4 slag senare (`ee`). Ingen efterstuds, inga extra leder, ingen böjd arm (släp och efterstudsning i armarna, A + C, är avvisade).
+- **Lägg rörelsen ovanpå skottets pose** (`{ ...p, x: (p.x || 0) + … }`), styrka per rad i `LIV = [[tid, k], …]` (`livAt` glider mellan dem på 0,8 s): 1 i refrängerna (0,9–0,8 på glada rader), 0,35–0,8 när figuren pekar, tittar eller tänker, 0,12–0,2 ledsen eller skakar på huvudet, 0 när en tass ritar eller träffar en sak. Dra ner när något ligger nära (0,3 vid apelsinbubblan, annars nådde Disas taggar den).
+- **Bara lediga armar rör sig**, med mjuk vikt: full vid ≤ 4°, noll vid ≥ 14°, gånger `1 − vink` och `1 − fram`. En hård tröskel gav hopp.
+- **Solister dansar fullt, de andra mindre:** 0,6 för dem som tittar på (blicken på solisten, inga armar upp), 0,7 i magen-raden. Händerna möts på slaget, hoppet är ett per två slag och landar på slaget. De som tittar får reaktionsslag (`REAK`).
+- **Byten mellan lägen** glider över 0,4 s (`lageMjuk`: blanda förra lägets ansikte och pose).
+
+Fallgropar: armar runt 100° lossnar från kroppen (håll 56–62° med riggens `vink`). Två ögonuttryck får inte visas halvt om halvt (dubbla ögon): byt hårt eller kör `rentOga`. Klipp inte av fötter eller taggar i närbilder (zoomen i solona högst 1,06). Hoppet är dämpat (×0,7 på `lyft`) så att grodan inte når klistermärket. Armarna kan nudda grannen när figurerna står tätt (känd brist i 006:s discot).
 
 ## 4. Things to consider (gotchas)
 

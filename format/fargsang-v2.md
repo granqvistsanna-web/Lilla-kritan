@@ -62,6 +62,7 @@ Räkna om Sannas filmtid till avsnittstid innan du letar i koden, och skriv form
 - **Speglad scen:** 013:s scener ritas spegelvänt. Ett positivt `BX` flyttar brandbilen åt **vänster** på skärmen, och kaninens `arm-l` sitter på motorhuvsidan. Prova en stillbild innan du ändrar ett tecken.
 - **Armarna i bilen:** riktningsposens bortre arm glider in bakom kroppen först nära en hel vändning, annars ser ena armen kortare ut. Tassen på motorhuvsidan lyfts så att den syns.
 - **Klapp:** händerna ska mötas över magen, annars syns inget klapp.
+- **Dansen i discot och figuren i fordonet rör sig flytande i takt** (006 v2, Sanna 2026-11-28: *"much better"* om dansen): tyngden på slaget, huvud, svans och lediga armar följer efter, styrka per rad. Värden, kod och fallgropar: skillen `lk-figur`, avsnitt 3c.
 - **Munnar i discot** öppnas bara på slaget och är mindre (0,72), annars ser figurerna "nya" ut.
 - **Hejdå:** vinkningarna börjar en i taget (0,25 s isär). Fordonet kör fram bakifrån genom en lucka mellan dansarna och växer mjukt; dansarna krymper samtidigt.
 - **Ingen slump som byter bild:** äppelträd får ett fast antal äpplen (annars flimrar de).
