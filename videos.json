@@ -2226,11 +2226,16 @@
   "status": "granska"
  },
  "PUSSEL-mix-6": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/PUSSEL-mix-6-1128-2110.mp4",
   "duration": 45.2,
-  "rendered": "2026-11-28 21:10 (prov 28/11: ett av sex nya pussel, remsor med alla snitt ligger som bilder)",
+  "rendered": "2026-11-28 21:12",
   "file": "produktion/youtube/pussel/pussel-test.mp4",
   "status": "granska",
-  "name": "Pussel Mix 6: prov på glassen"
+  "name": "Pussel Mix 6: prov på glassen",
+  "stills": [
+   {
+    "label": "vanten",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/PUSSEL-mix-6-1128-2112-1.png"
+   }
+  ]
  }
 }
