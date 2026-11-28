@@ -62,14 +62,14 @@ pa(bredare(HIMMEL, 1.5), 1.53, 0, 0.07 + 1.53 / 2, 0.004, LUFT ? 2.5 : 2.3, '#E4
 // Sanna 28/11 "no cloud overlap for any videos, no cloud over sun": molnen drev förr 0,01–0,012/s åt var sitt håll och gled in i varandra.
 // Nu fasta platser fria från varandra (och solen), eget djup per moln och bara en lugn gungning ±0,05, som 062.
 const MOLNEN = [[MOLN1, 0.22, -0.66, 0.9], [MOLN2, 0.16, -0.2, 1.05], [MOLN3, 0.13, 0.62, 1.0]].map(([m, h, x, y], i) => ({ m: pa(m, h, x, y, 0.016 + 0.006 * i), x, i }));
-const SKOG = LUFT ? [kort(TRAD, 0.78, -1.18, -0.43, { vaj: 3 }), kort(STEN, 0.08, -1.04, -0.36)]   // vänster ram och stenarna vid trädens fötter
+const SKOG = LUFT ? [kort(TRAD, 0.74, -0.86, -0.45, { vaj: 3 }), kort(STEN, 0.08, -0.72, -0.36)]   // Sanna 28/11 "move left tree in more", "in to the right"   // vänster ram och stenarna vid trädens fötter
   : [[-1.0, -0.36, 0.5], [-0.8, -0.42, 0.6], [0.88, -0.38, 0.56], [1.02, -0.32, 0.44]].map(([x, z, h]) => kort(GRAN, h, x, z));
 const TRADET = LUFT ? kort(TRAD, 0.92, 0.98, -0.43, { vaj: 1 }) : kort(TRAD, 0.62, 0.42, -0.4, { vaj: 1 });   // större (Sanna 28/11 "make tree larger")
 if (LUFT) { TRADET.m.visible = false; if (TRADET.flik) TRADET.flik.visible = false; }   // trädet vid stubben borta (Sanna 28/11 "remove the tree")
 // eken: grön från början (Sanna 27/11: "a green tree changed to autumn colors"). ek-gron.png är ek.png nedskalad till ek-host.png:s
 // ruta med samma tunna kant, så att de ligger exakt på varandra. Höstfärgen breder ut sig från kritans löv (rad 05) i en växande
 // cirkel med mjuk kant, ritad på kortets egen bild, och lövet ritas in i kronan när den är klar
-const EK = { x: -0.42, z: -0.2, h: L85 };
+const EK = LUFT ? { x: -0.32, z: -0.2, h: 0.75 } : { x: -0.42, z: -0.2, h: L85 };   // Sanna 28/11 "orange tree is too far left, make a bit smaller and move in"
 const EKHOST_C = duk(EK_HOST.image.width, EK_HOST.image.height), EKHOST_T = tex(EKHOST_C);
 const EKHOST = kort(EKHOST_T, EK.h, EK.x, EK.z), EKFARG_C = duk(EKHOST_C.width, EKHOST_C.height);
 const LOVPOS = v3(EK.x + 0.2 * EK.h, SIDA + 0.7 * EK.h, EK.z + 0.006), LOVH = 0.15 * EK.h;   // kritans löv på en gren
@@ -95,6 +95,11 @@ const HOG = { x: 0.37, z: 0.34 }, HOGH = LUFT ? 0.256 : 0.32;   // "en stor löv
 const HOGBAK = kort(LOVHOG, HOGH, HOG.x, HOG.z), HOGFRAM = kort(nedre(LOVHOG, 0.5), HOGH * (0.5 + NEDRE_KANT), HOG.x, HOG.z + 0.06, { flik: false });
 const EKOLLON_POS = LUFT ? [[-0.53, 0.03], [-0.38, 0.13], [-0.23, 0.04]] : [[-0.5, 0.06], [-0.38, 0.1], [-0.26, 0.05]];   // ?prov=l: förskjutna, inte på en rad
 const EKOLLONEN = EKOLLON_POS.map(([x, z]) => kort(EKOLLON, LUFT ? 0.042 : 0.05, x, z, { flik: false }));
+// förgrund (Sanna 28/11 "need more fg assets", som 062:s tuvor): grästuvor och små stenar längs sidans främre del och kanterna,
+// utanför lövhögen, rävens vägar och ekollonen; busken bakom stubben döljer sidans kant till höger. [bild, höjd, x, z]
+const [GRAS, BUSKE] = LUFT ? await Promise.all(['/assets/stiltest-premium/cut/egen/gras.png', B + 'skogen-saker/buske.png'].map(lad)) : [];
+const FORGRUND = LUFT ? [[GRAS, 0.13, -0.9, 0.42], [GRAS, 0.11, -0.94, -0.02], [GRAS, 0.15, -0.6, 0.5], [STEN, 0.06, -0.44, 0.58],
+  [GRAS, 0.12, 0.26, 0.62], [STEN, 0.05, 0.62, 0.56], [GRAS, 0.13, 0.9, 0.4], [BUSKE, 0.26, 0.98, -0.4]].map(([m, h, x, z]) => kort(m, h, x, z)) : [];   // Sanna 28/11 "a bit less grass, and nothing outside book": allt inom sidan
 const EKORREN = kort(EKORRE, 0.15 * L85, EK.x - 0.1, EK.z - 0.06, { flik: false });
 // tre löv på marken, stående kort (0,07 platta syntes inte, QA förbättring 1): det röda vid eken, det gula framme till höger (framför högen, inte framför räven), det bruna vid stubben mellan räven och svampen (syns också i helbilden i rad 19)
 const MARKLOV = [[LOV_R, -0.66, 0.24, 0.5], [LOV_G, 0.36, 0.64, -0.4], [LOV_B, 0.66, 0.0, 0.9]].map(([m, x, z, rz]) => { const h = 0.16 * L85, k = kort(m, h, x, z + h / 2, { flik: false });
@@ -254,7 +259,7 @@ async function ritaRav(t) {
 // fix B (065): kameran är ute innan korten och pärmen fälls; pärmen 1,5–2,2 s efter STANG, när kameran är ute vid slut, linjärt in i satt() (annars slår den igen på 0,2 s)
 const OPPNA = S('01b'), STANG = S('26');
 const KORTEN = fallning(satt, OPPNA, STANG, { ner: SLUTET.ner, parm: SLUTET.parm, slag: true });   // slutet ur uppslag.js (Sanna 28/11 "more snappy")
-const ORDNING = KORTEN.upp([...BAK, ...SKOG, ...(LUFT ? [] : [TRADET]), EKHOST, STUBBEN, HOGBAK, HOGFRAM, ...EKOLLONEN]);
+const ORDNING = KORTEN.upp([...BAK, ...SKOG, ...(LUFT ? [] : [TRADET]), EKHOST, STUBBEN, HOGBAK, HOGFRAM, ...EKOLLONEN, ...FORGRUND]);
 RAVKORT.upp = RAV_UPP; EKORREN.upp = S('21c') + 0.1; SVAMPEN.upp = S('18') + 0.2;
 // ner: sakerna framifrån och bakåt, räven och ekorren sist (huvudpersonerna säger hej då längst), sedan pärmen
 KORTEN.ner([...ORDNING, SVAMPEN]);
