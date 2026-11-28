@@ -138,6 +138,7 @@ Lilla Kritans logotyp 1 s, sedan skrivbordet med den stängda blå boken. Inget 
 | 20 | Halvbild: kaninen skuttar lugnt till trädet och vinkar upp mot fåglarna, de piper i tur och ordning | Fåglarna säger hej till dig, kaninen. | `knarr-sno`, `fagel-pip` ×3, pip hej |
 | 21 | **Gissa 4.** Halvbild mot de tre snöbollarna, kaninen tittar på dem. Gisspaus 3 s, bollarna glimtar svagt | Tre snöbollar … vad ska det bli av dem? *(gisspaus 3 s)* | nyfiket pip |
 | 22 | På *"snögubbe"* fälls bollarna ner och snögubben fälls upp. Kaninen klappar | Ja, en snögubbe! | `pop`, `glitter`, `klapp`, fniss |
+| 22b–22m | **Snögubben byggs (Sanna 28/11).** Två stenar och två pinnar ligger i snön från början. Kaninen går till stenarna, böjer sig, tar dem och sätter dem som ögon. Sedan pinnarna vid granarna, som armar. Ingen näsa: kritan ritar en morot (gisspaus 3 s, fylls i), kaninen tar den och sätter den som näsa. Halsduken som förut, sedan klapp. Snögubben blir levande: blinkar, blinkar med ett öga, vinkar lugnt med en pinnarm och vickar lite. Kaninen blir förvånad och skrattar | Men snögubben har inget ansikte. · Där är två stenar! · Två ögon … · Där är två pinnar! · Två armar av pinnar. · Men snögubben har ingen näsa. · *(kritan ritar, gisspaus)* · En morot! · … och en morot till näsa! · Och en röd halsduk … · Vad fin snögubben blev! · Oj! Snögubben blinkar! | `knarr-sno` per steg, `sno-duns`, `pop`, `glitter`, `tindra`, `klapp`, fniss |
 | 23 ✱ | Närbild, kaninen tittar på oss. **Pausen:** förtjust pip, nick | Var det roligt i snön, kaninen? *(paus: förtjust pip, nick)* | förtjust pip |
 | 24 | Närmare halvbild, kaninen vinkar (armen högre, tydligt vift) | Hej då, kaninen! | pip hej då |
 | 24b | Snöflingan på himlen glimtar | Hej då, snöflingan! | `glimt` |
@@ -192,6 +193,17 @@ Malin – Professional Swedish Narration, Eleven v3, stability 0,5, similarity 0
 [happy] Fåglarna säger hej till dig, kaninen.
 [curious] Tre snöbollar … vad ska det bli av dem?
 [happy] Ja, en snögubbe!
+[curious] Men snögubben har inget ansikte.
+[warmly] Där är två stenar!
+[warmly] Två ögon …
+[happy] Där är två pinnar!
+[warmly] Två armar av pinnar.
+[curious] Men snögubben har ingen näsa.
+[happy] En morot!
+[playfully] … och en morot till näsa!
+[warmly] Och en röd halsduk, så att snögubben inte fryser.
+[happy] Vad fin snögubben blev!
+[playfully] Oj! Snögubben blinkar!
 [warmly] Var det roligt i snön, kaninen?
 [happy] Hej då, kaninen!
 [warmly] Hej då, snöflingan!

@@ -47,3 +47,8 @@
 41-hej-da-faglarna  [warmly] Hej då, fåglarna!
 42-hej-da-snogubben  [warmly] Hej då, snögubben!
 43-vi-ses-snart  [warmly] Hej då! Vi ses snart! [giggles]
+44-dar-ar-tva-stenar  [warmly] Där är två stenar!
+45-dar-ar-tva-pinnar  [happy] Där är två pinnar!
+46-ingen-nasa  [curious] Men snögubben har ingen näsa.
+47-en-morot  [happy] En morot!
+48-snogubben-blinkar  [playfully] Oj! Snögubben blinkar!
