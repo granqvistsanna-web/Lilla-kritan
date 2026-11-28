@@ -196,7 +196,8 @@ export const RADER = [
     ljud: [['glimt/glimt-1', 0.45], ['glimt/glimt-2', 0.4 + 0.55], ['swoosh/swoosh-1', 0.4 + L(57) + 1.2 - 0.6], ['pop/pop-3', 0.4 + L(57) + 1.2 + 0.9], ['tindra/tindra-2', 0.4 + L(57) + 1.2 + 1.3],
       ['swoosh/swoosh-1', 0.4 + L(57) + 1.2 + 1.85], ['klapp/klapp-1', 0.4 + L(57) + 1.2 + 3.2], G('groda-fniss-2', 0.4 + L(57) + 1.2 + 3.8)],   // spaden framför hinken, sedan klappen (QA 28/11 F5)
     bild: 'Tornen (vanliga hinktorn) glimtar på "ett" och "två". Kritan flyger in, knackar på högen och i ett puff blir den ett sandslott på "sandslott", sedan lägger grodan spaden i hinken (swoosh) och klappar', ljudtext: 'glimt ×2, pop och tindra på "sandslott", klapp, olle-fniss', s: { slott: true } },
-  { id: '23', d: 0.2 + L(37) + 1.4, plats: 'Grodan, närbild', malin: [[37, 0.2]], ljud: [G('groda-fortjust-2', 0.2 + L(37) + 0.2)],
+  // runda 11 (Sanna 28/11, 3:22 "how can we make clip a bit longer?"): 1,2 s mer luft på grodans glada svar före hej då
+  { id: '23', d: 0.2 + L(37) + 2.6, plats: 'Grodan, närbild', malin: [[37, 0.2]], ljud: [G('groda-fortjust-2', 0.2 + L(37) + 0.2)],
     bild: 'Grodan tittar på oss. Pausen: glatt kvak, nick', ljudtext: 'kvak-dubbel (förtjust)', s: { vy: 'nara3' } },
   { id: '24', d: 0.5 + L(38) + 1.4, plats: 'Uppslaget, halvbild', malin: [[38, 0.5]], ljud: [['glimt/glimt-2', 0.5 + 1.2], G('groda-hejda-1', 0.5 + L(38) + 0.2)],
     bild: 'Grodan vinkar (armen bakom kroppen). På "Hej då, solen!" klipp till solen, som glimtar, blinkar två gånger och skuttar lite; tillbaka till grodan på hennes hej då-kvak', ljudtext: 'mus-hejda, glimt', s: { vy: 'hejda', vink: true } },

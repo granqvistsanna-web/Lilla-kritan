@@ -83,7 +83,7 @@ const BUSKAR = [kort(BUSKE, 0.3, -0.12, -0.3), kort(BUSKE, 0.26, 1.02, -0.14)];
   platt(tex(c), 2.26, 0, 0.0, 1.5, SIDA + 0.0004);
 }
 platt(DAMM, 1.45, -0.02, 0.06, 0.7);
-const BLADPOS = { 1: [-0.24, 0.08], 2: [0.45, -0.07], 3: [0.79, 0.04] };   // 3 = stranden vid blommorna
+const BLADPOS = { 1: [-0.24, 0.08], 2: [0.45, -0.07], 3: [0.79, 0.04], bad: [0.1, 0.0], sand: [-0.47, 0.6] };   // 3 = stranden vid blommorna (bad, sand som i scener/boken/boken.js)
 platt(BLAD, 0.3, ...BLADPOS[1], undefined, SIDA + 0.003); platt(BLAD, 0.3, ...BLADPOS[2], undefined, SIDA + 0.003);
 const SMATT = [kort(NACKROS, 0.1, 0.12, 0.3, { y: SIDA + 0.004, flik: false }), kort(VASS, 0.46, -0.84, 0.2), kort(VASS, 0.34, 0.62, -0.25)];
 const HINKEN = kort(HINK, 0.27, 0.36, 0.6), SLOTTET = kort(SAND, 0.24, 0.62, 0.62), BLOMMOR_UPPE = kort(BLOMMOR, 0.26, 0.98, 0.2);
@@ -128,6 +128,8 @@ const VY = {
   hejda: g => [g.clone().add(v3(0.22, 0.34, 0.95)), g.clone().add(v3(-0.2, 0.2, -0.3)), 32],
 };
 VY.logga = VY.bord; VY.halv2 = VY.halv; VY.nara2 = VY.nara; VY.nara3 = VY.nara;
+// bygge och torn (som i scener/boken/boken.js, utan LUFT); tornet får byggevyn i storyboarden
+VY.bygge = () => [v3(-0.6, 0.62, 1.9), v3(-0.66, 0.2, 0.62), 30]; VY.torn = VY.bygge;
 
 window.rad = s => {
   satt(s.parm ? 2 : 0);

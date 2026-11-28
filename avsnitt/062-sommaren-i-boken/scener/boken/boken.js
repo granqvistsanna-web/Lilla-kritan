@@ -563,7 +563,9 @@ function grodan(t) {
       const hem = bump(SPADE_HEM[0] - 0.25, SPADE_HEM[0] + 0.15, t, 0.2); p.armar = [(p.armar?.[0] || 0) + 30 * hem, p.armar?.[1] || 0]; break; }   // sträcker fram spaden mot hinken
     case '23': { const sv = SVAR('23', 37) - r.s; f = L.blanda(L.blanda(f, 'kawaii', mjuk((tl - 0.3) / 0.4)), 'jatteglad', mjuk((tl - sv) / 0.4)); [f, p] = nick(f, p, tl - sv); break; }
   }
-  { const [a, b] = HEJDA(); if (t >= a) f = L.blanda(f, 'jatteglad', 0.6 * mjuk((t - a) / 0.4)); [f, p] = vink(f, p, t - a, b - a, true); }
+  // full jatteglad-blandning (Sanna 28/11, 3:26 "why does hint of dark eyes show when character close eyes?"): vid 0,6 syntes
+  // de mörka ögonen på 40 % under de slutna bågarna
+  { const [a, b] = HEJDA(); if (t >= a) f = L.blanda(f, 'jatteglad', mjuk((t - a) / 0.4)); [f, p] = vink(f, p, t - a, b - a, true); }
   // hoppen: hukar före, sträcker sig i luften, landar mjukt
   const sakP = { hall: p.hall, sakBett: p.sakBett };   // blandaPose bygger en ny pose utan saken i handen
   for (const K of SKUTT) p = L.blandaPose(p, 'huka', 0.6 * bump(K.t0 - 0.2, K.t0 + 0.03, t, 0.12) + 0.4 * bump(K.t0 + K.d - 0.02, K.t0 + K.d + 0.2, t, 0.1));
