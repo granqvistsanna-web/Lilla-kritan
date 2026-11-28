@@ -12673,9 +12673,10 @@
   "sec": -1,
   "tags": [],
   "note": "GÖRA (Claude): ladda upp och schemalägg alla 24 luckor (N dec kl. 05:00) efter Godkänn. Inget ligger uppe än. Kolla att spellistan finns.",
-  "fixed": false,
+  "fixed": true,
   "at": 2,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795895124135
  },
  "attgora-J01-3": {
   "ep": "J01",
