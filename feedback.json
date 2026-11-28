@@ -13612,9 +13612,10 @@
   "sec": 12,
   "tags": [],
   "note": "can this drawing be improved use kritan ritar skill",
-  "fixed": false,
+  "fixed": true,
   "at": 1795877051387,
-  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))"
+  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))",
+  "fixedAt": 1795902822736
  },
  "z54rc7drjrmx0iu1wk": {
   "ep": "058",
@@ -13622,9 +13623,10 @@
   "sec": 33,
   "tags": [],
   "note": "mouth moves odd",
-  "fixed": false,
+  "fixed": true,
   "at": 1795877062436,
-  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))"
+  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))",
+  "fixedAt": 1795902822736
  },
  "0uxlx8yg66mx0iugq5": {
   "ep": "058",
@@ -13632,9 +13634,10 @@
   "sec": 33,
   "tags": [],
   "note": "more movement maybe jump or stopming happy",
-  "fixed": false,
+  "fixed": true,
   "at": 1795877081644,
-  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))"
+  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))",
+  "fixedAt": 1795902822736
  },
  "osasipy7cemx0iv75z": {
   "ep": "058",
@@ -13642,9 +13645,10 @@
   "sec": 54,
   "tags": [],
   "note": "highlight objects when mentioned",
-  "fixed": false,
+  "fixed": true,
   "at": 1795877115911,
-  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))"
+  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))",
+  "fixedAt": 1795902822736
  },
  "8b3xefyyqfmx0iwa8p": {
   "ep": "058",
@@ -13652,9 +13656,10 @@
   "sec": 95,
   "tags": [],
   "note": "improve animation, ball flips abruptly back to default position",
-  "fixed": false,
+  "fixed": true,
   "at": 1795877166552,
-  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))"
+  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))",
+  "fixedAt": 1795902822736
  },
  "gqxh1d4j3qmx0iwj6y": {
   "ep": "058",
@@ -13662,9 +13667,10 @@
   "sec": 97,
   "tags": [],
   "note": "more motion from panda playing with ball",
-  "fixed": false,
+  "fixed": true,
   "at": 1795877178153,
-  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))"
+  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))",
+  "fixedAt": 1795902822736
  },
  "de3ikaqq4jmx0ix6hk": {
   "ep": "058",
@@ -13672,9 +13678,10 @@
   "sec": 136,
   "tags": [],
   "note": "avoid ball peeking under gungand",
-  "fixed": false,
+  "fixed": true,
   "at": 1795877208344,
-  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))"
+  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))",
+  "fixedAt": 1795902822736
  },
  "bhr2ppyx5zmx0ixo8z": {
   "ep": "058",
@@ -13682,9 +13689,10 @@
   "sec": 159,
   "tags": [],
   "note": "imporve animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1795877231363,
-  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))"
+  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))",
+  "fixedAt": 1795902822736
  },
  "nh5ytqj8u8mx0ixxuj": {
   "ep": "058",
@@ -13692,9 +13700,10 @@
   "sec": -1,
   "tags": [],
   "note": "panda is a bit too passive overall",
-  "fixed": false,
+  "fixed": true,
   "at": 1795877243802,
-  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))"
+  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))",
+  "fixedAt": 1795902822736
  },
  "o3wy1tay9smx0iyjrz": {
   "ep": "058",
@@ -13702,9 +13711,10 @@
   "sec": 193,
   "tags": [],
   "note": "make it rulla direkt on fall down, maybe some wind",
-  "fixed": false,
+  "fixed": true,
   "at": 1795877272222,
-  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))"
+  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))",
+  "fixedAt": 1795902822736
  },
  "v94g9psaysmx0iyqz4": {
   "ep": "058",
@@ -13712,9 +13722,10 @@
   "sec": 198,
   "tags": [],
   "note": "bigger apple",
-  "fixed": false,
+  "fixed": true,
   "at": 1795877281552,
-  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))"
+  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))",
+  "fixedAt": 1795902822736
  },
  "hc5y5ezkdymx0izvb2": {
   "ep": "058",
@@ -13722,9 +13733,10 @@
   "sec": 221,
   "tags": [],
   "note": "the logic of boll rulla iväg is not good, lets try lift ball down in bucket instead",
-  "fixed": false,
+  "fixed": true,
   "at": 1795877333822,
-  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))"
+  "render": "2026-11-27 22:01 (snabb: bollen högre upp i sanden (2:08), pandan äter äpplet med bett, smulor och tugg (4:05))",
+  "fixedAt": 1795902822736
  },
  "aju3hy50awmx0uyjer": {
   "ep": "058",
@@ -13732,9 +13744,10 @@
   "sec": 239,
   "tags": [],
   "note": "polish transition",
-  "fixed": false,
+  "fixed": true,
   "at": 1795897427139,
-  "render": "2026-11-28 16:21 (snabb: feedback 28/11 – trampar och skuttar, markerar gunganden och sandlådan, äpplet rullar med vinden, hinken på pinne)"
+  "render": "2026-11-28 16:21 (snabb: feedback 28/11 – trampar och skuttar, markerar gunganden och sandlådan, äpplet rullar med vinden, hinken på pinne)",
+  "fixedAt": 1795902822736
  },
  "2w51zola6mmx0uyuxt": {
   "ep": "058",
@@ -13742,9 +13755,10 @@
   "sec": 252,
   "tags": [],
   "note": "more happy face panda and zoom in",
-  "fixed": false,
+  "fixed": true,
   "at": 1795897442081,
-  "render": "2026-11-28 16:21 (snabb: feedback 28/11 – trampar och skuttar, markerar gunganden och sandlådan, äpplet rullar med vinden, hinken på pinne)"
+  "render": "2026-11-28 16:21 (snabb: feedback 28/11 – trampar och skuttar, markerar gunganden och sandlådan, äpplet rullar med vinden, hinken på pinne)",
+  "fixedAt": 1795902822736
  },
  "kfimojyfq5mx0uzhjy": {
   "ep": "058",
@@ -13752,8 +13766,9 @@
   "sec": 122,
   "tags": [],
   "note": "more expressions and faces of panda",
-  "fixed": false,
+  "fixed": true,
   "at": 1795897471390,
-  "render": "2026-11-28 16:21 (snabb: feedback 28/11 – trampar och skuttar, markerar gunganden och sandlådan, äpplet rullar med vinden, hinken på pinne)"
+  "render": "2026-11-28 16:21 (snabb: feedback 28/11 – trampar och skuttar, markerar gunganden och sandlådan, äpplet rullar med vinden, hinken på pinne)",
+  "fixedAt": 1795902822736
  }
 }
