@@ -391,6 +391,7 @@ function ljud() {
   FISKREF.forEach(([t0, D]) => ut.push({ t: t0 + D - 0.1, fil: EF + 'plask/plask-2.m4a', vol: 0.4 }));
   REF0.forEach(r => ut.push({ t: BAGE_RIT(r)[0], fil: EF + 'krita-ritar/krita-ritar-1.m4a', vol: 0.8, langd: 1.6, loop: true, fade: 0.3 }, { t: BAGE_RIT(r)[1], fil: EF + 'tindra/tindra-3.m4a', vol: 0.5 }));
   [61.3 + 7.1, 105 + 7.1].forEach(t => ut.push({ t, fil: EF + 'tindra/tindra-3.m4a', vol: 0.8 }));
+  [99.3, 101.2].forEach(t => ut.push({ t, fil: EF + 'tindra/tindra-3.m4a', vol: 0.6 }));   // västen och flaggan glittrar
   ut.push({ t: 118.6, fil: EF + 'swoosh/swoosh-1.m4a', vol: 0.7 });
   return ut.map(c => ({ ...c, t: c.t - E0 }));
 }
