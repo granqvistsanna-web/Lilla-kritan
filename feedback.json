@@ -12055,9 +12055,10 @@
   "sec": 63,
   "tags": [],
   "note": "need retake of these lines",
-  "fixed": false,
+  "fixed": true,
   "at": 1795868227543,
-  "render": "2026-11-28 13:16"
+  "render": "2026-11-28 13:16",
+  "fixedAt": 1795869408916
  },
  "8fage1fh3tmx0dleuy": {
   "ep": "060",
