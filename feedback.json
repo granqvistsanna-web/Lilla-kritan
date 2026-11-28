@@ -11981,7 +11981,7 @@
   "fixed": true,
   "at": 1795867048025,
   "render": "2026-11-28 12:50",
-  "fixedAt": 1795868204642
+  "fixedAt": 1795868778392
  },
  "8gliz82o4smx0cw5o0": {
   "ep": "060",
@@ -11992,7 +11992,7 @@
   "fixed": true,
   "at": 1795867082928,
   "render": "2026-11-28 12:50",
-  "fixedAt": 1795868204642
+  "fixedAt": 1795868778392
  },
  "vqkbdrit7wmx0cwjha": {
   "ep": "060",
@@ -12003,7 +12003,7 @@
   "fixed": true,
   "at": 1795867100830,
   "render": "2026-11-28 12:50",
-  "fixedAt": 1795868204642
+  "fixedAt": 1795868778392
  },
  "7sm89xtnlcmx0cwnxf": {
   "ep": "060",
@@ -12014,7 +12014,7 @@
   "fixed": true,
   "at": 1795867106595,
   "render": "2026-11-28 12:50",
-  "fixedAt": 1795868204642
+  "fixedAt": 1795868778392
  },
  "mybeg54a7omx0cx080": {
   "ep": "060",
@@ -12025,7 +12025,7 @@
   "fixed": true,
   "at": 1795867122528,
   "render": "2026-11-28 12:50",
-  "fixedAt": 1795868204642
+  "fixedAt": 1795868778392
  },
  "r1zjwhbfi1mx0cxwff": {
   "ep": "060",
@@ -12036,7 +12036,7 @@
   "fixed": true,
   "at": 1795867164267,
   "render": "2026-11-28 12:50",
-  "fixedAt": 1795868204642
+  "fixedAt": 1795868778392
  },
  "47sohhrvl7mx0cz9iw": {
   "ep": "060",
@@ -12047,7 +12047,7 @@
   "fixed": true,
   "at": 1795867227896,
   "render": "2026-11-28 12:50",
-  "fixedAt": 1795868204642
+  "fixedAt": 1795868778392
  },
  "cldu7y64wgmx0dkouv": {
   "ep": "060",
@@ -12065,9 +12065,10 @@
   "sec": 109,
   "tags": [],
   "note": "polish and a bit slower",
-  "fixed": false,
+  "fixed": true,
   "at": 1795868261242,
-  "render": "2026-11-28 13:16"
+  "render": "2026-11-28 13:16",
+  "fixedAt": 1795868778392
  },
  "fptiddl1t1mx0dlwcy": {
   "ep": "060",
@@ -12075,9 +12076,10 @@
   "sec": 123,
   "tags": [],
   "note": "remove the plop sound",
-  "fixed": false,
+  "fixed": true,
   "at": 1795868283922,
-  "render": "2026-11-28 13:16"
+  "render": "2026-11-28 13:16",
+  "fixedAt": 1795868778392
  },
  "io9vqnrllumx0dn0op": {
   "ep": "060",
@@ -12085,8 +12087,9 @@
   "sec": 181,
   "tags": [],
   "note": "polish water, there is an gap between water and tap",
-  "fixed": false,
+  "fixed": true,
   "at": 1795868336185,
-  "render": "2026-11-28 13:16"
+  "render": "2026-11-28 13:16",
+  "fixedAt": 1795868778392
  }
 }
