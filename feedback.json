@@ -12136,5 +12136,45 @@
   "at": 1795863265358,
   "render": "2026-11-25 20:16 (Grind 6, förhandsvisning (--snabb): 16 tydligare repliker inspelade, snabbare tempo (3:25), fler närbilder och reaktioner, kittlet på nosen och vicket i muggen i närbild, varierade rävljud)",
   "fixedAt": 1795870727981
+ },
+ "hbuo4q2tttmx0g0uw5": {
+  "ep": "055",
+  "time": "0:52",
+  "sec": 52,
+  "tags": [],
+  "note": "make it smaller and polish the blue, make cup small too",
+  "fixed": false,
+  "at": 1795872341093,
+  "render": "2026-11-28 13:58"
+ },
+ "uqhfgj0j1bmx0g1mmn": {
+  "ep": "055",
+  "time": "2:36",
+  "sec": 156,
+  "tags": [],
+  "note": "the blue overlap brust, should be behind brush",
+  "fixed": false,
+  "at": 1795872377039,
+  "render": "2026-11-28 13:58"
+ },
+ "qqer52bv5hmx0g1yyi": {
+  "ep": "055",
+  "time": "3:05",
+  "sec": 185,
+  "tags": [],
+  "note": "use updated fox ears and tail",
+  "fixed": false,
+  "at": 1795872393018,
+  "render": "2026-11-28 13:58"
+ },
+ "jcpb7vjtgnmx0g27we": {
+  "ep": "055",
+  "time": "3:09",
+  "sec": 189,
+  "tags": [],
+  "note": "move camera up a bit",
+  "fixed": false,
+  "at": 1795872404606,
+  "render": "2026-11-28 13:58"
  }
 }
