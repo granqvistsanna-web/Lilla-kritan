@@ -1631,8 +1631,10 @@
   "duration": 269.3,
   "rendered": "2026-11-27 16:07 (slutrendering 27/11 (molnet, 1080p): QA 27/11-rättningarna, kritan via kritan-ritar.js, irisslutet utan svart)",
   "file": "produktion/youtube/shorts/jul/22-musen-pyntar-granen/22-musen-pyntar-granen.mp4",
-  "status": "granska",
-  "name": "Musen pyntar granen"
+  "status": "schemalagd",
+  "name": "Musen pyntar granen",
+  "publish": "2026-12-22 05:00",
+  "youtube": "https://youtu.be/OX1ma_y3Qt8"
  },
  "MIX-tittut": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/MIX-tittut-1122-1313.mp4",
