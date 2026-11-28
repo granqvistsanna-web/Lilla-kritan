@@ -1046,7 +1046,7 @@
   "duration": 272.8,
   "file": "produktion/youtube/shorts/jul/20-kaninen-aker-pulka/20-kaninen-aker-pulka.mp4",
   "rendered": "2026-11-27 11:20 (slutrendering 27/11)",
-  "status": "klar",
+  "status": "schemalagd",
   "stills": [
    {
     "label": "0:38",
@@ -1076,7 +1076,9 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/J01-1127-1119.mp4",
   "videoId": "d9317d5aeafb90b0249f9fa3fd410530",
   "name": "Kaninen åker pulka",
-  "approved": 1795781467033
+  "approved": 1795781467033,
+  "publish": "2026-12-01 05:00",
+  "youtube": "https://youtu.be/DCJFVL8bZiA"
  },
  "JP-bjornen-fyra-ljus-bg": {
   "layout": "rader",
