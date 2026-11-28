@@ -12390,5 +12390,25 @@
   "fixed": false,
   "at": 1795874556679,
   "render": "2026-11-28 14:36 (Feedback 28/11 omgång 2: blåbären mindre och runda bakom borsten, mindre mugg och tub, öronen utan flik (ny vridpunkt), kameran lite upp. Förhandsvisning (--snabb).)"
+ },
+ "up1c3gkpd0mx0gosiz": {
+  "ep": "060",
+  "time": "1:06",
+  "sec": 66,
+  "tags": [],
+  "note": "raise camera",
+  "fixed": false,
+  "at": 1795873457771,
+  "render": "2026-11-28 14:27 (Slutrenderad: längre rum (kaninen leker mitt i bild, skuttar in i badrummet), nya Vänta-tagningar, jämna skutt, bladvändningen, inget plopp, vattnet vid kranen, handduken)"
+ },
+ "5ltk34km8ymx0gpavi": {
+  "ep": "060",
+  "time": "1:06",
+  "sec": 66,
+  "tags": [],
+  "note": "remove this vänta inget än",
+  "fixed": false,
+  "at": 1795873481550,
+  "render": "2026-11-28 14:27 (Slutrenderad: längre rum (kaninen leker mitt i bild, skuttar in i badrummet), nya Vänta-tagningar, jämna skutt, bladvändningen, inget plopp, vattnet vid kranen, handduken)"
  }
 }
