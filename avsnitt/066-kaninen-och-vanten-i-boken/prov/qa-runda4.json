@@ -15,6 +15,7 @@
   "deterministisk": true,
   "max_sulfel": 1.156486471778212e-8,
   "vante_tass_max_px": 2.33,
+  "kopp_kort_rigg_max_px": 0,
   "kopp_vantar_max_fel": 0,
   "vante_prov": [
     {
@@ -85,93 +86,107 @@
   ],
   "kopp_prov": [
     {
-      "t": 165.47,
+      "t": 164.67,
       "oppen": 0,
       "lyft": 0,
+      "bar": 0,
+      "kort_rigg_px": 0,
       "vanster_fel": 0,
       "hoger_fel": 0
     },
     {
-      "t": 165.63,
+      "t": 164.83,
       "oppen": 0,
       "lyft": 0,
+      "bar": 0.01,
       "vanster_fel": 0,
       "hoger_fel": 0
     },
     {
-      "t": 165.8,
+      "t": 165,
       "oppen": 0,
       "lyft": 0,
+      "bar": 0.15,
       "vanster_fel": 0,
       "hoger_fel": 0
     },
     {
-      "t": 165.97,
+      "t": 165.17,
       "oppen": 0,
       "lyft": 0,
+      "bar": 0.5,
       "vanster_fel": 0,
       "hoger_fel": 0
     },
     {
-      "t": 166.13,
+      "t": 165.33,
       "oppen": 0,
       "lyft": 0,
+      "bar": 0.85,
       "vanster_fel": 0,
       "hoger_fel": 0
     },
     {
-      "t": 166.3,
+      "t": 165.5,
       "oppen": 0,
       "lyft": 0,
+      "bar": 0.99,
       "vanster_fel": 0,
       "hoger_fel": 0
     },
     {
-      "t": 166.47,
+      "t": 165.67,
       "oppen": 0,
       "lyft": 0,
+      "bar": 1,
       "vanster_fel": 0,
       "hoger_fel": 0
     },
     {
-      "t": 166.63,
+      "t": 165.83,
       "oppen": 0,
       "lyft": 0,
+      "bar": 1,
       "vanster_fel": 0,
       "hoger_fel": 0
     },
     {
-      "t": 166.8,
+      "t": 166,
       "oppen": 0,
       "lyft": 0,
+      "bar": 1,
       "vanster_fel": 0,
       "hoger_fel": 0
     },
     {
-      "t": 166.97,
+      "t": 166.17,
       "oppen": 0,
       "lyft": 0,
+      "bar": 1,
       "vanster_fel": 0,
       "hoger_fel": 0
     },
     {
-      "t": 167.13,
+      "t": 166.33,
       "oppen": 0,
       "lyft": 0,
+      "bar": 1,
       "vanster_fel": 0,
       "hoger_fel": 0
     },
     {
-      "t": 167.3,
+      "t": 166.5,
       "oppen": 0,
       "lyft": 0,
+      "bar": 1,
       "vanster_fel": 0,
       "hoger_fel": 0
     },
     {
-      "t": 167.47,
+      "t": 166.67,
       "oppen": 0,
       "lyft": 0,
+      "bar": 1,
       "vanster_fel": 0,
       "hoger_fel": 0
     },
@@ -179,6 +194,7 @@
       "t": 193.61,
       "oppen": 0,
       "lyft": 0,
+      "bar": 1,
       "vanster_fel": 0,
       "hoger_fel": 0
     },
@@ -186,6 +202,7 @@
       "t": 193.78,
       "oppen": 0,
       "lyft": 0,
+      "bar": 1,
       "vanster_fel": 0,
       "hoger_fel": 0
     },
@@ -193,6 +210,7 @@
       "t": 193.95,
       "oppen": 0,
       "lyft": 0,
+      "bar": 0.89,
       "vanster_fel": 0,
       "hoger_fel": 0
     },
@@ -200,6 +218,7 @@
       "t": 194.11,
       "oppen": 0,
       "lyft": 0,
+      "bar": 0.6,
       "vanster_fel": 0,
       "hoger_fel": 0
     },
@@ -207,6 +226,7 @@
       "t": 194.28,
       "oppen": 0,
       "lyft": 0,
+      "bar": 0.27,
       "vanster_fel": 0,
       "hoger_fel": 0
     },
@@ -214,6 +234,7 @@
       "t": 194.45,
       "oppen": 0,
       "lyft": 0,
+      "bar": 0.05,
       "vanster_fel": 0,
       "hoger_fel": 0
     },
@@ -221,6 +242,8 @@
       "t": 194.61,
       "oppen": 0,
       "lyft": 0,
+      "bar": 0,
+      "kort_rigg_px": 0,
       "vanster_fel": 0,
       "hoger_fel": 0
     }
@@ -808,7 +831,7 @@
       }
     },
     {
-      "t": 165.96710000000002,
+      "t": 165.16710000000003,
       "rad": "58",
       "vante": {
         "lage": "på"
@@ -817,6 +840,7 @@
       "kopp": {
         "oppen": 0,
         "lyft": 0,
+        "bar": 0.5,
         "vanster_fel": 0,
         "hoger_fel": 0
       },
@@ -831,8 +855,8 @@
         0.35
       ],
       "tass": [
-        -0.055310595897681177,
-        0.22409122694129013,
+        -0.05680529391052722,
+        0.22257347983686193,
         0.375
       ],
       "kvist": [
@@ -840,31 +864,31 @@
         0.37332,
         0.116
       ],
-      "avstand": 0.6606782764726509,
+      "avstand": 0.662355365180551,
       "sulor": [
         {
           "fot": "l",
           "fel": -7.913622783982388e-9,
-          "sidfel": 3.377279969574154e-9
+          "sidfel": -1.998968005012536e-9
         },
         {
           "fot": "r",
           "fel": -1.586160285581284e-9,
-          "sidfel": 7.467988061282682e-9
+          "sidfel": 1.3326453343620592e-8
         }
       ],
       "uttryck": {
         "ogon": [
-          1.2,
-          1.2
+          1,
+          1
         ],
         "mun": [
-          0,
-          0,
-          0,
-          462
+          22,
+          20,
+          1,
+          456
         ],
-        "bryn": 0.9,
+        "bryn": 0,
         "kawaii": 0,
         "glad": [
           0,
@@ -882,6 +906,7 @@
       "kopp": {
         "oppen": 0,
         "lyft": 0.5,
+        "bar": 1,
         "vanster_fel": 0,
         "hoger_fel": 0
       },

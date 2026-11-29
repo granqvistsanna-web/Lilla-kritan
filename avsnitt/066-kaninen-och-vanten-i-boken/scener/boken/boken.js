@@ -90,10 +90,11 @@ const sitFika=s(51)+3.2;
 const VT={reach0:s(40)+0.05,grip:s(40)+0.85,pull0:s(41)+0.5,pull1:s(41)+1.3,on0:s(45)+2.3},HOLDH=15;
 VT.onA=VT.on0+0.4;VT.onB=VT.onA+0.3;VT.on1=VT.onB+0.4;
 const restored=VT.on1;
-// Muggen: armarna fram, vantarna öppna, muggen glider in mellan dem och vantarna sluter sig om sidorna; på slutet tvärtom.
-const KT={in0:s(57)+0.1,g0:s(57)+0.95,g1:s(57)+1.95,rel0:s(68)-1.4};
-KT.close=KT.g1+0.3;KT.ut0=KT.rel0+0.3;KT.ut1=KT.ut0+0.9;KT.back=KT.ut1+0.3;KT.out0=KT.ut1+0.15;
-const cupIn=KT.in0,cupDown=KT.out0+0.8;
+// Muggen ritas stående på pulkan framför kaninen och flyttar sig aldrig själv: armarna kommer fram, vantarna öppnar sig
+// på var sin sida, sluter sig om muggens sidor och lyfter den. På rad 67 sänker tassarna den till samma plats, släpper och går tillbaka.
+// Vantarna går direkt från kroppens kant till muggens sidor (och tillbaka), aldrig bakom muggen.
+const KT={in0:s(57)+0.1,g0:s(57)+0.9,rel0:s(68)-1.4};
+KT.g1=KT.g0+0.25;KT.close=KT.g1+0.3;KT.ut0=KT.rel0+0.3;KT.out0=KT.ut0+0.1;KT.back=KT.out0+0.8;
 const STEG1=[PALLX+PALLSTEG[0][0],SIDA+PALLSTEG[0][1],PALLZ+0.03],STEG2=[PALLX+PALLSTEG[1][0],SIDA+PALLSTEG[1][1],PALLZ+0.03];
 const UNDER=[0.42,SIDA,PALLZ+0.03],VID_PALL=[0.16,SIDA,PALLZ+0.03],NERE=[0.15,SIDA,PALLZ+0.07];
 function pulkaPos(t){const q=rideProgress((t-rideA)/(rideB-rideA)),pull=e(t,rideA-0.8,rideA-0.43)*(1-e(t,rideA-0.30,rideA));
@@ -256,33 +257,35 @@ function vanten(t){
 }
 
 // Muggen mellan tassarna. lyft 0 framför magen, 0,5 under hakan (blåsa), 1 vid munnen (klunken).
-const MUGG_RITAD=v3(-0.28,SIDA+0.16,0.39),MUGG_MARK=v3(-0.28,SIDA,0.39);
 const KSK=(0.075/E)/KOPP.h;
+// Muggkortets fot på pulkans säte, mitt framför kaninen (samma plats när den ritas och när den ställs tillbaka).
+const MUGG_SITS=v3(SEAT_END[0]+(KOPP.w/2-KOPP.mitt[0])*KSK*E,pulkaPos(rideB+1).y+U.SITS.y,SEAT_END[2]+0.012);
+const MUGG_KROPP=MUGG_SITS.clone().add(v3((KOPP.mitt[0]-KOPP.w/2)*KSK*E,(KOPP.h-KOPP.mitt[1])*KSK*E,0));
 function lyft(t){if(t<s(60))return 0;const tl=t-s(61),r=(a,b)=>e(tl,a,b);
   const l=t<s(61)?0.5*e(t,s(60)+0.1,s(60)+0.8):0.5+0.5*r(0.3,1.2)*(1-r(2.3,3.1));return l*(1-e(t,s(63)+0.05,s(63)+0.9));}
 function koppMitt(t){const mun=iP(G.querySelector('.munnen')||G.querySelector('.drag')).transformPoint(new DOMPoint(...(L.HAND.mun||[512,466])));
   return {x:mun.x,y:mun.y+lerp(232,95,lyft(t))};}
-// Muggkortets fot (nederkant mitt) i världen när muggens mitt ligger på C i riggen.
-function koppFot(C){const q=tillRigg([C.x+(KOPP.w/2-KOPP.mitt[0])*KSK,C.y+(KOPP.h-KOPP.mitt[1])*KSK]);const w=fig2varld([q.x,q.y]),c=cam.position,k=(kanin.position.z+0.012-c.z)/(w.z-c.z);return c.clone().add(w.sub(c).multiplyScalar(k));}   // längs kamerans stråle: samma plats i bild
 function koppen(t){
   const kopp=G.querySelector('.kopp-rigg');kopp.setAttribute('display','none');
   if(t<KT.in0||t>=KT.back)return null;
-  const C=koppMitt(t),oppen=1-e(t,KT.g1,KT.close)+e(t,KT.rel0,KT.ut0),w=e(t,KT.g0-0.35,KT.g0)*(1-e(t,KT.ut1,KT.back)),info={oppen:+oppen.toFixed(2),lyft:+lyft(t).toFixed(2)};
+  const sits=iBild(MUGG_KROPP),hall=koppMitt(t),bar=e(t,KT.close+0.1,KT.close+0.9)*(1-e(t,KT.rel0-0.9,KT.rel0));
+  const C={x:lerp(sits.x,hall.x,bar),y:lerp(sits.y,hall.y,bar)};
+  const oppen=1-e(t,KT.g1,KT.close)+e(t,KT.rel0,KT.ut0),w=e(t,KT.in0+0.15,KT.in0+0.5)*(1-e(t,KT.out0+0.45,KT.out0+0.8)),info={oppen:+oppen.toFixed(2),lyft:+lyft(t).toFixed(2),bar:+bar.toFixed(2)};
   const iRigg=t>=KT.g1&&t<KT.ut0;
   if(iRigg){kopp.setAttribute('display','inline');kopp.setAttribute('transform',matris(lage(C.x,C.y,0,KSK,...KOPP.mitt)));
     kopp.querySelector('.choklad-anga').setAttribute('opacity',String((0.5+0.15*Math.sin(t*1.3))*(1-e(t,s(63),s(64)))));
-    MUGG.m.visible=false;}
-  else if(t>=KT.g0&&t<KT.g1){const u=e(t,KT.g0,KT.g1),A0=MUGG_RITAD,B=koppFot(C);MUGG.m.position.copy(A0.clone().lerp(B,u));MUGG.m.position.y+=Math.sin(Math.PI*u)*0.05;}
-  else if(t>=KT.ut0){const u=e(t,KT.ut0,KT.ut1),A0=koppFot(C),B=MUGG_MARK;MUGG.m.position.copy(A0.clone().lerp(B,u));MUGG.m.position.y+=Math.sin(Math.PI*u)*0.06;
-}
+    MUGG.m.visible=false;
+    // Bytet mellan kortet och riggen sker när muggen står på sätet: samma plats i bild.
+    if(bar===0){const q=tillRigg(C),a=bildPx(kanin.localToWorld(v3((q.x-512)*E,(FOT-q.y)*E,0))),b=bildPx(MUGG_KROPP);info.kort_rigg_px=+Math.hypot(a[0]-b[0],a[1]-b[1]).toFixed(2);}
+  }
   // Vantarna mot muggens sidor (öppna = en bit ut från sidorna), blandade från riggens egna vantläge.
-  if(w>0){const o=90*oppen;
+  if(w>0){const o=130*oppen;
     for(const n of ['l','r']){const sgn=n==='l'?-1:1,mal={x:C.x+sgn*(KOPP.kropp+KOPP.sida+o),y:C.y+62,v:-sgn*9,sk:0.26};
       for(const g of armGrupper(n)){const el=g.querySelector('.vante-'+n),W=avlas(iP(g).multiply(elM(el)));
         sattLage(el,g,blandaLage(W,mal,w));if(w>0.02)g.querySelector('.vante-armbild')?.setAttribute('opacity','0');}
     }
     if(iRigg){const kant=n=>{const g=synligArm(n),M=iP(g).multiply(elM(g.querySelector('.vante-'+n))),q=M.transformPoint(new DOMPoint(...PIV));return q;};
-      info.vanster_fel=+(kant('l').x-(C.x-KOPP.kropp-KOPP.sida)).toFixed(2);info.hoger_fel=+(kant('r').x-(C.x+KOPP.kropp+KOPP.sida)).toFixed(2);}
+      info.vanster_fel=+(kant('l').x-(C.x-KOPP.kropp-KOPP.sida-o)).toFixed(2);info.hoger_fel=+(kant('r').x-(C.x+KOPP.kropp+KOPP.sida+o)).toFixed(2);}
   }
   return info;
 }
@@ -298,9 +301,9 @@ async function bildruta(t){
   for(const name of ['pall','mugg','mat']){const D=DRAW[name],K=D.k;K.m.visible=t>D.fyll[1]-0.05;vik(K,FALL.e(K,t,1));
     if(K.flik)K.flik.visible=K.m.visible&&t<STANG;}
   // Under ritandet ligger hjälpsakens målplan redan på rätt ställe, men kortet syns först vid fyllningen.
-  PALL.m.position.set(PALLX,SIDA,PALLZ);MUGG.m.position.copy(t>=KT.ut1?MUGG_MARK:MUGG_RITAD);
+  PALL.m.position.set(PALLX,SIDA,PALLZ);MUGG.m.position.copy(MUGG_SITS);
   MUGG.m.visible=t>=DRAW.mugg.fyll[1]-0.05;
-  if(MUGG.flik){MUGG.flik.position.set(MUGG_MARK.x,SIDA+0.0009,MUGG_MARK.z+0.004);MUGG.flik.visible=MUGG.m.visible&&t>=KT.ut1&&t<STANG;}
+  if(MUGG.flik)MUGG.flik.visible=false;   // muggen står på pulkan, inte i snön
   MAT.m.rotation.x=t<s(67)?0:-Math.PI/2;MAT.m.position.y=SIDA+0.003;MAT.m.rotation.z=0;
   if(t>=STANG)vik(MAT,FALL.e(MAT,t,1));
 

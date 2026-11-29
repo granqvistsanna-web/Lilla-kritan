@@ -39,13 +39,16 @@ try{
   const V=data.prov.vt,K=data.prov.kt,vante=[],kopp=[];
   for(const t of tät(V.grip,V.pull1-0.01)){await page.evaluate(t=>window.seek(t),t);const k=await page.evaluate(()=>window.KONTAKT);vante.push({t:+t.toFixed(2),lage:k.vante.lage,px:k.vante.tass_mudd_px});}
   for(const t of [...tät(K.close,K.close+2),...tät(K.rel0-1,K.rel0)]){await page.evaluate(t=>window.seek(t),t);const k=await page.evaluate(()=>window.KONTAKT);kopp.push({t:+t.toFixed(2),...k.kopp});}
+  // Muggen flyttar sig inte själv: kortet på sätet och muggen i tassarna ska ligga på samma plats i bild när de byts.
+  const byte=[];for(const t of [...tät(K.g1,K.close+0.1),...tät(K.rel0,K.ut0-0.01)]){await page.evaluate(t=>window.seek(t),t);const k=await page.evaluate(()=>window.KONTAKT);if(k.kopp?.kort_rigg_px!=null)byte.push(k.kopp.kort_rigg_px);}
+  const byteMax=byte.length?Math.max(...byte):99;
   const vanteMax=Math.max(...vante.map(v=>v.px??99)),koppMax=Math.max(...kopp.filter(k=>k.oppen===0).map(k=>Math.max(Math.abs(k.vanster_fel),Math.abs(k.hoger_fel))));
   const contact=frames.flatMap(f=>f.sulor).map(s=>Math.abs(s.fel));
   const sideways=frames.flatMap(f=>f.sulor).map(s=>Math.abs(s.sidfel));
   const result={lage:'pass',version:data.prov.status,klader_som_ska_vara_borta:data.klader,langd:data.duration,forra_langden:283.0442,akning:b-a,anslag:data.prov.anslag,
     uttrycksbyten:data.prov.uttryck.length,webblasarfel:errors,saknade_ljud:missing,deterministisk:deterministic,
-    max_sulfel:Math.max(0,...contact),vante_tass_max_px:vanteMax,kopp_vantar_max_fel:koppMax,vante_prov:vante,kopp_prov:kopp,max_sidfel:Math.max(0,...sideways),fartkurva:curve,bilder:frames};
-  if(errors.length||missing.length||data.klader.length||!deterministic||!Number.isFinite(result.max_sulfel)||!Number.isFinite(result.max_sidfel)||result.max_sulfel>0.004||result.max_sidfel>0.004||curve.launchJump>0.002||curve.stopJump>0.002||!(vanteMax<=4)||!(koppMax<=2))result.lage='revise';
+    max_sulfel:Math.max(0,...contact),vante_tass_max_px:vanteMax,kopp_kort_rigg_max_px:byteMax,kopp_vantar_max_fel:koppMax,vante_prov:vante,kopp_prov:kopp,max_sidfel:Math.max(0,...sideways),fartkurva:curve,bilder:frames};
+  if(errors.length||missing.length||data.klader.length||!deterministic||!Number.isFinite(result.max_sulfel)||!Number.isFinite(result.max_sidfel)||result.max_sulfel>0.004||result.max_sidfel>0.004||curve.launchJump>0.002||curve.stopJump>0.002||!(vanteMax<=4)||!(koppMax<=2)||!(byteMax<=3))result.lage='revise';
   await writeFile(join(EP,'prov/qa-runda4.json'),JSON.stringify(result,null,2));
   console.log(JSON.stringify({...result,bilder:frames.length}));
   if(result.lage!=='pass')process.exitCode=1;
