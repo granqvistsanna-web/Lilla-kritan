@@ -13092,7 +13092,7 @@
   "time": "",
   "sec": -1,
   "tags": [],
-  "note": "KOLLA (Sanna): nya förhandsvisningen 29/11, sex justeringar (5:11).",
+  "note": "KOLLA (Sanna): nya förhandsvisningen 29/11 09:20. Halsduken står hela tiden, aldrig platt (5:11).",
   "fixed": false,
   "at": 1,
   "render": ""
@@ -14176,5 +14176,18 @@
   "at": 1795937569094,
   "render": "2026-11-29 08:29 (Malins fem nya repliker vid äggen och fågelmamman, 4:45)",
   "fixedAt": 1795940003489
+ },
+ "halsduk-aldrig-platt-063-20261129": {
+  "ep": "063",
+  "time": "1:09",
+  "sec": 69,
+  "tags": [
+   "bild"
+  ],
+  "note": "Halsduken ska aldrig ligga platt.",
+  "fixed": true,
+  "at": 1795940471356,
+  "fixedAt": 1795940471356,
+  "render": "2026-11-29 09:05"
  }
 }
