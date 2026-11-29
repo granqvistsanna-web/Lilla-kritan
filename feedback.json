@@ -11750,9 +11750,10 @@
   "sec": 60,
   "tags": [],
   "note": "better animation of washing paws",
-  "fixed": false,
+  "fixed": true,
   "at": 1795812656059,
-  "render": "2026-11-27 21:04 (slutrendering (molnet): tassarna ihop med vattnet (1:21), släta ledsna öron (1:27))"
+  "render": "2026-11-27 21:04 (slutrendering (molnet): tassarna ihop med vattnet (1:21), släta ledsna öron (1:27))",
+  "fixedAt": 1795940390276
  },
  "fxya8q1xi1mx04xsxs": {
   "ep": "064",
@@ -12683,9 +12684,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): du godkände 27/11 09:55, men filmen är omrenderad 11-27 15:46. Titta igen, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795940390276
  },
  "attgora-J03-1": {
   "ep": "J03",
@@ -12715,9 +12717,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): du godkände 27/11 13:12, men filmen är omrenderad 11-27 17:57. Titta igen, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795940390276
  },
  "attgora-J08-1": {
   "ep": "J08",
@@ -12725,9 +12728,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): du godkände 27/11 12:57, men filmen är omrenderad 11-27 18:06. Titta igen, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795940390276
  },
  "attgora-J10-1": {
   "ep": "J10",
@@ -12746,9 +12750,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): du godkände 27/11 10:21, men filmen är omrenderad 11-27 10:24. Titta igen, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795940390276
  },
  "attgora-J16-1": {
   "ep": "J16",
@@ -12756,9 +12761,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): du godkände 27/11 14:34, men filmen är omrenderad 11-27 17:30. Titta igen, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795940390276
  },
  "attgora-J17-1": {
   "ep": "J17",
@@ -12766,9 +12772,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): du godkände 27/11 14:34, men filmen är omrenderad 11-27 15:49. Titta igen, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795940390276
  },
  "attgora-J18-1": {
   "ep": "J18",
@@ -12776,9 +12783,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): du godkände 27/11 14:13, men filmen är omrenderad 11-27 17:11. Titta igen, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795940390276
  },
  "attgora-J19-1": {
   "ep": "J19",
@@ -12786,9 +12794,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): du godkände 27/11 16:12, men filmen är omrenderad 11-27 17:47. Titta igen, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795940390276
  },
  "attgora-J20-1": {
   "ep": "J20",
@@ -12796,9 +12805,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): du godkände 27/11 14:52, men filmen är omrenderad 11-27 18:17. Titta igen, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795940390276
  },
  "attgora-J22-1": {
   "ep": "J22",
@@ -12806,9 +12816,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): du godkände 27/11 14:34, men filmen är omrenderad 11-27 16:07. Titta igen, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795940390276
  },
  "attgora-J23-1": {
   "ep": "J23",
@@ -12816,9 +12827,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): du godkände 27/11 14:13, men filmen är omrenderad 11-27 17:24. Titta igen, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795940390276
  },
  "attgora-J24-1": {
   "ep": "J24",
@@ -12826,9 +12838,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): du godkände 27/11 14:34, men filmen är omrenderad 11-27 17:13. Titta igen, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795940390276
  },
  "attgora-J04-1": {
   "ep": "J04",
@@ -12836,9 +12849,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): filmen står som godkänd av dig 27/11 i julkalendertabellen. Tryck Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795940390276
  },
  "attgora-J05-1": {
   "ep": "J05",
@@ -12846,9 +12860,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): filmen står som godkänd av dig 27/11 i julkalendertabellen. Tryck Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795940390276
  },
  "attgora-J15-1": {
   "ep": "J15",
@@ -12878,9 +12893,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): du godkände 27/11 20:57, men filmen är omrenderad 11-28 11:56. Titta igen, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795940390276
  },
  "attgora-J13-1": {
   "ep": "J13",
