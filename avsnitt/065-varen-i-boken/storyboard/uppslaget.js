@@ -65,7 +65,7 @@ export async function byggUppslaget(scen) {
   // stora kronan syns i musens halvbilder och inte bara en stam
   const [TV1, TV2H, TV3] = await Promise.all([1, 2, 3].map(i => lad(P + 'trad-var-' + i + '.png')));
   const TV2 = tex(kortStam(TV2H.image, 620, 260));
-  const SKOG = LUFT ? [[-1.3, -0.42, 0.6, TV1], [0.96, -0.42, 0.72, TV2], [1.5, -0.34, 0.5, TV3],   // mellanstora: vårens kamera är låg, större träd blev stammar utan krona; framför den främre kullen (z −0,47)
+  const SKOG = LUFT ? [[-1.3, -0.42, 0.6, TV1], [0.96, -0.42, 0.72, TV2], [1.3, -0.34, 0.5, TV3],   // mellanstora: vårens kamera är låg, större träd blev stammar utan krona; framför den främre kullen (z −0,47)
     [-0.98, -0.2, 0.1, STEN], [0.8, -0.32, 0.07, STEN]].map(([x, z, h, m]) => kort(m, h, x, z)) : [[-1.0, -0.4, 0.5, GRAN], [-1.24, -0.42, 0.56, GRAN], [-1.42, -0.16, 0.44, GRAN], [-0.36, -0.42, 0.44, EK], [0.28, -0.42, 0.5, GRAN],
     [0.56, -0.36, 0.48, APPEL], [0.82, -0.38, 0.56, GRAN], [1.06, -0.42, 0.46, EK], [1.24, -0.36, 0.52, GRAN], [1.42, -0.2, 0.46, GRAN]].map(([x, z, h, m]) => kort(m, h, x, z));
   const LOVTRAD = kort(GREN === 'kod' ? await grenKod() : GREN === 'flow' ? await lad(P + 'trad-gren.png') : TRAD1, 0.78, ...TRADET);
@@ -97,20 +97,21 @@ export async function byggUppslaget(scen) {
     'rabatt-hel': () => [v3(0.04, 0.42, 1.38), v3(0.04, 0.2, 0.04), 32],
     // teckningen står mot kameran (uppslag.js staende()): ?prov=l framifrån och lite ovanför, tulpanen hel med luft ovanför
     'gul-rita': () => LUFT ? [v3(0.0, 0.33, 0.84), v3(0.0, 0.19, -0.02), 30] : [v3(0.02, 0.66, 0.5), v3(0.0, 0.02, -0.19), 30],
-    'gul-nara': tulpanNara('gul'), 'rod-nara': tulpanNara('rod'), 'lila-nara': tulpanNara('lila', 0.03),   // musen vid den gula och kannan i handen hamnar utanför, inte halvt i kanten
+    'gul-nara': tulpanNara('gul'), 'rod-nara': tulpanNara('rod'), 'lila-nara': tulpanNara('lila', 0.18),   // musen vid den gula och kannan i handen hamnar utanför, inte halvt i kanten
     halv: g => [g.clone().add(v3(0.12, 0.24, 0.84)), g.clone().add(v3(0.08, 0.14, -0.05)), 30],
     // ?prov=l: målet närmare solen (0,68), så att den stannar i bild när kameran trycker in (rad 20b)
     'halv-sol': () => { scen.updateMatrixWorld(true); const s = SOLEN.getWorldPosition(v3()), m = v3(0.1, 0.17, 0.05).lerp(s, LUFT ? 0.68 : 0.5); return [v3(m.x, 0.52, 1.3), m, 30]; },   // solen hel, tulpanerna nedtill, musen utanför (inte halva huvudet)
     nara: g => [g.clone().add(v3(0.05, 0.2, 0.52)), g.clone().add(v3(0.03, 0.15, 0)), 30],   // musen ca 85 % av bildhöjden (062)
-    kanna: () => [v3(KANNAPOS[0] - 0.07, 0.33, KANNAPOS[1] + 0.64), v3(KANNAPOS[0] - 0.07, 0.15, KANNAPOS[1] - 0.06), 30],   // lägre och närmare: kannan större, musens öron med
+    kanna: () => [v3(KANNAPOS[0] - 0.07, 0.36, KANNAPOS[1] + 0.69), v3(KANNAPOS[0] - 0.07, 0.18, KANNAPOS[1] - 0.06), 30],   // lägre och närmare: kannan större, musens öron med (QA 29/11: målet 0,03 högre, 0,05 längre bort)
     uppslag: () => INSEKTER === 'tulpan' ? [v3(0.22, 0.5, 1.45), v3(0.22, 0.15, 0.2), 32] : [v3(0.55, 0.5, 1.45), v3(0.55, 0.15, 0.25), 32],   // rad 21: lila, musen och båda blommorna med djuren
     fjaril: () => INSEKTER === 'tulpan' ? [v3(0.41, 0.42, 0.74), v3(0.42, 0.25, 0.06), 26] : [v3(ROSA[0] - 0.02, 0.3, ROSA[1] + 0.5), v3(ROSA[0] - 0.02, 0.14, ROSA[1]), 26],
     nyckelpiga: () => INSEKTER === 'tulpan' ? [v3(-0.08, 0.23, 0.5), v3(-0.03, 0.13, -0.02), 24] : [v3(GULA[0] - 0.12, 0.26, GULA[1] + 0.36), v3(GULA[0] + 0.01, 0.13, GULA[1]), 20],   // snett från vänster: musen (bakom till vänster) hamnar utanför bild
     insekter: () => INSEKTER === 'tulpan' ? [v3(0.13, 0.4, 0.98), v3(0.13, 0.17, 0.02), 30] : [v3(0.86, 0.3, 0.86), v3(0.85, 0.12, 0.32), 30],   // tulpan: den gula och den lila med djuren
-    trad: () => [v3(-0.98, 0.5, 0.5), v3(-0.64, 0.42, -0.2), 30],   // snett från vänster: boet större, den röda tulpanen utanför bild
+    trad: () => [v3(-1.03, 0.63, 0.5), v3(-0.75, 0.55, -0.2), 30],   // snett från vänster: boet större, den röda tulpanen utanför bild (QA 29/11: lite mer åt vänster, den röda stod i hörnet)
     bo: () => [v3(BOPOS[0] + 0.1, BOPOS[1] + 0.06, BOPOS[2] + 0.55), v3(...BOPOS).add(v3(0, 0.03, 0)), 26],
-    'bo-nara': () => [v3(BOPOS[0] + 0.04, BOPOS[1] + 0.06, BOPOS[2] + 0.34), v3(...BOPOS).add(v3(0, 0.04, 0)), 22],
-    'bo-ungar': () => [v3(BOPOS[0] + 0.02, BOPOS[1] + 0.075, BOPOS[2] + 0.36), v3(...BOPOS).add(v3(0.004, 0.056, 0)), 23],   // äggen kläcks: ungarna och mamman på kanten hela i bild
+    // QA 29/11 (fynd 11): närbilderna på boet lite underifrån, så att himlen och kronan blir bakgrund (förut kullarnas vita kanter som band bakom boet)
+    'bo-nara': () => [v3(BOPOS[0] + 0.04, BOPOS[1] - 0.04, BOPOS[2] + 0.34), v3(...BOPOS).add(v3(0, 0.05, 0)), 22],
+    'bo-ungar': () => [v3(BOPOS[0] + 0.02, BOPOS[1] - 0.03, BOPOS[2] + 0.36), v3(...BOPOS).add(v3(0.004, 0.06, 0)), 23],   // äggen kläcks: ungarna och mamman på kanten hela i bild
     hejda: g => [g.clone().add(v3(-0.06, 0.28, 0.8)), g.clone().add(v3(-0.02, 0.15, -0.1)), 32],   // närmare, så att vinkningen syns
     slut: () => [v3(0, 2.55, 4.05), v3(0, 0.12, -0.12), 32],   // hela den stängda boken, centrerad (bordets höjd)
   };
