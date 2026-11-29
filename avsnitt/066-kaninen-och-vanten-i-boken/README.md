@@ -7,14 +7,20 @@ Lokalt rörelseprov · uppdaterat 2026-11-29. Inte en slutgodkänd film.
 - **Kontroll:** `ljud/rostkontroll-slut.txt` visar inga tvära filklipp. Skarvarna 13/14 och 21/22 är omdelade och kontrollerade. Rad 22 transkriberas fortfarande ”Det hjälps åt …”, rad 71 ”Hej då, kritab …”; lyssning och eventuella omtag återstår. Åk-ordets start är uppmätt till 1,98 s in i fil 16.
 - **Miljö:** samma himmelbehandling, kullbilder, snöiga granar, snödrivor, snötuss och träd som 064. Bredare för att rymma pulkbacken och fika. 064 är inte ändrat.
 - **Pulka:** befintligt urklipp och kontur **utan rep**, även på pärmen. Bred, rundad snökulle med mjuk uppgång, åkbar ovansida och medspår. En liten bula ger knycken som lossar vanten.
-- **Kläder:** enbart pannbandet från 064 och rosa vantar. Ingen overall eller stövlar. Den låsta riggen ändras inte.
+- **Kläder:** enbart pannbandet från 064 och rosa vantar. Ingen overall eller stövlar. Den låsta riggen ändras inte; vantarna, den hållna vanten och muggen läggs i scenens kopia av riggen.
 - **Förgrund:** låga snödrivor och snötäckta stenar, utanför åkvägen. Lätt, glest snöfall.
 - **Bildkontroll:** stillbilder från entré, pulkåkning, vanten, pallen, drickandet och fågelns fika. Första ljudsatta rörelseutdraget: `scener/boken/boken-60-71.mp4` (gitignorerat).
 - **Arbetslängd:** cirka 3:37 för hela bokscenen, jämfört med 4:43 i första testet. Alla 75 repliker finns kvar. Prenumerera-kort och outro ingår inte.
 
 ## Återstår före slutgodkännande
 
-Vantens kontakt från kvisten till tassen, koppens tvåhandsgrepp, arm- och klädlagren samt de sista rörelserna behöver fortsatt puts och Sannas granskning. Första hela testet är renderat och sparat i `scener/boken/aldre/boken-runda1.mp4`. Ingen film har publicerats.
+Runda 4 (2026-11-29) har gjort vantens kontakt, muggens tvåhandsgrepp och pallsteget, se nedan. Kvar för Sannas granskning:
+
+- **Granska runda 4 i rörelse:** `scener/boken/boken-110-127.mp4` (vanten) och `boken-163-176.mp4` (muggen), 960 × 540, gitignorerade. Ingen ny hel förhandsvisning är gjord efter runda 4.
+- **Muggen glider framför vänstra vanten** på väg in (rad 57) och ut (rad 67). Den är närmare kameran, inte genom vanten, men en högre båge kan se lugnare ut.
+- **Rösten:** rad 22 (”Det hjälps åt …”) och rad 71 (”Hej då, kritab …”) är oförändrade enligt Sanna (avvakta med nya repliker). Inga röstfiler eller tider är ändrade; längden är fortfarande 216,75 s.
+- **Bokkollen:** i vyerna vid backens krön (rad 14–16) syns bordet och bokens kant uppe till vänster. Inte ändrat i den här rundan.
+- Prenumerera-kort och outro läggs på efter stängningen. Ingen film har publicerats.
 
 ## Filer och kommandon
 
@@ -42,3 +48,12 @@ Stillbilder från start, åk, vanttapp, pall och fika har granskats. `node avsni
 ## Runda 3 – utan overall och stövlar
 
 Sannas senaste riktning: ingen overall eller stövlar, bara pannband och rosa vantar. Kaninens egna ben och baktassar används med benen bakom magen och kroppen sänkt mot sitsen. Baktassarna har egna kontaktankare som följer pulkans lutning. Backens höjd är 0,60 scenenheter jämfört med 0,33 i föregående prov, djupet 1,10 och åksidan planar ut vid x −0,12. De två stora granarna vid krönet är borttagna; tolv mindre granar står längs horisonten. Kamerorna vid krönet och åket är anpassade till höjden. Den väntande renderingen av den tidigare klädversionen har avbrutits. Senaste QA-resultatet sparas i `prov/qa-runda3.json`.
+
+## Runda 4 – kontakt (2026-11-29)
+
+Sannas regel *inget går genom något* gäller hela rundan. Kontrollerat med täta stillbilder (6/s) och `kod/qa-motion.mjs`, resultat i `prov/qa-runda4.json`.
+
+- **Pallen och trädet:** pallen står vid trädets djup (`PALLX` 0,3535, `PALLZ` 0,17 i `storyboard/uppslaget.js`), så att tassen når vanten från det övre steget. Kaninen kliver åt sidan på rad 32 innan kritan ritar pallen, så att den inte ritas genom benen, och står 0,03 framför pallen. Stegen är uppmätta ur bilden (`PALLSTEG`). Hoppen upp lyfter först och går sedan i sidled, hoppen ner tvärtom, så att fötterna går fria från stegets kant.
+- **Vanten från kvisten till tassen:** på rad 40 räknas armens höjd från axeln till muddens plats i bild, och de sista pixlarna läggs på armen bakom kroppen; tassen ligger på mudden (högst 2,3 px fel i 960 × 540). Rad 41: tassen drar loss vanten, kvisten släpper snön (rad 42–43). Vanten följer tassen längs kamerans stråle fram till figurens plan och tas sedan över av riggen, där den hänger bakom tassen med en liten pendling. Kaninen står still (ingen väntrörelse eller lutning) medan den griper.
+- **Vanten på igen:** efter hoppen ner (rad 45) sänks armen, vanten vänds ut förbi tassen och glider på över den (1,1 s), klart strax före ”Så där” på rad 46.
+- **Muggen:** samma bild och storlek i riggen som muggkortet. Armarna kommer fram, vantarna öppnar sig, muggen glider in mellan dem och vantarna sluter sig om muggens sidor (vantens mitt 34 px utanför muggkroppen, 9° inåt). Blåsa (rad 60), klunk (rad 61) och sänkning (rad 63) flyttar muggen mellan mage och mun med vantarna kvar på sidorna. På rad 67 öppnas vantarna, muggen glider ner i snön bredvid pulkan och armarna går tillbaka. Riggens tonade armrötter (strecken på magen) döljs medan vantarna håller muggen.

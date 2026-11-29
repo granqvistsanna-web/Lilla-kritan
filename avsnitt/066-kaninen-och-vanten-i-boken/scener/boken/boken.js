@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { SIDA, duk, tex } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, v3, rader, scenen, kontur, vik, stall, PARM, SLUTET, fallning, figurKort, vink, kritan, ljuset, djupskarpa, kamera,
   starta, mjuk, bump, lerp, dataUrl, djup } from '/produktion/three-rum/popupbok/uppslag.js';
-import { FH, PLATS, KVIST, SRC, backeY, byggUppslaget } from '../../storyboard/uppslaget.js';
+import { FH, PLATS, KVIST, SRC, PALLX, PALLZ, PALLSTEG, backeY, byggUppslaget } from '../../storyboard/uppslaget.js';
 import { backeLutning, BUMP_X } from '../../kod/pulkabacke.js';
 
 const RD=rader(await import('../../storyboard/rader.mjs')), {RAD,S,LN,MAL,SVAR,DURATION,rad,ROSTMAPP,MATTA}=RD;
@@ -24,13 +24,18 @@ for(const img of [...G.querySelectorAll('image.arm-l,image.arm-l2,image.arm-r,im
   group.setAttribute('class',cl); img.setAttribute('class','vante-armbild'); img.replaceWith(group);group.appendChild(img);
   const src=`/assets/rekvisita/tumvantar-rosa/cut/tumvante-rosa-${n==='r'?1:2}.png`;
   group.insertAdjacentHTML('beforeend',`<image class="vante-${n}" href="${src}" width="448" height="685" transform="translate(${L.HAND[n][0]} ${L.HAND[n][1]}) rotate(${n==='r'?135:-135}) scale(.26) translate(-224 -620)"/>`);
+  // Vanten som tassen håller i (efter kvisten): bakom tassen, så att tassen ligger på muddens kant.
+  if(n==='r')group.insertAdjacentHTML('afterbegin',`<image class="vante-hall-r" href="${src}" width="448" height="685" display="none"/>`);
 }
+const VANTBILD=[...G.querySelectorAll('image.vante-l,image.vante-r')].map(el=>({el,t:el.getAttribute('transform')}));
 const KL='/avsnitt/039-kaninen-aker-pulka/klader-lager/';
 G.querySelector('.mage').insertAdjacentHTML('afterend',`<image href="${KL}pannband.png" width="1024" height="1024"/>`);
-// Muggens grepp och läppkontakt använder motorns beprövade sak- och drickrörelser.
-const cup=L.sakBild(U.muggBild,U.muggI.width,U.muggI.height,{grepp:[705,330],greppFram:[40,360],fot:[300,640],skala:0.27,folj:0,kant:7,mun:[300,62]});
-cup.svg+='<g class="choklad-anga" fill="none" stroke="#EDF3F8" stroke-width="14" stroke-linecap="round"><path d="M230 10 Q194 -30 232 -70 Q265 -106 231 -142"/><path d="M370 0 Q407 -40 371 -82 Q340 -117 369 -158"/></g>';
-L.sakIn(G,cup);
+// Muggen i tassarna är samma bild som muggkortet (samma beskärning och storlek), ritad i riggen mellan magen och vantarna.
+// Båda vantarna läggs mot muggens sidor; muggen glider mellan dem från kortet och tillbaka ner i snön.
+const KOPPBILD=U.MUGG.m.material.map.image, KOPP={w:KOPPBILD.width,h:KOPPBILD.height,mitt:[284,345],kropp:80,sida:34,href:KOPPBILD.toDataURL()};
+const KROPP=G.querySelector(':scope > g');
+{const klapp=[...KROPP.querySelectorAll(':scope > .arm-l')].find(g=>/klapp/.test(g.querySelector('.vante-armbild')?.getAttribute('href')||''))||KROPP.querySelector(':scope > .arm-l');
+  klapp.insertAdjacentHTML('beforebegin',`<g class="kopp-rigg" display="none"><image href="${KOPP.href}" width="${KOPP.w}" height="${KOPP.h}"/><g class="choklad-anga" fill="none" stroke="#EDF3F8" stroke-width="14" stroke-linecap="round"><path d="M210 -10 Q174 -50 212 -90 Q245 -126 211 -162"/><path d="M350 -20 Q387 -60 351 -102 Q320 -137 349 -178"/></g></g>`);}
 const FIG=await figurKort(scen,cam,L,G,{fot:FOT,topp:31,hojd:FH}), {m:kanin,BL,nick}=FIG;
 const fig2varld=([x,y])=>{kanin.updateMatrixWorld(true);return kanin.localToWorld(v3((x-512)*E,(FOT-y)*E,0.01));};
 L.rita(G,L.NEUTRAL,L.POSE0);
@@ -79,7 +84,18 @@ function rideProgress(u){u=Math.max(0,Math.min(1,u));let j=1;while(j<RIDE_KEYS.l
   return (2*x**3-3*x*x+1)*p0+(x**3-2*x*x+x)*d*v0+(-2*x**3+3*x*x)*p1+(x**3-x*x)*d*v1;}
 function invRide(v){let a=0,b=1;for(let i=0;i<26;i++){const c=(a+b)/2;if(rideProgress(c)<v)a=c;else b=c;}return(a+b)/2;}
 const rideA=m(16)+1.98,rideB=rideA+4.6,lose=rideA+4.6*invRide((BUMP_X+0.84)/0.76),land=lose+1.0;
-const handoff=m(40)+0.35,restored=m(46)+0.35,sitFika=s(51)+3.2,cupIn=m(59)-0.15,cupDown=s(68)-0.4;
+const sitFika=s(51)+3.2;
+// Vanten: tassen sträcks till muddens mitt på kvisten, griper, drar loss den (kvisten släpper snön), håller den hängande
+// bakom tassen, går ner från pallen och trär på den: vanten vänds ut förbi tassen och glider på.
+const VT={reach0:s(40)+0.05,grip:s(40)+0.85,pull0:s(41)+0.5,pull1:s(41)+1.3,on0:s(45)+2.3},HOLDH=15;
+VT.onA=VT.on0+0.4;VT.onB=VT.onA+0.3;VT.on1=VT.onB+0.4;
+const restored=VT.on1;
+// Muggen: armarna fram, vantarna öppna, muggen glider in mellan dem och vantarna sluter sig om sidorna; på slutet tvärtom.
+const KT={in0:s(57)+0.1,g0:s(57)+0.95,g1:s(57)+1.95,rel0:s(68)-1.4};
+KT.close=KT.g1+0.3;KT.ut0=KT.rel0+0.3;KT.ut1=KT.ut0+0.9;KT.back=KT.ut1+0.3;KT.out0=KT.ut1+0.15;
+const cupIn=KT.in0,cupDown=KT.out0+0.8;
+const STEG1=[PALLX+PALLSTEG[0][0],SIDA+PALLSTEG[0][1],PALLZ+0.03],STEG2=[PALLX+PALLSTEG[1][0],SIDA+PALLSTEG[1][1],PALLZ+0.03];
+const UNDER=[0.42,SIDA,PALLZ+0.03],VID_PALL=[0.16,SIDA,PALLZ+0.03],NERE=[0.15,SIDA,PALLZ+0.07];
 function pulkaPos(t){const q=rideProgress((t-rideA)/(rideB-rideA)),pull=e(t,rideA-0.8,rideA-0.43)*(1-e(t,rideA-0.30,rideA));
   const x=lerp(-0.84,-0.08,q)-0.012*pull;return v3(x,SIDA+backeY(x),0.35);}
 function sittPunkt(t){const p=pulkaPos(t),a=t<rideB?backeLutning(p.x):0,x=U.SITS.x,y=U.SITS.y-71*E;return v3(p.x+x*Math.cos(a)-y*Math.sin(a),p.y+x*Math.sin(a)+y*Math.cos(a),p.z+0.015);}
@@ -89,16 +105,23 @@ const paths=[
   [s(5)-0.3,s(5)+2.6,[-1.55,SIDA+backeY(-1.55),0.35],[-1.01,SIDA+backeY(-1.01),0.30],true],
   [s(14),s(14)+1.3,[-1.01,SIDA+backeY(-1.01),0.30],SEAT_START,false],
   [s(19)-0.1,s(19)+1.4,SEAT_END,[0.07,SIDA,0.37],false],
-  [s(28),s(29)-0.1,[0.07,SIDA,0.37],[0.37,SIDA,0.29],true],
-  [s(38),s(38)+1.2,[0.37,SIDA,0.29],[0.25,SIDA+0.068,0.29],false],
-  [s(39),s(39)+1.2,[0.25,SIDA+0.068,0.29],[0.36,SIDA+0.14,0.29],false],
-  [s(45),s(45)+1.0,[0.36,SIDA+0.14,0.29],[0.25,SIDA+0.068,0.29],false],
-  [s(45)+1.2,s(45)+2.2,[0.25,SIDA+0.068,0.29],[0.16,SIDA,0.36],false],
-  [s(51),s(51)+2.1,[0.16,SIDA,0.36],[-0.20,SIDA,0.37],true],
+  [s(28),s(29)-0.1,[0.07,SIDA,0.37],UNDER,true],
+  // Kaninen kliver åt sidan innan kritan ritar pallen under kvisten, så att pallen inte ritas genom benen.
+  [s(32)+0.3,s(32)+1.9,UNDER,VID_PALL,true],
+  [s(38),s(38)+1.2,VID_PALL,STEG1,'hopp'],
+  [s(39),s(39)+1.2,STEG1,STEG2,'hopp'],
+  [s(45),s(45)+1.0,STEG2,STEG1,'hopp'],
+  [s(45)+1.2,s(45)+2.2,STEG1,NERE,'hopp'],
+  [s(51),s(51)+2.1,NERE,[-0.20,SIDA,0.37],true],
   [s(51)+2.25,sitFika,[-0.20,SIDA,0.37],SEAT_END,false],
 ];
 function bodyPos(t){if(t>=rideA&&t<s(19)-0.1)return sittPunkt(t);
-  let p=v3(-1.55,SIDA+backeY(-1.55),0.35);for(const [a,b,f,g,walk] of paths){if(t<a)break;const u=e(t,a,b);p=v3(...f).lerp(v3(...g),u);if(walk&&a<s(6))p.y=SIDA+backeY(p.x);if(!walk)p.y+=Math.sin(Math.PI*u)*0.018;}return p;}
+  let p=v3(-1.55,SIDA+backeY(-1.55),0.35);for(const [a,b,f,g,walk] of paths){if(t<a)break;const u=e(t,a,b);p=v3(...f).lerp(v3(...g),u);
+    if(walk===true&&a<s(6))p.y=SIDA+backeY(p.x);
+    // Hopp upp: höjden först, sedan sidled. Hopp ner: sidled först. Fötterna går fria från stegets kant.
+    if(walk==='hopp'){const upp=g[1]>f[1],uy=upp?e(t,a,a+(b-a)*0.6):e(t,a+(b-a)*0.45,b),ux=upp?e(t,a+(b-a)*0.3,b):e(t,a,a+(b-a)*0.65);
+      p.set(lerp(f[0],g[0],ux),lerp(f[1],g[1],uy)+Math.sin(Math.PI*u)*0.03,lerp(f[2],g[2],ux));}
+    else if(!walk)p.y+=Math.sin(Math.PI*u)*0.018;}return p;}
 // Sammanhängande skådespeleri: uttrycken hålls över replikerna och byts på händelsen.
 const FACE_CUES=[
  [s(5),'glad'],[m(6),'nyfiken'],[m(7),'ivrig'],[m(8),'tanker'],[s(10),'kawaii'],[m(11),'ivrig'],[m(13),'stolt'],
@@ -115,7 +138,7 @@ function faceAt(t){const i=Math.max(0,FACE_CUES.findLastIndex(c=>c[0]<=t)),[a,na
   if(name==='fnissig'){f.mun=[14,12,1,456];f.glad=[0,0];}
   return f;}
 function rawPose(t){const n=+rad(t).id||76;let f=faceAt(t),p={...L.POSE0,armar:[-25,-25],fram:[0,0]};
-  for(const [a,b,x,y,walk] of paths)if(walk&&t>a&&t<b){const dist=Math.abs(y[0]-x[0]),u=e(t,a,b),phase=u*dist/0.055;
+  for(const [a,b,x,y,walk] of paths)if(walk===true&&t>a&&t<b){const dist=Math.abs(y[0]-x[0]),u=e(t,a,b),phase=u*dist/0.055;
     const fp=L.steg(phase,Math.min(1,gate(t,a,b)*1.4),Math.sign(y[0]-x[0]));f=L.blanda(fp[0],faceAt(t),0.95);p=fp[1];}
   const sitting=(t>s(14)&&t<s(19))||t>sitFika;
   if(sitting){const k=t<s(19)?e(t,s(14),s(14)+1.0):e(t,sitFika-0.6,sitFika);p=L.blandaPose(p,{...p,...L.POSER.sitter,...SITT_BEN},k);}
@@ -123,17 +146,16 @@ function rawPose(t){const n=+rad(t).id||76;let f=faceAt(t),p={...L.POSE0,armar:[
   if(n>=24&&n<=28){f={...f,titt:[18,-10]};p.rikt=0.35;}
   if(n>=29&&n<=33){[f,p]=A.peka(f,p,[980,190],gate(t,s(29),s(32)+0.2),{hand:'r'});}
   if(n>=34&&n<=37)p.rikt=-0.2;
-  if(n>=40&&n<=41){[f,p]=A.peka(f,p,[980,190],gate(t,s(40),s(42)),{hand:'r'});}
+  // Tå-höjning när tassen sträcks mot vanten; själva armen läggs på i bildrutan (armHoger) mot muddens uppmätta plats.
+  {const ta=gate(t,VT.reach0,VT.pull0+0.5);if(ta>0){p.strack=(p.strack||0)+0.025*ta;f={...f,titt:[16,-10]};}}
   if(n>=42&&n<=44){if(n===44)p.luta=3*Math.sin((t-s(44))*7)*gate(t,s(44),s(45));}
   if([13,37,58].includes(n))[f,p]=nick(f,p,t-SVAR(key(n),n));
   if(n===5||n===17||n===73){[f,p]=vink(f,p,t-m(n),LN(n)+0.7,n===73);}
   if(n===47){const u=gate(t,m(47),m(47)+1.0),v=gate(t,m(47)+1.1,m(47)+2.2);[f,p]=A.satt(f,p,0,25,u);[f,p]=A.satt(f,p,1,25,v);}
-  if(t>=cupIn&&t<cupDown){[f,p]=A.bara(f,p,e(t,cupIn,cupIn+0.8),{hand:'l',fram:true});p.hall=[1,0];p.hand=1;p.sakGrepp=1;
-    p.fram=[1,1];p.armar=[-124,-124];p.klapp=70;p.armY=40;
-    if(n===60){f={...f,mun:[6,7,0,468],streck:0,titt:[-4,10]};p.sakMun=0.5*gate(t,s(60),s(61));}
-    if(n===61){const q=L.ataDel('dricka',t-s(61),5.2);f=q[0];p={...p,...q[1]};}
-    p={...p,...L.POSER.sitter,...SITT_BEN,hall:p.hall,fram:p.fram,armar:p.armar,hand:1};
-    p.armar=[p.armar[0],-124];p.fram=[p.fram[0],1];
+  {const kA=e(t,KT.in0,KT.in0+0.8)*(1-e(t,KT.out0,KT.out0+0.8));
+    if(kA>0){const v=L.sakFramVag(kA);p={...p,fram:[v.fram,v.fram],armar:[v.armar,v.armar],hand:1,klapp:v.klapp,armY:v.armY};}
+    if(n===60)f={...f,mun:[6,7,0,468],streck:0,titt:[-4,10]};
+    if(n===61)f=L.ataDel('dricka',t-s(61),5.2)[0];
   }
   if(n===64||n===65||n===67)f={...f,titt:[16,-8]};
   // Blicken går först. Kaninen samlar kroppen bakåt och sjunker lite före avstampet.
@@ -142,13 +164,128 @@ function rawPose(t){const n=+rad(t).id||76;let f=faceAt(t),p={...L.POSE0,armar:[
   if(fart>0){p.luta=(p.luta||0)+2.1*fart;p.oron=[-7*fart,-5*fart];f.titt=[18,2];}
   const stopp=gate(t,rideB-0.12,rideB+0.55);p.luta=(p.luta||0)-2.5*Math.sin(Math.PI*e(t,rideB-0.12,rideB+0.55))*stopp;
   const knyck=gate(t,lose-0.38,lose+0.65);if(knyck>0){p.luta=(p.luta||0)+2.4*Math.sin((t-lose)*7)*knyck;f=L.blanda(f,'forvanad',0.6*knyck);}
-  const live=L.vila(f,p,t);f=live[0];p=live[1];p.strack=(p.strack||0)+0.006*Math.sin(t*2.4);
+  // Väntelivet (tyngden, blicken) står still medan tassen griper vanten, så att axeln inte glider under greppet.
+  const live=L.vila(f,p,t),still=gate(t,VT.reach0-0.3,VT.pull1+0.3);f=still>0?L.blanda(live[0],f,still):live[0];p=still>0?L.blandaPose(live[1],p,still):live[1];
+  if(still>0)f={...f,luta:(f.luta||0)*(1-still)};p.strack=(p.strack||0)+0.006*Math.sin(t*2.4);
   return [f,p];
 }
 function pose(t){const r=rad(t),u=e(t,r.s,r.s+0.25),now=rawPose(t);if(r.s>0&&u<1){const old=rawPose(r.s-0.001);return [BL(L.blanda(old[0],now[0],u),t),L.blandaPose(old[1],now[1],u)];}return [BL(now[0],t),now[1]];}
 function hand(n){const el=[...G.querySelectorAll(':scope > g > .arm-'+n)].find(el=>el.getAttribute('opacity')!=='0');
   const root=G.getCTM(),mt=DOMMatrix.fromMatrix(root).inverse().multiply(DOMMatrix.fromMatrix(el.getCTM()));
   const p=mt.transformPoint(new DOMPoint(...L.HAND[n]));return fig2varld([p.x,p.y]);}
+
+
+// ---- Kontakt i riggen: allt räknas i kroppsgruppens (KROPP) koordinater, där armarna och muggen ligger ----
+const CTM=el=>DOMMatrix.fromMatrix(el.getCTM());
+const iP=el=>CTM(KROPP).inverse().multiply(CTM(el));                    // elementets ruta → KROPP
+const elM=el=>DOMMatrix.fromMatrix(el.transform.baseVal.consolidate()?.matrix??new DOMMatrix());
+const matris=M=>`matrix(${M.a} ${M.b} ${M.c} ${M.d} ${M.e} ${M.f})`;
+const lage=(x,y,v,sk,px,py)=>new DOMMatrix().translate(x,y).rotate(v).scale(sk).translate(-px,-py);
+const PIV=[224,592];                                                     // muddens mitt i vantbilden
+const avlas=M=>{const q=M.transformPoint(new DOMPoint(...PIV));return {x:q.x,y:q.y,v:Math.atan2(M.b,M.a)*180/Math.PI,sk:Math.hypot(M.a,M.b)};};
+const blandaLage=(a,b,u)=>{let dv=((b.v-a.v)%360+540)%360-180;return {x:lerp(a.x,b.x,u),y:lerp(a.y,b.y,u),v:a.v+dv*u,sk:lerp(a.sk,b.sk,u)};};
+const sattLage=(el,g,L0)=>el.setAttribute('transform',matris(iP(g).inverse().multiply(lage(L0.x,L0.y,L0.v,L0.sk,...PIV))));
+const armGrupper=n=>[...KROPP.querySelectorAll(':scope > .arm-'+n)];
+const synligArm=n=>armGrupper(n).find(g=>g.getAttribute('opacity')!=='0')||armGrupper(n)[0];
+const iKROPP=([x,y])=>CTM(KROPP).inverse().multiply(CTM(G)).transformPoint(new DOMPoint(x,y));
+const tillRigg=q=>CTM(G).inverse().multiply(CTM(KROPP)).transformPoint(new DOMPoint(q.x??q[0],q.y??q[1]));
+// En punkt i världen sedd från kameran, lagd i figurens plan → KROPP-koordinater (så att tassen och saken möts i bild).
+function iBild(W){kanin.updateMatrixWorld(true);const z=kanin.position.z,c=cam.position,u=(z-c.z)/(W.z-c.z),q=c.clone().add(W.clone().sub(c).multiplyScalar(u)),l=kanin.worldToLocal(q);
+  return iKROPP([512+l.x/E,FOT-l.y/E]);}
+const tassP=n=>{const g=synligArm(n);return iP(g).transformPoint(new DOMPoint(...L.HAND[n]));};
+const tassVarld=n=>{const q=tillRigg(tassP(n));return fig2varld([q.x,q.y]);};
+const bildPx=W=>{const q=W.clone().project(cam);return [(q.x+1)*480,(1-q.y)*270];};
+function nollstallVantar(){for(const {el,t} of VANTBILD){el.setAttribute('transform',t);el.setAttribute('display','inline');}
+  G.querySelectorAll('.vante-hall-r').forEach(el=>el.setAttribute('display','none'));
+  G.querySelectorAll('.vante-armbild').forEach(el=>el.removeAttribute('opacity'));}
+
+// Högerarmen mot vanten: höjden räknas från axeln till muddens mitt i bild, och det sista (några px) läggs på som förskjutning
+// av armen bakom kroppen, så att tassen ligger exakt på mudden när den griper.
+const MUDD=0.066*(685-592)/685, MUDD_KVIST=v3(KVIST.x,KVIST.y-MUDD,KVIST.z);
+let MUDD_HOJD=HOLDH,DRAG0=[0,0];
+function armHoger(t,f,p){
+  let k=0,h=HOLDH,ratt=0;
+  if(t>=VT.reach0&&t<VT.on0+0.4){
+    const sh=iP(synligArm('r')).transformPoint(new DOMPoint(...L.RIGG['arm-r'])),mal=iBild(MUDD_KVIST);
+    MUDD_HOJD=Math.atan2(sh.y-mal.y,mal.x-sh.x)*180/Math.PI;
+    if(t<VT.pull0){k=e(t,VT.reach0,VT.grip);h=MUDD_HOJD;ratt=k;}
+    else if(t<VT.pull1){const u=e(t,VT.pull0,VT.pull1);k=1;h=lerp(MUDD_HOJD,HOLDH,u);ratt=1-u;
+      // förskjutningen från greppet tonas bort medan armen drar vanten till sig (inte mot kvisten)
+      L.rita(G,...A.satt(f,p,1,MUDD_HOJD,1));const q=tassP('r');DRAG0=[mal.x-q.x,mal.y-q.y];}
+    else if(t<VT.on0)k=1;
+    else k=1-e(t,VT.on0,VT.onA);
+  }
+  if(k<=0)return null;
+  const [f2,p2]=A.satt(f,p,1,h,k);L.rita(G,f2,p2);
+  let fel=0;
+  if(ratt>0){const mal=iBild(MUDD_KVIST),q=tassP('r'),[dx,dy]=t<VT.pull0?[mal.x-q.x,mal.y-q.y]:DRAG0,d=Math.hypot(dx,dy),m=Math.min(1,40/Math.max(d,1e-6))*ratt;
+    for(const g of armGrupper('r'))g.setAttribute('transform',`translate(${dx*m} ${dy*m}) ${g.getAttribute('transform')}`);
+    const q2=tassP('r');fel=t<VT.pull0?Math.hypot(mal.x-q2.x,mal.y-q2.y):0;}
+  return {k:+k.toFixed(3),hojd:+h.toFixed(1),mudd_hojd:+MUDD_HOJD.toFixed(1),restfel_px:+fel.toFixed(2)};
+}
+
+// Vanten: på kvisten → i tassen (världskortet följer tassen i bild ut mot figurens plan) → i riggen bakom tassen → på tassen.
+const sving=t=>t<VT.pull0?0:7*Math.sin(2*Math.PI*1.3*(t-VT.pull0))*Math.exp(-1.6*(t-VT.pull0))+3*Math.sin(2*Math.PI*1.1*(t-s(45)))*gate(t,s(45),s(45)+2.4);
+function vanten(t){
+  nollstallVantar();
+  const ut=t>=lose&&t<VT.onB;G.querySelectorAll('.vante-r').forEach(el=>el.setAttribute('display',ut?'none':'inline'));
+  VANTE.m.visible=t>=lose&&t<VT.pull1;VANTE.m.rotation.x=0;
+  const info={lage:t<lose?'på':t<land?'flyger':t<VT.grip?'kvist':t<VT.pull0?'grepp':t<VT.pull1?'dras':t<VT.onA?'hålls':t<VT.onB?'vänds':t<VT.on1?'träs':'på'};
+  if(t>=lose&&t<land){const u=e(t,lose,land);VANTE.m.position.copy(FLY_START.clone().lerp(KVIST,u));VANTE.m.position.y+=Math.sin(Math.PI*u)*0.065;VANTE.m.rotation.z=Math.PI*u;}
+  else if(t>=land&&t<VT.pull0){VANTE.m.position.copy(KVIST);VANTE.m.rotation.z=Math.PI;}
+  else if(t>=VT.pull0&&t<VT.pull1){
+    // Mudden följer tassen längs kamerans stråle, från kvistens djup fram till precis bakom figurens plan.
+    const u=e(t,VT.pull0,VT.pull1),hw=tassVarld('r'),c=cam.position,zz=lerp(KVIST.z,kanin.position.z-0.004,u),q=c.clone().add(hw.clone().sub(c).multiplyScalar((zz-c.z)/(hw.z-c.z)));
+    VANTE.m.rotation.z=Math.PI+sving(t)*Math.PI/180;VANTE.m.position.set(0,0,0);VANTE.m.updateMatrixWorld(true);
+    const off=VANTE.m.localToWorld(v3(0,MUDD,0));VANTE.m.position.copy(q.sub(off));
+    const a=bildPx(VANTE.m.localToWorld(v3(0,MUDD,0))),b=bildPx(hw);info.tass_mudd_px=+Math.hypot(a[0]-b[0],a[1]-b[1]).toFixed(2);
+  }
+  if(t>=lose&&t<VT.pull0&&t>=VT.reach0){VANTE.m.updateMatrixWorld(true);const a=bildPx(VANTE.m.localToWorld(v3(0,MUDD,0))),b=bildPx(tassVarld('r'));info.tass_mudd_px=+Math.hypot(a[0]-b[0],a[1]-b[1]).toFixed(2);}
+  if(t>=VT.pull1&&t<VT.onB){
+    for(const g of armGrupper('r')){const held=g.querySelector('.vante-hall-r'),worn=g.querySelector('.vante-r'),paw=iP(g).transformPoint(new DOMPoint(...L.HAND.r));
+      const hang={x:paw.x,y:paw.y,v:180-sving(t),sk:0.26};let L0=hang;
+      if(t>=VT.onA){const W=avlas(iP(g).multiply(elM(worn))),D=70,fore={...W,x:W.x+D*Math.sin(W.v*Math.PI/180),y:W.y-D*Math.cos(W.v*Math.PI/180)};
+        L0=blandaLage(hang,fore,e(t,VT.onA,VT.onB));}
+      held.setAttribute('display','inline');sattLage(held,g,L0);}
+  }
+  if(t>=VT.onB&&t<VT.on1){const D=70*(1-e(t,VT.onB,VT.on1));
+    for(const g of armGrupper('r')){const worn=g.querySelector('.vante-r'),W=avlas(iP(g).multiply(elM(worn)));
+      sattLage(worn,g,{...W,x:W.x+D*Math.sin(W.v*Math.PI/180),y:W.y-D*Math.cos(W.v*Math.PI/180)});}
+  }
+  return info;
+}
+
+// Muggen mellan tassarna. lyft 0 framför magen, 0,5 under hakan (blåsa), 1 vid munnen (klunken).
+const MUGG_RITAD=v3(-0.28,SIDA+0.16,0.39),MUGG_MARK=v3(-0.28,SIDA,0.39);
+const KSK=(0.075/E)/KOPP.h;
+function lyft(t){if(t<s(60))return 0;const tl=t-s(61),r=(a,b)=>e(tl,a,b);
+  const l=t<s(61)?0.5*e(t,s(60)+0.1,s(60)+0.8):0.5+0.5*r(0.3,1.2)*(1-r(2.3,3.1));return l*(1-e(t,s(63)+0.05,s(63)+0.9));}
+function koppMitt(t){const mun=iP(G.querySelector('.munnen')||G.querySelector('.drag')).transformPoint(new DOMPoint(...(L.HAND.mun||[512,466])));
+  return {x:mun.x,y:mun.y+lerp(232,95,lyft(t))};}
+// Muggkortets fot (nederkant mitt) i världen när muggens mitt ligger på C i riggen.
+function koppFot(C){const q=tillRigg([C.x+(KOPP.w/2-KOPP.mitt[0])*KSK,C.y+(KOPP.h-KOPP.mitt[1])*KSK]);const w=fig2varld([q.x,q.y]),c=cam.position,k=(kanin.position.z+0.012-c.z)/(w.z-c.z);return c.clone().add(w.sub(c).multiplyScalar(k));}   // längs kamerans stråle: samma plats i bild
+function koppen(t){
+  const kopp=G.querySelector('.kopp-rigg');kopp.setAttribute('display','none');
+  if(t<KT.in0||t>=KT.back)return null;
+  const C=koppMitt(t),oppen=1-e(t,KT.g1,KT.close)+e(t,KT.rel0,KT.ut0),w=e(t,KT.g0-0.35,KT.g0)*(1-e(t,KT.ut1,KT.back)),info={oppen:+oppen.toFixed(2),lyft:+lyft(t).toFixed(2)};
+  const iRigg=t>=KT.g1&&t<KT.ut0;
+  if(iRigg){kopp.setAttribute('display','inline');kopp.setAttribute('transform',matris(lage(C.x,C.y,0,KSK,...KOPP.mitt)));
+    kopp.querySelector('.choklad-anga').setAttribute('opacity',String((0.5+0.15*Math.sin(t*1.3))*(1-e(t,s(63),s(64)))));
+    MUGG.m.visible=false;}
+  else if(t>=KT.g0&&t<KT.g1){const u=e(t,KT.g0,KT.g1),A0=MUGG_RITAD,B=koppFot(C);MUGG.m.position.copy(A0.clone().lerp(B,u));MUGG.m.position.y+=Math.sin(Math.PI*u)*0.05;}
+  else if(t>=KT.ut0){const u=e(t,KT.ut0,KT.ut1),A0=koppFot(C),B=MUGG_MARK;MUGG.m.position.copy(A0.clone().lerp(B,u));MUGG.m.position.y+=Math.sin(Math.PI*u)*0.06;
+}
+  // Vantarna mot muggens sidor (öppna = en bit ut från sidorna), blandade från riggens egna vantläge.
+  if(w>0){const o=90*oppen;
+    for(const n of ['l','r']){const sgn=n==='l'?-1:1,mal={x:C.x+sgn*(KOPP.kropp+KOPP.sida+o),y:C.y+62,v:-sgn*9,sk:0.26};
+      for(const g of armGrupper(n)){const el=g.querySelector('.vante-'+n),W=avlas(iP(g).multiply(elM(el)));
+        sattLage(el,g,blandaLage(W,mal,w));if(w>0.02)g.querySelector('.vante-armbild')?.setAttribute('opacity','0');}
+    }
+    if(iRigg){const kant=n=>{const g=synligArm(n),M=iP(g).multiply(elM(g.querySelector('.vante-'+n))),q=M.transformPoint(new DOMPoint(...PIV));return q;};
+      info.vanster_fel=+(kant('l').x-(C.x-KOPP.kropp-KOPP.sida)).toFixed(2);info.hoger_fel=+(kant('r').x-(C.x+KOPP.kropp+KOPP.sida)).toFixed(2);}
+  }
+  return info;
+}
 
 async function bildruta(t){
   FALL.parm(t);for(const k of FAST)stall(k,FALL.e(k,t));
@@ -161,9 +298,9 @@ async function bildruta(t){
   for(const name of ['pall','mugg','mat']){const D=DRAW[name],K=D.k;K.m.visible=t>D.fyll[1]-0.05;vik(K,FALL.e(K,t,1));
     if(K.flik)K.flik.visible=K.m.visible&&t<STANG;}
   // Under ritandet ligger hjälpsakens målplan redan på rätt ställe, men kortet syns först vid fyllningen.
-  PALL.m.position.set(0.31,SIDA,0.29);MUGG.m.position.set(-0.28,t<cupIn?SIDA+0.16:SIDA,0.39);
-  MUGG.m.visible=t>=DRAW.mugg.fyll[1]-0.05&&(t<cupIn||t>=cupDown);
-  if(MUGG.flik)MUGG.flik.visible=MUGG.m.visible&&t>=cupDown&&t<STANG;
+  PALL.m.position.set(PALLX,SIDA,PALLZ);MUGG.m.position.copy(t>=KT.ut1?MUGG_MARK:MUGG_RITAD);
+  MUGG.m.visible=t>=DRAW.mugg.fyll[1]-0.05;
+  if(MUGG.flik){MUGG.flik.position.set(MUGG_MARK.x,SIDA+0.0009,MUGG_MARK.z+0.004);MUGG.flik.visible=MUGG.m.visible&&t>=KT.ut1&&t<STANG;}
   MAT.m.rotation.x=t<s(67)?0:-Math.PI/2;MAT.m.position.y=SIDA+0.003;MAT.m.rotation.z=0;
   if(t>=STANG)vik(MAT,FALL.e(MAT,t,1));
 
@@ -183,23 +320,16 @@ async function bildruta(t){
       }
     }
   }
-  const lost=t>=lose&&t<restored;G.querySelectorAll('.vante-r').forEach(el=>el.setAttribute('display',lost?'none':'inline'));
-  const cupHeld=t>=cupIn&&t<cupDown;
-  G.querySelectorAll('.sak-plats').forEach(el=>{if(!cupHeld)el.setAttribute('display','none');});
-  G.querySelectorAll('.choklad-anga').forEach(el=>el.setAttribute('opacity',String(0.5+0.15*Math.sin(t*1.3))));
-  const h=hand('r');
-  VANTE.m.visible=lost;
-  if(t<land){const u=e(t,lose,land),end=KVIST.clone();VANTE.m.position.copy(FLY_START.clone().lerp(end,u));VANTE.m.position.y+=Math.sin(Math.PI*u)*0.065;VANTE.m.rotation.z=Math.PI*u;}
-  else if(t<handoff){VANTE.m.position.copy(KVIST);VANTE.m.rotation.z=Math.PI;}
-  else {VANTE.m.position.copy(KVIST.clone().lerp(h,e(t,handoff,handoff+0.4)));VANTE.m.rotation.z=0.8*(1-e(t,handoff,restored));}
-  VANTE.m.rotation.x=0;
+  const armInfo=armHoger(t,f,p);
+  const vanteInfo=vanten(t);
+  const koppInfo=koppen(t);
   const sn0=m(42)+0.25,sn1=m(43)+0.15,sn2=s(44)+0.55,sn3=sn2+0.8;
   TUSS.m.visible=t>=sn0&&t<sn3+0.5;const nose=fig2varld([512,425]);
   if(t<sn1){const u=e(t,sn0,sn1);TUSS.m.position.copy(KVIST.clone().lerp(nose,u));}
   else if(t<sn2)TUSS.m.position.copy(nose);
   else {const u=e(t,sn2,sn3);TUSS.m.position.copy(nose);TUSS.m.position.x+=u*0.12;TUSS.m.position.y=lerp(nose.y,SIDA,u);}
   FLAKES.forEach(({f,x,z,fas})=>{const u=((t+fas)%10)/10;f.visible=t>OPPNA+1.2&&t<STANG;f.position.set(x+0.02*Math.sin(t*0.3+fas),SIDA+(1-u)*0.95,z);f.material.opacity=0.7*Math.min(1,u*12,(1-u)*12);});
-  STEAM.forEach((st,i)=>{st.visible=t>=m(55)&&t<cupIn;st.position.set(-0.28+(i-0.5)*0.018,SIDA+0.16+0.075,0.395);st.material.opacity=0.45+0.12*Math.sin(t*1.4+i);});
+  STEAM.forEach((st,i)=>{st.visible=MUGG.m.visible&&t>=m(55)&&t<KT.g1;st.position.set(MUGG.m.position.x+(i-0.5)*0.018,MUGG.m.position.y+0.075,MUGG.m.position.z+0.005);st.material.opacity=0.45+0.12*Math.sin(t*1.4+i);});
   await drawBird(t);await FIG.textur(t);
   DOF.fokus(KAM.aktiv(t));scen.updateMatrixWorld(true);
   let ov=KR.rita(t);if(t>=m(27)&&t<m(27)+1.1)ov+=KR.glimt(t,m(27),KVIST,45,3);
@@ -209,7 +339,8 @@ async function bildruta(t){
     const el=G.querySelector('.leg-'+n),mt=DOMMatrix.fromMatrix(G.getCTM()).inverse().multiply(DOMMatrix.fromMatrix(el.getCTM())),q=mt.transformPoint(new DOMPoint(...sula)),foot=fig2varld([q.x,q.y]);
     PULKA.m.updateMatrixWorld(true);const local=PULKA.m.worldToLocal(foot.clone());sulor.push({fot:n,fel:local.y-U.SITS.y-0.001,sidfel:local.x-U.SITS.x-x});
   }
-  window.KONTAKT={t,rad:rad(t).id,fot:kanin.position.toArray(),pulka:pp.toArray(),tass:h.toArray(),kvist:KVIST.toArray(),avstand:h.distanceTo(KVIST),sulor,
+  const h=hand('r');
+  window.KONTAKT={t,rad:rad(t).id,vante:vanteInfo,arm:armInfo,kopp:koppInfo,fot:kanin.position.toArray(),pulka:pp.toArray(),tass:h.toArray(),kvist:KVIST.toArray(),avstand:h.distanceTo(KVIST),sulor,
     uttryck:{ogon:f.ogonS,mun:f.mun,bryn:f.bryn,kawaii:f.kawaii,glad:f.glad}};
 }
 
@@ -220,6 +351,6 @@ let prev='';for(const r of RAD){if(r.id==='01'){KAM.oppning(r.s,s(3)+1.0,'in');p
   const name=r.st.vy;if(name===prev)continue;glid(r.s,0.85,name);prev=name;}
 const VOL=f=>/kanin/.test(f)?1.2:/fagel-pip/.test(f)?0.65:/glitter/.test(f)?0.55:0.7;
 kanin.position.copy(bodyPos(lose-0.001));kanin.rotation.z=backeLutning(pulkaPos(lose).x);L.rita(G,...pose(lose-0.001));const FLY_START=hand('r').clone();
-window.PROV={ride:[rideA,rideB],vante:[lose,land],pall:[s(38),s(42)],fika:[s(60),s(63)],fagelmat:[s(66),s(68)],anslag:[rideA-0.85,rideA],uttryck:FACE_CUES.map(([t,namn])=>({t,namn})),status:'Runda 3 – baktassar, högre backe och fri åksida'};
+window.PROV={ride:[rideA,rideB],vante:[lose,land],vt:VT,kt:KT,pall:[s(38),s(42)],fika:[s(60),s(63)],fagelmat:[s(66),s(68)],anslag:[rideA-0.85,rideA],uttryck:FACE_CUES.map(([t,namn])=>({t,namn})),status:'Runda 4 – vanten i tassen, muggen mellan vantarna, pallen vid trädet'};
 window.RIDE_SAMPLE=t=>pulkaPos(t).toArray();
 starta(RD,KAM.plan(DURATION),bildruta,{rost:ROSTMAPP,vol:VOL,matta:MATTA,RIT:KR.RIT});
