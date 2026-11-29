@@ -145,7 +145,7 @@ Lilla Kritans logotyp 1 s, sedan skrivbordet med den stängda bruna boken (recep
 
 **Längd:** 49 röstfiler och ca 40 bilder. Uppskattat 3:05–3:20 med det lugna tempot (`GLES` 1,1 s, tre gisspauser och två tittpauser på 3 s). Det är i överkanten av receptets spann. Receptet siktar på 2:30–3:15.
 
-**Regndelen (Sanna 2026-11-28, *"some other fall sign such as light rain falling and hopping in water puddle"*, *"Ja, med stövlar"*):** raderna r1–r9b och 24f, ca 1:25. Filmen blir ca 4:33 (scenen). Replikerna 50–62 är Sannas andra tagning i Eleven **v4** (`ljud/malin-tagning-regn.mp3`, bytt 2026-11-29 på Sannas *"Ja, byt"*; den första är `malin-tagning-regn-1.mp3`). Numren som lästes upp är bortklippta. `63-hopp-plask-1` är 062:s *"Hopp … plask!"*:
+**Regndelen (Sanna 2026-11-28, *"some other fall sign such as light rain falling and hopping in water puddle"*, *"Ja, med stövlar"*):** raderna r1–r9b och 24f, ca 1:25. Filmen blir ca 4:33 (scenen) enligt planen; räknat ur raderna blev den 5:11, och efter QA-rättningarna 2026-11-29 är scenen 5:08 (308,2 s, se `qa-2026-11-29.md`). Replikerna 50–62 är Sannas andra tagning i Eleven **v4** (`ljud/malin-tagning-regn.mp3`, bytt 2026-11-29 på Sannas *"Ja, byt"*; den första är `malin-tagning-regn-1.mp3`). Numren som lästes upp är bortklippta. `63-hopp-plask-1` är 062:s *"Hopp … plask!"*:
 
 ```
 [surprised] Oj! En droppe på nosen!

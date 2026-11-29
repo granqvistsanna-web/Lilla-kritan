@@ -15,7 +15,7 @@ const LUFT = (new URLSearchParams(location.search).get('prov') || '') !== 'gamma
 const L85 = LUFT ? 0.85 : 1, KDRAG = LUFT ? 1.065 : 1;
 
 // ---- raderna ----
-const RD = rader(await import('/avsnitt/063-hosten-i-boken/storyboard/rader.mjs')), { RAD, S, LN, MAL, SVAR, DURATION, rad, GLES } = RD;
+const RD = rader(await import('/avsnitt/063-hosten-i-boken/storyboard/rader.mjs')), { RAD, S, LN, MAL, SVAR, DURATION, rad, GLES, UPP16, UPPR8, DR1, DOPP_R7 } = RD;
 
 // ---- renderaren ----
 const SC = scenen(), { scen, cam } = SC;
@@ -62,6 +62,7 @@ const { insida, satt } = await skapaBok(scen, { farg: '#8A5A34', figur: LOV_I, d
 // ---- uppslaget (som storyboarden) ----
 const { kort, platt, pa } = kortmotor(scen, insida, { kskugga: ['52,40,14', 0.42, 0.16] });
 const BAK = [kort(bredare(KULLE_BAK, 5.2), 2.15 / 5.2, 0, -0.6), kort(bredare(KULLE_FRAM, 6.2), 1.95 / 6.2, 0.05, -0.47)];
+BAK.forEach(k => { k.m.receiveShadow = false; });   // ingen mörk fläck av ekens skugga på kullen (QA 29/11, fynd 14; som 062 och 064)
 const HIMLEN = pa(bredare(HIMMEL, 1.5), 1.53, 0, 0.07 + 1.53 / 2, 0.004, LUFT ? 2.5 : 2.3, '#E4EAEC');   // ?prov=l: bredare, granarna dolde förut pärmens kant bredvid himlen   // höstljus: svalare och lite blekare
 // Sanna 28/11 "no cloud overlap for any videos, no cloud over sun": molnen drev förr 0,01–0,012/s åt var sitt håll och gled in i varandra.
 // Nu fasta platser fria från varandra (och solen), eget djup per moln och bara en lugn gungning ±0,05, som 062.
@@ -69,7 +70,19 @@ const MOLNEN = [[MOLN1, 0.22, -0.66, 0.9], [MOLN2, 0.16, -0.2, 1.05], [MOLN3, 0.
 const GRAHIMMEL = (() => { const i = HIMLEN.material.map.image, c = duk(i.width, i.height), x = c.getContext('2d'); x.filter = 'saturate(0.28) brightness(1.5)'; x.drawImage(i, 0, 0); x.filter = 'none';   // regnhimlen: samma himmel i ljust grått, tonas över (färgen på kortet gjorde den bara mörkblå)
   x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(190,203,212,0.45)'; x.fillRect(0, 0, c.width, c.height);
   const m = new THREE.Mesh(HIMLEN.geometry, mat(tex(c), { transparent: true, opacity: 0, depthWrite: false })); m.receiveShadow = true; m.visible = false; m.position.z = 0.003; HIMLEN.add(m); return m; })();
-const SOLEN = pa(SOL_M, 0.24, 0.3, 0.8, 0.02);   // går upp när regnet slutar (rad r9), i luckan mellan molnen
+// solen efter regnet (QA 29/11, fynd 11): receptets sol för alla bokavsnitt, sol-bok.png med ansiktet i kod (solAnsikte, kopia av 065:s
+// uppslaget.js, så att 063 inte läser ett annat avsnitts fil), 0,42 hög i luckan mellan molnen högt upp till höger; går upp bakom kullarna (rad r9)
+function solAnsikte(i, cx, cy, k) {
+  const c = duk(i.width, i.height), x = c.getContext('2d'); x.drawImage(i, 0, 0);
+  x.translate(cx, cy); x.scale(k, k); x.translate(-433, -434); cx = 433; cy = 434; x.lineCap = x.lineJoin = 'round';
+  x.fillStyle = 'rgba(236,92,96,0.5)'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * 128, cy + 50, 42, 28, 0, 0, 7); x.fill(); }
+  for (const s of [-1, 1]) { const ex = cx + s * 78, ey = cy - 30; x.fillStyle = '#3A2414'; x.beginPath(); x.ellipse(ex, ey, 24, 32, 0, 0, 7); x.fill();
+    x.fillStyle = '#FFF'; x.beginPath(); x.arc(ex + 8, ey - 12, 9, 0, 7); x.fill(); }
+  x.strokeStyle = '#3A2414'; x.lineWidth = 16; x.beginPath(); x.arc(cx, cy + 22, 62, 0.22 * Math.PI, 0.78 * Math.PI); x.stroke();
+  return c;
+}
+const SOL_POS = [0.26, 0.76], SOL_H = 0.4;
+const SOLEN = pa(tex(trim(solAnsikte(SOL_M.image, 512, 512, 1.37))), SOL_H, SOL_POS[0], SOL_POS[1], 0.01);
 SOLEN.visible = false;
 const SKOG = LUFT ? [kort(TRAD, 0.74, -0.86, -0.45, { vaj: 3 }), kort(STEN, 0.08, -0.72, -0.36)]   // Sanna 28/11 "move left tree in more", "in to the right"   // vänster ram och stenarna vid trädens fötter
   : [[-1.0, -0.36, 0.5], [-0.8, -0.42, 0.6], [0.88, -0.38, 0.56], [1.02, -0.32, 0.44]].map(([x, z, h]) => kort(GRAN, h, x, z));
@@ -81,7 +94,8 @@ if (LUFT) { TRADET.m.visible = false; if (TRADET.flik) TRADET.flik.visible = fal
 const EK = LUFT ? { x: -0.32, z: -0.2, h: 0.75 } : { x: -0.42, z: -0.2, h: L85 };   // Sanna 28/11 "orange tree is too far left, make a bit smaller and move in"
 const EKHOST_C = duk(EK_HOST.image.width, EK_HOST.image.height), EKHOST_T = tex(EKHOST_C);
 const EKHOST = kort(EKHOST_T, EK.h, EK.x, EK.z), EKFARG_C = duk(EKHOST_C.width, EKHOST_C.height);
-const LOVPOS = v3(EK.x + 0.2 * EK.h, SIDA + 0.7 * EK.h, EK.z + 0.006), LOVH = 0.15 * EK.h;   // kritans löv på en gren
+const LOVPOS = v3(EK.x + 0.2 * EK.h, SIDA + 0.76 * EK.h, EK.z + 0.006)   // QA 29/11 fynd 10: lite högre, så att skaftet inte slutar på ett ekollon i ek-gron.png
+  , LOVH = 0.15 * EK.h;   // kritans löv på en gren
 const LOVET = kort(LOV_O, LOVH, LOVPOS.x, LOVPOS.z, { y: LOVPOS.y, flik: false });
 const LOVRUTA = ruta(LOV_I), HD_R = ruta(HD_C);
 let kronaK = -1;
@@ -103,11 +117,11 @@ if (LUFT) { STUBBEN.m.visible = false; if (STUBBEN.flik) STUBBEN.flik.visible = 
 const SVAMPEN = kort(SVAMP, LUFT ? 0.125 : 0.17, LUFT ? 0.8 : 0.74, 0.16, { flik: false });   // Sanna 28/11 "cluster of mushrooms": en klase om fyra i en bild (Flow)   // Sanna 28/11 "make svamp smaller"   // 0,13 skymdes av svansen (QA förbättring 5); en bit åt höger så att den står bredvid räven, inte framför benen
 const HOG = { x: LUFT ? 0.355 : 0.37, z: 0.34 }, HOGH = LUFT ? 0.222 : 0.32;   // "en stor lövhög": nästan lika hög som räven (0,26 var mindre än räven), fri från svampen och räven på mitten
 const HOGBAK = kort(LOVHOG, HOGH, HOG.x, HOG.z), HOGFRAM = kort(nedre(LOVHOG, 0.5), HOGH * (0.5 + NEDRE_KANT), HOG.x, HOG.z + 0.06, { flik: false });
-const EKOLLON_POS = LUFT ? [[-0.53, 0.03], [-0.38, 0.13], [-0.23, 0.04]] : [[-0.5, 0.06], [-0.38, 0.1], [-0.26, 0.05]];   // ?prov=l: förskjutna, inte på en rad
+const EKOLLON_POS = LUFT ? [[-0.53, 0.03], [-0.38, 0.13], [-0.3, -0.08]] : [[-0.5, 0.06], [-0.38, 0.1], [-0.26, 0.05]];   // ?prov=l: förskjutna, inte på en rad
 const EKOLLONEN = EKOLLON_POS.map(([x, z]) => kort(EKOLLON, LUFT ? 0.042 : 0.05, x, z, { flik: false }));
 // Sanna 28/11 "3 separate ekollon" och "slight different angle": tre olika ekollon, lutade åt olika håll runt sin mitt, så att de ligger på marken
 if (LUFT) (await Promise.all(['rund', 'smal', 'skaft'].map(n => lad(P + `ekollon-${n}.png`)))).forEach((map, i) => {
-  const h = [0.052, 0.056, 0.058][i], w = h * map.image.width / map.image.height, a = [0.3, -0.22, 0.42][i], { m } = EKOLLONEN[i];
+  const h = [0.052, 0.056, 0.058][i] * 1.15, w = h * map.image.width / map.image.height, a = [0.3, -0.22, 0.42][i], { m } = EKOLLONEN[i];
   const g = new THREE.PlaneGeometry(w, h); g.rotateZ(a); g.translate(0, Math.hypot(w / 2 * Math.sin(a), h / 2 * Math.cos(a)) * 0.97, 0);
   const k = kort(map, h, ...EKOLLON_POS[i], { flik: false }); scen.remove(m); k.m.geometry = g; k.m.children.forEach(c => { if (c.geometry?.type === 'PlaneGeometry') c.geometry = g; }); EKOLLONEN[i] = k; });
 // förgrund (Sanna 28/11 "need more fg assets", som 062:s tuvor): grästuvor och små stenar längs sidans främre del och kanterna,
@@ -143,12 +157,13 @@ const MARKLOV = [[LOV_R, -0.42, 0.4, 0.4, 'saturate(1.4) contrast(1.12)'], [LOV_
   s.rotation.copy(k.m.rotation); s.position.set(k.m.position.x + 0.007, SIDA + 0.0009, k.m.position.z + 0.01); s.renderOrder = 1; scen.add(s); k.skugga = s;
   return k; });   // ligger platt (Sanna 28/11 "all leaves lay on ground"); mitten i (x, z)
 // halsduken: ligger (bildsidan upp) där kritan ritar den, reser sig, glider till räven
-const HDPOS = [-0.17, 0.36], HDW = LUFT ? 0.235 : 0.26;   // större teckning (0,2 var för liten för att läsas i bilden)
+const HDPOS = [-0.15, 0.43], HDW = LUFT ? 0.235 : 0.26;   // större teckning (0,2 var för liten för att läsas i bilden)
 const HALSDUKKORT = kort(HALSDUK, HDW * HALSDUK.image.height / HALSDUK.image.width, ...HDPOS, { y: SIDA + 0.003 });
 Object.assign(HALSDUKKORT.m.material, { emissiveMap: HALSDUK, emissive: new THREE.Color(0.3, 0.3, 0.3) });   // samma ljus som rävens kort: ingen färgskiftning när kortet byts mot riggens halsduk
 
 // stövlarna: paret (osynligt, ytan kritan ritar på) och en halva var, som glider till var sin fot (rad r6)
-const STPOS = [-0.17, 0.36], STW = 0.19, STH = STW * ST_PAR_I.height / ST_PAR_I.width;
+const STPOS = [-0.15, 0.43]   // QA 29/11 fynd 10: framåt, så att kritan inte ritar runt ett ekollon (också halsduken)
+  , STW = 0.19, STH = STW * ST_PAR_I.height / ST_PAR_I.width;
 const ST_PAR = kort(tex(trim(ST_PAR_I)), STH, ...STPOS, { flik: false }); ST_PAR.m.visible = false;
 const ST_HALV = [0, 1].map(i => { const c = duk(1165, ST_PAR_I.height); c.getContext('2d').drawImage(ST_PAR_I, -1165 * i, 0); const map = tex(c);
   const k = kort(map, STH, STPOS[0] + (i - 0.5) * STW / 2, STPOS[1]); Object.assign(k.m.material, { emissiveMap: map, emissive: new THREE.Color(0.3, 0.3, 0.3) }); return k; });
@@ -199,13 +214,13 @@ const LJUSET = ljuset(scen, { himmel: ['#FFF8EC', '#D8B892', 2.2], sol: ['#FFE8C
 const DOF = djupskarpa(SC);
 
 // ---- rävens platser och rörelser ----
-const PLATS = { in: [-0.64, 0.2], mitt: [0.08, 0.2], 'fore-hog': [0.06, 0.48], hog: [HOG.x, HOG.z + 0.02], 'framfor-hog': [0.14, 0.42], ekollon: [-0.11, 0.15], svamp: LUFT ? [0.6, 0.04] : [0.5, 0.06], pol: [-0.13, 0.3] };   // ekollon: så att det tredje ekollonet syns bredvid räven
+const PLATS = { in: [-0.64, 0.2], mitt: [0.08, 0.2], 'fore-hog': [0.06, 0.48], hog: [HOG.x, HOG.z + 0.02], 'framfor-hog': [0.14, 0.42], ekollon: [-0.11, 0.15], svamp: LUFT ? [0.6, 0.04] : [0.5, 0.06], pol: [-0.13, 0.3], polkant: [-0.01, 0.28], fram: [0.26, 0.49] };   // polkant: räven doppar foten i pölens kant (r7); fram: framför lövhögen på vägen tillbaka i regnet (r2)   // ekollon: så att det tredje ekollonet syns bredvid räven
 // hopp: xz flyttas inom [xz0, xz1] av hoppet (in i högen: först fram, sedan rakt ner; ut ur högen: först upp, sedan fram)
 const HOPP = [
-  { t0: S('16') + 0.1, t1: S('16') + 0.55 + 0.25, fran: PLATS['fore-hog'], till: PLATS.hog, h: 0.165, xz: [0.15, 0.75] },   // in i högen över främre halvan, landar på "Hopp!"
-  { t0: MAL('16b', 26) + 0.55, t1: MAL('16b', 26) + 1.05, fran: PLATS.hog, till: PLATS.hog, h: 0.14, xz: [0, 1] },   // en gång till … hopp! landar på "hopp" (ordet 0,80–1,64 s in), som rad 16
-  { t0: S('17') - 0.8, t1: S('17') - 0.1, fran: PLATS.hog, till: PLATS['framfor-hog'], h: 0.165, xz: [0.35, 1] },   // ut ur högen, över främre halvan, i högens vy: landar före klippet till närbilden
-  { t0: MAL('r8', 63) + 0.07, t1: MAL('r8', 63) + 0.64, fran: PLATS.mitt, till: PLATS.pol, h: 0.05, xz: [0.1, 0.95] },   // i pölen, landar på "plask"
+  { t0: S('16') + UPP16 + 0.1, t1: S('16') + UPP16 + 0.8, fran: PLATS['fore-hog'], till: PLATS.hog, h: 0.165, xz: [0.15, 0.75] },   // efter ansatsen (UPP16) in i högen över främre halvan, landar på "Hopp!"
+  { t0: MAL('16b', 26) + 1.25, t1: MAL('16b', 26) + 1.85, fran: PLATS.hog, till: PLATS.hog, h: 0.14, xz: [0, 1] },   // en gång till … hopp! "hopp" är 1,63–1,80 s in (uppmätt): i luften på ordet, landar när det slutar
+  { t0: S('17') - 1.4, t1: S('17') - 0.7, fran: PLATS.hog, till: PLATS['framfor-hog'], h: 0.165, xz: [0.35, 1] },   // ut ur högen, över främre halvan, i högens vy: har landat och satt sig 0,7 s före klippet (QA 29/11, fynd 8)
+  { t0: MAL('r8', 63) + 0.07, t1: MAL('r8', 63) + 0.64, fran: PLATS.polkant, till: PLATS.pol, h: 0.05, xz: [0.1, 0.95] },   // efter ansatsen (UPPR8) i pölen, landar på "plask"
   { t0: MAL('r8b', 59) + 1.28, t1: MAL('r8b', 59) + 1.88, fran: PLATS.pol, till: PLATS.pol, h: 0.065, xz: [0, 1] },
   { t0: S('r9b') + 2.75, t1: S('r9b') + 3.2, fran: PLATS.pol, till: PLATS.mitt, h: 0.03, xz: [0.1, 0.9] },   // kliver ur med ett litet hopp
 ];
@@ -214,7 +229,9 @@ const GA = [   // går lugnt: [start, slut, från, till]
   [S('15') + 0.5, S('15') + 1.7, PLATS.mitt, PLATS['fore-hog']],   // fram till högen (hoppar in framifrån, över den låga främre halvan)
   [S('21') + 0.2, S('21') + 1.9, PLATS['framfor-hog'], PLATS.ekollon, [-0.1, 0.42]],   // båge åt vänster framför högen (inte genom den), bakom det gula lövet   // i en båge: först åt vänster framför lövhögen, sedan bakåt (Sanna 28/11: inte genom högen)
   [S('22b') + 1.0, S('22b') + 2.6, PLATS.ekollon, PLATS.svamp],
-  [S('r2') - 0.1, S('r2') + 2.5, PLATS.svamp, PLATS.mitt],   // tillbaka till mitten i regnet
+  [S('r2') - 0.1, S('r2') + 2.3, PLATS.svamp, PLATS.fram, [0.78, 0.44]],   // tillbaka till mitten i regnet i en båge framför lövhögen, inte bakom den (QA 29/11:
+  [S('r2') + 2.3, S('r2') + 4.3, PLATS.fram, PLATS.mitt, [0.04, 0.46]],   // bakom högen syntes bara huvudet, som om räven stod i den)
+  [S('r7') + 3.3, S('r7') + 4.0, PLATS.mitt, PLATS.polkant],   // ett litet steg fram till pölens kant, sedan doppar räven foten (rad r7)
 ];
 function ravPos(t) {   // hoppen och gångerna i tidsordning
   const E = [...HOPP.map(H => ({ a: H.t0, b: H.t1, f: H.fran, g: H.till, y: u => H.h * Math.sin(Math.PI * u), m: u => mjuk((u - H.xz[0]) / (H.xz[1] - H.xz[0])) })),
@@ -244,25 +261,41 @@ const iHogen = t => { const [a, b, c] = HOPP;
   return t < a.t1 - 0.3 ? 0 : t < b.t0 ? mjuk((t - a.t1 + 0.3) / 0.35) * (1 - 0.75 * bump(MAL('16b', 26) + 0.1, b.t0 + 0.1, t, 0.4))   // reser sig lite under "En gång till"
     : t < c.t0 ? Math.max(1 - mjuk((t - b.t0 + 0.05) / 0.2), mjuk((t - b.t1 + 0.3) / 0.35)) : 1 - mjuk((t - c.t0 + 0.05) / 0.2); };
 const YR = [HOPP[0].t1, HOPP[1].t1];   // lövyran
-// halsduken: kritan ritar den (rad 10), kortet reser sig (rad 11), glider till halsen (rad 13)
-const HD_KLAR = S('11') + 0.6, HD_UPP = S('11') + 0.8, HD_GLID = [S('13') + 0.3, S('13') + 1.9], HD_PA = HD_GLID[1];
+// ansatserna före hoppen (QA 29/11, fynd 1; som 062:s sats i case '15'): [start, hoppets t0, lång]; lång = två gung i knäna och en djup huk, kort = en huk
+const SATS = [[S('16'), HOPP[0].t0, true], [HOPP[1].t0 - 0.6, HOPP[1].t0, false], [S('r8'), HOPP[3].t0, true], [HOPP[4].t0 - 0.6, HOPP[4].t0, false]];
+function sats(t) {   // [huk 0–1.25, armarna upp 0–1, vick 0–1, i]
+  const i = SATS.findIndex(([a, b]) => t >= a && t < b + 0.1); if (i < 0) return [0, 0, 0, -1];
+  const [a, b, lang] = SATS[i], tl = t - a, U = b - a;
+  if (!lang) return [1.1 * bump(0, U + 0.05, tl, 0.22), 0, 0, i];
+  const d = U - 0.75;   // gungen före den djupa huken
+  return [Math.max(0.6 * bump(0.05, 0.05 + 0.45 * d / 0.6, tl, 0.18), 0.75 * bump(0.1 + 0.55 * d / 0.6, 0.1 + d, tl, 0.18), 1.25 * bump(d + 0.05, U + 0.05, tl, 0.22)),
+    Math.max(bump(0.03 + 0.4 * d / 0.6, 0.03 + 0.7 * d / 0.6, tl, 0.14), bump(0.03 + 0.95 * d / 0.6, 0.03 + 1.25 * d / 0.6, tl, 0.14)),
+    bump(d + 0.15, U, tl, 0.18), i];
+}
+// halsduken: kritan ritar den (rad 10), kortet står upprätt när fyllningen är klar (rad 11, QA 29/11 fynd 2: förut låg det ner och reste sig), glider till halsen (rad 13)
+const HD_KLAR = S('11') + 0.6, HD_UPP = HD_KLAR, HD_GLID = [S('13') + 0.3, S('13') + 1.9], HD_PA = HD_GLID[1];
 // regndelen
-const DROPP_NOS = S('r1') + 0.75, REGN_T = [S('r2') - 0.1, S('r9') + 0.4], SOL_T = [MAL('r9', 61) + 1.9, MAL('r9', 61) + 3.3];   // "där kommer solen"
+const DROPP_NOS = S('r1') + DR1, DROPP_FALL = 0.95, REGN_T = [S('r2') - 0.1, S('r9') + 0.4];   // droppen faller 0,95 s inne i bild och landar DR1 s in (QA 29/11, fynd 4)
+const SOL_T = [MAL('r9', 61) + 0.7, MAL('r9', 61) + 2.1];   // solen kikar fram efter "Nu slutar regnet." och är nästan uppe på "Titta" (1,59 s in, uppmätt), före "där kommer solen" (QA 29/11, fynd 3)
+const DOPP = DOPP_R7.map(o => S('r7b') + o), PET = S('15b') - 1.0;   // räven doppar foten i pölen (r7) och petar i lövhögen (15) före frågorna (QA 29/11, fynd 5)
 const ST_KLAR = S('r5') + 0.6, M6 = MAL('r6', 56), ST_GLID = [[M6 - 0.45, M6 + 0.72], [M6 + 1.1, M6 + 2.25]], ST_PA = ST_GLID.map(g => g[1]);   // på "på" och "till"
 const regnK = t => mjuk((t - REGN_T[0]) / 2.2) * (1 - mjuk((t - REGN_T[1]) / 2.0));
 const graK = t => mjuk((t - REGN_T[0]) / 2.0) * (1 - mjuk((t - SOL_T[0]) / 1.4));
 const POL_T = [S('r7') + 0.1, S('r7') + 2.0], PLASK = [HOPP[3].t1, HOPP[4].t1];
 const DARR = [S('09') - 0.2, MAL('13', 19) + 2.4];   // fryser: från "Brr" till "Så där"
+const SADAR = MAL('13', 19) + 2.37, HALS_ARM = -4;   // "Så där" (uppmätt 2,37 s in i repliken); armarnas vinkel med tassarna vid halsen
 const HUVUDLOV = [S('17') - 0.75, S('26') + 0.3], LOV_AV = MAL('17', 27) + LN(27) + 0.4;   // ett löv faller av när räven skakar
 const LOV_AV_ALLA = [LOV_AV - 0.25, LOV_AV, LOV_AV + 0.25];   // alla tre faller av när räven skakar på huvudet (Sanna 28/11 "leaves fall off fox head earlier"; förut två av dem först vid ekollonen, rad 21b)
 const VINK = (id, n, d = 1.8) => [MAL(id, n) + 0.3, d];
 const ORD_LOV = [30, 31, 32].map(n => MAL('19b', n) + 0.25);   // färgorden: lövet studsar och glimtar, räven tittar på det
 // reaktionsslaget i slutet av varje rad: ett annat uttryck än raden före (Sanna 28/11: fler uttryck, samma i alla bokavsnitt)
 const REAKTION = { '07': 'jatteglad', '07b': 'kawaii', '08': 'forvanad', '09': 'tanker', '09b': 'nyfiken', '10': 'tanker', '11': 'kawaii', '12': 'jatteglad', '13': 'stolt', '13b': 'kawaii',
-  '15': 'nyfiken', '15b': 'jatteglad', '16': 'skrattar', '16b': 'flinar', '17': 'fnissig', '18': 'nyfiken', '19': 'flinar', '19b': 'kawaii', '20': 'nyfiken',
+  '15': 'fnissig', '15b': 'jatteglad', '16': 'skrattar', '16b': 'flinar', '17': 'fnissig', '18': 'nyfiken', '19': 'flinar', '19b': 'kawaii', '20': 'nyfiken',
   '20b': 'jatteglad', '21': 'nyfiken', '21b': 'kawaii', '21c': 'forvanad', '21d': 'jatteglad', '22': 'tanker', '22b': 'forvanad', '22c': 'kawaii',
   '23': 'jatteglad', '24': 'kawaii',
-  r1: 'fnissig', r2: 'nyfiken', r3: 'glad', r3b: 'forvanad', r4: 'tanker', r5: 'kawaii', r5b: 'jatteglad', r6: 'stolt', r7: 'forvanad', r7b: 'flinar', r8: 'skrattar', r8b: 'jatteglad', r8c: 'fnissig', r9: 'kawaii' };
+  r1: 'fnissig', r2: 'nyfiken', r3: 'glad', r3b: 'forvanad', r4: 'tanker', r5: 'kawaii', r5b: 'jatteglad', r6: 'stolt', r7b: 'flinar', r8: 'skrattar', r8b: 'jatteglad', r8c: 'fnissig', r9: 'kawaii' };
+// doppet i pölen: foten lyfts och sätts ner i vattnet två gånger (kontakt på DOPP[i]); k: hela doppets vikt
+const dopp = t => ({ k: bump(DOPP[0] - 0.45, DOPP[1] + 0.35, t, 0.25), lyft: Math.max(...DOPP.map(d => { const u = (t - d + 0.4) / 0.42; return u > 0 && u < 1 ? Math.sin(Math.PI * u) ** 1.5 : 0; })) });
 const RAV_IN = S('07');   // räven syns (utanför bild, till vänster); kortet står redan
 function raven(t) {
   const r = rad(t), tl = t - r.s, id = r.id, B = n => L.blanda('neutral', n, 1);
@@ -274,7 +307,9 @@ function raven(t) {
       f = L.blanda(L.blanda(B('glad'), { ...B('nyfiken'), titt: [12 * s, -2] }, kring), 'jatteglad', mjuk((t - stopp - 0.6) / 0.35));
       p.rikt = 0.22 * s * kring; p = L.blandaPose(p, 'huka', 0.35 * bump(stopp - 0.05, stopp + 0.3, t, 0.12));
       [f, p] = vink(f, p, t - a, d); p.svans = 14 * Math.sin(t * 6) * bump(a, a + 3.2, t); break; }
-    case '07b': { const u = k01((tl + 0.3) / 2.6); f = { ...f, titt: [-12, lerp(-14, 10, mjuk(u))] }; p.rikt = -0.25; f = L.blanda(f, 'kawaii', bump(SVAR('07b', 11) - r.s, r.d, tl)); break; }
+    case '07b': { const m = FALLER[3], dx = m.position.x - rav.position.x, dy = m.position.y - (rav.position.y + 0.17);   // blicken följer det bruna lövet dit det faktiskt är (QA 29/11, fynd 5: förut åt fel håll)
+      const tt = m.visible ? [Math.max(-14, Math.min(14, 14 * dx / 0.1)), Math.max(-14, Math.min(14, -14 * dy / 0.12))] : [10, 12];
+      f = { ...f, titt: tt }; p.rikt = Math.max(-0.3, Math.min(0.3, 0.3 * dx / 0.1)); f = L.blanda(f, 'kawaii', bump(SVAR('07b', 11) - r.s, r.d, tl)); break; }
     case '08': { const k = bump(MAL('08', 12) + 0.5, r.e ?? r.s + r.d + 0.3, t, 0.4);   // vinden: blundar, öronen fladdrar, lutar sig undan
       f = L.blanda(f, { ...B('glad'), sov: 1 }, k); p.oron = [k * (-10 + 6 * Math.sin(t * 13)), k * (-10 + 6 * Math.sin(t * 11 + 1))]; p.luta = (p.luta || 0) + 4 * k; break; }
     case '09': case '09b': { f = L.blanda({ ...f, kind: 1.2 }, 'ledsen', 0.35); if (id === '09b') f = L.blanda(f, { ...B('nyfiken'), titt: [0, 0] }, 0.6);
@@ -284,12 +319,19 @@ function raven(t) {
       p.svans = 14 * Math.sin(t * 6) * bump(HD_UPP, HD_UPP + 2.5, t); break;
     case '12': [f, p] = nick(f, p, t - SVAR('12', 18)); break;
     case '13': { const u = k01((t - HD_GLID[0]) / (HD_GLID[1] - HD_GLID[0])); f = L.blanda(B('nyfiken'), 'kawaii', mjuk((t - HD_PA) / 0.4));
-      f.titt = [lerp(-12, 0, mjuk(u)), lerp(4, 10, mjuk(u))]; p = L.blandaPose(p, 'magen', 0.8 * (1 - mjuk((t - HD_PA) / 0.5))); break; }
+      f.titt = [lerp(-12, 0, mjuk(u)), lerp(4, 10, mjuk(u))];
+      // räven tar på sig halsduken (QA 29/11, fynd 5): tassarna upp mot halsen medan den glider dit, kvar när den sitter, ner på "Så där"
+      const hals = bump(HD_GLID[0] + 0.3, SADAR, t, 0.45); p = L.blandaPose(p, 'magen', 0.8 * (1 - mjuk((t - HD_PA) / 0.5)) * (1 - hals));
+      p.fram = [hals, hals]; p.klapp = 40 * hals; p.armar = [lerp(p.armar[0], HALS_ARM, hals), lerp(p.armar[1], HALS_ARM, hals)]; break; }
     case '13b': { const k = bump(MAL('13b', 20) + 0.6, MAL('13b', 21) + 0.3, t, 0.4);   // nosen ner i halsduken, blundar
       f = L.blanda(f, { ...B('kawaii'), sov: 1, titt: [0, 8] }, k); p.luta = (p.luta || 0) + 2 * k; p.strack = -0.02 * k; break; }
-    case '15': p.rikt = 0.55 * mjuk((tl - 0.4) / 0.6); f = L.blanda({ ...B('nyfiken'), titt: [12, 2] }, { ...B('forvanad'), titt: [12, 0] }, bump(0.9, 2.2, tl, 0.35)); break;   // oj, en stor lövhög
+    case '15': { p.rikt = 0.55 * mjuk((tl - 0.4) / 0.6); f = L.blanda({ ...B('nyfiken'), titt: [12, 2] }, { ...B('forvanad'), titt: [12, 0] }, bump(0.9, 2.2, tl, 0.35));   // oj, en stor lövhög
+      const pk = bump(PET - 0.35, PET + 0.95, t, 0.3), st = bump(PET + 0.3, PET + 0.6, t, 0.1);   // petar i högen med tassen före frågan
+      p = L.blandaPose(p, 'nar', 0.55 * pk); p.armar = [p.armar[0], p.armar[1] - 22 * st]; f = L.blanda(f, { ...B('fnissig'), titt: [12, 6] }, bump(PET + 0.3, PET + 1.1, t, 0.25)); break; }
     case '15b': f = { ...f, titt: [0, 0] }; p.rikt = 0.25; [f, p] = nick(f, p, t - SVAR('15b', 23)); break;
-    case '16': case '16b': f = L.blanda(f, 'jatteglad', bump(HOPP[0].t0, HOPP[1].t1 + 1.5, t, 0.3)); break;
+    case '16': case '16b': f = L.blanda(f, 'jatteglad', bump(HOPP[0].t0, HOPP[1].t1 + 1.5, t, 0.3));
+      if (id === '16') { f = L.blanda(f, { ...B('nyfiken'), titt: [12, 8] }, bump(0, 0.9, tl, 0.25)); f = L.blanda(f, { ...B('kawaii'), titt: [10, 6] }, 0.8 * bump(0.8, UPP16 + 0.2, tl, 0.25)); p.rikt = 0.4 * (1 - mjuk((tl - UPP16 - 0.6) / 0.4)); }   // tittar på högen, sedan laddar den
+      break;
     case '17': { const sk = LOV_AV - 0.5 - r.s; f = L.blanda(B('nyfiken'), 'fnissig', mjuk((tl - sk - 0.4) / 0.3)); f.titt = [0, -14 * (1 - mjuk((tl - sk) / 0.3))];
       if (tl > sk) [f, p] = L.skakaHuvud(f, p, tl - sk, 1.2, 1.0); break; }
     case '18': f = { ...B('nyfiken'), titt: [12 * Math.sin(tl * 1.3), 0] }; p.rikt = 0.45 * Math.sin(tl * 1.3); break;
@@ -301,7 +343,9 @@ function raven(t) {
       p.rikt = -0.3; break; }
     case '20': case '20b': f = { ...B('nyfiken'), titt: [-12, 6] }; p.rikt = -0.3; p.luta = (p.luta || 0) - 4 * bump(1.0, r.d - GLES, tl, 0.5); break;   // var är ekollonen? huvudet på sned
     case '21': f = L.blanda(B('nyfiken'), 'glad', 0.3); f.titt = [-10, 10]; p.rikt = -0.3 * mjuk((tl - 2.0) / 0.5); break;
-    case '21b': { const k = bump(0.2, r.d - GLES, tl, 0.4); f = L.blanda(f, { ...B('kawaii'), sov: 1, titt: [-8, 12] }, k); p.rikt = -0.3; p.luta = (p.luta || 0) - 3 * k; p.strack = -0.02 * k; break; }
+    case '21b': { const k = bump(0.2, r.d - GLES, tl, 0.45);   // böjer sig ner mot ekollonen med nosen (QA 29/11, fynd 5: förut rak, en halv kroppslängd ifrån)
+      f = L.blanda(f, { ...B('kawaii'), sov: 1, titt: [-8, 12] }, k); p.rikt = -0.3; p = L.blandaPose(L.blandaPose(p, 'ner', k), 'huka', 0.6 * k);
+      p.luta = (p.luta || 0) - 7 * k; p.boj = (p.boj || 0) - 6 * k; p.strack = (p.strack || 0) - 0.02 * k; break; }
     case '21c': f = L.blanda({ ...B('nyfiken'), titt: [-14, -2] }, { ...B('forvanad'), titt: [-14, -2] }, bump(1.4, 2.6, tl, 0.3)); p.rikt = -0.45; break;   // en svans bakom stammen!
     case '21d': { f = { ...B('jatteglad'), titt: [-14, -2] }; p.rikt = -0.45; const a = MAL('21d', 38) + 2.0; [f, p] = vink(f, p, t - a, 2.2); break; }
     case '22': f = { ...B('nyfiken'), titt: [12, 4] }; p.rikt = 0.4; p.luta = (p.luta || 0) + 4 * bump(1.0, r.d - GLES, tl, 0.5); break;   // vad växer där?
@@ -309,7 +353,8 @@ function raven(t) {
     case '22c': { const a = MAL('22c', 41) + 0.4; f = { ...B('glad'), titt: [10, 6] }; p.rikt = 0.35;
       if (t > a && t < a + 1.6) [f, p] = L.skakaHuvud(f, p, t - a, 1.6, 1.0);   // nej, den ska man inte äta
       const k = mjuk((t - MAL('22c', 42)) / 0.5); f = L.blanda(f, { ...B('kawaii'), titt: [12, 8] }, k); p.luta = (p.luta || 0) - 4 * k; break; }   // lutar sig fram och tittar
-    case 'r1': { const k = DROPP_NOS - r.s; f = L.blanda({ ...B('glad'), titt: [6, 4] }, { ...B('glad'), sov: 1 }, bump(k - 0.03, k + 0.32, tl, 0.1));   // plitt: blinkar till, sedan förvånad, kisar mot nosen
+    case 'r1': { const k = DROPP_NOS - r.s; f = L.blanda({ ...B('glad'), titt: [6, 4] }, { ...B('nyfiken'), titt: [0, -14] }, bump(k - 0.5, k - 0.02, tl, 0.15));   // tittar upp mot droppen som faller
+      f = L.blanda(f, { ...B('glad'), sov: 1 }, bump(k - 0.03, k + 0.32, tl, 0.1));   // plitt: blinkar till, sedan förvånad, kisar mot nosen
       f = L.blanda(f, { ...B('forvanad'), titt: [0, 12] }, bump(k + 0.25, MAL('r1', 50) + LN(50) + 0.3 - r.s, tl, 0.2)); p.strack = 0.015 * bump(k, k + 0.5, tl, 0.1); break; }
     case 'r2': f = { ...B('nyfiken'), titt: [0, -14] }; break;
     case 'r3': { f = { ...B('nyfiken'), titt: [0, lerp(-14, 0, mjuk((tl - 0.6) / 0.5))] }; [f, p] = nick(f, p, t - SVAR('r3', 52)); break; }
@@ -322,9 +367,12 @@ function raven(t) {
     case 'r6': { const i = t < (ST_GLID[0][1] + ST_GLID[1][0]) / 2 ? 0 : 1, [a, b] = ST_GLID[i], l = bump(a + 0.1, b - 0.02, t, 0.2);   // lyfter foten lite medan stöveln glider på
       f = L.blanda({ ...B('nyfiken'), titt: [i ? 6 : -8, 14] }, { ...B('jatteglad'), titt: [0, 12] }, mjuk((t - ST_GLID[1][1] - 0.2) / 0.4)); p.benY = [i ? 0 : -14 * l, i ? -14 * l : 0];
       p.svans = 14 * Math.sin(t * 6) * bump(ST_GLID[1][1], r.s + r.d, t); break; }
-    case 'r7': f = L.blanda({ ...B('nyfiken'), titt: [-12, 10] }, { ...B('forvanad'), titt: [-12, 10] }, bump(MAL('r7', 57) - r.s, MAL('r7', 57) + 1.4 - r.s, tl, 0.3)); p.rikt = -0.35; break;
+    case 'r7': { f = L.blanda({ ...B('nyfiken'), titt: [-12, 10] }, { ...B('forvanad'), titt: [-12, 10] }, bump(MAL('r7', 57) - r.s, MAL('r7', 57) + 1.4 - r.s, tl, 0.3)); p.rikt = -0.35;
+      // doppar foten i pölens kant två gånger före frågan (QA 29/11, fynd 5; som grodans tå i 062)
+      const d = dopp(t); p.benY = [p.benY?.[0] ?? 0, p.benY?.[1] ?? 0]; p.benY[0] -= 26 * d.lyft; p.ben = [(p.ben?.[0] ?? 0) - 8 * d.lyft, p.ben?.[1] ?? 0]; p.luta = (p.luta || 0) + 2.5 * d.k;
+      f = L.blanda(f, { ...B('fnissig'), titt: [-10, 14] }, d.k * mjuk((t - DOPP[0] + 0.2) / 0.3)); break; }
     case 'r7b': f = { ...f, titt: [0, 0] }; [f, p] = nick(f, p, t - SVAR('r7b', 58)); break;
-    case 'r8': case 'r8b': f = L.blanda({ ...B('nyfiken'), titt: [-8, 10] }, 'jatteglad', id === 'r8b' ? 1 : mjuk((t - HOPP[3].t0) / 0.3)); p.svans = 12 * Math.sin(t * 6) * bump(HOPP[3].t1, HOPP[4].t0, t); break;
+    case 'r8': case 'r8b': f = L.blanda({ ...B('nyfiken'), titt: [-8, 12] }, 'jatteglad', id === 'r8b' ? 1 : mjuk((t - HOPP[3].t0) / 0.3)); p.svans = 12 * Math.sin(t * 6) * bump(HOPP[3].t1, HOPP[4].t0, t); break;
     case 'r8c': f = L.blanda(B('jatteglad'), 'skrattar', bump(MAL('r8c', 60) - r.s, r.d - GLES, tl, 0.4)); p.svans = 12 * Math.sin(t * 6); break;
     case 'r9': { const k = mjuk((t - SOL_T[0]) / 0.6); f = L.blanda({ ...B('nyfiken'), titt: [0, -14] }, { ...B('kawaii'), titt: [6, -12] }, k); p.rikt = 0.2 * k; break; }
     case 'r9b': f = L.blanda({ ...B('kawaii'), titt: [-4, 14] }, { ...B('jatteglad'), titt: [0, 0] }, mjuk((tl - 1.6) / 0.4)); break;
@@ -336,8 +384,11 @@ function raven(t) {
   const darr = bump(DARR[0], DARR[1], t, 0.3); if (darr > 0) { const brr = bump(S('09') - 0.2, MAL('09', 13) + LN(13) + 0.4, t, 0.3), ryck = bump(0, 0.5, (t - S('09')) % 3.2, 0.12);
     p.luta = (p.luta || 0) + darr * Math.max(0.9 * brr, 0.4 * ryck) * Math.sin(2 * Math.PI * 7 * t); p.svans = (p.svans || 0) - 18 * darr; }
   { const w = GA.find(([a, b]) => t > a - 0.2 && t < b + 0.2); if (w) [f, p] = gang(f, p, t, w); }   // riktiga steg i riktningsposen, speglas aldrig
-  // hoppen: hukar före, sträcker sig i luften
-  for (const H of HOPP) { p = L.blandaPose(p, 'huka', bump(H.t0 - 0.35, H.t0 + 0.05, t, 0.2) + 0.6 * bump(H.t1 - 0.02, H.t1 + 0.3, t, 0.15));
+  // ansatsen (QA 29/11, fynd 1; som 062): gungar i knäna med armarna bakåt, hukar djupt och vickar, sedan hoppet
+  { const [hk, upp, vick, i] = sats(t); if (i >= 0) { p = L.blandaPose(p, 'huka', hk); p.armar = [p.armar[0] + 34 * upp - 16 * hk, p.armar[1] + 34 * upp - 16 * hk]; p.fram = [0, 0];
+    p.strack = (p.strack || 0) + 0.02 * upp; p.luta = (p.luta || 0) + 2.2 * Math.sin(2 * Math.PI * 2.2 * t) * vick; } }
+  // hoppen: hukar före (de med ansats har den redan), sträcker sig i luften
+  for (const H of HOPP) { const harSats = SATS.some(([, b]) => b === H.t0); p = L.blandaPose(p, 'huka', (harSats ? 0 : bump(H.t0 - 0.35, H.t0 + 0.05, t, 0.2)) + 0.6 * bump(H.t1 - 0.02, H.t1 + 0.3, t, 0.15));
     if (t > H.t0 && t < H.t1) { p.strack = 0.03; p.armar = [p.armar[0] + 20, p.armar[1] + 20]; } }
   // reaktionsslaget tonar ut 0,35 s in i nästa rad (som 064; förut slutade det tvärt på radgränsen, det syntes där kameran glider)
   const reak = (rr, x) => { const RE = REAKTION[rr.id], k = RE ? bump(rr.d - GLES - 0.15, rr.d + 0.35, x, 0.3) : 0; if (k > 0) { f = L.blanda(f, RE, 0.9 * k); p.luta = (p.luta || 0) + (RAD.indexOf(rr) % 2 ? 2.5 : -2.5) * k; } };
@@ -360,7 +411,7 @@ async function ritaRav(t) {
     im.setAttribute('transform', `translate(${x0 + sid * 70 * Math.sin(Math.PI * u)} ${lerp(y0, FOT - 30, u * u)}) rotate(${r0 + sid * 200 * u}) scale(1 ${(1 - 0.6 * k01((t - a - 0.8) / 0.2)).toFixed(2)})`); im.setAttribute('opacity', (1 - k01((t - a - 1.0) / 0.4)).toFixed(2)); });
   // lövhögen: figuren nedåt i kortet, allt under kortets fot klipps bort
   const sj = SJUNK * iHogen(t); $('figurer').setAttribute('transform', `translate(0 ${sj.toFixed(1)})`);
-  $('vattenKant').setAttribute('d', sj > 0.5 ? `M-400 -400H1600V${(FOT - 200 * iHogen(t) * k01(1 - ravPos(t)[1] / 0.1)).toFixed(1)}H-400Z` : 'M-400 -400H1600V2000H-400Z'); $('vattenYta').innerHTML = '';
+  $('vattenKant').setAttribute('d', sj > 0.5 ? `M-400 -400H1600V${(FOT - 200 * iHogen(t) * k01(1 - ravPos(t)[1] / 0.16)).toFixed(1)}H-400Z` : 'M-400 -400H1600V2000H-400Z'); $('vattenYta').innerHTML = '';
   await RAVKORT.textur(t);
 }
 
@@ -398,7 +449,7 @@ function lovFall(t) {
     LOVFALL.rotation.set(-Math.PI / 2 * mjuk((u - 0.7) / 0.3) + 0.3 * Math.sin(u * 7) * (1 - u), 0.5 * Math.sin(u * 5) * (1 - u), 0.5 * Math.sin(2 * Math.PI * 1.2 * u) * (1 - u)); }
   else { LOVFALL.position.set(LOV_LAND[0], SIDA + 0.003, LOV_LAND[1]); LOVFALL.rotation.set(-Math.PI / 2, 0, 0); }
 }
-const KRONA = [S('05') + 0.9, S('05') + 3.6];   // höstfärgen breder ut sig från lövet, från "Så många löv" till "röda och gula"
+const KRONA = [S('05') - 0.9, S('05') + 2.8];   // höstfärgen breder ut sig från lövet: börjar i grenens närbild i slutet av rad 04, före "Så många löv" (QA 29/11, fynd 3), klar på "röda och gula"
 // glimtarnas gnistor i 60 % storlek (Sanna 27/11 "smaller sparkles"); kritans gnistor när en teckning fylls är kvar som förut
 const glimt = (t, t0, p, r = 90, n = 4, s = 0.6) => { if (t < t0 || t > t0 + 1.2) return ''; const [x, y] = skarm(p);
   return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s}) translate(${(-x).toFixed(1)} ${(-y).toFixed(1)})">${gnistor(x, y, r / s * 0.8, t - t0, n)}</g>`; };
@@ -429,6 +480,8 @@ function lov(t) {
   YRA.forEach((m, i) => { const a = i / 10 * Math.PI * 2, v = 0.7 + 0.3 * ((i * 7) % 5) / 5;
     if (yr != null) { const u = (t - yr) / 1.6, y = 0.35 * v * Math.sin(Math.PI * Math.min(1, u * 1.1));
       m.visible = y > 0.02; m.position.set(HOG.x + Math.cos(a) * 0.14 * u * v, SIDA + 0.1 + y, HOG.z + 0.03 + Math.sin(a) * 0.03); m.rotation.set(0.2, 0, a * 1.7 + 5 * u); }
+    else if (i === 9 && t >= PET + 0.5 && t < PET + 2.1) { const u = (t - PET - 0.5) / 1.6; m.visible = true;   // petar i högen: ett löv lyfter och singlar ner (rad 15)
+      m.position.set(HOG.x - 0.12 - 0.08 * u + 0.02 * Math.sin(u * 9), SIDA + 0.06 + 0.11 * Math.sin(Math.PI * Math.min(1, u * 1.4)) * (1 - 0.3 * u) + 0.004, HOG.z + 0.1 + 0.03 * u); m.rotation.set(0.3 * Math.sin(u * 6), 0.4 * Math.sin(u * 4), 2 + 3 * u); }
     else if (i < 2 && t >= yh && t < yh + 1.2) { const u = (t - yh) / 1.2; m.visible = true;
       m.position.set(HOG.x - 0.05 + i * 0.1, SIDA + 0.2 + 0.08 * Math.sin(Math.PI * u), HOG.z + 0.02); m.rotation.set(0.2, 0, i + 3 * u); }
     else m.visible = false; });
@@ -444,7 +497,8 @@ function lov(t) {
 }
 function puff(t) {   // andningspuffen vid nosen (rad 09): ut från nosen, fram och lite åt sidan, under ögonen
   const pu = ((t - S('09') - 0.6) % 1.4) / 1.0; PUFF.visible = t > S('09') + 0.6 && t < S('09b') && pu < 1;
-  if (PUFF.visible) { const n = fig2varld(NOS); PUFF.position.set(n.x + 0.006 + 0.15 * pu, n.y + 0.012 - 0.01 * pu, n.z + 0.03 + 0.04 * pu); PUFF.scale.setScalar(0.8 + 1.4 * pu); PUFF.material.opacity = 0.95 * Math.sin(Math.PI * pu) ** 0.6; }
+  // QA 29/11 fynd 13: förut en blek fläck över kinden. Nu framför och under nosen, driver nedåt-utåt bort från ansiktet och syns först när den lämnat det
+  if (PUFF.visible) { const n = fig2varld(NOS); PUFF.position.set(n.x + 0.01 + 0.09 * pu, n.y - 0.018 - 0.03 * pu, n.z + 0.05 + 0.05 * pu); PUFF.scale.setScalar(0.7 + 1.2 * pu); PUFF.material.opacity = 0.9 * mjuk((pu - 0.12) / 0.25) * (1 - mjuk((pu - 0.6) / 0.4)); }
 }
 
 // ---- regnet, pölen, plasket, himlen (rad r1–r9b) ----
@@ -479,11 +533,15 @@ const NOSDROPP = dropp1(), NOSSTANK = [0, 1, 2].map(dropp1), STANK = Array.from(
 const FARG = { moln: ['#FFFFFF', '#C3CAD1'], ljus: ['#FFE8CC', '#DCE6EE'] }, C0 = new THREE.Color();
 const tona = (c, [a, b], k) => c.set(a).lerp(C0.set(b), k);
 function regnet(t) {
-  const k = regnK(t), g = graK(t), M4 = new THREE.Matrix4();
+  const k = regnK(t), g = graK(t), M4 = new THREE.Matrix4(), q = v3();
   REGNET.visible = k > 0.01;
+  // ingen droppe över rävens huvud i bild, varken framför eller bakom (såg ut som tårar; QA 29/11 fynd 13: undantaget räknas i bild, inte i djupet)
+  const hb = REGNET.visible ? [[220, 60], [800, 60], [220, 700], [800, 700]].map(pt => fig2varld(pt).project(cam)) : [], hx = hb.map(v => v.x), hy = hb.map(v => v.y);
+  const HR = hb.length && [Math.min(...hx) - 0.02, Math.max(...hx) + 0.02, Math.min(...hy) - 0.03, Math.max(...hy) + 0.03];
   if (REGNET.visible) { for (let i = 0; i < NREGN; i++) { const d = 0.95 + 0.25 * slump(i, 3), f = t / d + slump(i, 4), n = Math.floor(f), u = f - n;
-      const x = -1.02 + 2.04 * slump(i + n * 7, 1), z = -0.5 + 1.1 * slump(i + n * 7, 2), pa = i / NREGN < k && !(z > rav.position.z - 0.03 && Math.abs(x - rav.position.x) < 0.15);   // ingen droppe framför rävens ansikte (såg ut som en tår)
-      const s = pa ? 1 : 0; M4.makeScale(s, s, 1).setPosition(x + 0.03 * (1 - u), SIDA + 0.012 + 1.0 * (1 - u), z); REGNET.setMatrixAt(i, M4); }
+      const x = -1.02 + 2.04 * slump(i + n * 7, 1), z = -0.5 + 1.1 * slump(i + n * 7, 2), px = x + 0.03 * (1 - u), py = SIDA + 0.012 + 1.0 * (1 - u);
+      q.set(px, py, z).project(cam); const iAnsiktet = q.x > HR[0] && q.x < HR[1] && q.y > HR[2] && q.y < HR[3];
+      const s = i / NREGN < k && !iAnsiktet ? 1 : 0; M4.makeScale(s, s, 1).setPosition(px, py, z); REGNET.setMatrixAt(i, M4); }
     REGNET.instanceMatrix.needsUpdate = true; }
   MARKRING.forEach((m, i) => { const f = t / 1.1 + i / 12, n = Math.floor(f), u = f - n, r = 0.026 * u + 0.004; m.visible = i / 12 < k;
     m.position.set(-0.9 + 1.8 * slump(i + n * 13, 5), SIDA + 0.0016, -0.1 + 0.65 * slump(i + n * 13, 6)); m.scale.set(r, r * 0.8, 1); m.material.opacity = 0.55 * (1 - u); });
@@ -493,9 +551,10 @@ function regnet(t) {
   POLEN.material.opacity = 0.92 * ner; POLSOL.material.opacity = ner * mjuk((t - SOL_T[0] - 0.4) / 1.2); POLSOL.visible = ute && POLSOL.material.opacity > 0.01;
   POLSOL.material.opacity *= 0.94 + 0.06 * Math.sin(t * 2.2);
   const hopp = PLASK.flatMap(a => [0, 0.22, 0.44].map(o => [a + o, 0.9])), hej = [[MAL('24f', 62) + 0.15, 1.3], [MAL('24f', 62) + 0.5, 1.3]];
-  const stora = [...hopp, ...hej, [HOPP[5].t0 + 0.05, 1.0]].filter(([a, d]) => t >= a && t < a + d);
+  const fot = fig2varld([ST_BEN[0], FOT]), dopR = DOPP.map(d => [d - 0.02, 0.8, Math.min(fot.x, POL.x + 0.11), rav.position.z + 0.02, 0.04]);   // doppet: små ringar vid foten
+  const stora = [...hopp, ...hej, [HOPP[5].t0 + 0.05, 1.0], ...dopR].filter(([a, d]) => t >= a && t < a + d);
   POLRING.forEach((m, i) => { let on = false;
-    if (i < 5) { const E = stora[i]; if (E) { const u = (t - E[0]) / E[1], r = lerp(0.03, 0.155, 1 - (1 - u) ** 2); on = ute; m.position.set(POL.x, SIDA + 0.002, POL.z); m.scale.set(r, r * 0.57, 1); m.material.opacity = 0.9 * (1 - u); } }
+    if (i < 5) { const E = stora[i]; if (E) { const u = (t - E[0]) / E[1], r = lerp(E[4] ? 0.01 : 0.03, E[4] ?? 0.155, 1 - (1 - u) ** 2); on = ute; m.position.set(E[2] ?? POL.x, SIDA + 0.002, E[3] ?? POL.z); m.scale.set(r, r * 0.57, 1); m.material.opacity = 0.9 * (1 - u); } }
     else { const f = t / 1.3 + i / 5, n = Math.floor(f), u = f - n, v = 6.283 * slump(i + n * 11, 7), q = 0.62 * Math.sqrt(slump(i + n * 11, 8)), r = 0.006 + 0.026 * u; on = ute && pk > 0.6 && (i - 5) / 5 < k;
       m.position.set(POL.x + POL.rx * q * Math.cos(v), SIDA + 0.002, POL.z + POL.rz * q * Math.sin(v)); m.scale.set(r, r * 0.6, 1); m.material.opacity = 0.8 * (1 - u); }
     m.visible = on; });
@@ -504,12 +563,18 @@ function regnet(t) {
   STANK.forEach((m, i) => { m.visible = pl != null; if (pl == null) return; const u = k01((t - pl + 0.02) / (0.55 + 0.25 * slump(i, 9))), sid = i % 2 ? 1 : -1, v = 0.25 + 0.75 * slump(i, 10);
     m.visible = u < 1; m.position.set(POL.x + sid * (0.05 + 0.15 * v * u), SIDA + 0.01 + (0.07 + 0.09 * slump(i, 11)) * Math.sin(Math.PI * u), POL.z + 0.03 + 0.07 * (slump(i, 12) - 0.3) * u); m.scale.setScalar(0.8 + 0.5 * slump(i, 13)); m.rotation.z = -sid * lerp(0.9, 2.4, u); });
   // droppen på nosen
-  { const n = fig2varld(NOS), u = (t - DROPP_NOS + 0.55) / 0.55; NOSDROPP.visible = u > 0 && u < 1; NOSDROPP.position.set(n.x, n.y + 0.008 + 0.33 * (1 - k01(u) ** 1.4), n.z + 0.012); NOSDROPP.scale.setScalar(1.5);
-    NOSSTANK.forEach((m, i) => { const w = (t - DROPP_NOS) / 0.45, s = i - 1; m.visible = w > 0 && w < 1; m.position.set(n.x + s * 0.035 * w, n.y - 0.002 + 0.025 * Math.sin(Math.PI * w) * (s ? 0.8 : 1.2), n.z + 0.014); m.scale.setScalar(0.65); m.rotation.z = -s * 1.1; }); }
+  // QA 29/11 fynd 4: faller DROPP_FALL s inne i bild (startar 0,15 över nosen, under bildens överkant i vyn 'droppe'), som ett fall som tar fart;
+  // stänket går åt sidorna under nosen, inte upp mot ögonen
+  { const n = fig2varld(NOS), u = (t - DROPP_NOS + DROPP_FALL) / DROPP_FALL; NOSDROPP.visible = u > 0 && u < 1; NOSDROPP.position.set(n.x, n.y + 0.008 + 0.15 * (1 - k01(u) ** 2), n.z + 0.012); NOSDROPP.scale.setScalar(1.5);
+    NOSDROPP.material.opacity = mjuk(u / 0.12);
+    // på nosen: plattas till och tonar bort (inga stänk över ansiktet, de såg ut som tårar)
+    const w = (t - DROPP_NOS) / 0.4; if (w >= 0 && w < 1) { NOSDROPP.visible = true; NOSDROPP.position.set(n.x, n.y + 0.006 - 0.004 * w, n.z + 0.012); NOSDROPP.scale.set(1.5 * (1 + 0.6 * w), 1.5 * (1 - 0.55 * w), 1); NOSDROPP.material.opacity = 1 - mjuk((w - 0.4) / 0.6); }
+    else NOSDROPP.scale.setScalar(1.5);
+    NOSSTANK.forEach(m => { m.visible = false; }); }
   // himlen och ljuset
   GRAHIMMEL.visible = g > 0.005; GRAHIMMEL.material.opacity = 0.95 * g; MOLNEN.forEach(o => tona(o.m.material.color, FARG.moln, g));
   LJUSET.hemi.intensity = 2.2 * (1 - 0.14 * g); LJUSET.ljus.intensity = 2.2 * (1 - 0.3 * g); tona(LJUSET.ljus.color, FARG.ljus, g);
-  const su = mjuk((t - SOL_T[0]) / (SOL_T[1] - SOL_T[0])); SOLEN.visible = su > 0; SOLEN.position.z = lerp(0.3, 0.7, su); SOLEN.rotation.y = 0.12 * Math.sin(t * 0.5);
+  const su = mjuk((t - SOL_T[0]) / (SOL_T[1] - SOL_T[0])); SOLEN.visible = su > 0; SOLEN.position.z = lerp(SOL_POS[1] - 0.42, SOL_POS[1], su); SOLEN.rotation.y = 0.12 * Math.sin(t * 0.5);   // går upp bakom kullarna
   // stövlarna: står där kritan ritade dem, glider en i taget i en låg båge till foten och sitter sedan på riggen
   ST_HALV.forEach((K, i) => { const [a, b] = ST_GLID[i]; K.m.visible = t >= ST_KLAR - 0.05 && t < b; K.flik.visible = K.m.visible && t < a; K.m.castShadow = t < a;
     const u = mjuk((t - a) / (b - a)), bx = ST_BEN[i] + (i ? 1 : -1) * ST_B * (0.5 - ST_SKAFT), mal = fig2varld([bx, ST_SULA]), s = lerp(1, ST_B * ENHET / (K.w * 1096 / 1165), u);
@@ -520,11 +585,11 @@ function regnet(t) {
 // ekorren tittar åt höger och vänds aldrig: skutten går rakt fram mot kameran, inte baklänges åt vänster (QA Rörelse 6)
 // Sanna 28/11 (2:47) "avoid things going through": stammen är x −0,56 … −0,29 i kortet (z −0,2). Ekorren skuttar först åt vänster bakom
 // stammen (ut), sedan fram förbi stammens vänstra kant, där kortet är genomskinligt, och vidare till ekollonen
-const EKP = { svans: [EK.x - 0.1, EK.z - 0.06], ut: [EK.x - 0.27, EK.z - 0.06], uppe: [EK.x - 0.27, EK.z + 0.14], mitt: [EK.x - 0.19, EK.z + 0.19], ekollon: [EKOLLON_POS[0][0] - 0.04, EKOLLON_POS[0][1] - 0.04] };
-const E0 = MAL('21d', 38);
-const SKUTT = [[E0 + 0.05, E0 + 0.4, 'svans', 'ut', 0.04], [E0 + 0.45, E0 + 0.8, 'ut', 'uppe', 0.05], [E0 + 0.95, E0 + 1.15, 'uppe', 'mitt', 0.04], [E0 + 1.3, E0 + 1.6, 'mitt', 'ekollon', 0.04],
-  [E0 + 2.3, E0 + 2.8, 'ekollon', 'uppe', 0.06], [MAL('24b', 45) + 0.1, MAL('24b', 45) + 0.6, 'uppe', 'uppe', 0.06]];
-const TAR = E0 + 1.9;
+const EKP = { svans: [EK.x - 0.1, EK.z - 0.06], ut: [EK.x - 0.27, EK.z - 0.06], uppe: [EK.x - 0.23, EK.z + 0.17], mitt: [EK.x - 0.19, EK.z + 0.19], ekollon: [EKOLLON_POS[0][0] - 0.04, EKOLLON_POS[0][1] - 0.04] };
+const E0 = MAL('21d', 38), FORE = 1.0;   // ekorren skuttar fram FORE s före "Titta, där är den ju!" (QA 29/11, fynd 3: förut på samma ord)
+const SKUTT = [[E0 + 0.05 - FORE, E0 + 0.4 - FORE, 'svans', 'ut', 0.04], [E0 + 0.45 - FORE, E0 + 0.8 - FORE, 'ut', 'uppe', 0.05], [E0 + 0.95 - FORE, E0 + 1.15 - FORE, 'uppe', 'mitt', 0.04], [E0 + 1.3 - FORE, E0 + 1.6 - FORE, 'mitt', 'ekollon', 0.04],
+  [E0 + 2.3 - FORE, E0 + 2.8 - FORE, 'ekollon', 'uppe', 0.06], [MAL('24b', 45) + 0.1, MAL('24b', 45) + 0.6, 'uppe', 'uppe', 0.06]];
+const TAR = E0 + 1.9 - FORE;
 function ekorrPos(t) {
   let [x, z] = EKP.svans, y = 0;
   for (const [a, b, f, g, h] of SKUTT) { if (t >= b) [x, z] = EKP[g]; else if (t >= a) { const u = (t - a) / (b - a), m = mjuk(u);
@@ -572,15 +637,16 @@ async function bildruta(t) {
   { const k = EKOLLONEN[0]; if (t >= TAR) { const [x, y, z] = ekorrPos(t); k.m.position.set(x + 0.045, SIDA + y + 0.035 * k01((t - TAR) / 0.25), z + 0.012); }
     else k.m.position.set(k.x, k.y, k.z); }
   // halsduken: ligger där kritan ritade den, reser sig, glider i en båge till rävens hals
-  { const K = HALSDUKKORT; K.m.visible = t >= HD_KLAR - 0.05 && t < HD_PA; K.flik.visible = K.m.visible && t > HD_UPP + 0.3 && t < HD_GLID[0];
-    K.m.rotation.x = -Math.PI / 2 * (1 - reser((t - HD_UPP) / 0.45)); K.m.position.set(K.x, K.y, K.z); K.m.scale.setScalar(1);
+  { const K = HALSDUKKORT; K.m.visible = t >= HD_KLAR - 0.05 && t < HD_PA; K.flik.visible = K.m.visible && t < HD_GLID[0];
+    const studs = bump(HD_KLAR, HD_KLAR + 0.45, t, 0.15);   // upprätt från första bildrutan, ett pop och en liten studs när fyllningen är klar (QA 29/11, fynd 2)
+    K.m.rotation.x = 0; K.m.position.set(K.x, K.y, K.z); K.m.scale.set(1 + 0.05 * studs, 1 + 0.07 * studs, 1);
     // landar exakt där riggens halsduk sitter och lika stor (inget hopp vid bytet), i en låg båge under hakan; ingen skugga på räven under glidningen
     K.m.castShadow = t < HD_GLID[0];
     if (t >= HD_GLID[0] && t < HD_PA) { const u = mjuk((t - HD_GLID[0]) / (HD_GLID[1] - HD_GLID[0])), mal = fig2varld([HD_MAL.x, HD_MAL.y]), sx = lerp(1, HD_MAL.b / K.w, u), sy = lerp(1, HD_MAL.h / K.h, u);
       K.m.position.set(lerp(K.x, mal.x, u), lerp(K.y, mal.y - K.h * sy / 2, u) + 0.025 * Math.sin(Math.PI * u), lerp(K.z, mal.z + 0.02, u)); K.m.scale.set(sx, sy, 1); } }
-  lov(t); lovFall(t); regnet(t);
+  lov(t); lovFall(t);
   vik(RAVKORT, KORTEN.e(RAVKORT, t)); rav.visible = t >= RAV_IN;
-  await ritaRav(t); puff(t);
+  await ritaRav(t); regnet(t); puff(t);
   DOF.fokus(KAM.aktiv(t));
   scen.updateMatrixWorld(true);
   // kritan och glimtarna i #ov
@@ -607,17 +673,23 @@ const VY = {
   nos: g => [g.clone().add(v3(-0.07, 0.22, 0.8)), g.clone().add(v3(-0.07, 0.17, 0)), 28],   // räven hel och ekollonen vid fötterna (21b: räven luktar på dem, QA förbättring 4)
   bred: () => [v3(0, 0.6, 1.8), v3(0, 0.34, -0.2), LUFT ? 26 : 28],   // ?prov=l: pärmens kant syntes nere till vänster utan granarna
   halsduk: () => [v3(-0.06, 0.36, 1.12), v3(-0.06, 0.17, 0.26), 30],   // hela räven och halsduken på marken
+  'hog-ut': () => [v3(HOG.x - 0.2, 0.47, HOG.z + 1.22), v3(HOG.x - 0.25, 0.28, HOG.z + 0.02), 29.5],   // kameran glider ut med hoppet (rad 16, som 062)
   hog: () => LUFT ? [v3(HOG.x - 0.13, 0.46, HOG.z + 1.16), v3(HOG.x - 0.21, 0.27, HOG.z + 0.02), 29.5] : [v3(HOG.x - 0.14, 0.5, HOG.z + 1.08), v3(HOG.x - 0.14, 0.25, HOG.z + 0.02), 30],   // utan trädet vid stubben syntes sidkanten och bordet till höger   // vidare än storyboarden: hoppet syns helt
-  uppslag: () => LUFT ? [v3(-0.07, 0.93, 1.78), v3(-0.05, 0.12, 0.22), 22] : [v3(0, 0.98, 1.8), v3(0, 0.12, 0.0), 28],   // Sanna 28/11 "show leaves better in frame": lägre och närmare, så att löven på marken ligger mitt i bilden  // fov 28: bokens kant syns inte
-  ekmark: () => LUFT ? [v3(-0.36, 0.42, 0.95), v3(-0.29, 0.13, 0.02), 30] : [v3(-0.3, 0.42, 0.95), v3(-0.33, 0.13, 0.02), 30],
+  uppslag: () => LUFT ? [v3(0.0, 0.98, 2.0), v3(0.0, 0.2, 0.12), 25]   // QA 29/11 fynd 7: högre och bakåt, så att ekens krona och lövhögen ryms
+     : [v3(0, 0.98, 1.8), v3(0, 0.12, 0.0), 28],   // Sanna 28/11 "show leaves better in frame": lägre och närmare, så att löven på marken ligger mitt i bilden  // fov 28: bokens kant syns inte
+  'ekmark-titta': () => [v3(-0.3, 0.26, 0.72), v3(-0.3, 0.11, -0.06), 29],   // rad 20: kameran glider ner till ekollonen under frågan
+  ekmark: () => LUFT ? [v3(-0.3, 0.3, 0.82), v3(-0.3, 0.1, 0.04), 30]   // QA 29/11 fynd 7: närmare och lägre mot ekollonen, utan det röda lövet i kanten
+     : [v3(-0.3, 0.42, 0.95), v3(-0.33, 0.13, 0.02), 30],
   ekollon: () => LUFT ? [v3(-0.325, 0.24, 0.6), v3(-0.325, 0.11, 0.06), 28] : [v3(-0.38, 0.22, 0.42), v3(-0.38, 0.1, 0.06), 28],   // Sanna 28/11 "show all in frame": alla tre ekollonen och siffrorna 1–3
   stam: () => [v3(-0.3, 0.42, 0.95), v3(-0.3, 0.2, -0.04), 30],   // ekorren vid stammen och hela räven vid ekollonen
-  stubbe: () => LUFT ? [v3(0.62, 0.4, 1.1), v3(0.5, 0.2, 0.0), 26] : [v3(0.72, 0.4, 1.1), v3(0.48, 0.2, 0.0), 28],   // tittar lite åt vänster (sidans högra kant syns inte); räven ryms vid svampen (22b, 24e)
+  stubbe: () => LUFT ? [v3(0.62, 0.36, 1.12), v3(0.62, 0.15, 0.12), 20]   // QA 29/11 fynd 12: svampen i mitten, högen bara i kanten
+     : [v3(0.72, 0.4, 1.1), v3(0.48, 0.2, 0.0), 28],   // tittar lite åt vänster (sidans högra kant syns inte); räven ryms vid svampen (22b, 24e)
   'rav-svamp': () => LUFT ? [v3(0.74, 0.42, 1.04), v3(0.57, 0.18, 0.08), 28] : [v3(0.68, 0.42, 1.0), v3(0.5, 0.2, 0.08), 30],
   droppe: g => [g.clone().add(v3(-0.02, 0.26, 0.62)), g.clone().add(v3(-0.05, 0.21, 0)), 27],   // nara, lite åt vänster: pärmens kant syns inte
   pol: () => [v3(-0.06, 0.42, 1.18), v3(-0.05, 0.175, 0.26), 30.5],   // hela räven och pölen
+  'pol-ut': () => [v3(-0.06, 0.47, 1.36), v3(-0.05, 0.19, 0.26), 30.5],   // glider ut med hoppet i pölen (rad r8)
   ekorrhej: () => [v3(-0.4, 0.4, 0.98), v3(-0.38, 0.17, -0.04), 21.5], svamphej: () => [v3(0.78, 0.52, 1.0), v3(0.655, 0.125, 0.05), 21.5],   // hej då till ekorren och svampen utan räven i bildkanten (räven står i mitten nu)
-  sol: () => [v3(0.03, 0.6, 2.3), v3(0.03, 0.385, -0.5), 23],   // räven i pölen och himlen med solen
+  sol: () => [v3(0.05, 0.62, 2.3), v3(0.05, 0.47, -0.5), 23],   // QA 29/11 fynd 11: himlen med hela solen   // räven i pölen och himlen med solen
   hejda: g => [g.clone().add(v3(0, 0.34, 0.95)), g.clone().add(v3(0.0, 0.155, -0.3)), 29],
   slut: () => [v3(-0.1, 2.3, 2.9), v3(0, 0.1, 0.05), 32],   // den stängda boken hel och i mitten, också efter pushen (062:s läge skar pärmens främre hörn)
 };
@@ -626,7 +698,12 @@ if (LUFT) for (const [n, f] of Object.entries(VY)) if (!['in', 'bord', 'slut', '
   VY[n] = g => { const [pos, mal, fov] = f(g); return [mal.clone().add(pos.clone().sub(mal).multiplyScalar(KDRAG)), mal, fov]; };
 satt(PARM[1]); scen.updateMatrixWorld(true);
 const KAM = kamera(cam, VY, { fovGlid: true, blur: n => /nara|ekollon|gren/.test(n) ? 0.008 : /halv|halsduk|hog|stam|stubbe|svamp|ekmark|pol|droppe/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
-const GLID = { '02': [0, 1.6], '03': [0, 1.2], '05': [0.1, 1.3], '21c': [0, 1.2] };   // in mot eken; in mot grenen (samma träd: glid, inte klipp); ut från grenen till eken; från räven och ekollonen till stammen (21c)
+const GLID = { '02': [0, 1.6], '03': [0, 1.2], '05': [0.1, 1.3], '21c': [0, 1.2],
+  // QA 29/11 fynd 9: glid i stället för att klippa inom samma plats. Halsduken: ut till räven och in igen; ekollonen: ner från hela uppslaget
+  // under frågan, in på "Där är ekollonen", ut när räven går dit, in till nosen; hej då som en åkning över uppslaget (en glidning per replik,
+  // som börjar 0,6 s före raden och är framme när Malin säger namnet)
+  '13': [0, 0.9], '13b': [0, 1.0], '20b': [0.2, 1.2], '21': [0, 1.4], '21b': [0, 0.9],
+  '24b': [-0.6, 1.0], '24c': [-0.6, 1.0], '24d': [-0.6, 1.0], '24e': [-0.6, 1.0], '24f': [-0.6, 1.0], '25': [-0.6, 1.0] };   // in mot eken; in mot grenen (samma träd: glid, inte klipp); ut från grenen till eken; från räven och ekollonen till stammen (21c)
 const ZOOM = { '07': 0.86, '13b': 0.86, '12': 0.88, '17': 0.86, '22c': 0.86, '23': 0.84, r1: 0.92, r8c: 0.86 };
 let forra = '';
 for (const r of RAD) {
@@ -634,6 +711,12 @@ for (const r of RAD) {
   if (r.id === '01a') { KAM.oppning(r.s, S('01b') + 0.9, 'in'); forra = 'in'; continue; }
   if (r.id === '01b') continue;
   if (r.id === '26') { KAM.slutet(r.s, insida); continue; }   // ut ur boken, pärmen slår igen, kameran åker upp mot medaljongen, kritirisen sluter sig (Sanna 28/11)
+  // ansatsen före hoppen: kameran står i halvbild under laddningen och glider ut med hoppet (QA 29/11 fynd 1, som 062 rad 968)
+  if (r.id === '20') { glid(r.s + 0.3, 2.2, 'ekmark-titta', g); forra = 'ekmark-titta'; continue; }
+  if (r.id === '16') { glid(HOPP[0].t0 - 0.2, 0.6, 'hog-ut', g); continue; }
+  if (r.id === 'r8') { glid(HOPP[3].t0 - 0.15, 0.6, 'pol-ut', g); continue; }
+  // rad 22b: kameran följer räven till svampen medan den går (QA 29/11 fynd 9: förut ett klipp i 22c)
+  if (r.id === '22b') { const w = GA[3]; glid(w[0] - 0.1, w[1] - w[0] + 0.2, 'rav-svamp', v3(PLATS.svamp[0], SIDA, PLATS.svamp[1])); forra = 'rav-svamp'; continue; }
   if (key === forra) continue; forra = key;
   if (GLID[r.id]) glid(r.s + GLID[r.id][0], GLID[r.id][1], namn, g); else vy(r.s, namn, g);
   // Sanna 28/11 "some zoom effects": en lugn push in genom hela vyn på nyckelreaktionerna (hej, mysigt i halsduken, tack, löven på huvudet,
