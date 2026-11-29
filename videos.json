@@ -2275,5 +2275,13 @@
   "file": "produktion/youtube/alfabet/abc-g-recept-3/abc-g-recept-3.mp4",
   "status": "granska",
   "name": "Kritans ABC G (recept 3) – grisen vill hoppa"
+ },
+ "066": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/066-1129-1850.mp4",
+  "duration": 216.7,
+  "rendered": "2026-11-29 18:50 (runda 4, förhandsvisning utan prenumerera och outro)",
+  "file": "avsnitt/066-kaninen-och-vanten-i-boken/scener/boken/boken.mp4",
+  "status": "granska",
+  "name": "066 Kaninen och vanten i boken"
  }
 }
