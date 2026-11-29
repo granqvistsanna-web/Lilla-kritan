@@ -17,7 +17,7 @@ Färdigt manus från Sanna · 2026-11-28. Den numrerade listan till delningen ä
 Kaninen vill åka pulka. Kritan ritar pulkan och kaninen åker nedför en **bred, rundad snökulle i uppslaget**, från vänster mot det plana mittfältet. Vanten lossnar och fastnar synligt i trädet till höger. Fågeln piper; barnet ser vanten. Kritan ritar en pall som kaninen kliver upp på och hämtar vanten. Lite snö landar på nosen. Tillbaka på den parkerade pulkan blir det fika: kritan ritar varm choklad och sedan lite fågelmat, så att fågeln också får fika.
 
 - Ett enda bokuppslag. Blå pärm med pulkans siluett. Ingen separat logotypöppning.
-- En riggad kanin och en liten gul fågel. Kaninen pratar inte med ord. Kaninen bär pannbandet från 064 samt overall och stövlar från 039 från entrén.
+- En riggad kanin och en liten gul fågel. Kaninen pratar inte med ord. Kaninen bär enbart pannbandet från 064 och rosa vantar från entrén. Ingen overall eller stövlar.
 - Pulkan har inget rep, enligt Sannas senaste instruktion. Lätt snöfall, snödrivor och snötäckta stenar finns också i förgrunden.
 - Fyra teckningar enligt Sannas manus: **pulka, pall, chokladmugg och fågelmat**. Detta ersätter första planens tre teckningar.
 - Snöbacken är en liten egen uppfälld form med användbar ovansida på vänster del av sidan. De bakre kullkorten är fortfarande landskapskuliss. Pulkan och kaninen följer backens verkliga höjd, sedan stannar de på sidan.

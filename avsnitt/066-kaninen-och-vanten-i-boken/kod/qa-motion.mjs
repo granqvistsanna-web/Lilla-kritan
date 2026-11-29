@@ -15,10 +15,11 @@ try{
   page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   await page.goto(`http://localhost:${server.address().port}/avsnitt/066-kaninen-och-vanten-i-boken/scener/boken/index.html?snabb`,{waitUntil:'networkidle'});
   await page.waitForFunction(()=>window.ready);await page.evaluate(()=>window.ready);
-  const data=await page.evaluate(()=>({duration:DURATION,prov:PROV,ljud:LJUD}));
+  const data=await page.evaluate(()=>({duration:DURATION,prov:PROV,ljud:LJUD,
+    klader:[...document.querySelectorAll('#figurer image')].map(el=>el.getAttribute('href')).filter(src=>/overall|stovel|byxa/.test(src))}));
   const missing=data.ljud.filter(a=>!existsSync(join(ROOT,a.fil))).map(a=>a.fil);
   const [a,b]=data.prov.ride,times=[a-0.6,a-0.1,a+0.35,a+1.3,data.prov.vante[0],b,b+0.5,data.prov.pall[0]+1.3,data.prov.fika[0]+1.1];
-  const out=join(EP,'scener/boken/stills/qa-runda2');await mkdir(out,{recursive:true});
+  const out=join(EP,'scener/boken/stills/qa-runda3');await mkdir(out,{recursive:true});
   const frames=[];
   for(const [i,t]of times.entries()){
     await page.evaluate(t=>window.seek(t),t);frames.push(await page.evaluate(()=>window.KONTAKT));
@@ -34,11 +35,11 @@ try{
     stopSpeed:(sample(b+dt)-sample(b-dt))/(2*dt)};},{a,b});
   const contact=frames.flatMap(f=>f.sulor).map(s=>Math.abs(s.fel));
   const sideways=frames.flatMap(f=>f.sulor).map(s=>Math.abs(s.sidfel));
-  const result={lage:'pass',langd:data.duration,forra_langden:283.0442,akning:b-a,anslag:data.prov.anslag,
+  const result={lage:'pass',version:data.prov.status,klader_som_ska_vara_borta:data.klader,langd:data.duration,forra_langden:283.0442,akning:b-a,anslag:data.prov.anslag,
     uttrycksbyten:data.prov.uttryck.length,webblasarfel:errors,saknade_ljud:missing,deterministisk:deterministic,
     max_sulfel:Math.max(0,...contact),max_sidfel:Math.max(0,...sideways),fartkurva:curve,bilder:frames};
-  if(errors.length||missing.length||!deterministic||result.max_sulfel>0.004||result.max_sidfel>0.004||curve.launchJump>0.002||curve.stopJump>0.002)result.lage='revise';
-  await writeFile(join(EP,'prov/qa-runda2.json'),JSON.stringify(result,null,2));
+  if(errors.length||missing.length||data.klader.length||!deterministic||!Number.isFinite(result.max_sulfel)||!Number.isFinite(result.max_sidfel)||result.max_sulfel>0.004||result.max_sidfel>0.004||curve.launchJump>0.002||curve.stopJump>0.002)result.lage='revise';
+  await writeFile(join(EP,'prov/qa-runda3.json'),JSON.stringify(result,null,2));
   console.log(JSON.stringify({...result,bilder:frames.length}));
   if(result.lage!=='pass')process.exitCode=1;
 }finally{await browser.close();server.close();}

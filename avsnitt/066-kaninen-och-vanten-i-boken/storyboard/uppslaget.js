@@ -42,9 +42,9 @@ export async function byggUppslaget(scen) {
   const [drivaI,stenI,granI]=await Promise.all(['/assets/bakgrunder/julskogen-saker/snodriva.png','/assets/bakgrunder/skogen-gron-saker/sten.png','/assets/bakgrunder/skogen-gron-saker/gran.png'].map(bild));
   const snowStone=duk(stenI.width,stenI.height),sx=snowStone.getContext('2d');sx.drawImage(stenI,0,0);sx.globalCompositeOperation='source-atop';sx.fillStyle='#F0F6FC';sx.beginPath();sx.ellipse(stenI.width*0.50,stenI.height*0.15,stenI.width*0.40,stenI.height*0.22,-0.05,0,Math.PI*2);sx.fill();
   const tussI=await bild('/assets/rekvisita/snotuss/cut/snotuss.png');
-  const VINTERKORT=[kort(tex(trim(granSno(granI,1))),0.58,-1.18,-0.20),kort(tex(trim(granSno(granI,1))),0.44,-1.40,-0.31),kort(tex(trim(drivaI)),0.13,-0.98,0.54),kort(tex(trim(drivaI)),0.12,0.88,0.56),kort(tex(trim(drivaI)),0.11,-0.12,-0.10),kort(tex(trim(tussI)),0.065,0.20,-0.03),kort(tex(trim(snowStone)),0.085,-0.60,0.76),kort(tex(trim(snowStone)),0.065,1.00,0.30)];
+  const VINTERKORT=[kort(tex(trim(drivaI)),0.13,-0.98,0.54),kort(tex(trim(drivaI)),0.12,0.88,0.56),kort(tex(trim(drivaI)),0.11,-0.12,-0.10),kort(tex(trim(tussI)),0.065,0.20,-0.03),kort(tex(trim(snowStone)),0.085,-0.60,0.76),kort(tex(trim(snowStone)),0.065,1.00,0.30)];
   // Små vinterträd bakom åsen, med samma kritmålade gran som 064.
-  const BGTRAD=[[-0.78,-0.55,0.22],[-0.45,-0.57,0.28],[0.11,-0.58,0.21],[0.98,-0.54,0.26]].map(([x,z,h],i)=>{const c=granSno(granI,1),cx=c.getContext('2d');cx.globalCompositeOperation='source-atop';cx.globalAlpha=0.40;cx.fillStyle='#D4E4ED';cx.fillRect(0,0,c.width,c.height);const ridge=BAK[0],ri=ridge.m.material.map.image,col=Math.max(0,Math.min(ri.width-1,Math.round(((x-ridge.x)/ridge.w+0.5)*ri.width))),rd=ri.getContext('2d').getImageData(col,0,1,ri.height).data;let y0=0;while(y0<ri.height&&rd[y0*4+3]<128)y0++;const rootY=ridge.y+ridge.h*(1-y0/ri.height)-0.012;const k=kort(tex(trim(c)),h,x,z,{y:rootY,flik:false});k.m.castShadow=false;return k;});
+  const BGTRAD=[[-1.52,-0.59,0.22],[-1.27,-0.57,0.29],[-1.02,-0.60,0.19],[-0.77,-0.57,0.26],[-0.52,-0.59,0.32],[-0.26,-0.60,0.20],[0.10,-0.58,0.25],[0.37,-0.60,0.19],[0.66,-0.57,0.30],[0.98,-0.58,0.24],[1.25,-0.60,0.20],[1.49,-0.57,0.29]].map(([x,z,h],i)=>{const c=granSno(granI,1),cx=c.getContext('2d');cx.globalCompositeOperation='source-atop';cx.globalAlpha=0.40;cx.fillStyle='#D4E4ED';cx.fillRect(0,0,c.width,c.height);const ridge=BAK[0],ri=ridge.m.material.map.image,col=Math.max(0,Math.min(ri.width-1,Math.round(((x-ridge.x)/ridge.w+0.5)*ri.width))),rd=ri.getContext('2d').getImageData(col,0,1,ri.height).data;let y0=0;while(y0<ri.height&&rd[y0*4+3]<128)y0++;const rootY=ridge.y+ridge.h*(1-y0/ri.height)-0.012;const k=kort(tex(trim(c)),h,x,z,{y:rootY,flik:false});k.m.castShadow=false;return k;});
   VINTERKORT.push(...BGTRAD);
   const sunI=await bild(P+'sol-bok.png'),sunC=duk(sunI.width,sunI.height),sunX=sunC.getContext('2d');sunX.drawImage(sunI,0,0);
   sunX.fillStyle='#563923';for(const x of [420,604]){sunX.beginPath();sunX.ellipse(x,462,15,21,0,0,7);sunX.fill();sunX.fillStyle='#fff';sunX.beginPath();sunX.arc(x-4,456,5,0,7);sunX.fill();sunX.fillStyle='#563923';}sunX.strokeStyle='#754B24';sunX.lineWidth=10;sunX.lineCap='round';sunX.beginPath();sunX.arc(512,498,45,0.15*Math.PI,0.85*Math.PI);sunX.stroke();
@@ -73,8 +73,8 @@ export async function byggUppslaget(scen) {
   const VY = {
     in:()=>[v3(0.03,1.08,2.26),v3(0,0.34,-0.07),34],
     uppslag:()=>[v3(0.06,1.06,2.24),v3(0.04,0.31,-0.03),34],
-    start:()=>[v3(-0.40,1.00,1.85),v3(-0.48,0.47,0.29),34],
-    ak:()=>[v3(-0.23,1.00,2.00),v3(-0.25,0.40,0.27),34],
+    start:()=>[v3(-0.49,1.35,2.05),v3(-0.53,0.65,0.29),34],
+    ak:()=>[v3(-0.23,1.29,2.25),v3(-0.32,0.53,0.27),34],
     trad:()=>[v3(0.78,0.76,1.40),v3(0.68,0.40,0.10),30],
     vante:()=>[v3(0.56,0.64,1.04),v3(KVIST.x,KVIST.y-0.012,KVIST.z),30],
     pall:()=>[v3(0.45,0.79,1.40),v3(0.43,0.32,0.25),34],

@@ -7,7 +7,7 @@ Lokalt rörelseprov · uppdaterat 2026-11-29. Inte en slutgodkänd film.
 - **Kontroll:** `ljud/rostkontroll-slut.txt` visar inga tvära filklipp. Skarvarna 13/14 och 21/22 är omdelade och kontrollerade. Rad 22 transkriberas fortfarande ”Det hjälps åt …”, rad 71 ”Hej då, kritab …”; lyssning och eventuella omtag återstår. Åk-ordets start är uppmätt till 1,98 s in i fil 16.
 - **Miljö:** samma himmelbehandling, kullbilder, snöiga granar, snödrivor, snötuss och träd som 064. Bredare för att rymma pulkbacken och fika. 064 är inte ändrat.
 - **Pulka:** befintligt urklipp och kontur **utan rep**, även på pärmen. Bred, rundad snökulle med mjuk uppgång, åkbar ovansida och medspår. En liten bula ger knycken som lossar vanten.
-- **Kläder:** pannbandet från 064 och overall, rosa vantar samt stövlar från 039. Den låsta riggen ändras inte.
+- **Kläder:** enbart pannbandet från 064 och rosa vantar. Ingen overall eller stövlar. Den låsta riggen ändras inte.
 - **Förgrund:** låga snödrivor och snötäckta stenar, utanför åkvägen. Lätt, glest snöfall.
 - **Bildkontroll:** stillbilder från entré, pulkåkning, vanten, pallen, drickandet och fågelns fika. Första ljudsatta rörelseutdraget: `scener/boken/boken-60-71.mp4` (gitignorerat).
 - **Arbetslängd:** cirka 3:37 för hela bokscenen, jämfört med 4:43 i första testet. Alla 75 repliker finns kvar. Prenumerera-kort och outro ingår inte.
@@ -29,14 +29,16 @@ node avsnitt/066-kaninen-och-vanten-i-boken/scener/render.mjs avsnitt/066-kanine
 
 ## Senaste rörelseputsningen och testrender
 
-Kaninen sitter nu över sitsens uppmätta mitt, lutar med pulkan och har stövelsulorna förankrade mot sitsens ovansida. Nakna fötter bakom stövlarna är dolda. Fler mindre bakgrundsträd är förankrade i den snöiga åsen; en låg gul sol står över den. Den gamla plana rampfronten är ersatt av en rundad snöterräng med mjuka kanter runt hela foten.
+Kaninen sitter över sitsens uppmätta mitt, lutar med pulkan och har baktassarna förankrade mot sitsens ovansida. Mindre bakgrundsträd är förankrade i den snöiga åsen; en låg gul sol står över den. Den gamla plana rampfronten är ersatt av en rundad snöterräng med mjuka kanter runt hela foten.
 
 På Sannas uttryckliga begäran startas en hel testrender i 960 × 540, 15 fps, med ljud. `kod/starta-testrender.py` väntar först på datorns övriga bokrenderingar och kör sedan `render-delat.mjs --snabb --bitar 4 --samtidigt 2`. Aktuellt läge finns i `prov/testrender-status.json`, renderloggen i `prov/testrender.log`, den färdiga testfilmen i `scener/boken/boken.mp4`. Runtimefilerna är gitignorerade. Ingen slutrendering eller publicering är beställd.
 
 ## Runda 2 – tempo och uttryck
 
-Kortare väntetider ger 216,75 sekunder totalt. Pulkåkningen tar 4,6 sekunder med 0,85 sekunders förberedelse, mjuk acceleration och inbromsning. Backen är ungefär 60 procent högre. Ansiktsuttryck följer berättelsens händelser med 48 uttrycksköer; glada ögon hålls öppna. Avskedsbilden mot trädet har fått ett tydligare utsnitt.
+Kortare väntetider ger 216,75 sekunder totalt. Pulkåkningen tar 4,6 sekunder med 0,85 sekunders förberedelse, mjuk acceleration och inbromsning. Ansiktsuttryck följer berättelsens händelser med 48 uttrycksköer; glada ögon hålls öppna. Avskedsbilden mot trädet har fått ett tydligare utsnitt.
 
-Stillbilder från start, åk, vanttapp, pall och fika har granskats. `node avsnitt/066-kaninen-och-vanten-i-boken/kod/qa-motion.mjs` kontrollerar ljudreferenser, webbläsarfel, determinism, stövelkontakt och rörelsens start/stopp. Resultatet i `prov/qa-runda2.json` är godkänt: inga webbläsarfel eller saknade ljud. Den nya hela testfilmens bild och ljud återstår att granska när renderingen är klar.
+Stillbilder från start, åk, vanttapp, pall och fika har granskats. `node avsnitt/066-kaninen-och-vanten-i-boken/kod/qa-motion.mjs` kontrollerar ljudreferenser, webbläsarfel, determinism, fotkontakt och rörelsens start/stopp. Den nya hela testfilmens bild och ljud återstår att granska när renderingen är klar.
 
-Efter Sannas benfeedback har sittposens benvinklar minskats från 20 till 4 grader. Båda stövlarna har egna ankare i sitsens koordinater; hela byxbenet följer med så att delarna håller ihop. Kontakten följer pulkans lutning och blandas in vid påstigningen. Närbilder vid krönet, under åket och vid fikat har granskats. Den första starten av runda 2 avbröts före denna ändring för att undvika blandade versioner i filmen.
+## Runda 3 – utan overall och stövlar
+
+Sannas senaste riktning: ingen overall eller stövlar, bara pannband och rosa vantar. Kaninens egna ben och baktassar används med benen bakom magen och kroppen sänkt mot sitsen. Baktassarna har egna kontaktankare som följer pulkans lutning. Backens höjd är 0,60 scenenheter jämfört med 0,33 i föregående prov, djupet 1,10 och åksidan planar ut vid x −0,12. De två stora granarna vid krönet är borttagna; tolv mindre granar står längs horisonten. Kamerorna vid krönet och åket är anpassade till höjden. Den väntande renderingen av den tidigare klädversionen har avbrutits. Senaste QA-resultatet sparas i `prov/qa-runda3.json`.

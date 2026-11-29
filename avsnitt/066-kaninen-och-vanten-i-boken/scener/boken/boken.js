@@ -14,23 +14,19 @@ const ease5=u=>(u=Math.max(0,Math.min(1,u)),u*u*u*(u*(u*6-15)+10));
 const e=(t,a,b)=>ease5((t-a)/(b-a)),gate=(t,a,b)=>bump(a,b,t,0.28);
 const L=await v2rigg('kaninen-kanel'), FOT=L.FOTTER||947, G=L.figur(512,FOT,1,$('figurer'));
 const A=L.ARMROR, E=FH/(FOT-31);
-// Smalare sittställning; båda stövlarna har egna ankare på sitsen.
-const SITT_BEN={benFram:1,ben:[4,4],benY:[-28,-28]};
-const STOVLAR=[{n:'l',sula:[357,991],x:-0.045},{n:'r',sula:[684,982],x:0.052}];
+// Kaninens egna baktassar vilar på sitsen; benen ligger bakom magen.
+const SITT_BEN={benFram:0,ben:[0,0],benY:[-28,-28],benS:[-0.12,-0.12]};
+const FOTANKARE=[{n:'l',sula:[330,950],x:-0.060},{n:'r',sula:[701,941],x:0.060}];
 
-// Plaggen läggs på egna armgrupper som i 039. Den låsta riggen ändras inte.
+// Pannband och rosa vantar. Kaninens låsta kropp och lemmar används utan kläder.
 for(const img of [...G.querySelectorAll('image.arm-l,image.arm-l2,image.arm-r,image.arm-r2')]){
   const cl=img.getAttribute('class'), n=cl.includes('arm-l')?'l':'r', group=document.createElementNS('http://www.w3.org/2000/svg','g');
   group.setAttribute('class',cl); img.setAttribute('class','vante-armbild'); img.replaceWith(group);group.appendChild(img);
-  group.insertAdjacentHTML('beforeend',`<image href="/avsnitt/039-kaninen-aker-pulka/klader-lager/overall-arm-${n}.png" width="1024" height="1024"/>`);
   const src=`/assets/rekvisita/tumvantar-rosa/cut/tumvante-rosa-${n==='r'?1:2}.png`;
   group.insertAdjacentHTML('beforeend',`<image class="vante-${n}" href="${src}" width="448" height="685" transform="translate(${L.HAND[n][0]} ${L.HAND[n][1]}) rotate(${n==='r'?135:-135}) scale(.26) translate(-224 -620)"/>`);
 }
 const KL='/avsnitt/039-kaninen-aker-pulka/klader-lager/';
-for(const img of [...G.querySelectorAll('image.leg-l,image.leg-r')]){const cl=img.getAttribute('class'),n=cl.endsWith('l')?'l':'r',g=document.createElementNS('http://www.w3.org/2000/svg','g');
-  g.setAttribute('class',cl);img.setAttribute('class','klatt-ben');img.setAttribute('display','none');img.replaceWith(g);g.appendChild(img);
-  g.insertAdjacentHTML('beforeend',`<image href="${KL}byxa-${n}.png" width="1024" height="1024"/><image class="stovel-${n}" href="${KL}stovel-${n}.png" width="1024" height="1024"/>`);}
-G.querySelector('.mage').insertAdjacentHTML('afterend',`<image href="${KL}overall-kropp.png" width="1024" height="1024"/><image href="${KL}pannband.png" width="1024" height="1024"/>`);
+G.querySelector('.mage').insertAdjacentHTML('afterend',`<image href="${KL}pannband.png" width="1024" height="1024"/>`);
 // Muggens grepp och läppkontakt använder motorns beprövade sak- och drickrörelser.
 const cup=L.sakBild(U.muggBild,U.muggI.width,U.muggI.height,{grepp:[705,330],greppFram:[40,360],fot:[300,640],skala:0.27,folj:0,kant:7,mun:[300,62]});
 cup.svg+='<g class="choklad-anga" fill="none" stroke="#EDF3F8" stroke-width="14" stroke-linecap="round"><path d="M230 10 Q194 -30 232 -70 Q265 -106 231 -142"/><path d="M370 0 Q407 -40 371 -82 Q340 -117 369 -158"/></g>';
@@ -86,7 +82,7 @@ const rideA=m(16)+1.98,rideB=rideA+4.6,lose=rideA+4.6*invRide((BUMP_X+0.84)/0.76
 const handoff=m(40)+0.35,restored=m(46)+0.35,sitFika=s(51)+3.2,cupIn=m(59)-0.15,cupDown=s(68)-0.4;
 function pulkaPos(t){const q=rideProgress((t-rideA)/(rideB-rideA)),pull=e(t,rideA-0.8,rideA-0.43)*(1-e(t,rideA-0.30,rideA));
   const x=lerp(-0.84,-0.08,q)-0.012*pull;return v3(x,SIDA+backeY(x),0.35);}
-function sittPunkt(t){const p=pulkaPos(t),a=t<rideB?backeLutning(p.x):0,x=U.SITS.x,y=U.SITS.y-48*E;return v3(p.x+x*Math.cos(a)-y*Math.sin(a),p.y+x*Math.sin(a)+y*Math.cos(a),p.z+0.015);}
+function sittPunkt(t){const p=pulkaPos(t),a=t<rideB?backeLutning(p.x):0,x=U.SITS.x,y=U.SITS.y-71*E;return v3(p.x+x*Math.cos(a)-y*Math.sin(a),p.y+x*Math.sin(a)+y*Math.cos(a),p.z+0.015);}
 const SEAT_START=sittPunkt(0).toArray(),SEAT_END=sittPunkt(rideB+1).toArray();
 // Kontinuerlig gång och trappsteg i världsenheter. Fötterna landar på de målade stegytorna.
 const paths=[
@@ -176,10 +172,10 @@ async function bildruta(t){
   kanin.rotation.z=sitter&&t<rideB?backeLutning(pp.x):0;
   const [f,p]=pose(t);L.rita(G,f,p);
   if(sitter&&t<STANG){
-    // Scenlokal kontakt: hela byxbenet följer stöveln. Riggens original är orört.
+    // Scenlokal kontakt för baktassarna. Riggens original är orört.
     const k=t<s(19)?e(t,s(14),s(14)+1.2):e(t,sitFika-0.4,sitFika);
     PULKA.m.updateMatrixWorld(true);kanin.updateMatrixWorld(true);
-    for(const {n,sula,x} of STOVLAR){
+    for(const {n,sula,x} of FOTANKARE){
       const target=kanin.worldToLocal(PULKA.m.localToWorld(v3(U.SITS.x+x,U.SITS.y+0.001,0.025))),rigTarget=new DOMPoint(512+target.x/E,FOT-target.y/E);
       for(const leg of G.querySelectorAll('.leg-'+n)){
         const parent=DOMMatrix.fromMatrix(leg.parentElement.getCTM()).inverse(),toParent=parent.multiply(DOMMatrix.fromMatrix(G.getCTM())),goal=toParent.transformPoint(rigTarget),foot=parent.multiply(DOMMatrix.fromMatrix(leg.getCTM())).transformPoint(new DOMPoint(...sula));
@@ -209,8 +205,8 @@ async function bildruta(t){
   let ov=KR.rita(t);if(t>=m(27)&&t<m(27)+1.1)ov+=KR.glimt(t,m(27),KVIST,45,3);
   $('ov').innerHTML=ov;DOF.komp.render();
   const sulor=[];
-  if(sitter&&t<STANG)for(const {n,sula,x} of STOVLAR){
-    const el=G.querySelector('.stovel-'+n),mt=DOMMatrix.fromMatrix(G.getCTM()).inverse().multiply(DOMMatrix.fromMatrix(el.getCTM())),q=mt.transformPoint(new DOMPoint(...sula)),foot=fig2varld([q.x,q.y]);
+  if(sitter&&t<STANG)for(const {n,sula,x} of FOTANKARE){
+    const el=G.querySelector('.leg-'+n),mt=DOMMatrix.fromMatrix(G.getCTM()).inverse().multiply(DOMMatrix.fromMatrix(el.getCTM())),q=mt.transformPoint(new DOMPoint(...sula)),foot=fig2varld([q.x,q.y]);
     PULKA.m.updateMatrixWorld(true);const local=PULKA.m.worldToLocal(foot.clone());sulor.push({fot:n,fel:local.y-U.SITS.y-0.001,sidfel:local.x-U.SITS.x-x});
   }
   window.KONTAKT={t,rad:rad(t).id,fot:kanin.position.toArray(),pulka:pp.toArray(),tass:h.toArray(),kvist:KVIST.toArray(),avstand:h.distanceTo(KVIST),sulor,
@@ -224,6 +220,6 @@ let prev='';for(const r of RAD){if(r.id==='01'){KAM.oppning(r.s,s(3)+1.0,'in');p
   const name=r.st.vy;if(name===prev)continue;glid(r.s,0.85,name);prev=name;}
 const VOL=f=>/kanin/.test(f)?1.2:/fagel-pip/.test(f)?0.65:/glitter/.test(f)?0.55:0.7;
 kanin.position.copy(bodyPos(lose-0.001));kanin.rotation.z=backeLutning(pulkaPos(lose).x);L.rita(G,...pose(lose-0.001));const FLY_START=hand('r').clone();
-window.PROV={ride:[rideA,rideB],vante:[lose,land],pall:[s(38),s(42)],fika:[s(60),s(63)],fagelmat:[s(66),s(68)],anslag:[rideA-0.85,rideA],uttryck:FACE_CUES.map(([t,namn])=>({t,namn})),status:'Runda 2 – tempo och skådespeleri'};
+window.PROV={ride:[rideA,rideB],vante:[lose,land],pall:[s(38),s(42)],fika:[s(60),s(63)],fagelmat:[s(66),s(68)],anslag:[rideA-0.85,rideA],uttryck:FACE_CUES.map(([t,namn])=>({t,namn})),status:'Runda 3 – baktassar, högre backe och fri åksida'};
 window.RIDE_SAMPLE=t=>pulkaPos(t).toArray();
 starta(RD,KAM.plan(DURATION),bildruta,{rost:ROSTMAPP,vol:VOL,matta:MATTA,RIT:KR.RIT});
