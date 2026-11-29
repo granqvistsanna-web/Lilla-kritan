@@ -79,6 +79,16 @@ Samma kärna som bilderboken, men problemet kommer ur temat:
 - **Lära:** några få saker, **en gång var, och bilden visar det när Malin säger det.** Färger (en sak i taget), räkna till tre (varje sak studsar på sitt tal, 065 visar siffran i krita bredvid), stor/mellan/liten, kall och varm, hur något låter.
 - **Lugnt:** `GLES` 1,0–1,1 s (062: 0,9), kameran glider mellan närliggande vyer, figuren rör sig med små skutt och lugna steg, vädret faller långsamt och glest (064: ca 0,4 flingor per sekund i halvbild), mattan lågt (ca 0,25), mjuka `pop`. Malins repliker är mest påståenden med `[warmly]` och `[softly]`, och utrop bara där något händer.
 
+### Visa, vänta, säg – dramaturgin (Sanna 2026-11-29)
+
+Det Sanna gillade mest i 062 var inte replikerna utan det som händer **mellan** dem. Tre verktyg, i varje bokavsnitt:
+
+- **Show, don't tell. Figuren gör först och Malin kommenterar efter.** Barnet ska se det hända innan någon säger det. 062: grodan doppar tån i vattnet (två små dopp och ringar på vattnet) *före* *"Ska du svalka dig i dammen?"* (rad 14, `TA` och `vy 'ta'` i `boken.js`), och hon börjar gräva i sanden *före* Malins fråga om sandslottet (rad 22b, `BAR`). Skriv in handlingen före repliken redan i grind 1 (bildkolumnen) och lägg 0,4–0,8 s handling före varje replik som kommenterar något. Undantaget är frågorna, som kommer först.
+- **Anticipation före varje stor rörelse.** Ett hopp, ett kast eller ett plask laddas: figuren tittar på målet, gungar i knäna en–två gånger med armarna bakåt, hukar djupt, vickar, och *sedan* kommer hoppet (062 rad 15, `sats` i case `'15'`, ca 1,3 s laddning). Kameran står still i halvbild under laddningen och glider ut med hoppet. Ingen stor rörelse startar direkt från vila.
+- **Chock och paus.** Efter det oväntade (droppen på nosen, plasket, att något poppar upp) kommer en kort reaktion i ansiktet (stora ögon, blink) och en **paus utan ord på 0,8–1,5 s** innan Malin säger något. Pausen ger barnet tid att reagera och skratta, och den gör nästa replik roligare. Klipp inte bort pauserna för att korta avsnittet. Korta hellre väntan där inget händer.
+
+Planera de här ögonblicken i grind 1 (en rad i bildkolumnen: *"tån först"*, *"laddar, hoppar"*, *"paus"*) och kolla dem i förhandsvisningen. Samma gäller bilderböckerna (`format/bilderbok.md`).
+
 ### Fem saker byts per avsnitt
 
 **Temat, figuren, huvudsaken (det som saknas), hjälpsaken och sakerna barnet hittar.** Allt annat (boken, skrivbordet, öppningen, stängningen, kameran, kritan) är samma. Se temabladet längst ner.
@@ -186,6 +196,7 @@ Börja från en kopia av **065:s eller 064:s** `scener/` och `storyboard/` (de n
 - Korten fälls ner åt samma håll, och det som reser sig först ligger överst. Pärmen slås igen först när alla kort ligger platt.
 - Figuren landar **på** ett blad, en sten eller marken. Saker i handen ligger i handens spets, framför tassen.
 - Kameran stannar inne i boken och går aldrig under sidan eller bakom pärmen.
+- **En statist som sätter sig på ett kort** (fjärilen på blomman eller vassen) sitter minst 0,045 framför kortet och lite över dess topp. Vingarna fälls runt sin rot och svänger bakåt, och sitter fjärilen närmare går kortet genom vingen (062: vasskolven genom fjärilens högra vinge, Sanna 29/11; rättat i `vass()` i `boken.js`).
 - Täta bilder (6 per sekund) i QA runt öppningen, varje hopp, varje kort som fälls upp, saken i handen och stängningen.
 
 ### Bokkollen
@@ -205,6 +216,7 @@ Gå igenom stillbilderna i grind 6a och förhandsvisningen med den här listan, 
 - Vyer med `verktyg/kamera3d.mjs`: en vy per utsnitt, en svag push in i varje (`skjut`). Halvbild, närbild och halvbild mot huvudsaken har samma fov, så att kameran kan glida mellan dem utan hopp.
 - **Glid mellan närliggande vyer** i stället för att klippa (runda 3: *"more smooth camera shots"*). Klipp när platsen i boken byts.
 - **Introt är kort med lite rörelse:** kameran driver lugnt mot den stängda boken redan innan den öppnas (runda 4: *"we need a faster intro"*).
+- **Kameraåkningar är bra (Sanna 2026-11-29).** Förlagan är 062: kameran driver runt och in mot den stängda boken, gör en lång lugn glidning in i boken (ca 4 s) och åker sedan upp till himlen på *"Himlen är blå"* och stannar där medan kritan ritar solen, utan klipp (`KAM.oppning` och `glid(... 'himmel')` för rad 01a i `boken.js`). Låt kameran åka med handlingen (glida ut med hoppet, in mot blommorna, till sandhörnet när figuren landar) i stället för att klippa mellan stillastående vyer. Åkningarna är lugna och mjuka och följer något i bild.
 - **Kameran lite högre och lite längre bort** än man tror (runda 3).
 - **Hela uppslaget i bild** när barnet ska titta efter sakerna (runda 3: *"show full scene"*).
 - **Slutet** (Sanna 28/11: *"more snappy closing book, camera move on book, nicer transition to the final prenumerera"*): `SLUTET` och `KAM.slutet(r.s, insida)` i `uppslag.js`, samma i alla bokavsnitt. Ut ur boken 0,9 s, korten ner 0,35–1,05 s, pärmen faller allt fortare och slår igen 0,85–1,3 s (`slag`, liten studs), kameran åker upp mot medaljongen 1,3–2,6 s, kritirisen 2,0–2,95 s (runt medaljongen, står, → 0), stängningsraden 3,05 s med `prassel-tyg` vid 0,8 och `landa-mjuk` vid 1,3. Ingen stillastående bok och inget hårt klipp till svart. Prov: `avsnitt/062-sommaren-i-boken/prov/slutet-prov.mp4`.
