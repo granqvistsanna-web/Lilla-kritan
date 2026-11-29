@@ -33,10 +33,11 @@ try{
     launchSpeed:(sample(a+dt)-sample(a-dt))/(2*dt),middleSpeed:(sample(a+2.3+dt)-sample(a+2.3-dt))/(2*dt),
     stopSpeed:(sample(b+dt)-sample(b-dt))/(2*dt)};},{a,b});
   const contact=frames.flatMap(f=>f.sulor).map(s=>Math.abs(s.fel));
+  const sideways=frames.flatMap(f=>f.sulor).map(s=>Math.abs(s.sidfel));
   const result={lage:'pass',langd:data.duration,forra_langden:283.0442,akning:b-a,anslag:data.prov.anslag,
     uttrycksbyten:data.prov.uttryck.length,webblasarfel:errors,saknade_ljud:missing,deterministisk:deterministic,
-    max_sulfel:Math.max(0,...contact),fartkurva:curve,bilder:frames};
-  if(errors.length||missing.length||!deterministic||result.max_sulfel>0.004||curve.launchJump>0.002||curve.stopJump>0.002)result.lage='revise';
+    max_sulfel:Math.max(0,...contact),max_sidfel:Math.max(0,...sideways),fartkurva:curve,bilder:frames};
+  if(errors.length||missing.length||!deterministic||result.max_sulfel>0.004||result.max_sidfel>0.004||curve.launchJump>0.002||curve.stopJump>0.002)result.lage='revise';
   await writeFile(join(EP,'prov/qa-runda2.json'),JSON.stringify(result,null,2));
   console.log(JSON.stringify({...result,bilder:frames.length}));
   if(result.lage!=='pass')process.exitCode=1;

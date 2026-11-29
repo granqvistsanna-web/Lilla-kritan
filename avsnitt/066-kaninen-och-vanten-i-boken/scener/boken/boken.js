@@ -14,6 +14,9 @@ const ease5=u=>(u=Math.max(0,Math.min(1,u)),u*u*u*(u*(u*6-15)+10));
 const e=(t,a,b)=>ease5((t-a)/(b-a)),gate=(t,a,b)=>bump(a,b,t,0.28);
 const L=await v2rigg('kaninen-kanel'), FOT=L.FOTTER||947, G=L.figur(512,FOT,1,$('figurer'));
 const A=L.ARMROR, E=FH/(FOT-31);
+// Smalare sittställning; båda stövlarna har egna ankare på sitsen.
+const SITT_BEN={benFram:1,ben:[4,4],benY:[-28,-28]};
+const STOVLAR=[{n:'l',sula:[357,991],x:-0.045},{n:'r',sula:[684,982],x:0.052}];
 
 // Plaggen läggs på egna armgrupper som i 039. Den låsta riggen ändras inte.
 for(const img of [...G.querySelectorAll('image.arm-l,image.arm-l2,image.arm-r,image.arm-r2')]){
@@ -119,7 +122,7 @@ function rawPose(t){const n=+rad(t).id||76;let f=faceAt(t),p={...L.POSE0,armar:[
   for(const [a,b,x,y,walk] of paths)if(walk&&t>a&&t<b){const dist=Math.abs(y[0]-x[0]),u=e(t,a,b),phase=u*dist/0.055;
     const fp=L.steg(phase,Math.min(1,gate(t,a,b)*1.4),Math.sign(y[0]-x[0]));f=L.blanda(fp[0],faceAt(t),0.95);p=fp[1];}
   const sitting=(t>s(14)&&t<s(19))||t>sitFika;
-  if(sitting){const k=t<s(19)?e(t,s(14),s(14)+1.0):e(t,sitFika-0.6,sitFika);p=L.blandaPose(p,{...p,...L.POSER.sitter,benFram:1,ben:[20,20],benY:[-28,-28]},k);}
+  if(sitting){const k=t<s(19)?e(t,s(14),s(14)+1.0):e(t,sitFika-0.6,sitFika);p=L.blandaPose(p,{...p,...L.POSER.sitter,...SITT_BEN},k);}
   if(n>=19&&n<=23){p.rikt=0.3;f.titt=[16,4];}
   if(n>=24&&n<=28){f={...f,titt:[18,-10]};p.rikt=0.35;}
   if(n>=29&&n<=33){[f,p]=A.peka(f,p,[980,190],gate(t,s(29),s(32)+0.2),{hand:'r'});}
@@ -133,7 +136,7 @@ function rawPose(t){const n=+rad(t).id||76;let f=faceAt(t),p={...L.POSE0,armar:[
     p.fram=[1,1];p.armar=[-124,-124];p.klapp=70;p.armY=40;
     if(n===60){f={...f,mun:[6,7,0,468],streck:0,titt:[-4,10]};p.sakMun=0.5*gate(t,s(60),s(61));}
     if(n===61){const q=L.ataDel('dricka',t-s(61),5.2);f=q[0];p={...p,...q[1]};}
-    p={...p,...L.POSER.sitter,benFram:1,ben:[20,20],benY:[-28,-28],hall:p.hall,fram:p.fram,armar:p.armar,hand:1};
+    p={...p,...L.POSER.sitter,...SITT_BEN,hall:p.hall,fram:p.fram,armar:p.armar,hand:1};
     p.armar=[p.armar[0],-124];p.fram=[p.fram[0],1];
   }
   if(n===64||n===65||n===67)f={...f,titt:[16,-8]};
@@ -173,11 +176,16 @@ async function bildruta(t){
   kanin.rotation.z=sitter&&t<rideB?backeLutning(pp.x):0;
   const [f,p]=pose(t);L.rita(G,f,p);
   if(sitter&&t<STANG){
-    // Stövelsulorna ligger på sitsens verkliga ovansida, inte på ett fristående skärmläge.
-    p.benY=[...(p.benY||[0,0])];const k=t<s(19)?e(t,s(14),s(14)+1.2):e(t,sitFika-0.4,sitFika);
-    [['l',357,991],['r',684,982]].forEach(([n,x,y],i)=>{const el=G.querySelector('.stovel-'+n),mt=DOMMatrix.fromMatrix(G.getCTM()).inverse().multiply(DOMMatrix.fromMatrix(el.getCTM())),q=mt.transformPoint(new DOMPoint(x,y)),foot=fig2varld([q.x,q.y]);
-      PULKA.m.updateMatrixWorld(true);const local=PULKA.m.worldToLocal(foot.clone()),target=PULKA.m.localToWorld(v3(local.x,U.SITS.y+0.001,local.z));p.benY[i]-=(target.y-foot.y)/(E*Math.cos(kanin.rotation.z))*k;});
-    L.rita(G,f,p);
+    // Scenlokal kontakt: hela byxbenet följer stöveln. Riggens original är orört.
+    const k=t<s(19)?e(t,s(14),s(14)+1.2):e(t,sitFika-0.4,sitFika);
+    PULKA.m.updateMatrixWorld(true);kanin.updateMatrixWorld(true);
+    for(const {n,sula,x} of STOVLAR){
+      const target=kanin.worldToLocal(PULKA.m.localToWorld(v3(U.SITS.x+x,U.SITS.y+0.001,0.025))),rigTarget=new DOMPoint(512+target.x/E,FOT-target.y/E);
+      for(const leg of G.querySelectorAll('.leg-'+n)){
+        const parent=DOMMatrix.fromMatrix(leg.parentElement.getCTM()).inverse(),toParent=parent.multiply(DOMMatrix.fromMatrix(G.getCTM())),goal=toParent.transformPoint(rigTarget),foot=parent.multiply(DOMMatrix.fromMatrix(leg.getCTM())).transformPoint(new DOMPoint(...sula));
+        leg.setAttribute('transform',`translate(${(goal.x-foot.x)*k} ${(goal.y-foot.y)*k}) ${leg.getAttribute('transform')}`);
+      }
+    }
   }
   const lost=t>=lose&&t<restored;G.querySelectorAll('.vante-r').forEach(el=>el.setAttribute('display',lost?'none':'inline'));
   const cupHeld=t>=cupIn&&t<cupDown;
@@ -201,9 +209,9 @@ async function bildruta(t){
   let ov=KR.rita(t);if(t>=m(27)&&t<m(27)+1.1)ov+=KR.glimt(t,m(27),KVIST,45,3);
   $('ov').innerHTML=ov;DOF.komp.render();
   const sulor=[];
-  if(sitter&&t<STANG)for(const [n,x,y] of [['l',357,991],['r',684,982]]){
-    const el=G.querySelector('.stovel-'+n),mt=DOMMatrix.fromMatrix(G.getCTM()).inverse().multiply(DOMMatrix.fromMatrix(el.getCTM())),q=mt.transformPoint(new DOMPoint(x,y)),foot=fig2varld([q.x,q.y]);
-    PULKA.m.updateMatrixWorld(true);const local=PULKA.m.worldToLocal(foot.clone());sulor.push({fot:n,fel:local.y-U.SITS.y-0.001});
+  if(sitter&&t<STANG)for(const {n,sula,x} of STOVLAR){
+    const el=G.querySelector('.stovel-'+n),mt=DOMMatrix.fromMatrix(G.getCTM()).inverse().multiply(DOMMatrix.fromMatrix(el.getCTM())),q=mt.transformPoint(new DOMPoint(...sula)),foot=fig2varld([q.x,q.y]);
+    PULKA.m.updateMatrixWorld(true);const local=PULKA.m.worldToLocal(foot.clone());sulor.push({fot:n,fel:local.y-U.SITS.y-0.001,sidfel:local.x-U.SITS.x-x});
   }
   window.KONTAKT={t,rad:rad(t).id,fot:kanin.position.toArray(),pulka:pp.toArray(),tass:h.toArray(),kvist:KVIST.toArray(),avstand:h.distanceTo(KVIST),sulor,
     uttryck:{ogon:f.ogonS,mun:f.mun,bryn:f.bryn,kawaii:f.kawaii,glad:f.glad}};
