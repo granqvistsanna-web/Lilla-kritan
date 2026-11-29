@@ -2267,5 +2267,13 @@
   "file": "produktion/youtube/pussel/pussel-mix-6b.mp4",
   "status": "granska",
   "name": "Pussel Mix 6b: vattenkannan, glassen, vanten"
+ },
+ "ABC-g3": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-g3-1129-0929.mp4",
+  "duration": 276.9,
+  "rendered": "2026-11-29 09:30 (första förhandsvisningen)",
+  "file": "produktion/youtube/alfabet/abc-g-recept-3/abc-g-recept-3.mp4",
+  "status": "granska",
+  "name": "Kritans ABC G (recept 3) – grisen vill hoppa"
  }
 }
