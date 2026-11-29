@@ -12957,9 +12957,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): du godkände 27/11 09:37, men filmen är omrenderad 11-27 16:00. Titta igen, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795940446773
  },
  "attgora-059-1": {
   "ep": "059",
@@ -13009,9 +13010,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): du godkände 27/11 21:52, men filmen är omrenderad 11-28 11:27. Titta igen, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795940446773
  },
  "attgora-062-1": {
   "ep": "062",
@@ -13019,9 +13021,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): nya förhandsvisningen 28/11. Din anteckning vid 2:33 gäller renderingen 27/11: kolla grodan.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795940446773
  },
  "attgora-062-2": {
   "ep": "062",
@@ -13059,9 +13062,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): slutrenderingen 28/11.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1795940446773
  },
  "attgora-055-2": {
   "ep": "055",
