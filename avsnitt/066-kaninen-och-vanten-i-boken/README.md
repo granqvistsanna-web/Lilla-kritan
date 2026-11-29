@@ -10,11 +10,11 @@ Lokalt rörelseprov · uppdaterat 2026-11-29. Inte en slutgodkänd film.
 - **Kläder:** pannbandet från 064 och overall, rosa vantar samt stövlar från 039. Den låsta riggen ändras inte.
 - **Förgrund:** låga snödrivor och snötäckta stenar, utanför åkvägen. Lätt, glest snöfall.
 - **Bildkontroll:** stillbilder från entré, pulkåkning, vanten, pallen, drickandet och fågelns fika. Första ljudsatta rörelseutdraget: `scener/boken/boken-60-71.mp4` (gitignorerat).
-- **Arbetslängd:** cirka 4:43 för hela bokscenen med Sannas längre manus, föreslagen luft och ritpauser. Prenumerera-kort och outro ingår inte.
+- **Arbetslängd:** cirka 3:37 för hela bokscenen, jämfört med 4:43 i första testet. Alla 75 repliker finns kvar. Prenumerera-kort och outro ingår inte.
 
-## Återstår före en hel förhandsvisning
+## Återstår före slutgodkännande
 
-Vantens kontakt från kvisten till tassen, koppens tvåhandsgrepp, arm- och klädlagren, kamerans utsnitt samt de sista rörelserna behöver fortsatt puts och Sannas granskning. Ingen hel film har renderats eller publicerats.
+Vantens kontakt från kvisten till tassen, koppens tvåhandsgrepp, arm- och klädlagren samt de sista rörelserna behöver fortsatt puts och Sannas granskning. Första hela testet är renderat och sparat i `scener/boken/aldre/boken-runda1.mp4`. Ingen film har publicerats.
 
 ## Filer och kommandon
 
@@ -32,3 +32,9 @@ node avsnitt/066-kaninen-och-vanten-i-boken/scener/render.mjs avsnitt/066-kanine
 Kaninen sitter nu över sitsens uppmätta mitt, lutar med pulkan och har stövelsulorna förankrade mot sitsens ovansida. Nakna fötter bakom stövlarna är dolda. Fler mindre bakgrundsträd är förankrade i den snöiga åsen; en låg gul sol står över den. Den gamla plana rampfronten är ersatt av en rundad snöterräng med mjuka kanter runt hela foten.
 
 På Sannas uttryckliga begäran startas en hel testrender i 960 × 540, 15 fps, med ljud. `kod/starta-testrender.py` väntar först på datorns övriga bokrenderingar och kör sedan `render-delat.mjs --snabb --bitar 4 --samtidigt 2`. Aktuellt läge finns i `prov/testrender-status.json`, renderloggen i `prov/testrender.log`, den färdiga testfilmen i `scener/boken/boken.mp4`. Runtimefilerna är gitignorerade. Ingen slutrendering eller publicering är beställd.
+
+## Runda 2 – tempo och uttryck
+
+Kortare väntetider ger 216,75 sekunder totalt. Pulkåkningen tar 4,6 sekunder med 0,85 sekunders förberedelse, mjuk acceleration och inbromsning. Backen är ungefär 60 procent högre. Ansiktsuttryck följer berättelsens händelser med 48 uttrycksköer; glada ögon hålls öppna. Avskedsbilden mot trädet har fått ett tydligare utsnitt.
+
+Stillbilder från start, åk, vanttapp, pall och fika har granskats. `node avsnitt/066-kaninen-och-vanten-i-boken/kod/qa-motion.mjs` kontrollerar ljudreferenser, webbläsarfel, determinism, stövelkontakt och rörelsens start/stopp. Resultatet i `prov/qa-runda2.json` är godkänt: inga webbläsarfel, inga saknade ljud och högst 0,000293 scenenheters avvikelse mellan stövelsula och sits. Den nya hela testfilmens bild och ljud återstår att granska när renderingen är klar.

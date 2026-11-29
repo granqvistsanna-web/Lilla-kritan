@@ -2,12 +2,12 @@
 // Ingen plan rampfront: höjden går mjukt till noll runt hela foten.
 import * as THREE from 'three';
 import { duk,kritYta,tex,SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
-export const XLEFT=-1.64,X0=-0.98,X1=-0.10,Z=0.35,DJUP=0.88,H=0.205,BUMP_X=-0.34;
+export const XLEFT=-1.64,X0=-0.98,X1=-0.10,Z=0.35,DJUP=0.88,H=0.33,BUMP_X=-0.23;
 const ease=u=>(u=Math.max(0,Math.min(1,u)),u*u*(3-2*u));
 export function backeY(x){
   const base=x<X0?H*ease((x-XLEFT)/(X0-XLEFT)):H*(1-ease((x-X0)/(-0.22-X0)));
-  const b=Math.max(0,1-Math.abs((x-BUMP_X)/0.13));
-  return base+0.020*(0.5-0.5*Math.cos(Math.PI*b));
+  const b=Math.max(0,1-Math.abs((x-BUMP_X)/0.10));
+  return base+0.026*(0.5-0.5*Math.cos(Math.PI*b));
 }
 export function ytaY(x,z=0){const cross=Math.max(0,Math.cos(Math.PI*z/DJUP));return backeY(x)*cross*cross;}
 export function backeLutning(x){const d=0.005;return Math.atan2(backeY(x+d)-backeY(x-d),2*d);}
