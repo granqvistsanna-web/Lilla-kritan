@@ -14141,9 +14141,10 @@
   "sec": 247,
   "tags": [],
   "note": "better transition to ending, mayeb like nu ör det dags att säga hejdå",
-  "fixed": false,
+  "fixed": true,
   "at": 1795937548628,
-  "render": "2026-11-29 08:29 (Malins fem nya repliker vid äggen och fågelmamman, 4:45)"
+  "render": "2026-11-29 08:29 (Malins fem nya repliker vid äggen och fågelmamman, 4:45)",
+  "fixedAt": 1795940003489
  },
  "ocw938yav8mx1iux52": {
   "ep": "065",
@@ -14151,8 +14152,9 @@
   "sec": 229,
   "tags": [],
   "note": "more motion from mama bird or no mama in this shot",
-  "fixed": false,
+  "fixed": true,
   "at": 1795937569094,
-  "render": "2026-11-29 08:29 (Malins fem nya repliker vid äggen och fågelmamman, 4:45)"
+  "render": "2026-11-29 08:29 (Malins fem nya repliker vid äggen och fågelmamman, 4:45)",
+  "fixedAt": 1795940003489
  }
 }
