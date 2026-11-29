@@ -163,37 +163,57 @@ Ett, två, tre små ägg.
 På våren lägger fåglarna ägg.
 
 42
-00:03:33,410 --> 00:03:36,550
-En fågel … två fåglar … tre fåglar!
+00:03:27,110 --> 00:03:29,060
+Titta, äggen rör sig!
 
 43
-00:03:47,750 --> 00:03:50,330
-Nu får den lilla fågeln också. Mums!
+00:03:29,560 --> 00:03:31,850
+Knack, knack … ett litet hål!
 
 44
-00:03:52,250 --> 00:03:54,290
-Var det en fin vårdag, musen?
+00:03:36,910 --> 00:03:40,050
+En fågel … två fåglar … tre fåglar!
 
 45
-00:03:55,890 --> 00:03:57,270
-Ja, det tycker jag!
+00:03:45,150 --> 00:03:47,000
+Tre små fågelungar!
 
 46
-00:03:59,570 --> 00:04:00,700
-Hej då, musen!
+00:03:48,250 --> 00:03:49,350
+De är hungriga.
 
 47
-00:04:03,200 --> 00:04:04,340
-Hej då, blommorna!
+00:03:56,700 --> 00:03:57,890
+Mamman har mat.
 
 48
-00:04:06,240 --> 00:04:09,910
-Hej då, fjärilen! Hej då, nyckelpigan!
+00:04:01,050 --> 00:04:03,630
+Nu får den lilla fågeln också. Mums!
 
 49
-00:04:11,810 --> 00:04:13,370
-Hej då, fågelboet!
+00:04:05,550 --> 00:04:07,590
+Var det en fin vårdag, musen?
 
 50
-00:04:15,470 --> 00:04:19,370
+00:04:09,190 --> 00:04:10,570
+Ja, det tycker jag!
+
+51
+00:04:12,870 --> 00:04:14,000
+Hej då, musen!
+
+52
+00:04:16,500 --> 00:04:17,640
+Hej då, blommorna!
+
+53
+00:04:19,540 --> 00:04:23,210
+Hej då, fjärilen! Hej då, nyckelpigan!
+
+54
+00:04:25,110 --> 00:04:26,670
+Hej då, fågelboet!
+
+55
+00:04:28,770 --> 00:04:32,670
 Hej då! Vi ses snart!

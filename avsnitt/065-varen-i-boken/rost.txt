@@ -46,3 +46,8 @@
 46-hej-da-fjarilen  [warmly] Hej då, fjärilen! Hej då, nyckelpigan!
 47-hej-da-fagelboet  [warmly] Hej då, fågelboet!
 48-vi-ses-snart  [warmly] Hej då! Vi ses snart! [giggles]
+49-aggen-ror-sig  [curious] Titta, äggen rör sig!
+50-ett-litet-hal  [curious] Knack, knack … ett litet hål!
+51-tre-sma-fagelungar  [delighted] Tre små fågelungar!
+52-de-ar-hungriga  [warm] De är hungriga.
+53-mamman-har-mat  [happy] Mamman har mat.

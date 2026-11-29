@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 065 Våren i boken
 
-Kanal: **lilla kritan**. Fil: `film/avsnitt-065.mp4` (ca 4:31, scenen och prenumerera-kortet sist, ingen logga). Undertexter: `film/avsnitt-065.sv.srt` (Malins exakta repliker, tider från scenens radtider). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans bok, "Vår", musen och vattenkannan). Ställ in **Ja, det är gjort för barn**.
+Kanal: **lilla kritan**. Fil: `film/avsnitt-065.mp4` (ca 4:45, scenen och prenumerera-kortet sist, ingen logga). Undertexter: `film/avsnitt-065.sv.srt` (Malins exakta repliker, tider från scenens radtider). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans bok, "Vår", musen och vattenkannan). Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång, berättad i den uppfällbara boken (Kritans bok, som 062–064): Malin berättar och musen svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
@@ -33,9 +33,9 @@ En bilderbok i vaxkrita för de minsta, ungefär 1–3 år. Berättaren pratar m
 2:39 Ser du några små djur?
 2:54 Fjärilen sitter på huvudet
 3:05 Titta upp i trädet – ett fågelbo!
-3:26 Titta, äggen kläcks!
-3:42 Mamman matar ungarna
-3:52 En fin vårdag – hej då!
+3:26 Titta, äggen rör sig!
+3:54 Mamman matar ungarna
+4:05 En fin vårdag – hej då!
 
 Lilla Kritan är tecknade sånger och berättelser i vaxkrita för små barn: en sak i taget och mycket upprepning.
 

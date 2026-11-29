@@ -115,9 +115,11 @@ Lilla Kritans logotyp 1 s, sedan skrivbordet med den stängda gröna boken. Inge
 | 24b | Närmare, boet glimtar på sitt ord. Musen `kawaii` | Ett fågelbo! | `glimt`, `mus-fortjust` |
 | 24c | Närbild på boet, äggen glimtar ett i taget | Ett, två, tre små ägg. | `glimt` ×3 svagt |
 | 24d | Samma, en fågel piper svagt i trädet | På våren lägger fåglarna ägg. | `fagel-pip` svagt, mysigt pip |
-| 24e | Närbild på boet, kameran glider närmare. Äggen vickar, spricker och kläcks ett i taget (Sanna 28/11). Ungarna ser ut mot oss och på varandra. Mamman flyger iväg | En fågel … två fåglar … tre fåglar! *(lånad ur 043)* | `knack`, `knaster`, `pop`, `fagelunge-pip`, `vingflax` |
+| 24e | Närbild på boet, kameran glider närmare. Alla tre äggen vickar på *"rör sig"*. Det vänstra spricker på *"Knack, knack"* och öppnar sig på *"litet hål"*, sedan mitten och höger (Sanna 28/11). Ungarna är rosa i tre nyanser, ser ut mot oss och på varandra | Titta, äggen rör sig! · Knack, knack … ett litet hål! · En fågel … två fåglar … tre fåglar! *(den sista lånad ur 043)* | `knack`, `knaster`, `pop`, `fagelunge-pip` |
 | 24f | Musen närbild, överraskad och sedan glad | – | `mus-fortjust` |
-| 24g | Boet: mamman kommer med tre maskar och matar ungarna, en i taget (Sanna 28/11) | Nu får den lilla fågeln också. Mums! *(lånad ur 043)* | `vingflax`, `slurp`, `fagelunge-pip` |
+| 24f2 | Boet: ungarna blir glada alla tre. Mittens skalhatt tippar av, de gapar och piper. Mamman flyger iväg | Tre små fågelungar! · De är hungriga. | `fagelunge-pip`, `vingflax` |
+| 24f3 | Musen närbild, tittar nyfiket efter mamman | – | `mus-nyfiken` |
+| 24g | Boet: mamman kommer med tre maskar och matar ungarna, en i taget (Sanna 28/11) | Mamman har mat. · Nu får den lilla fågeln också. Mums! *(den sista lånad ur 043)* | `vingflax`, `slurp`, `fagelunge-pip` |
 | 25 ✱ | Närbild, musen tittar på oss | Var det en fin vårdag, musen? *(paus: glatt pip, nick)* Ja, det tycker jag! | `mus-suck` (mysig) |
 | 26 | Halvbild, musen vinkar (armen bakom kroppen) | Hej då, musen! | `mus-hejda` |
 | 26b | Rabatten, tulpanerna vajar och glimtar på sitt ord | Hej då, blommorna! | `glimt` |
@@ -186,6 +188,8 @@ Malin – Professional Swedish Narration, Eleven v3, stability 0,5, similarity 0
 ```
 
 *"Vattna, vattna … upp!"* läses tre gånger i blocket, så att det finns tre tagningar att välja bland. Ord som mäts per tagning med whisper: *"upp"* i 22, 24 och 29 (blomman reser sig), *"En!"*, *"Två!"*, *"Tre!"* i 23, 25, 30 och *"en, två, tre"* i 31 och 40 (siffrorna och äggen glimtar), *"tulpan"* i 06, *"fågelbo"* i 39, *"fjäril"* i 34 och *"nyckelpiga"* i 35 (glimt på ordet).
+
+**Fågelungarna (Sannas v4-tagning 2026-11-29, original i `produktion/ljud-original/roster/065/malin-fagelungarna-v4.mp3`):** 49 1,95 · 50 2,29 · 51 1,85 · 52 1,10 · 53 1,19 s. 54 och 55 i `ROST` är 043:s tagningar.
 
 **Tagning 1 (Sanna 2026-11-27), längder efter normalisering (blir `ROST` i `rader.mjs`):** 01 1,43 · 02 2,16 · 03 3,07 · 04 1,07 · 05 3,18 · 06 1,58 · 07 2,51 · 08 1,91 · 09 1,32 · 10 1,49 · 11 2,25 · 12 1,54 · 13 3,18 · 14 1,84 · 15 2,50 · 16 3,46 · 17 1,04 · 18 2,38 · 19 2,79 · 20 1,40 · 21 1,33 · 22 3,01 · 23 2,23 · 24 3,11 · 25 2,14 · 26 2,11 · 27 1,65 · 28 1,54 · 29 3,10 · 30 2,06 · 31 5,44 · 32 2,97 · 33 2,14 · 34 1,07 · 35 3,81 · 36 2,29 · 37 2,03 · 38 2,79 · 39 1,27 · 40 3,06 · 41 1,98 · 42 2,04 · 43 1,38 · 44 1,13 · 45 1,14 · 46 3,67 · 47 1,56 · 48 3,90 s
 

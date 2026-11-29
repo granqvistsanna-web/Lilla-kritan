@@ -57,6 +57,12 @@ export const ROST = [
   ['46-hej-da-fjarilen', 3.67, 'Hej då, fjärilen! Hej då, nyckelpigan!'],
   ['47-hej-da-fagelboet', 1.56, 'Hej då, fågelboet!'],
   ['48-vi-ses-snart', 3.90, 'Hej då! Vi ses snart!'],
+  // äggen kläcks, ungarna och mamman (Sannas v4-tagning 29/11)
+  ['49-aggen-ror-sig', 1.95, 'Titta, äggen rör sig!'],
+  ['50-ett-litet-hal', 2.29, 'Knack, knack … ett litet hål!'],
+  ['51-tre-sma-fagelungar', 1.85, 'Tre små fågelungar!'],
+  ['52-de-ar-hungriga', 1.10, 'De är hungriga.'],
+  ['53-mamman-har-mat', 1.19, 'Mamman har mat.'],
   // ur 043 (Malins färdiga tagningar, samma röst): räknar ungarna och mammans mask (Sanna 28/11 3:24 och 3:32)
   ['19-en-tva-tre-faglar', 3.14, 'En fågel … två fåglar … tre fåglar!'],
   ['20-lilla-fageln-ocksa', 2.58, 'Nu får den lilla fågeln också. Mums!'],
@@ -172,12 +178,16 @@ export const RADER = [
     bild: 'En fågel piper svagt i trädet', ljudtext: 'fågel-pip svagt, mus-pratar (mysigt)', s: {} },
 
   // Sanna 28/11 3:24 "eggs hatch and small bird babies pop out", 3:32 "mother bird might feed baby birds worm"
-  { id: '24e', d: 0.5 + 7.0 + L(49) + 1.6, plats: 'Boet, nära', malin: [[49, 7.2]], ljud: [['glimt/glimt-1', 7.2, 0.4], ['glimt/glimt-2', 8.25, 0.4], ['glimt/glimt-1', 9.3, 0.4], ['vingflax/vingflax-2', 11.4]],
-    bild: 'Äggen kläcks, ett i taget från vänster: det vickar, en spricka växer fram, och en liten röd fågelunge kommer upp med den övre skalhalvan som hatt. Den lilla mössan tippar av, mittens unge behåller sin. Ungarna tittar på varandra och på oss, och Malin räknar dem. Sist flyger mamman iväg efter mat', ljudtext: 'knack lågt, knaster, pop, ungarnas pip, vingflax', s: { vy: 'bo-ungar' } },
+  { id: '24e', d: 10.7 + L(54) + 0.7, plats: 'Boet, nära', malin: [[49, 0.9], [50, 3.35], [54, 10.7]], ljud: [['glimt/glimt-1', 10.7, 0.4], ['glimt/glimt-2', 11.75, 0.4], ['glimt/glimt-1', 12.8, 0.4]],
+    bild: 'Alla tre äggen vickar på "rör sig". Det vänstra spricker på "Knack, knack" och öppnar sig på "ett litet hål", sedan mitten och höger. Ungarna är rosa, i lite olika nyanser, och kommer upp med den övre skalhalvan som hatt. De tittar på varandra och på oss, och Malin räknar dem', ljudtext: 'knack lågt, knaster, pop, ungarnas pip', s: { vy: 'bo-ungar' } },
   { id: '24f', d: 2.0, plats: 'Musen, närbild', ljud: [M('mus-fortjust-2', 0.5)],
     bild: 'Musen tittar upp mot boet, överraskad och sedan kawaii', ljudtext: 'mus-fortjust', s: { vy: 'nara' } },
-  { id: '24g', d: 8.6, plats: 'Boet, nära', malin: [[50, 5.3]], ljud: [['vingflax/vingflax-1', 0.3], ['slurp/slurp-6', 2.95], ['slurp/slurp-5', 4.6], ['slurp/slurp-6', 6.95]],
-    bild: 'Mamman kommer tillbaka med tre små maskar i näbben, landar på boets kant och matar ungarna, en i taget (hon skuttar fram längs kanten). Ungarna gapar, sväljer och blir glada', ljudtext: 'vingflax, slurp lågt, ungarnas pip', s: { vy: 'bo-ungar' } },
+  { id: '24f2', d: 6.2, plats: 'Boet, nära', malin: [[51, 0.4], [52, 3.5]], ljud: [['vingflax/vingflax-2', 4.7]],
+    bild: 'Alla tre ungarna blir glada på "Tre små fågelungar!". Mittens skalhatt tippar av, de gapar och piper efter mat. Malin: De är hungriga. Mamman flyger iväg', ljudtext: 'ungarnas pip, vingflax', s: { vy: 'bo-ungar' } },
+  { id: '24f3', d: 2.0, plats: 'Musen, närbild', ljud: [M('mus-nyfiken-2', 0.5)],
+    bild: 'Musen tittar nyfiket efter mamman', ljudtext: 'mus-nyfiken', s: { vy: 'nara' } },
+  { id: '24g', d: 9.4, plats: 'Boet, nära', malin: [[53, 1.75], [55, 6.1]], ljud: [['vingflax/vingflax-1', 0.3], ['slurp/slurp-6', 3.75], ['slurp/slurp-5', 5.4], ['slurp/slurp-6', 7.75]],
+    bild: 'Mamman kommer tillbaka med tre små maskar i näbben och landar på boets kant. Malin: Mamman har mat. Hon matar ungarna, en i taget (hon skuttar fram längs kanten). Ungarna gapar, sväljer och blir glada', ljudtext: 'vingflax, slurp lågt, ungarnas pip', s: { vy: 'bo-ungar' } },
 
   // --- Hej då ---
   { id: '25', d: 0.2 + L(42) + SVAR + L(43) + 0.8, plats: 'Musen, närbild', malin: [[42, 0.2], [43, 0.2 + L(42) + SVAR]], ljud: [M('mus-suck-1', 0.2 + L(42) + 0.2)],
