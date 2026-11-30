@@ -15054,5 +15054,25 @@
   "fixed": false,
   "at": 1796055813434,
   "render": "2026-11-28 11:27 (slutrendering: tvättar tassarna (1:00) som 057, detalj på gnugg, gnugg, våta tassar)"
+ },
+ "eouqzfbtr4mx388huy": {
+  "ep": "064",
+  "time": "0:24",
+  "sec": 24,
+  "tags": [],
+  "note": "stenarna flyger i luften innan snön faller. fixa till, de kanske kan dyka upp senare",
+  "fixed": false,
+  "at": 1796040659050,
+  "render": "2026-11-30 10:03 (30/11: dina 7 nya punkter är gjorda. 5:18. Förhandsvisning 540p.)"
+ },
+ "bm2ud43k5cmx3gu188": {
+  "ep": "064",
+  "time": "3:56",
+  "sec": 236,
+  "tags": [],
+  "note": "move camera up a bit",
+  "fixed": false,
+  "at": 1796055100856,
+  "render": "2026-11-30 10:03 (30/11: dina 7 nya punkter är gjorda. 5:18. Förhandsvisning 540p.)"
  }
 }
