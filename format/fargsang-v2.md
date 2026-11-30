@@ -7,7 +7,7 @@ Förlagan är 013 Röda sången (2026-11-09, Sanna: *"im happy with the end resu
 ## Det viktigaste
 
 1. **Formen först, sedan sången, sedan bilden.** Alla fyra byggdes om när sången byttes (007, 013, 011 och 019 fick 4–8 tagningar var). Bygg inga scener förrän tagningen är vald.
-2. **Barnet är framme vid refrängen fort och får samma bild varje gång.** 013 är kortast, har minst ord och upprepar mest.
+2. **Barnet är framme vid refrängen fort och får samma bild varje gång.** 013 är kortast och har minst ord, färst olika ord och störst andel färgord.
 3. **En krock, en lösning:** figuren har en annan färg än avsnittet, och bakgrunden har motfärgen (Sanna 2026-11-30 om figuren; motfärgen är *förslag*). Bara det vi letar efter har färgen.
 4. **Det som sjungs syns på ordet**, nära nog att läsas i en telefon.
 5. **Klipp inom platsen, moln eller svep mellan platser.** 8–14 hårda klipp per minut (Sanna 2026-11-30), få zoomar.
@@ -35,16 +35,16 @@ Max 3 figurer och 2 platser gäller. Discot och refrängplatsen är medvetna und
 
 | | 013 | 007 v2 | 019 | 011 |
 |---|---|---|---|---|
-| Ord i sången *(mätt på `rader`)* | **140** | 268 | 206 | 298 |
-| Olika ord | **39** | 81 | 75 | 82 |
-| Ord i en fyraordsfras som kommer igen | **66 %** | 63 % | 26 % | 55 % |
-| Andel färgord (röd, röda, rött …) | **27 %** | 15 % | 17 % | 17 % |
+| Ord i sången utan ekon *(mätt på `rader`)* | **132** | 213 | 148 | 192 |
+| Olika ord | **39** | 71 | 62 | 63 |
+| Ord i en fyraordsfras som kommer igen | 64 % | **67 %** | 25 % | 64 % |
+| Andel färgord (röd, röda, rött …) | **25 %** | 16 % | 23 % | 18 % |
 | Huvudkrok | Röd, röd brandbil! | Brunt är den godaste färgen! (Mums!) | Rosa, rosa, min favoritfärg | Gul är den gladaste färgen! (Ha-ha!) |
 
 - **3–4 ord per rad**, samma melodi i varje refräng, och svaret i parentesen är ett ord eller ett ljudord ur raden. I nya sånger upprepar kören ord, inga sjungna läten; ljuden läggs i klippet (Sanna, 030).
 - **Färgordet bär kroken**: en fras på 2–5 ord som går att ropa. Den kommer i början eller slutet av refrängen, alltid på samma ställe.
 - **"Vad är rött? … En ballong!"** (fråga, svar, gest, eko) är den del barnet kan vara med i först. 013 och 011 har den. Minst tre saker, helst en överraskning i sista frågan (011: lejonets egen svans).
-- **Högst ca 200 ord** (Sanna 2026-11-30). Fram tills Sanna sagt något annat räknas alla sjungna ord, också ekona. Sikta också på högst ca 50 olika ord och minst 60 % upprepning *(förslag; referenserna i `regelbok.md` ligger på 73–100 %)*.
+- **Högst ca 200 ord** (Sanna 2026-11-30). Ekona (det som står inom parentes) räknas inte. Sikta också på högst ca 50 olika ord och minst 60 % upprepning *(förslag; referenserna i `regelbok.md` ligger på 73–100 %)*.
 - **Be Suno om:** inget långt förspel (019 hade 14 s, 007 17 s där bilden fick hitta på något), en riktig tyst takt efter frågan (011 bad om två takter och fick ca 1 s), ett mellanspel på högst 8–16 takter, samma refräng, slutet utan lång svans. Takt 100–115 bpm (013 115, 019 105, 011 bad om 100).
 - **Läs tagningen med whisper ord för ord innan du ritar.** I 007 v2 missades en hel vers (0:16,8) som sjöngs under det vi trodde var ett instrumentalt intro.
 - Sången klipps aldrig. Finns inte platsen i tagningen, anpassa bilden eller gör en ny tagning.
@@ -245,17 +245,15 @@ ElevenLabs "Malin – Professional Swedish Narration", Eleven v4 (`eleven_v4`, S
 **Kopiera inte:** 019:s många platser och figurer, dess egen krita i ritintrot och de små bilderna på musen; 007:s rutschkana som klipps förbi; 013:s äppelmarsch utan utsnittsbyten; 011:s samma gula på figur och sak, och de tio sista sekunderna i samma helbild.
 
 **Beslutat (Sanna 2026-11-30, gäller nya avsnitt):**
-1. Högst ca 200 ord, och första refrängen inom 20 s från sångens start.
+1. Högst ca 200 ord utan ekon, och första refrängen inom 20 s från sångens start.
 2. Huvudfiguren har aldrig avsnittets färg.
 3. 8–14 hårda klipp per minut.
 4. Filmen högst ca 3:40.
 
-**Öppet:** räknas ekona in i de 200 orden? `rader`-tabellen ovan räknar de ekon som står utskrivna. I 013 hörs ekona knappt och är mest inte utskrivna (140 ord). Utan ekon: 013 132, 019 148, 011 192, 007 v2 213.
-
 ## Checklista för ett nytt avsnitt
 
 **Innan sången:** kroken (2–5 ord) · huvudfigur med annan färg än avsnittet · motfärg bakom · refrängplats med 3–5 handlingar · 4–6 saker att hitta · ett missöde och vem som löser det · max 3 figurer och 2 platser.
-**Sången:** ordtider med whisper · ingen vers missad · högst ca 200 ord · första refrängen inom 20 s · mellanspel 10–17 s · en tyst takt efter frågan.
+**Sången:** ordtider med whisper · ingen vers missad · högst ca 200 ord utan ekon · första refrängen inom 20 s · mellanspel 10–17 s · en tyst takt efter frågan.
 **Storyboard:** varje sjungen rad har en bild och en handling · saken på ordet · helbild högst 5 s still · 8–14 hårda klipp per minut · filmen högst ca 3:40 · två likadana rörelser på slaget.
 **QA:** bildparet runt varje klipp · klappet · figurernas storlek · ansiktet helt i bild · hjulen på marken · ritandet hörs · −14 LUFS · svart högst 1,5 s.
 **Kritan:** `kritan-ritar.js` i ritintrot, inga egna kritor (019 och 007 har kvar sina).
