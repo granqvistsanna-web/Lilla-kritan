@@ -15210,9 +15210,10 @@
   "sec": 192,
   "tags": [],
   "note": "more close crop",
-  "fixed": false,
+  "fixed": true,
   "at": 1796060499351,
-  "render": "2026-11-30 16:20 (Sannas 19 anteckningar rättade, musik, hela filmen)"
+  "render": "2026-11-30 16:20 (Sannas 19 anteckningar rättade, musik, hela filmen)",
+  "fixedAt": 1796062375009
  },
  "0qrp1nawj6mx3k1z9z": {
   "ep": "066",
@@ -15220,9 +15221,10 @@
   "sec": 180,
   "tags": [],
   "note": "take off vantar later when mug appear",
-  "fixed": false,
+  "fixed": true,
   "at": 1796060510423,
-  "render": "2026-11-30 16:20 (Sannas 19 anteckningar rättade, musik, hela filmen)"
+  "render": "2026-11-30 16:20 (Sannas 19 anteckningar rättade, musik, hela filmen)",
+  "fixedAt": 1796062375009
  },
  "dbaooqmwaqmx3k3tlb": {
   "ep": "066",
@@ -15230,8 +15232,9 @@
   "sec": 241,
   "tags": [],
   "note": "add vo something like vilken rolig vinterdag men nu får vi säge hejdå",
-  "fixed": false,
+  "fixed": true,
   "at": 1796060596367,
-  "render": "2026-11-30 16:20 (Sannas 19 anteckningar rättade, musik, hela filmen)"
+  "render": "2026-11-30 16:20 (Sannas 19 anteckningar rättade, musik, hela filmen)",
+  "fixedAt": 1796062375009
  }
 }
