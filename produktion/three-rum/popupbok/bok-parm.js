@@ -51,7 +51,7 @@ export function skrivbord(scen, kritor = [['#E2563F', 1.75, 0.55, 0.5], ['#F2C23
   for (let i = 0; i < 26; i++) { const y0 = slump() * 1024; x.lineWidth = 2 + slump() * 4; x.beginPath(); x.moveTo(0, y0);
     for (let u = 0; u <= 1024; u += 64) x.lineTo(u, y0 + Math.sin(u / 180 + i) * 8); x.stroke(); }
   const t = tex(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3);
-  const bord = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), mat(t)); bord.rotation.x = -Math.PI / 2; bord.receiveShadow = true; scen.add(bord);
+  const bord = new THREE.Mesh(new THREE.PlaneGeometry(14, 14, 28, 28), mat(t)); bord.rotation.x = -Math.PI / 2; bord.receiveShadow = true; scen.add(bord);
   for (const [farg, x, z, v] of kritor) {
     const g = new THREE.Group(), r = 0.032;
     const kropp = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.34, 24), mat(null, { color: farg }));
@@ -226,7 +226,8 @@ export async function skapaBok(scen, { farg = '#E8683A', figur = 'kritan', doodl
   const bak = skiva(farg); bok.add(bak);
   const kant = mat(tex(sidkanter())), yta = mat(tex(kritDuk(512, 512, PAPPER, 0.3)));
   for (const s of [-1, 1]) {
-    const blad = skugga(new THREE.Mesh(new THREE.BoxGeometry(1.2 * storlek, 0.045, 1.62 * storlek), [kant, kant, yta, kant, kant, kant]));
+    // delad i rutor: molnets swiftshader klipper stora trianglar fel när kameran går tätt över dem (065, vita rutor vid 8,80 s)
+    const blad = skugga(new THREE.Mesh(new THREE.BoxGeometry(1.2 * storlek, 0.045, 1.62 * storlek, 12, 1, 16), [kant, kant, yta, kant, kant, kant]));
     blad.position.set(s * 0.602 * storlek, T + 0.0225, 0); bok.add(blad);
   }
   // tygryggen: en rundad rygg i pärmens mörka ton, från bakpärmens undersida till framärmens ovansida

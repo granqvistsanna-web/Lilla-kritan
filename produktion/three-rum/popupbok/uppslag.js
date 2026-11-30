@@ -109,7 +109,7 @@ export function kortmotor(scen, insida, { kskugga: [rgb, a0, a1], paSkuggsida = 
     return k;
   }
   function platt(map, w, x, z, d = w * map.image.height / map.image.width, y = SIDA + 0.001) {   // ligger på sidan
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), urklipp(map)); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; scen.add(m); return m;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d, 24, 16), urklipp(map)); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; scen.add(m); return m;
   }
   function pa(map, h, x, upp, ut = 0.01, w = h * map.image.width / map.image.height, farg) {   // på pärmens insida (himlen, molnen)
     const m = skugga(new THREE.Mesh(new THREE.PlaneGeometry(w, h), paSkuggsida ? urklipp(map) : mat(map, { alphaTest: 0.5, alphaToCoverage: true, ...(farg && { color: farg }) })));

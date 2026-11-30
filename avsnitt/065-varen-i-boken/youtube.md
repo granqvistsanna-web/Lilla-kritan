@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 065 Våren i boken
 
-Kanal: **lilla kritan**. Fil: `film/avsnitt-065.mp4` (ca 4:45, scenen och prenumerera-kortet sist, ingen logga). Undertexter: `film/avsnitt-065.sv.srt` (Malins exakta repliker, tider från scenens radtider). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans bok, "Vår", musen och vattenkannan). Ställ in **Ja, det är gjort för barn**.
+Kanal: **lilla kritan**. Fil: `film/avsnitt-065.mp4` (4:51, scenen och prenumerera-kortet sist, ingen logga). Undertexter: `film/avsnitt-065.sv.srt` (Malins exakta repliker, tider från scenens radtider). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans bok, "Vår", musen, den röda tulpanen och vattenkannan). Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång, berättad i den uppfällbara boken (Kritans bok, som 062–064): Malin berättar och musen svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
