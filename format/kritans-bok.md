@@ -282,7 +282,7 @@ Det här syntes när de fyra förhandsvisningarna lades bredvid varandra. Pröva
 
 Som bilderboken: figurens ljudfamilj (8 känslor), `pop` när kort fälls upp, `prassel-tyg` när pärmen slås upp och igen, `landa-mjuk` när den stängs, `krita-ritar` som slinga medan kritan ritar, `glitter` och `tindra` när teckningen fylls i, `glimt` per sak som barnet hittar. **En matta under hela scenen** som hör till temat (062: `skogsljud` 0,3), Openverse först.
 
-**Musiken** (Sanna 2026-11-30: *"i want same for all"*, sommar, höst, vinter och vår): `assets/ljud/musik/kritans-bok.m4a` i introt (0–9,05 s, tonad 8,2–9,05, borta när kritan börjar rita) och i slutet (från ca 9 s innan boken slår igen, sista tonen när pärmen landar). Samma i alla böcker, aldrig under berättelsen. `film/satt-ihop.sh` lägger på den med `produktion/three-rum/popupbok/musik.sh` (räknar slutet ur scenens längd, sänker musiken under Malin). Ingen omrendering och ingen annan ny musik.
+**Musiken** (Sanna 2026-11-30: *"i want same for all"*, sommar, höst, vinter och vår): `assets/ljud/musik/kritans-bok.m4a` i introt (0–9,05 s, tonad 8,2–9,05, borta när kritan börjar rita) och i slutet (från ca 9 s innan boken slår igen, sista tonen när pärmen landar). Samma i alla böcker, aldrig under berättelsen. `film/satt-ihop.sh` lägger på den med `produktion/three-rum/popupbok/musik.sh` (räknar slutet ur scenens längd, sänker musiken under Malin, 3 dB extra sedan Sanna valde den lägre nivån 2026-11-30; musiken ligger då ca 20 dB under rösten). Ingen omrendering och ingen annan ny musik.
 
 ## 5. Den delade modulen
 
