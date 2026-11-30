@@ -4,19 +4,21 @@ och sist blir bilden levande (äpplet studsar, bilen kör en runda, kaninen skut
 
 Malins repliker hämtas ur assets/ljud/roster/pussel/<id>.m4a. Saknas en fil blir det tyst där (längden uppskattas)
 och repliken står som text nederst i bild, så att provet går att titta på innan rösterna är inspelade.
-Kör: python3 produktion/youtube/pussel/pussel-prov.py [filmnamn | pusselnamn ...] | --remsa namn ... | --rost   (rost.txt i samma mapp är listan till ElevenLabs)"""
-import os, math, random, subprocess
+Kör: python3 produktion/youtube/pussel/pussel-prov.py [filmnamn | pusselnamn ...] [--hd] | --remsa namn ... | --rost   (rost.txt i samma mapp är listan till ElevenLabs)"""
+import os, sys, math, random, subprocess
 from PIL import Image, ImageFilter, ImageDraw, ImageFont
 import numpy as np
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../..'))
 UT = os.path.dirname(os.path.abspath(__file__))
-W, H, FPS = 1280, 720, 30
+S = 1.5 if '--hd' in sys.argv else 1      # --hd: 1920×1080, samma mått × 1,5 (mixar, 2026-11-30). Alla pixelmått nedan är i 1280×720 och skalas med px()
+def px(v): return round(v * S)
+W, H, FPS = px(1280), px(720), 30
 SS = 2                                  # översampling för rena kanter
 PAPPER = (251, 247, 238)
-BRADA_W, BRADA_H = 600, 450             # bildytan
-MITT = (W // 2, H // 2 - 6)
-DJUP = 14                               # bitens tjocklek i px
+BRADA_W, BRADA_H = px(600), px(450)             # bildytan
+MITT = (W // 2, H // 2 - px(6))
+DJUP = px(14)                               # bitens tjocklek i px
 E = 'assets/ljud/effekter/'
 ROST = 'assets/ljud/roster/pussel/'
 
@@ -106,9 +108,9 @@ def gnistor(ram, cx, cy, rx, ry, age, n=14, seed=0, liten=False):
     e = ease(age / 0.7); a = int(255 * (1 - age / 0.7) ** 1.3)
     for i in range(n):
         v = 2 * math.pi * (i + rng.random() * 0.6) / n
-        ut = (50 if liten else 110) * e * (0.7 + 0.6 * rng.random())   # börjar på brickans kant och sprätter utåt
+        ut = S * (50 if liten else 110) * e * (0.7 + 0.6 * rng.random())   # börjar på brickans kant och sprätter utåt
         x, y = cx + (rx + ut) * math.cos(v), cy + (ry + ut) * math.sin(v)
-        st = (3 if liten else 5) + 3 * rng.random()
+        st = S * ((3 if liten else 5) + 3 * rng.random())
         col = rng.choice([(245, 197, 66), (240, 150, 80), (242, 160, 181), (140, 196, 232)])
         if i % 3 == 0:                                 # liten fyruddig stjärna
             d.polygon([(x, y - st * 1.8), (x + st * 0.5, y - st * 0.5), (x + st * 1.8, y), (x + st * 0.5, y + st * 0.5),
@@ -177,7 +179,7 @@ def bildyta(p):
     w, h = BRADA_W * SS, BRADA_H * SS
     yta = Image.new('RGBA', (w, h), p['bg'] + (255,))
     rng = np.random.default_rng(1)
-    korn = (rng.normal(0, 6, (h // 4, w // 4))).astype(np.int16)
+    korn = (rng.normal(0, 6, (h // px(4), w // px(4)))).astype(np.int16)
     korn = np.array(Image.fromarray(np.clip(korn + 128, 0, 255).astype(np.uint8)).resize((w, h), Image.BILINEAR)).astype(np.int16) - 128
     a = np.array(yta).astype(np.int16); a[:, :, :3] += korn[:, :, None]; yta = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
     tom = yta.copy()
@@ -190,7 +192,7 @@ def bildyta(p):
 
 
 def mjuk(mask_bool):
-    m = Image.fromarray((mask_bool * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7 * SS))
+    m = Image.fromarray((mask_bool * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7 * SS * S))
     return m.resize((m.width // SS, m.height // SS), Image.LANCZOS)
 
 
@@ -208,7 +210,7 @@ def bygg(p):
         bitar.append(dict(alfa=alfa.crop(bb), topp=topp.crop(bb), pos=(bb[0], bb[1])))
     for b in bitar:
         b['sprite_lyft'] = sprite(b, DJUP)
-        b['sprite_ligg'] = sprite(b, 4)
+        b['sprite_ligg'] = sprite(b, px(4))
     sak_s = sak.resize((sak.width // SS, sak.height // SS), Image.LANCZOS)
     sak_mitt = ((pos[0] + sak.width / 2) / SS, (pos[1] + sak.height / 2) / SS)
     return yta_s, tom.resize((w // SS, h // SS), Image.LANCZOS), sak_s, sak_mitt, bitar
@@ -216,7 +218,7 @@ def bygg(p):
 
 def sprite(b, djup):
     """Tjock bit: sidan (mörkare kopia staplad nedåt), toppen med fasad kant (ljus uppe till vänster, skugga nere till höger)."""
-    pad = djup + 4
+    pad = djup + px(4)
     tw, th = b['topp'].size
     ut = Image.new('RGBA', (tw + 2 * pad, th + 2 * pad))
     a = np.array(b['alfa']).astype(np.float32) / 255
@@ -228,10 +230,10 @@ def sprite(b, djup):
     # mörk kontur längs sidans nederkant
     # fasning på toppen
     ab = Image.fromarray((a * 255).astype(np.uint8))
-    blur = np.array(ab.filter(ImageFilter.GaussianBlur(3))).astype(np.float32) / 255
+    blur = np.array(ab.filter(ImageFilter.GaussianBlur(3 * S))).astype(np.float32) / 255
     inre = np.clip((a - blur) * 2.2, 0, 1)                   # band längs kanten
-    gy, gx = np.gradient(np.array(ab.filter(ImageFilter.GaussianBlur(2))).astype(np.float32))
-    ljus = np.clip((-gx - gy) / 40, -1, 1)                   # uppe/vänster = ljust, nere/höger = mörkt
+    gy, gx = np.gradient(np.array(ab.filter(ImageFilter.GaussianBlur(2 * S))).astype(np.float32))
+    ljus = np.clip((-gx - gy) * S / 40, -1, 1)                   # uppe/vänster = ljust, nere/höger = mörkt
     top = tc.copy()
     top[:, :, :3] += (inre * ljus * 70)[:, :, None]
     top[:, :, :3] += (np.clip(1 - blur, 0, 1) * a * 10)[:, :, None]   # lite glans i kanten
@@ -250,33 +252,33 @@ def skugga(sprite_im, lyft):
 
 def _skugga(sprite_im, lyft):
     a = sprite_im.getchannel('A').point(lambda v: int(v * (0.32 - 0.12 * lyft)))
-    a = a.filter(ImageFilter.GaussianBlur(4 + 10 * lyft))
+    a = a.filter(ImageFilter.GaussianBlur(S * (4 + 10 * lyft)))
     s = Image.new('RGBA', sprite_im.size, (70, 50, 35, 0)); s.putalpha(a)
     return s
 
 
 def bricka():
     """Pusselbrickan: en tjock kartongplatta med försänkt ruta."""
-    m = 26
+    m, k = px(26), px(20)
     bw, bh = BRADA_W + 2 * m, BRADA_H + 2 * m
-    ut = Image.new('RGBA', (bw + 40, bh + 50))
+    ut = Image.new('RGBA', (bw + px(40), bh + px(50)))
     d = ImageDraw.Draw(ut)
-    sk = Image.new('L', ut.size, 0); ImageDraw.Draw(sk).rounded_rectangle((20, 34, 20 + bw, 34 + bh), 30, fill=90)
-    sk = sk.filter(ImageFilter.GaussianBlur(14))
+    sk = Image.new('L', ut.size, 0); ImageDraw.Draw(sk).rounded_rectangle((k, px(34), k + bw, px(34) + bh), px(30), fill=90)
+    sk = sk.filter(ImageFilter.GaussianBlur(14 * S))
     s = Image.new('RGBA', ut.size, (70, 50, 35, 0)); s.putalpha(sk); ut.alpha_composite(s)
-    d.rounded_rectangle((20, 30, 20 + bw, 30 + bh), 30, fill=(214, 168, 112))        # kanten (sidan)
-    d.rounded_rectangle((20, 20, 20 + bw, 20 + bh), 30, fill=(236, 198, 146))        # ovansidan
-    d.rounded_rectangle((20 + m, 20 + m, 20 + m + BRADA_W, 20 + m + BRADA_H), 10, fill=(196, 150, 98))  # hålet
+    d.rounded_rectangle((k, px(30), k + bw, px(30) + bh), px(30), fill=(214, 168, 112))        # kanten (sidan)
+    d.rounded_rectangle((k, k, k + bw, k + bh), px(30), fill=(236, 198, 146))        # ovansidan
+    d.rounded_rectangle((k + m, k + m, k + m + BRADA_W, k + m + BRADA_H), px(10), fill=(196, 150, 98))  # hålet
     # inre skugga i hålet (uppe och vänster)
     hs = Image.new('L', ut.size, 0)
-    ImageDraw.Draw(hs).rounded_rectangle((20 + m, 20 + m, 20 + m + BRADA_W, 20 + m + BRADA_H), 10, fill=255)
+    ImageDraw.Draw(hs).rounded_rectangle((k + m, k + m, k + m + BRADA_W, k + m + BRADA_H), px(10), fill=255)
     inner = Image.new('L', ut.size, 0)
-    ImageDraw.Draw(inner).rounded_rectangle((20 + m + 7, 20 + m + 9, 20 + m + BRADA_W + 20, 20 + m + BRADA_H + 20), 10, fill=255)
-    inner = inner.filter(ImageFilter.GaussianBlur(6))
+    ImageDraw.Draw(inner).rounded_rectangle((k + m + px(7), k + m + px(9), k + m + BRADA_W + k, k + m + BRADA_H + k), px(10), fill=255)
+    inner = inner.filter(ImageFilter.GaussianBlur(6 * S))
     skug = np.clip(np.array(hs).astype(int) - np.array(inner).astype(int), 0, 255).astype(np.uint8)
     s2 = Image.new('RGBA', ut.size, (90, 60, 30, 0)); s2.putalpha(Image.fromarray((skug * 0.6).astype(np.uint8)))
     ut.alpha_composite(s2)
-    return ut, (20 + m, 20 + m)
+    return ut, (k + m, k + m)
 
 
 def lagg(ram, im, x, y, skala=1.0, vrid=0.0):
@@ -299,7 +301,7 @@ _saksk = {}
 def sakskugga(sak, lyft):
     k = (id(sak), round(lyft, 2))
     if k not in _saksk:
-        a = sak.getchannel('A').point(lambda v: int(v * (0.30 - 0.12 * lyft))).filter(ImageFilter.GaussianBlur(5 + 8 * lyft))
+        a = sak.getchannel('A').point(lambda v: int(v * (0.30 - 0.12 * lyft))).filter(ImageFilter.GaussianBlur(S * (5 + 8 * lyft)))
         s = Image.new('RGBA', sak.size, (70, 50, 35, 0)); s.putalpha(a); _saksk[k] = s
     return _saksk[k]
 
@@ -349,20 +351,20 @@ def levande(typ, u):
             return (0, -14 + 3 * math.sin(u * 40), s0, s0, 0, 1)
         u -= 0.9
         if u < 1.1:
-            e = easein(u / 1.1); return (e * (W / 2 + 420), -14 + 2 * math.sin(u * 40), s0, s0, -2 * e, 1)
+            e = easein(u / 1.1); return (e * (W / S / 2 + 420), -14 + 2 * math.sin(u * 40), s0, s0, -2 * e, 1)
         u -= 1.1
         if u < 1.4:
-            e = ease(u / 1.4); return (-(W / 2 + 420) * (1 - e), -14 + 2 * math.sin(u * 40), s0, s0, 2 * (1 - e), 1)
+            e = ease(u / 1.4); return (-(W / S / 2 + 420) * (1 - e), -14 + 2 * math.sin(u * 40), s0, s0, 2 * (1 - e), 1)
         u -= 1.4
         if u < 0.3:                                    # bromsar: lutar fram lite
             return (0, -14, s0, s0, -3 * math.sin(math.pi * u / 0.3), 1)
         u -= 0.3
     elif typ == 'flyga':                               # flygplanet stiger snett uppåt höger, kommer in från vänster och glider ner
         if u < 1.2:
-            e = easein(u / 1.2); return (e * (W / 2 + 420), -14 - e * 260, s0, s0, 5 * e, 1)
+            e = easein(u / 1.2); return (e * (W / S / 2 + 420), -14 - e * 260, s0, s0, 5 * e, 1)
         u -= 1.2
         if u < 1.6:
-            e = ease(u / 1.6); return (-(W / 2 + 420) * (1 - e), -14 - 200 * (1 - e), s0, s0, 5 * (1 - e), 1)
+            e = ease(u / 1.6); return (-(W / S / 2 + 420) * (1 - e), -14 - 200 * (1 - e), s0, s0, 5 * (1 - e), 1)
         u -= 1.6
         if u < 0.3:                                    # lite landningsguppet
             return (0, -14 + 4 * math.sin(math.pi * u / 0.3), s0, s0, 0, 1)
@@ -558,7 +560,7 @@ def rendera(p, rd, f0, ljud, tagn, forsta, sista):
     if BARA_TID: return n_rutor
     sx0, sy0 = ox + sak_mitt[0], oy + sak_mitt[1] + sak.height / 2      # sakens nederkant i mitten
     passa = min(1.0, PASSA * H / sak.height, 0.8 * W / sak.width)
-    yfit = H / 2 + sak.height * passa / 2 + 40           # nederkant när den är lyft; luft ovanför för hoppen
+    yfit = H / 2 + sak.height * passa / 2 + 40 * S           # nederkant när den är lyft; luft ovanför för hoppen
     for f in range(n_rutor):
         tt = f / FPS
         ram = Image.new('RGBA', (W, H), PAPPER + (255,))
@@ -576,42 +578,42 @@ def rendera(p, rd, f0, ljud, tagn, forsta, sista):
                     spr, _ = b['sprite_ligg']
                     v = u - (IN + pl['visa'] + LAGG)
                     s = 1 + 0.035 * math.sin(math.pi * v / 0.22) if v < 0.22 else 1
-                    lagg(ram, skugga(spr, 0), malx + 2, maly + 3, s)
+                    lagg(ram, skugga(spr, 0), malx + 2 * S, maly + 3 * S, s)
                     lagg(ram, spr, malx, maly, s)
                 else:
                     flyg = (b, pl, u, malx, maly)
             if flyg:
                 b, pl, u, malx, maly = flyg
                 spr, _ = b['sprite_lyft']
-                visx, visy = W / 2, MITT[1] - 10
-                fx = W / 2 + pl['sida'] * (W / 2 + 300)
+                visx, visy = W / 2, MITT[1] - 10 * S
+                fx = W / 2 + pl['sida'] * (W / 2 + 300 * S)
                 if u < IN:
-                    e = ease(u / IN); x = fx + (visx - fx) * e; y = visy - math.sin(math.pi * e) * 30
+                    e = ease(u / IN); x = fx + (visx - fx) * e; y = visy - math.sin(math.pi * e) * 30 * S
                     s, lyft, vr = 1.35, 1, pl['sida'] * -10 * (1 - e)
                 elif u < IN + pl['visa']:
                     v = (u - IN) / pl['visa']
-                    x, y = visx, visy + math.sin(v * math.pi * 2) * 4
+                    x, y = visx, visy + math.sin(v * math.pi * 2) * 4 * S
                     s, lyft, vr = 1.35, 1, math.sin(v * math.pi * 2) * 3
                 else:
                     e = easeio((u - IN - pl['visa']) / LAGG)
-                    x = visx + (malx - visx) * e; y = visy + (maly - visy) * e - math.sin(math.pi * e) * 60
+                    x = visx + (malx - visx) * e; y = visy + (maly - visy) * e - math.sin(math.pi * e) * 60 * S
                     s, lyft, vr = 1.35 - 0.35 * e, 1 - e, 0
-                lagg(ram, skugga(spr, lyft), x + 10 + 26 * lyft, y + 14 + 34 * lyft, s, vr)
-                lagg(ram, spr, x, y - 10 * lyft, s, vr)
+                lagg(ram, skugga(spr, lyft), x + S * (10 + 26 * lyft), y + S * (14 + 34 * lyft), s, vr)
+                lagg(ram, spr, x, y - 10 * S * lyft, s, vr)
         else:
             # klar: skarvarna tonas bort, sedan lyfter saken ur bilden och blir levande
             liv = levande(p['levande'], tt - liv_t) if tt >= liv_t else None
             if liv:
                 ram.alpha_composite(tom, (ox, oy))
-                dx, dy, sx, sy, vr, lyft = liv
+                dx, dy, sx, sy, vr, lyft = liv; dx *= S; dy *= S
                 rk = p.get('riktning', 1); dx *= rk; vr *= rk          # kälken kör åt vänster, dit den pekar
                 bild, _ = ext.bild(tt - liv_t)
                 # lyft: krymper så hela saken syns och flyttar till mitten av skärmen
                 g = 1 + (passa - 1) * lyft
                 bx_ = sx0 + (W / 2 - sx0) * lyft + dx
                 by_ = sy0 + (yfit - sy0) * lyft
-                gnistor(ram, MITT[0], MITT[1], BRADA_W * 0.5 + 10, BRADA_H * 0.5 + 10, tt - liv_t - 0.12, 18, seed=k)   # bakom saken
-                lagg2(ram, sakskugga(sak, lyft), bx_ + 8 + 14 * lyft, by_ + 6 + 10 * lyft, sx * g, g, 0, botten=True)
+                gnistor(ram, MITT[0], MITT[1], BRADA_W * 0.5 + 10 * S, BRADA_H * 0.5 + 10 * S, tt - liv_t - 0.12, 18, seed=k)   # bakom saken
+                lagg2(ram, sakskugga(sak, lyft), bx_ + S * (8 + 14 * lyft), by_ + S * (6 + 10 * lyft), sx * g, g, 0, botten=True)
                 lagg2(ram, bild, bx_, by_ + dy * g, sx * g, sy * g, vr, botten=True)
                 ext.ovanpa(ram, tt - liv_t, bx_, by_ + dy * g, sak.width * sx * g, sak.height * sy * g)
             else:
@@ -624,7 +626,7 @@ def rendera(p, rd, f0, ljud, tagn, forsta, sista):
                 ram.alpha_composite(hel, (ox, oy))
         if q >= 0:                                     # gnistor när saken poppar ut och när den snäpper tillbaka
             uu = tt - liv_t; TL = LEVANDE_LANGD[p['levande']]
-            gnistor(ram, MITT[0], MITT[1], BRADA_W * 0.5 + 20, BRADA_H * 0.5 + 20, uu - (TL - LAND + 0.38), 12, seed=k + 50, liten=True)
+            gnistor(ram, MITT[0], MITT[1], BRADA_W * 0.5 + 20 * S, BRADA_H * 0.5 + 20 * S, uu - (TL - LAND + 0.38), 12, seed=k + 50, liten=True)
         if VISA_TEXT:
             for a_, b_, text in rader:
                 if a_ <= tt < b_: textrad(ram, text)
@@ -675,8 +677,8 @@ def remsa(p):
 
 
 if __name__ == '__main__':
-    import sys, shutil
-    a = sys.argv[1:]
+    import shutil
+    a = [x for x in sys.argv[1:] if x != '--hd']
     tider = '--tider' in a; a = [x for x in a if x != '--tider']     # --tider: räkna bara tiderna och kolla Malins repliker (verktyg/qa-scen.py)
     if '--rost' in a:
         skriv_rost(); sys.exit()

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Badbollen i boken scener</title>
+<!-- 067: stillbilderna till storyboarden i three.js-boken (scen.js). window.rad(s) ritar en bild. Grodan är v2-riggen. Serveras från repots rot (bygg.mjs). -->
+<style>html, body { margin:0; background:#111; overflow:hidden; } canvas#bild { display:block; width:1920px; height:1080px; }
+#kort { position:absolute; left:-99999px; top:0; visibility:hidden; } #ov { position:fixed; inset:0; width:1920px; height:1080px; pointer-events:none; }</style>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<svg id="kort" xmlns="http://www.w3.org/2000/svg" viewBox="-150 -200 1324 1200" width="1324" height="1200">
+  <defs id="defs"><filter id="boil" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2000" height="1800">
+    <feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/><feDisplacementMap id="boilStyrka" in="SourceGraphic" scale="2.5"/></filter></defs>
+  <g filter="url(#boil)"><g id="figurer"></g></g>
+</svg>
+<canvas id="bild"></canvas>
+<svg id="ov" viewBox="0 0 1920 1080"></svg>
+<script src="/verktyg/blinka.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+<script type="module" src="scen.js"></script>
+</body>
+</html>

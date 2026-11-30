@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 059 Räven plockar blåbär
 
-YouTube: https://youtu.be/XWoBAwtjtP8 – uppladdad 2026-11-28 som **privat**, inte schemalagd.
+**Offentlig sedan 2026-11-30:** https://youtu.be/XWoBAwtjtP8 (uppladdad 2026-11-28).
 
 Kanal: **lilla kritan**. Fil: `film/avsnitt-059.mp4` (3:17, scenen som Sanna godkände 27 nov, ihopsatt 28 nov med `film/satt-ihop.sh`). Undertexter: `film/avsnitt-059.sv.srt` (Malins exakta repliker). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman i blåbärens blå, "3 min", godkänd av Sanna 28 nov; utan text `thumbnail/miniatyr-utan-text.png`). Ställ in **Ja, det är gjort för barn**.
 

@@ -1,0 +1,125 @@
+// 067 Grodan och badbollen i boken: raderna, en stillbild per rad i manus.md. bygg.mjs räknar tiderna, scenen läser samma rader.
+// d = längd i s. malin = [[replikens nr i ROST, s in]]. ljud = [[fil under assets/ljud/effekter/, s in]] (null = saknas än).
+// s = läget (scen.js): vy, fig { p, e uttryck, po pose, puff 0–1 }, boll (stallBoll), anka { p, sim, pa pose }, stra, bar (3 platser), siffra.
+// Bara det nya skrivs, resten ärvs.
+export const TITEL = 'Grodan och badbollen i boken', ROSTMAPP = 'badbollen-i-boken';
+export const MATTA = ['skogsljud/skogsljud-1', 0.3];
+export const UPPSKATTAD = false;
+export const ROST = [
+  ['01-titta-en-bok', 1.86, 'Titta! En bok.'],
+  ['02-sommar-i-boken', 1.59, 'Det är sommar i boken.'],
+  ['03-solen-skiner', 1.88, 'Solen skiner på dammen.'],
+  ['04-hej-grodan', 1.75, 'Hej, grodan! Hej, hej!'],
+  ['05-vad-vill-du-gora', 1.76, 'Vad vill du göra i dag, grodan?'],
+  ['06-leka-vid-dammen', 2.11, 'Jaså, du vill leka vid dammen.'],
+  ['07-inget-att-leka-med', 1.71, 'Men du har inget att leka med.'],
+  ['08-kritan-ritar-nagot', 2.2, 'Titta, kritan ritar något.'],
+  ['09-vad-blir-det-nu', 1.72, 'Hm … vad blir det nu?'],
+  ['10-en-badboll', 2.57, 'En badboll! Varsågod, grodan.'],
+  ['11-tack-kritan', 1.03, 'Tack, kritan!'],
+  ['12-alldeles-platt', 2.56, 'Titta, bollen blev alldeles platt.'],
+  ['13-blasa-upp-bollen', 1.72, 'Ska du blåsa upp badbollen?'],
+  ['14-blas-puh', 2.37, 'Blås, blås … puh!'],
+  ['15-bollen-ar-liten', 1.73, 'Bollen är liten.'],
+  ['16-lite-storre', 1.45, 'Nu är den lite större.'],
+  ['17-bollen-ar-stor', 1.63, 'Nu är bollen stor!'],
+  ['18-dar-flog-bollen', 2.69, 'Hoppsan! Där flög bollen!'],
+  ['19-platt-som-pannkaka', 2.71, 'Platt som en pannkaka … på huvudet!'],
+  ['20-bollen-behover-propp', 1.62, 'Bollen behöver sin propp.'],
+  ['21-en-gang-till-puh', 3.29, 'En gång till. Blås, blås … puh!'],
+  ['22-i-med-proppen', 2.03, 'Och i med proppen. Så där.'],
+  ['23-vem-kommer-dar', 1.72, 'Vem kommer där, i vassen?'],
+  ['24-en-gul-ankunge', 2.74, 'En liten gul ankunge! Hej, ankungen!'],
+  ['25-vill-du-ocksa-leka', 2.48, 'Vill du också leka med bollen, ankungen?'],
+  ['26-leka-tillsammans', 1.61, 'Då kan ni leka tillsammans.'],
+  ['27-ett-tva-tre-kasta', 2.28, 'Ett, två, tre … kasta!'],
+  ['28-plask', 0.86, 'Plask!'],
+  ['29-puttar-med-nabben', 2.41, 'Ankungen puttar tillbaka bollen med näbben.'],
+  ['30-den-flog-langt', 1.92, 'Oj! Den flög långt!'],
+  ['31-var-ar-badbollen', 1.19, 'Var är badbollen?'],
+  ['32-dar-bland-bladen', 2.35, 'Ja, där! Bland de gröna bladen.'],
+  ['33-hittat-nagot-rott', 1.82, 'Grodan har hittat något rött.'],
+  ['34-sma-roda-smultron', 3.02, 'Smultron! Små, röda smultron.'],
+  ['35-ska-du-plocka', 1.8, 'Ska du plocka smultron, grodan?'],
+  ['36-rullade-ur-handen', 2.69, 'Hoppsan! Smultronen rullade ur handen.'],
+  ['37-bara-ett-streck', 2.25, 'Bara ett streck? Vad blir det?'],
+  ['38-ett-stra', 2.29, 'Ett strå! Varsågod, grodan.'],
+  ['39-tack-for-straet', 1.53, 'Tack för strået, kritan!'],
+  ['40-ett-smultron', 1.76, 'Ett smultron … plopp!'],
+  ['41-tva-smultron', 1.84, 'Två smultron … plopp!'],
+  ['42-tre-smultron', 1.92, 'Tre smultron … plopp!'],
+  ['43-till-ankungen', 1.74, 'Ett smultron till ankungen.'],
+  ['44-till-grodan-mums', 2.51, 'Och ett till grodan. Mums!'],
+  ['45-det-sista-till-dig', 2.41, 'Och det sista smultronet … det är till dig!'],
+  ['46-hej-da-ankungen', 1.14, 'Hej då, ankungen!'],
+  ['47-hej-da-badbollen', 1.3, 'Hej då, badbollen!'],
+  ['48-hej-da-smultronen', 1.33, 'Hej då, smultronen!'],
+  ['49-hej-da-grodan', 1.14, 'Hej då, grodan!'],
+  ['50-vi-ses-snart', 1.77, 'Hej då! Vi ses snart!'],
+];
+export const L = n => ROST[n - 1][1];
+export const GLES = 1.0, PAUS = 0.6, GISS = 3.0;   // reaktionsslaget i radens slut, luften mellan repliker, gisspausen
+
+const Y = 0.075;   // sidan (SIDA)
+export const HEM = [0.5, 0.46], BORT = [-0.3, 0.56];
+// bollen i händerna: grodan vänd åt vänster med båda armarna ut, bollen ovanpå händerna, till vänster om ansiktet
+export const HAND = { rikt: -1, bada: 1 }, famn = (g, d, dy = 0) => [g[0] - 0.205, Y + 0.095 + d / 2 + dy, g[1] - 0.006];
+// blåser: munstycket vid munnen (x −0,032, höjd 0,222), bollen växer bort från munnen, neråt åt vänster
+export const MUNV = 0.35, blas = (d, g = HEM, typ = 'rund') => ({ typ, d, v: -0.2, m: { v: MUNV }, p: [g[0] - 0.02 - Math.cos(MUNV) * (d * 0.47 + 0.035), Y + 0.232 - Math.sin(MUNV) * (d * 0.47 + 0.035), g[1] + 0.02] });
+const START = { vy: 'bord', parm: 0, kort: 0, fig: null, boll: null, kontur: 0, anka: null, stra: null, bar: ['p', 'p', 'p'], kritan: null, siffra: 0, tofs: 0 };
+const F = (o = {}) => ({ p: HEM, e: 'glad', po: {}, ...o });
+// en rad: rep = [replik, luft före]; d räknas ur replikerna + svans
+function R(id, plats, rep, svans, bild, s = {}, ljud = [], opt = {}) {
+  let t = 0; const malin = rep.map(([n, fore]) => { t += fore; const m = [n, +t.toFixed(2)]; t += L(n); return m; });
+  return { id, plats, bild, malin, ljud, ljudtext: ljud.map(l => l[0] || l[2]).join(', ') || '–', d: +(t + svans).toFixed(2), s, ...opt };
+}
+export const RADER = [
+  { id: '00', d: 1.0, plats: 'Logga', bild: 'Lilla Kritans logotyp, 1 s', ljudtext: '–', s: { ...START } },
+  R('01', 'Skrivbordet', [[1, 0.5]], 0.6, 'Den orange boken med badbollen på pärmen', { ...START }, [['glimt/glimt-1', 0.2]]),
+  R('02', 'Kameran glider in', [[2, 0.9]], 1.8, 'Pärmen slås upp, korten fälls upp bakifrån', { vy: 'in', parm: 1, kort: 1 }, [['prassel-tyg/prassel-tyg-1', 0], ['pop/pop-1', 0.6]]),
+  R('03', 'Solen ner till dammen', [[3, 0.6]], 1.4, 'Kameran glider från solen ner till dammen, vattnet glittrar', { vy: 'damm' }, [['tindra/tindra-1', 0.3]]),
+  R('04', 'Entrén, halvbild', [[4, 2.2]], 2.0, 'Grodan går in från höger, ser oss, vinkar', { vy: 'entre', fig: F({ e: 'jatteglad', po: { armar: [62, 0] } }) }, [['groda-hej/groda-hej-1', 3.9]]),
+  R('05', 'Halvbild', [[5, 0.4], [6, 1.6]], GLES, 'Svaret i pausen, två små skutt', { vy: 'halv', fig: F({ e: 'jatteglad', po: { armar: [26, 26], strack: 0.02 } }) }, [['groda-fortjust/groda-fortjust-1', 2.6]]),
+  R('06', 'Halvbild', [[7, 1.6]], GLES, 'Grodan tittar åt båda håll, tomma händer, sedan Malin', { fig: F({ e: 'tanker', po: { armar: [30, 30] } }) }, [['groda-nyfiken/groda-nyfiken-1', 0.5]]),
+  R('07', 'Bollen, grodan bredvid', [[8, 0.6], [9, 3.2]], GISS, 'Gissa 1: kritan ritar cirkeln och fälten, svajar', { vy: 'boll', fig: F({ e: 'nyfiken', po: { rikt: -0.5 } }), kontur: 1, kritan: 'boll' }, [['krita-ritar/krita-ritar-1', 1]]),
+  R('08', 'Bollen, grodan bredvid', [[10, 1.0], [11, 1.4]], GLES, 'Bollen fylls, rund och fin. Stora ögon, sedan nick', { kontur: 0, kritan: null, fig: F({ e: 'kawaii', po: { rikt: -0.3 } }), boll: { d: 0.16, p: [0.24, Y + 0.08, 0.54], m: { v: 0.6 } } }, [['glitter/glitter-1', 0.1], ['groda-fortjust/groda-fortjust-1', 4.2]]),
+  R('09', 'Bollen, grodan bredvid', [[12, 1.8]], 0.4 + GLES, 'Bollen suckar ihop till en pannkaka. Paus 1 s, sedan Malin', { fig: F({ e: 'forvanad', po: { rikt: -0.4, luta: -3 } }), boll: { typ: 'platt', d: 0.19, p: [0.24, Y + 0.034, 0.54], m: { v: 0.9 } } }, [['puff/puff-1', 0.2], ['groda-nyfiken/groda-nyfiken-1', 1.0]]),
+  R('10', 'Halvbild', [[13, 1.4]], 1.6 + GLES * 0.5, 'Grodan lyfter munstycket mot munnen före frågan, nick i pausen', { vy: 'halv', fig: F({ e: 'glad', po: { ...HAND, armar: [20, 0] } }), boll: blas(0.14, HEM, 'platt') }, [['groda-prat/groda-prat-1', 3.6]]),
+  R('11', 'Närbild', [[14, 0.8], [15, 1.0]], GLES, 'Kinderna fylls, bollen växer på puh', { vy: 'nara', fig: F({ e: 'neutral', po: { ...HAND, armar: [10, 0] }, puff: 1 }), boll: blas(0.075) }, [[null, 0.4, 'andas in (saknas)']]),
+  R('11b', 'Närbild', [[14, 0.8], [16, 1.0]], GLES, 'Samma, rosigare kinder', { boll: blas(0.115) }, [[null, 0.4, 'andas in (saknas)']]),
+  R('11c', 'Halvbild', [[14, 0.8], [17, 1.0]], GLES, 'Samma, högsta blåset', { vy: 'halv', boll: { d: 0.16, p: famn(HEM, 0.16), v: -0.2, m: { v: 0.9 } }, fig: F({ e: 'jatteglad', po: { ...HAND, armar: [10, 0] } }) }, [['groda-fortjust/groda-fortjust-1', 4]]),
+  R('12', 'Över dammen', [[18, 1.0]], 2.4, 'Grodan släpper för att klappa. Darr, två lugna öglor över dammen', { vy: 'ogla', fig: F({ e: 'forvanad', po: { armar: [34, 34], upp: 0.6 } }), boll: { d: 0.12, p: [0.02, Y + 0.42, 0.1], v: 0.6, m: { v: 3.6 } } }, [[null, 0.5, 'luft ur bollen (saknas)'], ['wiii/wiii-1', 0.8]]),
+  R('12b', 'Närbild', [[19, 1.8]], GLES, 'Landar platt på huvudet. Tittar i kors upp. Paus 1,2 s', { vy: 'halv-topp', fig: F({ e: 'neutral', kors: 1, po: { upp: 0.5 } }), boll: { typ: 'platt', d: 0.2, p: [HEM[0] + 0.012, Y + 0.35, HEM[1] + 0.004], m: { v: -0.25 } } }, [['landa-mjuk/landa-mjuk-1', 0.3], ['groda-fniss/groda-fniss-1', 4.6]]),
+  R('13', 'Närbild', [[20, 1.2]], GLES, 'Proppen dinglar i snöret, grodan ser den', { vy: 'nara-topp', fig: F({ e: 'nyfiken', po: { upp: 0.5 } }) }, [['groda-nyfiken/groda-nyfiken-1', 0.4]]),
+  R('14', 'Halvbild', [[21, 1.0]], GLES, 'Ett svep, bollen blir stor på puh', { vy: 'halv', fig: F({ e: 'neutral', po: { ...HAND, armar: [10, 0] }, puff: 1 }), boll: blas(0.16) }, []),
+  R('14b', 'Närbild', [[22, 1.0]], GLES, 'Handen trycker i proppen, klapp på bollen', { vy: 'nara', fig: F({ e: 'glad', po: { ...HAND, armar: [14, 0] } }), boll: { d: 0.16, p: famn(HEM, 0.16), m: { v: 0.9, i: 1 } } }, [['pop/pop-1', 1.65], ['groda-mysig-suck/groda-mysig-suck-1', 3.2]]),
+  R('15', 'Vassen, halvnära', [[23, 1.2]], GISS, 'Gissa 2: vassen vajar, en gul tofs syns', { vy: 'vass', anka: { p: [-0.425, 0.14], sim: 1, pa: { huvud: 16 } } }, [['prassel-gras/prassel-gras-1', 0.2], ['kvack/kvack-1', 1.0]]),
+  R('16', 'Vassen, halvnära', [[24, 1.4]], GLES, 'Ankungen simmar fram', { anka: { p: [-0.3, 0.15], sim: 1, pa: { nabb: 0.8, vinge: -14 } } }, [['kvack-glad/kvack-glad-1', 0.5], ['groda-hej/groda-hej-1', 4]]),
+  R('17', 'Dammen, båda i bild', [[25, 0.6], [26, 2.0]], GLES, 'Ankungen svarar, vickar på stjärten, grodan skuttar', { vy: 'lek', anka: { p: [-0.02, 0.14], sim: 1, pa: { nabb: 1, vinge: -24 } }, fig: F({ e: 'jatteglad', po: { ...HAND, armar: [14, 0] } }) }, [['kvack-glad/kvack-glad-1', 3.9]]),
+  R('18', 'Dammen, båda i bild', [[27, 1.0], [28, 1.0]], 1.2, 'Ansats på ett, två, tre. Bollen i båge över vattnet, plask bredvid ankungen', { boll: { d: 0.16, p: [0.2, Y + 0.34, 0.28], v: 0.8, m: { v: 1.6, i: 1 } }, fig: F({ e: 'jatteglad', po: { ...HAND, armar: [55, 20], strack: 0.03 } }), anka: { p: [-0.02, 0.14], sim: 1, pa: { huvud: -14 } } }, [['swoosh/swoosh-1', 2.5], ['plask/plask-1', 3.55]]),
+  R('18b', 'Ankungen', [[29, 2.2]], GLES, 'Näbben mot bollen, den glider över vattnet och rullar tillbaka', { vy: 'anka', boll: { d: 0.16, p: [0.145, Y + 0.056, 0.15], v: 1.2, m: { v: 2.0, i: 1 } }, anka: { p: [-0.02, 0.14], sim: 1, pa: { huvud: 10 } } }, [['kvack/kvack-1', 0.6]]),
+  R('19', 'Dammen, båda i bild', [[27, 0.8], [28, 1.0]], 3.6, 'Ett kast till. Plask! Båda skrattar', { vy: 'lek', boll: { d: 0.16, p: [0.22, Y + 0.056, 0.2], v: 0.4, m: { v: 1.2, i: 1 } }, fig: F({ e: 'skrattar' }), anka: { p: [-0.06, 0.14], sim: 1, pa: { nabb: 1, vinge: -30 } } }, [['swoosh/swoosh-1', 2.3], ['plask/plask-1', 3.35], ['fniss-anka/fniss-anka-1', 4.9], ['groda-fniss/groda-fniss-1', 5.2]]),
+  R('20', 'Hela uppslaget', [[27, 0.8], [30, 2.2]], GLES, 'Större ansats. Bollen går högt över ankungen och vassen. Paus 1 s', { vy: 'uppslag', boll: { d: 0.16, p: [-0.3, Y + 0.5, 0.34], v: 2, m: { v: 3, i: 1 } }, fig: F({ e: 'forvanad', po: { ...HAND, armar: [60, 20] } }), anka: { p: [-0.02, 0.14], sim: 1, pa: { huvud: -14 } } }, [['swoosh/swoosh-1', 2.3], ['prassel-buske/prassel-buske-1', 4.05]]),
+  R('21', 'Hela uppslaget', [[31, 0.6]], GISS, 'Stilla. Båda letar med blicken. Barnet tittar', { boll: { d: 0.16, p: [-0.65, Y + 0.095, 0.475], v: 0.5, m: { v: 2.4, i: 1 } }, fig: F({ e: 'tanker', po: {} }), anka: { p: [-0.02, 0.14], sim: 1, pa: {} } }),
+  R('22', 'Hela uppslaget', [[32, 0.4]], GLES, 'Bollen studsar, glimtar', { boll: { d: 0.16, p: [-0.65, Y + 0.14, 0.475], v: 0.5, m: { v: 2.4, i: 1 } }, fig: F({ e: 'jatteglad' }) }, [['glimt/glimt-1', 0.6]]),
+  R('23', 'Plantan, grodan', [[33, 3.4]], GLES, 'Grodan går dit, rullar undan bollen, stannar med stora ögon. Ankungen tultar efter', { vy: 'planta', fig: F({ p: BORT, e: 'kawaii', po: { rikt: -0.5 } }), boll: { d: 0.16, p: [-0.92, Y + 0.08, 0.42], v: -0.5, m: { v: 2.4, i: 1 } }, anka: { p: [-0.02, 0.5], pa: { ben: [12, -12] } } }, [['smasteg/smasteg-1', 0.3], ['groda-nyfiken/groda-nyfiken-1', 2.6]]),
+  R('24', 'Plantan, närbild', [[34, 0.6]], GLES + 0.6, 'Ett bär i taget glimtar', { vy: 'planta-nara', glimt: 1 }, [['glimt/glimt-1', 0.7], ['glimt/glimt-2', 1.3], ['glimt/glimt-1', 1.9], ['groda-fortjust/groda-fortjust-1', 3.4]]),
+  R('25', 'Plantan, grodan', [[35, 0.4]], 4.6, 'Nick, plockar tre bär utan ord', { vy: 'planta', fig: F({ p: BORT, e: 'glad', po: { ...HAND, armar: [12, 0] } }), bar: ['p', 'h', 'h'] }, [['groda-prat/groda-prat-1', 2.6], ['pick/pick-1', 3.2], ['pick/pick-1', 4.1], ['pick/pick-1', 5.0]]),
+  R('26', 'Plantan, grodan', [[36, 2.2]], GLES, 'Bären rullar ur handen och stannar i gräset. Paus 1 s', { fig: F({ p: BORT, e: 'forvanad', po: { ...HAND, armar: [-20, 0] } }), bar: [[-0.54, 0.64], [-0.5, 0.7], [-0.44, 0.68]] }, [['plupp/plupp-1', 0.8], ['groda-nyfiken/groda-nyfiken-1', 1.4]]),
+  R('27', 'Strået', [[37, 3.0]], GISS, 'Gissa 3: kritan ritar ett enda långsamt streck och väntar nöjt', { vy: 'stra', fig: F({ p: BORT, e: 'nyfiken', po: { rikt: 0.4 } }), stra: 'kontur', kritan: 'stra', anka: { p: [0.27, 0.42], pa: { huvud: 8 } } }, [['krita-ritar/krita-ritar-1', 0.6]]),
+  R('28', 'Strået', [[38, 0.8], [39, 1.6]], GLES, 'Strecket blir grönt, vajar. Grodan tar det, nick', { vy: 'stra', fig: F({ p: BORT, e: 'jatteglad', po: { armar: [0, 30] } }), stra: 'hand', kritan: null }, [['glitter/glitter-1', 0.1], ['groda-fortjust/groda-fortjust-1', 4.6]]),
+  R('29', 'Strået, närbild', [[40, 0.8]], GLES, 'Ett bär, siffran 1', { vy: 'stra-nara', fig: F({ p: BORT, e: 'glad', po: { armar: [0, 20] } }), bar: [0, [-0.5, 0.7], [-0.44, 0.68]], siffra: 1 }, [['plopp/plopp-1', 1.92]]),
+  R('29b', 'Strået, närbild', [[41, 0.8]], GLES, 'Två, siffran 2', { bar: [0, 1, [-0.44, 0.68]], siffra: 2 }, [['plopp/plopp-1', 2.04]]),
+  R('29c', 'Strået, närbild', [[42, 0.8]], GLES, 'Tre, siffran 3, grodan stolt', { bar: [0, 1, 2], siffra: 3, fig: F({ p: BORT, e: 'stolt', po: { armar: [0, 20], strack: 0.03, upp: 0.4 } }) }, [['plopp/plopp-1', 2.1], ['groda-fortjust/groda-fortjust-1', 3.2]]),
+  R('30', 'Båda', [[43, 2.0]], GLES, 'Grodan sänker strået, ankungen tar ett bär med näbben, sedan Malin', { vy: 'ge', siffra: 0, fig: F({ p: BORT, e: 'glad', po: { luta: 4, rikt: 0.5, armar: [0, 6] } }), bar: [0, 1, 'n'], anka: { p: [0.02, 0.6], pa: { nabb: 0.55, huvud: -8 } } }, [['nom/nom-1', 1.4], ['kvack-glad/kvack-glad-1', 3.6]]),
+  R('31', 'Båda', [[44, 1.0]], GLES, 'Grodan äter ett, blundar. Bäret borta på Mums', { fig: F({ p: BORT, e: 'mums', po: { armar: [0, 34] } }), bar: [0, null, null], anka: { p: [0.02, 0.6], pa: { nabb: 0, blink: 1 } } }, [['nom/nom-2', 2.4], ['groda-mysig-suck/groda-mysig-suck-1', 3.5]]),
+  R('32', 'Till dig', [[45, 1.2]], 1.5 + GLES, 'Grodan sträcker strået mot oss, ler. Paus 1,5 s', { fig: F({ p: BORT, e: 'kawaii', po: { armar: [0, 26] } }), vy: 'dig', stra: 'dig', anka: { p: [0.02, 0.6], pa: { vinge: -10 } } }, [['tindra/tindra-1', 1.0], ['groda-fniss/groda-fniss-1', 5]]),
+  R('33', 'Ankungen', [[46, 0.4]], 1.4, 'Hej då, ankungen', { vy: 'hejda', stra: null, bar: [null, null, null], fig: F({ p: BORT, e: 'glad' }), anka: { p: [0.02, 0.56], pa: { nabb: 1, vinge: -34 } } }, [['kvack-glad/kvack-glad-1', 2]]),
+  R('34', 'Bollen', [[47, 0.4]], 1.2, 'Bollen studsar', { vy: 'bollhej', boll: { d: 0.16, p: [-0.92, Y + 0.13, 0.42], v: 0, m: { v: 2.4, i: 1 } } }, [['glimt/glimt-1', 0.6]]),
+  R('35', 'Plantan', [[48, 0.4]], 1.2, 'Plantan vajar, glimtar', { vy: 'planta-nara', boll: { d: 0.16, p: [-0.92, Y + 0.08, 0.42], v: 0, m: { v: 2.4, i: 1 } } }, [['glimt/glimt-2', 0.6]]),
+  R('36', 'Halvbild', [[49, 0.6]], 2.2, 'Grodan vinkar, armen bakom kroppen', { vy: 'hejda', fig: F({ p: BORT, e: 'jatteglad', po: { armar: [84, 0] } }) }, [['groda-hejda/groda-hejda-1', 2]]),
+  R('37', 'Båda, halvbild', [[50, 0.4]], 1.4, 'Båda vinkar klart', { anka: { p: [0.02, 0.56], pa: { vinge: -34, nabb: 0.6 } } }, [['groda-hejda/groda-hejda-1', 2.2]]),
+  R('38', 'Skrivbordet', [], 3.05, 'Kameran ut, korten ner, pärmen stängs, kritiris', { ...START }, [['prassel-tyg/prassel-tyg-1', 0.8], ['landa-mjuk/landa-mjuk-1', 1.3]]),
+];
+// läget ärvs från raden före
+{ let s = {}; for (const r of RADER) r.s = s = { ...s, ...r.s }; }

@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#6CC04A"><svg id="s" width="1280" height="720" viewBox="0 0 1280 720"></svg>
+<script type="module">
+import { rita } from './ankunge.js';
+const mj = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }, bump = (a, b, t, m = .3) => mj((t - a) / m) * (1 - mj((t - b + m) / m)), sin = Math.sin, lerp = (a, b, u) => a + (b - a) * u, T = 2 * Math.PI;
+const B = '/assets/rekvisita/badboll/cut/badboll.png', BAR = '/produktion/three-rum/popupbok/bilder/smultron.png';
+const KV = [3.2, 3.55, 4.6];            // kvacken
+window.DURATION = 17;
+window.seek = t => {
+  const p = { blink: (t % 2.9) > 2.76 ? 1 : 0 }; let x = 640, y = 0, rot = 0, sjo = t < 12.2, bar = '', boll = '', text = '';
+  if (sjo) { rot = 2 * sin(T * .45 * t); y = 5 * sin(T * .45 * t + 1); p.vatten = true; p.vinge = 2 * sin(T * .45 * t); p.huvud = 2.5 * sin(T * .45 * t - .8); }
+  if (t < 3) { text = 'Simmar in'; x = lerp(140, 560, mj(t / 2.8)); } else if (sjo) x = 560;
+  if (t >= 3 && t < 5.6) { text = 'Kvackar'; for (const k of KV) { const o = bump(k, k + .34, t, .12); p.nabb = Math.max(p.nabb || 0, o); p.huvud -= 5 * o; } }
+  if (t >= 5.6 && t < 8.2) { text = 'Glad, vingen slår'; const e = bump(5.8, 8, t, .4); p.vinge += e * (30 - 26 * Math.cos(T * 1.9 * (t - 5.8))); p.nabb = .55 * bump(6.1, 7.7, t); p.huvud -= 5 * e; rot += 2.5 * e * sin(T * 1.9 * t); }
+  if (t >= 8.2 && t < 12.2) { text = 'Puttar bollen';
+    const tb = 9.7, till = mj((t - 8.3) / 1.2); let bx = lerp(1060, 801, till), by = 448;   // bollen guppar in och stannar mot näbben
+    p.huvud += -13 * bump(9.0, 9.75, t, .35) + 20 * bump(9.6, 10.3, t, .18);             // laddar bakåt, puttar framåt
+    x = 560 + 14 * bump(9.6, 10.6, t, .25);
+    if (t > tb) { const u = Math.min(1, (t - tb) / 1.5); bx = lerp(801, 1220, 1 - (1 - u) ** 2); }
+    by += 4 * sin(T * .5 * t); p.vinge += 24 * bump(10.5, 12, t, .4) * (.5 + .5 * sin(T * 2 * t));
+    boll = `<g transform="translate(${bx} ${by}) rotate(${(bx - 801) * .5})"><image href="${B}" x="-75" y="-75" width="150"/></g>`; }
+  if (!sjo) { const g = bump(12.3, 15, t, .4), f = T * 1.5 * (t - 12.3); x = lerp(260, 560, mj((t - 12.3) / 2.7)); text = t < 15 ? 'Tultar' : 'Tar ett smultron';
+    p.ben = [24 * g * sin(f), -24 * g * sin(f)]; rot = 3.5 * g * sin(f); y = -8 * g * Math.abs(sin(f)); p.huvud = 3 * g * sin(f - .7); p.vinge = 4 * g * sin(f);
+    const fram = bump(15.1, 16.1, t, .4); p.nabb = bump(15.2, 15.85, t, .25) ; p.huvud += 10 * fram; p.huvud -= 6 * bump(16.1, 16.9, t, .25);
+    if (t > 14 && t < 16.0) bar = '<image href="' + BAR + '" x="' + lerp(800, 708, mj((t - 15.1) / .7)) + '" y="322" width="34"/>'; p.vinge += 22 * bump(16.1, 17.2, t, .3) * (.5 + .5 * sin(T * 2 * t)); p.blink = t > 16.1 && t < 16.8 ? 1 : p.blink; }
+  const VY = 520, vag = [...Array(27)].map((_, i) => `${i ? 'L' : 'M'}${i * 50} ${VY + 5 * sin(i * .9 + t * 2)}`).join('');
+  document.getElementById('s').innerHTML = `<defs><filter id="k" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="4"/><feGaussianBlur stdDeviation=".8"/><feComponentTransfer><feFuncA type="linear" slope="3" intercept="-.9"/></feComponentTransfer><feFlood flood-color="#fff"/><feComposite in2="SourceGraphic" operator="over" result="x"/></filter>
+   <filter id="kant" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/><feFlood flood-color="#fffdf7"/><feComposite in2="d" operator="in" result="v"/><feMerge><feMergeNode in="v"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+   ${sjo ? '<rect y="420" width="1280" height="300" fill="#8CC6E8"/>' : `<ellipse cx="${x - 20}" cy="609" rx="110" ry="14" fill="#2f6b1c" opacity=".3"/>`}
+   ${bar && !(t > 99) ? `<g filter="url(#kant)"></g>` : ''}
+   <g transform="translate(${x} ${y + 560}) rotate(${rot}) scale(.46)"><g transform="translate(-512 -${sjo ? 760 : 812})"><g filter="url(#kant)" style="">${rita(p)}</g></g></g>
+   ${bar}${boll}
+   ${sjo ? `<path d="${vag}L1280 720L0 720Z" fill="#6FB2DC"/><path d="${vag}" fill="none" stroke="#EAF6FF" stroke-width="4" opacity=".7"/>` : ''}
+   <text x="30" y="56" font-family="Fredoka, sans-serif" font-size="34" fill="#fff">${text}</text>`;
+};
+window.seek(0); window.ready = true;
+</script>

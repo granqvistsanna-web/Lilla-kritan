@@ -58,7 +58,7 @@ pussel, pussel för barn, lägga pussel, gissa, gissa vad det blir, vad blir det
 
 ## Jul (10 pussel)
 
-**Inte uppladdad än.** Kanal: **lilla kritan**. Fil: `pussel-jul.mp4` (6:29, 1280×720, byggd 18 nov efter Sannas feedback: bit 1–2 tysta, bit 3–4 kommenteras när biten landat, tempo 0,88, "Ja!"-öppningar). Ställ in **Ja, det är gjort för barn**.
+**Offentlig sedan 2026-11-30:** https://youtu.be/VXZ6Te6xV9s (uppladdad 2026-11-28). Kanal: **lilla kritan**. Fil: `pussel-jul.mp4` (6:29, 1280×720, byggd 18 nov efter Sannas feedback: bit 1–2 tysta, bit 3–4 kommenteras när biten landat, tempo 0,88, "Ja!"-öppningar). Ställ in **Ja, det är gjort för barn**.
 
 Kapitlen är mätta 2026-11-28 ur bildrutorna i filmen: varje kapitel börjar när brickan är tom (samma metod som Vanliga, kalibrerat mot dess publicerade tider). Kapitlen heter som svaret, så att föräldern hittar julgranen; barnen läser inte.
 

@@ -1,0 +1,63 @@
+# ABC-mixen A–J – plan (2026-11-30)
+
+Önskemål (Sanna 30/11): en mix med ABC-filmerna A–J, **alla outron och liknande bort, fina övergångar**. Ca **42:40**.
+
+**Status 30/11:** klossbytet godkänt av Sanna för alla nio skarvar. Provklippet är byggt, `mix-abc-a-j/mix-abc-a-j.mp4` (42:49, kapitel i `kapitel.txt`), med `mix-abc-a-j/satt-ihop.py`. A har den gamla sången (`hej-a-2`, Sanna: nya är för snabb). F är den gamla renderingen. Miniatyren godkänd: tre klossar (A, B, C). Kvar: slutrenderingar, F:s nya sång, QA, YouTube-text.
+
+## Vad som klipps
+
+ABC-filmerna har ingen titel och inget logga-outro. Det som upprepas är *"Hej hej!"* i början och *"Hej då! Vi ses!"*, bokstavens svar och uttoningen i slutet.
+
+- **Början, B–J:** börjar på den tomma klossen, strax före *"Titta! Kritan ritar en bokstav."* *"Hej hej!"* sägs bara i A. Samtalet med bokstaven är kvar.
+- **Slutet, A–I:** danssången spelas hel (klipps aldrig). Bokstäverna står kvar på klossarna 0,6 s efter sista tonen, sedan övergången. Ljudet klipps vid sångens slut, så *"Hej då"* hörs inte.
+- **J:** behåller *"Hej då! Vi ses!"*, det enda hej då i mixen. Sedan prenumerera-kortet (6,7 s), som i Mix 5. Inget mixintro: A börjar direkt, som i kategorimixarna.
+
+| Del | In (s) | Sången slutar (s) | Bilden ut (s) | Börjar i mixen ca |
+|---|---|---|---|---|
+| A apan | 0 | 252,48 | 253,1 | 0:00 |
+| B björnen | 2,1 | 251,06 | 251,7 | 4:14 |
+| C citronen | 2,1 | 244,79 | 245,4 | 8:24 |
+| D dinon | 2,1 | 250,50 | 251,1 | 12:28 |
+| E elefanten | 2,1 | ca 247,3 (se nedan) | 247,9 | 16:38 |
+| F fjärilen | 2,1 | 260,86 | 261,5 | 20:45 |
+| G grisen | 3,4 | 261,83 | 262,4 | 25:05 |
+| H hunden | 2,1 | 256,99 | 257,6 | 29:25 |
+| I igelkotten | 2,1 | 250,86 | 251,5 | 33:42 |
+| J jordgubben | 2,1 | 276,18 | 281,8 (hela) | 37:52 |
+
+Tiderna kommer ur scenernas kod 30/11. Räkna om dem ur `window.LJUD` när filmerna är slutrenderade.
+
+## Övergången: klossen
+
+Varje film börjar på en tom kloss med bokstavens färg på ramen. Övergången slutar exakt i den bilden, så att skarven inte syns (9 skarvar):
+
+1. **0,0–1,0 s:** en tom kloss i nästa bokstavs färg glider in från sidan, framför bokstäverna, och växer. Varannan från höger, varannan från vänster.
+2. **1,0–1,3 s:** klossens krämvita yta fyller bilden. Här är klippet.
+3. **1,3–2,1 s:** kameran backar ut till nästa films första bild (2,1 s in i filmen, G 3,4 s, före kritan). Nästa films musikbädd börjar redan när klossen kommer in, i fas med filmen.
+
+Skript: `mix-abc-a-j/klossbyte/klossbyte.mjs`. Klossens yta ligger på (917, 552) i alla filmer utom G vid 3,4 s (896, 553), där klossen fortfarande vrids.
+
+Klossen snurrar inte och passerar framför klossarna och bokstäverna, aldrig genom dem. Ljud: `swoosh` lågt när den kommer, `pop` när kameran stannat. Musikbädden tonas in på 0,5 s. Återanvänder klossen i `alfabet/abc-e/klossar.js`. Bygg en skarv (A→B) först och visa Sanna.
+
+Reserv: mixarnas vanliga kritsvep i nästa bokstavs färg.
+
+## Att göra först
+
+1. **E:** sången ligger kvar på full nivå vid `SANG.slut` 26,2 och tar slut vid ca 26,8, så Malins *"Hej då!"* börjar över sista tonen. Rätta till ca 26,8 i scenen. Annars klipps sången i mixen.
+2. **Slutrendera A, B, C, D, E, I och J** (960×540, 15 bilder/s i dag). F, G och H är 1920×1080, 30 bilder/s.
+3. **Sanna godkänner** alla tio nya versionerna (A–E fick danssången 30/11). De A–E som ligger på YouTube är de gamla.
+4. **Ljudnivån:** A, E och J ligger på −22 LUFS, resten på ca −15. Alla till −15, topp under −1,5 dB.
+
+## Bygget
+
+1. Prov på övergången A→B → Sanna.
+2. `mix-abc-a-j/satt-ihop.sh` ur `kategori-mix.sh`, med klossen i stället för kritsvepet.
+3. Koll: täta bilder runt alla 9 skarvar, `verktyg/qa-film.sh`, lyssna på skarvarna.
+4. `youtube.md` med kapitel per bokstav och prenumerera-raden, miniatyr med "42 min" (skillen `miniatyrer`).
+
+## Innan ombygget (30/11 kväll)
+
+ABC-sessionen sätter ihop alla tio filmer på nytt (ordning b c d e g h i j f a): A med `hej-a-2`, E:s hej då vid 26,8 s, F med `hej-f-2`, hel `jippi-4`, kritiris och **prenumerera-kortet sist i varje film**. Därför i `satt-ihop.py`:
+- Mät om längd, in och sångens slut för alla tio (skriptet stoppar annars på längden). A byter till `film('a')`, E:s `svans` tas bort.
+- **J:** klipp efter kritirisen, före filmens eget prenumerera-kort, annars kommer kortet två gånger.
+- Sänk slutnivån lite: provklippets topp är −1,4 dB, gränsen −1,5.

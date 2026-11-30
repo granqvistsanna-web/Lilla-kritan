@@ -1,0 +1,31 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_type": "video",
+      "width": 960,
+      "height": 540,
+      "r_frame_rate": "15/1",
+      "duration": "249.933333",
+      "nb_frames": "3749",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "codec_type": "audio",
+      "r_frame_rate": "0/0",
+      "duration": "249.900000",
+      "nb_frames": "11716"
+    }
+  ],
+  "format": {
+    "duration": "249.933333"
+  },
+  "audio_identiskt": true,
+  "audio_matning": {
+    "LUFS": -14.4,
+    "true_peak_dBFS": -1.9
+  }
+}

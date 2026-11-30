@@ -4,7 +4,7 @@
 
 Från 28/11 gäller fortfarande: ingen Tittut alls, sex nya pussel, inget från Skogen i Gissa. **Ändrat:** sångerna 006 och 014 är borta, eftersom de inte är med i listan 30/11. 055, 059 och 066 är nya i listan.
 
-Ca **74 min** (Mix 5 är 68:47), inte byggd än.
+**72:20** (Mix 5 är 68:47). Första bygget 30/11: `mix-6/satt-ihop.sh` → `mix-6/mix-6.mp4`, på feedbacksidan (mix-6).
 
 ## Delarna
 
@@ -19,14 +19,14 @@ Längden är scenens längd i repot 30/11, före klippningen nedan.
 | | 055 Räven borstar tänderna | 3:29 | offentlig |
 | | 056 Räven går och lägger sig | 3:12 | offentlig |
 | | 057 Katten tvättar händerna | 3:50 | offentlig |
-| | 058 Pandan leker ute | ca 4:50 | **väntar:** Sannas godkännande, sedan slutrendering (scenen är 15 bilder/s nu) |
+| | 058 Pandan leker ute | 4:54 | slutrenderad 30/11 (godkänd i förhandsvisningen), slutfilmen på feedbacksidan |
 | | 059 Räven plockar blåbär | 3:08 | offentlig |
 | | 060 Kaninen går på pottan | 3:54 | offentlig |
 | | 061 Tvättbjörnen bygger i sanden | 3:35 | ny film 30/11, inte publicerad |
 | Kritans bok | 062 Sommaren i boken | 4:30 | **kontrollera:** godkänd scen och ny `satt-ihop.sh` 30/11, men filmen är från 29/11 |
 | | 063 Hösten i boken | 5:08 | ny film 30/11 |
-| | 064 Vintern i boken | 5:18 | **väntar:** Sannas godkännande |
-| | 065 Våren i boken | ca 4:38 | **väntar:** Sannas godkännande (ny scen 30/11 20:27) |
+| | 064 Vintern i boken | 5:18 | klar, godkänd 30/11 |
+| | 065 Våren i boken | ca 4:38 | klar, godkänd 30/11 (scenen 30/11 20:27) |
 | | 066 Kaninen och vanten i boken | 4:22 | godkänd 30/11 |
 | Pussel | `pussel-mix-6`: badankan, paraplyet, tandborsten | 2:17 | renderad 28/11 |
 | | `pussel-mix-6b`: vattenkannan, glassen, vanten | 2:13 | renderad 28/11 |

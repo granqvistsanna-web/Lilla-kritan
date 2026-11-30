@@ -1,5 +1,7 @@
 # YouTube – Avsnitt 057 Katten tvättar händerna
 
+**Offentlig sedan 2026-11-30:** https://youtu.be/y_4LztPmfkE. Undertexter: `film/avsnitt-057.sv.srt` (Malins exakta repliker, tiderna mätta mot filmens ljud), publicerade på videon.
+
 Kanal: **lilla kritan**. Fil: `film/avsnitt-057.mp4` (4:00, slutrenderingen 26 nov, `film/satt-ihop.sh`). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman i tvålens rosa, "4 min"; utan text `thumbnail/miniatyr-utan-text.png`). Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång, som 020 Grisen badar: Malin berättar och katten svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång.

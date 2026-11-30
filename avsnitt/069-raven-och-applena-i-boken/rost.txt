@@ -1,0 +1,47 @@
+01-titta-en-bok  [warmly] Titta! En bok.
+02-host-i-boken  [happy] Oj! Det är höst i boken!
+03-appeltrad  [warmly] Titta, äppelträd! Så många äpplen!
+04-hej-raven  [happy] Hej, räven! Hej, hej!
+05-plocka-applen  [curious] Vill du plocka äpplen, räven?
+06-applena-ar-mogna  [warmly] Ja, nu är äpplena mogna.
+07-var-ska-applena-ligga  [curious] Men var ska äpplena ligga?
+08-kritan-ritar-runt  [warmly] Titta, kritan ritar något runt.
+09-ett-hjul  [curious] Ett hjul … Vad blir det nu?
+10-en-skottkarra  [happy] En skottkärra! Varsågod, räven.
+11-tack-kritan  [happy] Tack, kritan!
+12-raven-skakar  [warmly] Räven skakar på trädet.
+13-ett-apple  [warmly] Ett äpple.
+14-tva-applen  [warmly] Två äpplen.
+15-tre-applen  [happy] Tre äpplen!
+16-apple-pa-huvudet  [surprised] Oj! Ett äpple på huvudet!
+17-applet-rullar-ivag  [chuckles] Ha ha! Och nu rullar äpplet iväg.
+18-ska-du-hamta  [curious] Räven, ska du hämta äpplet?
+19-ta-med-skottkarran  [cheerfully] Bra idé! Ta med dig skottkärran.
+20-hjulet-snurrar  [playfully] Hjulet snurrar, runt, runt, runt.
+21-ser-du-applet  [curious] Var är äpplet nu? Ser du det?
+22-vid-lovhogen  [happy] Där! Äpplet ligger vid lövhögen.
+23-lovhogen-snarkar  [surprised] Men … lövhögen snarkar!
+24-vem-snarkar  [curious] Vem är det som snarkar?
+25-en-igelkott  [happy] En igelkott! Hej, igelkotten!
+26-smakar-pa-applet  [chuckles] Igelkotten smakar på äpplet. Mums!
+27-sova-hela-vintern  [softly] Nu gäspar den. Igelkotten ska sova hela vintern.
+28-loven-blaser-bort  [surprised] Oj då! Alla löven blåste bort.
+29-inga-lov-att-sova-i  [curious] Hm … nu har igelkotten inga löv att sova i.
+30-kritan-ritar-langt  [curious] Kritan ritar något långt. Vad blir det?
+31-en-kratta  [happy] En kratta! Varsågod, räven.
+32-tack-for-krattan  [happy] Tack för krattan, kritan!
+33-kratta-lov-1  [playfully] Kratta, kratta … löv!
+34-en-liten-lovhog  [warmly] En liten lövhög.
+35-kratta-lov-2  [playfully] Kratta, kratta … löv!
+36-en-mellanstor-lovhog  [warmly] En mellanstor lövhög.
+37-kratta-lov-3  [playfully] Kratta, kratta … löv!
+38-en-stor-lovhog  [happy] En stor lövhög!
+39-kryper-in  [softly] Nu kryper igelkotten in i löven.
+40-raven-baddar-om  [softly] Räven bäddar om den. Ett löv … två löv … tre löv.
+41-god-natt  [softly] God natt, igelkotten.
+42-ater-tyst  [softly] Räven äter ett äpple. Tyst, tyst.
+43-hej-da-appeltraden  [warmly] Hej då, äppelträden!
+44-hej-da-skottkarran  [warmly] Hej då, skottkärran! Hej då, krattan!
+45-sov-gott  [softly] Hej då, igelkotten. Sov gott.
+46-hej-da-raven  [warmly] Hej då, räven!
+47-vi-ses-snart  [warmly] Hej då! Vi ses snart! [giggles]

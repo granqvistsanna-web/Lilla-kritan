@@ -1,0 +1,11 @@
+# Skottkärran
+
+En skottkärra från sidan, hjulet till vänster och två skaft till höger: himmelsblå balja (#3B9BE8), gult hjul med brunt däck och fyra ekrar, bruna skaft och ett ben. Inget ansikte, ingen mörk kontur.
+
+Används i: 069 Räven och äpplena i boken (kritan ritar den, hjulet först).
+
+**Filer (2026-11-30):** Sannas Flow-bild `assets/rekvisita/skottkarra/original/skottkarra-1.jpg`. Urklipp med kant 4 px (1 %): `cut/skottkarra.png` (hela, till kritans fyllning), `cut/skottkarra-utan-hjul.png` och `cut/skottkarra-hjul.png` (mitten mitt i bilden). Hjulets mitt i kärrans bild: (156,5, 286), radie 134,5. Luckorna mellan ekrarna är genomskinliga. **Nedre skaftet är förlängt 1,72 gånger och vridet upp 4,5°**, så att det når rävens nedre tass. Äpplena ligger bakom kortet och sticker upp över kanten. Kontur: `cut/skottkarra-kontur.json`, hjulet först.
+
+```prompt
+Images 1 and 2 are STYLE references only: copy their drawing technique exactly (flat premium wax crayon, clean bold even colour fill with a subtle fine crayon grain, soft toddler picture-book look, no dark outline, thick clean even white sticker border), not their subjects. Draw TWO separate things with lots of white space between them. On the left, large: ONE simple child's wheelbarrow seen exactly from the side, its wheel at the far LEFT and its handles pointing to the RIGHT. A deep rounded open tub in bold sky blue (#3B9BE8) with a thick straight top rim, one big round front wheel in warm yellow (#FFC61A) with a dark brown (#4A2E22) tyre and four thick spokes, one short straight brown support leg under the back of the tub, and two straight sturdy wooden handles in warm brown (#9A6236) reaching out to the right past the tub, almost horizontal, one clearly above the other with a gap between them; the upper handle is longer and ends nearly as high as the top rim, the lower handle is a little shorter. The wheel and the leg stand on the same flat level. The wheelbarrow is about twice as long as it is tall, the wheel a bit more than half its height. The tub is empty. On the right, smaller: the SAME wheel alone, a perfect circle seen straight from the side. No face, no eyes, no apples, no leaves, no person, no shading, no 3D, no shine, no outline. Plain pure solid white background, no shadow, no ground, no text.
+```

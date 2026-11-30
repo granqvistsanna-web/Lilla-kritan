@@ -1,0 +1,50 @@
+01-titta-en-bok  [warmly] Titta! En bok.
+02-sommar-i-boken  [happy] Det är sommar i boken.
+03-solen-skiner  [softly] Solen skiner på dammen.
+04-hej-grodan  [happy] Hej, grodan! Hej, hej!
+05-vad-vill-du-gora  [curious] Vad vill du göra i dag, grodan?
+06-leka-vid-dammen  [happy] Jaså, du vill leka vid dammen.
+07-inget-att-leka-med  [warmly] Men du har inget att leka med.
+08-kritan-ritar-nagot  [warmly] Titta, kritan ritar något.
+09-vad-blir-det-nu  [curious] Hm … vad blir det nu?
+10-en-badboll  [happy] En badboll! Varsågod, grodan.
+11-tack-kritan  [happy] Tack, kritan!
+12-alldeles-platt  [gently] Titta, bollen blev alldeles platt.
+13-blasa-upp-bollen  [curious] Ska du blåsa upp badbollen?
+14-blas-puh  [playfully] Blås, blås … puh!
+15-bollen-ar-liten  [warmly] Bollen är liten.
+16-lite-storre  [warmly] Nu är den lite större.
+17-bollen-ar-stor  [happy] Nu är bollen stor!
+18-dar-flog-bollen  [surprised] Hoppsan! Där flög bollen!
+19-platt-som-pannkaka  [giggles] Platt som en pannkaka … på huvudet!
+20-bollen-behover-propp  [warmly] Bollen behöver sin propp.
+21-en-gang-till-puh  [playfully] En gång till. Blås, blås … puh!
+22-i-med-proppen  [softly] Och i med proppen. Så där.
+23-vem-kommer-dar  [curious] Vem kommer där, i vassen?
+24-en-gul-ankunge  [happy] En liten gul ankunge! Hej, ankungen!
+25-vill-du-ocksa-leka  [curious] Vill du också leka med bollen, ankungen?
+26-leka-tillsammans  [happy] Då kan ni leka tillsammans.
+27-ett-tva-tre-kasta  [playfully] Ett, två, tre … kasta!
+28-plask  [happy] Plask!
+29-puttar-med-nabben  [warmly] Ankungen puttar tillbaka bollen med näbben.
+30-den-flog-langt  [surprised] Oj! Den flög långt!
+31-var-ar-badbollen  [curious] Var är badbollen?
+32-dar-bland-bladen  [happy] Ja, där! Bland de gröna bladen.
+33-hittat-nagot-rott  [curious] Grodan har hittat något rött.
+34-sma-roda-smultron  [happy] Smultron! Små, röda smultron.
+35-ska-du-plocka  [curious] Ska du plocka smultron, grodan?
+36-rullade-ur-handen  [surprised] Hoppsan! Smultronen rullade ur handen.
+37-bara-ett-streck  [curious] Bara ett streck? Vad blir det?
+38-ett-stra  [happy] Ett strå! Varsågod, grodan.
+39-tack-for-straet  [happy] Tack för strået, kritan!
+40-ett-smultron  [playfully] Ett smultron … plopp!
+41-tva-smultron  [playfully] Två smultron … plopp!
+42-tre-smultron  [happy] Tre smultron … plopp!
+43-till-ankungen  [warmly] Ett smultron till ankungen.
+44-till-grodan-mums  [happy] Och ett till grodan. Mums!
+45-det-sista-till-dig  [warmly] Och det sista smultronet … det är till dig!
+46-hej-da-ankungen  [warmly] Hej då, ankungen!
+47-hej-da-badbollen  [warmly] Hej då, badbollen!
+48-hej-da-smultronen  [warmly] Hej då, smultronen!
+49-hej-da-grodan  [warmly] Hej då, grodan!
+50-vi-ses-snart  [warmly] Hej då! Vi ses snart!

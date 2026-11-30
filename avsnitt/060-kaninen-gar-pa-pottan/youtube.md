@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 060 Kaninen går på pottan
 
-YouTube: https://youtu.be/1lJI3nMl3jk – uppladdad 2026-11-28 som **privat**, inte schemalagd.
+**Offentlig sedan 2026-11-30:** https://youtu.be/1lJI3nMl3jk (uppladdad 2026-11-28).
 
 Kanal: **lilla kritan**. Fil: `film/avsnitt-060.mp4` (4:04, slutrenderingen i molnet 28 nov, `film/satt-ihop.sh`). Undertexter: `film/avsnitt-060.sv.srt` (Malins exakta repliker). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman i bollens blå, "4 min"; utan text `thumbnail/miniatyr-utan-text.png`). Ställ in **Ja, det är gjort för barn**.
 

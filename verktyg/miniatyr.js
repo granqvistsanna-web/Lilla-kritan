@@ -121,7 +121,7 @@ function abcKloss(g, farg, bokstav) {
   el('rect', { x: x + 16, y: y + 16, width: s, height: s, rx: 26, fill: '#b9814c', filter: 'url(#mi-vax-latt)' }, m);   // klossens sida, djupet
   el('rect', { x, y, width: s, height: s, rx: 26, fill: '#dba56c', filter: 'url(#mi-vax-latt)' }, m);
   el('rect', { x: x + 20, y: y + 20, width: s - 40, height: s - 40, rx: 16, fill: '#fbf4e4', stroke: farg, 'stroke-width': 12 }, m);
-  text(bokstav, x + s / 2, y + s / 2 + 58, 168, s - 64, farg, m, { stroke: '#fff', 'stroke-width': 6, 'paint-order': 'stroke' });
+  text(bokstav, x + s / 2, y + s / 2 + (bokstav.length > 1 ? 24 : 58), 168, s - (bokstav.length > 1 ? 84 : 64), farg, m, { stroke: '#fff', 'stroke-width': 6, 'paint-order': 'stroke' });
 }
 
 async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = null, abc = null }) {

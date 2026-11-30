@@ -1,0 +1,51 @@
+01-titta-en-bok  [warmly] Titta! En bok.
+02-var-i-boken  [happy] Det är vår i boken.
+03-odlingsladan-ar-tom  [curious] Odlingslådan är tom. Vad ska växa här?
+04-vad-blir-det  [curious] Hm … vad blir det nu?
+05-en-morot  [happy] En morot! En påse med morotsfrön.
+06-hej-musen  [happy] Hej, musen! Hej, hej!
+07-ska-du-odla  [curious] Ska du odla morötter?
+08-varsagod-frona  [warmly] Varsågod, musen. Här är fröna.
+09-tack-kritan  [happy] Tack, kritan!
+10-ett-fro-1  [playfully] Ett frö … plopp!
+11-ett-fro-2  [playfully] Ett frö … plopp!
+12-ett-fro-3  [playfully] Ett frö … plopp!
+13-klapp-klapp  [warmly] Klapp, klapp. Nu ligger fröna i jorden.
+14-frona-ar-torstiga  [curious] Inget växer än. Fröna är törstiga.
+15-kritan-ritar-igen  [curious] Titta. Kritan ritar igen.
+16-ett-moln  [happy] Ett moln!
+17-regn-pa-frona  [softly] Plipp, plipp. Regnet vattnar fröna.
+18-blot-nos  [giggles] Nu blev nosen blöt!
+19-titta-under-jorden  [curious] Ska vi titta under jorden?
+20-frona-sover  [softly] Där ligger fröna och sover.
+21-en-liten-rot  [warmly] Ett frö vaknar. En liten rot växer.
+22-god-natt  [softly] Solen går ner. God natt, musen.
+23-god-morgon  [happy] Solen går upp. God morgon, musen!
+24-gron-blast  [happy] Titta, det växer! Grön blast.
+25-vilken-ar-storst  [curious] Vilken är störst?
+26-liten-mellan-stor  [warmly] Ja, den! Liten, mellan, stor.
+27-dra-upp-en-morot  [cheerfully] Ska du dra upp en morot?
+28-dra-upp-1  [playfully] Dra, dra … upp!
+29-en-liten-morot  [chuckles] En liten, liten morot.
+30-dra-upp-2  [playfully] Dra, dra … upp!
+31-en-storre-morot  [happy] En större morot!
+32-dra-dra  [playfully] Dra, dra …
+33-sitter-fast  [chuckles] Hoppsan! Moroten sitter fast.
+34-vem-graver  [curious] Vem är det som gräver?
+35-en-mullvad  [happy] En mullvad! Hej, mullvaden!
+36-drar-och-knuffar  [warmly] Musen drar. Mullvaden knuffar.
+37-dra-upp-3  [playfully] Dra, dra … upp!
+38-en-stor-morot  [surprised] Oj! En stor, stor morot!
+39-en-bit-till-dig  [warmly] Tack, mullvaden! En bit till dig.
+40-knapra  [playfully] Knapra, knapra … mums!
+41-dags-att-saga-hej-da  [warmly] Det är dags att säga hej då.
+42-hej-da-molnet  [warmly] Hej då, molnet! Hej då, solen!
+43-hej-da-mullvaden  [warmly] Hej då, moroten! Hej då, mullvaden!
+44-hej-da-kritan  [softly] Hej då, kritan. Tack för hjälpen.
+45-hej-da-musen  [warmly] Hej då, musen!
+46-vi-ses-snart  [happy] Hej då! Vi ses snart!
+47-en-spade  [happy] Titta, en spade! Ska du gräva?
+48-grav-1  [playfully] Gräv, gräv … ett hål!
+49-grav-2  [playfully] Gräv, gräv … två hål!
+50-grav-3  [happy] Gräv, gräv … tre hål!
+51-knack  [surprised] Knäck! Två bitar.

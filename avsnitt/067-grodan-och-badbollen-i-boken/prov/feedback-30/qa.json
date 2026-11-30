@@ -1,0 +1,89 @@
+{
+  "errors": [],
+  "deterministic": [
+    {
+      "t": 67,
+      "pass": true,
+      "maxDelta": 0,
+      "changedPixels": 0
+    },
+    {
+      "t": 89,
+      "pass": true,
+      "maxDelta": 0,
+      "changedPixels": 0
+    },
+    {
+      "t": 112.6,
+      "pass": true,
+      "maxDelta": 1,
+      "changedPixels": 8
+    },
+    {
+      "t": 173,
+      "pass": true,
+      "maxDelta": 0,
+      "changedPixels": 0
+    },
+    {
+      "t": 209.6,
+      "pass": true,
+      "maxDelta": 0,
+      "changedPixels": 0
+    },
+    {
+      "t": 215,
+      "pass": true,
+      "maxDelta": 0,
+      "changedPixels": 0
+    },
+    {
+      "t": 223,
+      "pass": true,
+      "maxDelta": 0,
+      "changedPixels": 0
+    },
+    {
+      "t": 226,
+      "pass": true,
+      "maxDelta": 0,
+      "changedPixels": 0
+    }
+  ],
+  "headMotion": [
+    0.02572637951164558,
+    0.0012577146542942508,
+    0
+  ],
+  "duckMotion": {
+    "a": {
+      "blink": 0,
+      "huvud": -1.1563331893609674,
+      "vinge": -35.84044044339876,
+      "nabb": 0.4535259259259847,
+      "ben": [
+        0,
+        0
+      ]
+    },
+    "b": {
+      "blink": 0,
+      "huvud": 3.4213190222416507,
+      "vinge": -14.275599982077456,
+      "nabb": 0.55,
+      "ben": [
+        0,
+        0
+      ]
+    }
+  },
+  "strawAt226": {
+    "p": [
+      -0.07999999999999999,
+      0.087,
+      0.68
+    ],
+    "r": 0.06000000000000005,
+    "visible": true
+  }
+}

@@ -186,7 +186,9 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Säcken med paket | [sack-paket.md](sack-paket.md) | Julkalendern 2026 (lucka 5) |
 | Snögubben | [snogubbe.md](snogubbe.md) | Julkalendern 2026 (lucka 8) |
 | Snöbollen | [snoboll.md](snoboll.md) | Julkalendern 2026 (lucka 8) |
-| Moroten | [morot.md](morot.md) | Julkalendern 2026 (lucka 8) |
+| Moroten | [morot.md](morot.md) | Julkalendern 2026 (lucka 8), 068 |
+| Fröpåsen med morot | [fropase-morot.md](fropase-morot.md) | 068 |
+| Mullvaden | [mullvad.md](mullvad.md) | 068 |
 | Tomteluvan | [tomteluva.md](tomteluva.md) | Julkalendern 2026 (lucka 23) |
 | Dörren | [dorr.md](dorr.md) | Julkalendern 2026 (lucka 13) |
 | Julskinkan | [julskinka.md](julskinka.md) | 036 |
@@ -247,4 +249,6 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Löven (orange, röd, gul, brun) | [lov.md](lov.md) | 063 |
 | Gula tulpanen | [tulpan-gul.md](tulpan-gul.md) | 065 |
 | Vattenkannan | [vattenkanna.md](vattenkanna.md) | 065 |
+| Skottkärran | [skottkarra.md](skottkarra.md) | 069 |
+| Krattan | [kratta.md](kratta.md) | 069 |
 | Humlan (ABC) | [humla-abc.md](humla-abc.md) | ABC H |

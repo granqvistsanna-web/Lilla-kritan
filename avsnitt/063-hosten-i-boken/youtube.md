@@ -1,12 +1,12 @@
 # YouTube – Avsnitt 063 Hösten i boken
 
-Kanal: **lilla kritan**. Fil: `film/avsnitt-063.mp4` (LANGD, scenen och prenumerera-kortet sist, ingen logga sedan 28/11). Undertexter: `film/avsnitt-063.sv.srt` (Malins exakta repliker, tider från scenens radtider). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans boks mall, utan längd). Ställ in **Ja, det är gjort för barn**.
+Kanal: **lilla kritan**. Fil: `film/avsnitt-063.mp4` (5:15, scenen och prenumerera-kortet sist, ingen logga sedan 28/11). Undertexter: `film/avsnitt-063.sv.srt` (Malins exakta repliker, tider från scenens radtider). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans boks mall, utan längd). Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång, berättad i den uppfällbara boken (Kritans bok, som 062 och 064): Malin berättar och räven svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
 Kapitlen är Malins repliker i filmen (scenens radtider), avrundat nedåt, minst 10 s per kapitel och det första på 0:00. Ändras filmen: mät om.
 
-Ingen ljudkredit behövs: inga ljud i filmen är märkta CC BY i `assets/ljud/effekter/README.md` (CC0: `prassel-lov`, `prassel-tyg`, `vind-host`, `hopp-mjuk`, `landa-mjuk`; resten ElevenLabs eller egna).
+Ingen ljudkredit behövs: inga ljud i filmen är märkta CC BY i `assets/ljud/effekter/README.md` (CC0: `prassel-lov`, `prassel-tyg`, `vind-host`, `hopp-mjuk`, `landa-mjuk`; för flera äldre effekter står ingen licens i README).
 
 ## Titel
 
@@ -21,11 +21,9 @@ Boken öppnas, och det är höst! Kritan ritar ett löv på trädet, och hela tr
 
 En bilderbok i vaxkrita för de minsta, ungefär 1–3 år. Berättaren pratar med räven, och räven svarar med glada små ljud. Gissa med: vad ritar kritan? Lär er att löven byter färg och faller på hösten, säg färgerna röd, gul och brun, räkna till tre och känn skillnad på kallt och varmt.
 
-0:00 Titta! En bok om hösten
-0:08 Kritan ritar – vad blir det?
+0:00 En bok om hösten – vad ritar kritan?
 0:20 Så många löv – röda och gula
-0:36 Hej, räven!
-0:45 Oj, nu blåser det!
+0:36 Hej, räven! Oj, nu blåser det!
 0:59 Kritan ritar något varmt
 1:14 Tack, kritan! Halsduken på
 1:34 En stor lövhög – hopp!
