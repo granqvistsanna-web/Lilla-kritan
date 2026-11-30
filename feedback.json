@@ -15154,9 +15154,10 @@
   "sec": 149,
   "tags": [],
   "note": "weird overlap of spade and water",
-  "fixed": false,
+  "fixed": true,
   "at": 1796059878740,
-  "render": "2026-11-30 17:50 (förhandsvisning: ny spade, nya repliker, nya nyfikna ljud, munnen följer ljudet, vågor)"
+  "render": "2026-11-30 17:50 (förhandsvisning: ny spade, nya repliker, nya nyfikna ljud, munnen följer ljudet, vågor)",
+  "fixedAt": 1796061041489
  },
  "gu276l5v3qmx3jp609": {
   "ep": "061",
@@ -15164,9 +15165,10 @@
   "sec": 205,
   "tags": [],
   "note": "polish feet in pöl",
-  "fixed": false,
+  "fixed": true,
   "at": 1796059912617,
-  "render": "2026-11-30 17:50 (förhandsvisning: ny spade, nya repliker, nya nyfikna ljud, munnen följer ljudet, vågor)"
+  "render": "2026-11-30 17:50 (förhandsvisning: ny spade, nya repliker, nya nyfikna ljud, munnen följer ljudet, vågor)",
+  "fixedAt": 1796061041489
  },
  "fnhubxu5xhmx3jpicf": {
   "ep": "061",
@@ -15174,9 +15176,10 @@
   "sec": 56,
   "tags": [],
   "note": "polish ears",
-  "fixed": false,
+  "fixed": true,
   "at": 1796059928607,
-  "render": "2026-11-30 17:50 (förhandsvisning: ny spade, nya repliker, nya nyfikna ljud, munnen följer ljudet, vågor)"
+  "render": "2026-11-30 17:50 (förhandsvisning: ny spade, nya repliker, nya nyfikna ljud, munnen följer ljudet, vågor)",
+  "fixedAt": 1796061041487
  },
  "eb9fsyirc4mx3jq6rk": {
   "ep": "061",
@@ -15184,8 +15187,9 @@
   "sec": 80,
   "tags": [],
   "note": "oops a abrupt cut here",
-  "fixed": false,
+  "fixed": true,
   "at": 1796059960256,
-  "render": "2026-11-30 17:50 (förhandsvisning: ny spade, nya repliker, nya nyfikna ljud, munnen följer ljudet, vågor)"
+  "render": "2026-11-30 17:50 (förhandsvisning: ny spade, nya repliker, nya nyfikna ljud, munnen följer ljudet, vågor)",
+  "fixedAt": 1796061041489
  }
 }
