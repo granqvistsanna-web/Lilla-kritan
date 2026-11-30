@@ -27,18 +27,18 @@ En bilderbok i vaxkrita för de minsta, ungefär 1–3 år. Berättaren pratar m
 0:19 En gul gungand
 0:30 Hej, pandan!
 0:44 Inget att leka med?
-1:07 Kritan ritar en boll – tack!
+1:08 Kritan ritar en boll – tack!
 1:24 En röd boll med gula ränder
-1:43 Bollen gungar på gunganden
-1:56 Rulla, rulla – i sandlådan!
-2:13 Bakom gunganden
-2:23 Kan du se var bollen är?
-2:51 Bollen fastnar i trädet
-3:11 Ett rött äpple
-3:40 Kritan ritar en hink
-4:00 Mums, äpplet!
-4:07 Pandan gungar
-4:27 Hej då, pandan!
+1:44 Bollen gungar på gunganden
+1:57 Rulla, rulla – i sandlådan!
+2:15 Bakom gunganden
+2:25 Kan du se var bollen är?
+2:53 Bollen fastnar i trädet
+3:13 Ett rött äpple
+3:39 Kritan ritar en hink
+4:02 Mums, äpplet!
+4:12 Pandan gungar
+4:33 Hej då, pandan!
 
 Lilla Kritan är tecknade sånger och berättelser i vaxkrita för små barn: en sak i taget och mycket upprepning.
 

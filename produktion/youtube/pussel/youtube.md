@@ -62,7 +62,7 @@ pussel, pussel för barn, lägga pussel, gissa, gissa vad det blir, vad blir det
 
 Kapitlen är mätta 2026-11-28 ur bildrutorna i filmen: varje kapitel börjar när brickan är tom (samma metod som Vanliga, kalibrerat mot dess publicerade tider). Kapitlen heter som svaret, så att föräldern hittar julgranen; barnen läser inte.
 
-Ljudkredit: ingen CC BY. Musiken är `karol-up-on-the-housetop-slinga` (instrumental julkarol). Tomtens ho-ho är `hoho-tomte-3` (CC0, Bollenator), bjällrorna är CC0 (beerbelly38). **Att dubbelkolla:** ursprunget för karol-inspelningen är inte dokumenterat i repot (den dokumenterade YouTube-nedladdningen ligger i `inte-egen/` och används inte) – verifiera källan före uppladdning.
+Ljudkredit: ingen CC BY. Musiken är `karol-up-on-the-housetop-slinga` (instrumental julkarol). Tomtens ho-ho är `hoho-tomte-3` (CC0, Bollenator), bjällrorna är CC0 (beerbelly38). **Musikens källa (kontrollerad 2026-11-28):** spår 3 på heroboards samling *No Copyright Music: Christmas Instrumentals* (dYyPTy6425U), enligt dess beskrivning ur YouTube Audio Library, fri att använda mot kredit i beskrivningen.
 
 Miniatyr: `thumbnail-jul/miniatyr-strimma.png` (färgstrimman, röd, "6 min", `node verktyg/miniatyr-render.mjs pussel-jul`; hjälten är bildrutan 3:45 ur filmen: snögubben stor och glad med gnistor).
 
@@ -93,6 +93,10 @@ Ett pussel för de minsta, ungefär 1–3 år. Peka på biten, säg vad du ser o
 5:48 Kälken
 
 Lilla Kritan är tecknade sånger och berättelser för små barn: en sak i taget och mycket upprepning.
+
+Musik: Up on the Housetop (instrumental), YouTube Audio Library via heroboard, https://www.youtube.com/watch?v=dYyPTy6425U
+
+Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berättelser för de minsta.
 
 #julpussel #pussel #lillakritan
 ```

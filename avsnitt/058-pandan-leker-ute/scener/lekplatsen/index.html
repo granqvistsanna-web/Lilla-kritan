@@ -97,17 +97,17 @@ const PINNE_V = 30, PINNE_L = 160, PINNE_UNDER = 25, P_HALL = [421, 717], HALL =
 const HX = Math.round(P_HALL[0] - PINNE_L * Math.sin(PINNE_V * Math.PI / 180)), HINK = [HX, Math.round(P_HALL[1] - PINNE_L * Math.cos(PINNE_V * Math.PI / 180)), 250];
 const HINK_NER = [330, 965, 250];   // på marken efter klippet till rad 25, pinnen ligger bredvid
 const BD = 120, BR = BD / 2, BY = MARK - BR;
-const IN = [860, MARK], VID_GUNG = [820, MARK], SAND_P = [1330, MARK], VID_TRAD = [720, MARK], TRAD_P = [610, 945];
+const IN = [860, MARK], VID_GUNG = [800, MARK], SAND_P = [1330, MARK], VID_TRAD = [765, MARK], TRAD_P = [610, 945];
 const GS = GUNG[2] / (970 - 76), PIV = [GUNG[0] + (500 - 532) * GS, GUNG[1] + (930 - 970) * GS];   // gunganden vickar runt fjäderns fot
 const SADEL_Y = GUNG[1] - GUNG[2] * (1 - 0.385);
 const SITT = [GUNG[0] - 104, SADEL_Y + 30];
 const B_SADEL = [GUNG[0] - 59, SADEL_Y - BR + 4];
 // bakom gunganden: vid stjärtens sida, längre bak på marken, så att bollen aldrig syns under anden (Sanna 28/11, 2:16)
-const B_FRAM = [630, BY], B_F2 = [570, BY], B_F3 = [1040, BY], B_GUNG = [1010, 800 - BR];   // marken vid staketet, bakom stjärten: halva bollen syns vid stjärtens sida
+const B_FRAM = [630, BY], B_F2 = [570, BY], B_F3 = [1040, BY], B_GUNG = [972, 872 - BR];   // på marken (Sanna 28/11 kväll, 2:16 "lower ball to the ground"), bakom stjärtens vänstra kant
 // sandlådans träkant (y 416 i bilden): bollen sjunker ner i sanden bakom kanten, en sandvall ligger framför (Sanna 27/11, 2:09 "polish")
 // högre upp i sanden: bollen ligger uppe i sandhögen, sandvallen runt nedre delen (Sanna 27/11, 2:08 "place ball higher up in sand")
 const SAND_KANT = SANDL[1] - (798 - 416) * SANDL[2] / (798 - 115), B_SAND = [SANDL[0] - 60, SAND_KANT - 0.95 * BR];
-const B_TRAD = [436, 914 - BR], B_TRADF = [520, BY];
+const B_TRAD = [436, 914 - BR], B_TRADF = [566, BY], TRAD_ROT = 552;   // bollen rullar fram till höger om stammens rot (x 490): lagret byts först när den är fri (TRAD_ROT), så den aldrig går genom trädet (Sanna 28/11 kväll, 2:40)
 // hinken på en pinne (Sanna 28/11, 3:41 "lift ball down in bucket"): kritan ritar den i luften där pandan håller den, pinnen ner
 // till tassen och hinken under bollen; bollen ramlar i, pandan sänker ner hinken (lutar pinnen kring tassen) och ställer den på marken
 const B_KRONA = [HX, 320];
@@ -115,7 +115,7 @@ const iHinkB = ([x, fot]) => [x, fot - (951 - 396) * HINK[2] / (951 - 64)];   //
 const B_HINK = iHinkB([HINK[0], HINK[1]]);
 // äpplet större (Sanna 28/11, 3:18 "bigger apple"); rullar iväg längre, med vinden
 const APPLE_FRAN = [455, 600], APPLE_LAND = [455, 975],   // faller till vänster om pandan, aldrig framför ansiktet
-      APPLE_STOPP = [1024, 980], APPLE_GUNG = [700, 980], APPLE_H = 80;
+      APPLE_STOPP = [1024, 980], APPLE_GUNG = [785, 940], APPLE_H = 80;
 // rad 24d: hinken lutas ner (0,3–2,5) och ställs på marken (slapp), skuttet landar, pandan går till äpplet, böjer sig (från, nere, uppe igen)
 const PLOCK = [1014, 756];
 const NER = { slapp: 2.5, arm: 4, skutt: 3.3, ga: [3.75, 4.85], boj: [4.85, 5.3, 5.85] };
@@ -123,8 +123,8 @@ const GPAPP = [960, 940, 760];
 // bollens vridning bär över mellan raderna, så att den aldrig hoppar tillbaka till grundläget (Sanna 28/11, 1:35)
 const rv = (a, b) => (b - a) / BR * 57.3;
 const R = { r7: -150 }; R.sadel = R.r7 - 320; R.r9b = R.sadel - 80; R.sand = R.r9b + rv(1040, 1300) + 120;
-R.gung = R.sand - 140 + rv(1440, B_GUNG[0]); R.trad = R.gung + rv(B_GUNG[0], B_TRAD[0]); R.tradf = R.trad + rv(B_TRAD[0] - 6, B_TRADF[0]);
-R.krona = R.tradf - 260; R.hink = R.krona + 30;
+R.gung = R.sand - 140 + rv(1440, B_GUNG[0]); R.trad = R.gung + rv(B_GUNG[0], B_TRAD[0]); R.tradf = R.trad + rv(0, 200);
+R.krona = R.tradf - 260; R.hink = R.krona + 30; R.famn = R.hink - 120;
 
 let L, G, BLINKA, LF, KONT = {}, TT = 0, ZOOM = 1, RAD = [], RR = {}, ROSTER = [], DURATION = 0, J = {};
 let T_RIT, T_B, T_H, T_SITT;
@@ -158,6 +158,7 @@ const K_RULL = [1.35, 1209, 680];   // pandan, anden och sandlådan: bollen rull
 const K_NER = [1.3, 738, 665];       // hinken ner på marken, pandan bort till äpplet (24d)
 const K_APP = [3.2, APPLE_STOPP[0], APPLE_STOPP[1] - 40];
 const K_KRONA = [2.6, B_KRONA[0] + 20, B_KRONA[1] + 20];
+const HINK_P = [590, MARK], K_HINKP = [1.45, 580, 700];   // pandan vid hinken (25b)
 const K_HINK = [2.4, HINK[0] + 40, B_HINK[1]];
 
 // --- Saker --------------------------------------------------------------------------------------------------------------------
@@ -224,10 +225,13 @@ const pip = (tl, a) => bump(a, a + 0.22, tl);
 // äter äpplet (rad 25, sekunder in i raden): klipp till närbild, lyfter, bettet på mums-ljudet (2,91), tuggar, mums-ansiktet, ner.
 // arm0/arm1 = [klapp, vinkel, armY] för den högra handen framför kroppen: vid magen / vid munnen
 const AT = { klipp: 1.6, upp: [1.85, 2.6], bett: 2.91, mums: 4.0, ner: [4.9, 5.6], arm0: [140, -95, -10], arm1: [126, -142, -94], kam: [2.8, 830, MARK - 250], H: 80, i_hand: [-2, 35] };
+// bollen på huvudet (rad 6d): klippet, [kastet, duns 1, duns 2, av huvudet, landar], bollens mitt när den ligger på huvudet, hur djupt dunsen trycker
+const HUV = { klipp: 1.9, t: [2.3, 2.95, 3.45, 3.8, 4.4], y: 546, ner: 12, kam: [1.35, 800, 680] };
 // rörelser för bollen och äpplet
 const rull = (a, b, t0, t1, tl, r = BR) => { const u = utK((tl - t0) / (t1 - t0)), x = lerp(a[0], b[0], u); return { pos: [x, lerp(a[1], b[1], u)], rot: (x - a[0]) / r * 57.3 }; };
 const bageP = (a, b, h, u) => { u = kl(u); return [lerp(a[0], b[0], u), lerp(a[1], b[1], u) - h * Math.sin(Math.PI * u)]; };
 const qb = (a, c, b, u) => { u = kl(u); return [(1 - u) ** 2 * a[0] + 2 * u * (1 - u) * c[0] + u * u * b[0], (1 - u) ** 2 * a[1] + 2 * u * (1 - u) * c[1] + u * u * b[1]]; };
+const kb = (a, b, c, d, u) => lerp2(qb(a, b, c, u), qb(b, c, d, u), kl(u));   // kubisk båge
 const studs = (tl, t, h, d = 0.35) => h * bump(t, t + d, tl);   // ett litet gupp uppåt
 const puff = (x, y, u) => { if (u <= 0 || u >= 1) return;
   lagg('fram', [[-1, -0.6], [0, -1], [1, -0.5], [-0.4, -0.2]].map(([dx, dy], i) => `<circle cx="${f1(x + dx * 40 * u)}" cy="${f1(y + dy * 40 * u)}" r="${f1(9 + 6 * u - i)}" fill="#e3dccb" opacity="${f1(0.9 * (1 - u))}"/>`).join('')); };
@@ -260,6 +264,7 @@ function vind(t, t0, dur = 2.8) { const u0 = (t - t0) / dur; if (u0 <= 0 || u0 >
     const X = x + 700 * utK(u), Y = y + 60 * u + 20 * Math.sin(u * 9 + f * 10), r = 400 * u + f * 200;
     lagg('glans', `<path transform="translate(${f1(X)} ${f1(Y)}) rotate(${f1(r)})" d="M0 -22 C16 -14 16 14 0 22 C-16 14 -16 -14 0 -22Z M0 -22 L0 22" fill="#79ab4c" stroke="#4f7d32" stroke-width="3" opacity="${f1(Math.min(1, 4 * (1 - u)))}"/>`); }); }
 // äpplet rullar direkt när det landat (Sanna 28/11, 3:13 "make it rulla direkt on fall down") och stannar på "rullade iväg"
+const APPLE_NER = 1.25;   // äpplet lossnar, s in i rad 21
 let APPLE_T = [0, 1];
 const appleRull = t => { const r = rull(APPLE_LAND, APPLE_STOPP, APPLE_T[0], APPLE_T[1], t, APPLE_H / 2); return { pos: [r.pos[0], r.pos[1] - studs(t, APPLE_T[0], 10, 0.25)], rot: r.rot, lager: 'fram', mark: r.pos[1] }; };
 
@@ -315,6 +320,10 @@ function ga(tl, t0, t1, a, b, pBas) {
   const [, pw] = L.ROR.ga(0.25 + Math.hypot(b[0] - a[0], b[1] - a[1]) / 220 * u);
   return { pos, p: L.blandaPose(pBas, { ...pw, x: 0, rikt: 0.6 * Math.sign(b[0] - a[0]) }, w) };
 }
+// bollen i famnen: armarna framför kroppen, tassarna på bollens sidor; vinkar = högra armen släpper, vänstra håller kvar
+const FAMN = { fram: [1, 1], armar: [-118, -118], armY: 25 };
+const FAMN_P = [508, 702];   // bollens mitt i riggens ruta
+const famnVink = (tl, v) => { const v0 = vinkArm(tl, 1); return SITP({ luta: v0.luta * v, fram: [1, v > 0.5 ? 0 : 1], armar: [FAMN.armar[0], v > 0.5 ? lerp(0, v0.armar[1], 2 * v - 1) : lerp(FAMN.armar[1], -170, 2 * v)], armY: FAMN.armY }); };
 const PUFF_V = { luta: -6, sank: 14, armar: [40, 0] };
 const PUFF_H = { luta: 6, sank: 14, armar: [0, 40] };
 const puffa = (tl, a, pose = PUFF_V, d = 0.55) => bump(a, a + d, tl);   // 0 → 1 → 0
@@ -390,7 +399,15 @@ const RS = {
   '6c': (tl, d) => { const sv = 0.6 + ML('6c'), [f, p] = nick(F('jatteglad', { titt: [-14, 8] }), P({ rikt: -0.3 }), tl - sv);
     return LK({ kam: HALV(IN, -100), f, p, boll: { pos: B_FRAM, mark: MARK } }); },
   // "Vilken färg har bollen?": detalj, paus 3 s; bollen guppar på "Röd!"
-  '6d': (tl, d) => { const r = MO('6d', 1) + 0.05; return LK({ kam: K_BD, f: F('glad'), p: P({ rikt: -0.3 }), boll: { pos: [B_FRAM[0], B_FRAM[1] - studs(tl, r, 18, 0.45)], mark: MARK } }); },
+  // i pausen kastar pandan upp bollen, den studsar två gånger på huvudet och faller ner på samma ställe (Sanna 28/11 kväll, 1:25 "throw up ball bounce on head")
+  '6d': (tl, d) => { const r = MO('6d', 1) + 0.05, K = HUV, [t0, n1, n2, n3, n4] = K.t;
+    if (tl < K.klipp || tl >= r - 0.06) return LK({ kam: K_BD, f: F('glad'), p: P({ rikt: -0.3 }), boll: { pos: [B_FRAM[0], B_FRAM[1] - studs(tl, r, 18, 0.45)], mark: MARK } });
+    const duns = bump(n1 - 0.02, n1 + 0.22, tl) + 0.7 * bump(n2 - 0.02, n2 + 0.2, tl), up = [IN[0] - 4, K.y], k = puffa(tl, t0 - 0.25, null, 0.5);
+    const pos = tl < t0 ? B_FRAM : tl < n1 ? qb(B_FRAM, [735, K.y - 480], up, (tl - t0) / (n1 - t0)) : tl < n2 ? [up[0], up[1] + K.ner * bump(n1 - 0.02, n1 + 0.22, tl) * (tl < n1 + 0.1 ? 1 : 0) - 110 * bump(n1, n2, tl)]
+      : tl < n3 ? [up[0], up[1] - 55 * bump(n2, n3, tl)] : tl < n4 ? qb(up, [600, K.y - 30], B_FRAM, (tl - n3) / (n4 - n3)) : [B_FRAM[0], B_FRAM[1] - studs(tl, n4, 22, 0.28)];
+    return LK({ kam: K.kam, f: uttr(tl, [[0, 'glad', { titt: [-14, 10] }], [t0 + 0.05, 'forvanad', { titt: [-4, -16] }], [n1, 'skrattar', BAGAR], [n3, 'skrattar', { titt: [-14, 4] }]]),
+      p: L.blandaPose(P({ rikt: lerp(-0.3, 0, del(t0, t0 + 0.4, tl)) - 0.3 * del(n3, n4, tl), strack: -0.04 * duns + skratt(tl, n1 + 0.2, n4), oron: [8 * duns, 8 * duns], armar: Array(2).fill(75 * upp(tl, n1 - 0.1, n3 + 0.1)) }), P({ armar: [130, 0], luta: -4 }), k),
+      boll: { pos, rot: -360 * kl((tl - t0) / (n4 - t0)), mark: tl < t0 || tl > n3 ? MARK : null, lager: tl < t0 + 0.06 ? 'saker' : 'fram' } }); },
   // tassen puffar: bollen far i en liten båge åt vänster och studsar två gånger
   '7': (tl, d) => { const k = puffa(tl, 0.0), sv = 1.4 + ML('7');
     const u = (tl - 0.25) / 0.45, pos = tl < 0.7 ? bageP(B_FRAM, B_F2, 60, u) : [B_F2[0], B_F2[1] - studs(tl, 0.7, 20, 0.3) - studs(tl, 1.0, 7, 0.2)];
@@ -470,12 +487,12 @@ const RS = {
     const up = oronUpp(tl, klipp + 0.1, d, 12), hs = skutt(VID_GUNG, VID_GUNG, tl, klipp + 0.5, 0.35, 30);   // jätteglad: ett skutt med armarna upp
     return LK({ kam: NARA(VID_GUNG), pos: hs.pos, luft: hs.luft, f: F('jatteglad'), p: P({ oron: [up, up], strack: hs.strack, armar: Array(2).fill(75 * hs.arm) }), boll: { pos: [B_TRAD[0] - 6, B_TRAD[1]], rot: R.trad, lager: 'bak' }, fagel: fg }); },
   // bollen rullar fram bakom stammen och stannar framför pandan på "där"
-  '16': (tl, d) => { const td = MO('16') + J.DAR['24'], sv = 0.8 + ML('16'), r0 = rull([B_TRAD[0] - 6, B_TRAD[1]], B_TRADF, 0.6, td, tl), r = { ...r0, rot: r0.rot + R.trad };
+  '16': (tl, d) => { const td = MO('16') + J.DAR['24'], sv = 0.8 + ML('16'), ru = utK((tl - 0.6) / (td - 0.6)), r = { pos: qb([B_TRAD[0] - 6, B_TRAD[1]], [645, B_TRAD[1] - 4], B_TRADF, ru), rot: R.trad + rv(0, 200) * ru };
     const tag = bump(td - 0.55, td + 0.6, tl), glad = del(td + 0.3, td + 0.7, tl), h = skutt(VID_TRAD, VID_TRAD, tl, td + 1.1, 0.35, 24);
-    const fu = (tl - 0.45) / 1.3, fg = tl < 0.45 ? { pos: F_STA } : fu < 1 ? { pos: qb(F_STA, [600, 520], F_UT, fu), flax: del(0.45, 0.55, tl), vand: 1 } : null;   // flyger upp och bort när bollen kommer
+    const fu = (tl - 0.45) / 1.3, fg = tl < 0.45 ? { pos: F_STA } : fu < 1 ? { pos: qb(F_STA, [560, 450], F_UT, fu), flax: del(0.45, 0.55, tl), vand: 1 } : null;   // flyger upp och bort när bollen kommer
     return LK({ kam: K_TRADH, pos: h.pos, luft: h.luft, f: F(tl < td + 0.3 ? 'nyfiken' : 'fnissig', { titt: [lerp(-8, -16, del(0.6, td, tl)), 10] }),
       p: L.blandaPose(P({ rikt: -0.3, oron: [-6 * glad, -6 * glad], strack: h.strack }), P({ ...PUFF_V, rikt: -0.3, strack: h.strack }), tag),
-      boll: { ...r, lager: r.pos[0] < 485 ? 'bak' : 'saker', mark: lerp(B_TRAD[1] + BR, MARK, kl((r.pos[0] - B_TRAD[0]) / 80)) }, fagel: fg }); },
+      boll: { ...r, lager: r.pos[0] < TRAD_ROT && ru < 0.6 ? 'bak' : 'saker', mark: r.pos[1] + BR }, fagel: fg }); },
   // två små glada skutt med bollen bredvid
   '17': (tl, d) => { const h1 = skutt(VID_TRAD, VID_TRAD, tl, 0.45, 0.3, 30), h2 = skutt(VID_TRAD, VID_TRAD, tl, 0.95, 0.3, 30), h = h1.luft ? h1 : h2;
     return LK({ kam: HALV(VID_TRAD, -80), pos: h.pos, luft: h.luft, f: uttr(tl, [[0, 'glad', { titt: [-12, 8] }], [0.2, 'skrattar'], [1.5, STRALAR()], [d - 1.3, 'skrattar', { titt: [-10, 6] }]]), p: P({ strack: h1.strack + h2.strack + skratt(tl, d - 1.3, d), oron: [-8, -8], armar: Array(2).fill(75 * Math.max(h1.arm, h2.arm)) }), boll: { pos: B_TRADF, rot: R.tradf, mark: MARK } }); },
@@ -493,7 +510,7 @@ const RS = {
     return LK({ kam: TRADUT, pos: tl < 1.2 ? g.pos : h.pos, luft: h.luft, f: prata(F(tl < sv ? 'nyfiken' : 'ledsen', { titt: [-8, -14] }), tl, sv, sv + 0.8),
       p: L.blandaPose(g.p, P({ rikt: -0.3, armar: [150, 0], strack: h.strack, oron: [ner, ner] }), tl < 1.1 ? 0 : Math.max(arm, 0.001)), boll: { pos: B_KRONA, krona: true, rot: R.krona } }); },
   // puffar på stammen, trädet svajar och en vindpust blåser löv åt höger; ett äpple lossnar, ramlar ner och rullar iväg direkt med vinden
-  '21': (tl, d) => { const k = puffa(tl, 0.0, null, 0.6), ner = MS('21', 0) - RR['21'].s + ML('21', 0) + 0.2 - 0.45, u = (tl - ner) / 0.45;
+  '21': (tl, d) => { const k = puffa(tl, 0.0, null, 0.6), ner = APPLE_NER, u = (tl - ner) / 0.45;
     const ap = tl < ner ? null : u < 1 ? { pos: [lerp(APPLE_FRAN[0], APPLE_LAND[0], u), lerp(APPLE_FRAN[1], APPLE_LAND[1], u * u)], rot: 40 * u, lager: 'fram', mark: APPLE_LAND[1] } : appleRull(RR['21'].s + tl);
     return LK({ kam: TRADUT, pos: TRAD_P, f: F(tl < 0.5 ? 'glad' : 'forvanad', { titt: tl < ner ? [-12, -12] : [lerp(-6, 12, del(ner + 0.5, d, tl)), 14] }), p: L.blandaPose(P({ rikt: lerp(-0.3, 0.1, del(ner + 0.6, d, tl)) }), P({ armar: [92, 0], luta: -7, sank: 10 }), k),
       boll: { pos: B_KRONA, krona: true, rot: R.krona }, apple: ap, vind: [RR['21'].s + 0.35, RR['21'].s + ner + 0.35] }); },
@@ -550,22 +567,27 @@ const RS = {
       luta: 4 * upp, strack: 0.02 * glad - 0.01 * tugg, oron: [-3 + 6 * glad, -3 + 6 * glad] });
     return LK({ kam: AT.kam, pos: [820, MARK], f, p, hink: 'mark', boll: { iHink: true, rot: R.hink },
       apple: { tass: true, fram: true, bett: e(AT.bett - 0.03, AT.bett + 0.09) }, smulor: (tl - AT.bett) / 0.8 }); },
-  // skuttar upp i sadeln och gungar lugnt; bollen i hinken, äpplet bredvid
-  '26': (tl, d) => { const t1 = T_SITT - RR['26'].s, h = skutt([880, MARK], SITT, tl, t1, 0.55, 80), s = del(t1 - 0.4, t1, tl), z0 = t1 + 0.35, [g1, g2] = J.GUNG['46'].map(o => MO('26', 1) + o);
-    const w = tl > t1 ? Math.sin(2 * Math.PI * (tl - t1) / 1.9) : 0, hej = upp(tl, g1 - 0.1, g2 + 1.1);   // åker med: armarna ut, öronen fladdrar, ett "hej!" på varje gung
-    return LK({ kam: tl < z0 ? K_HEL : NARA_SITT, typ: tl < z0 ? 'still' : 'push', zoomFran: tl < z0 ? null : [K_HEL, mjuk((tl - z0) / 2.4)], pos: h.pos, luft: h.luft, sitt: tl >= t1,
+  // tar bollen ur hinken: puffar upp den med tassen i en liten båge, fångar den mot magen och skuttar (Sanna 28/11 kväll, 4:34 "panda hold ball while gunga")
+  '25b': (tl, d) => { const t0 = 0.95, t1 = 1.55, u = (tl - t0) / (t1 - t0), k = upp(tl, 0.55, 1.3), h = skutt(HINK_P, HINK_P, tl, 2.5, 0.4, 28), fam = del(t1 - 0.25, t1 + 0.05, tl);
+    const p0 = P({ rikt: -0.3 * (1 - fam), luta: -8 * k, armar: [(90 + 30 * del(t0 - 0.1, t0 + 0.12, tl)) * k, 0], oron: [-8 * fam, -8 * fam] });
+    return LK({ kam: K_HINKP, pos: h.pos, luft: h.luft, f: uttr(tl, [[0, 'nyfiken', { titt: [-14, 12] }], [0.6, 'glad', { titt: [-14, 10] }], [t0 + 0.1, 'forvanad', { titt: [-12, 4] }], [t1, STRALAR()]]),
+      p: { ...L.blandaPose(p0, P({ ...FAMN, oron: [-8, -8] }), fam), strack: h.strack - 0.02 * bump(t1, t1 + 0.25, tl) }, hink: 'mark', tassOver: tl < 1.25 ? 455 : 0, boll: tl < t0 ? { iHink: true, rot: R.hink } : { famn: kl(u), rot: lerp(R.hink, R.famn, kl(u)) }, apple: { pos: APPLE_GUNG, mark: APPLE_GUNG[1], bett: 1 } }); },
+  // går till gunganden med bollen i famnen, skuttar upp i sadeln och gungar lugnt med bollen i knät
+  '26': (tl, d) => { const t1 = T_SITT - RR['26'].s, g = ga(tl, 0.1, 1.85, HINK_P, [880, MARK], P({ rikt: 0.2 })), h = skutt([880, MARK], SITT, tl, t1, 0.55, 80), s = del(t1 - 0.4, t1, tl), z0 = t1 + 0.35, [g1, g2] = J.GUNG['46'].map(o => MO('26', 1) + o);
+    const w = tl > t1 ? Math.sin(2 * Math.PI * (tl - t1) / 1.9) : 0, hej = upp(tl, g1 - 0.1, g2 + 1.1);   // åker med: kroppen sträcker på sig och öronen fladdrar på varje gung, armarna om bollen
+    return LK({ kam: tl < z0 ? K_HEL : NARA_SITT, typ: tl < z0 ? 'still' : 'push', zoomFran: tl < z0 ? null : [K_HEL, mjuk((tl - z0) / 2.4)], pos: tl < t1 - 0.55 ? g.pos : h.pos, luft: h.luft, sitt: tl >= t1,
       f: uttr(tl, [[0, 'glad', { titt: [6, 4] }], [0.9, 'skrattar', { titt: [12, -2] }], [t1 - 0.45, 'forvanad', { titt: [6, 4] }], [t1 + 0.2, 'skrattar'], [z0 + 1.0, STRALAR()], [g1 - 0.05, 'skrattar', BAGAR], [g2 + 1.1, STRALAR()]]),
-      p: L.blandaPose(P({ rikt: 0.3 * (1 - s), strack: h.strack }), SITP({ luta: 2.5 * w, strack: 0.03 * hej, armar: [4 + 5 * w + 75 * hej, 4 - 5 * w + 75 * hej], oron: [-8 + 7 * w, -8 - 7 * w] }), s), hink: 'mark', boll: { iHink: true, rot: R.hink }, apple: { pos: APPLE_GUNG, mark: APPLE_GUNG[1], bett: 1 } }); },
+      p: L.blandaPose({ ...g.p, ...FAMN, gang: 0, strack: (g.p.strack || 0) + h.strack }, SITP({ ...FAMN, luta: 2.5 * w, strack: 0.03 * hej, oron: [-8 + 7 * w, -8 - 7 * w] }), s), hink: 'mark', boll: { famn: 1, rot: R.famn }, apple: { pos: APPLE_GUNG, mark: APPLE_GUNG[1], bett: 1 } }); },
   '26b': (tl, d) => { const sv = 0.5 + ML('26b'), sl = sv + 1.5, w = Math.sin(2 * Math.PI * (RR['26b'].s + tl - T_SITT) / 1.9), k = upp(tl, sv, sl);
     return LK({ kam: NARA_SITT, typ: 'push', pos: SITT, sitt: true, f: uttr(tl, [[0, STRALAR()], [0.4, 'nyfiken'], [sv - 0.1, 'skrattar', BAGAR], [sl, STRALAR()]]),
-      p: SITP({ luta: 2.5 * w, strack: skratt(tl, sv, sl), armar: [4 + 5 * w + 75 * k, 4 - 5 * w + 75 * k], oron: [-8 + 6 * Math.sin(tl * 5) * k + 5 * w * (1 - k), -8 + 6 * Math.sin(tl * 5 + 1) * k - 5 * w * (1 - k)] }), hink: 'mark', boll: { iHink: true, rot: R.hink }, apple: { pos: APPLE_GUNG, mark: APPLE_GUNG[1], bett: 1 } }); },
+      p: SITP({ luta: 2.5 * w, strack: skratt(tl, sv, sl), ...FAMN, oron: [-8 + 6 * Math.sin(tl * 5) * k + 5 * w * (1 - k), -8 + 6 * Math.sin(tl * 5 + 1) * k - 5 * w * (1 - k)] }), hink: 'mark', boll: { famn: 1, rot: R.famn }, apple: { pos: APPLE_GUNG, mark: APPLE_GUNG[1], bett: 1 } }); },
   // "Var det roligt att leka ute?": mysig suck, blundar och ler, nickar
-  '27': (tl, d) => { const sv = 0.5 + ML('27'), ja = MO('27', 1), w = Math.sin(2 * Math.PI * (RR['27'].s + tl - T_SITT) / 1.9), [f, p] = nick(uttr(tl, [[0, STRALAR()], [0.4, 'nyfiken'], [sv, 'glad', BAGAR], [ja, 'skrattar']]), SITP({ luta: 2 * w, strack: 0.02 * bump(sv, sv + 1.3, tl), armar: [4 + 5 * w, 4 - 5 * w], oron: [-6 + 4 * w, -6 - 4 * w] }), tl - ja - 0.2, 1.2, 2);
-    return LK({ kam: NARA_SITT, typ: 'push', pos: SITT, sitt: true, f, p, hink: 'mark', boll: { iHink: true, rot: R.hink }, apple: { pos: APPLE_GUNG, mark: APPLE_GUNG[1], bett: 1 } }); },
+  '27': (tl, d) => { const sv = 0.5 + ML('27'), ja = MO('27', 1), w = Math.sin(2 * Math.PI * (RR['27'].s + tl - T_SITT) / 1.9), [f, p] = nick(uttr(tl, [[0, STRALAR()], [0.4, 'nyfiken'], [sv, 'glad', BAGAR], [ja, 'skrattar']]), SITP({ luta: 2 * w, strack: 0.02 * bump(sv, sv + 1.3, tl), ...FAMN, oron: [-6 + 4 * w, -6 - 4 * w] }), tl - ja - 0.2, 1.2, 2);
+    return LK({ kam: NARA_SITT, typ: 'push', pos: SITT, sitt: true, f, p, hink: 'mark', boll: { famn: 1, rot: R.famn }, apple: { pos: APPLE_GUNG, mark: APPLE_GUNG[1], bett: 1 } }); },
   // hej då: vinkar från gunganden (armen bakom kroppen, snett ut förbi kanten)
-  '28': (tl, d) => { const v = del(0.2, 0.6, tl); return LK({ kam: [1.5, GUNG[0] - 60, 560], pos: SITT, sitt: true, f: F('skrattar'), p: L.blandaPose(SITP(), SITP(vinkArm(tl, 1)), v), hink: 'mark', boll: { iHink: true, rot: R.hink }, apple: { pos: APPLE_GUNG, mark: APPLE_GUNG[1], bett: 1 } }); },
-  '29': (tl, d) => { const v = 1 - del(d - 1.2, d - 0.6, tl); return LK({ kam: NARA_SITT, pos: SITT, sitt: true, f: F('glad'), p: L.blandaPose(SITP(), SITP(vinkArm(tl + 3, 1)), v), hink: 'mark', boll: { iHink: true, rot: R.hink }, apple: { pos: APPLE_GUNG, mark: APPLE_GUNG[1], bett: 1 } }); },
-  '30': (tl, d) => LK({ pos: SITT, sitt: true, f: F('glad'), p: SITP(), hink: 'mark', boll: { iHink: true, rot: R.hink }, apple: { pos: APPLE_GUNG, mark: APPLE_GUNG[1], bett: 1 }, iris: tl }),
+  '28': (tl, d) => { const v = del(0.2, 0.6, tl); return LK({ kam: [1.5, GUNG[0] - 60, 560], pos: SITT, sitt: true, f: F('skrattar'), p: famnVink(tl, v), hink: 'mark', boll: { famn: 1, rot: R.famn }, apple: { pos: APPLE_GUNG, mark: APPLE_GUNG[1], bett: 1 } }); },
+  '29': (tl, d) => { const v = 1 - del(d - 1.2, d - 0.6, tl); return LK({ kam: NARA_SITT, pos: SITT, sitt: true, f: F('glad'), p: famnVink(tl + 3, v), hink: 'mark', boll: { famn: 1, rot: R.famn }, apple: { pos: APPLE_GUNG, mark: APPLE_GUNG[1], bett: 1 } }); },
+  '30': (tl, d) => LK({ pos: SITT, sitt: true, f: F('glad'), p: SITP(FAMN), hink: 'mark', boll: { famn: 1, rot: R.famn }, apple: { pos: APPLE_GUNG, mark: APPLE_GUNG[1], bett: 1 }, iris: tl }),
 };
 
 function lage(t) {
@@ -587,6 +609,10 @@ const pinne = (a, b, o = 1) => { const d = `M${f1(a[0])} ${f1(a[1])} L${f1(b[0])
 // pinnen ut från tassen (an) med vinkeln v (0 = rakt upp, 90 = vågrätt åt vänster): hinkens botten i spetsen, nedre änden under tassen
 const pinneVid = (an, v) => { const a = v * Math.PI / 180, d = [-Math.sin(a), -Math.cos(a)];
   return { spets: [an[0] + PINNE_L * d[0], an[1] + PINNE_L * d[1]], ande: [an[0] - PINNE_UNDER * d[0], an[1] - PINNE_UNDER * d[1]] }; };
+// ritar pandans synliga armar en gång till, i lagret framför (över bollen, hinken)
+const armOver = (vilka, lager = 'fram') => G.querySelectorAll(vilka).forEach(e => { if (+(e.getAttribute('opacity') ?? 1) < 0.5) return;
+  const M = $('kamera').getCTM().inverse().multiply(e.getCTM()), c = e.cloneNode(true);
+  c.setAttribute('transform', `matrix(${[M.a, M.b, M.c, M.d, M.e, M.f].map(x => x.toFixed(4)).join(' ')})`); $(lager).appendChild(c); });
 const LAGER = ['platta', 'bak', 'saker', 'fram', 'forgrund', 'glans', 'krita', 'ram'];
 function ritaLek(st, t) {
   let kam = djup.kamera(st.kam || K_HEL, t, st.typ);
@@ -606,7 +632,7 @@ function ritaLek(st, t) {
     if (t >= T_B.in[0]) { const r = boll({ pos: [B_FRAM[0], B_FRAM[1] - (b.gupp || 0)], lager: 'saker', k: t < T_B.rit[0] ? 0 : k, f, mark: f > 0.5 ? MARK : null });
       if (r.spets) kritaRita(kritaFas(t, T_B, { ...r, vanta: [B_FRAM[0] - 170, MARK - 260], s: kritaS() }));
       if (f > 0) lagg('krita', gnistor(B_FRAM[0], B_FRAM[1], 110, t - s6)); }
-  } else if (b && !b.iHink) boll({ ...b,lager: b.lager || (b.krona ? 'saker' : 'saker'), vrid: b.sadel ? [gv, ...PIV] : b.krona && tv ? TV : null, pos: b.pos });
+  } else if (b && !b.iHink && b.famn == null) boll({ ...b,lager: b.lager || (b.krona ? 'saker' : 'saker'), vrid: b.sadel ? [gv, ...PIV] : b.krona && tv ? TV : null, pos: b.pos });
   // kritan flyger ut efter att bollen och hinken fyllts i (finns kvar i bild till T.ut)
   if (!b?.rit && t >= T_B.in[0] && t < T_B.ut[1]) kritaRita(kritaFas(t, T_B, { start: [0, 0], spets: [0, 0], slut: [0, 0], vanta: [B_FRAM[0] - 170, MARK - 260], s: kritaS() }));
   if (st.hink !== 'rit' && t >= T_H.in[0] && t < T_H.ut[1]) kritaRita(kritaFas(t, T_H, { start: [0, 0], spets: [0, 0], slut: [0, 0], vanta: [200, 820], s: kritaS() }));
@@ -632,6 +658,15 @@ function ritaLek(st, t) {
   // bollen i hinken: framför hinkens insida och bakkant, bakom framkanten och sidan (Sanna 27/11: "better ball in bucket")
   if (H && b?.iHink) { const mal = iHinkB(H), pos = b.fall != null && b.fall < 1 ? lerp2(B_KRONA, mal, b.fall * b.fall) : mal;
     boll({ pos: [pos[0], pos[1] - (b.gupp || 0)], rot: b.rot, lager: 'fram' }); sak('hink', H, { lager: 'fram', klipp: HINK_FRAM }); }
+  if (st.tassOver) { lagg('fram', `<clipPath id="tassklipp"><rect x="0" y="0" width="${st.tassOver}" height="1080"/></clipPath><g id="tassover" clip-path="url(#tassklipp)"></g>`); armOver('.arm-l', 'tassover'); }   // tassen framför hinken och bollen (25b)
+  // bollen i famnen (famn 1) eller på väg dit ur hinken (0–1): följer kroppen, tassarna ritas om ovanpå den
+  if (b?.famn != null) {
+    const m = $('kamera').getCTM().inverse().multiply(G.querySelector('.kropp').getCTM()), q = new DOMPoint(...FAMN_P).matrixTransform(m), v = Math.atan2(m.b, m.a) * 57.3, hb = iHinkB(HINK_NER);
+    const pos = b.famn < 1 ? kb(hb, [hb[0], 660], [430, 690], [q.x, q.y], b.famn) : [q.x, q.y];
+    boll({ pos, rot: b.rot + v * (b.famn >= 1), lager: 'fram' });
+    if (b.famn < 0.35) sak('hink', HINK_NER, { lager: 'fram', klipp: HINK_FRAM });
+    if (b.famn >= 1) armOver('.arm-l-fram, .arm-r-fram');
+  }
   if (st.vind) st.vind.forEach(t0 => vind(t, t0));
   // äpplet: på marken, fallande, eller i tassen (bakom tassen)
   const ap = st.apple;
@@ -708,7 +743,7 @@ window.ready = (async () => {
   const s24 = RR['24'].s, s24a = RR['24a'].s;
   T_H = { in: [s24 + 0.1, s24 + 0.7], rit: [s24 + 0.8, s24 + 4.2], vanta: [s24 + 4.3, s24a + 0.9], ut: [s24a + 0.9, s24a + 1.7] };
   MARK_T = { gung: RR['4'].s + MO('4', 1) + 0.9, sand: RR['4b'].s + MO('4b', 0) + 0.85 };
-  { const ner = MS('21', 0) - RR['21'].s + ML('21', 0) + 0.2 - 0.45; APPLE_T = [RR['21'].s + ner + 0.45, RR['21b'].s + MO('21b') + ML('21b') - 0.2]; }
+  { APPLE_T = [RR['21'].s + APPLE_NER + 0.45, RR['21b'].s + MO('21b') + ML('21b') - 0.2]; }
   T_SITT = RR['26'].s + 0.6 + ML('26') + 0.55;   // pandan landar i sadeln
   djup.init(document.querySelector('svg'));
   djup.skott(t => { const st = lage(t); return st.plats === 'papper' ? null : st.kam || K_HEL; }, DURATION);

@@ -66,6 +66,8 @@ export const ROST = [
   // ur 043 (Malins färdiga tagningar, samma röst): räknar ungarna och mammans mask (Sanna 28/11 3:24 och 3:32)
   ['19-en-tva-tre-faglar', 3.14, 'En fågel … två fåglar … tre fåglar!'],
   ['20-lilla-fageln-ocksa', 2.58, 'Nu får den lilla fågeln också. Mums!'],
+  // befintlig Malin-replik ur 066, återanvänd efter Sannas feedback 29/11 4:07
+  ['56-dags-att-saga-hej-da', 1.5713, 'Det är dags att säga hej då.'],
 ];
 export const L = n => ROST[n - 1][1];
 
@@ -183,13 +185,16 @@ export const RADER = [
   { id: '24f', d: 2.0, plats: 'Musen, närbild', ljud: [M('mus-fortjust-2', 0.5)],
     bild: 'Musen tittar upp mot boet, överraskad och sedan kawaii', ljudtext: 'mus-fortjust', s: { vy: 'nara' } },
   { id: '24f2', d: 6.2, plats: 'Boet, nära', malin: [[51, 0.4], [52, 3.5]], ljud: [['vingflax/vingflax-2', 4.7]],
-    bild: 'Alla tre ungarna blir glada på "Tre små fågelungar!". Mittens skalhatt tippar av, de gapar och piper efter mat. Malin: De är hungriga. Mamman flyger iväg', ljudtext: 'ungarnas pip, vingflax', s: { vy: 'bo-ungar' } },
+    bild: 'Mamman lutar sig lugnt och lyfter vingen lite mot ungarna innan hon flyger efter mat. Alla tre ungarna blir glada på "Tre små fågelungar!". Mittens skalhatt tippar av, de gapar och piper efter mat. Malin: De är hungriga. Mamman flyger iväg', ljudtext: 'ungarnas pip, vingflax', s: { vy: 'bo-ungar' } },
   { id: '24f3', d: 2.0, plats: 'Musen, närbild', ljud: [M('mus-nyfiken-2', 0.5)],
     bild: 'Musen tittar nyfiket efter mamman', ljudtext: 'mus-nyfiken', s: { vy: 'nara' } },
   { id: '24g', d: 9.4, plats: 'Boet, nära', malin: [[53, 1.75], [55, 6.1]], ljud: [['vingflax/vingflax-1', 0.3], ['slurp/slurp-6', 3.75], ['slurp/slurp-5', 5.4], ['slurp/slurp-6', 7.75]],
     bild: 'Mamman kommer tillbaka med tre små maskar i näbben och landar på boets kant. Malin: Mamman har mat. Hon matar ungarna, en i taget (hon skuttar fram längs kanten). Ungarna gapar, sväljer och blir glada', ljudtext: 'vingflax, slurp lågt, ungarnas pip', s: { vy: 'bo-ungar' } },
 
   // --- Hej då ---
+  // Sanna 29/11 4:07: en uttalad brygga från matningen till avskedet.
+  { id: '24h', d: 0.6 + L(56) + 0.7, plats: 'Musen vid blommorna, halvbild', malin: [[56, 0.6]],
+    bild: 'Tillbaka hos musen och blommorna efter matningen. Musen tittar från boet till oss när Malin förbereder avskedet', ljudtext: 'fågelkvitter mjukt', s: { vy: 'halv' } },
   { id: '25', d: 0.2 + L(42) + SVAR + L(43) + 0.8, plats: 'Musen, närbild', malin: [[42, 0.2], [43, 0.2 + L(42) + SVAR]], ljud: [M('mus-suck-1', 0.2 + L(42) + 0.2)],
     bild: 'Musen tittar på oss. Pausen: glatt pip, nick', ljudtext: 'mus-suck (mysig)', s: { vy: 'nara' } },
   { id: '26', d: 0.5 + L(44) + 1.2, plats: 'Musen, halvbild', malin: [[44, 0.5]], ljud: [M('mus-hejda-1', 0.5 + L(44) + 0.2)],

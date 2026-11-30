@@ -1,0 +1,13 @@
+065-forhandsvisning längd 288.600000   I: -14.3 LUFS  Peak: -1.8 dBFS 
+ svart: black_start:281.6 black_end:281.933333;black_start:287.8 black_end:288.466667;
+ fryst >3s: 
+ tyst >3s: 
+ färgomfång: 
+ boil kod (1 filer): 
+ krita kod: 
+ röst rader scener/boken/rader.json: 
+ röst filer scener/boken/rader.json: 
+ boil film: (mäts bara i 30 fps, inte --snabb)
+ röst tvärt vid klipp (11 klipp): 187.16s
+ kontaktark: avsnitt/065-varen-i-boken/prov/feedback-29/065-forhandsvisning-qa.jpg
+ titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)

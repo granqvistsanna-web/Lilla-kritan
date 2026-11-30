@@ -240,7 +240,16 @@ const lutM = 0.16, fotVid = i => { const [mx, my] = MUN(i), c = Math.cos(-lutM),
 function mamma(t, hem) {   // hem: platsen i boet (lokalt). Ger platsen, lutningen, vingarna och masken
   const P = [0, 1, 2].map(fotVid), o = { p: hem.clone(), v: 0, flax: 0, oppen: 0, syns: true, mask: null };
   if (t >= FAGEL_BORT[0] && t < T_MAT) { const u = (t - FAGEL_BORT[0]) / (FAGEL_BORT[1] - FAGEL_BORT[0]); o.syns = u < 1; o.flax = mjuk(u / 0.2); o.p.add(v3(0.3 * u * u + 0.04 * u, 0.05 * Math.sin(Math.PI / 2 * k01(u / 0.4)) + 0.03 * u, 0.02 * mjuk(u / 0.3))); return o; }
-  if (t < T_MAT || t >= S('25')) return o;
+  // Sanna 29/11 3:49: mamman reagerar på de hungriga ungarna i stället för att sitta frusen.
+  // Fötterna står kvar på kanten: två lugna lutningar och ett litet vinglyft, sedan upp inför avfärden.
+  // Alla gester tonas till noll före flygningen, så övergången är sammanhängande även vid seek().
+  if (t >= T_TRE && t < FAGEL_BORT[0]) {
+    const t0 = T_TRE, t1 = T_HUNG, a = bump(t0 + 0.15, t0 + 2.5, t, 0.65), b = bump(t1 - 0.7, FAGEL_BORT[0], t, 0.6);
+    o.v = 0.09 * a + 0.13 * b;
+    o.flax = 0.22 * bump(t1 - 0.2, FAGEL_BORT[0], t, 0.45);
+    o.ben = 0;   // vinglyftet drar inte in benen medan hon sitter
+  }
+  if (t < T_MAT || t >= S('24h')) return o;
   const tl = t - T_MAT, inn = k01((tl - 0.25) / 1.5), e = mjuk(inn);
   o.syns = tl > 0.25; o.ben = 1 - mjuk((tl - 8.8) / 0.4);   // benen indragna på kanten (hon sitter bakom boet)
   o.p.copy(P[0]); let nu = 0;
@@ -390,7 +399,7 @@ function vink(f, p, tl, d, i, stor) {   // armens hela vinkel (uttrycket + posen
 const REAKTION = { '06': 'skrattar', '06b': 'kawaii', '07': 'nyfiken', '07b': 'forvanad', '08': 'ledsen', '08b': 'tanker', '09': 'nyfiken', '10': 'kawaii', '11': OPPEN, '12': 'forvanad',
   '12b': 'skrattar', '13': 'stolt', '14': OPPEN, '14b': 'kawaii', '15': OPPEN, '15b': 'skrattar', '16': 'nyfiken', '17': 'tanker', '18': 'kawaii', '19': OPPEN,
   '19b': 'stolt', '20': 'skrattar', '20b': 'kawaii', '21': 'nyfiken', '22': 'kawaii', '22b': 'nyfiken', '23': 'forvanad', '23b': 'fnissig', '24': 'nyfiken',
-  '24b': 'kawaii', '24c': 'forvanad', '24d': OPPEN, '24f': 'skrattar', '24f3': 'nyfiken', '25': 'kawaii' };
+  '24h': 'glad', '24b': 'kawaii', '24c': 'forvanad', '24d': OPPEN, '24f': 'skrattar', '24f3': 'nyfiken', '25': 'kawaii' };
 let fotDroppar = '', handIDetta = false, BYTEK = 0;   // BYTEK: kannan på väg från vänster till höger hand (0–1)
 function musen(t) {
   const r = rad(t), tl = t - r.s, id = r.id;
@@ -439,6 +448,7 @@ function musen(t) {
     case '24b': case '24c': case '24d': f = L.blanda(BU('glad'), 'kawaii', id === '24d' ? 0.4 : 0.9); f.titt = [-12, -10]; p.rikt = -0.5; break;
     case '24f3': f = BU('nyfiken'); f.titt = [-6 - 5 * mjuk(tl / 0.8), -11]; p.rikt = -0.25 - 0.2 * mjuk(tl / 0.8); p.upp = 0.25; break;   // ser efter mamman
     case '24f': { const k = mjuk((tl - 0.7) / 0.45); f = L.blanda(BU('forvanad'), 'kawaii', k); f.titt = [-11, -11]; p.rikt = -0.45; p.upp = 0.25; break; }   // ser ungarna
+    case '24h': { const k = mjuk((tl - 0.1) / 0.7); f = { ...f, titt: [-9 * (1 - k), -10 * (1 - k)] }; p.rikt = -0.35 * (1 - k); break; }
     case '25': { const sv = SVAR('25', 42) - r.s; [f, p] = nick(f, p, tl - sv); f = L.blanda(f, OPPEN, bump(sv, sv + 1.4, tl)); break; }
   }
   for (const [a, b, i, stor] of HEJ) [f, p] = vink(f, p, t - a, b - a, i, stor);
@@ -678,7 +688,7 @@ satt(PARM[1]); scen.updateMatrixWorld(true);
 const KAM = kamera(cam, VY, { lyft: () => 0.06, blur: n => /nara|rita|nyckelpiga|fjaril/.test(n) ? 0.008 : /halv|kanna|bo|hejda|insekter/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
 // 05 klipps när den gula reser sig (se slingan). 21 glider med musen till blommorna (GA[3]), som rad 13.
 const GLID = { '03': S('04') + 0.3 - S('03'), '24e': 1.2, '13': 1.2,  '05b': 1.0, '06': 1.0, '07': 1.1, '07b': 1.0, '08': 0.9, '08b': 0.9, '09': 0.9, '11': 0.8, '12': 0.8, '14': 0.8, '16': 0.9, '17': 1.0,
-  '20': 1.0, '20b': 1.1, '21': 1.8, '24b': 0.8, '26': 0.8 };
+  '20': 1.0, '20b': 1.1, '21': 1.8, '24b': 0.8, '25': 0.8, '26': 0.8 };
 const gPos = n => v3(MUSPOS[n][0], SIDA, MUSPOS[n][1]);
 // zoomen (Sanna 28/11, alla bokavsnitten: "some zoom effects"): en lugn push in mot vyns mål på de viktiga reaktionerna, 2,5 s med mjuk
 // start och slut, sedan en svag drift. Läggs in i slingan, så att nästa glidning startar där pushen slutade (förut ändrades 20b efteråt
@@ -729,5 +739,5 @@ const BOLJUD = [...VAGG.flatMap((w, i) => [0.5, 0.85, 1.2].map((d, j) => ({ t: w
   ...VAGG.map(w => ({ t: w + 1.4, fil: 'assets/ljud/effekter/knaster/knaster-1.m4a', vol: 0.6, langd: 0.4, fade: 0.2 })), ...UPPE.map((t, i) => ({ t: t + 0.15, fil: `assets/ljud/effekter/pop/pop-${1 + i % 2}.m4a`, vol: 0.5 })),
   ...PIPP.map((p, k) => ({ t: p.t, fil: `assets/ljud/effekter/fagelunge-pip/fagelunge-pip-${k % 3 + 1}.m4a`, vol: p.vol }))];
 // mattan: kopian +22,8 dB (−26,8 LUFS som 062:s skogsljud), vol 0,4 ger pauser runt −42 LUFS
-starta(RD, planK, bildruta, { rost: n => 'assets/ljud/roster/' + (n > 53 ? 'grisen-matar-faglarna' : 'varen-i-boken'), vol: VOL, matta: ['fagelkvitter/fagelkvitter-1-stark', 0.4], RIT: KR.RIT,
+starta(RD, planK, bildruta, { rost: n => 'assets/ljud/roster/' + ([54, 55].includes(n) ? 'grisen-matar-faglarna' : 'varen-i-boken'), vol: VOL, matta: ['fagelkvitter/fagelkvitter-1-stark', 0.4], RIT: KR.RIT,
   extra: [...VATTENLJUD, ...BOLJUD, ...STEGLJUD, ...[0.5, 1.0].map((k, i) => ({ t: KLAPP + 1.0 + k, fil: `assets/ljud/effekter/klapp/klapp-${2 - i}.m4a`, vol: 1.0 }))] });   // riggens andra och tredje klapp

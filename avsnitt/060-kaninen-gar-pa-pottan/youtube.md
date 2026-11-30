@@ -1,5 +1,7 @@
 # YouTube – Avsnitt 060 Kaninen går på pottan
 
+YouTube: https://youtu.be/1lJI3nMl3jk – uppladdad 2026-11-28 som **privat**, inte schemalagd.
+
 Kanal: **lilla kritan**. Fil: `film/avsnitt-060.mp4` (4:04, slutrenderingen i molnet 28 nov, `film/satt-ihop.sh`). Undertexter: `film/avsnitt-060.sv.srt` (Malins exakta repliker). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman i bollens blå, "4 min"; utan text `thumbnail/miniatyr-utan-text.png`). Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång, som 020 Grisen badar: Malin berättar och kaninen svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång.

@@ -1,0 +1,459 @@
+[
+  {
+    "id": "p-hej-hej",
+    "topp_fore_dbfs": -2.5,
+    "gain_db": -0.8,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 2.43551
+  },
+  {
+    "id": "p-kritan-ritar",
+    "topp_fore_dbfs": -4.1,
+    "gain_db": 0.8,
+    "topp_efter_dbfs": -3.4,
+    "langd_s": 2.584376
+  },
+  {
+    "id": "p-bokstaven-h",
+    "topp_fore_dbfs": -3.2,
+    "gain_db": -0.1,
+    "topp_efter_dbfs": -3.4,
+    "langd_s": 1.265578
+  },
+  {
+    "id": "n-hej-h",
+    "topp_fore_dbfs": -1.2,
+    "gain_db": -2.1,
+    "topp_efter_dbfs": -3.4,
+    "langd_s": 1.049592
+  },
+  {
+    "id": "n-ska-vi-leka",
+    "topp_fore_dbfs": -4.5,
+    "gain_db": 1.2,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 1.484626
+  },
+  {
+    "id": "n-ja-vad-kul",
+    "topp_fore_dbfs": -1.6,
+    "gain_db": -1.7,
+    "topp_efter_dbfs": -3.5,
+    "langd_s": 1.512562
+  },
+  {
+    "id": "n-vad-ritar-nu",
+    "topp_fore_dbfs": -6.5,
+    "gain_db": 3.2,
+    "topp_efter_dbfs": -3.4,
+    "langd_s": 1.275918
+  },
+  {
+    "id": "p-hmm",
+    "topp_fore_dbfs": -15.5,
+    "gain_db": 12.2,
+    "topp_efter_dbfs": -3.4,
+    "langd_s": 0.788254
+  },
+  {
+    "id": "p-vem",
+    "topp_fore_dbfs": -8.6,
+    "gain_db": 5.3,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 0.792517
+  },
+  {
+    "id": "p-hund",
+    "topp_fore_dbfs": -2.1,
+    "gain_db": -1.2,
+    "topp_efter_dbfs": -3.1,
+    "langd_s": 0.926871
+  },
+  {
+    "id": "p-h-h-hund",
+    "topp_fore_dbfs": -2.3,
+    "gain_db": -1.0,
+    "topp_efter_dbfs": -3.4,
+    "langd_s": 1.383424
+  },
+  {
+    "id": "p-hund-h",
+    "topp_fore_dbfs": -2.4,
+    "gain_db": -0.9,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 1.405737
+  },
+  {
+    "id": "n-hej-hunden",
+    "topp_fore_dbfs": -2.3,
+    "gain_db": -1.0,
+    "topp_efter_dbfs": -3.4,
+    "langd_s": 1.169365
+  },
+  {
+    "id": "n-varmt",
+    "topp_fore_dbfs": -5.6,
+    "gain_db": 2.3,
+    "topp_efter_dbfs": -3.4,
+    "langd_s": 1.74517
+  },
+  {
+    "id": "n-vill-skugga",
+    "topp_fore_dbfs": -3.0,
+    "gain_db": -0.3,
+    "topp_efter_dbfs": -3.4,
+    "langd_s": 1.792902
+  },
+  {
+    "id": "n-rita-skugga",
+    "topp_fore_dbfs": -5.6,
+    "gain_db": 2.3,
+    "topp_efter_dbfs": -3.4,
+    "langd_s": 2.441406
+  },
+  {
+    "id": "n-vad-sa-du",
+    "topp_fore_dbfs": -7.0,
+    "gain_db": 3.7,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 1.1,
+    "kalla": "assets/ljud/roster/alfabet/abc-h-recept-3/tagning-1-korrigerad/n-vad-sa-du.m4a"
+  },
+  {
+    "id": "n-maste-h",
+    "topp_fore_dbfs": -10.6,
+    "gain_db": 7.3,
+    "topp_efter_dbfs": -3.2,
+    "langd_s": 1.53,
+    "kalla": "assets/ljud/roster/alfabet/abc-h-recept-3/tagning-1-korrigerad/n-maste-h.m4a"
+  },
+  {
+    "id": "n-kan-du-kritan",
+    "topp_fore_dbfs": -3.3,
+    "gain_db": -1.5,
+    "topp_efter_dbfs": -4.6,
+    "langd_s": 1.356621
+  },
+  {
+    "id": "p-gris",
+    "topp_fore_dbfs": -17.6,
+    "gain_db": 14.3,
+    "topp_efter_dbfs": -3.0,
+    "langd_s": 0.753265
+  },
+  {
+    "id": "p-en-gris",
+    "topp_fore_dbfs": -3.2,
+    "gain_db": -0.1,
+    "topp_efter_dbfs": -3.4,
+    "langd_s": 1.991406
+  },
+  {
+    "id": "n-busiga",
+    "topp_fore_dbfs": 0.0,
+    "gain_db": -3.3,
+    "topp_efter_dbfs": -3.2,
+    "langd_s": 2.199569
+  },
+  {
+    "id": "n-ingen-hatt",
+    "topp_fore_dbfs": -3.1,
+    "gain_db": -0.2,
+    "topp_efter_dbfs": -3.5,
+    "langd_s": 1.660113
+  },
+  {
+    "id": "p-gris-inte",
+    "topp_fore_dbfs": -7.2,
+    "gain_db": 3.9,
+    "topp_efter_dbfs": -3.4,
+    "langd_s": 1.872358
+  },
+  {
+    "id": "p-hej-da-grisen",
+    "topp_fore_dbfs": -4.4,
+    "gain_db": 1.1,
+    "topp_efter_dbfs": -3.4,
+    "langd_s": 1.040431
+  },
+  {
+    "id": "p-engang",
+    "topp_fore_dbfs": -2.4,
+    "gain_db": -0.9,
+    "topp_efter_dbfs": -3.4,
+    "langd_s": 0.932381
+  },
+  {
+    "id": "n-nagot-pa-h",
+    "topp_fore_dbfs": -3.5,
+    "gain_db": 0.2,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 2.239592
+  },
+  {
+    "id": "p-vad-blir",
+    "topp_fore_dbfs": -11.1,
+    "gain_db": 7.8,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 0.665102
+  },
+  {
+    "id": "p-hatt",
+    "topp_fore_dbfs": -1.3,
+    "gain_db": -2.0,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 0.791383
+  },
+  {
+    "id": "p-h-h-hatt",
+    "topp_fore_dbfs": -0.3,
+    "gain_db": -3.0,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 1.272177
+  },
+  {
+    "id": "p-ocksa-hatt",
+    "topp_fore_dbfs": -1.6,
+    "gain_db": -1.7,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 1.764014
+  },
+  {
+    "id": "n-varsagod",
+    "topp_fore_dbfs": -1.6,
+    "gain_db": -1.7,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 1.125034
+  },
+  {
+    "id": "n-hatten-pa",
+    "topp_fore_dbfs": -2.3,
+    "gain_db": -1.0,
+    "topp_efter_dbfs": -3.2,
+    "langd_s": 1.673243
+  },
+  {
+    "id": "n-skugga",
+    "topp_fore_dbfs": -6.1,
+    "gain_db": 2.8,
+    "topp_efter_dbfs": -3.4,
+    "langd_s": 2.179864
+  },
+  {
+    "id": "n-saga-tack",
+    "topp_fore_dbfs": -3.2,
+    "gain_db": -0.1,
+    "topp_efter_dbfs": -3.4,
+    "langd_s": 0.922789
+  },
+  {
+    "id": "n-tack",
+    "topp_fore_dbfs": -1.0,
+    "gain_db": -2.3,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 0.992109
+  },
+  {
+    "id": "n-blomma",
+    "topp_fore_dbfs": -5.6,
+    "gain_db": 2.3,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 2.039728
+  },
+  {
+    "id": "n-rita-surra",
+    "topp_fore_dbfs": -2.1,
+    "gain_db": -1.2,
+    "topp_efter_dbfs": -3.1,
+    "langd_s": 2.279637
+  },
+  {
+    "id": "p-humla",
+    "topp_fore_dbfs": -2.1,
+    "gain_db": -1.2,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 0.994104
+  },
+  {
+    "id": "p-h-h-humla",
+    "topp_fore_dbfs": -3.5,
+    "gain_db": 0.2,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 1.474875
+  },
+  {
+    "id": "p-ocksa-humla",
+    "topp_fore_dbfs": -1.8,
+    "gain_db": -1.5,
+    "topp_efter_dbfs": -3.2,
+    "langd_s": 1.599887
+  },
+  {
+    "id": "n-hej-humlan",
+    "topp_fore_dbfs": -5.6,
+    "gain_db": 2.3,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 1.164036
+  },
+  {
+    "id": "n-humlan-flyger",
+    "topp_fore_dbfs": -3.3,
+    "gain_db": 0.0,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 1.994989
+  },
+  {
+    "id": "n-humlan-landar",
+    "topp_fore_dbfs": -1.9,
+    "gain_db": -1.4,
+    "topp_efter_dbfs": -3.2,
+    "langd_s": 1.87415
+  },
+  {
+    "id": "n-hatten-vickar",
+    "topp_fore_dbfs": -2.2,
+    "gain_db": -1.1,
+    "topp_efter_dbfs": -3.2,
+    "langd_s": 1.980544
+  },
+  {
+    "id": "n-hunden-fnissar",
+    "topp_fore_dbfs": -6.9,
+    "gain_db": 3.6,
+    "topp_efter_dbfs": -3.2,
+    "langd_s": 1.210249
+  },
+  {
+    "id": "p-nuleker",
+    "topp_fore_dbfs": -2.2,
+    "gain_db": -1.1,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 1.566463
+  },
+  {
+    "id": "n-titta-noga-1",
+    "topp_fore_dbfs": -7.6,
+    "gain_db": 4.3,
+    "topp_efter_dbfs": -3.6,
+    "langd_s": 1.443537
+  },
+  {
+    "id": "n-var-ar-hunden",
+    "topp_fore_dbfs": -9.9,
+    "gain_db": 6.6,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 1.012449
+  },
+  {
+    "id": "n-dar-ar-den",
+    "topp_fore_dbfs": -2.9,
+    "gain_db": -1.8,
+    "topp_efter_dbfs": -3.2,
+    "langd_s": 1.040544
+  },
+  {
+    "id": "p-entill",
+    "topp_fore_dbfs": -1.1,
+    "gain_db": -2.2,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 1.289841
+  },
+  {
+    "id": "p-vilken",
+    "topp_fore_dbfs": -7.8,
+    "gain_db": 4.5,
+    "topp_efter_dbfs": -3.2,
+    "langd_s": 1.348549
+  },
+  {
+    "id": "p-inte-h",
+    "topp_fore_dbfs": -5.4,
+    "gain_db": 2.1,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 1.886667
+  },
+  {
+    "id": "n-tre-pa-h",
+    "topp_fore_dbfs": -6.7,
+    "gain_db": 3.4,
+    "topp_efter_dbfs": -3.4,
+    "langd_s": 2.011973
+  },
+  {
+    "id": "p-alla-h",
+    "topp_fore_dbfs": -0.7,
+    "gain_db": -2.6,
+    "topp_efter_dbfs": -3.4,
+    "langd_s": 1.71288
+  },
+  {
+    "id": "p-nu-dansar",
+    "topp_fore_dbfs": -1.2,
+    "gain_db": -2.1,
+    "topp_efter_dbfs": -3.4,
+    "langd_s": 1.179592
+  },
+  {
+    "id": "n-hunden-dansar",
+    "topp_fore_dbfs": -2.7,
+    "gain_db": -0.6,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 1.555215
+  },
+  {
+    "id": "n-hatten-snurrar",
+    "topp_fore_dbfs": -0.9,
+    "gain_db": -2.4,
+    "topp_efter_dbfs": -3.1,
+    "langd_s": 1.38576
+  },
+  {
+    "id": "n-humlan-snurrar",
+    "topp_fore_dbfs": -3.9,
+    "gain_db": 0.6,
+    "topp_efter_dbfs": -3.2,
+    "langd_s": 1.757302
+  },
+  {
+    "id": "n-allt-for-idag",
+    "topp_fore_dbfs": -1.1,
+    "gain_db": -2.2,
+    "topp_efter_dbfs": -3.1,
+    "langd_s": 1.464603
+  },
+  {
+    "id": "n-slut-hund",
+    "topp_fore_dbfs": -3.8,
+    "gain_db": 0.5,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 0.408934
+  },
+  {
+    "id": "n-slut-hatt",
+    "topp_fore_dbfs": -0.6,
+    "gain_db": -2.7,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 0.722041
+  },
+  {
+    "id": "n-slut-humla",
+    "topp_fore_dbfs": -5.1,
+    "gain_db": 1.8,
+    "topp_efter_dbfs": -3.2,
+    "langd_s": 1.026916
+  },
+  {
+    "id": "n-tack-slut",
+    "topp_fore_dbfs": -2.3,
+    "gain_db": -1.0,
+    "topp_efter_dbfs": -3.3,
+    "langd_s": 1.591565
+  },
+  {
+    "id": "p-hej-da-slut",
+    "topp_fore_dbfs": -3.6,
+    "gain_db": 0.3,
+    "topp_efter_dbfs": -3.4,
+    "langd_s": 1.369456
+  }
+]

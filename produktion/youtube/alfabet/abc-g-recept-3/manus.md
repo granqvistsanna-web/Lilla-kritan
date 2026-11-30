@@ -1,0 +1,83 @@
+# Kritans ABC G – recept 3: Grisen vill hoppa
+
+Påbörjad 2026-11-29 efter `format/abc-recept-3-kompisen-vill.md`, meningen ur `../plan-recept-3.md`. Scenen byggdes av E (samma uppställning: stående kompis med rigg, samma katt) på Sannas begäran innan F var granskad, så F:s feedback ska läggas in här också. **Status 2026-11-29: första förhandsvisningen (4:37, 960 × 540) ligger på feedbacksidan som `ABC-g3`. Inte slutrenderad.**
+
+**Meningen:** Grisen vill hoppa, men det är roligast med en kompis. Malin ber kritan rita en kompis på G. Kritan ritar fel (katten, hej då!). Kritan ritar grodan, och de hoppar tillsammans. Puh, de blir varma! Kritan ritar en glass, och de delar på den.
+
+**Ändrat mot tabellen i planen:** viljan är *hoppa* i stället för *leka, har ingen kompis*. E och F handlar redan om att vara ensam, och att hoppa är det grodan är bra på.
+
+## Figurer och bilder
+
+| Roll | Vad | Finns |
+|---|---|---|
+| Kompisen (ord 1) | grisen `grisen-greta` (v2, ✅ referensark) | ja, rigg med uttryck, öron och svans |
+| Kritan ritar fel | katten, E:s `rekvisita/katt-abc` | ja, med delar (benen tassar i diagonala par) |
+| Ord 2 | grodan från sidan, tittar åt vänster | ja, `rekvisita/groda-abc` (29/11). `groda-gron` (Gissa) är en platt form i äldre stil. `grodan-gurra` är en rigg, och recept 3 har aldrig två riggar samtidigt |
+| Ord 3 | glassen | ja, `rekvisita/glass-abc` (29/11). `glass-rosa` är bara 252 px bred (suddig i närbild) och rosa som grisen |
+
+**Bokstaven:** G i solgult (`#E9B021`); rött, blått, lila, orange, grönt och turkos är tagna av A–F. Alla tre orden har hårt g, samma som i *gul*. `HUVUD` mäts på G:et.
+
+**Läten som finns i ljudbanken:** grisen `noff-glad`, `noff-fniss`, `noff-mums`, `noff-ooo`; grodan `kvack-glad`, `groda-hej`, `groda-fniss`; `tass`, `slick`, `mums`, `hopp-mjuk`. Ingen ny musik.
+
+## Uppslagen
+
+Rörelsen först, Malin efteråt. Märkets toner på samma ställen som i E och F. Replikerna i `malin-g-recept-3.txt` gäller (Sannas ändringar 2026-11-29, putsade: kortare intro, kattens *tassar* och *Nu börjar kritan rita* borta).
+
+| Del | Bild (en rörelse) | Malin | G-märket |
+|---|---|---|---|
+| 1 Introt | Kritan börjar rita G:et på *"Titta"*, det fylls i, puffar upp och får ansikte | Hej! Vad kul att du är här. · Titta! Kritan ritar en bokstav. · Bokstaven G! · Hej, G! · Vill du vara med och leka, G? · Ja! Nu leker vi! · Nu ritar kritan igen. | `x-glad`, `x-halsar`, `x-ja` |
+| 2 Grisen | Kritan ritar konturen, öronen, trynet med näsborrarna, ögonen, munnen och knorren | Hmm … · Vem är det? *(3,3 s)* · En gris! · G, g, gris! · Gris börjar på G! | `x-ja` |
+| | Grisen skuttar åt vänster och vinkar (nöff) | Hej på dig, grisen! | |
+| 3 Viljan | Närbild: grisen gör ett litet hopp, tittar åt höger, sedan ner | Grisen vill hoppa. · Det är roligast med en kompis. | |
+| | Hela bilden, kritan kommer fram | Kritan, kan du rita en kompis till grisen? | |
+| | Grisen lutar sig fram och "viskar" (nöff), hoppar till: ja! Kritan nickar | Vad säger du, grisen? · En kompis på bokstaven G? · Hörde du det, kritan? | |
+| 4 Kritan ritar fel | Kritan ritar katten till höger | Hmm … · Vem är det? · Katt? · Det är ju en katt! | `x-undrar`, `x-nej` |
+| | Närbild: grisen förvånad, sedan skrattar den. Katten ser sig om och viftar på svansen | Ha ha! Kritan busade! · Katt börjar inte på G. | |
+| | Katten tassar ut åt höger, grisen vinkar | Hej då, katten! | |
+| 5 Grodan | Kritan ritar grodan, vänd mot grisen, som tittar nyfiket | Prova igen, kritan! · En kompis på G, är du snäll! · Hmm … · Vem är det? · En groda! · G, g, groda! · Groda börjar på G, precis som gris! | `x-ja` |
+| | Grodan blinkar; på frågan kväker den glatt och gör ett litet skutt | Hej hej, grodan! · Vill du hoppa med grisen? · Ja, det vill grodan! | |
+| | Grodan hoppar, grisen hoppar likadant, sedan båda i takt tre gånger | Grodan hoppar. · Grisen hoppar likadant. · Hopp, hopp, hopp! | |
+| 6 Glassen | Båda landar och pustar; grisen får rosigare kinder | Puh! Nu blev de varma. · Kritan, rita något kallt och gott! | |
+| | Kritan ritar glassen mitt emellan dem: kulan, struten, våffelrutorna | Hmm … · Vad blir det? · En glass! · G, g, glass! · Glass börjar också på G! | `x-ja` |
+| | Glassen svävar till grisens mun, grisen slickar, kulan blir lite mindre. Den svävar vidare till grodan, som slickar | Grisen smakar på glassen. · Grodan får också smaka. | |
+| | Närbild: grisen jublar (`noff-mums`) | Mums! De delar på glassen. | |
+| 7 Leken | Som F: tre bildklossar, gömleken, muren med katten som den udda | Kom, så leker vi med klossarna! · Titta noga på grisen. · Var är grisen nu? · Där är grisen! · Titta, en kloss till! · En gris! En groda! En glass! Katt? · Vilken kloss ska bort? · Vilken börjar inte på G? *(paus)* · Det är ju en katt! · Katt börjar inte på G. · Hej då, katten! | `x-nej` |
+| 8 Disco och slut | Som F | Gris, groda, glass. · Alla tre börjar på G! · Nu ska vi dansa! · Titta, grisen dansar! · Grodan snurrar! · Och glassen snurrar också! · Det var allt för i dag. · En gris! En groda! En glass! · Vad kul det var att leka med G! · Hej då! Vi ses snart! | `x-ja`, `x-halsar` |
+
+## Att tänka på i bygget
+
+- **Glassen** svävar (ingen håller i den) och stannar precis vid munnen. Den går aldrig in i ansiktet, inte heller på vägen. Grodans tunga är kort och i kod, spetsen rör bara kulans kant. Täta bilder, 6 per sekund, runt båda slicken.
+- **Kulan** blir mindre i två steg: kulan och struten ska därför vara två delar, och kulan skalas från sin underkant.
+- **Hoppen** är lugna (`hopp-mjuk`), grisen landar på samma golvlinje (y 940). Grodan hoppar som hel bild, utan sträckta ben.
+- **Katten** går mot höger: mät att benen syns och att den inte glider under hoppen.
+- **Storlekar:** grisen `SKALA` 0,5; grodan ca 55 % av grisens höjd, katten som i E.
+
+## Bilderna
+
+Prompter och mått: [`rekvisita/groda-abc.md`](../../../../rekvisita/groda-abc.md) och [`rekvisita/glass-abc.md`](../../../../rekvisita/glass-abc.md).
+
+## Röster
+
+- **Malin:** 60 rader i `malin-g-recept-3.txt`, 55 nya. Fem klipp återanvänds: `p-hmm`, `p-vem`, `p-vad-blir`, `p-katt` (E) och `p-vilken` (F). Samma inställningar som F: ElevenLabs, Eleven v4, stability 0,5, similarity 0,75. F:s körning med två tagningar kostade 1 747 krediter.
+- **G-märket (Olivia, Eleven v4):** fem toner, uttalade *"Ge"*, som F: `[happy] G! ... [warm] G-g! ... [happy] G! G! ... [gently] G-g. ... [curious] G?`
+- Orden sägs *"G, g, gris!"* som i E och B; F:s långa *"fff"* går inte med g.
+
+### Inspelat 2026-11-29 (Sanna: "generate using elevenlabs api", "kör alltid v4")
+
+- **API:** `eleven_v4`, `language_code` sv, stability 0,5, similarity 0,75. Ca 1 300 krediter med omtagningarna. Allt i `produktion/ljud-original/roster/abc-g-recept-3/`.
+- **Malin:** `tagning-1.mp3` (alla 55), delad med `verktyg/dela-tagning.py`. Ur `tagning-2a.mp3`: `p-g-g-gris`, `p-g-g-groda`, `n-rita-kallt`, `n-busiga`. Egna tagningar: `p-groda` (`groda-5`, taggad [warm]; med [happy] blev *groda* otydligt i alla tagningar) och `n-mums` (`mums-3`, [warm]). Delade tagningar ligger kvar i `tagning-1/`, `tagning-2a/` och `tagning-2b/`.
+- **G-märket:** Olivia, ur `olivia-1.mp3`: `x-glad` 0–0,82, `x-halsar` 1,03–1,78, `x-ja` 2,0–2,66 + 2,74–3,42, `x-nej` 3,79–4,20 + 4,78–5,20 (pausen bortklippt, fallande, +6 dB), `x-undrar` 5,60–6,12 (stigande).
+- Whisper hör de flesta raderna rätt. **Lyssna på:** `n-hej-g` (hördes *"Gea"*), `p-groda`, `n-mums`. Ingen har lyssnat än.
+
+## Scenen
+
+- `index.html`, byggd av `../abc-e-recept-3/index.html`. Grisens, trynets och öronens konturer: `assets/karaktarer/grisen-greta/premium/greta-*-kontur.json`. Kulan och struten delas av `dela-glass.py`.
+- **Glassen** svävar i skala 0,55, går ner bredvid grisen och in från sidan under trynet, kulans topp precis under munnen. Båda slicken är i närbild. Kulan krymper i två steg (bredd 5 %, höjd 13 % per slick) och är hel igen på klossen.
+- Alla tecknade saker ritas på ca 6–8 s. Grodans tunga ritas i kod.
+- **QA:** `krock.mjs` utan krockar; `qa-film.sh` flaggar bara den stilla gissningspausen vid 0:27 (3,1 s). Täta bilder runt båda slicken och hoppen är tittade på. Line boil mäts först i 30 fps.
+
+## Regelkoll
+
+- Inga djurnamn (grisen, grodan, katten), inga utdragna ord, ingen *"Lyssna!"*, inget *"Säg du"*, aldrig *"Vad kan det vara?"*, ingen `[excited]`.
+- *"Vem är det?"* för djuren, *"Vad blir det?"* för glassen.
+- Högst två djur samtidigt. Katten har gått ut innan grodan ritas, och i leken är den bara en kloss.

@@ -59,7 +59,7 @@
 | Kritan ritar hinken | **hinken på en pinne** (Sanna 2026-11-28), i luften där pandan ska hålla den: hinkens kontur, handtaget, kanten och pinnen ner mot pandans vänstra tass. Hinken står rakt under bollen, pinnen lutar 30° så att hinken är fri från ansiktet. Konturen står kvar 0,8–1 s, sedan fylls den i med gnistor. Pandan tar pinnen i tassen när den nickar (24b) |
 | Puffar på stammen | pandan ställer sig vid stammen och puffar på den med den raka tassen. Trädet svajar lugnt från roten (±3°, dör ut) och en **vindpust** blåser löv och krit-svep åt höger. Ett äpple lossnar, ramlar ner och **rullar iväg direkt** med vinden (Sanna 2026-11-28). **"Puffa en gång till!"** (24c): pandan knuffar upp hinken i grenen, bollen ramlar rakt ner i hinken. Sedan **sänker pandan ner hinken** (24d): pinnen lutar kring tassen tills den ligger vågrätt |
 | Smakar | pandan går till äpplet där det stannade, den raka armen håller äpplet vid handens spets (som tvålen i 020), huvudet lutar sig fram, uttrycket `mums` med små tuggor (`mums`). Inget böjt |
-| Sitter på gunganden | pandan står vid gunganden, gör ett lugnt skutt upp och landar i sittposen (`sitter`) i sadeln. Gunganden vippar lugnt fram och tillbaka (`gung-knarr` lågt). Bollen ligger på marken bredvid. **Reserv** om storleksbilden visar att pandan täcker hela anden: pandan sitter på marken bredvid och puffar anden med tassen så att den gungar |
+| Sitter på gunganden | pandan står vid gunganden, gör ett lugnt skutt upp och landar i sittposen (`sitter`) i sadeln. Gunganden vippar lugnt fram och tillbaka (`gung-knarr` lågt). Pandan håller bollen i famnen (Sanna 2026-11-28). **Reserv** om storleksbilden visar att pandan täcker hela anden: pandan sitter på marken bredvid och puffar anden med tassen så att den gungar |
 | Vinkar | från gunganden: armen bakom kroppen, snett ut förbi kanten, 3–4 lugna vink |
 
 Pandan snurrar aldrig, vänds inte och rullar inte runt, och springer inte: den går. Allt går lite långsamt, och längden tas igen i reaktionerna.
@@ -88,7 +88,7 @@ Utsnitt: **H** helbild, **HB** halvbild, **N** närbild på ansiktet, **D** deta
 | 5 | **H** (kritan kommer in), sedan **D** på marken framför pandan: kritan ritar bollens kontur, gisspaus 3 s | Titta! Kritan ritar något på marken. | `krita-ritar` |
 | 6 | **D:** bollen fylls i och guppar en gång. Sedan **N:** kawaii-ögon, öronen reser sig. Kritan flyger ut | En boll! Varsågod, pandan. | `glitter`, förtjust ljud |
 | 6c | **HB.** Pandan tittar på bollen och nickar direkt | Tack, kritan! | glatt ljud |
-| 6d | **D** på bollen, paus 3 s efter frågan. Bollen guppar på "Röd!" | Vilken färg har bollen? *(paus 3 s)* Röd! En röd boll med gula ränder. | `boing` lågt |
+| 6d | **D** på bollen. I pausen på 3 s **HB:** pandan kastar upp bollen, den studsar två gånger på huvudet och faller ner på marken (Sanna 2026-11-28). **D:** bollen guppar på "Röd!" | Vilken färg har bollen? *(paus 3 s)* Röd! En röd boll med gula ränder. | `tass`, `swoosh`, `boing`, fniss |
 | 7 | **D** på tassen som puffar bollen, sedan **H:** bollen far upp i en liten båge, landar och studsar två gånger. **N:** fnissig, öronen vippar | *(när bollen landat)* Oj! Du puffar på bollen med tassen! | `tass`, `boing`, fniss |
 | 8 | **HB.** Utbytet: pandan säger ett ljud, bollen guppar, pandan igen, bollen igen | – *(tyst, Malin säger inget)* | pandan – `boing` – pandan – `boing` |
 | 9 | **H.** Pandan puffar en gång till, bollen landar i gungandens sadel och gungar med. **N:** förvånad, sedan fnissig. Bollen rullar ner och tillbaka till pandan | *(när den gungar)* Oj! Bollen gungar på gunganden! Gung, gung, bollen! | `tass`, `gung-knarr`, förvånat ljud |
@@ -106,7 +106,7 @@ Utsnitt: **H** helbild, **HB** halvbild, **N** närbild på ansiktet, **D** deta
 | 18 | **H.** Pandan puffar bollen uppåt med tassen, bollen far i en hög båge mot trädkronan. **N:** ögonen följer den upp | *(när bollen är i luften)* Oj! Du puffade bollen högt! | `tass`, `swoosh` |
 | 19 | **H.** Bollen landar i en klyka bland äpplena, vickar och ligger still. **N:** förvånad, öronen upp | *(när den ligger still)* Oj! Bollen fastnade uppe i trädet! | `prassel-lov`, `vick`, `gasp` |
 | 20 | **Trädets utsnitt** (hela kronan syns). Pandan går dit, tittar upp, sträcker armen och skuttar. Når inte. **N:** öronen sjunker | *(efter skuttet)* Kan du nå bollen, pandan? *(paus: pandan svarar)* Nej, trädet är för högt. | `smasteg`, `hopp-mjuk`, trumpet ljud i pausen |
-| 21 | **Trädets utsnitt.** Pandan puffar på stammen, trädet svajar och en vindpust blåser löv åt höger. Ett äpple lossnar, ramlar ner och **rullar iväg direkt** med vinden | *(efter puffen)* Du puffar på trädet med tassen. *(när äpplet landat)* Oj! Ett äpple ramlade ner! *(när det stannat)* Oj då. Äpplet rullade iväg. | `tass`, `prassel-lov`, `vind-host`, `apple-studs`, `rull`, förvånat ljud |
+| 21 | **Trädets utsnitt.** Pandan puffar på stammen, trädet svajar och en vindpust blåser löv åt höger. Ett äpple lossnar, ramlar ner och **rullar iväg direkt** med vinden. Malins *"Du puffar på trädet med tassen"* är struken (Sanna 2026-11-28) | *(när äpplet landat)* Oj! Ett äpple ramlade ner! *(när det stannat)* Oj då. Äpplet rullade iväg. | `tass`, `prassel-lov`, `vind-host`, `apple-studs`, `rull`, förvånat ljud |
 | 22 | **D** på äpplet. Paus 3 s efter frågan. Pandan skakar på huvudet på varje "Nej". På "Precis som bollen" klipp till **D** på bollen uppe i kronan | Vilken färg har äpplet? *(paus 3 s)* Är det grönt? Nej. Är det gult? Nej. Det är rött! Precis som bollen. Ett rött äpple och en röd boll. | skakar på huvudet, glatt ljud |
 | 23 | **N.** Pandan tittar upp mot bollen, sedan på oss och brummar frågande. Malins *"Hm … om bollen ramlar ner, då rullar den också iväg"* är struken (Sanna 2026-11-28) | – | frågande ljud |
 | 24 | **Trädets utsnitt.** Kritan flyger in och ritar en hink på en pinne rakt under bollen: konturen, handtaget, kanten, pinnen ner mot pandans tass. Konturen står 1 s, sedan fylls hinken i med gnistor. **N:** kawaii-ögon. Kritan flyger ut | Titta! Kritan ritar något under trädet. *(när hinken är klar)* En hink! Då landar bollen i hinken. | `swoosh`, `krita-ritar`, `pling`, `glitter`, förtjust ljud |
@@ -114,10 +114,11 @@ Utsnitt: **H** helbild, **HB** halvbild, **N** närbild på ansiktet, **D** deta
 | 24c | **Trädets utsnitt.** Pandan håller pinnen och knuffar upp hinken i grenen. Bollen lossnar och ramlar rakt ner i hinken: övre halvan syns ovanför kanten. **D** på hinken: bollen guppar. **N:** jätteglad | Puffa en gång till! *(när bollen landat)* Där kommer bollen! Rakt ner i hinken! | `tass`, `prassel-lov`, `hink-dunk`, förtjust ljud |
 | 24d | **Närmare helbild med marken.** Pandan lutar ner hinken på pinnen och ställer den på marken, pinnen lägger sig bredvid. Skrattar och skuttar, får syn på äpplet, går dit, böjer sig och tar upp det (Sanna 2026-11-28: "polish transition") | – | `gung-knarr` lågt, `hink-dunk`, fniss, `hopp-mjuk`, `smasteg`, `tass` |
 | 25 | **HB.** Pandan går och hämtar äpplet och tittar på det. **Pausen:** pandan nickar och håller upp äpplet vid tassen, tar en tugga | Ska du smaka på äpplet, pandan? *(paus: pandan svarar och smakar)* Mums! Vad gott! | glatt ljud, `mums` i pausen |
-| 26 | *(gungandet börjar 2–3 s före repliken)* **H.** Bollen ligger bredvid gunganden. Pandan skuttar upp i sadeln och gungar lugnt fram och tillbaka. **Mjuk inzoomning till N:** skrattar med armarna ut på "gung" (Sanna 2026-11-28) | *(när pandan står vid anden)* Nu får pandan gunga! *(efter första gunget)* Nu gungar pandan. Gung … gung … | `hopp-mjuk`, `gung-knarr` lågt, glatt ljud |
+| 25b | **Trädets utsnitt.** Pandan puffar upp bollen ur hinken med tassen, fångar den mot magen och skuttar glatt (Sanna 2026-11-28: "panda hold ball while gunga") | – | nyfiket ljud, `tass`, `swoosh`, `boing`, glatt ljud |
+| 26 | *(gungandet börjar 2–3 s före repliken)* **H.** Pandan går till gunganden med bollen i famnen, skuttar upp i sadeln och gungar lugnt fram och tillbaka. **Mjuk inzoomning till N:** skrattar med bollen i famnen på "gung" (Sanna 2026-11-28) | *(när pandan står vid anden)* Nu får pandan gunga! *(efter första gunget)* Nu gungar pandan. Gung … gung … | `hopp-mjuk`, `gung-knarr` lågt, glatt ljud |
 | 26b | **N.** Pandan gungar. **Pausen:** fnissar, öronen vippar | Är det kul att gunga, pandan? *(paus: pandan svarar)* Vad mysigt! | fniss i pausen |
 | 27 | **N.** Pandan tittar på oss. **Pausen:** mysig suck, nickar | Var det roligt att leka ute? *(paus: pandan svarar)* Ja, det tyckte jag också! | mysig suck i pausen |
-| 28 | **HB.** Pandan vinkar från gunganden, bollen bredvid | Hej då, pandan! Hej då, bollen! Hej då, gunganden! | pandans hej då |
+| 28 | **HB.** Pandan vinkar från gunganden, andra armen håller bollen | Hej då, pandan! Hej då, bollen! Hej då, gunganden! | pandans hej då |
 | 29 | **N.** Pandan vinkar klart | Hej då! Vi ses snart! | fniss |
 | 30 | Kritirisen runt pandan på gunganden, sedan prenumerera-kortet (`produktion/youtube/prenumerera/`) och outrot | – | – |
 
@@ -175,7 +176,6 @@ Malin – Professional Swedish Narration, Eleven v3, stability 0,5, similarity 0
 [surprised] Oj! Bollen fastnade uppe i trädet!
 [curious] Kan du nå bollen, pandan?
 [gently] Nej, trädet är för högt.
-[playfully] Du puffar på trädet med tassen.
 [surprised] Oj! Ett äpple ramlade ner!
 [gently] Oj då. Äpplet rullade iväg.
 [curious] Vilken färg har äpplet?

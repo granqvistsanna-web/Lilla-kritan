@@ -82,8 +82,8 @@ De nya bokstäverna börjar efter A–E, en i taget i alfabetisk ordning, samma 
 | | Kompisen | Viljan | Ritas fel | Ord 2 | Ord 3 | Mur | Nya bilder |
 |---|---|---|---|---|---|---|---|
 | **F** | fjärilen `fjarilen-fia` ✅ | vill flyga ikapp | kon (*"Kon kan inte flyga!"*) | fågeln (`fagel-orange-v2`), de flyger tillsammans | flaggan, målet de flyger till | fjäril, fågel, flagga | flaggan. Filten gick bort (Sanna 2026-11-28: svår att animera på fjärilen). Manus: `abc-f-recept-3/manus.md` |
-| **G** | grisen `grisen-greta` ✅ | vill leka, har ingen kompis | katten | grodan, de hoppar tillsammans | glassen, de är varma efter leken | gris, groda, glass | grodan från sidan, glassen |
-| **H** | hunden `hunden-hugo` (referensarket måste godkännas först) | solen är het | grisen | hatten landar på hundens huvud | humlan surrar in och landar på hatten | hund, hatt, humla | hatten, humlan från sidan |
+| **G** | grisen `grisen-greta` ✅ | vill hoppa, roligast med en kompis (29/11; förut *vill leka, har ingen kompis*, som i E). Manus: `abc-g-recept-3/manus.md`, förhandsvisning 29/11 på feedbacksidan (ABC-g3) | katten | grodan, de hoppar tillsammans | glassen, de är varma efter leken | gris, groda, glass | grodan från sidan, glassen |
+| **H** | hunden `hunden-hugo` (befintligt v2-utseende godkänt för H 29/11) | hunden är varm och vill ha skugga på huvudet | grisen | hatten landar på hundens huvud | humlan surrar in och landar på hattens blomma | hund, hatt, humla | förslag att återanvända valda `solhatt-gul` från 011; humlan från sidan återstår att välja. Manus och 65 repliker i `abc-h-recept-3/` godkända 29/11 (Sanna: ”bra”), liksom hundens visade utseende. Hattprov i `granskning/hunden-med-hatt-0.png`; humleprompt i `bildunderlag.md`. Malins tagning mottagen, 65 klipp delade och nivåjusterade (29/11); 62 Malin-repliker används vidare; de tre H-ljudningsraderna ska ersättas senare med annan röst enligt Sanna. H-märkets toner och färdig filmscen återstår. |
 
 ## Slutet och ljudkartan (samma i varje bokstav, 2026-11-22)
 

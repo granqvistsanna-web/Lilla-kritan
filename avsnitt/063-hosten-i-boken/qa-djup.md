@@ -1,5 +1,44 @@
 # 063 Hösten i boken – djup QA
 
+## Förtydligande 29/11 – halsduken får aldrig ligga platt
+
+Sanna förtydligade: **"halsduken ska aldrig ligga platt"**. Den tidigare tolkningen av "dont fold up" var fel. Scenen har nu ett stående halsdukskort under teckning, väntan och glidning. Ingen rotation från liggande till stående används. Även manus, storyboardtext och storyboardens konturplan är rättade.
+
+Endast 58–80 s renderades om (330 bildrutor). Den nya delen fogades in förlustfritt i 09:05-förhandsvisningen. Samtliga 4 334 bildrutor utanför delen är verifierade identiska via `framemd5`. Det kodade ljudspåret är också identiskt (SHA-256 `4e784e2fd142bf7eed2268e7d6ab269465219c3b2134253486155cec9b30be6b`). Längden är fortfarande 310,96 s och antalet bildrutor 4 664. Versionen med platt halsduk är sparad i `scener/boken/aldre/boken-20261129-0905-halsduk-platt.mp4`.
+
+[Kontrollbilder ur den nya filmen](prov/halsduk-staende-29/film-kontroll.jpg) visar ritning, fyllning, väntan och påtagning. `qa-film.sh` är ren för svarta/frysta/tysta partier, färgomfång och röstklipp. Ljud: −18,0 LUFS, peak −2,0 dBFS, samma som föregående förhandsvisning. Syntax- och diffkontroller är rena.
+
+Ny förhandsvisning **29/11 09:20** är uppladdad till [feedbacksidan för 063](https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#063), status `granska`. Förtydligandet är sparat i feedbacken och KOLLA-posten pekar på 09:20-versionen.
+
+## Feedback 29/11 – föregående runda (09:05)
+
+Underlaget är Sannas förhandsvisning renderad 2026-11-29 00:22, scenen 5:11. De sex lokala feedbackposterna är importerade med sina ursprungliga ID:n och tider.
+
+| Tid | Ändring | Kontrollerat före helrendering |
+|---|---|---|
+| 1:09 | Halsduken ligger kvar på sidan efter teckningen, vinklas upp först under glidningen till halsen | Stillbild vid 69 s och 6 bilder/s över påtagningen 77,8–79,63 s. Ingen fristående uppfällning eller synlig stödflik |
+| 2:11 | Hård rävsiluett ersatt av en varm, mjuk kontaktskugga som följer fötterna och blir svagare i hoppet | Stillbild 131 s och bilder under påtagningen; skuggan ligger vid fötterna |
+| 2:21 | Löven läggs gradvis ner, svajet avtar och kortens lägsta hörn stannar ovanför sidan | 6 bilder/s vid 138,5–141,5 s. Ingen tvär positions- eller vinkeländring vid landningen |
+| 2:50 | Leende, öppet öga med kort blinkning; ekollonet blir 62 % av markstorleken och hålls lägre | 6 bilder/s vid 169,5–171 s, upptagning och skuttet tillbaka. Ansiktet förblir fritt |
+| 4:01 | 32 droppar i stället för 84, falltid 2,3–2,9 s i stället för 0,95–1,2 s; färre, svagare och långsammare regnringar | Stillbild 241 s. Plasken från rävens hopp är kvar |
+| 4:51 | Solen får samma öppna ögon, glans, kinder och leende som 062; måtten är också samma som 065 | Stillbild 291 s. Pölspeglingen använder samma ansiktsbild |
+
+Kontrollbilder: [före](prov/feedback-29/fore.jpg), [efter](prov/feedback-29/efter.jpg), [lövets landning](prov/feedback-29/lov-landning.jpg), [påtagning och ekollon](prov/feedback-29/kontakt.jpg).
+
+`node --check` och `git diff --check` är rena. `python3 verktyg/qa-scen.py avsnitt/063-hosten-i-boken` är ren. Inga sidfel eller konsolfel i Playwright-renderingen av kontrollbilderna. Rösten och ljudschemat är oförändrade; effektfilens SHA-256 före renderingen: `d316ddacf6148ba226495a5a7e34928509d94b32edc35a3721c58247221beaf9`.
+
+**Hel förhandsvisning 29/11:** färdigrenderad lokalt med `render-delat.mjs --snabb --bitar 4 --samtidigt 2`: 310,96 s, 960×540, 15 fps, exakt 4 664 bildrutor, med ljud. Tidigare film sparad automatiskt i `scener/boken/aldre/`. Renderingen tog 1 387 s. Källfilerna var oförändrade under renderingen (SHA-256-kontroll).
+
+`bash verktyg/qa-film.sh` är ren för svart bild, fryst bild över 3 s, tystnad över 3 s, blandat färgomfång, boil-kod, egen kritkod, repliktider och tvärt avklippt röst vid 31 klipp. Boil i filmen mäts först i slutrenderingens 30 fps, eftersom verktyget hoppar över 15 fps. Förhandsljudet mäter −18,0 LUFS och peak −2,0 dBFS; mastring till −14 LUFS hör till slutrenderingen efter Godkänn. Effektfilens SHA-256 är identisk med före renderingen: den nya regntagningen, effekterna och ljudschemat är bevarade.
+
+Visuellt granskat: [sex tider ur den färdiga filmen](prov/feedback-29/film.jpg), [6 bilder/s runt påtagning, lövlandning och ekollon](prov/feedback-29/film-rorelse.jpg) samt hela filmens 20-bilders kontaktark (`prov/feedback-29/boken-qa.jpg`). Ingen markgenomskärning i lövlandningen, inget hopp i halsdukens byte och ekorrens ansikte syns med ekollonet i famnen.
+
+**Leverans:** uppladdad till [feedbacksidan för 063](https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#063), status `granska`. De sex tidsmarkerade feedbackposterna är markerade som åtgärdade; KOLLA-posten pekar på den nya förhandsvisningen. Sannas Godkänn krävs innan slutrendering, YouTube-text och miniatyr.
+
+---
+
+## Äldre granskning 27–28/11
+
 Granskad 2026-11-27 (Opus, bara granskning: ingen kod, inget ljud, ingen rendering ändrad).
 
 **Film:** `scener/boken/boken.mp4` (renderad 27/11 20:16, 3:47,0, `--snabb` 960×540 15 fps, scenen utan intro, prenumerera och outro – `film/` finns inte än).

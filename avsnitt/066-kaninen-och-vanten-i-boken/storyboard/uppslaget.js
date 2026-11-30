@@ -9,7 +9,9 @@ import { skapaPulkabacke } from '../kod/pulkabacke.js';
 export { backeY } from '../kod/pulkabacke.js';
 
 export const FH = 0.34, TR = { x: 0.72, z: 0.10, h: 0.66 };
-export const PLATS = { start: [-1.01, 0.30], stopp: [-0.08, 0.35], trad: [0.37, 0.29], steg1: [0.25, 0.29], steg2: [0.36, 0.29] };
+// Pallen står nära trädets djup, så att tassen når vanten från det övre steget (kontakten mäts i boken.js).
+export const PALLX = 0.3535, PALLZ = 0.17, PALLSTEG = [[-0.058, 0.075], [0.049, 0.137]];
+export const PLATS = { start: [-1.01, 0.30], stopp: [-0.08, 0.35], trad: [0.42, 0.20], steg1: [0.2955, 0.20], steg2: [0.4025, 0.20] };
 export const SRC = {
   pulka: '/assets/rekvisita/pulka/cut/pulka-utan-snore.png',
   pall: '/assets/rekvisita/pall/cut/pall-tunn.png',
@@ -51,12 +53,13 @@ export async function byggUppslaget(scen) {
   const SOLEN=pa(tex(trim(sunC)),0.24,-0.18,0.42,0.012); // låg vintersol, fri från molnen
   const PULKA = kort(tex(trim(pulkaI)),0.105,-0.84,0.35),pr=ruta(pulkaI),ps=PULKA.h/pr.h;
   const SITS={x:(421-(pr.ox+pr.w/2))*ps,y:(pr.oy+pr.h-243)*ps};
-  const PALL = kort(tex(trim(pallI)),0.15,0.31,0.29);
+  const PALL = kort(tex(trim(pallI)),0.15,PALLX,PALLZ);
   const CH = duk(muggI.width,muggI.height), cx=CH.getContext('2d'); cx.drawImage(muggI,0,0);
   cx.fillStyle='#76513D'; cx.beginPath(); cx.ellipse(304,78,249,33,0,0,Math.PI*2); cx.fill();
   cx.strokeStyle='#AE7A52'; cx.lineWidth=7; cx.beginPath(); cx.ellipse(304,78,222,22,0.02,0.1,2.8); cx.stroke();
   const MUGG = kort(tex(trim(CH)),0.075,-0.28,0.39);
-  const VANTE = kort(tex(trim(vanteI)),0.063,KVIST.x,KVIST.z,{y:KVIST.y,flik:false});
+  Object.assign(MUGG.m.material,{emissiveMap:MUGG.m.material.map,emissive:new THREE.Color(0.3,0.3,0.3)});   // samma ljus som figurkortet, så att färgen inte skiftar i bytet
+  const VANTE = kort(tex(trim(vanteI)),0.066,KVIST.x,KVIST.z,{y:KVIST.y,flik:false});
 
   // Fågelmat är små frön, ritade i samma kod som övriga små effekter. Inget nytt bildoriginal.
   const FC=duk(512,320), fx=FC.getContext('2d');

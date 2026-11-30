@@ -51,3 +51,6 @@
 51-tre-sma-fagelungar  [delighted] Tre små fågelungar!
 52-de-ar-hungriga  [warm] De är hungriga.
 53-mamman-har-mat  [happy] Mamman har mat.
+54-en-tva-tre-faglar  [warmly] En fågel … två fåglar … tre fåglar!
+55-lilla-fageln-ocksa  [warmly] Nu får den lilla fågeln också. Mums!
+56-dags-att-saga-hej-da  [warmly] Det är dags att säga hej då.

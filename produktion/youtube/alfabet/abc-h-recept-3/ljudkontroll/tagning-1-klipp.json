@@ -1,0 +1,457 @@
+[
+  {
+    "id": "p-hej-hej",
+    "text": "Hej hej! Nu är det dags att leka.",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-hej-hej.m4a",
+    "langd": 2.43551
+  },
+  {
+    "id": "p-kritan-ritar",
+    "text": "Titta! Kritan ritar en bokstav.",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-kritan-ritar.m4a",
+    "langd": 2.584376
+  },
+  {
+    "id": "p-bokstaven-h",
+    "text": "Bokstaven H!",
+    "tagg": "happy",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-bokstaven-h.m4a",
+    "langd": 1.265578
+  },
+  {
+    "id": "n-hej-h",
+    "text": "Hej på dig, H!",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-hej-h.m4a",
+    "langd": 1.049592
+  },
+  {
+    "id": "n-ska-vi-leka",
+    "text": "Ska vi leka tillsammans, H?",
+    "tagg": "curious",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-ska-vi-leka.m4a",
+    "langd": 1.484626
+  },
+  {
+    "id": "n-ja-vad-kul",
+    "text": "Ja! Då börjar vi!",
+    "tagg": "happy",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-ja-vad-kul.m4a",
+    "langd": 1.512562
+  },
+  {
+    "id": "n-vad-ritar-nu",
+    "text": "Vad ritar kritan nu?",
+    "tagg": "curious",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-vad-ritar-nu.m4a",
+    "langd": 1.275918
+  },
+  {
+    "id": "p-hmm",
+    "text": "Hmm …",
+    "tagg": "curious",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-hmm.m4a",
+    "langd": 0.788254
+  },
+  {
+    "id": "p-vem",
+    "text": "Vem är det?",
+    "tagg": "curious",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-vem.m4a",
+    "langd": 0.792517
+  },
+  {
+    "id": "p-hund",
+    "text": "En hund!",
+    "tagg": "happy",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-hund.m4a",
+    "langd": 0.926871
+  },
+  {
+    "id": "p-h-h-hund",
+    "text": "H, h, hund!",
+    "tagg": "playful",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-h-h-hund.m4a",
+    "langd": 1.383424
+  },
+  {
+    "id": "p-hund-h",
+    "text": "Hund börjar på H!",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-hund-h.m4a",
+    "langd": 1.405737
+  },
+  {
+    "id": "n-hej-hunden",
+    "text": "Hej hej, hunden!",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-hej-hunden.m4a",
+    "langd": 1.169365
+  },
+  {
+    "id": "n-varmt",
+    "text": "Puh! Vad varmt det är.",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-varmt.m4a",
+    "langd": 1.74517
+  },
+  {
+    "id": "n-vill-skugga",
+    "text": "Hunden vill ha skugga på huvudet.",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-vill-skugga.m4a",
+    "langd": 1.792902
+  },
+  {
+    "id": "n-rita-skugga",
+    "text": "Kritan, kan du rita något som ger skugga?",
+    "tagg": "playful",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-rita-skugga.m4a",
+    "langd": 2.441406
+  },
+  {
+    "id": "n-vad-sa-du",
+    "text": "Vad säger du, hunden?",
+    "tagg": "curious",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-vad-sa-du.m4a",
+    "langd": 1.1
+  },
+  {
+    "id": "n-maste-h",
+    "text": "Ska det börja på H?",
+    "tagg": "curious",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-maste-h.m4a",
+    "langd": 1.53
+  },
+  {
+    "id": "n-kan-du-kritan",
+    "text": "Kan du ordna det, kritan?",
+    "tagg": "playful",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-kan-du-kritan.m4a",
+    "langd": 1.356621
+  },
+  {
+    "id": "p-gris",
+    "text": "Gris?",
+    "tagg": "curious",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-gris.m4a",
+    "langd": 0.753265
+  },
+  {
+    "id": "p-en-gris",
+    "text": "Men titta! En gris!",
+    "tagg": "surprised",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-en-gris.m4a",
+    "langd": 1.991406
+  },
+  {
+    "id": "n-busiga",
+    "text": "Ha ha! Busiga kritan!",
+    "tagg": "laughs",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-busiga.m4a",
+    "langd": 2.199569
+  },
+  {
+    "id": "n-ingen-hatt",
+    "text": "Grisen är ju ingen hatt!",
+    "tagg": "playful",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-ingen-hatt.m4a",
+    "langd": 1.660113
+  },
+  {
+    "id": "p-gris-inte",
+    "text": "Gris börjar inte på H.",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-gris-inte.m4a",
+    "langd": 1.872358
+  },
+  {
+    "id": "p-hej-da-grisen",
+    "text": "Hej då, grisen!",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-hej-da-grisen.m4a",
+    "langd": 1.040431
+  },
+  {
+    "id": "p-engang",
+    "text": "Vi provar igen!",
+    "tagg": "happy",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-engang.m4a",
+    "langd": 0.932381
+  },
+  {
+    "id": "n-nagot-pa-h",
+    "text": "Något på H till hundens huvud, tack!",
+    "tagg": "playful",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-nagot-pa-h.m4a",
+    "langd": 2.239592
+  },
+  {
+    "id": "p-vad-blir",
+    "text": "Vad blir det?",
+    "tagg": "curious",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-vad-blir.m4a",
+    "langd": 0.665102
+  },
+  {
+    "id": "p-hatt",
+    "text": "En hatt!",
+    "tagg": "happy",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-hatt.m4a",
+    "langd": 0.791383
+  },
+  {
+    "id": "p-h-h-hatt",
+    "text": "H, h, hatt!",
+    "tagg": "playful",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-h-h-hatt.m4a",
+    "langd": 1.272177
+  },
+  {
+    "id": "p-ocksa-hatt",
+    "text": "Hatt börjar också på H!",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-ocksa-hatt.m4a",
+    "langd": 1.764014
+  },
+  {
+    "id": "n-varsagod",
+    "text": "Varsågod, hunden!",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-varsagod.m4a",
+    "langd": 1.125034
+  },
+  {
+    "id": "n-hatten-pa",
+    "text": "Nu sitter hatten på huvudet.",
+    "tagg": "happy",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-hatten-pa.m4a",
+    "langd": 1.673243
+  },
+  {
+    "id": "n-skugga",
+    "text": "Åh, vad skönt med lite skugga!",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-skugga.m4a",
+    "langd": 2.179864
+  },
+  {
+    "id": "n-saga-tack",
+    "text": "Ska vi säga tack?",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-saga-tack.m4a",
+    "langd": 0.922789
+  },
+  {
+    "id": "n-tack",
+    "text": "Tack, kritan!",
+    "tagg": "happy",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-tack.m4a",
+    "langd": 0.992109
+  },
+  {
+    "id": "n-blomma",
+    "text": "Titta, en blomma på hatten!",
+    "tagg": "curious",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-blomma.m4a",
+    "langd": 2.039728
+  },
+  {
+    "id": "n-rita-surra",
+    "text": "Kritan, rita någon som kan surra!",
+    "tagg": "playful",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-rita-surra.m4a",
+    "langd": 2.279637
+  },
+  {
+    "id": "p-humla",
+    "text": "En humla!",
+    "tagg": "happy",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-humla.m4a",
+    "langd": 0.994104
+  },
+  {
+    "id": "p-h-h-humla",
+    "text": "H, h, humla!",
+    "tagg": "playful",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-h-h-humla.m4a",
+    "langd": 1.474875
+  },
+  {
+    "id": "p-ocksa-humla",
+    "text": "Humla börjar också på H!",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-ocksa-humla.m4a",
+    "langd": 1.599887
+  },
+  {
+    "id": "n-hej-humlan",
+    "text": "Hej, lilla humlan!",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-hej-humlan.m4a",
+    "langd": 1.164036
+  },
+  {
+    "id": "n-humlan-flyger",
+    "text": "Humlan flyger fram till hatten.",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-humlan-flyger.m4a",
+    "langd": 1.994989
+  },
+  {
+    "id": "n-humlan-landar",
+    "text": "Där landar humlan på blomman!",
+    "tagg": "happy",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-humlan-landar.m4a",
+    "langd": 1.87415
+  },
+  {
+    "id": "n-hatten-vickar",
+    "text": "Oj! Hatten vickar lite.",
+    "tagg": "playful",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-hatten-vickar.m4a",
+    "langd": 1.980544
+  },
+  {
+    "id": "n-hunden-fnissar",
+    "text": "Hunden fnissar.",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-hunden-fnissar.m4a",
+    "langd": 1.210249
+  },
+  {
+    "id": "p-nuleker",
+    "text": "Nu leker vi med klossarna!",
+    "tagg": "happy",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-nuleker.m4a",
+    "langd": 1.566463
+  },
+  {
+    "id": "n-titta-noga-1",
+    "text": "Titta noga på hunden.",
+    "tagg": "curious",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-titta-noga-1.m4a",
+    "langd": 1.443537
+  },
+  {
+    "id": "n-var-ar-hunden",
+    "text": "Var är hunden nu?",
+    "tagg": "curious",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-var-ar-hunden.m4a",
+    "langd": 1.012449
+  },
+  {
+    "id": "n-dar-ar-den",
+    "text": "Där är hunden!",
+    "tagg": "happy",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-dar-ar-den.m4a",
+    "langd": 1.040544
+  },
+  {
+    "id": "p-entill",
+    "text": "Här kommer en kloss till!",
+    "tagg": "curious",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-entill.m4a",
+    "langd": 1.289841
+  },
+  {
+    "id": "p-vilken",
+    "text": "Vilken kloss ska bort?",
+    "tagg": "curious",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-vilken.m4a",
+    "langd": 1.348549
+  },
+  {
+    "id": "p-inte-h",
+    "text": "Vilken börjar inte på H?",
+    "tagg": "curious",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-inte-h.m4a",
+    "langd": 1.886667
+  },
+  {
+    "id": "n-tre-pa-h",
+    "text": "Hund, hatt, humla.",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-tre-pa-h.m4a",
+    "langd": 2.011973
+  },
+  {
+    "id": "p-alla-h",
+    "text": "Alla tre börjar på H!",
+    "tagg": "happy",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-alla-h.m4a",
+    "langd": 1.71288
+  },
+  {
+    "id": "p-nu-dansar",
+    "text": "Nu blir det dans!",
+    "tagg": "happy",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-nu-dansar.m4a",
+    "langd": 1.179592
+  },
+  {
+    "id": "n-hunden-dansar",
+    "text": "Hunden dansar!",
+    "tagg": "happy",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-hunden-dansar.m4a",
+    "langd": 1.555215
+  },
+  {
+    "id": "n-hatten-snurrar",
+    "text": "Hatten snurrar!",
+    "tagg": "playful",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-hatten-snurrar.m4a",
+    "langd": 1.38576
+  },
+  {
+    "id": "n-humlan-snurrar",
+    "text": "Och humlans kloss snurrar!",
+    "tagg": "playful",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-humlan-snurrar.m4a",
+    "langd": 1.757302
+  },
+  {
+    "id": "n-allt-for-idag",
+    "text": "Nu är vi klara för i dag.",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-allt-for-idag.m4a",
+    "langd": 1.464603
+  },
+  {
+    "id": "n-slut-hund",
+    "text": "Hund!",
+    "tagg": "happy",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-slut-hund.m4a",
+    "langd": 0.408934
+  },
+  {
+    "id": "n-slut-hatt",
+    "text": "Hatt!",
+    "tagg": "happy",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-slut-hatt.m4a",
+    "langd": 0.722041
+  },
+  {
+    "id": "n-slut-humla",
+    "text": "Humla!",
+    "tagg": "happy",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-slut-humla.m4a",
+    "langd": 1.026916
+  },
+  {
+    "id": "n-tack-slut",
+    "text": "Tack för att du lekte med H!",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-tack-slut.m4a",
+    "langd": 1.591565
+  },
+  {
+    "id": "p-hej-da-slut",
+    "text": "Hej då! Vi ses!",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-hej-da-slut.m4a",
+    "langd": 1.369456
+  }
+]

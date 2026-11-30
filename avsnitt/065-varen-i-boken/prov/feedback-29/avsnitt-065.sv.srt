@@ -1,0 +1,223 @@
+1
+00:00:00,300 --> 00:00:01,730
+Titta! En bok.
+
+2
+00:00:02,730 --> 00:00:04,690
+Det är vår i boken.
+
+3
+00:00:05,290 --> 00:00:08,360
+Gräset är grönt. Men var är blommorna?
+
+4
+00:00:10,360 --> 00:00:11,860
+Kritan ritar …
+
+5
+00:00:12,460 --> 00:00:14,710
+Hm … vad blir det nu?
+
+6
+00:00:20,510 --> 00:00:22,090
+En gul tulpan!
+
+7
+00:00:25,690 --> 00:00:28,200
+Titta. Knopparna blir blommor.
+
+8
+00:00:33,300 --> 00:00:35,210
+Hej, musen! Hej, hej!
+
+9
+00:00:37,610 --> 00:00:38,930
+Tycker du om blommorna?
+
+10
+00:00:40,530 --> 00:00:42,300
+Ja, nu är det vår!
+
+11
+00:00:45,370 --> 00:00:47,350
+Solen skiner.
+
+12
+00:00:50,150 --> 00:00:51,690
+Men blommorna hänger ner.
+
+13
+00:00:54,290 --> 00:00:57,470
+De är törstiga. Blommor behöver vatten.
+
+14
+00:00:59,870 --> 00:01:01,710
+Hm … vad gör vi nu?
+
+15
+00:01:05,110 --> 00:01:07,610
+Titta. Kritan ritar något.
+
+16
+00:01:12,210 --> 00:01:15,670
+En vattenkanna! Varsågod, musen.
+
+17
+00:01:18,170 --> 00:01:19,210
+Tack, kritan!
+
+18
+00:01:23,010 --> 00:01:25,390
+Oj! Vatten på fötterna!
+
+19
+00:01:28,090 --> 00:01:30,880
+Ha ha, blöta fötter!
+
+20
+00:01:35,280 --> 00:01:36,680
+Ska du vattna blommorna?
+
+21
+00:01:38,280 --> 00:01:39,610
+Kom, vi hjälper dem!
+
+22
+00:01:41,610 --> 00:01:44,620
+Vattna, vattna … upp!
+
+23
+00:01:46,420 --> 00:01:48,650
+Den röda står upp. En!
+
+24
+00:01:51,150 --> 00:01:54,260
+Vattna, vattna … upp!
+
+25
+00:01:56,060 --> 00:01:58,200
+Den gula. Två!
+
+26
+00:02:00,700 --> 00:02:02,810
+En blomma hänger fortfarande ner.
+
+27
+00:02:05,010 --> 00:02:06,660
+Vilken blomma är törstig?
+
+28
+00:02:11,960 --> 00:02:13,500
+Ja, den lila!
+
+29
+00:02:16,400 --> 00:02:19,500
+Vattna, vattna … upp!
+
+30
+00:02:21,300 --> 00:02:23,360
+Den lila. Tre!
+
+31
+00:02:25,260 --> 00:02:30,700
+En, två, tre. Nu står alla blommorna upp.
+
+32
+00:02:33,700 --> 00:02:36,670
+Vatten och sol. Så växer blommorna.
+
+33
+00:02:39,470 --> 00:02:41,610
+Ser du några små djur på blommorna?
+
+34
+00:02:46,010 --> 00:02:47,080
+En fjäril!
+
+35
+00:02:49,380 --> 00:02:53,190
+Och en nyckelpiga. Röd med svarta prickar.
+
+36
+00:02:56,390 --> 00:02:58,680
+Fjärilen sitter på huvudet!
+
+37
+00:03:01,380 --> 00:03:03,410
+Ha ha, det kittlas!
+
+38
+00:03:06,210 --> 00:03:09,000
+Titta upp i trädet. Vad finns där?
+
+39
+00:03:13,300 --> 00:03:14,570
+Ett fågelbo!
+
+40
+00:03:16,870 --> 00:03:19,930
+Ett, två, tre små ägg.
+
+41
+00:03:22,030 --> 00:03:24,010
+På våren lägger fåglarna ägg.
+
+42
+00:03:27,110 --> 00:03:29,060
+Titta, äggen rör sig!
+
+43
+00:03:29,560 --> 00:03:31,850
+Knack, knack … ett litet hål!
+
+44
+00:03:36,910 --> 00:03:40,050
+En fågel … två fåglar … tre fåglar!
+
+45
+00:03:45,150 --> 00:03:47,000
+Tre små fågelungar!
+
+46
+00:03:48,250 --> 00:03:49,350
+De är hungriga.
+
+47
+00:03:56,700 --> 00:03:57,890
+Mamman har mat.
+
+48
+00:04:01,050 --> 00:04:03,630
+Nu får den lilla fågeln också. Mums!
+
+49
+00:04:05,950 --> 00:04:07,521
+Det är dags att säga hej då.
+
+50
+00:04:09,421 --> 00:04:11,461
+Var det en fin vårdag, musen?
+
+51
+00:04:13,061 --> 00:04:14,441
+Ja, det tycker jag!
+
+52
+00:04:16,741 --> 00:04:17,871
+Hej då, musen!
+
+53
+00:04:20,371 --> 00:04:21,511
+Hej då, blommorna!
+
+54
+00:04:23,411 --> 00:04:27,081
+Hej då, fjärilen! Hej då, nyckelpigan!
+
+55
+00:04:28,981 --> 00:04:30,541
+Hej då, fågelboet!
+
+56
+00:04:32,641 --> 00:04:36,541
+Hej då! Vi ses snart!

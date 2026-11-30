@@ -226,7 +226,7 @@ window.rad = id => {
   ['bak', 'saker', 'fram', 'pilar', 'ram', 'platta', 'forgrund'].forEach(n => $(n).innerHTML = '');
   $('gomda').appendChild(G); kamera(1);
   if (id === '00') { papper(); text('Djuren hittar på! (seriens intro, 3,3 s)', 960, 560, 44); return; }
-  RAD[id]();
+  (RAD[id] || RAD[id.replace(/[a-z]$/, '')])();   // rader som bara finns i scenen (24d, 25b) visar radens grundbild
   window.kant?.uppdatera();
 };
 window.klar = (async () => {

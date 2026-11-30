@@ -1,6 +1,6 @@
 # Hunden Hugo
 
-**Art:** hund · **Status:** ⏳ Inget referensark ännu
+**Art:** hund · **Status:** ✅ Befintligt v2-utseende godkänt för ABC H (Sanna 2026-11-29). Granskningsbild: [`hunden-1.6.png`](../produktion/youtube/alfabet/abc-h-recept-3/granskning/hunden-1.6.png).
 
 **Används i:** 016 *Blinka lilla stjärna* (ersätter lejonet, 2026-11-10). Uttryck och poser: [`premium/uttryck.html`](../assets/karaktarer/hunden-hugo/premium/uttryck.html) (samma API som Lages, läses av 016:s `natt.js`); ligger och sover med den ritade liggbilden `premium/cut/hugo-ligger.png` (Flow, Nano Banana, 0 krediter, 2026-11-10, variant 1 av 2 i `original/hugo-ligger-flow.jpg`, `-b` är variant 2; bild 1 = `hugo-faceless.png`, bild 2 = lejonets liggbild som pose; klippt med `lk-figur/scripts/sovbild.py … 11`). Ansiktet i kod: ögonen (286, 548) och (404, 544), nosen (343, 598), munnen (343, 648), skala 0,82.
 

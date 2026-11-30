@@ -2,15 +2,21 @@
 // Ingen plan rampfront: höjden går mjukt till noll runt hela foten.
 import * as THREE from 'three';
 import { duk,kritYta,tex,SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
-export const XLEFT=-1.64,X0=-0.98,X1=0.03,Z=0.35,DJUP=1.10,H=0.60,BUMP_X=-0.23;
+export const XLEFT=-1.64,X0=-0.98,X1=0.03,Z=0.35,DJUP=1.10,H=0.60,BUMP_X=-0.34,XFOT=-0.24;   // foten och bulan slutar före pulkans bakdel på stopplatsen (−0,08 − 0,156)
 const ease=u=>(u=Math.max(0,Math.min(1,u)),u*u*(3-2*u));
 export function backeY(x){
-  const base=x<X0?H*ease((x-XLEFT)/(X0-XLEFT)):H*(1-ease((x-X0)/(-0.12-X0)));
+  const base=x<X0?H*ease((x-XLEFT)/(X0-XLEFT)):H*(1-ease((x-X0)/(XFOT-X0)));
   const b=Math.max(0,1-Math.abs((x-BUMP_X)/0.10));
   return base+0.026*(0.5-0.5*Math.cos(Math.PI*b));
 }
 export function ytaY(x,z=0){const cross=Math.max(0,Math.cos(Math.PI*z/DJUP));return backeY(x)*cross*cross;}
-export function backeLutning(x){const d=0.005;return Math.atan2(backeY(x+d)-backeY(x-d),2*d);}
+// Pulkan är stel: medarna (BAK…FRAM från kortets mitt, uppmätta i bilden) vilar på ytan, och ingen del av dem går under den.
+const BAK=-0.156,FRAM=0.121;
+export function pulkaLage(x){
+  let v=0;for(let i=0;i<6;i++){const c=Math.cos(v);v=Math.atan((backeY(x+FRAM*c)-backeY(x+BAK*c))/((FRAM-BAK)*c));}
+  let y=-1;for(let i=0;i<=40;i++){const d=BAK+(FRAM-BAK)*i/40;y=Math.max(y,backeY(x+d*Math.cos(v))-d*Math.sin(v));}
+  return {y,v};
+}
 export function skapaPulkabacke(scen){
   const g=new THREE.Group();g.position.set(0,SIDA+0.001,Z);scen.add(g);
   const C=duk(1536,960),ctx=C.getContext('2d');kritYta(ctx,C.width,C.height,'#F1F6FB','#FFFFFF','#D5E3EF',1.7);

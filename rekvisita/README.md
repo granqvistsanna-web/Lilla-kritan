@@ -203,6 +203,8 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Katten (ABC) | [katt-abc.md](katt-abc.md) | Kritans ABC: E (provet av recept 3) |
 | Kon (ABC) | [ko-abc.md](ko-abc.md) | Kritans ABC: B (recept 3) |
 | Flaggan (ABC) | [flagga-abc.md](flagga-abc.md) | Kritans ABC: F (recept 3) |
+| Grodan (ABC) | [groda-abc.md](groda-abc.md) | Kritans ABC: G (recept 3) |
+| Glassen (ABC) | [glass-abc.md](glass-abc.md) | Kritans ABC: G (recept 3) |
 | Lilla Kritans flagga | [flagga-kritan.md](flagga-kritan.md) | Gissa teckningen: avslutningen (A–E, Årstiderna) |
 | Enhörningen | [enhorning.md](enhorning.md) | Kritans ABC: E |
 | Eken | [ek.md](ek.md) | Kritans ABC: E |

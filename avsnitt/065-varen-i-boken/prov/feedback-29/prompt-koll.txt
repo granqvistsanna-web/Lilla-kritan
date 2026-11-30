@@ -1,0 +1,324 @@
+
+Figurer:
+  alpackan-alma          Alma
+  ankan-agda             Ankan Agda
+  apan-alfons            Apan Alfons
+  bilen-brum             Bilen Brum
+  bjornen-bulle          Björnen Bulle
+  bussen-bettan          Bussen Bettan
+  citronen-cilla         Citronen Cilla
+  clownen-kalle          Clownen Kalle
+  dinon-bla              Blå dinon
+  dinon-disa             Dinon Disa
+  dinon-rod              Röda dinon
+  doktorn-a              Doktorn A
+  doktorn-b              Doktorn B
+  elefanten-elsa         Elefanten Elsa
+  farfar-katt            Farfar
+  farmor-katt            Farmor
+  fjarilen-fia           Fjärilen Fia
+  flygplanet-pella       Flygplanet Pella
+  grisen-greta           Grisen Greta
+  grodan-gurra           Grodan Gurra
+  hasten-hulda           Hästen Hulda
+  humlan-humle           Humlan Humle
+  hunden-hugo            Hunden Hugo
+  igelkotten-igge        Igelkotten Igge
+  kaninen-kanel          Kaninen Kanel
+  katten-kaj             Katten Kaj
+  kon-kajsa              Kon Kajsa
+  kycklingen-pip         Kycklingen Pip
+  lammet-ludde           Lammet Ludde
+  lejonet-lage           Lejonet Lage
+  leoparden-lova         Leoparden Lova
+  mamma-mor              Mamma Mor
+  musen-mille            Musen Mille
+  nyckelpigan-nicke      Nyckelpigan Nicke
+  pandan-pim             Pandan Pim
+  pojken-olle            Pojken Olle
+  raven-rut              Räven Rut
+  traktorn-tuff          Traktorn Tuff
+  tvattbjornen-tilda     Tvättbjörnen Tilda
+  ugglan-ulla            Ugglan Ulla
+  zebran-zebbe           Zebran Zebbe
+
+Platser:
+  angen-natt             Ängen på natten
+  angen                  Ängen
+  appelbacken            Äppelbacken
+  appeltradet-natt       Äppelträdet på natten
+  appeltradet            Äppelträdet
+  badplatsen             Badplatsen
+  badrummet              Badrummet
+  bjorkdungen            Björkdungen
+  bondgarden-natt        Bondgården på natten
+  bondgarden             Bondgården
+  brevladan              Brevlådan
+  bryggan                Bryggan
+  busshallplatsen        Busshållplatsen
+  dammen-natt            Dammen på natten
+  dammen                 Dammen
+  farmors-dorr           Farmors dörr
+  glassberget            Glassberget
+  glasskiosken           Glasskiosken
+  granbrynet             Granbrynet
+  granstugan             Granstugan
+  grinden                Grinden
+  hallen                 Hallen
+  himlen                 Himlen
+  i-bussen               I bussen
+  jattesolen             Jättesolen
+  julgranen-ute          Julgranen ute
+  julrummet              Julrummet
+  julskogen              Julskogen
+  koket                  Köket
+  lammets-rum            Lammets rum
+  lekplatsen             Lekplatsen
+  mottagningen           Mottagningen
+  natthimmel             Natthimlen
+  nattkullen             Nattkullen
+  parkbanken             Parkbanken
+  pulkabacken            Pulkabacken
+  pulkagarden            Pulkagården
+  sjon-v2                Sjön (v2)
+  sjon                   Sjön
+  skogen-gron            Skogen grön
+  skogen-natt            Skogen på natten
+  skogen                 Skogen
+  snogarden              Snögården
+  sovrummet              Sovrummet
+  stranden               Stranden
+  utsikt-buss            Utsikt från bussen
+  vagen                  Vägen
+  vardagsrummet          Vardagsrummet
+  vinterkullen-natt      Vinterkullen på kvällen
+  vinterkullen           Vinterkullen
+  vinterkvallen          Vinterkvällen
+
+Saker:
+  adventsljus            Adventsljuset
+  adventsstjarna         Adventsstjärnan
+  ambulans               Ambulansen
+  ananas                 Ananasen
+  ankunge-gul            Gula ankungen
+  apelsin-v2             Apelsinen (v2)
+  apelsin                Apelsinen
+  applet-rott            Röda äpplet
+  artskida               Ärtskidan
+  avokado                Avokadon
+  badanka                Badankan
+  badbat                 Badbåten
+  badkar                 Badkaret
+  badring                Badringen
+  bakplat                Bakplåten
+  ballong-rod            Röda ballongen
+  banan                  Bananen
+  bandtrassel            Bandtrasslet
+  bat-rod                Röda båten
+  bi-gult                Gula biet
+  bil-rod                Röda bilen
+  bilderbok              Bilderboken
+  blabar                 Blåbären
+  blabarsbuske           Blåbärsbusken
+  blaklockor             Blåklockorna
+  blomma-rod             Röda blomman
+  blomma-rosa            Rosa blomma
+  blommor-gula           Gula blommorna
+  boll-bla               Blå bollen
+  boll-rod               Röda bollen
+  bordet                 Bordet
+  borste                 Borsten
+  brandbil-rod           Röda brandbilen
+  bryggan-v2             Bryggan (v2)
+  buss-rod               Röda bussen
+  buss                   Bussen
+  choklad                Chokladrutan
+  chokladtrad            Chokladträdet
+  cirkel                 Cirkeln
+  citron                 Citronen
+  cykel-rod              Röda cykeln
+  cykel-v2               Röda cykeln (v2)
+  cykelhjalm-bla         Blå cykelhjälmen
+  delfin                 Delfinen
+  dorr-abc               Dörren (ABC)
+  dorr                   Dörren
+  drake-rod              Röda draken
+  druvor                 Druvorna
+  duva                   Duvan
+  ek                     Eken
+  eka-brun               Bruna ekan
+  ekollon                Ekollonet
+  ekorre-abc             Ekorren (ABC)
+  ekorre-orange          Orange ekorren
+  emu                    Emun
+  enhorning              Enhörningen
+  fagel-orange-v2        Orange fågeln (v2)
+  fagel-orange           Orange fågeln
+  far-vitt               Vita fåret
+  far                    Fåret
+  fisk-orange-v2         Orange fisken (v2)
+  fisk-orange            Orange fisken
+  flagga-abc             Flaggan (ABC)
+  flagga-kritan          Lilla Kritans flagga
+  flagga-rosa            Rosa flagga
+  flakt                  Fläkten
+  flygplan-rod           Röda flygplanet
+  formlada               Formlådan
+  fropase                Fröpåsen
+  gardiner               Gardinerna
+  glass-rosa             Rosa glassen
+  gosedjur-elefant       Gosedjurselefanten
+  gosedjur-leopard       Gosedjursleoparden
+  gosekanin              Gosekaninen
+  grankvist              Grankvisten
+  gris-rosa              Rosa grisen
+  groda-gron             Gröna grodan
+  grytlappar             Grytlapparna
+  gunga-bla              Blå gungan
+  gungbrada              Gungbrädan
+  halsduk                Halsduken
+  handduk-jul            Julhandduken
+  handduk                Handduken
+  handfatet              Handfatet
+  hast-brun              Bruna hästen
+  helikopter-gul         Gula helikoptern
+  hink-bla               Blå hinken
+  hink-gul               Gula hinken
+  hona-brun              Bruna hönan
+  hund-brun              Bruna hunden
+  igelkott-brun          Bruna igelkotten
+  jordgubbsglass         Jordgubbsglass
+  julgran                Julgranen
+  julgransfot            Julgransfoten
+  julkarve               Julkärven
+  julklappspapper        Julklappspapperet
+  julkula                Julkulan
+  julskinka              Julskinkan
+  kaktus                 Kaktusen
+  kalenderlucka          Kalenderluckan
+  kalendertavla          Kalendertavlan
+  kanelbulle             Kanelbullen
+  katt-abc               Katten (ABC)
+  katt-orange            Orange katten
+  kladhangare            Klädhängaren
+  klocka-rod             Köksklockan
+  klocka                 Väggklockan
+  klossar                Klossarna
+  ko-abc                 Kon (ABC)
+  ko                     Kon
+  kola                   Kolabiten
+  kolalandet             Kolalandet
+  kolasas                Kolasåsen (plask och klick)
+  korg                   Korgen
+  kotte                  Kotten
+  krita-rod              Röda kritan
+  kruka                  Krukan
+  kudde                  Kudden
+  kvist                  Kvisten
+  laga                   Lågan
+  lastbil-brun           Bruna lastbilen
+  ljusbord               Ljusbordet
+  ljusslinga             Ljusslingan
+  ljusstake              Ljusstaken
+  lov                    Löven
+  luciakrona             Luciakronan
+  luftballong-rosa       Rosa luftballong
+  malningen              Målningen
+  mjolkglas              Mjölkglaset
+  moln                   Molnen
+  moped-bla              Blå mopeden
+  morot                  Moroten
+  mossa-oronhal          Mössan med öronhål
+  mossan                 Mössan
+  muggen                 Muggen
+  mus-gra                Grå musen
+  nalle                  Nallen
+  oar                    Öarna
+  orange-baten-v2        Orangea båten (v2)
+  orange-baten           Orange båten
+  oronlampa              Öronlampan
+  overall                Overallen
+  paket                  Paketet
+  paketlock              Paketlocket
+  pall                   Pallen
+  pannband               Pannbandet
+  pensel                 Penseln
+  pepparkaksformar       Pepparkaksformarna
+  pepparkakshjarta       Pepparkakshjärtat
+  pepparkaksstjarna      Pepparkaksstjärnan
+  picknickfilt           Picknickfilten
+  potta                  Pottan
+  pulka                  Pulkan
+  pumpa                  Pumpan
+  pyjamasskjorta         Pyjamasskjortan
+  radio                  Radion
+  ringklocka             Ringklockan
+  risgrynsgrot           Risgrynsgröten
+  rosa-bilen             Rosa bilen
+  rosett                 Rosetten
+  rutschkana-gul         Gula rutschkanan
+  rutschkana             Vattenrutschbanan
+  ryggsack               Ryggsäcken
+  sack-paket             Säcken med paket
+  sandlada               Sandlådan
+  sandslott              Sandslottet
+  sangen                 Sängen
+  segelbat               Segelbåten
+  slev                   Sleven
+  smafaglar              Småfåglarna
+  smorgas                Smörgåsen
+  snacka-vit             Vita snäckan
+  snacka                 Snäckan
+  snoboll                Snöbollen
+  snoflinga              Snöflingan
+  snogubbe               Snögubben
+  snoplog                Snöplogen
+  snotuss                Snötussen
+  sol-gul                Gula solen
+  sol-orange             Orange solen
+  solhatt-gul            Gula solhatten
+  spade-rod              Röda spaden
+  spade                  Spaden
+  stadsgran              Stadsgranen
+  stege                  Stegen
+  stetoskop              Stetoskopet
+  stjarna-gul            Gula stjärnan
+  stol                   Stolen
+  stovlar-gula           Gula stövlarna
+  strale                 Strålen
+  stratthatt             Stråhatten
+  strumpor               Strumporna
+  stubbe                 Stubben
+  suddgummi              Suddgummit
+  tacket                 Täcket
+  tag-rod                Röda tåget
+  tallrik                Tallriken
+  tandborste-jul         Julborsten
+  tandborste-stor        Den stora tandborsten
+  tandborsten            Tandborsten
+  tandborstmuggen        Tandborstmuggen
+  tandkramen             Tandkrämen
+  tandlakarstolen        Tandläkarstolen
+  tavla-sovrum           Tavlan i sovrummet
+  tavlan-tomte           Tavlan med tomte
+  tavlan                 Tavlan
+  toalett                Toaletten
+  toarulle               Toarullen
+  tomte                  Tomten
+  tomteluva              Tomteluvan
+  trafikljus-v2          Trafikljuset v2
+  trafikljus             Trafikljuset
+  traktor-gron-oppen     Gröna traktorn, öppen
+  traktor-gron-v2        Gröna traktorn v2
+  traktor-gron           Gröna traktorn
+  tulpan-gul             Gula tulpanen
+  tumvantar-rosa         De rosa tumvantarna
+  tval                   Tvålen
+  tygpase                Tygpåsen
+  uggla-brun             Bruna ugglan
+  ullsack                Ullsäcken
+  vaggskap               Väggskåpet
+  vallingflaska          Vällingflaskan
+  vantar-gra             De gråa vantarna
+  vast-orange            Orange flytvästen
+  vattenkanna            Vattenkannan

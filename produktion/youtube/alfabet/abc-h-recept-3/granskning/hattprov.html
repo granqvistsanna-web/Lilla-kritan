@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<title>ABC H – prov med den befintliga solhatten</title>
+<style>body{margin:0;background:#f6efe3}svg{display:block;width:100%;height:auto}text{font-family:system-ui,sans-serif;fill:#5a3b2e;text-anchor:middle}</style>
+<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1920" height="1080" fill="#f6efe3"/>
+  <text x="960" y="72" font-size="35">ABC H · befintlig solhatt på hunden</text>
+  <g id="figurer"></g>
+</svg>
+<script src="/verktyg/blinka.js"></script>
+<script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+<script>
+(async()=>{
+  const L=await v2rigg('hunden-hugo');
+  const g=L.figur(960,1010,0.82,document.getElementById('figurer'));
+  // Hattens synliga bildruta: (30,228)–(999,804). Brättets nederkant
+  // placeras på y 319 i riggens ruta, ovanför ögonen vid y 402.
+  // Bara scenlokalt tillägg. Hundens originalrigg och hattens bild är orörda.
+  const hatt=document.createElementNS('http://www.w3.org/2000/svg','image');
+  hatt.setAttribute('href','/assets/rekvisita/solhatt-gul/cut/solhatt-gul.png');
+  hatt.setAttribute('width','1024');hatt.setAttribute('height','1024');
+  hatt.setAttribute('transform','translate(167 -220) scale(0.67)');
+  g.querySelector('.kropp').appendChild(hatt);
+  window.render=()=>L.rita(g,L.param('glad'),{...L.POSE0});
+  window.render(0);
+  window.klar=true;
+})();
+</script>
+</html>

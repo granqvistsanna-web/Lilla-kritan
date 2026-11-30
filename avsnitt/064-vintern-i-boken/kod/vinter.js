@@ -32,6 +32,8 @@ export function frost(bild) {
   const c = duk(bild.width, bild.height), x = c.getContext('2d'); x.drawImage(bild, 0, 0);
   x.globalCompositeOperation = 'saturation'; x.fillStyle = 'hsl(0, 0%, 50%)'; x.globalAlpha = 0.55; x.fillRect(0, 0, c.width, c.height);   // mindre mättat
   x.globalCompositeOperation = 'source-atop'; x.globalAlpha = 0.22; x.fillStyle = '#DCE6EC'; x.fillRect(0, 0, c.width, c.height);       // kallt och ljust
+  // blandläget saturation ritar också på genomskinliga pixlar (rutan blev grå, alfa 0,55): klipp tillbaka till urklippets egen alfa (QA 29/11)
+  x.globalCompositeOperation = 'destination-in'; x.globalAlpha = 1; x.drawImage(bild, 0, 0);
   return c;
 }
 

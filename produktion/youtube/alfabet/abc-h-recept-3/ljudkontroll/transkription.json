@@ -1,0 +1,392 @@
+[
+  {
+    "id": "p-hej-hej",
+    "manus": "Hej hej! Nu är det dags att leka.",
+    "maskinell_text": "Hej hej! Nu är det dags att leka!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-kritan-ritar",
+    "manus": "Titta! Kritan ritar en bokstav.",
+    "maskinell_text": "Titta! Kritan ritar en bokstav.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-bokstaven-h",
+    "manus": "Bokstaven H!",
+    "maskinell_text": "Bokstaven H.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-hej-h",
+    "manus": "Hej på dig, H!",
+    "maskinell_text": "Hej på dig H!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-ska-vi-leka",
+    "manus": "Ska vi leka tillsammans, H?",
+    "maskinell_text": "Ska vi leka tillsammans, H?",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-ja-vad-kul",
+    "manus": "Ja! Då börjar vi!",
+    "maskinell_text": "Ja, då börjar vi!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-vad-ritar-nu",
+    "manus": "Vad ritar kritan nu?",
+    "maskinell_text": "Vad ritar kvitan nu?",
+    "textlikhet": 0.938
+  },
+  {
+    "id": "p-hmm",
+    "manus": "Hmm …",
+    "maskinell_text": "Hmm.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-vem",
+    "manus": "Vem är det?",
+    "maskinell_text": "Vem är det?",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-hund",
+    "manus": "En hund!",
+    "maskinell_text": "En hund!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-h-h-hund",
+    "manus": "H, h, hund!",
+    "maskinell_text": "Håhåhund!",
+    "textlikhet": 0.857
+  },
+  {
+    "id": "p-hund-h",
+    "manus": "Hund börjar på H!",
+    "maskinell_text": "Hund börjar på H.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-hej-hunden",
+    "manus": "Hej hej, hunden!",
+    "maskinell_text": "Hej hej hunden!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-varmt",
+    "manus": "Puh! Vad varmt det är.",
+    "maskinell_text": "Puh, vad varmt det är!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-vill-skugga",
+    "manus": "Hunden vill ha skugga på huvudet.",
+    "maskinell_text": "Hunden vill ha skugga på huvudet.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-rita-skugga",
+    "manus": "Kritan, kan du rita något som ger skugga?",
+    "maskinell_text": "Kritan, kan du rita något som ger skugga?",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-vad-sa-du",
+    "manus": "Vad säger du, hunden?",
+    "maskinell_text": "Vad säger du, hunden?",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-maste-h",
+    "manus": "Ska det börja på H?",
+    "maskinell_text": "Ska det börja på H?",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-kan-du-kritan",
+    "manus": "Kan du ordna det, kritan?",
+    "maskinell_text": "Kan du ordna det, Kritan?",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-gris",
+    "manus": "Gris?",
+    "maskinell_text": "Gris.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-en-gris",
+    "manus": "Men titta! En gris!",
+    "maskinell_text": "Men titta, en gris!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-busiga",
+    "manus": "Ha ha! Busiga kritan!",
+    "maskinell_text": "Haha, busiga kritan.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-ingen-hatt",
+    "manus": "Grisen är ju ingen hatt!",
+    "maskinell_text": "Grisen är ju ingen hatt.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-gris-inte",
+    "manus": "Gris börjar inte på H.",
+    "maskinell_text": "Gris börjar inte på H.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-hej-da-grisen",
+    "manus": "Hej då, grisen!",
+    "maskinell_text": "Hej då, grisen!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-engang",
+    "manus": "Vi provar igen!",
+    "maskinell_text": "Vi provar igen!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-nagot-pa-h",
+    "manus": "Något på H till hundens huvud, tack!",
+    "maskinell_text": "Något på H till hundens huvud, tack.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-vad-blir",
+    "manus": "Vad blir det?",
+    "maskinell_text": "Vad blir det?",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-hatt",
+    "manus": "En hatt!",
+    "maskinell_text": "En hatt!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-h-h-hatt",
+    "manus": "H, h, hatt!",
+    "maskinell_text": "H.H. Hatt!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-ocksa-hatt",
+    "manus": "Hatt börjar också på H!",
+    "maskinell_text": "Hatt börjar också på H.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-varsagod",
+    "manus": "Varsågod, hunden!",
+    "maskinell_text": "Varsågod hunden!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-hatten-pa",
+    "manus": "Nu sitter hatten på huvudet.",
+    "maskinell_text": "Nu sitter hatten på huvudet.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-skugga",
+    "manus": "Åh, vad skönt med lite skugga!",
+    "maskinell_text": "Åh, vad skönt med lite skugga.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-saga-tack",
+    "manus": "Ska vi säga tack?",
+    "maskinell_text": "Ska vi säga tack?",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-tack",
+    "manus": "Tack, kritan!",
+    "maskinell_text": "Tack, Kritan!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-blomma",
+    "manus": "Titta, en blomma på hatten!",
+    "maskinell_text": "Titta, en blomma på hatten!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-rita-surra",
+    "manus": "Kritan, rita någon som kan surra!",
+    "maskinell_text": "Kritan ritar någon som kan surra.",
+    "textlikhet": 0.981
+  },
+  {
+    "id": "p-humla",
+    "manus": "En humla!",
+    "maskinell_text": "En humla!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-h-h-humla",
+    "manus": "H, h, humla!",
+    "maskinell_text": "H.H. Humla!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-ocksa-humla",
+    "manus": "Humla börjar också på H!",
+    "maskinell_text": "Humla börjar också på H.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-hej-humlan",
+    "manus": "Hej, lilla humlan!",
+    "maskinell_text": "Hej lilla humlan!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-humlan-flyger",
+    "manus": "Humlan flyger fram till hatten.",
+    "maskinell_text": "Humlan flyger fram till hatten.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-humlan-landar",
+    "manus": "Där landar humlan på blomman!",
+    "maskinell_text": "Där landar humlan på blomman.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-hatten-vickar",
+    "manus": "Oj! Hatten vickar lite.",
+    "maskinell_text": "–Oj! Hatt en vecka lite!",
+    "textlikhet": 0.914
+  },
+  {
+    "id": "n-hunden-fnissar",
+    "manus": "Hunden fnissar.",
+    "maskinell_text": "Hunden fnissar.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-nuleker",
+    "manus": "Nu leker vi med klossarna!",
+    "maskinell_text": "Nu leker vi med klossarna!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-titta-noga-1",
+    "manus": "Titta noga på hunden.",
+    "maskinell_text": "Titta noga på hunden.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-var-ar-hunden",
+    "manus": "Var är hunden nu?",
+    "maskinell_text": "Var är hunden nu?",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-dar-ar-den",
+    "manus": "Där är hunden!",
+    "maskinell_text": "Där är hunden!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-entill",
+    "manus": "Här kommer en kloss till!",
+    "maskinell_text": "Här kommer en kloss till.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-vilken",
+    "manus": "Vilken kloss ska bort?",
+    "maskinell_text": "Vilken kloska bort!",
+    "textlikhet": 0.941
+  },
+  {
+    "id": "p-inte-h",
+    "manus": "Vilken börjar inte på H?",
+    "maskinell_text": "Vilken börjar inte på H?",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-tre-pa-h",
+    "manus": "Hund, hatt, humla.",
+    "maskinell_text": "Hund, hatt, humla.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-alla-h",
+    "manus": "Alla tre börjar på H!",
+    "maskinell_text": "Alla tre börjar på H.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-nu-dansar",
+    "manus": "Nu blir det dans!",
+    "maskinell_text": "Nu blir det dans!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-hunden-dansar",
+    "manus": "Hunden dansar!",
+    "maskinell_text": "Hunden dansar!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-hatten-snurrar",
+    "manus": "Hatten snurrar!",
+    "maskinell_text": "Hatten snurrar!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-humlan-snurrar",
+    "manus": "Och humlans kloss snurrar!",
+    "maskinell_text": "Och humlans kloss snurrar.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-allt-for-idag",
+    "manus": "Nu är vi klara för i dag.",
+    "maskinell_text": "Nu är vi klara för idag.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-slut-hund",
+    "manus": "Hund!",
+    "maskinell_text": "Hund.",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-slut-hatt",
+    "manus": "Hatt!",
+    "maskinell_text": "Hatt!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-slut-humla",
+    "manus": "Humla!",
+    "maskinell_text": "Humla!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "n-tack-slut",
+    "manus": "Tack för att du lekte med H!",
+    "maskinell_text": "Tack för att du lekte med H!",
+    "textlikhet": 1.0
+  },
+  {
+    "id": "p-hej-da-slut",
+    "manus": "Hej då! Vi ses!",
+    "maskinell_text": "Hej då, vi ses!",
+    "textlikhet": 1.0
+  }
+]

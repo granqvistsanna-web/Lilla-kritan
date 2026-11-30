@@ -1,0 +1,65 @@
+p-hej-hej  [warm] Hej hej! Nu är det dags att leka.
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-h  [happy] Bokstaven H!
+n-hej-h  [warm] Hej på dig, H!
+n-ska-vi-leka  [curious] Ska vi leka tillsammans, H?
+n-ja-vad-kul  [happy] Ja! Då börjar vi!
+n-vad-ritar-nu  [curious] Vad ritar kritan nu?
+p-hmm  [curious] Hmm …
+p-vem  [curious] Vem är det?
+p-hund  [happy] En hund!
+p-h-h-hund  [playful] H, h, hund!
+p-hund-h  [warm] Hund börjar på H!
+n-hej-hunden  [warm] Hej hej, hunden!
+n-varmt  [warm] Puh! Vad varmt det är.
+n-vill-skugga  [warm] Hunden vill ha skugga på huvudet.
+n-rita-skugga  [playful] Kritan, kan du rita något som ger skugga?
+n-vad-sa-du  [curious] Vad säger du, hunden?
+n-maste-h  [curious] Ska det börja på H?
+n-kan-du-kritan  [playful] Kan du ordna det, kritan?
+p-gris  [curious] Gris?
+p-en-gris  [surprised] Men titta! En gris!
+n-busiga  [laughs] Ha ha! Busiga kritan!
+n-ingen-hatt  [playful] Grisen är ju ingen hatt!
+p-gris-inte  [warm] Gris börjar inte på H.
+p-hej-da-grisen  [warm] Hej då, grisen!
+p-engang  [happy] Vi provar igen!
+n-nagot-pa-h  [playful] Något på H till hundens huvud, tack!
+p-vad-blir  [curious] Vad blir det?
+p-hatt  [happy] En hatt!
+p-h-h-hatt  [playful] H, h, hatt!
+p-ocksa-hatt  [warm] Hatt börjar också på H!
+n-varsagod  [warm] Varsågod, hunden!
+n-hatten-pa  [happy] Nu sitter hatten på huvudet.
+n-skugga  [warm] Åh, vad skönt med lite skugga!
+n-saga-tack  [warm] Ska vi säga tack?
+n-tack  [happy] Tack, kritan!
+n-blomma  [curious] Titta, en blomma på hatten!
+n-rita-surra  [playful] Kritan, rita någon som kan surra!
+p-humla  [happy] En humla!
+p-h-h-humla  [playful] H, h, humla!
+p-ocksa-humla  [warm] Humla börjar också på H!
+n-hej-humlan  [warm] Hej, lilla humlan!
+n-humlan-flyger  [warm] Humlan flyger fram till hatten.
+n-humlan-landar  [happy] Där landar humlan på blomman!
+n-hatten-vickar  [playful] Oj! Hatten vickar lite.
+n-hunden-fnissar  [warm] Hunden fnissar.
+p-nuleker  [happy] Nu leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på hunden.
+n-var-ar-hunden  [curious] Var är hunden nu?
+n-dar-ar-den  [happy] Där är hunden!
+p-entill  [curious] Här kommer en kloss till!
+p-vilken  [curious] Vilken kloss ska bort?
+p-inte-h  [curious] Vilken börjar inte på H?
+n-tre-pa-h  [warm] Hund, hatt, humla.
+p-alla-h  [happy] Alla tre börjar på H!
+p-nu-dansar  [happy] Nu blir det dans!
+n-hunden-dansar  [happy] Hunden dansar!
+n-hatten-snurrar  [playful] Hatten snurrar!
+n-humlan-snurrar  [playful] Och humlans kloss snurrar!
+n-allt-for-idag  [warm] Nu är vi klara för i dag.
+n-slut-hund  [happy] Hund!
+n-slut-hatt  [happy] Hatt!
+n-slut-humla  [happy] Humla!
+n-tack-slut  [warm] Tack för att du lekte med H!
+p-hej-da-slut  [warm] Hej då! Vi ses!

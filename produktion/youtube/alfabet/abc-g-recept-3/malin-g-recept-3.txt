@@ -1,0 +1,60 @@
+p-hej-hej  [warm] Hej! Vad kul att du är här.
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-g  [happy] Bokstaven G!
+n-hej-g  [warm] Hej, G!
+n-ska-vi-leka  [curious] Vill du vara med och leka, G?
+n-ja-vad-kul  [happy] Ja! Nu leker vi!
+n-vad-ritar-nu  [curious] Nu ritar kritan igen.
+p-hmm  [curious] Hmm …   (E:s klipp)
+p-vem  [curious] Vem är det?   (E:s klipp)
+p-gris  [happy] En gris!
+p-g-g-gris  [playful] G, g, gris!
+p-gris-g  [happy] Gris börjar på G!
+n-hej-grisen  [warm] Hej på dig, grisen!
+n-vill-hoppa  [warm] Grisen vill hoppa.
+n-med-kompis  [warm] Det är roligast med en kompis.
+n-rita-kompis  [playful] Kritan, kan du rita en kompis till grisen?
+n-vad-sa-du  [curious] Vad säger du, grisen?
+n-maste-g  [curious] En kompis på bokstaven G?
+n-kan-du-kritan  [playful] Hörde du det, kritan?
+p-katt  [curious] Katt?   (E:s klipp)
+p-en-katt  [surprised] Det är ju en katt!
+n-busiga  [laughs] Ha ha! Kritan busade!
+p-katt-inte  [playful] Katt börjar inte på G.
+p-hej-da-katten  [warm] Hej då, katten!
+p-engang  [happy] Prova igen, kritan!
+n-kompis-pa-g  [playful] En kompis på G, är du snäll!
+p-groda  [warm] En groda.
+p-g-g-groda  [playful] G, g, groda!
+p-ocksa-groda  [warm] Groda börjar på G, precis som gris!
+n-hej-grodan  [warm] Hej hej, grodan!
+n-vill-du-hoppa  [curious] Vill du hoppa med grisen?
+n-grodan-sa-ja  [happy] Ja, det vill grodan!
+n-grodan-hoppar  [playful] Grodan hoppar.
+n-grisen-hoppar  [happy] Grisen hoppar likadant.
+n-hopp  [playful] Hopp, hopp, hopp!
+n-varma  [warm] Puh! Nu blev de varma.
+n-rita-kallt  [playful] Kritan, rita något kallt och gott!
+p-vad-blir  [curious] Vad blir det?   (E:s klipp)
+p-glass  [happy] En glass!
+p-g-g-glass  [playful] G, g, glass!
+p-ocksa-glass  [warm] Glass börjar också på G!
+n-grisen-smakar  [happy] Grisen smakar på glassen.
+n-grodan-smakar  [happy] Grodan får också smaka.
+n-mums  [warm] Mums! De delar på glassen.
+p-nuleker  [happy] Kom, så leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på grisen.
+n-var-ar-grisen  [curious] Var är grisen nu?
+n-dar-ar-den  [happy] Där är grisen!
+p-entill  [curious] Titta, en kloss till!
+p-vilken  [curious] Vilken kloss ska bort?   (F:s klipp)
+p-inte-g  [curious] Vilken börjar inte på G?
+n-tre-pa-g  [warm] Gris, groda, glass.
+p-alla-g  [warm] Alla tre börjar på G!
+p-nu-dansar  [happy] Nu ska vi dansa!
+n-grisen-dansar  [happy] Titta, grisen dansar!
+n-grodan-snurrar  [playful] Grodan snurrar!
+n-glassen-snurrar  [playful] Och glassen snurrar också!
+n-allt-for-idag  [warm] Det var allt för i dag.
+n-vad-kul  [warm] Vad kul det var att leka med G!
+p-hej-da-slut  [warm] Hej då! Vi ses snart!

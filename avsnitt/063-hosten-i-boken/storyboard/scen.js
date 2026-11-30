@@ -108,7 +108,8 @@ const RAVPLATS = { mitt: [0.08, 0.2], hog: [HOG.x, HOG.z + 0.02], 'framfor-hog':
 const RAVKORT = kort(RAV, 0.34, 0, 0, { flik: false }), rav = RAVKORT.m;
 const HDPOS = [-0.2, 0.36], HDW = 0.2;
 const HALSDUKKORT = kort(HALSDUK, HDW * HALSDUK.image.height / HALSDUK.image.width, ...HDPOS);
-const HDKONTUR = platt(HALSDUK_KONTUR, HDW, HDPOS[0], HDPOS[1] - 0.03, undefined, SIDA + 0.002);
+// Halsduken ritas stående mot kameran, aldrig liggande på sidan (Sanna 29/11).
+const HDKONTUR = kort(HALSDUK_KONTUR, HDW * HALSDUK_KONTUR.image.height / HALSDUK_KONTUR.image.width, ...HDPOS, { flik: false }).m;
 // halsduken på räven: ritad i kod efter rävens kontur (halsdukPa), samma mått som kortet, ett lager framför det
 const HALSEN = (() => { const g = rav.geometry, t = tex(halsdukPa(RAV.image, { yc: 430, tjock: 72, dip: 30, ande: -0.36 }));
   const m = new THREE.Mesh(g, urklipp(t)); m.position.z = 0.004; m.customDepthMaterial = djup(t); rav.add(m); return m; })();
@@ -178,7 +179,7 @@ window.rad = s => {
   const g = rav.position.clone(); g.y = SIDA;
   // halsduken
   HALSDUKKORT.m.visible = HALSDUKKORT.flik.visible = s.halsduk === 'kort'; fall(HALSDUKKORT, s.halsduk === 'kort');
-  HDKONTUR.visible = s.halsduk === 'kontur';
+  HDKONTUR.visible = s.halsduk === 'kontur'; HDKONTUR.rotation.x = 0;
   HALSEN.visible = s.halsduk === 'pa' && s.rav === 'uppe';   // under kindbandet, över magen
   // ekorren, svampen
   EKORREN.m.visible = s.ekorre !== 'nere' && !!s.kort; fall(EKORREN, s.ekorre !== 'nere');

@@ -1,0 +1,1 @@
+56 repliker kontrollerade med ffprobe-längder från samtliga 56 verkliga ljudfiler: inga överlapp, inga repliker utanför sina bildrader.

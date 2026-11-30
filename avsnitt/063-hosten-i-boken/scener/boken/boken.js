@@ -33,7 +33,16 @@ const HD_C = await halsduk();   // halsduken i kod, färg B (samma ruta som hals
 const HALSDUK = tex(trim(HD_C));
 const KONTUR = Object.fromEntries(await Promise.all([['lov', 'lov/cut/lov-orange-kontur.json'], ['halsduk', 'halsduk/cut/halsduk-kontur.json']].map(async ([n, f]) => [n, await kontur(RQ + f)])));
 // regndelen (Sanna 28/11 "light rain … hopping in water puddle", "Ja, med stövlar"): de gula stövlarna, solen
-const ST_D = RQ + 'stovlar-gula/cut/', ST_PAR_I = await bild(ST_D + 'stovlar-gula-kort-par.png'), ST_FARG_I = await bild(ST_D + 'stovel-gul-kort-farg.png'), SOL_M = await lad(P + 'sol-bok.png');
+const ST_D = RQ + 'stovlar-gula/cut/', ST_PAR_I = await bild(ST_D + 'stovlar-gula-kort-par.png'), ST_FARG_I = await bild(ST_D + 'stovel-gul-kort-farg.png');
+// Samma ansiktsmått och öppna, glada ögon som sommarens sol (062) och vårens sol (065).
+const SOL_I = await bild(P + 'sol-bok.png');
+const SOL_M = (() => { const c = duk(SOL_I.width, SOL_I.height), x = c.getContext('2d'), cx = 433, cy = 434;
+  x.drawImage(SOL_I, 0, 0); x.translate(512, 512); x.scale(1.37, 1.37); x.translate(-cx, -cy);
+  x.fillStyle = 'rgba(244,120,110,0.45)'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * 128, cy + 50, 42, 28, 0, 0, 7); x.fill(); }
+  x.fillStyle = '#3A2414'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * 78, cy - 30, 24, 32, 0, 0, 7); x.fill(); }
+  x.fillStyle = '#FFF'; for (const s of [-1, 1]) { x.beginPath(); x.arc(cx + s * 78 + 8, cy - 42, 9, 0, 7); x.fill(); }
+  x.strokeStyle = '#3A2414'; x.lineWidth = 16; x.lineCap = 'round'; x.beginPath(); x.arc(cx, cy + 22, 62, 0.22 * Math.PI, 0.78 * Math.PI); x.stroke();
+  return tex(trim(c)); })();
 KONTUR.stovlar = await kontur(ST_D + 'stovlar-gula-kort-par-kontur.json');
 const ST_URL = await dataUrl(ST_D + 'stovlar-gula-kort-par.png'), ST_FARG_URL = await dataUrl(ST_D + 'stovel-gul-kort-farg.png'), ST_R = ruta(ST_PAR_I);
 const LOV_URL = await dataUrl(RQ + 'lov/cut/lov-orange.png'), HD_URL = HD_C.toDataURL();
@@ -42,6 +51,7 @@ const LOVSMA_URL = await Promise.all(['rott', 'gult', 'brunt'].map(n => dataUrl(
 // glans, som solens i 062, och en blinkning (ögat stängt = en böjd linje)
 const ekorre = blund => { const c = duk(EKORRE_I.width, EKORRE_I.height), x = c.getContext('2d'), [ex, ey] = [812, 418]; x.drawImage(EKORRE_I, 0, 0);
   x.fillStyle = 'rgba(232,110,90,0.35)'; x.beginPath(); x.ellipse(ex + 14, ey + 46, 24, 15, 0, 0, 7); x.fill();
+  x.strokeStyle = '#3A2414'; x.lineWidth = 7; x.lineCap = 'round'; x.beginPath(); x.moveTo(ex + 14, ey + 72); x.quadraticCurveTo(ex + 30, ey + 86, ex + 45, ey + 68); x.stroke();
   if (blund) { x.strokeStyle = '#3A2414'; x.lineWidth = 7; x.lineCap = 'round'; x.beginPath(); x.arc(ex, ey - 4, 15, 0.15 * Math.PI, 0.85 * Math.PI); x.stroke(); }
   else { x.fillStyle = '#3A2414'; x.beginPath(); x.ellipse(ex, ey, 14, 19, 0, 0, 7); x.fill();
     x.fillStyle = '#FFF'; x.beginPath(); x.arc(ex - 4, ey - 7, 5.5, 0, 7); x.fill(); }
@@ -142,7 +152,7 @@ const MARKLOV = [[LOV_R, -0.42, 0.4, 0.4, 'saturate(1.4) contrast(1.12)'], [LOV_
   const s = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: sk, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 }));
   s.rotation.copy(k.m.rotation); s.position.set(k.m.position.x + 0.007, SIDA + 0.0009, k.m.position.z + 0.01); s.renderOrder = 1; scen.add(s); k.skugga = s;
   return k; });   // ligger platt (Sanna 28/11 "all leaves lay on ground"); mitten i (x, z)
-// halsduken: ligger (bildsidan upp) där kritan ritar den, reser sig, glider till räven
+// Halsduken står mot kameran från teckningen tills den glider till räven. Den ligger aldrig platt (Sanna 29/11).
 const HDPOS = [-0.17, 0.36], HDW = LUFT ? 0.235 : 0.26;   // större teckning (0,2 var för liten för att läsas i bilden)
 const HALSDUKKORT = kort(HALSDUK, HDW * HALSDUK.image.height / HALSDUK.image.width, ...HDPOS, { y: SIDA + 0.003 });
 Object.assign(HALSDUKKORT.m.material, { emissiveMap: HALSDUK, emissive: new THREE.Color(0.3, 0.3, 0.3) });   // samma ljus som rävens kort: ingen färgskiftning när kortet byts mot riggens halsduk
@@ -190,6 +200,13 @@ G.querySelector('.kropp').insertAdjacentHTML('beforeend', `<g id="huvudLov">${[[
   `<image class="hlov" href="${LOVSMA_URL[i]}" x="-48" y="-48" width="96" height="96" transform="translate(${x} ${y}) rotate(${r})" data-x="${x}" data-y="${y}" data-r="${r}"/>`).join('')}</g>`);
 // lika hög som rut.png-kortet i storyboarden (0,34)
 const RAVKORT = await figurKort(scen, cam, L, G, { fot: FOT, topp: TOPP, hojd: LUFT ? 0.306 : 0.34 }), { m: rav, fig2varld, BL, nick, ENHET } = RAVKORT;
+// Sanna 29/11, 2:11: en mjuk kontaktskugga följer fötterna. Ingen hård rävsiluett på lövhögen.
+rav.castShadow = false;
+const RAVSKUGGA = (() => { const c = duk(256, 128), x = c.getContext('2d'); x.save(); x.scale(1, 0.5);
+  const g = x.createRadialGradient(128, 128, 12, 128, 128, 124); g.addColorStop(0, 'rgba(65,43,20,0.38)'); g.addColorStop(0.5, 'rgba(65,43,20,0.18)'); g.addColorStop(1, 'rgba(65,43,20,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 256, 256); x.restore();
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.19, 0.075), new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+  m.rotation.x = -Math.PI / 2; m.renderOrder = 1; scen.add(m); return m; })();
 L.rita(G, L.NEUTRAL, L.POSE0);
 // halsdukens kort landar i samma ruta som bilden på räven (inget hopp vid bytet)
 const HD_MAL = { x: 507, y: HD_Y + (525.5 - 490) * HD_SY, b: 781 * HD_SX * ENHET, h: 481 * HD_SY * ENHET };   // HD_C:s ruta 133–914 × 285–766, som på räven
@@ -348,6 +365,8 @@ function raven(t) {
 
 async function ritaRav(t) {
   const [x, y, z] = ravPos(t); rav.position.set(x, RAVKORT.y + y, z);
+  RAVSKUGGA.visible = t >= RAV_IN && t < STANG + SLUTET.ner[0]; RAVSKUGGA.position.set(x - 0.006, SIDA + 0.001, z + 0.006);
+  RAVSKUGGA.scale.setScalar(1 + 1.8 * y); RAVSKUGGA.material.opacity = (1 - 0.7 * k01(y / 0.17)) * (1 - 0.8 * iHogen(t));
   const [f, p] = raven(t); L.rita(G, f, p);
   if ((t > S('09') && t < S('09b')) || (t > S('r1') - 0.1 && t < S('r2'))) { const e = G.querySelector('.nasa'), b = e.getBBox(), m = e.ownerSVGElement.getScreenCTM().inverse().multiply(e.getScreenCTM()), q = new DOMPoint(b.x + b.width / 2, b.y + b.height / 2).matrixTransform(m); NOS = [q.x, q.y]; }
   $('halsen').setAttribute('display', t >= HD_PA ? 'inline' : 'none');
@@ -415,15 +434,22 @@ const FALL = [[S('06') + 0.6, 3.2, -0.3, 0.6, -0.06, 0.06], [S('06') + 2.0, 3.0,
 const FALL_UT = S('10');   // borta när kritan ritar halsduken (de skulle annars räknas som markens löv i rad 19)
 // två löv som singlar ner i långa pauser (QA Rörelse 2): från högens topp när räven tittar på oss (15b), från eken medan barnet letar ekollon (20)
 const SING = [[S('15b') + 3.0, 2.4, HOG.x - 0.08, 0.32, HOG.z + 0.14, -0.14, S('17')], [S('20') + 1.6, 3.0, -0.7, 0.62, 0.12, 0.08, S('22')]];
+// Sammanhängande landning: avtagande svaj och nedläggning före markkontakt, aldrig ett hopp från stående till platt.
+function singla(m, u, { x0, y0, z, dx, fas, vind = false, markY = 0.002, slutVinkel = fas * 1.3 }) {
+  const lagg = mjuk((u - 0.65) / 0.35), kvar = 1 - lagg;
+  m.rotation.set(lerp(0.3 * Math.sin(u * 6 + fas), -Math.PI / 2, lagg), 0.5 * Math.sin(u * 4) * kvar, lerp((vind ? 6 : 2.5) * u + fas, slutVinkel, lagg));
+  // Halva kortets höjd/bredd projicerad lodrätt: ingen kant går ner genom sidan medan lövet tippar.
+  const ex = v3(1, 0, 0).applyEuler(m.rotation), ey = v3(0, 1, 0).applyEuler(m.rotation), g = m.geometry.parameters;
+  const fot = (Math.abs(ex.y) * g.width * m.scale.x + Math.abs(ey.y) * g.height * m.scale.y) / 2;
+  m.position.set(x0 + dx * mjuk(u) + (vind ? 0.02 : 0.04) * Math.sin(2 * Math.PI * 1.1 * u + fas) * Math.sin(Math.PI * u),
+    SIDA + markY + fot + y0 * (1 - mjuk(u)), z);
+}
 function lov(t) {
   FALLER.forEach((m, i) => { const F = FALL[i]; m.visible = !!F && t >= F[0] && t < FALL_UT; if (!m.visible) return;
     const [t0, d, x0, y0, z, dx] = F, u = k01((t - t0) / d), vind = dx > 0.3;
-    if (u < 1) { m.position.set(x0 + dx * mjuk(u) + (vind ? 0.02 : 0.05) * Math.sin(2 * Math.PI * 1.3 * u + i), SIDA + 0.003 + y0 * (1 - u), z);
-      m.rotation.set(0.3 * Math.sin(u * 7 + i), 0.5 * Math.sin(u * 5), (vind ? 6 : 2.5) * u + i); }
-    else { m.position.set(x0 + dx, SIDA + 0.002 + i * 0.0002, z); m.rotation.set(-Math.PI / 2, 0, i * 1.3); } });
+    singla(m, u, { x0, y0, z, dx, fas: i, vind, markY: 0.002 + i * 0.0002 }); });
   SINGEL.forEach((m, i) => { const [t0, d, x0, y0, z, dx, ut] = SING[i], u = k01((t - t0) / d); m.visible = t >= t0 && t < ut; if (!m.visible) return;
-    if (u < 1) { m.position.set(x0 + dx * mjuk(u) + 0.04 * Math.sin(2 * Math.PI * 1.1 * u + i), SIDA + 0.003 + y0 * (1 - u), z); m.rotation.set(0.3 * Math.sin(u * 6 + i), 0.5 * Math.sin(u * 4), 2.5 * u + i); }
-    else { m.position.set(x0 + dx, SIDA + 0.002, z); m.rotation.set(-Math.PI / 2, 0, i * 1.3 + 0.4); } });
+    singla(m, u, { x0, y0, z, dx, fas: i, slutVinkel: i * 1.3 + 0.4 }); });
   // lövyran ur högen: upp i en båge och ner i högen igen (rad 16, 16b); två löv lyfter på "Hej då, lövhögen" (24d)
   const yr = YR.findLast(a => t >= a && t < a + 1.6), yh = MAL('24d', 47) + 0.2;
   YRA.forEach((m, i) => { const a = i / 10 * Math.PI * 2, v = 0.7 + 0.3 * ((i * 7) % 5) / 5;
@@ -453,12 +479,12 @@ const DROPP_M = (() => { const c = duk(96, 160), x = c.getContext('2d'); kritYta
   x.globalCompositeOperation = 'destination-in'; x.beginPath(); x.moveTo(48, 6); x.bezierCurveTo(58, 50, 90, 78, 90, 112); x.arc(48, 112, 42, 0, Math.PI); x.bezierCurveTo(6, 78, 38, 50, 48, 6); x.fill();
   x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(255,255,255,0.85)'; x.beginPath(); x.ellipse(34, 108, 8, 16, 0.2, 0, 7); x.fill(); return tex(c); })();
 const droppMat = () => new THREE.MeshBasicMaterial({ map: DROPP_M, transparent: true, alphaTest: 0.35, opacity: 1 });
-const NREGN = 84, REGNET = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.0135, 0.0225), droppMat(), NREGN);
+const NREGN = 32, REGNET = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.011, 0.0185), droppMat(), NREGN);
 REGNET.customDepthMaterial = djup(DROPP_M); REGNET.frustumCulled = false; scen.add(REGNET);
 const slump = (i, k) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
 const RING_M = (() => { const c = duk(256, 256), x = c.getContext('2d'); x.strokeStyle = '#F4FAFF'; x.lineWidth = 13; x.beginPath(); x.arc(128, 128, 112, 0, 7); x.stroke(); return tex(c); })();
 const ringen = () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: RING_M, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6 })); m.rotation.x = -Math.PI / 2; m.visible = false; m.renderOrder = 4; scen.add(m); return m; };
-const MARKRING = Array.from({ length: 12 }, ringen), POLRING = Array.from({ length: 10 }, ringen);
+const MARKRING = Array.from({ length: 5 }, ringen), POLRING = Array.from({ length: 7 }, ringen);
 // pölen: en lite ojämn rund yta i ljus blågrå krita med en ljusare kant, platt på sidan; solens spegling tonas in
 const POL = { x: PLATS.pol[0], z: PLATS.pol[1] + 0.005, rx: 0.17, rz: 0.1 };
 const polC = sol => { const c = duk(1024, 620), x = c.getContext('2d');
@@ -481,12 +507,12 @@ const tona = (c, [a, b], k) => c.set(a).lerp(C0.set(b), k);
 function regnet(t) {
   const k = regnK(t), g = graK(t), M4 = new THREE.Matrix4();
   REGNET.visible = k > 0.01;
-  if (REGNET.visible) { for (let i = 0; i < NREGN; i++) { const d = 0.95 + 0.25 * slump(i, 3), f = t / d + slump(i, 4), n = Math.floor(f), u = f - n;
+  if (REGNET.visible) { for (let i = 0; i < NREGN; i++) { const d = 2.3 + 0.6 * slump(i, 3), f = t / d + slump(i, 4), n = Math.floor(f), u = f - n;
       const x = -1.02 + 2.04 * slump(i + n * 7, 1), z = -0.5 + 1.1 * slump(i + n * 7, 2), pa = i / NREGN < k && !(z > rav.position.z - 0.03 && Math.abs(x - rav.position.x) < 0.15);   // ingen droppe framför rävens ansikte (såg ut som en tår)
       const s = pa ? 1 : 0; M4.makeScale(s, s, 1).setPosition(x + 0.03 * (1 - u), SIDA + 0.012 + 1.0 * (1 - u), z); REGNET.setMatrixAt(i, M4); }
     REGNET.instanceMatrix.needsUpdate = true; }
-  MARKRING.forEach((m, i) => { const f = t / 1.1 + i / 12, n = Math.floor(f), u = f - n, r = 0.026 * u + 0.004; m.visible = i / 12 < k;
-    m.position.set(-0.9 + 1.8 * slump(i + n * 13, 5), SIDA + 0.0016, -0.1 + 0.65 * slump(i + n * 13, 6)); m.scale.set(r, r * 0.8, 1); m.material.opacity = 0.55 * (1 - u); });
+  MARKRING.forEach((m, i) => { const f = t / 2.2 + i / MARKRING.length, n = Math.floor(f), u = f - n, r = 0.023 * u + 0.004; m.visible = i / MARKRING.length < k;
+    m.position.set(-0.9 + 1.8 * slump(i + n * 13, 5), SIDA + 0.0016, -0.1 + 0.65 * slump(i + n * 13, 6)); m.scale.set(r, r * 0.8, 1); m.material.opacity = 0.35 * (1 - u); });
   // pölen växer, ringar från regnet och från hoppen
   const pk = mjuk((t - POL_T[0]) / (POL_T[1] - POL_T[0])), ute = t >= POL_T[0] && t < STANG + 0.6, ner = 1 - mjuk((t - STANG - 0.25) / 0.35);
   for (const m of [POLEN, POLSOL]) { m.visible = ute; m.scale.setScalar(Math.max(0.01, pk)); }
@@ -496,8 +522,8 @@ function regnet(t) {
   const stora = [...hopp, ...hej, [HOPP[5].t0 + 0.05, 1.0]].filter(([a, d]) => t >= a && t < a + d);
   POLRING.forEach((m, i) => { let on = false;
     if (i < 5) { const E = stora[i]; if (E) { const u = (t - E[0]) / E[1], r = lerp(0.03, 0.155, 1 - (1 - u) ** 2); on = ute; m.position.set(POL.x, SIDA + 0.002, POL.z); m.scale.set(r, r * 0.57, 1); m.material.opacity = 0.9 * (1 - u); } }
-    else { const f = t / 1.3 + i / 5, n = Math.floor(f), u = f - n, v = 6.283 * slump(i + n * 11, 7), q = 0.62 * Math.sqrt(slump(i + n * 11, 8)), r = 0.006 + 0.026 * u; on = ute && pk > 0.6 && (i - 5) / 5 < k;
-      m.position.set(POL.x + POL.rx * q * Math.cos(v), SIDA + 0.002, POL.z + POL.rz * q * Math.sin(v)); m.scale.set(r, r * 0.6, 1); m.material.opacity = 0.8 * (1 - u); }
+    else { const f = t / 2.4 + (i - 5) / 2, n = Math.floor(f), u = f - n, v = 6.283 * slump(i + n * 11, 7), q = 0.62 * Math.sqrt(slump(i + n * 11, 8)), r = 0.006 + 0.022 * u; on = ute && pk > 0.6 && (i - 5) / 2 < k;
+      m.position.set(POL.x + POL.rx * q * Math.cos(v), SIDA + 0.002, POL.z + POL.rz * q * Math.sin(v)); m.scale.set(r, r * 0.6, 1); m.material.opacity = 0.45 * (1 - u); }
     m.visible = on; });
   // stänket: runda droppar i bågar åt sidorna
   const pl = PLASK.findLast(a => t >= a - 0.02 && t < a + 0.8);
@@ -569,11 +595,12 @@ async function bildruta(t) {
   { const [x, y, z] = ekorrPos(t); EKORREN.m.position.set(x, SIDA + y, z);
     const bl = ((t + 1.3) % 3.6) < 0.14; EKORREN.m.material.map = EKORREN.m.customDepthMaterial.map = bl ? EKORRE_BLUND : EKORRE; }
   // ekollonet ekorren tar: följer med i famnen, ligger kvar hos den
-  { const k = EKOLLONEN[0]; if (t >= TAR) { const [x, y, z] = ekorrPos(t); k.m.position.set(x + 0.045, SIDA + y + 0.035 * k01((t - TAR) / 0.25), z + 0.012); }
+  { const k = EKOLLONEN[0]; if (t >= TAR) { const [x, y, z] = ekorrPos(t), u = mjuk((t - TAR) / 0.3);
+      k.m.position.set(lerp(k.x, x + 0.028, u), lerp(k.y, SIDA + y + 0.016, u), lerp(k.z, z + 0.012, u)); k.m.scale.setScalar(lerp(1, 0.62, u)); }
     else k.m.position.set(k.x, k.y, k.z); }
-  // halsduken: ligger där kritan ritade den, reser sig, glider i en båge till rävens hals
-  { const K = HALSDUKKORT; K.m.visible = t >= HD_KLAR - 0.05 && t < HD_PA; K.flik.visible = K.m.visible && t > HD_UPP + 0.3 && t < HD_GLID[0];
-    K.m.rotation.x = -Math.PI / 2 * (1 - reser((t - HD_UPP) / 0.45)); K.m.position.set(K.x, K.y, K.z); K.m.scale.setScalar(1);
+  // Sanna 29/11: halsduken ska aldrig ligga platt. Samma stående plan under teckning, väntan och glidning.
+  { const K = HALSDUKKORT; K.m.visible = t >= HD_KLAR - 0.05 && t < HD_PA; K.flik.visible = false;
+    K.m.rotation.x = 0; K.m.position.set(K.x, K.y, K.z); K.m.scale.setScalar(1);
     // landar exakt där riggens halsduk sitter och lika stor (inget hopp vid bytet), i en låg båge under hakan; ingen skugga på räven under glidningen
     K.m.castShadow = t < HD_GLID[0];
     if (t >= HD_GLID[0] && t < HD_PA) { const u = mjuk((t - HD_GLID[0]) / (HD_GLID[1] - HD_GLID[0])), mal = fig2varld([HD_MAL.x, HD_MAL.y]), sx = lerp(1, HD_MAL.b / K.w, u), sy = lerp(1, HD_MAL.h / K.h, u);
@@ -588,7 +615,8 @@ async function bildruta(t) {
   MARKLOV.forEach((k, i) => { const p = k.m.position.clone().add(v3(0, 0.04, -0.08)); ov += glimt(t, ORD[i], p); ov += glimt(t, hejLov + i * 0.12, p, 70, 3); });
   const ORD3 = [3.08, 4.01, 4.94].map(s => MAL('20b', 34) + s);   // "Ett … två … tre" (34-vi-raknar-snabb, pauserna kortade)
   ov += siffror(t, ORD3);
-  EKOLLONEN.forEach((k, i) => { const h = bump(ORD3[i], ORD3[i] + 0.5, t, 0.15); k.m.scale.setScalar(1 + 0.25 * h); ov += glimt(t, ORD3[i], k.m.position.clone().add(v3(0, 0.03, 0)), 60, 3); });
+  EKOLLONEN.forEach((k, i) => { const h = bump(ORD3[i], ORD3[i] + 0.5, t, 0.15), famn = i === 0 ? lerp(1, 0.62, mjuk((t - TAR) / 0.3)) : 1;
+    k.m.scale.setScalar((1 + 0.25 * h) * famn); ov += glimt(t, ORD3[i], k.m.position.clone().add(v3(0, 0.03, 0)), 60, 3); });
   ov += glimt(t, KRONA[1] - 0.4, v3(EK.x + 0.05, SIDA + 0.72 * EK.h, EK.z), 150, 5);   // kronan är klar
   ov += glimt(t, SVAMP_ORD, SVAMPEN.m.position.clone().add(v3(0, LUFT ? 0.058 : 0.1, 0)), 80, 4);
   ov += glimt(t, hejLov, v3(EK.x, SIDA + 0.75 * EK.h, EK.z), 160, 5) + glimt(t, MAL('24e', 48) + 0.2, SVAMPEN.m.position.clone().add(v3(0, LUFT ? 0.058 : 0.1, 0)), 80, 4)
