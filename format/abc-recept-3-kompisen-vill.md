@@ -122,7 +122,7 @@ De udda sakerna kan vara desamma i många bokstäver. Den som ritas fel behöver
 
 ## Kodens delar (i provet)
 
-- `ritaOchGissa(s, plats)`: kritan ritar, hmm, frågan, pausen och svaret.
+- `ritaOchGissa(s, plats)`: kritan ritar, hmm, frågan, pausen och svaret. Skissen vaggar svagt (1,3°, runt foten) i pausen tills svaret kommer (`s.vagga`), så att bilden aldrig står helt still. Finns i A–J.
 - `gissning(s, levande, vanta, livSek, plats, nara)`: hela ordet. Saken blir ingen kloss efteråt.
 - `kanner(t0, t1, ansikte, pose)`: kompisens uttryck en stund.
 - `narbild(t0, { ansikte, pose, ljud })`: kameran nära kompisen där den står, och ut igen.

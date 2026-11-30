@@ -368,7 +368,7 @@ function ritaOchGissa(s, rit) {   // kritan ritar, "Hmm …", frågan, pausen oc
   const start = t + 0.6, klar = ritaSak(s, start, rit), hmm = sag(start + 0.8, 'p-hmm');
   // med detaljer (elefanten): frågan kommer när snabeln ritas, då är den lätt att gissa
   const fraga = Math.max(s.T.nos ? lerp(...s.T.nos, 0.3) : lerp(...s.T.kontur, 0.62), hmm + 0.4), tyst = Math.max(klar, sag(fraga, s.fraga)) + 0.3;
-  s.svar = tyst + PAUS;
+  s.svar = tyst + PAUS; s.vagga = [Math.max(klar, tyst - 1), s.svar];   // skissen vaggar svagt medan barnet gissar (bilden står aldrig helt still)
   if (s === hund) KVISA.push([klar + 0.05, s.svar]);   // kritan väntar i bild i pausen, så att bilden aldrig står still
   if (s !== hund) {   // hunden följer med: tittar på kritan, gungar ivrigt, funderar i pausen och blir överraskad av svaret (Sanna 2026-11-30)
     const tm = lerp(start, tyst, 0.5), ser = (a, b, ansikte, upp) => hund.levande.push([a, 'titta', b - 0.35, ansikte, { rikt: 1, upp }]);
@@ -1141,6 +1141,9 @@ function rita(t) {
     s.bak = false;
     // På svaret fylls den riktiga bilden i inifrån (en rund mask som växer, ritintrots sätt), och konturen tonar bort.
     const b = s.svar === undefined ? 0 : del([s.svar, s.svar + FYLL], t);
+    if (s.vagga && t >= s.vagga[0] && t <= s.vagga[1]) { s.mitt ??= (({ x, y, width, height }) => [x + width / 2, y + height])(s.g.getBBox()); const k = t - s.vagga[0], l = s.vagga[1] - s.vagga[0];
+      s.kg.setAttribute('transform', `rotate(${(1.3 * Math.sin(2 * Math.PI * k / (l / Math.round(l / 1.7))) * clamp(k / 0.6) * clamp((l - k) / 0.6)).toFixed(3)} ${s.mitt.map(v => v.toFixed(1)).join(' ')})`); }
+    else s.kg.removeAttribute('transform');
     s.kg.style.opacity = s.svar === undefined ? 1 : 1 - del([s.svar + 0.15, s.svar + FYLL + 0.2], t); s.b.setAttribute('opacity', b > 0 ? 1 : 0);
     s.fyll.setAttribute('r', (560 * inUt(b) ** 1.2).toFixed(1)); b > 0 && b < 1 ? s.b.setAttribute('mask', `url(#fyll-${s.namn})`) : s.b.removeAttribute('mask');
     if (b > 0) levande(s, t); else s.lyft = 0;
