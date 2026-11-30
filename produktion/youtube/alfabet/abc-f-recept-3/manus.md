@@ -75,6 +75,10 @@ De flyger ikapp, men båda kommer fram samtidigt (*"Båda är framme!"*). Ingen 
 - Högst två djur samtidigt i berättelsen.
 - Inget går genom något: flaggans pinne står på golvet, fjärilen och fågeln landar inte på flaggan utan svävar bredvid den.
 
+### Olivias nya tagning 2026-11-30
+
+`x-halsar`, `x-nej` och `x-undrar` var tysta filer (fel i klippningen 28/11). Ny tagning från Sanna (v4): `olivia-3.mp3`: `x-glad` 0,06–0,75, `x-ja` 3,32–4,55, `x-undrar` 6,68–7,25, `p-f-f-fjaril` 7,50–9,45, `p-f-f-fagel` 9,70–11,56, `p-f-f-flagga` 11,83–13,66 (Olivia i stället för Malin). Den nya tagningens hälsning och nej var mest väsljud, så `x-halsar` (1,58–2,25) och `x-nej` (4,79–5,26) är omklippta ur `olivia-2.mp3`. Ny lokal förhandsvisning renderad 2026-11-30; ljudet höjt till cirka −15 LUFS.
+
 ### Feedback 2026-11-30 (åtta punkter från Sanna, 4:37)
 
 - **0:27** Kritan ritar också insidan: kroppen, vecket mellan vingarna och kinderna.
@@ -86,4 +90,40 @@ De flyger ikapp, men båda kommer fram samtidigt (*"Båda är framme!"*). Ingen 
 - **2:40** Fågeln är vänd mot flaggan: den flyger ut åt vänster medan Malin undrar *"Men vart ska de flyga?"* och kommer in vänd åt höger, på startlinjen innan flaggan ritas. Den vänds aldrig i bild.
 - Fjärilens skugga ligger kvar på golvet när den flyger högt, och flaggans skugga under pinnen.
 
+## Danssången 2026-11-30
+
+Discot har sången *Hej Eff* (Sannas tagning ur ElevenLabs Music, `assets/ljud/musik/abc-sang/hej-f.m4a`, 26 s) i stället för `disco-funkig.m4a`. Den spelas hel och oklippt, och dansen följer orden (`SANG` i `index.html`).
+
+- **In i sången:** lekmusiken har tonat ut när Malin säger *"Nu blir det disco!"*, ett skimmer (`glimt-2`) sväller medan kulan kommer ner. Lekslingan går inte om längre (skarven lät grumlig). Klossarna hoppar på *"Fjäril, fågel, flagga"* i den ordningen.
+- **Intro (0–4,4 s, utan sång):** ljusen tänds på första slaget, fjärilen hoppar ut och Malin säger *"Titta, fjärilen dansar!"*. Flaggans kloss hoppar upp på fjärilens.
+- **Bokstaven dansar (`FDANS`), två långa bilder:** gult på *"Nu kommer Eff"* och *"Hej på dig, Eff"* (F skuttar in, lilla f poppar upp på svaret), och lila från *"Bokstaven Eff"* till slutet. Fler korta klipp blev för flashigt (Sanna 2026-11-30).
+- **Discot emellan (8,6–20 s):** närbild på fjärilen på *"vi gungar hit, vi gungar dit"*, klossarna snurrar en i taget och hoppar på första *"hopp"*, fjärilen hoppar in i sin kloss på andra, pyramiden står klar på tredje.
+- **Slutet:** i den lila bilden, efter sista tonen: *"Hej då! Vi ses!"*, F svarar jätteglatt *"F! F!"* (`x-hejda`, Olivia v4, ur `olivia-glad-4.mp3` 0,03–0,42 + 0,60–1,12, texten `[cheerful] Eff! Eff!`), båda hoppar på varje F och bilden tonar ut. Ingen musik efter sången.
+- **Kvar att göra:** prenumerera-outrot sist (Sanna 2026-11-30: senare).
+- Borta ur filmen: Malins två snurr-repliker, *"Nu är vi klara för i dag."*, de tre orden en gång till, märkets *"F! F!"*, *"Tack för att du lekte med F!"* och utrullningen. Filmen är 4:26.
+
+## Genomgång 2026-11-30 (eftermiddag, hela filmen)
+
+- **0:25** *"Vem är det?"* om fjärilen kommer när prickarna ritas (`fragaVid`), inte 6 s tidigare. Svarets tid är oförändrad.
+- **0:54** Fjärilen är ledsen tills kritan kommer fram (log mitt i utzoomningen förut).
+- **1:24** Kritan hänger högre på sitt korta besök (`KBESOK`): den nuddade kons horn när kon hoppade.
+- **2:51** Flaggan far i en båge över fågeln till sin kloss (`paBage`), inte genom den.
+- **3:08** Fnisset kommer efter *"Där! Där är fjärilen!"*, inte samtidigt.
+- **3:10** Kameran är ute medan fjärilens kloss hoppar till muren och hoppet är lägre (båge 230): klossen klipptes av bildens kant.
+- **Ljud:** skimret före discot (`maansken-1`) var en tyst fil, nu `glimt-2`. Flaggans fladder (`fladder-1`/`2`) hördes inte, nu `klad-sus-3` och `prassel-tyg-1`. Fjärilens jubel i discot kommer i hoppet, före *"Titta, fjärilen dansar!"*, och den repliken är 3 dB högre. 15 tysta repliker lyfta 2–6 dB (`LYFT_DB`).
+
 **Gömleken (Sanna 2026-11-30):** kompisens kloss slutar till höger, inte i mitten som i A–E. Tiderna är oförändrade.
+
+### Andra rundan ("try all", Sanna 2026-11-30)
+
+Ersätter det som står ovan om skimret och flaggans ljud.
+
+- **Frågorna** ställs när en tydlig del ritas (`fragaVid`): fjärilen 0:25, fågeln 1:11, flaggan 1:41, kon 2:21. Svarens tider är oförändrade.
+- **0:57** kameran går närmare när fjärilen viskar och tillbaka efter nicken.
+- **2:15** fjärilen tittar åt vänster och höger när den är ensam; fågeln är borta ca 1 s.
+- **3:20–3:34 muren:** F-märket växer och tittar på klossen Malin säger (`A.blick`), också i tänkpausen.
+- **3:54 discokulan snurrar** (Sanna: "disco ball should spin"): rutorna ligger på en kodad sfär (`kulaSnurr`), ett varv på 18 slag (10 s). Den platta bilden vrids aldrig.
+- **4:20 slutet:** de tre f-klossarna åker upp som en scen och F och f står på dem (`vannerRita`, `vanStart`). Ersätter små vänner vid kanterna, som Sanna inte såg tydligt.
+- **Ljud gjorda till filmen:** `disco-skimmer-1` före discot och `flagg-fladder-1` som flaggans läte (ElevenLabs, 84 krediter med två tagningar av varje). Ännu ej lyssnade.
+
+**Slutrendering 2026-11-30:** 1920 × 1080, 30 fps, 7977 bildrutor, 265,9 s, med ljudet lyft till −15 LUFS. `qa-film.sh` utan anmärkning. Den förra (förhandsvisningen 13:35) ligger i `aldre/abc-f-recept-3-202611301429.mp4`.
