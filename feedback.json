@@ -13032,9 +13032,10 @@
   "sec": -1,
   "tags": [],
   "note": "GÖRA (Claude): efter Godkänn: slutrendering, YouTube-text, miniatyr.",
-  "fixed": false,
+  "fixed": true,
   "at": 2,
-  "render": ""
+  "render": "",
+  "fixedAt": 1796069685145
  },
  "attgora-058-1": {
   "ep": "058",
