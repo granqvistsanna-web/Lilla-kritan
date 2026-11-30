@@ -40,7 +40,7 @@
     var:    { ord: 'Vår', himmel: ['#A6E0F7', '#56B8E8'], mark: '#7CCB5A', skugga: 'rgba(20,80,110,.55)', serie: '#3D8A35',          // pärmen #4FA845
               marke: '/assets/rekvisita/tulpan-gul/cut/tulpan-gul.png' },
   };
-  // avsnitten: hjälten ur thumbnail/hjalte-klipp.png, hojd i px (fötterna vid botten 665), x = hjältens mitt.
+  // avsnitten: hjälten ur thumbnail/hjalte-klipp.png, hojd i px (fötterna vid botten 665), x = hjältens mitt, y = egen botten.
   // Flera avsnitt per årstid skiljs åt av hjälten, posen och avsnittets sak (sak: bild, h höjd, x mitt, y nederkant, vrid, fram = framför hjälten) bredvid hjälten.
   const BOK = [
     { id: '062', arstid: 'sommar', ut: 'avsnitt/062-sommaren-i-boken/thumbnail', hojd: 560, x: 970,
@@ -49,6 +49,9 @@
     { id: '064', arstid: 'vinter', ut: 'avsnitt/064-vintern-i-boken/thumbnail',  hojd: 580, x: 970 },
     { id: '065', arstid: 'var',    ut: 'avsnitt/065-varen-i-boken/thumbnail',    hojd: 560, x: 970,
       sak: { bild: '/assets/rekvisita/vattenkanna/cut/vattenkanna.png', h: 190, x: 690, y: 690, fram: 1 } },
+    // 066: samma kanin och årstid som 064, så titeln och märket är vanten (ord, marke, vrid; Sanna 30/11) och hjälten sitter på pulkan (thumbnail/hjalte.mjs).
+    { id: '066', arstid: 'vinter', ut: 'avsnitt/066-kaninen-och-vanten-i-boken/thumbnail', hojd: 655, x: 940, y: 700,
+      ord: 'Vanten', marke: '/assets/rekvisita/tumvantar-rosa/cut/tumvante-rosa-1.png', vrid: 14 },
   ];
   // ?exempel: påhittade sommaravsnitt bredvid 062, bara för att visa hur serien ser ut (renderas inte)
   const SKISS = '/avsnitt/062-sommaren-i-boken/thumbnail/skiss/exempel';
@@ -58,12 +61,12 @@
     { id: 'ex-bad', arstid: 'sommar', hjalte: `${SKISS}/ankan.png`, hojd: 520, x: 990,
       sak: { bild: '/assets/rekvisita/badring/cut/badring.png', h: 170, x: 985, y: 610, vrid: -6, fram: 1 } },
   ];
-  const ny = r => { const a = ARSTID[r.arstid], m = document.createElement('div'); m.className = 'm';
+  const ny = r => { const a = { ...ARSTID[r.arstid], ...(r.ord && { ord: r.ord, marke: r.marke, vrid: r.vrid }) }, m = document.createElement('div'); m.className = 'm';
     m.style.background = `radial-gradient(circle at 75% 25%, ${a.himmel[0]}, ${a.himmel[1]} 70%)`;
     m.innerHTML = `<div class="mark" style="background:${a.mark}"></div>
       <div class="marke" style="transform:rotate(${a.vrid || 0}deg)"><img src="${a.marke}"></div>
       ${r.sak ? `<img class="sak" src="${r.sak.bild}" style="height:${r.sak.h}px;bottom:${720 - r.sak.y}px;left:${r.sak.x}px;transform:translateX(-50%) rotate(${r.sak.vrid || 0}deg);z-index:${r.sak.fram ? 1 : 0}">` : ''}
-      <img class="hjalte" src="${r.hjalte || `/${r.ut}/hjalte-klipp.png`}" style="height:${r.hojd}px;bottom:${720 - 665}px;left:${r.x}px;transform:translateX(-50%)">
+      <img class="hjalte" src="${r.hjalte || `/${r.ut}/hjalte-klipp.png`}" style="height:${r.hojd}px;bottom:${720 - (r.y || 665)}px;left:${r.x}px;transform:translateX(-50%)">
       <div class="titel" style="text-shadow:0 5px 0 ${a.skugga}"><span class="serie" style="color:${a.serie}">Kritans bok</span><b>${a.ord}</b></div>`;
     if (a.ansikte) m.querySelector('.marke').append(document.getElementById('solansikte').content.cloneNode(true));
     return m; };
@@ -72,5 +75,5 @@
   const lista = q.has('exempel') ? [BOK[0], ...EXEMPEL] : BOK;
   if (id) { document.body.style.background = 'none'; ut.append(ny(lista.find(r => r.id === id))); }
   else for (const r of lista) { const d = document.createElement('div'); d.className = 'rad'; const l = document.createElement('div'); l.className = 'liten'; l.append(ny(r)); d.append(ny(r), l); ut.append(d); }
-  document.fonts.load('700 100px Fredoka', 'Kritans bok Sommar Höst Vinter Vår').then(() => document.body.dataset.klar = 1);
+  document.fonts.load('700 100px Fredoka', 'Kritans bok Sommar Höst Vinter Vår Vanten').then(() => document.body.dataset.klar = 1);
 </script>
