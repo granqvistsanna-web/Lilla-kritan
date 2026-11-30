@@ -14286,9 +14286,10 @@
   "sec": 49,
   "tags": [],
   "note": "improve footsteps in the snow",
-  "fixed": false,
+  "fixed": true,
   "at": 1795889770335,
-  "render": "2026-11-28 19:11 (Snögubben byggs: stenar, pinnar, kritans morot, levande snögubbe; speglad fågel, siffror 1–3, entré. Förhandsvisning (--snabb), 4:51)"
+  "render": "2026-11-28 19:11 (Snögubben byggs: stenar, pinnar, kritans morot, levande snögubbe; speglad fågel, siffror 1–3, entré. Förhandsvisning (--snabb), 4:51)",
+  "fixedAt": 1796026660105
  },
  "q7pycyx4s1mx0qey3q": {
   "ep": "064",
