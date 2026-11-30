@@ -57,7 +57,7 @@ export function jordlandet(scen) {
   const lm = yta(uv(new THREE.ShapeGeometry(g), L0, L1 - L0, 0, LY1 - LY0), ytM(plankor(780, 158, 3)));
   const ram = form(L0 - 0.006, -0.006, L1 + 0.006, LY1 - LY0 + 0.006, 0.02); ram.holes.push(vag(g)); const lk = yta(new THREE.ShapeGeometry(ram), VIT); lk.position.z = -0.0015;
   LUCKA.add(lm, lk); LUCKA.position.set(0, LY0, ZF + 0.004); G.add(LUCKA);
-  return { G, klumpar, lock, lucka: v => LUCKA.rotation.x = Math.PI / 2 * v,
+  return { G, om, klumpar, lock, lucka: v => LUCKA.rotation.x = Math.PI / 2 * v,
     fall: e => { const a = Math.PI / 2 * e, s = Math.max(0.004, Math.sin(a)); G.visible = e > 0.001; G.matrix.set(1, 0, 0, 0, 0, s, 0, MARK, 0, Math.cos(a), 1, 0, 0, 0, 0, 1); G.matrixWorldNeedsUpdate = true; } };
 }
 
@@ -80,21 +80,19 @@ export function bitar(b) { const y = DELAD(b), w = b.c.width, h = b.c.height, he
 
 // mullvaden: en rigg i en duk med fast storlek (annars ändrar kortet form när armarna rörs). Bilderna 842 × 913, foten y 897, nosen (421, 273).
 // rita(s, c): s.arm [vänster, höger] grader: 0 = tassarna uppåt utåt som i bilden, 38 = trycker uppåt, −75 = vilar vid sidan, −192 = håller framför magen.
-// s.titt [x, y] blicken, s.nos [x, y] nosen och kinderna (vänder huvudet), s.blund 0–1, s.mun 0–1 (gapar), s.tryck (hoptryckt 0–0,1), s.bit (duk) + s.tuggor
+// s.nos [x, y] nosen och kinderna (vänder huvudet), s.mun 0–1 (gapar), s.tryck (hoptryckt 0–0,1), s.bit (duk) + s.tuggor
 // Armen ligger framför kroppen; axelns vita kant målas över med pälsen, så att den sitter ihop. Samma arm bakom kroppen ger kanten utåt.
 export const MULLD = [1042, 1000], MULL_K = MULLD[1] / 881;
 export async function mullvadsbild() {
   const [K, AL, AR] = await Promise.all(['kropp', 'arm-l', 'arm-r'].map(n => bild(`${RQ}mullvad/cut/mullvad-${n}.png`)));
   const A = [[AL, 248, 458, 1], [AR, 593, 458, -1]].map(([i, px, py, d]) => { const c = duk(842, 913), x = c.getContext('2d'); x.drawImage(i, 0, 0); x.globalCompositeOperation = 'source-atop'; x.beginPath(); x.arc(px, py, 100, 0, 7); x.clip(); x.drawImage(K, px - 421, py - 620); return { i, c, px, py, d }; });
-  return (s = {}, c = duk(...MULLD)) => { const x = c.getContext('2d'), { arm = [-75, -75], titt = [0, 0], nos = [0, 0], blund = 0, mun = 0, tryck = 0, bit, tuggor = 0 } = s; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, ...MULLD);
+  return (s = {}, c = duk(...MULLD)) => { const x = c.getContext('2d'), { arm = [-75, -75], nos = [0, 0], mun = 0, tryck = 0, bit, tuggor = 0 } = s; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, ...MULLD);
     x.translate(521, 1000); x.scale(1 + 0.6 * tryck, 1 - tryck); x.translate(-421, -897);
     const armar = n => A.forEach((a, k) => { x.save(); x.translate(a.px, a.py); x.rotate(a.d * arm[k] * Math.PI / 180); x.drawImage(a[n], -a.px, -a.py); x.restore(); });
     armar('i'); x.drawImage(K, 0, 0);
     x.save(); x.beginPath(); x.ellipse(421 + nos[0], 296 + nos[1], 124, 104, 0, 0, 7); x.clip(); x.drawImage(K, nos[0], nos[1]); x.restore();
     for (const kx of [308, 534]) { const g = x.createRadialGradient(kx + nos[0], 288 + nos[1], 4, kx + nos[0], 288 + nos[1], 38); g.addColorStop(0, 'rgba(232,130,140,.55)'); g.addColorStop(1, 'rgba(232,130,140,0)'); x.fillStyle = g; x.fillRect(250 + nos[0], 230 + nos[1], 340, 120); }
-    x.lineCap = 'round'; x.lineWidth = 10; x.strokeStyle = '#1E1510';
-    for (const ox of [346, 496]) { const ex = ox + 0.6 * nos[0], ey = 196 + 0.6 * nos[1]; if (blund > 0.6) { x.beginPath(); x.arc(ex, ey + 10, 24, Math.PI + 0.35, -0.35); x.stroke(); continue; }
-      x.fillStyle = '#FFFDF6'; x.beginPath(); x.ellipse(ex, ey, 31, 36 * (1 - blund), 0, 0, 7); x.fill(); x.fillStyle = '#1E1510'; x.beginPath(); x.ellipse(ex + 0.45 * titt[0], ey + 0.45 * titt[1], 26, 31 * (1 - blund), 0, 0, 7); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.arc(ex + 0.45 * titt[0] + 8, ey + 0.45 * titt[1] - 11, 7, 0, 7); x.fill(); }
+    x.lineCap = 'round'; x.lineWidth = 10; x.strokeStyle = '#1E1510';   // inga ögon: mullvaden är blind (Sanna 30/11), den känner sig fram med nosen
     const mx = 421 + nos[0], my = 318 + nos[1]; x.beginPath(); if (mun > 0.05) { x.fillStyle = '#4A1F22'; x.ellipse(mx, my + 10, 24, 6 + 22 * mun, 0, 0, 7); x.fill(); x.beginPath(); x.fillStyle = '#E8828C'; x.ellipse(mx, my + 12 + 14 * mun, 14, 4 + 7 * mun, 0, 0, 7); x.fill(); } else { x.arc(mx, my - 6, 28, 0.3, Math.PI - 0.3); x.stroke(); }
     if (bit) { const b = duk(bit.width, bit.height), y = b.getContext('2d'), k = 881 / 0.085 * s.bitH / bit.height; y.drawImage(bit, 0, 0); y.globalCompositeOperation = 'destination-out'; for (let n = 0; n < tuggor; n++) { y.beginPath(); y.arc(bit.width * (n % 2 ? 0.68 : 0.36), bit.height * 0.1 * n, bit.width * 0.3, 0, 7); y.fill(); } x.drawImage(b, 421 - k * bit.width / 2, 372, k * bit.width, k * bit.height); }
     armar('c'); return c; };
@@ -135,11 +133,13 @@ export async function byggUppslaget(scen) {
     pase: () => [v3(-0.42, 0.48, 0.72), v3(-0.45, 0.28, -0.08), 28],
     mus: g => [g.clone().add(v3(0.1, 0.36, 0.86)), g.clone().add(v3(0.06, 0.13, 0)), 30],
     nara: g => [g.clone().add(v3(0.04, 0.24, 0.6)), g.clone().add(v3(0.02, 0.16, 0)), 30],
-    hal1: hal(0), hal2: hal(1), hal3: hal(2, -0.04),
+    hal1: hal(0), hal2: hal(1), hal3: hal(2, -0.13),
     moln: () => [v3(0.1, 0.7, 1.12), v3(0.1, 0.88, -0.05), 32],
     molnmus: () => [v3(0.04, 0.6, 1.45), v3(0.04, 0.658, -0.05), 32.5],
     under: () => [v3(0.33, 0.66, 1.2), v3(0.33, 0.3, 0), 30],
-    froer: () => [v3(0.33, 0.56, 1.0), v3(0.33, 0.27, 0.02), 30],
+    gryning: () => [v3(0.01, 0.8, 1.55), v3(0.01, 0.65, -0.1), 33],
+    mullzoom: () => [v3(0.6, 0.36, 0.66), v3(0.6, 0.158, 0.02), 18],
+    froer: () => [v3(0.33, 0.44, 0.95), v3(0.33, 0.195, 0.02), 22.5],
     fron: () => [v3(0.33, 0.29, 0.72), v3(0.33, 0.175, 0.02), 19],
     jord: () => [v3(0.06, 0.72, 1.2), v3(0.06, 0.32, -0.05), 32],
     tre: () => [v3(0.24, 0.66, 1.2), v3(0.24, 0.31, 0), 30],

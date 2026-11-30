@@ -1,10 +1,10 @@
-# Mix 6 – plan (2026-11-28, omgjord 2026-11-30)
+# Mix 6 och mix 7 – plan (2026-11-28, omgjord 2026-11-30)
 
 **Önskemål (Sanna 30/11):** en ny mix med **pussel**, **Gissa teckningen**, **Djuren hittar på!** och **Kritans bok**. Alla intron och outron bort, så att mixen bara har **ett intro och ett outro**, men **böckernas öppningar är kvar**. **Fina kritövergångar** mellan delarna.
 
 Från 28/11 gäller fortfarande: ingen Tittut alls, sex nya pussel, inget från Skogen i Gissa. **Ändrat:** sångerna 006 och 014 är borta, eftersom de inte är med i listan 30/11. 055, 059 och 066 är nya i listan.
 
-**72:20** (Mix 5 är 68:47). Första bygget 30/11: `mix-6/satt-ihop.sh` → `mix-6/mix-6.mp4`, på feedbacksidan (mix-6).
+**Delad i två (Sanna 30/11):** utkastet på 72:20 var bra men för långt. **Mix 6 höst och vinter (37:55)** och **Mix 7 vår och sommar (37:45)**, nio Gissa i varje (fler Gissa, Sanna 30/11). Motorn är `scenmix.sh`, delarna och klipptiderna står i `mix-6/delar.sh` och `mix-7/delar.sh`. Pusslen är omrenderade i 1080p. Båda byggda 30/11. Miniatyrerna godkända 30/11, YouTube-texterna i `mix-N/youtube.md`.
 
 ## Delarna
 
@@ -19,7 +19,7 @@ Längden är scenens längd i repot 30/11, före klippningen nedan.
 | | 055 Räven borstar tänderna | 3:29 | offentlig |
 | | 056 Räven går och lägger sig | 3:12 | offentlig |
 | | 057 Katten tvättar händerna | 3:50 | offentlig |
-| | 058 Pandan leker ute | 4:54 | slutrenderad 30/11 (godkänd i förhandsvisningen), slutfilmen på feedbacksidan |
+| | 058 Pandan leker ute | 5:04 | slutrenderad 30/11 (godkänd i förhandsvisningen), slutfilmen på feedbacksidan |
 | | 059 Räven plockar blåbär | 3:08 | offentlig |
 | | 060 Kaninen går på pottan | 3:54 | offentlig |
 | | 061 Tvättbjörnen bygger i sanden | 3:35 | ny film 30/11, inte publicerad |
@@ -38,7 +38,7 @@ Utan 067–069: de är inte färdiga. Gissa årstidernas fågel har öppen feedb
 ## Ett intro och ett outro
 
 - **Intro:** mixintrot, 9 s, Mix 5:s med ny titel: **"Mix · pussla, gissa och bläddra"** (förslag). Första delen börjar under introts eget kritsvep.
-- **Outro:** 056 slutar som vanligt med *"Hej då! Vi ses snart!"* och kritirisen, sedan prenumerera-kortet och det vanliga outrot. Det är enda gången *"Vi ses snart!"*, kritirisen, kortet och outrot är med.
+- **Outro:** sista berättelsen (056 i mix 6, 058 i mix 7) slutar som vanligt med *"Hej då! Vi ses snart!"* och kritirisen, sedan prenumerera-kortet och det vanliga outrot. Det är enda gången *"Vi ses snart!"*, kritirisen, kortet och outrot är med.
 
 Delarna tas från **scenerna** (`scener/<scen>/<scen>.mp4` + `-effekter.wav`), inte från de färdiga filmerna. Då följer varken "djuren hittar på!"-kortet eller prenumerera-kortet med. Böckerna får bara intromusiken ur `musik.sh`, inte slutmusiken, som annars skulle klippas av när bokens stängning är borta.
 
@@ -62,47 +62,56 @@ Klipptiderna mäts i bygget (undertexterna finns för 055 och 057–066, resten 
 
 ## Ordning
 
-Längre berättelser blandas med korta lekar, samma figur är aldrig med i två berättelser i rad, vantpusslet kommer före vantboken och mixen slutar med läggdags.
+Långa berättelser blandas med korta lekar, samma figur är aldrig med i två berättelser i rad, och vantpusslet kommer före vantboken. Gissa gungan, hinken och sandlådan är inte med: de säger "Vad kan det vara?".
 
-1. Mixintro
-2. 052 Zebran klär på sig
-3. Gissa: katten
-4. 065 Våren i boken
-5. Gissa: blomman
-6. 060 Kaninen går på pottan
-7. **Pussel 1** (badankan, paraplyet, tandborsten)
-8. 057 Katten tvättar händerna
-9. 055 Räven borstar tänderna
-10. Gissa: bussen + tåget
-11. 062 Sommaren i boken
-12. Gissa: glassen
-13. 049 Kaninen går till tandläkaren
-14. 058 Pandan leker ute
-15. Gissa: hunden
-16. 059 Räven plockar blåbär
-17. 061 Tvättbjörnen bygger i sanden
-18. 064 Vintern i boken
-19. Gissa: snögubben
-20. 053 Leoparden städar
-21. 063 Hösten i boken
-22. Gissa: lövet
-23. 054 Lammet badar
-24. Gissa: grisen + hästen
-25. **Pussel 2** (vattenkannan, glassen, vanten)
-26. 066 Kaninen och vanten i boken
-27. 056 Räven går och lägger sig
-28. Prenumerera + outro
+**Mix 6, höst och vinter**
 
-## Steg
+1. Intro
+2. Zebran klär på sig
+3. Gissa teckningen: snögubben
+4. Vintern i boken
+5. Gissa teckningen: hunden
+6. Gissa teckningen: fåret
+7. Räven borstar tänderna
+8. Gissa teckningen: grisen
+9. Leoparden städar
+10. Gissa teckningen: bilen
+11. Hösten i boken
+12. Gissa teckningen: lövet
+13. Lammet badar
+14. Gissa teckningen: hästen
+15. Gissa teckningen: hönan
+16. Pussel: vattenkannan, glassen, vanten
+17. Kaninen och vanten i boken
+18. Gissa teckningen: flygplanet
+19. Räven går och lägger sig
+20. Prenumerera
 
-1. Sanna svarar på frågorna nedan och godkänner 058, 064, 065 och Gissa årstider på feedbacksidan.
-2. ✅ Övergångsprovet (24 s), `mix-6/svep-prov.mp4`.
-3. Gissa årstiderna i mixläget, slutrenderingar som saknas (molnet).
-4. `mix-6/satt-ihop.sh` ur Mix 5:s, snabb version för granskning.
-5. `qa-film.sh`, täta bilder och lyssning vid varje skarv.
-6. Slutbygge, kapitel, miniatyr, YouTube-text med prenumerera-raden. Filmen flyttas till iCloud `Mixar/`. Datorn har ca 17 GB ledigt, så bygg en version i taget.
+**Mix 7, vår och sommar**
 
-## Att bestämma (Sanna)
+1. Intro
+2. Räven plockar blåbär
+3. Gissa teckningen: blomman
+4. Våren i boken
+5. Gissa teckningen: katten
+6. Gissa teckningen: ankan
+7. Kaninen går på pottan
+8. Pussel: badankan, paraplyet, tandborsten
+9. Tvättbjörnen bygger i sanden
+10. Gissa teckningen: spaden
+11. Katten tvättar händerna
+12. Gissa teckningen: bussen
+13. Gissa teckningen: tåget
+14. Sommaren i boken
+15. Gissa teckningen: glassen
+16. Gissa teckningen: cykeln
+17. Kaninen går till tandläkaren
+18. Gissa teckningen: båten
+19. Pandan leker ute
+20. Prenumerera
 
-- **Sångerna 006 och 014:** bort, som planen säger?
-- **Gissa årstider:** med, om de blir godkända?
+## Kvar
+
+1. Sanna godkänner mix 6 och mix 7 på feedbacksidan.
+2. Uppladdning på YouTube (`youtube.md`), sedan filmerna till iCloud `Mixar/` med länkar tillbaka.
+3. `mix-6/mix-6-forra.mp4` (utkastet på 72:20) raderas när båda är godkända.

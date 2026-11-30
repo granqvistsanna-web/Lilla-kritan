@@ -19,7 +19,7 @@ Provlyssning: [`ljud/provlyssna-ljud.m4a`](ljud/provlyssna-ljud.m4a) (1:37, 1 s 
 0:21.1  27 pratar  mus-pratar-3
 0:22.9  29 kort fniss  mus-fniss-kort-3
 0:24.6  31 stolt  mus-fortjust-1
-0:26.3  33 hoppsan  oj-oj-1
+0:26.3  33 hoppsan  oj-oj-1 (version 3: ohoh-2)
 0:27.9  34 frågande  mus-nyfiken-2
 0:29.3  35 hej till mullvaden  mus-hej-2
 0:31.3  38 förtjust  mus-fortjust-2

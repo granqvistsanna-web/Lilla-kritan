@@ -1,52 +1,18 @@
 #!/bin/bash
-# Mix 6 "Pussla, gissa och bläddra" (16:9, ca 73 min), se ../mix-6-plan.md. Motorn är Mix 5:s, men delarna tas ur scenerna
-# (inga egna intron och outron) och varje skarv får en kritövergång (verktyg/kritovergang, skillen kritovergang).
-# Kör: bash produktion/youtube/mix/mix-6/satt-ihop.sh   (UT=… annan utfil, P=… delar samtidigt)
+# Bygger en mix ur scenerna (16:9, från Mix 6): ett intro, kritövergång i varje skarv (skillen kritovergang), prenumerera-kortet sist.
+# Delarna står i <mix>/delar.sh, se mix-6/delar.sh. Motorn är Mix 5:s, men delarna tas ur scenerna (inga egna intron och outron).
+# Kör: bash produktion/youtube/mix/scenmix.sh mix-6   (UT=… annan utfil, P=… delar samtidigt)
 set -e
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/$1"; MIX=$(basename "$PWD"); [ -f delar.sh ] || { echo "saknas: $1/delar.sh" >&2; exit 1; }
 R=../../../..; A=$R/avsnitt; G=$R/produktion/youtube/shorts/gissa; PU=$R/produktion/youtube/pussel; E=$R/assets/ljud/effekter; KO=$R/verktyg/kritovergang
-UT=${UT:-mix-6.mp4}; P=${P:-3}; T=.tmp; rm -rf $T; mkdir -p $T
+UT=${UT:-$MIX.mp4}; P=${P:-3}; T=.tmp; rm -rf $T; mkdir -p $T
 F=aformat=sample_rates=48000:channel_layouts=stereo
 AU="-ar 48000 -ac 2 -c:a pcm_s16le -vn"
-INTRO=9
+INTRO=9; INTROMAPP=../mix-6/intro
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
 lufs() { ffmpeg -nostats -i "$1" -vn -af ebur128 -f null - 2>&1 | grep -E "^ +I:" | tail -1 | awk '{print $2}'; }
 
-# delar: typ | scen (utan .mp4) eller film | övergång in i delen | bilden slutar (s) | ljudet slutar (s) | uttoning (s) | kapitel
-# Klipptiderna är mätta 2026-11-30 i scenernas ljud (nästa replik) och bild (nästa klipp): bilden slutar före scenens nästa klipp,
-# ljudet före "Hej då! Vi ses snart!". Där repliken kommer tätt slutar ljudet först och övergångens kritljud tar över.
-DELAR=(
-  "intro|intro/intro.mp4|||||Kritan ritar"
-  "djur|$A/052-zebran-klar-pa-sig/scener/sovrummet/sovrummet|a-f7c225|224.85|224.85|0.5|Zebran klär på sig"
-  "gissa|$G/bondgarden/katt/katt-liggande-mix.mp4|a-f28d3c-h||||Gissa teckningen: katten"
-  "bok|$A/065-varen-i-boken/scener/boken/boken|b-4fae4a|274.7|274.7|0.5|Våren i boken"
-  "gissa|$G/arstider/blomma/blomma-liggande-mix.mp4|a-e93c8f-h||||Gissa teckningen: blomman"
-  "djur|$A/060-kaninen-gar-pa-pottan/scener/badrummet/badrummet|a-2fb5a8|226|226|0.5|Kaninen går på pottan"
-  "pussel|$PU/pussel-mix-6.mp4|c-000000-h|134.8|134.8|0.4|Pussel: badankan, paraplyet, tandborsten"
-  "djur|$A/057-katten-tvattar-handerna/scener/badet/badet|a-8e44c9|222.6|222.6|0.4|Katten tvättar händerna"
-  "djur|$A/055-raven-borstar-tanderna/scener/badet/badet|a-f7c225-h|202.1|202.1|0.4|Räven borstar tänderna"
-  "gissa|$G/fordon/buss/buss-liggande-mix.mp4|a-de4b2b||||Gissa teckningen: bussen"
-  "gissa|$G/fordon/tag/tag-liggande-mix.mp4|a-3b8fe0-h||||Gissa teckningen: tåget"
-  "bok|$A/062-sommaren-i-boken/scener/boken/boken|b-f28d3c|261.2|261.2|0.5|Sommaren i boken"
-  "gissa|$G/arstider/glass/glass-liggande-mix.mp4|a-f3a1bb-h||||Gissa teckningen: glassen"
-  "djur|$A/049-kaninen-gar-till-tandlakaren/scener/mottagningen/mottagningen|a-2fb5a8|254.2|254.2|0.5|Kaninen går till tandläkaren"
-  "djur|$A/058-pandan-leker-ute/scener/lekplatsen/lekplatsen|a-f7c225-h|287.5|286.75|0.2|Pandan leker ute"
-  "gissa|$G/bondgarden/hund/hund-liggande-mix.mp4|a-a8784e||||Gissa teckningen: hunden"
-  "djur|$A/059-raven-plockar-blabar/scener/skogen/skogen|c-000000|181.6|181.4|0.4|Räven plockar blåbär"
-  "djur|$A/061-tvattbjornen-bygger-i-sanden/scener/stranden/stranden|a-f2c230-h|206.5|206.5|0.5|Tvättbjörnen bygger i sanden"
-  "bok|$A/064-vintern-i-boken/scener/boken/boken|b-3b8fe0|310.4|310.4|0.5|Vintern i boken"
-  "gissa|$G/arstider/snogubbe/snogubbe-liggande-mix.mp4|a-de4b2b-h||||Gissa teckningen: snögubben"
-  "djur|$A/053-leoparden-stadar/scener/sovrummet/sovrummet|a-4fae4a|201.7|200.95|0.2|Leoparden städar"
-  "bok|$A/063-hosten-i-boken/scener/boken/boken|b-9a5a32-h|299.3|299.3|0.5|Hösten i boken"
-  "gissa|$G/arstider/lov/lov-liggande-mix.mp4|a-f7c225||||Gissa teckningen: lövet"
-  "djur|$A/054-lammet-badar/scener/badet/badet|a-2fb5a8-h|243.6|243.15|0.25|Lammet badar"
-  "gissa|$G/bondgarden/gris/gris-liggande-mix.mp4|a-f3a1bb||||Gissa teckningen: grisen"
-  "gissa|$G/bondgarden/hast/hast-liggande-mix.mp4|a-a8784e-h||||Gissa teckningen: hästen"
-  "pussel|$PU/pussel-mix-6b.mp4|c-000000|130.9|130.9|0.3|Pussel: vattenkannan, glassen, vanten"
-  "bok|$A/066-kaninen-och-vanten-i-boken/scener/boken/boken|b-3b8fe0-h|255.3|255.3|0.5|Kaninen och vanten i boken"
-  "djur|$A/056-raven-gar-och-lagger-sig/scener/sovrummet/sovrummet|a-8e44c9||||Räven går och lägger sig"
-  "kort|$R/produktion/youtube/prenumerera/prenumerera.mp4|||||Prenumerera"
-)
+. ./delar.sh
 fil() { [ -f "$1" ] && echo "$1" || echo "$1.mp4"; }
 OV=(); for d in "${DELAR[@]}"; do IFS='|' read -r _ f o _ <<< "$d"; OV+=("$o")
   [ -f "$(fil $f)" ] || { echo "saknas: $f" >&2; exit 1; }
@@ -61,7 +27,7 @@ i=0; for d in "${DELAR[@]}"; do
   N=$(awk "BEGIN{printf \"%d\", ${slut:-$VL}*30+0.5}"); L=$(awk "BEGIN{printf \"%.6f\", $N/30}")
   # ljudet, sedan till −15 LUFS (bara nivå, limiter för topparna)
   case $typ in
-    intro) ffmpeg -loglevel error -y -i intro/jingel.m4a -i intro/intro-effekter.wav -filter_complex \
+    intro) ffmpeg -loglevel error -y -i $INTROMAPP/jingel.m4a -i $INTROMAPP/intro-effekter.wav -filter_complex \
         "[0:a]$F,atrim=0:9,afade=t=out:st=8.6:d=0.4,apad[j];[1:a]$F,atrim=0:9,afade=t=out:st=8.6:d=0.4,volume=6dB[ie];[j][ie]amix=inputs=2:duration=longest:normalize=0,atrim=0:$INTRO[a]" -map "[a]" $AU $T/$n.wav ;;
     kort) ffmpeg -loglevel error -y -i "$B" -af "$F" $AU $T/$n.wav ;;   # kortets eget ljud, orört som i Mix 5
     *)
@@ -85,7 +51,7 @@ i=0; for d in "${DELAR[@]}"; do
     fk="$fk;[$k:v]trim=start_frame=27,setpts=PTS-STARTPTS[u];[$s][u]overlay=eof_action=pass[c$k]"; s=c$k; k=$((k+1)); fi
   if [ -n "$nasta" ]; then ex+=(-i $KO/bilder/$nasta.mov)
     fk="$fk;[$k:v]trim=end_frame=27,setpts=PTS+$(awk "BEGIN{print ($N-27)/30}")/TB[t];[$s][t]overlay=eof_action=pass[c$k]"; s=c$k; fi
-  ffmpeg -loglevel error -y -i "$B" "${ex[@]}" -filter_complex "$fk" -map "[$s]" -frames:v $N -r 30 -an -c:v libx264 -preset veryfast -crf 19 -pix_fmt yuv420p -color_range tv $T/$n.mp4
+  ffmpeg -loglevel error -y -i "$B" "${ex[@]}" -filter_complex "$fk" -map "[$s]" -frames:v $N -r 30 -an -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -color_range tv $T/$n.mp4
   Q=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 $T/$n.mp4 | tr -d ',')
   [ "$Q" = "$N" ] || { echo "del $n ($namn): $Q bildrutor, ska vara $N" >&2; exit 1; }
   echo "$typ|$namn|$ov|$N" > $T/$n.txt; echo "klar $n $namn ${L}s" >&2
@@ -111,8 +77,10 @@ while IFS='|' read -r typ namn ov N; do
   j=$((j+N))
 done < $T/delar.txt
 ffmpeg -loglevel error -y -i $T/hel.wav -i $T/svep.wav -filter_complex \
-  "[1]asplit=$m$x;$afk[0]${sm}amix=inputs=$((m+1)):duration=first:normalize=0,alimiter=limit=0.84:level=false[a]" -map "[a]" $AU $T/ljud.wav
+  "[1]asplit=$m$x;$afk[0]${sm}amix=inputs=$((m+1)):duration=first:normalize=0,alimiter=limit=0.84:level=false[a]" -map "[a]" $AU $T/omastrad.wav
 rm $T/hel.wav
+# mastringen: samma lyft över hela mixen till −14 LUFS, topparna under −1,5 dBTP efter AAC (som avsnitten)
+ffmpeg -loglevel error -y -i $T/omastrad.wav -af "volume=$(awk "BEGIN{print -14-($(lufs $T/omastrad.wav))}")dB,alimiter=limit=0.76:level=false" $AU $T/ljud.wav; rm $T/omastrad.wav
 ffmpeg -loglevel error -y -i $T/hel.mp4 -i $T/ljud.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart $UT
 rm -rf $T
 langd $UT; cat kapitel.txt

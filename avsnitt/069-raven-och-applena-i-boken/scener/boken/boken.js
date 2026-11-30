@@ -56,7 +56,7 @@ const LADD = [[0, 1], [1, 2], [2, 3]];
 
 // ---- äpplena ----
 const VAR = (m, o = v3(0, 0, 0)) => { m.updateWorldMatrix(true, false); return m.localToWorld(o.clone()).toArray(); };
-const iKarra = (k, i) => [k[0] + (270 + i * 122) * SKK, Y + 415 * SKK + 0.01, k[1] - 0.004 - 0.001 * i];
+const iKarra = (k, i) => [k[0] + (222 + i * 150) * SKK, Y + 415 * SKK + 0.01, k[1] - 0.004 - 0.001 * i];
 const HUVUD = [VT('rott')[0] - 0.005, Y + 0.3 + AH * 0.2, VT('rott')[1] + 0.012], GOLV = [0.09, Y + AR, 0.3], VID_HOG = [-0.86, Y + AR, 0.44];
 function applen(t) {
   for (const m of Object.values(U.LOST)) m.visible = false;
@@ -77,7 +77,7 @@ function applen(t) {
     vis(A, q, r); }
   else if (t >= TUGG[0]) { const u = mjuk((t - VIND[0] - 0.8) / 1.6), B = R['28'].st.lost.tugg; vis(T, mix(VID_HOG, [B[0], Y + AR, B[2]], u), -u * (B[0] - VID_HOG[0]) / AR * 0 + 0.03 * bump(TUGG[0], TUGG[1] + 0.5, t) * Math.sin(t * 12)); }
   // räven äter det gröna (rad 42)
-  if (t >= TA) { U.LAST[0].visible = false; if (t < S('43')) { const k = R['21'].st.karra.p, a = iKarra(k, 0), m = [fig('42')[0] - 0.005, Y + 0.188, a[2] > 0 ? 0.17 : 0.1], u = mjuk((t - TA) / 0.8), q = t < TA + 0.8 ? bage(a, m, 0.02, u) : m; q[2] = lerp(a[2], 0.175, mjuk(u * 1.2)); if (t < TA + 0.25) q[1] += 0; vis(U.LOST.gront, q, 0.05 * Math.sin(t * 14) * (bump(ATER[0], ATER[0] + 0.5, t, 0.1) + bump(ATER[1], ATER[1] + 0.5, t, 0.1))); } }
+  if (t >= TA) { U.LAST[0].visible = false; if (t < S('43')) { const k = R['21'].st.karra.p, a = iKarra(k, 0), m = [fig('42')[0] - 0.022, Y + 0.185, a[2] > 0 ? 0.17 : 0.1], u = mjuk((t - TA) / 0.8), q = t < TA + 0.8 ? bage(a, m, 0.02, u) : m; q[2] = lerp(a[2], 0.175, mjuk(u * 1.2)); if (t < TA + 0.25) q[1] += 0; vis(U.LOST.gront, q, 0.05 * Math.sin(t * 14) * (bump(ATER[0], ATER[0] + 0.5, t, 0.1) + bump(ATER[1], ATER[1] + 0.5, t, 0.1))); } }
 }
 
 // ---- skottkärran och krattan ----
@@ -177,7 +177,9 @@ function rawPose(t) {
   p.strack = (p.strack || 0) + 0.006 * Math.sin(t * 2.4);
   return [f, p];
 }
-function raven(t) {
+// öronen: lika på båda sidor och högst ±5°, annars syns den skurna roten när de fälls ut (Sanna 2026-11-30)
+function raven(t) { const [f, p] = rav0(t), o = Math.max(-5, Math.min(5, 0.5 * (f.oron[0] + f.oron[1] + (p.oron?.[0] || 0) + (p.oron?.[1] || 0)))); const v = 7 * Math.max(-1, Math.min(1, p.rikt || 0)); return [{ ...f, oron: [o + v, o - v] }, { ...p, oron: [0, 0] }]; }   // v: tar bort riggens lutning i riktningsposen
+function rav0(t) {
   const r = rad(t), u = mjuk((t - r.s) / 0.3), [f1, p1] = rawPose(t); if (u >= 1 || r.s <= 0) return [renaOgon(BL, f1, t), p1];
   const [f0, p0] = rawPose(r.s - 0.001); return [renaOgon(BL, L.blanda(f0, f1, u), t), p1.bada !== p0.bada ? p1 : L.blandaPose(p0, p1, u)];
 }

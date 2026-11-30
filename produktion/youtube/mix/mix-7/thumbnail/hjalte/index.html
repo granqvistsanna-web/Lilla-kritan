@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><title>Miniatyr mix-7 – hjältebilden</title>
+<style>html, body { margin:0; overflow:hidden; } svg { width:100vw; height:100vh; display:block; }</style></head>
+<body>
+<!-- Hjältebilden till mix 7 (vår och sommar): pandan (058), grodan (062) och musen (065) på ängen, med sol och tulpaner.
+     Himmel och mark är Kritans boks årstidsfärger (verktyg/miniatyr-bok.html). Figurerna: verktyg/figur-klipp.mjs.
+     Varje bild: [fil, mitten x, underkant y, höjd, vridning]. -->
+<svg viewBox="0 0 1280 720">
+  <defs><radialGradient id="h" cx=".75" cy=".25" r=".8"><stop offset="0" stop-color="#A6E0F7"/><stop offset="1" stop-color="#56B8E8"/></radialGradient></defs>
+  <rect width="1280" height="720" fill="url(#h)"/>
+  <path d="M0 560 Q640 500 1280 555 V720 H0Z" fill="#7CCB5A"/>
+  <g id="f"></g>
+</svg>
+<script>
+const BILD = [['/assets/bakgrunder/sjon-saker/sol-orange.png', 905, 165, 140, 0], ['/assets/rekvisita/tulpan-gul/cut/tulpan-gul.png', 565, 660, 190, -6], ['/avsnitt/065-varen-i-boken/thumbnail/hjalte-klipp.png', 695, 625, 410, 0], ['/avsnitt/062-sommaren-i-boken/thumbnail/hjalte-klipp.png', 1120, 625, 420, 0], ['pandan.png', 905, 712, 500, 0]];
+const f = document.getElementById('f');
+(async () => { for (const [src, x, y, h, v] of BILD) { const i = new Image(); i.src = src; await i.decode(); const w = h * i.width / i.height;
+  f.insertAdjacentHTML('beforeend', `<image href="${src}" x="${x - w / 2}" y="${y - h}" width="${w}" height="${h}" transform="rotate(${v} ${x} ${y - h / 2})"/>`); }
+  document.body.dataset.klar = 1; })();
+</script>
+</body></html>

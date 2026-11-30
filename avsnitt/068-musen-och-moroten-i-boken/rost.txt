@@ -49,3 +49,5 @@
 49-grav-2  [playfully] Gräv, gräv … två hål!
 50-grav-3  [happy] Gräv, gräv … tre hål!
 51-knack  [surprised] Knäck! Två bitar.
+52-en-odlingslada  [warmly] Det här är en odlingslåda. I jorden kan man odla.
+53-vad-kul-det-var  [happy] Vad kul det var!

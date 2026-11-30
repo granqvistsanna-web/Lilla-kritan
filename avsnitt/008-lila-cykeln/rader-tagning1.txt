@@ -1,0 +1,23 @@
+# Sångens rader med tider, tagning 1 (sang-tagning1.mp3, 2:45.0, "Li-La_Lila_r_S_Bra_2026-11-30T221558.mp3")
+Sångtid ur whisper large-v3 (ordtider, i bitar), ca ±0,3 s; ≈ = osäker. 120,0 bpm (slag 0,500 s, beat0 0,05), starkast upprepning 2,0 s = 4/4, inte vals. −16,7 LUFS.
+Vald eller inte: Sanna har inte bestämt.
+
+≈0:02.3  Li-la, li-la, la! (eko hörs inte tydligt)
+0:08.9  Här kommer en cykel! (0:10.9 En cykel!)
+0:12.6  En liten lila cykel! (0:14.8 Lila!)
+0:16.4  På med hjälmen! (0:18.4 På med hjälmen!)
+0:20.3  Kom, nu cyklar vi! (0:22.3 Nu cyklar vi!)
+0:24.2  Refräng 1: Li-la · 0:25.6 Trampa · 0:28.3 Li-la · 0:29.8 Gunga · 0:32.4 Li-la · 0:36.3 Lila, lila är så bra!
+0:39.6  Vad är lila? · 0:42.4 Titta där! · 0:43.8 En blomma!
+0:46.6  Vad är lila? · 0:48.2 Titta där! · 0:49.3 En fjäril! (0:51.2 Lila fjäril!)
+0:53.8  Refräng 2: Li-la (0:56.0 Li-la) · 0:58.0 Trampa · 1:02 Li-la (1:04 Li-la) · 1:06.0 Lila, lila är så bra! (1:08.8 Så bra!)   [Gunga saknas]
+1:09.7  Vad är lila? · 1:12.3 Titta där! · 1:14.1 En boll! (1:16 Lila boll!)
+1:17.7  Vad mer är lila? · 1:20.9 Kan du se?   [paus 1:22.6–1:24.0, ca 1,4 s]
+1:24.0  Hjälmen! (1:25 Lila hjälm!) Hjälmen på huvudet! (1:27 På huvudet!)
+1:30.2  Refräng 3: Li-la · 1:34.3 Trampa · 1:36.2 Li-la · 1:38.0 Gunga · 1:40.2 Li-la · 1:42.3 Lila, lila är så bra! (1:44.8 Så bra!)
+1:45.7  [mellanspel utan sång, 17,3 s]
+2:03.0  Nu dansar vi! (Dansa!) · 2:07.3 Trampa · 2:10.2 Gunga · 2:12.4 Vinka · 2:15.1 En gång till! (En gång till!)
+2:17.8  Trampa · 2:22.0 Gunga · 2:26.1 Vinka
+2:28.4  Lila blomma! · 2:30.9 Lila fjäril! · 2:32.9 Lila boll! · 2:33.9 Lila hjälm!
+2:35.8  Li-la, li-la, la! · 2:37.3 Lila, lila är så bra! (2:38.7 Så bra!)
+2:40.1  Li-la, li-la, la! · 2:41.3 Hej då, (2:42.7 Hej då!)   slut 2:45.0

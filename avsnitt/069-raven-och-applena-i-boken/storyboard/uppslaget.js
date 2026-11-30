@@ -72,7 +72,7 @@ export async function byggUppslaget(scen) {
   vrid.position.set(...HJ, 0);
   const kropp = plan(SK_U, 970 * SKK, 445 * SKK); kropp.position.set(485 * SKK - HJ[0], (422 - 222.5) * SKK - HJ[1], 0.002); vrid.add(kropp);
   const hjul = plan(SK_H, 284 * SKK); hjul.position.set(0, 0, 0.004); vrid.add(hjul);
-  const LAST = ['gront', 'gult', 'rott'].map((n, i) => { const a = plan(APPLE[n], AH * 0.87); a.position.set((270 + i * 122) * SKK - HJ[0], 415 * SKK - HJ[1] + 0.01, -0.004 - 0.001 * i); vrid.add(a); return a; });
+  const LAST = ['gront', 'gult', 'rott'].map((n, i) => { const a = plan(APPLE[n], AH * 0.87); a.position.set((222 + i * 150) * SKK - HJ[0], 415 * SKK - HJ[1] + 0.01, -0.004 - 0.001 * i); vrid.add(a); return a; });
   const KSK = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.07), KSKUGGA); KSK.rotation.x = -Math.PI / 2; KSK.position.set(0.15, 0.001, 0.004); KSK.renderOrder = 1; karra.add(KSK);
   // ritytorna: hela bilden som kort
   const YTA = { karra: (() => { const m = plan(tex(trim(SKH_I)), 970 * SKK, 445 * SKK); scen.add(m); m.position.set(KARRA[0] + 485 * SKK, SIDA + (422 - 222.5) * SKK, KARRA[1]); m.visible = false; return { m, r: ruta(SKH_I) }; })(),
@@ -107,7 +107,7 @@ export async function byggUppslaget(scen) {
     'tr-gront': tv('gront'), 'tr-gult': tv('gult'), 'tr-rott': tv('rott'),
     karra: gv(-0.2, 0.42, 1.2, -0.24, 0.17), huvud: gv(-0.04, 0.46, 1.15, -0.06, 0.265), rull: gv(-0.22, 0.42, 1.3, -0.24, 0.18),
     baljan: () => [v3(karraTrad('rott')[0] + 0.2, 0.4, 0.95), v3(karraTrad('rott')[0] + 0.14, 0.14, 0), 30],
-    hjul: () => [v3(-0.1, 0.24, 0.98), v3(-0.1, 0.135, 0.08), 30],
+    hjul: () => [v3(-0.06, 0.27, 1.12), v3(-0.06, 0.18, 0.08), 30],
     uppslag: () => [v3(-0.5, 0.62, 2.2), v3(-0.5, 0.36, 0.05), 32],
     hog: () => [v3(-1.02, 0.36, 1.2), v3(-1.02, 0.16, 0.3), 30],
     'hog-nara': () => [v3(-0.98, 0.28, 0.98), v3(-0.96, 0.15, 0.3), 30],

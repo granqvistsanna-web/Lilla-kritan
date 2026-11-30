@@ -1,0 +1,175 @@
+# 012 Blå sången – plan v3 (förslag 2026-11-30, inte godkänd; kroken ändrad samma dag från "bubbligaste", som Sanna tyckte var komplicerat, till tittut i tunneln)
+
+Ersätter planen i README.md, sang.md och suno.md (v2, 2026-11-05) om Sanna säger ja. Form: `format/fargsang-v2.md` (013, 011). Inget är gjort än.
+
+## Vad som ändras mot v2-planen
+
+| Förut | Nu | Varför |
+|---|---|---|
+| Kaninen på blå moped | **Räven kör blåa tåget** | Kaninen kör redan brandbilen i 013. Orange mot blått är den starkaste kontrasten. "Tåg" är ett ord små barn kan |
+| Repliker vid äppelträdet, djurnamn | Berättaren i ritintrot, inga figurrepliker, inga namn | 013:s form |
+| Klocka, boll, flagga, blåbär | **Fågel, strumpa, blåbär** + överraskningen **tungan** | Bilderna finns. En sak per fråga |
+| Sjungna läten (plopp, ding, studs) | Kören upprepar orden, ljuden läggs i klippet | Regeln från 030 |
+| Lång vers 2–3 om hinken | Två instrumentala mellanspel à 4 takter | 011 |
+
+## Figurer, platser, saker
+
+- **Figurer (3):** räven (kör), tvättbjörnen (plockar blåbär), pandan (åker med i sista vagnen). Alla har v2-rigg och ingen har varit med i en färgsång.
+- **Platser (2):** Vägen (gröna plattan, med räls i kod) och Björkdungen (inte den blå plattan). Discot är undantaget, som i systersångerna.
+- **Nya saker (2): tunneln** (en grön kulle med en rund öppning, i två lager så att tåget åker bakom framkanten och aldrig genom den) och **blåa tåget.** Lok och en lös vagn som kan kopieras. Öppna, så att figurerna syns från magen och upp. Utan ansikte.
+- **Finns:** blå fågeln (`smafaglar`, vinge och näbb i 043:s `fagel.js`), blå strumpan (`strumpor`, ljus, mörkas lite), blåbärsbusken (059). **Lösa blåbär** ritas i kod, så att det bara blir två nya saker.
+- **I kod:** räls, vita rökpuffar, blå tungor, blått disco.
+- **Inget annat blått i bakgrunderna.**
+
+## Kroken: Tittut, blå!
+
+Tåget åker in i tunneln och försvinner. *Var är tåget?* Barnet väntar, och så kommer det ut: *Tittut! Tittut, blå!* Samma lek varje gång, så barnet kan den i andra refrängen. Tungan på slutet är också ett tittut. Tunneln är kort och ljus, kameran stannar utanför och räven skrattar när han kommer ut.
+
+## Bilden: tåget växer
+
+Varje blå sak får en egen vagn när den sjungs om: först fågeln, sedan strumpan, sedan blåbären. Barnet ser hela raden i refräng 2, och i sista refrängen kommer vagnarna tillbaka en per rad som klistermärken.
+
+| Del | Bild |
+|---|---|
+| Ritintro | Kritan ritar tåget (kontur och detaljer ur bilden). Malin: "Titta!" … "Något långt." … "Ett tåg! Ett blått tåg!" … "Nu åker vi!" |
+| Vers 1 | Räven kör längs rälsen. Små vita rökpuffar ur skorstenen |
+| Refräng | Tåget kör in i tunneln, sista vagnen försvinner på "in, in, in". Tom räls på "Var är tåget?", bara en rökpuff över kullen. På "Tittut!" tittar räven ut, sedan kommer hela tåget |
+| Vers 2 | Fågeln landar på vagn 1. Strumpan hänger på en lina och ramlar ner i vagn 2. Tåget stannar vid busken i björkdungen, tvättbjörnen häller blåbär i vagn 3 |
+| Refräng 2 | Samma tunnel, nu kommer vagnarna ut en i taget: räven, fågeln, strumpan, blåbären, pandan |
+| Mellanspel 1 | Tåget bromsar till, några blåbär rullar av över vagnens kant och ner på marken. Räven tittar efter dem |
+| Mellanspel 2 | Fågeln hoppar efter och plockar upp dem. Räven säger tack med tassen. Alla äter, inne i munnen |
+| Frågan | "Vad mer är blått?" Alla håller tassarna för munnen. Två takter paus. "Tittut!": tassarna bort och räven räcker ut tungan, den är blå. Alla tre räcker ut tungan |
+| Discot | Räven, tvättbjörnen, pandan. Rulla armarna som hjul, gömma ögonen, tittut, hoppa |
+| Sista refrängen | En blå sak per rad. Tåget kör in, hejdå, kritirisen |
+
+Favoriter: strumpor, tvättbjörn, mun och tunga, äta.
+
+**Ljud i klippet:** tut, rälsdunk, fågelpip. Rullande bär i mellanspel 1.
+
+## Text och Suno
+
+Ca 2:20–2:30. Egen text och melodi. Ekot är alltid samma ord.
+
+```
+Title: Blå sången
+```
+
+```
+Style: playful bouncy toddler pop, steady 116 bpm, unhurried, train-like chugging rhythm from soft shaker and brushed snare, round plucky marimba, bright ukulele, warm upright bass, soft handclaps, glockenspiel on the chorus, very simple repetitive nursery melody, the same melody in every chorus, one warm friendly adult female singer, clear and smiling like a preschool teacher, she sings the echoes in parentheses herself as a soft harmony, the music gets small and sneaky on "Var är tåget?", one short hush, then a bright happy burst on "Tittut!", "blå" sung long as "blåå", clear Swedish diction, two short 4-bar instrumental breaks and one quiet 2-bar pause exactly where marked, dance part with clear space after each line, final chorus biggest and happiest, short ending. Sing only the lyrics given, word for word, in order, never add verses, never skip a section, same tempo throughout, about 2:25
+```
+
+```
+Exclude: kids choir, children's voices, childlike vocals, high squeaky voice, male vocals, breathy, rock, heavy drums, loud drops, screaming, autotune, rap, reggae, country, funk, marching band, tempo changes, fast tempo, rushed vocals, long solo, long intro, spoken intro, real train sounds, sound effects, english pronunciation, ballad, extra verses, singing in the instrumental breaks
+```
+
+```
+[Intro - 2 bars, chugging shaker and marimba]
+
+[Verse 1 - playful, clear]
+Här kommer tåget! (Här kommer tåget!)
+Det blåa tåget! (Det blåa tåget!)
+Rullar på rälsen! (Rullar, rullar!)
+Kom, vi åker med! (Åker med!)
+
+[Chorus - bouncy, hand claps]
+Blå, blå, blå! (Blå, blå, blå!)
+Blåa tåget kör! (Blåa tåget!)
+In i tunneln! (In, in, in!)
+Var är tåget? (Var är tåget?)
+[one beat of silence]
+Tittut! (Tittut!)
+Tittut, blå! (Tittut, blå!)
+
+[Verse 2 - question and answer, clear pauses]
+Vad är blått? (Vad är blått?)
+En fågel! (Blå fågel!)
+Vad är blått? (Vad är blått?)
+En strumpa! (Blå strumpa!)
+Vad är blått? (Vad är blått?)
+Blåbär! (Blåa bär!)
+
+[Chorus - same melody, full band]
+Blå, blå, blå! (Blå, blå, blå!)
+Blåa tåget kör! (Blåa tåget!)
+In i tunneln! (In, in, in!)
+Var är tåget? (Var är tåget?)
+[one beat of silence]
+Tittut! (Tittut!)
+Tittut, blå! (Tittut, blå!)
+
+[Instrumental - 4 bars, same tempo, thin and a little puzzled, marimba and bass, no vocals]
+
+[Instrumental - 4 bars, same tempo, full band back, happy and bouncy, no vocals]
+
+[Question - soft, only ukulele]
+Vad mer är blått?
+Kan du se?
+[Break - 2 bars, quiet held chord, no vocals]
+Tittut! (Tittut!)
+Tungan är blå! (Blå, blå tunga!)
+
+[Dance - call and echo, same tempo, a short gap after each line]
+Nu dansar vi! (Dansar vi!)
+Rulla armar! (Rulla, rulla!)
+Göm dina ögon! (Göm, göm!)
+Tittut! (Tittut!)
+Hoppa, hoppa! (Hoppa, hoppa!)
+En gång till! (En gång till!)
+Rulla armar! (Rulla, rulla!)
+Göm dina ögon! (Göm, göm!)
+Tittut! (Tittut!)
+Hoppa, hoppa! (Hoppa, hoppa!)
+
+[Final chorus - biggest and happiest, hand claps]
+Blå fågel! (Blå fågel!)
+Blå strumpa! (Blå strumpa!)
+Blåa bär! (Blåa bär!)
+Blå tunga! (Blå tunga!)
+Blå, blå, blå! (Blå, blå, blå!)
+Tittut! (Tittut!)
+Tittut, blå! (Tittut, blå!)
+
+[Outro - short and playful]
+Hej då, tåget! (Hej då!)
+Hej då, tåget! (Hej då!)
+
+[End]
+```
+
+## Mot receptet (format/fargsang-v2.md, 30/11)
+
+| Regel | Planen |
+|---|---|
+| Huvudfiguren har inte avsnittets färg | ja, orange räv |
+| Motfärg bakom (förslag) | orange bakgrund skulle svälja räven, så **smörgul himmel och grön kulle** i stället för vägens gröna vägg (förslag) |
+| En refrängplats, 3–5 handlingar | tunnelkullen, syns bara i refrängen: kör, in, leta, tittut |
+| 4–6 saker, en per rad | fågel, strumpa, blåbär, tunga |
+| Missöde utan ord, kompis löser | bären rullar av, fågeln hämtar |
+| Högst ca 200 ord | 204 med ekon, 110 utan, 45 olika |
+| Refräng 2 med nya utsnitt | närmare, vagnarna kommer ut en i taget |
+| 8–14 klipp per minut | 18–32 hårda klipp på 2:18 |
+| Filmen högst ca 3:40 | ca 2:40–2:55 med intro, ritande och slut |
+
+## Tagningarna (tider i rader-tagning1.txt och rader-tagning2.txt)
+
+| | Receptet | Tagning 1 | Tagning 2 |
+|---|---|---|---|
+| Längd | | 2:18 | 2:05 |
+| Förspel | kort | 7,1 s | 6,6 s |
+| Första refrängen | högst 20 s | 19,8 s | 16,7 s |
+| Mellanspel | 10–17 s | ca 16 s | ca 14 s |
+| Dansen | 20–30 s, två varv | ca 14 s, göm/tittut med | ca 9 s, bara klapp och hopp |
+
+## Ordning
+
+1. Sanna godkänner fordon, figurer och text (formen låses före Suno, lärdom från 011).
+2. Sanna gör sången i Suno. Tagningen klipps aldrig.
+3. Tider med Whisper → `rader.txt` → storyboardtabellen.
+4. Flow: blåa tåget och tunneln.
+5. Scenerna från 011 och 013, snabb förhandsvisning, feedback, slutrendering i molnet.
+
+## Utanför reglerna
+
+- Discot är en plats utöver två, som i 011 och 013.
+- 009 Svarta sången är planerad med ett lok. Får 012 tåget behöver 009 ett annat fordon när den görs.
+- Mappen byter namn till `012-bla-taget` när planen är godkänd.

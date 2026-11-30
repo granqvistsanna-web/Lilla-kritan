@@ -8,11 +8,11 @@ Vårens andra bok i **Kritans bok** ([`format/kritans-bok.md`](../../format/krit
 |---|---|---|
 | 1 · Manus | ✅ **godkänd av Sanna 2026-11-30** (*"Ja, grind 1"*). De fyra frågorna under *Öppet* besvarades inte var för sig, så förslagen där gäller tills Sanna säger annat | den här filen, [`rost.txt`](rost.txt) |
 | 2 · Rekvisita | ✅ Bilderna och **lucka A** godkända (Sanna 2026-11-30), klossmodell i `prov/lucka/` | [`bildlista.md`](bildlista.md) |
-| 3 · Röst | ✅ **godkänd av Sanna 2026-11-30** (*"Ja, grind 4"*), v4 via API | [`ljud/provlyssna-rost.m4a`](ljud/provlyssna-rost.m4a), 51 filer i `assets/ljud/roster/musen-och-moroten-i-boken/` (8 nya/omlästa för odlingslådan, spaden och den delade moroten) |
+| 3 · Röst | ✅ **godkänd av Sanna 2026-11-30** (*"Ja, grind 4"*), v4 via API | [`ljud/provlyssna-rost.m4a`](ljud/provlyssna-rost.m4a), 53 filer i `assets/ljud/roster/musen-och-moroten-i-boken/` (8 nya/omlästa för odlingslådan, spaden och den delade moroten) |
 | 4 · Ljud | ✅ **godkänd av Sanna 2026-11-30** (*"Ja, A och hämta"*): mullvad A, morotsknaper hämtat (CC0) | [`ljud-effekter.md`](ljud-effekter.md), [`ljud/provlyssna-ljud.m4a`](ljud/provlyssna-ljud.m4a) |
 | 5 · Animatik | ✅ **godkänd av Sanna 2026-11-30** (*"Ja, grind 6a"*): 48 bilder, **4:08** | [`storyboard/animatik.mp4`](storyboard/animatik.mp4), [`storyboard/kontaktark.jpg`](storyboard/kontaktark.jpg), [`storyboard/storyboard.md`](storyboard/storyboard.md) |
 | 6a · Stillbilder | ✅ **godkänd av Sanna 2026-11-30** (*"Ja, grind 6b"*): `scener/stillbilder-6a.jpg`, en bild per rad (*Stillbilderna, grind 6a*) | – |
-| 6b · Förhandsvisning | ⏳ version 2 klar för granskning 2026-11-30: odlingslåda, spade, bättre mullvad, delad morot, sten och vita blommor, `film/forhandsvisning-068.mp4`, 4:37 (*Förhandsvisningen, grind 6b*) | – |
+| 6b · Förhandsvisning | ⏳ version 4 klar för granskning 2026-11-30: rot, soluppgång, klistermärken, mullvad utan ögon, `film/forhandsvisning-068.mp4`, 4:57 (*Förhandsvisningen, grind 6b*) | – |
 
 ## Kort
 
@@ -51,7 +51,7 @@ Koordinater [x, z] i 065:s uppslag (`storyboard/uppslaget.js`, höjder över sid
 | Molnet, kritans teckning 2 | fritt i luften över odlingslådan [0,20, −0,05], 0,80 upp, bredd ca 0,5 | finns (`moln-stor.png`), kontur görs |
 | **Spaden** (0,2 hög, rött blad, träskaft) | i jorden vid vänsterkanten [0,10, −0,16], efter grävandet vid högerkanten [0,705, −0,18] | **kod** |
 | Regn, droppen på nosen, blöta fläckar i jorden | – | **kod** |
-| Mullvaden (0,085): kropp, två armar med mjuk axel, nos, ögon, mun och kinder i kod (`mullvadsbild()`) | i öppningen under hål 3 | **ny:** Flow, ögonen i kod |
+| Mullvaden (0,085): kropp, två armar med mjuk axel, nos, mun och kinder i kod (`mullvadsbild()`) | i öppningen under hål 3 | **ny:** Flow, inga ögon |
 | Jordhögen mullvaden står på, jordklumpar, små jordpuffar | under och bredvid hål 3 | **kod** |
 | Musen (0,28 hög) | på odlingslådans ovansida, z −0,08: **bakom** hålen. Platser x −0,30 (sover) · 0,06 · 0,33 · 0,60 · 0,36 (bredvid mullvaden) | finns |
 
@@ -112,7 +112,7 @@ Allt börjar 0,4–0,8 s före Malins replik eller har landat, utom frågorna. A
 | Dra, dra … upp | musen står **bakom** hålet, böjer sig, båda armarna framför magen om blastens fot. Två gungningar bakåt på **"dra, dra"**, hukar, litet skutt **på "upp"**: moroten följer med rakt upp genom hålet (armarna ändrar inte längd, hela musen lyfts 0,07), hålls snett framför magen. Musen lägger ner den bakom sig på ovansidan, med en böjning |
 | Sitter fast | tre drag i stället för två, musen lutar sig längre och längre bakåt, tassarna glider av blasten, musen dimper ner på rumpan (posen `sitter`, 0,1 bakåt, rakt ner, landar **på** jorden). Stora ögon, paus 1 s. Blasten gungar |
 | Det gräver | jordklumparna vid hål 3 rör sig, en liten jordpuff, luckan skakar till. `grav` mjukt. Musen tittar dit. Gisspaus 3 s |
-| Mullvaden | luckan faller. Mullvaden gräver med turvisa tassar, blinkar mot ljuset, vickar på nosen, vinkar med en rak arm (axeln sitter i kroppen) och ser upp på musen. Kinder, nos och ögon rör sig tillsammans |
+| Mullvaden | luckan faller. Mullvaden gräver med turvisa tassar, vickar på nosen, vinkar med en rak arm (axeln sitter i kroppen) och ser upp på musen. Kinder, nos och mun rör sig tillsammans |
 | Musen drar, mullvaden knuffar | på **"drar"** gungar musen, på **"knuffar"** sträcker mullvaden upp tassarna mot morotens spets. Två gånger i takt, moroten stiger 0,02 per gång. Ansats 1,2 s, sedan **på "upp"**: moroten rakt upp genom hålet (0,09 mot 0,05), musen skuttar bakåt med den, sitter ner, tung i famnen |
 | Dela | musen knäcker den stora moroten tvärt av **på "Knäck!"** (två halvor ur samma bild). Mullvaden kliver upp på sin hög. Musen sträcker fram spetsbiten **på "till dig"**, mullvaden tar den med båda tassarna, nosar, blinkar och ser på musen (närbild 39b) |
 | Knapra | musen med blastbiten, mullvaden med spetsbiten. En tugga borta **på varje "knapra"** hos båda, båda blundar på **"mums"** |
@@ -131,6 +131,10 @@ Scenen är `scener/boken/boken.js`, samma uppslag och vyer som storyboarden (`st
 - **Kvar till 6b:** rörelsens puts, ljudnivåerna, påsen ställs ner i klippet mellan 12 och 13, läggningen av de två första morötterna sker i klipp, lockens jord glider inte (byter på klappen).
 
 ## Förhandsvisningen, grind 6b
+
+**Version 4 (Sanna 2026-11-30):** fröet vaknar långsamt och får en pålrot med sidorötter, solen går upp långsamt i en egen vy och musen vaknar i närbild (kisar, blinkar, gäspar, sträcker på sig), klistermärkena 1, 2, 3 räknar hålen, moroten dras upp utan jord ovanpå, kameran åker nära mullvaden, **mullvaden har inga ögon** (*"a mullvad is blind"*).
+
+**Version 3 (Sanna 2026-11-30, nio punkter):** Malin förklarar odlingslådan (02b), spaden klipps inte vid grävandet, hålen ligger längre in i jorden, kameran glider i stället för att klippa till sådden (10), fröna ligger rakt under hålen med en glidning närmare (20, 21), `ohoh-2` när moroten sitter fast (33), mullvadens ögon är större och mörka, *"Vad kul det var!"* före hej då (40b).
 
 **Version 2 (Sanna 2026-11-30):** *"ska boxen se ut … som en odlingslåda"*, *"ska musen gräva med en spade"*, *"A, med spade och kanna"*, *"we might not need vattenkanna för vi hade ju regn"*, *"jag gillar molnet"*, *"rig mullvad better"*, *"share morot with mullvad"*.
 
@@ -174,59 +178,61 @@ Rad, start och längd i sekunder, ur `storyboard/rader.mjs` (uppmätt röst).
 |---|---|---|---|---|---|
 | 01 | 0:00.0 | 2.4 | Den stängda gröna boken med moroten på pärmen, kameran driver mot den | Titta! En bok. | glimt, bokens musik |
 | 02 | 0:02.4 | 3.3 | Pärmen upp, korten och odlingslådan reser sig, kameran glider in | Det är vår i boken. | prassel-tyg, pop |
-| 03 | 0:05.8 | 5.4 | Kameran stannar på den tomma, bruna jorden. Paus | Odlingslådan är tom. Vad ska växa här? | fågelkvitter lågt |
-| 04 | 0:11.2 | 9.2 | Kritan ritar påsen i fyra drag. Gissning 1, 3 s, kritan svajar | Hm … vad blir det nu? | krita-ritar |
-| 05 | 0:20.3 | 5.0 | Påsen fylls i inifrån, kortet står upp. Moroten på etiketten glimtar på "morot" | En morot! En påse med morotsfrön. | glitter, pop, glimt |
-| 06 | 0:25.3 | 5.5 | Två öron sticker upp bakom lådan, paus, huvudet, sats och skutt upp. Musen vinkar | Hej, musen! Hej, hej! | pop, hopp, mus-hej |
-| 07 | 0:30.9 | 4.2 | Musen tittar på påsen. Svar: nick och två små skutt | Ska du odla morötter? | mus-fortjust |
-| 08 | 0:35.0 | 5.3 | Musen skuttar till påsen, sträcker fram armen, påsen i handen | Varsågod, musen. Här är fröna. | tass |
-| 09 | 0:40.4 | 2.9 | Nick mot kritan, glatt pip | Tack, kritan! | mus-hej |
-| g0 | 0:43.2 | 6.5 | Musen ställer ner påsen. Spaden står i jorden. Svar: nick | Titta, en spade! Ska du gräva? | glimt, mus-pratar |
-| g1 | 0:49.7 | 5.9 | Musen skuttar till spaden, tar den och gräver två tag. Hålet på "hål" | Gräv, gräv … ett hål! | spaden i jorden |
-| g2 | 0:55.6 | 4.9 | Samma igen | Gräv, gräv … två hål! | spaden i jorden |
-| g3 | 1:00.5 | 6.0 | Samma igen. Musen sticker ner spaden i jorden till höger | Gräv, gräv … tre hål! | spaden i jorden, mus-fortjust |
-| g4 | 1:06.5 | 2.8 | Musen skuttar tillbaka till påsen och tar den | – | tass, fröpåsen prasslar |
-| 10 | 1:09.3 | 4.2 | Musen tippar påsen, fröet landar på "plopp" | Ett frö … plopp! | fro-prassel, plopp |
-| 11 | 1:13.5 | 4.3 | Musen skuttar till hål 2. Samma igen | Ett frö … plopp! | plopp |
-| 12 | 1:17.9 | 6.4 | Inget kommer ur påsen. Musen tittar i den, skakar. Fröet ploppar ut på "plopp" | Ett frö … plopp! | fro-prassel, plopp, kort fniss |
-| 13 | 1:24.3 | 4.3 | Påsen ställs ner. Två klappar på orden, hålen täcks | Klapp, klapp. Nu ligger fröna i jorden. | klapp, sand |
-| 14 | 1:28.6 | 6.2 | Musen hukar, tittar ner, väntar, skakar på huvudet. Reaktion: öronen sjunker | Inget växer än. Fröna är törstiga. | mus-nyfiken |
-| 15 | 1:34.8 | 7.9 | Kritan kommer och ritar på himlen. Gissning 2, 3 s. (Påsen ställs undan till vänster medan bara himlen syns) | Titta. Kritan ritar igen. | krita-ritar |
-| 16 | 1:42.7 | 3.2 | Molnet fylls i. Musen pekar upp med en arm | Ett moln! | glitter, mus förvånad |
-| 17 | 1:45.9 | 6.8 | Molnet glider fram, regnet faller på ovansidan, fläckarna växer | Plipp, plipp. Regnet vattnar fröna. | regn-droppar lågt |
-| 18 | 1:52.7 | 6.2 | En stor droppe faller, musen följer den med blicken, den landar på nosen. Paus 1 s, Malin, fniss | Nu blev nosen blöt! | droppe, kort fniss |
-| 19 | 1:58.9 | 4.3 | Regnet slutar. Musen lutar sig fram över kanten och tittar ner. Svar: nick | Ska vi titta under jorden? | mus-nyfiken |
-| 20 | 2:03.2 | 5.3 | Luckan gungar till och faller ner. Tre frön ligger och sover. Reaktion: musen tittar | Där ligger fröna och sover. | prassel-tyg mjukt |
-| 21 | 2:08.6 | 5.8 | En vattendroppe når mittfröet, ögonen upp på "vaknar", roten på "rot" | Ett frö vaknar. En liten rot växer. | droppe, glimt |
-| 22 | 2:14.4 | 7.6 | Luckan stängs. Solen glider ner, himlen blir kvällsblå. Musen gäspar, hukar, det lilla hoppet till sovbilden | Solen går ner. God natt, musen. | syrsor svagt, gäspning |
-| 22b | 2:22.0 | 3.2 | Musen sover och andas, tre z. Ingen replik | – | snark-pip mycket svagt |
-| 23 | 2:25.2 | 5.7 | Solen upp, ljuset tillbaka, musen vaknar med hoppet och sträcker på sig | Solen går upp. God morgon, musen! | fågelkvitter, mus-suck |
-| 24 | 2:30.9 | 6.5 | Tre gröna spetsar upp ur hålen, växer till tre storlekar på "blast" | Titta, det växer! Grön blast. | pop ×3, mus-fortjust |
-| 25 | 2:37.4 | 5.5 | Barnet tittar, 4 s. Den stora skimrar svagt efter 2,5 s | Vilken är störst? | tyst, glimt svagt |
-| 26 | 2:42.9 | 4.9 | Den stora skimrar. En studs var på liten, mellan, stor | Ja, den! Liten, mellan, stor. | glimt, pop ×3 |
-| 27 | 2:47.8 | 4.1 | Musen tittar på den lilla. Svar: nick | Ska du dra upp en morot? | mus-pratar |
-| 28 | 2:51.8 | 4.3 | Musen griper den lilla blasten, gungar två gånger, upp på "upp" | Dra, dra … upp! | plupp |
-| 29 | 2:56.1 | 5.0 | Närbild på den lilla moroten, musen ser på den och fnissar | En liten, liten morot. | kort fniss |
-| 30 | 3:01.1 | 4.9 | Den lilla läggs undan. Samma grepp, den mellersta upp på "upp" | Dra, dra … upp! | tass, plupp |
-| 31 | 3:06.0 | 3.7 | Musen håller upp den, stolt | En större morot! | mus-fortjust |
-| 32 | 3:09.7 | 5.4 | Den sista: tre drag, musen lutar sig mer och mer, inget händer | Dra, dra … | – |
-| 33 | 3:15.1 | 6.1 | Tassarna glider, musen dimper ner på rumpan. Paus 1 s, sedan Malin | Hoppsan! Moroten sitter fast. | duns mjukt, mus oj |
-| 34 | 3:21.2 | 6.8 | Jordklumparna rör sig, en liten jordpuff, luckan skakar till. Musen tittar dit. Gissning 3, 3 s | Vem är det som gräver? | grav, mus-nyfiken |
-| 35 | 3:28.0 | 7.3 | Luckan faller. Mullvaden står på en liten hög under moroten, blinkar, vickar på nosen. Musen ser den | En mullvad! Hej, mullvaden! | prassel-tyg, mullvaden nosar, mus-hej |
-| 36 | 3:35.3 | 5.2 | På "drar" gungar musen, på "knuffar" sträcker mullvaden upp tassarna mot spetsen | Musen drar. Mullvaden knuffar. | – |
-| 37 | 3:40.5 | 5.5 | Ansats, moroten stiger två steg och kommer på "upp" | Dra, dra … upp! | plupp större |
-| 38 | 3:45.9 | 6.7 | Musen sitter med den stora i famnen. Paus 1,2 s före repliken | Oj! En stor, stor morot! | landa-mjuk, mus-fortjust |
-| 38b | 3:52.6 | 4.4 | Moroten knäcks i två bitar på "knäck" | Knäck! Två bitar. | knäck, mus-fortjust |
-| 39 | 3:57.0 | 4.5 | Mullvaden kliver upp på sin hög. Musen räcker fram spetsbiten på "till dig", mullvaden tar den med båda tassarna och nosar | Tack, mullvaden! En bit till dig. | mullvaden nosar |
-| 39b | 4:01.5 | 2.4 | Mullvaden nosar på sin bit, blinkar och ser på musen | – | mullvaden nosar, mus-pratar |
-| 40 | 4:03.9 | 5.7 | Båda knaprar på var sin bit, en tugga per "knapra", blundar på "mums" | Knapra, knapra … mums! | knaper ×2, mums |
-| 41 | 4:09.7 | 3.8 | Musen tittar på oss | Det är dags att säga hej då. | mus-suck |
-| 42 | 4:13.4 | 4.3 | Molnet guppar, kameran glider, solen blinkar | Hej då, molnet! Hej då, solen! | glimt |
-| 43 | 4:17.7 | 4.8 | Den mellersta moroten studsar. Mullvaden vinkar med en tass, sjunker ner, luckan stängs | Hej då, moroten! Hej då, mullvaden! | mullvadens fnys, prassel-tyg |
-| 44 | 4:22.5 | 4.2 | Kritan glider in och svajar, musen nickar | Hej då, kritan. Tack för hjälpen. | – |
-| 45 | 4:26.7 | 3.1 | Musen vinkar (armen bakom kroppen) | Hej då, musen! | mus-hejda |
-| 46 | 4:29.8 | 4.0 | Musen vinkar klart | Hej då! Vi ses snart! | mus-hejda |
-| 47 | 4:33.8 | 3.0 | Kameran ut, musen först, lådan fälls ihop, pärmen slås igen | – | prassel-tyg, landa-mjuk |
+| 02b | 0:05.8 | 5.7 | Kameran stannar på odlingslådan. Glimt på kanten på "odlingslåda" | Det här är en odlingslåda. I jorden kan man odla. | glimt |
+| 03 | 0:11.4 | 5.9 | Kameran glider in mot den tomma, bruna jorden. Paus | Odlingslådan är tom. Vad ska växa här? | fågelkvitter lågt |
+| 04 | 0:17.3 | 9.2 | Kritan ritar påsen i fyra drag. Gissning 1, 3 s, kritan svajar | Hm … vad blir det nu? | krita-ritar |
+| 05 | 0:26.5 | 5.0 | Påsen fylls i inifrån, kortet står upp. Moroten på etiketten glimtar på "morot" | En morot! En påse med morotsfrön. | glitter, pop, glimt |
+| 06 | 0:31.5 | 5.5 | Två öron sticker upp bakom lådan, paus, huvudet, sats och skutt upp. Musen vinkar | Hej, musen! Hej, hej! | pop, hopp, mus-hej |
+| 07 | 0:37.0 | 4.2 | Musen tittar på påsen. Svar: nick och två små skutt | Ska du odla morötter? | mus-fortjust |
+| 08 | 0:41.2 | 5.3 | Musen skuttar till påsen, sträcker fram armen, påsen i handen | Varsågod, musen. Här är fröna. | tass |
+| 09 | 0:46.5 | 2.9 | Nick mot kritan, glatt pip | Tack, kritan! | mus-hej |
+| g0 | 0:49.4 | 6.5 | Musen ställer ner påsen. Spaden står i jorden. Svar: nick | Titta, en spade! Ska du gräva? | glimt, mus-pratar |
+| g1 | 0:55.9 | 5.9 | Musen skuttar till spaden, tar den och gräver två tag. Hålet på "hål" | Gräv, gräv … ett hål! | spaden i jorden |
+| g2 | 1:01.7 | 4.9 | Samma igen | Gräv, gräv … två hål! | spaden i jorden |
+| g3 | 1:06.6 | 6.0 | Samma igen. Musen sticker ner spaden i jorden till höger | Gräv, gräv … tre hål! | spaden i jorden, mus-fortjust |
+| g4 | 1:12.7 | 3.4 | Musen skuttar tillbaka till påsen och tar den | – | tass, fröpåsen prasslar, pop ×3 |
+| 10 | 1:16.1 | 4.9 | Musen skuttar till hål 1 med påsen, kameran följer med. Musen tippar påsen, fröet landar på "plopp" | Ett frö … plopp! | fro-prassel, plopp |
+| 11 | 1:21.0 | 4.3 | Musen skuttar till hål 2. Samma igen | Ett frö … plopp! | plopp |
+| 12 | 1:25.3 | 6.4 | Inget kommer ur påsen. Musen tittar i den, skakar. Fröet ploppar ut på "plopp" | Ett frö … plopp! | fro-prassel, plopp, kort fniss |
+| 13 | 1:31.7 | 4.3 | Påsen ställs ner. Två klappar på orden, hålen täcks | Klapp, klapp. Nu ligger fröna i jorden. | klapp, sand |
+| 14 | 1:36.0 | 6.2 | Musen hukar, tittar ner, väntar, skakar på huvudet. Reaktion: öronen sjunker | Inget växer än. Fröna är törstiga. | mus-nyfiken |
+| 15 | 1:42.2 | 7.9 | Kritan kommer och ritar på himlen. Gissning 2, 3 s. (Påsen ställs undan till vänster medan bara himlen syns) | Titta. Kritan ritar igen. | krita-ritar |
+| 16 | 1:50.1 | 3.2 | Molnet fylls i. Musen pekar upp med en arm | Ett moln! | glitter, mus förvånad |
+| 17 | 1:53.3 | 6.8 | Molnet glider fram, regnet faller på ovansidan, fläckarna växer | Plipp, plipp. Regnet vattnar fröna. | regn-droppar lågt |
+| 18 | 2:00.2 | 6.2 | En stor droppe faller, musen följer den med blicken, den landar på nosen. Paus 1 s, Malin, fniss | Nu blev nosen blöt! | droppe, kort fniss |
+| 19 | 2:06.4 | 4.3 | Regnet slutar. Musen lutar sig fram över kanten och tittar ner. Svar: nick | Ska vi titta under jorden? | mus-nyfiken |
+| 20 | 2:10.7 | 5.3 | Luckan gungar till och faller ner. Tre frön ligger och sover. Reaktion: musen tittar | Där ligger fröna och sover. | prassel-tyg mjukt |
+| 21 | 2:16.0 | 9.0 | En vattendroppe når mittfröet, det rör på sig och vaknar långsamt. Roten växer ner på "rot" och får fyra små sidorötter | Ett frö vaknar. En liten rot växer. | droppe, glimt, tindra |
+| 22 | 2:25.0 | 7.6 | Luckan stängs. Solen glider ner, himlen blir kvällsblå. Musen gäspar, hukar, det lilla hoppet till sovbilden | Solen går ner. God natt, musen. | syrsor svagt, gäspning |
+| 22b | 2:32.7 | 3.2 | Musen sover och andas, tre z. Ingen replik | – | snark-pip mycket svagt |
+| 23 | 2:35.9 | 11.1 | Solen stiger långsamt bakom kullen, ljuset blir varmt. Kameran till musen: den rör på sig, sätter sig upp, kisar, blinkar, gäspar och sträcker på sig | Solen går upp. God morgon, musen! | fågelkvitter, gäspning, mus-fortjust |
+| 24 | 2:46.9 | 6.5 | Tre gröna spetsar upp ur hålen, växer till tre storlekar på "blast" | Titta, det växer! Grön blast. | pop ×3, mus-fortjust |
+| 25 | 2:53.4 | 5.5 | Barnet tittar, 4 s. Den stora skimrar svagt efter 2,5 s | Vilken är störst? | tyst, glimt svagt |
+| 26 | 2:58.9 | 4.9 | Den stora skimrar. En studs var på liten, mellan, stor | Ja, den! Liten, mellan, stor. | glimt, pop ×3 |
+| 27 | 3:03.8 | 4.1 | Musen tittar på den lilla. Svar: nick | Ska du dra upp en morot? | mus-pratar |
+| 28 | 3:07.9 | 4.3 | Musen griper den lilla blasten, gungar två gånger, upp på "upp" | Dra, dra … upp! | plupp |
+| 29 | 3:12.2 | 5.0 | Närbild på den lilla moroten, musen ser på den och fnissar | En liten, liten morot. | kort fniss |
+| 30 | 3:17.2 | 4.9 | Den lilla läggs undan. Samma grepp, den mellersta upp på "upp" | Dra, dra … upp! | tass, plupp |
+| 31 | 3:22.0 | 3.7 | Musen håller upp den, stolt | En större morot! | mus-fortjust |
+| 32 | 3:25.7 | 5.4 | Den sista: tre drag, musen lutar sig mer och mer, inget händer | Dra, dra … | – |
+| 33 | 3:31.1 | 6.5 | Tassarna glider, musen dimper ner på rumpan. Paus 1 s, sedan Malin | Hoppsan! Moroten sitter fast. | duns mjukt, mus oj |
+| 34 | 3:37.7 | 6.8 | Jordklumparna rör sig, en liten jordpuff, luckan skakar till. Musen tittar dit. Gissning 3, 3 s | Vem är det som gräver? | grav, mus-nyfiken |
+| 35 | 3:44.4 | 7.7 | Luckan faller. Mullvaden står på en liten hög under moroten och vickar på nosen. Kameran åker nära. Musen ser den | En mullvad! Hej, mullvaden! | prassel-tyg, mullvaden nosar, mus-hej |
+| 36 | 3:52.1 | 5.2 | På "drar" gungar musen, på "knuffar" sträcker mullvaden upp tassarna mot spetsen | Musen drar. Mullvaden knuffar. | – |
+| 37 | 3:57.3 | 5.5 | Ansats, moroten stiger två steg och kommer på "upp" | Dra, dra … upp! | plupp större |
+| 38 | 4:02.7 | 6.7 | Musen sitter med den stora i famnen. Paus 1,2 s före repliken | Oj! En stor, stor morot! | landa-mjuk, mus-fortjust |
+| 38b | 4:09.5 | 4.4 | Moroten knäcks i två bitar på "knäck" | Knäck! Två bitar. | knäck, mus-fortjust |
+| 39 | 4:13.9 | 4.5 | Mullvaden kliver upp på sin hög. Musen räcker fram spetsbiten på "till dig", mullvaden tar den med båda tassarna och nosar | Tack, mullvaden! En bit till dig. | mullvaden nosar |
+| 39b | 4:18.4 | 2.4 | Mullvaden nosar på sin bit och vänder nosen mot musen | – | mullvaden nosar, mus-pratar |
+| 40 | 4:20.8 | 5.7 | Båda knaprar på var sin bit, en tugga per "knapra", blundar på "mums" | Knapra, knapra … mums! | knaper ×2, mums |
+| 40b | 4:26.5 | 3.6 | Musen sänker moroten i famnen och ser på mullvaden. Båda glada | Vad kul det var! | mus-fortjust |
+| 41 | 4:30.1 | 3.8 | Musen tittar på oss | Det är dags att säga hej då. | mus-suck |
+| 42 | 4:33.9 | 4.3 | Molnet guppar, kameran glider, solen blinkar | Hej då, molnet! Hej då, solen! | glimt |
+| 43 | 4:38.2 | 4.8 | Den mellersta moroten studsar. Mullvaden vinkar med en tass, sjunker ner, luckan stängs | Hej då, moroten! Hej då, mullvaden! | mullvadens fnys, prassel-tyg |
+| 44 | 4:43.0 | 4.2 | Kritan glider in och svajar, musen nickar | Hej då, kritan. Tack för hjälpen. | – |
+| 45 | 4:47.2 | 3.1 | Musen vinkar (armen bakom kroppen) | Hej då, musen! | mus-hejda |
+| 46 | 4:50.3 | 4.0 | Musen vinkar klart | Hej då! Vi ses snart! | mus-hejda |
+| 47 | 4:54.2 | 3.0 | Kameran ut, musen först, lådan fälls ihop, pärmen slås igen | – | prassel-tyg, landa-mjuk |
 
 **Vyer:** kameran glider inom odlingslådan (halvbild, nära, "under jorden" = lägre och rakt framifrån med både blast och öppning) och klipper bara till himlen och tillbaka. Lucköppningen visas i **samma** vy båda gångerna, så att barnet känner igen den.
 
@@ -234,7 +240,7 @@ Rad, start och längd i sekunder, ur `storyboard/rader.mjs` (uppmätt röst).
 
 ## Längd
 
-**Version 2: 4:37** (55 rader, 51 repliker). **Version 1, uppmätt 2026-11-30:** Malins 46 filer är **92,2 s**, 23 s kortare än uppskattat. **Animatiken (grind 5): 4:08.** Uppskattningen utan ansatser gav 3:40; `rader.mjs` lägger på ansats före varje rörelse och ett reaktionsslag efter (tiderna där gäller, inte tabellen ovan). Farten på rösten ändras aldrig.
+**Version 4: 4:57** (57 rader, 53 repliker). **Version 3: 4:48** (57 rader, 53 repliker). **Version 2: 4:37** (55 rader, 51 repliker). **Version 1, uppmätt 2026-11-30:** Malins 46 filer är **92,2 s**, 23 s kortare än uppskattat. **Animatiken (grind 5): 4:08.** Uppskattningen utan ansatser gav 3:40; `rader.mjs` lägger på ansats före varje rörelse och ett reaktionsslag efter (tiderna där gäller, inte tabellen ovan). Farten på rösten ändras aldrig.
 
 Tagning 1 (`produktion/ljud-original/roster/068/malin-tagning-1.mp3`, 811 krediter) är delad i 46 filer. 32, 39 och 44 är ur omtagningen `malin-tagning-2-32-39-44.mp3` (54 krediter; en tredje tagning, 54 krediter, används inte): 32 slutade tvärt, 39 och 44 var otydliga. Topp −3 dBFS. Version 2: `malin-tagning-4-spaden.mp3` (135 krediter) och `malin-tagning-5-delar.mp3` (35) ger 03, 10–12, 39 och 47–51; de gamla 03, 10–12 och 39 finns kvar i tagning 1 och 2. `ROST` i `rader.mjs` gäller.
 
@@ -336,16 +342,16 @@ Ord som mäts per tagning med whisper: *frö*, *plopp* (10–12), *hål* (g1–g
 
 - [x] 1 figur, 1 plats, inget platsbyte. 1 ny statist (max 2)
 - [x] Inga djurnamn i repliker eller filnamn
-- [x] Alla 51 repliker har en v4-tagg, ingen `[excited]`
+- [x] Alla 53 repliker har en v4-tagg, ingen `[excited]`
 - [x] Aldrig *"Vad kan det vara?"*, *"Vad säger man?"*, *"Ska vi säga tack?"*, inga utdragna ord, inga *"Kan du hoppa?"*
 - [x] Två teckningar, första är en sak. *"Varsågod"* och *"Tack, kritan!"*
-- [ ] 51 repliker (receptet 45–50)
+- [ ] 53 repliker (receptet 45–50)
 - [x] Frågorna före, allt annat efter handlingen
 - [x] Samma fras tre gånger, två gånger om (så och dra)
 - [x] Inget läskigt: fröna är törstiga och sover, kvällen är blå och inte mörk, mullvaden är snäll och syns
 - [x] Musen ligger när den sover, ingen speglas eller snurrar, raka korta armar
 - [x] Ingen ny musik
-- [ ] **Längden:** 4:37 med spaden och den delade moroten. Över receptets 3:15–4:00 och över `regler.md` (3–4 min)
+- [ ] **Längden:** 4:57 med spaden och den delade moroten. Över receptets 3:15–4:00 och över `regler.md` (3–4 min)
 - [ ] **`regler.md`, 3 nya saker:** fröpåsen, moroten (en ny bild av en befintlig sak) och spaden (kod, Sanna 2026-11-30). Mullvaden är statist. Odlingslådan och luckan är kulisser i kod, men de är det mesta arbetet
 - [ ] **Siluetten** är moroten, men kritans första teckning är fröpåsen. Receptet säger att de ska vara samma sak. Påsen som siluett blir en klump, och moroten finns på påsen
 - [ ] **Molnet får inget eget *"Varsågod"* eller *"Tack"*** (för att hålla nere längden). Tacket kommer i hej då: *"Tack för hjälpen."*
@@ -359,7 +365,7 @@ Ord som mäts per tagning med whisper: *frö*, *plopp* (10–12), *hål* (g1–g
 ## Öppet (förslagen gäller sedan grind 1 tills Sanna säger annat)
 
 1. ~~Luckan~~: **A** (låda, luckan faller ner mot oss), vald av Sanna 2026-11-30.
-2. **Längden:** 4:37 i version 2. Först bort om den ska kortas: 14, 19 och 31 (ca 18 s).
+2. **Längden:** 4:57 i version 4. Först bort om den ska kortas: 14, 19 och 31 (ca 18 s).
 3. ~~Vem får vilken morot~~: de delar den stora (Sanna 2026-11-30: *"share morot with mullvad"*).
 4. **Molnets tack:** lägg till *"Tack för regnet, kritan!"* (ca 4 s) eller låt hej då räcka?
 

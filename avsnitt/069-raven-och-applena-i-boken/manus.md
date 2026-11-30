@@ -12,7 +12,7 @@ Den andra höstboken i **Kritans bok** ([`format/kritans-bok.md`](../../format/k
 | 4 · Ljud | ✅ godkänd av Sanna 2026-11-30 (*"Ja, grind 5"*), med A-förslagen | [`ljud-effekter.md`](ljud-effekter.md), [`ljud/provlyssna-ljud.m4a`](ljud/provlyssna-ljud.m4a) |
 | 5 · Animatik | ✅ godkänd av Sanna 2026-11-30 (*"Ja, grind 6"*), 52 bilder, 3:49,6 | [`storyboard/animatik.mp4`](storyboard/animatik.mp4), [`storyboard/kontaktark.jpg`](storyboard/kontaktark.jpg) |
 | 6a · Stillbilder | ✅ godkänd av Sanna 2026-11-30 (*"Ja, grind 6b"*), omgjord 2026-11-30 efter Sannas synpunkter (fyra olika träd och ny igelkott ur Flow, större moln, räven rullar kärran mellan träden i 14a och 15a i stället för klipp; filmen blir 4 s längre, ca 3:54). Först: en stillbild per rad ur scenen, plus S0 (skaka), S1 (skottkärran), S3 (krattan), S4 (högarna) och löven i rörelse. | [`scener/boken/ark-6a.jpg`](scener/boken/ark-6a.jpg), [`prov/prov-rorelse.mp4`](prov/prov-rorelse.mp4) |
-| 6b · Förhandsvisning | gjord 2026-11-30, väntar på Sanna. 4:00 med prenumerera-kortet. Skogen bakom kullen (variant E), större sol, två träd tätt ihop till vänster, rött träd = `trad-var-3`. Rad 04 siktar lägre så att solen inte skärs. | [`film/forhandsvisning-069.mp4`](film/forhandsvisning-069.mp4) |
+| 6b · Förhandsvisning | gjord 2026-11-30, väntar på Sanna. 4:00 med prenumerera-kortet. Skogen bakom kullen (variant E), större sol, två träd tätt ihop till vänster, rött träd = `trad-var-3`. Rad 04 siktar lägre så att solen inte skärs. Öronen lika och högst ±5°, äpplena 30 % större, rad 20 backad så att öronen syns helt (Sanna 2026-11-30). | [`film/forhandsvisning-069.mp4`](film/forhandsvisning-069.mp4) |
 
 | | |
 |---|---|

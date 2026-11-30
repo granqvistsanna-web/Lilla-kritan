@@ -21,7 +21,12 @@ for (const m of md.matchAll(/^\| ([1-5]) \| `([^`]+)` \| `([^`]+)` \| `([^`]+)` 
 const SAML = { sv: { 'var-ar-kon': 'Var är kon?', 'dar-ar-kon': 'Där är kon!' }, en: { 'var-ar-kon': 'Where is the cow?', 'dar-ar-kon': "There's the cow!" } };
 
 const server = createServer(async (req, res) => {
-  try { res.end(await readFile(join(ROT, decodeURIComponent(new URL(req.url, 'http://x').pathname)))); } catch { res.statusCode = 404; res.end(); }
+  try {
+    const fil = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    // Bildkonturerna importeras som JavaScript-moduler, som kräver rätt MIME-typ.
+    if (/\.m?js$/.test(fil)) res.setHeader('Content-Type', 'text/javascript');
+    res.end(await readFile(join(ROT, fil)));
+  } catch { res.statusCode = 404; res.end(); }
 }).listen(0);
 const port = server.address().port;
 const finns = f => access(join(ROT, f)).then(() => true, () => false);

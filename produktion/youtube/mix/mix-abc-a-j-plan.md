@@ -2,7 +2,7 @@
 
 Önskemål (Sanna 30/11): en mix med ABC-filmerna A–J, **alla outron och liknande bort, fina övergångar**. Ca **42:40**.
 
-**Status 30/11 kväll:** ombyggd med slutrenderingarna av A–J (1080p, vaggande skiss i gissapauserna, E:s och F:s nya sånger, A med `hej-a-2`): `mix-abc-a-j/mix-abc-a-j.mp4`, 42:50, på feedbacksidan (mix-abc-a-j). Klossbytet och miniatyren (tre klossar) är godkända. Förra bygget ligger i `aldre/`. Kvar: Sannas godkännande, lyssna igenom, YouTube-text. Tiderna i tabellen nedan är från första bygget; de som gäller står i `satt-ihop.py`.
+**Status 30/11 kväll:** ombyggd med slutrenderingarna av A–J (1080p, vaggande skiss i gissapauserna, F:s nya sång, A med `hej-a-2`, E med `hej-e` (nya E godkänd 30/11) och I utan "aj"; ljudet sänkt 0,3 dB efteråt så toppen är −1,6): `mix-abc-a-j/mix-abc-a-j.mp4`, 42:51, på feedbacksidan (mix-abc-a-j). Klossbytet och miniatyren (tre klossar) är godkända. Förra bygget ligger i `aldre/`. Kvar: Sannas godkännande, lyssna igenom, YouTube-text. Tiderna i tabellen nedan är från första bygget; de som gäller står i `satt-ihop.py`.
 
 ## Vad som klipps
 
