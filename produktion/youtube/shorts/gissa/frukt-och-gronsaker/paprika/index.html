@@ -3,23 +3,21 @@
 <title>Gissa teckningen – paprika</title>
 <script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
 <script src="/verktyg/kant.js"></script>
-<script>
-// Frukt och grönsaker: en röd paprika. Först en rund röd kropp (en tomat? ett äpple?), sedan skåror som ledtråd,
-// och frågan kommer före det gröna skålformade stjälkfästet och stjälken som avslöjar paprikan. Sist hoppar den ut åt höger.
-// Ljud: svar.m4a och saga.m4a i den här mappen (ElevenLabs), ljudet i assets/ljud/effekter/hopp-mjuk/.
-const { spiral, sick, FARG: F } = gissa;
+<script type="module">
+import { forbered } from '../teckning.js';
+const { R, F, bild, kontur, fyll } = forbered('paprika');
+// Först den rundade röda kroppen; stjälken kommer efter frågan.
 gissa.kor({
-  rost: 2, svar: 'En paprika!', saga: 'Paprikan är röd.', lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'kalyx',
+  rost: 2, svar: 'En paprika!', saga: 'Paprikan är röd.', lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'stjalk',
   en: { svar: 'A bell pepper!', saga: 'The pepper is red.', latText: 'Hop' },
-  liv: { typ: 'ga', ben: [], studs: 22, takt: 2.2, vagga: 4, sek: 4.5 },
+  bild,
+  liv: { typ: 'ga', ben: [], studs: 22, takt: 2.2, vagga: 3, sek: 4.5 },
   streck: [
-    ['kropp', 'M600 768 C540 745 470 745 425 800 C370 865 365 1000 400 1100 C435 1195 510 1240 600 1240 C690 1240 765 1195 800 1100 C835 1000 830 865 775 800 C730 745 660 745 600 768 Z', F.svart, 16, 1.9],
-    ['rod', sick(370, 832, 748, 1242), F.rod, 30, 1.4, 'kropp'],
-    ['glans', spiral(478, 950, 40), '#F4B6B0', 12, 0.4],
-    ['skaror', 'M505 760 C475 900 475 1090 510 1228 M695 760 C725 900 725 1090 690 1228', F.svart, 10, 0.9],
-    ['kalyx', 'M600 762 C570 728 545 716 520 726 C545 752 570 766 600 768 C630 766 655 752 680 726 C655 716 630 728 600 762 Z', F.svart, 12, 0.8],
-    ['kalyxfarg', sick(520, 680, 714, 770, 16), F.gron, 16, 0.45, 'kalyx'],
-    ['stjalk', 'M598 730 C594 695 600 662 616 640 C626 626 646 632 642 650 C634 678 628 706 626 730', F.gron, 18, 0.65],
+    kontur('kropp', 2.0),
+    fyll('rod', 'kropp', F.rod, 1.6),
+    ['skaror', R.pa('M465 455 C350 610 360 940 455 1155 M770 450 C895 600 845 970 760 1165'), '#B82D25', 10, 0.9],
+    kontur('stjalk', 1.0),
+    fyll('gron', 'stjalk', '#4E952F', 0.8),
   ],
 });
 </script>
