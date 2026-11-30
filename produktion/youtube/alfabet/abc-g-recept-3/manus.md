@@ -81,3 +81,5 @@ Prompter och mått: [`rekvisita/groda-abc.md`](../../../../rekvisita/groda-abc.m
 - Inga djurnamn (grisen, grodan, katten), inga utdragna ord, ingen *"Lyssna!"*, inget *"Säg du"*, aldrig *"Vad kan det vara?"*, ingen `[excited]`.
 - *"Vem är det?"* för djuren, *"Vad blir det?"* för glassen.
 - Högst två djur samtidigt. Katten har gått ut innan grodan ritas, och i leken är den bara en kloss.
+
+**Gömleken (Sanna 2026-11-30):** kompisens kloss slutar till vänster (den börjar till höger), inte i mitten som i A–E. Tiderna är oförändrade.

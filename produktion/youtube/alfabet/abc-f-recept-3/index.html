@@ -511,7 +511,8 @@ t = narbild(t + 0.3, { ansikte: 'jatteglad', pose: 'hurra', ljud: 2 });
 const NULEKER = t + 0.3;   // här byts musiken till lekens (Städa-radions slinga)
 let u = sag(NULEKER, 'p-nuleker');
 const VANDSEK = 0.9, BYTSEK = 1.6;   // gömleken långsammare (Sanna 2026-11-25, 2:37): vändningen 0,5 → 0,9 s, varje byte 0,8 → 1,6 s
-[fjaril, fagel, flagga].forEach((s, i) => { const t0 = u + 0.2 + i * 0.8;
+const START = [fjaril, flagga, fagel];   // klossarna från vänster i gömleken: kompisens kloss slutar till höger, inte alltid i mitten (Sanna 2026-11-30)
+START.forEach((s, i) => { const t0 = u + 0.2 + i * 0.8;
   s.kk.push([0, ...RC[i], 0, RS]); s.kpop = s.ksyns = t0; fx(t0, 'duns', 0.45);
   s.pa = [t0 + 0.3, t0 + 1.1]; fx(t0 + 1.0, 'klistra', 0.8); });
 u += 0.2 + 2 * 0.8 + 1.5;
@@ -521,9 +522,9 @@ kamTill(u - 1.0, 960, 655, 1.35, 1.0);   // nära klossarna medan de blandas (li
 // och kameran glider lite mot den. Sedan vänder fjarilens kloss sig först: "Där är den!", och de andra efter.
 fjaril.hopp.push(u - 0.4); u = sag(u - 0.3, 'n-titta-noga-1') + 0.4;
 for (const s of [fjaril, fagel, flagga]) s.vand = [u]; fx(u, 'swoosh', 0.4); u += VANDSEK + 0.6;   // lugnare vändning (Sanna 2026-11-25, 2:37)
-{ const at = { fjaril: 0, fagel: 1, flagga: 2 }, vem = p => [fjaril, fagel, flagga].find(s => at[s.namn] === p);
+{ const at = Object.fromEntries(START.map((s, i) => [s.namn, i])), vem = p => START.find(s => at[s.namn] === p);
   let ts = u;
-  for (const [p, q] of [[0, 1], [1, 2], [1, 2]]) {
+  for (const [p, q] of [[0, 1], [1, 2], [0, 1]]) {
     const over = vem(p), under = vem(q);
     flyttaK(over, ts, [...RC[q], 0], RS, BYTSEK, 265); flyttaK(under, ts, [...RC[p], 0], RS, BYTSEK, 0);   // lyfts rakt upp lite högre än klossen och sätts ner (inte högre: då hamnar den vid bokstavsmärket i zoomen)
     for (const s of [over, under]) s.spinn.push([ts + 0.1, ts + BYTSEK - 0.1]);   // snurrar ett varv medan den flyttar: bilden syns en stund mitt i, så barnet ser vart fjarilen går (Sanna 2026-11-25, 2:37)
@@ -541,8 +542,8 @@ for (const s of [fagel, flagga]) s.vand.push(u - 0.6); fx(u - 0.6, 'swoosh', 0.3
 kamTill(u - 0.2, MURX, 600, 1.3, 1.2);   // till muren
 let klar = u + 1.4;
 const MURTID = [u, 0];   // i muren nickar klossarna fram mot kameran i stället för att hoppa (de har klossar ovanpå sig)
-// Efter blandningen står fageln till vänster, fjarilen i mitten och flaggaet till höger. Fjarilen hoppar upp först (hög båge,
-// landar sist), och de andra glider in under den när den redan är uppe, så att ingen går in i mittenklossen.
+// Efter blandningen: ord 2 till vänster om ord 3, kompisen ytterst till höger. Kompisen hoppar upp först (hög båge,
+// landar sist), och de andra glider in under den när den redan är uppe, så att ingen går in i en annan kloss.
 [[fjaril, 2, 300, 0, 1.3], [flagga, 1, 40, 0.4, 0.8], [fagel, 0, 40, 0.4, 0.8]].forEach(([s, plats, bage, dt, sek]) => { const t0 = u + 0.3 + dt;
   flyttaK(s, t0, MUR[plats], MS, sek, bage); fx(t0, 'swoosh', 0.4); fx(t0 + sek - 0.05, 'duns', 0.35); });
 fjaril.toppT.push([u + 1.6, 1e9]);   // toppT: när klossen står ovanpå en annan (då lyfter den lite när den hoppar)

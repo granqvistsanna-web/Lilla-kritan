@@ -85,3 +85,5 @@ De flyger ikapp, men båda kommer fram samtidigt (*"Båda är framme!"*). Ingen 
 - **2:20** Kritan finns i flaggan, på en gul cirkel (`flagga-abc-krita*`), och ritas också av kritan.
 - **2:40** Fågeln är vänd mot flaggan: den flyger ut åt vänster medan Malin undrar *"Men vart ska de flyga?"* och kommer in vänd åt höger, på startlinjen innan flaggan ritas. Den vänds aldrig i bild.
 - Fjärilens skugga ligger kvar på golvet när den flyger högt, och flaggans skugga under pinnen.
+
+**Gömleken (Sanna 2026-11-30):** kompisens kloss slutar till höger, inte i mitten som i A–E. Tiderna är oförändrade.

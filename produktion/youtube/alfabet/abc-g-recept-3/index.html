@@ -510,7 +510,8 @@ sag(t + 0.9, 'n-mums'); t = narbild(t + 0.4, { ansikte: 'jatteglad', pose: 'hurr
 const NULEKER = t + 0.3;   // här byts musiken till lekens (Städa-radions slinga)
 let u = sag(NULEKER, 'p-nuleker');
 const VANDSEK = 0.9, BYTSEK = 1.6;   // gömleken långsammare (Sanna 2026-11-25, 2:37): vändningen 0,5 → 0,9 s, varje byte 0,8 → 1,6 s
-[gris, groda, glass].forEach((s, i) => { const t0 = u + 0.2 + i * 0.8;
+const START = [glass, groda, gris];   // klossarna från vänster i gömleken: kompisens kloss slutar till vänster, inte alltid i mitten (Sanna 2026-11-30)
+START.forEach((s, i) => { const t0 = u + 0.2 + i * 0.8;
   s.kk.push([0, ...RC[i], 0, RS]); s.kpop = s.ksyns = t0; fx(t0, 'duns', 0.45);
   s.pa = [t0 + 0.3, t0 + 1.1]; fx(t0 + 1.0, 'klistra', 0.8); });
 u += 0.2 + 2 * 0.8 + 1.5;
@@ -520,9 +521,9 @@ kamTill(u - 1.0, 960, 655, 1.35, 1.0);   // nära klossarna medan de blandas (li
 // och kameran glider lite mot den. Sedan vänder elefantens kloss sig först: "Där är den!", och de andra efter.
 gris.hopp.push(u - 0.4); u = sag(u - 0.3, 'n-titta-noga-1') + 0.4;
 for (const s of [gris, groda, glass]) s.vand = [u]; fx(u, 'swoosh', 0.4); u += VANDSEK + 0.6;   // lugnare vändning (Sanna 2026-11-25, 2:37)
-{ const at = { gris: 0, groda: 1, glass: 2 }, vem = p => [gris, groda, glass].find(s => at[s.namn] === p);
+{ const at = Object.fromEntries(START.map((s, i) => [s.namn, i])), vem = p => START.find(s => at[s.namn] === p);
   let ts = u;
-  for (const [p, q] of [[0, 1], [1, 2], [1, 2]]) {
+  for (const [p, q] of [[1, 2], [0, 1], [1, 2]]) {
     const over = vem(p), under = vem(q);
     flyttaK(over, ts, [...RC[q], 0], RS, BYTSEK, 265); flyttaK(under, ts, [...RC[p], 0], RS, BYTSEK, 0);   // lyfts rakt upp lite högre än klossen och sätts ner (inte högre: då hamnar den vid bokstavsmärket i zoomen)
     for (const s of [over, under]) s.spinn.push([ts + 0.1, ts + BYTSEK - 0.1]);   // snurrar ett varv medan den flyttar: bilden syns en stund mitt i, så barnet ser vart elefanten går (Sanna 2026-11-25, 2:37)
@@ -540,8 +541,8 @@ for (const s of [groda, glass]) s.vand.push(u - 0.6); fx(u - 0.6, 'swoosh', 0.3)
 kamTill(u - 0.2, MURX, 600, 1.3, 1.2);   // till muren
 let klar = u + 1.4;
 const MURTID = [u, 0];   // i muren nickar klossarna fram mot kameran i stället för att hoppa (de har klossar ovanpå sig)
-// Efter blandningen står ekorren till vänster, elefanten i mitten och ekollonet till höger. Elefanten hoppar upp först (hög båge,
-// landar sist), och de andra glider in under den när den redan är uppe, så att ingen går in i mittenklossen.
+// Efter blandningen: ord 2 till vänster om ord 3, kompisen ytterst till vänster. Kompisen hoppar upp först (hög båge,
+// landar sist), och de andra glider in under den när den redan är uppe, så att ingen går in i en annan kloss.
 [[gris, 2, 300, 0, 1.3], [glass, 1, 40, 0.4, 0.8], [groda, 0, 40, 0.4, 0.8]].forEach(([s, plats, bage, dt, sek]) => { const t0 = u + 0.3 + dt;
   flyttaK(s, t0, MUR[plats], MS, sek, bage); fx(t0, 'swoosh', 0.4); fx(t0 + sek - 0.05, 'duns', 0.35); });
 gris.toppT.push([u + 1.6, 1e9]);   // toppT: när klossen står ovanpå en annan (då lyfter den lite när den hoppar)

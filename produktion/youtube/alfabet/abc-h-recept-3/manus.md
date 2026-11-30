@@ -81,3 +81,5 @@ Sannas ElevenLabs-fil (Olivia, v4) är sparad som `produktion/ljud-original/rost
 - 3:26 grisens kloss låter noff (förut mjau).
 
 `index.html` ändras för hand från och med nu; `kod/bygg-h.py` skriver över de här ändringarna.
+
+**Gömleken (Sanna 2026-11-30):** kompisens kloss slutar till höger, inte i mitten som i A–E. Tiderna är oförändrade.
