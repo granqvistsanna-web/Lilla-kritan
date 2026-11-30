@@ -14894,5 +14894,55 @@
   "at": 1796042182883,
   "render": "2026-11-30 13:13 (Olivias bokstavsröst inlagd: toner och ljudningsrader)",
   "fixedAt": 1796042744731
+ },
+ "lf7gii4zsjmx2ywm9p": {
+  "ep": "065",
+  "time": "0:09",
+  "sec": 9,
+  "tags": [],
+  "note": "glitch here",
+  "fixed": false,
+  "at": 1796024988349,
+  "render": "2026-11-30 08:32 (Dina ändringar 29/11 + QA 29/11 sammanslagna: fågelmamman, bryggan till hej då, djuren före frågan, kannan, fjärilen, kameraåkningar. Scenen utan prenumerera)"
+ },
+ "12l59i5os5mx2yxzm1": {
+  "ep": "065",
+  "time": "1:13",
+  "sec": 73,
+  "tags": [],
+  "note": "no fold up effect",
+  "fixed": false,
+  "at": 1796025052297,
+  "render": "2026-11-30 08:32 (Dina ändringar 29/11 + QA 29/11 sammanslagna: fågelmamman, bryggan till hej då, djuren före frågan, kannan, fjärilen, kameraåkningar. Scenen utan prenumerera)"
+ },
+ "ersrtizg28mx2z49th": {
+  "ep": "065",
+  "time": "2:36",
+  "sec": 156,
+  "tags": [],
+  "note": "make sun a bit less happy, polish expressions and motin of sun",
+  "fixed": false,
+  "at": 1796025345461,
+  "render": "2026-11-30 08:32 (Dina ändringar 29/11 + QA 29/11 sammanslagna: fågelmamman, bryggan till hej då, djuren före frågan, kannan, fjärilen, kameraåkningar. Scenen utan prenumerera)"
+ },
+ "56lbm7tfepmx2z66pa": {
+  "ep": "065",
+  "time": "3:36",
+  "sec": 216,
+  "tags": [],
+  "note": "more aniticaption, and turn mama bird",
+  "fixed": false,
+  "at": 1796025434734,
+  "render": "2026-11-30 08:32 (Dina ändringar 29/11 + QA 29/11 sammanslagna: fågelmamman, bryggan till hej då, djuren före frågan, kannan, fjärilen, kameraåkningar. Scenen utan prenumerera)"
+ },
+ "3qx7ptr0wymx2z6fv1": {
+  "ep": "065",
+  "time": "3:41",
+  "sec": 221,
+  "tags": [],
+  "note": "numbers on counting",
+  "fixed": false,
+  "at": 1796025446605,
+  "render": "2026-11-30 08:32 (Dina ändringar 29/11 + QA 29/11 sammanslagna: fågelmamman, bryggan till hej då, djuren före frågan, kannan, fjärilen, kameraåkningar. Scenen utan prenumerera)"
  }
 }
