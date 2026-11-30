@@ -14374,9 +14374,10 @@
   "sec": 261,
   "tags": [],
   "note": "make snögiubbe face a bit more cute",
-  "fixed": false,
+  "fixed": true,
   "at": 1795889988615,
-  "render": "2026-11-28 19:11 (Snögubben byggs: stenar, pinnar, kritans morot, levande snögubbe; speglad fågel, siffror 1–3, entré. Förhandsvisning (--snabb), 4:51)"
+  "render": "2026-11-28 19:11 (Snögubben byggs: stenar, pinnar, kritans morot, levande snögubbe; speglad fågel, siffror 1–3, entré. Förhandsvisning (--snabb), 4:51)",
+  "fixedAt": 1796026678992
  },
  "qoyjxfod60mx0qjjoa": {
   "ep": "064",
