@@ -349,3 +349,9 @@ Nya repliker (`rost-omgang5.txt`, filerna 43–50; de gamla 18–21, 23, 37, 38 
 - **Film:** `film/satt-ihop.sh` → `film/avsnitt-055.mp4`: introt *Djuren hittar på!* (3,3 s), scenen i 1080p30 och prenumerera-kortet (6,7 s). Filmtid = scentid + 3,3 s.
 - **Mjukare rörelser** (*"make animal rigs more smooth where you can"*), bara i scenkoden, riggen är orörd: `lage()` tar ett kort vägt medel av ansikte och pose runt varje bildruta (`mjukDel`, bara inom samma bild, så att orden och klippen ligger kvar), blicken går 0,08 s före, öronen och svansen följer efter kroppen i fas (inga fjädrar, inget släp i armarna), förra radens rörelse fortsätter under övergången till nästa rad, vikten flyttas sakta och svansen vilar aldrig helt. Gångens steg följer sträckan. Byter armen till eller från borstposen i ett klipp sveper den inte längre ett varv efter klippet.
 - **Rad 9:** blicken glider mellan de tre borstarna. **Rad 16:** tassen tar borsten på läppen och bär upp den till munnen (rad 20 baklänges); förut svävade den dit och snurrade ett halvt varv framför ansiktet. Borsten ligger med huvudet åt höger där, åt vänster i närbilden i rad 15 (klippet ligger emellan).
+
+## Omgång 10 (2026-11-30): tandborstens väg och läge
+
+- **1:43 (rad 7e):** den lagom borsten flyger i en båge över öronen till tassen (`overHuvudet`, 1,4 s), aldrig framför ansiktet.
+- **2:37 (rad 10–16):** borsten ligger med huvudet åt höger (`EFTER`) hela vägen, samma läge före och efter klippet till rad 16. I rad 10 bär tassen ner den från nosen till läppen (som rad 20), och i rad 15 kommer tuben från vänster, så att den inte når kranen.
+- Bara scentid 90,93–102,33 och 120,70–154,50 är omrenderade och inskarvade vid nyckelbilder; resten är identisk med omgång 9.
