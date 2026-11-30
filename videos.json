@@ -2297,5 +2297,13 @@
   "file": "produktion/youtube/alfabet/abc-i-recept-3/abc-i-recept-3.mp4",
   "status": "granska",
   "name": "Kritans ABC I – Igelkotten bygger en koja"
+ },
+ "ABC-j3": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-j3-1130-1904.mp4",
+  "duration": 250.0,
+  "rendered": "2026-11-30 19:04 (förhandsvisning fram till danssången)",
+  "file": "produktion/youtube/alfabet/abc-j-recept-3/abc-j-recept-3.mp4",
+  "status": "granska",
+  "name": "Kritans ABC J – Jordgubben fryser"
  }
 }
