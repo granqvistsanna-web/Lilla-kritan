@@ -15092,9 +15092,10 @@
   "sec": 71,
   "tags": [],
   "note": "some glitches on leaves",
-  "fixed": false,
+  "fixed": true,
   "at": 1796028910460,
-  "render": "2026-11-30 08:30 (Dina ändringar 29/11 + QA 29/11 sammanslagna: halsduken står hela tiden, lugnare regn fritt runt rävens huvud, ansats och visa före säg. Scenen utan prenumerera, 5:08)"
+  "render": "2026-11-30 08:30 (Dina ändringar 29/11 + QA 29/11 sammanslagna: halsduken står hela tiden, lugnare regn fritt runt rävens huvud, ansats och visa före säg. Scenen utan prenumerera, 5:08)",
+  "fixedAt": 1796056909879
  },
  "e58jowdsgtmx319ijg": {
   "ep": "063",
@@ -15102,9 +15103,10 @@
   "sec": 134,
   "tags": [],
   "note": "remove number of stones",
-  "fixed": false,
+  "fixed": true,
   "at": 1796028949276,
-  "render": "2026-11-30 08:30 (Dina ändringar 29/11 + QA 29/11 sammanslagna: halsduken står hela tiden, lugnare regn fritt runt rävens huvud, ansats och visa före säg. Scenen utan prenumerera, 5:08)"
+  "render": "2026-11-30 08:30 (Dina ändringar 29/11 + QA 29/11 sammanslagna: halsduken står hela tiden, lugnare regn fritt runt rävens huvud, ansats och visa före säg. Scenen utan prenumerera, 5:08)",
+  "fixedAt": 1796056909879
  },
  "dwdggz9nfrmx319qon": {
   "ep": "063",
@@ -15112,9 +15114,10 @@
   "sec": 135,
   "tags": [],
   "note": "lower tree to the left a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1796028959831,
-  "render": "2026-11-30 08:30 (Dina ändringar 29/11 + QA 29/11 sammanslagna: halsduken står hela tiden, lugnare regn fritt runt rävens huvud, ansats och visa före säg. Scenen utan prenumerera, 5:08)"
+  "render": "2026-11-30 08:30 (Dina ändringar 29/11 + QA 29/11 sammanslagna: halsduken står hela tiden, lugnare regn fritt runt rävens huvud, ansats och visa före säg. Scenen utan prenumerera, 5:08)",
+  "fixedAt": 1796056909879
  },
  "m8rxbevylimx31bbv7": {
   "ep": "063",
@@ -15122,9 +15125,10 @@
   "sec": 196,
   "tags": [],
   "note": "improve animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1796029033939,
-  "render": "2026-11-30 08:30 (Dina ändringar 29/11 + QA 29/11 sammanslagna: halsduken står hela tiden, lugnare regn fritt runt rävens huvud, ansats och visa före säg. Scenen utan prenumerera, 5:08)"
+  "render": "2026-11-30 08:30 (Dina ändringar 29/11 + QA 29/11 sammanslagna: halsduken står hela tiden, lugnare regn fritt runt rävens huvud, ansats och visa före säg. Scenen utan prenumerera, 5:08)",
+  "fixedAt": 1796056909879
  },
  "wtwraqcmtsmx31cfrv": {
   "ep": "063",
@@ -15132,8 +15136,9 @@
   "sec": 270,
   "tags": [],
   "note": "ops sun is broken, triple face",
-  "fixed": false,
+  "fixed": true,
   "at": 1796029085658,
-  "render": "2026-11-30 08:30 (Dina ändringar 29/11 + QA 29/11 sammanslagna: halsduken står hela tiden, lugnare regn fritt runt rävens huvud, ansats och visa före säg. Scenen utan prenumerera, 5:08)"
+  "render": "2026-11-30 08:30 (Dina ändringar 29/11 + QA 29/11 sammanslagna: halsduken står hela tiden, lugnare regn fritt runt rävens huvud, ansats och visa före säg. Scenen utan prenumerera, 5:08)",
+  "fixedAt": 1796056909879
  }
 }
