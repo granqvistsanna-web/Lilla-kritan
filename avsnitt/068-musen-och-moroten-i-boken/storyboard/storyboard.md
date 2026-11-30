@@ -50,13 +50,13 @@ Musen är platta kort med riggens poser. Rörelserna, vinkningen och kritans rit
 | [32](frames/32.jpg) | 3:25.7 | 5.4 s | Hål 3, halvnära | *"Dra, dra …"* (3:27.9) | Den sista: tre drag, musen lutar sig mer och mer, inget händer | – |
 | [33](frames/33.jpg) | 3:31.1 | 6.5 s | Hål 3, halvnära | *"Hoppsan! Moroten sitter fast."* (3:33.1) | Tassarna glider, musen dimper ner på rumpan. Paus 1 s, sedan Malin | duns mjukt, mus oj |
 | [34](frames/34.jpg) | 3:37.7 | 6.8 s | Hål 3 och luckan | *"Vem är det som gräver?"* (3:39.9) | Jordklumparna rör sig, en liten jordpuff, luckan skakar till. Musen tittar dit. Gissning 3, 3 s | grav, mus-nyfiken |
-| [35](frames/35.jpg) | 3:44.4 | 7.7 s | Under jorden vid hål 3, sedan nära | *"En mullvad! Hej, mullvaden!"* (3:47.6) | Luckan faller. Mullvaden står på en liten hög under moroten, blinkar, vickar på nosen. Musen ser den | prassel-tyg, mullvaden nosar, mus-hej |
+| [35](frames/35.jpg) | 3:44.4 | 7.7 s | Under jorden vid hål 3, sedan nära | *"En mullvad! Hej, mullvaden!"* (3:47.6) | Luckan faller. Mullvaden står på en liten hög under moroten och vickar på nosen. Kameran åker nära. Musen ser den | prassel-tyg, mullvaden nosar, mus-hej |
 | [36](frames/36.jpg) | 3:52.1 | 5.2 s | Musen ovanför, mullvaden under | *"Musen drar. Mullvaden knuffar."* (3:53.3) | På "drar" gungar musen, på "knuffar" sträcker mullvaden upp tassarna mot spetsen | – |
 | [37](frames/37.jpg) | 3:57.3 | 5.5 s | Musen ovanför, mullvaden under | *"Dra, dra … upp!"* (3:59.9) | Ansats, moroten stiger två steg och kommer på "upp" | plupp större |
 | [38](frames/38.jpg) | 4:02.7 | 6.7 s | Musen, halvnära | *"Oj! En stor, stor morot!"* (4:04.5) | Musen sitter med den stora i famnen. Paus 1,2 s före repliken | landa-mjuk, mus-fortjust |
 | [38b](frames/38b.jpg) | 4:09.5 | 4.4 s | Musen, halvnära | *"Knäck! Två bitar."* (4:10.5) | Moroten knäcks i två bitar på "knäck" | knäck, mus-fortjust |
 | [39](frames/39.jpg) | 4:13.9 | 4.5 s | Musen och mullvaden | *"Tack, mullvaden! En bit till dig."* (4:15.1) | Mullvaden kliver upp på sin hög. Musen räcker fram spetsbiten på "till dig", mullvaden tar den med båda tassarna och nosar | mullvaden nosar |
-| [39b](frames/39b.jpg) | 4:18.4 | 2.4 s | Mullvaden, närbild | – | Mullvaden nosar på sin bit, blinkar och ser på musen | mullvaden nosar, mus-pratar |
+| [39b](frames/39b.jpg) | 4:18.4 | 2.4 s | Mullvaden, närbild | – | Mullvaden nosar på sin bit och vänder nosen mot musen | mullvaden nosar, mus-pratar |
 | [40](frames/40.jpg) | 4:20.8 | 5.7 s | Musen och mullvaden, halvnära | *"Knapra, knapra … mums!"* (4:22.0) | Båda knaprar på var sin bit, en tugga per "knapra", blundar på "mums" | knaper ×2, mums |
 | [40b](frames/40b.jpg) | 4:26.5 | 3.6 s | Musen och mullvaden, halvnära | *"Vad kul det var!"* (4:27.7) | Musen sänker moroten i famnen och ser på mullvaden. Båda glada | mus-fortjust |
 | [41](frames/41.jpg) | 4:30.1 | 3.8 s | Musen, halvnära | *"Det är dags att säga hej då."* (4:30.9) | Musen tittar på oss | mus-suck |

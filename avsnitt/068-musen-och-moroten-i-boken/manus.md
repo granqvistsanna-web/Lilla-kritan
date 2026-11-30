@@ -12,7 +12,7 @@ Vårens andra bok i **Kritans bok** ([`format/kritans-bok.md`](../../format/krit
 | 4 · Ljud | ✅ **godkänd av Sanna 2026-11-30** (*"Ja, A och hämta"*): mullvad A, morotsknaper hämtat (CC0) | [`ljud-effekter.md`](ljud-effekter.md), [`ljud/provlyssna-ljud.m4a`](ljud/provlyssna-ljud.m4a) |
 | 5 · Animatik | ✅ **godkänd av Sanna 2026-11-30** (*"Ja, grind 6a"*): 48 bilder, **4:08** | [`storyboard/animatik.mp4`](storyboard/animatik.mp4), [`storyboard/kontaktark.jpg`](storyboard/kontaktark.jpg), [`storyboard/storyboard.md`](storyboard/storyboard.md) |
 | 6a · Stillbilder | ✅ **godkänd av Sanna 2026-11-30** (*"Ja, grind 6b"*): `scener/stillbilder-6a.jpg`, en bild per rad (*Stillbilderna, grind 6a*) | – |
-| 6b · Förhandsvisning | ⏳ version 4 klar för granskning 2026-11-30: rot, soluppgång, klistermärken, mullvad utan ögon, `film/forhandsvisning-068.mp4`, 4:57 (*Förhandsvisningen, grind 6b*) | – |
+| 6b · Förhandsvisning | ✅ **godkänd av Sanna 2026-11-30** (*"Ja, godkänd"*), version 4: rot, soluppgång, klistermärken, mullvad utan ögon, `film/forhandsvisning-068.mp4`, 4:57 (*Förhandsvisningen, grind 6b*) | – |
 
 ## Kort
 
