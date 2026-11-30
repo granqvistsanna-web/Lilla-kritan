@@ -174,7 +174,7 @@ export const RADER = [
 
   // --- Regnet, stövlarna och vattenpölen ---
   { id: 'r1', d: DR1 + 0.95 + L(50) + 0.8, plats: 'Räven vid svampen, närbild', malin: [[50, DR1 + 0.95]], ljud: [['regn-droppar/regn-droppar-1-stark', DR1 - 0.05, 0.5, { langd: 1.0, fade: 0.4 }], R('3b', DR1 + 0.95 + L(50) + 0.2)],
-    bild: 'En enda stor droppe faller inne i bild (0,95 s), räven tittar upp mot den, den landar på nosen. Räven blinkar till, kisar mot nosen och blir förvånad, inte rädd. Paus 0,95 s utan ord', ljudtext: 'en droppe, rav-gullig-3b', s: { vy: 'droppe', plats: 'svamp' } },
+    bild: 'En enda stor droppe faller uppifrån (0,8 s), räven tittar upp mot den, den landar på nosen. Räven blinkar till och ser förvånad på droppen som dallrar kvar på nosen medan Malin talar, skakar sedan av den och skrattar (Sanna 30/11). Paus 0,95 s utan ord', ljudtext: 'en droppe, rav-gullig-3b', s: { vy: 'droppe', plats: 'svamp' } },
   { id: 'r2', d: 0.6 + L(51) + 1.1, plats: 'Hela uppslaget', malin: [[51, 0.6]], ljud: [['regn/regn-4', 0, 2.4, { langd: 60, fade: 2.5, loop: true, fadeIn: 2.0 }], ['regn-droppar/regn-droppar-1-stark', 0.2, 0.4]],
     bild: 'Himlen och molnen blir grå, ett lugnt regn faller över uppslaget med små ringar där dropparna landar. Räven går tillbaka till mitten i en båge framför lövhögen', ljudtext: 'regn lågt till rad r9', s: { vy: 'uppslag', plats: 'mitt', regn: true } },   // hela uppslaget: räven syns hela vägen tillbaka (i 'bred' gick den ut ur bild)
   { id: 'r3', d: 0.3 + L(52) + SVAR + 0.2, plats: 'Räven, närbild', malin: [[52, 0.3]], ljud: [R('7d', 0.3 + L(52) + 0.2)],

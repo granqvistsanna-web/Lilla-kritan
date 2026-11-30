@@ -36,13 +36,7 @@ const KONTUR = Object.fromEntries(await Promise.all([['lov', 'lov/cut/lov-orange
 const ST_D = RQ + 'stovlar-gula/cut/', ST_PAR_I = await bild(ST_D + 'stovlar-gula-kort-par.png'), ST_FARG_I = await bild(ST_D + 'stovel-gul-kort-farg.png');
 // Samma ansiktsmått och öppna, glada ögon som sommarens sol (062) och vårens sol (065).
 const SOL_I = await bild(P + 'sol-bok.png');
-const SOL_M = (() => { const c = duk(SOL_I.width, SOL_I.height), x = c.getContext('2d'), cx = 433, cy = 434;
-  x.drawImage(SOL_I, 0, 0); x.translate(512, 512); x.scale(1.37, 1.37); x.translate(-cx, -cy);
-  x.fillStyle = 'rgba(244,120,110,0.45)'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * 128, cy + 50, 42, 28, 0, 0, 7); x.fill(); }
-  x.fillStyle = '#3A2414'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * 78, cy - 30, 24, 32, 0, 0, 7); x.fill(); }
-  x.fillStyle = '#FFF'; for (const s of [-1, 1]) { x.beginPath(); x.arc(cx + s * 78 + 8, cy - 42, 9, 0, 7); x.fill(); }
-  x.strokeStyle = '#3A2414'; x.lineWidth = 16; x.lineCap = 'round'; x.beginPath(); x.arc(cx, cy + 22, 62, 0.22 * Math.PI, 0.78 * Math.PI); x.stroke();
-  return tex(trim(c)); })();
+const SOL_M = tex(trim(solAnsikte(SOL_I, 512, 512, 1.37)));   // ansiktet ritas bara här (Sanna 30/11 "triple face": solen fick det två gånger)
 KONTUR.stovlar = await kontur(ST_D + 'stovlar-gula-kort-par-kontur.json');
 const ST_URL = await dataUrl(ST_D + 'stovlar-gula-kort-par.png'), ST_FARG_URL = await dataUrl(ST_D + 'stovel-gul-kort-farg.png'), ST_R = ruta(ST_PAR_I);
 const LOV_URL = await dataUrl(RQ + 'lov/cut/lov-orange.png'), HD_URL = HD_C.toDataURL();
@@ -92,9 +86,9 @@ function solAnsikte(i, cx, cy, k) {
   return c;
 }
 const SOL_POS = [0.26, 0.76], SOL_H = 0.4;
-const SOLEN = pa(tex(trim(solAnsikte(SOL_M.image, 512, 512, 1.37))), SOL_H, SOL_POS[0], SOL_POS[1], 0.01);
+const SOLEN = pa(SOL_M, SOL_H, SOL_POS[0], SOL_POS[1], 0.01);
 SOLEN.visible = false;
-const SKOG = LUFT ? [kort(TRAD, 0.74, -0.86, -0.45, { vaj: 3 }), kort(STEN, 0.08, -0.72, -0.36)]   // Sanna 28/11 "move left tree in more", "in to the right"   // vänster ram och stenarna vid trädens fötter
+const SKOG = LUFT ? [kort(TRAD, 0.74, -0.855, -0.29, { vaj: 3 })]   // 30/11: längre fram = lägre i bild ("lower tree to the left a bit"), stenarna borta ("remove number of stones")   // Sanna 28/11 "move left tree in more", "in to the right"   // vänster ram och stenarna vid trädens fötter
   : [[-1.0, -0.36, 0.5], [-0.8, -0.42, 0.6], [0.88, -0.38, 0.56], [1.02, -0.32, 0.44]].map(([x, z, h]) => kort(GRAN, h, x, z));
 const TRADET = LUFT ? kort(TRAD, 0.92, 0.98, -0.43, { vaj: 1 }) : kort(TRAD, 0.62, 0.42, -0.4, { vaj: 1 });   // större (Sanna 28/11 "make tree larger")
 if (LUFT) { TRADET.m.visible = false; if (TRADET.flik) TRADET.flik.visible = false; }   // trädet vid stubben borta (Sanna 28/11 "remove the tree")
@@ -137,8 +131,8 @@ if (LUFT) (await Promise.all(['rund', 'smal', 'skaft'].map(n => lad(P + `ekollon
 // förgrund (Sanna 28/11 "need more fg assets", som 062:s tuvor): grästuvor och små stenar längs sidans främre del och kanterna,
 // utanför lövhögen, rävens vägar och ekollonen; busken bakom stubben döljer sidans kant till höger. [bild, höjd, x, z]
 const [GRAS, BUSKE] = LUFT ? await Promise.all(['/assets/stiltest-premium/cut/egen/gras.png', P + 'buske-host.png'].map(lad)) : [];
-const FORGRUND = LUFT ? [[GRAS, 0.13, -0.9, 0.42], [GRAS, 0.11, -0.94, -0.02], [GRAS, 0.15, -0.6, 0.5], [STEN, 0.06, -0.44, 0.58],
-  [GRAS, 0.12, 0.26, 0.62], [STEN, 0.05, 0.62, 0.56], [GRAS, 0.13, 0.9, 0.4], [BUSKE, 0.26, 0.96, -0.4]].map(([m, h, x, z]) => kort(m, h, x, z)) : [];   // Sanna 28/11 "a bit less grass, and nothing outside book": allt inom sidan
+const FORGRUND = LUFT ? [[GRAS, 0.13, -0.9, 0.42], [GRAS, 0.11, -0.94, -0.02], [GRAS, 0.15, -0.6, 0.5], 
+  [GRAS, 0.12, 0.26, 0.62], [GRAS, 0.13, 0.9, 0.4], [BUSKE, 0.26, 0.96, -0.4]].map(([m, h, x, z]) => kort(m, h, x, z)) : [];   // Sanna 28/11 "a bit less grass, and nothing outside book": allt inom sidan
 const EKORREN = kort(EKORRE, 0.15 * L85, EK.x - 0.1, EK.z - 0.06, { flik: false });
 // tre löv på marken, stående kort (0,07 platta syntes inte, QA förbättring 1): det röda vid eken, det gula framme till höger (framför högen, inte framför räven), det bruna vid stubben mellan räven och svampen (syns också i helbilden i rad 19)
 // Sanna 28/11 "the leaves on ground need to be more visible": större (0,18 i stället för 0,136), starkare färg (det bruna mörkare mot den
@@ -158,13 +152,13 @@ function lovSkugga(map) {   // mjuk mörk siluett, samma ruta som lovKant + 2 ×
   x.globalCompositeOperation = 'source-in'; x.fillStyle = 'rgba(60,42,12,0.5)'; x.fillRect(0, 0, c.width, c.height); return tex(c);
 }
 const LOVH_MARK = 0.18;
-const MARKLOV = [[LOV_R, -0.42, 0.4, 0.4, 'saturate(1.4) contrast(1.12)'], [LOV_G, -0.03, 0.54, -0.4, 'saturate(1.35) contrast(1.15)'],
-  [LOV_B, -0.21, 0.51, -0.25, 'saturate(1.35) contrast(1.25) brightness(0.86)']].map(([m, x, z, rz, ton]) => {
+const MARKLOV = [[LOV_R, -0.42, 0.4, 0.4, 'saturate(1.1) brightness(0.92)'], [LOV_G, -0.03, 0.54, -0.4, 'saturate(1.2) brightness(0.95)'],
+  [LOV_B, -0.21, 0.51, -0.25, 'saturate(1.2) contrast(1.2) brightness(0.72)']].map(([m, x, z, rz, ton]) => {
   const map = lovKant(m, ton), h = LOVH_MARK * map.image.height / m.image.height, k = kort(map, h, x, z + h / 2, { flik: false });
   k.m.rotation.set(-Math.PI / 2, 0, rz); k.m.position.y = SIDA + 0.0015; k.y = k.m.position.y;
   const sk = lovSkugga(m), hs = h * sk.image.height / map.image.height, ws = hs * sk.image.width / sk.image.height, g = new THREE.PlaneGeometry(ws, hs); g.translate(0, h / 2, 0);
-  const s = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: sk, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 }));
-  s.rotation.copy(k.m.rotation); s.position.set(k.m.position.x + 0.007, SIDA + 0.0009, k.m.position.z + 0.01); s.renderOrder = 1; scen.add(s); k.skugga = s;
+  const s = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: sk, transparent: true, depthWrite: false }));
+  s.rotation.copy(k.m.rotation); s.position.set(k.m.position.x + 0.007, SIDA + 0.0009, k.m.position.z + 0.01); s.renderOrder = 1; scen.add(s); k.skugga = s;   // utan polygonOffset: den drog fram skuggan över lövet, och kanten hoppade varje bildruta (Sanna 30/11 "glitches on leaves")
   return k; });   // ligger platt (Sanna 28/11 "all leaves lay on ground"); mitten i (x, z)
 // Halsduken står mot kameran från teckningen tills den glider till räven. Den ligger aldrig platt (Sanna 29/11).
 const HDPOS = [-0.15, 0.43], HDW = LUFT ? 0.235 : 0.26;   // större teckning (0,2 var för liten för att läsas i bilden)
@@ -292,7 +286,7 @@ function sats(t) {   // [huk 0–1.25, armarna upp 0–1, vick 0–1, i]
 // halsduken: kritan ritar den (rad 10), kortet står upprätt när fyllningen är klar (rad 11, QA 29/11 fynd 2: förut låg det ner och reste sig), glider till halsen (rad 13)
 const HD_KLAR = S('11') + 0.6, HD_UPP = HD_KLAR, HD_GLID = [S('13') + 0.3, S('13') + 1.9], HD_PA = HD_GLID[1];
 // regndelen
-const DROPP_NOS = S('r1') + DR1, DROPP_FALL = 0.95, REGN_T = [S('r2') - 0.1, S('r9') + 0.4];   // droppen faller 0,95 s inne i bild och landar DR1 s in (QA 29/11, fynd 4)
+const DROPP_NOS = S('r1') + DR1, DROPP_FALL = 0.8, DROPP_AV = MAL('r1', 50) + LN(50) - 0.1, REGN_T = [S('r2') - 0.1, S('r9') + 0.4];   // droppen faller 0,8 s uppifrån bildens överkant, ligger kvar på nosen medan Malin säger "på nosen" och skakas av DROPP_AV (Sanna 30/11 "improve animation"), och landar DR1 s in (QA 29/11, fynd 4)
 const SOL_T = [MAL('r9', 61) + 0.7, MAL('r9', 61) + 2.1];   // solen kikar fram efter "Nu slutar regnet." och är nästan uppe på "Titta" (1,59 s in, uppmätt), före "där kommer solen" (QA 29/11, fynd 3)
 const DOPP = DOPP_R7.map(o => S('r7b') + o), PET = S('15b') - 1.0;   // räven doppar foten i pölen (r7) och petar i lövhögen (15) före frågorna (QA 29/11, fynd 5)
 const ST_KLAR = S('r5') + 0.6, M6 = MAL('r6', 56), ST_GLID = [[M6 - 0.45, M6 + 0.72], [M6 + 1.1, M6 + 2.25]], ST_PA = ST_GLID.map(g => g[1]);   // på "på" och "till"
@@ -370,9 +364,14 @@ function raven(t) {
     case '22c': { const a = MAL('22c', 41) + 0.4; f = { ...B('glad'), titt: [10, 6] }; p.rikt = 0.35;
       if (t > a && t < a + 1.6) [f, p] = L.skakaHuvud(f, p, t - a, 1.6, 1.0);   // nej, den ska man inte äta
       const k = mjuk((t - MAL('22c', 42)) / 0.5); f = L.blanda(f, { ...B('kawaii'), titt: [12, 8] }, k); p.luta = (p.luta || 0) - 4 * k; break; }   // lutar sig fram och tittar
-    case 'r1': { const k = DROPP_NOS - r.s; f = L.blanda({ ...B('glad'), titt: [6, 4] }, { ...B('nyfiken'), titt: [0, -14] }, bump(k - 0.5, k - 0.02, tl, 0.15));   // tittar upp mot droppen som faller
-      f = L.blanda(f, { ...B('glad'), sov: 1 }, bump(k - 0.03, k + 0.32, tl, 0.1));   // plitt: blinkar till, sedan förvånad, kisar mot nosen
-      f = L.blanda(f, { ...B('forvanad'), titt: [0, 12] }, bump(k + 0.25, MAL('r1', 50) + LN(50) + 0.3 - r.s, tl, 0.2)); p.strack = 0.015 * bump(k, k + 0.5, tl, 0.1); break; }
+    case 'r1': { const k = DROPP_NOS - r.s, av = DROPP_AV - r.s, w = tl - k;   // ser droppen, sträcker sig mot den; plitt: kniper och sjunker ihop; skelar ner mot pärlan på nosen; skakar av den och skrattar
+      f = L.blanda({ ...B('glad'), titt: [6, 4] }, { ...B('nyfiken'), titt: [0, -15] }, mjuk((tl - k + 0.85) / 0.25));
+      f = L.blanda(f, { ...B('forvanad'), titt: [0, 13] }, mjuk((w - 0.25) / 0.2));
+      f = L.blanda(f, { ...B('glad'), sov: 1 }, Math.max(bump(k - 0.04, k + 0.3, tl, 0.08), bump(av - 0.15, av + 0.3, tl, 0.12)));
+      f = L.blanda(f, { ...B('jatteglad'), titt: [10, 0] }, mjuk((tl - av - 0.3) / 0.25));
+      p.strack = (p.strack || 0) + 0.025 * bump(k - 0.75, k + 0.02, tl, 0.3) - (w > 0 ? 0.05 * Math.exp(-5 * w) * Math.cos(11 * w) : 0); p.bred = (p.bred || 0) + (w > 0 ? 0.03 * Math.exp(-5 * w) * Math.cos(11 * w) : 0);
+      if (w > 0) { const o = 14 * Math.exp(-4 * w) * Math.cos(12 * w); p.oron = [p.oron[0] - o, p.oron[1] + o]; }
+      if (tl > av && tl < av + 0.8) [f, p] = L.skakaHuvud(f, p, tl - av, 0.8, 1.5); break; }
     case 'r2': f = { ...B('nyfiken'), titt: [0, -14] }; break;
     case 'r3': { f = { ...B('nyfiken'), titt: [0, lerp(-14, 0, mjuk((tl - 0.6) / 0.5))] }; [f, p] = nick(f, p, t - SVAR('r3', 52)); break; }
     case 'r3b': { const w = bump(0.3, r.d - GLES - 0.2, tl, 0.3), u = tl / 0.9, v = Math.floor(u) % 2, l = w * Math.sin(Math.PI * (u % 1)) ** 2;   // lyfter en tass i taget, tittar ner på den
@@ -532,6 +531,10 @@ function puff(t) {   // andningspuffen vid nosen (rad 09): ut från nosen, fram 
 const DROPP_M = (() => { const c = duk(96, 160), x = c.getContext('2d'); kritYta(x, 96, 160, '#A9CBE6', '#86B2D6', '#CFE4F4', 0.4);
   x.globalCompositeOperation = 'destination-in'; x.beginPath(); x.moveTo(48, 6); x.bezierCurveTo(58, 50, 90, 78, 90, 112); x.arc(48, 112, 42, 0, Math.PI); x.bezierCurveTo(6, 78, 38, 50, 48, 6); x.fill();
   x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(255,255,255,0.85)'; x.beginPath(); x.ellipse(34, 108, 8, 16, 0.2, 0, 7); x.fill(); return tex(c); })();
+// pärlan: droppen när den ligger på nosen, rund i samma krita
+const PARL_M = (() => { const c = duk(128, 128), x = c.getContext('2d'); kritYta(x, 128, 128, '#A9CBE6', '#86B2D6', '#CFE4F4', 0.4);
+  x.globalCompositeOperation = 'destination-in'; x.beginPath(); x.arc(64, 64, 58, 0, 7); x.fill();
+  x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(255,255,255,0.85)'; x.beginPath(); x.ellipse(44, 44, 11, 17, 0.6, 0, 7); x.fill(); return tex(c); })();
 const droppMat = () => new THREE.MeshBasicMaterial({ map: DROPP_M, transparent: true, alphaTest: 0.35, opacity: 1 });
 const NREGN = 32, REGNET = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.011, 0.0185), droppMat(), NREGN);
 REGNET.customDepthMaterial = djup(DROPP_M); REGNET.frustumCulled = false; scen.add(REGNET);
@@ -555,6 +558,7 @@ const mat2 = map => new THREE.MeshLambertMaterial({ map, transparent: true, dept
 const POLEN = polMesh(polC(false), 0), POLSOL = polMesh(polC(true), 0.0003);
 // enstaka droppar: den på nosen, stänket ur pölen, dropparna från tassarna
 const dropp1 = () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.015, 0.025), droppMat()); m.customDepthMaterial = djup(DROPP_M); m.visible = false; scen.add(m); return m; };
+const PARLAN = dropp1(); PARLAN.geometry = new THREE.PlaneGeometry(0.023, 0.023); PARLAN.material.map = PARL_M;
 const NOSDROPP = dropp1(), NOSSTANK = [0, 1, 2].map(dropp1), STANK = Array.from({ length: 16 }, dropp1);
 const FARG = { moln: ['#FFFFFF', '#C3CAD1'], ljus: ['#FFE8CC', '#DCE6EE'] }, C0 = new THREE.Color();
 const tona = (c, [a, b], k) => c.set(a).lerp(C0.set(b), k);
@@ -589,18 +593,20 @@ function regnet(t) {
   STANK.forEach((m, i) => { m.visible = pl != null; if (pl == null) return; const u = k01((t - pl + 0.02) / (0.55 + 0.25 * slump(i, 9))), sid = i % 2 ? 1 : -1, v = 0.25 + 0.75 * slump(i, 10);
     m.visible = u < 1; m.position.set(POL.x + sid * (0.05 + 0.15 * v * u), SIDA + 0.01 + (0.07 + 0.09 * slump(i, 11)) * Math.sin(Math.PI * u), POL.z + 0.03 + 0.07 * (slump(i, 12) - 0.3) * u); m.scale.setScalar(0.8 + 0.5 * slump(i, 13)); m.rotation.z = -sid * lerp(0.9, 2.4, u); });
   // droppen på nosen
-  // QA 29/11 fynd 4: faller DROPP_FALL s inne i bild (startar 0,15 över nosen, under bildens överkant i vyn 'droppe'), som ett fall som tar fart;
-  // stänket går åt sidorna under nosen, inte upp mot ögonen
-  { const n = fig2varld(NOS), u = (t - DROPP_NOS + DROPP_FALL) / DROPP_FALL; NOSDROPP.visible = u > 0 && u < 1; NOSDROPP.position.set(n.x, n.y + 0.008 + 0.15 * (1 - k01(u) ** 2), n.z + 0.012); NOSDROPP.scale.setScalar(1.5);
-    NOSDROPP.material.opacity = mjuk(u / 0.12);
-    // på nosen: plattas till och tonar bort (inga stänk över ansiktet, de såg ut som tårar)
-    const w = (t - DROPP_NOS) / 0.4; if (w >= 0 && w < 1) { NOSDROPP.visible = true; NOSDROPP.position.set(n.x, n.y + 0.006 - 0.004 * w, n.z + 0.012); NOSDROPP.scale.set(1.5 * (1 + 0.6 * w), 1.5 * (1 - 0.55 * w), 1); NOSDROPP.material.opacity = 1 - mjuk((w - 0.4) / 0.6); }
-    else NOSDROPP.scale.setScalar(1.5);
-    NOSSTANK.forEach(m => { m.visible = false; }); }
+  // faller uppifrån bildens överkant med fart och sträcks ut, trycks ihop till en rund pärla som dallrar på nosen, ligger kvar medan Malin
+  // säger "på nosen", dallrar i skakningen och flyger av åt sidan i en båge med två små droppar. Inga stänk över ansiktet (såg ut som tårar)
+  { const n = fig2varld(NOS), u = k01((t - DROPP_NOS + DROPP_FALL) / DROPP_FALL), w = t - DROPP_NOS, av = (t - DROPP_AV - 0.22) / 0.5;
+    NOSDROPP.visible = u > 0 && w < 0; NOSDROPP.material.opacity = 1;
+    NOSDROPP.position.set(n.x, n.y + 0.018 + 0.2 * (1 - u ** 2), n.z + 0.012); NOSDROPP.scale.set(1.6 * (1 - 0.15 * u), 1.6 * (1 + 0.3 * u), 1);
+    PARLAN.visible = w >= 0 && av < 1; PARLAN.material.opacity = 1 - mjuk((av - 0.75) / 0.25);
+    const dall = 0.45 * Math.exp(-4.5 * w) * Math.cos(17 * w) + 0.05 * Math.sin(5 * w) + 0.16 * bump(DROPP_AV - 0.1, DROPP_AV + 0.25, t, 0.1) * Math.sin(26 * t), f = Math.max(0, av);
+    PARLAN.scale.set(1 + dall, 1 - dall * 0.8, 1); PARLAN.position.set(n.x + 0.24 * f, n.y + 0.004 - 0.008 * dall + 0.012 * Math.sin(Math.PI * Math.min(1, f * 1.6)) - 0.11 * f * f, n.z + 0.012 + 0.02 * f);
+    NOSSTANK.forEach((m, i) => { const q = (av - 0.06 * (i + 1)) / 0.9; m.visible = i < 2 && q > 0 && q < 1; m.material.opacity = 1 - mjuk((q - 0.7) / 0.3); m.scale.setScalar(0.55 - 0.12 * i); m.rotation.z = -1.1 - 1.2 * q;
+      m.position.set(n.x + (0.03 + (0.17 - 0.04 * i) * q) , n.y + (0.008 - 0.012 * i) * Math.sin(Math.PI * q) - 0.07 * q * q, n.z + 0.013); }); }
   // himlen och ljuset
   GRAHIMMEL.visible = g > 0.005; GRAHIMMEL.material.opacity = 0.95 * g; MOLNEN.forEach(o => tona(o.m.material.color, FARG.moln, g));
   LJUSET.hemi.intensity = 2.2 * (1 - 0.14 * g); LJUSET.ljus.intensity = 2.2 * (1 - 0.3 * g); tona(LJUSET.ljus.color, FARG.ljus, g);
-  const su = mjuk((t - SOL_T[0]) / (SOL_T[1] - SOL_T[0])); SOLEN.visible = su > 0; SOLEN.position.z = lerp(SOL_POS[1] - 0.42, SOL_POS[1], su); SOLEN.rotation.y = 0.12 * Math.sin(t * 0.5);   // går upp bakom kullarna
+  const su = mjuk((t - SOL_T[0]) / (SOL_T[1] - SOL_T[0])); SOLEN.visible = su > 0; SOLEN.position.z = lerp(SOL_POS[1] - 0.42, SOL_POS[1], su); SOLEN.rotation.z = 0.06 * Math.sin(t * 0.9);   // gungar i sitt eget plan: vridningen runt y stack in vänsterkanten i himlen (Sanna 30/11)   // går upp bakom kullarna
   // stövlarna: står där kritan ritade dem, glider en i taget i en låg båge till foten och sitter sedan på riggen
   ST_HALV.forEach((K, i) => { const [a, b] = ST_GLID[i]; K.m.visible = t >= ST_KLAR - 0.05 && t < b; K.flik.visible = K.m.visible && t < a; K.m.castShadow = t < a;
     const u = mjuk((t - a) / (b - a)), bx = ST_BEN[i] + (i ? 1 : -1) * ST_B * (0.5 - ST_SKAFT), mal = fig2varld([bx, ST_SULA]), s = lerp(1, ST_B * ENHET / (K.w * 1096 / 1165), u);
