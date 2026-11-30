@@ -14406,8 +14406,9 @@
   "sec": 71,
   "tags": [],
   "note": "not laying down",
-  "fixed": false,
+  "fixed": true,
   "at": 1795939987620,
-  "render": "2026-11-29 09:05 (Sex justeringar 29/11: liggande halsduk, mjuk rävskugga, lövlandning, fri glad ekorrmin, glesare långsammare regn och samma solansikte som sommar och vår. Nya regntagningen och rena ögon kvar. Scenen är 5:11.)"
+  "render": "2026-11-29 09:05 (Sex justeringar 29/11: liggande halsduk, mjuk rävskugga, lövlandning, fri glad ekorrmin, glesare långsammare regn och samma solansikte som sommar och vår. Nya regntagningen och rena ögon kvar. Scenen är 5:11.)",
+  "fixedAt": 1796023854440
  }
 }
