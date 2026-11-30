@@ -65,3 +65,15 @@ Sannas regel *inget går genom något* gäller hela rundan. Kontrollerat med tä
 - **Muggkortet** har samma självlysning som figurkortet, så att färgen inte skiftar i bytet.
 - **Himlen:** `frost()` i 064:s `kod/vinter.js` klipps till urklippets alfa (grått hörn bakom backen borta).
 - Mätt i `prov/qa-runda5.json`.
+
+## Runda 6 – scenen som 064 plus backe (2026-11-30, stillbilderna godkända av Sanna)
+
+Sannas riktning: samma vinter som 064 med en backe, högre sol, inga träd på backen, granar bakom den, en stig genom snön, bättre grepp om muggen.
+
+- **Backen** (`kod/pulkabacke.js`): papper i stället för snöhög. Ett böjt snöark att åka på, en klippt kulle fram med vit kant. Höjd 0,45, åksidan ca 35 % längre än i rundans första version, platt krön, bulan bara 0,008.
+- **Uppslaget:** 064:s mark, ljus och skuggfärg. Kullarna högre, 064:s stora granar på snön bakom backen och till höger. De tolv små granarna på åsen är borta. Solen högt, lägre kameror utan bokkant i åket.
+- **Pulkan** ritas vågrätt i luften till höger om granarna och flyger på rad 12 i en båge ner till krönet, där den landar i backens vinkel (`pulkaLuft()`).
+- **Stigen** ritas i markens egen bild (`stig()`).
+- **Fikat:** vantarna skakas av på rad 51 och faller ner på pulkans säte (`vantarAv()`), där de ligger kvar till slutet. Muggen är 0,062 hög och hålls framför bröstet med bara tassar; armarna är riggens målade armar (`.fika-arm`), tassen på muggens sida.
+- **Stenen** till höger är dubbelt så stor (0,14).
+- **Inte granskat:** rörelsen i bilderna mellan stillbilderna, och ingen ny film är renderad.
