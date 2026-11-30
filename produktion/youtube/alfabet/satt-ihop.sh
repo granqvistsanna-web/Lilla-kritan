@@ -17,10 +17,12 @@ K=$(ffprobe -v error -select_streams v -skip_frame nokey -show_entries frame=pts
 FORE=$(ls "$M"/*.mp4); node $R "$M" $SNABB --fran "$K" >/dev/null 2>&1
 BIT=$(ls -t "$M"/"$N"-"${K%%.*}"*.mp4 | head -1); grep -qxF "$BIT" <<<"$FORE" && { echo "ingen ny bit renderad"; exit 1; }
 node $R "$M" --bara-ljud >/dev/null   # biten kan ha skrivit över ljudspåret
-V="-c:v libx264 $KOD -pix_fmt yuvj420p -bsf:v h264_mp4toannexb"
+PF=$(pr pix_fmt "$FILM"); OMR=pc; [ "$PF" = yuv420p ] && OMR=tv   # molnets film är yuv420p (tv), den lokala yuvj420p (pc): biten och kortet följer filmen
+V="-c:v libx264 $KOD -pix_fmt $PF -color_range $OMR -bsf:v h264_mp4toannexb"
 ffmpeg -v error -i "$FILM" -an -c:v copy -bsf:v h264_mp4toannexb -frames:v "$(python3 -c "print(round($K*${FPS}))")" -f mpegts "$T/1.ts"
-ffmpeg -v error -i "$BIT" -an -c:v copy -bsf:v h264_mp4toannexb -f mpegts "$T/2.ts"
-ffmpeg -v error -i "$KORT" -an -vf "fps=$FPS,scale=$B:$H" $V -f mpegts "$T/3.ts"
+if [ "$(pr pix_fmt "$BIT")" = "$PF" ]; then ffmpeg -v error -i "$BIT" -an -c:v copy -bsf:v h264_mp4toannexb -f mpegts "$T/2.ts"
+else ffmpeg -v error -i "$BIT" -an -vf "scale=out_range=$OMR,format=$PF" ${V/-crf 18/-crf 15} -f mpegts "$T/2.ts"; fi
+ffmpeg -v error -i "$KORT" -an -vf "fps=$FPS,scale=$B:$H:out_range=$OMR,format=$PF" $V -f mpegts "$T/3.ts"
 fi
 lufs() { ffmpeg -hide_banner -nostats -i "$1" -af ebur128 -f null - 2>&1 | awk '/^ +I:/{print $2}'; }
 # scenen lyfts till −15 LUFS, topp under −1,5 dB (receptet); limitern tar lite nivå, så lyftet räknas om två gånger. Kortet behåller sin nivå.
