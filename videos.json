@@ -2346,5 +2346,13 @@
   "file": "produktion/youtube/mix/mix-abc-a-j/mix-abc-a-j.mp4",
   "status": "granska",
   "name": "ABC-mixen A–J"
+ },
+ "mix-7": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/mix-7-1201-0027.mp4",
+  "duration": 2348.2,
+  "rendered": "2026-12-01 00:30 (slutfilm 1/12, 39:08, tretton Gissa med päron, majs, paprika och broccoli)",
+  "file": "produktion/youtube/mix/mix-7/mix-7.mp4",
+  "status": "granska",
+  "name": "Mix 7: vår och sommar"
  }
 }
