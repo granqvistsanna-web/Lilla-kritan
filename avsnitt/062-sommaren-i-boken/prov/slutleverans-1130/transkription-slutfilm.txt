@@ -1,0 +1,102 @@
+## bit-00.wav
+
+[00:00:00.000 --> 00:00:01.840]   Titta! En bok!
+[00:00:02.720 --> 00:00:04.840]   Oj! Det är sommar i boken!
+[00:00:05.520 --> 00:00:08.360]   Himlen är blå, men var är solen?
+[00:00:09.260 --> 00:00:11.000]   Kritan ritar...
+[00:00:11.600 --> 00:00:13.040]   Hmm, vad blir det nu?
+[00:00:17.200 --> 00:00:18.900]   Oj! En sol!
+[00:00:22.980 --> 00:00:25.040]   Hej, grodan! Hej, hej!
+[00:00:25.320 --> 00:00:25.880]   Hej!
+[00:00:26.820 --> 00:00:28.300]   Hur är det, grodan?
+[00:00:28.300 --> 00:00:29.580]   Quack, quack.
+
+
+## bit-01.wav
+
+[00:00:00.000 --> 00:00:01.900]   Jasså, du tycker om sommaren.
+[00:00:04.080 --> 00:00:05.900]   Grodan solar sig.
+[00:00:07.920 --> 00:00:09.700]   Så skönt.
+[00:00:12.180 --> 00:00:15.080]   Oj då, grodan svettas.
+[00:00:17.420 --> 00:00:19.680]   Blev det lite för varmt i solen?
+[00:00:20.000 --> 00:00:20.560]   Kvart?
+[00:00:21.600 --> 00:00:24.140]   Det vore skönt med något svalkande.
+[00:00:25.980 --> 00:00:28.240]   Titta, krytan ritar något.
+
+
+## bit-02.wav
+
+[00:00:00.000 --> 00:00:05.040]   En glass! Varsågod, grodan!
+[00:00:05.380 --> 00:00:06.360]   Tack, kvack!
+[00:00:07.140 --> 00:00:08.480]   Tack, kritan!
+[00:00:10.960 --> 00:00:13.840]   Grodan smakar på glassen. Mums!
+[00:00:15.300 --> 00:00:17.320]   Är glassen kall och god?
+[00:00:19.520 --> 00:00:21.680]   Kall glass när det är varmt.
+[00:00:23.600 --> 00:00:25.880]   Oj! Glass på näsan!
+[00:00:28.880 --> 00:00:29.720]   Hoppsan!
+
+
+## bit-03.wav
+
+[00:00:00.000 --> 00:00:08.440]   Nu är glassen slut. Det är fortfarande varmt.
+[00:00:12.200 --> 00:00:14.080]   Ska du svalka dig i dammen?
+[00:00:15.300 --> 00:00:16.840]   Ja, bra idé!
+[00:00:20.660 --> 00:00:22.060]   Hopp! Plask!
+[00:00:24.140 --> 00:00:25.920]   Ah, vad skönt!
+[00:00:28.140 --> 00:00:29.740]   Grodan gadar!
+
+
+## bit-04.wav
+
+[00:00:00.000 --> 00:00:04.320]   Är vattnet svalt, Grodan?
+[00:00:05.840 --> 00:00:07.460]   Plask, plask, plask!
+[00:00:09.240 --> 00:00:11.060]   Nu är du sval och glad.
+[00:00:13.300 --> 00:00:15.120]   Vad mer finns på sommaren?
+[00:00:15.440 --> 00:00:16.020]   Kvak.
+[00:00:17.660 --> 00:00:18.780]   Ser du några blommor?
+[00:00:22.640 --> 00:00:24.300]   Ja, där är blommorna.
+[00:00:26.140 --> 00:00:27.560]   En röd blomma.
+[00:00:28.320 --> 00:00:29.260]   En gul blomma.
+
+
+## bit-05.wav
+
+[00:00:00.000 --> 00:00:02.360]   Och en lila. Och en rosa.
+[00:00:04.920 --> 00:00:05.960]   Vad fina!
+[00:00:09.000 --> 00:00:10.440]   Vad gott de luktar!
+[00:00:13.120 --> 00:00:14.800]   Vilken är din favorit, Grodan?
+[00:00:16.680 --> 00:00:18.800]   Den gula? Ja, den är fin.
+[00:00:20.160 --> 00:00:22.360]   Jag tycker alla är lika fina, faktiskt.
+[00:00:26.760 --> 00:00:30.000]   Och sand! Titta! En hink och en spade!
+
+
+## bit-06.wav
+
+[00:00:00.000 --> 00:00:08.680]   Ska du bygga ett sandslott, Grodan?
+[00:00:09.760 --> 00:00:11.680]   Ja, vad kul!
+[00:00:13.980 --> 00:00:16.320]   Grodan fyller hinken med sand.
+[00:00:18.940 --> 00:00:21.600]   Vänd på hinken och lyft!
+[00:00:23.600 --> 00:00:25.040]   Ett torn!
+
+
+## bit-07.wav
+
+[00:00:00.000 --> 00:00:02.440]   En gång till och lyft!
+[00:00:04.800 --> 00:00:06.280]   Ett, tvåtorn!
+[00:00:11.360 --> 00:00:13.440]   Titta, ett sandslott!
+[00:00:16.540 --> 00:00:18.880]   Var det en fin sommardag, Grodan?
+[00:00:23.200 --> 00:00:26.080]   Vad sa du, Grodan? Vill du vila nu?
+[00:00:27.600 --> 00:00:30.020]   Ja, det har varit en lång dag.
+
+
+## bit-08.wav
+
+[00:00:00.000 --> 00:00:02.000]   Bra idé!
+[00:00:03.000 --> 00:00:06.000]   Ha det så bra, Grodan! Sov gott!
+[00:00:07.000 --> 00:00:10.000]   Hejdå, Grodan! Hejdå, solen!
+[00:00:10.000 --> 00:00:12.000]   Hejdå!
+[00:00:12.000 --> 00:00:15.000]   Hejdå, blommorna!
+[00:00:15.000 --> 00:00:18.000]   Hejdå, sandslottet!
+[00:00:18.000 --> 00:00:21.000]   Hejdå, dammen!
+[00:00:21.000 --> 00:00:24.000]   Hejdå! Vi ses snart!
+[00:00:24.000 --> 00:00:26.000]   Hejdå!

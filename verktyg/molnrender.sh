@@ -55,7 +55,10 @@ if [ "$UT" = "$STD" ]; then
   LJUD=(); for f in "${FLAGGOR[@]+"${FLAGGOR[@]}"}"; do [ "$f" = --snabb ] || LJUD+=("$f"); done
   WAV=$(node "$R" "$SCEN" "${LJUD[@]+"${LJUD[@]}"}" --bara-ljud | grep '\.wav$' | tail -1 || true)
   if [ -n "$WAV" ] && [ -f "$WAV" ]; then
-    ffmpeg -loglevel error -y -i "$TMP/film.mp4" -i "$WAV" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "$TMP/med-ljud.mp4"
+    # -shortest tappade fyra slutrutor i 062 trots rätt wav-längd. Bildens längd styr;
+    # hela molnets bildström ska följa med även när ljudet är någon millisekund kortare.
+    VLANGD=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$TMP/film.mp4")
+    ffmpeg -loglevel error -y -i "$TMP/film.mp4" -i "$WAV" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -t "$VLANGD" -movflags +faststart "$TMP/med-ljud.mp4"
     FILM="$TMP/med-ljud.mp4" ANM="med ljud"
   else echo "varning: ingen effekt-wav, filmen blir utan ljud"; fi
 fi

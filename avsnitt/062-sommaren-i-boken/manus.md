@@ -1,4 +1,16 @@
-# Avsnitt 062 – Sommaren i boken (plan)
+# Avsnitt 062 – Sommaren i boken
+
+## Senaste status – 2026-11-30
+
+| Del | Status och fil |
+|---|---|
+| Slutfilm | Klar: `film/avsnitt-062.mp4`, 4:30, 1920×1080, 30 bilder/s. Senaste QA:n från 29/11 ingår. |
+| Musik och form | Gemensam bokmusik i intro och outro, sänkt under Malin. Boken är öppning och avslut; inget prenumerera-kort. |
+| Slutkontroll | Godkänd: alla 8 091 bildrutor, ljud, repliker, gisspauser och kontaktark. [Kontrollrapport](qa-2026-11-30.md). |
+| YouTube och undertexter | [YouTube-text](youtube.md), `film/avsnitt-062.sv.srt` (61 repliker). |
+| Miniatyr | `thumbnail/miniatyr-bok.png`, 1280×720: Kritans bok – Sommar, grodan med glassen. |
+
+## Produktionshistorik
 
 **Status:** ✅ grind 1 (manus) godkänd av Sanna 2026-11-27 (*"Ja, godkänt"*), med förslagen under Öppet som de står (egen serie med boken som intro, boken stängs i slutet, grodans rigg på kortet, kritan ritar solen). ✅ Grind 2 (rekvisita) godkänd 2026-11-27 (*"Ja, grind 3"*): `rekvisita/sol-gul.md` och `rekvisita/glass-rosa.md`, utklipp med tunnad kant (ca 1 %) och kritans konturer i `assets/rekvisita/sol-gul/` och `assets/rekvisita/glass-rosa/`. Grind 3 (rösten) klar för granskning 2026-11-27: Sannas tagning 1 (`produktion/ljud-original/roster/062/malin-tagning-1.mp3`, med hennes ändringar: *"Ha ha, hoppsan!"*, *"Ja, bra idé!"*, ett plask, barnet letar efter blommorna i stället för bladet) delad i 39 filer i `assets/ljud/roster/sommaren-i-boken/`, −3 dBFS, längderna under replikblocket. Första avsnittet i **Kritans bok**: bilderboken (`format/bilderbok.md`, skillen `bilderbok`) berättad i pop-up-boken i three.js (`produktion/three-rum/popupbok/`, prov 2 committat 2026-11-27 som a9549e55). Ingen sång. Malin pratar med grodan, och grodan svarar med kvak, ögon och små hopp. ✅ Grind 3 (rösten) godkänd 2026-11-27. ✅ Grind 4 (ljuden) klar 2026-11-27: bara befintliga ljud, grodans val per uppslag i `ljud-effekter.md`. Grind 5 (animatik) klar för granskning 2026-11-27: `storyboard/` (34 stillbilder i three.js-boken, `animatik.mp4` 2:16,5 med Malin, grodan och effekterna). Grodan är det platta kortet i stillbilderna, riggen kommer i scenen. ✅ Grind 5 godkänd 2026-11-27 (*"Ja, grind 6"*). Grind 6 (förhandsvisning) klar för granskning 2026-11-27: `scener/boken/` (`boken.js`, `boken.mp4` med `--snabb`, 2:15,5), grodans v2-rigg på kortet, kritan via `verktyg/kritan-ritar.js`. Ändringar mot manuset: glassen når nosen när grodan slickar (rad 12, armarna är för korta för en droppe uppifrån), korten fälls ner med grodan först (det som reste sig sist ligger underst), blommorna syns mer bakom busken (Sanna 27/11). Nya grodljud görs i ElevenLabs i en egen session.
 

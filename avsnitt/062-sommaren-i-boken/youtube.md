@@ -31,7 +31,7 @@ En tecknad bilderbok i vaxkrita för små barn, ungefär 1–4 år. Berättaren 
 3:34 Ett, två torn – ett sandslott!
 3:47 Var det en fin sommardag?
 4:02 Sov gott, grodan
-4:21 Hej då! Boken stängs
+4:18 Hej då! Boken stängs
 
 Kritans bok är små berättelser i en uppfällbar bok. Lilla Kritan är tecknade sånger och berättelser i vaxkrita för små barn: en sak i taget och mycket upprepning.
 

@@ -1,0 +1,13 @@
+avsnitt-062 längd 269.700000   I: -14.5 LUFS  Peak: -1.8 dBFS
+ svart:
+ fryst >3s:
+ tyst >3s:
+ färgomfång:
+ boil kod (1 filer):
+ krita kod:
+ röst rader scener/boken/rader.json:
+ röst filer scener/boken/rader.json:
+ boil film (median 0.4 px/s, gräns 4.0):
+ röst tvärt vid klipp (20 klipp):
+ kontaktark: avsnitt/062-sommaren-i-boken/prov/slutleverans-1130/avsnitt-062-qa.jpg
+ titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)
