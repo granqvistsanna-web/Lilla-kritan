@@ -1,63 +1,108 @@
-# Mix 6 – plan (2026-11-28)
+# Mix 6 – plan (2026-11-28, omgjord 2026-11-30)
 
-Önskemål (Sanna 28/11): Orangea och Gröna sången, de nya *Djuren hittar på!*, tandläkaren, pussel, Gissa teckningen, årstidsböckerna. **Ingen Tittut alls.** Bara ett intro (mixintrot) och ett outro (prenumerera-kortet + outrot); avsnittens egna intron och outron klipps bort som i Mix 5.
+**Önskemål (Sanna 30/11):** en ny mix med **pussel**, **Gissa teckningen**, **Djuren hittar på!** och **Kritans bok**. Alla intron och outron bort, så att mixen bara har **ett intro och ett outro**, men **böckernas öppningar är kvar**. **Fina kritövergångar** mellan delarna.
 
-Ca **67 min**. Mix 5 var 68:32, så det är samma längd. Med 055 och 059 när de är klara blir den ca 75 min.
+Från 28/11 gäller fortfarande: ingen Tittut alls, sex nya pussel, inget från Skogen i Gissa. **Ändrat:** sångerna 006 och 014 är borta, eftersom de inte är med i listan 30/11. 055, 059 och 066 är nya i listan.
 
-| Del | Fil | Längd |
+Ca **74 min** (Mix 5 är 68:47), inte byggd än.
+
+## Delarna
+
+Längden är scenens längd i repot 30/11, före klippningen nedan.
+
+| Serie | Del | Längd | Läge |
+|---|---|---|---|
+| Djuren hittar på! | 049 Kaninen går till tandläkaren | 4:22 | offentlig |
+| | 052 Zebran klär på sig | 3:52 | offentlig |
+| | 053 Leoparden städar | 3:28 | offentlig, ny film 28/11 |
+| | 054 Lammet badar | 4:10 | offentlig, ny film 28/11 |
+| | 055 Räven borstar tänderna | 3:29 | offentlig |
+| | 056 Räven går och lägger sig | 3:12 | offentlig |
+| | 057 Katten tvättar händerna | 3:50 | offentlig |
+| | 058 Pandan leker ute | ca 4:50 | **väntar:** Sannas godkännande, sedan slutrendering (scenen är 15 bilder/s nu) |
+| | 059 Räven plockar blåbär | 3:08 | offentlig |
+| | 060 Kaninen går på pottan | 3:54 | offentlig |
+| | 061 Tvättbjörnen bygger i sanden | 3:35 | ny film 30/11, inte publicerad |
+| Kritans bok | 062 Sommaren i boken | 4:30 | **kontrollera:** godkänd scen och ny `satt-ihop.sh` 30/11, men filmen är från 29/11 |
+| | 063 Hösten i boken | 5:08 | ny film 30/11 |
+| | 064 Vintern i boken | 5:18 | **väntar:** Sannas godkännande |
+| | 065 Våren i boken | ca 4:38 | **väntar:** Sannas godkännande (ny scen 30/11 20:27) |
+| | 066 Kaninen och vanten i boken | 4:22 | godkänd 30/11 |
+| Pussel | `pussel-mix-6`: badankan, paraplyet, tandborsten | 2:17 | renderad 28/11 |
+| | `pussel-mix-6b`: vattenkannan, glassen, vanten | 2:13 | renderad 28/11 |
+| Gissa | hund, katt, gris, häst, buss, tåg (`*-liggande-mix.mp4`, utan intro och hej då) | ca 2:15 | klara |
+| | **nytt förslag:** blomman, glassen, lövet, snögubben (årstiderna, en till varje årstidsbok) | ca 1:25 | **väntar:** Sannas godkännande, och mixläget ska renderas (de färdiga slutar med flaggan) |
+
+Utan 067–069: de är inte färdiga. Gissa årstidernas fågel har öppen feedback och är inte med.
+
+## Ett intro och ett outro
+
+- **Intro:** mixintrot, 9 s, Mix 5:s med ny titel: **"Mix · pussla, gissa och bläddra"** (förslag). Första delen börjar under introts eget kritsvep.
+- **Outro:** 056 slutar som vanligt med *"Hej då! Vi ses snart!"* och kritirisen, sedan prenumerera-kortet och det vanliga outrot. Det är enda gången *"Vi ses snart!"*, kritirisen, kortet och outrot är med.
+
+Delarna tas från **scenerna** (`scener/<scen>/<scen>.mp4` + `-effekter.wav`), inte från de färdiga filmerna. Då följer varken "djuren hittar på!"-kortet eller prenumerera-kortet med. Böckerna får bara intromusiken ur `musik.sh`, inte slutmusiken, som annars skulle klippas av när bokens stängning är borta.
+
+| Serie | Början | Slut |
 |---|---|---|
-| Mixintro (ny titel) | `mix-6/intro/` | 0:09 |
-| 006 Orangea sången | `avsnitt/006-orange-baten/film/avsnitt-006.mp4` | 3:48 |
-| 014 Gröna sången | `avsnitt/014-grona-traktorn/film/avsnitt-014.mp4` | 3:37 |
-| 049 Kaninen går till tandläkaren | `avsnitt/049-kaninen-gar-till-tandlakaren/film/avsnitt-049.mp4` | 4:32 |
-| 052 Zebran klär på sig | `avsnitt/052-zebran-klar-pa-sig/film/avsnitt-052.mp4` | 4:02 |
-| 053 Leoparden städar | `avsnitt/053-leoparden-stadar/film/avsnitt-053.mp4` | 3:38 |
-| 054 Lammet badar | `avsnitt/054-lammet-badar/film/avsnitt-054.mp4` | 4:20 |
-| 056 Räven går och lägger sig | `avsnitt/056-raven-gar-och-lagger-sig/film/avsnitt-056.mp4` | 3:22 |
-| 057 Katten tvättar händerna | `avsnitt/057-katten-tvattar-handerna/film/avsnitt-057.mp4` | 4:00 |
-| 058 Pandan leker ute | `avsnitt/058-pandan-leker-ute/film/avsnitt-058.mp4` | 4:47 |
-| 060 Kaninen går på pottan | `avsnitt/060-kaninen-gar-pa-pottan/film/avsnitt-060.mp4` | 4:06 |
-| 061 Tvättbjörnen bygger i sanden | `avsnitt/061-tvattbjornen-bygger-i-sanden/film/avsnitt-061.mp4` | 3:38 |
-| 062 Sommaren i boken | `avsnitt/062-sommaren-i-boken/film/avsnitt-062.mp4` | 3:53 |
-| 063 Hösten i boken | `avsnitt/063-hosten-i-boken/film/avsnitt-063.mp4` | 3:51 |
-| 064 Vintern i boken | `avsnitt/064-vintern-i-boken/film/avsnitt-064.mp4` | 3:29 |
-| 065 Våren i boken | `avsnitt/065-varen-i-boken/film/avsnitt-065.mp4` | 4:01 |
-| Gissa teckningen, 6 st ur Mix 3 (hund, katt, gris, häst, buss, tåg), inte skogen (Sanna 28/11) | `produktion/youtube/shorts/gissa/{bondgarden,fordon}/*/*-liggande-mix.mp4` | ca 2:15 |
-| Pussel 1 (badankan, paraplyet, tandborsten) | `produktion/youtube/pussel/pussel-mix-6.mp4` – nya, inte gjorda än | ca 2:15 |
-| Pussel 2 (vattenkannan, glassen, vanten) | `produktion/youtube/pussel/pussel-mix-6b.mp4` – nya, inte gjorda än | ca 2:15 |
-| Prenumerera + outro | | ca 0:30 |
+| Djuren hittar på! | kritan börjar rita (scenens början). Ritningen är kvar: den är berättelsens första händelse, som i Mix 5 | efter *"Hej då, räven! Hej då, tandborstarna!"*; *"Hej då! Vi ses snart!"* och kritirisen bort |
+| Kritans bok | från scenens början: boken ligger stängd, *"Titta! En bok"* och **boken öppnas, i alla fem** (Sanna 30/11: "keep book openings"). Bokens intromusik är kvar (0–9 s) | efter det sista hejet till en sak (*"Hej då, dammen!"*); *"Vi ses snart!"*, boken som stängs och kritirisen bort |
+| Gissa | mixläget: kritan börjar rita direkt | mixläget: djuret lämnar bilden, ingen flagga, inget hej då |
+| Pussel | båda filmerna från början; kontrollera att bara den första säger *"Ska vi lägga ett pussel?"* | efter sista svaret; *"Så fint! Hej då!"* bort om det finns |
 
-Inte klara än: 055 Räven borstar tänderna, 059 Räven plockar blåbär (ca 4 min var).
+Klipptiderna mäts i bygget (undertexterna finns för 055 och 057–066, resten ur scenernas `rader.json`). Ljudet tonas ut de sista 0,5 s, aldrig mitt i ett ord. Alla delar läggs på samma nivå (−15 LUFS).
 
-## Föreslagen ordning
+## Kritövergångarna
 
-Sånger och årstider sprids ut, Gissa i par mellan böckerna, en läggdags-bok sist.
+**Godkänd 30/11** (Sanna: "much better"): skillen `kritovergang`, tre varianter (a klotter, b snurra, c regnbåge), `verktyg/kritovergang/`. Provet är `mix-6/svep-prov.sh`.
+
+- **Varje skarv får en övergång**, 2,1 s, också mellan två Gissa och före och efter pusslen (i Mix 5 klipptes Gissa-paren rakt).
+- **a** är grunden, **b** in i varje bok (öppnas mitt på pärmen), **c** in i de två pusslen och in i ett par delar till, aldrig tätare än var femte skarv.
+- **Färgen hör till nästa del:** bokpärmens färg till böckerna (062 orange, 063 brun, 064 blå, 065 grön, 066 blå), rummets eller huvudsakens färg till Djuren hittar på!, teckningens färg till Gissa. Aldrig samma färg två gånger i rad.
+- **Vartannat går åt andra hållet** (`-h`).
+
+## Ordning
+
+Längre berättelser blandas med korta lekar, samma figur är aldrig med i två berättelser i rad, vantpusslet kommer före vantboken och mixen slutar med läggdags.
 
 1. Mixintro
-2. 006 Orangea sången
-3. 052 Zebran klär på sig
-4. Gissa: hund + katt
-5. 065 Våren i boken
-6. 057 Katten tvättar händerna
-7. Pussel 1
-8. 049 Tandläkaren
-9. 062 Sommaren i boken
-10. Gissa: buss + tåg
-11. 014 Gröna sången
-12. 058 Pandan leker ute
-13. 061 Tvättbjörnen bygger i sanden
-14. 063 Hösten i boken
-15. Pussel 2
-16. 053 Leoparden städar
-17. 054 Lammet badar
-18. Gissa: gris + häst
-19. 060 Kaninen går på pottan
-20. 064 Vintern i boken
-21. 056 Räven går och lägger sig (lugnt slut)
-22. Prenumerera + outro
+2. 052 Zebran klär på sig
+3. Gissa: katten
+4. 065 Våren i boken
+5. Gissa: blomman
+6. 060 Kaninen går på pottan
+7. **Pussel 1** (badankan, paraplyet, tandborsten)
+8. 057 Katten tvättar händerna
+9. 055 Räven borstar tänderna
+10. Gissa: bussen + tåget
+11. 062 Sommaren i boken
+12. Gissa: glassen
+13. 049 Kaninen går till tandläkaren
+14. 058 Pandan leker ute
+15. Gissa: hunden
+16. 059 Räven plockar blåbär
+17. 061 Tvättbjörnen bygger i sanden
+18. 064 Vintern i boken
+19. Gissa: snögubben
+20. 053 Leoparden städar
+21. 063 Hösten i boken
+22. Gissa: lövet
+23. 054 Lammet badar
+24. Gissa: grisen + hästen
+25. **Pussel 2** (vattenkannan, glassen, vanten)
+26. 066 Kaninen och vanten i boken
+27. 056 Räven går och lägger sig
+28. Prenumerera + outro
 
-## Att bestämma
-- Pusslen: sex nya (Sanna 28/11), manus i `pussel/manus.md`, Film 3. Sanna gör bilderna i Flow; sedan snitt, röst (36 repliker) och render.
-- Vänta på 055 och 059 eller bygga utan dem?
-- Årstidsböckerna har egna bok-intron (pop-up-boken öppnas): behålla dem eller klippa som de andra?
-- Kontrollera att filerna är de senaste versionerna innan bygget (065 och 062 hade feedback 28/11).
+## Steg
+
+1. Sanna svarar på frågorna nedan och godkänner 058, 064, 065 och Gissa årstider på feedbacksidan.
+2. ✅ Övergångsprovet (24 s), `mix-6/svep-prov.mp4`.
+3. Gissa årstiderna i mixläget, slutrenderingar som saknas (molnet).
+4. `mix-6/satt-ihop.sh` ur Mix 5:s, snabb version för granskning.
+5. `qa-film.sh`, täta bilder och lyssning vid varje skarv.
+6. Slutbygge, kapitel, miniatyr, YouTube-text med prenumerera-raden. Filmen flyttas till iCloud `Mixar/`. Datorn har ca 17 GB ledigt, så bygg en version i taget.
+
+## Att bestämma (Sanna)
+
+- **Sångerna 006 och 014:** bort, som planen säger?
+- **Gissa årstider:** med, om de blir godkända?
