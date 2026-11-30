@@ -1913,16 +1913,18 @@
   "duration": 325.1,
   "rendered": "2026-11-30 19:45 (slutrendering 1080p, 5:25, med musik och prenumerera-kort)",
   "file": "avsnitt/064-vintern-i-boken/film/avsnitt-064.mp4",
-  "status": "granska",
-  "name": "064 Vintern i boken"
+  "status": "klar",
+  "name": "064 Vintern i boken",
+  "approved": 1796071056488
  },
  "065": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/065-1130-2102.mp4",
   "duration": 291.4,
   "rendered": "2026-11-30 21:02 (slutrenderad 4:51, ny miniatyr)",
   "file": "avsnitt/065-varen-i-boken/film/avsnitt-065.mp4",
-  "status": "granska",
-  "name": "065 Våren i boken"
+  "status": "klar",
+  "name": "065 Våren i boken",
+  "approved": 1796071056488
  },
  "JP-tittut-bjornen": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-tittut-bjornen-1128-1206.mp4",
