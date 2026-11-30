@@ -13054,9 +13054,10 @@
   "sec": -1,
   "tags": [],
   "note": "GÖRA (Claude): efter Godkänn: ny slutrendering, räkna om kapitel och undertexter.",
-  "fixed": false,
+  "fixed": true,
   "at": 2,
-  "render": ""
+  "render": "",
+  "fixedAt": 1796071058697
  },
  "attgora-055-1": {
   "ep": "055",
@@ -13118,9 +13119,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): förhandsvisningen 28/11.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1796071058697
  },
  "attgora-064-2": {
   "ep": "064",
