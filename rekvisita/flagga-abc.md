@@ -9,6 +9,7 @@ En liten flagga framifrån: en rak ljus trästång med en rund träknopp i toppe
 **Filer i `assets/rekvisita/flagga-abc/cut/` (569 × 896 px):**
 - `flagga-abc.png`: hela flaggan. Stången x 47–86 (med kant 35–98), knoppen i toppen, duken x 87–562, y 66–473.
 - `flagga-abc-duk.png` och `flagga-abc-body.png`: samma ruta, duken (allt till höger om x 86 mellan y 66 och 472) och stången med knoppen. Duken ligger under stången och fladdrar runt stångens kant (x 86), så skarven syns inte.
+- `flagga-abc-krita.png`, `-krita-duk.png`, `-krita-body.png`: samma flagga med kritan (`krita-rod-tunn`) på en gul cirkel i stället för pricken (Sanna 2026-11-30), `flagga-abc-krita-mark-kontur.json` är kritans kontur i duken. Det är den som används i F.
 - `flagga-abc-kontur.json`: konturen som kritan ritar (`produktion/youtube/alfabet/kontur-bild.py`).
 
 ```prompt

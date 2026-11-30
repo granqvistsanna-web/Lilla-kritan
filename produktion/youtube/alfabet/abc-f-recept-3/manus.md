@@ -74,3 +74,14 @@ De flyger ikapp, men båda kommer fram samtidigt (*"Båda är framme!"*). Ingen 
 - Alla tre orden har f-ljudet, även *fj*. Inget ord där F låter annorlunda.
 - Högst två djur samtidigt i berättelsen.
 - Inget går genom något: flaggans pinne står på golvet, fjärilen och fågeln landar inte på flaggan utan svävar bredvid den.
+
+### Feedback 2026-11-30 (åtta punkter från Sanna, 4:37)
+
+- **0:27** Kritan ritar också insidan: kroppen, vecket mellan vingarna och kinderna.
+- **0:39** Fjärilens kanter är släta: `cut-slat/` ur `slata-kanter.py` (de vita kritstrecken i vingkanten hade blivit hål). Bara F använder dem; riggens `cut/` är orörd.
+- **0:42 och 0:51** Vingslagen är små och lugna (1,1 slag/s), kroppen, blicken och lutningen följer efter i fas. Vingarna går aldrig mer än ca 20° upp (annars stack undervingen ut). Dansen gungar i takt utan snabba slag. Ersätter vingslagen i avsnittet Scenen.
+- **0:55** Fjärilens röst är kompisljuden (`effekter/kanslor.md`): hej-babbel, ledsen, ooh, oj-oj, olle-fniss, doktor-hmm, jippi.
+- **1:46** Ny fågel: den blå småfågeln (`rekvisita/smafaglar.md`) ritad av 043:s `fagel.js`, 1,5 slag/s, kroppen lyfts av nedslaget, näbben öppnas på pip. `fagel-abc` används inte längre.
+- **2:20** Kritan finns i flaggan, på en gul cirkel (`flagga-abc-krita*`), och ritas också av kritan.
+- **2:40** Fågeln är vänd mot flaggan: den flyger ut åt vänster medan Malin undrar *"Men vart ska de flyga?"* och kommer in vänd åt höger, på startlinjen innan flaggan ritas. Den vänds aldrig i bild.
+- Fjärilens skugga ligger kvar på golvet när den flyger högt, och flaggans skugga under pinnen.

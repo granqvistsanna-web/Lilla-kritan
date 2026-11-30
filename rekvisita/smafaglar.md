@@ -16,4 +16,4 @@ Images 1 and 2 are STYLE references only: copy their drawing technique exactly (
 
 **Fågelungen (065, 2026-11-28, Google Flow, 0 krediter):** `original/fagelunge-1..4.jpeg`, tagning 2 vald, urklippt till `cut/fagelunge-kropp.png`. Tre rosa nyanser (Sanna 28/11: *"slight diffrent shades of baby birds, more pinkish"*), äggskalen, ögonen, näbben och masken görs i kod i `avsnitt/065-varen-i-boken/scener/boken/fagelungar.js`.
 
-Används i: 043 Grisen matar fåglarna, 065 Våren i boken (den röda, och ungarna).
+Används i: 043 Grisen matar fåglarna, 065 Våren i boken (den röda, och ungarna), Kritans ABC: F (recept 3, den blå).

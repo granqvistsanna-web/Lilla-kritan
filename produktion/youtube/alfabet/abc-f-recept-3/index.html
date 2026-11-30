@@ -7,11 +7,12 @@
 <script src="/verktyg/blinka.js"></script>
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script src="/produktion/youtube/alfabet/abc-e/klossar.js"></script>
+<script src="/avsnitt/043-grisen-matar-faglarna/fagel.js"></script>
 <script>
 // KRITANS ABC F, recept 3 (2026-11-28), byggd ur abc-e-recept-3/ (förlagan). Fjärilen vill flyga ikapp men är ensam. Kritan ritar fel
 // (kon, "Kon kan ju inte flyga!"), sedan fågeln (de flyger en lov var och sedan tillsammans) och flaggan som de flyger till.
 // "Vilken kloss ska bort?" en gång med kon, sedan discot. Fjärilen är riggen fjarilen-fia och svävar hela tiden (HOVER),
-// fågeln är fagel-orange-v2 spegelvänd (rekvisita/fagel-abc), vingen flaxar i kod, och den svävar också (svav).
+// fågeln är den blå småfågeln (rekvisita/smafaglar, ritad av 043:s fagel.js; Sanna 2026-11-30 "new bird"), och den svävar också (svav).
 // Flaggan (rekvisita/flagga-abc): duken fladdrar bakom stången. Kon är B:s ko-abc.
 // Manus: manus.md. Repliker: malin-f-recept-3.txt (assets/ljud/roster/alfabet/abc-f-recept-3/). Receptet: format/abc-recept-3-kompisen-vill.md.
 // Förhandsvisning: python3 -m http.server 8765 i repots rot, http://127.0.0.1:8765/produktion/youtube/alfabet/abc-f-recept-3/
@@ -57,18 +58,21 @@ const iTeckning = (d, w, h, H, botten) => { const q = H / h; let i = 0;
   return d.replace(/-?\d+(\.\d+)?/g, v => (i++ % 2 ? botten - H + v * q : (v - w / 2) * q).toFixed(1)); };
 // Flaggan (rekvisita/flagga-abc, Flow 2026-11-28): pinnen med knoppen (flagga-abc-body) och duken (flagga-abc-duk), som fladdrar
 // bakom pinnen kring sin kant mot pinnen (86, 270). Urklippet 569 × 896: pinnen x 7–123, duken x 87–562 och y 66–473, den gula pricken (319, 273).
-const FLAGGA = ['flagga-abc/cut/flagga-abc-body', 569, 896, 480, 250];
+const FLAGGA = ['flagga-abc/cut/flagga-abc-krita-body', 569, 896, 480, 250];
 const GRA = '#A9B2C7', GRA_M = '#7E879E', ROSA = '#FABBC3', ORANGE = '#F08A32', BRUN = '#C98A3E', BRUN_M = '#7A4E2A';
 // RECEPT 3: kritan ritar bara konturen, i ett lugnt drag (ritintrots sätt, Sanna 2026-11-20: "outline, then picture"). Konturen är
 // spårad ur bilden med produktion/youtube/alfabet/kontur-bild.py (<bild>-kontur.json, i bildens pixlar) och räknas om till
 // teckningens mått med samma tal som bilden. Ingen sak behöver alltså egna streck: en ny bild får sin teckning av sig själv.
 // streck: [['kontur', banan, linjens färg (en mörkare ton av saken), bredd, sekunder / TEMPO]]
 const kontur = async (f, ...matt) => iTeckning((await (await fetch(`/assets/${f}-kontur.json`)).json()).d, ...matt);
-// Fågeln (rekvisita/fagel-abc): den orange fågeln ur 006 v2 (fagel-orange-v2), spegelvänd så att den tittar mot fjärilen till vänster.
-// Vingen är en egen del (fagel-abc-vinge, framför kroppen) som flaxar i kod kring sin rot (510, 613). Fågeln är 610 px hög (y 207–817)
-// och 240 i teckningens mått; ögat (206, 655) i bilden.
-const FAGEL = ['fagel-abc/cut/fagel-abc-body', 1024, 1024, 402, 331];
-const FAGEL_DELAR = [['vinge', 510, 613, 'vinge', 'fram']];
+// Fågeln: den blå småfågeln (rekvisita/smafaglar.md), kroppen 800 × 689 med näbben åt höger. Vingen, näbben, benen och ögat ritas
+// varje bildruta av fagelSvg (043). Den tittar åt vänster (spegelvänd) mot fjärilen tills den har flugit ut ur bild (fagel.bytt),
+// och kommer in igen vänd åt höger, mot flaggan (Sanna 2026-11-30, 2:40 "make bird face flagga"). Den vänds aldrig i bild.
+const FAGEL = [800, 689, 300, 250];
+const spegla = d => { let i = 0; return d.replace(/-?\d+(\.\d+)?/g, v => i++ % 2 ? v : (-v).toFixed(1)); };
+const fagelD = d => spegla(iTeckning(d, ...FAGEL));
+const vingD = [[-30, -40], [40, -112], [215, -100], [270, -40], [300, 0], [262, 44], [200, 108], [30, 112], [-34, 34], [-30, -40]].map(([x, y]) => { const a = 130 * Math.PI / 180;   // den ihopfällda vingen, som fagel.js
+  return [360 + x * Math.cos(a) - y * Math.sin(a), 190 + x * Math.sin(a) + y * Math.cos(a)]; }).reduce((d, [x, y], i) => d + (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1), '');
 // Kon som i B (rekvisita/ko-abc): beige kropp med svarta fläckar, benen fast i bilden (kon vaggar när den går). 742 px hög (y 8–750), 360 i teckningens mått.
 const KO = ['ko-abc/cut/ko-abc', 938, 759, 759 * 360 / 742, 250 + 759 * 360 / 742 - 750 * 360 / 742];
 // Fjärilen är riggen fjarilen-fia: 1024-rutan i teckningens mått med vingarnas underkant (FOTTER 800) på marken (252): y = 252 + 0,66 (v − 800)
@@ -79,19 +83,28 @@ const SAKER = {
   fjaril: { rigg: 'fjarilen-fia', platta: ['#9B7FC8', 50, 470, -0.06], skuggaB: 170,
     fraga: 'p-vem', lang: 'p-fjaril', kort: 'p-f-f-fjaril', berom: 'p-fjaril-f',
     streck: [['kontur', await kontur('karaktarer/fjarilen-fia/premium/cut/fia-faceless', ...FIA), '#5E4A86', 15, 8.5],
+      // insidan (Sanna 2026-11-30, 0:27 "draw more inner part"): kroppen, vecket mellan vingarna och kinderna
+      ['kropp', await kontur('karaktarer/fjarilen-fia/premium/cut-slat/fia-kropp', ...FIA), '#5A3A44', 13, 5.5],
+      ['veck-l', iTeckning('M284 606 Q340 622 398 606', ...FIA), '#7A62AB', 11, 1.6],
+      ['veck-r', iTeckning('M748 594 Q690 612 630 604', ...FIA), '#7A62AB', 11, 1.6],
       ['prickar-l', iTeckning([[225, 369, 30], [233, 478, 18]].map(([x, y, r]) => ifyllt(x, y, r, 1)).join(' '), ...FIA), '#E0A81C', 12, 1.0],
       ['prickar-r', iTeckning([[797, 348, 30], [796, 457, 18]].map(([x, y, r]) => ifyllt(x, y, r, 1)).join(' '), ...FIA), '#E0A81C', 12, 1.0],
       ['oga-l', iTeckning(ifyllt(457, 411, 11, 1.45), ...FIA), '#3B3431', 12, 0.6],
       ['oga-r', iTeckning(ifyllt(566, 410, 11, 1.45), ...FIA), '#3B3431', 12, 0.6],
-      ['mun', iTeckning('M492 446 Q514 466 536 446', ...FIA), '#3B3431', 9, 0.5]] },
-  fagel: { platta: ['#59B36A', 130, 400, -0.08], fraga: 'p-vem', lang: 'p-fagel', kort: 'p-f-f-fagel', berom: 'p-ocksa-fagel', bild: FAGEL, delar: FAGEL_DELAR,
-    ogon: [[-120, 186, 9]], smil: ['M158 700 Q172 714 194 708', '#7A3E14', 8], skuggaB: 140,
-    streck: [['kontur', await kontur('rekvisita/fagel-abc/cut/fagel-abc-hel', ...FAGEL.slice(1)), '#A9561C', 15, 7.5],
-      ['oga', iTeckning(ifyllt(206, 655, 10, 1.1), ...FAGEL.slice(1)), '#3B3431', 12, 0.5]] },
+      ['mun', iTeckning('M492 446 Q514 466 536 446', ...FIA), '#3B3431', 9, 0.5],
+      ['kind-l', iTeckning(ifyllt(436, 453, 15, 0.7), ...FIA), '#EC8F96', 11, 0.6],
+      ['kind-r', iTeckning(ifyllt(587, 452, 15, 0.7), ...FIA), '#EC8F96', 11, 0.6]] },
+  fagel: { platta: ['#59B36A', 92, 350, -0.08, '#FFEBA6'], fraga: 'p-vem', lang: 'p-fagel', kort: 'p-f-f-fagel', berom: 'p-ocksa-fagel', kod: true, skuggaB: 120,
+    streck: [['kontur', fagelD(JSON.parse(await (await fetch('/assets/rekvisita/smafaglar/cut/fagel-kropp-bla-kod-kontur.json')).text()).d), '#34539A', 15, 6],
+      ['nabb', fagelD('M694 148 L784 180 L698 214'), '#4A4340', 12, 0.8],
+      ['vinge', fagelD(vingD), '#34539A', 12, 2],
+      ['ben', fagelD('M412 560 L412 678 M506 560 L506 678'), '#4A4340', 11, 0.8],
+      ['oga', fagelD(ifyllt(624, 168, 16, 1.1)), '#3B3431', 12, 0.5]] },
   flagga: { platta: ['#E8739A', 10, 540, -0.06], fraga: 'p-vad-blir', lang: 'p-flagga', kort: 'p-f-f-flagga', berom: 'p-ocksa-flagga', bild: FLAGGA,
-    delar: [['duk', 86, 270, 'duk']], skuggaB: 90,
+    delar: [['duk', 86, 270, 'duk']], skuggaB: 60, markX: -117,
     streck: [['kontur', await kontur('rekvisita/flagga-abc/cut/flagga-abc', ...FLAGGA.slice(1)), BRUN_M, 15, 6],
-      ['prick', iTeckning(ifyllt(319, 273, 34, 1), ...FLAGGA.slice(1)), '#E0A81C', 12, 0.6]] },
+      ['prick', iTeckning(ell(319, 273, 112, 112), ...FLAGGA.slice(1)), '#E0A81C', 13, 1.6],   // Sanna 2026-11-30 (2:20): kritan i flaggan, på en gul cirkel
+      ['krita', await kontur('rekvisita/flagga-abc/cut/flagga-abc-krita-mark', ...FLAGGA.slice(1)), '#B3262B', 10, 2.6]] },
   // kon är den som kritan ritar fel, och den udda i leken (som i B)
   ko: { platta: ['#F2C53D', 60, 400, 0.09, '#CFE6BC'], fraga: 'p-vem', lang: 'p-ko', bild: KO, skuggaB: 200,
     smil: ['M788 326 Q809 339 830 326', '#5A2E14', 6],   // ögonen finns i bilden; munnen i kod
@@ -169,6 +182,7 @@ for (const [namn, s] of Object.entries(SAKER)) {
         fill: '#8E2F26', stroke: '#2B2523', 'stroke-width': Math.max(2.5, w * 0.16), 'stroke-linejoin': 'round' }, s.liv); }
     s.blink = (s.ogon ?? []).map(([x, y, r]) => [el('ellipse', { cx: x, cy: y, rx: r, ry: r * 1.12, fill: '#2B2523', ...(s.ogonKant && { stroke: '#fff', 'stroke-width': r * 0.45, 'paint-order': 'stroke' }) }, s.liv),
       el('circle', { cx: x - 0.3 * r, cy: y - 0.38 * r, r: 0.32 * r, fill: '#fff' }, s.liv), r]); }
+  if (s.kod) s.fagelG = el('g', {}, s.liv);
   if (s.bildRam) {   // i teckningens egna koordinater (som Gissa teckningens bild: x, y, skala)
     const [f, bx, by, bs] = s.bildRam, g = el('g', { transform: `scale(${rs}) translate(${rx} ${ry}) translate(${bx} ${by}) scale(${bs})` }, s.liv);
     await bildEl(f, 1024, 1024, '', g);   // kroppen först, hjulen ovanpå (som i Gissa teckningen)
@@ -180,6 +194,7 @@ for (const [namn, s] of Object.entries(SAKER)) {
 // apan blir riggen: fötterna på teckningens mark
 for (const s of Object.values(SAKER)) if (s.rigg) {   // riggen (fjärilen): vingarnas underkant på teckningens mark
   s.R = await v2rigg(s.rigg); s.fig = s.R.figur(0, 0, 1, el('g', { transform: `translate(0 252) scale(${RIGG_SKALA})` }, s.liv));
+  for (const im of s.fig.querySelectorAll('image')) { const h = im.getAttribute('href').replace('/cut/', '/cut-slat/'); await ladda(h.slice(1)); im.setAttribute('href', h); }   // släta kanter (Sanna 2026-11-30, 0:39 "a bit jagged"), slata-kanter.py
   s.fig.querySelector('.skugga').style.display = 'none';   // scenens markskugga i stället (den åker inte med när scenen lyfter figuren)
   s.P = (bas = 'neutral', extra = {}) => ({ ...s.R.blandaPose('neutral', bas, 1), ...extra });
 }
@@ -276,8 +291,9 @@ const sagE = (u, n, paus = 0.3) => { A.mun.push([u, u + D[n]]); sag(u, n); retur
 const fx = (t, n, vol = 0.8, mer = {}) => LJUD.push({ t, fil: effekt(n), vol, ...mer });
 // sakernas egna ljud (Sanna 2026-11-19: "more sound effects from the things"): efter ordet, när klossen snurrar i dansen, björnens brum i närbilderna
 const fxf = (t, p, vol = 0.8, mer = {}) => LJUD.push({ t, fil: `assets/ljud/effekter/${p}.m4a`, vol, ...mer });
-// Fjärilen låter inte som ett djur: vingflax när den flyger och blir förvånad, ett litet fniss när den är glad (BRUM: 2 och 3 fnissar, annars flax)
-const BRUM = k => [2, 3].includes(k) ? `fniss/fniss-${k}` : `vingflax/vingflax-${(k % 4) + 1}`;
+// Fjärilens röst är kompisljuden (effekter/kanslor.md, Sanna 2026-11-30, 0:55 "use kompisar sounds"): förvånad, jublar, fniss, oj och babbel inifrån klossen
+const BRUM = k => ({ 1: 'ooh/ooh-1', 2: 'jippi/jippi-2', 3: 'olle-fniss/olle-fniss-4', 5: 'oj-oj/oj-oj-1', 6: 'hej-babbel/hej-babbel-3' })[k];
+const fiaLjud = (t0, p, vol = 0.8, langd = 1.7) => fxf(t0, p, vol, { langd, fade: 0.3 });
 const LAT = { fjaril: ['vingflax/vingflax-1', 0.7], fagel: ['fagel-pip/fagel-pip-1', 0.7], flagga: ['fladder/fladder-1', 0.6], ko: ['mu/mu-1', 0.8] };
 const latFx = (s, t, langd = 0.85) => { const [p, v] = LAT[s.namn]; fxf(t, p, v, { langd, fade: 0.25 }); };
 const TEMPO = 0.8, MELLAN = 0.12, PAUS = 3.3, FYLL = 0.7;   // PAUS 4 → 3,3 (Sanna 2026-11-22: "a bit faster pace overall")
@@ -409,21 +425,22 @@ const LOV = 2.2;   // en lov: en lugn båge upp och runt (ingen snurr, figuren v
 t = sag(t - 0.6, 'n-vad-ritar-nu') - 0.5;   // Och nu, vad ritar kritan? (medan märket flyger)
 gissning(fjaril, 'hoppa', 'vinka', 1.7, MITT, NARA); fjaril.flyger = fjaril.svar + 0.3; flaxLjud(fjaril.svar + 0.4, 1);
 t = flytta(fjaril, t + 0.3, ...KOMPIS, 1.6); flaxLjud(t - 1.5, 2, 0.5);
-fjaril.levande.push([t + 0.1, 'vinka', t + 0.5 + D['n-hej-fjarilen'] + 0.4]); t = sag(t + 0.5, 'n-hej-fjarilen');   // fjärilen vinkar med en vinge, Malin hälsar
+fjaril.levande.push([t + 0.1, 'vinka', t + 0.5 + D['n-hej-fjarilen'] + 0.4]); t = sag(t + 0.5, 'n-hej-fjarilen'); fiaLjud(t + 0.05, 'hej-babbel/hej-babbel-7', 1.1); t += 1.2;   // fjärilen vinkar med en vinge, Malin hälsar
 
 // 3. Viljan: fjärilen vill flyga ikapp men är ensam. Närbild, uttrycket först och sedan Malin. Sedan frågan som kritan svarar på.
 { const t0 = t + 0.3; kamTill(t0, KOMPIS[0] + 60, KOMPIS[1] - 40, 1.7, 0.8);
   kanner(t0 + 0.3, t0 + 1.0 + D['n-vill-flyga'] + 0.2, 'glad', 'hoger');   // tittar ut åt höger, dit den vill flyga
   t = sag(t0 + 1.0, 'n-vill-flyga') + 0.3;
   kanner(t - 0.1, t + D['n-ingen-att-flyga'] + 0.6, 'ledsen', 'blyg');
-  t = sag(t, 'n-ingen-att-flyga') + 0.6;   // samma närbild, fjärilen är blyg
+  t = sag(t, 'n-ingen-att-flyga') + 0.6; fiaLjud(t - 0.5, 'ledsen/ledsen-2', 1.3, 1.5); t += 0.5;   // samma närbild, fjärilen är blyg
   kamTill(t, 960, 540, 1, 1.0);
   KVISA.push(t + 0.2);   // kritan kommer fram när Malin pratar med den och står kvar tills den ritar
   t = sag(t + 0.6, 'n-rita-kompis') + 0.5; kSvar(t - 0.4, 'hopp');   // Malin ber kritan, kritan hoppar till: ja!
   // Fjärilen lutar sig fram och "viskar" (Malin lyssnar): hon upprepar vad den vill, och fjärilen nickar: ja!
-  kanner(t, t + 0.6 + D['n-vad-sa-du'] + 0.5, 'nyfiken', 'lutaH');
-  t = sag(t + 0.6, 'n-vad-sa-du') + 0.4;
-  t = sag(t, 'n-maste-f'); fjaril.levande.push([t, 'nicka']); fxf(t + 0.1, BRUM(3), 0.5, { langd: 1.2, fade: 0.3 });
+  kanner(t, t + 1.5 + D['n-vad-sa-du'] + 0.5, 'nyfiken', 'lutaH');
+  fiaLjud(t + 0.2, 'hej-babbel/hej-babbel-5', 0.8, 1.3);   // fjärilen viskar
+  t = sag(t + 1.5, 'n-vad-sa-du') + 0.4;
+  t = sag(t, 'n-maste-f'); fjaril.levande.push([t, 'nicka']); fiaLjud(t + 0.1, 'hej-babbel/hej-babbel-1', 0.9);
   t += 0.9;
   t = sag(t + 0.9, 'n-kan-du-kritan') + 0.3; kSvar(t - 0.1, 'ja');   // kritan nickar: ja!
   t = sag(t, 'n-nu-ritar') - 1.0; }   // kritan börjar rita (t + 0.6) när repliken tar slut
@@ -435,7 +452,7 @@ fjaril.levande.push([t + 0.1, 'vinka', t + 0.5 + D['n-hej-fjarilen'] + 0.4]); t 
   u = sag(Math.max(u + 0.3, ko.svar + 1.6), 'p-en-ko');
   u = eTon(u + 0.2, 'x-undrar', 'x-nej');   // F? F-f.
   u = narbild(Math.max(u, ko.svar + 1.5) + 0.2, { ansikte: 'forvanad', ljud: 1 });
-  kanner(u, u + D['n-busiga'] + 0.4, 'fnissig'); fxf(u + 0.2, 'fniss/fniss-2', 0.5, { langd: 1.3, fade: 0.3 });
+  kanner(u, u + D['n-busiga'] + 0.4, 'fnissig'); fiaLjud(u - 0.5, 'olle-fniss/olle-fniss-2', 0.7);
   KVISA.push([u - 0.6, u + D['n-busiga'] + 1.4]); kSvar(u + D['n-busiga'] - 0.3, 'busig');   // kritan tittar in och vickar blygt: oj!
   u = sag(u, 'n-busiga') + 0.3;
   ko.levande.push([u, 'studsa']); fx(u + 0.05, 'hopp-mjuk', 0.6); fx(u + 0.48, 'dunk', 0.5);   // kon försöker flyga: hopp, och ner igen
@@ -468,22 +485,24 @@ kanner(t, t + D['n-vill-du-flyga'] + 0.6, 'nyfiken', 'lutaH'); t = sag(t, 'n-vil
 // 6. Ord 3: vart ska de flyga? Kritan ritar en flagga längst till höger, på golvet. Fjärilen och fågeln ställer sig på en
 //    startlinje till vänster (fjärilen högt, fågeln lågt), "Ett, två, tre … flyg!", och de flyger sida vid sida till flaggan
 //    och stannar bredvid den (inte på den). "Båda är framme samtidigt!" Flaggan fladdrar, och fjärilen jublar i närbild.
-fagel.levande.push([t + 0.3, 'vicka']);
-kanner(t + 0.2, t + 1.0, 'tanker', 'vanster'); kanner(t + 1.0, t + 1.9, 'tanker', 'hoger');   // tittar åt vänster och höger
-t = sag(t + 1.0, 'n-vart') + 0.3;
+const START_F = [330, 530, 0.75], START_G = [470, 850, 0.8], MAL_F = [1290, 530, 0.75], MAL_G = [1320, 850, 0.8];
+// Fjärilen lyfter och ser sig om, och fågeln flyger lågt ut åt vänster för att leta och kommer in igen vänd åt höger: på startlinjen
+// innan flaggan ritas, så att båda tittar mot den.
+{ const a = t + 0.2; flytta(fjaril, a, ...START_F, 1.5); flaxLjud(a + 0.1, 2, 0.45);
+  kanner(a, a + 1.0, 'tanker', 'vanster'); kanner(a + 1.0, a + 2.2, 'tanker', 'hoger'); fiaLjud(a, 'doktor-hmm/doktor-hmm-4', 0.8, 1.1);
+  flytta(fagel, a + 0.5, -420, 850, 0.8, 2.6); fagel.bytt = a + 3.15; flaxLjud(a + 0.7, 4, 0.45);
+  flytta(fagel, a + 3.2, ...START_G, 1.6); flaxLjud(a + 3.3, 1, 0.35); }
+t = sag(t + 1.4, 'n-vart') + 0.3;
 KVISA.push(t + 0.2); t = sag(t + 0.4, 'n-rita-flyga-till') - 0.3; kSvar(t - 0.2, 'ja');   // kritan nickar: ja!
 const FLAGG_STAR = [1680, 660, 0.95];   // pinnen x ca 1540–1600, duken till 1820; nederkanten på golvet (660 + 250 · 0,95 = 897)
 gissning(flagga, 'vicka', 'gunga', 1.8, [1680, 620, 0.9], FLAGG_STAR); flagga.fladdra = [flagga.svar + 0.3];
-kanner(flagga.svar + 0.3, flagga.svar + 2.4, 'jatteglad', 'hurra');
-// startlinjen: fjärilen lyfter först (uppåt, ur vägen), sedan glider fågeln lågt in under den
-const START_F = [330, 560, 0.75], START_G = [470, 810, 0.8], MAL_F = [1300, 560, 0.75], MAL_G = [1370, 800, 0.8];
-t = flytta(fjaril, t + 0.4, ...START_F, 1.2); flaxLjud(t - 1.1, 2, 0.45);
-t = flytta(fagel, t - 0.2, ...START_G, 1.8); flaxLjud(t - 1.7, 4, 0.45);
+kanner(flagga.svar + 0.3, flagga.svar + 2.4, 'jatteglad', 'hoger'); fiaLjud(flagga.svar + 1.3, 'ooh/ooh-2', 0.8);
+kanner(t + 0.3, t + 0.6 + D['n-flyg-till'] + 2.2, 'glad', 'hoger');   // tittar mot flaggan, hela vägen dit
 t = sag(t + 0.3, 'n-flyg-till') - 0.3;   // "Ett, två, tre … flyg!"
 { const RACE = 2.6; flytta(fjaril, t, ...MAL_F, RACE); flytta(fagel, t, ...MAL_G, RACE);
   flaxLjud(t + 0.05, 1, 0.6); flaxLjud(t + 0.9, 3, 0.5); latFx(fagel, t + 0.6);
   t += RACE; }
-flagga.fladdra.push(t - 0.3); fxf(t - 0.3, 'fladder/fladder-2', 0.5, { langd: 1.6, fade: 0.4 }); fx(t, 'jippi', 0.5); GN.push([t, 1460, 640, 420, 300]);
+flagga.fladdra.push(t - 0.3); fxf(t - 0.3, 'fladder/fladder-2', 0.5, { langd: 1.6, fade: 0.4 }); fx(t, 'jippi', 0.5); fagel.pip = [t + 0.1]; GN.push([t, 1460, 640, 420, 300]);
 t = sag(t + 0.5, 'n-bada-framme');
 t = narbild(t + 0.3, { ansikte: 'jatteglad', pose: 'hurra', ljud: 2 });
 
@@ -514,7 +533,7 @@ for (const s of [fjaril, fagel, flagga]) s.vand = [u]; fx(u, 'swoosh', 0.4); u +
   u = ts + 0.1; }
 u = sag(u + 0.2, 'n-var-ar-fjarilen');
 { const [cx, cy] = klossLage(fjaril.kk, u); kamTill(u + 0.2, lerp(960, cx, 0.35), lerp(655, cy, 0.3), 1.42, 2.6);
-  for (const h of [u + 0.5, u + 1.9]) { fjaril.vick.push(h); fxf(h, BRUM(h < u + 1 ? 1 : 6), 0.55, { langd: 1.0, fade: 0.3 }); } }
+  for (const h of [u + 0.5, u + 1.9]) { fjaril.vick.push(h); fxf(h, BRUM(h < u + 1 ? 6 : 3), 0.55, { langd: 1.0, fade: 0.3 }); } }
 u += 2.8;   // paus: barnet gissar (var 3,2; lite fortare tempo 2026-11-25)
 fjaril.vand.push(u); fx(u, 'swoosh', 0.4); u += VANDSEK + 0.05;
 fjaril.hopp.push(u); fx(u, 'pling', 0.4); fxf(u + 0.1, BRUM(3), 0.8, { langd: 1.2, fade: 0.3 }); u = sag(u + 0.1, 'n-dar-ar-den') + 0.2;   // fjarilens kloss: där!
@@ -788,11 +807,12 @@ const prickar = Array.from({ length: 26 }, (_, i) => [el('circle', { fill: i % 3
   2 * Math.PI * i / 26, 300 + (i * 197) % 640, 14 + (i * 7) % 12, i]);
 
 // ---------- en bildruta ----------
+const slat = k => k * k * k * (k * (6 * k - 15) + 10);   // mjukare start och slut för dem som flyger
 const lage = (s, t) => {   // [x, y, skala] ur nyckelrutorna, lugnt in och ut mellan dem
   const kf = s.kf, i = kf.findIndex(k => k[0] > t);
   if (i === -1) return kf.at(-1).slice(1);
   if (i === 0) return kf[0].slice(1);
-  const a = kf[i - 1], b = kf[i], k = inUt(del([a[0], b[0]], t));
+  const a = kf[i - 1], b = kf[i], k = (s.flyger !== undefined && t > s.flyger ? slat : inUt)(del([a[0], b[0]], t));
   return [lerp(a[1], b[1], k), lerp(a[2], b[2], k), lerp(a[3], b[3], k)];
 };
 const VILA = [2060, 420];   // utanför bild: kritan är borta när saken lever (en sak i taget)
@@ -838,9 +858,11 @@ const klossKrita = t => skarm => {
 // och fjärilen flaxar med riggens vingslag (flaxa i 60 % fart, ca 1,8 slag/s: lugnt). På klossplattan (w = 1) landar de.
 const HOVER = 70;
 const flygK = (s, t) => s.flyger === undefined ? 0 : inUt(clamp((t - s.flyger) / 0.8)) * (1 - (s.w ?? 0));
-const svav = (s, t) => flygK(s, t) * (HOVER + 9 * Math.sin(t * 2 * Math.PI * 0.5 + (s === fagel ? 1.7 : 0)));
+// farten i sidled (px/s), utjämnad: den som flyger lutar lugnt åt det håll den är på väg
+const fart = (s, t) => [-0.25, -0.15, -0.05, 0.05].reduce((v, h) => v + (lage(s, t + h + 0.1)[0] - lage(s, t + h - 0.1)[0]) / 0.8, 0);
+const svav = (s, t) => flygK(s, t) * (HOVER + 12 * Math.sin(t * 2 * Math.PI * 0.4 + (s === fagel ? 1.7 : 0)));
 // loven: en lugn båge upp och runt på LOV sekunder, [dx, dy] i teckningens mått (dy < 0 uppåt). Figuren vänds aldrig.
-const lovXY = d => { const k = clamp(d / LOV); if (k <= 0 || k >= 1) return [0, 0]; const v = 2 * Math.PI * inUt(k); return [110 * Math.sin(v), -85 * (1 - Math.cos(v))]; };
+const lovXY = d => { const k = clamp(d / LOV); if (k <= 0 || k >= 1) return [0, 0]; const v = 2 * Math.PI * slat(k); return [110 * Math.sin(v), -85 * (1 - Math.cos(v))]; };
 function levande(s, t) {
   s.lyft = 0;   // hur högt riggen eller bilden lyfter sig själv (teckningens mått), för markskuggan
   const fk = flygK(s, t), hv = svav(s, t);
@@ -849,11 +871,11 @@ function levande(s, t) {
     let f = R.param('glad'), p = P(), flax = fk, upp = 0, dx = 0;
     for (const [t0, typ, t1, ansikte, pose] of s.levande) {
       const d = t - t0;
-      if (typ === 'hoppa' && d >= 0 && d < 1.1) upp += 60 * bage(d / 0.5) + 40 * bage((d - 0.5) / 0.5);   // två glada skutt uppåt i luften
+      if (typ === 'hoppa' && d >= 0 && d < 1.7) upp += 55 * bage(d / 0.9) ** 2 + 35 * bage((d - 0.8) / 0.9) ** 2;   // två glada skutt uppåt i luften
       if (typ === 'lov' && d >= 0 && d < LOV) { const [x, y] = lovXY(d); dx += x; upp -= y; }
       if (typ === 'nicka' && d >= 0 && d < 2.4) [f, p] = R.nicka(R.param('glad'), p, d);   // två dippar: ja
       if (typ === 'reagera' && t >= t0 && t < t1 + 0.35) {   // närbilden: ett uttryck och en pose en stund
-        const k = inUt(clamp(d / 0.3)) * inUt(clamp((t1 + 0.35 - t) / 0.35));
+        const k = slat(clamp(d / 0.5)) * slat(clamp((t1 + 0.35 - t) / 0.5));
         p = R.blandaPose(p, P(pose), k); f = R.blanda(f, R.param(ansikte), k);
       }
       if (typ === 'titta' && t >= t0 && t < t1 + 0.3) {   // tittar mot en annan kloss: ansikte = uttrycket, pose = { rikt, upp }
@@ -861,19 +883,25 @@ function levande(s, t) {
         p = R.blandaPose(p, P('neutral', pose), k); f = R.blanda(f, R.param(ansikte), k);
       }
       if (typ === 'dansa' && t >= t0 && t < t1 + 0.4) {   // riggens dans (ett gung per två slag); svävet står scenen för
-        const k = inUt(clamp(d / 0.4)) * inUt(clamp((t1 + 0.4 - t) / 0.4)), [fd, pd] = R.ROR.dansa(d / (2 * SLAG));
-        p = R.blandaPose(p, { ...pd, lyft: (pd.lyft ?? 0) + 70 }, k); f = R.blanda(f, fd, k); flax *= 1 - k;
+        const k = inUt(clamp(d / 0.4)) * inUt(clamp((t1 + 0.4 - t) / 0.4)), fi = Math.PI * d / SLAG, c = (1 - Math.cos(2 * fi - 0.6)) / 2;   // gungar i takt, ett gung per två slag; vingarna och blicken följer efter i fas
+        p = R.blandaPose(p, P('neutral', { x: 40 * Math.sin(fi), luta: 6 * Math.sin(fi - 0.4), rikt: 0.35 * Math.sin(fi - 0.2), lyft: -10 * (1 - Math.cos(2 * fi)), strack: 0.015 * Math.cos(2 * fi),
+          vinge: [0.32 * c, 0.32 * c], vingar: [10 * c, 10 * c] }), k); f = R.blanda(f, R.param('jatteglad'), k); flax *= 1 - k;
       }
       if (typ === 'vinka' && t >= t0 && t < t1 + 0.35) {   // vinkar med den högra vingen, lutar lite
-        const k = inUt(clamp(d / 0.35)) * inUt(clamp((t1 + 0.35 - t) / 0.35)), v = Math.sin(d * 2 * Math.PI * 1.3);
-        p = R.blandaPose(p, P('neutral', { vingar: [6, 22 + 10 * v], luta: -(2 + 1.5 * v) }), k);
+        const k = inUt(clamp(d / 0.35)) * inUt(clamp((t1 + 0.35 - t) / 0.35)), v = Math.sin(d * 2 * Math.PI * 1.1);
+        p = R.blandaPose(p, P('neutral', { vingar: [0, 8 + 12 * v], luta: -(2 + 1.5 * v) }), k);
         f = R.blanda(f, R.param('jatteglad'), k);
       }
     }
-    if (flax > 0) {   // vingslagen ovanpå posen
-      const [, pf] = R.ROR.flaxa(t * 0.6), v = p.vinge ?? [0, 0], g = p.vingar ?? [0, 0];
-      p = { ...p, vinge: [0, 1].map(i => Math.max(v[i], pf.vinge[i] * flax)), vingar: [0, 1].map(i => g[i] + pf.vingar[i] * flax), lyft: (p.lyft ?? 0) + (pf.lyft + 60) * flax };
+    if (flax > 0) {   // vingslagen ovanpå posen: lugna och små, 1,1 slag/s (Sanna 2026-11-30, 0:42 "flying more calm"), kroppen följer efter i fas (0:51 "more fluid")
+      const fi = 2 * Math.PI * 1.1 * t, sida = 2 * Math.PI * 0.23 * t, fv = fart(s, t), v = (p.vinge ?? [0, 0]).map(x => 0.6 * x), g = p.vingar ?? [0, 0];
+      const c = i => (1 - Math.cos(fi - 0.2 * i)) / 2, amp = 0.26 + 0.1 * clamp(Math.abs(fv) / 500);
+      p = { ...p, vinge: [0, 1].map(i => v[i] + (1 - v[i]) * amp * c(i) * flax), vingar: [0, 1].map(i => g[i] + 7 * c(i) * flax),
+        lyft: (p.lyft ?? 0) - 7 * Math.sin(fi - 0.6) * flax, x: (p.x ?? 0) + 10 * Math.sin(sida) * flax, strack: (p.strack ?? 0) + 0.01 * Math.sin(fi - 0.9) * flax,
+        luta: (p.luta ?? 0) + (1.8 * Math.sin(sida - 0.7) + clamp(fv / 75, -9, 9)) * flax };
     }
+    { const tak = v => 20 * Math.tanh(v / 20);   // vingarna aldrig mer än ca 20° upp (uttrycket + posen): annars sticker undervingen ut åt sidan
+      p = { ...p, vingar: p.vingar.map((v, i) => tak(v + (f.vingar?.[i] ?? 0)) - (f.vingar?.[i] ?? 0)) }; }
     p = { ...p, x: (p.x ?? 0) + dx / RIGG_SKALA, lyft: (p.lyft ?? 0) - (hv + upp) / RIGG_SKALA };
     if (typeof f === 'string') f = R.param(f);
     R.rita(s.fig, R.blinka(f, t), p);
@@ -882,6 +910,7 @@ function levande(s, t) {
   }
   const bit = s.levande.filter(([t0]) => t0 <= t).at(-1);
   if (s.delEl?.length) ledder(s, t);
+  if (s.kod) fagelRita(s, t, fk);
   let h = 0, tr = '';
   if (bit) {
     const [t0, typ, t1] = bit, d = t - t0, inom = t1 === undefined ? 1 : inUt(clamp(d / 0.4)) * inUt(clamp((t1 - t) / 0.4));
@@ -900,6 +929,8 @@ function levande(s, t) {
     }
   }
   s.lyft = h + hv;
+  if (s.kod && fk) { s.lyft += fk * 7 * Math.sin(2 * Math.PI * (t * FLAX_HZ - 0.6));   // kroppen lyfts av nedslaget
+    tr += ` rotate(${(fk * (clamp(fart(s, t) / 90, -8, 8) + 1.5 * Math.sin(2 * Math.PI * 0.27 * t))).toFixed(2)} 0 100)`; }
   s.liv.setAttribute('transform', `translate(0 ${(-s.lyft).toFixed(1)}) ${tr}`);
 }
 // fågelns vinge flaxar kring sin rot (ca 1,6 slag/s), och flaggans duk fladdrar bakom pinnen kring kanten mot
@@ -913,6 +944,13 @@ function ledder(s, t) {
       const sx = 1 - 0.025 * (1 + fl) * (1 + Math.sin(t * 2 * Math.PI / 0.8)) / 2;
       im.setAttribute('transform', `translate(${px} ${py}) skewY(${a.toFixed(2)}) scale(${sx.toFixed(3)} 1) translate(${-px} ${-py})`); }
   }
+}
+// fågeln: lugna vingslag (FLAX_HZ), benen indragna i luften, näbben öppnas på varje pip, blinkar. På klossen står den med vingen vilande.
+const FLAX_HZ = 1.5, PIP = LJUD.filter(c => c.fil.includes('fagel-pip')).map(c => c.t);
+function fagelRita(s, t, fk) {
+  const oppen = PIP.concat(s.pip ?? []).reduce((v, a) => Math.max(v, bage((t - a) / 0.4)), 0), blink = (t + 1.3) % 3.1 < 0.15 ? 1 : 0, q = FAGEL[2] / FAGEL[1];
+  s.fagelG.setAttribute('transform', `scale(${t < s.bytt ? -1 : 1} 1) translate(${-400 * q} ${FAGEL[3] - FAGEL[2]}) scale(${q})`);
+  s.fagelG.innerHTML = fagelSvg('bla', { t: t * FLAX_HZ / 4, flax: 0.85 * fk, ben: fk, oppen, blink });
 }
 const aGung = t => A.hopp.reduce((s, h) => { const d = t - h; return d < 0 || d > 1.2 ? s : s + 0.1 * Math.sin(d * 2 * Math.PI / 0.45) * (1 - d / 1.2) ** 2; }, 0);   // mindre vick, dör ut snabbare (2026-11-21)
 // en kloss i bilden: läget ur kk, poppar fram (nederkanten kvar på golvet), hoppar på golvet men nickar fram mot kameran i muren
@@ -1002,7 +1040,7 @@ function rita(t) {
   for (const s of Object.values(SAKER)) {
     for (const [id] of s.streck) s.drag[id].rita(inUt(del(s.T[id], t)));
     const [x, y, sk] = s.kf.length ? lage(s, t) : [0, 0, 1], pop = s.svar !== undefined && t > s.svar ? 1 + 0.08 * Math.sin(Math.PI * clamp((t - s.svar) / 0.5)) : 1;
-    const hopp = s.hopp.reduce((h, h0) => h - 30 / sk * bage((t - h0) / 0.45), 0), S = sk * pop;
+    const hopp = s.hopp.reduce((h, h0) => h - 30 / sk * (s.flyger !== undefined ? bage((t - h0) / 0.8) ** 2 : bage((t - h0) / 0.45)), 0), S = sk * pop;
     let M = [S, 0, 0, S, x, y + S * hopp];
     let w = s.pa ? inUt(del(s.pa, t)) : 0;   // fri i bilden (0) eller på sin klossplatta (1)
     if (s.av) w *= 1 - inUt(del(s.av.slice(0, 2), t)) + inUt(del(s.av.slice(2), t));   // björnen hoppar ur klossen i dansen och tillbaka
@@ -1027,10 +1065,11 @@ function rita(t) {
       const lyft = -S * hopp + S * (s.lyft ?? 0) + (s.av ? 220 * (bage(del(s.av.slice(0, 2), t)) + bage(del(s.av.slice(2), t))) : 0);
       let golv = y + S * (s.markY ?? 250);
       if (s.flyg && t > s.flyg[0]) golv = lerp(s.flyg[2], golv, inUt(del([s.flyg[1] - 0.6, s.flyg[1]], t)));   // landar mjukt på nya stället
+      if (s.flyger !== undefined) golv = Math.max(golv, 900);   // skuggan ligger på golvet, inte på väggen, när den flyger högt
       const h = Math.max(0, golv - (y + S * (s.markY ?? 250)) + lyft), k = clamp(1 - h / 380), bas = syns ? (0.75 * ritad * (1 - b) + b) * (1 - w) : 0;
       const rx = (s.skuggaB ?? (s.R ? 185 : 150)) * sk, [mj, ka] = s.mark;
       for (const [e, r, op] of [[mj, rx * (0.7 + 0.3 * k), bas * (0.55 + 0.45 * k)], [ka, rx * 0.62 * (0.45 + 0.55 * k), bas * k * k]])
-        for (const [a, v] of Object.entries({ cx: x, cy: golv - r * 0.03, rx: r, ry: r * 0.2, opacity: op })) e.setAttribute(a, v.toFixed(3));
+        for (const [a, v] of Object.entries({ cx: x + sk * (s.markX ?? 0), cy: golv - r * 0.03, rx: r, ry: r * 0.2, opacity: op })) e.setAttribute(a, v.toFixed(3));
     }
     for (const [oga, glimt, r] of s.blink ?? []) { const blundar = (t + 10 + s.ki * 0.9) % 3 < 0.15;   // var tredje sekund, var sin fas
       oga.setAttribute('ry', r * 1.12 * (blundar ? 0.1 : 1)); glimt.setAttribute('opacity', blundar ? 0 : 1); }
