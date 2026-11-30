@@ -10,7 +10,7 @@ Igelkotten vill bygga en koja. Kritan ritar en potta av misstag, sedan isklossar
 - Igelkotten använder sin befintliga rigg och sina originaldelar. Tittut görs med hela figuren bakom hela huset; inga klippta kroppsdelar eller ansikten i öppningen.
 - Pottan är den befintliga röda v3-pottan, både i felritningen och i muren.
 - Alla Olivia-klipp används, och Malins utom sju gamla slutrepliker (se `UTE` i `kod/granska.mjs`). Textning med de verkliga talinsatserna finns i `abc-i-recept-3.srt`.
-- Slutmix: −15,0 LUFS och true peak −1,6 dBTP. Tidigare versioner är bevarade i `aldre/`.
+- Slutmix: −15,0 LUFS och true peak −1,6 dBTP. Den senaste gamla filmen (`fore-udda`) ligger i `aldre/` tills den nya är godkänd; äldre är bortstädade 2026-11-30.
 - Danssången `hej-i.m4a` (Sanna 2026-11-30) ligger i discot, hel och oklippt, och filmen slutar på den, som F. Versalen och gemenen dansar, klossarna åker upp på sista tonen. I svarar på hej då med `x-hejda` (Olivia v4, `olivia-2.mp3` 5,17–6,41). Film före det nya svaret: `aldre/abc-i-recept-3-fore-hejda.mp4`. Film före sången: `aldre/abc-i-recept-3-fore-sang.mp4`.
 
 ## Kontroller

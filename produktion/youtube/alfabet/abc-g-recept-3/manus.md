@@ -80,7 +80,7 @@ Prompter och mått: [`rekvisita/groda-abc.md`](../../../../rekvisita/groda-abc.m
 
 ### Ljudjustering 2026-11-30
 
-Förhandsvisningens mix låg på −22,8 LUFS och hade true peak −1,0 dBTP. Mixen har justerats med tvåpass `loudnorm` (I −14, TP −2,2, LRA 11 för marginal efter AAC-kodning). Avkodad slutfil: **−15,0 LUFS, true peak −1,7 dBTP**, 277,0 s inklusive AAC-avslut. Bildströmmen är identisk med föregående version, verifierad med SHA-256 över komprimerad videoström. Föregående film sparad i `aldre/abc-g-recept-3-fore-ljudmix-20261130.mp4`. Mätdata finns i `qa-2026-11-30/`. Detta är fortfarande en snabb förhandsvisning, ingen slutrendering. Vid en ny bildrendering behöver slutmixen justeras igen; råmixen i renderaren är oförändrad.
+Förhandsvisningens mix låg på −22,8 LUFS och hade true peak −1,0 dBTP. Mixen har justerats med tvåpass `loudnorm` (I −14, TP −2,2, LRA 11 för marginal efter AAC-kodning). Avkodad slutfil: **−15,0 LUFS, true peak −1,7 dBTP**, 277,0 s inklusive AAC-avslut. Bildströmmen är identisk med föregående version, verifierad med SHA-256 över komprimerad videoström. Föregående film är bortstädad 2026-11-30. Mätdata finns i `qa-2026-11-30/`. Detta är fortfarande en snabb förhandsvisning, ingen slutrendering. Vid en ny bildrendering behöver slutmixen justeras igen; råmixen i renderaren är oförändrad.
 
 - Inga djurnamn (grisen, grodan, katten), inga utdragna ord, ingen *"Lyssna!"*, inget *"Säg du"*, aldrig *"Vad kan det vara?"*, ingen `[excited]`.
 - *"Vem är det?"* för djuren, *"Vad blir det?"* för glassen.
@@ -94,6 +94,6 @@ Filmen slutar med sången *Gh dansar nu* (26 s, hel och oklippt) i stället för
 
 **Slutet (2026-11-30, ur F):** på sångens sista ton (sångtid 23,95) åker de tre klossarna (groda, gris och glass) upp som en scen, G och g står på dem och säger hej då, och figuren på mittklossen vinkar. Discokulan snurrar och kommer ner till `disco-skimmer-1`.
 
-**Ljudningen (2026-11-30):** *G, g, gris / groda / glass* är Olivia (v4, `olivia-3.mp3`) i stället för Malin, som i F, H och I. Klippen ligger i `olivia-3/`, Malins i `tagning-1/` och `tagning-2a/`. Tiderna är låsta i `index.html` (`D`), så bilden är oförändrad (samma SHA-256); bara ljudet är nytt: −15,7 LUFS, topp −2,0 dBFS. Förra ljudet: `aldre/abc-g-recept-3-ljud-fore-olivia.m4a`.
+**Ljudningen (2026-11-30):** *G, g, gris / groda / glass* är Olivia (v4, `olivia-3.mp3`) i stället för Malin, som i F, H och I. Klippen ligger i `olivia-3/`, Malins i `tagning-1/` och `tagning-2a/`. Tiderna är låsta i `index.html` (`D`), så bilden är oförändrad (samma SHA-256); bara ljudet är nytt: −15,7 LUFS, topp −2,0 dBFS. Förra ljudet är bortstädat 2026-11-30 (finns i commit `caaa6851`).
 
 **Muren och dansen (Sanna 2026-11-30, kväll):** den udda (katten) landar uppe till vänster (`UDDA = 2`), grisen står uppe till höger, och katten går ut åt vänster. Muren står 110 px längre till höger. Från svaret är allt ca 1,6 s senare. Grisen hoppar ur klossen på sångens första slag (`UR = [slag(0), slag(1)]`) och dansar ca 3,8 s före de stora bokstäverna i stället för 2,2. `krock.mjs`: inga krockar. Filmen är renderad om från muren (I: från discot) 2026-11-30 och ligger på feedbacksidan.
