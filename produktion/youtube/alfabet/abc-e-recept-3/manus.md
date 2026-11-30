@@ -2,6 +2,9 @@
 
 **Läge (2026-11-30): omgjord efter det nya receptet** (F–I), som A. Berättelsen, orden och Malins repliker är kvar. Nytt: discot med danssången `hej-e.m4a` (oklippt), gul dans med E och e (versal och gemen), gungan, pyramiden, lila dans, och E och e på klossarna till sist med vinken på sångens sista ord. Den udda (katten) sitter nere till höger i muren (`UDDA = 1`), och elefantens kloss slutar i mitten i gömleken. Ekollonet får hatt och fjäll och ekorren nos, mage, lår och svans i skissen, märket tittar på den som säger något, och viskningen är i närbild. Scenen är sammanslagen ur E:s gamla och A:s. Gamla filmen: `aldre/abc-e-recept-3-fore-2026-11-30.mp4`.
 
+**Ny danssång (30/11 kl. 20.20):** `hej-e-2.m4a` i stället för `hej-e.m4a` (som ligger kvar). 140 BPM, sången börjar direkt, så E och e dansar gult först och elefanten hoppar ut på *"Vi gungar hit"*. *"Elefanten dansar!"* spelas inte, det finns ingen paus för den. Sången slutar 21,4 s; musiken tonar ut 23–28 s och Malins hej då börjar 26,9 s, när sista tonen är slut. Bara discot är provrenderat.
+
+
 **Olivia (2026-11-30, Sannas ok, v4 via API, stability 0,5, similarity 0,75):** `x-hejda` (0,08–1,53 ur `olivia-hejda-2026-11-30.mp3`, `[cheerful] E! E!`, utan språkkod blir bokstavsnamnet rent (med `sv` blev *e* till *eä*)) hörs i hej då, och ljudningen är Olivia i stället för Malin: 0–1,93 (elefant) och 2,17–3,97 (ekorre) ur `olivia-ljudning-2026-11-30.mp3` (utan språkkod). Originalen ligger i `produktion/ljud-original/roster/abc-e-recept-3/`, Malins klipp i röstmappens `malin-ljudning/`. Munnen och hoppen i hej då följer tonerna. Skissen vaggar svagt medan barnet gissar, så att bilden aldrig står helt still.
 
 Gjord 2026-11-20 efter `format/abc-recept-3-kompisen-vill.md`, byggd ur `../abc-e/`. Sanna gillar formen och har skrivit om replikerna (61 rader). Inte slutrenderad.

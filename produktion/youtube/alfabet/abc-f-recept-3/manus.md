@@ -2,6 +2,9 @@
 
 Påbörjad 2026-11-28 efter `format/abc-recept-3-kompisen-vill.md`. Scenen byggs av E (`../abc-e-recept-3/index.html`, med E:s riktning). **Status: replikerna godkända och inspelade 2026-11-28 (se Röster). Scenen byggd 2026-11-28 (`index.html`), förhandsvisning `--snabb`; väntar på Sannas granskning.**
 
+**Ny danssång (30/11 kl. 20.35):** `hej-f-2.m4a` i stället för `hej-f.m4a` (som ligger kvar). 100 BPM, samma ord och ordning.
+
+
 **Meningen:** Fjärilen vill flyga ikapp men har ingen att flyga med. Malin ber kritan rita en kompis på F. Kritan ritar fel (kon, som inte kan flyga, hej då!). Kritan ritar fågeln, och de flyger tillsammans. Vart ska de flyga? Kritan ritar en flagga, och båda flyger dit.
 
 Filten gick bort (Sanna 2026-11-28): en filt över fjärilen är svår att animera, eftersom vingarna flaxar och fjärilen inte har armar eller ben. Nu rör sig alla med det de redan kan: fjärilen och fågeln flaxar, flaggan fladdrar.
@@ -99,7 +102,7 @@ Discot har sången *Hej Eff* (Sannas tagning ur ElevenLabs Music, `assets/ljud/m
 - **Bokstaven dansar (`FDANS`), två långa bilder:** gult på *"Nu kommer Eff"* och *"Hej på dig, Eff"* (F skuttar in, lilla f poppar upp på svaret), och lila från *"Bokstaven Eff"* till slutet. Fler korta klipp blev för flashigt (Sanna 2026-11-30).
 - **Discot emellan (8,6–20 s):** närbild på fjärilen på *"vi gungar hit, vi gungar dit"*, klossarna snurrar en i taget och hoppar på första *"hopp"*, fjärilen hoppar in i sin kloss på andra, pyramiden står klar på tredje.
 - **Slutet:** i den lila bilden, efter sista tonen: *"Hej då! Vi ses!"*, F svarar jätteglatt *"F! F!"* (`x-hejda`, Olivia v4, ur `olivia-glad-4.mp3` 0,03–0,42 + 0,60–1,12, texten `[cheerful] Eff! Eff!`), båda hoppar på varje F och bilden tonar ut. Ingen musik efter sången.
-- **Kvar att göra:** prenumerera-outrot sist (Sanna 2026-11-30: senare).
+- Prenumerera-kortet ligger sist sedan 2026-11-30 (`../satt-ihop.sh`).
 - Borta ur filmen: Malins två snurr-repliker, *"Nu är vi klara för i dag."*, de tre orden en gång till, märkets *"F! F!"*, *"Tack för att du lekte med F!"* och utrullningen. Filmen är 4:26.
 
 ## Genomgång 2026-11-30 (eftermiddag, hela filmen)

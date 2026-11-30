@@ -1,6 +1,6 @@
 # Kritans ABC J – recept 3: Jordgubben fryser
 
-Utkast 2026-11-30 efter `format/abc-recept-3-kompisen-vill.md`. **Status: Malin (2026-11-30, Sannas tagning) och Olivia inspelade och delade.** Bilderna är gjorda och urklippta (2026-11-30). Sången saknas. Orden valde Sanna 2026-11-30: jordgubbe, jacka, juice.
+Utkast 2026-11-30 efter `format/abc-recept-3-kompisen-vill.md`. **Status: Malin (2026-11-30, Sannas tagning) och Olivia inspelade och delade.** Bilderna är gjorda och urklippta (2026-11-30). Scenen är byggd fram till danssången, som saknas. Orden valde Sanna 2026-11-30: jordgubbe, jacka, juice.
 
 **Meningen:** Jordgubben fryser och vill ha något varmt på sig. Malin ber kritan, och det måste börja på J. Kritan ritar fel (en glass, som är kall, hej då!). Kritan ritar en jacka, och jordgubben blir varm och hoppar. Då blir den törstig. Kritan ritar juice, och jordgubben dricker upp den.
 
@@ -17,7 +17,7 @@ Handlingen är *Fryser* i receptets meny, som ingen bokstav har använt än. H h
 
 **Utan armar:** jordgubben hoppar, vickar, lutar sig, gungar och har uttryck. Den vinkar inte och håller inget. Malin säger därför inget om att vinka eller ta.
 
-**Bokstaven J:** färgen väljs när jordgubben (röd) är klar, så att de skiljer sig. A–G har rött, blått, lila, orange, grönt, turkost och solgult, I är korall.
+**Bokstaven J:** limegrön (`#86B52C`). A–G har rött, blått, lila, orange, grönt, turkost och solgult, H är rosa, I är korall.
 
 ## Uppslagen
 
@@ -41,7 +41,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 | | Kritan ritar glaset, juicen, sugröret sist (frågan på sugröret) | Hmm … · Vad blir det? · Juice! · Juice börjar också på Ji! | `p-j-j-juice`, `x-ja` |
 | | Glaset glider fram, sugrörets spets stannar vid munnen. Juicen sjunker i två steg (`slurp`) | Jordgubben dricker juice. | |
 | | Närbild: ler, sedan sista klunken, glaset är tomt | Mums! Vad gott! · Titta, juicen är slut! · Nu är jordgubben varm och glad. | |
-| 7 Leken | Gömleken: jordgubbens kloss slutar till höger (I: vänster). Muren: `UDDA` 2, glassens kloss uppe till vänster | Nu leker vi med klossarna! · Titta noga på jordgubben. · Var är jordgubben nu? · Där är jordgubben! · Här kommer en kloss till! · Vilken kloss ska bort? · Vilken börjar inte på Ji? *(paus)* · Glass? · Men titta! En glass! · Glass börjar inte på Ji. · Hej då, glassen! | `x-nej` |
+| 7 Leken | Gömleken: jordgubbens kloss slutar i mitten. Muren: `UDDA` 2, glassens kloss uppe till vänster | Nu leker vi med klossarna! · Titta noga på jordgubben. · Var är jordgubben nu? · Där är jordgubben! · Här kommer en kloss till! · Vilken kloss ska bort? · Vilken börjar inte på Ji? *(paus)* · Glass? · Men titta! En glass! · Glass börjar inte på Ji. · Hej då, glassen! | `x-nej` |
 | 8 Disco och slut | Klossarna hoppar på sina ord. Danssången, slutet som F | Jordgubbe, jacka, juice. · Alla tre börjar på Ji! · Nu blir det disco! · Titta, jordgubben dansar! · Hej då! Vi ses! | `x-hejda` |
 
 ## Att tänka på i bygget
@@ -50,7 +50,8 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 - **Sugröret** stannar vid munnen, aldrig i ansiktet. Täta bilder, 6 per sekund, runt jackan och båda klunkarna.
 - **Huttrandet** är litet och långsamt (2–3 vick), inte en darrning över hela bilden. Inget läskigt, ingen snö.
 - Uttal: *Ji* i Malins manus är bokstavsnamnet. *Juice* uttalas som vanligt på svenska.
-- **Danssången** `hej-j.m4a` finns inte än (prompten: `../abc-sang/prompt-j.txt`).
+- **Danssången** `hej-j.m4a` (Sanna 2026-11-30, "Ji dansar med oss", 140 BPM) ligger i discot, hel och oklippt. Tiderna i `SANG` är mätta ur den. Raden *"Bokstaven Ji!"* sjungs inte i tagningen; bokstäverna tar över efter *"nu dansar vi!"*.
+- **Jackan av** före leken: den öppnar sig, svävar upp och hoppar in på sin kloss. Glaset är fullt igen på klossen.
 
 ## Röster
 

@@ -31,7 +31,7 @@ const ell = (cx, cy, rx, ry) => `M${cx} ${cy - ry} C${cx + rx * .55} ${cy - ry} 
 const render = navigator.webdriver;
 const ROST = 'assets/ljud/roster/alfabet/abc-f-recept-3';   // Malin (Eleven v4, 2026-11-28, tagning 2 + fyra rader ur tagning 1) och F:s toner (Olivia, v3), se manus.md
 const fil = n => `${ROST}/${n}.m4a`;
-const effekt = n => `assets/ljud/effekter/${n}/${n}-1.m4a`;
+const effekt = n => `assets/ljud/effekter/${n}/${n}-${n === 'jippi' ? 4 : 1}.m4a`;   // jippi-1 börjar mitt i ordet (hördes avklippt, Sanna 2026-11-30), jippi-4 är hel
 const langd = async (f, reserv) => {   // m4a-längden ur mvhd, som i gissa.js
   const r = await fetch('/' + f).catch(() => null); if (!r?.ok) return reserv;
   const b = new DataView(await r.arrayBuffer());
@@ -649,12 +649,12 @@ const KULA = { ner: t + 0.2 };
 const LEKSLUT = t + 0.3;   // lekmusiken har tonat ut när Malin säger "Nu blir det disco!", ett skimmer sväller medan kulan kommer ner, och sången börjar rent
 fxf(t + 1.0, 'disco-skimmer/disco-skimmer-1', 0.7);   // gjord till filmen; maansken-1 och -2 är tysta filer (mätt 2026-11-30)
 t = sag(t + 0.3, 'p-nu-dansar') + 0.1;
-// Sången (ElevenLabs Music, Sanna 2026-11-30, "Hej Eff", 26 s), hela och oklippt: 108 BPM, första slaget 0,0 s. Tiderna är sångens egna, mätta ur
+// Sången (ElevenLabs Music, Sanna 2026-11-30, "Hej Eff", 26 s), hela och oklippt: 100 BPM, första slaget 0,0 s. Tiderna är sångens egna, mätta ur
 // den (sången skild från musiken): "hopp" i refrängen, de tre "hej" på slutet, raden med gungar hit och dit, ett mellanslag där en kloss snurrar,
 // och när svarsrösten sjunger bokstaven. Introt (0–4,4 s) är utan sång: ljusen tänds på första slaget, kompisen hoppar ut och Malin får sin replik.
-const SANG = { fil: 'assets/ljud/musik/abc-sang/hej-f.m4a', langd: 26, slut: 25.0, vol: 0.95, hopp: [13.89, 16.11, 18.33], heja: [22.52, 23.08, 23.64], gunga: [8.6, 11.2],
-  paus: 12.2, eko: [5.82, 6.12, 8.05, 8.38, 12.5, 12.8, 15.3, 17.5, 21.4, 21.7] };
-const SLAG = 60 / 108, MUSIK_DISCO = t + 0.25, SLAG_N = Math.ceil((SANG.heja[2] + 1) / SLAG);
+const SANG = { fil: 'assets/ljud/musik/abc-sang/hej-f-2.m4a', langd: 26, slut: 25.1, vol: 0.95, hopp: [13.55, 15.95, 18.3], heja: [22.1, 22.7, 23.6], gunga: [9.2, 11.3],
+  paus: 12.4, eko: [5.66, 6.2, 8.1, 8.68, 12.55, 12.85, 15.1, 17.5, 21.35] };   // andra tagningen (Sanna 2026-11-30 kväll), mätt ur den (demucs + whisper): 100 BPM, sång 4,35–24,4 s
+const SLAG = 60 / 100, MUSIK_DISCO = t + 0.25, SLAG_N = Math.ceil((SANG.heja[2] + 1) / SLAG);
 const sang = x => MUSIK_DISCO + x;
 const slag = k => MUSIK_DISCO + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
 // Torndansen (Sanna 2026-11-18 kväll: "building a tower, rotating spinning, one at a time"): raden glider isär åt sidorna,
@@ -674,7 +674,7 @@ const slag = k => MUSIK_DISCO + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
   const START = new Map([[lb, LX], [fjaril, RX0], [c1, 1700]]);
   for (const s of RADEN) s.slutAv = [DISCO[0], DISCO[0] + 0.9, 1e9, 1e9 + 1];   // rak i tornen och pyramiden, annars går de in i varandra (ABC-b3)
   RADEN.forEach(s => flyttaK(s, DISCO[0], torn(START.get(s), 0), PS, 0.9, s === fjaril && Math.abs(START.get(s) - 960) > 400 ? 330 : 0)); fx(DISCO[0], 'swoosh', 0.5);   // kompisens kloss hoppar över den andra (klosskrockar 2026-11-22)
-  const UR = [slag(4) - 0.56, slag(4)], IN = [sang(SANG.hopp[1]) - 0.6, sang(SANG.hopp[1])];   // hoppet ut i introt, och in på andra "hopp"
+  const UR = [slag(3.4) - 0.56, slag(3.4)], IN = [sang(SANG.hopp[1]) - 0.6, sang(SANG.hopp[1])];   // hoppet ut i introt, och in på andra "hopp"
   fjaril.av = [...UR, ...IN]; fjaril.kf.push([UR[0] - 0.01, ...lageKf(fjaril, UR[0] - 0.01)], [UR[0], 960, 694, 1.0]);   // står kvar på sin plats tills leken (annars glider den dit hela filmen)   // stor mitt på golvet framför klossarna, fötterna ca 985
   fx(UR[0] - 0.1, 'vingflax', 0.7, { langd: 1.2, fade: 0.4 }); fxf(UR[0], BRUM(2), 0.9, { langd: 0.7, fade: 0.25 });   // jublar i hoppet, före Malins replik
   fjaril.levande.push([UR[1], 'dansa', IN[0] - 0.2]);
@@ -716,7 +716,7 @@ DISCO[1] = KULA.upp = 1e9;   // discot är på tills bokstäverna tar över bild
 t = sang(SANG.slut) + 0.1;
 const HEJDA_HOPP = [];
 { const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; A.mun.push([a + 0.1, a + 0.4], [a + 0.6, a + 0.95]); HEJDA_HOPP.push(a + 0.14 - MUSIK_DISCO, a + 0.7 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
-const UT = [t, t + 0.9], DURATION = UT[1] + 0.4;
+const IRIS = [t, t + 1.1, t + 1.45, t + 1.95], UT = [t + 1.95, t + 2.35], DURATION = UT[1];   // kritirisen runt bokstavens ansikte och svart, sedan prenumerera-kortet (Sanna 2026-11-30)
 // Musiken i tre delar (Sanna 2026-11-18 kväll: den korta slingan hördes gå om): Gissa teckningens bädd medan kritan ritar,
 // Städa-radions sömlösa slinga (64 s) under leken och den funkiga tagningen (disco-funkig.m4a) i discot och till slutet.
 const LEKMUSIK = Math.max(NULEKER, LEKSLUT - 64);   // slingan är 64 s och går aldrig om: skarven hördes grumlig (Sanna 2026-11-30, 0:03)
@@ -780,14 +780,14 @@ await ladda(KULA_F);
 // klipps inte i korta bitar ("too many short cuts gets to flashy"). Ingen snurrar, inget blinkar.
 // [från, till (sångens tid), färg, [versalen, gemenen] som [x, y (foten), skala, när den kommer, x efter första hoppet], hopp, poppar]
 const FDANS = [
-  [slag(8) - MUSIK_DISCO, 8.6, '#FFD468', [[960, 900, 1.02, 4.36, 650], [1330, 900, 0.8, SANG.eko[0]]], [5.5, 7.02, SANG.eko[2]], [SANG.eko[0]]],
-  [slag(36) - MUSIK_DISCO, 1e9, '#C9B2F4', [[960, 900, 1.02, 0, 650], [1330, 900, 0.8, SANG.eko[8]]], [21.0, ...SANG.heja, ...HEJDA_HOPP], [SANG.eko[8]]]];   // från "Bokstaven …" till slutet, utan klipp
+  [slag(7) - MUSIK_DISCO, 9.2, '#FFD468', [[960, 900, 1.02, 4.25, 650], [1330, 900, 0.8, SANG.eko[0]]], [5.05, 6.65, SANG.eko[2]], [SANG.eko[0]]],
+  [slag(34) - MUSIK_DISCO, 1e9, '#C9B2F4', [[960, 900, 1.02, 0, 650], [1330, 900, 0.8, SANG.eko[8]]], [20.7, ...SANG.heja, ...HEJDA_HOPP], [SANG.eko[8]]]];   // från "Bokstaven …" till slutet, utan klipp
 for (const x of FDANS.flatMap(v => v[5])) fx(sang(x), 'pop', 0.35);
 const fdSvg = el('svg', { viewBox: '0 0 1920 1080', style: 'display:none' }, document.getElementById('scen'));
 fdSvg.innerHTML = `<defs><radialGradient id="fd-g"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
   <rect width="1920" height="1080"/><g fill="#fff" opacity=".2">${Array.from({ length: 12 }, (_, i) => `<path d="M0 0L-170 -1400L170 -1400Z" transform="rotate(${i * 30})"/>`).join('')}</g>
-  <circle cx="960" cy="560" r="620" fill="url(#fd-g)"/><ellipse cx="960" cy="950" rx="1080" ry="190" fill="#fff" opacity=".2"/><rect width="1920" height="1080" filter="url(#korn)"/><g></g><g></g><rect width="1920" height="1080" style="fill:#FBF7EE" opacity="0"/>`;
-const [fdFarg] = fdSvg.querySelectorAll('rect'), fdStral = fdSvg.querySelector('g'), fdSken = fdSvg.querySelector('circle'), [fdG, fdGn, fdUt] = [...fdSvg.children].slice(-3);   // fdUt: tonar ut till papperet
+  <circle cx="960" cy="560" r="620" fill="url(#fd-g)"/><ellipse cx="960" cy="950" rx="1080" ry="190" fill="#fff" opacity=".2"/><rect width="1920" height="1080" filter="url(#korn)"/><g></g><g></g><g></g>`;
+const [fdFarg] = fdSvg.querySelectorAll('rect'), fdStral = fdSvg.querySelector('g'), fdSken = fdSvg.querySelector('circle'), [fdG, fdGn, fdUt] = [...fdSvg.children].slice(-3);   // fdUt: kritirisen på slutet
 // gnistor runt den som poppar upp eller landar på sitt nya ställe
 const fdGnistor = FDANS.flatMap(([, , , fig, , pop]) => pop.flatMap(x => [[-1, -0.85, 1.1], [1, -0.95, 1.4], [0.95, 0.2, 0.9]].map(([dx, dy, sk], i) =>
   [x + 0.08 + i * 0.07, fig[1][0] + dx * 230, 660 + dy * 210, sk, el('path', { d: STJARNA, fill: '#FFF3C4', stroke: '#fff', 'stroke-width': 8, 'stroke-linejoin': 'round', 'paint-order': 'stroke' }, fdGn)])));
@@ -802,7 +802,8 @@ const fdFig = [0, 1].map(n => { const typ = fdTyp[n], sk = el('ellipse', { fill:
     smil: el('path', { fill: 'none', stroke: '#231A16', 'stroke-linecap': 'round', 'stroke-width': 0.36 * R, d: `M${hx - 0.95 * R} ${hy + 1.92 * R} Q${hx} ${hy + 2.92 * R} ${hx + 0.95 * R} ${hy + 1.92 * R}` }, g) }; });
 // Slutet: de tre f-klossarna åker upp underifrån som en scen på sista tonen, F och f står på dem och alla säger hej då
 // (Sanna 2026-11-30: "in the final purple maybe use blocks so they are easier to see", "composition dont look great"). Klossarna är de riktiga, tagna som en bild ur K en gång.
-const VAN_T = 23.95, VAN_S = 290, VAN_X = [654, 960, 1266], VAN_Y = 852, VAN_TOPP = VAN_Y - 0.48 * VAN_S, VAN_BILD = 0.66, VAN = [fagel, fjaril, flagga];
+const VAN_S1S = [0.8, 0.64], VAN_S1 = VAN_S1S[0];   // versalens och gemenens storlek på klossarna
+const VAN_T = 24.0, VAN_S = 290, VAN_X = [654, 960, 1266], VAN_Y = 852, VAN_TOPP = VAN_Y - 0.48 * VAN_S, VAN_BILD = 0.66, VAN = [fagel, fjaril, flagga];
 const vanG = el('g', {}), vanSk = VAN.map(() => el('ellipse', { fill: 'url(#sakskugga-g)' }, vanG)), vanLyft = el('g', {}, vanG), vanBild = el('image', { width: 1920, height: 1080 }, vanLyft);
 fdG.insertBefore(vanG, fdG.firstChild);
 const vanPlats = VAN.map(() => el('g', {}, vanLyft));   // var sak på sin platta
@@ -833,9 +834,17 @@ function vannerRita(u, t) {
 // Hoppet: hukar, sträcker sig i luften och trycks ihop mjukt när den landar. k = sekunder från ordet; ger [höjd 0–1, sträckning].
 const fdHopp = k => [bage((k + 0.12) / 0.46), -0.05 * bage((k + 0.28) / 0.16) + 0.05 * bage((k + 0.12) / 0.46) - 0.06 * bage((k - 0.34) / 0.26)];
 const fdPop = k => k <= 0 ? 0 : 1 - Math.exp(-10 * k) * Math.cos(11 * k);   // poppar upp med lite för mycket och lägger sig
+// Kritirisen (som avsnittens slut och prenumerera-kortet): svart utanför, krämvit vinglig ring. 1400 → 250 runt versalens ansikte, står, → 0, svart.
+function kritiris(t) {
+  if (t < IRIS[0]) { if (fdUt.firstChild) fdUt.innerHTML = ''; return; }
+  const m = k => k * k * (3 - 2 * k), r = t < IRIS[2] ? lerp(1400, 250, m(clamp((t - IRIS[0]) / (IRIS[1] - IRIS[0])))) : lerp(250, 0, m(clamp((t - IRIS[2]) / (IRIS[3] - IRIS[2]))));
+  const { huvud: [hx, hy], fot } = fdTyp[0], cx = VAN_X[0] + VAN_S1 * (hx - (fot[0] + fot[1]) / 2), cy = VAN_TOPP + VAN_S1 * (hy - FD_FOT);
+  const ring = 'M' + Array.from({ length: 145 }, (_, j) => { const a = j / 144 * 2 * Math.PI, rr = r * (1 + 0.07 * Math.sin(9 * a + t * 0.8)); return `${(cx + rr * Math.cos(a)).toFixed(1)} ${(cy + rr * Math.sin(a)).toFixed(1)}`; }).join('L') + 'Z';
+  fdUt.innerHTML = `<path d="M-50 -50H1970V1130H-50Z ${r > 1 ? ring : ''}" fill="#101010" fill-rule="evenodd"/>` + (r > 1 ? `<path d="${ring}" fill="none" stroke="#fff8e0" stroke-width="${Math.min(14, r / 4)}" stroke-linejoin="round"/>` : '');
+}
 function fdans(t) {
   const u = t - MUSIK_DISCO, n = FDANS.findIndex(([a, b]) => u >= a && u < b), s = FDANS[n];
-  fdSvg.style.display = s ? '' : 'none'; if (!s) return; fdUt.setAttribute('opacity', del(UT, t).toFixed(3));
+  fdSvg.style.display = s ? '' : 'none'; if (!s) return; kritiris(t);
   const [a, b, farg, fig, hopp] = s, gransar = (x, i) => FDANS.some(v => Math.abs(v[i] - x) < 0.01);
   // in och ut som en rund öppning som växer lugnt på slaget
   const oppen = Math.min(gransar(a, 1) ? 1 : 1 - (1 - clamp((u - a) / 0.6)) ** 2, gransar(b, 0) ? 1 : 1 - clamp((u - b + 0.5) / 0.5) ** 2);
@@ -847,7 +856,7 @@ function fdans(t) {
   vannerRita(n ? u : -1, t);
   const o = A.mun.reduce((m, [x, e]) => Math.max(m, Math.sin(Math.PI * clamp((t - x + 0.04) / (e - x + 0.08)))), 0);   // sjunger svaren, som märket
   fdFig.forEach((F, i) => { let [x, y, sk, fran, x2 = x] = fig[i] ?? [0, 0, 0, 1e9]; const [hx, hy, R] = F.typ.huvud, fot = F.typ.fot, kom = a < 5 && i === 0;
-    if (n && u > VAN_T) { const h = vanHem(u), s1 = [0.8, 0.64][i], xx = VAN_X[2 * i] - s1 * (fot[0] + fot[1]) / 2;   // in över sin kloss, som sedan lyfter upp den
+    if (n && u > VAN_T) { const h = vanHem(u), s1 = VAN_S1S[i], xx = VAN_X[2 * i] - s1 * (fot[0] + fot[1]) / 2;   // in över sin kloss, som sedan lyfter upp den
       x = lerp(i ? x : x2, xx, h); x2 = x; sk = lerp(sk, s1, h); y = Math.min(y, VAN_TOPP + vanDy(u)); }
     const p = kom ? 1 : fran <= a ? 1 : fdPop(u - fran), syns = u >= fran && p > 0.02;
     F.g.style.display = F.sk.style.display = syns ? '' : 'none'; if (!syns) return;

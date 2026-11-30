@@ -324,7 +324,11 @@ Hej, hej, hej Ghé!
 - Rörelsen: tyngden ner på slaget, gung på två slag, lutningen hänger efter, mjukt hukande före och efter hopp. Lugnt, inte studsigt; ingen snurrar, inget blinkar. Munnen följer svaren.
 - Figurerna rör aldrig varandra, också när de gungar mot varandra.
 
-**Slutet (samma i varje bokstav).** På sångens sista ton (`VAN_T`) åker bokstavens tre klossar upp underifrån i rad, tätt ihop mitt i bild, som en scen. Versalen och gemenen ställer sig över ytterklossarna och lyfts upp på dem (versalen till vänster, kompisens kloss i mitten). Klossarna är de riktiga, tagna som en bild en gång (`vanStart`), och sakerna på dem lever lite. Inga små lösa vänner vid kanterna (Sanna 2026-11-30: de syntes inte och kompositionen blev inte bra). Sedan, i samma lila bild: Malin: *"Hej då! Vi ses!"*, bokstaven svarar jätteglatt med sin bokstav två gånger (`x-hejda`, Olivia v4, `[cheerful]`), båda hoppar på varje, står kvar på klossarna ca 1,5 s och bilden tonar ut till papperet. Ingen musik, inga ord igen, ingen utrullning. Sedan kommer prenumerera-outrot (`produktion/youtube/prenumerera/`), som läggs till när filmen sätts ihop. Replikerna `n-allt-for-idag`, `n-vad-kul` och snurr-replikerna behövs inte.
+**Slutet (samma i varje bokstav).** På sångens sista ton (`VAN_T`) åker bokstavens tre klossar upp underifrån i rad, tätt ihop mitt i bild, som en scen. Versalen och gemenen ställer sig över ytterklossarna och lyfts upp på dem (versalen till vänster, kompisens kloss i mitten). Klossarna är de riktiga, tagna som en bild en gång (`vanStart`), och sakerna på dem lever lite. Inga små lösa vänner vid kanterna (Sanna 2026-11-30: de syntes inte och kompositionen blev inte bra). Sedan, i samma lila bild: Malin: *"Hej då! Vi ses!"*, bokstaven svarar jätteglatt med sin bokstav två gånger (`x-hejda`, Olivia v4, `[cheerful]`), båda hoppar på varje, står kvar på klossarna ca 1,5 s och **kritirisen** (`kritiris()` i scenen, 1400 → 250 på 1,1 s, står 0,35 s, → 0 på 0,5 s, 0,4 s svart) sluter sig runt versalens ansikte. Ingen musik, inga ord igen, ingen utrullning. **Sedan prenumerera-kortet i alla ABC-filmer** (Sanna 2026-11-30: *"add prenumerera on all ends"*): kör `bash produktion/youtube/alfabet/satt-ihop.sh abc-<bokstav>-recept-3` sist, efter varje rendering. Den renderar bara om slutet, byter ljudspåret och lägger kortet (svart in, svart ut) sist; `--fran <sekund>` tar mer, t.ex. från discot när sången byts. Den kan köras om utan att kortet dubbleras.
+
+**Jublet på slutet är `jippi-4`** (Sanna 2026-11-30: *"the yay on end sounds a bit clipped"*): `jippi-1` börjar mitt i ordet. `effekt()` i scenen väljer `jippi-4` överallt. Lyssna på hela jublet i QA: det ska ha en ansats, klinga ut av sig självt och vara slut före svart.
+
+Replikerna `n-allt-for-idag`, `n-vad-kul` och snurr-replikerna behövs inte.
 
 ## Ny bokstav
 
@@ -350,7 +354,7 @@ F (`abc-f-recept-3/index.html`) är förlagan för de här delarna. **Frågan, V
 | Slutet | `VAN`, `vanStart`, `vannerRita` och raden `vanHem` i `fdans` | `VAN` = de tre sakerna från vänster till höger. Kopiera **G** eller **H** hellre än F: riggen i mitten, och sakerna på sidorna är kopior av sina egna bilder (`vanKopia`). `VAN_BILD` är storleken på var platta (hela saken innanför ramen, också den vinkande armen). En bred bokstav (H) får lägre `s1`, så att fötterna står på klossen |
 | Röstnivåer | `LYFT_DB` | mät talnivån per fil när Malins tagning är delad |
 
-Den färdiga filmens ljud lyfts till −15 LUFS med topp under −1,5 dB efter slutrenderingen. Råmixen ligger på ca −22 LUFS. `verktyg/jamna-ljud.sh` gav topp −0,6 i F; lyft i stället från `…-effekter.wav` med limiter 0,79 i 192 kHz.
+Den färdiga filmens ljud lyfts till −15 LUFS med topp under −1,5 dB efter slutrenderingen. Råmixen ligger på ca −22 LUFS. `verktyg/jamna-ljud.sh` gav topp −0,6 i F; `satt-ihop.sh` gör lyftet från `…-effekter.wav` (limiter 0,77 i 192 kHz); `--bara-ljud` byter bara ljudet i en ihopsatt film.
 
 ## Öppet
 

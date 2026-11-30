@@ -29,7 +29,7 @@ const render = navigator.webdriver;
 // Datorrösten ligger kvar i platshallare/.
 const ROST = 'assets/ljud/roster/alfabet/abc-c-recept-3';   // Malins tagning 2 (ElevenLabs, Malin – Professional Swedish Narration, Eleven v4, stability 0,5, similarity 0,75, 2026-11-21), fem rader ur tagning 1; delad med verktyg/dela-tagning.py
 const fil = n => `${ROST}/${n}.m4a`;
-const effekt = n => `assets/ljud/effekter/${n}/${n}-1.m4a`;
+const effekt = n => `assets/ljud/effekter/${n}/${n}-${n === 'jippi' ? 4 : 1}.m4a`;   // jippi-1 börjar mitt i ordet (hördes avklippt, Sanna 2026-11-30), jippi-4 är hel
 const langd = async (f, reserv) => {   // m4a-längden ur mvhd, som i gissa.js
   const r = await fetch('/' + f).catch(() => null); if (!r?.ok) return reserv;
   const b = new DataView(await r.arrayBuffer());
@@ -710,7 +710,7 @@ DISCO[1] = KULA.upp = 1e9;   // discot är på tills bokstäverna tar över bild
 t = sang(SANG.slut) + 0.1;
 const HEJDA_HOPP = [];
 { const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; A.mun.push([a + 0.2, a + 0.6], [a + 0.94, a + 1.39]); HEJDA_HOPP.push(a + 0.22 - MUSIK_DISCO, a + 0.96 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
-const UT = [t, t + 0.9], DURATION = UT[1] + 0.4;
+const IRIS = [t, t + 1.1, t + 1.45, t + 1.95], UT = [t + 1.95, t + 2.35], DURATION = UT[1];   // kritirisen runt bokstavens ansikte och svart, sedan prenumerera-kortet (Sanna 2026-11-30)
 // Musiken i tre delar (Sanna 2026-11-18 kväll: den korta slingan hördes gå om): Gissa teckningens bädd medan kritan ritar,
 // Städa-radions sömlösa slinga (64 s) under leken och den funkiga tagningen (disco-funkig.m4a) i discot och till slutet.
 const LEKMUSIK = Math.max(NULEKER, LEKSLUT - 64);   // slingan är 64 s och går aldrig om: skarven hördes grumlig (Sanna 2026-11-30, 0:03)
@@ -780,8 +780,8 @@ for (const x of FDANS.flatMap(v => v[5])) fx(sang(x), 'pop', 0.35);
 const fdSvg = el('svg', { viewBox: '0 0 1920 1080', style: 'display:none' }, document.getElementById('scen'));
 fdSvg.innerHTML = `<defs><radialGradient id="fd-g"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
   <rect width="1920" height="1080"/><g fill="#fff" opacity=".2">${Array.from({ length: 12 }, (_, i) => `<path d="M0 0L-170 -1400L170 -1400Z" transform="rotate(${i * 30})"/>`).join('')}</g>
-  <circle cx="960" cy="560" r="620" fill="url(#fd-g)"/><ellipse cx="960" cy="950" rx="1080" ry="190" fill="#fff" opacity=".2"/><rect width="1920" height="1080" filter="url(#korn)"/><g></g><g></g><rect width="1920" height="1080" style="fill:#FBF7EE" opacity="0"/>`;
-const [fdFarg] = fdSvg.querySelectorAll('rect'), fdStral = fdSvg.querySelector('g'), fdSken = fdSvg.querySelector('circle'), [fdG, fdGn, fdUt] = [...fdSvg.children].slice(-3);   // fdUt: tonar ut till papperet
+  <circle cx="960" cy="560" r="620" fill="url(#fd-g)"/><ellipse cx="960" cy="950" rx="1080" ry="190" fill="#fff" opacity=".2"/><rect width="1920" height="1080" filter="url(#korn)"/><g></g><g></g><g></g>`;
+const [fdFarg] = fdSvg.querySelectorAll('rect'), fdStral = fdSvg.querySelector('g'), fdSken = fdSvg.querySelector('circle'), [fdG, fdGn, fdUt] = [...fdSvg.children].slice(-3);   // fdUt: kritirisen på slutet
 // gnistor runt den som poppar upp eller landar på sitt nya ställe
 const fdGnistor = FDANS.flatMap(([, , , fig, , pop]) => pop.flatMap(x => [[-1, -0.85, 1.1], [1, -0.95, 1.4], [0.95, 0.2, 0.9]].map(([dx, dy, sk], i) =>
   [x + 0.08 + i * 0.07, fig[1][0] + dx * 230, 660 + dy * 210, sk, el('path', { d: STJARNA, fill: '#FFF3C4', stroke: '#fff', 'stroke-width': 8, 'stroke-linejoin': 'round', 'paint-order': 'stroke' }, fdGn)])));
@@ -796,6 +796,7 @@ const fdFig = [0, 1].map(n => { const typ = fdTyp[n], sk = el('ellipse', { fill:
     smil: el('path', { fill: 'none', stroke: '#231A16', 'stroke-linecap': 'round', 'stroke-width': 0.36 * R, d: `M${hx - 0.95 * R} ${hy + 1.92 * R} Q${hx} ${hy + 2.92 * R} ${hx + 0.95 * R} ${hy + 1.92 * R}` }, g) }; });
 // Slutet: de tre g-klossarna åker upp underifrån som en scen på sista tonen, G och g står på dem och alla säger hej då
 // (Sanna 2026-11-30: "in the final purple maybe use blocks so they are easier to see", "composition dont look great"). Klossarna är de riktiga, tagna som en bild ur K en gång.
+const VAN_S1S = [0.8, 0.64], VAN_S1 = VAN_S1S[0];   // versalens och gemenens storlek på klossarna
 const VAN_T = SANG.sist, VAN_S = 290, VAN_X = [654, 960, 1266], VAN_Y = 852, VAN_TOPP = VAN_Y - 0.48 * VAN_S, VAN_BILD = [0.66, 0.5, 0.78], VAN = [cykel, citron, cirkel];
 const vanG = el('g', {}), vanSk = VAN.map(() => el('ellipse', { fill: 'url(#sakskugga-g)' }, vanG)), vanLyft = el('g', {}, vanG), vanBild = el('image', { width: 1920, height: 1080 }, vanLyft);
 fdG.insertBefore(vanG, fdG.firstChild);
@@ -829,9 +830,17 @@ function vannerRita(u, t) {
 // Hoppet: hukar, sträcker sig i luften och trycks ihop mjukt när den landar. k = sekunder från ordet; ger [höjd 0–1, sträckning].
 const fdHopp = k => [bage((k + 0.12) / 0.46), -0.05 * bage((k + 0.28) / 0.16) + 0.05 * bage((k + 0.12) / 0.46) - 0.06 * bage((k - 0.34) / 0.26)];
 const fdPop = k => k <= 0 ? 0 : 1 - Math.exp(-10 * k) * Math.cos(11 * k);   // poppar upp med lite för mycket och lägger sig
+// Kritirisen (som avsnittens slut och prenumerera-kortet): svart utanför, krämvit vinglig ring. 1400 → 250 runt versalens ansikte, står, → 0, svart.
+function kritiris(t) {
+  if (t < IRIS[0]) { if (fdUt.firstChild) fdUt.innerHTML = ''; return; }
+  const m = k => k * k * (3 - 2 * k), r = t < IRIS[2] ? lerp(1400, 250, m(clamp((t - IRIS[0]) / (IRIS[1] - IRIS[0])))) : lerp(250, 0, m(clamp((t - IRIS[2]) / (IRIS[3] - IRIS[2]))));
+  const { huvud: [hx, hy], fot } = fdTyp[0], cx = VAN_X[0] + VAN_S1 * (hx - (fot[0] + fot[1]) / 2), cy = VAN_TOPP + VAN_S1 * (hy - FD_FOT);
+  const ring = 'M' + Array.from({ length: 145 }, (_, j) => { const a = j / 144 * 2 * Math.PI, rr = r * (1 + 0.07 * Math.sin(9 * a + t * 0.8)); return `${(cx + rr * Math.cos(a)).toFixed(1)} ${(cy + rr * Math.sin(a)).toFixed(1)}`; }).join('L') + 'Z';
+  fdUt.innerHTML = `<path d="M-50 -50H1970V1130H-50Z ${r > 1 ? ring : ''}" fill="#101010" fill-rule="evenodd"/>` + (r > 1 ? `<path d="${ring}" fill="none" stroke="#fff8e0" stroke-width="${Math.min(14, r / 4)}" stroke-linejoin="round"/>` : '');
+}
 function fdans(t) {
   const u = t - MUSIK_DISCO, n = FDANS.findIndex(([a, b]) => u >= a && u < b), s = FDANS[n];
-  fdSvg.style.display = s ? '' : 'none'; if (!s) return; fdUt.setAttribute('opacity', del(UT, t).toFixed(3));
+  fdSvg.style.display = s ? '' : 'none'; if (!s) return; kritiris(t);
   const [a, b, farg, fig, hopp] = s, gransar = (x, i) => FDANS.some(v => Math.abs(v[i] - x) < 0.01);
   // in och ut som en rund öppning som växer lugnt på slaget
   const oppen = Math.min(gransar(a, 1) ? 1 : 1 - (1 - clamp((u - a) / 0.6)) ** 2, gransar(b, 0) ? 1 : 1 - clamp((u - b + 0.5) / 0.5) ** 2);
@@ -843,7 +852,7 @@ function fdans(t) {
   vannerRita(n ? u : -1, t);
   const o = A.mun.reduce((m, [x, e]) => Math.max(m, Math.sin(Math.PI * clamp((t - x + 0.04) / (e - x + 0.08)))), 0);   // sjunger svaren, som märket
   fdFig.forEach((F, i) => { let [x, y, sk, fran, x2 = x] = fig[i] ?? [0, 0, 0, 1e9]; const [hx, hy, R] = F.typ.huvud, fot = F.typ.fot, kom = n === 0 && i === 0;
-    if (n && u > VAN_T) { const h = vanHem(u), s1 = [0.8, 0.64][i], xx = VAN_X[2 * i] - s1 * (fot[0] + fot[1]) / 2;   // in över sin kloss, som sedan lyfter upp den
+    if (n && u > VAN_T) { const h = vanHem(u), s1 = VAN_S1S[i], xx = VAN_X[2 * i] - s1 * (fot[0] + fot[1]) / 2;   // in över sin kloss, som sedan lyfter upp den
       x = lerp(i ? x : x2, xx, h); x2 = x; sk = lerp(sk, s1, h); y = Math.min(y, VAN_TOPP + vanDy(u)); }
     const p = kom ? 1 : fran <= a ? 1 : fdPop(u - fran), syns = u >= fran && p > 0.02;
     F.g.style.display = F.sk.style.display = syns ? '' : 'none'; if (!syns) return;

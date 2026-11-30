@@ -149,7 +149,7 @@ Djurrösterna kommer från piloten Lilla Kvack (`produktion/sfx/new/`). Inga ord
 | `mums` | 4 | 8 s | någon äter glass. Långa tagningar med toppen sent: använd hellre `mums-5`–`8` |
 | `slurp` | 2 | 8 s | **tyst, använd inte** (`slurp-1`/`2` toppar på −43/−40 dB). Använd `slurp-3`–`6` |
 | `fniss` | 3 | 1,1–1,4 s | **platshållare, använd inte** (syntetiska blipp, 2 KB) |
-| `jippi` | 4 | 1–1,8 s | "jippi!", glädje |
+| `jippi` | 4 | 1–1,8 s | "jippi!", glädje; `jippi-1` börjar mitt i ordet (avklippt), använd `jippi-4` |
 | `jubel` | 4 | 5 s | alla jublar i slutet |
 | `oj-oj` | 4 | 0,6–1,3 s | "oj oj", förvåning |
 | `ooh` | 2 | 1,4 s | "ooh", något fint syns |
