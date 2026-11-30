@@ -8,10 +8,11 @@ import { granSno, kulleSno, frost } from '/avsnitt/064-vintern-i-boken/kod/vinte
 import { skapaPulkabacke } from '../kod/pulkabacke.js';
 export { backeY } from '../kod/pulkabacke.js';
 
+export const MUGGH = 0.062;   // muggen ryms mellan vantarna framför bröstet
 export const FH = 0.34, TR = { x: 0.72, z: 0.10, h: 0.66 };
 // Pallen står nära trädets djup, så att tassen når vanten från det övre steget (kontakten mäts i boken.js).
 export const PALLX = 0.3535, PALLZ = 0.17, PALLSTEG = [[-0.058, 0.075], [0.049, 0.137]];
-export const PLATS = { start: [-1.01, 0.30], stopp: [-0.08, 0.35], trad: [0.42, 0.20], steg1: [0.2955, 0.20], steg2: [0.4025, 0.20] };
+export const PLATS = { start: [-1.35, 0.30], stopp: [-0.08, 0.35], trad: [0.42, 0.20], steg1: [0.2955, 0.20], steg2: [0.4025, 0.20] };
 export const SRC = {
   pulka: '/assets/rekvisita/pulka/cut/pulka-utan-snore.png',
   pall: '/assets/rekvisita/pall/cut/pall-tunn.png',
@@ -20,23 +21,37 @@ export const SRC = {
 };
 export const KVIST = v3(TR.x + (118 - 400) * TR.h / 1000, SIDA + (1000 - 548) * TR.h / 1000, TR.z + 0.016);
 
+// Stigen genom snön (Sanna 30/11 "undvika att allt är helt vitt"): ritad i markens egen bild, ljus sandton med mjuk snökant.
+// [x, z, halv bredd] framifrån och bakåt: förbi trädet och in bakom kullarna, fri från pulkans stopplats och fågelmaten.
+const STIG=[[0.24,1.25,0.125],[0.52,0.90,0.110],[0.54,0.56,0.095],[0.30,0.26,0.080],[0.15,0.02,0.066],[0.27,-0.22,0.055],[0.20,-0.50,0.046],[0.24,-0.75,0.040]];
+function stig(c){
+  const W=c.width,H=c.height,U=W/3.9,x=c.getContext('2d'),P=[];
+  const cr=(a,b,c,d,u)=>0.5*(2*b+(c-a)*u+(2*a-5*b+4*c-d)*u*u+(3*b-a-3*c+d)*u*u*u),at=i=>STIG[Math.max(0,Math.min(STIG.length-1,i))];
+  for(let i=0;i<STIG.length-1;i++)for(let j=0;j<60;j++){const q=[0,1,2].map(n=>cr(at(i-1)[n],at(i)[n],at(i+1)[n],at(i+2)[n],j/60));P.push({x:(q[0]+1.95)*U,y:(q[1]-0.03+1.13)/2.26*H,r:q[2]*U,n:i*60+j});}
+  const form=(y,d)=>{for(const p of P){const r=p.r*(1+0.07*Math.sin(p.n*0.31)+0.05*Math.sin(p.n*0.83+1))+d;y.beginPath();y.ellipse(p.x,p.y,r,r*(H/2.26)/U*0.72,0,0,7);y.fill();}};
+  const lager=(f,d,blur)=>{const m=duk(W,H),y=m.getContext('2d');form(y,d);y.globalCompositeOperation='source-in';
+    if(Array.isArray(f)){const k=duk(W,H);kritYta(k.getContext('2d'),W,H,...f,1.6);y.drawImage(k,0,0);}else{y.fillStyle=f;y.fillRect(0,0,W,H);}x.save();x.beginPath();x.roundRect(30,30,W-60,H-60,70);x.clip();x.filter=`blur(${blur}px)`;x.drawImage(m,0,0);x.restore();};
+  lager('#FFFFFF',0.018*U,3);lager('#B9CBE0',0.006*U,2);lager(['#D2C8BD','#E0D8CE','#BDB1A3'],-0.006*U,2);
+  return c;
+}
+
 export async function byggUppslaget(scen) {
   const P = '/produktion/three-rum/popupbok/bilder/';
   const [pulkaI, pallI, muggI, vanteI, himmel, moln1, moln2, bakI, framI] = await Promise.all([
     ...Object.values(SRC), P + 'himmel.png', P + 'moln-stor.png', P + 'moln-liten.png', P + 'kulle-bak.png', P + 'kulle-fram.png',
   ].map(bild));
   skrivbord(scen);
-  const { insida, satt } = await skapaBok(scen, { farg: '#3F7FC4', figur: pulkaI, doodles: true, oppna: PARM, storlek: 1.55 });
-  const motor = kortmotor(scen, insida, { kskugga: ['78,109,143', 0.32, 0.12], mjuk: true });
+  const { insida, satt } = await skapaBok(scen, { farg: '#3F7FC4', figur: pulkaI, doodles: true, oppna: PARM, storlek: 1.7 });
+  const motor = kortmotor(scen, insida, { kskugga: ['40,50,70', 0.36, 0.14], mjuk: true });
   const { kort, platt, pa } = motor;
   // Samma kullebilder och snöbehandling som 064, maskade till originalets alfa.
   const snoKulle=i=>{const c=kulleSno(i,1),x=c.getContext('2d');x.globalCompositeOperation='destination-in';x.drawImage(i,0,0);return tex(trim(c));};
-  const BAK=[kort(bredare(snoKulle(bakI),8.4),0.42,0,-0.60),kort(bredare(snoKulle(framI),10.2),0.32,0.05,-0.47)];
+  const BAK=[kort(bredare(snoKulle(bakI),6.2),0.66,0,-0.62),kort(bredare(snoKulle(framI),8.2),0.49,0.05,-0.49)];
   BAK.forEach(k => { k.m.receiveShadow = false; });
   const winterSky=frost(himmel),wx=winterSky.getContext('2d');wx.globalCompositeOperation='source-atop';wx.globalAlpha=0.35;wx.fillStyle='#F2F6FA';wx.fillRect(0,0,winterSky.width,winterSky.height);
-  pa(bredare(tex(trim(winterSky)),1.8),2.30,0,1.16,0.004,4.2);
-  const MOLN = [[moln1, 0.20, -0.73, 1.06], [moln2, 0.13, 0.70, 1.27]].map(([i, h, x, y], n) => ({ m: pa(tex(trim(i)), h, x, y, 0.016 + n * 0.008), x, n }));
-  platt(tex(mark('#E7EFF7', '#F8FCFF', '#D4E1EF')), 3.58, 0, 0.03, 2.26, SIDA + 0.0004);
+  pa(bredare(tex(trim(winterSky)),1.8),2.40,0,1.21,0.004,4.6);
+  const MOLN = [[moln1, 0.20, -0.62, 0.92], [moln2, 0.15, 0.72, 0.92]].map(([i, h, x, y], n) => ({ m: pa(tex(trim(i)), h, x, y, 0.016 + n * 0.008), x, n }));
+  platt(tex(stig(mark('#F7F9FC', '#FFFFFF', '#DCE6F2'))), 3.9, 0, 0.03, 2.26, SIDA + 0.0004);
   const TRAD = kort(tex(kaltTrad({ sno: 1 })), TR.h, TR.x, TR.z);
   TRAD.m.receiveShadow = false;
 
@@ -44,23 +59,24 @@ export async function byggUppslaget(scen) {
   const [drivaI,stenI,granI]=await Promise.all(['/assets/bakgrunder/julskogen-saker/snodriva.png','/assets/bakgrunder/skogen-gron-saker/sten.png','/assets/bakgrunder/skogen-gron-saker/gran.png'].map(bild));
   const snowStone=duk(stenI.width,stenI.height),sx=snowStone.getContext('2d');sx.drawImage(stenI,0,0);sx.globalCompositeOperation='source-atop';sx.fillStyle='#F0F6FC';sx.beginPath();sx.ellipse(stenI.width*0.50,stenI.height*0.15,stenI.width*0.40,stenI.height*0.22,-0.05,0,Math.PI*2);sx.fill();
   const tussI=await bild('/assets/rekvisita/snotuss/cut/snotuss.png');
-  const VINTERKORT=[kort(tex(trim(drivaI)),0.13,-0.98,0.54),kort(tex(trim(drivaI)),0.12,0.88,0.56),kort(tex(trim(drivaI)),0.11,-0.12,-0.10),kort(tex(trim(tussI)),0.065,0.20,-0.03),kort(tex(trim(snowStone)),0.085,-0.60,0.76),kort(tex(trim(snowStone)),0.065,1.00,0.30)];
-  // Små vinterträd bakom åsen, med samma kritmålade gran som 064.
-  const BGTRAD=[[-1.52,-0.59,0.22],[-1.27,-0.57,0.29],[-1.02,-0.60,0.19],[-0.77,-0.57,0.26],[-0.52,-0.59,0.32],[-0.26,-0.60,0.20],[0.10,-0.58,0.25],[0.37,-0.60,0.19],[0.66,-0.57,0.30],[0.98,-0.58,0.24],[1.25,-0.60,0.20],[1.49,-0.57,0.29]].map(([x,z,h],i)=>{const c=granSno(granI,1),cx=c.getContext('2d');cx.globalCompositeOperation='source-atop';cx.globalAlpha=0.40;cx.fillStyle='#D4E4ED';cx.fillRect(0,0,c.width,c.height);const ridge=BAK[0],ri=ridge.m.material.map.image,col=Math.max(0,Math.min(ri.width-1,Math.round(((x-ridge.x)/ridge.w+0.5)*ri.width))),rd=ri.getContext('2d').getImageData(col,0,1,ri.height).data;let y0=0;while(y0<ri.height&&rd[y0*4+3]<128)y0++;const rootY=ridge.y+ridge.h*(1-y0/ri.height)-0.012;const k=kort(tex(trim(c)),h,x,z,{y:rootY,flik:false});k.m.castShadow=false;return k;});
-  VINTERKORT.push(...BGTRAD);
+  const VINTERKORT=[kort(tex(trim(drivaI)),0.12,-1.30,0.62),kort(tex(trim(drivaI)),0.085,-0.74,0.60),kort(tex(trim(tussI)),0.06,-0.40,0.575),kort(tex(trim(drivaI)),0.12,0.88,0.56),kort(tex(trim(drivaI)),0.11,-0.12,-0.10),kort(tex(trim(tussI)),0.065,-0.02,0.0),kort(tex(trim(snowStone)),0.14,1.02,0.28)];
+  // 064:s stora granar på snön bakom backen och till höger. Inga på backen eller åsen (Sanna 30/11).
+  const granT=tex(trim(granSno(granI,1)));
+  VINTERKORT.push(...[[-1.46,-0.10,0.74],[-1.70,-0.22,0.62],[-0.52,-0.20,0.68],[-0.28,-0.34,0.54],[1.22,-0.24,0.72],[1.48,-0.34,0.58]].map(([x,z,h])=>kort(granT,h,x,z)));
   const sunI=await bild(P+'sol-bok.png'),sunC=duk(sunI.width,sunI.height),sunX=sunC.getContext('2d');sunX.drawImage(sunI,0,0);
   sunX.fillStyle='#563923';for(const x of [420,604]){sunX.beginPath();sunX.ellipse(x,462,15,21,0,0,7);sunX.fill();sunX.fillStyle='#fff';sunX.beginPath();sunX.arc(x-4,456,5,0,7);sunX.fill();sunX.fillStyle='#563923';}sunX.strokeStyle='#754B24';sunX.lineWidth=10;sunX.lineCap='round';sunX.beginPath();sunX.arc(512,498,45,0.15*Math.PI,0.85*Math.PI);sunX.stroke();
-  const SOLEN=pa(tex(trim(sunC)),0.24,-0.18,0.42,0.012); // låg vintersol, fri från molnen
-  const PULKA = kort(tex(trim(pulkaI)),0.105,-0.84,0.35),pr=ruta(pulkaI),ps=PULKA.h/pr.h;
+  const SOLEN=pa(tex(trim(sunC)),0.24,0.06,0.82,0.012); // högt på himlen, fri från molnen (Sanna 30/11)
+  const PULKA = kort(tex(trim(pulkaI)),0.105,-1.06,0.35),pr=ruta(pulkaI),ps=PULKA.h/pr.h;
   const SITS={x:(421-(pr.ox+pr.w/2))*ps,y:(pr.oy+pr.h-243)*ps};
   const PALL = kort(tex(trim(pallI)),0.15,PALLX,PALLZ);
   const CH = duk(muggI.width,muggI.height), cx=CH.getContext('2d'); cx.drawImage(muggI,0,0);
   cx.fillStyle='#76513D'; cx.beginPath(); cx.ellipse(304,78,249,33,0,0,Math.PI*2); cx.fill();
   cx.strokeStyle='#AE7A52'; cx.lineWidth=7; cx.beginPath(); cx.ellipse(304,78,222,22,0.02,0.1,2.8); cx.stroke();
-  const MUGG = kort(tex(trim(CH)),0.075,-0.28,0.39);
+  const MUGG = kort(tex(trim(CH)),MUGGH,-0.28,0.39);
   Object.assign(MUGG.m.material,{emissiveMap:MUGG.m.material.map,emissive:new THREE.Color(0.3,0.3,0.3)});   // samma ljus som figurkortet, så att färgen inte skiftar i bytet
   const VANTE = kort(tex(trim(vanteI)),0.066,KVIST.x,KVIST.z,{y:KVIST.y,flik:false});
 
+  const VANTPAR = ['l','r'].map(() => null); for (const i of [0,1]) VANTPAR[i] = kort(tex(trim(await bild(`/assets/rekvisita/tumvantar-rosa/cut/tumvante-rosa-${i?1:2}.png`))), 0.066, 0, 0.36, {flik:false});   // av före fikat
   // Fågelmat är små frön, ritade i samma kod som övriga små effekter. Inget nytt bildoriginal.
   const FC=duk(512,320), fx=FC.getContext('2d');
   const seeds=Array.from({length:15},(_,i)=>[90+(i*83%330),115+(i*47%105),12+(i%3)*2,6+(i%2)*2,(i*0.73)%3]);
@@ -74,10 +90,10 @@ export async function byggUppslaget(scen) {
     mat:{k:MAT,src:FC.toDataURL(),r:ruta(FC),drag:['M82 175 Q220 70 422 150 Q457 216 292 229 Q120 242 82 175 Z','M120 174 L165 151 M205 192 L249 165 M295 143 L335 161 M350 197 L385 177']},
   };
   const VY = {
-    in:()=>[v3(0.03,1.08,2.26),v3(0,0.34,-0.07),34],
-    uppslag:()=>[v3(0.06,1.06,2.24),v3(0.04,0.31,-0.03),34],
-    start:()=>[v3(-0.49,1.35,2.05),v3(-0.53,0.65,0.29),34],
-    ak:()=>[v3(-0.23,1.29,2.25),v3(-0.32,0.53,0.27),34],
+    in:()=>[v3(0.03,0.95,2.36),v3(0,0.36,-0.1),34],
+    uppslag:()=>[v3(0.06,0.78,2.10),v3(0.03,0.42,-0.05),34],
+    start:()=>[v3(-1.18,0.74,1.88),v3(-0.82,0.51,0.30),33],
+    ak:()=>[v3(-0.60,0.74,2.10),v3(-0.43,0.46,0.27),35],
     trad:()=>[v3(0.78,0.76,1.40),v3(0.68,0.40,0.10),30],
     vante:()=>[v3(0.56,0.64,1.04),v3(KVIST.x,KVIST.y-0.012,KVIST.z),30],
     pall:()=>[v3(0.45,0.79,1.40),v3(0.43,0.32,0.25),34],
@@ -85,6 +101,6 @@ export async function byggUppslaget(scen) {
     mat:()=>[v3(0.18,0.69,1.49),v3(0.14,0.27,0.33),34],
     hejda:()=>[v3(-0.03,0.60,1.12),v3(-0.04,0.29,0.35),32],
   };
-  return { ...motor, insida, satt, BAK, MOLN, TRAD, RAMP, BACKEN, VINTERKORT, SOLEN, SITS, PULKA, PALL, MUGG, VANTE, MAT, DRAW, VY, muggBild:CH.toDataURL(), muggI,
+  return { ...motor, insida, satt, BAK, MOLN, TRAD, RAMP, BACKEN, VINTERKORT, SOLEN, SITS, PULKA, PALL, MUGG, VANTE, VANTPAR, MAT, DRAW, VY, muggBild:CH.toDataURL(), muggI,
     fagelFot:(i=1)=>{const p=sittplats(i,1);return v3(TR.x+(p.x-400)*TR.h/1000,SIDA+(1000-p.y)*TR.h/1000,TR.z+0.02);} };
 }

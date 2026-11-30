@@ -1,15 +1,14 @@
-// En bred, rundad snökulle som är en del av marken, med uppgång till vänster och en längre åksida.
-// Ingen plan rampfront: höjden går mjukt till noll runt hela foten.
+// Pulkabacken som papper i pop-up-boken: ett böjt snöark att åka på, med en klippt kritkulle fram (samma snö som 064:s kullar).
 import * as THREE from 'three';
 import { duk,kritYta,tex,SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
-export const XLEFT=-1.64,X0=-0.98,X1=0.03,Z=0.35,DJUP=1.10,H=0.60,BUMP_X=-0.34,XFOT=-0.24;   // foten och bulan slutar före pulkans bakdel på stopplatsen (−0,08 − 0,156)
+export const XLEFT=-1.92,XV=-1.38,X0=-1.09,X1=0.03,Z=0.35,DJUP=0.32,H=0.45,BUMP_X=-0.34,XFOT=-0.24;   // foten och bulan slutar före pulkans bakdel på stopplatsen (−0,08 − 0,156)
 const ease=u=>(u=Math.max(0,Math.min(1,u)),u*u*(3-2*u));
 export function backeY(x){
-  const base=x<X0?H*ease((x-XLEFT)/(X0-XLEFT)):H*(1-ease((x-X0)/(XFOT-X0)));
+  const base=x<XV?H*ease((x-XLEFT)/(XV-XLEFT)):x<X0?H:H*(1-ease((x-X0)/(XFOT-X0)));
   const b=Math.max(0,1-Math.abs((x-BUMP_X)/0.10));
-  return base+0.026*(0.5-0.5*Math.cos(Math.PI*b));
+  return base+0.008*(0.5-0.5*Math.cos(Math.PI*b));
 }
-export function ytaY(x,z=0){const cross=Math.max(0,Math.cos(Math.PI*z/DJUP));return backeY(x)*cross*cross;}
+
 // Pulkan är stel: medarna (BAK…FRAM från kortets mitt, uppmätta i bilden) vilar på ytan, och ingen del av dem går under den.
 const BAK=-0.156,FRAM=0.121;
 export function pulkaLage(x){
@@ -19,27 +18,31 @@ export function pulkaLage(x){
 }
 export function skapaPulkabacke(scen){
   const g=new THREE.Group();g.position.set(0,SIDA+0.001,Z);scen.add(g);
-  const C=duk(1536,960),ctx=C.getContext('2d');kritYta(ctx,C.width,C.height,'#F1F6FB','#FFFFFF','#D5E3EF',1.7);
-  // Samma snöton som sidan, och en fjädermjuk övergång vid den rundade kullens fot.
-  const data=ctx.getImageData(0,0,C.width,C.height);
-  for(let y=0;y<C.height;y++)for(let x=0;x<C.width;x++){
-    const u=x/(C.width-1),v=y/(C.height-1),a=ease(Math.min(u,1-u)/0.09)*ease(Math.min(v,1-v)/0.15);
-    data.data[(y*C.width+x)*4+3]=Math.round(255*a);
-  }
-  ctx.putImageData(data,0,0);
-  const nx=110,nz=42,positions=[],uv=[],idx=[];
-  for(let iz=0;iz<=nz;iz++)for(let ix=0;ix<=nx;ix++){
-    const u=ix/nx,v=iz/nz,x=XLEFT+(X1-XLEFT)*u,z=(v-0.5)*DJUP;
-    positions.push(x,ytaY(x,z)+0.001,z);uv.push(u,v);
-    if(ix<nx&&iz<nz){const a=iz*(nx+1)+ix,b=a+nx+1;idx.push(a,b,a+1,a+1,b,b+1);}
-  }
-  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();
-  const top=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({map:tex(C),transparent:true,alphaTest:0.025,depthWrite:false,side:THREE.DoubleSide}));
+  const krita=(w,h,f)=>{const c=duk(w,h);kritYta(c.getContext('2d'),w,h,...f,1.2);return c;};
+  const F=DJUP/2,n=160,xs=Array.from({length:n+1},(_,i)=>XLEFT+(XFOT-XLEFT)*i/n);
+  // arket: böjt efter backen, vitt
+  const pos=[],uv=[],idx=[];
+  xs.forEach((x,i)=>{for(const k of [0,1]){pos.push(x,backeY(x)+0.001,k?F:-F);uv.push(i/n,1-k);}
+    if(i<n){const a=i*2;idx.push(a,a+1,a+2,a+2,a+1,a+3);}});
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();
+  const top=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({map:tex(krita(1536,400,['#F7F9FC','#FFFFFF','#E4ECF6'])),side:THREE.DoubleSide}));
   top.receiveShadow=true;g.add(top);
+  // framsidan: urklippt kulle med ljusblå nederdel, kritbågar och vit kant, som 064:s kullar
+  const PX=1100,W=Math.round((XFOT-XLEFT)*PX),HH=Math.round((H+0.03)*PX),C=duk(W,HH),c=C.getContext('2d');
+  const form=d=>{c.beginPath();c.moveTo(0,HH);xs.forEach(x=>c.lineTo((x-XLEFT)*PX,HH-backeY(x)*PX+d));c.lineTo(W,HH);c.closePath();};
+  form(0);c.fillStyle='#FFFFFF';c.fill();
+  const yta=krita(W,HH,['#F1F6FC','#FFFFFF','#DCE7F3']),y=yta.getContext('2d'),gr=y.createLinearGradient(0,0,0,HH);
+  gr.addColorStop(0,'rgba(191,211,234,0.08)');gr.addColorStop(0.55,'rgba(180,204,232,0.24)');gr.addColorStop(1,'rgba(165,193,224,0.46)');y.fillStyle=gr;y.fillRect(0,0,W,HH);
+  y.strokeStyle='rgba(255,255,255,0.75)';y.lineWidth=9;y.lineCap='round';
+  for(const [a,b,d] of [[-1.72,-1.48,52],[-1.66,-1.54,92],[-1.00,-0.58,56],[-0.88,-0.64,98]]){y.beginPath();for(let i=0;i<=30;i++){const x=a+(b-a)*i/30;y[i?'lineTo':'moveTo']((x-XLEFT)*PX,HH-backeY(x)*PX+d);}y.stroke();}
+  c.save();form(13);c.clip();c.drawImage(yta,0,0);c.restore();
+  const fg=new THREE.PlaneGeometry(XFOT-XLEFT,HH/PX);fg.translate((XFOT+XLEFT)/2,HH/PX/2,F);
+  const front=new THREE.Mesh(fg,new THREE.MeshLambertMaterial({map:tex(C),alphaTest:0.5,side:THREE.DoubleSide}));front.castShadow=true;g.add(front);
+  // medspåren på arket
   const tracks=[-0.038,0.038].map(z=>{
-    const p=Array.from({length:110},(_,i)=>{const x=-0.84+0.82*i/109;return new THREE.Vector3(x,ytaY(x,z)+0.0035,z);});
-    const geo=new THREE.BufferGeometry().setFromPoints(p);geo.setDrawRange(0,0);
-    const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:'#9AB9D4',transparent:true,opacity:0.29}));line.renderOrder=2;g.add(line);return line;
+    const p=Array.from({length:110},(_,i)=>{const x=-1.06+1.04*i/109;return new THREE.Vector3(x,backeY(x)+0.0035,z);});
+    const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(p),new THREE.LineBasicMaterial({color:'#9AB9D4',transparent:true,opacity:0.4}));
+    line.geometry.setDrawRange(0,0);line.renderOrder=2;g.add(line);return line;
   });
-  return {g,tracks,front:top};
+  return {g,tracks,front};
 }
