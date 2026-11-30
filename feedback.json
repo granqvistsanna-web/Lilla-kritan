@@ -15252,9 +15252,10 @@
   "sec": 67,
   "tags": [],
   "note": "hold ball better with hands",
-  "fixed": false,
+  "fixed": true,
   "at": 1796068366265,
-  "render": "2026-11-30 20:45 (första förhandsvisningen, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)"
+  "render": "2026-11-30 20:45 (första förhandsvisningen, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)",
+  "fixedAt": 1796071815765
  },
  "ib5fq64tnlmx3or09d": {
   "ep": "067",
@@ -15262,9 +15263,10 @@
   "sec": 89,
   "tags": [],
   "note": "make ball follow when head moves",
-  "fixed": false,
+  "fixed": true,
   "at": 1796068396561,
-  "render": "2026-11-30 20:45 (första förhandsvisningen, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)"
+  "render": "2026-11-30 20:45 (första förhandsvisningen, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)",
+  "fixedAt": 1796071815765
  },
  "oa8fyoym96mx3orn46": {
   "ep": "067",
@@ -15272,9 +15274,10 @@
   "sec": 113,
   "tags": [],
   "note": "better frog hej",
-  "fixed": false,
+  "fixed": true,
   "at": 1796068426182,
-  "render": "2026-11-30 20:45 (första förhandsvisningen, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)"
+  "render": "2026-11-30 20:45 (första förhandsvisningen, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)",
+  "fixedAt": 1796071815765
  },
  "10dkxn52nfmx3os7q8": {
   "ep": "067",
@@ -15282,9 +15285,10 @@
   "sec": 130,
   "tags": [],
   "note": "make prop on ball a bit smaller on closed",
-  "fixed": false,
+  "fixed": true,
   "at": 1796068452896,
-  "render": "2026-11-30 20:45 (första förhandsvisningen, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)"
+  "render": "2026-11-30 20:45 (första förhandsvisningen, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)",
+  "fixedAt": 1796071815765
  },
  "owgp1noaixmx3ot4fr": {
   "ep": "067",
@@ -15292,9 +15296,10 @@
   "sec": 173,
   "tags": [],
   "note": "frog pick closer with hands",
-  "fixed": false,
+  "fixed": true,
   "at": 1796068495286,
-  "render": "2026-11-30 20:45 (första förhandsvisningen, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)"
+  "render": "2026-11-30 20:45 (första förhandsvisningen, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)",
+  "fixedAt": 1796071815765
  },
  "7zdeex9ufnmx3ottcz": {
   "ep": "067",
@@ -15302,9 +15307,10 @@
   "sec": 215,
   "tags": [],
   "note": "hold out straw so ankunge can eat it",
-  "fixed": false,
+  "fixed": true,
   "at": 1796068527587,
-  "render": "2026-11-30 20:45 (första förhandsvisningen, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)"
+  "render": "2026-11-30 20:45 (första förhandsvisningen, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)",
+  "fixedAt": 1796071815765
  },
  "lwxyqjfz2xmx3ouagu": {
   "ep": "067",
@@ -15312,9 +15318,10 @@
   "sec": 226,
   "tags": [],
   "note": "dont make straw disappear abruptly",
-  "fixed": false,
+  "fixed": true,
   "at": 1796068549758,
-  "render": "2026-11-30 20:45 (första förhandsvisningen, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)"
+  "render": "2026-11-30 20:45 (första förhandsvisningen, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)",
+  "fixedAt": 1796071815765
  },
  "5pz97fvnh7mx3oum8k": {
   "ep": "067",
@@ -15322,9 +15329,10 @@
   "sec": 225,
   "tags": [],
   "note": "add a bit more motion and reactions to the duck",
-  "fixed": false,
+  "fixed": true,
   "at": 1796068565012,
-  "render": "2026-11-30 20:45 (första förhandsvisningen, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)"
+  "render": "2026-11-30 20:45 (första förhandsvisningen, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)",
+  "fixedAt": 1796071815765
  },
  "z3yby7qn8omx3outhc": {
   "ep": "067",
@@ -15332,8 +15340,9 @@
   "sec": 227,
   "tags": [],
   "note": "lower tree in bg a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1796068574400,
-  "render": "2026-11-30 20:45 (första förhandsvisningen, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)"
+  "render": "2026-11-30 20:45 (första förhandsvisningen, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)",
+  "fixedAt": 1796071815765
  }
 }
