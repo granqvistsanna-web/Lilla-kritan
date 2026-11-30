@@ -635,7 +635,7 @@ for (const s of RADEN) s.hopp.push(t);
 kamTill(t, 960, 540, 1, 1.2);   // hela bilden, så att kulan och ljusen syns
 const KULA = { ner: t + 0.2 };
 const LEKSLUT = t + 0.3;   // lekmusiken har tonat ut när Malin säger "Nu ska vi dansa!", ett skimmer sväller medan kulan kommer ner, och sången börjar rent
-fxf(t + 0.2, 'glimt/glimt-2', 1.1, { langd: 1.55, fade: 0.4, fadeIn: 0.3 });   // maansken-1 och -2 är tysta filer (mätt 2026-11-30)
+fxf(t + 1.0, 'disco-skimmer/disco-skimmer-1', 0.7);   // ur F (2026-11-30)
 t = sag(t + 0.3, 'p-nu-dansar') + 0.1;
 // Sången (ElevenLabs Music, Sanna 2026-11-30, "Gh dansar nu", 26 s), hela och oklippt: 108 BPM, första slaget 0,0 s. Tiderna är sångens egna, mätta ur
 // den (sången skild från musiken): "hopp" i refrängen, de tre "hej" på slutet, raden med gungar hit och dit, ett mellanslag där en kloss snurrar,
@@ -788,6 +788,38 @@ const fdFig = [0, 1].map(n => { const typ = fdTyp[n], sk = el('ellipse', { fill:
   const lock = [-1, 1].map(s => el('path', { d: `M${hx + s * H - R} ${hy + 0.3 * R}q${R} ${-1.1 * R} ${2 * R} 0`, fill: 'none', stroke: '#231A16', 'stroke-width': 0.34 * R, 'stroke-linecap': 'round' }, g));   // blundar glatt
   return { typ, sk, g, ogon, lock, mun: el('path', { fill: '#231A16' }, g), tunga: el('ellipse', { cx: hx, rx: 0.55 * R, fill: '#FF7E8E' }, g),
     smil: el('path', { fill: 'none', stroke: '#231A16', 'stroke-linecap': 'round', 'stroke-width': 0.36 * R, d: `M${hx - 0.95 * R} ${hy + 1.92 * R} Q${hx} ${hy + 2.92 * R} ${hx + 0.95 * R} ${hy + 1.92 * R}` }, g) }; });
+// Slutet: de tre g-klossarna åker upp underifrån som en scen på sista tonen, G och g står på dem och alla säger hej då
+// (Sanna 2026-11-30: "in the final purple maybe use blocks so they are easier to see", "composition dont look great"). Klossarna är de riktiga, tagna som en bild ur K en gång.
+const VAN_T = 23.95, VAN_S = 290, VAN_X = [654, 960, 1266], VAN_Y = 852, VAN_TOPP = VAN_Y - 0.48 * VAN_S, VAN_BILD = [0.66, 0.5, 0.78], VAN = [groda, gris, glass];
+const vanG = el('g', {}), vanSk = VAN.map(() => el('ellipse', { fill: 'url(#sakskugga-g)' }, vanG)), vanLyft = el('g', {}, vanG), vanBild = el('image', { width: 1920, height: 1080 }, vanLyft);
+fdG.insertBefore(vanG, fdG.firstChild);
+const vanPlats = VAN.map(() => el('g', {}, vanLyft));   // var sak på sin platta
+// i mitten riggen; sakerna på sidorna är kopior av sina egna bilder (ansiktet och delarna följer med)
+const vanFig = gris.R.figur(0, 0, 1, el('g', { transform: `translate(0 252) scale(${RIGG_SKALA})` }, vanPlats[1]));
+vanFig.querySelector('.skugga').style.display = 'none';
+const vanKopia = n => { const s = VAN[n], k = vanPlats[n].appendChild(s.liv.cloneNode(true)), fran = [...s.liv.querySelectorAll('*')], till = k.querySelectorAll('*'), m = e => till[fran.indexOf(e)];
+  return { k, delar: (s.delEl ?? []).map(([, e, x, y]) => [m(e), x, y]), ogon: (s.blink ?? []).map(([o, g, r]) => [m(o), m(g), r]) }; };
+const vanSidor = [0, 2].map(vanKopia);
+const slat = k => k * k * k * (k * (6 * k - 15) + 10);   // mjuk start och slut
+const vanIn = u => slat(clamp((u - VAN_T) / 1.3)), vanDy = u => 480 * (1 - vanIn(u)), vanHem = u => slat(clamp((u - VAN_T) / 0.8));
+function vanStart() {   // en gång: klossarna renderas på sina platser, och plattornas avbildning läses av
+  const L = KLOSSAR.map(X => VAN.includes(X) ? { x: VAN_X[VAN.indexOf(X)], y: VAN_Y, z: 0, s: VAN_S, rx: RX, ry: 0, rz: 0, k: 1, sx: 1, sy: 1 } : { syns: false });
+  K.rita({ klossar: L, opacitet: 1, kam: { x: 960, y: 540, zoom: 1 } });
+  const e = document.getElementById('klossar'), c = e.tagName === 'CANVAS' ? e : e.querySelector('canvas'); vanBild.setAttribute('href', c.toDataURL());
+  VAN.forEach((X, n) => { const i = KLOSSAR.indexOf(X), P = (a, b) => K.skarm(i, a, b), [ox, oy] = P(0, 0), [ux, uy] = P(0.5, 0), [vx, vy] = P(0, -0.5), [, cy, h] = X.platta, q = VAN_BILD[n] / h, a = 2 * (ux - ox), b = 2 * (uy - oy), k = 2 * (vx - ox), d = 2 * (vy - oy);
+    vanPlats[n].setAttribute('transform', `matrix(${[a * q, b * q, k * q, d * q, ox - k * q * cy, oy - d * q * cy].map(v => v.toFixed(4)).join(' ')})`); });
+}
+function vannerRita(u, t) {
+  const k = u - VAN_T; vanG.style.display = k > 0 ? '' : 'none'; if (k <= 0) return;
+  const R = gris.R, sv = Math.sin(2 * Math.PI * k / (2 * SLAG)), vk = inUt(clamp((k - 1.2) / 0.4));
+  vanLyft.setAttribute('transform', `translate(0 ${vanDy(u).toFixed(1)})`);
+  const P = gris.P; R.rita(vanFig, R.blinka(R.param('jatteglad'), t), R.blandaPose(P(), P('hurra', { armar: [0, 70 + 6 * Math.sin(k * 2 * Math.PI * 1.3)], luta: -(1.5 + 1.2 * Math.sin(k * 2 * Math.PI * 1.3)) }), vk));   // vinkar som i 'vinka'
+  // grodan trycker ihop sig mjukt på slaget, glassen gungar lite kring strutens spets och kulan guppar
+  vanSidor[0].k.setAttribute('transform', `translate(0 250) scale(${(1 + 0.02 * sv).toFixed(4)} ${(1 - 0.035 * sv).toFixed(4)}) translate(0 -250)`);
+  vanSidor[1].k.setAttribute('transform', `rotate(${(3 * sv).toFixed(2)} 0 260)`);
+  for (const { ogon } of vanSidor) for (const [o, g, r] of ogon) { const bl = (t + 1.3) % 3.1 < 0.15; o.setAttribute('ry', r * 1.12 * (bl ? 0.1 : 1)); g.setAttribute('opacity', bl ? 0 : 1); }
+  VAN_X.forEach((x, i) => { for (const [n, w] of Object.entries({ cx: x, cy: VAN_Y + 0.62 * VAN_S, rx: 205, ry: 26, opacity: 0.8 * vanIn(u) ** 4 })) vanSk[i].setAttribute(n, w.toFixed(2)); });
+}
 // Hoppet: hukar, sträcker sig i luften och trycks ihop mjukt när den landar. k = sekunder från ordet; ger [höjd 0–1, sträckning].
 const fdHopp = k => [bage((k + 0.12) / 0.46), -0.05 * bage((k + 0.28) / 0.16) + 0.05 * bage((k + 0.12) / 0.46) - 0.06 * bage((k - 0.34) / 0.26)];
 const fdPop = k => k <= 0 ? 0 : 1 - Math.exp(-10 * k) * Math.cos(11 * k);   // poppar upp med lite för mycket och lägger sig
@@ -802,8 +834,11 @@ function fdans(t) {
   fdSken.setAttribute('r', (620 + 34 * Math.cos(2 * Math.PI * u / SLAG)).toFixed(1));   // skenet andas med slaget
   for (const [t0, x, y, sk, e] of fdGnistor) { const k = u - t0, p = k < 0 || u < a ? 0 : inUt(clamp(k / 0.18)) * (1 - inUt(clamp((k - 0.45) / 0.35)));
     e.setAttribute('transform', `translate(${x} ${y}) rotate(${(12 * Math.sin(k * 3)).toFixed(1)}) scale(${(sk * p).toFixed(3)})`); }
+  vannerRita(n ? u : -1, t);
   const o = A.mun.reduce((m, [x, e]) => Math.max(m, Math.sin(Math.PI * clamp((t - x + 0.04) / (e - x + 0.08)))), 0);   // sjunger svaren, som märket
-  fdFig.forEach((F, i) => { const [x, y, sk, fran, x2 = x] = fig[i] ?? [0, 0, 0, 1e9], [hx, hy, R] = F.typ.huvud, fot = F.typ.fot, kom = a < 5 && i === 0;
+  fdFig.forEach((F, i) => { let [x, y, sk, fran, x2 = x] = fig[i] ?? [0, 0, 0, 1e9]; const [hx, hy, R] = F.typ.huvud, fot = F.typ.fot, kom = a < 5 && i === 0;
+    if (n && u > VAN_T) { const h = vanHem(u), s1 = [0.8, 0.64][i], xx = VAN_X[2 * i] - s1 * (fot[0] + fot[1]) / 2;   // in över sin kloss, som sedan lyfter upp den
+      x = lerp(i ? x : x2, xx, h); x2 = x; sk = lerp(sk, s1, h); y = Math.min(y, VAN_TOPP + vanDy(u)); }
     const p = kom ? 1 : fran <= a ? 1 : fdPop(u - fran), syns = u >= fran && p > 0.02;
     F.g.style.display = F.sk.style.display = syns ? '' : 'none'; if (!syns) return;
     // tyngden ner på slaget, gunget på två slag, och lutningen (skeva) hänger efter. Gemenen är spegelvänd och lite efter.
@@ -827,6 +862,26 @@ const kulaG = el('g', { style: 'display:none' }); document.getElementById('topp'
 el('line', { x1: 0, y1: -800, x2: 0, y2: ((88 - 583) * KS).toFixed(1), stroke: '#A6A6A6', 'stroke-width': 4, 'stroke-linecap': 'round' }, kulaG);
 document.querySelector('#botten defs').insertAdjacentHTML('beforeend', '<filter id="silver" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".38 .75 .12 0 .02  .38 .75 .12 0 .04  .4 .78 .13 0 .08  0 0 0 1 0"/></filter>');   // Sanna 2026-11-21: "make discoball silver" (005:s rosa kula i gråskala, lite kall)
 el('image', { href: '/' + KULA_F, width: 1024, height: 1024, transform: `scale(${KS}) translate(-513 -583)`, filter: 'url(#silver)' }, kulaG);
+// Kulan snurrar (Sanna 2026-11-30: "disco ball should spin"): rutorna ligger på en riktig sfär som vrids runt sin lodräta axel, ett lugnt varv på 18 slag.
+// Bilden under ger snöret, öglan och den vita kanten; gnistorna står still som ljuset gör.
+const KULA_R = 293, KULA_RAD = 11, KULA_KOL = 24, KULA_F2 = ['#D6DAEE', '#E4E7F8', '#BFC4D8', '#F8F8FF', '#CDD2E8'];
+const kulaRut = (() => { const g = el('g', { transform: `scale(${KS})` }, kulaG), ut = [];
+  el('circle', { r: KULA_R + 3, fill: '#ABB0C6' }, g); const gg = el('g', { filter: 'url(#boil)' }, g);
+  for (let i = 0; i < KULA_RAD; i++) for (let j = 0; j < KULA_KOL; j++) ut.push({ i, j, e: el('path', { fill: KULA_F2[Math.floor(Math.abs(Math.sin(i * 12.9898 + j * 78.233) * 43758.5453) % 1 * 5)] }, gg) });
+  el('circle', { r: KULA_R + 3, fill: 'url(#kulskugga-g)' }, g);
+  for (const [x, y, k, f] of [[-139, -165, 1.15, '#fff'], [149, -152, 0.95, 'none'], [-190, 60, 0.9, 'none'], [162, 150, 1.05, 'none']]) el('path', { d: 'M0 -46 Q6 -8 34 0 Q6 8 0 46 Q-6 8 -34 0 Q-6 -8 0 -46Z', transform: `translate(${x} ${y}) scale(${k})`, fill: f, stroke: '#fff', 'stroke-width': 7, 'stroke-linejoin': 'round' }, g);
+  return ut; })();
+document.querySelector('#topp defs').insertAdjacentHTML('beforeend', '<radialGradient id="kulskugga-g" cx=".4" cy=".36" r=".68"><stop offset=".45" stop-color="#8F96B8" stop-opacity="0"/><stop offset="1" stop-color="#7F86AC" stop-opacity=".42"/></radialGradient>');
+function kulaSnurr(t) {
+  const a = 2 * Math.PI * (t - KULA.ner) / (18 * SLAG), dl = 2 * Math.PI / KULA_KOL, h = Math.PI / KULA_RAD;
+  for (const { i, j, e } of kulaRut) {
+    const l = j * dl + a, f0 = l + 0.06 * dl, f1 = l + 0.94 * dl, q = Math.atan2(Math.sin(l + dl / 2), Math.cos(l + dl / 2)), syns = Math.abs(q) < Math.PI / 2 + dl / 2;
+    e.style.display = syns ? '' : 'none'; if (!syns) continue;
+    const y0 = -KULA_R * Math.cos(i * h + 0.06 * h), y1 = -KULA_R * Math.cos((i + 1) * h - 0.06 * h), r0 = KULA_R * Math.sin(i * h + 0.06 * h), r1 = KULA_R * Math.sin((i + 1) * h - 0.06 * h), m = KULA_R * Math.sin((i + 0.5) * h), ym = -KULA_R * Math.cos((i + 0.5) * h);
+    const X = (rr, f) => { const z = q + (f - l - dl / 2); return rr * Math.sin(clamp(z, -Math.PI / 2, Math.PI / 2)); };
+    e.setAttribute('d', `M${X(r0, f0).toFixed(1)} ${y0.toFixed(1)}L${X(r0, f1).toFixed(1)} ${y0.toFixed(1)}L${X(m, f1).toFixed(1)} ${ym.toFixed(1)}L${X(r1, f1).toFixed(1)} ${y1.toFixed(1)}L${X(r1, f0).toFixed(1)} ${y1.toFixed(1)}L${X(m, f0).toFixed(1)} ${ym.toFixed(1)}Z`);
+  }
+}
 function disco(t, ut) {
   const inn = inUt(del([DISCO[0] - 0.3, DISCO[0] + 0.9], t)) * (1 - inUt(del([DISCO[1] - 0.4, DISCO[1] + 0.8], t)));
   const d = t - MUSIK_DISCO + 32 * SLAG, takt = Math.floor(d / (4 * SLAG)), kb = clamp((d - takt * 4 * SLAG) / 0.6);
@@ -847,6 +902,7 @@ function disco(t, ut) {
       e.setAttribute(k, v.toFixed(2)); });
   const ner = inUt(del([KULA.ner, KULA.ner + 1.1], t)) - inUt(del([KULA.upp, KULA.upp + 1.2], t));
   kulaG.style.display = ner > 0 ? '' : 'none';
+  if (ner > 0) kulaSnurr(t);
   const y = lerp(-320, 90, ner), sv = 1.6 * Math.sin(2 * Math.PI * (t - KULA.ner) / (8 * SLAG));   // pendlar lugnt
   kulaG.setAttribute('transform', `rotate(${sv.toFixed(2)} 960 -200) translate(960 ${y.toFixed(1)})`);
   prickar.forEach(([e, a0, R, r, fas]) => {   // kulans ljusprickar sveper lugnt över väggen
@@ -1122,6 +1178,7 @@ function rita(t) {
   kant.uppdatera();
 }
 
+vanStart();
 await Promise.all(LJUD.map(async c => { if (!(await fetch('/' + c.fil, { method: 'HEAD' }).catch(() => ({}))).ok) c.fil = null; }));
 KAM.forEach((k, i) => i && k[0] < KAM[i - 1][0] - 1e-6 && console.warn('KAM ur ordning', i, KAM[i - 1][0], k[0]));
 Object.assign(window, { LJUD: LJUD.filter(c => c.fil), DURATION, seek: rita, render: rita, ready: true });

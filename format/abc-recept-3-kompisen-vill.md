@@ -333,7 +333,7 @@ F (`abc-f-recept-3/index.html`) är förlagan för de här delarna. Byt bara bok
 | Ensam kompis | `kanner` vänster och höger | när kompisen är ensam i bild tittar den sig om; den andra är borta ca 1 s |
 | Muren | `A.blick`, `blickMot`, `blickAt` | märket växer i rundan och tittar på klossen Malin säger, också i tänkpausen, och krymper före svaret. Inget ljud |
 | Discokulan | `kulaRut`, `kulaSnurr` | se *Danssången* |
-| Slutet | `VAN`, `vanStart`, `vannerRita` och raden `vanHem` i `fdans` | `VAN` = de tre sakerna från vänster till höger. Saker som inte är fågel, rigg eller flagga behöver egen ritning på sin platta |
+| Slutet | `VAN`, `vanStart`, `vannerRita` och raden `vanHem` i `fdans` | `VAN` = de tre sakerna från vänster till höger. Kopiera **G** eller **H** hellre än F: riggen i mitten, och sakerna på sidorna är kopior av sina egna bilder (`vanKopia`). `VAN_BILD` är storleken på var platta (hela saken innanför ramen, också den vinkande armen). En bred bokstav (H) får lägre `s1`, så att fötterna står på klossen |
 | Röstnivåer | `LYFT_DB` | mät talnivån per fil när Malins tagning är delad |
 
 Den färdiga filmens ljud lyfts till −15 LUFS med topp under −1,5 dB efter slutrenderingen. Råmixen ligger på ca −22 LUFS. `verktyg/jamna-ljud.sh` gav topp −0,6 i F; lyft i stället från `…-effekter.wav` med limiter 0,79 i 192 kHz.

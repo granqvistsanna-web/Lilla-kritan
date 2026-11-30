@@ -86,4 +86,6 @@ Sannas ElevenLabs-fil (Olivia, v4) är sparad som `produktion/ljud-original/rost
 
 Filmen slutar med sången *Hej H* (26 s, hel och oklippt) i stället för `disco-funkig.m4a`, byggd som F (receptet, *Danssången*). H och h dansar i två långa färgbilder (gul och blå), svarsrösten är märket, klossarna hoppar på *"hej hopp"* och pyramiden står klar på tredje *hopp*. Efter sången säger Malin bara hej då och H svarar glatt (`x-hejda`, Olivia v4, `olivia-glad-3.mp3`). Slutorden, tacket, utrullningen och outrobädden är borta. Lekmusiken spelas en gång och har tonat ut innan sången börjar. Den långa *Hej hopp* (36 s) används inte längre. Filmen blir 4:21. Hela filmen renderad 2026-11-30 i 1920 × 1080, 30 fps: 260,7 s, 7822 rutor, −15,8 LUFS, topp −2,1 dBFS (jämn höjning och toppbegränsare efter renderingen, bilden orörd). Ligger på feedbacksidan som `ABC-h3`.
 
+**Slutet (2026-11-30, ur F):** på sångens sista ton (sångtid 24,5) åker de tre klossarna (hatt, hund och humla) upp som en scen, H och h står på dem och säger hej då, och figuren på mittklossen vinkar. Discokulan snurrar och kommer ner till `disco-skimmer-1`.
+
 **Gömleken (Sanna 2026-11-30):** kompisens kloss slutar till höger, inte i mitten som i A–E. Tiderna är oförändrade.
