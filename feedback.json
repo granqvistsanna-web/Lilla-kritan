@@ -13124,9 +13124,10 @@
   "sec": -1,
   "tags": [],
   "note": "GÖRA (Claude): efter Godkänn: slutrendering, kolla YouTube-texten.",
-  "fixed": false,
+  "fixed": true,
   "at": 2,
-  "render": ""
+  "render": "",
+  "fixedAt": 1796064341176
  },
  "attgora-065-1": {
   "ep": "065",
