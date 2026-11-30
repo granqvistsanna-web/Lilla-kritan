@@ -15441,9 +15441,10 @@
   "sec": 213,
   "tags": [],
   "note": "some olivia i sounds sound like english i or aj",
-  "fixed": false,
+  "fixed": true,
   "at": 1796052721577,
-  "render": "2026-11-30 15:43 (första förhandsvisningen, ren igloo utan glöd, instrumental disco)"
+  "render": "2026-11-30 15:43 (första förhandsvisningen, ren igloo utan glöd, instrumental disco)",
+  "fixedAt": 1796075496447
  },
  "txho6qxcw1mx3jm9p9": {
   "ep": "ABC-i3",
@@ -15451,9 +15452,10 @@
   "sec": 255,
   "tags": [],
   "note": "add outro",
-  "fixed": false,
+  "fixed": true,
   "at": 1796059777437,
-  "render": "2026-11-30 18:01 (igelkotten dansar tidigare)"
+  "render": "2026-11-30 18:01 (igelkotten dansar tidigare)",
+  "fixedAt": 1796075496447
  },
  "yza81bc8a4mx3slhh6": {
   "ep": "ABC-i3",
@@ -15461,8 +15463,9 @@
   "sec": 209,
   "tags": [],
   "note": "remove aj from letter I sound effect",
-  "fixed": false,
+  "fixed": true,
   "at": 1796074857402,
-  "render": "2026-11-30 22:22 (Slutrendering i full kvalitet (1080p, 30 b/s). Samma innehåll och ljud som förhandsvisningen. Skissen vaggar svagt i gissapauserna.)"
+  "render": "2026-11-30 22:22 (Slutrendering i full kvalitet (1080p, 30 b/s). Samma innehåll och ljud som förhandsvisningen. Skissen vaggar svagt i gissapauserna.)",
+  "fixedAt": 1796075496447
  }
 }
