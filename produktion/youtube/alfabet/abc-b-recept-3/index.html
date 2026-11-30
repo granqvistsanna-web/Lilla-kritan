@@ -286,7 +286,7 @@ const TAL = {
   // B pratar bara med sin bokstav i toner (E:s riktning, Sanna 2026-11-24): Olivia – Bright, Youthful and Engaging, Eleven v3, svenska,
   // produktion/ljud-original/roster/abc-b-intro-2026-11-25/olivia-1.mp3 (x-undrar ur olivia-2.mp3). n-ska-vi-leka: Malin, malin-1.mp3 där.
   // n-ja-vad-kul och n-vad-ritar-nu är E:s klipp (samma text).
-  'x-glad': 'B!', 'x-halsar': 'B-b!', 'x-ja': 'B! B!', 'x-nej': 'B-b.', 'x-undrar': 'B?',
+  'x-glad': 'B!', 'x-halsar': 'B-b!', 'x-ja': 'B! B!', 'x-hejda': 'B! B!', 'x-nej': 'B-b.', 'x-undrar': 'B?',
   'n-ska-vi-leka': 'Ska vi leka, B?', 'n-ja-vad-kul': 'Ja! Vad kul!', 'n-vad-ritar-nu': 'Vad ritar kritan nu?',
   'b-ljud-1': 'b', 'b-ljud-2': 'b', 'b-ljud-3': 'B!',   // bokstavens egen röst (ABC-d3 0:33, Sanna 22/11): Louise – Calm & Clear, ElevenLabs v4, produktion/ljud-original/roster/bokstavsrost/louise-1.mp3; Malins gamla klipp heter b-ljud-N-malin
 };
@@ -387,7 +387,7 @@ function ritaOchGissa(s, rit) {   // kritan ritar, "Hmm …", frågan, pausen oc
   const start = t + 0.6, klar = ritaSak(s, start, rit), hmm = sag(start + 0.8, 'p-hmm');
   // med detaljer (elefanten): frågan kommer när snabeln ritas, då är den lätt att gissa
   const fraga = Math.max(s.fragaVid ? s.T[s.fragaVid][0] : lerp(...s.T.kontur, 0.62), hmm + 0.4), tyst = Math.max(klar, sag(fraga, s.fraga)) + 0.3;
-  s.svar = tyst + PAUS;
+  s.svar = tyst + PAUS; s.vagga = [Math.max(klar, tyst - 1), s.svar];   // skissen vaggar svagt medan barnet gissar (bilden står aldrig helt still)
   fx(s.svar, 'pop', 0.7); fx(s.svar + 0.1, 'pling', 0.5); GN.push([s.svar + 0.15, rit[0], rit[1], 400, 300]);
   return sag(s.svar, s.lang);
 }
@@ -646,8 +646,8 @@ t = sag(t + 0.3, 'p-nu-dansar') + 0.1;
 // Sången (ElevenLabs Music, Sanna 2026-11-30, "Gh dansar nu", 26 s), hela och oklippt: 108 BPM, första slaget 0,0 s. Tiderna är sångens egna, mätta ur
 // den (sången skild från musiken): "hopp" i refrängen, de tre "hej" på slutet, raden med gungar hit och dit, ett mellanslag där en kloss snurrar,
 // och när svarsrösten sjunger bokstaven. Introt (0–4,4 s) är utan sång: ljusen tänds på första slaget, kompisen hoppar ut och Malin får sin replik.
-const SANG = { fil: 'assets/ljud/musik/abc-sang/hej-b.m4a', langd: 28, slut: 27.5, vol: 0.95, hopp: [15.5, 16.1, 18.31], heja: [24.7, 25.25, 25.8], sist: 26.12, gunga: [12.5, 13.7],
-  paus: 14.4, eko: [9.44, 11.66, 12.08, 16.38, 21.67, 22.22], gult: [14, 12.3, 8.8, 9.9, 10.85], lila: 36, bokstav: 20.95, intro: 7.3 };   // mätt ur tagningen (demucs, 30/11): introt är 8,0 s utan sång; versen har andra ord än prompten och bara ett hej hopp. gult: [slag, slut, hoppen], lila: slaget där "Bokstaven B" börjar
+const SANG = { fil: 'assets/ljud/musik/abc-sang/hej-b-2.m4a', langd: 28, slut: 27.1, vol: 0.95, hopp: [13.89, 16.11, 18.33], heja: [22.85, 23.35, 23.92], sist: 25.85, gunga: [9.1, 11.3],
+  paus: 12.5, eko: [8.04, 8.58, 12.5, 13.05, 21.65, 22.1, 24.2], gult: [10, 9.15, 7.22, 8.04, 8.58], lila: 36, bokstav: 20.95, intro: 4.9 };   // "Hej Hopp Be" (Sanna 2026-11-30), mätt ur tagningen (demucs): introt är 8,0 s utan sång, sedan "Be! Be!", gungar, tre hej hopp, "Bokstaven Be", "hej hej hej Be!" och "Be! Be!" sist. gult: [slag, slut, hoppen], lila: slaget där "Bokstaven" börjar
 const SLAG = 60 / 108, MUSIK_DISCO = t + 0.25, SLAG_N = Math.ceil((SANG.heja[2] + 1) / SLAG);
 const sang = x => MUSIK_DISCO + x;
 const slag = k => MUSIK_DISCO + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
@@ -671,12 +671,12 @@ const slag = k => MUSIK_DISCO + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
   const UR = [slag(0), slag(1)], IN = [sang(SANG.hopp[1]) - 0.6, sang(SANG.hopp[1])];   // hoppet ut i introt, och in på andra "hopp"
   bjorn.av = [...UR, ...IN]; bjorn.kf.push([UR[0] - 0.01, ...KOMPIS], [UR[0], 960, 694, 1.15]);   // står kvar på sin plats tills leken (annars glider den dit hela filmen)   // stor mitt på golvet framför klossarna, fötterna ca 985
   fx(UR[0] - 0.1, 'nalle-hopp', 0.7, { langd: 1.4, fade: 0.4 }); fxf(UR[0], BRUM(2), 0.9, { langd: 0.7, fade: 0.25 });   // jublar i hoppet, före Malins replik
-  bjorn.levande.push([UR[1], 'dansa', IN[0] - 0.2]); kamTill(slag(4), 960, 620, 1.15, 2.4); kamTill(sang(SANG.intro), 960, 540, 1, 0.5);   // lugn inåkning i det långa introt
+  bjorn.levande.push([UR[1], 'dansa', IN[0] - 0.2]); kamTill(slag(3), 960, 620, 1.15, 2.4); kamTill(sang(SANG.intro), 960, 540, 1, 0.5);   // lugn inåkning i det långa introt
   sag(UR[1] + 0.1, 'n-bjornen-dansar');   // i introt, före sången
   // tornen: en i taget, vartannat slag; basen hoppar på stället, de andra hoppar upp på den. Ett varv i luften, sitt eget ljud.
   // sötare (Sanna 2026-11-22): större ögon lite isär, två glansprickar, rosa kinder under och utanför ögonen
   const OG = [[c1, torn(RX0, 1)]].forEach(([s, mal]) => {   // flaggans kloss hoppar upp innan bokstaven tar över bilden
-    const t0 = slag(10) - 0.45;
+    const t0 = slag(8) - 0.45;
     flyttaK(s, t0, mal, PS, 0.9, s === c1 ? 240 : 130);   // upp på en kloss: högt nog att gå fri när den snurrar
     s.spinn.push([t0, t0 + 0.9]); s.landa.push(t0 + 0.9);
     latFx(s, t0 + 0.15); fx(t0 + 0.9, 'duns', 0.35); });
@@ -709,7 +709,7 @@ DISCO[1] = KULA.upp = 1e9;   // discot är på tills bokstäverna tar över bild
 // "Hej då! Vi ses!", G svarar jätteglatt (x-hejda, Sanna 2026-11-30: "a more happy F sound"), båda hoppar på varje G, och bokstäverna står kvar medan bilden tonar ut. Ingen musik efter sången.
 t = sang(SANG.slut) + 0.1;
 const HEJDA_HOPP = [];
-{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-ja') + 0.3; A.mun.push([a + 0.1, a + 0.4], [a + 0.6, a + 0.95]); HEJDA_HOPP.push(a + 0.14 - MUSIK_DISCO, a + 0.7 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
+{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; A.mun.push([a + 0.12, a + 0.52], [a + 1.08, a + 1.53]); HEJDA_HOPP.push(a + 0.14 - MUSIK_DISCO, a + 1.1 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
 const UT = [t, t + 0.9], DURATION = UT[1] + 0.4;
 // Musiken i tre delar (Sanna 2026-11-18 kväll: den korta slingan hördes gå om): Gissa teckningens bädd medan kritan ritar,
 // Städa-radions sömlösa slinga (64 s) under leken och den funkiga tagningen (disco-funkig.m4a) i discot och till slutet.
@@ -1155,6 +1155,9 @@ function rita(t) {
     s.bak = false;
     // På svaret fylls den riktiga bilden i inifrån (en rund mask som växer, ritintrots sätt), och konturen tonar bort.
     const b = s.svar === undefined ? 0 : del([s.svar, s.svar + FYLL], t);
+    if (s.vagga && t >= s.vagga[0] && t <= s.vagga[1]) { s.mitt ??= (({ x, y, width, height }) => [x + width / 2, y + height])(s.g.getBBox()); const k = t - s.vagga[0], l = s.vagga[1] - s.vagga[0];
+      s.kg.setAttribute('transform', `rotate(${(1.3 * Math.sin(2 * Math.PI * k / (l / Math.round(l / 1.7))) * clamp(k / 0.6) * clamp((l - k) / 0.6)).toFixed(3)} ${s.mitt.map(v => v.toFixed(1)).join(' ')})`); }
+    else s.kg.removeAttribute('transform');
     s.kg.style.opacity = s.svar === undefined ? 1 : 1 - del([s.svar + 0.15, s.svar + FYLL + 0.2], t); s.b.setAttribute('opacity', b > 0 ? 1 : 0);
     s.fyll.setAttribute('r', (560 * inUt(b) ** 1.2).toFixed(1)); b > 0 && b < 1 ? s.b.setAttribute('mask', `url(#fyll-${s.namn})`) : s.b.removeAttribute('mask');
     if (b > 0) levande(s, t); else s.lyft = 0;

@@ -2,7 +2,9 @@
 
 **Läge (2026-11-30): omgjord efter det nya receptet** (F–I), som A. Berättelsen, orden och Malins repliker är kvar. Nytt: discot med danssången `hej-b.m4a` (oklippt), gul dans med B och b (versal och gemen), gungan, pyramiden, lila dans, och B och b på klossarna till sist med vinken på sångens sista ord. Den udda (kon) sitter nere till höger i muren (`UDDA = 1`), och björnens kloss slutar till höger i gömleken. Bollen får ränder och ballongen knut, glans, ansikte och snöre i skissen, märket tittar på den som säger något, och viskningen är i närbild. Scenen är sammanslagen ur B:s gamla och A:s. Gamla filmen: `aldre/abc-b-recept-3-fore-2026-11-30.mp4`.
 
-**Öppet:** `b-hejda` (Olivia, v4) är inte gjord, `x-ja` hörs i hej då. Ljudningen är fortfarande Malins; F–I har Olivias. **Nämn för Sanna:** B:ets ögon sitter vid övre hålet och kan se ut som solglasögon i de stora danserna; det är samma ansikte som i det godkända märket.
+**Ny danssång (30/11 kl. 19.30):** `hej-b-2.m4a` i stället för `hej-b.m4a` (som ligger kvar). 108 BPM, sången börjar 8,0 s; den gula dansen börjar i introt och slutar på *"Be! Be!"*.
+
+**Olivia (2026-11-30, Sannas ok, v4 via API, stability 0,5, similarity 0,75):** `x-hejda` (hela 0–1,74 ur `olivia-hejda-2026-11-30.mp3`, `[cheerful] B! B!`, utan språkkod blir bokstavsnamnet rent (med `sv` blev *e* till *eä*)) hörs i hej då, och ljudningen är Olivia i stället för Malin: 1,70–3,39 (björn) och 3,56–5,04 (boll) ur `olivia-ljudning-2026-11-30.mp3` (texten *Be, be* med svensk språkkod). Originalen ligger i `produktion/ljud-original/roster/abc-b-recept-3/`, Malins klipp i röstmappens `malin-ljudning/`. Munnen och hoppen i hej då följer tonerna. Skissen vaggar svagt medan barnet gissar, så att bilden aldrig står helt still. **Nämn för Sanna:** B:ets ögon sitter vid övre hålet och kan se ut som solglasögon i de stora danserna; det är samma ansikte som i det godkända märket.
 
 Gjord 2026-11-21 efter `format/abc-recept-3-kompisen-vill.md`, kopierad ur förlagan `../abc-e-recept-3/`. Den gamla B-filmen (recept 1) står kvar orörd i `../abc-b/` tills den här är godkänd.
 

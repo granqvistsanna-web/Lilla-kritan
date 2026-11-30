@@ -2,7 +2,7 @@
 
 **Läge (2026-11-30): omgjord efter det nya receptet** (F–I), som A. Berättelsen, orden och Malins repliker är kvar. Nytt: discot med danssången `hej-c.m4a` (oklippt), gul dans med C och c (versal och gemen), gungan, pyramiden, lila dans, och C och c på klossarna till sist med vinken på sångens sista ord. Den udda (bollen) sitter uppe till höger i muren (`UDDA = 3`), och citronens kloss slutar i mitten i gömleken. Skisserna är som förut, märket tittar på den som säger något, och viskningen är i närbild. Scenen är sammanslagen ur C:s gamla och A:s.
 
-**Öppet:** `c-hejda` (Olivia, v4) är inte gjord, `x-ja` hörs i hej då. Ljudningen är fortfarande Malins; F–I har Olivias. **Gamla filmen (26/11, full storlek) skrevs över av misstag 30/11.** Den finns som förhandsvisning på feedbacksidan (`ABC-c3-1126-0852.mp4`) och kan renderas om ur commit 8b7b547a.
+**Olivia (2026-11-30, Sannas ok, v4 via API, stability 0,5, similarity 0,75):** `x-hejda` (hela 0–1,60 ur `olivia-hejda-2026-11-30.mp3`, `[cheerful] C! C!`, utan språkkod blir bokstavsnamnet rent (med `sv` blev *e* till *eä*)) hörs i hej då, och ljudningen är Olivia i stället för Malin: 1,73–3,59 (citron) och 3,84–5,48 (cykel) ur `olivia-ljudning-2026-11-30.mp3` (texten *Se, se* med svensk språkkod). Originalen ligger i `produktion/ljud-original/roster/abc-c-recept-3/`, Malins klipp i röstmappens `malin-ljudning/`. Munnen och hoppen i hej då följer tonerna. Skissen vaggar svagt medan barnet gissar, så att bilden aldrig står helt still. **Gamla filmen (26/11, full storlek) skrevs över av misstag 30/11.** Den finns som förhandsvisning på feedbacksidan (`ABC-c3-1126-0852.mp4`) och kan renderas om ur commit 8b7b547a.
 
 ## Beslut 2026-11-25: C har bara s-ljudet
 

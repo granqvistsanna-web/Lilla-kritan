@@ -2,7 +2,7 @@
 
 **Läge (2026-11-30): omgjord efter det nya receptet** (F–I), som A. Berättelsen, orden och Malins repliker är kvar. Nytt: discot med danssången `hej-d.m4a` (oklippt), gul dans med D och d (versal och gemen), gungan, pyramiden, lila dans, och D och d på klossarna till sist med vinken på sångens sista ord. Den udda (grisen) sitter uppe till vänster i muren (`UDDA = 2`), och dinons kloss slutar till vänster i gömleken. Dörren får karm och tröskel och dockan hår, klänning och skor i skissen, märket tittar på den som säger något, och viskningen är i närbild. Scenen är sammanslagen ur D:s gamla och A:s. Gamla filmen: `aldre/abc-d-recept-3-fore-2026-11-30.mp4`.
 
-**Öppet:** `d-hejda` (Olivia, v4) är inte gjord, `x-ja` hörs i hej då. Ljudningen är fortfarande Malins; F–I har Olivias.
+**Olivia (2026-11-30, Sannas ok, v4 via API, stability 0,5, similarity 0,75):** `x-hejda` (hela 0–1,70 ur `olivia-hejda-2026-11-30.mp3`, `[cheerful] D! D!`, utan språkkod blir bokstavsnamnet rent (med `sv` blev *e* till *eä*)) hörs i hej då, och ljudningen är Olivia i stället för Malin: 0–2,08 (dinosaurie) och 2,35–3,87 (dörr) ur `olivia-ljudning-2026-11-30.mp3` (texten *Dee, dee* med svensk språkkod). Originalen ligger i `produktion/ljud-original/roster/abc-d-recept-3/`, Malins klipp i röstmappens `malin-ljudning/`. Munnen och hoppen i hej då följer tonerna. Skissen vaggar svagt medan barnet gissar, så att bilden aldrig står helt still.
 
 Gjord 2026-11-21 efter `format/abc-recept-3-kompisen-vill.md`, kopierad ur `../abc-b-recept-3/` (B:s rättelser från feedbacken 21/11 följer med: stor kloss mitt i introt, skissen med ansikte, kritan som syns och nickar). Den gamla D-filmen (recept 1) står kvar orörd i `../abc-d/` tills den här är godkänd.
 
