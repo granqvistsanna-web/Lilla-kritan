@@ -11753,7 +11753,7 @@
   "fixed": true,
   "at": 1795812656059,
   "render": "2026-11-27 21:04 (slutrendering (molnet): tassarna ihop med vattnet (1:21), släta ledsna öron (1:27))",
-  "fixedAt": 1795940390276
+  "fixedAt": 1795940461090
  },
  "fxya8q1xi1mx04xsxs": {
   "ep": "064",
@@ -12687,7 +12687,7 @@
   "fixed": true,
   "at": 1,
   "render": "",
-  "fixedAt": 1795940390276
+  "fixedAt": 1795940473954
  },
  "attgora-J03-1": {
   "ep": "J03",
@@ -12720,7 +12720,7 @@
   "fixed": true,
   "at": 1,
   "render": "",
-  "fixedAt": 1795940390276
+  "fixedAt": 1795940474839
  },
  "attgora-J08-1": {
   "ep": "J08",
@@ -12731,7 +12731,7 @@
   "fixed": true,
   "at": 1,
   "render": "",
-  "fixedAt": 1795940390276
+  "fixedAt": 1795940475116
  },
  "attgora-J10-1": {
   "ep": "J10",
@@ -12753,7 +12753,7 @@
   "fixed": true,
   "at": 1,
   "render": "",
-  "fixedAt": 1795940390276
+  "fixedAt": 1795940475368
  },
  "attgora-J16-1": {
   "ep": "J16",
@@ -12764,7 +12764,7 @@
   "fixed": true,
   "at": 1,
   "render": "",
-  "fixedAt": 1795940390276
+  "fixedAt": 1795940475916
  },
  "attgora-J17-1": {
   "ep": "J17",
@@ -12775,7 +12775,7 @@
   "fixed": true,
   "at": 1,
   "render": "",
-  "fixedAt": 1795940390276
+  "fixedAt": 1795940476201
  },
  "attgora-J18-1": {
   "ep": "J18",
@@ -12786,7 +12786,7 @@
   "fixed": true,
   "at": 1,
   "render": "",
-  "fixedAt": 1795940390276
+  "fixedAt": 1795940476471
  },
  "attgora-J19-1": {
   "ep": "J19",
@@ -12797,7 +12797,7 @@
   "fixed": true,
   "at": 1,
   "render": "",
-  "fixedAt": 1795940390276
+  "fixedAt": 1795940476756
  },
  "attgora-J20-1": {
   "ep": "J20",
@@ -12808,7 +12808,7 @@
   "fixed": true,
   "at": 1,
   "render": "",
-  "fixedAt": 1795940390276
+  "fixedAt": 1795940477021
  },
  "attgora-J22-1": {
   "ep": "J22",
@@ -12819,7 +12819,7 @@
   "fixed": true,
   "at": 1,
   "render": "",
-  "fixedAt": 1795940390276
+  "fixedAt": 1795940477316
  },
  "attgora-J23-1": {
   "ep": "J23",
@@ -12830,7 +12830,7 @@
   "fixed": true,
   "at": 1,
   "render": "",
-  "fixedAt": 1795940390276
+  "fixedAt": 1795940477786
  },
  "attgora-J24-1": {
   "ep": "J24",
@@ -12841,7 +12841,7 @@
   "fixed": true,
   "at": 1,
   "render": "",
-  "fixedAt": 1795940390276
+  "fixedAt": 1795940478055
  },
  "attgora-J04-1": {
   "ep": "J04",
@@ -12852,7 +12852,7 @@
   "fixed": true,
   "at": 1,
   "render": "",
-  "fixedAt": 1795940390276
+  "fixedAt": 1795940474247
  },
  "attgora-J05-1": {
   "ep": "J05",
@@ -12863,7 +12863,7 @@
   "fixed": true,
   "at": 1,
   "render": "",
-  "fixedAt": 1795940390276
+  "fixedAt": 1795940474530
  },
  "attgora-J15-1": {
   "ep": "J15",
@@ -12896,7 +12896,7 @@
   "fixed": true,
   "at": 1,
   "render": "",
-  "fixedAt": 1795940390276
+  "fixedAt": 1795940475640
  },
  "attgora-J13-1": {
   "ep": "J13",
@@ -12960,7 +12960,7 @@
   "fixed": true,
   "at": 1,
   "render": "",
-  "fixedAt": 1795940446773
+  "fixedAt": 1795940473132
  },
  "attgora-059-1": {
   "ep": "059",
@@ -13013,7 +13013,7 @@
   "fixed": true,
   "at": 1,
   "render": "",
-  "fixedAt": 1795940446773
+  "fixedAt": 1795940473404
  },
  "attgora-062-1": {
   "ep": "062",
@@ -13024,7 +13024,7 @@
   "fixed": true,
   "at": 1,
   "render": "",
-  "fixedAt": 1795940446773
+  "fixedAt": 1795940473680
  },
  "attgora-062-2": {
   "ep": "062",
@@ -13065,7 +13065,7 @@
   "fixed": true,
   "at": 1,
   "render": "",
-  "fixedAt": 1795940446773
+  "fixedAt": 1795940472857
  },
  "attgora-055-2": {
   "ep": "055",
@@ -14189,5 +14189,225 @@
   "at": 1795940471356,
   "fixedAt": 1795940471356,
   "render": "2026-11-29 09:05"
+ },
+ "vbdt07ugzdmx0btxh8": {
+  "ep": "JP-tittut-bjornen",
+  "time": "0:34",
+  "sec": 34,
+  "tags": [],
+  "note": "another borta, the one right now is bad, delete it",
+  "fixed": false,
+  "at": 1795865299388,
+  "render": "2026-11-28 12:06 (Tittut v3 i luckan (parkerad, lucka 6 i ramen), utan tittut-slutkortet som J12, 1:46, -16,0 LUFS)"
+ },
+ "ryf65i0n7lmx0buljy": {
+  "ep": "JP-tittut-bjornen",
+  "time": "0:51",
+  "sec": 51,
+  "tags": [],
+  "note": "use exisiting sounds , this batch of VO is bad",
+  "fixed": false,
+  "at": 1795865330590,
+  "render": "2026-11-28 12:06 (Tittut v3 i luckan (parkerad, lucka 6 i ramen), utan tittut-slutkortet som J12, 1:46, -16,0 LUFS)"
+ },
+ "qri16zoz4rmx0q9z4g": {
+  "ep": "GA-fagel-16x9",
+  "time": "0:15",
+  "sec": 15,
+  "tags": [],
+  "note": "place eye higher up. inclde flying rig and fågelkvitetr sound effekt",
+  "fixed": false,
+  "at": 1795889562640,
+  "render": "2026-11-28 18:34"
+ },
+ "dz8vwxf63mmx0qad8t": {
+  "ep": "G-ankunge",
+  "time": "0:13",
+  "sec": 13,
+  "tags": [],
+  "note": "needs new VO för en ankunge",
+  "fixed": false,
+  "at": 1795889580941,
+  "render": "2026-11-28 19:01"
+ },
+ "qxr7c8kmfsmx0qas38": {
+  "ep": "G-cykelhjalm",
+  "time": "0:11",
+  "sec": 11,
+  "tags": [],
+  "note": "drawing is to bad cant guess",
+  "fixed": false,
+  "at": 1795889600180,
+  "render": "2026-11-28 19:01"
+ },
+ "tzvognyaqgmx0qb4ju": {
+  "ep": "G-drake",
+  "time": "0:08",
+  "sec": 8,
+  "tags": [],
+  "note": "lägg till en flygande drake",
+  "fixed": false,
+  "at": 1795889616330,
+  "render": "2026-11-28 19:01"
+ },
+ "hux62s93ncmx0qbwpe": {
+  "ep": "G-drake",
+  "time": "0:22",
+  "sec": 22,
+  "tags": [],
+  "note": "lets skip the D element",
+  "fixed": false,
+  "at": 1795889652818,
+  "render": "2026-11-28 19:01"
+ },
+ "sezxgvttc8mx0qc6x9": {
+  "ep": "G-eka",
+  "time": "0:18",
+  "sec": 18,
+  "tags": [],
+  "note": "lets skip the letter element",
+  "fixed": false,
+  "at": 1795889666061,
+  "render": "2026-11-28 19:01"
+ },
+ "szq8jwnd4zmx0qcigi": {
+  "ep": "G-eka",
+  "time": "0:12",
+  "sec": 12,
+  "tags": [],
+  "note": "match drawing closer",
+  "fixed": false,
+  "at": 1795889681010,
+  "render": "2026-11-28 19:01"
+ },
+ "vu0h663vnnmx0qefdr": {
+  "ep": "064",
+  "time": "0:49",
+  "sec": 49,
+  "tags": [],
+  "note": "improve footsteps in the snow",
+  "fixed": false,
+  "at": 1795889770335,
+  "render": "2026-11-28 19:11 (Snögubben byggs: stenar, pinnar, kritans morot, levande snögubbe; speglad fågel, siffror 1–3, entré. Förhandsvisning (--snabb), 4:51)"
+ },
+ "q7pycyx4s1mx0qey3q": {
+  "ep": "064",
+  "time": "1:56",
+  "sec": 116,
+  "tags": [],
+  "note": "have buny be more active when doing snöbollar",
+  "fixed": false,
+  "at": 1795889794598,
+  "render": "2026-11-28 19:11 (Snögubben byggs: stenar, pinnar, kritans morot, levande snögubbe; speglad fågel, siffror 1–3, entré. Förhandsvisning (--snabb), 4:51)"
+ },
+ "9wp4o58lmemx0qfj85": {
+  "ep": "064",
+  "time": "2:16",
+  "sec": 136,
+  "tags": [],
+  "note": "make it more clear where snö on head comes from? snöflingor? en vind?",
+  "fixed": false,
+  "at": 1795889821973,
+  "render": "2026-11-28 19:11 (Snögubben byggs: stenar, pinnar, kritans morot, levande snögubbe; speglad fågel, siffror 1–3, entré. Förhandsvisning (--snabb), 4:51)"
+ },
+ "zmrztuvzgomx0qgdu0": {
+  "ep": "064",
+  "time": "2:36",
+  "sec": 156,
+  "tags": [],
+  "note": "sparkle cover items to much maybe they can get called out some other way, like popping and shining?",
+  "fixed": false,
+  "at": 1795889861640,
+  "render": "2026-11-28 19:11 (Snögubben byggs: stenar, pinnar, kritans morot, levande snögubbe; speglad fågel, siffror 1–3, entré. Förhandsvisning (--snabb), 4:51)"
+ },
+ "c89qhl09yemx0qgru2": {
+  "ep": "064",
+  "time": "2:56",
+  "sec": 176,
+  "tags": [],
+  "note": "have bunny assemble them",
+  "fixed": false,
+  "at": 1795889879786,
+  "render": "2026-11-28 19:11 (Snögubben byggs: stenar, pinnar, kritans morot, levande snögubbe; speglad fågel, siffror 1–3, entré. Förhandsvisning (--snabb), 4:51)"
+ },
+ "mbhb9dcu23mx0qhd9d": {
+  "ep": "064",
+  "time": "3:24",
+  "sec": 204,
+  "tags": [],
+  "note": "looks like snögubbe has 2 horn from head",
+  "fixed": false,
+  "at": 1795889907553,
+  "render": "2026-11-28 19:11 (Snögubben byggs: stenar, pinnar, kritans morot, levande snögubbe; speglad fågel, siffror 1–3, entré. Förhandsvisning (--snabb), 4:51)"
+ },
+ "v58jqr7r2zmx0qhz3p": {
+  "ep": "064",
+  "time": "3:42",
+  "sec": 222,
+  "tags": [],
+  "note": "a bit less snow on granar",
+  "fixed": false,
+  "at": 1795889935861,
+  "render": "2026-11-28 19:11 (Snögubben byggs: stenar, pinnar, kritans morot, levande snögubbe; speglad fågel, siffror 1–3, entré. Förhandsvisning (--snabb), 4:51)"
+ },
+ "25j7i98szbmx0qinqe": {
+  "ep": "064",
+  "time": "4:11",
+  "sec": 251,
+  "tags": [],
+  "note": "kritan rita halsduken också",
+  "fixed": false,
+  "at": 1795889967782,
+  "render": "2026-11-28 19:11 (Snögubben byggs: stenar, pinnar, kritans morot, levande snögubbe; speglad fågel, siffror 1–3, entré. Förhandsvisning (--snabb), 4:51)"
+ },
+ "2tcpflcmdomx0qj3t3": {
+  "ep": "064",
+  "time": "4:21",
+  "sec": 261,
+  "tags": [],
+  "note": "make snögiubbe face a bit more cute",
+  "fixed": false,
+  "at": 1795889988615,
+  "render": "2026-11-28 19:11 (Snögubben byggs: stenar, pinnar, kritans morot, levande snögubbe; speglad fågel, siffror 1–3, entré. Förhandsvisning (--snabb), 4:51)"
+ },
+ "qoyjxfod60mx0qjjoa": {
+  "ep": "064",
+  "time": "4:35",
+  "sec": 275,
+  "tags": [],
+  "note": "have snöflinga falling",
+  "fixed": false,
+  "at": 1795890009178,
+  "render": "2026-11-28 19:11 (Snögubben byggs: stenar, pinnar, kritans morot, levande snögubbe; speglad fågel, siffror 1–3, entré. Förhandsvisning (--snabb), 4:51)"
+ },
+ "r03wavv192mx0qk4sk": {
+  "ep": "064",
+  "time": "4:50",
+  "sec": 290,
+  "tags": [],
+  "note": "add happy mouth of stones to snögubbe also",
+  "fixed": false,
+  "at": 1795890036548,
+  "render": "2026-11-28 19:11 (Snögubben byggs: stenar, pinnar, kritans morot, levande snögubbe; speglad fågel, siffror 1–3, entré. Förhandsvisning (--snabb), 4:51)"
+ },
+ "5j39p637dymx0qkv37": {
+  "ep": "G-badanka",
+  "time": "0:09",
+  "sec": 9,
+  "tags": [],
+  "note": "needs new VO, badanka soudns wrong",
+  "fixed": false,
+  "at": 1795890070627,
+  "render": "2026-11-28 19:01"
+ },
+ "k44jb8yjz1mx1karac": {
+  "ep": "063",
+  "time": "1:11",
+  "sec": 71,
+  "tags": [],
+  "note": "not laying down",
+  "fixed": false,
+  "at": 1795939987620,
+  "render": "2026-11-29 09:05 (Sex justeringar 29/11: liggande halsduk, mjuk rävskugga, lövlandning, fri glad ekorrmin, glesare långsammare regn och samma solansikte som sommar och vår. Nya regntagningen och rena ögon kvar. Scenen är 5:11.)"
  }
 }
