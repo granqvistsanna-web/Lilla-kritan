@@ -14308,9 +14308,10 @@
   "sec": 136,
   "tags": [],
   "note": "make it more clear where snö on head comes from? snöflingor? en vind?",
-  "fixed": false,
+  "fixed": true,
   "at": 1795889821973,
-  "render": "2026-11-28 19:11 (Snögubben byggs: stenar, pinnar, kritans morot, levande snögubbe; speglad fågel, siffror 1–3, entré. Förhandsvisning (--snabb), 4:51)"
+  "render": "2026-11-28 19:11 (Snögubben byggs: stenar, pinnar, kritans morot, levande snögubbe; speglad fågel, siffror 1–3, entré. Förhandsvisning (--snabb), 4:51)",
+  "fixedAt": 1796026664801
  },
  "zmrztuvzgomx0qgdu0": {
   "ep": "064",
