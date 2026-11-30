@@ -2329,5 +2329,13 @@
   "file": "avsnitt/068-musen-och-moroten-i-boken/film/forhandsvisning-068.mp4",
   "status": "granska",
   "name": "Musen och moroten i boken"
+ },
+ "mix-6": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/mix-6-1130-2210.mp4",
+  "duration": 4339.8,
+  "rendered": "2026-11-30 22:14 (Första bygget 30/11, 72 min: ett intro, prenumerera-kortet sist, kritövergång i varje skarv, alla fem böckernas öppningar kvar.)",
+  "file": "produktion/youtube/mix/mix-6/mix-6.mp4",
+  "status": "granska",
+  "name": "Mix 6: Pussla, gissa och bläddra"
  }
 }
