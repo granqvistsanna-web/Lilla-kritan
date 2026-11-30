@@ -33,12 +33,12 @@ export const ROST = [
   ],
   [
     "07-vill-aka-pulka",
-    1.9103,
+    2.1603,
     "Jaså, du vill åka pulka."
   ],
   [
     "08-ingen-pulka",
-    2.2398,
+    1.9881,
     "Men du har ju ingen pulka."
   ],
   [
@@ -48,12 +48,12 @@ export const ROST = [
   ],
   [
     "10-hm",
-    0.3071,
+    0.907,
     "Hm …"
   ],
   [
     "11-en-pulka",
-    3.1051,
+    2.509,
     "En pulka! En röd pulka."
   ],
   [
@@ -68,22 +68,22 @@ export const ROST = [
   ],
   [
     "14-sitter-du-bra",
-    0.739,
+    1.039,
     "Sitter du bra?"
   ],
   [
     "15-nerfor-backen",
-    2.5291,
+    2.2013,
     "Då är det dags att åka nedför backen."
   ],
   [
     "16-klara-fardiga-ak",
-    3.3741,
+    3.994,
     "Klara, färdiga … åk! Wiii!"
   ],
   [
     "17-heja-kaninen",
-    1.9687,
+    1.3823,
     "Heja kaninen!"
   ],
   [
@@ -93,17 +93,17 @@ export const ROST = [
   ],
   [
     "19-var-tog-vanten-vagen",
-    1.742,
+    1.992,
     "Var tog vanten vägen, kaninen?"
   ],
   [
     "20-den-ar-borta",
-    1.3464,
+    1.1024,
     "Den är borta."
   ],
   [
     "21-kanns-det-kallt",
-    1.0282,
+    1.1582,
     "Känns det kallt?"
   ],
   [

@@ -37,8 +37,8 @@
   },
   {
     "fil": "07-vill-aka-pulka",
-    "forra_toppen": -5.9,
-    "gain_db": 2.9,
+    "forra_toppen": -5.8,
+    "gain_db": 2.8,
     "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
   },
   {
@@ -55,8 +55,8 @@
   },
   {
     "fil": "10-hm",
-    "forra_toppen": -12.1,
-    "gain_db": 9.1,
+    "forra_toppen": -12.0,
+    "gain_db": 9.0,
     "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
   },
   {
@@ -91,8 +91,8 @@
   },
   {
     "fil": "16-klara-fardiga-ak",
-    "forra_toppen": -2.3,
-    "gain_db": -0.7,
+    "forra_toppen": -2.2,
+    "gain_db": -0.8,
     "ordkontroll": "se delning-kontroll.log; omtag 71 kvarstår"
   },
   {

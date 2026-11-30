@@ -89,18 +89,24 @@ export async function byggUppslaget(scen) {
     mugg:{k:MUGG,src:CH.toDataURL(),r:ruta(CH),json:'/avsnitt/066-kaninen-och-vanten-i-boken/kod/mugg-kontur.json'},
     mat:{k:MAT,src:FC.toDataURL(),r:ruta(FC),drag:['M82 175 Q220 70 422 150 Q457 216 292 229 Q120 242 82 175 Z','M120 174 L165 151 M205 192 L249 165 M295 143 L335 161 M350 197 L385 177']},
   };
+  // Nära vyer: punkten (x, y, z) i bildens mitt, d meter från kameran.
+  const nara=(x,y,d,z=0.37,vx=0.03)=>()=>[v3(x+vx*d,y+0.16*d,z+d),v3(x,y,z),30];
   const VY = {
+    kanin1:nara(-1.17,0.70,0.95,0.37,-0.26), pulka:nara(-1.05,0.69,1.15,0.37,-0.26), krona:nara(-1.00,0.69,0.95,0.37,-0.18), bana:nara(0.22,0.33,1.30,0.30), nara1:nara(0.25,0.26,0.85),
+    fagel:()=>{const f=fagelPlats();return nara(f.x,f.y+0.05,0.70,f.z)();}, strack:nara(0.44,0.27,1.00,0.20), pallnara:nara(0.44,0.36,1.00,0.20),
+    nosa:nara(0.42,0.43,0.66,0.20), vantar:nara(0.17,0.26,0.80), klunk:nara(-0.04,0.33,0.62), matfagel:nara(0.13,0.23,1.00), hejdanara:nara(0.08,0.27,0.82),
     in:()=>[v3(0.03,0.95,2.36),v3(0,0.36,-0.1),34],
     uppslag:()=>[v3(0.06,0.78,2.10),v3(0.03,0.42,-0.05),34],
     start:()=>[v3(-1.18,0.74,1.88),v3(-0.82,0.51,0.30),33],
     ak:()=>[v3(-0.60,0.74,2.10),v3(-0.43,0.46,0.27),35],
-    trad:()=>[v3(0.78,0.76,1.40),v3(0.68,0.40,0.10),30],
-    vante:()=>[v3(0.56,0.64,1.04),v3(KVIST.x,KVIST.y-0.012,KVIST.z),30],
+    trad:()=>[v3(0.54,0.70,1.58),v3(0.50,0.33,0.10),31],
+    vante:nara(0.60,0.42,0.62,0.116), tradnara:nara(0.68,0.45,0.85,0.10),
     pall:()=>[v3(0.45,0.79,1.40),v3(0.43,0.32,0.25),34],
     fika:()=>[v3(-0.01,0.60,1.11),v3(-0.04,0.27,0.35),32],
     mat:()=>[v3(0.18,0.69,1.49),v3(0.14,0.27,0.33),34],
     hejda:()=>[v3(-0.03,0.60,1.12),v3(-0.04,0.29,0.35),32],
   };
+  const fagelPlats=(i=1)=>{const p=sittplats(i,1);return v3(TR.x+(p.x-400)*TR.h/1000,SIDA+(1000-p.y)*TR.h/1000,TR.z+0.02);};
   return { ...motor, insida, satt, BAK, MOLN, TRAD, RAMP, BACKEN, VINTERKORT, SOLEN, SITS, PULKA, PALL, MUGG, VANTE, VANTPAR, MAT, DRAW, VY, muggBild:CH.toDataURL(), muggI,
-    fagelFot:(i=1)=>{const p=sittplats(i,1);return v3(TR.x+(p.x-400)*TR.h/1000,SIDA+(1000-p.y)*TR.h/1000,TR.z+0.02);} };
+    fagelFot:fagelPlats };
 }

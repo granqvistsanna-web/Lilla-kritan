@@ -39,12 +39,12 @@
     "fil": "07-vill-aka-pulka",
     "text": "Jaså, du vill åka pulka.",
     "start": 14.161,
-    "slut": 16.14
+    "slut": 16.38
   },
   {
     "fil": "08-ingen-pulka",
     "text": "Men du har ju ingen pulka.",
-    "start": 16.14,
+    "start": 16.38,
     "slut": 18.4
   },
   {
@@ -57,12 +57,12 @@
     "fil": "10-hm",
     "text": "Hm …",
     "start": 20.441,
-    "slut": 20.83
+    "slut": 21.42
   },
   {
     "fil": "11-en-pulka",
     "text": "En pulka! En röd pulka.",
-    "start": 20.83,
+    "start": 21.42,
     "slut": 23.94
   },
   {
@@ -81,24 +81,24 @@
     "fil": "14-sitter-du-bra",
     "text": "Sitter du bra?",
     "start": 26.45,
-    "slut": 27.35
+    "slut": 27.65
   },
   {
     "fil": "15-nerfor-backen",
     "text": "Då är det dags att åka nedför backen.",
-    "start": 27.35,
+    "start": 27.65,
     "slut": 29.855
   },
   {
     "fil": "16-klara-fardiga-ak",
     "text": "Klara, färdiga … åk! Wiii!",
     "start": 29.855,
-    "slut": 33.26
+    "slut": 33.87
   },
   {
     "fil": "17-heja-kaninen",
     "text": "Heja kaninen!",
-    "start": 33.26,
+    "start": 33.87,
     "slut": 35.191
   },
   {
@@ -111,24 +111,24 @@
     "fil": "19-var-tog-vanten-vagen",
     "text": "Var tog vanten vägen, kaninen?",
     "start": 37.967,
-    "slut": 39.75
+    "slut": 39.99
   },
   {
     "fil": "20-den-ar-borta",
     "text": "Den är borta.",
-    "start": 39.75,
+    "start": 39.99,
     "slut": 41.078
   },
   {
     "fil": "21-kanns-det-kallt",
     "text": "Känns det kallt?",
     "start": 41.078,
-    "slut": 42.15
+    "slut": 42.28
   },
   {
     "fil": "22-hjalps-at",
     "text": "Vi hjälps åt att hitta vanten.",
-    "start": 42.15,
+    "start": 42.28,
     "slut": 44.227
   },
   {

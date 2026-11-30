@@ -11,14 +11,17 @@ BACKUP=ORIG/'delat-fore-normalisering'
 BACKUP.mkdir(exist_ok=True)
 inter=json.loads((EP/'ljud/kallintervall.json').read_text())
 inter[12]['slut']=inter[13]['start']=26.45
-inter[20]['slut']=inter[21]['start']=42.15
+inter[20]['slut']=inter[21]['start']=42.28
+# Sanna 30/11: skarvar som låg mitt i ord, flyttade till de uppmätta pauserna i tagningen.
+for n,t in [(7,16.38),(10,21.42),(14,27.65),(16,33.87),(19,39.99)]:inter[n-1]['slut']=inter[n]['start']=t
+OMSKURNA=('07-','08-','10-','11-','13-','14-','15-','16-','17-','19-','20-','21-','22-')
 def run(args):return subprocess.run(args,capture_output=True,text=True,check=True)
 def one(row):
     name=row['fil'];file=OUT/(name+'.m4a');backup=BACKUP/file.name
     if not backup.exists():shutil.copy2(file,backup)
     with tempfile.TemporaryDirectory(prefix='kritan066-') as td:
         wav=Path(td)/'rad.wav'
-        if name.startswith(('13-','14-','21-','22-')):
+        if name.startswith(OMSKURNA):
             source=['-ss',str(row['start']),'-t',str(row['slut']-row['start']),'-i',str(ORIG/'malin-tagning-1.mp3')]
         else:source=['-i',str(backup)]
         run(['ffmpeg','-v','error','-y',*source,'-af','silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06','-c:a','pcm_s16le',str(wav)])

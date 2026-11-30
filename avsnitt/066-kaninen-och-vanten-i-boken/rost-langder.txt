@@ -4,21 +4,21 @@
 04-vinter-i-boken  3.7274 s
 05-hej-kaninen  3.0768 s
 06-vad-vill-du  1.6545 s
-07-vill-aka-pulka  1.9103 s
-08-ingen-pulka  2.2398 s
+07-vill-aka-pulka  2.1603 s
+08-ingen-pulka  1.9881 s
 09-dar-kommer-kritan  1.8369 s
-10-hm  0.3071 s
-11-en-pulka  3.1051 s
+10-hm  0.9070 s
+11-en-pulka  2.5090 s
 12-varsagod-pulkan  1.3085 s
 13-tack-pulkan  1.0935 s
-14-sitter-du-bra  0.7390 s
-15-nerfor-backen  2.5291 s
-16-klara-fardiga-ak  3.3741 s
-17-heja-kaninen  1.9687 s
+14-sitter-du-bra  1.0390 s
+15-nerfor-backen  2.2013 s
+16-klara-fardiga-ak  3.9940 s
+17-heja-kaninen  1.3823 s
 18-vanten-flyger  2.6904 s
-19-var-tog-vanten-vagen  1.7420 s
-20-den-ar-borta  1.3464 s
-21-kanns-det-kallt  1.0282 s
+19-var-tog-vanten-vagen  1.9920 s
+20-den-ar-borta  1.1024 s
+21-kanns-det-kallt  1.1582 s
 22-hjalps-at  1.9313 s
 23-vem-piper  1.3409 s
 24-en-gul-fagel  2.6959 s
@@ -74,4 +74,4 @@
 74-stanger-boken  1.2675 s
 75-vi-ses-snart  2.0215 s
 
-Summa röstfiler: 138.149 s
+Summa röstfiler: 138.293 s
