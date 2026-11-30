@@ -15000,9 +15000,10 @@
   "sec": 74,
   "tags": [],
   "note": "better vo, avoid du tar vatten i tassarna and similar. instead comment on like ja du försöker ta vatten i tassarna och fylla på pölen osv",
-  "fixed": false,
+  "fixed": true,
   "at": 1796055681201,
-  "render": "2026-11-28 11:27 (slutrendering: tvättar tassarna (1:00) som 057, detalj på gnugg, gnugg, våta tassar)"
+  "render": "2026-11-28 11:27 (slutrendering: tvättar tassarna (1:00) som 057, detalj på gnugg, gnugg, våta tassar)",
+  "fixedAt": 1796057428182
  },
  "xehrvxjr7pmx3h6uti": {
   "ep": "061",
@@ -15010,9 +15011,10 @@
   "sec": 78,
   "tags": [],
   "note": "delete this animal sound effect and replace to another like huh",
-  "fixed": false,
+  "fixed": true,
   "at": 1796055699078,
-  "render": "2026-11-28 11:27 (slutrendering: tvättar tassarna (1:00) som 057, detalj på gnugg, gnugg, våta tassar)"
+  "render": "2026-11-28 11:27 (slutrendering: tvättar tassarna (1:00) som 057, detalj på gnugg, gnugg, våta tassar)",
+  "fixedAt": 1796057428182
  },
  "b69pjoudwqmx3h7cum": {
   "ep": "061",
@@ -15020,9 +15022,10 @@
   "sec": 97,
   "tags": [],
   "note": "sound effects says no music - thats bad. delete this sound effect and replace",
-  "fixed": false,
+  "fixed": true,
   "at": 1796055722446,
-  "render": "2026-11-28 11:27 (slutrendering: tvättar tassarna (1:00) som 057, detalj på gnugg, gnugg, våta tassar)"
+  "render": "2026-11-28 11:27 (slutrendering: tvättar tassarna (1:00) som 057, detalj på gnugg, gnugg, våta tassar)",
+  "fixedAt": 1796057428182
  },
  "81d7izgm13mx3h7n0g": {
   "ep": "061",
@@ -15030,9 +15033,10 @@
   "sec": 19,
   "tags": [],
   "note": "improve space, less texture",
-  "fixed": false,
+  "fixed": true,
   "at": 1796055735616,
-  "render": "2026-11-28 11:27 (slutrendering: tvättar tassarna (1:00) som 057, detalj på gnugg, gnugg, våta tassar)"
+  "render": "2026-11-28 11:27 (slutrendering: tvättar tassarna (1:00) som 057, detalj på gnugg, gnugg, våta tassar)",
+  "fixedAt": 1796057428182
  },
  "qbo5k7owv4mx3h865c": {
   "ep": "061",
@@ -15040,9 +15044,10 @@
   "sec": 193,
   "tags": [],
   "note": "improve mouth movements",
-  "fixed": false,
+  "fixed": true,
   "at": 1796055760416,
-  "render": "2026-11-28 11:27 (slutrendering: tvättar tassarna (1:00) som 057, detalj på gnugg, gnugg, våta tassar)"
+  "render": "2026-11-28 11:27 (slutrendering: tvättar tassarna (1:00) som 057, detalj på gnugg, gnugg, våta tassar)",
+  "fixedAt": 1796057428182
  },
  "9mof1s3fddmx3h8t2c": {
   "ep": "061",
@@ -15050,9 +15055,10 @@
   "sec": 153,
   "tags": [],
   "note": "no baby - rmeove this sound effect - no sound effects in english only swedish or sounds",
-  "fixed": false,
+  "fixed": true,
   "at": 1796055790116,
-  "render": "2026-11-28 11:27 (slutrendering: tvättar tassarna (1:00) som 057, detalj på gnugg, gnugg, våta tassar)"
+  "render": "2026-11-28 11:27 (slutrendering: tvättar tassarna (1:00) som 057, detalj på gnugg, gnugg, våta tassar)",
+  "fixedAt": 1796057428182
  },
  "ww9aa42yf8mx3h9b22": {
   "ep": "061",
@@ -15060,9 +15066,10 @@
   "sec": 204,
   "tags": [],
   "note": "make waves on oceas animate a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1796055813434,
-  "render": "2026-11-28 11:27 (slutrendering: tvättar tassarna (1:00) som 057, detalj på gnugg, gnugg, våta tassar)"
+  "render": "2026-11-28 11:27 (slutrendering: tvättar tassarna (1:00) som 057, detalj på gnugg, gnugg, våta tassar)",
+  "fixedAt": 1796057428182
  },
  "eouqzfbtr4mx388huy": {
   "ep": "064",
