@@ -23,7 +23,7 @@ for(const img of [...G.querySelectorAll('image.arm-l,image.arm-l2,image.arm-r,im
   const cl=img.getAttribute('class'), n=cl.includes('arm-l')?'l':'r', group=document.createElementNS('http://www.w3.org/2000/svg','g');
   group.setAttribute('class',cl); img.setAttribute('class','vante-armbild'); img.replaceWith(group);group.appendChild(img);
   const src=`/assets/rekvisita/tumvantar-rosa/cut/tumvante-rosa-${n==='r'?1:2}.png`;
-  group.insertAdjacentHTML('beforeend',`<image class="vante-${n}" href="${src}" width="448" height="685" transform="translate(${L.HAND[n][0]} ${L.HAND[n][1]}) rotate(${n==='r'?135:-135}) scale(.26) translate(-224 -620)"/>`);
+  group.insertAdjacentHTML('beforeend',`<image class="vante-${n}" href="${src}" width="448" height="685" transform="translate(${L.HAND[n][0]} ${L.HAND[n][1]}) rotate(${n==='r'?135:-135}) scale(.26) translate(-224 -500)"/>`);
   // Vanten som tassen håller i (efter kvisten): bakom tassen, så att tassen ligger på muddens kant.
   if(n==='r')group.insertAdjacentHTML('afterbegin',`<image class="vante-hall-r" href="${src}" width="448" height="685" display="none"/>`);
 }
@@ -63,13 +63,13 @@ const birdCanvas=duk(440,420),birdCtx=birdCanvas.getContext('2d'),birdT=tex(bird
 const BIRD=U.kort(birdT,0.135,0,0,{flik:false});
 BIRD.upp=OPPNA+1.0;BIRD.ner=STANG+0.48;const birdImg=new Image();
 const birdStart=U.fagelFot(1), birdEnd=v3(0.27,SIDA+0.003,0.405);
-const birdPips=[m(23)-0.35,m(24)+0.3,m(64)-0.2,m(69)+0.15];
-async function drawBird(t){const fly=gate(t,s(67),s(67)+2.3),pick=t>s(67)+2.3&&t<s(69),pulse=birdPips.reduce((a,p)=>Math.max(a,gate(t,p,p+0.6)),0);
+const birdPips=[m(23)-0.35,m(24)+0.3,m(64)-0.2,SVAR(key(69),69),SVAR(key(25),25)];
+async function drawBird(t){const fly=gate(t,s(67)+0.9,s(67)+3.2),pick=t>s(67)+3.2&&t<s(69),pulse=birdPips.reduce((a,p)=>Math.max(a,gate(t,p,p+0.6)),0);
   const blink=bump(0.0,0.14,(t+1.7)%4.6,0.06),open=pick?Math.max(0,Math.sin(t*3.2))*0.55:pulse;
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -330 1100 1050" width="440" height="420">${window.fagelSvg('gul',{t,flax:fly,oppen:open,blink,href:birdHref})}</svg>`;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -330 1100 1050" width="440" height="420"><g transform="translate(800 0) scale(-1 1)">${window.fagelSvg('gul',{t,flax:fly,oppen:open,blink,href:birdHref})}</g></svg>`;
   const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));birdImg.src=url;await birdImg.decode();URL.revokeObjectURL(url);
   birdCtx.clearRect(0,0,440,420);birdCtx.drawImage(birdImg,0,0);birdT.needsUpdate=true;
-  const u=e(t,s(67),s(67)+2.3),p=birdStart.clone().lerp(birdEnd,u);p.y+=Math.sin(Math.PI*u)*0.085;
+  const u=e(t,s(67)+0.9,s(67)+3.2),p=birdStart.clone().lerp(birdEnd,u);p.y+=Math.sin(Math.PI*u)*0.085;
   BIRD.m.position.copy(p);BIRD.m.rotation.z=pick?0.10*Math.max(0,Math.sin(t*3.2)):0;vik(BIRD,FALL.e(BIRD,t));
   // vik() hanterar fällningen; behåll fågelns verkliga gren-/markhöjd.
   BIRD.m.position.y=p.y; BIRD.m.visible=t>OPPNA+0.75;
@@ -148,6 +148,8 @@ const FACE_CUES=[
  [m(20),'ledsen'],[m(22),'nyfiken'],[m(23)-0.15,'forvanad'],[m(24),'kawaii'],[m(25),'glad'],[m(26),'nyfiken'],[m(27),'ivrig'],
  [s(29),'tanker'],[m(31),'ledsen'],[m(32),'tanker'],[m(33),'kawaii'],[s(34),'nyfiken'],[m(35),'ivrig'],[m(37),'kawaii'],
  [s(38),'nyfiken'],[m(40),'ivrig'],[m(41),'nyfiken'],[m(42),'forvanad'],[m(43),'fnissig'],[s(45),'kawaii'],[m(46),'ivrig'],[m(48),'glad'],
+ [SVAR(key(8),8)-0.1,'ledsen'],[s(9)+0.15,'nyfiken'],[SVAR(key(21),21)-0.1,'ledsen'],[s(22)-0.2,'tanker'],[SVAR(key(27),27)-0.1,'kawaii'],[SVAR(key(48),48)-0.1,'fnissig'],
+ [SVAR(key(62),62)-0.1,'kawaii'],
  [m(49),'nyfiken'],[m(50),'glad'],[s(53),'nyfiken'],[m(54),'kawaii'],[m(56),'ivrig'],[m(58),'kawaii'],[m(59),'glad'],
  [m(62),'glad'],[m(64),'nyfiken'],[m(66),'kawaii'],[m(67),'ivrig'],[m(68),'glad'],[m(71),'kawaii'],[m(73),'ivrig']
 ].sort((a,b)=>a[0]-b[0]);
@@ -156,6 +158,7 @@ function faceAt(t){const i=Math.max(0,FACE_CUES.findLastIndex(c=>c[0]<=t)),[a,na
   let f=L.blanda(open(previous),open(name),e(t,a,a+0.28));
   if(name==='fnissig'){f.mun=[14,12,1,456];f.glad=[0,0];}
   return f;}
+const JIPPI=[11,35,48],jippi=(t,i)=>{const u=(t-SVAR(key(i),i)-0.1)/0.46;return u<=0||u>=2?0:Math.sin(Math.PI*(u%1))*(u<1?1:0.7);};
 function rawPose(t){const n=+rad(t).id||76;let f=faceAt(t),p={...L.POSE0,armar:[-25,-25],fram:[0,0]};
   for(const [a,b,x,y,walk] of paths)if(walk===true&&t>a&&t<b){const dist=Math.abs(y[0]-x[0]),u=e(t,a,b),phase=u*dist/0.055;
     const fp=L.steg(phase,Math.min(1,gate(t,a,b)*1.4),Math.sign(y[0]-x[0]));f=L.blanda(fp[0],faceAt(t),0.95);p=fp[1];}
@@ -167,15 +170,20 @@ function rawPose(t){const n=+rad(t).id||76;let f=faceAt(t),p={...L.POSE0,armar:[
   if(n>=34&&n<=37)p.rikt=-0.2;
   // Tå-höjning när tassen sträcks mot vanten; själva armen läggs på i bildrutan (armHoger) mot muddens uppmätta plats.
   {const ta=gate(t,VT.reach0,VT.pull0+0.5);if(ta>0){p.strack=(p.strack||0)+0.025*ta;f={...f,titt:[16,-10]};}}
-  if(n>=42&&n<=44){if(n===44)p.luta=3*Math.sin((t-s(44))*7)*gate(t,s(44),s(45));}
+  if(n>=42&&n<=44){if(n===44)p.luta=3*Math.sin((t-s(44))*7)*gate(t,s(44),s(44)+2.2);}
   {const k=gate(t,AV.ner,AV.upp+0.3);if(k>0){for(const i of [0,1])[f,p]=A.satt(f,p,i,-38+5*Math.sin((t-AV.a[i])*26)*gate(t,AV.a[i]-0.28,AV.a[i]+0.05),k);f={...f,titt:[t<AV.a[0]+0.35?-14:14,14]};}}
   {const k=e(t,AV.upp,AV.upp+0.4);if(k>0)for(const i of [0,1])[f,p]=A.satt(f,p,i,ARMVILA,k);}
-  if([13,37,58].includes(n))[f,p]=nick(f,p,t-SVAR(key(n),n));
+  if([13,14,37,49,58].includes(n))[f,p]=nick(f,p,t-SVAR(key(n),n));
   if(n===5||n===17||n===73){[f,p]=vink(f,p,t-m(n),LN(n)+0.7,n===73);}
   if(n===47){const u=gate(t,m(47),m(47)+1.0),v=gate(t,m(47)+1.1,m(47)+2.2);[f,p]=A.satt(f,p,0,25,u);[f,p]=A.satt(f,p,1,25,v);}
     if(n===60)f={...f,mun:[6,7,0,468],streck:0,titt:[-4,10]};
     if(n===61)f=L.ataDel('dricka',t-s(61),5.2)[0];
   if(n===64||n===65||n===67)f={...f,titt:[16,-8]};
+  // Reaktionsslag i pausen efter repliken: glädjehopp, hängande öron, huttrande.
+  for(const i of JIPPI){const k=gate(t,SVAR(key(i),i)-0.05,SVAR(key(i),i)+1.25);if(k>0){for(const a of [0,1])[f,p]=A.satt(f,p,a,30,k);const h=jippi(t,i);p.strack=(p.strack||0)+0.05*h-0.03*k*(1-h);p.oron=[-8*h,-8*h];}}
+  for(const i of [8,20,31]){const k=gate(t,SVAR(key(i),i)-0.05,SVAR(key(i),i)+1.2);if(k>0){p.strack=(p.strack||0)-0.03*k;p.oron=[(p.oron?.[0]||0)+9*k,(p.oron?.[1]||0)+9*k];if(i!==31)f={...f,titt:[lerp(f.titt?.[0]||0,i===20?18:8,k),lerp(f.titt?.[1]||0,14,k)]};}}
+  {const k=gate(t,SVAR(key(21),21)-0.05,SVAR(key(21),21)+1.1);if(k>0){p.luta=(p.luta||0)+1.3*k*Math.sin((t-s(21))*24);p.bred=(p.bred||0)-0.02*k;}}
+  {const k=gate(t,SVAR(key(62),62)-0.05,SVAR(key(62),62)+1.5);if(k>0)p.luta=(p.luta||0)+2.2*k*Math.sin((t-SVAR(key(62),62))*4.2);}
   // Blicken går först. Kaninen samlar kroppen bakåt och sjunker lite före avstampet.
   const ladd=gate(t,rideA-0.85,rideA+0.08),fart=gate(t,rideA+0.1,rideB-0.35);
   if(ladd>0){p.sank=(p.sank||0)+18*ladd;p.strack=(p.strack||0)-0.045*ladd;p.bred=(p.bred||0)+0.028*ladd;p.luta=(p.luta||0)-3.8*ladd;p.oron=[6*ladd,6*ladd];f.titt=[20,10];}
@@ -262,11 +270,11 @@ function vanten(t){
   if(t>=VT.pull1&&t<VT.onB){
     for(const g of armGrupper('r')){const held=g.querySelector('.vante-hall-r'),worn=g.querySelector('.vante-r'),paw=iP(g).transformPoint(new DOMPoint(...L.HAND.r));
       const hang={x:paw.x,y:paw.y,v:180-sving(t),sk:0.26};let L0=hang;
-      if(t>=VT.onA){const W=avlas(iP(g).multiply(elM(worn))),D=70,fore={...W,x:W.x+D*Math.sin(W.v*Math.PI/180),y:W.y-D*Math.cos(W.v*Math.PI/180)};
+      if(t>=VT.onA){const W=avlas(iP(g).multiply(elM(worn))),D=110,fore={...W,x:W.x+D*Math.sin(W.v*Math.PI/180),y:W.y-D*Math.cos(W.v*Math.PI/180)};
         L0=blandaLage(hang,fore,e(t,VT.onA,VT.onB));}
       held.setAttribute('display','inline');sattLage(held,g,L0);}
   }
-  if(t>=VT.onB&&t<VT.on1){const D=70*(1-e(t,VT.onB,VT.on1));
+  if(t>=VT.onB&&t<VT.on1){const D=110*(1-e(t,VT.onB,VT.on1));
     for(const g of armGrupper('r')){const worn=g.querySelector('.vante-r'),W=avlas(iP(g).multiply(elM(worn)));
       sattLage(worn,g,{...W,x:W.x+D*Math.sin(W.v*Math.PI/180),y:W.y-D*Math.cos(W.v*Math.PI/180)});}
   }
@@ -326,7 +334,7 @@ function koppen(t){
 
 async function bildruta(t){
   FALL.parm(t);for(const k of FAST)stall(k,FALL.e(k,t));
-  RAMP.scale.y=e(t,OPPNA+0.5,OPPNA+1.4)*(1-e(t,STANG+0.4,STANG+0.9));
+  RAMP.scale.y=e(t,OPPNA+0.5,OPPNA+1.4)*(1-e(t,STANG+0.4,STANG+0.9));RAMP.visible=RAMP.scale.y>0.004;   // platt backe blir svart (normalerna går sönder)
   MOLN.forEach(o=>{o.m.position.x=o.x+0.025*Math.sin(t*0.06+o.n*2);});
   const luft=pulkaLuft(t),pp=luft?luft.p:pulkaPos(t);PULKA.m.position.copy(pp);PULKA.y=pp.y;PULKA.m.visible=t>=DRAW.pulka.fyll[1]-0.1;
   vik(PULKA,FALL.e(PULKA,t,1)); PULKA.m.rotation.z=luft?luft.v:t<rideB?pulkaLage(pp.x).v:0;PULKA.m.scale.x=PULKA.m.scale.y=luft?luft.sk:1;
@@ -343,7 +351,7 @@ async function bildruta(t){
   MAT.m.rotation.x=t<s(67)?0:-Math.PI/2;MAT.m.position.y=SIDA+0.003;MAT.m.rotation.z=0;
   if(t>=STANG)vik(MAT,FALL.e(MAT,t,1));
 
-  kanin.position.copy(bodyPos(t));FIG.y=kanin.position.y;vik(FIG,FALL.e(FIG,t,1));kanin.visible=t>=FIG.upp;
+  kanin.position.copy(bodyPos(t));for(const i of JIPPI)kanin.position.y+=0.026*jippi(t,i);FIG.y=kanin.position.y;vik(FIG,FALL.e(FIG,t,1));kanin.visible=t>=FIG.upp;
   const sitter=(t>s(14)&&t<s(19)+0.1)||t>sitFika;
   kanin.rotation.z=sitter&&t<rideB?pulkaLage(pp.x).v:0;
   const [f,p]=pose(t);L.rita(G,f,p);
@@ -362,7 +370,7 @@ async function bildruta(t){
   const armInfo=armHoger(t,f,p);
   const vanteInfo=vanten(t);
   const koppInfo=koppen(t);
-  const sn0=m(42)+0.25,sn1=m(43)+0.15,sn2=s(44)+0.55,sn3=sn2+0.8;
+  const sn1=m(43)+0.15,sn0=sn1-1.6,sn2=s(44)+0.55,sn3=sn2+0.8;
   TUSS.m.visible=t>=sn0&&t<sn3+0.5;TUSS.m.scale.setScalar(0.62);
   const nq=tillRigg(iP(G.querySelector('.munnen')||G.querySelector('.drag')).transformPoint(new DOMPoint(512,452))),nose=fig2varld([nq.x,nq.y]);
   if(t<sn1){const u=e(t,sn0,sn1);TUSS.m.position.copy(KVIST.clone().lerp(nose,u));}
@@ -393,7 +401,7 @@ for(const [t,d,name] of [
   [rideA+0.75,3.2,'bana'],[m(20)-0.2,1.4,'nara1'],[m(23)+0.5,1.4,'fagel'],[s(25),1.4,'trad'],[s(26),1.2,'uppslag'],[s(27),1.6,'vante'],
   [s(28)+0.2,1.4,'trad'],[s(29),1.2,'strack'],[s(32),1.5,'pall'],[s(37)+0.5,1.5,'pallnara'],[m(42)+0.3,1.4,'nosa'],[s(45)-0.1,1.1,'pall'],
   [s(46)-0.3,1.4,'vantar'],[s(49)+0.2,1.4,'uppslag'],[s(51)-0.1,1.4,'mat'],[s(55)-0.1,1.6,'fika'],[s(60)+0.1,1.5,'klunk'],[s(64)-0.2,1.5,'mat'],
-  [s(67)+1.4,1.5,'matfagel'],[s(70),1.2,'tradnara'],[s(71),1.2,'uppslag'],[s(72),1.4,'hejda'],[m(73)-0.3,1.3,'hejdanara'],[s(74),1.4,'uppslag']])glid(t,d,name);
+  [s(67)+2.1,1.5,'matfagel'],[s(70),1.2,'tradnara'],[s(71),1.2,'uppslag'],[s(72),1.4,'hejda'],[m(73)-0.3,1.3,'hejdanara'],[s(74),1.4,'uppslag']])glid(t,d,name);
 KAM.slutet(S('slut'),insida);
 const VOL=f=>/kanin/.test(f)?1.2:/fagel-pip/.test(f)?0.65:/glitter/.test(f)?0.55:0.7;
 kanin.position.copy(bodyPos(lose-0.001));kanin.rotation.z=pulkaLage(pulkaPos(lose).x).v;L.rita(G,...pose(lose-0.001));const FLY_START=hand('r').clone();

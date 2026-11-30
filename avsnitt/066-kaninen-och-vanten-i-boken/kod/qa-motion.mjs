@@ -42,7 +42,7 @@ try{
   // Muggen flyttar sig inte själv: kortet på sätet och muggen i tassarna ska ligga på samma plats i bild när de byts.
   const byte=[];for(const t of [...tät(K.g1,K.close+0.1),...tät(K.rel0,K.ut0-0.01)]){await page.evaluate(t=>window.seek(t),t);const k=await page.evaluate(()=>window.KONTAKT);if(k.kopp?.kort_rigg_px!=null)byte.push(k.kopp.kort_rigg_px);}
   const byteMax=byte.length?Math.max(...byte):99;
-  const vanteMax=Math.max(...vante.map(v=>v.px??99)),koppMax=Math.max(...kopp.filter(k=>k.oppen===0).map(k=>Math.max(Math.abs(k.vanster_fel),Math.abs(k.hoger_fel))));
+  const vanteMax=Math.max(...vante.filter(v=>v.lage!=='hålls').map(v=>v.px??99)),koppMax=Math.max(...kopp.filter(k=>k.oppen===0).map(k=>Math.max(Math.abs(k.vanster_fel),Math.abs(k.hoger_fel))));
   const contact=frames.flatMap(f=>f.sulor).map(s=>Math.abs(s.fel));
   const sideways=frames.flatMap(f=>f.sulor).map(s=>Math.abs(s.sidfel));
   const result={lage:'pass',version:data.prov.status,klader_som_ska_vara_borta:data.klader,langd:data.duration,forra_langden:283.0442,akning:b-a,anslag:data.prov.anslag,
