@@ -77,3 +77,11 @@ Sannas riktning: samma vinter som 064 med en backe, högre sol, inga träd på b
 - **Fikat:** vantarna skakas av på rad 51 och faller ner på pulkans säte (`vantarAv()`), där de ligger kvar till slutet. Muggen är 0,062 hög och hålls framför bröstet med bara tassar; armarna är riggens målade armar (`.fika-arm`), tassen på muggens sida.
 - **Stenen** till höger är dubbelt så stor (0,14).
 - **Inte granskat:** rörelsen i bilderna mellan stillbilderna, och ingen ny film är renderad.
+
+## Runda 7 – Sannas 19 anteckningar på hela filmen (2026-11-30)
+- **Tysta rader** (`TYST` i `storyboard/rader.mjs`): 48, 51, 63, 65 och 74 visas i bild utan replik.
+- **Början:** bokens musik (`film/satt-ihop.sh`), fågeln flyger in på rad 4, kaninen skuttar upp på kullen i fyra hopp, vyn har kaninen mer i mitten, pulkan ritas bredvid kaninen.
+- **Åkturen:** ansats (kikar ner, gungar två gånger, tar sats bakåt), bulan 0,035 där pulkan studsar och vanten flyger av, kaninen letar runt sig i närbild.
+- **Trädet:** 0,78 högt och pallen × 1,35, två försökshopp efter "Når du?", snön glider av den höga grenen, landar på nosen och skakas av.
+- **Övrigt:** flimret på marken (z-fighting) borta med `polygonOffset` och `cam.near` 0,25, fågelns flykt och hackande, kritan syns på "Hej då, kritan", fler rörelser på kaninen.
+- Kontrollerat med täta bilder (6/s) och `kod/qa-motion.mjs` (pass).
