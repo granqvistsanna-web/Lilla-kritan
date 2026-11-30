@@ -1,0 +1,23 @@
+{
+  "storlek": [
+    1254,
+    1254
+  ],
+  "kropp": "cut/humla-body.png",
+  "delar": {
+    "vingar": {
+      "fil": "cut/humla-vingar.png",
+      "vridpunkt": [
+        690,
+        490
+      ]
+    }
+  },
+  "ogon": [
+    225,
+    650,
+    23
+  ],
+  "mun": "M155 752 Q205 787 252 756",
+  "godkand": "2026-11-30"
+}

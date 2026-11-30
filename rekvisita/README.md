@@ -243,3 +243,4 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Löven (orange, röd, gul, brun) | [lov.md](lov.md) | 063 |
 | Gula tulpanen | [tulpan-gul.md](tulpan-gul.md) | 065 |
 | Vattenkannan | [vattenkanna.md](vattenkanna.md) | 065 |
+| Humlan (ABC) | [humla-abc.md](humla-abc.md) | ABC H |

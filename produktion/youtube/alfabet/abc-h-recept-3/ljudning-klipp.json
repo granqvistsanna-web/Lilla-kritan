@@ -3,30 +3,27 @@
     "id": "p-h-h-hund",
     "text": "H, h, hund!",
     "tagg": "playful",
-    "rost": "annan-rost-ej-malin",
-    "status": "ersatts-senare",
-    "fil": null,
-    "tillfallig_malin_fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-h-h-hund.m4a",
-    "tillfallig_langd": 1.383424
+    "rost": "olivia",
+    "status": "klar",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-h-h-hund.m4a",
+    "langd": 1.2
   },
   {
     "id": "p-h-h-hatt",
     "text": "H, h, hatt!",
     "tagg": "playful",
-    "rost": "annan-rost-ej-malin",
-    "status": "ersatts-senare",
-    "fil": null,
-    "tillfallig_malin_fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-h-h-hatt.m4a",
-    "tillfallig_langd": 1.272177
+    "rost": "olivia",
+    "status": "klar",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-h-h-hatt.m4a",
+    "langd": 1.14
   },
   {
     "id": "p-h-h-humla",
     "text": "H, h, humla!",
     "tagg": "playful",
-    "rost": "annan-rost-ej-malin",
-    "status": "ersatts-senare",
-    "fil": null,
-    "tillfallig_malin_fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-h-h-humla.m4a",
-    "tillfallig_langd": 1.474875
+    "rost": "olivia",
+    "status": "klar",
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-h-h-humla.m4a",
+    "langd": 1.32
   }
 ]

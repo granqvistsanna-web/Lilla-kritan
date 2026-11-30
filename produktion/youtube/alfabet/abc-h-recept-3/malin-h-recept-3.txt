@@ -1,4 +1,4 @@
-p-hej-hej  [warm] Hej hej! Nu är det dags att leka.
+p-hej-hej-kort  [warm] Hej hej!
 p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
 p-bokstaven-h  [happy] Bokstaven H!
 n-hej-h  [warm] Hej på dig, H!
@@ -33,7 +33,7 @@ n-skugga  [warm] Åh, vad skönt med lite skugga!
 n-saga-tack  [warm] Ska vi säga tack?
 n-tack  [happy] Tack, kritan!
 n-blomma  [curious] Titta, en blomma på hatten!
-n-rita-surra  [playful] Kritan, rita någon som kan surra!
+n-rita-mer-h  [playful] Kritan, rita något mer på H!
 p-humla  [happy] En humla!
 p-ocksa-humla  [warm] Humla börjar också på H!
 n-hej-humlan  [warm] Hej, lilla humlan!

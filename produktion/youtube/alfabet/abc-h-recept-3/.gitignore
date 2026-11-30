@@ -1,0 +1,6 @@
+# Genererade granskningsbilder och körloggar.
+/granskning/scen/
+/granskning/film/
+/granskning/*.log
+
+**/__pycache__/

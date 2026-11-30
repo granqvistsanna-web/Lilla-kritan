@@ -1,10 +1,10 @@
 [
   {
-    "id": "p-hej-hej",
-    "text": "Hej hej! Nu är det dags att leka.",
+    "id": "p-hej-hej-kort",
+    "text": "Hej hej!",
     "tagg": "warm",
-    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-hej-hej.m4a",
-    "langd": 2.43551
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/p-hej-hej-kort.m4a",
+    "langd": 0.8
   },
   {
     "id": "p-kritan-ritar",
@@ -245,11 +245,11 @@
     "langd": 2.039728
   },
   {
-    "id": "n-rita-surra",
-    "text": "Kritan, rita någon som kan surra!",
+    "id": "n-rita-mer-h",
+    "text": "Kritan, rita något mer på H!",
     "tagg": "playful",
-    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-rita-surra.m4a",
-    "langd": 2.279637
+    "fil": "/assets/ljud/roster/alfabet/abc-h-recept-3/n-rita-mer-h.m4a",
+    "langd": 2.58
   },
   {
     "id": "p-humla",

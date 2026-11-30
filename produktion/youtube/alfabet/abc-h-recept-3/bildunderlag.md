@@ -29,3 +29,7 @@ Efter att Sanna valt bilden: en andra, bildrefererad tagning där endast vingarn
 ## Förslag 1, 2026-11-29
 
 Sparat som `granskning/humla-forslag-1.png`, skapat med inbyggda ImageGen på transparent bakgrund. Exakt prompt: `granskning/humla-forslag-1-prompt.txt`. Humlan är vänd åt vänster, med runda kroppsdelar, gula och bruna band samt två blå vingar. Den är ansiktslös enligt arbetsflödet: öga och mun görs i kod efter bildvalet. Förslaget är inte godkänt eller uppdelat i animationslager. Ingen ny fil i `rekvisita/` har skapats.
+
+## Godkänd och uppdelad 2026-11-30
+
+Sanna godkände förslag 1 med ”bra”. Den godkända bilden och den bildrefererade vinglösa versionen är sparade i `assets/rekvisita/humla-abc/original/`. Vingparet har maskerats ur originalet med dess egen vita kant, och roteras försiktigt kring (690, 490); vid landning vilar det. Bilderna är 1254 × 1254 med alpha. Öga och mun läggs i scenkoden. Se `rekvisita/humla-abc.md` för mått och lagerfiler. Det här ersätter förslagets tidigare status ovan.
