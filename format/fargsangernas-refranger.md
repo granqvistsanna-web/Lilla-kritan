@@ -18,6 +18,19 @@ Refrängen i en färgsång är inte en uppräkning. Den bygger på **ett påstå
 
 Rörelserna är alltid två likadana, lugna och på slagen. Figurerna snurrar aldrig och vänds aldrig. Fantasiplatsen är en extra bakgrund, som kolasåshavet (se `format/regler.md`).
 
+## Så blev de färdiga (2026-11-30)
+
+De fyra v2-filmerna gick ifrån planen. Det här är vad som faktiskt sjungs och syns. Jämförelsen står i [fargsang-v2.md](fargsang-v2.md).
+
+| Avsnitt | Kroken | Platsen | Handlingen per rad | Svaret |
+|---|---|---|---|---|
+| 007 v2 Brun | Brunt är den godaste färgen! | chokladlandet, kolahav | åka rutschkana, swish, plask, slicka sig om munnen | (Mums!) · Vilken färg? (Brunt!) |
+| 013 Röd | Röd, röd brandbil! | den rosa äppelkullen | uppför, tuta, nerför | Brum, brum! |
+| 019 Rosa | Rosa, rosa, min favoritfärg | glassberget, molnen, himlen | upp på berget, hoppa på molnen | inget svar i refrängen |
+| 011 Gul | Gul är den gladaste färgen! | jättesolen | snurra, vinka, äta banan, krama sig själv, kittla magen | (Ha-ha!) |
+
+**Mönstret:** ett påstående om färgen eller bara färgordet om och om igen (013) · **en** plats som bara syns i refrängen · 3–5 handlingar som barnet kan göra · ett svar på ett ord (tre av fyra). Att färgen "vinner" ett sinne (godast, gladast) fungerar, men 013 klarade sig utan och är förlagan. Fartord behövdes inte: "snabbaste färgen" ströks i 013.
+
 ## De nya färgerna (008–014)
 
 | Avsnitt | Kroken | Sinne | Fantasiresan | Det busiga | Dansen (exempel) |

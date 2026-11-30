@@ -45,7 +45,7 @@ Hela scenen är ungefär 7–8 s (var 14–15 s före 2026-11-23). Provet är `v
 | Vad | Fil | Inställning |
 |---|---|---|
 | Kritan ritar | `effekter/krita-ritar` (8 tagningar à 4 s) | Två tagningar efter varandra, 0,5 s övertoning, vol 1,6. **Inte** `skrrrrt` (det lät konstigt och "knackade", Sanna 2026-11-10) |
-| Under allt | `effekter/skogsljud/skogsljud-1` | vol 0,4, in 1,2 s, ut 2,2 s, från svepet ut ur introt tills sången har börjat. Läggs i `satt-ihop.sh` |
+| Under allt | `effekter/skogsljud/skogsljud-1` | in 1,2 s, ut 2,2 s; **mät i filmen, −24 till −28 dB** (013 behövde volym 1,5, 0,4 var nästan ohörbart), från svepet ut ur introt tills sången har börjat. Läggs i `satt-ihop.sh` |
 | Svaret | `effekter/pling/pling-1` | vol 1,2 |
 | Berättaren (Malin) | `roster/titta-*`, `nagot-<form>-*`, `<sak>-*`, `nu-kor-vi-*` / `nu-flyger-vi-*` | Ledtråden och svaret spelas in nya för varje avsnitt |
 

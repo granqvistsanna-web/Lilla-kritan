@@ -9,7 +9,7 @@ Alla avsnitt har **samma ram**. Bara berättelsen i mitten är ny. Intro, outro,
 | [intro-outro.md](intro-outro.md) | Den fasta introt och outrot, med tider, text och jingel |
 | [overgangar-och-maner.md](overgangar-och-maner.md) | Övergångar, kamera, ljud och berättarens sätt att prata |
 | [ritintro.md](ritintro.md) | Ritintrot: kritan ritar dagens sak – tider, bild, ljud, mall och checklista, samma i alla färgsånger |
-| [fargsang-v2.md](fargsang-v2.md) | Receptet för en färgsång i art direction v2, från 013 Röda sången: filerna, tidsbaserna, ritintrot, kritsvepet, rendering |
+| [fargsang-v2.md](fargsang-v2.md) | Receptet för en färgsång i art direction v2, från Röda, Bruna, Rosa och Gula sången (mönster, mått, checklista): filerna, tidsbaserna, ritintrot, kritsvepet, rendering |
 | [bilderbok.md](bilderbok.md) | Receptet för ett bilderboksavsnitt utan sång, från 020 Grisen badar: en figur som svarar med ljud, Malins repliker med känslotaggar, ljudet och mixen, kameran, kontrollerna och mallar för nästa |
 | [kritans-bok.md](kritans-bok.md) | Bilderboken i pop-up-boken i three.js, från 062 Sommaren i boken: ett tema per avsnitt, boken som intro och slut, vad i scenen som är gemensamt och vad som byts, lärdomarna från 062 och ett temablad (höst, vinter, vår, regn, en färg, djur) |
 | [besoket.md](besoket.md) | Besöket: bilderböcker som förbereder för doktorn, tandläkaren, BVC och frisören. Gosedjuret undersöks först, tre moment, valfri spruta, doktorn på Mors rigg med hand-instick i närbilderna (utkast, piloten *Kaninen går till doktorn*) |
