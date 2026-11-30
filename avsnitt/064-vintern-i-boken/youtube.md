@@ -6,7 +6,7 @@ En bilderbok utan sång, berättad i den uppfällbara boken (Kritans bok, som 06
 
 Kapitlen är Malins repliker i filmen (scenens radtider), avrundat nedåt, minst 10 s per kapitel och det första på 0:00. Ändras filmen: mät om.
 
-**Krediten för `fagel-pip-5` (CC BY 4.0) måste stå i beskrivningen**, se `assets/ljud/effekter/README.md`. Den står före prenumerera-raden nedan. Övriga ljud i filmen är CC0, ElevenLabs eller egna (`vinterljud-2`, `knarr-sno`, `sno-duns`, `krita-ritar`, `prassel-tyg` med flera).
+**Krediten för `fagel-pip-5` (CC BY 4.0) måste stå i beskrivningen**, se `assets/ljud/effekter/README.md`. Den står före prenumerera-raden nedan. Övriga ljud i filmen är CC0, ElevenLabs eller egna (`skog-lugn-1`, `knarr-sno`, `sno-duns`, `krita-ritar`, `prassel-tyg` med flera).
 
 ## Titel
 

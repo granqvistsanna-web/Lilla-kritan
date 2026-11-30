@@ -77,9 +77,9 @@ const K = (fil, o) => [(fil.startsWith('kanin-ny') ? 'kanin-ny/' : fil.startsWit
 const SVAR = 1.6;   // kaninens svar i pausen mellan Malins fråga och hennes reaktion (som 062 och 063)
 const GISS = 3.0;   // gisspausen (manus: alltid 3 s)
 // snögubbens rad 22c–22f: gångarnas och upplockningarnas längd (boken.js räknar samma tider ur raderna)
-export const GA_STEN = 2.2, GA_TILL = 2.6, GA_PINNE = 2.6, GA_RUNT = 2.6, PLOCK = 2.2;
+export const GA_STEN = 2.2, GA_TILL = 2.6, GA_PINNE = 2.6, GA_RUNT = 2.6, PLOCK = 2.2, PINNPLOCK = 2 * PLOCK;
 // knarret per steg i gångarna (rad 06, 22b–22f) räknas i boken.js ur stegen (STEGTID) och läggs på där
-export const MATTA = ['vinterljud/vinterljud-2', 0.25];   // mattan under hela scenen (bygg.mjs slingar den)
+export const MATTA = ['skog-lugn/skog-lugn-1-sus', 0.25];   // mattan under hela scenen (bygg.mjs slingar den): suset i Skog 1 (Sanna 30/11), fåglarna i den läggs på i boken.js
 
 // Lägena. Varje rad ändrar bara det som är nytt, resten ärvs från raden före.
 // sno: 0 frostigt | 1 vitt. snofall: 0 | 1 glest | 2 tätare. flinga: nej | kontur | ja. kanin: nere | uppe; plats: mitt | steg | bollar | gran | trad | vid-bollar.
@@ -93,10 +93,11 @@ export const RADER = [
   // --- Boken öppnas, det är vinter men ingen snö ---
   { id: '01a', d: 0.3 + L(1) + 0.3, plats: 'Skrivbordet, helbild', malin: [[1, 0.3]], ljud: [['glimt/glimt-1', 0.2]],
     bild: 'Den stängda blå boken med snöflingans siluett, kameran driver lugnt mot den', ljudtext: 'vinterljud lågt (hela scenen), glimt', s: { ...START } },
-  { id: '01b', d: 0.5 + L(2) + 0.4, plats: 'Skrivbordet, kameran börjar glida in', malin: [[2, 0.5]], ljud: [['prassel-tyg/prassel-tyg-1', 0], ['pop/pop-1', 0.6, 0.5]],
+  { id: '01b', d: 0.5 + L(2) + 1.6, plats: 'Skrivbordet, kameran börjar glida in', malin: [[2, 0.5]], ljud: [['prassel-tyg/prassel-tyg-1', 0], ['pop/pop-1', 0.6, 0.5]],
     bild: 'Pärmen slås upp med den bleka vinterhimlen, korten fälls upp. Kullarna är frostigt grågröna, granarna och det kala trädet utan snö, fåglarna sitter i trädet. Kaninens kort ligger kvar nedfällt', ljudtext: 'prassel-tyg, pop mjukt', s: { vy: 'in', parm: 1, kort: 1 } },
   { id: '02', d: 0.2 + L(3) + 0.6, plats: 'Himlen och kullarna, halvbild', malin: [[3, 0.2]],
-    bild: 'Kameran har glidit in mot himlen och kullarna. Allt är frostigt och kalt, molnen glider', ljudtext: '–', s: { vy: 'himmel' } },
+    ljud: [['fagel-pip/fagel-pip-1', 0.05, 0.6], ['vingflax/vingflax-1', 0.3, 0.5]],
+    bild: 'Som 062 (Sanna 30/11): kameran åker från landskapet upp till himlen. Den gula fågeln lyfter från trädet och leder den, stannar på himlen och flyger ut när kritan kommer', ljudtext: 'fagel-pip, vingflax', s: { vy: 'himmel' } },
   { id: '03', d: 0.4 + L(4) + 0.6 + L(5) + GISS, plats: 'Himlen, närbild', malin: [[4, 0.4], [5, 0.4 + L(4) + 0.6]], ljud: [['krita-ritar/krita-ritar-1', 0.2]],
     bild: '**Gissa 1.** Kritan ritar snöflingans kontur på himlen: mitten och de sex armarna, sidogrenarna som detaljstreck. Gisspaus 3 s, kritan svajar', ljudtext: 'kritan ritar', s: { vy: 'flinga', flinga: 'kontur', kritan: true } },
   { id: '04', d: 0.5 + L(6) + 0.8, plats: 'Himlen, närbild', malin: [[6, 0.5]], ljud: [['glitter/glitter-1', 0.1], ['tindra/tindra-3', 0.5 + ORD.snoflinga]],
@@ -107,8 +108,8 @@ export const RADER = [
     bild: 'Marken blir vit nerifrån och upp, snön växer in på kullarna, granarna och trädet uppifrån och ner (ca 5 s, lugnt). Fåglarna sitter ovanpå snön', ljudtext: 'tindra svagt', s: { sno: 1, snofall: 2 } },
 
   // --- Hej, kaninen ---
-  { id: '06', d: 3.2 + L(9) + 1.2, plats: 'Kaninens plats, halvbild', malin: [[9, 3.2]],
-    ljud: [K('kanin-hej-4', 3.2 + L(9) + 0.2)],
+  { id: '06', d: 3.5 + L(9) + 1.2, plats: 'Kaninens plats, halvbild', malin: [[9, 3.5]],
+    ljud: [K('kanin-hej-4', 3.5 + L(9) + 0.2)],
     bild: 'Kaninen går lugnt in i bild från höger (2,4 s, jämnt antal steg, ett knarr per steg, fotspår i snön), stannar och sätter sig lite, tittar sig omkring och sedan på oss, jätteglad. Malins hej 0,7 s efter att den stannat, och kaninen vinkar (armen bakom kroppen, snett ut förbi kanten). Sanna 28/11: "have bunny walk in view"', ljudtext: 'knarr-sno per steg, kanin-hej-4', s: { vy: 'halv', kanin: 'uppe', snofall: 1 } },
   { id: '06b', d: 0.2 + L(10) + SVAR + L(11) + 0.8, plats: 'Kaninens plats, halvbild', malin: [[10, 0.2], [11, 0.2 + L(10) + SVAR]],
     ljud: [K('kanin-ny-fortjust-1', 0.2 + L(10) + 0.2), ['knarr-sno/knarr-sno-1', 0.2 + L(10) + 0.85, 0.5]],
@@ -138,8 +139,8 @@ export const RADER = [
     bild: 'Frosten på spetsarna tonas bort, öronen reser sig. Pausen: mysig suck, kaninen blundar glatt', ljudtext: 'kanin-ny-mmm-1', s: {} },
 
   // --- Snöbollarna ---
-  { id: '14', d: 0.2 + L(24) + SVAR + L(25) + 1.0, plats: 'Snöfältet, halvbild', malin: [[24, 0.2], [25, 0.2 + L(24) + SVAR]], ljud: [K('kanin-ny-fortjust-2', 0.2 + L(24) + 0.2)],
-    bild: 'Kaninen tittar ut över snön. Pausen: förtjust pip, nick', ljudtext: 'kanin-ny-fortjust-2', s: { vy: 'halv', snofall: 1 } },
+  { id: '14', d: 1.9 + L(24) + SVAR + L(25) + 1.0, plats: 'Snöfältet, halvbild', malin: [[24, 1.9], [25, 1.9 + L(24) + SVAR]], ljud: [K('kanin-ny-fortjust-2', 1.9 + L(24) + 0.2)],
+    bild: 'Kaninen går till snön, hukar och börjar forma en liten boll. Därefter frågar Malin om snögubben. Pausen: förtjust pip, nick', ljudtext: 'kanin-ny-fortjust-2', s: { vy: 'halv', snofall: 1 } },
   { id: '15', d: 0.6 + L(26) + 0.8, plats: 'Snöbollarna, halvbild', malin: [[26, 0.6]],   // QA 29/11: bollen rullar 0,55 s före "Rulla"
     ljud: [['rull/rull-1', 0.0, 0.6], ['knarr-sno/knarr-sno-1', 0.3, 0.4], ['sno-duns/sno-duns-1', 0.6 + ORD.snoboll]],
     bild: 'Kaninen (riktningsposen, raka armar framåt) rullar en boll åt vänster, den växer till den stora och stannar på *"snöboll"*. Ett mjukt spår i snön', ljudtext: 'rull, knarr-sno, sno-duns på "snöboll"', s: { vy: 'bollar', plats: 'bollar', bollar: 1 } },
@@ -152,16 +153,16 @@ export const RADER = [
   { id: '16', d: 0.4 + L(27) + 0.6, plats: 'Snöbollarna, halvbild', malin: [[27, 0.4]],
     ljud: [['glimt/glimt-1', 0.4 + ORD.stor], ['glimt/glimt-2', 0.4 + ORD.mellan], ['glimt/glimt-1', 0.4 + ORD.liten]],
     bild: 'De tre bollarna på rad. Varje boll glimtar på sitt ord: *"stor"*, *"mellan"*, *"liten"*', ljudtext: 'glimt per boll', s: { glimt: 'bollar' } },
-  { id: '16b', d: 0.4 + L(28) + 0.6, plats: 'Snöbollarna, halvbild', malin: [[28, 0.4]],
+  { id: '16b', d: 0.4 + L(28) + 5.4, plats: 'Snöbollarna, halvbild', malin: [[28, 0.4]],
     ljud: [['glimt/glimt-2', 0.4 + ORD.en], ['glimt/glimt-2', 0.4 + ORD.tva], ['glimt/glimt-2', 0.4 + ORD.tre]],
-    bild: 'Varje boll studsar lite på sitt räkneord: *"En, två, tre"*', ljudtext: 'glimt per boll', s: {} },
+    bild: 'Varje boll studsar lite på sitt räkneord: *"En, två, tre"*. Sedan går kaninen runt bollarna på framsidan och fram till granen', ljudtext: 'glimt per boll', s: {} },
 
   // --- Snö på huvudet, det piper ---
-  { id: '17', d: 1.5 + L(29) + 1.2, plats: 'Kaninen vid granen, närbild', malin: [[29, 1.5]], ljud: [['sno-duns/sno-duns-2', 0.5, 0.5], K('kanin-gullig-3', 1.5 + L(29) + 0.2)],   // QA 29/11: tussen landar 0,5, en tyst paus på 1,0 s (stora ögon, blink) före "Hoppsan!"
-    bild: 'Kaninen står vid granen. En snötuss glider av grenen och landar ovanpå huvudet mellan öronen. Kaninen tittar i kors upp, skakar lugnt på huvudet, tussen faller ner bredvid', ljudtext: 'sno-duns, kanin-gullig-3 (fniss)', s: { vy: 'nara', plats: 'gran', tuss: true, glimt: null } },
+  { id: '17', d: 3.1 + L(29) + 1.2, plats: 'Kaninen vid granen, halvbild', malin: [[29, 3.1]], ljud: [['vind-hatt/vind-hatt-1', 0.1, 0.5], ['sno-duns/sno-duns-2', 2.1, 0.5], K('kanin-gullig-3', 3.1 + L(29) + 0.2)],   // Sanna 30/11 (var kommer snön ifrån?): vinden blåser, granen gungar, snön glider av grenen i bild   // QA 29/11: tussen landar 0,5, en tyst paus på 1,0 s (stora ögon, blink) före "Hoppsan!"
+    bild: 'Kaninen står vid granen. En snötuss glider av grenen och landar ovanpå huvudet mellan öronen. Kaninen tittar i kors upp, skakar lugnt på huvudet, tussen faller ner bredvid', ljudtext: 'sno-duns, kanin-gullig-3 (fniss)', s: { vy: 'gran', plats: 'gran', tuss: true, glimt: null } },
   { id: '18', d: 1.4 + L(30) + GISS, plats: 'Kaninen vid granen, närbild', malin: [[30, 1.4]],
     ljud: [['fagel-pip/fagel-pip-1', 0.1], ['fagel-pip/fagel-pip-2', 0.7], K('kanin-gullig-7', 1.4 + L(30) + 0.4), ['fagel-pip/fagel-pip-3', 1.4 + L(30) + 1.8]],
-    bild: '**Gissa 3.** Samma närbild, trädet syns inte. Det piper två gånger, kaninen vänder öronen mot ljudet. Gisspaus 3 s med ett pip till mitt i', ljudtext: 'fagel-pip ×3, kanin-gullig-7 (frågande)', s: { tuss: false } },
+    bild: '**Gissa 3.** Samma närbild, trädet syns inte. Det piper två gånger, kaninen vänder öronen mot ljudet. Gisspaus 3 s med ett pip till mitt i', ljudtext: 'fagel-pip ×3, kanin-gullig-7 (frågande)', s: { vy: 'nara', tuss: false } },
   { id: '19', d: 0.8 + L(31) + 1.0, plats: 'Trädet, halvbild', malin: [[31, 0.8]], ljud: [['glimt/glimt-1', 0.5], K('kanin-ny-fortjust-1', 0.8 + L(31) + 0.2)],
     bild: 'Kameran glider till trädet: fåglarna sitter där de suttit hela tiden och lyfter vingarna', ljudtext: 'glimt, kanin-ny-fortjust-1', s: { vy: 'trad' } },
   { id: '19b', d: 0.4 + L(32) + 0.5 + L(33) + 0.5 + L(34) + 0.8, plats: 'Trädet, närbild',
@@ -177,10 +178,10 @@ export const RADER = [
   // --- Snögubben ---
   { id: '21', d: 0.3 + L(36) + GISS, plats: 'Snöbollarna, halvbild', malin: [[36, 0.3]], ljud: [K('kanin-gullig-5', 0.3 + L(36) + 0.4)],
     bild: '**Gissa 4.** Halvbild mot de tre snöbollarna, kaninen står bredvid och tittar på dem. Gisspaus 3 s, bollarna glimtar svagt', ljudtext: 'kanin-gullig-5 (nyfiken)', s: { vy: 'bollar', plats: 'vid-bollar', glimt: 'bollar' } },
-  { id: '22', d: 2.2 + L(37) + 1.2, plats: 'Snöbollarna, halvbild', malin: [[37, 2.2]],   // QA 29/11: varje boll tar sats (trycks ihop, vickar) och kaninen hukar före hoppet
-    ljud: [['swoosh/swoosh-1', 0.45, 0.35], ['sno-duns/sno-duns-1', 1.05, 0.8], ['swoosh/swoosh-1', 1.35, 0.35], ['sno-duns/sno-duns-2', 1.95, 0.8],
-      ['glimt/glimt-2', 2.2 + ORD.snogubbe], K('kanin-ny-jippi-1', 2.2 + L(37) + 0.2)],
-    bild: 'Bollarna staplas: den mellersta hoppar i en båge upp på den stora (duns), sedan den lilla upp på den mellersta (duns). Tornet glimtar på *"snögubbe"* (Sanna 28/11: "better assemble animation")', ljudtext: 'swoosh, sno-duns ×2, glimt, kanin-ny-jippi-1', s: { bollar: 0, gubbe: true, glimt: null } },
+  { id: '22', d: 8.1 + L(37) + 1.2, plats: 'Snöbollarna, halvbild', malin: [[37, 8.1]],   // QA 29/11: varje boll tar sats (trycks ihop, vickar) och kaninen hukar före hoppet
+    ljud: [['knarr-sno/knarr-sno-2', 1.65, 0.4], ['sno-duns/sno-duns-1', 3.65, 0.8], ['knarr-sno/knarr-sno-3', 5.3, 0.4], ['sno-duns/sno-duns-2', 7.65, 0.8],
+      ['glimt/glimt-2', 8.1 + ORD.snogubbe], K('kanin-ny-jippi-1', 8.1 + L(37) + 0.2)],
+    bild: 'Kaninen bygger själv (Sanna 30/11 "have bunny assemble them"): går fram till den mellersta bollen, hukar och tar den, lyfter, bär den till den stora och ställer den på plats (duns). Hämtar den lilla, sträcker på sig och sätter den överst (duns). Tornet skiner på *"snögubbe"*', ljudtext: 'knarr-sno, sno-duns ×2, glimt, kanin-ny-jippi-1', s: { bollar: 0, gubbe: true, glimt: null } },
 
   // --- Snögubben får ansikte, armar och näsa (Sanna 28/11: "the bunny FINDS the parts itself"). Kaninen hittar två stenar i snön
   // (ligger där från början) och sätter dem som ögon, hämtar två pinnar vid granarna och sticker in dem som armar; ingen näsa:
@@ -193,9 +194,9 @@ export const RADER = [
   { id: '22d', d: GA_TILL + 2.3 + L(45) + 1.0, plats: 'Snögubben, nära', malin: [[45, GA_TILL + 2.3]],
     ljud: [['pop/pop-1', GA_TILL + 0.95, 0.6], ['pop/pop-2', GA_TILL + 1.65, 0.6], K('kanin-ny-fniss-1', GA_TILL + 2.3 + L(45) + 0.2)],
     bild: 'Kaninen bär stenarna till snögubben, sträcker upp tassen och sätter dem som ögon, en i taget (pop). Snögubben tittar. Kameran skjuter sakta in mot ansiktet', ljudtext: 'knarr-sno, pop ×2, kanin-ny-fniss-1', s: { vy: 'gubbnara', plats: 'gubbe-h' } },
-  { id: '22e', d: 1.4 + L(51) + 0.3 + GA_PINNE + PLOCK, plats: 'Granarna, halvbild', malin: [[51, 1.4]],
-    ljud: [['knarr-sno/knarr-sno-1', 1.4 + L(51) + 0.3 + GA_PINNE + 0.9, 0.5], K('kanin-ny-fortjust-2', 1.4 + L(51) + 0.3 + GA_PINNE + PLOCK - 0.1)],
-    bild: 'Kaninen tittar bort mot granarna, där ligger två pinnar i snön. Den går dit (framför snögubben, aldrig genom den), böjer sig och plockar upp dem', ljudtext: 'knarr-sno per steg, kanin-ny-fortjust-2', s: { vy: 'pinnar', plats: 'pinnar' } },
+  { id: '22e', d: 1.4 + L(51) + 0.3 + GA_PINNE + PINNPLOCK, plats: 'Granarna, halvbild', malin: [[51, 1.4]],
+    ljud: [['knarr-sno/knarr-sno-1', 1.4 + L(51) + 0.3 + GA_PINNE + 0.9, 0.5], K('kanin-ny-fortjust-2', 1.4 + L(51) + 0.3 + GA_PINNE + PINNPLOCK - 0.1)],
+    bild: 'Kaninen tittar bort mot granarna, där ligger två pinnar i snön. Den går dit (framför snögubben, aldrig genom den), böjer överkroppen med fötterna kvar i snön och tar en pinne i taget från marken', ljudtext: 'knarr-sno per steg, kanin-ny-fortjust-2', s: { vy: 'pinnar', plats: 'pinnar' } },
   { id: '22f', d: 1.2 + GA_RUNT + 1.4 + L(47) + 1.0, plats: 'Snögubben, halvbild', malin: [[47, 1.2 + GA_RUNT + 1.4]],
     ljud: [['sno-duns/sno-duns-1', 0.95, 0.5], ['sno-duns/sno-duns-2', 1.2 + GA_RUNT + 0.85, 0.5], K('kanin-ny-jippi-1', 1.2 + GA_RUNT + 1.4 + L(47) + 0.2)],
     bild: 'Kaninen sticker in den första pinnen i den mellersta bollen (bildens vänstra sida), går framför snögubben till andra sidan och sticker in den andra. Efter båda: *"Två armar av pinnar."*', ljudtext: 'sno-duns ×2, knarr-sno, kanin-ny-jippi-1', s: { vy: 'pinnar', plats: 'gubbe-h' } },
@@ -206,10 +207,12 @@ export const RADER = [
   { id: '22i', d: 0.6 + L(53) + 0.5 + L(18) + 1.2, plats: 'Över snögubben, närbild', malin: [[53, 0.6], [18, 0.6 + L(53) + 0.5]],
     ljud: [['glitter/glitter-2', 0.1], ['pop/pop-2', 0.65], K('kanin-tack-1', 0.6 + L(53) + 0.5 + L(18) + 0.2)],
     bild: 'Moroten fylls i inifrån och studsar lite. *"En morot!"* *"Tack, kritan!"*, kaninen nickar', ljudtext: 'glitter, pop, kanin-tack-1', s: { kritan: false } },
-  { id: '22j', d: 2.6 + L(46) + 1.0, plats: 'Snögubben, nära', malin: [[46, 2.6]], ljud: [['swoosh/swoosh-1', 0.5, 0.3], ['pop/pop-1', 2.1, 0.6], K('kanin-gullig-3', 2.6 + L(46) + 0.2)],
+  { id: '22j', d: 2.6 + L(46) + 3.2, plats: 'Snögubben, nära', malin: [[46, 2.6]], ljud: [['swoosh/swoosh-1', 0.5, 0.3], ['pop/pop-1', 2.1, 0.6], ...[0, 1, 2, 3, 4].map(i => ['pop/pop-' + (1 + i % 2), 2.6 + L(46) + 0.68 + 0.35 * i, 0.4]), K('kanin-gullig-3', 2.6 + L(46) + 2.4)],   // Sanna 30/11: glad mun av fem små stenar, en i taget
     bild: 'Kaninen sträcker upp tassen, moroten glider ner i den. Kaninen sätter den mitt i snögubbens ansikte (pop). *"… och en morot till näsa!"*', ljudtext: 'swoosh, pop, kanin-ny-fniss-2', s: { vy: 'gubbnara' } },
-  { id: '22k', d: 0.3 + L(48) + 0.8, plats: 'Snögubben, nära', malin: [[48, 0.3]], ljud: [['swoosh/swoosh-1', 0.3 + ORD.halsduk - 0.1, 0.35], ['pop/pop-1', 0.3 + ORD.halsduk + 0.1, 0.5]],
-    bild: 'Den röda halsduken lindas om halsen på *"halsduk"*', ljudtext: 'swoosh, pop', s: {} },
+  { id: '22k0', d: 0.4 + L(4) + 3.2, plats: 'Över snögubben, närbild', malin: [[4, 0.4]], ljud: [['krita-ritar/krita-ritar-2', 0.2]],
+    bild: 'Kritan ritar halsduken stående i luften, där moroten ritades (Sanna 30/11 "kritan rita halsduken också")', ljudtext: 'kritan ritar', s: { vy: 'halsduk', kritan: true } },
+  { id: '22k', d: 0.7 + L(48) + 1.2, plats: 'Över snögubben, närbild', malin: [[48, 0.7]], ljud: [['glitter/glitter-2', 0.1], ['swoosh/swoosh-1', 1.9, 0.35], ['pop/pop-1', 2.8, 0.5]],
+    bild: 'Halsduken fylls i, kaninen sträcker sig och den läggs om snögubbens hals efter *"halsduk"*', ljudtext: 'glitter, swoosh, pop', s: { vy: 'gubbnara', kritan: false } },
   { id: '22l', d: 0.3 + L(49) + 1.8, plats: 'Snöbollarna, halvbild', malin: [[49, 0.3]],
     ljud: [['glitter/glitter-3', 0.3 + ORD.fin], ['klapp/klapp-1', 0.3 + L(49) + 0.15], ['klapp/klapp-2', 0.3 + L(49) + 0.65], ['klapp/klapp-1', 0.3 + L(49) + 1.15], K('kanin-ny-fniss-2', 0.3 + L(49) + 0.6)],
     bild: 'Snögubben studsar lite och glittrar på *"fin"*. Kaninen klappar', ljudtext: 'glitter, klapp ×3, kanin-ny-fniss-2', s: { vy: 'gubbkanin' } },
@@ -222,8 +225,8 @@ export const RADER = [
     bild: 'Kaninen tittar på oss. Pausen: förtjust pip, nick', ljudtext: 'kanin-ny-jippi-2', s: { vy: 'nara' } },
   { id: '24', d: 0.5 + L(39) + 1.2, plats: 'Uppslaget, närmare halvbild', malin: [[39, 0.5]], ljud: [K('kanin-hejda-2', 0.5 + L(39) + 0.2)],
     bild: 'Kaninen vinkar (armen högre, tydligt vift)', ljudtext: 'kanin-hejda-2', s: { vy: 'hejda' } },
-  { id: '24b', d: 0.3 + L(40) + 0.6, plats: 'Himlen, halvbild', malin: [[40, 0.3]], ljud: [['glimt/glimt-1', 0.5]],
-    bild: 'Snöflingan på himlen glimtar', ljudtext: 'glimt', s: { vy: 'flinga-hej', glimt: 'flinga' } },
+  { id: '24b', d: 0.3 + L(40) + 1.4, plats: 'Himlen, halvbild', malin: [[40, 0.3]], ljud: [['glimt/glimt-1', 0.5]],
+    bild: 'Snöflingan singlar lugnt ner från himlen (Sanna 30/11 "have snöflinga falling")', ljudtext: 'glimt', s: { vy: 'flinga-hej', glimt: 'flinga' } },
   { id: '24c', d: 0.3 + L(41) + 0.6, plats: 'Trädet, halvbild', malin: [[41, 0.3]], ljud: [['fagel-pip/fagel-pip-2', 0.4]],
     bild: 'Fåglarna lyfter vingarna och piper', ljudtext: 'fagel-pip', s: { vy: 'trad', glimt: null } },
   { id: '24d', d: 0.3 + L(42) + 0.6, plats: 'Snögubben, halvbild', malin: [[42, 0.3]], ljud: [['glimt/glimt-2', 0.5]],

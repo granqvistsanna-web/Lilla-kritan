@@ -12,7 +12,7 @@
 | **Nya bilder (Flow)** | inga. Det kala trädet (`prov/trad/trad.js`), snön på granarna, kullarna och trädet, himlen, snöfallet, spåren, andedräkten och fåglarnas delar ritas i kod (Sanna 2026-11-27: *"consider what can be drawn in code"*), se *Ritas i kod* i [`bildlista.md`](bildlista.md) |
 | **Kritans två teckningar** | **snöflingan** på himlen (ny skarpare kontur: `snoflinga-kontur-skarp.json`) och **pannbandet** från 039 på snön bredvid kaninen (urklippet `pannband.png` finns, konturen görs med `verktyg/kontur.py` i grind 2) |
 | **I kod** | snöfallet som lägger sig **på** sidan, marken som blir vit, frosten på öronspetsarna och andedräkten (små vita moln), spåret efter snöbollen, snöbollen som rullar och växer, fåglarnas ögon, vingar och näbbar (`avsnitt/043-grisen-matar-faglarna/fagel.js`), skimret, bokens öppning och stängning |
-| **Musik** | ingen ny musik. `vinterljud-2` (CC0) lågt under hela scenen |
+| **Musik** | ingen ny musik. `skog-lugn-1` (lugn skog, Sanna 30/11; förut `vinterljud-2`) lågt under hela scenen, utan fåglar kring gissningen i rad 18 |
 | **Kärna** | Boken öppnas och det är vinter, men snön saknas. Kritan ritar en snöflinga, och snön faller tills allt är vitt. Kaninen kommer upp i snön: *"Hej, kaninen!"* Kaninen vill leka i snön, men snön landar på öronen och de blir kalla. Kritan ritar ett pannband: *"Varsågod!"* – *"Tack, kritan!"* Öronen ploppar upp ur pannbandet, men bara ett först. Kaninen vill göra en snögubbe och rullar tre snöbollar: *"Rulla, rulla … snöboll!"* Snö från granen landar på huvudet. Det piper i trädet, och barnet säger fåglarna: en röd, en blå och en gul. Av de tre snöbollarna blir det en snögubbe. Hej då, och boken stängs. |
 | **Samtal** | Malin frågar kaninen, kaninen svarar med pip i pausen, Malin reagerar kort som om hon förstått. Raderna markerade ✱ |
 | **Barnet** | gissar fyra gånger (snöflingan, pannbandet, vem som piper, vad snöbollarna blir), lär sig att snön är vit, kall och knarrar, kall och varm, stor/mellan/liten, räknar till tre och säger fåglarnas färger. Se *Gissa, lära, lugnt* |
@@ -95,7 +95,7 @@ Aldrig *"Vad kan det vara?"*, och inget är gömt.
 - Snön faller långsamt och glest (ca 0,4 flingor per sekund i bild i halvbild, fallhastighet ca en sidhöjd på 8 s, vajar mjukt), också när marken blir vit (05b, ca 5 s).
 - `GLES` 1,0 s (062: 0,9), gisspauserna 3 s orörda, inga snabba klipp: kameran glider mellan närliggande vyer.
 - Kaninen rör sig lugnt: små skutt, lugna steg, inga studsar. Pannbandet glider ner på ca 1 s.
-- Mattan `vinterljud` mjukt och lågt (ca 0,25) hela scenen, inget som tutar eller smäller. `sno-duns` och `pop` mjuka.
+- Mattan `skog-lugn-1` mjukt och lågt (ca 0,25) hela scenen, inget som tutar eller smäller. `sno-duns` och `pop` mjuka.
 - Malins repliker är mest påståenden med punkt och taggarna `[warmly]`/`[softly]`. Utrop bara där något händer (*"Plopp!"*, *"Rulla, rulla … snöboll!"*, *"Ja, en snögubbe!"*, hej och hej då), aldrig två utropsrader i rad utom tacket efter *"Varsågod"*.
 
 ## INTRO

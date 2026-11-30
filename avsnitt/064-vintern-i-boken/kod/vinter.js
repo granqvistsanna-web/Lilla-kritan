@@ -13,15 +13,16 @@ const skivor = (x, lista, dx = 0, dy = 0, dr = 0) => { for (const s of lista) if
 
 // granens våningar, mätta ur gran.png (bredast rad i varje våning): nederkant y, vänster och höger kant
 const VANINGAR = [[318, 268, 620], [500, 211, 675], [695, 166, 724], [870, 116, 776]];
-export function granSno(bild, sno = 1) {
+// mangd < 1: mindre snö (064, Sanna 2026-11-30: "a bit less snow on granar"); standard oförändrad
+export function granSno(bild, sno = 1, mangd = 1) {
   const W = bild.width, H = bild.height, c = duk(W, H), x = c.getContext('2d'); x.drawImage(bild, 0, 0);
   if (sno <= 0) return c;
   const K = [];
-  VANINGAR.forEach(([yb, xl, xr], v) => { const w = xr - xl, r0 = (20 + v * 3) * sno;
+  VANINGAR.forEach(([yb, xl, xr], v) => { const w = xr - xl, r0 = (20 + v * 3) * sno * mangd;
     for (let u = xl + w * 0.06; u <= xr - w * 0.06; u += 13) { const k = (u - xl) / w; K.push({ x: u, y: yb - 12 + 5 * Math.sin(k * 19 + v), r: r0 * (0.85 + 0.15 * Math.sin(k * 31 + v)) }); }
-    for (let u = xl + w * 0.22; u <= xr - w * 0.22; u += 14) K.push({ x: u, y: yb - 44 - v * 2, r: (22 + v * 2) * sno });   // lite högre upp mot mitten
+    if (mangd >= 1) for (let u = xl + w * 0.22; u <= xr - w * 0.22; u += 14) K.push({ x: u, y: yb - 44 - v * 2, r: (22 + v * 2) * sno });   // lite högre upp mot mitten
   });
-  for (const [u, y, r] of [[447, 96, 24], [432, 124, 26], [462, 124, 26]]) K.push({ x: u, y, r: r * sno });   // mössan på toppen
+  for (const [u, y, r] of [[447, 96, 24], [432, 124, 26], [462, 124, 26]]) K.push({ x: u, y, r: r * sno * mangd });   // mössan på toppen
   x.fillStyle = '#FFF'; skivor(x, K, 0, 0, 3 + 0.01 * H);                  // vit kant runt snön
   lager(x, krita(W, H, SKUGGA), y => skivor(y, K, 0, 5 * sno));           // ljusblå undersida
   lager(x, krita(W, H, SNO), y => skivor(y, K, 0, -2 * sno, -3 * sno));   // kritvit snö

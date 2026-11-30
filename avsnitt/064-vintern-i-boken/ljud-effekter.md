@@ -42,7 +42,7 @@ Undvikna: `kanin-gullig-1` och `-8` (*"hii"* och *"ba-bye"* låter engelska, ers
 
 | Vad | Ljud | Not |
 |---|---|---|
-| Mattan hela scenen | `vinterljud-2` (mjuk jämn vind, 60 s slinga) | **CC0, ingen kredit.** `vinterljud-1` är CC BY och kräver kreditrad, därför inte den. Lågt (ca 0,25), lite starkare medan snön faller (05–05b) |
+| Mattan hela scenen | `skog-lugn-1-sus` + `skog-lugn-1-faglar` (Skog 1, 23 s slinga) | Sanna 30/11, förut `vinterljud-2`. ElevenLabs SFX, ingen kredit. Lågt (0,25). Fåglarna är tysta från 4,5 s före rad 18 (*"Vem är det som piper?"*) till rad 20, så att de inte avslöjar svaret |
 | Pärmen upp och igen | `prassel-tyg-1` | som 062 |
 | Korten fälls upp | `pop` 1–4, mjukt, varvas | som 062 |
 | Boken stängs | `landa-mjuk` | som 062 |
@@ -56,7 +56,7 @@ Kaninens svar kommer i pausen efter Malin. Inget kaninljud kommer två rader i f
 
 | Rad | Kaninen | Effekter |
 |---|---|---|
-| 01a | – | `vinterljud-2` börjar, `glimt-1` |
+| 01a | – | `skog-lugn-1` börjar, `glimt-1` |
 | 01b | – | `prassel-tyg-1`, `pop` mjukt |
 | 03 | – | `krita-ritar` |
 | 04 | – | `glitter-1`, `tindra-1` |
