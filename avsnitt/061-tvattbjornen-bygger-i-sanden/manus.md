@@ -86,9 +86,9 @@ Kritan ritar **en spade**, inte tvättbjörnen: ytterkonturen (öglan, det lång
 | 7 | Halvbild: spaden i sanden, tvättbjörnen vid pölen gnider tassarna, droppar | Jaså, du vill tvätta tassarna i pölen. Gnugg, gnugg! | `droppar`, fniss-kurr |
 | 7b ✱ | Närbild ansiktet, nöjd, svansen vippar | Ja, du är en riktig tvättbjörn! | pratar-kurr |
 | 8 | Närbild på pölen: den är liten, tvättbjörnen tittar ner i den och sedan mot havet | Vill du ha mer vatten i pölen? *(paus: kurr, nick)* Där borta finns mycket vatten. | nyfiket kurr |
-| 9 | Vid vågen: en våg glider upp, tvättbjörnen tar vatten i tassarna (skålen) | Ja, du försöker ta vatten i tassarna och fylla på pölen! | `vagor`, `plask` litet |
+| 9 | Vid vågen: en våg glider upp, tvättbjörnen tar vatten i tassarna (skålen), går sedan till gropen, kameran följer med | Ja, du försöker ta vatten i tassarna och fylla på pölen! | `vagor`, `plask` litet |
 | 10 | Klipp, vid gropen: tassarna är tomma, ett spår av droppar i sanden. Förvånad | Oj då! Vattnet rann ju ut! | `droppar`, förvånat kurr |
-| 11 | Samma två bilder igen, snabbare. Fniss | En gång till … Oj! Det rinner ut igen! | `plask`, `droppar`, fniss-kurr |
+| 11 | Samma igen, snabbare och i helbild: går från vågen till gropen. Fniss | En gång till … Oj! Det rinner ut igen! | `plask`, `droppar`, fniss-kurr |
 | 12 | Närbild, tvättbjörnen tittar på sina tomma tassar, öronen faller. **Pausen:** trumpet kurr | Vattnet vill inte stanna i tassarna. *(paus: trumpet kurr)* | trumpet kurr |
 | 12b ✱ | Samma, tvättbjörnen tittar upp på oss | Mm, det var inte lätt. *(paus 1 s)* Hm … hur ska vattnet komma till gropen? | frågande kurr |
 | 13 | Kritan kommer in och ritar en hink i sanden bredvid tvättbjörnen (nära bild): konturen, gisspaus 3 s | Titta! Kritan ritar något i sanden. | krita-ritar |
