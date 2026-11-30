@@ -13042,9 +13042,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): du godkände 27/11 22:11, men filmen är omrenderad 11-28 16:21. Titta igen, sedan Godkänn.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1796068980400
  },
  "attgora-058-2": {
   "ep": "058",
