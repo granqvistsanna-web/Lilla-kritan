@@ -78,8 +78,16 @@ Prompter och mått: [`rekvisita/groda-abc.md`](../../../../rekvisita/groda-abc.m
 
 ## Regelkoll
 
+### Ljudjustering 2026-11-30
+
+Förhandsvisningens mix låg på −22,8 LUFS och hade true peak −1,0 dBTP. Mixen har justerats med tvåpass `loudnorm` (I −14, TP −2,2, LRA 11 för marginal efter AAC-kodning). Avkodad slutfil: **−15,0 LUFS, true peak −1,7 dBTP**, 277,0 s inklusive AAC-avslut. Bildströmmen är identisk med föregående version, verifierad med SHA-256 över komprimerad videoström. Föregående film sparad i `aldre/abc-g-recept-3-fore-ljudmix-20261130.mp4`. Mätdata finns i `qa-2026-11-30/`. Detta är fortfarande en snabb förhandsvisning, ingen slutrendering. Vid en ny bildrendering behöver slutmixen justeras igen; råmixen i renderaren är oförändrad.
+
 - Inga djurnamn (grisen, grodan, katten), inga utdragna ord, ingen *"Lyssna!"*, inget *"Säg du"*, aldrig *"Vad kan det vara?"*, ingen `[excited]`.
 - *"Vem är det?"* för djuren, *"Vad blir det?"* för glassen.
 - Högst två djur samtidigt. Katten har gått ut innan grodan ritas, och i leken är den bara en kloss.
 
 **Gömleken (Sanna 2026-11-30):** kompisens kloss slutar till vänster (den börjar till höger), inte i mitten som i A–E. Tiderna är oförändrade.
+
+## Danssången 2026-11-30
+
+Filmen slutar med sången *Gh dansar nu* (26 s, hel och oklippt) i stället för `disco-funkig.m4a`, byggd som F (receptet, *Danssången*). G och g dansar i två långa färgbilder (blå och lila), svarsrösten är märket, klossarna hoppar på *"hej hopp"* och pyramiden står klar på tredje *hopp*. Efter sången säger Malin bara hej då och G svarar glatt (`x-hejda`, Olivia v4, `olivia-glad-3.mp3`). Slutorden, tacket, utrullningen och outrobädden är borta. Lekmusiken spelas en gång och har tonat ut innan sången börjar. Orden hoppar i Malins ordning. Grodans och glassens snurrepliker är borta, de låg i sången. Grisens kloss flyger lägre till pyramiden så att den inte går in bakom discokulan. Filmen blir 4:26. Hela filmen renderad 2026-11-30 i 1920 × 1080, 30 fps: 266,0 s, 7981 rutor, −15,7 LUFS, topp −2,0 dBFS (jämn höjning och toppbegränsare efter renderingen, bilden orörd). Ligger på feedbacksidan som `ABC-g3`.

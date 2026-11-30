@@ -81,7 +81,7 @@ async function bokstavsklossar(cv, def) {
   // bubbla: true (recept 3, Sanna 2026-11-22, skissen "Gummimärke"): knubbig bokstav med mörkare kontur, en ljus kudde upptill,
   // lite vaxkorn och en vit klistermärkskant med en mjuk skugga runt om
   const fargMix = (hex, mot, k) => { const n = parseInt(hex.slice(1), 16); return `rgb(${[n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(v + (mot - v) * k))})`; };
-  const gummi = (g, drag, farg, k, liten) => { const t = tjockDuk.getContext('2d'), h = glansDuk.getContext('2d'), r = slump(5), s = TRAV * liten, n = drag.length;
+  const gummi = (g, drag, farg, k, liten, kant = 210) => { const t = tjockDuk.getContext('2d'), h = glansDuk.getContext('2d'), r = slump(5), s = TRAV * liten, n = drag.length;
     const drag_ = (c, b, f, dx = 0, dy = 0) => { c.save(); c.translate(PX / 2, PX / 2); c.scale(s, s); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = f; c.lineWidth = b;
       drag.forEach(([a, e], i) => { const u = Math.min(1, Math.max(0, k * n - i)); if (u <= 0) return; c.beginPath(); c.moveTo(a[0] + dx, a[1] + dy); c.lineTo(a[0] + (e[0] - a[0]) * u + dx, a[1] + (e[1] - a[1]) * u + dy); c.stroke(); });
       c.restore(); };
@@ -90,7 +90,7 @@ async function bokstavsklossar(cv, def) {
     t.globalCompositeOperation = 'source-atop'; t.globalAlpha = 0.9; t.drawImage(glansDuk, 0, 0); t.globalAlpha = 1;
     for (let i = 0; i < 2600; i++) { t.fillStyle = r() < 0.6 ? 'rgba(255,240,225,.26)' : 'rgba(60,15,10,.12)'; t.fillRect(r() * PX, r() * PX, 1 + r() * 2.5, 1 + r() * 2.5); }   // vaxkorn
     for (let i = 0; i < 22; i++) { const y = r() * PX; t.strokeStyle = 'rgba(255,235,220,.12)'; t.lineWidth = 2 + r() * 2; t.beginPath(); t.moveTo(0, y); t.lineTo(PX, y - 40 + r() * 80); t.stroke(); }
-    h.clearRect(0, 0, PX, PX); drag_(h, 210, '#fff');   // vit klistermärkskant under, ritad hel först så att skuggan bara faller en gång
+    h.clearRect(0, 0, PX, PX); drag_(h, kant, '#fff');   // vit klistermärkskant under, ritad hel först så att skuggan bara faller en gång
     t.globalCompositeOperation = 'source-over';
     g.save(); g.shadowColor = 'rgba(90,55,20,.22)'; g.shadowBlur = 6 * s; g.shadowOffsetY = 6 * s; g.drawImage(glansDuk, 0, 0); g.restore();   // kanten med skugga på plattan,
     g.drawImage(tjockDuk, 0, 0); };   // bokstaven ovanpå
@@ -167,5 +167,7 @@ async function bokstavsklossar(cv, def) {
     R.clearDepth(); R.render(kritaScen, orto); }
   const skarm = (i, u, v) => { const k = klossar[i].m; k.updateMatrixWorld(); cam.updateMatrixWorld();
     const p = k.localToWorld(new THREE.Vector3(u, v, 0.5)).project(cam); return [(p.x + 1) * 960, (1 - p.y) * 540]; };
-  return { rita, skarm, TRAV, PX };
+  // bokstaven ensam utan platta, som en bild (bokstaven som dansar i discot, 2026-11-30): rutan PX × PX, mitten = bokstavens (0, 0), TRAV px per mått
+  const bokstavBild = d => { const c = document.createElement('canvas'); c.width = c.height = PX; gummi(c.getContext('2d'), d.drag, d.farg, 1, 1, 186); return c.toDataURL(); };
+  return { rita, skarm, TRAV, PX, bokstavBild };
 }
