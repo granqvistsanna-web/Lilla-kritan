@@ -14717,9 +14717,10 @@
   "sec": 39,
   "tags": [],
   "note": "polish fia lines, look a bit jagged",
-  "fixed": false,
+  "fixed": true,
   "at": 1796041186007,
-  "render": "2026-11-30 13:13 (Olivias bokstavsröst inlagd: toner och ljudningsrader)"
+  "render": "2026-11-30 13:13 (Olivias bokstavsröst inlagd: toner och ljudningsrader)",
+  "fixedAt": 1796042120316
  },
  "x5ybo7nevimx38jy14": {
   "ep": "ABC-f3",
@@ -14727,9 +14728,10 @@
   "sec": 27,
   "tags": [],
   "note": "draw more inner part",
-  "fixed": false,
+  "fixed": true,
   "at": 1796041193224,
-  "render": "2026-11-30 13:13 (Olivias bokstavsröst inlagd: toner och ljudningsrader)"
+  "render": "2026-11-30 13:13 (Olivias bokstavsröst inlagd: toner och ljudningsrader)",
+  "fixedAt": 1796042120316
  },
  "npx96tpsy4mx38k9uc": {
   "ep": "ABC-f3",
@@ -14737,9 +14739,10 @@
   "sec": 42,
   "tags": [],
   "note": "less motion to the wings flying more calm",
-  "fixed": false,
+  "fixed": true,
   "at": 1796041208532,
-  "render": "2026-11-30 13:13 (Olivias bokstavsröst inlagd: toner och ljudningsrader)"
+  "render": "2026-11-30 13:13 (Olivias bokstavsröst inlagd: toner och ljudningsrader)",
+  "fixedAt": 1796042120316
  },
  "xeyh6zcmkrmx38kmfd": {
   "ep": "ABC-f3",
@@ -14747,9 +14750,10 @@
   "sec": 51,
   "tags": [],
   "note": "more fluid motion for fia",
-  "fixed": false,
+  "fixed": true,
   "at": 1796041224841,
-  "render": "2026-11-30 13:13 (Olivias bokstavsröst inlagd: toner och ljudningsrader)"
+  "render": "2026-11-30 13:13 (Olivias bokstavsröst inlagd: toner och ljudningsrader)",
+  "fixedAt": 1796042120316
  },
  "6y6rvxr62kmx38kylb": {
   "ep": "ABC-f3",
@@ -14757,9 +14761,10 @@
   "sec": 55,
   "tags": [],
   "note": "some sound effects for fia, use kompisar soudns",
-  "fixed": false,
+  "fixed": true,
   "at": 1796041240607,
-  "render": "2026-11-30 13:13 (Olivias bokstavsröst inlagd: toner och ljudningsrader)"
+  "render": "2026-11-30 13:13 (Olivias bokstavsröst inlagd: toner och ljudningsrader)",
+  "fixedAt": 1796042120316
  },
  "a1o6j4d2jrmx38m1td": {
   "ep": "ABC-f3",
@@ -14767,9 +14772,10 @@
   "sec": 106,
   "tags": [],
   "note": "better bird animation and new bird",
-  "fixed": false,
+  "fixed": true,
   "at": 1796041291441,
-  "render": "2026-11-30 13:13 (Olivias bokstavsröst inlagd: toner och ljudningsrader)"
+  "render": "2026-11-30 13:13 (Olivias bokstavsröst inlagd: toner och ljudningsrader)",
+  "fixedAt": 1796042120316
  },
  "4k0sb9d75vmx38mj7a": {
   "ep": "ABC-f3",
@@ -14777,9 +14783,10 @@
   "sec": 140,
   "tags": [],
   "note": "have kritan inside flaggan",
-  "fixed": false,
+  "fixed": true,
   "at": 1796041313974,
-  "render": "2026-11-30 13:13 (Olivias bokstavsröst inlagd: toner och ljudningsrader)"
+  "render": "2026-11-30 13:13 (Olivias bokstavsröst inlagd: toner och ljudningsrader)",
+  "fixedAt": 1796042120316
  },
  "9xedzd00xlmx38mrim": {
   "ep": "ABC-f3",
@@ -14787,8 +14794,9 @@
   "sec": 160,
   "tags": [],
   "note": "make bird face flagga",
-  "fixed": false,
+  "fixed": true,
   "at": 1796041324750,
-  "render": "2026-11-30 13:13 (Olivias bokstavsröst inlagd: toner och ljudningsrader)"
+  "render": "2026-11-30 13:13 (Olivias bokstavsröst inlagd: toner och ljudningsrader)",
+  "fixedAt": 1796042120316
  }
 }
