@@ -1,0 +1,243 @@
+1
+00:00:00,300 --> 00:00:01,990
+Titta! En bok.
+
+2
+00:00:02,790 --> 00:00:05,040
+Oj! Det är sommar i boken!
+
+3
+00:00:05,640 --> 00:00:08,430
+Himlen är blå. Men var är solen?
+
+4
+00:00:09,430 --> 00:00:10,890
+Kritan ritar …
+
+5
+00:00:11,490 --> 00:00:13,180
+Vad blir det nu?
+
+6
+00:00:17,580 --> 00:00:19,070
+Oj! En sol!
+
+7
+00:00:23,520 --> 00:00:25,140
+Hej, grodan! Hej, hej!
+
+8
+00:00:27,440 --> 00:00:28,450
+Hur är det, grodan?
+
+9
+00:00:30,050 --> 00:00:32,060
+Jaså, du tycker om sommaren!
+
+10
+00:00:34,360 --> 00:00:36,140
+Grodan solar sig.
+
+11
+00:00:37,740 --> 00:00:39,880
+Så skönt!
+
+12
+00:00:42,780 --> 00:00:45,260
+Oj då. Grodan svettas.
+
+13
+00:00:47,960 --> 00:00:49,810
+Blev det lite för varmt i solen?
+
+14
+00:00:51,410 --> 00:00:54,300
+Hmm … det vore skönt med något svalkande.
+
+15
+00:00:56,400 --> 00:00:58,490
+Titta! Kritan ritar något.
+
+16
+00:01:02,990 --> 00:01:05,220
+En glass! Varsågod, grodan.
+
+17
+00:01:07,620 --> 00:01:08,620
+Tack, kritan!
+
+18
+00:01:11,320 --> 00:01:14,050
+Grodan smakar på glassen. Mums!
+
+19
+00:01:15,950 --> 00:01:17,480
+Är glassen kall och god?
+
+20
+00:01:19,080 --> 00:01:21,740
+Mmm, kall glass när det är varmt!
+
+21
+00:01:24,040 --> 00:01:26,020
+Oj! Glass på näsan!
+
+22
+00:01:28,420 --> 00:01:29,860
+Ha ha, hoppsan!
+
+23
+00:01:35,660 --> 00:01:38,490
+Nu är glassen slut. Det är fortfarande varmt.
+
+24
+00:01:42,790 --> 00:01:44,210
+Ska du svalka dig i dammen?
+
+25
+00:01:45,810 --> 00:01:47,120
+Ja, bra idé!
+
+26
+00:01:51,020 --> 00:01:52,290
+Hopp … plask!
+
+27
+00:01:54,490 --> 00:01:55,980
+Ah, vad skönt!
+
+28
+00:01:58,380 --> 00:01:59,930
+Grodan badar!
+
+29
+00:02:02,830 --> 00:02:04,490
+Är vattnet svalt, grodan?
+
+30
+00:02:06,090 --> 00:02:07,640
+Plask, plask, plask!
+
+31
+00:02:09,640 --> 00:02:11,230
+Nu är du sval och glad!
+
+32
+00:02:13,830 --> 00:02:15,240
+Vad mer finns på sommaren?
+
+33
+00:02:17,640 --> 00:02:19,000
+Ser du några blommor?
+
+34
+00:02:23,100 --> 00:02:24,390
+Ja, där är blommorna!
+
+35
+00:02:26,690 --> 00:02:27,890
+En röd blomma!
+
+36
+00:02:28,290 --> 00:02:29,480
+En gul blomma!
+
+37
+00:02:29,880 --> 00:02:32,510
+Och en lila och en rosa!
+
+38
+00:02:34,910 --> 00:02:35,840
+Vad fina!
+
+39
+00:02:38,340 --> 00:02:40,390
+Mmm … vad gott de luktar.
+
+40
+00:02:43,090 --> 00:02:44,730
+Vilken är din favorit, grodan?
+
+41
+00:02:46,630 --> 00:02:48,830
+Den gula? Ja, den är fin.
+
+42
+00:02:49,330 --> 00:02:52,440
+Jag tycker alla är lika fina, faktiskt.
+
+43
+00:02:56,740 --> 00:02:57,560
+Och sand!
+
+44
+00:02:57,960 --> 00:03:00,160
+Titta! En hink och en spade!
+
+45
+00:03:06,960 --> 00:03:08,820
+Ska du bygga ett sandslott, grodan?
+
+46
+00:03:10,420 --> 00:03:11,870
+Ja, vad kul!
+
+47
+00:03:14,470 --> 00:03:16,490
+Grodan fyller hinken med sand.
+
+48
+00:03:19,570 --> 00:03:21,820
+Vänd på hinken … och lyft!
+
+49
+00:03:24,220 --> 00:03:25,240
+Ett torn!
+
+50
+00:03:30,690 --> 00:03:32,600
+En gång till … och lyft!
+
+51
+00:03:34,900 --> 00:03:36,420
+Ett, två torn!
+
+52
+00:03:41,820 --> 00:03:43,520
+Titta, ett sandslott!
+
+53
+00:03:47,220 --> 00:03:49,050
+Var det en fin sommardag, grodan?
+
+54
+00:03:54,050 --> 00:03:56,210
+Vad sa du, grodan? Vill du vila nu?
+
+55
+00:03:57,810 --> 00:04:00,590
+Ja, det har varit en lång dag. Bra idé!
+
+56
+00:04:02,690 --> 00:04:04,910
+Ha det så bra, grodan. Sov gott!
+
+57
+00:04:07,310 --> 00:04:09,450
+Hej då, grodan! Hej då, solen!
+
+58
+00:04:12,050 --> 00:04:13,420
+Hej då, blommorna!
+
+59
+00:04:15,220 --> 00:04:16,930
+Hej då, sandslottet!
+
+60
+00:04:18,730 --> 00:04:20,030
+Hej då, dammen!
+
+61
+00:04:21,830 --> 00:04:24,340
+Hej då! Vi ses snart!
