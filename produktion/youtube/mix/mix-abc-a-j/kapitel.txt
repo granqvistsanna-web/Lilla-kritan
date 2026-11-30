@@ -1,10 +1,10 @@
 0:00 Bokstaven A
 4:15 Bokstaven B
-8:27 Bokstaven C
+8:26 Bokstaven C
 12:32 Bokstaven D
 16:43 Bokstaven E
-20:50 Bokstaven F
+20:51 Bokstaven F
 25:12 Bokstaven G
 29:33 Bokstaven H
-33:50 Bokstaven I
-38:02 Bokstaven J
+33:51 Bokstaven I
+38:03 Bokstaven J

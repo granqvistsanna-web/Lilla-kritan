@@ -11,3 +11,5 @@ Klippens nivå är justerad med riktvärde cirka −3 dBFS och kontroll även av
 Malins repliker har jämförts maskinellt med manus, först per klipp och sedan i hela tagningens sammanhang. Hela tagningen bekräftar bland annat ”Is!”, ”Is börjar också på I” och ”Var är igelkotten nu?”, som texttolkningen hörde annorlunda i lösryckta klipp. Olivias korta I-toner gav upprepningar i automatisk transkription och delades därför efter pauserna i manusets ordning. Separat transkription av hennes tre ord ger ”I, I, igelkott. I, I, is. I, I, igloo.” Maskinell kontroll godkänner inte röstuttryck eller vokalernas uttal.
 
 Kontrollfiler och korrigerade snitt finns i filmens `ljudkontroll/`. `bered-roster.py` i filmmappen kan återskapa nivåjusterade slutklipp och metadata från råklippen. Ingen ny röst har genererats och inga krediter har använts i detta arbete.
+
+**30/11 kväll (Sanna: "remove aj from letter I sound effect"):** `x-nej` (andra tonen) och `x-undrar` lät som "aj". Båda är omgjorda ur Olivias rena första i i `x-nej` (samma längd, ny tonhöjd, inga krediter). Originalen ligger i `olivia-1/`.
