@@ -14901,9 +14901,10 @@
   "sec": 9,
   "tags": [],
   "note": "glitch here",
-  "fixed": false,
+  "fixed": true,
   "at": 1796024988349,
-  "render": "2026-11-30 08:32 (Dina ändringar 29/11 + QA 29/11 sammanslagna: fågelmamman, bryggan till hej då, djuren före frågan, kannan, fjärilen, kameraåkningar. Scenen utan prenumerera)"
+  "render": "2026-11-30 08:32 (Dina ändringar 29/11 + QA 29/11 sammanslagna: fågelmamman, bryggan till hej då, djuren före frågan, kannan, fjärilen, kameraåkningar. Scenen utan prenumerera)",
+  "fixedAt": 1796056448139
  },
  "12l59i5os5mx2yxzm1": {
   "ep": "065",
@@ -14911,9 +14912,10 @@
   "sec": 73,
   "tags": [],
   "note": "no fold up effect",
-  "fixed": false,
+  "fixed": true,
   "at": 1796025052297,
-  "render": "2026-11-30 08:32 (Dina ändringar 29/11 + QA 29/11 sammanslagna: fågelmamman, bryggan till hej då, djuren före frågan, kannan, fjärilen, kameraåkningar. Scenen utan prenumerera)"
+  "render": "2026-11-30 08:32 (Dina ändringar 29/11 + QA 29/11 sammanslagna: fågelmamman, bryggan till hej då, djuren före frågan, kannan, fjärilen, kameraåkningar. Scenen utan prenumerera)",
+  "fixedAt": 1796056448139
  },
  "ersrtizg28mx2z49th": {
   "ep": "065",
@@ -14921,9 +14923,10 @@
   "sec": 156,
   "tags": [],
   "note": "make sun a bit less happy, polish expressions and motin of sun",
-  "fixed": false,
+  "fixed": true,
   "at": 1796025345461,
-  "render": "2026-11-30 08:32 (Dina ändringar 29/11 + QA 29/11 sammanslagna: fågelmamman, bryggan till hej då, djuren före frågan, kannan, fjärilen, kameraåkningar. Scenen utan prenumerera)"
+  "render": "2026-11-30 08:32 (Dina ändringar 29/11 + QA 29/11 sammanslagna: fågelmamman, bryggan till hej då, djuren före frågan, kannan, fjärilen, kameraåkningar. Scenen utan prenumerera)",
+  "fixedAt": 1796056448139
  },
  "56lbm7tfepmx2z66pa": {
   "ep": "065",
@@ -14931,9 +14934,10 @@
   "sec": 216,
   "tags": [],
   "note": "more aniticaption, and turn mama bird",
-  "fixed": false,
+  "fixed": true,
   "at": 1796025434734,
-  "render": "2026-11-30 08:32 (Dina ändringar 29/11 + QA 29/11 sammanslagna: fågelmamman, bryggan till hej då, djuren före frågan, kannan, fjärilen, kameraåkningar. Scenen utan prenumerera)"
+  "render": "2026-11-30 08:32 (Dina ändringar 29/11 + QA 29/11 sammanslagna: fågelmamman, bryggan till hej då, djuren före frågan, kannan, fjärilen, kameraåkningar. Scenen utan prenumerera)",
+  "fixedAt": 1796056448139
  },
  "3qx7ptr0wymx2z6fv1": {
   "ep": "065",
@@ -14941,9 +14945,10 @@
   "sec": 221,
   "tags": [],
   "note": "numbers on counting",
-  "fixed": false,
+  "fixed": true,
   "at": 1796025446605,
-  "render": "2026-11-30 08:32 (Dina ändringar 29/11 + QA 29/11 sammanslagna: fågelmamman, bryggan till hej då, djuren före frågan, kannan, fjärilen, kameraåkningar. Scenen utan prenumerera)"
+  "render": "2026-11-30 08:32 (Dina ändringar 29/11 + QA 29/11 sammanslagna: fågelmamman, bryggan till hej då, djuren före frågan, kannan, fjärilen, kameraåkningar. Scenen utan prenumerera)",
+  "fixedAt": 1796056448139
  },
  "59zrc18y6bmx3hagd4": {
   "ep": "055",
