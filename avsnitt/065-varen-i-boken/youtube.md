@@ -22,20 +22,20 @@ En bilderbok i vaxkrita för de minsta, ungefär 1–3 år. Berättaren pratar m
 0:00 Titta! En bok om våren
 0:09 Kritan ritar – vad blir det?
 0:23 Knopparna blir blommor
-0:33 Hej, musen!
+0:30 Hej, musen!
 0:44 Solen skiner, men blommorna hänger ner
 1:04 Kritan ritar en vattenkanna – tack!
 1:21 Oj! Vatten på fötterna!
-1:35 Ska du vattna blommorna?
-1:50 Den gula reser sig – två!
-2:04 Vilken blomma är törstig?
-2:24 En, två, tre – alla står upp
-2:39 Ser du några små djur?
-2:54 Fjärilen sitter på huvudet
-3:05 Titta upp i trädet – ett fågelbo!
-3:26 Titta, äggen rör sig!
-3:54 Mamman matar ungarna
-4:05 En fin vårdag – hej då!
+1:36 Ska du vattna blommorna?
+1:52 Den gula reser sig – två!
+2:06 Vilken blomma är törstig?
+2:26 En, två, tre – alla står upp
+2:41 Ser du några små djur?
+2:57 Fjärilen sitter på huvudet
+3:08 Titta upp i trädet – ett fågelbo!
+3:27 Titta, äggen rör sig!
+3:57 Mamman matar ungarna
+4:08 En fin vårdag – hej då!
 
 Lilla Kritan är tecknade sånger och berättelser i vaxkrita för små barn: en sak i taget och mycket upprepning.
 

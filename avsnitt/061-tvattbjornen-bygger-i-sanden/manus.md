@@ -2,6 +2,8 @@
 
 **Status:** version 2 av manuset, **grind 1 godkänd av Sanna 2026-11-27** (*"Ja, godkänt"*), med Öppet som de står (titeln kvar, ingen båt, hinken guppar en bit ut). **Grind 3 (rösten) inspelad 2026-11-27**, **godkänd av Sanna 2026-11-27: tagning 1** (*"Tagning 1"*). **Grind 4: tvättbjörnens ljud gjorda 2026-11-27**, **godkända av Sanna 2026-11-27** (*"Bra, kör vidare"*): familjen `tvattbjorn-gullig` (31 tagningar, 8 känslor) i `assets/ljud/effekter/tvattbjorn-gullig/`, provlyssning `provlyssna-tvattbjorn.m4a`. **Grind 5: animatiken byggd 2026-11-27**, **godkänd av Sanna 2026-11-27** (*"Ja, godkänd"*). **Grind 6 godkänd av Sanna 2026-11-27** (*"Ja, slutrendera"*; vågen bakom figuren och spaden ritad i kod efter förhandsvisningen). **Slutrenderad i molnet 2026-11-27**: `film/avsnitt-061.mp4` (3:38,2, 1920×1080), qa-film.sh ren, youtube.md, `film/avsnitt-061.sv.srt` och miniatyren klara, väntar på uppladdning. Förhandsvisningen: `film/avsnitt-061.mp4` (3:38,2, 960×540 uppskalad, `film/satt-ihop.sh`), qa-film.sh ren (−14,4 LUFS, topp −1,9 dBFS), på feedbacksidan som 061. Animatiken: `storyboard/animatik.mp4` (3:30,9 med 3,3 s intro, 45 bilder, Malins tagning 1 och tvättbjörnens ljud på sina tider), stillbilderna i `storyboard/frames/`, `storyboard/index.html`, `storyboard/kontaktark.jpg`. Ordtiderna (vatten, gnugg, rinner, plask) mätta med whisper i `storyboard/rader.mjs`. två tagningar i ElevenLabs (Malin, v3, Natural), originalen i `produktion/ljud-original/roster/tvattbjornen-bygger-i-sanden/` (`tagning-1.mp3`, `tagning-2.mp3`). Tagning 1 delad i 45 filer i `assets/ljud/roster/tvattbjornen-bygger-i-sanden/` (topp −3 dBFS, längderna i `rost-langder.txt`, 108,5 s tal), tagning 2 delad i `…/tagning-2/` som reserv per rad. Whisper hörde alla 45 rader rätt, inga filer klipps mitt i ett ord. Provlyssning: `ljud/provlyssna-rost-tagning-1.m4a` och `-2.m4a` (0,7 s mellan raderna). Sanna 2026-11-27: *"make manus not exactly same as leo on beach episode"*. Version 1 var 028 Leoparden bygger i sanden med tvättbjörnen (sanden rasar, hinkhatt, sandkakor, spaden bakom hinken, hoppa över vågor) och ligger i git (`git show HEAD:avsnitt/061-tvattbjornen-bygger-i-sanden/manus.md`). Det som redan är godkänt gäller fortfarande: tvättbjörnen (✅ riggen 2026-11-27), **grind 2 2026-11-27** (*"Ja, behåll dem"*: gula hinken `hink-gul` och röda spaden `spade-rod` som de är, inga nya saker), stranden. Provbild: `prov/stranden-prov.jpg`. Ingen röst är inspelad.
 
+**Feedback 2026-11-30:** åtta repliker omskrivna och nyinspelade med v4 (46–53: ingen *"Du tar vatten i tassarna"*, Malin kommenterar det tvättbjörnen försöker), de nyfikna ljuden 5–5d nya (de gamla sa engelska ord), spaden jämn i ytan, munnen följer ljudet, havet rör sig.
+
 Bilderbok i serien *Djuren hittar på!* enligt [`format/bilderbok.md`](../../format/bilderbok.md) och skillen `bilderbok`: ingen sång, Malin pratar med tvättbjörnen, tvättbjörnen svarar med kurr, öron och svans. Förlagor för formen: [057 Katten tvättar händerna](../057-katten-tvattar-handerna/manus.md) (form och ton) och [050 Kaninen bygger torn](../050-kaninen-bygger-torn/manus.md) (en rigg som håller spaden och hinken).
 
 ## Vad som är nytt mot 028 (och 050)
@@ -78,14 +80,14 @@ Kritan ritar **en spade**, inte tvättbjörnen: ytterkonturen (öglan, det lång
 | 2 | Närbild på spaden, den glimtar. Klipp till tvättbjörnen som ser den | Titta, en spade i sanden! | `glimt`, nyfiket kurr |
 | 3 | Halvbild, tvättbjörnen och spaden | Ska du gräva med spaden? *(paus: glatt kurr, nick)* | förtjust kurr |
 | 3b ✱ | Närbild ansiktet, jätteglad. Spaden glider upp i tassen | Ja, vad kul! | `swoosh` mjukt |
-| 4 | Närbild på sanden: tvättbjörnen gräver, tre sandpuffar, gropen växer | Du gräver en grop i sanden. En djup grop! | `sand` ×3 |
+| 4 | Närbild på sanden: tvättbjörnen gräver, tre sandpuffar, gropen växer | Ja, gräv på! Oj, vilken djup grop det blir! | `sand` ×3 |
 | 5 | Samma: gropens botten blir blank, vattnet stiger. Klipp till tvättbjörnen: förvånad, 0,3 s still | Oj! Det kommer vatten i gropen! | `blubb` mjukt, förvånat kurr |
 | 6 ✱ | Närbild på pölen som skimrar. Klipp till tvättbjörnen, öronen upp | En liten pöl! | `glimt`, förtjust kurr |
-| 7 | Halvbild: spaden i sanden, tvättbjörnen vid pölen gnider tassarna, droppar | Du tvättar tassarna i pölen. Gnugg, gnugg! | `droppar`, fniss-kurr |
+| 7 | Halvbild: spaden i sanden, tvättbjörnen vid pölen gnider tassarna, droppar | Jaså, du vill tvätta tassarna i pölen. Gnugg, gnugg! | `droppar`, fniss-kurr |
 | 7b ✱ | Närbild ansiktet, nöjd, svansen vippar | Ja, du är en riktig tvättbjörn! | pratar-kurr |
 | 8 | Närbild på pölen: den är liten, tvättbjörnen tittar ner i den och sedan mot havet | Vill du ha mer vatten i pölen? *(paus: kurr, nick)* Där borta finns mycket vatten. | nyfiket kurr |
-| 9 | Vid vågen: en våg glider upp, tvättbjörnen tar vatten i tassarna (skålen) | Du tar vatten i tassarna. | `vagor`, `plask` litet |
-| 10 | Klipp, vid gropen: tassarna är tomma, ett spår av droppar i sanden. Förvånad | Oj då! Vattnet rinner ut! | `droppar`, förvånat kurr |
+| 9 | Vid vågen: en våg glider upp, tvättbjörnen tar vatten i tassarna (skålen) | Ja, du försöker ta vatten i tassarna och fylla på pölen! | `vagor`, `plask` litet |
+| 10 | Klipp, vid gropen: tassarna är tomma, ett spår av droppar i sanden. Förvånad | Oj då! Vattnet rann ju ut! | `droppar`, förvånat kurr |
 | 11 | Samma två bilder igen, snabbare. Fniss | En gång till … Oj! Det rinner ut igen! | `plask`, `droppar`, fniss-kurr |
 | 12 | Närbild, tvättbjörnen tittar på sina tomma tassar, öronen faller. **Pausen:** trumpet kurr | Vattnet vill inte stanna i tassarna. *(paus: trumpet kurr)* | trumpet kurr |
 | 12b ✱ | Samma, tvättbjörnen tittar upp på oss | Mm, det var inte lätt. *(paus 1 s)* Hm … hur ska vattnet komma till gropen? | frågande kurr |
@@ -94,11 +96,11 @@ Kritan ritar **en spade**, inte tvättbjörnen: ytterkonturen (öglan, det lång
 | 13c ✱ | Närbild, tvättbjörnen lutar sig mot hinken, stora glada ögon | Oj, vilken fin hink! | nyfiket kurr |
 | 13d | Tvättbjörnen nickar glatt mot kritan, som flyger ut | Tack, kritan! | förtjust kurr |
 | 14 | Halvbild, tvättbjörnen tar hinken i handtaget och tittar mot vågorna | Ska du bära vatten i hinken? *(paus: glatt kurr, nick)* Ja, det gör vi! | pratar-kurr |
-| 15a | Vid vågen: hinken doppas, en våg täcker nederkanten, hinken lyfts full | Först fyller du hinken i vågen. | `vagor`, `plask` litet |
+| 15a | Vid vågen: hinken doppas, en våg täcker nederkanten, hinken lyfts full | Där kommer en våg … Nu blir hinken full! | `vagor`, `plask` litet |
 | 15b | Klipp, vid gropen: hinken lutar, vatten rinner ner, stänk **på "plask"**, pölen växer | Vatten i hinken … plask! | `plask`, `glimt` |
 | 16 ✱ | Närbild på den större pölen. Klipp till tvättbjörnen, jätteglad | Oj, mer vatten i gropen! | förtjust kurr |
 | 17 | Samma två bilder: fyller vid vågen, klipp, häller i gropen | En gång till. Vatten i hinken … plask! | `vagor`, `plask`, `glimt` |
-| 18 | Vid vågen: hinken på sanden bakom tvättbjörnen. Tvättbjörnen doppar spaden i vågen och lyfter den ren | Nu tvättar du spaden i vågen. Gnugg, gnugg! | `plask` litet, `droppar`, mysig suck |
+| 18 | Vid vågen: hinken på sanden bakom tvättbjörnen. Tvättbjörnen doppar spaden i vågen och lyfter den ren | Spaden var visst lite sandig. Gnugg, gnugg! | `plask` litet, `droppar`, mysig suck |
 | 19 | Samma bild, tvättbjörnen tittar på spaden. Bakom den glider en våg upp runt hinken, och hinken flyter lugnt ut | – *(2 s, bara vågorna)* | `vagor` |
 | 19b | Halvbild, tvättbjörnen vänder sig mot platsen där hinken stod, tittar åt vänster och åt höger | Men … var är hinken? Tvättbjörnen vet inte var. | frågande kurr |
 | 20 | Bred bild med havet. Hinken guppar i vågorna en bit ut. Skimrar svagt efter 3 s | Kan du hjälpa tvättbjörnen? Kan du se hinken? *(paus 5 s)* | tyst, `glimt-2` svagt när skimret börjar |
@@ -107,9 +109,9 @@ Kritan ritar **en spade**, inte tvättbjörnen: ytterkonturen (öglan, det lång
 | 23 | Vid vågen fyller, klipp, vid gropen häller. Vattnet stiger till kanten | Vatten i hinken … plask! | `vagor`, `plask` |
 | 24 | Helbild: gropen är en liten rund sjö, den glittrar på tre ställen. **Pausen:** stolt kurr | Nu är gropen full med vatten. En liten sjö! *(paus: stolt kurr)* | `glimt` ×3, stolt kurr |
 | 24b ✱ | Närbild, tvättbjörnen stolt och jätteglad, svansen vippar | Vad bra det blev! | – |
-| 25 | Halvbild: tvättbjörnen kliver ner i sjön, två stänk vid fötterna, fniss | Plask, plask! Du plaskar med fötterna. | `plask` ×2, fniss-kurr |
+| 25 | Halvbild: tvättbjörnen kliver ner i sjön, två stänk vid fötterna, fniss | Plask, plask! Det skvätter ju ända hit! | `plask` ×2, fniss-kurr |
 | 26 ✱ | Närbild, tvättbjörnen tittar på oss, mysig | Var det roligt att göra en sjö? *(paus: glatt kurr, nick)* | förtjust kurr |
-| 26b ✱ | Samma, tvättbjörnen myser | Ja, det tyckte jag också! | – |
+| 26b ✱ | Samma, tvättbjörnen myser | Vilket plaskande det blev! | – |
 | 27 | Halvbild, tvättbjörnen i sjön vinkar (armen bakom kroppen), hinken och spaden på sanden | Hej då, tvättbjörnen! Hej då, hinken! | kurr hej då |
 | 28 | Samma, tvättbjörnen vinkar klart | Hej då! Vi ses snart! | kurr hej då |
 | 29 | Kritirisen runt tvättbjörnen i sjön | – | – |
@@ -132,15 +134,15 @@ Malin – Professional Swedish Narration, Eleven v3, stability 0,5, similarity 0
 [happy] Titta, en spade i sanden!
 [cheerfully] Ska du gräva med spaden?
 [happy] Ja, vad kul!
-[warmly] Du gräver en grop i sanden. En djup grop!
+[warmly] Ja, gräv på! Oj, vilken djup grop det blir!
 [surprised] Oj! Det kommer vatten i gropen!
 [happy] En liten pöl!
-[playfully] Du tvättar tassarna i pölen. Gnugg, gnugg!
+[playfully] Jaså, du vill tvätta tassarna i pölen. Gnugg, gnugg!
 [chuckles] Ja, du är en riktig tvättbjörn!
 [curious] Vill du ha mer vatten i pölen?
 [warmly] Där borta finns mycket vatten.
-[cheerfully] Du tar vatten i tassarna.
-[surprised] Oj då! Vattnet rinner ut!
+[cheerfully] Ja, du försöker ta vatten i tassarna och fylla på pölen!
+[surprised] Oj då! Vattnet rann ju ut!
 [chuckles] En gång till … Oj! Det rinner ut igen!
 [warmly] Vattnet vill inte stanna i tassarna.
 [warmly] Mm, det var inte lätt.
@@ -151,11 +153,11 @@ Malin – Professional Swedish Narration, Eleven v3, stability 0,5, similarity 0
 [happy] Tack, kritan!
 [cheerfully] Ska du bära vatten i hinken?
 [happy] Ja, det gör vi!
-[warmly] Först fyller du hinken i vågen.
+[warmly] Där kommer en våg … Nu blir hinken full!
 [happy] Vatten i hinken … plask!
 [happy] Oj, mer vatten i gropen!
 [cheerfully] En gång till. Vatten i hinken … plask!
-[playfully] Nu tvättar du spaden i vågen. Gnugg, gnugg!
+[playfully] Spaden var visst lite sandig. Gnugg, gnugg!
 [curious] Men … var är hinken? Tvättbjörnen vet inte var.
 [warmly] Kan du hjälpa tvättbjörnen? Kan du se hinken?
 [happy] Ja, där! I vågorna!
@@ -163,9 +165,9 @@ Malin – Professional Swedish Narration, Eleven v3, stability 0,5, similarity 0
 [happy] Vatten i hinken … plask!
 [happy sigh] Nu är gropen full med vatten. En liten sjö!
 [happy] Vad bra det blev!
-[playfully] Plask, plask! Du plaskar med fötterna.
+[playfully] Plask, plask! Det skvätter ju ända hit!
 [warmly] Var det roligt att göra en sjö?
-[happy] Ja, det tyckte jag också!
+[happy] Vilket plaskande det blev!
 [happy] Hej då, tvättbjörnen! Hej då, hinken!
 [warmly] Hej då! Vi ses snart! [giggles]
 ```

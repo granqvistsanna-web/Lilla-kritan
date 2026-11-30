@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 061 Tvättbjörnen bygger i sanden
 
-Kanal: **lilla kritan**. Fil: `film/avsnitt-061.mp4` (3:38, slutrenderingen i molnet 27 nov, `film/satt-ihop.sh`). Undertexter: `film/avsnitt-061.sv.srt` (Malins exakta repliker). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman i hinkens gula, "4 min"; utan text `thumbnail/miniatyr-utan-text.png`). Ställ in **Ja, det är gjort för barn**.
+Kanal: **lilla kritan**. Fil: `film/avsnitt-061.mp4` (3:44, slutrenderingen 30 nov, `film/satt-ihop.sh`). Undertexter: `film/avsnitt-061.sv.srt` (Malins exakta repliker). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman i hinkens gula, "4 min"; utan text `thumbnail/miniatyr-utan-text.png`). Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång, som 020 Grisen badar: Malin berättar och tvättbjörnen svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
@@ -22,18 +22,18 @@ Kritan ritar en spade, och tvättbjörnen gräver en grop i sanden. Oj, det komm
 En bilderbok i vaxkrita för de minsta, ungefär 1–3 år. Berättaren pratar med tvättbjörnen, och tvättbjörnen svarar med glada små ljud. Hjälp tvättbjörnen att hitta hinken, säg tack, och häll med: vatten i hinken … plask!
 
 0:00 Kritan ritar – vad blir det?
-0:22 Hej, tvättbjörnen!
-0:32 En spade i sanden
-0:43 Gräva en grop – vatten i gropen!
+0:19 Hej, tvättbjörnen!
+0:31 En spade i sanden
+0:42 Gräva en grop – vatten i gropen!
 0:56 Gnugg, gnugg – tvätta tassarna
-1:09 Vatten i tassarna – det rinner ut!
-1:38 Kritan ritar en hink – tack!
-1:56 Vatten i hinken … plask!
-2:20 Tvätta spaden – var är hinken?
-2:34 Kan du se hinken?
-2:46 Vågen kommer med hinken
-2:56 En liten sjö – plask, plask!
-3:18 Hej då, tvättbjörnen!
+1:13 Vatten i tassarna – det rinner ut!
+1:41 Kritan ritar en hink – tack!
+2:00 Vatten i hinken … plask!
+2:25 Tvätta spaden – var är hinken?
+2:40 Kan du se hinken?
+2:52 Vågen kommer med hinken
+3:02 En liten sjö – plask, plask!
+3:24 Hej då, tvättbjörnen!
 
 Lilla Kritan är tecknade sånger och berättelser i vaxkrita för små barn: en sak i taget och mycket upprepning.
 

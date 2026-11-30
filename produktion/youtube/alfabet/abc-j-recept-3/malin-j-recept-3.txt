@@ -1,0 +1,55 @@
+p-hej-hej-kort  [warm] Hej hej!
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-j  [happy] Bokstaven Ji!
+n-hej-j  [warm] Hej på dig, Ji!
+n-ska-vi-leka  [curious] Ska vi leka tillsammans, Ji?
+n-ja-vad-kul  [happy] Ja! Då börjar vi!
+n-vad-ritar-nu  [curious] Vad ritar kritan nu?
+p-hmm  [curious] Hmm …
+p-vem  [curious] Vem är det?
+p-jordgubbe  [happy] En jordgubbe!
+p-jordgubbe-j  [warm] Jordgubbe börjar på Ji!
+n-hej-jordgubben  [warm] Hej hej, jordgubben!
+n-fryser  [warm] Oj, jordgubben fryser.
+n-vill-ha-varmt  [warm] Jordgubben vill ha något varmt på sig.
+n-rita-varmt  [playful] Kritan, kan du rita något varmt?
+n-vad-sa-du  [curious] Vad säger du, jordgubben?
+n-maste-j  [curious] Ska det börja på Ji?
+n-kan-du-kritan  [playful] Kan du ordna det, kritan?
+p-vad-blir  [curious] Vad blir det?
+p-glass  [curious] Glass?
+p-en-glass  [surprised] Men titta! En glass!
+n-busiga  [laughs] Ha ha! Busiga kritan!
+n-glass-kall  [playful] Glassen är ju kall!
+p-glass-inte  [warm] Glass börjar inte på Ji.
+p-hej-da-glassen  [warm] Hej då, glassen!
+p-engang  [happy] Vi provar igen!
+n-nagot-pa-j  [playful] Något varmt på Ji, tack!
+p-jacka  [happy] En jacka!
+p-ocksa-jacka  [warm] Jacka börjar också på Ji!
+n-varsagod  [warm] Varsågod, jordgubben!
+n-jackan-pa  [happy] Nu har jordgubben jackan på sig.
+n-varm  [warm] Åh, vad skönt och varmt!
+n-tack  [happy] Tack, kritan!
+n-hoppar  [playful] Nu hoppar jordgubben i sin jacka.
+n-hopp  [playful] Hopp, hopp, hopp!
+n-torstig  [warm] Oj, nu blev jordgubben törstig.
+n-rita-dricka  [playful] Kritan, rita något gott att dricka!
+p-juice  [happy] Juice!
+p-ocksa-juice  [warm] Juice börjar också på Ji!
+n-dricker  [happy] Jordgubben dricker juice.
+n-mums  [warm] Mums! Vad gott!
+n-slut-juice  [playful] Titta, juicen är slut!
+n-glad  [happy] Nu är jordgubben varm och glad.
+p-nuleker  [happy] Nu leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på jordgubben.
+n-var-ar-jordgubben  [curious] Var är jordgubben nu?
+n-dar-ar-den  [happy] Där är jordgubben!
+p-entill  [curious] Här kommer en kloss till!
+p-vilken  [curious] Vilken kloss ska bort?
+p-inte-j  [curious] Vilken börjar inte på Ji?
+n-tre-pa-j  [warm] Jordgubbe, jacka, juice.
+p-alla-j  [happy] Alla tre börjar på Ji!
+p-nu-dansar  [happy] Nu blir det disco!
+n-jordgubben-dansar  [happy] Titta, jordgubben dansar!
+p-hej-da-slut  [warm] Hej då! Vi ses!

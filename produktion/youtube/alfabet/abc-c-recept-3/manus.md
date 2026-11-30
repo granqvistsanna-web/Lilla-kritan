@@ -1,5 +1,9 @@
 # Kritans ABC C – recept 3: Citronen vill cykla
 
+**Läge (2026-11-30): omgjord efter det nya receptet** (F–I), som A. Berättelsen, orden och Malins repliker är kvar. Nytt: discot med danssången `hej-c.m4a` (oklippt), gul dans med C och c (versal och gemen), gungan, pyramiden, lila dans, och C och c på klossarna till sist med vinken på sångens sista ord. Den udda (bollen) sitter uppe till höger i muren (`UDDA = 3`), och citronens kloss slutar i mitten i gömleken. Skisserna är som förut, märket tittar på den som säger något, och viskningen är i närbild. Scenen är sammanslagen ur C:s gamla och A:s.
+
+**Öppet:** `c-hejda` (Olivia, v4) är inte gjord, `x-ja` hörs i hej då. Ljudningen är fortfarande Malins; F–I har Olivias. **Gamla filmen (26/11, full storlek) skrevs över av misstag 30/11.** Den finns som förhandsvisning på feedbacksidan (`ABC-c3-1126-0852.mp4`) och kan renderas om ur commit 8b7b547a.
+
 ## Beslut 2026-11-25: C har bara s-ljudet
 
 Med *E:s riktning* får bokstaven bara säga sin bokstav, så C kan inte visa det hårda k:et i *clown*. Sanna valde 2026-11-25 att byta orden så att C bara har ett ljud, s: **citron, cykel, cirkel**. Clownen går bort. Kompisen är **citronen utan armar** (Sannas val B): dagens `citron`-bild (`rekvisita/citron.md`) med ögon, kinder och mun i kod och ev. två små fötter. Den hoppar, vickar, lutar sig fram och har uttryck, men vinkar inte och gör ingen `hurra`. Ingen ny rigg och ingen ny bild ur Flow. Cykeln (`cykel-v2`), cirkeln och bollen är desamma som förut.

@@ -2,6 +2,10 @@
 
 Görs 2026-11-21 efter `format/abc-recept-3-kompisen-vill.md`, kopierad ur förlagan `../abc-e-recept-3/`. Den gamla A-filmen (recept 1) ligger orörd i `../abc-a/` tills den här är godkänd.
 
+**Läge (2026-11-30): omgjord efter det nya receptet** (F–I). Berättelsen, orden och Malins repliker är kvar. Nytt: discot med danssången `hej-a.m4a` (28 s, oklippt), gul dans med A och a (versal och gemen), gungan, pyramiden, lila dans, och A och a på klossarna till sist med vinken på sångens sista ord. Den udda (bilen) sitter uppe till vänster i muren (`UDDA = 2`) och åker ut åt vänster, apans kloss slutar till vänster i gömleken. Apelsinen och ananasen får detaljstreck (blad, stjälk, prickar, krona, rutor), märket tittar på den som säger något, och viskningen är i närbild. Klossarna i gömleken kommer från höger, så att apan inte står framför den första. Scenen är sammanslagen ur A:s gamla och G:s (bas E). Gamla filmen: `aldre/abc-a-recept-3-fore-2026-11-30.mp4`.
+
+**Öppet:** `a-hejda` (Olivia, v4) är inte gjord, `a-ja` hörs i hej då. Ljudningen ("A, a, apa!", "A, a, apelsin!") är fortfarande Malins; F–I har Olivias. `a-glad` hörs som "Ey!".
+
 **Läge (2026-11-21):** Sanna har godkänt replikerna (61 rader i `malin-a-recept-3.txt`). Scenen `index.html` är byggd med delarna 3–6 för A. Rösten är **Malins tagning 1** (ElevenLabs v4, 2026-11-21, `produktion/ljud-original/roster/abc-a-recept-3/tagning-1.mp3`), delad till `assets/ljud/roster/alfabet/abc-a-recept-3/`. Sex rader varierades lite så att A inte låter som E (rad 18, 26, 46, 55, 60, 61). Förhandsvisningen `abc-a-recept-3.mp4` är `--snabb` (960 × 540); platshållarversionen ligger i `aldre/`, uppladdad på feedbacksidan som `ABC-a3` (status granska). Stillbilder i `stills/`.
 
 - Konturerna är spårade med `kontur-bild.py`: `alfons-faceless-kontur.json` (apan), `alfons-ansikte-kontur.json` (det ljusa ansiktet, ur färgen), `bil-rod/cut/bil-rod-kontur.json` (hjulen ritas som två cirklar efteråt), `ananas/cut/ananas-kontur.json`. Apelsinens fanns redan.

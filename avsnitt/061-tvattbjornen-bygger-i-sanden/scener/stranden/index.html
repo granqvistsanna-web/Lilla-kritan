@@ -23,10 +23,10 @@
       <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="2"/>
       <feColorMatrix type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.47  0 0 0 0 0.36  1.1 0 0 0 -0.47"/>
     </filter>
-    <!-- vaxkorn för saker ritade i kod (spaden): ljusa fläckar i fyllningen där kritan inte tog -->
-    <filter id="vax" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.045 0.03" numOctaves="3" seed="4" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -2.2 0 0 0 0.95" result="f"/>
+    <!-- svag vaxton för spaden (Sanna 30/11 'improve spade, less texture'): stora mjuka, knappt synliga ljusa fält i stället för vita fläckar -->
+    <filter id="vax" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.03" numOctaves="2" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -0.22 0 0 0 0.125" result="f"/>
       <feComposite in="f" in2="SourceAlpha" operator="in" result="f2"/>
       <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="f2"/></feMerge>
     </filter>
@@ -38,6 +38,8 @@
   <rect width="1920" height="1080" fill="#FAF8F2"/>
   <g id="kamera">
     <g id="platta" data-djup-ramp="540:-0.1 935:0 1080:0.05"></g>
+    <g id="hav" data-djup="-0.06"></g>
+    <g id="skum" data-djup="-0.035" filter="url(#boil)"></g>
     <g filter="url(#boil)"><g id="bak"></g></g>
     <g filter="url(#boil)"><g id="mitt"></g></g>
     <g filter="url(#boil)"><g id="figurer"></g></g>
@@ -64,7 +66,7 @@ const bump = (a, b, t) => (t <= a || t >= b) ? 0 : Math.sin(Math.PI * (t - a) / 
 const lerp2 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
 
 // --- Bilderna och måtten ----------------------------------------------------------------------------------------------------
-const PLATTA = A + 'bakgrunder/stranden/stranden-v2.png';
+const PLATTA = A + 'bakgrunder/stranden/stranden-v2-utan-vagor.png', VAGLAGER = A + 'bakgrunder/stranden/stranden-v2-vagor.png';   // vågstrecken som eget lager (skript/skilj_vagor.py)
 const SPADE = { bild: R_ + 'spade-rod/cut/spade-rod-tunn.png', w: 1024, h: 1024, fot: [512, 981], topp: 41, grepp: [512, 190] };
 const HINK = { bild: R_ + 'hink-gul/cut/hink-gul-tunn.png', w: 1458, h: 1817, fot: [729, 1789], topp: 30, grepp: [729, 70], kant: [729, 655] };
 const GS = 0.62, MARK = 935, KANT = 800, SVART = 0.6;
@@ -73,19 +75,25 @@ const STA = [680, MARK];                             // tvättbjörnen vid grope
 const VID = [1120, MARK];                            // tvättbjörnen vid vågen
 const SJO = [GROP[0] + 20, GROP[1] + 6];            // tvättbjörnen står i sjön
 const SPADE_H = 230;
-// röda spaden ritad i kod (Sanna 2026-11-27 "spade with code"), i spadbildens 1024-koordinater så att fot, grepp och kritans kontur stämmer
+// röda spaden ritad i kod (Sanna 2026-11-27 "spade with code"), i spadbildens 1024-koordinater. Formen följer kritans kontur
+// (spade-rod-kontur.json), öglan är ett riktigt hål, ytan är jämn med en mjuk glans och en skuggad nederkant (Sanna 30/11)
 const SPADE_FORM = {
-  grepp: '<ellipse cx="512" cy="92" rx="110" ry="42"/>',
-  skaft: '<path d="M486 128 L482 590 L542 590 L538 128 Z"/>',
-  blad: '<path d="M284 580 Q512 566 740 580 L730 800 Q700 905 512 978 Q324 905 294 800 Z"/>' };
-const SPADE_SVG = `<g fill="none" stroke="#fff" stroke-width="72" stroke-linejoin="round">${SPADE_FORM.grepp}</g>
-  <g fill="#fff" stroke="#fff" stroke-width="26" stroke-linejoin="round">${SPADE_FORM.skaft}${SPADE_FORM.blad}</g>
+  ogla: 'M513 51 C566 51 646 60 646 99 C646 142 576 164 513 164 C450 164 380 142 380 98 C380 60 460 51 513 51 Z',
+  hal: 'M513 82 C556 82 611 88 611 104 C611 128 556 143 513 143 C470 143 415 128 415 106 C415 88 470 82 513 82 Z',
+  skaft: 'M477 150 C474 300 476 440 478 592 L548 592 C550 440 548 300 550 150 Z',
+  blad: 'M304 582 C430 564 600 564 720 580 Q737 582 738 602 C742 660 737 730 704 798 C662 866 590 928 530 962 Q514 970 498 962 C430 926 362 868 322 800 C290 734 283 660 288 602 Q289 584 304 582 Z' };
+const SPADE_SVG = `<defs><clipPath id="spBlad"><path d="${SPADE_FORM.blad}"/></clipPath></defs>
+  <g fill="#fff" stroke="#fff" stroke-width="28" stroke-linejoin="round"><path d="${SPADE_FORM.ogla} ${SPADE_FORM.hal}" fill-rule="evenodd"/><path d="${SPADE_FORM.skaft}"/><path d="${SPADE_FORM.blad}"/></g>
   <g filter="url(#vax)">
-    <g fill="#f6efbd">${SPADE_FORM.grepp}</g>
-    <g fill="none" stroke="#f1d633" stroke-width="44">${SPADE_FORM.grepp}</g>
-    <g fill="#f1d633" stroke="#d9b91f" stroke-width="8" stroke-linejoin="round">${SPADE_FORM.skaft}</g>
-    <g fill="#e2433a" stroke="#c3322b" stroke-width="10" stroke-linejoin="round">${SPADE_FORM.blad}</g>
-  </g>`;
+    <path d="${SPADE_FORM.ogla} ${SPADE_FORM.hal}" fill-rule="evenodd" fill="#f5d637" stroke="#dcb92a" stroke-width="5"/>
+    <path d="${SPADE_FORM.skaft}" fill="#f5d637" stroke="#dcb92a" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M478 560 H548 V592 H478 Z" fill="#dcb92a" opacity=".55"/>
+    <path d="${SPADE_FORM.blad}" fill="#e4463c" stroke="#c9382f" stroke-width="6" stroke-linejoin="round"/>
+    <g clip-path="url(#spBlad)"><path d="M280 700 C330 830 430 900 514 930 C600 896 700 820 744 690 L760 990 H260 Z" fill="#cf3a31" opacity=".55"/>
+      <path d="M280 570 H760 V604 C640 590 400 590 280 606 Z" fill="#f2695e" opacity=".75"/></g>
+  </g>
+  <path d="M340 640 C338 700 352 756 384 806" fill="none" stroke="#ff9d92" stroke-width="20" stroke-linecap="round" opacity=".85"/>
+  <path d="M497 190 C495 300 496 420 498 530" fill="none" stroke="#fff0a0" stroke-width="13" stroke-linecap="round" opacity=".9"/>`;
 const SPADE_STAR = [440, MARK + 6];                  // spaden i sanden bredvid vänstra tassen (rad 1–3)
 const SPADE_NED = [95, MARK + 6];                    // spaden står i sanden till vänster om gropen efter grävandet (rad 5–22)
 const SPADE_SLUT = [1250, MARK + 6];                 // spaden i slutet, bredvid hinken
@@ -102,7 +110,7 @@ const HINK_DETALJ = ['M250 590 C250 -10 1210 -10 1210 590',                     
   'M168 640 C600 626 950 626 1300 640', 'M170 830 C600 812 1000 812 1330 808',          // kantens över- och underkant
   'M1160 960 C1130 1080 1100 1200 1070 1340'];                                            // glansen
 
-let L, G, BLINKA, SK, HK, TT = 0, ZOOM = 1, RAD = [], RR = {}, ROSTER = [], DURATION = 0, J = {};
+let VAGOR, MUNLJUD, L, G, BLINKA, SK, HK, TT = 0, ZOOM = 1, RAD = [], RR = {}, ROSTER = [], DURATION = 0, J = {};
 let T_RIT, T_H;
 const LN = n => ROSTER[n - 1][1];
 const M = (id, n) => RR[id].malin.find(x => x[0] === n)[1];
@@ -143,6 +151,20 @@ function grop(k, v, t) {
       <path d="M${f1(x - rx * 0.4 * vr + 6 * glim)} ${f1(vy - ry * vr * 0.3)} q${f1(rx * 0.2 * vr)} -6 ${f1(rx * 0.4 * vr)} 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
       <path d="M${f1(x + rx * 0.25 * vr - 5 * glim)} ${f1(vy + ry * vr * 0.25)} q${f1(rx * 0.12 * vr)} -4 ${f1(rx * 0.24 * vr)} 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>`); }
 }
+// havet lever hela filmen (Sanna 30/11 'make waves on ocean animate a bit'): plattans egna vågstreck rullar lugnt in mot stranden,
+// var och en i sin takt (tonas in, växer lite, glider ner och åt sidan, tonas ut), och skummet vid strandkanten andas upp och ner över sanden
+const SKUM_A = (x, t) => 13 + 9 * Math.sin(2 * Math.PI * t / 5.2 - x / 420) + 4 * Math.sin(2 * Math.PI * t / 3.1 + x / 190);   // 0–26 px
+function havet(t) {
+  lagg('hav', VAGOR.rutor.map(([x, y, w, h], i) => {
+    const T = 6.4 + (i * 1.37) % 2.6, u = ((t / T + i * 0.618) % 1 + 1) % 1, o = Math.sin(Math.PI * u) ** 0.6, s = 0.88 + 0.26 * u, nara = (y - 560) / 160;
+    const cx = x + w / 2 + (i % 2 ? -1 : 1) * 26 * (u - 0.5), cy = y + h / 2 + (14 + 22 * nara) * (u - 0.5) + 3 * Math.sin(2 * Math.PI * t / 2.6 + i);
+    return `<svg x="${f1(cx - w * s / 2)}" y="${f1(cy - h * s / 2)}" width="${f1(w * s)}" height="${f1(h * s)}" viewBox="${x} ${y} ${w} ${h}" opacity="${o.toFixed(3)}"><image href="${VAGLAGER}" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/></svg>`; }).join(''));
+  const K = VAGOR.kant, ut = K.map(([x, y]) => [x, y + SKUM_A(x, t)]);
+  const rad = p => p.map(([x, y]) => `${f1(x)} ${f1(y)}`).join(' L'), bak = [...K].reverse().map(([x, y]) => [x, y - 9]);
+  lagg('skum', `<path d="M${rad(K.map(([x, y]) => [x, y + 30 + 3 * Math.sin(x / 60)]))} L${rad(bak)} Z" fill="#c9b698" opacity=".26" filter="url(#djup-mjuk1)"/>
+    <path d="M${rad(ut)} L${rad(bak)} Z" fill="#b9dcf0" filter="url(#djup-korn)"/><path d="M${rad(ut)} L${rad(bak)} Z" fill="#cfe4f0" opacity=".75"/>
+    <path d="M${rad(ut)}" fill="none" stroke="#fdfbf6" stroke-width="9" stroke-linecap="round" filter="url(#djup-korn)"/><path d="M${rad(ut)}" fill="none" stroke="#fdfbf6" stroke-width="5" stroke-linecap="round" opacity=".7"/>`);
+}
 // en liten våg som glider upp på sanden från strandkanten: en mjuk lins från strandkanten ner till framkanten; k = hur långt (0–1)
 const vagY = k => KANT + (MARK + 30 - KANT) * k;
 const vagKant = (x0, x1, k, n = 28) => Array.from({ length: n + 1 }, (_, i) => { const u = i / n, x = lerp(x0, x1, u);
@@ -155,25 +177,26 @@ function vag(x0, x1, k, mx = VAG_MAX) {
     <path d="M${sp(b.slice(2, -2))}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="${f1(0.9 * Math.min(1, k * 3))}"/>`);
 }
 // vågens framkant (en remsa längs linsens kant) framför fötterna, hinkens botten eller spadens blad
-function vagFram(x0, x1, k, h = 44, fx = null) {
+function vagFram(x0, x1, k, h = 44, fx = null, hoger = VAG_FIG[1]) {
   if (k <= 0.01) return;
   const b = vagKant(x0, x1, k * VAG_MAX), o = b.map(([x, y], i) => [x, y - h * Math.sin(Math.PI * i / (b.length - 1)) ** 1.5]);
   // vågen kommer bakifrån: framför figuren bara nedanför fotlinjen, annars ligger vattnet över benen och magen
-  lagg('fram', `<clipPath id="vagFot"><rect x="-2000" y="${MARK - VAG_FOT}" width="6000" height="2000"/>${fx == null ? '' : `<rect x="-2000" y="-2000" width="${f1(fx - VAG_FIG[0] + 2000)}" height="6000"/><rect x="${f1(fx + VAG_FIG[1])}" y="-2000" width="6000" height="6000"/>`}</clipPath>
+  lagg('fram', `<clipPath id="vagFot"><rect x="-2000" y="${MARK - VAG_FOT}" width="6000" height="2000"/>${fx == null ? '' : `<rect x="-2000" y="-2000" width="${f1(fx - VAG_FIG[0] + 2000)}" height="6000"/><rect x="${f1(fx + hoger)}" y="-2000" width="6000" height="6000"/>`}</clipPath>
     <g clip-path="url(#vagFot)"><path d="M${sp(b)} L${sp(o.reverse())} Z" fill="#a9d9f4" opacity="${f1(0.88 * Math.min(1, k * 3))}"/>
     <path d="M${sp(b.slice(2, -2))}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="${f1(0.9 * Math.min(1, k * 3))}"/></g>`);
 }
 const VAG_FOT = 0;    // vågen ligger aldrig framför figuren (Sanna 27/11 'wave still goes over racoon, need to be behind')
+const VAG_SPADE = v => [VID[0] - 620, VID[0] + 130, v];   // vågen i rad 18, mitt på spaden
 const VAG_MAX = 0.8;  // vågens längsta räckvidd: KANT + 0,8 · 165 = 932, precis bakom fotsulorna
 const VAG_FIG = [150, 260];   // figurens bredd åt vänster/höger (svansen) från pos: utanför den täcker vågen spadens blad och hinkens botten som förut
 // vågen som rullar upp och drar sig tillbaka: 0 → 1 → 0 mellan a och a + d
 const svall = (tl, a, d) => bump(a, a + d, tl) ** 0.8;
 const droppe = (x, y, s = 1, o = 1) => `<path transform="translate(${f1(x)} ${f1(y)}) scale(${s.toFixed(2)})" opacity="${kl(o).toFixed(2)}" d="M0 -12 C5 -4 8 0 8 4 A8 8 0 0 1 -8 4 C-8 0 -5 -4 0 -12Z" fill="${VATTEN_F}" stroke="#fff" stroke-width="2"/>`;
 // droppar som faller från (x, y) ner till marken y1 (tre i rad, en var 0,25 s)
-function fallande(x, y, y1, tl, a, b, n = 3) {
+function fallande(x, y, y1, tl, a, b, n = 3, xVid = null) {   // xVid(t0): var droppen släppte, när figuren går
   if (tl < a || tl > b + 0.5) return;
   for (let i = 0; i < 40; i++) { const t0 = a + i * 0.25; if (t0 > b) break; const u = (tl - t0) / 0.45; if (u < 0 || u > 1) continue;
-    lagg('glans', droppe(x + ((i * 37) % 3 - 1) * 10, lerp(y, y1, u * u), 0.8, 1 - del(0.8, 1, u))); }
+    lagg('glans', droppe(x + (xVid ? 0.4 * (xVid(t0) - xVid(tl)) : 0) + ((i * 37) % 3 - 1) * 10, lerp(y, y1, u * u), 0.8, 1 - del(0.8, 1, u))); }
 }
 // ett stänk (droppar i en båge ut från (x, y)), u 0–1
 const stank = (x, y, u, s = 1) => { if (u <= 0 || u >= 1) return;
@@ -187,7 +210,7 @@ const krona = (x, y, u, s = 1) => { if (u <= 0 || u >= 1) return;
 const puff = (x, y, u) => { if (u <= 0 || u >= 1) return;
   lagg('fram', [[-1, -0.6], [0, -1], [1, -0.5], [-0.4, -0.2]].map(([dx, dy], i) => `<circle cx="${f1(x + dx * 40 * u)}" cy="${f1(y + dy * 40 * u)}" r="${f1(9 + 6 * u - i)}" fill="#d9c9ad" opacity="${f1(0.9 * (1 - u))}"/>`).join('')); };
 // dropparnas spår i sanden från vågen till gropen
-const spar = (x0, x1, y, o = 1) => lagg('bak', Array.from({ length: 9 }, (_, i) => `<ellipse cx="${f1(x0 + (x1 - x0) * i / 8)}" cy="${f1(y + (i % 2) * 8)}" rx="6" ry="3.5" fill="#c7b496" opacity="${f1(o)}"/>`).join(''));
+const spar = (x0, x1, y, o = 1, fran = -1e4) => lagg('bak', Array.from({ length: 9 }, (_, i) => x0 + (x1 - x0) * i / 8 < fran ? '' : `<ellipse cx="${f1(x0 + (x1 - x0) * i / 8)}" cy="${f1(y + (i % 2) * 8)}" rx="6" ry="3.5" fill="#c7b496" opacity="${f1(o)}"/>`).join(''));
 const skugga = (x, y, rx, lager = 'mitt') => lagg(lager, `<ellipse cx="${f1(x)}" cy="${f1(y - 2)}" rx="${f1(rx)}" ry="${f1(rx * 0.13)}" fill="#6b5236" opacity="0.22" filter="url(#mjukskugga)"/>`);
 
 // --- Spaden och hinken -------------------------------------------------------------------------------------------------------
@@ -275,7 +298,19 @@ const vipp = (tl, a, d = 1.4) => 14 * Math.sin(2 * Math.PI * (tl - a) / 0.8) * b
 const liv = (p, t) => { const a = (1 - Math.cos(2 * Math.PI * t / 3.6)) / 2;
   return { ...p, strack: (p.strack || 0) + 0.012 * a, oron: (p.oron || [0, 0]).map((o, i) => o - 1.5 * a + (i ? -1 : 1) * 1.2 * Math.sin(t * 1.3 + 2 * i)) }; };
 const oronUpp = (tl, a, b, h = 12) => -h * del(a, a + 0.3, tl) * (1 - del(b, b + 0.4, tl));
-const prata = (f, tl, a, b) => { const k = bump(a, b, tl) > 0 ? 0.5 - 0.5 * Math.cos(2 * Math.PI * 3.2 * (tl - a)) : 0; return k > 0.02 ? L.blanda(f, { ...f, mun: [16, 12, 1, 458] }, k) : f; };
+// munnen följer tvättbjörnens eget ljud i alla rader (mun.json ur ljudfilerna, Sanna 30/11 'improve mouth movements'): hur öppen den är
+// följer styrkan, formen glider mellan rund och bred, ω-strecket försvinner innan munnen öppnas, kroppen följer med lite
+function munnen(f, p, t) {
+  let e = 0, u = 0;
+  for (const r of RAD) for (const [fil, o] of r.ljud || []) { const n = fil.split('tvattbjorn-gullig-')[1], m = n && MUNLJUD[n]; if (!m) continue;
+    const k = (t - r.s - o) * 30; if (k < 0 || k >= m.length - 1) continue;
+    const i = Math.floor(k); e = lerp(m[i], m[i + 1], k - i); u = (t - r.s - o); }
+  if (e < 0.02) return [f, p];
+  const rund = 0.5 - 0.5 * Math.cos(2 * Math.PI * 2.1 * u), [rx0, ry0, d0] = f.mun, oppen = rx0 > 2;
+  const rx = lerp(oppen ? Math.max(11, rx0 * 0.8) : 8, 24 - 7 * rund, e), ry = lerp(oppen ? Math.max(7, ry0 * 0.6) : 2, 20 + 3 * rund, e);
+  return [{ ...f, streck: f.streck * (1 - kl(e * 5)), mun: [rx, ry, d0 && oppen ? d0 : lerp(1, 0.7, rund), oppen ? f.mun[3] : 456 + 2 * e] },
+    { ...p, strack: (p.strack || 0) + 0.012 * e, luta: (p.luta || 0) + 1.2 * e * Math.sin(2 * Math.PI * 1.6 * u) }];
+}
 function skutt(a, b, tl, t1, d = 0.45, h = 60) {
   const u = kl((tl - (t1 - d)) / d);
   return { pos: [lerp(a[0], b[0], mjuk(u)), lerp(a[1], b[1], u) - h * Math.sin(Math.PI * u)], luft: u > 0 && u < 1,
@@ -293,6 +328,10 @@ const GNUGG = (tl, ts, o = {}) => SKAL({ klapp: 60 - 26 * ts.reduce((s, a) => s 
 const klappT = (T, o = {}) => ({ ...L.ROR.klappa(T)[1], gnista: 0, ...o });
 const TVATTA = (tl, k = 1, o = {}) => { const a = 2 * Math.PI * tl / 0.9, p = klappT(1.05 + 0.035 * k * Math.cos(a)), d = 14 * k * Math.sin(a);
   return { ...p, armar: [p.armar[0] + d, p.armar[1] - d], armY: (p.armY || 0) + 10 - 4 * k * Math.sin(2 * a), luta: 1.5 * k * Math.sin(a), ...o }; };
+// går från vågen till gropen med vattnet i tassarna (Sanna 30/11 'abrupt cut'): k = hur långt den kommit (0–1), steg = takten
+const BAR = (tl, a, b, o = {}) => { const k = kl((tl - a) / (b - a)), m = mjuk(k), ga = del(a, a + 0.25, tl) * (1 - del(b - 0.3, b, tl));
+  const [, pw] = L.steg(tl - a, ga, -1), q = SKOPA(o);
+  return { pos: [lerp(VID[0], STA[0], m), MARK], m, p: { ...q, rikt: -0.35 * ga, ben: pw.ben, benY: pw.benY, strack: (q.strack || 0) + 0.5 * (pw.strack || 0), luta: (q.luta || 0) + 0.6 * (pw.luta || 0), svans: pw.svans || 0, oron: (q.oron || [0, 0]).map(v => v - 4 * ga) } }; };
 const SKOPA = (o = {}) => P({ fram: [1, 1], hand: 1, armar: [-138, -138], klapp: 136, armY: 10, ...o });         // tassarna ihop framför magen som en skål med vatten (Sanna 27/11 'better placement of hands and water')
 const skalMitt = () => { const [lx, ly] = tass('l'), [rx, ry] = tass('r'); return [(lx + rx) / 2, (ly + ry) / 2]; };
 
@@ -356,14 +395,14 @@ const RS = {
     return ST({ kam: K_HEL, pos: [GANG(tl, 1720, STA[0], 2.4), MARK], vitIn: 1 - del(0, 0.4, tl), f: L.blanda({ ...fw, titt: [-8, 0] }, F(tl > m + LN(4) ? 'jatteglad' : 'glad'), stopp), p: { ...p, svans: vipp(tl, 2.6, 2) } }); },
   // tittar ut över havet, sedan på oss; glatt kurr i pausen
   '1b': (tl, d) => { const sv = M('1b', 5) + LN(5), ja = M('1b', 6), up = oronUpp(tl, sv, d);
-    const f = prata(tl < sv ? F('nyfiken', { titt: [14, -10] }) : tl < ja ? F('glad') : F('jatteglad'), tl, sv + 0.3, sv + 1.3);
+    const f = tl < sv ? F('nyfiken', { titt: [14, -10] }) : tl < ja ? F('glad') : F('jatteglad');
     return ST({ kam: NARA(STA), f, p: P({ rikt: tl < sv ? 0.3 : 0, oron: [up, up], svans: vipp(tl, ja, 1.6) }) }); },
   // spaden i sanden glimtar; klipp till tvättbjörnen som ser den, öronen upp
   '2': (tl, d) => { const klipp = M('2', 7) + LN(7);
     return ST({ kam: tl < klipp ? K_SPADE : NARA(STA), f: F('nyfiken', { titt: [-14, 12] }), p: P({ rikt: -0.3, oron: [oronUpp(tl, klipp + 0.1, d, 14), oronUpp(tl, klipp + 0.1, d, 14)] }),
       skim: [[SPADE_STAR[0], SPADE_STAR[1] - SPADE_H * 0.75, 0.7 * bump(0.1, klipp + 0.3, tl), 0.6]] }); },
   // tittar på spaden; glatt kurr och en nick i pausen
-  '3': (tl, d) => { const sv = M('3', 8) + LN(8), [f, p] = nick(prata(F(tl < sv ? 'nyfiken' : 'glad', { titt: [-14, 10] }), tl, sv + 0.4, sv + 1.2), P({ rikt: -0.3 }), tl - sv - 0.2);
+  '3': (tl, d) => { const sv = M('3', 8) + LN(8), [f, p] = nick(F(tl < sv ? 'nyfiken' : 'glad', { titt: [-14, 10] }), P({ rikt: -0.3 }), tl - sv - 0.2);
     return ST({ kam: HALV(STA, -100), f, p }); },
   // spaden glider upp i vänstra tasspetsen
   '3b': (tl, d) => ST({ kam: NARA(STA), f: F(tl < 0.3 ? 'glad' : 'jatteglad', { titt: [-8, 8] }), p: P({ rikt: -0.2, svans: vipp(tl, 0.7, 1.2) }), spade: { tass: 4, upp: del(0.2, 0.7, tl) } }),
@@ -391,18 +430,23 @@ const RS = {
   '7b': (tl, d) => ST({ kam: NARA([GROP[0] + 10, MARK - 14]), pos: [GROP[0] + 10, MARK - 14], f: F('stolt'), p: { ...POSE('stolt'), svans: vipp(tl, 0.2, 2.0) } }),
   // tittar ner i pölen; nick i pausen; tittar sedan mot havet
   '8': (tl, d) => { const sv = M('8', 15) + LN(15), hav = M('8', 16);
-    const [f, p] = nick(prata(F('nyfiken', { titt: tl < hav ? [-8, 14] : [16, -8] }), tl, sv + 0.3, sv + 1.1), P({ rikt: tl < hav ? -0.3 : 0.5 }), tl - sv - 0.2);
+    const [f, p] = nick(F('nyfiken', { titt: tl < hav ? [-8, 14] : [16, -8] }), P({ rikt: tl < hav ? -0.3 : 0.5 }), tl - sv - 0.2);
     return ST({ kam: K_POL, pos: [GROP[0] + 10, MARK - 14], f, p }); },
 
   // vid vågen: en liten våg glider upp, tassarna som en skål får vatten
-  '9': (tl, d) => ST({ ...VI({}), f: F('glad', { titt: [0, 14] }), p: SKOPA({ sank: 20 * bump(0.2, 0.9, tl) }), vagor: [[VID[0] - 280, VID[0] + 340, svall(tl, 0, 1.3)]], vagFram: [[VID[0] - 280, VID[0] + 340, svall(tl, 0, 1.3)]], skal: del(0.6, 0.8, tl) }),
+  // (30/11) på "fylla på pölen" tittar den bort mot pölen och det börjar droppa ur tassarna
+  // (30/11 'abrupt cut') sedan går den till gropen med vattnet, kameran följer med, och det droppar ett spår i sanden (inget klipp till rad 10)
+  '9': (tl, d) => { const bort = del(3.2, 3.6, tl), k = Math.max(svall(tl, 0, 1.3), 0.7 * svall(tl, 2.0, 1.9)), g = BAR(tl, 3.7, d - 0.05, { sank: 20 * bump(0.2, 0.9, tl), luta: -3 * bort * (1 - del(3.7, 4.2, tl)) });
+    return ST({ kam: HALV(VID), folj: g.pos[0] - VID[0], pos: g.pos, f: F('glad', { titt: [-16 * bort, 14 - 6 * bort] }), p: g.p, vagor: [[VID[0] - 280, VID[0] + 340, k]], vagFram: [[VID[0] - 280, VID[0] + 340, k]],
+      skal: del(0.6, 0.8, tl) * (1 - 0.35 * del(4.0, d, tl)), droppar: [4.0, d - 0.3], droppX: t0 => BAR(t0, 3.7, d - 0.05).pos[0], spar: g.m > 0 ? 1 : 0, sparFran: g.pos[0] + 60 }); },
   // vid gropen: tassarna är tomma på "rinner", droppar har lämnat ett spår i sanden
   '10': (tl, d) => { const r = M('10', 18) + J.RINNER[18];
-    return ST({ f: F(tl < r ? 'glad' : 'forvanad', { titt: [0, 14] }), p: SKOPA({ oron: [-8 * del(r, r + 0.3, tl), -8 * del(r, r + 0.3, tl)] }), skal: 1 - del(r - 0.6, r, tl), droppar: [0, r], spar: 1 }); },
-  // samma två bilder igen, snabbare: vatten i skålen vid vågen, klipp, tomt igen; fniss
-  '11': (tl, d) => { const klipp = M('11', 19) + 1.4, r = M('11', 19) + J.RINNER[19];
-    if (tl < klipp) return ST({ ...VI({}), f: F('glad', { titt: [0, 14] }), p: SKOPA({ sank: 20 * bump(0.1, 0.7, tl) }), vagor: [[VID[0] - 280, VID[0] + 340, svall(tl, 0, 1.2)]], vagFram: [[VID[0] - 280, VID[0] + 340, svall(tl, 0, 1.2)]], skal: del(0.45, 0.6, tl) });
-    return ST({ f: F(tl < r + 0.3 ? 'forvanad' : 'fnissig', { titt: [0, 14] }), p: SKOPA(), skal: 1 - del(r - 0.5, r, tl), droppar: [klipp, r], spar: 1 }); },
+    return ST({ kam: HALV(VID), folj: STA[0] - VID[0], f: F(tl < r ? 'glad' : 'forvanad', { titt: [0, 14] }), p: SKOPA({ oron: [-8 * del(r, r + 0.3, tl), -8 * del(r, r + 0.3, tl)] }), skal: 0.65 * (1 - del(r - 0.6, r, tl)), droppar: [0, r], spar: 1 }); },
+  // en gång till, snabbare och i helbild: vatten i skålen vid vågen, går till gropen; klipp när den är framme, tomt igen; fniss
+  '11': (tl, d) => { const klipp = M('11', 19) + 1.35, r = M('11', 19) + J.RINNER[19];
+    if (tl < klipp) { const g = BAR(tl, 1.0, klipp - 0.05, { sank: 20 * bump(0.1, 0.7, tl) }), k = svall(tl, 0, 1.2);
+      return ST({ kam: K_HEL, pos: g.pos, f: F('glad', { titt: [-10 * g.m, 14] }), p: g.p, vagor: [[VID[0] - 280, VID[0] + 340, k]], vagFram: [[VID[0] - 280, VID[0] + 340, k]], skal: del(0.45, 0.6, tl) * (1 - 0.3 * g.m), droppar: [1.2, klipp - 0.2], droppX: t0 => BAR(t0, 1.0, klipp - 0.05).pos[0], spar: 1 }); }
+    return ST({ f: F(tl < r + 0.3 ? 'forvanad' : 'fnissig', { titt: [0, 14] }), p: SKOPA(), skal: 0.7 * (1 - del(r - 0.5, r, tl)), droppar: [klipp, r], spar: 1 }); },
   // tittar på sina tomma tassar, öronen faller; trumpet kurr
   '12': (tl, d) => { const ner = del(0.3, 0.9, tl); return ST({ kam: NARA(STA), f: F('ledsen', { titt: [0, 14] }), p: SKOPA({ oron: [-14 - 10 * (1 - ner), -14 - 10 * (1 - ner)], svans: -10 * ner, upp: -0.3 * ner }) }); },
   // tittar upp på oss; funderar på "hur ska vattnet komma till gropen?"
@@ -415,11 +459,11 @@ const RS = {
   '13d': (tl, d) => { const t = M('13d', 26), [f, p] = nick(F(tl > t ? 'jatteglad' : 'glad', { titt: [16, -14] }), P({ rikt: 0.3, svans: vipp(tl, t, 1.6) }), tl - t);
     return ST({ kam: HALV(STA, 100), f, p, hink: { pos: HINKPOS } }); },
   // tar hinken i handtaget med högra tassen, tittar mot vågorna; kurr och nick i pausen
-  '14': (tl, d) => { const ta = del(0.2, 0.8, tl), sv = M('14', 27) + LN(27), [f, p] = nick(prata(F('glad', { titt: [14, -6] }), tl, sv + 0.3, sv + 1.2), P({ rikt: 0.4, armar: [0, 22 * bump(0.1, 1.0, tl)] }), tl - sv - 0.2);
+  '14': (tl, d) => { const ta = del(0.2, 0.8, tl), sv = M('14', 27) + LN(27), [f, p] = nick(F('glad', { titt: [14, -6] }), P({ rikt: 0.4, armar: [0, 22 * bump(0.1, 1.0, tl)] }), tl - sv - 0.2);
     return ST({ kam: HALV(STA, 100), f, p, hink: ta < 1 && tl < 0.6 ? { pos: HINKPOS, lyft: ta } : { tass: 'r', lyft: ta } }); },
 
   // vid vågen: hinken doppas, vågen täcker hinkens nederkant, hinken lyfts full
-  '15a': (tl, d) => VI({ f: F('glad', { titt: [10, 14] }), p: DOPP(tl, 0.2), hink: { tass: 'r', full: del(0.7, 1.0, tl), vag: svall(tl, 0.1, 1.4) }, vagor: [[VID[0] - 230, VID[0] + 400, svall(tl, 0.1, 1.4)]], vagFram: [[VID[0] - 230, VID[0] + 400, svall(tl, 0.1, 1.4)]] }),
+  '15a': (tl, d) => { const k = svall(tl, 0.9, 2.6); return VI({ f: F('glad', { titt: [10, 14] }), p: DOPP(tl, 1.7, 1.4), hink: { tass: 'r', full: del(2.5, 3.0, tl), vag: k }, vagor: [[VID[0] - 230, VID[0] + 400, k]], vagFram: [[VID[0] - 230, VID[0] + 400, k]] }); },
   // vid gropen: hinken tippar, vattnet rinner ner i gropen, stänk på "plask"
   '15b': (tl, d) => { const pl = M('15b', 30) + J.PLASK[30], h = HALLER(tl, pl - 0.9, pl + 0.7);
     return ST({ kam: K_HALL, f: F('glad', { titt: [-14, 14] }), p: h.p, hink: { ...h.hink, full: 1 - del(pl - 0.3, pl + 0.6, tl) }, stank: (tl - pl) / 0.7 }); },
@@ -434,8 +478,9 @@ const RS = {
   // vid vågen: tvättar spaden, gnugg gnugg, droppar; hinken står bakom tvättbjörnen nära vattnet
   '18': (tl, d) => { const g = J.GNUGG[33].map(w => M('18', 33) + w), sv = g[1] + 0.6;
     const gn = g.reduce((s, a) => s + Math.sin(2 * Math.PI * (tl - a) / 0.45) * bump(a - 0.05, a + 0.4, tl), 0);
-    return VI({ kam: HALV(VID, 60), f: tl < sv ? F('glad', { titt: [-12, 14] }) : F('fnissig'), p: DOPP(tl, 0.2, 1.4), spade: { tass: 6 + 10 * gn }, hink: { pos: HINK_BAK },
-      vagor: [[VID[0] - 380, VID[0] + 220, svall(tl, 0.1, 4.0)]], vagFram: [[VID[0] - 380, VID[0] + 220, 0.8 * svall(tl, 0.1, 4.0)]], spadeDroppar: [sv - 0.3, sv + 1.0] }); },
+    const v = del(0.1, 1.5, tl) * (1 - del(sv - 0.1, sv + 1.0, tl)), lut = 4 * del(0.1, 0.8, tl) * (1 - del(sv, sv + 0.6, tl));   // spaden doppas i vågen: vågen bakom, bladets spets under ytan (Sanna 30/11 'weird overlap of spade and water')
+    return VI({ kam: HALV(VID, 60), f: tl < sv ? F('glad', { titt: [-12, 14] }) : F('fnissig'), p: P({ luta: lut, upp: -0.4 * bump(0.2, 2.2, tl) }), spade: { tass: 6 + 10 * gn }, hink: { pos: HINK_BAK },
+      vagor: [VAG_SPADE(v)], spadeVag: v, gnStank: g.map(a => (tl - a - 0.1) / 0.6), spadeDroppar: [sv - 0.3, sv + 1.0] }); },
   // tittar nöjt på spaden; bakom den glider en våg upp runt hinken och hinken flyter lugnt ut (barnet ser det)
   '19': (tl, d) => { const u = del(0.5, 2.3, tl);
     return VI({ kam: HALV(VID, 60), f: F('glad', { titt: [-12, 10] }), p: P({ rikt: -0.3 }), spade: { tass: 6 }, vagor: [[VID[0] + 120, 1940, svall(tl, 0, 1.6)]],
@@ -471,7 +516,7 @@ const RS = {
     const ts = [[t2, 1], [t2 + 0.55, 0], [t2 + 1.1, 1], [t2 + 1.65, 0]], s = STAMP(tl, ts);
     return ST({ kam: HALV(SJO, 120), pos: h.pos, luft: h.luft, sjo: i, f: F(tl < t1 ? 'glad' : 'fnissig'), p: P({ strack: h.strack + s.strack, ben: s.ben, benY: s.benY, luta: s.luta, oron: [s.oron, s.oron], svans: vipp(tl, t1, 1.6) + 8 * s.vipp }), hink: { pos: HINK_SLUT },
       stankar: [[SJO[0] - 60, GROP[1] - 16, (tl - t1) / 0.75, 1.1, true], [SJO[0] + 50, GROP[1] - 16, (tl - t1) / 0.75, 1.1, true], ...stampStank(tl, ts)] }); },
-  '26': (tl, d) => { const sv = M('26', 42) + LN(42), [f, p] = nick(prata(F('glad'), tl, sv + 0.4, sv + 1.2), P(), tl - sv - 0.2);
+  '26': (tl, d) => { const sv = M('26', 42) + LN(42), [f, p] = nick(F('glad'), P(), tl - sv - 0.2);
     return ST({ kam: NARA(SJO), pos: SJO, sjo: true, f, p, hink: { pos: HINK_SLUT } }); },
   // "Ja, det tyckte jag också!": fnissar och stampar tre gånger till i sjön
   '26b': (tl, d) => { const ts = [[1.0, 1], [1.55, 0], [2.1, 1]], s = STAMP(tl, ts);
@@ -496,14 +541,16 @@ function lage(t) {
 }
 
 // --- Bildrutan ---------------------------------------------------------------------------------------------------------------
-const LAGER = ['platta', 'bak', 'mitt', 'fram', 'glans', 'krita', 'ram'];
+const LAGER = ['platta', 'hav', 'skum', 'bak', 'mitt', 'fram', 'glans', 'krita', 'ram'];
 function ritaStrand(st, t) {
-  kamera(djup.kamera(typeof st.kam === 'function' ? st.kam() : st.kam || K_HEL, t));
+  const km = djup.kamera(typeof st.kam === 'function' ? st.kam() : st.kam || K_HEL, t);
+  kamera([km[0], km[1] + (st.folj || 0), km[2]]);   // folj: kameran följer tvättbjörnen i sidled (samma skott för djup.skott)
   $('platta').innerHTML = `<image href="${PLATTA}" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/>`;
+  havet(t);
   (st.vagor || []).forEach(([a, b, k, mx, over]) => !over && vag(a, b, k, mx));
   grop(gropK(t), vattnet(t), t);
   (st.vagor || []).forEach(([a, b, k, mx, over]) => over && vag(a, b, k, mx));
-  if (st.spar) spar(STA[0] + 140, VID[0] - 140, MARK + 14, 0.8);
+  if (st.spar) spar(STA[0] + 140, VID[0] - 140, MARK + 14, 0.8, st.sparFran);
   // spaden i sanden (kritans svar i introt syns här först)
   if (st.spade === 'sand') { const sp = spadeVid(t); spade(sp, { rot: sp === SPADE_STAR ? -6 : 5 }); }
   // hinken som står eller flyter (före tvättbjörnen, bakom honom)
@@ -515,7 +562,8 @@ function ritaStrand(st, t) {
       if (f > 0) lagg('krita', gnistor(HINKPOS[0], HINKPOS[1] - 70, 140, t - s13b - 0.1)); } }
   else if (hk?.pos && !(hk.lyft > 0) && hk.pos !== HINKPOS) hink(hk.pos, { h: hk.h, rot: hk.rot || 0, flyter: hk.flyter || 0 });
   // tvättbjörnen
-  tb(st.pos, BLINKA(st.f, t), liv(st.p, t), { luft: st.luft, utanSkugga: !!st.sjo });
+  const [mf, mp] = munnen(st.f, st.p, t);
+  tb(st.pos, BLINKA(mf, t), liv(mp, t), { luft: st.luft, utanSkugga: !!st.sjo });
   // kritan finns kvar (svajar vid hinken) till rad 13d, då flyger den ut uppe till höger
   if (!hk?.rit && t >= T_H.in[0] && t < T_H.ut[1]) kritaRita(kritaFas(t, T_H, { start: [0, 0], spets: [0, 0], slut: [0, 0], vanta: [HINKPOS[0] + 170, HINKPOS[1] - 230], s: kritaSkala(ZOOM) * (ZOOM > 2 ? 0.7 : 1) }));
   if (hk?.pos === HINKPOS && !(hk.lyft > 0)) hink(HINKPOS, { h: HINKPOS_H, lager: 'fram' });
@@ -524,6 +572,11 @@ function ritaStrand(st, t) {
     const pos = u < 1 ? lerp2([SPADE_STAR[0], SPADE_STAR[1] - (SPADE.fot[1] - SPADE.grepp[1]) * sSpade()], [x, y], mjuk(u)) : [x, y];
     const b = spade(pos, { tass: true, rot: u < 1 ? lerp(-6, st.spade.tass, mjuk(u)) : st.spade.tass, lager: 'mitt' });
     (st.puffar || []).forEach(u2 => puff(b.blad[0], b.blad[1], u2));
+    if (st.spadeVag > 0.02) { const [x0, x1, v] = VAG_SPADE(st.spadeVag), [bx, by] = b.blad, inne = del(0.82, 1, v), yta = by - 34 + 46 * (1 - inne) + 2 * Math.sin(TT * 4), w = 66 + 4 * Math.sin(TT * 5);   // ytan runt bladet, bara där vågen ligger
+      lagg('mitt', `<clipPath id="vagSp"><path d="M${sp(vagKant(x0, x1, v * VAG_MAX))} Z"/></clipPath><g clip-path="url(#vagSp)">
+        <path d="M${f1(bx - 95)} ${f1(yta)} Q${f1(bx - 50)} ${f1(yta + 13)} ${f1(bx)} ${f1(yta + 13)} Q${f1(bx + 50)} ${f1(yta + 13)} ${f1(bx + 95)} ${f1(yta)} L${f1(bx + 95)} ${f1(yta + 80)} H${f1(bx - 95)} Z" fill="#a9d9f4" opacity=".82"/>
+        <path d="M${f1(bx - w)} ${f1(yta + 8)} Q${f1(bx)} ${f1(yta + 21)} ${f1(bx + w)} ${f1(yta + 8)}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="${f1(0.9 * inne)}"/></g>`);
+      (st.gnStank || []).forEach(u => { stank(bx - 72, yta + 10, u, 0.6); stank(bx + 72, yta + 10, u, 0.6); }); }
     if (st.spadeDroppar) fallande(b.blad[0], b.blad[1], MARK + 10, st.tl, ...st.spadeDroppar, 3); }
   // hinken i en tass (handtaget i tassen, tassen framför): l vid gropen, r vid vågen
   if (hk?.tass || hk?.lyft > 0) { const sida = hk.tass || 'r', [x, y] = tass(sida), u = hk.lyft ?? 1;
@@ -538,8 +591,17 @@ function ritaStrand(st, t) {
   (st.stankar || []).forEach(([x, y, u, s = 1, ring]) => ring ? krona(x, y + 10, u, s) : stank(x, y, u, s));
   // i sjön: vattenytan ritas framför benen
   if (st.sjo) { const k = gropK(t), rx = GRX * k * 0.98, ry = GRY * k;
-    lagg('fram', `<ellipse cx="${GROP[0]}" cy="${f1(GROP[1] + 4)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="${VATTEN_F}" stroke="${VATTEN_K}" stroke-width="3" opacity=".97"/>
-      <path d="M${GROP[0] - 110} ${GROP[1] + 14} q40 -8 80 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>`);
+    // fötterna mitt i pölen (Sanna 30/11 'polish feet in pöl'): vattnet ligger bakom benen, bara foten under ytan täcks av genomskinligt
+    // vatten, ytan böjer sig runt varje ben med en mörk kontakt, en vit ring som andas och en svag spegling
+    const [px, yta] = [st.pos[0], GROP[1] - 30], cy = GROP[1] + 4, BEN = [[-49, 0], [57, 1]].map(([dx, i]) => [px + dx, yta + 1.5 * Math.sin(TT * 2.2 + 2 * i), i]);
+    const front = `M${f1(px - 320)} ${f1(yta)}` + BEN.map(([x, y]) => ` L${f1(x - 36)} ${f1(y)} Q${f1(x)} ${f1(y + 8)} ${f1(x + 36)} ${f1(y)}`).join('') + ` L${f1(px + 320)} ${f1(yta)} V${f1(cy + 90)} H${f1(px - 320)} Z`;
+    lagg('fram', `<clipPath id="poal"><ellipse cx="${GROP[0]}" cy="${f1(cy)}" rx="${f1(rx / 0.98 - 1.5)}" ry="${f1(ry - 1.5)}"/></clipPath><g clip-path="url(#poal)">
+      <path d="${front}" fill="${VATTEN_F}" opacity=".9"/>
+      ${BEN.map(([x, y, i]) => { const a = 0.5 + 0.5 * Math.sin(TT * 2.2 + 2 * i), w = 40 + 9 * a;
+        return `<ellipse cx="${f1(x)}" cy="${f1(y + 6)}" rx="26" ry="5" fill="#3d86bd" opacity=".45"/>
+          <path d="M${f1(x - w)} ${f1(y + 4)} Q${f1(x)} ${f1(y + 18 + 3 * a)} ${f1(x + w)} ${f1(y + 4)}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="${f1(0.9 - 0.35 * a)}"/>`; }).join('')}
+      <path d="M${f1(GROP[0] - 120 + 5 * Math.sin(TT * 1.6))} ${f1(cy + 22)} q36 -7 72 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+      <path d="M${f1(GROP[0] + 70 - 5 * Math.sin(TT * 1.6))} ${f1(cy + 20)} q26 -5 52 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/></g>`);
     (st.stankar || []).forEach(([x, y, u, s, ring]) => { if (!ring || u <= 0 || u >= 1) return;   // ringar som växer ut från foten
       lagg('fram', [0, 0.3].map(w0 => { const w = kl((u - w0) / 0.7); return w <= 0 || w >= 1 ? '' : `<ellipse cx="${f1(x)}" cy="${f1(y + 22)}" rx="${f1(30 + 80 * w)}" ry="${f1(8 + 16 * w)}" fill="none" stroke="#fff" stroke-width="4" opacity="${f1(0.85 * (1 - w))}"/>`; }).join('')); }); }
   // vatten i tassarna (skålen) och droppar som faller
@@ -560,10 +622,10 @@ function ritaStrand(st, t) {
       if (u <= 0 || u >= 1) continue;
       [-1, 1].forEach(sd => { const ut = 38 + 14 * ((i * 7 + (sd > 0 ? 3 : 0)) % 3);
         lagg('glans', droppe(mx + sd * (bx * k + ut * u), my - 30 * 4 * u * (1 - u) + 70 * u * u, 0.55, 1 - del(0.7, 1, u))); }); } }
-  if (st.droppar) { const [x, y] = skalMitt(); fallande(x, y, st.sjo || st.pos[0] < GROP[0] + 100 ? GROP[1] : MARK + 10, st.tl, ...st.droppar);
+  if (st.droppar) { const [x, y] = skalMitt(); fallande(x, y, st.sjo || st.pos[0] < GROP[0] + 100 ? GROP[1] : MARK + 10, st.tl, ...st.droppar, 3, st.droppX);
     if (st.ringar) for (let t0 = st.droppar[0] + 0.45; t0 < st.droppar[1] + 0.45; t0 += 0.25) { const w = (st.tl - t0) / 0.6;   // där droppen landar i pölen: en ring växer ut
       if (w > 0 && w < 1) lagg('glans', `<ellipse cx="${f1(x)}" cy="${f1(GROP[1] - 2)}" rx="${f1(8 + 34 * w)}" ry="${f1(3 + 9 * w)}" fill="none" stroke="#fff" stroke-width="3" opacity="${f1(0.8 * (1 - w))}"/>`); } }
-  (st.vagFram || []).forEach(([a, b, k]) => vagFram(a, b, k, 44, st.pos?.[0]));
+  (st.vagFram || []).forEach(([a, b, k]) => vagFram(a, b, k, 44, st.pos?.[0], st.hink?.tass === 'r' ? 420 : VAG_FIG[1]));
   (st.skim || []).forEach(([x, y, k, v]) => skimmer(x, y, k, v));
   if (st.skimHink) { const p = UTE(st.tl).pos; skimmer(p[0], p[1] - 50, st.skimHink, 0.6); }
   // kritirisen runt tvättbjörnen i sjön: radien 1400 → 330 på 1,5 s, står 0,4 s, → 0 på 0,6 s; sedan svart
@@ -611,6 +673,7 @@ window.ready = (async () => {
   RAD = J.RADER.filter(r => r.id !== '00').map(r => { const s = acc; acc += r.d; return { ...r, s }; });
   RR = Object.fromEntries(RAD.map(r => [r.id, r]));
   DURATION = acc + SVART; window.DURATION = DURATION;
+  VAGOR = await (await fetch(A + 'bakgrunder/stranden/vagor.json')).json(); MUNLJUD = await (await fetch('mun.json')).json();
   L = await v2rigg('tvattbjornen-tilda');
   G = L.figur(512, L.FOTTER, 1, $('gomda'));
   [SK, HK] = await Promise.all(['spade-rod/cut/spade-rod-kontur.json', 'hink-gul/cut/hink-gul-kontur.json'].map(f => fetch(R_ + f).then(r => r.json())));
@@ -622,7 +685,7 @@ window.ready = (async () => {
   djup.init(document.querySelector('svg'));
   djup.skott(t => { const st = lage(t); return st.plats === 'papper' ? null : typeof st.kam === 'function' ? st.kam() : st.kam || K_HEL; }, DURATION);
   window.kant?.lagg(G);
-  await Promise.all([PLATTA, HINK.bild, KRITAN.BILD].map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; })));
+  await Promise.all([PLATTA, VAGLAGER, HINK.bild, KRITAN.BILD].map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; })));
   window.LJUD = ljud();
   rita(Number(new URLSearchParams(location.search).get('t') || 0));
   return true;

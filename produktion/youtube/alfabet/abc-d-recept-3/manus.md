@@ -1,5 +1,9 @@
 # Kritans ABC D – recept 3: Dinon knackar på
 
+**Läge (2026-11-30): omgjord efter det nya receptet** (F–I), som A. Berättelsen, orden och Malins repliker är kvar. Nytt: discot med danssången `hej-d.m4a` (oklippt), gul dans med D och d (versal och gemen), gungan, pyramiden, lila dans, och D och d på klossarna till sist med vinken på sångens sista ord. Den udda (grisen) sitter uppe till vänster i muren (`UDDA = 2`), och dinons kloss slutar till vänster i gömleken. Dörren får karm och tröskel och dockan hår, klänning och skor i skissen, märket tittar på den som säger något, och viskningen är i närbild. Scenen är sammanslagen ur D:s gamla och A:s. Gamla filmen: `aldre/abc-d-recept-3-fore-2026-11-30.mp4`.
+
+**Öppet:** `d-hejda` (Olivia, v4) är inte gjord, `x-ja` hörs i hej då. Ljudningen är fortfarande Malins; F–I har Olivias.
+
 Gjord 2026-11-21 efter `format/abc-recept-3-kompisen-vill.md`, kopierad ur `../abc-b-recept-3/` (B:s rättelser från feedbacken 21/11 följer med: stor kloss mitt i introt, skissen med ansikte, kritan som syns och nickar). Den gamla D-filmen (recept 1) står kvar orörd i `../abc-d/` tills den här är godkänd.
 
 **Läge (2026-11-21):** Sanna godkände replikerna (61 rader, `malin-d-recept-3.txt`) och tagningen. Scenen `index.html` är byggd och `abc-d-recept-3.mp4` är en snabb förhandsvisning (960 × 540) med **Malins tagning 2** (ElevenLabs, Malin – Professional Swedish Narration, Eleven v4, stability 0,5, similarity 0,75, samma inställningar som B; `produktion/ljud-original/roster/abc-d-recept-3/tagning-2.mp3`), delad med `verktyg/dela-tagning.py` till `assets/ljud/roster/alfabet/abc-d-recept-3/`. *"Gris?"* och *"Docka!"* är ur tagning 1 (samma körning, `tagning-1.mp3`), där de lät tydligare. Alla 61 rader kontrollerade med whisper. Datorrösten ligger kvar i `platshallare/`, platshållarfilmen i `aldre/`. Feedbacksidan: `ABC-d3`.

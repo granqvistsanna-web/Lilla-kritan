@@ -41,7 +41,8 @@ Malin beskriver rörelsen 0,4–0,8 s efter att den börjat eller när den landa
 - Malin: berättarreplikerna i `malin-i-recept-3.txt`, med en engelsk känslotagg per rad. Låt korta gissningsfrågor och andra identiska repliker återanvändas efter lyssningskontroll.
 - Olivia: alla åtta rader samlade i `olivia-i-recept-3.txt`: I-märkets fem toner (`x-glad`, `x-halsar`, `x-ja`, `x-nej`, `x-undrar`) och de tre ljudningsraderna. De tre ljudningsraderna finns också separat i `ljudning-i-olivia.txt`; de är samma repliker och ska inte spelas in dubbelt. Märket säger bara bokstaven, inga ord. Hälsningen är varm, ja-tonen glad och uppåt, nej-tonen mjuk och fallande, undran stigande.
 - **Uttal:** bokstavsnamnet I och ordet *is* har långt i. *Igelkott* och *igloo* har kort i i första stavelsen. Kontrollera därför ljudningen mot varje ord; samma långa I-klipp kan inte sättas framför alla tre orden. Det är en uttalskontroll inför inspelning, ingen beställd omtagning.
-- Ingen ny musik. Förhandsvisningen kan använda befintliga `abc-bad-lang.m4a`, `stada-radion-slinga.m4a` och `disco-funkig.m4a`. Lägg inte F:s eller H:s bokstavssång under I.
+- **Danssången (2026-11-30):** `hej-i.m4a` i discot, hel och oklippt, samma slut som F. Det som står om slutord och instrumental disco i tabellen (del 8) och nedan är historik: efter sången säger Malin bara *"Hej då! Vi ses!"* och I svarar med `x-hejda` (Olivia, `olivia-2.mp3`). Snurr-replikerna, *"Nu är vi klara för i dag"*, de tre orden och tacket spelas inte.
+- *(Före sången:)* Ingen ny musik. Förhandsvisningen kan använda befintliga `abc-bad-lang.m4a`, `stada-radion-slinga.m4a` och `disco-funkig.m4a`. Lägg inte F:s eller H:s bokstavssång under I.
 - Återanvänd mjuka steg, klisterljud och fniss. Beställ inga nya djurläten i detta steg.
 
 ## Kontroll inför scenbygget
@@ -85,3 +86,5 @@ Den här första förhandsvisningen följer det inspelade och godkända I-manuse
 Film-QA hittade en stilla bild 2:25–2:32 medan igelkotten var gömd. En långsam kamerarörelse lades in under frågan och väntan. Bara 144–154 s renderades om (150 rutor), och den färdiga ljudströmmen bevarades exakt. Scenen och byggarens berättelsefil innehåller rättningen. Den första gissningens 3,1 s stilla skiss är den avsiktliga gissningspausen, inte en utebliven animation.
 
 Förhandsvisningen uppladdad och metadata verifierad på feedbacksidan 2026-11-30 som `ABC-i3`: https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#ABC-i3
+
+**Muren och dansen (Sanna 2026-11-30, kväll):** den udda (pottan) landar uppe till höger (`UDDA = 3`), som förut: F, G och H har nu andra platser runt omkring (3, 2, 1). Igelkotten hoppar ur klossen på sångens första slag (`UR = [slag(0), slag(1)]`) och dansar ca 3,8 s före de stora bokstäverna i stället för 2,2. `krock.mjs`: inga krockar. Filmen är renderad om från muren (I: från discot) 2026-11-30 och ligger på feedbacksidan.

@@ -17,14 +17,16 @@ try{
  await page.waitForFunction(()=>window.ready,{timeout:20000});
  const result=await page.evaluate(()=>({langd:window.DURATION,tider:window.I_TIDER,status:window.I_STATUS,ljud:window.LJUD}));
  const t=result.tider;
- const samples=[['intro',9],['igelkott-skiss',t.igelkott-1],['igelkotten',t.igelkott+2],['pottan',t.potta+1],['isen',t.is+2],['tass',t.tass],['igloo-skiss',t.igloo-2],['igloon',t.igloo+2],['gomd',t.gomd+1],['tittut',t.kika+1],['lek',t.lek+10],['mur',t.disco-24],['disco',t.disco+8],['pyramid',t.disco+16],['slut',result.langd-3]];
+ const samples=[['intro',9],['igelkott-skiss',t.igelkott-1],['igelkotten',t.igelkott+2],['pottan',t.potta+1],['isen',t.is+2],['tass',t.tass],['igloo-skiss',t.igloo-2],['igloon',t.igloo+2],['gomd',t.gomd+1],['tittut',t.kika+1],['lek',t.lek+10],['mur',t.disco-24],['disco',t.disco+3],['dans-gul',t.disco+8.2],['gunga',t.disco+10.5],['pyramid',t.disco+19],['dans-lila',t.disco+22.3],['slut',t.disco+25.6],['hejda',result.langd-1.2]];
  for(const [name,time]of samples){await page.evaluate(t=>window.seek(t),time);await page.screenshot({path:join(out,`${name}.png`)});}
  const malin=JSON.parse(await readFile(join(root,base,'malin-klipp.json'),'utf8'));
  const olivia=JSON.parse(await readFile(join(root,base,'olivia-klipp.json'),'utf8'));
  const records=new Map([...malin,...olivia].map(r=>[r.id,r]));
  const speech=result.ljud.filter(x=>x.tal).map(x=>({...x,id:x.fil.split('/').at(-1).replace('.m4a','')}));
+ // sången är slutet (30/11): de gamla slutreplikerna och snurr-replikerna spelas inte
+ const UTE=new Set(['n-allt-for-idag','n-slut-igelkott','n-slut-is','n-slut-igloo','n-tack-slut','n-isen-snurrar','n-igloon-snurrar']);
  const used=new Set(speech.map(x=>x.id));
- result.oschemalagda=[...records.keys()].filter(x=>!used.has(x));
+ result.oschemalagda=[...records.keys()].filter(x=>!used.has(x)&&!UTE.has(x));
  const overlaps=[];
  speech.sort((a,b)=>a.t-b.t);
  for(let i=0;i<speech.length;i++)for(let j=i+1;j<speech.length;j++){

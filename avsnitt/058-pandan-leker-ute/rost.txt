@@ -20,7 +20,7 @@
 13-en-boll  [happy] En boll! Varsågod, pandan.
 14-tack-kritan  [happy] Tack, kritan!
 14b-vilken-farg-bollen  [curious] Vilken färg har bollen?
-14c-rod-boll-gula-rander  [happy] Röd! En röd boll med gula ränder.
+14c-rod-boll  [happy] Röd! En röd boll.
 15-puffar-pa-bollen  [surprised] Oj! Du puffar på bollen med tassen!
 16-bollen-gungar  [laughs] Oj! Bollen gungar på gunganden!
 16b-gung-gung-bollen  [playfully] Gung, gung, bollen!

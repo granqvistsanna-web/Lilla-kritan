@@ -12,3 +12,5 @@ Tvättbjörnens ljudfamilj `tvattbjorn-gullig` (grind 4), gjord som `rav-gullig`
 | 6 | trumpen | 1,2 s | Tiny cute cartoon baby raccoon, small disappointed grumpy little whine, gentle, not sad crying, sweet high child-like voice, close dry recording, no music, no background |
 | 7 | pratar | 1,8 s | Tiny cute cartoon baby raccoon chattering happily in little chirps and trills, no words, sweet high child-like voice, close dry recording, no music, no background |
 | 8 | hej då | 1,2 s | Tiny cute cartoon baby raccoon saying a short warm "hej då!", sweet high child-like voice, close dry recording, no music, no background |
+
+**2026-11-30:** 5, 5b, 5c och 5d är bytta (de gamla sa *"no music"*, *"no baby"*: modellen läste upp prompten) och 7d är borttagen. Nya med API:t (1,0 s, influence 0,55), ordlösa: "Huh?", "Åh?", "Hmm?", "Uh?". Skriv aldrig "no music" eller "baby" i prompten, och kör whisper på varje tagning.

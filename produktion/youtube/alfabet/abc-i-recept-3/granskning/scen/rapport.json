@@ -1,5 +1,5 @@
 {
-  "langd": 266.1397265521138,
+  "langd": 256.2546848072562,
   "tider": {
     "igelkott": 26.916358276643994,
     "potta": 64.18341043083898,
@@ -9,11 +9,10 @@
     "gomd": 145.41985487528333,
     "kika": 152.77652154195,
     "lek": 157.42493424036272,
-    "disco": 225.6065215419501
+    "disco": 225.8565215419501
   },
   "status": {
-    "formklipp": true,
-    "rostklipp": 68
+    "formklipp": true
   },
   "oschemalagda": [],
   "taloverlapp": [],
@@ -67,19 +66,35 @@
     ],
     [
       "mur",
-      201.6065215419501
+      201.8565215419501
     ],
     [
       "disco",
-      233.6065215419501
+      228.8565215419501
+    ],
+    [
+      "dans-gul",
+      234.05652154195008
+    ],
+    [
+      "gunga",
+      236.3565215419501
     ],
     [
       "pyramid",
-      241.6065215419501
+      244.8565215419501
+    ],
+    [
+      "dans-lila",
+      248.1565215419501
     ],
     [
       "slut",
-      263.1397265521138
+      251.45652154195008
+    ],
+    [
+      "hejda",
+      255.0546848072562
     ]
   ],
   "repliker": [
@@ -609,81 +624,25 @@
       "id": "p-nu-dansar"
     },
     {
-      "t": 226.92665372293635,
+      "t": 228.1787437641723,
       "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-igelkotten-dansar.m4a",
       "vol": 2.5,
       "tal": "Igelkotten dansar!",
       "id": "n-igelkotten-dansar"
     },
     {
-      "t": 230.47698417540204,
-      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-isen-snurrar.m4a",
-      "vol": 2.5,
-      "tal": "Isens kloss snurrar!",
-      "id": "n-isen-snurrar"
-    },
-    {
-      "t": 232.91724853737458,
-      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-igloon-snurrar.m4a",
-      "vol": 2.5,
-      "tal": "Och igloons kloss snurrar!",
-      "id": "n-igloon-snurrar"
-    },
-    {
-      "t": 244.50850425674417,
-      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-allt-for-idag.m4a",
-      "vol": 2.5,
-      "tal": "Nu är vi klara för i dag.",
-      "id": "n-allt-for-idag"
-    },
-    {
-      "t": 246.4776652544766,
-      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-slut-igelkott.m4a",
-      "vol": 2.5,
-      "tal": "Igelkott!",
-      "id": "n-slut-igelkott"
-    },
-    {
-      "t": 247.87961536785525,
-      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-slut-is.m4a",
-      "vol": 2.5,
-      "tal": "Is!",
-      "id": "n-slut-is"
-    },
-    {
-      "t": 248.94975142227702,
-      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-slut-igloo.m4a",
-      "vol": 2.5,
-      "tal": "Igloo!",
-      "id": "n-slut-igloo"
-    },
-    {
-      "t": 251.99353827034957,
-      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/x-ja.m4a",
-      "vol": 2.5,
-      "tal": "I! I!",
-      "id": "x-ja"
-    },
-    {
-      "t": 254.63072647896635,
-      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-tack-slut.m4a",
-      "vol": 2.5,
-      "tal": "Tack för att du lekte med I!",
-      "id": "n-tack-slut"
-    },
-    {
-      "t": 256.61748384858083,
+      "t": 250.95652154195008,
       "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-hej-da-slut.m4a",
       "vol": 2.5,
       "tal": "Hej då! Vi ses!",
       "id": "p-hej-da-slut"
     },
     {
-      "t": 257.0674838485808,
-      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/x-halsar.m4a",
+      "t": 252.41747392290245,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/x-hejda.m4a",
       "vol": 2.5,
-      "tal": "I-i!",
-      "id": "x-halsar"
+      "tal": "I! I!",
+      "id": "x-hejda"
     }
   ]
 }

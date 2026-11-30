@@ -1,5 +1,9 @@
 # Kritans ABC E – förlagan för recept 3: Elefanten vill leka
 
+**Läge (2026-11-30): omgjord efter det nya receptet** (F–I), som A. Berättelsen, orden och Malins repliker är kvar. Nytt: discot med danssången `hej-e.m4a` (oklippt), gul dans med E och e (versal och gemen), gungan, pyramiden, lila dans, och E och e på klossarna till sist med vinken på sångens sista ord. Den udda (katten) sitter nere till höger i muren (`UDDA = 1`), och elefantens kloss slutar i mitten i gömleken. Ekollonet får hatt och fjäll och ekorren nos, mage, lår och svans i skissen, märket tittar på den som säger något, och viskningen är i närbild. Scenen är sammanslagen ur E:s gamla och A:s. Gamla filmen: `aldre/abc-e-recept-3-fore-2026-11-30.mp4`.
+
+**Öppet:** `e-hejda` (Olivia, v4) är inte gjord, `x-ja` hörs i hej då. Ljudningen är fortfarande Malins; F–I har Olivias.
+
 Gjord 2026-11-20 efter `format/abc-recept-3-kompisen-vill.md`, byggd ur `../abc-e/`. Sanna gillar formen och har skrivit om replikerna (61 rader). Inte slutrenderad.
 
 - Scenen: `index.html`. Filmen: `abc-e-recept-3.mp4` (snabb förhandsvisning, 960 × 540, 3:46). Förra versionen (43 rader, 3:30) ligger i `aldre/`.

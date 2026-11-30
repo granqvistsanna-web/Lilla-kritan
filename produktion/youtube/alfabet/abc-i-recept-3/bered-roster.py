@@ -68,7 +68,7 @@ def main():
                            'andring_db': round(gain, 3),
                            'topp_efter_dbfs': round(after, 3),
                            'true_peak_dbtp': true_peak})
-    assert len(records['malin']) == 60 and len(records['olivia']) == 8
+    assert len(records['malin']) == 60 and len(records['olivia']) == 9
     for voice, rows in records.items():
         (BASE / f'{voice}-klipp.json').write_text(json.dumps(rows, ensure_ascii=False, indent=2) + '\n')
     (BASE / 'ljudning-klipp.json').write_text(json.dumps(

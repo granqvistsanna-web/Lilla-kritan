@@ -54,5 +54,12 @@
     "tagg": "playful",
     "fil": "/assets/ljud/roster/alfabet/abc-i-recept-3/p-i-i-igloo.m4a",
     "langd": 1.414535
+  },
+  {
+    "id": "x-hejda",
+    "text": "I! I!",
+    "tagg": "cheerful",
+    "fil": "/assets/ljud/roster/alfabet/abc-i-recept-3/x-hejda.m4a",
+    "langd": 1.237188
   }
 ]

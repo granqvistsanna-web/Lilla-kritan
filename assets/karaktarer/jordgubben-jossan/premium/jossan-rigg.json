@@ -1,0 +1,20 @@
+{
+  "storlek": 1024,
+  "kropp": "cut/jossan-body.png",
+  "delar": {
+    "leg-l": {
+      "fil": "cut/jossan-leg-l.png",
+      "vridpunkt": [
+        420,
+        826
+      ]
+    },
+    "leg-r": {
+      "fil": "cut/jossan-leg-r.png",
+      "vridpunkt": [
+        604,
+        826
+      ]
+    }
+  }
+}

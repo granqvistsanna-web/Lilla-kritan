@@ -89,3 +89,5 @@ Filmen slutar med sången *Hej H* (26 s, hel och oklippt) i stället för `disco
 **Slutet (2026-11-30, ur F):** på sångens sista ton (sångtid 24,5) åker de tre klossarna (hatt, hund och humla) upp som en scen, H och h står på dem och säger hej då, och figuren på mittklossen vinkar. Discokulan snurrar och kommer ner till `disco-skimmer-1`.
 
 **Gömleken (Sanna 2026-11-30):** kompisens kloss slutar till höger, inte i mitten som i A–E. Tiderna är oförändrade.
+
+**Muren och dansen (Sanna 2026-11-30, kväll):** den udda (grisen) landar nere till höger (`UDDA = 1`). Humlan väntar på golvet och hoppar upp på grisens kloss; när grisen glider ut hoppar humlan till och landar på golvet. Kameran är hel medan humlan hoppar. Från muren är allt ca 1,4 s senare, efter svaret ca 1,8 s. Hunden hoppar ur klossen på sångens första slag (`UR = [slag(0), slag(1)]`) och dansar ca 3,8 s före de stora bokstäverna i stället för 2,2. `krock.mjs`: inga krockar. Filmen är renderad om från muren (I: från discot) 2026-11-30 och ligger på feedbacksidan.

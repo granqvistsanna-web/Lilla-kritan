@@ -6,7 +6,7 @@
 09d-vill-du-leka-i-sandladan  [curious] Vill du leka i sandlådan?
 09e-inte-det-heller  [gently] Inte det heller.
 14b-vilken-farg-bollen  [curious] Vilken färg har bollen?
-14c-rod-boll-gula-rander  [happy] Röd! En röd boll med gula ränder.
+14c-rod-boll  [happy] Röd! En röd boll.
 16b-gung-gung-bollen  [playfully] Gung, gung, bollen!
 16c-vill-du-ocksa-gunga  [curious] Vill du också gunga, pandan?
 16d-sen-forst-bollen  [warmly] Sen! Först leker vi med bollen.

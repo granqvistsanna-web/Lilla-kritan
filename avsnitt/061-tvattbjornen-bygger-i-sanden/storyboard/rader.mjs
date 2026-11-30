@@ -4,6 +4,8 @@
 // d = radens längd i s. malin = [[replikens nr i ROST, s in i raden]]. ljud = [[fil under assets/ljud/effekter/ utan .m4a,
 // s in i raden, volym (valfri, 0,7)]].
 //
+// Rad 10, 13, 17, 18, 29, 33, 41 och 43 är nya (v4, Sanna 2026-11-30: inga 'Du tar vatten i tassarna', Malin kommenterar i stället): filerna 46–53.
+// Tvättbjörnens nyfikna ljud 5–5d är nya samma dag (de gamla sa 'no music' och 'no baby').
 // Malins repliker, tagning 1 2026-11-27 (godkänd), normaliserade till −3 dBFS. Filnamn och text ur ../rost.txt, längderna ur
 // ../rost-langder.txt. Mät om om tagningen byts. Pauserna är manusets.
 export const UPPSKATTAD = false;
@@ -17,15 +19,15 @@ export const ROST = [
   ['07-spade-i-sanden', 2.21, 'Titta, en spade i sanden!'],
   ['08-grava-med-spaden', 1.66, 'Ska du gräva med spaden?'],
   ['09-ja-vad-kul', 1.08, 'Ja, vad kul!'],
-  ['10-graver-en-grop', 3.76, 'Du gräver en grop i sanden. En djup grop!'],
+  ['46-grav-pa', 4.18, 'Ja, gräv på! Oj, vilken djup grop det blir!'],
   ['11-vatten-i-gropen', 2.51, 'Oj! Det kommer vatten i gropen!'],
   ['12-en-liten-pol', 1.28, 'En liten pöl!'],
-  ['13-tvattar-tassarna', 3.61, 'Du tvättar tassarna i pölen. Gnugg, gnugg!'],
+  ['47-vill-tvatta', 4.38, 'Jaså, du vill tvätta tassarna i pölen. Gnugg, gnugg!'],
   ['14-riktig-tvattbjorn', 2.26, 'Ja, du är en riktig tvättbjörn!'],
   ['15-mer-vatten', 1.73, 'Vill du ha mer vatten i pölen?'],
   ['16-dar-borta', 1.84, 'Där borta finns mycket vatten.'],
-  ['17-vatten-i-tassarna', 1.48, 'Du tar vatten i tassarna.'],
-  ['18-rinner-ut', 2.15, 'Oj då! Vattnet rinner ut!'],
+  ['48-forsoker-ta', 4.13, 'Ja, du försöker ta vatten i tassarna och fylla på pölen!'],
+  ['49-rann-ju-ut', 2.55, 'Oj då! Vattnet rann ju ut!'],
   ['19-rinner-ut-igen', 3.73, 'En gång till … Oj! Det rinner ut igen!'],
   ['20-vill-inte-stanna', 2.02, 'Vattnet vill inte stanna i tassarna.'],
   ['21-inte-latt', 1.70, 'Mm, det var inte lätt.'],
@@ -36,11 +38,11 @@ export const ROST = [
   ['26-tack-kritan', 0.99, 'Tack, kritan!'],
   ['27-bara-vatten', 1.77, 'Ska du bära vatten i hinken?'],
   ['28-ja-det-gor-vi', 1.18, 'Ja, det gör vi!'],
-  ['29-fyller-hinken', 2.17, 'Först fyller du hinken i vågen.'],
+  ['50-blir-full', 3.88, 'Där kommer en våg … Nu blir hinken full!'],
   ['30-vatten-plask-1', 2.66, 'Vatten i hinken … plask!'],
   ['31-mer-vatten-i-gropen', 2.32, 'Oj, mer vatten i gropen!'],
   ['32-vatten-plask-2', 4.20, 'En gång till. Vatten i hinken … plask!'],
-  ['33-tvattar-spaden', 3.61, 'Nu tvättar du spaden i vågen. Gnugg, gnugg!'],
+  ['51-sandig', 3.56, 'Spaden var visst lite sandig. Gnugg, gnugg!'],
   ['34-var-ar-hinken', 4.54, 'Men … var är hinken? Tvättbjörnen vet inte var.'],
   ['35-kan-du-hjalpa', 3.70, 'Kan du hjälpa tvättbjörnen? Kan du se hinken?'],
   ['36-ja-dar-i-vagorna', 1.95, 'Ja, där! I vågorna!'],
@@ -48,9 +50,9 @@ export const ROST = [
   ['38-vatten-plask-3', 2.58, 'Vatten i hinken … plask!'],
   ['39-en-liten-sjo', 4.01, 'Nu är gropen full med vatten. En liten sjö!'],
   ['40-vad-bra-det-blev', 1.27, 'Vad bra det blev!'],
-  ['41-plaskar-med-fotterna', 3.24, 'Plask, plask! Du plaskar med fötterna.'],
+  ['52-skvatter', 3.35, 'Plask, plask! Det skvätter ju ända hit!'],
   ['42-roligt-gora-sjo', 1.74, 'Var det roligt att göra en sjö?'],
-  ['43-jag-ocksa', 1.75, 'Ja, det tyckte jag också!'],
+  ['53-plaskande', 2.08, 'Vilket plaskande det blev!'],
   ['44-hej-da-tvattbjornen', 2.78, 'Hej då, tvättbjörnen! Hej då, hinken!'],
   ['45-vi-ses-snart', 3.24, 'Hej då! Vi ses snart! [giggles]'],
 ];
@@ -58,9 +60,9 @@ export const L = n => ROST[n - 1][1];
 // ordtider i replikerna (whisper ord för ord, tagning 1, 2026-11-27): vattnet kommer på "vatten", tassarna gnids på "gnugg",
 // tassarna är tomma på "rinner", stänket i gropen på "plask". Mät om om tagningen byts.
 export const VATTEN = { 11: 1.05 };
-export const GNUGG = { 13: [2.34, 2.85], 33: [2.44, 2.95] };
-export const RINNER = { 18: 1.31, 19: 2.0 };
-export const PLASK = { 30: 1.85, 32: 3.42, 38: 1.80, 41: [0.05, 0.77] };
+export const GNUGG = { 13: [3.43, 3.85], 33: [2.48, 2.92] };
+export const RINNER = { 18: 1.34, 19: 2.0 };
+export const PLASK = { 30: 1.85, 32: 3.42, 38: 1.80, 41: [0.05, 0.68] };
 
 // 1 hej, 2 förtjust, 3 fniss, 4 mysig suck, 5 nyfiken, 6 trumpen, 7 pratar, 8 hej då. Tagning: '2', '2b', '2c', '2d' (hej: 1–1c)
 const TB = (n, o, v) => [`tvattbjorn-gullig/tvattbjorn-gullig-${n}`, o, v];
@@ -94,16 +96,16 @@ export const RADER = [
     bild: 'Den lilla pölen skimrar. Klipp till tvättbjörnen, öronen upp', ljudtext: '`glimt`, förtjust', ansikte: 'jätteglad' },
   { id: '7', d: 0.6 + L(13) + 1.0, plats: 'Halvbild vid pölen', malin: [[13, 0.6]], ljud: [['droppar/droppar-1', 0.6 + GNUGG[13][0]], ['droppar/droppar-1', 0.6 + GNUGG[13][1]], TB(3, 0.7 + L(13))],
     bild: 'Spaden står i sanden. Tassarna framför magen gnids mot varandra över pölen **på "Gnugg, gnugg"**, droppar faller', ljudtext: '`droppar`, fniss', ansikte: 'fnissig' },
-  { id: '7b', d: 0.4 + L(14) + 1.1, plats: 'Närbild ansiktet', malin: [[14, 0.4]], ljud: [TB(7, 0.6 + L(14))],
+  { id: '7b', d: 0.4 + L(14) + 1.1, plats: 'Närbild ansiktet', malin: [[14, 0.4]], ljud: [TB('7c', 0.6 + L(14))],
     bild: 'Tvättbjörnen nöjd, svansen vippar', ljudtext: 'pratar', ansikte: 'stolt' },
   { id: '8', d: 0.3 + L(15) + 1.8 + L(16) + 0.8, plats: 'Närbild pölen, tvättbjörnen tittar mot havet', malin: [[15, 0.3], [16, 0.3 + L(15) + 1.8]], ljud: [TB('5c', 0.6 + L(15))],
     bild: 'Den lilla pölen. Tvättbjörnen tittar ner i den, **pausen:** kurr och nick, sedan tittar den mot havet', ljudtext: 'nyfiken', ansikte: 'nyfiken' },
 
-  { id: '9', d: 1.0 + L(17) + 0.8, plats: 'Vid vågen, halvbild', malin: [[17, 1.0]], ljud: [VAG(2, 0.4), ['plask/plask-1', 0.5, 0.5]],
+  { id: '9', d: 1.0 + L(17) + 0.8, plats: 'Vid vågen, halvbild', malin: [[17, 1.0]], ljud: [VAG(2, 0.4), ['plask/plask-1', 0.5, 0.5], ['droppar/droppar-1', 4.0, 0.5], ['tass/tass-1', 4.0, 0.45], ['tass/tass-2', 4.5, 0.45], ['tass/tass-3', 5.0, 0.45], ['tass/tass-1', 5.5, 0.45]],
     bild: 'En liten våg glider upp. Tassarna framför magen som en skål, vatten i skålen', ljudtext: '`vagor`, `plask` litet', ansikte: 'ivrig' },
   { id: '10', d: 0.4 + L(18) + 1.2, plats: 'Klipp: vid gropen, halvbild', malin: [[18, 0.4]], ljud: [['droppar/droppar-1', 0.2], TB('5d', 0.6 + L(18))],
     bild: 'Tassarna är tomma (tomt på *"rinner"*), ett spår av droppar i sanden bakom. Förvånad', ljudtext: '`droppar`, nyfiken', ansikte: 'förvånad' },
-  { id: '11', d: 1.2 + L(19) + 1.2, plats: 'Vid vågen → klipp till gropen', malin: [[19, 1.2]], ljud: [VAG(3, 0.4), ['plask/plask-2', 0.3, 0.5], ['droppar/droppar-1', 1.2 + RINNER[19]], TB('3b', 1.4 + L(19))],
+  { id: '11', d: 1.2 + L(19) + 1.2, plats: 'Vid vågen → klipp till gropen', malin: [[19, 1.2]], ljud: [VAG(3, 0.4), ['plask/plask-2', 0.3, 0.5], ['droppar/droppar-1', 1.2 + RINNER[19]], ['tass/tass-2', 1.3, 0.45], ['tass/tass-3', 1.75, 0.45], ['tass/tass-1', 2.2, 0.45], TB('3b', 1.4 + L(19))],
     bild: 'Samma två bilder igen, snabbare: vatten i skålen, klipp, tomt igen. Fniss', ljudtext: '`plask`, `droppar`, fniss', ansikte: 'fnissig' },
   { id: '12', d: 0.6 + L(20) + 1.8, plats: 'Närbild, tvättbjörnen och de tomma tassarna', malin: [[20, 0.6]], ljud: [TB(6, 0.9 + L(20))],
     bild: 'Tvättbjörnen tittar på sina tomma tassar, öronen faller. **Pausen:** trumpet kurr', ljudtext: 'trumpen', ansikte: 'lite ledsen' },
@@ -120,7 +122,7 @@ export const RADER = [
   { id: '14', d: 0.3 + L(27) + 1.8 + L(28) + 0.8, plats: 'Halvbild', malin: [[27, 0.3], [28, 0.3 + L(27) + 1.8]], ljud: [TB('7b', 0.6 + L(27))],
     bild: 'Tvättbjörnen tar hinken i handtaget och tittar mot vågorna. **Pausen:** glatt kurr, nick', ljudtext: 'pratar', ansikte: 'glad' },
 
-  { id: '15a', d: 0.8 + L(29) + 0.8, plats: 'Vid vågen, halvbild', malin: [[29, 0.8]], ljud: [VAG(4, 0.4), ['plask/plask-3', 0.4, 0.5]],
+  { id: '15a', d: 0.8 + L(29) + 0.8, plats: 'Vid vågen, halvbild', malin: [[29, 0.6]], ljud: [['vagor/vagor-4', 0.9, 0.4], ['plask/plask-3', 2.3, 0.5]],
     bild: 'Hinken doppas, en våg täcker nederkanten (vågen framför hinken), hinken lyfts full', ljudtext: '`vagor`, `plask` litet', ansikte: 'ivrig' },
   { id: '15b', d: 0.4 + L(30) + 1.0, plats: 'Klipp: vid gropen, närbild', malin: [[30, 0.4]], ljud: [['plask-stor/plask-stor-1', 0.4 + PLASK[30], 0.6], ['glimt/glimt-1', 0.6 + PLASK[30], 0.4]],
     bild: 'Hinken lutar i bildplanet, vatten rinner ner i gropen, stänk **på "plask"**, pölen växer. **Shorten börjar här**', ljudtext: '`plask` på "plask"', ansikte: 'glad' },

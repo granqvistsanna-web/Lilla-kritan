@@ -149,7 +149,7 @@ export const RADER = [
     bild: 'Underraden, samma', ljudtext: 'borsta, tindra', ansikte: 'gapar' },
   { id: '19', d: 0.5 + L(33) + 0.8, plats: 'Munnen längst fram', malin: [[33, 0.5]], ljud: borsta(33),
     bild: 'Framtänderna, de sista blåbären', ljudtext: 'borsta, tindra', ansikte: 'gapar' },
-  { id: '20', d: 0.4 + L(34) + 1.2, plats: 'Närbild munnen → ansiktet', malin: [[34, 0.4]], ljud: [['tindra/tindra-4', 0.2], ['glimt/glimt-2', 0.5, 0.6], RAV('2c', 0.7 + L(34))],
+  { id: '20', d: 0.4 + L(34) + 1.2, plats: 'Närbild munnen → ansiktet', malin: [[34, 0.4]], ljud: [['landa-mjuk/landa-mjuk-1', 1.4, 0.5], ['tindra/tindra-4', 1.6], ['glimt/glimt-2', 1.8, 0.6], RAV('2c', 0.7 + L(34))],
     bild: 'Stort leende, glansen sveper över de vita tänderna. **Shorten slutar här**', ljudtext: 'tindra, rav-gullig-2c', ansikte: 'visar tänderna' },
   { id: '20b', d: 0.3 + L(35) + SVAR + L(36) + 0.8, plats: 'Samma', malin: [[35, 0.3], [36, 0.3 + L(35) + SVAR]], ljud: [RAV('4c', 0.6 + L(35))],
     bild: 'Räven blundar nöjt och slickar sig om nosen', ljudtext: 'rav-gullig-4c (mysig suck)', ansikte: 'blundar, ler' },

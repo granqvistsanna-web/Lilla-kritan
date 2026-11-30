@@ -66,7 +66,7 @@ if (ts.length) {
       const i = namn.length + forst, borja = Math.max(0, fran - c.t), fade = c.fade ?? 0.3;
       if (c.loop) ingang.push('-stream_loop', -1);
       ingang.push('-ss', borja + (c.ss ?? 0), '-i', join(ROT, c.fil));   // ss: börja så långt in i filen (en del av en replik)
-      let f = `[${i}:a]aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=${c.fadeIn ?? 0.02}`;
+      let f = `[${i}:a]aformat=sample_rates=48000:channel_layouts=stereo,${c.fart ? `asetrate=${Math.round(48000 * c.fart)},aresample=48000,` : ''}afade=t=in:d=${c.fadeIn ?? 0.02}`;
       if (c.langd != null) { const l = Math.max(0.05, c.langd - borja); f += `,atrim=0:${l.toFixed(3)},afade=t=out:st=${Math.max(0, l - fade).toFixed(3)}:d=${(+fade).toFixed(3)}`; }   // toFixed: 5.55e-15 får ffmpeg att fela
       f += `,volume=${(c.vol * 0.4).toFixed(3)},adelay=${Math.round(Math.max(0, c.t - fran) * 1000)}:all=1[e${i}]`;
       kedja.push(f); namn.push(`[e${i}]`);

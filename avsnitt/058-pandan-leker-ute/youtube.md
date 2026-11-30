@@ -28,7 +28,7 @@ En bilderbok i vaxkrita för de minsta, ungefär 1–3 år. Berättaren pratar m
 0:30 Hej, pandan!
 0:44 Inget att leka med?
 1:08 Kritan ritar en boll – tack!
-1:24 En röd boll med gula ränder
+1:24 En röd boll
 1:44 Bollen gungar på gunganden
 1:57 Rulla, rulla – i sandlådan!
 2:15 Bakom gunganden

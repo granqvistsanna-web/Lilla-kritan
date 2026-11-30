@@ -336,3 +336,16 @@ Nya repliker (`rost-omgang5.txt`, filerna 43–50; de gamla 18–21, 23, 37, 38 
 [warmly] En liten … en jättestor … och en lagom!
 [happy] Hej då, räven! Hej då, tandborstarna!
 ```
+
+## Omgång 8 (2026-11-30): Sannas feedback
+
+- **0:19:** en liten badanka med öga (kod, blinkar) står på golvet till höger om pallen, bara i helbilden (rad 1).
+- **1:14:** den rosa rutiga handduken (`handduk-rutig-tunn.png`) hänger på väggen bakom räven, till vänster, så att kritan har väggen till höger för sig själv.
+- **1:45:** badrumsljudet är borta i hela filmen (inget badkar här). I stället en svag rumston utan vatten (`rumston-1`, vol 0,5).
+- **2:59 (rad 20):** tassen bär borsten ur munnen ner till läppen, släpper den och sjunker bakom handfatet; sedan klipp till munnen på *"Blanka tänder!"*. Borsten ligger med huvudet åt höger (`EFTER`) och ligger kvar i rad 20b–24 (förut fanns den på två ställen i 0,45 s och saknades i 20b).
+
+## Omgång 9 (2026-11-30): slutrendering, intro, outro och mjukare rörelser
+
+- **Film:** `film/satt-ihop.sh` → `film/avsnitt-055.mp4`: introt *Djuren hittar på!* (3,3 s), scenen i 1080p30 och prenumerera-kortet (6,7 s). Filmtid = scentid + 3,3 s.
+- **Mjukare rörelser** (*"make animal rigs more smooth where you can"*), bara i scenkoden, riggen är orörd: `lage()` tar ett kort vägt medel av ansikte och pose runt varje bildruta (`mjukDel`, bara inom samma bild, så att orden och klippen ligger kvar), blicken går 0,08 s före, öronen och svansen följer efter kroppen i fas (inga fjädrar, inget släp i armarna), förra radens rörelse fortsätter under övergången till nästa rad, vikten flyttas sakta och svansen vilar aldrig helt. Gångens steg följer sträckan. Byter armen till eller från borstposen i ett klipp sveper den inte längre ett varv efter klippet.
+- **Rad 9:** blicken glider mellan de tre borstarna. **Rad 16:** tassen tar borsten på läppen och bär upp den till munnen (rad 20 baklänges); förut svävade den dit och snurrade ett halvt varv framför ansiktet. Borsten ligger med huvudet åt höger där, åt vänster i närbilden i rad 15 (klippet ligger emellan).
