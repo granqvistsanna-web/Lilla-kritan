@@ -13137,9 +13137,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): förhandsvisningen 29/11 – fågelmammans rörelse och bryggan till hej då (4:49).",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1796068972088
  },
  "attgora-065-2": {
   "ep": "065",
@@ -13147,9 +13148,10 @@
   "sec": -1,
   "tags": [],
   "note": "GÖRA (Claude): efter Godkänn: slutrendering, YouTube-text, miniatyr.",
-  "fixed": false,
+  "fixed": true,
   "at": 2,
-  "render": ""
+  "render": "",
+  "fixedAt": 1796068972088
  },
  "attgora-060-1": {
   "ep": "060",
