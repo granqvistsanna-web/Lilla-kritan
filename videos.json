@@ -2327,8 +2327,9 @@
   "duration": 297.3,
   "rendered": "2026-11-30 23:39 (Version 4, 4:57: rot, soluppgång och uppvaknande, räkna 1-2-3, morötterna, zoom på mullvaden, inga ögon)",
   "file": "avsnitt/068-musen-och-moroten-i-boken/film/forhandsvisning-068.mp4",
-  "status": "granska",
-  "name": "Musen och moroten i boken"
+  "status": "klar",
+  "name": "Musen och moroten i boken",
+  "approved": 1796078439275
  },
  "mix-6": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/mix-6-1130-2210.mp4",
