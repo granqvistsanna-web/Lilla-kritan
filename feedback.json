@@ -15147,5 +15147,45 @@
   "at": 1796029085658,
   "render": "2026-11-30 08:30 (Dina ändringar 29/11 + QA 29/11 sammanslagna: halsduken står hela tiden, lugnare regn fritt runt rävens huvud, ansats och visa före säg. Scenen utan prenumerera, 5:08)",
   "fixedAt": 1796056909879
+ },
+ "hwl94tnlpfmx3jofv8": {
+  "ep": "061",
+  "time": "2:29",
+  "sec": 149,
+  "tags": [],
+  "note": "weird overlap of spade and water",
+  "fixed": false,
+  "at": 1796059878740,
+  "render": "2026-11-30 17:50 (förhandsvisning: ny spade, nya repliker, nya nyfikna ljud, munnen följer ljudet, vågor)"
+ },
+ "gu276l5v3qmx3jp609": {
+  "ep": "061",
+  "time": "3:25",
+  "sec": 205,
+  "tags": [],
+  "note": "polish feet in pöl",
+  "fixed": false,
+  "at": 1796059912617,
+  "render": "2026-11-30 17:50 (förhandsvisning: ny spade, nya repliker, nya nyfikna ljud, munnen följer ljudet, vågor)"
+ },
+ "fnhubxu5xhmx3jpicf": {
+  "ep": "061",
+  "time": "0:56",
+  "sec": 56,
+  "tags": [],
+  "note": "polish ears",
+  "fixed": false,
+  "at": 1796059928607,
+  "render": "2026-11-30 17:50 (förhandsvisning: ny spade, nya repliker, nya nyfikna ljud, munnen följer ljudet, vågor)"
+ },
+ "eb9fsyirc4mx3jq6rk": {
+  "ep": "061",
+  "time": "1:20",
+  "sec": 80,
+  "tags": [],
+  "note": "oops a abrupt cut here",
+  "fixed": false,
+  "at": 1796059960256,
+  "render": "2026-11-30 17:50 (förhandsvisning: ny spade, nya repliker, nya nyfikna ljud, munnen följer ljudet, vågor)"
  }
 }
