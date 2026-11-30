@@ -9,9 +9,9 @@ import { skapaPulkabacke } from '../kod/pulkabacke.js';
 export { backeY } from '../kod/pulkabacke.js';
 
 export const MUGGH = 0.062;   // muggen ryms mellan vantarna framför bröstet
-export const FH = 0.34, TR = { x: 0.72, z: 0.10, h: 0.66 };
+export const FH = 0.34, TR = { x: 0.754, z: 0.10, h: 0.78 };
 // Pallen står nära trädets djup, så att tassen når vanten från det övre steget (kontakten mäts i boken.js).
-export const PALLX = 0.3535, PALLZ = 0.17, PALLSTEG = [[-0.058, 0.075], [0.049, 0.137]];
+export const PALLX = 0.3365, PALLZ = 0.17, PALLSTEG = [[-0.0783, 0.1013], [0.0662, 0.185]];
 export const PLATS = { start: [-1.35, 0.30], stopp: [-0.08, 0.35], trad: [0.42, 0.20], steg1: [0.2955, 0.20], steg2: [0.4025, 0.20] };
 export const SRC = {
   pulka: '/assets/rekvisita/pulka/cut/pulka-utan-snore.png',
@@ -51,7 +51,8 @@ export async function byggUppslaget(scen) {
   const winterSky=frost(himmel),wx=winterSky.getContext('2d');wx.globalCompositeOperation='source-atop';wx.globalAlpha=0.35;wx.fillStyle='#F2F6FA';wx.fillRect(0,0,winterSky.width,winterSky.height);
   pa(bredare(tex(trim(winterSky)),1.8),2.40,0,1.21,0.004,4.6);
   const MOLN = [[moln1, 0.20, -0.62, 0.92], [moln2, 0.15, 0.72, 0.92]].map(([i, h, x, y], n) => ({ m: pa(tex(trim(i)), h, x, y, 0.016 + n * 0.008), x, n }));
-  platt(tex(stig(mark('#F7F9FC', '#FFFFFF', '#DCE6F2'))), 3.9, 0, 0.03, 2.26, SIDA + 0.0004);
+  const MARKEN = platt(tex(stig(mark('#F7F9FC', '#FFFFFF', '#DCE6F2'))), 3.9, 0, 0.03, 2.26, SIDA + 0.0004);
+  Object.assign(MARKEN.material,{polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});   // stigen flimrade mot boksidan (Sanna 30/11); skuggorna ligger på −2
   const TRAD = kort(tex(kaltTrad({ sno: 1 })), TR.h, TR.x, TR.z);
   TRAD.m.receiveShadow = false;
 
@@ -68,7 +69,7 @@ export async function byggUppslaget(scen) {
   const SOLEN=pa(tex(trim(sunC)),0.24,0.06,0.82,0.012); // högt på himlen, fri från molnen (Sanna 30/11)
   const PULKA = kort(tex(trim(pulkaI)),0.105,-1.06,0.35),pr=ruta(pulkaI),ps=PULKA.h/pr.h;
   const SITS={x:(421-(pr.ox+pr.w/2))*ps,y:(pr.oy+pr.h-243)*ps};
-  const PALL = kort(tex(trim(pallI)),0.15,PALLX,PALLZ);
+  const PALL = kort(tex(trim(pallI)),0.2025,PALLX,PALLZ);
   const CH = duk(muggI.width,muggI.height), cx=CH.getContext('2d'); cx.drawImage(muggI,0,0);
   cx.fillStyle='#76513D'; cx.beginPath(); cx.ellipse(304,78,249,33,0,0,Math.PI*2); cx.fill();
   cx.strokeStyle='#AE7A52'; cx.lineWidth=7; cx.beginPath(); cx.ellipse(304,78,222,22,0.02,0.1,2.8); cx.stroke();
@@ -92,16 +93,16 @@ export async function byggUppslaget(scen) {
   // Nära vyer: punkten (x, y, z) i bildens mitt, d meter från kameran.
   const nara=(x,y,d,z=0.37,vx=0.03)=>()=>[v3(x+vx*d,y+0.16*d,z+d),v3(x,y,z),30];
   const VY = {
-    kanin1:nara(-1.17,0.70,0.95,0.37,-0.26), pulka:nara(-1.05,0.69,1.15,0.37,-0.26), krona:nara(-1.00,0.69,0.95,0.37,-0.18), bana:nara(0.22,0.33,1.30,0.30), nara1:nara(0.25,0.26,0.85),
-    fagel:()=>{const f=fagelPlats();return nara(f.x,f.y+0.05,0.70,f.z)();}, strack:nara(0.44,0.27,1.00,0.20), pallnara:nara(0.44,0.36,1.00,0.20),
-    nosa:nara(0.42,0.43,0.66,0.20), vantar:nara(0.17,0.26,0.80), klunk:nara(-0.04,0.33,0.62), matfagel:nara(0.13,0.23,1.00), hejdanara:nara(0.08,0.27,0.82),
+    kulle:nara(-1.36,0.60,1.45,0.37,-0.16), rita1:nara(-1.10,0.72,1.15,0.37,-0.28), kanin1:nara(-1.36,0.70,0.95,0.37,-0.30), pulka:nara(-1.05,0.69,1.15,0.37,-0.26), krona:nara(-1.00,0.69,0.95,0.37,-0.18), bana:nara(0.22,0.33,1.30,0.30), nara1:nara(0.25,0.26,0.85),
+    fagel:()=>{const f=fagelPlats();return nara(f.x,f.y+0.05,0.70,f.z)();}, strack:nara(0.44,0.31,1.05,0.20), pallnara:nara(0.40,0.40,1.05,0.20),
+    nosa:nara(0.44,0.49,0.74,0.20), vantar:nara(0.17,0.26,0.80), klunk:nara(-0.04,0.33,0.62), mugg:nara(-0.03,0.27,0.74), matfagel:nara(0.13,0.23,1.00), hejdanara:nara(0.08,0.27,0.82),
     in:()=>[v3(0.03,0.95,2.36),v3(0,0.36,-0.1),34],
     uppslag:()=>[v3(0.06,0.78,2.10),v3(0.03,0.42,-0.05),34],
     start:()=>[v3(-1.18,0.74,1.88),v3(-0.82,0.51,0.30),33],
     ak:()=>[v3(-0.60,0.74,2.10),v3(-0.43,0.46,0.27),35],
-    trad:()=>[v3(0.54,0.70,1.58),v3(0.50,0.33,0.10),31],
-    vante:nara(0.60,0.42,0.62,0.116), tradnara:nara(0.68,0.45,0.85,0.10),
-    pall:()=>[v3(0.45,0.79,1.40),v3(0.43,0.32,0.25),34],
+    trad:()=>[v3(0.54,0.74,1.66),v3(0.50,0.38,0.10),31],
+    vante:nara(0.60,0.47,0.66,0.116), tradnara:nara(0.70,0.50,0.95,0.10), kritahej:nara(0.08,0.34,1.05),
+    pall:()=>[v3(0.42,0.82,1.46),v3(0.40,0.36,0.25),34],
     fika:()=>[v3(-0.01,0.60,1.11),v3(-0.04,0.27,0.35),32],
     mat:()=>[v3(0.18,0.69,1.49),v3(0.14,0.27,0.33),34],
     hejda:()=>[v3(-0.03,0.60,1.12),v3(-0.04,0.29,0.35),32],

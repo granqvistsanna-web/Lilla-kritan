@@ -337,9 +337,9 @@ export const ROST = [
     "En fikapaus med sällskap."
   ],
   [
-    "68-dags-att-saga-hej-da",
-    1.5713,
-    "Det är dags att säga hej då."
+    "68-vilken-rolig-vinterdag",
+    4.3814,
+    "Vilken rolig vinterdag! Men nu får vi säga hej då."
   ],
   [
     "69-hej-da-fageln",

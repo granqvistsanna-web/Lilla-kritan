@@ -5,8 +5,8 @@ export const XLEFT=-1.92,XV=-1.38,X0=-1.09,X1=0.03,Z=0.35,DJUP=0.32,H=0.45,BUMP_
 const ease=u=>(u=Math.max(0,Math.min(1,u)),u*u*(3-2*u));
 export function backeY(x){
   const base=x<XV?H*ease((x-XLEFT)/(XV-XLEFT)):x<X0?H:H*(1-ease((x-X0)/(XFOT-X0)));
-  const b=Math.max(0,1-Math.abs((x-BUMP_X)/0.10));
-  return base+0.008*(0.5-0.5*Math.cos(Math.PI*b));
+  const b=Math.max(0,1-Math.abs((x-BUMP_X)/0.09));
+  return base+0.035*(0.5-0.5*Math.cos(Math.PI*b));
 }
 
 // Pulkan är stel: medarna (BAK…FRAM från kortets mitt, uppmätta i bilden) vilar på ytan, och ingen del av dem går under den.

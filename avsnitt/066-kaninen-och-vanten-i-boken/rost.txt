@@ -65,7 +65,7 @@
 65-fikapaus-med-sallskap  [softly] En fikapaus med sällskap.
 66-fagelmat  [curious] Titta! Kritan ritar lite fågelmat.
 67-fikapaus-med-sallskap-igen  [softly] En fikapaus med sällskap.
-68-dags-att-saga-hej-da  [warmly] Det är dags att säga hej då.
+68-vilken-rolig-vinterdag  [warmly] Vilken rolig vinterdag! Men nu får vi säga hej då.
 69-hej-da-fageln  [warmly] Hej då, lilla fågeln.
 70-hej-da-tradet  [warmly] Hej då, trädet.
 71-hej-da-kritan  [softly] Hej då, kritan. Tack för hjälpen.

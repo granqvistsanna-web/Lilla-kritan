@@ -65,7 +65,7 @@
 65-fikapaus-med-sallskap  2.0493 s
 66-fagelmat  2.7498 s
 67-fikapaus-med-sallskap-igen  2.0419 s
-68-dags-att-saga-hej-da  1.5713 s
+68-vilken-rolig-vinterdag  4.3814 s
 69-hej-da-fageln  1.4578 s
 70-hej-da-tradet  1.2648 s
 71-hej-da-kritan  2.2277 s
@@ -74,4 +74,4 @@
 74-stanger-boken  1.2675 s
 75-vi-ses-snart  2.0215 s
 
-Summa röstfiler: 138.293 s
+Summa röstfiler: 141.103 s
