@@ -14427,8 +14427,9 @@
   "sec": 7,
   "tags": [],
   "note": "look at summer intro and make more similar with camera zoom and bird flying",
-  "fixed": false,
+  "fixed": true,
   "at": 1796023910637,
-  "render": "2026-11-30 08:15 (QA 29/11: snögubben, frosten och vyerna rättade, ansats och pauser, kameraåkningar i stället för klipp. Scenen utan prenumerera, 4:51)"
+  "render": "2026-11-30 08:15 (QA 29/11: snögubben, frosten och vyerna rättade, ansats och pauser, kameraåkningar i stället för klipp. Scenen utan prenumerera, 4:51)",
+  "fixedAt": 1796026655717
  }
 }
