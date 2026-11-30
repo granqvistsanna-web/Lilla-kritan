@@ -1,0 +1,15 @@
+{
+  "orsak": "Automatisk delning kapade hmm och lade dess slut i p-vem. Ny gräns 12,48 s i pausen 12,26–12,69 s.",
+  "klipp": [
+    {
+      "id": "p-hmm",
+      "fran": 11.42,
+      "till": 12.48
+    },
+    {
+      "id": "p-vem",
+      "fran": 12.48,
+      "till": 13.43
+    }
+  ]
+}

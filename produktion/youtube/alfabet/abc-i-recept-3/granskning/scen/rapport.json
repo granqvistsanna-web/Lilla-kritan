@@ -1,0 +1,689 @@
+{
+  "langd": 266.1397265521138,
+  "tider": {
+    "igelkott": 26.916358276643994,
+    "potta": 64.18341043083898,
+    "is": 94.47712925170059,
+    "tass": 106.82216326530602,
+    "igloo": 124.31770068027198,
+    "gomd": 145.41985487528333,
+    "kika": 152.77652154195,
+    "lek": 157.42493424036272,
+    "disco": 225.6065215419501
+  },
+  "status": {
+    "formklipp": true,
+    "rostklipp": 68
+  },
+  "oschemalagda": [],
+  "taloverlapp": [],
+  "saknadeFiler": [],
+  "sidfel": [],
+  "varningar": [],
+  "bilder": [
+    [
+      "intro",
+      9
+    ],
+    [
+      "igelkott-skiss",
+      25.916358276643994
+    ],
+    [
+      "igelkotten",
+      28.916358276643994
+    ],
+    [
+      "pottan",
+      65.18341043083898
+    ],
+    [
+      "isen",
+      96.47712925170059
+    ],
+    [
+      "tass",
+      106.82216326530602
+    ],
+    [
+      "igloo-skiss",
+      122.31770068027198
+    ],
+    [
+      "igloon",
+      126.31770068027198
+    ],
+    [
+      "gomd",
+      146.41985487528333
+    ],
+    [
+      "tittut",
+      153.77652154195
+    ],
+    [
+      "lek",
+      167.42493424036272
+    ],
+    [
+      "mur",
+      201.6065215419501
+    ],
+    [
+      "disco",
+      233.6065215419501
+    ],
+    [
+      "pyramid",
+      241.6065215419501
+    ],
+    [
+      "slut",
+      263.1397265521138
+    ]
+  ],
+  "repliker": [
+    {
+      "t": 1.3,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-hej-hej-kort.m4a",
+      "vol": 2.5,
+      "tal": "Hej hej!",
+      "id": "p-hej-hej-kort"
+    },
+    {
+      "t": 2.4849433106575964,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-kritan-ritar.m4a",
+      "vol": 2.5,
+      "tal": "Titta! Kritan ritar en bokstav.",
+      "id": "p-kritan-ritar"
+    },
+    {
+      "t": 6.034943310657597,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-bokstaven-i.m4a",
+      "vol": 2.5,
+      "tal": "Bokstaven I!",
+      "id": "p-bokstaven-i"
+    },
+    {
+      "t": 8.429342403628118,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/x-glad.m4a",
+      "vol": 2.5,
+      "tal": "I!",
+      "id": "x-glad"
+    },
+    {
+      "t": 9.313197278911565,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-hej-i.m4a",
+      "vol": 2.5,
+      "tal": "Hej på dig, I!",
+      "id": "n-hej-i"
+    },
+    {
+      "t": 10.689387755102041,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/x-halsar.m4a",
+      "vol": 2.5,
+      "tal": "I-i!",
+      "id": "x-halsar"
+    },
+    {
+      "t": 11.800521541950115,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-ska-vi-leka.m4a",
+      "vol": 2.5,
+      "tal": "Ska vi leka tillsammans, I?",
+      "id": "n-ska-vi-leka"
+    },
+    {
+      "t": 13.615555555555558,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/x-ja.m4a",
+      "vol": 2.5,
+      "tal": "I! I!",
+      "id": "x-ja"
+    },
+    {
+      "t": 15.052743764172337,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-ja-vad-kul.m4a",
+      "vol": 2.5,
+      "tal": "Ja! Då börjar vi!",
+      "id": "n-ja-vad-kul"
+    },
+    {
+      "t": 17.304693877551024,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-vad-ritar-nu.m4a",
+      "vol": 2.5,
+      "tal": "Vad ritar kritan nu?",
+      "id": "n-vad-ritar-nu"
+    },
+    {
+      "t": 19.622358276643997,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-hmm.m4a",
+      "vol": 2.5,
+      "tal": "Hmm …",
+      "id": "p-hmm"
+    },
+    {
+      "t": 20.720158730158733,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-vem.m4a",
+      "vol": 2.5,
+      "tal": "Vem är det?",
+      "id": "p-vem"
+    },
+    {
+      "t": 26.916358276643994,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-igelkott.m4a",
+      "vol": 2.5,
+      "tal": "En igelkott!",
+      "id": "p-igelkott"
+    },
+    {
+      "t": 29.76635827664399,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-i-i-igelkott.m4a",
+      "vol": 2.5,
+      "tal": "I, i, igelkott!",
+      "id": "p-i-i-igelkott"
+    },
+    {
+      "t": 33.54819501133787,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/x-ja.m4a",
+      "vol": 2.5,
+      "tal": "I! I!",
+      "id": "x-ja"
+    },
+    {
+      "t": 35.73538321995465,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-igelkott-i.m4a",
+      "vol": 2.5,
+      "tal": "Igelkott börjar på I!",
+      "id": "p-igelkott-i"
+    },
+    {
+      "t": 39.62615419501133,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-hej-igelkotten.m4a",
+      "vol": 2.5,
+      "tal": "Hej hej, igelkotten!",
+      "id": "n-hej-igelkotten"
+    },
+    {
+      "t": 41.89429478458049,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-vill-bygga.m4a",
+      "vol": 2.5,
+      "tal": "Igelkotten vill bygga en koja.",
+      "id": "n-vill-bygga"
+    },
+    {
+      "t": 44.117424036281164,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-gomma-sig.m4a",
+      "vol": 2.5,
+      "tal": "En liten koja att gömma sig bakom.",
+      "id": "n-gomma-sig"
+    },
+    {
+      "t": 46.952480725623566,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-rita-koja.m4a",
+      "vol": 2.5,
+      "tal": "Kritan, kan du hjälpa igelkotten?",
+      "id": "n-rita-koja"
+    },
+    {
+      "t": 49.962253968253954,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-vad-sa-du.m4a",
+      "vol": 2.5,
+      "tal": "Vad säger du, igelkotten?",
+      "id": "n-vad-sa-du"
+    },
+    {
+      "t": 51.64300226757368,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-maste-i.m4a",
+      "vol": 2.5,
+      "tal": "Ska det börja på I?",
+      "id": "n-maste-i"
+    },
+    {
+      "t": 54.01429478458048,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-kan-du-kritan.m4a",
+      "vol": 2.5,
+      "tal": "Kan du ordna det, kritan?",
+      "id": "n-kan-du-kritan"
+    },
+    {
+      "t": 57.183410430838975,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-hmm.m4a",
+      "vol": 2.5,
+      "tal": "Hmm …",
+      "id": "p-hmm"
+    },
+    {
+      "t": 58.61541043083898,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-vad-blir.m4a",
+      "vol": 2.5,
+      "tal": "Vad blir det?",
+      "id": "p-vad-blir"
+    },
+    {
+      "t": 64.18341043083898,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-potta.m4a",
+      "vol": 2.5,
+      "tal": "Potta?",
+      "id": "p-potta"
+    },
+    {
+      "t": 65.11114285714282,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-en-potta.m4a",
+      "vol": 2.5,
+      "tal": "Men titta! En potta!",
+      "id": "p-en-potta"
+    },
+    {
+      "t": 67.7577414965986,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/x-undrar.m4a",
+      "vol": 2.5,
+      "tal": "I?",
+      "id": "x-undrar"
+    },
+    {
+      "t": 68.49254875283442,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/x-nej.m4a",
+      "vol": 2.5,
+      "tal": "I-i.",
+      "id": "x-nej"
+    },
+    {
+      "t": 72.40123356009065,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-busiga.m4a",
+      "vol": 2.5,
+      "tal": "Ha ha! Busiga kritan!",
+      "id": "n-busiga"
+    },
+    {
+      "t": 75.11198185941036,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-ingen-koja.m4a",
+      "vol": 2.5,
+      "tal": "Pottan är ju ingen koja!",
+      "id": "n-ingen-koja"
+    },
+    {
+      "t": 77.0219591836734,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-potta-inte.m4a",
+      "vol": 2.5,
+      "tal": "Potta börjar inte på I.",
+      "id": "p-potta-inte"
+    },
+    {
+      "t": 79.54758276643985,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-hej-da-pottan.m4a",
+      "vol": 2.5,
+      "tal": "Hej då, pottan!",
+      "id": "p-hej-da-pottan"
+    },
+    {
+      "t": 81.84758276643986,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-engang.m4a",
+      "vol": 2.5,
+      "tal": "Vi provar igen!",
+      "id": "p-engang"
+    },
+    {
+      "t": 83.07667573696139,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-nagot-pa-i.m4a",
+      "vol": 2.5,
+      "tal": "Något på I att bygga med, tack!",
+      "id": "n-nagot-pa-i"
+    },
+    {
+      "t": 86.3971292517006,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-hmm.m4a",
+      "vol": 2.5,
+      "tal": "Hmm …",
+      "id": "p-hmm"
+    },
+    {
+      "t": 87.49492970521536,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-vad-blir.m4a",
+      "vol": 2.5,
+      "tal": "Vad blir det?",
+      "id": "p-vad-blir"
+    },
+    {
+      "t": 94.47712925170059,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-is.m4a",
+      "vol": 2.5,
+      "tal": "Is!",
+      "id": "p-is"
+    },
+    {
+      "t": 96.72712925170059,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-i-i-is.m4a",
+      "vol": 2.5,
+      "tal": "I, i, is!",
+      "id": "p-i-i-is"
+    },
+    {
+      "t": 99.93828571428561,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/x-ja.m4a",
+      "vol": 2.5,
+      "tal": "I! I!",
+      "id": "x-ja"
+    },
+    {
+      "t": 102.12547392290239,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-ocksa-is.m4a",
+      "vol": 2.5,
+      "tal": "Is börjar också på I!",
+      "id": "p-ocksa-is"
+    },
+    {
+      "t": 107.02216326530602,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-isen-kall.m4a",
+      "vol": 2.5,
+      "tal": "Isen är kall.",
+      "id": "n-isen-kall"
+    },
+    {
+      "t": 108.56499773242619,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-bygga-av-is.m4a",
+      "vol": 2.5,
+      "tal": "Kan man bygga en koja av is?",
+      "id": "n-bygga-av-is"
+    },
+    {
+      "t": 112.53667573696136,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-rita-av-is.m4a",
+      "vol": 2.5,
+      "tal": "Kritan, rita en koja av is!",
+      "id": "n-rita-av-is"
+    },
+    {
+      "t": 116.30570068027201,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-hmm.m4a",
+      "vol": 2.5,
+      "tal": "Hmm …",
+      "id": "p-hmm"
+    },
+    {
+      "t": 117.44010068027201,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-vad-blir.m4a",
+      "vol": 2.5,
+      "tal": "Vad blir det?",
+      "id": "p-vad-blir"
+    },
+    {
+      "t": 124.31770068027198,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-igloo.m4a",
+      "vol": 2.5,
+      "tal": "En igloo!",
+      "id": "p-igloo"
+    },
+    {
+      "t": 126.66770068027199,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-i-i-igloo.m4a",
+      "vol": 2.5,
+      "tal": "I, i, igloo!",
+      "id": "p-i-i-igloo"
+    },
+    {
+      "t": 130.03223582766427,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/x-ja.m4a",
+      "vol": 2.5,
+      "tal": "I! I!",
+      "id": "x-ja"
+    },
+    {
+      "t": 132.21942403628103,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-ocksa-igloo.m4a",
+      "vol": 2.5,
+      "tal": "Igloo börjar också på I!",
+      "id": "p-ocksa-igloo"
+    },
+    {
+      "t": 135.1616916099772,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-hus-av-is.m4a",
+      "vol": 2.5,
+      "tal": "Ett litet hus av is!",
+      "id": "n-hus-av-is"
+    },
+    {
+      "t": 137.10645351473912,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-varsagod.m4a",
+      "vol": 2.5,
+      "tal": "Varsågod, igelkotten!",
+      "id": "n-varsagod"
+    },
+    {
+      "t": 138.82980952380942,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-saga-tack.m4a",
+      "vol": 2.5,
+      "tal": "Ska vi säga tack?",
+      "id": "n-saga-tack"
+    },
+    {
+      "t": 140.5469297052153,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-tack.m4a",
+      "vol": 2.5,
+      "tal": "Tack, kritan!",
+      "id": "n-tack"
+    },
+    {
+      "t": 142.91985487528333,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-gommer-sig.m4a",
+      "vol": 2.5,
+      "tal": "Nu gömmer sig igelkotten.",
+      "id": "n-gommer-sig"
+    },
+    {
+      "t": 145.91985487528333,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-var-ar-bakom.m4a",
+      "vol": 2.5,
+      "tal": "Var är igelkotten?",
+      "id": "n-var-ar-bakom"
+    },
+    {
+      "t": 153.17652154195,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-tittut.m4a",
+      "vol": 2.5,
+      "tal": "Tittut! Där är igelkotten!",
+      "id": "n-tittut"
+    },
+    {
+      "t": 157.42493424036272,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-nuleker.m4a",
+      "vol": 2.5,
+      "tal": "Nu leker vi med klossarna!",
+      "id": "p-nuleker"
+    },
+    {
+      "t": 161.9037777777777,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-titta-noga-1.m4a",
+      "vol": 2.5,
+      "tal": "Titta noga på igelkotten.",
+      "id": "n-titta-noga-1"
+    },
+    {
+      "t": 172.69994557823122,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-var-ar-igelkotten.m4a",
+      "vol": 2.5,
+      "tal": "Var är igelkotten nu?",
+      "id": "n-var-ar-igelkotten"
+    },
+    {
+      "t": 177.82035374149652,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-dar-ar-den.m4a",
+      "vol": 2.5,
+      "tal": "Där är igelkotten!",
+      "id": "n-dar-ar-den"
+    },
+    {
+      "t": 187.3411473922902,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-entill.m4a",
+      "vol": 2.5,
+      "tal": "Här kommer en kloss till!",
+      "id": "p-entill"
+    },
+    {
+      "t": 189.28082993197273,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-igelkott.m4a",
+      "vol": 2.5,
+      "tal": "En igelkott!",
+      "id": "p-igelkott"
+    },
+    {
+      "t": 191.44652154195006,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-is.m4a",
+      "vol": 2.5,
+      "tal": "Is!",
+      "id": "p-is"
+    },
+    {
+      "t": 193.03681632653056,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-igloo.m4a",
+      "vol": 2.5,
+      "tal": "En igloo!",
+      "id": "p-igloo"
+    },
+    {
+      "t": 194.92640816326525,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-potta.m4a",
+      "vol": 2.5,
+      "tal": "Potta?",
+      "id": "p-potta"
+    },
+    {
+      "t": 196.4541405895691,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-vilken.m4a",
+      "vol": 2.5,
+      "tal": "Vilken kloss ska bort?",
+      "id": "p-vilken"
+    },
+    {
+      "t": 198.15300680272105,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-inte-i.m4a",
+      "vol": 2.5,
+      "tal": "Vilken börjar inte på I?",
+      "id": "p-inte-i"
+    },
+    {
+      "t": 203.37806349206346,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-en-potta.m4a",
+      "vol": 2.5,
+      "tal": "Men titta! En potta!",
+      "id": "p-en-potta"
+    },
+    {
+      "t": 206.02466213151922,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/x-nej.m4a",
+      "vol": 2.5,
+      "tal": "I-i.",
+      "id": "x-nej"
+    },
+    {
+      "t": 207.83334693877546,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-potta-inte.m4a",
+      "vol": 2.5,
+      "tal": "Potta börjar inte på I.",
+      "id": "p-potta-inte"
+    },
+    {
+      "t": 212.25897052154193,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-hej-da-pottan.m4a",
+      "vol": 2.5,
+      "tal": "Hej då, pottan!",
+      "id": "p-hej-da-pottan"
+    },
+    {
+      "t": 219.3165215419501,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-tre-pa-i.m4a",
+      "vol": 2.5,
+      "tal": "Igelkott, is, igloo.",
+      "id": "n-tre-pa-i"
+    },
+    {
+      "t": 221.97602267573694,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-alla-i.m4a",
+      "vol": 2.5,
+      "tal": "Alla tre börjar på I!",
+      "id": "p-alla-i"
+    },
+    {
+      "t": 224.3657505668934,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-nu-dansar.m4a",
+      "vol": 2.5,
+      "tal": "Nu blir det dans!",
+      "id": "p-nu-dansar"
+    },
+    {
+      "t": 226.92665372293635,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-igelkotten-dansar.m4a",
+      "vol": 2.5,
+      "tal": "Igelkotten dansar!",
+      "id": "n-igelkotten-dansar"
+    },
+    {
+      "t": 230.47698417540204,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-isen-snurrar.m4a",
+      "vol": 2.5,
+      "tal": "Isens kloss snurrar!",
+      "id": "n-isen-snurrar"
+    },
+    {
+      "t": 232.91724853737458,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-igloon-snurrar.m4a",
+      "vol": 2.5,
+      "tal": "Och igloons kloss snurrar!",
+      "id": "n-igloon-snurrar"
+    },
+    {
+      "t": 244.50850425674417,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-allt-for-idag.m4a",
+      "vol": 2.5,
+      "tal": "Nu är vi klara för i dag.",
+      "id": "n-allt-for-idag"
+    },
+    {
+      "t": 246.4776652544766,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-slut-igelkott.m4a",
+      "vol": 2.5,
+      "tal": "Igelkott!",
+      "id": "n-slut-igelkott"
+    },
+    {
+      "t": 247.87961536785525,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-slut-is.m4a",
+      "vol": 2.5,
+      "tal": "Is!",
+      "id": "n-slut-is"
+    },
+    {
+      "t": 248.94975142227702,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-slut-igloo.m4a",
+      "vol": 2.5,
+      "tal": "Igloo!",
+      "id": "n-slut-igloo"
+    },
+    {
+      "t": 251.99353827034957,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/x-ja.m4a",
+      "vol": 2.5,
+      "tal": "I! I!",
+      "id": "x-ja"
+    },
+    {
+      "t": 254.63072647896635,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/n-tack-slut.m4a",
+      "vol": 2.5,
+      "tal": "Tack för att du lekte med I!",
+      "id": "n-tack-slut"
+    },
+    {
+      "t": 256.61748384858083,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/p-hej-da-slut.m4a",
+      "vol": 2.5,
+      "tal": "Hej då! Vi ses!",
+      "id": "p-hej-da-slut"
+    },
+    {
+      "t": 257.0674838485808,
+      "fil": "assets/ljud/roster/alfabet/abc-i-recept-3/x-halsar.m4a",
+      "vol": 2.5,
+      "tal": "I-i!",
+      "id": "x-halsar"
+    }
+  ]
+}

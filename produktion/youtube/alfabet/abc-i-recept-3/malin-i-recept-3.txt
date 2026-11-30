@@ -1,0 +1,60 @@
+p-hej-hej-kort  [warm] Hej hej!
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-i  [happy] Bokstaven I!
+n-hej-i  [warm] Hej på dig, I!
+n-ska-vi-leka  [curious] Ska vi leka tillsammans, I?
+n-ja-vad-kul  [happy] Ja! Då börjar vi!
+n-vad-ritar-nu  [curious] Vad ritar kritan nu?
+p-hmm  [curious] Hmm …
+p-vem  [curious] Vem är det?
+p-igelkott  [happy] En igelkott!
+p-igelkott-i  [warm] Igelkott börjar på I!
+n-hej-igelkotten  [warm] Hej hej, igelkotten!
+n-vill-bygga  [warm] Igelkotten vill bygga en koja.
+n-gomma-sig  [warm] En liten koja att gömma sig bakom.
+n-rita-koja  [playful] Kritan, kan du hjälpa igelkotten?
+n-vad-sa-du  [curious] Vad säger du, igelkotten?
+n-maste-i  [curious] Ska det börja på I?
+n-kan-du-kritan  [playful] Kan du ordna det, kritan?
+p-potta  [curious] Potta?
+p-en-potta  [surprised] Men titta! En potta!
+n-busiga  [laughs] Ha ha! Busiga kritan!
+n-ingen-koja  [playful] Pottan är ju ingen koja!
+p-potta-inte  [warm] Potta börjar inte på I.
+p-hej-da-pottan  [warm] Hej då, pottan!
+p-engang  [happy] Vi provar igen!
+n-nagot-pa-i  [playful] Något på I att bygga med, tack!
+p-vad-blir  [curious] Vad blir det?
+p-is  [happy] Is!
+p-ocksa-is  [warm] Is börjar också på I!
+n-isen-kall  [warm] Isen är kall.
+n-bygga-av-is  [curious] Kan man bygga en koja av is?
+n-rita-av-is  [playful] Kritan, rita en koja av is!
+p-igloo  [happy] En igloo!
+p-ocksa-igloo  [warm] Igloo börjar också på I!
+n-hus-av-is  [warm] Ett litet hus av is!
+n-varsagod  [warm] Varsågod, igelkotten!
+n-saga-tack  [warm] Ska vi säga tack?
+n-tack  [happy] Tack, kritan!
+n-gommer-sig  [warm] Nu gömmer sig igelkotten.
+n-var-ar-bakom  [curious] Var är igelkotten?
+n-tittut  [happy] Tittut! Där är igelkotten!
+p-nuleker  [happy] Nu leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på igelkotten.
+n-var-ar-igelkotten  [curious] Var är igelkotten nu?
+n-dar-ar-den  [happy] Där är igelkotten!
+p-entill  [curious] Här kommer en kloss till!
+p-vilken  [curious] Vilken kloss ska bort?
+p-inte-i  [curious] Vilken börjar inte på I?
+n-tre-pa-i  [warm] Igelkott, is, igloo.
+p-alla-i  [happy] Alla tre börjar på I!
+p-nu-dansar  [happy] Nu blir det dans!
+n-igelkotten-dansar  [happy] Igelkotten dansar!
+n-isen-snurrar  [playful] Isens kloss snurrar!
+n-igloon-snurrar  [playful] Och igloons kloss snurrar!
+n-allt-for-idag  [warm] Nu är vi klara för i dag.
+n-slut-igelkott  [happy] Igelkott!
+n-slut-is  [happy] Is!
+n-slut-igloo  [happy] Igloo!
+n-tack-slut  [warm] Tack för att du lekte med I!
+p-hej-da-slut  [warm] Hej då! Vi ses!

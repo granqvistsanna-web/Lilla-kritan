@@ -1,0 +1,18 @@
+{
+  "lufs": -15.0,
+  "true_peak_dbtp": -1.6,
+  "videostrom_oforandrad": true,
+  "aldre": "/Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/alfabet/abc-i-recept-3/aldre/abc-i-recept-3-fore-ljudmix.mp4",
+  "loudnorm": {
+    "input_i": "-21.82",
+    "input_tp": "-4.04",
+    "input_lra": "11.20",
+    "input_thresh": "-32.04",
+    "output_i": "-14.96",
+    "output_tp": "-2.20",
+    "output_lra": "5.60",
+    "output_thresh": "-24.99",
+    "normalization_type": "dynamic",
+    "target_offset": "0.96"
+  }
+}

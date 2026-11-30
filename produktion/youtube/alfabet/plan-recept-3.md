@@ -58,7 +58,7 @@ De nya bokstäverna börjar efter A–E, en i taget i alfabetisk ordning, samma 
 | F | fjärilen `fjarilen-fia` ✅ | | |
 | G | grisen `grisen-greta` ✅, grodan `grodan-gurra` | | |
 | H | hästen `hasten-hulda`, humlan, hunden `hunden-hugo` | | ingen har referensark än; välj en och gör den klar |
-| I | igelkotten `igelkotten-igge` | | inget referensark än |
+| I | igelkotten `igelkotten-igge` | | I-scenen byggd 30/11 på Sannas ”bra, ta bort glöden och bygg filmen”. Igelkott, is, igloo; pottan ritas fel. 68 röstklipp inlagda, godkända bilder med rena formklipp. Browserkontroll och klosskrockar utan fel. Förhandsvisning renderad och filmkontrollerad (4:26), för feedbacksidan som `ABC-i3`; befintlig instrumental disco tills I-sång finns. Se `abc-i-recept-3/`. |
 | J | – | förslag: jordgubben som leksak? | inget vanligt djur på J |
 | K | kaninen ✅, kon ✅, katten, kycklingen | | välj en; kon är redan udda i B |
 | L | lammet ✅, lejonet ✅, leoparden ✅ | | |

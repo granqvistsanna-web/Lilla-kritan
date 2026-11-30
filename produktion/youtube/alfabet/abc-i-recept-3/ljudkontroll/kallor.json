@@ -1,0 +1,44 @@
+[
+  {
+    "rost": "malin",
+    "ursprung": "/Users/sannagranqvist/Downloads/ElevenLabs_2026-11-30T13_54_30_Malin - Professional Swedish Narration_pvc_s50_sim75_v4.mp3",
+    "original": "produktion/ljud-original/roster/abc-i-recept-3/malin-1.mp3",
+    "sha256": "c370308df2a0a23c9bb75dba6da46f9a56fe5e0e8826f37dccee0308c2cf221c",
+    "media": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ],
+      "format": {
+        "duration": "98.351000",
+        "size": "1590553"
+      }
+    }
+  },
+  {
+    "rost": "olivia",
+    "ursprung": "/Users/sannagranqvist/Downloads/ElevenLabs_2026-11-30T13_54_16_Olivia - Bright, Youthful and Engaging_pvc_s50_sim75_v4.mp3",
+    "original": "produktion/ljud-original/roster/abc-i-recept-3/olivia-1.mp3",
+    "sha256": "df0a301b3d151bcc95b772c144dd4603a9177f309cfb66f7da74e52c1a81b6ec",
+    "media": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ],
+      "format": {
+        "duration": "10.919125",
+        "size": "191643"
+      }
+    }
+  }
+]

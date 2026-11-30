@@ -1,0 +1,8 @@
+{
+  "noteringar": [
+    "[Parsed_freezedetect_1 @ 0xc39412a00] lavfi.freezedetect.freeze_start: 23.866667",
+    "[Parsed_freezedetect_1 @ 0xc39412a00] lavfi.freezedetect.freeze_duration: 3.066667",
+    "[Parsed_freezedetect_1 @ 0xc39412a00] lavfi.freezedetect.freeze_end: 26.933333"
+  ],
+  "bedomning": "Endast första teckningens avsiktliga gissningspaus; tittut är inte längre fryst. Inga svarta partier eller långa ljudbortfall."
+}

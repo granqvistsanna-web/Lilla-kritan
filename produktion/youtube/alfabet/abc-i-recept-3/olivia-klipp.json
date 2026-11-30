@@ -1,0 +1,58 @@
+[
+  {
+    "id": "x-glad",
+    "text": "I!",
+    "tagg": "happy",
+    "fil": "/assets/ljud/roster/alfabet/abc-i-recept-3/x-glad.m4a",
+    "langd": 0.583855
+  },
+  {
+    "id": "x-halsar",
+    "text": "I-i!",
+    "tagg": "warm",
+    "fil": "/assets/ljud/roster/alfabet/abc-i-recept-3/x-halsar.m4a",
+    "langd": 0.811134
+  },
+  {
+    "id": "x-ja",
+    "text": "I! I!",
+    "tagg": "happy",
+    "fil": "/assets/ljud/roster/alfabet/abc-i-recept-3/x-ja.m4a",
+    "langd": 1.237188
+  },
+  {
+    "id": "x-nej",
+    "text": "I-i.",
+    "tagg": "gently",
+    "fil": "/assets/ljud/roster/alfabet/abc-i-recept-3/x-nej.m4a",
+    "langd": 1.458685
+  },
+  {
+    "id": "x-undrar",
+    "text": "I?",
+    "tagg": "curious",
+    "fil": "/assets/ljud/roster/alfabet/abc-i-recept-3/x-undrar.m4a",
+    "langd": 0.484807
+  },
+  {
+    "id": "p-i-i-igelkott",
+    "text": "I, i, igelkott!",
+    "tagg": "playful",
+    "fil": "/assets/ljud/roster/alfabet/abc-i-recept-3/p-i-i-igelkott.m4a",
+    "langd": 1.831837
+  },
+  {
+    "id": "p-i-i-is",
+    "text": "I, i, is!",
+    "tagg": "playful",
+    "fil": "/assets/ljud/roster/alfabet/abc-i-recept-3/p-i-i-is.m4a",
+    "langd": 1.261156
+  },
+  {
+    "id": "p-i-i-igloo",
+    "text": "I, i, igloo!",
+    "tagg": "playful",
+    "fil": "/assets/ljud/roster/alfabet/abc-i-recept-3/p-i-i-igloo.m4a",
+    "langd": 1.414535
+  }
+]

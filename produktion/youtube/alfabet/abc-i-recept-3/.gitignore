@@ -1,0 +1,7 @@
+# Lokala render- och analysmellanled. Källor, röstmetadata och rapporter sparas.
+*.log
+/ljudkontroll/*.wav
+/granskning/scen/*.png
+/granskning/scen/*.jpg
+/granskning/tittut-film.png
+/granskning/igelkotten-1.6.png

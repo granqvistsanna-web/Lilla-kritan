@@ -1,0 +1,50 @@
+[
+  {
+    "id": "x-glad",
+    "fran": 0,
+    "till": 0.685,
+    "metod": "pausmitt, ordning enligt manus"
+  },
+  {
+    "id": "x-halsar",
+    "fran": 0.685,
+    "till": 1.689,
+    "metod": "pausmitt, ordning enligt manus"
+  },
+  {
+    "id": "x-ja",
+    "fran": 1.689,
+    "till": 3.089,
+    "metod": "pausmitt, ordning enligt manus"
+  },
+  {
+    "id": "x-nej",
+    "fran": 3.089,
+    "till": 4.847,
+    "metod": "pausmitt, ordning enligt manus"
+  },
+  {
+    "id": "x-undrar",
+    "fran": 4.847,
+    "till": 5.675,
+    "metod": "pausmitt, ordning enligt manus"
+  },
+  {
+    "id": "p-i-i-igelkott",
+    "fran": 5.675,
+    "till": 7.721,
+    "metod": "pausmitt, ordning enligt manus"
+  },
+  {
+    "id": "p-i-i-is",
+    "fran": 7.721,
+    "till": 9.091,
+    "metod": "pausmitt, ordning enligt manus"
+  },
+  {
+    "id": "p-i-i-igloo",
+    "fran": 9.091,
+    "till": 10.919125,
+    "metod": "pausmitt, ordning enligt manus"
+  }
+]

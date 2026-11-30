@@ -1,0 +1,614 @@
+[
+  {
+    "id": "p-hej-hej-kort",
+    "rost": "malin",
+    "langd_s": 0.784943,
+    "topp_fore_dbfs": -2.679,
+    "andring_db": -0.921,
+    "topp_efter_dbfs": -3.593,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "p-kritan-ritar",
+    "rost": "malin",
+    "langd_s": 2.600726,
+    "topp_fore_dbfs": -6.143,
+    "andring_db": 2.543,
+    "topp_efter_dbfs": -3.581,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "p-bokstaven-i",
+    "rost": "malin",
+    "langd_s": 1.294399,
+    "topp_fore_dbfs": -2.241,
+    "andring_db": -1.359,
+    "topp_efter_dbfs": -3.68,
+    "true_peak_dbtp": -3.7
+  },
+  {
+    "id": "n-hej-i",
+    "rost": "malin",
+    "langd_s": 1.12619,
+    "topp_fore_dbfs": -3.7,
+    "andring_db": 0.1,
+    "topp_efter_dbfs": -3.593,
+    "true_peak_dbtp": -3.3
+  },
+  {
+    "id": "n-ska-vi-leka",
+    "rost": "malin",
+    "langd_s": 1.565034,
+    "topp_fore_dbfs": -3.786,
+    "andring_db": 0.186,
+    "topp_efter_dbfs": -3.653,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "n-ja-vad-kul",
+    "rost": "malin",
+    "langd_s": 1.45195,
+    "topp_fore_dbfs": -2.535,
+    "andring_db": -1.065,
+    "topp_efter_dbfs": -3.592,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "n-vad-ritar-nu",
+    "rost": "malin",
+    "langd_s": 1.417664,
+    "topp_fore_dbfs": -8.702,
+    "andring_db": 5.102,
+    "topp_efter_dbfs": -3.665,
+    "true_peak_dbtp": -3.7
+  },
+  {
+    "id": "p-hmm",
+    "rost": "malin",
+    "langd_s": 0.6978,
+    "topp_fore_dbfs": -17.565,
+    "andring_db": 13.965,
+    "topp_efter_dbfs": -3.71,
+    "true_peak_dbtp": -3.7
+  },
+  {
+    "id": "p-vem",
+    "rost": "malin",
+    "langd_s": 0.72644,
+    "topp_fore_dbfs": -11.469,
+    "andring_db": 7.869,
+    "topp_efter_dbfs": -3.734,
+    "true_peak_dbtp": -3.7
+  },
+  {
+    "id": "p-igelkott",
+    "rost": "malin",
+    "langd_s": 1.265692,
+    "topp_fore_dbfs": -1.884,
+    "andring_db": -1.716,
+    "topp_efter_dbfs": -3.613,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "p-igelkott-i",
+    "rost": "malin",
+    "langd_s": 1.690771,
+    "topp_fore_dbfs": -1.871,
+    "andring_db": -1.729,
+    "topp_efter_dbfs": -3.638,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "n-hej-igelkotten",
+    "rost": "malin",
+    "langd_s": 1.468141,
+    "topp_fore_dbfs": -3.613,
+    "andring_db": 0.013,
+    "topp_efter_dbfs": -3.598,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "n-vill-bygga",
+    "rost": "malin",
+    "langd_s": 1.923129,
+    "topp_fore_dbfs": -3.296,
+    "andring_db": -0.304,
+    "topp_efter_dbfs": -3.587,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "n-gomma-sig",
+    "rost": "malin",
+    "langd_s": 2.035057,
+    "topp_fore_dbfs": -7.466,
+    "andring_db": 3.866,
+    "topp_efter_dbfs": -3.743,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "n-rita-koja",
+    "rost": "malin",
+    "langd_s": 2.109773,
+    "topp_fore_dbfs": -3.97,
+    "andring_db": 0.37,
+    "topp_efter_dbfs": -3.624,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "n-vad-sa-du",
+    "rost": "malin",
+    "langd_s": 1.380748,
+    "topp_fore_dbfs": -7.572,
+    "andring_db": 3.972,
+    "topp_efter_dbfs": -3.673,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "n-maste-i",
+    "rost": "malin",
+    "langd_s": 1.371293,
+    "topp_fore_dbfs": -8.016,
+    "andring_db": 4.416,
+    "topp_efter_dbfs": -3.294,
+    "true_peak_dbtp": -3.3
+  },
+  {
+    "id": "n-kan-du-kritan",
+    "rost": "malin",
+    "langd_s": 1.369116,
+    "topp_fore_dbfs": -2.289,
+    "andring_db": -1.311,
+    "topp_efter_dbfs": -3.656,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "p-potta",
+    "rost": "malin",
+    "langd_s": 0.627732,
+    "topp_fore_dbfs": -9.459,
+    "andring_db": 5.859,
+    "topp_efter_dbfs": -3.667,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "p-en-potta",
+    "rost": "malin",
+    "langd_s": 2.096599,
+    "topp_fore_dbfs": -1.055,
+    "andring_db": -2.545,
+    "topp_efter_dbfs": -3.588,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "n-busiga",
+    "rost": "malin",
+    "langd_s": 2.410748,
+    "topp_fore_dbfs": -0.533,
+    "andring_db": -3.067,
+    "topp_efter_dbfs": -3.516,
+    "true_peak_dbtp": -3.5
+  },
+  {
+    "id": "n-ingen-koja",
+    "rost": "malin",
+    "langd_s": 1.609977,
+    "topp_fore_dbfs": -4.587,
+    "andring_db": 0.987,
+    "topp_efter_dbfs": -3.67,
+    "true_peak_dbtp": -3.7
+  },
+  {
+    "id": "p-potta-inte",
+    "rost": "malin",
+    "langd_s": 1.725624,
+    "topp_fore_dbfs": -3.348,
+    "andring_db": -0.252,
+    "topp_efter_dbfs": -3.614,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "p-hej-da-pottan",
+    "rost": "malin",
+    "langd_s": 0.957551,
+    "topp_fore_dbfs": -4.876,
+    "andring_db": 1.276,
+    "topp_efter_dbfs": -3.63,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "p-engang",
+    "rost": "malin",
+    "langd_s": 0.929093,
+    "topp_fore_dbfs": -2.07,
+    "andring_db": -1.53,
+    "topp_efter_dbfs": -3.809,
+    "true_peak_dbtp": -3.8
+  },
+  {
+    "id": "n-nagot-pa-i",
+    "rost": "malin",
+    "langd_s": 2.120454,
+    "topp_fore_dbfs": -3.32,
+    "andring_db": -0.28,
+    "topp_efter_dbfs": -3.666,
+    "true_peak_dbtp": -3.7
+  },
+  {
+    "id": "p-vad-blir",
+    "rost": "malin",
+    "langd_s": 0.70585,
+    "topp_fore_dbfs": -12.701,
+    "andring_db": 9.101,
+    "topp_efter_dbfs": -3.696,
+    "true_peak_dbtp": -3.7
+  },
+  {
+    "id": "p-is",
+    "rost": "malin",
+    "langd_s": 0.690295,
+    "topp_fore_dbfs": -6.682,
+    "andring_db": 3.082,
+    "topp_efter_dbfs": -4.183,
+    "true_peak_dbtp": -4.0
+  },
+  {
+    "id": "p-ocksa-is",
+    "rost": "malin",
+    "langd_s": 1.496689,
+    "topp_fore_dbfs": -2.642,
+    "andring_db": -0.958,
+    "topp_efter_dbfs": -3.594,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "n-isen-kall",
+    "rost": "malin",
+    "langd_s": 1.242834,
+    "topp_fore_dbfs": -14.111,
+    "andring_db": 10.511,
+    "topp_efter_dbfs": -3.559,
+    "true_peak_dbtp": -3.3
+  },
+  {
+    "id": "n-bygga-av-is",
+    "rost": "malin",
+    "langd_s": 1.971678,
+    "topp_fore_dbfs": -12.052,
+    "andring_db": 8.452,
+    "topp_efter_dbfs": -3.365,
+    "true_peak_dbtp": -3.3
+  },
+  {
+    "id": "n-rita-av-is",
+    "rost": "malin",
+    "langd_s": 2.169025,
+    "topp_fore_dbfs": -4.937,
+    "andring_db": 1.337,
+    "topp_efter_dbfs": -3.355,
+    "true_peak_dbtp": -3.3
+  },
+  {
+    "id": "p-igloo",
+    "rost": "malin",
+    "langd_s": 0.989592,
+    "topp_fore_dbfs": -2.104,
+    "andring_db": -1.496,
+    "topp_efter_dbfs": -3.533,
+    "true_peak_dbtp": -3.5
+  },
+  {
+    "id": "p-ocksa-igloo",
+    "rost": "malin",
+    "langd_s": 1.642268,
+    "topp_fore_dbfs": -4.354,
+    "andring_db": 0.754,
+    "topp_efter_dbfs": -3.636,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "n-hus-av-is",
+    "rost": "malin",
+    "langd_s": 1.644762,
+    "topp_fore_dbfs": -7.207,
+    "andring_db": 3.607,
+    "topp_efter_dbfs": -3.645,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "n-varsagod",
+    "rost": "malin",
+    "langd_s": 1.423356,
+    "topp_fore_dbfs": -1.645,
+    "andring_db": -1.955,
+    "topp_efter_dbfs": -3.293,
+    "true_peak_dbtp": -3.3
+  },
+  {
+    "id": "n-saga-tack",
+    "rost": "malin",
+    "langd_s": 1.01712,
+    "topp_fore_dbfs": -3.191,
+    "andring_db": -0.409,
+    "topp_efter_dbfs": -4.702,
+    "true_peak_dbtp": -4.7
+  },
+  {
+    "id": "n-tack",
+    "rost": "malin",
+    "langd_s": 0.972925,
+    "topp_fore_dbfs": -0.632,
+    "andring_db": -6.368,
+    "topp_efter_dbfs": -6.982,
+    "true_peak_dbtp": -7.0
+  },
+  {
+    "id": "n-gommer-sig",
+    "rost": "malin",
+    "langd_s": 1.557166,
+    "topp_fore_dbfs": -2.926,
+    "andring_db": -0.674,
+    "topp_efter_dbfs": -3.593,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "n-var-ar-bakom",
+    "rost": "malin",
+    "langd_s": 1.356667,
+    "topp_fore_dbfs": -11.111,
+    "andring_db": 7.511,
+    "topp_efter_dbfs": -3.654,
+    "true_peak_dbtp": -3.7
+  },
+  {
+    "id": "n-tittut",
+    "rost": "malin",
+    "langd_s": 2.048413,
+    "topp_fore_dbfs": -2.034,
+    "andring_db": -1.566,
+    "topp_efter_dbfs": -3.631,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "p-nuleker",
+    "rost": "malin",
+    "langd_s": 1.478844,
+    "topp_fore_dbfs": -2.234,
+    "andring_db": -1.366,
+    "topp_efter_dbfs": -3.654,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "n-titta-noga-1",
+    "rost": "malin",
+    "langd_s": 1.696168,
+    "topp_fore_dbfs": -9.174,
+    "andring_db": 5.574,
+    "topp_efter_dbfs": -3.65,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "n-var-ar-igelkotten",
+    "rost": "malin",
+    "langd_s": 1.270408,
+    "topp_fore_dbfs": -11.886,
+    "andring_db": 8.286,
+    "topp_efter_dbfs": -3.644,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "n-dar-ar-den",
+    "rost": "malin",
+    "langd_s": 1.320794,
+    "topp_fore_dbfs": -0.882,
+    "andring_db": -4.033,
+    "topp_efter_dbfs": -5.187,
+    "true_peak_dbtp": -5.2
+  },
+  {
+    "id": "p-entill",
+    "rost": "malin",
+    "langd_s": 1.239683,
+    "topp_fore_dbfs": -3.087,
+    "andring_db": -0.513,
+    "topp_efter_dbfs": -3.652,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "p-vilken",
+    "rost": "malin",
+    "langd_s": 1.398866,
+    "topp_fore_dbfs": -9.376,
+    "andring_db": 5.776,
+    "topp_efter_dbfs": -3.606,
+    "true_peak_dbtp": -3.5
+  },
+  {
+    "id": "p-inte-i",
+    "rost": "malin",
+    "langd_s": 1.925057,
+    "topp_fore_dbfs": -7.652,
+    "andring_db": 4.052,
+    "topp_efter_dbfs": -3.704,
+    "true_peak_dbtp": -3.7
+  },
+  {
+    "id": "n-tre-pa-i",
+    "rost": "malin",
+    "langd_s": 2.359501,
+    "topp_fore_dbfs": -9.91,
+    "andring_db": 6.31,
+    "topp_efter_dbfs": -3.64,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "p-alla-i",
+    "rost": "malin",
+    "langd_s": 1.689728,
+    "topp_fore_dbfs": -0.804,
+    "andring_db": -4.196,
+    "topp_efter_dbfs": -3.803,
+    "true_peak_dbtp": -3.8
+  },
+  {
+    "id": "p-nu-dansar",
+    "rost": "malin",
+    "langd_s": 1.140771,
+    "topp_fore_dbfs": -0.451,
+    "andring_db": -3.149,
+    "topp_efter_dbfs": -3.607,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "n-igelkotten-dansar",
+    "rost": "malin",
+    "langd_s": 1.588707,
+    "topp_fore_dbfs": -0.89,
+    "andring_db": -2.71,
+    "topp_efter_dbfs": -3.511,
+    "true_peak_dbtp": -3.5
+  },
+  {
+    "id": "n-isen-snurrar",
+    "rost": "malin",
+    "langd_s": 1.692268,
+    "topp_fore_dbfs": -4.356,
+    "andring_db": 0.756,
+    "topp_efter_dbfs": -3.672,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "n-igloon-snurrar",
+    "rost": "malin",
+    "langd_s": 1.695283,
+    "topp_fore_dbfs": -4.505,
+    "andring_db": 0.905,
+    "topp_efter_dbfs": -3.555,
+    "true_peak_dbtp": -3.5
+  },
+  {
+    "id": "n-allt-for-idag",
+    "rost": "malin",
+    "langd_s": 1.469161,
+    "topp_fore_dbfs": -2.86,
+    "andring_db": -0.74,
+    "topp_efter_dbfs": -3.699,
+    "true_peak_dbtp": -3.7
+  },
+  {
+    "id": "n-slut-igelkott",
+    "rost": "malin",
+    "langd_s": 0.95195,
+    "topp_fore_dbfs": -3.812,
+    "andring_db": 0.212,
+    "topp_efter_dbfs": -3.563,
+    "true_peak_dbtp": -3.5
+  },
+  {
+    "id": "n-slut-is",
+    "rost": "malin",
+    "langd_s": 0.620136,
+    "topp_fore_dbfs": -5.881,
+    "andring_db": 2.281,
+    "topp_efter_dbfs": -3.592,
+    "true_peak_dbtp": -3.5
+  },
+  {
+    "id": "n-slut-igloo",
+    "rost": "malin",
+    "langd_s": 0.693787,
+    "topp_fore_dbfs": -6.069,
+    "andring_db": 2.469,
+    "topp_efter_dbfs": -3.628,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "n-tack-slut",
+    "rost": "malin",
+    "langd_s": 1.586757,
+    "topp_fore_dbfs": -0.637,
+    "andring_db": -2.963,
+    "topp_efter_dbfs": -3.655,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "p-hej-da-slut",
+    "rost": "malin",
+    "langd_s": 1.360952,
+    "topp_fore_dbfs": -4.702,
+    "andring_db": 1.102,
+    "topp_efter_dbfs": -3.6,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "x-glad",
+    "rost": "olivia",
+    "langd_s": 0.583855,
+    "topp_fore_dbfs": -5.812,
+    "andring_db": 2.212,
+    "topp_efter_dbfs": -3.732,
+    "true_peak_dbtp": -3.7
+  },
+  {
+    "id": "x-halsar",
+    "rost": "olivia",
+    "langd_s": 0.811134,
+    "topp_fore_dbfs": -8.188,
+    "andring_db": 4.588,
+    "topp_efter_dbfs": -3.623,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "x-ja",
+    "rost": "olivia",
+    "langd_s": 1.237188,
+    "topp_fore_dbfs": -5.54,
+    "andring_db": 1.94,
+    "topp_efter_dbfs": -3.662,
+    "true_peak_dbtp": -3.7
+  },
+  {
+    "id": "x-nej",
+    "rost": "olivia",
+    "langd_s": 1.458685,
+    "topp_fore_dbfs": -12.12,
+    "andring_db": 8.52,
+    "topp_efter_dbfs": -3.712,
+    "true_peak_dbtp": -3.7
+  },
+  {
+    "id": "x-undrar",
+    "rost": "olivia",
+    "langd_s": 0.484807,
+    "topp_fore_dbfs": -10.539,
+    "andring_db": 6.939,
+    "topp_efter_dbfs": -3.59,
+    "true_peak_dbtp": -3.6
+  },
+  {
+    "id": "p-i-i-igelkott",
+    "rost": "olivia",
+    "langd_s": 1.831837,
+    "topp_fore_dbfs": -3.522,
+    "andring_db": -0.078,
+    "topp_efter_dbfs": -3.836,
+    "true_peak_dbtp": -3.7
+  },
+  {
+    "id": "p-i-i-is",
+    "rost": "olivia",
+    "langd_s": 1.261156,
+    "topp_fore_dbfs": -4.343,
+    "andring_db": 0.743,
+    "topp_efter_dbfs": -3.448,
+    "true_peak_dbtp": -3.4
+  },
+  {
+    "id": "p-i-i-igloo",
+    "rost": "olivia",
+    "langd_s": 1.414535,
+    "topp_fore_dbfs": -1.702,
+    "andring_db": -1.898,
+    "topp_efter_dbfs": -3.543,
+    "true_peak_dbtp": -3.5
+  }
+]

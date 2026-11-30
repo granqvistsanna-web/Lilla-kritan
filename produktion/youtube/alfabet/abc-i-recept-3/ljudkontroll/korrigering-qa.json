@@ -1,0 +1,8 @@
+{
+  "kontrollerade": [
+    "p-hmm",
+    "p-vem"
+  ],
+  "fel": [],
+  "metod": "Samma gränskontroll som qa-scen.py; ny gräns i originalets paus."
+}

@@ -1,0 +1,302 @@
+[
+  {
+    "id": "p-hej-hej-kort",
+    "text": "Hej hej!",
+    "maskinell_transkription": "Hej hej!"
+  },
+  {
+    "id": "p-kritan-ritar",
+    "text": "Titta! Kritan ritar en bokstav.",
+    "maskinell_transkription": "Titta! Kritan ritar en bokstav."
+  },
+  {
+    "id": "p-bokstaven-i",
+    "text": "Bokstaven I!",
+    "maskinell_transkription": "Bokstaven I."
+  },
+  {
+    "id": "n-hej-i",
+    "text": "Hej på dig, I!",
+    "maskinell_transkription": "Hej på dig i!"
+  },
+  {
+    "id": "n-ska-vi-leka",
+    "text": "Ska vi leka tillsammans, I?",
+    "maskinell_transkription": "Ska vi leka tillsammans i..."
+  },
+  {
+    "id": "n-ja-vad-kul",
+    "text": "Ja! Då börjar vi!",
+    "maskinell_transkription": "Ja, då börjar vi!"
+  },
+  {
+    "id": "n-vad-ritar-nu",
+    "text": "Vad ritar kritan nu?",
+    "maskinell_transkription": "Vad ritar kritan nu?"
+  },
+  {
+    "id": "p-hmm",
+    "text": "Hmm …",
+    "maskinell_transkription": "Tack så mycket."
+  },
+  {
+    "id": "p-vem",
+    "text": "Vem är det?",
+    "maskinell_transkription": "Hmm, vem är det?"
+  },
+  {
+    "id": "p-igelkott",
+    "text": "En igelkott!",
+    "maskinell_transkription": "En igelkott!"
+  },
+  {
+    "id": "p-igelkott-i",
+    "text": "Igelkott börjar på I!",
+    "maskinell_transkription": "Igelkott börjar på i."
+  },
+  {
+    "id": "n-hej-igelkotten",
+    "text": "Hej hej, igelkotten!",
+    "maskinell_transkription": "Hej hej, igelkotten!"
+  },
+  {
+    "id": "n-vill-bygga",
+    "text": "Igelkotten vill bygga en koja.",
+    "maskinell_transkription": "Igelkotten vill bygga en koja."
+  },
+  {
+    "id": "n-gomma-sig",
+    "text": "En liten koja att gömma sig bakom.",
+    "maskinell_transkription": "En liten koja att gömma sig bakom."
+  },
+  {
+    "id": "n-rita-koja",
+    "text": "Kritan, kan du hjälpa igelkotten?",
+    "maskinell_transkription": "Kritan, kan du hjälpa igelkotten?"
+  },
+  {
+    "id": "n-vad-sa-du",
+    "text": "Vad säger du, igelkotten?",
+    "maskinell_transkription": "Vad säger du, Igelkotten?"
+  },
+  {
+    "id": "n-maste-i",
+    "text": "Ska det börja på I?",
+    "maskinell_transkription": "Ska det börja på i?"
+  },
+  {
+    "id": "n-kan-du-kritan",
+    "text": "Kan du ordna det, kritan?",
+    "maskinell_transkription": "Kan du ordna det, Kritan?"
+  },
+  {
+    "id": "p-potta",
+    "text": "Potta?",
+    "maskinell_transkription": "Potta."
+  },
+  {
+    "id": "p-en-potta",
+    "text": "Men titta! En potta!",
+    "maskinell_transkription": "Men titta! En potta!"
+  },
+  {
+    "id": "n-busiga",
+    "text": "Ha ha! Busiga kritan!",
+    "maskinell_transkription": "Haha, busiga kritan!"
+  },
+  {
+    "id": "n-ingen-koja",
+    "text": "Pottan är ju ingen koja!",
+    "maskinell_transkription": "Pottan är ju ingen koja!"
+  },
+  {
+    "id": "p-potta-inte",
+    "text": "Potta börjar inte på I.",
+    "maskinell_transkription": "Potta börjar inte på i."
+  },
+  {
+    "id": "p-hej-da-pottan",
+    "text": "Hej då, pottan!",
+    "maskinell_transkription": "Hej då, pottan!"
+  },
+  {
+    "id": "p-engang",
+    "text": "Vi provar igen!",
+    "maskinell_transkription": "Vi provar igen!"
+  },
+  {
+    "id": "n-nagot-pa-i",
+    "text": "Något på I att bygga med, tack!",
+    "maskinell_transkription": "Något på i att bygga med, tack!"
+  },
+  {
+    "id": "p-vad-blir",
+    "text": "Vad blir det?",
+    "maskinell_transkription": "Vad blir det?"
+  },
+  {
+    "id": "p-is",
+    "text": "Is!",
+    "maskinell_transkription": "Peace!"
+  },
+  {
+    "id": "p-ocksa-is",
+    "text": "Is börjar också på I!",
+    "maskinell_transkription": "I spurrar också på I."
+  },
+  {
+    "id": "n-isen-kall",
+    "text": "Isen är kall.",
+    "maskinell_transkription": "Isen är kall."
+  },
+  {
+    "id": "n-bygga-av-is",
+    "text": "Kan man bygga en koja av is?",
+    "maskinell_transkription": "Kan man bygga en koja av is?"
+  },
+  {
+    "id": "n-rita-av-is",
+    "text": "Kritan, rita en koja av is!",
+    "maskinell_transkription": "Kritan, rita en koja av is."
+  },
+  {
+    "id": "p-igloo",
+    "text": "En igloo!",
+    "maskinell_transkription": "En iglo!"
+  },
+  {
+    "id": "p-ocksa-igloo",
+    "text": "Igloo börjar också på I!",
+    "maskinell_transkription": "Iglo börjar också på i."
+  },
+  {
+    "id": "n-hus-av-is",
+    "text": "Ett litet hus av is!",
+    "maskinell_transkription": "Ett litet hus av is!"
+  },
+  {
+    "id": "n-varsagod",
+    "text": "Varsågod, igelkotten!",
+    "maskinell_transkription": "Varsågod Igelkotten!"
+  },
+  {
+    "id": "n-saga-tack",
+    "text": "Ska vi säga tack?",
+    "maskinell_transkription": "Ska vi säga tack?"
+  },
+  {
+    "id": "n-tack",
+    "text": "Tack, kritan!",
+    "maskinell_transkription": "Tack, Kritan!"
+  },
+  {
+    "id": "n-gommer-sig",
+    "text": "Nu gömmer sig igelkotten.",
+    "maskinell_transkription": "Nu gömmer sig igelkotten."
+  },
+  {
+    "id": "n-var-ar-bakom",
+    "text": "Var är igelkotten?",
+    "maskinell_transkription": "Var är igelkotten?"
+  },
+  {
+    "id": "n-tittut",
+    "text": "Tittut! Där är igelkotten!",
+    "maskinell_transkription": "Titt ut! Där är igelkotten!"
+  },
+  {
+    "id": "p-nuleker",
+    "text": "Nu leker vi med klossarna!",
+    "maskinell_transkription": "Nu leker vi med klossarna."
+  },
+  {
+    "id": "n-titta-noga-1",
+    "text": "Titta noga på igelkotten.",
+    "maskinell_transkription": "Titta noga på igelkotten."
+  },
+  {
+    "id": "n-var-ar-igelkotten",
+    "text": "Var är igelkotten nu?",
+    "maskinell_transkription": "Vad är igelkotten nu?"
+  },
+  {
+    "id": "n-dar-ar-den",
+    "text": "Där är igelkotten!",
+    "maskinell_transkription": "Där är igelkotten!"
+  },
+  {
+    "id": "p-entill",
+    "text": "Här kommer en kloss till!",
+    "maskinell_transkription": "Här kommer en kloss till."
+  },
+  {
+    "id": "p-vilken",
+    "text": "Vilken kloss ska bort?",
+    "maskinell_transkription": "Vilken kloska bort!"
+  },
+  {
+    "id": "p-inte-i",
+    "text": "Vilken börjar inte på I?",
+    "maskinell_transkription": "Vilken börjar inte på i?"
+  },
+  {
+    "id": "n-tre-pa-i",
+    "text": "Igelkott, is, igloo.",
+    "maskinell_transkription": "Igelkott, is, iglo."
+  },
+  {
+    "id": "p-alla-i",
+    "text": "Alla tre börjar på I!",
+    "maskinell_transkription": "Alla tre börjar på i."
+  },
+  {
+    "id": "p-nu-dansar",
+    "text": "Nu blir det dans!",
+    "maskinell_transkription": "Nu blir det dans!"
+  },
+  {
+    "id": "n-igelkotten-dansar",
+    "text": "Igelkotten dansar!",
+    "maskinell_transkription": "Igelkotten dansar!"
+  },
+  {
+    "id": "n-isen-snurrar",
+    "text": "Isens kloss snurrar!",
+    "maskinell_transkription": "Isens kloss snurrar."
+  },
+  {
+    "id": "n-igloon-snurrar",
+    "text": "Och igloons kloss snurrar!",
+    "maskinell_transkription": "Och iglons kloss snurrar."
+  },
+  {
+    "id": "n-allt-for-idag",
+    "text": "Nu är vi klara för i dag.",
+    "maskinell_transkription": "Nu är vi klara för idag."
+  },
+  {
+    "id": "n-slut-igelkott",
+    "text": "Igelkott!",
+    "maskinell_transkription": "Igelkott!"
+  },
+  {
+    "id": "n-slut-is",
+    "text": "Is!",
+    "maskinell_transkription": "Ease."
+  },
+  {
+    "id": "n-slut-igloo",
+    "text": "Igloo!",
+    "maskinell_transkription": "Inglå!"
+  },
+  {
+    "id": "n-tack-slut",
+    "text": "Tack för att du lekte med I!",
+    "maskinell_transkription": "Tack för att du lekte med i!"
+  },
+  {
+    "id": "p-hej-da-slut",
+    "text": "Hej då! Vi ses!",
+    "maskinell_transkription": "Hej då, vi ses!"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "datum": "2026-11-30",
+  "metod": "Inbyggda image_gen, generering med två befintliga rekvisitabilder som stilreferenser och riktade kantstudier",
+  "referenser": [
+    "assets/rekvisita/potta/cut/potta-v3.png",
+    "assets/rekvisita/glass-abc/cut/glass-abc.png"
+  ],
+  "status": "Godkända av Sanna 2026-11-30: bra, ta bort glöden och bygg filmen.",
+  "is": {
+    "fil": "is-forslag-1.png",
+    "kalla": "/Users/sannagranqvist/.codex/generated_images/01a22cb0-f7c1-7fb0-80e4-8fb95d52de95/exec-106a0be1-658f-4649-b6d8-d172084e9439.png",
+    "kontroll": "Tre ljusblå klossar, mellanrum mellan delarna. Små kantrester återstår inför produktionsurklipp."
+  },
+  "igloo": {
+    "fil": "igloo-forslag-1.png",
+    "kalla": "/Users/sannagranqvist/.codex/generated_images/01a22cb0-f7c1-7fb0-80e4-8fb95d52de95/exec-79386b02-592a-4928-9f07-74b34d846e9f.png",
+    "kontroll": "Ljusblå kupol, mjuk blå öppning åt vänster. Ljus halo i alfakanten återstår; inte produktionsklart urklipp."
+  },
+  "behandling": "Glöden utesluts i scenens SVG-formklipp runt blå färgyta, sedan gemensam kant.js. Källraster bevaras."
+}
