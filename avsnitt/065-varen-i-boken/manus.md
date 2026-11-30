@@ -94,7 +94,7 @@ Lilla Kritans logotyp 1 s, sedan skrivbordet med den stängda gröna boken. Inge
 | 09 | Kritan kommer in och ritar en vattenkanna i gräset bredvid musen (nära bild), svajar. **Gissning 2** | Titta. Kritan ritar något. *(gisspaus 3 s)* | `krita-ritar` |
 | 10 | Kannan fylls i, kortet fälls upp. Musen ser den, stora glada ögon (`kawaii`) | En vattenkanna! Varsågod, musen. | `glitter`, `pop` mjukt, `mus-fortjust` |
 | 11 | Närbild, musen nickar | Tack, kritan! | glatt pip |
-| 12 | Halvbild: kannan glider till musens hand. Musen lutar den för tidigt, dropparna landar på fötterna | Oj! Vatten på fötterna! | `swoosh` mjukt, `droppar`, förvånat pip |
+| 12 | Halvbild: kameran glider in först, sedan vänder sig musen mot kannan och sträcker fram armen, kannan glider till handen. Musen lutar den för tidigt, dropparna landar på fötterna, stora ögon. **Paus** 0,8 s innan Malin (QA 29/11) | Oj! Vatten på fötterna! | `swoosh` mjukt, `droppar`, förvånat pip |
 | 12b | Samma, musen tittar på fötterna och skakar en fot lite | Ha ha, blöta fötter! | `mus-fniss` |
 | 13 ✱ | Halvbild, musen tittar på den röda tulpanen | Ska du vattna blommorna? *(paus: glatt pip, nick)* Kom, vi hjälper dem! | glatt pip |
 | 14 | Närbild på den röda: dropparna faller långsamt, den reser sig sakta **på "upp"** | Vattna, vattna … upp! | `porl`, `glimt` |
@@ -105,15 +105,15 @@ Lilla Kritans logotyp 1 s, sedan skrivbordet med den stängda gröna boken. Inge
 | 17 | Hela rabatten. Barnet tittar (4 s), den lila skimrar svagt efter 2 s | Vilken blomma är törstig? *(paus 4 s)* | tyst, `glimt` svagt |
 | 18 | Närbild på den lila, skimret tydligt. Musen tittar dit | Ja, den lila! | `glimt`, `mus-fortjust` |
 | 19 | Musen går dit, vattnar, den reser sig **på "upp"** | Vattna, vattna … upp! | `porl`, `glimt` |
-| 19b | Samma, en **3** glimtar | Den lila. Tre! | `tindra` svagt |
+| 19b | Samma, en **3** glimtar. Efter *"Tre!"* böjer sig musen och ställer ner kannan framför fötterna, där står den resten av avsnittet (QA 29/11) | Den lila. Tre! | `tindra` svagt |
 | 20 | Helbild över rabatten, alla tre vajar sakta. Siffrorna 1, 2, 3 glimtar en i taget på orden och tonas bort. Musen klappar | En, två, tre. Nu står alla blommorna upp. | `klapp` mjukt, `mus-fortjust` |
-| 20b | Samma, solen glimtar, sedan blommorna | Vatten och sol. Så växer blommorna. | `tindra` svagt, mysigt pip |
-| 21 | Hela uppslaget. Barnet tittar (3 s), fjärilen och nyckelpigan sitter på sina blommor | Ser du några små djur på blommorna? *(paus 3 s)* | tyst |
+| 20b | Kameran glider upp till solen, solen glimtar (musen går till blommorna utanför bild). På *"Så växer blommorna"* tiltar kameran ner till uppslaget och blommorna glimtar. Sedan flyger fjärilen in och landar på den lila, och nyckelpigan kryper upp på den gulas blad, en i taget (QA 29/11) | Vatten och sol. Så växer blommorna. | `tindra` svagt, mysigt pip |
+| 21 | Hela uppslaget, inget rör sig. Frågan när fjärilen och nyckelpigan sitter still på sina blommor. Barnet tittar (3 s) | Ser du några små djur på blommorna? *(paus 3 s)* | tyst |
 | 22 | Närbild, fjärilen fäller vingarna sakta, glimtar på sitt ord | En fjäril! | `glimt`, nyfiket pip |
 | 22b | Närbild, nyckelpigan glimtar på sitt ord | Och en nyckelpiga. Röd med svarta prickar. | `glimt` |
-| 23 | Halvbild: fjärilen flyger upp i en långsam båge och landar mellan musens öron. Musen tittar i kors upp mot den | Fjärilen sitter på huvudet! | förvånat pip |
+| 23 | Halvbild: fjärilen slår snabbare med vingarna, lyfter och flyger i en låg båge till musens huvud. Musen följer den med blicken och tittar i kors upp mot den när den landat. **Paus** 1 s innan Malin (QA 29/11) | Fjärilen sitter på huvudet! | förvånat pip |
 | 23b | Samma, öronen vickar, fjärilen flyger tillbaka till sin blomma | Ha ha, det kittlas! | `mus-fniss-kort` |
-| 24 | Halvbild mot lövträdet: boet ligger i grenen (det har stått där hela tiden, litet i helbilderna). En fågel piper i trädet. **Gissning 3** | Titta upp i trädet. Vad finns där? *(gisspaus 3 s)* | `fagel-pip` svagt |
+| 24 | Musen tittar upp och kameran åker efter blicken upp till lövträdet: boet ligger i grenen (det har stått där hela tiden, litet i helbilderna). En fågel piper i trädet. **Gissning 3** | Titta upp i trädet. Vad finns där? *(gisspaus 1,8 s, QA 29/11)* | `fagel-pip` svagt |
 | 24b | Närmare, boet glimtar på sitt ord. Musen `kawaii` | Ett fågelbo! | `glimt`, `mus-fortjust` |
 | 24c | Närbild på boet, äggen glimtar ett i taget | Ett, två, tre små ägg. | `glimt` ×3 svagt |
 | 24d | Samma, en fågel piper svagt i trädet | På våren lägger fåglarna ägg. | `fagel-pip` svagt, mysigt pip |

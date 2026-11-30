@@ -763,7 +763,7 @@ const FP = (x, y, z) => v3(x, SIDA + y, z), BLOM_ROSA = BLOMS_K[3], VASS1 = SMAT
 const FTIDIG = BLOMS_K[2].upp + 0.25;   // fjärilen växer fram när den lila blomman reser sig
 const FSPAR = LUFT ? (() => { const rosa = () => { const p = BLOM_ROSA.m.getWorldPosition(v3()); return v3(p.x, SIDA + 0.165 * 0.9 * STOR * 0.86 + 0.02, p.z + 0.045); },   // runda 10 (2:33 "butterfly looks a bit clipped"): vingarnas nederkant gick in bakom kronbladen; 0,045 framför kortet och 0,02 högre
   vidGrodan = () => groda.getWorldPosition(v3()).add(v3(-0.36, 0.3, -0.48)),
-  vass = () => { const p = VASS1.m.getWorldPosition(v3()); return v3(p.x + 0.01, SIDA + 0.28 * STOR * 0.9, p.z + 0.01); };
+  vass = () => { const p = VASS1.m.getWorldPosition(v3()); return v3(p.x + 0.01, SIDA + 0.28 * STOR * 0.9 + 0.012, p.z + 0.05); };   // Sanna 29/11 "overlap av fjärilens vingar när den satt på vassen": kolven gick genom högra vingen; 0,05 framför kortet (som rosa) och lite högre
   const lila = () => { const p = BLOMS_K[2].m.getWorldPosition(v3()); return v3(p.x, SIDA + 0.165 * 0.9 * STOR * 0.86 + 0.02, p.z + 0.045); };
   // öppningen (Sanna 28/11 "Yes, add both"): sitter på den lila blomman när korten rest sig, leder kameran upp till himlen i rad 02, svävar där och
   // flyger ut till vänster innan kritan ritar

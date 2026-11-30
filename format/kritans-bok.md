@@ -79,6 +79,28 @@ Samma kärna som bilderboken, men problemet kommer ur temat:
 - **Lära:** några få saker, **en gång var, och bilden visar det när Malin säger det.** Färger (en sak i taget), räkna till tre (varje sak studsar på sitt tal, 065 visar siffran i krita bredvid), stor/mellan/liten, kall och varm, hur något låter.
 - **Lugnt:** `GLES` 1,0–1,1 s (062: 0,9), kameran glider mellan närliggande vyer, figuren rör sig med små skutt och lugna steg, vädret faller långsamt och glest (064: ca 0,4 flingor per sekund i halvbild), mattan lågt (ca 0,25), mjuka `pop`. Malins repliker är mest påståenden med `[warmly]` och `[softly]`, och utrop bara där något händer.
 
+### Visa, vänta, säg – dramaturgin (Sanna 2026-11-29)
+
+Det Sanna gillade mest i 062 var inte replikerna utan det som händer **mellan** dem. Tre verktyg, i varje bokavsnitt:
+
+- **Show, don't tell. Figuren gör först och Malin kommenterar efter.** Barnet ska se det hända innan någon säger det. 062: grodan doppar tån i vattnet (två små dopp och ringar på vattnet) *före* *"Ska du svalka dig i dammen?"* (rad 14, `TA` och `vy 'ta'` i `boken.js`), och hon börjar gräva i sanden *före* Malins fråga om sandslottet (rad 22b, `BAR`). Skriv in handlingen före repliken redan i grind 1 (bildkolumnen) och lägg 0,4–0,8 s handling före varje replik som kommenterar något. Undantaget är frågorna, som kommer först.
+- **Anticipation före varje stor rörelse.** Ett hopp, ett kast eller ett plask laddas: figuren tittar på målet, gungar i knäna en–två gånger med armarna bakåt, hukar djupt, vickar, och *sedan* kommer hoppet (062 rad 15, `sats` i case `'15'`, ca 1,3 s laddning). Kameran står still i halvbild under laddningen och glider ut med hoppet. Ingen stor rörelse startar direkt från vila.
+- **Chock och paus.** Efter det oväntade (droppen på nosen, plasket, att något poppar upp) kommer en kort reaktion i ansiktet (stora ögon, blink) och en **paus utan ord på 0,8–1,5 s** innan Malin säger något. Pausen ger barnet tid att reagera och skratta, och den gör nästa replik roligare. Klipp inte bort pauserna för att korta avsnittet. Korta hellre väntan där inget händer.
+
+Planera de här ögonblicken i grind 1 (en rad i bildkolumnen: *"tån först"*, *"laddar, hoppar"*, *"paus"*) och kolla dem i förhandsvisningen. Samma gäller bilderböckerna (`format/bilderbok.md`).
+
+**Från QA av 063–065 (2026-11-29):**
+
+- **Ansatsen är en egen tid i raderna.** Lägg laddningen före ett hopp som en konstant i `rader.mjs` (som 062:s `UPP15`), så att raden blir längre och Malins *"Hopp!"* flyttas. Hoppmotorns `huka` 0,35 s före `t0` räknas inte som ansats. Det gäller också små hopp, som i en pöl.
+- **Saker som rör sig själva får också anticipation.** En boll som hoppar eller en sak som lyfter trycks ihop eller gungar 0,2–0,4 s först. Figuren som gör det hukar och lyfter armarna mot saken, så att det syns vem som gör det.
+- **Den som tar emot förbereder sig också.** Figuren följer det som kommer (fjärilen, kannan, fågelmamman) med blicken innan det landar och reagerar när det har landat.
+- **Det oväntade syns komma.** En droppe eller en sak som ska överraska faller minst 0,8 s inne i bild innan den landar, och den startar i bild, inte ovanför överkanten.
+- **Figuren gör det Malin säger, med kroppen.** Tar på sig: armarna lyfts. Luktar: figuren böjer sig ner till saken. Tittar: blicken går dit saken faktiskt är (kolla i en stillbild; i `titt` är negativt x vänster i bild). En sak som flyger på figuren av sig själv räknas inte.
+- **Visa först gäller också väder och effekter.** Det Malin säger att vädret gör (*"det snöar"*, *"snön landar på öronen"*) har hänt helt i bild innan repliken börjar. En effekt som tonas in från radens början räcker inte när repliken börjar 0,3 s in.
+- **Frågan kommer när det man frågar om redan syns och står still.** Låt inte statister komma in, figuren gå eller kameran glida under en tittfråga.
+- **En replik om något hörs aldrig över en vy där det inte syns.** Nämner Malin två saker (*"Vatten och sol. Så växer blommorna."*), åker kameran från den ena till den andra på orden.
+- **Längden:** alla tre landade över 4:00 (063 5:11, 064 4:51, 065 4:38). Varje ansats och paus som läggs till betalas med kortare väntan där inget händer.
+
 ### Fem saker byts per avsnitt
 
 **Temat, figuren, huvudsaken (det som saknas), hjälpsaken och sakerna barnet hittar.** Allt annat (boken, skrivbordet, öppningen, stängningen, kameran, kritan) är samma. Se temabladet längst ner.
@@ -186,7 +208,13 @@ Börja från en kopia av **065:s eller 064:s** `scener/` och `storyboard/` (de n
 - Korten fälls ner åt samma håll, och det som reser sig först ligger överst. Pärmen slås igen först när alla kort ligger platt.
 - Figuren landar **på** ett blad, en sten eller marken. Saker i handen ligger i handens spets, framför tassen.
 - Kameran stannar inne i boken och går aldrig under sidan eller bakom pärmen.
+- **En statist som sätter sig på ett kort** (fjärilen på blomman eller vassen) sitter minst 0,045 framför kortet och lite över dess topp. Vingarna fälls runt sin rot och svänger bakåt, och sitter fjärilen närmare går kortet genom vingen (062: vasskolven genom fjärilens högra vinge, Sanna 29/11; rättat i `vass()` i `boken.js`).
 - Täta bilder (6 per sekund) i QA runt öppningen, varje hopp, varje kort som fälls upp, saken i handen och stängningen.
+- **Saker flyttar sig inte själva.** En sak som byter plats bärs, tas eller ställs ner av figuren, med armen och en böjning (062:s hink). Ställ ner saken där figuren står, inte tillbaka där den ritades (065:s kanna flög själv ut ur bild).
+- **En sak som lämnar handen går runt figuren, inte genom den.** Ska saken till något bakom figuren, går banan förbi kroppens kant innan den byter djup. Ställ figuren bredvid målet, inte framför (064:s pinne genom kaninens huvud).
+- **Tassen räcker bara så långt riggen når.** Saker som figuren plockar upp ligger där tassen når. Figuren går fram och hukar, och armen flyttas aldrig mer än ca 25 px från axeln i ett stycke, annars lossnar den från kroppen (064:s `racka()`).
+- **Bytet mellan en 3D-sak och en sak i riggen syns inte.** Samma ljushet, färg och storlek före och efter (ett kort med Lambert-ljus blir mörkare än riggens platta bild). Jämför bildrutorna i full storlek och tona över två bildrutor.
+- **Inget ritas över figurens ansikte som kan läsas som tårar:** regn, stänk eller andningspuff. Undantaget räknas i bild (rutan runt figurens kort), inte bara i djupet.
 
 ### Bokkollen
 
@@ -199,16 +227,25 @@ Gå igenom stillbilderna i grind 6a och förhandsvisningen med den här listan, 
 5. **Längden** stämmer med det som räknats ur raderna.
 6. **Årstiden:** inget lånat kort säger emot temat.
 7. **Luften:** inga granar eller buskar som utfyllnad, inte samma trädbild två gånger, inga prickar på marken, inget moln över ett annat moln eller solen (titta i början och slutet av varje vy med himmel), och vassen, stenarna och blommorna skymmer inte varandra.
+8. **Färgning i kod håller sig inom urklippet.** Canvas-blandlägen (`saturation`, `color`, `multiply` …) ritar också på genomskinliga pixlar, och en `fillRect` över hela duken gör rutan synlig så fort alfan går över `alphaTest` 0,5. Avsluta varje färgning av ett urklipp med `destination-in` mot originalbilden (064:s `frost()`: kullkorten som grå rektanglar).
+9. **Öppningens och stängningens helbild:** inget kort står på sidans vita kant eller utanför gräsarket. Titta på en stillbild vid ca 3,5 s och en i början av stängningen.
+10. **Vyer räknade från en plats flyttar med platsen.** En vy som tar sitt mål ur figurens plats kontrolleras mot punkt 1 igen varje gång en plats eller sak flyttas. Står något som berättelsen använder närmare än ca 0,3 från sidans kant (064:s snögubbe), flytta saken inåt i stället för att vrida varje vy. Läs vykommentarerna mot bilden: efter att en figur blivit större eller flyttats stämmer de inte längre (065).
+11. **Överlägg i `#ov` har inget djup.** Siffror, klistermärken och gnistor ritas ovanpå allt. Släck dem innan figuren går förbi deras plats.
 
 ### Kameran
 
 - Vyer med `verktyg/kamera3d.mjs`: en vy per utsnitt, en svag push in i varje (`skjut`). Halvbild, närbild och halvbild mot huvudsaken har samma fov, så att kameran kan glida mellan dem utan hopp.
 - **Glid mellan närliggande vyer** i stället för att klippa (runda 3: *"more smooth camera shots"*). Klipp när platsen i boken byts.
 - **Introt är kort med lite rörelse:** kameran driver lugnt mot den stängda boken redan innan den öppnas (runda 4: *"we need a faster intro"*).
+- **Kameraåkningar är bra (Sanna 2026-11-29).** Förlagan är 062: kameran driver runt och in mot den stängda boken, gör en lång lugn glidning in i boken (ca 4 s) och åker sedan upp till himlen på *"Himlen är blå"* och stannar där medan kritan ritar solen, utan klipp (`KAM.oppning` och `glid(... 'himmel')` för rad 01a i `boken.js`). Låt kameran åka med handlingen (glida ut med hoppet, in mot blommorna, till sandhörnet när figuren landar) i stället för att klippa mellan stillastående vyer. Åkningarna är lugna och mjuka och följer något i bild.
 - **Kameran lite högre och lite längre bort** än man tror (runda 3).
 - **Hela uppslaget i bild** när barnet ska titta efter sakerna (runda 3: *"show full scene"*).
 - **Slutet** (Sanna 28/11: *"more snappy closing book, camera move on book, nicer transition to the final prenumerera"*): `SLUTET` och `KAM.slutet(r.s, insida)` i `uppslag.js`, samma i alla bokavsnitt. Ut ur boken 0,9 s, korten ner 0,35–1,05 s, pärmen faller allt fortare och slår igen 0,85–1,3 s (`slag`, liten studs), kameran åker upp mot medaljongen 1,3–2,6 s, kritirisen 2,0–2,95 s (runt medaljongen, står, → 0), stängningsraden 3,05 s med `prassel-tyg` vid 0,8 och `landa-mjuk` vid 1,3. Ingen stillastående bok och inget hårt klipp till svart. Prov: `avsnitt/062-sommaren-i-boken/prov/slutet-prov.mp4`.
 - Fokus på vyns mål, mer oskärpa i närbilder (0,008) än i halvbilder (0,006) och helbilder (0,003).
+- **Landa före klippet, klipp aldrig mitt i en gång.** En figur som hoppar eller går har landat och står still minst 0,5 s före ett klipp. Annars glider kameran med.
+- **Det som flyger håller sig i bild.** En båge i en stillastående vy har sin topp under bildens överkant, annars följer kameran med. Kolla med stillbilder var 0,1 s.
+- **Inga moln halvt i bildkanten.** Ett moln som skärs av överkanten läses som en ruta, särskilt ett grått. Flytta vyn så att molnet är helt i bild eller helt ute.
+- **Närbilder högt upp tas lite underifrån.** Rakt fram blir kullarnas vita kanter breda krämvita band bakom en sak uppe i ett träd. Lägg kameran under saken, så att himlen och kronan blir bakgrund, eller öka oskärpan.
 
 ### Kritan ritar i boken
 
@@ -222,6 +259,8 @@ Allt via `verktyg/kritan-ritar.js` (skillen `kritan-ritar`) och `kritan()` i `up
 4. **Gissbar.** Ytterform + 2–6 detaljstreck som syns i den storlek teckningen ritas (inte små hål eller prickar). Teckningen är minst ca 15 % av bildens höjd medan den ritas: välj en närbild för ritandet om saken är liten i helbild.
 5. **Samma tider.** Kritan kommer på 0,4 s, ritar 2–4,5 s, glider till väntplatsen på 0,7 s, svajar under gisspausen (3 s), fyllningen tar 0,5–0,8 s. Kritan × 1,25 i närbild (runda 4: *"bigger crayon"*).
 6. **Godkänn på stillbilder före omrendering.** `render.mjs <scen> --krita` ger ett ark per teckning (`stills/krita/`) på någon minut, och `--snabb --fran --till` en kort film av bara ritandet. Sanna säger ja till arken innan avsnittet renderas om (ca en timme). Proven för 062–065 ligger i `produktion/three-rum/popupbok/krita-prov/` (`fore/` och `efter/`).
+7. **Teckningen blir klar före namnet.** Fyllningen är klar minst 0,4 s innan Malin säger vad det är, så att barnet hinner se och säga det själv. Kortet som tar över efter teckningen är upprätt från första bildrutan det syns. Ett kort som fälls upp med `reser()` efter fyllningen ger teckning, sedan liggande, sedan resning (063:s halsduk).
+8. **Kritan ritar på fri mark.** Platsen för teckningen är fri från andra saker i både helbild och närbild: inget ekollon, ingen stam eller sten inne i konturen.
 
 **En omrendering i taget (Sanna 2026-11-28, *"after layout"*):** en rendering av ett bokavsnitt tar ungefär en timme. Samla allt som väntar (kritan, uppslagets layout, rättningar) och rendera **en gång** när allt är godkänt på stillbilder. Rendera inte om ett avsnitt medan en annan session har ocommittade ändringar i dess `boken.js` eller `uppslaget.js`; vänta tills den rundan är godkänd och committad.
 
