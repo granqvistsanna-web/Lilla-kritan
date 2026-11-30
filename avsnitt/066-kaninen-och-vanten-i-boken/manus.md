@@ -168,7 +168,7 @@ Bilderna visar **röd pulka, gul fågel, rosa vante, ett/två steg och en/två v
 
 [softly] En fikapaus med sällskap.
 
-[warmly] Det är dags att säga hej då.
+[warmly] Vilken rolig vinterdag! Men nu får vi säga hej då.
 
 [warmly] Hej då, lilla fågeln.
 

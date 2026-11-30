@@ -85,3 +85,9 @@ Sannas riktning: samma vinter som 064 med en backe, högre sol, inga träd på b
 - **Trädet:** 0,78 högt och pallen × 1,35, två försökshopp efter "Når du?", snön glider av den höga grenen, landar på nosen och skakas av.
 - **Övrigt:** flimret på marken (z-fighting) borta med `polygonOffset` och `cam.near` 0,25, fågelns flykt och hackande, kritan syns på "Hej då, kritan", fler rörelser på kaninen.
 - Kontrollerat med täta bilder (6/s) och `kod/qa-motion.mjs` (pass).
+
+## Runda 8 – Sannas tre anteckningar (2026-11-30)
+- **Vantarna av** när muggen har landat på sätet (rad 54), inte på rad 51. Rad 51 är 1,65 s kortare och rad 54 lika mycket längre, så tiderna före och efter står kvar.
+- **Närmare utsnitt** från att muggen flyger ner (vyn `mugg`), till klunken.
+- **Rad 68** är "Vilken rolig vinterdag! Men nu får vi säga hej då." (v4, originalet i `produktion/ljud-original/roster/066/malin-68-v4.mp3`) i stället för "Det är dags att säga hej då.". Kaninen nickar. Filmen är 2,8 s längre.
+- Renderat om: 174–208 s och 233 s till slutet, resten ur runda 7.

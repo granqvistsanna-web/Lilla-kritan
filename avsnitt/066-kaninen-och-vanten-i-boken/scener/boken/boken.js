@@ -134,8 +134,8 @@ const MUGGLUFT=v3(0.16,SIDA+0.17,0.40),MUGGFLYG=[m(54)+0.75,m(54)+1.95];   // ri
 const KT={in0:s(57)+0.1,g0:s(57)+0.9,rel0:s(68)-1.4};
 KT.g1=KT.g0+0.25;KT.close=KT.g1+0.3;KT.ut0=KT.rel0+0.3;KT.out0=KT.ut0+0.1;KT.back=KT.out0+0.8;
 KT.r0=KT.in0;KT.r1=KT.back;   // muggen ligger i riggen hela tiden tassarna är framme, så att vantarna aldrig byter sida om den
-// Vantarna av före fikat: tassarna sänks, skakar av sig en vante i taget och den faller ner på pulkans säte.
-const AV={ner:s(51)+3.25,a:[s(51)+3.75,s(51)+4.2],fall:0.5,upp:s(51)+4.95};
+// Vantarna av när muggen har landat på sätet (Sanna 30/11 "later when mug appear"): tassarna sänks, skakar av sig en vante i taget och den faller ner på pulkans säte.
+const AV0=MUGGFLYG[1]+0.1,AV={ner:AV0,a:[AV0+0.5,AV0+0.95],fall:0.5,upp:AV0+1.7};
 const ARMVILA=-58;   // sittande med bara tassar: armarna ner längs sidorna
 const STEG1=[PALLX+PALLSTEG[0][0],SIDA+PALLSTEG[0][1],PALLZ+0.03],STEG2=[PALLX+PALLSTEG[1][0],SIDA+PALLSTEG[1][1],PALLZ+0.03];
 const UNDER=[0.36,SIDA,PALLZ+0.03],VID_PALL=[0.03,SIDA,PALLZ+0.03],NERE=[0.14,SIDA,0.37],FRAMFOR=[-0.10,SIDA,0.395];
@@ -212,6 +212,7 @@ function rawPose(t){const n=+rad(t).id||76;let f=faceAt(t),p={...L.POSE0,armar:[
   {const k=gate(t,AV.ner,AV.upp+0.3);if(k>0){for(const i of [0,1])[f,p]=A.satt(f,p,i,-38+5*Math.sin((t-AV.a[i])*26)*gate(t,AV.a[i]-0.28,AV.a[i]+0.05),k);f={...f,titt:[t<AV.a[0]+0.35?-14:14,14]};}}
   {const k=e(t,AV.upp,AV.upp+0.4);if(k>0)for(const i of [0,1])[f,p]=A.satt(f,p,i,ARMVILA,k);}
   if([13,14,37,49,58].includes(n))[f,p]=nick(f,p,t-sv(n));
+  if(n===68)[f,p]=nick(f,p,t-m(68)-1.7);   // nickar efter "Vilken rolig vinterdag!"
   if(n===5)[f,p]=vink(f,p,t-KH0-4*KHD-0.1,2.0);
   if(n===17||n===73)[f,p]=vink(f,p,t-m(n),LN(n)+0.7,n===73);
   if(n===25)[f,p]=vink(f,p,t-m(25)-0.2,1.9);
@@ -477,14 +478,14 @@ async function bildruta(t){
 }
 
 satt(PARM[1]);scen.updateMatrixWorld(true);
-const KAM=kamera(cam,VY,{fovGlid:true,blur:n=>['vante','fika','mat','kanin1','krona','nara1','fagel','nosa','vantar','klunk','matfagel','hejdanara'].includes(n)?0.005:0.002}),{glid}=KAM;
+const KAM=kamera(cam,VY,{fovGlid:true,blur:n=>['vante','fika','mugg','mat','kanin1','krona','nara1','fagel','nosa','vantar','klunk','matfagel','hejdanara'].includes(n)?0.005:0.002}),{glid}=KAM;
 KAM.oppning(0,s(3)+1.0,'in');
 // Kameran följer berättelsen: in mot ansiktet i reaktionerna, med pulkan ner för backen, ut när något nytt ska synas (Sanna 30/11).
 for(const [t,d,name] of [
   [s(5)-0.6,1.4,'kulle'],[m(6)+0.2,1.7,'kanin1'],[s(9),1.4,'rita1'],[s(13)-0.1,1.5,'pulka'],[s(15)+0.2,1.6,'krona'],
   [rideA+0.75,3.2,'bana'],[s(19)+1.0,1.5,'nara1'],[m(23)+0.5,1.4,'fagel'],[s(25),1.4,'trad'],[s(26),1.2,'uppslag'],[s(27),1.6,'vante'],
   [s(28)+0.2,1.4,'trad'],[s(29),1.2,'strack'],[s(32),1.5,'pall'],[s(37)+0.5,1.5,'pallnara'],[m(42)+0.3,1.4,'nosa'],[s(45)-0.1,1.1,'pall'],
-  [s(46)-0.3,1.4,'vantar'],[s(49)+0.2,1.4,'uppslag'],[s(51)-0.1,1.4,'mat'],[s(55)-0.1,1.6,'fika'],[s(60)+0.1,1.5,'klunk'],[s(64)-0.2,1.5,'mat'],
+  [s(46)-0.3,1.4,'vantar'],[s(49)+0.2,1.4,'uppslag'],[s(51)-0.1,1.4,'mat'],[MUGGFLYG[0]-0.2,1.6,'mugg'],[s(60)+0.1,1.5,'klunk'],[s(64)-0.2,1.5,'mat'],
   [s(67)+2.1,1.5,'matfagel'],[s(70),1.2,'tradnara'],[s(71)-0.1,1.2,'kritahej'],[s(72),1.4,'hejda'],[m(73)-0.3,1.3,'hejdanara'],[s(74),1.4,'uppslag']])glid(t,d,name);
 KAM.slutet(S('slut'),insida);
 const VOL=f=>/kanin/.test(f)?1.2:/fagel-pip/.test(f)?0.65:/glitter/.test(f)?0.55:0.7;
