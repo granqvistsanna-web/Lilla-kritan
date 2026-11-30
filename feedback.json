@@ -14944,5 +14944,45 @@
   "fixed": false,
   "at": 1796025446605,
   "render": "2026-11-30 08:32 (Dina ändringar 29/11 + QA 29/11 sammanslagna: fågelmamman, bryggan till hej då, djuren före frågan, kannan, fjärilen, kameraåkningar. Scenen utan prenumerera)"
+ },
+ "59zrc18y6bmx3hagd4": {
+  "ep": "055",
+  "time": "2:59",
+  "sec": 179,
+  "tags": [],
+  "note": "improve transition of putting down toothbrush on sink",
+  "fixed": false,
+  "at": 1796055866968,
+  "render": "2026-11-28 22:31 (omgång 7: tandkrämen står synlig bredvid muggen)"
+ },
+ "dt9pfl2gdqmx3hatya": {
+  "ep": "055",
+  "time": "1:14",
+  "sec": 74,
+  "tags": [],
+  "note": "add towel behind fox on wall",
+  "fixed": false,
+  "at": 1796055884578,
+  "render": "2026-11-28 22:31 (omgång 7: tandkrämen står synlig bredvid muggen)"
+ },
+ "wppcg91rjamx3hbcw6": {
+  "ep": "055",
+  "time": "0:19",
+  "sec": 19,
+  "tags": [],
+  "note": "add a little bathduck laying on the floow, with eye",
+  "fixed": false,
+  "at": 1796055909126,
+  "render": "2026-11-28 22:31 (omgång 7: tandkrämen står synlig bredvid muggen)"
+ },
+ "h08dqrf24dmx3hc31k": {
+  "ep": "055",
+  "time": "1:45",
+  "sec": 105,
+  "tags": [],
+  "note": "remove the bathroom bg sound, no water tub in this bathroom",
+  "fixed": false,
+  "at": 1796055943016,
+  "render": "2026-11-28 22:31 (omgång 7: tandkrämen står synlig bredvid muggen)"
  }
 }
