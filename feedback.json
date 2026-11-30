@@ -14297,9 +14297,10 @@
   "sec": 116,
   "tags": [],
   "note": "have buny be more active when doing snöbollar",
-  "fixed": false,
+  "fixed": true,
   "at": 1795889794598,
-  "render": "2026-11-28 19:11 (Snögubben byggs: stenar, pinnar, kritans morot, levande snögubbe; speglad fågel, siffror 1–3, entré. Förhandsvisning (--snabb), 4:51)"
+  "render": "2026-11-28 19:11 (Snögubben byggs: stenar, pinnar, kritans morot, levande snögubbe; speglad fågel, siffror 1–3, entré. Förhandsvisning (--snabb), 4:51)",
+  "fixedAt": 1796026662260
  },
  "9wp4o58lmemx0qfj85": {
   "ep": "064",
