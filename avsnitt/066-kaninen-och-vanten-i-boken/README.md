@@ -1,6 +1,6 @@
 # 066 – Kaninen och vanten i boken
 
-Lokalt rörelseprov · uppdaterat 2026-11-29. Inte en slutgodkänd film.
+**Godkänd av Sanna 2026-11-30.** Färdig film: `film/avsnitt-066.mp4` (4:28, med prenumerera-kortet). Avsnitten nedan är arbetsanteckningar.
 
 - **Manus:** Sannas färdiga version i `manus.md`, 75 repliker i `rost.txt`.
 - **Röst:** 75 m4a-filer under `assets/ljud/roster/kaninen-och-vanten-i-boken/`, toppnormaliserade mot −3 dBFS. Hela originalet och de obehandlade delningarna är bevarade i `produktion/ljud-original/roster/066/` (gitignorerade enligt projektet).

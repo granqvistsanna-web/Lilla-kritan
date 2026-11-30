@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 066 Kaninen och vanten i boken
 
-Kanal: **lilla kritan**. Fil: `film/avsnitt-066.mp4` (4:28, scenen 4:21,6 och prenumerera-kortet sist, ingen logga; **inte ihopsatt än**, väntar på Sannas godkännande av `film/avsnitt-066-granskning.mp4`, sedan `film/satt-ihop.sh`). Undertexter: `film/avsnitt-066.sv.srt` (Malins 70 repliker som hörs i filmen, tider från scenens radtider; de fem tysta raderna 48, 51, 63, 65 och 74 är inte med). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans bok, "Vanten", utan längd). Ställ in **Ja, det är gjort för barn**.
+Kanal: **lilla kritan**. Fil: `film/avsnitt-066.mp4` (4:28, scenen och prenumerera-kortet sist, ingen logga; godkänd av Sanna 2026-11-30). Undertexter: `film/avsnitt-066.sv.srt` (Malins 70 repliker som hörs i filmen, tider från scenens radtider; de fem tysta raderna 48, 51, 63, 65 och 74 är inte med). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans bok, "Vanten", utan längd). Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång, berättad i den uppfällbara boken (Kritans bok, som 062–065): Malin berättar och kaninen svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
