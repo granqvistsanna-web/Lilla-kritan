@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 055 Räven borstar tänderna
 
-**Inte uppladdad än.** Kanal: **lilla kritan**. Fil: `film/avsnitt-055.mp4` (3:39, slutrenderad 2026-11-30 med introt *Djuren hittar på!* och prenumerera-kortet). Undertexter: `film/avsnitt-055.sv.srt`. Miniatyr: `thumbnail/miniatyr-strimma.png` (A), `thumbnail/miniatyr-utan-text.png` (B). Ställ in **Ja, det är gjort för barn**.
+**Live 30 nov 2026: https://youtu.be/kTrM2mZHrkc** (spellistor: lilla kritan – alla avsnitt, Vardagsberättelser). Kanal: **lilla kritan**. Fil: `film/avsnitt-055.mp4` (3:39, slutrenderad 2026-11-30 med introt *Djuren hittar på!* och prenumerera-kortet). Undertexter: `film/avsnitt-055.sv.srt`. Miniatyr: `thumbnail/miniatyr-strimma.png` (A), `thumbnail/miniatyr-utan-text.png` (B). Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång, som 020 Grisen badar: Malin berättar och räven svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
@@ -11,7 +11,7 @@ Kapitlen är radernas tider i `scener/badet/rader.json` plus introts 3,3 s (2026
 ## Titel
 
 ```
-Räven borstar tänderna 🦊🪥 | Bilderbok för de minsta – hjälp räven att hitta tandkrämen | Lilla Kritan
+Räven borstar tänderna 🦊🪥 | Bilderbok för de minsta – hjälp räven hitta tandkrämen | Lilla Kritan
 ```
 
 ## Beskrivning
@@ -55,6 +55,6 @@ bilderbok, bilderbok för barn, saga för barn, berättelse för barn, högläsn
 
 - Målgrupp: Ja, det är gjort för barn
 - Spellistor: **lilla kritan – alla avsnitt** och **Vardagsberättelser**
-- Kategori: samma som 020
+- Kategori: Underhållning (samma som 020)
 - Språk: svenska
 - Synlighet: Offentlig
