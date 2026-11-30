@@ -122,14 +122,14 @@ export async function byggUppslaget(scen) {
 // sol-orange.png: skivan i (511, 512), r ca 340 px (k 1,36)
 // o (Sanna 28/11 0:47 "add more expression/personality, happy face or wink eye"): glad 0–1 (kinderna upp och rödare, större leende), gap 0–1
 // (öppen mun), blink [v, h] 0–1 (1 = ögat stängt i en glad båge)
-function solAnsikte(i, cx, cy, k, { glad = 0, gap = 0, blink = [0, 0] } = {}) {
+function solAnsikte(i, cx, cy, k, { glad = 0, gap = 0, blink = [0, 0], titt = [0, 0] } = {}) {
   const c = duk(i.width, i.height), x = c.getContext('2d'); x.drawImage(i, 0, 0);
   x.translate(cx, cy); x.scale(k, k); x.translate(-433, -434); cx = 433; cy = 434;
   x.lineCap = x.lineJoin = 'round';
   x.fillStyle = `rgba(236,92,96,${0.5 + 0.2 * glad})`; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * 128, cy + 50 - 8 * glad, 42 + 6 * glad, 28 + 4 * glad, 0, 0, 7); x.fill(); }
-  [-1, 1].forEach((s, j) => { const b = blink[j], ex = cx + s * 78, ey = cy - 30;
-    if (b > 0.55) { x.strokeStyle = '#3A2414'; x.lineWidth = 15; x.beginPath(); x.arc(ex, ey + 18 + 10 * (1 - b), 31, Math.PI * 1.16, Math.PI * 1.84); x.stroke(); return; }
-    x.fillStyle = '#3A2414'; x.beginPath(); x.ellipse(ex, ey, 24 + 3 * glad, (32 + 3 * glad) * (1 - 0.9 * b), 0, 0, 7); x.fill();
+  [-1, 1].forEach((s, j) => { const b = blink[j], ex = cx + s * 78 + titt[0], ey = cy - 30 + titt[1];
+    if (b > 0.5) { const w = 27 + 3 * b, k = 44 * (b - 0.5); x.strokeStyle = '#3A2414'; x.lineWidth = 15; x.beginPath(); x.moveTo(ex - w, ey + 8 + k * 0.4); x.quadraticCurveTo(ex, ey + 8 - k * 1.8, ex + w, ey + 8 + k * 0.4); x.stroke(); return; }   // från ett streck till en glad båge (Sanna 30/11)
+    x.fillStyle = '#3A2414'; x.beginPath(); x.ellipse(ex, ey + 16 * b, 24 + 3 * glad, (32 + 3 * glad) * (1 - 1.5 * b), 0, 0, 7); x.fill();
     x.fillStyle = '#FFF'; if (b < 0.3) { x.beginPath(); x.arc(ex + 8, ey - 12, 9 + 2 * glad, 0, 7); x.fill(); } });
   // munnen: leendet växer, gap öppnar den nedåt (halvmåne med tunga)
   const mr = 62 + 16 * glad, v0 = 0.22 - 0.07 * glad;

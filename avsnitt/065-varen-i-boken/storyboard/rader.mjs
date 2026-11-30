@@ -108,7 +108,7 @@ export const RADER = [
   { id: '06b', d: 0.2 + L(9) + SVAR + L(10) + 0.8, plats: 'Musen, halvbild', malin: [[9, 0.2], [10, 0.2 + L(9) + SVAR]], ljud: [M('mus-fortjust-3', 0.2 + L(9) + 0.2)],
     bild: 'Musen tittar på blommorna och sedan på oss. Pausen: förtjust pip, nick', ljudtext: 'mus-fortjust', s: {} },
   { id: '07', d: 1.27 + L(11) + 0.6, plats: 'Solen och rabatten, halvbild', malin: [[11, 1.27]], ljud: [['tindra/tindra-3', 0.3, 0.5]],
-    bild: 'Solen glimtar högt uppe till höger, paus 1 s', ljudtext: 'tindra svagt', s: { vy: 'halv-sol' } },
+    bild: 'Solen ler mjukt med stängd mun, blinkar och tittar ner mot blommorna, paus 1 s', ljudtext: 'tindra svagt', s: { vy: 'halv-sol' } },
   { id: '07b', d: 1.2 + L(12) + 1.2, plats: 'Rabatten, halvbild', malin: [[12, 1.2]],
     bild: 'Tulpanerna hänger sakta ner, en i taget (röd, gul, lila, 1 s mellan), med en långsam vickning', ljudtext: '–', s: { vy: 'rabatt', rod: 'hanger', gul: 'hanger', lila: 'hanger' } },
   { id: '08', d: 0.4 + L(13) + 1.2, plats: 'Musen, närbild', malin: [[13, 0.4]], ljud: [M('mus-nyfiken-3', 0.4 + L(13) + 0.2)],
@@ -119,7 +119,7 @@ export const RADER = [
   // --- Vattenkannan ---
   { id: '09', d: 0.4 + L(15) + 3.0, plats: 'Gräset bredvid musen, nära', malin: [[15, 0.4]], ljud: [['krita-ritar/krita-ritar-1', 0.2]],
     bild: 'Kritan ritar en vattenkanna i gräset bredvid musen och svajar. Gissning 2: paus 3 s', ljudtext: 'kritan ritar', s: { vy: 'kanna', kanna: 'kontur', kritan: true } },
-  { id: '10', d: 1.2 + L(16) + 0.9, plats: 'Gräset bredvid musen, nära', malin: [[16, 1.2]], ljud: [['glitter/glitter-1', 0.1], ['pop/pop-2', 0.85], M('mus-fortjust-1', 1.2 + L(16) + 0.2)],   // QA 29/11: Malin när kannan står upp
+  { id: '10', d: 1.2 + L(16) + 0.9, plats: 'Gräset bredvid musen, nära', malin: [[16, 1.2]], ljud: [['glitter/glitter-1', 0.1], ['pop/pop-2', 1.1], M('mus-fortjust-1', 1.2 + L(16) + 0.2)],   // QA 29/11: Malin när kannan står upp
     bild: 'Kannan fylls i och kortet fälls upp. Musen ser den och får stora glada ögon (kawaii)', ljudtext: 'glitter, pop, mus-fortjust', s: { kanna: 'gras', kritan: false } },
   { id: '11', d: 0.3 + L(17) + 1.2, plats: 'Musen, närbild', malin: [[17, 0.3]], ljud: [M('mus-hej-3', 0.3 + L(17) + 0.2)],
     bild: 'Musen nickar', ljudtext: 'glatt pip (mus-hej)', s: { vy: 'nara' } },
@@ -178,13 +178,13 @@ export const RADER = [
   { id: '24b', d: 0.3 + L(39) + 1.0, plats: 'Boet, nära', malin: [[39, 0.3]], ljud: [['glimt/glimt-1', 0.3], M('mus-fortjust-1', 0.3 + L(39) + 0.2)],
     bild: 'Boet glimtar på sitt ord. Musen får kawaii-ögon', ljudtext: 'glimt, mus-fortjust', s: { vy: 'bo' } },
   { id: '24c', d: 0.3 + L(40) + 0.6, plats: 'Boet, närbild', malin: [[40, 0.3]], ljud: [['glimt/glimt-1', 0.4], ['glimt/glimt-2', 0.9], ['glimt/glimt-1', 1.4]],
-    bild: 'Äggen glimtar ett i taget på "ett, två, tre"', ljudtext: 'glimt ×3 svagt', s: { vy: 'bo-nara' } },
+    bild: 'Äggen glimtar ett i taget på "ett, två, tre", en siffra under varje ägg', ljudtext: 'glimt ×3 svagt', s: { vy: 'bo-nara' } },
   { id: '24d', d: 0.5 + L(41) + 0.6, plats: 'Boet, närbild', malin: [[41, 0.5]], ljud: [['fagel-pip/fagel-pip-1', 0.1], M('mus-pratar-1', 0.5 + L(41) + 0.2)],
     bild: 'En fågel piper svagt i trädet', ljudtext: 'fågel-pip svagt, mus-pratar (mysigt)', s: {} },
 
   // Sanna 28/11 3:24 "eggs hatch and small bird babies pop out", 3:32 "mother bird might feed baby birds worm"
-  { id: '24e', d: 10.7 + L(54) + 0.7, plats: 'Boet, nära', malin: [[49, 0.9], [50, 3.35], [54, 10.7]], ljud: [['glimt/glimt-1', 10.7, 0.4], ['glimt/glimt-2', 11.75, 0.4], ['glimt/glimt-1', 12.8, 0.4]],
-    bild: 'Alla tre äggen vickar på "rör sig". Det vänstra spricker på "Knack, knack" och öppnar sig på "ett litet hål", sedan mitten och höger. Ungarna är rosa, i lite olika nyanser, och kommer upp med den övre skalhalvan som hatt. De tittar på varandra och på oss, och Malin räknar dem', ljudtext: 'knack lågt, knaster, pop, ungarnas pip', s: { vy: 'bo-ungar' } },
+  { id: '24e', d: 13.2 + L(54) + 0.7, plats: 'Boet, nära', malin: [[49, 0.9], [50, 3.35], [54, 13.2]], ljud: [['glimt/glimt-1', 13.2, 0.4], ['glimt/glimt-2', 14.25, 0.4], ['glimt/glimt-1', 15.3, 0.4]],
+    bild: 'Alla tre äggen vickar på "rör sig". Det vänstra spricker på "Knack, knack" och öppnar sig på "ett litet hål", sedan mitten och höger. Ungarna är rosa, i lite olika nyanser, och kommer upp med den övre skalhalvan som hatt: skalet spricker, ungen kikar ut och dyker ner, ägget darrar, och sedan kommer den upp. Mamman sitter vänd mot äggen och lutar sig närmare. Malin räknar, en siffra under varje unge (Sanna 30/11)', ljudtext: 'knack lågt, knaster, pop, ungarnas pip', s: { vy: 'bo-ungar' } },
   { id: '24f', d: 1.5, plats: 'Musen, närbild', ljud: [M('mus-fortjust-2', 0.5)],
     bild: 'Musen tittar upp mot boet, överraskad och sedan kawaii', ljudtext: 'mus-fortjust', s: { vy: 'nara' } },
   { id: '24f2', d: 6.2, plats: 'Boet, nära', malin: [[51, 0.4], [52, 3.5]], ljud: [['vingflax/vingflax-2', 4.85]],

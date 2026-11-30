@@ -87,7 +87,7 @@ Lilla Kritans logotyp 1 s, sedan skrivbordet med den stängda gröna boken. Inge
 | 05b | Halvbild, två knoppar till växer upp ur gräset (röd, lila). De slår ut en i taget på *"blir blommor"* | Titta. Knopparna blir blommor. | `glimt` ×2 |
 | 06 | Halvbild, musens kort fälls upp i gräset. Musen vinkar | Hej, musen! Hej, hej! | `pop`, `mus-hej` |
 | 06b ✱ | Samma, musen tittar på blommorna och sedan på oss. **Pausen:** förtjust pip | Tycker du om blommorna? *(paus: förtjust pip, nick)* Ja, nu är det vår! | `mus-fortjust` |
-| 07 | Halvbild mot solen och rabatten: solen glimtar. Paus 1 s | Solen skiner. | `tindra` svagt |
+| 07 | Halvbild mot solen och rabatten: solen ler mjukt med stängd mun, blinkar och tittar ner mot blommorna (Sanna 30/11). Paus 1 s | Solen skiner. | `tindra` svagt |
 | 07b | Samma, tulpanerna hänger sakta ner, en i taget (1 s var) | Men blommorna hänger ner. | – |
 | 08 | Närbild, musen lutar huvudet, öronen sjunker | De är törstiga. Blommor behöver vatten. | `mus-nyfiken` |
 | 08b ✱ | Samma, musen tittar på oss. **Pausen:** nyfiket pip | Hm … vad gör vi nu? *(paus: nyfiket pip)* | `mus-pratar` |
@@ -115,11 +115,11 @@ Lilla Kritans logotyp 1 s, sedan skrivbordet med den stängda gröna boken. Inge
 | 23b | Samma, öronen vickar, fjärilen flyger tillbaka till sin blomma | Ha ha, det kittlas! | `mus-fniss-kort` |
 | 24 | Musen tittar upp och kameran åker efter blicken upp till lövträdet: boet ligger i grenen (det har stått där hela tiden, litet i helbilderna). En fågel piper i trädet. **Gissning 3** | Titta upp i trädet. Vad finns där? *(gisspaus 1,8 s, QA 29/11)* | `fagel-pip` svagt |
 | 24b | Närmare, boet glimtar på sitt ord. Musen `kawaii` | Ett fågelbo! | `glimt`, `mus-fortjust` |
-| 24c | Närbild på boet, äggen glimtar ett i taget | Ett, två, tre små ägg. | `glimt` ×3 svagt |
+| 24c | Närbild på boet, mamman sitter vänd mot äggen. Äggen glimtar ett i taget och får var sin siffra (Sanna 30/11) | Ett, två, tre små ägg. | `glimt` ×3 svagt |
 | 24d | Samma, en fågel piper svagt i trädet | På våren lägger fåglarna ägg. | `fagel-pip` svagt, mysigt pip |
-| 24e | Närbild på boet, kameran glider närmare. Alla tre äggen vickar på *"rör sig"*. Det vänstra spricker på *"Knack, knack"* och öppnar sig på *"litet hål"*, sedan mitten och höger (Sanna 28/11). Ungarna är rosa i tre nyanser, ser ut mot oss och på varandra | Titta, äggen rör sig! · Knack, knack … ett litet hål! · En fågel … två fåglar … tre fåglar! *(den sista lånad ur 043)* | `knack`, `knaster`, `pop`, `fagelunge-pip` |
+| 24e | Närbild på boet, kameran glider närmare. Alla tre äggen vickar på *"rör sig"*. Det vänstra spricker på *"Knack, knack"* och öppnar sig på *"litet hål"*, sedan mitten och höger (Sanna 28/11). Varje unge kikar ut under skalet, dyker ner, ägget darrar och sedan kommer den upp. Mamman lutar sig närmare och gör ett litet skutt (Sanna 30/11). En siffra per unge när Malin räknar. Ungarna är rosa i tre nyanser, ser ut mot oss och på varandra | Titta, äggen rör sig! · Knack, knack … ett litet hål! · En fågel … två fåglar … tre fåglar! *(den sista lånad ur 043)* | `knack`, `knaster`, `pop`, `fagelunge-pip` |
 | 24f | Musen närbild, överraskad och sedan glad | – | `mus-fortjust` |
-| 24f2 | Boet: ungarna blir glada alla tre. Mittens skalhatt tippar av, de gapar och piper. Mamman flyger iväg | Tre små fågelungar! · De är hungriga. | `fagelunge-pip`, `vingflax` |
+| 24f2 | Boet: ungarna blir glada alla tre. Mittens skalhatt tippar av, de gapar och piper. Mamman flyger iväg åt vänster | Tre små fågelungar! · De är hungriga. | `fagelunge-pip`, `vingflax` |
 | 24f3 | Musen närbild, tittar nyfiket efter mamman | – | `mus-nyfiken` |
 | 24g | Boet: mamman kommer med tre maskar och matar ungarna, en i taget (Sanna 28/11) | Mamman har mat. · Nu får den lilla fågeln också. Mums! *(den sista lånad ur 043)* | `vingflax`, `slurp`, `fagelunge-pip` |
 | 24h | Halvbild på musen vid blommorna efter matningen. Musen tittar från boet till oss | Det är dags att säga hej då. | fågelkvitter mjukt |
