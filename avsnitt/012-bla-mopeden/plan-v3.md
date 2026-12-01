@@ -19,6 +19,8 @@ Scenerna (sångtid): `ralsen` 0–88,9, `discot` 88,9–117,4, `slutet` 117,4–
 
 **Intro, slut och puts 2026-12-01 (Sanna: "gör sångintro, prenumerera-kort och outro och polish flow and animations overall"):** blått sångintro (`intro/`, svepet glider ut i ritscenen), `film/satt-ihop.sh` sätter ihop allt. Sångens instrumentala slut (143–166 s) bär nu hela avslutet: tåget åker iväg, kritirisen sluter sig runt räven (150,8–152,9), prenumerera-kortet (153,2–159,9) och outrot (`scener/outro`, 159,9–166,8: dagens teckning, figurerna vinkar, tåget rullar ut och lämnar LILLA KRITAN efter sig, blått kritsvep). Tvättlinan och busken på hemvägen (13d, 13e) är därför borta. Putsat: tvättbjörnen och pandan kliver på som räven, kameran glider längs tåget i 07a, 07f, 13b och 13c i stället för att skära av loket, rökpuffar på "Tut, tut", räven suckar i 07b, alla kikar upp och fnissar när de gömmer sig i discot, lugn inzoomning i långa bilder.
 
+**Feedback på slutfilmen 2026-12-01 (16 punkter):** hela jingeln i introt (8,7 s, avsnittstid = sångtid + 19,3), lägre ljud i ritscenen (kritan 1,6 → 0,6, skogen 5 → 1,8), rävläten över "Tut, tut!" (3,95 och 4,5 s), räven 14 % större i hytten (`FSR` 0,5), 03a–03d och 04g med vidare utsnitt, kameran följer fågeln in (05a) och glider vidare till strumporna utan klipp (05c–05d), nytt par strumpor (`rekvisita/strumpor-bla.md`), bärbusken 6,5 s i stället för 3,7 (05e och 06a borttagna ur `ralsen`), 06e och 07a är samma tagning så att kullen står kvar, en sten på rälsen (hjulen rullar över den) får de översta bären att falla, dansmärket är en liten räv som gör rörelsen, jätteglad blundar bara en kort stund per åtta slag (`blundar` i `varld.js`).
+
 ## Vad som ändras mot v2-planen
 
 | Förut | Nu | Varför |

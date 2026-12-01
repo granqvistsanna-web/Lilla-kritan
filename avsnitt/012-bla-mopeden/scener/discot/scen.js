@@ -8,13 +8,26 @@ const tag = byggTag(grupp($('tag'), '', 'tagbild'), 0);
 let F;
 const KL = [88.9, 91.9, 94.0, 96.1, 101.2, 102.7, 105.2, 110.2, 111.9, 115.1, 116.35], ID = ['09a', '09b', '09c', '09d', '09e', '09f', '09g', '09h', '10a', '10d', '10e'];
 const MARK = [[112.2, 'f'], [113.3, 's'], [114.3, 'b'], [115.6, 't']], PL = [[494, 178], [716, 134], [1204, 134], [1426, 178]];
-const SAK = { f: r => fagel(4, r * .52, r * 1.35, { t: 0 }), s: r => strumpa(0, 0, r * 1.15, 8), b: r => [[-.32, .24], [.32, .24], [0, -.26]].map(([a, b]) => bar(a * r, b * r, r * .31)).join(''),
+const SAK = { f: r => fagel(4, r * .52, r * 1.35, { t: 0 }), s: r => strumpa(-r * .38, -r * .04, r * 1.02, 0) + strumpa(r * .3, r * .06, r * 1.02, 6, 1), b: r => [[-.32, .24], [.32, .24], [0, -.26]].map(([a, b]) => bar(a * r, b * r, r * .31)).join(''),
   t: r => `<g transform="scale(${r / 110})"><path d="M-46 -62H46V24A46 46 0 0 1 -46 24Z" fill="#3E7BDE" stroke="#fff" stroke-width="14" paint-order="stroke" stroke-linejoin="round"/><path d="M0 -50V22" stroke="#27529e" stroke-width="7" stroke-linecap="round"/></g>` };
 const marke = (x, y, r, u, inne) => `<g transform="translate(${f1(x)} ${f1(y + u.dy * r / 80)}) rotate(${f1(u.rot)}) translate(0 ${f1(r)}) scale(${f1(u.sx)} ${f1(u.sy)}) translate(0 ${f1(-r)})"><circle r="${f1(r + 3 + r * .06)}" fill="#fff" filter="url(#vax)"/><circle r="${f1(r - r * .04)}" fill="#E3EEFD"/>${inne}</g>`;
-const ST = 'fill="none" stroke="#24509e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"';
-const TECK = { not: `<g ${ST}><path d="M-30 30V-34L34 -46V18"/></g><ellipse cx="-44" cy="32" rx="17" ry="13" fill="#24509e"/><ellipse cx="20" cy="20" rx="17" ry="13" fill="#24509e"/>`, rulla: `<g ${ST}><path d="M-40 4A42 42 0 0 1 34 -26M40 -4A42 42 0 0 1 -34 26M34 -50V-24H8M-34 50V24H-8"/></g>`,
-  gom: `<g ${ST}><path d="M-54 -4Q-32 22 -10 -4M10 -4Q32 22 54 -4M-48 12l-8 12M-32 18v13M32 18v13M48 12l8 12"/></g>`, hopp: `<g ${ST}><path d="M-46 36Q0 -84 46 36" stroke-dasharray="2 20"/><path d="M-60 48H-30M30 48H60"/></g><circle cx="0" cy="-26" r="15" fill="#24509e"/>` };
-Object.assign(TECK, { klapp: `<g ${ST}><path d="M-14 -34V30M14 -34V30" stroke-width="22"/><path d="M-48 -30l-12 -10M-52 0h-14M48 -30l12 -10M52 0h14"/></g>`, stampa: `<g ${ST}><path d="M-8 -46V12H34" stroke-width="22"/><path d="M-60 48H60"/></g>`, vinka: `<g ${ST}><path d="M0 44V-8" stroke-width="24"/><path d="M-22 -14V-40M0 -16V-50M22 -14V-40" stroke-width="14"/><path d="M-50 -36q-12 14 0 28M50 -36q12 14 0 28"/></g>` });
+// Danshjälpen uppe till höger (Sanna 2026-12-01: "better dance help"): en liten räv i märket gör samma rörelse på samma ord, nära på det som rör sig
+// (händerna, fötterna, ögonen, hoppet, tassen). Samma slag-upp och avdragning som 008:s och 013:s dansmärke. Ingen text, inga pilar.
+const MX = 1722, MY = 182, MR = 150;
+const MLAGE = { klapp: [0.46, 205], stampa: [0.31, 94], gom: [0.5, 238], hopp: [0.235, 96], vinka: [0.31, 118] };   // rävens skala och fötternas y i märket
+const MTASS = (x, y, rot) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${rot})"><ellipse rx="33" ry="40" fill="#4A2B20" stroke="#fff" stroke-width="5"/>${[-13, 0, 13].map(a => `<circle cx="${a}" cy="${-20 + Math.abs(a) * 0.3}" r="5" fill="#E9B9A4"/>`).join('')}<ellipse cy="8" rx="12" ry="9" fill="#E9B9A4"/></g>`;
+const MSTR = (u, p) => u <= 0.02 ? '' : `<g stroke="#24509e" stroke-width="7" stroke-linecap="round" opacity="${f1(Math.sqrt(u))}">${p.map(([a, b, c, d]) => `<path d="M${a} ${b}L${f1(lerp(a, c, u))} ${f1(lerp(b, d, u))}"/>`).join('')}</g>`;
+function market(s, q) {
+  const i = TID.indexOf(q), slut = TID[i + 1][0] - 0.1, u = s - q[0] - 0.1, typ = q[1], k = s > slut - 0.2 ? sm((slut - s) / 0.2) : 1, sl = markeSlag(u), L = F.mark.L, [z, y] = MLAGE[typ];
+  $('mk').style.display = ''; $('mk').setAttribute('transform', `translate(${MX} ${f1(MY + sl.dy * 0.7)}) rotate(${f1(sl.rot)}) scale(${f1(k)}) translate(0 ${MR}) scale(${sl.sx.toFixed(3)} ${sl.sy.toFixed(3)}) translate(0 ${-MR})`);
+  F.mark.vis(true); F.mark.stall(0, y, z); let p = { ...L.POSE0 }, f = U('mark', 'glad', 'jatteglad', 1), h = '';
+  if (typ === 'klapp') { p = klappa(L, s); p.x = 0; p.luta = 0; }
+  if (typ === 'stampa') { p = stampa(L, s); p = { ...p, x: 0, luta: 0, benY: p.benY.map(v => v * 2.2) }; h = `<path d="M-96 99H96" stroke="#24509e" stroke-width="8" stroke-linecap="round"/>` + STTID.map((t, j) => MSTR(bump(t - 0.02, t + 0.34, s), [[-1, 1], [1, 1]].map(([d]) => { const x = (STV[j] > 0 ? -30 : 30); return [x + d * 30, 86, x + d * 62, 58]; }))).join(''); }
+  if (typ === 'gom') { const upp = tittut(s, [[0, q[0] + 0.5], [s < 104 ? 100.55 : 109.55, 120]]); f = U('mark', 'glad', 'jatteglad', upp); for (const d of [-1, 1]) h += MTASS(d * lerp(46, 108, upp), lerp(-22, 62, upp), d * lerp(-8, 14, upp)); }
+  if (typ === 'hopp') { p = hoppa(L, s, s < 104 ? HOPP1 : HOPP2, 300); p.x = 0; p.luta = 0; h = `<path d="M-74 104H74" stroke="#24509e" stroke-width="8" stroke-linecap="round"/>`; }
+  if (typ === 'vinka') { p = { ...L.POSE0, armar: [8, 100 + 16 * Math.sin(2 * Math.PI * (s - 102.8) / 0.62)] }; }
+  F.mark.rita(s, f, p, true, false); $('mkex').innerHTML = h;
+}
 const TID = [[91.9, 'klapp'], [94.0, 'stampa'], [96.1, 'gom'], [101.2, 'hopp'], [102.7, 'vinka'], [105.2, 'gom'], [110.2, 'hopp'], [111.8, null]];
 const stj = (s, t0, pts) => pts.map(([x, y, r], i) => stjarna(x, y, 30 * r * markePoppa(s - t0 - i * 0.06, 0.9))).join('');
 const vrid = s => -1 + 2 * ((Math.sin(s * 0.45) + 1) / 2);
@@ -30,7 +43,7 @@ const AL = ['tilda', 'pim', 'rav'];
 const tittut = (s, ts) => Math.max(...ts.map(([a, b]) => puls(a - 0.04, a + 0.22, b, b + 0.28, s)));   // 1 = uppe
 // medan de gömmer sig: kikar upp med öppna ögon (ki = [från, till]), sjunker igen och fnissar i takt
 const nara = (n, s, upp, x, k, dy, ner, ki) => { const kik = puls(ki[0], ki[0] + 0.3, ki[1], ki[1] + 0.35, s), fn = (1 - upp) * Math.max(...[0.5, 1.06, 1.62].map(d => bump(ki[1] + d, ki[1] + d + 0.36, s)));
-  fig(n, s, kik > 0.02 ? U(n, 'fnissig', 'nyfiken', kik) : U(n, 'fnissig', 'jatteglad', 1.4 * upp), { armar: [8 + 92 * upp, 8 + 92 * upp], strack: 0.03 * bump(0.5, 1, upp) + 0.02 * fn, rikt: 0.5 * kik * Math.sin(Math.PI * (s - ki[0]) / (ki[1] - ki[0] + 0.3) * 1.5) }, x, lerp(ner, dy, upp) - (90 * kik + 16 * fn) * k, k, dans(s, 0.3 + 0.35 * (1 - upp))); };
+  fig(n, s, kik > 0.02 ? U(n, 'glad', 'nyfiken', kik) : U(n, 'glad', 'jatteglad', 1.4 * upp), { armar: [8 + 92 * upp, 8 + 92 * upp], strack: 0.03 * bump(0.5, 1, upp) + 0.02 * fn, rikt: 0.5 * kik * Math.sin(Math.PI * (s - ki[0]) / (ki[1] - ki[0] + 0.3) * 1.5) }, x, lerp(ner, dy, upp) - (90 * kik + 16 * fn) * k, k, dans(s, 0.3 + 0.35 * (1 - upp))); };
 
 // Dansen (Sanna 2026-12-01 "more fluid character dances", receptet i lk-figur 3c som i 006): alla tre i en enda helbild hela tiden. Tyngden landar på slaget,
 // andra foten lyfts, armar, huvud och svans kommer lite efter (riggens dansa). Klapp, stampa, hoppa och vinka läggs ovanpå gunget och glider in över 0,4 s.
@@ -61,7 +74,7 @@ function lage(n, s) { const L = F[n].L, t = s - FORS[n];
 function lageMjuk(n, s) { const b = DEL.findLast(d => d > 89 && s >= d && s < d + 0.4), nu = lage(n, s); if (b === undefined) return nu;
   return { ...nu, ...F[n].L.blandaPose(lage(n, b - 0.001), nu, sm((s - b) / 0.4)) }; }
 const figD = (n, s, f, p, x = DX[n], y = GOLV, k = 0.68) => { const q = F[n]; q.vis(true); q.stall(x, y, k); q.rita(s, f, { ...q.L.POSE0, ...p }); };
-// öppna ögon fem slag, glada bågar tre, inte alla på en gång
+// jätteglad på orden; ögonen är öppna utom en kort stund per åtta slag (blundar i ../varld.js), inte alla på en gång
 const min_ = (n, s, extra = 0) => { const c = (((SLAGNR(s) + { tilda: 0, rav: 3, pim: 6 }[n]) % 8) + 8) % 8; return U(n, 'glad', 'jatteglad', Math.max(extra, del(4.6, 5, c) * (1 - del(7.6, 8, c)))); };
 const ALLA = (s, extra = 0) => { for (const n of AL) figD(n, s, min_(n, s, extra), lageMjuk(n, s)); kamera(1.02 + 0.02 * Math.sin(2 * Math.PI * (s - 90) / 11), 960, 548); };
 const SPEL = {
@@ -84,11 +97,13 @@ window.seek = t => {
   ljus(s); SPEL[id](s);
   // danstecknet: slås upp på sin rad
   const q = TID.findLast(k => k[0] <= s + 0.1); let h = '';
-  if (q && q[1]) h += marke(1735, 148, 96, markeSlag(s - q[0] - 0.1), `<g transform="scale(1.15)">${TECK[q[1]]}</g>`);
+  $('mk').style.display = 'none'; if (q && q[1]) market(s, q);
   // samlingen: stort på ordet, flyger till bågen efter 1,2 s
   if (s > 111.5) MARK.forEach(([t0, n], k) => { const u = s - t0; if (u < -0.18) return; const g = n === 't' ? 1 : sm((u - 0.62) / 0.4), x = lerp(960, PL[k][0], g), y = lerp(470, PL[k][1], g) - 60 * Math.sin(Math.PI * g) * (n === 't' ? 0 : 1), r = lerp(205, 84, g), sl = markeSlag(n === 't' ? u : Math.min(u, 0.6));
     h += marke(x, y, r, { ...sl, rot: sl.rot + (u > 0 ? 1.5 * Math.sin(1.9 * s + k) : 0) }, SAK[n](r)); if (n !== 't') h += stj(s, t0, [[690, 350, .9], [1240, 330, .8], [1260, 600, .7]]); });
   $('over').innerHTML += h + moln(Math.max(1 - del(88.9, 89.65, s), del(116.75, 117.4, s)));
   boil(NU); window.kant?.uppdatera();
 };
-window.ready = (async () => { await laddaRiggar(); F = { kor: ny('rav', tag.v[0].inne) }; for (const n of AL) F[n] = ny(n, $('fig')); await bilderKlara(); window.seek(0); return true; })();
+document.querySelector('defs').insertAdjacentHTML('beforeend', `<clipPath id="mkclip"><circle r="${MR - 13}"/></clipPath>`);
+const mk = grupp($('over').parentNode, `<circle cx="5" cy="9" r="${MR}" fill="#17376f" opacity=".28"/><circle r="${MR}" fill="#fff" filter="url(#vax)"/><circle r="${MR - 13}" fill="#E3EEFD"/><g clip-path="url(#mkclip)"><g id="mkfig"></g><g id="mkex"></g></g>`, 'mk'); $('over').parentNode.insertBefore(mk, $('over'));
+window.ready = (async () => { await laddaRiggar(); F = { mark: ny('rav', $('mkfig')), kor: ny('rav', tag.v[0].inne) }; for (const n of AL) F[n] = ny(n, $('fig')); await bilderKlara(); window.seek(0); return true; })();

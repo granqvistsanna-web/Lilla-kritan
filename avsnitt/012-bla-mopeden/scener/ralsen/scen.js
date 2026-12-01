@@ -1,12 +1,12 @@
 // 012 Blå sången: rälsen (02a–07f, sångtid 0–89) och slutet (../slutet, window.DEL = 'slut', sångtid 117,4–153,2; sedan prenumerera-kortet och ../outro under sångens instrumentala slut).
 // Nya sången 2026-12-01: spelet är skrivet i den förra sångens tid s. TID räknar om sångtiden T till s (mjukt, PCHIP), och KLIPP säger vilket klipp som visas vid T.
 // Det som går i takt (liv, dans, gupp) följer T genom NU i ../varld.js.
-const RAVX = 405, FSR = 0.44;   // rävens plats och storlek i hytten (taket 2026-12-01)
+const RAVX = 405, FSR = 0.5;   // rävens plats och storlek i hytten (taket 2026-12-01)
 const SLUT = window.DEL === 'slut', T0 = SLUT ? 117.4 : 0, T1 = SLUT ? 153.2 : 88.9;
 const TID = SLUT ? [[117.4, 50.4], [118.2, 50.8], [120.4, 53.4], [124.7, 56.2], [125.9, 57.4], [126.9, 59.4], [127.3, 59.6], [128.45, 61.25], [129.3, 62.6], [131, 64], [136.5, 65.9]]
-  : [[0, 0], [3.0, 2.9], [6.6, 4.9], [7.8, 5.8], [9.5, 7.1], [12.1, 11.0], [13.8, 14.8], [16.1, 17.2], [18.8, 19.8], [21.0, 22.8], [25.5, 26.5], [27.1, 29.3], [28.1, 31.4], [28.4, 31.88], [29.55, 32.92], [30.3, 33.9], [32.4, 35.0], [36.7, 36.0], [39.6, 38.6], [41.7, 39.9], [42.9, 41.4], [44.2, 42.0], [46.2, 44.2], [47.0, 45.9], [50.7, 50.8], [52.7, 53.4], [58.5, 57.4], [59.8, 59.4], [60.1, 59.6], [61.2, 61.25], [62.0, 62.6], [65.3, 66.0], [69.8, 70.0], [73.2, 73.0], [77.7, 77.0], [81.0, 80.0], [84.0, 82.7], [89, 87.6]];
+  : [[0, 0], [3.0, 2.9], [6.6, 4.9], [7.8, 5.8], [9.5, 7.1], [12.1, 11.0], [13.8, 14.8], [16.1, 17.2], [18.8, 19.8], [21.0, 22.8], [25.5, 26.5], [27.1, 29.3], [28.1, 31.4], [28.4, 31.88], [29.55, 32.92], [30.3, 33.9], [32.4, 35.0], [36.7, 36.0], [39.6, 38.6], [41.7, 39.9], [42.9, 41.4], [44.2, 42.0], [46.19, 44.2], [46.2, 45.9], [48.5, 48.1], [52.69, 50.75], [52.7, 53.4], [58.5, 57.4], [59.8, 59.4], [60.1, 59.6], [61.2, 61.25], [62.0, 62.6], [65.3, 66.0], [69.8, 70.0], [73.2, 73.0], [77.7, 77.0], [81.0, 80.0], [84.0, 82.7], [89, 87.6]];
 const ID = SLUT ? [['06a', 117.4], ['06b', 120.4], ['12d', 126.9], ['12e', 128.35], ['06e', 129.3], ['04g', 131.0], ['13a', 136.6], ['13b', 138.6], ['13h', 141.5], ['13c', 143.9], ['13f', 147.1], ['13g', 149.4]]
-  : [['02a', 0], ['02b', 5.7], ['03a', 9.5], ['03b', 12.1], ['03c', 13.8], ['03d', 16.1], ['04a', 18.8], ['04b', 21.0], ['04d', 27.1], ['04e', 28.1], ['04f', 30.3], ['04g', 32.3], ['05a', 36.7], ['05c', 41.7], ['05d', 42.9], ['05e', 46.2], ['05f', 47.0], ['06a', 50.7], ['06b', 52.7], ['06d', 59.8], ['06e', 62.0], ['07a', 65.3], ['07b', 69.8], ['07c', 73.2], ['07d', 77.7], ['07e', 81.0], ['07f', 84.0]];
+  : [['02a', 0], ['02b', 5.7], ['03a', 9.5], ['03b', 12.1], ['03c', 13.8], ['03d', 16.1], ['04a', 18.8], ['04b', 21.0], ['04d', 27.1], ['04e', 28.1], ['04f', 30.3], ['04g', 32.3], ['05a', 36.7], ['05c', 41.7], ['05d', 42.9], ['05f', 46.2], ['06b', 52.7], ['06d', 59.8], ['06e', 62.0], ['07a', 65.3], ['07b', 69.8], ['07c', 73.2], ['07d', 77.7], ['07e', 81.0], ['07f', 84.0]];
 const LUTN = (() => { const P = TID, d = P.slice(1).map((p, i) => (p[1] - P[i][1]) / (p[0] - P[i][0])); return P.map((_, i) => i === 0 ? d[0] : i === P.length - 1 ? d[i - 1] : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i])); })();
 const tillS = t => { const i = Math.max(0, Math.min(TID.length - 2, TID.findLastIndex(p => p[0] <= t))), [a, ya] = TID[i], [b, yb] = TID[i + 1], h = b - a, u = (t - a) / h;
   if (u > 1) return t;        // efter sista punkten (hejdå-delen) är s = sångtiden
@@ -14,9 +14,9 @@ const tillS = t => { const i = Math.max(0, Math.min(TID.length - 2, TID.findLast
 const tillT = s => { let a = T0, b = T1; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (tillS(m) < s) a = m; else b = m; } return (a + b) / 2; };
 const HOPP = [6.25, 7.05];   // sångtid: räven hoppar in i hytten
 window.DURATION = T1 - T0; window.SANG = [T0, T1]; // få och låga effekter, där sången har plats
-window.LJUD = (SLUT ? [['rav-fniss', 128.5, .35], ['tuta-tut', 137.4, .3], ['tuta-tut', 137.95, .3]].map(([n, t, v]) => [n, t - T0, v]) : [['hopp-mjuk', 1.2, .3], ['hopp-mjuk', tillS(HOPP[0]), .5], ['landa-mjuk', tillS(HOPP[1] - 0.05), .4], ['tuta-tut', 6.3, .35], ['rav-fniss', 31.2, .4], ['swoosh', 35.3, .3], ['vingflax', 37.2, .3], ['fagel-pip', 38.7, .3], ['strumpa', 42.2, .4], ['plupp', 46.8, .25], ['plupp', 47.3, .25], ['hopp-mjuk', tillS(48.3), .35], ['landa-mjuk', tillS(49.1), .35], ['hopp-mjuk', tillS(49.3), .35], ['landa-mjuk', tillS(50.1), .35], 
-  ['klonk', 66.9, .25], ['plupp', 67.7, .4], ['plupp', 68.0, .4], ['plupp', 68.3, .4], ['vingflax', 73.0, .4], ['fagel-pip', 73.8, .4], ['pick', 74.05, .5], ['plupp', 74.9, .4], ['pick', 75.05, .5], ['plupp', 75.9, .4], ['pick', 76.05, .5], ['plupp', 76.9, .4], ['mums', 78.5, .4], ['mums', 81.1, .35], ['moln-puff', tillS(88.2), .3]].map(([n, s, v]) => [n, tillT(s), v]))
-  .map(([n, t, vol]) => ({ fil: `assets/ljud/effekter/${n}/${n}-1.m4a`, t, vol, langd: 1.6 }));
+window.LJUD = (SLUT ? [['rav-fniss', 128.5, .35], ['tuta-tut', 137.4, .3], ['tuta-tut', 137.95, .3]].map(([n, t, v]) => [n, t - T0, v]) : [['rav-gullig-2', tillS(3.95), 1.1], ['rav-gullig-3', tillS(4.5), 1.1], ['hopp-mjuk', 1.2, .3], ['hopp-mjuk', tillS(HOPP[0]), .5], ['landa-mjuk', tillS(HOPP[1] - 0.05), .4], ['tuta-tut', 6.3, .35], ['rav-fniss', 31.2, .4], ['swoosh', 35.3, .3], ['vingflax', 37.2, .3], ['fagel-pip', 38.7, .3], ['strumpa', 42.2, .4], ['strumpa', 42.45, .35], ['plupp', 46.8, .25], ['plupp', 47.3, .25], ['hopp-mjuk', tillS(49.0), .35], ['landa-mjuk', tillS(49.8), .35], ['hopp-mjuk', tillS(50.0), .35], ['landa-mjuk', tillS(50.8), .35], 
+  ['klonk', 63.3, .12], ['klonk', 66.9, .35], ['plupp', 67.7, .4], ['plupp', 68.0, .4], ['plupp', 68.3, .4], ['vingflax', 73.0, .4], ['fagel-pip', 73.8, .4], ['pick', 74.05, .5], ['plupp', 74.9, .4], ['pick', 75.05, .5], ['plupp', 75.9, .4], ['pick', 76.05, .5], ['plupp', 76.9, .4], ['mums', 78.5, .4], ['mums', 81.1, .35], ['moln-puff', tillS(88.2), .3]].map(([n, s, v]) => [n, tillT(s), v]))
+  .map(([n, t, vol]) => ({ fil: n.startsWith('rav-gullig') ? `assets/ljud/effekter/rav-gullig/${n}.m4a` : `assets/ljud/effekter/${n}/${n}-1.m4a`, t, vol, langd: 1.6 }));
 const PL = A + 'bakgrunder/ralsen/ralsen-ljusbla.jpg', TN = A + 'rekvisita/tunnelkulle/cut/tunnel-', SVEP = SLUT ? [] : [36.7], SVEPFARG = '#4FAE45';
 $('platta').innerHTML = [-3, -2, -1, 0, 1, 2, 3].map(i => `<image href="${PL}" x="-1" width="2002" height="1116.5" preserveAspectRatio="none" transform="${i % 2 ? `translate(${(i + 1) * 2000} 0) scale(-1 1)` : `translate(${i * 2000} 0)`}"/>`).join('');
 const tunnelBild = n => `<image class="tunnel" href="${TN}${n}-bold.png" width="2000" height="1116.28" transform="translate(0 ${RALS}) scale(1 1.13) translate(0 ${-RALS})"/>`;
@@ -32,13 +32,15 @@ const TVATT = [[-270, A + 'rekvisita/overall/cut/overall.png', 796, 760, 190, 0,
 const LINID = ['05a', '05c', '05d'];
 const tvatt = s => TVATT.map(([dx, f, w, h, st, v, fa, kl2], i) => { const x = LINA + dx, y = linaY(x), k = st / h, q = v ? -1 : 1;
   return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(2.6 * Math.sin(s * 2.1 + 1.7 * i))})"><image href="${f}" width="${w}" height="${h}" transform="translate(0 ${f1(-fa * st)}) rotate(${v} 0 ${f1(st / 2)}) scale(${k.toFixed(4)}) translate(${-w / 2} 0)"/>${[-kl2, kl2].map(a => `<rect x="${a - 4}" y="-11" width="8" height="26" rx="4" fill="#C99A6B" stroke="#fff" stroke-width="2"/>`).join('')}</g>`; }).join('');
-const klammor = [-2, 46].map(a => `<rect x="${LINA + a}" y="345" width="8" height="26" rx="4" fill="#C99A6B" stroke="#fff" stroke-width="2"/>`).join('');
+// strumporna, ett par: [plats på linan, släpper (s), plats i vagnen, vriden]
+const PAR = [[-84, 41.75, 430, -9], [44, 42.0, 590, 12]];
+const klammor = PAR.flatMap(([dx]) => [dx - 22, dx + 14]).map(a => `<rect x="${LINA + a}" y="${f1(linaY(LINA + a) - 11)}" width="8" height="26" rx="4" fill="#C99A6B" stroke="#fff" stroke-width="2"/>`).join('');
 const tag = byggTag($('tag'), 4), sak = [1, 2, 3].map(i => grupp(tag.v[i].inne));
 grupp($('fore'), `<g transform="translate(${XB} 985) scale(${400 / 1018}) translate(-509 -700)"><image href="${A}rekvisita/blabarsbuske/cut/blabarsbuske.png" width="1018" height="713"/>${[[300, 330], [420, 220], [560, 400], [680, 260], [780, 400], [240, 470], [500, 520]].map(([a, b]) => bar(a, b, 34)).join('')}</g>`, 'buske');
 const fore = grupp($('fore'));   // lösa saker framför tåget (bär, fågeln på marken), ovanpå figurerna
 
 // --- vägarna ------------------------------------------------------------------------------------------------------------------------
-const IN0 = 26.5;
+const IN0 = 26.5, MEL = 3652;   // mellanspelet fortsätter på samma bana som 06e (x 3189, 420 px/s vid s 66)
 const X = {
   in: s => lerp(-1150, 640, 1 - Math.pow(1 - kl(s / 3.6), 2.2)),
   kor: s => { const u = Math.max(0, s - 6.9); return 640 + (u < 1.2 ? 300 * u * u / 2.4 : 180 + 300 * (u - 1.2)); },
@@ -47,25 +49,29 @@ const X = {
   ut: (t0, x0) => s => { const u = Math.max(0, s - t0); return x0 + (u < 0.8 ? 230 * u * u / 0.8 : 184 + 420 * (u - 0.8)); },
   // vers 2: jämn lugn fart, vagn 2 är under strumpan vid 42,0
   v2: s => LINA - (2 * VX + 518 * LS) + 70 * (s - 42.0) - 1200 * Math.pow(Math.max(0, 41.4 - s) / 5.4, 2),   // kör fram till tvättlinan, så att den glider in i bild
-  buske: s => -520 - 93.5 * Math.pow(Math.max(0, 46.6 - s), 2) + 46,
   t2: s => -150 + 560 * Math.max(0, s - 53.4),
-  mel: s => { const u = s - 67.6; return u < 0 ? 400 + 230 * u : 400 + 230 * (Math.min(u, 1.4) - Math.min(u, 1.4) ** 2 / 2.8); },
+  mel: s => { const u = s - 67.6; return u < 0 ? MEL + 230 * u - 95 * Math.max(0, 67 - s) ** 2 : MEL + 230 * (Math.min(u, 1.4) - Math.min(u, 1.4) ** 2 / 2.8); },
   hem: () => { const u = NU - 143.9; return 640 + (u < 1.6 ? 190 * u * u / 3.2 : 152 + 190 * (u - 1.6)); },
   slut: s => X.mel(80) + 110 * Math.max(0, s - 82.7),
 };
-const XM = 400 + 161;                              // tågets läge när det stannat i mellanspelet
-const BAR0 = [67.0, 67.25, 67.5].map((t0, i) => ({ t0, x0: X.mel(t0) + 3 * VX + 290 + i * 20, x1: X.mel(t0) + 3 * VX + 300 + i * 95 - 40 + (t0 - 67) * 60, y1: 968 + (i % 2) * 14 }));   // bären som hoppar ur vagn 3
+const XM = MEL + 161;                              // tågets läge när det stannat i mellanspelet
 const PICK = [74, 75, 76], BARPL = [[260, 400], [320, 385], [385, 395], [290, 360], [350, 345], [410, 425], [240, 430]];
+const FALLER = [1, 3, 4], BAR0 = [67.5, 67.25, 67.0].map((t0, i) => ({ t0, x0: X.mel(t0) + 3 * VX + BARPL[FALLER[i]][0] * LS, x1: X.mel(67.4) + 3 * VX + 345 + i * 80, y1: 968 + (i % 2) * 14 }));   // de översta bären (4, 3, 1) hoppar ur vagn 3 när hjulet går över stenen, det översta först
 const BILDER = [
   ['02a', 0, X.in, 1], ['02b', 4.0, () => 640, 1], ['03a', 7.1, X.kor, 1], ['03b', 11.0, X.kor, 1], ['03c', 14.8, X.kor, 1], ['03d', 17.2, X.kor, 1],
   ['04a', 19.8, s => -2600 + 170 * (s - 19.8), 1], ['04b', 22.8, X.t1, 1, 1], ['04d', 29.3, () => 900, 1, 1], ['04e', 31.4, X.tittut(31.4), 4, 1], ['04f', 33.9, X.ut(33.9, 1723), 4, 1],
-  ['05a', 36.0, X.v2, 4], ['05c', 39.9, X.v2, 4], ['05d', 41.4, X.v2, 4], ['05e', 44.2, X.buske, 4], ['05f', 45.9, s => 2100 - 60 * Math.pow(1 - kl((s - 45.9) / 0.9), 2), 4],
+  ['05a', 36.0, X.v2, 4], ['05c', 39.9, X.v2, 4], ['05d', 41.4, X.v2, 4], ['05f', 45.9, s => 2100 - 60 * Math.pow(1 - kl((s - 45.9) / 0.9), 2) + 120 * Math.max(0, NU - 51.7) ** 2, 4],
   ['06a', 50.8, s => -2600 + 170 * (s - 50.8), 4], ['06b', 53.4, X.t2, 4, 1], ['06d', 59.4, s => s < 61 ? X.tittut(59.4)(s) : 1723 + 190 * del(61.0, 61.9, s), 4, 1], ['06e', 62.6, X.ut(62.6, 1913), 4, 1],
-  ['07a', 66.0, X.mel, 4], ['07b', 70.0, () => XM, 4], ['07c', 73.0, () => XM, 4], ['07d', 77.0, () => XM, 4], ['07e', 80.0, () => XM, 4],
-  ['07f', 82.7, X.slut, 4], ['04g', 0, () => -2600 + 170 * (NU - (SLUT ? 131 : 32.3)), 4],
+  ['07a', 66.0, X.mel, 4, 1], ['07b', 70.0, () => XM, 4, 1], ['07c', 73.0, () => XM, 4, 1], ['07d', 77.0, () => XM, 4, 1], ['07e', 80.0, () => XM, 4, 1],
+  ['07f', 82.7, X.slut, 4, 1], ['04g', 0, () => -2600 + 170 * (NU - (SLUT ? 131 : 32.3)), 4],
   ['12d', 59.4, X.tittut(59.6), 4, 1], ['12e', 60.9, X.tittut(59.6), 4, 1],
   ['13a', 0, () => 640, 4], ['13b', 0, () => 640, 4], ['13c', 0, X.hem, 4], ['13f', 0, () => -600 + 190 * (NU - 147.1), 4], ['13g', 0, () => 190 * (NU - 147.1) - 600, 4], ['13h', 0, () => 640, 4],
 ].map(([id, fran, x, n, tunnel]) => ({ id, fran, x, n, tunnel }));
+// stenen på rälsen (Sanna 2026-12-01): hjulen rullar över den, ett i taget, och vagnen vickar. Den lilla stöten får de översta bären att falla.
+const SX = 2500, STENH = 26, STENID = id => !SLUT && (id === '06e' || id.startsWith('07'));
+grupp($('spar'), `<path d="M${SX - 36} ${RALS + 2}Q${SX - 40} ${RALS - 17} ${SX - 16} ${RALS - STENH + 1}Q${SX + 10} ${RALS - STENH - 4} ${SX + 28} ${RALS - 18}Q${SX + 42} ${RALS - 8} ${SX + 35} ${RALS + 2}Z" fill="#B7AFA4" stroke="#fff" stroke-width="8" paint-order="stroke" stroke-linejoin="round"/><path d="M${SX - 20} ${RALS - 16}Q${SX - 6} ${RALS - 23} ${SX + 8} ${RALS - 20}" fill="none" stroke="#D9D3C9" stroke-width="5" stroke-linecap="round"/>`, 'sten');
+const hjulLyft = wx => { const r = HR * LS, d = Math.abs(wx - SX); return d * d >= r * r - (r - STENH) ** 2 ? 0 : Math.sqrt(r * r - d * d) - (r - STENH); };
+const stenLyft = (i, x) => { const l = HJ[i ? 'vagn' : 'lok'].map(([hx]) => hjulLyft(x + i * VX + hx * LS)), m = i ? 0 : 0.8 * l[1]; return [Math.max(l[0], m), Math.max(l[l.length - 1], m)]; };
 const SCEN13 = id => id >= '13' || id === '04g', fart = (b, s) => { if (SCEN13(b.id)) return ['13a', '13b', '13h'].includes(b.id) ? 0 : b.id === '13c' ? del(143.9, 145.5, NU) : 1; return kl((b.x(s + 0.05) - b.x(s - 0.05)) / 10 / 12); };
 let F;
 
@@ -76,13 +82,13 @@ const R = (a, b, k) => ans(F.rav.L, a, b, k);
 
 function passagerare(s, b, x) {
   const ombord = s > 45.9 && b.id !== '05f', l = liv(s, 0.8);
-  for (const [n, i, t0, xx] of [['tilda', 3, 48.3, 640], ['pim', 4, 49.3, 520]]) {
+  for (const [n, i, t0, xx] of [['tilda', 3, 49.0, 640], ['pim', 4, 50.0, 520]]) {
     const fig = F[n + 'In'], L = fig.L, wx = x + i * VX + xx * LS;
     // kliver på som räven: böjer knäna, en lugn båge, byter lager när fötterna är på väg ner över vagnskanten, fjädrar och jublar
     if (b.id === '05f') { const t = NU, ute = F[n], u = kl((t - t0) / 0.85), [bx, by] = bage(u, n === 'tilda' ? 1020 : 690, 985, wx, TY + 520 * LS, 108), inne = u > 0.5 && by > TY + 400 * LS, luft = Math.sin(Math.PI * u), k = lerp(0.36, FS * LS, sm(u));
-      const huk = puls(t0 - 0.42, t0 - 0.12, t0 - 0.06, t0 + 0.06, t), ned = bump(t0 + 0.8, t0 + 1.12, t), fj = bump(t0 + 1.08, t0 + 1.4, t), hurra = n === 'tilda' ? puls(49.25, 49.5, 50.5, 50.7, t) : del(50.2, 50.4, t), kasta = n === 'tilda' ? Math.max(...[47.1, 47.4, 47.75].map(q => bump(q - 0.12, q + 0.38, t))) : 0;
-      const arm = 8 + 90 * Math.max(Math.sin(Math.PI * kl(u / 0.6)), hurra), f = ans(L, 'glad', 'jatteglad', Math.max(n === 'tilda' ? puls(47.0, 47.3, 47.9, 48.2, t) : 0, puls(t0 - 0.1, t0 + 0.15, t0 + 0.9, t0 + 1.1, t), hurra));
-      const p = pos(L, { armar: [Math.max(arm, 8 + 84 * kasta), arm], strack: 0.035 * luft - 0.085 * huk - 0.06 * ned + 0.025 * fj, bred: -0.02 * luft + 0.06 * huk + 0.045 * ned - 0.015 * fj, rikt: -0.5 * (n === 'tilda' ? puls(47.0, 47.2, 48.0, 48.2, t) : 0), upp: 0.6 * puls(t0 - 0.9, t0 - 0.6, t0 - 0.45, t0 - 0.3, t), svans: 8 * luft, lyft: -14 * bump(50.2, 50.6, t) * (u >= 1) }, liv(s, u > 0 && u < 1 ? 0 : 0.8 * (1 - huk)));
+      const huk = puls(t0 - 0.42, t0 - 0.12, t0 - 0.06, t0 + 0.06, t), ned = bump(t0 + 0.8, t0 + 1.12, t), fj = bump(t0 + 1.08, t0 + 1.4, t), hurra = n === 'tilda' ? puls(49.95, 50.2, 51.9, 52.3, t) : puls(50.9, 51.1, 52.0, 52.4, t), kasta = n === 'tilda' ? Math.max(...[46.65, 47.1, 47.6, 48.1].map(q => bump(q - 0.12, q + 0.38, t))) : 0;
+      const arm = 8 + 90 * Math.max(Math.sin(Math.PI * kl(u / 0.6)), hurra), f = ans(L, 'glad', 'jatteglad', Math.max(n === 'tilda' ? puls(46.5, 46.8, 48.2, 48.5, t) : 0, puls(t0 - 0.1, t0 + 0.15, t0 + 0.9, t0 + 1.1, t), hurra));
+      const p = pos(L, { armar: [Math.max(arm, 8 + 84 * kasta), arm], strack: 0.035 * luft - 0.13 * puls(6.55, 6.85, 7.0, 7.3, t) - 0.085 * huk - 0.06 * ned + 0.025 * fj, bred: -0.02 * luft + 0.06 * huk + 0.045 * ned - 0.015 * fj, rikt: -0.5 * (n === 'tilda' ? puls(46.5, 46.7, 48.2, 48.5, t) : 0), upp: 0.6 * puls(t0 - 0.9, t0 - 0.6, t0 - 0.45, t0 - 0.3, t), svans: 8 * luft, lyft: -14 * (bump(51.0, 51.4, t) + bump(51.55, 51.95, t)) * (u >= 1) }, liv(s, u > 0 && u < 1 ? 0 : 0.8 * (1 - huk)));
       ute.vis(!inne); fig.vis(inne);
       if (!inne) { ute.stall(bx, by, k); ute.rita(s, f, p, true, u <= 0); } else { fig.stall((bx - x - i * VX) / LS, (by - TY) / LS, k / LS); fig.rita(s, f, p, u < 1, false); }
       continue; }
@@ -97,25 +103,25 @@ function passagerare(s, b, x) {
 }
 function saker(s, b, x) {
   // fågeln: flyger in och landar på vagn 1 (38,5), sitter där; i mellanspelet är den på marken
-  const lf = s < 36 ? null : s < 38.5 ? (() => { const u = kl((s - 36.5) / 2.0), [a, c] = bage(sm(u), -430, 40, 520, 452, 30); return [a, c, 1 - del(38.3, 38.55, s)]; })() : [520, 452, 0.9 * puls(50.8, 51.0, 53, 53.3, s) + 0.9 * puls(62.6, 62.9, 64.5, 65, s)];
+  const lf = s < 36 ? null : s < 38.5 ? (() => { const u = kl((s - 36.5) / 2.0), [a, c] = bage(sm(u), -950, 40, 520, 452, 30); return [a, c, 1 - del(38.3, 38.55, s)]; })() : [520, 452, 0.9 * puls(50.8, 51.0, 53, 53.3, s) + 0.9 * puls(62.6, 62.9, 64.5, 65, s)];
   const pa = lf && !(s >= 73 && s < 80), ner = b.tunnel && lf ? duck(x + VX + 450) : 0;
   sak[0].innerHTML = pa ? fagel(lf[0], lf[1] + 80 * ner - 14 * Math.abs(Math.sin(Math.PI * s)) * (s > 38.6 ? 0.5 : 0), 330, { t: s, flax: lf[2], oppen: Math.max(bump(38.6, 38.9, s), bump(39.1, 39.4, s), bump(61.5, 61.9, s)), blink: s % 3.1 < 0.12 ? 1 : 0 }, 2 * Math.sin(Math.PI * s)) : '';
   // strumpan: hänger på linan, släpper vid 41,7 och faller över kanten ner i vagn 2
-  const wxs = x + 2 * VX + 400, wx = LINA - (x + 2 * VX), hang = [wx / LS, (442 - TY) / LS], u = kl((s - 41.75) / 0.5);
+  const wxs = x + 2 * VX + 400;
   const pa2 = s >= 36 && (b.id === '05c' || b.id === '05d' || s > 42.2);
-  sak[1].innerHTML = !pa2 || s < 41.75 ? '' : strumpa(lerp(hang[0], 510, sm(u)), lerp(hang[1], 350, u * u) + (b.tunnel ? 130 * duck(wxs) : 0) + 12 * bump(42.25, 42.5, s), 300, 24 * sm(u) + 3 * Math.sin(s * 2) * (u >= 1));
+  sak[1].innerHTML = !pa2 ? '' : PAR.map(([dx, t0, vx, v], i) => { const u = kl((s - t0) / 0.5), hx = (LINA + dx - (x + 2 * VX)) / LS; return s < t0 ? '' : strumpa(lerp(hx, vx, sm(u)), lerp((linaY(LINA + dx) + 76 - TY) / LS, 352, u * u) + (b.tunnel ? 130 * duck(wxs) : 0) + 12 * bump(t0 + 0.5, t0 + 0.75, s), 283, v * sm(u) + 3 * Math.sin(s * 2 + i) * (u >= 1), i); }).join('');
   $('tvatt').innerHTML = LINID.includes(b.id) ? tvatt(s) : '';
   $('klammor').innerHTML = b.id === '05a' || b.id === '05c' || b.id === '05d' ? klammor : '';
-  $('strumpalina').innerHTML = s < 41.75 && (b.id === '05a' || b.id === '05c' || b.id === '05d') ? strumpa(LINA, 442, 180, 4 * Math.sin(s * 2.4)) : '';
+  $('strumpalina').innerHTML = LINID.includes(b.id) ? PAR.map(([dx, t0], i) => s >= t0 ? '' : `<g transform="rotate(${f1(3 * Math.sin(s * 2.4 + 0.8 * i))} ${LINA + dx} ${f1(linaY(LINA + dx))})">${strumpa(LINA + dx, linaY(LINA + dx) + 76, 170, 0, i)}</g>`).join('') : '';
   // bären: sju kastas över kanten i vagn 3 (46,0–47,6)
   let inne = '', ute = '';
-  BARPL.forEach(([a, c], i) => { const t0 = 46.0 + 0.22 * i, u = (s - t0) / 0.7; if (s < t0) return;
-    const borta = !SLUT && s >= 67 && BAR0[i] && i < 3;                              // de tre första hoppar ur i mellanspelet
-    if (borta) { const tb = PICK[i] + 0.15, v = (s - tb) / 0.75; if (v < 0) { const q = BAR0[i], w = (s - q.t0) / 0.75; if (w >= 1 || w < 0) { if (w >= 1) { const r = kl((s - q.t0 - 0.75) / 0.5); ute += bar(q.x1, q.y1 - 10 * bump(0, 0.6, r), 21); } else inne += bar(a, c, 36); } else { const [bx, by] = bage(w, q.x0, TY + c * LS, q.x1, q.y1, 46); ute += bar(bx, by, 21); } }
-      else if (v < 1) { const q = BAR0[i], [bx, by] = bage(v, q.x1, q.y1, x + 3 * VX + a * LS, TY + c * LS, 70); if (v < 0.7) ute += bar(bx, by, 21); else inne += bar((bx - x - 3 * VX) / LS, (by - TY) / LS, 36); } else inne += bar(a, c, 36); return; }
+  BARPL.forEach(([a, c], i) => { const t0 = 46.3 + 0.22 * i, u = (s - t0) / 0.7; if (s < t0) return;
+    const j = FALLER.indexOf(i), borta = !SLUT && s >= 67 && j >= 0;                              // de tre första hoppar ur i mellanspelet
+    if (borta) { const tb = PICK[j] + 0.15, v = (s - tb) / 0.75; if (v < 0) { const q = BAR0[j], w = (s - q.t0) / 0.75; if (w >= 1 || w < 0) { if (w >= 1) { const r = kl((s - q.t0 - 0.75) / 0.5); ute += bar(q.x1, q.y1 - 10 * bump(0, 0.6, r), 21); } else inne += bar(a, c, 36); } else { const [bx, by] = bage(w, q.x0, TY + c * LS, q.x1, q.y1, 46); ute += bar(bx, by, 21); } }
+      else if (v < 1) { const q = BAR0[j], [bx, by] = bage(v, q.x1, q.y1, x + 3 * VX + a * LS, TY + c * LS, 70); if (v < 0.7) ute += bar(bx, by, 21); else inne += bar((bx - x - 3 * VX) / LS, (by - TY) / LS, 36); } else inne += bar(a, c, 36); return; }
     if (u < 1) { const [bx, by] = bage(u, 885, 835, x + 3 * VX + a * LS, TY + c * LS, 60); if (u < 0.75) ute += bar(bx, by, 21); else inne += bar((bx - x - 3 * VX) / LS, (by - TY) / LS, 36); }
-    else if (!(SLUT || b.id === '07e' || s > 80) || i < 5) inne += bar(a, c + (b.id === '07a' ? -18 * bump(66.95, 67.3, s) : 0), 36); });
-  if (b.id === '07e') [[5, 3, 640, 80.5, 80.95], [6, 4, 520, 80.9, 81.35]].forEach(([i, v, xx, t0, t1]) => { const [a, c] = BARPL[i], u = (s - t0) / (t1 - t0); if (u < 0) inne += bar(a, c, 36); else if (u < 1) { const [bx, by] = bage(u, x + 3 * VX + a * LS, TY + c * LS, x + v * VX + xx * LS, TY + 520 * LS - 465 * FS * LS, 70); ute += bar(bx, by, lerp(21, 13, del(0.7, 1, u))); } });
+    else if (!(SLUT || b.id === '07e' || s > 80) || i < 3 || i > 4) inne += bar(a, c + (b.id === '07a' ? -18 * bump(66.95, 67.3, s) : 0), 36); });
+  if (b.id === '07e') [[4, 3, 640, 80.5, 80.95], [3, 4, 520, 80.9, 81.35]].forEach(([i, v, xx, t0, t1]) => { const [a, c] = BARPL[i], u = (s - t0) / (t1 - t0); if (u < 0) inne += bar(a, c, 36); else if (u < 1) { const [bx, by] = bage(u, x + 3 * VX + a * LS, TY + c * LS, x + v * VX + xx * LS, TY + 520 * LS - 465 * FS * LS, 70); ute += bar(bx, by, lerp(21, 13, del(0.7, 1, u))); } });
   // fågeln i mellanspelet
   if (s >= 73 && s < 77) { const st = BAR0.map(q => q.x1 - 78), i = s < 74.5 ? 0 : s < 75.5 ? 1 : 2, h = s < 74.5 ? 0 : s < 75.5 ? kl((s - 74.45) / 0.4) : kl((s - 75.45) / 0.4);
     let fx, fy = 975; if (s < 73.8) { const u = sm((s - 73) / 0.8); fx = lerp(st[0] - 330, st[0], u); fy = lerp(640, 975, u); } else fx = i ? lerp(st[i - 1], st[i], h) : st[0]; fy -= i ? 30 * Math.sin(Math.PI * h) : 0;
@@ -137,36 +143,35 @@ function rok(s, b) { let h = '';
 const SPEL = {
   '02a': () => ombordKamera(),
   '02b': () => ombordKamera(),
-  '03a': (s, x) => { rav(s, R('glad', 'jatteglad', bump(7.4, 9, s)), {}); kamera(lerp(1.14, 1.34, del(7.1, 11.0, s)), x + 330 - 60 * (1 - del(7, 9, s)), lerp(570, 600, del(7.1, 11.0, s))); },
-  '03b': (s, x) => { rav(s, R('glad', 'glad', 0), {}); kamera(3.6, x + 285, 748); },
-  '03c': (s, x) => { rav(s, R('glad', 'glad', 0), {}); kamera(4.2, x + 330, 842); },
-  '03d': (s, x) => { const v = puls(17.4, 17.7, 19.2, 19.5, s); rav(s, R('glad', 'jatteglad', v), { armar: [8, 8 + v * (84 + 12 * Math.sin(2 * Math.PI * (s - 17.5) / 0.5))] }); kamera(3.1, x + 275, 655); },
-  '04a': (s, x) => jubel(s, x, 19.8, 2.35), '06a': (s, x) => jubel(s, x, 50.8, 2.5, 355),
+  '03a': (s, x) => { rav(s, R('glad', 'jatteglad', bump(7.4, 9, s)), {}); const k = del(7.3, 10.4, s); kamera(lerp(1.14, 1.9, k), x + lerp(270, 285, k), lerp(570, 650, k)); },
+  '03b': (s, x) => { rav(s, R('glad', 'glad', 0), {}); kamera(1.5, x + 75, 625); },
+  '03c': (s, x) => { rav(s, R('glad', 'glad', 0), {}); kamera(3.3, x + 312, 884); },
+  '03d': (s, x) => { const v = puls(17.4, 17.7, 19.2, 19.5, s); rav(s, R('glad', 'jatteglad', v), { armar: [8, 8 + v * (84 + 12 * Math.sin(2 * Math.PI * (s - 17.5) / 0.5))] }); kamera(2.5, x + 285, 650); },
+  '04a': (s, x) => jubel(s, x, 19.8, 2.0), '06a': (s, x) => jubel(s, x, 50.8, 2.1, 355),
   '04b': (s, x) => { rav(s, R('glad', 'jatteglad', 1.2 * Math.max(bump(22.9, 24, s), del(26.2, 26.5, s))), { rikt: 0.55 * del(24.5, 25.3, s), armar: [8 + 92 * puls(22.95, 23.25, 24.0, 24.4, s), 8 + 92 * puls(22.95, 23.25, 24.0, 24.4, s)] }); kamera(lerp(1.34, 1.12, del(23, 26.5, s)), mjukmin(x + 330, 70, 300), lerp(595, 570, del(23, 26.5, s))); },
   '04d': (s) => { rav(s, R('glad', 'glad', 0), {}); const u = (s - 29.7) / 1.7; if (u > 0 && u < 1) $('rokbakom').innerHTML = puff(1010 + 40 * u, 250 - 140 * sm(u), 40 + 14 * u, 1 - sm((u - 0.6) / 0.4)); kamera(0.975, 1000, 558); },
   '04e': (s) => { tittut(s, 31.88, 32.55, 32.92); kamera(2.3, 1985, 705); },
   '04f': (s, x) => { skratt(s); kamera(1.15, 1800 + 0.72 * (x - 1723), 575); },
-  '05a': (s, x) => { const f = puls(36.1, 36.5, 38.3, 38.6, s), g = del(38.7, 39, s), k = del(37.3, 38.4, s);
-    rav(s, g > 0 ? R('nyfiken', 'jatteglad', g) : R('glad', 'nyfiken', f), { upp: 0.9 * f, rikt: -0.5 * f - 0.6 * g }); kamera(lerp(2.2, 1.35, k), x + lerp(260, 40, k), lerp(690, 600, k)); },
-  '05c': (s, x) => { const l = del(39.95, 40.3, s); rav(s, R('glad', 'nyfiken', l), { rikt: -0.9 * l, upp: 0.3 * l }); kamera(1.35, x - 240, 600); },
-  '05d': (s, x) => { rav(s, R('glad', 'jatteglad', 1), { rikt: -0.6 }); kamera(1.75, x + 2 * VX + 330, 622); },
-  '05e': (s, x) => { const f = puls(44.4, 44.8, 47, 48, s); rav(s, R('glad', 'nyfiken', f), { rikt: 0.8 * f, luta: 3 * f }); kamera(1.8, x + 480, 650); },
-  '05f': (s, x) => { rav(s, R('glad', 'jatteglad', 1), { rikt: -0.6 }); kamera(1.05, 780, 585); },
+  '05a': (s, x) => { const f = puls(36.1, 36.5, 38.3, 38.6, s), g = del(38.7, 39, s), a = del(36.2, 37.1, s), k = del(37.6, 38.8, s);   // kameran öppnar för fågeln, följer den in och landar på den och räven
+    rav(s, g > 0 ? R('nyfiken', 'jatteglad', g) : R('glad', 'nyfiken', f), { upp: 0.9 * f, rikt: -0.5 * f - 0.6 * g }); kamera(lerp(lerp(1.9, 1.25, a), 1.85, k), x + lerp(lerp(260, -150, a), 40, k), lerp(lerp(655, 590, a), 615, k)); },
+  '05c': (s, x) => { const l = del(39.95, 40.3, s); rav(s, R('glad', 'nyfiken', l), { rikt: -0.9 * l, upp: 0.3 * l }); const k = del(39.9, 40.8, s); kamera(lerp(1.85, 1.35, k), x + lerp(40, -240, k), lerp(615, 600, k)); },
+  '05d': (s, x) => { rav(s, R('glad', 'jatteglad', 1), { rikt: -0.6 }); const k = del(41.4, 42.0, s); kamera(lerp(1.35, 1.75, k), x + lerp(-240, 2 * VX + 330, k), lerp(600, 622, k)); },
+  '05f': (s, x) => { rav(s, R('glad', 'jatteglad', 1), { rikt: -0.6 }); const k = del(49.8, 51.6, NU); kamera(lerp(1.05, 1.3, k), lerp(780, 800, k), lerp(585, 625, k)); },
   '06b': (s, x) => { rav(s, R('jatteglad', 'glad', del(55, 56, s)), { rikt: 0.4 }); const k = del(57.4, 59.2, s);
     for (const [t0, dx] of [[57.6, 0], [58.3, -50]]) { const u = (s - t0) / 1.6; if (u > 0 && u < 1) $('rok').innerHTML += puff(130 + dx - 60 * u, 560 - 220 * sm(u), 24 + 30 * u, 1 - sm((u - 0.5) / 0.5)); }
     kamera(lerp(1.05, 1.22, k), lerp(-70, 170, k), lerp(575, 600, k)); },
   '06d': (s) => { tittut(s, 59.6, 60.6, 61.25); kamera(1.85, 1990, 665); },
   '06e': (s, x) => { skratt(s); kamera(0.975, mjukmax(2350, x - 330, 250), 558); },
-  '07a': (s, x) => { const o = del(67.1, 67.5, s); rav(s, R('glad', 'forvanad', o), { rikt: -0.6 * o }); kamera(0.975, x - 330 - 600 * del(66.9, 68.3, s), 558); },
+  '07a': (s, x) => { const o = del(67.1, 67.5, s); rav(s, R('glad', 'forvanad', o), { rikt: -0.6 * o }); kamera(0.975, x - 330 - 600 * del(66.0, 67.6, s), 558); },
   '07b': (s, x) => { const l = del(71, 71.6, s), suck = bump(71.9, 72.8, s); rav(s, R('forvanad', 'ledsen', l), { rikt: -0.75 + 0.55 * puls(70.7, 71.0, 71.5, 71.8, s), upp: -0.4 * l, strack: 0.02 * bump(71.7, 72.1, s) - 0.04 * suck }, liv(s, 0.3)); kamera(lerp(2.2, 2.5, del(70, 73, s)), x + 335, 690); },
   '07c': (s, x) => { rav(s, R('ledsen', 'glad', del(74, 75, s)), {}); kamera(1.75, lerp(BAR0[0].x1, BAR0[2].x1, del(74.3, 76.1, s)) + 90, 800); },
   '07d': (s, x) => { const gap = puls(77.6, 77.9, 78.35, 78.5, s), tugg = del(78.4, 78.7, s); let f = R('nyfiken', 'jatteglad', tugg * (s > 79.2 ? 1 : 0.35)); if (gap > 0.02) f = { ...f, mun: [18, 14 * gap, 1, 456], streck: 0 };
     rav(s, f, { rikt: -0.35 * (1 - tugg), strack: -0.02 * tugg * (1 - del(79.2, 79.4, s)) * Math.abs(Math.sin(2 * Math.PI * (s - 78.5))), armar: [8 + 92 * puls(79.2, 79.5, 80.2, 80.4, s), 8] }, liv(s, 0.5)); kamera(2.4, x + 200, 675); },
   '07e': (s, x) => { rav(s, R('glad', 'glad', 0), {}); kamera(1.5, x + 3.5 * VX + 330, 640); },
   '07f': (s, x) => { const v = puls(84.6, 85, 87.6, 88.2, NU); rav(s, R('glad', 'jatteglad', v), { armar: [8, 8 + v * (84 + 12 * Math.sin(2 * Math.PI * (NU - 85) / 0.6))] }); kamera(0.975, x - 930 + 600 * del(84.4, 87.0, NU), 558); },
-  '04g': (s, x) => { const t0 = SLUT ? 131.2 : 32.4; jubel(NU, x, t0, 2.35, 360); },
+  '04g': (s, x) => { const t0 = SLUT ? 131.2 : 32.4; jubel(NU, x, t0, 1.75, 330); },
   '12d': (s) => { tittut(s, 59.6, 60.6, 61.25); kamera(1.25, 1700, 590); },
-  '12e': (s) => { tittut(s, 59.6, 60.6, 61.25); kamera(2.9, 1985, 720); },
+  '12e': (s) => { tittut(s, 59.6, 60.6, 61.25); kamera(2.4, 1985, 700); },
   '13a': (s, x) => { const g = puls(137, 137.3, 138.2, 138.6, NU); rav(s, R('glad', 'jatteglad', g), { strack: -0.05 * Math.max(bump(137.3, 137.65, NU), bump(137.85, 138.2, NU)), armar: [8, 8 + 92 * g] }, liv(s, 0.5)); for (const t0 of [137.4, 137.95]) { const u = (NU - t0) / 1.1; if (u > 0 && u < 1) $('rok').innerHTML += puff(x + 751 * LS - 24 * u, TY + 106 - 110 * sm(u), 14 + 24 * Math.sqrt(u), 1 - sm((u - 0.5) / 0.5)); } kamera(lerp(1.62, 1.72, del(136.6, 138.6, NU)), x + 300, 615); },
   '13b': (s, x) => { rav(s, R('glad', 'jatteglad', 1), { armar: [8, 8 + vink(138.9, 143.4)] }, liv(s, 0.6)); kamera(0.975, x - 330 - 600 * del(139.4, 141.5, NU), 558); },
   '13c': (s, x) => { rav(s, R('jatteglad', 'glad', del(144, 145, NU)), {}); kamera(0.975, x - 930 + 600 * del(143.9, 146.6, NU), 558); },
@@ -178,14 +183,15 @@ const SPEL = {
 // in genom öppningen och landar mjukt. Han byter lager först när han är på väg ner under taket, mitt mellan stolparna: inget går genom något.
 const UTE = 0.3, ombordKamera = () => { const k = del(4.2, 6.0, NU); kamera(lerp(1.32, 1.75, k), lerp(870, 850, k), lerp(655, 672, k)); };
 function ombord() {
-  const t = NU, L = F.rav.L, xh = 640 + RAVX * LS, sitt = TY + 631 * LS, in_ = FSR * LS;
+  const t = NU, L = F.rav.L, xh = 640 + RAVX * LS, sitt = TY + 631 * LS, in_ = FSR * LS * lerp(0.84, 1, del(HOPP[1], HOPP[1] + 0.7, t));   // får plats mellan karmen och taket när han hoppar in, rätar på sig när han landat
+ 
   const ga = kl((t - 3.4) / 1.5), steg = ga > 0 && ga < 1 ? Math.abs(Math.sin(3 * Math.PI * ga)) : 0, land = [3.9, 4.4, 4.9].reduce((m, c) => Math.max(m, bump(c - 0.06, c + 0.16, t)), 0);
-  const u = kl((t - HOPP[0]) / (HOPP[1] - HOPP[0])), [bx, by] = bage(u, xh, 952, xh, sitt, 78), inne = u > 0.5 && by > TY + 548 * LS;
+  const u = kl((t - HOPP[0]) / (HOPP[1] - HOPP[0])), [bx, by] = bage(u, xh, 952, xh, sitt, 78), inne = u > 0.5 && by > TY + 552 * LS;
   const sk = Math.max(bump(1.2, 1.65, t), bump(1.8, 2.25, t)), hej = puls(1.1, 1.4, 2.6, 3, t), huk = puls(5.8, 6.12, 6.18, 6.3, t), luft = Math.sin(Math.PI * u), ned = bump(HOPP[1] - 0.04, HOPP[1] + 0.3, t), fjadra = bump(HOPP[1] + 0.26, HOPP[1] + 0.6, t);
   const upp = puls(4.9, 5.25, 5.75, 6.05, t), hurra = puls(7.55, 7.85, 8.5, 8.85, t), arm = 8 + 90 * Math.max(hej, Math.sin(Math.PI * kl(u / 0.55)), hurra) - 4 * huk;
   const f = t < 4.85 ? ans(L, 'nyfiken', 'jatteglad', del(0.9, 1.2, t)) : t < 6.0 ? ans(L, 'jatteglad', 'nyfiken', puls(4.85, 5.1, 5.75, 6, t)) : ans(L, 'glad', 'jatteglad', Math.max(puls(6.0, 6.3, 7.1, 7.3, t), puls(7.5, 7.75, 8.6, 8.9, t)));
   const l = liv(0, u > 0 && u < 1 ? 0 : (t < HOPP[0] ? 0.7 * (1 - Math.min(1, steg * 2 + huk)) : 0.6));
-  const p = pos(L, { armar: [arm, arm], lyft: -44 * sk - 70 * steg - 20 * bump(7.75, 8.15, t) - 16 * bump(8.15, 8.5, t), strack: 0.035 * luft - 0.085 * huk - 0.04 * land - 0.06 * ned + 0.025 * fjadra, bred: -0.02 * luft + 0.06 * huk + 0.03 * land + 0.045 * ned - 0.015 * fjadra,
+  const p = pos(L, { armar: [arm, arm], lyft: -44 * sk - 70 * steg - 20 * bump(7.75, 8.15, t) - 16 * bump(8.15, 8.5, t), strack: 0.035 * luft - 0.13 * puls(6.55, 6.85, 7.0, 7.3, t) - 0.085 * huk - 0.04 * land - 0.06 * ned + 0.025 * fjadra, bred: -0.02 * luft + 0.06 * huk + 0.03 * land + 0.045 * ned - 0.015 * fjadra,
     rikt: -0.5 * puls(0, 0.01, 0.9, 1.3, t) - 0.55 * puls(3.1, 3.5, 4.9, 5.2, t), upp: 0.9 * upp, luta: -3.5 * puls(3.3, 3.6, 4.6, 4.95, t) }, l);
   const x = u > 0 ? bx : lerp(1340, xh, sm(ga)), y = u > 0 ? by : 952, k = lerp(UTE, in_, sm(u));
   F.ravUte.vis(!inne); F.rav.vis(inne);
@@ -204,13 +210,13 @@ function skratt(s) { const a = 100 - 4 * Math.cos(2 * Math.PI * NU); rav(s, R('j
 window.seek = t => {
   NU = Math.min(T0 + t, T1 - 0.01); const s = tillS(NU), id = ID.findLast(k => k[1] <= NU)[0], b = BILDER.find(q => q.id === id), x = b.x(s), T = b.tunnel;
   document.querySelectorAll('.tunnel').forEach(e => { e.style.display = T ? '' : 'none'; }); $('tuva').style.display = T ? '' : 'none'; $('rokbakom').innerHTML = '';
-  $('lina').style.display = LINID.includes(b.id) ? '' : 'none'; $('buske').style.display = b.id === '05e' || b.id === '05f' ? '' : 'none';
-  const skarv = i => b.id === '07a' ? 14 * bump(66.85 + 0.06 * i, 67.2 + 0.06 * i, s) : b.id === '07e' ? 8 * bump(80.35, 80.65, s) : b.id === '03c' ? 2.5 * Math.pow(Math.abs(Math.cos(Math.PI * s / BEAT)), 12) : 0;
-  stallTag(tag, x, s, fart(b, s), b.n, skarv); rok(s, b);
+  $('lina').style.display = LINID.includes(b.id) ? '' : 'none'; $('buske').style.display = b.id === '05f' ? '' : 'none';
+  const skarv = i => STENID(b.id) ? stenLyft(i, x) : b.id === '07e' ? 8 * bump(80.35, 80.65, s) : b.id === '03c' ? 2.5 * Math.pow(Math.abs(Math.cos(Math.PI * s / BEAT)), 12) : 0;
+  $('sten').style.display = STENID(b.id) ? '' : 'none'; stallTag(tag, x, s, fart(b, s), b.n, skarv); rok(s, b);
   F.ravUte.vis(false); F.rav.vis(true); if (!SLUT && s < 7.1) ombord();
   saker(s, b, x); passagerare(s, b, x); SPEL[b.id](s, x);
   if (b.id === '02b' && s > 6.2) $('rok').innerHTML += [0, 1].map(i => puff(x + 751 * LS, TY + 110 - 110 * sm((s - 6.3 - 0.3 * i) / 1.2), 12 + 22 * kl((s - 6.3 - 0.3 * i)), s > 6.3 + 0.3 * i ? 1 - sm((s - 6.7 - 0.3 * i) / 0.6) : 0)).join('');
-  if (b.id === '03b') fore.innerHTML += [[11.4, 130, 660], [11.5, 420, 700], [11.6, 480, 800], [13.2, 160, 800], [13.3, 380, 655], [13.4, 60, 720]].map(([t0, a, c]) => stjarna(x + a, c, 20 * bump(t0, t0 + 0.9, s))).join('');
+  if (b.id === '03b') fore.innerHTML += [[11.4, -330, 700], [11.5, 420, 640], [11.6, 480, 800], [13.2, -240, 800], [13.3, 500, 560], [13.4, 60, 520]].map(([t0, a, c]) => stjarna(x + a, c, 20 * bump(t0, t0 + 0.9, s))).join('');
   const vaj = 7 * Math.sin(s * 2.6);
   $('tuva').innerHTML = `<g transform="translate(1010 948)" fill="none" stroke-linecap="round">${[[-26, -34, 0.6], [-12, -52, 0.8], [2, -62, 1], [16, -50, 0.9], [28, -32, 0.7]].map(([dx, dy, k]) => `<path d="M${dx * 0.5} 0 Q${dx * 0.7} ${dy * 0.6} ${f1(dx + vaj * k)} ${dy}" stroke="#5E9A3E" stroke-width="8"/>`).join('')}</g>`;
   const sv = SVEP.find(c => NU > c - 0.8 && NU < c + 0.8); kritsvep(sv ? (NU - sv + 0.8) / 1.6 : 0, SVEPFARG);
