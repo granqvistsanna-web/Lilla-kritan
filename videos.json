@@ -2362,5 +2362,13 @@
   "file": "avsnitt/012-bla-mopeden/film/avsnitt-012-forhandsvisning.mp4",
   "status": "granska",
   "name": "Blå sången"
+ },
+ "JP-short-01": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-01-1201-0848.mp4",
+  "duration": 36.7,
+  "rendered": "2026-12-01 08:48 (prov, stående kamera)",
+  "file": "produktion/youtube/shorts/jul-luckor/lucka-01-kaninen-aker-pulka.mp4",
+  "status": "granska",
+  "name": "Short lucka 1: Kaninen åker pulka"
  }
 }
