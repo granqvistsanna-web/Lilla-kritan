@@ -15483,9 +15483,10 @@
   "sec": 241,
   "tags": [],
   "note": "polish closing book",
-  "fixed": false,
+  "fixed": true,
   "at": 1796115016372,
-  "render": "2026-11-30 21:50 (nio feedbackjusteringar, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)"
+  "render": "2026-11-30 21:50 (nio feedbackjusteringar, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)",
+  "fixedAt": 1796118299896
  },
  "zbyko4virvmx4gii1v": {
   "ep": "067",
@@ -15493,9 +15494,10 @@
   "sec": 215,
   "tags": [],
   "note": "a bit mor motion and reactions for duck",
-  "fixed": false,
+  "fixed": true,
   "at": 1796115028963,
-  "render": "2026-11-30 21:50 (nio feedbackjusteringar, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)"
+  "render": "2026-11-30 21:50 (nio feedbackjusteringar, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)",
+  "fixedAt": 1796118299896
  },
  "aile422qyxmx4gj182": {
   "ep": "067",
@@ -15503,8 +15505,9 @@
   "sec": 70,
   "tags": [],
   "note": "polish hands so they dont flyaround in the air",
-  "fixed": false,
+  "fixed": true,
   "at": 1796115053809,
-  "render": "2026-11-30 21:50 (nio feedbackjusteringar, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)"
+  "render": "2026-11-30 21:50 (nio feedbackjusteringar, 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)",
+  "fixedAt": 1796118299896
  }
 }
