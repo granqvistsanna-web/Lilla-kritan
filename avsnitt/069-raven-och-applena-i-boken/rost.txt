@@ -45,3 +45,4 @@
 45-sov-gott  [softly] Hej då, igelkotten. Sov gott.
 46-hej-da-raven  [warmly] Hej då, räven!
 47-vi-ses-snart  [warmly] Hej då! Vi ses snart! [giggles]
+48-fin-dag  [warmly] Vilken fin dag! Men nu är det dags att säga hej då.

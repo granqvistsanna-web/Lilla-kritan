@@ -21,13 +21,21 @@ function nedre(map, andel) {   // högens främre halva, ojämn lövkant upptill
   for (let k = 0; k < n; k++) { const x0 = W * k / n, x1 = W * (k + 1) / n, topp = a * [0.05, 0.3, 0.15][k % 3] - a * 0.6; x.quadraticCurveTo((x0 + x1) / 2, topp, x1, a * [0.75, 0.9, 0.7][(k * 2) % 3]); }
   x.lineTo(W, h + a); x.closePath(); x.clip(); x.drawImage(i, 0, i.height - h - a, W, h + a, 0, 0, W, h + a); return tex(c);
 }
-function igelkott(i, o) {   // ögat, kinden och munnen i kod: 'oppen' | 'blund' | 'gasp' | 'smal'
-  const c = duk(i.width, i.height), x = c.getContext('2d'), [ex, ey] = [735, 350]; x.drawImage(i, 0, 0); x.lineCap = 'round'; x.strokeStyle = x.fillStyle = '#2E1C12';
-  x.fillStyle = 'rgba(236,110,96,0.45)'; x.beginPath(); x.ellipse(ex - 22, ey + 72, 34, 21, 0, 0, 7); x.fill(); x.fillStyle = '#2E1C12';
-  if (o === 'blund' || o === 'gasp') { x.lineWidth = 11; x.beginPath(); x.arc(ex, ey - 8, 24, 0.12 * Math.PI, 0.88 * Math.PI); x.stroke(); }
-  else { const h = o === 'smal' ? 13 : 31; x.beginPath(); x.ellipse(ex, ey, 23, h, 0, 0, 7); x.fill(); if (o !== 'smal') { x.fillStyle = '#FFF'; x.beginPath(); x.arc(ex + 8, ey - 11, 9, 0, 7); x.fill(); } }
-  if (o === 'gasp') { x.fillStyle = '#5A2420'; x.beginPath(); x.ellipse(812, 448, 22, 27, 0.2, 0, 7); x.fill(); x.fillStyle = '#E88A86'; x.beginPath(); x.ellipse(810, 460, 13, 11, 0.2, 0, 7); x.fill(); }
-  else { x.lineWidth = 10; x.beginPath(); x.moveTo(778, 444); x.quadraticCurveTo(808, 470, 838, 442); x.stroke(); }
+// ögat, kinden, brynet och munnen i kod: oga (dx, dy = blicken), mun, bryn. Minerna i IGMIN
+export const IGMIN = { oppen: {}, blund: { oga: 'blund' }, gasp: { oga: 'blund', mun: 'gasp' }, halvgasp: { oga: 'smal', mun: 'o' }, smal: { oga: 'smal' }, glad: { oga: 'glad', mun: 'stor' }, nojd: { oga: 'glad' }, forvanad: { oga: 'stor', mun: 'o', bryn: 1 },
+  ledsen: { mun: 'sur', bryn: -1, dy: 5 }, ner: { dx: 7, dy: 9 }, bak: { dx: -7, mun: 'o' }, stor: { oga: 'stor', mun: 'stor' }, tugg1: { oga: 'glad', mun: 'tugg', kind: 1.25 }, tugg2: { oga: 'glad', mun: 'o', kind: 1.1 } };
+function igelkott(i, { oga = 'oppen', mun = 'le', bryn = 0, dx = 0, dy = 0, kind = 1 }) {
+  const c = duk(i.width, i.height), x = c.getContext('2d'), ex = 735, ey = 350, ell = (px, py, rx, ry, f) => { x.fillStyle = f; x.beginPath(); x.ellipse(px, py, rx, ry, 0, 0, 7); x.fill(); }, M = '#2E1C12'; x.drawImage(i, 0, 0); x.lineCap = 'round'; x.strokeStyle = M;
+  ell(ex - 22, ey + 72, 34 * kind, 21 * kind, 'rgba(236,110,96,0.45)');
+  x.lineWidth = 11; x.beginPath();
+  if (oga === 'blund') { x.arc(ex, ey - 8, 24, 0.12 * Math.PI, 0.88 * Math.PI); x.stroke(); }
+  else if (oga === 'glad') { x.arc(ex, ey + 14, 26, 1.12 * Math.PI, 1.88 * Math.PI); x.stroke(); }
+  else { const k = oga === 'stor' ? 1.22 : 1; ell(ex + dx, ey + dy, 23 * k, oga === 'smal' ? 13 : 31 * k, M); if (oga !== 'smal') { ell(ex + dx * 1.6 + 8, ey + dy * 1.4 - 11, 9 * k, 9 * k, '#FFF'); if (k > 1) ell(ex - 9, ey + 14, 5, 5, '#FFF'); } }
+  if (bryn) { x.lineWidth = 10; x.beginPath(); if (bryn > 0) x.arc(ex, ey - 30, 34, 1.2 * Math.PI, 1.75 * Math.PI); else { x.moveTo(ex - 34, ey - 46); x.quadraticCurveTo(ex - 2, ey - 56, ex + 22, ey - 74); } x.stroke(); }
+  if (mun === 'gasp') { ell(808, 448, 24, 31, '#5A2420'); ell(806, 462, 14, 12, '#E88A86'); }
+  else if (mun === 'o') ell(808, 450, 12, 14, '#5A2420');
+  else if (mun === 'stor') { x.fillStyle = '#5A2420'; x.beginPath(); x.moveTo(772, 438); x.quadraticCurveTo(806, 448, 838, 436); x.quadraticCurveTo(830, 484, 802, 484); x.quadraticCurveTo(776, 480, 772, 438); x.fill(); ell(803, 473, 15, 8, '#E88A86'); }
+  else { x.lineWidth = 10; x.beginPath(); if (mun === 'sur') { x.moveTo(784, 462); x.quadraticCurveTo(808, 442, 830, 458); } else if (mun === 'tugg') { x.moveTo(782, 450); x.quadraticCurveTo(796, 462, 808, 450); x.quadraticCurveTo(820, 440, 834, 448); } else { x.moveTo(778, 444); x.quadraticCurveTo(808, 470, 838, 442); } x.stroke(); }
   return tex(trim(c));
 }
 
@@ -82,7 +90,7 @@ export async function byggUppslaget(scen) {
   const hog = ([x, z]) => { const b = kort(HOG, 0.2, x, z), f = kort(nedre(HOG, 0.55), 0.2 * 0.62, x, z + 0.07, { flik: false }); b.m.receiveShadow = f.m.receiveShadow = true;
     return { b, f, satt(s) { b.m.visible = f.m.visible = s > 0; if (b.flik) b.flik.visible = s > 0; b.m.scale.setScalar(s || 1); f.m.scale.setScalar(s || 1); } }; };
   const H1 = hog(HOG1), H2 = hog(HOG2);
-  const IGT = Object.fromEntries(['oppen', 'blund', 'gasp', 'smal'].map(o => [o, igelkott(IG_I, o)])), ig = plan(IGT.oppen, IGH * IGT.oppen.image.width / IGT.oppen.image.height); scen.add(ig);
+  const IGT = Object.fromEntries(Object.entries(IGMIN).map(([o, m]) => [o, igelkott(IG_I, m)])), ig = plan(IGT.oppen, IGH * IGT.oppen.image.width / IGT.oppen.image.height); scen.add(ig);
   // ---- löven: på marken, i luften, täcket ----
   const SORT = [LOV_O, LOV_R, LOV_G, LOV_B], rnd = i => (Math.sin(i * 127.1) * 43758.5) % 1, ab = i => Math.abs(rnd(i));
   const MARKLOV = Array.from({ length: 24 }, (_, i) => { const m = platt(SORT[i % 4], 0.055, -0.52 + 0.36 * ab(i + 1), 0.34 + 0.26 * ab(i + 40), undefined, SIDA + 0.0015 + 0.0002 * i); m.rotation.z = 6.28 * ab(i + 9); return m; });

@@ -4,7 +4,7 @@ En stillbild per rad i `manus.md`, ritad i three.js-boken (`scen.html`, `scen.js
 
 Räven är den riktiga riggen, stilla. Rörelserna står i bildtexten.
 
-**Längd:** 3:53.6 utan outro (räknat av bygg.mjs ur raderna).
+**Längd:** 4:01.5 utan outro (räknat av bygg.mjs ur raderna).
 
 <!-- tabell -->
 | Bild | Tid | Längd | Plats, kamera | Malin säger (start) | I bild | Ljud |
@@ -26,7 +26,7 @@ Räven är den riktiga riggen, stilla. Rörelserna står i bildtexten.
 | [14a](frames/14a.jpg) | 0:58.7 | 4.4 s | Det gula trädet | – | Räven rullar kärran till det gula trädet, kameran åker med. Skakar, äpplet faller | skottkarra/skottkarra-1, prassel-buske/prassel-buske-1 |
 | [14](frames/14.jpg) | 1:03.1 | 2.1 s | Det gula trädet | *"Två äpplen."* (1:03.2) | Landar på "Två", klistermärket 2 | apple-studs/apple-studs-2 |
 | [15a](frames/15a.jpg) | 1:05.2 | 4.4 s | Det röda trädet | – | Räven rullar kärran till det röda trädet, kameran åker med. Skakar, äpplet faller | skottkarra/skottkarra-1, prassel-buske/prassel-buske-1 |
-| [15](frames/15.jpg) | 1:09.6 | 3.0 s | Det röda trädet | *"Tre äpplen!"* (1:09.7) | Landar på "Tre", klistermärket 3, räven stolt | apple-studs/apple-studs-3, rav-gullig/rav-gullig-4b |
+| [15](frames/15.jpg) | 1:09.6 | 3.0 s | Det röda trädet | *"Tre äpplen!"* (1:09.7) | Landar på "Tre", klistermärket 3, räven stolt | apple-studs/apple-studs-3, rav-fniss/rav-fniss-1 |
 | [16](frames/16.jpg) | 1:12.7 | 6.0 s | Halvbild | *"Oj! Ett äpple på huvudet!"* (1:15.7) | Ett fjärde äpple vickar, faller och duttar på huvudet. Paus 1 s | prassel-buske/prassel-buske-1, puff/puff-1 |
 | [17](frames/17.jpg) | 1:18.7 | 6.1 s | Det röda trädet, marken | *"Ha ha! Och nu rullar äpplet iväg."* (1:20.3) | Äpplet glider av och rullar åt vänster framför kärran | rull/rull-1, rav-fniss/rav-fniss-1 |
 | [18](frames/18.jpg) | 1:24.8 | 5.3 s | Närbild | *"Räven, ska du hämta äpplet?"* (1:25.8) | Tittar efter äpplet, sedan på oss. Nick | rav-gullig/rav-gullig-2c |
@@ -54,11 +54,12 @@ Räven är den riktiga riggen, stilla. Rörelserna står i bildtexten.
 | [39](frames/39.jpg) | 3:07.2 | 4.8 s | Högen, närbild | *"Nu kryper igelkotten in i löven."* (3:08.2) | Igelkotten går in mellan halvorna | smasteg/smasteg-1, prassel-lov/prassel-lov-1 |
 | [40](frames/40.jpg) | 3:12.0 | 6.3 s | Högen, räven | *"Räven bäddar om den. Ett löv … två löv … tre löv."* (3:12.8) | Rött, gult, brunt, ett på varje tal | prassel-lov/prassel-lov-1, prassel-lov/prassel-lov-1, prassel-lov/prassel-lov-1 |
 | [41](frames/41.jpg) | 3:18.3 | 4.3 s | Närbild | *"God natt, igelkotten."* (3:19.3) | Igelkotten blundar, högen andas | snark-pip/snark-pip-2 |
-| [42](frames/42.jpg) | 3:22.6 | 7.5 s | Kärran, halvbild | *"Räven äter ett äpple. Tyst, tyst."* (3:25.4) | Räven tar det gröna äpplet, tuggar tyst, tittar mot högen | nom/nom-2, rav-gullig/rav-gullig-4 |
-| [43](frames/43.jpg) | 3:30.1 | 3.6 s | De tre träden | *"Hej då, äppelträden!"* (3:30.9) | Ett äpple gungar | glimt/glimt-1 |
-| [44](frames/44.jpg) | 3:33.7 | 4.2 s | Kärran och krattan | *"Hej då, skottkärran! Hej då, krattan!"* (3:34.3) | Var sin glimt på sitt ord | glimt/glimt-1, glimt/glimt-2 |
-| [45](frames/45.jpg) | 3:37.9 | 4.4 s | Lövhögen | *"Hej då, igelkotten. Sov gott."* (3:38.7) | Högen andas | snark-pip/snark-pip-3 |
-| [46](frames/46.jpg) | 3:42.3 | 3.6 s | Halvbild | *"Hej då, räven!"* (3:42.9) | Räven vinkar lugnt | rav-gullig/rav-gullig-8 |
-| [47](frames/47.jpg) | 3:45.9 | 4.6 s | Halvbild | *"Hej då! Vi ses snart!"* (3:46.5) | Räven vinkar klart | rav-gullig/rav-gullig-8b |
-| [48](frames/48.jpg) | 3:50.5 | 3.0 s | Skrivbordet | – | Kameran ut, korten ner, pärmen stängs, kritiris | prassel-tyg/prassel-tyg-1, landa-mjuk/landa-mjuk-1 |
+| [42](frames/42.jpg) | 3:22.6 | 7.5 s | Kärran, halvbild | *"Räven äter ett äpple. Tyst, tyst."* (3:25.4) | Räven tar det gröna äpplet, tuggar tyst, tittar mot högen | nom/nom-2, nom/nom-2 |
+| [42b](frames/42b.jpg) | 3:30.1 | 7.9 s | Hela uppslaget | *"Vilken fin dag! Men nu är det dags att säga hej då."* (3:32.7) | Äpplet är slut. Kameran glider ut till hela uppslaget, räven ser sig om, nickar | glimt/glimt-1 |
+| [43](frames/43.jpg) | 3:38.0 | 3.6 s | De tre träden | *"Hej då, äppelträden!"* (3:38.8) | Ett äpple gungar | glimt/glimt-1 |
+| [44](frames/44.jpg) | 3:41.6 | 4.2 s | Kärran och krattan | *"Hej då, skottkärran! Hej då, krattan!"* (3:42.2) | Var sin glimt på sitt ord | glimt/glimt-1, glimt/glimt-2 |
+| [45](frames/45.jpg) | 3:45.8 | 4.4 s | Lövhögen | *"Hej då, igelkotten. Sov gott."* (3:46.6) | Högen andas | snark-pip/snark-pip-3 |
+| [46](frames/46.jpg) | 3:50.2 | 3.6 s | Halvbild | *"Hej då, räven!"* (3:50.8) | Räven vinkar lugnt | rav-gullig/rav-gullig-8 |
+| [47](frames/47.jpg) | 3:53.8 | 4.6 s | Halvbild | *"Hej då! Vi ses snart!"* (3:54.4) | Räven vinkar klart | rav-gullig/rav-gullig-8b |
+| [48](frames/48.jpg) | 3:58.4 | 3.0 s | Skrivbordet | – | Kameran ut, korten ner, pärmen stängs, kritiris | prassel-tyg/prassel-tyg-1, landa-mjuk/landa-mjuk-1 |
 <!-- /tabell -->

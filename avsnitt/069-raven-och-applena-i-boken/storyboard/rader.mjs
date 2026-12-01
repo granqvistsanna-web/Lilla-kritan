@@ -3,7 +3,7 @@
 // s = läget (scen.js). Bara det nya skrivs, resten ärvs. Malins fart ändras aldrig.
 import { E, AH, SKK, TRADX, TRADH, KRATTA, HOG1, HOG2, IG, IGH, FRAMME, GREPP, TASS, vidTrad, karraTrad, KARRA } from './matt.js';
 export const TITEL = 'Räven och äpplena i boken', ROSTMAPP = 'raven-och-applena-i-boken';
-export const MATTA = ['skog-lugn/skog-lugn-1', 0.25];
+export const MATTA = ['skog-lugn/skog-lugn-1', 0.14];
 export const UPPSKATTAD = false;
 export const ROST = [
   ['01-titta-en-bok', 1.73, 'Titta! En bok.'],
@@ -53,6 +53,7 @@ export const ROST = [
   ['45-sov-gott', 2.00, 'Hej då, igelkotten. Sov gott.'],
   ['46-hej-da-raven', 1.00, 'Hej då, räven!'],
   ['47-vi-ses-snart', 2.22, 'Hej då! Vi ses snart!'],
+  ['48-fin-dag', 4.10, 'Vilken fin dag! Men nu är det dags att säga hej då.'],
 ];
 export const L = n => ROST[n - 1][1];
 export const GLES = 1.0, PAUS = 0.6, GISS = 3.0;   // reaktionsslaget i radens slut, luften mellan repliker, gisspausen
@@ -91,7 +92,7 @@ export const RADER = [
   R('14a', 'Det gula trädet', [], 4.4, 'Räven rullar kärran till det gula trädet, kameran åker med. Skakar, äpplet faller', { vy: 'tr-gult', fig: F(VID('gult'), 'glad', PUSH), karra: kt('gult', 1), skaka: 'gult', plockat: ['gront', 'gult'], lost: { gult: luft('gult', 0.3) } }, [['skottkarra/skottkarra-1', 0.3, 0.4], ['prassel-buske/prassel-buske-1', 2.9, 0.5]]),
   R('14', 'Det gula trädet', [[14, 0.1]], GLES, 'Landar på "Två", klistermärket 2', { lost: {}, karra: kt('gult', 2), fig: F(VID('gult'), 'jatteglad', PUSH), siffra: tal(2) }, [['apple-studs/apple-studs-2', 0.1, 0.5]]),
   R('15a', 'Det röda trädet', [], 4.4, 'Räven rullar kärran till det röda trädet, kameran åker med. Skakar, äpplet faller', { vy: 'tr-rott', fig: F(VID('rott'), 'glad', PUSH), karra: kt('rott', 2), skaka: 'rott', plockat: ['gront', 'gult', 'rott'], lost: { rott: luft('rott', 0.3) } }, [['skottkarra/skottkarra-1', 0.3, 0.4], ['prassel-buske/prassel-buske-1', 2.9, 0.5]]),
-  R('15', 'Det röda trädet', [[15, 0.1]], 1.8, 'Landar på "Tre", klistermärket 3, räven stolt', { lost: {}, karra: kt('rott', 3), fig: F(VID('rott'), 'jatteglad', PUSH), siffra: tal(3) }, [['apple-studs/apple-studs-3', 0.1, 0.5], [rav('4b'), 1.5, 0.6]]),
+  R('15', 'Det röda trädet', [[15, 0.1]], 1.8, 'Landar på "Tre", klistermärket 3, räven stolt', { lost: {}, karra: kt('rott', 3), fig: F(VID('rott'), 'jatteglad', PUSH), siffra: tal(3) }, [['apple-studs/apple-studs-3', 0.1, 0.5], ['rav-fniss/rav-fniss-1', 1.5, 0.5]]),
   R('16', 'Halvbild', [[16, 3.0]], GLES, 'Ett fjärde äpple vickar, faller och duttar på huvudet. Paus 1 s', { vy: 'huvud', fjarde: 1, fig: F(VID('rott'), 'forvanad', { upp: 0.6 }), lost: { rott: [VID('rott')[0], Y + 0.3 + AH * 0.2, VID('rott')[1] + 0.02] } }, [['prassel-buske/prassel-buske-1', 0.2, 0.2], ['puff/puff-1', 1.9, 0.6]]),
   R('17', 'Det röda trädet, marken', [[17, 1.6]], 2.2, 'Äpplet glider av och rullar åt vänster framför kärran', { vy: 'rull', fig: F(VID('rott'), 'skrattar', { rikt: -0.4 }), lost: { rott: [KT('rott')[0] + 0.12, Y + AH * 0.42, 0.26, 1.2] } }, [['rull/rull-1', 0.6, 0.3], ['rav-fniss/rav-fniss-1', 4.2, 0.6]]),
   R('18', 'Närbild', [[18, 1.0]], 2.4, 'Tittar efter äpplet, sedan på oss. Nick', { vy: 'nara', fig: F(VID('rott'), 'nyfiken', { rikt: -0.7 }), lost: { rott: APPLE4 } }, [[rav('2c'), 3.1, 0.7]]),
@@ -100,8 +101,8 @@ export const RADER = [
   R('20', 'Hjulet, närbild', [[20, 0.6]], 0.8, 'Hjulet snurrar genom några löv', { vy: 'hjul', fig: F([FRAMME[0] + 0.1, FRAMME[1]], 'glad', PUSH), karra: { p: [KF.p[0] + 0.1, KF.p[1]], n: 3, lyft: 0.044, v: 0.6 } }, [['skottkarra/skottkarra-1', 0, 0.5], ['prassel-lov/prassel-lov-1', 0.6, 0.25]]),
   R('21', 'Hela uppslaget', [[21, 1.0]], GISS, 'Framme, benen ner. Stilla, äpplet syns vid lövhögen. Barnet tittar', { vy: 'uppslag', fig: F(FRAMME, 'tanker', PUSH), karra: KF }, []),
   R('22', 'Lövhögen', [[22, 0.5]], GLES, 'Äpplet glimtar', { vy: 'hog-bred', fig: F(FRAMME, 'jatteglad'), glimt: [[APPLE4[0] + 0.04, APPLE4[1] + 0.05, APPLE4[2]]] }, [['glimt/glimt-1', 0.2, 0.5], [rav('2d'), 3.2, 0.7]]),
-  R('23', 'Lövhögen, närbild', [[23, 3.6]], 0.8, 'Högen höjs och sänks, två snarkningar först', { vy: 'hog', zz: [HOG1[0] + 0.08, Y + 0.24, HOG1[1]] }, [['snark-pip/snark-pip-1', 0.1, 0.6]]),
-  R('24', 'Lövhögen, närbild', [[24, 0.4]], GISS + 0.6, 'Gissa 2: en snarkning till, en liten nostipp sticker fram', { ig: { p: [HOG1[0] + 0.075, HOG1[1] + 0.035], o: 'blund' }, zz: [HOG1[0] + 0.08, Y + 0.24, HOG1[1]] }, [['snark-pip/snark-pip-2', 2.0, 0.4]]),
+  R('23', 'Lövhögen, närbild', [[23, 3.6]], 0.8, 'Högen höjs och sänks, två snarkningar först', { vy: 'hog', zz: [HOG1[0] + 0.08, Y + 0.24, HOG1[1]] }, [['snark-pip/snark-pip-1', 0.1, 0.8]]),
+  R('24', 'Lövhögen, närbild', [[24, 0.4]], GISS + 0.6, 'Gissa 2: en snarkning till, en liten nostipp sticker fram', { ig: { p: [HOG1[0] + 0.075, HOG1[1] + 0.035], o: 'blund' }, zz: [HOG1[0] + 0.08, Y + 0.24, HOG1[1]] }, [['snark-pip/snark-pip-2', 2.0, 0.6]]),
   R('25', 'Lövhögen, närbild', [[25, 1.2]], GLES, 'Igelkotten kikar fram, blinkar', { ig: { p: [HOG1[0] + 0.12, HOG1[1] + 0.035], o: 'oppen' } }, [['prassel-lov/prassel-lov-1', 0.1, 0.5], ['nos/nos-2', 4.0, 0.4], [rav('1b'), 4.6, 0.7]]),
   R('26', 'Igelkotten, närbild', [[26, 2.6]], 1.4, 'Luktar och tar två små tuggor först', { vy: 'hog-nara', ig: { p: [IG[0] + 0.01, IG[1] + 0.06], o: 'blund' }, lost: { tugg: APPLE4 } }, [['nos/nos-1', 0.2, 0.3], ['nom/nom-2', 1.3, 0.4], ['nom/nom-2', 2.0, 0.4]]),
   R('27', 'Igelkotten, närbild', [[27, 1.8]], GLES, 'Gäspar, ögonen blir smala', { ig: { p: [IG[0], IG[1] + 0.06], o: 'gasp', r: 0.06 } }, [['gaspning/gaspning-2', 0.2, 0.4]]),
@@ -118,11 +119,12 @@ export const RADER = [
   R('38', 'Den stora högen', [[38, 0.5]], 2.2, 'Stor hög, räven jätteglad, två små skutt', { vy: 'ny-bred', drag: null, hog2: 1.1, fig: F([-0.26, 0.42], 'jatteglad', { strack: 0.02 }), kratta: [KF.p[0] + 0.3, KF.p[1] + 0.05, 0.32], ig: { p: IG, o: 'oppen' } }, [['glimt/glimt-1', 0.2, 0.35], ['rav-fniss/rav-fniss-3', 2.4, 0.6]]),
   R('39', 'Högen, närbild', [[39, 1.0]], 1.6, 'Igelkotten går in mellan halvorna', { vy: 'ny', ig: { p: [HOG2[0] - 0.12, HOG2[1] + 0.035], o: 'smal' }, fig: F([-0.26, 0.42], 'glad') }, [['smasteg/smasteg-1', 0.2, 0.3], ['prassel-lov/prassel-lov-1', 0.9, 0.4]]),
   R('40', 'Högen, räven', [[40, 0.8]], GLES, 'Rött, gult, brunt, ett på varje tal', { vy: 'ny-bred', fig: F(GS, 'glad', PUSH), ig: { p: [HOG2[0] + 0.12, HOG2[1] + 0.035], o: 'blund' }, tacke: 3, siffra: [[1, [HOG2[0] - 0.12, Y + 0.27, HOG2[1] + 0.09]], [2, [HOG2[0], Y + 0.3, HOG2[1] + 0.09]], [3, [HOG2[0] + 0.12, Y + 0.27, HOG2[1] + 0.09]]] }, [['prassel-lov/prassel-lov-1', 2.3, 0.3], ['prassel-lov/prassel-lov-1', 3.4, 0.3], ['prassel-lov/prassel-lov-1', 4.6, 0.3]]),
-  R('41', 'Närbild', [[41, 1.0]], 2.0, 'Igelkotten blundar, högen andas', { vy: 'ny', fig: F([-0.26, 0.42]), zz: [HOG2[0] + 0.2, Y + 0.2, HOG2[1] + 0.05] }, [['snark-pip/snark-pip-2', 2.6, 0.2]]),
-  R('42', 'Kärran, halvbild', [[42, 2.8]], 1.6, 'Räven tar det gröna äpplet, tuggar tyst, tittar mot högen', { vy: 'ater', fig: F([KF.p[0] + 0.12, 0.06], 'mums', { armar: [0, 0] }), atit: 1, lost: { gront: [KF.p[0] + 0.12, Y + 0.185, 0.16] } }, [['nom/nom-2', 1.6, 0.25], [rav('4'), 6.4, 0.4]]),
+  R('41', 'Närbild', [[41, 1.0]], 2.0, 'Igelkotten blundar, högen andas', { vy: 'ny', fig: F([-0.26, 0.42]), zz: [HOG2[0] + 0.2, Y + 0.2, HOG2[1] + 0.05] }, [['snark-pip/snark-pip-2', 2.6, 0.4]]),
+  R('42', 'Kärran, halvbild', [[42, 2.8]], 1.6, 'Räven tar det gröna äpplet, tuggar tyst, tittar mot högen', { vy: 'ater', fig: F([KF.p[0] + 0.12, 0.06], 'mums', { armar: [0, 0] }), atit: 1, lost: { gront: [KF.p[0] + 0.12, Y + 0.185, 0.16] } }, [['nom/nom-2', 1.6, 0.25], ['nom/nom-2', 6.1, 0.2]]),
+  R('42b', 'Hela uppslaget', [[48, 2.6]], 1.2, 'Äpplet är slut. Kameran glider ut till hela uppslaget, räven ser sig om, nickar', { vy: 'uppslag', fig: F([KF.p[0] + 0.12, 0.06], 'glad'), lost: {} }, [['glimt/glimt-1', 1.2, 0.3]]),
   R('43', 'De tre träden', [[43, 0.8]], 1.4, 'Ett äpple gungar', { vy: 'traden', kratta: null, atit: 1, lost: {}, fig: null, glimt: [[TRADX.gult + 0.1, 0.62, 0]] }, [['glimt/glimt-1', 0.6, 0.35]]),
   R('44', 'Kärran och krattan', [[44, 0.6]], 1.2, 'Var sin glimt på sitt ord', { vy: 'bort', kratta: [KF.p[0] + 0.3, KF.p[1] + 0.05, 0.32], glimt: [[KF.p[0] + 0.1, Y + 0.18, 0.2], [KF.p[0] + 0.27, Y + 0.28, 0.2]] }, [['glimt/glimt-1', 0.6, 0.35], ['glimt/glimt-2', 2.0, 0.35]]),
-  R('45', 'Lövhögen', [[45, 0.8]], 1.6, 'Högen andas', { vy: 'ny', zz: [HOG2[0] + 0.2, Y + 0.2, HOG2[1] + 0.05] }, [['snark-pip/snark-pip-3', 2.4, 0.4]]),
+  R('45', 'Lövhögen', [[45, 0.8]], 1.6, 'Högen andas', { vy: 'ny', zz: [HOG2[0] + 0.2, Y + 0.2, HOG2[1] + 0.05] }, [['snark-pip/snark-pip-3', 2.4, 0.7]]),
   R('46', 'Halvbild', [[46, 0.6]], 2.0, 'Räven vinkar lugnt', { vy: 'nara', fig: F([0.14, 0.4], 'glad', { armar: [62, 0] }) }, [[rav('8'), 1.8, 0.7]]),
   R('47', 'Halvbild', [[47, 0.6]], 1.8, 'Räven vinkar klart', { vy: 'halv', fig: F([0.14, 0.4], 'jatteglad', { armar: [84, 0] }) }, [[rav('8b'), 3.2, 0.7]]),
   R('48', 'Skrivbordet', [], 3.05, 'Kameran ut, korten ner, pärmen stängs, kritiris', { ...START }, [['prassel-tyg/prassel-tyg-1', 0.8, 0.5], ['landa-mjuk/landa-mjuk-1', 1.3, 0.5]]),

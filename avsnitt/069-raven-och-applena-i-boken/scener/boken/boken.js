@@ -77,7 +77,7 @@ function applen(t) {
     vis(A, q, r); }
   else if (t >= TUGG[0]) { const u = mjuk((t - VIND[0] - 0.8) / 1.6), B = R['28'].st.lost.tugg; vis(T, mix(VID_HOG, [B[0], Y + AR, B[2]], u), -u * (B[0] - VID_HOG[0]) / AR * 0 + 0.03 * bump(TUGG[0], TUGG[1] + 0.5, t) * Math.sin(t * 12)); }
   // räven äter det gröna (rad 42)
-  if (t >= TA) { U.LAST[0].visible = false; if (t < S('43')) { const k = R['21'].st.karra.p, a = iKarra(k, 0), m = [fig('42')[0] - 0.022, Y + 0.185, a[2] > 0 ? 0.17 : 0.1], u = mjuk((t - TA) / 0.8), q = t < TA + 0.8 ? bage(a, m, 0.02, u) : m; q[2] = lerp(a[2], 0.175, mjuk(u * 1.2)); if (t < TA + 0.25) q[1] += 0; vis(U.LOST.gront, q, 0.05 * Math.sin(t * 14) * (bump(ATER[0], ATER[0] + 0.5, t, 0.1) + bump(ATER[1], ATER[1] + 0.5, t, 0.1))); } }
+  if (t >= TA) { U.LAST[0].visible = false; if (t < S('42b')) { const k = R['21'].st.karra.p, a = iKarra(k, 0), m = [fig('42')[0] - 0.022, Y + 0.185, a[2] > 0 ? 0.17 : 0.1], u = mjuk((t - TA) / 0.8), q = t < TA + 0.8 ? bage(a, m, 0.02, u) : m; q[2] = lerp(a[2], 0.175, mjuk(u * 1.2)); if (t < TA + 0.25) q[1] += 0; vis(U.LOST.gront, q, 0.05 * Math.sin(t * 14) * (bump(ATER[0], ATER[0] + 0.5, t, 0.1) + bump(ATER[1], ATER[1] + 0.5, t, 0.1)), Math.max(0.01, 1 - mjuk((t - S('42') - 6.0) / 0.4))); } }
 }
 
 // ---- skottkärran och krattan ----
@@ -119,17 +119,30 @@ function tacket(t) { U.TACKE.forEach((m, k) => { const P = LOVN[k], a = [TASSP()
   m.visible = t >= S('40') && t < STANG + 0.6; let p = a, v = r + 1; const u1 = mjuk((t - P + 1.15) / 0.35), u2 = k01((t - P + 0.75) / 0.85);
   if (u2 > 0) { p = bage(h, b, 0.09, mjuk(u2)); v = r + 1 - mjuk(u2) + 0.35 * Math.sin(u2 * 9) * (1 - u2); } else if (u1 > 0) { p = mix(a, h, u1); } m.position.set(...p); m.rotation.z = v; }); }
 
-// ---- igelkotten ----
-function igel(t) {   // { x, z, o, r, dy }
-  if (t < S('24') + 1.9 || t >= STANG + 0.9) return null; const H1 = [-1.2, 0.3], zz = H1[1] + 0.035; let x, z, o = 'oppen', r = 0, dy = 0;
-  const ga = (a, b) => { const k = bump(a, b, t, 0.2); r += 0.03 * k * Math.sin(t * 13); dy += 0.005 * k * Math.abs(Math.sin(t * 13)); };
-  if (t < S('26')) { x = KL(t, [S('24') + 1.9, H1[0] - 0.01], [S('24') + 2.6, H1[0] + 0.075], [S('25') + 0.1, H1[0] + 0.075], [S('25') + 1.0, H1[0] + 0.12]); z = zz; o = t < S('25') + 0.3 || bump(S('25') + 1.4, S('25') + 1.58, t, 0.02) > 0.5 || bump(S('25') + 1.8, S('25') + 1.98, t, 0.02) > 0.5 ? 'blund' : 'oppen'; }
-  else if (t < S('28')) { x = KL(t, [S('26'), H1[0] + 0.14], [S('26') + 1.0, IG[0] + 0.005]); z = KL(t, [S('26'), zz + 0.02], [S('26') + 0.8, IG[1] + 0.06]); ga(S('26'), S('26') + 1.0);
-    if (t > TUGG[0] - 0.2 && t < TUGG[1] + 0.8) { o = 'blund'; r += -0.05 * (bump(TUGG[0] - 0.2, TUGG[0] + 0.4, t, 0.2) + bump(TUGG[1] - 0.2, TUGG[1] + 0.4, t, 0.2)); }
-    if (t >= S('27')) { const g = bump(S('27') + 0.2, S('27') + 1.7, t, 0.3); r += 0.07 * g; o = g > 0.4 ? 'gasp' : t > S('27') + 1.6 ? 'smal' : 'oppen'; } }
-  else if (t < S('39')) { [x, z] = IG; o = t < S('29') ? (t % 2.3 < 0.16 ? 'blund' : 'oppen') : t < S('38') ? 'smal' : 'oppen'; if (t < S('28') + 0.5) z = lerp(IG[1] + 0.06, IG[1], mjuk((t - S('28')) / 0.5)); }
-  else { const a = S('39') + 0.2, b = S('39') + 2.7; x = KL(t, [a, IG[0]], [b, HOG2[0] + 0.12]); z = KL(t, [a, IG[1]], [a + 0.4, HOG2[1] + 0.035]); if (t < b) ga(a, b); o = t < b ? 'smal' : 'blund'; }
-  return { x, z, o, r, dy };
+// ---- igelkotten: minerna i IGMIN (uppslaget.js); sx/sy klämmer ihop och sträcker från fötterna ----
+function igel(t) {   // { x, z, o, r, dy, sx, sy }
+  if (t < S('24') + 1.9 || t >= STANG + 0.9) return null; const H1 = [-1.2, 0.3], zz = H1[1] + 0.035, T = (id, s = 0) => t - S(id) - s; let x, z, o = 'oppen', r = 0, dy = 0, sy = 1 + 0.014 * Math.sin(t * 2.6), sx = 1 / sy;
+  const ga = (a, b) => { const k = bump(a, b, t, 0.2); r += 0.055 * k * Math.sin(t * 13); dy += 0.009 * k * Math.abs(Math.sin(t * 13)); };
+  const hopp = (a, h = 0.03) => { const u = (t - a) / 0.42, k = u > 0 && u < 1 ? Math.sin(Math.PI * u) : 0; dy += h * k; const q = 0.12 * (bump(a - 0.16, a, t, 0.08) + bump(a + 0.42, a + 0.62, t, 0.08)) - 0.07 * k; sy *= 1 - q; sx *= 1 + 0.6 * q; };
+  const sniff = (a, b) => { const k = bump(a, b, t, 0.15); r += 0.022 * k * Math.sin(t * 24); };
+  const under = (a, b) => t >= a && t < b, blink = () => { if (o === 'oppen' && t % 2.7 < 0.14) o = 'blund'; };
+  if (t < S('26')) { x = KL(t, [S('24') + 1.9, H1[0] - 0.01], [S('24') + 2.6, H1[0] + 0.075], [S('25') + 0.1, H1[0] + 0.075], [S('25') + 1.0, H1[0] + 0.12], [S('25') + 1.1, H1[0] + 0.12], [S('25') + 1.8, H1[0] + 0.145]); z = zz; sniff(S('24') + 2.7, S('24') + 4.2);
+    const n = slut('25') - 1.15; o = t < S('25') + 0.3 || under(S('25') + 1.2, S('25') + 1.36) || under(S('25') + 1.5, S('25') + 1.66) ? 'blund' : t < S('25') + 1.2 ? 'oppen' : t < S('25') + 2.2 ? 'forvanad' : t < n ? 'oppen' : 'glad'; hopp(n + 0.1); hopp(n + 0.6, 0.02); r += 0.03 * bump(S('25') + 1.7, S('25') + 2.6, t, 0.3); }
+  else if (t < S('28')) { x = KL(t, [S('26'), H1[0] + 0.145], [S('26') + 1.0, IG[0] + 0.005]); z = KL(t, [S('26'), zz + 0.02], [S('26') + 0.8, IG[1] + 0.06]); ga(S('26'), S('26') + 1.0); sniff(S('26') + 0.8, TUGG[0] - 0.1);
+    if (t > TUGG[0] - 0.4) o = 'ner'; for (const b of TUGG) { const k = bump(b - 0.25, b + 0.3, t, 0.2); r -= 0.11 * k; x += 0.028 * k; }
+    if (t > TUGG[0] - 0.1) { const k = bump(TUGG[0] + 0.2, TUGG[1] + 2.4, t, 0.3); o = t < TUGG[1] + 2.4 ? (t % 0.42 < 0.21 ? 'tugg1' : 'tugg2') : 'glad'; sy *= 1 + 0.02 * k * Math.sin(t * 15); }
+    hopp(slut('26') - 1.5, 0.028); hopp(slut('26') - 0.98, 0.02); r += 0.05 * bump(slut('26') - 1.9, slut('26'), t, 0.3) * Math.sin(t * 9);
+    if (t >= S('27')) { const u = T('27'), g = bump(S('27') + 0.2, S('27') + 1.9, t, 0.4), n = bump(S('27') + 4.2, S('27') + 5.6, t, 0.3); r += 0.13 * g - 0.05 * mjuk((u - 2.2) / 0.8) + 0.02 * Math.sin(u * 1.9) * mjuk((u - 2) / 1); sy *= 1 + 0.07 * g; sx *= 1 - 0.04 * g;
+      o = u < 0.35 ? 'oppen' : u < 0.6 ? 'halvgasp' : u < 1.75 ? 'gasp' : u < 2.0 ? 'halvgasp' : u % 1.7 < 0.75 ? 'blund' : 'smal'; r -= 0.06 * n * Math.abs(Math.sin(u * 2.2)); } }
+  else if (t < S('39')) { [x, z] = IG; if (t < S('28') + 0.5) z = lerp(IG[1] + 0.06, IG[1], mjuk(T('28') / 0.5));
+    if (t < S('29')) { const v = bump(VIND[0], VIND[1], t, 0.4); hopp(S('28') + 0.45, 0.035); r += -0.05 * v + 0.016 * v * Math.sin(t * 22); o = T('28') < 0.4 ? 'smal' : t < VIND[1] - 0.6 ? 'forvanad' : t < VIND[1] + 0.5 ? 'bak' : t < VIND[1] + 1.4 ? 'ner' : 'ledsen'; x -= 0.012 * v; }
+    else if (t < S('30')) { const u = T('29'); o = u < 1.2 ? 'bak' : u < 2.2 ? 'ner' : u % 2.2 < 0.15 ? 'blund' : 'ledsen'; r += 0.05 * bump(S('29') + 0.1, S('29') + 1.2, t, 0.3) - 0.06 * mjuk((u - 1.4) / 0.6); const k = bump(S('29') + 3.6, S('29') + 5.2, t, 0.6); sy *= 1 - 0.05 * k; sx *= 1 + 0.03 * k; }
+    else if (t < S('33')) { o = t < S('31') ? (T('30') % 2.6 > 2.3 ? 'blund' : 'ner') : t < S('32') ? 'glad' : 'oppen'; hopp(S('31') + 0.6); blink(); sniff(S('30') + 1, S('30') + 2.2); }
+    else { o = 'oppen'; blink(); for (const [id, h] of [['34', 0.026], ['36', 0.032], ['38', 0.042]]) { if (under(S(id) + 0.4, slut(id))) o = 'glad'; hopp(S(id) + 0.55, h); if (id === '38') { hopp(S(id) + 1.15, 0.036); hopp(S(id) + 1.75, 0.03); } if (t < S(id) && t > S(id) - 2.6) o = t % 2.7 < 0.14 ? 'blund' : 'stor'; }
+      r += 0.03 * Math.sin(t * 3.1) * bump(S('33'), S('39'), t, 0.5); } }
+  else { const a = S('39') + 0.2, b = S('39') + 2.7; x = KL(t, [a, IG[0]], [b, HOG2[0] + 0.12]); z = KL(t, [a, IG[1]], [a + 0.4, HOG2[1] + 0.035]); if (t < b) ga(a, b); o = t < a + 0.9 ? 'nojd' : t < b ? 'smal' : 'blund'; if (t >= b) { sy *= 1 + 0.03 * Math.sin((t - b) * 1.9); sniff(b + 0.2, b + 1.0);
+      for (const P of LOVN) { const k = bump(P, P + 0.7, t, 0.15); r += 0.03 * k * Math.sin((t - P) * 16); if (under(P, P + 0.8)) o = 'nojd'; } const n = bump(S('41') + 1.0, S('41') + 2.6, t, 0.3); r += 0.03 * n; } }
+  return { x, z, o, r, dy, sx, sy };
 }
 
 // ---- räven per rad: ansikte och pose ur raden, plus det som rör sig ----
@@ -168,7 +181,8 @@ function rawPose(t) {
     case '33': case '35': case '37': hall(1); blick(-9, 10); break;
     case '38': p.lyft = skutt(t, S('38') + 0.5, 2, 46); break;
     case '40': { hall(1); p.armar = [0, 0]; let b = 0; LOVN.forEach(P => { b = Math.max(b, bump(P - 1.3, P - 0.9, t, 0.15)); }); p = L.blandaPose(p, 'huka', 0.45 * b); p.rikt = -0.8; p.bada = 1; blick(-10, 5); break; }
-    case '42': { const n = mjuk((t - ATER[0]) / 0.25) * (1 - mjuk((t - ATER[1] - 0.7) / 0.3)); f = L.blanda(B('nyfiken'), 'mums', n); p.armar = [10 * bump(TA - 0.1, TA + 0.9, t), 10 * bump(TA - 0.1, TA + 0.9, t)]; p.strack = 0.012 * Math.sin(t * 11) * n; if (tl > 3) { f = L.blanda('neutral', 'glad', 0.6); blick(-12, 2); p.rikt = -0.35 * mjuk((tl - 3) / 0.5); } break; }
+    case '42': { const n = mjuk((t - ATER[0]) / 0.25) * (1 - mjuk((t - ATER[1] - 0.7) / 0.3)); f = L.blanda(B('nyfiken'), 'mums', n); p.armar = [10 * bump(TA - 0.1, TA + 0.9, t), 10 * bump(TA - 0.1, TA + 0.9, t)]; p.strack = 0.012 * Math.sin(t * 11) * n; if (tl > 3) { f = L.blanda('neutral', 'glad', 0.6); blick(-12, 2); p.rikt = -0.35 * mjuk((tl - 3) / 0.5) * (1 - mjuk((tl - 5.2) / 0.4)); f = L.blanda(f, 'mums', bump(S('42') + 5.5, S('42') + 7.3, t, 0.3)); } break; }
+    case '42b': { const a = mjuk(tl / 0.4); f = L.blanda(B('glad'), 'jatteglad', 0.6 * bump(S('42b') + 2.4, S('42b') + 4.2, t, 0.3)); const s = Math.sin(tl * 1.7) * mjuk((2.6 - tl) / 0.6); blick(10 * s, 2); p.rikt = 0.45 * s * a; [f, p] = nick(f, p, t - MAL('42b', 48) - 1.9); break; }
     case '46': [f, p] = vink(B('glad'), p, t - MAL('46', 46) - 0.1, r.d - 0.8); break;
     case '47': case '48': [f, p] = vink(B('jatteglad'), p, t - MAL('47', 47) - 0.1, 2.8); break;
   }
@@ -188,8 +202,8 @@ function rav0(t) {
 function siffror(t) { let h = ''; const en = (q, t0, t1, n, dh, tilt) => { if (t < t0 - 0.4 || t > t1 + 0.4) return; const [x, y] = skarm(q), [, y2] = skarm(q.clone().add(v3(0, dh, 0))); h += klistermarke(t, { x, y, d: Math.abs(y - y2), t0, t1, siffra: String(n), tilt }); };
   [['13', 'gront'], ['14', 'gult'], ['15', 'rott']].forEach(([id, n], i) => en(v3(karraTrad(n)[0] + 0.02, Y + 0.28, 0.12), LANDAR[n], slut(id) - 0.5, i + 1, 0.1, [-5, 4, -3][i]));
   LOVN.forEach((P, i) => en(v3(HOG2[0] - 0.13 + 0.13 * i, Y + [0.3, 0.33, 0.3][i], HOG2[1] + 0.09), P, slut('40') - 0.5, i + 1, 0.085, [-5, 4, -3][i])); return h; }
-function zz(t) { let h = ''; for (const [a, b, q] of [[S('23') + 0.1, S('24') + 3.6, v3(-1.12, Y + 0.24, 0.3)], [S('41') + 0.4, slut('41'), v3(HOG2[0] + 0.2, Y + 0.2, 0.4)], [S('45') + 0.4, slut('45'), v3(HOG2[0] + 0.2, Y + 0.2, 0.4)]]) { if (t < a || t > b) continue; const [x, y] = skarm(q), kant = k01((t - a) / 0.4) * k01((b - t) / 0.3);
-  for (let k = 0; k < 3; k++) { const u = ((t - a) / 2.6 + k / 3) % 1; h += `<text x="${(x + 90 * u + 12 * Math.sin(u * 7)).toFixed(1)}" y="${(y - 130 * u).toFixed(1)}" font-family="Fredoka, Arial Rounded MT Bold" font-weight="700" font-size="${(40 + 40 * u).toFixed(1)}" fill="#fff" stroke="#4a3226" stroke-width="7" paint-order="stroke" opacity="${(kant * Math.sin(Math.PI * u)).toFixed(2)}">z</text>`; } } return h; }
+function zz(t) { let h = ''; for (const [a, b, q] of [[S('23') + 0.1, S('24') + 3.6, v3(-1.1, Y + 0.15, 0.36)], [S('41') + 0.4, slut('41'), v3(HOG2[0] + 0.12, Y + 0.15, 0.44)], [S('45') + 0.4, slut('45'), v3(HOG2[0] + 0.12, Y + 0.15, 0.44)]]) { if (t < a || t > b) continue; const [x, y] = skarm(q), kant = k01((t - a) / 0.4) * k01((b - t) / 0.3);
+  for (let k = 0; k < 3; k++) { const u = ((t - a) / 3 + k / 3) % 1; h += `<text x="${(x + 150 * u + 22 * Math.sin(u * 7)).toFixed(1)}" y="${(y - 300 * u).toFixed(1)}" text-anchor="middle" transform="rotate(${(10 * Math.sin(u * 8 + k)).toFixed(1)} ${(x + 150 * u).toFixed(1)} ${(y - 300 * u).toFixed(1)})" font-family="Fredoka, Arial Rounded MT Bold" font-weight="700" font-size="${(80 + 130 * u).toFixed(1)}" fill="#fff" stroke="#4a3226" stroke-width="14" paint-order="stroke" stroke-linejoin="round" opacity="${(kant * Math.min(1, 1.6 * Math.sin(Math.PI * u))).toFixed(2)}">z</text>`; } } return h; }
 
 // ---- en bildruta ----
 async function bildruta(t) {
@@ -203,7 +217,7 @@ async function bildruta(t) {
   const k = karran(t), dold = r.id === '43'; U.karra.visible = !!k && t >= S('10') + 0.45 && slutK > 0.02 && !dold;
   if (k) { U.karra.position.set(k.p[0], Y, k.p[1]); U.karra.scale.set(1, Math.max(0.01, slutK), 1); U.vrid.rotation.z = (k.lyft || 0) + (k.gung ? -0.015 * bump(k.gung, k.gung + 0.3, t, 0.1) : 0); U.hjul.rotation.z = (k.v || 0) - U.vrid.rotation.z; }
   const q = krattan(t); U.kratta.visible = !!q && slutK > 0.02 && !dold; if (q) { U.kratta.position.set(q[0], Y + (q[3] || 0), q[1]); U.kratta.rotation.x = -q[2]; U.kratta.scale.set(1, Math.max(0.01, slutK), 1); }
-  const i = igel(t); U.ig.visible = !!i && slutK > 0.02; if (i) { U.ig.material.map = U.IGT[i.o]; U.ig.position.set(i.x, Y + IGH / 2 * slutK + i.dy, i.z); U.ig.rotation.z = i.r; U.ig.scale.set(1, Math.max(0.01, slutK), 1); }
+  const i = igel(t); U.ig.visible = !!i && slutK > 0.02; if (i) { U.ig.material.map = U.IGT[i.o]; U.ig.position.set(i.x, Y + IGH / 2 * slutK * i.sy + i.dy, i.z); U.ig.rotation.z = i.r; U.ig.scale.set(i.sx, Math.max(0.01, slutK * i.sy), 1); }
   const vv = bump(VIND[0] - 0.1, VIND[1], t, 0.5); U.VIND.visible = vv > 0.01; U.VIND.material.opacity = 0.85 * vv; U.VIND.position.x = -0.8 + 0.16 * (t - VIND[0]);
   scen.updateMatrixWorld(true); applen(t); tacket(t); if (slutK < 1) for (const m of [...Object.values(U.LOST), ...U.TACKE]) m.scale.setScalar(Math.max(0.01, slutK));
   if (dold || t > STANG + 0.7) for (const m of U.LAST) m.visible = false;
@@ -219,7 +233,7 @@ U.satt(PARM[1]); scen.updateMatrixWorld(true);
 const KV = x => () => [v3(x, 0.6, 1.02), v3(x, 0.55, -0.1), 30];
 const VY = { ...U.VY, slut: () => [v3(-0.28, 2.75, 4.65), v3(0, 0.25, -0.1), 32], kr1: KV(0.94), kr2: KV(0.22) };
 const KAM = kamera(cam, VY, { fovGlid: true, blur: n => /nara|hjul|baljan/.test(n) ? 0.005 : /halv|karra|huvud|ny$|hog$|ater|bort/.test(n) ? 0.004 : 0.002 }), { vy, glid } = KAM;
-const GLID = { '14a': [0.2, 2.2], '15a': [0.2, 2.2], '03': [0.0, 2.0], '05': [0, 1.2], '22': [0, 1.4], '30': [0, 1.2], '39': [0, 1.2], '47': [0, 1.0] };
+const GLID = { '14a': [0.2, 2.2], '15a': [0.2, 2.2], '03': [0.0, 2.0], '05': [0, 1.2], '22': [0, 1.4], '30': [0, 1.2], '39': [0, 1.2], '47': [0, 1.0], '42b': [0, 2.4] };
 let forra = '';
 for (const r of RAD) {
   const namn = r.st.vy, pl = r.st.fig?.p ?? [0, 0], g = v3(pl[0], SIDA, pl[1]), key = namn + (VY[namn]?.length ? pl : '');
@@ -233,4 +247,4 @@ for (const r of RAD) {
 }
 
 // ---- ljudet ----
-starta({ ...RD, RAD: RAD.map(r => ({ ...r, ljud: (r.ljud || []).filter(l => l[0]) })) }, KAM.plan(DURATION), bildruta, { rost: ROSTMAPP, vol: () => 1.0, matta: MATTA, RIT: KR.RIT });
+starta({ ...RD, RAD: RAD.map(r => ({ ...r, ljud: (r.ljud || []).filter(l => l[0] && !l[0].startsWith('vind-host')) })) }, KAM.plan(DURATION), bildruta, { rost: ROSTMAPP, vol: () => 1.0, matta: MATTA, RIT: KR.RIT, extra: [{ t: S('28'), fil: 'assets/ljud/effekter/vind-host/vind-host-1.m4a', vol: 0.45, langd: 4.2, fadeIn: 0.4, fade: 1.6 }] });   // vindfilen är 68 s: spelas bara raden ut
