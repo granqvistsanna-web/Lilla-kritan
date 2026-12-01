@@ -2,6 +2,23 @@
 
 Ersätter planen i README.md, sang.md och suno.md (v2, 2026-11-05) om Sanna säger ja. Form: `format/fargsang-v2.md` (013, 011). Sången är vald och storyboarden är ett utkast; inga scener är gjorda.
 
+## Ny sång (Sanna 2026-12-01)
+
+`sang.m4a` är nu Sannas Suno-tagning "Blåa tåget" (2:46,8, 106,8 bpm), oklippt. Den förra (tagning 1) ligger i `sang-fore-ny.m4a`, dess tider i `rader-fore-ny.txt`, dess scenkod i `scener-fore-ny/` och förhandsvisningen i `film/avsnitt-012-forhandsvisning-forra.mp4`. **Text, tider, klipptabell och storyboard längre ner i planen gäller den förra sången.** Orden och tiderna för den nya: `rader.txt`.
+
+Scenerna (sångtid): `ralsen` 0–88,9, `discot` 88,9–117,4, `slutet` 117,4–166,8 (ny, samma kod som ralsen: sista refrängen i tunneln och hejdå). Rälsens spel är kvar; `TID` i `ralsen/scen.js` räknar om sångtiden. `scener/forhandsvisning.sh` sätter ihop ritintrot, scenerna och sången.
+
+- Frågan "Vad mer är blått?" finns inte i den nya texten. Tungan kommer på "blå på tungan! Oj!" i discot.
+- Dansen: klappa, stampa, göm/tittut, hoppa, vinka, göm/tittut, hoppa (25 s).
+- Första refrängen: "Blå" 19,6 s (gräns 20). Mellanspelet är 27 s (receptet 10–17) och sången slutar med 23 s instrumentalt, där tåget kör hem förbi tvättlinan och busken.
+- Avsnittstid = sångtid + 17,9 (sångintrot 7,3 + ritintrot 10,6).
+
+**Sannas ändringar 2026-12-01 (andra omgången):** kritan ritar ett vanligt ånglok (`taget-blatt/cut/lok-rit.png`), repliken "Något långt" är borta ur ritintrot, loket i filmen har fått hytt och tak (`cut/lok-tak-*.png`, `klipp-tak.py`), lugn platta utan moln (`ralsen-lugn.jpg`, `storyboard-v2/lager/platta-lugn.py`). Övergångar: ett kritsvep (36,7), moln in i och ut ur discot, kritirisen på slutet; resten raka klipp. Räven skuttar fram, hoppar in i hytten och landar mjukt (`ombord()` i ralsen). Discot dansar efter lk-figur 3c, alla tre i bild. Tunneln är 13 % högre så att taket går in.
+
+**Valt 2026-12-01 (Sanna: "Ljusblå"):** ljusblå himmel i rälsen, `ralsen-ljusbla.jpg` (`platta-lugn.py bla`), strumpan mörkare blå, kullarna och kritsvepet gröna ("less orange"), tvättlinan glider in i bild från 05a (ingen rök där), två vantar i stället för rosa strumpan. Den orange finns kvar i `ralsen-lugn.jpg`. Avviker från "Inget annat blått i bakgrunderna" på Sannas begäran.
+
+**Intro, slut och puts 2026-12-01 (Sanna: "gör sångintro, prenumerera-kort och outro och polish flow and animations overall"):** blått sångintro (`intro/`, svepet glider ut i ritscenen), `film/satt-ihop.sh` sätter ihop allt. Sångens instrumentala slut (143–166 s) bär nu hela avslutet: tåget åker iväg, kritirisen sluter sig runt räven (150,8–152,9), prenumerera-kortet (153,2–159,9) och outrot (`scener/outro`, 159,9–166,8: dagens teckning, figurerna vinkar, tåget rullar ut och lämnar LILLA KRITAN efter sig, blått kritsvep). Tvättlinan och busken på hemvägen (13d, 13e) är därför borta. Putsat: tvättbjörnen och pandan kliver på som räven, kameran glider längs tåget i 07a, 07f, 13b och 13c i stället för att skära av loket, rökpuffar på "Tut, tut", räven suckar i 07b, alla kikar upp och fnissar när de gömmer sig i discot, lugn inzoomning i långa bilder.
+
 ## Vad som ändras mot v2-planen
 
 | Förut | Nu | Varför |
@@ -19,7 +36,7 @@ Ersätter planen i README.md, sang.md och suno.md (v2, 2026-11-05) om Sanna säg
 - **Nya saker (2): tunneln** (en grön kulle med en rund öppning, i två lager så att tåget åker bakom framkanten och aldrig genom den) och **blåa tåget.** Lok och en lös vagn som kan kopieras. Öppna, så att figurerna syns från magen och upp. Utan ansikte.
 - **Finns:** blå fågeln (`smafaglar`, vinge och näbb i 043:s `fagel.js`), blå strumpan (`strumpor`, ljus, mörkas lite), blåbärsbusken (059). **Lösa blåbär** ritas i kod, så att det bara blir två nya saker.
 - **I kod:** räls, vita rökpuffar, blå tungor, blått disco.
-- **Inget annat blått i bakgrunderna.**
+- **Inget annat blått i bakgrunderna** utom den ljusblå himlen (Sanna 2026-12-01).
 
 ## Kroken: Tittut, blå!
 
@@ -31,7 +48,7 @@ Varje blå sak får en egen vagn när den sjungs om: först fågeln, sedan strum
 
 | Del | Bild |
 |---|---|
-| Ritintro | Kritan ritar tåget (kontur och detaljer ur bilden). Malin: "Titta!" … "Något långt." … "Ett tåg! Ett blått tåg!" … "Nu åker vi!" |
+| Ritintro | Kritan ritar tåget (kontur och detaljer ur bilden). Malin: "Titta!" … "Ett tåg! Ett blått tåg!" … "Nu åker vi!" |
 | Vers 1 | Räven kör längs rälsen. Små vita rökpuffar ur skorstenen |
 | Refräng | Tåget kör in i tunneln, sista vagnen försvinner på "in, in, in". Tom räls på "Var är tåget?", bara en rökpuff över kullen. På "Tittut!" tittar räven ut, sedan kommer hela tåget |
 | Vers 2 | Fågeln landar på vagn 1. Strumpan hänger på en lina och ramlar ner i vagn 2. Tåget stannar vid busken, tvättbjörnen häller blåbär i vagn 3 |

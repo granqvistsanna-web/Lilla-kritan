@@ -6,6 +6,7 @@ const sm = k => (k = kl(k), k * k * (3 - 2 * k)), del = (a, b, t) => sm((t - a) 
 const bump = (a, b, t) => (t <= a || t >= b) ? 0 : Math.sin(Math.PI * (t - a) / (b - a));
 const puls = (a, b, c, d, t) => del(a, b, t) * (1 - del(c, d, t));           // upp a–b, ner c–d
 const mjukmin = (a, b, w) => { const k = kl(0.5 + (b - a) / (2 * w)); return lerp(b, a, k) - w * k * (1 - k); };
+const mjukmax = (a, b, w) => -mjukmin(-a, -b, w);
 const grupp = (p, h = '', id) => { const g = document.createElementNS(NS, 'g'); if (id) g.id = id; g.innerHTML = h; p.appendChild(g); return g; };
 const BEAT = 0.5619, TAKT0 = 0.12; let NU = 0;   // NU = sångtiden nu: det som går i takt följer den, också när scenens egen tid s är omräknad
 const RALS = 897, LS = 0.6, FS = 0.476, TY = RALS - 845 * LS;     // TY: vagnsrutans överkant i världen
@@ -19,7 +20,7 @@ const navar = n => HJ[n].map(([x, y], i) => `<g class="hjul" data-x="${x}" data-
 function byggTag(p, n) {
   const t = { skugga: grupp(p, `<ellipse ry="10" fill="#3f5a22" opacity="0.18"/>`).firstChild, v: [] };
   for (let i = n; i >= 1; i--) { const g = grupp(p, `${im('vagn-bak')}<g class="inne"></g>${im('vagn-fram')}${navar('vagn')}`); t.v[i] = { g, inne: g.querySelector('.inne'), dx: VX * i, fas: 0.35 * i }; }
-  const g = grupp(p, `${im('lok-bak')}<g clip-path="url(#karet)"><g class="inne"></g></g>${im('lok-fram')}${navar('lok')}`);
+  const g = grupp(p, `${im('lok-tak-bak')}<g clip-path="url(#karet)"><g class="inne"></g></g>${im('lok-tak-fram')}${navar('lok')}`);
   t.v[0] = { g, inne: g.querySelector('.inne'), dx: 0, fas: 0 };
   return t;
 }
@@ -77,10 +78,14 @@ function kamera(z, cx, cy) { $('kamera').setAttribute('transform', `translate(${
   $('flytt').setAttribute('scale', (2.5 / z).toFixed(3)); }
 const boil = s => $('brus').setAttribute('seed', Math.floor(s * 6) % 50 + 1);
 const DEFS = `<filter id="boil" filterUnits="userSpaceOnUse" x="-4000" y="-400" width="11000" height="2000"><feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/><feDisplacementMap id="flytt" in="SourceGraphic" scale="2.5"/></filter>
-<filter id="strumpbla"><feColorMatrix values=".62 0 0 0 -.12  0 .75 0 0 -.06  0 0 .95 0 .02  0 0 0 1 0"/></filter><filter id="vax" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter>
+<filter id="strumpbla"><feColorMatrix values=".5 0 0 0 -.14  0 .62 0 0 -.1  0 0 .88 0 0  0 0 0 1 0"/></filter><filter id="vax" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter>
 <clipPath id="karet"><rect x="-400" y="-900" width="1900" height="1625"/></clipPath>`;
 document.querySelector('defs').innerHTML = DEFS;
-const bilderKlara = () => Promise.all([...document.querySelectorAll('image')].map(e => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = e.getAttribute('href'); })));
+const bilderKlara = () => Promise.all([...document.querySelectorAll('image')].map(async e => { for (let i = 0; i < 5; i++) { try { await e.decode(); return; } catch { const h = e.getAttribute('href'); e.setAttribute('href', ''); await new Promise(r => setTimeout(r, 300)); e.setAttribute('href', h); } } throw new Error('bilden laddades inte: ' + e.getAttribute('href')); }));
 // kritsvep.js (006) behöver de här
 window.kit = { el: (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p?.appendChild(e); return e; }, lerp, clamp: kl,
   inUt: k => (k = kl(k), k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2), del: (a, b, t) => kl((t - a) / (b - a)), lager: { overst: $('svep') } };
+// kritirisen, samma som prenumerera-kortets: svart utanför, krämvit vinglig ring. r ≥ 1400 = öppet
+function kritiris(r, cx, cy, t) { if (r >= 1400) return '';
+  const ring = 'M' + Array.from({ length: 145 }, (_, j) => { const a = j / 144 * 2 * Math.PI, rr = r * (1 + 0.07 * Math.sin(9 * a + t * 0.8)); return `${f1(cx + rr * Math.cos(a))} ${f1(cy + rr * Math.sin(a))}`; }).join('L') + 'Z';
+  return `<path d="M-50 -50H1970V1130H-50Z ${r > 1 ? ring : ''}" fill="#101010" fill-rule="evenodd"/>${r > 1 ? `<path d="${ring}" fill="none" stroke="#fff8e0" stroke-width="${Math.min(14, r / 4)}" stroke-linejoin="round"/>` : ''}`; }

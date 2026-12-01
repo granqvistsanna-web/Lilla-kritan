@@ -102,15 +102,15 @@ function bygg() {
     const hel = streck(farg[i], b.d, b.w, { opacity: 0.88 });
     return { ...b, hel, L: hel.L, papper: streck(papper, b.d, b.w, { stroke: PAPPER }), karna: streck(farg[i], b.d, b.w * 0.8) };
   }));
-  // kritan: samma orange vaxkrita som i kritan-ritar (färg, omslag, ränder och vaxkorn) på en ljus vaxbotten, så att himlen inte lyser igenom kornet
+  // kritan: samma vaxkrita (grön som svepet) som i kritan-ritar (färg, omslag, ränder och vaxkorn) på en ljus vaxbotten, så att himlen inte lyser igenom kornet
   s.krita = el('g', {}, yttre);
   const form = 'M-9 -2 Q0 4 9 -2 L19 -46 L19 -262 Q19 -270 11 -270 L-11 -270 Q-19 -270 -19 -262 L-19 -46 Z';
   s.krita.innerHTML = `<path d="${form}" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>
-    <path d="${form}" fill="#FCD9B8"/>
+    <path d="${form}" fill="#D6F0C6"/>
     <g transform="rotate(-28)"><g filter="url(#svepvax)"><g transform="rotate(28)">
-      <path d="${form}" fill="#F69646"/>
-      <path d="M-19 -78 Q0 -84 19 -78 L19 -232 Q0 -238 -19 -232 Z" fill="#F9BA82"/>
-      <path d="M-19 -92 Q0 -98 19 -92 M-19 -218 Q0 -224 19 -218" stroke="#D9732C" stroke-width="4" fill="none"/>
+      <path d="${form}" fill="#4FAE45"/>
+      <path d="M-19 -78 Q0 -84 19 -78 L19 -232 Q0 -238 -19 -232 Z" fill="#A9DB98"/>
+      <path d="M-19 -92 Q0 -98 19 -92 M-19 -218 Q0 -224 19 -218" stroke="#2F7F33" stroke-width="4" fill="none"/>
     </g></g></g>`;
 }
 

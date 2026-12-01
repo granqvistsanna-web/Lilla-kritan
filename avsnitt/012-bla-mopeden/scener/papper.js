@@ -1,7 +1,7 @@
 // 012 Blå sången: loket på ritpapperet och hålet i papperet. Delas av kritan-ritar/ (ritintrot) och ralsen/ (hålet, sångtid 0–HAL_T).
-const HAL_T = 0.9, HAL = [960, 560], LOK = { f: '/assets/rekvisita/taget-blatt/cut/lok-hel.png', s: 0.5, mitt: [1025, 1040], x: 960, y: 575 };
-const lokLage = (dy = 0, v = 0) => `translate(${LOK.x} ${(LOK.y + 335 + dy).toFixed(2)}) rotate(${v.toFixed(2)}) translate(0 -335) scale(${LOK.s}) translate(${-LOK.mitt[0]} ${-LOK.mitt[1]})`;
-const lokBild = (attr = '') => `<image href="${LOK.f}" width="2048" height="2048" ${attr}/>`;
+const HAL_T = 0.9, HAL = [960, 560], LOK = { f: '/assets/rekvisita/taget-blatt/cut/lok-rit.png', w: 2157, h: 1333, s: 0.6, mitt: [1077, 690], fot: 372, x: 960, y: 560 };
+const lokLage = (dy = 0, v = 0) => `translate(${LOK.x} ${(LOK.y + LOK.fot + dy).toFixed(2)}) rotate(${v.toFixed(2)}) translate(0 ${-LOK.fot}) scale(${LOK.s}) translate(${-LOK.mitt[0]} ${-LOK.mitt[1]})`;
+const lokBild = (attr = '') => `<image href="${LOK.f}" width="${LOK.w}" height="${LOK.h}" ${attr}/>`;
 // k 0–1: hålet växer från mitten med vaxig kant, papperet kommer närmare och loket tonas ut (011:s papperHal)
 function papperHal(k) {
   if (k >= 1) return '';
