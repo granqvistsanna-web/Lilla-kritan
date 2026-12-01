@@ -2426,5 +2426,13 @@
   "file": "produktion/youtube/shorts/jul-luckor/lucka-16-grisen-matar-faglarna.mp4",
   "status": "granska",
   "name": "Short lucka 16: Grisen matar fåglarna"
+ },
+ "JP-short-22": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-22-1201-1021.mp4",
+  "duration": 33.5,
+  "rendered": "2026-12-01 10:21 (Med julkalenderintro (2–3 s): Idag öppnar vi lucka 22!)",
+  "file": "produktion/youtube/shorts/jul-luckor/lucka-22-musen-pyntar-granen.mp4",
+  "status": "granska",
+  "name": "Short lucka 22: Musen pyntar granen"
  }
 }
