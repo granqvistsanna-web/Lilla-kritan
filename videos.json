@@ -1905,8 +1905,10 @@
   "duration": 314.9,
   "rendered": "2026-11-30 20:22 (slutfilm 5:15)",
   "file": "avsnitt/063-hosten-i-boken/film/avsnitt-063.mp4",
-  "status": "klar",
-  "name": "063 Hösten i boken"
+  "status": "schemalagd",
+  "name": "063 Hösten i boken",
+  "publish": "2026-12-06 12:00",
+  "youtube": "https://youtu.be/KNArjpTz-5I"
  },
  "064": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/064-1130-1945.mp4",
