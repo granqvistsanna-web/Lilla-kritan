@@ -2470,5 +2470,13 @@
   "approved": 1796137254128,
   "publish": "2026-12-05 12:00",
   "youtube": "https://youtu.be/lHBu9WxLZvM"
+ },
+ "JP-short-055-1": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-055-1-1201-2358.mp4",
+  "duration": 36.8,
+  "rendered": "2026-12-01 23:58 (ny short)",
+  "file": "produktion/youtube/shorts/raven-tander/raven-tander-1-lagom-tandborste.mp4",
+  "status": "granska",
+  "name": "Short 055: En lagom tandborste"
  }
 }
