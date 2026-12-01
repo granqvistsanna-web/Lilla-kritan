@@ -15685,5 +15685,25 @@
   "at": 1796133283007,
   "render": "2026-12-01 10:29 (Slutfilm 1080p)",
   "fixedAt": 1796134652219
+ },
+ "9zkkythvrbmx4sd6c6": {
+  "ep": "012",
+  "time": "0:15",
+  "sec": 15,
+  "tags": [],
+  "note": "dont make camera follow crayon, just still",
+  "fixed": false,
+  "at": 1796134935894,
+  "render": "2026-12-01 15:17 (Slutfilm 1080p, feedback 1 december)"
+ },
+ "ir679890xhmx4sdmk8": {
+  "ep": "012",
+  "time": "0:29",
+  "sec": 29,
+  "tags": [],
+  "note": "polish going in train",
+  "fixed": false,
+  "at": 1796134956919,
+  "render": "2026-12-01 15:17 (Slutfilm 1080p, feedback 1 december)"
  }
 }
