@@ -1890,8 +1890,10 @@
   "duration": 303.6,
   "rendered": "2026-11-30 21:37 (Slutfilmen 5:04 (30/11): ny vit och röd boll med Röd! En röd boll., Vad säger du, pandan? med svar, lite längre. QA ren, kapitel och undertexter omräknade.)",
   "file": "avsnitt/058-pandan-leker-ute/film/avsnitt-058.mp4",
-  "status": "granska",
-  "name": "Pandan leker ute"
+  "status": "schemalagd",
+  "name": "Pandan leker ute",
+  "publish": "2026-12-09 12:00",
+  "youtube": "https://youtu.be/5rRZAtm72b0"
  },
  "060": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/060-1128-2201.mp4",
