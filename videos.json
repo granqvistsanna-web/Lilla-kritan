@@ -2442,5 +2442,13 @@
   "file": "produktion/youtube/shorts/jul-luckor/lucka-24-leoparden-vaknar.mp4",
   "status": "granska",
   "name": "Short lucka 24: Leoparden vaknar på julafton"
+ },
+ "008": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/008-1201-1537.mp4",
+  "duration": 239.0,
+  "rendered": "2026-12-01 15:37 (tagning 3, hela filmen)",
+  "file": "avsnitt/008-lila-cykeln/film/avsnitt-008-final.mp4",
+  "status": "granska",
+  "name": "Lila sången"
  }
 }
