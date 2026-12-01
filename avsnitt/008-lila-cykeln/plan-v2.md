@@ -1,6 +1,6 @@
 # 008 Lila sången – plan v2 (förslag 2026-11-30, inte godkänd)
 
-**Sången:** tagning 1 är gjord ([rader-tagning1.txt](rader-tagning1.txt)), med texten nedan. Texten är kortad efter receptet från 30/11 i [suno-v2.md](suno-v2.md), där "Gunga" är bytt mot "Rulla" (Sanna 30/11: "gunga is hard for ai to say"). Dansen: trampa, rulla, vinka.
+**Sången (30/11): tagning 2 används tills vidare** (`sang.m4a`, 2:34, [rader.txt](rader.txt)). Bild för bild nedan är anpassad till den; texten under "Sången" är inte längre den som sjungs. Tidigare: tagning 1 är gjord ([rader-tagning1.txt](rader-tagning1.txt)), med texten nedan. Texten är kortad efter receptet från 30/11 i [suno-v2.md](suno-v2.md), där "Gunga" är bytt mot "Rulla" (Sanna 30/11: "gunga is hard for ai to say"). Det gäller den texten. I tagning 2 är dansen trampa, gunga, vinka.
 
 Ersätter planen i [README.md](README.md) om Sanna godkänner den. De gamla filerna (6 november) är orörda. Formen är [färgsång v2](../../format/fargsang-v2.md): Malin säger ritintrot, sången börjar efter "Nu cyklar vi!", inga figurrepliker, discot och sista refrängen med klistermärken.
 
@@ -15,7 +15,7 @@ Hunden cyklar på en lila trehjuling. Överallt där vi sjunger "la" växer det 
 | Platser (2) | Vägen (gul vägg, gult och lila är komplementfärger) → Ängen |
 | Lila saker | blomma, fjäril, boll, hjälm |
 | Ny sak (1) | lila trehjuling, utan ansikte |
-| Omfärgat | bollen (`boll-bla`), hjälmen (`cykelhjalm-bla`); tulpanen finns (`tulpan-lila`), måste bara kontrolleras i närbild |
+| Omfärgat | bollen (`boll-bla`), tulpanen finns (`tulpan-lila`), måste bara kontrolleras i närbild |
 | Takt | gungande vals i 3/4 |
 | Barnet övar på | färgen lila, leta, gunga och trampa, hjälm på, hjälpa en kompis |
 
@@ -25,25 +25,64 @@ Hunden cyklar på en lila trehjuling. Överallt där vi sjunger "la" växer det 
 - Plommongelén, höstacken och två nya poser kräver mycket nytt. Sången var sex verser, med "Hulda" (ett djurnamn) i texten.
 - Druvorna som redan finns används inte: hundar tål dem inte, och hela druvor är en kvävningsrisk för små barn.
 
-## Bild för bild
+## Bild för bild (tagning 2, sångtid)
 
-| Del | Bild |
+Sången börjar ca 14 s in i filmen, så filmen blir ca 3:00 med prenumerera-kort och slut. Dansen är trampa, gunga, vinka och ett litet hopp. Klippen står i klippplanen längre ner.
+
+| Sång | Bild |
 |---|---|
-| Intro 7,3 s | det gemensamma sångintrot |
-| Ritintro 7–8 s | kritan ritar tulpanens kontur. Malin: "[curious] Titta!" · "[curious] Något som växer." · "[happy] En lila blomma!" · "[happy] Nu cyklar vi!" |
-| Vers 1 | hunden vid trehjulingen, hjälmen på, cyklar iväg. Hjälmens färg nämns inte än |
-| Refräng | vägen glider, hunden trampar och gungar, öronen följer mjukt efter. **En lila blomma växer upp per "Li-la, li-la, la!"**. På kroken är hela kanten full av blommor |
-| Blomman, fjärilen | en sak i taget på sitt ord. Fjärilen landar på blomman, sedan på styret |
-| Refräng 2 | samma som 1, fjärilen åker med på styret |
-| Bollen | kritsvep till Ängen. Bollen ligger i gräset |
-| Frågan | hunden letar till höger, till vänster och bakom sig. Barnet ser hjälmen på huvudet. Fjärilen landar på den: "Hjälmen!" |
-| Refräng 3 | på Ängen, blommorna växer runt cykeln |
-| Mellanspel | hunden nosar på bollen, den rullar iväg bakom blommorna. Hunden letar på fel ställe en gång. Fjärilen visar var den är, och de leker tillsammans |
-| Discot | trampa, rulla, vinka; flytande dans i takt (`lk-figur` 3c) |
-| Sista refrängen | blomma, fjäril, boll, hjälm som klistermärken på orden |
-| Slut | fjärilen på hundens nos, "Hej då!", kritirisen, prenumerera, outro |
+| före | sångintrot 7,3 s, ritintrot 7–8 s: kritan ritar den lila blomman. Sista repliken blir "Nu cyklar vi!" eller utgår, eftersom sången själv börjar med "Nu åker vi!" |
+| 0:00 ramsan | den lila trehjulingen står på Vägen, hunden kommer fram till den. En lila blomma växer upp per "li-la, li-la, la" |
+| 0:07 cykeln, hjälmen | nära på cykeln på "cykel", hjälmen på huvudet på 0:13.9, trampar iväg 0:16.6 |
+| 0:20 refräng 1 | vägen glider, blommor växer i takt. "Trampa fort": hjulen snurrar fortare, mjukt, hunden lutar sig framåt. "Hurra!": en tass upp |
+| 0:36 blomman | stor blomma vid vägkanten, på ordet |
+| 0:41 fjärilen | flyger in på "en fjäril flyger" och sätter sig på styret |
+| 0:45 refräng 2 | samma handlingar i nya utsnitt, fjärilen flyger bredvid |
+| 1:02 bollen | Ängen. Bollen studsar lugnt på "studsa", två gånger på "boing, boing" (ljudet i klippet) |
+| 1:10 frågan | hunden frågar rakt ut. "En, två, tre": tre letblickar, vänster, höger, upp |
+| **1:17–1:27 missödet, utan ord** | hunden letar bakom blommorna och under cykeln. När hunden böjer sig ner **glider hjälmen ner över ögonen**. Förvånad. Fjärilen lyfter hjälmen, hunden ser upp: där är den! Barnet har sett den hela tiden |
+| 1:27 "Hjälmen!" | närbild, fjärilen på hjälmen. 1:33 "På med hjälmen": rättar till den. 1:37 iväg igen |
+| 1:40 refräng 3, kort | hemåt mot discot, sista "fort, fort, fort" in i övergången |
+| 1:48 discot | varv 1 en dansare per rörelse, 1:56–1:59 blickar och skutt, varv 2 alla. Sist ett litet hopp |
+| 2:07 samlingen | blomma, fjäril, boll, hjälm stora mitt i bild på orden |
+| 2:18 kroken | "vilken himla fin färg", "superduperfavoritfärg": alla i bild, "Hurra!" 2:24 |
+| 2:28 hem | hunden cyklar hem, fjärilen på nosen, vinkar, kritirisen runt ansiktet på sista "Hej då" |
 
-## Sången
+## Mot reglerna (format/fargsang-v2.md, Sanna 30/11)
+
+| Regel | Planen |
+|---|---|
+| Högst ca 200 ord utan ekon | ja, ca 190 ord utan ekon (räknat på `rader.txt`, ekona räknas inte). 64 olika ord; receptets mål ca 50 är ett förslag |
+| Första refrängen inom 20 s | ja, 0:19.7 (mätosäkerhet ±0,3 s). Sången börjar direkt |
+| Huvudfiguren har inte avsnittets färg | ja, gyllene orange hund. Fjärilen är lila men är en lila sak att hitta, inte huvudfigur |
+| 8–14 hårda klipp per minut | 34 klipp på 2:34 = 13,2 per minut, se klippplanen |
+| Filmen högst ca 3:40 | ca 3:00 |
+
+Avviker från receptets andra mått, i den valda tagningen: tre refränger före dansen (receptet två) och dansen är 18,7 s (receptet 20–30). "Boing, boing" sjungs, fast nya sånger inte ska ha sjungna läten. Sången klipps inte, så det står kvar tills Sanna vill ha en ny tagning. Refrängen har ingen egen plats: det återkommande är blommorna som växer på vägen.
+
+## Klippplanen (sångtid)
+
+Klippen ligger på raderna ur `rader.txt`, och kameran står still i bilden. Byten mellan platser räknas inte: kritsvep till Ängen 1:01.8, moln till discot 1:48.4, kritsvep hem 2:25.7. Refräng 2 har samma handlingar men nya utsnitt.
+
+| Del | Klipp | Var |
+|---|---|---|
+| ramsan 0:00–0:07 | 1 | 0:05.2 närbild hunden på "Nu åker vi" |
+| cykeln, hjälmen 0:07–0:20 | 4 | 0:07.5 detalj cykeln · 0:11.2 helbild · 0:13.9 närbild hjälmen på · 0:16.6 halvnära, iväg |
+| refräng 1 0:20–0:36 | 4 | 0:19.7 helbild vägen · 0:23.3 detalj trampor och hjul · 0:27.2 helbild, blommorna växer · 0:30.9 närbild hunden på kroken |
+| blomman, fjärilen 0:36–0:45 | 3 | 0:36.0 halvnära hunden spanar · 0:38.9 detalj blomman · 0:42.9 halvnära, fjärilen till styret |
+| refräng 2 0:45–1:02 | 3 | 0:45.4 närmare än refräng 1 · 0:50.8 halvnära hunden och fjärilen · 0:57.6 närbild på kroken |
+| bollen, frågan 1:02–1:17 | 3 | 1:04.6 detalj bollen · 1:09.9 närbild hunden frågar · 1:13.8 halvnära, letblickarna |
+| missödet 1:17–1:27 | 3 | 1:16.8 halvnära, letar · 1:21.0 närbild, hjälmen glider ner · 1:24.5 fjärilen lyfter hjälmen |
+| hjälmen 1:27–1:40 | 3 | 1:27.5 detalj hjälmen och fjärilen · 1:31.8 halvnära · 1:37.1 helbild, iväg igen |
+| refräng 3 1:40–1:48 | 1 | 1:43.4 detalj trampor |
+| discot 1:48–2:07 | 4 | 1:52.7 gunga: nästa dansare · 1:54.7 alla · 1:59.5 halvnära, varv 2 · 2:05.3 helbild, hoppet |
+| samlingen 2:07–2:18 | 2 | 2:08.9 halvnära, tittar upp · 2:12.7 helbild |
+| kroken 2:18–2:26 | 2 | 2:18.0 halvnära, alla · 2:21.3 närbild hunden |
+| hem 2:26–2:34 | 1 | 2:29.3 närbild hunden, kritirisen |
+
+Tiderna är ett förslag. Storyboarden får flytta ett klipp till närmaste slag, men summan ska ligga på 21–35 (8–14 per minut av 2:34).
+
+## Sången (historik: texten till tagning 1)
 
 Tre vanliga refränger och en sista. Ramsan är lätt att sjunga med innan man kan prata. Verserna är korta för att refrängen ska komma ofta, som `regelbok.md` mäter. Ekon upprepar bara ord, inga sjungna läten.
 
@@ -145,14 +184,28 @@ Hej då, hej då! (Hej då!)
 [End]
 ```
 
-Lyssna efter i tagningen: 3/4 hela vägen, "lila" med långt i (inte "lilla"), pausen efter "Kan du se?" finns, alla tre vanliga refränger är med.
+Gällde tagning 1. Lyssna efter i tagningen: 3/4 hela vägen, "lila" med långt i (inte "lilla"), pausen efter "Kan du se?" finns, alla tre vanliga refränger är med.
 
 ## Ordning
 
-1. Sanna godkänner formen och texten.
+1. Formen och texten: tagning 2 används tills vidare (Sanna 30/11).
 2. Trehjulingens bild (Flow) och en stillbild med hunden på: **syns tassarna på styret?** Hunden har korta armar och ben, så det här provas före sången.
-3. Sanna gör sången. Ordtider med whisper, `rader.txt`.
-4. Storyboard med tider, scener ur 013/011 och dansen ur 006 v2.
+3. ✅ Sången och ordtiderna (`sang.m4a`, `rader.txt`).
+4. Storyboard med tider efter klippplanen, scener ur 013/011 och dansen ur 006 v2.
 5. Grovklipp, QA, slutrendering, miniatyr, YouTube-text.
 
 Om trehjulingen inte fungerar: byt till en lila buss där hunden sitter i fönstret. Då ändras bara vers 1, "Trampa, trampa!" och "Hjälmen", alltså före sången är gjord.
+
+## Godkänt: hunden på cykeln (Sanna 2026-11-30)
+Cykel a med kort styre, större hund, trampar ett tramp per slag i 132 bpm: `cykelprov/cykelprov-132.mp4` (kod `cykelprov/film.mjs`). Det är godkänt som det är; scenerna använder samma mått och rörelse.
+
+Kvar att göra i scenerna: en mörk prick på närmre benet när det lyfts, en längre väg utan skarvar.
+
+Hjälmen (`hjalm-lila`) är också godkänd, med missödet: `cykelprov/cykelprov-hjalm.mp4`.
+
+## Storyboard (godkänd av Sanna 2026-12-01)
+`storyboard-v2/` (`index.html`, `storyboard.md`, `animatik.mp4` med sången). Byggs med `node bygg.mjs --animatik`, styrs av `rader.mjs`. 34 hårda klipp, 13,2 per minut. Överraskningar (Sanna 2026-12-01: stort hopp, lila himmel, volt på en ramp, cykla inne i den lila blomman): refräng 1 ett litet skutt, refräng 2 inne i blomman och sedan jättehoppet upp i den lila himlen, refräng 3 volten. Alla bilder är klara (tulpanen, himlen, blommans insida, rampen).
+
+## Introt och ritintrot (byggda 2026-12-01)
+
+Avsnittstid = sångtid + **15,2** (storyboarden har 14,5): sångintrot 7,3 s (`intro/`), ritandet 7,2 s (`scener/kritan-ritar`), sångens scen börjar på sångtid −0,7. Malin, tagning 1 (Sanna 12-01): `titta-6`, `nagot-som-vaxer-1`, `en-lila-blomma-1`. Ingen "Nu kör vi!". Hopfogning: `film/satt-ihop.sh`.

@@ -252,3 +252,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Skottkärran | [skottkarra.md](skottkarra.md) | 069 |
 | Krattan | [kratta.md](kratta.md) | 069 |
 | Humlan (ABC) | [humla-abc.md](humla-abc.md) | ABC H |
+| Lila cykeln | [cykel-lila.md](cykel-lila.md) | 008 |
+| Lila cykelhjälmen | [hjalm-lila.md](hjalm-lila.md) | 008 |
+| Lila tulpanen | [tulpan-lila.md](tulpan-lila.md) | 008 |
+| Rampen | [ramp.md](ramp.md) | 008 |

@@ -1,0 +1,71 @@
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><title>008 – kritan ritar</title><style>html,body{margin:0;background:#FDFBF4;overflow:hidden}svg{display:block;width:100vw;height:100vh}</style></head><body>
+<!-- 008 Lila sången 01a–01b: kritan ritar den lila tulpanen nerifrån och upp ("Något som växer", format/ritintro.md, skillen kritan-ritar).
+     Scentid 0 = introts slut (filmtid 7,3): introts lila svep glider undan. Tulpanhålet i papperet ligger i ../sangen (sångtid −0,7), tulpanens läge är detsamma där. -->
+<svg viewBox="0 0 1920 1080"><defs></defs><g id="kamera"><rect x="-200" y="-200" width="2320" height="1480" fill="#FDFBF4"/><g id="bild" filter="url(#boil)"></g><g id="linje"></g></g><g id="ram"></g><g id="svep"></g></svg>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script>
+const T = { in: [0.45, 0.8], rit: [0.8, 4.5], vanta: [4.5, 5.1], ut: [5.6, 6.4] }, SVAR = 5.6, LILA = 6.05;
+window.DURATION = 7.2;
+const TUL = { f: '/assets/rekvisita/tulpan-lila/cut/tulpan-lila.png', x: 960, y: 424, s: 0.708, mitt: [512, 291], fot: 945 };   // som blomhal() i ../sangen/film.js
+const FARG = '#55288a', LILA_F = '#8e4fc9', LILA_M = '#6a34a0', E = 'assets/ljud/effekter/', R = 'assets/ljud/roster/';
+// Detaljerna mätta i tulpan-lila.png (1024): det högra bladets nerv, kronbladens kanter, vänstra bladets nerv
+const DETALJ = ['M536 935 Q660 750 762 560', 'M584 150 Q520 225 514 292', 'M440 152 Q505 220 516 300 Q528 390 506 460', 'M264 560 Q360 750 488 935'];   // ett varv runt blomman, så kritan får korta glidningar
+const $ = id => document.getElementById(id), kl = k => Math.max(0, Math.min(1, k)), lerp = (a, b, k) => a + (b - a) * k, sm = k => (k = kl(k), k * k * (3 - 2 * k)), del = (a, b, t) => sm((t - a) / (b - a));
+const bump = (a, b, t) => t <= a || t >= b ? 0 : Math.sin(Math.PI * (t - a) / (b - a));
+const slump = x => { const v = Math.sin(x * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+const PKT = ([x, y]) => [TUL.x + (x - TUL.mitt[0]) * TUL.s, TUL.y + (y - TUL.mitt[1]) * TUL.s];
+// Konturen börjar vid foten i stället för i toppen, så blomman växer uppåt när kritan ritar
+function franFoten(d) { const n = d.match(/-?[\d.]+/g).map(Number), p = [[n[0], n[1]]], seg = []; for (let i = 2; i + 5 < n.length; i += 6) { seg.push(n.slice(i, i + 6)); p.push([n[i + 4], n[i + 5]]); }
+  const j = p.reduce((b, q, i) => q[1] > p[b][1] || (q[1] === p[b][1] && q[0] < p[b][0]) ? i : b, 0); return `M${p[j].join(' ')} ` + [...seg.slice(j), ...seg.slice(0, j)].map(s => 'C' + s.join(' ')).join(' ') + 'Z'; }
+document.querySelector('defs').innerHTML = `<filter id="boil" filterUnits="userSpaceOnUse" x="-200" y="-200" width="2320" height="1480"><feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/><feDisplacementMap id="flytt" in="SourceGraphic" scale="2.5"/></filter>
+<filter id="kritskugga" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="10" dy="16" stdDeviation="7" flood-color="#7a4a3a" flood-opacity="0.2"/></filter>
+<filter id="fyllkant" filterUnits="userSpaceOnUse" x="-500" y="-500" width="2100" height="2100"><feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="90" xChannelSelector="R" yChannelSelector="G"/></filter>
+<pattern id="svep-korn" patternUnits="userSpaceOnUse" width="890" height="510" patternTransform="rotate(10) scale(1.45)"><image href="../kritsvep-korn.png" width="890" height="510"/></pattern>
+<mask id="svep-m" maskUnits="userSpaceOnUse" x="-500" y="-500" width="2920" height="2080"><rect x="-500" y="-500" width="2920" height="2080" fill="url(#svep-korn)"/></mask>
+<filter id="svep-rand" filterUnits="userSpaceOnUse" x="-500" y="-500" width="2920" height="2080"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="31"/><feDisplacementMap in="SourceGraphic" scale="18" xChannelSelector="R" yChannelSelector="G"/></filter>`;
+function svepUt(k) {   // introts lila svep (../../intro), andra halvan som 006 v2: ut åt höger med mjuk start och stopp
+  if (k >= 1) { $('svep').innerHTML = ''; return; }
+  const u = kl((k - 0.52) / 0.48), x0 = k < 0.52 ? -600 : lerp(-260, 2300, sm(u)), kant = [];
+  for (let y = -120; y <= 1200; y += 40) kant.push([x0 + 30 * Math.sin(y * 0.013) + 14 * Math.sin(y * 0.07 + 1.3) + 6 * Math.sin(y * 0.31), y]);
+  const yta = `M2400 -200 L${kant.map(p => p.join(' ')).join(' L')} L2400 1300Z`;
+  const drag = Array.from({ length: 11 }, (_, i) => { const x = i * 250 - 380 + 30 * Math.sin(i * 2.7), w = 46 + 20 * Math.abs(Math.sin(i * 1.9)), o = 0.22 + 0.12 * Math.abs(Math.sin(i * 3.1)), b = 24 * Math.sin(i * 1.3);
+    return `<path d="M${x.toFixed(0)} -100 Q${(x + 160 + b).toFixed(0)} 540 ${(x + 320).toFixed(0)} 1180" stroke-width="${w.toFixed(0)}" opacity="${o.toFixed(2)}"/>`; }).join('');
+  const r = 'x="-400" y="-200" width="2800" height="1500"';
+  $('svep').innerHTML = `<defs><clipPath id="svep-yta"><path d="${yta}"/></clipPath></defs><g filter="url(#boil)"><g filter="url(#svep-rand)"><g clip-path="url(#svep-yta)"><rect ${r} fill="#FBF7EE"/><rect ${r} fill="${LILA_F}" opacity="0.3"/><rect ${r} fill="${LILA_F}" mask="url(#svep-m)"/><g fill="none" stroke="${LILA_M}" stroke-linecap="round" mask="url(#svep-m)">${drag}</g></g><path d="${yta}" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="70 9 26 7" opacity="0.6"/></g></g>`;
+}
+window.ready = (async () => {
+  const K = await (await fetch('/assets/rekvisita/tulpan-lila/cut/tulpan-lila-kontur.json')).json(), DRAG = [franFoten(K.d), ...DETALJ];
+  const vikt = [13, 0.9, 0.6, 1.1, 0.9], attr = `fill="none" stroke="${FARG}" stroke-width="${KRITAN.BRED / TUL.s}" stroke-linecap="round" stroke-linejoin="round"`;
+  const bana = t => ritBana(DRAG, ritfart((t - T.rit[0]) / (T.rit[1] - T.rit[0])), { vikt, t, farg: FARG, attr, rund: 0.012 });
+  window.seek = t => {
+    const B = bana(t), f = kl((t - SVAR) / 0.7), e = t - SVAR - 0.75;
+    // kameran följer spetsens medelläge (0,6 s), glider ut till hela, kryper in i väntan, nära på svaret, helbild i sista rutan
+    const m = [0, .15, .3, .45, .6].map(d => PKT(bana(Math.max(T.rit[0], t - d)).spets)).reduce((a, p) => [a[0] + p[0] / 5, a[1] + p[1] / 5], [0, 0]);
+    const n = del(0.2, 0.9, t) * (1 - del(T.vanta[0] - 1.3, T.vanta[0] + 0.2, t));
+    const z = lerp(1 + 0.25 * n + 0.1 * del(T.vanta[0], SVAR, t) + 0.06 * del(SVAR, SVAR + 0.6, t), 1, del(6.4, 7.15, t));
+    const tx = Math.max(1920 - 1920 * z, Math.min(0, 960 - lerp(960, m[0], 0.8 * n) * z)), ty = Math.max(1080 - 1080 * z, Math.min(0, 540 - lerp(540, m[1], 0.85 * n) * z));
+    const skarm = p => { const q = PKT(p); return [tx + q[0] * z, ty + q[1] * z]; };
+    $('kamera').setAttribute('transform', `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${z.toFixed(4)})`);
+    $('flytt').setAttribute('scale', (2.5 / z).toFixed(3)); $('brus').setAttribute('seed', Math.floor(t * 6) % 50 + 1);
+    // tulpanen fylls inifrån, hoppar, gungar på foten och skuttar på "lila"
+    const dy = -40 * bump(SVAR + 0.4, SVAR + 0.85, t) - 18 * bump(LILA + 0.25, LILA + 0.6, t), v = (e > 0 ? 4 * Math.exp(-2.2 * e) * Math.sin(6.5 * e) : 0) * (1 - del(6.8, 7.1, t)), [cx, cy] = TUL.mitt;
+    const L = `translate(0 ${dy.toFixed(2)}) rotate(${v.toFixed(2)} 960 ${PKT([0, TUL.fot])[1].toFixed(1)}) translate(${TUL.x} ${TUL.y}) scale(${TUL.s}) translate(${-cx} ${-cy})`;
+    const mask = f < 1 ? `<defs><mask id="fy" maskUnits="userSpaceOnUse" x="-500" y="-500" width="2100" height="2100"><circle cx="${cx}" cy="${cy}" r="${(820 * Math.pow(sm(f), 1.2)).toFixed(1)}" fill="#fff" filter="url(#fyllkant)"/></mask></defs>` : '';
+    $('bild').innerHTML = f > 0 ? `<g transform="${L}">${mask}<image href="${TUL.f}" width="1024" height="1024" ${f < 1 ? 'mask="url(#fy)"' : ''}/></g>` : '';
+    $('linje').innerHTML = f < 1 ? `<g transform="${L}" opacity="${linjeOpacitet(f).toFixed(3)}">${B.html}</g>` : '';
+    const kr = kritaFas(t, T, { start: skarm(B.start), spets: skarm(B.spets), slut: skarm(B.slut), vanta: [1440, 260] });
+    let h = `<g opacity="${(1 - del(6.7, 7.1, t)).toFixed(2)}">${gnistor(...skarm([512, 480]), 430, t - SVAR - 0.1)}</g>`;   // borta före tulpanhålet
+    if (kr && t > T.rit[0] && t < T.rit[1]) h += Array.from({ length: 8 }, (_, j) => { const b = Math.floor(t * 14) - j, age = t - b / 14, r = slump(b * 7.13), q = slump(b * 3.31 + 1.7), op = Math.max(0, 0.75 - age * 1.4);
+      if (b / 14 < T.rit[0] || op <= 0) return ''; const p = skarm(bana(b / 14).spets);
+      return `<circle cx="${(p[0] + (r - 0.5) * 30).toFixed(1)}" cy="${(p[1] + 6 + age * 60 + q * 8).toFixed(1)}" r="${(2 + 3 * q).toFixed(1)}" fill="${FARG}" opacity="${op.toFixed(2)}"/>`; }).join('');
+    if (kr) h += `<g filter="url(#kritskugga)">${kritaBild(kr.x, kr.y, kr)}</g>`;
+    $('ram').innerHTML = h; svepUt(0.5 + t / 1.6);
+  };
+  window.LJUD = [{ t: 0, fil: E + 'skogsljud/skogsljud-1.m4a', vol: 3, langd: 7.2, fade: 0.1, fadeIn: 0.8, loop: true },
+    { t: T.rit[0], fil: E + 'krita-ritar/krita-ritar-1.m4a', vol: 1.6, langd: 2.3, fade: 0.5 }, { t: T.rit[0] + 1.8, fil: E + 'krita-ritar/krita-ritar-2.m4a', vol: 1.6, langd: T.rit[1] - T.rit[0] - 1.8, fadeIn: 0.5, fade: 0.4 },
+    { t: SVAR + 0.1, fil: E + 'pling/pling-1.m4a', vol: 1.2, langd: 1.5, fade: 0.4 },
+    ...[['titta-6', 0.4], ['nagot-som-vaxer-1', 2.0], ['en-lila-blomma-1', SVAR + 0.05]].map(([n, t]) => ({ t, fil: R + n + '.m4a', vol: 1 }))];
+  await Promise.all([TUL.f, KRITAN.BILD, '../kritsvep-korn.png'].map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; })));
+  window.seek(0); return true;
+})();
+</script></body></html>

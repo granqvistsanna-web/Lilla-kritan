@@ -13,6 +13,8 @@ Alla platser är byggda på samma sätt: **en färgad vägg och ett vitt golv**,
 | Badplatsen | havsblå `#3A6FD8` | [badplatsen.md](badplatsen.md) |
 | Vägen | ljusgrön `#A6D86B` (glider, för körscener) | [vagen.md](vagen.md) |
 | Himlen | himmelsblå, inget golv | [himlen.md](himlen.md) |
+| Lila himlen | lila, ljusare neråt, inget golv (008) | [himlen-lila.md](himlen-lila.md) |
+| Inne i blomman | lila kronblad, ljuslila golv, gul strimma överst (008) | [blomman-inuti.md](blomman-inuti.md) |
 | Glassberget | ljusblå `#A8DCF2`, inget golv | [glassberget.md](glassberget.md) |
 | Sjön | ljusblå `#A8DCF2` himmel, sjöblått vatten (glider, för båten) | [sjon.md](sjon.md) |
 | Sjön (v2) | ljusblå himmel, sjöblått vatten, sömlös i sidled, tom platta (006 v2) | [sjon-v2.md](sjon-v2.md) |
