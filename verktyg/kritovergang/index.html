@@ -46,6 +46,8 @@ if (TYP === 'a') {   // ett långt klotter: elva sneda pass med runda vändninga
   ['#e2483d', '#f28d3c', '#f5c62f', '#55b153', '#3f93dd'].forEach((f, i) => { const y = -20 + i * 272, b = 46 * Math.sin(i * 1.9 + .6);
     STRECK.push({ d: `M-330 ${y + 110} C500 ${y + 60 + b} 1300 ${y - 30 - b} 2260 ${y - 130}`, bredd: 318, farg: f, ton: 0, i, t0: [.1, 0, .16, .05, .2][i], t1: [.1, 0, .16, .05, .2][i] + .8, u0: [.1, 0, .16, .05, .2][i], u1: [.1, 0, .16, .05, .2][i] + .8 }); });
 }
+// den som dras av först ligger underst, så att öppningen kan klippas ur hela den färdiga teckningen
+if (TYP === 'c') STRECK.sort((x, y) => x.u0 - y.u0);
 const P = STRECK.map(s => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); e.setAttribute('d', s.d); return { e, L: e.getTotalLength() }; });
 const IN = .828, UT = .96, SLUT = 2.1;
 window.seek = (k, bild = 0) => {   // k = sekunder
@@ -57,23 +59,29 @@ window.seek = (k, bild = 0) => {   // k = sekunder
     else { b = kl((pin - s.t0) / (s.t1 - s.t0)); if (ut && TYP === 'a') { const p = inut((put - s.u0) / (s.u1 - s.u0)); if (s.ner) b = 1 - p; else a = p; } }
     return { ...s, a, b, L: P[i].L, e: P[i].e };
   }).filter(s => s.b > s.a + .0005);
+  // i öppningen står vaxet stilla (hela teckningen, samma brus som på de täckta bilderna) och bara formen klipps, med mjuk kant.
+  // Byts filtret på själva vaxet hoppar texturen mitt i övergången (Sanna 2026-12-01).
+  const vax = ut ? STRECK.map((s, i) => ({ ...s, a: 0, b: 1, L: P[i].L, e: P[i].e })) : lev;
+  const klipp = ut && TYP !== 'b', smal = TYP === 'c' ? 18 : 0,   // banden klipps lite smalare, annars syns grannfärgens grova kant
+    brus = ut ? Math.floor(UT * 30) : bild;
   const rita = (s, farg, bredd, extra = '') => `<path d="${s.d}" fill="none" stroke="${farg}" stroke-width="${bredd}" stroke-linecap="round" stroke-dasharray="${((s.b - s.a) * s.L).toFixed(1)} ${(s.L * 3).toFixed(1)}" stroke-dashoffset="${(-s.a * s.L).toFixed(1)}" ${extra}/>`;
   const strimma = s => [[-.36, .07, .16], [-.17, .05, .12], [.06, .09, .15], [.27, .05, .13], [.4, .04, .1]].map(([f, w, o], j) => {
     const r = P[0] && TYP !== 'b' ? (() => { const p0 = s.e.getPointAtLength(0), p1 = s.e.getPointAtLength(s.L), v = Math.atan2(p1.y - p0.y, p1.x - p0.x); return [-Math.sin(v), Math.cos(v)]; })() : null;
     if (!r) return j < 2 ? rita(s, ton(s.farg, j ? .14 : -.16), s.bredd * (j ? .12 : .3), `opacity="${j ? .5 : .28}"`) : '';
     return rita(s, ton(s.farg, j % 2 ? .28 : -.3), s.bredd * w, `opacity="${o * 1.5}" transform="translate(${(r[0] * f * s.bredd).toFixed(1)} ${(r[1] * f * s.bredd).toFixed(1)})"`); }).join('');
   const hal = TYP === 'b' && ut ? (r => { let d = ''; for (let i = 0; i <= 180; i++) { const a = i / 180 * 2 * Math.PI, rr = r * (1 + .018 * Math.sin(a * 5 + .6 + put * 1.2) + .012 * Math.sin(a * 3 - put)); d += `${i ? 'L' : 'M'}${960 + rr * Math.cos(a)} ${540 + rr * Math.sin(a)}`; } return d + 'Z'; })(1290 * Math.pow(inut(put), 1.25)) : '';
-  let h = `<defs><filter id="boil" filterUnits="userSpaceOnUse" x="-200" y="-200" width="2320" height="1480"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="${1 + Math.floor(bild / 5) % 4}"/><feDisplacementMap in="SourceGraphic" scale="${ut ? 0 : 2.5}"/></filter>
+  let h = `<defs><filter id="boil" filterUnits="userSpaceOnUse" x="-200" y="-200" width="2320" height="1480"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="${1 + Math.floor(brus / 5) % 4}"/><feDisplacementMap in="SourceGraphic" scale="2.5"/></filter>
   <pattern id="korn" patternUnits="userSpaceOnUse" width="890" height="510" patternTransform="rotate(${TYP === 'a' ? -32 : TYP === 'c' ? 2 : 20}) scale(1.3)"><image href="${KORN}" width="890" height="510"/></pattern>
   <mask id="m" maskUnits="userSpaceOnUse" x="-500" y="-500" width="3100" height="2080"><rect x="-500" y="-500" width="3100" height="2080" fill="url(#korn)"/></mask>
   <mask id="h" maskUnits="userSpaceOnUse" x="-500" y="-500" width="3100" height="2080"><rect x="-500" y="-500" width="3100" height="2080" fill="#fff"/><path d="${hal}" fill="#000"/></mask>
-  <filter id="rand" filterUnits="userSpaceOnUse" x="-300" y="-300" width="2520" height="1680"><feTurbulence type="fractalNoise" baseFrequency="${ut ? .012 : .045}" numOctaves="${ut ? 2 : 3}" seed="31"/><feDisplacementMap in="SourceGraphic" scale="${ut ? 10 : 15}" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
-  <g${HOGER ? ' transform="translate(1920 0) scale(-1 1)"' : ''}><g filter="url(#boil)"><g${hal ? ' mask="url(#h)"' : ''}><g filter="url(#rand)">`;
-  h += lev.map(s => rita(s, css(PAPPER), s.bredd + 20)).join('');   // vit kant runt hela formen
-  h += lev.map(s => rita(s, blek(s.farg), s.bredd)).join('');
-  h += `<g mask="url(#m)">${lev.map(s => rita(s, ton(s.farg, s.ton), s.bredd) + strimma(s)).join('')}</g></g></g>`;
+  <filter id="rand" filterUnits="userSpaceOnUse" x="-300" y="-300" width="2520" height="1680"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="31"/><feDisplacementMap in="SourceGraphic" scale="15" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="mjuk" filterUnits="userSpaceOnUse" x="-300" y="-300" width="2520" height="1680"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="31"/><feDisplacementMap in="SourceGraphic" scale="10" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <mask id="u" maskUnits="userSpaceOnUse" x="-500" y="-500" width="3100" height="2080"><g filter="url(#mjuk)">${klipp ? lev.map(s => rita(s, '#fff', s.bredd - smal)).join('') : ''}</g></mask></defs>
+  <g${HOGER ? ' transform="translate(1920 0) scale(-1 1)"' : ''}>${klipp ? `<g filter="url(#mjuk)">${lev.map(s => rita(s, css(PAPPER), s.bredd + 20 - smal)).join('')}</g>` : ''}<g${hal ? ' mask="url(#h)"' : klipp ? ' mask="url(#u)"' : ''}><g filter="url(#boil)"><g filter="url(#rand)">`;
+  h += vax.map(s => rita(s, css(PAPPER), s.bredd + 20)).join('');   // vit kant runt hela formen
+  h += vax.map(s => rita(s, blek(s.farg), s.bredd)).join('');
+  h += `<g mask="url(#m)">${vax.map(s => rita(s, ton(s.farg, s.ton), s.bredd) + strimma(s)).join('')}</g></g></g></g>`;
   if (hal) h += `<g><path d="${hal}" fill="none" stroke="${css(PAPPER)}" stroke-width="20"/></g>`;
-  h += '</g>';
   // kritorna: spetsen (742,132) på streckets ände, kroppen bakåt-uppåt, svajar lite
   const kritor = TYP === 'c' ? lev.filter(s => s.b < 1) : !inne && !ut && lev.length ? [lev[lev.length - 1]] : [];
   for (const s of kritor) {

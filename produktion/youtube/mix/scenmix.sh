@@ -8,7 +8,7 @@ R=../../../..; A=$R/avsnitt; G=$R/produktion/youtube/shorts/gissa; PU=$R/produkt
 UT=${UT:-$MIX.mp4}; P=${P:-3}; T=.tmp; rm -rf $T; mkdir -p $T
 F=aformat=sample_rates=48000:channel_layouts=stereo
 AU="-ar 48000 -ac 2 -c:a pcm_s16le -vn"
-INTRO=9; INTROMAPP=../mix-6/intro
+INTRO=9; INTROMAPP=../mix-6/intro; [ -d intro ] && INTROMAPP=intro   # mixens eget intro (färg och titel), annars mix 6:s
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
 lufs() { ffmpeg -nostats -i "$1" -vn -af ebur128 -f null - 2>&1 | grep -E "^ +I:" | tail -1 | awk '{print $2}'; }
 
@@ -21,9 +21,10 @@ OV=(); for d in "${DELAR[@]}"; do IFS='|' read -r _ f o _ <<< "$d"; OV+=("$o")
 i=0; for d in "${DELAR[@]}"; do
   [ $i -gt 0 ] && [ $((i % P)) -eq 0 ] && wait
   (
-  IFS='|' read -r typ f ov slut aslut ton namn <<< "$d"; n=$(printf %02d $i); nasta=${OV[$((i+1))]:-}; B=$(fil "$f")
+  IFS='|' read -r typ f ov slut aslut ton namn start <<< "$d"; n=$(printf %02d $i); nasta=${OV[$((i+1))]:-}; B=$(fil "$f")
   VL=$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 "$B" | tr -d ',')
-  [ $typ = intro ] && { VL=$INTRO; nasta=; }   # introt slutar täckt av sitt eget gula svep
+  ss=(); [ -n "$start" ] && { ss=(-ss $start); VL=$(awk "BEGIN{print $VL-$start}"); }   # åttonde fältet: delen börjar så många s in i filmen (slut och aslut räknas därifrån)
+  [ $typ = intro ] && VL=$INTRO   # introt har inget eget svep, första delens övergång läggs över dess slut som i alla skarvar
   N=$(awk "BEGIN{printf \"%d\", ${slut:-$VL}*30+0.5}"); L=$(awk "BEGIN{printf \"%.6f\", $N/30}")
   # ljudet, sedan till −15 LUFS (bara nivå, limiter för topparna)
   case $typ in
@@ -38,7 +39,7 @@ i=0; for d in "${DELAR[@]}"; do
       fi
       af=$F; [ -n "$aslut" ] && af="$af,atrim=0:$aslut,afade=t=out:st=$(awk "BEGIN{print $aslut-$ton}"):d=$ton"
       [ $i -gt 0 ] && af="$af,afade=t=in:d=0.1"
-      ffmpeg -loglevel error -y -i "$K" -af "$af" -ar 48000 -c:a pcm_f32le -vn $T/$n-r.wav
+      ffmpeg -loglevel error -y "${ss[@]}" -i "$K" -af "$af" -ar 48000 -c:a pcm_f32le -vn $T/$n-r.wav
       # loudnorm i ett pass är ojämnt: mät, lyft, mät om efter limitern
       g=$(awk "BEGIN{print -15-($(lufs $T/$n-r.wav))}")
       ffmpeg -loglevel error -y -i $T/$n-r.wav -af "volume=${g}dB,alimiter=limit=0.84:level=false" $AU $T/$n.wav
@@ -51,7 +52,7 @@ i=0; for d in "${DELAR[@]}"; do
     fk="$fk;[$k:v]trim=start_frame=27,setpts=PTS-STARTPTS[u];[$s][u]overlay=eof_action=pass[c$k]"; s=c$k; k=$((k+1)); fi
   if [ -n "$nasta" ]; then ex+=(-i $KO/bilder/$nasta.mov)
     fk="$fk;[$k:v]trim=end_frame=27,setpts=PTS+$(awk "BEGIN{print ($N-27)/30}")/TB[t];[$s][t]overlay=eof_action=pass[c$k]"; s=c$k; fi
-  ffmpeg -loglevel error -y -i "$B" "${ex[@]}" -filter_complex "$fk" -map "[$s]" -frames:v $N -r 30 -an -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -color_range tv $T/$n.mp4
+  ffmpeg -loglevel error -y "${ss[@]}" -i "$B" "${ex[@]}" -filter_complex "$fk" -map "[$s]" -frames:v $N -r 30 -an -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -color_range tv $T/$n.mp4
   Q=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 $T/$n.mp4 | tr -d ',')
   [ "$Q" = "$N" ] || { echo "del $n ($namn): $Q bildrutor, ska vara $N" >&2; exit 1; }
   echo "$typ|$namn|$ov|$N" > $T/$n.txt; echo "klar $n $namn ${L}s" >&2
@@ -71,8 +72,7 @@ ffmpeg -loglevel error -y -i $E/skrrrrt-kort/skrrrrt-kort-1.m4a -i $E/skrrrrt-ko
 afk=""; x=""; sm=""; m=0; j=0; : > kapitel.txt; : > skarvar.txt
 while IFS='|' read -r typ namn ov N; do
   t=$((j/30)); printf "%d:%02d %s\n" $((t/60)) $((t%60)) "$namn" >> kapitel.txt
-  # in i första delen hörs svepet redan i introts ljud
-  if [ -n "$ov" ] && [ $j -gt 270 ]; then m=$((m+1)); afk="$afk[x$m]adelay=$(( (j-27)*1000/30 )):all=1[s$m];"; x="$x[x$m]"; sm="$sm[s$m]"; fi
+  if [ -n "$ov" ]; then m=$((m+1)); afk="$afk[x$m]adelay=$(( (j-27)*1000/30 )):all=1[s$m];"; x="$x[x$m]"; sm="$sm[s$m]"; fi
   if [ $j -gt 0 ]; then printf "%d.%03d %s\n" $((j/30)) $((j%30*1000/30)) "$namn" >> skarvar.txt; fi
   j=$((j+N))
 done < $T/delar.txt

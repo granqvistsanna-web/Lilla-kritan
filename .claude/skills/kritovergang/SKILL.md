@@ -21,6 +21,7 @@ Godkänd av Sanna 2026-11-30 (*"much better lets commit this transition as a ski
 - **Färgen hör till nästa del:** bokpärmens, rummets, huvudsakens eller teckningens färg. Aldrig samma färg två gånger i rad. c har alltid sina fem färger (skriv `c-000000`).
 - **Variera:** i en mix byter man typ och riktning så att två lika aldrig kommer i rad. c högst var femte skarv.
 - **Ingen sak i övergången** (inget äpple, inget djur) och inga effektstreck, bara kritan och gnistorna.
+- **Samma vax hela vägen** (Sanna 2026-12-01: *"the transition change texture in the middle"*): vaxets textur får inte ändras när kritan slutar rita och bilden öppnas. I öppningen står hela teckningen stilla, och bara formen klipps med mjuk kant. Byt aldrig filter på själva vaxet, och lägg aldrig öppningen efter ett annat svep (mixintrot har därför inget eget svep).
 - **Inget dubbelt:** börjar eller slutar klippet med ett eget kritsvep, klipp bort det eller hoppa över övergången.
 - Line boil 2,5 px, ny brusbild 6 gånger/s medan kritan ritar (inbyggt), ingen medan bilden öppnas.
 - Avsnittets slut använder fortfarande kritirisen, och platsbyten i redan godkända avsnitt behåller sina svep.
@@ -44,5 +45,6 @@ Bilderna renderas första gången (drygt en minut per variant) till `verktyg/kri
 ## Kontroll
 
 - Bild 25–29 ska vara helt täckta (alfa 255 i hela bilden). Det gäller alla tre i dag. Ändrar du banor eller bredder i `index.html`, mät om.
+- Bild 26–30: skillnaden mellan två bilder ska vara nära 0 i `.mov`-filen (1–1,5 på bild 27 i en färdig mix är bara kodningen).
 - Titta på täta bilder (9 per sekund) runt varje skarv: inget av nästa del syns före klippet, ingen figur eller replik är avklippt.
 - Lyssna: inget ord hörs under kritdragen.
