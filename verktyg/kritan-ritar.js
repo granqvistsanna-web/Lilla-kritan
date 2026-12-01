@@ -11,6 +11,7 @@
 //                                 Varje streck börjar och slutar mjukt (ingen tvärstopp före glidningen). vila[i]: kritan står still
 //                                 i strecket i:s slut (vikt som i vikt), t.ex. mellan konturen och detaljerna.
 //                                 Ger { html, spets, start, slut }. Ett drag (en kontur) = ett streck. Lägg kontur + detaljer i SAMMA anrop.
+//                                 rund: mindre hörnradie (t.ex. 0.012) när en stor kontur har små delar som annars rundas bort (012: skorstenen, hjulen).
 //   kritaFas(t, T, spets, slut)   var kritan är under hela förloppet: in, ritar, glider till väntplatsen, svajar, flyger ut.
 //                                 Ger { x, y, v } eller null (kritan är borta).
 //   ritfart(k)                    jämn fart med mjuk start (0,6 linjär + 0,4 mjuk)
@@ -52,12 +53,12 @@ const ritfart = k => (k = _kl(k), 0.6 * k + 0.4 * _mjuk(k));
 
 // Ett drag görs handritat: lagt om i jämna punkter, hörnen rundade (glättning längs linjen), en svag buktning,
 // och skrivet som en mjuk kurva. Slutna drag (start = slut) förblir slutna, öppna behåller sina ändpunkter.
-function _mjukD(e, L) {
+function _mjukD(e, L, rund = KRITAN.MJUK.rund) {
   const n = Math.max(16, Math.round(L / 4)), slut = (() => { const a = e.getPointAtLength(0), b = e.getPointAtLength(L); return Math.hypot(a.x - b.x, a.y - b.y) < 2; })();
   const P = Array.from({ length: slut ? n : n + 1 }, (_, i) => { const q = e.getPointAtLength(L * i / n); return [q.x, q.y]; });
   const xs = P.map(p => p[0]), ys = P.map(p => p[1]), kort = Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)),
     lang = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)), m = P.length;
-  const sig = Math.max(1, (slut ? kort : Math.min(kort || lang, lang) ) * KRITAN.MJUK.rund / (L / n)), R = Math.ceil(3 * sig);
+  const sig = Math.max(1, (slut ? kort : Math.min(kort || lang, lang) ) * rund / (L / n)), R = Math.ceil(3 * sig);
   const at = i => slut ? P[((i % m) + m) % m] : P[Math.max(0, Math.min(m - 1, i))];
   let Q = P.map((_, i) => { if (!slut && (i === 0 || i === m - 1)) return P[i]; let sx = 0, sy = 0, sw = 0;
     for (let j = -R; j <= R; j++) { const w = Math.exp(-j * j / (2 * sig * sig)), p = at(i + j); sx += w * p[0]; sy += w * p[1]; sw += w; } return [sx / sw, sy / sw]; });
@@ -74,20 +75,20 @@ function _mjukD(e, L) {
 
 // Streckens längd, start och slut mäts en gång per uppsättning drag (kräver en <svg> i dokumentet).
 const _matt = new Map();
-function _mat(drag) {
-  const key = drag.join('|'); if (_matt.has(key)) return _matt.get(key);
+function _mat(drag, rund = KRITAN.MJUK.rund) {
+  const key = rund + '|' + drag.join('|'); if (_matt.has(key)) return _matt.get(key);
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('style', 'position:absolute;width:0;height:0');
   document.body.appendChild(svg);
   const m = drag.map(d0 => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); e.setAttribute('d', d0); svg.appendChild(e);
-    const d = _mjukD(e, e.getTotalLength()); e.setAttribute('d', d);
+    const d = _mjukD(e, e.getTotalLength(), rund); e.setAttribute('d', d);
     const L = e.getTotalLength(), a = e.getPointAtLength(0), b = e.getPointAtLength(L); return { e, d, L, a: [a.x, a.y], b: [b.x, b.y] }; });
   const bb = m.map(x => x.e.getBBox()); m.ruta = [Math.min(...bb.map(b => b.x)), Math.min(...bb.map(b => b.y)), Math.max(...bb.map(b => b.x + b.width)), Math.max(...bb.map(b => b.y + b.height))];
   m.id = 'kk' + (_matt.size + 1);
   _matt.set(key, m); return m;
 }
 
-function ritBana(drag, k, { vikt = null, vila = null, attr = '', farg = null, t = 0 } = {}) {
-  const M = _mat(drag), steg = [], R = KRITAN.RESA;
+function ritBana(drag, k, { vikt = null, vila = null, attr = '', farg = null, t = 0, rund } = {}) {
+  const M = _mat(drag, rund), steg = [], R = KRITAN.RESA;
   let st = attr || `fill="none" stroke="${KRITAN.LINJE}" stroke-width="${KRITAN.BRED}" stroke-linecap="round" stroke-linejoin="round"`;
   if (farg) st = st.replace(/stroke="[^"]*"/, `stroke="${farg}"`);
   drag.forEach((d, i) => {
