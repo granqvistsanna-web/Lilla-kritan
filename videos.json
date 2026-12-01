@@ -2550,5 +2550,13 @@
   "file": "produktion/youtube/shorts/lila/lila-2-nu-dansar-vi.mp4",
   "status": "granska",
   "name": "Short Lila sången: Nu dansar vi"
+ },
+ "JP-short-012-1": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-012-1-1201-2359.mp4",
+  "duration": 28.5,
+  "rendered": "2026-12-01 23:59 (ny short)",
+  "file": "produktion/youtube/shorts/bla/bla-1-vad-ar-blatt.mp4",
+  "status": "granska",
+  "name": "Short Blå sången: Vad är blått?"
  }
 }
