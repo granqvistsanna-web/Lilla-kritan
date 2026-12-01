@@ -1,6 +1,6 @@
-# 012 Blå sången – plan v3 (förslag 2026-11-30, inte godkänd; kroken ändrad samma dag från "bubbligaste", som Sanna tyckte var komplicerat, till tittut i tunneln)
+# 012 Blå sången – plan v3 (2026-11-30, Sanna valde tagning 1; kroken ändrad samma dag från "bubbligaste", som Sanna tyckte var komplicerat, till tittut i tunneln)
 
-Ersätter planen i README.md, sang.md och suno.md (v2, 2026-11-05) om Sanna säger ja. Form: `format/fargsang-v2.md` (013, 011). Inget är gjort än.
+Ersätter planen i README.md, sang.md och suno.md (v2, 2026-11-05) om Sanna säger ja. Form: `format/fargsang-v2.md` (013, 011). Sången är vald och storyboarden är ett utkast; inga scener är gjorda.
 
 ## Vad som ändras mot v2-planen
 
@@ -15,7 +15,7 @@ Ersätter planen i README.md, sang.md och suno.md (v2, 2026-11-05) om Sanna säg
 ## Figurer, platser, saker
 
 - **Figurer (3):** räven (kör), tvättbjörnen (plockar blåbär), pandan (åker med i sista vagnen). Alla har v2-rigg och ingen har varit med i en färgsång.
-- **Platser (2):** Vägen (gröna plattan, med räls i kod) och Björkdungen (inte den blå plattan). Discot är undantaget, som i systersångerna.
+- **Platser (2):** Rälsen (ny platta: smörgul himmel, grön kulle, rälsen i kod, blåbärsbusken står här) och Tunneln (samma platta med tunnelkullen framför). Discot är undantaget, som i systersångerna.
 - **Nya saker (2): tunneln** (en grön kulle med en rund öppning, i två lager så att tåget åker bakom framkanten och aldrig genom den) och **blåa tåget.** Lok och en lös vagn som kan kopieras. Öppna, så att figurerna syns från magen och upp. Utan ansikte.
 - **Finns:** blå fågeln (`smafaglar`, vinge och näbb i 043:s `fagel.js`), blå strumpan (`strumpor`, ljus, mörkas lite), blåbärsbusken (059). **Lösa blåbär** ritas i kod, så att det bara blir två nya saker.
 - **I kod:** räls, vita rökpuffar, blå tungor, blått disco.
@@ -34,7 +34,7 @@ Varje blå sak får en egen vagn när den sjungs om: först fågeln, sedan strum
 | Ritintro | Kritan ritar tåget (kontur och detaljer ur bilden). Malin: "Titta!" … "Något långt." … "Ett tåg! Ett blått tåg!" … "Nu åker vi!" |
 | Vers 1 | Räven kör längs rälsen. Små vita rökpuffar ur skorstenen |
 | Refräng | Tåget kör in i tunneln, sista vagnen försvinner på "in, in, in". Tom räls på "Var är tåget?", bara en rökpuff över kullen. På "Tittut!" tittar räven ut, sedan kommer hela tåget |
-| Vers 2 | Fågeln landar på vagn 1. Strumpan hänger på en lina och ramlar ner i vagn 2. Tåget stannar vid busken i björkdungen, tvättbjörnen häller blåbär i vagn 3 |
+| Vers 2 | Fågeln landar på vagn 1. Strumpan hänger på en lina och ramlar ner i vagn 2. Tåget stannar vid busken, tvättbjörnen häller blåbär i vagn 3 |
 | Refräng 2 | Samma tunnel, nu kommer vagnarna ut en i taget: räven, fågeln, strumpan, blåbären, pandan |
 | Mellanspel 1 | Tåget bromsar till, några blåbär rullar av över vagnens kant och ner på marken. Räven tittar efter dem |
 | Mellanspel 2 | Fågeln hoppar efter och plockar upp dem. Räven säger tack med tassen. Alla äter, inne i munnen |
@@ -48,7 +48,7 @@ Favoriter: strumpor, tvättbjörn, mun och tunga, äta.
 
 ## Text och Suno
 
-Ca 2:20–2:30. Egen text och melodi. Ekot är alltid samma ord.
+Planen var ca 2:20–2:30, tagning 1 blev 2:18. Egen text och melodi. Ekot är alltid samma ord.
 
 ```
 Title: Blå sången
@@ -145,10 +145,35 @@ Hej då, tåget! (Hej då!)
 | En refrängplats, 3–5 handlingar | tunnelkullen, syns bara i refrängen: kör, in, leta, tittut |
 | 4–6 saker, en per rad | fågel, strumpa, blåbär, tunga |
 | Missöde utan ord, kompis löser | bären rullar av, fågeln hämtar |
-| Högst ca 200 ord | 204 med ekon, 110 utan, 45 olika |
+| Högst ca 200 ord utan ekon | ja, texten har 110 (ekona räknas inte), 45 olika |
+| Första refrängen inom 20 s | ja men precis: 19,8 s, och tiderna i `rader.txt` är ±0,5 s. **Mät ordet "Blå" i refrängen före scenerna.** Går det över 20 s är det Sannas beslut; sången klipps inte |
 | Refräng 2 med nya utsnitt | närmare, vagnarna kommer ut en i taget |
-| 8–14 klipp per minut | 18–32 hårda klipp på 2:18 |
-| Filmen högst ca 3:40 | ca 2:40–2:55 med intro, ritande och slut |
+| 8–14 hårda klipp per minut | 27 klipp i storyboarden = 11,7 per minut av sången (18–32 ryms), se nedan |
+| Filmen högst ca 3:40 | ca 2:40–2:55: sången slutar 2:32.5, sedan svart, prenumerera-kort och outro |
+
+Avviker från receptets andra mått, i den valda tagningen: dansen är ca 14 s (receptet 20–30). Förspelet är 7,1 s; det täcks av att tåget kommer in.
+
+## Klippen (storyboard-v2, 30/11)
+
+| Del | Sångtid | Klipp |
+|---|---|---|
+| Förspel och vers 1 | 0:00–0:20 | 4 |
+| Refräng 1 | 0:20–0:36 | 3 |
+| Vers 2 | 0:36–0:51 | 3 |
+| Refräng 2 | 0:51–1:06 | 3 |
+| Mellanspelet | 1:06–1:23 | 3 |
+| Frågan | 1:23–1:36 | 3 |
+| Discot | 1:36–1:52 | 2 |
+| Samlingen | 1:52–2:11 | 4 |
+| Hejdå | 2:11–2:18 | 2 |
+
+Kritsvepen (fyra) och molnpassagen räknas inte. Kameran står still i bilden.
+
+**Att ändra i storyboarden** *(förslag, två ställen ligger längre än receptets 8 s i samma läge)*:
+- **04b–04d (9,1 s i samma helbild):** ett klipp till halvnära på kullen vid "Var är tåget?". Refräng 2 gör det redan (06c).
+- **09a–09e (9,9 s):** ett klipp till tvättbjörnen på "Göm dina ögon!" och ett till alla på "En gång till!".
+
+Då blir det 30 klipp, 13,0 per minut.
 
 ## Tagningarna (tider i rader-tagning1.txt och rader-tagning2.txt)
 
@@ -160,11 +185,13 @@ Hej då, tåget! (Hej då!)
 | Mellanspel | 10–17 s | ca 16 s | ca 14 s |
 | Dansen | 20–30 s, två varv | ca 14 s, göm/tittut med | ca 9 s, bara klapp och hopp |
 
+**Vald: tagning 1 (Sanna 2026-11-30)**, `sang.m4a`. Storyboard: [storyboard-v2/storyboard.md](storyboard-v2/storyboard.md).
+
 ## Ordning
 
-1. Sanna godkänner fordon, figurer och text (formen låses före Suno, lärdom från 011).
-2. Sanna gör sången i Suno. Tagningen klipps aldrig.
-3. Tider med Whisper → `rader.txt` → storyboardtabellen.
+1. Sanna godkänner fordon och figurer (texten låstes med tagning 1).
+2. ✅ Sången är vald, tagning 1. Tagningen klipps aldrig.
+3. Tider: `rader.txt` finns (±0,5 s) och storyboarden är ett utkast. Kontrollera ordtiderna, rätta tabellen.
 4. Flow: blåa tåget och tunneln.
 5. Scenerna från 011 och 013, snabb förhandsvisning, feedback, slutrendering i molnet.
 

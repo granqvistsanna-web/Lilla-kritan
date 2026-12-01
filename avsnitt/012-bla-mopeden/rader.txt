@@ -1,0 +1,29 @@
+# Nya sången (Sanna 2026-12-01, "Blåa tåget", Suno fb59dcdc, 2:46.8), sang.m4a. Den förra ligger i sang-fore-ny.m4a och rader-fore-ny.txt.
+# Orden: filens egen text + whisper large + spektrogram, ca ±0,2 s. Inte kontrollerad i örat. 106,8 bpm, slaget 0,5619 s, första slaget 0,12.
+0:00.3  Tuff, tuff, tuff! Tut, tut!
+0:09.6  Här kommer tåget!  0:12.2 (Blåa tåget!)
+0:13.9  Rullar fram på rälsen,
+0:16.2  kom, nu åker vi!  0:17.9 (Ja!)
+0:19.6  REFRÄNG Blå, blå, blå!
+0:21.0  Nu ska tåget gå!
+0:23.2  Tuff, tuff, tuff,  0:25.6 in i tunneln!
+0:27.2  Var är tåget?  (tyst 0:28.9–0:29.5)
+0:28.4  Tittut!  0:29.55 (Tittut!)
+0:30.4  Där är tåget!  0:32.2 Blå, blå, blå! (hålls till 0:36.7)
+0:37.2  Vad är blått?  0:39.5 En blå fågel!  0:41.2 (Pip, pip!)
+0:41.8  Vad är blått?  0:44.0 En blå strumpa!  0:45.3 (Blå, blå!)
+0:46.3  Vad är blått?  0:48.1 Små blåbär!  0:49.8 (Mums, mums!)
+0:50.8  REFRÄNG Blå, blå, blå!  0:52.8 Nu ska tåget gå!  0:54.5 Tuff, tuff, tuff  0:57.5 in i tunneln!
+0:58.7  Var är tåget?  1:00.1 Tittut! 1:01.2 (Tittut!)  1:02.1 Där är tåget!  1:03.5 Blå, blå, blå!
+1:05.1  (mellanspel, 27 s)
+1:32.1  Klappa händerna!  1:33.25 (Klapp, 1:33.55 klapp!)
+1:34.1  Stampa fötterna!  1:35.5 (Stamp, 1:35.8 stamp!)
+1:36.25 Göm dina ögon ...  1:38.0 Var är du?  1:40.5 Tittut!  1:41.4 Hoppa upp!  1:42.25 (Hopp, hopp!)
+1:42.8  Vinka med händerna!  1:44.5 (Hej, 1:44.85 hej!)
+1:45.3  Göm dina ögon ...  1:47.0 Var är du?  1:49.5 Tittut!  1:50.35 Hoppa upp!  1:51.15 (Hopp, hopp!)
+1:52.0  Blåa fåglar,  1:53.0 blåa strumpor,  1:54.2 blåbär i magen,  1:55.3 blå på tungan!  1:56.4 (Oj!)
+1:58.2  REFRÄNG Blå, blå, blå!  2:00.3 Nu ska tåget gå!  2:02.2 Tuff, tuff, tuff,  2:04.7 in i tunneln!
+2:06.0  Var är tåget?  2:07.3 Tittut! 2:08.45 (Tittut!)  2:09.3 Där är tåget!  2:10.9 Blå, blå, blå! (hålls till 2:16.5)
+2:17.4  Tut, tut!  2:18.7 Hej då, tåget!  2:21.7 Vi ses snart igen!
+2:23.2  (instrumentalt slut)
+2:46.2  slut

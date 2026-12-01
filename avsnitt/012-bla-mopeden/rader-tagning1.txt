@@ -30,3 +30,7 @@
 2:03.2  Tittut! Tittut, blå!
 2:10.9  Hej då, tåget!
 2:18.0  slut
+# Mätt ord för ord 2026-12-01 (whisper large-v3-turbo i fönster); scenerna ligger på de här tiderna:
+# 7.1 kommer tåget · 11.4 blåa · 14.8 rulla · 17.3 kom vi åker · 37.5 en fågel · 38.6 blå fågel · 41.4 en strumpa · 46.0 blåbär
+# 92.2 och 93.7 tittut · 94.5 tungan · 96.0 dansar vi · 97.4 rulla · 99.8 göm · 100.9 tittut · 101.6 hoppa · 103.9 en gång till
+# 105.0 rulla · 106.9 göm · 108.2 tittut · 109.1 hoppa · 112.0 fågel · 114.0 strumpa · 116.0 blåbär · 117.4 tunga · 119.2 blå · 123.2, 124.0, 126.4, 128.0 tittut · 129.8 hej då

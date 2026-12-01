@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="sv">
+<head><meta charset="utf-8"><title>012 tunnelprov</title>
+<style>html, body { margin:0; background:#000; overflow:hidden } svg { width:100vw; height:100vh; display:block; }</style></head>
+<body>
+<!-- 012 Blå sången, prov av refrängen (04a–04f, sångtid 19,8–36,2): räven kör in i tunneln, tittut, ut igen.
+     Världen mäts i plattans 2000-ruta: plattan ligger 1:1, tunneln likaså, rälsen på RALS. Tåget ritas mellan tunnelns två lager.
+     Allt räknas ur sångtiden s (samma s ger samma bild). Renderas med ../render.mjs. -->
+<svg viewBox="0 0 1920 1080">
+  <defs>
+    <filter id="boil" filterUnits="userSpaceOnUse" x="-4000" y="-200" width="9000" height="1600">
+      <feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.5"/>
+    </filter>
+    <filter id="sky" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="10"/></filter>
+    <clipPath id="karet"><rect x="-400" y="-600" width="1900" height="1325"/></clipPath>
+  </defs>
+  <g id="kamera">
+    <g id="platta"></g>
+    <g id="bak" filter="url(#boil)"></g>
+    <g id="tag" filter="url(#boil)"></g>
+    <g id="rok" filter="url(#boil)"></g>
+    <g id="fram" filter="url(#boil)"></g>
+  </g>
+</svg>
+<script src="/verktyg/blinka.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+<script>
+const $ = id => document.getElementById(id), A = '/assets/';
+const kl = (k, a = 0, b = 1) => Math.max(a, Math.min(b, k)), lerp = (a, b, k) => a + (b - a) * k;
+const sm = k => (k = kl(k), k * k * (3 - 2 * k)), del = (a, b, t) => sm((t - a) / (b - a)), f1 = v => v.toFixed(2);
+const bump = (a, b, t) => (t <= a || t >= b) ? 0 : Math.sin(Math.PI * (t - a) / (b - a));
+const S0 = 19.8, S1 = 36.2, BEAT = 0.5;
+window.DURATION = S1 - S0; window.SANG = [S0, S1]; window.LJUD = [];
+
+// --- Världen -----------------------------------------------------------------------------------------------------------------
+const RALS = 897, TN = A + 'rekvisita/tunnelkulle/cut/tunnel-', TG = A + 'rekvisita/taget-blatt/cut/', PL = A + 'bakgrunder/ralsen/ralsen-orange.jpg';
+$('platta').innerHTML = [-2, -1, 0, 1, 2].map(i => `<image href="${PL}" x="-1" width="2002" height="1116.5" preserveAspectRatio="none"
+  transform="${i % 2 ? `translate(${(i + 1) * 2000} 0) scale(-1 1)` : `translate(${i * 2000} 0)`}"/>`).join('');
+const tunnel = n => `<image href="${TN}${n}.png" width="2000" height="1116.28"/>`;
+// rälsen: syllar och en räl, i kod. Närmast under hjulen, bakom tunnelns framlager.
+const syllar = Array.from({ length: 90 }, (_, i) => { const x = -3400 + i * 92, j = (i * 37) % 7 - 3; return `<rect x="${x + j}" y="${RALS + 1}" width="46" height="15" rx="6" fill="#9B6C49" transform="rotate(${j * 0.4} ${x} ${RALS})"/>`; }).join('');
+const spar = `<rect x="-3500" y="${RALS + 5}" width="8600" height="17" rx="8" fill="#D9C7A0"/>${syllar}
+  <rect x="-3500" y="${RALS - 3}" width="8600" height="8" rx="4" fill="#7C7873"/>`;
+$('bak').innerHTML = tunnel('bak') + spar;
+$('fram').innerHTML = `<g id="rokbakom"></g>${tunnel('fram')}<g id="tuva"></g>`;
+
+// --- Tåget (1024-rutan per vagn, skala LS; x = rutans vänsterkant i världen) ----------------------------------------------------
+const LS = 0.6, HJ = { lok: [[286.9, 743.9], [522.5, 744.2], [761.6, 744]], vagn: [[286.9, 744], [761.7, 744.1]] }, HR = 102;
+const NAV = '<g>' + [0, 1, 2, 3, 4].map(i => `<circle cx="${f1(24 * Math.cos(i * 1.2566))}" cy="${f1(24 * Math.sin(i * 1.2566))}" r="5" fill="#8E8E8A"/>`).join('') + '<circle r="9" fill="#9C9C98"/></g>';
+const im = f => `<image href="${TG}${f}.png" width="1024" height="1024"/>`;
+const vagnSvg = (n, inne = '') => `<g id="${n}">${im(n + '-bak')}${inne}${im(n + '-fram')}${HJ[n].map(([x, y], i) => `<g class="hjul" data-x="${x}" data-y="${y}">${im(`${n}-hjul-${i}`)}<g transform="translate(${x} ${y})">${NAV}</g></g>`).join('')}</g>`;
+$('tag').innerHTML = `<ellipse id="skugga" rx="470" ry="10" fill="#3f5a22" opacity="0.18"/>` + vagnSvg('vagn') + vagnSvg('lok', '<g clip-path="url(#karet)"><g id="forare"></g></g>');
+const VX = (103.5 - 933.5 + 34) * LS;            // vagnens krok hakar i lokets (34 px överlapp)
+const gupp = (s, fas = 0) => 1.6 * Math.pow(Math.abs(Math.sin(Math.PI * (s / BEAT + fas))), 4);
+function tag(x, s, v) {       // v 0–1 hur mycket det rullar
+  for (const [n, dx, fas] of [['lok', 0, 0], ['vagn', VX, 0.35]]) {
+    $(n).setAttribute('transform', `translate(${f1(x + dx)} ${f1(RALS - 845 * LS - v * gupp(s, fas))}) scale(${LS})`);
+    for (const h of $(n).querySelectorAll('.hjul')) h.setAttribute('transform', `rotate(${f1((x + 5000) / (HR * LS) * 57.2958 % 360)} ${h.dataset.x} ${h.dataset.y})`);
+  }
+  $('skugga').setAttribute('cx', f1(x + 65)); $('skugga').setAttribute('cy', RALS + 6);
+}
+
+// --- Räven i karet: som bild 1 (Sanna 2026-12-01), fötterna (438, 631) i lokets ruta, skala 0,476 -------------------------------
+let L, G, blink;
+const FOT = [438, 631], FS = 0.476, GOMD = 196;   // GOMD: så långt räven dyker för att ögonen ska vara under karets kant
+function raven(s, f, p, ner = 0) {
+  G.setAttribute('transform', `translate(${FOT[0]} ${f1(FOT[1] + GOMD * ner)}) scale(${FS}) translate(-512 ${-L.FOTTER})`);
+  L.rita(G, blink(f, s), p);
+  G.querySelectorAll('.leg-l, .leg-r, .skugga').forEach(e => e.setAttribute('display', 'none'));
+}
+const ans = (a, b, k) => { k = kl(k); const f = L.blanda(a, b, k), o = L.blanda(a, b, sm((k - 0.4) / 0.2)); return { ...f, glad: o.glad, lock: o.lock, armar: [0, 0] }; };
+// gunget i takt (006:s batLiv, dämpat): tyngden på slaget, huvudet och svansen lite senare
+function liv(s, k = 1) { const x = s / BEAT / 2, g = Math.sin(Math.PI / 2 * Math.cos(Math.PI * x)), e = Math.cos(Math.PI * (x - 0.22)), ee = Math.cos(Math.PI * (x - 0.4)), n = (1 + Math.cos(2 * Math.PI * x)) / 2;
+  return { x: 9 * g * k, luta: 1.8 * g * k, strack: (0.01 - 0.026 * n) * k, bred: 0.014 * n * k, rikt: 0.08 * e * k, svans: 5 * ee * k }; }
+const P = (o, l) => ({ ...L.POSE0, ...o, x: (o.x || 0) + l.x, luta: (o.luta || 0) + l.luta, strack: (o.strack || 0) + l.strack, bred: (o.bred || 0) + l.bred, rikt: (o.rikt || 0) + l.rikt, svans: l.svans });
+
+// --- Tågets väg x(s), en bana per bild (klippen döljer bytena) -------------------------------------------------------------------
+// 04b–c: jämn fart 300 → 431 px/s; nosen når öppningen vid IN0, sista biten är borta vid IN0 + 2,5 s.
+const IN0 = 26.5, X_IN = -323, V = 431;
+const BILDER = [
+  { id: 'a', fran: 19.8, x: s => -2600 + 170 * (s - 19.8) },
+  { id: 'b', fran: 22.8, x: s => { const u = s - IN0; return u > -1.5 ? X_IN + V * u : X_IN + V * -1.5 + 330 * (u + 1.5); } },
+  { id: 'd', fran: 29.3, x: () => 900 },
+  { id: 'e', fran: 31.4, x: s => 1723 - 190 * (1 - sm((s - 31.2) / 0.75)) },
+  { id: 'f', fran: 33.9, x: s => { const u = Math.max(0, s - 33.9); return 1723 + (u < 0.8 ? 230 * u * u / 0.8 : 230 * 0.8 + 460 * (u - 0.8)); } },
+];
+const bild = s => BILDER.findLast(b => b.fran <= s) || BILDER[0];
+
+// --- Röken: en puff per slag medan tåget rullar; den stannar kvar i världen, stiger och driver bakåt ------------------------------
+const puff = (x, y, r, o) => `<g opacity="${f1(o)}"><g fill="#E9DFC8"><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r + 3)}"/><circle cx="${f1(x + r * .75)}" cy="${f1(y + r * .25)}" r="${f1(r * .72 + 3)}"/><circle cx="${f1(x - r * .7)}" cy="${f1(y + r * .3)}" r="${f1(r * .6 + 3)}"/></g>
+  <g fill="#fff"><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}"/><circle cx="${f1(x + r * .75)}" cy="${f1(y + r * .25)}" r="${f1(r * .72)}"/><circle cx="${f1(x - r * .7)}" cy="${f1(y + r * .3)}" r="${f1(r * .6)}"/></g></g>`;
+function rok(s, b) {
+  let h = '';
+  for (let i = Math.ceil((s - 1.6) / BEAT); i * BEAT <= s; i++) {
+    const t0 = i * BEAT, u = (s - t0) / 1.6; if (u < 0 || u >= 1) continue;
+    const x0 = b.x(t0) + 751 * LS;
+    if (x0 > 150 && x0 < 1860) continue;        // skorstenen är inne i tunneln: ingen rök där
+    if (b.id === 'e' && t0 > 31.9) continue;    // står still
+    h += puff(x0 - 40 * u, RALS - 845 * LS + 190 * LS - 8 - 120 * sm(u), 11 + 22 * Math.sqrt(u), 1 - sm((u - 0.5) / 0.5));
+  }
+  $('rok').innerHTML = h;
+}
+
+function kamera(z, cx, cy) {
+  $('kamera').setAttribute('transform', `translate(${f1(960 - cx * z)} ${f1(540 - cy * z)}) scale(${z.toFixed(4)})`);
+  $('brus').nextElementSibling.setAttribute('scale', (2.5 / z).toFixed(3));
+}
+const mjukmin = (a, b, w) => { const k = kl(0.5 + (b - a) / (2 * w)); return lerp(b, a, k) - w * k * (1 - k); };
+
+window.seek = t => {
+  const s = S0 + t, b = bild(s), x = b.x(s); let l = liv(s);
+  $('rokbakom').innerHTML = ''; tag(x, s, b.id === 'd' ? 0 : b.id === 'e' ? 1 - del(31.6, 32, s) : 1); rok(s, b);
+  if (b.id === 'a') {            // halvnära: räven jublar, två skutt på slaget
+    const skutt = Math.max(bump(20.45, 21.0, s), bump(21.45, 22.0, s)), hej = del(20.2, 20.5, s) * (1 - del(22.1, 22.5, s));
+    raven(s, ans('glad', 'jatteglad', hej), P({ armar: [8 + 92 * hej, 8 + 92 * hej], lyft: -34 * skutt, strack: 0.02 * skutt }, l));
+    kamera(2.35, x + 330, 702);
+  } else if (b.id === 'b') {     // helbild: hela tåget mot kullen, kameran följer och stannar vid portalen; in, in, in
+    const fram = del(24.5, 25.3, s);
+    raven(s, ans('glad', 'jatteglad', 1.2 * Math.max(bump(22.9, 24.0, s), del(26.2, 26.5, s))), P({ rikt: 0.55 * fram, armar: [8, 8] }, l));
+    kamera(1.2, mjukmin(x + 330, 70, 300), 575);
+  } else if (b.id === 'd') {     // vid helbild: tom räls, en rökpuff stiger över kullen
+    raven(s, ans('glad', 'glad', 0), P({}, l));
+    const u = (s - 29.7) / 1.7;
+    if (u > 0 && u < 1) $('rokbakom').innerHTML = puff(1010 + 40 * u, 250 - 140 * sm(u), 40 + 14 * u, 1 - sm((u - 0.6) / 0.4));
+    kamera(0.975, 1000, 558);
+  } else if (b.id === 'e') {     // närbild högra portalen: bara öronen syns, upp på "Tittut!", ner, upp på ekot
+    const upp = Math.max(del(31.88, 32.12, s) * (1 - del(32.55, 32.8, s)), del(32.92, 33.16, s)), vink = Math.max(del(32.0, 32.2, s) * (1 - del(32.4, 32.6, s)), del(33.0, 33.2, s));
+    raven(s, ans('fnissig', 'jatteglad', upp * 1.5), P({ armar: [8 + 92 * vink, 8 + 92 * vink], strack: 0.05 * bump(31.95, 32.4, s) + 0.05 * bump(33, 33.45, s) }, liv(s, 0.4)), 1 - upp);
+    kamera(2.3, 1985, 705);
+  } else {                       // helbild: hela tåget rullar ut, räven skrattar och viftar i takt
+    raven(s, ans('jatteglad', 'skrattar', 1), P({ armar: [100 - 4 * Math.cos(2 * Math.PI * s), 100 - 4 * Math.cos(2 * Math.PI * s)] }, l));
+    kamera(1.2, 1800 + 0.72 * (x - 1723), 575);
+  }
+  const vaj = 7 * Math.sin(s * 2.6);   // en grästuva vid rälsen vajar
+  $('tuva').innerHTML = `<g transform="translate(1010 948)" fill="none" stroke-linecap="round">${[[-26, -34, 0.6], [-12, -52, 0.8], [2, -62, 1], [16, -50, 0.9], [28, -32, 0.7]].map(([dx, dy, k]) => `<path d="M${dx * 0.5} 0 Q${dx * 0.7} ${dy * 0.6} ${f1(dx + vaj * k)} ${dy}" stroke="#5E9A3E" stroke-width="8"/>`).join('')}</g>`;
+  $('brus').setAttribute('seed', Math.floor(s * 6) % 50 + 1);
+  window.kant?.uppdatera();
+};
+window.ready = (async () => {
+  L = await v2rigg('raven-rut'); G = L.figur(512, L.FOTTER, 1, $('forare')); blink = skapaBlinka(18);
+  window.kant?.lagg(G.querySelector('.figuren'));
+  await Promise.all([...document.querySelectorAll('image')].map(e => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = e.getAttribute('href'); })));
+  window.seek(0); return true;
+})();
+</script>
+</body></html>

@@ -1,0 +1,32 @@
+# Tagning 1 (sang-tagning1.mp3, "Bla_Tget_2026-11-30T221914", 2:18.0). Whisper small, ca ±0,5 s, inte kontrollerad ord för ord i örat.
+# Orden är planens text där whisper hör ungefär samma; (?) = osäkert. −15,7 LUFS.
+0:00.0  (förspel, ca 7 s)
+0:07.1  Här kommer tåget!
+0:11.0  Det blåa tåget!
+0:15.0  Rullar på rälsen!
+0:17.3  Kom, vi åker med!
+0:19.8  REFRÄNG Blå, blå, blå!
+0:22.8  Blåa tåget kör! (Blåa tåget!)
+0:26.8  In i tunneln!
+0:29.3  Var är tåget? (Var är tåget?)
+0:31.9  Tittut! … Tittut, blå!
+0:36.2  Vad är blått? · 0:38.0 En fågel! (Blå fågel!)
+0:40.3  Vad är blått? · 0:42.1 En strumpa! (Blå strumpa!)
+0:44.3  Vad är blått? · 0:46.1 Blåbär! (Blåa bär!)
+0:50.8  REFRÄNG Blå, blå, blå!
+0:53.8  Blåa tåget kör! In i tunneln!
+0:57.4  Var är tåget?
+0:59.7  Tittut! … 1:02.8 Tittut, blå!
+1:06    (mellanspel, ca 16 s; början osäker)
+1:22.7  Vad mer är blått?
+1:27.2  Kan du se?
+1:30.8  (?)
+1:32.8  Tittut! (Tittut!)
+1:34.8  Tungan är blå! / Nu dansar vi! (?)
+1:37.8  Rulla armar! · 1:39.8 Göm dina ögon! (Tittut?) · 1:41.8 Hoppa, hoppa!
+1:43.8  En gång till!
+1:45.8  Rulla armar! · 1:46.8 Göm dina ögon! · 1:48.8 Tittut! · 1:49.8 Hoppa, hoppa!
+1:51.8  Blå fågel! · 1:53.8 Blå strumpa! · 1:55.9 Blåa bär! · Blå tunga! · Blå, blå, blå!
+2:03.2  Tittut! Tittut, blå!
+2:10.9  Hej då, tåget!
+2:18.0  slut

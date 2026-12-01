@@ -1,0 +1,85 @@
+// 012 Blå sången: det som ralsen/ och discot/ delar – tåget med vagnar, riggarna, rörelsehjälparna, kameran, molnet, sakerna.
+// Allt räknas ur sångtiden s (samma s = samma bild). Måtten: ../scener/tunnelprov (godkänt 2026-12-01), räven sitter som bild 1.
+const $ = id => document.getElementById(id), A = '/assets/', NS = 'http://www.w3.org/2000/svg';
+const kl = (k, a = 0, b = 1) => Math.max(a, Math.min(b, k)), lerp = (a, b, k) => a + (b - a) * k;
+const sm = k => (k = kl(k), k * k * (3 - 2 * k)), del = (a, b, t) => sm((t - a) / (b - a)), f1 = v => (+v).toFixed(2);
+const bump = (a, b, t) => (t <= a || t >= b) ? 0 : Math.sin(Math.PI * (t - a) / (b - a));
+const puls = (a, b, c, d, t) => del(a, b, t) * (1 - del(c, d, t));           // upp a–b, ner c–d
+const mjukmin = (a, b, w) => { const k = kl(0.5 + (b - a) / (2 * w)); return lerp(b, a, k) - w * k * (1 - k); };
+const grupp = (p, h = '', id) => { const g = document.createElementNS(NS, 'g'); if (id) g.id = id; g.innerHTML = h; p.appendChild(g); return g; };
+const BEAT = 0.5, RALS = 897, LS = 0.6, FS = 0.476, TY = RALS - 845 * LS;     // TY: vagnsrutans överkant i världen
+const TG = A + 'rekvisita/taget-blatt/cut/', HJ = { lok: [[286.9, 743.9], [522.5, 744.2], [761.6, 744]], vagn: [[286.9, 744], [761.7, 744.1]] }, HR = 102;
+const VX = (103.5 - 933.5 + 34) * LS;
+const im = f => `<image href="${TG}${f}.png" width="1024" height="1024"/>`;
+const NAV = [0, 1, 2, 3, 4].map(i => `<circle cx="${f1(24 * Math.cos(i * 1.2566))}" cy="${f1(24 * Math.sin(i * 1.2566))}" r="5" fill="#8E8E8A"/>`).join('') + '<circle r="9" fill="#9C9C98"/>';
+const navar = n => HJ[n].map(([x, y], i) => `<g class="hjul" data-x="${x}" data-y="${y}">${im(`${n}-hjul-${i}`)}<g transform="translate(${x} ${y})">${NAV}</g></g>`).join('');
+
+// tåget: lok + n vagnar, vagnarnas innehåll ligger i .inne (mellan bak- och framlagret, i vagnens ruta)
+function byggTag(p, n) {
+  const t = { skugga: grupp(p, `<ellipse ry="10" fill="#3f5a22" opacity="0.18"/>`).firstChild, v: [] };
+  for (let i = n; i >= 1; i--) { const g = grupp(p, `${im('vagn-bak')}<g class="inne"></g>${im('vagn-fram')}${navar('vagn')}`); t.v[i] = { g, inne: g.querySelector('.inne'), dx: VX * i, fas: 0.35 * i }; }
+  const g = grupp(p, `${im('lok-bak')}<g clip-path="url(#karet)"><g class="inne"></g></g>${im('lok-fram')}${navar('lok')}`);
+  t.v[0] = { g, inne: g.querySelector('.inne'), dx: 0, fas: 0 };
+  return t;
+}
+const gupp = (s, fas = 0) => 1.6 * Math.pow(Math.abs(Math.sin(Math.PI * (s / BEAT + fas))), 4);
+function stallTag(t, x, s, rull, antal = t.v.length - 1, extra = () => 0) {   // rull 0–1, extra(i) = hopp över en skarv (px)
+  t.v.forEach((d, i) => { d.g.style.display = i > antal ? 'none' : '';
+    if (i > antal) return;
+    d.g.setAttribute('transform', `translate(${f1(x + d.dx)} ${f1(TY - rull * gupp(s, d.fas) - extra(i))}) scale(${LS})`);
+    for (const h of d.g.querySelectorAll('.hjul')) h.setAttribute('transform', `rotate(${f1((x + 9000) / (HR * LS) * 57.2958 % 360)} ${h.dataset.x} ${h.dataset.y})`); });
+  t.skugga.setAttribute('rx', 270 - antal * VX / 2); t.skugga.setAttribute('cx', f1(x + 310 + antal * VX / 2)); t.skugga.setAttribute('cy', RALS + 6);
+}
+
+// --- riggarna --------------------------------------------------------------------------------------------------------------------
+const RIGG = {}, RIGGAR = { rav: 'raven-rut', tilda: 'tvattbjornen-tilda', pim: 'pandan-pim' };
+const laddaRiggar = async () => { for (const [k, m] of Object.entries(RIGGAR)) RIGG[k] = await v2rigg(m); };
+function ny(namn, p) {           // en figur: .stall(x, y, skala) och .rita(s, f, pose, ben)
+  const L = RIGG[namn], g = L.figur(512, L.FOTTER, 1, p), blink = skapaBlinka({ rav: 18, tilda: 7, pim: 31 }[namn]);
+  window.kant?.lagg(g.querySelector('.figuren'));
+  return { L, g, vis: on => { g.style.display = on ? '' : 'none'; },
+    stall: (x, y, k) => g.setAttribute('transform', `translate(${f1(x)} ${f1(y)}) scale(${k.toFixed(4)}) translate(-512 ${-L.FOTTER})`),
+    rita: (s, f, pose, ben = true, skugga = ben) => { 
+      // rävens ledsna öron: bilden är rakt avskuren vid roten, så örat vrids lite och glider ner längs huvudet i stället (roten stannar bakom)
+      const o = namn === 'rav' && f.oron ? Math.max(0, f.oron[0] - 8) : 0;
+      L.rita(g, blink(o ? { ...f, oron: [8, 8] } : f, s), pose);
+      if (o) [['.ear-l', -1], ['.ear-r', 1]].forEach(([q, d]) => g.querySelectorAll(q).forEach(e => e.setAttribute('transform', `rotate(${f1(0.8 * d * o)} 512 470) translate(${f1(-d * 1.3 * o)} ${f1(0.9 * o)}) ${e.getAttribute('transform') || ''}`)));
+      g.querySelectorAll('.leg-l, .leg-r, .skugga').forEach(e => (e.matches('.skugga') ? skugga : ben) ? e.removeAttribute('display') : e.setAttribute('display', 'none'));
+      const t = g.querySelector('.tunga2'); if (t) { t.setAttribute('fill', '#3E7BDE'); t.setAttribute('stroke', '#27529e'); } } };
+}
+const ans = (L, a, b, k) => { k = kl(k); const f = L.blanda(a, b, k), o = L.blanda(a, b, sm((k - 0.4) / 0.2)); return { ...f, glad: o.glad, lock: o.lock, armar: [0, 0] }; };
+const TUNGA = k => k <= 0.02 ? {} : { mun: [20, 14 * k, 1, 456], streck: 0, tungan: [1.35 * k, 0, 0] };
+// sittande liv i takt (lk-figur 3c, dämpat): tyngden på slaget, huvud och svans senare
+function liv(s, k = 1) { const x = s / BEAT / 2, g = Math.sin(Math.PI / 2 * Math.cos(Math.PI * x)), e = Math.cos(Math.PI * (x - 0.22)), ee = Math.cos(Math.PI * (x - 0.4)), n = (1 + Math.cos(2 * Math.PI * x)) / 2;
+  return { x: 9 * g * k, luta: 1.8 * g * k, strack: (0.01 - 0.026 * n) * k, bred: 0.014 * n * k, rikt: 0.08 * e * k, svans: 5 * ee * k }; }
+// stående dans (lk-figur 3c: 36 px, 4°, sjunker på slaget)
+function dans(s, k = 1) { const x = s / BEAT / 2, g = Math.sin(Math.PI / 2 * Math.cos(Math.PI * x)), e = Math.cos(Math.PI * (x - 0.22)), ee = Math.cos(Math.PI * (x - 0.4)), n = (1 + Math.cos(4 * Math.PI * x)) / 2;
+  return { x: 32 * g * k, luta: 3.6 * g * k, strack: -0.026 * n * k, bred: 0.017 * n * k, rikt: 0.1 * e * k, svans: 7 * ee * k, upp: 0.12 * (0.5 - n) * k }; }
+const pos = (L, o, l) => { const r = { armar: [8, 8], ...o }; for (const k of Object.keys(l)) r[k] = (r[k] || 0) + l[k]; return { ...L.POSE0, ...r }; };
+
+// --- sakerna ------------------------------------------------------------------------------------------------------------------------
+const bar = (x, y, r = 22) => `<g transform="translate(${f1(x)} ${f1(y)})"><circle r="${f1(r * 1.16)}" fill="#FFFDF6"/><circle r="${f1(r)}" fill="#3F5FA8"/><path d="M${f1(-r * .35)} ${f1(-r * .7)} L0 ${f1(-r * .45)} L${f1(r * .35)} ${f1(-r * .7)}" fill="none" stroke="#2A4178" stroke-width="${f1(r * .22)}" stroke-linecap="round"/><circle cx="${f1(-r * .38)}" cy="${f1(-r * .2)}" r="${f1(r * .22)}" fill="#fff" opacity=".75"/></g>`;
+const fagel = (x, y, w, o = {}, rot = 0) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)}) scale(${(w / 800).toFixed(4)}) translate(-400 -689)">${fagelSvg('bla', o)}</g>`;
+const STRUMPA = A + 'rekvisita/strumpor/cut/strumpa-bla-1-tunn.png';
+const strumpa = (x, y, h, v = 0) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(v)}) scale(${(h / 350).toFixed(4)}) translate(-145 -200)"><image href="${STRUMPA}" width="291" height="398" filter="url(#strumpbla)"/></g>`;
+const stjarna = (x, y, r) => r < 0.5 ? '' : `<path d="M${f1(x)} ${f1(y - r)}Q${f1(x + r * .15)} ${f1(y - r * .15)} ${f1(x + r)} ${f1(y)}Q${f1(x + r * .15)} ${f1(y + r * .15)} ${f1(x)} ${f1(y + r)}Q${f1(x - r * .15)} ${f1(y + r * .15)} ${f1(x - r)} ${f1(y)}Q${f1(x - r * .15)} ${f1(y - r * .15)} ${f1(x)} ${f1(y - r)}Z" fill="#FFF6D8" stroke="#F2C94C" stroke-width="3"/>`;
+const puff = (x, y, r, o) => { const c = (k, d) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r + d)}"/><circle cx="${f1(x + r * .75)}" cy="${f1(y + r * .25)}" r="${f1(r * .72 + d)}"/><circle cx="${f1(x - r * .7)}" cy="${f1(y + r * .3)}" r="${f1(r * .6 + d)}"/>`; return o < 0.01 ? '' : `<g opacity="${f1(o)}"><g fill="#E9DFC8">${c(1, 3)}</g><g fill="#fff">${c(1, 0)}</g></g>`; };
+// en båge: från (x0,y0) till (x1,y1) med toppen h px över den högsta änden
+const bage = (u, x0, y0, x1, y1, h) => { u = kl(u); const top = Math.min(y0, y1) - h, a = Math.sqrt(y0 - top), b = Math.sqrt(y1 - top), v = u * (a + b) - a; return [lerp(x0, x1, u), top + v * v]; };
+// molnpassagen: k 0 = öppet, 1 = helt täckt. Molnen kommer från sidorna, olika stora
+const MOLN = [[-1, 130, 330], [-1, 420, 300], [-1, 720, 360], [-1, 1000, 340], [1, 90, 320], [1, 380, 340], [1, 690, 310], [1, 980, 360]];
+function moln(k) { if (k < 0.01) return ''; let h = `<g fill="#fff">`;
+  for (const [sida, y, r] of MOLN) { const x = sida < 0 ? lerp(-r * 2.2, 620, k) : lerp(1920 + r * 2.2, 1300, k);
+    h += `<ellipse cx="${f1(x)}" cy="${y}" rx="${f1(r * 1.75)}" ry="${f1(r * .8)}"/><circle cx="${f1(x - sida * r * .9)}" cy="${y - 40}" r="${f1(r * .62)}"/><rect x="${f1(sida < 0 ? x - 3000 : x)}" y="${f1(y - r * .62)}" width="3000" height="${f1(r * 1.24)}"/>`; }
+  return h + '</g>'; }
+function kamera(z, cx, cy) { $('kamera').setAttribute('transform', `translate(${f1(960 - cx * z)} ${f1(540 - cy * z)}) scale(${z.toFixed(4)})`);
+  $('flytt').setAttribute('scale', (2.5 / z).toFixed(3)); }
+const boil = s => $('brus').setAttribute('seed', Math.floor(s * 6) % 50 + 1);
+const DEFS = `<filter id="boil" filterUnits="userSpaceOnUse" x="-4000" y="-400" width="11000" height="2000"><feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/><feDisplacementMap id="flytt" in="SourceGraphic" scale="2.5"/></filter>
+<filter id="strumpbla"><feColorMatrix values=".62 0 0 0 -.12  0 .75 0 0 -.06  0 0 .95 0 .02  0 0 0 1 0"/></filter><filter id="vax" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter>
+<clipPath id="karet"><rect x="-400" y="-900" width="1900" height="1625"/></clipPath>`;
+document.querySelector('defs').innerHTML = DEFS;
+const bilderKlara = () => Promise.all([...document.querySelectorAll('image')].map(e => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = e.getAttribute('href'); })));
+// kritsvep.js (006) behöver de här
+window.kit = { el: (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p?.appendChild(e); return e; }, lerp, clamp: kl,
+  inUt: k => (k = kl(k), k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2), del: (a, b, t) => kl((t - a) / (b - a)), lager: { overst: $('svep') } };

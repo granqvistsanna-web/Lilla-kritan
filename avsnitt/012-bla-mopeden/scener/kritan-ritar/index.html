@@ -1,0 +1,56 @@
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><title>012 – kritan ritar</title><style>html,body{margin:0;background:#FDFBF4;overflow:hidden}svg{display:block;width:100vw;height:100vh}</style></head><body>
+<!-- 012 Blå sången 01a–01c: kritan ritar tåget (format/ritintro.md, skillen kritan-ritar). Scentid 0 = introt slut (filmtid 7,3). Hålet i papperet ligger i ../ralsen (sångtid 0–0,9). -->
+<svg viewBox="0 0 1920 1080"><defs></defs><g id="kamera"><g id="bild" filter="url(#boil)"></g><g id="linje"></g></g><g id="ram"></g></svg>
+<script src="/verktyg/kritan-ritar.js"></script><script src="../papper.js"></script>
+<script>
+const T = { in: [0, 0.4], rit: [0.5, 4.6], vanta: [4.6, 5.2], ut: [5.6, 6.4] }, SVAR = 5.6, BLA = 7.1, NU = 8.05;
+window.DURATION = 9.2;
+// Detaljerna, mätta i lok-hel.png (2048): karets öppning, kanten på ångpannan, skorstenens fot, hjulens överdel
+const bagen = (x, y, r) => `M${x - r} ${y + 6} A${r} ${r} 0 0 1 ${x + r} ${y + 6}`;
+const DETALJ = ['M1724 680 Q1678 760 1672 960 Q1672 1110 1706 1212', 'M1238 792 Q1230 930 1180 1004 Q1120 1074 1010 1082 L506 1084 Q486 1010 466 952 Q440 884 360 882 Q410 810 462 792 L604 790',
+  bagen(574, 1488, 198), bagen(1045, 1488, 198), bagen(1520, 1488, 198)];
+const ROST = '/assets/ljud/roster/', E = 'assets/ljud/effekter/';
+const $ = id => document.getElementById(id), kl = k => Math.max(0, Math.min(1, k)), lerp = (a, b, k) => a + (b - a) * k, sm = k => (k = kl(k), k * k * (3 - 2 * k)), del = (a, b, t) => sm((t - a) / (b - a));
+const bump = (a, b, t) => t <= a || t >= b ? 0 : Math.sin(Math.PI * (t - a) / (b - a));
+const slump = x => { const v = Math.sin(x * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+const PKT = ([x, y]) => [LOK.x + (x - LOK.mitt[0]) * LOK.s, LOK.y + (y - LOK.mitt[1]) * LOK.s];
+document.querySelector('defs').innerHTML = `<filter id="boil" filterUnits="userSpaceOnUse" x="-200" y="-200" width="2320" height="1480"><feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/><feDisplacementMap id="flytt" in="SourceGraphic" scale="2.5"/></filter>
+<filter id="kritskugga" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="10" dy="16" stdDeviation="7" flood-color="#7a4a3a" flood-opacity="0.2"/></filter>
+<filter id="fyllkant" filterUnits="userSpaceOnUse" x="-500" y="-500" width="3200" height="3200"><feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="160" xChannelSelector="R" yChannelSelector="G"/></filter>`;
+window.ready = (async () => {
+  const K = await (await fetch('kontur.json')).json(), FARG = await linjeFargAv(LOK.f), DRAG = [K.d, ...DETALJ];
+  const vikt = [13, 0.7, 1.5, 0.55, 0.55, 0.55], attr = `fill="none" stroke="#1f3f80" stroke-width="${KRITAN.BRED / LOK.s}" stroke-linecap="round" stroke-linejoin="round"`;
+  const bana = t => ritBana(DRAG, ritfart((t - T.rit[0]) / (T.rit[1] - T.rit[0])), { vikt, t, farg: FARG, attr, rund: 0.007 });
+  window.seek = t => {
+    const R = bana(t), f = kl((t - SVAR) / 0.7), e = t - SVAR - 0.9;
+    // kameran följer spetsens medelläge (0,6 s), glider ut till hela, kryper in i väntan, nära på svaret, helbild före hålet
+    const m = [0, .15, .3, .45, .6].map(d => PKT(bana(Math.max(T.rit[0], t - d)).spets)).reduce((a, p) => [a[0] + p[0] / 5, a[1] + p[1] / 5], [0, 0]);
+    const ut = del(T.vanta[0] - 1.6, T.vanta[0] + 0.1, t), nara = 1 - ut;
+    const z = lerp(1 + 0.18 * nara + 0.12 * del(T.vanta[0], SVAR, t) + 0.08 * del(SVAR, SVAR + 0.6, t), 1, del(8.1, 9.1, t));
+    const tx = Math.max(1920 - 1920 * z, Math.min(0, 960 - lerp(960, m[0], 0.65 * nara) * z)), ty = Math.max(1080 - 1080 * z, Math.min(0, 540 - lerp(555, m[1], 0.3 * nara) * z));
+    const skarm = p => { const q = PKT(p); return [tx + q[0] * z, ty + q[1] * z]; };
+    $('kamera').setAttribute('transform', `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${z.toFixed(4)})`);
+    $('flytt').setAttribute('scale', (2.5 / z).toFixed(3)); $('brus').setAttribute('seed', Math.floor(t * 6) % 50 + 1);
+    // loket: fylls inifrån, hoppar och gungar på hjulen, litet skutt på "blått", gasar på "Nu åker vi!"
+    const dy = -40 * bump(SVAR + 0.45, SVAR + 0.9, t) - 18 * bump(BLA, BLA + 0.35, t) - 3 * Math.abs(Math.sin((t - NU) * 9)) * del(NU, NU + 0.2, t) * (1 - del(8.85, 9.15, t)),
+      v = e > 0 ? 2.2 * Math.exp(-2 * e) * Math.sin(6.5 * e) : 0, L = lokLage(dy, v), [cx, cy] = LOK.mitt;
+    const mask = f <= 0 ? '' : f < 1 ? `<defs><mask id="fy" maskUnits="userSpaceOnUse" x="-500" y="-500" width="3200" height="3200"><circle cx="${cx}" cy="${cy}" r="${(1250 * Math.pow(sm(f), 1.2)).toFixed(1)}" fill="#fff" filter="url(#fyllkant)"/></mask></defs>` : '';
+    let puffar = ''; for (const t0 of [NU, NU + 0.3]) { const u = (t - t0) / 1.1; if (u > 0 && u < 1) { const o = 1 - del(0.45, 1, u) , r = 22 + 30 * sm(u * 1.4), x = LOK.x + 237 - 26 * u, y = LOK.y - 355 - 110 * sm(u); puffar += `<g opacity="${(o * (1 - del(8.85, 9.15, t))).toFixed(2)}" fill="#DDD5C3"><circle cx="${x + r * .7}" cy="${y + r * .25}" r="${r * .7}"/><circle cx="${x - r * .7}" cy="${y + r * .3}" r="${r * .6}"/><circle cx="${x}" cy="${y}" r="${r}"/></g>`; } }
+    $('bild').innerHTML = f > 0 ? `${puffar}<g transform="${L}">${mask}${lokBild(f < 1 ? 'mask="url(#fy)"' : '')}</g>` : '';
+    $('linje').innerHTML = f < 1 ? `<g transform="${L}" opacity="${linjeOpacitet(f).toFixed(3)}">${R.html}</g>` : '';
+    const kr = kritaFas(t, T, { start: skarm(R.start), spets: skarm(R.spets), slut: skarm(R.slut), vanta: [1600, 250] });
+    let h = gnistor(...skarm(LOK.mitt), 580, t - SVAR - 0.3);
+    if (kr && t > T.rit[0] && t < T.rit[1]) h += Array.from({ length: 8 }, (_, j) => { const b = Math.floor(t * 14) - j, age = t - b / 14, r = slump(b * 7.13), q = slump(b * 3.31 + 1.7), op = Math.max(0, 0.75 - age * 1.4), p = skarm(bana(Math.max(T.rit[0], b / 14)).spets);
+      return b / 14 < T.rit[0] || op <= 0 ? '' : `<circle cx="${(p[0] + (r - 0.5) * 30).toFixed(1)}" cy="${(p[1] + 6 + age * 60 + q * 8).toFixed(1)}" r="${(2 + 3 * q).toFixed(1)}" fill="${FARG}" opacity="${op.toFixed(2)}"/>`; }).join('');
+    if (kr) h += `<g filter="url(#kritskugga)">${kritaBild(kr.x, kr.y, kr)}</g>`;
+    $('ram').innerHTML = h;
+  };
+  // Malin: filer som inte är inspelade än hoppas över (../../rost.txt)
+  const rost = []; for (const [n, t] of [['titta-4', 0.2], ['nagot-langt-1', 2.0], ['ett-blatt-tag-1', SVAR + 0.05], ['nu-aker-vi-1', NU]]) if ((await fetch(`${ROST}${n}.m4a`, { method: 'HEAD' })).ok) rost.push({ fil: `${ROST.slice(1)}${n}.m4a`, t, vol: 2.5 });
+  window.LJUD = [{ t: 0, fil: E + 'skogsljud/skogsljud-1.m4a', vol: 5, langd: 9.2, fade: 0.1, fadeIn: 0.8, loop: true },
+    { t: T.rit[0], fil: E + 'krita-ritar/krita-ritar-1.m4a', vol: 1.6, langd: 2.4, fade: 0.5 }, { t: T.rit[0] + 1.9, fil: E + 'krita-ritar/krita-ritar-2.m4a', vol: 1.6, langd: T.rit[1] - T.rit[0] - 1.9, fadeIn: 0.5, fade: 0.4 },
+    { t: SVAR + 0.1, fil: E + 'pling/pling-1.m4a', vol: 1.2, langd: 1.5, fade: 0.4 }, ...rost];
+  await new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = LOK.f; });
+  window.seek(0); return true;
+})();
+</script></body></html>
