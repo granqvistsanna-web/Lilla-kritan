@@ -2360,8 +2360,9 @@
   "duration": 186.1,
   "rendered": "2026-12-01 15:45 (Slutfilm 1080p, feedback 1 december omgång 2)",
   "file": "avsnitt/012-bla-mopeden/film/avsnitt-012-final.mp4",
-  "status": "granska",
-  "name": "Blå sången"
+  "status": "klar",
+  "name": "Blå sången",
+  "approved": 1796137929571
  },
  "JP-short-01": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-01-1201-1020.mp4",
