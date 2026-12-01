@@ -2526,5 +2526,13 @@
   "file": "produktion/youtube/shorts/kaninen-pottan/kaninen-pottan-1-du-kissade.mp4",
   "status": "granska",
   "name": "Short 060: Du kissade i pottan"
+ },
+ "JP-short-060-2": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-060-2-1201-2358.mp4",
+  "duration": 32.9,
+  "rendered": "2026-12-01 23:58 (ny short)",
+  "file": "produktion/youtube/shorts/kaninen-pottan/kaninen-pottan-2-var-ar-toarullen.mp4",
+  "status": "granska",
+  "name": "Short 060: Var är toarullen?"
  }
 }
