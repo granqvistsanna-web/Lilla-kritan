@@ -1,5 +1,7 @@
 # Storyboard – Avsnitt 008 · Lila sången (utkast 2026-12-01)
 
+> Gäller tagning 2. Filmen är omtajmad till tagning 3 (2026-12-01), se `scener/sangen/film.js` och `plan-v2.md`.
+
 Genererad av `bygg.mjs` ur `rader.mjs`; ändra där. Sången: `../sang.m4a` (tagning 2, 2:34,0, 132 bpm). **Avsnittstid = sångtid + 14.5** (sångintro 7,3 s + ritandet 7,2 s). Sången klipps aldrig.
 
 Platser: **Vägen** (gul vägg) och **Ängen** (gula blommor). Discot är undantaget, och två korta överraskningsplatser: **inne i blomman** och **Lila himlen**. Figurer: hunden och fjärilen; kaninen och räven är gäster i discot.

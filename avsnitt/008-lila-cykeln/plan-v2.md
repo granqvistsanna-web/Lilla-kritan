@@ -1,5 +1,11 @@
 # 008 Lila sången – plan v2 (förslag 2026-11-30, inte godkänd)
 
+> **2026-12-01: tagning 3 används** (`sang.m4a`, 3:42, [rader.txt](rader.txt), Sanna: "use for lila song"). Klippen och tiderna står i `BILDER` i [scener/sangen/film.js](scener/sangen/film.js), slagen i `scener/slag.js`. Allt nedan om tagning 2 är historik, och storyboarden i `storyboard-v2/` är också tagning 2.
+>
+> Nytt i bilden: tre skutt i refräng 1 (ett per "Hurra!", lite större varje gång), närbild uppe i den lila himlen på tredje "himla fin färg" i refräng 2, studsa högt och lågt, bolleken + blomdansen + kurragömman i mellanspelet (1:34–1:52) före hjälmmissödet (1:52–2:00), dansen trampa–gunga–klappa–hopp med en dansare i taget nära i mellanspelet, frysningen på sista "Hurra!" är 1,1 s, och hemfärden 3:17–3:42 slutar hos kaninen och räven som vinkar.
+>
+> Över receptet: sången 3:42 (mål högst 3:20) och filmen ca 4:00 (mål högst 3:40), tre "himla fin färg" i rad i refräng 1 och 2, första refrängen 0:22 (mål 0:20), förspelet 6,8 s.
+
 **Sången (30/11): tagning 2 används tills vidare** (`sang.m4a`, 2:34, [rader.txt](rader.txt)). Bild för bild nedan är anpassad till den; texten under "Sången" är inte längre den som sjungs. Tidigare: tagning 1 är gjord ([rader-tagning1.txt](rader-tagning1.txt)), med texten nedan. Texten är kortad efter receptet från 30/11 i [suno-v2.md](suno-v2.md), där "Gunga" är bytt mot "Rulla" (Sanna 30/11: "gunga is hard for ai to say"). Det gäller den texten. I tagning 2 är dansen trampa, gunga, vinka.
 
 Ersätter planen i [README.md](README.md) om Sanna godkänner den. De gamla filerna (6 november) är orörda. Formen är [färgsång v2](../../format/fargsang-v2.md): Malin säger ritintrot, sången börjar efter "Nu cyklar vi!", inga figurrepliker, discot och sista refrängen med klistermärken.
@@ -208,4 +214,25 @@ Hjälmen (`hjalm-lila`) är också godkänd, med missödet: `cykelprov/cykelprov
 
 ## Introt och ritintrot (byggda 2026-12-01)
 
-Avsnittstid = sångtid + **15,2** (storyboarden har 14,5): sångintrot 7,3 s (`intro/`), ritandet 7,2 s (`scener/kritan-ritar`), sångens scen börjar på sångtid −0,7. Malin, tagning 1 (Sanna 12-01): `titta-6`, `nagot-som-vaxer-1`, `en-lila-blomma-1`. Ingen "Nu kör vi!". Hopfogning: `film/satt-ihop.sh`.
+Avsnittstid = sångtid + **10,6** (förspelet under ritandet): sångintrot 7,3 s (`intro/`), ritandet 9,7 s (Sanna 12-01: långsammare, 6,2 s ritande, utan "Något som växer") (`scener/kritan-ritar`), sångens scen börjar på sångtid 6,5. Malin, tagning 1 (Sanna 12-01): `titta-6`, `en-lila-blomma-1`. Ingen "Nu kör vi!". Hopfogning: `film/satt-ihop.sh`.
+
+## 2026-12-01: bollen, blomdansen och discoljuset (Sanna: "ball scene is a bit long and same, polish flowers dance, add disco lights, look at red song")
+- Bollen tar slut 5,5 s tidigare (sångtid 93,6 i stället för 99,1) i tre olika bilder: högt (hela ängen), lågt (nära marken), boing × 3 (marken, hunden får den på hjälmen, marken → kameran).
+- Blomdansen 93,6–109: fem tulpaner med ansikten i kod (`tulpanF` i kit.js), en per slag → marsch på stället → närbild där en är i otakt → en våg längs raden → bollen gömmer sig. Samma rad står kvar till refräng 3.
+- Discoljuset (`ljus` i sangen/film.js): väggen mörknar när kulan kommer ner, käglor, färgfläckar, kulans prickar och glimtar på slaget. Alltid bakom figurerna. På himlen (182,4) tonas väggljuset bort.
+
+## 2026-12-01: dansen, dansmärket och vinkningen (Sanna: "smoother dance like orange, dance helpers in upper corner, improve waving, don't shrink butterfly on nose as much")
+- Dansen följer 006 v2 (lk-figur 3c): tyngden på slaget, huvudet 0,22 och armar/svans/öron 0,4 slag efter, mjuka kurvor, byten 0,55 s.
+- Dansmärket uppe till höger: `scener/dansmarke.js` (013:s och 006:s), en liten hund hoppar och gungar.
+- Vinkningen: `vinkV` och `armHojd` i kit.js för alla tre (räven svängde genom sin gömzon), vänster arm, bort från svansen.
+- Fjärilen på nosen: 0,135 i stället för 0,085, följer huvudet.
+
+## 2026-12-01: Fia, sakerna på sina ord, cykeln i ritintrot (Sanna: "polish fia edges and a bit lighter head, no animals show on mention of words, draw cykel in intro instead of tulip")
+- Fia: släta urklipp (`premium/cut-slat/`) och ljusare huvud (`fia-body-ljus.png`, `ljust-huvud.py`); klistermärket har ansikte.
+- "En fjäril flyger förbi": hon flyger tvärs över bilden på orden och landar på styret (`FORBI`). Bollen rullar in på "boll", hjälmen nära på "hjälm". I uppräkningen (2:48) kommer den riktiga saken in med varje klistermärke (`saker`, `fiaDans`).
+- Ritintrot: cykeln (`scener/lager/cykel-hel.png`, `gor-cykel.mjs`), Malin "En cykel!" (`alfabet/abc-c/p-en-cykel`). Pappret öppnas i en cirkel runt cykeln (i stället för blomhålet), hjälmen poppar upp på styret.
+- Cykeln utan hund har hela ramen (sadeln på sitt rör), styrröret utan vit list.
+
+## 2026-12-01: 1:57, blomdansen och bollen (Sanna: "a bit jagged cuts for flowers and ball and fjäril goes away and moves suddenly")
+- 103,45–115,1 är en enda bild: samma kamera (`KAMANG`), hunden på ett ställe, bollen, blommorna och fjärilen (`FJ`) går vidare utan hopp. Hon är kvar hela vägen, och lyfter från hjälmen i s10b.
+- Släta kanter: `scener/lager/slata.py` → `tulpan-slat.png`, `boll-slat.png` (bara 008; originalen i rekvisita orörda). Styrrörets krage på cykeln slätad.

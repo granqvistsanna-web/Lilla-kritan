@@ -1,0 +1,8 @@
+// Cykeln hopsatt som kit.js cykel() ritar den stilla utan hund (pedalerna i fas 20): cykel-hel.png (1024) till ritintrot. Kör: node gor-cykel.mjs
+import { readFileSync } from 'node:fs'; import { join } from 'node:path'; import { homedir } from 'node:os';
+const { chromium } = await import(join(homedir(), '.claude/skills/launch-video/scripts/node_modules/playwright/index.mjs'));
+const C = new URL('../../../../assets/rekvisita/cykel-lila/cut/cykel-lila-a-', import.meta.url).pathname, im = d => `<image href="data:image/png;base64,${readFileSync(C + d + '.png', 'base64')}" width="1024" height="1024"/>`;
+const V = [433, 747], pe = a => { const x = V[0] + 44 * Math.cos(a), y = V[1] + 44 * Math.sin(a), l = (c, w) => `<line x1="${V[0]}" y1="${V[1]}" x2="${x}" y2="${y}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`; return l('#fff', 34) + l('#8f949a', 17) + `<rect x="${x - 40}" y="${y - 15}" width="80" height="30" rx="15" fill="#f2b13a" stroke="#fff" stroke-width="9" paint-order="stroke"/>`; }, f = 20 * Math.PI / 180;
+const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1024, height: 1024 } });
+await p.setContent(`<body style="margin:0"><svg width="1024" height="1024">${pe(f + Math.PI)}${im('hjul-bak')}${im('hjul-fram')}${im('styre-kort')}<clipPath id="ra"><path clip-rule="evenodd" d="M0 0H1024V1024H0Z M660 400H790V441H757L758 480L745 441H708L700 470L690 441H660Z"/></clipPath><g clip-path="url(#ra)">${im('ram-kort')}</g><clipPath id="st"><path d="M705 418H738L750 462H716Z"/></clipPath><g clip-path="url(#st)">${im('styre-kort')}</g>${pe(f)}</svg>`);
+await p.waitForTimeout(500); await p.screenshot({ path: new URL('cykel-hel.png', import.meta.url).pathname, omitBackground: true }); await b.close();

@@ -1,0 +1,54 @@
+# Sångens rader med tider, tagning 2 (sang.m4a, 2:34.0; original sang-tagning2.mp3 = "Lila_Lila_La_2026-11-30T222918 (1).mp3")
+Vald tills vidare (Sanna 2026-11-30: "use this for now"). Texten är tagningens egen, inte suno-v2.md.
+Sångtid ur whisper large-v3 i överlappande bitar, ca ±0,3 s; ≈ = osäker. 132 bpm, 4/4 (slag 0,4545 s). −15,3 LUFS, topp −1,1 dBFS. Sången klipps aldrig.
+
+0:00.0  Li-la, li-la, la! (x3: 0:00.0, 0:01.7, 0:03.5)
+0:05.2  Nu åker vi!
+0:07.5  Här kommer en cykel! (0:09.6 En cykel!)
+0:11.2  En liten lila cykel! (0:13.3 Lila!)
+0:13.9  På med hjälmen! (0:15.2 På med hjälmen!)
+0:16.6  Kom, nu cyklar vi! (0:17.9 Nu cyklar vi!)
+
+        Refräng 1
+0:19.7  Li-la, li-la, la! (0:22.0 Li-la, la!)
+0:23.3  Trampa, trampa!
+0:25.6  ≈ Trampa fort!
+0:27.2  Li-la, li-la, la! (0:29.1)
+0:30.9  Lila, lila, vilken himla fin färg!
+0:34.9  Hurra!
+
+0:36.0  Vad är lila? · 0:37.5 Titta där · 0:38.9 en liten blomma! (0:40.3 Lila blomma!)
+0:41.5  Vad är lila? · 0:42.9 En fjäril flyger!
+
+        Refräng 2
+0:45.4  Li-la, li-la, la!
+0:48.8  Trampa, trampa!
+0:50.8  Li-la, li-la, la! · 0:52.4 Fort, fort, fort!
+0:54.1  Li-la, li-la, la! (0:56.2)
+0:57.6  Lila, vilken himla fin färg!
+1:00.3  Hurra!
+
+1:01.8  Vad är lila? · 1:03.9 Titta där! · 1:04.6 En boll som studsar!
+1:06.7  Studsa, studsa! (1:08.0) · 1:08.9 Boing, boing!
+1:09.9  Vad mer är lila? · 1:11.5 Kan du se?
+1:13.8  Titta noga! · 1:15.1 En, två, tre!
+1:16.8  [instrumentalt till 1:27.5, 10,7 s]
+1:27.5  Hjälmen! Lila hjälm!
+1:29.6  Vad har du på huvudet? · 1:31.8 En lila hjälm!
+1:33.4  På med hjälmen! · 1:35.5 Nu … 1:37.1 åker vi igen!
+
+        Refräng 3 (kort)
+1:40.5  Li-la, li-la, la!
+1:43.4  Trampa, trampa! (1:44.5)
+1:45.4  Li-la, li-la, la! · 1:47.0 Fort, fort, fort!
+
+1:48.4  ≈ Dansa vi! (1:49.8 Dansa!)
+1:50.6  Trampa, trampa! · 1:52.7 Gunga, gunga! · 1:53.5 Vinka, vinka! · 1:54.7 En gång till!
+1:56.0  [instrumentalt till 1:59.5, 3,5 s]
+1:59.5  Trampa, trampa! · 2:01.7 Gunga, gunga! · 2:03.6 Vinka, vinka! · 2:05.3 Och så ett litet hopp, hopp!
+2:07.1  Li-la, li-la, la! · 2:08.9 Lila blomma! (x2) · 2:10.7 Lila fjäril! (x2) · 2:12.7 Lila boll! · 2:13.5 ≈ Lila hjälm!
+2:15.4  Li-la, li-la, la!
+2:18.0  Lila, vilken himla fin färg! · 2:21.3 Min superduperfavoritfärg!
+2:24.1  Hurra! (nästan tyst i bandet, 0,5 s)
+2:25.7  Li-la, li-la, la! · 2:28.0 Cykla hem, cykla hem!
+2:29.3  Hej då! (2:30.7 · 2:31.6 Hej då!)   tyst från 2:32.8, slut 2:34.0
