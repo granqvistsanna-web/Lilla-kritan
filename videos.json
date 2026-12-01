@@ -2354,5 +2354,13 @@
   "file": "produktion/youtube/mix/mix-7/mix-7.mp4",
   "status": "granska",
   "name": "Mix 7: vår och sommar"
+ },
+ "012": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/012-1201-0836.mp4",
+  "duration": 176.0,
+  "rendered": "2026-12-01 08:36 (förhandsvisning, nya sången Blåa tåget)",
+  "file": "avsnitt/012-bla-mopeden/film/avsnitt-012-forhandsvisning.mp4",
+  "status": "granska",
+  "name": "Blå sången"
  }
 }
