@@ -15692,9 +15692,10 @@
   "sec": 15,
   "tags": [],
   "note": "dont make camera follow crayon, just still",
-  "fixed": false,
+  "fixed": true,
   "at": 1796134935894,
-  "render": "2026-12-01 15:17 (Slutfilm 1080p, feedback 1 december)"
+  "render": "2026-12-01 15:17 (Slutfilm 1080p, feedback 1 december)",
+  "fixedAt": 1796136355549
  },
  "ir679890xhmx4sdmk8": {
   "ep": "012",
@@ -15702,9 +15703,10 @@
   "sec": 29,
   "tags": [],
   "note": "polish going in train",
-  "fixed": false,
+  "fixed": true,
   "at": 1796134956919,
-  "render": "2026-12-01 15:17 (Slutfilm 1080p, feedback 1 december)"
+  "render": "2026-12-01 15:17 (Slutfilm 1080p, feedback 1 december)",
+  "fixedAt": 1796136355549
  },
  "peb4a1oat4mx4sxzvk": {
   "ep": "012",
@@ -15712,8 +15714,9 @@
   "sec": 55,
   "tags": [],
   "note": "remove this transition",
-  "fixed": false,
+  "fixed": true,
   "at": 1796135907295,
-  "render": "2026-12-01 15:17 (Slutfilm 1080p, feedback 1 december)"
+  "render": "2026-12-01 15:17 (Slutfilm 1080p, feedback 1 december)",
+  "fixedAt": 1796136355549
  }
 }
