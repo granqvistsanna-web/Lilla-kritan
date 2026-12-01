@@ -2486,5 +2486,13 @@
   "file": "produktion/youtube/shorts/raven-tander/raven-tander-2-borsta-ett-tva-tre.mp4",
   "status": "granska",
   "name": "Short 055: Borsta, ett, två, tre"
+ },
+ "JP-short-057-1": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-057-1-1201-2358.mp4",
+  "duration": 36.2,
+  "rendered": "2026-12-01 23:58 (ny short)",
+  "file": "produktion/youtube/shorts/katten-hander/katten-hander-1-skumskagg.mp4",
+  "status": "granska",
+  "name": "Short 057: Ett skumskägg"
  }
 }
