@@ -1,0 +1,10 @@
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><title>Miniatyr 012 – hjältebilden</title><style>html,body{margin:0;background:#000;overflow:hidden}svg{display:block;width:100vw;height:100vh}</style></head><body>
+<!-- Hjältebilden till 012:s miniatyr, utan text: räven jublar i blåa tåget, nära. I scener/: node render.mjs ../thumbnail/hjalte 0 -->
+<svg viewBox="0 0 1920 1080"><defs></defs><g id="kamera"><g id="platta"></g><g id="bakom" filter="url(#boil)"></g><g id="spar" filter="url(#boil)"></g><g id="rok" filter="url(#boil)"></g><g id="tag" filter="url(#boil)"></g><g id="fram" filter="url(#boil)"></g><g id="fore" filter="url(#boil)"></g></g><g id="over"></g><g id="svep"></g><g id="hal"></g></svg>
+<script src="/verktyg/blinka.js"></script><script src="/verktyg/kant.js"></script><script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script><script src="/avsnitt/043-grisen-matar-faglarna/fagel.js"></script><script src="../../scener/varld.js"></script><script src="../../scener/papper.js"></script><script src="../../scener/kritsvep.js"></script><script src="../../scener/ralsen/scen.js"></script><script>
+// poseras i tågscenen (s = 8, sångtid ca 10,6): bara loket, ingen rök, ansiktet kring x 1260 av 1920
+const klar = window.ready;
+window.ready = klar.then(() => { const spela = window.seek;
+  SPEL['03a'] = (s, x) => { rav(s, R('jatteglad', 'skrattar', 1), { armar: [100, 100], lyft: -22, strack: 0.02, luta: -3 }, liv(s, 0)); $('rok').innerHTML = ''; tag.v[1].g.style.display = 'none'; kamera(2.75, x + 122, 645); for (const e of $('kamera').children) e.removeAttribute('filter'); };
+  window.DURATION = 1; window.seek = () => spela(10.6); window.seek(0); return true; });
+</script></body></html>
