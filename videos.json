@@ -2402,5 +2402,13 @@
   "file": "produktion/youtube/shorts/jul-luckor/lucka-08-snogubbens-nasa.mp4",
   "status": "granska",
   "name": "Short lucka 8: Snögubbens näsa"
+ },
+ "JP-short-12": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-12-1201-1021.mp4",
+  "duration": 28.8,
+  "rendered": "2026-12-01 10:21 (Med julkalenderintro (2–3 s): Idag öppnar vi lucka 12!)",
+  "file": "produktion/youtube/shorts/jul-luckor/lucka-12-tittut-grisen.mp4",
+  "status": "granska",
+  "name": "Short lucka 12: Tittut grisen"
  }
 }
