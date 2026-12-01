@@ -2502,5 +2502,13 @@
   "file": "produktion/youtube/shorts/katten-hander/katten-hander-2-bla-flacken.mp4",
   "status": "granska",
   "name": "Short 057: Var är den blå fläcken?"
+ },
+ "JP-short-059-1": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-059-1-1201-2358.mp4",
+  "duration": 30.8,
+  "rendered": "2026-12-01 23:58 (ny short)",
+  "file": "produktion/youtube/shorts/raven-blabar/raven-blabar-1-korgen-och-bla-tunga.mp4",
+  "status": "granska",
+  "name": "Short 059: Korgen och den blå tungan"
  }
 }
