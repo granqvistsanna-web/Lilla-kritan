@@ -2542,5 +2542,13 @@
   "file": "produktion/youtube/shorts/lila/lila-1-vad-ar-lila.mp4",
   "status": "granska",
   "name": "Short Lila sången: Vad är lila?"
+ },
+ "JP-short-008-2": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-008-2-1201-2359.mp4",
+  "duration": 27.8,
+  "rendered": "2026-12-01 23:59 (ny short)",
+  "file": "produktion/youtube/shorts/lila/lila-2-nu-dansar-vi.mp4",
+  "status": "granska",
+  "name": "Short Lila sången: Nu dansar vi"
  }
 }
