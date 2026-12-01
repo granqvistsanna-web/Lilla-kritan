@@ -1,0 +1,24 @@
+1
+00:00:00,150 --> 00:00:02,606
+Idag öppnar vi lucka tolv!
+
+2
+00:00:03,587 --> 00:00:04,987
+Hej, grisen!
+
+3
+00:00:05,587 --> 00:00:08,187
+Ska vi leka tittut i snön?
+
+4
+00:00:16,117 --> 00:00:19,317
+Borta! … Bakom pepparkakshuset?
+
+5
+00:00:22,687 --> 00:00:23,757
+Tittut!
+
+6
+00:00:23,807 --> 00:00:26,207
+Där är du! Bakom pepparkakshuset!
+

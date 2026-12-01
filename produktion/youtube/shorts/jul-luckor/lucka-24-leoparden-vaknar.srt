@@ -1,0 +1,36 @@
+1
+00:00:00,150 --> 00:00:03,011
+Idag öppnar vi lucka tjugofyra!
+
+2
+00:00:03,467 --> 00:00:06,046
+Vakna, leoparden! Vakna!
+
+3
+00:00:08,547 --> 00:00:11,997
+Oj då. Leoparden vill visst sova lite till.
+
+4
+00:00:13,397 --> 00:00:15,406
+Hm … vad gör vi nu?
+
+5
+00:00:16,207 --> 00:00:18,634
+Titta! Kritan ritar något.
+
+6
+00:00:21,737 --> 00:00:24,280
+En väckarklocka!
+
+7
+00:00:25,177 --> 00:00:26,693
+Ring, ring!
+
+8
+00:00:29,397 --> 00:00:31,880
+Nu vaknar leoparden!
+
+9
+00:00:33,277 --> 00:00:36,567
+Hej, leoparden! Hej, hej! God morgon!
+

@@ -1,0 +1,24 @@
+1
+00:00:00,150 --> 00:00:02,637
+Idag öppnar vi lucka sex!
+
+2
+00:00:03,120 --> 00:00:07,593
+Oj, ett paket är kvar. Katten vet inte var.
+
+3
+00:00:10,390 --> 00:00:14,388
+Kan du hjälpa katten? Kan du se var paketet är?
+
+4
+00:00:20,290 --> 00:00:23,753
+Ja, där! Ja, bakom katten!
+
+5
+00:00:27,050 --> 00:00:30,961
+Gräv, gräv … ett paket!
+
+6
+00:00:33,560 --> 00:00:35,752
+Oj, så många paket!
+

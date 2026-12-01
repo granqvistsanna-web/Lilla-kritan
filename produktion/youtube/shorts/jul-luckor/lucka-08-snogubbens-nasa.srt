@@ -1,0 +1,28 @@
+1
+00:00:00,150 --> 00:00:02,302
+Idag öppnar vi lucka åtta!
+
+2
+00:00:02,727 --> 00:00:04,871
+Titta! Kritan ritar något.
+
+3
+00:00:12,367 --> 00:00:14,807
+En morot! Varsågod, katten.
+
+4
+00:00:17,007 --> 00:00:18,687
+Tack för moroten, kritan!
+
+5
+00:00:22,687 --> 00:00:25,176
+Oj! Inte på magen!
+
+6
+00:00:27,777 --> 00:00:29,362
+Hopp! Upp på näsan.
+
+7
+00:00:31,657 --> 00:00:34,611
+Nu har snögubben en näsa. Den ser glad ut!
+

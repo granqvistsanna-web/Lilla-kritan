@@ -19,7 +19,12 @@ const flagga = n => { const i = args.indexOf(n); return i < 0 ? undefined : args
 const fran = +(flagga('--fran') ?? 0), till = +(flagga('--till') ?? 0), ut = (u => u && resolve(u))(flagga('--ut'));
 // --fast 'a-b:x,…': fönstrets mitt låst till x (scenens 1920-bredd) mellan a och b (scentid), för bilder utan figur där motivet inte står i mitten
 const FIGUR = flagga('--figur') ?? '.kropp';   // väljare för figurerna (016 har ingen .kropp: 'g[filter*=boil]>.kamera>g')
-const FAST = (flagga('--fast') ?? '').split(',').filter(Boolean).map(d => d.split(/[-:]/).map(Number));
+// --kam 'a-b:z,X,Y[>z2,X2,Y2];…': egen stående kamera (scentid, hårda klipp mellan raderna): zoom z med världens punkt X, Y mitt i fönstret, med >
+// glider den mjukt dit under raden. Fönstret är 608/z brett i världen. Under zoom 1 ligger plattans botten kvar och himlen speglas uppåt (bara plattor med tom himmel).
+const KAM = (flagga('--kam') ?? '').split(';').map(d => d.trim()).filter(Boolean).map(d => { const [tid, v] = d.split(':'), [a, b] = tid.split('-').map(Number), [f, t] = v.split('>').map(k => k.split(',').map(Number)); return { a, b, f, t: t ?? f }; });
+const SIDA = flagga('--sida') ?? '';   // tillägg i adressen, t.ex. '?staende' (scener med egen stående kamera)
+const REV = flagga('--rev');   // <commit>: sidans .html och .js ur den commiten (en scen som ändrats efter att filmen publicerades), bilder och ljud som de är nu
+const FAST = (flagga('--fast') ?? '').split(',').filter(Boolean).map(d => [...d.replace('!', '').split(/[-:]/).map(Number), d.endsWith('!')]);   // x!: klipp dit (ingen glidning)
 // --motiv 'a-b:X,…': mellan a och b (scentid) ska punkten X (världens x i #kamera, t.ex. det kritan ritar) synas; figuren tas med när båda ryms
 const MOTIV = (flagga('--motiv') ?? '').split(',').filter(Boolean).map(d => d.split(/[-:]/).map(Number));
 const skanna = args.includes('--skanna') && !!args.splice(args.indexOf('--skanna'), 1);   // skriv ut tider (scenens) utan figur, 4 per s
@@ -28,14 +33,14 @@ const FPS = 30, B = 1080 * 1080 / 1920, DSF = 1920 / 1080;   // fönstret är 60
 
 const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const server = createServer(async (req, res) => {
-  try { const fil = join(ROT, decodeURIComponent(new URL(req.url, 'http://x').pathname)), data = await readFile(fil);
+  try { const fil = join(ROT, decodeURIComponent(new URL(req.url, 'http://x').pathname)), data = REV && /\.(html|js|json)$/.test(fil) ? execFileSync('git', ['-C', ROT, 'show', `${REV}:${relative(ROT, fil)}`], { maxBuffer: 1e9 }) : await readFile(fil);
     res.writeHead(200, { 'Content-Type': TYP[extname(fil)] || 'application/octet-stream' }); res.end(data); }
   catch { res.writeHead(404); res.end(); }
 }).listen(0);
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: DSF });
 p.on('pageerror', e => console.error('sidfel:', e.message));
-await p.goto(`http://localhost:${server.address().port}/${relative(ROT, dir)}/index.html`, { waitUntil: 'networkidle' });
+await p.goto(`http://localhost:${server.address().port}/${relative(ROT, dir)}/index.html${SIDA}`, { waitUntil: 'networkidle' });
 await p.waitForFunction(() => window.ready);
 await p.evaluate(() => window.ready);
 
@@ -61,9 +66,16 @@ const mal = (X = null) => p.evaluate(([B, FIGUR, X]) => {
 let x = null;
 const ruta = async t => {
   await p.evaluate(t => window.seek(t), t);
-  const fast = FAST.find(([a, b]) => t >= a && t < b), mot = MOTIV.find(([a, b]) => t >= a && t < b);
+  const k = KAM.find(k => t >= k.a && t < k.b);
+  if (k) await p.evaluate(([z, X, Y]) => {
+    const kam = document.getElementById('kamera'), ty = z < 1 ? 1080 - 1080 * z : Math.max(1080 - 1080 * z, Math.min(0, 540 - Y * z));
+    kam.setAttribute('transform', `translate(${960 - X * z} ${ty}) scale(${z})`);
+    document.querySelector('#boil feDisplacementMap')?.setAttribute('scale', 2.5 / z * 0.5625);   // 2,5 px i den färdiga 1080-bilden (DSF 1,78)
+    const pl = document.querySelector('#platta image'); if (z < 1 && pl) { const s = pl.cloneNode(); s.setAttribute('transform', 'scale(1 -1)'); pl.before(s); }
+  }, k.f.map((v, i) => { const u = (t - k.a) / (k.b - k.a); return v + (k.t[i] - v) * u * u * (3 - 2 * u); }));
+  const fast = k ? [0, 0, 960] : FAST.find(([a, b]) => t >= a && t < b), mot = MOTIV.find(([a, b]) => t >= a && t < b);
   const m = fast ? fast[2] : (await mal(mot ? mot[2] : null)) ?? 960;
-  if (x == null || Math.abs(m - x) > 250) x = m;          // klipp
+  if (x == null || fast?.[3] || Math.abs(m - x) > 250) x = m;          // klipp
   else if (Math.abs(m - x) > 30) x += (m - x) * 0.08;     // glid efter, men stå still för andning och kok
   const x0 = Math.max(0, Math.min(1920 - B, x - B / 2));
   return p.screenshot({ type: 'jpeg', quality: 92, clip: { x: x0, y: 0, width: B, height: 1080 } });

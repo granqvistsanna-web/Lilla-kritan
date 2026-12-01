@@ -20,7 +20,9 @@ const N = +(Q.get('lucka') || 24), INNE = Q.get('inne') || '/produktion/youtube/
 const SIST = INNE.replace(/forst\.png$/, 'sist.png'), DEL = Q.get('del') === 'slut' ? 'slut' : 'intro';   // ?del=slut: stängningen (outro)
 // ?slut= som lucka.js slut: 'vi-ses-i-morgon' (vanliga luckor), 'vi-ses-snart' (julafton), 'alla-luckor' (lucka 24, standard där)
 const SLUTTYP = Q.get('slut') || (N === 24 ? 'alla-luckor' : 'vi-ses-i-morgon'), ALLA = SLUTTYP === 'alla-luckor';
-const W = SNABB ? 960 : 1920, H = SNABB ? 540 : 1080;
+// ?short: stående intro till julkalenderns shorts (1080×1920, ca 2,5 s): dagens lucka lyser redan, "Idag öppnar vi lucka N!", luckan öppnas in i shorten
+const SHORT = Q.has('short');
+const W = SHORT ? 1080 : SNABB ? 960 : 1920, H = SHORT ? 1920 : SNABB ? 540 : 1080;
 const $ = id => document.getElementById(id);
 const kl = (a, b, x) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
 const mjuk = k => { k = kl(0, 1, k); return k * k * (3 - 2 * k); };
@@ -54,6 +56,7 @@ async function tider() {
   // vanliga luckor (lucka.js slut utan alla-luckor): luckan stängs, kameran backar, kaninen vinkar från UT[0], "Vi ses i morgon!" vid
   // STANG[0] + 0,5, slut 2,4 s efter T0. Ingen lucka öppnas igen och inga "Hurra!".
   if (!ALLA) { IGEN = [1e9, 1e9 + 1]; RA = [1e9, 1e9, 1e9]; VINKUT = UT[0]; SLUT = T0 + 2.4; }
+  if (SHORT) { const d = await langd(`${ROST}/lucka-${N}.m4a`, 1.8); VINK = -9; LATE = FRAGA = -5; PEK = -0.5; Z0 = 0.9; OPP1 = 0.15 + d + 0.35; OPP0 = OPP1 - 0.8; OPPEN = Math.ceil(OPP1 * 30) / 30; }
   if (DEL === 'slut') OFFSET = Math.round(T0 * 30) / 30;
 }
 
@@ -605,7 +608,11 @@ function kamera(t) {
   const C = [B[0].clone().lerp(new THREE.Vector3(r.cx, r.cy + 0.25, 2.6), 0.1), B[1].clone().lerp(dorr, 0.15)];
   const D = [dorr.clone().add(new THREE.Vector3(0, 0, fyll)), dorr], P = [dorr.clone().add(new THREE.Vector3(0, 0.02, fyll * 2.1)), dorr];
   let p, m;
-  if (t >= T0) {   // stängningen: backar från öppningen medan dörren stängs (så att den inte slår mot kameran), ut till helbild, sedan en lugn knuff in
+  if (SHORT) {   // stående: börjar med luckorna runt dagens i bild, sedan in i öppningen som vanligt
+    const ryms = 0.58 - r.w / 2, sx = kl(r.cx - ryms, r.cx + ryms, lerp(0.45, r.cx, 0.6)), S0 = [new THREE.Vector3(sx + 0.35, 0.95, 4.4), new THREE.Vector3(sx, 0.75, 0)], k = lugn(fas([0, OPP0], t));
+    if (t < OPP0) { p = S0[0].clone().lerp(P[0], k); m = S0[1].clone().lerp(dorr, Math.min(1, 1 - (1 - fas([0, OPP0], t)) ** 2)); }
+    else { p = P[0].clone().lerp(D[0], lugn(fas([OPP0, OPP1], t))); m = dorr; }
+  } else if (t >= T0) {   // stängningen: backar från öppningen medan dörren stängs (så att den inte slår mot kameran), ut till helbild, sedan en lugn knuff in
     const Eu = [new THREE.Vector3(0.68, 0.95, 3.7), new THREE.Vector3(0.48, 0.68, 0)], F = [new THREE.Vector3(0.58, 0.92, 3.45), new THREE.Vector3(0.46, 0.67, 0)];   // 0,15 åt höger: kaninen står längre ut
     if (t < UT[1]) { const k = lugn(fas([T0, UT[1]], t)); p = D[0].clone().lerp(Eu[0], k); m = D[1].clone().lerp(Eu[1], mjuk(fas([T0 + 0.3, UT[1]], t))); }
     else { const k = lugn(fas([UT[1], SLUT], t)); p = Eu[0].clone().lerp(F[0], k); m = Eu[1].clone().lerp(F[1], k); }
@@ -662,7 +669,7 @@ async function seek(t) {
   kort.rotation.y = Math.atan2(cam.position.x - KANEL.x, cam.position.z - KANEL.z); kort.updateMatrixWorld();
   const d = new THREE.Vector3().subVectors(KANEL, cam.position).dot(cam.getWorldDirection(new THREE.Vector3())) || 3;
   const s = 540 / (d * Math.tan(cam.fov * Math.PI / 360)) * ENHET;
-  kanel(t); dagens(t); ikonGlod(t); naraFlingor(t);
+  kanel(t); dagens(t); ikonGlod(t); if (!SHORT) naraFlingor(t);
   $('brus').setAttribute('seed', Math.floor(t * 6) % 50 + 1);
   $('boilStyrka').setAttribute('scale', (2.5 / s).toFixed(2));   // line boil 2,5 px i bild
   const ru = 3 / s;
@@ -672,7 +679,7 @@ async function seek(t) {
   const hoger = new THREE.Vector3(Math.cos(kort.rotation.y), 0, -Math.sin(kort.rotation.y));
   KU.uSol.value.set(SOLRIKT.dot(hoger), SOLRIKT.y * 0.45).normalize();
   KU.uSida.value = 1.5; KU.uKant.value = 0.45; KU.uVit.value = 7 + ru + 2.5 / s; KU.uBand.value = 3 / s; KU.uSteg.value = (KU.uVit.value + KU.uBand.value) / 16;
-  if (kort.visible = t < OPP1 - 0.3 || t > T0 + 0.35) {   // Kanel syns inte när kameran är inne vid luckan: hoppa över SVG-ritningen
+  if (kort.visible = SHORT ? false : t < OPP1 - 0.3 || t > T0 + 0.35) {   // Kanel syns inte när kameran är inne vid luckan: hoppa över SVG-ritningen
     const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString($('kort'))], { type: 'image/svg+xml' }));
     stillBild.src = url; await stillBild.decode(); URL.revokeObjectURL(url);
     kortCtx.clearRect(0, 0, VB.w, VB.h); kortCtx.drawImage(stillBild, 0, 0, VB.w, VB.h); kortTex.needsUpdate = true; }
@@ -697,6 +704,8 @@ window.ready = (async () => {
     { t: Z0 + 0.4, fil: `${ROST}/nu-oppnar-vi.m4a`, vol: 2.5 }, { t: Z0, fil: S + 'swoosh/swoosh-1.m4a', vol: 1.5 }, { t: OPP0 + 0.1, fil: S + 'ding/ding-1.m4a', vol: 1.3 },
     { t: Z0, fil: 'assets/ljud/musik/jul/jul-oppning.m4a', vol: 0.7 }, ...window.LJUD_NYA];
   const M = 'assets/ljud/musik/jul/';
+  if (SHORT) window.LJUD = [{ t: 0.15, fil: `${ROST}/lucka-${N}.m4a`, vol: 2.5 }, { t: 0.02, fil: S + 'tindra/tindra-4.m4a', vol: 0.9 },
+    { t: OPP0 + 0.1, fil: S + 'ding/ding-1.m4a', vol: 1.3 }, { t: OPP0 + 0.05, fil: S + 'glitter/glitter-1.m4a', vol: 0.8 }];
   window.LJUD_SLUT = ALLA ? [{ t: RA[2] - 0.15, fil: S + 'tindra/tindra-3.m4a', vol: 0.9 }, { t: RA[0] + 0.2, fil: S + 'glimt/glimt-1.m4a', vol: 0.7 }] : [];   // glimt: ikonerna tänds en i taget   // nytt: tindra när guldramen lyser på "Hurra!"
   if (DEL === 'slut' && !ALLA) window.LJUD = [{ t: STANG[0], fil: S + 'swoosh/swoosh-1.m4a', vol: 1.4 },
     { t: STANG[0], fil: M + (SLUTTYP === 'vi-ses-i-morgon' ? 'jul-avslut.m4a' : 'jul-julafton.m4a'), vol: 0.7 },

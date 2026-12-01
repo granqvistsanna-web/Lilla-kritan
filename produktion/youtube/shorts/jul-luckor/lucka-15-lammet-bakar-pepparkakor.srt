@@ -1,0 +1,32 @@
+1
+00:00:00,150 --> 00:00:02,728
+Idag öppnar vi lucka femton!
+
+2
+00:00:03,180 --> 00:00:04,950
+Vilken form ska du börja med?
+
+3
+00:00:09,050 --> 00:00:11,553
+Stjärnan? Ja, vad fint!
+
+4
+00:00:12,650 --> 00:00:14,822
+Tryck, tryck … en stjärna!
+
+5
+00:00:16,920 --> 00:00:18,756
+Så. Och på plåten!
+
+6
+00:00:19,860 --> 00:00:22,881
+Och en till … och en till. Fint!
+
+7
+00:00:24,580 --> 00:00:26,841
+Tryck, tryck … ett hjärta!
+
+8
+00:00:28,940 --> 00:00:30,069
+Oj, vad fin!
+

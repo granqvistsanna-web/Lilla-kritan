@@ -1,0 +1,28 @@
+1
+00:00:00,150 --> 00:00:02,235
+Idag öppnar vi lucka sju!
+
+2
+00:00:02,620 --> 00:00:06,473
+Oj, mjölken! Hunden vet inte var.
+
+3
+00:00:08,470 --> 00:00:12,317
+Kan du hjälpa hunden? Kan du se var mjölken är?
+
+4
+00:00:17,620 --> 00:00:19,200
+Ja, där!
+
+5
+00:00:23,000 --> 00:00:26,336
+Oj! Oj, oj, oj!
+
+6
+00:00:27,940 --> 00:00:31,172
+Plask! Mjölken skvätte ut.
+
+7
+00:00:33,870 --> 00:00:36,122
+Det gör ingenting. Det kan hända.
+

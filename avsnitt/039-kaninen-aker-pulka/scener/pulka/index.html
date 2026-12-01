@@ -99,8 +99,11 @@ let L, G;                                           // riggen och kaninens grupp
 const iFig = ([x, fot], [px, py], s = GS) => [x + (px - 512) * s, fot + (py - L.FOTTER) * s];
 
 // --- Kameran: zoom 1 = hela plattan; visar aldrig utanför bakgrunden -------------------------------------------------------
-function kamera(zoom = 1, cx = 960, cy = 540) {
-  const tx = Math.max(1920 - 1920 * zoom, Math.min(0, 960 - cx * zoom)), ty = Math.max(1080 - 1080 * zoom, Math.min(0, 540 - cy * zoom));
+// ?staende: backens rader (33–38) för julkalenderns Short. 9:16-fönstret (608 px) står mitt i skärmen (render-staende.mjs --fast), så kameran får gå
+// fritt i sidled och zooma ut under 1 (plattans himmel speglas uppåt). Utan ?staende är scenen oförändrad.
+const STAENDE = new URLSearchParams(location.search).has('staende');
+function kamera(zoom = 1, cx = 960, cy = 540, fri = false) {
+  const tx = fri ? 960 - cx * zoom : Math.max(1920 - 1920 * zoom, Math.min(0, 960 - cx * zoom)), ty = zoom < 1 ? 1080 - 1080 * zoom : Math.max(1080 - 1080 * zoom, Math.min(0, 540 - cy * zoom));
   $('kamera').setAttribute('transform', `translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${zoom})`);
   $('brus').nextElementSibling.setAttribute('scale', (2.5 / zoom).toFixed(2));   // line boil 2,5 px i bild (CLAUDE.md)
 }
@@ -121,7 +124,7 @@ const korg = () => lagg('korgL', `<ellipse cx="${KORG.x + 106}" cy="${GOLV + 6}"
   + bild(KORG.fil, KORG.w, KORG.h, `translate(${KORG.x - 118 * KORG.s} ${KORG_Y}) scale(${KORG.s})`));
 // Backen: bakgrunder/pulkabacken.md (tagning 3, vald av Sanna 2026-11-17): krönet till vänster,
 // pulkan åker framåt (åt höger) nedför, plan snö från x 1240, staketet från x 1600.
-const backe = () => { $('platta').innerHTML = `<image href="${SB}plattor/pulkabacken-ny.jpg" width="1920" height="1080"/>`; };
+const backe = () => { const b = `<image href="${SB}plattor/pulkabacken-ny.jpg" width="1920" height="1080"`; $('platta').innerHTML = `${STAENDE ? b + ' transform="scale(1 -1)"/>' : ''}${b}/>`; };
 const BACKE = [[1240, 817], [841, 826], [615, 536], [240, 499]];   // backens kant (uppmätt, max 9 px fel), u 0 = foten, 1 = krönet
 const pBacke = u => { const v = 1 - u, [a, b, c, d] = BACKE;
   return [0, 1].map(k => v * v * v * a[k] + 3 * v * v * u * b[k] + 3 * v * u * u * c[k] + u * u * u * d[k]); };
@@ -493,7 +496,7 @@ function puffDriva(age) { if (age < 0 || age > 1.2) return; const u = age / 1.2,
 function sno(t) {
   const flingor = (n, frö, r0, r1, v0, v1, svaj, op, kx) => { let h = '';
     for (let i = 0; i < n; i++) { const a = slump(i * 1.37 + frö), b = slump(i * 2.71 + 3 + frö), r = r0 + (r1 - r0) * slump(i * 5.3 + frö), v = v0 + (v1 - v0) * a;
-      const y = ((b * 1240 + t * v) % 1240) - 80, x = ((a * 2100 + t * v * 0.18 + svaj * Math.sin(t * (0.5 + 0.4 * b) + i)) % 2100 + 2100) % 2100 - 90 + KAM[1] * kx;
+      const y = STAENDE ? ((b * 1420 + t * v) % 1420) - 260 : ((b * 1240 + t * v) % 1240) - 80, x = ((a * 2100 + t * v * 0.18 + svaj * Math.sin(t * (0.5 + 0.4 * b) + i)) % 2100 + 2100) % 2100 - 90 + KAM[1] * kx;
       h += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#fff" opacity="${(op * (0.7 + 0.3 * b)).toFixed(2)}"/>`; }
     return h; };
   lagg('bak', `<g>${flingor(110, 0, 2.5, 4.5, 18, 32, 14, 0.75, 0)}</g>`);
@@ -535,8 +538,8 @@ const DORR_X = 318;                                 // dörröppningens mitt
 function siffror(T, tl, ut = 0) {
   if (ut >= 1) return; let h = '';
   [['1', '#E5533D', -8], ['2', '#F2B632', 4], ['3', '#4FA44F', -4]].forEach(([n, farg, v], i) => { const a = tl - T[i]; if (a < 0) return;
-    const sc = (a < 0.22 ? 1.18 * mjuk(a / 0.22) : 1 + 0.18 * Math.exp(-(a - 0.22) * 6) * Math.cos((a - 0.22) * 16)) * (1 - mjuk(ut));
-    h += `<g transform="translate(${1170 + 250 * i} ${f1(300 + 10 * Math.sin(TT * 2 + i * 1.7))}) rotate(${v}) scale(${sc.toFixed(3)})"><text y="66" text-anchor="middle"
+    const sc = (a < 0.22 ? 1.18 * mjuk(a / 0.22) : 1 + 0.18 * Math.exp(-(a - 0.22) * 6) * Math.cos((a - 0.22) * 16)) * (1 - mjuk(ut)) * (STAENDE ? 0.82 : 1);
+    h += `<g transform="translate(${STAENDE ? 790 + 170 * i : 1170 + 250 * i} ${f1((STAENDE ? 115 : 300) + 10 * Math.sin(TT * 2 + i * 1.7))}) rotate(${v}) scale(${sc.toFixed(3)})"><text y="66" text-anchor="middle"
       font-family="Fredoka, 'Arial Rounded MT Bold', sans-serif" font-weight="700" font-size="200" fill="${farg}" stroke="#fff" stroke-width="18" stroke-linejoin="round" paint-order="stroke">${n}</text></g>`; });
   lagg('ram', `<g filter="url(#boil)">${h}</g>`);
 }
@@ -824,13 +827,24 @@ function luftVantarG(k, fyll, gung = 0, utan = -1) {
   if (fyll < 1) { if (k1 > 0 && k1 < 1) spets = P0[0]; else if (k1 >= 1 && (u < 1 || k2 <= 0)) { spets = lyftGlid(pt(0, 1), pt(1, 0), u); lyft = true; } else if (k2 > 0 && k2 < 1) spets = P0[1]; }
   return { spets, lyft, start: pt(0, 0), slut: pt(1, 1) };
 }
+// stående: kaninen undrar (33 och början av 34a), pulkan ritas (hela pulkan i bild), kaninen skuttar in och hoppar på (kameran glider med), halvnära på "Tack", sedan hela åket
+const ST_Z = 0.86, ST_X = 545;
+function staKam(st, [px, py] = []) {
+  const { id, tl } = st;
+  if (id === '33' || (id === '34a' && tl < 1.7)) return [1.25, 1400, 640, true];
+  if (st.ga != null) return [ST_Z, lerp(lerp(1225, 1040, mjuk(st.ga / 1.9)), ST_X, mjuk(kl((st.ga - GA_SITT + 0.1) / 1))), 540, true];
+  if (st.pk && st.pk.u == null) return [0.8, 585, 540, true];
+  if (id === '35') return [1.3, px + 25, py - 170, true];
+  return [ST_Z, px + ST_X - pBacke(KRON)[0] - 25 * kl(1 - st.pk.u / KRON), 540, true];
+}
 function ritaBacke(st, t) {
+  if (STAENDE) st = { ...st, kam: staKam(st, st.pk?.u != null ? pBacke(st.pk.u) : []), pkKam: null };
   backe(); fjarran(); driva();
   if (st.pk && st.pk.u == null) {   // kritan ritar pulkan på krönet, kaninen står nedanför
     kam(st.kam || K_HEL);
     kanin(st.pos, BLINKA(st.f, t), liv(st.p, t), { ...ALLT_V });
     const { t: tr } = pulkaG(KRON, { kaninPa: false, fyll: st.pk.fyll });
-    const slut = konturPunkt('pulka', tr, 1); PK_SPETS_V = [slut[0] + 160, slut[1] - 120];   // kritans väntplats efter pulkan
+    const slut = konturPunkt('pulka', tr, 1); PK_SPETS_V = STAENDE ? [slut[0] - 60, slut[1] - 170] : [slut[0] + 160, slut[1] - 120];   // kritans väntplats efter pulkan
     if (st.pk.fyll < 1) { const sp = st.pk.k > 0 ? kontur('pulka', tr, kl(st.pk.k), KRITAN.BRED / PK, linjeOpacitet(st.pk.fyll)) : null;
       if (st.kritaIn) { const [tl, a] = st.kritaIn; if (tl < a) kritaRita(glid([[-200, 150], 140], [konturPunkt('pulka', tr, 0), 125], (tl - 0.2) / (a - 0.2)));
         else if (st.pk.k < 1) kritaRita([sp, 125, true]); else kritaRita(glid([slut, 125], kritaVanta(PK_SPETS_V, TT), (st.pk.k - 1) * 2.4 / 0.6)); } }

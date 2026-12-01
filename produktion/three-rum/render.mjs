@@ -21,7 +21,7 @@ const KRITA = ta('--krita'), baraLjud = ta('--bara-ljud'), snabb = ta('--snabb')
 const UT = args.includes('--ut') ? resolve(args.splice(args.indexOf('--ut'), 2)[1]) : undefined;
 const FRAGA = args.includes('--fraga') ? args.splice(args.indexOf('--fraga'), 2)[1] : '';   // extra sidfråga, t.ex. armar=b
 const fran = flagga('--fran') ?? 0, tillArg = flagga('--till'), ts = args;
-const FPS = snabb ? 15 : 30, VY = snabb ? { width: 960, height: 540 } : { width: 1920, height: 1080 };
+const FPS = snabb ? 15 : 30, VY = /\bshort\b/.test(FRAGA) ? { width: 1080, height: 1920 } : snabb ? { width: 960, height: 540 } : { width: 1920, height: 1080 };   // ?short: stående (julkalender-intro)
 const KOD = snabb ? ['-preset', 'veryfast', '-crf', '23'] : ['-preset', 'medium', '-crf', '18'];
 
 const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg' };

@@ -1,0 +1,24 @@
+1
+00:00:00,150 --> 00:00:02,557
+Idag öppnar vi lucka tjugotvå!
+
+2
+00:00:03,063 --> 00:00:07,388
+Oj, den blå kulan! Var tog den vägen?
+
+3
+00:00:10,183 --> 00:00:14,931
+Kan du hjälpa musen? Kan du se var den blå kulan är?
+
+4
+00:00:19,733 --> 00:00:22,421
+Ja, där! Under granen!
+
+5
+00:00:25,423 --> 00:00:28,864
+Upp, upp … pling!
+
+6
+00:00:31,763 --> 00:00:33,058
+Oj, vad fint!
+

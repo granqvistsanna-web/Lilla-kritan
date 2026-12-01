@@ -1,5 +1,7 @@
 # Julkalenderns Shorts 2026
 
+> **Gammal plan (2026-12-01):** tabellen hör till gamla luckor. De nya Shortsen ligger i `shorts/jul-luckor/` (`texter.md`, `klipp.sh`) och är alla tio schemalagda på YouTube.
+
 En stående Short (1080×1920) per byggd saga-lucka, med mini-kalendern som intro (ca 2 s: dagens lucka lyser i guldram, lappen *"Lucka N!"* poppar fram, *"Idag öppnar vi lucka N!"*, och kameran åker rakt in i luckan). Introt är stående läge i `shorts/jul/lucka.js`. Innehållet är luckans egen saga i stående format, kortad till kärnan (början, problemet, hjälpen), med hårda klipp mellan bitarna och slutet med *"Vi ses i morgon!"*. Sånger klipps aldrig (4 och 13 är därför längre än 60 s). Mastrade till −16 LUFS med `mastra.sh`.
 
 **Läge 2026-11-15:** bara lucka 3 är gjord (provet, 60,1 s). De andra väntar tills feedbackrundan på lucka 1–9, 13 och 24 är klar, eftersom deras scener ändras nu. Introt är valfritt: `lucka.bygg(svg, N, { kort: true })` eller `?kort` i adressen (stående utan det är oförändrat, ca 3,7 s). `render.mjs` skickar ännu inte `?kort`, så en `--kort`-flagga behöver läggas till där innan resten renderas. Klippen nedan är förslag ur tidslinjen före feedbackrundan och måste stämmas av mot de nya renderingarna.

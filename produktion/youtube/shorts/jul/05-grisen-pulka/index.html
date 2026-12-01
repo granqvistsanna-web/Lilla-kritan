@@ -46,7 +46,7 @@ const akning = (fran, till, D) => { const dt = 1 / 120, v = x => 1 - 0.55 * Math
 // 11-19 (feedback J04 1:19, "going on hills a longer time"): R1 börjar uppe på den höga kullen och åker över en låg kulle till (två wiii), R2 och R3 över tre kullar var
 const [D1, D2, D3] = [6.4, 10.4, 10.4], R1 = akning(KULL.P / 2, 2 * KULL.P, D1),
       R1N = R1.ner = [0.6, 1.6].map(f => Array.from({ length: Math.round(D1 * 120) }, (_, i) => R1.x(i / 120)).findIndex(u => u > f * KULL.P) / 120),
-      R2 = akning(0, 3 * KULL.P, D2), R3 = akning(3 * KULL.P, 6 * KULL.P, D3), ZV = 1.85, ZA = 1.6;   // ZA: zoomen under åken (QA 26/11)   // ZV: zoomen när de står still på kullarna (1,85 sedan 11-18 kväll: luvan och vinkningen får plats)
+      R2 = akning(0, 3 * KULL.P, D2), R3 = akning(3 * KULL.P, 6 * KULL.P, D3), SMAL = new URLSearchParams(location.search).has('smal'), ZV = SMAL ? 1 : 1.85, ZA = SMAL ? 1 : 1.6;   // ?smal: åket i ett 9:16-fönster (Shorts)   // ZA: zoomen under åken (QA 26/11)   // ZV: zoomen när de står still på kullarna (1,85 sedan 11-18 kväll: luvan och vinkningen får plats)
 const wiii = R => R.ner.map((v, i) => ['jul/05v2-wiii-' + (i % 3 + 1), 'Wiii!', v + 0.15]);   // 11-18 natt: Malins nya tagningar (manus v2), tre olika wiii
 // grundbilder (bildens pixlar): KE = grisen ensam, KW = med björnen, KW1–4 = kameran följer knuffarna
 const KE = [960, 480, 1.2], KW = [900, 500, 1.05], KW1 = [990, 500, 1.05], KW2 = [1080, 500, 1.05], KW3 = [1170, 500, 1.05], KW4 = [1230, 500, 1.05];   // KW 1,05 (11-18 kväll): björnen får plats
@@ -290,16 +290,17 @@ KOR.then(async () => {
       kamera.removeAttribute('transform');
       // QA 26/11 (J04 0:32 och 2:16, åkarna var 15–20 % av bilden): under åken zoomar kameran in (ZA) och följer åkaren i sidled, med bildens
       // höjd följd till hälften (kameran gungar lugnt med kullarna), så att grisen (och björnen) blir ca en tredjedel av bildhöjden och alltid ryms
-      const akKam = x => [Math.min(0, Math.max(VW - VW * ZA, VW * 0.46 - (x - cam) * ZA)), Math.min(0, Math.max(VH - VH * ZA, VH * 0.8 - ZA * (0.5 * yF(x) + 0.5 * (Y0 - 0.55 * A)))), ZA];
+      const mitt = x => x - cam - 60 + 170 * Math.sin(Math.atan((yF(x + 5) - yF(x - 5)) / 10));   // SMAL: paret mitt i fönstret, också i backen
+      const akKam = x => [SMAL ? VW / 2 - mitt(x) * ZA : Math.min(0, Math.max(VW - VW * ZA, VW * 0.46 - (x - cam) * ZA)), Math.min(0, Math.max(VH - VH * ZA, VH * 0.8 - ZA * (0.5 * yF(x) + 0.5 * (Y0 - 0.55 * A)))), ZA];
       if (k.ak) { const [tx, ty] = akKam(x); kamera.setAttribute('transform', `translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${ZA})`); }
-      if (!k.ak) { const nu = naraNu(b, tl), f = (([fx, fy]) => [fx + (b.naraDx ?? 0), fy])(ansikte()), Z = nu ? ZV * 1.7 : ZV, [tx, ty] = kamPa(nu ? f : [x - cam - 40, yF(x)], Z, nu ? 0.5 : 0.88);   // 0,88 (11-18 kväll): luvans topp syns
+      if (!k.ak) { const nu = naraNu(b, tl), f = (([fx, fy]) => [fx + (b.naraDx ?? 0), fy])(ansikte()), Z = nu ? ZV * (SMAL ? 1.35 : 1.7) : ZV, [tx0, ty] = kamPa(nu ? f : [x - cam - 40, yF(x)], Z, nu ? 0.5 : 0.88), tx = SMAL ? VW / 2 - (nu ? f[0] : mitt(x)) * Z : tx0;   // 0,88 (11-18 kväll): luvans topp syns
         const e = k.in && !nu ? mjuk(kl(tl / 1.8)) : 1, z = nu ? 1 + 0.06 * Math.min(1, (tl - b.nara[0]) / (b.d - b.nara[0])) : 1, [ax, ay, az] = akKam(x);   // in: glider från åkets bild
         kamera.setAttribute('transform', `translate(${VW / 2} ${VH * 0.5}) scale(${z.toFixed(4)}) translate(${-VW / 2} ${-VH * 0.5}) translate(${lerp(ax, tx, e).toFixed(1)} ${lerp(ay, ty, e).toFixed(1)}) scale(${lerp(az, Z, e).toFixed(4)})`); }
     }
     bara(t); driva();
     // 11-25 (QA J04, boil median 5,0 px/s): line boil 2,5 px i bild, alltså skalan delad med kamerazoomen och satt varje bildruta, och ny brusbild
     // 6 gånger/s (CLAUDE.md). djur.js har en fast skala 3 och 8 byten/s; här skrivs den över, djur.js är orörd. WebGL-ritaren läser samma värden
-    boilD?.setAttribute('scale', (2.5 / (kamera.transform.baseVal.consolidate()?.matrix.a ?? 1)).toFixed(3));
+    boilD?.setAttribute('scale', ((SMAL ? 1.41 : 2.5) / (kamera.transform.baseVal.consolidate()?.matrix.a ?? 1)).toFixed(3));
     boilB?.setAttribute('seed', 1 + Math.floor(t * 6) % 4);
     window.TRE?.();   // three.js (djur.js tre): tecknas om när allt står på plats
   };

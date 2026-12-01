@@ -33,3 +33,6 @@ produktion/ljud-original/*
 
 # Luckbyggenas platser (produktion/youtube/shorts/jul/plats.sh)
 produktion/youtube/shorts/jul/.platser/
+
+# Julkalenderns shorts: klipp utan intro och introts delar (klipp.sh gör om dem)
+produktion/youtube/shorts/jul-luckor/bit/

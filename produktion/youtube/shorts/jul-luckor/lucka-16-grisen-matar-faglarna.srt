@@ -1,0 +1,24 @@
+1
+00:00:00,150 --> 00:00:02,649
+Idag öppnar vi lucka sexton!
+
+2
+00:00:04,200 --> 00:00:08,320
+Oj, den lilla fågeln kommer inte. Grisen vet inte var den är.
+
+3
+00:00:10,520 --> 00:00:13,944
+Kan du hjälpa grisen? Kan du se var den lilla fågeln är?
+
+4
+00:00:19,940 --> 00:00:25,141
+Ja! Där är den lilla blå fågeln! I fågelholken. Där bor fåglarna.
+
+5
+00:00:27,140 --> 00:00:29,059
+Skaka, skaka … pick!
+
+6
+00:00:30,960 --> 00:00:33,778
+Nu äter alla fåglarna. Mums!
+
