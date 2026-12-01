@@ -2534,5 +2534,13 @@
   "file": "produktion/youtube/shorts/kaninen-pottan/kaninen-pottan-2-var-ar-toarullen.mp4",
   "status": "granska",
   "name": "Short 060: Var är toarullen?"
+ },
+ "JP-short-008-1": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-008-1-1201-2358.mp4",
+  "duration": 36.1,
+  "rendered": "2026-12-01 23:59 (ny short)",
+  "file": "produktion/youtube/shorts/lila/lila-1-vad-ar-lila.mp4",
+  "status": "granska",
+  "name": "Short Lila sången: Vad är lila?"
  }
 }
