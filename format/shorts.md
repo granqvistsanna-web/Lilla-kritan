@@ -100,7 +100,7 @@ En enda rörelse, som den riktiga saken gör. Samma regel som i avsnitten: urkli
 
 | Frukt och grönsaker | Blir levande |
 |---|---|
-| päron | studsar en gång och rullar ut åt höger |
+| päron | skuttar ut åt höger (upprätt) |
 | paprika | hoppar ut åt höger |
 | broccoli | hoppar ut åt höger |
 | majskolv | hoppar ut åt höger |

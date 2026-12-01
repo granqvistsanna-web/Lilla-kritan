@@ -155,7 +155,7 @@ Save as `assets/ljud/musik/gissa-bad.m4a`. At 100 BPM a bar is 2.4 s: bar 1 is t
 
 | Frukt och grönsaker (2026-11-28) | `lat` | Comes alive | `liv` |
 |---|---|---|---|
-| päron | `studs` ✓ | one bounce, rolls out | `studsa` ✓, `rull` ✓ |
+| päron | `hopp-mjuk` ✓ | hops out (a rolling pear swings its neck through the ground) | `ga` ✓, `ben: []`, `studs: 24` |
 | paprika | `hopp-mjuk` ✓ | hops out | `ga` ✓, `ben: []`, `studs: 22` |
 | broccoli | `hopp-mjuk` ✓ | hops out | `ga` ✓, `ben: []`, `studs: 18` |
 | majskolv | `hopp-mjuk` ✓ | hops out | `ga` ✓, `ben: []`, `studs: 20` |

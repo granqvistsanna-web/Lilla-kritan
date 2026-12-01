@@ -7,8 +7,8 @@
 import { forbered } from '../teckning.js';
 const { R, F, bild, kontur, fyll } = forbered('majs');
 // Två utvikta blad och en bred kolv. De rundade kärnraderna avslöjar majsen.
-const rader = 'M405 164 Q540 198 674 163 M337 258 Q539 292 741 258 M302 363 Q539 402 778 364 M278 478 Q541 515 803 477 M259 591 Q539 627 817 591 M260 710 Q540 750 818 710 M301 826 Q541 870 775 828 M352 945 Q541 983 728 944 M407 1060 Q541 1098 674 1057 M458 1171 Q542 1200 619 1170';
-const kolumner = 'M491 91 C428 274 378 471 391 716 C402 956 476 1176 531 1296 M588 91 C650 273 693 472 686 716 C676 955 606 1177 549 1296 M540 74 C529 338 532 585 540 840 C546 1014 546 1180 540 1307';
+const rader = 'M400 152 Q545 185 690 150 M325 250 Q545 293 752 245 M295 362 Q545 409 787 352 M265 468 Q550 514 805 465 M250 578 Q550 620 828 570 M235 685 Q550 722 840 680 M240 785 Q550 831 835 785 M285 890 Q550 940 790 890 M318 996 Q550 1048 742 996 M358 1112 Q540 1144 670 1112 M425 1228 Q525 1245 608 1218';
+const kolumner = 'M498 80 L494 160 M598 80 L600 165 M455 162 C420 300 396 500 395 720 C392 900 395 1060 404 1195 M562 168 C558 500 552 800 540 1130 C530 1240 520 1290 515 1328 M655 160 C690 300 702 500 704 720 C704 880 700 980 690 1090';
 gissa.kor({
   rost: 4, svar: 'En majskolv!', saga: 'Majskolven hoppar.', lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'rader',
   en: { svar: 'A corn cob!', saga: 'The corn cob hops.', latText: 'Hop' },
@@ -16,11 +16,11 @@ gissa.kor({
   liv: { typ: 'ga', ben: [], studs: 20, takt: 2.0, vagga: 3, sek: 4.0 },
   streck: [
     kontur('blad', 1.7),
-    fyll('bladfarg', 'blad', '#5C9F35', 1.1),
+    fyll('bladfarg', 'blad', '#4DA01B', 1.1),
     kontur('kolv', 1.5),
-    fyll('gul', 'kolv', F.gul, 1.0),
-    ['rader', R.pa(rader), '#D99A25', 8, 1.0, 'kolv'],
-    ['karnor', R.pa(kolumner), '#D99A25', 8, 0.8, 'kolv'],
+    fyll('gul', 'kolv', '#FBC20E', 1.0),
+    ['rader', R.pa(rader), '#B9680A', 12, 1.0, 'kolv'],
+    ['karnor', R.pa(kolumner), '#B9680A', 12, 0.8, 'kolv'],
   ],
 });
 </script>

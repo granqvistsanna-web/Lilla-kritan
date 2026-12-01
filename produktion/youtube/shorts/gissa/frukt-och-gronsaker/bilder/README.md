@@ -4,7 +4,7 @@ Paprika, päron, broccoli och majs, skapade med det inbyggda bildverktyget Image
 
 `konturer.js` innehåller konturer spårade från bildernas färgytor med `spara-konturer.py` (Python, OpenCV, numpy). `../teckning.js` passar både bild och ritstreck till samma scenruta. Päronets mage och hals ritas som två öppna bågar utan tvärskarv. Fyllningarna har tätare drag. På svaret används motorns befintliga övertoning till bilden.
 
-Kontrollerat: stillbilder under ritandet, färdig skiss och bildavslöjande för alla fyra (5, 10 och 16 sekunder). Filmerna är inte slutrenderade efter ändringen.
+2026-12-01: den inbakade vita kanten är borttagen med `utan-kant.py` (motorn lägger den vita kanten själv), och skissernas detaljer följer bilden och syns tydligt: paprikans skåror, broccolins buketter och ljusa knoppar, majsens korn, päronets bladnerver och prickar. I `R.pa` används bara absoluta M, L, C och Q (`V`, `H` och små bokstäver skalas inte och blåser upp den vita kanten).
 
 ## Bildprompter
 

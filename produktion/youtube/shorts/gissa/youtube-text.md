@@ -67,7 +67,7 @@ Filmerna ligger i `frukt-och-gronsaker/<ord>/<ord>-liggande.mp4` (1920×1080, li
 
 | Short | Emoji | Svenska | English |
 |---|---|---|---|
-| paron | 🍐 | `Kritan ritar en rund grön kula … vad blir det? Gissa i pausen, och se den lilla frukten studsa och rulla iväg!` | `The crayon draws a round green ball … what can it be? Guess in the pause, and watch the little fruit bounce and roll away!` |
+| paron | 🍐 | `Kritan ritar en rund grön kula … vad blir det? Gissa i pausen, och se den lilla frukten skutta iväg!` | `The crayon draws a round green ball … what can it be? Guess in the pause, and watch the little fruit hop away!` |
 | paprika | 🫑 | `Kritan ritar en rund röd kropp med skåror … vad blir det? Gissa i pausen, och hoppa med när den hoppar iväg!` | `The crayon draws a round red body with grooves … what can it be? Guess in the pause, and hop along as it hops away!` |
 | broccoli | 🥦 | `Kritan ritar en stam och ett grönt moln … vad blir det? Gissa i pausen, och se det lilla trädet hoppa iväg!` | `The crayon draws a trunk and a green cloud … what can it be? Guess in the pause, and watch the little tree hop away!` |
 | majs | 🌽 | `Kritan ritar två gröna blad och något gult emellan … vad blir det? Gissa i pausen, och se den gula hoppa iväg!` | `The crayon draws two green leaves and something yellow in between … what can it be? Guess in the pause, and watch it hop away!` |

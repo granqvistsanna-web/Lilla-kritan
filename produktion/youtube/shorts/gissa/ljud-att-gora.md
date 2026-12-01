@@ -261,7 +261,7 @@ Sagoraderna varierar: smak, färg, en lekfull iakttagelse, en handling (som glas
 
 | Short | `svar.m4a` | `saga.m4a` | Lätet / livet |
 |---|---|---|---|
-| `frukt-och-gronsaker/paron` | `[happy] Ett päron!` | `[warm] Päronet är gott.` | `studs` / `studsa`, `rull` |
+| `frukt-och-gronsaker/paron` | `[happy] Ett päron!` | `[warm] Päronet är gott.` | `hopp-mjuk` / `ga` |
 | `frukt-och-gronsaker/paprika` | `[happy] En paprika!` | `[warm] Paprikan är röd.` | `hopp-mjuk` / hoppar ut (`ga`) |
 | `frukt-och-gronsaker/broccoli` | `[happy] En broccoli!` | `[playful] Broccolin ser ut som ett träd.` | `hopp-mjuk` / hoppar ut (`ga`) |
 | `frukt-och-gronsaker/majs` | `[happy] En majskolv!` | `[playful] Majskolven hoppar.` | `hopp-mjuk` / hoppar ut (`ga`) |
