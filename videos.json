@@ -2370,5 +2370,13 @@
   "file": "produktion/youtube/shorts/jul-luckor/lucka-01-kaninen-aker-pulka.mp4",
   "status": "granska",
   "name": "Short lucka 1: Kaninen åker pulka"
+ },
+ "JP-short-04": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-04-1201-1020.mp4",
+  "duration": 34.9,
+  "rendered": "2026-12-01 10:20 (Med julkalenderintro (2–3 s): Idag öppnar vi lucka 4!)",
+  "file": "produktion/youtube/shorts/jul-luckor/lucka-04-grisen-och-bjornen-aker.mp4",
+  "status": "granska",
+  "name": "Short lucka 4: Grisen och björnen åker"
  }
 }
