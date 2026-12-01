@@ -32,7 +32,7 @@ Vilka fler saker hemma börjar på samma bokstav?
 Kapitel
 0:00 Bokstaven A – apan är hungrig
 4:15 Bokstaven B – björnen vill leka
-8:26 Bokstaven C – citronen vill cykla
+8:27 Bokstaven C – citronen vill cykla
 12:32 Bokstaven D – dinosaurien knackar på
 16:43 Bokstaven E – elefanten vill leka
 20:52 Bokstaven F – fjärilen vill flyga ikapp

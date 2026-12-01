@@ -9,7 +9,7 @@ AL, LJ, T = '../../alfabet', '../../../../assets/ljud', '.tmp'
 film = lambda l: f'{AL}/abc-{l}-recept-3/abc-{l}-recept-3.mp4'
 HALL, BYTE = 0.6, 2.1    # bokstäverna står kvar efter sången; klossbytets längd
 DELAR = [   # slutrenderingarna 30/11 (1080p, kritiris och prenumerera-kort sist). Sångens slut = "Hej då!" i LJUD minus 0,1 s.
- ('A', film('a'), 266.10, 0, 252.58, '#E5302A', {}),
+ ('A', film('a'), 266.30, 0, 252.78, '#E5302A', {}),
  ('B', film('b'), 264.77, 2.1, 251.06, '#2E78D2', {}),
  ('C', film('c'), 258.34, 2.1, 244.79, '#8E5BD0', {}),
  ('D', film('d'), 263.37, 2.1, 250.50, '#E0803A', {}),
@@ -39,7 +39,7 @@ def del_(i):
     tal = sek if slut is None else slut - inn
     db = -15 - lufs(f, inn, tal)
     ton = '' if slut is None else f',afade=t=out:st={tal - 0.15:.3f}:d=0.15'
-    ing, fk = ['-ss', inn, '-t', f'{tal:.3f}', '-i', f], f'[0:a]volume={db:.2f}dB,aresample=192000,alimiter=limit=0.77:level=false,aresample=48000{ton}'
+    ing, fk = ['-ss', inn, '-t', f'{tal:.3f}', '-i', f], f'[0:a]volume={db:.2f}dB,aresample=192000,alimiter=limit=0.74:level=false,aresample=48000{ton}'
     if i: fk += ',afade=t=in:d=0.1'
     ff(*ing, '-filter_complex', fk + f',apad,atrim=0:{sek:.6f}[o]', '-map', '[o]', *W, f'{T}/{i}a.wav')
     if i + 1 < len(DELAR):   # klossbytet in i nästa film, varannan från höger och vänster

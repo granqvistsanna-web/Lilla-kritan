@@ -2,7 +2,7 @@
 
 Önskemål (Sanna 30/11): en mix med ABC-filmerna A–J, **alla outron och liknande bort, fina övergångar**. Ca **42:40**.
 
-**Status 30/11 kväll:** ombyggd med slutrenderingarna av A–J (1080p, vaggande skiss i gissapauserna, F:s nya sång, A med `hej-a-2`, E med `hej-e` (nya E godkänd 30/11) och I utan "aj"; ljudet sänkt 0,3 dB efteråt så toppen är −1,6): `mix-abc-a-j/mix-abc-a-j.mp4`, 42:51, på feedbacksidan (mix-abc-a-j). Klossbytet och miniatyren (tre klossar) är godkända. Förra bygget ligger i `aldre/`. Kvar: Sannas godkännande, lyssna igenom, YouTube-text. Tiderna i tabellen nedan är från första bygget; de som gäller står i `satt-ihop.py`.
+**Status 30/11 kväll:** ombyggd med slutrenderingarna av A–J (1080p, vaggande skiss i gissapauserna, F:s nya sång, A med `hej-a-4` (A-Dansen, 1/12), E med `hej-e` (nya E godkänd 30/11) och I utan "aj"; limitern 0,74, topp −2,0): `mix-abc-a-j/mix-abc-a-j.mp4`, 42:51, på feedbacksidan (mix-abc-a-j). Klossbytet och miniatyren (tre klossar) är godkända. Förra bygget ligger i `aldre/`. Kvar: Sannas godkännande, lyssna igenom, YouTube-text. Tiderna i tabellen nedan är från första bygget; de som gäller står i `satt-ihop.py`.
 
 ## Vad som klipps
 
@@ -57,7 +57,7 @@ Reserv: mixarnas vanliga kritsvep i nästa bokstavs färg.
 
 ## Innan ombygget (30/11 kväll)
 
-ABC-sessionen sätter ihop alla tio filmer på nytt (ordning b c d e g h i j f a): A med `hej-a-2`, E:s hej då vid 26,8 s, F med `hej-f-2`, hel `jippi-4`, kritiris och **prenumerera-kortet sist i varje film**. Därför i `satt-ihop.py`:
+ABC-sessionen sätter ihop alla tio filmer på nytt (ordning b c d e g h i j f a): A med `hej-a-2` (nu `hej-a-4`), E:s hej då vid 26,8 s, F med `hej-f-2`, hel `jippi-4`, kritiris och **prenumerera-kortet sist i varje film**. Därför i `satt-ihop.py`:
 - Mät om längd, in och sångens slut för alla tio (skriptet stoppar annars på längden). A byter till `film('a')`, E:s `svans` tas bort.
 - **J:** klipp efter kritirisen, före filmens eget prenumerera-kort, annars kommer kortet två gånger.
 - Sänk slutnivån lite: provklippets topp är −1,4 dB, gränsen −1,5.

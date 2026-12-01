@@ -644,9 +644,9 @@ t = sag(t + 0.3, 'p-nu-dansar') + 0.1;
 // Sången (ElevenLabs Music, Sanna 2026-11-30, "Gh dansar nu", 26 s), hela och oklippt: 108 BPM, första slaget 0,0 s. Tiderna är sångens egna, mätta ur
 // den (sången skild från musiken): "hopp" i refrängen, de tre "hej" på slutet, raden med gungar hit och dit, ett mellanslag där en kloss snurrar,
 // och när svarsrösten sjunger bokstaven. Introt (0–4,4 s) är utan sång: ljusen tänds på första slaget, kompisen hoppar ut och Malin får sin replik.
-const SANG = { fil: 'assets/ljud/musik/abc-sang/hej-a-2.m4a', langd: 28, slut: 27.5, vol: 0.95, hopp: [12.66, 15.38, 19.1], heja: [22.03, 22.5, 22.97], sist: 25.31, gunga: [7.2, 9.6],
-  paus: 11.4, eko: [1.41, 5.17, 11.47, 14.5, 21.5, 23.44], gult: [-0.25, 5.85, 0.95, 1.45, 4.1, 4.75, 5.25], lila: 43.6, bokstav: 21.4, ur: 5.7 };   // "Bokstaven A" (Sanna 2026-11-30), mätt ur tagningen (demucs): 128 BPM, sången börjar direkt ("Nu kommer A!"), så A och a dansar gult först. I pausen 5,5–7,2 hoppar apan ut och Malin säger "Apan dansar!". Efter sista ordet (23,9) spelar musiken ut. gult: [från s, till s, hoppen]
-const SLAG = 60 / 128, MUSIK_DISCO = t + 0.25, SLAG_N = Math.ceil((SANG.heja[2] + 1) / SLAG);
+const SANG = { fil: 'assets/ljud/musik/abc-sang/hej-a-4.m4a', langd: 28, slut: 27.7, vol: 0.95, hopp: [17.28, 19.45, 21.68], heja: [25.86, 26.2, 26.46], sist: 26.72, gunga: [12.5, 14.6],
+  paus: 15.88, eko: [9.51, 11.72, 15.88, 18.94, 21.16, 24.72], gult: [14, 12.35, 8.92, 9.51, 11.16, 11.72], lila: 42, bokstav: 23.62, intro: 7.3 };   // "A-Dansen" (Sanna 2026-11-30), mätt ur tagningen (demucs): 108 BPM, introt är 8,0 s utan sång, sedan som C. gult: [slag, slut, hoppen], lila: slaget där "Bokstaven A" börjar
+const SLAG = 60 / 108, MUSIK_DISCO = t + 0.25, SLAG_N = Math.ceil((SANG.heja[2] + 1) / SLAG);
 const sang = x => MUSIK_DISCO + x;
 const slag = k => MUSIK_DISCO + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
 // Torndansen (Sanna 2026-11-18 kväll: "building a tower, rotating spinning, one at a time"): raden glider isär åt sidorna,
@@ -666,15 +666,15 @@ const slag = k => MUSIK_DISCO + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
   const START = new Map([[lb, LX], [apa, RX0], [c1, 1700]]);
   for (const s of RADEN) s.slutAv = [slag(1), slag(1) + 0.9, 1e9, 1e9 + 1];   // rak i tornen och pyramiden, annars går de in i varandra (ABC-b3)
   RADEN.forEach(s => flyttaK(s, slag(1), torn(START.get(s), 0), PS, 0.9, s === apa && Math.abs(START.get(s) - 960) > 400 ? 330 : 0)); fx(slag(1), 'swoosh', 0.5);   // kompisens kloss hoppar över den andra (klosskrockar 2026-11-22)
-  const UR = [sang(SANG.ur), sang(SANG.ur) + 0.55], IN = [sang(SANG.hopp[1]) - 0.6, sang(SANG.hopp[1])];   // hoppet ut i introt, och in på andra "hopp"
+  const UR = [slag(0), slag(1)], IN = [sang(SANG.hopp[1]) - 0.6, sang(SANG.hopp[1])];   // hoppet ut i introt, och in på andra "hopp"
   apa.av = [...UR, ...IN]; apa.kf.push([UR[0] - 0.01, ...KOMPIS], [UR[0], 960, 694, 1.15]);   // står kvar på sin plats tills leken (annars glider den dit hela filmen)   // stor mitt på golvet framför klossarna, fötterna ca 985
-  fx(UR[0] - 0.1, 'nalle-hopp', 0.7, { langd: 1.4, fade: 0.4 });
-  apa.levande.push([UR[1], 'dansa', IN[0] - 0.2]);
-  sag(UR[0] + 0.15, 'n-apan-dansar');   // i pausen mellan "Hej på dig, A!" och "Vi gungar hit"
+  fx(UR[0] - 0.1, 'nalle-hopp', 0.7, { langd: 1.4, fade: 0.4 }); fxf(UR[0], APAL(2), 0.9, { langd: 0.7, fade: 0.25 });   // jublar i hoppet, före Malins replik
+  apa.levande.push([UR[1], 'dansa', IN[0] - 0.2]); kamTill(slag(3), 960, 620, 1.15, 2.4); kamTill(sang(SANG.intro), 960, 540, 1, 0.5);   // lugn inåkning i det långa introt
+  sag(UR[1] + 0.1, 'n-apan-dansar');   // i introt, före sången
   // tornen: en i taget, vartannat slag; basen hoppar på stället, de andra hoppar upp på den. Ett varv i luften, sitt eget ljud.
   // sötare (Sanna 2026-11-22): större ögon lite isär, två glansprickar, rosa kinder under och utanför ögonen
   const OG = [[c1, torn(RX0, 1)]].forEach(([s, mal]) => {   // flaggans kloss hoppar upp innan bokstaven tar över bilden
-    const t0 = UR[1] + 0.05;
+    const t0 = slag(8) - 0.45;
     flyttaK(s, t0, mal, PS, 0.9, s === c1 ? 240 : 130);   // upp på en kloss: högt nog att gå fri när den snurrar
     s.spinn.push([t0, t0 + 0.9]); s.landa.push(t0 + 0.9);
     latFx(s, t0 + 0.15); fx(t0 + 0.9, 'duns', 0.35); });
@@ -716,7 +716,7 @@ const LEKMUSIK = Math.max(NULEKER, LEKSLUT - 64);   // slingan är 64 s och går
 // Två musiker ligger aldrig över varandra (Sanna 2026-11-30 "some music overlapping"): den ena har tonat ut när nästa börjar.
 LJUD.unshift({ t: 0, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: 0.38, loop: true, langd: LEKMUSIK, fade: 1.2 },   // 0.5 → 0.38 (Sanna 2026-11-25, 0:33: sänk musiken lite)
   { t: LEKMUSIK, fil: 'assets/ljud/musik/stada-radion-slinga.m4a', vol: 0.42, langd: LEKSLUT - LEKMUSIK, fade: 1.8, fadeIn: 1.0 },
-  { t: MUSIK_DISCO, fil: SANG.fil, vol: SANG.vol, langd: SANG.langd, fadeIn: 0.12, fade: 3.8 });   // sången klipps aldrig; i A tonar musiken ut mjukt efter sista ordet (23,9 s), Sanna 2026-11-30
+  { t: MUSIK_DISCO, fil: SANG.fil, vol: SANG.vol, langd: SANG.langd, fadeIn: 0.12 });   // sången klipps och tonas aldrig
 const STRECK = [];   // alla streck i tidsordning, för kritan
 for (const s of Object.values(SAKER)) for (const x of s.streck) STRECK.push([s, x[0], ...s.T[x[0]], x[2]]);
 STRECK.sort((a, b) => a[2] - b[2]);
@@ -773,8 +773,8 @@ await ladda(KULA_F);
 // klipps inte i korta bitar ("too many short cuts gets to flashy"). Ingen snurrar, inget blinkar.
 // [från, till (sångens tid), färg, [versalen, gemenen] som [x, y (foten), skala, när den kommer, x efter första hoppet], hopp, poppar]
 const FDANS = [
-  [SANG.gult[0], SANG.gult[1], '#FFD468', [[960, 900, 1.0, 0.1, 640], [1330, 900, 0.95, SANG.eko[0]]], SANG.gult.slice(2), [SANG.eko[0]]],
-  [slag(SANG.lila) - MUSIK_DISCO, 1e9, '#C9B2F4', [[960, 900, 1.0, 0, 640], [1330, 900, 0.95, SANG.eko[4]]], [SANG.bokstav, SANG.heja[0], SANG.eko[5], SANG.sist, ...HEJDA_HOPP], [SANG.eko[4]]]];   // från "Bokstaven …" till slutet, utan klipp
+  [slag(SANG.gult[0]) - MUSIK_DISCO, SANG.gult[1], '#FFD468', [[960, 900, 1.0, slag(SANG.gult[0]) - MUSIK_DISCO - 0.08, 640], [1330, 900, 0.95, SANG.eko[0]]], SANG.gult.slice(2), [SANG.eko[0]]],
+  [slag(SANG.lila) - MUSIK_DISCO, 1e9, '#C9B2F4', [[960, 900, 1.0, 0, 640], [1330, 900, 0.95, SANG.eko[5]]], [SANG.bokstav, SANG.heja[0], SANG.sist, ...HEJDA_HOPP], [SANG.eko[5]]]];   // från "Bokstaven …" till slutet, utan klipp
 for (const x of FDANS.flatMap(v => v[5])) fx(sang(x), 'pop', 0.35);
 const fdSvg = el('svg', { viewBox: '0 0 1920 1080', style: 'display:none' }, document.getElementById('scen'));
 fdSvg.innerHTML = `<defs><radialGradient id="fd-g"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
