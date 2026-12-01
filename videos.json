@@ -2378,5 +2378,13 @@
   "file": "produktion/youtube/shorts/jul-luckor/lucka-04-grisen-och-bjornen-aker.mp4",
   "status": "granska",
   "name": "Short lucka 4: Grisen och björnen åker"
+ },
+ "JP-short-06": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-06-1201-1021.mp4",
+  "duration": 36.3,
+  "rendered": "2026-12-01 10:21 (Med julkalenderintro (2–3 s): Idag öppnar vi lucka 6!)",
+  "file": "produktion/youtube/shorts/jul-luckor/lucka-06-katten-graver-i-snon.mp4",
+  "status": "granska",
+  "name": "Short lucka 6: Katten gräver i snön"
  }
 }
