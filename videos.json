@@ -2518,5 +2518,13 @@
   "file": "produktion/youtube/shorts/raven-blabar/raven-blabar-2-var-finns-fler.mp4",
   "status": "granska",
   "name": "Short 059: Var finns fler blåbär?"
+ },
+ "JP-short-060-1": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-060-1-1201-2358.mp4",
+  "duration": 25.0,
+  "rendered": "2026-12-01 23:58 (ny short)",
+  "file": "produktion/youtube/shorts/kaninen-pottan/kaninen-pottan-1-du-kissade.mp4",
+  "status": "granska",
+  "name": "Short 060: Du kissade i pottan"
  }
 }
