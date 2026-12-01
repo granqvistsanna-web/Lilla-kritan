@@ -2448,7 +2448,8 @@
   "duration": 240.3,
   "rendered": "2026-12-01 15:52 (hela introt, lila boll, blomdansen, klistermärkena utan djur)",
   "file": "avsnitt/008-lila-cykeln/film/avsnitt-008-final.mp4",
-  "status": "granska",
-  "name": "Lila sången"
+  "status": "klar",
+  "name": "Lila sången",
+  "approved": 1796137254128
  }
 }
