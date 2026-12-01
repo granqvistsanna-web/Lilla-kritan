@@ -15718,5 +15718,25 @@
   "at": 1796135907295,
   "render": "2026-12-01 15:17 (Slutfilm 1080p, feedback 1 december)",
   "fixedAt": 1796136355549
+ },
+ "fmh187hjfimx4t8tsb": {
+  "ep": "067",
+  "time": "0:12",
+  "sec": 12,
+  "tags": [],
+  "note": "remove solen skiner på dammen",
+  "fixed": false,
+  "at": 1796136412619,
+  "render": "2026-12-01 10:44 (händerna, ankungen och slutet, förhandsvisning 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)"
+ },
+ "l5058tigsymx59jcng": {
+  "ep": "067",
+  "time": "3:23",
+  "sec": 203,
+  "tags": [],
+  "note": "more reaction and motion from duck",
+  "fixed": false,
+  "at": 1796163777484,
+  "render": "2026-12-01 10:44 (händerna, ankungen och slutet, förhandsvisning 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)"
  }
 }
