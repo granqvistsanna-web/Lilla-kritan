@@ -2558,5 +2558,13 @@
   "file": "produktion/youtube/shorts/bla/bla-1-vad-ar-blatt.mp4",
   "status": "granska",
   "name": "Short Blå sången: Vad är blått?"
+ },
+ "JP-short-012-2": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-012-2-1201-2359.mp4",
+  "duration": 26.1,
+  "rendered": "2026-12-01 23:59 (ny short)",
+  "file": "produktion/youtube/shorts/bla/bla-2-danspaus.mp4",
+  "status": "granska",
+  "name": "Short Blå sången: Danspaus"
  }
 }
