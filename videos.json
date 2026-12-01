@@ -2494,5 +2494,13 @@
   "file": "produktion/youtube/shorts/katten-hander/katten-hander-1-skumskagg.mp4",
   "status": "granska",
   "name": "Short 057: Ett skumskägg"
+ },
+ "JP-short-057-2": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-057-2-1201-2358.mp4",
+  "duration": 35.6,
+  "rendered": "2026-12-01 23:58 (ny short)",
+  "file": "produktion/youtube/shorts/katten-hander/katten-hander-2-bla-flacken.mp4",
+  "status": "granska",
+  "name": "Short 057: Var är den blå fläcken?"
  }
 }
