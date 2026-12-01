@@ -26,17 +26,16 @@ const FIG = await figurKort(scen, cam, L, G, { fot: FOT, topp: 168, hojd: FH }),
 // Tasspetsarna har ett eget främre kort när de griper rekvisita. Kroppen ligger
 // bakom bollen, tassarna framför; samma riggtransformer används i båda lagren.
 const handCanvas = document.createElement('canvas'); handCanvas.width = 1324; handCanvas.height = 1200;
-const handTex = new THREE.CanvasTexture(handCanvas); handTex.colorSpace = THREE.SRGBColorSpace;
+const handTex = new THREE.CanvasTexture(handCanvas); handTex.colorSpace = THREE.SRGBColorSpace; handTex.premultiplyAlpha = true;
 const handKort = new THREE.Mesh(groda.geometry, groda.material.clone()); handKort.material.map = handTex; handKort.material.emissiveMap = handTex;
-handKort.castShadow = false; handKort.receiveShadow = true; handKort.material.depthTest = false; handKort.material.depthWrite = false; handKort.renderOrder = 10; scen.add(handKort);
-const handBild = new Image();
+handKort.castShadow = false; handKort.receiveShadow = false; Object.assign(handKort.material, { alphaTest: 0.01, transparent: true, premultipliedAlpha: true }); handKort.material.depthTest = false; handKort.material.depthWrite = false; handKort.renderOrder = 10; scen.add(handKort);
+const handBild = new Image(), ARMBILD = [...G.querySelectorAll('.arm-l')].map(e => e.getAttribute('href')), GRIP = { k: 0, a: '' };
 async function handTextur(t) {
-  const ball = t >= S('10') && t < KAST[2].slapp, plock = t >= PLOCK[0] - 0.45 && t < RULL + 0.4;
   const stra = t >= STRA_TA[0] && t < STRA_NER[0] + 1.15;
-  handKort.visible = groda.visible && (ball || plock || stra);
+  handKort.visible = groda.visible && (stra || GRIP.k > 0.01);
   if (!handKort.visible) return;
   const svg = $('kort').cloneNode(true), fig = svg.querySelector('.figuren');
-  const val = new Set([...(ball || plock ? ['arm-l', 'arm-l2'] : []), ...(stra ? ['arm-r'] : [])]);
+  const val = new Set(stra ? ['arm-r'] : []);
   [...fig.children].forEach(e => { if (!val.has(e.getAttribute('class'))) e.remove(); });
   svg.querySelector('.skugga')?.remove();
   [...fig.children].forEach((e, i) => {
@@ -44,6 +43,11 @@ async function handTextur(t) {
     svg.querySelector('defs').insertAdjacentHTML('beforeend', `<clipPath id="grepp-${i}"><circle cx="${x}" cy="${y}" r="65"/></clipPath>`);
     e.setAttribute('clip-path', `url(#grepp-${i})`);
   });
+  if (GRIP.k > 0.01) {   // hela armen över bollen: roten tonas in i kroppen (som riggens -fram), vit kant bara längst ut mot tassen
+    const [rx, ry] = L.RIGG['arm-l'], [hx, hy] = window.HAND.l, tona = (id, a, b) => `<linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${rx}" y1="${ry}" x2="${hx}" y2="${hy}"><stop offset="${a}" stop-color="#000"/><stop offset="${b}" stop-color="#fff"/></linearGradient><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="url(#${id}g)"/></mask>`;
+    svg.querySelector('defs').insertAdjacentHTML('beforeend', tona('gripA', 0, 0.28) + tona('gripB', 0.5, 0.85));
+    svg.querySelector('#figurer').insertAdjacentHTML('beforeend', `<g class="grip" transform="${G.getAttribute('transform') || ''} ${fig.getAttribute('transform')} ${GRIP.a}"><image href="${ARMBILD[1]}" width="1024" height="1024" mask="url(#gripA)"/><image href="${ARMBILD[0]}" width="1024" height="1024" mask="url(#gripB)"/></g>`);
+  }
   const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' }));
   handBild.src = url; await handBild.decode(); URL.revokeObjectURL(url);
   const ctx = handCanvas.getContext('2d'); ctx.clearRect(0, 0, 1324, 1200); ctx.drawImage(handBild, 0, 0, 1324, 1200); handTex.needsUpdate = true;
@@ -51,9 +55,24 @@ async function handTextur(t) {
 }
 ljuset(scen); const DOF = djupskarpa(SC), KR = kritan(cam), { glimt, skarm } = KR;
 
+// Slutet (Sanna 1/12 "polish closing book"): hela boken i bild, figurerna viks först, pärmen faller mjukare och hela medaljongen ryms i irisen.
+// Bara 067; raden 38 i rader.mjs har samma längd och ljudtider.
+Object.assign(SLUTET, { ut: 1.15, ner: [0.3, 0.5], parm: [1.05, 1.7], aka: [1.55, 2.95], avstand: 1.45, ring: 400, iris: [2.5, 3.05, 3.3, 3.55], langd: 3.65 });
+VY.ankanara = () => [v3(0.02, 0.27, 1.06), v3(-0.015, 0.15, 0.6), 30];
+VY.slut = () => [v3(-0.15, 1.95, 3.15), v3(0, 0.22, -0.1), 32];
+
 // ---- tiderna (orden mätta i röstfilerna) ----
 const OPPNA = S('02'), STANG = S('38'), FALL = fallning(satt, OPPNA, STANG, { ner: SLUTET.ner, parm: SLUTET.parm, slag: true });
-const ORDNING = FALL.upp([...U.BAK, ...U.SKOG, ...U.VASSEN, U.NACK, U.PL_K]); FALL.ner([...ORDNING, FIG]); FIG.upp = 0;
+const ORDNING = FALL.upp([...U.BAK, ...U.SKOG, ...U.VASSEN, U.NACK, U.PL_K]); FIG.z = 0.56; FIG.hog = 0.014; FIG.upp = 0;
+const ANKK = { z: 0.6, hog: 0.02 }, BOLLK = { z: 0.5 }; for (const k of [ANKK, BOLLK]) k.upp = 0;
+FALL.ner([...ORDNING, FIG, ANKK, BOLLK]);
+// kortens baksidor får kortens egen bild när boken stängs (annars ligger vita pappersfläckar på sidan)
+const BAKSIDOR = [...ORDNING, FIG].map(k => [k.m, k.m.children.find(c => c.isMesh)]).filter(([, c]) => c).map(([m, c]) => {
+  const ny = new THREE.MeshLambertMaterial({ map: m.material.map, color: m.material.color, emissiveMap: m.material.map, emissive: new THREE.Color(0.14, 0.14, 0.14), alphaTest: 0.5, side: THREE.BackSide });
+  return [c, c.material, ny]; });
+const dubbel = [U.anka, ...U.boll.children.filter(m => m.isMesh)];
+function stangsida(pa) { for (const [c, vit, ny] of BAKSIDOR) c.material = pa ? ny : vit;
+  for (const m of dubbel) { const s = pa ? THREE.DoubleSide : THREE.FrontSide; if (m.material.side !== s) { m.material.side = s; m.material.needsUpdate = true; } } }
 const PUH = [['11', 14, 1.68], ['11b', 14, 1.68], ['11c', 14, 1.68], ['14', 21, 2.12]].map(([r, n, o]) => ({ r, n, t: MAL(r, n) + o, a: MAL(r, n) + (n === 21 ? 0.6 : 0) }));
 const KAST = ['18', '19', '20'].map(r => ({ r, a: MAL(r, 27), slapp: MAL(r, 27) + 1.6 }));   // ett 0,05 · två 0,57 · tre 1,0 · kasta 1,57
 const LUFT = S('12') + 0.5, FLYG = [LUFT + 0.5, S('12b') + 0.35], PROPP_I = MAL('14b', 22) + 0.6;
@@ -220,7 +239,10 @@ function anka(t) {
   const glad = (a, b) => { const e = bump(a, b, t, 0.4); p.vinge += -e * (16 - 14 * Math.cos(T * 1.9 * (t - a))); p.nabb = Math.max(p.nabb, 0.55 * bump(a + 0.2, b - 0.2, t)); };
   let x = KL(t, [S('15') + 0.3, -0.52], [S('15') + 1.2, -0.425], [S('16') + 0.1, -0.425], [S('16') + 2.4, -0.28], [S('16') + 2.6, -0.28], [S('17') + 0.8, -0.12], [S('17') + 2.2, -0.02],
     [S('18b') + 0.4, -0.02], [S('18b') + 1.15, -0.02], [S('18b') + 2.4, -0.04], [KAST[1].a + 3.4, -0.04], [PUTT[1] - 0.1, W2[0] - 0.165], [PUTT[1] + 1.2, 0.0]), z = KL(t, [S('17'), 0.15], [S('17') + 2, 0.14], [KAST[1].a + 3.4, 0.14], [PUTT[1] - 0.1, 0.165]);
-  let y = -U.SIMSANK + 0.003 * Math.sin(T * 0.45 * t), sim = t < HOPPA[0] + 0.25, rot = 2 * Math.sin(T * 0.4 * t);
+  let y = -U.SIMSANK + 0.003 * Math.sin(T * 0.45 * t), sim = t < HOPPA[0] + 0.25, rot = 2 * Math.sin(T * 0.4 * t), sy = 1;
+  const hopp = (a, h) => { const u = (t - a) / 0.42; if (u > -0.3 && u < 1.4) { y += h * Math.sin(Math.PI * k01(u)); sy += 0.06 * bump(a + 0.02, a + 0.3, t, 0.1) - 0.09 * bump(a - 0.12, a + 0.03, t, 0.08) - 0.08 * bump(a + 0.39, a + 0.58, t, 0.08); } };
+  const gladOga = (a, b) => { if (t > a && t < b) p.glad = 1; };
+  const trampa = (a, b, k) => { const g = k * bump(a, b, t, 0.2), f = T * 1.9 * (t - a); p.ben = p.ben.map((v, i) => v + (i ? -18 : 18) * g * Math.sin(f)); rot += 4 * g * Math.sin(f); y += 0.005 * g * Math.abs(Math.sin(f)); };
   [S('15') + 1.0, S('16') + 0.5, S('16') + 0.9, MAL('17', 25) + LN(25) + 0.3, MAL('17', 25) + LN(25) + 0.8].forEach(a => kv(a)); glad(MAL('17', 26) + 0.3, MAL('17', 26) + 2.0);
   for (const { r, slapp } of KAST) { p.huvud -= 13 * bump(slapp + 0.1, slapp + (r === '20' ? 1.8 : 0.9), t, 0.3); if (r !== '20') glad(slapp + 1.7, slapp + 3.0); }
   for (const b of PUTT) { p.huvud += -12 * bump(b - 0.75, b - 0.05, t, 0.3) + 18 * bump(b - 0.12, b + 0.5, t, 0.16); glad(b + 1.2, b + 2.4); }
@@ -234,6 +256,18 @@ function anka(t) {
     const nyfiken = bump(NASA - 0.5, NASA + 0.6, t, 0.3);
     p.huvud += 9 * nyfiken;
     p.vinge -= 7 * nyfiken;
+    trampa(NASA - 1.0, NASA + 0.1, 1); trampa(MUMS + 1.1, S('32') + 0.2, 0.8);
+    // tuggar med hela kroppen, sväljer (huvudet upp), skuttar glatt två gånger
+    sy += 0.035 * bump(NASA + 1.1, NASA + 2.2, t, 0.15) * Math.sin(T * 2.6 * (t - NASA));
+    p.huvud -= 13 * bump(NASA + 2.15, NASA + 2.7, t, 0.2); sy += 0.05 * bump(NASA + 2.15, NASA + 2.7, t, 0.2);
+    hopp(NASA + 2.75, 0.03); hopp(NASA + 3.2, 0.024); gladOga(NASA + 2.1, NASA + 3.9);
+    // rad 31: följer grodans bär upp med blicken, gapar med i munnen och jublar på "mums"
+    const folj = bump(TILLG - 0.5, MUMS + 0.1, t, 0.4);
+    p.huvud -= 15 * folj; rot += 3.5 * folj; p.vinge -= 8 * folj; sy += 0.03 * folj;
+    p.nabb = Math.max(p.nabb, 0.75 * bump(TILLG + 0.45, MUMS + 0.1, t, 0.25));
+    hopp(MUMS + 0.15, 0.032); hopp(MUMS + 0.6, 0.026); glad(MUMS + 0.1, MUMS + 1.3); gladOga(MUMS + 0.1, MUMS + 1.5);
+    // rad 32: lägger huvudet på sned mot bäret till barnet, ett litet skutt när det kommer fram
+    rot -= 3 * bump(DIG[0] + 0.1, DIG[1], t, 0.5); hopp(DIG[1] + 0.25, 0.022); gladOga(DIG[1] + 0.2, DIG[1] + 1.6);
     // Tugga, följ sedan sista bäret med blicken och svara på sitt hej då.
     [NASA + 1.15, NASA + 1.55, NASA + 1.95].forEach(a => kv(a, 0.3));
     p.huvud += 7 * bump(DIG[0], DIG[1] + 0.2, t, 0.5);
@@ -246,12 +280,12 @@ function anka(t) {
   // åt grodan (Sanna 30/11): höger i dammen, vänster i land. Hen vänder i ett litet skutt, högst upp i skuttet, aldrig ett snurr
   for (const v of VAND.slice(1)) y += 0.035 * Math.sin(Math.PI * k01((t - v + 0.2) / 0.4));
   const ri = VAND.filter(v => t >= v).length % 2 ? -1 : 1;
-  return { x, y, z, sim, rot: rot * ri, p, ri, syns: t > S('15') + 0.2 };
+  return { x, y, z, sim, sy, rot: rot * ri, p, ri, syns: t > S('15') + 0.2 };
 }
 
 // ---- strået och bären ----
 const STRA_NER = [DIG[1] + 0.25, S('33') + 0.9];
-const STRA_MARK = [BORT[0] + 0.22, Y + 0.012, BORT[1] + 0.12];
+const STRA_MARK = [BORT[0] + 0.13, Y + 0.012, BORT[1] + 0.12];
 const straL = t => { const s = [plats(t)[0] + 0.15, Y + 0.16, plats(t)[1] + 0.012], g = { p: s, r: Math.PI / 2 - 0.06, k: 1 }, q = { p: [STRAPOS[0], Y + 0.1 + 0.004 * Math.sin(t * 3), STRAPOS[1]], r: 0.1 + 0.03 * Math.sin(t * 2.2), k: 1 };
   if (t < STRA_TA[0]) return t < STRA_KLAR ? { p: [STRAPOS[0], Y + 0.06, STRAPOS[1]], r: 0, k: 1 } : { ...q, r: lerp(0, q.r, mjuk((t - STRA_KLAR) / 0.5)), p: [q.p[0], lerp(Y + 0.06, q.p[1], mjuk((t - STRA_KLAR) / 0.5)), q.p[2]] };
   const u = mjuk((t - STRA_TA[0]) / (STRA_TA[1] - STRA_TA[0])); if (u < 1) return { p: bage(q.p, g.p, 0.06, u), r: lerp(q.r, g.r, u), k: 1 };
@@ -312,24 +346,40 @@ function handTill(n, punkt, k = 1) {
   const nu = new DOMPoint(...hand).matrixTransform(e.transform.baseVal.consolidate().matrix);
   els.forEach(a => a.setAttribute('transform', `translate(${(mal.x - nu.x) * k} ${(mal.y - nu.y) * k}) ${a.getAttribute('transform')}`));
 }
+// Greppet om bollen (Sanna 1/12 "polish hands so they dont fly around in the air"): den främre armen ligger hel från kroppen ut över
+// bollens undersida, den bakre stöder bakifrån och bara tassen sticker fram vid kanten. Båda vrids hela, inga lösa tassar.
+const HALLT = [[S('10'), LUFT - 0.45, 0.01], [S('14'), S('14b') + 0.05, 0.01]];   // i famnen räcker riggens egna armar: bollen ligger bakom dem
+const G1 = Math.PI / 180;
+// en punkt i världen → figurens px, sedd från kameran (så att djupskillnaden inte ger glapp i närbild)
+function figPunkt(p, z) {
+  const u = (groda.position.z - cam.position.z) / (z - cam.position.z), x = lerp(cam.position.x, p[0], u), y = lerp(cam.position.y, p[1], u);
+  return new DOMPoint(512 + (x - groda.position.x) / FIG.ENHET, FOT - (y - groda.position.y) / FIG.ENHET).matrixTransform(G.querySelector('.arm-l').parentNode.getCTM().inverse().multiply(G.getCTM()));
+}
+// armen e vriden i ett stycke så att tassen ligger i H och armen pekar åt dir (grader, från tassen mot roten); k 0–1 från posens läge
+function armT(e, H, dir, k) {
+  const [rx, ry] = L.RIGG['arm-l'], [hx, hy] = window.HAND.l, M = e.transform.baseVal.consolidate().matrix, nh = new DOMPoint(hx, hy).matrixTransform(M), nr = new DOMPoint(rx, ry).matrixTransform(M);
+  const n0 = Math.atan2(nr.y - nh.y, nr.x - nh.x); let d = dir * G1 - n0; d = Math.atan2(Math.sin(d), Math.cos(d));
+  return `translate(${lerp(nh.x, H.x, k).toFixed(2)} ${lerp(nh.y, H.y, k).toFixed(2)}) rotate(${((n0 + d * k - Math.atan2(ry - hy, rx - hx)) / G1).toFixed(2)}) translate(${-hx} ${-hy})`;
+}
+function gripArm(H, dir, k) { const A = G.querySelector('.arm-l'); GRIP.k = k; GRIP.a = armT(A, H, dir, k); if (k > 0.01) A.setAttribute('opacity', 0); }
+function grepp(t) {
+  const h = HALLT.find(([a, b]) => t >= a && t < b + 0.4); GRIP.k = 0; if (!h) return;
+  const k = mjuk((t - h[0]) / h[2]) * (1 - mjuk((t - h[1]) / 0.4)), b = boll(t), sy = b.typ === 'platt' ? 0.37 : b.sy ?? 1, r = b.d * 0.5;
+  const pa = (v, m) => figPunkt([b.p[0] + r * m * Math.cos(v * G1), b.p[1] + r * m * sy * Math.sin(v * G1)], b.p[2]);
+  const cx = figPunkt(b.p, b.p[2]).x, dir = cx > 190 ? lerp(70, 130, k01((cx - 190) / 90)) : lerp(12, 70, k01((cx - 40) / 150));
+  gripArm(pa(lerp(-40, -66, k01((cx - 40) / 150)), 0.74), dir, k);
+  const B = G.querySelector('.arm-l2'); B.setAttribute('transform', armT(B, pa(236, 1.1), -35, k)); if (k > 0.5) B.setAttribute('opacity', 1);
+}
 function kontakter(t, b, st) {
-  // Båda tassarna omsluter bollens nederkant när grodan blåser.
-  const blas = bump(S('10') + 0.25, LUFT - 0.1, t, 0.35) + bump(S('14') + 0.2, S('14b') + 0.6, t, 0.35);
-  if (blas > 0) {
-    const sy = b.typ === 'platt' ? 0.28 : b.sy ?? 1;
-    handTill('arm-l', [b.p[0] - b.d * 0.25, b.p[1] - b.d * sy * 0.34, b.p[2]], Math.min(1, blas));
-    handTill('arm-l2', [b.p[0] + b.d * 0.25, b.p[1] - b.d * sy * 0.39, b.p[2]], Math.min(1, blas));
+  grepp(t);
+  // Tassen når varje bär innan det lämnar plantan, följer det in till famnen och håller under bären tills de rullar ut: hela armen
+  // framför kroppen, som greppet om bollen, i en enda väg. Aldrig in på magen (bäret längst till höger sitter bakom kroppen).
+  const pk = mjuk((t - PLOCK[0] + 0.45) / 0.35) * (1 - mjuk((t - RULL - 0.1) / 0.35));
+  if (pk > 0) {
+    const vila = HANDB(1, t), under = [vila[0] + 0.004, vila[1] - 0.016, vila[2]]; let q = t < PLOCK[0] ? U.barPa(0) : under;
+    PLOCK.forEach((a, i) => { if (t >= a) { const u = mjuk((t - a) / 0.55); q = mix3(bar(i, t).p, under, u); const n = PLOCK[i + 1]; if (n && t > n - 0.35) q = mix3(q, U.barPa(i + 1), mjuk((t - n + 0.35) / 0.35)); } });
+    const H = figPunkt([q[0] + 0.012, q[1] - 0.008], q[2]); H.x = Math.min(H.x, 205); gripArm(H, Math.atan2(560 - H.y, 330 - H.x) / G1, pk);
   }
-  if (t >= PLOCK[0] + 0.45 && t < RULL + 0.2) {
-    handTill('arm-l2', [HANDB(1, t)[0], HANDB(1, t)[1] - 0.014], bump(PLOCK[0] + 0.2, RULL + 0.3, t, 0.3));
-    const klar = mjuk((t - PLOCK[2] - 0.3) / 0.4);
-    handTill('arm-l', [HANDB(1, t)[0] - 0.02, HANDB(1, t)[1] - 0.004], klar);
-  }
-  // Tassen når varje bär innan det lämnar plantan; följ med in till famnen.
-  PLOCK.forEach((a, i) => {
-    const k = bump(a - 0.45, a + 0.8, t, 0.3);
-    if (k > 0) { const q = bar(i, t).p; handTill('arm-l', [q[0] + 0.012, q[1] - 0.008, q[2]], k); }
-  });
   const hall = mjuk((t - STRA_TA[0]) / 0.45) * (1 - mjuk((t - STRA_NER[0] - 0.55) / 0.6));
   if (hall > 0) handTill('arm-r', paStra(st, -0.065), hall);
 }
@@ -344,7 +394,7 @@ async function bildruta(t) {
   const PR = bump(KAST[2].slapp + 1.6, KAST[2].slapp + 2.6, t, 0.2) + 0.7 * bump(S('23') + 2.5, S('23') + 3.5, t, 0.3) + 0.6 * bump(MAL('35', 48), MAL('35', 48) + 1.6, t, 0.3); U.PL_K.m.rotation.z = 0.012 * Math.sin(t * 1.7) + 0.05 * PR * Math.sin(t * 9);
   // grodan
   const g = plats(t), [f, p, kors] = grodan(t), vis = t >= S('04') - 0.05;
-  groda.position.set(g[0], FIG.y, g[1]); vik(FIG, FALL.e(FIG, t, 1)); groda.visible = vis && t < STANG + 1.1;
+  groda.position.set(g[0], FIG.y, g[1]); vik(FIG, FALL.e(FIG, t, 1)); groda.visible = vis; stangsida(t >= STANG);
   L.rita(G, f, p); puffa(puffK(t));
   if (kors > 0.02) [...G.querySelectorAll('.oga')].forEach((o, i) => o.setAttribute('transform', o.getAttribute('transform').replace(/translate\(([-\d.]+) ([-\d.]+)\)/, (_, x, y) => `translate(${+x + kors * (i ? -11 : 11)} ${+y - 13 * kors})`)));
   MUN = munnen();
@@ -353,16 +403,18 @@ async function bildruta(t) {
   if (vis) await FIG.textur(t);
   await handTextur(t);
   // bollen
-  const slutK = 1 - mjuk((t - STANG - SLUTET.ner[0]) / 0.3);
-  U.stallBoll(t >= S('08') + 0.58 && slutK > 0.02 ? b : {}); if (slutK < 1) { U.boll.scale.multiplyScalar(slutK); U.boll.position.y = Y + 0.08 * slutK; }
+  U.stallBoll(t >= S('08') + 0.58 ? b : {});
+  const be = FALL.e(BOLLK, t, 1), br = b.d * 0.47; U.boll.rotation.x = Math.PI / 2 * (1 - be);   // viks framåt som ett kort, kring foten
+  if (be < 1) { const a = U.boll.rotation.x; U.boll.position.y = Y + 0.006 * (1 - be) + br * Math.cos(a); U.boll.position.z = b.p[2] + br * Math.sin(a); }
   const iv = Math.hypot((b.p[0] - DAMM.x) / DAMM.rx, (b.p[2] - DAMM.z) / DAMM.rz), hh = b.p[1] - Y - b.d * 0.47 * (b.typ === 'platt' ? 0.37 : b.sy ?? 1), vat = U.boll.visible && iv < 0.95 && b.p[1] < Y + b.d * 0.5;
   U.ring(0, b.p[0], b.p[2], vat ? b.d * 0.95 * (1 + 0.05 * Math.sin(t * 3)) : 0);
-  U.bollSkugga.visible = U.boll.visible && iv > 1 && hh < 0.12 && slutK > 0.9; U.bollSkugga.position.set(b.p[0], Y + 0.001, b.p[2] + 0.004); U.bollSkugga.scale.setScalar(b.d * 0.95 * (1 - 3 * Math.max(0, hh)));
+  U.bollSkugga.visible = U.boll.visible && iv > 1 && hh < 0.12 && be > 0.9; U.bollSkugga.position.set(b.p[0], Y + 0.001, b.p[2] + 0.004); U.bollSkugga.scale.setScalar(b.d * 0.95 * (1 - 3 * Math.max(0, hh)));
   // ankungen
-  const A = anka(t); U.anka.visible = A.syns && slutK > 0.02; U.anka.position.set(A.x, Y + A.y, A.z); U.anka.rotation.z = A.rot * Math.PI / 180; U.anka.scale.set(A.ri, slutK, 1);
+  const A = anka(t); U.anka.visible = A.syns; const ae = FALL.e(ANKK, t, 1);
+  U.anka.position.set(A.x, Y + lerp(ANKK.hog, A.y, ae), A.z); U.anka.rotation.set(Math.PI / 2 * (1 - ae), 0, A.rot * Math.PI / 180 * ae); U.anka.scale.set(A.ri, A.sy, 1);
   if (U.anka.visible) await U.ritaAnka({ ...A.p, vatten: A.sim }); U.ring(1, A.x - 0.012 * A.ri, A.z, U.anka.visible && A.sim ? 0.115 * (1 + 0.05 * Math.sin(t * 3 + 1)) : 0);
   // strået, bären
-  U.STRA.visible = t >= STRA_KLAR - 0.05 && slutK > 0.02; U.STRA.position.set(...st.p); U.STRA.rotation.z = st.r; U.STRA.scale.setScalar(st.k * slutK);
+  U.STRA.visible = t >= STRA_KLAR - 0.05; U.STRA.position.set(...st.p); U.STRA.rotation.z = st.r; U.STRA.scale.setScalar(st.k);
   const barUpp = reser((t - OPPNA - 1.5) / 0.4); U.BAREN.forEach((m, i) => { const q = bar(i, t), k = q.k * (t < OPPNA + 2.2 ? Math.max(0, barUpp) : 1); m.visible = k > 0.02 && t > OPPNA + 1.5 && t < S('33'); m.position.set(...q.p); m.rotation.z = q.r; m.scale.setScalar(k); });
   DOF.fokus(KAM.aktiv(t)); scen.updateMatrixWorld(true);
   let ov = plask(t) + luft(t) + KR.rita(t) + siffror(t);
@@ -384,6 +436,8 @@ for (const r of RAD) {
   if (r.id === '02') continue;
   if (r.id === '18b') { vy(r.s, 'anka', g); glid(PUTT[0] + 0.75, 1.1, 'lek', g); forra = 'lek'; continue; }
   if (r.id === '16') { vy(r.s, 'vass', g); vy(r.s + 3.25, 'lek', g); forra = 'lek'; continue; }
+  if (r.id === '30') { vy(r.s, 'ge', g); vy(NASA + 1.0, 'ankanara', g); vy(S('31'), 'ge', g); forra = 'ge' + pl; continue; }
+  if (r.id === '31') continue;
   if (r.id === '38') { KAM.slutet(r.s, insida); continue; }
   if (key === forra) continue; forra = key;
   if (GLID[r.id]) glid(r.s + GLID[r.id][0], GLID[r.id][1], namn, g); else vy(r.s, namn, g);

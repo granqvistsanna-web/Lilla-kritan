@@ -119,7 +119,7 @@ export const RADER = [
   R('35', 'Plantan', [[48, 0.4]], 1.2, 'Plantan vajar, glimtar', { vy: 'planta-nara', boll: { d: 0.16, p: [-0.92, Y + 0.08, 0.42], v: 0, m: { v: 2.4, i: 1 } } }, [['glimt/glimt-2', 0.6]]),
   R('36', 'Halvbild', [[49, 0.6]], 2.2, 'Grodan vinkar, armen bakom kroppen', { vy: 'hejda', fig: F({ p: BORT, e: 'jatteglad', po: { armar: [84, 0] } }) }, [['groda-hejda/groda-hejda-1', 2]]),
   R('37', 'Båda, halvbild', [[50, 0.4]], 1.4, 'Båda vinkar klart', { anka: { p: [0.02, 0.56], pa: { vinge: -34, nabb: 0.6 } } }, [['groda-hejda/groda-hejda-1', 2.2]]),
-  R('38', 'Skrivbordet', [], 3.05, 'Kameran ut, korten ner, pärmen stängs, kritiris', { ...START }, [['prassel-tyg/prassel-tyg-1', 0.8], ['landa-mjuk/landa-mjuk-1', 1.3]]),
+  R('38', 'Skrivbordet', [], 3.65, 'Kameran ut, korten ner, pärmen stängs, kritiris', { ...START }, [['prassel-tyg/prassel-tyg-1', 1.0], ['landa-mjuk/landa-mjuk-1', 1.7]]),
 ];
 // läget ärvs från raden före
 { let s = {}; for (const r of RADER) r.s = s = { ...s, ...r.s }; }
