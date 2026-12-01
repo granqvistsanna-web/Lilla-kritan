@@ -94,6 +94,7 @@ FORSTA_TYST = False                     # sätts i main
 BIT_PA_JA = {'pussel-lucka-13', 'pussel-lucka-10'}         # QA 26/11 (J05): första biten kommer in på "Ja!" i stället för efter repliken (ingen tom bricka)
 JA = {'jul-oppna-1': 1.83, 'jul-oppna-2': 1.22, 'jul-oppna-4': 1.21, 'jul-oppna-10': 1.27}   # s in i röstfilen där "Ja!" börjar (silencedetect −35 dB)
 ANDAS_FILMER = {'pussel-lucka-10'}      # QA 27/11 (J10): hela bilden andas svagt (1,000–1,010 på 4 s), så att den aldrig står helt still i gissningspauserna
+VAGGA_FILMER = {'pussel-mix-6', 'pussel-mix-6b'}      # Sanna 1/12: brickan vaggar svagt (±0,5°, 3 s) i gissapausen, så att bilden aldrig står still
 NAMN = ''                               # sätts i main
 
 
@@ -535,7 +536,9 @@ def rendera(p, rd, f0, ljud, tagn, forsta, sista):
         else:
             t += MELLAN
         if n == 2:
+            vagga0 = land + 0.2
             t += sag(tagn.ta('vad-blir-det'), t + 0.1) + 0.1 + FRAGA
+            vagga1 = t
     klar = t + 0.2
     ljud.append((E + f'glitter/glitter-{k % 4 + 1}.m4a', T0 + klar, 0.35))
     svar_t = klar + 1.1
@@ -630,6 +633,9 @@ def rendera(p, rd, f0, ljud, tagn, forsta, sista):
         if VISA_TEXT:
             for a_, b_, text in rader:
                 if a_ <= tt < b_: textrad(ram, text)
+        if NAMN in VAGGA_FILMER and vagga0 < tt < vagga1:
+            mj = easeio(min(1, (tt - vagga0) / 0.8)) * easeio(min(1, (vagga1 - tt) / 0.8))
+            ram = ram.rotate(0.5 * mj * math.sin(2 * math.pi * (tt - vagga0) / 3.0), Image.BICUBIC, center=MITT, fillcolor=PAPPER + (255,))
         if NAMN in ANDAS_FILMER:
             sa = 1.005 - 0.005 * math.cos(2 * math.pi * (T0 + tt) / 4.0)
             ram = ram.resize((round(W * sa), round(H * sa)), Image.BICUBIC)

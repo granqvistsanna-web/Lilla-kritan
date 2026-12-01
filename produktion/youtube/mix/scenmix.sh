@@ -80,7 +80,7 @@ ffmpeg -loglevel error -y -i $T/hel.wav -i $T/svep.wav -filter_complex \
   "[1]asplit=$m$x;$afk[0]${sm}amix=inputs=$((m+1)):duration=first:normalize=0,alimiter=limit=0.84:level=false[a]" -map "[a]" $AU $T/omastrad.wav
 rm $T/hel.wav
 # mastringen: samma lyft över hela mixen till −14 LUFS, topparna under −1,5 dBTP efter AAC (som avsnitten)
-ffmpeg -loglevel error -y -i $T/omastrad.wav -af "volume=$(awk "BEGIN{print -14-($(lufs $T/omastrad.wav))}")dB,alimiter=limit=0.76:level=false" $AU $T/ljud.wav; rm $T/omastrad.wav
+ffmpeg -loglevel error -y -i $T/omastrad.wav -af "volume=$(awk "BEGIN{print -14-($(lufs $T/omastrad.wav))}")dB,alimiter=limit=0.73:level=false" $AU $T/ljud.wav; rm $T/omastrad.wav
 ffmpeg -loglevel error -y -i $T/hel.mp4 -i $T/ljud.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart $UT
 rm -rf $T
 langd $UT; cat kapitel.txt

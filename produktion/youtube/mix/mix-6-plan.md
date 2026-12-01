@@ -4,7 +4,7 @@
 
 Från 28/11 gäller fortfarande: ingen Tittut alls, sex nya pussel, inget från Skogen i Gissa. **Ändrat:** sångerna 006 och 014 är borta, eftersom de inte är med i listan 30/11. 055, 059 och 066 är nya i listan.
 
-**Delad i två (Sanna 30/11):** utkastet på 72:20 var bra men för långt. **Mix 6 höst och vinter (37:55)** och **Mix 7 vår och sommar (37:45)**, nio Gissa i varje (fler Gissa, Sanna 30/11). Motorn är `scenmix.sh`, delarna och klipptiderna står i `mix-6/delar.sh` och `mix-7/delar.sh`. Pusslen är omrenderade i 1080p. Båda byggda 30/11. Miniatyrerna godkända 30/11, YouTube-texterna i `mix-N/youtube.md`.
+**Delad i två (Sanna 30/11):** utkastet på 72:20 var bra men för långt. **Mix 6 höst och vinter (37:55)** och **Mix 7 vår och sommar (39:08)**, nio Gissa i mix 6 och tretton i mix 7 (fler Gissa, Sanna 30/11; päron, majs, paprika och broccoli, Sanna 1/12). Motorn är `scenmix.sh`, delarna och klipptiderna står i `mix-6/delar.sh` och `mix-7/delar.sh`. Pusslen är omrenderade i 1080p. Mix 6 byggd 30/11, mix 7 byggd 1/12. Miniatyrerna godkända 30/11, YouTube-texterna i `mix-N/youtube.md`.
 
 ## Delarna
 
@@ -92,25 +92,30 @@ Långa berättelser blandas med korta lekar, samma figur är aldrig med i två b
 1. Intro
 2. Räven plockar blåbär
 3. Gissa teckningen: blomman
-4. Våren i boken
-5. Gissa teckningen: katten
-6. Gissa teckningen: ankan
-7. Kaninen går på pottan
-8. Pussel: badankan, paraplyet, tandborsten
-9. Tvättbjörnen bygger i sanden
-10. Gissa teckningen: spaden
-11. Katten tvättar händerna
-12. Gissa teckningen: bussen
-13. Gissa teckningen: tåget
-14. Sommaren i boken
-15. Gissa teckningen: glassen
-16. Gissa teckningen: cykeln
-17. Kaninen går till tandläkaren
-18. Gissa teckningen: båten
-19. Pandan leker ute
-20. Prenumerera
+4. Gissa teckningen: päronet
+5. Våren i boken
+6. Gissa teckningen: katten
+7. Gissa teckningen: ankan
+8. Kaninen går på pottan
+9. Pussel: badankan, paraplyet, tandborsten
+10. Gissa teckningen: majsen
+11. Tvättbjörnen bygger i sanden
+12. Gissa teckningen: spaden
+13. Gissa teckningen: paprikan
+14. Katten tvättar händerna
+15. Gissa teckningen: bussen
+16. Gissa teckningen: tåget
+17. Sommaren i boken
+18. Gissa teckningen: glassen
+19. Gissa teckningen: cykeln
+20. Kaninen går till tandläkaren
+21. Gissa teckningen: båten
+22. Gissa teckningen: broccolin
+23. Pandan leker ute
+24. Prenumerera
 
 ## Kvar
+
 
 1. Sanna godkänner mix 6 och mix 7 på feedbacksidan.
 2. Uppladdning på YouTube (`youtube.md`), sedan filmerna till iCloud `Mixar/` med länkar tillbaka.
