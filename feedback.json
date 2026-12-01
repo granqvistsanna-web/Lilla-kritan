@@ -15516,9 +15516,10 @@
   "sec": 9,
   "tags": [],
   "note": "too loud sound effects",
-  "fixed": false,
+  "fixed": true,
   "at": 1796132978901,
-  "render": "2026-12-01 10:29 (Slutfilm 1080p)"
+  "render": "2026-12-01 10:29 (Slutfilm 1080p)",
+  "fixedAt": 1796134652219
  },
  "b2wo9wsbbxmx4r7gqm": {
   "ep": "012",
@@ -15526,9 +15527,10 @@
   "sec": 4,
   "tags": [],
   "note": "intro cut off awardly restore",
-  "fixed": false,
+  "fixed": true,
   "at": 1796132989822,
-  "render": "2026-12-01 10:29 (Slutfilm 1080p)"
+  "render": "2026-12-01 10:29 (Slutfilm 1080p)",
+  "fixedAt": 1796134652219
  },
  "jexeog2yqhmx4r8fzl": {
   "ep": "012",
@@ -15536,9 +15538,10 @@
   "sec": 22,
   "tags": [],
   "note": "tut tut in song sounds odd here add fox sound effect to cover it up a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1796133035505,
-  "render": "2026-12-01 10:29 (Slutfilm 1080p)"
+  "render": "2026-12-01 10:29 (Slutfilm 1080p)",
+  "fixedAt": 1796134652219
  },
  "9jfdynaqlzmx4r8sk0": {
   "ep": "012",
@@ -15546,9 +15549,10 @@
   "sec": 29,
   "tags": [],
   "note": "fox can maybe be a bit bigger",
-  "fixed": false,
+  "fixed": true,
   "at": 1796133051792,
-  "render": "2026-12-01 10:29 (Slutfilm 1080p)"
+  "render": "2026-12-01 10:29 (Slutfilm 1080p)",
+  "fixedAt": 1796134652219
  },
  "1ks06sp3dpmx4r9cat": {
   "ep": "012",
@@ -15556,9 +15560,10 @@
   "sec": 31,
   "tags": [],
   "note": "showtrain better, zoom out a btit, crop better",
-  "fixed": false,
+  "fixed": true,
   "at": 1796133077381,
-  "render": "2026-12-01 10:29 (Slutfilm 1080p)"
+  "render": "2026-12-01 10:29 (Slutfilm 1080p)",
+  "fixedAt": 1796134652219
  },
  "3pr3sxr6w8mx4r9xb1": {
   "ep": "012",
@@ -15566,9 +15571,10 @@
   "sec": 53,
   "tags": [],
   "note": "zoom out a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1796133104605,
-  "render": "2026-12-01 10:29 (Slutfilm 1080p)"
+  "render": "2026-12-01 10:29 (Slutfilm 1080p)",
+  "fixedAt": 1796134652219
  },
  "1i3dqcq246mx4ra7iv": {
   "ep": "012",
@@ -15576,9 +15582,10 @@
   "sec": 60,
   "tags": [],
   "note": "polish transition",
-  "fixed": false,
+  "fixed": true,
   "at": 1796133117847,
-  "render": "2026-12-01 10:29 (Slutfilm 1080p)"
+  "render": "2026-12-01 10:29 (Slutfilm 1080p)",
+  "fixedAt": 1796134652219
  },
  "evg71b8xuumx4raj4p": {
   "ep": "012",
@@ -15586,9 +15593,10 @@
   "sec": 56,
   "tags": [],
   "note": "have camera follow bird dbetter",
-  "fixed": false,
+  "fixed": true,
   "at": 1796133132889,
-  "render": "2026-12-01 10:29 (Slutfilm 1080p)"
+  "render": "2026-12-01 10:29 (Slutfilm 1080p)",
+  "fixedAt": 1796134652219
  },
  "6ynicdv907mx4raxiv": {
   "ep": "012",
@@ -15596,9 +15604,10 @@
   "sec": 64,
   "tags": [],
   "note": "socks in pairs, recreate image more polished",
-  "fixed": false,
+  "fixed": true,
   "at": 1796133151543,
-  "render": "2026-12-01 10:29 (Slutfilm 1080p)"
+  "render": "2026-12-01 10:29 (Slutfilm 1080p)",
+  "fixedAt": 1796134652219
  },
  "ire6p0id7imx4rbc0u": {
   "ep": "012",
@@ -15606,9 +15615,10 @@
   "sec": 68,
   "tags": [],
   "note": "longer scene",
-  "fixed": false,
+  "fixed": true,
   "at": 1796133170334,
-  "render": "2026-12-01 10:29 (Slutfilm 1080p)"
+  "render": "2026-12-01 10:29 (Slutfilm 1080p)",
+  "fixedAt": 1796134652219
  },
  "jvm3br9ef1mx4rbunm": {
   "ep": "012",
@@ -15616,9 +15626,10 @@
   "sec": 84,
   "tags": [],
   "note": "hill goes away suddenly",
-  "fixed": false,
+  "fixed": true,
   "at": 1796133194482,
-  "render": "2026-12-01 10:29 (Slutfilm 1080p)"
+  "render": "2026-12-01 10:29 (Slutfilm 1080p)",
+  "fixedAt": 1796134652219
  },
  "rynrzx93g7mx4rc8w7": {
   "ep": "012",
@@ -15626,9 +15637,10 @@
   "sec": 90,
   "tags": [],
   "note": "maybe stone on rail makes blueberries fall",
-  "fixed": false,
+  "fixed": true,
   "at": 1796133212935,
-  "render": "2026-12-01 10:29 (Slutfilm 1080p)"
+  "render": "2026-12-01 10:29 (Slutfilm 1080p)",
+  "fixedAt": 1796134652219
  },
  "oyh6m9clqomx4rcnrv": {
   "ep": "012",
@@ -15636,9 +15648,10 @@
   "sec": 96,
   "tags": [],
   "note": "top berrues should fall not the lowest in pile",
-  "fixed": false,
+  "fixed": true,
   "at": 1796133232219,
-  "render": "2026-12-01 10:29 (Slutfilm 1080p)"
+  "render": "2026-12-01 10:29 (Slutfilm 1080p)",
+  "fixedAt": 1796134652219
  },
  "pte3jurumumx4rd7hr": {
   "ep": "012",
@@ -15646,9 +15659,10 @@
   "sec": 113,
   "tags": [],
   "note": "better stomping dance help",
-  "fixed": false,
+  "fixed": true,
   "at": 1796133257774,
-  "render": "2026-12-01 10:29 (Slutfilm 1080p)"
+  "render": "2026-12-01 10:29 (Slutfilm 1080p)",
+  "fixedAt": 1796134652219
  },
  "ksofh0045wmx4rdeg2": {
   "ep": "012",
@@ -15656,9 +15670,10 @@
   "sec": 110,
   "tags": [],
   "note": "better dance help in the corner",
-  "fixed": false,
+  "fixed": true,
   "at": 1796133266786,
-  "render": "2026-12-01 10:29 (Slutfilm 1080p)"
+  "render": "2026-12-01 10:29 (Slutfilm 1080p)",
+  "fixedAt": 1796134652219
  },
  "fw7zj9n2vymx4rdqyn": {
   "ep": "012",
@@ -15666,8 +15681,9 @@
   "sec": 121,
   "tags": [],
   "note": "less closed eyes",
-  "fixed": false,
+  "fixed": true,
   "at": 1796133283007,
-  "render": "2026-12-01 10:29 (Slutfilm 1080p)"
+  "render": "2026-12-01 10:29 (Slutfilm 1080p)",
+  "fixedAt": 1796134652219
  }
 }
