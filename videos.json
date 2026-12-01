@@ -2386,5 +2386,13 @@
   "file": "produktion/youtube/shorts/jul-luckor/lucka-06-katten-graver-i-snon.mp4",
   "status": "granska",
   "name": "Short lucka 6: Katten gräver i snön"
+ },
+ "JP-short-07": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-07-1201-1021.mp4",
+  "duration": 38.5,
+  "rendered": "2026-12-01 10:21 (Med julkalenderintro (2–3 s): Idag öppnar vi lucka 7!)",
+  "file": "produktion/youtube/shorts/jul-luckor/lucka-07-hunden-och-julmaten.mp4",
+  "status": "granska",
+  "name": "Short lucka 7: Hunden och julmaten"
  }
 }
