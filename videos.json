@@ -2599,5 +2599,13 @@
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/gurka/gurka-liggande.mp4",
   "status": "granska",
   "name": "Gissa Gurka 16:9"
+ },
+ "gissa-apelsin": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-apelsin-1202-1431.mp4",
+  "duration": 23.8,
+  "rendered": "2026-12-02 14:31",
+  "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/apelsin/apelsin-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa Apelsin 16:9"
  }
 }
