@@ -2575,5 +2575,13 @@
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/hallon/hallon-liggande.mp4",
   "status": "granska",
   "name": "Gissa Hallon 16:9"
+ },
+ "gissa-kiwi": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-kiwi-1202-1350.mp4",
+  "duration": 24.3,
+  "rendered": "2026-12-02 13:50",
+  "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/kiwi/kiwi-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa Kiwi 16:9"
  }
 }
