@@ -1,0 +1,100 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Prov: turkosa ubåten med grisen i det stora fönstret. ?v=ytan|halvt|under -->
+<style>html,body{margin:0;background:#000}svg{display:block}</style>
+<svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const V = new URLSearchParams(location.search).get('v') ?? 'ytan';
+const G = '../../../assets/karaktarer/grisen-greta/premium/cut/';
+const T = { ljus: '#33CBBC', mork: '#1D9A8E', gul: '#FFCF3A', glas: '#E4F7FF' };
+const HIMMEL = ['#FFDDB4', '#FFB58E'], HAV = ['#4C7FD6', '#1F3F93'];
+
+// Grisen sitter i fönstret, huvudet och magen syns.
+const gris = (x, y) => `
+  <g transform="translate(${x - 215} ${y - 172}) scale(.42)">
+    <image href="${G}greta-arm-l.png" width="1024" height="1024"/>
+    <image href="${G}greta-arm-r.png" width="1024" height="1024"/>
+    <image href="${G}greta-body.png" width="1024" height="1024"/>
+    <image href="${G}greta-ear-l.png" width="1024" height="1024"/>
+    <image href="${G}greta-ear-r.png" width="1024" height="1024"/>
+    <ellipse cx="419" cy="402" rx="18" ry="26" fill="#1d1a18"/><ellipse cx="602" cy="401" rx="18" ry="26" fill="#1d1a18"/>
+    <circle cx="425" cy="392" r="6" fill="#fff"/><circle cx="608" cy="391" r="6" fill="#fff"/>
+    <ellipse cx="371" cy="451" rx="30" ry="19" fill="#f0909c"/><ellipse cx="647" cy="450" rx="30" ry="19" fill="#f0909c"/>
+    <path d="M482 532 Q511 566 540 532" fill="#7a2a1c" stroke="#3a2a22" stroke-width="6" stroke-linejoin="round"/>
+  </g>`;
+
+// Ubåten i egna koordinater, nosen åt höger, mitten i (0,0).
+const form = `
+  <ellipse cx="0" cy="0" rx="390" ry="200"/>
+  <rect x="-150" y="-275" width="190" height="130" rx="40"/>
+  <rect x="-40" y="-345" width="28" height="90" rx="12"/><rect x="-40" y="-350" width="80" height="32" rx="14"/>
+  <path d="M-360 -40 L-470 -120 Q-490 -40 -470 40 L-360 40 Z"/>`;
+const ubat = (x, y, rot, under) => `
+  <g transform="translate(${x} ${y}) rotate(${rot})">
+    <g fill="#fff" stroke="#fff" stroke-width="22" stroke-linejoin="round">${form}<ellipse cx="-510" cy="-38" rx="20" ry="46"/><ellipse cx="-510" cy="38" rx="20" ry="46"/></g>
+    <!-- propellern -->
+    <g fill="${T.gul}"><ellipse cx="-510" cy="-38" rx="20" ry="46"/><ellipse cx="-510" cy="38" rx="20" ry="46"/><circle cx="-500" cy="0" r="18" fill="#E5A91C"/></g>
+    <g fill="${T.ljus}">${form}</g>
+    <clipPath id="skrov"><ellipse cx="0" cy="0" rx="390" ry="200"/></clipPath>
+    <g clip-path="url(#skrov)">
+      <ellipse cx="0" cy="170" rx="420" ry="120" fill="${T.mork}"/>
+      <rect x="-400" y="40" width="800" height="22" fill="${T.gul}"/>
+    </g>
+    <path d="M-280 -120 Q-120 -190 60 -175" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" opacity=".45"/>
+    <ellipse cx="-55" cy="-275" rx="95" ry="16" fill="${T.mork}"/>
+    <!-- lilla fönstret -->
+    <circle cx="-230" cy="-20" r="48" fill="${T.glas}" stroke="${T.gul}" stroke-width="16"/>
+    <!-- stora fönstret med grisen -->
+    <circle cx="150" cy="-25" r="178" fill="${T.gul}"/>
+    <clipPath id="fonster"><circle cx="150" cy="-25" r="152"/></clipPath>
+    <circle cx="150" cy="-25" r="152" fill="${T.glas}"/>
+    <g clip-path="url(#fonster)">${gris(150, -10)}
+      ${under ? `<circle cx="150" cy="-25" r="152" fill="#6FA6E8" opacity=".18"/>` : ''}
+      <path d="M60 -130 Q100 -165 150 -170" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".75"/>
+    </g>
+    <g fill="${T.mork}"><circle cx="150" cy="-189" r="8"/><circle cx="314" cy="-25" r="8"/><circle cx="150" cy="139" r="8"/><circle cx="-14" cy="-25" r="8"/></g>
+  </g>`;
+
+const bubblor = (pts) => pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/><circle cx="${x - r / 3}" cy="${y - r / 3}" r="${r / 4}" fill="#fff" opacity=".8"/>`).join('');
+const vag = (y, a = 26, w = 240) => { let d = `M0 ${y}`; for (let x = 0; x < 1920; x += w) d += ` Q${x + w / 2} ${y - a} ${x + w} ${y}`; return d; };
+const defs = `<defs>
+  <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${HIMMEL[0]}"/><stop offset="1" stop-color="${HIMMEL[1]}"/></linearGradient>
+  <linearGradient id="hav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${HAV[0]}"/><stop offset="1" stop-color="${HAV[1]}"/></linearGradient>
+  <filter id="krita"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.1 0.55" result="k"/>
+    <feComposite in="k" in2="SourceAlpha" operator="in" result="k2"/><feBlend in="SourceGraphic" in2="k2" mode="screen"/></filter>
+</defs>`;
+const sol = (x, y) => `<circle cx="${x}" cy="${y}" r="110" fill="#FFF3C4" opacity=".45"/><circle cx="${x}" cy="${y}" r="80" fill="#FFF0B0"/>`;
+const ytskum = (y) => `<path d="${vag(y)}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>`;
+// Vattnet framför ubåten: genomskinligt, så att det som är under ytan syns blåtonat.
+const vatten = (y) => `<path d="${vag(y)} V1080 H0Z" fill="${HAV[1]}" opacity=".55"/>${ytskum(y)}`;
+
+let s = defs;
+if (V === 'ytan') {
+  s += `<rect width="1920" height="640" fill="url(#himmel)"/>${sol(1600, 300)}
+    <rect y="620" width="1920" height="460" fill="url(#hav)" filter="url(#krita)"/>
+    <path d="${vag(640, 16, 200)}" fill="none" stroke="#fff" stroke-width="7" opacity=".8"/>
+    <path d="M120 760 q50 -18 100 0 M1500 800 q60 -20 120 0 M1650 720 q50 -18 100 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+    <g filter="url(#krita)">${ubat(820, 600, -3, false)}</g>
+    ${vatten(720)}
+    <path d="M220 700 q-60 -30 -150 -10 M260 735 q-90 -10 -200 25" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".85"/>`;
+} else if (V === 'halvt') {
+  s += `<rect width="1920" height="560" fill="url(#himmel)"/>${sol(1580, 240)}
+    <rect y="540" width="1920" height="540" fill="url(#hav)" filter="url(#krita)"/>
+    <g filter="url(#krita)">${ubat(860, 560, 0, false)}</g>
+    ${vatten(560)}${bubblor([[290, 700, 18], [250, 640, 12], [320, 610, 9], [1330, 820, 14]])}`;
+} else {
+  const strale = (x, w) => `<path d="M${x} 0 L${x + w} 0 L${x + w * 2.4} 1080 L${x + w * 1.2} 1080 Z" fill="#fff" opacity=".09"/>`;
+  s += `<rect width="1920" height="1080" fill="url(#hav)" filter="url(#krita)"/>
+    ${strale(300, 90)}${strale(820, 60)}${strale(1350, 110)}
+    <path d="${vag(40, 18, 200)}" fill="none" stroke="#fff" stroke-width="6" opacity=".5"/>
+    <path d="M0 980 Q480 930 960 975 T1920 960 V1080 H0Z" fill="#F2C98B"/>
+    <g fill="none" stroke="#F47B5A" stroke-width="22" stroke-linecap="round">
+      <path d="M200 1000 q-30 -80 0 -150 q30 -70 0 -140"/><path d="M260 1000 q30 -60 0 -120"/>
+      <path d="M1650 990 q-30 -90 0 -170 q30 -60 0 -120"/><path d="M1720 990 q30 -60 0 -110"/></g>
+    <g filter="url(#krita)">${ubat(880, 520, -5, true)}</g>
+    ${bubblor([[330, 520, 22], [300, 440, 15], [350, 370, 11], [320, 300, 8], [1210, 300, 16], [1250, 230, 11]])}`;
+}
+s += `<image href="../../../verktyg/papper-textur.png" width="1920" height="1080" preserveAspectRatio="xMidYMid slice" opacity=".1" style="mix-blend-mode:multiply"/>`;
+document.getElementById('s').innerHTML = s;
+</script>

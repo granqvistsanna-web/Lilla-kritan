@@ -1,0 +1,82 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Färgprov: ubåten i det turkosa refränghavet mot aprikos himmel. ?farg=turkos|gul|orange -->
+<style>html,body{margin:0;background:#000}svg{display:block}</style>
+<svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD9B0"/><stop offset="1" stop-color="#FFB48C"/>
+    </linearGradient>
+    <linearGradient id="hav" x1="0" y1="0" x2="0" y2="1">
+      <stop id="hav0" offset="0" stop-color="#6FD8C9"/><stop id="hav1" offset="1" stop-color="#2BB7A6"/>
+    </linearGradient>
+    <filter id="krita" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.4 0.9" result="korn"/>
+      <feComposite in="korn" in2="SourceAlpha" operator="in" result="k2"/>
+      <feBlend in="SourceGraphic" in2="k2" mode="screen"/>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="560" fill="url(#himmel)"/>
+  <rect y="540" width="1920" height="540" fill="url(#hav)" filter="url(#krita)"/>
+  <!-- skumränder längre bort -->
+  <g fill="none" stroke="#fff" stroke-linecap="round" opacity=".85">
+    <path d="M0 560 Q60 545 120 560 T240 560 T360 560 T480 560 T600 560 T720 560 T840 560 T960 560 T1080 560 T1200 560 T1320 560 T1440 560 T1560 560 T1680 560 T1800 560 T1920 560" stroke-width="8"/>
+    <path d="M80 640 q50 -18 100 0 M420 620 q60 -20 120 0 M1380 630 q60 -20 120 0 M1700 660 q50 -18 100 0" stroke-width="7"/>
+  </g>
+
+  <g id="ubat" filter="url(#krita)">
+    <!-- vit klistermärkeskant: samma former, vit och tjockare, under -->
+    <g stroke="#fff" stroke-width="18" stroke-linejoin="round" fill="#fff">
+      <ellipse cx="960" cy="730" rx="420" ry="160"/>
+      <rect x="800" y="500" width="320" height="170" rx="40"/>
+      <rect x="1080" y="400" width="26" height="120" rx="10"/><rect x="1080" y="396" width="70" height="30" rx="12"/>
+    </g>
+    <ellipse class="skrov" cx="960" cy="730" rx="420" ry="160"/>
+    <ellipse class="mork" cx="960" cy="790" rx="400" ry="90" opacity=".35"/>
+    <!-- periskop -->
+    <rect class="mork" x="1080" y="400" width="26" height="120" rx="10"/>
+    <rect class="mork" x="1080" y="396" width="70" height="30" rx="12"/>
+    <!-- grisen i luckan, bakom tornets framkant -->
+    <g transform="translate(745 228) scale(.42)">
+      <image href="../../../assets/karaktarer/grisen-greta/premium/cut/greta-body.png" width="1024" height="1024"/>
+      <image href="../../../assets/karaktarer/grisen-greta/premium/cut/greta-ear-l.png" width="1024" height="1024"/>
+      <image href="../../../assets/karaktarer/grisen-greta/premium/cut/greta-ear-r.png" width="1024" height="1024"/>
+      <ellipse cx="419" cy="402" rx="18" ry="26" fill="#1d1a18"/>
+      <ellipse cx="602" cy="401" rx="18" ry="26" fill="#1d1a18"/>
+      <ellipse cx="371" cy="451" rx="30" ry="19" fill="#f0909c"/>
+      <ellipse cx="647" cy="450" rx="30" ry="19" fill="#f0909c"/>
+      <path d="M487 535 Q511 560 535 535" fill="none" stroke="#3a2a22" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <!-- tornet -->
+    <rect class="skrov" x="800" y="500" width="320" height="170" rx="40"/>
+    <ellipse class="mork" cx="960" cy="505" rx="150" ry="18"/>
+    <!-- fönster med gul ring -->
+    <g stroke="#FFD23F" stroke-width="16">
+      <circle cx="700" cy="735" r="46" fill="#CFF3FF"/>
+      <circle cx="1220" cy="735" r="46" fill="#CFF3FF"/>
+    </g>
+    <circle cx="688" cy="722" r="12" fill="#fff" opacity=".8"/>
+    <circle cx="1208" cy="722" r="12" fill="#fff" opacity=".8"/>
+  </g>
+
+  <!-- främre vågen över skrovets underdel -->
+  <path d="M0 800 Q120 770 240 800 T480 800 T720 800 T960 800 T1200 800 T1440 800 T1680 800 T1920 800 V1080 H0Z" id="framvag" fill="#2BB7A6" filter="url(#krita)"/>
+  <path d="M0 800 Q120 770 240 800 T480 800 T720 800 T960 800 T1200 800 T1440 800 T1680 800 T1920 800" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+  <g fill="#fff" opacity=".9"><circle cx="560" cy="770" r="10"/><circle cx="1360" cy="765" r="12"/><circle cx="1395" cy="740" r="7"/></g>
+  <image href="../../../verktyg/papper-textur.png" width="1920" height="1080" preserveAspectRatio="xMidYMid slice" opacity=".18" style="mix-blend-mode:multiply"/>
+</svg>
+<script>
+const F = { turkos: ['#1E9E8E', '#137266'], gul: ['#FFC83A', '#E09A14'], orange: ['#F47B2A', '#C95514'] };
+const q = new URLSearchParams(location.search);
+const [ljus, mork] = F[q.get('farg') ?? 'turkos'];
+// ?hav=turkos (refrängens), blatt (djupblått), mint (ljust)
+const H = { turkos: ['#6FD8C9', '#2BB7A6'], blatt: ['#4F7FD0', '#2E5BBA'], mint: ['#D2F5EE', '#A6E6DA'] };
+const [h0, h1] = H[q.get('hav') ?? 'turkos'];
+document.getElementById('hav0').setAttribute('stop-color', h0);
+document.getElementById('hav1').setAttribute('stop-color', h1);
+document.getElementById('framvag').setAttribute('fill', h1);
+document.querySelectorAll('.skrov').forEach(e => e.setAttribute('fill', ljus));
+document.querySelectorAll('.mork').forEach(e => e.setAttribute('fill', mork));
+</script>
