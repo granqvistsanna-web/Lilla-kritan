@@ -70,6 +70,7 @@ Lägger du till ett ljud: ny mapp med filerna numrerade från 1, en rad i tabell
 | `hemmaljud` | 1 | 58 s | hemma (Tittut): en klocka tickar i ett tyst rum, går runt utan skarv. [small clock in room](https://freesound.org/people/Yuval/sounds/211192), Yuval, CC0 (Openverse 2026-11-06) |
 | `badrumsljud` | 2 | 125–168 s | badrummet (020 Grisen badar): mjukt vatten som skvalpar, svagt rumsljud, lågt under hela badet. 2 är lugnare, utan droppar (−33 LUFS, lågpass 1,8 kHz; Sanna 2026-11-10: "turn down bathroom sound and make it a bit more calm"). 1: Mixad 2026-11-10 (lågpass, kompressor, −30 LUFS) av [Water lapping gurgling under dock 05](https://freesound.org/people/TRP/sounds/574869), TRP, [Water Dripping on Water](https://freesound.org/people/ftpalad/sounds/119938), ftpalad, och [Room Tone - bathroom with vent fan on (fan distant)](https://freesound.org/people/DrDufus/sounds/558239), DrDufus, alla CC0 (Openverse 2026-11-10). Originalen i `produktion/ljud-original/effekter/badrumsljud/` |
 | `rumston` | 1 | 240 s | svag, jämn rumston (inget vatten, ingen klocka) under ett tyst rum, 055. Egen: filtrerat rosa brus gjort i ffmpeg (90–700 Hz, −36 LUFS), vol ca 0,5 |
+| `raket-start` | 2 | 3,5 s / 5,65 s | 1: eget muller i ffmpeg (brunt brus + stigande sus), används inte längre. 2: Sannas egen raketstart (`produktion/ljud-original/raket-start/rocket-launch-2.wav`, 2026-12-02), klippt 0,15–5,8 s med uttoning, starkast ca 1,6 s in. 071 resan: ss 0,45, vol 0,6, tonas ner före sången |
 | `surr` | 4 | 15 s | humlan |
 | `fladder` | 4 | 4 s | Fia flaxar förbi |
 | `regn-droppar` | 4 | 4–8 s | regnet börjar, enstaka droppar (*plitt-platt*) |
@@ -153,7 +154,7 @@ Djurrösterna kommer från piloten Lilla Kvack (`produktion/sfx/new/`). Inga ord
 | `jubel` | 4 | 5 s | alla jublar i slutet |
 | `oj-oj` | 4 | 0,6–1,3 s | "oj oj", förvåning |
 | `ooh` | 2 | 1,4 s | "ooh", något fint syns |
-| `wiii` | 2 | 1,6 s | "wiii", det går fort |
+| `wiii` | 2 | 1,6 s | "wiii", det går fort | 3: Sannas egen (`produktion/ljud-original/raket-start/cartoon-animal-wiii-2.mp3`, 2026-12-02), kattens wiii (används inte längre). 4: Sannas egen (`produktion/ljud-original/raket-start/cartoon-animal-wiii-1.mp3`), lagd ovanpå sångens "Wiii!" i 071 (sångtid 24,8), vol 1, hela tagningen 3,75 s utan sänkning
 | `flamt` | 3 | 0,6–0,9 s | en flämtning |
 | `brr` | 4 | 3 s | fryser |
 | `huttra` | 2 | 1 s | huttrar, kort |
