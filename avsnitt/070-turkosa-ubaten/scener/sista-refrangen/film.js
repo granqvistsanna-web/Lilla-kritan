@@ -11,7 +11,7 @@ function b37(S) {
 // 37b: helbild, den största nedräkningen (D6): kompisarna på stranden vinkar på varje siffra och kameran glider in mot ubåten.
 // Efter "ett" (131,98) håller alla andan till första "Blubb" (133,76).
 function b37b(S) {
-  kam(...glid(S, 129.4, 2.8, [1, 960, 540], [1.15, 1060, 560])); strandBak(S); const u = ubLage(S, sjunk37(S)), anda = del(132.1, 132.4, S);
+  kam(...glid(S, 129.4, 2.8, [1, 960, 540], [1.12, 990, 560])); strandBak(S); const u = ubLage(S, sjunk37(S)), anda = del(132.1, 132.4, S);
   const e = strandUb(S, u, { prop: propV(S), surr: 1 - .7 * anda, alma: { f: oMun(mim(FON, S, [[0, 'ivrig']]), .55 * anda), p: { armar: [50, 50] } }, nalle: NALLE(S) }); vatten(S, e, u);
   const upp = i => .2 * TRE37.reduce((a, t0) => a + bula(S, t0 - 0.1 + .2 * i, 0.5), 0);   // små hopp på varje siffra, vinkningen som i stranden
   strandFig(S, { elsa: { f: mim('elsa', S, [[0, 'jatteglad'], [132.1, 'ivrig']]), p: { ...vink(S - 129.6, 2.8), upp: upp(0) } }, alma: { f: mim('alma', S, [[0, 'jatteglad'], [132.1, 'ivrig']]), p: { ...vink(S - 129.85, 2.6), upp: upp(1) } } }); strandFram(S);

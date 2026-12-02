@@ -45,7 +45,7 @@ const glid = (t, t0, d, a, b) => { const k = ease((t - t0) / d); return a.map((v
 // ============ STRANDEN (prov/stranden.html, ljusblå himmel med varmt dis, Sanna 2026-12-02) ============
 // Plattan ligger skalad 1,1 kring nederkanten som i provet, så världens koordinater är bildens vid kam(1, 960, 540).
 const SB = 'translate(960 1080) scale(1.1) translate(-960 -1080)', HORISONT = 486, YTA = 733, SANDG = 1030;   // ytan där ubåten flyter, fötterna på sanden
-const HAV = ['#4C7FD6', '#1F3F93'];
+const HAV = ['#3FA9B8', '#165E78'];   // turkost hav (feedback 1:38; var '#4C7FD6', '#1F3F93')
 const vagLinje = (x0, x1, y, a, w, f = 0) => { let d = ''; for (let x = x0; x <= x1; x += 12) d += `${d ? 'L' : 'M'}${x.toFixed(0)} ${(y + Math.sin(x / w * 2 * Math.PI + f) * a).toFixed(1)} `; return d; };
 const SKB = { grastuva: [274, 300], klippa: [300, 212], mussla: [240, 237], sandhog: [420, 178], snacka: [240, 196], sten: [240, 170] };
 const strandSak = (p, n, x, y, k, rot = 0, dis = false, svaj = 0) => { const [w, h] = SKB[n];
@@ -54,10 +54,11 @@ const moln = (x, y, k) => `<g transform="translate(${f1(x)} ${y}) scale(${k})" f
 // Allt bakom figurerna. o.kvall: varmare ljus (slutet).
 function strandBak(t, o = {}) {
   stilla(P(), 'strandplatta', bild(LAG + 'stranden-tomt.jpg', 1920, 1080, 'preserveAspectRatio="xMidYMid slice"'), SB);
-  const [sx, sy, sr] = [330, 200, 80], HO = 540, SA = 958, g = 1 + .05 * Math.sin(t * .7);
+  const [sx, sy, sr] = [1640, 150, 64], HO = 540, SA = 958, g = 1 + .05 * Math.sin(t * .7);
   let s = `<rect x="-100" y="-100" width="2120" height="${HO + 101}" fill="url(#himmel)"/><rect x="-100" y="-100" width="2120" height="${HO + 101}" fill="#fff" filter="url(#korn)" opacity=".12"/>
     <circle cx="${sx}" cy="${sy}" r="${sr}" fill="#FFF0B0"/><circle cx="${sx}" cy="${sy}" r="${f1(sr * 3.2 * g)}" fill="url(#gloria)"/>
     <circle cx="${sx}" cy="${sy}" r="${sr + 10}" fill="#FFF3C4" opacity="${(.35 + .1 * Math.sin(t * .7)).toFixed(3)}" filter="url(#mjuk)"/>`;
+  s += `<rect x="-100" y="${HO - 20}" width="2120" height="${SA - HO + 40}" fill="#13B5A8" opacity=".62" style="mix-blend-mode:color" clip-path="url(#havet)"/>`;
   s += moln(((1450 - t * 9) % 2300 + 2300) % 2300 - 200, 150, .9) + moln(((1950 - t * 6) % 2300 + 2300) % 2300 - 200, 330, .6);
   s += `<g clip-path="url(#havet)"><g fill="none" stroke="#fff" stroke-linecap="round">` + Array.from({ length: 7 }, (_, i) => {
     const q = ((t / 9 + i / 7) % 1), y = HO + 20 + q * q * (SA - HO - 60), x = hash(i + 20) * 1500 + 100 + Math.sin(t * .2 + i) * 30, b = 60 + q * 180;
@@ -85,12 +86,15 @@ const SAND = 959, KB = { 'hjarnkorall': [350, 244], 'korall-orange': [291, 323],
 const svajK = n => n.startsWith('sjogras') ? 5 : n === 'solfjader' ? 1.5 : 0.6;
 const korall = (p, t, n, x, y, k, fas, dis = false) => { const [w, h] = KB[n];
   return stilla(p, 'k-' + n + (dis ? 'd' : ''), `<g ${dis ? 'filter="url(#dis-rev)"' : ''}>${bild(LAG + 'korall/' + n + '.png', w, h, `x="${-w / 2}" y="${-h + 6}"`)}</g>`, `translate(${x} ${y}) rotate(${(Math.sin(t * 1.1 + fas) * svajK(n)).toFixed(2)}) scale(${k})`); };
-const REV_BAK = [['korall-rosa', 420, 985, .62, 0], ['hjarnkorall', 600, 990, .5, 1], ['sjogras-2', 720, 988, .6, 2], ['sjogras-1', 1240, 985, .55, 3], ['korall-orange', 1370, 988, .6, 4], ['solfjader', 1540, 990, .55, 5]];
+// Mittens koraller stora och varma bakom ubåten (granskning-visuellt 1, 2026-12-02: var ×0,59 av detta, bara spetsar i nederkanten).
+const REV_BAK = [['korall-orange', 160, 992, 1.0, 6], ['korall-rosa', 420, 985, 1.05, 0], ['hjarnkorall', 600, 990, .85, 1], ['sjogras-2', 720, 988, 1.02, 2], ['hjarnkorall', 1080, 996, .85, 7], ['sjogras-1', 1240, 985, .94, 3], ['korall-orange', 1370, 988, 1.02, 4], ['solfjader', 1540, 990, .94, 5], ['korall-rosa', 1800, 992, 1.05, 8]];
 const REV_FRAM = [['solfjader', 110, 1095, 1.35, .5], ['korall-rosa', 300, 1100, 1.25, 1.5], ['sjogras-1', 470, 1095, 1.05, 2.5], ['sjogras-2', 1470, 1095, 1.0, 3.5], ['korall-orange', 1640, 1100, 1.3, 4.5], ['hjarnkorall', 1835, 1095, 1.05, 5.5]];
 // djup 0–1: ljuset blir blåare (refräng 2). o.stjarna: sjöstjärnan på botten.
 function revBak(t, o = {}) {
   stilla(P(), 'revplatta', bild(LAG + 'revet-tomt.jpg', 1920, 1080, 'preserveAspectRatio="xMidYMid slice"'));
-  let s = `<g style="mix-blend-mode:screen">` + [[260, 90, .2], [760, 60, 1.9], [1180, 110, 3.1], [1650, 70, 4.4]].map(([x, w, f]) => { const dx = Math.sin(t * .27 + f) * 28, op = (.14 + .1 * (.5 + .5 * Math.sin(t * .45 + f * 1.7))) * (1 - .5 * (o.djup || 0));
+  // djupare vatten bakom ubåten, ytan och strålarna överst ljusa (granskning-visuellt 1)
+  stilla(P(), 'djupt', `<rect x="-300" y="-300" width="2520" height="1258" fill="url(#djupt)" style="mix-blend-mode:multiply"/>`);
+  let s = `<g style="mix-blend-mode:screen">` + [[260, 90, .2], [760, 60, 1.9], [1180, 110, 3.1], [1650, 70, 4.4]].map(([x, w, f]) => { const dx = Math.sin(t * .27 + f) * 28, op = (.14 + .1 * (.5 + .5 * Math.sin(t * .45 + f * 1.7))) * (1 - .7 * (o.djup || 0));
     return `<path d="M${f1(x + dx)} -20 L${f1(x + w + dx)} -20 L${f1(x + w * 2.6 + dx * 2)} ${SAND} L${f1(x + w * 1.1 + dx * 2)} ${SAND} Z" fill="url(#stral)" opacity="${op.toFixed(3)}" filter="url(#mjukstral)"/>`; }).join('') + `</g>`;
   s += `<g clip-path="url(#sanden)" opacity=".6"><g transform="translate(${f1((-t * 9) % 600)} 0)"><rect x="-200" y="${SAND - 10}" width="2800" height="140" filter="url(#kaustik)"/></g>
     <g transform="translate(${f1((t * 6) % 600 - 600)} 0)" opacity=".7"><rect x="-200" y="${SAND - 10}" width="2800" height="140" filter="url(#kaustik)" transform="scale(1 -1) translate(0 ${-2 * SAND - 120})"/></g></g>`;
@@ -102,7 +106,7 @@ function revBak(t, o = {}) {
 }
 function revFram(t, o = {}) {
   REV_FRAM.forEach(([n, x, y, k, f]) => korall(R(), t, n, x, y, k, f));
-  const d = o.djup || 0; if (d > 0) ra(R(), 'djup', `<rect x="-100" y="-100" width="2120" height="1300" fill="#1C3F9E" opacity="${(.2 * d).toFixed(3)}" style="mix-blend-mode:multiply"/>`);
+  const d = o.djup || 0; if (d > 0) ra(R(), 'djup', `<rect x="-100" y="-100" width="2120" height="1300" fill="#1C3F9E" opacity="${(.38 * d).toFixed(3)}" style="mix-blend-mode:multiply"/>`);
 }
 
 // ============ UBÅTEN (Sannas Flow-ubåt, prov/ubat.js ubatFlow) ============
@@ -123,7 +127,7 @@ function ubat(p, x, y, k, o = {}) {
   const e = nod(p, 'ubat', (g, e) => { const n = ++UBN, [sx, sy, sr] = UF.stor, [lx, ly, lr] = UF.liten; e.id = 'ub' + n; g.id = e.id;
     const hl = (cx, cy, r, b) => `<path d="M${cx - r * .62} ${cy - r * .3} Q${cx - r * .4} ${cy - r * .7} ${cx} ${cy - r * .8}" fill="none" stroke="#fff" stroke-width="${b}" stroke-linecap="round" opacity=".7"/>`;
     g.innerHTML = `<defs><clipPath id="ufl${n}"><circle cx="${lx}" cy="${ly}" r="${lr + 4}"/></clipPath><clipPath id="ufs${n}"><circle cx="${sx}" cy="${sy}" r="${sr + 4}"/></clipPath>
-      <clipPath id="ufu${n}"><rect x="-412" y="-400" width="900" height="800"/></clipPath><clipPath id="ufk${n}"><rect x="-300" y="-900" width="600" height="${900 - 238}"/></clipPath></defs>
+      <clipPath id="ufu${n}"><rect x="-384.5" y="-400" width="900" height="800"/><circle cx="-326.5" cy="83.5" r="90"/></clipPath><clipPath id="ufk${n}"><rect x="-300" y="-900" width="600" height="${900 - 238}"/></clipPath></defs>
       <g class="kikbak" clip-path="url(#ufk${n})"><g class="kik"></g></g>
       <circle cx="${lx}" cy="${ly}" r="${lr + 6}" fill="${INNE}"/><g clip-path="url(#ufl${n})"><g class="nal"><g transform="translate(${lx} ${ly + 23}) scale(${(.21 * .78).toFixed(4)}) translate(-350 -340)">${leoSvg('nf')}</g></g>
         <circle class="tint" cx="${lx}" cy="${ly}" r="${lr + 4}" fill="#6FA6E8" opacity="0"/>${hl(lx, ly, lr, 8)}</g>
@@ -144,7 +148,9 @@ function ubat(p, x, y, k, o = {}) {
   e.q('nf').setAttribute('transform', nl.titt ? `translate(${nl.titt[0] * 18} ${nl.titt[1] * 18})` : '');
   // propellern: två blad som ses från sidan, vinkeln a (grader)
   const [qx, qy] = UF.prop, v = (o.prop || 0) * Math.PI / 180, bl = [0, Math.PI].map(b => Math.cos(v + b)), surr = o.surr || 0;
-  e.q('prop').innerHTML = (surr > .05 ? `<ellipse cx="${qx}" cy="${qy}" rx="20" ry="92" fill="${GUL}" opacity="${(.35 * surr).toFixed(2)}"/>` : '') + bl.map(c => `<ellipse cx="${qx}" cy="${f1(qy - 47 * c)}" rx="19" ry="${f1(Math.max(4, 45 * Math.abs(c)))}" fill="${GUL}" stroke="#fff" stroke-width="8" paint-order="stroke"/>`).join('') + `<circle cx="${qx + 10}" cy="${qy}" r="18" fill="#E5A91C" stroke="#fff" stroke-width="6" paint-order="stroke"/>`;
+  e.q('prop').innerHTML = (surr > .05 ? `<ellipse cx="${qx}" cy="${qy}" rx="20" ry="92" fill="${GUL}" opacity="${(.35 * surr).toFixed(2)}"/>` : '') + (() => { const blad = bl.map(c => `<ellipse cx="${qx}" cy="${f1(qy - 47 * c)}" rx="19" ry="${f1(Math.max(4, 45 * Math.abs(c)))}"/>`).join(''), nav = `<circle cx="${qx + 10}" cy="${qy}" r="18"/>`;
+    // vit kant runt hela propellern i ett lager under, så att kanterna inte skär genom bladen och navet (feedback 0:32)
+    return `<path d="M-358.6 -4.9 A94 94 0 0 0 -358.6 171.8" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><g fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round">${blad}${nav}</g><g fill="${GUL}">${blad}</g><g fill="#E5A91C">${nav}</g>`; })();
   // luckan: gångjärnet till vänster, öppnas uppåt
   const [hx, hy] = UF.lucka, lu = o.lucka || 0;
   e.q('lucka').innerHTML = `<ellipse cx="${hx}" cy="${hy + 4}" rx="44" ry="11" fill="#1D7F77" opacity="${f1(lu)}"/><g transform="rotate(${f1(-100 * lu)} ${hx - 44} ${hy})"><ellipse cx="${hx}" cy="${hy}" rx="46" ry="12" fill="${GUL}" stroke="#fff" stroke-width="6" paint-order="stroke"/><circle cx="${hx}" cy="${hy - 10}" r="7" fill="#E5A91C"/></g>`;
@@ -273,11 +279,11 @@ function bubbelvagg(k) {
   const c = mix(2050, -970, ease(k)), H = 800, kant = (y0, sgn) => Array.from({ length: 17 }, (_, i) => { const x = i * 125 - 40 + 40 * hash(i + (sgn > 0 ? 3 : 9)), r = 95 + 55 * hash(i * 3 + sgn), y = y0 + sgn * (r * .35 + 30 * hash(i + 5));
     return [x, y, r]; });
   const top = kant(c - H, -1), bot = kant(c + H, 1), all = [...top, ...bot];
-  let s = `<rect x="-50" y="${f1(c - H)}" width="2020" height="${2 * H}" fill="#BFE6FA"/>`;
-  s += all.map(([x, y, r]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r + 9)}" fill="#fff"/>`).join('') + all.map(([x, y, r]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#BFE6FA"/>`).join('');
+  let s = `<rect x="-50" y="${f1(c - H)}" width="2020" height="${2 * H}" fill="#7FD9CC"/>`;
+  s += all.map(([x, y, r]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r + 9)}" fill="#fff"/>`).join('') + all.map(([x, y, r]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#7FD9CC"/>`).join('');
   s += all.map(([x, y, r]) => `<circle cx="${f1(x - r * .35)}" cy="${f1(y - r * .35)}" r="${f1(r * .18)}" fill="#fff" opacity=".9"/>`).join('');
   s += Array.from({ length: 22 }, (_, i) => { const x = hash(i + 40) * 1920, y = c - H + 80 + hash(i + 60) * (2 * H - 160), r = 22 + 50 * hash(i + 70);
-    return `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#E8F7FF" stroke="#fff" stroke-width="7"/><circle cx="${f1(x - r * .35)}" cy="${f1(y - r * .35)}" r="${f1(r * .22)}" fill="#fff"/>`; }).join('');
+    return `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="url(#bubbelglans)" stroke="#fff" stroke-width="7"/><circle cx="${f1(x - r * .35)}" cy="${f1(y - r * .35)}" r="${f1(r * .22)}" fill="#fff"/>`; }).join('');
   return `<g filter="url(#vaxi)">${s}</g>`;
 }
 // Kritirisen (008): mörkt utanför en cirkel runt (x, y) i bild.
@@ -316,7 +322,7 @@ function stank(S, t0, x, y, n = 7, H = 90) { const u = S - t0; if (u < 0 || u > 
     return `<circle cx="${f1(X)}" cy="${f1(Y)}" r="${f1(11 * (1 - u))}" fill="#DDF1FF" stroke="#fff" stroke-width="4"/>`; }).join(''); }
 const propV = S => { const u = Math.max(0, S - 17.68); return 900 * (u - 0.6 * (1 - Math.exp(-u / 0.6))) ; };
 // Revet: ubåten mitt i bild (helbild 40 %), halvnära 1,45, närbild på stora fönstret 3 (ögonen på övre tredjedelen), lilla fönstret 4,4.
-const UR = { x: 900, y: 440, k: 0.7 };
+const UR = { x: 760, y: 500, k: 0.7 };   // vänstra tredjedelen, närmare revet (granskning-visuellt 1; var 900, 440)
 const urLage = (S, o = {}) => ({ ...UR, ...o, y: (o.y ?? UR.y) + 6 * gupp(S), rot: (o.rot ?? -2) + 0.8 * Math.sin(S * .8) });
 const halvR = (u = UR) => kam(1.45, u.x, u.y + 30);
 const narStor = (u, z = 3) => { const [x, y] = ubSak(u, [216.5, 79.5]); kam(z, x, y + 18); };

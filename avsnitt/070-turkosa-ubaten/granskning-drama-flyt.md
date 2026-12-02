@@ -4,6 +4,24 @@ Granskat: `film/avsnitt-070-grovklipp.mp4` från 22:51 (nu `film/aldre/avsnitt-0
 
 Alla tider är **filmtid** (= sångtid + 13,2). Ordtiderna kommer från `storyboard-v2/ordtider.json`. Granskningen bygger vidare på [`granskning-grovklipp.md`](granskning-grovklipp.md) och upprepar inte dess punkter. När en punkt här hänger ihop med en punkt där står "(förra #N)".
 
+## Genomfört 2026-12-02 (kvällen)
+
+Sanna: "implement please", och dessutom större ubåt i vattnet, ingen vattenstråle från elefanten, och leoparden ska inte hoppa i vattnet utan anledning.
+
+- **Ubåten större i ytan:** `UB.k` 0,85 (förut 0,7) i `kit.js`; närbilderna utzoomade lika mycket (b04 2,0, b23 1,9, b25 2,3, b49 2,15).
+- **Missödet nytt (D4):** en våg gungar ubåten, leoparden vinglar i luckan och glider av fören i vattnet, alla blir förvånade. Den turkosa papegojfisken kommer, knuffar leoparden tillbaka till ubåten och knipsar upp den i luckan (landar 94,2). Alla jublar ca 1,1 s före svepet. Elefanten sprutar inte. Inga ord (ohoh-ljudet borttaget).
+- **Hej då (47):** elefanten blåser turkosa bubblor ur snabeln i stället för fontänen; bubblorna stiger mellan djuren, förbi ansiktena.
+- **D1, D6:** märkena 3-2-1 är större (250 px) och syns, poppar på varje "blubb"; håll andan-slag före blubben; sista nedräkningen i helbild med kompisarna som vinkar, sedan halvnära lågt i ytan.
+- **D2:** dyket syns (sats, nosen ner, stort plask) i refräng 1 och sista refrängen.
+- **D3, F6:** långsamma glidningar i 03, 05, 11, 13, 16, 37, 37b och 46.
+- **D5, F3:** kameran följer jättebubblan upp, sprickan syns i halvnära; klippet till helbilden flyttat till efter sprickan.
+- **D7:** bubbelväggen till stranden är klar 157,9 (0,3 s före "Hej").
+- **F1, F8:** discots hoppklipp 1 ↔ 1,12 borttagna; apans hopp lägre (120) och kameran högre.
+- **F2:** leoparden har en enda väg i det nya missödet: luckan → av fören åt höger → flyter åt höger → fisken knuffar den tillbaka åt vänster. Dessutom bild 18: ubåten kommer genom valvets öppning, inte genom valvet.
+- **F4:** platsljuden tonar på 0,05 s vid klippen i stället för 0,5–0,8 s, och strandens vågor är dubbelt så starka. Ett obrutet platsljud i `satt-ihop.sh` är inte gjort.
+- **F7:** missödet landar och alla jublar 1,1 s före svepet. Discots slut är inte ändrat.
+- **F5:** helbilden efter ritintrot står kvar (02 börjar 6,1). Fyllningen var redan 0,7 s i det nya ritintrot.
+
 **Tecken:** **[gör]** = kan göras direkt (följer storyboarden, receptet eller ett minne). **[Sanna]** = behöver ditt beslut. Storlek: **S** liten, **M** mellan, **L** stor.
 
 Arken ligger i [`granskning/drama/`](granskning/drama/): per scen 3 bilder/s, täta ark 9 bilder/s runt klipp, dyk, missödet, dansen och samlingen, och ett jämförelseark mot 013, 019 och 011.

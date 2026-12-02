@@ -18,8 +18,9 @@ window.LJUD = [{ fil: 'assets/ljud/effekter/plopp/plopp-1.m4a', t: slag(224) - S
 // 188 svepet öppnar · 200 "dansa" · 201/203 "simma"/"armarna" · 205/207 "huka"/"ner" · 209 "upp" · 211 "bubbla" (växer), 215 lossnar,
 // 224 poppar · 227–233 "snurra runt" (ett hopp per slag, ett varv) · 235 "rumpan" · 239 "upp" · 243 "bubbla" (tre bubblor)
 // Bilderna (storyboard-v2 28–36), sångtid: [start, zoom, cx, cy, solo]. Kameran står still i varje bild (klipp).
-const BILD = [[96.2, 1, 960, 540], [101.3, 1.12, 960, 600], [102.9, 1.6, 960, 700, 'alma'], [104.9, 1.6, 960, 700, 'elsa'],
-  [106.8, 1.6, 960, 700, 'alfons'], [107.7, 2.3, 960, 610, 'alma'], [112.6, 1.12, 960, 600], [116.2, 1, 960, 540], [121.4, 1.12, 960, 600]];
+// Inga hoppklipp (granskningen F1, 2026-12-02): klippen 1 ↔ 1,12 (101,3, 116,2, 121,4) är borttagna, helbilden står kvar till nästa riktiga bildbyte.
+const BILD = [[96.2, 1, 960, 540], [102.9, 1.6, 960, 700, 'alma'], [104.9, 1.6, 960, 700, 'elsa'],
+  [106.8, 1.6, 960, 680, 'alfons'], [107.7, 2.3, 960, 610, 'alma'], [112.6, 1.12, 960, 600]];
 const bildNu = S => { let b = BILD[0]; for (const q of BILD) if (S >= q[0]) b = q; return b; };
 
 // ---------- figurerna ----------
@@ -85,7 +86,7 @@ function dansare(n, S) {
   p = plus(p, R.dansa(x, n));
   if (n === 'alma') { p = plus(vagt(p, 1 - 0.5 * del(200.6, 201, x) * (1 - del(204.6, 205, x))), R.simma(x)); p = plus(vagt(p, 1 - 0.7 * del(210.4, 211, x) * (1 - del(215.2, 215.8, x))), R.blasa(x)); }
   if (n === 'elsa') p = plus(vagt(p, 1 - 0.6 * del(204.6, 205, x) * (1 - del(207.8, 208.6, x))), R.huka(x));
-  if (n === 'alfons') p = plus(p, hopp(x, 209));
+  if (n === 'alfons') p = plus(p, hopp(x, 209, 120));   // lägre hopp, huvudet når inte bildkanten (F8)
   // varv 2
   const sn = snurra(x); dx += sn.dx; dy += sn.dy; sk *= sn.sk; p = plus(p, sn.p);
   p = plus(p, R.vicka(x)); p = plus(p, hopp(x, 239, 130));

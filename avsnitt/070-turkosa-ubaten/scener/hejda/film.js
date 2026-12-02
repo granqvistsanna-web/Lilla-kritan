@@ -20,7 +20,7 @@ function b46(S) {
 }
 // 47: halvnära elefanten och alpackan. Från slag 168,12 gungar de i takt; elefanten blåser turkosa bubblor ur snabeln (169,4–171,2), Sanna 2026-12-02: inte vatten
 const FONT = [169.4, 171.2], BLAS = Array.from({ length: 8 }, (_, i) => FONT[0] + 0.22 * i);
-const blasBubblor = (S, x, y) => BLAS.map((t0, i) => stigBubbla(S, t0, x + 20, y - 10, [34, 26, 42, 30, 38, 24, 44, 32][i], { liv: 1.1 + .1 * (i % 3), upp: 300, turkos: true, sv: 120 + 40 * (i % 3) })).join('');
+const blasBubblor = (S, x, y) => BLAS.map((t0, i) => stigBubbla(S, t0, x + 10, y - 10, [24, 18, 28, 20, 26, 16, 30, 22][i], { liv: 1.3 + .1 * (i % 3), upp: 560, turkos: true, sv: 220 + 50 * (i % 3) })).join('');
 const SNABEL = [ELSA + (620 - 512) * FS, SANDG + (625 - 930) * FS];
 const gungS = (S, fas = 0) => gung(takt(S) - fas, mix(0.25, 0.7, del(167.9, 168.3, S)));
 function b47(S) {

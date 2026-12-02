@@ -18,9 +18,10 @@ function b08(S) {
 const BAGE = Array.from({ length: 11 }, (_, i) => { const v = Math.PI * (1 - i / 10); return [Math.cos(v) * 480, -Math.sin(v) * 300 - 120, .75 + .25 * hash(i)]; });
 function b09(S) {
   const u = { ...urLage(S), x: UR.x - 60 + 70 * (S - 32.8) }; kam(1.45, UR.x, UR.y + 30); revBak(S);
-  const kx = 1350 - 180 * (S - 33.5) - 120 * del(33.9, 34.6, S), ky = u.y + 20;
+  const kx = 1350 - 110 * (S - 33.5) - 80 * del(33.9, 34.8, S), ky = u.y + 20;   // bågen glider lugnare (feedback 0:53)
   // fiskarna simmar in från höger (åt vänster, aldrig vända) till sin plats i bågen
-  BAGE.forEach(([dx, dy, s], i) => { const t0 = 33.5 + i * 0.04, a = del(t0, t0 + 0.75, S), X = mix(1900 + 120 * i, kx + dx, a), Y = mix(ky + dy + 80 * Math.sin(i), ky + dy, a);
+  // lugnare och mjukare (Sanna 2026-12-02, feedback 0:53: "too fast, not natural"): en i taget, 1,5 s var, i en liten båge upp och ner på vägen
+  BAGE.forEach(([dx, dy, s], i) => { const t0 = 32.85 + i * 0.09, a = del(t0, t0 + 1.5, S), X = mix(1780 + 60 * i, kx + dx, a), Y = mix(ky + dy + 80 * Math.sin(i), ky + dy, a) - 45 * Math.sin(Math.PI * a);
     if (S > t0 - 0.1) smafisk(F(), X, Y + 8 * Math.sin(S * 2 + i), s * 1.05, S, i); });
   ubat(F(), u.x, u.y, u.k, { rot: u.rot, under: true, prop: propV(S), surr: 1, alma: ALMA(S, [[0, 'glad'], [33.6, { ...L[FON].param('jatteglad'), titt: [10, -6] }]], { rikt: .2 }), nalle: NALLE(S, { titt: [.6, -.3] }) });
   revFram(S);

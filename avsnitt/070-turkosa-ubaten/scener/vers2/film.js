@@ -1,5 +1,9 @@
 // 070 scen "vers2": storyboard-v2 bild 11–16, sångtid 40,4–66,7 (frågeleken: fisken och maneten, "Ska vi dyka?", 3-2-1).
-const FISKX = S => 960 - 330 * (S - 47.94), FISKY = 650;   // papegojfisken simmar åt vänster i samma fart över klippet 12 → 13 (inga hopp)
+// 12 åker som en bil på en väg (Sanna 2026-12-02, feedback 1:00): stor ubåt, avskuren till vänster, apan i fokus, åker åt höger och revet glider förbi.
+// Papegojfisken står nästan stilla (−20 px/s) så att ubåten åker förbi den; i 13 simmar den vidare ut till vänster, från samma ställe i bild.
+const Z12 = 1.9, UX12 = S => 480 + 110 * (S - 46.0), CX12 = S => UX12(S) + 305, FISKY = 690;   // fisken under fönstret, så att apan syns
+const FISKX = S => CX12(47.94) - 20 * (S - 47.94) + 420 * (1 - del(46.0, 47.7, S));
+const FISK13 = S => UR.x + (960 + (FISKX(50.1) - CX12(50.1)) * Z12 - 960) / 1.45 - 150 * (S - 50.1);
 const blick = (S, x) => klm((x - fonsterMitt(urLage(S))[0]) / 420, -1, 1);
 // 11: halvnära. "turkost" 44,00: apan tittar åt vänster, leoparden åt höger (tyst takt); "här" 45,76: apan pekar åt höger
 function b11(S) {
@@ -10,15 +14,15 @@ function b11(S) {
 }
 // 12: helbild. "fisk" 47,94: papegojfisken mitt i bild, glittrar; "förbi" 49,58: förbi stora fönstret och ut till vänster. Apan följer den.
 function b12(S) {
-  const u = urLage(S); HEL(); revBak(S); const x = FISKX(S), b = blick(S, x);
+  const u = urLage(S, { x: UX12(S) }); kam(Z12, CX12(S), 560); revBak(S); const x = FISKX(S), b = klm((x - fonsterMitt(u)[0]) / 220, -1, 1);
   ubat(F(), u.x, u.y, u.k, { rot: u.rot, under: true, prop: propV(S), surr: 1, alma: { f: { ...mim(FON, S, [[0, 'nyfiken'], [47.9, 'jatteglad'], [49, 'glad']]), titt: [14 * b, 10] }, p: { rikt: 0.5 * b, upp: -0.3 } }, nalle: NALLE(S, { titt: [b, .5] }) });
-  fisk(F(), x, FISKY + 10 * Math.sin(S * 1.3), 170, S, { glad: S > 47.9 && S < 48.8 ? 1 : 0 });
-  revFram(S); ra(R(), 'glitter', glans(S, 47.94, x, FISKY, 170, 120, 8, 1.1));
+  fisk(F(), x, FISKY + 10 * Math.sin(S * 1.3), 130, S, { glad: S > 47.9 && S < 48.8 ? 1 : 0 });
+  revFram(S); ra(R(), 'glitter', glans(S, 47.94, x, FISKY, 130, 95, 8, 1.1));
 }
 // 13: halvnära. "turkost" 52,22: båda tittar runt; "där" 54,12: leoparden tittar upp. Fisken simmar ut till vänster.
 function b13(S) {
   const u = urLage(S); kam(...glid(S, 50.2, 4.2, [1.45, UR.x, UR.y + 30], [1.8, UR.x - 70, UR.y - 10])); revBak(S); const ro = Math.sin(Math.PI * klm((S - 52.0) / 1.6) * 2) * del(52, 52.3, S) * (1 - del(53.5, 53.8, S)), upp = del(53.9, 54.2, S);
-  if (FISKX(S) > -200) fisk(F(), FISKX(S), FISKY + 10 * Math.sin(S * 1.3), 170, S);
+  if (FISK13(S) > -200) fisk(F(), FISK13(S), FISKY + 10 * Math.sin(S * 1.3), 170, S);
   ubat(F(), u.x, u.y, u.k, { rot: u.rot, under: true, prop: propV(S), surr: 1, alma: { f: { ...mim(FON, S, [[0, 'glad'], [52, 'nyfiken']]), titt: [14 * ro, -10 * upp] }, p: { rikt: .5 * ro, upp: .4 * upp } }, nalle: NALLE(S, { titt: [-ro, -1.1 * upp] }) });
   revFram(S);
 }
