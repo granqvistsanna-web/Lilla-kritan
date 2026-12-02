@@ -2663,5 +2663,13 @@
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/jordgubbe/jordgubbe-liggande.mp4",
   "status": "granska",
   "name": "Gissa Jordgubbe 16:9"
+ },
+ "gissa-melon": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-melon-1202-1529.mp4",
+  "duration": 23.9,
+  "rendered": "2026-12-02 15:29",
+  "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/melon/melon-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa Melon 16:9"
  }
 }
