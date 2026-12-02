@@ -24,7 +24,7 @@ Sannas egen sång (2026-12-02, `sang.m4a`, ordtider i `rader.txt`). Refrängen: 
   - **Revet** (under vattnet, refrängens och frågelekens plats): klart tropiskt blått (`#6BB4F5` → `#2D63C2`), ljusstrålar, ljus sandbotten, koraller i korallrosa, orange, gult och lila, sjögräs i limegrönt, små gula och orange fiskar. Inget turkost utom ubåten och de tre sakerna.
   - Discot är undantaget som i systersångerna.
 - **Turkos (`#33CBBC`, buken `#1D9A8E`):** ubåten, papegojfisken, sjöstjärnan, maneten och bubblan på slutet.
-- **Ubåten** (ny, utseendet i `prov/komposition.html`): rund och knubbig, ett stort runt fönster framtill och ett mindre bak, båda med gul ring och **varm korall inuti** (`#FF9E80`, så att den gräddvita alpackan och nallen syns; Sanna "colored bg in the ubåt"), torn med periskop, gul rand och gul propeller, vit kant. Utan ansikte. Passagerarna syns genom fönstren också under vattnet.
+- **Ubåten** (ny, utseendet i `prov/komposition.html`): rund och knubbig, ett stort runt fönster framtill och ett mindre bak, båda med gul ring och **plommon inuti** (`#8E4A6E`, så att den gräddvita alpackan och nallen syns; Sanna "colored bg in the ubåt", sedan "darker", plommon valt 2026-12-02), torn med periskop, gul rand och gul propeller, vit kant. Utan ansikte. Passagerarna syns genom fönstren också under vattnet.
 - **Nya saker (gör vi tillsammans, inget skapas förrän du säger ja):** ubåten; **papegojfisken** (turkos, ansikte i kod, kan utgå från `fisk-orange-v2`); **sjöstjärnan** (blå-turkos, som på tropiska rev); **maneten** (genomskinligt turkos). Koraller, bubblor, vattenstrålen och sjögräset ritas i kod.
 
 **Proven (`prov/komposition.html?v=ytan|halvt|under`):** under vattnet och i ytan syns ubåten och passagerarna tydligt. Halvt under skär ytan ansiktena, så det blir bara en kort övergång när ubåten dyker.
@@ -51,7 +51,7 @@ Malin: *"Titta!"* … *"Något som simmar."* … *"En fisk! En turkos fisk!"* �
 | 2:29.3–2:37.2 | Samlingen | *En turkos fisk, en turkos manet, en turkos ubåt* som klistermärken (`klistermarken`) på sitt ord. *Nu åker vi upp:* ubåten stiger |
 | 2:37.2–3:01.2 | Hejdå och slutet | Stranden, alla vinkar 0,25 s isär. *Blubb:* tre bubblor. Kritirisen runt alpackans ansikte på sista tonen, prenumerera-kortet, outrot |
 
-**"Snurra runt"** krockar med regeln att figurer aldrig vänds runt. Förslag: dansarna hoppar runt i en liten cirkel på stället (ansiktet hela tiden framåt), och fiskarna simmar en ring runt dem. Ingen figur vänds.
+**"Snurra runt"** krockar med regeln att figurer aldrig vänds runt. Beslut (Sanna 2026-12-02): dansarna hoppar runt i en liten cirkel på stället (ansiktet hela tiden framåt), och fiskarna simmar en ring runt dem. Ingen figur vänds.
 
 **Missödet:** litet, synligt, ordlöst, i mellanspelet, löst av en kompis. **Resan:** stranden → revet → stranden, sista bilden hemma.
 
@@ -73,7 +73,7 @@ Malin: *"Titta!"* … *"Något som simmar."* … *"En fisk! En turkos fisk!"* �
 | Frågan med tyst takt och överraskning | finns inte i sången. Bubblan i dansen ("Blås en bubbla") får vara överraskningen: den blir turkos |
 | Saken från ritintrot kommer tillbaka | papegojfisken (vers 2 och samlingen) |
 | Inga sjungna ljudord | "Blubb" är Sannas text och sjungs. Bubblor i bild på varje blubb |
-| Figurer snurrar inte | "Snurra runt" löses med hopp i en ring, se ovan |
+| Figurer snurrar inte | "Snurra runt" = hopp i en ring (Sanna 2026-12-02) |
 | Missöde utan ord, kompis löser | nallen ramlar i, elefanten sprutar tillbaka den (mellanspelet 1:21–1:36) |
 | Max 3 figurer, 2 platser | alpackan, elefanten, apan; stranden + revet (+ discot) |
 
