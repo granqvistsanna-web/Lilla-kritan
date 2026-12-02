@@ -2679,5 +2679,13 @@
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/svamp/svamp-liggande.mp4",
   "status": "granska",
   "name": "Gissa Svamp 16:9"
+ },
+ "gissa-smorgas": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-smorgas-1202-1602.mp4",
+  "duration": 23.5,
+  "rendered": "2026-12-02 16:02",
+  "file": "produktion/youtube/shorts/gissa/frukost/smorgas/smorgas-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa Smörgås 16:9"
  }
 }
