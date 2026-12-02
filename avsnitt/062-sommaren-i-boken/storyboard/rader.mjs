@@ -90,22 +90,23 @@ export const ROST = [
   ['73-vad-sa-du-vila', 2.16, 'Vad sa du, grodan? Vill du vila nu?'],
   ['74-lang-dag', 2.78, 'Ja, det har varit en lång dag. Bra idé!'],
   ['75-sov-gott', 2.22, 'Ha det så bra, grodan. Sov gott!'],
-  // hej då, samma i alla böcker (Sanna 2026-12-02, mix 7; ElevenLabs v4, slut-1202/62-slut-1 … 9, putsade och toppnormaliserade −3 dBFS)
+  // hej då, samma i alla böcker (Sanna 2026-12-02, mix 7; ElevenLabs v4). Hela blocket i EN tagning (slut-1202/62-slut-hel-3.mp3, delad med
+  // verktyg/dela-tagning.py, toppnormaliserad −3 dBFS): raderna en och en lät hackiga ihop (Sanna 2/12). Tagning 1 och 2 sa "dock" i rad 77.
   ['76-harlig-sommardag', 2.61, 'Åh, vilken härlig sommardag!'],
-  ['77-dopp-i-dammen', 3.30, 'Vad sa du, grodan? Ska du ta ett dopp i dammen?'],
-  ['78-ja-vad-skont', 1.75, 'Ja, vad skönt!'],
-  ['79-da-sager-vi-hejda', 1.67, 'Då säger vi hej då.'],
-  ['80-hejda-solen', 1.63, 'Hej då, solen!'],
-  ['81-hejda-blommorna', 1.62, 'Hej då, blommorna!'],
-  ['82-hejda-sandslottet', 2.10, 'Hej då, sandslottet!'],
-  ['83-hejda-dammen', 1.61, 'Hej då, dammen!'],
-  ['84-hejda-grodan-vi-ses', 2.32, 'Och hej då, grodan! Vi ses!'],
+  ['77-dopp-i-dammen', 2.74, 'Vad sa du, grodan? Ska du ta ett dopp i dammen?'],
+  ['78-ja-vad-skont', 1.63, 'Ja, vad skönt!'],
+  ['79-da-sager-vi-hejda', 1.10, 'Då säger vi hej då.'],
+  ['80-hejda-solen', 1.03, 'Hej då, solen!'],
+  ['81-hejda-blommorna', 1.07, 'Hej då, blommorna!'],
+  ['82-hejda-sandslottet', 1.43, 'Hej då, sandslottet!'],
+  ['83-hejda-dammen', 1.09, 'Hej då, dammen!'],
+  ['84-hejda-grodan-vi-ses', 2.13, 'Och hej då, grodan! Vi ses!'],
 ];
 export const L = n => ROST[n - 1][1];
 
 // Grodans röst (grind 4, Sanna 2026-11-27): befintliga ljud, valen i ../ljud-effekter.md.
 const G = (f, o) => [f.replace(/-\d+$/, '') + '/' + f, o];
-export const ORD = 0.85;   // hej då-raderna (80–83): saken sägs ca 0,85 s in i repliken (pausen efter "Hej då," mätt 2/12)
+export const ORD = 0.35;   // hej då-raderna (80–83): saken sägs ca 0,35 s in i repliken (whisper ord för ord, tagning 3, 2/12)
 const SVAR = 1.6;   // grodans svar i pausen mellan Malins fråga och hennes reaktion (som 056 och 059)
 // runda 12 (28/11): radernas egna tider som scenen också läser
 export const TA14 = 2.6, UPP15 = 1.7, FRAGA22B = 5.1, GRAV22F = 3.35, RIT22G = 5.4;   // tån i vattnet före frågan; laddar före hoppet; bygger före frågan; gräver tre skopor; kritan ritar slottet

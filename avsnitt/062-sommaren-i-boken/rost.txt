@@ -45,7 +45,8 @@
 45-hej-da-sandslottet  [warmly] Hej då, sandslottet!
 46-hej-da-dammen  [warmly] Hej då, dammen!
 
-# Hej då, samma i alla böcker (Sanna 2026-12-02, mix 7): ElevenLabs v4, Malin, ur produktion/ljud-original/roster/slut-1202 (62-slut-1 … 9).
+# Hej då, samma i alla böcker (Sanna 2026-12-02, mix 7): ElevenLabs v4, Malin, hela blocket i en tagning
+# (produktion/ljud-original/roster/slut-1202/62-slut-hel-3.mp3), delad med verktyg/dela-tagning.py.
 # Ersätter 37, 38, 39, 44–46 (och vilan 73–75) i slutet.
 76-harlig-sommardag  [happy] Åh, vilken härlig sommardag!
 77-dopp-i-dammen  [curious] Vad sa du, grodan? Ska du ta ett dopp i dammen?
