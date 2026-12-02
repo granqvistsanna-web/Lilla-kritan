@@ -1,0 +1,236 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>070 Turkosa sången – skissark</title>
+<!-- Skisser till storyboarden, en per rad i storyboard.md (samma ordning). window.render(i) ritar bild i.
+     Revet och ubåten är revprovets egen kod: prov/ubat.js och skriptet i prov/revet.html laddas och körs här,
+     så att skisserna följer provet. Stranden och discot är enkla platshållare tills plattorna finns.
+     Figurerna (alpackan, elefanten, apan) är riggarnas urklipp med enkla ansikten i kod, bara för skissen. -->
+<style>html,body{margin:0;background:#000}svg{display:block}</style>
+<svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script src="/verktyg/klistermarke.js"></script>
+<script>
+// Kör en fil i globalt scope; const på radens början blir var, så att funktionerna kan användas (och alpacka bytas ut).
+async function ladda(url) {
+  let src = await (await fetch(url)).text();
+  if (url.endsWith('.html')) src = src.split('<script>')[1].split('const svg =')[0];
+  (0, eval)(src.replace(/^const /gm, 'var '));
+}
+
+// --- Figurerna --------------------------------------------------------------------------------------------------
+const FIG = {
+  alma: { d: 'alpackan-alma', fot: 919, ogon: [[418, 402], [601, 401]], kinder: [[379, 453], [639, 452]], arm: [[251, 584], [770, 586]], nos: false },
+  elsa: { d: 'elefanten-elsa', fot: 930, ogon: [[420, 402], [601, 401]], kinder: [[380, 454], [639, 451]], arm: [[248, 575], [772, 575]], nos: true },
+  alfons: { d: 'apan-alfons', fot: 925, ogon: [[418, 401], [601, 400]], kinder: [[381, 452], [639, 451]], arm: [[240, 575], [775, 575]], nos: true },
+};
+const del = (n, p) => `<image href="/assets/karaktarer/${FIG[n].d}/premium/cut/${n}-${p}.png" width="1024" height="1024"/>`;
+const vrid = (svg, [x, y], g) => g ? `<g transform="rotate(${g} ${x} ${y})">${svg}</g>` : svg;
+
+// u: glad | jubel | ledsen | o | blink | kawaii | nyfiken. blick = [dx, dy] i ögonen.
+function ansiktet(n, u = 'glad', blick = [0, 0]) {
+  const f = FIG[n], [bx, by] = blick, mx = 511, my = n === 'elsa' ? 700 : 478;
+  let s = f.kinder.map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="30" ry="18" fill="#ec8f96" opacity=".8"/>`).join('');
+  const stor = u === 'kawaii' ? 1.45 : 1;
+  s += f.ogon.map(([x, y]) => u === 'blink' ? `<path d="M${x - 20} ${y} Q${x} ${y + 14} ${x + 20} ${y}" fill="none" stroke="#2a1d1a" stroke-width="7" stroke-linecap="round"/>`
+    : `<g transform="translate(${x + bx} ${y + by}) scale(${stor})"><ellipse rx="19" ry="26" fill="#140c08"/><circle cx="-6" cy="-10" r="7" fill="#fff"/>${u === 'kawaii' ? '<circle cx="7" cy="8" r="4" fill="#fff"/>' : ''}</g>`
+      + (u === 'ledsen' ? `<path d="M${x - 26} ${y - 44} L${x + 22} ${y - 34}" transform="${x > 511 ? `scale(-1 1) translate(${-2 * x} 0)` : ''}" stroke="#5a4636" stroke-width="7" stroke-linecap="round"/>` : '')).join('');
+  if (n !== 'elsa') s += {
+    glad: `<path d="M${mx - 25} ${my} Q${mx} ${my + 18} ${mx + 25} ${my}" fill="none" stroke="#3a2a22" stroke-width="6" stroke-linecap="round"/>`,
+    nyfiken: `<ellipse cx="${mx}" cy="${my + 6}" rx="9" ry="8" fill="#5a2a22"/>`,
+    ledsen: `<path d="M${mx - 22} ${my + 12} Q${mx} ${my - 4} ${mx + 22} ${my + 12}" fill="none" stroke="#3a2a22" stroke-width="6" stroke-linecap="round"/>`,
+    o: `<circle cx="${mx}" cy="${my + 8}" r="13" fill="#5a2a22"/>`,
+  }[u] ?? `<path d="M${mx - 30} ${my - 4} Q${mx} ${my - 8} ${mx + 30} ${my - 4} Q${mx + 26} ${my + 34} ${mx} ${my + 36} Q${mx - 26} ${my + 34} ${mx - 30} ${my - 4}Z" fill="#5a2a22"/><ellipse cx="${mx}" cy="${my + 24}" rx="14" ry="8" fill="#e7898c"/>`;
+  return s;
+}
+// Delarna i rätt ordning, armarna vridna kring axlarna (armL > 0 lyfter vänster arm i bild utåt/uppåt).
+function kroppen(n, { u, blick, armL = 0, armR = 0, oron = 0, ben = true } = {}) {
+  const f = FIG[n];
+  return (n === 'alma' ? '' : del(n, 'tail'))
+    + vrid(del(n, 'ear-l'), n === 'alma' ? [349, 257] : [323, 375], oron) + vrid(del(n, 'ear-r'), n === 'alma' ? [672, 256] : [696, 375], -oron)
+    + (ben ? del(n, 'leg-l') + del(n, 'leg-r') : '')
+    + vrid(del(n, 'arm-l'), f.arm[0], armL) + vrid(del(n, 'arm-r'), f.arm[1], -armR)
+    + del(n, 'body') + (f.nos ? del(n, 'nos') : '') + ansiktet(n, u, blick);
+}
+// Ett djur som står: fötterna i (x, golv), kroppshöjd i px (430 = helbild i plattan). hopp lyfter, huka trycker ihop.
+function djur(n, x, golv, kropp, o = {}) {
+  const k = kropp / 740, { hopp = 0, huka = 0, luta = 0 } = o;
+  return `<g transform="translate(${x} ${golv - hopp}) rotate(${luta}) scale(${k} ${k * (1 - huka)}) translate(-512 ${-FIG[n].fot})">${kroppen(n, o)}</g>`;
+}
+
+// Alpackan i ubåtens fönster: samma mått som ubat.js alpacka(), men med uttryck och armar ur AU (sätts per bild).
+let AU = {};
+const alpackaUt = (x, y) => `<g transform="translate(${x - 215} ${y - 172}) scale(.42)">${kroppen('alma', { ben: false, ...AU })}</g>`;
+
+// --- Gemensamt ---------------------------------------------------------------------------------------------------
+// Kameran hålls inom plattan (bildutsnitt.md).
+const kamera = (z, cx = 960, cy = 540, inne) => { cx = Math.min(Math.max(cx, 960 / z), 1920 - 960 / z); cy = Math.min(Math.max(cy, 540 / z), 1080 - 540 / z); return `<g transform="translate(960 540) scale(${z}) translate(${-cx} ${-cy})">${inne}</g>`; };
+const gnista = (x, y, r = 22) => `<path d="M${x} ${y - r} L${x + r * .25} ${y - r * .25} L${x + r} ${y} L${x + r * .25} ${y + r * .25} L${x} ${y + r} L${x - r * .25} ${y + r * .25} L${x - r} ${y} L${x - r * .25} ${y - r * .25}Z" fill="#FFE27A" stroke="#fff" stroke-width="3"/>`;
+const glitter = (x, y, R) => [0, 1, 2, 3, 4].map(i => gnista(x + Math.cos(i * 1.257 + .3) * R, y + Math.sin(i * 1.257 + .3) * R * .8, 16 + (i % 2) * 10)).join('');
+const bubbla = (x, y, r, turkos = false) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${turkos ? '#33CBBC' : 'none'}" fill-opacity=".55" stroke="#fff" stroke-width="${Math.max(4, r / 9)}" opacity=".9"/><circle cx="${x - r / 3}" cy="${y - r / 3}" r="${r / 4}" fill="#fff" opacity=".85"/>`;
+const marke = (siffra, x, y, d = 190, tilt = -5) => klistermarke(9, { x, y, d, t0: 8, siffra, tilt, gung: false, gnistor: false });
+const markeBild = (bild, x, y, d = 230, tilt = 4, hb = 1) => klistermarke(9, { x, y, d, t0: 8, bild, hb, tilt, gung: false, gnistor: false });
+const smafisk = (x, y, f, k = 1) => `<g transform="translate(${x} ${y}) scale(${-k} ${k})"><path d="M-50 0 L-85 -28 L-85 28 Z" fill="${f}"/><ellipse rx="55" ry="34" fill="${f}"/><circle cx="28" cy="-8" r="7" fill="#1d1a18"/><circle cx="30" cy="-10" r="2.5" fill="#fff"/></g>`;
+const smafiskar = (pts) => `<g>${pts.map(([x, y, f, k]) => smafisk(x, y, f, k)).join('')}</g>`;
+const SMA = [[1500, 300, '#FFD23F', .7], [1700, 380, '#FF8A5B', .6], [1600, 470, '#FFD23F', .55], [1380, 220, '#FF8A5B', .5]];
+// Ubåten i Flow-bilden, 650 px hög vid k = 1, med mitten i (x, y).
+const ubatK = (x, y, k = 1, rot = -2, under = false) => `<g transform="translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})">${ubatFlow(x, y, rot, under)}</g>`;
+// Fisken ur revet.html på en vald plats: fisk(t) simmar på x = 2150 − ((t·100 + 700) mod 2600), y ≈ 800.
+const fiskVid = (x, y, k = 1) => { const t = ((1450 - x) / 100 + 26) % 26; return `<g transform="translate(${x} ${y}) scale(${k}) translate(${-x} ${-800})">${fisk(t)}</g>`; };
+const manetVid = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k}) translate(-1640 -330)">${manet(0)}</g>`;
+
+// --- Revet (revprovets lager) -----------------------------------------------------------------------------------
+function rev(o = {}) {
+  const { ubat = [900, 440, 1], djup = 0, saker = false, stjarna = true, sma = false, bubb = [] } = o, t = 1.3;
+  let s = defs + `<image href="${L}revet-tomt.jpg" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/>`;
+  s += `<g style="mix-blend-mode:screen">` + [[260, 90], [760, 60], [1180, 110], [1650, 70]].map(([x, w]) =>
+    `<path d="M${x} -20 L${x + w} -20 L${x + w * 2.6} ${SAND} L${x + w * 1.1} ${SAND} Z" fill="url(#stral)" opacity=".2" filter="url(#mjuk)"/>`).join('') + `</g>`;
+  s += BAK.map(([n, x, y, k, f]) => korall(t, n, x, y, k, f, true)).join('');
+  if (stjarna) s += sjostjarna(t);
+  if (sma) s += smafiskar(SMA);
+  if (saker === 'manet' || saker === true) s += manetVid(...(o.manet || [1640, 330, 1]));
+  if (ubat) s += ubatK(ubat[0], ubat[1], ubat[2], ubat[3] ?? -3, true);
+  s += bubb.map(([x, y, r, tk]) => bubbla(x, y, r, tk)).join('');
+  if (saker === 'fisk' || saker === true) s += fiskVid(...(o.fisk || [1300, 760, 1]));
+  s += FRAM.map(([n, x, y, k, f]) => korall(t, n, x, y, k, f)).join('');
+  if (djup) s += `<rect width="1920" height="1080" fill="#1F3F93" opacity="${djup}"/>`;
+  return s + (o.extra || '');
+}
+
+// --- Stranden (platshållare: varm himmel, djupblått hav, sand till höger) ---------------------------------------
+const HAV = ['#4C7FD6', '#1F3F93'];
+const vag = (y, a = 22, w = 240) => { let d = `M-200 ${y}`; for (let x = -200; x < 2200; x += w) d += ` Q${x + w / 2} ${y - a} ${x + w} ${y}`; return d; };
+const STRAND_DEFS = `<defs><linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFDDB4"/><stop offset="1" stop-color="#FFB58E"/></linearGradient>
+  <linearGradient id="hav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${HAV[0]}"/><stop offset="1" stop-color="${HAV[1]}"/></linearGradient></defs>`;
+// ytan: vattenlinjen vid ubåten. ubat: [x, y, k] eller null. djur: elefanten och apan på sanden.
+function strand(o = {}) {
+  const { ubat = [700, 600, .7], ytan = 680, djur: medDjur = true, elsa = {}, alfons = {} } = o;
+  let s = STRAND_DEFS + `<rect width="1920" height="600" fill="url(#himmel)"/>
+    <circle cx="1560" cy="230" r="120" fill="#FFF3C4" opacity=".45"/><circle cx="1560" cy="230" r="86" fill="#FFF0B0"/>
+    <rect y="560" width="1920" height="520" fill="url(#hav)"/><path d="${vag(560, 12, 200)}" fill="none" stroke="#fff" stroke-width="6" opacity=".7"/>`;
+  if (ubat) s += ubatK(ubat[0], ubat[1], ubat[2], ubat[3] ?? -2);
+  s += o.mitt || '';
+  if (ubat) s += `<path d="${vag(ytan)} V1080 H-200Z" fill="${HAV[1]}" opacity=".55"/><path d="${vag(ytan)}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>`;
+  s += `<path d="M1120 1080 Q1220 850 1480 825 Q1760 800 1920 815 V1080Z" fill="#F7DDA8"/><path d="M1120 1080 Q1220 850 1480 825 Q1760 800 1920 815" fill="none" stroke="#fff" stroke-width="10" opacity=".8"/>`;
+  if (medDjur) s += djur('elsa', 1450, 905, 300, elsa) + djur('alfons', 1740, 900, 300, alfons);
+  return s + (o.extra || '');
+}
+
+// --- Discot (platshållare i avsnittets färg) ---------------------------------------------------------------------
+function disco(o = {}) {
+  let s = `<rect width="1920" height="1080" fill="#16786F"/>` + Array.from({ length: 12 }, (_, i) =>
+    `<rect x="${i * 160}" y="0" width="80" height="760" fill="#1D9A8E" opacity=".5"/>`).join('')
+    + `<rect y="760" width="1920" height="320" fill="#0F5E57"/>` + Array.from({ length: 24 }, (_, i) =>
+    `<rect x="${(i % 12) * 160 + (Math.floor(i / 12) ? 80 : 0)}" y="${780 + Math.floor(i / 12) * 140}" width="80" height="140" fill="#33CBBC" opacity=".35"/>`).join('')
+    + `<line x1="960" y1="0" x2="960" y2="70" stroke="#ddd" stroke-width="6"/><circle cx="960" cy="140" r="76" fill="#cfe9ee" stroke="#fff" stroke-width="8"/>`
+    + [[300, '#FFD23F'], [960, '#fff'], [1620, '#FF8A5B']].map(([x, f]) => `<path d="M960 140 L${x - 140} 900 L${x + 140} 900Z" fill="${f}" opacity=".08"/>`).join('');
+  if (o.solo !== undefined) s += `<ellipse cx="${o.solo}" cy="905" rx="300" ry="60" fill="#FFF3C4" opacity=".35"/>`;
+  return s + (o.inne || '');
+}
+const dansare = (o = {}) => djur('alma', 480, 905, 430, o.alma || {}) + djur('elsa', 960, 905, 430, o.elsa || {}) + djur('alfons', 1440, 905, 430, o.alfons || {})
+  + `<g transform="translate(1790 905) scale(.2) translate(-425 -856)"><image href="/assets/rekvisita/nalle/cut/nalle-v2-ljus-tunn.png" width="848" height="856"/>${nalleAnsikte()}</g>`;
+
+// --- Papperet ------------------------------------------------------------------------------------------------------
+const papper = inne => `<defs><filter id="kontur"><feMorphology in="SourceAlpha" operator="dilate" radius="7" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="r"/><feFlood flood-color="#3a2a22"/><feComposite in2="r" operator="in"/></filter></defs>
+  <rect width="1920" height="1080" fill="#FBF5EA"/><image href="/verktyg/papper-textur.png" width="1920" height="1080" preserveAspectRatio="xMidYMid slice" opacity=".35" style="mix-blend-mode:multiply"/>${inne}`;
+const UBATBILD = (f) => `<image href="../scener/lager/ubat/ubat.png" x="485" y="169" width="949" height="743" ${f}/>`;
+const FISKBILD = (f) => `<image href="${S}fisk.png" x="560" y="300" width="803" height="615" ${f}/>`;
+
+// --- Bilderna (samma ordning som tabellen i storyboard.md) --------------------------------------------------------
+// Stora fönstret i Flow-ubåten sitter (216.5, 79.5) × k från mitten; närbilden zoomar dit.
+const fonster = (x, y, k) => [x + 216.5 * UF.k * k, y + 79.5 * UF.k * k];
+const litet = (x, y, k) => [x - 143.5 * UF.k * k, y + 83.5 * UF.k * k];
+const narAlpacka = (u, extra = '', plats = 'rev') => { AU = u; const [fx, fy] = fonster(900, 440, 1);
+  const bas = plats === 'rev' ? rev({ djup: u.djup || 0 }) : plats === 'strand' ? strand({ ubat: [900, 440, 1], ytan: 900, djur: false }) : '';
+  return kamera(2.5, fx, fy - 10, bas) + extra; };
+const narNalle = (bas, extra = '') => { const [lx, ly] = litet(900, 440, 1); return kamera(4, lx, ly, bas) + extra; };
+
+const BILD = {
+  '00': () => `<rect width="1920" height="1080" fill="#FBF5EA"/><text x="960" y="560" text-anchor="middle" style="font:700 120px system-ui;fill:#1D9A8E">Sångintrot (fast)</text>`,
+  '00a': () => papper(UBATBILD('filter="url(#kontur)"') + kritaBild(1300, 330)),
+  // Papperet öppnas i en cirkel runt den ifyllda ubåten (Lila 1/12), stranden bakom.
+  '01': () => { AU = {}; return strand({ ubat: [960, 540, .8], ytan: 820 })
+    + `<path d="M0 0H1920V1080H0Z M960 540m-470 0a470 470 0 1 0 940 0a470 470 0 1 0 -940 0" fill="#FBF5EA" fill-rule="evenodd"/>` + glitter(960, 540, 420); },
+  '02': () => kamera(1.8, 1600, 700, strand({ ubat: null, elsa: { armR: 120, u: 'jubel' }, alfons: { armR: 110 } })),
+  '03': () => { AU = { u: 'glad', blick: [0, 10] }; return strand({ ubat: [880, 560, 1.05], ytan: 860, djur: false, extra: glitter(980, 300, 420) }); },
+  '04': () => { AU = {}; return kamera(3, 640, 700, strand({ ubat: [880, 560, 1.05], ytan: 900, djur: false })) + glitter(960, 560, 380); },
+  '05': () => { AU = { armL: 40, armR: 40 }; return strand({ ubat: [880, 560, 1.05], ytan: 860, djur: false, mitt: bubbla(390, 610, 26) + bubbla(350, 560, 16) + bubbla(420, 520, 12) }); },
+  '06': () => { AU = {}; return strand({ ubat: [700, 660, .6, -6], ytan: 680 }) + marke('3', 300, 230, 170, -5) + marke('2', 520, 230, 170, 4) + marke('1', 740, 230, 170, -4); },
+  '07': () => { AU = { u: 'o' }; return strand({ ubat: [900, 620, 1, -4], ytan: 760, djur: false, extra: bubbla(1500, 690, 60) + bubbla(330, 700, 46) + bubbla(1660, 610, 34) }); },
+  '08': () => { AU = { u: 'jubel' }; return rev({ ubat: [880, 300, .8, 8], bubb: [[1080, 120, 40], [1110, 60, 28], [1130, 10, 18]] }); },
+  '09': () => { AU = { u: 'jubel', blick: [12, 0] }; const bage = Array.from({ length: 11 }, (_, i) => { const v = Math.PI * (1 - i / 10); return [900 + Math.cos(v) * 520, 470 - Math.sin(v) * 330, i % 2 ? '#FFD23F' : '#FF8A5B', .55]; });
+    return kamera(1.45, 1000, 470, rev({}) + smafiskar(bage)); },
+  '10': () => narAlpacka({ u: 'jubel', armL: 120, armR: 120 }, glitter(960, 540, 470)),
+  '11': () => { AU = { u: 'nyfiken', blick: [-14, 0] }; return kamera(1.45, 900, 470, rev({})); },
+  '12': () => { AU = { u: 'nyfiken', blick: [12, 4] }; return rev({ ubat: [700, 420, .8], saker: 'fisk', fisk: [1200, 650, 1.1] }) + glitter(1200, 650, 200); },
+  '13': () => { AU = { u: 'nyfiken', blick: [0, -12] }; return kamera(1.45, 900, 470, rev({})); },
+  '14': () => { AU = { u: 'glad', blick: [0, -14] }; return kamera(1.6, 880, 260, rev({ ubat: [900, 560, 1], saker: 'manet', manet: [980, 150, 1.1] })) + glitter(960, 300, 260); },
+  '15': () => narAlpacka({ u: 'glad', blick: [0, 6] }),
+  '16': () => { AU = { u: 'nyfiken', armL: 40, armR: 40 }; return kamera(1.45, 900, 470, rev({ ubat: [900, 470, 1, 10], djup: .12 })) + marke('3', 1300, 200, 170, -5) + marke('2', 1500, 200, 170, 4) + marke('1', 1700, 200, 170, -4); },
+  '17': () => { AU = {}; const [px, py] = ufPeriskop(900, 440, -3); return kamera(3.2, px - 60, py + 120, rev({ djup: .2, bubb: [[px + 30, py - 70, 34], [px + 60, py - 160, 26], [px + 90, py - 240, 20]] })); },
+  '18': () => { AU = {}; return rev({ ubat: [1000, 520, .7, 6], djup: .22, extra: `<path d="M520 1000 Q520 180 1000 180 Q1480 180 1480 1000" fill="none" stroke="#FF7F8A" stroke-width="70" stroke-linecap="round" opacity=".85"/><path d="M520 1000 Q520 180 1000 180 Q1480 180 1480 1000" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="4 60" opacity=".7"/>` }); },
+  '19': () => narNalle(rev({ djup: .22, bubb: [[560, 470, 16], [600, 420, 11]] })),
+  '20': () => { AU = { u: 'jubel' }; return rev({ ubat: [720, 440, .7], djup: .22, sma: true, saker: true, fisk: [1350, 560, .9], manet: [1500, 240, .9] }) + glitter(1350, 560, 160); },
+  '21': () => narAlpacka({ u: 'kawaii', armL: 120, armR: 120, djup: .22 }),
+  '22': () => { AU = {}; return strand({ ubat: [800, 640, .7, -8], ytan: 700, extra: bubbla(500, 760, 40) + bubbla(560, 840, 30) + bubbla(1000, 820, 30) }); },
+  '23': () => { AU = { u: 'nyfiken', blick: [-10, -16] }; const [px, py] = ufPeriskop(880, 600, -2);
+    return kamera(2.2, px - 120, py + 160, strand({ ubat: [880, 600, 1], ytan: 860, djur: false, mitt: `<g transform="rotate(18 ${px - 120} ${py + 40})">${nalle(px - 120, py - 10, .26)}</g>` })); },
+  '24': () => { AU = { u: 'ledsen', blick: [16, 0] }; return strand({ ubat: [520, 640, .55], ytan: 700, mitt: '', extra: nalle(1080, 700, .22) }); },
+  '25': () => narAlpacka({ u: 'ledsen', oron: -25, blick: [10, 6] }, '', 'strand'),
+  '26': () => kamera(1.9, 1350, 700, strand({ ubat: null, elsa: { armL: 40, u: 'nyfiken', luta: -8 }, alfons: {} })
+    + `<path d="M1390 820 Q1000 300 700 620" fill="none" stroke="#BFE6FF" stroke-width="40" stroke-linecap="round"/><path d="M1390 820 Q1000 300 700 620" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="30 40"/>`),
+  '27': () => { AU = { u: 'jubel', armL: 130, armR: 130 }; return strand({ ubat: [560, 620, .6], ytan: 700, alfons: { armL: 60, armR: 60, u: 'jubel' },
+    extra: `<path d="M1390 820 Q1000 120 560 360" fill="none" stroke="#BFE6FF" stroke-width="30" stroke-linecap="round" opacity=".8"/>` + `<g transform="rotate(-20 760 260)">${nalle(760, 260, .18)}</g>` }); },
+  '28': () => disco({ inne: dansare({ alma: { luta: -4 }, elsa: { luta: 4 }, alfons: { luta: -4 } }) }),
+  '29': () => kamera(1.45, 960, 640, disco({ inne: dansare({ alma: { armL: 140, armR: 140, u: 'jubel' }, elsa: { armL: 140, armR: 140, u: 'jubel' }, alfons: { armL: 140, armR: 140, u: 'jubel' } }) })),
+  '30': () => kamera(1.5, 560, 650, disco({ solo: 480, inne: djur('elsa', 960, 905, 410) + djur('alfons', 1440, 905, 410) + djur('alma', 480, 905, 490, { armL: 100, armR: 40, u: 'jubel' }) })),
+  '31': () => kamera(1.5, 960, 650, disco({ solo: 960, inne: djur('alma', 480, 905, 410) + djur('alfons', 1440, 905, 410) + djur('elsa', 960, 905, 490, { huka: .2, armL: 40, armR: 40 }) })),
+  '32': () => kamera(1.5, 1360, 650, disco({ solo: 1440, inne: djur('alma', 480, 905, 410) + djur('elsa', 960, 905, 410) + djur('alfons', 1440, 905, 490, { hopp: 110, armL: 140, armR: 140, u: 'jubel' }) })),
+  '33': () => kamera(2.3, 520, 600, disco({ inne: dansare({ alma: { u: 'o' } }) + bubbla(560, 470, 50, true) })),
+  '34': () => kamera(1.45, 960, 640, disco({ inne: dansare({ alma: { blick: [0, -16] }, elsa: { blick: [0, -16] }, alfons: { blick: [0, -16] } }) + bubbla(960, 330, 80, true) + glitter(960, 330, 140) })),
+  '35': () => disco({ inne: dansare({ alma: { hopp: 50, luta: -8 }, elsa: { hopp: 20, luta: 8 }, alfons: { hopp: 50, luta: -8 } })
+    + `<ellipse cx="960" cy="720" rx="760" ry="180" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="14 26" opacity=".6"/>` + smafiskar([[300, 600, '#FFD23F', .6], [1640, 820, '#FF8A5B', .6], [1200, 560, '#FFD23F', .5]]) }),
+  '36': () => kamera(1.45, 960, 640, disco({ inne: dansare({ alma: { hopp: 80, armL: 140, armR: 140, u: 'o' }, elsa: { hopp: 80, armL: 140, armR: 140 }, alfons: { hopp: 80, armL: 140, armR: 140, u: 'o' } })
+    + bubbla(560, 360, 40, true) + bubbla(1050, 380, 40, true) + bubbla(1530, 360, 40, true) })),
+  '37': () => { AU = { u: 'jubel', armL: 130, armR: 130 }; return strand({ ubat: [880, 600, 1.05, -6], ytan: 860, djur: false }) + marke('3', 1350, 200, 160, -5) + marke('2', 1530, 200, 160, 4) + marke('1', 1710, 200, 160, -4); },
+  '38': () => { AU = { u: 'jubel' }; return rev({ ubat: [900, 380, .75, 6], sma: true, bubb: [[1100, 160, 54], [1150, 70, 38], [1180, 0, 26]] }); },
+  '39': () => narAlpacka({ u: 'o' }, bubbla(1250, 420, 50) + bubbla(1320, 300, 36) + bubbla(1360, 200, 26)),
+  '40': () => { AU = { u: 'jubel' }; return rev({ ubat: [700, 430, .75], sma: true, saker: true, fisk: [1280, 640, 1], manet: [1560, 260, 1] }) + glitter(1280, 640, 170) + glitter(1560, 260, 170); },
+  '41': () => { AU = { u: 'kawaii', armL: 130, armR: 130 }; return kamera(1.4, 960, 440, rev({ ubat: [960, 440, .75, 0], extra: bubbla(960, 440, 330, true) })); },
+  '42': () => { AU = { u: 'glad' }; return rev({ ubat: [800, 430, .7], sma: true, saker: true, fisk: [1350, 680, .8], manet: [1600, 230, .8] }) + glitter(800, 430, 320) + bubbla(560, 260, 50, true) + bubbla(1080, 220, 36, true) + bubbla(640, 640, 30, true); },
+  '43': () => { AU = { u: 'nyfiken', blick: [0, -16] }; return kamera(1.45, 900, 520, rev({})) + markeBild(S + 'fisk.png', 620, 170, 200, -5, 615 / 803) + markeBild(S + 'manet.png', 960, 170, 200, 4, 843 / 606) + markeBild('../scener/lager/ubat/ubat.png', 1300, 170, 200, -4, 743 / 949); },
+  '44': () => { AU = { u: 'jubel' }; return rev({ ubat: [900, 300, .7, -8], bubb: [[600, 640, 40], [650, 760, 30], [560, 860, 24]] }); },
+  '45': () => { AU = { u: 'jubel', armR: 120 }; return strand({ ubat: [600, 620, .6], ytan: 690, elsa: { armR: 120, u: 'jubel' }, alfons: { armR: 120, u: 'jubel' } }); },
+  '46': () => { AU = { u: 'glad', blick: [0, 10] }; return strand({ ubat: [880, 560, 1.05], ytan: 860, djur: false, extra: bubbla(500, 860, 40, true) + bubbla(1100, 900, 46, true) + bubbla(1500, 820, 36, true) }); },
+  '47': () => kamera(1.8, 1600, 700, strand({ ubat: null, elsa: { luta: -6, u: 'jubel' }, alfons: { luta: 6, armR: 120 } }) + `<path d="M1440 700 Q1460 520 1480 700" fill="none" stroke="#BFE6FF" stroke-width="24" stroke-linecap="round"/>`),
+  '48': () => { AU = {}; return strand({ ubat: [620, 620, .6], ytan: 690, elsa: { luta: 6 }, alfons: { luta: -6 } }) + `<rect width="1920" height="1080" fill="#FF9A6B" opacity=".12"/>`; },
+  '49': () => narAlpacka({ u: 'glad' }, `<path d="M0 0H1920V1080H0Z M960 540m-330 0a330 330 0 1 0 660 0a330 330 0 1 0 -660 0" fill="#000" fill-rule="evenodd" opacity=".92"/>`, 'strand'),
+  '50': () => `<rect width="1920" height="1080" fill="#000"/>`,
+  '51': () => `<rect width="1920" height="1080" fill="#FBF5EA"/><text x="960" y="560" text-anchor="middle" style="font:700 110px system-ui;fill:#1D9A8E">Prenumerera-kortet</text>`,
+  '52': () => `<rect width="1920" height="1080" fill="#FBF5EA"/><text x="960" y="560" text-anchor="middle" style="font:700 110px system-ui;fill:#1D9A8E">Outrot (fast)</text>`,
+};
+
+// --- Bildtexten ur storyboard.md ------------------------------------------------------------------------------------
+let RADER = [];
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*/g, '');
+const korta = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+function text(r) {
+  const [id, sang, avs, inn, plats, sjungs] = r, tid = sang === '–' ? avs : sang;
+  return `<rect y="930" width="1920" height="150" fill="#000" opacity=".74"/>
+    <text x="36" y="995" style="font:800 58px system-ui;fill:#FFE27A">${esc(id)}</text>
+    <text x="190" y="995" style="font:700 50px system-ui;fill:#fff">${esc(tid)} · ${esc(korta(plats, 40))}${inn !== 'klipp' && inn !== '–' ? ` · ${esc(inn)}` : ''}</text>
+    <text x="36" y="1056" style="font:500 46px system-ui;fill:#cfeee9">${esc(korta(sjungs, 62))}</text>`;
+}
+
+const svg = document.getElementById('s');
+window.render = i => { const r = RADER[Math.round(i)]; AU = {}; svg.innerHTML = (BILD[r[0]] || (() => ''))() + text(r); };
+(async () => {
+  await ladda('../prov/ubat.js');
+  await ladda('../prov/revet.html');
+  window.alpacka = alpackaUt;   // ubatFlow ritar alpackan med bildens uttryck
+  const md = await (await fetch('storyboard.md')).text();
+  RADER = md.split('\n').filter(r => /^\| \d/.test(r)).map(r => r.split('|').slice(1, -1).map(c => c.trim()));
+  window.stilla = true;
+  RADER.forEach((_, i) => render(i));   // läser in alla bilder, så att stills.mjs väntar på dem
+  render(+(new URLSearchParams(location.search).get('bild') || 0));
+})();
+</script>

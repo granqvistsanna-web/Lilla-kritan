@@ -31,8 +31,7 @@ Sannas egen sång (2026-12-02, `sang.m4a`, ordtider i `rader.txt`). Refrängen: 
 
 ## Ritintrot
 
-Kritan ritar **papegojfisken** (kontur i ett drag, 2–6 detaljstreck, `kritan-ritar.js`), som kommer tillbaka i vers 2.
-Malin: *"Titta!"* … *"Något som simmar."* … *"En fisk! En turkos fisk!"* … *"Nu kör vi!"*
+Kritan ritar **ubåten** (kontur i ett drag, sedan fönstren, tornet och propellern, `kritan-ritar.js`), som Lila 1/12 ("draw cykel in intro instead of tulip"). Malin: *"Titta!"* … *"En ubåt!"* Inget "Nu kör vi!". Sångens förspel börjar 4,5 s in i ritandet, och papperet öppnas i en cirkel runt ubåten mot stranden på sångtid 4,1. **Avsnittstid = sångtid + 13,2.** Papegojfisken kommer i stället första gången i vers 2, på sitt ord.
 
 ## Bilden, del för del (efter `rader.txt`)
 
@@ -82,4 +81,34 @@ Malin: *"Titta!"* … *"Något som simmar."* … *"En fisk! En turkos fisk!"* �
 1. ~~Formen~~ och ~~sången~~ (Sannas egen, 2026-12-02). Whisper → `rader.txt` ✔.
 2. Alpackans rigg godkänns, med de nya öronen och tänderna.
 3. Ubåten, papegojfisken och maneten tillsammans med Sanna; revet i lager (tom platta + korallark i Flow, ljus i kod).
-4. Storyboard (`storyboard-v2/`, 013:s filer), sedan scener, `--snabb`, QA, molnrendering.
+4. ~~Storyboard~~ (`storyboard-v2/`, godkänd av Sanna 2026-12-02) ✔.
+5. **Nästa: scenerna** (stranden i lager, ytan och dyket, revet, discot), sedan `--snabb`, QA, molnrendering.
+
+## Öppet efter storyboarden (2026-12-02)
+
+Storyboarden ligger i [`storyboard-v2/storyboard.md`](storyboard-v2/storyboard.md), skisserna i `storyboard-v2/skissark.jpg` (`node storyboard-v2/bygg.mjs`). 49 bilder i sången, 42 hårda klipp = 13,9 per minut, längsta helbild 5,2 s. **Avsnittstid = sångtid + 13,2**.
+
+**Saknas för produktionen**
+- **Stranden i lager:** tom platta (himmel, hav, sandudde till höger, ingen sol i turkost) + vågor och skum i kod, och vattnet framför ubåten som i `prov/komposition.html`. Samma uppdelning som revet. Skisserna har en platshållare.
+- **Ytan och dyket:** ubåten som sjunker ett steg per siffra (06, 16, 37), vattenlinjen över skrovet och bubbelövergången mellan ytan och revet (08, 22, 38, 44–45). Bubbelövergången är ny: finns ingen i `kritovergang`, så den måste göras och godkännas.
+- **Discot:** plattan i turkos (avsnittets färg), golvet, discokulan, solo-ljuset. Skisserna har en platshållare.
+- **Alpackans rigg** (`assets/karaktarer/alpackan-alma/`) godkänd, med de nya öronen och tänderna. Hon behövs både i fönstret (uttryck, armar på fönsterringen, peka, jubel, ledsen med sjunkande öron, o-mun) och hel i discot (simtag, hopp, blåsa bubbla).
+- **Elefantens vattenstråle** (26–27, 47): strålen ur snabeln i kod, med vit kant och droppar, och nallens båge på strålen ner i tornet.
+- **Nallen utanför fönstret** (23–27): luckan i tornet som öppnas, nallen som kikar upp, trillar i, flyter på vågorna och landar i tornet. Ubåtsbilden har ingen lucka än.
+- **Propellern** som snurrar (05): Flow-ubåtens propeller är målad, så den behöver klippas ut som egen del.
+- **Fisken och maneten** som simmar med i ett led (20, 40) och glittret på ordet. Sjöstjärnan blinkar på botten.
+- **Klistermärkena:** 3-2-1 tre gånger och samlingen (fisken, maneten, ubåten) med `klistermarken`.
+- **Den turkosa bubblan** i dansen (33–34, 36), "Snurra runt" som hopp i ring och "Vicka på rumpan" framifrån (35).
+- **Ritintrot:** ubåtens kontur och detaljstreck ur `scener/lager/ubat/ubat.png` (`verktyg/kontur.py`), cirkelöppningen som i 008, Malins "Titta!" och "En ubåt!" i ElevenLabs v4 (eller befintliga tagningar).
+- **Överraskningarna:** fiskbågen (09), korallbågen (18, ett nytt korallager) och jättebubblan som lyfter ubåten (41–42).
+- **Ljud:** vågsus, bubbelsus, plopp, plask, elefanttrumpet, vattenstråle, alpackans läten (Openverse först).
+- **Ordtiderna** är mätta (whisper DTW, `storyboard-v2/ordtider.json`). `rader.txt` har fel start på tre rader ("Vad är turkost?" 43,4, "Ska vi dyka?" 60,4, "Nu ska vi dansa!" 101,5); storyboarden följer de mätta tiderna.
+
+**Lärdomar från Röda och Lila** (inlagda i storyboarden 2026-12-02, se "Reglerna, en och en" där): ritintrot ritar fordonet, en överraskning per refräng som växer (fiskbågen, korallbågen, jättebubblan), den riktiga saken in med varje klistermärke, inga hackiga klipp, discoljuset och dansmärket, kort gupp på slaget, glitter runt sakens form, vinkningen ur 008.
+
+**Beslut (Claude 2026-12-02, Sanna: "bestäm beslut du"; säg till om något ska ändras)**
+1. **Missödet stannar i mellanspelet 1:21–1:41.** Whisper hör inget sjunget mellan 1:20,6 och 1:41,5, så stycket är instrumentalt. Bubblor bara i bild 22 där ubåten stiger.
+2. **Bubbelövergång** mellan ytan och revet (08, 22, 38, 45). Kritsvepet används bara till och från discot.
+3. **Förspelet går under ritandet** (som Lila), så första refrängens "Blubb" kommer 40,6 s in i filmen (27,4 s sångtid). Sången klipps aldrig.
+4. **Nallen sitter vid kanten i discot**, utanför de tre dansarna. Discots första 5 s (instrumentalt) har dansarna som gungar in.
+5. **Kawaiiögon tre gånger:** 21, 33 (bubblan blir turkos) och 41.
