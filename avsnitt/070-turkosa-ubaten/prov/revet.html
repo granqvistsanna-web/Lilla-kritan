@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <!-- Prov: revet i lager (Sanna 2026-12-02 "more simple and clean, reef details and light effects").
      Tom vattenplatta (Flow) + koraller som klistermärken i två djup + ljus i kod: strålar, ljusnät på sanden, partiklar, bubblor.
-     render(t) är ren, window.stilla = true stoppar loopen. ?ubat=0 utan ubåten, ?saker=0 utan fisken, maneten och sjöstjärnan. -->
+     render(t) är ren, window.stilla = true stoppar loopen. ?ubat=0 utan ubåten, ?saker=0 utan fisken, stimmet, maneten och sjöstjärnan. -->
 <style>html,body{margin:0;background:#000}svg{display:block}</style>
 <svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
 <script src="ubat.js"></script>
@@ -71,6 +71,23 @@ function fisk(t) {
     ${ansikte([[150, 235]], [[175, 335]], [72, 330, 46], 40, blink(t, .6))}</g>`;
 }
 
+// Ett stim gula fiskar (fisk-gul.png, 839 × 651: den turkosa fisken omfärgad, kanten 33 px för ca 95 px bredd)
+// simmar åt vänster bakom ubåten (Sanna 2026-12-02). Ledaren först, de andra i en lös kil bakom, var och en guppar och viftar i egen fas.
+const STIM = [[0, 0, 1], [110, -60, .9], [120, 55, .95], [230, -10, .85], [245, -100, .8], [250, 90, .85], [355, -50, .8], [365, 40, .75], [470, 0, .7]];
+function stim(t) {
+  const X = 1450 - ((t * 90) % 3000 + 3000) % 3000, Y = 625, k0 = 95 / 839;
+  const bild = `<image href="${S}fisk-gul.png" width="839" height="651"/>`;
+  return `<clipPath id="gsvans"><rect x="590" y="0" width="260" height="651"/></clipPath><clipPath id="gkropp"><rect x="0" y="0" width="593" height="651"/></clipPath>`
+    + STIM.map(([dx, dy, st], i) => {
+      const x = X + dx + Math.sin(t * .7 + i * 2.1) * 12, y = Y + dy + Math.sin(t * 1.5 + i * 1.3) * 8;
+      const lut = Math.cos(t * 1.5 + i * 1.3) * 2, vift = Math.sin(t * 6 + i * 1.7) * 10;
+      return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${lut.toFixed(2)}) scale(${(k0 * st).toFixed(4)}) translate(-418 -328)">
+        <g transform="translate(590 0) skewY(${vift.toFixed(2)}) translate(-590 0)"><g clip-path="url(#gsvans)">${bild}</g></g>
+        <g clip-path="url(#gkropp)">${bild}</g>
+        ${ansikte([[168, 253]], [[193, 353]], [90, 348, 46], 40, blink(t, i * .37))}</g>`;
+    }).join('');
+}
+
 // Maneten (606 × 843) guppar mjukt: platt och bred på väg ner, tentaklerna (y > 440) släpar efter.
 function manet(t) {
   const k = 260 / 843, p = t / 2.8 * 2 * Math.PI, ner = -Math.sin(p);      // ner > 0 på väg ner
@@ -129,7 +146,7 @@ function scen(t) {
     return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.8 + hash(i + 7) * 2.6).toFixed(1)}" opacity="${(.2 + hash(i + 3) * .35).toFixed(2)}"/>`;
   }).join('') + `</g>`;
 
-  if (MED_SAKER) s += manet(t);
+  if (MED_SAKER) s += manet(t) + stim(t);
 
   if (MED_UBAT) {
     // Ubåten 1,5 gånger större (Sanna 2026-12-02): toppen får klippas, alpackan mer mitt i bild.
