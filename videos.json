@@ -2583,5 +2583,13 @@
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/kiwi/kiwi-liggande.mp4",
   "status": "granska",
   "name": "Gissa Kiwi 16:9"
+ },
+ "gissa-morot": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-morot-1202-1350.mp4",
+  "duration": 22.5,
+  "rendered": "2026-12-02 13:50",
+  "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/morot/morot-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa Morot 16:9"
  }
 }
