@@ -31,7 +31,7 @@ const SOK = new URLSearchParams(location.search);
 if (!SOK.get('inne')) T.inne = '#B5EAE2';
 const AF = '../../../assets/karaktarer/apan-alfons/premium/cut/';
 if (SOK.get('figur') !== 'alpacka') window.storaFonstret = (x, y) => `
-  <g transform="translate(${x - 215} ${y - 172}) scale(.42)">
+  <g transform="translate(${x - 215} ${y - 202}) scale(.42)">
     <image href="${AF}alfons-ear-l.png" width="1024" height="1024"/><image href="${AF}alfons-ear-r.png" width="1024" height="1024"/>
     <image href="${AF}alfons-arm-l.png" width="1024" height="1024"/><image href="${AF}alfons-arm-r.png" width="1024" height="1024"/>
     <image href="${AF}alfons-body-tom.png" width="1024" height="1024"/><image href="${AF}alfons-nos.png" width="1024" height="1024"/>
@@ -40,6 +40,12 @@ if (SOK.get('figur') !== 'alpacka') window.storaFonstret = (x, y) => `
     <circle cx="424" cy="391" r="6" fill="#fff"/><circle cx="607" cy="390" r="6" fill="#fff"/>
     <path d="M472 468 Q510 512 548 464" fill="none" stroke="#5e3530" stroke-width="6" stroke-linecap="round"/>
   </g>`;
+
+// Gosedjursleoparden i lilla fönstret i stället för nallen (Sanna 2026-12-02), ?figur=alpacka ger nallen tillbaka.
+// rekvisita/gosedjur-leopard.md: 676 × 867, nallens kodansikte flyttat translate(-75 40), alltså ansiktets mitt (350, 340).
+if (SOK.get('figur') !== 'alpacka') window.lillaFonstret = (x, y, k) => `<g transform="translate(${x} ${y + 8}) scale(${k * .78}) translate(-350 -340)">
+  <image href="../../../assets/rekvisita/gosedjur-leopard/cut/gosedjur-leopard.png" width="676" height="867"/>
+  <g transform="translate(-75 40)">${nalleAnsikte()}</g></g>`;
 
 // De turkosa sakerna (Flow, klippta i scener/lager/saker/). Ansikten i kod som alpackan och nallen. ?saker=0 utan dem.
 const MED_SAKER = new URLSearchParams(location.search).get('saker') !== '0';
