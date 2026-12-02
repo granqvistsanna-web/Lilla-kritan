@@ -1,6 +1,6 @@
 # Alma
 
-**Art:** alpacka · **Favoritsak:** – · **Status:** 🧪 Rigg klar, inte godkänd än (2026-11-16)
+**Art:** alpacka · **Favoritsak:** – · **Status:** ✅ Rigg godkänd av Sanna 2026-12-02 (kortare öron, små tänder; sovbild saknas än)
 
 Ersätter ankan i Ljudjakten A (Sanna 2026-11-16: näbben gillades inte). I det som sägs heter hon alltid *alpackan*, aldrig Alma.
 

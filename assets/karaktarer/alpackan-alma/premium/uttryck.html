@@ -428,7 +428,7 @@ else if ((bara && UTTRYCK[bara]) || (enPose && POSER[enPose])) {
     // sömnig och gäspar, hukar lite, sedan hopp → sover 4 s med zzz → hopp upp (sovbild C)
     [2.6, tl => { const s = blanda('glad', 'somnig', mjuk(kl(0, 1, (tl - 0.3) / 0.8))), g = Math.sin(Math.PI * kl(0, 1, (tl - 1) / 0.8));
       return [{ ...s, mun: mix(s.mun, [14, 18, 0, 470], g) }, { ...P({ strack: -0.08 * mjuk(kl(0, 1, (tl - 2.3) / 0.3)) }), svans: svans(tl) }]; }],
-    [5.8, somna(5.8)],
+    // somna(5.8) väntar på en ritad sovbild (cut/alma-sover.png finns inte än; Sanna levererar den)
     [1.8, tl => [blanda('somnig', 'glad', mjuk(kl(0, 1, (tl - 1.1) / 0.5))), { ...blandaPose('neutral', 'strack', Math.sin(Math.PI * kl(0, 1, tl / 1.6))), svans: svans(tl) }]],
     [2.4, vinka(2.4)],
     [3, gang(0, 2600, 3)],
