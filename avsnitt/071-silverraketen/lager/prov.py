@@ -51,7 +51,6 @@ def bild(sort):
         put(mane, 1560, 260, 360 / mane.width)
         for st, (x, y, sz) in zip(stj, [(1150, 170, 100), (330, 300, 80), (1640, 720, 64)]): put(st, x, y, sz / st.width)
     if sort == 'rosa':
-        for st, (x, y, sz) in zip(stj, [(1500, 170, 120), (380, 160, 90), (1150, 90, 60)]): put(st, x, y, sz / st.width)
         for i in range(60):   # glitterregnet
             x, y, s = rnd.uniform(500, 1400), rnd.uniform(60, 900), rnd.choice([4, 5, 7, 10, 14])
             col = rnd.choice([(255, 255, 255), (232, 236, 242), (205, 212, 222)])

@@ -58,6 +58,50 @@ Inga djurnamn sjungs. "Wiii!" efter nedräkningen är ett jubel, inte ett ljud s
 
 Platser: Dammen och Stjärnhimlen (2), discot är det vanliga undantaget. Klipp inom platsen, moln mellan platserna, ett kritsvep in i vers 2. 8–14 hårda klipp per minut, filmen högst ca 3:40.
 
+## Regi v1 (förslag 2026-12-02, efter receptet; ersätter "Bilden, del för del" där de skiljer sig)
+
+Tider i **sångtid** (`rader.txt`). Filmen: sångintro 8,7 s (hela jingeln) + ritintro ca 7,5 s + sången 3:11,6 ≈ **3:28** (gräns 3:40). **Avsnittstid = sångtid + ca 16,2** (räkna om när ritintrot är byggt).
+
+**Det bärande greppet: resan upp och hem.** Refrängen är en obruten färd uppåt genom tre himlar, en himmel per sjungen rad: kobolt ("Silver, silver, glittrar så") → rosa ("Upp till månen, dit ska vi åka") → rymden ("Hej, hej, månen! Här kommer vi!"). Byggs som **en hög remsa** (kobolt nederst, rosa i mitten, rymd överst, mjuka övergångar och ett molnband mellan kobolt och rosa) som kameran åker upp i med raketen. Samma resa varje refräng (receptet: samma bild varje gång), nya utsnitt i refräng 2. På slutet åker raketen samma väg **ner** igen och landar hemma.
+
+| Sångtid | Rad | Plats | Bild |
+|---|---|---|---|
+| (före sången) | ritintro ca 7,5 s | papper | Kritan ritar raketen (`kritan-ritar.js`): kontur ca 2,8 s, sedan fönster och fenor. Malin: "Titta!" … "Något spetsigt." … "En raket! En silverraket!" … "Nu åker vi!". Ingen sång under ritandet. Hål i papperet in till Dammen |
+| 0–12,5 | förspel, 4 takter | Dammen | Raketen står vid dammen och blänker. Hunden och ugglan står bredvid. Katten kommer in från vänster, stannar, tittar upp på raketen (reaktionsslag, öronen upp). Lugnt, ingen hast: förspelet är reaktionstid |
+| 12,5 | Titta, en raket! | Dammen | Halvnära på raketen, glansen sveper över den på "raket" |
+| 18,0 | En silvrig raket! | Dammen | Närbild: katten storögd (kawaiiögon 1 av 3), krit-gnistor runt raketen |
+| 19,8 | Kom, nu åker vi! | Dammen | Katten skuttar och hoppar in genom fönstret, landar mjukt mot den solgula insidan (som rävens `ombord()` i 012). Hunden och ugglan vinkar |
+| 22,3 | Tre, två, ett … | Dammen | Klistermärkena **3 · 2 · 1** slås upp på orden (`klistermarke.js`), raketen darrar lite |
+| 24,4 | Wiii! | Dammen → upp | Raketen lyfter, rökpuffarna, kameran följer uppåt. Jubel i fönstret |
+| 25,4 | Silver, silver, glittrar så! | remsan: kobolt | Raketen stiger i den blå himlen. På "glittrar" sveper glansen och några gnistor |
+| 30,6 | Upp till månen, dit ska vi åka! | remsan: genom molnbandet till rosa | Obruten åkning upp genom molnen. Glitterregnet börjar singla |
+| 35,5 | Hej, hej, månen! Här kommer vi! | remsan: rymden | Månen glider in, ler (ansikte i kod). Klipp till närbild: katten vinkar med tassen över fönsterkanten (armen framför raketen, aldrig genom den) |
+| 41,0 | Vad är silver? Titta här! | Dammen (moln ner) | Hemma igen. Frågan: alla tittar runt. En takts paus |
+| 47,6 | En liten sked, så blank och fin! | Dammen | Skeden ligger på filten; hunden pekar (en arm), katten håller upp den. Skeden blir ett klistermärke på "sked" |
+| 52,0 | Vad är silver? Titta där! | Dammen | Ugglan pekar med vingen mot dammkanten |
+| 56,4 | En liten ring som glittrar så! | Dammen | Ringen blänker i gräset, glansen på "glittrar". Klistermärke |
+| 60,6–75,6 | refräng 2 | remsan | Samma resa, nya utsnitt: närmare raketen, katten i fönstret oftare i bild, ugglan flyger bredvid en bit i den blå himlen |
+| 75,6–84,5 | mellanspel | rymden | **Missödet utan ord:** en silverstjärna lossnar och tumlar förbi fönstret. Katten ser ledsen ut. Ugglan flyger fram, fångar den och sätter tillbaka den; den blinkar tack. Katten glad |
+| 84,5 | Nu ska vi dansa! | silverdiscot (moln in) | Discokulan i silver, dansgolvet i rosa och kobolt. Tre dansare lika stora: katten, hunden, ugglan |
+| 89,8–99 | Vicka på rumpan! Klappa händerna! Hoppa högt! Vinka till månen! | discot | Varv 1, en dansare per rörelse. Klapp över magen mot ljus yta med gnista. "Vinka till månen": månen tittar in i discofönstret |
+| 99–109 | 4 takter disco | discot | Alla dansar flytande i takt (`lk-figur` 3c), närbilder |
+| 109,5 | **Snurra runt!** | discot | Figurerna snurrar aldrig: de vickar från sida till sida, och discokulan, stjärnorna och danstecknet snurrar |
+| 112–118 | Stampa med foten! Hoppa högt! Vinka till månen! | discot | Varv 2, alla tre samtidigt. Danstecknet uppe till höger: en liten katt som gör rörelsen (som rävtecknet i 012) |
+| 119,4–133 | sista refrängen | remsan | Hela resan en sista gång, största glitterregnet |
+| 133,4 | En silversked! | rymden vid månen | Samlingen: skeden slås upp stort mitt i bild och flyger till en rad. Katten tittar upp |
+| 138,9 | En silverring! | | Ringen, samma sak |
+| 142,7 | En silvrig raket! | | Raketen själv blir sista klistermärket (överraskningen) |
+| 145,6 | Silver, silver, glittrar så! | | Alla tre klistermärken glittrar |
+| 149,9 | Hej då, månen! Hej då! | rymden | Katten vinkar till månen, månen vinkar med ögonen |
+| 156–182 | instrumentalt slut | remsan ner → Dammen | Raketen åker hem samma väg ner, landar mjukt vid dammen. Hunden och ugglan vinkar. **Kritirisen** runt kattens ansikte på en lugn ton (ca 176–178), sedan prenumerera-kortet |
+| 184–191,6 | Hej då, hej då! | outro | Outrot: dagens teckning (raketen), "Hej då" i sången |
+
+**Klipp:** 8–14 hårda klipp per minut, inom platsen. Resan i refrängen är en åkning, så klippen ligger på radslut: till närbild på katten i fönstret och tillbaka. Moln mellan Dammen och remsan, moln in i discot, kritövergången (`kritovergang`) bara där en skarv behöver det. Inget blixtrande klipp.
+
+**Ljud:** skogsljud under ritintrot (mät −24 till −28 dB), raketsus på "Wiii!" och vid landningen, ett lågt pling på klistermärkena, inget ljud på klappen. Mastra till −14 LUFS.
+
+**Vad som gör den fin (receptets lärdomar):** det som sjungs syns på ordet; varje händelse får ett reaktionsslag och en närbild; samma resa varje refräng så att barnet känner igen den; rörelserna lugna och i takt; kawaiiögon högst tre gånger (18,0 "silvrig", 35,5 "Hej, hej, månen", 145,6); helbild högst ca 5 s still; inget går genom något (katten in genom fönstret, tassen på fönsterkanten).
+
 ## Nytt att göra
 
 Rekvisitan görs tillsammans med Sanna, så det här är förslag:
