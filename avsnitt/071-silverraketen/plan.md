@@ -13,7 +13,7 @@ Ny färgsång i formen från `format/fargsang-v2.md` (förlaga 013, 007 v2). Så
 | Figur | **Katten** (svart med gräddvita tassar, v2-rigg) | Inte silver eller grå (regeln: huvudfiguren har aldrig avsnittets färg). Svart syns mot både turkos och en stark himmel, och silvret blänker mot den svarta pälsen. Grisen byttes bort (Sanna 2026-12-02): en silverrosa flygande gris med glitter låg för nära en befintlig figur. Katten är en stor figur (SKALA 0,5), skala ner i raketen |
 | Kompisar | **Ugglan** (löser missödet, flyger), **hunden** (vinkar av, är med i discot) | Båda har v2-rigg. Max 3 figurer |
 | Hemma | **Dammen** (finns, turkos `#2BB7A6`, v2-platta och urklipp) | Motfärg till silvret |
-| Refrängplats | **Stjärnhimlen** (ny platta): mättad kornblå himmel, ljusare nedtill, en stor silvermåne med ansikte i kod, silverstjärnor | Silver syns bara mot en stark färg (`kraftiga-bakgrunder`). Dag-blå, inte natt: inget mörker i fantasiplatsen |
+| Refrängplats | **Stjärnhimlen** (vald 2026-12-02): het rosa himmel `#F0388C`, krämvita moln, `assets/bakgrunder/stjarnhimlen/stjarnhimlen.jpg`. Silvermånen med ansikte i kod och silverstjärnor som urklipp | Sanna valde rosa bland rosa, orange, kobolt och teal. Silvret och den svarta katten syns tydligt mot rosan. Dag, inte natt: inget mörker i fantasiplatsen |
 | Saker att hitta (3) | **sked, ring** + **raketen själv** (Sannas text) | Kända silversaker. Raketen sist, som lejonets svans i 011 |
 
 **Silver i bild:** ljus kall grå med vita blänk, en vit glans som sveper över saken på "glittrar" och tre små krit-gnistor. Utan blänket ser silver ut som grått, så det är det viktigaste provet. ABC-discots kula har redan ett filter (`filter: url(#silver)` på 005:s kula), börja där. Inget annat i bakgrunden är silver eller grått, bara refrängens måne och stjärnor.
@@ -63,7 +63,7 @@ Platser: Dammen och Stjärnhimlen (2), discot är det vanliga undantaget. Klipp 
 Rekvisitan görs tillsammans med Sanna, så det här är förslag:
 
 - **Silverraketen** (ny sak, Flow): rund och knubbig, ett stort runt fönster där katten syns från magen och upp, tre korta fenor, utan ansikte. Två lager (kroppen framför katten, fönsterkanten) så att inget går genom något.
-- **Stjärnhimlen** (ny platta, Flow): kornblå, mättad, ljusare nedtill, tom mitt. Månen och stjärnorna som egna urklipp, ansikten i kod.
+- **Stjärnhimlen:** klar, het rosa (`bakgrunder/stjarnhimlen.md`). Månen och stjärnorna som egna urklipp, ansikten i kod.
 - **Silverringen:** ny, en enkel blank ring utan sten.
 - **Skeden** är ny. Månen och stjärnorna finns i Sannas ark.
 - I kod: glitterregnet (silverprickar och små stjärnor som singlar ner, samma gnistor som klistermärkena), glanssvepet, gnistorna, rökpuffar, silverdiscot.
@@ -78,5 +78,4 @@ Rekvisitan görs tillsammans med Sanna, så det här är förslag:
 
 ## Öppna frågor
 
-- **Stjärnhimlen:** fyra kraftigare himlar (het rosa, orange, kobolt, mörk teal) görs i Flow (`~/flow-mcp-out/070-stjarnhimlen/`, mappnamnet från innan numret byttes). Inget valt.
 - **Raketen:** Sannas B (korallröda fenor) ser bäst ut. Filen behöver läggas i `assets/rekvisita/silverraketen/original/`.
