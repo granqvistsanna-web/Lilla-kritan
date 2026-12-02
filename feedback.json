@@ -15824,9 +15824,10 @@
   "sec": 98,
   "tags": [],
   "note": "maybe ocean can be turkos",
-  "fixed": false,
+  "fixed": true,
   "at": 1796249872561,
-  "render": "2026-12-02 23:11 (grovklipp, ny ubåtsteckning i ritintrot)"
+  "render": "2026-12-02 23:11 (grovklipp, ny ubåtsteckning i ritintrot)",
+  "fixedAt": 1796250384571
  },
  "di70zghkr2mx6otdm5": {
   "ep": "070",
@@ -15834,9 +15835,10 @@
   "sec": 32,
   "tags": [],
   "note": "propel of boat needs polish, some white edges clipped",
-  "fixed": false,
+  "fixed": true,
   "at": 1796249905709,
-  "render": "2026-12-02 23:11 (grovklipp, ny ubåtsteckning i ritintrot)"
+  "render": "2026-12-02 23:11 (grovklipp, ny ubåtsteckning i ritintrot)",
+  "fixedAt": 1796250384571
  },
  "5d1du42gu7mx6oty6b": {
   "ep": "070",
@@ -15844,9 +15846,10 @@
   "sec": 53,
   "tags": [],
   "note": "fishes move too fast here and not natural",
-  "fixed": false,
+  "fixed": true,
   "at": 1796249932355,
-  "render": "2026-12-02 23:11 (grovklipp, ny ubåtsteckning i ritintrot)"
+  "render": "2026-12-02 23:11 (grovklipp, ny ubåtsteckning i ritintrot)",
+  "fixedAt": 1796250384571
  },
  "9xdni7p46xmx6ouqrx": {
   "ep": "070",
@@ -15854,8 +15857,9 @@
   "sec": 60,
   "tags": [],
   "note": "can boat be larger to the left clipped monkey in focus and boat going from left to right like a car on a road.",
-  "fixed": false,
+  "fixed": true,
   "at": 1796249969421,
-  "render": "2026-12-02 23:11 (grovklipp, ny ubåtsteckning i ritintrot)"
+  "render": "2026-12-02 23:11 (grovklipp, ny ubåtsteckning i ritintrot)",
+  "fixedAt": 1796250384571
  }
 }
