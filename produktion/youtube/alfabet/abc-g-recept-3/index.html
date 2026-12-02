@@ -60,8 +60,11 @@ const GRA = '#A9B2C7', GRA_M = '#7E879E', ROSA = '#FABBC3', ORANGE = '#F08A32', 
 // teckningens mått med samma tal som bilden. Ingen sak behöver alltså egna streck: en ny bild får sin teckning av sig själv.
 // streck: [['kontur', banan, linjens färg (en mörkare ton av saken), bredd, sekunder / TEMPO]]
 const kontur = async (f, ...matt) => iTeckning((await (await fetch(`/assets/${f}-kontur.json`)).json()).d, ...matt);
-// Grodan från sidan (785 × 682, vänd åt vänster), en hel bild utan delar; tungan ritas i kod när den smakar på glassen
-const GRODA = ['groda-abc/cut/groda-abc', 785, 682, 430, 250];
+// Grodan från sidan (785 × 682, vänd åt vänster); tungan ritas i kod när den smakar på glassen.
+// Delad i kropp, framben, lår och fot (dela-groda.py, Sanna 2026-12-02: "improve frog rig for better jump animation"):
+// frambenen bakom kroppen med lång rot, foten (med skenben) och låret framför. Lederna i bildens pixlar; rörelsen i grodHopp().
+const GRODA = ['groda-abc/cut/groda-body', 785, 682, 430, 250];
+const GRODA_DELAR = [['fram', 300, 545, 'fram'], ['fot', 700, 625, 'fot', 'fram'], ['lar', 610, 415, 'lar', 'fram']];
 // Katten likadant (Sanna 2026-11-20: "and the cat"): katt-abc (den vanliga svarta katten från sidan) utan svans och ben ur Flow
 // (katt-abc/original/katt-kropp-1.jpg). Benen är två par, bakbenen och frambenen, som går i otakt. Figuren är 722 px hög (y 144–866).
 const KATT = ['katt-abc/cut/katt-body', 1024, 1024, 1024 * 420 / 722, 250 + 1024 * 420 / 722 - 866 * 420 / 722];
@@ -84,7 +87,7 @@ const SAKER = {
       ['mun', iTeckning('M487 535 Q511 559 535 535', ...GRETA), '#5A2E28', 9, 0.4],
       ['klovar-l', iTeckning('M372 884 C376 856 446 852 462 880 M397 868 L392 912', ...GRETA), '#B2445A', 10, 0.6],
       ['klovar-r', iTeckning('M572 882 C586 854 650 856 662 884 M624 868 L630 912', ...GRETA), '#B2445A', 10, 0.6]] },
-  groda: { platta: ['#E8739A', 25, 470, -0.08], fraga: 'p-vem', lang: 'p-groda', kort: 'p-g-g-groda', berom: 'p-ocksa-groda', bild: GRODA,
+  groda: { platta: ['#E8739A', 25, 470, -0.08], fraga: 'p-vem', lang: 'p-groda', kort: 'p-g-g-groda', berom: 'p-ocksa-groda', bild: GRODA, delar: GRODA_DELAR,
     ogon: [[-70, -124, 19]], ogonKant: true, smil: ['M24 197 Q72 190 118 202 Q150 210 166 188', '#3E6B2E', 8],
     streck: [['kontur', await kontur('rekvisita/groda-abc/cut/groda-abc', ...GRODA.slice(1)), '#4E7A35', 15, 7.5],
       ['mage', iTeckning('M24 197 Q100 188 160 216 C250 268 268 350 272 440 L268 580', ...GRODA.slice(1)), '#4E7A35', 12, 1.2],
@@ -287,6 +290,9 @@ const TAL = {
 const D = Object.fromEntries(await Promise.all(Object.keys(TAL).map(async n => [n, await langd(fil(n), 1.5)])));
 // Ljudningen är Olivia (Sanna 2026-11-30). Tiderna från Malins klipp behålls så att bilden är densamma; gris klingar ut 0,4 s in i pausen före nöffet.
 Object.assign(D, { 'p-g-g-gris': 1.472, 'p-g-g-groda': 1.97, 'p-g-g-glass': 1.622 });
+// Märket säger G med hårt g (Sanna 2026-12-02, ABC-g3 0:10 och 4:25: "needs hard G"), Olivia v4 "Ghe" med svensk språkkod. De mjuka klippen ligger i mjukt-g/.
+// Tiderna är de gamla klippens, så att bilden är densamma; bara ljudet är nytt.
+Object.assign(D, { 'x-glad': 0.82, 'x-halsar': 0.75, 'x-ja': 1.34, 'x-nej': 0.83, 'x-undrar': 0.52, 'x-hejda': 1.22 });
 const LJUD = [], sag = (t, n) => (LJUD.push({ t, fil: fil(n), vol: 2.5, tal: TAL[n] }), t + D[n]);
 const sagE = (u, n, paus = 0.3) => { A.mun.push([u, u + D[n]]); sag(u, n); return u + D[n] + paus; };   // E-märket säger något: munnen rör sig
 const fx = (t, n, vol = 0.8, mer = {}) => LJUD.push({ t, fil: effekt(n), vol, ...mer });
@@ -1029,7 +1035,9 @@ function levande(s, t) {
   if (s === groda) { const k = bage(clamp((t - SLICK[1] + 0.35) / 1.0)), q = 430 / 682, x = (24 - 392.5) * q, y = 250 - 430 + 202 * q;   // tungan ut till kulans kant
     tunga.style.display = k > 0.02 ? '' : 'none'; tunga.setAttribute('d', `M${x + 6} ${y} Q${(x - 16 * k).toFixed(1)} ${y + 2} ${(x - 46 * k).toFixed(1)} ${(y + 8 * k).toFixed(1)}`); }
   const bit = s.levande.filter(([t0]) => t0 <= t).at(-1);
-  if (s.delEl?.length) ledder(s, t, bit);
+  if (s === groda) { const g = grodHopp(s, t); grodBen(s, g);
+    if (g) return s.liv.setAttribute('transform', g.liv); }
+  else if (s.delEl?.length) ledder(s, t, bit);
   if (!bit) return s.liv.setAttribute('transform', '');
   const [t0, typ, t1] = bit, d = t - t0, inom = t1 === undefined ? 1 : inUt(clamp(d / 0.4)) * inUt(clamp((t1 - t) / 0.4));
   if (typ === 'studsa') {   // två studsar, tryck ihop vid landningen
@@ -1051,6 +1059,34 @@ function levande(s, t) {
     const v = (typ === 'ga' ? 3 : 2.5) * Math.sin(d * 2 * Math.PI / (typ === 'ga' ? 0.6 : 1.4)) * inom;
     s.liv.setAttribute('transform', `rotate(${v.toFixed(2)} 0 250)`);
   }
+}
+// Grodans hopp (Sanna 2026-12-02): sats (kroppen trycks ihop), bakbenet sträcks ner och foten trycker ifrån, nosen upp på väg upp
+// och ner på väg ner, frambenen sträcks fram mot landningen, och den trycks ihop lite när den landar. Gäller både de små skutten
+// (s.hopp, lyftet läggs på utanför) och 'hoppa' (två hopp, lyftet här). Lugnt: små vinklar, inget snurr.
+function grodHopp(s, t) {
+  const ut = 30 / (s.sk ?? 1);   // de små skuttens lyft (läggs på utanför), i bildens mått
+  const hopp = [...s.hopp.map(h => [h, 0.45, 0, ut]), ...s.levande.filter(x => x[1] === 'hoppa').flatMap(([t0]) => [[t0, 0.5, 70, 0], [t0 + 0.55, 0.45, 50, 0]])];
+  const h0 = hopp.filter(([a, d]) => t > a - 0.18 && t < a + d + 0.25);
+  if (!h0.length) return null;
+  let lyft = 0, luft = 0, c = 0, e = 0, r = 0, l = 0, v = 0;
+  for (const [a, d, H, U] of h0) { const k = (t - a) / d;
+    lyft += H * bage(k); luft += (H + U) * bage(k); c += bage((t - a + 0.18) / 0.26); e += bage(clamp(k / 0.7)); r += bage((k - 0.35) / 0.8); l += bage((k - 0.88) / 0.32);
+    v += 9 * bage(clamp(k / 0.6)) - 7 * bage((k - 0.45) / 0.6); }
+  [c, e, r, l] = [c, e, r, l].map(x => Math.min(1, x)); s.lyft = lyft;
+  // Inget går genom golvet: hälen (174 till höger om vridpunkten) och frambenen (172 till vänster) sänks av lutningen, och foten av
+  // sträckningen (21 per e, tårna 75 per e), så lutningen och sträckningen får aldrig ta dem längre ner än grodan är i luften.
+  const rad = Math.PI / 180, golv = Math.max(0, luft - 2);
+  v = v > 0 ? Math.min(v, Math.asin(Math.min(1, 0.6 * golv / 174)) / rad) : Math.max(v, -Math.asin(Math.min(1, golv / 172)) / rad);
+  const sv = Math.sin(v * rad); e = Math.max(0, Math.min(e, (golv - 174 * Math.max(0, sv)) / 21, (golv + 22 * sv) / 75));
+  const tr = 0.09 * c + 0.08 * l, st = 0.05 * e * (1 - c);   // ihop vid sats och landning, lite utsträckt i luften
+  return { e, r, liv: `translate(0 ${(-lyft).toFixed(1)}) rotate(${v.toFixed(2)} 20 170) translate(0 250) scale(${(1 + tr * 0.7 - st * 0.4).toFixed(3)} ${(1 - tr + st).toFixed(3)}) translate(0 -250)` };
+}
+function grodBen(s, g) {
+  const { e = 0, r = 0 } = g ?? {}, T = {
+    fram: `rotate(${(-10 * e + 18 * r).toFixed(2)} 300 545)`,   // bakåt när den trycker ifrån, fram mot landningen
+    lar: `translate(0 ${(10 * e).toFixed(1)}) rotate(${(-9 * e).toFixed(2)} 610 415)`,   // knät bakåt
+    fot: `translate(0 ${(34 * e).toFixed(1)}) rotate(${(-16 * e).toFixed(2)} 700 625)` };   // sträcks ner, tårna trycker ifrån
+  for (const [n, im] of s.delEl) im.setAttribute('transform', T[n]);
 }
 // ekorrens leder: svansen svajar lugnt hela tiden och släpar efter i hoppen, framtassarna dras upp och fötterna pekar ner i luften,
 // och när den är hungrig (vicka) eller väntar (gunga) rör tassarna sig lite. Små vinklar (svans ±4°, tassar ±8°): lugnt, inte studsigt.
@@ -1174,7 +1210,7 @@ function rita(t) {
     else s.kg.removeAttribute('transform');
     s.kg.style.opacity = s.svar === undefined ? 1 : 1 - del([s.svar + 0.15, s.svar + FYLL + 0.2], t); s.b.setAttribute('opacity', b > 0 ? 1 : 0);
     s.fyll.setAttribute('r', (560 * inUt(b) ** 1.2).toFixed(1)); b > 0 && b < 1 ? s.b.setAttribute('mask', `url(#fyll-${s.namn})`) : s.b.removeAttribute('mask');
-    if (b > 0) levande(s, t); else s.lyft = 0;
+    s.sk = sk; if (b > 0) levande(s, t); else s.lyft = 0;
     { // markskuggan: golvet under saken (fötterna, nederkanten 250 i teckningens mått), saken lyfter sig ovanför den
       const syns = s.o.style.display !== 'none', ritad = s.streck.length ? inUt(del(s.T[s.streck[0][0]], t)) : 1;   // växer fram med kroppen
       const lyft = -S * hopp + S * (s.lyft ?? 0) + (s.av ? 220 * (bage(del(s.av.slice(0, 2), t)) + bage(del(s.av.slice(2), t))) : 0);
