@@ -50,7 +50,7 @@ Kritan ritar **ubåten** (kontur i ett drag, sedan fönstren, tornet och propell
 | 2:29.3–2:37.2 | Samlingen | *En turkos fisk, en turkos manet, en turkos ubåt* som klistermärken (`klistermarken`) på sitt ord. *Nu åker vi upp:* ubåten stiger |
 | 2:37.2–3:01.2 | Hejdå och slutet | Stranden, alla vinkar 0,25 s isär. *Blubb:* tre bubblor. Kritirisen runt alpackans ansikte på sista tonen, prenumerera-kortet, outrot |
 
-**"Snurra runt"** krockar med regeln att figurer aldrig vänds runt. Beslut (Sanna 2026-12-02): dansarna hoppar runt i en liten cirkel på stället (ansiktet hela tiden framåt), och fiskarna simmar en ring runt dem. Ingen figur vänds.
+**"Snurra runt"** krockar med regeln att figurer aldrig vänds runt. Beslut (Sanna 2026-12-02): dansarna hoppar runt i en liten cirkel på stället (ansiktet hela tiden framåt). Inga fiskar i discot (Sanna 2026-12-02: "remove fishes"). Ingen figur vänds.
 
 **Missödet:** litet, synligt, ordlöst, i mellanspelet, löst av en kompis. **Resan:** stranden → revet → stranden, sista bilden hemma.
 
@@ -69,7 +69,7 @@ Kritan ritar **ubåten** (kontur i ett drag, sedan fönstren, tornet och propell
 | Första refrängen inom 20 s | **25,7 s** (förspelet 9,5 s + vers 1). Sången klipps inte; täta bilder i vers 1 och nedräkningen bär fram till refrängen |
 | Dans 20–30 s, två varv | ca 29 s, två varv med fyra rörelser |
 | 4–6 saker, en per rad | fisk, manet, ubåten. **Sjöstjärnan sjungs inte**, så den är bara en sak på botten |
-| Frågan med tyst takt och överraskning | finns inte i sången. Bubblan i dansen ("Blås en bubbla") får vara överraskningen: den blir turkos |
+| Frågan med tyst takt och överraskning | finns inte i sången. Bubblan i dansen ("Blås en bubbla") får vara överraskningen: den blir turkos. Den blåses med en såpbubbelpinne ur en flaska, inte ur tomma intet (Sanna 2026-12-02) |
 | Saken från ritintrot kommer tillbaka | papegojfisken (vers 2 och samlingen) |
 | Inga sjungna ljudord | "Blubb" är Sannas text och sjungs. Bubblor i bild på varje blubb |
 | Figurer snurrar inte | "Snurra runt" = hopp i en ring (Sanna 2026-12-02) |
@@ -130,9 +130,18 @@ Sju sångscener i `scener/`, alla på samma kod: `scener/kit.js` (lagren ur `pro
 | `hejda` | 157,6–181,2 | 45–49 + svart | klar för förhandsvisning |
 | `intro/` | – | sångintrot, "Turkosa sången" | kopia av `produktion/youtube/sang-intro/` |
 
+**Besättningen (Sanna 2026-12-02, "correct characters inside ubåt, monkey and leo"; prov/revet.html 959f672f och 250f662a):**
+- **Apan** kör ubåten i det stora fönstret, med sin egen rigg och sitt eget ansikte. Den sitter lite högre än alpackan satt.
+- **Gosedjursleoparden** (`rekvisita/gosedjur-leopard/`, mindre och med nallens kodansikte flyttat) åker i det lilla fönstret.
+- Insidan är **ljust turkos** (`#B5EAE2`), inte plommon.
+- **Alpackan** står på sanden bredvid elefanten.
+- **Missödet:** leoparden trillar i och elefanten sprutar tillbaka den.
+- **Discot** har kvar alpackan, elefanten och apan.
+- Allt sitter i `scener/kit.js` (`FON`, `INNE`, `leoSvg`), som alla sju scenerna laddar.
+
 **Öppet:**
 - Grovklippet och slutrenderingen (huvudsessionen).
-- Alpackans uppsträckta armar syns knappt i närbilderna (fönstret skär dem); armar ca 40° är det som syns.
+- Apans armar syns knappt i fönstret: fönstret skär bort pekningen och de uppsträckta armarna. Ansiktet bär reaktionen.
 - Korallbågen (bild 18) och vattenstrålen (26–27) är ritade i kod. Säg till om de ska bli Flow-bilder.
 - Revet visar ytan även när ubåten är "djupt" (refräng 2); det blåare ljuset är svagt.
 - Kritsvepet ut ur discot ligger på 125,3–127,4 (klippet 126,2), så att "Blås en bubbla!" syns; alpackans armar går upp 127,2 i stället för på "till" 126,68.

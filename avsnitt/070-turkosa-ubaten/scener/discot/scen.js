@@ -1,7 +1,6 @@
 // 070 Turkosa sången, scen discot: storyboard-v2 bild 28–36, sångtid 96,2–125,5 (scenens t = 0 är 96,2). Orden: ../../rader.txt.
 // Byggd på prov/discot.html (turkost disco, Sanna 2026-12-02): plattan och kulan ur ../lager/disco/, ljuset i kod, dansarna live
-// ur riggarna (v2-rigg.js), dansen flytande som 006 v2 (lk-figur 3c). Nytt mot provet: fiskarna som simmar en ring runt dansarna
-// i bild 35 (plan.md, "Snurra runt"), dansmärket uppe till höger (marke.js, bild 30) och fasta bildelement (inga bilder byggs om per ruta).
+// ur riggarna (v2-rigg.js), dansen flytande som 006 v2 (lk-figur 3c). Nytt mot provet: bubbelflaskan och bubbelpinnen (såpbubblorna växer ur ringen), dansmärket uppe till höger (marke.js, bild 30) och fasta bildelement (inga bilder byggs om per ruta).
 // Takten: slag n = 0,51 + n · 60/117,5 (kontrollerat mot ljudet 2026-12-02, orden sjungs på slagen).
 const S0 = 96.2, SLUT = 125.5;
 const $ = id => document.getElementById(id);
@@ -106,6 +105,7 @@ function dansare(n, S) {
   if (o > 0) f = { ...(n === 'alma' && blas > 0.5 ? L[n].param('kawaii') : f), streck: o > 0.5 ? 0 : 1, mun: [10 * o, 12 * o, 0, 468] };
   if (titt > 0.3) f = { ...f, titt: [0, -6 * titt] };
   f = { ...f, armar: L[n].NEUTRAL.armar };   // ansiktets armar neutrala, posen styr
+  if (harSaker(n, S)) p = { ...p, fram: [1, 1], klapp: 0, hand: 0, armar: [0, 0] };   // håller flaskan och pinnen framför magen
   return { f: blink(f, S, F0.fas), p, x: F0.x + dx, y: GOLV + dy, s: F0.s * sk };
 }
 
@@ -119,20 +119,72 @@ function ritaFigur(n, d, X, Y, skala) {
 const munPunkt = (n, d, X, Y, s) => { const [mx, my] = FIG[n].mun, FT = L[n].FOTTER, st = 1 + (d.p.strack || 0);
   return [X + (mx - 512 + (d.p.x || 0)) * s, Y + ((my - FT) * st + (d.p.lyft || 0)) * s]; };
 
-// ---------- nallen ----------
-// Sitter vid kanten (vänster fram), gungar i takt och blinkar. Bara i helbilderna.
+// ---------- bubbelflaskan och bubbelpinnen ----------
+// Sanna 2026-12-02: "såpbubbla needs såpbubble wand and case not just blow with mouth from nothing". Den som blåser håller en
+// bubbelflaska i ena handen (vänster i bild) och bubbelpinnen i den andra. Pinnen står i flaskan; på "Blås" lyfts den upp till munnen
+// och såpbubblan växer ur ringen, efteråt ner i flaskan igen. Armarna framför magen (fram 1), högra armen glider i ett stycke
+// (som riggens sakMun) tills ringen är där den ska. Sakerna ritas i kod i figurens 1024-ruta, mellan kroppen och händerna, så att
+// tassarna ligger på flaskan och pinnen, och får figurens vita kant.
+// Vem som håller sakerna (sångtid) och hur högt pinnen är lyft (0 i flaskan, 1 vid munnen), i slag.
+const SAKER = { alma: [[107.7, 116.2], [121.4, 999]], elsa: [[121.4, 999]], alfons: [[121.4, 999]] };
+const harSaker = (n, S) => SAKER[n].some(([a, b]) => S >= a && S < b);
+const lyftPinne = (n, x) => n === 'alma' && x < 225 ? del(210.0, 210.6, x) * (1 - del(215.2, 215.8, x)) : del(241.6, 242.4, x);
+// handens mitt i armbilderna framför kroppen (arm-*-fram, 1024-rutan), mätt ur bilderna
+const HANDF = { alma: { l: [266, 505], r: [752, 505] }, elsa: { l: [178, 658], r: [842, 658] }, alfons: { l: [172, 656], r: [843, 656] } };
+const PINNE = 190, RING = 30, FLASKA = 150, PV = -12, GREPP = { alma: 70, elsa: 30, alfons: 30 };   // GREPP: flaskan hänger så långt under handen (alpackans tassar sitter högt)   // pinnens längd, ringens radie, flaskans höjd (riggens px), pinnens lutning
+const pinneSvg = `<g><path d="M0 0V${-PINNE + RING}" stroke="#E8689A" stroke-width="11" stroke-linecap="round"/>
+  <circle cy="${-PINNE}" r="${RING}" fill="none" stroke="#E8689A" stroke-width="10"/><path d="M${-RING * 0.55} ${-PINNE - RING * 0.45}A${RING * 0.7} ${RING * 0.7} 0 0 1 ${RING * 0.1} ${-PINNE - RING * 0.72}" fill="none" stroke="#FFC4DA" stroke-width="4" stroke-linecap="round"/></g>`;
+// flaskan: greppet (handen) mitt på, öppningen överst; turkos såpa i en klar flaska med rosa kork-ring
+const flaskaSvg = `<g><path d="M-44 ${-FLASKA * 0.62}Q-48 ${FLASKA * 0.38} -30 ${FLASKA * 0.4}H30Q48 ${FLASKA * 0.38} 44 ${-FLASKA * 0.62}Q30 ${-FLASKA * 0.72} 22 ${-FLASKA * 0.8}H-22Q-30 ${-FLASKA * 0.72} -44 ${-FLASKA * 0.62}Z" fill="#DDF7F3"/>
+  <path d="M-42 ${-FLASKA * 0.25}Q0 ${-FLASKA * 0.32} 42 ${-FLASKA * 0.25}Q46 ${FLASKA * 0.36} 30 ${FLASKA * 0.38}H-30Q-46 ${FLASKA * 0.36} -42 ${-FLASKA * 0.25}Z" fill="#4FD4C4"/>
+  <rect x="-26" y="${-FLASKA * 0.8 - 16}" width="52" height="20" rx="7" fill="#E8689A"/>
+  <path d="M-30 ${-FLASKA * 0.5}Q-34 ${-FLASKA * 0.1} -28 ${FLASKA * 0.15}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="0.8"/></g>`;
+const flaskaTopp = -FLASKA * 0.8 - 16;
+function sakerNod(n) {
+  const e = NOD[n]; if (e.saker) return e.saker;
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('filter', 'url(#sakkant)');
+  g.innerHTML = `<g class="pinne">${pinneSvg}</g><g class="flaska">${flaskaSvg}</g>`; return e.saker = g;
+}
+// Efter L.rita: placerar flaskan och pinnen och glider högra armen. Ger ringens mitt i kamerans ruta (för bubblan) eller null.
+function saker(n, S) {
+  const e = NOD[n], fig = e.fig, inre = fig.querySelector(':scope > g'), g = sakerNod(n);
+  if (!harSaker(n, S)) { g.remove(); return null; }
+  const arm = s => [...fig.querySelectorAll(':scope > g > .arm-' + s)], vis = s => arm(s).find(a => a.getAttribute('opacity') !== '0') || arm(s)[0];
+  const hand = s => { const t = vis(s).transform.baseVal.consolidate(), m = t ? t.matrix : new DOMMatrix(); return new DOMPoint(...HANDF[n][s]).matrixTransform(m); };
+  const munn = inre.querySelector('.munnen') || inre.querySelector('.drag') || inre;
+  const M = new DOMPoint(...FIG[n].mun).matrixTransform(inre.getCTM().inverse().multiply(munn.getCTM()));
+  const hl = hand('l'), b = PV * Math.PI / 180, ux = Math.sin(b) * PINNE, uy = -Math.cos(b) * PINNE;
+  const ned = [hl.x, hl.y + GREPP[n] + flaskaTopp + 40], upp = [M.x, M.y + 8], k = lyftPinne(n, takt(S));   // ringen i flaskan → vid munnen
+  const mal = [mix(ned[0], upp[0], k), mix(ned[1], upp[1], k) - 26 * Math.sin(Math.PI * k)];   // en liten båge upp ur flaskan
+  const hr0 = hand('r'), dx = mal[0] - ux - hr0.x, dy = mal[1] - uy - hr0.y;
+  arm('r').forEach(a => a.setAttribute('transform', `translate(${dx.toFixed(1)} ${dy.toFixed(1)}) ${a.getAttribute('transform')}`));
+  const hr = hand('r');
+  g.querySelector('.pinne').setAttribute('transform', `translate(${hr.x.toFixed(1)} ${hr.y.toFixed(1)}) rotate(${PV})`);
+  g.querySelector('.flaska').setAttribute('transform', `translate(${hl.x.toFixed(1)} ${(hl.y + GREPP[n]).toFixed(1)})`);
+  vis('l').before(g);   // mellan kroppen och tassarna (båda armarna är framför kroppen)
+  if (vis('r').compareDocumentPosition(g) & Node.DOCUMENT_POSITION_FOLLOWING) vis('r').before(g);
+  const ring = new DOMPoint(hr.x + ux, hr.y + uy).matrixTransform($('kamera').getCTM().inverse().multiply(inre.getCTM()));
+  return [ring.x, ring.y];
+}
+
+// ---------- gosedjursleoparden (förut nallen) ----------
+// Gosedjursleoparden ersätter nallen i 070 (nya rollistan, 2026-12-02): rekvisita/gosedjur-leopard.md, 676 × 867, nallens kodansikte
+// flyttat translate(-75 40) som leo() i prov/revet.html och leoSvg i ../kit.js. Sitter vid kanten (vänster fram), gungar i takt och
+// blinkar, öppnar munnen på "dansa". Bara i helbilderna. (Elementens id heter fortfarande nalle*.)
 function nallen(S, syns) {
   $('nalle').style.display = syns ? '' : 'none'; if (!syns) return;
-  const x = takt(S), s = GUNG(x - 0.15), k = 255 / 856, b = ((S + 0.7) % 3.3) > 3.16 ? 1 : 0, mun = 0.5 * bula(x, 199.6, 0.8);
-  $('nalleT').setAttribute('transform', `translate(115 1010) rotate(${(4 * s).toFixed(2)}) translate(0 ${(-6 * (1 + Math.cos(2 * Math.PI * x)) / 2).toFixed(1)}) scale(${k}) translate(-424 -831)`);
+  const x = takt(S), s = GUNG(x - 0.15), k = 225 / 867, b = ((S + 0.7) % 3.3) > 3.16 ? 1 : 0, mun = 0.5 * bula(x, 199.6, 0.8);
+  $('nalleT').setAttribute('transform', `translate(92 1010) rotate(${(4 * s).toFixed(2)}) translate(0 ${(-6 * (1 + Math.cos(2 * Math.PI * x)) / 2).toFixed(1)}) scale(${k}) translate(-338 -862)`);
   $('nalleAns').innerHTML = nalleAnsikte(b, mun);
 }
 
-// ---------- discoljuset (008:s och 006:s, varma toner) ----------
-const DL = ['#FFE68A', '#FFB8D8', '#FFD0A0', '#FFF2C4', '#F7A8C8', '#FFE0B0'];
-const DFL = [[420, 900, 210, 60, 320, 30, 13, 0], [1300, 960, 240, 66, 380, 30, 16, 2.1], [900, 820, 180, 50, 480, 25, 11, 4], [330, 400, 110, 110, 200, 110, 14, 1], [1580, 350, 105, 105, 220, 120, 12, 3.2], [980, 300, 120, 120, 420, 60, 17, 5.1]];
+// ---------- discoljuset ----------
+// Mindre färgat ljus (Sanna 2026-12-02: "less colored lights in disco scene"): som Röda (013) bara varmvitt och svagt gult, färre och
+// svagare fläckar och käglor, så att det turkosa discot och dansarna bär bilden. Lite varmt ljus på slaget (golvrutor, glimt på kulan).
+const DL = ['#FFF2C4', '#FFE9A8', '#FFF6E6'];
+const DFL = [[420, 900, 210, 60, 320, 30, 13, 0], [1300, 960, 240, 66, 380, 30, 16, 2.1], [1580, 350, 105, 105, 220, 120, 12, 3.2]];   // tre fläckar (förut sex)
 const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
-const ton = (j, ov) => { const a = hex(DL[(j % 6 + 6) % 6]), b = hex(DL[((j + 1) % 6 + 6) % 6]); return 'rgb(' + a.map((v, q) => Math.round(mix(v, b[q], ov))) + ')'; };
+const NL = DL.length, ton = (j, ov) => { const a = hex(DL[(j % NL + NL) % NL]), b = hex(DL[((j + 1) % NL + NL) % NL]); return 'rgb(' + a.map((v, q) => Math.round(mix(v, b[q], ov))) + ')'; };
 // golvrutorna i plattan (006:s RUTOR): perspektiv mot en punkt långt över bilden
 const RUTOR = (() => { const W = 1920, H = 1080, GY = 0.64 * H, VP = [W / 2, -1.4 * H];
   const rader = Array.from({ length: 6 }, (_, i) => GY + (H + 60 - GY) * ((1.55 ** i - 1) / (1.55 ** 5 - 1)));
@@ -147,15 +199,15 @@ function ljus(S) {
   // golvrutorna: en ny uppsättning tänds på varje slag i nästa färg och slocknar mjukt till nästa slag
   const nb = Math.floor(x), fb = x - nb, glod = Math.exp(-2.6 * fb) * (1 - Math.exp(-fb * 30));
   s += `<g filter="url(#rutsken)" style="mix-blend-mode:screen">` + RUTOR.filter(r => (r.i * 3 + r.j * 5 + nb * 4) % 6 === 0)
-    .map(r => `<path d="${r.d}" fill="${ton(nb + r.i, 0)}" opacity="${(0.42 * glod * on).toFixed(3)}"/>`).join('') + `</g>`;
+    .map(r => `<path d="${r.d}" fill="${ton(nb + r.i, 0)}" opacity="${(0.2 * glod * on).toFixed(3)}"/>`).join('') + `</g>`;
   // käglor från kulan, svajar sakta (8 slag per sväng), lite ljusare på slaget
   const apex = -20 + 150 * on;
-  s += `<g filter="url(#kaglaoskarpa)" clip-path="url(#vaggen)" style="mix-blend-mode:screen">` + [-60, -32, 32, 60, 0].map((v, i) => `<path d="M-20 0L20 0L210 1250L-210 1250Z" fill="url(#kagla)" style="color:${ton(n + i, ov)}" opacity="${(on * (0.22 + 0.1 * sl)).toFixed(3)}" transform="translate(960 ${apex.toFixed(1)}) rotate(${(v + 14 * Math.sin(Math.PI * x / 8 + i * 1.7)).toFixed(2)})"/>`).join('') + `</g>`;
+  s += `<g filter="url(#kaglaoskarpa)" clip-path="url(#vaggen)" style="mix-blend-mode:screen">` + [-48, 0, 48].map((v, i) => `<path d="M-20 0L20 0L210 1250L-210 1250Z" fill="url(#kagla)" style="color:${ton(n + i, ov)}" opacity="${(on * (0.12 + 0.05 * sl)).toFixed(3)}" transform="translate(960 ${apex.toFixed(1)}) rotate(${(v + 14 * Math.sin(Math.PI * x / 8 + i * 1.7)).toFixed(2)})"/>`).join('') + `</g>`;
   // färgfläckar som glider över vägg och golv och byter ton var fjärde slag
-  s += `<g filter="url(#ljusoskarpa)" opacity="${(on * (0.5 + 0.14 * sl)).toFixed(3)}">` + DFL.map(([X, Y, rx, ry, ax, ay, p, f], i) => { const v = 2 * Math.PI * S / p + f;
+  s += `<g filter="url(#ljusoskarpa)" opacity="${(on * (0.26 + 0.08 * sl)).toFixed(3)}">` + DFL.map(([X, Y, rx, ry, ax, ay, p, f], i) => { const v = 2 * Math.PI * S / p + f;
     return `<ellipse cx="${(X + ax * Math.sin(v)).toFixed(1)}" cy="${(Y + ay * Math.sin(2 * v + 1)).toFixed(1)}" rx="${rx}" ry="${ry}" fill="${ton(n + i, ov)}"/>`; }).join('') + `</g>`;
   // kulans prickar som vandrar över vägg och golv
-  s += `<g filter="url(#prickoskarpa)" opacity="${(on * (0.5 + 0.3 * sl)).toFixed(3)}">` + Array.from({ length: 40 }, (_, i) => { const r = i % 5, golv = r > 2;
+  s += `<g filter="url(#prickoskarpa)" opacity="${(on * (0.35 + 0.2 * sl)).toFixed(3)}">` + Array.from({ length: 22 }, (_, i) => { const r = i % 5, golv = r > 2;
     const X = ((i * 251 + (r % 2 ? -1 : 1) * 46 * S) % 2080 + 2080) % 2080 - 80, Y = golv ? 770 + (r - 3) * 170 + 30 * Math.sin(i * 2.3) : 110 + r * 190 + 46 * Math.sin(i * 1.7);
     return `<ellipse cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" rx="${golv ? 30 : 17}" ry="${golv ? 10 : 17}" fill="${i % 3 ? '#fff' : '#FFE27A'}" opacity="${golv ? 0.7 : 0.8}"/>`; }).join('') + `</g>`;
   $('ljusA').innerHTML = s;
@@ -188,11 +240,11 @@ const gnistor = (X, Y, R0, k) => k <= 0 || k >= 1 ? '' : Array.from({ length: 8 
 // Varv 1: alpackans bubbla växer ett puff per slag 211–215 (r upp till 80), lossnar på 215 och stiger, svävar över dem i bild 34 och poppar på 224.
 function stora(S, munXY) {
   const x = takt(S); if (x < 210.8 || x > 225.2) return '';
-  const puff = klm(x - 210.8, 0, 4.2), steg = Math.floor(puff) + ease(klm((puff % 1) / 0.45)), r = 18 + 62 * klm(steg / 4) + 3 * Math.sin(Math.PI * 2 * x) * (x < 215 ? 1 : 0);
-  if (x < 215) { const [mx, my] = munXY; return bubbla(mx, my + r * 0.75, r, 1, 40 * S); }
+  const puff = klm(x - 210.8, 0, 4.2), steg = Math.floor(puff) + ease(klm((puff % 1) / 0.45)), r = 22 + 58 * klm(steg / 4) + 3 * Math.sin(Math.PI * 2 * x) * (x < 215 ? 1 : 0);
+  if (x < 215) { const [mx, my] = munXY; return bubbla(mx, my - Math.max(0, r - 22) * 0.35, r, 1, 40 * S); }
   if (x >= 224) return gnistor(960, 330, 60, (x - 224) / 1.4);
   // efter 215: stiger ur närbilden, sedan (bild 34, 112,6–) svävar den långsamt över de tre
-  if (S < 112.6) { const [mx, my] = munXY, u = (S - slag(215)) / 2.3; return bubbla(mx + 60 * Math.sin(u * 2.4), my + r * 0.75 - 560 * ease(u) - 120 * u, r, 1, 40 * S); }
+  if (S < 112.6) { const [mx, my] = munXY, u = (S - slag(215)) / 2.3; return bubbla(mx + 60 * Math.sin(u * 2.4), my - 20 - 560 * ease(u) - 120 * u, r, 1, 40 * S); }
   const u = (S - 112.6) / (slag(224) - 112.6);
   return bubbla(mix(1080, 900, u) + 30 * Math.sin(u * 6), mix(344, 334, u) + 10 * Math.sin(S * 2.2), 80 * (1 + 0.08 * bula(x, 223.4, 0.6)), 1, 40 * S);
 }
@@ -201,47 +253,11 @@ function tre(S, punkter) {
   const x = takt(S); if (x < 242.6) return '';
   return punkter.map(([mx, my], i) => {
     const g = ease((x - 242.6) / 0.5), r = 46 * g, u = klm((x - 243.6) / 4), ux = Math.max(0, x - 243.6);
-    let s = bubbla(mx + 24 * Math.sin(ux * 2 + i) * klm(ux), my + r * 0.75 - 520 * ease(u) - 60 * ux, r, 1, 40 * S + 90 * i);
+    let s = bubbla(mx + 24 * Math.sin(ux * 2 + i) * klm(ux), my - Math.max(0, r - 22) * 0.35 - 520 * ease(u) - 60 * ux, r, 1, 40 * S + 90 * i);
     [[243.4, 24, -1], [243.8, 18, 1], [244.2, 21, -0.5]].forEach(([t0, rs, sida], j) => { const q = x - t0; if (q < 0) return;
       const rr = rs * ease(q / 0.3), up = 170 * q + 40 * q * q;
       s += bubbla(mx + sida * (30 + 28 * q) + 10 * Math.sin(q * 3 + i + j), my + 8 - up, rr, 1, 40 * S + 60 * j); });
     return s; }).join('');
-}
-
-// ---------- fiskarna i bild 35 ("Snurra runt!") ----------
-// Små fiskar (revets, ../lager/saker/) simmar en ring runt dansarna, åt samma håll som dansarnas ring: framför dem åt höger, bakom dem
-// åt vänster, mindre. Ringen är bredare än bilden, så fisken byter sida (och spegelvänds) bara utanför bild: ingen fisk vänds i bild.
-// Ringen ligger bakom nallen (han sitter längst fram vid kanten). Lugn fart, ca 450 px/s mitt i bild.
-const LG = '../lager/saker/', RING = { cx: 960, cy: 790, rx: 1150, ry: 150, P: 16, fran: 116.2, till: 121.4 };
-const FISK = { t: { w: 803, h: 615, rot: 572, c: [400, 310], ans: [[[150, 235]], [[175, 335]], [72, 330, 46], 40] },
-  g: { w: 839, h: 651, rot: 590, c: [418, 328], ans: [[[168, 253]], [[193, 353]], [90, 348, 46], 40] } };
-const FISKAR = [[0.9, 'g'], [1.75, 't'], [2.6, 'g'], [Math.PI + 0.5, 't'], [Math.PI + 1.35, 'g'], [Math.PI + 2.2, 't']];
-const fBlink = (t, fas) => { const q = ((t + fas) % 3.1 + 3.1) % 3.1; return q < .16 ? Math.max(.08, Math.abs(q - .08) / .08) : 1; };
-const fAnsikte = (ogon, kinder, [mx, my, mb], r, b) =>
-  kinder.map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="${r * 1.1}" ry="${r * .65}" fill="#ec8f96" opacity=".8"/>`).join('')
-  + ogon.map(([x, y]) => `<g transform="translate(${x} ${y}) scale(1 ${b.toFixed(3)})"><ellipse rx="${r * .73}" ry="${r}" fill="#140c08" stroke="#f3e6d6" stroke-width="${r * .12}"/>${b > .5 ? `<circle cx="${-r * .23}" cy="${-r * .38}" r="${r * .27}" fill="#fff"/>` : ''}</g>`).join('')
-  + `<path d="M${mx - mb / 2} ${my - mb * .12} Q${mx} ${my + mb * .45} ${mx + mb / 2} ${my - mb * .12}" fill="none" stroke="#3a2a22" stroke-width="${r * .22}" stroke-linecap="round"/>`;
-const FN = [];   // fasta element: [g, svansens g, ansiktets g]
-function byggFiskar() {
-  for (const [, sort] of FISKAR) {
-    const F = FISK[sort], src = LG + (sort === 'g' ? 'fisk-gul.png' : 'fisk.png'), bild = `<image href="${src}" width="${F.w}" height="${F.h}"/>`;
-    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    g.innerHTML = `<g class="sv"><g clip-path="url(#${sort}svans)">${bild}</g></g><g clip-path="url(#${sort}kropp)">${bild}</g><g class="an"></g>`;
-    FN.push([g, g.querySelector('.sv'), g.querySelector('.an')]);
-  }
-}
-function fiskar(S) {
-  const syns = S >= RING.fran && S < RING.till;
-  FISKAR.forEach(([v0, sort], i) => {
-    const [g, sv, an] = FN[i]; if (!syns) { g.remove(); return; }
-    const F = FISK[sort], v = v0 + 2 * Math.PI * (S - RING.fran) / RING.P, fram = Math.sin(v) > 0;   // fram: framför dansarna, simmar åt höger
-    const x = RING.cx - RING.rx * Math.cos(v), y = RING.cy + RING.ry * Math.sin(v) + 10 * Math.sin(S * 1.6 + i * 1.3);
-    const k = (fram ? 115 : 88) / F.w, lut = Math.cos(S * 1.6 + i * 1.3) * 2, vift = Math.sin(S * 8 + i * 1.7) * 10;
-    (fram ? $('fiskFram') : $('fiskBak')).appendChild(g);
-    g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${lut.toFixed(2)}) scale(${(fram ? -k : k).toFixed(4)} ${k.toFixed(4)}) translate(${-F.c[0]} ${-F.c[1]})`);
-    sv.setAttribute('transform', `translate(${F.rot} 0) skewY(${vift.toFixed(2)}) translate(${-F.rot} 0)`);
-    an.innerHTML = fAnsikte(...F.ans, fBlink(S, i * .37));
-  });
 }
 
 // ---------- bilden ----------
@@ -258,8 +274,7 @@ function scen(S) {
   vis.forEach(n => { const d = dansare(n, S), X = solo ? 960 : d.x; dd[n] = [d, X];
     sk += `<ellipse cx="${(X + (d.p.x || 0) * d.s).toFixed(1)}" cy="${d.y + 4}" rx="${(190 * (1 + 0.0012 * (d.p.lyft || 0))).toFixed(1)}" ry="17" fill="${MORK}" opacity="0.22"/>`; });
   $('skugga').innerHTML = sk;
-  vis.forEach(n => { const [d, X] = dd[n]; ritaFigur(n, d, X, d.y, d.s); mun[n] = munPunkt(n, d, X, d.y, d.s); });
-  fiskar(S);
+  vis.forEach(n => { const [d, X] = dd[n]; ritaFigur(n, d, X, d.y, d.s); mun[n] = saker(n, S) || munPunkt(n, d, X, d.y, d.s); });
   let o = stora(S, mun.alma || [960, 600]);
   if (!solo) o += tre(S, ['elsa', 'alma', 'alfons'].map(n => mun[n]));
   $('bubblor').innerHTML = o;
@@ -271,10 +286,8 @@ function scen(S) {
 window.ready = (async () => {
   for (const [n, F] of Object.entries(FIG)) { L[n] = await v2rigg(F.mapp); const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); $('fig').appendChild(g);
     g.fig = L[n].figur(0, 0, 1, g); g.fig.removeAttribute('transform'); NOD[n] = g; }
-  byggFiskar();
   // vänta tills alla bilder är avkodade, så att första bildrutan i varje bit är hel
   await Promise.all([...document.querySelectorAll('image')].map(i => { const im = new Image(); im.src = i.getAttribute('href'); return im.decode().catch(() => {}); }));
-  await Promise.all(FN.map(([g]) => { const im = new Image(); im.src = g.querySelector('image').getAttribute('href'); return im.decode().catch(() => {}); }));
   window.seek = t => scen(S0 + t);
   scen(S0);
   return true;
