@@ -2711,5 +2711,13 @@
   "file": "produktion/youtube/shorts/gissa/frukost/kanelbulle/kanelbulle-liggande.mp4",
   "status": "granska",
   "name": "Gissa Kanelbulle 16:9"
+ },
+ "gissa-agg": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-agg-1202-1603.mp4",
+  "duration": 23.9,
+  "rendered": "2026-12-02 16:03",
+  "file": "produktion/youtube/shorts/gissa/frukost/agg/agg-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa Ägg 16:9"
  }
 }
