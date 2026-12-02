@@ -20,7 +20,7 @@ Sannas egen sång (2026-12-02, `sang.m4a`, ordtider i `rader.txt`). Refrängen: 
   - **apan** (brun) på stranden, tredje dansaren i discot.
 - **Passagerare (rekvisita):** **nallen v2** (`nalle/cut/nalle-v2-ljus-tunn.png`) i det lilla fönstret, med kodansiktet `nalleAnsikte()` ur `produktion/youtube/shorts/godnatt/nalle-v2.js`. Den blinkar, tittar och jublar (007:s nalle).
 - **Platser (2):**
-  - **Stranden:** varm sand, aprikos/korall himmel (motfärgen), djupblått hav (`#4C7FD6` → `#1F3F93`).
+  - **Stranden:** varm sand, ljusblå himmel med varmt dis vid horisonten (Sanna 2026-12-02, i stället för aprikos), djupblått hav (`#4C7FD6` → `#1F3F93`).
   - **Revet** (under vattnet, refrängens och frågelekens plats): klart tropiskt blått (`#6BB4F5` → `#2D63C2`), ljusstrålar, ljus sandbotten, koraller i korallrosa, orange, gult och lila, sjögräs i limegrönt, små gula och orange fiskar. Inget turkost utom ubåten och de tre sakerna.
   - Discot är undantaget som i systersångerna.
 - **Turkos (`#33CBBC`, buken `#1D9A8E`):** ubåten, papegojfisken, sjöstjärnan, maneten och bubblan på slutet.

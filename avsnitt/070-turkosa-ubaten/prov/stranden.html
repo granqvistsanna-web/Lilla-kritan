@@ -1,0 +1,175 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Prov: stranden i lager, byggd som revet.html (Sanna 2026-12-02).
+     Tom strandplatta (Flow: himmel, sol, hav, sand) + ljus i kod: solens gloria, glitter på vattnet, vågor som rullar in,
+     skumkanten på sanden, två moln. Klistermärken (scener/lager/strand/) i två djup, Flow-ubåten i ytan med vatten framför,
+     räven (stilla) och Fia fjäril (svävar) platshållare på sanden.
+     render(t) är ren, window.stilla = true stoppar loopen. ?ubat=0 utan ubåten, ?figurer=0 utan räven och Fia. -->
+<style>html,body{margin:0;background:#000}svg{display:block}</style>
+<svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="ubat.js"></script>
+<script>
+const Q = new URLSearchParams(location.search);
+
+// Ubåten som i revet.html (Sanna 2026-12-02): apan i stora fönstret, gosedjursleoparden i lilla, ljust turkos inne.
+// ?inne=hex ger en annan insida. Kopierat från revet.html, eftersom ubat.js inte har det än.
+if (!Q.get('inne')) T.inne = '#B5EAE2';
+const AF = '../../../assets/karaktarer/apan-alfons/premium/cut/';
+window.storaFonstret = (x, y) => `
+  <g transform="translate(${x - 215} ${y - 202}) scale(.42)">
+    <image href="${AF}alfons-ear-l.png" width="1024" height="1024"/><image href="${AF}alfons-ear-r.png" width="1024" height="1024"/>
+    <image href="${AF}alfons-arm-l.png" width="1024" height="1024"/><image href="${AF}alfons-arm-r.png" width="1024" height="1024"/>
+    <image href="${AF}alfons-body-tom.png" width="1024" height="1024"/><image href="${AF}alfons-nos.png" width="1024" height="1024"/>
+    <ellipse cx="381" cy="452" rx="30" ry="18" fill="#f3a29e"/><ellipse cx="639" cy="451" rx="30" ry="18" fill="#f3a29e"/>
+    <ellipse cx="418" cy="401" rx="18" ry="26" fill="#2a1d1a"/><ellipse cx="601" cy="400" rx="18" ry="26" fill="#2a1d1a"/>
+    <circle cx="424" cy="391" r="6" fill="#fff"/><circle cx="607" cy="390" r="6" fill="#fff"/>
+    <path d="M472 468 Q510 512 548 464" fill="none" stroke="#5e3530" stroke-width="6" stroke-linecap="round"/>
+  </g>`;
+window.lillaFonstret = (x, y, k) => `<g transform="translate(${x} ${y + 8}) scale(${k * .78}) translate(-350 -340)">
+  <image href="../../../assets/rekvisita/gosedjur-leopard/cut/gosedjur-leopard.png" width="676" height="867"/>
+  <g transform="translate(-75 40)">${nalleAnsikte()}</g></g>`;
+const MED_UBAT = Q.get('ubat') !== '0', MED_FIGURER = Q.get('figurer') !== '0';
+const L = '../scener/lager/', ST = L + 'strand/';
+const HORISONT = 540, SAND = 958;                    // mätta i plattan (1920 × 1080)
+// Solen: plattans sol (1538, 405) krockade med periskopet, så med himlen i kod sitter den högt till vänster.
+const SOL = Q.get('himmel') === 'platta' ? [1538, 405, 90] : [330, 200, 80];
+const HAV = ['#4C7FD6', '#1F3F93'];
+// Himlen i kod: ljusblå med varmt dis vid horisonten, vald av Sanna 2026-12-02 (rosa provades: ?himmel=FFC9DE-FFDCE6-FFE6D0).
+// ?himmel=topp-horisont ger en annan, ?himmel=platta plattans aprikos.
+const HIMMEL = Q.get('himmel') === 'platta' ? null : (Q.get('himmel') || 'A9D2FF-CFE6FF-FFE6D0').split('-').map(h => '#' + h);
+const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+// Klistermärkena (bredd × höjd), foten mitt under.
+const KB = { grastuva: [274, 300], klippa: [300, 212], mussla: [240, 237], sandhog: [420, 178], snacka: [240, 196], sten: [240, 170] };
+const sak = (n, x, y, k, rot = 0, dis = false, svaj = 0) => {
+  const [w, h] = KB[n];
+  return `<g transform="translate(${x} ${y}) rotate(${(rot + svaj).toFixed(2)}) scale(${k})" ${dis ? 'filter="url(#dis)"' : ''}>
+    <image href="${ST}${n}.png" x="${-w / 2}" y="${-h + 6}" width="${w}" height="${h}"/></g>`;
+};
+// Långt bak: små och disiga. Klippan ute i havet, resten vid vattenbrynet.
+// Bara en liten klippa ute i havet (Sanna 2026-12-02 "less stones in ocean").
+const BAK = t => sak('klippa', 1780, 600, .2, 0, true)
+  + sak('sten', 905, 985, .3, -4, true) + sak('mussla', 1010, 990, .24, 8, true) + sak('snacka', 1660, 985, .26, -6, true)
+  + sak('grastuva', 600, 1000, .5, 6, false, Math.sin(t * 1.1 + .7) * 2.5);
+// Längst fram: stora och avskurna vid kanterna. Grästuvorna svajar lite i vinden.
+const FRAM = t => sak('sandhog', -60, 1140, 1.3)
+  + sak('sandhog', 1820, 1115, 1.4) + sak('grastuva', 1880, 1105, 1.1, 5, false, Math.sin(t * 1.1 + 1.3) * 2.5)
+  + sak('mussla', 1600, 1090, .62, 12);
+
+// Vågig linje: från x0 till x1 på höjd y, amplitud a, våglängd w, fas f.
+const vagLinje = (x0, x1, y, a, w, f = 0) => {
+  let d = '';
+  for (let x = x0; x <= x1; x += 12) d += `${d ? 'L' : 'M'}${x.toFixed(0)} ${(y + Math.sin(x / w * 2 * Math.PI + f) * a).toFixed(1)} `;
+  return d;
+};
+
+const defs = `<defs>
+  <radialGradient id="gloria"><stop offset="0" stop-color="#FFF6D2" stop-opacity=".95"/><stop offset=".45" stop-color="#FFE9B0" stop-opacity=".35"/><stop offset="1" stop-color="#FFE0A8" stop-opacity="0"/></radialGradient>
+  <filter id="mjuk" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="dis"><feFlood flood-color="${HIMMEL ? HIMMEL[HIMMEL.length - 1] : '#FFC9A6'}" flood-opacity=".3"/><feComposite in2="SourceAlpha" operator="in"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode/></feMerge></filter>
+  <filter id="vit" x="-5%" y="-5%" width="110%" height="110%"><feFlood flood-color="#fff"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+  <linearGradient id="hav" x1="0" y1="${HORISONT}" x2="0" y2="${SAND}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${HAV[0]}"/><stop offset="1" stop-color="${HAV[1]}"/></linearGradient>
+  ${HIMMEL ? `<linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1">${HIMMEL.map((c, i) => `<stop offset="${i / (HIMMEL.length - 1)}" stop-color="${c}"/>`).join('')}</linearGradient>` : ''}
+  <filter id="korn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -.9 .5"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <linearGradient id="grund" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E9FEA" stop-opacity="0"/><stop offset="1" stop-color="#6E9FEA" stop-opacity=".45"/></linearGradient>
+  <clipPath id="havet"><rect x="0" y="${HORISONT + 2}" width="1920" height="${SAND - HORISONT}"/></clipPath>
+</defs>`;
+
+// Ett mjukt krämvitt moln av runda bubblor.
+const moln = (x, y, k) => `<g transform="translate(${x.toFixed(1)} ${y}) scale(${k})" fill="#FFF4E6" opacity=".92">
+  <ellipse cx="0" cy="0" rx="120" ry="34"/><circle cx="-50" cy="-22" r="40"/><circle cx="12" cy="-38" r="52"/><circle cx="70" cy="-16" r="36"/></g>`;
+
+// Räven och Fia som platshållare: konstens figur utan ansikte, ansiktet i kod (karaktarer/*.md), stilla, bara blink.
+const KF = '../../../assets/karaktarer/';
+const blink = (t, fas) => { const q = ((t + fas) % 3.4 + 3.4) % 3.4; return q < .16 ? Math.max(.08, Math.abs(q - .08) / .08) : 1; };
+const oga = (x, y, b) => `<g transform="translate(${x} ${y}) scale(1 ${b.toFixed(3)})"><ellipse rx="18" ry="26" fill="#2a1d1a"/>${b > .5 ? '<circle cx="6" cy="-10" r="6" fill="#fff"/>' : ''}</g>`;
+// Räven (Sanna 2026-12-02, i stället för elefanten): konstens figur utan ansikte (kindbandet kvar), nos och ansikte i kod
+// ur karaktarer/raven-rut.md. Kroppen 729 px hög.
+const rav = t => `<ellipse cx="380" cy="1036" rx="150" ry="16" fill="#B98A55" opacity=".35"/><g transform="translate(370 1040) scale(${(430 / 729).toFixed(4)}) translate(-512 -935)">
+  <image href="${KF}raven-rut/premium/cut/rut-faceless.png" width="1024" height="1024"/>
+  <ellipse cx="382" cy="452" rx="29" ry="18" fill="#f5a9ab"/><ellipse cx="639" cy="453" rx="29" ry="18" fill="#f5a9ab"/>
+  ${oga(419, 403, blink(t, .4))}${oga(601, 402, blink(t, .4))}
+  <path d="M485 452 C485 440 535 440 535 452 C535 466 518 474 510 474 C502 474 485 466 485 452Z" fill="#2f2120"/>
+  <path d="M510 474 V488 M474 486 Q492 500 510 488 Q528 500 546 486" fill="none" stroke="#3a2a22" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+// Fia fjäril (Sanna 2026-12-02 "fia fjäril and räv"): svävar över sanden med lugna vingslag (1 slag/s), kroppen guppar.
+// Delar och vridpunkter ur assets/karaktarer/fjarilen-fia/premium (fia-rigg.json), ansiktet ur karaktarer/fjarilen-fia.md.
+const FI = KF + 'fjarilen-fia/premium/cut-slat/';                   // släta kanter (Sanna 2026-12-02, som ABC-f3 och 008)
+const fia = t => {
+  const v = .32 * (.5 - .5 * Math.cos(t * 2 * Math.PI)), y = 420 - Math.sin(t * 2 * Math.PI - .6) * 10 + Math.sin(t * .5) * 14;
+  const vinge = (n, [px, py]) => `<g transform="translate(${px} ${py}) scale(${(1 - v).toFixed(3)} ${(1 - v * .15).toFixed(3)}) translate(${-px} ${-py})"><image href="${FI}fia-wing-${n}.png" width="1024" height="1024"/></g>`;
+  const og = (x, y, b) => `<g transform="translate(${x} ${y}) scale(1 ${b.toFixed(3)})"><ellipse rx="16" ry="22" fill="#2a1d1a"/>${b > .5 ? '<circle cx="5" cy="-8" r="5" fill="#fff"/>' : ''}</g>`;
+  return `<g transform="translate(${740 + Math.sin(t * .35) * 20} ${y.toFixed(1)}) scale(.42) translate(-512 -560)">
+    ${vinge('l', [440, 558])}${vinge('r', [584, 551])}<image href="${FI}fia-body.png" width="1024" height="1024"/>
+    <ellipse cx="436" cy="453" rx="24" ry="15" fill="#f5a9ab"/><ellipse cx="587" cy="452" rx="24" ry="15" fill="#f5a9ab"/>
+    ${og(457, 411, blink(t, 1.9))}${og(566, 410, blink(t, 1.9))}
+    <path d="M490 444 Q514 466 538 444" fill="none" stroke="#3a2a22" stroke-width="6" stroke-linecap="round"/></g>`;
+};
+
+function scen(t) {
+  let s = defs + `<image href="${L}stranden-tomt.jpg" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/>`;
+  if (HIMMEL) s += `<rect width="1920" height="${HORISONT + 1}" fill="url(#himmel)"/><rect width="1920" height="${HORISONT + 1}" fill="#fff" filter="url(#korn)" opacity=".12"/>
+    <circle cx="${SOL[0]}" cy="${SOL[1]}" r="${SOL[2]}" fill="#FFF0B0"/>`;
+
+  // Solens gloria: andas långsamt.
+  const [sx, sy, sr] = SOL, g = 1 + .05 * Math.sin(t * .7);
+  s += `<circle cx="${sx}" cy="${sy}" r="${(sr * 3.2 * g).toFixed(1)}" fill="url(#gloria)"/>
+    <circle cx="${sx}" cy="${sy}" r="${sr + 10}" fill="#FFF3C4" opacity="${(.35 + .1 * Math.sin(t * .7)).toFixed(3)}" filter="url(#mjuk)"/>`;
+
+  // Två moln som glider mycket långsamt åt vänster.
+  s += moln(((1450 - t * 9) % 2300 + 2300) % 2300 - 200, 150, .9) + moln(((1950 - t * 6) % 2300 + 2300) % 2300 - 200, 330, .6);
+
+  // Havet: glittret i solens riktning, vågor som rullar in och tonar bort.
+  s += `<g clip-path="url(#havet)">`;
+  // Vita vågstreck: föds vid horisonten, glider ner mot stranden och växer, 9 s per varv.
+  s += `<g fill="none" stroke="#fff" stroke-linecap="round">` + Array.from({ length: 7 }, (_, i) => {
+    const p = ((t / 9 + i / 7) % 1), y = HORISONT + 20 + p * p * (SAND - HORISONT - 60);
+    const x = hash(i + 20) * 1500 + 100 + Math.sin(t * .2 + i) * 30, b = 60 + p * 180;
+    const o = Math.sin(p * Math.PI) * .55;
+    return `<path d="M${(x - b).toFixed(1)} ${y.toFixed(1)} Q${x.toFixed(1)} ${(y - 6 - p * 10).toFixed(1)} ${(x + b).toFixed(1)} ${y.toFixed(1)}" stroke-width="${(2.5 + p * 4).toFixed(1)}" opacity="${o.toFixed(3)}"/>`;
+  }).join('') + `</g>`;
+  // Glitter: små vita blänk som tänds och släcks, tätast under solen.
+  s += `<g fill="#FFF8E2">` + Array.from({ length: 34 }, (_, i) => {
+    const naraSol = i < 20, x = naraSol ? sx + (hash(i) - .5) * 520 : hash(i) * 1920;
+    const y = HORISONT + 12 + (naraSol ? hash(i + 40) * 170 : hash(i + 40) * 340);
+    const o = Math.max(0, Math.sin(t * (1.1 + hash(i + 60)) + hash(i + 80) * 6.3)) ** 3 * .9;
+    const b = 10 + hash(i + 9) * 18;
+    return o > .02 ? `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${b.toFixed(1)}" ry="2.6" opacity="${o.toFixed(3)}"/>` : '';
+  }).join('') + `</g></g>`;
+
+  // Skumkanten på sanden glider in och ut (7 s), med en mörkare blöt rand där vattnet nyss var.
+  const ut = Math.sin(t * 2 * Math.PI / 7), fy = SAND + 6 + ut * 9;
+  s += `<path d="${vagLinje(-20, 1940, fy + 12, 4, 480, t * .3)}" fill="none" stroke="#D9AE72" stroke-width="10" opacity="${(.25 - ut * .15).toFixed(3)}" stroke-linecap="round"/>`;
+  s += `<path d="${vagLinje(-20, 1940, fy, 5, 480, t * .3)}" fill="none" stroke="#fff" stroke-width="7" opacity=".9" stroke-linecap="round"/>`;
+  s += `<path d="${vagLinje(-20, 1940, fy - 9, 3, 300, -t * .4)}" fill="none" stroke="#fff" stroke-width="3" opacity=".5" stroke-dasharray="40 26" stroke-linecap="round"/>`;
+
+  s += `<rect y="${SAND - 150}" width="1920" height="160" fill="url(#grund)"/>`;
+  s += BAK(t);
+
+  if (MED_UBAT) {
+    // Ubåten guppar i ytan, halvvägs under. Vattnet framför den nedre delen: havsblått, genomskinligt, bara över ubåten.
+    const UK = .78, ux = 1330, uy = 640 + Math.sin(t * 1.1) * 9, rot = -2 + Math.sin(t * .8) * 1.4, YTA = 765;
+    const ub = `<g transform="translate(${ux} ${uy.toFixed(2)}) scale(${UK}) translate(${-ux} ${-uy.toFixed(2)})">${ubatFlow(ux, uy, rot, false)}</g>`;
+    s += ub;
+    s += `<mask id="ubmask" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><g filter="url(#vit)">${ub}</g></mask>`;
+    const yta = vagLinje(ux - 420, ux + 420, YTA, 5, 260, t * 1.6);
+    s += `<path d="${yta} L${ux + 420} 1080 L${ux - 420} 1080 Z" fill="${HAV[1]}" opacity=".42" mask="url(#ubmask)"/>`;
+    s += `<path d="${yta} L${ux + 420} 1080 L${ux - 420} 1080 Z" fill="${HAV[0]}" opacity=".18" mask="url(#ubmask)"/>`;
+    // Skummet där skrovet möter ytan, lite bredare än ubåten.
+    s += `<path d="${vagLinje(ux - 330, ux + 340, YTA, 5, 260, t * 1.6)}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/>`;
+    s += `<g fill="#fff" opacity=".85">${[[-345, 0, 14], [-372, 6, 9], [355, -2, 13], [380, 5, 8]].map(([dx, dy, r], i) =>
+      `<circle cx="${ux + dx + Math.sin(t * 1.3 + i) * 4}" cy="${YTA + dy + Math.sin(t * 1.6 + i) * 3}" r="${r}"/>`).join('')}</g>`;
+  }
+
+  if (MED_FIGURER) s += rav(t) + fia(t);
+  s += FRAM(t);
+  // Kameran: 1,1 med nederkanten fast, så horisonten hamnar på ca 45 % och himlen tar mindre plats.
+  s = `<g transform="translate(960 1080) scale(1.1) translate(-960 -1080)">${s}</g>`;
+  s += `<image href="../../../verktyg/papper-textur.png" width="1920" height="1080" preserveAspectRatio="xMidYMid slice" opacity=".08" style="mix-blend-mode:multiply"/>`;
+  return s;
+}
+
+const svg = document.getElementById('s');
+window.render = t => { svg.innerHTML = scen(t); };
+const start = performance.now();
+(function loop() { if (!window.stilla) render((performance.now() - start) / 1000); requestAnimationFrame(loop); })();
+</script>
