@@ -1,6 +1,6 @@
-# 070 Silversången – plan v2 (2026-12-02, utkast; Sanna: katten i stället för grisen, glitterregn i refrängen)
+# 071 Silversången – plan v2 (2026-12-02, utkast; Sanna: katten i stället för grisen, glitterregn i refrängen)
 
-Ny färgsång i formen från `format/fargsang-v2.md` (förlaga 013, 007 v2). Bara planen finns: ingen sång, inga bilder, inga scener. Mappen fylls från `avsnitt/_mall/` när Sanna sagt ja. Numret (070) och mappnamnet är förslag.
+Ny färgsång i formen från `format/fargsang-v2.md` (förlaga 013, 007 v2). Sången finns (Sannas tagning), raketen och himlen görs i Flow, inga scener än. Mappen fylls från `avsnitt/_mall/` när Sanna sagt ja. Numret är 071 (bytt från 070 2026-12-02, så att det inte krockar med 070 Turkosa ubåten).
 
 ## Kort
 
@@ -78,6 +78,5 @@ Rekvisitan görs tillsammans med Sanna, så det här är förslag:
 
 ## Öppna frågor
 
-- **Numret:** en annan session gör "070 Turkosa ubåten" i Flow. Ett av avsnitten behöver ett annat nummer, till exempel 071 för silverraketen.
-- **Stjärnhimlen:** fyra kraftigare himlar (het rosa, orange, kobolt, mörk teal) görs i Flow (`~/flow-mcp-out/070-stjarnhimlen/`). Inget valt.
+- **Stjärnhimlen:** fyra kraftigare himlar (het rosa, orange, kobolt, mörk teal) görs i Flow (`~/flow-mcp-out/070-stjarnhimlen/`, mappnamnet från innan numret byttes). Inget valt.
 - **Raketen:** Sannas B (korallröda fenor) ser bäst ut. Filen behöver läggas i `assets/rekvisita/silverraketen/original/`.

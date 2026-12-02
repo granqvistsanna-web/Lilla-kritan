@@ -1,4 +1,4 @@
-# Suno – Avsnitt 070 Silversången
+# Suno – Avsnitt 071 Silversången
 
 **Tagningen (2026-12-02):** Sanna gjorde "Silver till månen" på sin egen text, inte på prompten nedan. Den ligger i `sang.m4a`, och orden och tiderna står i `rader.txt`. Prompten nedan används inte.
 

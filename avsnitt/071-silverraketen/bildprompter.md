@@ -1,4 +1,4 @@
-# Bildprompter 070 (Google Flow, Nano Banana Pro, fyra tagningar var)
+# Bildprompter 071 (Google Flow, Nano Banana Pro, fyra tagningar var)
 
 Utkast 2026-12-02. Inget valt. Saker läggs i `rekvisita/` och `bakgrunder/` först när Sanna valt tagning.
 
