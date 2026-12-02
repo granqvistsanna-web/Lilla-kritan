@@ -4,13 +4,13 @@ Form: `format/fargsang-v2.md` (receptet med Sannas beslut 30/11) och `format/far
 
 ## Kärnan på en rad
 
-Alpackan kör den turkosa ubåten med nallen som passagerare. De dyker ner till ett tropiskt rev och letar turkost: en fisk, en sjöstjärna, en manet. Vid stranden ramlar nallen i vattnet och elefanten sprutar tillbaka den med snabeln.
+Alpackan kör den turkosa ubåten med nallen som passagerare. De dyker ner till ett tropiskt rev och letar turkost: en fisk och en manet. Vid stranden ramlar nallen i vattnet och elefanten sprutar tillbaka den med snabeln.
 
-## Kroken: Turkos, turkos ubåt! *(Ubåten!)*
+## Kroken: Blubb, blubb, blubb! Ner i havet!
 
-Som 013:s "Röd, röd brandbil!": fordonet bär färgen, fyra ord, går att ropa. Överraskningen på sista frågan är bubblan som alpackan blåser: den blir turkos.
+Sannas egen sång (2026-12-02, `sang.m4a`, ordtider i `rader.txt`). Refrängen: *Blubb, blubb, blubb! Ner i havet! Blubb, blubb, blubb! Simma med mig! Turkos, turkos, vilken härlig färg!* Före varje refräng räknar vi ner: *Håll i er! Tre, två, ett …* och ubåten dyker på "ett".
 
-**Hur vi kom hit (Sanna 2026-12-02):** ubåten provades i turkost hav och försvann (`prov/jamfor.jpg`). Orange valdes och sedan turkos igen, med blått hav i stället (`prov/jamfor-turkos.jpg`). Grisen byttes mot alpackan, nallen v2 kom med (leopardgosedjuret provades och valdes bort), och sakerna blev sådant som är turkost i naturen i stället för snäcka och hink.
+**Hur vi kom hit (Sanna 2026-12-02):** ubåten provades i turkost hav och försvann (`prov/jamfor.jpg`). Orange valdes och sedan turkos igen, med blått hav i stället (`prov/jamfor-turkos.jpg`). Grisen byttes mot alpackan, nallen v2 kom med (leopardgosedjuret provades och valdes bort), och sakerna blev sådant som är turkost i naturen i stället för snäcka och hink. Sedan gjorde Sanna sången själv, och planen följer den.
 
 ## Figurer, platser, saker
 
@@ -34,133 +34,52 @@ Som 013:s "Röd, röd brandbil!": fordonet bär färgen, fyra ord, går att ropa
 Kritan ritar **papegojfisken** (kontur i ett drag, 2–6 detaljstreck, `kritan-ritar.js`), som kommer tillbaka i vers 2.
 Malin: *"Titta!"* … *"Något som simmar."* … *"En fisk! En turkos fisk!"* … *"Nu kör vi!"*
 
-## Bilden, del för del
+## Bilden, del för del (efter `rader.txt`)
 
-| Del | Bild |
-|---|---|
-| Förspel och vers 1 | Ubåten kommer in i ytan vid stranden, alpackan vinkar i det stora fönstret, nallen i det lilla. Elefanten och apan på stranden |
-| Refräng 1 | **Turkos, turkos ubåt:** halvnära på ubåten. **Ner under vågen:** den dyker, klipp till revet. **Upp igen:** den poppar upp med skum. **Blås en bubbla:** alpackan blåser en bubbla, bubblor stiger. En bild per rad, samma ordning varje gång |
-| Vers 2 (frågeleken, revet) | *Fisk:* papegojfisken simmar fram till fönstret. *Sjöstjärna:* på sanden vid en korall. *Manet:* den guppar förbi, nallen tittar efter. Saken på ordet, närbild |
-| Refräng 2 | Samma handlingar, nya utsnitt (närmare, fisken simmar med) |
-| Mellanspel 1 (puzzled) | Ubåten poppar upp vid stranden, luckan i tornet öppnas, nallen kikar upp, trillar i och flyter iväg. Alpackan tittar efter, öronen sjunker |
-| Mellanspel 2 (glad) | Elefanten sprutar: nallen far i en båge tillbaka ner i tornet och syns i fönstret igen. Alpackan jublar |
-| Frågan | *"Vad mer är turkost? Kan du se?"* Alla tittar runt. Tyst takt. Alpackan blåser en bubbla, den blir turkos: *"En bubbla!"* |
-| Discot | Alpackan, elefanten, apan (nallen sitter vid kanten). Simma, huka ner, hoppa upp, blås en bubbla. Två varv: en dansare per rörelse, sedan alla |
-| Sista refrängen (samlingen) | Fisk, sjöstjärna, manet, bubbla slås upp som klistermärken (`klistermarken`) på sitt ord och flyger till raden. Figurerna tittar upp mot varje |
-| Hejdå | Ubåten kör in mjukt mellan dansarna, alla vinkar 0,25 s isär. Kritirisen runt alpackans ansikte på sista tonen, prenumerera-kortet, outrot |
+| Tid | Del | Bild |
+|---|---|---|
+| 0:00–0:09.5 | Förspel | Stranden. Ubåten guppar in i ytan, alpackan i det stora fönstret, nallen i det lilla. Elefanten och apan på stranden |
+| 0:09.5–0:25.7 | Vers 1 | *Titta på vår ubåt:* halvnära. *Vilken färg har den?* alpackan tittar på skrovet. *Den är turkos!* närbild skrovet. *Kom, nu åker vi:* propellern snurrar. *Är ni redo? Håll i er!* nallen håller sig i ringen. *Tre, två, ett:* ubåten sjunker lite för varje siffra (klistermärken 3-2-1) |
+| 0:25.7–0:40.4 | Refräng 1 | *Blubb:* en bubbla per blubb ur periskopet. *Ner i havet:* den dyker, bubbelövergång till revet. *Simma med mig:* små gula fiskar simmar med. *Turkos, turkos:* närbild ubåten mot korallerna |
+| 0:40.4–0:58.3 | Vers 2 (frågeleken) | *Vad är turkost? Titta här:* alpackan pekar ut. *En liten fisk:* papegojfisken simmar förbi fönstret. *Titta där:* nallen tittar upp. *En liten manet som guppar så:* maneten guppar i takt. Saken på ordet, närbild |
+| 0:58.3–1:06.7 | *Ska vi dyka? Tre, två, ett* | Djupare ner, ljuset blir blåare |
+| 1:06.7–1:21.2 | Refräng 2 | Samma handlingar, nya utsnitt, fisken och maneten simmar med |
+| 1:21.2–1:36 | Mellanspel (missödet) | Ubåten poppar upp vid stranden, luckan öppnas, nallen kikar upp, trillar i och flyter iväg. Alpackan tittar efter, öronen sjunker. Elefanten sprutar: nallen far i en båge tillbaka ner i tornet. Alpackan jublar |
+| 1:36–2:05.5 | Discot, två varv | Alpackan, elefanten, apan (nallen vid kanten). Varv 1, en dansare per rörelse: *simma med armarna, huka dig ner, hoppa upp, blås en bubbla.* Varv 2 alla: *snurra runt* (se nedan), *vicka på rumpan, hoppa upp, blås en bubbla* |
+| 2:05.5–2:12.1 | *En gång till! Tre, två, ett* | Tillbaka i ubåten, den dyker |
+| 2:12.1–2:29.3 | Sista refrängen | Revet, alla fiskar simmar med, största bilden |
+| 2:29.3–2:37.2 | Samlingen | *En turkos fisk, en turkos manet, en turkos ubåt* som klistermärken (`klistermarken`) på sitt ord. *Nu åker vi upp:* ubåten stiger |
+| 2:37.2–3:01.2 | Hejdå och slutet | Stranden, alla vinkar 0,25 s isär. *Blubb:* tre bubblor. Kritirisen runt alpackans ansikte på sista tonen, prenumerera-kortet, outrot |
+
+**"Snurra runt"** krockar med regeln att figurer aldrig vänds runt. Förslag: dansarna hoppar runt i en liten cirkel på stället (ansiktet hela tiden framåt), och fiskarna simmar en ring runt dem. Ingen figur vänds.
 
 **Missödet:** litet, synligt, ordlöst, i mellanspelet, löst av en kompis. **Resan:** stranden → revet → stranden, sista bilden hemma.
 
-**Klipp:** 8–14 hårda klipp per minut inom platsen, kameran still i klippen. Moln- eller bubbelövergång mellan ytan och revet. Ingen helbild längre än ca 5 s.
+**Klipp:** 8–14 hårda klipp per minut inom platsen, kameran still i klippen. Bubbelövergång mellan ytan och revet. Ingen helbild längre än ca 5 s.
 
-**Ljud i klippet (inte i Suno):** vågsus vid stranden, bubbelljud under vattnet, plopp när ubåten kommer upp, elefanttrumpet och vattenstråle, alpackans läten där ingen sjunger.
+**Ljud i klippet:** vågsus vid stranden, bubbelljud under vattnet, plopp när ubåten kommer upp, elefanttrumpet och vattenstråle, alpackans läten där ingen sjunger. Sångens "blubb" får bubblor i bild, inga extra ljud ovanpå.
 
 **Favoriter:** gosedjur (nallen), mun (blåsa bubbla).
 
-## Text och Suno
+## Mot receptet (Sannas sång)
 
-Egen text och melodi. **Kostar en Suno-tagning eller flera; gör den bara när du sagt ja till formen.** Ca 95 ord utan ekon (gräns 200), ca 40 olika ord. Inga sjungna ljudord, inget "gunga".
-
-Tider vid 108 bpm: förspel 2 takter (4,4 s) + vers 1 4 takter (8,9 s) → **första refrängen ca 13 s** (gräns 20). Sången ca 2:15, filmen ca 2:50 (gräns 3:40).
-
-```
-Title: Turkosa sången
-```
-
-```
-Style: playful bouncy toddler pop, steady 108 bpm, unhurried, gentle wave-like sway, soft shaker and brushed snare, round plucky marimba, bright ukulele, warm upright bass, soft handclaps, glockenspiel on the chorus, very simple repetitive nursery melody, the same melody in every chorus, one warm friendly adult female singer, clear and smiling like a preschool teacher, she sings the echoes in parentheses herself as a soft harmony, the melody goes down low on "Ner under vågen" and jumps up bright on "Upp igen", "turkos" sung clearly as two syllables tur-KOS, clear Swedish diction, two short 4-bar instrumental breaks and one quiet 2-bar pause exactly where marked, dance part with clear space after each line, final chorus biggest and happiest, short ending. Sing only the lyrics given, word for word, in order, never add verses, never skip a section, same tempo throughout, about 2:15
-```
-
-```
-Exclude: kids choir, children's voices, childlike vocals, high squeaky voice, male vocals, breathy, rock, heavy drums, loud drops, screaming, autotune, rap, reggae, country, funk, marching band, tempo changes, fast tempo, rushed vocals, long solo, long intro, spoken intro, water sounds, sound effects, english pronunciation, ballad, extra verses, singing in the instrumental breaks
-```
-
-```
-[Intro - 2 bars, marimba and shaker]
-
-[Verse 1 - playful, clear]
-Här kommer ubåten! (Ubåten!)
-Turkosa ubåten! (Turkosa!)
-
-[Chorus - bouncy, hand claps]
-Turkos, turkos ubåt! (Ubåten!)
-Ner under vågen! (Ner, ner, ner!)
-Upp igen! (Upp, upp, upp!)
-Blås en bubbla! (Bubbla!)
-Turkos, turkos ubåt! (Ubåten!)
-
-[Verse 2 - question and answer, clear pauses]
-Vad är turkost? (Vad är turkost?)
-En fisk! (Turkos fisk!)
-Vad är turkost? (Vad är turkost?)
-En sjöstjärna! (Sjöstjärna!)
-Vad är turkost? (Vad är turkost?)
-En manet! (Turkos manet!)
-
-[Chorus - same melody, full band]
-Turkos, turkos ubåt! (Ubåten!)
-Ner under vågen! (Ner, ner, ner!)
-Upp igen! (Upp, upp, upp!)
-Blås en bubbla! (Bubbla!)
-Turkos, turkos ubåt! (Ubåten!)
-
-[Instrumental - 4 bars, same tempo, thin and a little puzzled, marimba and bass, no vocals]
-
-[Instrumental - 4 bars, same tempo, full band back, happy and bouncy, no vocals]
-
-[Question - soft, only ukulele]
-Vad mer är turkost?
-Kan du se?
-[Break - 2 bars, quiet held chord, no vocals]
-En bubbla! (Turkos bubbla!)
-
-[Dance - call and echo, same tempo, a short gap after each line]
-Nu dansar vi! (Dansar vi!)
-Simma, simma! (Simma, simma!)
-Huka ner! (Ner, ner!)
-Hoppa upp! (Upp, upp!)
-Blås en bubbla! (Bubbla!)
-En gång till! (En gång till!)
-Simma, simma! (Simma, simma!)
-Huka ner! (Ner, ner!)
-Hoppa upp! (Upp, upp!)
-Blås en bubbla! (Bubbla!)
-
-[Final chorus - biggest and happiest, hand claps]
-Turkos fisk! (Fisk!)
-Turkos sjöstjärna! (Stjärna!)
-Turkos manet! (Manet!)
-Turkos bubbla! (Bubbla!)
-Turkos, turkos ubåt! (Ubåten!)
-
-[Outro - short and playful]
-Hej då, ubåten! (Hej då!)
-Hej då, ubåten! (Hej då!)
-
-[End]
-```
-
-## Mot receptet
-
-| Regel | Planen |
+| Regel | Sången |
 |---|---|
-| Huvudfiguren har inte avsnittets färg | ja, gräddvit alpacka i turkos ubåt |
-| Motfärg bakom (förslag) | aprikos/korall himmel, korall inne i ubåten, blått hav, korallfärgat rev |
-| Inget i bakgrunden har färgen | ja |
-| En refrängplats, 3–5 handlingar | revet: ner, upp, blåsa bubbla |
-| 4–6 saker, en per rad | fisk, sjöstjärna, manet, bubblan (överraskningen) |
-| Saken från ritintrot kommer tillbaka | papegojfisken |
-| Missöde utan ord, kompis löser | nallen ramlar i, elefanten sprutar tillbaka den |
-| Högst ca 200 ord utan ekon | ca 95 |
-| Första refrängen inom 20 s | ca 13 s planerat; **mät "Turkos" med whisper innan något ritas** |
-| Dans 20–30 s, två varv | 10 rader, ca 22–25 s |
-| Filmen högst ca 3:40 | ca 2:50 |
-| Max 3 figurer, 2 platser | 3 figurer (nallen är rekvisita), stranden + revet (+ discot) |
+| Högst ca 200 ord utan ekon | ca 160 |
+| Sången högst ca 3:20, filmen högst ca 3:40 | 3:01, filmen ca 3:25 med ritintro och sångintro |
+| Första refrängen inom 20 s | **25,7 s** (förspelet 9,5 s + vers 1). Sången klipps inte; täta bilder i vers 1 och nedräkningen bär fram till refrängen |
+| Dans 20–30 s, två varv | ca 29 s, två varv med fyra rörelser |
+| 4–6 saker, en per rad | fisk, manet, ubåten. **Sjöstjärnan sjungs inte**, så den är bara en sak på botten |
+| Frågan med tyst takt och överraskning | finns inte i sången. Bubblan i dansen ("Blås en bubbla") får vara överraskningen: den blir turkos |
+| Saken från ritintrot kommer tillbaka | papegojfisken (vers 2 och samlingen) |
+| Inga sjungna ljudord | "Blubb" är Sannas text och sjungs. Bubblor i bild på varje blubb |
+| Figurer snurrar inte | "Snurra runt" löses med hopp i en ring, se ovan |
+| Missöde utan ord, kompis löser | nallen ramlar i, elefanten sprutar tillbaka den (mellanspelet 1:21–1:36) |
+| Max 3 figurer, 2 platser | alpackan, elefanten, apan; stranden + revet (+ discot) |
 
 ## Ordning
 
-1. Sanna godkänner formen: kroken, alpackan och ubåten, nallen, de turkosa sakerna.
+1. ~~Formen~~ och ~~sången~~ (Sannas egen, 2026-12-02). Whisper → `rader.txt` ✔.
 2. Alpackans rigg godkänns, med de nya öronen och tänderna.
-3. Suno-tagningen (Sanna, eller Claude i webbläsaren efter ja). Whisper ord för ord → `rader.txt`.
-4. Ubåten, papegojfisken, sjöstjärnan och maneten tillsammans med Sanna, plattorna i Flow.
-5. Storyboard (`storyboard-v2/`, 013:s filer), sedan scener, `--snabb`, QA, molnrendering.
+3. Ubåten, papegojfisken och maneten tillsammans med Sanna; revet i lager (tom platta + korallark i Flow, ljus i kod).
+4. Storyboard (`storyboard-v2/`, 013:s filer), sedan scener, `--snabb`, QA, molnrendering.
