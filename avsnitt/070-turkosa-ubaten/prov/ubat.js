@@ -84,7 +84,7 @@ const ubatFlow = (x, y, rot, under) => {
       <path d="M${cx - r * .62} ${cy - r * .3} Q${cx - r * .4} ${cy - r * .7} ${cx} ${cy - r * .8}" fill="none" stroke="#fff" stroke-width="${b}" stroke-linecap="round" opacity=".7"/></g>`;
   return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${UF.k})">
     ${glas(lx, ly, lr, 'uf-liten', nalle(lx, ly + 15, .21), 8)}
-    ${glas(sx, sy, sr, 'uf-stor', `<g transform="translate(${sx} ${sy}) scale(${sr / 152}) translate(${-sx} ${-sy})">${alpacka(sx, sy + 20)}</g>`, 13)}
+    ${glas(sx, sy, sr, 'uf-stor', `<g transform="translate(${sx} ${sy}) scale(${sr / 152}) translate(${-sx} ${-sy})">${(window.storaFonstret || alpacka)(sx, sy + 20)}</g>`, 13)}
     <image href="../scener/lager/ubat/ubat.png" x="${-UF.w / 2}" y="${-UF.h / 2}" width="${UF.w}" height="${UF.h}"/>
   </g>`;
 };

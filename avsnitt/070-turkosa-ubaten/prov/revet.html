@@ -25,6 +25,20 @@ const BAK = [['korall-rosa', 420, 985, .62, 0], ['hjarnkorall', 600, 990, .5, 1]
 const FRAM = [['solfjader', 110, 1095, 1.35, .5], ['korall-rosa', 300, 1100, 1.25, 1.5], ['sjogras-1', 470, 1095, 1.05, 2.5],
               ['sjogras-2', 1470, 1095, 1.0, 3.5], ['korall-orange', 1640, 1100, 1.3, 4.5], ['hjarnkorall', 1835, 1095, 1.05, 5.5]];
 
+// Prov (Sanna 2026-12-02 "monkey inside ubåt"): ?figur=apa sätter apan i stora fönstret i stället för alpackan.
+// Samma 1024-rigg och placering som alpackan; ansiktet ur karaktarer/apan-alfons.md. Ljust turkos inne: ?inne=B5EAE2 (ubat.js).
+const AF = '../../../assets/karaktarer/apan-alfons/premium/cut/';
+if (new URLSearchParams(location.search).get('figur') === 'apa') window.storaFonstret = (x, y) => `
+  <g transform="translate(${x - 215} ${y - 172}) scale(.42)">
+    <image href="${AF}alfons-ear-l.png" width="1024" height="1024"/><image href="${AF}alfons-ear-r.png" width="1024" height="1024"/>
+    <image href="${AF}alfons-arm-l.png" width="1024" height="1024"/><image href="${AF}alfons-arm-r.png" width="1024" height="1024"/>
+    <image href="${AF}alfons-body-tom.png" width="1024" height="1024"/><image href="${AF}alfons-nos.png" width="1024" height="1024"/>
+    <ellipse cx="381" cy="452" rx="30" ry="18" fill="#f3a29e"/><ellipse cx="639" cy="451" rx="30" ry="18" fill="#f3a29e"/>
+    <ellipse cx="418" cy="401" rx="18" ry="26" fill="#2a1d1a"/><ellipse cx="601" cy="400" rx="18" ry="26" fill="#2a1d1a"/>
+    <circle cx="424" cy="391" r="6" fill="#fff"/><circle cx="607" cy="390" r="6" fill="#fff"/>
+    <path d="M472 468 Q510 512 548 464" fill="none" stroke="#5e3530" stroke-width="6" stroke-linecap="round"/>
+  </g>`;
+
 // De turkosa sakerna (Flow, klippta i scener/lager/saker/). Ansikten i kod som alpackan och nallen. ?saker=0 utan dem.
 const MED_SAKER = new URLSearchParams(location.search).get('saker') !== '0';
 const S = L + 'saker/';
