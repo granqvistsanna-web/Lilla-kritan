@@ -2294,11 +2294,11 @@
   "name": "Kritans ABC G – Grisen vill hoppa"
  },
  "066": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/066-1130-1912.mp4",
-  "duration": 261.6,
-  "rendered": "2026-11-30 19:12 (3 anteckningar rättade: vantarna av när muggen kommer, närmare utsnitt, ny replik)",
-  "file": "avsnitt/066-kaninen-och-vanten-i-boken/film/avsnitt-066-granskning.mp4",
-  "status": "schemalagd",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/066-1202-0746.mp4",
+  "duration": 279.2,
+  "rendered": "2026-12-02 07:46 (nytt hej då efter receptet (2/12))",
+  "file": "avsnitt/066-kaninen-och-vanten-i-boken/film/avsnitt-066.mp4",
+  "status": "granska",
   "name": "066 Kaninen och vanten i boken",
   "approved": 1796064745970,
   "publish": "2026-12-04 12:00",
