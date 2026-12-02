@@ -2719,5 +2719,13 @@
   "file": "produktion/youtube/shorts/gissa/frukost/agg/agg-liggande.mp4",
   "status": "granska",
   "name": "Gissa Ägg 16:9"
+ },
+ "070": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/070-1202-2311.mp4",
+  "duration": 200.4,
+  "rendered": "2026-12-02 23:11 (grovklipp, ny ubåtsteckning i ritintrot)",
+  "file": "avsnitt/070-turkosa-ubaten/film/avsnitt-070-grovklipp.mp4",
+  "status": "granska",
+  "name": "Turkosa sången – grovklipp"
  }
 }
