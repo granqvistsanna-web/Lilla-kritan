@@ -1,6 +1,8 @@
 # Mix 6 – Höst och vinter – text till YouTube
 
-Kanal: **lilla kritan**. Fil: `mix-6.mp4` (44:37), byggd 2026-12-01 med Lila och Blå sången med `bash produktion/youtube/mix/scenmix.sh mix-6`. Miniatyr: `thumbnail/miniatyr-strimma.png` (röd strimma, "Mix höst & vinter", "45 min"; bilden godkänd av Sanna 2026-11-30, bara minuterna ändrade).
+
+**Uppladdad och satt till Offentlig 2026-12-02 kväll: https://youtu.be/bvUTqKDKgHY** (publiceras när bearbetningen är klar; titel, beskrivning, taggar, miniatyr, gjord för barn och spellistorna enligt nedan).
+Kanal: **lilla kritan**. Fil: `mix-6.mp4` (44:48), byggd 2026-12-02 med Lila och Blå sången med `bash produktion/youtube/mix/scenmix.sh mix-6`. Miniatyr: `thumbnail/miniatyr-strimma.png` (röd strimma, "Mix höst & vinter", "45 min"; bilden godkänd av Sanna 2026-11-30, bara minuterna ändrade).
 Kapitlen kommer ur `kapitel.txt`, med ändringar för YouTube: introt (9 s) ingår i första kapitlet och prenumerera-kortet (7 s) i det sista, eftersom kapitel måste vara minst 10 s. Svaret står inte i kapitlet. **Byggs mixen om: gör om kapitlen.**
 **Ljudkrediterna (CC BY) måste stå i beskrivningen:** `klonk` (053, 012), `puff` (054, 056), `blubb` (054), `borsta` (054, 055), `fagel-pip-5` (064, 066).
 
@@ -20,23 +22,23 @@ Tecknade bilderböcker i vaxkrita för de minsta, ungefär 1–4 år. Berättare
 0:00 Zebran klär på sig
 3:53 Gissa teckningen
 4:17 Vintern i boken
-9:41 Gissa teckningen
-10:01 Räven borstar tänderna
-13:23 Gissa teckningen
-13:46 Leoparden städar
-17:07 Gissa teckningen
-17:35 Lila sången
-21:20 Gissa teckningen
-21:41 Hösten i boken
-26:59 Gissa teckningen
-27:19 Lammet badar
-31:22 Gissa teckningen
-31:43 Blå sången
-34:40 Gissa teckningen
-35:02 Lägg pussel
-36:51 Kaninen och vanten i boken
-41:20 Gissa teckningen
-41:43 Räven går och lägger sig
+9:30 Gissa teckningen
+9:52 Räven borstar tänderna
+13:14 Gissa teckningen
+13:36 Leoparden städar
+16:57 Gissa teckningen
+17:19 Lila sången
+21:04 Gissa teckningen
+21:26 Hösten i boken
+26:44 Gissa teckningen
+27:03 Lammet badar
+31:07 Gissa teckningen
+31:30 Blå sången
+34:27 Gissa teckningen
+34:51 Lägg pussel
+36:40 Kaninen och vanten i boken
+41:09 Gissa teckningen
+41:30 Räven går och lägger sig
 
 Ljud: Soft hit wooden block by jorickhoofd (freesound.org), CC BY 4.0. Underwater Blub by Department64 (freesound.org), CC BY 4.0. Cotton Thud by rainial.co (freesound.org), CC BY 4.0. Toothbrush by DjDust (freesound.org), CC BY 4.0. Happy chirp, friendly bird by kevinmead (freesound.org), CC BY 4.0.
 
@@ -47,5 +49,5 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 
 ## Taggar
 ```
-höst, vinter, hösten, vintern, snö, löv, pulka, snögubbe, barnsånger, färgsång, lila sången, blå sången, saga för barn, sagor för barn, bilderbok, kritans bok, pussel för barn, gissa teckningen, vad blir det, klä på sig, borsta tänderna, städa, bada, gå och lägga sig, zebra, räv, leopard, lamm, kanin, tecknat för barn, barnprogram, svenska barnprogram, för de minsta, småbarn, 1 år, 2 år, 3 år, lilla kritan
+höst, vinter, hösten, vintern, snö, löv, pulka, snögubbe, barnsånger, färgsång, lila sången, blå sången, saga för barn, sagor för barn, bilderbok, kritans bok, pussel för barn, gissa teckningen, vad blir det, svamp, potatis, morot, apelsin, kiwi, gröt, kanelbulle, klä på sig, borsta tänderna, städa, bada, gå och lägga sig, zebra, räv, leopard, lamm, kanin, tecknat för barn, barnprogram, svenska barnprogram, för de minsta, småbarn, 1 år, 2 år, 3 år, lilla kritan
 ```

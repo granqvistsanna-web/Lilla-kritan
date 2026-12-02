@@ -2,22 +2,22 @@
 190.600 Gissa teckningen: blomman
 211.600 Gissa teckningen: päronet
 236.433 Våren i boken
-517.933 Gissa teckningen: katten
-541.966 Gissa teckningen: ankan
-563.300 Kaninen går på pottan
-788.466 Pussel: badankan, paraplyet, tandborsten
-902.666 Gissa teckningen: majsen
-925.766 Tvättbjörnen bygger i sanden
-1132.266 Gissa teckningen: spaden
-1153.766 Gissa teckningen: paprikan
-1175.333 Katten tvättar händerna
-1397.933 Gissa teckningen: bussen
-1420.700 Gissa teckningen: tåget
-1442.133 Sommaren i boken
-1705.033 Gissa teckningen: glassen
-1724.666 Gissa teckningen: cykeln
-1744.966 Kaninen går till tandläkaren
-1999.166 Gissa teckningen: båten
-2021.733 Gissa teckningen: broccolin
-2047.366 Pandan leker ute
-2340.900 Prenumerera
+517.933 Gissa teckningen: jordgubben
+539.766 Gissa teckningen: bananen
+560.166 Kaninen går på pottan
+785.333 Pussel: badankan, paraplyet, tandborsten
+899.533 Gissa teckningen: majsen
+922.633 Tvättbjörnen bygger i sanden
+1129.133 Gissa teckningen: melonen
+1151.566 Gissa teckningen: paprikan
+1173.133 Katten tvättar händerna
+1395.733 Gissa teckningen: hallonet
+1418.500 Gissa teckningen: gurkan
+1439.400 Sommaren i boken
+1698.500 Gissa teckningen: glassen
+1718.133 Gissa teckningen: ärtskidan
+1739.000 Kaninen går till tandläkaren
+1993.200 Gissa teckningen: tomaten
+2013.433 Gissa teckningen: broccolin
+2039.066 Pandan leker ute
+2332.600 Prenumerera

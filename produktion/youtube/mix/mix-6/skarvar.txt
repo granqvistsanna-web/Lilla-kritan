@@ -1,21 +1,21 @@
 9.000 Zebran klär på sig
 233.866 Gissa teckningen: snögubben
 257.200 Vintern i boken
-581.500 Gissa teckningen: hunden
-601.366 Räven borstar tänderna
-803.466 Gissa teckningen: grisen
-826.200 Leoparden städar
-1027.900 Gissa teckningen: bilen
-1055.033 Lila sången
-1280.033 Gissa teckningen: fåret
-1301.366 Hösten i boken
-1619.366 Gissa teckningen: lövet
-1639.133 Lammet badar
-1882.733 Gissa teckningen: hästen
-1903.166 Blå sången
-2080.266 Gissa teckningen: hönan
-2102.500 Pussel: vattenkannan, glassen, vanten
-2211.700 Kaninen och vanten i boken
-2480.700 Gissa teckningen: flygplanet
-2503.200 Räven går och lägger sig
-2695.033 Prenumerera
+570.700 Gissa teckningen: svampen
+592.333 Räven borstar tänderna
+794.433 Gissa teckningen: potatisen
+816.033 Leoparden städar
+1017.733 Gissa teckningen: moroten
+1039.600 Lila sången
+1264.600 Gissa teckningen: apelsinen
+1286.133 Hösten i boken
+1604.133 Gissa teckningen: lövet
+1623.900 Lammet badar
+1867.500 Gissa teckningen: kiwin
+1890.866 Blå sången
+2067.966 Gissa teckningen: gröten
+2091.533 Pussel: vattenkannan, glassen, vanten
+2200.733 Kaninen och vanten i boken
+2469.733 Gissa teckningen: kanelbullen
+2490.200 Räven går och lägger sig
+2682.033 Prenumerera
