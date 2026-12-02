@@ -15740,5 +15740,45 @@
   "at": 1796163777484,
   "render": "2026-12-01 10:44 (händerna, ankungen och slutet, förhandsvisning 960×540, 15 fps, med röst, ljud, musik och prenumerera-kort)",
   "fixedAt": 1796164968478
+ },
+ "bwbjwf4x68mx5p8te8": {
+  "ep": "mix-7",
+  "time": "8:18",
+  "sec": 498,
+  "tags": [],
+  "note": "help me rework goodbye scene for all kritans bok so they are similar and rerecord malin VO for this part. something like åh vilket fin/kul/bra vårdag. vad sa du musen ska du vila nu, ja bra ide. då säger vi hejdå. hej då blomma, fågelbo osv och sist och hejdå musen. vi ses!",
+  "fixed": false,
+  "at": 1796190159824,
+  "render": "2026-12-01 23:54 (mjukare Gissa: päron (3:31), majs (15:17), paprika (19:28), broccoli (33:54). Resten oförändrat)"
+ },
+ "ywfhayi9uzmx5p8zmi": {
+  "ep": "mix-7",
+  "time": "8:18",
+  "sec": 498,
+  "tags": [],
+  "note": "wth some VO variation",
+  "fixed": false,
+  "at": 1796190167898,
+  "render": "2026-12-01 23:54 (mjukare Gissa: päron (3:31), majs (15:17), paprika (19:28), broccoli (33:54). Resten oförändrat)"
+ },
+ "kw29wh4h0imx5paeys": {
+  "ep": "mix-7",
+  "time": "11:27",
+  "sec": 687,
+  "tags": [],
+  "note": "In VO try to avoid \"du\" and more like kaninen torkar tassarna or like dags att torka tassarna (remeber this)",
+  "fixed": false,
+  "at": 1796190234436,
+  "render": "2026-12-01 23:54 (mjukare Gissa: päron (3:31), majs (15:17), paprika (19:28), broccoli (33:54). Resten oförändrat)"
+ },
+ "cpt4klzccmmx5pb8vq": {
+  "ep": "mix-7",
+  "time": "13:46",
+  "sec": 826,
+  "tags": [],
+  "note": "VO is wrong for badanka, needs new one. Also new puzzles have too much words remove den passar och där. and a bit faster pace",
+  "fixed": false,
+  "at": 1796190273206,
+  "render": "2026-12-01 23:54 (mjukare Gissa: päron (3:31), majs (15:17), paprika (19:28), broccoli (33:54). Resten oförändrat)"
  }
 }
