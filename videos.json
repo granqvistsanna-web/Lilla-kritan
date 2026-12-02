@@ -2647,5 +2647,13 @@
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/tomat/tomat-liggande.mp4",
   "status": "granska",
   "name": "Gissa Tomat 16:9"
+ },
+ "gissa-potatis": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-potatis-1202-1529.mp4",
+  "duration": 22.5,
+  "rendered": "2026-12-02 15:29",
+  "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/potatis/potatis-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa Potatis 16:9"
  }
 }
