@@ -1,27 +1,48 @@
 <!doctype html>
 <meta charset="utf-8">
-<!-- Prov: turkosa ubåten med grisen i det stora fönstret. ?v=ytan|halvt|under -->
+<!-- Prov: turkosa ubåten med alpackan och nallen i det stora fönstret, leoparden i det lilla. ?v=ytan|halvt|under -->
 <style>html,body{margin:0;background:#000}svg{display:block}</style>
 <svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
 <script>
 const V = new URLSearchParams(location.search).get('v') ?? 'ytan';
 const G = '../../../assets/karaktarer/grisen-greta/premium/cut/';
-const T = { ljus: '#33CBBC', mork: '#1D9A8E', gul: '#FFCF3A', glas: '#E4F7FF' };
+const T = { ljus: '#33CBBC', mork: '#1D9A8E', gul: '#FFCF3A', glas: '#CDEBFA' };
 const HIMMEL = ['#FFDDB4', '#FFB58E'], HAV = ['#4C7FD6', '#1F3F93'];
 
-// Grisen sitter i fönstret, huvudet och magen syns.
-const gris = (x, y) => `
+// Alpackan sitter i det stora fönstret (rigg och ansikte ur assets/karaktarer/alpackan-alma/premium/uttryck.html).
+const A = '../../../assets/karaktarer/alpackan-alma/premium/cut/';
+const alpacka = (x, y) => `
   <g transform="translate(${x - 215} ${y - 172}) scale(.42)">
-    <image href="${G}greta-arm-l.png" width="1024" height="1024"/>
-    <image href="${G}greta-arm-r.png" width="1024" height="1024"/>
-    <image href="${G}greta-body.png" width="1024" height="1024"/>
-    <image href="${G}greta-ear-l.png" width="1024" height="1024"/>
-    <image href="${G}greta-ear-r.png" width="1024" height="1024"/>
-    <ellipse cx="419" cy="402" rx="18" ry="26" fill="#1d1a18"/><ellipse cx="602" cy="401" rx="18" ry="26" fill="#1d1a18"/>
-    <circle cx="425" cy="392" r="6" fill="#fff"/><circle cx="608" cy="391" r="6" fill="#fff"/>
-    <ellipse cx="371" cy="451" rx="30" ry="19" fill="#f0909c"/><ellipse cx="647" cy="450" rx="30" ry="19" fill="#f0909c"/>
-    <path d="M482 532 Q511 566 540 532" fill="#7a2a1c" stroke="#3a2a22" stroke-width="6" stroke-linejoin="round"/>
+    <image href="${A}alma-arm-l.png" width="1024" height="1024"/>
+    <image href="${A}alma-arm-r.png" width="1024" height="1024"/>
+    <image href="${A}alma-body.png" width="1024" height="1024"/>
+    <image href="${A}alma-ear-l.png" width="1024" height="1024"/>
+    <image href="${A}alma-ear-r.png" width="1024" height="1024"/>
+    <ellipse cx="511" cy="463" rx="71" ry="68" fill="#f6eddb"/>
+    <ellipse cx="418" cy="402" rx="18" ry="26" fill="#2a1d1a"/><ellipse cx="601" cy="401" rx="18" ry="26" fill="#2a1d1a"/>
+    <circle cx="424" cy="392" r="6" fill="#fff"/><circle cx="607" cy="391" r="6" fill="#fff"/>
+    <ellipse cx="379" cy="453" rx="28" ry="17" fill="#ec8f96" opacity=".75"/><ellipse cx="639" cy="452" rx="28" ry="17" fill="#ec8f96" opacity=".75"/>
+    <path d="M488 431 Q488 423 511 423 Q534 423 534 431 Q532 442 511 452 Q490 442 488 431Z" fill="#4a2a1c"/>
+    <rect x="495" y="476" width="16" height="20" rx="4" fill="#fff" stroke="#3a2a22" stroke-width="3"/><rect x="511" y="476" width="16" height="20" rx="4" fill="#fff" stroke="#3a2a22" stroke-width="3"/>
+    <path d="M482 474 Q511 488 540 474" fill="none" stroke="#3a2a22" stroke-width="6" stroke-linecap="round"/>
   </g>`;
+
+// Gosedjuren v2 med nallens kodansikte (produktion/youtube/shorts/godnatt/nalle-v2.js, nalleAnsikte).
+function nalleAnsikte() {
+  const ogon = [[352, 246], [498, 246]], kinder = [[306, 304], [544, 304]], [nx, ny] = [425, 300], [mx, my] = [425, 338];
+  return `<ellipse cx="${nx}" cy="${ny + 14}" rx="70" ry="52" fill="#F1DFC1"/><ellipse cx="${nx}" cy="${ny}" rx="20" ry="14" fill="#3a1d12"/>`
+    + `<path d="M${nx} ${ny + 12} L${nx} ${ny + 26}" stroke="#3a2a22" stroke-width="5" stroke-linecap="round"/>`
+    + kinder.map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="28" ry="17" fill="#ec8f96" opacity=".8"/>`).join('')
+    + ogon.map(([x, y]) => `<g transform="translate(${x} ${y})"><ellipse rx="19" ry="26" fill="#140c08" stroke="#f3e6d6" stroke-width="3"/><circle cx="-6" cy="-10" r="7" fill="#fff"/></g>`).join('')
+    + `<path d="M${mx - 22} ${my - 6} Q${mx - 11} ${my + 6} ${mx} ${my - 4} Q${mx + 11} ${my + 6} ${mx + 22} ${my - 6}" fill="none" stroke="#3a2a22" stroke-width="5" stroke-linecap="round"/>`;
+}
+const R = '../../../assets/rekvisita/';
+// Nallen v2 (848 × 856): ansiktets mitt (425, 300).
+const nalle = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k}) translate(-425 -300)">
+  <image href="${R}nalle/cut/nalle-v2-ljus-tunn.png" width="848" height="856"/>${nalleAnsikte()}</g>`;
+// Leopardgosedjuret (676 × 867): nallens ansikte flyttat (-75, 40), mitt (350, 340).
+const leo = (x, y, k) => `<g transform="translate(${x} ${y}) rotate(7) scale(${k}) translate(-350 -340)">
+  <image href="${R}gosedjur-leopard/cut/gosedjur-leopard.png" width="676" height="867"/><g transform="translate(-75 40)">${nalleAnsikte()}</g></g>`;
 
 // Ubåten i egna koordinater, nosen åt höger, mitten i (0,0).
 const form = `
@@ -43,12 +64,17 @@ const ubat = (x, y, rot, under) => `
     <path d="M-280 -120 Q-120 -190 60 -175" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" opacity=".45"/>
     <ellipse cx="-55" cy="-275" rx="95" ry="16" fill="${T.mork}"/>
     <!-- lilla fönstret -->
-    <circle cx="-230" cy="-20" r="48" fill="${T.glas}" stroke="${T.gul}" stroke-width="16"/>
+    <circle cx="-215" cy="-15" r="98" fill="${T.gul}"/>
+    <clipPath id="litet"><circle cx="-215" cy="-15" r="80"/></clipPath>
+    <circle cx="-215" cy="-15" r="80" fill="${T.glas}"/>
+    <g clip-path="url(#litet)">${leo(-215, -10, .3)}
+      ${under ? `<circle cx="-215" cy="-15" r="80" fill="#6FA6E8" opacity=".18"/>` : ''}
+      <path d="M-268 -60 Q-248 -82 -220 -86" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".75"/></g>
     <!-- stora fönstret med grisen -->
     <circle cx="150" cy="-25" r="178" fill="${T.gul}"/>
     <clipPath id="fonster"><circle cx="150" cy="-25" r="152"/></clipPath>
     <circle cx="150" cy="-25" r="152" fill="${T.glas}"/>
-    <g clip-path="url(#fonster)">${gris(150, -10)}
+    <g clip-path="url(#fonster)">${alpacka(130, -10)}${nalle(240, 55, .2)}
       ${under ? `<circle cx="150" cy="-25" r="152" fill="#6FA6E8" opacity=".18"/>` : ''}
       <path d="M60 -130 Q100 -165 150 -170" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".75"/>
     </g>
@@ -84,16 +110,36 @@ if (V === 'ytan') {
     <g filter="url(#krita)">${ubat(860, 560, 0, false)}</g>
     ${vatten(560)}${bubblor([[290, 700, 18], [250, 640, 12], [320, 610, 9], [1330, 820, 14]])}`;
 } else {
-  const strale = (x, w) => `<path d="M${x} 0 L${x + w} 0 L${x + w * 2.4} 1080 L${x + w * 1.2} 1080 Z" fill="#fff" opacity=".09"/>`;
-  s += `<rect width="1920" height="1080" fill="url(#hav)" filter="url(#krita)"/>
-    ${strale(300, 90)}${strale(820, 60)}${strale(1350, 110)}
-    <path d="${vag(40, 18, 200)}" fill="none" stroke="#fff" stroke-width="6" opacity=".5"/>
-    <path d="M0 980 Q480 930 960 975 T1920 960 V1080 H0Z" fill="#F2C98B"/>
-    <g fill="none" stroke="#F47B5A" stroke-width="22" stroke-linecap="round">
-      <path d="M200 1000 q-30 -80 0 -150 q30 -70 0 -140"/><path d="M260 1000 q30 -60 0 -120"/>
-      <path d="M1650 990 q-30 -90 0 -170 q30 -60 0 -120"/><path d="M1720 990 q30 -60 0 -110"/></g>
-    <g filter="url(#krita)">${ubat(880, 520, -5, true)}</g>
-    ${bubblor([[330, 520, 22], [300, 440, 15], [350, 370, 11], [320, 300, 8], [1210, 300, 16], [1250, 230, 11]])}`;
+  // Tropiskt rev: klarare blått vatten, korall i korallrosa, orange, gult och lila. Turkost är bara ubåten och de tre sakerna.
+  const strale = (x, w) => `<path d="M${x} 0 L${x + w} 0 L${x + w * 2.4} 1080 L${x + w * 1.2} 1080 Z" fill="#fff" opacity=".13"/>`;
+  const korallgren = (x, y, f, k = 1) => `<g fill="none" stroke="${f}" stroke-width="${26 * k}" stroke-linecap="round" transform="translate(${x} ${y}) scale(${k})">
+    <path d="M0 0 V-150 M0 -80 Q-50 -100 -60 -170 M0 -110 Q50 -130 55 -200 M-60 -170 Q-80 -200 -70 -230 M55 -200 Q80 -220 75 -250"/></g>`;
+  const hjarnkorall = (x, y, r, f) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .7}" fill="${f}"/><path d="M${x - r * .6} ${y - r * .15} q${r * .3} -${r * .3} ${r * .6} 0 t${r * .6} 0" fill="none" stroke="#E0A93A" stroke-width="7" stroke-linecap="round"/>`;
+  const solfjader = (x, y, f) => `<path d="M${x} ${y} Q${x - 120} ${y - 120} ${x - 70} ${y - 250} Q${x} ${y - 290} ${x + 70} ${y - 250} Q${x + 120} ${y - 120} ${x} ${y} Z" fill="${f}" opacity=".9"/><path d="M${x} ${y} L${x - 50} ${y - 220} M${x} ${y} L${x} ${y - 260} M${x} ${y} L${x + 50} ${y - 220}" stroke="#8E52C8" stroke-width="6" fill="none"/>`;
+  const fisk = (x, y, f, k = 1, vand = 1) => `<g transform="translate(${x} ${y}) scale(${k * vand} ${k})"><path d="M-50 0 L-85 -28 L-85 28 Z" fill="${f}"/><ellipse cx="0" cy="0" rx="55" ry="34" fill="${f}"/><circle cx="28" cy="-8" r="7" fill="#1d1a18"/><circle cx="30" cy="-10" r="2.5" fill="#fff"/></g>`;
+  const T2 = '#33CBBC';
+  s += `<linearGradient id="trop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6BB4F5"/><stop offset=".6" stop-color="#3C7FDA"/><stop offset="1" stop-color="#2D63C2"/></linearGradient>
+    <rect width="1920" height="1080" fill="url(#trop)" filter="url(#krita)"/>
+    ${strale(200, 100)}${strale(700, 70)}${strale(1150, 120)}${strale(1600, 80)}
+    <path d="${vag(40, 18, 200)}" fill="none" stroke="#fff" stroke-width="6" opacity=".6"/>
+    <path d="M0 960 Q480 920 960 955 T1920 945 V1080 H0Z" fill="#F7DDA8" filter="url(#krita)"/>
+    <g filter="url(#krita)">
+      ${solfjader(120, 990, '#B98AE8')}${korallgren(300, 980, '#FF7F8A', 1.15)}${hjarnkorall(470, 975, 90, '#FFD45A')}
+      ${korallgren(1440, 975, '#FF9F43')}${solfjader(1600, 990, '#B98AE8')}${korallgren(1760, 985, '#FF7F8A', 1.3)}${hjarnkorall(1260, 985, 70, '#FFD45A')}
+      <g fill="none" stroke="#9BD34E" stroke-width="18" stroke-linecap="round"><path d="M650 1000 q-25 -70 0 -130 q25 -60 0 -120"/><path d="M1100 990 q25 -60 0 -120"/></g>
+      ${fisk(1560, 300, '#FFD23F', .7, -1)}${fisk(1780, 240, '#FFD23F', .55, -1)}${fisk(1500, 410, '#FF8A5B', .6, -1)}
+      ${fisk(260, 260, '#FF8A5B', .6)}
+    </g>
+    <!-- de tre turkosa sakerna -->
+    <g filter="url(#krita)">
+      <g transform="translate(1340 640)"><g fill="#fff">${fisk(0, 0, '#fff', 1.25, -1)}</g></g>
+      ${fisk(1340, 640, T2, 1.15, -1)}
+      <path transform="translate(560 905) rotate(-12)" d="M0 -70 L18 -22 L68 -20 L28 10 L42 60 L0 32 L-42 60 L-28 10 L-68 -20 L-18 -22 Z" fill="${T2}" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+      <g transform="translate(1680 450)" opacity=".85"><path d="M-70 0 Q-70 -80 0 -80 Q70 -80 70 0 Q35 15 0 0 Q-35 15 -70 0 Z" fill="${T2}" stroke="#fff" stroke-width="8"/>
+        <path d="M-45 8 q-12 50 6 100 M-15 10 q12 60 -6 130 M15 10 q-12 60 6 120 M45 8 q12 50 -6 95" fill="none" stroke="${T2}" stroke-width="9" stroke-linecap="round"/></g>
+    </g>
+    <g filter="url(#krita)">${ubat(820, 470, -4, true)}</g>
+    ${bubblor([[260, 470, 22], [235, 395, 15], [275, 330, 11], [250, 270, 8], [1150, 250, 16], [1185, 185, 11]])}`;
 }
 s += `<image href="../../../verktyg/papper-textur.png" width="1920" height="1080" preserveAspectRatio="xMidYMid slice" opacity=".1" style="mix-blend-mode:multiply"/>`;
 document.getElementById('s').innerHTML = s;
