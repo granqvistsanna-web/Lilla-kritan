@@ -2567,5 +2567,13 @@
   "file": "produktion/youtube/shorts/bla/bla-2-danspaus.mp4",
   "status": "granska",
   "name": "Short Blå sången: Danspaus"
+ },
+ "gissa-hallon": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-hallon-1202-1350.mp4",
+  "duration": 24.2,
+  "rendered": "2026-12-02 13:50",
+  "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/hallon/hallon-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa Hallon 16:9"
  }
 }
