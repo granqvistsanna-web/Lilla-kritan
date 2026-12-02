@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – morot</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../teckning.js';
+import bilder from '../bilder/nya-2026-12-02/konturer.js';
+import { visa } from '../bilder/nya-2026-12-02/bild.js';
+const { R, F, bild, kontur, fyll } = forbered('morot', 660, bilder);
+// Sannas befintliga stående morot. Blasten avslöjar motivet efter frågan.
+await visa({
+  rost: 3, svar: 'En morot!', saga: 'Moroten är orange.',
+  en: { svar: 'A carrot!', saga: 'The carrot is orange.', latText: 'Hop' },
+  lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'blast', bild, mjuk: true,
+  liv: { typ: 'skuttaut', hopp: 5, studs: 55, sek: 3.2 },
+  streck: [
+    kontur('kropp', 1.9),
+    fyll('orange', 'kropp', '#EE942F', 2.7),
+    ['tvarstreck', R.pa('M150 443 Q249 467 346 438 M275 414 Q321 415 366 401 M182 506 Q285 526 377 493 M152 546 Q202 562 253 552 M245 596 Q302 609 358 580 M179 659 Q251 678 331 649 M203 722 Q255 739 320 717 M215 783 Q256 803 303 786 M237 846 Q260 860 280 851'), '#C97726', 9, 0.9, 'kropp'],
+    kontur('blast', 1.2),
+    fyll('gron', 'blast', '#4E9B62', 1.6),
+    ['bladnerver', R.pa('M269 344 Q280 220 278 71 M264 340 Q212 217 151 130 M280 345 Q347 223 420 146 M205 248 Q141 222 80 220 M341 256 Q402 224 477 220'), '#327B4A', 8, 0.75, 'blast'],
+  ],
+}, bilder.morot);
+</script>

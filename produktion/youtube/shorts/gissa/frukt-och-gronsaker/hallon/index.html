@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – hallon</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../teckning.js';
+import bilder from '../bilder/nya-2026-12-02/konturer.js';
+import { visa } from '../bilder/nya-2026-12-02/bild.js';
+const { R, F, bild, kontur, fyll } = forbered('hallon', 620, bilder);
+// Två röda rundningar först; efter frågan binds de ihop till ett helt hallon.
+await visa({
+  rost: 1, svar: 'Ett hallon!', saga: 'Hallonet är rött.',
+  en: { svar: 'A raspberry!', saga: 'The raspberry is red.', latText: 'Hop' },
+  lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'kropp', bild, mjuk: true,
+  liv: { typ: 'skuttaut', hopp: 5, studs: 55, sek: 3.2 },
+  streck: [
+    ['bar1', R.pa('M365 251 C341 172 397 89 494 88 C578 88 630 142 615 214 C601 280 514 318 430 316 C399 308 376 281 365 251 Z'), F.svart, 13, 1.1],
+    ['rod1', R.pa(gissa.spiral(490, 201, 111)), '#E70D3A', 42, 0.85, 'bar1'],
+    ['bar2', R.pa('M620 213 C612 132 690 87 771 95 C854 103 884 180 856 245 C827 307 752 330 678 307 C644 290 623 254 620 213 Z'), F.svart, 13, 1.0],
+    ['rod2', R.pa(gissa.spiral(740, 209, 104)), '#E70D3A', 42, 0.85, 'bar2'],
+    kontur('kropp', 2.0),
+    fyll('rod', 'kropp', '#E70D3A', 2.6),
+    ['knolar', R.pa('M155 335 C247 267 337 293 363 386 C389 489 331 554 230 565 M384 351 C466 284 585 310 620 403 C652 501 604 565 508 585 M650 353 C736 286 844 318 870 410 C894 493 851 560 763 577 M895 372 C998 316 1090 364 1100 460 C1106 520 1072 558 1023 579 M183 609 C279 555 364 597 386 689 C411 780 356 831 294 850 M409 618 C505 558 604 614 628 713 C649 789 611 849 538 870 M653 626 C755 567 850 623 871 719 C890 803 838 859 760 873 M890 620 C991 583 1084 639 1081 732 C1080 790 1041 826 990 853 M293 864 C382 811 478 863 493 952 C504 1015 475 1050 435 1067 M522 883 C620 827 713 889 734 977 C748 1040 715 1084 655 1103 M763 884 C863 828 946 890 951 976 C954 1023 932 1057 894 1081'), '#A20B31', 11, 2.0, 'kropp'],
+  ],
+}, bilder.hallon);
+</script>

@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – gurka</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../teckning.js';
+import bilder from '../bilder/nya-2026-12-02/konturer.js';
+import { visa } from '../bilder/nya-2026-12-02/bild.js';
+const { R, F, bild, kontur, fyll } = forbered('gurka', 660, bilder);
+// Först den långa gröna formen; stjälkfästet och knottrorna kommer efter frågan.
+await visa({
+  rost: 4, svar: 'En gurka!', saga: 'Gurkan är grön.',
+  en: { svar: 'A cucumber!', saga: 'The cucumber is green.', latText: 'Hop' },
+  lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'stjalk', bild, mjuk: true,
+  liv: { typ: 'skuttaut', hopp: 5, studs: 55, sek: 3.2 },
+  streck: [
+    kontur('kropp', 2.2),
+    fyll('gron', 'kropp', '#479522', 3.2),
+    ['strak', R.pa('M595 204 C520 382 543 621 533 801 C529 946 545 1084 607 1156 M672 213 C645 392 645 615 655 807 C663 968 692 1102 697 1167'), '#78B72C', 11, 1.0, 'kropp'],
+    ['stjalk', R.pa('M603 123 Q602 92 623 67 Q642 52 647 65 Q650 78 629 104 L628 116'), '#537B1F', 12, 0.55],
+    ['knottror', R.pa('M510 287 Q526 275 531 290 M636 336 Q650 321 657 336 M494 447 Q509 433 517 449 M609 527 Q624 514 632 532 M674 665 Q691 651 698 667 M548 725 Q562 709 570 727 M666 826 Q680 810 688 831 M506 923 Q522 908 529 927 M662 1073 Q676 1057 684 1077'), '#245E1B', 13, 1.4, 'kropp'],
+  ],
+}, bilder.gurka);
+</script>

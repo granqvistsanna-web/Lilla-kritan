@@ -54,6 +54,25 @@ function streck(parent, d, farg, bredd) {   // som streck() i 006:s kritan-ritar
   return p;
 }
 
+// mjuk: ett streck med flera drag (M … M …) ritas ett drag i taget, och kritan glider i en låg båge mellan dragen.
+// (Med streck() ritas alla drag samtidigt, för streckningen börjar om i varje drag, medan kritan hoppar mellan dem.)
+function mjuktStreck(parent, d, farg, bredd) {
+  const G = el('g', {}, parent), delar = d.match(/M[^M]*/g).map(m => streck(G, m, farg, bredd));
+  let L = 0;
+  for (const [i, p] of delar.entries()) {
+    p.luft = i ? Math.hypot(p.spets(0)[0] - delar[i - 1].spets(1)[0], p.spets(0)[1] - delar[i - 1].spets(1)[1]) : 0;
+    p.fran = L += 0.6 * p.luft; L += p.L;
+  }
+  G.rita = k => delar.forEach(p => p.rita((k * L - p.fran) / p.L));
+  G.spets = k => {
+    const s = clamp(k) * L, i = Math.max(0, delar.findIndex(p => s <= p.fran + p.L + 1e-6)), p = delar[i];
+    if (s >= p.fran || !i) return p.spets((s - p.fran) / p.L);
+    const u = inUt(1 - (p.fran - s) / (0.6 * p.luft)), [x0, y0] = delar[i - 1].spets(1), [x1, y1] = p.spets(0);
+    return [lerp(x0, x1, u), lerp(y0, y1, u) - Math.min(30, 0.25 * p.luft) * Math.sin(Math.PI * u)];
+  };
+  return G;
+}
+
 const DEFS = `
   <filter id="vax" x="-15%" y="-15%" width="130%" height="130%">
     <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="2" seed="3" result="korn"/>
@@ -175,7 +194,10 @@ async function kor(g) {
     [`${rmapp}svar.m4a`, 1.1], [`${rmapp}saga.m4a`, 1.6], [HEJDA, 0]].map(a => langd(...a)));
   const T = {}, KAL = N ? await lucka.bygg(document.querySelector('svg'), N) : null;   // julkalendern ligger överst i bilden
   let t = KAL ? KAL.oppen + 0.2 : MIX ? MIX_RITA : Math.max(INTRO, T0 + dIntro + 0.4);   // ritandet börjar när introt är sagt (mix: direkt; kalendern: när luckan är öppen)
-  for (const s of S) { T[s[0]] = [t, t + s[4] * TEMPO]; t += s[4] * TEMPO + PAUS_MELLAN; }
+  // g.mjuk (frukt och grönsaker): glidningen mellan strecken tar tid efter avståndet, så att kritan aldrig rycker till nästa streck
+  const andar = g.mjuk && S.map(s => { const q = document.createElementNS(NS, 'path'); q.setAttribute('d', s[1]); return [0, q.getTotalLength()].map(l => q.getPointAtLength(l)); });
+  const lyft = i => !g.mjuk ? PAUS_MELLAN : i + 1 < S.length ? clamp(0.18 + Math.hypot(andar[i + 1][0].x - andar[i][1].x, andar[i + 1][0].y - andar[i][1].y) / 1500, 0.22, 0.5) : 0.2;
+  for (const [i, s] of S.entries()) { T[s[0]] = [t, t + s[4] * TEMPO]; t += s[4] * TEMPO + lyft(i); }
   T.hmm = T[S[Math.floor(S.length / 3)][0]][0];   // en tredjedel in i ritandet "tänker" berättaren
   T.fraga = Math.max(T[g.fragaFore][0] - 0.2, T.hmm + dHmm + 0.4);   // aldrig ovanpå hmm:et
   T.klar = T[sist][1];
@@ -205,7 +227,7 @@ async function kor(g) {
     klipp[id] = el('g', { 'clip-path': `url(#k-${id})` }, vax);
   }
   const drag = {};
-  for (const [id, d, farg, bredd, , k] of S) drag[id] = streck(k ? klipp[k] : vax, d, farg, bredd);
+  for (const [id, d, farg, bredd, , k] of S) drag[id] = (g.mjuk ? mjuktStreck : streck)(k ? klipp[k] : vax, d, farg, bredd);
   for (const id in klipp) vax.appendChild(drag[id]);   // konturerna överst
   // bilden teckningen blir på svaret: kropp och hjul, laddade innan render.mjs börjar
   const B = g.bild, bildG = B && el('g', { opacity: 0, transform: `translate(${B.x} ${B.y}) scale(${B.skala})` }, ritning);
@@ -222,6 +244,12 @@ async function kor(g) {
   }
   const ogon = (B?.oga ? Array.isArray(B.oga[0]) ? B.oga : [B.oga] : []).map(([cx, cy, r, fill = '#2B2523']) =>
     [r, el('ellipse', { cx, cy, rx: r, ry: r, fill }, bildG)]);
+  let skugga;   // mjuk: en svag skugga på papperet under saken, från svaret
+  if (g.mjuk) {
+    defs.insertAdjacentHTML('beforeend', '<radialGradient id="markskugga"><stop stop-color="#5B4A36" stop-opacity=".26"/><stop offset="1" stop-color="#5B4A36" stop-opacity="0"/></radialGradient>');
+    const rx = vax.getBBox().width * (g.skugga ?? 0.52);
+    skugga = el('ellipse', { rx, ry: rx * 0.16, fill: 'url(#markskugga)', opacity: 0 }); ritning.parentNode.before(skugga);
+  }
   const kantG = kant.lagg(ritning, { andel: 0.025 }), KANT = kantG.getAttribute('filter');   // ritat i kod; 0,025 (inte 0,01) så att kanten syns på det ljusa papperet i 9:16
   kritaG.innerHTML = `<g><use href="#krita-form" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>
     <g filter="url(#vax)"><use class="farg" href="#krita-form"/>
@@ -235,9 +263,10 @@ async function kor(g) {
     if (t < T[id0][0]) { const [x, y] = drag[id0].spets(0), t0 = KRITA_IN; return { p: [x, y - 10 * Math.sin(t * 4)], syns: t > t0 + 0.05, sk: pop((t - t0) / 0.5), farg: S[0][2] }; }   // väntar och gungar lätt under introt
     if (i >= 0) {
       const [id, , farg] = S[i], [a, b] = T[id];
-      if (t >= a) { const p = drag[id].spets(inUt(del([a, b], t))); return { p: [p[0], p[1] + Math.sin(t * 107) * 1.2], farg }; }
+      if (t >= a) { const p = drag[id].spets(inUt(del([a, b], t))); return { p: [p[0], p[1] + (g.mjuk ? 0 : Math.sin(t * 107) * 1.2)], farg }; }
       const q = drag[S[i - 1][0]].spets(1), r = drag[id].spets(0), k = inUt(del([T[S[i - 1][0]][1], a], t));   // lyfter till nästa streck
-      return { p: [lerp(q[0], r[0], k), lerp(q[1], r[1], k) - 50 * Math.sin(Math.PI * k)], farg };
+      const hojd = g.mjuk ? Math.min(110, 30 + 0.15 * Math.hypot(r[0] - q[0], r[1] - q[1])) : 50;
+      return { p: [lerp(q[0], r[0], k), lerp(q[1], r[1], k) - hojd * Math.sin(Math.PI * k)], farg: g.mjuk ? `color-mix(in srgb, ${kritfarg(farg)} ${(100 * k).toFixed(1)}%, ${kritfarg(S[i - 1][2])})` : farg };
     }
     // gissningspausen: kritan väntar uppe till höger och gungar lugnt, och efter svaret lyfter den ut (före livet)
     const slut = drag[sist].spets(1), k = inUt(del([T.klar, T.klar + 0.8], t)), u = g.bokstav ? 0 : inUt(del([T.saga + 0.3, T.lat], t)) ** 1.6;
@@ -267,6 +296,14 @@ async function kor(g) {
       const fas = tt * (L.takt ?? 2.4) * Math.PI, start = clamp(kg / 0.15);   // mjuk start
       return { dx: r * 950 * BRED * (kg < 0.2 ? kg * kg / 0.4 : kg - 0.1) / 0.9, dy: -(L.studs ?? 9) * Math.abs(Math.sin(fas)) * start,
         vrid: (L.vagga ?? 1.5) * Math.sin(fas) * start, ben: 12 * Math.sin(fas) * start };
+    }
+    // skuttaut: liv.hopp mjuka skutt ut ur bild; på marken hukar den (landning och ansats i ett), i luften flyger den i en båge
+    // och sträcker på sig lite. Den rör sig bara framåt i luften, så den glider aldrig på marken.
+    if (L.typ === 'skuttaut') {
+      const n = L.hopp ?? 5, h = k * n, i = Math.min(n - 1, Math.floor(h)), u = h - i, MARK = 0.32, v = clamp((u - MARK) / (1 - MARK)), hj = 4 * v * (1 - v);
+      const huk = u < MARK ? Math.sin(Math.PI * u / MARK) ** 2 : 0, ut = VW / 2 / (g.skala ?? 1.2) + 420;
+      return { dx: r * ut * (i + v) / n, dy: -(L.studs ?? 70) * hj, vrid: r * 4 * Math.sin(2 * Math.PI * v) * -1, ben: 0,
+        sx: 1 + 0.045 * huk - 0.025 * hj, sy: 1 - 0.06 * huk + 0.035 * hj };
     }
     // kor: kör iväg, långsamt först och sedan fortare, med små skumpningar; hjulen (liv.hjul) rullar med vägen
     if (L.typ === 'kor') {
@@ -413,8 +450,15 @@ async function kor(g) {
     // svaret: teckningen poppar och får den vita kanten; på lätet ett litet hopp, sedan blir den levande
     const p = t > T.svar ? 1 + 0.08 * Math.sin(Math.PI * clamp((t - T.svar) / 0.5)) : 1;
     const hopp = -28 * Math.sin(Math.PI * del([T.lat, T.lat + 0.45], t)), [mx, my] = g.mitt ?? [603, 950], L = liv(t);
+    // mjuk: teckningen vaggar svagt kring foten medan barnet gissar, och stilla igen till svaret
+    if (g.mjuk) L.vrid += 1.1 * Math.sin(2 * Math.PI * 0.45 * (t - T.tyst)) * clamp((t - T.tyst) / 0.6) * clamp((T.svar - t) / 0.6);
+    if (skugga) {
+      const luft = clamp(-(hopp + L.dy) / 110), s = 1 - 0.3 * luft;
+      skugga.setAttribute('transform', `translate(${mx + L.dx} ${my + 288}) scale(${s} ${s})`);
+      skugga.setAttribute('opacity', (inUt(del([T.svar + 0.2, T.svar + 0.7], t)) * (1 - 0.5 * luft)).toFixed(3));
+    }
     t >= T.svar ? kantG.setAttribute('filter', KANT) : kantG.removeAttribute('filter');
-    ritning.setAttribute('transform', `translate(${mx + L.dx} ${my + 290 + hopp + L.dy}) rotate(${L.vrid}) scale(${p * (L.skala ?? 1)}) translate(${-mx} ${-my - 290})`);
+    ritning.setAttribute('transform', `translate(${mx + L.dx} ${my + 290 + hopp + L.dy}) rotate(${L.vrid}) scale(${p * (L.skala ?? 1) * (L.sx ?? 1)} ${p * (L.skala ?? 1) * (L.sy ?? 1)}) translate(${-mx} ${-my - 290})`);
     KAL?.rita(t);
     if (g.bokstav) document.getElementById('marke').innerHTML = klistermarke(t, { x: LIGG ? 1720 : 210, y: LIGG ? 210 : 330, d: LIGG ? 230 : 260,
       t0: T.bokstav, t1: T.ut[1], bokstav: g.bokstav.tecken, tilt: -5, ritFran: 0.5, ritSek: RITB, ut: MK });
@@ -430,7 +474,8 @@ async function kor(g) {
     }
     if (B) {   // på svaret tonar teckningen över i bilden, mitt i poppen
       const b = del([T.svar, T.svar + 0.35], t);
-      vax.style.opacity = 1 - b; bildG.setAttribute('opacity', b);
+      // mjuk: bilden tonar in ovanpå den täckande teckningen, som sedan tonar bort under (annars syns papperet igenom mitt i)
+      vax.style.opacity = g.mjuk ? 1 - del([T.svar + 0.35, T.svar + 0.6], t) : 1 - b; bildG.setAttribute('opacity', b);
       for (const [i, [x, y], , im] of bildBen.flat()) im.setAttribute('transform', `rotate(${(i ? -L.ben : L.ben).toFixed(2)} ${x} ${y})`);
       const f = ((t - T.svar) % 3 + 3) % 3, slut = f > 1.2 && f < 1.35 ? Math.abs(Math.cos(Math.PI * (f - 1.2) / 0.15)) : 1;
       for (const [r, e] of ogon) e.setAttribute('ry', (r * Math.max(0.12, slut)).toFixed(1));   // blinkar var tredje sekund (0,15 s)
@@ -472,6 +517,8 @@ async function kor(g) {
     ...(g.bokstav ? [{ t: T.bokstav, fil: effekt('pop'), vol: 0.6 }, { t: T.bokSag, fil: g.bokstav.ljud, vol: 2.5, tal: g.bokstav.tecken }] : []),
     { t: T.lat, fil: effekt(g.lat), vol: 1.5, tal: g.latText },
     ...(FL ? [{ t: T.flagga[0], fil: effekt('pop'), vol: 0.6 }, { t: T.flagga[0] + 0.2, fil: effekt('sus'), vol: 0.8, fade: 0.6, langd: 2.8 }] : []),
+    ...(g.liv?.typ === 'skuttaut' ? Array.from({ length: (g.liv.hopp ?? 5) - 1 }, (_, i) => ({   // varje skutt, svagare ju längre bort
+      t: T.liv[0] + (i + 0.32) * (T.liv[1] - T.liv[0]) / (g.liv.hopp ?? 5), fil: effekt('hopp-mjuk'), vol: 0.9 - 0.12 * i })) : []),
     ...(g.liv?.ljud ? [{ t: T.liv[0] + (g.liv.pick ?? 0) * 0.6, fil: effekt(g.liv.ljud), loop: true, langd: T.liv[1] - T.liv[0] - (g.liv.pick ?? 0) * 0.6, vol: 1.5, fade: 0.6 }] : []),
     ...Array.from({ length: g.liv?.pick ?? 0 }, (_, i) => ({ t: T.liv[0] + i * 0.6 + 0.3, fil: effekt('pick'), vol: 1.5 })),   // näbben i marken
     ...BANA.filter(b => b.ljud).map(b => ({   // studsa: ljudet när skuttet landar; kor: i början, eller mitt på guppet; hall: när sanden börjar rinna

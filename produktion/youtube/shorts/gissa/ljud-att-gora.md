@@ -268,3 +268,16 @@ Sagoraderna varierar: smak, färg, en lekfull iakttagelse, en handling (som glas
 | `frukt-och-gronsaker/ananas` | `[happy] En ananas!` | `[warm] Ananasen är söt.` | `hopp-mjuk` / hoppar ut (`ga`) |
 
 Engelska (`en/svar.m4a`, `en/saga.m4a`): `A pear!` / `The pear is yummy.`, `A bell pepper!` / `The pepper is red.`, `A broccoli!` / `The broccoli looks like a tree.`, `A corn cob!` / `The corn cob hops.`, `A pineapple!` / `The pineapple is sweet.`
+
+## Hallon, kiwi, morot och gurka (2026-12-02)
+
+Fyra nya ritförhandsvisningar i `frukt-och-gronsaker/`. Bilder och animationer finns. Följande åtta nya repliker saknas; Malin, Eleven v3. Ordningen nedan är inspelningsordningen. Alla delade repliker, musik och `hopp-mjuk` återanvänds.
+
+1. `frukt-och-gronsaker/hallon/svar.m4a`: `[happy] Ett hallon!`
+2. `frukt-och-gronsaker/hallon/saga.m4a`: `[warm] Hallonet är rött.`
+3. `frukt-och-gronsaker/kiwi/svar.m4a`: `[happy] En kiwi!`
+4. `frukt-och-gronsaker/kiwi/saga.m4a`: `[warm] Kiwin är grön inuti.`
+5. `frukt-och-gronsaker/morot/svar.m4a`: `[happy] En morot!`
+6. `frukt-och-gronsaker/morot/saga.m4a`: `[warm] Moroten är orange.`
+7. `frukt-och-gronsaker/gurka/svar.m4a`: `[happy] En gurka!`
+8. `frukt-och-gronsaker/gurka/saga.m4a`: `[warm] Gurkan är grön.`
