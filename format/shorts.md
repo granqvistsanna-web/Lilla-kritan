@@ -105,6 +105,9 @@ En enda rörelse, som den riktiga saken gör. Samma regel som i avsnitten: urkli
 | broccoli | hoppar ut åt höger |
 | majskolv | hoppar ut åt höger |
 | ananas | skuttar ut åt höger |
+| hallon, kiwi, morot, gurka | skuttar ut åt höger |
+| apelsin | studsar och rullar ut åt höger |
+| banan, citron, vindruvor, ärtskida | skuttar ut åt höger |
 
 ## Godnattsagan
 

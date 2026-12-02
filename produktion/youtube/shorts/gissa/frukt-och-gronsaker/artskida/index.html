@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – ärtskida</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../teckning.js';
+import bilder from '../bilder/mat-a/konturer.js';
+import { visa } from '../bilder/nya-2026-12-02/bild.js';
+const { R, F, bild, kontur, fyll } = forbered('artskida', 360, bilder);
+// En lång grön båt (ett blad? en mun?); de tre runda ärtorna kommer efter frågan.
+const ring = ([x, y, r]) => { const k = r * 0.5523; return `M${x + r} ${y} C${x + r} ${y + k} ${x + k} ${y + r} ${x} ${y + r} C${x - k} ${y + r} ${x - r} ${y + k} ${x - r} ${y} C${x - r} ${y - k} ${x - k} ${y - r} ${x} ${y - r} C${x + k} ${y - r} ${x + r} ${y - k} ${x + r} ${y}`; };
+await visa({
+  rost: 4, svar: 'En ärtskida!', saga: 'Ärtorna ligger i rad.',
+  en: { svar: 'A pea pod!', saga: 'The peas sit in a row.', latText: 'Hop' },
+  lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'artor', bild, mjuk: true,
+  liv: { typ: 'skuttaut', hopp: 5, studs: 55, sek: 3.2 },
+  streck: [
+    kontur('skida', 2.0),
+    fyll('gron', 'skida', '#6FAE3A', 2.8),
+    ['ranka', R.pa('M178 468 C150 466 126 462 110 452 C98 442 104 426 118 430 C130 436 124 452 110 454'), '#4F8A2A', 10, 0.5],
+    ['artor', R.pa(bilder.artskida.artor.map(ring).join(' ')), '#3E7A22', 10, 1.4],
+    ['artfarg', R.pa(bilder.artskida.artor.map(([x, y, r]) => gissa.spiral(x, y, r - 10)).join(' ')), '#A6DE5C', 22, 1.0],
+  ],
+}, bilder.artskida);
+</script>

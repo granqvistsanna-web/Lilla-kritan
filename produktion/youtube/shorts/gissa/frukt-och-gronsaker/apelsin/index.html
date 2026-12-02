@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – apelsin</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../teckning.js';
+import bilder from '../bilder/mat-a/konturer.js';
+import { visa } from '../bilder/nya-2026-12-02/bild.js';
+const { R, F, bild, kontur, fyll } = forbered('apelsin', 600, bilder);
+// En rund orange boll först (en boll? en sol?); stjälken och bladet avslöjar den efter frågan. Sist rullar den ut, som äpplet.
+const prick = (x, y) => `M${x - 6} ${y} Q${x} ${y - 7} ${x + 6} ${y}`;
+await visa({
+  rost: 5, svar: 'En apelsin!', saga: 'Apelsinen är rund.',
+  en: { svar: 'An orange!', saga: 'The orange is round.', latText: 'Roll' },
+  lat: 'rull', latText: 'Rull', fragaFore: 'stjalk', bild, mjuk: true,
+  liv: { typ: 'studsa', mitt: R.P(363, 433), radie: 312 * R.f, ljud: 'rull', bana: [[0.7, 0, 'apple-studs', 60], [2.6, 1100, null, 0]] },
+  streck: [
+    kontur('kropp', 2.0),
+    fyll('orange', 'kropp', '#F2891C', 2.8),
+    ['prickar', R.pa([[160, 240], [205, 262], [180, 290], [560, 215], [600, 245], [120, 590], [170, 625], [560, 640], [610, 600], [640, 560]].map(([x, y]) => prick(x, y)).join(' ')), '#C9620E', 9, 0.8, 'kropp'],
+    ['stjalk', R.pa('M374 178 C372 160 369 146 366 132'), '#6B4A22', 20, 0.4],
+    kontur('blad', 0.9),
+    fyll('gron', 'blad', '#4E9B4C', 1.0),
+  ],
+}, bilder.apelsin);
+</script>

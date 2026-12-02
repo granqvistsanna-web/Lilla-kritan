@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – citron</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../teckning.js';
+import bilder from '../bilder/mat-a/konturer.js';
+import { visa } from '../bilder/nya-2026-12-02/bild.js';
+const { R, F, bild, kontur, fyll } = forbered('citron', 470, bilder);
+// En gul oval (ett ägg? en boll?); stjälken och bladet kommer efter frågan.
+const prick = (x, y) => `M${x - 5} ${y} Q${x} ${y - 6} ${x + 5} ${y}`;
+await visa({
+  rost: 2, svar: 'En citron!', saga: 'Citronen är sur.',
+  en: { svar: 'A lemon!', saga: 'The lemon is sour.', latText: 'Hop' },
+  lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'stjalk', bild, mjuk: true,
+  liv: { typ: 'skuttaut', hopp: 5, studs: 55, sek: 3.2 },
+  streck: [
+    kontur('kropp', 2.0),
+    fyll('gul', 'kropp', '#F7DC2E', 2.8),
+    ['prickar', R.pa([[170, 120], [205, 140], [185, 165], [140, 440], [175, 470], [215, 455], [600, 470], [640, 440]].map(([x, y]) => prick(x, y)).join(' ')), '#C9A915', 8, 0.7, 'kropp'],
+    ['stjalk', R.pa('M612 92 C613 72 612 56 608 40'), '#5B7A24', 14, 0.35],
+    kontur('blad', 0.8),
+    fyll('gron', 'blad', '#4E9B4C', 0.9),
+  ],
+}, bilder.citron);
+</script>

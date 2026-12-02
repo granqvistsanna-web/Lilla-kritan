@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – banan</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../teckning.js';
+import bilder from '../bilder/mat-a/konturer.js';
+import { visa } from '../bilder/nya-2026-12-02/bild.js';
+const { R, F, bild, kontur, fyll } = forbered('banan', 430, bilder);
+// En lång gul båge (en båt? en måne?); de bruna ändarna avslöjar bananen efter frågan.
+await visa({
+  rost: 1, svar: 'En banan!', saga: 'Bananen är gul.',
+  en: { svar: 'A banana!', saga: 'The banana is yellow.', latText: 'Hop' },
+  lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'toppar', bild, mjuk: true,
+  liv: { typ: 'skuttaut', hopp: 5, studs: 60, sek: 3.2 },
+  streck: [
+    kontur('kropp', 3.0),
+    fyll('gul', 'kropp', '#F6CB1F', 4.2),
+    ['toppar', R.pa('M205 236 C170 215 130 190 88 160 M1782 172 C1810 138 1845 108 1890 86'), '#7A4A1E', 42, 1.2],
+  ],
+}, bilder.banan);
+</script>
