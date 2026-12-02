@@ -65,7 +65,7 @@ Utsnitt: **H** helbild, **HB** halvbild, **N** närbild på ansiktet, **D** deta
 | # | Utsnitt och bild | Malin säger | Reaktion (uttryck, öron, svans) | Ljud |
 |---|---|---|---|---|
 | 01 | Papperet: kritan ritar trekantens kontur | Kritan ritar … *(paus)* Hm … vad ritar kritan? *(gisspaus 3 s)* Oj! En trekant! | – | `krita-ritar`, `skogsljud`, `glitter` |
-| 1 | **H.** Klossarna ligger på golvet: cirkeln vid fönstret, fyrkanten mitt på golvet och trekanten framför sängen. Korgen står full vid väggen. Leoparden går in från vänster (1,2 s), stannar och vinkar | Hej, leoparden! Hej, hej! | `glad`, öronen upp | `smasteg`, `spinn-gullig-1` |
+| 1 | **H.** Klossarna ligger på golvet: cirkeln vid fönstret, fyrkanten mitt på golvet och trekanten framför sängen. Korgen står full vid väggen. Leoparden går in från vänster (1,2 s), stannar och vinkar | Hej, leoparden! Hej, hej! | `glad`, öronen upp | `smasteg`, `spinn-gullig-1d` (hej) |
 | 1b | **N.** Leoparden tittar på klossarna, sedan på kameran | Har du lekt med klossarna? *(paus: leoparden svarar)* Ja, vad kul! | `nyfiken` i frågan, sedan `jatteglad`: svansen vippar | `spinn-gullig-7` i pausen, `spinn-gullig-2` efter *"vad kul"* |
 | 2 | **D** på golvet med klossarna, sedan **N** | Oj, oj, oj! Klossar överallt! | `fnissig`, ögonen kisar | `spinn-fniss-1` |
 | 3a–c | **D** på cirkeln, fyrkanten och trekanten, 0,8 s var, och varje kloss glimtar | En cirkel … en fyrkant … och en trekant! | – | `glimt` ×3 |
