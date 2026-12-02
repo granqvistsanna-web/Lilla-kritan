@@ -2695,5 +2695,13 @@
   "file": "produktion/youtube/shorts/gissa/frukost/mjolk/mjolk-liggande.mp4",
   "status": "granska",
   "name": "Gissa Mjölk 16:9"
+ },
+ "gissa-grot": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-grot-1202-1602.mp4",
+  "duration": 24.2,
+  "rendered": "2026-12-02 16:02",
+  "file": "produktion/youtube/shorts/gissa/frukost/grot/grot-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa Gröt 16:9"
  }
 }
