@@ -2591,5 +2591,13 @@
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/morot/morot-liggande.mp4",
   "status": "granska",
   "name": "Gissa Morot 16:9"
+ },
+ "gissa-gurka": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-gurka-1202-1350.mp4",
+  "duration": 22.3,
+  "rendered": "2026-12-02 13:50",
+  "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/gurka/gurka-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa Gurka 16:9"
  }
 }
