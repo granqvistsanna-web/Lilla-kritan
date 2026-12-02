@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – kanelbulle</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../../frukt-och-gronsaker/teckning.js';
+import bilder from '../bilder/konturer.js';
+import { visa } from '../../frukt-och-gronsaker/bilder/nya-2026-12-02/bild.js';
+const { R, F, bild, kontur, fyll } = forbered('kanelbulle', 560, bilder);
+// En rund brun bulle (en boll? en sten?); efter frågan snurrar kanelspiralen fram och pärlsockret strös på.
+const snurr = (cx, cy, rx, ry, varv = 2.6) => {
+  const p = [];
+  for (let i = 0; i <= 160; i++) { const t = i / 160, a = t * varv * 2 * Math.PI, r = 0.08 + 0.92 * t; p.push(`${(cx + Math.cos(a) * rx * r).toFixed(1)} ${(cy + Math.sin(a) * ry * r).toFixed(1)}`); }
+  return 'M' + p.join(' L');
+};
+const socker = [[300, 140], [470, 120], [560, 190], [520, 300], [360, 330], [250, 250], [420, 200], [610, 260], [200, 170], [450, 380]];
+await visa({
+  rost: 4, svar: 'En kanelbulle!', saga: 'Bullen är snurrig.',
+  en: { svar: 'A cinnamon bun!', saga: 'The bun is swirly.', latText: 'Hop' },
+  lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'snurr', bild, mjuk: true,
+  liv: { typ: 'skuttaut', hopp: 5, studs: 50, sek: 3.2 },
+  streck: [
+    kontur('kropp', 2.2),
+    fyll('brun', 'kropp', '#D39A4E', 3.0),
+    ['snurr', R.pa(snurr(405, 255, 290, 165)), '#7A4220', 16, 2.0, 'kropp'],
+    ['socker', R.pa(socker.map(([x, y]) => gissa.spiral(x, y, 9)).join(' ')), '#FFFFFF', 10, 1.0, 'kropp'],
+  ],
+}, bilder.kanelbulle);
+</script>

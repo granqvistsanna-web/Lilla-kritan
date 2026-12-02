@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – smörgås</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../../frukt-och-gronsaker/teckning.js';
+import bilder from '../bilder/konturer.js';
+import { visa } from '../../frukt-och-gronsaker/bilder/nya-2026-12-02/bild.js';
+const { R, F, bild, kontur, fyll } = forbered('smorgas', 600, bilder);
+// En ljus fyrkant med rundad topp (ett hus? ett moln?) och en brun kant; den gula smörklicken kommer efter frågan.
+await visa({
+  rost: 1, svar: 'En smörgås!', saga: 'Smörgåsen har smör.',
+  en: { svar: 'A sandwich!', saga: 'The sandwich has butter.', latText: 'Hop' },
+  lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'smor', bild, mjuk: true,
+  liv: { typ: 'skuttaut', hopp: 5, studs: 50, sek: 3.2 },
+  streck: [
+    kontur('skiva', 2.4),
+    fyll('ljus', 'skiva', '#F3DDB4', 3.0),
+    ['skorpa', R.pa(bilder.smorgas.delar.skiva.d), '#C07D3E', 30, 1.6, 'skiva'],
+    kontur('smor', 1.2, '#D9A520', 12),
+    fyll('gul', 'smor', '#F8CE3A', 1.4),
+  ],
+}, bilder.smorgas);
+</script>

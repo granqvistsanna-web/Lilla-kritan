@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – gröt</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../../frukt-och-gronsaker/teckning.js';
+import bilder from '../bilder/konturer.js';
+import { visa } from '../../frukt-och-gronsaker/bilder/nya-2026-12-02/bild.js';
+const { R, F, bild, kontur, fyll } = forbered("grot", 540, bilder);
+const vicka = (B, ids, [px, py], grad) => ({ bild: { x: bild.x, y: bild.y, skala: bild.skala, sving: [bild.fil, R.i1024(px, py)] }, liv: { typ: "gunga", del: ids, vridpunkt: R.P(px, py), grad, period: 1.4, sek: 3.6 } });
+// En blå skål först (en hatt? en båt?); efter frågan kommer gröten och skeden. Sist vickar skålen lite och tonar bort.
+const v = vicka(bilder.grot, ['skal', 'bla', 'grot', 'ljus', 'sked', 'tra'], [390, 712], 3);
+await visa({
+  rost: 3, svar: 'Gröt!', saga: 'Gröten är varm.',
+  en: { svar: 'Porridge!', saga: 'The porridge is warm.', latText: 'Yum' },
+  lat: 'mums', latText: 'Mums', fragaFore: 'grot', mjuk: true, ...v,
+  streck: [
+    kontur('skal', 2.2),
+    fyll('bla', 'skal', '#8EC0E2', 2.8),
+    kontur('grot', 1.4),
+    fyll('ljus', 'grot', '#F4EBD8', 1.8),
+    kontur('sked', 0.8),
+    fyll('tra', 'sked', '#C98A4B', 0.8),
+  ],
+}, bilder.grot);
+</script>

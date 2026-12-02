@@ -364,7 +364,8 @@ async function kor(g) {
     // gunga: gungar fram och tillbaka kring toppen (liv.vridpunkt), lugnar sig och står still; bara liv.del rör sig
     if (L.typ === 'gunga') {
       const tt = t - T.liv[0];
-      return { dx: 0, dy: 0, vrid: 0, ben: 0, sving: 16 * Math.sin(tt * 2 * Math.PI / 1.7) * (1 - k) * clamp(tt / 0.5) };
+      // grad/period: mindre och lugnare för saker som står på bordet (mjölkglaset vickar 4°)
+      return { dx: 0, dy: 0, vrid: 0, ben: 0, sving: (L.grad ?? 16) * Math.sin(tt * 2 * Math.PI / (L.period ?? 1.7)) * (1 - k) * clamp(tt / 0.5) };
     }
     // flyta: guppar på vågorna och glider efter liv.bana ([sekunder, dx], som kor); flyga: rullar fram, lyfter snett
     // uppåt med nosen lite upp och flyger ut åt höger (liv.sek)

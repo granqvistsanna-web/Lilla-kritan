@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – mjölk</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../../frukt-och-gronsaker/teckning.js';
+import bilder from '../bilder/konturer.js';
+import { visa } from '../../frukt-och-gronsaker/bilder/nya-2026-12-02/bild.js';
+const { R, F, bild, kontur, fyll } = forbered("mjolk", 640, bilder);
+const vicka = (B, ids, [px, py], grad) => ({ bild: { x: bild.x, y: bild.y, skala: bild.skala, sving: [bild.fil, R.i1024(px, py)] }, liv: { typ: "gunga", del: ids, vridpunkt: R.P(px, py), grad, period: 1.4, sek: 3.6 } });
+// Ett tomt glas först (vatten? saft?); efter frågan fylls det med vit mjölk. Sist vickar glaset lite och tonar bort.
+const v = vicka(bilder.mjolk, ['glas', 'blatt', 'mjolk', 'vit'], [333, 887], 4);
+await visa({
+  rost: 2, svar: 'Ett glas mjölk!', saga: 'Mjölken är vit.',
+  en: { svar: 'A glass of milk!', saga: 'The milk is white.', latText: 'Clink' },
+  lat: 'glas-klirr', latText: 'Klirr', fragaFore: 'mjolk', mjuk: true, ...v,
+  streck: [
+    kontur('glas', 2.2, '#7FA7C9', 14),
+    fyll('blatt', 'glas', '#DCE8F2', 2.4),
+    kontur('mjolk', 1.4, '#C9D6E2', 10),
+    fyll('vit', 'mjolk', '#FFFFFF', 2.6),
+  ],
+}, bilder.mjolk);
+</script>

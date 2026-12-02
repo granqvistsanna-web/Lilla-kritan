@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – ägg</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../../frukt-och-gronsaker/teckning.js';
+import bilder from '../bilder/konturer.js';
+import { visa } from '../../frukt-och-gronsaker/bilder/nya-2026-12-02/bild.js';
+const { R, F, bild, kontur, fyll } = forbered("agg", 640, bilder);
+const vicka = (B, ids, [px, py], grad) => ({ bild: { x: bild.x, y: bild.y, skala: bild.skala, sving: [bild.fil, R.i1024(px, py)] }, liv: { typ: "gunga", del: ids, vridpunkt: R.P(px, py), grad, period: 1.4, sek: 3.6 } });
+// En gul kopp på en fot först (en kopp? en blomkruka?); efter frågan sticker ägget upp. Sist vickar äggkoppen och tonar bort.
+const v = vicka(bilder.agg, ['kopp', 'gul', 'agg', 'ljus'], [512, 874], 6);
+await visa({
+  rost: 5, svar: 'Ett ägg!', saga: 'Ägget är vitt.',
+  en: { svar: 'An egg!', saga: 'The egg is white.', latText: 'Wobble' },
+  lat: 'hopp-mjuk', latText: 'Vick', fragaFore: 'agg', mjuk: true, ...v,
+  streck: [
+    kontur('kopp', 2.0),
+    fyll('gul', 'kopp', '#F6D45A', 2.6),
+    kontur('agg', 1.8),
+    fyll('ljus', 'agg', '#F7E7CF', 2.4),
+  ],
+}, bilder.agg);
+</script>
