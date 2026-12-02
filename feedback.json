@@ -15791,9 +15791,10 @@
   "sec": 140,
   "tags": [],
   "note": "improve frog rig for better jump animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1796046499078,
-  "render": "2026-11-30 14:46 (ljudmix justerad, cirka -15 LUFS)"
+  "render": "2026-11-30 14:46 (ljudmix justerad, cirka -15 LUFS)",
+  "fixedAt": 1796216385203
  },
  "r7brwjvozsmx3jj4eo": {
   "ep": "ABC-g3",
