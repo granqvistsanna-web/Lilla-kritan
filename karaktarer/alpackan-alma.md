@@ -29,3 +29,5 @@ Utkastet och redigeringarna: `assets/karaktarer/alpackan-alma/premium/prompter.m
 ```prompt
 Alma, a cute little alpaca for a toddler picture book in soft wax crayon: one soft rounded egg-shaped body with a fluffy, gently bumpy wool outline and a few light curly crayon squiggles, warm cream colour, a lighter cloud-like wool tuft on top of the head, two long upright ears with pink insides, a pale cream muzzle patch with a small dark-brown nose, a happy smile with two small white front teeth, soft pink cheeks, short fluffy arms and legs with light-brown hooves, a small fluffy tail, a thick clean white sticker border.
 ```
+
+**Öron och tänder (Sanna 2026-12-02, 070):** kortare öron, lite utåt (`premium/skript/alma_oron_kort.py`: skala 0,68 × 0,62 och ±14° kring vridpunkterna, vita kanten lagd tillbaka till full bredd; originalen i `premium/cut/v1/`). Små rundade tänder under leendet (`TANDPAR` i `uttryck.html`, 13 × 15 px, ljus kontur).

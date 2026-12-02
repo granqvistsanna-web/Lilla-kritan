@@ -41,7 +41,7 @@ const KAWAII = { ogon: [[400, 420], [621, 419]], skala: [1.4, 1.5], kinder: [[37
 const LINJE = '#2a1d1a', MUNLINJE = '#3a2a22', MUNFARG = '#7a2a1c', KIND = '#ec8f96';
 const NOS = 'M488 431 Q488 423 511 423 Q534 423 534 431 Q532 442 511 452 Q490 442 488 431Z';   // mörkbrun, mitt (511, 436), 46 × 29 px
 // Nosfläcken (ljus, ritad i kod och följer ansiktet) och de två framtänderna under leendet (syns när munnen är stängd).
-const NOSFLACK = { cx: 511, cy: 463, rx: 71, ry: 68, fill: '#f6eddb' }, TANDPAR = { x: 494, y: 476, b: 17, h: 21 };
+const NOSFLACK = { cx: 511, cy: 463, rx: 71, ry: 68, fill: '#f6eddb' }, TANDPAR = { x: 497, y: 477, b: 13, h: 15 };   // små rundade tänder (Sanna 2026-12-02: "teeth a bit cuter")
 
 // Alla uttryck har samma parametrar, så att de går att blanda. Det som inte anges är neutralt.
 // ogonS [sx, sy] ögonens storlek · titt [x, y] blickriktning · ogonY ögon och bryn upp (−) / ner (+)
@@ -183,7 +183,7 @@ function figur(x, y, skala) {                 // ett lamm med fötterna i (x, y)
       <path class="sov" d="M-19 -2 Q0 14 19 -2" fill="none" stroke="${LINJE}" stroke-width="6" stroke-linecap="round"/>
       <path class="bryn" d="M-16 3 Q0 -6 16 3" fill="none" stroke="${LINJE}" stroke-width="6" stroke-linecap="round"/>`).join('')}
     <g class="munnen"><path class="mun" fill="${MUNFARG}"/>
-    <g class="tandpar">${[0, 1].map(i => `<rect x="${TANDPAR.x + i * TANDPAR.b}" y="${TANDPAR.y}" width="${TANDPAR.b}" height="${TANDPAR.h}" rx="4" fill="#fff" stroke="${MUNLINJE}" stroke-width="3.5"/>`).join('')}</g>${tandmun(id, '#8e3440')}
+    <g class="tandpar">${[0, 1].map(i => `<path d="M${TANDPAR.x + i * (TANDPAR.b + 1)} ${TANDPAR.y} h${TANDPAR.b} v${TANDPAR.h - TANDPAR.b / 2} a${TANDPAR.b / 2} ${TANDPAR.b / 2} 0 0 1 ${-TANDPAR.b} 0 Z" fill="#fff" stroke="#c4ae95" stroke-width="2.5" stroke-linejoin="round"/>`).join('')}</g>${tandmun(id, '#8e3440')}
     <g fill="none" stroke="${MUNLINJE}" stroke-width="5" stroke-linecap="round"><path class="nos"/><path class="le"/></g>
     <path d="${NOS}" fill="#6b4640" stroke="#4e2f2a" stroke-width="2"/></g>
     </g></g>${borsteBild(BORSTE)}${del('leg-l')}${del('leg-r')}${del('arm-l', 'arm-l-fram')}${del('arm-r', 'arm-r-fram')}${del('arm-l', 'arm-l-klapp')}${del('arm-r', 'arm-r-klapp')}
