@@ -13,10 +13,12 @@
 | **Kritans två teckningar** | **snöflingan** på himlen (ny skarpare kontur: `snoflinga-kontur-skarp.json`) och **pannbandet** från 039 på snön bredvid kaninen (urklippet `pannband.png` finns, konturen görs med `verktyg/kontur.py` i grind 2) |
 | **I kod** | snöfallet som lägger sig **på** sidan, marken som blir vit, frosten på öronspetsarna och andedräkten (små vita moln), spåret efter snöbollen, snöbollen som rullar och växer, fåglarnas ögon, vingar och näbbar (`avsnitt/043-grisen-matar-faglarna/fagel.js`), skimret, bokens öppning och stängning |
 | **Musik** | ingen ny musik. `skog-lugn-1` (lugn skog, Sanna 30/11; förut `vinterljud-2`) lågt under hela scenen, utan fåglar kring gissningen i rad 18 |
-| **Kärna** | Boken öppnas och det är vinter, men snön saknas. Kritan ritar en snöflinga, och snön faller tills allt är vitt. Kaninen kommer upp i snön: *"Hej, kaninen!"* Kaninen vill leka i snön, men snön landar på öronen och de blir kalla. Kritan ritar ett pannband: *"Varsågod!"* – *"Tack, kritan!"* Öronen ploppar upp ur pannbandet, men bara ett först. Kaninen vill göra en snögubbe och rullar tre snöbollar: *"Rulla, rulla … snöboll!"* Snö från granen landar på huvudet. Det piper i trädet, och barnet säger fåglarna: en röd, en blå och en gul. Av de tre snöbollarna blir det en snögubbe. Hej då, och boken stängs. |
+| **Kärna** | Boken öppnas och det är vinter, men snön saknas. Kritan ritar en snöflinga, och snön faller tills allt är vitt. Kaninen kommer upp i snön: *"Hej, kaninen!"* Kaninen vill leka i snön, men snön landar på öronen och de blir kalla. Kritan ritar ett pannband: *"Varsågod!"* – *"Tack, kritan!"* Öronen ploppar upp ur pannbandet, men bara ett först. Kaninen vill göra en snögubbe och rullar tre snöbollar: *"Rulla, rulla … snöboll!"* Det piper i trädet, och barnet säger fåglarna: en röd, en blå och en gul. Av de tre snöbollarna blir det en snögubbe. Hej då, och boken stängs. |
 | **Samtal** | Malin frågar kaninen, kaninen svarar med pip i pausen, Malin reagerar kort som om hon förstått. Raderna markerade ✱ |
 | **Barnet** | gissar fyra gånger (snöflingan, pannbandet, vem som piper, vad snöbollarna blir), lär sig att snön är vit, kall och knarrar, kall och varm, stor/mellan/liten, räknar till tre och säger fåglarnas färger. Se *Gissa, lära, lugnt* |
 | **Favoriter** | 🐰 kanin · ❄️ snö · ☃️ snögubbe · 🐦 fåglar |
+
+**Sanna 2026-12-02:** rad 17 (snö från granen på huvudet) borttagen, kaninen går inte till granen. Efter *"En, två, tre"* går den några steg till bollarnas framsida, så att trädet är utanför närbilden i rad 18.
 
 ## Uppslaget
 
@@ -61,7 +63,6 @@ Alla rörelser börjar före Malins replik (0,4–0,8 s in eller när de har lan
 | Varm igen | frosten på spetsarna tonas bort, öronen reser sig, andedräkten stannar. Kaninen blundar glatt (raden ber om det) |
 | Rulla, rulla … snöboll | kaninen i riktningsposen (figuren speglas aldrig) med båda raka armarna framåt mot bollen. Bollen rullar framför kaninen (bollen roterar, den är rund) och växer, kaninen går bakom, ett mjukt spår syns i snön. **På "snöboll"** stannar bollen, `sno-duns` mjukt. Tre gånger: stor, mellan, liten, på rad mot granarna. `rull`, `knarr-sno` |
 | En, två, tre | varje boll studsar lite och glimtar på sitt räkneord, `glimt` |
-| Snö på huvudet | kaninen står vid granen. En snötuss glider av en gren och landar **ovanpå** huvudet mellan öronen, `sno-duns`. Kaninen tittar i kors upp mot den, skakar lugnt på huvudet (±4°), tussen faller ner bredvid på snön. Fniss |
 | Det piper | fåglarna har suttit i trädet hela tiden. Närbilden på kaninen visar inte trädet: det piper (`fagel-pip`), kaninens öron vänds lite mot ljudet, gisspaus 3 s med ett pip till. Sedan glider kameran lugnt till trädet, där näbbarna öppnas |
 | Fåglarna sägs | närbild på trädet. Varje fågel lyfter vingen, piper, studsar och glimtar **på sitt färgord** (röd, blå, gul) |
 | Fåglarna säger hej | kaninen skuttar lugnt till trädet, tittar upp, vinkar. Fåglarna piper i tur och ordning |
@@ -69,7 +70,7 @@ Alla rörelser börjar före Malins replik (0,4–0,8 s in eller när de har lan
 | Hej då | en kort bild per sak: kaninen vinkar (närmare vy, armen högre, tydligt vift), snöflingan på himlen glimtar, fåglarna lyfter vingarna, snögubben studsar lite. Varje sak glimtar på sitt ord |
 | Boken stängs | kameran glider ut. Korten fälls ner framifrån (kaninen först), pärmen slås igen, snöflingan syns. `prassel-tyg`, `landa-mjuk` |
 
-**Inget går genom något:** snöflingorna landar **på** sidan, marken, kortens överkanter och öronen, och försvinner in i snötäcket, aldrig genom papperet. Pannbandet ligger framför öronens rötter, öronen står fria ovanför (lager, inget klipp genom kroppen). Snöbollen rullar **på** snön, inte i den. Snötussen landar ovanpå mössan och faller ner bredvid kaninen. Fåglarna sitter **på** grenarna. Korten fälls ner åt samma håll, pärmen slås igen först när allt ligger platt. Täta bilder (6 per sekund) i QA runt raderna 01b, 05–05b (snön lägger sig), 06, 07 (flingorna på öronen), 09, 11–12b (pannbandet och öronen), 15–15c (bollarna), 17 (snötussen), 18–19 (kameran till trädet), 20, 22 och 26.
+**Inget går genom något:** snöflingorna landar **på** sidan, marken, kortens överkanter och öronen, och försvinner in i snötäcket, aldrig genom papperet. Pannbandet ligger framför öronens rötter, öronen står fria ovanför (lager, inget klipp genom kroppen). Snöbollen rullar **på** snön, inte i den. Fåglarna sitter **på** grenarna. Korten fälls ner åt samma håll, pärmen slås igen först när allt ligger platt. Täta bilder (6 per sekund) i QA runt raderna 01b, 05–05b (snön lägger sig), 06, 07 (flingorna på öronen), 09, 11–12b (pannbandet och öronen), 15–15c (bollarna), 18–19 (kameran till trädet), 20, 22 och 26.
 
 ## Gissa, lära, lugnt (Sanna 2026-11-27)
 
@@ -131,8 +132,7 @@ Lilla Kritans logotyp 1 s, sedan skrivbordet med den stängda blå boken. Inget 
 | 15c | Samma, en liten boll bredvid | Rulla, rulla … snöboll! | `rull`, `sno-duns`, `jippi` |
 | 16 | Halvbild, de tre bollarna på rad. Varje boll glimtar **på sitt storleksord** | En stor, en mellan och en liten. | `glimt` per boll |
 | 16b | Samma. Varje boll studsar lite **på sitt räkneord** | En, två, tre snöbollar. | `glimt` per boll |
-| 17 | Närbild vid granen: en snötuss glider av grenen och landar på huvudet. Kaninen tittar i kors upp, skakar lugnt på huvudet, tussen faller | Hoppsan! Snö på huvudet. | `sno-duns`, fniss |
-| 18 | **Gissa 3.** Samma närbild på kaninen, trädet är utanför bilden. Det piper två gånger, kaninen lyssnar med öronen. Gisspaus 3 s, ett pip till mitt i | Vem är det som piper? *(gisspaus 3 s)* | `fagel-pip` ×3, frågande pip |
+| 18 | **Gissa 3.** Närbild på kaninen framför snöbollarna (den har gått några steg dit efter räkningen), trädet är utanför bilden. Det piper två gånger, kaninen lyssnar med öronen. Gisspaus 3 s, ett pip till mitt i | Vem är det som piper? *(gisspaus 3 s)* | `fagel-pip` ×3, frågande pip |
 | 19 | Kameran glider till trädet: fåglarna sitter där de suttit hela tiden och lyfter vingarna | Det är fåglarna! De sitter i trädet. | `glimt`, förtjust pip |
 | 19b | Närbild på trädet. Varje fågel piper, studsar och glimtar på sitt färgord, en i taget med luft emellan | En röd fågel. En blå fågel. Och en gul fågel. | `fagel-pip` + `glimt` per fågel |
 | 20 | Halvbild: kaninen skuttar lugnt till trädet och vinkar upp mot fåglarna, de piper i tur och ordning | Fåglarna säger hej till dig, kaninen. | `knarr-sno`, `fagel-pip` ×3, pip hej |
@@ -185,7 +185,7 @@ Malin – Professional Swedish Narration, Eleven v3, stability 0,5, similarity 0
 [playfully] Rulla, rulla … snöboll!
 [warmly] En stor, en mellan och en liten.
 [warmly] En, två, tre snöbollar.
-[chuckles] Hoppsan! Snö på huvudet.
+~~[chuckles] Hoppsan! Snö på huvudet.~~ (borttagen 2026-12-02, rad 17 finns inte längre)
 [curious] Vem är det som piper?
 [happy] Det är fåglarna! De sitter i trädet.
 [warmly] En röd fågel.

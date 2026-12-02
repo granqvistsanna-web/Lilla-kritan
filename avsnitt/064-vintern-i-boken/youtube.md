@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 064 Vintern i boken
 
-Kanal: **lilla kritan**. Fil: `film/avsnitt-064.mp4` (5:25, scenen och prenumerera-kortet sist, ingen logga sedan 28/11). Undertexter: `film/avsnitt-064.sv.srt` (Malins exakta repliker, tider från scenens radtider (ingen logga), stickprov med whisper på den färdiga filmen). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans boks mall, utan längd; `miniatyr-strimma.png` är den gamla). Ställ in **Ja, det är gjort för barn**.
+Kanal: **lilla kritan**. Fil: `film/avsnitt-064.mp4` (5:24, scenen och prenumerera-kortet sist, ingen logga sedan 28/11). Undertexter: `film/avsnitt-064.sv.srt` (Malins exakta repliker, tider från scenens radtider (ingen logga), stickprov med whisper på den färdiga filmen). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans boks mall, utan längd; `miniatyr-strimma.png` är den gamla). Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång, berättad i den uppfällbara boken (Kritans bok, som 062 och 063): Malin berättar och kaninen svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
@@ -31,14 +31,14 @@ En bilderbok i vaxkrita för de minsta, ungefär 1–3 år. Berättaren pratar m
 1:46 Ska du göra en snögubbe?
 1:58 Rulla, rulla … snöboll!
 2:13 En, två, tre snöbollar
-2:25 Snö på huvudet – vem piper?
-2:37 Det är fåglarna – röd, blå, gul
-2:56 Ja, en snögubbe!
-3:15 Två ögon och två armar
-3:58 Kritan ritar en morot till näsa
-4:27 En röd halsduk – vad fin snögubben blev!
-4:46 Oj! Snögubben blinkar!
-4:56 Hej då! Vi ses snart!
+2:21 Vem är det som piper?
+2:27 Det är fåglarna – röd, blå, gul
+2:45 Ja, en snögubbe!
+3:04 Två ögon och två armar
+3:47 Kritan ritar en morot till näsa
+4:16 En röd halsduk – vad fin snögubben blev!
+4:35 Oj! Snögubben blinkar!
+4:45 Hej då! Vi ses snart!
 
 Lilla Kritan är tecknade sånger och berättelser i vaxkrita för små barn: en sak i taget och mycket upprepning.
 

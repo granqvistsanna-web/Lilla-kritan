@@ -192,8 +192,6 @@ function del(map, w, [x, y, z], pop, o = {}) { const h = w * map.image.height / 
   const m = new THREE.Mesh(g, mat(map, { alphaTest: 0.5, side: THREE.DoubleSide })); m.position.set(x, y, z); if (o.rz) m.rotation.z = o.rz; if (o.sx) m.scale.x = o.sx;
   GUBB.add(m); GDEL.push({ m, pop, sx: o.sx ?? 1, vira: o.vira, satt: o.satt, arm: o.arm, rz: o.rz ?? 0 }); return m; }
 const HUVUD = 0.15 * 0.8 + 0.115 * 0.8 + 0.085 / 2, MITT = 0.15 * 0.8 + 0.115 / 2, KH = 0.085 / 456, KM = 0.115 / 582;   // bollarnas mitt; snogubbe.png:s px → världen
-const TUSSEN = kort(TUSS, 0.043, 0, 0, { flik: false });
-Object.assign(TUSSEN.m.material, { emissiveMap: TUSS, emissive: new THREE.Color(0.32, 0.32, 0.34) });   // vitare snö, inte en grå mössa
 // spåren: fotspåren (rad 06 och 06c, byggs efter gångarna) och bollarnas rullspår (rad 15–15c), ljusblå i snön
 // fotspåret (Sanna 30/11 "improve footsteps"): en tydlig kaninfot i snön: lång trampdyna och tre tår, mjuk snövall runt om och skugga i överkanten
 const SPAR_TEX = (() => { const c = duk(192, 256), x = c.getContext('2d'), F = [[96, 150, 44, 78], [56, 48, 20, 24], [96, 34, 21, 26], [136, 48, 20, 24]];
@@ -202,7 +200,7 @@ const SPAR_TEX = (() => { const c = duk(192, 256), x = c.getContext('2d'), F = [
   x.filter = 'none'; return tex(c); })();
 const sparMat = () => new THREE.MeshBasicMaterial({ map: SPAR_TEX, transparent: true, depthWrite: false, opacity: 0 });
 const PLATS = { in: [0.8, 0.2], mitt: [-0.08, 0.2], steg: [0.06, 0.24], bollar: [0.18, 0.26], gran: [-0.58, -0.03], trad: [0.16, 0.1], 'vid-bollar': [0.17, 0.3], 'mot-trad': [-0.2, 0.1], 'vid-gubbe': [-0.04, 0.3],
-  stenar: [0.52, 0.36], 'gubbe-h': [-0.16, 0.31], 'gubbe-v': [-0.56, 0.31] };   // 28/11: stenarna ligger till vänster om stenar-platsen, pinnarna på båda sidor om gubbe-v (vid granarna)
+  stenar: [0.52, 0.36], titta: [-0.32, 0.42], 'gubbe-h': [-0.16, 0.31], 'gubbe-v': [-0.56, 0.31] };   // 28/11: stenarna ligger till vänster om stenar-platsen, pinnarna på båda sidor om gubbe-v (vid granarna)
 // QA 29/11: snögubben står på x −0,36 (BOLLPOS). gubbe-h och gubbe-v ligger på var sin sida om den, inte framför den, så att barnet ser
 // när delarna sätts dit och ingen pinne flyger genom kaninen. gran: lite åt vänster och bakåt, så att den stora bollen inte står framför kaninen.
 // spåret: mjuka kanter och tonade ändar (förut en skarp rektangel)
@@ -219,13 +217,6 @@ const FLINGA_TEX = (() => { const c = duk(64, 64), x = c.getContext('2d'), g = x
 let fro = 11; const sl = () => (fro = (fro * 9301 + 49297) % 233280) / 233280;
 const SNOFALL = Array.from({ length: 150 }, () => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: FLINGA_TEX, depthWrite: false, transparent: true }));
   m.userData = { x: -1.1 + 2.2 * sl(), z: -0.45 + 0.95 * sl(), fas: sl(), fart: 0.07 + 0.05 * sl(), s: 0.008 + 0.01 * sl(), v: sl() * 6 }; m.visible = false; scen.add(m); return m; });
-// vinden (063): öppna krumelurer i vit krita, blåser förbi granen i rad 17
-const VIND = (() => { const c = duk(2048, 700), x = c.getContext('2d'); x.strokeStyle = '#FFFFFF'; x.lineCap = 'round'; x.lineWidth = 16;
-  for (const [cx, cy, s] of [[300, 220, 1], [900, 420, 0.8], [1450, 180, 1.1], [1800, 480, 0.7]]) {
-    x.beginPath(); x.moveTo(cx - 220 * s, cy + 30 * s); x.bezierCurveTo(cx - 80 * s, cy - 40 * s, cx + 60 * s, cy + 40 * s, cx + 120 * s, cy);
-    x.arc(cx + 120 * s, cy - 40 * s, 40 * s, Math.PI / 2, -Math.PI, true); x.stroke(); }
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.27), new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, opacity: 0, depthWrite: false })); m.visible = false; scen.add(m); return m; })();
-const PULVER = Array.from({ length: 8 }, () => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: FLINGA_TEX, depthWrite: false, transparent: true })); m.visible = false; scen.add(m); return m; });   // snöpulver som följer tussen ner
 // skenet bakom en sak som nämns (Sanna 30/11 "popping and shining" i stället för gnistor framför den): varm rund glöd med mjuka strålar, alltid bakom saken
 const SKEN_TEX = (() => { const c = duk(256, 256), x = c.getContext('2d'), g = x.createRadialGradient(128, 128, 20, 128, 128, 126);
   g.addColorStop(0, 'rgba(255,222,120,1)'); g.addColorStop(0.45, 'rgba(255,228,140,0.75)'); g.addColorStop(1, 'rgba(255,236,170,0)'); x.fillStyle = g;
@@ -301,7 +292,6 @@ MUN.forEach((M, i) => del(STEN[i % 2], MUN_W, [M.x, M.y, 0.0122], M.f[1], { satt
 del(NASA, NASA_W, [0.004, NASA_Y, 0.0135], POP.morot, { ox: 0.03, satt: true });   // roten (där blasten satt) in i snön, spetsen pekar mot kaninen
 ARMAR.forEach(([x, y, rz, sx], i) => del(KVIST, 0.085, [x, y, 0.0012], FLYG.arm[i][1], { ox: 0.03, oy: 0.55, rz, sx, satt: true, arm: i }));
 const HALS = [3 * KM, HUVUD - 0.085 / 2 + 0.003 - 0.5 * 305 * KM, 0.014]; del(HALSDUK, 580 * KM, HALS, POP.halsduk, { satt: true });
-const TU = { a: S('17') + 0.3, glid: S('17') + 1.2, land: S('17') + 2.1, skak: MAL('17', 29) + LN(29) + 0.5, ner: MAL('17', 29) + LN(29) + 1.3 };
 const VINK = (id, n, d = 1.8) => [MAL(id, n) + 0.3, d];
 
 // ---- kaninens platser och rörelser ----
@@ -312,11 +302,10 @@ const GA = [   // går lugnt: [start, slut, från, till, skutt]
   [S('14') + 0.1, S('14') + 0.85, PLATS.steg, PLATS.bollar, false],   // börjar arbeta med snön före Malins fråga (30/11)
   // Sanna 30/11 "bunny more active": kaninen knuffar bollen hela vägen (i samma takt som den rullar) och går tillbaka efter nästa
   ...ROLL.flatMap(Q => { const e = [BOLLPOS[Q.i][0] + BOLLPOS[Q.i][2] * GS / 2 + 0.1, PLATS.bollar[1]]; return [[Q.a, Q.b, PLATS.bollar, e, false], [Q.b + 1.25, Q.b + 2.65, e, PLATS.bollar, false]]; }),
-  // Går synligt runt snöbollarna på deras framsida till granen, i stället för att byta plats på klippet (Sanna 30/11, 2:19).
-  [S('17') - 4.8, S('17') - 4.3, PLATS.bollar, [0.22, 0.43], false],
-  [S('17') - 4.3, S('17') - 1.1, [0.22, 0.43], [-0.58, 0.43], false],
-  [S('17') - 1.1, S('17') - 0.1, [-0.58, 0.43], PLATS.gran, false],
-  [S('19b') + 0.5, S('19b') + 1.0, PLATS.gran, PLATS['mot-trad'], false],   // utanför bild (trädet i närbild)
+  // Sanna 2/12: ingen gång till granen och ingen snö på huvudet (rad 17 borttagen). Efter räkningen går kaninen några steg till bollarnas
+  // framsida (titta), så att trädet och fåglarna är utanför närbilden i rad 18 (gissningen)
+  [MAL('16b', 28) + LN(28) + 0.3, S('18') - 0.15, PLATS.bollar, PLATS.titta, false],
+  [S('19b') + 0.5, S('19b') + 1.0, PLATS.titta, PLATS['mot-trad'], false],   // utanför bild (trädet i närbild)   // utanför bild (trädet i närbild)
   [S('20') + 0.35, S('20') + 1.4, PLATS['mot-trad'], PLATS.trad, true],   // QA 29/11: tittar på trädet och hukar först (0–0,35)
   [S('21') - 0.002, S('21'), PLATS.trad, PLATS['vid-bollar'], false],   // på klippet (förut syntes den glida i trädets vy)
   ...STAPEL.slice(1).flatMap((H, i) => [[H.gar[0], H.gar[1], i ? PLATS['gubbe-h'] : PLATS['vid-bollar'], H.plats, false], [H.bar[0], H.bar[1], H.plats, PLATS['gubbe-h'], false]]),   // rad 22: hämtar och bär bollarna
@@ -366,7 +355,7 @@ for (const [a, b, f, g, sk] of GA) { if (sk || b - a < 1 || a > S('23') || ROLL.
 const plopp = (t, a) => t < a ? -14 : t < a + 0.25 ? lerp(-14, 5, mjuk((t - a) / 0.25)) : 5 * Math.exp(-(t - a - 0.25) * 7) * Math.cos((t - a - 0.25) * 14);
 const REAKTION = { '22b': 'nyfiken', '22c': 'jatteglad', '22d': 'kawaii', '22e': 'ivrig', '22f': 'jatteglad', '22g': 'nyfiken', '22h': 'forvanad', '22i': 'kawaii', '22j': 'skrattar', '22k0': 'ivrig', '22k': 'kawaii', '22l': 'jatteglad', '22m': 'skrattar', '06': 'jatteglad', '06b': 'kawaii', '06c': 'glad', '07b': 'nyfiken', '09': 'kawaii', '10': 'jatteglad', '11': 'forvanad',
   '12b': 'skrattar', '13': 'kawaii', '14': 'jatteglad', '15': 'ivrig', '15b': 'jatteglad', '15c': 'skrattar', '16': 'kawaii', '16b': 'jatteglad',
-  '17': 'fnissig', '18': 'nyfiken', '20': 'jatteglad', '21': 'nyfiken', '22': 'skrattar', '23': 'jatteglad', '23b': 'kawaii', '23c': 'jatteglad' };
+  '18': 'nyfiken', '20': 'jatteglad', '21': 'nyfiken', '22': 'skrattar', '23': 'jatteglad', '23b': 'kawaii', '23c': 'jatteglad' };
 function kaninen(t) {
   const r = rad(t), tl = t - r.s, id = r.id, B = n => L.blanda('neutral', n, 1);
   let f = B('glad'), p = { ...L.POSE0, armar: [0, 0], fram: [0, 0] };
@@ -390,7 +379,7 @@ function kaninen(t) {
       p.upp = Math.max(0.4 * mjuk(u), 0.25 * se) * (1 - mjuk((t - PB_PA - 0.2) / 0.4)); p.strack = (p.strack || 0) + 0.02 * se * (1 - mjuk(u)); f = L.blanda(f, 'forvanad', mjuk((t - PB_PA + 0.1) / 0.3)); break; }
     case '12': { f = L.blanda(B('forvanad'), { ...B('nyfiken'), titt: [-12, -14] }, mjuk((t - PLOPP[0] - 0.1) / 0.4)); p.luta = 4 * mjuk((t - PLOPP[0] - 0.2) / 0.5); p.upp = 0.35 * mjuk((t - PLOPP[0] - 0.1) / 0.4); break; }
     case '12b': f = L.blanda({ ...B('nyfiken'), titt: [-12, -14] }, 'fnissig', mjuk((t - PLOPP[1] - 0.2) / 0.3)); p.upp = 0.35 * (1 - mjuk((t - PLOPP[1]) / 0.4)); break;
-    case '13': { const k = bump(SVAR('13', 22) - 0.1, MAL('13', 23) + 0.3, t, 0.4); f = L.blanda(f, { ...B('glad'), glad: [1, 1], streck: 0 }, k); p.luta = (p.luta || 0) + 3 * k;
+    case '13': { const k = bump(SVAR('13', 22) - 0.1, MAL('13', 23) + 0.3, t, 0.4); f = L.blanda(f, { ...B('glad'), glad: [1, 1] }, k);   // streck kvar: munnen syns (Sanna 2/12) p.luta = (p.luta || 0) + 3 * k;
       p.oron = [-8 * mjuk((t - S('13') - 0.3) / 0.8), -8 * mjuk((t - S('13') - 0.3) / 0.8)]; break; }
     case '14': { const k = bump(SNO_BOJ, SNO_BOJ + PLOCK, t, 0.15);
       f = { ...B('nyfiken'), titt: [-12, 8] };
@@ -401,11 +390,6 @@ function kaninen(t) {
       p = L.blandaPose(p, 'vanster', k); p.armar = [p.armar[0] + 18 * k, p.armar[1] + 18 * k]; p.luta = (p.luta || 0) - 3 * k; f = { ...B('glad'), titt: [-14, 6] };
       f = L.blanda(f, 'jatteglad', bump(R0.b, R0.b + 1.2, t)); break; }
     case '16': case '16b': f = { ...B('glad'), titt: [-14, 6] }; p.rikt = -0.4; break;
-    case '17': { const land = mjuk((t - TU.land) / 0.2), sk = TU.skak;
-      f = L.blanda(B('glad'), { ...B('forvanad'), titt: [0, -16] }, land * (1 - mjuk((t - sk - 0.2) / 0.3))); p.upp = 0.4 * land * (1 - mjuk((t - sk) / 0.3));
-      if (t > TU.land + 0.45 && t < TU.land + 0.6) f = { ...f, sov: 1 };   // chock och paus (QA 29/11): stora ögon och en blink i den tysta pausen
-      if (t > sk && t < sk + 1.2) [f, p] = L.skakaHuvud(f, p, t - sk, 1.2, 1.0);
-      f = L.blanda(f, 'fnissig', mjuk((t - sk - 1.0) / 0.3)); break; }
     // 19: lyssnarposen från 18 tonar ut medan kameran glider till trädet
     case '18': case '19': { const k = id === '18' ? mjuk((tl - 0.1) / 0.25) : 1 - mjuk(tl / 0.5);
       // Sanna 30/11, 2:27: kaninen blir tydligt överraskad av pipen och behåller minen under gisspausen.
@@ -467,7 +451,7 @@ function kaninen(t) {
   // snöbollarna: tar sats före varje rullning (hukar, armarna bakåt), sedan knuffen (riktningsposen i case '15')
   for (const R of ROLL) { const s = bump(R.a - 0.45, R.a + 0.05, t, 0.15); if (s > 0) { p = L.blandaPose(p, 'huka', 0.7 * s); p.armar = [p.armar[0] - 12 * s, p.armar[1] - 12 * s]; } }
   // reaktionsslaget tonar ut 0,35 s in i nästa rad (förut slutade det tvärt på radgränsen, och det syntes där kameran glider i stället för att klippa)
-  const reak = (rr, x) => { const RE = rr.id === '16b' && t > S('17') - 4.8 ? null : REAKTION[rr.id], k = RE ? bump(rr.d - GLES - 0.15, rr.d + 0.35, x, 0.3) : 0; if (k > 0) { f = L.blanda(f, RE, 0.9 * k); p.luta = (p.luta || 0) + (RAD.indexOf(rr) % 2 ? 2.5 : -2.5) * k; } };
+  const reak = (rr, x) => { const RE = REAKTION[rr.id], k = RE ? bump(rr.d - GLES - 0.15, rr.d + 0.35, x, 0.3) : 0; if (k > 0) { f = L.blanda(f, RE, 0.9 * k); p.luta = (p.luta || 0) + (RAD.indexOf(rr) % 2 ? 2.5 : -2.5) * k; } };
   const fo = RAD[RAD.indexOf(r) - 1]; reak(r, tl); if (fo && tl < 0.4) reak(fo, tl + fo.d);
   p.strack = (p.strack || 0) + 0.006 * Math.sin(t * 2.4);   // andas
   return [renaOgon(BL, f, t), p];
@@ -488,8 +472,13 @@ function bojOverkropp(t) {
   for (const [a, sida] of [[G22.plockPinne, 1], [G22.plockPinne + PLOCK, -1]])
     v += sida * 38 * bump(a + 0.15, a + PLOCK - 0.15, t, 0.55);
   if (Math.abs(v) < 1e-6) return;
+  // Sanna 2/12: benens rötter syntes på den sida som lyfts. Kroppen sjunker mer (55 px i stället för 25), och benet på den lyfta sidan
+  // följer kroppen upp en bit (foten lyfter lite från snön, som när man lutar sig), så att roten alltid ligger bakom kroppen.
+  const k = Math.abs(v) / 38;
   G.querySelectorAll(':scope > g > .kropp, :scope > g > [class^="ear-"], :scope > g > [class^="arm-"], :scope > g > .tail')
-    .forEach(e => e.setAttribute('transform', `translate(0 ${(25 * Math.abs(v) / 38).toFixed(3)}) rotate(${v.toFixed(3)} 512 800) ${e.getAttribute('transform') || ''}`));
+    .forEach(e => e.setAttribute('transform', `translate(0 ${(55 * k).toFixed(3)}) rotate(${v.toFixed(3)} 512 800) ${e.getAttribute('transform') || ''}`));
+  G.querySelectorAll(`:scope > g > .leg-${v < 0 ? 'r' : 'l'}`)
+    .forEach(e => e.setAttribute('transform', `translate(${(14 * Math.sign(v) * k).toFixed(3)} ${(-32 * k).toFixed(3)}) ${e.getAttribute('transform') || ''}`));
 }
 async function ritaKanin(t) {
   const [f, p] = kaninen(t); L.rita(G, f, p); bojOverkropp(t); racka(t);
@@ -583,7 +572,7 @@ function sakerna(t) {
 }
 // siffrorna 1, 2, 3 på "En, två, tre snöbollar" (rad 16b): det delade klistermärket (verktyg/klistermarke.js) som 063 och 065, snett ovanför sin boll, aldrig över den
 const R16 = [MAL('16b', 28) + ORD.en, MAL('16b', 28) + ORD.tva, MAL('16b', 28) + ORD.tre];
-function siffror(t) { let h = ''; const slut = S('17') - 5.1;
+function siffror(t) { let h = ''; const slut = MAL('16b', 28) + LN(28) + 0.4;
   R16.forEach((a, i) => { if (t < a - 0.2 || t > slut) return; const [bx, bz, bh] = BOLLPOS[i], p = v3(bx + 0.025, SIDA + bh * GS + 0.045, bz + 0.03), [x, y] = KR.skarm(p), [, y2] = KR.skarm(p.clone().add(v3(0, 0.065, 0)));
     h += klistermarke(t, { x, y, d: Math.abs(y - y2), t0: a, t1: slut, siffra: String(i + 1), tilt: [-5, 4, -4][i], ritFran: -0.12 }); }); return h; }   // ritFran: siffran börjar ritas när märket landar (förut en tom skiva i 0,2 s, QA 29/11)
 const KR = kritan(cam);
@@ -647,10 +636,6 @@ async function bildruta(t) {
       if (D.arm === 1) D.m.rotation.z = D.rz + vinkK * (0.3 + 0.32 * Math.sin(2 * Math.PI * 1.1 * t)); continue; }
     const s = reser(u);   // poppar ut med en liten efterstudsning
     if (D.vira) D.m.scale.set(s, mjuk(u * 1.6), 1); else D.m.scale.set(D.sx * s, s, 1); }
-  { const w = bump(TU.a - 0.2, TU.land, t, 0.4), u = k01((t - TU.a + 0.2) / 2.0); GRANAR.forEach((k, i) => k.m.rotation.z = 0.045 * w * Math.sin(t * 5.5 + i));   // vinden i rad 17
-    VIND.visible = w > 0.01; VIND.material.opacity = 0.95 * w; VIND.position.set(lerp(-0.85, -0.25, u), SIDA + 0.42, 0.02);
-    PULVER.forEach((m, i) => { const q = (t - TU.glid - 0.07 * i) / 1.2; m.visible = q > 0 && q < 1; if (!m.visible) return;
-      m.position.set(-0.6 + 0.02 * ((i * 5) % 7 - 3) + 0.05 * q, SIDA + 0.45 - 0.3 * q * q, -0.02); m.scale.setScalar(0.008 + 0.004 * (i % 3)); m.material.opacity = 0.95 * (1 - q * q); }); }
   // snön växer in: kullarna, granarna och trädet uppifrån, marken nerifrån
   const sk = k01((t - SNO[0]) / (SNO[1] - SNO[0])), kort1 = mjuk(k01((sk - 0.25) / 0.75));
   MARK_S.satt(mjuk(k01(sk / 0.7))); KBAK_S.satt(kort1); KFRAM_S.satt(kort1); GRAN_S.satt(kort1); TRAD_S.satt(kort1);
@@ -706,13 +691,6 @@ async function bildruta(t) {
       if (land > 0) k.m.scale.y *= 1 - 0.08 * Math.sin(Math.PI * k01(land / 0.22)); }
     const sp = RULLSPAR[i]; sp.material.opacity = t >= Q.a ? 0.55 * (1 - mjuk((t - S('22')) / 0.6)) : 0;   // spåren tonas bort när tornet byggs (blev en fyrkant under snögubben)
     const xs = Math.min(x0, x), xe = Math.max(x0, x); sp.scale.set(Math.max(0.001, xe - xs), (0.022 + 0.04 * s) * GS, 1); sp.position.set((xs + xe) / 2, SIDA + 0.0014, bz + 0.008); });
-  // snötussen: ligger på granens gren, gungar i vinden, glider av och faller i bild ner på huvudet (Sanna 30/11), faller ner bredvid när kaninen skakar på huvudet
-  { const K = TUSSEN, start = v3(-0.6, SIDA + 0.425, -0.1), w = bump(TU.a, TU.glid, t, 0.3); K.m.visible = t >= S('17') && t < STANG;
-    const huvud = fig2varld([512, 214]).add(v3(0, -0.008, 0.012)), mark2 = v3(kanin.position.x + 0.16, SIDA + 0.001, kanin.position.z + 0.04);
-    if (t < TU.land) { const u = k01((t - TU.glid) / (TU.land - TU.glid)); K.m.position.set(lerp(start.x, huvud.x, mjuk(u / 0.5)), lerp(start.y, huvud.y, u * u), lerp(start.z, huvud.z, mjuk(u / 0.35))); K.m.rotation.z = -0.12 * Math.sin((t - TU.a) * 9) * w - 0.2 * Math.sin(Math.PI * u); }
-    else if (t < TU.skak + 0.3) { K.m.position.copy(huvud); K.m.rotation.z = t > TU.skak ? 0.25 * Math.sin((t - TU.skak) * 18) : 0; }
-    else { const u = k01((t - TU.skak - 0.3) / 0.5); K.m.position.set(lerp(huvud.x, mark2.x, mjuk(u / 0.45)), lerp(huvud.y, mark2.y, u * u), lerp(huvud.z, mark2.z, u)); K.m.rotation.z = -0.8 * u; }   // först åt sidan, sedan ner
-    K.m.scale.setScalar(1 - 0.4 * mjuk((t - TU.ner - 0.5) / 1.5)); }
   // fotspåren syns från nedsättningen, kvar till slutet
   SPAR.forEach(m => m.material.opacity = mjuk((t - m.userData.t) / 0.12) * (1 - mjuk((t - m.userData.bort) / (m.userData.bort === STANG ? 0.25 : 2))) * (1 - mjuk((t - STANG) / 0.25)));
   // andedräkten vid nosen och snöpuffar vid fötterna
@@ -775,7 +753,7 @@ const KAM = kamera(cam, VY, { blur: n => /nara|flinga$/.test(n) ? 0.008 : /halv|
 // QA 29/11 (Kameran): åkningar i stället för klipp mellan närliggande vyer: in mot flingan på "Men var är snön?" (03, börjar i rad 02),
 // ner från flingan till landskapet med snön (05), in mot kaninen som går in (06), ut med pannbandet (11), in mot öronen (12),
 // med kaninen till bollarna (15, börjar i rad 14), in mot fåglarna (19b) och ut till kaninen som skuttar fram (20)
-const GLID = { '17': [0, 1.1], '05': [0, 2.5], '06': [0, 2.3], '11': [0, 0.9], '12': [0, 1.2], '15': [-1.45, 1.4], '19b': [0, 1.2], '20': [0, 1.4],
+const GLID = { '05': [0, 2.5], '06': [0, 2.3], '11': [0, 0.9], '12': [0, 1.2], '15': [-1.45, 1.4], '19b': [0, 1.2], '20': [0, 1.4],
   '06c': [0.15, 2.45], '10': [0, 1.1], '18': [0, 1.4], '19': [0, 1.3], '22b': [0.1, 1.8], '22c': [0.2, 1.4], '22d': [0.3, GA_TILL - 0.3], '22e': [0.3, 1.6],
   '22g': [0, 1.0], '22h': [0, 1.0], '22k0': [0, 1.0], '22k': [1.7, 1.2], '22j': [0.2, 1.2], '22l': [0, 1.2], '22m': [0, 1.0], '23': [0.1, 1.3], '23b': [0, 1.2] };
 // zoom (Sanna 28/11 "some zoom effects"): en lugn glidning in mot ansiktet på några reaktioner, aldrig ett snabbt hopp
@@ -785,7 +763,6 @@ for (const r of RAD) {
   const namn = r.st.vy === 'logga' ? 'bord' : r.st.vy, pl = PLATS[r.st.plats] || PLATS.mitt, g = v3(pl[0], SIDA, pl[1]), key = namn + (KAM.VY[namn].length ? r.st.plats : '');
   if (r.id === '01a') { KAM.oppning(r.s, S('01b') + 0.8, 'bred'); glid(S('02') - 0.1, 2.6, 'flinga', g); forra = 'flinga'; continue; }   // som 062 (30/11)
   if (r.id === '01b' || r.id === '02') continue;
-  if (r.id === '16b') { glid(S('17') - 4.3, 1.6, 'promenad', g); forra = 'promenad'; continue; }
   if (r.id === '26') { KAM.slutet(r.s, insida); continue; }   // ut ur boken, pärmen slår igen, kameran åker upp mot medaljongen, kritirisen sluter sig (Sanna 28/11)
   if (r.id === '24c') { vy(r.s, 'tradhej', g); forra = 'tradhej'; continue; }   // närbild: kaninen vid bollarna kommer inte med i bild
   if (key === forra) continue; forra = key;

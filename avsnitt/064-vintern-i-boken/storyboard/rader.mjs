@@ -163,16 +163,15 @@ export const RADER = [
   { id: '16', d: 0.4 + L(27) + 0.6, plats: 'Snöbollarna, halvbild', malin: [[27, 0.4]],
     ljud: [['glimt/glimt-1', 0.4 + ORD.stor], ['glimt/glimt-2', 0.4 + ORD.mellan], ['glimt/glimt-1', 0.4 + ORD.liten]],
     bild: 'De tre bollarna på rad. Varje boll glimtar på sitt ord: *"stor"*, *"mellan"*, *"liten"*', ljudtext: 'glimt per boll', s: { glimt: 'bollar' } },
-  { id: '16b', d: 0.4 + L(28) + 5.4, plats: 'Snöbollarna, halvbild', malin: [[28, 0.4]],
+  { id: '16b', d: 0.4 + L(28) + 2.6,   // Sanna 2/12: ingen gång till granen, rad 17 (snö på huvudet) borttagen
+    plats: 'Snöbollarna, halvbild', malin: [[28, 0.4]],
     ljud: [['glimt/glimt-2', 0.4 + ORD.en], ['glimt/glimt-2', 0.4 + ORD.tva], ['glimt/glimt-2', 0.4 + ORD.tre]],
-    bild: 'Varje boll studsar lite på sitt räkneord: *"En, två, tre"*. Sedan går kaninen runt bollarna på framsidan och fram till granen', ljudtext: 'glimt per boll', s: {} },
+    bild: 'Varje boll studsar lite på sitt räkneord: *"En, två, tre"*. Sedan går kaninen några steg till bollarnas framsida', ljudtext: 'glimt per boll', s: {} },
 
-  // --- Snö på huvudet, det piper ---
-  { id: '17', d: 3.1 + L(29) + 1.2, plats: 'Kaninen vid granen, halvbild', malin: [[29, 3.1]], ljud: [['vind-hatt/vind-hatt-1', 0.1, 0.5], ['sno-duns/sno-duns-2', 2.1, 0.5], K('kanin-gullig-3', 3.1 + L(29) + 0.2)],   // Sanna 30/11 (var kommer snön ifrån?): vinden blåser, granen gungar, snön glider av grenen i bild   // QA 29/11: tussen landar 0,5, en tyst paus på 1,0 s (stora ögon, blink) före "Hoppsan!"
-    bild: 'Kaninen står vid granen. En snötuss glider av grenen och landar ovanpå huvudet mellan öronen. Kaninen tittar i kors upp, skakar lugnt på huvudet, tussen faller ner bredvid', ljudtext: 'sno-duns, kanin-gullig-3 (fniss)', s: { vy: 'gran', plats: 'gran', tuss: true, glimt: null } },
-  { id: '18', d: 1.4 + L(30) + GISS, plats: 'Kaninen vid granen, närbild', malin: [[30, 1.4]],
+  // --- Det piper ---
+  { id: '18', d: 1.4 + L(30) + GISS, plats: 'Kaninen vid bollarna, närbild', malin: [[30, 1.4]],
     ljud: [['fagel-pip/fagel-pip-1', 0.1], ['fagel-pip/fagel-pip-2', 0.7], K('kanin-gullig-7', 1.4 + L(30) + 0.4), ['fagel-pip/fagel-pip-3', 1.4 + L(30) + 1.8]],
-    bild: '**Gissa 3.** Samma närbild, trädet syns inte. Det piper två gånger, kaninen vänder öronen mot ljudet. Gisspaus 3 s med ett pip till mitt i', ljudtext: 'fagel-pip ×3, kanin-gullig-7 (frågande)', s: { vy: 'nara', tuss: false } },
+    bild: '**Gissa 3.** Samma närbild, trädet syns inte. Det piper två gånger, kaninen vänder öronen mot ljudet. Gisspaus 3 s med ett pip till mitt i', ljudtext: 'fagel-pip ×3, kanin-gullig-7 (frågande)', s: { vy: 'nara', plats: 'titta', tuss: false } },
   { id: '19', d: 0.8 + L(31) + 1.0, plats: 'Trädet, halvbild', malin: [[31, 0.8]], ljud: [['glimt/glimt-1', 0.5], K('kanin-ny-fortjust-1', 0.8 + L(31) + 0.2)],
     bild: 'Kameran glider till trädet: fåglarna sitter där de suttit hela tiden och lyfter vingarna', ljudtext: 'glimt, kanin-ny-fortjust-1', s: { vy: 'trad' } },
   { id: '19b', d: 0.4 + L(32) + 0.5 + L(33) + 0.5 + L(34) + 0.8, plats: 'Trädet, närbild',
