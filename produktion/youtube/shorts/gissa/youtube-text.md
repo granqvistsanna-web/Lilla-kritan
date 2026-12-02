@@ -87,6 +87,18 @@ Filmerna ligger i `frukt-och-gronsaker/<ord>/<ord>-liggande.mp4` (1920×1080, li
 | melon | 🍉 | `Kritan ritar en grön halvcirkel … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a green half circle … what can it be? Guess in the pause, and watch it hop away!` |
 | svamp | 🍄 | `Kritan ritar en ljus liten fot … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a little pale stem … what can it be? Guess in the pause, and watch it hop away!` |
 
+## Frukosten · Breakfast
+
+Filmerna ligger i `frukost/<ord>/<ord>-liggande.mp4` (1920×1080, liggande som Frukt och grönsaker). Spellista `Gissa teckningen – Frukosten` (engelska `Guess the Drawing – Breakfast`).
+
+| Short | Emoji | Svenska | English |
+|---|---|---|---|
+| smorgas | 🍞 | `Kritan ritar en ljus fyrkant med rundad topp … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a pale square with a rounded top … what can it be? Guess in the pause, and watch it hop away!` |
+| mjolk | 🥛 | `Kritan ritar ett tomt glas … vad blir det? Gissa i pausen, och se vad som fylls i!` | `The crayon draws an empty glass … what can it be? Guess in the pause, and see what fills it!` |
+| grot | 🥣 | `Kritan ritar en blå skål … vad blir det? Gissa i pausen, och se vad som finns i den!` | `The crayon draws a blue bowl … what can it be? Guess in the pause, and see what is inside!` |
+| kanelbulle | — | `Kritan ritar en rund brun boll … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a round brown ball … what can it be? Guess in the pause, and watch it hop away!` |
+| agg | 🥚 | `Kritan ritar en gul kopp på en fot … vad blir det? Gissa i pausen, och se vad som sticker upp!` | `The crayon draws a yellow cup on a little foot … what can it be? Guess in the pause, and see what pops up!` |
+
 ## Uppladdade
 
 | Short | Språk | Länk | Datum |

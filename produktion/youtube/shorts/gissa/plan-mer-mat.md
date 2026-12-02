@@ -34,6 +34,8 @@ Bilderna görs först och visas för Sanna, i samma prompt som hallon och kiwi (
 
 ## Omgång C – ett nytt tema: Frukosten
 
+**Byggd 2026-12-02** i `frukost/` (se `frukost/README.md`). Smörgåsens saga blev "Smörgåsen har smör." (bilden har smör, inte ost).
+
 Mat som barnet äter, inte bara råvaror. Spellista `Gissa teckningen – Frukosten`. Fyra av bilderna finns redan.
 
 | Sak | Bild | Svar | Saga |
