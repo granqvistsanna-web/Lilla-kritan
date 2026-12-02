@@ -2631,5 +2631,13 @@
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/druvor/druvor-liggande.mp4",
   "status": "granska",
   "name": "Gissa Vindruvor 16:9"
+ },
+ "gissa-artskida": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-artskida-1202-1432.mp4",
+  "duration": 22.3,
+  "rendered": "2026-12-02 14:32",
+  "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/artskida/artskida-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa Ärtskida 16:9"
  }
 }
