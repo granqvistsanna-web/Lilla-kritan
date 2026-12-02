@@ -1,7 +1,7 @@
 # Mix 6 – Höst och vinter – text till YouTube
 
 
-**Uppladdad och satt till Offentlig 2026-12-02 kväll: https://youtu.be/bvUTqKDKgHY** (publiceras när bearbetningen är klar; titel, beskrivning, taggar, miniatyr, gjord för barn och spellistorna enligt nedan).
+**Uppladdad och satt till Offentlig 2026-12-02 kväll: https://youtu.be/bvUTqKDKgHY** (publiceras när bearbetningen är klar; miniatyren bytt samma kväll till B-bilden `thumbnail/miniatyr-strimma-b.png` (figurerna närmare, årstiderna som titel utan "Mix", Sanna 2026-12-02); titel, beskrivning, taggar, miniatyr, gjord för barn och spellistorna enligt nedan).
 Kanal: **lilla kritan**. Fil: `mix-6.mp4` (44:48), byggd 2026-12-02 med Lila och Blå sången med `bash produktion/youtube/mix/scenmix.sh mix-6`. Miniatyr: `thumbnail/miniatyr-strimma.png` (röd strimma, "Mix höst & vinter", "45 min"; bilden godkänd av Sanna 2026-11-30, bara minuterna ändrade).
 Kapitlen kommer ur `kapitel.txt`, med ändringar för YouTube: introt (9 s) ingår i första kapitlet och prenumerera-kortet (7 s) i det sista, eftersom kapitel måste vara minst 10 s. Svaret står inte i kapitlet. **Byggs mixen om: gör om kapitlen.**
 **Ljudkrediterna (CC BY) måste stå i beskrivningen:** `klonk` (053, 012), `puff` (054, 056), `blubb` (054), `borsta` (054, 055), `fagel-pip-5` (064, 066).

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><title>Miniatyr mix-6 – hjältebilden</title>
+<style>html, body { margin:0; overflow:hidden; } svg { width:100vw; height:100vh; display:block; }</style></head>
+<body>
+<!-- B-bilden (2026-12-02): figurerna närmare, fler löv och ett löv på snön. Hjältebilden till mix 6 (höst och vinter): kaninen på pulkan (066), räven (055) och zebran (052) i snön, med ett lönnlöv och en snöflinga i himlen.
+     Himmel och mark är Kritans boks årstidsfärger (verktyg/miniatyr-bok.html). Figurerna: verktyg/figur-klipp.mjs.
+     Varje bild: [fil, mitten x, underkant y, höjd, vridning]. -->
+<svg viewBox="0 0 1280 720">
+  <defs><radialGradient id="h" cx=".75" cy=".25" r=".8"><stop offset="0" stop-color="#B9E2FA"/><stop offset="1" stop-color="#5E9FD8"/></radialGradient></defs>
+  <rect width="1280" height="720" fill="url(#h)"/>
+  <path d="M0 560 Q640 500 1280 555 V720 H0Z" fill="#F4F8FF"/>
+  <ellipse cx="905" cy="700" rx="215" ry="17" fill="#1b3552" opacity=".13"/>
+  <g id="f"></g>
+</svg>
+<script>
+const BILD = [['/assets/rekvisita/lov/cut/lov-orange.png', 790, 140, 115, -18], ['/assets/rekvisita/lov/cut/lov-gult.png', 1010, 85, 80, 22], ['/assets/rekvisita/snoflinga/cut/snoflinga.png', 1180, 150, 110, 10], ['/assets/rekvisita/lov/cut/lov-rott.png', 615, 700, 70, 70], ['raven.png', 690, 640, 475, 0], ['zebran.png', 1090, 640, 475, 0], ['/avsnitt/066-kaninen-och-vanten-i-boken/thumbnail/hjalte-klipp.png', 895, 722, 600, 0]];
+const f = document.getElementById('f');
+(async () => { for (const [src, x, y, h, v] of BILD) { const i = new Image(); i.src = src; await i.decode(); const w = h * i.width / i.height;
+  f.insertAdjacentHTML('beforeend', `<image href="${src}" x="${x - w / 2}" y="${y - h}" width="${w}" height="${h}" transform="rotate(${v} ${x} ${y - h / 2})"/>`); }
+  document.body.dataset.klar = 1; })();
+</script>
+</body></html>

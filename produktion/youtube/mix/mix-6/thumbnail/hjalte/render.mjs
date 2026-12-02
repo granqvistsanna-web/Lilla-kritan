@@ -1,4 +1,4 @@
-// node produktion/youtube/mix/mix-6/thumbnail/hjalte/render.mjs  → ../miniatyr-utan-text.png (1280×720)
+// node produktion/youtube/mix/mix-6/thumbnail/hjalte/render.mjs [b]  → ../miniatyr-utan-text[-b].png (index[-b].html) (1280×720)
 import { join, dirname } from 'node:path'; import { homedir } from 'node:os'; import { fileURLToPath } from 'node:url';
 import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises';
 const ROT = join(dirname(fileURLToPath(import.meta.url)), '../../../../../..');
@@ -8,6 +8,7 @@ const srv = createServer(async (q, s) => { try { const f = join(ROT, decodeURICo
 const BAS = `http://127.0.0.1:${srv.address().port}`;
 const { chromium } = await import(join(homedir(), '.claude/skills/launch-video/scripts/node_modules/playwright/index.mjs'));
 const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 720 } });
-await p.goto(`${BAS}/produktion/youtube/mix/mix-6/thumbnail/hjalte/`, { waitUntil: 'networkidle' });
-await p.screenshot({ path: join(dirname(fileURLToPath(import.meta.url)), '../miniatyr-utan-text.png') });
+const V = process.argv[2] ? '-' + process.argv[2] : '';
+await p.goto(`${BAS}/produktion/youtube/mix/mix-6/thumbnail/hjalte/index${V}.html`, { waitUntil: 'networkidle' });
+await p.screenshot({ path: join(dirname(fileURLToPath(import.meta.url)), `../miniatyr-utan-text${V}.png`) });
 await b.close(); srv.close();
