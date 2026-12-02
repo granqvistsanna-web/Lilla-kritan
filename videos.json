@@ -2639,5 +2639,13 @@
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/artskida/artskida-liggande.mp4",
   "status": "granska",
   "name": "Gissa Ärtskida 16:9"
+ },
+ "gissa-tomat": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-tomat-1202-1529.mp4",
+  "duration": 21.7,
+  "rendered": "2026-12-02 15:29",
+  "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/tomat/tomat-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa Tomat 16:9"
  }
 }
