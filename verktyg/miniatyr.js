@@ -124,10 +124,10 @@ function abcKloss(g, farg, bokstav) {
   text(bokstav, x + s / 2, y + s / 2 + (bokstav.length > 1 ? 24 : 58), 168, s - (bokstav.length > 1 ? 84 : 64), farg, m, { stroke: '#fff', 'stroke-width': 6, 'paint-order': 'stroke' });
 }
 
-async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = null, abc = null }) {
+async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = null, abc = null, etikett = '' }) {
   if (jul) cirkel = [];
   const svg = parent.ownerSVGElement; defs(svg);
-  await document.fonts.load('600 100px Fredoka', titel.join(' ') + kanal + '0123456789 min');
+  await document.fonts.load('600 100px Fredoka', titel.join(' ') + kanal + etikett + '0123456789 min');
   const vb = svg.viewBox.baseVal, box = svg.getBoundingClientRect(), k = Math.max(box.width / vb.width, box.height / vb.height), w = box.width / k, h = box.height / k;
   const g = el('g', { transform: `translate(${(vb.width - w) / 2} ${(vb.height - h) / 2}) scale(${w / 1280})` }, parent);
   const ljus = ljushet(farg) > 0.4, fg = ljus ? MORK_TEXT : '#fff';   // ljusa färger (gult, vitt, rosa) får mörk text
@@ -157,6 +157,10 @@ async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = nul
     text(titel[0], 222, 352, 132, 370, fg, t);
     text(titel[1], 222, 476, 132, 350, fg, t);
     text(titel[2], 222, 600, 132, 330, fg, t);
+  } else if (etikett) {   // "Mix" stort som titel, temat mindre under (mix 6 och 7, Sanna 2026-12-02: en gul etikett tävlade med cirkeln)
+    text(etikett, 222, 414, 200, 380, fg, t);
+    text(titel[0], 222, 522, 104, 350, fg, t);
+    text(titel[1], 222, 622, 104, 340, fg, t);
   } else {
     text(titel[0], 222, 394, 172, 370, fg, t);
     text(titel[1], 222, 512, 110, 333, fg, t);

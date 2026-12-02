@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 057 Katten tvättar händerna
 
-**Offentlig sedan 2026-11-30:** https://youtu.be/y_4LztPmfkE. Undertexter: `film/avsnitt-057.sv.srt` (Malins exakta repliker, tiderna mätta mot filmens ljud), publicerade på videon.
+**Offentlig sedan 2026-12-02:** https://youtu.be/gkSWr9khcrA (filmen från 2 dec; "Återanvänd detaljer" från den gamla, miniatyren laddad igen. Svenska undertexter uppladdade. Den gamla uppladdningen https://youtu.be/y_4LztPmfkE är privat sedan 2026-12-02.)
 
 Kanal: **lilla kritan**. Fil: `film/avsnitt-057.mp4` (4:00, slutrenderingen 26 nov, `film/satt-ihop.sh`). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman i tvålens rosa, "4 min"; utan text `thumbnail/miniatyr-utan-text.png`). Ställ in **Ja, det är gjort för barn**.
 

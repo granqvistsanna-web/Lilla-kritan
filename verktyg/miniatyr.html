@@ -281,11 +281,11 @@ const MINIATYRER = [
   { id:'mix-7', ut:'produktion/youtube/mix/mix-7/thumbnail', bild:'produktion/youtube/mix/mix-7/thumbnail/miniatyr-utan-text.png', farg:'#17A398',   // hjälten: thumbnail/hjalte/ (pandan, grodan och musen på ängen); turkos strimma
     sv:{ tid:'39:08', titel:['Mix','vår &','sommar'], yt:'Mix: vår och sommar! 🌷 Över en halvtimme sagor, pussel och gissa teckningen | lilla kritan' },
     b:{ bild:'produktion/youtube/mix/mix-7/thumbnail/miniatyr-utan-text-b.png', test:'figurerna närmare, årstiderna som titel utan "Mix"',
-      sv:{ tid:'39:08', titel:['Vår &','sommar'], yt:'Mix: vår och sommar! 🌷 Över en halvtimme sagor, pussel och gissa teckningen | lilla kritan' } } },
+      sv:{ tid:'39:08', titel:['Vår &','sommar'], etikett:'Mix', yt:'Mix: vår och sommar! 🌷 Över en halvtimme sagor, pussel och gissa teckningen | lilla kritan' } } },
   { id:'mix-6', ut:'produktion/youtube/mix/mix-6/thumbnail', bild:'produktion/youtube/mix/mix-6/thumbnail/miniatyr-utan-text.png', farg:'#C8412F',   // hjälten: thumbnail/hjalte/ (kaninen på pulkan, räven och zebran i snön); röd strimma
     sv:{ tid:'44:37', titel:['Mix','höst &','vinter'], yt:'Mix: höst och vinter! 🍁 Över 40 minuter sagor, sånger, pussel och gissa teckningen | lilla kritan' },
     b:{ bild:'produktion/youtube/mix/mix-6/thumbnail/miniatyr-utan-text-b.png', test:'figurerna närmare, årstiderna som titel utan "Mix"',
-      sv:{ tid:'44:37', titel:['Höst &','vinter'], yt:'Mix: höst och vinter! 🍁 Över 40 minuter sagor, sånger, pussel och gissa teckningen | lilla kritan' } } },
+      sv:{ tid:'44:37', titel:['Höst &','vinter'], etikett:'Mix', yt:'Mix: höst och vinter! 🍁 Över 40 minuter sagor, sånger, pussel och gissa teckningen | lilla kritan' } } },
   { id:'mix-5', ut:'produktion/youtube/mix/mix-5/thumbnail', bild:'produktion/youtube/mix/mix-5/thumbnail/miniatyr-utan-text.png', farg:'#F28D3C',   // hjälten: thumbnail/hjalte/ (kaninen, leoparden och zebran på introts himmel och gräs); orange strimma, skiljer sig från mix 3:s gula och mix 4:s rosa
     sv:{ tid:'66:44', titel:['Mix','sjung, pussla, gissa'], yt:'Stor mix: sjung, pussla och gissa! 🧩 Över en timme barnsånger, pussel och bilderböcker | lilla kritan' } },
   { id:'mix-abc-a-j', bild:'produktion/youtube/mix/mix-abc-a-j/thumbnail/miniatyr-utan-text.png', farg:'#2FA3DC', abc:{ bokstav:'A–J' },   // hjälten: thumbnail/hjalte/ (bokstavsklossarna A, B och C, Sanna 30/11); himmelsblå strimma, som ingen av bokstäverna A–J har
@@ -397,7 +397,7 @@ async function rita() {
   }
   for (const svg of document.querySelectorAll('svg[data-id]')) {
     const m = MINIATYRER.find(x => x.id === svg.dataset.id);
-    await miniatyr.strimma(svg.querySelector('.topp'), { farg: m.farg, titel: m[lang].titel, cirkel: m[lang].cirkel || [minuter(m[lang].tid), 'min'], jul: m.jul, abc: m.abc, kanal: medKanal ? KANAL[lang] : '' });
+    await miniatyr.strimma(svg.querySelector('.topp'), { farg: m.farg, titel: m[lang].titel, cirkel: m[lang].cirkel || [minuter(m[lang].tid), 'min'], jul: m.jul, abc: m.abc, etikett: m[lang].etikett, kanal: medKanal ? KANAL[lang] : '' });
   }
   document.body.dataset.klar = '1';
 }

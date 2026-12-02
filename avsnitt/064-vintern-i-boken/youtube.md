@@ -1,5 +1,7 @@
 # YouTube – Avsnitt 064 Vintern i boken
 
+**Offentlig sedan 2026-12-02:** https://youtu.be/9p2nvHSxhh0 (filmen från 2 dec; "Återanvänd detaljer" från den gamla, miniatyren laddad igen. Svenska undertexter uppladdade. Den gamla uppladdningen https://youtu.be/jHSkZFAJwM0 är privat sedan 2026-12-02. Ny miniatyr samma kväll: `thumbnail/miniatyr-bok.png` med snögubben bredvid kaninen, lätt snöfall och djupare blå himmel, Sanna 2026-12-02.)
+
 Kanal: **lilla kritan**. Fil: `film/avsnitt-064.mp4` (5:24, scenen och prenumerera-kortet sist, ingen logga sedan 28/11). Undertexter: `film/avsnitt-064.sv.srt` (Malins exakta repliker, tider från scenens radtider (ingen logga), stickprov med whisper på den färdiga filmen). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans boks mall, utan längd; `miniatyr-strimma.png` är den gamla). Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång, berättad i den uppfällbara boken (Kritans bok, som 062 och 063): Malin berättar och kaninen svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
@@ -11,7 +13,7 @@ Kapitlen är Malins repliker i filmen (scenens radtider), avrundat nedåt, minst
 ## Titel
 
 ```
-Vintern i boken ❄️🐰 | Bilderbok för de minsta – kritan ritar en snöflinga | Lilla Kritan
+Lär dig årstiderna: vinter ❄️🐰 | Kritans bok för de minsta | Lilla Kritan
 ```
 
 ## Beskrivning

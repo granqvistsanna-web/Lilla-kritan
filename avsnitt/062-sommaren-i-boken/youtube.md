@@ -1,11 +1,16 @@
 # YouTube – 062 Sommaren i boken
 
+**Uppladdad 2026-12-02, schemalagd 8 dec 2026 12:00:** https://youtu.be/oJSPzaZp9DM (filmen från 2 dec; "Återanvänd detaljer" från den gamla, miniatyren laddad igen. Svenska undertexter uppladdade. Den gamla uppladdningen https://youtu.be/KWGymZpJOME är privat sedan 2026-12-02.)
+
+
+**Ny miniatyr 2026-12-02 kväll** (Sanna): `thumbnail/miniatyr-bok.png` (omrenderad samma kväll) laddad i YouTube Studio.
+
 Kanal: **lilla kritan**. Film: `film/avsnitt-062.mp4` (4:30, 1920×1080, 30 bilder/s). Boken är intro och outro; inget prenumerera-kort. Gemensam bokmusik vid öppningen och stängningen, sänkt under Malin. Undertexter: `film/avsnitt-062.sv.srt` (61 repliker, scenens tider utan logotyp). Miniatyr: `thumbnail/miniatyr-bok.png` (1280×720, Kritans bok – Sommar, grodan med glassen).
 
 ## Titel
 
 ```text
-Sommaren i boken ☀️🐸 | Kritans bok – bilderbok för de minsta | Lilla Kritan
+Lär dig årstiderna: sommar ☀️🐸 | Kritans bok för de minsta | Lilla Kritan
 ```
 
 ## Beskrivning

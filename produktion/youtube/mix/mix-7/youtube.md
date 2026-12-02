@@ -1,7 +1,7 @@
 # Mix 7 – Vår och sommar – text till YouTube
 
 
-**Uppladdad och satt till Offentlig 2026-12-02 kväll: https://youtu.be/Re004J19RsI** (publiceras när bearbetningen är klar; miniatyren bytt samma kväll till B-bilden `thumbnail/miniatyr-strimma-b.png` (figurerna närmare, årstiderna som titel utan "Mix", Sanna 2026-12-02); titel, beskrivning, taggar, miniatyr, gjord för barn och spellistorna enligt nedan).
+**Uppladdad och satt till Offentlig 2026-12-02 kväll: https://youtu.be/Re004J19RsI** (publiceras när bearbetningen är klar; miniatyren bytt samma kväll till B-bilden `thumbnail/miniatyr-strimma-b.png` (en figur, "Mix" stort med årstiden under, Sanna 2026-12-02; uppladdad igen 23-tiden); titel, beskrivning, taggar, miniatyr, gjord för barn och spellistorna enligt nedan).
 Kanal: **lilla kritan**. Fil: `mix-7.mp4` (38:59), byggd 2026-12-02 med `bash produktion/youtube/mix/scenmix.sh mix-7`. Miniatyr: `thumbnail/miniatyr-strimma.png` (turkos strimma, "Mix vår & sommar", "39 min", godkänd av Sanna 2026-11-30).
 Kapitlen kommer ur `kapitel.txt`, med samma ändringar som i mix 6: introt ingår i första kapitlet och prenumerera-kortet i det sista (minst 10 s per kapitel). Två Gissa efter varandra är ett kapitel, och svaret står inte i kapitlet. **Byggs mixen om: gör om kapitlen.**
 **Ljudkrediterna (CC BY) måste stå i beskrivningen:** `rull-2` (060), `blubb` (057, 061), `puff` (057), `stol-vvv` och `borsta` (049).

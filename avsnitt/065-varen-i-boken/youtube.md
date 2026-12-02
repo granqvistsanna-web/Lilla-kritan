@@ -1,5 +1,10 @@
 # YouTube – Avsnitt 065 Våren i boken
 
+**Uppladdad 2026-12-02, schemalagd 7 dec 2026 12:00:** https://youtu.be/xGBCGVc8wXA (filmen från 2 dec; "Återanvänd detaljer" från den gamla, miniatyren laddad igen. Svenska undertexter uppladdade. Den gamla uppladdningen https://youtu.be/VLI17iFdObM är privat sedan 2026-12-02.)
+
+
+**Ny miniatyr 2026-12-02 kväll** (Sanna): `thumbnail/miniatyr-bok.png` (omrenderad samma kväll) laddad i YouTube Studio.
+
 Kanal: **lilla kritan**. Fil: `film/avsnitt-065.mp4` (4:51, scenen och prenumerera-kortet sist, ingen logga). Undertexter: `film/avsnitt-065.sv.srt` (Malins exakta repliker, tider från scenens radtider). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans bok, "Vår", musen, den röda tulpanen och vattenkannan). Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång, berättad i den uppfällbara boken (Kritans bok, som 062–064): Malin berättar och musen svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
@@ -9,7 +14,7 @@ Kapitlen är scenens radtider, avrundat nedåt, minst 10 s per kapitel och det f
 ## Titel
 
 ```
-Våren i boken 🌷🐭 | Bilderbok för de minsta – kritan ritar en tulpan | Lilla Kritan
+Lär dig årstiderna: vår 🌷🐭 | Kritans bok för de minsta | Lilla Kritan
 ```
 
 ## Beskrivning

@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <!-- Kritans bok-miniatyren (Sanna 2026-11-28 valde skiss E3, "just the season", för alla årstider; serien får flera avsnitt per årstid):
      årstidens himmel och mark, årstidens märke uppe till vänster, avsnittets hjälte stor och glad till höger (klippt ur dess uttryck.html
-     med verktyg/figur-klipp.mjs), titeln "Kritans bok" litet i en vit etikett och årstiden stort (Sanna: "think about clear title").
+     med verktyg/figur-klipp.mjs), gul etikett "Lär dig årstiderna" (lar på raden; Sanna 1/12, förut "Kritans bok") och årstiden stort.
      Ingen längd (korta avsnitt). Skisserna: avsnitt/062-sommaren-i-boken/thumbnail/skiss/ (enkel.html).
      Rendera: node verktyg/miniatyr-bok-render.mjs [id …] → <ut>/miniatyr-bok.png. ?id=062 visar en ensam, utan id alla i full storlek och i 168 px. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=block">
@@ -15,11 +15,11 @@
   .abs { position: absolute; }
   .mark { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; border-top: 8px solid #fff; }
   .hjalte, .sak { position: absolute; filter: drop-shadow(0 10px 14px rgba(0,0,0,.25)); }
-  .marke { position: absolute; left: 60px; top: 40px; width: 300px; height: 300px; }
+  .marke { position: absolute; left: 64px; top: 158px; width: 205px; height: 205px; }
   .marke img, .marke svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0,0,0,.18)); }
-  .titel { position: absolute; left: 50px; top: 310px; color: #fff; }
-  .titel b { display: block; font-weight: 700; font-size: 172px; line-height: .95; }
-  .serie { display: inline-block; font-size: 52px; font-weight: 600; padding: 6px 26px 10px; border-radius: 40px; background: #fff; margin: 0 0 6px 8px; }
+  .titel { position: absolute; left: 44px; bottom: 168px; color: #fff; z-index: 2; }
+  .titel b { display: block; font-weight: 700; font-size: 186px; line-height: .95; }
+  .lar { position: absolute; left: 40px; top: 32px; font-size: 68px; font-weight: 700; line-height: 1; padding: 12px 32px 18px; border-radius: 60px; background: #FFD43B; color: #3A2414; border: 7px solid #fff; box-shadow: 0 8px 14px rgba(0,0,0,.2); white-space: nowrap; z-index: 3; }
 </style>
 <body>
 <template id="solansikte"><svg viewBox="0 0 1024 1024"><g transform="translate(511 512) scale(1.36) translate(-433 -434)">
@@ -31,13 +31,13 @@
 <script>
   // årstiderna: himmel (två toner, ljusast uppe till höger), mark, titelns skugga, etikettens text (pärmens färg), märket
   const ARSTID = {
-    sommar: { ord: 'Sommar', himmel: ['#7FD0FA', '#3FAAE8'], mark: '#5DBB4A', skugga: 'rgba(20,70,120,.55)', serie: '#C24A1E',   // pärmen #E8683A
+    sommar: { ord: 'Sommar', himmel: ['#74C8F7', '#2A8FD8'], mark: '#5DBB4A', skugga: 'rgba(20,70,120,.55)', serie: '#C24A1E',   // pärmen #E8683A
               marke: '/assets/bakgrunder/sjon-saker/sol-orange.png', ansikte: true },   // vårens och sommarens sol med ansiktet (som i filmen)
-    host:   { ord: 'Höst', himmel: ['#A9DCE3', '#5AA6B8'], mark: '#C9712E', skugga: 'rgba(20,70,80,.55)', serie: '#8A5A34',        // blågrön himmel så att den orange räven syns
-              marke: '/assets/rekvisita/lov/cut/lov-orange.png', vrid: -18 },
-    vinter: { ord: 'Vinter', himmel: ['#B9E2FA', '#5E9FD8'], mark: '#F4F8FF', skugga: 'rgba(30,60,120,.55)', serie: '#3F7FC4',
-              marke: '/assets/rekvisita/snoflinga/cut/snoflinga.png' },
-    var:    { ord: 'Vår', himmel: ['#A6E0F7', '#56B8E8'], mark: '#7CCB5A', skugga: 'rgba(20,80,110,.55)', serie: '#3D8A35',          // pärmen #4FA845
+    host:   { ord: 'Höst', himmel: ['#9ED5DE', '#3E8FA6'], mark: '#C9712E', skugga: 'rgba(20,70,80,.55)', serie: '#8A5A34',        // blågrön himmel så att den orange räven syns
+              marke: '/assets/rekvisita/lov/cut/lov-orange.png', vrid: -18, fall: 'lov' },
+    vinter: { ord: 'Vinter', himmel: ['#A9D6F5', '#3D7FCB'], mark: '#F4F8FF', skugga: 'rgba(30,60,120,.55)', serie: '#3F7FC4',
+              marke: '/assets/rekvisita/snoflinga/cut/snoflinga.png', fall: 'sno' },
+    var:    { ord: 'Vår', himmel: ['#8FD3F5', '#2F8FD6'], mark: '#7CCB5A', skugga: 'rgba(20,80,110,.55)', serie: '#3D8A35',          // pärmen #4FA845
               marke: '/assets/rekvisita/tulpan-gul/cut/tulpan-gul.png' },
   };
   // avsnitten: hjälten ur thumbnail/hjalte-klipp.png, hojd i px (fötterna vid botten 665), x = hjältens mitt, y = egen botten.
@@ -45,14 +45,16 @@
   const BOK = [
     { id: '062', arstid: 'sommar', ut: 'avsnitt/062-sommaren-i-boken/thumbnail', hojd: 560, x: 970,
       sak: { bild: '/assets/rekvisita/glass-rosa/cut/glass-rosa.png', h: 210, x: 775, y: 500, vrid: -12, fram: 1 } },
-    { id: '063', arstid: 'host',   ut: 'avsnitt/063-hosten-i-boken/thumbnail',   hojd: 570, x: 970 },
-    { id: '064', arstid: 'vinter', ut: 'avsnitt/064-vintern-i-boken/thumbnail',  hojd: 580, x: 970 },
-    { id: '065', arstid: 'var',    ut: 'avsnitt/065-varen-i-boken/thumbnail',    hojd: 640, x: 965, y: 692, stor: 240,   // kort ord: större, och filmens tulpaner fyller mitten (Sanna 30/11)
+    { id: '063', arstid: 'host',   ut: 'avsnitt/063-hosten-i-boken/thumbnail',   hojd: 620, x: 985, y: 700,   // lövhögen och ekollonet ur avsnittet (Sanna 2/12)
+      sak: [{ bild: '/assets/rekvisita/lov/cut/lov-rott.png', h: 96, x: 700, y: 700, vrid: 30, fram: 1 }, { bild: '/assets/rekvisita/lov/cut/lov-gult.png', h: 88, x: 790, y: 708, vrid: -20, fram: 1 }, { bild: '/assets/rekvisita/ekollon/cut/ekollon.png', h: 104, x: 615, y: 706, vrid: -8, fram: 1 }] },
+    { id: '064', arstid: 'vinter', ut: 'avsnitt/064-vintern-i-boken/thumbnail',  hojd: 620, x: 1015, y: 700,   // snögubben ur avsnittets slut (Sanna 2/12, skiss A)
+      sak: { bild: '/assets/rekvisita/snogubbe/cut/snogubbe.png', h: 320, x: 712, y: 705, fram: 1 } },
+    { id: '065', arstid: 'var',    ut: 'avsnitt/065-varen-i-boken/thumbnail',    hojd: 610, x: 982, y: 692, stor: 205,   // kort ord: större, och filmens tulpaner fyller mitten (Sanna 30/11)
       sak: [{ bild: '/produktion/three-rum/popupbok/bilder/tulpan-rod.png', h: 395, x: 561, y: 642 },
             { bild: '/assets/rekvisita/vattenkanna/cut/vattenkanna.png', h: 190, x: 668, y: 702, fram: 1 }] },
     // 066: samma kanin och årstid som 064, så titeln och märket är vanten (ord, marke, vrid; Sanna 30/11) och hjälten sitter på pulkan (thumbnail/hjalte.mjs).
-    { id: '066', arstid: 'vinter', ut: 'avsnitt/066-kaninen-och-vanten-i-boken/thumbnail', hojd: 655, x: 940, y: 700,
-      ord: 'Vanten', marke: '/assets/rekvisita/tumvantar-rosa/cut/tumvante-rosa-1.png', vrid: 14 },
+    { id: '066', arstid: 'vinter', ut: 'avsnitt/066-kaninen-och-vanten-i-boken/thumbnail', hojd: 620, x: 955, y: 700,
+      lar: 'Lär dig om vintern', ord: 'Vanten', marke: '/assets/rekvisita/tumvantar-rosa/cut/tumvante-rosa-1.png', vrid: 14 },
   ];
   // ?exempel: påhittade sommaravsnitt bredvid 062, bara för att visa hur serien ser ut (renderas inte)
   const SKISS = '/avsnitt/062-sommaren-i-boken/thumbnail/skiss/exempel';
@@ -64,11 +66,15 @@
   ];
   const ny = r => { const a = { ...ARSTID[r.arstid], ...(r.ord && { ord: r.ord, marke: r.marke, vrid: r.vrid }) }, m = document.createElement('div'); m.className = 'm';
     m.style.background = `radial-gradient(circle at 75% 25%, ${a.himmel[0]}, ${a.himmel[1]} 70%)`;
-    m.innerHTML = `<div class="mark" style="background:${a.mark}"></div>
-      <div class="marke" style="${r.stor ? "top:12px;" : ""}transform:rotate(${a.vrid || 0}deg)"><img src="${a.marke}"></div>
+    const FALL = { sno: [[330,250,9],[420,370,7],[560,140,11],[640,300,8],[700,60,7],[760,420,6],[1160,60,10],[1220,250,8],[1110,380,7],[1240,470,11],[600,470,9],[480,200,6],[1200,150,6],[690,200,10]],
+                   lov: [[600,175,100,-30,'rott'],[720,410,84,25,'gult'],[1245,62,72,15,'gult'],[470,330,72,40,'brunt']] };
+    const fall = a.fall === 'sno' ? FALL.sno.map(([x, y, r]) => `<div class="abs" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:#fff;opacity:.9;box-shadow:0 0 6px rgba(255,255,255,.8)"></div>`).join('')
+      : a.fall === 'lov' ? FALL.lov.map(([x, y, h, v, f]) => `<img class="abs" src="/assets/rekvisita/lov/cut/lov-${f}.png" style="height:${h}px;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${v}deg);filter:drop-shadow(0 4px 5px rgba(0,0,0,.18))">`).join('') : '';
+    m.innerHTML = `${fall}<svg class="abs" style="left:0;bottom:0" width="1280" height="190" viewBox="0 0 1280 190"><path d="M-10 70 Q300 20 640 60 T1290 40 V200 H-10Z" fill="${a.mark}" stroke="#fff" stroke-width="8"/></svg>
+      <div class="marke" style="transform:rotate(${a.vrid || 0}deg)"><img src="${a.marke}"></div>
       ${[r.sak || []].flat().map(k => `<img class="sak" src="${k.bild}" style="height:${k.h}px;bottom:${720 - k.y}px;left:${k.x}px;transform:translateX(-50%) rotate(${k.vrid || 0}deg);z-index:${k.fram ? 1 : 0}">`).join('')}
       <img class="hjalte" src="${r.hjalte || `/${r.ut}/hjalte-klipp.png`}" style="height:${r.hojd}px;bottom:${720 - (r.y || 665)}px;left:${r.x}px;transform:translateX(-50%)">
-      <div class="titel" style="${r.stor ? `top:auto;bottom:163px;` : ''}text-shadow:0 5px 0 ${a.skugga}"><span class="serie" style="color:${a.serie}">Kritans bok</span><b${r.stor ? ` style="font-size:${r.stor}px"` : ''}>${a.ord}</b></div>`;
+      <div class="lar">${r.lar || 'Lär dig årstiderna'}</div><div class="titel" style="text-shadow:0 6px 0 ${a.skugga},0 0 22px ${a.skugga}"><b${r.stor ? ` style="font-size:${r.stor}px"` : ''}>${a.ord}</b></div>`;
     if (a.ansikte) m.querySelector('.marke').append(document.getElementById('solansikte').content.cloneNode(true));
     return m; };
   window.BOK = BOK;
@@ -76,5 +82,5 @@
   const lista = q.has('exempel') ? [BOK[0], ...EXEMPEL] : BOK;
   if (id) { document.body.style.background = 'none'; ut.append(ny(lista.find(r => r.id === id))); }
   else for (const r of lista) { const d = document.createElement('div'); d.className = 'rad'; const l = document.createElement('div'); l.className = 'liten'; l.append(ny(r)); d.append(ny(r), l); ut.append(d); }
-  document.fonts.load('700 100px Fredoka', 'Kritans bok Sommar Höst Vinter Vår Vanten').then(() => document.body.dataset.klar = 1);
+  document.fonts.load('700 100px Fredoka', 'Lär dig årstiderna om vintern Kritans bok Sommar Höst Vinter Vår Vanten').then(() => document.body.dataset.klar = 1);
 </script>

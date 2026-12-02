@@ -1,5 +1,10 @@
 # YouTube – Avsnitt 063 Hösten i boken
 
+**Uppladdad 2026-12-02, schemalagd 6 dec 2026 12:00:** https://youtu.be/8qcx9wdSv-M (filmen från 2 dec; "Återanvänd detaljer" från den gamla, miniatyren laddad igen. Svenska undertexter uppladdade. Den gamla uppladdningen https://youtu.be/KNArjpTz-5I är privat sedan 2026-12-02.)
+
+
+**Ny miniatyr 2026-12-02 kväll** (Sanna): `thumbnail/miniatyr-bok.png` (omrenderad samma kväll) laddad i YouTube Studio.
+
 Kanal: **lilla kritan**. Fil: `film/avsnitt-063.mp4` (5:15, scenen och prenumerera-kortet sist, ingen logga sedan 28/11). Undertexter: `film/avsnitt-063.sv.srt` (Malins exakta repliker, tider från scenens radtider). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans boks mall, utan längd). Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång, berättad i den uppfällbara boken (Kritans bok, som 062 och 064): Malin berättar och räven svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
@@ -11,7 +16,7 @@ Ingen ljudkredit behövs: inga ljud i filmen är märkta CC BY i `assets/ljud/ef
 ## Titel
 
 ```
-Hösten i boken 🍂🦊 | Bilderbok för de minsta – kritan ritar ett löv | Lilla Kritan
+Lär dig årstiderna: höst 🍂🦊 | Kritans bok för de minsta | Lilla Kritan
 ```
 
 ## Beskrivning
