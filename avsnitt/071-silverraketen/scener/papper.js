@@ -9,7 +9,7 @@ const raketBild = (attr = '') => `<g ${attr}><circle cx="304.4" cy="403" r="123"
 // k 0–1: hålet växer från mitten med vaxig kant, papperet kommer närmare och raketen tonas ut (011:s papperHal, 012)
 function papperHal(k) {
   if (k >= 1) return '';
-  const e = k * k * (3 - 2 * k), z = 1 + 2.2 * k * k, o = 1 - Math.max(0, Math.min(1, (k - 0.05) / 0.3));
+  const e = k * k * (3 - 2 * k), z = 1 + 2.2 * k * k, o = 1;   // raketen bleknar inte till en genomskinlig spökbild, hålet tar den (granskningen, småsaker, 2026-12-02)
   return `<defs><filter id="halkant" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="5000"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="70" xChannelSelector="R" yChannelSelector="G"/></filter>
     <mask id="halm" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="5000"><rect x="-2000" y="-2000" width="6000" height="5000" fill="#fff"/><circle cx="${HAL[0]}" cy="${HAL[1]}" r="${(1350 * e).toFixed(1)}" fill="#000" filter="url(#halkant)"/></mask></defs>
     <g mask="url(#halm)"><g transform="translate(${HAL[0]} ${HAL[1]}) scale(${z.toFixed(4)}) translate(${-HAL[0]} ${-HAL[1]})"><rect x="-500" y="-500" width="3000" height="2100" fill="#FDFBF4"/><g opacity="${o.toFixed(3)}"><g transform="${raketLage()}">${raketBild()}</g></g></g></g>`;

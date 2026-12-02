@@ -4,7 +4,7 @@
 <svg viewBox="0 0 1920 1080"><defs></defs><g id="kamera"><g id="bild" filter="url(#boil)"></g><g id="linje"></g></g><g id="ram"></g><g id="svep"></g></svg>
 <script src="/verktyg/kritan-ritar.js"></script><script src="../papper.js"></script><script src="../silverglans.js"></script>
 <script>
-// Malin: "Titta!" 0,35 · "Något spetsigt." 2,0 (medan konturen ritas) · "En raket! En silverraket!" på svaret · "Nu åker vi!" 9,45
+// Malin: "Titta!" 0,35 · "En raket! En silverraket!" på svaret · "Nu åker vi!" 9,45 ("Något spetsigt." borttagen, Sanna 2026-12-02: kritan, ritljudet och förspelet fyller luckan)
 const T = { in: [0.45, 0.85], rit: [0.9, 5.7], vanta: [5.7, 6.4], ut: [7.0, 7.8] }, SVAR = 6.6, SILVER = 7.95, NU = 9.45, SLUT = 10.6;
 window.DURATION = SLUT; window.SANG = [0, SLUT];   // sångens förspel spelar under ritandet (som 008, Sanna 2026-12-02)
 // Detaljerna, mätta i raket.png (612×825): nosens kant, fönstrets ytterring och fönstret, mittfenans ovansida (lager/raket.py)
@@ -31,8 +31,9 @@ window.ready = (async () => {
     const R = bana(t), f = kl((t - SVAR) / 0.7), e = t - SVAR - 0.9;
     $('flytt').setAttribute('scale', '2.5'); $('brus').setAttribute('seed', Math.floor(t * 6) % 50 + 1);   // kameran står still (012, Sanna 2026-12-01)
     // raketen: fylls inifrån, hoppar och gungar på fenorna, litet skutt på "silverraket", darrar och puffar på "Nu åker vi!"
-    const darr = del(NU, NU + 0.2, t) * (1 - del(10.3, 10.55, t)), dy = -40 * bump(SVAR + 0.45, SVAR + 0.9, t) - 18 * bump(SILVER, SILVER + 0.35, t) - 4 * Math.abs(Math.sin((t - NU) * 31)) * darr,
-      v = (e > 0 ? 2.2 * Math.exp(-2 * e) * Math.sin(6.5 * e) : 0) + 0.8 * Math.sin((t - NU) * 40) * darr, L = raketLage(dy, v), [cx, cy] = RP.mitt;
+    const darr = (0.45 * del(9.2, 9.4, t) + 0.55 * del(NU, NU + 0.2, t)) * (1 - del(10.3, 10.55, t)), andas = del(8.3, 8.6, t) * (1 - del(9.3, 9.5, t)),   // andas och börjar darra 9,2, aldrig helt stilla före "Nu åker vi" (granskningen M2)
+      dy = -40 * bump(SVAR + 0.45, SVAR + 0.9, t) - 18 * bump(SILVER, SILVER + 0.35, t) - 4 * Math.abs(Math.sin((t - NU) * 31)) * darr - 7 * andas * (0.5 - 0.5 * Math.cos((t - 8.3) * 5.4)),
+      v = (e > 0 ? 2.2 * Math.exp(-2 * e) * Math.sin(6.5 * e) : 0) + 0.8 * Math.sin((t - NU) * 40) * darr + 1.2 * andas * Math.sin((t - 8.3) * 2.7), L = raketLage(dy, v), [cx, cy] = RP.mitt;
     const mask = f <= 0 ? '' : f < 1 ? `<defs><mask id="fy" maskUnits="userSpaceOnUse" x="-500" y="-500" width="1600" height="1800"><circle cx="${cx}" cy="${cy}" r="${(760 * Math.pow(sm(f), 1.2)).toFixed(1)}" fill="#fff" filter="url(#fyllkant)"/></mask></defs>` : '';
     let puffar = ''; for (const t0 of [NU + 0.1, NU + 0.45]) { const u = (t - t0) / 1.1; if (u > 0 && u < 1) { const o = 1 - del(0.45, 1, u), r = 22 + 30 * sm(u * 1.4), x = RP.x + (t0 > NU + 0.2 ? 1 : -1) * (50 + 110 * sm(u)), y = RP.y + (RP.fot - RP.mitt[1]) * RP.s + dy - 10 + 40 * sm(u); puffar += `<g opacity="${(o * (1 - del(10.3, 10.55, t))).toFixed(2)}" fill="#D8CFBC"><circle cx="${x + r * .7}" cy="${y + r * .25}" r="${r * .7}"/><circle cx="${x - r * .7}" cy="${y + r * .3}" r="${r * .6}"/><circle cx="${x}" cy="${y}" r="${r}"/></g>`; } }
     $('bild').innerHTML = f > 0 ? `${puffar}<g transform="${L}">${mask}${raketBild(f < 1 ? 'mask="url(#fy)"' : '')}${f >= 1 ? `<g mask="url(#raketmask)" opacity="${del(SVAR + 0.7, SVAR + 1.2, t).toFixed(2)}">${silverGlans(t, { svep: false })}</g>${silverGlimtar(t, del(SVAR + 0.9, SVAR + 1.3, t))}` : ''}${glansSvep((t - SILVER + 0.15) / 0.9)}</g>` : '';
@@ -45,7 +46,7 @@ window.ready = (async () => {
     $('ram').innerHTML = h; svepUt(0.5 + t / 1.6);
   };
   // Malin: filer som inte är inspelade än hoppas över (fråga Sanna innan nya ElevenLabs-repliker)
-  const rost = []; for (const [n, t] of [['titta-4', 0.35], ['nagot-spetsigt-1', 2.0], ['en-raket-silverraket-1', SVAR + 0.05], ['nu-aker-vi-1', NU]]) if ((await fetch(`${ROST}${n}.m4a`, { method: 'HEAD' })).ok) rost.push({ fil: `${ROST.slice(1)}${n}.m4a`, t, vol: 2.5 });
+  const rost = []; for (const [n, t] of [['titta-4', 0.35], ['en-raket-silverraket-1', SVAR + 0.05], ['nu-aker-vi-1', NU]]) if ((await fetch(`${ROST}${n}.m4a`, { method: 'HEAD' })).ok) rost.push({ fil: `${ROST.slice(1)}${n}.m4a`, t, vol: 2.5 });
   window.LJUD = [{ t: 0, fil: E + 'skogsljud/skogsljud-1.m4a', vol: 0.9, langd: SLUT, fade: 0.1, fadeIn: 0.8, loop: true },
     { t: T.rit[0], fil: E + 'krita-ritar/krita-ritar-1.m4a', vol: 0.6, langd: 2.4, fade: 0.5 }, { t: T.rit[0] + 1.9, fil: E + 'krita-ritar/krita-ritar-2.m4a', vol: 0.6, langd: T.rit[1] - T.rit[0] - 1.9, fadeIn: 0.5, fade: 0.4 },
     { t: SVAR + 0.1, fil: E + 'pling/pling-1.m4a', vol: 0.6, langd: 1.5, fade: 0.4 }, ...rost];

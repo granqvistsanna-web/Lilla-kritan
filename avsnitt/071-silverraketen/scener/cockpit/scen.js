@@ -2,7 +2,7 @@
 // panel on takeoff, then the fire of engine"). Allt i kod: mellangrå silvervägg, ett runt fönster med den koboltblå himlen, en
 // kontrollpanel med tre lampor och en stor gul knapp. Katten sitter bakom panelen, lamporna tänds och klistermärkena 3 · 2 · 1 slås upp
 // på orden, på "ett" trycker katten på knappen och allt skakar till. Sångtid 22,3–23,8; sedan resan (närbild på motorn).
-const T0 = 22.3, T1 = 23.8, ORD = [22.3, 22.9, 23.5], TRYCK = 23.5;
+const T0 = 22.3, T1 = 23.89, ORD = [22.3, 22.9, 23.5], TRYCK = 23.5;
 window.DURATION = T1 - T0; window.SANG = [T0, T1];
 const VAGG = '#9AA3B1', RING = '#7C8595', PANEL = '#B9C1CD', LAMPA_AV = '#6F7786', GUL = '#FFD23F', HIMMEL = '#59C658'   /* Flow-plattans gröna vägg, som starten (Sanna 2026-12-02) */;
 const KNAPP = [1250, 716],   // knappen står på panelens överkant, så att tassen når den ovanifrån
@@ -43,13 +43,13 @@ function katt() {
 window.seek = t => {
   NU = Math.min(T0 + t, T1 - 0.001);
   panel(); katt();
-  const sk = puls(TRYCK + 0.05, TRYCK + 0.12, TRYCK + 0.2, T1, NU), z = 1 + 0.04 * del(T0, T1, NU);
+  const sk = puls(TRYCK + 0.05, TRYCK + 0.1, TRYCK + 0.12, TRYCK + 0.17, NU), z = 1.04 + 0.08 * del(TRYCK - 0.15, TRYCK + 0.15, NU);   // ett kort skak och en kort åkning på "ett", sedan helt stilla 23,67–23,89 före lyftet (granskningen D1, p. 11)
   kamera(z, 960 + 4 * Math.sin(NU * 53) * sk, 540 + 3 * Math.sin(NU * 47) * sk);
-  $('over').innerHTML = ORD.map((t0, i) => klistermarke(NU, { x: 190 + 200 * i, y: 170, d: 180, t0, siffra: String(3 - i), tilt: [-5, 4, -4][i], gung: true })).join('');
+  $('over').innerHTML = ORD.map((t0, i) => klistermarke(NU, { x: 200, y: 260 + 205 * i, d: 200, t0, siffra: String(3 - i), tilt: [-5, 4, -4][i], gung: true })).join('');
   boil(NU); window.kant?.uppdatera();
 };
 const E = 'assets/ljud/effekter/';
-window.LJUD = [...ORD.map((s, i) => ({ fil: `${E}lampa-klick/lampa-klick-${i + 1}.m4a`, t: s - T0, vol: 0.5, langd: 0.6 })), { fil: `${E}klonk/klonk-1.m4a`, t: TRYCK + 0.05 - T0, vol: 0.4, langd: 0.8 }];
+window.LJUD = [...ORD.map((s, i) => ({ fil: `${E}lampa-klick/lampa-klick-${i + 1}.m4a`, t: s - T0, vol: 0.6, langd: 0.6, fadeIn: 0.002 })), { fil: `${E}klonk/klonk-1.m4a`, t: TRYCK + 0.05 - T0, vol: 0.32, langd: 0.8, fadeIn: 0.002 }];
 window.ready = (async () => {
   await laddaRiggar(['katt']);
   F = ny('katt', $('figurer')); F.stall(880, 1000, 0.95);

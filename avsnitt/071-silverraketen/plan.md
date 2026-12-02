@@ -46,7 +46,7 @@ Inga djurnamn sjungs. "Wiii!" efter nedräkningen är ett jubel, inte ett ljud s
 | Del | Plats | Bild |
 |---|---|---|
 | Sångintro | – | gemensamma jingeln, 8,7 s, svep i silver |
-| Ritintro | papper | Kritan ritar **raketen** (kontur ca 2,8 s, sedan fönster och fenor). Malin: *"Titta!"* … *"Något spetsigt."* … *"En raket! En silverraket!"* Skogsljud under |
+| Ritintro | papper | Kritan ritar **raketen** (kontur ca 2,8 s, sedan fönster och fenor). Malin: *"Titta!"* … *"En raket! En silverraket!"* Skogsljud under |
 | Vers 1 | Dammen | Raketen står vid dammen. Katten hoppar in (kliver, inte snurrar), tittar ut genom det runda fönstret. Hunden vinkar. "Tre, två, ett": klistermärkena 3 · 2 · 1 slås upp på orden (`klistermarke.js`). "Upp!": raketen lyfter, rök-puffar |
 | Refräng 1 | Stjärnhimlen | Obruten åkning upp genom ett molnband (011). "Silver, silver, glittrar så": månen skakar loss ett glitterregn, silvergnistor som singlar ner över raketen och blänker på pälsen, katten fångar några i tassen (lugnt, glest, inget blixtrande). "Upp till månen": raketen åker mot månen. "Hej, hej, månen! Här kommer vi!": katten vinkar, månen ler. Moln ner till dammen |
 | Vers 2 | Dammen | Frågelek: "Titta här!" en sked ligger på filten och katten håller upp den, glansen sveper; "Titta där!" en ring blänker i gräset vid dammen. Raketen blänker i bakgrunden, den tredje silversaken |
@@ -66,7 +66,7 @@ Tider i **sångtid** (`rader.txt`). Filmen: sångintro 8,7 s (hela jingeln) + ri
 
 | Sångtid | Rad | Plats | Bild |
 |---|---|---|---|
-| (före sången) | ritintro ca 7,5 s | papper | Kritan ritar raketen (`kritan-ritar.js`): kontur ca 2,8 s, sedan fönster och fenor. Malin: "Titta!" … "Något spetsigt." … "En raket! En silverraket!" … "Nu åker vi!". Ingen sång under ritandet. Hål i papperet in till Dammen |
+| (före sången) | ritintro ca 7,5 s | papper | Kritan ritar raketen (`kritan-ritar.js`): kontur ca 2,8 s, sedan fönster och fenor. Malin: "Titta!" … "En raket! En silverraket!" … "Nu åker vi!". Ingen sång under ritandet. Hål i papperet in till Dammen |
 | 0–12,5 | förspel, 4 takter | Dammen | Raketen står vid dammen och blänker. Hunden och ugglan står bredvid. Katten kommer in från vänster, stannar, tittar upp på raketen (reaktionsslag, öronen upp). Lugnt, ingen hast: förspelet är reaktionstid |
 | 12,5 | Titta, en raket! | Dammen | Halvnära på raketen, glansen sveper över den på "raket" |
 | 18,0 | En silvrig raket! | Dammen | Närbild: katten storögd (kawaiiögon 1 av 3), krit-gnistor runt raketen |

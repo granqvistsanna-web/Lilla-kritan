@@ -65,7 +65,7 @@ if (ts.length) {
     for (const c of effekter) {
       const i = namn.length + forst, borja = Math.max(0, fran - c.t), fade = c.fade ?? 0.3;
       if (c.loop) ingang.push('-stream_loop', -1);
-      ingang.push('-ss', borja + (c.ss ?? 0), '-i', join(ROT, c.fil));   // ss: börja så långt in i filen (en del av en replik)
+      const ss = borja + (c.ss ?? 0); if (ss > 0) ingang.push('-ss', ss); ingang.push('-i', join(ROT, c.fil));   // -ss 0 tappar filens första AAC-ram, där klonk, tindra och klick har sin attack (−12 till −46 dB, 2026-12-02)   // ss: börja så långt in i filen (en del av en replik)
       let f = `[${i}:a]aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=${c.fadeIn ?? 0.02}`;
       if (c.langd != null) { const l = Math.max(0.05, c.langd - borja); f += `,atrim=0:${l.toFixed(3)},afade=t=out:st=${Math.max(0, l - fade).toFixed(3)}:d=${(+fade).toFixed(3)}`; }   // toFixed: 5.55e-15 får ffmpeg att fela
       f += `,volume=${(c.vol * 0.4).toFixed(3)},adelay=${Math.round(Math.max(0, c.t - fran) * 1000)}:all=1[e${i}]`;

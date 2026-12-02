@@ -34,18 +34,22 @@ const vink = (a, b, f = 0) => puls(a + f, a + f + 0.35, b, b + 0.35, NU) * (84 +
 // --- silverraketen ------------------------------------------------------------------------------------------------------------------
 // Bilden: ../lager/raket.py (Sannas raket B, kant 8 px = 1 % av höjden, fönstret genomskinligt). Mått i bildens pixlar.
 const RAKET = { f: A + 'rekvisita/silverraketen/cut/raket.png', w: 612, h: 825, mitt: [305.5, 451.4], fonster: [304.4, 403.0], fonsterR: 117.2, fot: 812, munstycke: [306, 790] };
+// Fönstrets hål i raket.png börjar vid r 119 (mätt 2026-12-02). kant.js lade sin vita kant även på hålets insida, en tunn ring över katten
+// som blinkade när kamerans zoom ändrade kantens bredd (Sanna 2026-12-02: "edge around window flickering white"); den klipps bort här.
+const FHAL = 121;   // innanför r 121 är bilden halvgenomskinlig, och där lyste kantens vita igenom
 const INSIDA = '#868F9E';   // fönstrets insida: mellangrå silver (Sanna 2026-12-02, förut solgul)
 // katten i fönstret: ansiktets mitt (510, 420) lite under fönstrets mitt, öronen strax under ringens överkant
 const KATT_I = { k: 0.3, dx: 4, dy: 12 };   // mindre (Sanna 2026-12-02): axlarna inne i öppningen, så att vinkarmen går ut över kanten
 function byggRaket(p) {
   const r = { g: grupp(p, '', null) }, [fx, fy] = RAKET.fonster, R = RAKET.fonsterR;
   r.g.innerHTML = `<defs><clipPath id="fonsterklipp"><circle cx="${fx}" cy="${fy}" r="${R + 6}"/></clipPath>
+    <clipPath id="utanfonster"><path clip-rule="evenodd" d="M-200 -200H${RAKET.w + 200}V${RAKET.h + 200}H-200Z M${fx - FHAL} ${fy}a${FHAL} ${FHAL} 0 1 0 ${2 * FHAL} 0a${FHAL} ${FHAL} 0 1 0 ${-2 * FHAL} 0Z"/></clipPath>
     <filter id="alfavit" x="0" y="0" width="1" height="1"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter>
     <mask id="raketmask" maskUnits="userSpaceOnUse" x="0" y="0" width="${RAKET.w}" height="${RAKET.h}"><image href="${RAKET.f}" width="${RAKET.w}" height="${RAKET.h}" filter="url(#alfavit)"/></mask>
     <linearGradient id="glansband" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.45" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
     <circle cx="${fx}" cy="${fy}" r="${R + 6}" fill="${INSIDA}"/>
     <g class="inne" clip-path="url(#fonsterklipp)"></g>
-    <g class="kropp"><image href="${RAKET.f}" width="${RAKET.w}" height="${RAKET.h}"/></g>
+    <g clip-path="url(#utanfonster)"><g class="kropp"><image href="${RAKET.f}" width="${RAKET.w}" height="${RAKET.h}"/></g></g>
     <g class="glans" mask="url(#raketmask)"></g><g class="glimt"></g><g class="over"></g>`;
   r.inne = r.g.querySelector('.inne'); r.glansG = r.g.querySelector('.glans'); r.over = r.g.querySelector('.over'); r.glimt = r.g.querySelector('.glimt');
   window.kant?.lagg(r.g.querySelector('.kropp'));
@@ -67,7 +71,7 @@ function laga(x, y, v, len, t) { if (len < 2) return '';
 // t: silverglansen hela tiden (fasta blänk, svep var sjätte takt, glimtar; silverglans.js, Sanna 2026-12-02)
 function glans(r, u, t) {
   const x = lerp(-260, RAKET.w + 260, sm(u)), stor = u > 0 && u < 1;
-  r.glansG.innerHTML = (t === undefined ? '' : silverGlans(t, { svep: !stor })) + (stor ? `<rect x="${f1(x - 110)}" y="-200" width="220" height="${RAKET.h + 400}" fill="url(#glansband)" transform="rotate(18 ${f1(x)} ${RAKET.h / 2})" opacity="${f1(0.9 * Math.sin(Math.PI * u))}"/>` : '');
+  r.glansG.innerHTML = (t === undefined ? '' : silverGlans(t, { svep: false }))   // inga svep utan ord, bara på ordet (glans(r, u)) + (stor ? `<rect x="${f1(x - 110)}" y="-200" width="220" height="${RAKET.h + 400}" fill="url(#glansband)" transform="rotate(18 ${f1(x)} ${RAKET.h / 2})" opacity="${f1(0.6 * Math.sin(Math.PI * u))}"/>` : '');   // svepet på ordet: mjukare (Sanna 2026-12-02: "a bit less light effects")
   r.glimt.innerHTML = t === undefined ? '' : silverGlimtar(t);
 }
 // katten i fönstret (rita med ny('katt', r.inne) och stallKatt). Armen över fönsterkanten: en andra katt i r.over med bara armen.
@@ -78,16 +82,20 @@ const stallKatt = (F, lyft = 0, dx = 0) => F.stall(RAKET.fonster[0] + KATT_I.dx 
 // djupblått (−3100…−1900), rymd (över −3400). Under y 0: den gröna kullen (toppen ca y 800), samma bild.
 const REMSA = { f: A + `bakgrunder/stjarnhimlen/remsa${new URLSearchParams(location.search).get('bg') === 'orange' ? '-orange' : ''}.jpg`, x: -440, y: -5400, w: 2800, h: 6472, band: -1700 };   // ner till y 1072: kullen
 const PLATS = { f: A + 'bakgrunder/lekplatsen/lekplatsen.png', w: 1920, h: 1072, golv: 804 };   // lekplatsen (Sanna 2026-12-02: inte dammen)
-const remsaBild = () => `<image href="${REMSA.f}" x="${REMSA.x}" y="${REMSA.y}" width="${REMSA.w}" height="${REMSA.h}"/>`;
+// ett fartstreck: tunt vitt kritstreck med runda ändar (Sanna 2026-12-02: "avoid thick speed lines", en tredjedel av förut och lite svagare)
+const fartStreck = (x, y0, l, b, o) => `<line x1="${f1(x)}" y1="${f1(y0)}" x2="${f1(x)}" y2="${f1(y0 + l)}" stroke="#fff" stroke-width="${f1(4 + 3 * b)}" stroke-linecap="round" opacity="${f1(0.55 * o)}"/>`;
+const remsaBild = () => `<rect x="${REMSA.x}" y="${REMSA.y + REMSA.h - 8}" width="${REMSA.w}" height="600" fill="#FAF9F5"/><image href="${REMSA.f}" x="${REMSA.x}" y="${REMSA.y}" width="${REMSA.w}" height="${REMSA.h}"/>`;   // marken fortsätter under bildens nederkant (y 1072), annars en svart rand i helbild (kullen, 2026-12-02)
 // molnen vid skarven mellan lekplatsens vägg och himlen (delas med lekplatsens scen, så att skarven ser likadan ut)
 const SKARV = [[-80, -10, 300], [200, 20, 360], [560, -20, 320], [880, 10, 380], [1220, -15, 330], [1540, 15, 370], [1880, -5, 330], [2100, 10, 300]];
 const skarvMoln = () => `<g fill="#FAF3E0">${SKARV.map(([x, y, b]) => [0, 1, 2, 3, 4].map(i => { const f = i / 4, r = b * (0.16 + 0.10 * Math.sin(f * Math.PI)); return `<circle cx="${f1(x - b / 2 + f * b)}" cy="${f1(y - r * 0.55)}" r="${f1(r)}"/>`; }).join('') + `<rect x="${f1(x - b * .62)}" y="${f1(y - b * .1)}" width="${f1(b * 1.24)}" height="${f1(b * .17)}" rx="${f1(b * .09)}"/>`).join('')}</g>`;
-// månen (ur Sannas ark, mane-stjarnor-ark.jpg, utklippt i ../lager/mane.py) med ett glatt ansikte i kod
-const MANE = { f: A + 'bakgrunder/stjarnhimlen-saker/mane.png' };
-function mane(x, y, r, { le = 1, blink = 0, titt = [0, 0], rot = 0, sken = 0 } = {}) {   // rot: kratrarna snurrar, ansiktet står upprätt; sken: ett mjukt silverljus runt
+// månen: Flow-bilden (mane-flow-2.jpg, utklippt till cut/mane-flow.png med kant 9 px vid r 300, Sanna 2026-12-02 "create google flow moon") med ett glatt ansikte i kod.
+// Bildens yttre kant ligger på r 506,5 av 512, så bilden ritas 1,011 gånger större: månens kant hamnar exakt på r.
+const MANE = { f: A + 'bakgrunder/stjarnhimlen-saker/cut/mane-flow.png', k: 512 / 506.5 };
+function mane(x, y, r, { le = 1, blink = 0, titt = [0, 0], rot = 0, sken = 0 } = {}) {   // rot: kratrarna snurrar, ansiktet står upprätt; sken: bara en smal, svag ring (Sanna 2026-12-02: "less aura around moon"; förut tre ringar ut till 1,55 r)
   const e = r * 0.16, oy = y - r * 0.08, ox = r * 0.3, ogon = [-1, 1].map(s => blink > 0.5 ? `<path d="M${f1(x + s * ox - e)} ${f1(oy)} Q${f1(x + s * ox)} ${f1(oy - e * 0.9)} ${f1(x + s * ox + e)} ${f1(oy)}" fill="none" stroke="#5b6478" stroke-width="${f1(r * 0.05)}" stroke-linecap="round"/>`
     : `<ellipse cx="${f1(x + s * ox + titt[0])}" cy="${f1(oy + titt[1])}" rx="${f1(e * 0.62)}" ry="${f1(e * 0.85)}" fill="#3c4254"/><circle cx="${f1(x + s * ox + titt[0] + e * 0.2)}" cy="${f1(oy + titt[1] - e * 0.3)}" r="${f1(e * 0.22)}" fill="#fff"/>`).join('');
-  return `<g>${sken > 0.01 ? [1.55, 1.3, 1.12].map((k, i) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r * k)}" fill="#EEF2F8" opacity="${f1(sken * [0.08, 0.12, 0.18][i])}"/>`).join('') : ''}<image href="${MANE.f}" x="${f1(x - r)}" y="${f1(y - r)}" width="${f1(2 * r)}" height="${f1(2 * r)}" transform="rotate(${f1(rot)} ${f1(x)} ${f1(y)})"/>${ogon}
+  const R = r * MANE.k;   // sken används inte längre: inget sken eller aura runt månen (Sanna 2026-12-02)
+  return `<g><image href="${MANE.f}" x="${f1(x - R)}" y="${f1(y - R)}" width="${f1(2 * R)}" height="${f1(2 * R)}" transform="rotate(${f1(rot)} ${f1(x)} ${f1(y)})"/>${ogon}
     ${[-1, 1].map(s => `<ellipse cx="${f1(x + s * r * 0.48)}" cy="${f1(y + r * 0.12)}" rx="${f1(r * 0.11)}" ry="${f1(r * 0.065)}" fill="#e9a3b4" opacity="0.7"/>`).join('')}
     <path d="M${f1(x - r * 0.17)} ${f1(y + r * 0.14)} Q${f1(x)} ${f1(y + r * (0.14 + 0.18 * le))} ${f1(x + r * 0.17)} ${f1(y + r * 0.14)}" fill="none" stroke="#5b6478" stroke-width="${f1(r * 0.05)}" stroke-linecap="round"/></g>`;
 }
@@ -105,6 +113,19 @@ function moln(k, fran = 'upp') { if (k < 0.01) return ''; const s = fran === 'up
   return h; }
 
 // --- kameran och boilen -------------------------------------------------------------------------------------------------------------
+// Kamerans zoom (Sanna 2026-12-02: "more zoom effect for camera movements"): mjuka faktorer att multiplicera kamerans z med.
+// Lugnt, aldrig studsigt (011): ease in/out överallt, inga hopp. Boilen (2,5 px / z) och de vita kanterna (kant.js) räknas om varje bildruta,
+// så de är lika i bild hur mycket kameran än zoomar.
+//   zSkott(t, t0, t1, push = 0.06)   långsam inåkning över hela bilden (0,04–0,08)
+//   zTopp(t, [[tid, amp], …])        tydlig inzoomning på toppord ("raket", "månen", "glittrar", saken på sitt ord): in 0,45 s före ordet,
+//                                    håller 0,5 s, tillbaka på 1,0 s; amp 0,10 om inget annat anges
+//   zOppna(t, t0, fran = 1.12)       en ny plats öppnas: zoomar ut från fran till 1 på 1,6 s
+//   zLugn(t, skarvar)                fryser tiden 0,9 s före och 1,2 s efter varje kritövergång (sångtid för skarven), så att zoomen står still där
+// Exempel: K = kamera(z * zSkott(T, 30.6, 35.5) * zTopp(T, [[31.7]]), cx, cy) med T = zLugn(NU, [41.0]).
+const zSkott = (t, t0, t1, push = 0.06) => 1 + push * sm(kl((t - t0) / (t1 - t0)));
+const zTopp = (t, toppar, amp0 = 0.1) => toppar.reduce((m, [tt, amp = amp0]) => m * (1 + amp * sm(kl((t - tt + 0.45) / 0.45)) * (1 - sm(kl((t - tt - 0.5) / 1.0)))), 1);
+const zOppna = (t, t0, fran = 1.12) => lerp(fran, 1, sm(kl((t - t0) / 1.6)));
+const zLugn = (t, skarvar = []) => { for (const s of skarvar) { if (t >= s - 0.9 && t < s) return s - 0.9; if (t >= s && t < s + 1.2) return s + 1.2; } return t; };
 function kamera(z, cx, cy) { $('kamera').setAttribute('transform', `translate(${f1(960 - cx * z)} ${f1(540 - cy * z)}) scale(${z.toFixed(4)})`);
   $('flytt').setAttribute('scale', (2.5 / z).toFixed(3)); return { z, cx, cy, skarm: ([x, y]) => [960 + (x - cx) * z, 540 + (y - cy) * z] }; }
 const boil = s => $('brus').setAttribute('seed', Math.floor(s * 6) % 50 + 1);

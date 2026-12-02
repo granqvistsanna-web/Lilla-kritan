@@ -1,0 +1,74 @@
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><title>071 – outro</title><style>html,body{margin:0;background:#000;overflow:hidden}svg{display:block;width:100vw;height:100vh}</style></head><body>
+<!-- 071 Silversången, 11b, outrot (format/intro-outro.md), som 012:s outro: efter prenumerera-kortet, under sångens sista 8,1 s.
+     Kritirisen öppnar sig på papperet med dagens teckning (raketen ur ritintrot, papper.js), hunden, katten och ugglan tittar upp vid
+     nederkanten och vinkar på "Hej då, hej då!" (sångtid 184,3), raketen lyfter rakt upp och ut ur bilden, och LILLA KRITAN (introts
+     bokstäver) poppar fram där den passerar, i silver. Sist täcker introts silversvep bilden till sångens slut (191,6).
+     Scentid 0 = sångtid 182,6 (prenumerera-kortet 176,5–182,6, kortat till 6,1 s precis efter att dess iris slutit sig; M20 i granskning-dramatik.md, förut 183,2); rörelsernas tider (LYFT, SVEP …) räknas från 183,5. -->
+<svg viewBox="0 0 1920 1080"><defs></defs><g id="kamera"><g id="platta"><rect x="-200" y="-200" width="2320" height="1480" fill="#FDFBF4"/></g><g id="ord" filter="url(#boil)"></g><g id="rok"></g><g id="tag" filter="url(#boil)"></g><g id="fig" filter="url(#boil)"></g></g><g id="over"></g><g id="svep"></g></svg>
+<script src="/verktyg/blinka.js"></script><script src="/verktyg/kant.js"></script><script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+<script src="../silverglans.js"></script><script src="../varld.js"></script><script src="../papper.js"></script>
+<script>
+const S0 = 182.6, S1 = 183.5, HEJDA = 184.3, SLUTT = 191.6, FARG = '#9AA5B8', MORK = '#6F7A8E';   // silvret: papper.js svep (#B9C2D0 / #7D889C), lite mörkare så att bokstäverna syns på papperet
+const RS_ = 0.5, FOT = 590, LYFT = 2.55, SVEP = 6.3;   // raketteckningens skala och fot; lyftet och svepet i scentid
+window.DURATION = SLUTT - S0; window.SANG = [S0, SLUTT];
+window.LJUD = [['raket-start/raket-start-2', LYFT - 0.1, 0.21, 1.8], ['tindra/tindra-1', 3.15, 0.27, 1.6], ['swoosh/swoosh-1', SVEP, 0.49, 1.2]]   // vol: varje effekt toppar ca −22 dB i outro-effekter.wav (granskningen 3)
+  .map(([n, t, vol, langd]) => ({ fil: `assets/ljud/effekter/${n}.m4a`, t: t + S1 - S0, vol, langd, fade: 0.3 }));
+document.querySelector('defs').insertAdjacentHTML('beforeend', SVEPDEFS + `<filter id="krita" filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="11" result="korn"/><feTurbulence type="fractalNoise" baseFrequency="0.05 0.6" numOctaves="2" seed="4" result="strak"/><feComposite in="korn" in2="strak" operator="arithmetic" k2="0.5" k3="0.5" result="mix"/><feColorMatrix in="mix" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.2 0 0 0 2.9" result="tand"/><feComposite in="SourceGraphic" in2="tand" operator="in" result="fyll"/><feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7" result="vag"/><feDisplacementMap in="fyll" in2="vag" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="kantskugga" filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#3a4458" flood-opacity="0.22"/></filter>`);
+
+// introts handtextade versaler (012:s outro, ../../intro/index.html VERS)
+const VERS = { L: ['M14 -168 Q10 -80 14 -4 Q48 -9 84 -2', 86], I: ['M18 -170 Q22 -84 18 0', 36], A: ['M2 0 Q26 -88 48 -172 Q72 -86 96 0 M24 -60 Q50 -66 76 -58', 98], K: ['M14 -170 Q11 -84 16 0 M88 -168 Q52 -122 20 -82 Q56 -40 92 0', 94], R: ['M14 0 Q12 -86 14 -170 Q90 -178 90 -126 Q88 -86 20 -86 Q58 -44 92 0', 96], T: ['M2 -164 Q50 -172 98 -167 M50 -168 Q47 -84 52 0', 100], N: ['M14 0 Q12 -86 14 -170 Q50 -84 86 0 Q83 -86 88 -170', 102] };
+const B = []; { let x = 0; for (const c of 'LILLA KRITAN') { if (c === ' ') { x += 50; continue; } const n = B.length; B.push({ d: VERS[c][0], x, w: VERS[c][1], r: (n % 3 - 1) * 2.2, y: (n % 2) * -6 }); x += VERS[c][1] + 22; } const w = x - 22; B.forEach(b => b.x -= w / 2); }
+const OS = 1.22, OX = 960, OY = 525;
+// bokstäverna poppar fram från mitten och utåt när raketen har passerat raden
+B.forEach(b => { b.t0 = 3.15 + 0.075 * Math.abs(OX + (b.x + b.w / 2) * OS - OX) / 60; });
+const FIG = [['hund', 390, 0.35, HEJDA - S1 + 0.25, 1], ['katt', 960, 0.25, HEJDA - S1, 1], ['uggla', 1530, 0.45, HEJDA - S1 + 0.5, 711 / 760]];   // namn, x, upp vid, vinkar från, skala
+
+// raketen: står, hukar, lyfter rakt upp med en liten vickning (vänds aldrig); höjden över foten
+const hojd = t => t < LYFT ? 0 : 90 * (t - LYFT) + 950 * (t - LYFT) ** 2;
+const raketTr = (t, dy, sy, v) => `translate(960 ${f1(FOT - dy)}) rotate(${f1(v)}) scale(${RS_} ${f1(RS_ * sy)}) translate(${-RP.mitt[0]} ${-RP.fot})`;
+function stjarna(x, y, k, t) { return k > 0.01 ? `<path d="M0 -1 L.16 -.16 L1 0 L.16 .16 L0 1 L-.16 .16 L-1 0 L-.16 -.16Z" fill="#fff8e0" stroke="${MORK}" stroke-width="${f1(1.6 / k)}" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(25 * t)}) scale(${f1(k)})"/>` : ''; }
+
+let F;
+window.seek = tt => { const t = tt - (S1 - S0);   // tt: scentid (0 = sångtid 182,6); t: rörelserna, 0 = sångtid 183,5
+  NU = S0 + tt;
+  const dy = hojd(t), sy = 1 - 0.06 * bump(LYFT - 0.4, LYFT + 0.1, t) + 0.04 * bump(LYFT + 0.05, LYFT + 0.4, t), v = 2.5 * Math.sin(t * 5) * del(LYFT, LYFT + 0.3, t);
+  // rök vid foten när den lyfter, lågan under, silverglimtar i spåret
+  let rok = ''; for (let i = 0; i < 5; i++) { const t0 = LYFT - 0.1 + 0.12 * i, u = (t - t0) / 1.3, s = i % 2 ? 1 : -1; if (u > 0 && u < 1) rok += `<g fill="#E3E6EC" opacity="${f1(1 - del(0.45, 1, u))}">${[[0, 0, 1], [.75, .25, .72], [-.7, .3, .6]].map(([a, b, r]) => { const R = 18 + 26 * sm(u * 1.4); return `<circle cx="${f1(960 + s * (40 + 150 * sm(u)) * (0.6 + 0.2 * i) + a * R)}" cy="${f1(FOT - 10 - 30 * sm(u) + b * R)}" r="${f1(R * r)}"/>`; }).join('')}</g>`; }
+  for (let i = 0; i < 5; i++) { const t0 = LYFT + 0.12 + 0.18 * i, u = (t - t0) / 0.7; if (u > 0 && u < 1) rok += `<g opacity="0.75">${stjarna(960 + 36 * Math.sin(i * 2.3), FOT - hojd(t0) + 10, 11 * bump(0, 1, u), t)}</g>`; }   // färre ljuseffekter (Sanna 2026-12-02): 5 små glimtar bara i lyftet
+  $('rok').innerHTML = rok;
+  const ute = FOT - dy > -40;
+  $('tag').innerHTML = !ute ? '' : (t > LYFT ? laga(960, FOT - dy + 2, v, 60 + 40 * del(LYFT, LYFT + 0.4, t), NU) : '') +
+    `<g transform="${raketTr(t, dy, sy, v)}">${raketBild()}</g>`;   // teckningen på papperet: inga silverglimtar (färre ljuseffekter, Sanna 2026-12-02)
+  // bokstäverna ritas fram, studsar till och gungar i takt (012)
+  let kant = '', farg = ''; B.forEach((b, i) => { const k = kl((t - b.t0) / 0.3); if (k <= 0) return; const s = 1 + 0.12 * bump(b.t0 + 0.22, b.t0 + 0.5, t), g = -5 * Math.abs(Math.sin(Math.PI * (NU - TAKT0) / BEAT + i * 0.35)) * del(b.t0 + 0.5, b.t0 + 0.9, t);
+    const T = `translate(${f1(b.x)} ${f1(b.y + g)}) rotate(${b.r} ${b.w / 2} -85) translate(${b.w / 2} -85) scale(${f1(s)}) translate(${-b.w / 2} 85)`, st = `fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1.02 2" stroke-dashoffset="${(1.02 * (1 - sm(k))).toFixed(3)}"`;
+    kant += `<path transform="${T}" d="${b.d}" ${st} stroke="#fff" stroke-width="46"/>`; farg += `<path transform="${T}" d="${b.d}" ${st} stroke="${FARG}" stroke-width="30"/>`; });
+  $('ord').innerHTML = `<g transform="translate(${OX} ${OY}) scale(${OS})"><g filter="url(#kantskugga)">${kant}</g><g filter="url(#krita)">${farg}</g></g>`;
+  // figurerna tittar upp vid nederkanten, vinkar hej då, tittar efter raketen och jublar åt bokstäverna
+  for (const [n, fx, t0, tv, sk] of FIG) { const q = F[n], u = kl((t - t0) / 0.55), upp = sm(u) + 0.06 * Math.sin(Math.PI * u);
+    const efter = puls(LYFT, LYFT + 0.4, 3.6, 4.0, t), jub = puls(3.5, 3.8, 5.6, 6.0, t), ar = [8 + vink(S1 + tv, S1 + LYFT - 0.2), 8 + 90 * jub];
+    q.stall(fx, 1680 - 450 * upp, 0.74 * sk);   // helt under bildkanten innan de tittar upp (outrot börjar 0,9 s tidigare, M20)
+    q.rita(ans(q.L, 'glad', 'jatteglad', Math.max(puls(tv - 0.1, tv + 0.2, LYFT, LYFT + 0.3, t), jub)), pos(q.L, { armar: ar, upp: 0.5 * efter, rikt: n === 'hund' ? 0.25 * efter : n === 'uggla' ? -0.25 * efter : 0, strack: 0.03 * bump(t0 + 0.1, t0 + 0.55, t) - 0.03 * bump(t0 + 0.5, t0 + 0.8, t) }, liv(0.55)), true); }
+  kamera(1 + 0.02 * del(2, 6, t), 960, 540);
+  $('over').innerHTML = kritiris(lerp(0, 1400, sm(kl((tt - 0.05) / 0.75))), 960, 480, t);
+  svepInSilver((t - SVEP) / 1.6);
+  boil(NU); window.kant?.uppdatera();
+};
+
+// introts svep, första halvan (012:s svepInBla i silver, färgerna ur papper.js): kritan drar täcket in från vänster, k 0–0,46; sedan helt täckt
+function svepInSilver(k) {
+  if (k <= 0) { $('svep').innerHTML = ''; return; }
+  const inne = k >= 0.46, u = Math.min(1, k / 0.46), E = inne ? 2200 : lerp(-260, 2200, 1 - (1 - u) * (1 - u)), kantP = [];
+  for (let y = -120; y <= 1200; y += 40) kantP.push([E + 30 * Math.sin(y * 0.013) + 14 * Math.sin(y * 0.07 + 1.3) + 6 * Math.sin(y * 0.31), y]);
+  const yta = `M-400 -200 L${kantP.map(p => p.join(' ')).join(' L')} L-400 1300Z`, cy = 540 + 360 * Math.sin(u * Math.PI * 4), cv = 28 + 8 * Math.cos(u * Math.PI * 4);
+  const drag = Array.from({ length: 11 }, (_, i) => { const x = i * 250 - 380 + 30 * Math.sin(i * 2.7), w = 46 + 20 * Math.abs(Math.sin(i * 1.9)), o = 0.22 + 0.12 * Math.abs(Math.sin(i * 3.1)), b = 24 * Math.sin(i * 1.3);
+    return `<path d="M${x.toFixed(0)} -100 Q${(x + 160 + b).toFixed(0)} 540 ${(x + 320).toFixed(0)} 1180" stroke-width="${w.toFixed(0)}" opacity="${o.toFixed(2)}"/>`; }).join('');
+  const r = 'x="-400" y="-200" width="2800" height="1500"';
+  $('svep').innerHTML = `<defs><clipPath id="svep-yta"><path d="${yta}"/></clipPath></defs><g filter="url(#boil)"><g filter="url(#svep-rand)"><g clip-path="url(#svep-yta)"><rect ${r} fill="#FBF7EE"/><rect ${r} fill="#B9C2D0" opacity="0.35"/><rect ${r} fill="#B9C2D0" mask="url(#svep-m)"/><g fill="none" stroke="#7D889C" stroke-linecap="round" mask="url(#svep-m)">${drag}</g></g><path d="${yta}" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="70 9 26 7" opacity="${inne ? 0 : 0.6}"/></g></g>` +
+    (inne ? '' : `<g filter="url(#boil)"><g transform="translate(${E} ${cy}) rotate(${cv}) scale(2.8)"><path d="M-9 -2 Q0 4 9 -2 L19 -46 L19 -262 Q19 -270 11 -270 L-11 -270 Q-19 -270 -19 -262 L-19 -46 Z" fill="#B9C2D0" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke"/><path d="M-19 -78 Q0 -84 19 -78 L19 -232 Q0 -238 -19 -232 Z" fill="#7D889C"/></g></g>`);
+}
+
+window.ready = (async () => { await laddaRiggar(); F = {}; for (const [n] of FIG) F[n] = ny(n, $('fig'));
+  await Promise.all([RP.f, '../kritsvep-korn.png'].map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; }))); await bilderKlara(); window.seek(0); return true; })();
+</script></body></html>

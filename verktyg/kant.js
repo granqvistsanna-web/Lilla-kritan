@@ -63,11 +63,19 @@ function uppdatera() {
     const ru = r / s;
     k.m.setAttribute('radius', ru.toFixed(3));
     k.dm.setAttribute('scale', (0.35 * ru).toFixed(3));
-    k.t[0].setAttribute('baseFrequency', (VAG * s).toFixed(5));
-    k.t[1].setAttribute('baseFrequency', (KORN * s).toFixed(5));
-    const p = 1.6 * ru;   // filtrets ruta: plats för kanten runt saken
-    k.f.setAttribute('x', (-p / bb.width).toFixed(4)); k.f.setAttribute('width', (1 + 2 * p / bb.width).toFixed(4));
-    k.f.setAttribute('y', (-p / bb.height).toFixed(4)); k.f.setAttribute('height', (1 + 2 * p / bb.height).toFixed(4));
+    // Kornet och vågen sätts EN gång (första bildrutan) och ändras aldrig: om baseFrequency följer kamerans zoom ritas hela
+    // kornmönstret om i varje bildruta och kanten glittrar/hoppar under åkningar (071, Sanna 2026-12-02: "white rims blinking glitchy").
+    if (!k.fast) { k.t[0].setAttribute('baseFrequency', (VAG * s).toFixed(5)); k.t[1].setAttribute('baseFrequency', (KORN * s).toFixed(5)); k.fast = 1; }
+    // Filtrets ruta i sakens egna enheter, och den får bara växa: en ruta som följer bboxen flyttar filtrets pixelrutnät
+    // varje gång en arm eller ett öra rör sig, och då darrar kanten.
+    const p = 1.6 * ru + 4 / s, x0 = bb.x - p, y0 = bb.y - p, x1 = bb.x + bb.width + p, y1 = bb.y + bb.height + p;
+    if (!k.ruta || x0 < k.ruta[0] || y0 < k.ruta[1] || x1 > k.ruta[2] || y1 > k.ruta[3]) {
+      const m = 0.15 * Math.max(bb.width, bb.height);   // lite marginal, så att rutan sällan behöver växa
+      k.ruta = k.ruta ? [Math.min(k.ruta[0], x0 - m), Math.min(k.ruta[1], y0 - m), Math.max(k.ruta[2], x1 + m), Math.max(k.ruta[3], y1 + m)] : [x0 - m, y0 - m, x1 + m, y1 + m];
+      k.f.setAttribute('filterUnits', 'userSpaceOnUse');
+      k.f.setAttribute('x', k.ruta[0].toFixed(1)); k.f.setAttribute('y', k.ruta[1].toFixed(1));
+      k.f.setAttribute('width', (k.ruta[2] - k.ruta[0]).toFixed(1)); k.f.setAttribute('height', (k.ruta[3] - k.ruta[1]).toFixed(1));
+    }
   }
 }
 

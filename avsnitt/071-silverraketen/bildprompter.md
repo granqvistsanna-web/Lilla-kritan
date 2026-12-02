@@ -36,3 +36,10 @@ Image 1 is the reference for STYLE and SILVER: keep its flat wax-crayon techniqu
 ```
 
 Stjärnan som ramlar ner i mellanspelet är den mellersta. Glitterregnet görs i kod.
+
+## 4. Månen i Flow (Sanna 2026-12-02: "create google flow moon")
+Bild 1 (stil): `assets/rekvisita/silverraketen/cut/raket.png`. 1:1, Nano Banana, 2K. Ut: `assets/bakgrunder/stjarnhimlen-saker/original/mane-flow-1.jpg` (utan vit kant) och `mane-flow-2.jpg` (med vit kant, vald). Ansiktet ritas i kod ovanpå.
+
+```prompt
+Image 1 is the reference for STYLE and SILVER only: copy its flat wax-crayon technique, its fine paper grain, its soft visible crayon strokes, its silver colours, its white highlight strokes and its thick clean white sticker border EXACTLY. Not its subject. Draw ONE big round full moon seen straight on, centred, filling about 80 % of the image: a perfect soft circle in shiny light silver (#D9DDE3) with gentle lighter and slightly darker silver crayon strokes, four or five soft round crater spots in pale blue-grey of different sizes (none in the middle of the face area, keep the centre calm and smooth for a face to be added later), and one curved white highlight stroke along the upper left edge. A thick, even, clean white sticker border all the way around. Flat like a premium toddler picture book, chunky and simple for 2-year-olds, friendly and soft, shiny metal silver, not dull grey, not realistic. No face, no eyes, no mouth, no glow, no halo, no rays, no aura, no stars, no sky, no text. Pure solid white background, no shadow.
+```

@@ -1,0 +1,1 @@
+`marke-raket.png`: raketens klistermärke i slutet (09f). `raket.png` med fönstret ifyllt i insidans mellangrå (`#868F9E`) och ett ljusare blänk, så att märket inte får ett gult hål. Gjord med en kort PIL-rad i slutet-sessionen 2026-12-02 (fönstret (304,4, 403,0), r 123).
