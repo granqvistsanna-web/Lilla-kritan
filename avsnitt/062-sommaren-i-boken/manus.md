@@ -12,6 +12,8 @@
 
 ## Produktionshistorik
 
+**2026-12-02, hej då som i alla böcker (Sanna, mix 7):** slutet följer receptet *Hej då, samma i alla böcker* i `format/kritans-bok.md`. Nya repliker 76–84 (ElevenLabs v4, ur `produktion/ljud-original/roster/slut-1202/62-slut-1 … 9`, putsade och toppnormaliserade −3 dBFS) i `assets/ljud/roster/sommaren-i-boken/`. Rad 23–25 omgjorda i `storyboard/rader.mjs` och `boken.js`; 37, 38, 39, 44–46 och vilan (73–75) är borta ur slutet. Hej då-raden: sandhörnet → frågan om doppet (kvak, nick, litet skutt mot dammen) → *"Då säger vi hej då"* → solen, blommorna, sandslottet (ny närbild), dammen, var och en studsar på sitt ord → grodan vinkar → boken stängs. Bara biten 226 s → slutet renderades om och skarvades in. Scenen är nu 266,2 s (förut 269,7): rad 25 börjar 258,2, boken stängs (rad 26) 263,1.
+
 **Status:** ✅ grind 1 (manus) godkänd av Sanna 2026-11-27 (*"Ja, godkänt"*), med förslagen under Öppet som de står (egen serie med boken som intro, boken stängs i slutet, grodans rigg på kortet, kritan ritar solen). ✅ Grind 2 (rekvisita) godkänd 2026-11-27 (*"Ja, grind 3"*): `rekvisita/sol-gul.md` och `rekvisita/glass-rosa.md`, utklipp med tunnad kant (ca 1 %) och kritans konturer i `assets/rekvisita/sol-gul/` och `assets/rekvisita/glass-rosa/`. Grind 3 (rösten) klar för granskning 2026-11-27: Sannas tagning 1 (`produktion/ljud-original/roster/062/malin-tagning-1.mp3`, med hennes ändringar: *"Ha ha, hoppsan!"*, *"Ja, bra idé!"*, ett plask, barnet letar efter blommorna i stället för bladet) delad i 39 filer i `assets/ljud/roster/sommaren-i-boken/`, −3 dBFS, längderna under replikblocket. Första avsnittet i **Kritans bok**: bilderboken (`format/bilderbok.md`, skillen `bilderbok`) berättad i pop-up-boken i three.js (`produktion/three-rum/popupbok/`, prov 2 committat 2026-11-27 som a9549e55). Ingen sång. Malin pratar med grodan, och grodan svarar med kvak, ögon och små hopp. ✅ Grind 3 (rösten) godkänd 2026-11-27. ✅ Grind 4 (ljuden) klar 2026-11-27: bara befintliga ljud, grodans val per uppslag i `ljud-effekter.md`. Grind 5 (animatik) klar för granskning 2026-11-27: `storyboard/` (34 stillbilder i three.js-boken, `animatik.mp4` 2:16,5 med Malin, grodan och effekterna). Grodan är det platta kortet i stillbilderna, riggen kommer i scenen. ✅ Grind 5 godkänd 2026-11-27 (*"Ja, grind 6"*). Grind 6 (förhandsvisning) klar för granskning 2026-11-27: `scener/boken/` (`boken.js`, `boken.mp4` med `--snabb`, 2:15,5), grodans v2-rigg på kortet, kritan via `verktyg/kritan-ritar.js`. Ändringar mot manuset: glassen når nosen när grodan slickar (rad 12, armarna är för korta för en droppe uppifrån), korten fälls ner med grodan först (det som reste sig sist ligger underst), blommorna syns mer bakom busken (Sanna 27/11). Nya grodljud görs i ElevenLabs i en egen session.
 
 | | |
@@ -91,9 +93,14 @@ Lilla Kritans logotyp 1 s, sedan skrivbordet med den stängda boken. Inget kort 
 | 20 | Halvbild: grodan hoppar till stranden bredvid blommorna och tittar på dem | Vad fina! | `hopp-mjuk`, mysigt kvak |
 | 21 | Närbild, grodan lutar sig mot blommorna, blundar och luktar | Mmm … vad gott de luktar. | mysig suck |
 | 22 | Halvbild: sandslottets kort fälls upp på *"sandslott"*, hinken bredvid. Grodan klappar glatt | Och sand! Titta, ett sandslott! | `pop`, `klapp`, fniss-kvak |
-| 23 ✱ | Närbild, grodan tittar på oss | Var det en fin sommardag, grodan? *(paus: glatt kvak, nick)* | förtjust kvak |
-| 24 | Halvbild, grodan vinkar (armen bakom kroppen), solen glimtar | Hej då, grodan! Hej då, solen! | kvak hej då |
-| 25 | Samma, grodan vinkar klart | Hej då! Vi ses snart! | kvak hej då |
+| 23 | Sandhörnet och dammen, grodan glad | Åh, vilken härlig sommardag! | förtjust kvak |
+| 23b ✱ | Närbild, grodan tittar mot dammen, kvakar och nickar, sedan ett litet skutt på stället | Vad sa du, grodan? Ska du ta ett dopp i dammen? *(paus: kvak, nick)* Ja, vad skönt! | kvak, `hopp-mjuk`, fniss |
+| 23c | Halvbild, grodan tittar på oss | Då säger vi hej då. | – |
+| 24 | Solen, glimtar och blinkar på "solen" | Hej då, solen! | `glimt` |
+| 24b | Blommorna studsar och glimtar | Hej då, blommorna! | `glimt` |
+| 24c | Sandslottet nära, studsar och glimtar | Hej då, sandslottet! | `glimt` |
+| 24d | Dammen, ringar på vattnet | Hej då, dammen! | `vagor`, `plupp` |
+| 25 | Halvbild, grodan vinkar (armen bakom kroppen) | Och hej då, grodan! Vi ses! | kvak hej då |
 | 26 | Kameran glider ut ur boken. Korten fälls ner, grodan sist, pärmen slås igen | – | `prassel-tyg`, `landa-mjuk` |
 
 **Längd:** 39 röstfiler (63 s tal i tagning 1) och ca 33 bilder. Animatiken (grind 5) är 2:16,5 med loggan, kortare än planen efter Sannas strykningar i tagning 1. Förut: sikta på ca 3:00–3:20 med 057:s tempo (`GLES` 0,15 s, barnets pauser orörda: gisspauserna 3 s, letandet 5 s).
@@ -294,4 +301,14 @@ Nya repliker 65–75 i `rost-6.txt` (tagning 6, ElevenLabs **v4**, `produktion/l
 73-vad-sa-du-vila  [curious] Vad sa du, grodan? Vill du vila nu?
 74-lang-dag  [warmly] Ja, det har varit en lång dag. Bra idé!
 75-sov-gott  [softly] Ha det så bra, grodan. Sov gott!
+# tagning 7 (v4, 2026-12-02): hej då som i alla böcker, ersätter 37–39, 44–46 och 73–75
+76-harlig-sommardag  [happy] Åh, vilken härlig sommardag!
+77-dopp-i-dammen  [curious] Vad sa du, grodan? Ska du ta ett dopp i dammen?
+78-ja-vad-skont  [warm] Ja, vad skönt!
+79-da-sager-vi-hejda  [warmly] Då säger vi hej då.
+80-hejda-solen  [happy] Hej då, solen!
+81-hejda-blommorna  [warm] Hej då, blommorna!
+82-hejda-sandslottet  [playful] Hej då, sandslottet!
+83-hejda-dammen  [cheerful] Hej då, dammen!
+84-hejda-grodan-vi-ses  [warmly] Och hej då, grodan! Vi ses!
 ```

@@ -44,3 +44,15 @@
 44-hej-da-blommorna  [warmly] Hej då, blommorna!
 45-hej-da-sandslottet  [warmly] Hej då, sandslottet!
 46-hej-da-dammen  [warmly] Hej då, dammen!
+
+# Hej då, samma i alla böcker (Sanna 2026-12-02, mix 7): ElevenLabs v4, Malin, ur produktion/ljud-original/roster/slut-1202 (62-slut-1 … 9).
+# Ersätter 37, 38, 39, 44–46 (och vilan 73–75) i slutet.
+76-harlig-sommardag  [happy] Åh, vilken härlig sommardag!
+77-dopp-i-dammen  [curious] Vad sa du, grodan? Ska du ta ett dopp i dammen?
+78-ja-vad-skont  [warm] Ja, vad skönt!
+79-da-sager-vi-hejda  [warmly] Då säger vi hej då.
+80-hejda-solen  [happy] Hej då, solen!
+81-hejda-blommorna  [warm] Hej då, blommorna!
+82-hejda-sandslottet  [playful] Hej då, sandslottet!
+83-hejda-dammen  [cheerful] Hej då, dammen!
+84-hejda-grodan-vi-ses  [warmly] Och hej då, grodan! Vi ses!
