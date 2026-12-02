@@ -2623,5 +2623,13 @@
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/citron/citron-liggande.mp4",
   "status": "granska",
   "name": "Gissa Citron 16:9"
+ },
+ "gissa-druvor": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-druvor-1202-1431.mp4",
+  "duration": 22.5,
+  "rendered": "2026-12-02 14:31",
+  "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/druvor/druvor-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa Vindruvor 16:9"
  }
 }
