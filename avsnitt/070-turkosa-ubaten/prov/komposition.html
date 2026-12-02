@@ -1,12 +1,12 @@
 <!doctype html>
 <meta charset="utf-8">
-<!-- Prov: turkosa ubåten med alpackan och nallen i det stora fönstret, leoparden i det lilla. ?v=ytan|halvt|under -->
+<!-- Prov: turkosa ubåten med alpackan i det stora fönstret och nallen i det lilla, korall inne i ubåten. ?v=ytan|halvt|under -->
 <style>html,body{margin:0;background:#000}svg{display:block}</style>
 <svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
 <script>
 const V = new URLSearchParams(location.search).get('v') ?? 'ytan';
 const G = '../../../assets/karaktarer/grisen-greta/premium/cut/';
-const T = { ljus: '#33CBBC', mork: '#1D9A8E', gul: '#FFCF3A', glas: '#CDEBFA' };
+const T = { ljus: '#33CBBC', mork: '#1D9A8E', gul: '#FFCF3A', glas: '#CDEBFA', inne: '#FF9E80' };
 const HIMMEL = ['#FFDDB4', '#FFB58E'], HAV = ['#4C7FD6', '#1F3F93'];
 
 // Alpackan sitter i det stora fönstret (rigg och ansikte ur assets/karaktarer/alpackan-alma/premium/uttryck.html).
@@ -16,15 +16,15 @@ const alpacka = (x, y) => `
     <image href="${A}alma-arm-l.png" width="1024" height="1024"/>
     <image href="${A}alma-arm-r.png" width="1024" height="1024"/>
     <image href="${A}alma-body.png" width="1024" height="1024"/>
-    <image href="${A}alma-ear-l.png" width="1024" height="1024"/>
-    <image href="${A}alma-ear-r.png" width="1024" height="1024"/>
+    <image href="${A}alma-ear-l.png" width="1024" height="1024" transform="translate(349 257) rotate(-14) scale(.68 .62) translate(-349 -257)"/>
+    <image href="${A}alma-ear-r.png" width="1024" height="1024" transform="translate(672 256) rotate(14) scale(.68 .62) translate(-672 -256)"/>
     <ellipse cx="511" cy="463" rx="71" ry="68" fill="#f6eddb"/>
     <ellipse cx="418" cy="402" rx="18" ry="26" fill="#2a1d1a"/><ellipse cx="601" cy="401" rx="18" ry="26" fill="#2a1d1a"/>
     <circle cx="424" cy="392" r="6" fill="#fff"/><circle cx="607" cy="391" r="6" fill="#fff"/>
     <ellipse cx="379" cy="453" rx="28" ry="17" fill="#ec8f96" opacity=".75"/><ellipse cx="639" cy="452" rx="28" ry="17" fill="#ec8f96" opacity=".75"/>
     <path d="M488 431 Q488 423 511 423 Q534 423 534 431 Q532 442 511 452 Q490 442 488 431Z" fill="#4a2a1c"/>
-    <rect x="495" y="476" width="16" height="20" rx="4" fill="#fff" stroke="#3a2a22" stroke-width="3"/><rect x="511" y="476" width="16" height="20" rx="4" fill="#fff" stroke="#3a2a22" stroke-width="3"/>
-    <path d="M482 474 Q511 488 540 474" fill="none" stroke="#3a2a22" stroke-width="6" stroke-linecap="round"/>
+    <path d="M486 472 Q511 490 536 472" fill="none" stroke="#3a2a22" stroke-width="6" stroke-linecap="round"/>
+    <path d="M500 482 h10 v8 a5 5 0 0 1 -10 0 Z M512 482 h10 v8 a5 5 0 0 1 -10 0 Z" fill="#fff" stroke="#b9a48c" stroke-width="2"/>
   </g>`;
 
 // Gosedjuren v2 med nallens kodansikte (produktion/youtube/shorts/godnatt/nalle-v2.js, nalleAnsikte).
@@ -66,15 +66,15 @@ const ubat = (x, y, rot, under) => `
     <!-- lilla fönstret -->
     <circle cx="-215" cy="-15" r="98" fill="${T.gul}"/>
     <clipPath id="litet"><circle cx="-215" cy="-15" r="80"/></clipPath>
-    <circle cx="-215" cy="-15" r="80" fill="${T.glas}"/>
-    <g clip-path="url(#litet)">${leo(-215, -10, .3)}
+    <circle cx="-215" cy="-15" r="80" fill="${T.inne}"/>
+    <g clip-path="url(#litet)">${nalle(-215, 5, .28)}
       ${under ? `<circle cx="-215" cy="-15" r="80" fill="#6FA6E8" opacity=".18"/>` : ''}
       <path d="M-268 -60 Q-248 -82 -220 -86" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".75"/></g>
     <!-- stora fönstret med grisen -->
     <circle cx="150" cy="-25" r="178" fill="${T.gul}"/>
     <clipPath id="fonster"><circle cx="150" cy="-25" r="152"/></clipPath>
-    <circle cx="150" cy="-25" r="152" fill="${T.glas}"/>
-    <g clip-path="url(#fonster)">${alpacka(130, -10)}${nalle(240, 55, .2)}
+    <circle cx="150" cy="-25" r="152" fill="${T.inne}"/>
+    <g clip-path="url(#fonster)">${alpacka(150, -5)}
       ${under ? `<circle cx="150" cy="-25" r="152" fill="#6FA6E8" opacity=".18"/>` : ''}
       <path d="M60 -130 Q100 -165 150 -170" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".75"/>
     </g>
