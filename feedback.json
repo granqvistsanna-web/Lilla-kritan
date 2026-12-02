@@ -15861,5 +15861,95 @@
   "at": 1796249969421,
   "render": "2026-12-02 23:11 (grovklipp, ny ubåtsteckning i ritintrot)",
   "fixedAt": 1796250384571
+ },
+ "g6tcf6f2e3mx6pidd1": {
+  "ep": "071",
+  "time": "0:31",
+  "sec": 31,
+  "tags": [],
+  "note": "remove window",
+  "fixed": false,
+  "at": 1796251071781,
+  "render": "2026-12-02 23:11 (Grovklipp: alla scener, granskningarnas fixar (kullen, stjärndansen och slutet pågår fortfarande))"
+ },
+ "6ssixse1a1mx6pirvy": {
+  "ep": "071",
+  "time": "0:37",
+  "sec": 37,
+  "tags": [],
+  "note": "remove cloud band",
+  "fixed": false,
+  "at": 1796251090606,
+  "render": "2026-12-02 23:11 (Grovklipp: alla scener, granskningarnas fixar (kullen, stjärndansen och slutet pågår fortfarande))"
+ },
+ "ld1lir7sbtmx6pj094": {
+  "ep": "071",
+  "time": "0:37",
+  "sec": 37,
+  "tags": [],
+  "note": "maybe 3 spaced out bigger clouds",
+  "fixed": false,
+  "at": 1796251101448,
+  "render": "2026-12-02 23:11 (Grovklipp: alla scener, granskningarnas fixar (kullen, stjärndansen och slutet pågår fortfarande))"
+ },
+ "hz1nu9f5vymx6pjv4t": {
+  "ep": "071",
+  "time": "0:21",
+  "sec": 21,
+  "tags": [],
+  "note": "maybe just white ground and blue bg more clean no trees",
+  "fixed": false,
+  "at": 1796251141469,
+  "render": "2026-12-02 23:36 (Grovklipp: fönstret i ljust silver, remsan utan grönt, ringen på tassen i alla scener)"
+ },
+ "ywfmnoo2ezmx6pl1g6": {
+  "ep": "071",
+  "time": "1:11",
+  "sec": 71,
+  "tags": [],
+  "note": "make scene a bit longer and smoother transition to next scene",
+  "fixed": false,
+  "at": 1796251196310,
+  "render": "2026-12-02 23:36 (Grovklipp: fönstret i ljust silver, remsan utan grönt, ringen på tassen i alla scener)"
+ },
+ "akgues7nzsmx6plnnl": {
+  "ep": "071",
+  "time": "1:40",
+  "sec": 100,
+  "tags": [],
+  "note": "bigger anmals",
+  "fixed": false,
+  "at": 1796251225089,
+  "render": "2026-12-02 23:36 (Grovklipp: fönstret i ljust silver, remsan utan grönt, ringen på tassen i alla scener)"
+ },
+ "swmlxypyppmx6pme1p": {
+  "ep": "071",
+  "time": "1:58",
+  "sec": 118,
+  "tags": [],
+  "note": "polish disco room, look at red and pink song and copy but make it silver",
+  "fixed": false,
+  "at": 1796251259293,
+  "render": "2026-12-02 23:36 (Grovklipp: fönstret i ljust silver, remsan utan grönt, ringen på tassen i alla scener)"
+ },
+ "uxcfocdobxmx6pmkwp": {
+  "ep": "071",
+  "time": "2:16",
+  "sec": 136,
+  "tags": [],
+  "note": "a bit less stars",
+  "fixed": false,
+  "at": 1796251268185,
+  "render": "2026-12-02 23:36 (Grovklipp: fönstret i ljust silver, remsan utan grönt, ringen på tassen i alla scener)"
+ },
+ "71f69xvsu4mx6pmwir": {
+  "ep": "071",
+  "time": "2:17",
+  "sec": 137,
+  "tags": [],
+  "note": "abrups cut, polsih",
+  "fixed": false,
+  "at": 1796251283235,
+  "render": "2026-12-02 23:36 (Grovklipp: fönstret i ljust silver, remsan utan grönt, ringen på tassen i alla scener)"
  }
 }
