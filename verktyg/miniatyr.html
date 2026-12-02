@@ -281,7 +281,7 @@ const MINIATYRER = [
   { id:'mix-7', ut:'produktion/youtube/mix/mix-7/thumbnail', bild:'produktion/youtube/mix/mix-7/thumbnail/miniatyr-utan-text.png', farg:'#17A398',   // hjälten: thumbnail/hjalte/ (pandan, grodan och musen på ängen); turkos strimma
     sv:{ tid:'39:08', titel:['Mix','vår &','sommar'], yt:'Mix: vår och sommar! 🌷 Över en halvtimme sagor, pussel och gissa teckningen | lilla kritan' } },
   { id:'mix-6', ut:'produktion/youtube/mix/mix-6/thumbnail', bild:'produktion/youtube/mix/mix-6/thumbnail/miniatyr-utan-text.png', farg:'#C8412F',   // hjälten: thumbnail/hjalte/ (kaninen på pulkan, räven och zebran i snön); röd strimma
-    sv:{ tid:'37:55', titel:['Mix','höst &','vinter'], yt:'Mix: höst och vinter! 🍁 Över en halvtimme sagor, pussel och gissa teckningen | lilla kritan' } },
+    sv:{ tid:'44:37', titel:['Mix','höst &','vinter'], yt:'Mix: höst och vinter! 🍁 Över 40 minuter sagor, sånger, pussel och gissa teckningen | lilla kritan' } },
   { id:'mix-5', ut:'produktion/youtube/mix/mix-5/thumbnail', bild:'produktion/youtube/mix/mix-5/thumbnail/miniatyr-utan-text.png', farg:'#F28D3C',   // hjälten: thumbnail/hjalte/ (kaninen, leoparden och zebran på introts himmel och gräs); orange strimma, skiljer sig från mix 3:s gula och mix 4:s rosa
     sv:{ tid:'66:44', titel:['Mix','sjung, pussla, gissa'], yt:'Stor mix: sjung, pussla och gissa! 🧩 Över en timme barnsånger, pussel och bilderböcker | lilla kritan' } },
   { id:'mix-abc-a-j', bild:'produktion/youtube/mix/mix-abc-a-j/thumbnail/miniatyr-utan-text.png', farg:'#2FA3DC', abc:{ bokstav:'A–J' },   // hjälten: thumbnail/hjalte/ (bokstavsklossarna A, B och C, Sanna 30/11); himmelsblå strimma, som ingen av bokstäverna A–J har
@@ -320,6 +320,38 @@ const MINIATYRER = [
   { id:'gissa-lekplatsen', bild:'produktion/youtube/mix/gissa-lekplatsen-liggande/thumbnail/miniatyr-utan-text.png', farg:'#2FB3B5', hjalte:[1.4, 640, 600],
     sv:{ tid:'2:50', titel:['Gissa!','lekplatsen'], yt:'Gissa teckningen: Lekplatsen ⚽🛝 Vad kan det vara? | lilla kritan' },
     en:{ tid:'2:52', titel:['Guess!','playground'], yt:'Guess the Drawing: Playground ⚽🛝 What can it be? | Tiny Crayon TV' } },
+  // Gissa teckningen, en film (frukt och grönsaker, frukosten; liggande, ca 23 s): bilden strax efter att teckningen blivit den riktiga bilden.
+  // Ingen cirkel (korta filmer), bara svenska än så länge.
+  { id:'gissa-apelsin', bild:'produktion/youtube/shorts/gissa/frukt-och-gronsaker/apelsin/thumbnail/miniatyr-utan-text.png', farg:'#F0891E',
+    sv:{ tid:'0:24', cirkel:[], titel:['Gissa!','frukt'], yt:'Vad ritar kritan? 🍊 | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-banan', bild:'produktion/youtube/shorts/gissa/frukt-och-gronsaker/banan/thumbnail/miniatyr-utan-text.png', farg:'#F2C230',
+    sv:{ tid:'0:22', cirkel:[], titel:['Gissa!','frukt'], yt:'Vad ritar kritan? 🍌 | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-citron', bild:'produktion/youtube/shorts/gissa/frukt-och-gronsaker/citron/thumbnail/miniatyr-utan-text.png', farg:'#EBD22E',
+    sv:{ tid:'0:22', cirkel:[], titel:['Gissa!','frukt'], yt:'Vad ritar kritan? 🍋 | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-druvor', bild:'produktion/youtube/shorts/gissa/frukt-och-gronsaker/druvor/thumbnail/miniatyr-utan-text.png', farg:'#7E4FA8',
+    sv:{ tid:'0:23', cirkel:[], titel:['Gissa!','frukt'], yt:'Vad ritar kritan? 🍇 | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-artskida', bild:'produktion/youtube/shorts/gissa/frukt-och-gronsaker/artskida/thumbnail/miniatyr-utan-text.png', farg:'#5DA845',
+    sv:{ tid:'0:22', cirkel:[], titel:['Gissa!','grönsaker'], yt:'Vad ritar kritan? 🫛 | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-tomat', bild:'produktion/youtube/shorts/gissa/frukt-och-gronsaker/tomat/thumbnail/miniatyr-utan-text.png', farg:'#D9392E',
+    sv:{ tid:'0:22', cirkel:[], titel:['Gissa!','grönsaker'], yt:'Vad ritar kritan? 🍅 | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-potatis', bild:'produktion/youtube/shorts/gissa/frukt-och-gronsaker/potatis/thumbnail/miniatyr-utan-text.png', farg:'#A87A4F',
+    sv:{ tid:'0:23', cirkel:[], titel:['Gissa!','grönsaker'], yt:'Vad ritar kritan? 🥔 | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-jordgubbe', bild:'produktion/youtube/shorts/gissa/frukt-och-gronsaker/jordgubbe/thumbnail/miniatyr-utan-text.png', farg:'#D93448',
+    sv:{ tid:'0:22', cirkel:[], titel:['Gissa!','frukt'], yt:'Vad ritar kritan? 🍓 | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-melon', bild:'produktion/youtube/shorts/gissa/frukt-och-gronsaker/melon/thumbnail/miniatyr-utan-text.png', farg:'#E85A5A',
+    sv:{ tid:'0:24', cirkel:[], titel:['Gissa!','frukt'], yt:'Vad ritar kritan? 🍉 | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-svamp', bild:'produktion/youtube/shorts/gissa/frukt-och-gronsaker/svamp/thumbnail/miniatyr-utan-text.png', farg:'#8B5E3C',
+    sv:{ tid:'0:24', cirkel:[], titel:['Gissa!','grönsaker'], yt:'Vad ritar kritan? 🍄 | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-smorgas', bild:'produktion/youtube/shorts/gissa/frukost/smorgas/thumbnail/miniatyr-utan-text.png', farg:'#E0A458',
+    sv:{ tid:'0:24', cirkel:[], titel:['Gissa!','frukost'], yt:'Vad ritar kritan? 🍞 | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-mjolk', bild:'produktion/youtube/shorts/gissa/frukost/mjolk/thumbnail/miniatyr-utan-text.png', farg:'#4F7FA8',
+    sv:{ tid:'0:23', cirkel:[], titel:['Gissa!','frukost'], yt:'Vad ritar kritan? 🥛 | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-grot', bild:'produktion/youtube/shorts/gissa/frukost/grot/thumbnail/miniatyr-utan-text.png', farg:'#5B9BD5',
+    sv:{ tid:'0:24', cirkel:[], titel:['Gissa!','frukost'], yt:'Vad ritar kritan? 🥣 | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-kanelbulle', bild:'produktion/youtube/shorts/gissa/frukost/kanelbulle/thumbnail/miniatyr-utan-text.png', farg:'#C27A35',
+    sv:{ tid:'0:22', cirkel:[], titel:['Gissa!','frukost'], yt:'Vad ritar kritan? | Gissa teckningen | lilla kritan' } },
+  { id:'gissa-agg', bild:'produktion/youtube/shorts/gissa/frukost/agg/thumbnail/miniatyr-utan-text.png', farg:'#F2C230',
+    sv:{ tid:'0:24', cirkel:[], titel:['Gissa!','frukost'], yt:'Vad ritar kritan? 🥚 | Gissa teckningen | lilla kritan' } },
 ];
 // A/B: `b: { … }` på en rad ger en B-bild direkt efter A, med bara det som står i b ändrat (en sak i taget) och `test:` = vad som prövas.
 // Den renderas som miniatyr-strimma-b.png och -b-en.png. Testet görs för hand, se skill `miniatyrer` (YouTubes Test & Compare
