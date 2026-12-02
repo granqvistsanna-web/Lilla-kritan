@@ -99,8 +99,8 @@ Utsnitt: **H** helbild, **HB** halvbild, **N** närbild på ansiktet, **D** deta
 | 29 | **D** på lådan, där de tre hålen glimtar ett i taget, sedan **N** | Cirkeln, fyrkanten och trekanten. Alla i lådan. | `stolt` | `glimt` ×3, `spinn-gullig-4b` |
 | 30 | **D** på tassen som puffar lådan två gånger, och lådan skramlar (1,5 s innan Malin). Sedan **N** | Hör du? Det skramlar! | `fnissig` | `skrammel` ×2, `spinn-fniss-4` |
 | 30b | **N.** Leoparden tittar på kameran och nickar | Var det kul att städa? *(paus: leoparden svarar)* Ja, det tyckte jag också! | `glad`, svansen vippar | `spinn-gullig-4` i pausen, `spinn-gullig-2` efter |
-| 31 | **HB.** Leoparden vinkar | Hej då, leoparden! Hej då, klossarna! | `glad` | `spinn-gullig-8` (hej då) |
-| 32 | **N.** Leoparden vinkar klart | Hej då! Vi ses snart! | `kawaii` | `spinn-gullig-8b` |
+| 31 | **HB.** Leoparden vinkar | Hej då, leoparden! Hej då, klossarna! | `glad` | `spinn-gullig-8c` (hej då) |
+| 32 | **N.** Leoparden vinkar klart | Hej då! Vi ses snart! | `kawaii` | `spinn-gullig-8e` (hej då) |
 | 33 | Kritirisen runt leoparden och lådan, sedan prenumerera-kortet (`produktion/youtube/prenumerera/`) och outrot | – | – | musiken tonar ut |
 
 **Kamera:** bara hårda klipp mellan stillastående utsnitt, och ett nytt utsnitt vid varje händelse och varje reaktion. Helbild bara i rad 1, 17, 25 och 28. Zoomen in i teckningen efter ritintrot är den enda zoomen. Klippen kommer tätare än förut, men varje bild står kvar minst 0,6 s.

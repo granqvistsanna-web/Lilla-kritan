@@ -113,7 +113,7 @@ Kritsvep till julsovrummet.
 | 37 | **Närbild på ljusslingan på *"ljusen"***. Leoparden gäspar, slingan släcks lampa för lampa på *"natt"* | Och ljusen. Gäsp … god natt! | `gaspning`, små `glimt` |
 | 38 | Halvbild, rummet är mörkblått, bara stjärnan lyser. Stjärnan blinkar två gånger | Men stjärnan lyser kvar. | `tindra` |
 | 39 | Närbild på leoparden och stjärnan. Leoparden blinkar med stjärnan. Efter pausen blinkar stjärnan en gång till och leoparden hänger på | Kan du blinka som stjärnan? *(paus 4 s)* Blink, blink! Leoparden blinkar också. | `spinn-fniss` |
-| 40 | Halvbild, leoparden gäspar och vinkar sömnigt (armen bakom kroppen) | Leoparden är så trött. Hej då, leoparden! Hej då, nallen! | `spinn-gullig-8` (hej då) |
+| 40 | Halvbild, leoparden gäspar och vinkar sömnigt (armen bakom kroppen) | Leoparden är så trött. Hej då, leoparden! Hej då, nallen! | `spinn-gullig-8c` (hej då) |
 | 41 | Leoparden somnar (Somnar C): landar liggande med huvudet på kudden, i pyjamas, nallen bredvid, zzz | Hej då! Vi ses snart! | `snark-pip`, `godnatt-pling` |
 | 42 | Kritirisen runt leoparden och stjärnan | – | – |
 
