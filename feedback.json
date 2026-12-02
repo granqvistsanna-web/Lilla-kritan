@@ -15784,5 +15784,35 @@
   "at": 1796190273206,
   "render": "2026-12-01 23:54 (mjukare Gissa: päron (3:31), majs (15:17), paprika (19:28), broccoli (33:54). Resten oförändrat)",
   "fixedAt": 1796196607285
+ },
+ "by6wi3n36rmx3bpo1y": {
+  "ep": "ABC-g3",
+  "time": "2:20",
+  "sec": 140,
+  "tags": [],
+  "note": "improve frog rig for better jump animation",
+  "fixed": false,
+  "at": 1796046499078,
+  "render": "2026-11-30 14:46 (ljudmix justerad, cirka -15 LUFS)"
+ },
+ "r7brwjvozsmx3jj4eo": {
+  "ep": "ABC-g3",
+  "time": "4:25",
+  "sec": 265,
+  "tags": [],
+  "note": "needs to be hard g at the end replace",
+  "fixed": false,
+  "at": 1796059630607,
+  "render": "2026-11-30 18:01 (katten landar uppe till vänster, grisen dansar tidigare)"
+ },
+ "kzdnbm2x5omx3jja8l": {
+  "ep": "ABC-g3",
+  "time": "0:10",
+  "sec": 10,
+  "tags": [],
+  "note": "needs hard G",
+  "fixed": false,
+  "at": 1796059638165,
+  "render": "2026-11-30 18:01 (katten landar uppe till vänster, grisen dansar tidigare)"
  }
 }
