@@ -1,8 +1,7 @@
 // 071 Silversången: stjärndansen i mellanspelet (storyboard 07a–07e, sångtid 75,6–87,2), i rymden vid månen. Som blomdansen i 008:
-// fem silverstjärnor med ansikten i kod står på rad framför raketen, en tänds per slag, en våg längs raden (07a). En dansar i otakt,
-// tittar sig omkring och tumlar loss (07b). Katten blir ledsen i fönstret; stjärnan flyter upp och landar mjukt mot månens kant, och
-// månen ser efter den (07c). Månen blåser en liten puff, stjärnan flyter tillbaka till sin plats i raden, blinkar tack och raden gör en
-// sista våg i takt (07d). Ingen uggla i rymden (Sanna 2026-12-02: "no owl in space"). Katten klappar, kameran
+// fem silverstjärnor med ansikten i kod står på rad framför raketen, en tänds per slag, vågor längs raden och mjuka snurrar (07a–07c).
+// Bara dans, inget missöde (Sanna 2026-12-02: "1.27 no issue jsut dance, gets to rushed right now"; missödets kod står kvar, avstängd).
+// Ingen uggla i rymden (Sanna 2026-12-02: "no owl in space"). Katten klappar (07e), kameran
 // glider in mot månen som ler stort mitt i bild (07e) och står still på matchklippet till discokulan (07f, sångtid 87,2):
 // månen i bild mitt (960, 520), radie 300, rot = 40 × (NU − 87,2). Allt räknas ur sångtiden NU.
 const T0 = 75.6, T1 = 87.2;
@@ -27,7 +26,13 @@ const TAND = i => slag(135 + i);                          // 75,87 76,42 76,97 7
 const W1 = slag(139), W2 = slag(148);                     // vågorna: 78,07 och 84,67 (0,275 s per stjärna, ett halvt slag)
 // granskning-dramatik D3/M8 (Sanna 2026-12-02 "Yes, send all"): stjärnan vinglar i otakt 79,6–80,1, glider mjukt ut ur raden 80,1–80,5
 // (tippar högst ±20°, ingen snurr), klippet till katten när den ligger i sin bana; månen fångar den med en liten puff i helbild
-const OTAKT = 78.65, KIKA = 79.1, VINGLA = 79.6, TUMLA = 80.1, GLID = 80.5, LANDA = 82.2, PUFF = 82.5, BLAS = 82.7, TILLBAKA = 83.75, BLINKA = 83.85;
+// MISSÖDET ÄR BORTTAGET (Sanna 2026-12-02: "1.27 no issue jsut dance, gets to rushed right now"): stjärnorna bara dansar.
+// Koden för missödet ligger kvar men tiderna står efter scenens slut, så att den aldrig händer (förr: otakt 78,65, tumla 80,1, landa 82,2 …).
+const AV = 999;
+const OTAKT = AV, KIKA = AV, VINGLA = AV, TUMLA = AV, GLID = AV, LANDA = AV, PUFF = AV, BLAS = AV, TILLBAKA = AV, BLINKA = AV;
+// mjuka snurrar som går längs raden (stjärnorna får snurra): ett varv på 0,9 s, ett halvt slag isär, varannan åt andra hållet
+const SNURR = [[slag(142), 1], [slag(146), -1]];
+const snurr = i => SNURR.reduce((v, [t0, dir]) => v + dir * 360 * sm(kl((NU - t0 - 0.275 * i) / 0.9)), 0);
 const KLAPP = slag(152) - 1.1;                            // kattens klapp på slagen 152–154 (85,22 85,77 86,32)
 // granskningen (punkt 7): katten glad i närbild (07e); den ledsna kattnärbilden fick ge plats åt stjärnornas närbilder (2026-12-02);
 // katten glad i närbild (07e) och månen i närbild före matchklippet (07e2)
@@ -37,7 +42,8 @@ const KLAPP = slag(152) - 1.1;                            // kattens klapp på s
 const halv = n => slag(n);                                // slag(143.5) osv.: klipp på ett halvt slag
 const KATT_GLAD = LANDA + 0.1;                            // katten ledsen tills månen har stjärnan, sedan glad
 // färre klipp (granskningen mot receptet: 15,9 klipp/min): fångsten, puffen och tillbakafärden i en bild (07c)
-const ID = [['07a', 75.6], ['07a2', slag(137)], ['07b', slag(140)], ['07b3', halv(143.5)], ['07c', slag(146)], ['07e', slag(150)], ['07e2', slag(153)]];
+// färre och längre bilder, klipp på slagen: närbild 1–2, närbild 3–4, helbild (vågen, snurren), närbild på dansande stjärnor, 07e katten klappar, 07e2 månen
+const ID = [['07a', 75.6], ['07a2', slag(137)], ['07b', slag(140)], ['07c', slag(145)], ['07e', slag(150)], ['07e2', slag(153)]];
 
 // --- stjärnans bana ---------------------------------------------------------------------------------------------------------------------
 // Landningen mot månen: stjärnan upprätt, mitten snett ner till höger om månen (56°) så långt ut att närmaste spetsen har 5 px luft
@@ -91,11 +97,11 @@ const vag = (W, i, sen = 0) => { const q = (NU - W - sen) / 0.275 - i; return q 
 // dansen (lk-figur 3c, lugn): tyngden på slaget (sjunker och trycks ihop lite), lutningen gungar åt sidan, ansiktet efter i fas
 function stjarna(i) {
   const lit = sm((NU - TAND(i)) / 0.2), uppk = pop((NU - TAND(i)) / 0.45), x = takt(NU);
-  const titta = puls(BLAS - 0.2, BLAS + 0.2, 84.2, 84.6, NU);              // de andra står nästan still och tittar när den flyter tillbaka
+  const titta = 0;              // de andra står nästan still och tittar när den flyter tillbaka
   let amp = lit * (1 - 0.7 * titta), fas = 0;
   if (i === MISS) fas = 0.5 * del(OTAKT - 0.05, OTAKT + 0.3, NU) * (1 - del(TILLBAKA, TILLBAKA + 0.4, NU));   // i otakt: ett halvt slag efter
   const s = GUNG(x - fas), ner = (1 + Math.cos(2 * Math.PI * (x - fas))) / 2;
-  const w = Math.max(vag(W1, i, i === MISS ? 0.35 : 0), i === MISS ? 0 : vag(W2, i));   // i sista vågen blinkar otaktsstjärnan i stället      // otakts-stjärnan kommer för sent i vågen
+  const w = Math.max(vag(W1, i), vag(W2, i));   // i sista vågen blinkar otaktsstjärnan i stället      // otakts-stjärnan kommer för sent i vågen
   let [px, py] = RAD[i], d = { v: 8 * amp * s * (1 - w), dy: (7 * ner - 4) * amp - 34 * w, tryck: 0.05 * amp * (ner - 0.5) - 0.16 * w };
   let ogon = NU < TAND(i) ? 'blund' : NU < TAND(i) + 0.7 ? 'glad' : 'opp', mun = NU < TAND(i) + 0.7 ? 'skratt' : 'le', titt = [0, 0];
   if (((NU + i * 0.83) % 3.4) > 3.27 && ogon === 'opp') ogon = 'blund';
@@ -116,7 +122,7 @@ function stjarna(i) {
     else if (NU < TILLBAKA) { mun = 'skratt'; ogon = 'glad'; }
     else if (NU < BLINKA + 0.5) { mun = 'skratt'; ogon = NU > BLINKA ? 'blinka' : 'opp'; titt = [-6, 0]; }
   }
-  rita(i, { x: px, y: py + d.dy, v, k: 0.85 + 0.15 * uppk, tryck, o: 0.32 + 0.68 * lit, ogon, mun, titt });
+  rita(i, { x: px, y: py + d.dy, v: v + snurr(i), k: 0.85 + 0.15 * uppk, tryck, o: 0.32 + 0.68 * lit, ogon, mun, titt });
   return { x: px, y: py + d.dy, lit, w };
 }
 
@@ -186,11 +192,10 @@ window.seek = t => {
   const fv = R.tillVarld(RAKET.fonster);
   if (id === '07a') kamera(3.8, 1000, 762);                  // närbild stjärna 1 och 2: tänds på slag 135 och 136
   else if (id === '07a2') kamera(3.6, 1330, 766);             // närbild stjärna 3 och 4: tänds på slag 137 och 138 och dansar
-  else if (id === '07b') kamera(2.0, 1250, 782);              // halvnära raden: vågen sveper längs raden, stjärna 4 i otakt och tittar sig omkring
-  else if (id === '07b3') kamera(2.8, fv[0] - 70, fv[1] + 10);  // närbild: katten ledsen i fönstret, "oj"
-  else if (id === '07c') kamera(1.47, 1330, 560);             // halvnära månen och raden: månen fångar stjärnan med en liten puff (82,2), puffar tillbaka den, den landar i luckan, blinkar tack, raden vinkar
+  else if (id === '07b') kamera(1.08, 1090, 600);             // helbild: raketen, månen och raden; vågen, gungningen och första snurren längs raden
+  else if (id === '07c') kamera(3.6, 1150, 766);              // närbild stjärna 2 och 3: dansar, snurrar (slag 146), sista vågen (slag 148)
   else if (id === '07e') kamera(2.8, fv[0] - 70, fv[1] - 4);  // närbild: katten glad och klappar
-  else { const z = lerp(1.6, 300 / MANE_R, sm((NU - ID[7][1]) / 0.8));                                                               // månen ler stort: växer till radie 300 och står still,
+  else { const z = lerp(1.6, 300 / MANE_R, sm((NU - ID.at(-1)[1]) / 0.8));                                                               // månen ler stort: växer till radie 300 och står still,
     kamera(z, MANE_P[0], MANE_P[1] + 20 / z); }                                                                                  // mitten hela tiden på (960, 520) i bild
   // M9: raketen helt ur bild i 07e2 (den skulle annars kapas i nedre vänstra hörnet, och matchklippets cirkel ska stå ensam)
   for (const g of ['raket', 'rok']) $(g).style.display = id === '07e2' ? 'none' : '';
@@ -201,14 +206,11 @@ const E = 'assets/ljud/effekter/';
 // effekterna toppar ca −20 till −24 dB i stjarndansen-effekter.wav (granskningen punkt 3, mätt 2026-12-02); mjau-glad-filerna i assets/ är trasiga (bara ett klick, −31 till −36 dB), så mjauen tas ur originalet i produktion/ljud-original; 3 ms fadeIn så att toppen i första millisekunderna blir kvar
 window.LJUD = [
   ...[0, 1, 2, 3, 4].map(i => [`tindra/tindra-${3 + (i % 2)}`, TAND(i), 0.28, 1.2]),   // tindra-3/4 (1 och 2 är platshållare, README)
-  ['glitter/glitter-1', W1, 0.3, 1.6],
-  ['glitter/glitter-2', TUMLA - 0.05, 0.3, 1.2],                                   // D3: ett fallande "plingeling" när den glider ut ur raden
-  ['mjau-oj/mjau-oj-1', halv(143.5) + 0.2, 0.3, 1.2],                              // D3: kattens "oj" i närbilden
-  ['landa-mjuk/landa-mjuk-1', LANDA, 0.35, 0.8], ['moln-puff/moln-puff-1', LANDA - 0.1, 0.3, 1.0],   // D3: månen fångar den med en liten puff
-  ['puff/puff-1', PUFF, 0.6, 0.8], ['plopp/plopp-1', TILLBAKA - 0.05, 0.22, 0.8], ['glimt/glimt-1', BLINKA - 0.65, 2.5, 1.2],   // glimt toppar 0,71 s in
-  ['glitter/glitter-2', W2, 0.3, 1.6], ['../../../produktion/ljud-original/effekter/mjau-ny/mjau-glad-2', slag(151), 0.23, 1.0],
+  ['glitter/glitter-1', W1, 0.24, 1.6], ['glitter/glitter-2', W2, 0.3, 1.6],
+  ...SNURR.map(([t0], k) => [`tindra/tindra-${4 - k}`, t0, k ? 0.22 : 0.3, 1.2]),                 // ett litet pling när snurren börjar
+  ['../../../produktion/ljud-original/effekter/mjau-ny/mjau-glad-2', slag(151), 0.23, 1.0],
   ...[152, 153].map(n => ['klapp/klapp-1', slag(n), 0.4, 0.5]),
-  ['disco-skimmer/disco-skimmer-1', 86.45, 0.38, 0.75]]                            // D10: skimret sväller upp mot matchklippet (plinget i skarven lägger huvudsessionen)
+  ['disco-skimmer/disco-skimmer-1', 86.45, 0.38, 0.75]]                            // D10: skimret sväller upp mot matchklippet (plinget ligger i discots ljud)
   .map(([n, s, vol, langd]) => ({ fil: n.startsWith('../') ? `${E}${n}.mp3` : `${E}${n}.m4a`, t: s - T0, vol, langd, fadeIn: 0.003 }));   // 3 ms: klappen, tindra och mjauen har sin topp i första millisekunderna
 
 window.ready = (async () => {

@@ -15,7 +15,7 @@ const skedSvg = (l, blank = 0) => { const sk = l * 0.6, rx = l * 0.2, ry = l * 0
 const ASK = { kropp: '#E9A0B4', mork: '#CF7E97', ljus: '#F7C6D3', insida: '#FBDCE4', sammet: '#A8536F', sammetM: '#87405A' };
 const rundRekt = (x0, y0, x1, y1, r) => `M${f1(x0 + r)} ${f1(y0)}H${f1(x1 - r)}Q${f1(x1)} ${f1(y0)} ${f1(x1)} ${f1(y0 + r)}V${f1(y1 - r)}Q${f1(x1)} ${f1(y1)} ${f1(x1 - r)} ${f1(y1)}H${f1(x0 + r)}Q${f1(x0)} ${f1(y1)} ${f1(x0)} ${f1(y1 - r)}V${f1(y0 + r)}Q${f1(x0)} ${f1(y0)} ${f1(x0 + r)} ${f1(y0)}Z`;
 const ellD = (cx, cy, rx, ry) => `M${f1(cx - rx)} ${f1(cy)}a${f1(rx)} ${f1(ry)} 0 1 0 ${f1(2 * rx)} 0a${f1(rx)} ${f1(ry)} 0 1 0 ${f1(-2 * rx)} 0Z`;
-function ringasken(a, g = 0, id = 'ak') {
+function ringasken(a, g = 0, id = 'ak', medRing = true) {   // medRing false: katten har tagit ringen
   const W = 62, T = -66, oppen = sm((a - 0.5) / 0.5), stang = 1 - sm(a / 0.5), upp = 40 * (1 - sm((a - 0.35) / 0.65));
   const korn = `<filter id="${id}-korn" x="-0.2" y="-0.2" width="1.4" height="1.4"><feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="2" seed="5"/>
     <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.6 0.72"/><feComposite in2="SourceAlpha" operator="in" result="k"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="k"/></feMerge></filter>`;
@@ -36,7 +36,26 @@ function ringasken(a, g = 0, id = 'ak') {
     ${drag(-W + 8, -26, 9, 24)}<path d="M-9 ${T + 14}H9V${T + 26}Q0 ${T + 31} -9 ${T + 26}Z" fill="#C9CED6"/>`;   // låset i silver
   // locket stängt: kupigt lock ovanpå, plattas till mot gångjärnet när det öppnas
   const lockUt = stang > 0.01 ? `<path d="${rundRekt(-W - 2, T - 26 * stang, W + 2, T + 6, 14 * stang + 3)}" fill="${ASK.kropp}"/><path d="M${-W + 10} ${f1(T - 20 * stang)}H${W - 10}V${f1(T - 14 * stang)}H${-W + 10}Z" fill="${ASK.ljus}" opacity="0.8"/>` : '';
-  return `<defs>${korn}</defs><g filter="url(#${id}-korn)">${lockIn}${sammet}${a > 0.3 ? ring + sten : ''}${front}${lockUt}</g>`;
+  return `<defs>${korn}</defs><g filter="url(#${id}-korn)">${lockIn}${sammet}${a > 0.3 && medRing ? ring + sten : ''}${front}${lockUt}</g>`;
+}
+// ringen på kattens högra tass (Sanna 2026-12-02: "cat putting ring on tass"): ett silverband runt handleden på den synliga arm-r,
+// ritat i armbildens egna koordinater (kaj-arm-r.png, 1024-riggen), så att det följer armen, ligger utanpå tassen och får figurens vita kant.
+// Anropas efter fig.rita(...) varje bildruta. m 0 = upprätt ring där tassen tog den (L0 i armens koordinater), 1 = bandet runt handleden.
+// glans 0–1 = en mjuk glimt i stenen. Samma katt-rigg i alla scener: ringTass(F.katt) räcker där tassen syns efter månen.
+const RT = { led: [842, 605], axel: 28.4, rx: 37, ry: 8 };
+function ringTass(fig, m = 1, L0 = null, glans = 0) {
+  fig.g.querySelectorAll('.ringtass').forEach(e => e.remove());
+  const el = [...fig.g.querySelectorAll('image.arm-r')].find(e => +e.getAttribute('opacity') > 0.5) || fig.g.querySelector('image.arm-r');
+  if (!el) return;
+  const cm = document.getElementById('kamera').getCTM().inverse().multiply(el.getCTM()), sk = Math.hypot(cm.a, cm.b), phi = Math.atan2(cm.b, cm.a) * 57.2958;
+  const [lx, ly] = L0 && m < 1 ? [lerp(L0[0], RT.led[0], m), lerp(L0[1], RT.led[1], m)] : RT.led;
+  let mal = RT.axel + 90; while (mal - -phi > 90) mal -= 180; while (mal - -phi < -90) mal += 180;   // ellipsen är symmetrisk: vrid den kortaste vägen
+  const rx = lerp(23 / sk, RT.rx, m), ry = lerp(27 / sk, RT.ry, m), rot = lerp(-phi, mal, m), ix = rx * lerp(0.63, 0.86, m), iy = ry * lerp(0.685, 0.35, m);
+  const st = lerp(19 / sk, 15, m), [sx, sy] = [lerp(0, (mal > 0 ? -1 : 1) * (rx + 3), m), lerp(-ry - 4 / sk, 0, m)], sv = lerp(0, mal > 0 ? -90 : 90, m);   // stenen på bandets övre ände
+  const sten = `<g transform="translate(${f1(sx)} ${f1(sy)}) rotate(${f1(sv)}) scale(${f1(st / 19)})"><path d="M-19 -12L-11 -22H11L19 -12L0 4Z" fill="#CFEAFB"/><path d="M-19 -12H19L0 4Z" fill="#A8D3F0"/><path d="M-6 -12L0 4L6 -12Z" fill="#E6F5FE"/></g>`;
+  const ring = `<path d="${ellD(0, 0, rx, ry)} ${ellD(0, ry * 0.04, ix, iy)}" fill="#C9CED6" fill-rule="evenodd"/><path d="${ellD(0, 0, rx, ry)} ${ellD(-rx * 0.1, -ry * 0.04, rx * 0.8, ry * 0.8)}" fill="#AEB5C1" fill-rule="evenodd" opacity="0.55"/>`;
+  const g = glans > 0.01 ? silverGnista(sx, sy - 10, 26 * glans, 40 * glans) : '';
+  el.insertAdjacentHTML('afterend', `<g class="ringtass" transform="${el.getAttribute('transform') || ''}"><g transform="translate(${f1(lx)} ${f1(ly)}) rotate(${f1(rot)})">${ring}${sten}${g}</g></g>`);
 }
 const svgUrl = s => 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="${NS}" viewBox="0 0 200 200">${s}</svg>`);
 const SKED_BILD = svgUrl(`<g transform="translate(40 150) rotate(-52)">${skedSvg(180, 1)}</g>`), RING_BILD = svgUrl(`<g transform="translate(100 184) scale(1.12)">${ringasken(1, 1, 'mk')}</g>`);

@@ -206,6 +206,7 @@ window.seek = t => {
   if (kl0[1] === STAMP) regn += damm();
   $('gnistor').innerHTML = regn;
   $('marken').innerHTML = dansmarke(NU);
+  $('over').innerHTML = TON + mork();
   boil(NU); window.kant?.uppdatera();
 };
 
@@ -217,12 +218,16 @@ window.LJUD = [['pling/pling-2', 87.2, 0.3, 1.2], ['disco-skimmer/disco-skimmer-
 
 document.querySelector('defs').insertAdjacentHTML('beforeend', `<filter id="ljusoskarpa" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="30"/></filter><filter id="kaglaoskarpa" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="9"/></filter>
   <linearGradient id="kagla" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1150"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.5"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
-  <radialGradient id="vinjett" cx="50%" cy="48%" r="75%"><stop offset="0.55" stop-color="#101a40" stop-opacity="0"/><stop offset="1" stop-color="#101a40" stop-opacity="1"/></radialGradient>
+  <radialGradient id="klippmork" gradientUnits="userSpaceOnUse" cx="960" cy="520" r="900"><stop offset="0.36" stop-color="#141B45" stop-opacity="0"/><stop offset="0.6" stop-color="#141B45" stop-opacity="0.85"/><stop offset="1" stop-color="#141B45" stop-opacity="1"/></radialGradient><radialGradient id="vinjett" cx="50%" cy="48%" r="75%"><stop offset="0.55" stop-color="#101a40" stop-opacity="0"/><stop offset="1" stop-color="#101a40" stop-opacity="1"/></radialGradient>
   <filter id="ikonkant" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter><filter id="dekalskugga" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
   <filter id="markkorn" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="9" result="v"/><feDisplacementMap in="SourceGraphic" in2="v" scale="4" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -6 2.3" result="p"/><feComposite in="p" in2="d" operator="in" result="pk"/><feMerge><feMergeNode in="d"/><feMergeNode in="pk"/></feMerge></filter>`);
 // varm ton och vinjett över allt (013), dansmärket under
-$('over').innerHTML = `<rect width="1920" height="1080" fill="#FFB27A" opacity="0.07" style="mix-blend-mode:soft-light"/><rect width="1920" height="1080" fill="url(#vinjett)" opacity="0.13"/>`;
-$('rum').innerHTML = `<rect y="-600" width="1920" height="700" fill="rgb(28,43,102)"/><image href="/avsnitt/071-silverraketen/lager/disco-silver.jpg" width="1920" height="1080"/>`;
+// matchklippet: mörk kant runt kulan de första 0,35 s, så att ljusheten inte hoppar från månbildens marinblå (Sanna 2026-12-02)
+const mork = () => { const k = 1 - ease((NU - 87.2) / 0.35); return k > 0.001 ? `<rect width="1920" height="1080" fill="url(#klippmork)" opacity="${f1(k)}"/>` : ''; };
+const TON = `<rect width="1920" height="1080" fill="#FFB27A" opacity="0.07" style="mix-blend-mode:soft-light"/><rect width="1920" height="1080" fill="url(#vinjett)" opacity="0.13"/>`;
+
+// ovanför rummet (syns i utdragningen): väggen speglad uppåt, så att blänken fortsätter utan skarv
+$('rum').innerHTML = `<image href="/avsnitt/071-silverraketen/lager/disco-silver.jpg" width="1920" height="1080" transform="translate(0 3) scale(1 -1)"/><image href="/avsnitt/071-silverraketen/lager/disco-silver.jpg" width="1920" height="1080"/>`;
 
 window.ready = (async () => {
   await laddaRiggar();

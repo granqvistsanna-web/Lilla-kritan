@@ -10,7 +10,7 @@
 // fönstret utan lagerbyte mitt i bild: i fönstret byts den mot katten i R.inne (klippt i fönstret) när den är helt inne i cirkeln.
 const DEL = window.DEL || 1;
 // DEL 1: katten ensam på kullen (Sanna 2026-12-02 "remove cats friends from intro scene"), lite större (370 px); hunden och ugglan finns bara i landningen
-const [T0, T1] = { 1: [10.6, 22.3], 2: [41.0, 60.6], 3: [163.0, 173.0], 4: [41.0, 60.6] }[DEL];
+const [T0, T1] = { 1: [10.6, 22.3], 2: [41.0, 60.6], 3: [163.0, 173.0], 4: [41.0, 63.36] }[DEL];   // DEL 4 till 63,36: ringscenen lånar refräng 2:s första rad (60,6 + 5 × 0,552)
 window.DURATION = T1 - T0; window.SANG = [T0, T1];
 
 const KS = DEL === 1 ? 0.52 : 0.46, US = KS * 711 / 760, KH = 711 * KS, GOLV = 905;   // kroppshöjd 711 (katt, hund) och 760 (ugglan) i riggen → alla 327 px
@@ -192,12 +192,16 @@ function del3(id) {
 // granskningen 2026-12-02: helbilden närmare när katten kliver ut (05a2, katten ca 40 %), klipp till kratern på "där" (05c2), reaktion i närbild
 // efter "glittrar så" (05r, förvånad → glad), sedan starten (05e) fram till det hårda klippet på 60,6
 const DAR = 55.7, PEK4 = DAR - 0.6;   // armen uppe på "Titta", klippet på "där"   // "Titta där!": "där" ca 55,7 (whisper, ±0,3)
-const ID4 = [['05a', 41.0], ['05a2', 43.5], ['05b', 47.6], ['05c', 52.0], ['05c2', DAR], ['05d', 56.75], ['05r', 58.85]];   // 05e (starten, 0,6 s) borttagen: reaktionen till klippet 60,6 (kontrollen 2026-12-02)
+const ID4 = [['05a', 41.0], ['05a2', 43.5], ['05b', 47.6], ['05c', 52.0], ['05c2', DAR], ['05d', 56.75], ['05r', 58.85], ['05f', 60.048], ['05g', 62.256]];   // 05e (starten) borttagen; 05f–05g: katten tar ringen och sätter den på tassen (Sanna 2026-12-02), klippen på slagen
 const LAND4 = 43.0, UT4 = [43.2, 43.4], KLONK4 = 43.42, HOPP4 = [43.45, 44.85],   // HOPP4: går ut bakom raketens högra sida med rullen
       BOJ_PUT = [45.4, 45.7], SLAPP_PUT = 45.75, RULL = [45.9, 46.65], HOPP_SIT = [46.8, 47.25];
 const SLAPP = 51.5, BOJ_IN = [51.1, 51.5], GLITTER = 52.6, START4 = 60.0;
 const KX_SIT = 1000, YB = GOLV + 2, RR = 30;          // katten sitter vid 1000; filtens mittlinje; rullens radie (världens px)
 const KRATER = [1600, 925];                            // kraterns mitt: asken står på botten, främre kanten ritas framför askens fot
+// ringen (Sanna 2026-12-02 "cat putting ring on tass"): reser sig 60,05, skuttar över koppen till kraterns vänstra kant, böjer sig, tassen når ringens
+// vänsterkant på slaget 61,704 (ringen följer tassen och glider upp till handleden), håller upp tassen, glimt och vicka i takt (05g) till klippet 63,36
+const RNARA = 62.256, RGLANS = 62.4, RSTA = 60.048, RHOPP = [60.35, 61.152], RKONT = 61.704, RLYFT = [61.75, 62.2], RB = 0.85, RA = 35, RUPP = 95;
+let KX_RING, RING_L0;
 let KX_PUT, PUT_D, CUP_X, CUPO, XL, XR, BS = 1, BP = 1;                // mäts i ready (tassen i böjen)
 const SITT = s => ({ ben: [40 * s, 40 * s], benY: [-40 * s, -40 * s], sank: 48 * s, bred: 0.03 * s });
 const bojO = b => ({ upp: -0.8 * b, rikt: 0.6 * b, strack: -0.04 * b, bred: 0.03 * b, armar: [8, lerp(8, 0, b)] });
@@ -272,6 +276,18 @@ function del4(id) {
     f = { ...ans(L, 'nyfiken', 'jatteglad', Math.max(0.6 * glad0 * (1 - titt), kul)), titt: [8 * titt, 6 * titt * (1 - kul)] };
     P = b > 0.01 ? pos(L, bojO(b)) : pos(L, { rikt: 0.6 * titt, upp: -0.4 * titt * (1 - kul), strack: -0.06 * land, bred: 0.04 * land }, liv(0.5));
     kattUte(KX_PUT, GOLV, KS, f, P); bojKatt(F.ute, b > 0.01 ? b : -0.6 * land); holl = NU < SLAPP_PUT ? 1 : 0;
+  } else if (NU >= RSTA) {
+    // ringen: reser sig från filten, ett stort skutt över koppen, böjer sig mot asken, tassen når ringen, rätar på sig med ringen på tassen
+    const s0 = 1 - del(RSTA, RSTA + 0.28, NU), q = kl((NU - RHOPP[0]) / (RHOPP[1] - RHOPP[0])), x = lerp(KX_SIT, KX_RING, sm(q)), hopp = -120 * Math.sin(Math.PI * q);
+    const nar = del(RKONT - 0.5, RKONT - 0.04, NU), upp = sm(del(RLYFT[0], RLYFT[1], NU)), landa = bump(RHOPP[1] - 0.02, RHOPP[1] + 0.25, NU);
+    b = RB * sm(nar) * (1 - upp);
+    const vick = id === '05g' ? 7 * Math.sin(2 * Math.PI * (NU - RNARA) / BEAT) * del(RNARA + 0.1, RNARA + 0.3, NU) : 0;   // vickar tassen i takt
+    const a = b > 0.01 ? lerp(8, RA, sm(nar)) : 8, aUpp = lerp(RA, RUPP, upp) + vick;
+    f = { ...ans(L, 'glad', 'jatteglad', 0.6 + 0.4 * upp), titt: [10 * (1 - upp) + 6 * upp, 8 * nar * (1 - upp) - 10 * upp] };
+    P = b > 0.01 ? pos(L, { ...bojO(b), armar: [8, upp > 0 ? aUpp : a] })
+      : pos(L, { ...SITT(s0), rikt: 0.45 + 0.15 * upp, upp: -0.2 * nar + 0.35 * upp, armar: [8, upp > 0 ? aUpp : a], lyft: hopp + 14 * landa, strack: -0.05 * landa, bred: 0.04 * landa }, q > 0 && q < 1 ? {} : liv(0.4));
+    kattUte(x, GOLV, KS, f, P); bojKatt(F.ute, b);
+    if (NU >= RKONT) ringTass(F.ute, sm(del(RLYFT[0] + 0.05, RLYFT[1], NU)), RING_L0, bump(RGLANS, RGLANS + 0.7, NU));
   } else {
     // skuttar upp på filten och sätter sig; 05b: böjer sig mot koppen, tar skeden, håller upp den, ställer tillbaka den; 05c: tittar och pekar
     const q = kl((NU - HOPP_SIT[0]) / (HOPP_SIT[1] - HOPP_SIT[0])), x = lerp(KX_PUT, KX_SIT, sm(q)), lyft = -70 * Math.sin(Math.PI * q);
@@ -310,7 +326,7 @@ function del4(id) {
   const [ax, ay] = ASK_P(), lock = del(RING_ORD - 0.35, RING_ORD + 0.45, NU), sg = bump(GLITTRAR - 0.25, GLITTRAR + 0.65, NU);   // M6: locket 0,4 s på "ring"; gnistskuren på "glittrar", inte efter
   const fram = 1 - (1 - del(DAR, DAR + 0.5, NU)) ** 3 - 0.05 * bump(DAR + 0.45, DAR + 0.8, NU);   // asken helt nere i kratern tills "där", reser sig sedan bakom främre kanten
   $('ring').innerHTML = `<clipPath id="kraterklipp"><rect x="${KRATER[0] - 205}" y="-2000" width="410" height="${KRATER[1] + 2006}"/></clipPath>
-    <g clip-path="url(#kraterklipp)"><g transform="translate(${ax} ${f1(ay + 240 * (1 - fram))})">${ringasken(lock, sg)}</g></g>`;
+    <g clip-path="url(#kraterklipp)"><g transform="translate(${ax} ${f1(ay + 240 * (1 - fram))})">${ringasken(lock, sg, 'ak', NU < RKONT)}</g></g>`;
   glans(R, -1, NU);   // inget svep efter landningen (inget ord, färre ljuseffekter)
   const [sx, sy] = haller ? [sp[0] + SKED_L * 0.75 * Math.cos(sv / 57.3), sp[1] + SKED_L * 0.75 * Math.sin(sv / 57.3)] : sp;
   // färre ljuseffekter (Sanna 2026-12-02): två gnistor per ord i stället för tre–fyra, mindre, 75 % opacitet
@@ -320,13 +336,15 @@ function del4(id) {
     + [[0, -0.72, -0.6], [0.3, 0.68, -0.9]].map(([dd, a, c]) => silverGnista(KRATER[0] + a * 205, KRATER[1] + c * 30, 26 * bump(PEK4 + dd, PEK4 + dd + 0.9, NU), 30 * NU)).join('')   // D2: två gnistor i kraterkanten på "Titta" + silverGnista(ax - 4, ay - 151, 17 * sg, 45 * NU) + '</g>';
   // kameran
   // zoom (071-storyboard 2026-12-02): månen öppnas utzoomad efter kritövergången (42,2), inåkning i varje bild, toppar på saken och "glittrar"
-  const T = zLugn(NU, [41.0, 60.6]);
+  const T = zLugn(NU, [41.0, 63.36]);
   if (id === '05a') K = kamera(1, 960, 540);   // stilla bild: raketen kommer ner i den (D9)
   else if (id === '05a2') K = kamera(1.28, 750, 601);   // klipp på klonken: raketen, katten och filten, katten ca 40 % (bildutsnitt.md)
   else if (id === '05b') { const [z, cx, cy] = utsnitt('halv', { x: (KX_SIT + CUP_X) / 2, golv: GOLV, kropp: KH }, 0.5), p = del(47.6, 52.0, NU); K = kamera(z * zIn(T, SKED_ORD - 0.35, 0.08), cx, cy); }   // en åkning på "sked"
   else if (id === '05c') K = kamera(1.32, 1350, 660);   // katten ca 50 % och kratern, raketen helt utanför till vänster (M4)
   else if (id === '05c2') K = kamera(2.1 * (1 + 0.1 * sm(del(DAR, 56.75, NU))), 1715, 800);   // halvnära mot kratern (asken reser sig), katten helt utanför till vänster, inom månytans bild (x < 2180)
-  else if (id === '05r') K = kamera(2.4, KX_SIT, 700);   // närbild: hela hjälmen och ansiktet
+  else if (id === '05r') K = kamera(2.4, KX_SIT, 700);
+  else if (id === '05f') K = kamera(1.32, 1350, 660);   // som 05c: filten, koppen och kratern, raketen utanför
+  else if (id === '05g') K = kamera(2.3, KX_RING + 70, 690);   // närbild: ansiktet och tassen med ringen   // närbild: hela hjälmen och ansiktet
   else if (id === '05d') K = kamera(4.0 * zIn(T, GLITTRAR - 0.35, 0.06), ax, ay - 72);   // en åkning på "glittrar"
   else K = kamera(1.0, 960, 540 - 140 * lyft);   // 05e: kameran följer raketen uppåt en bit
   $('over').innerHTML = '';   // inga moln (kritövergångar vid skarvarna) och inga klistermärken på "sked"/"ring" (Sanna 2026-12-02): skeden blänker, asken öppnas
@@ -348,7 +366,13 @@ async function klarMane() {
   // rullen: där tassen når när katten står och böjer sig; filten börjar där
   let t0; [BP, t0] = sok(YB - RR, b => { kattUte(0, GOLV, KS, ans(F.ute.L, 'glad', 'glad', 0), pos(F.ute.L, bojO(b))); bojKatt(F.ute, b); return tass(F.ute); });
   XL = KX_SIT - 190; XR = CUP_X + 120; KX_PUT = XL + RR - t0[0] - 0.55 * RR; PUT_D = [XL + RR, t0[1]];
-  window.MATT = { SKED0, CUPO, XL, XR, KX_PUT, PUT_D, BS, BP };
+  // ringen: där katten står så att tassen (böjd RB, armen RA) når ringens vänsterkant, och var ringen ligger i armens koordinater då
+  const RINGC = [KRATER[0], KRATER[1] + 30 - 94];   // ringens mitt i den öppna asken (ringasken: ry = T − 28)
+  kattUte(0, GOLV, KS, ans(F.ute.L, 'glad', 'glad', 0), pos(F.ute.L, { ...bojO(RB), armar: [8, RA] })); bojKatt(F.ute, RB);
+  KX_RING = RINGC[0] - 23 - tass(F.ute)[0];
+  kattUte(KX_RING, GOLV, KS, ans(F.ute.L, 'glad', 'glad', 0), pos(F.ute.L, { ...bojO(RB), armar: [8, RA] })); bojKatt(F.ute, RB);
+  { const el = [...F.ute.g.querySelectorAll('image.arm-r')].find(e => +e.getAttribute('opacity') > 0.5), m = $('kamera').getCTM().inverse().multiply(el.getCTM()).inverse(), q = new DOMPoint(...RINGC).matrixTransform(m); RING_L0 = [q.x, q.y]; }
+  window.MATT = { SKED0, CUPO, XL, XR, KX_PUT, PUT_D, BS, BP, KX_RING, RING_L0, tassRing: tass(F.ute) };
 }
 
 window.seek = t => {
@@ -379,7 +403,7 @@ window.LJUD = ({
   4: [['raket-start/raket-start-1', 41.0, 0.25, 2.0], ['landa-mjuk/landa-mjuk-2', LAND4, 0.6, 1.0], ['moln-puff/moln-puff-3', LAND4 + 0.05, 0.5, 1.4],
     ['klonk/klonk-1', KLONK4, 0.4, 0.6], ...stegLjud(HOPP4[0], HOPP4[1], 2), ['pling/pling-4', PEK4 - 0.08, 0.45, 1.6], ['plopp/plopp-1', DAR + 0.05, 0.5, 0.6], ['lampa-klick/lampa-klick-4', RING_ORD + 0.05, 0.35, 0.3], ['landa-mjuk/landa-mjuk-1', RULL[0], 0.35, 0.8], ['mjau-gullig/mjau-gullig-1', 46.3, 0.45, 1.2],
     ['hopp-mjuk/hopp-mjuk-1', HOPP_SIT[0], 0.45, 0.8], ['tindra/tindra-2', BLANK, 0.3, 1.6], ['glimt/glimt-1', GLITTER, 0.25, 1.2],
-    ['glimt/glimt-2', RING_ORD - 0.4, 0.25, 1.2], ['glitter/glitter-1', GLITTRAR - 0.25, 0.45, 1.0]],
+    ['glimt/glimt-2', RING_ORD - 0.4, 0.25, 1.2], ['glitter/glitter-1', GLITTRAR - 0.25, 0.45, 1.0], ['hopp-mjuk/hopp-mjuk-2', RHOPP[0], 0.4, 0.8], ['landa-mjuk/landa-mjuk-3', RHOPP[1], 0.4, 0.8], ['glimt/glimt-2', RKONT, 0.35, 1.0], ['tindra/tindra-1', RGLANS, 0.3, 1.4]],
 })[DEL].map(([n, s, vol, langd]) => ({ fil: `${E}${n}.m4a`, t: s - T0, vol: niva(n, vol), langd, fadeIn: 0.003 }));   // 3 ms: attacken på klonk, tindra och klistra är kvar
 
 window.ready = (async () => {

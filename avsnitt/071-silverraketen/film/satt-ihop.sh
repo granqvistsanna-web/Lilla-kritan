@@ -11,9 +11,11 @@ UT=${1:-film/avsnitt-071-grovklipp.mp4}; BREDD=${2:-1280}; HOJD=$((BREDD*9/16))
 R=../..; KV=$R/verktyg/kritovergang; E=$R/assets/ljud/effekter; PREN=$R/produktion/youtube/prenumerera
 # del:längd[:övergång ut]  (övergången ligger på skarven efter delen)
 DELAR=(intro/intro:8.7 scener/kritan-ritar/kritan-ritar:10.6 scener/kullen/kullen:11.7 scener/cockpit/cockpit:1.6
-  scener/resan/resan:17.1:b-9aa1b0 scener/manen/manen:19.6 scener/refrang2/refrang2:15.0
+  scener/resan/resan:17.1:b-9aa1b0 scener/manen/manen:22.36 scener/refrang2/refrang2:12.24
   scener/stjarndansen/stjarndansen:11.6 scener/discot/discot:32.2 scener/slutet/slutet:43.6
   scener/kullen/landning/landning:10.0 scener/kritiris/kritiris:3.5 $PREN/prenumerera:6.1 scener/outro/outro:9.0)
+for d in "${DELAR[@]}"; do f=${d%%:*}; [ -f $f.mp4 ] || continue   # en del som renderas just nu (ingen moov) ger en film som slutar för tidigt
+  ffprobe -v error -show_entries format=duration -of csv=p=0 $f.mp4 >/dev/null 2>&1 || { echo "trasig eller ofärdig del: $f.mp4 (renderas den?)" >&2; exit 1; }; done
 T=film/.tmp; rm -rf $T; mkdir -p $T; ST="aformat=sample_rates=48000:channel_layouts=stereo"
 for d in "${DELAR[@]}"; do o=$(echo $d | cut -d: -f3); [ -z "$o" ] || [ -f $KV/bilder/$o.mov ] || node $KV/render.mjs $o >&2; done
 ffmpeg -loglevel error -y -i $E/skrrrrt-kort/skrrrrt-kort-1.m4a -i $E/skrrrrt-kort/skrrrrt-kort-2.m4a -i $E/skrrrrt-kort/skrrrrt-kort-3.m4a -i $E/skrrrrt-kort/skrrrrt-kort-4.m4a -i $E/swoosh/swoosh-1.m4a -filter_complex \
@@ -35,6 +37,8 @@ for d in "${DELAR[@]}"; do f=$(echo $d | cut -d: -f1); l=$(echo $d | cut -d: -f2
   k=$((k+1)); t=$(python3 -c "print(round($t+$l,3))"); done
 ffmpeg -loglevel error -y "${vin[@]}" -filter_complex "${vf}${vl}concat=n=$k:v=1:a=0[v]" -map "[v]" -r 30 -c:v libx264 -preset veryfast -crf 20 $T/bild.mp4
 ffmpeg -loglevel error -y "${ain[@]}" -i intro/jingel.m4a -i sang.m4a -filter_complex "${fx}[$ai:a]$ST,atrim=0:8.7,afade=t=out:st=8.35:d=0.35[j];[$((ai+1)):a]$ST,adelay=8700|8700[s];${al}[j][s]amix=inputs=$((ai+2)):duration=longest:normalize=0,apad,atrim=0:$t[a]" -map "[a]" -c:a pcm_s24le $T/mix.wav
+VL=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 $T/bild.mp4)
+python3 -c "import sys; sys.exit(abs($VL-$t)>0.1)" || { echo "bilden är $VL s men ljudet $t s: någon del är kortare än sin längd i DELAR" >&2; exit 1; }
 M=$(ffmpeg -hide_banner -i $T/mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | awk '/^\{/,/^\}/')
 v() { echo "$M" | sed -n "s/.*\"$1\" : \"\(.*\)\".*/\1/p"; }
 ffmpeg -loglevel error -y -i $T/bild.mp4 -i $T/mix.wav -filter_complex \
