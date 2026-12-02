@@ -81,6 +81,11 @@ Filmerna ligger i `frukt-och-gronsaker/<ord>/<ord>-liggande.mp4` (1920×1080, li
 | citron | 🍋 | `Kritan ritar en gul oval … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a yellow oval … what can it be? Guess in the pause, and watch it hop away!` |
 | druvor | 🍇 | `Kritan ritar ett lila moln … vad blir det? Gissa i pausen, och se det skutta iväg!` | `The crayon draws a purple cloud … what can it be? Guess in the pause, and watch it hop away!` |
 | artskida | 🫛 | `Kritan ritar en lång grön båt … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a long green boat … what can it be? Guess in the pause, and watch it hop away!` |
+| tomat | 🍅 | `Kritan ritar en röd boll … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a red ball … what can it be? Guess in the pause, and watch it hop away!` |
+| potatis | 🥔 | `Kritan ritar en brun knölig oval … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a lumpy brown oval … what can it be? Guess in the pause, and watch it hop away!` |
+| jordgubbe | 🍓 | `Kritan ritar ett rött hjärta … vad blir det? Gissa i pausen, och se det skutta iväg!` | `The crayon draws a red heart … what can it be? Guess in the pause, and watch it hop away!` |
+| melon | 🍉 | `Kritan ritar en grön halvcirkel … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a green half circle … what can it be? Guess in the pause, and watch it hop away!` |
+| svamp | 🍄 | `Kritan ritar en ljus liten fot … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a little pale stem … what can it be? Guess in the pause, and watch it hop away!` |
 
 ## Uppladdade
 

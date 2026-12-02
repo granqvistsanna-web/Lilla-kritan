@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – jordgubbe</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../teckning.js';
+import bilder from '../bilder/mat-b/konturer.js';
+import { visa } from '../bilder/nya-2026-12-02/bild.js';
+// Korta streck längs varje uppmätt prick (ellips), som kiwins frön.
+const streck = p => p.map(([x, y, rx, ry, v]) => {
+  const a = (v + (ry > rx ? 90 : 0)) * Math.PI / 180, l = Math.max(4, Math.max(rx, ry) - Math.min(rx, ry));
+  return `M${(x - Math.cos(a) * l).toFixed(1)} ${(y - Math.sin(a) * l).toFixed(1)} L${(x + Math.cos(a) * l).toFixed(1)} ${(y + Math.sin(a) * l).toFixed(1)}`;
+}).join(' ');
+const { R, F, bild, kontur, fyll } = forbered('jordgubbe', 640, bilder);
+// Ett rött hjärta först; de gula fröna och den gröna kronan avslöjar jordgubben efter frågan.
+await visa({
+  rost: 3, svar: 'En jordgubbe!', saga: 'Jordgubben är söt.',
+  en: { svar: 'A strawberry!', saga: 'The strawberry is sweet.', latText: 'Hop' },
+  lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'fron', bild, mjuk: true,
+  liv: { typ: 'skuttaut', hopp: 5, studs: 55, sek: 3.2 },
+  streck: [
+    kontur('kropp', 2.2),
+    fyll('rod', 'kropp', '#C6262E', 3.0),
+    ['fron', R.pa(streck(bilder.jordgubbe.fron)), '#F2C230', 13, 1.8],
+    kontur('krona', 1.3),
+    fyll('gron', 'krona', '#4E9B4C', 1.1),
+  ],
+}, bilder.jordgubbe);
+</script>

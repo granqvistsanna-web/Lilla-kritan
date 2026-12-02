@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – melon</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../teckning.js';
+import bilder from '../bilder/mat-b/konturer.js';
+import { visa } from '../bilder/nya-2026-12-02/bild.js';
+// Korta streck längs varje uppmätt prick (ellips), som kiwins frön.
+const streck = p => p.map(([x, y, rx, ry, v]) => {
+  const a = (v + (ry > rx ? 90 : 0)) * Math.PI / 180, l = Math.max(4, Math.max(rx, ry) - Math.min(rx, ry));
+  return `M${(x - Math.cos(a) * l).toFixed(1)} ${(y - Math.sin(a) * l).toFixed(1)} L${(x + Math.cos(a) * l).toFixed(1)} ${(y + Math.sin(a) * l).toFixed(1)}`;
+}).join(' ');
+const { R, F, bild, kontur, fyll } = forbered('melon', 470, bilder);
+// En grön halvcirkel (en båt? en skål?), röd insida; de svarta kärnorna avslöjar melonen efter frågan.
+await visa({
+  rost: 4, svar: 'En melon!', saga: 'Melonen är saftig.',
+  en: { svar: 'A watermelon!', saga: 'The watermelon is juicy.', latText: 'Hop' },
+  lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'karnor', bild, mjuk: true,
+  liv: { typ: 'skuttaut', hopp: 5, studs: 50, sek: 3.2 },
+  streck: [
+    kontur('skal', 2.2),
+    fyll('gron', 'skal', '#2F6B34', 2.4),
+    kontur('fruktkott', 1.6, '#F3E6C4', 16),
+    fyll('rod', 'fruktkott', '#EE5A5A', 2.6),
+    ['karnor', R.pa(streck(bilder.melon.karnor)), '#1E1A17', 16, 1.6],
+  ],
+}, bilder.melon);
+</script>

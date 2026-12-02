@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – tomat</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../teckning.js';
+import bilder from '../bilder/mat-b/konturer.js';
+import { visa } from '../bilder/nya-2026-12-02/bild.js';
+// Korta streck längs varje uppmätt prick (ellips), som kiwins frön.
+const streck = p => p.map(([x, y, rx, ry, v]) => {
+  const a = (v + (ry > rx ? 90 : 0)) * Math.PI / 180, l = Math.max(4, Math.max(rx, ry) - Math.min(rx, ry));
+  return `M${(x - Math.cos(a) * l).toFixed(1)} ${(y - Math.sin(a) * l).toFixed(1)} L${(x + Math.cos(a) * l).toFixed(1)} ${(y + Math.sin(a) * l).toFixed(1)}`;
+}).join(' ');
+const { R, F, bild, kontur, fyll } = forbered('tomat', 600, bilder);
+// En röd boll först (ett äpple? en boll?); den gröna stjärnan överst avslöjar tomaten efter frågan.
+await visa({
+  rost: 1, svar: 'En tomat!', saga: 'Tomaten är röd.',
+  en: { svar: 'A tomato!', saga: 'The tomato is red.', latText: 'Hop' },
+  lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'krona', bild, mjuk: true,
+  liv: { typ: 'skuttaut', hopp: 5, studs: 55, sek: 3.2 },
+  streck: [
+    kontur('kropp', 2.2),
+    fyll('rod', 'kropp', '#DE3B2F', 3.2),
+    kontur('krona', 1.3),
+    fyll('gron', 'krona', '#4E9B4C', 1.1),
+  ],
+}, bilder.tomat);
+</script>

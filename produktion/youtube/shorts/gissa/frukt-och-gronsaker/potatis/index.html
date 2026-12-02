@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – potatis</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../teckning.js';
+import bilder from '../bilder/mat-b/konturer.js';
+import { visa } from '../bilder/nya-2026-12-02/bild.js';
+// Korta streck längs varje uppmätt prick (ellips), som kiwins frön.
+const streck = p => p.map(([x, y, rx, ry, v]) => {
+  const a = (v + (ry > rx ? 90 : 0)) * Math.PI / 180, l = Math.max(4, Math.max(rx, ry) - Math.min(rx, ry));
+  return `M${(x - Math.cos(a) * l).toFixed(1)} ${(y - Math.sin(a) * l).toFixed(1)} L${(x + Math.cos(a) * l).toFixed(1)} ${(y + Math.sin(a) * l).toFixed(1)}`;
+}).join(' ');
+const { R, F, bild, kontur, fyll } = forbered('potatis', 470, bilder);
+// En brun knölig oval (en sten? ett bröd?); de små ögonen i skalet kommer efter frågan.
+await visa({
+  rost: 2, svar: 'En potatis!', saga: 'Potatisen växer i jorden.',
+  en: { svar: 'A potato!', saga: 'The potato grows in the ground.', latText: 'Hop' },
+  lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'ogon', bild, mjuk: true,
+  liv: { typ: 'skuttaut', hopp: 5, studs: 45, sek: 3.4 },
+  streck: [
+    kontur('kropp', 2.6),
+    fyll('brun', 'kropp', '#C99560', 3.6),
+    ['strak', R.pa('M260 360 Q420 330 560 350 M330 600 Q480 640 640 610 M640 420 Q740 410 800 450'), '#DDB683', 10, 0.9, 'kropp'],
+    ['ogon', R.pa(bilder.potatis.ogon.map(([x, y]) => gissa.spiral(x, y, 16)).join(' ')), '#7A5031', 9, 1.4],
+  ],
+}, bilder.potatis);
+</script>

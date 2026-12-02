@@ -108,6 +108,7 @@ En enda rörelse, som den riktiga saken gör. Samma regel som i avsnitten: urkli
 | hallon, kiwi, morot, gurka | skuttar ut åt höger |
 | apelsin | studsar och rullar ut åt höger |
 | banan, citron, vindruvor, ärtskida | skuttar ut åt höger |
+| tomat, potatis, jordgubbe, melon, svamp | skuttar ut åt höger |
 
 ## Godnattsagan
 

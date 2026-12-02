@@ -20,7 +20,7 @@ Urklippen ligger i `assets/rekvisita/`, så tecknaren ritas direkt på bilden (`
 
 ## Omgång B – nya grönsaker och bär (5 nya bilder)
 
-**Status 2026-12-02:** Malins tio repliker är inspelade och ligger som `svar.m4a`/`saga.m4a` i `tomat/`, `potatis/`, `jordgubbe/`, `melon/` och `svamp/` (tagning i `produktion/ljud-original/roster/gissa-teckningen/frukt-och-gronsaker/`). Bilderna saknas: Flow-kopplingen svarade "fetch failed" och OpenArt hade bara 21 krediter. Prompterna (Nano Banana Pro, 1:1, `apelsin.png` som stilreferens, ljusgrå bakgrund, klipps med `cutout.py`) står i `bilder/mat-b/prompter.md`.
+**Status 2026-12-02:** Malins tio repliker är inspelade och ligger som `svar.m4a`/`saga.m4a` i `tomat/`, `potatis/`, `jordgubbe/`, `melon/` och `svamp/` (tagning i `produktion/ljud-original/roster/gissa-teckningen/frukt-och-gronsaker/`). Bilderna gjordes i Flow samma dag (Nano Banana Pro, 0 krediter), klipptes med `bilder/mat-b/klipp.py` och mättes med `bilder/mat-b/spara-konturer.py` (potatisens ögon, jordgubbens frön och melonens kärnor mäts ur bilden). Filmerna är byggda, liggande, och ligger på feedbacksidan som `gissa-<ord>`. Prompterna (Nano Banana Pro, 1:1, `apelsin.png` som stilreferens, ljusgrå bakgrund, klipps med `cutout.py`) står i `bilder/mat-b/prompter.md`.
 
 Bilderna görs först och visas för Sanna, i samma prompt som hallon och kiwi (`frukt-och-gronsaker/bilder/README.md`), sedan ritas strecken efter bilden.
 

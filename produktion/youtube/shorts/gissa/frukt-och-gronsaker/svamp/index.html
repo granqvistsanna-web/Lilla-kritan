@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – svamp</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../teckning.js';
+import bilder from '../bilder/mat-b/konturer.js';
+import { visa } from '../bilder/nya-2026-12-02/bild.js';
+// Korta streck längs varje uppmätt prick (ellips), som kiwins frön.
+const streck = p => p.map(([x, y, rx, ry, v]) => {
+  const a = (v + (ry > rx ? 90 : 0)) * Math.PI / 180, l = Math.max(4, Math.max(rx, ry) - Math.min(rx, ry));
+  return `M${(x - Math.cos(a) * l).toFixed(1)} ${(y - Math.sin(a) * l).toFixed(1)} L${(x + Math.cos(a) * l).toFixed(1)} ${(y + Math.sin(a) * l).toFixed(1)}`;
+}).join(' ');
+const { R, F, bild, kontur, fyll } = forbered('svamp', 640, bilder);
+// Först en ljus fot (en flaska? en stubbe?); den bruna hatten ovanpå avslöjar svampen efter frågan.
+await visa({
+  rost: 5, svar: 'En svamp!', saga: 'Svampen växer i skogen.',
+  en: { svar: 'A mushroom!', saga: 'The mushroom grows in the forest.', latText: 'Hop' },
+  lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'hatt', bild, mjuk: true,
+  liv: { typ: 'skuttaut', hopp: 5, studs: 55, sek: 3.2 },
+  streck: [
+    kontur('fot', 1.8),
+    fyll('ljus', 'fot', '#F1E3C6', 2.4),
+    kontur('hatt', 2.2),
+    fyll('brun', 'hatt', '#A0683F', 3.0),
+  ],
+}, bilder.svamp);
+</script>
