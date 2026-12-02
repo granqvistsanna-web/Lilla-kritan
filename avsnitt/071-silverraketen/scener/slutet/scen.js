@@ -33,13 +33,15 @@ let F, R;
 const TZ = () => NU;   // hårt klipp på slaget 119,4 (ingen kritövergång längre, Sanna 2026-12-02)
 
 // --- hjälpare --------------------------------------------------------------------------------------------------------------------
-const katt = (f, p = {}, l = liv(0.6), lyft = 0, dx = 0) => { const L = F.katt.L; stallKatt(F.katt, lyft, dx); F.katt.rita(f, pos(L, p, l), false); };
+const katt = (f, p = {}, l = liv(0.6), lyft = 0, dx = 0) => { const L = F.katt.L; stallKatt(F.katt, lyft, dx); F.katt.rita(f, pos(L, p, l), false); ringTass(F.katt, 1, null, ringGlans()); };
+// silverringen på kattens högra tass sedan månen (kullen/saker.js ringTass, Sanna 2026-12-02 "cat putting ring on tass"); stenen glimtar på "ring" och "glittrar"
+const ringGlans = () => Math.max(bump(RING - 0.1, RING + 0.7, NU), bump(GLITTRAR_G - 0.1, GLITTRAR_G + 0.7, NU));
 // vinken i fönstret, som resan 04d: kroppen lutar åt vänster, högerarmen vinkar bredvid huvudet bakom kroppen (aldrig en armkopia framför)
 function vinkKatt(f, a, b, extra = {}) {
   const L = F.katt.L, k = puls(a, a + 0.4, b, b + 0.4, NU), w = 2 * Math.PI * 1.25 * (NU - a - 0.35), s = NU < a + 0.35 ? 0 : Math.sin(w) * del(a + 0.35, a + 0.6, NU);
   let P = pos(L, { rikt: 0.3, upp: 0.2, ...extra }, liv(0.6));
   P = { ...P, armar: [P.armar[0], lerp(P.armar[1], 62 + 14 * s + 40.8, k)], fram: [P.fram?.[0] || 0, 0], luta: (P.luta || 0) + k * (-9 + 1.5 * s) };
-  stallKatt(F.katt, -14 * k, -22 * k); F.katt.rita(f, P, false);
+  stallKatt(F.katt, -14 * k, -22 * k); F.katt.rita(f, P, false); ringTass(F.katt, 1, null, ringGlans());
 }
 // fartstreck (vita kritstreck i världen bredvid raketen, tonar in och ut), som resan
 function fartstreck(mx, my, s, k, v) { let h = ''; if (k <= 0) return h;

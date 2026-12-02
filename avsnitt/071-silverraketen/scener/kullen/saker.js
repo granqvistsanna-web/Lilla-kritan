@@ -42,7 +42,7 @@ function ringasken(a, g = 0, id = 'ak', medRing = true) {   // medRing false: ka
 // ritat i armbildens egna koordinater (kaj-arm-r.png, 1024-riggen), så att det följer armen, ligger utanpå tassen och får figurens vita kant.
 // Anropas efter fig.rita(...) varje bildruta. m 0 = upprätt ring där tassen tog den (L0 i armens koordinater), 1 = bandet runt handleden.
 // glans 0–1 = en mjuk glimt i stenen. Samma katt-rigg i alla scener: ringTass(F.katt) räcker där tassen syns efter månen.
-const RT = { led: [842, 605], axel: 28.4, rx: 37, ry: 8 };
+const RT = { led: [866, 615], axel: 28.4, rx: 38, ry: 12 };   // ytterst på den ljusa tassen, så att ringen syns också när armen vinkar bakom kroppen (06d, 10a)
 function ringTass(fig, m = 1, L0 = null, glans = 0) {
   fig.g.querySelectorAll('.ringtass').forEach(e => e.remove());
   const el = [...fig.g.querySelectorAll('image.arm-r')].find(e => +e.getAttribute('opacity') > 0.5) || fig.g.querySelector('image.arm-r');
@@ -51,9 +51,14 @@ function ringTass(fig, m = 1, L0 = null, glans = 0) {
   const [lx, ly] = L0 && m < 1 ? [lerp(L0[0], RT.led[0], m), lerp(L0[1], RT.led[1], m)] : RT.led;
   let mal = RT.axel + 90; while (mal - -phi > 90) mal -= 180; while (mal - -phi < -90) mal += 180;   // ellipsen är symmetrisk: vrid den kortaste vägen
   const rx = lerp(23 / sk, RT.rx, m), ry = lerp(27 / sk, RT.ry, m), rot = lerp(-phi, mal, m), ix = rx * lerp(0.63, 0.86, m), iy = ry * lerp(0.685, 0.35, m);
-  const st = lerp(19 / sk, 15, m), [sx, sy] = [lerp(0, (mal > 0 ? -1 : 1) * (rx + 3), m), lerp(-ry - 4 / sk, 0, m)], sv = lerp(0, mal > 0 ? -90 : 90, m);   // stenen på bandets övre ände
+  // stenen på bandets övre ände i bild, eller den ände som är längst från kroppen när bandet ligger ner, så att den aldrig hamnar mot hjälmen när armen vinkar
+  const kam = document.getElementById('kamera').getCTM().inverse(), vp = (M, x, y) => [M.a * x + M.c * y + M.e, M.b * x + M.d * y + M.f];
+  const [bx] = vp(kam.multiply(el.parentNode.getCTM()), 512, 470), mr = mal / 57.2958;
+  const [p1, p0] = [1, -1].map(sg => vp(cm, RT.led[0] + sg * (rx + 3) * Math.cos(mr), RT.led[1] + sg * (rx + 3) * Math.sin(mr)));
+  const sida = Math.abs(p1[1] - p0[1]) > Math.abs(p1[0] - p0[0]) ? (p1[1] < p0[1] ? 1 : -1) : (Math.abs(p1[0] - bx) > Math.abs(p0[0] - bx) ? 1 : -1);   // stående band: övre änden; liggande: bort från kroppen
+  const st = lerp(19 / sk, 22, m), [sx, sy] = [lerp(0, sida * (rx + 3), m), lerp(-ry - 4 / sk, 0, m)], sv = lerp(0, sida * 90, m);
   const sten = `<g transform="translate(${f1(sx)} ${f1(sy)}) rotate(${f1(sv)}) scale(${f1(st / 19)})"><path d="M-19 -12L-11 -22H11L19 -12L0 4Z" fill="#CFEAFB"/><path d="M-19 -12H19L0 4Z" fill="#A8D3F0"/><path d="M-6 -12L0 4L6 -12Z" fill="#E6F5FE"/></g>`;
-  const ring = `<path d="${ellD(0, 0, rx, ry)} ${ellD(0, ry * 0.04, ix, iy)}" fill="#C9CED6" fill-rule="evenodd"/><path d="${ellD(0, 0, rx, ry)} ${ellD(-rx * 0.1, -ry * 0.04, rx * 0.8, ry * 0.8)}" fill="#AEB5C1" fill-rule="evenodd" opacity="0.55"/>`;
+  const ring = `<path d="${ellD(0, 0, rx, ry)} ${ellD(0, ry * 0.04, ix, iy)}" fill="#C9CED6" fill-rule="evenodd" stroke="#7F889A" stroke-width="${f1(lerp(3 / sk, 5, m))}"/><path d="${ellD(0, 0, rx, ry)} ${ellD(-rx * 0.1, -ry * 0.04, rx * 0.8, ry * 0.8)}" fill="#AEB5C1" fill-rule="evenodd" opacity="0.55"/>`;
   const g = glans > 0.01 ? silverGnista(sx, sy - 10, 26 * glans, 40 * glans) : '';
   el.insertAdjacentHTML('afterend', `<g class="ringtass" transform="${el.getAttribute('transform') || ''}"><g transform="translate(${f1(lx)} ${f1(ly)}) rotate(${f1(rot)})">${ring}${sten}${g}</g></g>`);
 }

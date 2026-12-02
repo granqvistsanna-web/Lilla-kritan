@@ -37,7 +37,7 @@ for d in "${DELAR[@]}"; do f=$(echo $d | cut -d: -f1); l=$(echo $d | cut -d: -f2
   k=$((k+1)); t=$(python3 -c "print(round($t+$l,3))"); done
 ffmpeg -loglevel error -y "${vin[@]}" -filter_complex "${vf}${vl}concat=n=$k:v=1:a=0[v]" -map "[v]" -r 30 -c:v libx264 -preset veryfast -crf 20 $T/bild.mp4
 ffmpeg -loglevel error -y "${ain[@]}" -i intro/jingel.m4a -i sang.m4a -filter_complex "${fx}[$ai:a]$ST,atrim=0:8.7,afade=t=out:st=8.35:d=0.35[j];[$((ai+1)):a]$ST,adelay=8700|8700[s];${al}[j][s]amix=inputs=$((ai+2)):duration=longest:normalize=0,apad,atrim=0:$t[a]" -map "[a]" -c:a pcm_s24le $T/mix.wav
-VL=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 $T/bild.mp4)
+VL=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 $T/bild.mp4 | tr -d ,)
 python3 -c "import sys; sys.exit(abs($VL-$t)>0.1)" || { echo "bilden är $VL s men ljudet $t s: någon del är kortare än sin längd i DELAR" >&2; exit 1; }
 M=$(ffmpeg -hide_banner -i $T/mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | awk '/^\{/,/^\}/')
 v() { echo "$M" | sed -n "s/.*\"$1\" : \"\(.*\)\".*/\1/p"; }

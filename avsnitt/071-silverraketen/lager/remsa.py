@@ -18,10 +18,10 @@ rnd = random.Random(71)
 
 # färgerna nerifrån och upp (y i remsan, 0 = överst): kobolt, under molnbandet, rosa, rymd
 TEAL_VAGG = (89, 198, 88)   # Flow-plattans egen gröna vägg (Sanna 2026-12-02: "use original bg from the flow bg")
-NYCKEL = [(0, (14, 14, 36)), (1300, (28, 26, 72)), (2200, (36, 40, 112)), (3000, (30, 62, 172)), (3350, (31, 79, 209)),   # utan het rosa (Sanna 2026-12-02)
+NYCKEL = [(0, (14, 14, 36)), (1300, (28, 26, 72)), (2200, (36, 40, 112)), (2900, (42, 63, 174)),   # utan het rosa (Sanna 2026-12-02)
           *([(3800, (246, 150, 62)), (6472, (250, 164, 74))] if VAR == 'orange' else
-            # grönt → kobolt i en lång mjuk övergång genom havsgrönt och ljusblått, mitt bakom molnbandet (Sanna 2026-12-02: "polish transition")
-            [(3560, (40, 104, 210)), (3780, (56, 140, 200)), (4000, (68, 170, 168)), (4250, (80, 190, 116)), (4500, TEAL_VAGG), (6472, TEAL_VAGG)])]
+            # utan grönt i himlen (Sanna 2026-12-02, bilddesign 05): ljusblått → kobolt → indigo → rymd; Flow-plattans gröna vägg blir himmel (nedan)
+            [(3400, (31, 95, 209)), (3900, (63, 151, 224)), (4300, (108, 196, 238)), (4700, (134, 207, 240)), (6472, (158, 220, 245))])]
 MARK, MARKDRAG = ((150, 98, 60), (178, 124, 82)) if VAR == 'orange' else ((50, 108, 64), (76, 138, 86))   # brun mark / mörkgrön mark   # orange himmel vid starten, bytet göms bakom molnbandet (Sanna 2026-12-02)
 ys = np.array([k[0] for k in NYCKEL], float); cs = np.array([k[1] for k in NYCKEL], float)
 y = np.arange(H, dtype=float)
@@ -106,8 +106,12 @@ if VAR == 'teal':
     pl = np.array(Image.open(P / 'skogen-gron.png').convert('RGB')).astype(float); tom = np.array(Image.open(P / 'skogen-gron-tom.png').convert('RGB')).astype(float)
     vagg = (np.abs(pl - tom).sum(2) < 18) & (np.arange(pl.shape[0])[:, None] < 1150)
     med = np.array([89, 198, 88], float); TEAL = np.array(TEAL_VAGG, float)
-    # väggen behåller Flow-plattans egen färg (ingen omfärgning)
     sk = W / pl.shape[1]; ph = round(pl.shape[0] * sk); topp = 6232 - round(1160 * sk)
+    # väggen blir himlen (bilddesign 05): himmelns färg på samma rad i remsan + väggens egna kritdrag (skillnaden mot väggens medelfärg);
+    # träden och golvet behåller sina färger
+    vy = np.clip(topp + np.arange(pl.shape[0]) / sk, 0, H - 1).astype(int)
+    himmel = rad[vy][:, None, :]
+    pl = np.where(vagg[..., None], himmel + (pl - med) * 0.8, pl)
     plb = np.array(Image.fromarray(pl.clip(0, 255).astype(np.uint8)).resize((W, ph), Image.LANCZOS)).astype(float)
     g = np.array(bild.convert('RGB')).astype(float); n = min(ph, H - topp)
     blend = np.clip(np.arange(n) / 200, 0, 1)[:, None, None]   # mjuk skarv mot himlen ovanför

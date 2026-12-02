@@ -4,7 +4,7 @@
 // på orden, på "ett" trycker katten på knappen och allt skakar till. Sångtid 22,3–23,8; sedan resan (närbild på motorn).
 const T0 = 22.3, T1 = 23.89, ORD = [22.3, 22.9, 23.5], TRYCK = 23.5;
 window.DURATION = T1 - T0; window.SANG = [T0, T1];
-const VAGG = '#9AA3B1', RING = '#7C8595', PANEL = '#B9C1CD', LAMPA_AV = '#6F7786', GUL = '#FFD23F', HIMMEL = '#59C658'   /* Flow-plattans gröna vägg, som starten (Sanna 2026-12-02) */;
+const VAGG = '#9AA3B1', RING = '#7C8595', PANEL = '#B9C1CD', LAMPA_AV = '#6F7786', GUL = '#FFD23F', HIMMEL = '#86CFF0'   /* ljusblå himmel, som remsans botten (bilddesign 05, Sanna 2026-12-02; förut den gröna väggen) */;
 const KNAPP = [1250, 716],   // knappen står på panelens överkant, så att tassen når den ovanifrån
       LAMPOR = [[430, 880], [560, 880], [690, 880]], FONSTER = [1520, 330, 165];
 let F, FT;

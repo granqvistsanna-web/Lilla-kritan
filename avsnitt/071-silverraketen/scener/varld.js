@@ -37,7 +37,7 @@ const RAKET = { f: A + 'rekvisita/silverraketen/cut/raket.png', w: 612, h: 825, 
 // Fönstrets hål i raket.png börjar vid r 119 (mätt 2026-12-02). kant.js lade sin vita kant även på hålets insida, en tunn ring över katten
 // som blinkade när kamerans zoom ändrade kantens bredd (Sanna 2026-12-02: "edge around window flickering white"); den klipps bort här.
 const FHAL = 121;   // innanför r 121 är bilden halvgenomskinlig, och där lyste kantens vita igenom
-const INSIDA = '#868F9E';   // fönstrets insida: mellangrå silver (Sanna 2026-12-02, förut solgul)
+const INSIDA = '#DDE2EC';   // fönstrets insida: ljust silver bakom svarta katten (Sanna 2026-12-02, bilddesign 04; förut #868F9E, före det solgul)
 // katten i fönstret: ansiktets mitt (510, 420) lite under fönstrets mitt, öronen strax under ringens överkant
 const KATT_I = { k: 0.3, dx: 4, dy: 12 };   // mindre (Sanna 2026-12-02): axlarna inne i öppningen, så att vinkarmen går ut över kanten
 function byggRaket(p) {
@@ -46,9 +46,11 @@ function byggRaket(p) {
     <clipPath id="utanfonster"><path clip-rule="evenodd" d="M-200 -200H${RAKET.w + 200}V${RAKET.h + 200}H-200Z M${fx - FHAL} ${fy}a${FHAL} ${FHAL} 0 1 0 ${2 * FHAL} 0a${FHAL} ${FHAL} 0 1 0 ${-2 * FHAL} 0Z"/></clipPath>
     <filter id="alfavit" x="0" y="0" width="1" height="1"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter>
     <mask id="raketmask" maskUnits="userSpaceOnUse" x="0" y="0" width="${RAKET.w}" height="${RAKET.h}"><image href="${RAKET.f}" width="${RAKET.w}" height="${RAKET.h}" filter="url(#alfavit)"/></mask>
-    <linearGradient id="glansband" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.45" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-    <circle cx="${fx}" cy="${fy}" r="${R + 6}" fill="${INSIDA}"/>
+    <linearGradient id="glansband" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.45" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="fonsterljus" gradientUnits="userSpaceOnUse" cx="${fx}" cy="${fy}" r="${f1(0.9 * R)}"><stop offset="0" stop-color="#EFF4FE"/><stop offset="1" stop-color="${INSIDA}"/></radialGradient></defs>
+    <circle cx="${fx}" cy="${fy}" r="${R + 6}" fill="${INSIDA}"/><circle cx="${fx}" cy="${fy}" r="${f1(0.9 * R)}" fill="url(#fonsterljus)"/>
     <g class="inne" clip-path="url(#fonsterklipp)"></g>
+    <path d="M${f1(fx + 0.62 * R * Math.cos(205 * Math.PI / 180))} ${f1(fy + 0.62 * R * Math.sin(205 * Math.PI / 180))} A${f1(0.62 * R)} ${f1(0.62 * R)} 0 0 1 ${f1(fx + 0.62 * R * Math.cos(245 * Math.PI / 180))} ${f1(fy + 0.62 * R * Math.sin(245 * Math.PI / 180))}" fill="none" stroke="#fff" stroke-opacity="0.78" stroke-width="${f1(0.07 * R)}" stroke-linecap="round"/>
     <g clip-path="url(#utanfonster)"><g class="kropp"><image href="${RAKET.f}" width="${RAKET.w}" height="${RAKET.h}"/></g></g>
     <g class="glans" mask="url(#raketmask)"></g><g class="glimt"></g><g class="over"></g>`;
   r.inne = r.g.querySelector('.inne'); r.glansG = r.g.querySelector('.glans'); r.over = r.g.querySelector('.over'); r.glimt = r.g.querySelector('.glimt');

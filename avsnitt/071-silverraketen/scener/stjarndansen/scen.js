@@ -163,8 +163,8 @@ function katt() {
   else if (NU < KLAPP) f = ans(L, 'glad', 'jatteglad', del(TILLBAKA, TILLBAKA + 0.3, NU));
   if (NU >= KLAPP) {   // ROR.klappa: klappen på T = 1,0 / 1,5 / 2,0, utdragen så att den hamnar på slagen; katten lyfts så att tassarna syns i fönstret
     const [kf, kp] = L.ROR.klappa((NU - KLAPP) * 0.5 / DB); lyft = -16 * del(KLAPP, KLAPP + 0.3, NU);
-    stallKatt(F.katt, lyft, 0); F.katt.rita(kf, { ...kp, rikt: 0.2, luta: (kp.luta || 0) + l.luta }, false); return; }
-  stallKatt(F.katt, lyft, 0); F.katt.rita(f, pos(L, p, l), false);
+    stallKatt(F.katt, lyft, 0); F.katt.rita(kf, { ...kp, rikt: 0.2, luta: (kp.luta || 0) + l.luta }, false); ringTass(F.katt); return; }
+  stallKatt(F.katt, lyft, 0); F.katt.rita(f, pos(L, p, l), false); ringTass(F.katt);   // silverringen på högra tassen efter månen (071-kullen, Sanna 2026-12-02)
 }
 
 // månen med puffmun: samma mane() som i resan, men munnen byts mot en liten rund blåsmun (o 0–1)

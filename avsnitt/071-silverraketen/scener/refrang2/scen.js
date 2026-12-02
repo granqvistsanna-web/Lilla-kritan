@@ -15,10 +15,10 @@ const lovTh = t => Math.PI + 0.25 - (2 * Math.PI + 0.5) * ((u, e) => 0.45 * u + 
 function rk(t) {
   if (t < 65.92) { const u = sm((t - T0) / (65.92 - T0)); return { x: C[0] - 120 + 30 * Math.sin(t * 0.9), y: C[1] + lerp(420, -80, u), v: 4 * Math.sin(t * 1.1), s: RS }; }
   if (t < 68.68) { const th = lovTh(t), rx = 500, ry = 180, vx = rx * Math.sin(th), vy = -ry * Math.cos(th);   // ett helt varv på 2,5 s, i halvnära (granskningen p. 5)
-    return { x: C[0] + rx * Math.cos(th), y: C[1] + ry * Math.sin(th), v: Math.atan2(vx, -vy) * 180 / Math.PI, s: RS * (0.7 + 0.08 * Math.sin(th)), bak: Math.sin(th) < 0 }; }   // större raket i loven (kontrollen 23:07: minst 35 % av höjden)
+    return { x: C[0] + rx * Math.cos(th), y: C[1] + ry * Math.sin(th), v: Math.atan2(vx, -vy) * 180 / Math.PI, s: RS * (0.34 + 0.03 * Math.sin(th)), bak: Math.sin(th) < 0 }; }   // liten raket vid den stora månen, ca 25–30 % av höjden (Sanna 2026-12-02: "rocket should be smaller close to moon"; mot granskningens 35 %), katten i närbild direkt efter (06b2)
   if (t < 70.87) return { x: C[0] - 700, y: C[1] + 120 + 10 * Math.sin(t * 1.3), v: 8 + 2 * Math.sin(t * 1.1), s: RS };   // 06b2: närbild på katten i fönstret
   if (t < 73.1) { const e = 1 - Math.pow(1 - kl((t - UT[0]) / (UT[1] - UT[0])), 2);   // 06c: raketen åker förbi framför månen åt höger, saktar in
-    return { x: C[0] + lerp(-560, 380, e), y: C[1] + lerp(300, 170, e), v: 62 - 8 * e, s: RS * 0.62 }; }
+    return { x: C[0] + lerp(-560, 380, e), y: C[1] + lerp(300, 170, e), v: 62 - 8 * e, s: RS * 0.36 }; }   // liten bredvid månen (Sanna 2026-12-02); katten i närbild efter (06d)
   return { x: C[0] + 520, y: C[1] - 560 + 10 * Math.sin(t * 1.3), v: 10 + 2 * Math.sin(t * 1.1), s: RS };
 }
 const fot = r => [r.x - MITT * r.s * Math.sin(r.v * Math.PI / 180), r.y + MITT * r.s * Math.cos(r.v * Math.PI / 180)];
@@ -59,7 +59,7 @@ function katt(id) {
     const k = puls(73.15, 73.55, 75.15, 75.55, NU), w = 2 * Math.PI * 1.25 * (NU - VINK), s = NU < VINK ? 0 : Math.sin(w) * del(VINK, VINK + 0.25, NU);
     lyft = -14 * k; dx = -22 * k;
     P = { ...P, armar: [P.armar[0], lerp(P.armar[1], 62 + 14 * s + 40.8, k)], fram: [P.fram?.[0] || 0, 0], luta: (P.luta || 0) + k * (LUTA_V + 1.5 * s) }; }
-  stallKatt(F.katt, lyft, dx); F.katt.rita(f, P, false);
+  stallKatt(F.katt, lyft, dx); F.katt.rita(f, P, false); ringTass(F.katt);   // ringen från månscenen på högertassen (kullen/saker.js)
 }
 
 // --- månen --------------------------------------------------------------------------------------------------------------------------

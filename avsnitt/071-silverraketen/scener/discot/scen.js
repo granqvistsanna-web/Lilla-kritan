@@ -201,6 +201,7 @@ window.seek = t => {
     const syns = kl0[2].includes(n[0]); F[n].vis(syns); if (!syns) continue;
     const [f, p] = lage(n), x = solo ? 960 : FX[n];
     F[n].stall(x, GOLV, SK[n]); F[n].rita(f, p);
+    if (n === 'katt') ringTass(F[n]);   // silverringen på högra tassen sedan månen (071-kullen, Sanna 2026-12-02)
     if (solo || NU >= 110.4) regn += stjarnregn(x + (p.x || 0) * SK[n], GOLV + (p.lyft || 0) * SK[n] - HOJD * 0.55, HOJD * 0.62, HOJD * 0.5, NU + n.length * 0.7);
   }
   if (kl0[1] === STAMP) regn += damm();
