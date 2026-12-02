@@ -251,30 +251,37 @@ Titta! Kritan ritar lite fågelmat.
 En fikapaus med sällskap.
 
 64
-00:03:55,330 --> 00:03:59,710
-Vilken rolig vinterdag! Men nu får vi säga hej då.
+00:03:55,332 --> 00:03:58,082
+Åh, vilken mysig vinterdag!
 
 65
-00:04:00,280 --> 00:04:01,740
-Hej då, lilla fågeln.
+00:03:59,412 --> 00:04:02,652
+Vad sa du, kaninen? Ska du åka hem med pulkan nu?
 
 66
-00:04:03,310 --> 00:04:04,580
-Hej då, trädet.
+00:04:05,165 --> 00:04:06,785
+Ja, gör det!
 
 67
-00:04:05,750 --> 00:04:07,970
-Hej då, kritan. Tack för hjälpen.
+00:04:07,720 --> 00:04:09,260
+Då säger vi hej då.
 
 68
-00:04:09,140 --> 00:04:10,350
-Hej då, pulkan.
+00:04:10,630 --> 00:04:12,420
+Hej då, lilla fågeln!
 
 69
-00:04:11,420 --> 00:04:13,290
-Och hej då, kaninen!
+00:04:14,293 --> 00:04:15,783
+Hej då, trädet!
 
 70
-00:04:16,030 --> 00:04:18,050
-Hej då! Vi ses snart!
+00:04:17,526 --> 00:04:19,846
+Hej då, kritan. Tack för hjälpen!
 
+71
+00:04:21,477 --> 00:04:23,057
+Hej då, pulkan!
+
+72
+00:04:24,903 --> 00:04:27,213
+Och hej då, kaninen! Vi ses!

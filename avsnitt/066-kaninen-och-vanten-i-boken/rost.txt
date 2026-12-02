@@ -65,11 +65,12 @@
 65-fikapaus-med-sallskap  [softly] En fikapaus med sällskap.
 66-fagelmat  [curious] Titta! Kritan ritar lite fågelmat.
 67-fikapaus-med-sallskap-igen  [softly] En fikapaus med sällskap.
-68-vilken-rolig-vinterdag  [warmly] Vilken rolig vinterdag! Men nu får vi säga hej då.
-69-hej-da-fageln  [warmly] Hej då, lilla fågeln.
-70-hej-da-tradet  [warmly] Hej då, trädet.
-71-hej-da-kritan  [softly] Hej då, kritan. Tack för hjälpen.
-72-hej-da-pulkan  [warmly] Hej då, pulkan.
-73-hej-da-kaninen  [warmly] Och hej då, kaninen!
-74-stanger-boken  [softly] Nu stänger vi boken.
-75-vi-ses-snart  [warmly] Hej då! Vi ses snart!
+68-mysig-vinterdag  [happy] Åh, vilken mysig vinterdag!
+69-aka-hem-med-pulkan  [curious] Vad sa du, kaninen? Ska du åka hem med pulkan nu?
+70-ja-gor-det  [warm] Ja, gör det!
+71-da-sager-vi-hej-da  [warmly] Då säger vi hej då.
+72-hej-da-fageln  [happy] Hej då, lilla fågeln!
+73-hej-da-tradet  [warm] Hej då, trädet!
+74-hej-da-kritan  [warm] Hej då, kritan. Tack för hjälpen!
+75-hej-da-pulkan  [playful] Hej då, pulkan!
+76-hej-da-kaninen  [warmly] Och hej då, kaninen! Vi ses!

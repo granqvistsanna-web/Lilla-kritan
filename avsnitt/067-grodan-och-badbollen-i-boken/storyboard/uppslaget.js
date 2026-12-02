@@ -136,6 +136,8 @@ export async function byggUppslaget(scen) {
     ge: g => [g.clone().add(v3(0.14, 0.36, 0.98)), g.clone().add(v3(0.13, 0.18, 0)), 30],
     dig: g => [g.clone().add(v3(0.06, 0.3, 0.9)), g.clone().add(v3(0.04, 0.18, 0)), 30],
     hejda: g => [g.clone().add(v3(0.12, 0.36, 1.0)), g.clone().add(v3(0.12, 0.18, 0)), 30],
+    ankanara: () => [v3(0.02, 0.27, 1.06), v3(-0.015, 0.15, 0.6), 30],   // som boken.js
+    ankhej: () => [v3(0.09, 0.27, 1.06), v3(0.05, 0.15, 0.6), 30],
     bollhej: () => [v3(-1.06, 0.32, 1.1), v3(-0.84, 0.15, 0.45), 30],
   };
   return { insida, STRAT, KSKUGGA, satt, kort, platt, BAK, SOLEN, MOLNEN, SKOG, NACK, VASSEN, boll, stallBoll, bollSkugga, ring, BOLLKORT, BOLL_R: ruta(BOLL_I), RUND, anka, AE, SIMSANK, ankaPx, ritaAnka, PL_K, BAREN, BH, barPa, STRA, VY };

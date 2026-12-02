@@ -61,3 +61,12 @@
 61-nu-slutar-regnet  [warmly] Nu slutar regnet. Titta, där kommer solen.
 62-hej-da-vattenpolen  [warmly] Hej då, vattenpölen!
 63-hopp-plask-1  [happily] Hopp … plask!
+64-rolig-hostdag  [happy] Åh, vilken rolig höstdag!
+65-sova-i-lovhogen  [curious] Vad sa du, räven? Ska du sova i lövhögen nu?
+66-later-mysigt  [warm] Ja, det låter mysigt!
+67-da-sager-vi-hejda  [warmly] Då säger vi hej då.
+68-hejda-ekorren  [happy] Hej då, ekorren!
+69-hejda-loven  [warm] Hej då, löven!
+70-hejda-svampen  [playful] Hej då, svampen!
+71-hejda-vattenpolen  [happy] Hej då, vattenpölen!
+72-och-hejda-raven  [warmly] Och hej då, räven! Vi ses!

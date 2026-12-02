@@ -139,12 +139,13 @@ Lilla Kritans logotyp 1 s, sedan skrivbordet med den stängda blå boken. Inget 
 | 21 | **Gissa 4.** Halvbild mot de tre snöbollarna, kaninen tittar på dem. Gisspaus 3 s, bollarna glimtar svagt | Tre snöbollar … vad ska det bli av dem? *(gisspaus 3 s)* | nyfiket pip |
 | 22 | På *"snögubbe"* fälls bollarna ner och snögubben fälls upp. Kaninen klappar | Ja, en snögubbe! | `pop`, `glitter`, `klapp`, fniss |
 | 22b–22m | **Snögubben byggs (Sanna 28/11).** Två stenar och två pinnar ligger i snön från början. Kaninen går till stenarna, böjer sig, tar dem och sätter dem som ögon. Sedan pinnarna vid granarna, som armar. Ingen näsa: kritan ritar en morot (gisspaus 3 s, fylls i), kaninen tar den och sätter den som näsa. Halsduken som förut, sedan klapp. Snögubben blir levande: blinkar, blinkar med ett öga, vinkar lugnt med en pinnarm och vickar lite. Kaninen blir förvånad och skrattar | Men snögubben har inget ansikte. · Där är två stenar! · Två ögon … · Där är två pinnar! · Två armar av pinnar. · Men snögubben har ingen näsa. · *(kritan ritar, gisspaus)* · En morot! · … och en morot till näsa! · Och en röd halsduk … · Vad fin snögubben blev! · Oj! Snögubben blinkar! | `knarr-sno` per steg, `sno-duns`, `pop`, `glitter`, `tindra`, `klapp`, fniss |
-| 23 ✱ | Närbild, kaninen tittar på oss. **Pausen:** förtjust pip, nick | Var det roligt i snön, kaninen? *(paus: förtjust pip, nick)* | förtjust pip |
-| 24 | Närmare halvbild, kaninen vinkar (armen högre, tydligt vift) | Hej då, kaninen! | pip hej då |
-| 24b | Snöflingan på himlen glimtar | Hej då, snöflingan! | `glimt` |
-| 24c | Trädet, fåglarna lyfter vingarna och piper | Hej då, fåglarna! | `fagel-pip` |
-| 24d | Snögubben studsar lite och glimtar | Hej då, snögubben! | `glimt` |
-| 25 | Halvbild över uppslaget, kaninen vinkar klart, snön faller lätt | Hej då! Vi ses snart! | pip hej då |
+| 23 | Halvbild, kaninen och snögubben, kaninen jätteglad mot oss | Åh, vilken kul vinterdag! | `glimt` |
+| 23b ✱ | Kameran glider in till närbild på kaninen. **Pausen:** kaninen svarar med sitt läte och nickar | Vad sa du, kaninen? Ska du gå in och värma dig nu? *(paus: pip, nick)* | `kanin-ny-ja-1` |
+| 23c | Närbild, kaninen myser | Ja, vad skönt! … Då säger vi hej då. | – |
+| 24b | Snöflingan singlar ner från himlen och glimtar på sitt ord | Hej då, snöflingan! | `glimt` |
+| 24c | Trädet, fåglarna lyfter vingarna och piper på sitt ord | Hej då, fåglarna! | `fagel-pip` |
+| 24d | Snögubben studsar, glimtar och vinkar med pinnarmen | Hej då, snögubben! | `glimt` |
+| 25 | Halvbild över uppslaget, kaninen vinkar, snön faller lätt | Och hej då, kaninen! Vi ses! | pip hej då |
 | 26 | Kameran glider ut ur boken. Korten fälls ner (kaninen först), pärmen slås igen, snöflingan syns | – | `prassel-tyg`, `landa-mjuk` |
 
 **Längd:** 43 röstfiler (uppskattat ca 78 s tal) och ca 38 bilder. Med det lugnare tempot (`GLES` 1,0 s, fyra gisspauser på 3 s, snöfallet 5 s, öppningen 9 s, stängningen 3 s) blir det ca 2:55–3:10. Receptets mål är 2:30–3:15.
@@ -264,3 +265,8 @@ Fniss på 12b, 17 och 22. Malin skrattar på 12b (`[laughs]`), 17 (`[chuckles]`)
 3. **Vinterhimlen:** 062:s himmel i kallare ton i kod (reservprompt i `bildlista.md`).
 4. **Snöflingan blir kvar på himlen** hela avsnittet (som 062:s sol), stor och tydlig. Den har inget ansikte. Vill du ha ett enkelt ansikte på den som på solen i runda 5?
 5. **Rad 05b *"Allt blir vitt."*** kan strykas om det känns som att säga snöfallet två gånger. Då visar bilden bara att marken blir vit.
+
+## Hej då efter det gemensamma receptet (2026-12-02)
+
+**2026-12-02:** hej då gjort om efter *Hej då, samma i alla böcker* i `format/kritans-bok.md` (Sanna 2026-12-02, mix 7). Nya v4-repliker (`produktion/ljud-original/roster/slut-1202/64-slut-1 … 8`, tystnaden trimmad, topp −3 dBFS) som `49`–`56` i `assets/ljud/roster/vintern-i-boken/` och `rost.txt`. Rad 23–25 i `storyboard/rader.mjs` (och `rader.json`): *"Åh, vilken kul vinterdag!"* → *"Vad sa du, kaninen? Ska du gå in och värma dig nu?"*, kaninen piper och nickar → *"Ja, vad skönt!"* → *"Då säger vi hej då."* → snöflingan, fåglarna, snögubben (rörelsen på sitt ord, `HEJ` i `boken.js`) → *"Och hej då, kaninen! Vi ses!"* med vinkningen, boken stängs. Bort: *"Var det roligt i snön"*, det första *"Hej då, kaninen!"* (rad 24) och *"Hej då! Vi ses snart!"* (filerna 38–43 ligger kvar men används inte). Scenen är nu 328,77 s (förut 318,33). Bara 292,9 s → slut renderades om och skarvades in i `boken.mp4`; ljudet byggdes om helt.
+

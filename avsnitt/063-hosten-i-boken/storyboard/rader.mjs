@@ -71,11 +71,24 @@ export const ROST = [
   ['61-nu-slutar-regnet', 3.22, 'Nu slutar regnet. Titta, där kommer solen.'],
   ['62-hej-da-vattenpolen', 1.51, 'Hej då, vattenpölen!'],
   ['63-hopp-plask-1', 1.27, 'Hopp … plask!'],   // 062:s tagning av samma replik
+  // hej då efter det gemensamma receptet (Sanna 2026-12-02, mix 7): v4, rad 63-slut-1 … 9 i produktion/ljud-original/roster/slut-1202/rost.txt
+  ['64-rolig-hostdag', 2.38, 'Åh, vilken rolig höstdag!'],
+  ['65-sova-i-lovhogen', 3.53, 'Vad sa du, räven? Ska du sova i lövhögen nu?'],
+  ['66-later-mysigt', 2.20, 'Ja, det låter mysigt!'],
+  ['67-da-sager-vi-hejda', 1.48, 'Då säger vi hej då.'],
+  ['68-hejda-ekorren', 1.50, 'Hej då, ekorren!'],
+  ['69-hejda-loven', 1.67, 'Hej då, löven!'],
+  ['70-hejda-svampen', 1.68, 'Hej då, svampen!'],
+  ['71-hejda-vattenpolen', 1.82, 'Hej då, vattenpölen!'],
+  ['72-och-hejda-raven', 2.21, 'Och hej då, räven! Vi ses!'],
 ];
 export const L = n => ROST[n - 1][1];
 
 // Rävens röst (grind 4): familjen rav-gullig 1–8 med b–d-varianter och rav-fniss, valen i manus.md (aldrig samma två gånger i rad)
 const R = (v, o) => ['rav-gullig/rav-gullig-' + v, o];
+// hej då (2/12): räven pratar PRAT s före Malins fråga, gäspar och nickar (GASP); går till högen och hoppar i (23c: steg 1,0–2,2, en kort
+// huk, hoppet HOG_HOPP); vinkar VINK_EFTER s efter repliken och lägger sig sedan på sidan i högen (LAGG, riggens laggaSig)
+export const PRAT = 1.0, GASP = 0.3 + 1.7 + 1.0, HOG_HOPP = [2.8, 3.5], HOG_IN = 4.0, VINK_EFTER = 0.5, LAGG = 3.4;
 const SVAR = 1.6;   // rävens svar i pausen mellan Malins fråga och hennes reaktion (som 062)
 const GISS = 3.0;   // gisspausen och tittpausen (manus: alltid 3 s)
 // QA 29/11 (visa, vänta, säg; som 062:s UPP15): ansatsen före hoppen i högen (16) och pölen (r8) är egen tid i raden, droppen på nosen
@@ -204,23 +217,25 @@ export const RADER = [
   { id: 'r9b', d: 2.6, plats: 'Pölen framför räven', malin: [], ljud: [['glimt/glimt-1', 0.6], ['hopp-mjuk/hopp-mjuk-4', 2.75, 0.5]],
     bild: 'Solen speglar sig i pölen. Räven tittar ner på den, sedan på oss, och kliver ur pölen med ett litet hopp', ljudtext: 'glimt, hopp-mjuk litet', s: { vy: 'pol', plats: 'mitt' } },
 
-  // --- Hej då ---
-  { id: '23', d: 0.2 + L(43) + SVAR, plats: 'Räven, närbild', malin: [[43, 0.2]], ljud: [R('2d', 0.2 + L(43) + 0.2)],
-    bild: 'Räven tittar på oss. Pausen: förtjust, nick', ljudtext: 'rav-gullig-2d', s: { vy: 'nara' } },
-  { id: '24', d: 0.5 + L(44) + 0.8, plats: 'Uppslaget, närmare halvbild', malin: [[44, 0.5]], ljud: [R('8', 0.5 + L(44) + 0.2)],
-    bild: 'Räven vinkar lugnt (armen ut förbi kanten)', ljudtext: 'rav-gullig-8 (hej då)', s: { vy: 'hejda' } },
-  { id: '24b', d: 0.4 + L(45) + 0.3, plats: 'Ekens stam, halvbild', malin: [[45, 0.4]], ljud: [['hopp-mjuk/hopp-mjuk-4', 0.4, 0.6], ['glimt/glimt-1', 0.5]],
+  // --- Hej då (Sanna 2026-12-02, mix 7: samma mönster i alla böcker, format/kritans-bok.md). Förut 43–49 och 62 ---
+  { id: '23', d: 0.3 + L(64), plats: 'Uppslaget, räven i mitten', malin: [[64, 0.3]], ljud: [['glimt/glimt-1', 0.15]],
+    bild: 'Räven jätteglad, svansen viftar', ljudtext: 'glimt', s: { vy: 'hejda' } },
+  { id: '23b', d: PRAT + L(65) + GASP, plats: 'Räven, närbild', malin: [[65, PRAT]], ljud: [R('7', 0.15), ['gaspning/gaspning-2', PRAT + L(65) + 0.3, 1.8]],
+    bild: 'Räven pratar lite. Malin frågar. Räven gäspar stort och nickar', ljudtext: 'rav-gullig-7, gaspning-2', s: { vy: 'nara' } },
+  { id: '23c', d: HOG_IN, plats: 'Lövhögen, halvbild', malin: [[66, 0.3]], ljud: [['hopp-mjuk/hopp-mjuk-2', HOG_HOPP[0] + 0.05], ['hostlov/lovhog.mp3', HOG_HOPP[1], 0.6]],
+    bild: 'Räven går till lövhögen och hoppar i', ljudtext: 'steg, hopp-mjuk, lövhög', s: { vy: 'hog', plats: 'hog' } },
+  { id: '24', d: 0.4 + L(67), plats: 'Lövhögen, halvbild', malin: [[67, 0.4]],
+    bild: 'Räven i högen tittar på oss, glad', ljudtext: '–', s: {} },
+  { id: '24b', d: 0.4 + L(68) + 0.3, plats: 'Ekens stam, halvbild', malin: [[68, 0.4]], ljud: [['hopp-mjuk/hopp-mjuk-4', 0.4, 0.6], ['glimt/glimt-1', 0.5]],
     bild: 'Ekorren gör ett glatt skutt', ljudtext: 'hopp-mjuk, glimt', s: { vy: 'ekorrhej' } },
-  { id: '24c', d: 0.4 + L(46) + 0.3, plats: 'Eken, halvbild', malin: [[46, 0.4]], ljud: [['glimt/glimt-2', 0.5]],
+  { id: '24c', d: 0.4 + L(69) + 0.3, plats: 'Eken, halvbild', malin: [[69, 0.4]], ljud: [['glimt/glimt-2', 0.5]],
     bild: 'Löven i kronan och på marken glimtar', ljudtext: 'glimt', s: { vy: 'ek' } },
-  { id: '24d', d: 0.4 + L(47) + 0.3, plats: 'Lövhögen, halvbild', malin: [[47, 0.4]], ljud: [['prassel-lov/prassel-lov-1', 0.3, 0.5]],
-    bild: 'Lövhögen prasslar lite, ett par löv lyfter och lägger sig', ljudtext: 'prassel-lov', s: { vy: 'hog' } },
-  { id: '24e', d: 0.4 + L(48) + 0.3, plats: 'Stubben, halvbild', malin: [[48, 0.4]], ljud: [['glimt/glimt-1', 0.5]],
+  { id: '24e', d: 0.4 + L(70) + 0.3, plats: 'Stubben, halvbild', malin: [[70, 0.4]], ljud: [['glimt/glimt-1', 0.5]],
     bild: 'Svampen studsar', ljudtext: 'glimt', s: { vy: 'svamphej' } },
-  { id: '24f', d: 0.4 + L(62) + 0.3, plats: 'Pölen framför räven', malin: [[62, 0.4]], ljud: [['regn-droppar/regn-droppar-1-stark', 0.3, 0.3, { langd: 1.4, fade: 0.5 }], ['glimt/glimt-2', 0.5]],
+  { id: '24f', d: 0.4 + L(71) + 0.3, plats: 'Pölen', malin: [[71, 0.4]], ljud: [['regn-droppar/regn-droppar-1-stark', 0.3, 0.3, { langd: 1.4, fade: 0.5 }], ['glimt/glimt-2', 0.5]],
     bild: 'En ring i pölen, solen glittrar i den', ljudtext: 'en droppe, glimt', s: { vy: 'pol' } },
-  { id: '25', d: 0.4 + L(49) + 1.0, plats: 'Uppslaget, halvbild', malin: [[49, 0.4]], ljud: [R('8b', 0.4 + L(49) + 0.2)],
-    bild: 'Räven vinkar klart', ljudtext: 'rav-gullig-8b', s: { vy: 'hejda' } },
+  { id: '25', d: 0.4 + L(72) + VINK_EFTER + LAGG + 0.6, plats: 'Lövhögen, halvbild', malin: [[72, 0.4]], ljud: [R('8c', 0.4 + L(72) + 0.1), ['prassel-lov/prassel-lov-1', 0.4 + L(72) + VINK_EFTER + 1.9, 0.4]],
+    bild: 'Räven vinkar i högen, sätter sig, blundar och lägger sig på sidan i löven', ljudtext: 'rav-gullig-8c (hej då), prassel-lov', s: { vy: 'hog' } },
   { id: '26', d: 3.05, plats: 'Skrivbordet, kameran glider ut', ljud: [['prassel-tyg/prassel-tyg-1', 0.8], ['landa-mjuk/landa-mjuk-1', 1.3]],   // SLUTET i uppslag.js (Sanna 28/11 "more snappy"): d = langd, ljuden vid prassel och landa
     bild: 'Kameran glider ut ur boken (0,9 s). Korten fälls ner framifrån, pärmen slår igen med en liten studs, kameran åker upp mot lövet på pärmen och kritirisen sluter sig runt det till svart', ljudtext: 'prassel-tyg, landa-mjuk', s: { vy: 'bord', parm: 0, kort: 0, rav: 'nere', ekorre: 'nere', svamp: 'nere', huvudlov: false } },
 ];
@@ -229,7 +244,7 @@ RADER.reduce((f, r) => (r.s = { ...f, ...r.s }), START);
 export const GLES = 1.1;
 // hej då-åkningen (24b–24f): kameran glider till nästa sak medan förra raden tonar ut, så slaget i slutet är kortare (QA 29/11, fynd 6 och 9)
 export const GLES_HEJ = 0.5;
-for (const r of RADER) if (!['00', '01a', '01b', '02', '26'].includes(r.id)) r.d += ['24b', '24c', '24d', '24e', '24f'].includes(r.id) ? GLES_HEJ : GLES;
+for (const r of RADER) if (!['00', '01a', '01b', '02', '26'].includes(r.id)) r.d += ['24b', '24c', '24e', '24f'].includes(r.id) ? GLES_HEJ : GLES;
 // ekorren skuttar fram ur gömstället i slutet av rad 21c, före "Titta, där är den ju!" (QA 29/11, show don't tell)
 { const r = RADER.find(r => r.id === '21c'); r.ljud.push(['pop/pop-1', r.d - 0.25], ['hopp-mjuk/hopp-mjuk-4', r.d - 0.6, 0.45], ['hopp-mjuk/hopp-mjuk-5', r.d - 0.25, 0.6]); }
 // räven doppar foten i pölen i slutet av rad r7, före "Ska du hoppa i vattenpölen?" (som grodans tå i 062)

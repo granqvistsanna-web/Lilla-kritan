@@ -19,7 +19,8 @@ const SIFFRA_T = [ORD('14b', 23, 1.64), ORD('15b', 25, 1.54), ORD('19b', 30, 1.4
 const RAKNA = [0.07, 1.10, 2.20].map(s => ORD('20', 31, s));   // "En, två, tre." (rad 20)
 const AGG = [0.05, 0.98, 1.97].map(s => ORD('24c', 40, s));     // "Ett, två, tre små ägg."
 const ORD_FJARIL = ORD('22', 34, 0.24), ORD_PIGA = ORD('22b', 35, 0.59), ORD_BO = ORD('24b', 39, 0.35);
-const HEJ_BLOMMOR = ORD('26b', 45, 0.3), HEJ_FJARIL = ORD('26c', 46, 0.45), HEJ_PIGA = ORD('26c', 46, 2.8), HEJ_BO = ORD('26d', 47, 0.45);
+// hej då (Sanna 2026-12-02, v4-tagningarna 61–63, whisper 2/12): "blommorna" 0,49, "fjärilen" 0,47, "nyckelpigan" 1,87, "fågelboet" ca 0,6
+const HEJ_BLOMMOR = ORD('26b', 61, 0.5), HEJ_FJARIL = ORD('26c', 62, 0.5), HEJ_PIGA = ORD('26c', 62, 1.9), HEJ_BO = ORD('26d', 63, 0.62);
 
 // ---- renderaren ----
 const SC = scenen(), { scen, cam } = SC;
@@ -209,7 +210,7 @@ const T_MAT = S('24g'), MATT = [3.4, 5.1, 7.4].map(d => T_MAT + d), SKUTTM = [[T
 const PIPP = [0, 1, 2].flatMap(i => [UPPE[i] + 0.75, FAGELORD[i] + 0.5, MATT[i] + 1.3].map((t, j) => ({ i, t, vol: j === 1 ? 0.3 : 0.45 })))
   .concat(VAGG.map((w, i) => ({ i, t: w + 1.72, vol: 0.28 })))   // ett litet pip inifrån när ungen kikar ut
   .concat([-1.0, -0.6, -0.25, 1.3, 1.6].map((d, j) => ({ i: [1, 0, 2, 0, 2][j], t: T_HUNG + d, vol: 0.4 })))   // hungriga: pip före och efter repliken
-  .concat([0.4, 0.9, 1.3, 1.9].map((d, j) => ({ i: j % 3, t: T_MAT + d, vol: 0.4 })), [{ i: 0, t: MAL('26d', 47) + LN(47) + 0.5, vol: 0.3 }, { i: 2, t: MAL('26d', 47) + LN(47) + 0.85, vol: 0.3 }]);
+  .concat([0.4, 0.9, 1.3, 1.9].map((d, j) => ({ i: j % 3, t: T_MAT + d, vol: 0.4 })), [{ i: 0, t: MAL('26d', 63) + LN(63) + 0.5, vol: 0.3 }, { i: 2, t: MAL('26d', 63) + LN(63) + 0.85, vol: 0.3 }]);
 // Sanna 30/11 3:36 "more anticipation": skalet spricker, ungen kikar ut under locket (KIK) och dyker ner igen, ägget darrar, och sedan kommer den upp
 const KIK = VAGG.map(w => [w + 1.55, w + 2.2]);
 const unge = (i, t) => {
@@ -265,7 +266,7 @@ function mamma(t, hem) {   // hem: platsen i boet (lokalt). Ger platsen, lutning
     o.v -= 0.07 * nara; o.huk = Math.max(o.huk || 0, 0.7 * bump(KIK[i][1], UPPE[i] + 0.2, t, 0.18)); o.glad = Math.max(o.glad || 0, bump(g, g + 0.4, t, 0.16)); o.flax = Math.max(o.flax, 0.3 * bump(g, g + 0.6, t, 0.2)); o.ben = 0; });
   if (t < T_MAT) return o;
   const slutp = P[1].clone().add(v3(0, 0.012, 0));   // efter matningen: mitt bakom de tre ungarna
-  if (t >= S('24h')) { o.p.copy(slutp); o.ben = 1; return o; }
+  if (t >= S('25')) { o.p.copy(slutp); o.ben = 1; return o; }
   const tl = t - T_MAT, inn = k01((tl - 0.25) / 1.5), e = mjuk(inn);
   o.syns = tl > 0.25; o.ben = 1;   // benen indragna på kanten (hon sitter bakom boet)
   o.p.copy(P[0]); let nu = 0;
@@ -394,7 +395,7 @@ const SKIM0 = S('17') + 0.2 + LN(27) + 2.0;   // den lila börjar skimra
 const HUVUD = [512, 212];   // mellan öronen, huvudets topp
 const KLAPP = S('20') + 0.3 + LN(31) + 0.1 - 1.0;   // riggens klapp möts vid 1, 1,5 och 2 s
 const HEJ = [[MAL('06', 8) + 0.3, S('06b') - 0.4, 1, false],   // efter "Hej, musen!", på den fria sidan (höger)
- [S('26') + 0.3, S('26b') - 0.1, 0, true], [S('27') + 0.2, STANG + 0.25, 0, true]];
+ [S('27') + 0.2, STANG + 0.25, 0, true]];   // hej då (2/12): bara en vinkning, på "Och hej då, musen!", vinken först och Malin 0,4 s efter
 
 // ---- kritan ritar ----
 const KR = kritan(cam), { skarm } = KR;
@@ -436,7 +437,7 @@ function vink(f, p, tl, d, i, stor) {   // armens hela vinkel (uttrycket + posen
 const REAKTION = { '06': 'skrattar', '06b': 'kawaii', '07': 'nyfiken', '07b': 'forvanad', '08': 'ledsen', '08b': 'tanker', '09': 'nyfiken', '10': 'kawaii', '11': OPPEN, '12': 'forvanad',
   '12b': 'skrattar', '13': 'stolt', '14': OPPEN, '14b': 'kawaii', '15': OPPEN, '15b': 'skrattar', '16': 'nyfiken', '17': 'tanker', '18': 'kawaii', '19': OPPEN,
   '19b': 'stolt', '20': 'skrattar', '20b': 'kawaii', '21': 'nyfiken', '22': 'kawaii', '22b': 'nyfiken', '23': 'forvanad', '23b': 'fnissig', '24': 'nyfiken',
-  '24h': 'glad', '24b': 'kawaii', '24c': 'forvanad', '24d': OPPEN, '24f': 'skrattar', '24f3': 'nyfiken', '25': 'kawaii' };
+  '25': OPPEN, '25b': 'kawaii', '26': 'skrattar', '24b': 'kawaii', '24c': 'forvanad', '24d': OPPEN, '24f': 'skrattar', '24f3': 'nyfiken' };
 let fotDroppar = '', handIDetta = false, BYTEK = 0;   // BYTEK: kannan på väg från vänster till höger hand (0–1)
 function musen(t) {
   const r = rad(t), tl = t - r.s, id = r.id;
@@ -489,8 +490,8 @@ function musen(t) {
     case '24b': case '24c': case '24d': f = L.blanda(BU('glad'), 'kawaii', id === '24d' ? 0.4 : 0.9); f.titt = [-12, -10]; p.rikt = -0.5; break;
     case '24f3': f = BU('nyfiken'); f.titt = [lerp(-6, -13, mjuk(tl / 0.9)), -12]; p.rikt = lerp(-0.15, -0.5, mjuk(tl / 0.9)); p.upp = 0.25; break;   // ser efter mamman: upp åt vänster, dit hon flög
     case '24f': { const k = mjuk((tl - 0.7) / 0.45); f = L.blanda(BU('forvanad'), 'kawaii', k); f.titt = [-11, -11]; p.rikt = -0.45; p.upp = 0.25; break; }   // ser ungarna
-    case '24h': { const k = mjuk((tl - 0.1) / 0.7); f = { ...f, titt: [-9 * (1 - k), -10 * (1 - k)] }; p.rikt = -0.35 * (1 - k); break; }
-    case '25': { const sv = SVAR('25', 42) - r.s; [f, p] = nick(f, p, tl - sv); f = L.blanda(f, OPPEN, bump(sv, sv + 1.4, tl)); break; }
+    case '25': { const k = mjuk((tl - 0.1) / 0.7); f = { ...f, titt: [-9 * (1 - k), -10 * (1 - k)] }; p.rikt = -0.35 * (1 - k); break; }   // från boet till oss; säger något i slutet (reaktionen OPPEN)
+    case '25b': { const sv = SVAR('25b', 58) - r.s; [f, p] = nick(f, p, tl - sv); f = L.blanda(f, OPPEN, bump(sv, sv + 1.4, tl)); break; }
   }
   for (const [a, b, i, stor] of HEJ) [f, p] = vink(f, p, t - a, b - a, i, stor);
   // gången in (rad 06): riggens steg med fasen ur sträckan, tonas in och ut; en liten settle (huka) när musen stannar
@@ -755,7 +756,7 @@ const KAM = kamera(cam, VY, { lyft: () => 0.06, blur: n => /nara|rita|nyckelpiga
 // QA 29/11 (fynd 12): 18 en lugn push in från helbilden mot den lila, 22b glider i sidled från fjärilen till nyckelpigan, 26c glider in mot
 // djuren. 15 följer musen till den gula, 20b tiltar från solen ner till uppslaget och 24 åker upp till trädet (se slingan)
 const GLID = { '03': S('04') + 0.3 - S('03'), '24e': 1.2, '13': 1.2,  '05b': 1.0, '06': 1.0, '07': 1.1, '07b': 1.0, '08': 0.9, '08b': 0.9, '09': 0.9, '11': 0.8, '12': 0.8, '14': 0.8, '16': 0.9, '17': 1.0,
-  '18': 1.1, '20': 1.0, '20b': 1.1, '22b': 0.8, '24b': 0.8, '25': 0.8, '26': 0.8, '26c': 0.7 };
+  '18': 1.1, '20': 1.0, '20b': 1.1, '22b': 0.8, '24b': 0.8, '25b': 0.8, '26': 0.8, '26c': 0.7 };   // 25 klipps från boet till uppslaget (platsbyte)
 const gPos = n => v3(MUSPOS[n][0], SIDA, MUSPOS[n][1]);
 // zoomen (Sanna 28/11, alla bokavsnitten: "some zoom effects"): en lugn push in mot vyns mål på de viktiga reaktionerna, 2,5 s med mjuk
 // start och slut, sedan en svag drift. Läggs in i slingan, så att nästa glidning startar där pushen slutade (förut ändrades 20b efteråt

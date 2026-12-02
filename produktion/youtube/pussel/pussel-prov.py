@@ -85,7 +85,7 @@ FRAGA = 4.0                             # tyst gissningspaus efter frågan
 TAKTER = {'dar': [0, 2, 4]}             # efter vilka bitar Malin säger "Där!"/"Den passar!"
 UTAN_DEN_PASSAR = {'pussel-vanliga', 'pussel-mix-5', 'pussel-mix-5b'}    # Sanna 2026-11-18: bara "Där!" efter bit 1, inget "Den passar!" efter bit 3
 TYST_FORSTA = {'pussel-jul', 'pussel-lucka-13', 'pussel-lucka-10'}            # Sanna 2026-11-18: filmens allra första bit får ingen kommentar
-TEMPO = {'pussel-jul': 0.88, 'pussel-lucka-13': 0.88, 'pussel-lucka-10': 0.88}           # Sanna 2026-11-18: julfilmen lite raskare (bitarnas rörelser och pauserna, inte gissningspausen)
+TEMPO = {'pussel-jul': 0.88, 'pussel-lucka-13': 0.88, 'pussel-lucka-10': 0.88, 'pussel-mix-6': 0.75, 'pussel-mix-6b': 0.75}           # Sanna 2026-11-18: julfilmen lite raskare (bitarnas rörelser och pauserna, inte gissningspausen)
 K = 1.0                                 # sätts i main
 TYSTA_BITAR = {'pussel-jul', 'pussel-lucka-13', 'pussel-lucka-10'}            # Sanna 2026-11-18: bit 1–2 tysta (svåra att se), bit 3–4 kommenteras när de ligger, bit 5 i närbild; inget "Där!"/"Den passar!"
 LIGG_KOMMENTAR = False                  # sätts i main
@@ -94,6 +94,7 @@ FORSTA_TYST = False                     # sätts i main
 BIT_PA_JA = {'pussel-lucka-13', 'pussel-lucka-10'}         # QA 26/11 (J05): första biten kommer in på "Ja!" i stället för efter repliken (ingen tom bricka)
 JA = {'jul-oppna-1': 1.83, 'jul-oppna-2': 1.22, 'jul-oppna-4': 1.21, 'jul-oppna-10': 1.27}   # s in i röstfilen där "Ja!" börjar (silencedetect −35 dB)
 ANDAS_FILMER = {'pussel-lucka-10'}      # QA 27/11 (J10): hela bilden andas svagt (1,000–1,010 på 4 s), så att den aldrig står helt still i gissningspauserna
+UTAN_DAR = {'pussel-mix-6', 'pussel-mix-6b'}            # Sanna 2026-12-02 (mix 7): för många ord, inget "Där!"/"Den passar!" i de nya pusslen; TEMPO 0,75 = lite raskare
 VAGGA_FILMER = {'pussel-mix-6', 'pussel-mix-6b'}      # Sanna 1/12: brickan vaggar svagt (±0,5°, 3 s) i gissapausen, så att bilden aldrig står still
 NAMN = ''                               # sätts i main
 
@@ -518,7 +519,7 @@ def rendera(p, rd, f0, ljud, tagn, forsta, sista):
         if LIGG_KOMMENTAR and n < 4:                    # tyst i närbild; bit 3–4 sägs när biten har landat (alla fyra i LIGG_ALLA)
             ligg, rid = (rid if n >= 2 or NAMN in LIGG_ALLA else None), None
         fil, d, _ = replik(rid) if rid else (None, 0, '')
-        visa = max(VISA, 0.2 + d + 0.7)
+        visa = max(VISA, 0.2 + d + (0.7 * K if NAMN in UTAN_DAR else 0.7))   # 2/12: nya pusslen kortare luft efter ledtråden
         land = fram + visa + LAGG
         plan.append(dict(i=i, t=t, sida=sida, visa=visa))
         sag(rid, fram + 0.2)
@@ -554,7 +555,7 @@ def rendera(p, rd, f0, ljud, tagn, forsta, sista):
     else:                                              # varannan gång tre små klapp i stället
         for j in range(3):
             ljud.append((E + f'klapp/klapp-{j % 2 + 1}.m4a', T0 + liv_slut - 0.6 + 0.28 * j, 0.5))
-    slut = liv_slut + 0.8
+    slut = liv_slut + (0.8 * K if NAMN in UTAN_DAR else 0.8)
     if sista:
         slut += sag('sa-fint-hej-da', liv_slut + 0.3) + 0.9
 
@@ -703,7 +704,7 @@ if __name__ == '__main__':
     NAMN = namn; LIGG_KOMMENTAR = namn in TYSTA_BITAR or namn in LIGG_ALLA
     OPPNA_LISTA = OPPNA.get(namn)
     K = TEMPO.get(namn, 1.0); IN, VISA, LAGG, MELLAN = IN * K, VISA * K, LAGG * K, MELLAN * K
-    if LIGG_KOMMENTAR: TAKTER['dar'] = []
+    if LIGG_KOMMENTAR or namn in UTAN_DAR: TAKTER['dar'] = []
     if tider:
         BARA_TID, f0, ljud, tagn = True, 0, [], Tagningar()
         for k, p in enumerate(val): f0 += rendera(p, None, f0, ljud, tagn, k == 0, k == len(val) - 1)

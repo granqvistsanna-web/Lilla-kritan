@@ -64,13 +64,23 @@ export const ROST = [
   ['46-ingen-nasa', 2.00, 'Men snögubben har ingen näsa.'],
   ['47-en-morot', 1.68, 'En morot!'],
   ['48-snogubben-blinkar', 2.47, 'Oj! Snögubben blinkar!'],
+  // hej då, samma i alla böcker (Sanna 2026-12-02, mix 7): ElevenLabs v4, Malin, produktion/ljud-original/roster/slut-1202/64-slut-1 … 8, tystnaden trimmad, topp −3 dB
+  ['49-vilken-kul-vinterdag', 2.50, 'Åh, vilken kul vinterdag!'],
+  ['50-ska-du-ga-in', 3.30, 'Vad sa du, kaninen? Ska du gå in och värma dig nu?'],
+  ['51-ja-vad-skont', 1.71, 'Ja, vad skönt!'],
+  ['52-da-sager-vi-hej-da', 1.57, 'Då säger vi hej då.'],
+  ['53-hej-da-snoflingan-2', 1.94, 'Hej då, snöflingan!'],
+  ['54-hej-da-faglarna-2', 1.63, 'Hej då, fåglarna!'],
+  ['55-hej-da-snogubben-2', 1.95, 'Hej då, snögubben!'],
+  ['56-hej-da-kaninen-vi-ses', 2.39, 'Och hej då, kaninen! Vi ses!'],
 ];
 export const L = n => ROST[n - 1][1];
 // ordens tider i sina filer (whisper, s)
 const ORD = { snoflinga: 0.37, knarr1: 0.06, knarr2: 0.73, plopp1: 0.05, plopp2: 0.15, snoboll: 1.2, stor: 0.22, mellan: 1.11, liten: 2.4,
   en: 0.06, tva: 0.72, tre: 1.15, rod: 0.26, bla: 0.27, gul: 0.49, snogubbe: 0.75,
   ogon: 0.33, morot: 0.35, armar: 0.24, halsduk: 0.6, fin: 0.44,
-  stenar: 0.61, pinnar: 0.72, morot2: 0.48, blinkar: 1.81 };
+  stenar: 0.61, pinnar: 0.72, morot2: 0.48, blinkar: 1.81,
+  hejFlinga: 0.52, hejFaglar: 0.62, hejGubbe: 0.63, hejKanin: 0.57 };   // hej då-orden i 53–56 (2/12)
 
 // Kaninens röst (grind 4, ljud-effekter.md): kanin-gullig, kanin-ny, kanin-tack; aldrig samma två rader i följd
 const K = (fil, o) => [(fil.startsWith('kanin-ny') ? 'kanin-ny/' : fil.startsWith('kanin-tack') ? 'kanin-tack/' : 'kanin-gullig/') + fil, o];
@@ -221,18 +231,20 @@ export const RADER = [
     bild: 'Snögubben lever: den blinkar med båda ögonen, sedan **blinkar den åt kaninen** med ett öga (tindra). Kaninen blir förvånad. Efter *"blinkar"* vinkar snögubben lugnt med ena pinnarmen och gungar lite glatt på stället (ingen snurr, inga hopp). Kaninen skrattar. Kameran skjuter sakta in', ljudtext: 'tindra ×2, kanin-gullig-2, glitter, kanin-ny-fniss-1', s: { vy: 'gubbansikte' } },
 
   // --- Hej då ---
-  { id: '23', d: 0.2 + L(38) + SVAR, plats: 'Kaninen, närbild', malin: [[38, 0.2]], ljud: [K('kanin-ny-jippi-2', 0.2 + L(38) + 0.2)],
-    bild: 'Kaninen tittar på oss. Pausen: förtjust pip, nick', ljudtext: 'kanin-ny-jippi-2', s: { vy: 'nara' } },
-  { id: '24', d: 0.5 + L(39) + 1.2, plats: 'Uppslaget, närmare halvbild', malin: [[39, 0.5]], ljud: [K('kanin-hejda-2', 0.5 + L(39) + 0.2)],
-    bild: 'Kaninen vinkar (armen högre, tydligt vift)', ljudtext: 'kanin-hejda-2', s: { vy: 'hejda' } },
-  { id: '24b', d: 0.3 + L(40) + 1.4, plats: 'Himlen, halvbild', malin: [[40, 0.3]], ljud: [['glimt/glimt-1', 0.5]],
-    bild: 'Snöflingan singlar lugnt ner från himlen (Sanna 30/11 "have snöflinga falling")', ljudtext: 'glimt', s: { vy: 'flinga-hej', glimt: 'flinga' } },
-  { id: '24c', d: 0.3 + L(41) + 0.6, plats: 'Trädet, halvbild', malin: [[41, 0.3]], ljud: [['fagel-pip/fagel-pip-2', 0.4]],
-    bild: 'Fåglarna lyfter vingarna och piper', ljudtext: 'fagel-pip', s: { vy: 'trad', glimt: null } },
-  { id: '24d', d: 0.3 + L(42) + 0.6, plats: 'Snögubben, halvbild', malin: [[42, 0.3]], ljud: [['glimt/glimt-2', 0.5]],
-    bild: 'Snögubben studsar lite och glimtar', ljudtext: 'glimt', s: { vy: 'gubbe', glimt: 'gubbe' } },
-  { id: '25', d: 0.3 + L(43) + 1.0, plats: 'Uppslaget, halvbild', malin: [[43, 0.3]], ljud: [K('kanin-hejda-3', 0.3 + L(43) + 0.2)],
-    bild: 'Kaninen vinkar klart, snön faller lätt', ljudtext: 'kanin-hejda-3', s: { vy: 'hejda', glimt: null } },
+  { id: '23', d: 0.4 + L(55) + 0.5, plats: 'Uppslaget, halvbild', malin: [[55, 0.4]], ljud: [['glimt/glimt-1', 0.4 + 1.21]],
+    bild: 'Kaninen och snögubben i snön, kaninen jätteglad mot oss (hej då-mönstret, Sanna 2/12)', ljudtext: 'glimt på "vinterdag"', s: { vy: 'hejda' } },
+  { id: '23b', d: 0.2 + L(56) + SVAR, plats: 'Kaninen, närbild', malin: [[56, 0.2]], ljud: [K('kanin-ny-ja-1', 0.2 + L(56) + 0.2)],
+    bild: 'Kaninen lyssnar på frågan. Pausen: kaninen svarar med sitt läte och nickar', ljudtext: 'kanin-ny-ja-1', s: { vy: 'nara' } },
+  { id: '23c', d: 0.3 + L(57) + 0.6 + L(58) + 0.4, plats: 'Kaninen, närbild', malin: [[57, 0.3], [58, 0.3 + L(57) + 0.6]],
+    bild: 'Kaninen myser (kawaii) på "Ja, vad skönt!", tittar på oss på "Då säger vi hej då"', ljudtext: '–', s: { vy: 'nara' } },
+  { id: '24b', d: 0.3 + L(59) + 1.2, plats: 'Himlen, halvbild', malin: [[59, 0.3]], ljud: [['glimt/glimt-1', 0.3 + ORD.hejFlinga - 0.1]],
+    bild: 'Snöflingan singlar lugnt ner från himlen och glimtar på "snöflingan"', ljudtext: 'glimt', s: { vy: 'flinga-hej', glimt: 'flinga' } },
+  { id: '24c', d: 0.3 + L(60) + 0.6, plats: 'Trädet, halvbild', malin: [[60, 0.3]], ljud: [['fagel-pip/fagel-pip-2', 0.3 + ORD.hejFaglar - 0.2]],
+    bild: 'Fåglarna lyfter vingarna och piper på "fåglarna"', ljudtext: 'fagel-pip', s: { vy: 'trad', glimt: null } },
+  { id: '24d', d: 0.3 + L(61) + 0.6, plats: 'Snögubben, halvbild', malin: [[61, 0.3]], ljud: [['glimt/glimt-2', 0.3 + ORD.hejGubbe - 0.1]],
+    bild: 'Snögubben studsar lite, glimtar och vinkar med pinnarmen på "snögubben"', ljudtext: 'glimt', s: { vy: 'gubbe', glimt: 'gubbe' } },
+  { id: '25', d: 0.3 + L(62) + 1.2, plats: 'Uppslaget, halvbild', malin: [[62, 0.3]], ljud: [K('kanin-hejda-3', 0.3 + L(62) + 0.2)],
+    bild: 'Sist kaninen: vinkar på "hej då, kaninen", snön faller lätt', ljudtext: 'kanin-hejda-3', s: { vy: 'hejda', glimt: null } },
   { id: '26', d: 3.05, plats: 'Skrivbordet, kameran glider ut', ljud: [['prassel-tyg/prassel-tyg-1', 0.8], ['landa-mjuk/landa-mjuk-1', 1.3]],   // SLUTET i uppslag.js (Sanna 28/11 "more snappy"): d = langd, ljuden vid prassel och landa
     bild: 'Kameran glider ut ur boken. Korten fälls ner, kaninen först, pärmen slår igen med en liten studs, kameran åker upp mot snöflingan på pärmen och kritirisen sluter sig runt den till svart', ljudtext: 'prassel-tyg, landa-mjuk',
     s: { vy: 'bord', parm: 0, kort: 0, kanin: 'nere', gubbe: false, snofall: 0, spar: false } },

@@ -122,14 +122,16 @@ Lilla Kritans logotyp 1 s, sedan skrivbordet med den stängda gröna boken. Inge
 | 24f2 | Boet: ungarna blir glada alla tre. Mittens skalhatt tippar av, de gapar och piper. Mamman flyger iväg åt vänster | Tre små fågelungar! · De är hungriga. | `fagelunge-pip`, `vingflax` |
 | 24f3 | Musen närbild, tittar nyfiket efter mamman | – | `mus-nyfiken` |
 | 24g | Boet: mamman kommer med tre maskar och matar ungarna, en i taget (Sanna 28/11) | Mamman har mat. · Nu får den lilla fågeln också. Mums! *(den sista lånad ur 043)* | `vingflax`, `slurp`, `fagelunge-pip` |
-| 24h | Halvbild på musen vid blommorna efter matningen. Musen tittar från boet till oss | Det är dags att säga hej då. | fågelkvitter mjukt |
-| 25 ✱ | Närbild, musen tittar på oss | Var det en fin vårdag, musen? *(paus: glatt pip, nick)* Ja, det tycker jag! | `mus-suck` (mysig) |
-| 26 | Halvbild, musen vinkar (armen bakom kroppen) | Hej då, musen! | `mus-hejda` |
-| 26b | Rabatten, tulpanerna vajar och glimtar på sitt ord | Hej då, blommorna! | `glimt` |
-| 26c | Närbild, fjärilen och nyckelpigan glimtar | Hej då, fjärilen! Hej då, nyckelpigan! | `glimt` ×2 |
-| 26d | Lövträdet, boet glimtar | Hej då, fågelboet! | `glimt`, `fagel-pip` svagt |
-| 27 | Halvbild, musen vinkar klart | Hej då! Vi ses snart! | `mus-hejda` |
+| 25 | Uppslaget i helbild (klipp från boet). Musen tittar från trädet till oss och säger något | Åh, vilken fin vårdag! | `mus-pratar` |
+| 25b | Närbild, musen tittar på oss | Vad sa du, musen? Ska du vila nu? *(paus: mysig suck, nick)* Ja, bra idé! | `mus-suck` (mysig) |
+| 26 | Halvbild, musen glad vid den lila | Då säger vi hej då. | fågelkvitter |
+| 26b | Rabatten, tulpanerna studsar och glimtar på *"blommorna"* | Hej då, blommorna! | `glimt` |
+| 26c | Fjärilen och nyckelpigan studsar och glimtar, var och en på sitt ord | Hej då, fjärilen! Hej då, nyckelpigan! | `glimt` ×2 |
+| 26d | Lövträdet, boet studsar och glimtar | Hej då, fågelboet! | `glimt`, `fagel-pip` svagt |
+| 27 | Halvbild, musen vinkar (armen bakom kroppen), Malin 0,4 s efter | Och hej då, musen! Vi ses! | `mus-hejda` |
 | 28 | Kameran glider ut ur boken. Korten fälls ner, musen först, pärmen slås igen | – | `prassel-tyg`, `landa-mjuk` |
+
+**Hej då, nytt 2026-12-02 (Sanna, mix 7, samma i alla böcker, `format/kritans-bok.md`):** raderna 24h–27 ersatta av 25–27 ovan. Replikerna 57–64 (v4, inspelade av huvudsessionen, original `produktion/ljud-original/roster/slut-1202/65-slut-1…8.mp3`) tystnad i ändarna bort och toppnormaliserade till −3 dB som de andra, i `assets/ljud/roster/varen-i-boken/57-…64-*.m4a`. De gamla 42–48 och 56 används inte längre (filerna ligger kvar, `ROST` behåller numren). Scenen är nu 284,59 s; hej då börjar vid 248,20 (rad 25), *"Och hej då, musen! Vi ses!"* vid 277,14 och boken stängs från 281,54.
 
 **Längd:** 48 röstfiler (ca 75 s tal, tre av dem är samma *"Vattna, vattna … upp!"*). **Lugnt tempo** (Sanna 2026-11-27): `GLES` 1,0 s (062: 0,9), korten och blommorna rör sig långsamt (en sak i taget, 1 s mellan), kameran glider mjukt, ingen `visselpipa`, `fagelkvitter` mjukt under allt. Tre gisspauser på 3 s (tulpanen, kannan, boet), blomfrågan 4 s och de små djuren 3 s. Det blir ca **3:00–3:15** med loggan, i övre delen av receptets 2:30–3:15.
 
@@ -238,7 +240,7 @@ Rättat för hand efter delningen: slutet av *"boken"* låg i början av 03 och 
 - [ ] **Avsteg från receptet:** den sista saken (boet) poppar inte upp på sitt ord. Den står i trädet hela tiden så att barnet kan gissa den (Sannas önskan om fler gissningar)
 - [ ] **Bryter `format/regler.md`: fler än 2 nya saker.** Kritans två teckningar (tulpanen, kannan) är de två rekvisitasakerna. Utöver dem: gula och lila tulpanen och boet (nya landskapskort, som 062:s sandslott och blommor) och två nya statister (fjärilen, nyckelpigan). Det är temabladets innehåll, men fler bilder än 062 (Öppet 2)
 - [x] Musen har v2-rigg och en hel ljudfamilj (`mus-*`), status `✅ Referensark klart`
-- [ ] **Rad 25:** *"Ja, det tycker jag!"* är Sannas egen replik (2026-11-27). Den liknar de tomma medhållen som togs bort i 062 (*"Ja, det tycker jag också"*), men står kvar eftersom Sanna skrev den
+- [x] ~~**Rad 25:** *"Ja, det tycker jag!"* är Sannas egen replik (2026-11-27). Den liknar de tomma medhållen som togs bort i 062 (*"Ja, det tycker jag också"*), men står kvar eftersom Sanna skrev den~~ Borta 2026-12-02 (nytt hej då)
 - [ ] `harriets-favoriter.md` är inte uppdaterad (den här sessionen rör bara avsnittets mapp). Läggs till när manuset är godkänt
 
 ## Öppet (Sanna bestämmer)

@@ -95,86 +95,85 @@ Precis som du!
 Vänta, vänta …
 
 25
-00:02:02,357 --> 00:02:05,167
-Ja! Du kissade i pottan!
+00:02:02,357 --> 00:02:05,487
+Ja! Kaninen kissade i pottan!
 
 26
-00:02:07,167 --> 00:02:08,747
+00:02:07,487 --> 00:02:09,067
 Så bra, kaninen!
 
 27
-00:02:10,747 --> 00:02:15,447
-Nu behöver du papper. Men … var är toarullen?
+00:02:11,067 --> 00:02:15,377
+Nu behövs det papper. Men … var är toarullen?
 
 28
-00:02:17,347 --> 00:02:20,917
+00:02:17,277 --> 00:02:20,847
 Kan du hjälpa kaninen? Var är toarullen?
 
 29
-00:02:26,117 --> 00:02:28,707
+00:02:26,047 --> 00:02:28,637
 Ja, där! Bakom toaletten!
 
 30
-00:02:31,307 --> 00:02:34,627
-Du hämtar toarullen. Hopp, hopp!
+00:02:31,237 --> 00:02:34,127
+Kaninen hämtar toarullen. Hopp, hopp!
 
 31
-00:02:36,227 --> 00:02:41,927
-Nu torkar du dig med papperet. Torka, torka … klart!
+00:02:35,727 --> 00:02:40,987
+Dags att torka sig med papperet. Torka, torka … klart!
 
 32
-00:02:44,127 --> 00:02:46,407
-Nu tömmer du pottan i toaletten.
+00:02:43,187 --> 00:02:46,017
+Nu tömmer kaninen pottan i toaletten.
 
 33
-00:02:48,107 --> 00:02:50,987
-Och så spolar du. Schhh!
+00:02:47,717 --> 00:02:50,407
+Och så spolar kaninen. Schhh!
 
 34
-00:02:52,687 --> 00:02:54,167
+00:02:52,107 --> 00:02:53,587
 Hej då, kisset!
 
 35
-00:03:00,787 --> 00:03:05,807
-Nu tvättar du tassarna med tvål och vatten. Tvätta, tvätta!
+00:03:00,207 --> 00:03:04,957
+Dags att tvätta tassarna! Tvål och vatten. Tvätta, tvätta!
 
 36
-00:03:07,807 --> 00:03:11,327
+00:03:06,957 --> 00:03:10,477
 Och torkar tassarna på handduken. Så!
 
 37
-00:03:13,927 --> 00:03:16,417
+00:03:13,077 --> 00:03:15,567
 Titta! Kritan ritar igen.
 
 38
-00:03:20,217 --> 00:03:23,867
+00:03:19,367 --> 00:03:23,017
 En stjärna! Ett klistermärke till dig.
 
 39
-00:03:25,567 --> 00:03:27,427
+00:03:24,717 --> 00:03:26,577
 Var vill du sätta stjärnan?
 
 40
-00:03:28,827 --> 00:03:31,327
+00:03:27,977 --> 00:03:30,477
 På pottan! Bra idé!
 
 41
-00:03:33,327 --> 00:03:34,667
+00:03:32,477 --> 00:03:33,817
 Tack, kritan!
 
 42
-00:03:36,467 --> 00:03:38,337
+00:03:35,617 --> 00:03:37,487
 Vill du leka med bollen igen?
 
 43
-00:03:39,737 --> 00:03:42,267
+00:03:38,887 --> 00:03:41,417
 Ja, bollen har väntat på dig!
 
 44
-00:03:44,867 --> 00:03:47,727
+00:03:44,017 --> 00:03:46,877
 Hej då, kaninen! Hej då, pottan!
 
 45
-00:03:49,827 --> 00:03:52,957
+00:03:48,977 --> 00:03:52,107
 Hej då! Vi ses snart!
-

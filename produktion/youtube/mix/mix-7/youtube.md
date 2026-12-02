@@ -1,6 +1,6 @@
 # Mix 7 – Vår och sommar – text till YouTube
 
-Kanal: **lilla kritan**. Fil: `mix-7.mp4` (39:08), byggd 2026-12-01 med `bash produktion/youtube/mix/scenmix.sh mix-7`. Miniatyr: `thumbnail/miniatyr-strimma.png` (turkos strimma, "Mix vår & sommar", "39 min", godkänd av Sanna 2026-11-30).
+Kanal: **lilla kritan**. Fil: `mix-7.mp4` (39:20), byggd 2026-12-01 med `bash produktion/youtube/mix/scenmix.sh mix-7`. Miniatyr: `thumbnail/miniatyr-strimma.png` (turkos strimma, "Mix vår & sommar", "39 min", godkänd av Sanna 2026-11-30).
 Kapitlen kommer ur `kapitel.txt`, med samma ändringar som i mix 6: introt ingår i första kapitlet och prenumerera-kortet i det sista (minst 10 s per kapitel). Två Gissa efter varandra är ett kapitel, och svaret står inte i kapitlet. **Byggs mixen om: gör om kapitlen.**
 **Ljudkrediterna (CC BY) måste stå i beskrivningen:** `rull-2` (060), `blubb` (057, 061), `puff` (057), `stol-vvv` och `borsta` (049).
 
@@ -19,19 +19,19 @@ Tecknade bilderböcker i vaxkrita för de minsta, ungefär 1–4 år. Berättare
 
 0:00 Räven plockar blåbär
 3:10 Gissa teckningen
-3:52 Våren i boken
-8:27 Gissa teckningen
-9:12 Kaninen går på pottan
-12:58 Lägg pussel
-15:13 Gissa teckningen
-15:33 Tvättbjörnen bygger i sanden
-19:00 Gissa teckningen
-19:41 Katten tvättar händerna
-23:24 Gissa teckningen
-24:08 Sommaren i boken
-28:29 Gissa teckningen
-29:09 Kaninen går till tandläkaren
-33:23 Gissa teckningen
+3:56 Våren i boken
+8:37 Gissa teckningen
+9:23 Kaninen går på pottan
+13:08 Lägg pussel
+15:02 Gissa teckningen
+15:25 Tvättbjörnen bygger i sanden
+18:52 Gissa teckningen
+19:35 Katten tvättar händerna
+23:17 Gissa teckningen
+24:02 Sommaren i boken
+28:25 Gissa teckningen
+29:04 Kaninen går till tandläkaren
+33:19 Gissa teckningen
 34:07 Pandan leker ute
 
 Ljud: Plastic ball rolling 2 by giddster (freesound.org), CC BY. Underwater Blub by Department64 (freesound.org), CC BY 4.0. Cotton Thud by rainial.co (freesound.org), CC BY 4.0. Dentist Chair Hydraulics by JasonElrod (freesound.org), CC BY 4.0. Toothbrush by DjDust (freesound.org), CC BY 4.0.

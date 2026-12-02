@@ -7,3 +7,10 @@
 | 4:01 | Figurerna viks ner först, sedan korten bakåt; bollen och ankungen viks i stället för att krympa, och grodan försvinner inte. Korten visar sin egen bild, inga vita fläckar. Kameran visar hela boken, pärmen faller mjukare (0,65 s) och irisen rymmer hela medaljongen. Slutet är 0,6 s längre (3,65 s). |
 
 Strået läggs närmare grodan, så att det inte sveper över ankungen.
+
+## Andra omgången (förhandsvisningen 10:44)
+
+| Tid | Justering |
+|---|---|
+| 0:12 | Replik 03 *"Solen skiner på dammen."* borttagen. Kameran glider fortfarande från solen ner till dammen, raden är 1,47 s kortare. Röstfilen ligger kvar men används inte. |
+| 3:23 | Räkningen (rad 29–29c): ankungen följer varje bär med blicken, trampar, gapar före ploppet och skuttar med vingen, ett skutt, två, sedan jubel i närbild efter det tredje. Kvack efter varje plopp. Utsnittet är lite bredare så att ankungen får marginal, och räkningen är 1,0 s längre. |

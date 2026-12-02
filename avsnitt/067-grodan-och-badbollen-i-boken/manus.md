@@ -10,7 +10,7 @@
 | 4 · Ljud | inte börjad | *Ljuden* nedan |
 | 5 · Storyboard | ✅ Godkänd 2026-11-30 (Sanna: "Yes, build the scene") | [`storyboard/animatik.mp4`](storyboard/animatik.mp4), [`storyboard/kontaktark.jpg`](storyboard/kontaktark.jpg), `storyboard/uppslaget.js` |
 | 6 · Scenen | ✅ 2026-11-30: hela scenen byggd, stillbilderna godkända (Sanna: "Yes, preview") | [`scener/boken/boken.js`](scener/boken/boken.js), `scener/boken/ark-a.jpg` – `ark-d.jpg` |
-| 6b · Förhandsvisning | ⏳ 2026-11-30 21:50: ny förhandsvisning efter de nio feedbackpunkterna. Grepp och plockning närmare händerna, bollen följer huvudet, tydligare hej, mindre stängd propp, strået fram till ankungen och mjukt ned på marken, fler ankreaktioner och lägre bakgrundsträd. Kontrollerad, väntar på Sannas granskning | `film/avsnitt-067-forhandsvisning.mp4`, [`kontroll`](prov/feedback-30/kontroll.md), [feedbacksidan](https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#067) |
+| 6b · Förhandsvisning | ⏳ **2026-12-02: nytt hej då** efter det gemensamma receptet i `format/kritans-bok.md` (Sanna, mix 7): *"Åh, vilken fin sommardag!"*, grodan ska sova middag och svarar med ett lågt kväk och en nick, *"Ja, bra idé!"*, *"Då säger vi hej då."*, hej då till ankungen, badbollen och smultronen (saken skuttar/studsar/gungar på sitt ord), sist *"Och hej då, grodan! Vi ses!"*: grodan vinkar, lägger sig på sidan och sover, och boken stängs. Rösterna 46–53 är v4-tagningarna i `produktion/ljud-original/roster/slut-1202/` (67-slut-1–8), de gamla 46–50 borttagna. Bara slutet renderat om; bygger på den ostagade feedbacken från 1 december. ⏳ 2026-11-30 21:50: ny förhandsvisning efter de nio feedbackpunkterna. Grepp och plockning närmare händerna, bollen följer huvudet, tydligare hej, mindre stängd propp, strået fram till ankungen och mjukt ned på marken, fler ankreaktioner och lägre bakgrundsträd. Kontrollerad, väntar på Sannas granskning | `film/avsnitt-067-forhandsvisning.mp4`, [`kontroll`](prov/feedback-30/kontroll.md), [feedbacksidan](https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#067) |
 
 ## Kort
 
@@ -88,7 +88,7 @@ Film utan logotyp, ritintro eller *"Djuren hittar på!"*. Siffran i första kolu
 |---|---|---|---|
 | 01 | Skrivbordet, den orange boken med badbollen | 01 Titta! En bok. | musik, `glimt` |
 | 02 | Pärmen upp, korten upp bakifrån, kameran glider in | 02 Det är sommar i boken. | `prassel-tyg`, `pop` |
-| 03 | Kameran glider från solen ner till dammen, vattnet glittrar | 03 Solen skiner på dammen. | `tindra` |
+| 03 | Kameran glider från solen ner till dammen, vattnet glittrar | – (replik 03 *"Solen skiner på dammen."* borttagen, Sanna 1/12) | `tindra` |
 | 04 | Grodan går in från höger, ser oss, vinkar | 04 Hej, grodan! Hej, hej! | `groda-hej` |
 | 05 ✱ | Halvbild. Svaret i pausen, två små skutt | 05 Vad vill du göra i dag, grodan? · 06 Jaså, du vill leka vid dammen. | `groda-fortjust` |
 | 06 | Grodan tittar åt båda håll, tomma händer, *sedan* Malin | 07 Men du har inget att leka med. | `groda-nyfiken` |
@@ -125,11 +125,13 @@ Film utan logotyp, ritintro eller *"Djuren hittar på!"*. Siffran i första kolu
 | 30 | Grodan böjer sig, ankungen tar ett bär med näbben, *sedan* Malin | 43 Ett smultron till ankungen. | `nom`, `kvack-glad` |
 | 31 | Grodan äter ett, blundar. Bäret borta på *"Mums"* | 44 Och ett till grodan. Mums! | `mums`, `groda-mysig-suck` |
 | 32 | Grodan sträcker strået mot oss, ler. **Paus 1,5 s** | 45 Och det sista smultronet … det är till dig! | `tindra`, `groda-fniss` |
-| 33 | Ankungen | 46 Hej då, ankungen! | `kvack-glad` |
-| 34 | Bollen studsar | 47 Hej då, badbollen! | `glimt` |
-| 35 | Plantan vajar, glimtar | 48 Hej då, smultronen! | `glimt` |
-| 36 | Grodan vinkar, armen bakom kroppen | 49 Hej då, grodan! | `groda-hejda` |
-| 37 | Båda i halvbild, vinkar klart | 50 Hej då! Vi ses snart! | `groda-hejda` |
+| 33 | Kameran glider ut över hela uppslaget, dammen glittrar | 46 Åh, vilken fin sommardag! | `tindra` |
+| 34 | Grodan lyssnar, svarar med ett lågt sömnigt kväk och nickar | 47 Vad sa du, grodan? Ska du sova middag nu? | `groda-mysig-suck` |
+| 35 | Grodan ler, ankungen kvackar med | 48 Ja, bra idé! · 49 Då säger vi hej då. | `kvack-glad` |
+| 36 | Ankungen skuttar och slår med vingen på sitt ord | 50 Hej då, ankungen! | `kvack-glad` |
+| 36b | Bollen studsar och glimtar på sitt ord | 51 Hej då, badbollen! | `glimt` |
+| 36c | Plantan gungar och glimtar på sitt ord | 52 Hej då, smultronen! | `glimt` |
+| 37 | Grodan vinkar stort, sätter sig, blundar och lägger sig på sidan och sover | 53 Och hej då, grodan! Vi ses! | `groda-hejda`, `groda-mysig-suck` |
 | 38 | Kameran ut, korten ner, pärmen stängs, kritiris | – | musik, `prassel-tyg`, `landa-mjuk` |
 
 ## Längden, räknad ur raderna
@@ -200,11 +202,14 @@ Malin, **Eleven v4**, en tagning, samma ordning som [`rost.txt`](rost.txt). File
 [warmly] Ett smultron till ankungen.
 [happy] Och ett till grodan. Mums!
 [warmly] Och det sista smultronet … det är till dig!
-[warmly] Hej då, ankungen!
-[warmly] Hej då, badbollen!
-[warmly] Hej då, smultronen!
-[warmly] Hej då, grodan!
-[warmly] Hej då! Vi ses snart!
+[happy] Åh, vilken fin sommardag!
+[curious] Vad sa du, grodan? Ska du sova middag nu?
+[warm] Ja, bra idé!
+[warmly] Då säger vi hej då.
+[happy] Hej då, ankungen!
+[playful] Hej då, badbollen!
+[warm] Hej då, smultronen!
+[warmly] Och hej då, grodan! Vi ses!
 ```
 
 ## Ljuden

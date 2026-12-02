@@ -23,17 +23,17 @@
 24-titta-kanin-pa-potta  [happy] Titta! En liten kanin på en potta.
 25-precis-som-du  [laughs] Precis som du!
 26-vanta-3  [playfully] Vänta, vänta …
-27-kissade-i-pottan  [happy] Ja! Du kissade i pottan!
+27-kissade-i-pottan  [happy] Ja! Kaninen kissade i pottan!
 28-sa-bra  [warmly] Så bra, kaninen!
-29-var-ar-toarullen  [curious] Nu behöver du papper. Men … var är toarullen?
+29-var-ar-toarullen  [curious] Nu behövs det papper. Men … var är toarullen?
 30-kan-du-hjalpa  [warmly] Kan du hjälpa kaninen? Var är toarullen?
 31-ja-dar-bakom-toaletten  [happy] Ja, där! Bakom toaletten!
-32-hamtar-toarullen  [cheerfully] Du hämtar toarullen. Hopp, hopp!
-33-torka-klart  [warmly] Nu torkar du dig med papperet. Torka, torka … klart!
-34-tommer-pottan  [cheerfully] Nu tömmer du pottan i toaletten.
-35-spolar  [playfully] Och så spolar du. Schhh!
+32-hamtar-toarullen  [cheerfully] Kaninen hämtar toarullen. Hopp, hopp!
+33-torka-klart  [warmly] Dags att torka sig med papperet. Torka, torka … klart!
+34-tommer-pottan  [cheerfully] Nu tömmer kaninen pottan i toaletten.
+35-spolar  [playfully] Och så spolar kaninen. Schhh!
 36-hej-da-kisset  [chuckles] Hej då, kisset!
-37-tvattar-tassarna  [happy] Nu tvättar du tassarna med tvål och vatten. Tvätta, tvätta!
+37-tvattar-tassarna  [happy] Dags att tvätta tassarna! Tvål och vatten. Tvätta, tvätta!
 38-torkar-tassarna  [happy sigh] Och torkar tassarna på handduken. Så!
 39-kritan-ritar-igen  [happy] Titta! Kritan ritar igen.
 40-en-stjarna  [happy] En stjärna! Ett klistermärke till dig.

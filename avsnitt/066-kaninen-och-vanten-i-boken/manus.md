@@ -203,3 +203,21 @@ Rörelseprovet görs på Sannas uttryckliga begäran medan rösten delas. Det ä
 Scenen har nu en sökbar tidslinje med uppmätta längder för 75 röstfiler och återanvänder vintermiljön från 064. Första provets längd är cirka **4:43 för bokscenen**, inklusive den föreslagna luften och ritpauserna, före prenumerera-kort och outro. Det är en arbetslängd för Sannas längre manus, inte en slutgodkänd klippning. Ett kort ljudsatt pulkaprov renderas separat före en hel förhandsvisning.
 
 Sannas fortsatta motionfeedback, 2026-11-29: fler träd i bakgrunden, en låg sol, mjuk snökulle som kaninen kan gå uppför, fötterna förankrade på pulkan och kaninen mitt över sitsen. Bulan nära kullens fot är nu orsaken till att vanten lossnar. Inga nya repliker behövs. Sanna: ”no question starrt test render when ready”.
+
+## Hej då efter det gemensamma receptet (2026-12-02)
+
+Sanna, Mix 7: alla böckers hej då följer samma mönster med ny Malin-röst (`format/kritans-bok.md`, *Hej då, samma i alla böcker*). Raderna 68–75 (*"Vilken rolig vinterdag! Men nu får vi säga hej då."* … *"Nu stänger vi boken"*, *"Hej då! Vi ses snart!"*) är borttagna. Nya rader, ElevenLabs v4 inspelade 2/12 (`produktion/ljud-original/roster/slut-1202/`, 66-slut-1–9), toppnormaliserade till −3 dB som de andra:
+
+| Rad | Replik | Bild |
+|---|---|---|
+| 68 | [happy] Åh, vilken mysig vinterdag! | uppslaget |
+| 69 | [curious] Vad sa du, kaninen? Ska du åka hem med pulkan nu? | nära kaninen, som svarar med sitt ja-läte och nickar |
+| 70 | [warm] Ja, gör det! | nära kaninen |
+| 71 | [warmly] Då säger vi hej då. | kaninen på pulkan |
+| 72 | [happy] Hej då, lilla fågeln! | fågeln skuttar, piper och glimtar på "fågeln"; kaninen vinkar |
+| 73 | [warm] Hej då, trädet! | trädet gungar och glimtar; kaninen vinkar |
+| 74 | [warm] Hej då, kritan. Tack för hjälpen! | kritan kommer fram, nickar och flyger ut; kaninen vinkar |
+| 75 | [playful] Hej då, pulkan! | pulkan lyser upp och glimtar (kaninen sitter kvar på den) |
+| 76 | [warmly] Och hej då, kaninen! Vi ses! | kaninen vinkar stort, sedan stängs boken som förut |
+
+Bara slutet (234–272,5 s) renderades om och skarvades på den godkända filmen. Bokscenen är nu 272,5 s (förut 261,6 s).

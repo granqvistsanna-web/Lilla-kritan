@@ -68,6 +68,15 @@ export const ROST = [
   ['20-lilla-fageln-ocksa', 2.58, 'Nu får den lilla fågeln också. Mums!'],
   // befintlig Malin-replik ur 066, återanvänd efter Sannas feedback 29/11 4:07
   ['56-dags-att-saga-hej-da', 1.5713, 'Det är dags att säga hej då.'],
+  // hej då efter det gemensamma receptet (format/kritans-bok.md, Sanna 2026-12-02): v4, original i produktion/ljud-original/roster/slut-1202/65-slut-1…8
+  ['57-vilken-fin-vardag', 2.49, 'Åh, vilken fin vårdag!'],
+  ['58-ska-du-vila', 2.69, 'Vad sa du, musen? Ska du vila nu?'],
+  ['59-bra-ide', 1.66, 'Ja, bra idé!'],
+  ['60-da-sager-vi-hej-da', 1.77, 'Då säger vi hej då.'],
+  ['61-hej-da-blommorna-2', 1.53, 'Hej då, blommorna!'],
+  ['62-hej-da-fjarilen-2', 2.92, 'Hej då, fjärilen! Hej då, nyckelpigan!'],
+  ['63-hej-da-fagelboet-2', 1.78, 'Hej då, fågelboet!'],
+  ['64-hej-da-musen-vi-ses', 2.40, 'Och hej då, musen! Vi ses!'],
 ];
 export const L = n => ROST[n - 1][1];
 
@@ -194,22 +203,23 @@ export const RADER = [
   { id: '24g', d: 9.4, plats: 'Boet, nära', malin: [[53, 1.75], [55, 7.2]], ljud: [['vingflax/vingflax-1', 0.3], ['slurp/slurp-6', 3.75], ['slurp/slurp-5', 5.4], ['slurp/slurp-6', 7.75]],   // QA 29/11: "Nu får den lilla …" när den lilla får masken
     bild: 'Mamman kommer tillbaka med tre små maskar i näbben och landar på boets kant. Malin: Mamman har mat. Hon matar ungarna, en i taget (hon skuttar fram längs kanten). Ungarna gapar, sväljer och blir glada', ljudtext: 'vingflax, slurp lågt, ungarnas pip', s: { vy: 'bo-ungar' } },
 
-  // --- Hej då ---
-  // Sanna 29/11 4:07: en uttalad brygga från matningen till avskedet.
-  { id: '24h', d: 0.6 + L(56) + 0.7, plats: 'Musen vid blommorna, halvbild', malin: [[56, 0.6]],
-    bild: 'Tillbaka hos musen och blommorna efter matningen. Musen tittar från boet till oss när Malin förbereder avskedet', ljudtext: 'fågelkvitter mjukt', s: { vy: 'halv' } },
-  { id: '25', d: 0.2 + L(42) + SVAR + L(43) + 0.8, plats: 'Musen, närbild', malin: [[42, 0.2], [43, 0.2 + L(42) + SVAR]], ljud: [M('mus-suck-1', 0.2 + L(42) + 0.2)],
-    bild: 'Musen tittar på oss. Pausen: glatt pip, nick', ljudtext: 'mus-suck (mysig)', s: { vy: 'nara' } },
-  { id: '26', d: 0.5 + L(44) + 1.2, plats: 'Musen, halvbild', malin: [[44, 0.5]], ljud: [M('mus-hejda-1', 0.5 + L(44) + 0.2)],
-    bild: 'Musen vinkar (armen bakom kroppen, på den sida som inte skyms av en tulpan)', ljudtext: 'mus-hejda', s: { vy: 'hejda' } },
-  { id: '26b', d: 0.3 + L(45) + 0.6, plats: 'Rabatten, halvbild', malin: [[45, 0.3]], ljud: [['glimt/glimt-1', 0.5]],
-    bild: 'Tulpanerna vajar och glimtar. Musen står hel vid blommorna och går tillbaka efter repliken', ljudtext: 'glimt', s: { vy: 'rabatt-hej' } },
-  { id: '26c', d: 0.3 + L(46) + 0.6, plats: 'Fjärilen och nyckelpigan, nära', malin: [[46, 0.3]], ljud: [['glimt/glimt-1', 0.5], ['glimt/glimt-2', 0.3 + L(46) * 0.55]],
-    bild: 'Fjärilen och nyckelpigan glimtar, var och en på sitt ord', ljudtext: 'glimt ×2', s: { vy: 'insekter' } },
-  { id: '26d', d: 0.3 + L(47) + 0.8, plats: 'Lövträdet, halvbild', malin: [[47, 0.3]], ljud: [['glimt/glimt-2', 0.5], ['fagel-pip/fagel-pip-1', 0.3 + L(47) + 0.1]],
-    bild: 'Boet glimtar', ljudtext: 'glimt, fågel-pip svagt', s: { vy: 'trad' } },
-  { id: '27', d: 0.3 + L(48) + 1.2, plats: 'Musen, halvbild', malin: [[48, 0.3]], ljud: [M('mus-hejda-3', 0.3 + L(48) + 0.1)],
-    bild: 'Musen vinkar klart', ljudtext: 'mus-hejda', s: { vy: 'hejda', pos: 'start' } },
+  // --- Hej då (Sanna 2026-12-02, samma i alla böcker: format/kritans-bok.md) ---
+  // 25 dagen och uppslaget, musen säger något; 25b Malin frågar, musen svarar (mysig suck) och nickar, Malin reagerar; 26 bryggan;
+  // 26b–26d en bild per sak, saken studsar och glimtar på sitt ord; 27 musen vinkar först, Malin efter (Malin efter handlingen)
+  { id: '25', d: 0.5 + L(57) + 0.6, plats: 'Uppslaget, helbild', malin: [[57, 0.5]], ljud: [M('mus-pratar-3', 0.5 + L(57) + 0.3)],
+    bild: 'Tillbaka från boet: hela uppslaget med musen vid blommorna. Musen tittar från trädet till oss och säger något', ljudtext: 'mus-pratar', s: { vy: 'uppslag' } },
+  { id: '25b', d: 0.2 + L(58) + SVAR + L(59) + 0.8, plats: 'Musen, närbild', malin: [[58, 0.2], [59, 0.2 + L(58) + SVAR]], ljud: [M('mus-suck-1', 0.2 + L(58) + 0.2)],
+    bild: 'Musen tittar på oss. Pausen: mysig suck, nick', ljudtext: 'mus-suck (mysig)', s: { vy: 'nara' } },
+  { id: '26', d: 0.4 + L(60) + 0.5, plats: 'Musen, halvbild', malin: [[60, 0.4]],
+    bild: 'Musen och den lila tulpanen, musen glad', ljudtext: 'fågelkvitter', s: { vy: 'halv' } },
+  { id: '26b', d: 0.3 + L(61) + 0.6, plats: 'Rabatten, halvbild', malin: [[61, 0.3]], ljud: [['glimt/glimt-1', 0.3 + 0.5]],
+    bild: 'Tulpanerna vajar, studsar och glimtar på "blommorna"', ljudtext: 'glimt', s: { vy: 'rabatt-hej' } },
+  { id: '26c', d: 0.3 + L(62) + 0.6, plats: 'Fjärilen och nyckelpigan, nära', malin: [[62, 0.3]], ljud: [['glimt/glimt-1', 0.3 + 0.5], ['glimt/glimt-2', 0.3 + 1.9]],
+    bild: 'Fjärilen och nyckelpigan studsar och glimtar, var och en på sitt ord', ljudtext: 'glimt ×2', s: { vy: 'insekter' } },
+  { id: '26d', d: 0.3 + L(63) + 0.8, plats: 'Lövträdet, halvbild', malin: [[63, 0.3]], ljud: [['glimt/glimt-2', 0.3 + 0.65], ['fagel-pip/fagel-pip-1', 0.3 + L(63) + 0.1]],
+    bild: 'Boet studsar och glimtar på "fågelboet"', ljudtext: 'glimt, fågel-pip svagt', s: { vy: 'trad' } },
+  { id: '27', d: 0.6 + L(64) + 1.0, plats: 'Musen, halvbild', malin: [[64, 0.6]], ljud: [M('mus-hejda-3', 0.6 + L(64) + 0.1)],
+    bild: 'Musen vinkar (armen bakom kroppen), sedan stängs boken', ljudtext: 'mus-hejda', s: { vy: 'hejda', pos: 'start' } },
   { id: '28', d: 3.05, plats: 'Skrivbordet, kameran glider ut', ljud: [['prassel-tyg/prassel-tyg-1', 0.8], ['landa-mjuk/landa-mjuk-1', 1.3]],   // SLUTET i uppslag.js (Sanna 28/11 "more snappy"): d = langd, ljuden vid prassel och landa
     bild: 'Kameran glider ut ur boken (0,9 s). Korten fälls ner, musen först, pärmen slår igen med en liten studs, kameran åker upp mot tulpanknoppen på pärmen och kritirisen sluter sig runt den till svart', ljudtext: 'prassel-tyg, landa-mjuk', s: { vy: 'bord', parm: 0, kort: 0, mus: 'nere' } },
 ];

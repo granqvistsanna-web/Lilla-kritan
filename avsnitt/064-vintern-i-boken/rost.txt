@@ -52,3 +52,12 @@
 46-ingen-nasa  [curious] Men snögubben har ingen näsa.
 47-en-morot  [happy] En morot!
 48-snogubben-blinkar  [playfully] Oj! Snögubben blinkar!
+# hej då, samma i alla böcker (Sanna 2026-12-02, mix 7): v4, inspelade 2/12 (produktion/ljud-original/roster/slut-1202, 64-slut-1 … 8). Ersätter 38–43 i slutet.
+49-vilken-kul-vinterdag  [happy] Åh, vilken kul vinterdag!
+50-ska-du-ga-in  [curious] Vad sa du, kaninen? Ska du gå in och värma dig nu?
+51-ja-vad-skont  [warm] Ja, vad skönt!
+52-da-sager-vi-hej-da  [warmly] Då säger vi hej då.
+53-hej-da-snoflingan-2  [cheerful] Hej då, snöflingan!
+54-hej-da-faglarna-2  [happy] Hej då, fåglarna!
+55-hej-da-snogubben-2  [playful] Hej då, snögubben!
+56-hej-da-kaninen-vi-ses  [warmly] Och hej då, kaninen! Vi ses!

@@ -337,43 +337,48 @@ export const ROST = [
     "En fikapaus med sällskap."
   ],
   [
-    "68-vilken-rolig-vinterdag",
-    4.3814,
-    "Vilken rolig vinterdag! Men nu får vi säga hej då."
+    "68-mysig-vinterdag",
+    3.1092,
+    "Åh, vilken mysig vinterdag!"
   ],
   [
-    "69-hej-da-fageln",
-    1.4578,
-    "Hej då, lilla fågeln."
+    "69-aka-hem-med-pulkan",
+    3.4832,
+    "Vad sa du, kaninen? Ska du åka hem med pulkan nu?"
   ],
   [
-    "70-hej-da-tradet",
-    1.2648,
-    "Hej då, trädet."
+    "70-ja-gor-det",
+    1.985,
+    "Ja, gör det!"
   ],
   [
-    "71-hej-da-kritan",
-    2.2277,
-    "Hej då, kritan. Tack för hjälpen."
+    "71-da-sager-vi-hej-da",
+    1.94,
+    "Då säger vi hej då."
   ],
   [
-    "72-hej-da-pulkan",
-    1.2098,
-    "Hej då, pulkan."
+    "72-hej-da-fageln",
+    2.1932,
+    "Hej då, lilla fågeln!"
   ],
   [
-    "73-hej-da-kaninen",
-    1.8644,
-    "Och hej då, kaninen!"
+    "73-hej-da-tradet",
+    1.863,
+    "Hej då, trädet!"
   ],
   [
-    "74-stanger-boken",
-    1.2675,
-    "Nu stänger vi boken."
+    "74-hej-da-kritan",
+    2.5805,
+    "Hej då, kritan. Tack för hjälpen!"
   ],
   [
-    "75-vi-ses-snart",
-    2.0215,
-    "Hej då! Vi ses snart!"
+    "75-hej-da-pulkan",
+    1.9561,
+    "Hej då, pulkan!"
+  ],
+  [
+    "76-hej-da-kaninen",
+    2.6871,
+    "Och hej då, kaninen! Vi ses!"
   ]
 ];

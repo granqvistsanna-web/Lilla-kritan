@@ -14,7 +14,7 @@ import { granSno, kulleSno, frost } from '/avsnitt/064-vintern-i-boken/kod/vinte
 const RD = rader(await import('/avsnitt/064-vintern-i-boken/storyboard/rader.mjs')), { RAD, RR, S, LN, MAL, SVAR, DURATION, rad, GLES, MATTA, GA_STEN, GA_TILL, GA_PINNE, GA_RUNT, PLOCK } = RD;
 const ORD = { snoflinga: 0.37, knarr1: 0.06, knarr2: 0.73, plopp1: 0.05, plopp2: 0.15, snoboll: 1.2, stor: 0.22, mellan: 1.11, liten: 2.4,
   en: 0.06, tva: 0.72, tre: 1.15, rod: 0.26, bla: 0.27, gul: 0.49, snogubbe: 0.75, ogon: 0.33, morot: 0.35, armar: 0.24, halsduk: 0.6, fin: 0.44,
-  stenar: 0.61, pinnar: 0.72, morot2: 0.48, blinkar: 1.81 };   // samma som rader.mjs (whisper)
+  stenar: 0.61, pinnar: 0.72, morot2: 0.48, blinkar: 1.81, hejFlinga: 0.52, hejFaglar: 0.62, hejGubbe: 0.63, hejKanin: 0.57 };   // samma som rader.mjs (whisper)
 
 // ---- renderaren ----
 const SC = scenen(), { scen, cam } = SC;
@@ -284,8 +284,10 @@ const SATT = [[SLUT_TILL + 0.1, FLYG.oga[1][1] + 0.25, 0, -1], [S('22f') + 0.05,
   [MAL('22j', 46) + LN(46), MAL('22j', 46) + LN(46) + 2.2, 0, -1], [S('22k') + 1.5, S('22k') + 3.1, 0, -1]];   // munnens stenar, halsduken
 const POP = { morot: FLYG.nasa[1], halsduk: S('22k') + 2.8, fin: MAL('22l', 49) + ORD.fin };
 // snögubben lever (rad 22m): blinkar, blinkar åt kaninen, vinkar med pinnarmen och gungar lugnt (aldrig snurr eller hopp); vinkar också på "Hej då, snögubben"
+// hej då (Sanna 2/12, nya v4-repliker): sakernas rörelser räknades från de gamla filerna, där ordet kom 0,31 s in; HEJ är samma bas för de nya
+const HEJ = { flinga: MAL('24b', 59) + ORD.hejFlinga - 0.31, faglar: MAL('24c', 60) + ORD.hejFaglar - 0.31, gubbe: MAL('24d', 61) + ORD.hejGubbe - 0.31 };
 const LEV = { blink: S('22m') + 0.45, wink: [S('22m') + 1.15, S('22m') + 1.85], vink: [MAL('22m', 54) + ORD.blinkar + 0.4, MAL('22m', 54) + LN(54) + 2.0],
-  hejda: [MAL('24d', 42) + 0.15, MAL('24d', 42) + 1.75] };
+  hejda: [HEJ.gubbe + 0.15, HEJ.gubbe + 1.75] };
 const ANS = 1.4;   // ansiktet större än på snogubbe.png: huvudet är litet i bild, moroten ska synas tydligt
 const STEN_W = 0.030 / GS;   // stenarna (ögonen) i gruppen GUBB: 0,030 i världen (Sanna 30/11 "face a bit more cute": större ögon närmare varandra, kinder, mindre näsa, leende)
 const OGON = [[-82 * KH, HUVUD + 54 * KH], [82 * KH, HUVUD + 54 * KH]], ARMAR = [[-0.045, MITT + 0.012, -0.3, -1], [0.045, MITT + 0.012, 0.3, 1]];   // [x, y] / [x, y, rz, spegel]
@@ -364,7 +366,7 @@ for (const [a, b, f, g, sk] of GA) { if (sk || b - a < 1 || a > S('23') || ROLL.
 const plopp = (t, a) => t < a ? -14 : t < a + 0.25 ? lerp(-14, 5, mjuk((t - a) / 0.25)) : 5 * Math.exp(-(t - a - 0.25) * 7) * Math.cos((t - a - 0.25) * 14);
 const REAKTION = { '22b': 'nyfiken', '22c': 'jatteglad', '22d': 'kawaii', '22e': 'ivrig', '22f': 'jatteglad', '22g': 'nyfiken', '22h': 'forvanad', '22i': 'kawaii', '22j': 'skrattar', '22k0': 'ivrig', '22k': 'kawaii', '22l': 'jatteglad', '22m': 'skrattar', '06': 'jatteglad', '06b': 'kawaii', '06c': 'glad', '07b': 'nyfiken', '09': 'kawaii', '10': 'jatteglad', '11': 'forvanad',
   '12b': 'skrattar', '13': 'kawaii', '14': 'jatteglad', '15': 'ivrig', '15b': 'jatteglad', '15c': 'skrattar', '16': 'kawaii', '16b': 'jatteglad',
-  '17': 'fnissig', '18': 'nyfiken', '20': 'jatteglad', '21': 'nyfiken', '22': 'skrattar', '23': 'kawaii' };
+  '17': 'fnissig', '18': 'nyfiken', '20': 'jatteglad', '21': 'nyfiken', '22': 'skrattar', '23': 'jatteglad', '23b': 'kawaii', '23c': 'jatteglad' };
 function kaninen(t) {
   const r = rad(t), tl = t - r.s, id = r.id, B = n => L.blanda('neutral', n, 1);
   let f = B('glad'), p = { ...L.POSE0, armar: [0, 0], fram: [0, 0] };
@@ -434,9 +436,12 @@ function kaninen(t) {
     // snögubben blinkar åt kaninen: förvånad (lite upp), sedan skrattar den när snögubben vinkar
     case '22m': { const w = bump(LEV.wink[0] - 0.1, LEV.vink[0] + 0.2, t, 0.3); f = L.blanda({ ...B('glad'), titt: [-14, -4] }, { ...B('forvanad'), titt: [-14, -6] }, w);
       f = L.blanda(f, 'skrattar', mjuk((t - LEV.vink[0] - 0.3) / 0.4)); p.rikt = -0.4; p.upp = 0.4 * w; break; }
-    case '23': [f, p] = nick({ ...f, titt: [0, 0] }, p, t - SVAR('23', 38)); break;
+    // hej då (Sanna 2/12): glad mot oss, lyssnar på frågan och svarar med en nick, myser på "Ja, vad skönt!"
+    case '23': f = L.blanda({ ...B('glad'), titt: [0, 0] }, 'jatteglad', mjuk((tl - 0.6) / 0.5)); break;
+    case '23b': f = L.blanda({ ...B('nyfiken'), titt: [0, 0] }, 'jatteglad', mjuk((t - SVAR('23b', 56) - 0.3) / 0.4)); [f, p] = nick(f, p, t - SVAR('23b', 56)); break;
+    case '23c': f = L.blanda(L.blanda({ ...B('jatteglad'), titt: [0, 0] }, 'kawaii', bump(MAL('23c', 57), MAL('23c', 58) - 0.2, t, 0.35)), 'glad', 0.4 * mjuk((t - MAL('23c', 58)) / 0.4)); break;
   }
-  if (id === '24' || id === '25') { const n = id === '24' ? 39 : 43; [f, p] = vink({ ...B('jatteglad') }, p, t - MAL(id, n), r.d - 0.4, true); }
+  if (id === '25') [f, p] = vink({ ...B('jatteglad') }, p, t - MAL(id, 62) - 0.1, r.d - 0.5, true);   // vinkar från "hej då" (2/12)
   // plockar upp (riggens plockaUpp, böjposen HAND.golv): stenarna med vänster tass, pinnarna en i taget
   for (const [a, h] of [[G22.plockSten, 0], [G22.plockPinne, 1], [G22.plockPinne + PLOCK, 0]]) { const w = bump(a, a + PLOCK, t, 0.25); if (w <= 0) continue;
     const tl2 = k01((t - a) / PLOCK) * PLOCK, o = { fri: [h ? 844 : 180, FOT, 0], hand: h, boj: h === 1 ? { ...L.HAND.golv, luta: 4, boj: 6 } : L.HAND.golv };
@@ -606,8 +611,8 @@ const nivaSnofall = t => { if (t >= SNOFALL0 && t < S('05')) return lerp(0, 45, 
   const r = rad(t), n = [0, 45, 105][r.st.snofall], f = RAD[RAD.indexOf(r) - 1], n0 = f ? [0, 45, 105][f.st.snofall] : 0; return lerp(n0, n, mjuk((t - (r.id === '05' ? SNOFALL0 : r.s)) / 1.5)); };
 const FAGEL_ORD = [MAL('19b', 32) + ORD.rod, MAL('19b', 33) + ORD.bla, MAL('19b', 34) + ORD.gul];
 const FAGEL_PIP = [[S('18') + 0.1, 1], [S('18') + 0.7, 2], [S('18') + 1.4 + LN(30) + 1.8, 0], ...FAGEL_ORD.map((t, i) => [t - (i === 1 ? 0.35 : 0.05), i]),   // den blåa piper före "blå" (pipet dolde ordet)
-  ...[0.7, 1.0, 1.3].map((o, i) => [MAL('20', 35) + LN(35) + o, i]), [MAL('24c', 41) + 0.3, 0], [MAL('24c', 41) + 0.45, 1], [MAL('24c', 41) + 0.6, 2]];
-const FAGEL_LYFT = [[S('19') + 0.5, 0], [S('19') + 0.65, 1], [S('19') + 0.8, 2], ...FAGEL_ORD.map((t, i) => [t, i]), [MAL('24c', 41) + 0.25, 0], [MAL('24c', 41) + 0.4, 1], [MAL('24c', 41) + 0.55, 2]];
+  ...[0.7, 1.0, 1.3].map((o, i) => [MAL('20', 35) + LN(35) + o, i]), [HEJ.faglar + 0.3, 0], [HEJ.faglar + 0.45, 1], [HEJ.faglar + 0.6, 2]];
+const FAGEL_LYFT = [[S('19') + 0.5, 0], [S('19') + 0.65, 1], [S('19') + 0.8, 2], ...FAGEL_ORD.map((t, i) => [t, i]), [HEJ.faglar + 0.25, 0], [HEJ.faglar + 0.4, 1], [HEJ.faglar + 0.55, 2]];
 // introt som 062 (Sanna 30/11 "camera zoom and bird flying"): den gula fågeln lyfter och leder kameran upp till himlen, väntar där och flyger ut åt vänster när kritan kommer
 const FAGEL_FL = [S('02') + 0.1, S('02') + 2.2, S('03') - 0.5, S('03') + 0.7], FAGEL_HEM = S('04') + 1.0;   // tillbaka på grenen utanför bild
 function fagelFlyger(t) { const [a, b, c, d] = FAGEL_FL; if (t < a || t > d) return null;
@@ -619,7 +624,7 @@ function fagelFlyger(t) { const [a, b, c, d] = FAGEL_FL; if (t < a || t > d) ret
   [ORD.stor, ORD.mellan, ORD.liten].forEach((o, i) => sken(MAL('16', 27) + o, bollMitt(i), BOLLPOS[i][2] * 1.15));
   R16.forEach((a, i) => sken(a, bollMitt(i), BOLLPOS[i][2] * 1.05, 0.9));
   FAGLAR.forEach(F => sken(FAGEL_ORD[F.i] - 0.05, () => F.m.getWorldPosition(v3()).add(v3(0, 0.035, -0.003)), 0.095));
-  sken(GUBBE_UPP, gubb, 0.25); sken(POP.fin, gubb, 0.25, 1.6); sken(MAL('24d', 42) + 0.3, gubb, 0.25); }
+  sken(GUBBE_UPP, gubb, 0.25); sken(POP.fin, gubb, 0.25, 1.6); sken(HEJ.gubbe + 0.3, gubb, 0.25); }
 async function bildruta(t) {
   FALL.parm(t < STANG ? OPPNA + (t - OPPNA) * 0.9 / 1.5 : t);
   { const [x, y, z] = kaninPos(t); kanin.position.set(x, KANKORT.y + y, z); }   // först: tussen och pannbandet räknar mot kaninen
@@ -631,7 +636,7 @@ async function bildruta(t) {
   // tornet fälls som snögubbens (osynliga) kort, studsar på "fin" och "Hej då, snögubben"
   SNOGUBBEN.m.visible = false; GUBB.rotation.x = SNOGUBBEN.m.rotation.x;
   if (SNOGUBBEN.flik) SNOGUBBEN.flik.visible = false;   // QA 29/11: stall() tände kontaktskuggan, en grå oval på snön långt innan snögubben fanns (bollarna har egna skuggor)
-  GUBB.scale.setScalar(GS * (1 + 0.04 * Math.max(bump(MAL('24d', 42) + 0.3, MAL('24d', 42) + 0.9, t, 0.15) * Math.abs(Math.sin((t - MAL('24d', 42)) * 10)),
+  GUBB.scale.setScalar(GS * (1 + 0.04 * Math.max(bump(HEJ.gubbe + 0.3, HEJ.gubbe + 0.9, t, 0.15) * Math.abs(Math.sin((t - HEJ.gubbe) * 10)),
     bump(POP.fin, POP.fin + 0.6, t, 0.15) * Math.abs(Math.sin((t - POP.fin) * 10)))));
   const vinkK = Math.max(bump(LEV.vink[0], LEV.vink[1], t, 0.4), bump(LEV.hejda[0], LEV.hejda[1], t, 0.35));
   GUBB.rotation.z = 0.035 * Math.sin(2 * Math.PI * 0.9 * (t - LEV.vink[0])) * bump(LEV.vink[0], LEV.vink[1], t, 0.5) - 0.03 * bump(LEV.wink[0], LEV.wink[1], t, 0.2);   // gungar lugnt runt foten, lutar sig mot kaninen när den blinkar
@@ -652,15 +657,15 @@ async function bildruta(t) {
   for (const k of FRAM) { const g = mjuk(k01((sk - 0.35) / 0.65)); k.m.visible = g > 0; k.m.scale.set(k.sp * (0.6 + 0.4 * g), g, 1); }   // drivorna växer upp ur snön
   // snöflingan på himlen
   FLINGAN.visible = t >= FL_KLAR - 0.05; FLINGAN.rotation.y = 0.05 * Math.sin((t - FL_KLAR) * 1.2) * k01((t - FL_KLAR) / 0.8);
-  { const q = t - MAL('24b', 40) - 0.1, e = q > 0 ? q * q / (q + 0.8) : 0;   // singlar ner från himlen på hej då (30/11), gungar, snurrar aldrig
+  { const q = t - HEJ.flinga - 0.1, e = q > 0 ? q * q / (q + 0.8) : 0;   // singlar ner från himlen på hej då (30/11), gungar, snurrar aldrig
     FLINGAN.position.x = FL.x - 0.16 * mjuk(q / 3) + 0.07 * Math.sin(q * 1.7) * mjuk(q / 0.8); FLINGAN.position.z = FL.upp - Math.min(0.95, 0.17 * e); FLINGAN.rotation.z = 0.28 * Math.sin(q * 1.7) * mjuk(q / 0.8); }
-  FLINGAN.scale.setScalar(1 + 0.06 * bump(MAL('24b', 40) + 0.3, MAL('24b', 40) + 1.0, t, 0.2));
+  FLINGAN.scale.setScalar(1 + 0.06 * bump(HEJ.flinga + 0.3, HEJ.flinga + 1.0, t, 0.2));
   for (const k of MOLNEN) k.m.position.x = k.x + 0.05 * Math.sin(t * 0.06 * (1 + 0.3 * k.i) + 2 * k.i);
   // fåglarna: sitter på sina grenar (ovanpå snön), lyfter vingen, piper, studsar
   for (const F of FAGLAR) {
     const p = sittplats(F.i, kort1), lyft = FAGEL_LYFT.filter(([a, i]) => i === F.i).reduce((m, [a]) => Math.max(m, bump(a, a + 0.7, t, 0.15)), 0);
     const pip = FAGEL_PIP.filter(([a, i]) => i === F.i).reduce((m, [a]) => Math.max(m, bump(a, a + 0.3, t, 0.08)), 0);
-    const st = FAGEL_ORD[F.i], hopp = Math.max(bump(st, st + 0.45, t, 0.12), 0.6 * bump(MAL('24c', 41) + 0.25 + 0.15 * F.i, MAL('24c', 41) + 0.7 + 0.15 * F.i, t, 0.1));
+    const st = FAGEL_ORD[F.i], hopp = Math.max(bump(st, st + 0.45, t, 0.12), 0.6 * bump(HEJ.faglar + 0.25 + 0.15 * F.i, HEJ.faglar + 0.7 + 0.15 * F.i, t, 0.1));
     F.m.position.copy(tradLokal(p)).add(v3(0, -0.006 + 0.025 * hopp, 0));
     { const s = 1 + 0.28 * hopp; F.m.scale.set(F.i === 2 ? -s : s, s, 1); }   // poppar på sitt färgord (30/11)
       // 28/11: den gula speglad, så att de inte alla tittar åt samma håll
@@ -772,7 +777,7 @@ const KAM = kamera(cam, VY, { blur: n => /nara|flinga$/.test(n) ? 0.008 : /halv|
 // med kaninen till bollarna (15, börjar i rad 14), in mot fåglarna (19b) och ut till kaninen som skuttar fram (20)
 const GLID = { '17': [0, 1.1], '05': [0, 2.5], '06': [0, 2.3], '11': [0, 0.9], '12': [0, 1.2], '15': [-1.45, 1.4], '19b': [0, 1.2], '20': [0, 1.4],
   '06c': [0.15, 2.45], '10': [0, 1.1], '18': [0, 1.4], '19': [0, 1.3], '22b': [0.1, 1.8], '22c': [0.2, 1.4], '22d': [0.3, GA_TILL - 0.3], '22e': [0.3, 1.6],
-  '22g': [0, 1.0], '22h': [0, 1.0], '22k0': [0, 1.0], '22k': [1.7, 1.2], '22j': [0.2, 1.2], '22l': [0, 1.2], '22m': [0, 1.0], '23': [0.1, 1.3] };
+  '22g': [0, 1.0], '22h': [0, 1.0], '22k0': [0, 1.0], '22k': [1.7, 1.2], '22j': [0.2, 1.2], '22l': [0, 1.2], '22m': [0, 1.0], '23': [0.1, 1.3], '23b': [0, 1.2] };
 // zoom (Sanna 28/11 "some zoom effects"): en lugn glidning in mot ansiktet på några reaktioner, aldrig ett snabbt hopp
 const ZOOM = { '06b': [SVAR('06b', 10) - S('06b') - 0.3, 1.6, 'nara'], '22d': [FLYG.oga[1][1] - S('22d') + 0.3, 1.8, 'gubbansikte'] };   // in mot himlen; följer kaninen när den går; från kaninen vid granen till trädet
 let forra = '';

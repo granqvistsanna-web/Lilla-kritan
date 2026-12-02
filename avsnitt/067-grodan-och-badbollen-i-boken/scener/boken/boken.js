@@ -59,6 +59,8 @@ ljuset(scen); const DOF = djupskarpa(SC), KR = kritan(cam), { glimt, skarm } = K
 // Bara 067; raden 38 i rader.mjs har samma längd och ljudtider.
 Object.assign(SLUTET, { ut: 1.15, ner: [0.3, 0.5], parm: [1.05, 1.7], aka: [1.55, 2.95], avstand: 1.45, ring: 400, iris: [2.5, 3.05, 3.3, 3.55], langd: 3.65 });
 VY.ankanara = () => [v3(0.02, 0.27, 1.06), v3(-0.015, 0.15, 0.6), 30];
+VY['stra-nara'] = g => [g.clone().add(v3(0.11, 0.3, 0.8)), g.clone().add(v3(0.105, 0.18, 0)), 30];   // ankungen får plats med marginal när den skuttar
+VY.ankhej = () => [v3(0.09, 0.27, 1.06), v3(0.05, 0.15, 0.6), 30];   // hej då, ankungen: grodan utanför bild
 VY.slut = () => [v3(-0.15, 1.95, 3.15), v3(0, 0.22, -0.1), 32];
 
 // ---- tiderna (orden mätta i röstfilerna) ----
@@ -82,6 +84,10 @@ const GA = [[S('04') + 0.05, S('04') + 1.9, [1.16, 0.52], HEM], [S('23') + 0.15,
 const PLOCK = [0, 1, 2].map(i => MAL('25', 35) + LN(35) + 0.7 + 0.9 * i), RULL = S('26') + 0.5;
 const STRA_KLAR = S('28') + 0.55, STRA_TA = [MAL('28', 38) + 0.75, MAL('28', 38) + 1.85];
 const PLOPP = [['29', 40, 1.12], ['29b', 41, 1.24], ['29c', 42, 1.31]].map(([r, n, o]) => MAL(r, n) + o);
+const JUBEL = S('29c') + 2.87;   // klippet till ankungens jubel efter tredje plopp
+// hej då (Sanna 2/12): varje sak på sitt ord (mätt i röstfilerna), grodan vinkar och lägger sig sedan på sidan och sover
+const ORD = { anka: MAL('36', 50) + 0.95, boll: MAL('36b', 51) + 1.0, planta: MAL('36c', 52) + 0.9 }, SVARET = MAL('34', 47) + LN(47) + 0.35;
+const VINKA = MAL('37', 53) + 0.1, LAGG = MAL('37', 53) + LN(53) + 0.25, LAGGD = 3.6;
 const NASA = S('30') + 0.7, TILLG = MAL('31', 44) + 0.35, MUMS = MAL('31', 44) + 1.5, DIG = [S('32') + 0.5, MAL('32', 45) + 1.6];
 
 // ---- kritan: bollen (rad 07) och strået (rad 27, ett enda streck) ----
@@ -108,7 +114,7 @@ const svar = (id, n, f, p, t) => nick(f, p, t - SVAR(id, n));
 const skutt = (t, t0, n = 2, h = 46) => { const u = t - t0; return u < 0 || u > 0.5 * n ? 0 : -h * Math.abs(Math.sin(Math.PI * u / 0.5)); };
 // reaktionen i radens slut
 const REAKTION = { '05': 'jatteglad', '06': 'nyfiken', '08': 'kawaii', '09': 'forvanad', '10': 'stolt', '11': 'glad', '11b': 'fnissig', '11c': 'jatteglad', '12b': 'skrattar', '13': 'forvanad', '14': 'jatteglad', '14b': 'stolt',
-  '16': 'kawaii', '17': 'jatteglad', '18': 'skrattar', '18b': 'kawaii', '19': 'skrattar', '20': 'forvanad', '22': 'jatteglad', '23': 'kawaii', '24': 'jatteglad', '26': 'forvanad', '28': 'kawaii', '29': 'glad', '29b': 'kawaii', '29c': 'stolt', '30': 'kawaii', '31': 'mums', '32': 'blinkar', '33': 'glad' };
+  '16': 'kawaii', '17': 'jatteglad', '18': 'skrattar', '18b': 'kawaii', '19': 'skrattar', '20': 'forvanad', '22': 'jatteglad', '23': 'kawaii', '24': 'jatteglad', '26': 'forvanad', '28': 'kawaii', '29': 'glad', '29b': 'kawaii', '29c': 'stolt', '30': 'kawaii', '31': 'mums', '32': 'blinkar', '33': 'glad', '35': 'glad' };
 const HALL = { '10': 1, '11': 1, '11b': 1, '11c': 1, '14': 1, '14b': 1, '15': 1, '16': 1, '17': 1 };
 function rawPose(t) {
   const r = rad(t), tl = t - r.s, id = r.id, B = n => L.blanda('neutral', n, 1);
@@ -163,9 +169,11 @@ function rawPose(t) {
     case '31': { p.armar = [0, 20 + 22 * bump(TILLG - 0.2, MUMS + 0.2, t, 0.3)]; p.luta = 3 * bump(TILLG, MUMS + 0.2, t); const g = bump(TILLG + 0.4, MUMS + 0.1, t, 0.25); if (g > 0.02) f = { ...f, streck: 1 - g, mun: [12 * g, 14 * g, 0.4, 460] };
       if (t > MUMS) { f = L.blanda(f, 'mums', mjuk((t - MUMS) / 0.25)); p.strack = 0.02 * Math.sin((t - MUMS) * 11) * bump(MUMS, MUMS + 1.3, t); } break; }
     case '32': f = L.blanda('glad', 'kawaii', mjuk((tl - 0.6) / 0.4)); p.armar = [0, 20 + 8 * mjuk((t - DIG[0]) / 0.8)]; p.luta = 2 * mjuk((t - DIG[0]) / 0.8); break;
-    case '33': case '34': case '35': break;
-    case '36': [f, p] = vink(B('jatteglad'), p, t - MAL('36', 49) - 0.1, r.d - 0.7, true); break;
-    case '37': case '38': [f, p] = vink(B('jatteglad'), p, t - MAL('37', 50) - 0.2, 2.6, true); break;
+    case '33': f = { ...B('glad'), titt: [10, -9] }; p.rikt = 0.3 * mjuk((tl - 0.3) / 0.6); break;
+    case '34': f = { ...L.blanda('nyfiken', 'glad', mjuk((t - SVARET + 0.2) / 0.5)), titt: [6, 2] }; [f, p] = nick(f, p, t - SVARET); break;
+    case '35': case '36': case '36b': case '36c': break;
+    case '37': case '38': [f, p] = vink(B('jatteglad'), p, t - VINKA, LAGG - VINKA, true);
+      if (t > LAGG) { const tl = t - LAGG; [, p] = L.laggaSig(f, { ...p, armar: [0, 0] }, tl, LAGGD); f = L.blanda(L.blanda('jatteglad', 'glad', mjuk(tl / 0.5)), 'sover', mjuk((tl * 4 / LAGGD - 1.7) / 0.5)); } break;   // rakt till sover, utan sömnig (den såg sur ut)
   }
   { const w = GA.find(([a, b]) => t > a - 0.2 && t < b + 0.2); if (w) [f, p] = gang(f, p, t, w); }
   const RE = REAKTION[id];
@@ -176,7 +184,7 @@ function rawPose(t) {
 const lugn = f => ({ ...f, brynY: (f.brynY || [0, 0]).map(v => Math.max(v, -5)), lock: (f.lock || [0, 0]).map(v => v < 0.3 ? 0 : v) });   // brynen innanför den vita kanten, inga halva lock
 function grodan(t) {
   const r = rad(t), u = mjuk((t - r.s) / 0.3), [f1r, p1] = rawPose(t), f1 = lugn(f1r); if (u >= 1 || r.s <= 0) return [renaOgon(BL, f1, t, true), p1, f1.kors || 0];
-  const [f0r, p0] = rawPose(r.s - 0.001), f0 = lugn(f0r), P = L.blandaPose(p0, p1, u); return [renaOgon(BL, L.blanda(f0, f1, u), t, true), P, f1.kors || 0];
+  const [f0r, p0] = rawPose(r.s - 0.001), f0 = lugn(f0r), P = { ...L.blandaPose(p0, p1, u), ligg: p1.ligg }; return [renaOgon(BL, L.blanda(f0, f1, u), t, true), P, f1.kors || 0];
 }
 
 // ---- badbollen: [start, slut, u → läget]; den sista påbörjade gäller ----
@@ -226,7 +234,7 @@ const SEG = [
   [KAST[2].slapp + 1.7, KAST[2].slapp + 2.3, (u, t) => ({ p: [GOM[0], GOM[1] + 0.03 * Math.abs(Math.sin(u * 2 * Math.PI)) * (1 - u), GOM[2]], v: 2.2, m: { v: M1.v + 2.2, i: 1 } })],
   [MAL('22', 32), MAL('22', 32) + 1.2, u => ({ p: [GOM[0], GOM[1] + 0.06 * Math.abs(Math.sin(u * 2 * Math.PI)) * (1 - 0.5 * u), GOM[2]], v: 2.2, m: { v: M1.v + 2.2, i: 1 } })],
   [S('23') + 2.5, S('23') + 3.7, u => { const e = mjuk(u); return { p: mix3(GOM, VILA, e), v: 2.2 + 3.4 * e, m: { v: M1.v + 2.2 + 3.4 * e, i: 1 } }; }],
-  [MAL('34', 47) + 0.2, MAL('34', 47) + 1.5, u => ({ p: [VILA[0], VILA[1] + 0.07 * Math.abs(Math.sin(u * 2 * Math.PI)) * (1 - 0.4 * u), VILA[2]], v: 5.6, m: { v: M1.v + 5.6, i: 1 } })],
+  [ORD.boll - 0.15, ORD.boll + 1.15, u => ({ p: [VILA[0], VILA[1] + 0.07 * Math.abs(Math.sin(u * 2 * Math.PI)) * (1 - 0.4 * u), VILA[2]], v: 5.6, m: { v: M1.v + 5.6, i: 1 } })],
 ].sort((p, q) => p[0] - q[0]);
 function boll(t) { const i = SEG.findLastIndex(s => t >= s[0]); if (i < 0) return { p: [BOLLPOS[0], Y + 0.08, BOLLPOS[1]] }; const s = SEG[i]; return { d: 0.16, ...s[2](k01((t - s[0]) / (s[1] - s[0])), t) }; }
 
@@ -251,7 +259,21 @@ function anka(t) {
     p.ben = [24 * g * Math.sin(f), -24 * g * Math.sin(f)]; rot = 4 * g * Math.sin(f); y = 0.003 + 0.006 * g * Math.abs(Math.sin(f)); p.huvud += 3 * g * Math.sin(f - 0.7); }
   if (t >= S('29')) {
     p.huvud -= 16 * bump(NASA - 0.2, NASA + 0.75, t, 0.25); p.nabb = Math.max(p.nabb, 0.9 * bump(NASA + 0.35, NASA + 0.95, t, 0.18), 0.6 * bump(NASA + 1.0, NASA + 2.0, t, 0.1) * Math.abs(Math.sin((t - NASA) * 9))); if (t > NASA + 1.0 && t < NASA + 2.0) p.blink = 1; glad(NASA + 2.0, NASA + 3.4);
-    glad(MAL('33', 46) + 0.3, MAL('33', 46) + 1.9); kv(MAL('33', 46) + LN(46) + 0.2); glad(MAL('37', 50) + 0.3, MAL('37', 50) + 2.4); }
+    hopp(ORD.anka - 0.05, 0.034); hopp(ORD.anka + 0.45, 0.024); glad(ORD.anka - 0.2, ORD.anka + 1.4); gladOga(ORD.anka - 0.1, ORD.anka + 1.5); kv(ORD.anka + 0.9);
+    kv(S('35') + 2.85); glad(VINKA + 0.2, LAGG + 0.4); }
+  // räkningen (Sanna 1/12 "more reaction and motion from duck"): blicken följer varje bär, ansats när det hänger över strået, större glädje för varje plopp
+  PLOPP.forEach((P, i) => {
+    const N = ['29', '29b', '29c'][i], a = S(N) + 0.35, f = t < P + 0.6 ? bump(a - 0.3, P + 0.3, t, 0.3) : 0;
+    if (f > 0) { const q = bar(i, Math.min(Math.max(t, a), P)).p, el = Math.atan2(q[1] - Y - 0.105, 0.03 - q[0]) * 180 / Math.PI;
+      p.huvud -= f * Math.max(-9, Math.min(22, 0.6 * el)); rot += f * Math.max(-2, Math.min(5, 0.12 * el)); }
+    trampa(a, P - 0.5, 0.6);
+    const an = bump(P - 0.5, P + 0.05, t, 0.2); sy -= 0.06 * an; p.vinge -= 16 * an; p.nabb = Math.max(p.nabb, 0.6 * an);
+    [[0.06], [0.06, 0.52], [0.06, 0.52, 1.05, 1.55]][i].forEach(o => hopp(P + o, [0.026, 0.028, 0.03][i]));
+    glad(P + 0.02, P + [0.95, 1.2, 2.15][i]); gladOga(P + 0.05, P + [0.8, 1.1, 2.15][i]);
+    if (i === 2) p.vinge -= 8 * bump(P + 0.5, P + 2.1, t, 0.3) * (1 - Math.cos(T * 1.9 * (t - P - 0.02)));
+    if (i < 2) trampa(P + [0.6, 1.05][i], P + 1.5, 0.8);
+    kv(S(N) + [2.7, 2.8, 2.8][i]); if (i === 2) kv(S(N) + 3.15, 0.3);
+  });
   if (t >= NASA - 0.5) {
     const nyfiken = bump(NASA - 0.5, NASA + 0.6, t, 0.3);
     p.huvud += 9 * nyfiken;
@@ -272,10 +294,8 @@ function anka(t) {
     [NASA + 1.15, NASA + 1.55, NASA + 1.95].forEach(a => kv(a, 0.3));
     p.huvud += 7 * bump(DIG[0], DIG[1] + 0.2, t, 0.5);
     glad(DIG[1] + 0.2, S('33') + 0.5);
-    const hej = bump(S('33') + 0.15, S('33') + 2.7, t, 0.4);
-    p.huvud += 5 * hej * Math.sin((t - S('33')) * 5);
-    p.vinge -= hej * (16 + 10 * Math.sin((t - S('33')) * 7));
-    rot += 2.5 * hej * Math.sin((t - S('33')) * 4);
+    // rad 33: tittar upp mot solen med grodan; rad 37: tittar på grodan när den lägger sig
+    p.huvud -= 10 * bump(S('33') + 0.4, S('34'), t, 0.5); p.huvud += 6 * bump(LAGG + 0.5, S('38'), t, 0.6);
   }
   // åt grodan (Sanna 30/11): höger i dammen, vänster i land. Hen vänder i ett litet skutt, högst upp i skuttet, aldrig ett snurr
   for (const v of VAND.slice(1)) y += 0.035 * Math.sin(Math.PI * k01((t - v + 0.2) / 0.4));
@@ -331,7 +351,7 @@ function plask(t) { let h = ''; for (const [t0, p] of PLASKT) { const u = t - t0
   for (let i = 0; i < 9; i++) { const a = -Math.PI * (0.1 + 0.8 * i / 8), vv = e * (2.0 + 0.5 * Math.sin(i * 5.3)), x = cx + Math.cos(a) * (0.6 * e + vv * u * 0.55), y = cy + Math.sin(a) * vv * u * 1.5 + 3.6 * e * u * u, r = e * (0.1 + 0.05 * Math.sin(i * 2.1)) * (1 - mjuk((u - 0.5) / 0.4)); if (y < cy + 0.25 * e && r > 0.3) h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#BFE3F7" stroke="#fff" stroke-width="${(e * 0.035).toFixed(1)}"/>`; } } return h; }
 // luften ur bollen: små puffar efter munstycket i flykten
 function luft(t) { if (t < FLYG[0] || t > FLYG[1] + 0.3) return ''; let h = ''; for (let i = 0; i < 7; i++) { const s = FLYG[0] + i * 0.4 * (FLYG[1] - FLYG[0]) / 3, u = (t - s) / 0.8; if (u < 0 || u > 1 || s > FLYG[1] - 0.5) continue; const b = boll(s); const [x, y] = skarm(v3(...b.p)); h += `<circle cx="${x.toFixed(1)}" cy="${(y - 24 * u).toFixed(1)}" r="${(10 + 20 * mjuk(u)).toFixed(1)}" fill="#fff" opacity="${(0.5 * (1 - u)).toFixed(2)}"/>`; } return h; }
-function siffror(t) { let h = ''; ['29', '29b', '29c'].forEach((r, i) => { const t0 = MAL(r, 40 + i) + 0.15, t1 = S(['29b', '29c', '30'][i]) - 0.05; if (t < t0 - 0.4 || t > t1) return; const q = v3(BORT[0] + 0.3, Y + 0.21, BORT[1]), [x, y] = skarm(q), [, y2] = skarm(q.clone().add(v3(0, 0.085, 0))); h += klistermarke(t, { x, y, d: Math.abs(y - y2), t0, t1, siffra: String(i + 1), tilt: [-5, 4, -3][i] }); }); return h; }
+function siffror(t) { let h = ''; ['29', '29b', '29c'].forEach((r, i) => { const t0 = MAL(r, 40 + i) + 0.15, t1 = i === 2 ? JUBEL - 0.02 : S(['29b', '29c'][i]) - 0.05; if (t < t0 - 0.4 || t > t1) return; const q = v3(BORT[0] + 0.3, Y + 0.235, BORT[1]), [x, y] = skarm(q), [, y2] = skarm(q.clone().add(v3(0, 0.085, 0))); h += klistermarke(t, { x, y, d: Math.abs(y - y2), t0, t1, siffra: String(i + 1), tilt: [-5, 4, -3][i] }); }); return h; }
 
 // Kontakter: flytta riggens raka arm som en del, mätt från tassens mitt.
 // Alla lägen beräknas på nytt efter L.rita, också vid baklängessökning.
@@ -384,6 +404,15 @@ function kontakter(t, b, st) {
   if (hall > 0) handTill('arm-r', paStra(st, -0.065), hall);
 }
 
+// ---- grodan ligger (Sannas regel: sover = blundar och ligger på sidan) ----
+function ligg(f, p) {
+  const a = p.ligg || 0; if (!a) return;
+  const [cx, cy, rx, ry] = L.kroppTal('lagga').kropp, sx = 1 + (p.bred || 0), sy = f.strack + p.strack, r = a * Math.PI / 180, e = G.querySelector('.figuren');
+  const my = cy - (sy - 1) * (L.FOTTER - cy) + (p.sank || 0), dy = ry * sy - Math.hypot(rx * sx * Math.sin(r), ry * sy * Math.cos(r)) + LIGG_NER * Math.abs(Math.sin(r));
+  e.setAttribute('transform', `translate(0 ${dy.toFixed(2)}) rotate(${a.toFixed(2)} ${cx + (p.x || 0)} ${(my + (p.lyft || 0)).toFixed(2)}) ${e.getAttribute('transform') || ''}`);
+}
+const LIGG_NER = 0;
+
 // ---- en bildruta ----
 async function bildruta(t) {
   FALL.parm(t); for (const k of ORDNING) stall(k, FALL.e(k, t));
@@ -391,11 +420,11 @@ async function bildruta(t) {
   U.SOLEN.rotation.z = 0.03 * Math.sin(t * 0.9);
   // vassen vajar (mer när något rör sig i den), bladen efter bollen, näckrosen
   U.VASSEN.forEach((k, i) => k.m.rotation.z = 0.015 * Math.sin(t * 1.3 + i) + 0.05 * bump(S('15') + 0.2, S('15') + 2.6, t, 0.4) * Math.sin(t * 7 + i));
-  const PR = bump(KAST[2].slapp + 1.6, KAST[2].slapp + 2.6, t, 0.2) + 0.7 * bump(S('23') + 2.5, S('23') + 3.5, t, 0.3) + 0.6 * bump(MAL('35', 48), MAL('35', 48) + 1.6, t, 0.3); U.PL_K.m.rotation.z = 0.012 * Math.sin(t * 1.7) + 0.05 * PR * Math.sin(t * 9);
+  const PR = bump(KAST[2].slapp + 1.6, KAST[2].slapp + 2.6, t, 0.2) + 0.7 * bump(S('23') + 2.5, S('23') + 3.5, t, 0.3) + 1.2 * bump(ORD.planta - 0.2, ORD.planta + 1.2, t, 0.25); U.PL_K.m.rotation.z = 0.012 * Math.sin(t * 1.7) + 0.05 * PR * Math.sin(t * 9);
   // grodan
   const g = plats(t), [f, p, kors] = grodan(t), vis = t >= S('04') - 0.05;
   groda.position.set(g[0], FIG.y, g[1]); vik(FIG, FALL.e(FIG, t, 1)); groda.visible = vis; stangsida(t >= STANG);
-  L.rita(G, f, p); puffa(puffK(t));
+  L.rita(G, f, p); puffa(puffK(t)); ligg(f, p);
   if (kors > 0.02) [...G.querySelectorAll('.oga')].forEach((o, i) => o.setAttribute('transform', o.getAttribute('transform').replace(/translate\(([-\d.]+) ([-\d.]+)\)/, (_, x, y) => `translate(${+x + kors * (i ? -11 : 11)} ${+y - 13 * kors})`)));
   MUN = munnen();
   const b = boll(t), st = straL(t);
@@ -420,7 +449,7 @@ async function bildruta(t) {
   let ov = plask(t) + luft(t) + KR.rita(t) + siffror(t);
   U.BAREN.forEach((m, i) => ov += glimt(t, MAL('24', 34) + [0.92, 1.26, 1.64][i], v3(...U.barPa(i)).add(v3(0, 0.02, 0.02)), 70));
   PLOPP.forEach((P, i) => ov += glimt(t, P, v3(...paStra(st, SLOT(i))), 60));
-  ov += glimt(t, MAL('22', 32) + 0.3, v3(...GOM).add(v3(0, 0.06, 0.02)), 110) + glimt(t, MAL('34', 47) + 0.5, v3(...VILA), 120) + glimt(t, MAL('35', 48) + 0.5, v3(PLANTA[0], Y + 0.14, PLANTA[1]), 120) + glimt(t, DIG[1], v3(...paStra(st, 0.06)), 100);
+  ov += glimt(t, MAL('22', 32) + 0.3, v3(...GOM).add(v3(0, 0.06, 0.02)), 110) + glimt(t, ORD.boll + 0.15, v3(...VILA).add(v3(0, 0.04, 0.02)), 120) + glimt(t, ORD.planta + 0.1, v3(PLANTA[0], Y + 0.14, PLANTA[1]), 120) + glimt(t, MAL('33', 46) + 1.3, v3(DAMM.x + 0.1, Y + 0.02, DAMM.z), 150) + glimt(t, DIG[1], v3(...paStra(st, 0.06)), 100);
   $('ov').innerHTML = ov; DOF.komp.render();
 }
 
@@ -428,7 +457,7 @@ async function bildruta(t) {
 satt(PARM[1]); scen.updateMatrixWorld(true);
 const KAM = kamera(cam, VY, { fovGlid: true, blur: n => /nara|planta|vass|dig/.test(n) ? 0.005 : /halv|boll|anka|stra|ge|hejda/.test(n) ? 0.004 : 0.002 }), { vy, glid } = KAM;
 // glidningar [start i raden, längd]; resten är klipp
-const GLID = { '03': [0.1, 1.8], '05': [0, 1.2], '11': [0, 1.0], '13': [0, 1.0], '14b': [0.1, 1.0], '20': [0, 1.0], '23': [0.1, 2.9], '24': [0.1, 1.0], '29': [0.1, 1.0], '35': [0.1, 1.0] };
+const GLID = { '03': [0.1, 1.8], '05': [0, 1.2], '11': [0, 1.0], '13': [0, 1.0], '14b': [0.1, 1.0], '20': [0, 1.0], '23': [0.1, 2.9], '24': [0.1, 1.0], '29': [0.1, 1.0], '33': [0, 1.6] };
 let forra = '';
 for (const r of RAD) {
   const namn = r.st.vy, pl = r.st.fig?.p ?? HEM, g = v3(pl[0], SIDA, pl[1]), key = namn + (VY[namn]?.length ? pl : '');
@@ -437,6 +466,7 @@ for (const r of RAD) {
   if (r.id === '18b') { vy(r.s, 'anka', g); glid(PUTT[0] + 0.75, 1.1, 'lek', g); forra = 'lek'; continue; }
   if (r.id === '16') { vy(r.s, 'vass', g); vy(r.s + 3.25, 'lek', g); forra = 'lek'; continue; }
   if (r.id === '30') { vy(r.s, 'ge', g); vy(NASA + 1.0, 'ankanara', g); vy(S('31'), 'ge', g); forra = 'ge' + pl; continue; }
+  if (r.id === '29c') { vy(JUBEL, 'ankanara', g); continue; }
   if (r.id === '31') continue;
   if (r.id === '38') { KAM.slutet(r.s, insida); continue; }
   if (key === forra) continue; forra = key;

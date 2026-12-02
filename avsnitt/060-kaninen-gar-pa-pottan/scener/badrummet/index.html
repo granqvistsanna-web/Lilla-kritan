@@ -515,7 +515,7 @@ const RS = {
   '17b': (tl, d) => ({ kam: POTTAKAM(2.5, -40), pos: [B_POTTA[0], B_POTTA[1] - 10 * bump(0.3, 0.75, tl)], f: F('stolt'), p: SIT({ strack: 0.05 * del(0, 0.3, tl) }) }),
 
   // toarullen är borta
-  '18': (tl, d) => { const fr = 0.6 + 3.0, sv = 0.6 + LN(29), v = Math.sin(2 * Math.PI * (tl - sv) / 2.0) * del(sv, sv + 0.3, tl);
+  '18': (tl, d) => { const fr = 0.6 + 2.8, sv = 0.6 + LN(29), v = Math.sin(2 * Math.PI * (tl - sv) / 2.0) * del(sv, sv + 0.3, tl);
     return { kam: K_RULLE, pos: B_POTTA, f: F('nyfiken', { titt: tl < fr ? [0, 0] : tl < sv ? [14, 10] : [16 * v, 4] }), p: SIT({ rikt: 0.3 * del(fr - 0.3, fr, tl) }) }; },
   '19a': (tl, d) => ({ kam: K_HEL, pos: B_POTTA, f: F('nyfiken', { titt: [14 * Math.sin(tl * 2.2), 4] }), p: SIT({ rikt: 0.3 }) }),
   '19b': (tl, d) => ({ kam: K_FLIK, pos: B_POTTA, f: F('nyfiken'), p: SIT(), skim: [[RULLE[0], RULLE[1] - 50, 0.3 * del(0.3 + LN(30) - 2.0 + 3.0, 0.3 + LN(30) - 2.0 + 3.6, tl), 0.8]] }),
@@ -531,7 +531,7 @@ const RS = {
     return { kam: K_HEL, pos: h.pos, luft: h.luft, f: F('glad', { titt: [lerp(14, -10, vand), 6] }), p }; },
 
   // torka, tömma, spola, tvätta
-  '22': (tl, d) => { const kl_ = 0.6 + 4.85, ner = del(1.6, 2.0, tl) * (1 - del(4.0, 4.5, tl)), ta_ = del(0.15, 0.35, tl);
+  '22': (tl, d) => { const kl_ = 0.6 + 4.44, ner = del(1.6, 2.0, tl) * (1 - del(4.0, 4.5, tl)), ta_ = del(0.15, 0.35, tl);
     const [f, p] = nick(F('glad', { titt: [10, 12] }), SIT({ armar: [lerp(6, 40, ta_) - 75 * ner, 55] }), tl - kl_);
     return { kam: [2.4, POTTA[0] + 20, GOLV - 300], pos: B_POTTA, f, p, lapp: tl > 0.25 && tl < 2.2 }; },
   // lyfter pottan, skuttar till toaletten, tippar den, ställer ner den bredvid sig

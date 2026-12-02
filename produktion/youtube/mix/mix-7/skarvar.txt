@@ -1,23 +1,23 @@
 9.000 Räven plockar blåbär
 190.600 Gissa teckningen: blomman
 211.600 Gissa teckningen: päronet
-232.633 Våren i boken
-507.333 Gissa teckningen: katten
-531.366 Gissa teckningen: ankan
-552.700 Kaninen går på pottan
-778.700 Pussel: badankan, paraplyet, tandborsten
-913.500 Gissa teckningen: majsen
-933.866 Tvättbjörnen bygger i sanden
-1140.366 Gissa teckningen: spaden
-1161.866 Gissa teckningen: paprikan
-1181.700 Katten tvättar händerna
-1404.300 Gissa teckningen: bussen
-1427.066 Gissa teckningen: tåget
-1448.500 Sommaren i boken
-1709.700 Gissa teckningen: glassen
-1729.333 Gissa teckningen: cykeln
-1749.633 Kaninen går till tandläkaren
-2003.833 Gissa teckningen: båten
-2026.400 Gissa teckningen: broccolin
-2047.933 Pandan leker ute
-2341.466 Prenumerera
+236.433 Våren i boken
+517.933 Gissa teckningen: katten
+541.966 Gissa teckningen: ankan
+563.300 Kaninen går på pottan
+788.466 Pussel: badankan, paraplyet, tandborsten
+902.666 Gissa teckningen: majsen
+925.766 Tvättbjörnen bygger i sanden
+1132.266 Gissa teckningen: spaden
+1153.766 Gissa teckningen: paprikan
+1175.333 Katten tvättar händerna
+1397.933 Gissa teckningen: bussen
+1420.700 Gissa teckningen: tåget
+1442.133 Sommaren i boken
+1705.033 Gissa teckningen: glassen
+1724.666 Gissa teckningen: cykeln
+1744.966 Kaninen går till tandläkaren
+1999.166 Gissa teckningen: båten
+2021.733 Gissa teckningen: broccolin
+2047.366 Pandan leker ute
+2340.900 Prenumerera

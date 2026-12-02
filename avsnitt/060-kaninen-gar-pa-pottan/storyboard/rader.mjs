@@ -4,7 +4,7 @@
 // d = radens längd i s. malin = [[replikens nr i ROST, s in i raden]]. ljud = [[fil under assets/ljud/effekter/ utan .m4a,
 // s in i raden, volym (valfri, 0,7), längd (valfri, tonas ut sista 0,4 s)]].
 //
-// Malins repliker, tagningen 2026-11-27, normaliserade till −3 dBFS och tystnaden klippt. Filnamn och text ur ../rost.txt,
+// Malins repliker, tagningen 2026-11-27 (27, 29, 32–35 och 37 omgjorda utan "du" 2026-12-02, slut-1202), normaliserade till −3 dBFS och tystnaden klippt. Filnamn och text ur ../rost.txt,
 // längderna ur ../rost-langder.txt. Mät om om tagningen byts. Pauserna är manusets.
 export const UPPSKATTAD = false;
 export const ROST = [
@@ -34,17 +34,17 @@ export const ROST = [
   ['24-titta-kanin-pa-potta', 2.89, 'Titta! En liten kanin på en potta.'],
   ['25-precis-som-du', 1.12, 'Precis som du!'],
   ['26-vanta-3', 2.16, 'Vänta, vänta …'],
-  ['27-kissade-i-pottan', 2.61, 'Ja! Du kissade i pottan!'],
+  ['27-kissade-i-pottan', 2.93, 'Ja! Kaninen kissade i pottan!'],
   ['28-sa-bra', 1.38, 'Så bra, kaninen!'],
-  ['29-var-ar-toarullen', 4.50, 'Nu behöver du papper. Men … var är toarullen?'],
+  ['29-var-ar-toarullen', 4.11, 'Nu behövs det papper. Men … var är toarullen?'],
   ['30-kan-du-hjalpa', 3.37, 'Kan du hjälpa kaninen? Var är toarullen?'],
   ['31-ja-dar-bakom-toaletten', 2.39, 'Ja, där! Bakom toaletten!'],
-  ['32-hamtar-toarullen', 3.12, 'Du hämtar toarullen. Hopp, hopp!'],
-  ['33-torka-klart', 5.50, 'Nu torkar du dig med papperet. Torka, torka … klart!'],
-  ['34-tommer-pottan', 2.08, 'Nu tömmer du pottan i toaletten.'],
-  ['35-spolar', 2.68, 'Och så spolar du. Schhh!'],
+  ['32-hamtar-toarullen', 2.69, 'Kaninen hämtar toarullen. Hopp, hopp!'],
+  ['33-torka-klart', 5.06, 'Dags att torka sig med papperet. Torka, torka … klart!'],
+  ['34-tommer-pottan', 2.63, 'Nu tömmer kaninen pottan i toaletten.'],
+  ['35-spolar', 2.49, 'Och så spolar kaninen. Schhh!'],
   ['36-hej-da-kisset', 1.28, 'Hej då, kisset!'],
-  ['37-tvattar-tassarna', 4.82, 'Nu tvättar du tassarna med tvål och vatten. Tvätta, tvätta!'],
+  ['37-tvattar-tassarna', 4.55, 'Dags att tvätta tassarna! Tvål och vatten. Tvätta, tvätta!'],
   ['38-torkar-tassarna', 3.32, 'Och torkar tassarna på handduken. Så!'],
   ['39-kritan-ritar-igen', 2.29, 'Titta! Kritan ritar igen.'],
   ['40-en-stjarna', 3.45, 'En stjärna! Ett klistermärke till dig.'],
@@ -58,7 +58,7 @@ export const ROST = [
 ];
 export const L = n => ROST[n - 1][1];
 // ordtider (silencedetect −35 dB, tagningen 2026-11-27): nicken på "klart", spolningen på "Schhh"
-export const KLART = 4.85, SCHHH = 1.69;
+export const KLART = 4.44, SCHHH = 1.88;   // tagningen 2026-12-02 (förut 4,85 och 1,69)
 
 // Kaninens ljud (grind 4, manus "Kaninens röst och ljuden"). Aldrig samma tagning två bilder i rad.
 const NY = (n, o, v) => ['kanin-ny/kanin-ny-' + n, o, v];
@@ -155,7 +155,7 @@ export const RADER = [
   // --- Torka, tömma, spola, tvätta ---
   { id: '22', d: 0.6 + L(33) + 1.0, plats: 'Halvnära, från magen och upp', malin: [[33, 0.6]], ljud: [['ritsch/ritsch-1', 0.2, 0.6], NY('ja-2', 0.6 + KLART + 0.3)],
     bild: 'Kaninen river av en lapp, tassen går ner ur bild och upp igen. **På *"klart"*:** kaninen nickar', ljudtext: '`ritsch`, `kanin-ny-ja-2`', ansikte: 'glad' },
-  { id: '23', d: 1.0 + L(34) + 0.8, plats: 'Badrummet, helbild', malin: [[34, 1.0]], ljud: [HOPP(2, 0.2), ['porl/porl-1', 1.1, 0.5], LANDA(2, 1.0 + L(34) + 0.2)],
+  { id: '23', d: 1.0 + L(34) + 0.8, plats: 'Badrummet, helbild', malin: [[34, 1.0]], ljud: [HOPP(2, 0.2), ['porl/porl-1', 1.1, 0.5], LANDA(2, 3.28)],
     bild: 'Kaninen lyfter pottan, skuttar till toaletten och tippar pottan över kanten. Ställer tillbaka den', ljudtext: '`hopp-mjuk`, `porl` (kort, tyst), `landa-mjuk`', ansikte: 'glad' },
   { id: '24', d: 0.7 + L(35) + 1.2, plats: 'Halvnära vid toaletten', malin: [[35, 0.7]], ljud: [KLICK(0.2), SPOL(0.3), ['porl/porl-1', 1.8, 0.35], NY('fniss-3', 0.9 + L(35))],
     bild: 'Kaninen trycker på knappen. Rycker till av ljudet, öronen upp. Närbild: fnissar', ljudtext: '`klick` (`lampa-klick-4`), `spol` (`kran-1` lågpassad), `kanin-ny-fniss-3`', ansikte: 'förvånad → fnissig' },

@@ -43,8 +43,11 @@
 43-till-ankungen  [warmly] Ett smultron till ankungen.
 44-till-grodan-mums  [happy] Och ett till grodan. Mums!
 45-det-sista-till-dig  [warmly] Och det sista smultronet … det är till dig!
-46-hej-da-ankungen  [warmly] Hej då, ankungen!
-47-hej-da-badbollen  [warmly] Hej då, badbollen!
-48-hej-da-smultronen  [warmly] Hej då, smultronen!
-49-hej-da-grodan  [warmly] Hej då, grodan!
-50-vi-ses-snart  [warmly] Hej då! Vi ses snart!
+46-fin-sommardag  [happy] Åh, vilken fin sommardag!
+47-sova-middag  [curious] Vad sa du, grodan? Ska du sova middag nu?
+48-bra-ide  [warm] Ja, bra idé!
+49-da-sager-vi-hej-da  [warmly] Då säger vi hej då.
+50-hej-da-ankungen  [happy] Hej då, ankungen!
+51-hej-da-badbollen  [playful] Hej då, badbollen!
+52-hej-da-smultronen  [warm] Hej då, smultronen!
+53-hej-da-grodan-vi-ses  [warmly] Och hej då, grodan! Vi ses!

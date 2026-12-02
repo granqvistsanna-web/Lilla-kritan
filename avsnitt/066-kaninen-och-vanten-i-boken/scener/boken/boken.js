@@ -14,6 +14,8 @@ const key=n=>String(n).padStart(2,'0'), s=n=>S(key(n)), tyst=n=>!RAD.find(r=>r.i
 const m=n=>tyst(n)?s(n)+0.25:MAL(key(n),n), sv=n=>tyst(n)?s(n)+0.25:SVAR(key(n),n);
 const ease5=u=>(u=Math.max(0,Math.min(1,u)),u*u*u*(u*(u*6-15)+10));
 const e=(t,a,b)=>ease5((t-a)/(b-a)),gate=(t,a,b)=>bump(a,b,t,0.28);
+// Hej då (Sanna 2/12): saken studsar och glimtar på sitt ord. Ordets start i röstfilen (72 fågeln, 73 trädet, 75 pulkan).
+const ORD={72:1.25,73:0.95,75:1.05},ord=n=>m(n)+ORD[n];
 const L=await v2rigg('kaninen-kanel'), FOT=L.FOTTER||947, G=L.figur(512,FOT,1,$('figurer'));
 const A=L.ARMROR, E=FH/(FOT-31);
 // Kaninens egna baktassar vilar på sitsen; benen ligger bakom magen.
@@ -66,7 +68,7 @@ const birdCanvas=duk(440,420),birdCtx=birdCanvas.getContext('2d'),birdT=tex(bird
 const BIRD=U.kort(birdT,0.135,0,0,{flik:false});
 BIRD.upp=OPPNA+1.0;BIRD.ner=STANG+0.48;const birdImg=new Image();
 const birdStart=U.fagelFot(1), birdEnd=v3(0.30,SIDA+0.003,0.405);
-const birdPips=[m(23)-0.35,m(24)+0.3,m(64)-0.2,sv(69),sv(25),s(4)+4.05,s(67)+3.5];
+const birdPips=[m(23)-0.35,m(24)+0.3,m(64)-0.2,ord(72),sv(25),s(4)+4.05,s(67)+3.5];
 // Fågeln flyger in och sätter sig i trädet (rad 4) och ner till fröna (rad 67): avstamp, båge med vingslag, bromsar med kroppen uppåt,
 // sjunker ihop när den landar. På grenen små skutt, på marken hackar den, skuttar och tittar upp mot kaninen.
 const FL=[[s(4)+0.4,s(4)+2.8,v3(1.75,SIDA+1.02,0.45),birdStart,0.04],[s(67)+0.9,s(67)+3.3,birdStart,birdEnd,0.10]];
@@ -83,8 +85,9 @@ function fagelLage(t){
   if(t>B0&&t<B1){const w=(t-B0)%3.0,hopp=(x,d=0.3)=>w>x&&w<x+d?Math.sin(Math.PI*(w-x)/d):0,st=(x,d=0.3)=>ease5((w-x)/d);
     o.p.x+=0.022*(st(1.0)-st(2.5));o.p.y+=0.016*(hopp(1.0)+hopp(2.5));
     o.pick=Math.max(hopp(0.1,0.34),hopp(0.52,0.34),hopp(1.5,0.34));o.v=0.52*o.pick;o.sy=1-0.05*(hopp(1.3,0.16)+hopp(2.8,0.16));
-    if(t>s(69)+0.3){o.pick=0;o.v=-0.06+0.03*Math.sin(t*2);o.p.copy(birdEnd);}}   // tittar upp vid hejdået
+    if(t>s(72)+0.3){o.pick=0;o.v=-0.06+0.03*Math.sin(t*2);o.p.copy(birdEnd);}}   // tittar upp vid hejdået
   for(const p of birdPips){const h=gate(t,p,p+0.42);if(o.fly<0.05){o.p.y+=0.008*h;o.v-=0.10*h;}}
+  {const u=(t-ord(72))/0.45;if(u>0&&u<1)o.p.y+=0.022*Math.sin(Math.PI*u);}   // skuttar på "fågeln"
   return o;}
 async function drawBird(t){const o=fagelLage(t),pulse=birdPips.reduce((a,p)=>Math.max(a,gate(t,p,p+0.6)),0);
   const blink=bump(0.0,0.14,(t+1.7)%4.6,0.06),open=Math.max(o.pick*0.6,pulse);
@@ -126,7 +129,7 @@ const restored=VT.on1;
 // Snön från den höga grenen: trädet skakar när vanten släpper, snön glider ut till grenens spets, faller och landar på nosen.
 const SNO={glid:s(43)-1.5,fall:s(43)-0.62,traff:s(43)+0.02,skak:s(44)+0.55};
 const TRX=0.754,TRH=0.78,SNO_A=v3(TRX+(225-400)*TRH/1000,SIDA+(1000-305)*TRH/1000,0.13),SNO_B=v3(TRX+(168-400)*TRH/1000,SIDA+(1000-292)*TRH/1000,0.13);
-const tradSkak=t=>{const a=t-VT.pull0-0.45;return (a>0?0.016*Math.exp(-1.5*a)*Math.sin(a*15):0)+0.006*Math.sin(t*16)*gate(t,SNO.glid-0.2,SNO.fall)+0.010*Math.sin((t-m(70))*5)*gate(t,m(70),m(70)+1.7);};
+const tradSkak=t=>{const a=t-VT.pull0-0.45;return (a>0?0.016*Math.exp(-1.5*a)*Math.sin(a*15):0)+0.006*Math.sin(t*16)*gate(t,SNO.glid-0.2,SNO.fall)+0.010*Math.sin((t-ord(73))*5)*gate(t,ord(73)-0.1,ord(73)+1.6);};
 // Muggen ritas stående på pulkan framför kaninen och flyttar sig aldrig själv: armarna kommer fram, vantarna öppnar sig
 // på var sin sida, sluter sig om muggens sidor och lyfter den. På rad 67 sänker tassarna den till samma plats, släpper och går tillbaka.
 // Vantarna går direkt från kroppens kant till muggens sidor (och tillbaka), aldrig bakom muggen.
@@ -190,7 +193,7 @@ const FACE_CUES=[
  [sv(8)-0.1,'ledsen'],[s(9)+0.15,'nyfiken'],[sv(21)-0.1,'ledsen'],[s(22)-0.2,'tanker'],[sv(27)-0.1,'kawaii'],[sv(48)-0.1,'fnissig'],
  [sv(62)-0.1,'kawaii'],
  [m(49),'nyfiken'],[m(50),'glad'],[s(53),'nyfiken'],[m(54),'kawaii'],[m(56),'ivrig'],[m(58),'kawaii'],[m(59),'glad'],
- [m(62),'glad'],[m(64),'nyfiken'],[m(66),'kawaii'],[m(67),'ivrig'],[m(68),'glad'],[m(71),'kawaii'],[m(73),'ivrig']
+ [m(62),'glad'],[m(64),'nyfiken'],[m(66),'kawaii'],[m(67),'ivrig'],[m(68),'glad'],[m(69),'nyfiken'],[sv(69)-0.1,'glad'],[m(74),'kawaii'],[m(76),'ivrig']
 ].sort((a,b)=>a[0]-b[0]);
 function faceAt(t){const i=Math.max(0,FACE_CUES.findLastIndex(c=>c[0]<=t)),[a,name]=FACE_CUES[i],previous=FACE_CUES[Math.max(0,i-1)][1];
   const open=name=>{const f=L.blanda('neutral',name,1);f.glad=[0,0];if(name==='ledsen'){f.oron=[14,14];f.le=-0.2;f.lock=[0.03,0.03];}return f;};
@@ -211,13 +214,12 @@ function rawPose(t){const n=+rad(t).id||76;let f=faceAt(t),p={...L.POSE0,armar:[
   {const ta=gate(t,VT.reach0,VT.pull0+0.5);if(ta>0){p.strack=(p.strack||0)+0.025*ta;f={...f,titt:[16,-10]};}}
   {const k=gate(t,AV.ner,AV.upp+0.3);if(k>0){for(const i of [0,1])[f,p]=A.satt(f,p,i,-38+5*Math.sin((t-AV.a[i])*26)*gate(t,AV.a[i]-0.28,AV.a[i]+0.05),k);f={...f,titt:[t<AV.a[0]+0.35?-14:14,14]};}}
   {const k=e(t,AV.upp,AV.upp+0.4);if(k>0)for(const i of [0,1])[f,p]=A.satt(f,p,i,ARMVILA,k);}
-  if([13,14,37,49,58].includes(n))[f,p]=nick(f,p,t-sv(n));
-  if(n===68)[f,p]=nick(f,p,t-m(68)-1.7);   // nickar efter "Vilken rolig vinterdag!"
+  if([13,14,37,49,58,69].includes(n))[f,p]=nick(f,p,t-sv(n));   // 69: svarar ja och nickar
   if(n===5)[f,p]=vink(f,p,t-KH0-4*KHD-0.1,2.0);
-  if(n===17||n===73)[f,p]=vink(f,p,t-m(n),LN(n)+0.7,n===73);
+  if(n===17||n===76)[f,p]=vink(f,p,t-m(n),LN(n)+0.7,n===76);
   if(n===25)[f,p]=vink(f,p,t-m(25)-0.2,1.9);
   // vinkar till fågeln, trädet och kritan med vänster arm (sittande)
-  for(const i of [69,70,71]){const k=gate(t,m(i)+0.1,m(i)+(i===71?2.5:1.5));if(k>0)[f,p]=A.satt(f,p,0,34+15*Math.sin((t-m(i))*8.2),k);}
+  for(const i of [72,73,74]){const k=gate(t,m(i)+0.1,m(i)+(i===74?2.5:1.5));if(k>0)[f,p]=A.satt(f,p,0,34+15*Math.sin((t-m(i))*8.2),k);}
   if(n===47){const u=gate(t,m(47),m(47)+1.0),v=gate(t,m(47)+1.1,m(47)+2.2);[f,p]=A.satt(f,p,0,25,u);[f,p]=A.satt(f,p,1,25,v);}
     if(n===60)f={...f,mun:[6,7,0,468],streck:0,titt:[-4,10]};
     if(n===61)f=L.ataDel('dricka',t-s(61),5.2)[0];
@@ -407,8 +409,8 @@ function koppen(t){
   return info;
 }
 
-// Kritan kommer fram när Malin säger hej då till den (rad 71), nickar mot kaninen och flyger ut uppe till höger igen.
-const KHEJ=[m(71)-0.35,m(71)+0.4,s(72)-0.45,s(72)+0.25];
+// Kritan kommer fram när Malin säger hej då till den (rad 74), nickar mot kaninen och flyger ut uppe till höger igen.
+const KHEJ=[m(74)-0.35,m(74)+0.4,s(75)-0.45,s(75)+0.25];
 function kritanHej(t){if(t<KHEJ[0]||t>KHEJ[3])return '';
   const [x,y]=KR.skarm(v3(0.25,SIDA+0.30,0.37)),i=e(t,KHEJ[0],KHEJ[1]),ut=e(t,KHEJ[2],KHEJ[3]),k=Math.max(1-i,ut),n=gate(t,KHEJ[1],KHEJ[2]+0.1);
   return kritaBild(lerp(x,2150,k)+8*Math.sin(t*1.9),lerp(y,40,k)-70*Math.sin(Math.PI*k)+14*n*Math.abs(Math.sin((t-KHEJ[1])*4.4)),{s:KRITAN.SKALA_SCEN*1.25,v:KRITAN.VINKEL_VANTAR+11*n*Math.sin((t-KHEJ[1])*4.4*2)});}
@@ -420,6 +422,7 @@ async function bildruta(t){
   const luft=pulkaLuft(t),pp=luft?luft.p:pulkaPos(t);PULKA.m.position.copy(pp);PULKA.y=pp.y;PULKA.m.visible=t>=DRAW.pulka.fyll[1]-0.1;
   vik(PULKA,FALL.e(PULKA,t,1)); PULKA.m.rotation.z=luft?luft.v:t<rideB?pulkaV(t):0;PULKA.m.scale.x=PULKA.m.scale.y=luft?luft.sk:1;
   U.BACKEN.tracks.forEach(track=>track.geometry.setDrawRange(0,Math.round(110*rideProgress((t-rideA)/(rideB-rideA)))));
+  {const g=bump(ord(75),ord(75)+0.9,t,0.2);PULKA.m.material.emissive.setScalar(0.18*g);}   // "pulkan" (2/12): lyser upp, kaninen sitter kvar på den
   if(PULKA.flik){PULKA.flik.visible=PULKA.m.visible&&t<STANG&&!luft&&Math.abs(PULKA.m.rotation.z)<0.06;PULKA.flik.position.set(pp.x,pp.y+0.001,pp.z+0.007);}
   for(const name of ['pall','mugg','mat']){const D=DRAW[name],K=D.k;K.m.visible=t>D.fyll[1]-0.05;vik(K,FALL.e(K,t,1));
     if(K.flik)K.flik.visible=K.m.visible&&t<STANG;}
@@ -465,7 +468,7 @@ async function bildruta(t){
   await drawBird(t);await FIG.textur(t);
   DOF.fokus(KAM.aktiv(t));scen.updateMatrixWorld(true);
   let ov=KR.rita(t);if(t>=m(27)&&t<m(27)+1.1)ov+=KR.glimt(t,m(27),KVIST,45,3);
-  ov+=kritanHej(t);
+  ov+=kritanHej(t)+KR.glimt(t,ord(72),birdEnd.clone().add(v3(0.01,0.105,0)),70,3)+KR.glimt(t,ord(73),v3(TRX,SIDA+0.55,0.13),110,4)+KR.glimt(t,ord(75),v3(0.11,SIDA+0.09,0.40),90,4);
   $('ov').innerHTML=ov;DOF.komp.render();
   const sulor=[];
   if(sitter&&t<STANG)for(const {n,sula,x} of FOTANKARE){
@@ -486,7 +489,8 @@ for(const [t,d,name] of [
   [rideA+0.75,3.2,'bana'],[s(19)+1.0,1.5,'nara1'],[m(23)+0.5,1.4,'fagel'],[s(25),1.4,'trad'],[s(26),1.2,'uppslag'],[s(27),1.6,'vante'],
   [s(28)+0.2,1.4,'trad'],[s(29),1.2,'strack'],[s(32),1.5,'pall'],[s(37)+0.5,1.5,'pallnara'],[m(42)+0.3,1.4,'nosa'],[s(45)-0.1,1.1,'pall'],
   [s(46)-0.3,1.4,'vantar'],[s(49)+0.2,1.4,'uppslag'],[s(51)-0.1,1.4,'mat'],[MUGGFLYG[0]-0.2,1.6,'mugg'],[s(60)+0.1,1.5,'klunk'],[s(64)-0.2,1.5,'mat'],
-  [s(67)+2.1,1.5,'matfagel'],[s(70),1.2,'tradnara'],[s(71)-0.1,1.2,'kritahej'],[s(72),1.4,'hejda'],[m(73)-0.3,1.3,'hejdanara'],[s(74),1.4,'uppslag']])glid(t,d,name);
+  [s(67)+2.1,1.5,'matfagel'],[s(68)-0.2,1.4,'uppslag'],[s(69)-0.1,1.3,'hejdanara'],[s(71)-0.1,1.3,'hejda'],
+  [s(72)-0.1,1.2,'matfagel'],[s(73)-0.1,1.2,'tradnara'],[s(74)-0.1,1.2,'kritahej'],[s(75)-0.1,1.2,'hejda'],[s(76)-0.1,1.2,'hejdanara']])glid(t,d,name);
 KAM.slutet(S('slut'),insida);
 const VOL=f=>/kanin/.test(f)?1.2:/fagel-pip/.test(f)?0.65:/glitter/.test(f)?0.55:0.7;
 kanin.position.copy(bodyPos(lose-0.001));kanin.rotation.z=pulkaV(lose-0.001);L.rita(G,...pose(lose-0.001));const FLY_START=hand('r').clone();
