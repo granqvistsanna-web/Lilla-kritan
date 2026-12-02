@@ -15747,9 +15747,10 @@
   "sec": 498,
   "tags": [],
   "note": "help me rework goodbye scene for all kritans bok so they are similar and rerecord malin VO for this part. something like åh vilket fin/kul/bra vårdag. vad sa du musen ska du vila nu, ja bra ide. då säger vi hejdå. hej då blomma, fågelbo osv och sist och hejdå musen. vi ses!",
-  "fixed": false,
+  "fixed": true,
   "at": 1796190159824,
-  "render": "2026-12-01 23:54 (mjukare Gissa: päron (3:31), majs (15:17), paprika (19:28), broccoli (33:54). Resten oförändrat)"
+  "render": "2026-12-01 23:54 (mjukare Gissa: päron (3:31), majs (15:17), paprika (19:28), broccoli (33:54). Resten oförändrat)",
+  "fixedAt": 1796196607285
  },
  "ywfhayi9uzmx5p8zmi": {
   "ep": "mix-7",
@@ -15757,9 +15758,10 @@
   "sec": 498,
   "tags": [],
   "note": "wth some VO variation",
-  "fixed": false,
+  "fixed": true,
   "at": 1796190167898,
-  "render": "2026-12-01 23:54 (mjukare Gissa: päron (3:31), majs (15:17), paprika (19:28), broccoli (33:54). Resten oförändrat)"
+  "render": "2026-12-01 23:54 (mjukare Gissa: päron (3:31), majs (15:17), paprika (19:28), broccoli (33:54). Resten oförändrat)",
+  "fixedAt": 1796196607285
  },
  "kw29wh4h0imx5paeys": {
   "ep": "mix-7",
@@ -15767,9 +15769,10 @@
   "sec": 687,
   "tags": [],
   "note": "In VO try to avoid \"du\" and more like kaninen torkar tassarna or like dags att torka tassarna (remeber this)",
-  "fixed": false,
+  "fixed": true,
   "at": 1796190234436,
-  "render": "2026-12-01 23:54 (mjukare Gissa: päron (3:31), majs (15:17), paprika (19:28), broccoli (33:54). Resten oförändrat)"
+  "render": "2026-12-01 23:54 (mjukare Gissa: päron (3:31), majs (15:17), paprika (19:28), broccoli (33:54). Resten oförändrat)",
+  "fixedAt": 1796196607285
  },
  "cpt4klzccmmx5pb8vq": {
   "ep": "mix-7",
@@ -15777,8 +15780,9 @@
   "sec": 826,
   "tags": [],
   "note": "VO is wrong for badanka, needs new one. Also new puzzles have too much words remove den passar och där. and a bit faster pace",
-  "fixed": false,
+  "fixed": true,
   "at": 1796190273206,
-  "render": "2026-12-01 23:54 (mjukare Gissa: päron (3:31), majs (15:17), paprika (19:28), broccoli (33:54). Resten oförändrat)"
+  "render": "2026-12-01 23:54 (mjukare Gissa: päron (3:31), majs (15:17), paprika (19:28), broccoli (33:54). Resten oförändrat)",
+  "fixedAt": 1796196607285
  }
 }
