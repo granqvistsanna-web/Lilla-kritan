@@ -1,0 +1,39 @@
+# Sannas tagning "Silver till månen" (2026-12-02, 3:11,6), sang.m4a, oklippt.
+# Orden: Sannas text + whisper large-v3-turbo ord för ord, ca ±0,3 s. Inte kontrollerad i örat. Första raden är osäker (whisper ger 12,2–16,5 s).
+0:12.5  Titta, en raket!
+0:18.0  En silvrig raket!
+0:19.8  Kom, nu åker vi!
+0:22.3  Tre, två, ett …
+0:24.4  Wiii!
+0:25.4  Silver, silver, glittrar så!        (första refrängen)
+0:30.6  Upp till månen, dit ska vi åka!
+0:35.5  Hej, hej, månen! Här kommer vi!
+0:41.0  Vad är silver? Titta här!
+0:47.6  En liten sked, så blank och fin!
+0:52.0  Vad är silver? Titta där!
+0:56.4  En liten ring som glittrar så!
+1:00.6  Silver, silver, glittrar så!
+1:06.1  Upp till månen, dit ska vi åka!
+1:10.8  Hej, hej, månen! Här kommer vi!
+1:15.6  [mellanspel, utan sång]
+1:24.5  Nu ska vi dansa!                      (whisper: 1:16–1:24, osäkert)
+1:29.8  Vicka på rumpan!
+1:31.9  Klappa händerna!
+1:34.1  Hoppa högt!
+1:34.8  Vinka till månen!
+1:36.3  [4 takter disco, utan sång]
+1:49.5  Snurra runt!                         (whisper: 1:37,5–1:51, osäkert)
+1:52.0  Stampa med foten!
+1:55.0  Hoppa högt!
+1:56.5  Vinka till månen!
+1:59.4  Silver, silver, glittrar så!        (sista refrängen)
+2:03.3  Upp till månen, dit ska vi åka!
+2:08.0  Hej, hej, månen! Här kommer vi!
+2:13.4  En silversked! (En sked!)
+2:18.9  En silverring! (En ring, en silverring!)
+2:22.7  En silvrig raket! (En raket!)
+2:25.6  Silver, silver, glittrar så!
+2:29.9  Hej då, månen! Hej då!              (hej då upprepas till ca 2:36)
+2:36.0  [instrumentalt slut, glittriga klockor]
+3:04.3  Hej då, hej då!
+3:11.6  slut
