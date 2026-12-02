@@ -1,5 +1,5 @@
 # Discot i 070 (Sanna 2026-12-02): 013:s röda disco och kula, nyansen flyttad som i 012 (storyboard-v2/lager/farg.py).
-# Plommon är standard (samma plommon som inne i ubåten, så att den turkosa bubblan syns); turkos finns som jämförelse.
+# Turkos är standard (Sanna 2026-12-02: discot får avsnittets färg); plommon finns som jämförelse.
 #   python3 gor-disco.py          -> disco-plommon.png, discokula-plommon.png, disco-turkos.png, discokula-turkos.png
 import numpy as np
 from PIL import Image

@@ -1,0 +1,4 @@
+# 070 Turkosa sången – Malin i ritintrot (scener/ritintro/). ElevenLabs v4, Malins röst. Filer i assets/ljud/roster/.
+# "Titta!" finns redan (titta-4, samma som 071). en-ubat-1 gjord 2026-12-02 (en-ubat-2 reserv), original i produktion/ljud-original/roster/070-turkosa-ubaten/.
+titta-4  (finns)  [warm] Titta!
+en-ubat-1  (gjord)  [happy] En ubåt!

@@ -1,0 +1,333 @@
+// 070 Turkosa sången, scenernas byggsats. Lagren ur prov/stranden.html, prov/revet.html och prov/ubat.js (godkända 2026-12-02),
+// byggda en gång per sak och sedan flyttade (nod, som 008:s kit.js), så att bilder aldrig laddas om mellan bildrutorna.
+// All tid är sångtid S i sekunder (sang.m4a). Laddas efter verktyg/blinka.js, godnatt/v2-rigg.js, godnatt/nalle-v2.js,
+// verktyg/kritan-ritar.js och verktyg/klistermarke.js. Scenens film.js sätter BILDER och anropar kor().
+const NS = 'http://www.w3.org/2000/svg', $ = id => document.getElementById(id);
+const klm = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k, ease = k => (k = klm(k), k * k * (3 - 2 * k));
+const del = (a, b, t) => ease((t - a) / (b - a)), bula = (t, t0, d) => Math.sin(Math.PI * klm((t - t0) / d));
+const pop = k => { k = klm(k); return k === 0 ? 0 : 1 + 1.9 * (k - 1) ** 3 + 0.9 * (k - 1) ** 2; };     // växer fram med en liten översläng
+const damp = (t, t0, w = 16, b = 6) => t < t0 ? 0 : Math.exp(-b * (t - t0)) * Math.sin(w * (t - t0));
+const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const f1 = x => (+x).toFixed(1);
+// Takten: 117,5 bpm, första slaget 0,51 (kontrollerat mot sången 2026-12-02, prov/discot.html). takt(S) är ett heltal på slaget.
+const SLAG = 60 / 117.5, B0 = 0.51, takt = S => (S - B0) / SLAG, slag = n => B0 + n * SLAG, slagFas = S => ((takt(S) % 1) + 1) % 1;
+const GUNG = y => Math.sin(Math.PI / 2 * Math.cos(Math.PI * y));      // ±1 på slaget, mjukt emellan (lk-figur 3c)
+// Kort gupp på slaget, stilla däremellan (brandbilen i Röda, 27/11): 0 → 1 → 0 på 0,3 s efter slaget.
+const gupp = S => { const f = slagFas(S) * SLAG; return f < 0.3 ? Math.sin(Math.PI * f / 0.3) : 0; };
+let NU = 0, L = {}, HJ = new Map(), RAK, SIST, KAM = { z: 1, cx: 960, cy: 540 };
+const P = () => $('plats'), F = () => $('fig'), R = () => $('fram'), O = () => $('over');
+const LAG = '/avsnitt/070-turkosa-ubaten/scener/lager/', E = 'assets/ljud/effekter/';
+
+// --- noder (008): samma nyckel i samma ordning ger samma element. Oanvända göms efter bildrutan. ---
+function nod(p, typ, bygg) {
+  const k = typ + '#' + (RAK[typ] = (RAK[typ] || 0) + 1); let e = HJ.get(k);
+  if (!e) { const g = document.createElementNS(NS, 'g'); e = { g }; bygg(g, e); HJ.set(k, e); }
+  const efter = SIST.get(p), plats = efter ? efter.nextSibling : p.firstChild;
+  if (plats !== e.g) p.insertBefore(e.g, plats);
+  SIST.set(p, e.g); e.g.style.display = ''; e.anv = true; return e;
+}
+const borja = () => { RAK = {}; SIST = new Map(); for (const e of HJ.values()) e.anv = false; };
+const sluta = () => { for (const e of HJ.values()) if (!e.anv) e.g.style.display = 'none'; };
+const satt = (e, a) => { for (const k in a) e.setAttribute(k, a[k]); return e; };
+const tr = (e, s) => e.g.setAttribute('transform', s);
+const bild = (href, w, h, extra = '') => `<image href="${href}" width="${w}" height="${h}" ${extra}/>`;
+const stilla = (p, typ, html, trf = '', op = 1) => { const e = nod(p, typ, g => g.innerHTML = html); tr(e, trf); e.g.setAttribute('opacity', op); return e; };
+// kod utan bilder som ritas om varje bildruta
+const ra = (p, typ, html, trf = '') => { const e = nod(p, typ, () => {}); if (e.h !== html) { e.g.innerHTML = html; e.h = html; } tr(e, trf); return e; };
+
+// --- kameran: zoom z kring (cx, cy) i världen, hålls inom plattan. fri: utan gräns (pappret, glid). Boilen 2,5 px i bild. ---
+const boil = z => $('flytt').setAttribute('scale', (2.5 / z).toFixed(3));
+const fri = (z, cx, cy) => { KAM = { z, cx, cy }; $('kamera').setAttribute('transform', `translate(960 540) scale(${z}) translate(${-cx} ${-cy})`); boil(z); };
+const kam = (z, cx, cy) => fri(z, klm(cx, 960 / z, 1920 - 960 / z), klm(cy, 540 / z, 1080 - 540 / z));
+const skarm = (x, y) => [960 + (x - KAM.cx) * KAM.z, 540 + (y - KAM.cy) * KAM.z];
+const glid = (t, t0, d, a, b) => { const k = ease((t - t0) / d); return a.map((v, i) => mix(v, b[i], k)); };   // kameran glider mellan två lägen
+
+// ============ STRANDEN (prov/stranden.html, ljusblå himmel med varmt dis, Sanna 2026-12-02) ============
+// Plattan ligger skalad 1,1 kring nederkanten som i provet, så världens koordinater är bildens vid kam(1, 960, 540).
+const SB = 'translate(960 1080) scale(1.1) translate(-960 -1080)', HORISONT = 486, YTA = 733, SANDG = 1030;   // ytan där ubåten flyter, fötterna på sanden
+const HAV = ['#4C7FD6', '#1F3F93'];
+const vagLinje = (x0, x1, y, a, w, f = 0) => { let d = ''; for (let x = x0; x <= x1; x += 12) d += `${d ? 'L' : 'M'}${x.toFixed(0)} ${(y + Math.sin(x / w * 2 * Math.PI + f) * a).toFixed(1)} `; return d; };
+const SKB = { grastuva: [274, 300], klippa: [300, 212], mussla: [240, 237], sandhog: [420, 178], snacka: [240, 196], sten: [240, 170] };
+const strandSak = (p, n, x, y, k, rot = 0, dis = false, svaj = 0) => { const [w, h] = SKB[n];
+  return stilla(p, 'ss-' + n, `<g ${dis ? 'filter="url(#dis-strand)"' : ''}>${bild(LAG + 'strand/' + n + '.png', w, h, `x="${-w / 2}" y="${-h + 6}"`)}</g>`, `${SB} translate(${x} ${y}) rotate(${f1(rot + svaj)}) scale(${k})`); };
+const moln = (x, y, k) => `<g transform="translate(${f1(x)} ${y}) scale(${k})" fill="#FFF4E6" opacity=".92"><ellipse cx="0" cy="0" rx="120" ry="34"/><circle cx="-50" cy="-22" r="40"/><circle cx="12" cy="-38" r="52"/><circle cx="70" cy="-16" r="36"/></g>`;
+// Allt bakom figurerna. o.kvall: varmare ljus (slutet).
+function strandBak(t, o = {}) {
+  stilla(P(), 'strandplatta', bild(LAG + 'stranden-tomt.jpg', 1920, 1080, 'preserveAspectRatio="xMidYMid slice"'), SB);
+  const [sx, sy, sr] = [330, 200, 80], HO = 540, SA = 958, g = 1 + .05 * Math.sin(t * .7);
+  let s = `<rect x="-100" y="-100" width="2120" height="${HO + 101}" fill="url(#himmel)"/><rect x="-100" y="-100" width="2120" height="${HO + 101}" fill="#fff" filter="url(#korn)" opacity=".12"/>
+    <circle cx="${sx}" cy="${sy}" r="${sr}" fill="#FFF0B0"/><circle cx="${sx}" cy="${sy}" r="${f1(sr * 3.2 * g)}" fill="url(#gloria)"/>
+    <circle cx="${sx}" cy="${sy}" r="${sr + 10}" fill="#FFF3C4" opacity="${(.35 + .1 * Math.sin(t * .7)).toFixed(3)}" filter="url(#mjuk)"/>`;
+  s += moln(((1450 - t * 9) % 2300 + 2300) % 2300 - 200, 150, .9) + moln(((1950 - t * 6) % 2300 + 2300) % 2300 - 200, 330, .6);
+  s += `<g clip-path="url(#havet)"><g fill="none" stroke="#fff" stroke-linecap="round">` + Array.from({ length: 7 }, (_, i) => {
+    const q = ((t / 9 + i / 7) % 1), y = HO + 20 + q * q * (SA - HO - 60), x = hash(i + 20) * 1500 + 100 + Math.sin(t * .2 + i) * 30, b = 60 + q * 180;
+    return `<path d="M${f1(x - b)} ${f1(y)} Q${f1(x)} ${f1(y - 6 - q * 10)} ${f1(x + b)} ${f1(y)}" stroke-width="${f1(2.5 + q * 4)}" opacity="${(Math.sin(q * Math.PI) * .55).toFixed(3)}"/>`; }).join('') + `</g><g fill="#FFF8E2">` +
+    Array.from({ length: 34 }, (_, i) => { const n = i < 20, x = n ? sx + (hash(i) - .5) * 520 : hash(i) * 1920, y = HO + 12 + (n ? hash(i + 40) * 170 : hash(i + 40) * 340);
+      const op = Math.max(0, Math.sin(t * (1.1 + hash(i + 60)) + hash(i + 80) * 6.3)) ** 3 * .9; return op > .02 ? `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(10 + hash(i + 9) * 18)}" ry="2.6" opacity="${op.toFixed(3)}"/>` : ''; }).join('') + `</g></g>`;
+  const ut = Math.sin(t * 2 * Math.PI / 7), fy = SA + 6 + ut * 9;
+  s += `<path d="${vagLinje(-120, 2040, fy + 12, 4, 480, t * .3)}" fill="none" stroke="#D9AE72" stroke-width="10" opacity="${(.25 - ut * .15).toFixed(3)}" stroke-linecap="round"/>
+    <path d="${vagLinje(-120, 2040, fy, 5, 480, t * .3)}" fill="none" stroke="#fff" stroke-width="7" opacity=".9" stroke-linecap="round"/>
+    <path d="${vagLinje(-120, 2040, fy - 9, 3, 300, -t * .4)}" fill="none" stroke="#fff" stroke-width="3" opacity=".5" stroke-dasharray="40 26" stroke-linecap="round"/>
+    <rect x="-100" y="${SA - 150}" width="2120" height="160" fill="url(#grund)"/>`;
+  ra(P(), 'strandljus', s, SB);
+  strandSak(P(), 'klippa', 1780, 600, .2, 0, true); strandSak(P(), 'sten', 905, 985, .3, -4, true); strandSak(P(), 'mussla', 1010, 990, .24, 8, true);
+  strandSak(P(), 'snacka', 1660, 985, .26, -6, true); strandSak(P(), 'grastuva', 820, 1000, .5, 6, false, Math.sin(t * 1.1 + .7) * 2.5);
+  if (o.kvall) ra(P(), 'kvall', `<rect x="-100" y="-100" width="2120" height="1300" fill="#FF9A6B" opacity="${(.1 * o.kvall).toFixed(3)}"/>`);
+}
+// Sakerna längst fram, stora och avskurna vid kanterna.
+function strandFram(t) {
+  strandSak(R(), 'sandhog', -60, 1140, 1.3); strandSak(R(), 'sandhog', 1820, 1115, 1.4);
+  strandSak(R(), 'grastuva', 1880, 1105, 1.1, 5, false, Math.sin(t * 1.1 + 1.3) * 2.5); strandSak(R(), 'mussla', 1600, 1090, .62, 12);
+}
+
+// ============ REVET (prov/revet.html) ============
+const SAND = 959, KB = { 'hjarnkorall': [350, 244], 'korall-orange': [291, 323], 'korall-rosa': [264, 348], 'sjogras-1': [149, 352], 'sjogras-2': [151, 310], 'solfjader': [288, 321] };
+const svajK = n => n.startsWith('sjogras') ? 5 : n === 'solfjader' ? 1.5 : 0.6;
+const korall = (p, t, n, x, y, k, fas, dis = false) => { const [w, h] = KB[n];
+  return stilla(p, 'k-' + n + (dis ? 'd' : ''), `<g ${dis ? 'filter="url(#dis-rev)"' : ''}>${bild(LAG + 'korall/' + n + '.png', w, h, `x="${-w / 2}" y="${-h + 6}"`)}</g>`, `translate(${x} ${y}) rotate(${(Math.sin(t * 1.1 + fas) * svajK(n)).toFixed(2)}) scale(${k})`); };
+const REV_BAK = [['korall-rosa', 420, 985, .62, 0], ['hjarnkorall', 600, 990, .5, 1], ['sjogras-2', 720, 988, .6, 2], ['sjogras-1', 1240, 985, .55, 3], ['korall-orange', 1370, 988, .6, 4], ['solfjader', 1540, 990, .55, 5]];
+const REV_FRAM = [['solfjader', 110, 1095, 1.35, .5], ['korall-rosa', 300, 1100, 1.25, 1.5], ['sjogras-1', 470, 1095, 1.05, 2.5], ['sjogras-2', 1470, 1095, 1.0, 3.5], ['korall-orange', 1640, 1100, 1.3, 4.5], ['hjarnkorall', 1835, 1095, 1.05, 5.5]];
+// djup 0–1: ljuset blir blåare (refräng 2). o.stjarna: sjöstjärnan på botten.
+function revBak(t, o = {}) {
+  stilla(P(), 'revplatta', bild(LAG + 'revet-tomt.jpg', 1920, 1080, 'preserveAspectRatio="xMidYMid slice"'));
+  let s = `<g style="mix-blend-mode:screen">` + [[260, 90, .2], [760, 60, 1.9], [1180, 110, 3.1], [1650, 70, 4.4]].map(([x, w, f]) => { const dx = Math.sin(t * .27 + f) * 28, op = (.14 + .1 * (.5 + .5 * Math.sin(t * .45 + f * 1.7))) * (1 - .5 * (o.djup || 0));
+    return `<path d="M${f1(x + dx)} -20 L${f1(x + w + dx)} -20 L${f1(x + w * 2.6 + dx * 2)} ${SAND} L${f1(x + w * 1.1 + dx * 2)} ${SAND} Z" fill="url(#stral)" opacity="${op.toFixed(3)}" filter="url(#mjukstral)"/>`; }).join('') + `</g>`;
+  s += `<g clip-path="url(#sanden)" opacity=".6"><g transform="translate(${f1((-t * 9) % 600)} 0)"><rect x="-200" y="${SAND - 10}" width="2800" height="140" filter="url(#kaustik)"/></g>
+    <g transform="translate(${f1((t * 6) % 600 - 600)} 0)" opacity=".7"><rect x="-200" y="${SAND - 10}" width="2800" height="140" filter="url(#kaustik)" transform="scale(1 -1) translate(0 ${-2 * SAND - 120})"/></g></g>`;
+  ra(P(), 'revljus', s);
+  REV_BAK.forEach(([n, x, y, k, f]) => korall(P(), t, n, x, y, k, f, true));
+  if (o.stjarna !== false) sjostjarna(P(), t);
+  ra(P(), 'partiklar', `<g fill="#fff">` + Array.from({ length: 36 }, (_, i) => { const sp = 8 + hash(i) * 14, y = ((hash(i + 50) * 1000 - t * sp) % 1000 + 1000) % 1000 - 20, x = hash(i + 99) * 1920 + Math.sin(t * .4 + i) * 18;
+    return `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(1.8 + hash(i + 7) * 2.6)}" opacity="${(.2 + hash(i + 3) * .35).toFixed(2)}"/>`; }).join('') + `</g>`);
+}
+function revFram(t, o = {}) {
+  REV_FRAM.forEach(([n, x, y, k, f]) => korall(R(), t, n, x, y, k, f));
+  const d = o.djup || 0; if (d > 0) ra(R(), 'djup', `<rect x="-100" y="-100" width="2120" height="1300" fill="#1C3F9E" opacity="${(.2 * d).toFixed(3)}" style="mix-blend-mode:multiply"/>`);
+}
+
+// ============ UBÅTEN (Sannas Flow-ubåt, prov/ubat.js ubatFlow) ============
+// Mitten av bilden i (x, y), k = 1 är 650 px hög. Alpackan (riggen, godkänd 2026-12-02) i stora fönstret, nallen v2 i det lilla, plommon inuti.
+// Den målade propellern klipps bort och ritas i kod (snurrar på "åker"); luckan i tornet ritas i kod (missödet).
+const UF = { w: 949, h: 743, k: 650 / 743, stor: [216.5, 79.5, 117], liten: [-143.5, 83.5, 60], peri: [137.5, -329.5], prop: [-434, 83], lucka: [10, -246], skrov: [0, 80, 440, 290] };
+const PLOMMON = '#8E4A6E', GUL = '#FFCF3A';
+let UBN = 0;
+const ubPunkt = (x, y, k, rot, [px, py]) => { const a = rot * Math.PI / 180, s = k * UF.k; return [x + s * (px * Math.cos(a) - py * Math.sin(a)), y + s * (px * Math.sin(a) + py * Math.cos(a))]; };
+const nalleSvg = (kl = '') => `<g class="${kl}">${bild('/assets/rekvisita/nalle/cut/nalle-v2-ljus-tunn.png', 848, 856)}<g class="ans"></g></g>`;
+// o: rot, under (blått i glaset), alma { f, p } (ansikte och pose), nalle { blink, mun, titt, ute } (ute: nallen är inte i fönstret),
+//    prop (propellerns vinkel i grader, undefined = stilla), lucka 0–1 (öppen), kik { y, rot, fram } (nallen i luckan: y uppåt i px, fram = framför tornet)
+function ubat(p, x, y, k, o = {}) {
+  const e = nod(p, 'ubat', (g, e) => { const n = ++UBN, [sx, sy, sr] = UF.stor, [lx, ly, lr] = UF.liten; e.id = 'ub' + n; g.id = e.id;
+    const hl = (cx, cy, r, b) => `<path d="M${cx - r * .62} ${cy - r * .3} Q${cx - r * .4} ${cy - r * .7} ${cx} ${cy - r * .8}" fill="none" stroke="#fff" stroke-width="${b}" stroke-linecap="round" opacity=".7"/>`;
+    g.innerHTML = `<defs><clipPath id="ufl${n}"><circle cx="${lx}" cy="${ly}" r="${lr + 4}"/></clipPath><clipPath id="ufs${n}"><circle cx="${sx}" cy="${sy}" r="${sr + 4}"/></clipPath>
+      <clipPath id="ufu${n}"><rect x="-412" y="-400" width="900" height="800"/></clipPath><clipPath id="ufk${n}"><rect x="-300" y="-900" width="600" height="${900 - 238}"/></clipPath></defs>
+      <g class="kikbak" clip-path="url(#ufk${n})"><g class="kik"></g></g>
+      <circle cx="${lx}" cy="${ly}" r="${lr + 6}" fill="${PLOMMON}"/><g clip-path="url(#ufl${n})"><g class="nal"><g transform="translate(${lx} ${ly + 15}) scale(.21) translate(-425 -300)">${nalleSvg('nf')}</g></g>
+        <circle class="tint" cx="${lx}" cy="${ly}" r="${lr + 4}" fill="#6FA6E8" opacity="0"/>${hl(lx, ly, lr, 8)}</g>
+      <circle cx="${sx}" cy="${sy}" r="${sr + 6}" fill="${PLOMMON}"/><g clip-path="url(#ufs${n})"><g transform="translate(${sx} ${sy}) scale(${sr / 152}) translate(${-sx} ${-sy})"><g class="alma" transform="translate(${sx} ${sy + 20 + 214}) scale(.42) translate(-512 -919)"></g></g>
+        <circle class="tint" cx="${sx}" cy="${sy}" r="${sr + 4}" fill="#6FA6E8" opacity="0"/>${hl(sx, sy, sr, 13)}</g>
+      <g clip-path="url(#ufu${n})">${bild(LAG + 'ubat/ubat.png', UF.w, UF.h, `x="${-UF.w / 2}" y="${-UF.h / 2}"`)}</g>
+      <g class="prop"></g><g class="lucka"></g><g class="kikfram"></g>`;
+    e.q = c => g.querySelector('.' + c);
+    e.alma = L.alma.figur(0, 0, 1, e.q('alma')); e.alma.removeAttribute('transform'); const sk = e.alma.querySelector('.skugga'); if (sk) sk.style.display = 'none';
+    e.kik = document.createElementNS(NS, 'g'); e.kik.innerHTML = nalleSvg('kn'); });
+  const rot = o.rot ?? -2; tr(e, `translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)}) scale(${(k * UF.k).toFixed(4)})`);
+  e.g.querySelectorAll('.tint').forEach(c => c.setAttribute('opacity', o.under ? .18 : 0));
+  // alpackan
+  const a = o.alma || {}; L.alma.rita(e.alma, a.f || L.alma.param('glad'), { ...L.alma.POSE0, ...(a.p || {}) });
+  // nallen i lilla fönstret
+  const nl = o.nalle || {}; e.q('nal').style.display = nl.ute ? 'none' : '';
+  e.q('nf').querySelector('.ans').innerHTML = nalleAnsikte(nl.blink || 0, nl.mun || 0);
+  e.q('nf').setAttribute('transform', nl.titt ? `translate(${nl.titt[0] * 18} ${nl.titt[1] * 18})` : '');
+  // propellern: två blad som ses från sidan, vinkeln a (grader)
+  const [qx, qy] = UF.prop, v = (o.prop || 0) * Math.PI / 180, bl = [0, Math.PI].map(b => Math.cos(v + b)), surr = o.surr || 0;
+  e.q('prop').innerHTML = (surr > .05 ? `<ellipse cx="${qx}" cy="${qy}" rx="20" ry="92" fill="${GUL}" opacity="${(.35 * surr).toFixed(2)}"/>` : '') + bl.map(c => `<ellipse cx="${qx}" cy="${f1(qy - 47 * c)}" rx="19" ry="${f1(Math.max(4, 45 * Math.abs(c)))}" fill="${GUL}" stroke="#fff" stroke-width="8" paint-order="stroke"/>`).join('') + `<circle cx="${qx + 10}" cy="${qy}" r="18" fill="#E5A91C" stroke="#fff" stroke-width="6" paint-order="stroke"/>`;
+  // luckan: gångjärnet till vänster, öppnas uppåt
+  const [hx, hy] = UF.lucka, lu = o.lucka || 0;
+  e.q('lucka').innerHTML = `<ellipse cx="${hx}" cy="${hy + 4}" rx="44" ry="11" fill="#1D7F77" opacity="${f1(lu)}"/><g transform="rotate(${f1(-100 * lu)} ${hx - 44} ${hy})"><ellipse cx="${hx}" cy="${hy}" rx="46" ry="12" fill="${GUL}" stroke="#fff" stroke-width="6" paint-order="stroke"/><circle cx="${hx}" cy="${hy - 10}" r="7" fill="#E5A91C"/></g>`;
+  // nallen kikar upp ur luckan (bakom tornet), eller står framför det när den kommit upp
+  const kk = o.kik; e.q('kik').innerHTML = ''; e.q('kikfram').innerHTML = '';
+  if (kk) { const pl = kk.fram ? e.q('kikfram') : e.q('kik'); pl.appendChild(e.kik); e.kik.querySelector('.ans').innerHTML = nalleAnsikte(kk.blink || 0, kk.mun || 0);
+    e.kik.firstChild.setAttribute('transform', `translate(${hx} ${hy + 330 - kk.y}) rotate(${f1(kk.rot || 0)} 0 0) scale(.34) translate(-424 -831)`); }
+  return e;
+}
+// Var en punkt på ubåten (i bildens koordinater, mitten 0, 0) ligger i världen
+const ubSak = (u, pt) => ubPunkt(u.x, u.y, u.k, u.rot ?? -2, pt);
+// Vattnet framför skrovet i ytan: havsblått, genomskinligt, bara över ubåten (maskat med ubåtens egen siluett), skum där skrovet möter ytan.
+function vatten(t, e, u, yta = YTA) {
+  const [cx, cy, a, b] = UF.skrov, s = u.k * UF.k, X = u.x + cx * s, Y = u.y + cy * s, A = a * s, B = b * s, dy = (yta - Y) / B;
+  const halv = Math.abs(dy) < 1 ? A * Math.sqrt(1 - dy * dy) : 0, d = vagLinje(X - A - 300, X + A + 300, yta, 5, 260, t * 1.6);
+  let h = `<mask id="m${e.id}" maskUnits="userSpaceOnUse" x="-600" y="-600" width="3200" height="2400"><use href="#${e.id}" filter="url(#vit)"/></mask>
+    <g mask="url(#m${e.id})"><path d="${d} L${X + A + 300} 1400 L${X - A - 300} 1400 Z" fill="${HAV[1]}" opacity=".42"/><path d="${d} L${X + A + 300} 1400 L${X - A - 300} 1400 Z" fill="${HAV[0]}" opacity=".18"/></g>`;
+  if (halv > 20) h += `<path d="${vagLinje(X - halv - 20, X + halv + 20, yta, 5, 260, t * 1.6)}" fill="none" stroke="#fff" stroke-width="${f1(9 * Math.sqrt(s / .6))}" stroke-linecap="round" opacity=".9"/>` +
+    `<g fill="#fff" opacity=".85">${[[-1, 0, 14], [-1.08, 6, 9], [1, -2, 13], [1.07, 5, 8]].map(([q, dd, r], i) => `<circle cx="${f1(X + q * (halv + 25) + Math.sin(t * 1.3 + i) * 4)}" cy="${f1(yta + dd + Math.sin(t * 1.6 + i) * 3)}" r="${r}"/>`).join('')}</g>`;
+  ra(R(), 'vatten', h);
+}
+
+// ============ SAKERNA (scener/lager/saker, ansikten i kod som i revet.html) ============
+const blinkS = (t, fas) => { const q = ((t + fas) % 3.1 + 3.1) % 3.1; return q < .16 ? Math.max(.08, Math.abs(q - .08) / .08) : 1; };
+const ansikte = (ogon, kinder, [mx, my, mb], r, b, glad = 0) =>
+  kinder.map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="${r * 1.1}" ry="${r * .65}" fill="#ec8f96" opacity=".8"/>`).join('')
+  + ogon.map(([x, y]) => glad > .5 ? `<path d="M${x - r * .7} ${y + r * .2} Q${x} ${y - r * .8} ${x + r * .7} ${y + r * .2}" fill="none" stroke="#140c08" stroke-width="${r * .3}" stroke-linecap="round"/>`
+    : `<g transform="translate(${x} ${y}) scale(1 ${b.toFixed(3)})"><ellipse rx="${r * .73}" ry="${r}" fill="#140c08" stroke="#f3e6d6" stroke-width="${r * .12}"/>${b > .5 ? `<circle cx="${-r * .23}" cy="${-r * .38}" r="${r * .27}" fill="#fff"/>` : ''}</g>`).join('')
+  + (glad > .5 ? `<path d="M${mx - mb * .55} ${my - mb * .2} Q${mx} ${my + mb * .9} ${mx + mb * .55} ${my - mb * .2}Z" fill="#5a2a22"/>` : `<path d="M${mx - mb / 2} ${my - mb * .12} Q${mx} ${my + mb * .45} ${mx + mb / 2} ${my - mb * .12}" fill="none" stroke="#3a2a22" stroke-width="${r * .22}" stroke-linecap="round"/>`);
+// Papegojfisken (803 × 615, nosen åt vänster), simmar alltid åt vänster. (x, y) mitten, h höjden i px.
+function fisk(p, x, y, h, t, o = {}) {
+  const e = nod(p, 'fisk', g => { const b = bild(LAG + 'saker/fisk.png', 803, 615);
+    g.innerHTML = `<g class="sv"><g clip-path="url(#fsvans)">${b}</g></g><g clip-path="url(#fkropp)">${b}</g><g class="ans"></g>`; });
+  tr(e, `translate(${f1(x)} ${f1(y)}) rotate(${f1(Math.cos(t * 1.3) * 2.2)}) scale(${(h / 615).toFixed(4)}) translate(-400 -310)`);
+  e.g.querySelector('.sv').setAttribute('transform', `translate(572 0) skewY(${f1(Math.sin(t * 5.2) * 9)}) translate(-572 0)`);
+  e.g.querySelector('.ans').innerHTML = ansikte([[150, 235]], [[175, 335]], [72, 330, 46], 40, blinkS(t, .6), o.glad); return e;
+}
+// Maneten (606 × 843) guppar: platt och bred på väg ner, tentaklerna släpar efter. gp = guppets fas (radianer).
+function manet(p, x, y, h, t, o = {}) {
+  const gp = o.fas ?? t / 2.8 * 2 * Math.PI, ner = -Math.sin(gp), slap = -Math.sin(gp - .9);
+  const e = nod(p, 'manet', g => { const b = bild(LAG + 'saker/manet.png', 606, 843);
+    g.innerHTML = `<g class="te"><g clip-path="url(#mtent)">${b}</g></g><g clip-path="url(#mkupol)">${b}</g><g class="ans"></g>`; });
+  const k = h / 843; tr(e, `translate(${f1(x)} ${f1(y)}) scale(${(k * (1 + .05 * ner)).toFixed(4)} ${(k * (1 - .05 * ner)).toFixed(4)}) translate(-303 -440)`);
+  e.g.querySelector('.te').setAttribute('transform', `translate(303 440) skewX(${f1(Math.sin(gp - 1.2) * 4)}) scale(1 ${(1 - .07 * slap).toFixed(3)}) translate(-303 -440)`);
+  e.g.querySelector('.ans').innerHTML = ansikte([[228, 275], [378, 275]], [[170, 340], [436, 340]], [303, 335, 52], 36, blinkS(t, 1.7), o.glad); return e;
+}
+const sjostjarna = (p, t, x = 1080, y = 1000, h = 150) => { const e = nod(p, 'stjarna', g => g.innerHTML = bild(LAG + 'saker/sjostjarna.png', 795, 769) + '<g class="ans"></g>');
+  tr(e, `translate(${x} ${y}) rotate(-9) scale(${(h / 795).toFixed(4)}) translate(-397 -400)`);
+  e.g.querySelector('.ans').innerHTML = ansikte([[345, 365], [450, 365]], [[300, 425], [495, 425]], [397, 430, 60], 44, blinkS(t, 2.4)); };
+// Små gula fiskar (fisk-gul.png 839 × 651, nosen åt vänster). pts: [[x, y, skala]]; v = fart åt vänster (simmar alltid åt vänster).
+function smafisk(p, x, y, sk, t, i) {
+  const e = nod(p, 'gul', g => { const b = bild(LAG + 'saker/fisk-gul.png', 839, 651); g.innerHTML = `<g class="sv"><g clip-path="url(#gsvans)">${b}</g></g><g clip-path="url(#gkropp)">${b}</g><g class="ans"></g>`; });
+  tr(e, `translate(${f1(x)} ${f1(y)}) rotate(${f1(Math.cos(t * 1.5 + i * 1.3) * 2)}) scale(${(95 / 839 * sk).toFixed(4)}) translate(-418 -328)`);
+  e.g.querySelector('.sv').setAttribute('transform', `translate(590 0) skewY(${f1(Math.sin(t * 9 + i * 1.7) * 10)}) translate(-590 0)`);
+  e.g.querySelector('.ans').innerHTML = ansikte([[168, 253]], [[193, 353]], [90, 348, 46], 40, blinkS(t, i * .37));
+}
+const STIM = [[0, 0, 1], [110, -60, .9], [120, 55, .95], [230, -10, .85], [245, -100, .8], [250, 90, .85], [355, -50, .8], [365, 40, .75], [470, 0, .7]];
+const stim = (p, t, X, Y, sk = 1) => STIM.forEach(([dx, dy, s], i) => smafisk(p, X + dx * sk + Math.sin(t * .7 + i * 2.1) * 12, Y + dy * sk + Math.sin(t * 1.5 + i * 1.3) * 8, s * sk, t, i));
+
+// ============ FIGURERNA (v2-riggarna, som 008 och prov/discot.html) ============
+const FAS = { alma: 0, elsa: 1.1, alfons: 2.0 };
+const blinkF = (f, t, n) => { const q = ((t + (FAS[n] || 0)) % 3.1 + 3.1) % 3.1; return q > 2.96 ? { ...f, lock: [1, 1] } : f; };
+const rentOga = f => { if (!f.glad) return f; const m = Math.max(...f.glad); return m < 0.5 ? { ...f, glad: [0, 0] } : { ...f, glad: [1, 1] }; };
+// mimik: [[tid, uttryck], …] byts mjukt på 0,25 s, blinkar
+const mim = (n, t, lista) => { let i = 0; while (i + 1 < lista.length && t >= lista[i + 1][0]) i++;
+  const u = x => typeof x === 'string' ? L[n].param(x) : x, f = i ? rentOga(L[n].blanda(u(lista[i - 1][1]), u(lista[i][1]), del(lista[i][0], lista[i][0] + 0.25, t))) : u(lista[0][1]);
+  return blinkF(f, NU, n); };
+// o-mun (blubb, blåsa): munnen ett litet o
+const oMun = (f, k = 1) => k <= 0 ? f : { ...f, streck: k > .5 ? 0 : 1, mun: [10 * k, 12 * k, 0, 468], glad: [0, 0] };
+// Armarna i höjd (008:s armHojd), vinkningen vinkV (006 v2 / 008).
+const VILA = { elsa: -44, alfons: -44, alma: -44 }, UTARM = { elsa: 20, alfons: 20, alma: 12 };
+function armHojd(l, fig, f, p, { h = [0, 0], k = [0, 0] }) {
+  const kr = fig.querySelector('.kropp').getAttribute('transform') || '', sy = +(kr.match(/scale\([-\d.e]+[ ,]+([-\d.e]+)/) || [0, 1])[1], sank = +(kr.match(/translate\(0[ ,]+([-\d.e]+)/) || [0, 0])[1], FT = L[l].FOTTER;
+  ['l', 'r'].forEach((n, i) => { const kk = klm(k[i]); if (kk < 0.004) return; const [x, y] = L[l].RIGG['arm-' + n], s = i ? -1 : 1, A0 = (f.armar || [0, 0])[i] + (p.armar || [0, 0])[i], A = mix(A0, h[i] - VILA[l], k[i]), H = (A + VILA[l]) * Math.PI / 180, u = UTARM[l] * kk;
+    const e = fig.querySelector('.arm-' + n); e.setAttribute('opacity', 1); e.setAttribute('transform', `translate(${-s * u * Math.cos(H)} ${(FT - y) * (1 - sy) + sank - u * Math.sin(H)}) rotate(${s * A} ${x} ${y})`); });
+}
+const svingV = u => { const x = Math.sin(2 * Math.PI * 1.25 * u); return Math.sign(x) * Math.abs(x) ** 0.8; };
+function vinkV(u, W, { bas = 24, amp = 20, arm = 0 } = {}) {
+  const upp = pop(klm((u - 0.1) / 0.6)) * (1 - del(W - 0.6, W, u)), env = del(0.4, 0.8, u) * (1 - del(W - 0.8, W - 0.35, u)), v = svingV(Math.max(0, u - 0.5)) * env, e = svingV(Math.max(0, u - 0.58)) * env, d = arm ? 1 : -1, par = x => arm ? [0, x] : [x, 0];
+  return { hoj: { h: par(bas + amp * v), k: par(upp) }, luta: -d * (1.5 * upp + 1.8 * v), x: -d * 5 * v, rikt: d * 0.1 * upp, strack: 0.012 * upp * (1 - 0.5 * Math.abs(v)), oron: [3 * e, 3 * e], svans: 8 * e };
+}
+// figuren: (x, y) fötterna, s skala (0,58 = 430 px kropp), f ansikte, o pose (+ hoj: armHojd)
+function djur(p, n, x, y, s, f, o = {}) {
+  const e = nod(p, 'djur-' + n, (g, e) => { e.fig = L[n].figur(0, 0, 1, g); });
+  tr(e, `translate(${f1(x)} ${f1(y)}) scale(${s}) translate(-512 ${-L[n].FOTTER})`); e.fig.removeAttribute('transform');
+  const { hoj, ...po } = o, pp = { ...L[n].POSE0, ...po }; L[n].rita(e.fig, f, pp); if (hoj) armHojd(n, e.fig, f, pp, hoj); return e;
+}
+// Dansens gung (prov/discot.html gung, lk-figur 3c): tyngden åt sidan och ner på slaget, huvudet 0,22 slag senare.
+function gung(x, k = 1) {
+  const s = GUNG(x), e = GUNG(x - 0.22), ee = GUNG(x - 0.4), ner = (1 + Math.cos(2 * Math.PI * x)) / 2;
+  return { x: 34 * s * k, luta: 4 * s * k, lyft: -16 * (1 - ner) * k, strack: -0.028 * ner * k, bred: 0.018 * ner * k, rikt: 0.1 * e * k,
+    upp: 0.12 * (0.5 - ner) * k, svans: -9 * ee * k, oron: [5 * e * k, 5 * e * k], armar: [7 * ee * k, -7 * ee * k],
+    benY: [-26 * Math.max(0, s) * k, -26 * Math.max(0, -s) * k], ben: [5 * Math.max(0, s) * k, 5 * Math.max(0, -s) * k] };
+}
+// Nallen utanför ubåten (missödet): (x, y) mitten av kroppen, h höjden, rot grader.
+function nalleUte(p, x, y, h, rot, t, o = {}) {
+  const e = nod(p, 'nalleute', g => g.innerHTML = nalleSvg('nu'));
+  tr(e, `translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)}) scale(${(h / 856).toFixed(4)}) translate(-424 -500)`);
+  e.g.querySelector('.ans').innerHTML = nalleAnsikte(o.blink ?? ((t % 3.3) > 3.16 ? 1 : 0), o.mun || 0); return e;
+}
+
+// ============ BUBBLOR, GLITTER ============
+const bubbla = (x, y, r, turkos = false, op = 1) => r < 1 ? '' : turkos
+  ? `<g opacity="${op.toFixed(3)}"><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r + Math.max(4, r * .08))}" fill="#fff"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="url(#bubbelglans)"/><path d="M${f1(x - r * .55)} ${f1(y - r * .2)}A${f1(r * .6)} ${f1(r * .6)} 0 0 1 ${f1(x - r * .1)} ${f1(y - r * .6)}" fill="none" stroke="#fff" stroke-width="${f1(r * .1)}" stroke-linecap="round"/></g>`
+  : `<g opacity="${(.85 * op).toFixed(3)}"><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#E8F6FF" fill-opacity=".18" stroke="#fff" stroke-width="${f1(Math.max(4, r / 9))}"/><circle cx="${f1(x - r / 3)}" cy="${f1(y - r / 3)}" r="${f1(r / 4)}" fill="#fff"/></g>`;
+// En bubbla som föds på ordet t0 vid (x, y), stiger och poppar efter liv sekunder (ett litet poff).
+function stigBubbla(S, t0, x, y, r, { liv = 1.4, upp = 260, turkos = false, sv = 0 } = {}) {
+  const u = S - t0; if (u < 0 || u > liv + 0.25) return '';
+  if (u > liv) { const k = (u - liv) / 0.25; return Array.from({ length: 6 }, (_, i) => { const v = i * Math.PI / 3, rr = r * (1 + .9 * k);
+    return `<circle cx="${f1(x + rr * Math.cos(v) + sv)}" cy="${f1(y - upp + rr * Math.sin(v))}" r="${f1(r * .16 * (1 - k))}" fill="#fff"/>`; }).join(''); }
+  const g = pop(u / 0.22), q = u / liv; return bubbla(x + 14 * Math.sin(u * 5 + t0) + sv * q, y - upp * (q * q * .3 + q * .7), r * g, turkos);
+}
+const gnista = (x, y, r, farg = '#FFE27A') => `<path d="M${f1(x)} ${f1(y - r)}Q${f1(x + r * .16)} ${f1(y - r * .16)} ${f1(x + r)} ${f1(y)}Q${f1(x + r * .16)} ${f1(y + r * .16)} ${f1(x)} ${f1(y + r)}Q${f1(x - r * .16)} ${f1(y + r * .16)} ${f1(x - r)} ${f1(y)}Q${f1(x - r * .16)} ${f1(y - r * .16)} ${f1(x)} ${f1(y - r)}Z" fill="${farg}" stroke="#fff" stroke-width="${f1(r * .14)}" paint-order="stroke"/>`;
+// Glittret i en ring runt sakens egen form (ellips rx, ry kring (x, y)), tänds på ordet t0 och tonar bort på 0,9 s.
+function glans(S, t0, x, y, rx, ry, n = 7, d = 0.9) {
+  const u = (S - t0) / d; if (u < 0 || u > 1) return '';
+  return Array.from({ length: n }, (_, i) => { const v = i * 2 * Math.PI / n + t0, k = klm((u - i * 0.04) / 0.5), sk = pop(k) * (1 - del(.6, 1, u)), r = (12 + 10 * (i % 2)) * sk * (rx > 300 ? 1.6 : 1);
+    return r > .5 ? gnista(x + rx * (1 + .08 * u) * Math.cos(v), y + ry * (1 + .08 * u) * Math.sin(v), r, i % 3 ? '#FFE27A' : '#fff') : ''; }).join('');
+}
+
+// ============ ÖVERGÅNGAR ============
+// Bubbelövergången (ny, storyboarden): ett band av bubblor stiger genom bilden på 1,2 s och täcker den helt kring k = 0,5,
+// då platsen byts. Bandets kanter är runda bubblor med vit kant. k 0–1. Skärmens koordinater (#over).
+function bubbelvagg(k) {
+  if (k <= 0 || k >= 1) return '';
+  const c = mix(2050, -970, ease(k)), H = 800, kant = (y0, sgn) => Array.from({ length: 17 }, (_, i) => { const x = i * 125 - 40 + 40 * hash(i + (sgn > 0 ? 3 : 9)), r = 95 + 55 * hash(i * 3 + sgn), y = y0 + sgn * (r * .35 + 30 * hash(i + 5));
+    return [x, y, r]; });
+  const top = kant(c - H, -1), bot = kant(c + H, 1), all = [...top, ...bot];
+  let s = `<rect x="-50" y="${f1(c - H)}" width="2020" height="${2 * H}" fill="#BFE6FA"/>`;
+  s += all.map(([x, y, r]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r + 9)}" fill="#fff"/>`).join('') + all.map(([x, y, r]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#BFE6FA"/>`).join('');
+  s += all.map(([x, y, r]) => `<circle cx="${f1(x - r * .35)}" cy="${f1(y - r * .35)}" r="${f1(r * .18)}" fill="#fff" opacity=".9"/>`).join('');
+  s += Array.from({ length: 22 }, (_, i) => { const x = hash(i + 40) * 1920, y = c - H + 80 + hash(i + 60) * (2 * H - 160), r = 22 + 50 * hash(i + 70);
+    return `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#E8F7FF" stroke="#fff" stroke-width="7"/><circle cx="${f1(x - r * .35)}" cy="${f1(y - r * .35)}" r="${f1(r * .22)}" fill="#fff"/>`; }).join('');
+  return `<g filter="url(#vaxi)">${s}</g>`;
+}
+// Kritirisen (008): mörkt utanför en cirkel runt (x, y) i bild.
+const iris = (x, y, r) => form(O(), 'iris', { d: `M-20 -20H1940V1100H-20Z M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`, 'fill-rule': 'evenodd', fill: '#0E3A37', filter: 'url(#vaxi)' });
+const form = (p, typ, attr) => { const e = nod(p, typ, (g, e) => { e.f = document.createElementNS(NS, 'path'); g.appendChild(e.f); }); satt(e.f, attr); return e; };
+// Klistermärken (skillen klistermarken), i bild. Siffrorna 3-2-1 på orden.
+const tre21 = (S, tider, x0, y, dx = 190, d = 170, t1 = Infinity) => ['3', '2', '1'].map((n, i) => klistermarke(S, { x: x0 + i * dx, y, d, t0: tider[i], t1, siffra: n, tilt: [-5, 4, -4][i] })).join('');
+
+
+// ============ DELAT MELLAN SCENERNA ============
+// Stranden: ubåten i ytan till höger, elefanten och apan på sanden till vänster (samma läge i alla strandbilder).
+const UB = { x: 1290, y: YTA - 112, k: 0.7 }, ELSA = 330, ALF = 650, FS = 0.58, Z0 = 0.85 / (UF.k * 0.7);   // ubåten i ytan, figurerna på sanden
+const HALV_U = () => kam(1.42, UB.x, UB.y - 20), HEL = () => kam(1, 960, 540);
+// Ubåten guppar kort på slaget och ligger stilla däremellan; sjunk = px nedåt (3-2-1)
+const ubLage = (S, sjunk = 0) => ({ ...UB, y: UB.y + 6 * gupp(S) + sjunk, rot: -2 + 0.8 * Math.sin(S * .8) });
+const ALMA = (S, lista, p = {}) => ({ f: mim('alma', S, lista), p });
+const NALLE = (S, o = {}) => ({ blink: ((S + 1.3) % 3.3) > 3.16 ? 1 : 0, ...o });
+function strandFig(S, o = {}) {
+  const e = o.elsa || {}, a = o.alfons || {};
+  djur(F(), 'elsa', ELSA, SANDG, FS, e.f || mim('elsa', S, [[0, 'glad']]), { ...gung(takt(S), 0.25), ...(e.p || {}) });
+  djur(F(), 'alfons', ALF, SANDG, FS, a.f || mim('alfons', S, [[0, 'glad']]), { ...gung(takt(S) - 0.5, 0.25), ...(a.p || {}) });
+}
+function strandUb(S, u, uo = {}) { const e = ubat(F(), u.x, u.y, u.k, { rot: u.rot, ...uo }); return e; }
+// vinkningen: vänster arm, bort från svansen (Lila), u sekunder in, W lång
+const vink = (u, W) => { const v = vinkV(u, W, { bas: 26, amp: 18 }); return { hoj: v.hoj, luta: v.luta, x: v.x, rikt: v.rikt, strack: v.strack, oron: v.oron, svans: v.svans }; };
+
+// ett litet plask: droppar som far upp och faller (vit kant)
+function stank(S, t0, x, y, n = 7, H = 90) { const u = S - t0; if (u < 0 || u > 0.7) return '';
+  return Array.from({ length: n }, (_, i) => { const v = (i / (n - 1) - .5) * 2.2, vx = 260 * Math.sin(v), vy = H * 4 * (1 - Math.abs(v) / 2.4), X = x + (i - n / 2) * 60 + vx * u, Y = y - vy * u + 520 * u * u;
+    return `<circle cx="${f1(X)}" cy="${f1(Y)}" r="${f1(11 * (1 - u))}" fill="#DDF1FF" stroke="#fff" stroke-width="4"/>`; }).join(''); }
+const propV = S => { const u = Math.max(0, S - 17.68); return 900 * (u - 0.6 * (1 - Math.exp(-u / 0.6))) ; };
+// Revet: ubåten mitt i bild (helbild 40 %), halvnära 1,45, närbild på stora fönstret 3 (ögonen på övre tredjedelen), lilla fönstret 4,4.
+const UR = { x: 900, y: 440, k: 0.7 };
+const urLage = (S, o = {}) => ({ ...UR, ...o, y: (o.y ?? UR.y) + 6 * gupp(S), rot: (o.rot ?? -2) + 0.8 * Math.sin(S * .8) });
+const halvR = (u = UR) => kam(1.45, u.x, u.y + 30);
+const narStor = (u, z = 3) => { const [x, y] = ubSak(u, [216.5, 79.5]); kam(z, x, y + 18); };
+const narLiten = (u, z = 4.4) => { const [x, y] = ubSak(u, [-143.5, 83.5]); kam(z, x, y + 6); };
+const fonsterMitt = u => ubSak(u, [216.5, 79.5]), fonsterR = u => 117 * UF.k * u.k;
+
+// ============ KÖRNINGEN ============
+// BILDER: [[sångtid, funktion(S)], …]. VANT = scenens 0 i sångtid. Mellan bilderna är det hårt klipp.
+let BILDER = [], VANT = 0, OVER = () => '';
+const papperTextur = `<image href="/verktyg/papper-textur.png" width="1920" height="1080" preserveAspectRatio="xMidYMid slice" opacity=".08" style="mix-blend-mode:multiply"/>`;
+function kor({ bilder, fran, till, ljud = [], over = () => '' }) {
+  BILDER = bilder; VANT = fran; OVER = over;
+  window.DURATION = till - fran; window.SANG = [fran, till]; window.LJUD = ljud.map(c => ({ ...c, t: c.t - fran }));
+  window.seek = s => { NU = s + VANT; let i = 0; while (i + 1 < BILDER.length && NU >= BILDER[i + 1][0]) i++;
+    borja(); BILDER[i][1](NU); ra(O(), 'overlager', OVER(NU) + papperTextur); sluta(); $('brus').setAttribute('seed', Math.floor(s * 6) % 50 + 1); };
+  window.ready = (async () => {
+    for (const [k, m] of [['alma', 'alpackan-alma'], ['elsa', 'elefanten-elsa'], ['alfons', 'apan-alfons']]) L[k] = await v2rigg(m);
+    for (const [t0] of BILDER) window.seek(Math.max(0, t0 + 0.05 - VANT));      // bygger varje bild en gång så att alla bilder laddas före första rutan
+    for (let s = 0; s < till - fran; s += 0.5) window.seek(s);
+    await Promise.all([...new Set([...document.querySelectorAll('image')].map(i => i.href.baseVal))].map(h => { const i = new Image(); i.src = h; return i.decode().catch(() => console.error('bild saknas', h)); }));
+    window.seek(0); return true; })();
+  if (!navigator.webdriver) window.ready.then(() => { const q = new URLSearchParams(location.search).get('t'); if (q) window.seek(+q - VANT); });
+}
+const ef = (S, n, vol = 1, o = {}) => ({ t: S, fil: E + n + '.m4a', vol, ...o });

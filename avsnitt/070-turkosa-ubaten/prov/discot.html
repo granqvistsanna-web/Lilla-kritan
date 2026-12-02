@@ -2,9 +2,9 @@
 <meta charset="utf-8">
 <title>070 · discot (prov)</title>
 <!-- Prov: discot i 070 Turkosa sången, storyboard-v2 bild 28–36 (sångtid 1:36,2–2:05,5), i takt med Sannas sång (sang.m4a).
-     Plattan och kulan är 013:s disco omfärgade (scener/lager/disco/gor-disco.py), plommon som standard, ?farg=turkos för jämförelse.
-     Ljuset i kod som 006 v2 och 008 (Lila): kulan kommer ner och väggen mörknar, käglor och färgfläckar sveper sakta, golvrutor tänds
-     på slaget, prickar från kulan, glimtar på slaget. Dansarna live ur riggarna (v2-rigg.js), dansen flytande som 006 v2 (lk-figur 3c).
+     Plattan och kulan är 013:s disco omfärgade till turkos (scener/lager/disco/gor-disco.py), ?farg=plommon för jämförelse.
+     Ljuset i kod som röda sångens (013): kulan kommer ner, fyra vita käglor och ljusa fläckar sveper sakta, golvrutor tänds svagt
+     på slaget, glimtar på slaget, ingen mörk vägg. Dansarna live ur riggarna (v2-rigg.js), dansen flytande som 006 v2 (lk-figur 3c).
      render(t) är ren: sångtid = FRAN + t (?fran=, standard 96,2). window.stilla = true stoppar loopen. Klick spelar sången från FRAN.
      Takten: slag n = 0,51 + n · 60/117,5 (kontrollerat mot ljudet 2026-12-02, orden sjungs på slagen). -->
 <style>html,body{margin:0;background:#000;overflow:hidden}svg{display:block;width:100vw;height:auto}</style>
@@ -18,9 +18,9 @@
     <filter id="prickoskarpa" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3.5"/></filter>
     <filter id="rutsken" x="-0.2" y="-0.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="6"/></filter>
     <filter id="vax" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
-    <linearGradient id="kagla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity="0.7"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>
+    <linearGradient id="kagla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6EE" stop-opacity="0.5"/><stop offset="1" stop-color="#FFF6EE" stop-opacity="0"/></linearGradient>
     <radialGradient id="solljus"><stop offset="0" stop-color="#fff4d6" stop-opacity="0.9"/><stop offset="0.55" stop-color="#fff4d6" stop-opacity="0.35"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></radialGradient>
-    <radialGradient id="bubbelglans" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#E6FFFB"/><stop offset="0.45" stop-color="#5FDCCD"/><stop offset="1" stop-color="#33CBBC"/></radialGradient>
+    <radialGradient id="bubbelglans" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#E6FFFB"/><stop offset="0.4" stop-color="#5FDCCD"/><stop offset="0.8" stop-color="#33CBBC"/><stop offset="1" stop-color="#1D9A8E"/></radialGradient>
     <clipPath id="vaggen"><rect width="1920" height="691"/></clipPath>
   </defs>
   <g id="kamera">
@@ -34,7 +34,8 @@
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script src="/produktion/youtube/shorts/godnatt/nalle-v2.js"></script>
 <script>
-const SOK = new URLSearchParams(location.search), FARG = SOK.get('farg') || 'plommon';
+const SOK = new URLSearchParams(location.search), FARG = SOK.get('farg') || 'turkos';   // turkost disco (Sanna 2026-12-02: "this is not turkost disco"); ?farg=plommon för jämförelse
+const MORK = FARG === 'turkos' ? '#0E4A46' : '#2a1030';   // väggens mörker och skuggorna
 const FRAN = +(SOK.get('fran') || 96.2), TILL = 125.5, LAG = '../scener/lager/disco/';
 const $ = id => document.getElementById(id);
 const klm = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k, ease = k => (k = klm(k), k * k * (3 - 2 * k));
@@ -155,8 +156,9 @@ function nallen(S) {
     <ellipse cx="150" cy="1012" rx="95" ry="10" fill="#000" opacity="0.12"/>`;
 }
 
-// ---------- discoljuset (008:s och 006:s, i varma toner; inget turkost) ----------
-const DL = ['#FFE68A', '#FFB8D8', '#FFD0A0', '#FFF2C4', '#F7A8C8', '#FFE0B0'];
+// ---------- discoljuset: röda sångens (013 discot/scen.js), ljust och lugnt (Sanna 2026-12-02: "less dramatic with black lights", "look at red song") ----------
+// Ingen mörk vägg: fyra vita käglor från kulan som svajar sakta, nästan vita fläckar som glider och byter ton var fjärde slag, glimtar på slaget.
+const DL = ['#FFF4F0', '#FFF0D2', '#FFE6F0', '#FFFBE8', '#FFE2C4', '#F4FFF8'];
 const DFL = [[420, 900, 210, 60, 320, 30, 13, 0], [1300, 960, 240, 66, 380, 30, 16, 2.1], [900, 820, 180, 50, 480, 25, 11, 4], [330, 400, 110, 110, 200, 110, 14, 1], [1580, 350, 105, 105, 220, 120, 12, 3.2], [980, 300, 120, 120, 420, 60, 17, 5.1]];
 const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
 const ton = (j, ov) => { const a = hex(DL[(j % 6 + 6) % 6]), b = hex(DL[((j + 1) % 6 + 6) % 6]); return 'rgb(' + a.map((v, q) => Math.round(mix(v, b[q], ov))) + ')'; };
@@ -171,23 +173,18 @@ const KULA_IN = [96.6, 97.6];
 function plats(S, z) {
   const x = takt(S), sl = Math.exp(-3 * ((x % 1 + 1) % 1)), on = del(KULA_IN[0], KULA_IN[1], S), n = Math.floor(x / 4), ov = klm((x / 4 - n) * 4 / 1.1);
   let s = `<image href="${LAG}disco-${FARG}.png" width="1920" height="1080"/>`;
-  s += `<rect width="1920" height="691" fill="#2a1030" opacity="${(0.32 * on).toFixed(3)}"/>`;                // väggen mörknar när kulan kommer ner
   // golvrutorna: en ny uppsättning tänds på varje slag i nästa färg och slocknar mjukt till nästa slag
   const nb = Math.floor(x), fb = x - nb, glod = Math.exp(-2.6 * fb) * (1 - Math.exp(-fb * 30));
   s += `<g filter="url(#rutsken)" style="mix-blend-mode:screen">` + RUTOR.filter(r => (r.i * 3 + r.j * 5 + nb * 4) % 6 === 0)
-    .map(r => `<path d="${r.d}" fill="${ton(nb + r.i, 0)}" opacity="${(0.42 * glod * on).toFixed(3)}"/>`).join('') + `</g>`;
-  // käglor från kulan, svajar sakta (8 slag per sväng), lite ljusare på slaget
-  const apex = -20 + 150 * on;
-  s += `<g filter="url(#kaglaoskarpa)" clip-path="url(#vaggen)">` + [-60, -32, 32, 60, 0].map((v, i) => `<path d="M-20 0L20 0L210 1250L-210 1250Z" fill="url(#kagla)" style="color:${ton(n + i, ov)}" opacity="${(on * (0.55 + 0.25 * sl)).toFixed(3)}" transform="translate(960 ${apex.toFixed(1)}) rotate(${(v + 14 * Math.sin(Math.PI * x / 8 + i * 1.7)).toFixed(2)})"/>`).join('') + `</g>`;
+    .map(r => `<path d="${r.d}" fill="#FFF8EC" opacity="${(0.3 * glod * on).toFixed(3)}"/>`).join('') + `</g>`;
+  // käglorna från kulan (013): fyra vita, svajar sakta (14 s per sväng)
+  const kc0 = mix(-330, -40, ease((S - KULA_IN[0]) / (KULA_IN[1] - KULA_IN[0]))) + 0.68 * 824 * 170 / 632;
+  s += `<g filter="url(#kaglaoskarpa)" opacity="${(0.9 * on).toFixed(3)}">` + [-58, -22, 22, 58].map((v, i) => `<path d="M-16 0L16 0L230 1150L-230 1150Z" fill="url(#kagla)" transform="translate(960 ${kc0.toFixed(1)}) rotate(${(v + 10 * Math.sin(2 * Math.PI * S / 14 + i * 1.7)).toFixed(2)})"/>`).join('') + `</g>`;
   // färgfläckar som glider över vägg och golv och byter ton var fjärde slag
-  s += `<g filter="url(#ljusoskarpa)" opacity="${(on * (0.5 + 0.14 * sl)).toFixed(3)}">` + DFL.map(([X, Y, rx, ry, ax, ay, p, f], i) => { const v = 2 * Math.PI * S / p + f;
+  s += `<g filter="url(#ljusoskarpa)" opacity="${(0.33 * on).toFixed(3)}">` + DFL.map(([X, Y, rx, ry, ax, ay, p, f], i) => { const v = 2 * Math.PI * S / p + f;
     return `<ellipse cx="${(X + ax * Math.sin(v)).toFixed(1)}" cy="${(Y + ay * Math.sin(2 * v + 1)).toFixed(1)}" rx="${rx}" ry="${ry}" fill="${ton(n + i, ov)}"/>`; }).join('') + `</g>`;
-  // kulans prickar som vandrar över vägg och golv
-  s += `<g filter="url(#prickoskarpa)" opacity="${(on * (0.5 + 0.3 * sl)).toFixed(3)}">` + Array.from({ length: 40 }, (_, i) => { const r = i % 5, golv = r > 2;
-    const X = ((i * 251 + (r % 2 ? -1 : 1) * 46 * S) % 2080 + 2080) % 2080 - 80, Y = golv ? 770 + (r - 3) * 170 + 30 * Math.sin(i * 2.3) : 110 + r * 190 + 46 * Math.sin(i * 1.7);
-    return `<ellipse cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" rx="${golv ? 30 : 17}" ry="${golv ? 10 : 17}" fill="${i % 3 ? '#fff' : '#FFE27A'}" opacity="${golv ? 0.7 : 0.8}"/>`; }).join('') + `</g>`;
   // kulan (013:s, omfärgad), kommer ner i början och gungar lite i takt
-  const b = 210, ky = mix(-330, -40, ease((S - KULA_IN[0]) / (KULA_IN[1] - KULA_IN[0])));
+  const b = 170, ky = mix(-330, -40, ease((S - KULA_IN[0]) / (KULA_IN[1] - KULA_IN[0])));
   s += `<g transform="translate(960 ${ky.toFixed(1)}) rotate(${(2.2 * Math.sin(Math.PI * x / 2) * on).toFixed(2)}) scale(${b / 632}) translate(-316 0)"><image href="${LAG}discokula-${FARG}.png" width="632" height="824"/></g>`;
   // glimtar på kulan: två lyser upp på slaget, två mellan slagen
   const gl = Math.max(0, 1 - ((x % 1 + 1) % 1) / 0.6), kc = ky + 0.68 * 824 * b / 632;
@@ -200,8 +197,8 @@ function plats(S, z) {
 }
 
 // ---------- bubblorna ----------
-const bubbla = (X, Y, r, o = 1) => r < 1 ? '' : `<g opacity="${o.toFixed(3)}" filter="url(#vax)"><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${(r + 4).toFixed(1)}" fill="#fff"/>
-  <circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#bubbelglans)" opacity="0.88"/>
+const bubbla = (X, Y, r, o = 1) => r < 1 ? '' : `<g opacity="${o.toFixed(3)}" filter="url(#vax)"><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${(r + 7).toFixed(1)}" fill="#fff"/>
+  <circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#bubbelglans)"/>
   <path d="M${(X - r * 0.55).toFixed(1)} ${(Y - r * 0.2).toFixed(1)}A${(r * 0.6).toFixed(1)} ${(r * 0.6).toFixed(1)} 0 0 1 ${(X - r * 0.1).toFixed(1)} ${(Y - r * 0.6).toFixed(1)}" fill="none" stroke="#fff" stroke-width="${(r * 0.1).toFixed(1)}" stroke-linecap="round"/></g>`;
 const gnistor = (X, Y, R0, k) => k <= 0 || k >= 1 ? '' : Array.from({ length: 8 }, (_, i) => { const v = i * Math.PI / 4 + 0.3, r = R0 + 90 * ease(k);
   return `<path d="M0 -14Q0 0 14 0Q0 0 0 14Q0 0 -14 0Q0 0 0 -14Z" fill="${i % 2 ? '#FFE27A' : '#fff'}" opacity="${(1 - k).toFixed(3)}" transform="translate(${(X + r * Math.cos(v)).toFixed(1)} ${(Y + r * Math.sin(v)).toFixed(1)}) scale(${(1.3 - 0.6 * k).toFixed(3)})"/>`; }).join('');
@@ -235,7 +232,7 @@ function scen(S) {
   for (const n of Object.keys(FIG)) NOD[n].style.display = 'none';
   // skuggorna under fötterna
   const dd = {}; vis.forEach(n => { const d = dansare(n, S), X = solo ? 960 : d.x; dd[n] = [d, X];
-    p += `<ellipse cx="${(X + (d.p.x || 0) * d.s).toFixed(1)}" cy="${d.y + 4}" rx="${(150 * (1 + 0.0012 * (d.p.lyft || 0))).toFixed(1)}" ry="14" fill="#2a1030" opacity="0.18"/>`; });
+    p += `<ellipse cx="${(X + (d.p.x || 0) * d.s).toFixed(1)}" cy="${d.y + 4}" rx="${(150 * (1 + 0.0012 * (d.p.lyft || 0))).toFixed(1)}" ry="14" fill="${MORK}" opacity="0.22"/>`; });
   $('plats').innerHTML = p;
   vis.forEach(n => { const [d, X] = dd[n]; ritaFigur(n, d, X, d.y, d.s); mun[n] = munPunkt(n, d, X, d.y, d.s); });
   let o = stora(S, mun.alma || [960, 600]);

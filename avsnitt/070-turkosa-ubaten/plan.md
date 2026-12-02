@@ -112,3 +112,30 @@ Storyboarden ligger i [`storyboard-v2/storyboard.md`](storyboard-v2/storyboard.m
 3. **Förspelet går under ritandet** (som Lila), så första refrängens "Blubb" kommer 40,6 s in i filmen (27,4 s sångtid). Sången klipps aldrig.
 4. **Nallen sitter vid kanten i discot**, utanför de tre dansarna. Discots första 5 s (instrumentalt) har dansarna som gungar in.
 5. **Kawaiiögon tre gånger:** 21, 33 (bubblan blir turkos) och 41.
+
+## Scenerna (byggda 2026-12-02, förhandsvisning `--snabb`)
+
+Sju sångscener i `scener/`, alla på samma kod: `scener/kit.js` (lagren ur `prov/`, ubåten med alpackan och nallen, stranden, revet, bubbelövergången, klistermärken, irisen) och `scener/_sida/index.html` (`bash scener/ny-sida.sh` skriver om sidorna). Discot och ritintrot är egna sessioners scener. Ihopsättningen: `film/satt-ihop.sh` (inte körd än; huvudsessionen gör grovklippet).
+
+| Scen | Sångtid | Bilder | Läge |
+|---|---|---|---|
+| `ritintro` | −4,5–4,1 | kritan ritar ubåten | klar (egen session) |
+| `stranden` | 4,1–28,7 | 01–07 | klar för förhandsvisning |
+| `refrang1` | 28,7–40,4 | 08–10 | klar för förhandsvisning |
+| `vers2` | 40,4–66,7 | 11–16 | klar för förhandsvisning |
+| `refrang2` | 66,7–81,2 | 17–21 | klar för förhandsvisning |
+| `missodet` | 81,2–96,2 | 22–27 | klar för förhandsvisning |
+| `discot` | 96,2–125,5 | 28–36 | klar (egen session) |
+| `sista-refrangen` | 125,5–157,6 | 37–44 | klar för förhandsvisning |
+| `hejda` | 157,6–181,2 | 45–49 + svart | klar för förhandsvisning |
+| `intro/` | – | sångintrot, "Turkosa sången" | kopia av `produktion/youtube/sang-intro/` |
+
+**Öppet:**
+- Grovklippet och slutrenderingen (huvudsessionen).
+- Alpackans uppsträckta armar syns knappt i närbilderna (fönstret skär dem); armar ca 40° är det som syns.
+- Korallbågen (bild 18) och vattenstrålen (26–27) är ritade i kod. Säg till om de ska bli Flow-bilder.
+- Revet visar ytan även när ubåten är "djupt" (refräng 2); det blåare ljuset är svagt.
+- Kritsvepet ut ur discot ligger på 125,3–127,4 (klippet 126,2), så att "Blås en bubbla!" syns; alpackans armar går upp 127,2 i stället för på "till" 126,68.
+- 3-2-1-märkena sitter uppe till höger, nära solen i halvnära strandbilderna.
+- `kant.js` används inte. Figurerna har riggarnas egna kanter, som i 008.
+- `qa-scen` flaggar `intro/index.html` för egen krita. Det är det delade sångintrot, oförändrat.
