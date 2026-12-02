@@ -1,7 +1,7 @@
 // 071 Silversången: refräng 2 (storyboard 06a–06d), sångtid 60,6–75,6. Raketen har lyft från månen (05e, månscenen i scener/kullen/).
-// Skarven från månscenen är ett hårt klipp på slaget (Sanna 2026-12-02: "less crayon transitions"): raketen är redan i farten. 06a: raketen stiger, månen sjunker bort nedanför. 06b: en lov runt månen, raketen och katten i ett stycke (som 008:s volt).
+// Skarven från månscenen är en kritövergång (b, snurra i silver, Sanna 2026-12-02: "smoother transition to next scene"): raketen är redan i farten. 06a: raketen stiger, månen sjunker bort nedanför. 06b: en lov runt månen, raketen och katten i ett stycke (som 008:s volt).
 // 06c: ny vinkel, raketen kommer ut bakom månen och månen skrattar. 06d: katten vinkar i fönstret. Allt räknas ur sångtiden NU.
-const T0 = 63.36, T1 = 75.6;   // 63,36 (60,6 + 5 slag): ringscenen på månen är längre (Sanna 2026-12-02), "glittrar" (63,2) ligger nu i månscenen; 06a är bara starten, 2,56 s
+const T0 = 64.464, T1 = 75.6;   // 64,464 (60,6 + 7 slag): ringscenen på månen är längre (Sanna 2026-12-02), "glittrar" (63,2) ligger nu i månscenen; 06a är bara starten, 1,46 s, efter kritövergången från månen
 window.DURATION = T1 - T0; window.SANG = [T0, T1];
 
 const RS = 1.05, C = [960, -4300], MR = 230;   // rymden högst upp i remsan; månens mitt i 06b–06c

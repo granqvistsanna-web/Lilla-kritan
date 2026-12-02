@@ -1,22 +1,18 @@
 // 071 Silversången 03d: inne i silverraketen på "Tre, två, ett" (Sanna 2026-12-02: "we see inside the rocket the cat and control
-// panel on takeoff, then the fire of engine"). Allt i kod: mellangrå silvervägg, ett runt fönster med den koboltblå himlen, en
-// kontrollpanel med tre lampor och en stor gul knapp. Katten sitter bakom panelen, lamporna tänds och klistermärkena 3 · 2 · 1 slås upp
+// panel on takeoff, then the fire of engine"). Allt i kod: mellangrå silvervägg, en
+// kontrollpanel med tre lampor och en stor gul knapp. Inget fönster (Sanna 2026-12-02: "remove window"). Katten sitter bakom panelen, lamporna tänds och klistermärkena 3 · 2 · 1 slås upp
 // på orden, på "ett" trycker katten på knappen och allt skakar till. Sångtid 22,3–23,8; sedan resan (närbild på motorn).
 const T0 = 22.3, T1 = 23.89, ORD = [22.3, 22.9, 23.5], TRYCK = 23.5;
 window.DURATION = T1 - T0; window.SANG = [T0, T1];
-const VAGG = '#9AA3B1', RING = '#7C8595', PANEL = '#B9C1CD', LAMPA_AV = '#6F7786', GUL = '#FFD23F', HIMMEL = '#86CFF0'   /* ljusblå himmel, som remsans botten (bilddesign 05, Sanna 2026-12-02; förut den gröna väggen) */;
+const VAGG = '#9AA3B1', RING = '#7C8595', PANEL = '#B9C1CD', LAMPA_AV = '#6F7786', GUL = '#FFD23F';
 const KNAPP = [1250, 716],   // knappen står på panelens överkant, så att tassen når den ovanifrån
-      LAMPOR = [[430, 880], [560, 880], [690, 880]], FONSTER = [1520, 330, 165];
+      LAMPOR = [[430, 880], [560, 880], [690, 880]];
 let F, FT;
 
 // väggen: platt mellangrå silver med några ljusare sneda kritdrag (bestämda, samma varje rendering)
 const drag = Array.from({ length: 70 }, (_, i) => { const x = -100 + 2100 * slump(i * 1.3), y = -80 + 1200 * slump(i * 2.9), l = 120 + 220 * slump(i * 4.1);
   return `<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(x + l * 0.87)}" y2="${f1(y - l * 0.5)}" stroke="#AEB6C3" stroke-width="${f1(8 + 8 * slump(i))}" stroke-linecap="round" opacity="0.45"/>`; }).join('');
-const fonsterMoln = (x, y, b) => [0, 1, 2, 3, 4].map(i => { const f = i / 4, r = b * (0.16 + 0.1 * Math.sin(f * Math.PI)); return `<circle cx="${f1(x - b / 2 + f * b)}" cy="${f1(y - r * 0.55)}" r="${f1(r)}"/>`; }).join('') + `<rect x="${f1(x - b * 0.62)}" y="${f1(y - b * 0.1)}" width="${f1(b * 1.24)}" height="${f1(b * 0.17)}" rx="${f1(b * 0.09)}"/>`;
-$('vagg').innerHTML = `<rect x="-200" y="-200" width="2320" height="1480" fill="${VAGG}"/>${drag}
-  <defs><clipPath id="fonsterhal"><circle cx="${FONSTER[0]}" cy="${FONSTER[1]}" r="${FONSTER[2]}"/></clipPath></defs>
-  <g clip-path="url(#fonsterhal)"><rect x="${FONSTER[0] - 200}" y="${FONSTER[1] - 200}" width="400" height="400" fill="${HIMMEL}"/><g fill="#FAF3E0">${fonsterMoln(FONSTER[0] - 40, FONSTER[1] + 60, 220)}${fonsterMoln(FONSTER[0] + 110, FONSTER[1] - 40, 140)}</g></g>
-  <circle cx="${FONSTER[0]}" cy="${FONSTER[1]}" r="${FONSTER[2] + 18}" fill="none" stroke="${RING}" stroke-width="40"/><circle cx="${FONSTER[0]}" cy="${FONSTER[1]}" r="${FONSTER[2] + 36}" fill="none" stroke="#AEB6C3" stroke-width="8"/>`;
+$('vagg').innerHTML = `<rect x="-200" y="-200" width="2320" height="1480" fill="${VAGG}"/>${drag}`;
 
 function panel() {
   const lampor = LAMPOR.map(([x, y], i) => { const k = del(ORD[i], ORD[i] + 0.12, NU), g = 1 + 0.12 * bump(ORD[i], ORD[i] + 0.3, NU);

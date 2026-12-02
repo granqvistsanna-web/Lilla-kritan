@@ -10,7 +10,7 @@
 // fönstret utan lagerbyte mitt i bild: i fönstret byts den mot katten i R.inne (klippt i fönstret) när den är helt inne i cirkeln.
 const DEL = window.DEL || 1;
 // DEL 1: katten ensam på kullen (Sanna 2026-12-02 "remove cats friends from intro scene"), lite större (370 px); hunden och ugglan finns bara i landningen
-const [T0, T1] = { 1: [10.6, 22.3], 2: [41.0, 60.6], 3: [163.0, 173.0], 4: [41.0, 63.36] }[DEL];   // DEL 4 till 63,36: ringscenen lånar refräng 2:s första rad (60,6 + 5 × 0,552)
+const [T0, T1] = { 1: [10.6, 22.3], 2: [41.0, 60.6], 3: [163.0, 173.0], 4: [41.0, 64.464] }[DEL];   // DEL 4 till 64,464: ringscenen lånar refräng 2:s första rad (60,6 + 7 × 0,552); två slag längre närbild på ringen och en kritövergång till refräng 2 (Sanna 2026-12-02: "make scene a bit longer and smoother transition")
 window.DURATION = T1 - T0; window.SANG = [T0, T1];
 
 const KS = DEL === 1 ? 0.52 : 0.46, US = KS * 711 / 760, KH = 711 * KS, GOLV = 905;   // kroppshöjd 711 (katt, hund) och 760 (ugglan) i riggen → alla 327 px
@@ -200,7 +200,7 @@ const SLAPP = 51.5, BOJ_IN = [51.1, 51.5], GLITTER = 52.6, START4 = 60.0;
 const KX_SIT = 1000, YB = GOLV + 2, RR = 30;          // katten sitter vid 1000; filtens mittlinje; rullens radie (världens px)
 const KRATER = [1600, 925];                            // kraterns mitt: asken står på botten, främre kanten ritas framför askens fot
 // ringen (Sanna 2026-12-02 "cat putting ring on tass"): reser sig 60,05, skuttar över koppen till kraterns vänstra kant, böjer sig, tassen når ringens
-// vänsterkant på slaget 61,704 (ringen följer tassen och glider upp till handleden), håller upp tassen, glimt och vicka i takt (05g) till klippet 63,36
+// vänsterkant på slaget 61,704 (ringen följer tassen och glider upp till handleden), håller upp tassen, glimt och vicka i takt (05g) till kritövergången, klippet 64,464
 const RNARA = 62.256, RGLANS = 62.85,   // glimten toppar på "glittrar" (63,2, refräng 2:s första rad)
       RSTA = 60.048, RHOPP = [60.35, 61.152], RKONT = 61.704, RLYFT = [61.75, 62.2], RB = 0.85, RA = 35, RUPP = 45;
 let KX_RING, RING_L0;
@@ -339,7 +339,7 @@ function del4(id) {
     + [[0, -0.72, -0.6], [0.3, 0.68, -0.9]].map(([dd, a, c]) => silverGnista(KRATER[0] + a * 205, KRATER[1] + c * 30, 26 * bump(PEK4 + dd, PEK4 + dd + 0.9, NU), 30 * NU)).join('')   // D2: två gnistor i kraterkanten på "Titta" + silverGnista(ax - 4, ay - 151, 17 * sg, 45 * NU) + '</g>';
   // kameran
   // zoom (071-storyboard 2026-12-02): månen öppnas utzoomad efter kritövergången (42,2), inåkning i varje bild, toppar på saken och "glittrar"
-  const T = zLugn(NU, [41.0, 63.36]);
+  const T = zLugn(NU, [41.0, 64.464]);
   if (id === '05a') K = kamera(1, 960, 540);   // stilla bild: raketen kommer ner i den (D9)
   else if (id === '05a2') K = kamera(1.28, 750, 601);   // klipp på klonken: raketen, katten och filten, katten ca 40 % (bildutsnitt.md)
   else if (id === '05b') { const [z, cx, cy] = utsnitt('halv', { x: (KX_SIT + CUP_X) / 2, golv: GOLV, kropp: KH }, 0.5), p = del(47.6, 52.0, NU); K = kamera(z * zIn(T, SKED_ORD - 0.35, 0.08), cx, cy); }   // en åkning på "sked"

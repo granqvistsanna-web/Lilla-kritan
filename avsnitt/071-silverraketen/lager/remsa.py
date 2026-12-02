@@ -98,24 +98,17 @@ for _ in range(120):                                                   # ljusare
     for k in range(int(L / 6)):
         px, py, r = x0 + math.cos(a) * k * 6, y0 + math.sin(a) * k * 6, rnd.uniform(3, 6)
         d.ellipse([px - r, py - r, px + r, py + r], fill=MARKDRAG + (rnd.randint(40, 80),))
-# teal: starten är Tittuts Flow-platta (skogen-gron.png, två trädrader, vitt golv; Sanna 2026-12-02: "use flow bg, like skogstittut"),
-# väggen omfärgad till mörk teal (bara pixlar som är lika i plattan och i den tomma plattan, så träden behåller sin färg).
-# Golvlinjen (plattans y 1160) läggs på remsans 6232 = världens y 832, där fötterna står. Kullen ovan ritas över.
+# teal: starten är bara ljusblå himmel och vit mark, inga träd (Sanna 2026-12-02: "maybe just white ground and blue bg more clean no trees").
+# Förut Tittuts Flow-platta (skogen-gron.png). Golvlinjen på remsans 6232 = världens y 832, där fötterna står.
 if VAR == 'teal':
-    P = ROT / 'assets/bakgrunder/skogen-gron'
-    pl = np.array(Image.open(P / 'skogen-gron.png').convert('RGB')).astype(float); tom = np.array(Image.open(P / 'skogen-gron-tom.png').convert('RGB')).astype(float)
-    vagg = (np.abs(pl - tom).sum(2) < 18) & (np.arange(pl.shape[0])[:, None] < 1150)
-    med = np.array([89, 198, 88], float); TEAL = np.array(TEAL_VAGG, float)
-    sk = W / pl.shape[1]; ph = round(pl.shape[0] * sk); topp = 6232 - round(1160 * sk)
-    # väggen blir himlen (bilddesign 05): himmelns färg på samma rad i remsan + väggens egna kritdrag (skillnaden mot väggens medelfärg);
-    # träden och golvet behåller sina färger
-    vy = np.clip(topp + np.arange(pl.shape[0]) / sk, 0, H - 1).astype(int)
-    himmel = rad[vy][:, None, :]
-    pl = np.where(vagg[..., None], himmel + (pl - med) * 0.8, pl)
-    plb = np.array(Image.fromarray(pl.clip(0, 255).astype(np.uint8)).resize((W, ph), Image.LANCZOS)).astype(float)
-    g = np.array(bild.convert('RGB')).astype(float); n = min(ph, H - topp)
-    blend = np.clip(np.arange(n) / 200, 0, 1)[:, None, None]   # mjuk skarv mot himlen ovanför
-    g[topp:topp + n] = g[topp:topp + n] * (1 - blend) + plb[:n] * blend
+    GOLV_Y = 6232
+    g = np.array(bild.convert('RGB')).astype(float)
+    vit = np.array([250, 249, 245], float)
+    n = H - GOLV_Y
+    korn = np.random.default_rng(11).normal(0, 4, (n, W, 1))
+    skugga = (1 - 0.05 * np.exp(-np.arange(n) / 26))[:, None, None]   # lite mörkare precis vid kanten, så att marken läses som ett golv
+    g[GOLV_Y:] = vit * skugga + korn
+    g[GOLV_Y - 2:GOLV_Y + 3] = g[GOLV_Y - 2:GOLV_Y + 3] * 0.35 + np.array([214, 222, 232]) * 0.65   # en tunn ljusgrå horisontlinje
     bild = Image.fromarray(g.clip(0, 255).astype(np.uint8))
 bild.convert('RGB').save(UT, quality=90)
 print(UT, W, H)

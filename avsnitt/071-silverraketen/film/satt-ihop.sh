@@ -11,7 +11,7 @@ UT=${1:-film/avsnitt-071-grovklipp.mp4}; BREDD=${2:-1280}; HOJD=$((BREDD*9/16))
 R=../..; KV=$R/verktyg/kritovergang; E=$R/assets/ljud/effekter; PREN=$R/produktion/youtube/prenumerera
 # del:längd[:övergång ut]  (övergången ligger på skarven efter delen)
 DELAR=(intro/intro:8.7 scener/kritan-ritar/kritan-ritar:10.6 scener/kullen/kullen:11.7 scener/cockpit/cockpit:1.6
-  scener/resan/resan:17.1:b-9aa1b0 scener/manen/manen:22.36 scener/refrang2/refrang2:12.24
+  scener/resan/resan:17.1:b-9aa1b0 scener/manen/manen:23.464:b-9aa1b0 scener/refrang2/refrang2:11.136
   scener/stjarndansen/stjarndansen:11.6 scener/discot/discot:32.2 scener/slutet/slutet:43.6
   scener/kullen/landning/landning:10.0 scener/kritiris/kritiris:3.5 $PREN/prenumerera:6.1 scener/outro/outro:9.0)
 for d in "${DELAR[@]}"; do f=${d%%:*}; [ -f $f.mp4 ] || continue   # en del som renderas just nu (ingen moov) ger en film som slutar för tidigt

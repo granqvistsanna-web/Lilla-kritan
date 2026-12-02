@@ -65,7 +65,7 @@ function stjarnring(t, K, mid) {
   if (t < 123.3 || t > RING_UT) return ['', ''];
   const u = sm((t - 123.3) / (GENOM - 123.3)), v = Math.pow(kl((t - GENOM) / (RING_UT - GENOM)), 1.5);
   const cy = t < GENOM ? lerp(-320, mid, u) : lerp(mid, 1950, v), rx = t < GENOM ? lerp(260, 600, u) : lerp(600, 1900, v), ry = 0.3 * rx;
-  const r = t < GENOM ? lerp(55, 100, u) : lerp(100, 210, v), n = 10, W = (x, y) => [K.cx + (x - 960) / K.z, K.cy + (y - 540) / K.z];
+  const r = t < GENOM ? lerp(55, 100, u) : lerp(100, 210, v), n = 8, W = (x, y) => [K.cx + (x - 960) / K.z, K.cy + (y - 540) / K.z];
   const band = (a0, a1) => { const [x0, y0] = W(960 + rx * Math.cos(a0), cy + ry * Math.sin(a0)), [x1, y1] = W(960 + rx * Math.cos(a1), cy + ry * Math.sin(a1));
     return `<path d="M${f1(x0)} ${f1(y0)} A${f1(rx / K.z)} ${f1(ry / K.z)} 0 0 1 ${f1(x1)} ${f1(y1)}" fill="none" stroke="#DDE3EC" stroke-width="${f1(0.28 * r / K.z)}" stroke-linecap="round" opacity="0.35"/>`; };
   let bak = band(Math.PI, 2 * Math.PI), fram = band(0, Math.PI);
@@ -143,16 +143,21 @@ function bild(id, T) {   // T = verkliga sångtiden (NU kan stå still i frysnin
     katt({ ...glad(genom), titt: [10 * del(124.2, 124.5, NU), -9] }, { rikt: 0.4 * del(124.2, 124.5, NU), upp: 0.7 * (1 - genom), armar: [8 + 55 * genom, 8 + 55 * genom] });   // tittar upp mot månen
     [ringB, ringF] = stjarnring(NU, K, 540 + (my - K.cy) * K.z); rok = fartstreck(mx, my, RS, 1 - del(126.5, 127.5, NU), 700) + lagaUr(190, v);
     glans(R, (NU - GENOM + 0.1) / 0.9, NU);   // skimret när raketen går genom ringen
-    regnH = regn(NU, 124.6, 20, 0.75 * del(124.6, 125.3, NU), 1.3, 1.3) + regn(NU, 125.5, 26, 0.85 * puls(125.5, 125.9, 127.2, 127.6, NU), 1.1, 1.6);   // det största glitterregnet: tätt 125,5–127,5 (D5)
+    regnH = regn(NU, 124.6, 12, 0.7 * del(124.6, 125.3, NU), 1.3, 1.3) + regn(NU, 125.5, 12, 0.6 * puls(125.5, 125.9, 127.0, 127.5, NU), 1.1, 1.6);   // glitterregnet 125,5–127,5 (D5), glesare (Sanna 2026-12-02: "a bit less stars"), borta före skarven
   } else if (id === '09c') {   // helbild rymden: månen glider in och ler; på "Här kommer vi" en åkning in (1,4 s, stopp) och katten vinkar
     const RS = 0.6, x = 700, y = YS + 40 - 60 * (NU - 128.0), v = 3;
     stallRaket(R, x, y, v, RS); const [mx, my] = R.tillVarld(RAKET.mitt), vf = R.tillVarld(RAKET.fonster);
+    // mjuk skarv från 09b (Sanna 2026-12-02: "abrupt cut, polish"): första bilden har raketen lika stor och på samma plats som 09b:s sista,
+    // och månen kvar uppe till höger; kameran drar ut till helbilden 127,69–129,0 och månen glider till sin plats bredvid raketen
     const [z0, cx0, cy0] = ram('hel', x + 380, y, H * RS), pk = sm((NU - 130.5) / 1.4);
-    kamera(lerp(z0, 1.9, pk), lerp(cx0, vf[0] + 330, pk), lerp(cy0, vf[1] + 20, pk));
+    const zb = ram('halv', 960, fotB(127.69), H * 0.75)[0], zs = zb * 0.75 / RS, ut = sm((NU - 127.69) / 1.3);
+    const zh = Math.exp(lerp(Math.log(zs), Math.log(z0), ut)), cxh = lerp(mx, cx0, ut), cyh = lerp(my - 40 * zb / zs, cy0, ut);
+    const K = kamera(lerp(zh, 1.9, pk), lerp(cxh, vf[0] + 330, pk), lerp(cyh, vf[1] + 20, pk));
     glans(R, -1, NU); rok = lagaUr(110 - 40 * del(129.5, 131.0, NU), v);
     vinkKatt(kawaii(glad(del(128.8, 129.3, NU)), 0), HAR_C, 132.9);
-    const mk = kl((NU - 128.1) / 1.5), me = 1 - Math.pow(1 - mk, 3), mr = 230 * (0.1 + 0.9 * me), MP = [mx + 700, my - 40];
-    mane = mane0(MP[0] + 240 * (1 - me), MP[1] + 60 * (1 - me) + 6 * Math.sin(NU * 1.2), mr, { rot: -540 * (1 - me) + 6 * Math.sin(NU * 0.9), sken: me * (0.7 + 0.3 * Math.sin(NU * 2.4)), le: 1 + 0.5 * del(129.3, 129.8, NU), blink: bump(129.45, 129.65, NU), titt: [-8, 4] });
+    // månen: från 09b:s plats i bild (1500, 250, radie 150) till sin plats i världen, samma rörelse som kameran
+    const MP = [mx + 700, my - 40], sx = lerp(1500, 960 + (MP[0] - K.cx) * K.z, ut), sy = lerp(250, 540 + (MP[1] - K.cy) * K.z, ut), sr = lerp(150, 230 * K.z, ut);
+    mane = mane0(K.cx + (sx - 960) / K.z, K.cy + (sy - 540) / K.z + 6 * Math.sin(NU * 1.2), sr / K.z, { rot: 6 * Math.sin(NU * 0.9), sken: 0.8 + 0.2 * Math.sin(NU * 2.4) * ut, le: 1 + 0.5 * del(129.3, 129.8, NU), blink: bump(129.45, 129.65, NU), titt: [-8, 4] });
   } else if (id === '09d') {   // samlingen, halvnära: raketen med katten till vänster, märket stort i mitten, bara märken (Sanna 2026-12-02: inga dubbla saker), månen uppe till höger
     const W = ([sx, sy]) => [sx, sy + SAML_CY - 540];
     kamera(zTopp(NU, [[SKED, 0.06], [RING, 0.06], [RAKETORD, 0.06]]), 960, SAML_CY);   // fast utsnitt; märkena ligger i bild och zoomar inte

@@ -16,12 +16,12 @@ const GUNG = y => Math.sin(Math.PI / 2 * Math.cos(Math.PI * y));   // ±1 på sl
 const ease = sm;
 
 // --- platsen ------------------------------------------------------------------------------------------------------------------------
-const HOJD = 460, GOLV = 985, FX = { katt: 350, hund: 960, uggla: 1570 };   // 013: fötterna på 985, tre på rad. Katten, hunden och ugglan är bredare än 013:s djur, så 460 px höga och 610 isär: svansar och armar når aldrig grannen
+const HOJD = 530, GOLV = 985, FX = { katt: 300, hund: 960, uggla: 1620 };   // större djur (Sanna 2026-12-02: "bigger animals"); 530 och 660 isär så att kattens svans aldrig når hundens arm   // 013: fötterna på 985, tre på rad. Katten, hunden och ugglan är bredare än 013:s djur, så 460 px höga och 610 isär: svansar och armar når aldrig grannen
 const SK = { katt: HOJD / 711, hund: HOJD / 717, uggla: HOJD / 760 };   // lika stora: kroppsbilden fötter–hjässa 711 / 717 / 760 px i riggen
 const KULA = [960, 128, 76];         // 013:s kula: liten, överst i mitten
 
 // --- kameran som 013: gruppen i helbild (1,012, en aning in), solot som egen bild med djuret ensamt mitt i bild (lika stort som 013:s) ---
-const HEL = [1.012, 960, 540], SOLOK = [1.45, 960, 670];   // solot 1,45 (013: 1,3 på 574 px höga djur; här 460 px, så djuret blir lika stort i bild)
+const HEL = [1.012, 960, 540], SOLOK = [1.4, 960, 690];   // solot: djuret ca 73 % av bildhöjden (Sanna 2026-12-02: "bigger animals")   // solot 1,45 (013: 1,3 på 574 px höga djur; här 460 px, så djuret blir lika stort i bild)
 // 87,2: matchklippet. Kameran står nära kulan (kulan har månens plats och storlek i bild) och drar ut till helbild på "Nu ska vi dansa!"
 const ZK = 300 / KULA[2], START = [ZK, KULA[0], KULA[1] - (520 - 540) / ZK];
 // Utdragningen 87,35–88,35, en rörelse på 1 s med mjuk start och stopp (granskning-dramatik M11: ingen tom dimma), zoomen och
@@ -29,12 +29,12 @@ const ZK = 300 / KULA[2], START = [ZK, KULA[0], KULA[1] - (520 - 540) / ZK];
 // hundansikte förbi kameran), sedan glider gruppen upp på plats.
 function utdragning() {
   const u = ease((NU - 87.35) / 1.0), z = Math.exp(lerp(Math.log(ZK), Math.log(HEL[0]), u));
-  const tak = 525 - 540 / z + 640 * kl((1.6 - z) / 0.6);   // bildens underkant högst så här långt ner i figurerna
+  const tak = GOLV - HOJD - 540 / z + 640 * kl((1.6 - z) / 0.6);   // bildens underkant högst så här långt ner i figurerna
   return [z, 960, Math.min(lerp(START[2], HEL[2], u), tak)];
 }
 // varv 2 (granskning-dramatik D11): "Snurra runt!" närbild på kulan som snurrar, "Stampa med foten!" lite närmare och lägre, fötterna
 // mot golvet med glitterdamm i stampen (alla tre hela i bild), "Hoppa högt!" och "Vinka till månen!" i helbild (kulan syns)
-const KULNARA = [3.1, 960, 205], STAMP = [1.15, 960, 605];   // underkanten på golvet (y 1074), fötterna nära bildens nederkant
+const KULNARA = [3.1, 960, 205], STAMP = [1.05, 960, 510];   // underkanten på golvet (y 1074), fötterna nära bildens nederkant
 // [från, kamera, vilka syns]: solona varv 1 på raderna; ugglans "Hoppa högt!" (0,7 s) i helbilden i stället för en egen kort bild
 // (granskningen M12), helbilden står kvar över "Vinka till månen!". Discot utan sång: ett solo var på fyra slag (ugglan får sina 2,2 s här),
 // sedan gruppen. Varv 2 som ovan.
@@ -151,7 +151,7 @@ function kula() {
 }
 
 // --- discoljuset som 013 (005:s discoljus): fyra mjuka käglor från kulan och ljusfläckar som glider och byter ton var fjärde slag,
-// allt bakom figurerna. I silver: vita käglor, fläckar i vitt, kallt blått och lite guld. Lugnare än i 013 (Sanna: "less light effects"): käglorna 0,45, fläckarna 0,18.
+// allt bakom figurerna. I silver: vita käglor, fläckar i vitt, kallt blått och lite guld. Käglorna 0,7 och fläckarna 0,26 (013: 0,9 och 0,33; Sanna 2026-12-02 "polish disco room, copy red and pink song", tidigare "less light effects").
 const DL = ['#FFFFFF', '#C9D6FF', '#FFEBC2', '#B4C6FF', '#F2F5FA', '#DCD2FF'];
 const FLACK = [[460, 900, 210, 66, 360, 40, 13, 0], [1250, 980, 240, 76, 420, 36, 16, 2.1], [890, 840, 180, 56, 530, 25, 11, 4.0],
   [350, 420, 98, 98, 220, 120, 14, 1.0], [1560, 360, 90, 90, 240, 140, 12, 3.2], [980, 280, 106, 106, 460, 56, 17, 5.1]];
@@ -163,7 +163,7 @@ function ljus() {
   if (on < 0.01) { $('ljus').innerHTML = ''; return; }
   const flackar = FLACK.map(([X, Y, rx, ry, ax, ay, p, fa], i) => { const v = 2 * Math.PI * k / p + fa; return `<ellipse cx="${f1(X + ax * Math.sin(v))}" cy="${f1(Y + ay * Math.sin(2 * v + 1))}" rx="${rx}" ry="${ry}" fill="${ton(n - 1 + i)}"/>`; }).join('');
   const kaglor = KAGLA.map((a, i) => `<path d="M-16 0L16 0L230 1150L-230 1150Z" fill="url(#kagla)" transform="translate(${f1(kx)} ${f1(ky)}) rotate(${f1(a + 10 * Math.sin(2 * Math.PI * k / 14 + i * 1.7) + 40 * Math.sin(sn * 0.6 + i) * snurr)})"/>`).join('');
-  $('ljus').innerHTML = `<g opacity="${f1(0.18 * on)}" filter="url(#ljusoskarpa)">${flackar}</g><g opacity="${f1(0.45 * on)}" filter="url(#kaglaoskarpa)">${kaglor}</g>`;
+  $('ljus').innerHTML = `<g opacity="${f1(0.26 * on)}" filter="url(#ljusoskarpa)">${flackar}</g><g opacity="${f1(0.7 * on)}" filter="url(#kaglaoskarpa)">${kaglor}</g>`;
 }
 
 // --- stjärnregnet (005, 013): fem små vita stjärnor runt den som dansar, som tänds och släcks en i taget (bara i solona och varv 2). På "Snurra runt!" går ringen ett varv.

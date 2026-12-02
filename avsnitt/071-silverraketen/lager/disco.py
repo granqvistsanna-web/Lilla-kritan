@@ -23,19 +23,25 @@ VIT = np.array([250, 252, 255])
 xx = np.arange(W)[None, :].astype(float); yy = np.arange(VK)[:, None].astype(float)
 # väggen: mellansilver, ljusare mot mitten och upptill, lodräta blänk (breda mjuka ljusa band, smala mörka) som i en metallvägg
 ljus = 0.55 + 0.35 * (1 - ((xx - 960) / 960) ** 2) - 0.12 * (yy / VK)
-blank = 0.22 * np.sin(xx / 61) ** 8 + 0.14 * np.sin(xx / 23 + 1.3) ** 12 - 0.14 * np.sin(xx / 47 + 0.4) ** 16
+blank = 0 * xx   # inga lodräta blänkstrimmor: de såg ut som gardiner (Sanna 2026-12-02: "polish disco room, look at red and pink song and copy but make it silver"); väggen platt som 013:s
 k = np.clip(ljus + blank, 0, 1)[..., None]
 vagg = np.where(k > 0.5, MI + (LJ - MI) * (k - 0.5) * 2, MO + (MI - MO) * k * 2)
 v = np.clip((G[:VK] - 100) / 120, -0.3, 1)[..., None]           # stjärnorna och kornet ur 013
 img[:VK] = np.where(v >= 0, vagg + (VIT - vagg) * v, vagg * (1 + 0.4 * v))
 # golvet: rutor i ljust och mörkare silver ur 013:s rutform, blank glans under kulan
 g = G[VK:]
-mjuk = np.asarray(Image.fromarray(np.clip(G * 6, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(9)), float)[VK:] / 6
-f = np.clip((mjuk - 6) / 16, 0, 1)[..., None]
-golv = MO * 0.92 + (LJ - MO * 0.92) * f + np.clip(g - mjuk, -12, 12)[..., None] * 0.9
+# rena rutor (Sanna 2026-12-02 "polish disco room"): rutigt golv ritat geometriskt i 013:s svaga perspektiv (radgränserna och rutbredden
+# mätta ur disco-rod.png), utan 013:s reflexfläckar; bara ett fint korn ovanpå. Översampling 3× för mjuka kanter.
+RADER = np.array([688, 724, 778, 856, 972, 1150], float)
+ss = 3; yv, xv = np.mgrid[0:(H - VK) * ss, 0:W * ss].astype(float) / ss; yv += VK
+t = (yv - VK) / (H - VK); bredd = 228 + 26 * t
+kol = np.floor((xv - 960) / bredd + 0.5).astype(int); rad = np.searchsorted(RADER, yv, side='right')
+f = ((kol + rad) % 2).astype(float).reshape(H - VK, ss, W, ss).mean((1, 3))[..., None]
+korn = np.random.default_rng(4).normal(0, 3.5, (H - VK, W, 1))
+golv = MO * 1.04 + (LJ - MO * 1.04) * f + korn   # lite mjukare kontrast än förut, som 013
 y = np.arange(VK, H)[:, None].astype(float)
 golv += (34 * np.exp(-((xx - 960) / 300) ** 2) * np.exp(-((y - VK) / 220)))[..., None]
-st = np.clip((g - 45) / 120, 0, 1)[..., None]
+st = 0 * golv[..., :1]
 img[VK:] = golv + (VIT - golv) * st
 # kobolt i de mörkaste hörnen (så att kulan och figurerna står ut), mjukt
 YY = np.arange(H)[:, None].astype(float)

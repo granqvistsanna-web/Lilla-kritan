@@ -22,9 +22,6 @@ const GLITTRAR = 28.0, REGN = 32.3;
 
 // --- världen -----------------------------------------------------------------------------------------------------------------------
 $('himmel').innerHTML = remsaBild();
-// molnbandet framför raketen: några stora moln i bandets höjd som raketen åker igenom (bakom finns bandet i remsan)
-const FRAMMOLN = [];   // inga moln framför raketen (enklare, Sanna 2026-12-02); bandet finns i remsan   // raketen åker mellan dem
-$('frammoln').innerHTML = `<g fill="#FAF3E0">${FRAMMOLN.map(([x, y, b]) => [0, 1, 2, 3, 4].map(i => { const f = i / 4, r = b * (0.16 + 0.10 * Math.sin(f * Math.PI)); return `<circle cx="${f1(x - b / 2 + f * b)}" cy="${f1(y - r * 0.55)}" r="${f1(r)}"/>`; }).join('') + `<rect x="${f1(x - b * .62)}" y="${f1(y - b * .1)}" width="${f1(b * 1.24)}" height="${f1(b * .17)}" rx="${f1(b * .09)}"/>`).join('')}</g>`;
 let F, R;
 
 // rökpuffar: en per slag ur munstycket, de stannar i världen och växer, så att raketen lämnar ett spår
@@ -85,12 +82,14 @@ function fonsterRam(t) { const r = 430, cx = 960, cy = 540 + 6 * Math.sin(t * 9)
     <path d="M${cx - r * 0.62} ${cy - r * 0.55} A${r * 0.85} ${r * 0.85} 0 0 1 ${cx - r * 0.05} ${cy - r * 0.84}" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" opacity="0.35"/>
     ${[[220, 300], [1700, 260], [1760, 820]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="14" fill="#B9C1CD"/>`).join('')}`; }
 const LUTA_V = Number(new URLSearchParams(location.search).get('luta') ?? -9);   // kroppen lutar åt vänster i vinken
-// molnbandet sveper förbi FRAMFÖR raketen i klättringen (Sanna 2026-12-02: "cloud band pass over rocket"), två rader i olika fart,
-// luckor mellan molnen så att katten skymtar, aldrig helt täckt
-const MOLNBAND = [[40, 0, 125], [520, 50, 105], [1010, -10, 130], [1480, 40, 110], [1930, 0, 125], [280, 330, 80], [1250, 360, 85], [1720, 300, 70]];
-function molnband(t) { const u = (t - 28.9) / 1.3; if (u <= 0 || u >= 1) return '';
-  return MOLNBAND.map(([x, dy, r], i) => { const bak = i >= 5, y = lerp(-420, 1500, u * (bak ? 0.85 : 1.1) + (bak ? 0.08 : 0)) + dy;
-    return `<g fill="${bak ? '#F3EAD3' : '#FFFBEF'}"><ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(r * 1.6)}" ry="${f1(r * .8)}"/><circle cx="${f1(x - r * .6)}" cy="${f1(y - r * .35)}" r="${f1(r * .65)}"/><circle cx="${f1(x + r * .55)}" cy="${f1(y - r * .45)}" r="${f1(r * .6)}"/><circle cx="${f1(x)}" cy="${f1(y - r * .6)}" r="${f1(r * .7)}"/></g>`; }).join(''); }
+// tre stora moln med luckor emellan sveper förbi i klättringen (Sanna 2026-12-02: "remove cloud band", "maybe 3 spaced out bigger clouds"):
+// ett till vänster och ett till höger framför raketen, ett i mitten bakom den (katten syns hela tiden). Räknas i bild, läggs i världen genom K.
+const MOLNBAND = [[250, 0, 1.0, 215, 1], [960, 520, 0.8, 190, 0], [1680, 250, 1.1, 230, 1]];   // [x, försprång, fart, storlek, framför]
+function molnband(t, K) { const u = (t - 28.6) / 1.9; if (u <= 0 || u >= 1) return ['', ''];
+  const ut = ['', ''];
+  MOLNBAND.forEach(([x, dy, v, r, fram]) => { const sy = lerp(-380, 1460, u * v) + dy - 260, wx = K.cx + (x - 960) / K.z, wy = K.cy + (sy - 540) / K.z, q = r / K.z;
+    ut[fram] += `<g fill="${fram ? '#FFFBEF' : '#F3EAD3'}"><ellipse cx="${f1(wx)}" cy="${f1(wy)}" rx="${f1(q * 1.6)}" ry="${f1(q * .8)}"/><circle cx="${f1(wx - q * .6)}" cy="${f1(wy - q * .35)}" r="${f1(q * .65)}"/><circle cx="${f1(wx + q * .55)}" cy="${f1(wy - q * .45)}" r="${f1(q * .6)}"/><circle cx="${f1(wx)}" cy="${f1(wy - q * .6)}" r="${f1(q * .7)}"/></g>`; });
+  return ut; }
 window.seek = t => {
   NU = Math.min(T0 + t, T1 - 0.001); const id = ID.findLast(k => k[1] <= NU)[0];
   const [x, y] = [fotX(NU), fotY(NU)], v = lut(NU), [mx, my] = raketMitt(NU);
@@ -119,7 +118,8 @@ window.seek = t => {
   $('mane').innerHTML = m4b + skimmer(NU, mx + 300, my - 190) + (NU > 35.6 ? mane(MANE_P[0] + 240 * (1 - me), MANE_P[1] + 60 * (1 - me) + 6 * Math.sin(NU * 1.2), mr, { rot: mrot, sken: me * (0.7 + 0.3 * Math.sin(NU * 2.4)),  le: 1 + 0.4 * del(36.0, 36.4, NU) + 0.6 * del(36.7, 37.5, NU), blink: mb, titt: pov ? [0, 6] : [-8, 4] }) : '');
   // gnistor runt raketen på "glittrar"
   $('gnistor').innerHTML = [[0, -1.0, -0.62], [0.12, 0.95, -0.4], [0.24, -0.9, 0.35], [0.36, 1.0, 0.45]].map(([d, a, b]) => silverGnista(mx + a * 300 * RS, my + b * 420 * RS, 34 * bump(GLITTRAR + d, GLITTRAR + d + 0.9, NU), 20 * (NU - GLITTRAR))).join('');
-  $('over').innerHTML = molnband(NU) + glitter() + (pov ? fonsterRam(NU) : '');
+  const [mb0, mb1] = molnband(NU, K); $('bakmoln').innerHTML = mb0; $('frammoln').innerHTML = mb1;
+  $('over').innerHTML = glitter() + (pov ? fonsterRam(NU) : '');
   boil(NU); window.kant?.uppdatera();
 };
 const E = 'assets/ljud/effekter/';
