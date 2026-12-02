@@ -15802,9 +15802,10 @@
   "sec": 265,
   "tags": [],
   "note": "needs to be hard g at the end replace",
-  "fixed": false,
+  "fixed": true,
   "at": 1796059630607,
-  "render": "2026-11-30 18:01 (katten landar uppe till vänster, grisen dansar tidigare)"
+  "render": "2026-11-30 18:01 (katten landar uppe till vänster, grisen dansar tidigare)",
+  "fixedAt": 1796216387899
  },
  "kzdnbm2x5omx3jja8l": {
   "ep": "ABC-g3",
