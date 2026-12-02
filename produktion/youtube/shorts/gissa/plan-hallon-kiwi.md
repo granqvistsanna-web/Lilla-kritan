@@ -2,7 +2,7 @@
 
 Förberett 2026-12-02. Fyra nya filmer i temat **Frukt och grönsaker**, med hallon, kiwi, morot och gurka som Sanna valde. Broccoli, majs, paprika och päron ingår inte. Ananas finns redan.
 
-**Status:** bilderna har visats i chatten och fyra fungerande ritförhandsvisningar är byggda. Hallon, kiwi och gurka är genererade med det inbyggda bildverktyget; moroten återanvänder `morot-staende-1.png`. Originalen och de exakta genereringsprompterna finns i `frukt-och-gronsaker/bilder/nya-2026-12-02/`. Stillbilder är renderade. De åtta nya Malin-replikerna saknas; inga slutliga videofiler är renderade. Förhandsvisningarna läser saknade repliker med webbläsarens talsyntes.
+**Status:** bilderna har visats i chatten och fyra fungerande ritförhandsvisningar är byggda. Hallon, kiwi och gurka är genererade med det inbyggda bildverktyget; moroten återanvänder `morot-staende-1.png`. Originalen och de exakta genereringsprompterna finns i `frukt-och-gronsaker/bilder/nya-2026-12-02/`. Stillbilder är renderade. Replikerna spelades in 2026-12-02 (Malin, Eleven v4 via API, alla åtta i en tagning, delad i pauserna och kontrollerad med whisper; original i `produktion/ljud-original/roster/gissa-teckningen/frukt-och-gronsaker/`). Filmerna är renderade liggande (`<ord>-liggande.mp4`), som resten av temat. YouTube-texterna står i `youtube-text.md`.
 
 ## Gemensamt
 

@@ -72,6 +72,10 @@ Filmerna ligger i `frukt-och-gronsaker/<ord>/<ord>-liggande.mp4` (1920×1080, li
 | broccoli | 🥦 | `Kritan ritar en stam och ett grönt moln … vad blir det? Gissa i pausen, och se det lilla trädet hoppa iväg!` | `The crayon draws a trunk and a green cloud … what can it be? Guess in the pause, and watch the little tree hop away!` |
 | majs | 🌽 | `Kritan ritar två gröna blad och något gult emellan … vad blir det? Gissa i pausen, och se den gula hoppa iväg!` | `The crayon draws two green leaves and something yellow in between … what can it be? Guess in the pause, and watch it hop away!` |
 | ananas | 🍍 | `Kritan ritar en gul oval med bruna rutor … vad blir det? Gissa i pausen, och se den hoppa iväg!` | `The crayon draws a yellow oval with brown squares … what can it be? Guess in the pause, and watch it hop away!` |
+| hallon | — | `Kritan ritar två små röda rundningar … vad blir det? Gissa i pausen, och se det lilla bäret skutta iväg!` | `The crayon draws two little red bumps … what can it be? Guess in the pause, and watch the little berry hop away!` |
+| kiwi | 🥝 | `Kritan ritar en brun oval och fyller den grön … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a brown oval and fills it green … what can it be? Guess in the pause, and watch it hop away!` |
+| morot | 🥕 | `Kritan ritar en lång orange spets … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a long orange point … what can it be? Guess in the pause, and watch it hop away!` |
+| gurka | 🥒 | `Kritan ritar en lång grön form … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a long green shape … what can it be? Guess in the pause, and watch it hop away!` |
 
 ## Uppladdade
 
