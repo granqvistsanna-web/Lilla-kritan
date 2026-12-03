@@ -51,4 +51,4 @@ function b16(S) {
 kor({ fran: 40.4, till: 66.7, over: S => S > 62.2 ? tre21(S, TRE16) : '',   // står kvar in i refrang2 och poppar på blubbarna där
   bilder: [[40.4, b11], [46.0, b12], [50.1, b13], [54.5, b14], [58.3, b15], [62.2, b16]],
   ljud: [ef(40.4, 'sus/sus-1', 0.5, { langd: 26.3, loop: true, fadeIn: 0, fade: 0.05 }), ef(47.94, 'pling/pling-3', 0.8), ef(55.76, 'pling/pling-4', 0.8), ef(57.2, 'blubb/blubb-2', 0.35), ef(58.04, 'blubb/blubb-3', 0.35),
-    ef(61.5, 'lamm-ah/lamm-ah-1', 0.6), ...TRE16.map((t, i) => ef(t - 0.03, 'klistra/klistra-' + (1 + i % 2), 0.45))] });
+    ef(61.5, 'lamm-ah/lamm-ah-1', 0.6)] });   // klistra-ljuden till 3-2-1-märkena borta med märkena (2026-12-03 kväll)

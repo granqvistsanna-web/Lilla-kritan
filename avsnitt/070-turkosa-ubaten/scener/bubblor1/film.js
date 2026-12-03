@@ -80,11 +80,14 @@ function b11(S) {
 }
 // 12a (drama 2 #2): närbild på hjärnkorallen på "En fisk": fisken hoppar fram stor i bild (ca 40 % av höjden), blinkar, ler och får en glimt.
 // Kameran följer hoppet lite. Efter 1 s klipp till helbilden (12) för "Fisken är turkos, turkos!".
-const NARA1 = 36.95;
+// Närbilden hålls längre (Sanna 2026-12-03 kväll, 0:48: "close up on fish still"): kameran följer fisken mjukt ut ur hoppet och upp över tornet
+// till 37,9, sedan klipp till helbilden när den simmar ner förbi stjärten. Inget jubel (jippi) på "fisk" eller efter korallen ("remove yay").
+const NARA1 = 37.9;
 function b12a(S) {
   const g = del(36.35, NARA1, S);
   resa(S, { u: U(S), z: 2.6, pan: PAN1(S), fart: STOPP(S), alma: ALMA(S, [[0, 'forvanad'], [36.2, 'jatteglad']]), nalle: NALLE(S) });
-  kam(2.6, gom(S) - 30 - 110 * g, MY - 330 - 90 * g); gomstalle(S, { b: S > 36.18 && S < 36.3 ? .1 : undefined });
+  const l = fiskLage(S - 0.15) || [gom(S), MY - 400], f = del(36.6, 37.4, S), z = mix(2.6, 2.2, f);
+  kam(z, mix(gom(S) - 30 - 110 * g, l[0], f), mix(MY - 330 - 90 * g, l[1] + 40, f)); gomstalle(S, { b: S > 36.18 && S < 36.3 ? .1 : undefined });
   ra(R(), 'glitter', glans(S, FISK_T, gom(FISK_T) - 20, MY - 400, 170, 130, 9) + (() => { const l = fiskLage(FISK_T + 0.35); return l ? glans(S, FISK_T + 0.3, l[0], l[1], 110, 85, 6, 0.8) : ''; })());
 }
 // 12: helbild. "fisk" 36,1: fisken hoppar fram bakom korallen, apan jublar; "turkos" ×2: glitter och ett litet glatt hopp per ord.
@@ -151,19 +154,22 @@ function b14a(S) {
 }
 // 14: halvnära. "korall" 47,29: sjögräset böjs isär och korallen sträcker på sig, apan jublar; "turkos" ×2: glitter och korallen svajar;
 // apan jublar mot barnet efter andra "turkos".
+// Efter jublet åker ubåten iväg åt höger och ut ur bilden före klippet till stupet (Sanna 2026-12-03 kväll, 1:04: "can boat travel to end of clipp?"),
+// kameran står kvar. I stupet (15) står den sedan vid kanten.
+const ivag = S => ease(del(51.65, HALL + 0.02, S)) ** 1.4;
 function b14(S) {
-  const u = B.U(S), x = B.gom(S), j = del(51.35, 51.7, S), [tx, ty] = blickMot(S, [x, KY - 220], u);
+  const u0 = B.U(S), iv = ivag(S), u = { ...u0, x: u0.x + 1250 * iv, y: u0.y + 30 * iv, rot: u0.rot + 3 * bula(S, 51.65, HALL - 51.65) }, x = B.gom(S), j = del(51.35, 51.7, S), [tx, ty] = blickMot(S, [x, KY - 220], u);
   const titt = S < 51.35 ? [14 * tx, 12 * ty] : [0, 0];   // tittar på korallen, sedan rakt fram mot barnet
-  resa(S, { u, glest: B.glest(330), z: 1.3, pan: B.pan(S), fart: B.stopp(S), alma: { f: { ...mim(FON, S, [[0, 'forvanad'], [47.4, 'kawaii'], [48.2, 'jatteglad'], [49.85, 'fnissig'], [50.9, 'glad'], [51.3, 'jatteglad']]), titt }, p: { upp: .3 * (1 - j), armar: [65 * j, 65 * j], strack: .03 * j, oron: [-6 * j, -6 * j] } },
+  resa(S, { u, glest: B.glest(330), z: 1.3, pan: B.pan(S), fart: Math.max(B.stopp(S), iv), alma: { f: { ...mim(FON, S, [[0, 'forvanad'], [47.4, 'kawaii'], [48.2, 'jatteglad'], [49.85, 'fnissig'], [50.9, 'glad'], [51.3, 'jatteglad']]), titt }, p: { upp: .3 * (1 - j), armar: [65 * j, 65 * j], strack: .03 * j, oron: [-6 * j, -6 * j] } },
     nalle: leo(S, S < 51.55 ? blickMot(S - .2, [x, KY - 220], u) : [0, 0], [], [KOR_T, ...KOR_G]) });
-  kam(1.45, (fonsterMitt(u)[0] + x) / 2, 640); korallTuva(S);
+  kam(1.45, (fonsterMitt(u0)[0] + x) / 2, 640); korallTuva(S);
   ra(R(), 'glitter', glans(S, KOR_T, x, KY - 190, 190, 190, 9) + KOR_G.map(t0 => glans(S, t0, x, KY - 200, 150, 170, 8, 1.1)).join('') + VAXER.map(([dx, t0, h]) => glans(S, t0 + .1, x + dx, KY - h * .55, h * .6, h * .6, 6)).join(''));
 }
 const HALL = 52.38, TRE_B = [53.84, 54.45, 55.13], POPP_B = [55.25, 55.35, 55.45];
 // 15 (drama 2 #5): "Håll i er!" vid stupets kant. Helbild på stupet (lager/stup/stupet.jpg, samma läge som refrang2 bild 15 börjar i):
 // ubåten har stannat precis vid kanten med nosen ut över det mörka, apan och leoparden tittar ner med o-mun. Kameran glider sakta ner mot
 // mörkret och upp igen under "Håll i er! Tre, två"; på "ett" tippar nosen ner. (Förut en närbild på apan i öppet vatten.)
-const KANT_U = { x: 880, y: 650, k: UR.k };   // samma som refrang2:s u15 vid start
+const KANT_U = { x: 880, y: 595, k: UR.k };   // samma som refrang2:s u15 vid start; y 595 (förut 650): skrovet sjönk ner i sanden, QA 2026-12-03
 const kantKam = S => stupKam(1.2, 1060, 820 + 200 * bula(S, 52.9, 2.15));
 function b15(S) {
   const h = del(HALL + 0.05, HALL + 0.55, S), ner = del(55.1, 55.55, S), o = del(52.6, 53.0, S) * (1 - del(55.0, 55.3, S)), g = 8 * Math.sin(S * 1.4);
@@ -179,6 +185,6 @@ kor({ fran: 30.4, till: 55.6, over: S => S > TRE_B[0] - 0.3 ? tre21(S, TRE_B, 13
   // platsljudet tystnar i de tysta takterna (HALLA) och kommer tillbaka på ordet (drama 2 #7)
   ljud: [ef(30.4, 'sus/sus-1', 0.5, { langd: 4.95, loop: true, fadeIn: 0, fade: 0.25 }), ef(35.92, 'sus/sus-1', 0.5, { langd: 10.68, loop: true, fadeIn: 0.03, fade: 0.25 }), ef(47.04, 'sus/sus-1', 0.5, { langd: 8.56, loop: true, fadeIn: 0.03, fade: 0.05 }),
     ef(30.75, 'blubb/blubb-2', 0.35), ef(33.36, 'blubb/blubb-1', 0.3), ef(41.11, 'blubb/blubb-3', 0.35),
-    ef(FISK_T, 'plopp/plopp-1', 0.8), ef(FISK_G[0], 'pling/pling-3', 0.8), ef(FISK_G[1], 'pling/pling-1', 0.6), ef(36.45, 'jippi/jippi-4', 0.5),
-    ef(44.5, 'blubb/blubb-4', 0.3), ef(KOR_T, 'plopp/plopp-1', 0.8), ef(KOR_G[0], 'pling/pling-4', 0.8), ef(KOR_G[1], 'pling/pling-2', 0.6), ef(51.4, 'jippi/jippi-4', 0.5),
+    ef(FISK_T, 'plopp/plopp-1', 0.8), ef(FISK_G[0], 'pling/pling-3', 0.8), ef(FISK_G[1], 'pling/pling-1', 0.6), 
+    ef(44.5, 'blubb/blubb-4', 0.3), ef(KOR_T, 'plopp/plopp-1', 0.8), ef(KOR_G[0], 'pling/pling-4', 0.8), ef(KOR_G[1], 'pling/pling-2', 0.6), 
     ef(HALL + 0.1, 'propeller/propeller-2', 0.3, { langd: 3.1, fadeIn: 0.4, fade: 0.4 })] });

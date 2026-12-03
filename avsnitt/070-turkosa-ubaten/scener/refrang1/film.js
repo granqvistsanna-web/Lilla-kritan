@@ -48,7 +48,8 @@ function b08(S) {
   ra(R(), 'blubb', BLUBB.map((t0, i) => puff(S, t0 - 0.1, fx - 20 + 30 * hash(i + 2), fy + 95, 3, 15, { liv: 0.9, upp: 230, sv: -90, sprid: 3 })).join(''));
 }
 // 08b: resbilden, utsnitt B. "Ner i havet, ner i havet": ett steg djupare per ord (kameran följer, revet stiger), nosen nickar.
-const u8 = S => { const u = resaLage(S); return { ...u, y: u.y + 25 * steg(S, NER2), rot: u.rot + 4 * nick(S, NER2) }; };
+// Lugnare (Sanna 2026-12-03 kväll, 0:38: "less shaky bounce"): ett jämnt glid nedåt under raden och bara en liten mjuk nick per ord (förut 4 tvära steg à 25 px och 4° nick).
+const u8 = S => { const u = resaLage(S); return { ...u, y: u.y + 60 * del(NER2[0] - 0.2, NER2[3] + 0.5, S) + 6 * steg(S, NER2, 0.5), rot: u.rot + 1.5 * nick(S, NER2) }; };
 function b08b(S) {
   resa(S, { u: u8(S), alma: ALMA(S, [[0, 'jatteglad'], [26.0, 'glad'], [26.7, 'jatteglad']]), nalle: NALLE(S) });
 }
@@ -57,14 +58,14 @@ function b08b(S) {
 // (från vänster, nosen åt höger som ubåten) och lägger sig framför och ovanför den, där det simmar med (foljStim) in i bubblor1.
 // Första "turkos" 28,88: glitter runt ubåten; andra "turkos" 29,64: glitter igen, apan tittar upp på fiskarna.
 // Hjärnkorallen (bubblor1:s gömställe) glider in från höger redan här: samma upptackt() som bubblor1, så att den står på samma ställe i klippet.
-const GOM0 = upptackt({ fran: 30.4, in: [31.2, 33.0], ut: [40.3, 41.0], vid: [34, 1330], narma: [31.4, 33.4], nos: [31.6, 32.8], lyft: 36.1 }).gom(30.4);
+const GOM_A = upptackt({ fran: 30.4, in: [31.2, 33.0], ut: [40.3, 41.0], vid: [34, 1330], narma: [31.4, 33.4], nos: [31.6, 32.8], lyft: 36.1 });   // gom() räknas när scenen spelas (MX i kit.js)
 function b09(S) {
   const u0 = resaLage(S), zk = del(B9, 30.4, S), u = { ...u0, y: mix(u0.y + 90, u0.y, zk) };
   kam(mix(1, 1.15, zk), mix(960, 1010, zk), mix(540, 560, zk)); revLangBak(S, panS(S));
   foljStim(S, u, -950 * (1 - ease(del(B9 - 0.2, TURK[1] + 0.5, S))), 60 * (1 - ease(del(B9, TURK[1], S))));   // lugnare in (Sanna 3/12 15:57: "slower fishes"): kortare väg på 2,5 s
   ubat(F(), u.x, u.y, u.k, { rot: u.rot, under: true, prop: 360 * S, surr: 1,
     alma: ALMA(S, [[0, 'glad'], [TURK[0] - 0.1, 'jatteglad'], [TURK[1] - 0.15, { ...L[FON].param('jatteglad'), titt: [8, -10] }]], { rikt: .2 }), nalle: NALLE(S, { titt: [.5, -.6] }) });
-  korall(F(), S, 'hjarnkorall', GOM0 + panS(30.4) - panS(S), 1000, 1.0, 9, false, 0);
+  korall(F(), S, 'hjarnkorall', GOM_A.gom(30.4) + panS(30.4) - panS(S), 1000, 1.0, 9, false, 0);
   revLangFram(S, panS(S)); ra(R(), 'glitter', TURK.map(t0 => glans(S, t0, u.x + 10, u.y, 340, 250, 10, 1.1)).join(''));
 }
 kor({ fran: 18.85, till: 30.4,

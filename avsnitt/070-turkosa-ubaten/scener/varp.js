@@ -96,7 +96,11 @@ const V54 = {};
     const inne = V5.filter(p => p[0] > F5 + 0.01 && p[0] < T5 - 0.01 && p[1] >= f4 - 1e-6 && p[1] <= t4 + 1e-6);
     const forst = inne[0] ?? [T5, t4], sist = inne[inne.length - 1] ?? [F5, f4];
     const a4 = Math.min(f4, forst[1] - (forst[0] - F5)), b4 = Math.max(t4, sist[1] + (T5 - sist[0]));
-    V54[k] = [[F5, F5 === lin(V5, f4, 1, 0) || k === 'stranden' ? lin(V5, F5) : a4], ...inne, [T5, T5 === lin(V5, t4, 1, 0) ? t4 : b4]]; } }
+    // Hårda klipp (Sanna 2026-12-03 kväll, 0:43: "a jagged cut here"): när v6 har längre tid mellan två scener än v4 gick båda scenerna förbi
+    // gränsen med lutning 1, så att scenen efter började upp till 0,68 s före där scenen före slutade (revet, fiskarna och ubåten hoppade tillbaka).
+    // Nu möts båda i v4-gränsen och mellanrummet sträcks ut på var sida. Inte vid discot (kritsvepen täcker klippen där, satt-ihop.sh UT_IN).
+    const SVEP = ['discot'], pinS = !SVEP.includes(k) && !SVEP.includes(namn.find(m => VARP[m].at(-1)[0] === f4)), pinT = !SVEP.includes(k) && !SVEP.includes(nasta);
+    V54[k] = [[F5, F5 === lin(V5, f4, 1, 0) || k === 'stranden' ? lin(V5, F5) : pinS ? f4 : a4], ...inne, [T5, T5 === lin(V5, t4, 1, 0) || pinT ? t4 : b4]]; } }
 const tid54 = (k, t5) => lin(V54[k], t5);        // v5 → v4 i scenen k
 const tid45 = (k, t4) => lin(V54[k], t4, 1, 0);  // v4 → v5 i scenen k
 if (typeof window !== 'undefined') window.V54 = V54;

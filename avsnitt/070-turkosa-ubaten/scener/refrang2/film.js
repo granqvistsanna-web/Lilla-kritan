@@ -10,27 +10,29 @@ const UX = 640;   // ubåten till vänster i helbilden, så att bågen syns fram
 const ubHel = (S, o = {}) => ({ ...resaLage(S, o), x: UX });
 const ubRita = (S, u, o = {}) => ubat(F(), u.x, u.y, u.k, { rot: u.rot, under: true, prop: 360 * S, surr: 1, nalle: NALLE(S), ...o });
 
-// 15: STUPET (Sanna 2026-12-03, andra omgången; Flow-plattan lager/stup/stupet.jpg). Ubåten åker över revets hylla, ut över kanten och
-// sjunker längs klippväggen ner i det mörka djupet: ett steg per "ner" och "djupt", nosen ner, kameran följer ner. Apan och nallen tittar ner
-// på "djupt". Efter det är allt djupare: korallbågen (16) står på en botten långt nere (DJUP 0,6).
+// 15: STUPET och DJUPHÅLAN (Sanna 2026-12-03 kväll: "build a bigger 2d bg with a big dip that ubåt can travel through", vänster till höger).
+// Den breda plattan (stupPlatta(true) i kit.js): revets hylla till vänster, en stor håla med sandbotten och en klippvägg till höger.
+// Ubåten glider ut över kanten, dyker ner i hålan på "ner" ×2, åker längs botten på "djupt" ×3 och börjar stiga mot andra sidan när
+// klippet kommer. Kameran drar sig bakåt från kanten (1,2 → 0,65) så att hela hålan syns, och följer sedan mjukt.
 const LYKT_T = 53.0;   // lyktan tänds (klick)
-const S15 = 52.1, ALLA15 = [...NER, ...DJ3], [KX] = STUP_KANT;
-// Mjuk åkning (Sanna 3/12 15:57, 1:13: "better flow of ubåt"): ut över kanten i en båge och sedan en jämn glidning nedåt, med bara ett litet
-// extra dopp per ord (förut 400 px-steg på 0,3 s, som ryckte). Samma djup som förut när "djupt" ×3 är slut.
-// Start där bubblor1 bild 15 lämnar den: stilla vid kanten (880, 650), nosen ut över det mörka (drama 2 #5).
-const u15 = S => { const g = ease(del(S15, NER[1] + 0.4, S)), n = ease(del(NER[1] - 0.2, DJ3[2] + 0.6, S)), y = 650 + 30 * g + 1500 * n + 22 * dopp(S, ALLA15.slice(1)) + 70 * Math.max(0, S - NER[1]);
-  return { x: mix(880, KX + 420, g) + 70 * del(NER[1], DJ3[2] + 0.8, S), y: y + 8 * Math.sin(t4(S) * 1.1), k: UR.k, rot: -2 + 10 * g * (1 - .5 * del(DJ3[2], DJ3[2] + .6, S)) + 6 * dopp(S, ALLA15) + 1.2 * Math.sin(t4(S) * 1.1 + 1) }; };
+const S15 = 52.1, ALLA15 = [...NER, ...DJ3];
+// Ubåtens bana [S, x, y], mjuk kurva (Hermite) genom punkterna. Start där bubblor1 bild 15 lämnar den: stilla vid kanten (880, 595; förut 650, skrovet sjönk ner i sanden).
+const BANA15 = [[S15, 880, 595], [53.0, 1330, 780], [NER[1], 1620, 1300], [DJ3[0], 1960, 2330], [DJ3[1], 2250, 2560], [DJ3[2], 2700, 2560], [56.5, 3250, 2420]];   // in bakom högra klippväggen före klippet (1:09)
+const u15 = S => { const x = kurva(BANA15, S, 1), y = kurva(BANA15, S, 2), vx = kurva(BANA15, S + .05, 1) - kurva(BANA15, S - .05, 1), vy = kurva(BANA15, S + .05, 2) - kurva(BANA15, S - .05, 2);
+  const lut = Math.max(-10, Math.min(16, .35 * Math.atan2(vy, Math.max(1, vx)) * 180 / Math.PI));   // nosen följer banan, lugnt
+  return { x, y: y + 22 * dopp(S, ALLA15.slice(1)) + 8 * Math.sin(t4(S) * 1.1), k: UR.k, rot: -2 + lut + 4 * dopp(S, ALLA15) + 1.2 * Math.sin(t4(S) * 1.1 + 1) }; };
 function b15(S) {
-  const u = u15(S), ned = steg(S, DJ3) / 3, k = del(S15, 56.5, S);
-  // kameran går före ner (drama 2 #11): den följer ubåtens läge 0,25 s fram i tiden, så att mörkret kommer in i bild först
-  const ka = del(S15, S15 + 1.0, S); stupKam(mix(1.2, 1.4, k), mix(1060, u.x - 140, del(S15, NER[1] + .3, S)), mix(820, u15(S + 0.25).y + 10, ka));
+  const u = u15(S), ned = steg(S, DJ3) / 3, z = mix(1.2, 0.65, ease(del(52.6, 53.9, S))), f = ease(del(S15, 53.2, S));
+  // kameran går lite före (drama 2 #11): den följer ubåtens läge 0,3 s fram i tiden
+  const uf = u15(S + 0.3); stupKam(z, mix(1060, uf.x + 120, f), mix(820, uf.y + 60, f), DIP_W);
   // lyktan tänds när ubåten glider ut över kanten (drama 2 #4), ljusnätet på skrovet tonar bort
-  LYKTA = del(LYKT_T, LYKT_T + 0.3, S); DJUP_NU = .45 * del(S15 + .3, LYKT_T + .4, S);
-  stupPlatta();
+  LYKTA = del(LYKT_T, LYKT_T + 0.3, S) * (1 - del(56.05, 56.3, S));   // släcks när nosen går in bakom klippan DJUP_NU = .45 * del(S15 + .3, LYKT_T + .4, S);
+  stupPlatta(true); stupBotten(S);
   ubat(F(), u.x, u.y, u.k, { rot: u.rot, under: true, prop: 360 * S, surr: 1,
     alma: { f: { ...mim(FON, S, [[0, 'glad'], [NER[0] - 0.1, 'ivrig'], [DJ3[0] - 0.1, 'forvanad'], [DJ3[2] + 0.2, 'jatteglad']]), titt: [4, 10 * ned] } }, nalle: NALLE(S, { titt: [.2, .5 * ned] }) });
+  stupVagg(F());   // klippväggarna framför ubåten och sanden
   ra(R(), 'blubb', ALLA15.slice(1).map(t0 => { const [px, py] = ubSak(u15(t0), UF.peri); return puff(S, t0, px, py - 10, 3, 14, { liv: 1.0, upp: 260, sv: -40, sprid: 6 }); }).join(''));
-  ra(O(), 'fartbubblor', fartbubblor(S, 1.4, .4));
+  ra(O(), 'fartbubblor', fartbubblor(S, z, .4));
 }
 
 // 16: helbild. Överraskning 2: ubåten glider genom den stora korallbågen på andra "ner i havet". Bågen ses snett, som en ring:
@@ -42,50 +44,43 @@ const bageStil = (d, farg = '#FF7F8A') => `<path d="${d}" fill="none" stroke="#f
     <path d="${d}" fill="none" stroke="#E2566A" stroke-width="14" stroke-linecap="round" stroke-dasharray="1 70" transform="translate(16 18)"/>`;
 const bageBak = x => `<g filter="url(#vaxi)" opacity=".92"><g filter="url(#dis-rev)">${bageStil(`M${f1(x - 130)} 950 C${f1(x - 165)} 600 ${f1(x - 110)} 290 ${f1(x)} 262`, '#E86A78')}</g></g>`;
 const bageFram = x => `<g filter="url(#vaxi)">${bageStil(`M${f1(x)} 262 C${f1(x + 110)} 290 ${f1(x + 175)} 640 ${f1(x + 145)} 1035`)}</g>`;
-// 16 (Sanna 3/12 15:57, 1:14: "boat can go in tunnel and come out other side"): en tunnel av sten och korall (Flow, lager/tunnel/, i stället för
-// korallbågen) står på sanden och glider med revet. Ubåten (lite mindre, helbild) åker in i vänstra mynningen, är dold bakom stenen och kommer ut
-// ur den högra på BAGE_GENOM (glitter). Två lager: hela tunneln bakom ubåten och en kopia utan mynningarna framför, så att ubåten syns i
-// mynningarna och är gömd mellan dem. "blubb" ×3 ur periskopet innan den åker in.
-const TS = 1.16, TB = 1376, TH = 768, TMUN = [[275, 515], [1130, 515]], TFOT = 650, TY = 1012;   // tunnelns skala, bildens mått, mynningarnas mitt och foten (bildens px)
+// 16 (Sanna 3/12 15:57, 1:14: "boat can go in tunnel and come out other side"): en tunnel av sten och korall (Flow, lager/tunnel/) står på
+// sanden och glider med revet. I 2D från sidan (Sanna 2026-12-03 kväll: "no shrinking down and fading in, more going through, make it bigger …
+// more 2d"): tunneln är större (TS 1,4, hela tunneln i bild) och ubåten har samma storlek hela vägen. Den kör in i vänstra mynningen, är gömd
+// bakom stenen mellan mynningarna och kör ut ur den högra på andra "ner" (UT16, glitter). Stenen mellan mynningarna (tunnel-fram, med hål där
+// mynningarna är, klippt till x 168–1238) ritas framför ubåten; i mynningarna syns den mot mörkret, lite mörkare, med lyktan tänd. "blubb" ×3 ur periskopet innan.
+const TS = 1.4, TB = 1376, TH = 768, TMUN = [[288, 512], [1123, 512]], TFOT = 650, TY = 1012, MITT = [0, 1238];   // från 0: tunnelns vänstra sida också framför, så att tornet inte ligger över kanten när ubåten kör in (Sanna 2026-12-03 kväll, 1:12: "tiny overlap of edge"; förut 168)   // skala, bildens mått, mynningarnas mitt, foten, från vänstra mynningens ytterkant till högras (bildens px, uppmätt ur alfa): mynningarnas hål visar ubåten, stenen emellan täcker den
 const tunnelX = S => stod(960, S);   // tunnelns mitt i bild, glider med sanden
-const munX = (S, i) => tunnelX(S) + (TMUN[i][0] - TB / 2) * TS, MUN_Y = TY - (TFOT - TMUN[0][1]) * TS;
+const tvx = (S, px) => tunnelX(S) + (px - TB / 2) * TS;   // bildens x → världens x
+const munX = (S, i) => tvx(S, TMUN[i][0]), MUN_Y = TY - (TFOT - TMUN[0][1]) * TS;
 const tunnelBild = (S, del_) => `<image href="${LAG}tunnel/tunnel-${del_}.png" width="${TB}" height="${TH}" transform="translate(${f1(tunnelX(S) - TB / 2 * TS)} ${f1(TY - TFOT * TS)}) scale(${TS})"/>`;
-const UK16 = 0.5;
+const tunnelMitt = S => `<clipPath id="tmitt"><rect x="${f1(tvx(S, MITT[0]))}" y="0" width="${f1((MITT[1] - MITT[0]) * TS)}" height="1100"/></clipPath><g clip-path="url(#tmitt)">${tunnelBild(S, 'fram')}</g>`;
+const UK16 = 0.44, UY16 = TY - (TFOT - 511) * TS;   // ubåten 286 px hög, mitt i mynningen (mynningen 390–632 i bilden = 339 px)
 // korallerna framför tas bort där tunneln står under hela bilden (världens x i främre lagret, parallax 1,3)
-const TGLEST = () => { const v = [56.5, 60.0].flatMap(S => [tunnelX(S) - 880 + 1.3 * panS(S), tunnelX(S) + 880 + 1.3 * panS(S)]); return { fram: [Math.min(...v), Math.max(...v)] }; };
-// Mynningarna vetter mot kameran, så ubåten åker inte in från sidan (då gick den genom stenväggen: Sanna 3/12 "some overlap of enter and exit cave").
-// In: den simmar fram till vänstra mynningen och åker sedan in i den, bort från oss (blir mindre och tonas in i mörkret). Så länge den är större
-// än mynningen ritas den framför tunneln; när den är mindre ritas den bakom stenkanten (bara mynningen syns). Ut: samma baklänges ur högra mynningen.
-// Bättre in och ut (Sanna 2026-12-03, "improve animation going in tunnel"): djupled i stället för att stå still och krympa. Ubåten kommer nära och
-// lågt (framför tunneln, större), glider sedan uppåt och inåt mot mynningens mitt medan den krymper, nosen lite ner mot öppningen; stenkanten
-// täcker den så fort den ryms i mynningen (K_MUN), och den mörknar in i skuggan (brightness) i stället för att bli genomskinlig. Lyktan lyser in i
-// tunneln och slocknar i mörkret, och ett litet bubbelspår blir kvar i mynningen. Ut: samma baklänges ur högra mynningen, mot oss och ner.
-const K_MUN = 0.33, K_IN = 0.17, NARA = 85;   // NARA: hur mycket lägre (närmare) ubåten åker framför tunneln
-const IN16 = [56.95, 57.95], UT16 = [BAGE_GENOM - 0.75, BAGE_GENOM + 0.15];
-function u16(S, u0) {
-  const y0 = MUN_Y - 6 + .5 * (u0.y - UR.y - 60), mork = k => 1 - .75 * del(K_MUN + .04, K_IN, k);   // ljusstyrkan 1 → 0,25 när den åker in
-  if (S < IN16[0]) { const q = ease(del(56.5, IN16[0], S)); return { x: mix(150, munX(S, 0) - 70, q), y: y0 + NARA - 30 * (1 - q), k: UK16, lj: 1, op: 1, rot: 0 }; }
-  if (S < IN16[1]) { const q = ease(del(...IN16, S)), k = mix(UK16, K_IN, q);
-    return { x: mix(munX(S, 0) - 70, munX(S, 0), Math.min(1, q * 1.4)), y: y0 + NARA * (1 - q), k, lj: mork(k), op: 1 - del(.85, 1, q), rot: 5 * Math.sin(Math.PI * q) }; }
-  if (S < UT16[0]) return { x: munX(S, 0), y: y0, k: K_IN, lj: .25, op: 0, rot: 0 };
-  if (S < UT16[1]) { const q = ease(del(...UT16, S)), k = mix(K_IN, UK16, q);
-    return { x: mix(munX(S, 1), munX(S, 1) + 90, Math.max(0, q * 1.4 - .4)), y: y0 + NARA * q, k, lj: mork(k), op: del(0, .15, q), rot: -5 * Math.sin(Math.PI * q) }; }
-  const q = del(UT16[1], 60.0, S); return { x: munX(S, 1) + 90 + 1100 * q * q * .6 + 450 * q, y: y0 + NARA - 40 * q, k: UK16, lj: 1, op: 1, rot: 0 };
-}
+const TGLEST = () => { const v = [56.5, 60.0].flatMap(S => [tunnelX(S) - TB / 2 * TS + 1.3 * panS(S), tunnelX(S) + TB / 2 * TS + 1.3 * panS(S)]); return { fram: [Math.min(...v), Math.max(...v)] }; };
+// Ubåtens mitt relativt tunnelns mitt: fram till vänstra mynningen (IN16), genom stenen, mitt i högra mynningen på andra "ner" (UT16), vidare ut.
+// Mjuk kurva genom punkterna (Hermite), farten ca 500–700 px/s, inga stopp.
+const IN16 = 57.25, UT16 = T(62.84), REL16 = [[56.5, -1000], [IN16, (TMUN[0][0] - TB / 2) * TS], [UT16, (TMUN[1][0] - TB / 2) * TS], [60.0, 1150]];
+const relX = S => { const P = REL16, n = P.length; if (S <= P[0][0]) return P[0][1]; if (S >= P[n - 1][0]) return P[n - 1][1];
+  let i = 0; while (S > P[i + 1][0]) i++;
+  const lut = j => j <= 0 ? (P[1][1] - P[0][1]) / (P[1][0] - P[0][0]) : j >= n - 1 ? (P[n - 1][1] - P[n - 2][1]) / (P[n - 1][0] - P[n - 2][0]) : (P[j + 1][1] - P[j - 1][1]) / (P[j + 1][0] - P[j - 1][0]);
+  const [t0, y0] = P[i], [t1, y1] = P[i + 1], h = t1 - t0, q = (S - t0) / h, q2 = q * q, q3 = q2 * q;
+  return (2 * q3 - 3 * q2 + 1) * y0 + (q3 - 2 * q2 + q) * h * lut(i) + (-2 * q3 + 3 * q2) * y1 + (q3 - q2) * h * lut(i + 1); };
 function b16(S) {
   kam(1, 960, 560); const pan = panS(S), d = DJUP(S); revLangBak(S, pan, { djup: d, stjarna: false });
-  const u0 = resaLage(S), l = u16(S, u0), u = { ...u0, x: l.x, y: l.y, k: l.k, rot: -1 + l.rot + .6 * Math.sin(t4(S) * 1.1) }, iMun = l.k < K_MUN;
+  const r = relX(S), inne = del(REL16[1][1] - 200, REL16[1][1], r) * (1 - del(REL16[2][1], REL16[2][1] + 200, r));   // 0–1: i tunneln
+  const u0 = resaLage(S), u = { ...u0, x: tunnelX(S) + r, y: UY16 + 6 * Math.sin(t4(S) * 1.1), k: UK16, rot: -1 + .6 * Math.sin(t4(S) * 1.1) };
   ra(F(), 'tunnelbak', tunnelBild(S, 'bak'));
-  const e = ubRita(S, u, { alma: ALMA(S, [[0, 'glad'], [IN16[0] - 0.2, 'nyfiken'], [UT16[0], 'jatteglad']]) });
-  e.g.setAttribute('opacity', f1(l.op)); e.g.style.filter = l.lj < .999 ? `brightness(${l.lj.toFixed(3)})` : '';
-  ra(F(), 'tunnelfram', iMun ? tunnelBild(S, 'fram') : '');   // stenkanten framför bara när ubåten ryms i mynningen
-  LYKTA = del(.25, .6, l.lj) * l.op;   // lyktan lyser in i tunneln och slocknar i mörkret (drama 2 #4)
+  const e = ubRita(S, u, { alma: ALMA(S, [[0, 'glad'], [IN16 - 0.5, 'nyfiken'], [UT16 - 0.1, 'jatteglad']]) });
+  e.g.setAttribute('opacity', '1'); e.g.style.filter = inne > 0.001 ? `brightness(${(1 - .25 * inne).toFixed(3)})` : '';
+  ra(F(), 'tunnelfram', tunnelMitt(S));   // stenen mellan mynningarna framför ubåten
+  LYKTA = 1 - del(REL16[1][1] + 120, REL16[1][1] + 260, r) * (1 - del(REL16[2][1] - 300, REL16[2][1] - 140, r));   // lyktan lyser i mynningarna, släckt bakom stenen (annars lyste den på stenen)
   const [px, py] = ubSak(u, UF.peri);
   ra(R(), 'blubb', BLUBB.map((t0, i) => stigBubbla(S, t0, px + 6, py - 8, 18 + 3 * i, { liv: 0.9, upp: 160 })).join(''));
-  // bubbelspåret blir kvar i vänstra mynningen när ubåten har åkt in, och puffar ut ur den högra före ubåten
-  ra(F(), 'munbubblor', [0, 1, 2, 3].map(i => stigBubbla(S, IN16[0] + .35 + .17 * i, munX(S, 0) - 30 + 25 * (i % 2), MUN_Y + 40 - 12 * i, 10 + 4 * (i % 3), { liv: 1.3, upp: 210, sv: -20 })).join('')
-    + [0, 1, 2].map(i => stigBubbla(S, UT16[0] - .1 + .12 * i, munX(S, 1) + 10 + 30 * (i % 2), MUN_Y + 30, 11 + 4 * i, { liv: 1.1, upp: 200, sv: 30 })).join(''));
-  revLangFram(S, pan, { djup: d, glest: TGLEST() }); ra(R(), 'glitter', glans(S, BAGE_GENOM - 0.1, munX(S, 1) + 60, MUN_Y + 40, 260, 220, 10, 1.1));
+  // bubbelspåret blir kvar i vänstra mynningen när ubåten har kört in, och puffar ut ur den högra före ubåten
+  ra(F(), 'munbubblor', [0, 1, 2, 3].map(i => stigBubbla(S, IN16 + .3 + .17 * i, munX(S, 0) - 30 + 25 * (i % 2), MUN_Y - 40 - 12 * i, 10 + 4 * (i % 3), { liv: 1.3, upp: 260, sv: -20 })).join('')
+    + [0, 1, 2].map(i => stigBubbla(S, UT16 - .55 + .12 * i, munX(S, 1) + 10 + 30 * (i % 2), MUN_Y - 40, 11 + 4 * i, { liv: 1.1, upp: 240, sv: 30 })).join(''));
+  revLangFram(S, pan, { djup: d, glest: TGLEST() }); ra(R(), 'glitter', glans(S, UT16 - 0.1, munX(S, 1) + 60, MUN_Y, 300, 240, 10, 1.1));
 }
 
 // 17: utsnitt C, närbild apan. "turkos" (1:a): glitter runt fönsterringen; andra "turkos": jublar med kawaiiögon (1 av 3).
@@ -100,5 +95,5 @@ function b17(S) {
 kor({ fran: 52.1, till: 61.4,
   bilder: [[52.1, b15], [56.5, b16], [60.0, b17]],
   ljud: [ef(52.1, 'sus/sus-1', 0.5, { langd: 11.3, loop: true, fadeIn: 0, fade: 0.05 }), ef(LYKT_T, 'lampa-klick/lampa-klick-2', 0.35), ...BLUBB.map((t, i) => ef(t, `blubb/blubb-${i + 1}`, 0.35)),
-    ef(57.1, 'swoosh/swoosh-3', 0.35), ef(BAGE_GENOM - 0.6, 'swoosh/swoosh-2', 0.3), ef(BAGE_GENOM - 0.1, 'tindra/tindra-4', 0.55),
+    ef(IN16 - 0.3, 'swoosh/swoosh-3', 0.35), ef(UT16 - 0.5, 'swoosh/swoosh-2', 0.3), ef(UT16 - 0.1, 'tindra/tindra-4', 0.55),
     ef(TURK[0], 'jippi/jippi-4', 0.6, { langd: 1.3, fade: 0.3 }), ef(TURK[1], 'tindra/tindra-2', 0.5)] });   // jublet på första "turkos" och tonat före klippet (förut på andra, klipptes av: Sanna 2026-12-03 "yaay sounds clipped")

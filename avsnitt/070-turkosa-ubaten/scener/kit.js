@@ -235,8 +235,47 @@ function revLangFram(t, pan, o = {}) {
 const STUP_W = 1920, STUP_H = 3440, STUP_KANT = [1056, 930];
 // Samma blå toning som revets platta får (#djupt, multiply), utsträckt över stupets höjd, så att färgerna möts i klippen till och från revet.
 document.getElementById('defs')?.insertAdjacentHTML('beforeend', `<linearGradient id="stupton" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="3440"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".07" stop-color="#D3E2F5"/><stop offset=".17" stop-color="#9DBBE2"/><stop offset=".27" stop-color="#86A8DA"/><stop offset=".55" stop-color="#A2B9E0"/><stop offset="1" stop-color="#C2D1EC"/></linearGradient>`);
-const stupPlatta = () => stilla(P(), 'stupplatta', bild(LAG + 'stup/stupet.jpg', STUP_W, STUP_H) + `<rect width="${STUP_W}" height="${STUP_H}" fill="url(#stupton)" style="mix-blend-mode:multiply"/>`);
-const stupKam = (z, cx, cy) => fri(z, klm(cx, 960 / z, STUP_W - 960 / z), klm(cy, 540 / z, STUP_H - 540 / z));
+// Djuphålan (Sanna 2026-12-03 kväll: "build a bigger 2d bg with a big dip that ubåt can travel through", vänster till höger): stupet blir dubbelt
+// så brett (3840). Till höger samma Flow-platta spegelvänd som motsatt klippvägg, STUP_DY lägre (så att det inte ser ut som en spegel och
+// andra sidan ligger djupare), tonad in över vattnet vid x 1920 och upptill. Under ligger vattnets egen blå (uppmätt i plattans högerkant).
+// Nere i hålan en sandbotten i kod mellan väggarna (utan #vaxi: filtrets ruta klipper bort så stora former) (en skål: lägst i mitten, y 2920, upp mot väggarna, ändarna rundade mot klipporna) med några koraller (stupBotten). Vänstra halvan är oförändrad,
+// så bilderna vid kanten (bubblor1 15, sista-refrangen 29) ser likadana ut; de klämmer kameran inom 1920 (stupKam:s w).
+const DIP_W = 3840, STUP_DY = 300, DIP_BOTTEN = 2920;
+document.getElementById('defs')?.insertAdjacentHTML('beforeend', `<linearGradient id="stupbas" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="3440"><stop offset="0" stop-color="#51BCF0"/><stop offset=".2" stop-color="#50BBF1"/><stop offset=".3" stop-color="#4BB0E6"/><stop offset=".4" stop-color="#3B9AD2"/><stop offset=".5" stop-color="#3383C0"/><stop offset=".6" stop-color="#286DA6"/><stop offset=".7" stop-color="#215587"/><stop offset=".8" stop-color="#193E6A"/><stop offset=".9" stop-color="#173058"/><stop offset="1" stop-color="#152B50"/></linearGradient>
+<linearGradient id="dipgH" gradientUnits="userSpaceOnUse" x1="1920" y1="0" x2="2500" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<linearGradient id="dipgV" gradientUnits="userSpaceOnUse" x1="0" y1="${STUP_DY}" x2="0" y2="${STUP_DY + 420}"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<mask id="dipmaskV" maskUnits="userSpaceOnUse" x="0" y="0" width="${DIP_W}" height="${STUP_H + STUP_DY}"><rect width="${DIP_W}" height="${STUP_H + STUP_DY}" fill="url(#dipgV)"/></mask>
+<mask id="dipmask" maskUnits="userSpaceOnUse" x="0" y="0" width="${DIP_W}" height="${STUP_H + STUP_DY}"><g mask="url(#dipmaskV)"><rect width="${DIP_W}" height="${STUP_H + STUP_DY}" fill="url(#dipgH)"/></g></mask>
+<linearGradient id="dipsand" gradientUnits="userSpaceOnUse" x1="0" y1="2860" x2="0" y2="3440"><stop offset="0" stop-color="#B9B7C8"/><stop offset=".25" stop-color="#9FA3BE"/><stop offset="1" stop-color="#6F7FA8"/></linearGradient>`);
+const dipSand = () => { const top = `M860 3440 Q 890 3100 840 2900 Q 800 2760 850 2690 C 1000 2770 1400 ${DIP_BOTTEN} 1920 ${DIP_BOTTEN} C 2440 ${DIP_BOTTEN} 2860 2770 3040 2680 Q 3100 2760 3060 2900 Q 3010 3100 3040 3440 Z`;
+  return `<path d="${top}" fill="#DCE0EE" transform="translate(0 -9)" opacity=".55" filter="url(#mjuk)"/><path d="${top}" fill="url(#dipsand)"/>`   // mjukare ljus kant överst (förut en skarp vit linje)
+    + Array.from({ length: 26 }, (_, i) => `<ellipse cx="${f1(900 + 2040 * hash(i + 300))}" cy="${f1(2960 + 360 * hash(i + 330))}" rx="${f1(10 + 18 * hash(i + 360))}" ry="${f1(4 + 5 * hash(i + 390))}" fill="#8790AE" opacity=".55"/>`).join(''); };
+const stupPlatta = (bred = false) => stilla(P(), bred ? 'dipplatta' : 'stupplatta', (bred ? `<rect x="1880" y="0" width="${DIP_W - 1880}" height="${STUP_H}" fill="url(#stupbas)"/>` : '')
+  + bild(LAG + 'stup/stupet.jpg', STUP_W, STUP_H)
+  + (bred ? `<g mask="url(#dipmask)"><g transform="translate(${DIP_W} ${STUP_DY}) scale(-1 1)">${bild(LAG + 'stup/stupet.jpg', STUP_W, STUP_H)}</g></g>` + dipSand() : '')
+  + `<rect width="${bred ? DIP_W : STUP_W}" height="${STUP_H}" fill="url(#stupton)" style="mix-blend-mode:multiply"/>`);
+// Klippväggarna framför (Sanna 2026-12-03 kväll, 1:09: "can the ubåt go behind wall here? also polish edge of ground"): samma Flow-platta igen,
+// klippt längs klippornas kant (uppmätt ur stupet.jpg: där vattnet börjar, rad för rad, R/B < 0,43), ritad framför ubåten och sandbotten. Ubåten kan
+// åka in bakom högra väggen, och sandens ändar gömmer sig bakom klipporna i stället för att sluta i en rak kant framför dem. Bara under hyllan (y > 960).
+const STUP_KANTER = '1045,960 1017,1000 974,1040 911,1080 875,1120 859,1160 837,1200 708,1240 703,1280 667,1320 666,1360 644,1400 673,1440 685,1480 806,1520 791,1560 790,1600 812,1640 813,1680 747,1720 749,1760 760,1800 765,1840 769,1880 767,1920 765,1960 769,2000 774,2040 775,2080 776,2120 760,2160 718,2200 752,2240 768,2280 773,2320 775,2360 784,2400 792,2440 804,2480 803,2520 794,2560 970,2600 968,2640 996,2680 975,2720 886,2760 905,2800 914,2840 917,2880 918,2920 1002,2960 1007,3000 991,3040 976,3080 1002,3120 1013,3160 1077,3200 1083,3240 1041,3280 1049,3320 1059,3360 1066,3400';
+const stupVagg = (p, bred = true) => { const kl = STUP_KANTER.split(' ').map(q => q.split(',').map(Number));
+  const vanster = `M-10 960 ` + kl.map(([x, y]) => `L${x - 10} ${y}`).join(' ') + ` L${kl.at(-1)[0] - 10} ${STUP_H + 10} L-10 ${STUP_H + 10}Z`;
+  const hoger = `M${DIP_W + 10} ${960 + STUP_DY} ` + kl.map(([x, y]) => `L${DIP_W - x + 10} ${y + STUP_DY}`).join(' ') + ` L${DIP_W - kl.at(-1)[0] + 10} ${STUP_H + STUP_DY + 10} L${DIP_W + 10} ${STUP_H + STUP_DY + 10}Z`;
+  return stilla(p, 'stupvagg', `<clipPath id="stupvk"><path d="${vanster}${bred ? ' ' + hoger : ''}"/></clipPath><g clip-path="url(#stupvk)">${bild(LAG + 'stup/stupet.jpg', STUP_W, STUP_H)}`
+    + (bred ? `<g transform="translate(${DIP_W} ${STUP_DY}) scale(-1 1)">${bild(LAG + 'stup/stupet.jpg', STUP_W, STUP_H)}</g>` : '')
+    + `<rect width="${bred ? DIP_W : STUP_W}" height="${STUP_H + STUP_DY}" fill="url(#stupton)" style="mix-blend-mode:multiply"/></g>`); };
+const stupKam = (z, cx, cy, w = STUP_W) => fri(z, klm(cx, 960 / z, w - 960 / z), klm(cy, 540 / z, STUP_H - 540 / z));
+// Koraller och sjögräs på hålans botten (svajar), bara till vänster, så att ubåtens väg längs botten är fri, i plattans lager efter stupPlatta(true). y = sandens yta där de står.
+const dipY = x => DIP_BOTTEN - 0.000165 * (x - 1920) ** 2;   // ungefär skålens kant
+const stupBotten = S => [['korall-rosa', 1120, .85, 1], ['sjogras-1', 1280, .8, 2], ['hjarnkorall', 1500, .7, 3], ['solfjader', 1720, .7, 4]]
+  .forEach(([n, x, k, fas]) => korall(P(), S, n, x, dipY(x) + 18, k, fas));
+
+// Mjuk bana genom punkter P = [[S, x, y], …] (Hermite), värde j (1 = x, 2 = y). Stilla i första punkten. Ubåten genom djuphålan (refrang2 15, sista-refrangen 29).
+const kurva = (P, S, j) => { const n = P.length; if (S <= P[0][0]) return P[0][j]; if (S >= P[n - 1][0]) return P[n - 1][j];
+  let i = 0; while (S > P[i + 1][0]) i++;
+  const lut = m => { const a = P[Math.max(0, m - 1)], b = P[Math.min(n - 1, m + 1)]; return m === 0 ? 0 : (b[j] - a[j]) / (b[0] - a[0]); };   // stilla i början
+  const [t0] = P[i], [t1] = P[i + 1], y0 = P[i][j], y1 = P[i + 1][j], h = t1 - t0, q = (S - t0) / h, q2 = q * q, q3 = q2 * q;
+  return (2 * q3 - 3 * q2 + 1) * y0 + (q3 - 2 * q2 + q) * h * lut(i) + (-2 * q3 + 3 * q2) * y1 + (q3 - q2) * h * lut(i + 1); };
 
 // ============ UBÅTEN (Sannas Flow-ubåt, prov/ubat.js ubatFlow) ============
 // Mitten av bilden i (x, y), k = 1 är 650 px hög. Alpackan (riggen, godkänd 2026-12-02) i stora fönstret, nallen v2 i det lilla, plommon inuti.
@@ -277,7 +316,7 @@ function ubat(p, x, y, k, o = {}) {
   const tn = e.g.querySelectorAll('.tint'); tn[0].setAttribute('opacity', 0); tn[1].setAttribute('fill', '#6FF2DF'); tn[1].setAttribute('opacity', f1(.32 * (o.sken || 0)));
   // ljusnätet på skrovet i grunt vatten (drama 2 #9) och lyktans läge (drama 2 #4)
   const grunt = o.under ? 1 - del(.12, .4, DJUP_NU) : 0; e.q('kaus').style.display = grunt > .02 ? '' : 'none';
-  if (grunt > .02) { e.q('kaus').setAttribute('opacity', f1(.5 * grunt)); e.q('kausr').setAttribute('transform', `translate(${f1(((-NU * 40) % 700 + 700) % 700 - 350)} 0)`); }
+  if (grunt > .02) { e.q('kaus').setAttribute('opacity', f1(.18 * grunt))   /* svagare ljusnät på skrovet (Sanna 2026-12-03 kväll 0:38: "reduce sun shadows on the top of ubåt"; förut .5) */; e.q('kausr').setAttribute('transform', `translate(${f1(((-NU * 40) % 700 + 700) % 700 - 350)} 0)`); }
   if (o.under && !LYKT_U) LYKT_U = { x, y, k, rot };
   if (!e.kant) { e.kant = 1; window.kant?.lagg(e.g); }   // vita kanten: 7 px inbakad (ubat-tunn.png, 1 %; förut 12 px i ubat.png) + 3 px handklippt kant i kod (skillen vita-kanter, Sanna 2026-12-03 "polish white rim")
   // alpackan
@@ -354,14 +393,20 @@ function smafisk(p, x, y, sk, t, i, rot = null, vand = false) {
 // lever men håller ihop. (Förut: nio fiskar i en romb som simmade i samma våg, och i refräng 1 en båge.) t i scenens tid.
 const STIM = Array.from({ length: 13 }, (_, i) => { const a = hash(i + 300) * 2 * Math.PI, r = .25 + .75 * Math.sqrt(hash(i + 330));
   return [Math.cos(a) * r * 240, Math.sin(a) * r * 115, .72 + .32 * hash(i + 360)]; }).sort((a, b) => a[2] - b[2]);   // de mindre (längre bort) först
-const stim = (p, t, X, Y, sk = 1, vand = false) => STIM.forEach(([dx, dy, s], i) => {
-  const w = 1 + .35 * hash(i + 390), x = X + (dx + 18 * Math.sin(t * .4 * w + i * 2.3)) * sk, y = Y + (dy + 12 * Math.sin(t * .75 * w + i * 1.9)) * sk;   // lugnare slingor (Sanna 3/12 15:57)
-  smafisk(p, x, y, s * sk, t + i * .17, i, (vand ? -5 : 5) * Math.cos(t * .75 * w + i * 1.9), vand); });
+// Naturligare (Sanna 2026-12-03 kväll, 0:41: "make fishes swim a bit naturally"): varje fisk har två överlagrade slingor (inte en ren sinus),
+// korta ryck framåt då och då, nosen följer sin egen fart upp och ner, egen stjärttakt, och vid in- och utsimning (dx, dy) kommer de var för sig:
+// fiskarna längst fram först, de bakre släpar efter (lag 0,7–1,35), så att gruppen inte glider in som en stel platta.
+const stimXY = (t, i, dx, dy, w) => { const lag = .7 + .65 * hash(i + 420), ryck = 26 * Math.max(0, Math.sin(t * .9 * w + i * 2.9)) ** 6;
+  return [dx * lag + 18 * Math.sin(t * .4 * w + i * 2.3) + 9 * Math.sin(t * 1.1 * w + i * .7) + ryck, dy * lag + 12 * Math.sin(t * .75 * w + i * 1.9) + 5 * Math.sin(t * 1.6 * w + i * 3.1)]; };
+const stim = (p, t, X, Y, sk = 1, vand = false, dx = 0, dy = 0) => STIM.forEach(([ox, oy, s], i) => {
+  const w = 1 + .35 * hash(i + 390), [ax, ay] = stimXY(t, i, dx, dy, w), [bx, by] = stimXY(t + .05, i, dx, dy, w);
+  const lut = klm(Math.atan2(by - ay, Math.abs(bx - ax) + 2) * 180 / Math.PI * .6, -14, 14);   // nosen upp eller ner med farten
+  smafisk(p, X + (ox + ax) * sk, Y + (oy + ay) * sk, s * sk, t * (.85 + .3 * hash(i + 450)) + i * .17, i, (vand ? 1 : -1) * lut, vand); });
 // Stimmet simmar MED ubåten (Sanna 2026-12-03, "items snap in and out"): fast plats framför och ovanför ubåten i världen, nosen åt samma håll
 // som ubåten (åt höger), så att det står på samma ställe i helbild och närbild och aldrig poppar in eller ut i ett klipp. dx: extra förskjutning
 // (in bakifrån: negativ, iväg framåt: positiv). Ritas i figurlagret före ubåten.
 const STIM_REL = [430, -360];
-const foljStim = (t, u, dx = 0, dy = 0) => { const s = u.k / UR.k; stim(F(), t, u.x + (STIM_REL[0] + dx) * s, u.y + (STIM_REL[1] + dy) * s, s, true); };
+const foljStim = (t, u, dx = 0, dy = 0) => { const s = u.k / UR.k; stim(F(), t, u.x + STIM_REL[0] * s, u.y + STIM_REL[1] * s, s, true, dx, dy); };
 
 // ============ FIGURERNA (v2-riggarna, som 008 och prov/discot.html) ============
 const FAS = { alma: 0, elsa: 1.1, alfons: 2.0 };
@@ -554,9 +599,11 @@ function turkorall(p, x, y, h, t, o = {}) {
 function upptackt({ fran, in: [a, b], ut = [1e9, 1e9 + 1], vid = [b + 1, 1330], narma = [a + .2, b + .4], nos = [a + .4, b - .2], lyft }) {
   const stopp = S => 1 - del(a, b, S) * (1 - del(ut[0], ut[1], S));
   const pan = S => { let s = 0; for (let x = fran; x < S; x += 0.02) s += stopp(Math.min(S, x + 0.01)) * Math.min(0.02, S - x); return panS(fran) + FART * s; };
-  const MX = pan(vid[0]) + vid[1], gom = S => MX - pan(S);
+  // MX räknas först när scenen spelas: panS beror på sångens tidtabell (PTAB), som kor() sätter efter att scenen laddats. Räknat vid
+  // laddningen hamnade gömstället ca 650 px till höger, utanför bild, med bubblorna (v6, Sanna 2026-12-03: "the bubbles on finding things are gone").
+  const MX = () => pan(vid[0]) + vid[1], gom = S => MX() - pan(S);
   // glest(w): revets koraller tas bort w px runt gömstället (världens x i båda lagren), så att det syns (Sanna 2026-12-03, "less other corals around it")
-  const glest = w => ({ bak: [MX - w, MX + w], fram: [vid[1] - w + LANG_PX.fram * pan(vid[0]), vid[1] + w + LANG_PX.fram * pan(vid[0])] });
+  const glest = w => ({ bak: [MX() - w, MX() + w], fram: [vid[1] - w + LANG_PX.fram * pan(vid[0]), vid[1] + w + LANG_PX.fram * pan(vid[0])] });
   const U = S => { const u = resaLage(S), k = del(...narma, S) * (1 - del(...ut, S)), n = del(...nos, S) * (1 - del(lyft - .15, lyft + .4, S));
     return { ...u, x: u.x + 60 * k, y: u.y + 35 * k - 12 * bula(S, lyft - .1, 0.6), rot: u.rot + 6 * n - 4 * bula(S, lyft - .1, 0.7) }; };
   return { stopp, pan, gom, U, glest };
@@ -590,7 +637,10 @@ const form = (p, typ, attr) => { const e = nod(p, typ, (g, e) => { e.f = documen
 // t1 = tal eller [t1, t2, t3]: märket poppar som en bubbla då (på varsitt "Blubb").
 const poff = (S, t0, x, y, r) => { const u = (S - t0) / 0.35; if (u < 0 || u > 1) return '';
   return Array.from({ length: 8 }, (_, i) => { const v = i * Math.PI / 4 + .3, d = r * (.8 + .7 * u); return `<circle cx="${f1(x + d * Math.cos(v))}" cy="${f1(y + d * Math.sin(v))}" r="${f1(14 * (1 - u))}" fill="#E8F7FF" stroke="#fff" stroke-width="4"/>`; }).join(''); };
-const tre21 = (S, tider, x0 = 690, y = 230, dx = 270, d = 250, t1 = Infinity) => ['3', '2', '1'].map((n, i) => { const x = x0 + i * dx, t = Array.isArray(t1) ? t1[i] + 0.1 : t1;
+// Borttagna (Sanna 2026-12-03 kväll: "remove the numbers counting"): tre21 ritar inget, så att nedräkningen inte har siffermärken i någon
+// scen. Ubåtens sjunk per siffra och plasken är kvar. Ta bort raden nedan för att få tillbaka märkena.
+const TRE21_AV = true;
+const tre21 = (S, tider, x0 = 690, y = 230, dx = 270, d = 250, t1 = Infinity) => TRE21_AV ? '' : ['3', '2', '1'].map((n, i) => { const x = x0 + i * dx, t = Array.isArray(t1) ? t1[i] + 0.1 : t1;
   return klistermarke(S, { x, y, d, t0: tider[i] - 0.15, t1: t, siffra: n, tilt: [-5, 4, -4][i], ritSek: 0.25, skiva: '#4FD3C5', linje: '#0E4A45' }) + (Array.isArray(t1) ? poff(S, t1[i] - 0.05, x, y, d / 2) : ''); }).join('');
 
 

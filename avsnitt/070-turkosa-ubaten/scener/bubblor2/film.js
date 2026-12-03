@@ -79,17 +79,15 @@ function b21(S) {
 // ============ STENEN: den gömmer sig bakom en stor solfjäder; på varje "stor" väller en större bubbla fram bakom den (bubblorna visar var
 // något gömmer sig, inget gömmer sig i en bubbla: Sanna 2026-12-03). Kanten tittar fram mot ubåten på andra "stor, stor", och på "sten"
 // hoppar turkosstenen fram på sanden (rund och slät med ådror, lager/saker/sten-svg.py). ============
-const STEN_T = 83.66, STEN_G = [86.1, 87.4], STOR = [77.22, 77.88, 80.19, 80.76], RB = [34, 48, 64, 82], VAD6 = [79.15, 82.0], GH = 170;
+const STEN_X = 330, STEN_T = 83.66, STEN_G = [86.1, 87.4], STOR = [77.22, 77.88, 80.19, 80.76], RB = [34, 48, 64, 82], VAD6 = [79.15, 82.0], GH = 170;
 const D = upptackt({ fran: 77.0, in: [77.0, 78.4], vid: [79.5, 1360], narma: [77.1, 78.8], nos: [77.3, 78.4], lyft: STEN_T });
 function stenLage(S) {   // [x, y, rot, framfor]
   const x = D.gom(S);
   if (S < STEN_T - 0.05) { const k = del(80.3, 80.65, S) * (1 - del(82.6, 82.9, S)); return [x + 10 - 105 * k, KY + 35 - 135 * k, -8 * k + 8 * Math.sin((S - VAD6[1]) * 9) * bula(S, VAD6[1], .7), false]; }
   const k = del(STEN_T - 0.05, STEN_T + 0.55, S), hopp = STEN_G.reduce((a, t0) => a + 36 * bula(S, t0 - 0.05, 0.4), 0);
-  // Sista sekunden: stenen flyter upp till stora fönstret, där refrang3 börjar (fx + 315, fy − 30, 230 px) – kontinuiteten i klippet (2026-12-03)
-  const fl = del(87.7, 88.4, S);
-  if (fl > 0) { const [fx, fy] = fonsterMitt(D.U(S)), x0 = x - 300, y0 = KY - GH * .45;
-    return [mix(x0, fx + 315, fl), mix(y0, fy - 30, fl) - 60 * Math.sin(Math.PI * fl), 0, true, mix(GH, 230, fl)]; }
-  return [mix(x - 95, x - 300, k), mix(KY - 100, KY - GH * .45, k) - 150 * Math.sin(Math.PI * k) - 8 * Math.abs(damp(S, STEN_T + 0.55, 13, 7)) - hopp, mix(-8, 0, k), S > STEN_T + 0.1];
+  // Stenen hoppar ut åt HÖGER, bort från ubåten, och landar på sanden STEN_X till höger om solfjädern, där den får en närbild
+  // (Sanna 2026-12-03 kväll, 1:35: "make sten jump out more to right side and close up"). Den flyter inte längre upp till fönstret (1:38).
+  return [mix(x + 40, x + STEN_X, k), mix(KY - 100, KY - GH * .45, k) - 230 * Math.sin(Math.PI * k) - 8 * Math.abs(damp(S, STEN_T + 0.55, 13, 7)) - hopp, mix(10, 0, k) + 14 * Math.sin(Math.PI * k), S > STEN_T + 0.1];
 }
 const stenSken = S => Math.max(bula(S, STEN_T + 0.1, 1.1), ...STEN_G.map(t0 => .7 * bula(S, t0, 0.8)));   // turkost sken på apan
 function stenen(S, o = {}) {
@@ -98,7 +96,7 @@ function stenen(S, o = {}) {
   const sm = [STEN_T + 0.15, ...STEN_G].map(t0 => (S - t0) / 0.6).find(q => q > 0 && q < 1) ?? -1, st = bula(S, STEN_T + 0.15, 0.6), so = { stilla: true, rot, glad, strimma: sm, stralar: st, b: o.b };
   if (!fram) sten(R(), sx, sy, GH, S, so);
   korall(R(), tA(S), 'solfjader', x, KY + 6, 1.25, 2, false, darr(S, 82.6, 83.6, 4) + svar(S, VAD6[0] + EKO, 3)); ra(R(), 'stengom', sandhog(x, KY + 16, 190, 58, SAND2));
-  if (fram) { sten(R(), sx, sy, sh, S, so); ra(R(), 'stenfot', sandhog(x - 300, KY + 12, 100, 11, SAND2)); }
+  if (fram) { sten(R(), sx, sy, sh, S, so); ra(R(), 'stenfot', sandhog(x + STEN_X, KY + 12, 100, 11, SAND2)); }
   ra(R(), 'eko6', VAD6.map(t0 => ekoring(S, t0, nos(D.U(S)), [x + 30, KY - 220], EKO)).join(''));
   ra(R(), 'stenbubblor', sparBubblor(S, x + 20, y, 77.3, 83.2, 70)
     + STOR.map((t0, i) => stigBubbla(S, t0, x + 30 * (hash(i + 80) - .5), y, RB[i], { liv: 2.6 + .3 * i, upp: 640 + 60 * i, sv: 50 * (hash(i + 81) - .5), fas: 6.28 * hash(i + 82) }) + puff(S, t0 + 0.1, x, y + 20, 3 + i, 12, { upp: 420 })).join(''));
@@ -126,8 +124,8 @@ const NARA4 = 84.5;
 function b24a(S) {
   const u = D.U(S), x = D.gom(S);
   resa(S, { u, glest: D.glest(320), z: 2.4, djup: DJ2, pan: D.pan(S), fart: D.stopp(S), alma: ALMA(S, [[0, 'forvanad'], [STEN_T + 0.1, 'kawaii']]), nalle: NALLE(S), sken: stenSken(S) });
-  kam(2.4, x - 190, KY - 170); stenen(S, { b: S > 84.0 && S < 84.12 ? .1 : undefined });
-  ra(R(), 'glitter', glans(S, STEN_T + 0.5, x - 300, KY - 90, 150, 120, 9));
+  kam(2.2, x + 170, KY - 190); stenen(S, { b: S > 84.0 && S < 84.12 ? .1 : undefined });
+  ra(R(), 'glitter', glans(S, STEN_T + 0.5, x + STEN_X, KY - 90, 150, 120, 9));
 }
 // 24: halvnära. "sten" 83,66: jättebubblan släpper och stiger iväg uppåt, stenen ligger kvar och hoppar till, glitter, apan jublar;
 // "turkos" ×2: ett hopp och glitter per ord; sista sekunden lugn (kritsvepet till refräng 3).
@@ -135,8 +133,9 @@ function b24(S) {
   const u = D.U(S), [sx, sy] = stenLage(S), [tx, ty] = blick(u, [sx, sy]), j = del(87.5, 87.8, S) * (1 - del(88.1, 88.4, S));
   resa(S, { u, glest: D.glest(320), z: 1.45, djup: DJ2, pan: D.pan(S), fart: D.stopp(S), alma: { f: { ...mim(FON, S, [[0, 'forvanad'], [STEN_T + 0.1, 'kawaii'], [84.6, 'jatteglad'], [86.05, 'skrattar'], [87.3, 'jatteglad']]), titt: S < 87.5 ? [14 * tx, 12 * ty] : [0, 0] }, p: { armar: [60 * j, 60 * j], strack: .03 * j } },
     nalle: leo(S, S < 87.7 ? blick(D.U(S - .2), stenLage(S - .2)) : [0, 0], [], STEN_G), sken: stenSken(S) });
-  kam(1.45, (fonsterMitt(u)[0] + D.gom(S)) / 2 + 40, 710); stenen(S);
-  ra(R(), 'glitter', glans(S, STEN_T + 0.5, D.gom(STEN_T) - 300, KY - 90, 150, 120, 9) + STEN_G.map(t0 => { const [gx, gy] = stenLage(t0 + 0.2); return glans(S, t0, gx, gy, 120, 110, 8, 1.1); }).join(''));
+  // närbild på stenen till höger (1:35), sista 0,6 s glider kameran ut mot ubåten inför refräng 3
+  const ut = ease(del(87.8, 88.4, S)); kam(mix(2.3, 1.45, ut), mix(D.gom(S) + STEN_X, (fonsterMitt(u)[0] + D.gom(S)) / 2 + 40, ut), mix(KY - 140, 710, ut)); stenen(S);
+  ra(R(), 'glitter', glans(S, STEN_T + 0.5, D.gom(STEN_T) + STEN_X, KY - 90, 150, 120, 9) + STEN_G.map(t0 => { const [gx, gy] = stenLage(t0 + 0.2); return glans(S, t0, gx, gy, 120, 110, 8, 1.1); }).join(''));
 }
 
 kor({ fran: 66.8, till: 88.4,
@@ -147,4 +146,4 @@ kor({ fran: 66.8, till: 88.4,
     ef(67.08, 'blubb/blubb-2', 0.35), ef(70.02, 'blubb/blubb-1', 0.3), ef(MUS_T, 'plopp/plopp-1', 0.7), ef(MUS_T + 0.55, 'landa-mjuk/landa-mjuk-2', 0.4),
     ef(MUS_G[0], 'pling/pling-3', 0.7), ef(MUS_G[1], 'pling/pling-1', 0.6), ef(72.8, 'jippi/jippi-4', 0.45),
     ...STOR.map((t, i) => ef(t, 'plupp/plupp-' + [1, 2, 3, 4][i], 0.4 + 0.05 * i)), ef(STEN_T, 'plopp/plopp-1', 0.7), ef(STEN_T + 0.55, 'landa-mjuk/landa-mjuk-2', 0.4),
-    ef(STEN_T + 0.05, 'pling/pling-4', 0.6), ef(STEN_G[0], 'pling/pling-3', 0.7), ef(STEN_G[1], 'pling/pling-2', 0.6), ef(83.9, 'jippi/jippi-4', 0.45)] });
+    ef(STEN_T + 0.05, 'pling/pling-4', 0.6), ef(STEN_G[0], 'pling/pling-3', 0.7), ef(STEN_G[1], 'pling/pling-2', 0.6)] });   // inget jubel (jippi) efter stenen (Sanna 2026-12-03 kväll, 1:35: "remove yay")

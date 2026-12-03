@@ -20,7 +20,7 @@ function r1(S) {
   const u = resaLage(S, { rot: -2 + 3 * damp(S, HALL, 12, 4) }), [fx, fy] = fonsterMitt(u), ut = del(HALL + 0.4, HALL + 1.6, S);
   resa(S, { u, z: RESA_Z, djup: DJUP(S), alma: { f: { ...mim(FON, S, [[0, 'glad'], [HALL - 0.05, 'forvanad'], [HALL + 0.6, 'ivrig']]), titt: [13 * (1 - ut), -2] }, p: { rikt: .35 * (1 - ut) } },
     nalle: leo(S, [1 - del(HALL + 0.6, HALL + 1.8, S), -.2], [], [HALL]) });
-  if (ut < 1) sten(F(), fx + 315 + 900 * ut * ut, fy - 30 - 60 * ut, 230, S, { glad: S > HALL - 0.1 && S < HALL + 0.8 ? 1 : 0 });
+  // ingen sten som hoppar upp bredvid ubåten här (Sanna 2026-12-03 kväll, 1:38); den ligger kvar på sanden i bubblor2
 }
 
 // R2: helbild (z 1,25). "Ner i havet, ner i havet": ubåten dyker ett steg per "ner", nosen tippar; ett stim små fiskar simmar förbi långt bak.

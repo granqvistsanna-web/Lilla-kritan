@@ -45,9 +45,11 @@ function b03(S) {
 // 03b: närbild på skrovet och stora fönstret för andra "Vilken färg?" (10,0): apan tittar ner igen; "Turkos!" 11,6: gupp och glitter över hela skrovet
 function b03b(S) {
   const u = ubL(S, -10 * bula(S, TURK[1] + 0.05, 0.45)), [mx, my] = ubSak(u, [90, 85]);
-  kam(...glid(S, 9.95, 2.9, [1.85, mx, my - 45], [2.0, mx + 10, my - 50])); strandBak(S);   // tornet med i bild
+  // på "Turkos!" glider kameran in till närbild på apan i stora fönstret, som blir jätteglad (Sanna 2026-12-03 kväll, 0:24: "closeup on monkey happy")
+  const [sx, sy] = ubSak(u, [216.5, 79.5]), nar = del(TURK[1] - 0.45, TURK[1] + 0.25, S);
+  const [z0, x0, y0] = glid(S, 9.95, 1.6, [1.85, mx, my - 45], [2.0, mx + 10, my - 50]); kam(mix(z0, 3.0, nar), mix(x0, sx, nar), mix(y0, sy + 18, nar)); strandBak(S);   // tornet med i bild
   const ner = del(FRAGA[1] + 0.1, FRAGA[1] + 0.5, S) * (1 - del(TURK[1], TURK[1] + 0.3, S));
-  const e = strandUb(S, u, { alma: ALMA(S, [[0, 'glad'], [FRAGA[1] + 0.1, { ...L[FON].param('nyfiken'), titt: [0, 14] }], [TURK[1], 'jatteglad']], { upp: -0.7 * ner, luta: 3 * ner }),
+  const e = strandUb(S, u, { alma: ALMA(S, [[0, 'glad'], [FRAGA[1] + 0.1, { ...L[FON].param('nyfiken'), titt: [0, 14] }], [TURK[1], 'jatteglad'], [TURK[1] + 0.6, 'skrattar'], [12.4, 'jatteglad']], { upp: -0.7 * ner + 0.25 * bula(S, TURK[1], 0.7), luta: 3 * ner }),
     nalle: NALLE(S, { titt: [0, 8 * ner] }) });
   vatten(S, e, u); strandFram(S); const [hx, hy] = ubSak(u, [10, 95]);
   ra(R(), 'glitter', glans(S, TURK[1], hx, hy, 330, 150, 10, 1.3));
@@ -78,4 +80,4 @@ kor({ fran: 4.1, till: SLUTET, over: OV,
     ...TURK.flatMap(t => [ef(t, 'pling/pling-2', 0.8), ef(t, 'tindra/tindra-1', 0.5)]), ef(UNDER + 0.2, 'blubb/blubb-1', 0.4),
     ...NER.map((t, i) => ef(t + 0.1, 'blubb/blubb-' + (1 + i % 2), 0.3)),
     ef(REDO, 'propeller/propeller-1', 0.35, { langd: SLUTET - REDO, fade: 0.05, loop: true }),
-    ...TRE.map((t, i) => ef(t, 'plask/plask-' + (i + 1), 0.6)), ...TRE.map((t, i) => ef(t - 0.03, 'klistra/klistra-' + (1 + i % 2), 0.45))] });
+    ...TRE.map((t, i) => ef(t, 'plask/plask-' + (i + 1), 0.6))] });   // klistra-ljuden till 3-2-1-märkena borta med märkena (2026-12-03 kväll)

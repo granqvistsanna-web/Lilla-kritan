@@ -34,14 +34,18 @@ const kamera = bildNu;
 
 // Hoppen: [högst upp (slag), halva tiden i luften (slag)]; högst upp på "upp". Bubblorna poppar när de som hoppar är högst upp.
 const HOPP1 = [[9.5, 0.45], [10.5, 0.45]], HOPP2 = [[17.4, 0.45]], HOPP3 = [[23.5, 0.45], [24.38, 0.3]];   // sista landar vid scenens slut
-const POPP1 = 10.5, POPP2 = 17.4, POPP3 = 23.5;
+// Andra "Hoppa upp!" (Sanna 2026-12-03 kväll, 2:05: "more normal hopp upp"): v6 har ca 3 s mellan "Hoppa upp" och "Nu klappar vi" där v4 hade 0,6 s,
+// så hoppet i v4-slag drogs ut ca 5 gånger (ett långsamt svävande hopp). Det hoppet räknas nu i v6:s egna slag (PULS): högst upp på "upp",
+// halvslag 34,5 (v6 112,89; whisper-cli: "Hop" ca 112,0–112,75, "upp" 113,24, ca 0,5 s sent som "Nu" 114,0 mot raderna 113,5), lika snabbt som de andra.
+// POPP2 = samma ögonblick i v4-slag (bubblorna poppar när de är högst upp).
+const HOPP2_P = 34.5, POPP1 = 10.5, POPP2 = 17.61, POPP3 = 23.5;
 // Klappen: händerna möts på "Klappa" (orden + 0,1 s, a-et), riggens klapp (ROR.klappa: möts vid T 1, 1,5, 2) med tiden omräknad
 const KLAPP = [115.46, 115.87, 116.38];
 const KLTID = [[114.8, 0], [KLAPP[0], 1], [KLAPP[1], 1.5], [KLAPP[2], 2], [KLAPP[2] + 0.5, 3]];
 const klappT = S => { if (S <= KLTID[0][0] || S >= KLTID[4][0]) return -1;
   const i = KLTID.findLastIndex(q => q[0] <= S), [a, A] = KLTID[i], [b, B] = KLTID[i + 1]; return mix(A, B, (S - a) / (b - a)); };
 const PLOPP = 'assets/ljud/effekter/plopp/plopp-1.m4a';
-window.LJUD = [{ fil: PLOPP, t: tid45('discot', slag(POPP1)) - F3, vol: 0.6, langd: 0.6 }, { fil: 'assets/ljud/effekter/pop/pop-1.m4a', t: tid45('discot', slag(17.65)) - F3, vol: 0.4, langd: 0.6 },
+window.LJUD = [{ fil: PLOPP, t: tid45('discot', slag(POPP1)) - F3, vol: 0.6, langd: 0.6 }, { fil: 'assets/ljud/effekter/pop/pop-1.m4a', t: tid45('discot', slag(POPP2 + 0.04)) - F3, vol: 0.4, langd: 0.6 },
   ...[POPP2, POPP3].flatMap(p => [0, 0.07, 0.14].map(d => ({ fil: PLOPP, t: tid45('discot', slag(p)) - F3 + d, vol: 0.5, langd: 0.6 })))];
 
 // ---------- figurerna ----------
@@ -98,7 +102,10 @@ const iLuften = (x, lista) => lista.some(([n, d]) => x > n - d - 0.3 && x < n + 
 function klappa(n, S, p) {
   const T = klappT(S); if (T < 0) return p;
   const kp = L[n].ROR.klappa(Math.min(2.999, T))[1], in_ = kp.fram[0];
-  return { ...vagt(p, 1 - 0.5 * in_), fram: kp.fram, hand: kp.hand, klapp: kp.klapp, armY: kp.armY, gnista: kp.gnista,
+  // Alpackans klapp i riggen (🧪, inte godkänd) når inte ihop: ullen är bredare än klappen är mätt för, tassarna stannade vid sidorna
+  // (Sanna 2026-12-03 kväll "polish lama claps"). Här skjuts de 1,65 gånger längre in och lite ner, så att de möts framför bröstet under hakan.
+  const KIN = n === 'alma' ? 1.65 : 1, KUPP = n === 'alma' ? 25 * in_ : 0;
+  return { ...vagt(p, 1 - 0.5 * in_), fram: kp.fram, hand: kp.hand, klapp: kp.klapp * KIN, armY: kp.armY + KUPP, gnista: kp.gnista,
     armar: kp.armar.map((v, j) => v + (p.armar ? p.armar[j] : 0) * (1 - in_)), strack: (p.strack || 0) * (1 - 0.5 * in_) + kp.strack, bred: (p.bred || 0) * (1 - 0.5 * in_) + kp.bred, lyft: (p.lyft || 0) * (1 - 0.5 * in_) + kp.lyft };
 }
 
@@ -111,15 +118,15 @@ function dansare(n, S) {
   if (n === 'elsa') p = plus(vagt(p, 1 - 0.7 * blasVikt(x)), R.blasa(x));
   if (n === 'alfons') p = plus(p, hoppen(x, HOPP1, 120));
   p = plus(vagt(p, 1 - 0.5 * simVikt(x, SIM2)), R.simma(x, SIM2, n));
-  p = plus(p, hoppen(x, HOPP2, 130));
-  p = klappa(n, S, p);
+  p = plus(p, hopp(PULS(S), HOPP2_P, 130, 0.45));
+  if (!harSaker(n, S)) p = klappa(n, S, p);   // elefanten håller bubblorna och klappar inte: inga klappstreck (gnistan) för den (Sanna 2026-12-03 kväll)
   p = plus(p, hoppen(x, HOPP3, 120));
   // tittar upp på bubblan (apan, bild 26) och på de tre bubblorna (omgång 2 och 3)
   const titt = (n === 'alfons' ? 0.6 * del(9.0, 9.4, x) * (1 - del(10.6, 11, x)) : 0)
     + 0.8 * Math.max(del(16.1, 16.6, x) * (1 - del(17.5, 17.9, x)), del(22.2, 22.7, x) * (1 - del(23.6, 24, x)));
   p = { ...p, upp: (p.upp || 0) + 0.8 * titt };
   // ansiktet: glad; jätteglad på "dansa", på hoppen och i klappen
-  if (x > 1.9 && x < 3.5 || iLuften(x, HOPP2) || iLuften(x, HOPP3) || klappT(S) > 0.3) f = ans(n, 'glad', 'jatteglad', 1);
+  if (x > 1.9 && x < 3.5 || iLuften(PULS(S), [[HOPP2_P, 0.45]]) || iLuften(x, HOPP3) || klappT(S) > 0.3) f = ans(n, 'glad', 'jatteglad', 1);
   if (n === 'alfons' && iLuften(x, HOPP1)) f = ans(n, 'glad', 'jatteglad', 1);
   // munnen öppen bara på slaget och liten (fargsang-v2: 0,72)
   const ner = (1 + Math.cos(2 * Math.PI * PULS(S))) / 2;
@@ -130,6 +137,10 @@ function dansare(n, S) {
   if (o > 0) f = { ...(blas > 0.5 ? L[n].param('kawaii') : f), streck: o > 0.5 ? 0 : 1, mun: [10 * o, 12 * o, 0, 468] };
   if (titt > 0.3) f = { ...f, titt: [0, -6 * titt] };
   f = { ...f, armar: L[n].NEUTRAL.armar };   // ansiktets armar neutrala, posen styr
+  // i klappen: ansiktets armvinkel som riggens klapp är uppmätt med (alpackan 40°, apan 20°), annars missar tassarna varandra
+  // (alpackans tassar stannade vid sidorna med neutrala 8°: Sanna 2026-12-03 kväll "polish lama claps")
+  const KT = klappT(S); if (KT >= 0 && !harSaker(n, S)) { const ka = L[n].ROR.klappa(Math.min(2.999, KT))[0].armar, nu = L[n].NEUTRAL.armar, k = L[n].ROR.klappa(Math.min(2.999, KT))[1].fram[0];
+    f = { ...f, armar: nu.map((v, j) => mix(v, ka[j], k)) }; }
   if (harSaker(n, S)) p = { ...p, fram: [1, 1], klapp: 0, hand: 0, armar: [0, 0] };   // håller flaskan och pinnen framför magen
   return { f: blink(f, tid45('discot', S), F0.fas), p, x: F0.x, y: GOLV, s: F0.s };
 }

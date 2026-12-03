@@ -18,8 +18,11 @@ const ALLT = v2S(137.21), TURK_A = v2S(138.11), TURK_B = v2S(139.04);   // "Allt
 
 // Resan stannar när ubåten landar på sanden (bild 33) och står still i bubblan (34); i samlingen (35) börjar den åka igen.
 const FARTK = s => 1 - del(LAND - 0.35, LAND, s) * (1 - del(SPRICK + 0.6, SPRICK + 2.6, s));
-const STOPP = (() => { const a = LAND - 0.4, b = SPRICK + 2.7, n = 400, d = (b - a) / n, c = [0]; for (let i = 0; i < n; i++) c.push(c[i] + (1 - FARTK(a + (i + .5) * d)) * d); return { a, b, d, c }; })();
-const panX = S => { const { a, b, d, c } = STOPP; if (S <= a) return panS(S); const i = Math.min(c.length - 1, Math.floor((S - a) / d)); return panS(S) - FART * c[i]; };   // panS i verklig tid (kit.js), stoppet dras av
+// Stoppet räknas i verklig tid (t4), som panS: räknat i scentid gled bakgrunden bakåt medan ubåten stod still (Sanna 2026-12-03, 2:29
+// "dont make boat back up"). Räknas först när scenen spelas, eftersom t4 beror på sångens tidtabell (som MX i kit.js).
+let STOPP_C = null;
+const STOPP = () => STOPP_C ??= (() => { const a = LAND - 0.4, b = SPRICK + 2.7, n = 400, d = (b - a) / n, c = [0]; for (let i = 0; i < n; i++) c.push(c[i] + (1 - FARTK(a + (i + .5) * d)) * (t4(a + (i + 1) * d) - t4(a + i * d))); return { a, b, d, c }; })();
+const panX = S => { const { a, d, c } = STOPP(); if (S <= a) return panS(S); const i = Math.min(c.length - 1, Math.floor((S - a) / d)); return panS(S) - FART * c[i]; };   // panS i verklig tid (kit.js), stoppet dras av
 const propA = S => 360 * panX(S) / FART;   // propellern snurrar när ubåten åker
 
 // En bild i revet: bakgrunden, ubåten, (bak/fram: html bakom och framför ubåten i figurlagret), korallerna framför. Kameran sätts av bilden.
@@ -50,32 +53,37 @@ const vanPos = (S, u, utan = []) => { const [fx, fy] = fonsterMitt(u), s = u.k /
   return VANNER.filter(v => !utan.includes(v[0])).map(([n, dx, dy, h], i) => [n, fx + dx * s + 6 * s * Math.sin(S * .9 + i), fy + dy * s + 9 * s * Math.sin(S * 1.3 + i * 1.7), h * s]); };
 const vanner = (S, u, o = {}) => vanPos(S, u, o.utan).forEach(([n, x0, y, h], i) => { const x = x0 + (o.in ? 900 * (1 - ease(del(o.in + .1 * i, o.in + 1.3 + .1 * i, S))) : 0); const g = { glad: o.glad || 0 };   // o.in: simmar in från höger (30)
   n === 'fisk' ? fisk(F(), x, y, h, S, g) : n === 'korall' ? turkorall(F(), x, y, h, S, g) : n === 'snacka' ? snacka(F(), x, y, h, S, { ...g, rot: -8 }) : sten(F(), x, y, h, S, g); });
-// 29 (Sanna 3/12 15:57, 2:17: "remove items from this shot", "maybe going deeper in ocean beyond cliff here"): ubåten åker ut över stupet
-// (lager/stup/stupet.jpg, som refrang2 bild 15) och glider jämnt ner längs klippväggen i djupet, ett litet dopp per "ner". Inga kompisar här:
-// de simmar in från höger i 30.
+// 29 (Sanna 3/12 15:57, 2:17: "remove items from this shot", "maybe going deeper in ocean beyond cliff here"): ubåten åker ut över stupet.
+// Djuphålan (Sanna 2026-12-03 kväll, som refrang2 bild 15): den breda plattan (stupPlatta(true)); ubåten väntar vid kanten under "Tre, två, ett",
+// glider ut och dyker ner i hålan mot höger på "ner" ×4, och kameran drar sig bakåt så att hålan syns. Inga kompisar här (inte heller i 30–34).
 const [KX29] = STUP_KANT, LYKT29 = v2S(122.7);   // lyktan tänds vid kanten (v4 122,7)
-const u29 = S => { const g = ease(del(100.9, 103.15, S)), n = ease(del(103.1, 104.6, S));
-  return { x: mix(KX29 - 80, KX29 + 430, g) + 60 * n, y: mix(800, 1250, g) + 650 * n + 18 * ojaNer(S, NER29, 0.5) + 8 * Math.sin(t4(S) * 1.1), k: UR.k,
-    rot: -2 + 12 * g * (1 - .6 * n) + 5 * ojaNer(S, NER29, 0.5) + 1.2 * Math.sin(t4(S) * 1.1 + 1) }; };
+const BANA29 = [[100.9, KX29 - 80, 800], [102.3, KX29 + 190, 860], [NER29[0], KX29 + 500, 1250], [NER29[2], KX29 + 760, 1700], [104.7, KX29 + 1000, 2150]];
+const u29 = S => { const x = kurva(BANA29, S, 1), y = kurva(BANA29, S, 2), vx = kurva(BANA29, S + .05, 1) - kurva(BANA29, S - .05, 1), vy = kurva(BANA29, S + .05, 2) - kurva(BANA29, S - .05, 2);
+  const lut = Math.max(-10, Math.min(16, .35 * Math.atan2(vy, Math.max(1, vx)) * 180 / Math.PI));
+  return { x, y: y + 18 * ojaNer(S, NER29, 0.5) + 8 * Math.sin(t4(S) * 1.1), k: UR.k, rot: -2 + lut + 5 * ojaNer(S, NER29, 0.5) + 1.2 * Math.sin(t4(S) * 1.1 + 1) }; };
 function b29(S) {
-  // kameran går före ner (drama 2 #11), lyktan tänds när ubåten glider över kanten (#4)
-  const u = u29(S); stupKam(1.3, u.x - 120, mix(u.y + 50, u29(S + 0.15).y + 40, del(101.4, 102.4, S))); stupPlatta();
+  // kameran går före ner (drama 2 #11), ubåten lite under mitten (3-2-1-märkena uppe till höger), och drar sig bakåt (1,3 → 0,75) när ubåten dyker; lyktan tänds när den glider över kanten (#4)
+  const u = u29(S), uf = u29(S + 0.3), z = mix(1.3, 0.75, ease(del(102.3, 103.7, S)));
+  stupKam(z, uf.x + 180 * (1 - del(102.3, 103.7, S)) + 100 * del(102.3, 103.7, S), mix(u.y - 70, uf.y - 90, del(101.4, 102.4, S)), DIP_W); stupPlatta(true); stupBotten(S);
   LYKTA = del(LYKT29, LYKT29 + 0.3, S); DJUP_NU = .45 * del(101.2, LYKT29 + .4, S);
   ubat(F(), u.x, u.y, u.k, { rot: u.rot, under: true, prop: propA(S), surr: 1, alma: { f: { ...mim(FON, S, [[0, 'glad'], [103.2, 'jatteglad']]), titt: [4, 8 * del(103.1, 104.6, S)] } }, nalle: NALLE(S, { titt: [.2, .5] }) });
-  ra(O(), 'fartbubblor', fartbubblor(S, 1.3, .4));
+  ra(O(), 'fartbubblor', fartbubblor(S, z, .4));
   const [px, py] = ubSak(u, [-470, 60]); ra(R(), 'blubb', NER29.map((t0, i) => stigBubbla(S, t0, px, py - 10 * i, 14 + 4 * (i % 2), { liv: 0.9, upp: 170 })).join(''));
 }
 // 30: utsnitt B. "djupt" ×3: ubåten tar ett steg djupare per ord (kameran följer, så revet stiger) med nosen lite ner.
 // "blubb" ×3: en bubbla per blubb runt fönstret, apan säger o. Fisken, krabban, snäckan och sjöhästen åker med till höger om ubåten.
 const BP30 = [[-.9, -.95], [1.05, -.7], [1.15, .55]];
+// Sanna 2026-12-03, 2:25: "remove items here, maybe just boat going in ocean in a wave": inga kompisar i 30–34, ubåten gungar
+// mjukt upp och ner i en lång havsvåg (ca 2,4 s per våg) och lutar med vågen.
+const vag30 = S => Math.sin((S - 104.7) * 2.6);
 function b30(S) {
-  const u = resaLage(S, { y: UR.y + 60 + steg(S, DJ30, 0, 70, 0.3), rot: -2 + 4 * ojaNer(S, DJ30, 0.35) }), [fx, fy] = fonsterMitt(u); kam(RESA_Z, fx + 150, fy - 10);
+  const vg = del(104.7, 105.3, S), u = resaLage(S, { y: UR.y + 60 + steg(S, DJ30, 0, 70, 0.3) + 34 * vg * vag30(S), rot: -2 + 4 * ojaNer(S, DJ30, 0.35) - 3.5 * vg * Math.cos((S - 104.7) * 2.6) }), [fx, fy] = fonsterMitt(u); kam(RESA_Z, fx + 150, fy - 10);
   const R0 = 150, rb = 20, o = Math.max(...BL30.map(t0 => bula(S, t0 - 0.05, 0.4)));
   const bubb = BL30.map((t0, i) => S < t0 - 0.03 ? '' : bubbla(fx + R0 * BP30[i][0] + 6 * Math.sin(S * 3 + i), fy + R0 * BP30[i][1] - 30 * (S - t0), rb * pop((S - t0 + 0.03) / 0.25))).join('');
   const vu = del(DJ30[0] - 0.2, DJ30[0] + 0.3, S) * (1 - del(BL30[1], BL30[1] + 0.4, S));   // apan och leoparden tittar upp på valen
   rev(S, u, { botten: () => {},   // inga koraller framför ubåten (Sanna 2026-12-03, 2:19)
      fram: bubb, bakom: () => ra(P(), 'val', val(S, fx, fy)), alma: { f: { ...oMun(mim(FON, S, [[0, 'glad'], [DJ30[0], 'forvanad'], [BL30[0] - 0.1, 'jatteglad']]), o), titt: [mix(10, 4, vu), -13 * vu] }, p: { rikt: .2 } }, nalle: NALLE(S, { titt: [mix(.5, .2, vu), -.8 * del(DJ30[0], DJ30[0] + 0.5, S) * (1 - del(BL30[1] + .2, BL30[1] + .6, S))], mun: .5 * o }),
-    saker: () => vanner(S, u, { in: 104.7 }) });
+  });
   ra(O(), 'fartbubblor', fartbubblor(S, RESA_Z, .5));
 }
 // Drama 2 #14: något stort och snällt i djupet. Under "djupt, djupt, djupt" glider en stor ljusblå val förbi långt bak, suddig som det
@@ -98,19 +106,18 @@ function b31(S) {
   const n = klm(ojaNer(S, NER31, 0.28)), nl = klm(ojaNer(S, NER31.map(t => t + 0.08), 0.3)), o = Math.max(...BL31.map(t0 => bula(S, t0 - 0.05, 0.4)));
   const f0 = mim(FON, S, [[0, 'glad'], [TURK31 - 0.1, 'jatteglad']]), f = { ...oMun(f0, o), titt: [(f0.titt || [0, 0])[0], (f0.titt || [0, 0])[1] + 5 * n] };
   rev(S, u, { botten: () => {},   // inga koraller framför ubåten (Sanna 2026-12-03, 2:19)
-     saker: () => vanner(S, u), alma: { f, p: { nick: [n, nl], strack: -0.012 * n } }, nalle: { ...NALLE(S), mun: .5 * o } });
+     alma: { f, p: { nick: [n, nl], strack: -0.012 * n } }, nalle: { ...NALLE(S), mun: .5 * o } });
   ra(R(), 'blubb', BL31.map((t0, i) => puff(S, t0 - 0.15, fx + r * .4 * (hash(i) - .5), fy + r * 1.1, 3, 10, { liv: 0.9, upp: 110, sprid: 3 })).join('') + glans(S, TURK31, fx, fy, r * 1.25, r * 1.25, 10, 1.1));
   ra(O(), 'fartbubblor', fartbubblor(S, NARA_Z, .4));
 }
 // 32: helbild. "ner" ×3 (112,4–112,95): ett steg ner per ner. De fyra kompisarna åker med intill ubåten som i 30; "turkos" 114,05: alla glittrar.
 // "runt" 115,6: bubblorna går i en ring förbi glaset, leoparden blinkar.
 function b32(S) {
-  kam(1, 960, 540); const u = resaLage(S, { y: steg(S, NER32, 380, 500) - 60 }), [fx, fy] = fonsterMitt(u), gl = S > TURK32 - 0.05 && S < TURK32 + 0.8 ? 1 : 0;
-  const pos = vanPos(S, u);
+  kam(1, 960, 540); const u = resaLage(S, { y: steg(S, NER32, 380, 500) - 60 }), [fx, fy] = fonsterMitt(u);
   const rg = ring(S, RUNT32, fx, fy, 125, 85, 13, 8, 1.4), bl = S > RUNT32 + 0.1 && S < RUNT32 + 0.3 ? 1 : 0;
   rev(S, u, { bak: rg.bak, fram: rg.fram, alma: { f: { ...mim(FON, S, [[0, 'glad'], [TURK32 - 0.1, 'jatteglad']]), titt: [12, -2] }, p: { rikt: .3 } }, nalle: NALLE(S, { titt: [.6, 0], blink: bl }),
-    saker: () => vanner(S, u, { glad: gl }) });
-  ra(R(), 'glitter', pos.map(([n, x, y, h], i) => glans(S, TURK32 + .05 * i, x, y, h * (n === 'sten' ? .7 : .8), h * .7, 8)).join(''));
+  });
+  ra(R(), 'glitter', glans(S, TURK32, fx, fy, 150, 150, 10, 1.1));
 }
 // 33: utsnitt B, kameran följer ner. "ner" ×3 (116,83 · 117,1 · 117,38): ubåten sjunker ett steg per ner och landar på sanden 117,62 med en liten sandpuff.
 const VILA_Y = 738;   // skrovets botten på sanden (SAND 959)
@@ -128,7 +135,7 @@ function b33(S) {
   const v = ubVila(S), u = { ...v, y: S < LAND ? Math.min(VILA_Y, yy + 8 * Math.sin(S * 1.3) * k) : VILA_Y, rot: mix(-0.5, -2 + 1.2 * Math.sin(S * 1.3 + 1), k) };
   const [fx, fy] = fonsterMitt(u), pan = panX(S); kam(RESA_Z, fx + 150, Math.min(fy + 70, 855));
   const [sx] = SKATT(S, pan), bot = ubSak(u, [0, 370]);
-  rev(S, u, { pan, stjarna: false, botten: bottenFram(S), alma: ALMA(S, [[0, 'glad'], [LAND, 'jatteglad']]), saker: () => { sjostjarna(F(), S, sx + 300, 1000, 110); snacka(F(), sx, 990, 80, S, { rot: -4 }); vanner(S, u, { utan: ['snacka'] }); } });
+  rev(S, u, { pan, stjarna: false, botten: bottenFram(S), alma: ALMA(S, [[0, 'glad'], [LAND, 'jatteglad']]), saker: () => { sjostjarna(F(), S, sx + 300, 1000, 110); snacka(F(), sx, 990, 80, S, { rot: -4 }); } });
   ra(R(), 'puff', sandpuff(S, LAND - 0.04, bot[0], 962));
   ra(O(), 'fartbubblor', fartbubblor(S, RESA_Z, .5 * (1 - del(NER33[0], LAND, S))));
 }
@@ -154,7 +161,7 @@ function b34(S) {
   const v = ubVila(S), u = { ...v, y: VILA_Y + lyft(S), rot: mix(-0.5, -2, del(118.15, 118.6, S)) }, h = del(LYFT - 0.2, LYFT + 0.1, S), c = ubSak(u, [0, 0]);
   kam(1.4, c[0], 615 + 0.85 * (lyft(S) + 105)); const [sx] = SKATT(S, panX(S));
   rev(S, u, { stjarna: false, botten: bottenFram(S), alma: { f: mim(FON, S, [[0, 'jatteglad'], [LYFT - 0.1, 'kawaii']]), p: { armar: [44 * h, 44 * h], strack: .03 * h, oron: [-6 * h, -6 * h] } },
-    nalle: NALLE(S, { titt: [0, -.6] }), saker: () => { sjostjarna(F(), S, sx + 300, 1000, 110); snacka(F(), sx, 990, 80, S, { rot: -4 }); vanner(S, u, { utan: ['snacka'] }); } });
+    nalle: NALLE(S, { titt: [0, -.6] }), saker: () => { sjostjarna(F(), S, sx + 300, 1000, 110); snacka(F(), sx, 990, 80, S, { rot: -4 }); } });
   const bot = ubSak({ ...u, y: VILA_Y }, [0, 370]);
   ra(R(), 'bubblan', glans(S, SLUT, c[0], c[1], 360, 250, 10, 1.0) + glans(S, LYFT, c[0], c[1], 380, 270, 12, 1.1));
 }

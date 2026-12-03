@@ -36,7 +36,9 @@ document.getElementById('defs')?.insertAdjacentHTML('beforeend', `<clipPath id="
 const hoppFisk = S => { if (S < HOPP_UT - 0.05 || S > HOPP_IN + 0.1) return null; const q = klm((S - HOPP_UT) / (HOPP_IN - HOPP_UT));
   return { x: mix(1790, 850, q), y: YTA + 80 - 600 * Math.sin(Math.PI * q), rot: mix(-38, 38, q) }; };
 function b37(S) {
-  HEL(); strandBak(S); const k = del(BYT37, UPP37, S), u = { ...ubL(S, mix(260, 0, k) - 24 * bula(S, UPP37 - 0.05, 0.35)), rot: mix(-10, -2, k) };
+  const k = del(BYT37, UPP37, S), u = { ...ubL(S, mix(260, 0, k) - 24 * bula(S, UPP37 - 0.05, 0.35)), rot: mix(-10, -2, k) };
+  // Sanna 2026-12-03, 2:46 "more zoom to monkey": efter fiskhoppet glider kameran in mot apan i fönstret (z 1 → 1,7) och stannar där till klippet.
+  const [mx, my] = fonsterMitt(u), zi = ease(del(Math.max(HOPP_IN + 0.15, 134.0), 135.1, S)); kam(mix(1, 1.7, zi), mix(960, mx - 90, zi), mix(540, my - 15, zi)); strandBak(S);
   const w = del(DA - 0.3, DA + 0.1, S) * (1 - del(135.6, 136.0, S)), va = w * (50 + 18 * svingV(Math.max(0, S - DA - 0.1)));   // apan vinkar med armen i fönstret
   const o = Math.max(...BL37.map(t0 => bula(S, t0 - 0.05, 0.4)));
   const e = strandUb(S, u, { alma: { f: oMun(mim(FON, S, [[0, 'jatteglad'], [134.2, 'glad']]), o), p: { armar: [0, va] } }, nalle: { ...NALLE(S), mun: .5 * o } }); vatten(S, e, u);
