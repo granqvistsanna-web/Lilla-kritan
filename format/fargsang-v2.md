@@ -18,7 +18,7 @@ Förlagan är 013 Röda sången (2026-11-09, Sanna: *"im happy with the end resu
 
 | Del | Nya avsnitt | 013 Röda | 007 v2 Bruna | 019 Rosa | 011 Gula |
 |---|---|---|---|---|---|
-| Intro | gemensamma sångintrot, 7,3 s | 9,0 s | 9,0 s | 11,3 s | 9,0 s |
+| Intro | gemensamma sångintrot, 8,7 s (hela jingeln) | 9,0 s | 9,0 s | 11,3 s | 9,0 s |
 | Kritan ritar | 7–8 s (`ritintro.md`) | äpple, 12 s | nalle, 20 s | blomma, 12 s | banan, 14 s |
 | Sången börjar (filmtid) | ca 14 s | 20,7 s | 29 s | 23,3 s | 23,4 s |
 | Första refrängen, sångtid | **högst 20 s** (Sanna 2026-11-30) | **16 s** | 39 s (kroken 30 s) | 33 s | 39 s |

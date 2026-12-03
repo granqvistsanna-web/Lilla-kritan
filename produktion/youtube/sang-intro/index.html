@@ -178,7 +178,8 @@ FARGER.turkos = { f: '#2FB5A8', sv: 'Borsta, borsta', en: 'Brush, Brush' };
 const EP = FARGER[Q.get('farg')] || FARGER.turkos, KLOTTER = Q.get('klotter') || 'snurr', ETIK = Q.get('etikett') || 'klotter';   // förval: klottrad kritfläck (Sanna 2026-11-08)
 const TEXT = EN ? { ord: 'tiny crayon tv', avsnitt: 'Episode', titel: EP.en } : { ord: 'lilla kritan', avsnitt: 'Avsnitt', titel: EP.sv };
 const EX = EN ? 1.25 : 0;   // engelska jingeln sjunger "TV!" ca 1,25 s senare än "Kom och se!": allt efter skrivandet flyttas lika mycket
-const DURATION = EN ? 7.75 : 7.3;   // var 11,3, sedan 9,0, sedan 6,5 (2026-11-23). 7,3 från 2026-11-26 (Sanna: 6,5 kändes stressigt, musiken klipptes mitt i):
+const DURATION = EN ? 7.75 : 8.7;   // hela jingeln (jingel.m4a), Sanna 2026-12-01: "dont shorten the intro"
+// förut: var 11,3, sedan 9,0, sedan 6,5 (2026-11-23). 7,3 från 2026-11-26 (Sanna: 6,5 kändes stressigt, musiken klipptes mitt i):
 // jingel-kort.m4a = jingel.m4a utan två taktslag efter "Kom och se!" (6,29 → 7,495), så att slutslagen finns kvar; sista slaget ca 6,8, efterklangen borta 7,3
 // ---------- tider (s) = jingelns klocka (jingel.m4a, ca 98 bpm, åttondel 0,305 s; musiken klingar av 7,5–8,2) ----------
 const STEG = 0.305;

@@ -1,105 +1,123 @@
-// 071 Silversången: refräng 2 (storyboard 06a–06d), sångtid 60,6–75,6. Raketen har lyft från månen (05e, månscenen i scener/kullen/).
-// Skarven från månscenen är en kritövergång (b, snurra i silver, Sanna 2026-12-02: "smoother transition to next scene"): raketen är redan i farten. 06a: raketen stiger, månen sjunker bort nedanför. 06b: en lov runt månen, raketen och katten i ett stycke (som 008:s volt).
-// 06c: ny vinkel, raketen kommer ut bakom månen och månen skrattar. 06d: katten vinkar i fönstret. Allt räknas ur sångtiden NU.
-const T0 = 64.464, T1 = 75.6;   // 64,464 (60,6 + 7 slag): ringscenen på månen är längre (Sanna 2026-12-02), "glittrar" (63,2) ligger nu i månscenen; 06a är bara starten, 1,46 s, efter kritövergången från månen
+// 071 Silverracet, refräng 2: ärevarvet (plan-silverracet.md), sångtid 56,0–67,4. In från månscenen med en kritövergång i silver.
+// Båda raketerna med medaljerna på: 9a de lyfter från månen sida vid sida · 9b "glittrar så": närbild på fönstren, medaljerna glittrar
+// · 9c "Upp till månen, dit ska vi åka": ett varv runt månen, hunden en bit efter · 9d "Hej, hej": de vinkar till varandra mellan fönstren
+// · 9e "månen, här kommer vi!": ner mot den glada månen (kritövergång till mellanspelet på marken 67,4). Allt räknas ur sångtiden NU.
+// Ordtider (whisper-cli, ±0,3 s): glittrar 57,8 · Upp 58,85 · åka 62,9 · Hej 63,44 · hej 64,3 · månen 64,8 · här kommer vi 66,0–67,4.
+const T0 = 56.0, T1 = 67.4;
+// ENSAM (Sanna 2026-12-03, katten vann racet och fick medaljen, hunden flög hem): bara silverraketen, mitt i bild. I 9d vinkar katten till månen
+// uppe till höger (månen är alltid uppe till höger om raketen).
+const ENSAM = true;
 window.DURATION = T1 - T0; window.SANG = [T0, T1];
 
-const RS = 1.05, C = [960, -4300], MR = 230;   // rymden högst upp i remsan; månens mitt i 06b–06c
+const RS = 1.05, C = [960, -4300], MR = 230, DX = 330;   // rymden högst upp i remsan; månens mitt och radie i 9c och 9e; raketerna DX åt var sitt håll
 const MITT = RAKET.fot - RAKET.mitt[1];
-const ID = [['06a', T0], ['06b', 65.92], ['06b2', 68.68], ['06c', 70.87], ['06d', 73.1]];   // klippen på slagen (granskningen p. 9); 06b2: kattens ansikte när raketen kommer ur loven (p. 5)
-const GLITTRAR = 63.2, LOV = [66.0, 68.55], UT = [70.87, 72.9], VINK = 73.5;
-const LUTA_V = -9;
+const ID = [['9a', T0], ['9b', 57.7], ['9c', 58.85], ['9d', 62.9], ['9e', 64.85]];
+const GLITTRAR = 57.8, LOV = [58.95, 62.75], HEJ = [63.44, 64.3], SKRATT = 64.9, NER = [64.85, 67.4];
 
-// --- raketen: { mitt x, y, lutning v, skala s } per sångtid, så att röken och glimtarna kan räkna bakåt -----------------------
-const lovTh = t => Math.PI + 0.25 - (2 * Math.PI + 0.5) * ((u, e) => 0.45 * u + 0.55 * sm(u))(kl((t - LOV[0]) / (LOV[1] - LOV[0])));   // jämnare fart, mjuk start och slut   // åt vänster → under (framför) → höger → över (bakom)
-function rk(t) {
-  if (t < 65.92) { const u = sm((t - T0) / (65.92 - T0)); return { x: C[0] - 120 + 30 * Math.sin(t * 0.9), y: C[1] + lerp(420, -80, u), v: 4 * Math.sin(t * 1.1), s: RS }; }
-  if (t < 68.68) { const th = lovTh(t), rx = 500, ry = 180, vx = rx * Math.sin(th), vy = -ry * Math.cos(th);   // ett helt varv på 2,5 s, i halvnära (granskningen p. 5)
-    return { x: C[0] + rx * Math.cos(th), y: C[1] + ry * Math.sin(th), v: Math.atan2(vx, -vy) * 180 / Math.PI, s: RS * (0.34 + 0.03 * Math.sin(th)), bak: Math.sin(th) < 0 }; }   // liten raket vid den stora månen, ca 25–30 % av höjden (Sanna 2026-12-02: "rocket should be smaller close to moon"; mot granskningens 35 %), katten i närbild direkt efter (06b2)
-  if (t < 70.87) return { x: C[0] - 700, y: C[1] + 120 + 10 * Math.sin(t * 1.3), v: 8 + 2 * Math.sin(t * 1.1), s: RS };   // 06b2: närbild på katten i fönstret
-  if (t < 73.1) { const e = 1 - Math.pow(1 - kl((t - UT[0]) / (UT[1] - UT[0])), 2);   // 06c: raketen åker förbi framför månen åt höger, saktar in
-    return { x: C[0] + lerp(-560, 380, e), y: C[1] + lerp(300, 170, e), v: 62 - 8 * e, s: RS * 0.36 }; }   // liten bredvid månen (Sanna 2026-12-02); katten i närbild efter (06d)
-  return { x: C[0] + 520, y: C[1] - 560 + 10 * Math.sin(t * 1.3), v: 10 + 2 * Math.sin(t * 1.1), s: RS };
+// --- raketerna: { mitt x, y, lutning v, skala s, bak } per sångtid, n 0 katten, 1 hunden ---------------------------------------
+const lovTh = t => Math.PI + 0.25 - (2 * Math.PI + 0.5) * ((u) => 0.45 * u + 0.55 * sm(u))(kl((t - LOV[0]) / (LOV[1] - LOV[0])));   // vänster → under (framför) → höger → över (bakom)
+function rk(t, n) {
+  const sg = ENSAM ? 0 : n ? 1 : -1, gung = 10 * Math.sin(t * 1.3 + 1.7 * n);
+  if (t < 58.85) { const u = sm((t - T0) / 2.85); return { x: C[0] + sg * DX, y: C[1] + lerp(520, -60, u) + gung, v: 3 * Math.sin(t * 1.1 + n), s: RS }; }   // 9a–9b: stiger sida vid sida
+  if (t < 62.9 && ENSAM) { const th = lovTh(t), rx = 225, ry = 200, vx = rx * Math.sin(th), vy = -ry * Math.cos(th);   // ensam: en loop till vänster om månen (månen alltid på samma sida, Sanna 2026-12-03)
+    return { x: C[0] - 670 + rx * Math.cos(th), y: C[1] + 40 + ry * Math.sin(th), v: Math.atan2(vx, -vy) * 180 / Math.PI, s: RS * 0.36, bak: false }; }
+  if (t < 62.9) { const th = lovTh(t) + 1.6 * n, rx = 520 + 100 * n, ry = 190 + 90 * n, vx = rx * Math.sin(th), vy = -ry * Math.cos(th);   // hunden en bit efter, på ett lite större varv (minst ca 340 px mellan raketerna, uträknat; aldrig genom katten)
+    return { x: C[0] + rx * Math.cos(th), y: C[1] + ry * Math.sin(th), v: Math.atan2(vx, -vy) * 180 / Math.PI, s: RS * (0.34 + 0.03 * Math.sin(th)), bak: Math.sin(th) < 0 }; }
+  if (t < 64.85) return { x: C[0] + sg * DX, y: C[1] - 620 + gung, v: sg * -4 + 2 * Math.sin(t * 1.1 + n), s: RS };   // 9d: sida vid sida, lutar lite mot varandra
+  const u = 1 - Math.pow(1 - kl((t - NER[0]) / (NER[1] - NER[0])), 2), s = RS * 0.36;   // 9e: ner mot månen, bromsar in ovanför den
+  return { x: C[0] + sg * 150, y: C[1] - MR - 30 - MITT * s + lerp(-560, 0, u) + 0.4 * gung, v: sg * 3, s };
 }
 const fot = r => [r.x - MITT * r.s * Math.sin(r.v * Math.PI / 180), r.y + MITT * r.s * Math.cos(r.v * Math.PI / 180)];
 const nos = (r, [px, py]) => { const c = Math.cos(r.v * Math.PI / 180), si = Math.sin(r.v * Math.PI / 180), [fx, fy] = fot(r), dx = (px - RAKET.mitt[0]) * r.s, dy = (py - RAKET.fot) * r.s; return [fx + dx * c - dy * si, fy + dx * si + dy * c]; };
 
 $('himmel').innerHTML = remsaBild();
-let F, R;
+let F, R, RH, K9d = { z: 1, cx: 960, cy: 540 };
 
-// --- röken, lågan, fartstrecken ----------------------------------------------------------------------------------------------------
-function rok(id) { let h = '';
-  const r = rk(NU), ny = nos(r, RAKET.munstycke), k = r.s / RS;
-  if (id === '06a' || id === '06b2' || id === '06d') {   // en puff per slag ur munstycket, de stannar i världen
-    for (let i = Math.ceil((NU - 1.5 - TAKT0) / BEAT); i * BEAT + TAKT0 <= NU; i++) { const t0 = i * BEAT + TAKT0, u = (NU - t0) / 1.5; if (u < 0 || u >= 1 || t0 < { '06a': T0, '06b2': 68.68, '06d': 73.1 }[id]) continue;
-      const [x, y] = nos(rk(t0), RAKET.munstycke); h += puff(x - 30 * u * Math.sin(i), y + 40 + 60 * sm(u), 34 + 56 * Math.sqrt(u), 1 - sm((u - 0.45) / 0.55)); }
-    const fs = id === '06a' ? del(T0, T0 + 0.4, NU) : id === '06b2' ? 0.4 : 0.6;   // fartstreck bredvid raketen
-    for (let i = 0; i < 12; i++) { const sida = i % 2 ? 1 : -1, dx = sida * (320 + 380 * slump(i * 1.9)), fas = ((slump(i * 3.7) * 1700 + 900 * NU) % 1700) / 1700, y0 = r.y - 800 + fas * 1700, l = 220 + 260 * slump(i * 5.3), tona = Math.sin(Math.PI * fas);
-      h += fartStreck(r.x + dx, y0, l, slump(i), fs * tona); }
-  } else {   // loven och ut: ett spår av små silverpuffar och gnistor efter raketen
-    const s0 = id === '06c' ? UT[0] : LOV[0]; for (let i = Math.ceil((NU - 1.0 - s0) / 0.12); s0 + i * 0.12 <= NU; i++) { const t0 = s0 + i * 0.12, u = (NU - t0) / 1.0; if (u < 0 || u >= 1) continue;
-      const r0 = rk(t0); if ((r0.bak && id === '06b') !== (r.bak && id === '06b') && id === '06b') continue;   // spåret bakom månen ritas inte framför den
-      const [x, y] = nos(r0, RAKET.munstycke), q = r0.s / RS;
-      h += i % 5 === 0 ? silverGnista(x, y, 16 * q * Math.sin(Math.PI * u), 90 * u) : puff(x, y, q * (20 + 34 * Math.sqrt(u)), 0.9 * (1 - sm(u))); }
+// --- röken, lågan, fartstrecken (per raket) ---------------------------------------------------------------------------------------
+function rok(id, n) { let h = '', hb = '';
+  const r = rk(NU, n), ny = nos(r, RAKET.munstycke), k = r.s / RS;
+  if (id !== '9c') {   // en puff per slag ur munstycket, de stannar i världen
+    const t00 = { '9a': T0, '9b': T0, '9d': 62.9, '9e': NER[0] }[id];
+    for (let i = Math.ceil((NU - 1.5 - TAKT0) / BEAT); i * BEAT + TAKT0 <= NU; i++) { const t0 = i * BEAT + TAKT0 + 0.13 * n, u = (NU - t0) / 1.5; if (u < 0 || u >= 1 || t0 < t00) continue;
+      const [x, y] = nos(rk(t0, n), RAKET.munstycke), q = rk(t0, n).s / RS; h += puff(x - 30 * u * Math.sin(i + n), y + q * (40 + 60 * sm(u)), q * (34 + 56 * Math.sqrt(u)), 1 - sm((u - 0.45) / 0.55)); }
+    if (id === '9a' && n === 0) for (let i = 0; i < 12; i++) { const sida = i % 2 ? 1 : -1, dx = sida * (560 + 300 * slump(i * 1.9)), fas = ((slump(i * 3.7) * 1700 + 700 * NU) % 1700) / 1700, y0 = r.y - 800 + fas * 1700, l = 220 + 260 * slump(i * 5.3);
+      h += fartStreck(C[0] + dx, y0, l, slump(i), 0.5 * Math.sin(Math.PI * fas)); }
+  } else {   // varvet: ett spår av små silverpuffar och gnistor; spåret bakom månen ritas bakom den
+    for (let i = Math.ceil((NU - 1.0 - LOV[0]) / 0.12); LOV[0] + i * 0.12 <= NU; i++) { const t0 = LOV[0] + i * 0.12, u = (NU - t0) / 1.0; if (u < 0 || u >= 1 || i < 0) continue;   // inga puffar från lyftet (9a) under månen
+      const r0 = rk(t0, n), [x, y] = nos(r0, RAKET.munstycke), q = r0.s / RS;
+      const p = i % 5 === 0 ? silverGnista(x, y, 16 * q * Math.sin(Math.PI * u), 90 * u) : puff(x, y, q * (20 + 34 * Math.sqrt(u)), 0.9 * (1 - sm(u)));
+      if (r0.bak) hb += p; else h += p; }
   }
-  h += `<g transform="translate(${f1(ny[0])} ${f1(ny[1])}) scale(${k.toFixed(3)}) translate(${f1(-ny[0])} ${f1(-ny[1])})">${laga(ny[0], ny[1] - 6, r.v, id === '06d' || id === '06b2' ? 170 : 230, NU)}</g>`;
-  return h; }
+  const laga1 = `<g transform="translate(${f1(ny[0])} ${f1(ny[1])}) scale(${k.toFixed(3)}) translate(${f1(-ny[0])} ${f1(-ny[1])})">${laga(ny[0], ny[1] - 6, r.v, id === '9b' || id === '9d' || id === '9e' ? 170 : 230, NU + 0.4 * n)}</g>`;
+  if (r.bak) hb += laga1; else h += laga1;
+  return [h, hb]; }
 
-// --- katten i fönstret ------------------------------------------------------------------------------------------------------------
-function katt(id) {
-  const L = F.katt.L, l = liv(0.6); let f, p = {}, lyft = 0, dx = 0;
-  if (id === '06a') { const j = puls(T0 + 0.05, T0 + 0.35, T0 + 1.6, T0 + 2.1, NU), g = 0;
-    f = ans(L, 'glad', 'jatteglad', Math.max(j, g)); p = { armar: [8 + 70 * j, 8 + 70 * j], upp: 0.3 }; }
-  else if (id === '06b') f = ans(L, 'glad', 'jatteglad', 0.6 + 0.4 * Math.sin(NU * 2.2) ** 2);
-  else if (id === '06b2') { const o = puls(68.7, 68.9, 69.5, 69.9, NU); f = ans(L, o > 0.5 ? 'forvanad' : 'glad', o > 0.5 ? 'forvanad' : 'jatteglad', o > 0.5 ? 1 : del(69.6, 70.0, NU)); p = { armar: [8 + 60 * del(69.7, 70.0, NU), 8 + 60 * del(69.7, 70.0, NU)], upp: 0.3 }; }   // wow → jubel efter loven
-  else if (id === '06c') f = ans(L, 'jatteglad', 'jatteglad', 1);
-  else f = ans(L, 'glad', 'glad', 0);
-  let P = pos(L, p, l);
-  if (id === '06d') {   // vinken som i 04d: kroppen lutar åt vänster, högertassen vinkar bredvid huvudet bakom kroppen, 1,25 gånger/s
-    const k = puls(73.15, 73.55, 75.15, 75.55, NU), w = 2 * Math.PI * 1.25 * (NU - VINK), s = NU < VINK ? 0 : Math.sin(w) * del(VINK, VINK + 0.25, NU);
-    lyft = -14 * k; dx = -22 * k;
-    P = { ...P, armar: [P.armar[0], lerp(P.armar[1], 62 + 14 * s + 40.8, k)], fram: [P.fram?.[0] || 0, 0], luta: (P.luta || 0) + k * (LUTA_V + 1.5 * s) }; }
-  stallKatt(F.katt, lyft, dx); F.katt.rita(f, P, false); ringTass(F.katt);   // ringen från månscenen på högertassen (kullen/saker.js)
+// --- katten och hunden i fönstren: medaljerna på, glittrar på "glittrar", vinkar till varandra på "Hej, hej" -----------------------
+const varld = (fig, x, y) => { const m = $('kamera').getCTM().inverse().multiply(kropp(fig).getCTM()), p = new DOMPoint(x, y).matrixTransform(m); return [p.x, p.y]; };
+const MED_SKIVA = [MED_P[0], MED_P[1] + MED_L * 0.728];   // skivans mitt i riggen (medaljSvg med hals)
+function figur(id, n) {
+  const fig = n ? F.hund : F.katt, L = fig.L, sg = n ? 1 : ENSAM ? -0.7 : -1;   // ensam: sg −0,7, katten vinkar och tittar upp åt höger mot månen   // sg: den andra raketen ligger åt −sg (katten tittar åt höger, hunden åt vänster)
+  const gl = puls(GLITTRAR - 0.1, GLITTRAR + 0.15, GLITTRAR + 0.9, GLITTRAR + 1.2, NU), hej = HEJ[n];
+  let f, p = { rikt: 0 }, vk = 0, vs = 0;
+  if (id === '9a') { const j = puls(T0 + 0.05, T0 + 0.35, T0 + 1.4, T0 + 1.8, NU); f = ans(L, 'glad', 'jatteglad', Math.max(j, 0.4)); p = { armar: [8 + 60 * j, 8 + 60 * j], upp: 0.3 }; }
+  else if (id === '9b') { f = ans(L, 'glad', 'jatteglad', Math.max(0.5, gl)); p = { upp: -0.35 * gl, rikt: 0 }; }   // tittar ner på medaljen när den glittrar
+  else if (id === '9c') f = ans(L, 'glad', 'jatteglad', 0.6 + 0.4 * Math.sin(NU * 2.2 + n) ** 2);
+  else if (id === '9d') { const m = del(62.95, 63.3, NU);   // vänder sig mot den andra raketen och vinkar; den andra vinkar tillbaka på nästa "hej"
+    f = { ...ans(L, 'glad', 'jatteglad', 0.4 + 0.6 * puls(hej - 0.2, hej, 64.6, 64.85, NU)), titt: [-sg * 10 * m, -2 * m] }; p = { rikt: -sg * 0.6 * m, upp: 0.2 };
+    vk = puls(hej - 0.4, hej, 64.45, 64.85, NU); vs = NU < hej ? 0 : Math.sin(2 * Math.PI * 1.25 * (NU - hej)) * del(hej, hej + 0.25, NU); }
+  else { f = ans(L, 'glad', 'jatteglad', 0.5 + 0.5 * puls(SKRATT, SKRATT + 0.3, 66.2, 66.6, NU)); p = { upp: -0.4, rikt: 0.15 * sg }; }   // tittar ner mot månen
+  let P = pos(L, p, liv(0.6 + 0.1 * n));
+  // vinken som i förra refräng 2 (06d, godkänd): kroppen lutar bort och glider lite åt sidan, armen mot den andra raketen kommer upp bredvid
+  // huvudet inne i fönstret (bakom kroppen) och vinkar 1,25 gånger/s; hunden spegelvänt. Kattens armvila −40,8° (kaj-arm-r.png).
+  if (vk) { const a = 82 + 16 * vs + 40.8;   // högre än 06d (82° som i racets vink), tassen syns över kragen
+    P = { ...P, armar: n ? [lerp(P.armar[0], a, vk), P.armar[1]] : [P.armar[0], lerp(P.armar[1], a, vk)], luta: (P.luta || 0) + vk * sg * (9 - 1.5 * vs) }; }
+  stallKatt(fig, -14 * vk, 22 * sg * vk); fig.rita(f, P, false);
+  medaljPa(fig, 5 * Math.sin(2 * Math.PI * (NU - 0.2 * n) / (2 * BEAT)), Math.max(gl, 0.3 * bump(hej, hej + 0.6, NU)));
 }
+// glitter på medaljerna: gnistor runt skivan på "glittrar" (i världen, så att de inte klipps av fönstret)
+function glitter(id) { if (id !== '9b') return ''; let h = '';
+  for (const fig of ENSAM ? [F.katt] : [F.katt, F.hund]) { const [mx, my] = varld(fig, ...MED_SKIVA);
+    for (let i = 0; i < 4; i++) { const t0 = GLITTRAR + 0.12 * i + 0.05 * (fig === F.hund), u = (NU - t0) / 0.7; if (u < 0 || u >= 1) continue;
+      const a = 2.1 * i + 0.7, d = 26 + 18 * u; h += silverGnista(mx + d * Math.cos(a), my + d * Math.sin(a) - 6, 18 * Math.sin(Math.PI * u), 60 * u); } }
+  return h; }
 
 // --- månen --------------------------------------------------------------------------------------------------------------------------
 function manen(id) {
-  const r = rk(NU);
-  if (id === '06a') { const u = sm((NU - T0) / 2.2); return u >= 1 ? '' : mane(C[0] + 330, C[1] + 820 + 700 * u, 210 * (1 - 0.35 * u), { rot: -40 * u, titt: [-6, -6], le: 1.3 }); }
-  if (id === '06d' || id === '06b2') return '';
-  const d = Math.hypot(r.x - C[0], r.y - C[1]) || 1, titt = [9 * (r.x - C[0]) / d, 7 * (r.y - C[1]) / d];
-  const skratt = id === '06c' ? puls(71.0, 71.25, 72.6, 72.9, NU) : 0;   // skrattar när raketen åker förbi
-  return mane(C[0], C[1] + 6 * Math.sin(NU * 1.2) - 10 * skratt * Math.abs(Math.sin(NU * 13)), MR, { rot: 4 * Math.sin(NU * 0.8), sken: 0.8 + 0.2 * Math.sin(NU * 2.4), le: 1.4 + 0.9 * skratt, blink: Math.max(bump(67.4, 67.6, NU), skratt * 0.85), titt });
+  if (id === '9b') return '';
+  if (id === '9d') return ENSAM ? mane(K9d.cx + (1560 - 960) / K9d.z, K9d.cy + (300 - 540) / K9d.z + 5 * Math.sin(NU * 1.2) / K9d.z, 150 / K9d.z, { le: 1.3 + 0.5 * puls(64.3, 64.5, 64.7, 64.85, NU), blink: bump(64.35, 64.6, NU), titt: [-8, 6] }) : '';   // ensam: månen uppe till höger vinkar tillbaka med en blinkning
+  if (id === '9a') { const u = sm((NU - T0) / 1.7); return mane(C[0] + 60, C[1] + 1150 + 500 * u, 260 * (1 - 0.3 * u), { rot: -30 * u, titt: [0, -8], le: 1.3 }); }   // sjunker bort under raketerna
+  const [ax, ay] = fot(rk(NU, 0)), [bx, by] = fot(rk(NU, ENSAM ? 0 : 1)), mx = (ax + bx) / 2, my = (ay + by) / 2, d = Math.hypot(mx - C[0], my - C[1]) || 1;
+  const skratt = id === '9e' ? puls(SKRATT, SKRATT + 0.25, 66.0, 66.3, NU) : 0;
+  return mane(C[0], C[1] + 6 * Math.sin(NU * 1.2) - 10 * skratt * Math.abs(Math.sin(NU * 13)), MR, { rot: 4 * Math.sin(NU * 0.8), le: 1.4 + 0.9 * skratt + 0.4 * del(66.0, 66.6, NU), blink: Math.max(bump(61.2, 61.4, NU), skratt * 0.85), titt: [9 * (mx - C[0]) / d, 7 * (my - C[1]) / d] });
 }
 
 window.seek = t => {
   NU = Math.min(T0 + t, T1 - 0.001); const id = ID.findLast(k => k[1] <= NU)[0];
-  const r = rk(NU), [fx, fy] = fot(r);
-  stallRaket(R, fx, fy, r.v, r.s); glans(R, (NU - GLITTRAR + 0.2) / 0.9, NU); katt(id);
-  const vf = R.tillVarld(RAKET.fonster);
+  RH.g.style.display = ENSAM ? 'none' : '';
+  (ENSAM ? [R] : [R, RH]).forEach((r0, n) => { const r = rk(NU, n), [fx, fy] = fot(r); stallRaket(r0, fx, fy, r.v, r.s); glans(r0, (NU - GLITTRAR + 0.2 + 0.15 * n) / 0.9, NU);
+    const lag = r.bak && id === '9c' ? $('bakom') : $('raket'); if (r0.g.parentNode !== lag) lag.appendChild(r0.g); });   // bakom månen: raketen flyttas bakom skivan (aldrig genom den)
+  figur(id, 0); if (!ENSAM) figur(id, 1);
+  const vf = R.tillVarld(RAKET.fonster), vh = ENSAM ? vf : RH.tillVarld(RAKET.fonster);
   let K;
-  // stilla, närmare utsnitt; högst en åkning per rad, 0,6–1,7 s, med stopp (granskningen p. 11, 2026-12-02)
-  if (id === '06a') K = kamera(1.5, r.x + 70, r.y - 80);   // halvnära, följer raketen, stilla utsnitt
-  else if (id === '06b') K = kamera(1.15, C[0], C[1] + 20);   // halvnära: månen ca 45 % av höjden, raketen minst 35 %, kameran står still
-  else if (id === '06b2') K = kamera(2.5, vf[0] - 40, vf[1] + 10);   // närbild: kattens ansikte när raketen kommer ur loven
-  else if (id === '06c') K = kamera(1.12, C[0] - 40, C[1] + 60);   // månen skrattar, raketen åker förbi framför
-  else { const u = sm((NU - 73.1) / 1.5); K = kamera(lerp(2.7, 2.3, u), vf[0] - lerp(30, 110, u), vf[1] + lerp(-10, 25, u)); }   // närbild katten, drar ut lite och stannar
-  const mn = manen(id);
-  $('mane').innerHTML = mn;
-  $('rok').innerHTML = rok(id);
-  // bakom månen: en kopia av månen ovanpå raketen, så att raketen åker in bakom skivan (aldrig genom den)
-  $('frammoln').innerHTML = id === '06b' && r.bak ? mn : '';
-  $('gnistor').innerHTML = '';   // gnistorna på "glittrar" ligger nu i månscenen
+  if (id === '9a') { const b = ENSAM ? 0 : 1, m = [(rk(NU, 0).x + rk(NU, b).x) / 2, (rk(NU, 0).y + rk(NU, b).y) / 2]; K = kamera(ENSAM ? 1.15 : 0.95, m[0], m[1] - 40); }   // helbild, följer raketerna uppåt
+  else if (id === '9b') K = kamera(lerp(1.75, 1.85, sm((NU - 57.7) / 1.1)), (vf[0] + vh[0]) / 2, (vf[1] + vh[1]) / 2 + 40);   // båda fönstren, medaljerna
+  else if (id === '9c') K = kamera(1.15, ENSAM ? C[0] - 330 : C[0], C[1] + 20);   // månen och varvet, kameran står still
+  else if (id === '9d') K = ENSAM ? kamera(1.6, vf[0] + 260, vf[1] - 40) : kamera(1.45, (vf[0] + vh[0]) / 2, (vf[1] + vh[1]) / 2 + 30);   // båda fönstren: vinkarna; ensam: katten till vänster, månen uppe till höger
+  else { const u = sm((NU - NER[0]) / 2.4); K = kamera(lerp(1.1, 1.35, u), C[0], C[1] - lerp(420, 330, u)); }   // ner mot månen, drar in lite
+  K9d = K; $('mane').innerHTML = manen(id);
+  const [r0, rb0] = rok(id, 0), [r1, rb1] = ENSAM ? ['', ''] : rok(id, 1);
+  $('rok').innerHTML = r0 + r1; $('rokbak').innerHTML = rb0 + rb1;
+  $('gnistor').innerHTML = glitter(id);
   boil(NU); window.kant?.uppdatera();
 };
 const E = 'assets/ljud/effekter/';
-window.LJUD = [['sus/sus-1', T0, 0.7, 2.2], ['maansken/maansken-2', 65.95, 0.3, 3.0], ['swoosh/swoosh-3', 66.4, 3.5, 1.2], ['swoosh/swoosh-4', 67.7, 3.7, 1.2], ['swoosh/swoosh-2', 70.95, 1.2, 1.2],
-  ['fniss/fniss-6', 71.05, 1.0, 1.6], ['glitter/glitter-2', 73.2, 0.4, 2.0]]   // varje effekt toppar ca −20 till −24 dB (granskningen p. 3); maansken-1 och fniss-3 var nästan tysta
+window.LJUD = [['sus/sus-1', T0, 0.7, 2.2], ['tindra/tindra-1', GLITTRAR, 0.3, 1.6], ['glitter/glitter-2', GLITTRAR + 0.1, 0.4, 1.6], ['maansken/maansken-2', 58.9, 0.3, 3.0],
+  ['swoosh/swoosh-3', 59.6, 3.5, 1.2], ['swoosh/swoosh-4', 61.1, 3.7, 1.2], ['fniss/fniss-6', SKRATT + 0.05, 1.0, 1.6], ['sus/sus-1', 65.6, 0.5, 1.8]]   // nivåerna som i förra refräng 2 (ca −20 till −24 dB)
   .map(([n, s, vol, langd]) => ({ fil: `${E}${n}.m4a`, t: s - T0, vol, langd, fadeIn: 0.002 }));
 window.ready = (async () => {
   await laddaRiggar();
-  R = byggRaket($('raket'));
-  F = { katt: ny('katt', R.inne, { kant: false }) };
-  stallKatt(F.katt); hjalm(F.katt);   // hjälmen ur ../kullen/saker.js, som i månscenen
+  R = byggRaket($('raket')); RH = byggRaket($('raket'), HUNDRAKET, '-h');
+  F = { katt: ny('katt', R.inne, { kant: false }), hund: ny('hund', RH.inne, { kant: false }) };
+  stallKatt(F.katt); stallKatt(F.hund); hjalm(F.katt); hjalm(F.hund);   // hjälmarna från månen (kullen/saker.js)
   await bilderKlara(); window.seek(0); return true;
 })();

@@ -1,22 +1,20 @@
-// 071 Silversången: silverdiscot (storyboard 07f–08m, sångtid 87,2–119,4). Matchklippet: månen i resan blir discokulan, samma cirkel
-// (mitt (960, 520) i bild, radie 300) och samma snurr (medurs 40°/s, vinkeln 0 på klippet), sedan drar kameran ut och kulan hänger liten
-// överst i mitten och svänger tillbaka i snöret. Efter 88,35 följer discot 013 Röda sångens disco (Sanna 2026-12-02: "no moon window and
-// more similar to red disco style composition and styling"): samma rum (013:s platta omfärgad till silver, lager/disco.py), kulan
-// [960, 128, 76] med vit kant, fyra mjuka käglor och glidande fläckar bakom figurerna, tre stora figurer på rad (574 px, fötterna på 985),
-// solona som egna bilder (djuret ensamt stort mitt i bild, zoom 1,3), stjärnregn runt den som dansar, dansmärket uppe till höger,
-// varm ton och vinjett. Silver med kobolt, ljuset lägre än i 013. Dansen som 006 v2 (lk-figur 3c): tyngden på slaget, huvudet och
-// svansen efter i fas. "Vinka till månen!": alla vinkar upp mot kulan, som tar månens plats och svänger lite i snöret.
-// Hårt klipp på 119,4 (slaget 119,31) mitt i vinken. Allt räknas ur sångtiden NU.
-const T0 = 87.2, T1 = 119.4;
+// 071 Silverracet: silverdiscot, sångtid 86,0–106,0 (plan-silverracet.md). Matchklippet från mellanspelet: myntet blir discokulan, samma cirkel
+// (mitt (960, 520) i bild, radie 300), sedan drar kameran ut till 013:s disco (lager/disco.py): kulan överst i mitten, katten och ugglan,
+// käglor och fläckar bakom, dansmärket uppe till höger, varm ton och vinjett. Katten har medaljen på (kullen/saker.js medaljPa).
+// "Danspaus!" 86,0 · "(Danspaus!)" 88,0 · varv 1 i grupp: klappa 89,3 · vinka till månen 91,4 · klappa 93,56 · vinka en gång till 95,54 ·
+// varv 2: katten klappar 96,7 (solo) · ugglan vinkar 100,04 (solo) · båda klappar 102,54 · båda vinkar 104,83 (utan hunden, Sanna 2026-12-03) · klipp till sista refrängen 106,0.
+// "Klapp, klapp, klapp" är halvslag (mätt ur ljudet, klappen > 1,5 kHz): 90,30 · 94,77 · 99,25 · 104,00 och 0,28 och 0,56 s efter.
+// De vinkar upp mot kulan (den har månens plats), kulan svänger i snöret. Dansen som 006 v2 (lk-figur 3c). Förra sångens version i aldre/.
+const T0 = 86.0, T1 = 106.0;
 window.DURATION = T1 - T0; window.SANG = [T0, T1];
 
-// takten i discot, mätt med librosa 2026-12-02 (84–121 s): slagen på 1,6304 + n × 0,54989 (avviker från varld.js:s TAKT0, som gäller de första 60 s)
-const DB = 0.54989, D0 = 1.6304, takt = t => (t - D0) / DB;
+// takten i discot, mätt ur Silverracets tagning 2026-12-03 (84–107 s, onset-autokorrelation): slagen på 84,146 + n × 0,55928 (107,3 slag/min)
+const DB = 0.55928, D0 = 84.146, takt = t => (t - D0) / DB;
 const GUNG = y => Math.sin(Math.PI / 2 * Math.cos(Math.PI * y));   // ±1 på slaget, mjuk däremellan
 const ease = sm;
 
 // --- platsen ------------------------------------------------------------------------------------------------------------------------
-const HOJD = 530, GOLV = 985, FX = { katt: 300, hund: 960, uggla: 1620 };   // större djur (Sanna 2026-12-02: "bigger animals"); 530 och 660 isär så att kattens svans aldrig når hundens arm   // 013: fötterna på 985, tre på rad. Katten, hunden och ugglan är bredare än 013:s djur, så 460 px höga och 610 isär: svansar och armar når aldrig grannen
+const HOJD = 530, GOLV = 985, FX = { katt: 560, uggla: 1360 };   // utan hunden (Sanna 2026-12-03: "skip the dog"): katten och ugglan, 800 isär   // större djur (Sanna 2026-12-02: "bigger animals"); 530 och 660 isär så att kattens svans aldrig når hundens arm   // 013: fötterna på 985, tre på rad. Katten, hunden och ugglan är bredare än 013:s djur, så 460 px höga och 610 isär: svansar och armar når aldrig grannen
 const SK = { katt: HOJD / 711, hund: HOJD / 717, uggla: HOJD / 760 };   // lika stora: kroppsbilden fötter–hjässa 711 / 717 / 760 px i riggen
 const KULA = [960, 128, 76];         // 013:s kula: liten, överst i mitten
 
@@ -28,29 +26,26 @@ const ZK = 300 / KULA[2], START = [ZK, KULA[0], KULA[1] - (520 - 540) / ZK];
 // tippningen samtidigt. Huvudena kommer in i bildens underkant först när zoomen är under ca 1,6 (granskningen 12: inget jättestort
 // hundansikte förbi kameran), sedan glider gruppen upp på plats.
 function utdragning() {
-  const u = ease((NU - 87.35) / 1.0), z = Math.exp(lerp(Math.log(ZK), Math.log(HEL[0]), u));
+  const u = ease((NU - 86.15) / 1.0), z = Math.exp(lerp(Math.log(ZK), Math.log(HEL[0]), u));
   const tak = GOLV - HOJD - 540 / z + 640 * kl((1.6 - z) / 0.6);   // bildens underkant högst så här långt ner i figurerna
   return [z, 960, Math.min(lerp(START[2], HEL[2], u), tak)];
 }
 // varv 2 (granskning-dramatik D11): "Snurra runt!" närbild på kulan som snurrar, "Stampa med foten!" lite närmare och lägre, fötterna
 // mot golvet med glitterdamm i stampen (alla tre hela i bild), "Hoppa högt!" och "Vinka till månen!" i helbild (kulan syns)
-const KULNARA = [3.1, 960, 205], STAMP = [1.05, 960, 510];   // underkanten på golvet (y 1074), fötterna nära bildens nederkant
-// [från, kamera, vilka syns]: solona varv 1 på raderna; ugglans "Hoppa högt!" (0,7 s) i helbilden i stället för en egen kort bild
-// (granskningen M12), helbilden står kvar över "Vinka till månen!". Discot utan sång: ett solo var på fyra slag (ugglan får sina 2,2 s här),
-// sedan gruppen. Varv 2 som ovan.
-const KLIPP = [[87.2, null, 'khu'], [89.8, SOLOK, 'k'], [91.9, SOLOK, 'h'], [94.1, HEL, 'khu'],
-  [100.61, SOLOK, 'k'], [102.81, SOLOK, 'h'], [105.01, SOLOK, 'u'], [107.21, HEL, 'khu'],
-  [110.4, KULNARA, 'khu'], [112.0, STAMP, 'khu'], [115.0, HEL, 'khu']];
+const NARA = [1.15, 960, 600];   // gruppen lite närmare (huvud till knän) på andra klapp-raden, alla tre hela i bredd
+// [från, kamera, vilka syns]: varv 1 i grupp, varv 2 ett solo per rad (djuret ensamt mitt i bild), sista vinken i grupp
+const KLIPP = [[86.0, null, 'ku'], [89.3, HEL, 'ku'], [93.56, NARA, 'ku'], [95.54, HEL, 'ku'],
+  [96.7, SOLOK, 'k'], [100.04, SOLOK, 'u'], [102.54, NARA, 'ku'], [104.83, HEL, 'ku']];   // utan hunden: ugglans solo vinkar, klappa tillsammans
 
 // --- rörelserna (sångtid), en lista per figur. Byten glider över 0,4 s ------------------------------------------------------------
-const V2 = [[96.3, 'dans'], [110.4, 'snurra'], [112.0, 'stampa'], [115.0, 'hoppa'], [116.5, 'vinka']];
+const V1 = [[89.3, 'klapp'], [91.4, 'vinka'], [93.56, 'klapp'], [95.54, 'vinka']];
 const TUR = {
-  katt: [[87.2, 'dans'], [89.8, 'vicka'], [91.9, 'titta'], [94.8, 'vinka'], ...V2],
-  hund: [[87.2, 'dans'], [89.8, 'titta'], [91.9, 'klapp'], [94.1, 'titta'], [94.8, 'vinka'], ...V2],
-  uggla: [[87.2, 'dans'], [89.8, 'titta'], [94.1, 'hopp1'], [94.8, 'vinka'], ...V2] };
+  katt: [[86.0, 'dans'], ...V1, [96.7, 'klapp'], [100.04, 'titta'], [102.54, 'klapp'], [104.83, 'vinka']],
+  uggla: [[86.0, 'dans'], ...V1, [96.7, 'titta'], [100.04, 'vinka'], [102.54, 'klapp'], [104.83, 'vinka']] };
+const KLAPP_C = [D0 + 11 * DB, D0 + 19 * DB, D0 + 27 * DB, D0 + 35.5 * DB];   // första "klapp" i varje klapprad (90,30 · 94,77 · 99,25 · 104,00)
 const OGON = { katt: 0, hund: 3, uggla: 6 };   // ögonens fas: blundar aldrig alla samtidigt
 const VINK0 = { katt: 0.1, hund: 0.35, uggla: 0.6 };   // vinkningarna 0,25 s isär
-const VINK = [[94.8, 96.45], [116.5, 120.0]];   // sista vinkningen klipps mitt i (119,4)
+const VINK = [[91.4, 93.56], [95.54, 96.7], [100.04, 102.54], [104.83, 106.6]];   // sista vinkningen klipps mitt i (106,0)
 const VARM = { katt: 0, hund: 0, uggla: 1 }, VSIDA = { katt: 1, hund: 0, uggla: -1 };   // ytterarmen vinkar (0 = bildens vänstra), aldrig in mot grannen; blicken och vridningen mot kulan
 
 // 006 v2:s dans (lk-figur 3c): riggens dansa (mittdelen) satt på slagen, ett steg åt sidan per slag, kroppen sjunker på slaget,
@@ -74,15 +69,17 @@ function vinkV(u, W, bas = 62, amp = 14) {
 function rorelse(n, typ, t0) {
   const L = F[n].L, x = takt(NU), s = GUNG(x), e = GUNG(x - 0.22), ee = GUNG(x - 0.4), ner = (1 + Math.cos(2 * Math.PI * x)) / 2;
   const P = o => ({ ...L.POSE0, ...o }), c8 = ((x + OGON[n]) % 8 + 8) % 8, glad = ans(L, 'glad', 'jatteglad', c8 >= 5 ? 1 : 0);   // hårt byte på slaget: aldrig halva ögon
-  if (typ === 'dans') return [glad, P(dans(L, NU < 87.9 ? 0.75 : 1, NU >= 96.3))];
+  if (typ === 'dans') return [glad, P(dans(L, NU < 86.7 ? 0.75 : 1, NU >= 87.7))];
   if (typ === 'titta') return [ans(L, 'glad', 'jatteglad', 0), P({ ...dans(L, 0.55, false), rikt: 0.05 * e })];   // syns inte (solot är en egen bild), dansar lugnt
   if (typ === 'vicka') {   // "Vicka på rumpan!": stora mjuka svängar på slagen, överkroppen emot, svansen efter
     const [, p] = L.ROR.dansa(1 + (((x / 2 + 0.25) % 1) + 1) % 1);
     return [glad, P({ ...p, x: 44 * s, luta: 6 * s, boj: -4 * e, lyft: -10 * (1 - ner), strack: -0.024 * ner, bred: 0.02 * ner, rikt: 0.12 * e, svans: 16 * ee,
       armar: p.armar.map(a => 0.6 * a), oron: [6 * e, 6 * e], benY: [-26 * Math.max(0, s), -26 * Math.max(0, -s)], ben: [5 * Math.max(0, s), 5 * Math.max(0, -s)] })]; }
-  if (typ === 'klapp') {   // händerna möts över magen på varje slag (006 v2 klapp: riggens klapp satt på slagen), kroppen gungar lite med
-    const [fk, pk] = L.ROR.klappa(1 + (((x + 0.5) % 3 + 3) % 3 - 0.5) * 0.5);
-    return [glad, { ...pk, x: 14 * s, luta: 2 * s, rikt: 0.06 * e, lyft: (pk.lyft || 0) - 8 * (1 - ner) }]; }
+  if (typ === 'klapp') {   // riggens klapp (händerna möts på 1,0 · 1,5 · 2,0 i dess 3 s-loop) utdragen så att tassarna möts på "klapp, klapp, klapp"
+    // (halvslagen KLAPP_C, + DB/2, + DB); före loopen dansar de lugnt på "Klappa händerna" och glider in i klappen, kroppen gungar med
+    const c1 = KLAPP_C.find(c => c > t0), T = 1 + (NU - c1) / (DB / 2) * 0.5, k = sm(T / 0.4);
+    const [fk, pk] = L.ROR.klappa(kl(T, 0, 2.999)), d = P(dans(L, 0.55, false)), pk2 = { ...pk, x: 14 * s, luta: 2 * s, rikt: 0.06 * e, lyft: (pk.lyft || 0) - 8 * (1 - ner) };
+    return k >= 1 ? [fk, pk2] : [L.blanda(glad, fk, k), { ...pk2, ...L.blandaPose(d, pk2, k) }]; }
   if (typ === 'hopp1') {   // "Hoppa högt!" (0,7 s): ett hopp, hukar på 94,1, landar 94,76 (riggens hopp, tiden utdragen)
     const [, p] = L.ROR.hoppa(kl(0.35 + (NU - 94.18) / 0.58, 0.02, 1.64)); return [ans(L, 'glad', 'jatteglad', 1), { ...p, lyft: 0.9 * p.lyft }]; }
   if (typ === 'hoppa') {   // ett hopp per två slag, landar på slaget (006 v2 hopp), 0,8 så att ingen når kulan
@@ -128,24 +125,24 @@ function kulan(cx, cy, r, vinkel, fas) {
 }
 // kulan hänger i snöret från taket (svängpunkt (960, −10)). Rutornas vinkel: 40°/s på klippet, dämpad sväng tillbaka. På "Vinka till
 // månen!" svänger kulan mjukt i snöret när alla vinkar upp mot den (kulan har tagit månens plats).
-const SVANG = [94.9, 116.6], HANG = -10;
+const SVANG = [91.5, 95.6, 100.1, 104.9], HANG = -10;
 function kulLage() {
   const u = Math.max(0, NU - T0), w = 2 * Math.PI / 1.6;
   let a = 0; for (const s0 of SVANG) { const q = NU - s0; if (q > 0) a += 4 * Math.sin(2 * Math.PI * q / 1.9) * Math.exp(-0.35 * q) * del(0, 0.4, q); }
   const L = KULA[1] - HANG, r = a * Math.PI / 180;
   return { x: KULA[0] + L * Math.sin(r), y: HANG + L * Math.cos(r), r: KULA[2], a, vinkel: 40 / w * Math.sin(w * u) * Math.exp(-1.6 * u) };
 }
-const SNURR = [110.4, 112.0];   // "Snurra runt!": rutorna snurrar fort
+const SNURR = [900, 901.6];   // "Snurra runt!" finns inte i Silverracet (koden kvar, utanför filmen)
 const SNURR_FAS = t => 40 * (t - T0) + 900 * sm((t - SNURR[0]) / (SNURR[1] - SNURR[0]));   // rutorna: 40°/s, 2,5 extra varv på raden
-const stjD = r => { const k = r * 0.28; return `M0 ${-r}L${k} ${-k}L${r} 0L${k} ${k}L0 ${r}L${-k} ${k}L${-r} 0L${-k} ${-k}Z`; };
+const stjFyra = r => { const k = r * 0.28; return `M0 ${-r}L${k} ${-k}L${r} 0L${k} ${k}L0 ${r}L${-k} ${k}L${-r} 0L${-k} ${-k}Z`; };
 // kulans vita kant (013: r + 6) växer fram 87,2–87,6, så att kulan är lika stor som månen på klippet (månens kant ingår i dess radie 298).
 // Ingen kant.js på kulan: den räknar kanten ur höjden med snöret och blev 30 px tjock.
 function kula() {
   const { x, y, r, vinkel } = kulLage(), fas = SNURR_FAS(NU), q = ((takt(NU) % 1) + 1) % 1, gl = Math.max(0, 1 - q / 0.3);   // 013: en vit glimt på varje slag
   let h = `<line x1="${f1(KULA[0])}" y1="-700" x2="${f1(KULA[0])}" y2="${HANG}" stroke="#E8ECF4" stroke-width="5"/><line x1="${f1(KULA[0])}" y1="${HANG}" x2="${f1(x)}" y2="${f1(y - r)}" stroke="#E8ECF4" stroke-width="5"/>
-    <circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r + 6 * ease((NU - 87.2) / 0.4))}" fill="#fff"/>` + kulan(x, y, r, vinkel, fas);
+    <circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r + 6 * ease((NU - 86.0) / 0.4))}" fill="#fff"/>` + kulan(x, y, r, vinkel, fas);
   [[-0.4, -0.3, 0.24, 0.4]].forEach(([dx, dy, rr, o]) => { h += silverGnista(x + dx * r, y + dy * r, rr * r * (0.6 + 0.4 * o), 20 * NU); });
-  h += `<path d="${stjD(22)}" fill="#fff" opacity="${f1(0.7 * gl)}" transform="translate(${f1(x - 0.42 * r)} ${f1(y - 0.47 * r)}) scale(${(0.5 + 0.6 * gl).toFixed(2)})"/>`;
+  h += `<path d="${stjFyra(22)}" fill="#fff" opacity="${f1(0.7 * gl)}" transform="translate(${f1(x - 0.42 * r)} ${f1(y - 0.47 * r)}) scale(${(0.5 + 0.6 * gl).toFixed(2)})"/>`;
   // inget glitter bredvid kulan (Sanna 2026-12-02: "a bit less light effects overall"): bara glimten på slaget
   $('kula').innerHTML = h;
 }
@@ -157,7 +154,7 @@ const FLACK = [[460, 900, 210, 66, 360, 40, 13, 0], [1250, 980, 240, 76, 420, 36
   [350, 420, 98, 98, 220, 120, 14, 1.0], [1560, 360, 90, 90, 240, 140, 12, 3.2], [980, 280, 106, 106, 460, 56, 17, 5.1]];
 const KAGLA = [-58, -22, 22, 58];
 function ljus() {
-  const on = del(87.3, 88.3, NU), x = takt(NU), n = Math.floor(x / 4), ov = kl((x / 4 - n) * 4 * DB / 0.6), k = NU - T0;
+  const on = del(86.1, 87.1, NU), x = takt(NU), n = Math.floor(x / 4), ov = kl((x / 4 - n) * 4 * DB / 0.6), k = NU - T0;
   const ton = j => { const a = hexrgb(DL[(j + 600) % 6]), b = hexrgb(DL[(j + 601) % 6]); return `rgb(${a.map((v, q) => Math.round(lerp(v, b[q], ov)))})`; };
   const { x: kx, y: ky } = kulLage(), sn = SNURR_FAS(NU) / 40, snurr = puls(SNURR[0], SNURR[0] + 0.3, SNURR[1], SNURR[1] + 0.6, NU);
   if (on < 0.01) { $('ljus').innerHTML = ''; return; }
@@ -172,7 +169,7 @@ function stjarnregn(xs, ym, rx, ry, t) {
   for (let i = 0; i < 5; i++) {
     const v = i / 5 * 2 * Math.PI + 0.4 + vr, g = Math.max(0, Math.sin(2 * Math.PI * (t / 1.8 + i * 0.37))) ** 2; if (g < 0.03) continue;
     const x = xs + rx * Math.cos(v), y = ym + ry * Math.sin(v) - 30 * Math.sin(v * 2 + t);
-    h += `<path d="${stjD(9 + (i % 3) * 4)}" fill="#fff" opacity="0.75" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(25 * g)}) scale(${g.toFixed(3)})"/>`; }
+    h += `<path d="${stjFyra(9 + (i % 3) * 4)}" fill="#fff" opacity="0.75" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(25 * g)}) scale(${g.toFixed(3)})"/>`; }
   return h;
 }
 
@@ -181,7 +178,7 @@ function damm() {
   const x = takt(NU); let h = '';
   for (const n0 of [Math.floor(x), Math.floor(x) - 1]) { const q = (x - n0) * DB; if (q < 0 || q > 0.7 || n0 * DB + D0 < 112.0) continue;
     const sida = n0 & 1 ? 1 : -1;
-    for (const n of ['katt', 'hund', 'uggla']) for (let i = 0; i < 5; i++) {
+    for (const n of ['katt', 'uggla']) for (let i = 0; i < 5; i++) {
       const fx = FX[n] + sida * 55 + (slump(i * 3.1 + n0) - 0.5) * 70, v = 140 + 90 * slump(i * 1.7 + n0), y = GOLV - v * q + 260 * q * q, o = 0.8 * (1 - q / 0.7);
       h += `<circle cx="${f1(fx + (slump(i * 5.3 + n0) - 0.5) * 60 * q)}" cy="${f1(y)}" r="${f1(3 + 3 * slump(i + n0))}" fill="#fff" opacity="${f1(o)}"/>`; } }
   return h;
@@ -197,14 +194,13 @@ window.seek = t => {
   kamera(K[0], K[1], K[2]);
   ljus(); kula();
   let regn = '';
-  for (const n of ['katt', 'hund', 'uggla']) {
+  for (const n of ['katt', 'uggla']) {
     const syns = kl0[2].includes(n[0]); F[n].vis(syns); if (!syns) continue;
     const [f, p] = lage(n), x = solo ? 960 : FX[n];
     F[n].stall(x, GOLV, SK[n]); F[n].rita(f, p);
-    if (n === 'katt') ringTass(F[n]);   // silverringen på högra tassen sedan månen (071-kullen, Sanna 2026-12-02)
-    if (solo || NU >= 110.4) regn += stjarnregn(x + (p.x || 0) * SK[n], GOLV + (p.lyft || 0) * SK[n] - HOJD * 0.55, HOJD * 0.62, HOJD * 0.5, NU + n.length * 0.7);
+    if (n === 'katt') medaljPa(F[n], 6 * GUNG(takt(NU) - 0.4));   // medaljen från månen (bara katten vann, Sanna 2026-12-03), svänger efter i takten
+    if (solo) regn += stjarnregn(x + (p.x || 0) * SK[n], GOLV + (p.lyft || 0) * SK[n] - HOJD * 0.55, HOJD * 0.62, HOJD * 0.5, NU + n.length * 0.7);
   }
-  if (kl0[1] === STAMP) regn += damm();
   $('gnistor').innerHTML = regn;
   $('marken').innerHTML = dansmarke(NU);
   $('over').innerHTML = TON + mork();
@@ -214,8 +210,8 @@ window.seek = t => {
 const E = 'assets/ljud/effekter/';
 // nivåerna (granskningen 3): varje effekt toppar runt −22 dB i discot-effekter.wav. tindra-1 och -2 är nästan tomma filer (ett klick), inte med.
 // Ingen effekt på klappen (kören klappar).
-window.LJUD = [['pling/pling-2', 87.2, 0.3, 1.2], ['disco-skimmer/disco-skimmer-1', 87.25, 0.45, 2.5], ['tindra/tindra-4', 94.85, 0.28, 1.6], ['glitter/glitter-1', 100.65, 0.35, 2.5], ['tindra/tindra-3', 110.45, 0.28, 1.8],
-  ['tindra/tindra-4', 116.55, 0.28, 1.6]].map(([n, s, vol, langd]) => ({ fil: `${E}${n}.m4a`, t: s - T0, vol, langd }));
+window.LJUD = [['pling/pling-2', 86.0, 0.3, 1.2], ['disco-skimmer/disco-skimmer-1', 86.05, 0.45, 2.5], ['tindra/tindra-4', 91.45, 0.28, 1.6], ['glitter/glitter-1', 96.75, 0.35, 2.5],
+  ['tindra/tindra-4', 104.9, 0.28, 1.1]].map(([n, s, vol, langd]) => ({ fil: `${E}${n}.m4a`, t: s - T0, vol, langd }));
 
 document.querySelector('defs').insertAdjacentHTML('beforeend', `<filter id="ljusoskarpa" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="30"/></filter><filter id="kaglaoskarpa" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="9"/></filter>
   <linearGradient id="kagla" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1150"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.5"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
@@ -224,7 +220,7 @@ document.querySelector('defs').insertAdjacentHTML('beforeend', `<filter id="ljus
   <filter id="markkorn" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="9" result="v"/><feDisplacementMap in="SourceGraphic" in2="v" scale="4" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -6 2.3" result="p"/><feComposite in="p" in2="d" operator="in" result="pk"/><feMerge><feMergeNode in="d"/><feMergeNode in="pk"/></feMerge></filter>`);
 // varm ton och vinjett över allt (013), dansmärket under
 // matchklippet: mörk kant runt kulan de första 0,35 s, så att ljusheten inte hoppar från månbildens marinblå (Sanna 2026-12-02)
-const mork = () => { const k = 1 - ease((NU - 87.2) / 0.35); return k > 0.001 ? `<rect width="1920" height="1080" fill="url(#klippmork)" opacity="${f1(k)}"/>` : ''; };
+const mork = () => { const k = 1 - ease((NU - 86.0) / 0.35); return k > 0.001 ? `<rect width="1920" height="1080" fill="url(#klippmork)" opacity="${f1(k)}"/>` : ''; };
 const TON = `<rect width="1920" height="1080" fill="#FFB27A" opacity="0.07" style="mix-blend-mode:soft-light"/><rect width="1920" height="1080" fill="url(#vinjett)" opacity="0.13"/>`;
 
 // ovanför rummet (syns i utdragningen): väggen speglad uppåt, så att blänken fortsätter utan skarv
@@ -232,6 +228,6 @@ $('rum').innerHTML = `<image href="/avsnitt/071-silverraketen/lager/disco-silver
 
 window.ready = (async () => {
   await laddaRiggar();
-  F = { katt: ny('katt', $('figurer')), hund: ny('hund', $('figurer')), uggla: ny('uggla', $('figurer')) };
+  F = { katt: ny('katt', $('figurer')), uggla: ny('uggla', $('figurer')) };
   await bilderKlara(); window.seek(0); return true;
 })();

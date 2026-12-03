@@ -1,0 +1,6 @@
+<!doctype html><html><body><svg viewBox="0 0 1920 1080"><defs></defs><g id="kamera"><g id="f"></g></g></svg>
+<script src="/verktyg/blinka.js"></script><script src="/verktyg/kant.js"></script><script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+<script src="../scener/silverglans.js"></script><script src="../scener/varld.js"></script>
+<script>(async()=>{ await laddaRiggar(['katt','hund']); const k=ny('katt',$('f')), h=ny('hund',$('f'));
+const cls=g=>[...g.querySelectorAll('*')].filter(e=>e.getAttribute('class')).map(e=>e.tagName+'.'+e.getAttribute('class')).slice(0,40).join(' ');
+window.PROBE = JSON.stringify({ku:Object.keys(RIGG.katt.UTTRYCK), hu:Object.keys(RIGG.hund.UTTRYCK), kf:RIGG.katt.FOTTER, hf:RIGG.hund.FOTTER, pose0:RIGG.hund.POSE0, kc:cls(k.g), hc:cls(h.g), ror:Object.keys(RIGG.hund.ROR||{})});})();</script></body></html>

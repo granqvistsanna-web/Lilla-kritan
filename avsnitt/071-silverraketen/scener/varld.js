@@ -13,8 +13,19 @@ const BEAT = 0.5555, TAKT0 = 0.539; let NU = 0;
 // --- riggarna (v2, ur figurens uttryck.html) ------------------------------------------------------------------------------------
 const RIGG = {}, RIGGAR = { katt: 'katten-kaj', hund: 'hunden-hugo', uggla: 'ugglan-ulla' };   // ugglan: premium/uttryck.html (låst, ✅)
 const laddaRiggar = async (namn = Object.keys(RIGGAR)) => { for (const k of namn) RIGG[k] = await v2rigg(RIGGAR[k]); };
+// kattens svans i kod (Sanna 2026-12-03 "polish cat tail, looks odd. look at cat åker buss"): som 047:s kodsvans (SVANS34 i
+// avsnitt/047-katten-aker-buss/scener/resan/kaj34.js), spegelvänd till den här riggens högra sida: en jämn S-båge upp bredvid kroppen med
+// rund gräddvit spets, i stället för urklippet med den knöliga kroken och den raka roten. Roten börjar inne bakom kroppen (svansen ligger
+// bakom .kropp), vridpunkten (758, 730) är densamma, så kattSvans och riggens svansvift fungerar som förut. kant.js lägger den vita kanten.
+// Omgjord (Sanna 2026-12-03 "tail still needs work"): tunnare (30), roten ut ur kroppens nedre högra sida och en mjuk båge upp till ögonhöjd
+// som 047:s, ett mjukt ljusare mittstråk som kroppens glans (kritkorn blev randigt), lite längre ut så att armen inte korsar den, och en mindre gräddvit spets som böjer sig ut.
+const KATT_SVANS = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <path d="M600 770 L690 772 C780 776 860 756 890 704 C918 654 910 600 898 560 C886 520 890 480 916 458 C936 442 962 446 972 466" fill="none" stroke="#2b2622" stroke-width="30" stroke-linecap="round"/>
+  <path d="M690 772 C780 776 860 756 890 704 C918 654 910 600 898 560 C886 520 890 480 916 458 C936 442 962 446 972 466" fill="none" stroke="#3d3530" stroke-width="12" stroke-linecap="round" opacity="0.7"/>
+  <path d="M922 453 C940 441 960 446 970 462 C975 469 977 477 976 485" fill="none" stroke="#efe8dc" stroke-width="31" stroke-linecap="round"/></svg>`);
 function ny(namn, p, { kant = true } = {}) {   // en figur: .stall(x, y, skala) och .rita(f, pose, ben)
   const L = RIGG[namn], g = L.figur(512, L.FOTTER, 1, p), blink = skapaBlinka({ katt: 11, hund: 23, uggla: 37 }[namn]);
+  if (namn === 'katt') g.querySelectorAll('image.tail').forEach(e => e.setAttribute('href', KATT_SVANS));
   if (kant) window.kant?.lagg(g.querySelector('.figuren') || g);
   return { L, g, vis: on => { g.style.display = on ? '' : 'none'; },
     stall: (x, y, k) => g.setAttribute('transform', `translate(${f1(x)} ${f1(y)}) scale(${k.toFixed(4)}) translate(-512 ${-L.FOTTER})`),
@@ -33,6 +44,7 @@ const vink = (a, b, f = 0) => puls(a + f, a + f + 0.35, b, b + 0.35, NU) * (84 +
 
 // --- silverraketen ------------------------------------------------------------------------------------------------------------------
 // Bilden: ../lager/raket.py (Sannas raket B, kant 8 px = 1 % av höjden, fönstret genomskinligt). Mått i bildens pixlar.
+const HUNDRAKET = A + 'rekvisita/hundraketen/cut/raket.png';   // samma mått (lager/raket.py hund): stålsilver, ljusa fenor (2026-12-03)
 const RAKET = { f: A + 'rekvisita/silverraketen/cut/raket.png', w: 612, h: 825, mitt: [305.5, 451.4], fonster: [304.4, 403.0], fonsterR: 117.2, fot: 812, munstycke: [306, 790] };
 // Fönstrets hål i raket.png börjar vid r 119 (mätt 2026-12-02). kant.js lade sin vita kant även på hålets insida, en tunn ring över katten
 // som blinkade när kamerans zoom ändrade kantens bredd (Sanna 2026-12-02: "edge around window flickering white"); den klipps bort här.
@@ -40,19 +52,19 @@ const FHAL = 121;   // innanför r 121 är bilden halvgenomskinlig, och där lys
 const INSIDA = '#DDE2EC';   // fönstrets insida: ljust silver bakom svarta katten (Sanna 2026-12-02, bilddesign 04; förut #868F9E, före det solgul)
 // katten i fönstret: ansiktets mitt (510, 420) lite under fönstrets mitt, öronen strax under ringens överkant
 const KATT_I = { k: 0.3, dx: 4, dy: 12 };   // mindre (Sanna 2026-12-02): axlarna inne i öppningen, så att vinkarmen går ut över kanten
-function byggRaket(p) {
+function byggRaket(p, fil = RAKET.f, id = '') {   // fil/id: hundens raket (Silverracet, id '-h') får egna id:n på klipp, mask och filter
   const r = { g: grupp(p, '', null) }, [fx, fy] = RAKET.fonster, R = RAKET.fonsterR;
-  r.g.innerHTML = `<defs><clipPath id="fonsterklipp"><circle cx="${fx}" cy="${fy}" r="${R + 6}"/></clipPath>
-    <clipPath id="utanfonster"><path clip-rule="evenodd" d="M-200 -200H${RAKET.w + 200}V${RAKET.h + 200}H-200Z M${fx - FHAL} ${fy}a${FHAL} ${FHAL} 0 1 0 ${2 * FHAL} 0a${FHAL} ${FHAL} 0 1 0 ${-2 * FHAL} 0Z"/></clipPath>
-    <filter id="alfavit" x="0" y="0" width="1" height="1"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter>
-    <mask id="raketmask" maskUnits="userSpaceOnUse" x="0" y="0" width="${RAKET.w}" height="${RAKET.h}"><image href="${RAKET.f}" width="${RAKET.w}" height="${RAKET.h}" filter="url(#alfavit)"/></mask>
-    <linearGradient id="glansband" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.45" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <radialGradient id="fonsterljus" gradientUnits="userSpaceOnUse" cx="${fx}" cy="${fy}" r="${f1(0.9 * R)}"><stop offset="0" stop-color="#EFF4FE"/><stop offset="1" stop-color="${INSIDA}"/></radialGradient></defs>
-    <circle cx="${fx}" cy="${fy}" r="${R + 6}" fill="${INSIDA}"/><circle cx="${fx}" cy="${fy}" r="${f1(0.9 * R)}" fill="url(#fonsterljus)"/>
-    <g class="inne" clip-path="url(#fonsterklipp)"></g>
+  r.g.innerHTML = `<defs><clipPath id="fonsterklipp${id}"><circle cx="${fx}" cy="${fy}" r="${R + 6}"/></clipPath>
+    <clipPath id="utanfonster${id}"><path clip-rule="evenodd" d="M-200 -200H${RAKET.w + 200}V${RAKET.h + 200}H-200Z M${fx - FHAL} ${fy}a${FHAL} ${FHAL} 0 1 0 ${2 * FHAL} 0a${FHAL} ${FHAL} 0 1 0 ${-2 * FHAL} 0Z"/></clipPath>
+    <filter id="alfavit${id}" x="0" y="0" width="1" height="1"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter>
+    <mask id="raketmask${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${RAKET.w}" height="${RAKET.h}"><image href="${fil}" width="${RAKET.w}" height="${RAKET.h}" filter="url(#alfavit${id})"/></mask>
+    <linearGradient id="glansband${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.45" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="fonsterljus${id}" gradientUnits="userSpaceOnUse" cx="${fx}" cy="${fy}" r="${f1(0.9 * R)}"><stop offset="0" stop-color="#EFF4FE"/><stop offset="1" stop-color="${INSIDA}"/></radialGradient></defs>
+    <circle cx="${fx}" cy="${fy}" r="${R + 6}" fill="${INSIDA}"/><circle cx="${fx}" cy="${fy}" r="${f1(0.9 * R)}" fill="url(#fonsterljus${id})"/>
+    <g class="inne" clip-path="url(#fonsterklipp${id})"></g>
     <path d="M${f1(fx + 0.62 * R * Math.cos(205 * Math.PI / 180))} ${f1(fy + 0.62 * R * Math.sin(205 * Math.PI / 180))} A${f1(0.62 * R)} ${f1(0.62 * R)} 0 0 1 ${f1(fx + 0.62 * R * Math.cos(245 * Math.PI / 180))} ${f1(fy + 0.62 * R * Math.sin(245 * Math.PI / 180))}" fill="none" stroke="#fff" stroke-opacity="0.78" stroke-width="${f1(0.07 * R)}" stroke-linecap="round"/>
-    <g clip-path="url(#utanfonster)"><g class="kropp"><image href="${RAKET.f}" width="${RAKET.w}" height="${RAKET.h}"/></g></g>
-    <g class="glans" mask="url(#raketmask)"></g><g class="glimt"></g><g class="over"></g>`;
+    <g clip-path="url(#utanfonster${id})"><g class="kropp"><image href="${fil}" width="${RAKET.w}" height="${RAKET.h}"/></g></g>
+    <g class="glans" mask="url(#raketmask${id})"></g><g class="glimt"></g><g class="over"></g>`;
   r.inne = r.g.querySelector('.inne'); r.glansG = r.g.querySelector('.glans'); r.over = r.g.querySelector('.over'); r.glimt = r.g.querySelector('.glimt');
   window.kant?.lagg(r.g.querySelector('.kropp'));
   return r;
@@ -97,7 +109,7 @@ function mane(x, y, r, { le = 1, blink = 0, titt = [0, 0], rot = 0, sken = 0 } =
   const e = r * 0.16, oy = y - r * 0.08, ox = r * 0.3, ogon = [-1, 1].map(s => blink > 0.5 ? `<path d="M${f1(x + s * ox - e)} ${f1(oy)} Q${f1(x + s * ox)} ${f1(oy - e * 0.9)} ${f1(x + s * ox + e)} ${f1(oy)}" fill="none" stroke="#5b6478" stroke-width="${f1(r * 0.05)}" stroke-linecap="round"/>`
     : `<ellipse cx="${f1(x + s * ox + titt[0])}" cy="${f1(oy + titt[1])}" rx="${f1(e * 0.62)}" ry="${f1(e * 0.85)}" fill="#3c4254"/><circle cx="${f1(x + s * ox + titt[0] + e * 0.2)}" cy="${f1(oy + titt[1] - e * 0.3)}" r="${f1(e * 0.22)}" fill="#fff"/>`).join('');
   const R = r * MANE.k;   // sken används inte längre: inget sken eller aura runt månen (Sanna 2026-12-02)
-  return `<g><image href="${MANE.f}" x="${f1(x - R)}" y="${f1(y - R)}" width="${f1(2 * R)}" height="${f1(2 * R)}" transform="rotate(${f1(rot)} ${f1(x)} ${f1(y)})"/>${ogon}
+  return `<g><image href="${MANE.f}" filter="url(#gulare)" x="${f1(x - R)}" y="${f1(y - R)}" width="${f1(2 * R)}" height="${f1(2 * R)}" transform="rotate(${f1(rot)} ${f1(x)} ${f1(y)})"/>${ogon}
     ${[-1, 1].map(s => `<ellipse cx="${f1(x + s * r * 0.48)}" cy="${f1(y + r * 0.12)}" rx="${f1(r * 0.11)}" ry="${f1(r * 0.065)}" fill="#e9a3b4" opacity="0.7"/>`).join('')}
     <path d="M${f1(x - r * 0.17)} ${f1(y + r * 0.14)} Q${f1(x)} ${f1(y + r * (0.14 + 0.18 * le))} ${f1(x + r * 0.17)} ${f1(y + r * 0.14)}" fill="none" stroke="#5b6478" stroke-width="${f1(r * 0.05)}" stroke-linecap="round"/></g>`;
 }
@@ -131,7 +143,7 @@ const zLugn = (t, skarvar = []) => { for (const s of skarvar) { if (t >= s - 0.9
 function kamera(z, cx, cy) { $('kamera').setAttribute('transform', `translate(${f1(960 - cx * z)} ${f1(540 - cy * z)}) scale(${z.toFixed(4)})`);
   $('flytt').setAttribute('scale', (2.5 / z).toFixed(3)); return { z, cx, cy, skarm: ([x, y]) => [960 + (x - cx) * z, 540 + (y - cy) * z] }; }
 const boil = s => $('brus').setAttribute('seed', Math.floor(s * 6) % 50 + 1);
-const DEFS = `<filter id="boil" filterUnits="userSpaceOnUse" x="-4000" y="-7000" width="11000" height="9000"><feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/><feDisplacementMap id="flytt" in="SourceGraphic" scale="2.5"/></filter>`;
+const DEFS = `<!-- gulare: månen och stjärnorna ljust smörgula (Sanna 2026-12-03 "stars and moon more yellow", sedan "more light yellow moon and stars"; förut 1.04/0.99/0.5) --><filter id="gulare" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.94 0 0 0 0.1  0 0.93 0 0 0.08  0 0 0.42 0 0.12  0 0 0 1 0"/></filter><filter id="boil" filterUnits="userSpaceOnUse" x="-4000" y="-7000" width="11000" height="9000"><feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/><feDisplacementMap id="flytt" in="SourceGraphic" scale="2.5"/></filter>`;
 document.querySelector('defs').innerHTML = DEFS;
 const bilderKlara = () => Promise.all([...document.querySelectorAll('image')].map(async e => { for (let i = 0; i < 5; i++) { try { await e.decode(); return; } catch { const h = e.getAttribute('href'); e.setAttribute('href', ''); await new Promise(r => setTimeout(r, 300)); e.setAttribute('href', h); } } throw new Error('bilden laddades inte: ' + e.getAttribute('href')); }));
 // kritirisen, samma som prenumerera-kortets: svart utanför, krämvit vinglig ring. r ≥ 1400 = öppet

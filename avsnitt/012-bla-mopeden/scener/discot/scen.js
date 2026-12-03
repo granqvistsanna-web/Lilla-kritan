@@ -11,22 +11,25 @@ const MARK = [[112.2, 'f'], [113.3, 's'], [114.3, 'b'], [115.6, 't']], PL = [[49
 const SAK = { f: r => fagel(4, r * .52, r * 1.35, { t: 0 }), s: r => strumpa(-r * .38, -r * .04, r * 1.02, 0) + strumpa(r * .3, r * .06, r * 1.02, 6, 1), b: r => [[-.32, .24], [.32, .24], [0, -.26]].map(([a, b]) => bar(a * r, b * r, r * .31)).join(''),
   t: r => `<g transform="scale(${r / 110})"><path d="M-46 -62H46V24A46 46 0 0 1 -46 24Z" fill="#3E7BDE" stroke="#fff" stroke-width="14" paint-order="stroke" stroke-linejoin="round"/><path d="M0 -50V22" stroke="#27529e" stroke-width="7" stroke-linecap="round"/></g>` };
 const marke = (x, y, r, u, inne) => `<g transform="translate(${f1(x)} ${f1(y + u.dy * r / 80)}) rotate(${f1(u.rot)}) translate(0 ${f1(r)}) scale(${f1(u.sx)} ${f1(u.sy)}) translate(0 ${f1(-r)})"><circle r="${f1(r + 3 + r * .06)}" fill="#fff" filter="url(#vax)"/><circle r="${f1(r - r * .04)}" fill="#E3EEFD"/>${inne}</g>`;
-// Danshjälpen uppe till höger (Sanna 2026-12-01: "better dance help"): en liten räv i märket gör samma rörelse på samma ord, nära på det som rör sig
-// (händerna, fötterna, ögonen, hoppet, tassen). Samma slag-upp och avdragning som 008:s och 013:s dansmärke. Ingen text, inga pilar.
-const MX = 1722, MY = 182, MR = 150;
-const MLAGE = { klapp: [0.46, 205], stampa: [0.31, 94], gom: [0.5, 238], hopp: [0.235, 96], vinka: [0.31, 118] };   // rävens skala och fötternas y i märket
-const MTASS = (x, y, rot) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${rot})"><ellipse rx="33" ry="40" fill="#4A2B20" stroke="#fff" stroke-width="5"/>${[-13, 0, 13].map(a => `<circle cx="${a}" cy="${-20 + Math.abs(a) * 0.3}" r="5" fill="#E9B9A4"/>`).join('')}<ellipse cy="8" rx="12" ry="9" fill="#E9B9A4"/></g>`;
-const MSTR = (u, p) => u <= 0.02 ? '' : `<g stroke="#24509e" stroke-width="7" stroke-linecap="round" opacity="${f1(Math.sqrt(u))}">${p.map(([a, b, c, d]) => `<path d="M${a} ${b}L${f1(lerp(a, c, u))} ${f1(lerp(b, d, u))}"/>`).join('')}</g>`;
+// Danshjälpen uppe till höger: Röda sångens rörelsesymboler (013), bruna tassar på ljusblå platta, i takt med orden (Sanna 2026-12-01: "dance helper should be symbols like red song").
+const MX = 1735, MY = 150, MR = 104, BRUN = '#8A5A3B';
+const tass = (x, y, rx, ry, rot = 0) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)})"><ellipse rx="${rx}" ry="${ry}" fill="${BRUN}" stroke="#fff" stroke-width="5"/><ellipse cy="${f1(ry * 0.25)}" rx="${f1(rx * 0.45)}" ry="${f1(ry * 0.32)}" fill="#E9B9A4"/>${[-0.5, 0, 0.5].map(k => `<circle cx="${f1(k * rx * 0.9)}" cy="${f1(-ry * 0.42 + Math.abs(k) * ry * 0.12)}" r="${f1(rx * 0.17)}" fill="#E9B9A4"/>`).join('')}</g>`;
+function motiv(typ, s, q) {
+  const n = Math.floor(SLAGNR(s)), p = SLAGNR(s) - n;
+  if (typ === 'klapp') { const ihop = Math.max(...KLAPPORD.map(t => bump(t - 0.2, t + 0.2, s))), g = 8 + 26 * (1 - ihop); return tass(-g - 14, 0, 20, 30, 12) + tass(g + 14, 0, 20, 30, -12); }
+  if (typ === 'stampa') { const j = Math.max(0, STTID.findIndex(t => t > s)), l = STTID[j] > s ? Math.sin(Math.PI / 2 * kl((s - STTID[j] + 0.28) / 0.28)) * (s > STTID[j] - 0.05 ? (STTID[j] - s) / 0.05 : 1) : 0, x = 16 * STV[STTID[j] > s ? j : 3];
+    return `<path d="M-46 36H46" stroke="${BRUN}" stroke-width="7" stroke-linecap="round"/>${tass(x, 18 - 34 * l, 26, 17, x * l * 0.6)}`; }
+  if (typ === 'vinka') return `<g transform="rotate(${f1(28 * Math.sin(2 * Math.PI * (s - 102.8) / 0.62))} 0 40)"><path d="M0 44V0" stroke="${BRUN}" stroke-width="20" stroke-linecap="round"/>${tass(0, -18, 27, 29)}</g>`;
+  if (typ === 'hopp') { const ts = s < 104 ? HOPP1 : HOPP2, j = ts.findIndex(t => s < t + 0.4), i = j < 0 ? 2 : j, u = sm((s - ts[i] + 0.06) / 0.46), f = i % 2 ? 1 - u : u, x = lerp(-48, 48, f), y = 30 - 248 * f * (1 - f);
+    return Array.from({ length: 9 }, (_, k) => { const g = k / 8; return `<circle cx="${f1(lerp(-48, 48, g))}" cy="${f1(30 - 248 * g * (1 - g))}" r="4.5" fill="#6E8FC4"/>`; }).join('') + `<path d="M-62 40H-34M34 40H62" stroke="${BRUN}" stroke-width="6" stroke-linecap="round"/><circle cx="${f1(x)}" cy="${f1(y - 12)}" r="13" fill="#2F6FD6" stroke="#fff" stroke-width="4"/>`; }
+  // gömma: två ögon bakom tassarna, som åker isär på "Tittut!"
+  const upp = Math.max(tittut(s, [[0, q[0] + 0.5], [s < 104 ? 100.55 : 109.55, 120]]), 0.8 * (s < 104 ? puls(98, 98.25, 98.6, 98.9, s) : puls(107, 107.25, 108.5, 108.8, s)));   // kikar fram när djuren kikar
+  return [-1, 1].map(d => `<circle cx="${d * 24}" cy="-4" r="12" fill="#3A2A22"/><circle cx="${d * 24 + 4}" cy="-9" r="4" fill="#fff"/>`).join('') + [-1, 1].map(d => tass(d * lerp(23, 54, upp), lerp(-2, 18, upp), 19, 25, d * lerp(-6, 16, upp))).join('');
+}
 function market(s, q) {
-  const i = TID.indexOf(q), slut = TID[i + 1][0] - 0.1, u = s - q[0] - 0.1, typ = q[1], k = s > slut - 0.2 ? sm((slut - s) / 0.2) : 1, sl = markeSlag(u), L = F.mark.L, [z, y] = MLAGE[typ];
-  $('mk').style.display = ''; $('mk').setAttribute('transform', `translate(${MX} ${f1(MY + sl.dy * 0.7)}) rotate(${f1(sl.rot)}) scale(${f1(k)}) translate(0 ${MR}) scale(${sl.sx.toFixed(3)} ${sl.sy.toFixed(3)}) translate(0 ${-MR})`);
-  F.mark.vis(true); F.mark.stall(0, y, z); let p = { ...L.POSE0 }, f = U('mark', 'glad', 'jatteglad', 1), h = '';
-  if (typ === 'klapp') { p = klappa(L, s); p.x = 0; p.luta = 0; }
-  if (typ === 'stampa') { p = stampa(L, s); p = { ...p, x: 0, luta: 0, benY: p.benY.map(v => v * 2.2) }; h = `<path d="M-96 99H96" stroke="#24509e" stroke-width="8" stroke-linecap="round"/>` + STTID.map((t, j) => MSTR(bump(t - 0.02, t + 0.34, s), [[-1, 1], [1, 1]].map(([d]) => { const x = (STV[j] > 0 ? -30 : 30); return [x + d * 30, 86, x + d * 62, 58]; }))).join(''); }
-  if (typ === 'gom') { const upp = tittut(s, [[0, q[0] + 0.5], [s < 104 ? 100.55 : 109.55, 120]]); f = U('mark', 'glad', 'jatteglad', upp); for (const d of [-1, 1]) h += MTASS(d * lerp(46, 108, upp), lerp(-22, 62, upp), d * lerp(-8, 14, upp)); }
-  if (typ === 'hopp') { p = hoppa(L, s, s < 104 ? HOPP1 : HOPP2, 300); p.x = 0; p.luta = 0; h = `<path d="M-74 104H74" stroke="#24509e" stroke-width="8" stroke-linecap="round"/>`; }
-  if (typ === 'vinka') { p = { ...L.POSE0, armar: [8, 100 + 16 * Math.sin(2 * Math.PI * (s - 102.8) / 0.62)] }; }
-  F.mark.rita(s, f, p, true, false); $('mkex').innerHTML = h;
+  const i = TID.indexOf(q), slut = TID[i + 1][0] - 0.1, u = s - q[0] - 0.1, k = s > slut - 0.2 ? sm((slut - s) / 0.2) : 1, sl = markeSlag(u);
+  $('mk').style.display = ''; $('mk').setAttribute('transform', `translate(${MX} ${f1(MY + sl.dy * 0.7)}) rotate(${f1(sl.rot + (k < 1 ? 12 * Math.sin((1 - k) * 9) : 0))}) scale(${f1(k)}) translate(0 ${MR}) scale(${sl.sx.toFixed(3)} ${sl.sy.toFixed(3)}) translate(0 ${-MR})`);
+  $('mkex').innerHTML = `<g filter="url(#kritkorn)" transform="scale(1.3)">${motiv(q[1], s, q)}</g>`;
 }
 const TID = [[91.9, 'klapp'], [94.0, 'stampa'], [96.1, 'gom'], [101.2, 'hopp'], [102.7, 'vinka'], [105.2, 'gom'], [110.2, 'hopp'], [111.8, null]];
 const stj = (s, t0, pts) => pts.map(([x, y, r], i) => stjarna(x, y, 30 * r * markePoppa(s - t0 - i * 0.06, 0.9))).join('');
@@ -56,6 +59,7 @@ function steg(L, s, amp = 1, hurra = 0) {
 }
 // klappar: riggens klapp (armarna in från kanterna, händerna möts) med tiden omräknad så att händerna möts på orden; gunget fortsätter under
 const KLTID = [[91.5, 0], [91.93, 0.75], [92.1, 1], [92.66, 1.5], [93.25, 2], [93.251, 1.5], [93.55, 2], [93.62, 2.25], [93.9, 3]];
+const KLAPPORD = [92.1, 92.66, 93.25, 93.55];
 const klappa = (L, s) => { const i = Math.max(0, Math.min(KLTID.length - 2, KLTID.findLastIndex(q => q[0] <= s))), [a, A] = KLTID[i], [b, B] = KLTID[i + 1], kp = L.ROR.klappa(Math.min(2.999, lerp(A, B, kl((s - a) / (b - a)))))[1], q = steg(L, s, 0.75), in_ = kp.fram[0];
   return { ...q, fram: kp.fram, hand: kp.hand, klapp: kp.klapp, armY: kp.armY, gnista: kp.gnista, armar: kp.armar.map((v, j) => v + q.armar[j] * (1 - in_)), strack: q.strack + kp.strack, bred: q.bred + kp.bred, rikt: q.rikt * (1 - in_) }; };
 // stampar: tyngden glider över till ena foten, den andra lyfts och sätts ner på ordet, kroppen fjädrar
@@ -104,6 +108,6 @@ window.seek = t => {
   $('over').innerHTML += h + moln(Math.max(1 - del(88.9, 89.65, s), del(116.75, 117.4, s)));
   boil(NU); window.kant?.uppdatera();
 };
-document.querySelector('defs').insertAdjacentHTML('beforeend', `<clipPath id="mkclip"><circle r="${MR - 13}"/></clipPath>`);
-const mk = grupp($('over').parentNode, `<circle cx="5" cy="9" r="${MR}" fill="#17376f" opacity=".28"/><circle r="${MR}" fill="#fff" filter="url(#vax)"/><circle r="${MR - 13}" fill="#E3EEFD"/><g clip-path="url(#mkclip)"><g id="mkfig"></g><g id="mkex"></g></g>`, 'mk'); $('over').parentNode.insertBefore(mk, $('over'));
-window.ready = (async () => { await laddaRiggar(); F = { mark: ny('rav', $('mkfig')), kor: ny('rav', tag.v[0].inne) }; for (const n of AL) F[n] = ny(n, $('fig')); await bilderKlara(); window.seek(0); return true; })();
+document.querySelector('defs').insertAdjacentHTML('beforeend', `<filter id="kritkorn" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="9" result="v"/><feDisplacementMap in="SourceGraphic" in2="v" scale="5" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -6 2.3" result="p"/><feComposite in="p" in2="d" operator="in" result="pk"/><feMerge><feMergeNode in="d"/><feMergeNode in="pk"/></feMerge></filter>`);
+const mk = grupp($('over').parentNode, `<circle cx="5" cy="9" r="${MR}" fill="#17376f" opacity=".28"/><circle r="${MR}" fill="#fff" filter="url(#vax)"/><circle r="${MR - 14}" fill="#E3EEFD"/><g id="mkex"></g>`, 'mk'); $('over').parentNode.insertBefore(mk, $('over'));
+window.ready = (async () => { await laddaRiggar(); F = { kor: ny('rav', tag.v[0].inne) }; for (const n of AL) F[n] = ny(n, $('fig')); await bilderKlara(); window.seek(0); return true; })();

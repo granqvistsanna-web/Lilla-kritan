@@ -1,5 +1,7 @@
 # YouTube – Avsnitt 061 Tvättbjörnen bygger i sanden
 
+**Uppladdad 2026-12-01, schemalagd 10 dec 2026 12:00:** https://youtu.be/2dlHVMDoSPU
+
 Kanal: **lilla kritan**. Fil: `film/avsnitt-061.mp4` (3:44, slutrenderingen 30 nov, `film/satt-ihop.sh`). Undertexter: `film/avsnitt-061.sv.srt` (Malins exakta repliker). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman i hinkens gula, "4 min"; utan text `thumbnail/miniatyr-utan-text.png`). Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång, som 020 Grisen badar: Malin berättar och tvättbjörnen svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång.

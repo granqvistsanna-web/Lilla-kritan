@@ -1,28 +1,27 @@
 <!doctype html><html lang="sv"><head><meta charset="utf-8"><title>071 – kritirisen</title><style>html,body{margin:0;background:#000;overflow:hidden}svg{display:block;width:100vw;height:100vh}
 .i-fonstret .tail, .i-fonstret .tail * { visibility: hidden; }</style></head><body>
-<!-- 071 Silversången, 10d: närbild på katten på kullen efter landningen, kritirisen sluter sig runt ansiktet (sångtid 173,5–175,3) med en
-     stjärnglimt, sedan 1,2 s svart till prenumerera-kortet. Scentid 0 = sångtid 173,0 (där kullen/landning/ slutar).
-     Kullen, raketen och katten kommer ur kullen/scen.js (DEL 3, samma kod som landningen), så att katten står och ser ut som i landningens
-     sista bild; den här sidan byter bara kameran och lägger på irisen. Kritirisen: varld.js (012:s), glimten: 013:s (storyboard-v2/scen-kit.js). -->
-<svg viewBox="0 0 1920 1080"><defs></defs><g id="kamera"><g id="himmel"></g><g id="ring" filter="url(#boil)"></g><g id="grasfram" filter="url(#boil)"></g><g id="plats" filter="url(#boil)"></g><g id="rok" filter="url(#boil)"></g><g id="raket" filter="url(#boil)"></g><g id="figurer" filter="url(#boil)"></g><g id="sked" filter="url(#boil)"></g><g id="gnistor"></g></g><g id="over"></g></svg>
+<!-- 071 Silverracet, kritirisen (plan-silverracet.md): sångtid 169,0–172,5. Närbild på katten med medaljen efter landningen, kritirisen sluter
+     sig runt ansiktet 169,5–171,3 med en stjärnglimt, sedan 1,2 s svart till prenumerera-kortet. Kullen, raketerna och figurerna kommer ur
+     ../racet-start/scen.js (DEL 3, samma kod som landningen), så att katten står och ser ut som i landningens sista bild; den här sidan
+     byter bara kameran och lägger på irisen. Kritirisen: varld.js. Den gamla sidan (en raket, kullen/scen.js DEL 3) byggde på sångtid 173,0. -->
+<svg viewBox="0 0 1920 1080"><defs></defs><g id="kamera"><g id="himmel"></g><g id="figbak" filter="url(#boil)"></g><g id="rok" filter="url(#boil)"></g><g id="raketer" filter="url(#boil)"></g>
+<g id="figurer" filter="url(#boil)"></g><g id="flagga" filter="url(#boil)"></g><g id="gnistor"></g></g><g id="over"></g></svg>
 <script>window.DEL = 3;</script>
 <script src="/verktyg/blinka.js"></script><script src="/verktyg/kant.js"></script><script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script><script src="/verktyg/kritan-ritar.js"></script><script src="/verktyg/klistermarke.js"></script><script src="/verktyg/utsnitt.js"></script>
-<script src="../papper.js"></script><script src="../silverglans.js"></script><script src="../varld.js"></script><script src="../slutet/silverspar.js"></script><script src="../kullen/saker.js"></script><script src="../kullen/scen.js"></script>
+<script src="../papper.js"></script><script src="../silverglans.js"></script><script src="../varld.js"></script><script src="../slutet/silverspar.js"></script><script src="../kullen/saker.js"></script><script src="../racet-start/scen.js"></script>
 <script>
 // Tider i sångtid. Irisen: 1250 → 300 (ansiktet med morrhåren) 173,5–174,3, står, → 0 174,9–175,3; glimten tänds uppe till höger om ringen och glider in.
-const IS0 = 173.0, IRIS = [173.5, 174.3, 174.9, 175.3], SVART = 1.2;   // 1,2 s svart: prenumerera-kortet öppnar ur svart, så högst ca 1,5 s svart i filmen (granskningen 15)
-const ZN = 3.5, NX = 469, NY = 714, ANSIKTE = [469, 686];   // närbild (bildutsnitt.md): kroppen (329 px) 106 % av höjden, ögonen (y 677 i världen) 38 % ner, huvudets topp i bild; mätt 2026-12-02
+const IS0 = 169.0, IRIS = [169.5, 170.3, 170.9, 171.3], SVART = 1.2;   // 1,2 s svart: prenumerera-kortet öppnar ur svart, så högst ca 1,5 s svart i filmen (granskningen 15)
+const ZN = 3.5, NX = 149, NY = 714, ANSIKTE = [149, 686];   // katten står på x 150 (racet-start UTE.k), samma golv och skala som förut   // närbild (bildutsnitt.md): kroppen (329 px) 106 % av höjden, ögonen (y 677 i världen) 38 % ner, huvudets topp i bild; mätt 2026-12-02
 window.DURATION = IRIS[3] - IS0 + SVART; window.SANG = [IS0, IS0 + window.DURATION];
-window.LJUD = [['glimt/glimt-1', 174.45, 2.5, 1.2], ['tindra/tindra-4', 175.15, 0.22, 1.6]].map(([n, s, vol, langd]) => ({ fil: `assets/ljud/effekter/${n}.m4a`, t: s - IS0, vol, langd }));   // vol: varje effekt toppar ca −22 dB i kritiris-effekter.wav (granskningen 3)
+window.LJUD = [['glimt/glimt-1', 170.45, 2.5, 1.2], ['tindra/tindra-4', 171.15, 0.22, 1.6]].map(([n, s, vol, langd]) => ({ fil: `assets/ljud/effekter/${n}.m4a`, t: s - IS0, vol, langd }));   // vol: varje effekt toppar ca −22 dB i kritiris-effekter.wav (granskningen 3)
 function glimt(x, y, k, t) { return k > 0 ? `<path d="M0 -1 L.16 -.16 L1 0 L.16 .16 L0 1 L-.16 .16 L-1 0 L-.16 -.16Z" fill="#fff8e0" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(20 * t)}) scale(${f1(k)})"/>` : ''; }
 window.seek = t => {
   NU = IS0 + t;
-  del3('10c');                                   // kullen som i landningens slut (allt står still efter 172,6)
-  const L = F.ute.L;                             // katten vänder sig mot tittaren innan irisen kommer
-  kattUte(STA.katt, GOLV, KS, ans(L, 'glad', 'jatteglad', 1), pos(L, { rikt: 0.3 * (1 - del(173.1, 173.6, NU)), armar: [8, 8] }, liv(0.5))); bojKatt(F.ute, 0);
+  seekLand();                                    // kullen som i landningens slut (alla har slutat vinka 168,9; katten vänder sig mot tittaren 169,1–169,6)
   K = kamera(ZN, NX, NY);
   const [cx, cy] = K.skarm(ANSIKTE), r = NU < IRIS[2] ? Math.sqrt(lerp(1250 ** 2, 300 ** 2, del(IRIS[0], IRIS[1], NU))) : lerp(300, 0, del(IRIS[2], IRIS[3], NU));   // M19: ytan (r²) följer en mjuk kurva från 1250 (ringen med sin vickning, ±7 %, strax utanför bildens hörn), halva vägen efter 0,4 s, ingen hård start
-  const inn = sm(del(IRIS[2], IRIS[3], NU)), g = del(174.4, 174.6, NU) * (1 - del(175.3, 175.6, NU));
+  const inn = sm(del(IRIS[2], IRIS[3], NU)), g = del(170.4, 170.6, NU) * (1 - del(171.3, 171.6, NU));
   $('over').innerHTML = (NU < IRIS[0] ? '' : kritiris(r, cx, cy, NU)) + glimt(cx + 210 * (1 - inn), cy - 220 * (1 - inn), (18 + 22 * inn) * g, NU);
   boil(NU); window.kant?.uppdatera();
 };

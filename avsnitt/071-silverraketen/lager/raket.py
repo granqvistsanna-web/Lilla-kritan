@@ -2,10 +2,11 @@
 Kanten räknas om till N px runt färgen (1 % av raketens höjd, kant.js lägger på 3 px i scenen). Kritkornet och blänken
 i silvret behålls (tunn_kant.py skulle göra de vita blänken grå). Fönstret blir genomskinligt, så att den solgula insidan
 och katten ritas bakom raketen.
-  python3 avsnitt/071-silverraketen/lager/raket.py
-Skriver assets/rekvisita/silverraketen/cut/raket.png och raket.json (mått i bildens pixlar: fönstrets mitt och radie,
+  python3 avsnitt/071-silverraketen/lager/raket.py          # silverraketen
+  python3 avsnitt/071-silverraketen/lager/raket.py hund     # hundens raket (Silverracet 2026-12-03): samma form, mörkare stålsilver med ljusa silverfenor
+Skriver assets/rekvisita/silverraketen/cut/raket.png (hund: assets/rekvisita/hundraketen/cut/raket.png) och raket.json (mått i bildens pixlar: fönstrets mitt och radie,
 munstycket där röken kommer ut, fyllningens mitt)."""
-import json
+import json, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -13,7 +14,8 @@ from scipy import ndimage
 
 ROT = Path(__file__).resolve().parents[3]
 SRC = ROT / 'assets/rekvisita/silverraketen/original/raket-b-sanna.jpg'
-UT = ROT / 'assets/rekvisita/silverraketen/cut'; UT.mkdir(exist_ok=True)
+HUND = sys.argv[1:] == ['hund']
+UT = ROT / f"assets/rekvisita/{'hundraketen' if HUND else 'silverraketen'}/cut"; UT.mkdir(parents=True, exist_ok=True)
 
 rgb = np.asarray(Image.open(SRC).convert('RGB')).astype(float)
 # helt i silver (Sanna 2026-12-02: "use fully silver rocket without red"): nosen och fenorna, som är korallröda i bilden, får
@@ -24,7 +26,16 @@ lum = 0.3 * r_ + 0.59 * g_ + 0.11 * b_
 ref = np.median(lum[rod > 0.9])
 SILVER = np.array([170, 179, 194])                                     # en aning mörkare än skrovet, så att nos och fenor syns
 ny = np.clip(SILVER * (lum / ref)[..., None], 0, 255)
-rgb = rgb * (1 - rod[..., None]) + ny * rod[..., None]
+if HUND:   # två silverraketer i olika toner (Sanna 2026-12-03: "maybe 2 silver rockets? a bit different shades"; turkos förut, aldre/raket-turkos.png):
+    # hundens skrov är ett mörkare, blåare stålsilver, och nosen och fenorna ljust silver, alltså omvänt mot kattens raket, så att de skiljs åt
+    mn0, sat0 = rgb.min(2), rgb.max(2) - rgb.min(2)
+    gra = np.clip((40 - sat0) / 20, 0, 1) * (mn0 < 226) * (1 - rod)
+    STAL, LJUS = np.array([146, 160, 184]), np.array([214, 220, 230])
+    skrov = np.clip(STAL * (lum / np.median(lum[gra > 0.9]))[..., None], 0, 255)
+    ljus = np.clip(LJUS * (lum / ref)[..., None], 0, 255)
+    rgb = rgb * (1 - gra[..., None] - rod[..., None]) + skrov * gra[..., None] + ljus * rod[..., None]
+else:
+    rgb = rgb * (1 - rod[..., None]) + ny * rod[..., None]
 mn, sat = rgb.min(2), rgb.max(2) - rgb.min(2)
 vit = (mn > 228) & (sat < 22)
 farg = ndimage.binary_opening(~vit, iterations=1)

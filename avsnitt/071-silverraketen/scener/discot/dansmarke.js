@@ -1,8 +1,8 @@
 // Dansmärket uppe till höger (008:s dansmarke.js, samma klistermärke): slås upp på radens första ord, visar rörelsen i takt och dras av
 // när raden slutar. Ingen text, inga pilar. Skivan i klistermärkenas ljusa guld, i den en liten svart katt (Sanna 2026-12-02: "en liten katt").
 // På "Snurra runt!" snurrar hela märket (2D-figurerna snurrar aldrig, märket får). Tiderna är sångtid (../../rader.txt).
-const DMARKE = [[87.9, 89.8, 'noter'], [89.8, 91.9, 'vicka'], [91.9, 94.1, 'klappa'], [94.1, 94.8, 'hoppa'], [94.8, 96.3, 'vinka'], [96.3, 110.4, 'noter'],
-  [110.4, 112.0, 'snurra'], [112.0, 115.0, 'stampa'], [115.0, 116.5, 'hoppa'], [116.5, 119.9, 'vinka']];
+const DMARKE = [[86.4, 89.3, 'noter'], [89.3, 91.4, 'klappa'], [91.4, 93.56, 'vinka'], [93.56, 95.54, 'klappa'], [95.54, 96.7, 'vinka'],
+  [96.7, 100.04, 'klappa'], [100.04, 102.54, 'vinka'], [102.54, 104.83, 'klappa'], [104.83, 106.4, 'vinka']];   // Silverracet (2026-12-03): klappa och vinka, nytt märke på varje rad
 const MSVART = '#2b2630', MROSA = '#E9A3B4', MX = 1735, MY = 160, MR = 104, MFALL = 0.18;
 const klmM = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), easeM = k => (k = klmM(k), k * k * (3 - 2 * k));
 function slagUpp(q) {

@@ -219,3 +219,5 @@ Då blir det 30 klipp, 13,0 per minut.
 - Discot är en plats utöver två, som i 011 och 013.
 - 009 Svarta sången är planerad med ett lok. Får 012 tåget behöver 009 ett annat fordon när den görs.
 - Mappen byter namn till `012-bla-taget` när planen är godkänd.
+
+**Feedback 1 december, omgång 2:** kameran står still i ritintrot, räven går bakom loket och poppar upp i hytten som ett tittut, inget kritsvep före fågeln (rakt klipp till helbild), danshjälpen är Röda sångens rörelsesymboler (tassar) i stället för en liten räv.

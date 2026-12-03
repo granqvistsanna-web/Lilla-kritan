@@ -11,20 +11,21 @@ gissa.kor({
   rost: 1, svar: 'Ett päron!', saga: 'Päronet är gott.', lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'hals',
   en: { svar: 'A pear!', saga: 'The pear is yummy.', latText: 'Hop' },
   bild,
-  // Skuttar ut upprätt: ett päron som rullar runt magen går med halsen genom marken.
-  liv: { typ: 'ga', ben: [], studs: 24, takt: 2.0, vagga: 3, sek: 4.0 },
+  // Skuttar ut upprätt i mjuka skutt: ett päron som rullar runt magen går med halsen genom marken.
+  mjuk: true,
+  liv: { typ: 'skuttaut', hopp: 5, studs: 78, sek: 3.1 },
   streck: [
     kontur('mage', 1.6),
-    fyll('magefarg', 'mage', '#BCD010', 1.25),
+    fyll('magefarg', 'mage', '#BCD010', 2.38),
     kontur('hals', 0.9),
-    fyll('halsfarg', 'hals', '#BCD010', 0.65),
+    fyll('halsfarg', 'hals', '#BCD010', 1.23),
     kontur('stjalk', 0.4, '#6E3517', 12),
-    fyll('stjalkfarg', 'stjalk', '#6E3517', 0.3),
+    fyll('stjalkfarg', 'stjalk', '#6E3517', 0.57),
     kontur('blad', 0.65),
-    fyll('bladfarg', 'blad', '#4E952F', 0.5),
-    ['bladnerv', R.pa('M549 327 Q710 231 853 104 M610 262 Q670 265 705 278 M680 215 Q740 225 800 225 M655 205 Q650 170 662 140 M730 170 Q745 125 770 105'), '#17592A', 9, 0.4],
+    fyll('bladfarg', 'blad', '#4E952F', 0.95),
+    ['bladnerv', R.pa('M549 327 Q710 231 853 104 M610 262 Q670 265 705 278 M680 215 Q740 225 800 225 M655 205 Q650 170 662 140 M730 170 Q745 125 770 105'), '#17592A', 9, 0.68],
     // Prickarna sist, som på bilden.
-    ['prickar', R.pa('M433 432 L439 437 M566 440 L572 445 M613 530 L619 535 M462 546 L468 551 M552 617 L558 622 M490 778 L496 783 M588 784 L594 789 M718 815 L724 820 M473 875 L479 880 M678 917 L684 922 M505 983 L511 988 M760 1082 L766 1087 M332 1132 L338 1137 M440 1180 L446 1185 M687 1160 L693 1165 M178 1075 L184 1080 M838 1222 L844 1227 M558 1262 L564 1267 M295 1273 L301 1278'), '#5E8A12', 13, 0.6],
+    ['prickar', R.pa('M433 432 L439 437 M566 440 L572 445 M613 530 L619 535 M462 546 L468 551 M552 617 L558 622 M490 778 L496 783 M588 784 L594 789 M718 815 L724 820 M473 875 L479 880 M678 917 L684 922 M505 983 L511 988 M760 1082 L766 1087 M332 1132 L338 1137 M440 1180 L446 1185 M687 1160 L693 1165 M178 1075 L184 1080 M838 1222 L844 1227 M558 1262 L564 1267 M295 1273 L301 1278'), '#5E8A12', 13, 2.04],
   ],
 });
 </script>

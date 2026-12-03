@@ -1,40 +1,46 @@
-# Sannas tagning "Silver till månen" (2026-12-02, 3:11,6), sang.m4a, oklippt.
-# Orden: Sannas text + whisper large-v3-turbo ord för ord, ca ±0,3 s. Inte kontrollerad i örat.
-# De tre osäkra raderna rättade 2026-12-02 med korta whisper-fönster (fönstret flyttas tills raden försvinner): Titta 15,9 (inte 12,5), dansa 87,9 (inte 84,5), snurra 110,4 (inte 109,5), ±0,3 s.
-0:15.9  Titta, en raket!                    (kontrollerad: "Titta" börjar 15,8–16,1, "en raket" 16,2)
-0:18.0  En silvrig raket!
-0:19.8  Kom, nu åker vi!
-0:22.3  Tre, två, ett …
-0:24.8  Wiii!
-0:25.4  Silver, silver, glittrar så!        (första refrängen)
-0:30.6  Upp till månen, dit ska vi åka!
-0:35.5  Hej, hej, månen! Här kommer vi!
-0:41.0  Vad är silver? Titta här!
-0:47.6  En liten sked, så blank och fin!
-0:52.0  Vad är silver? Titta där!
-0:56.4  En liten ring som glittrar så!
-1:00.6  Silver, silver, glittrar så!
-1:06.1  Upp till månen, dit ska vi åka!
-1:10.8  Hej, hej, månen! Här kommer vi!
-1:15.6  [mellanspel, utan sång]
-1:27.9  Nu ska vi dansa!                      (kontrollerad: "Nu" 87,5–88,3, slutar före 89,5)
-1:29.8  Vicka på rumpan!
-1:31.9  Klappa händerna!
-1:34.1  Hoppa högt!
-1:34.8  Vinka till månen!
-1:36.3  [4 takter disco, utan sång]
-1:50.4  Snurra runt!                         (kontrollerad: börjar 110,0–110,6, slutar ca 112)
-1:52.0  Stampa med foten!
-1:55.0  Hoppa högt!
-1:56.5  Vinka till månen!
-1:59.4  Silver, silver, glittrar så!        (sista refrängen)
-2:03.3  Upp till månen, dit ska vi åka!
-2:08.0  Hej, hej, månen! Här kommer vi!
-2:13.4  En silversked! (En sked!)
-2:18.9  En silverring! (En ring, en silverring!)
-2:22.7  En silvrig raket! (En raket!)
-2:25.6  Silver, silver, glittrar så!
-2:29.9  Hej då, månen! Hej då!              (hej då upprepas till ca 2:36)
-2:36.0  [instrumentalt slut, glittriga klockor]
-3:04.3  Hej då, hej då!
-3:11.6  slut
+# Sannas tagning "Silverracet" (2026-12-03, Suno prompt v5 i suno.md, 3:07,4), sang.m4a, oklippt. Förra tagningen: aldre/sang-silver-till-manen.m4a.
+# Orden: whisper large-v3-turbo ord för ord i korta fönster med texten som prompt, ca ±0,3 s. Inte kontrollerad i örat ("månen" eller "molnen" i refrängen?).
+0:00.0  [förspel, ca 6 s]
+0:06.0  Titta, en raket!
+0:10.6  En silvrig raket!
+0:15.1  Kom, nu åker vi!
+0:19.5  Tre, (20,2) två, (21,0) ett …
+0:21.9  Wiii!
+0:23.0  Silver, silver, glittrar så!        (första refrängen; "glittrar" 25,5)
+0:27.5  Upp till månen, dit ska vi åka!     ("månen" 28,6, "åka" 31,6)
+0:32.5  Hej, hej, månen! Här kommer vi!     ("månen" 33,8, "Här kommer vi" 34,9–36,3)
+0:36.6  Kan du hitta silver?
+0:39.9  Titta, en sked! (En silversked! 42,1)
+0:43.0  Kan du hitta silver?
+0:45.0  Titta, ett mynt! (Ett silvermynt! 46,5)
+0:47.5  Kan du hitta silver?
+0:49.5  Titta, en medalj! ("medalj" 50,4; En silvermedalj! 51,7–53,5)
+0:56.0  Silver, silver, glittrar så!        (refräng 2)
+0:59.2  Upp till månen, dit ska vi åka!
+1:03.4  Hej, hej, månen! Här kommer vi!     (slutar 67,4)
+1:07.4  [mellanspel, utan sång, 18,6 s]
+1:26.0  Danspaus! (Danspaus! 88,0)
+1:29.3  Klappa händerna, klapp, klapp, klapp!
+1:31.4  Vinka till månen, hej, hej, hej!
+1:33.4  Klappa händerna, klapp, klapp, klapp!
+1:35.6  Vinka en gång till!
+1:36.9  Klappa händerna, klappa händerna, klapp, klapp, klapp!
+1:40.1  Vinka till månen, hej, hej, hej!
+1:42.3  Klappa händerna, klapp, klapp, klapp!
+1:45.0  Vinka en gång till!                 (slutar 105,6)
+1:46.0  Silver, silver, glittrar så!        (sista refrängen, långsammare)
+1:53.2  Upp till månen, dit ska vi åka!
+2:00.1  Hej, hej, månen! Här kommer vi!     (slutar 125,3)
+2:06.0  Silverraket!
+2:08.9  Silversked!
+2:11.4  Silvermynt!
+2:13.9  Silvermedalj!
+2:17.0  Silver, silver, glittrar så! (två gånger, till 141,2)
+2:21.7  Silvermynt! (2:24.0 Silvermynt!)
+2:25.8  Silvermedalj! (medalj, aj, aj)
+2:28.0  Silver glittrar så!                 (till 152,2)
+2:33.7  Hej då, månen! (Hej då! 157,1)
+2:39.0  Nu åker vi hem igen!                (till 160,9)
+2:41.0  [instrumentalt slut, "mm-mm" ca 2:54.9]
+3:06.0  tyst
+3:07.4  slut

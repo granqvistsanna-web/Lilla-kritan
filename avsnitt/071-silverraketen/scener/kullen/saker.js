@@ -62,8 +62,67 @@ function ringTass(fig, m = 1, L0 = null, glans = 0) {
   const g = glans > 0.01 ? silverGnista(sx, sy - 10, 26 * glans, 40 * glans) : '';
   el.insertAdjacentHTML('afterend', `<g class="ringtass" transform="${el.getAttribute('transform') || ''}"><g transform="translate(${f1(lx)} ${f1(ly)}) rotate(${f1(rot)})">${ring}${sten}${g}</g></g>`);
 }
+// --- Silverracet (Sanna 2026-12-03): skattkistan med silvermynt och silvermedaljen. Bara fyllda former (kant.js, se ringasken). -------
+const stjD = (cx, cy, R, r, n = 5) => 'M' + Array.from({ length: 2 * n }, (_, k) => { const v = Math.PI * k / n - Math.PI / 2, q = k % 2 ? r : R; return `${f1(cx + q * Math.cos(v))} ${f1(cy + q * Math.sin(v))}`; }).join('L') + 'Z';
+// silvermyntet: (0, 0) = mitten, r = radie, blank 0–1 = glansen, platt 0 = framifrån … 1 = liggande (sett snett ovanifrån)
+const myntSvg = (r, blank = 0, platt = 0) => { const ry = r * (1 - 0.62 * platt), t = r * 0.16 * (0.4 + 0.6 * platt);
+  return `<ellipse cy="${f1(t)}" rx="${f1(r)}" ry="${f1(ry)}" fill="#8E97A5"/><ellipse rx="${f1(r)}" ry="${f1(ry)}" fill="#C9CED6"/>
+    <path d="${ellD(0, 0, r * 0.8, ry * 0.8)} ${ellD(0, 0, r * 0.68, ry * 0.68)}" fill="#AEB5C1" fill-rule="evenodd"/>
+    <g transform="scale(1 ${f1(ry / r)})"><path d="${stjD(0, r * 0.03, r * 0.42, r * 0.18)}" fill="#AEB5C1"/></g>
+    <path d="M${f1(-r * 0.78)} ${f1(-ry * 0.1)} Q${f1(-r * 0.7)} ${f1(-ry * 0.74)} ${f1(-r * 0.12)} ${f1(-ry * 0.86)} L${f1(-r * 0.1)} ${f1(-ry * 0.7)} Q${f1(-r * 0.56)} ${f1(-ry * 0.6)} ${f1(-r * 0.62)} ${f1(-ry * 0.08)} Z" fill="#fff" opacity="${f1(0.55 + 0.45 * blank)}"/>`; };
+// skattkistan: origo = nederkanten i mitten (världens px). a: locket 0 stängt … 1 öppet, mynten reser sig ur kistan; g: glansen på mynten.
+// Varmt trä med mörka band och ett silverlås. Inget annat på kistan är silver, så att mynten blänker mest.
+const KISTA = { tra: '#C17C3E', traM: '#A2622C', traL: '#D9995A', band: '#6E4424', insida: '#4A2C17' };
+const KISTA_MYNT = [[-46, -4, 0.9], [-24, -14, 1], [0, -19, 1.05], [24, -13, 0.95], [46, -3, 0.9], [-34, 4, 1], [-11, 2, 1.05], [12, 3, 1], [35, 5, 0.95], [-12, -32, 1], [12, -31, 0.95]];
+function skattkista(a, g = 0, id = 'ki', medMynt = true) {
+  const W = 78, T = -74, oppen = sm((a - 0.15) / 0.5), stang = 1 - sm(a / 0.45), upp = 30 * (1 - sm((a - 0.3) / 0.7));   // locken överlappar, så att det aldrig saknas
+  const korn = `<filter id="${id}-korn" x="-0.2" y="-0.3" width="1.4" height="1.6"><feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="2" seed="7"/>
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.6 0.48"/><feComposite in2="SourceAlpha" operator="in" result="k"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="k"/></feMerge></filter>`;
+  const plankor = (y0, y1) => [0.33, 0.66].map(k => `<path d="M${-W + 4} ${f1(lerp(y0, y1, k) - 1.5)}H${W - 4}V${f1(lerp(y0, y1, k) + 1.5)}H${-W + 4}Z" fill="${KISTA.traM}" opacity="0.7"/>`).join('');
+  const band = (y0, y1) => [-0.62, 0.62].map(k => `<path d="M${f1(k * W - 8)} ${f1(y0)}H${f1(k * W + 8)}V${f1(y1)}H${f1(k * W - 8)}Z" fill="${KISTA.band}"/>`).join('');
+  // locket öppet: insidan av locket står upp bakom (gångjärnet i bakkanten)
+  const lh = 62 * oppen, lockIn = oppen > 0.01 ? `<path d="${rundRekt(-W, T - lh - 4, W, T + 4, Math.min(24, lh / 2 + 4))}" fill="${KISTA.tra}"/>
+    <path d="${rundRekt(-W + 9, T - lh + 5, W - 9, T, Math.min(16, lh / 2 + 1))}" fill="${KISTA.traM}"/>${band(T - lh - 2, T + 2)}` : '';
+  const ins = `<path d="${rundRekt(-W + 6, T - 6, W - 6, T + 14, 8)}" fill="${KISTA.insida}"/>`;
+  const hog = medMynt && a > 0.25 ? KISTA_MYNT.map(([x, y, s], k) => `<g transform="translate(${x} ${f1(T + y + upp)})">${myntSvg(21 * s, g * (0.5 + 0.5 * Math.sin(k * 2.3 + g * 6)), 0.75)}</g>`).join('') : '';
+  const front = `<path d="${rundRekt(-W, T, W, 0, 10)}" fill="${KISTA.tra}"/><path d="${rundRekt(-W, -16, W, 0, 10)}" fill="${KISTA.traM}"/>${plankor(T, 0)}
+    <path d="M${-W + 6} ${T + 2}H${W - 6}V${T + 8}H${-W + 6}Z" fill="${KISTA.traL}"/>${band(T, 0)}
+    <path d="${rundRekt(-13, T - 4, 13, T + 24, 5)}" fill="#C9CED6"/><path d="${rundRekt(-13, T + 16, 13, T + 24, 4)}" fill="#9AA2AE"/><circle cx="0" cy="${T + 9}" r="4" fill="#6E7685"/><path d="M-1.6 ${T + 10}H1.6V${T + 17}H-1.6Z" fill="#6E7685"/>`;
+  // locket stängt: kupigt lock ovanpå
+  const lockUt = stang > 0.01 ? `<path d="${rundRekt(-W - 3, T - 40 * stang, W + 3, T + 6, 30 * stang + 4)}" fill="${KISTA.tra}"/>
+    <path d="M${-W + 14} ${f1(T - 33 * stang)}H${W - 14}V${f1(T - 26 * stang)}H${-W + 14}Z" fill="${KISTA.traL}" opacity="0.8"/>${band(T - 38 * stang, T + 6)}` : '';
+  return `<defs>${korn}</defs><g filter="url(#${id}-korn)">${lockIn}${ins}${hog}${front}${lockUt}</g>`;
+}
+// silvermedaljen: origo = där bandet möts bakom nacken (mitt överst), l = hela längden. Bandet i kobolt (refrängens himmel), skivan i silver
+// med en upphöjd stjärna. blank 0–1 = glansen.
+const medaljSvg = (l, blank = 0, hals = false) => { const bw = l * 0.2, by = l * (hals ? 0.5 : 0.6), r = l * 0.24, cy = by + r * 0.95;
+  // bandet runt halsen (Sanna 2026-12-03: "make medals hang around neck better"): två böjda remsor från halsens sidor, som följer kroppens
+  // runda form ut och ner och möts över skivan; överst går de in under hjälmens krage (medaljPa lägger medaljen under kragen)
+  // hals: på figuren (medaljPa) går banden ut vidare runt halsen, kommer fram under kragens sidor och böjer in mot bröstet som ett U,
+  // så att skivan hänger högt på bröstet i stället för nere på magen (Sanna 2026-12-03: "place medals better around neck of animals")
+  const strip = (sg, w, c) => { const sx = sg * l * (hals ? 0.68 : 0.5), bx = sg * bw * 0.3, kx = sg * l * (hals ? 0.62 : 0.47), ky = by * (hals ? 0.62 : 0.45), y0 = -l * (hals ? 0.03 : 0.06);
+    return `<path d="M${f1(sx - sg * w / 2)} ${f1(y0)} Q${f1(kx - sg * w / 2)} ${f1(ky)} ${f1(bx - sg * w / 2)} ${f1(by)} L${f1(bx + sg * w / 2)} ${f1(by)} Q${f1(kx + sg * w / 2)} ${f1(ky)} ${f1(sx + sg * w / 2)} ${f1(y0)} Z" fill="${c}"/>`; };
+  // hals (Sanna 2026-12-03: "polish medal so it really goes all around animal neck. dont show necklace back and much wider"): ett brett band
+  // som ett U över bröstet från kroppens ena kant till den andra (ändarna vid siluetten, där bandet viker runt halsen och mörknar),
+  // ingen båge bakom halsen. Mittlinjen är en kvadratisk kurva per sida, bredden smalnar lite mot kanten (bandet vänder bort).
+  const krage = sg => { const A = [sg * l * 1.3, -l * 0.5], C = [sg * l * 0.95, by * 1.05], B = [sg * bw * 0.25, by], n = 14, W = bw * 1.45;
+    const pt = t => [(1 - t) ** 2 * A[0] + 2 * t * (1 - t) * C[0] + t * t * B[0], (1 - t) ** 2 * A[1] + 2 * t * (1 - t) * C[1] + t * t * B[1]];
+    const nv = t => { const dx = 2 * (1 - t) * (C[0] - A[0]) + 2 * t * (B[0] - C[0]), dy = 2 * (1 - t) * (C[1] - A[1]) + 2 * t * (B[1] - C[1]), d = Math.hypot(dx, dy); return [-dy / d, dx / d]; };
+    const band = (t0, t1, w0, w1, off, c) => { const a = [], b = [];
+      for (let i = 0; i <= n; i++) { const t = lerp(t0, t1, i / n), w = lerp(w0, w1, i / n) * W * (0.8 + 0.2 * sm(t / 0.3)), [x, y] = pt(t), [nx, ny] = nv(t);
+        a.push(`${f1(x + nx * (off + w / 2))} ${f1(y + ny * (off + w / 2))}`); b.unshift(`${f1(x + nx * (off - w / 2))} ${f1(y + ny * (off - w / 2))}`); }
+      return `<path d="M${a.join('L')}L${b.join('L')}Z" fill="${c}"/>`; };
+    return band(0, 1, 1, 1, 0, sg < 0 ? '#2E4BB8' : '#2741A3') + band(0, 1, 0.26, 0.26, -sg * W * 0.12, '#7C95EA') + band(0, 0.16, 1.02, 1.02, 0, '#1E2F78'); };
+  const remsa = sg => hals ? krage(sg) : strip(sg, bw, sg < 0 ? '#2E4BB8' : '#2741A3') + strip(sg, bw * 0.28, '#7C95EA');
+  const bak = '';
+  return `${bak}${remsa(-1)}${remsa(1)}<path d="${rundRekt(-r * 0.32, by - r * 0.22, r * 0.32, by + r * 0.2, r * 0.08)}" fill="#AEB5C1"/>
+    <circle cx="0" cy="${f1(cy + r * 0.07)}" r="${f1(r)}" fill="#8E97A5"/><circle cx="0" cy="${f1(cy)}" r="${f1(r)}" fill="#C9CED6"/>
+    <path d="${ellD(0, cy, r * 0.82, r * 0.82)} ${ellD(0, cy, r * 0.72, r * 0.72)}" fill="#AEB5C1" fill-rule="evenodd"/>
+    <path d="${stjD(0, cy + r * 0.04, r * 0.5, r * 0.22)}" fill="#AEB5C1"/><path d="${stjD(-r * 0.03, cy, r * 0.44, r * 0.19)}" fill="#DCE0E6"/>
+    <path d="M${f1(-r * 0.8)} ${f1(cy - r * 0.1)} Q${f1(-r * 0.72)} ${f1(cy - r * 0.74)} ${f1(-r * 0.12)} ${f1(cy - r * 0.86)} L${f1(-r * 0.1)} ${f1(cy - r * 0.7)} Q${f1(-r * 0.56)} ${f1(cy - r * 0.6)} ${f1(-r * 0.62)} ${f1(cy - r * 0.08)} Z" fill="#fff" opacity="${f1(0.55 + 0.45 * blank)}"/>`; };
 const svgUrl = s => 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="${NS}" viewBox="0 0 200 200">${s}</svg>`);
 const SKED_BILD = svgUrl(`<g transform="translate(40 150) rotate(-52)">${skedSvg(180, 1)}</g>`), RING_BILD = svgUrl(`<g transform="translate(100 184) scale(1.12)">${ringasken(1, 1, 'mk')}</g>`);
+const MYNT_BILD = svgUrl(`<g transform="translate(100 100)">${myntSvg(80, 1)}</g>`), MEDALJ_BILD = svgUrl(`<g transform="translate(100 6)">${medaljSvg(176, 1)}</g>`);
 
 // hjälmen: en klar bubbla runt huvudet och öronen med ett silverband vid halsen, i .kropp (följer böjen och sträckningen), bara fyllda
 // former (kant.js). Bubblans mitt (510, 390), radie 350 i riggen: öronspetsarna (ca 266, 172) ligger innanför, bandet över axlarna (y 545–595).
@@ -75,4 +134,65 @@ const HJALM = (() => { const C = [510, 390], r = 350, ri = 334, y = 560, h = r2 
     <path d="M196 540 Q510 640 824 540 L824 572 Q510 676 196 572 Z" fill="#C9CED6"/><path d="M204 543 Q510 640 816 543 L816 552 Q510 650 204 552 Z" fill="#EEF1F5"/>
     <path d="M204 563 Q510 662 816 563 L816 570 Q510 670 204 570 Z" fill="#A9B0BC"/>${[300, 405, 510, 615, 720].map(x => { const k = (x - 510) / 314; return `<circle cx="${x}" cy="${f1(556 + 50 * (1 - k * k))}" r="7" fill="#AEB5C1"/>`; }).join('')}</g>`; })();
 const hjalm = fig => fig.g.querySelector('.kropp').insertAdjacentHTML('beforeend', HJALM);
+// medaljen på figuren (flyttat från racet-manen 2026-12-03, så att refräng 2 kan hänga den på figurerna i fönstren)
+const kropp = fig => fig.g.querySelector('.kropp');
+const MED_P = [512, 572], MED_L = 230;                            // medaljbandet möts vid halsen (under hjälmens band)
+// lägg något i figurens .kropp (tas bort och ritas om varje bildruta)
+function iKropp(fig, klass, svg, under) { fig.g.querySelectorAll('.' + klass).forEach(e => e.remove()); if (!svg) return; const h = `<g class="${klass}">${svg}</g>`, u = under && kropp(fig).querySelector(under);
+  u ? u.insertAdjacentHTML('beforebegin', h) : kropp(fig).insertAdjacentHTML('beforeend', h); }
+// under hjälmens krage; bandet klipps till kroppens egen form (kroppsbildens alfa som mask), så att ändarna försvinner vid siluetten
+// och bandet ser ut att gå runt halsen (Sanna 2026-12-03)
+let MED_N = 0;
+function medaljPa(fig, sving, blank = 0) {
+  const b = kropp(fig).querySelector('image[href*="-body"]') || kropp(fig).querySelector('image:not([class])'), id = fig.g.dataset.medmask || (fig.g.dataset.medmask = 'medmask' + MED_N++);
+  const at = ['x', 'y', 'width', 'height', 'transform', 'href'].filter(k => b.getAttribute(k) != null).map(k => `${k}="${b.getAttribute(k)}"`).join(' ');
+  iKropp(fig, 'medalj', `<defs><filter id="${id}-f"><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/></filter><mask id="${id}" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000"><image ${at} filter="url(#${id}-f)"/></mask></defs>
+    <g mask="url(#${id})"><g transform="translate(${MED_P[0]} ${MED_P[1]}) rotate(${f1(sving)})">${medaljSvg(MED_L, blank, true)}</g></g>`, '.hjalm');
+}
 
+// --- flyttat från kullen/scen.js (2026-12-03), så att racet-manen kan använda samma månyta, krater, tass och böj -----------------
+// tassens spets i världen (kamerans koordinater), mätt ur den synliga armbilden: kaj-arm-r.png tassen (879, 632)
+function tass(fig) { const el = [...fig.g.querySelectorAll('image.arm-r')].find(e => +e.getAttribute('opacity') > 0.5) || fig.g.querySelector('image.arm-r');
+  const m = $('kamera').getCTM().inverse().multiply(el.getCTM()), p = new DOMPoint(879, 632).matrixTransform(m); return [p.x, p.y]; }
+
+// Böjen som kaninens i 064 (bojOverkropp, Sanna 2026-12-02 "look at bunny snögubbe how bunny bend down"): överkroppen (kropp, öron,
+// armar, svans) vrids runt höften (512, 800) och sjunker, benen och fötterna står kvar; benet på den lyfta sidan följer med en bit,
+// så att roten ligger bakom kroppen. Samma transform på alla delar behåller fästena. v > 0 = mot höger (mot skeden).
+function bojKatt(fig, b) { const v = 30 * b, k = Math.abs(v) / 30; if (k < 1e-4) return;
+  fig.g.querySelectorAll(':is(.katt, .figuren) > .kropp, :is(.katt, .figuren) > [class^="ear-"], :is(.katt, .figuren) > [class^="arm-"], :is(.katt, .figuren) > .tail')
+    .forEach(e => e.getAttribute('opacity') !== '0' && e.setAttribute('transform', `translate(0 ${(40 * k).toFixed(3)}) rotate(${v.toFixed(3)} 512 800) ${e.getAttribute('transform') || ''}`));
+  fig.g.querySelectorAll(`:is(.katt, .figuren) > .leg-${v < 0 ? 'r' : 'l'}`)
+    .forEach(e => e.setAttribute('transform', `translate(${(14 * Math.sign(v) * k).toFixed(3)} ${(-32 * k).toFixed(3)}) ${e.getAttribute('transform') || ''}`)); }
+
+const KRATER = [1600, 925];                            // kraterns mitt (gamla månscenen): asken står på botten, främre kanten ritas framför askens fot
+
+// månytan: horisont med mjuka kullar, några stora mjuka kratrar, jorden i himlen. Allt fyllda former med kritkorn.
+function manytan() {   // varmare, lite gul månyta (Sanna 2026-12-03: "moon and star can be a bit more yellowish")
+  const korn = `<filter id="mankorn" x="-0.05" y="-0.05" width="1.1" height="1.1"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9"/>
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.4 0.62"/><feComposite in2="SourceAlpha" operator="in" result="k"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="k"/></feMerge></filter>
+    <clipPath id="jordklipp"><circle cx="1560" cy="140" r="70"/></clipPath>`;
+  const hor = (y0, a, f, ff) => `M-400 1300 L-400 ${y0} ` + Array.from({ length: 33 }, (_, i) => { const x = -400 + i * 90; return `L${x} ${f1(y0 + a * Math.sin(x * f + ff) + 0.5 * a * Math.sin(x * f * 2.3 + 1))}`; }).join(' ') + ' L2520 1300 Z';
+  const krater = (x, y, rx, ry) => `<ellipse cx="${x}" cy="${y}" rx="${rx * 1.12}" ry="${ry * 1.25}" fill="#E3DAB6"/><ellipse cx="${x}" cy="${y + ry * 0.1}" rx="${rx}" ry="${ry}" fill="#BBAF85"/>
+    <path d="M${x - rx} ${y + ry * 0.1} A${rx} ${ry} 0 0 0 ${x + rx} ${y + ry * 0.1} L${x + rx * 0.9} ${y + ry * 0.25} A${rx * 0.9} ${ry * 0.8} 0 0 1 ${x - rx * 0.9} ${y + ry * 0.25} Z" fill="#EFE8CE"/>`;
+  const streck = Array.from({ length: 70 }, (_, k) => { const x = -300 + slump(k * 1.7) * 2500, y = 660 + slump(k * 2.9) * 420, l = 30 + 40 * slump(k * 5.3); return `<path d="M${f1(x)} ${f1(y)}l${f1(l)} ${f1(-l * 0.28)}l1 4l${f1(-l)} ${f1(l * 0.28)}Z" fill="#fff" opacity="0.16"/>`; }).join('');
+  const jorden = `<circle cx="1560" cy="140" r="77" fill="#fff"/><g clip-path="url(#jordklipp)"><circle cx="1560" cy="140" r="70" fill="#4C9BE6"/>
+    <path d="M1505 90 Q1540 75 1560 100 Q1575 125 1545 140 Q1520 155 1500 135 Z" fill="#6CC66B"/><path d="M1575 155 Q1610 140 1625 165 Q1615 200 1585 195 Q1565 180 1575 155 Z" fill="#6CC66B"/>
+    <path d="M1590 80 Q1610 75 1620 90 Q1605 100 1590 92 Z" fill="#6CC66B"/><ellipse cx="1545" cy="185" rx="30" ry="7" fill="#fff" opacity="0.7"/><ellipse cx="1600" cy="115" rx="22" ry="5" fill="#fff" opacity="0.6"/>
+    <path d="M1500 140 A62 62 0 0 1 1560 78 L1560 86 A54 54 0 0 0 1508 140 Z" fill="#fff" opacity="0.35"/></g>`;
+  return `<defs>${korn}</defs><image href="/assets/bakgrunder/stjarnhimlen/kod-rymd.jpg" x="-260" y="-230" width="2440" height="1362" preserveAspectRatio="none"/>${jorden}
+    <g filter="url(#mankorn)"><path d="${hor(640, 14, 0.004, 0.5)}" fill="#EAE2C4"/><path d="${hor(690, 10, 0.006, 2.1)}" fill="#DBD0A9"/>
+    ${krater(250, 760, 170, 26)}${krater(1240, 712, 110, 16)}${krater(1900, 780, 150, 24)}${krater(720, 1040, 200, 32)}${streck}</g>`;
+}
+const KR_BAK = ([x, y] = KRATER) => { return `<g filter="url(#mankorn)"><ellipse cx="${x}" cy="${y}" rx="205" ry="56" fill="#E3DAB6"/><ellipse cx="${x}" cy="${y + 4}" rx="180" ry="42" fill="#BBAF85"/></g>`; };
+const KR_FRAM = ([x, y] = KRATER) => { return `<g filter="url(#mankorn)"><path d="M${x - 205} ${y + 2} Q${x} ${y - 30} ${x + 205} ${y + 2} A205 56 0 0 1 ${x - 205} ${y + 2} Z" fill="#EFE8CE"/>
+  <path d="M${x - 190} ${y + 4} Q${x} ${y - 26} ${x + 190} ${y + 4} L${x + 190} ${y + 10} Q${x} ${y - 18} ${x - 190} ${y + 10} Z" fill="#fff" opacity="0.45"/></g>`; };   // främre kanten höjer sig: täcker askens nedre halva
+
+// --- stjärnan med ansikte (mållinjen i ../resan/, medaljerna i ../racet-manen/; flyttad hit 2026-12-03). Kräver filtret #gulare i defs (scenens ready).
+// stjärnan från mållinjen (Sannas stjarna-2.png) med ansikte i kod (som stjärndansen); (x, y) = mitten, r = radie i världen
+const STJ_BILD = { f: A + 'bakgrunder/stjarnhimlen-saker/stjarna-2.png', w: 349, h: 347, c: [174, 189] }, STJ_M = '#3c4254';
+function stjarna(x, y, r, v = 0, glad = 0) {
+  const s = r / 160, oga = xx => glad > 0.5 ? `<path d="M${xx - 15} 172Q${xx} 154 ${xx + 15} 172" fill="none" stroke="${STJ_M}" stroke-width="8" stroke-linecap="round"/>`
+    : `<ellipse cx="${xx}" cy="168" rx="12" ry="16" fill="${STJ_M}"/><circle cx="${xx + 4}" cy="162" r="5" fill="#fff"/>`;
+  return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(v)}) scale(${s.toFixed(4)}) translate(${-STJ_BILD.c[0]} ${-STJ_BILD.c[1]})"><image href="${STJ_BILD.f}" width="${STJ_BILD.w}" height="${STJ_BILD.h}" filter="url(#gulare)"/>
+    <g fill="#e9a3b4" opacity="0.7"><ellipse cx="114" cy="196" rx="17" ry="11"/><ellipse cx="234" cy="196" rx="17" ry="11"/></g>${oga(140)}${oga(208)}<path d="M158 198Q174 215 190 198" fill="none" stroke="${STJ_M}" stroke-width="8" stroke-linecap="round"/></g>`;
+}

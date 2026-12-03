@@ -1,0 +1,61 @@
+# Ny sång v2 (2026-12-03, "Turkos ubåt", Suno, 2:34.6), sang-v2.mp3. Tiderna whisper large-v3-turbo ord för ord (ord.json), ca ±0,3 s.
+# Inte kontrollerad i örat. Tiderna i introt (0–17 s) är osäkrast: whisper drar ut första orden, så lyssna in var "Titta" börjar.
+# Suno sjunger nästan som texten. Avvikelser står i [hakparentes].
+0:00.1  Titta, en ubåt!   (osäker start)
+0:07.2  Den är turkos!
+0:13.6  Kliv in, kliv in!
+0:15.3  Är ni redo?
+0:17.2  Tre,  0:18.0 två,  0:19.0 ett!
+0:20.7  REFRÄNG 1 Ner, ner, ner i vattnet!
+0:21.8  Blubb, blubb, blubb, blubb!   [fyra blubb]
+0:24.1  Runt vår ubåt!   ["Bubblor" sjungs inte här]
+0:25.2  Ner, ner, ner i vattnet!
+0:26.8  Blubb, blubb, blubb!
+0:28.4  Turkos ubåt!
+0:30.1  BUBBLA 1 En bubbla kommer!
+0:36.3  Vad finns i bubblan?
+0:38.4  En fisk!
+0:39.3  En turkos fisk!
+0:42.9  BUBBLA 2 En bubbla till!
+0:44.0  Vad finns i bubblan?
+0:47.1  En manet!
+0:48.7  En turkos manet!
+0:52.2  REFRÄNG 2 Ner, ner, ner i vattnet!
+0:53.2  Blubb, blubb, blubb!
+0:54.9  Bubbla runt vår ubåt!   ["Bubbla", inte "Bubblor"]
+0:56.6  Ner, ner, ner i vattnet!
+0:58.3  Blubb, blubb, blubb!
+1:00.1  Turkos ubåt!
+1:01.0  (instrumentalt till 1:05.8)
+1:05.8  BUBBLA 3 En stor, stor bubbla!
+1:07.3  Vad finns i bubblan?
+1:09.6  En snäcka!
+1:11.5  En turkos snäcka!
+1:14.8  BUBBLA 4 En liten bubbla!
+1:16.2  Vad finns i bubblan?
+1:18.0  En sjöhäst!
+1:20.4  En turkos sjöhäst!
+1:24.1  DANS Nu ska vi dansa!
+1:26.4  Simma med armarna!
+1:29.4  Blås en bubbla!
+1:30.9  Hoppa upp!
+1:33.5  Simma med armarna!
+1:36.1  Simma med armarna!   [en extra gång]
+1:38.2  Blås en bubbla!
+1:39.7  Hoppa upp!
+1:43.4  REFRÄNG 3 (förlängd) Ner, ner, ner i vattnet!
+1:45.0  Blubb, blubb, blubb, blubb runt vår ubåt!
+1:47.9  Ner, ner, ner i vattnet!
+1:49.6  Blubb, blubb, blubb, turkos ubåt!
+1:52.4  Ner, ner, ner i vattnet!
+1:54.0  Turkos ubåt! Blubb, blubb runt vår ubåt!
+1:56.7  Ner, ner, ner i vattnet!
+1:58.3  Turkos ubåt!   (utdraget till ca 2:01)
+2:01.4  SLUT En turkos fisk!
+2:02.8  En turkos manet!
+2:05.6  En turkos snäcka!
+2:07.6  En turkos sjöhäst!
+2:10.1  Nu åker vi upp!
+2:11.5  Hej då, havet!
+2:13.3  Blubb, blubb, blubb!
+2:15.0  (nynnande "uuh" till ca 2:17,5, sedan instrumentalt slut till 2:34.6)

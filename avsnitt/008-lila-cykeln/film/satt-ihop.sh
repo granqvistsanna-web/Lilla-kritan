@@ -1,6 +1,6 @@
 #!/bin/bash
-# 008 Lila sången: introt (7,3 s), kritan-ritar (9,7 s), sången (scenens 0 = sångtid 6,5: förspelet, första sekunderna lyfta 4 dB, ligger under ritandet) och prenumerera-kortet, som 006 v2:s satt-ihop.sh.
-# Avsnittstid = sångtid + 10,6 (introt + kritan-ritar − 6,5, räknas ut ur filmerna); sången (../sang.m4a) oklippt. Effekterna +3 dB, introts +6 dB, −14 LUFS / −1,5 dBTP.
+# 008 Lila sången: introt (8,7 s, hela jingeln), kritan-ritar (9,7 s), sången (scenens 0 = sångtid 6,5: förspelet, första sekunderna lyfta 4 dB, ligger under ritandet) och prenumerera-kortet, som 006 v2:s satt-ihop.sh.
+# Avsnittstid = sångtid + 12,0 (introt + kritan-ritar − 6,5, räknas ut ur filmerna); sången (../sang.m4a) oklippt. Effekterna +3 dB, introts +6 dB, −14 LUFS / −1,5 dBTP.
 # Kör efter: node scener/render.mjs intro   och   node verktyg/render-delat.mjs <scen> [--snabb] för kritan-ritar och sangen.
 set -e
 cd "$(dirname "$0")/.."
@@ -20,8 +20,8 @@ ffmpeg -loglevel error -y "${vin[@]}" -filter_complex "${vf}${vl}concat=n=$m:v=1
 TOT=$(langd $T/bild.mp4)
 ST="aformat=sample_rates=48000:channel_layouts=stereo"
 SD=$(python3 -c "print(round(($(langd intro/intro.mp4) + $(langd scener/kritan-ritar/kritan-ritar.mp4) - 6.5) * 1000))")
-in=(-i intro/jingel-kort.m4a -i intro/intro-effekter.wav -i sang.m4a)
-fx="[0:a]$ST,atrim=0:7.3,afade=t=out:st=6.95:d=0.35[j];[1:a]$ST,atrim=0:7.3,afade=t=out:st=6.95:d=0.35,volume=6dB[ie];[2:a]$ST,volume='if(lt(t,1),1.6,if(lt(t,4),1.6-0.6*(t-1)/3,1))':eval=frame,adelay=$SD|$SD[s];"
+in=(-i intro/jingel.m4a -i intro/intro-effekter.wav -i sang.m4a)
+fx="[0:a]$ST,atrim=0:8.7,afade=t=out:st=8.35:d=0.35[j];[1:a]$ST,atrim=0:8.7,afade=t=out:st=8.35:d=0.35,volume=6dB[ie];[2:a]$ST,volume='if(lt(t,1),1.6,if(lt(t,4),1.6-0.6*(t-1)/3,1))':eval=frame,adelay=$SD|$SD[s];"
 fl="[j][ie][s]"; n=3; start=$(langd intro/intro.mp4)
 for s in "${SCENER[@]}" pren; do
   [ $s = pren ] && w=$PREN/prenumerera-effekter.wav v=$PREN/prenumerera.mp4 || w=scener/$s/$s-effekter.wav v=scener/$s/$s.mp4

@@ -1,0 +1,35 @@
+# Sång v3 (2026-12-03, "Turrkåås i havet", Suno, 2:32.8), sang-v3.mp3. Whisper large-v3-turbo per rad, ca ±0,5 s. Inte kontrollerad i örat.
+# v2 (sang-v2/) är den som scenerna är tajmade mot. Avvikelser från texten i [hakparentes].
+0:02    Titta, en ubåt!
+0:11    Vilken färg har den?
+0:14    Tur-kåås! (Tur-kåås!)
+0:16    Kliv in, kliv in!
+0:18    Är ni redo?
+0:20.6  Tre, två, ett!
+0:22    REFRÄNG 1 Djupt, djupt ner i havet! (Blubb, blubb!)
+0:25    Där solen glittrar! (Glittrar!)
+0:27    Djupt, djupt ner i havet! (Blubb, blubb!)
+0:30    Tur-kåås, tur-kåås ubåt!
+0:32    (instrumentalt?)
+0:3x    BUBBLA 1 En bubbla kommer! Vad finns i bubblan?   [whisper: start osäker, före 0:40]
+0:40.5  En fisk! (En fisk!) En fisk som är tur-kåås!
+0:45    BUBBLA 2 En bubbla till! Vad finns i bubblan?
+0:49.5  En krabba! (En krabba!) En krabba som är tur-kåås!
+0:54    Håll i er! Tre, två, ett!
+0:58    REFRÄNG 2 Djupt, djupt ner i havet! (Blubb, blubb!) Där solen glittrar! (Glittrar!)
+1:03    Djupt, djupt ner i havet! (Blubb, blubb!) Tur-kåås, tur-kåås ubåt!
+1:08    BUBBLA 3 En stor, stor bubbla! Vad finns i bubblan?   [inget instrumentalt mellanspel före?]
+1:16    En snäcka! (En snäcka!) En snäcka som är tur-kåås!   [whisper: "som ett turkos"]
+1:21    BUBBLA 4 En liten bubbla! Vad finns i bubblan?
+1:25.3  En sjöhäst! (En sjöhäst!) En sjöhäst som är tur-kåås!   [whisper: "som med turkås"]
+1:31.5  DANS Nu ska vi dansa! Simma med armarna! Blås en bubbla! Hoppa upp!
+1:40    En gång till! Simma med armarna! Blås en bubbla! Hoppa upp!
+1:50    Sista gången! Tre, två, ett!
+1:55.3  REFRÄNG 3 Djupt, djupt ner i havet! (Blubb, blubb!)
+1:59.2  Där solen glittrar! (Glittrar!)
+2:01.1  Djupt, djupt ner i havet! (Blubb, blubb!)
+2:03.6  Tur-kåås, tur-kåås ubåt!
+2:05.6  SLUT Fisken! Krabban! Snäckan! Sjöhästen!
+2:09.8  Allt är tur-kåås! (Tur-kåås!)   [whisper: "Är det turkos, turkos"]
+2:14.5  Nu åker vi upp! Hej då, havet!
+2:18.7  Blubb, blubb, blubb …   [ca sex blubb, till ca 2:27, sedan instrumentalt slut till 2:32.8]

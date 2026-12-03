@@ -2,7 +2,8 @@
 // panel on takeoff, then the fire of engine"). Allt i kod: mellangrå silvervägg, en
 // kontrollpanel med tre lampor och en stor gul knapp. Inget fönster (Sanna 2026-12-02: "remove window"). Katten sitter bakom panelen, lamporna tänds och klistermärkena 3 · 2 · 1 slås upp
 // på orden, på "ett" trycker katten på knappen och allt skakar till. Sångtid 22,3–23,8; sedan resan (närbild på motorn).
-const T0 = 22.3, T1 = 23.89, ORD = [22.3, 22.9, 23.5], TRYCK = 23.5;
+// Silverracet (2026-12-03): tillbaka i filmen på nya sångens "Tre (19,5), två (20,2), ett (21,0)", från klippet 19,27 (på slaget) till 21,3; sedan resan.
+const T0 = 19.27, T1 = 21.3, ORD = [19.5, 20.2, 21.0], TRYCK = 21.0;
 window.DURATION = T1 - T0; window.SANG = [T0, T1];
 const VAGG = '#9AA3B1', RING = '#7C8595', PANEL = '#B9C1CD', LAMPA_AV = '#6F7786', GUL = '#FFD23F';
 const KNAPP = [1250, 716],   // knappen står på panelens överkant, så att tassen når den ovanifrån
@@ -28,9 +29,9 @@ function panel() {
 // Armen ritas en gång till framför panelen (F.tass, bara armen), med samma axel, så att tassen ligger på knappen och inte bakom den.
 // Axeln i bild (1166, 653); tassen vid armens vila (−40,8°, mätt ur kaj-arm-r.png) landar på knappen (1222, 700).
 function katt() {
-  const L = F.L, l = liv(0.6), titta = del(22.2, 22.5, NU) * (1 - del(23.05, 23.25, NU)), mot = del(23.05, 23.3, NU), glad = del(TRYCK + 0.12, TRYCK + 0.35, NU);
+  const L = F.L, l = liv(0.6), titta = del(T0, T0 + 0.3, NU) * (1 - del(TRYCK - 0.45, TRYCK - 0.25, NU)), mot = del(TRYCK - 0.45, TRYCK - 0.2, NU), glad = del(TRYCK + 0.12, TRYCK + 0.35, NU);
   const f = { ...ans(L, 'nyfiken', 'jatteglad', glad), titt: [lerp(-10 * titta, 9, mot) * (1 - glad), 9 * mot * (1 - glad)] };
-  const upp = del(23.1, 23.3, NU), ner = del(TRYCK - 0.1, TRYCK, NU), tryck = 7 * puls(TRYCK, TRYCK + 0.08, TRYCK + 0.25, TRYCK + 0.4, NU);
+  const upp = del(TRYCK - 0.4, TRYCK - 0.2, NU), ner = del(TRYCK - 0.1, TRYCK, NU), tryck = 7 * puls(TRYCK, TRYCK + 0.08, TRYCK + 0.25, TRYCK + 0.4, NU);
   const ah = lerp(lerp(-70, 40, upp), 0, ner) - tryck;
   const P = pos(L, { rikt: 0.2 * mot, luta: -2.5 * mot, armar: [-70, ah] }, l);
   F.rita(f, P, false); FT.rita(f, P, false); FT.vis(upp > 0.05);

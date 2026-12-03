@@ -1,13 +1,17 @@
 #!/bin/bash
 # 070 Turkosa sången: introt (8,7 s, hela jingeln), ritintrot (8,6 s; sången börjar 4,5 s in), sju sångscener + discot och prenumerera-kortet, som 008:s satt-ihop.sh.
-# Avsnittstid = sångtid + 13,2. Sången (../sang.m4a, 3:01,2) oklippt. Kritövergångar (skillen kritovergang): sångintrot → ritintrot (a klotter, turkost), in i discot på 96,2 (a klotter från höger), alla turkosa (Sanna 2026-12-02: "turkosa crayon transitions") och ut (b snurra, havsblått, ubåten i mitten; klippet 126,2 så att "Blås en bubbla!" syns):
+# Avsnittstid = sångtid + 13,2. Sången v3 (../sang.m4a, "Turrkåås i havet", 2:32,8, 2026-12-03; v2 i sang-v2/) oklippt.
+# Scenerna är byggda för v2 och spelas i v3-tid genom scener/varp.js (Sanna 2026-12-03: byt till v3). Kritövergångar (skillen kritovergang), alla turkosa (Sanna 2026-12-02):
+# sångintrot → ritintrot (a klotter), bubblor2 → discot (a klotter från höger, före "Nu ska vi dansa!" 90,1 i v3) och discot → sista refrängen (b snurra; UT_IN s in i sista refrängen så att svepet inte täcker "Hoppa upp!" och landningen; i v3 "Hoppa upp!" 107,8):
 # skarv.sh kortar inga klipp, så alla scengränser ligger kvar på sångens tider. Effekterna +3 dB, introts +6 dB, −14 LUFS / −1,5 dBTP.
 # Kör efter: node scener/render.mjs intro   och   node verktyg/render-delat.mjs avsnitt/070-turkosa-ubaten/scener/<scen> [--snabb] för varje scen.
 set -e
+ffmpeg() { command ffmpeg -nostdin "$@"; }   # läs aldrig terminalen (mixen hängde i bakgrunden, 2026-12-03)
 cd "$(dirname "$0")/.."
 UT=${1:-film/turkosa-sangen-forhandsvisning.mp4}
-FORE=(ritintro stranden refrang1 vers2 refrang2)          # klipp rakt efter varandra
-SVEP=(missodet discot sista-refrangen)                     # fogas med kritsvep
+FORE=(ritintro stranden refrang1 bubblor1 refrang2)       # klipp rakt efter varandra
+SVEP=(bubblor2 discot sista-refrangen)                     # fogas med kritsvep
+UT_IN=${UT_IN:-0.9}                                        # klippet ut ur discot ligger så här långt in i sista refrängen
 EFTER=(hejda)
 PREN=../../produktion/youtube/prenumerera
 SKARV=../../verktyg/kritovergang/skarv.sh
@@ -22,14 +26,14 @@ FRYS=7.9
 ffmpeg -loglevel error -y -i intro/intro.mp4 -an -vf "trim=0:$FRYS,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=$(python3 -c "print(round($(langd intro/intro.mp4) - $FRYS, 3))"),fps=30,format=yuv420p" -c:v libx264 -preset veryfast -crf 18 $T/intro-fryst.mp4
 ffmpeg -loglevel error -y -i scener/ritintro/ritintro.mp4 -an -c:v copy $T/rit-tyst.mp4
 bash $SKARV $T/intro-fryst.mp4 $T/rit-tyst.mp4 a-33cbbc $T/intro-rit.mp4
-# missödet → discot → sista refrängen med två kritsvep (bilden och svepets ljud; scenernas effekter läggs i mixen nedan)
-bash $SKARV scener/missodet/missodet.mp4 scener/discot/discot.mp4 a-33cbbc-h $T/svep1.mp4
-# Svepet ut ur discot får inte täcka "Blås en bubbla!" (124,59–125,3), så klippet läggs 0,7 s in i sista refrängen (126,2):
-# skarv.sh täcker de sista 0,9 s av klippet före, alltså 125,3–126,2, och öppnar 126,2–127,4.
+# bubblor2 → discot → sista refrängen med två kritsvep (bilden och svepets ljud; scenernas effekter läggs i mixen nedan)
+bash $SKARV scener/bubblor2/bubblor2.mp4 scener/discot/discot.mp4 a-33cbbc-h $T/svep1.mp4
+# Svepet ut ur discot får inte täcka "Hoppa upp!" (v3 107,8), så klippet läggs UT_IN s in i sista refrängen:
+# skarv.sh täcker de sista 0,9 s av klippet före och öppnar 1,2 s efter klippet.
 S=scener/sista-refrangen/sista-refrangen.mp4
-ffmpeg -loglevel error -y -i $S -t 0.7 -an -vf scale=1920:1080 -r 30 -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p $T/sista-a.mp4
-ffmpeg -loglevel error -y -ss 0.7 -i $S -an -vf scale=1920:1080 -r 30 -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p $T/sista-b.mp4
-ffmpeg -loglevel error -y -i $T/svep1.mp4 -i $T/sista-a.mp4 -f lavfi -t 0.7 -i anullsrc=r=48000:cl=stereo -filter_complex \
+ffmpeg -loglevel error -y -i $S -t $UT_IN -an -vf scale=1920:1080 -r 30 -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p $T/sista-a.mp4
+ffmpeg -loglevel error -y -ss $UT_IN -i $S -an -vf scale=1920:1080 -r 30 -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p $T/sista-b.mp4
+ffmpeg -loglevel error -y -i $T/svep1.mp4 -i $T/sista-a.mp4 -f lavfi -t $UT_IN -i anullsrc=r=48000:cl=stereo -filter_complex \
   "[0:v]fps=30,format=yuv420p,setsar=1[v0];[1:v]fps=30,format=yuv420p,setsar=1[v1];[0:a]aformat=sample_rates=48000:channel_layouts=stereo[a0];[v0][a0][v1][2:a]concat=n=2:v=1:a=1[v][a]" \
   -map "[v]" -map "[a]" -c:v libx264 -preset veryfast -crf 18 -c:a pcm_s16le $T/fore2.mov
 bash $SKARV $T/fore2.mov $T/sista-b.mp4 b-33cbbc $T/svep.mp4   # turkos, som alla kritövergångar i 070 (Sanna 2026-12-02)
@@ -47,11 +51,11 @@ fl="[j][ie][s][k0]"; n=4; start=$(langd intro/intro.mp4)
 for s in "${FORE[@]}" "${SVEP[@]}" "${EFTER[@]}" pren; do
   [ $s = pren ] && w=$PREN/prenumerera-effekter.wav v=$T/kort.mp4 || w=scener/$s/$s-effekter.wav v=scener/$s/$s.mp4
   [ $s = pren ] && trim="atrim=start=$KORT_IN,asetpts=PTS-STARTPTS," || trim=""
-  [ $s = missodet ] && { d=$(python3 -c "print(round($start*1000))"); in+=(-i $T/svep.mp4); fx="$fx[$n:a]$ST,adelay=$d|$d[e$n];"; fl="$fl[e$n]"; n=$((n+1)); }   # svepens kritljud
+  [ $s = bubblor2 ] && { d=$(python3 -c "print(round($start*1000))"); in+=(-i $T/svep.mp4); fx="$fx[$n:a]$ST,adelay=$d|$d[e$n];"; fl="$fl[e$n]"; n=$((n+1)); }   # svepens kritljud
   d=$(python3 -c "print(round($start*1000))"); in+=(-i $w); fx="$fx[$n:a]$ST,${trim}volume=3dB,adelay=$d|$d[e$n];"; fl="$fl[e$n]"; n=$((n+1))
   start=$(python3 -c "print($start + $(langd $v))")
 done
-ffmpeg -loglevel error -y "${in[@]}" -filter_complex "${fx}${fl}amix=inputs=$n:duration=longest:normalize=0,apad,atrim=0:$TOT[a]" -map "[a]" -c:a pcm_s24le $T/mix.wav
+ffmpeg -loglevel error -y "${in[@]}" -filter_complex "${fx}${fl}amix=inputs=$n:duration=longest:normalize=0,apad,atrim=0:$TOT[a]" -map "[a]" -t $TOT -c:a pcm_s24le $T/mix.wav
 M=$(ffmpeg -hide_banner -i $T/mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | awk '/^\{/,/^\}/')
 v() { echo "$M" | sed -n "s/.*\"$1\" : \"\(.*\)\".*/\1/p"; }
 ffmpeg -loglevel error -y -i $T/bild.mp4 -i $T/mix.wav -filter_complex \

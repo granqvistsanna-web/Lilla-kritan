@@ -1,0 +1,18 @@
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><title>071 Silverracet – nya saker</title><style>html,body{margin:0;background:#000}svg{display:block;width:100vw;height:100vh}</style></head><body>
+<!-- Provark (2026-12-03): hundens raket bredvid silverraketen, skattkistan stängd/halvöppen/öppen, myntet, medaljen och de två klistermärkena. -->
+<svg viewBox="0 0 1920 1080"><defs></defs><rect width="1920" height="1080" fill="#C9CCD6"/><rect y="700" width="1920" height="380" fill="#B4B8C4"/><g id="s"></g></svg>
+<script src="/verktyg/kant.js"></script><script>// hjälparna ur varld.js (den rör scenens element när den laddas)
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg', kl = (k, a = 0, b = 1) => Math.max(a, Math.min(b, k)), lerp = (a, b, k) => a + (b - a) * k;
+const sm = k => (k = kl(k), k * k * (3 - 2 * k)), f1 = v => (+v).toFixed(2), slump = x => { const v = Math.sin(x * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+const grupp = (p, h = '') => { const g = document.createElementNS(NS, 'g'); g.innerHTML = h; p.appendChild(g); return g; };</script><script src="../scener/kullen/saker.js"></script>
+<script>
+const s = $('s'), g = (h, l = true) => { const e = grupp(s, h); if (l) window.kant?.lagg(e); return e; };
+g(`<image href="/assets/rekvisita/silverraketen/cut/raket.png" x="40" y="60" width="300" height="404"/>`);
+g(`<image href="/assets/rekvisita/hundraketen/cut/raket.png" x="370" y="60" width="300" height="404"/>`);
+[[0, 820], [0.5, 1080], [1, 1360]].forEach(([a, x], k) => g(`<g transform="translate(${x} 430) scale(1.4)">${skattkista(a, 1, 'k' + k)}</g>`));
+g(`<g transform="translate(1680 240)">${myntSvg(90, 1)}</g>`);
+g(`<g transform="translate(1680 420) scale(1.2)">${myntSvg(40, 0.5, 0.75)}</g>`);
+g(`<g transform="translate(260 560)">${medaljSvg(380, 1)}</g>`);
+g(`<image href="${MYNT_BILD}" x="760" y="600" width="400" height="400"/>`, false);
+g(`<image href="${MEDALJ_BILD}" x="1240" y="600" width="400" height="400"/>`, false);
+</script></body></html>

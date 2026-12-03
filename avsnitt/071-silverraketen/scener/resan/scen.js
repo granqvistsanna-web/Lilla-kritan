@@ -1,8 +1,14 @@
 // 071 Silversången: resan upp (refrängen). window.DEL = 1 är refräng 1, sångtid 24,4–41,0 (storyboard 03e–04d; 04e är en kritövergång i skarven, landningen är i månscenen):
 // raketen lyfter från den gröna kullen ("Wiii!"), stiger obrutet genom kobolt, molnbandet och det djupblå till rymden, där månen glider in, katten vinkar
 // över fönsterkanten och molnen täcker uppifrån (ner till kullen). Allt räknas ur sångtiden NU. Storyboard: ../../storyboard-v2/storyboard.md
-const T0 = 23.89, T1 = 41.0;   // 23,89: klippet från cockpit på slaget (granskningen p. 9, 2026-12-02); motorn och lyftet i en bild   // 23,8: motorn tänds medan raketen står kvar (närbild), lyftet 24,4
-window.DURATION = T1 - T0; window.SANG = [T0, T1];
+// Silverracet (Sanna 2026-12-03 "skip the dog and second rocket overall"): den ensamma resan tillbaka, i nya sångens tider. Koden räknar i
+// den gamla sångens tider; KARTA gör om. Ny sångtid 21,3 klipp från cockpit (motorn) · 21,9 "Wiii!" · 23,0 "Silver, silver" · 27,5 "Upp till månen" ·
+// 32,5 "Hej, hej, månen!" · 34,9–36,3 "Här kommer vi!" (katten vinkar vid månen); sedan kritövergången till månen (racet-manen/).
+const KARTA = [[21.3, 24.1], [21.9, 24.8], [23.0, 25.4], [27.5, 30.6], [32.5, 35.5], [34.9, 37.8], [36.3, 39.2]];   // [ny, gammal]
+const kartlagg = (t, a, b) => { for (let i = 0; i < KARTA.length - 1; i++) if (t <= KARTA[i + 1][a] || i === KARTA.length - 2) { const [p, q] = [KARTA[i], KARTA[i + 1]]; return p[b] + (t - p[a]) * (q[b] - p[b]) / (q[a] - p[a]); } };
+const tillGammal = t => kartlagg(t, 0, 1), tillNy = t => kartlagg(t, 1, 0), S0 = 21.3, S1 = 36.3;
+const T0 = 23.89, T1 = 39.2;   // gammal tid (banan räknas från T0)   // 23,89: klippet från cockpit på slaget (granskningen p. 9, 2026-12-02); motorn och lyftet i en bild   // 23,8: motorn tänds medan raketen står kvar (närbild), lyftet 24,4
+window.DURATION = S1 - S0; window.SANG = [S0, S1];
 
 // --- raketens bana: farten (px/s i världen) integreras en gång -------------------------------------------------------------------
 const FOT0 = [960, 900], RS = 1.05;   // mitt i bild, större, som kullen (samma som scener/kullen: fot [960, 900], RS 1.05, djuren på y 905, alla 327 px höga; nosen syns i helbild)                    // raketens fot på kullen, skalan (ca 780 px hög i helbild; större, Sanna 2026-12-02)
@@ -91,7 +97,7 @@ function molnband(t, K) { const u = (t - 28.6) / 1.9; if (u <= 0 || u >= 1) retu
     ut[fram] += `<g fill="${fram ? '#FFFBEF' : '#F3EAD3'}"><ellipse cx="${f1(wx)}" cy="${f1(wy)}" rx="${f1(q * 1.6)}" ry="${f1(q * .8)}"/><circle cx="${f1(wx - q * .6)}" cy="${f1(wy - q * .35)}" r="${f1(q * .65)}"/><circle cx="${f1(wx + q * .55)}" cy="${f1(wy - q * .45)}" r="${f1(q * .6)}"/><circle cx="${f1(wx)}" cy="${f1(wy - q * .6)}" r="${f1(q * .7)}"/></g>`; });
   return ut; }
 window.seek = t => {
-  NU = Math.min(T0 + t, T1 - 0.001); const id = ID.findLast(k => k[1] <= NU)[0];
+  NU = Math.min(tillGammal(S0 + t), T1 - 0.001); const id = ID.findLast(k => k[1] <= NU)[0];
   const [x, y] = [fotX(NU), fotY(NU)], v = lut(NU), [mx, my] = raketMitt(NU);
   const darr = 0.6 * puls(23.9, 24.0, 24.3, 24.4, NU) + puls(24.3, 24.4, 24.75, 24.85, NU), sy = 1 - 0.07 * del(24.3, 24.55, NU) * (1 - del(24.78, 24.88, NU)) + 0.08 * bump(24.8, 25.3, NU);   // mullret (lätt darr), huk till "Wiii", sträcker sig i lyftet (granskningen D1)
   stallRaket(R, x + 3.5 * Math.sin(NU * 57) * darr, y, v + 0.8 * Math.sin(NU * 43) * darr, RS, sy); glans(R, (NU - GLITTRAR + 0.2) / 0.9, NU); katt(id); rok();
@@ -124,10 +130,9 @@ window.seek = t => {
 };
 const E = 'assets/ljud/effekter/';
 window.LJUD = [['pschhh/pschhh-3', 24.3, 4, 2.4], ['swoosh/swoosh-1', 25.0, 0.45, 1.4], ['sus/sus-1', 24.45, 0.7, 2.2], ['moln-puff/moln-puff-1', 24.5, 1.4, 1.2], ['moln-puff/moln-puff-2', 29.1, 0.8, 1.4], ['tindra/tindra-1', GLITTRAR, 0.25, 1.6], ['swoosh/swoosh-2', 30.8, 1.2, 1.2], ['glitter/glitter-1', REGN + 0.3, 0.38, 2.5], ['tindra/tindra-2', 36.6, 0.4, 1.6]]   // varje effekt toppar ca −20 till −24 dB i effekter.wav (granskningen p. 3, 2026-12-02)
-  .map(([n, s, vol, langd]) => ({ fil: `${E}${n}.m4a`, t: s - T0, vol, langd, fadeIn: 0.002 }))   // ingen 20 ms intoning: den åt upp attacken i tindra och puff
+  .map(([n, s, vol, langd]) => ({ fil: `${E}${n}.m4a`, t: Math.max(0, tillNy(s) - S0), vol, langd, fadeIn: 0.002 }))   // ingen 20 ms intoning: den åt upp attacken i tindra och puff
   // raketstarten (Sannas egen tagning, rocket_launch_#2): toppen på lyftet 24,6, tonas ner innan "Silver, silver" (25,4) så att den aldrig täcker sången
-  .concat([{ fil: `${E}wiii/wiii-4.m4a`, t: 24.77 - T0, vol: 1.0, langd: 3.75, fade: 0.05 },   // hela wiii:et, sänks inte när sången kommer (Sanna 2026-12-02)
-    { fil: `${E}raket-start/raket-start-2.m4a`, t: 23.9 - T0, ss: 0.45, vol: 0.6, langd: 2.4, fade: 1.1, fadeIn: 0.15 }]);
+  .concat([{ fil: `${E}raket-start/raket-start-2.m4a`, t: 0, ss: 0.65, vol: 0.6, langd: 2.4, fade: 1.1, fadeIn: 0.15 }]);
 window.ready = (async () => {
   await laddaRiggar();
   R = byggRaket($('raket'));

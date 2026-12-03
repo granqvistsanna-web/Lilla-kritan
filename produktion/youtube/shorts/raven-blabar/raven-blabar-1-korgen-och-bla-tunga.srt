@@ -1,0 +1,31 @@
+1
+00:00:00,217 --> 00:00:02,037
+Titta! Kritan ritar något.
+
+2
+00:00:06,437 --> 00:00:08,527
+En korg! Varsågod, räven.
+
+3
+00:00:10,427 --> 00:00:11,037
+Tack!
+
+4
+00:00:12,837 --> 00:00:15,817
+Räven lägger blåbären i korgen. Plopp, plopp!
+
+5
+00:00:17,117 --> 00:00:18,527
+Ska du smaka på ett blåbär?
+
+6
+00:00:20,827 --> 00:00:21,697
+Mums!
+
+7
+00:00:23,297 --> 00:00:25,367
+Mm, vad gott blåbäret var!
+
+8
+00:00:27,067 --> 00:00:29,947
+Ha ha! Räven har blå tunga!

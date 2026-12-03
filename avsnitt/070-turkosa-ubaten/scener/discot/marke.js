@@ -1,9 +1,9 @@
-// Dansmärket uppe till höger (storyboard-v2 bild 30), samma märke som Lila (008 scener/dansmarke.js), Röda och Orange: slås upp på radens
+// Dansmärket uppe till höger (storyboard-v3 bild 24–28), samma märke som Lila (008 scener/dansmarke.js), Röda och Orange: slås upp på radens
 // första ord (här: bildens klipp), visar rörelsen i takt och dras av när raden slutar. Ingen text, inga pilar. Skivan i klistermärkenas
-// ljusa guld. Symbolerna för 070: simtag (två tassar), huka (en turkos kula som trycks ner), hopp, en bubbla som växer, snurra (kulan
-// hoppar runt en liten ring, framåt hela tiden) och vicka. Använder takt/klm/ease ur scen.js.
-const DMARKE = [[102.9, 104.9, 'simma'], [104.9, 106.8, 'huka'], [106.8, 107.7, 'hoppa'], [107.7, 112.6, 'bubbla'],
-  [116.2, 118.8, 'snurra'], [118.8, 121.4, 'vicka'], [121.4, 122.8, 'hoppa'], [122.8, 125.3, 'bubbla']];
+// ljusa guld. Symbolerna för 070: simtag (två tassar), hopp och en bubbla som växer
+// (huka, snurra och vicka finns kvar i markMotiv men används inte i nya sången). Använder takt/klm/ease ur scen.js.
+// storyboard-v3: ett märke per rad (bild 24–28); det sista sitter kvar in i kritsvepet efter scenen
+const DMARKE = [[86.3, 89.3, 'simma'], [89.3, 90.8, 'bubbla'], [90.8, 92.4, 'hoppa'], [92.4, 98.0, 'simma'], [98.0, 99.6, 'bubbla'], [99.6, 101.5, 'hoppa']];
 const MBRUN = '#8A5A3B', MTURK = '#33CBBC', MX = 1735, MY = 160, MR = 104, MFALL = 0.18;
 function slagUpp(q) {
   let dy = 0, rot = 0, sx = 1, sy = 1;

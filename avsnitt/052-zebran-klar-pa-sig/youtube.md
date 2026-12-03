@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 052 Zebran klär på sig
 
-**Offentlig sedan 2026-11-27:** https://youtu.be/v6Y2bV8Q9Us. Kanal: **lilla kritan**. Fil: `film/avsnitt-052.mp4` (4:05, slutrenderingen 26 nov, `film/satt-ihop.sh`). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman i mössans gula, "4 min"; utan text `thumbnail/miniatyr-utan-text.png`). Ställ in **Ja, det är gjort för barn**.
+**Offentlig, uppladdad 2026-12-03 (ny version: blå i rad 39, öronen, uttrycken, halsduksteckningen; 4:02):** https://youtu.be/9yqc5y063wQ. Förra versionen https://youtu.be/v6Y2bV8Q9Us (offentlig 2026-11-27) är satt till Privat. Kanal: **lilla kritan**. Fil: `film/avsnitt-052.mp4` (4:02, ombyggd 2026-12-03, `film/satt-ihop.sh`). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman i mössans gula, "4 min"; utan text `thumbnail/miniatyr-utan-text.png`). Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång, som 020 Grisen badar: Malin berättar och zebran svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
@@ -23,12 +23,12 @@ En bilderbok i vaxkrita för de minsta, ungefär 1–3 år. Berättaren pratar m
 
 0:00 Lilla Kritan
 0:03 Kritan ritar – vad blir det?
-0:21 Hej, zebran! Har du sovit gott?
+0:20 Hej, zebran! Har du sovit gott?
 0:29 Titta, det snöar!
 0:40 Vi klär på oss – först strumporna
 0:56 Den blå strumpan på foten
 1:02 Var är den andra strumpan?
-1:27 Hjälp zebran att hitta strumpan
+1:26 Hjälp zebran att hitta strumpan
 1:49 Vad ska zebran ha på huvudet?
 2:02 En mössa – för liten, för stor!
 2:27 Lagom! Tack, kritan!

@@ -13,14 +13,15 @@ gissa.kor({
   rost: 4, svar: 'En majskolv!', saga: 'Majskolven hoppar.', lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'rader',
   en: { svar: 'A corn cob!', saga: 'The corn cob hops.', latText: 'Hop' },
   bild,
-  liv: { typ: 'ga', ben: [], studs: 20, takt: 2.0, vagga: 3, sek: 4.0 },
+  mjuk: true,
+  liv: { typ: 'skuttaut', hopp: 5, studs: 72, sek: 3.2 },
   streck: [
     kontur('blad', 1.7),
-    fyll('bladfarg', 'blad', '#4DA01B', 1.1),
+    fyll('bladfarg', 'blad', '#4DA01B', 2.09),
     kontur('kolv', 1.5),
-    fyll('gul', 'kolv', '#FBC20E', 1.0),
-    ['rader', R.pa(rader), '#B9680A', 12, 1.0, 'kolv'],
-    ['karnor', R.pa(kolumner), '#B9680A', 12, 0.8, 'kolv'],
+    fyll('gul', 'kolv', '#FBC20E', 1.9),
+    ['rader', R.pa(rader), '#B9680A', 12, 1.7, 'kolv'],
+    ['karnor', R.pa(kolumner), '#B9680A', 12, 1.36, 'kolv'],
   ],
 });
 </script>

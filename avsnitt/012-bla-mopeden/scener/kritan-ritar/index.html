@@ -23,11 +23,8 @@ window.ready = (async () => {
   const bana = t => ritBana(DRAG, ritfart((t - T.rit[0]) / (T.rit[1] - T.rit[0])), { vikt, t, farg: FARG, attr, rund: 0.007 });
   window.seek = t => {
     const R = bana(t), f = kl((t - SVAR) / 0.7), e = t - SVAR - 0.9;
-    // kameran följer spetsens medelläge (0,6 s), glider ut till hela, kryper in i väntan, nära på svaret, helbild före hålet
-    const m = [0, .15, .3, .45, .6].map(d => PKT(bana(Math.max(T.rit[0], t - d)).spets)).reduce((a, p) => [a[0] + p[0] / 5, a[1] + p[1] / 5], [0, 0]);
-    const ut = del(T.vanta[0] - 1.6, T.vanta[0] + 0.1, t), nara = 1 - ut;
-    const z = lerp(1 + 0.18 * nara + 0.12 * del(T.vanta[0], SVAR, t) + 0.08 * del(SVAR, SVAR + 0.6, t), 1, del(9.5, 10.5, t));
-    const tx = Math.max(1920 - 1920 * z, Math.min(0, 960 - lerp(960, m[0], 0.65 * nara) * z)), ty = Math.max(1080 - 1080 * z, Math.min(0, 540 - lerp(555, m[1], 0.3 * nara) * z));
+    // kameran står helt still (Sanna 2026-12-01: "dont make camera follow crayon, just still")
+    const z = 1, tx = 0, ty = 0;
     const skarm = p => { const q = PKT(p); return [tx + q[0] * z, ty + q[1] * z]; };
     $('kamera').setAttribute('transform', `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${z.toFixed(4)})`);
     $('flytt').setAttribute('scale', (2.5 / z).toFixed(3)); $('brus').setAttribute('seed', Math.floor(t * 6) % 50 + 1);

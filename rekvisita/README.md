@@ -131,6 +131,9 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Sandslottet | [sandslott.md](sandslott.md) | 028 |
 | Snäckan | [snacka.md](snacka.md) | 028 |
 | Vita snäckan | [snacka-vit.md](snacka-vit.md) | 028 |
+| Turkosa snäckan | [snacka-turkos.md](snacka-turkos.md) | 070 |
+| Turkosa sjöhästen | [sjohast-turkos.md](sjohast-turkos.md) | 070 |
+| Turkosa krabban | [krabba-turkos.md](krabba-turkos.md) | 070 |
 | Badringen | [badring.md](badring.md) | 028 |
 | Tavlan i sovrummet | [tavla-sovrum.md](tavla-sovrum.md) | 026, 027 |
 | Köksklockan | [klocka-rod.md](klocka-rod.md) | 022 |

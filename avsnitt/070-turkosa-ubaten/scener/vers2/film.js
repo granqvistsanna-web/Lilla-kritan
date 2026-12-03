@@ -31,8 +31,8 @@ const MAN = S => { const ner = del(55.2, 55.9, S); return [UR.x + 300, mix(-260,
 function b14(S) {
   const u = urLage(S); kam(1.6, u.x + 40, 300); revBak(S); const [mx, my] = MAN(S);
   ubat(F(), u.x, u.y, u.k, { rot: u.rot, under: true, prop: propV(S), surr: 1, alma: { f: { ...mim(FON, S, [[0, 'nyfiken'], [55.8, 'jatteglad']]), titt: [4, -14] }, p: { upp: .7 } }, nalle: NALLE(S, { titt: [.6, -1.2] }) });
-  manet(F(), mx, my, 240, S, { fas: S * 2.2, glad: S > 55.8 && S < 56.6 ? 1 : 0 });
-  revFram(S); ra(R(), 'glitter', glans(S, 55.76, mx, my, 150, 170, 8, 1.1));
+  manet(F(), mx, my, 120, S, { fas: S * 2.2, glad: S > 55.8 && S < 56.6 ? 1 : 0 });
+  revFram(S); ra(R(), 'glitter', glans(S, 55.76, mx, my, 80, 95, 8, 1.1));
 }
 // 15: närbild apan. "dyka" 61,14: apan nickar mot barnet och väntar (glatt läte i pausen)
 function b15(S) {

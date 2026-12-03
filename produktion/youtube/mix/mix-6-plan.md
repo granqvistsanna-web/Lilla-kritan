@@ -4,7 +4,7 @@
 
 Från 28/11 gäller fortfarande: ingen Tittut alls, sex nya pussel, inget från Skogen i Gissa. **Ändrat:** sångerna 006 och 014 är borta, eftersom de inte är med i listan 30/11. 055, 059 och 066 är nya i listan.
 
-**Delad i två (Sanna 30/11):** utkastet på 72:20 var bra men för långt. **Mix 6 höst och vinter (37:55)** och **Mix 7 vår och sommar (39:08)**, nio Gissa i mix 6 och tretton i mix 7 (fler Gissa, Sanna 30/11; päron, majs, paprika och broccoli, Sanna 1/12). Motorn är `scenmix.sh`, delarna och klipptiderna står i `mix-6/delar.sh` och `mix-7/delar.sh`. Pusslen är omrenderade i 1080p. Mix 6 byggd 30/11, mix 7 byggd 1/12. Miniatyrerna godkända 30/11, YouTube-texterna i `mix-N/youtube.md`.
+**Delad i två (Sanna 30/11):** utkastet på 72:20 var bra men för långt. **Mix 6 höst och vinter (44:37, från 37:55)** och **Mix 7 vår och sommar (39:08)**, nio Gissa i mix 6 och tretton i mix 7 (fler Gissa, Sanna 30/11; päron, majs, paprika och broccoli, Sanna 1/12). Motorn är `scenmix.sh`, delarna och klipptiderna står i `mix-6/delar.sh` och `mix-7/delar.sh`. Pusslen är omrenderade i 1080p. Mix 6 byggd 30/11, mix 7 byggd 1/12. Miniatyrerna godkända 30/11, YouTube-texterna i `mix-N/youtube.md`.
 
 ## Delarna
 
@@ -37,7 +37,7 @@ Utan 067–069: de är inte färdiga. Gissa årstidernas fågel har öppen feedb
 
 ## Ett intro och ett outro
 
-- **Intro:** mixintrot, 9 s, Mix 5:s med ny titel: **"Mix · pussla, gissa och bläddra"** (förslag). Första delen börjar under introts eget kritsvep.
+- **Intro:** mixintrot, 9 s, Mix 5:s med ny titel: **"Mix · pussla, gissa och bläddra"** (förslag). Introt har inget eget svep: första delens kritövergång läggs över introts slut, som i alla andra skarvar (2026-12-01).
 - **Outro:** sista berättelsen (056 i mix 6, 058 i mix 7) slutar som vanligt med *"Hej då! Vi ses snart!"* och kritirisen, sedan prenumerera-kortet och det vanliga outrot. Det är enda gången *"Vi ses snart!"*, kritirisen, kortet och outrot är med.
 
 Delarna tas från **scenerna** (`scener/<scen>/<scen>.mp4` + `-effekter.wav`), inte från de färdiga filmerna. Då följer varken "djuren hittar på!"-kortet eller prenumerera-kortet med. Böckerna får bara intromusiken ur `musik.sh`, inte slutmusiken, som annars skulle klippas av när bokens stängning är borta.
@@ -66,26 +66,30 @@ Långa berättelser blandas med korta lekar, samma figur är aldrig med i två b
 
 **Mix 6, höst och vinter**
 
+**Sångerna (Sanna 1/12):** Lila sången (008) och Blå sången (012) är tillagda, hela och oklippta (44:37). De börjar vid kritans ritande. Lila slutar i sin egen kritiris, Blås instrumentala slut får hejdå-bilderna en gång till (`mix-6/bla-sangen.sh`). Introt är rött som miniatyren.
+
 1. Intro
 2. Zebran klär på sig
 3. Gissa teckningen: snögubben
 4. Vintern i boken
 5. Gissa teckningen: hunden
-6. Gissa teckningen: fåret
-7. Räven borstar tänderna
-8. Gissa teckningen: grisen
-9. Leoparden städar
-10. Gissa teckningen: bilen
-11. Hösten i boken
-12. Gissa teckningen: lövet
-13. Lammet badar
-14. Gissa teckningen: hästen
-15. Gissa teckningen: hönan
-16. Pussel: vattenkannan, glassen, vanten
-17. Kaninen och vanten i boken
-18. Gissa teckningen: flygplanet
-19. Räven går och lägger sig
-20. Prenumerera
+6. Räven borstar tänderna
+7. Gissa teckningen: grisen
+8. Leoparden städar
+9. Gissa teckningen: bilen
+10. Lila sången
+11. Gissa teckningen: fåret
+12. Hösten i boken
+13. Gissa teckningen: lövet
+14. Lammet badar
+15. Gissa teckningen: hästen
+16. Blå sången
+17. Gissa teckningen: hönan
+18. Pussel: vattenkannan, glassen, vanten
+19. Kaninen och vanten i boken
+20. Gissa teckningen: flygplanet
+21. Räven går och lägger sig
+22. Prenumerera
 
 **Mix 7, vår och sommar**
 

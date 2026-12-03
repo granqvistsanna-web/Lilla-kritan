@@ -428,8 +428,8 @@ const S = {
   // skumtussen svävar upp och cirklar över örat, katten blundar; blått borta på "borta!"
   '21': (tl, d) => { const b = 0.7 + BORTA[33];
     const u = del(0.2, 0.75, tl) * (1 - del(b + 0.35, b + 0.9, tl)), g = 2 * Math.PI * tl / 0.9, bl = del(0.8, 1.1, tl) * (1 - del(b + 0.2, b + 0.5, tl));
-    return BAD({ kam: K_NARA_ORA(), f: L.blanda(F('glad', { glad: [bl, bl] }), F('jatteglad'), del(b + 0.2, b + 0.5, tl)), p: A20({ armar: [20, lerp(0, 215, mjuk(u)) + 7 * u * Math.sin(g)], oron: [0, oronVipp(tl, b + 0.2) + 3 * u * Math.sin(g)] }),
-      armR: [-70 * mjuk(u), -290 * mjuk(u) + 6 * u * Math.cos(g)], farg: { l: 0, r: 0, ora: 1 - del(b - 0.1, b + 0.15, tl) },
+    return BAD({ kam: K_NARA_ORA(), f: L.blanda(F('glad', { glad: [bl, bl] }), F('jatteglad'), del(b + 0.2, b + 0.5, tl)), p: A20({ oron: [0, oronVipp(tl, b + 0.2) + 3 * u * Math.sin(g)] }),   // armen når inte örat: bara tussen tvättar (manus, som nosen i 023); en lyft arm svävade loss i luften (Sanna 2/12)
+      farg: { l: 0, r: 0, ora: 1 - del(b - 0.1, b + 0.15, tl) },
       oraSkrubb: [del(0.4, 1.0, tl) * (1 - del(b + 0.1, b + 0.5, tl)), tl], borta: ['ora', b, tl] }); },
   // tre färgade bubblor stiger ur handfatet en i taget
   '22': (tl, d) => { const k = i => del(0.2 + 0.4 * i, 1.4 + 0.4 * i, tl);
