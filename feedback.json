@@ -16697,5 +16697,175 @@
   "at": 1796321594989,
   "render": "2026-12-03 17:25 (ny sleek raket utan glitter; kulan rullar iväg i mellanspelet, stjärnfall i refräng 2)",
   "fixedAt": 1796329726731
+ },
+ "pchmfw76gdmx7wyof3": {
+  "ep": "070",
+  "time": "0:38",
+  "sec": 38,
+  "tags": [],
+  "note": "reduce sun shadows on the top of ubåt",
+  "fixed": false,
+  "at": 1796324056095,
+  "render": "2026-12-03 19:43 (v6b: djuphålan i refräng 2 och 4, tunneln i 2D, bubblorna vid fynden tillbaka, alpackans klapp, inga 3-2-1-siffror)"
+ },
+ "g60yc9w18nmx7wyuhd": {
+  "ep": "070",
+  "time": "0:10",
+  "sec": 10,
+  "tags": [],
+  "note": "a bit better drawing",
+  "fixed": false,
+  "at": 1796324063953,
+  "render": "2026-12-03 19:43 (v6b: djuphålan i refräng 2 och 4, tunneln i 2D, bubblorna vid fynden tillbaka, alpackans klapp, inga 3-2-1-siffror)"
+ },
+ "gfvw9sgyyrmx7wz5oa": {
+  "ep": "070",
+  "time": "0:24",
+  "sec": 24,
+  "tags": [],
+  "note": "closeup on monkey happy",
+  "fixed": false,
+  "at": 1796324078458,
+  "render": "2026-12-03 19:43 (v6b: djuphålan i refräng 2 och 4, tunneln i 2D, bubblorna vid fynden tillbaka, alpackans klapp, inga 3-2-1-siffror)"
+ },
+ "5kf61cnjxnmx7wzpvi": {
+  "ep": "070",
+  "time": "0:38",
+  "sec": 38,
+  "tags": [],
+  "note": "less shaky bounce",
+  "fixed": false,
+  "at": 1796324104638,
+  "render": "2026-12-03 19:43 (v6b: djuphålan i refräng 2 och 4, tunneln i 2D, bubblorna vid fynden tillbaka, alpackans klapp, inga 3-2-1-siffror)"
+ },
+ "12133x00gomx7x06e1": {
+  "ep": "070",
+  "time": "0:41",
+  "sec": 41,
+  "tags": [],
+  "note": "make fishes swim a bit naturally",
+  "fixed": false,
+  "at": 1796324126041,
+  "render": "2026-12-03 19:43 (v6b: djuphålan i refräng 2 och 4, tunneln i 2D, bubblorna vid fynden tillbaka, alpackans klapp, inga 3-2-1-siffror)"
+ },
+ "ho28pr0apgmx7x0d8v": {
+  "ep": "070",
+  "time": "0:43",
+  "sec": 43,
+  "tags": [],
+  "note": "a jagged cut here polisg",
+  "fixed": false,
+  "at": 1796324134927,
+  "render": "2026-12-03 19:43 (v6b: djuphålan i refräng 2 och 4, tunneln i 2D, bubblorna vid fynden tillbaka, alpackans klapp, inga 3-2-1-siffror)"
+ },
+ "v0dxsiqsudmx7x0unz": {
+  "ep": "070",
+  "time": "0:48",
+  "sec": 48,
+  "tags": [],
+  "note": "close up on fish still, remove yay",
+  "fixed": false,
+  "at": 1796324157503,
+  "render": "2026-12-03 19:43 (v6b: djuphålan i refräng 2 och 4, tunneln i 2D, bubblorna vid fynden tillbaka, alpackans klapp, inga 3-2-1-siffror)"
+ },
+ "ji9f6ou7ktmx7x1az9": {
+  "ep": "070",
+  "time": "1:02",
+  "sec": 62,
+  "tags": [],
+  "note": "remove yay",
+  "fixed": false,
+  "at": 1796324178645,
+  "render": "2026-12-03 19:43 (v6b: djuphålan i refräng 2 och 4, tunneln i 2D, bubblorna vid fynden tillbaka, alpackans klapp, inga 3-2-1-siffror)"
+ },
+ "d9kpw5pgadmx7x1mip": {
+  "ep": "070",
+  "time": "1:04",
+  "sec": 64,
+  "tags": [],
+  "note": "polish transition can boat travel to end of clipp?",
+  "fixed": false,
+  "at": 1796324193601,
+  "render": "2026-12-03 19:43 (v6b: djuphålan i refräng 2 och 4, tunneln i 2D, bubblorna vid fynden tillbaka, alpackans klapp, inga 3-2-1-siffror)"
+ },
+ "86o1mq1fajmx7x29h3": {
+  "ep": "070",
+  "time": "1:09",
+  "sec": 69,
+  "tags": [],
+  "note": "can the ubåt go behind wall here? also polish edge of ground",
+  "fixed": false,
+  "at": 1796324223351,
+  "render": "2026-12-03 19:43 (v6b: djuphålan i refräng 2 och 4, tunneln i 2D, bubblorna vid fynden tillbaka, alpackans klapp, inga 3-2-1-siffror)"
+ },
+ "vv30axi8f9mx7x2mib": {
+  "ep": "070",
+  "time": "1:12",
+  "sec": 72,
+  "tags": [],
+  "note": "tiny overalp of edge here",
+  "fixed": false,
+  "at": 1796324240243,
+  "render": "2026-12-03 19:43 (v6b: djuphålan i refräng 2 och 4, tunneln i 2D, bubblorna vid fynden tillbaka, alpackans klapp, inga 3-2-1-siffror)"
+ },
+ "vn3rn51ftlmx7x3h3t": {
+  "ep": "070",
+  "time": "1:35",
+  "sec": 95,
+  "tags": [],
+  "note": "make sten jump out more to right side and close up, remove yay",
+  "fixed": false,
+  "at": 1796324279897,
+  "render": "2026-12-03 19:43 (v6b: djuphålan i refräng 2 och 4, tunneln i 2D, bubblorna vid fynden tillbaka, alpackans klapp, inga 3-2-1-siffror)"
+ },
+ "vylhuqhxa4mx7x3rfx": {
+  "ep": "070",
+  "time": "1:38",
+  "sec": 98,
+  "tags": [],
+  "note": "dont make stne jump up next to ubåt here",
+  "fixed": false,
+  "at": 1796324293293,
+  "render": "2026-12-03 19:43 (v6b: djuphålan i refräng 2 och 4, tunneln i 2D, bubblorna vid fynden tillbaka, alpackans klapp, inga 3-2-1-siffror)"
+ },
+ "un4pwn2q7rmx7x4mpu": {
+  "ep": "070",
+  "time": "2:05",
+  "sec": 125,
+  "tags": [],
+  "note": "more normal hopp upp",
+  "fixed": false,
+  "at": 1796324333826,
+  "render": "2026-12-03 19:43 (v6b: djuphålan i refräng 2 och 4, tunneln i 2D, bubblorna vid fynden tillbaka, alpackans klapp, inga 3-2-1-siffror)"
+ },
+ "24vllzsmmumx7x59wx": {
+  "ep": "070",
+  "time": "2:25",
+  "sec": 145,
+  "tags": [],
+  "note": "remove items here, maybe just boat going in ocean in a wave",
+  "fixed": false,
+  "at": 1796324363889,
+  "render": "2026-12-03 19:43 (v6b: djuphålan i refräng 2 och 4, tunneln i 2D, bubblorna vid fynden tillbaka, alpackans klapp, inga 3-2-1-siffror)"
+ },
+ "3nm6tzardsmx7x5inz": {
+  "ep": "070",
+  "time": "2:29",
+  "sec": 149,
+  "tags": [],
+  "note": "dont make boat back up",
+  "fixed": false,
+  "at": 1796324375231,
+  "render": "2026-12-03 19:43 (v6b: djuphålan i refräng 2 och 4, tunneln i 2D, bubblorna vid fynden tillbaka, alpackans klapp, inga 3-2-1-siffror)"
+ },
+ "zg54we8sacmx7x640q": {
+  "ep": "070",
+  "time": "2:46",
+  "sec": 166,
+  "tags": [],
+  "note": "more zoom to monkey",
+  "fixed": false,
+  "at": 1796324402906,
+  "render": "2026-12-03 19:43 (v6b: djuphålan i refräng 2 och 4, tunneln i 2D, bubblorna vid fynden tillbaka, alpackans klapp, inga 3-2-1-siffror)"
  }
 }
