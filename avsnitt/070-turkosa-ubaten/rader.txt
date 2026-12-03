@@ -1,4 +1,4 @@
-# 070 Turkosa sången: orden i sången som används (sang.m4a). v5 sedan 2026-12-03; v4:s ord i sang-v4/rader-v4.txt.
+# 070 Turkosa sången: orden i sången som används (sang.m4a) finns nu i sang-v6/rader-v6.txt (v6 sedan 2026-12-03 kväll). Nedan v5:s ord; v4:s i sang-v4/rader-v4.txt.
 # Sång v5 (2026-12-03, "Turkåas i havet", Suno, MAP-turks-i-havet (1).m4a, 3:21.2, suno-id 489c54cb) = sang-v5/sang-v5.m4a. Inte inkopplad: ../sang.m4a är fortfarande v4.
 # Whisper large-v3-turbo (whisper-cli). Introt och refräng 1 (0–30 s) är osäkrast (?), whisper hörde dem bara i korta bitar. Inte kontrollerat i örat.
 # Mot v4: bubbelverserna kommer före refrängerna, "Håll i er! Tre, två, ett!" före refräng 2 och 3, discot har ny text (simma, blås en bubbla, hoppa upp, klappa)

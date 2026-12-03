@@ -7,8 +7,8 @@ const MARKEN = [[LAG + 'saker/fisk.png', 615 / 803], [LAG + 'saker/korall-turkos
 const RAD4 = i => [960 + 250 * (i - 1.5), 540];   // samma rad som sista refrängens samling (mitt i bild, 2026-12-03)
 // Sång v4 går i ca 86 bpm (slag 0,696 s, ett slag 145,44; mätt i ljudet 2026-12-03), kit.js takt() i v2:s 107 bpm. takt4 = slaget i v4,
 // ubL = ubåtens gupp på v4-slaget (kit:s ubLage med en v2-tid som ligger på samma slagfas).
-// v5 (2026-12-03): slaget i v5 (96 bpm, 0,625 s, en baskagge 186,445 i v5), v4-tiden ur VARP.hejda omräknad till v5 med tid45.
-const takt4 = S => (tid45('hejda', varpTill3(VARP.hejda, S) ?? S + 8.6) - 186.445) / 0.625;
+// v6 (2026-12-03 kväll; förut v5): slaget i v6 (0,6235 s, en baskagge 143,66 i v6, uppmätt 140,54–154,89), v4-tiden ur VARP.hejda omräknad till v6 med tid45.
+const takt4 = S => (tid45('hejda', varpTill3(VARP.hejda, S) ?? S + 8.6) - 143.66) / 0.6235;
 const ubL = (S, sjunk = 0) => ({ ...ubLage(slag(takt4(S)), sjunk), rot: -2 + 0.8 * Math.sin(S * .8) });
 // Märkena slutar med sista refrängen (Sanna 2026-12-03: raden står nu mitt i bild, och här skulle den tona bort över ubåten).
 const marken = S => true ? '' : MARKEN.map(([bild, hb], i) => { const [x, y] = RAD4(i); return klistermarke(S, { x, y, d: 220, t0: 120, t1: 131.0, bild, hb, skiva: '#D8F5F0', tilt: [-5, 4, -4, 5][i], gnistor: false }); }).join('');

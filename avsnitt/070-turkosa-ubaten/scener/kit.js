@@ -464,7 +464,7 @@ function solGlitter(S, [tSol, tG1, tG2, tSlut]) {
 // Resan går i verklig tid (v4), inte i scenens v2-tid: varp-tabellernas olika lutning (0,5–1,7) gav ryck i revets fart.
 // t4(S) = v4-tiden för v2-tiden S (i ett hopp: hoppets v4-tid). FART i px per v4-sekund, 180 (förut 260 per v2-s, "åker för fort", Sanna 2026-12-03).
 let PTAB = null;
-// v5 (2026-12-03): verklig tid är nu v5-tiden (P54 = V54[scen] i varp.js), så farten följer sången som spelas.
+// v5, nu v6 (2026-12-03): verklig tid är tiden i sången som spelas (P54 = V54[scen] i varp.js), så farten följer sången som spelas.
 let P54 = null;
 const t4 = S => { const T = PTAB; if (!T) return S; let r; if (S <= T[0][1]) r = T[0][0] + S - T[0][1];
   else { for (let i = 1; i < T.length && r === undefined; i++) { const [a3, a2] = T[i - 1], [b3, b2] = T[i]; if (S >= a2 && S <= b2) r = b2 === a2 ? a3 : a3 + (b3 - a3) * (S - a2) / (b2 - a2); }
@@ -636,7 +636,7 @@ let BILDER = [], VANT = 0, OVER = () => '';
 const papperTextur = `<image href="/verktyg/papper-textur.png" width="1920" height="1080" preserveAspectRatio="xMidYMid slice" opacity=".08" style="mix-blend-mode:multiply"/>`;
 function kor({ bilder, fran, till, ljud = [], over = () => '' }) {
   // Sång v4 (förut v3): scenens tider är v2-tid, VARP (varp.js) säger vilken v4-tid som spelas ("3" i namnen = sångtiden) (scenens mapp = nyckeln).
-  // Sång v5 (2026-12-03): sången som spelas är v5; V54[scen] (varp.js) ger v4-tiden, VARP[scen] sedan scenens v2-tid. F3/T3 och VANT är nu v5-tid.
+  // Sången som spelas (v6 sedan 2026-12-03 kväll, förut v5); V54[scen] (varp.js) ger v4-tiden, VARP[scen] sedan scenens v2-tid. F3/T3 och VANT är i den tiden.
   const NAMN = location.pathname.split('/').slice(-2)[0], TAB = VARP[NAMN] ?? [[fran, fran], [till, till]], T54 = V54[NAMN] ?? [[TAB[0][0], TAB[0][0]], [TAB.at(-1)[0], TAB.at(-1)[0]]];
   const F3 = T54[0][0], T3 = T54[T54.length - 1][0], v2 = t5 => varpTid(TAB, lin(T54, t5)), till5 = t2 => { const t = varpTill3(TAB, t2); return t == null ? null : lin(T54, t, 1, 0); };
   BILDER = bilder; VANT = F3; OVER = over; PTAB = TAB; P54 = T54;
@@ -650,6 +650,6 @@ function kor({ bilder, fran, till, ljud = [], over = () => '' }) {
     for (let s = 0; s < T3 - F3; s += 0.5) window.seek(s);
     await Promise.all([...new Set([...document.querySelectorAll('image')].map(i => i.href.baseVal))].map(h => { const i = new Image(); i.src = h; return i.decode().catch(() => console.error('bild saknas', h)); }));
     window.seek(0); return true; })();
-  if (!navigator.webdriver) window.ready.then(() => { const q = new URLSearchParams(location.search).get('t'); if (q) window.seek(+q - VANT); });   // ?t= i sångtid (v5)
+  if (!navigator.webdriver) window.ready.then(() => { const q = new URLSearchParams(location.search).get('t'); if (q) window.seek(+q - VANT); });   // ?t= i sångtid (v6)
 }
 const ef = (S, n, vol = 1, o = {}) => ({ t: S, fil: E + n + '.m4a', vol, ...o });

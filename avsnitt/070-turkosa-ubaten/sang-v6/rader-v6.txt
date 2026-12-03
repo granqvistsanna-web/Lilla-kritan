@@ -1,0 +1,21 @@
+# Sång v6 (2026-12-03 kväll, "Turkåas i havet", Suno, MAP-turks-i-havet.m4a, 2:37.6, suno-id 21232348) = sang-v6/sang-v6.m4a, nu ../sang.m4a.
+# Samma ordning som v4, ca 96 bpm (slaget 0,623 s). Whisper large-v3-turbo i bitar; introt, refräng 1 och dansens mittrader osäkrast (?). Inte kontrollerat i örat.
+0:02.6?  Titta, titta, en ubåt! (4.26)  Titta, titta, en ubåt! (6.95)
+0:07.6   Vilken färg? Turkos! (8.74)  Vilken färg? Turkos! (11.28)
+0:12.9   Den kan åka under vattnet.  0:14.53 Ner, ner, ner.  0:15.44 Är ni redo?  0:16.3 Tre, två, ett!
+0:18.5?  REFRÄNG 1 Ner i havet (20.9? djupt) (22.6? blubb) (24.3? ner) (26.5 ubåten) (27.65 turkos) (28.5 turkos)
+0:30.16  BUBBLA 1 Bubblor, bubblor, vad är där? (32.73) … (34.88) En fisk (36.14) Fisken är (37.2) turkos (38.9) turkos
+0:40.06  BUBBLA 2 Bubblor … (42.52) … (44.72) En korall (46.08) Korallen är (47.24) turkos (49.52) turkos
+0:50.40  Håll i er! 51.33 Tre, 51.71 två, 52.09 ett!
+0:52.36  REFRÄNG 2 Ner (55.04 djupt) (56.74 blubb) (57.62 ner) (60.10 ubåten) (61.25 turkos) (62.18 turkos)
+1:03.44  BUBBLA 3 Bubblor … (66.08) … (68.64) En mussla (69.98) Musslan är (70.96) turkos (72.94) turkos
+1:13.56  En stor, stor bubbla … (76.00) … (78.62) En sten (79.82) Stenen är (80.98) turkos (83.28) turkos
+1:24.16  Håll i er! 84.91 Tre, 85.77 ett!
+1:26.08  REFRÄNG 3 Ner (88.84 djupt) (90.36 blubb) (90.98 ner) (93.64 ubåten) (94.65 turkos) (95.38 turkos)
+1:36.48  Nu ska vi dansa! (97.43)  98.14 Simma, simma  99.3? Blås en bubbla  100.6? Hoppa upp  103.0? En gång till
+1:45.55  Simma, simma  108.1? Blås en bubbla  110.6? Hoppa upp  113.5? Nu klappar vi
+1:55.7   Klappa, klappa  118.0? Blås en bubbla  120.56? Hoppa upp  122.9 Hoppa upp  123.95 Sista gången!
+2:05.92  Tre, två, ett!  2:07.18 REFRÄNG 4 Ner (129.83 djupt) (131.38 blubb) (132.2 ner) (134.75 ubåten) (135.71 turkos) (136.44 turkos)
+2:17.3   Fisken (138.28) korallen (139.11) musslan (140.6) stenen
+2:21.68  Allt är (143.7) turkos (146.32) turkos
+2:27.36  Upp, upp, upp!  148.24 Hej då, havet!  149.78 Hej då!  151.5 Blubb, 152.51 blubb, 153.45 blubb (153.94 blubb)

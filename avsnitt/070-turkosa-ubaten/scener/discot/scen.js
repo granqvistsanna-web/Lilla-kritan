@@ -12,10 +12,10 @@ const SLAG = 0.6965, B0 = 102.27, takt = S => (S - B0) / SLAG, slag = n => B0 + 
 const GUNG = y => Math.sin(Math.PI / 2 * Math.cos(Math.PI * y));                              // ±1 på slaget, mjukt emellan
 const MORK = '#0E4A46';   // väggens mörker och skuggorna (turkos)
 
-// v5 (2026-12-03): sången som spelas är v5. S i koden är fortfarande v4-tid (händelserna, orden); V54.discot (../varp.js) ger S ur v5-tiden.
-// Gunget, ljuset, nallen och märket går på v5:s egna slag (PULS, 96 bpm, baskaggen 124,455 i v5), så att dansen är i takt fast orden ligger glesare.
+// Sången som spelas är v6 (2026-12-03 kväll; förut v5). S i koden är fortfarande v4-tid (händelserna, orden); V54.discot (../varp.js) ger S ur v6-tiden.
+// Gunget, ljuset, nallen och märket går på v6:s egna slag (PULS, slaget 0,6228 s, baskaggen 91,40 i v6, uppmätt 95,76–125,02), så att dansen är i takt.
 const TAB = VARP.discot, T54 = V54.discot, F3 = T54[0][0], T3 = T54[T54.length - 1][0];
-const PULS = S => (tid45('discot', S) - 124.455) / 0.625;
+const PULS = S => (tid45('discot', S) - 91.40) / 0.6228;
 window.DURATION = T3 - F3; window.SANG = [F3, T3];
 
 // ---------- orden i v4 (whisper-start → slag) ----------
@@ -223,7 +223,7 @@ const RUTOR = (() => { const W = 1920, H = 1080, GY = 0.64 * H, VP = [W / 2, -1.
   for (let j = 0; j < 5; j++) for (let i = 0; i < 15; i++) { const [y0, y1] = [rader[j], rader[j + 1]];
     u.push({ i, j, d: `M${at(xs[i], y0).toFixed(1)} ${y0.toFixed(1)}L${at(xs[i + 1], y0).toFixed(1)} ${y0.toFixed(1)}L${at(xs[i + 1], y1).toFixed(1)} ${y1.toFixed(1)}L${at(xs[i], y1).toFixed(1)} ${y1.toFixed(1)}Z` }); }
   return u; })();
-const KULA_IN = [98.0, 98.8];   // kulan hänger redan där när svepet öppnar (v5: scenen börjar redan vid v4 99,0)
+const KULA_IN = [98.0, 98.8];   // kulan hänger redan där när svepet öppnar (v6: scenen börjar vid v4 102,9)
 function ljus(S) {
   const x = PULS(S), sl = Math.exp(-3 * ((x % 1 + 1) % 1)), on = del(KULA_IN[0], KULA_IN[1], S), n = Math.floor(x / 4), ov = klm((x / 4 - n) * 4 / 1.1);
   let s = `<rect width="1920" height="691" fill="${MORK}" opacity="${(0.08 * on).toFixed(3)}"/>`;   // väggen mörknar bara lite (Sanna 2026-12-02)

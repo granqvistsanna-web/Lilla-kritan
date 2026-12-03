@@ -41,41 +41,41 @@ const varpTill3 = (tab, t2) => { for (let i = 1; i < tab.length; i++) { const [a
     if (t2 >= a2 && t2 <= b2) return b3 === a3 ? null : a3 + (b3 - a3) * (t2 - a2) / (b2 - a2); }
   return t2 < tab[0][1] ? null : null; };
 
-// ============ SÅNG V5 (2026-12-03, "Turkåas i havet", ../sang-v5/, nu ../sang.m4a, 3:21,2, 96 bpm) ============
-// Samma text som v4 men långsammare och med långa instrumentala bitar (efter varje "turkos, turkos!", före dansen).
-// Scenerna räknar fortfarande i v4-tid (och genom VARP vidare i v2-tid). V5 är orden ord för ord, [v5-tid, v4-tid]
-// (whisper, sang-v5/rader-v5.txt; inte kontrollerat i örat). Mellan orden rak linje; i en lång instrumental bit som
-// innehåller en scengräns går båda scenerna i verklig takt (lutning 1) och klippet läggs mitt i (DELA: hur stor del som går till scenen efter).
-// Inne i en scen sträcks tiden mellan orden (långsammare rörelse där v5 har längre paus). Discot dansar på v5:s slag (PULS i discot/scen.js).
+// ============ SÅNGEN SOM SPELAS: V6 (2026-12-03 kväll, "Turkåas i havet", ../sang-v6/, nu ../sang.m4a, 2:37,6, ca 96 bpm, slaget 0,623 s) ============
+// v5 (3:21,2, långa instrumentala bitar) bytt mot v6 (Sanna 2026-12-03: "use this new song"). v5:s tabell ligger kvar i git (104e6991).
+// v6 har samma ordning och nästan samma längd som v4, men refrängerna går fortare och dansen är längre (ca 28 s mot 16 s i v4).
+// Namnen V5/V54/tid54/tid45 är kvar (används i kit.js, discot, hejda) men betyder nu v6: [v6-tid, v4-tid], ord för ord.
+// Whisper large-v3-turbo (../sang-v6/rader-v6.txt). Introt, refräng 1 och dansens mittrader är osäkrast. Inte kontrollerat i örat.
+// Inne i en scen sträcks tiden mellan orden. Discot dansar på v6:s slag (PULS i discot/scen.js).
 const V5 = [
-  // introt
-  [0.15, 2.9], [2.24, 3.6], [3.34, 4.55], [4.0, 5.0], [6.6, 6.9], [7.3, 7.3], [9.3, 8.7], [10.0, 10.0], [11.3, 11.6], [12.6, 13.0], [14.1, 14.31], [15.0, 15.08], [16.4, 16.22],
+  // introt (Titta, titta, en ubåt ×2, Vilken färg? Turkos! ×2, Den kan åka under vattnet, Ner ×3, Är ni redo?, Tre, två, ett)
+  [2.6, 2.9], [4.26, 4.55], [4.96, 5.0], [6.95, 6.9], [7.6, 7.3], [8.74, 8.7], [10.4, 10.0], [11.28, 11.6], [12.9, 13.0], [13.88, 14.31], [14.53, 15.08], [15.44, 16.22],
+  [16.3, 17.25], [17.45, 18.5],
   // refräng 1 (Ner, djupt, blubb, ner, ubåten, turkos, turkos)
-  [19.84, 19.06], [23.08, 21.96], [24.66, 23.38], [25.58, 24.66], [28.08, 27.62], [29.58, 28.88], [31.08, 29.64],
-  // bubbla 1 och 2 (Bubblor, Bubblor, En fisk, Fisken, turkos, turkos)
-  [39.4, 30.75], [42.64, 33.36], [44.82, 35.92], [46.34, 37.45], [47.5, 38.68], [49.41, 39.81],
-  [50.12, 41.11], [52.62, 44.5], [54.62, 47.04], [56.26, 48.77], [57.67, 49.94], [59.16, 51.06], [60.44, 52.38],
+  [18.5, 19.06], [20.9, 21.96], [22.6, 23.38], [24.3, 24.66], [26.5, 27.62], [27.65, 28.88], [28.5, 29.64],
+  // bubbla 1 och 2 (Bubblor, Bubblor, En fisk, Fisken, turkos, turkos), Håll i er, Tre, ett
+  [30.16, 30.75], [32.73, 33.36], [34.88, 35.92], [36.14, 37.45], [37.2, 38.68], [38.9, 39.81],
+  [40.06, 41.11], [42.52, 44.5], [44.72, 47.04], [46.08, 48.77], [47.24, 49.94], [49.52, 51.06], [50.4, 52.38], [51.33, 53.84], [52.09, 55.13],
   // refräng 2
-  [64.28, 55.64], [67.52, 58.54], [69.1, 59.94], [70.02, 61.26], [72.52, 64.18], [74.02, 65.4], [75.52, 66.44],
-  // bubbla 3 och 4 (mussla, stor bubbla, sten), Håll i er
-  [84.2, 67.08], [87.58, 70.02], [89.82, 72.4], [91.18, 73.8], [92.44, 75.1], [94.28, 76.24],
-  [94.78, 77.0], [97.3, 80.05], [99.76, 83.5], [101.32, 85.0], [102.48, 86.1], [103.99, 87.4], [105.59, 88.8],
+  [52.36, 55.64], [55.04, 58.54], [56.74, 59.94], [57.62, 61.26], [60.1, 64.18], [61.25, 65.4], [62.18, 66.44],
+  // bubbla 3 och 4 (mussla, stor bubbla, sten), Håll i er, Tre, ett
+  [63.44, 67.08], [66.08, 70.02], [68.64, 72.4], [69.98, 73.8], [70.96, 75.1], [72.94, 76.24],
+  [73.56, 77.0], [76.0, 80.05], [78.62, 83.5], [79.82, 85.0], [80.98, 86.1], [83.28, 87.4], [84.16, 88.8], [84.91, 90.09], [85.77, 91.54],
   // refräng 3
-  [109.26, 92.02], [112.5, 95.07], [114.08, 96.32], [115.0, 97.66], [117.5, 100.56], [119.0, 101.78], [120.5, 102.75],
-  // dansen (Nu, dansa, simma ×2, blås ×2, hoppa ×2, En gång till, simma ×2, blås ×2, hoppa, Nu klappar, klappa ×3, blås ×2, hoppa ×2, Sista gången)
-  [125.5, 103.42], [128.05, 103.57], [128.5, 104.02], [129.1, 104.62], [130.89, 104.625], [130.98, 104.71],
-  // ↑ "Nu ska vi dansa" sjungs utdraget i v5: händelserna står nästan still (de dansar på PULS), armarna upp på "dansa" och ner i vanlig fart
-  [132.3, 105.89], [133.66, 106.5], [134.8, 107.5], [136.14, 108.5], [137.18, 109.15],
-  [138.4, 110.22], [139.7, 111.26], [141.12, 112.15], [142.34, 112.66], [143.64, 113.4], [144.78, 114.06], [147.1, 114.66],
-  [149.0, 115.36], [150.24, 115.77], [151.14, 116.28], [152.2, 116.78], [153.56, 117.64], [154.8, 118.24], [156.06, 118.92], [157.08, 119.5],
-  // refräng 4 (Tre, Ner, …)
-  [158.26, 120.9], [159.9, 122.74], [162.6, 125.6], [164.1, 127.02], [165.0, 128.32], [167.4, 131.22], [168.9, 132.44], [170.2, 133.44], [170.51, 133.75], [175.05, 133.77],
-  // ↑ långa "turkos": bubblan spricker i vanlig fart, klipp till revet (panoreringen går i verklig tid), fiskmärket poppar på "Fisken"
-  // slutet: Fisken, korallen, musslan, stenen, Allt, turkos, turkos (v5 sjunger ett tredje), Upp, upp, hej, Hej, blubb ×3 (v5 har fem)
-  [175.3, 134.02], [179.5, 134.7], [181.7, 135.56], [183.2, 136.25], [184.2, 137.21], [186.1, 138.11], [187.8, 139.04],
-  [190.12, 139.4], [190.82, 140.4], [191.23, 140.91], [192.32, 142.42], [194.68, 143.92], [195.52, 144.23], [196.36, 144.55],
-  // efter tredje blubb: rakt till hoppet i VARP.hejda (152,2) och irisen, som stänger när musiken tonat ut (ca 200,6)
-  [196.42, 144.61], [196.48, 152.2], [200.6, 156.3],
+  [86.08, 92.02], [88.84, 95.07], [90.36, 96.32], [90.98, 97.66], [93.64, 100.56], [94.65, 101.78], [95.38, 102.75],
+  // dansen (Nu, dansa, simma, blås, hoppa, En gång till, simma, blås, hoppa, Nu klappar, klappa, blås, hoppa ×2, Sista gången)
+  // mittraderna i varje omgång hörde whisper olika i två körningar (upp till 1 s isär)
+  [96.48, 103.42], [97.43, 104.02], [98.14, 104.71], [99.32, 106.5], [100.6, 108.5], [103.0, 110.22],
+  [105.55, 111.26], [108.08, 112.66], [110.6, 114.06], [113.5, 114.66],
+  [115.7, 115.36], [118.0, 116.78], [120.56, 118.24], [122.9, 118.92], [123.95, 119.5],
+  // refräng 4 (Tre, ett, Ner, ner, djupt, blubb, ner, ner, ubåten, turkos, turkos)
+  [125.92, 120.9], [126.84, 122.25], [127.18, 122.74], [128.7, 124.45], [129.83, 125.6], [131.38, 127.02], [132.2, 128.32], [133.6, 129.89],
+  [134.75, 131.22], [135.71, 132.44], [136.44, 133.44],
+  // slutet: Fisken, korallen, musslan, stenen, Allt, turkos, turkos, Upp ×3, Hej då havet, Hej då, blubb ×3 (v6 sjunger ett fjärde)
+  [137.3, 134.02], [138.28, 134.7], [139.11, 135.56], [140.6, 136.25], [141.68, 137.21], [143.7, 138.11], [146.32, 139.04],
+  [147.36, 139.4], [147.7, 139.9], [148.05, 140.4], [148.24, 140.91], [149.12, 141.46], [149.78, 142.42], [151.5, 143.92], [152.51, 144.23], [153.45, 144.55],
+  // efter tredje blubb: rakt till hoppet i VARP.hejda (152,2) och irisen, som stänger när musiken slutar
+  [153.5, 144.61], [153.56, 152.2], [157.6, 156.3],
 ];
 const DELA = { discot: 1 };   // discot får hela pausen före "Nu ska vi dansa!" (de dansar redan till musiken)
 const lin = (tab, t, a = 0, b = 1) => { if (t <= tab[0][a]) return tab[0][b] + t - tab[0][a];
