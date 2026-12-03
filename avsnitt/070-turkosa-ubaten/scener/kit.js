@@ -163,7 +163,8 @@ const tA = S => HALLA.reduce((s, [a, b]) => { const r = 0.15; if (S <= a) return
   return s - (q < r ? q * q / (2 * r) : r / 2 + (q - r)); }, S);
 // ============ EKOT (drama 2 #3) ============
 // På "vad är där?" går en tunn turkos ring ut från ubåtens nos och glider fram till gömstället på d sekunder; svar() är ryckningen där när den når fram.
-const ekoring = (S, t0, [x0, y0], [x1, y1], d = 0.45) => { const u = (S - t0) / d; if (u < 0 || u > 1.3) return '';
+const ekoring = (S, t0, [x0, y0], [x1, y1], d = 0.45) => { return '';   // ringarna borttagna (Sanna 2026-12-03: "remove effect of eyes sending circles on objects")
+  const u = (S - t0) / d; if (u < 0 || u > 1.3) return '';
   const k = ease(Math.min(1, u)), x = mix(x0, x1, k), y = mix(y0, y1, k), r = 16 + 46 * k + (u > 1 ? 90 * (u - 1) : 0), op = Math.min(1, u * 6) * (u > 1 ? 1 - (u - 1) / .3 : 1);
   return `<g opacity="${(op * .9).toFixed(3)}" fill="none"><ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(r)}" ry="${f1(r * .82)}" stroke="#fff" stroke-width="9"/><ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(r)}" ry="${f1(r * .82)}" stroke="#4FD3C5" stroke-width="5"/>`
     + (u > .25 ? `<ellipse cx="${f1(mix(x0, x1, ease(Math.min(1, u - .25))))}" cy="${f1(mix(y0, y1, ease(Math.min(1, u - .25))))}" rx="${f1(r * .6)}" ry="${f1(r * .5)}" stroke="#9FF0E6" stroke-width="4" opacity=".7"/>` : '') + `</g>`; };

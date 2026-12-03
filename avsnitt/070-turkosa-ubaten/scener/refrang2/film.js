@@ -56,26 +56,36 @@ const TGLEST = () => { const v = [56.5, 60.0].flatMap(S => [tunnelX(S) - 880 + 1
 // Mynningarna vetter mot kameran, så ubåten åker inte in från sidan (då gick den genom stenväggen: Sanna 3/12 "some overlap of enter and exit cave").
 // In: den simmar fram till vänstra mynningen och åker sedan in i den, bort från oss (blir mindre och tonas in i mörkret). Så länge den är större
 // än mynningen ritas den framför tunneln; när den är mindre ritas den bakom stenkanten (bara mynningen syns). Ut: samma baklänges ur högra mynningen.
-const K_MUN = 0.32, K_IN = 0.2;   // under K_MUN ryms ubåten i mynningen (900 px bred vid k 1, mynningen ca 297 px)
-const IN16 = [57.0, 57.75], UT16 = [BAGE_GENOM - 0.6, BAGE_GENOM + 0.1];
+// Bättre in och ut (Sanna 2026-12-03, "improve animation going in tunnel"): djupled i stället för att stå still och krympa. Ubåten kommer nära och
+// lågt (framför tunneln, större), glider sedan uppåt och inåt mot mynningens mitt medan den krymper, nosen lite ner mot öppningen; stenkanten
+// täcker den så fort den ryms i mynningen (K_MUN), och den mörknar in i skuggan (brightness) i stället för att bli genomskinlig. Lyktan lyser in i
+// tunneln och slocknar i mörkret, och ett litet bubbelspår blir kvar i mynningen. Ut: samma baklänges ur högra mynningen, mot oss och ner.
+const K_MUN = 0.33, K_IN = 0.17, NARA = 85;   // NARA: hur mycket lägre (närmare) ubåten åker framför tunneln
+const IN16 = [56.95, 57.95], UT16 = [BAGE_GENOM - 0.75, BAGE_GENOM + 0.15];
 function u16(S, u0) {
-  const kIn = ease(del(...IN16, S)), kUt = ease(del(...UT16, S)), y = MUN_Y - 6 + .5 * (u0.y - UR.y - 60);
-  if (S < IN16[0]) { const q = ease(del(56.5, IN16[0], S)); return { x: mix(170, munX(S, 0), q), y: mix(y - 40, y, q), k: UK16, op: 1 }; }
-  if (S < IN16[1]) return { x: munX(S, 0), y, k: mix(UK16, K_IN, kIn), op: 1 - del(.55, 1, kIn) };
-  if (S < UT16[0]) return { x: munX(S, 0), y, k: K_IN, op: 0 };
-  if (S < UT16[1]) return { x: munX(S, 1), y, k: mix(K_IN, UK16, kUt), op: del(0, .45, kUt) };
-  const q = del(UT16[1], 60.0, S); return { x: munX(S, 1) + 1200 * q * q * .6 + 500 * q, y: y - 60 * q, k: UK16, op: 1 };
+  const y0 = MUN_Y - 6 + .5 * (u0.y - UR.y - 60), mork = k => 1 - .75 * del(K_MUN + .04, K_IN, k);   // ljusstyrkan 1 → 0,25 när den åker in
+  if (S < IN16[0]) { const q = ease(del(56.5, IN16[0], S)); return { x: mix(150, munX(S, 0) - 70, q), y: y0 + NARA - 30 * (1 - q), k: UK16, lj: 1, op: 1, rot: 0 }; }
+  if (S < IN16[1]) { const q = ease(del(...IN16, S)), k = mix(UK16, K_IN, q);
+    return { x: mix(munX(S, 0) - 70, munX(S, 0), Math.min(1, q * 1.4)), y: y0 + NARA * (1 - q), k, lj: mork(k), op: 1 - del(.85, 1, q), rot: 5 * Math.sin(Math.PI * q) }; }
+  if (S < UT16[0]) return { x: munX(S, 0), y: y0, k: K_IN, lj: .25, op: 0, rot: 0 };
+  if (S < UT16[1]) { const q = ease(del(...UT16, S)), k = mix(K_IN, UK16, q);
+    return { x: mix(munX(S, 1), munX(S, 1) + 90, Math.max(0, q * 1.4 - .4)), y: y0 + NARA * q, k, lj: mork(k), op: del(0, .15, q), rot: -5 * Math.sin(Math.PI * q) }; }
+  const q = del(UT16[1], 60.0, S); return { x: munX(S, 1) + 90 + 1100 * q * q * .6 + 450 * q, y: y0 + NARA - 40 * q, k: UK16, lj: 1, op: 1, rot: 0 };
 }
 function b16(S) {
   kam(1, 960, 560); const pan = panS(S), d = DJUP(S); revLangBak(S, pan, { djup: d, stjarna: false });
-  const u0 = resaLage(S), l = u16(S, u0), u = { ...u0, x: l.x, y: l.y, k: l.k, rot: -1 + .6 * Math.sin(t4(S) * 1.1) }, iMun = l.k < K_MUN;
+  const u0 = resaLage(S), l = u16(S, u0), u = { ...u0, x: l.x, y: l.y, k: l.k, rot: -1 + l.rot + .6 * Math.sin(t4(S) * 1.1) }, iMun = l.k < K_MUN;
   ra(F(), 'tunnelbak', tunnelBild(S, 'bak'));
-  const e = ubRita(S, u, { alma: ALMA(S, [[0, 'glad'], [BAGE_GENOM - 0.45, 'jatteglad']]) }); e.g.setAttribute('opacity', f1(l.op));
-  ra(F(), 'tunnelfram', iMun ? tunnelBild(S, 'fram') : '');   // stenkanten framför bara när ubåten är inne i mynningen
-  LYKTA = l.op;   // lyktan släcks när ubåten åker in i mörkret (drama 2 #4)
+  const e = ubRita(S, u, { alma: ALMA(S, [[0, 'glad'], [IN16[0] - 0.2, 'nyfiken'], [UT16[0], 'jatteglad']]) });
+  e.g.setAttribute('opacity', f1(l.op)); e.g.style.filter = l.lj < .999 ? `brightness(${l.lj.toFixed(3)})` : '';
+  ra(F(), 'tunnelfram', iMun ? tunnelBild(S, 'fram') : '');   // stenkanten framför bara när ubåten ryms i mynningen
+  LYKTA = del(.25, .6, l.lj) * l.op;   // lyktan lyser in i tunneln och slocknar i mörkret (drama 2 #4)
   const [px, py] = ubSak(u, UF.peri);
   ra(R(), 'blubb', BLUBB.map((t0, i) => stigBubbla(S, t0, px + 6, py - 8, 18 + 3 * i, { liv: 0.9, upp: 160 })).join(''));
-  revLangFram(S, pan, { djup: d, glest: TGLEST() }); ra(R(), 'glitter', glans(S, BAGE_GENOM - 0.1, munX(S, 1), MUN_Y, 240, 200, 10, 1.1));
+  // bubbelspåret blir kvar i vänstra mynningen när ubåten har åkt in, och puffar ut ur den högra före ubåten
+  ra(F(), 'munbubblor', [0, 1, 2, 3].map(i => stigBubbla(S, IN16[0] + .35 + .17 * i, munX(S, 0) - 30 + 25 * (i % 2), MUN_Y + 40 - 12 * i, 10 + 4 * (i % 3), { liv: 1.3, upp: 210, sv: -20 })).join('')
+    + [0, 1, 2].map(i => stigBubbla(S, UT16[0] - .1 + .12 * i, munX(S, 1) + 10 + 30 * (i % 2), MUN_Y + 30, 11 + 4 * i, { liv: 1.1, upp: 200, sv: 30 })).join(''));
+  revLangFram(S, pan, { djup: d, glest: TGLEST() }); ra(R(), 'glitter', glans(S, BAGE_GENOM - 0.1, munX(S, 1) + 60, MUN_Y + 40, 260, 220, 10, 1.1));
 }
 
 // 17: utsnitt C, närbild apan. "turkos" (1:a): glitter runt fönsterringen; andra "turkos": jublar med kawaiiögon (1 av 3).
@@ -90,5 +100,5 @@ function b17(S) {
 kor({ fran: 52.1, till: 61.4,
   bilder: [[52.1, b15], [56.5, b16], [60.0, b17]],
   ljud: [ef(52.1, 'sus/sus-1', 0.5, { langd: 11.3, loop: true, fadeIn: 0, fade: 0.05 }), ef(LYKT_T, 'lampa-klick/lampa-klick-2', 0.35), ...BLUBB.map((t, i) => ef(t, `blubb/blubb-${i + 1}`, 0.35)),
-    ef(57.05, 'swoosh/swoosh-3', 0.35), ef(BAGE_GENOM - 0.1, 'tindra/tindra-4', 0.55),
+    ef(57.1, 'swoosh/swoosh-3', 0.35), ef(BAGE_GENOM - 0.6, 'swoosh/swoosh-2', 0.3), ef(BAGE_GENOM - 0.1, 'tindra/tindra-4', 0.55),
     ef(TURK[0], 'jippi/jippi-4', 0.6, { langd: 1.3, fade: 0.3 }), ef(TURK[1], 'tindra/tindra-2', 0.5)] });   // jublet på första "turkos" och tonat före klippet (förut på andra, klipptes av: Sanna 2026-12-03 "yaay sounds clipped")

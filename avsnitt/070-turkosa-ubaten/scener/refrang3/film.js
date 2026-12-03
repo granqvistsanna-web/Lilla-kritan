@@ -10,6 +10,10 @@ const DJUP = S => 0.78 + 0.015 * steg(S, NER1) + 0.015 * steg(S, DJ3);   // 0,78
 const ubRita = (S, u, o = {}) => ubat(F(), u.x, u.y, u.k, { rot: u.rot, under: true, prop: 360 * S, surr: 1, nalle: NALLE(S), ...o });
 const ubFri = (S, x, y, rot = -2) => ({ x, y: y + 8 * Math.sin(S * 1.3), k: UR.k, rot: rot + 1.2 * Math.sin(S * 1.3 + 1) });
 
+// Stimmet i bakgrunden (Sanna 2026-12-03, 1:47: "make yellow fishes swim in bg like background element not follow submarine"): mindre, högt upp i
+// vattnet bakom ubåten, i världen. Det glider åt vänster med revet (halv parallax, långt bort) och simmar själv sakta åt vänster, nosen åt vänster.
+const bakStim = (S, pan) => stim(P(), S, 1500 - .5 * (pan - panS(NER1[0])) - 55 * (S - NER1[0]), 250, .6, false);
+
 // R1: resbild B, fortsättningen på bubblor2:s sista bild. Stenen (förut sjöhästen) guppar vidare åt höger på "Håll i er!", ubåten rycker till
 // och apan gör sig redo. "Tre, två, ett!" som märken, poppar på "Ner".
 function r1(S) {
@@ -23,7 +27,7 @@ function r1(S) {
 function r2(S) {
   kam(1.25, 880, 520); const pan = panS(S); revLangBak(S, pan, { djup: DJUP(S), stjarna: false });
   const u = ubFri(S, 760, 370 + 85 * steg(S, NER1) + 10 * (S - NER1[0]), -2 + 9 * dopp(S, NER1));
-  foljStim(S, u, -1500 * (1 - ease(del(NER1[0], NER1[0] + 1.6, S))), 120);   // stimmet kommer ikapp bakifrån och simmar med resten av refrängen
+  bakStim(S, pan);
   ubRita(S, u, { alma: ALMA(S, [[0, 'ivrig'], [NER1[1] - 0.1, 'jatteglad']]) });
   revLangFram(S, pan, { djup: DJUP(S) });
 }
@@ -33,7 +37,7 @@ function r2(S) {
 function r3(S) {
   const ned = steg(S, DJ3), u = resaLage(S, { y: UR.y + 40 + 14 * ned, rot: -2 + 5 * dopp(S, DJ3) }), [ax, ay] = fonsterMitt(u), [nx, ny] = ubSak(u, UF.liten);
   const mun = i => bula(S, BLUBB[i] - 0.05, 0.4), am = Math.max(mun(0), mun(2)), titt = .5 * ned / 3;
-  resa(S, { u, z: 2.4, djup: DJUP(S), fart: .6, mittFore: () => foljStim(S, u, 0, 120),
+  resa(S, { u, z: 2.4, djup: DJUP(S), fart: .6,
     alma: { f: { ...oMun(mim(FON, S, [[0, 'ivrig'], [DJ3[0] - 0.1, 'forvanad'], [BLUBB[0] - 0.1, 'jatteglad']]), am * .9), titt: [0, 12 * titt * (1 - am)] } },
     nalle: NALLE(S, { titt: [0, titt], mun: mun(1) }) });
   const r = fonsterR(u);
@@ -45,7 +49,7 @@ function r3(S) {
 function r4(S) {
   kam(1.2, 960, 600); const pan = panS(S), d = DJUP(S); revLangBak(S, pan, { djup: d, stjarna: false });
   sjostjarna(P(), S, 1750 - pan + panS(NER2[0]), 1000, 150);
-  const u = ubFri(S, 860, 420 + 50 * steg(S, NER2), -2 + 8 * dopp(S, NER2)); foljStim(S, u, 0, 120);
+  const u = ubFri(S, 860, 420 + 50 * steg(S, NER2), -2 + 8 * dopp(S, NER2)); bakStim(S, pan);
   ubRita(S, u, { alma: ALMA(S, [[0, 'glad'], [NER2[0] - 0.1, 'ivrig'], [NER2[1] + 0.3, 'jatteglad']]) });
   revLangFram(S, pan, { djup: d });
 }
@@ -54,7 +58,7 @@ function r4(S) {
 // apan jublar med kawaiiögon på andra. Sista halvsekunden lugn för kritsvepet till discot.
 function r5(S) {
   const hopp = Math.max(...TURK.map(t0 => bula(S, t0 - 0.05, 0.5))), u = ubFri(S, 900, 520 - 18 * hopp), h = del(TURK[1] - 0.23, TURK[1] + 0.07, S);
-  kam(1.55, 930, 520); const pan = panS(S), d = DJUP(S); revLangBak(S, pan, { djup: d, stjarna: false }); foljStim(S, u);
+  kam(1.55, 930, 520); const pan = panS(S), d = DJUP(S); revLangBak(S, pan, { djup: d, stjarna: false }); bakStim(S, pan);
   ubRita(S, u, { alma: { f: mim(FON, S, [[0, 'glad'], [TURK[0] - 0.04, 'jatteglad'], [TURK[1] - 0.08, 'jatteglad']]), p: { armar: [44 * h, 44 * h], strack: .03 * h, oron: [-6 * h, -6 * h] } }, nalle: leo(S, [.3, 0], [], TURK) });   // leoparden gläds 0,2 s efter apan (drama 2 #8)
   revLangFram(S, pan, { djup: d });
   const [sx, sy] = ubSak(u, [0, 20]);

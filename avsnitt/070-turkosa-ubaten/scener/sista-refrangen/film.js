@@ -73,7 +73,8 @@ function b30(S) {
   const R0 = 150, rb = 20, o = Math.max(...BL30.map(t0 => bula(S, t0 - 0.05, 0.4)));
   const bubb = BL30.map((t0, i) => S < t0 - 0.03 ? '' : bubbla(fx + R0 * BP30[i][0] + 6 * Math.sin(S * 3 + i), fy + R0 * BP30[i][1] - 30 * (S - t0), rb * pop((S - t0 + 0.03) / 0.25))).join('');
   const vu = del(DJ30[0] - 0.2, DJ30[0] + 0.3, S) * (1 - del(BL30[1], BL30[1] + 0.4, S));   // apan och leoparden tittar upp på valen
-  rev(S, u, { fram: bubb, bakom: () => ra(P(), 'val', val(S, fx, fy)), alma: { f: { ...oMun(mim(FON, S, [[0, 'glad'], [DJ30[0], 'forvanad'], [BL30[0] - 0.1, 'jatteglad']]), o), titt: [mix(10, 4, vu), -13 * vu] }, p: { rikt: .2 } }, nalle: NALLE(S, { titt: [mix(.5, .2, vu), -.8 * del(DJ30[0], DJ30[0] + 0.5, S) * (1 - del(BL30[1] + .2, BL30[1] + .6, S))], mun: .5 * o }),
+  rev(S, u, { botten: () => {},   // inga koraller framför ubåten (Sanna 2026-12-03, 2:19)
+     fram: bubb, bakom: () => ra(P(), 'val', val(S, fx, fy)), alma: { f: { ...oMun(mim(FON, S, [[0, 'glad'], [DJ30[0], 'forvanad'], [BL30[0] - 0.1, 'jatteglad']]), o), titt: [mix(10, 4, vu), -13 * vu] }, p: { rikt: .2 } }, nalle: NALLE(S, { titt: [mix(.5, .2, vu), -.8 * del(DJ30[0], DJ30[0] + 0.5, S) * (1 - del(BL30[1] + .2, BL30[1] + .6, S))], mun: .5 * o }),
     saker: () => vanner(S, u, { in: 104.7 }) });
   ra(O(), 'fartbubblor', fartbubblor(S, RESA_Z, .5));
 }
@@ -96,7 +97,8 @@ function b31(S) {
   const u = resaLage(S), [fx, fy] = fonsterMitt(u), r = fonsterR(u); resaKam(u, NARA_Z);
   const n = klm(ojaNer(S, NER31, 0.28)), nl = klm(ojaNer(S, NER31.map(t => t + 0.08), 0.3)), o = Math.max(...BL31.map(t0 => bula(S, t0 - 0.05, 0.4)));
   const f0 = mim(FON, S, [[0, 'glad'], [TURK31 - 0.1, 'jatteglad']]), f = { ...oMun(f0, o), titt: [(f0.titt || [0, 0])[0], (f0.titt || [0, 0])[1] + 5 * n] };
-  rev(S, u, { saker: () => vanner(S, u), alma: { f, p: { nick: [n, nl], strack: -0.012 * n } }, nalle: { ...NALLE(S), mun: .5 * o } });
+  rev(S, u, { botten: () => {},   // inga koraller framför ubåten (Sanna 2026-12-03, 2:19)
+     saker: () => vanner(S, u), alma: { f, p: { nick: [n, nl], strack: -0.012 * n } }, nalle: { ...NALLE(S), mun: .5 * o } });
   ra(R(), 'blubb', BL31.map((t0, i) => puff(S, t0 - 0.15, fx + r * .4 * (hash(i) - .5), fy + r * 1.1, 3, 10, { liv: 0.9, upp: 110, sprid: 3 })).join('') + glans(S, TURK31, fx, fy, r * 1.25, r * 1.25, 10, 1.1));
   ra(O(), 'fartbubblor', fartbubblor(S, NARA_Z, .4));
 }

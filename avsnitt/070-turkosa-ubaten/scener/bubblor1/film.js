@@ -178,7 +178,7 @@ kor({ fran: 30.4, till: 55.6, over: S => S > TRE_B[0] - 0.3 ? tre21(S, TRE_B, 13
   bilder: [[30.4, b10], [33.36, b11], [35.92, b12a], [NARA1, b12], [41.11, b13], [44.5, b13b], [47.04, b14a], [NARA2, b14], [HALL, b15]],
   // platsljudet tystnar i de tysta takterna (HALLA) och kommer tillbaka på ordet (drama 2 #7)
   ljud: [ef(30.4, 'sus/sus-1', 0.5, { langd: 4.95, loop: true, fadeIn: 0, fade: 0.25 }), ef(35.92, 'sus/sus-1', 0.5, { langd: 10.68, loop: true, fadeIn: 0.03, fade: 0.25 }), ef(47.04, 'sus/sus-1', 0.5, { langd: 8.56, loop: true, fadeIn: 0.03, fade: 0.05 }),
-    ...[...VAD1, ...VAD2].map((t, i) => ef(t + 0.05, 'pling/pling-' + (1 + i % 4), 0.12)), ef(30.75, 'blubb/blubb-2', 0.35), ef(33.36, 'blubb/blubb-1', 0.3), ef(41.11, 'blubb/blubb-3', 0.35),
+    ef(30.75, 'blubb/blubb-2', 0.35), ef(33.36, 'blubb/blubb-1', 0.3), ef(41.11, 'blubb/blubb-3', 0.35),
     ef(FISK_T, 'plopp/plopp-1', 0.8), ef(FISK_G[0], 'pling/pling-3', 0.8), ef(FISK_G[1], 'pling/pling-1', 0.6), ef(36.45, 'jippi/jippi-4', 0.5),
     ef(44.5, 'blubb/blubb-4', 0.3), ef(KOR_T, 'plopp/plopp-1', 0.8), ef(KOR_G[0], 'pling/pling-4', 0.8), ef(KOR_G[1], 'pling/pling-2', 0.6), ef(51.4, 'jippi/jippi-4', 0.5),
     ef(HALL + 0.1, 'propeller/propeller-2', 0.3, { langd: 3.1, fadeIn: 0.4, fade: 0.4 })] });

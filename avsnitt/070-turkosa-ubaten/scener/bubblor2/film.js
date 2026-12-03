@@ -143,7 +143,7 @@ kor({ fran: 66.8, till: 88.4,
   bilder: [[66.8, b19], [70.02, b20], [72.4, b21a], [NARA3, b21], [77.0, b22], [80.05, b23], [83.5, b24a], [NARA4, b24]],
   // platsljudet tystnar i de tysta takterna (HALLA) och kommer tillbaka på ordet (drama 2 #7); ett svagt pling på ekot (#3), pärlan (#15)
   ljud: [ef(66.8, 'sus/sus-1', 0.5, { langd: 5.25, loop: true, fadeIn: 0, fade: 0.25 }), ef(72.4, 'sus/sus-1', 0.5, { langd: 10.25, loop: true, fadeIn: 0.03, fade: 0.25 }), ef(83.5, 'sus/sus-1', 0.5, { langd: 4.9, loop: true, fadeIn: 0.03, fade: 0.05 }),
-    ...[...VAD5, ...VAD6].map((t, i) => ef(t + 0.05, 'pling/pling-' + (1 + i % 4), 0.12)), ef(MUS_G[1] + 0.15, 'glimt/glimt-1', 0.4), ef(STEN_T + 0.15, 'glitter/glitter-1', 0.35),
+    ef(MUS_G[1] + 0.15, 'glimt/glimt-1', 0.4), ef(STEN_T + 0.15, 'glitter/glitter-1', 0.35),
     ef(67.08, 'blubb/blubb-2', 0.35), ef(70.02, 'blubb/blubb-1', 0.3), ef(MUS_T, 'plopp/plopp-1', 0.7), ef(MUS_T + 0.55, 'landa-mjuk/landa-mjuk-2', 0.4),
     ef(MUS_G[0], 'pling/pling-3', 0.7), ef(MUS_G[1], 'pling/pling-1', 0.6), ef(72.8, 'jippi/jippi-4', 0.45),
     ...STOR.map((t, i) => ef(t, 'plupp/plupp-' + [1, 2, 3, 4][i], 0.4 + 0.05 * i)), ef(STEN_T, 'plopp/plopp-1', 0.7), ef(STEN_T + 0.55, 'landa-mjuk/landa-mjuk-2', 0.4),
