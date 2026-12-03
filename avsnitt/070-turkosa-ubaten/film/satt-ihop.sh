@@ -1,17 +1,17 @@
 #!/bin/bash
 # 070 Turkosa sången: introt (8,7 s, hela jingeln), ritintrot (8,6 s; sången börjar 4,5 s in), sju sångscener + discot och prenumerera-kortet, som 008:s satt-ihop.sh.
-# Avsnittstid = sångtid + 13,2. Sången v3 (../sang.m4a, "Turrkåås i havet", 2:32,8, 2026-12-03; v2 i sang-v2/) oklippt.
-# Scenerna är byggda för v2 och spelas i v3-tid genom scener/varp.js (Sanna 2026-12-03: byt till v3). Kritövergångar (skillen kritovergang), alla turkosa (Sanna 2026-12-02):
-# sångintrot → ritintrot (a klotter), bubblor2 → discot (a klotter från höger, före "Nu ska vi dansa!" 90,1 i v3) och discot → sista refrängen (b snurra; UT_IN s in i sista refrängen så att svepet inte täcker "Hoppa upp!" och landningen; i v3 "Hoppa upp!" 107,8):
+# Avsnittstid = sångtid + 13,2. Sången v4 (../sang.m4a, "Turkåas i havet", 2:37,6, 2026-12-03; v3 i sang-v3/, v2 i sang-v2/) oklippt.
+# Scenerna är byggda för v2 och spelas i v4-tid genom scener/varp.js. v4 har en refräng till: scener/refrang3/ (kopia av refrang2) mellan bubblor2 och discot. Kritövergångar (skillen kritovergang), alla turkosa (Sanna 2026-12-02):
+# sångintrot → ritintrot (a klotter), refrang3 → discot (a klotter från höger, före "Nu ska vi dansa!" 103,4 i v4) och discot → sista refrängen (b snurra; UT_IN s in i sista refrängen så att svepet är öppet före "Tre" 120,9):
 # skarv.sh kortar inga klipp, så alla scengränser ligger kvar på sångens tider. Effekterna +3 dB, introts +6 dB, −14 LUFS / −1,5 dBTP.
 # Kör efter: node scener/render.mjs intro   och   node verktyg/render-delat.mjs avsnitt/070-turkosa-ubaten/scener/<scen> [--snabb] för varje scen.
 set -e
 ffmpeg() { command ffmpeg -nostdin "$@"; }   # läs aldrig terminalen (mixen hängde i bakgrunden, 2026-12-03)
 cd "$(dirname "$0")/.."
 UT=${1:-film/turkosa-sangen-forhandsvisning.mp4}
-FORE=(ritintro stranden refrang1 bubblor1 refrang2)       # klipp rakt efter varandra
-SVEP=(bubblor2 discot sista-refrangen)                     # fogas med kritsvep
-UT_IN=${UT_IN:-0.9}                                        # klippet ut ur discot ligger så här långt in i sista refrängen
+FORE=(ritintro stranden refrang1 bubblor1 refrang2 bubblor2)   # klipp rakt efter varandra
+SVEP=(refrang3 discot sista-refrangen)                     # fogas med kritsvep
+UT_IN=${UT_IN:-0.15}                                       # klippet ut ur discot ligger så här långt in i sista refrängen (v4: 0,15, se nedan)
 EFTER=(hejda)
 PREN=../../produktion/youtube/prenumerera
 SKARV=../../verktyg/kritovergang/skarv.sh
@@ -26,9 +26,11 @@ FRYS=7.9
 ffmpeg -loglevel error -y -i intro/intro.mp4 -an -vf "trim=0:$FRYS,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=$(python3 -c "print(round($(langd intro/intro.mp4) - $FRYS, 3))"),fps=30,format=yuv420p" -c:v libx264 -preset veryfast -crf 18 $T/intro-fryst.mp4
 ffmpeg -loglevel error -y -i scener/ritintro/ritintro.mp4 -an -c:v copy $T/rit-tyst.mp4
 bash $SKARV $T/intro-fryst.mp4 $T/rit-tyst.mp4 a-33cbbc $T/intro-rit.mp4
-# bubblor2 → discot → sista refrängen med två kritsvep (bilden och svepets ljud; scenernas effekter läggs i mixen nedan)
-bash $SKARV scener/bubblor2/bubblor2.mp4 scener/discot/discot.mp4 a-33cbbc-h $T/svep1.mp4
-# Svepet ut ur discot får inte täcka "Hoppa upp!" (v3 107,8), så klippet läggs UT_IN s in i sista refrängen:
+# refrang3 → discot → sista refrängen med två kritsvep (bilden och svepets ljud; scenernas effekter läggs i mixen nedan)
+bash $SKARV scener/refrang3/refrang3.mp4 scener/discot/discot.mp4 a-33cbbc-h $T/svep1.mp4
+# Svepet ut ur discot får inte täcka "Tre" (v4 120,9; märket "3" ritas från 120,75), så klippet läggs UT_IN = 0,15 s in i sista refrängen
+# (Sanna 2026-12-03): svepet täcker 118,7–120,8. Det täcker då en del av sista "Hoppa upp!" (118,9–119,3); hela svepet (2,1 s) ryms inte
+# mellan hoppet och "Tre" (1,6 s). Förut 0,9 (v3: "Hoppa upp!" fick inte täckas). Klippet läggs UT_IN s in i sista refrängen:
 # skarv.sh täcker de sista 0,9 s av klippet före och öppnar 1,2 s efter klippet.
 S=scener/sista-refrangen/sista-refrangen.mp4
 ffmpeg -loglevel error -y -i $S -t $UT_IN -an -vf scale=1920:1080 -r 30 -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p $T/sista-a.mp4
@@ -51,7 +53,7 @@ fl="[j][ie][s][k0]"; n=4; start=$(langd intro/intro.mp4)
 for s in "${FORE[@]}" "${SVEP[@]}" "${EFTER[@]}" pren; do
   [ $s = pren ] && w=$PREN/prenumerera-effekter.wav v=$T/kort.mp4 || w=scener/$s/$s-effekter.wav v=scener/$s/$s.mp4
   [ $s = pren ] && trim="atrim=start=$KORT_IN,asetpts=PTS-STARTPTS," || trim=""
-  [ $s = bubblor2 ] && { d=$(python3 -c "print(round($start*1000))"); in+=(-i $T/svep.mp4); fx="$fx[$n:a]$ST,adelay=$d|$d[e$n];"; fl="$fl[e$n]"; n=$((n+1)); }   # svepens kritljud
+  [ $s = refrang3 ] && { d=$(python3 -c "print(round($start*1000))"); in+=(-i $T/svep.mp4); fx="$fx[$n:a]$ST,adelay=$d|$d[e$n];"; fl="$fl[e$n]"; n=$((n+1)); }   # svepens kritljud
   d=$(python3 -c "print(round($start*1000))"); in+=(-i $w); fx="$fx[$n:a]$ST,${trim}volume=3dB,adelay=$d|$d[e$n];"; fl="$fl[e$n]"; n=$((n+1))
   start=$(python3 -c "print($start + $(langd $v))")
 done

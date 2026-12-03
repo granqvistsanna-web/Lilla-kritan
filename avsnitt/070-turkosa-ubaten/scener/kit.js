@@ -1,11 +1,15 @@
 // 070 Turkosa sången, scenernas byggsats. Lagren ur prov/stranden.html, prov/revet.html och prov/ubat.js (godkända 2026-12-02),
 // byggda en gång per sak och sedan flyttade (nod, som 008:s kit.js), så att bilder aldrig laddas om mellan bildrutorna.
-// All tid i scenernas kod är sångtid S i sång v2 (sang-v2/); varp.js översätter till sång v3, som nu är ../sang.m4a. Laddas efter verktyg/blinka.js, godnatt/v2-rigg.js, godnatt/nalle-v2.js,
+// All tid i scenernas kod är sångtid S i sång v2 (sang-v2/); varp.js översätter till sång v4 (2026-12-03; v3 i ../sang-v3/), som nu är ../sang.m4a. Laddas efter verktyg/blinka.js, godnatt/v2-rigg.js, godnatt/nalle-v2.js,
 // verktyg/kritan-ritar.js och verktyg/klistermarke.js. Scenens film.js sätter BILDER och anropar kor().
 const NS = 'http://www.w3.org/2000/svg', $ = id => document.getElementById(id);
 const klm = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k, ease = k => (k = klm(k), k * k * (3 - 2 * k));
 const del = (a, b, t) => ease((t - a) / (b - a)), bula = (t, t0, d) => Math.sin(Math.PI * klm((t - t0) / d));
 const pop = k => { k = klm(k); return k === 0 ? 0 : 1 + 1.9 * (k - 1) ** 3 + 0.9 * (k - 1) ** 2; };     // växer fram med en liten översläng
+// Spänningen före en upptäckt (Sanna 2026-12-03 "more drama, like anticipation"): i den tysta takten [a, b] darrar gömstället
+// allt mer (grader, tvärt slut på ordet) och kameran trycker sakta in (z gånger 1–1,08). Lugnt: ingen större studs.
+const darr = (S, a, b, amp = 4) => S < a || S > b ? 0 : amp * del(a, b, S) * Math.sin(S * 38);
+const tryck = (S, a, b, mer = 0.08) => 1 + mer * del(a, b, S);
 const damp = (t, t0, w = 16, b = 6) => t < t0 ? 0 : Math.exp(-b * (t - t0)) * Math.sin(w * (t - t0));
 const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const f1 = x => (+x).toFixed(1);
@@ -91,17 +95,41 @@ function strandFram(t) {
 // ============ REVET (prov/revet.html) ============
 const SAND = 959, KB = { 'hjarnkorall': [350, 244], 'korall-orange': [291, 323], 'korall-rosa': [264, 348], 'sjogras-1': [149, 352], 'sjogras-2': [151, 310], 'solfjader': [288, 321] };
 const svajK = n => n.startsWith('sjogras') ? 5 : n === 'solfjader' ? 1.5 : 0.6;
-const korall = (p, t, n, x, y, k, fas, dis = false) => { const [w, h] = KB[n];
-  return stilla(p, 'k-' + n + (dis ? 'd' : ''), `<g ${dis ? 'filter="url(#dis-rev)"' : ''}>${bild(LAG + 'korall/' + n + '.png', w, h, `x="${-w / 2}" y="${-h + 6}"`)}</g>`, `translate(${x} ${y}) rotate(${(Math.sin(t * 1.1 + fas) * svajK(n)).toFixed(2)}) scale(${k})`); };
+const korall = (p, t, n, x, y, k, fas, dis = false, rot = 0) => { const [w, h] = KB[n];
+  // sandfot (Sanna 2026-12-03, "the edge … where they should attach"): en mjuk sandkulle över foten, så att den vita kanten nertill inte syns och saken står i sanden
+  return stilla(p, 'k-' + n + (dis ? 'd' : ''), `<g ${dis ? 'filter="url(#dis-rev)"' : ''}>${bild(LAG + 'korall/' + n + '.png', w, h, `x="${-w / 2}" y="${-h + 6}"`)}<ellipse cx="0" cy="4" rx="${f1(w * .4)}" ry="15" fill="#CCD7DB" filter="url(#mjuk)"/><ellipse cx="0" cy="8" rx="${f1(w * .34)}" ry="10" fill="#CCD7DB"/></g>`, `translate(${x} ${y}) rotate(${(rot + Math.sin(t * 1.1 + fas) * svajK(n)).toFixed(2)}) scale(${k})`); };
 // Mittens koraller stora och varma bakom ubåten (granskning-visuellt 1, 2026-12-02: var ×0,59 av detta, bara spetsar i nederkanten).
 const REV_BAK = [['korall-orange', 160, 992, 1.0, 6], ['korall-rosa', 420, 985, 1.05, 0], ['hjarnkorall', 600, 990, .85, 1], ['sjogras-2', 720, 988, 1.02, 2], ['hjarnkorall', 1080, 996, .85, 7], ['sjogras-1', 1240, 985, .94, 3], ['korall-orange', 1370, 988, 1.02, 4], ['solfjader', 1540, 990, .94, 5], ['korall-rosa', 1800, 992, 1.05, 8]];
 const REV_FRAM = [['solfjader', 110, 1095, 1.35, .5], ['korall-rosa', 300, 1100, 1.25, 1.5], ['sjogras-1', 470, 1095, 1.05, 2.5], ['sjogras-2', 1470, 1095, 1.0, 3.5], ['korall-orange', 1640, 1100, 1.3, 4.5], ['hjarnkorall', 1835, 1095, 1.05, 5.5]];
+// ============ HAVET, PUTS (2026-12-03, "polish ocean") ============
+// Djup i vattnet utan nya bilder: ett avlägset rev i blå dis bakom korallerna (parallax 0,55, suddigt = långt bort), ett ljusnät som
+// glider under ytan och tonar bort nedåt, och en mjuk mörkblå kant runt bilden (0,12, under taket 0,14 i premium-finputs).
+document.getElementById('defs')?.insertAdjacentHTML('beforeend', `<linearGradient id="ytljusfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#777"/><stop offset="1" stop-color="#000"/></linearGradient>`
+  + `<mask id="ytljus" maskUnits="userSpaceOnUse" x="-400" y="-300" width="2720" height="980"><rect x="-400" y="-300" width="2720" height="980" fill="url(#ytljusfade)"/></mask>`
+  + `<radialGradient id="havkant" cx=".5" cy=".46" r=".74"><stop offset=".55" stop-color="#0B2E6E" stop-opacity="0"/><stop offset="1" stop-color="#0B2E6E" stop-opacity="1"/></radialGradient>`);
+const FJ_N = 16, FJ_W = 1920 / FJ_N;   // kullar per skärm
+const fjarranRev = off => { let d = ''; const o = ((off % 1920) + 1920) % 1920;
+  for (let j = -1; j <= 1; j++) { const x0 = j * 1920 - o; d += `M${f1(x0)} ${SAND + 80}L${f1(x0)} ${SAND - 20}`;
+    for (let i = 0; i < FJ_N; i++) { const x = x0 + i * FJ_W, h = 130 + 170 * hash(i + 211) ** 1.3, sk = (hash(i + 37) - .5) * 30;
+      d += `Q${f1(x + FJ_W * .5 + sk)} ${f1(SAND - 20 - 2 * h)} ${f1(x + FJ_W)} ${SAND - 20 - 14 * hash(i + 5)}`; }
+    d += `L${f1(x0 + 1920)} ${SAND + 80}Z`; }
+  return `<path d="${d}" fill="#7DB3EA" opacity=".55" filter="url(#mjuk)"/>`; };
+const ytljus = (t, off = 0) => `<g mask="url(#ytljus)" style="mix-blend-mode:screen" opacity=".16">`
+  + `<g transform="translate(${f1(((-t * 14 - off) % 700 + 700) % 700 - 700)} 0)"><rect x="-200" y="-300" width="2900" height="980" filter="url(#kaustik)"/></g>`
+  + `<g transform="translate(${f1(((t * 9 - off) % 700 + 700) % 700 - 700)} 40) scale(1 .8)" opacity=".6"><rect x="-200" y="-300" width="2900" height="1100" filter="url(#kaustik)"/></g></g>`;
+const havkant = () => ra(O(), 'havkant', `<rect x="0" y="0" width="1920" height="1080" fill="url(#havkant)" opacity=".07"/>`);
 // djup 0–1: ljuset blir blåare (refräng 2). o.stjarna: sjöstjärnan på botten.
+// Djupet syns bara i vattnet bakom (Sanna 2026-12-03: "avoid the ocean overlay to make things darker"): vattenplattan blir djupare blå
+// och strålarna svagare med djup 0–1. Ubåten, figurerna, korallerna och sakerna får inget mörkt lager över sig (förut multiply
+// #1C3F9E 0,38→0,2 · djup över hela bilden och en mörk havkant i bildens kanter, båda borta).
+const djupVatten = d => ra(P(), 'djupvatten', d > 0 ? `<rect x="-300" y="-300" width="2520" height="1700" fill="#173E99" opacity="${(.5 * Math.min(1.2, d)).toFixed(3)}" style="mix-blend-mode:multiply"/>` : '');
 function revBak(t, o = {}) {
   stilla(P(), 'revplatta', bild(LAG + 'revet-tomt.jpg', 1920, 1080, 'preserveAspectRatio="xMidYMid slice"'));
   // djupare vatten bakom ubåten, ytan och strålarna överst ljusa (granskning-visuellt 1)
   stilla(P(), 'djupt', `<rect x="-300" y="-300" width="2520" height="1258" fill="url(#djupt)" style="mix-blend-mode:multiply"/>`);
-  let s = `<g style="mix-blend-mode:screen">` + [[260, 90, .2], [760, 60, 1.9], [1180, 110, 3.1], [1650, 70, 4.4]].map(([x, w, f]) => { const dx = Math.sin(t * .27 + f) * 28, op = (.14 + .1 * (.5 + .5 * Math.sin(t * .45 + f * 1.7))) * (1 - .7 * (o.djup || 0));
+  djupVatten(o.djup);
+  ra(P(), 'fjarran', fjarranRev(0));
+  let s = ytljus(t) + `<g style="mix-blend-mode:screen">` + [[260, 90, .2], [760, 60, 1.9], [1180, 110, 3.1], [1650, 70, 4.4]].map(([x, w, f]) => { const dx = Math.sin(t * .27 + f) * 28, op = (.14 + .1 * (.5 + .5 * Math.sin(t * .45 + f * 1.7))) * (1 - .7 * (o.djup || 0));
     return `<path d="M${f1(x + dx)} -20 L${f1(x + w + dx)} -20 L${f1(x + w * 2.6 + dx * 2)} ${SAND} L${f1(x + w * 1.1 + dx * 2)} ${SAND} Z" fill="url(#stral)" opacity="${op.toFixed(3)}" filter="url(#mjukstral)"/>`; }).join('') + `</g>`;
   s += `<g clip-path="url(#sanden)" opacity=".6"><g transform="translate(${f1((-t * 9) % 600)} 0)"><rect x="-200" y="${SAND - 10}" width="2800" height="140" filter="url(#kaustik)"/></g>
     <g transform="translate(${f1((t * 6) % 600 - 600)} 0)" opacity=".7"><rect x="-200" y="${SAND - 10}" width="2800" height="140" filter="url(#kaustik)" transform="scale(1 -1) translate(0 ${-2 * SAND - 120})"/></g></g>`;
@@ -113,7 +141,6 @@ function revBak(t, o = {}) {
 }
 function revFram(t, o = {}) {
   REV_FRAM.forEach(([n, x, y, k, f]) => korall(R(), t, n, x, y, k, f));
-  const d = o.djup || 0; if (d > 0) ra(R(), 'djup', `<rect x="-100" y="-100" width="2120" height="1300" fill="#1C3F9E" opacity="${(.38 * d).toFixed(3)}" style="mix-blend-mode:multiply"/>`);
 }
 
 // ============ LÅNGA REVET (Sanna 2026-12-03: "long background so boat can travel from left to right") ============
@@ -124,14 +151,17 @@ function revFram(t, o = {}) {
 const LANG_PX = { platta: .3, bak: 1, fram: 1.3 };
 const langSynlig = x => x > -500 && x < 2420;
 const langKoraller = (lista, j) => lista.map(([n, x, y, k, f], i) => { const ny = j % 2 ? lista[((i + j) % lista.length + lista.length) % lista.length][0] : n, jit = (hash(j * 13 + i) - .5) * 120;
-  return [ny, (j % 2 ? 1920 - x : x) + jit + j * 1920, y + (hash(j * 7 + i) - .5) * 6, k * (.92 + .16 * hash(j * 5 + i)), f + j]; });
+  return [ny, (j % 2 ? 1920 - x : x) + jit + j * 1920, y + (hash(j * 7 + i) - .5) * 6, KS * k * (.92 + .16 * hash(j * 5 + i)), f + j]; });
+const KS = 0.82;   // korallerna lite mindre (Sanna 2026-12-03)
 function revLangBak(t, pan, o = {}) {
   const ox = pan * LANG_PX.platta, j0 = Math.floor(ox / 1920);
   for (let j = j0 - 1; j <= j0 + 2; j++) stilla(P(), 'revplatta', bild(LAG + 'revet-tomt.jpg', 1920, 1080, 'preserveAspectRatio="xMidYMid slice"'),
     `translate(${f1(j * 1920 - ox + (j % 2 ? 1920 : 0))} 0) scale(${j % 2 ? -1 : 1} 1)`);
   stilla(P(), 'djupt', `<rect x="-300" y="-300" width="2520" height="1258" fill="url(#djupt)" style="mix-blend-mode:multiply"/>`);
+  djupVatten(o.djup);
+  ra(P(), 'fjarran', fjarranRev(pan * .55));
   const sx = pan * LANG_PX.platta, b0 = Math.floor((sx - 400) / 460);
-  let s = `<g style="mix-blend-mode:screen">` + Array.from({ length: 7 }, (_, i) => { const b = b0 + i, x = b * 460 + 120 * hash(b) - sx, w = 60 + 50 * hash(b + 9), f = hash(b + 3) * 6;
+  let s = ytljus(t, sx) + `<g style="mix-blend-mode:screen">` + Array.from({ length: 7 }, (_, i) => { const b = b0 + i, x = b * 460 + 120 * hash(b) - sx, w = 60 + 50 * hash(b + 9), f = hash(b + 3) * 6;
     const dx = Math.sin(t * .27 + f) * 28, op = (.14 + .1 * (.5 + .5 * Math.sin(t * .45 + f * 1.7))) * (1 - .7 * (o.djup || 0));
     return `<path d="M${f1(x + dx)} -20 L${f1(x + w + dx)} -20 L${f1(x + w * 2.6 + dx * 2)} ${SAND} L${f1(x + w * 1.1 + dx * 2)} ${SAND} Z" fill="url(#stral)" opacity="${op.toFixed(3)}" filter="url(#mjukstral)"/>`; }).join('') + `</g>`;
   const kx = pan * LANG_PX.bak;
@@ -139,15 +169,15 @@ function revLangBak(t, pan, o = {}) {
     <g transform="translate(${f1(((t * 6 - kx) % 600 + 600) % 600 - 600)} 0)" opacity=".7"><rect x="-200" y="${SAND - 10}" width="2800" height="140" filter="url(#kaustik)" transform="scale(1 -1) translate(0 ${-2 * SAND - 120})"/></g></g>`;
   ra(P(), 'revljus', s);
   const j1 = Math.floor(kx / 1920);
-  for (let j = j1 - 1; j <= j1 + 2; j++) langKoraller(REV_BAK, j).forEach(([n, x, y, k, f]) => { if (langSynlig(x - kx)) korall(P(), t, n, x - kx, y, k, f, true); });
+  const fri = (x, [a, b] = [0, 0]) => x < a || x > b;   // o.glest: inga koraller där (världens x), runt ett gömställe
+  for (let j = j1 - 1; j <= j1 + 2; j++) langKoraller(REV_BAK, j).forEach(([n, x, y, k, f]) => { if (langSynlig(x - kx) && fri(x, o.glest?.bak)) korall(P(), t, n, x - kx, y, k, f, true); });
   if (o.stjarna !== false) for (let j = j1 - 1; j <= j1 + 2; j++) if (((j % 3) + 3) % 3 === 0 && langSynlig(1080 + j * 1920 - kx)) sjostjarna(P(), t, 1080 + j * 1920 - kx);
   ra(P(), 'partiklar', `<g fill="#fff">` + Array.from({ length: 36 }, (_, i) => { const sp = 8 + hash(i) * 14, y = ((hash(i + 50) * 1000 - t * sp) % 1000 + 1000) % 1000 - 20, x = ((hash(i + 99) * 1920 + Math.sin(t * .4 + i) * 18 - pan * .6) % 1920 + 1920) % 1920;
     return `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(1.8 + hash(i + 7) * 2.6)}" opacity="${(.2 + hash(i + 3) * .35).toFixed(2)}"/>`; }).join('') + `</g>`);
 }
 function revLangFram(t, pan, o = {}) {
   const fx = pan * LANG_PX.fram, j1 = Math.floor(fx / 1920);
-  for (let j = j1 - 1; j <= j1 + 2; j++) langKoraller(REV_FRAM, j).forEach(([n, x, y, k, f]) => { if (langSynlig(x - fx)) korall(R(), t, n, x - fx, y, k, f); });
-  const d = o.djup || 0; if (d > 0) ra(R(), 'djup', `<rect x="-100" y="-100" width="2120" height="1300" fill="#1C3F9E" opacity="${(.38 * d).toFixed(3)}" style="mix-blend-mode:multiply"/>`);
+  for (let j = j1 - 1; j <= j1 + 2; j++) langKoraller(REV_FRAM, j).forEach(([n, x, y, k, f]) => { if (langSynlig(x - fx) && (x < (o.glest?.fram[0] ?? 0) || x > (o.glest?.fram[1] ?? 0))) korall(R(), t, n, x - fx, y, k, f); });
 }
 
 // ============ UBÅTEN (Sannas Flow-ubåt, prov/ubat.js ubatFlow) ============
@@ -171,16 +201,18 @@ function ubat(p, x, y, k, o = {}) {
       <clipPath id="ufu${n}"><rect x="-384.5" y="-400" width="900" height="800"/><circle cx="-326.5" cy="83.5" r="90"/></clipPath><clipPath id="ufk${n}"><rect x="-300" y="-900" width="600" height="${900 - 238}"/></clipPath></defs>
       <g class="kikbak" clip-path="url(#ufk${n})"><g class="kik"></g></g>
       <circle cx="${lx}" cy="${ly}" r="${lr + 6}" fill="${INNE}"/><g clip-path="url(#ufl${n})"><g class="nal"><g transform="translate(${lx} ${ly + 23}) scale(${(.21 * .78).toFixed(4)}) translate(-350 -340)">${leoSvg('nf')}</g></g>
-        <circle class="tint" cx="${lx}" cy="${ly}" r="${lr + 4}" fill="#6FA6E8" opacity="0"/>${hl(lx, ly, lr, 8)}</g>
+        <circle class="tint" cx="${lx}" cy="${ly}" r="${lr + 4}" fill="#DDF6FF" opacity="0" style="mix-blend-mode:screen"/>${hl(lx, ly, lr, 8)}</g>
       <circle cx="${sx}" cy="${sy}" r="${sr + 6}" fill="${INNE}"/><g clip-path="url(#ufs${n})"><g transform="translate(${sx} ${sy}) scale(${sr / 152}) translate(${-sx} ${-sy})"><g class="alma" transform="translate(${sx - 215} ${sy - 182}) scale(.42) translate(512 ${L[FON].FOTTER}) translate(-512 ${-L[FON].FOTTER})"></g></g>
-        <circle class="tint" cx="${sx}" cy="${sy}" r="${sr + 4}" fill="#6FA6E8" opacity="0"/>${hl(sx, sy, sr, 13)}</g>
-      <g clip-path="url(#ufu${n})">${bild(LAG + 'ubat/ubat.png', UF.w, UF.h, `x="${-UF.w / 2}" y="${-UF.h / 2}"`)}</g>
+        <circle class="tint" cx="${sx}" cy="${sy}" r="${sr + 4}" fill="#DDF6FF" opacity="0" style="mix-blend-mode:screen"/>${hl(sx, sy, sr, 13)}</g>
+      <g clip-path="url(#ufu${n})">${bild(LAG + 'ubat/ubat-tunn.png', UF.w, UF.h, `x="${-UF.w / 2}" y="${-UF.h / 2}"`)}</g>
       <g class="prop"></g><g class="lucka"></g><g class="kikfram"></g>`;
     e.q = c => g.querySelector('.' + c);
     e.alma = L[FON].figur(0, 0, 1, e.q('alma')); e.alma.removeAttribute('transform'); const sk = e.alma.querySelector('.skugga'); if (sk) sk.style.display = 'none';
     e.kik = document.createElementNS(NS, 'g'); e.kik.innerHTML = leoSvg('kn'); });
   const rot = o.rot ?? -2; tr(e, `translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)}) scale(${(k * UF.k).toFixed(4)})`);
-  e.g.querySelectorAll('.tint').forEach(c => c.setAttribute('opacity', o.under ? .18 : 0));
+  // Glaset under vattnet: ingen hinna över apan och leoparden, bara glansen (Sanna 2026-12-03: först "för mörka" med #6FA6E8 0,18, sedan "bleka" med ljust screen-sken)
+  e.g.querySelectorAll('.tint').forEach(c => c.setAttribute('opacity', o.under ? 0 : 0));
+  if (!e.kant) { e.kant = 1; window.kant?.lagg(e.g); }   // vita kanten: 7 px inbakad (ubat-tunn.png, 1 %; förut 12 px i ubat.png) + 3 px handklippt kant i kod (skillen vita-kanter, Sanna 2026-12-03 "polish white rim")
   // alpackan
   const a = o.alma || {}; L[FON].rita(e.alma, a.f || L[FON].param('glad'), { ...L[FON].POSE0, ...(a.p || {}) });   // o.alma = figuren i stora fönstret (apan)
   // nallen i lilla fönstret
@@ -225,8 +257,10 @@ const ansikte = (ogon, kinder, [mx, my, mb], r, b, glad = 0) =>
 function fisk(p, x, y, h, t, o = {}) {
   const e = nod(p, 'fisk', g => { const b = bild(LAG + 'saker/fisk.png', 803, 615);
     g.innerHTML = `<g class="sv"><g clip-path="url(#fsvans)">${b}</g></g><g clip-path="url(#fkropp)">${b}</g><g class="ans"></g>`; });
-  tr(e, `translate(${f1(x)} ${f1(y)}) rotate(${f1(Math.cos(t * 1.3) * 2.2)}) scale(${(h / 615).toFixed(4)}) translate(-400 -310)`);
-  e.g.querySelector('.sv').setAttribute('transform', `translate(572 0) skewY(${f1(Math.sin(t * 5.2) * 9)}) translate(-572 0)`);
+  // o.sx: 1 = nosen åt vänster, -1 = åt höger, däremellan vänder den (Sanna 2026-12-03: "maybe it can turn too"); o.svans: stjärtens utslag (grader)
+  const sx = o.sx ?? 1, sv = o.svans ?? 9, k = h / 615;
+  tr(e, `translate(${f1(x)} ${f1(y)}) rotate(${f1((o.rot || 0) + Math.cos(t * 1.3) * 2.2)}) scale(${(k * sx).toFixed(4)} ${k.toFixed(4)}) skewY(${f1(-Math.sin(t * 6 - .9) * sv * .18)}) translate(-400 -310)`);
+  e.g.querySelector('.sv').setAttribute('transform', `translate(572 0) skewY(${f1(Math.sin(t * 6) * sv)}) translate(-572 0)`);
   e.g.querySelector('.ans').innerHTML = ansikte([[150, 235]], [[175, 335]], [72, 330, 46], 40, blinkS(t, .6), o.glad); return e;
 }
 // Turkosa krabban (rekvisita/krabba-turkos, 954 × 754) ersätter maneten i sång v3 (Sanna 2026-12-03). Ansiktet i kod, som snäckan.
@@ -242,14 +276,18 @@ const sjostjarna = (p, t, x = 1080, y = 1000, h = 150) => { const e = nod(p, 'st
   tr(e, `translate(${x} ${y}) rotate(-9) scale(${(h / 795).toFixed(4)}) translate(-397 -400)`);
   e.g.querySelector('.ans').innerHTML = ansikte([[345, 365], [450, 365]], [[300, 425], [495, 425]], [397, 430, 60], 44, blinkS(t, 2.4)); };
 // Små gula fiskar (fisk-gul.png 839 × 651, nosen åt vänster). pts: [[x, y, skala]]; v = fart åt vänster (simmar alltid åt vänster).
-function smafisk(p, x, y, sk, t, i) {
+function smafisk(p, x, y, sk, t, i, rot = null) {
   const e = nod(p, 'gul', g => { const b = bild(LAG + 'saker/fisk-gul.png', 839, 651); g.innerHTML = `<g class="sv"><g clip-path="url(#gsvans)">${b}</g></g><g clip-path="url(#gkropp)">${b}</g><g class="ans"></g>`; });
-  tr(e, `translate(${f1(x)} ${f1(y)}) rotate(${f1(Math.cos(t * 1.5 + i * 1.3) * 2)}) scale(${(95 / 839 * sk).toFixed(4)}) translate(-418 -328)`);
-  e.g.querySelector('.sv').setAttribute('transform', `translate(590 0) skewY(${f1(Math.sin(t * 9 + i * 1.7) * 10)}) translate(-590 0)`);
+  tr(e, `translate(${f1(x)} ${f1(y)}) rotate(${f1(rot ?? Math.cos(t * 1.5 + i * 1.3) * 2)}) scale(${(95 / 839 * sk).toFixed(4)}) translate(-418 -328)`);
+  e.g.querySelector('.sv').setAttribute('transform', `translate(590 0) skewY(${f1(Math.sin(t * 6.5 + i * 1.7) * 8)}) translate(-590 0)`);
   e.g.querySelector('.ans').innerHTML = ansikte([[168, 253]], [[193, 353]], [90, 348, 46], 40, blinkS(t, i * .37));
 }
 const STIM = [[0, 0, 1], [110, -60, .9], [120, 55, .95], [230, -10, .85], [245, -100, .8], [250, 90, .85], [355, -50, .8], [365, 40, .75], [470, 0, .7]];
-const stim = (p, t, X, Y, sk = 1) => STIM.forEach(([dx, dy, s], i) => smafisk(p, X + dx * sk + Math.sin(t * .7 + i * 2.1) * 12, Y + dy * sk + Math.sin(t * 1.5 + i * 1.3) * 8, s * sk, t, i));
+// Stimmet simmar som en våg (Sanna 2026-12-03, "polish stim"): alla följer samma mjuka bana, de bakre lite senare, och lutar med kurvan.
+// Små egna skillnader i fart (fram/bak 10 px) och djup, så att det inte ser stelt ut. t i scenens tid.
+const stim = (p, t, X, Y, sk = 1) => STIM.forEach(([dx, dy, s], i) => {
+  const fas = 0.011 * dx - 1.4 * t, bana = 22 * Math.sin(fas), lut = Math.atan(22 * 0.011 * Math.cos(fas)) * 180 / Math.PI;   // lutning åt vänster: nosen följer banan
+  smafisk(p, X + dx * sk + 10 * Math.sin(t * .6 + i * 2.1), Y + (dy + bana + 5 * Math.sin(t * 1.1 + i * 1.3)) * sk, s * sk, t + i * .13, i, -lut * .8); });
 
 // ============ FIGURERNA (v2-riggarna, som 008 och prov/discot.html) ============
 const FAS = { alma: 0, elsa: 1.1, alfons: 2.0 };
@@ -294,22 +332,33 @@ function nalleUte(p, x, y, h, rot, t, o = {}) {
 }
 
 // ============ BUBBLOR, GLITTER ============
-const bubbla = (x, y, r, turkos = false, op = 1) => r < 1 ? '' : turkos
-  ? `<g opacity="${op.toFixed(3)}"><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r + Math.max(4, r * .08))}" fill="#fff"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="url(#bubbelglans)"/><path d="M${f1(x - r * .55)} ${f1(y - r * .2)}A${f1(r * .6)} ${f1(r * .6)} 0 0 1 ${f1(x - r * .1)} ${f1(y - r * .6)}" fill="none" stroke="#fff" stroke-width="${f1(r * .1)}" stroke-linecap="round"/></g>`
-  : `<g opacity="${(.85 * op).toFixed(3)}"><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#E8F6FF" fill-opacity=".18" stroke="#fff" stroke-width="${f1(Math.max(4, r / 9))}"/><circle cx="${f1(x - r / 3)}" cy="${f1(y - r / 3)}" r="${f1(r / 4)}" fill="#fff"/></g>`;
+// Bubblorna (Sanna 2026-12-03 "polish the underwater bubbles"): genomskinliga såpbubblor, inte fyllda bollar. Tunn vit kant,
+// svag ton inuti (turkos för de turkosa, ljusblå annars), en färgad ring innanför kanten, en glansbåge och en liten glansprick.
+const bubbla = (x, y, r, turkos = false, op = 1) => { if (r < 1) return ''; const X = f1(x), Y = f1(y), k = Math.max(2.5, 1.5 + r * .06);
+  return `<g opacity="${(op * (turkos ? 1 : .9)).toFixed(3)}"><circle cx="${X}" cy="${Y}" r="${f1(r)}" fill="${turkos ? '#7FE6D9' : '#DFF3FF'}" fill-opacity="${turkos ? .28 : .14}"/>`
+    + `<circle cx="${X}" cy="${Y}" r="${f1(r - k * 1.2)}" fill="none" stroke="${turkos ? '#4FD4C4' : '#BFE6FF'}" stroke-width="${f1(k * 1.4)}" opacity="${turkos ? .6 : .35}"/>`
+    + `<circle cx="${X}" cy="${Y}" r="${f1(r)}" fill="none" stroke="#fff" stroke-width="${f1(k)}" opacity=".95"/>`
+    + `<path d="M${f1(x - r * .62)} ${f1(y - r * .1)}A${f1(r * .64)} ${f1(r * .64)} 0 0 1 ${f1(x - r * .1)} ${f1(y - r * .62)}" fill="none" stroke="#fff" stroke-width="${f1(Math.max(2, r * .11))}" stroke-linecap="round" opacity=".9"/>`
+    + `<circle cx="${f1(x + r * .38)}" cy="${f1(y - r * .38)}" r="${f1(Math.max(1.5, r * .08))}" fill="#fff" opacity=".85"/></g>`; };
 // En bubbla som föds på ordet t0 vid (x, y), stiger och poppar efter liv sekunder (ett litet poff).
-function stigBubbla(S, t0, x, y, r, { liv = 1.4, upp = 260, turkos = false, sv = 0 } = {}) {
+function stigBubbla(S, t0, x, y, r, { liv = 1.4, upp = 260, turkos = false, sv = 0, fas = 0 } = {}) {
   const u = S - t0; if (u < 0 || u > liv + 0.25) return '';
   if (u > liv) { const k = (u - liv) / 0.25; return Array.from({ length: 6 }, (_, i) => { const v = i * Math.PI / 3, rr = r * (1 + .9 * k);
     return `<circle cx="${f1(x + rr * Math.cos(v) + sv)}" cy="${f1(y - upp + rr * Math.sin(v))}" r="${f1(r * .16 * (1 - k))}" fill="#fff"/>`; }).join(''); }
-  const g = pop(u / 0.22), q = u / liv; return bubbla(x + 14 * Math.sin(u * 5 + t0) + sv * q, y - upp * (q * q * .3 + q * .7), r * g, turkos);
+  const g = pop(u / 0.22), q = u / liv; return bubbla(x + 14 * Math.sin(u * (5 - fas * .25) + t0 + fas) + sv * q, y - upp * (q * q * .3 + q * .7), r * g, turkos);
 }
+// En puff: n bubblor i en lös klunga, aldrig i rad (Sanna 2026-12-03, "make sure bubbles dont move in rows"): egen plats, storlek,
+// start, fart, sidodrift och svaj per bubbla. (x, y) klungans mitt, r medelradien, o: liv, upp, sv (drift åt sidan), sprid (x-bredd i r).
+const puff = (S, t0, x, y, n, r, o = {}) => Array.from({ length: n }, (_, j) => { const h = i => hash(t0 * 31.7 + j * 7.3 + i * 1.9);
+  return stigBubbla(S, t0 + 0.25 * h(1), x + (h(2) - .5) * r * (o.sprid ?? 4), y + (h(3) - .5) * r * 2, r * (.55 + .9 * h(4)),
+    { liv: (o.liv ?? 1.6) * (.8 + .45 * h(5)), upp: (o.upp ?? 420) * (.7 + .6 * h(6)), sv: (o.sv ?? 0) + (h(7) - .5) * 90, fas: h(8) * 6.28, turkos: o.turkos }); }).join('');
 const gnista = (x, y, r, farg = '#FFE27A') => `<path d="M${f1(x)} ${f1(y - r)}Q${f1(x + r * .16)} ${f1(y - r * .16)} ${f1(x + r)} ${f1(y)}Q${f1(x + r * .16)} ${f1(y + r * .16)} ${f1(x)} ${f1(y + r)}Q${f1(x - r * .16)} ${f1(y + r * .16)} ${f1(x - r)} ${f1(y)}Q${f1(x - r * .16)} ${f1(y - r * .16)} ${f1(x)} ${f1(y - r)}Z" fill="${farg}" stroke="#fff" stroke-width="${f1(r * .14)}" paint-order="stroke"/>`;
 // Glittret i en ring runt sakens egen form (ellips rx, ry kring (x, y)), tänds på ordet t0 och tonar bort på 0,9 s.
+// Glittret är mildare (Sanna 2026-12-03, "sparkles more subtle"): högst 5 gnistor, mindre, 75 % täckning; förut 7–10 och 12–22 px.
 function glans(S, t0, x, y, rx, ry, n = 7, d = 0.9) {
-  const u = (S - t0) / d; if (u < 0 || u > 1) return '';
-  return Array.from({ length: n }, (_, i) => { const v = i * 2 * Math.PI / n + t0, k = klm((u - i * 0.04) / 0.5), sk = pop(k) * (1 - del(.6, 1, u)), r = (12 + 10 * (i % 2)) * sk * (rx > 300 ? 1.6 : 1);
-    return r > .5 ? gnista(x + rx * (1 + .08 * u) * Math.cos(v), y + ry * (1 + .08 * u) * Math.sin(v), r, i % 3 ? '#FFE27A' : '#fff') : ''; }).join('');
+  const u = (S - t0) / d; if (u < 0 || u > 1) return ''; n = Math.min(n, 5);
+  return '<g opacity=".75">' + Array.from({ length: n }, (_, i) => { const v = i * 2 * Math.PI / n + t0, k = klm((u - i * 0.04) / 0.5), sk = pop(k) * (1 - del(.6, 1, u)), r = (8 + 5 * (i % 2)) * sk * (rx > 300 ? 1.4 : 1);
+    return r > .5 ? gnista(x + rx * (1 + .08 * u) * Math.cos(v), y + ry * (1 + .08 * u) * Math.sin(v), r, i % 3 ? '#FFE27A' : '#fff') : ''; }).join('') + '</g>';
 }
 
 // "Där solen glittrar! (Glittrar!)" i alla tre refrängerna (sång v3, Sanna 2026-12-03, i stället för bubbelringen).
@@ -338,27 +387,39 @@ function solGlitter(S, [tSol, tG1, tG2, tSlut]) {
 // ============ SÅNG V2: RESAN, BUBBLORNA MED NÅGOT I, SNÄCKAN OCH SJÖHÄSTEN (storyboard-v3, 2026-12-03) ============
 // Resan över långa revet. Utsnitt B (Sanna 2026-12-03: "B close on window, but a bit higher"): z 2,4 på stora fönstret, kameran lite högre
 // så att tornet syns och korallerna glider förbi nertill. C (z 3,2, närbild apan) för reaktioner. pan följer sångtiden, så revet står rätt över klippen.
-const FART = 260, RESA_Z = 2.05, NARA_Z = 3.2, panS = S => FART * S;
-const resaLage = (S, o = {}) => ({ ...urLage(S, o), x: UR.x + 40, y: (o.y ?? UR.y + 60) + 8 * Math.sin(S * 1.3), rot: (o.rot ?? -2) + 1.2 * Math.sin(S * 1.3 + 1) });
+// Resan går i verklig tid (v4), inte i scenens v2-tid: varp-tabellernas olika lutning (0,5–1,7) gav ryck i revets fart.
+// t4(S) = v4-tiden för v2-tiden S (i ett hopp: hoppets v4-tid). FART i px per v4-sekund, 180 (förut 260 per v2-s, "åker för fort", Sanna 2026-12-03).
+let PTAB = null;
+const t4 = S => { const T = PTAB; if (!T) return S; if (S <= T[0][1]) return T[0][0] + S - T[0][1];
+  for (let i = 1; i < T.length; i++) { const [a3, a2] = T[i - 1], [b3, b2] = T[i]; if (S >= a2 && S <= b2) return b2 === a2 ? a3 : a3 + (b3 - a3) * (S - a2) / (b2 - a2); }
+  const [z3, z2] = T[T.length - 1]; return z3 + S - z2; };
+const FART = 180, RESA_Z = 2.05, NARA_Z = 3.2, panS = S => FART * t4(S);
+const resaLage = (S, o = {}) => ({ ...urLage(S, o), x: UR.x + 40, y: (o.y ?? UR.y + 60) + 8 * Math.sin(t4(S) * 1.1), rot: (o.rot ?? -2) + 1.2 * Math.sin(t4(S) * 1.1 + 1) });   // guppet i verklig tid, jämnt
 const resaKam = (u, z = RESA_Z, dy = -30) => { const [fx, fy] = fonsterMitt(u); kam(z, fx + 60 / z, fy + dy / z); };
 // Fartbubblor i bild (i #over): glider åt vänster, så att farten syns även nära. styrka 0–1.
-const fartbubblor = (S, z = RESA_Z, styrka = 1) => styrka <= 0 ? '' : `<g opacity="${f1(styrka)}">` + Array.from({ length: 12 }, (_, i) => {
-  const v = FART * z * 1.1, x = ((hash(i) * 2400 - S * v * (.7 + .5 * hash(i + 4))) % 2400 + 2400) % 2400 - 240, y = 80 + hash(i + 9) * 900 - ((S * 20 * (1 + hash(i))) % 120), r = (6 + 14 * hash(i + 2)) * Math.sqrt(z / 1.8);
-  return `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-width="3" opacity=".75"/><circle cx="${f1(x - r * .35)}" cy="${f1(y - r * .35)}" r="${f1(r * .25)}" fill="#fff" opacity=".8"/>`; }).join('') + '</g>';
+// Fartbubblorna: små bubblor som glider förbi med resan. De stiger jämnt (förut hoppade de 120 px var några sekunder när höjden
+// slog runt), tonar in nedtill och ut upptill, och vickar mjukt. Allt i verklig tid (t4), så att farten är jämn.
+const fartbubblor = (S, z = RESA_Z, styrka = 1) => { if (styrka <= 0) return ''; const t = t4(S);
+  return `<g opacity="${f1(styrka)}">` + Array.from({ length: 10 }, (_, i) => {
+    const v = FART * z * 1.1 * (.7 + .5 * hash(i + 4)), x = ((hash(i) * 2400 - t * v + 6 * Math.sin(t * 1.3 + i)) % 2400 + 2400) % 2400 - 240,
+      sp = 40 + 30 * hash(i + 6), q = ((hash(i + 9) * 1100 + t * sp) % 1100) / 1100, y = 1060 - 1120 * q, r = (6 + 12 * hash(i + 2)) * Math.sqrt(z / 1.8);
+    return bubbla(x, y, r, false, del(0, .12, q) * (1 - del(.8, 1, q))); }).join('') + '</g>'; };
 // En hel resbild: revet, ubåten, korallerna framför och fartbubblorna. o: z, djup, alma, nalle, u (ubåtens läge), mitt (html mellan ubåten och korallerna framför).
 function resa(S, o = {}) {
-  const u = o.u || resaLage(S), z = o.z ?? RESA_Z; resaKam(u, z, o.dy); revLangBak(S, panS(S), { djup: o.djup, stjarna: o.stjarna });
+  const u = o.u || resaLage(S), z = o.z ?? RESA_Z, pan = o.pan ?? panS(S); resaKam(u, z, o.dy); revLangBak(S, pan, { djup: o.djup, stjarna: o.stjarna, glest: o.glest });   // o.pan: när ubåten stannar
   const e = ubat(F(), u.x, u.y, u.k, { rot: u.rot, under: true, prop: 360 * S, surr: 1, alma: o.alma || ALMA(S, [[0, 'glad']]), nalle: o.nalle || NALLE(S) });
   if (o.mitt) ra(F(), 'resamitt', o.mitt);
-  revLangFram(S, panS(S), { djup: o.djup }); ra(O(), 'fartbubblor', fartbubblor(S, z, o.fart ?? 1)); return u;
+  revLangFram(S, pan, { djup: o.djup, glest: o.glest }); ra(O(), 'fartbubblor', fartbubblor(S, z, o.fart ?? 1)); return u;
 }
 // Bubblan med något i (storyboard-v3 "Vad finns i bubblan?"): klar bubbla med en suddig turkos skugga av saken inuti.
-// form: 'fisk' | 'manet' | 'snacka' | 'sjohast'. vick 0–1 rör skuggan. Ritas i världen. Spricker med sprickBubbla på ordet.
+// form: 'fisk' | 'manet' | 'snacka' | 'sjohast' | 'sten' | 'korall'. vick 0–1 rör skuggan. Ritas i världen. Spricker med sprickBubbla på ordet.
 const SKUGGA = {
   fisk: r => `<ellipse cx="${f1(r * .06)}" cy="0" rx="${f1(r * .42)}" ry="${f1(r * .3)}"/><path d="M${f1(r * .4)} 0 L${f1(r * .68)} ${f1(-r * .22)} L${f1(r * .68)} ${f1(r * .22)}Z"/>`,
   krabba: r => `<ellipse cx="0" cy="${f1(r * .1)}" rx="${f1(r * .42)}" ry="${f1(r * .3)}"/><circle cx="${f1(-r * .45)}" cy="${f1(-r * .3)}" r="${f1(r * .16)}"/><circle cx="${f1(r * .45)}" cy="${f1(-r * .3)}" r="${f1(r * .16)}"/>` + [-1, 1].map(sd => [.3, .42, .54].map(v => `<rect x="${f1(sd > 0 ? r * .3 : -r * .5)}" y="${f1(r * (v - .02))}" width="${f1(r * .2)}" height="${f1(r * .07)}" rx="${f1(r * .035)}"/>`).join('')).join(''),
   manet: r => `<path d="M${f1(-r * .4)} ${f1(-r * .02)} A${f1(r * .4)} ${f1(r * .4)} 0 0 1 ${f1(r * .4)} ${f1(-r * .02)}Z"/>` + [-.27, -.09, .09, .27].map(d => `<rect x="${f1(r * d - r * .05)}" y="${f1(-r * .04)}" width="${f1(r * .1)}" height="${f1(r * .5)}" rx="${f1(r * .05)}"/>`).join(''),
   snacka: r => `<path d="M0 ${f1(r * .42)} L${f1(-r * .5)} ${f1(-r * .08)} Q${f1(-r * .45)} ${f1(-r * .5)} 0 ${f1(-r * .5)} Q${f1(r * .45)} ${f1(-r * .5)} ${f1(r * .5)} ${f1(-r * .08)}Z"/>`,
+  korall: r => `<rect x="${f1(-r * .1)}" y="${f1(-r * .05)}" width="${f1(r * .2)}" height="${f1(r * .5)}" rx="${f1(r * .1)}"/>` + [[-.35, -.45, -.25], [0, -.55, 0], [.35, -.45, .25]].map(([dx, dy]) => `<path d="M0 ${f1(r * .05)} Q${f1(r * dx * .3)} ${f1(-r * .2)} ${f1(r * dx)} ${f1(r * dy)}" fill="none" stroke="#1D9A8E" stroke-width="${f1(r * .14)}" stroke-linecap="round"/>`).join(''),
+  sten: r => `<path d="M${f1(-r * .22)} ${f1(-r * .4)} H${f1(r * .22)} L${f1(r * .5)} ${f1(-r * .12)} L0 ${f1(r * .45)} L${f1(-r * .5)} ${f1(-r * .12)}Z"/>`,
   sjohast: r => `<circle cx="${f1(-r * .05)}" cy="${f1(-r * .35)}" r="${f1(r * .2)}"/><ellipse cx="${f1(-r * .3)}" cy="${f1(-r * .32)}" rx="${f1(r * .16)}" ry="${f1(r * .07)}"/><ellipse cx="${f1(r * .02)}" cy="${f1(r * .05)}" rx="${f1(r * .2)}" ry="${f1(r * .3)}"/><path d="M${f1(r * .12)} ${f1(r * .3)} Q${f1(r * .2)} ${f1(r * .62)} ${f1(-r * .1)} ${f1(r * .55)}" fill="none" stroke="#1D9A8E" stroke-width="${f1(r * .1)}" stroke-linecap="round"/>`,
 };
 const fragaBubbla = (x, y, r, form, vick = 0, op = 1) => r < 1 ? '' : `<g opacity="${f1(op)}"><g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(8 * Math.sin(vick * 9))}) scale(${f1(1 + .05 * Math.sin(vick * 13))})" fill="#1D9A8E" opacity=".55" filter="url(#mjuk)">${SKUGGA[form](r)}</g>`
@@ -380,6 +441,42 @@ function sjohast(p, x, y, h, t, o = {}) {
   tr(e, `translate(${f1(x)} ${f1(y + 14 * Math.sin(t * 2.2))}) rotate(${f1(Math.sin(t * 2.2 + .8) * 3)}) scale(${(h / 1146).toFixed(4)}) translate(-306 -573)`);
   e.g.querySelector('.ans').innerHTML = ansikte([[272, 205]], [[305, 282]], [178, 300, 44], 40, blinkS(t, 1.1), o.glad); return e;
 }
+
+// Turkosa stenen (lager/saker/sten.png, 600 × 520 ur sten.svg i dubbel storlek, en ädelsten), "En sten! Stenen är turkos" i v4 (Sanna 2026-12-03: "should be a gem";
+// förut sjöhästen). Guppar lugnt och vänds aldrig. Ögonen och leendet i kod, på den nedre delen. (x, y) mitten, h höjden.
+function sten(p, x, y, h, t, o = {}) {
+  const e = nod(p, 'sten', g => g.innerHTML = bild(LAG + 'saker/sten.png', 600, 520) + '<g class="ans"></g>');
+  tr(e, `translate(${f1(x)} ${f1(y + (o.stilla ? 0 : 12 * Math.sin(t * 2.2)))}) rotate(${f1((o.rot || 0) + (o.stilla ? 0 : Math.sin(t * 2.2 + .8) * 3))}) scale(${(h / 520).toFixed(4)}) translate(-300 -260)`);   // o.stilla: ligger på sanden
+  e.g.querySelector('.ans').innerHTML = ansikte([[250, 250], [350, 250]], [[208, 300], [392, 300]], [300, 305, 48], 26, blinkS(t, 1.1), o.glad); return e;
+}
+
+// Turkosa korallen (lager/saker/korall-turkos.png, 291 × 323: revets orange korall omfärgad till turkos), "En korall! Korallen är
+// turkos" i v4 (Sanna 2026-12-03: krabban visades på "korall"). Guppar lugnt, vänds aldrig. Ansiktet i kod på stammen. (x, y) mitten, h höjden.
+function turkorall(p, x, y, h, t, o = {}) {
+  const e = nod(p, 'turkorall', g => g.innerHTML = bild(LAG + 'saker/korall-turkos.png', 291, 323) + '<g class="ans"></g>');
+  // o.botten: står i sanden, (x, y) = foten, sy sträcker den på höjden (kryper ihop / sträcker på sig), svajar kring foten
+  if (o.botten) tr(e, `translate(${f1(x)} ${f1(y)}) rotate(${f1((o.rot || 0) + Math.sin(t * 1.7 + .5) * 2)}) scale(${(h / 323).toFixed(4)} ${(h / 323 * (o.sy ?? 1)).toFixed(4)}) translate(-146 -317)`);
+  else tr(e, `translate(${f1(x)} ${f1(y + 8 * Math.sin(t * 2))}) rotate(${f1((o.rot || 0) + Math.sin(t * 1.7 + .5) * 3)}) scale(${(h / 323).toFixed(4)}) translate(-146 -162)`);
+  e.g.querySelector('.ans').innerHTML = o.ansikte === false ? '' : ansikte([[105, 252], [133, 252]], [[94, 268], [144, 268]], [119, 268, 17], 9, blinkS(t, 0.6), o.glad); return e;   // o.ansikte false: utan ansikte (korallen i revet, Sanna 2026-12-03)
+}
+
+// ============ UPPTÄCKTEN (2026-12-03, "ubåten upptäcker sakerna") ============
+// Ubåten åker, revet saktar in vid ett gömställe och ubåten glider fram och nosar mot det; på "lyft" (ordet då saken kommer fram)
+// lyfter den nosen. o: fran (panoreringen räknas härifrån), in [a, b] revet saktar in, ut [c, d] åker igen, vid [S, x]: gömstället
+// står vid x i bild när S, narma och nos: när ubåten glider fram och nosar ner. Ger stopp (revets fart 0–1), pan, gom (x i bild) och U (ubåten).
+function upptackt({ fran, in: [a, b], ut = [1e9, 1e9 + 1], vid = [b + 1, 1330], narma = [a + .2, b + .4], nos = [a + .4, b - .2], lyft }) {
+  const stopp = S => 1 - del(a, b, S) * (1 - del(ut[0], ut[1], S));
+  const pan = S => { let s = 0; for (let x = fran; x < S; x += 0.02) s += stopp(Math.min(S, x + 0.01)) * Math.min(0.02, S - x); return panS(fran) + FART * s; };
+  const MX = pan(vid[0]) + vid[1], gom = S => MX - pan(S);
+  // glest(w): revets koraller tas bort w px runt gömstället (världens x i båda lagren), så att det syns (Sanna 2026-12-03, "less other corals around it")
+  const glest = w => ({ bak: [MX - w, MX + w], fram: [vid[1] - w + LANG_PX.fram * pan(vid[0]), vid[1] + w + LANG_PX.fram * pan(vid[0])] });
+  const U = S => { const u = resaLage(S), k = del(...narma, S) * (1 - del(...ut, S)), n = del(...nos, S) * (1 - del(lyft - .15, lyft + .4, S));
+    return { ...u, x: u.x + 60 * k, y: u.y + 35 * k - 12 * bula(S, lyft - .1, 0.6), rot: u.rot + 6 * n - 4 * bula(S, lyft - .1, 0.7) }; };
+  return { stopp, pan, gom, U, glest };
+}
+// Sandhög i kod (gömmer en sak i sanden), samma sand som revets platta. (x, y) mitten nertill.
+const sandhog = (x, y, rx, ry, farg = '#CFD9DC') => `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(rx * 1.15)}" ry="${f1(ry * 1.1)}" fill="${farg}" filter="url(#mjuk)"/><ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="${farg}"/>`
+  + Array.from({ length: 9 }, (_, i) => `<circle cx="${f1(x + (hash(i) - .5) * rx * 1.5)}" cy="${f1(y - ry * .6 * hash(i + 5))}" r="${f1(2 + 2 * hash(i + 2))}" fill="#B7C4C9" opacity=".7"/>`).join('');
 
 // ============ ÖVERGÅNGAR ============
 // Bubbelövergången (ny, storyboarden): ett band av bubblor stiger genom bilden på 1,2 s och täcker den helt kring k = 0,5,
@@ -444,19 +541,19 @@ const fonsterMitt = u => ubSak(u, [216.5, 79.5]), fonsterR = u => 117 * UF.k * u
 let BILDER = [], VANT = 0, OVER = () => '';
 const papperTextur = `<image href="/verktyg/papper-textur.png" width="1920" height="1080" preserveAspectRatio="xMidYMid slice" opacity=".08" style="mix-blend-mode:multiply"/>`;
 function kor({ bilder, fran, till, ljud = [], over = () => '' }) {
-  // Sång v3: scenens tider är v2-tid, VARP (varp.js) säger vilken v3-tid som spelas (scenens mapp = nyckeln).
+  // Sång v4 (förut v3): scenens tider är v2-tid, VARP (varp.js) säger vilken v4-tid som spelas ("3" i namnen = sångtiden) (scenens mapp = nyckeln).
   const TAB = VARP[location.pathname.split('/').slice(-2)[0]] ?? [[fran, fran], [till, till]], F3 = TAB[0][0], T3 = TAB[TAB.length - 1][0], v2 = t3 => varpTid(TAB, t3);
-  BILDER = bilder; VANT = F3; OVER = over;
+  BILDER = bilder; VANT = F3; OVER = over; PTAB = TAB;
   window.DURATION = T3 - F3; window.SANG = [F3, T3];
   window.LJUD = ljud.map(c => ({ ...c, t: varpTill3(TAB, c.t) })).filter(c => c.t != null).map(c => ({ ...c, t: c.t - F3 }));
   window.seek = s => { NU = v2(s + VANT); let i = 0; while (i + 1 < BILDER.length && NU >= BILDER[i + 1][0]) i++;
-    borja(); BILDER[i][1](NU); ra(O(), 'overlager', OVER(NU) + papperTextur); sluta(); $('brus').setAttribute('seed', Math.floor(s * 6) % 50 + 1); };
+    borja(); BILDER[i][1](NU); ra(O(), 'overlager', OVER(NU) + papperTextur); sluta(); window.kant?.uppdatera(); $('brus').setAttribute('seed', Math.floor(s * 6) % 50 + 1); };
   window.ready = (async () => {
     for (const [k, m] of [['alma', 'alpackan-alma'], ['elsa', 'elefanten-elsa'], ['alfons', 'apan-alfons']]) L[k] = await v2rigg(m);
     for (const [t0] of BILDER) { const t3 = varpTill3(TAB, t0 + 0.05); if (t3 != null) window.seek(Math.max(0, t3 - VANT)); }   // bygger varje bild en gång
     for (let s = 0; s < T3 - F3; s += 0.5) window.seek(s);
     await Promise.all([...new Set([...document.querySelectorAll('image')].map(i => i.href.baseVal))].map(h => { const i = new Image(); i.src = h; return i.decode().catch(() => console.error('bild saknas', h)); }));
     window.seek(0); return true; })();
-  if (!navigator.webdriver) window.ready.then(() => { const q = new URLSearchParams(location.search).get('t'); if (q) window.seek(+q - VANT); });   // ?t= i v3-tid
+  if (!navigator.webdriver) window.ready.then(() => { const q = new URLSearchParams(location.search).get('t'); if (q) window.seek(+q - VANT); });   // ?t= i sångtid (v4)
 }
 const ef = (S, n, vol = 1, o = {}) => ({ t: S, fil: E + n + '.m4a', vol, ...o });

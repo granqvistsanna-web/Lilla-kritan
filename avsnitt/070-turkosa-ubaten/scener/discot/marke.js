@@ -1,9 +1,11 @@
 // Dansmärket uppe till höger (storyboard-v3 bild 24–28), samma märke som Lila (008 scener/dansmarke.js), Röda och Orange: slås upp på radens
 // första ord (här: bildens klipp), visar rörelsen i takt och dras av när raden slutar. Ingen text, inga pilar. Skivan i klistermärkenas
-// ljusa guld. Symbolerna för 070: simtag (två tassar), hopp och en bubbla som växer
+// ljusa guld. Symbolerna för 070: simtag (två tassar), hopp, en bubbla som växer och klapp (två tassar som möts)
 // (huka, snurra och vicka finns kvar i markMotiv men används inte i nya sången). Använder takt/klm/ease ur scen.js.
 // storyboard-v3: ett märke per rad (bild 24–28); det sista sitter kvar in i kritsvepet efter scenen
-const DMARKE = [[86.3, 89.3, 'simma'], [89.3, 90.8, 'bubbla'], [90.8, 92.4, 'hoppa'], [92.4, 98.0, 'simma'], [98.0, 99.6, 'bubbla'], [99.6, 101.5, 'hoppa']];
+// v4: ett märke per rad, slås upp på bildens klipp eller radens första ord (sångtid)
+const DMARKE = [[104.65, 106.45, 'simma'], [106.45, 108.35, 'bubbla'], [108.35, 110.15, 'hoppa'], [110.15, 112.6, 'simma'], [112.6, 114.0, 'bubbla'], [114.0, 114.75, 'hoppa'],
+  [114.75, 116.7, 'klappa'], [116.7, 118.2, 'bubbla'], [118.2, 120.5, 'hoppa']];
 const MBRUN = '#8A5A3B', MTURK = '#33CBBC', MX = 1735, MY = 160, MR = 104, MFALL = 0.18;
 function slagUpp(q) {
   let dy = 0, rot = 0, sx = 1, sy = 1;
@@ -22,6 +24,9 @@ function markMotiv(typ, t) {
   // simtag: en tass i taget högst upp på slaget, över en våg
   if (typ === 'simma') { const c = (1 + Math.cos(Math.PI * (x - 201))) / 2;
     return `<path d="M-62 30Q-46 18 -31 30T0 30T31 30T62 30" fill="none" stroke="${MTURK}" stroke-width="7" stroke-linecap="round"/>` + [c, 1 - c].map((h, i) => mTass((i ? 1 : -1) * (30 - 8 * h), 22 - 62 * h, 20, 26, (i ? 1 : -1) * (24 - 30 * h))).join(''); }
+  // klappa: två tassar möts mitt på skivan på varje "Klappa" (KLAPP i scen.js), små streck ut där de möts
+  if (typ === 'klappa') { const m = Math.max(...KLAPP.map(c => klm(1 - Math.abs(t - c) / 0.2))), o = 1 - m * m * (3 - 2 * m), sm = KLAPP.some(c => t >= c && t < c + 0.25) ? 1 : 0;
+    return [-1, 1].map(sd => mTass(sd * (14 + 26 * o), 8, 20, 26, sd * (-14 + 22 * o))).join('') + (sm ? [-1, 1].map(sd => `<path d="M${sd * 8} -34L${sd * 16} -52M${sd * 26} -20L${sd * 44} -30" stroke="${MBRUN}" stroke-width="5" stroke-linecap="round"/>`).join('') : ''); }
   // huka: kulan trycks ner på slaget, ner mest på jämna slag ("ner")
   if (typ === 'huka') { const h = Math.exp(-4 * p) * (1 - Math.exp(-p * 30)); return mLinje + mKula(0, 42, 1 + 0.25 * h, 1 - 0.42 * h); }
   // hoppa: kulan hoppar, högst upp mellan slagen, landar på slaget

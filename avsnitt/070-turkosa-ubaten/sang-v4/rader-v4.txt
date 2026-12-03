@@ -1,0 +1,67 @@
+# Sång v4 (2026-12-03, "Turkåas i havet", Suno, 2:37.6; musiken slutar ca 2:36.0) = ../sang.m4a (original sang-v4/sang-v4.mp3). Ord för ord i sang-v4/ord.json.
+# Scenerna är byggda för v2 och spelas i v4-tid via scener/varp.js. Whisper large-v3-turbo (ord för ord, i bitar), refrängerna kontrollerade
+# mot varandra (alla fyra har samma avstånd mellan orden) och 3-2-1 mot ansatserna. Inte kontrollerat i örat. Introt (0–17 s) är osäkrast (?).
+# Texten är ny mot v3: se "Ändrat mot v3" längst ner. Avvikelser i whisper i [hakparentes].
+0:02.9? Titta, titta, en ubåt!   [krockar med Malins "En ubåt!" i ritintrot, sångtid 2,6]
+0:05.0? Titta, titta, en ubåt!
+0:07.3? Vilken färg? (0:08.7) Turkos!
+0:10.0? Vilken färg? (0:11.6) Turkos!
+0:13.0  Den kan åka under vattnet.
+0:15.1  Ner, ner, ner.
+0:16.2  Är ni redo?
+0:17.25 Tre,  0:17.85 två,  0:18.5 ett!
+0:19.06 REFRÄNG 1 Ner i havet, ner i havet,
+0:21.96 Djupt, djupt, djupt!   [whisper "Djup"]
+0:23.38 Blubb, blubb, blubb!   [whisper "Brupp"]
+0:24.66 Ner i havet, ner i havet,
+0:27.62 Ubåten är turkos, turkos!
+0:30.75 BUBBLA 1 Bubblor, bubblor, vad är där? (0:33.4) Bubblor, bubblor, vad är där?
+0:35.92 En fisk! (0:37.45) Fisken är turkos, turkos!
+0:41.11 BUBBLA 2 Bubblor, bubblor, vad är där? (0:44.5) Bubblor, bubblor, vad är där?
+0:47.04 En korall! (0:48.77) Korallen är turkos, turkos!
+0:52.38 Håll i er!
+0:53.84 Tre,  0:54.45 två,  0:55.13 ett!
+0:55.64 REFRÄNG 2 Ner i havet, ner i havet, (0:58.54) djupt, djupt, djupt! (0:59.94) Blubb, blubb, blubb!
+1:01.26 Ner i havet, ner i havet, (1:04.18) ubåten är turkos, turkos!
+1:07.08 BUBBLA 3 Bubblor, bubblor, vad är där? (1:10.0) Bubblor, bubblor, vad är där?
+1:12.4  En mussla! (1:13.8) Musslan är turkos, turkos!   [whisper "musla"]
+1:17.0  BUBBLA 4 En stor, stor bubbla, vad är där? (1:20.05) En stor, stor bubbla, vad är där?
+1:23.5  En sten! (1:25.0) Stenen är turkos, turkos!
+1:28.8  Håll i er!   [whisper "Håll igen"]
+1:30.09 Tre,  1:30.82 två,  1:31.54 ett!
+1:32.02 REFRÄNG 3 Ner i havet, ner i havet, (1:35.07) djupt, djupt, djupt! (1:36.32) Blubb, blubb, blubb!   [whisper "Blum"]
+1:37.66 Ner i havet, ner i havet, (1:40.56) ubåten är turkos, turkos!
+1:43.42 DANS Nu ska vi dansa!
+1:44.71 Simma, simma! Simma, simma!
+1:46.5  Blås en bubbla! Blås en bubbla!   [whisper "Blåsen bubbla"]
+1:48.5  Hoppa upp! Hoppa upp!
+1:50.22 En gång till!
+1:51.26 Simma, simma! Simma, simma!
+1:52.66 Blås en bubbla! Blås en bubbla!
+1:54.06 Hoppa upp!   [bara en gång här]
+1:54.66 Nu klappar vi!
+1:55.36 Klappa, klappa, klappa!
+1:56.78 Blås en bubbla! Blås en bubbla!
+1:58.24 Hoppa upp! Hoppa upp!
+1:59.5  Sista gången!
+2:00.9  Tre,  2:01.55 två,  2:02.25 ett!
+2:02.74 REFRÄNG 4 Ner i havet, ner i havet, (2:05.6) djupt, djupt, djupt! (2:07.02) Blubb, blubb, blubb!
+2:08.32 Ner i havet, ner i havet, (2:11.22) ubåten är turkos, turkos!   [andra "turkos" osäkert]
+2:14.02 SLUT Fisken! Korallen! Musslan! Stenen!
+2:17.21 Allt är turkos, turkos!   [whisper "Men allt är turkos"]
+2:19.4  Upp, upp, upp!
+2:20.91 Hej då, havet!
+2:22.42 Hej då!
+2:23.92 Blubb, blubb, blubb …   [whisper hör kanske fler "blubb" till ca 2:31, osäkert; sedan instrumentalt till ca 2:36.0, tyst till 2:37.6]
+
+# Ändrat mot v3 ("Turrkåås i havet", 2:32.8):
+# - Introt: "Titta, titta, en ubåt!" två gånger och börjar redan ca 2,9 (v3 ca 10,5), "Vilken färg? Turkos!" två gånger,
+#   ny rad "Den kan åka under vattnet. Ner, ner, ner." "Kliv in, kliv in!" är borta.
+# - Refrängen är ny: "Ner i havet, ner i havet, djupt, djupt, djupt, blubb, blubb, blubb, ner i havet, ner i havet, ubåten är turkos, turkos!"
+#   (v3: "Djupt, djupt ner i havet (Blubb, blubb!) Där solen glittrar (Glittrar!) … Turkos, turkos ubåt!"). Inget "solen glittrar" längre.
+# - Fyra refränger i stället för tre: en ny refräng 3 (1:32–1:43) mellan bubbla 4 och dansen, med "Håll i er! Tre, två, ett!" före.
+# - Bubblorna: "Bubblor, bubblor, vad är där?" ×2 (v3 "En bubbla kommer! Vad finns i bubblan?"), "En fisk! Fisken är turkos, turkos!" utan eko.
+#   Sakerna är nya: fisk, KORALL, MUSSLA, STEN (v3: fisk, krabba, snäcka, sjöhäst). Bubbla 4 är "En stor, stor bubbla" (v3: bubbla 3 stor, 4 liten).
+# - Dansen: "Simma, simma!" i stället för "Simma med armarna!", och en tredje omgång "Nu klappar vi! Klappa, klappa, klappa!".
+# - Slutet: "Fisken! Korallen! Musslan! Stenen! Allt är turkos, turkos! Upp, upp, upp! Hej då, havet! Hej då! Blubb, blubb, blubb."
+# - Tempot: ca 86 bpm (librosa 172, slag 0,35 s; 3-2-1 0,73 s isär), v3 och v2 ca 107 bpm.

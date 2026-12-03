@@ -8,6 +8,8 @@ Alpackan kör den turkosa ubåten med nallen som passagerare. De dyker ner till 
 
 ## Kroken: Blubb, blubb, blubb! Ner i havet!
 
+**Sång v4 (2026-12-03):** `sang.m4a` är nu Sannas nya Suno-tagning "Turkåas i havet" (2:37,6), ordtider i `rader.txt` och `sang-v4/ord.json`. Ny text: fyra refränger ("Ner i havet …"), bubblorna fisk, korall, mussla, sten, dansen med en klappomgång. Scenerna spelas i v4-tid via `scener/varp.js`; refräng 3 är `scener/refrang3/` (kopia av refrang2). v3 i `sang-v3/`, v2 i `sang-v2/`. Tiderna nedan är v2/v3.
+
 Sannas egen sång (2026-12-02, `sang.m4a`, ordtider i `rader.txt`). Refrängen: *Blubb, blubb, blubb! Ner i havet! Blubb, blubb, blubb! Simma med mig! Turkos, turkos, vilken härlig färg!* Före varje refräng räknar vi ner: *Håll i er! Tre, två, ett …* och ubåten dyker på "ett".
 
 **Hur vi kom hit (Sanna 2026-12-02):** ubåten provades i turkost hav och försvann (`prov/jamfor.jpg`). Orange valdes och sedan turkos igen, med blått hav i stället (`prov/jamfor-turkos.jpg`). Grisen byttes mot alpackan, nallen v2 kom med (leopardgosedjuret provades och valdes bort), och sakerna blev sådant som är turkost i naturen i stället för snäcka och hink. Sedan gjorde Sanna sången själv, och planen följer den.

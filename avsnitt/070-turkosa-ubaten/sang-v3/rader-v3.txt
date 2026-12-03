@@ -1,6 +1,6 @@
-# Sång v3 (2026-12-03, "Turrkåås i havet", Suno, 2:32.8), sang-v3.mp3. Whisper large-v3-turbo per rad, ca ±0,5 s. Inte kontrollerad i örat.
-# v2 (sang-v2/) är den som scenerna är tajmade mot. Avvikelser från texten i [hakparentes].
-0:02    Titta, en ubåt!
+# Sång v3 (2026-12-03, "Turrkåås i havet", Suno, 2:32.8) = ../sang.m4a (original sang-v3/sang-v3.mp3). Ord för ord i sang-v3/ord.json. v2 i sang-v2/ (rader-v2.txt).
+# Scenerna är byggda för v2 och spelas i v3-tid via scener/varp.js. Whisper per rad, ca ±0,5 s, inte kontrollerat i örat. Avvikelser från texten i [hakparentes].
+0:09?   Titta, en ubåt!   [whisper osäker: introt ca 9 s]
 0:11    Vilken färg har den?
 0:14    Tur-kåås! (Tur-kåås!)
 0:16    Kliv in, kliv in!
@@ -10,8 +10,8 @@
 0:25    Där solen glittrar! (Glittrar!)
 0:27    Djupt, djupt ner i havet! (Blubb, blubb!)
 0:30    Tur-kåås, tur-kåås ubåt!
-0:32    (instrumentalt?)
-0:3x    BUBBLA 1 En bubbla kommer! Vad finns i bubblan?   [whisper: start osäker, före 0:40]
+0:32    (kort paus)
+0:33    BUBBLA 1 En bubbla kommer! Vad finns i bubblan?   [whisper: start osäker, före 0:40]
 0:40.5  En fisk! (En fisk!) En fisk som är tur-kåås!
 0:45    BUBBLA 2 En bubbla till! Vad finns i bubblan?
 0:49.5  En krabba! (En krabba!) En krabba som är tur-kåås!

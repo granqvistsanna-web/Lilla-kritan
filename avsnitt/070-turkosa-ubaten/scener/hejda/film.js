@@ -3,62 +3,94 @@
 // Missödet med nallen är borta (Sanna 2026-12-03). Efter irisen svart; prenumerera-kortet och outrot i satt-ihop.sh.
 
 // Samlingens fyra märken (bild 35) står kvar i raden överst första sekunden och tonar bort. MARKEN ska stå där samlingen lämnar dem.
-const MARKEN = [[LAG + 'saker/fisk.png', 615 / 803], [KRABBA, 754 / 954], ['/assets/rekvisita/snacka-turkos/cut/snacka-turkos.png', 903 / 997], ['/assets/rekvisita/sjohast-turkos/cut/sjohast-turkos.png', 1146 / 612]];
-const RAD4 = i => [630 + 220 * i, 140];
-const marken = S => S > 131.1 ? '' : MARKEN.map(([bild, hb], i) => { const [x, y] = RAD4(i); return klistermarke(S, { x, y, d: 170, t0: 120, t1: 131.0, bild, hb, skiva: '#D8F5F0', tilt: [-5, 4, -4, 5][i], gnistor: false }); }).join('');
+const MARKEN = [[LAG + 'saker/fisk.png', 615 / 803], [LAG + 'saker/korall-turkos.png', 323 / 291], ['/assets/rekvisita/snacka-turkos/cut/snacka-turkos.png', 903 / 997], [LAG + 'saker/sten.png', 520 / 600]];
+const RAD4 = i => [960 + 250 * (i - 1.5), 540];   // samma rad som sista refrängens samling (mitt i bild, 2026-12-03)
+// Sång v4 går i ca 86 bpm (slag 0,696 s, ett slag 145,44; mätt i ljudet 2026-12-03), kit.js takt() i v2:s 107 bpm. takt4 = slaget i v4,
+// ubL = ubåtens gupp på v4-slaget (kit:s ubLage med en v2-tid som ligger på samma slagfas).
+const takt4 = S => ((varpTill3(VARP.hejda, S) ?? S + 8.6) - 145.44) / 0.696;
+const ubL = (S, sjunk = 0) => ({ ...ubLage(slag(takt4(S)), sjunk), rot: -2 + 0.8 * Math.sin(S * .8) });
+// Märkena slutar med sista refrängen (Sanna 2026-12-03: raden står nu mitt i bild, och här skulle den tona bort över ubåten).
+const marken = S => true ? '' : MARKEN.map(([bild, hb], i) => { const [x, y] = RAD4(i); return klistermarke(S, { x, y, d: 220, t0: 120, t1: 131.0, bild, hb, skiva: '#D8F5F0', tilt: [-5, 4, -4, 5][i], gnistor: false }); }).join('');
 
 // 36: helbild långa revet. "upp" 131,1: ubåten stiger med nosen upp, bubblorna börjar; bubbelväggen (131,1–132,3) täcker bilden kring 131,7
 const UPP36 = 131.1, VAGG = 131.1, BYT37 = 131.7;
+// Stigningen är lugnare (Sanna 2026-12-03: "går för fort"): 380 px på 1,3 s, förut 520 px på 1,0 s; bubbelväggen täcker resten.
 function b36(S) {
-  kam(1, 960, 540); revLangBak(S, panS(S)); const s = del(UPP36 - 0.2, UPP36 + 0.8, S), u = resaLage(S, { y: 560 - 520 * s ** 1.3, rot: -2 - 9 * del(UPP36 - 0.2, UPP36 + 0.25, S) });
+  kam(1, 960, 540); revLangBak(S, panS(S)); const s = del(UPP36 - 0.3, UPP36 + 1.0, S), u = resaLage(S, { y: 560 - 380 * s ** 1.3, rot: -2 - 9 * del(UPP36 - 0.2, UPP36 + 0.25, S) });
   const h = del(UPP36 - 0.3, UPP36, S);
   ubat(F(), u.x, u.y, u.k, { rot: u.rot, under: true, prop: 360 * S, surr: 1, alma: ALMA(S, [[0, 'glad'], [130.6, 'jatteglad']], { armar: [40 * h, 40 * h] }), nalle: NALLE(S) });
   revLangFram(S, panS(S)); ra(O(), 'fartbubblor', fartbubblor(S, 1, .6));
-  const [px, py] = ubSak(u, [0, 300]); ra(R(), 'blubb', [131.0, 131.15, 131.3, 131.45].map((t0, i) => stigBubbla(S, t0, px - 200 + 130 * i, py, 22 + 8 * (i % 2), { liv: 0.8, upp: 240 })).join(''));
+  const [px, py] = ubSak(u, [0, 300]); ra(R(), 'blubb', puff(S, 131.0, px, py, 6, 24, { liv: 0.8, upp: 240, sprid: 14 }));
 }
 
 // 37: helbild stranden. Ubåten poppar upp i ytan under väggen (132,2); "då" 132,6: alla vinkar 0,25 s isär (apan i fönstret, elefanten, alpackan);
 // "havet" 133,6: glitter på havet; blubb 134,5 · 135,0 · 136,3: en turkos bubbla stiger ur havet och poppar på varje blubb; nynnandet till ca 137,5
 const UPP37 = 132.2, DA = 132.6, HAVET = 133.6, BL37 = [134.5, 135.0, 136.3];
 function b37(S) {
-  HEL(); strandBak(S); const k = del(BYT37, UPP37, S), u = { ...ubLage(S, mix(260, 0, k) - 24 * bula(S, UPP37 - 0.05, 0.35)), rot: mix(-10, -2, k) };
+  HEL(); strandBak(S); const k = del(BYT37, UPP37, S), u = { ...ubL(S, mix(260, 0, k) - 24 * bula(S, UPP37 - 0.05, 0.35)), rot: mix(-10, -2, k) };
   const w = del(DA - 0.3, DA + 0.1, S) * (1 - del(135.6, 136.0, S)), va = w * (50 + 18 * svingV(Math.max(0, S - DA - 0.1)));   // apan vinkar med armen i fönstret
   const o = Math.max(...BL37.map(t0 => bula(S, t0 - 0.05, 0.4)));
   const e = strandUb(S, u, { alma: { f: oMun(mim(FON, S, [[0, 'jatteglad'], [134.2, 'glad']]), o), p: { armar: [0, va] } }, nalle: { ...NALLE(S), mun: .5 * o } }); vatten(S, e, u);
-  strandFig(S, { elsa: { f: mim('elsa', S, [[0, 'jatteglad'], [136, 'glad']]), p: vink(S - (DA + 0.25) + 0.5, 3.0) }, alma: { f: mim('alma', S, [[0, 'jatteglad'], [136.2, 'glad']]), p: vink(S - (DA + 0.5) + 0.5, 3.0) } });
+  strandFig(S, { elsa: { f: mim('elsa', S, [[0, 'jatteglad'], [136, 'glad']]), p: { ...gung(takt4(S), 0.25), ...vink(S - (DA + 0.25) + 0.5, 3.0) } }, alma: { f: mim('alma', S, [[0, 'jatteglad'], [136.2, 'glad']]), p: { ...gung(takt4(S) - 0.5, 0.25), ...vink(S - (DA + 0.5) + 0.5, 3.0) } } });
   strandFram(S);
-  const X = [-420, 400, 520];   // bredvid ubåten, inte framför den
-  ra(R(), 'plask', stank(S, UPP37 - 0.05, u.x, YTA, 11, 140) + glans(S, HAVET, 1150, 800, 520, 70, 10, 1.1)
-    + BL37.map((t0, i) => stigBubbla(S, t0 - 0.75, u.x + X[i], YTA + 10, [44, 38, 50][i], { liv: 0.75, upp: 260, turkos: true })).join(''));
+  const X = [400, 530, 430];   // till höger om ubåten: vänster om den gick bubblan genom alpackan
+  // Inga bubblor ur vattnet vid stranden (Sanna 2026-12-03 "no bubbles from water"; förut BL37, tre turkosa bubblor ur ytan)
+  ra(R(), 'plask', stank(S, UPP37 - 0.05, u.x, YTA, 11, 140) + glans(S, HAVET, 1300, 895, 400, 25, 10, 1.1));
 }
 
 // 38: halvnära elefanten och alpackan. Från slaget 137,97 gungar de i takt (tyngden på slaget); elefanten blåser en liten fontän av turkosa bubblor
 // ur snabeln (139,1–140,7; Sanna 2026-12-02: bubblor, inte vatten)
-const FONT = [139.1, 140.7], BLAS = Array.from({ length: 8 }, (_, i) => FONT[0] + 0.22 * i);
-const blasBubblor = (S, x, y) => BLAS.map((t0, i) => stigBubbla(S, t0, x + 10, y - 10, [24, 18, 28, 20, 26, 16, 30, 22][i], { liv: 1.3 + .1 * (i % 3), upp: 560, turkos: true, sv: 220 + 50 * (i % 3) })).join('');
-const SNABEL = [ELSA + (620 - 512) * FS, SANDG + (625 - 930) * FS];
-const gungS = (S, fas = 0) => gung(takt(S) - fas, mix(0.25, 0.7, del(137.8, 138.1, S)));
+const FONT = [139.1, 140.7];
+// Sanna 2026-12-03: "bubbles some times are too random. elephant can blow bubbles using a container and tool". Elefanten håller
+// bubbelpinnen (samma rosa pinne och turkosa flaska som i discot) i snabeln; flaskan står på sanden mellan elefanten och alpackan.
+// Bubblorna kommer ur ringen en i taget, på varje halvslag i v4 (0,348 s), olika stora, och stiger i en lugn rad rakt upp och sedan
+// åt vänster över elefantens huvud (inte över alpackans ansikte).
+const BLAS = Array.from({ length: 5 }, (_, i) => FONT[0] + 0.348 * i);
+const PINNE = 110, RING = 24, FLASKA = 150, SNABELSPETS = [620, 625], PV = 12;   // i elefantens 1024-ruta; pinnens lutning (grader, åt höger)
+const pinneSvg = `<path d="M0 0V${-PINNE + RING}" stroke="#E8689A" stroke-width="11" stroke-linecap="round"/>
+  <circle cy="${-PINNE}" r="${RING}" fill="none" stroke="#E8689A" stroke-width="10"/><path d="M${-RING * 0.55} ${-PINNE - RING * 0.45}A${RING * 0.7} ${RING * 0.7} 0 0 1 ${RING * 0.1} ${-PINNE - RING * 0.72}" fill="none" stroke="#FFC4DA" stroke-width="4" stroke-linecap="round"/>`;
+const flaskaSvg = `<path d="M-44 ${-FLASKA * 0.62}Q-48 ${FLASKA * 0.38} -30 ${FLASKA * 0.4}H30Q48 ${FLASKA * 0.38} 44 ${-FLASKA * 0.62}Q30 ${-FLASKA * 0.72} 22 ${-FLASKA * 0.8}H-22Q-30 ${-FLASKA * 0.72} -44 ${-FLASKA * 0.62}Z" fill="#DDF7F3"/>
+  <path d="M-42 ${-FLASKA * 0.25}Q0 ${-FLASKA * 0.32} 42 ${-FLASKA * 0.25}Q46 ${FLASKA * 0.36} 30 ${FLASKA * 0.38}H-30Q-46 ${FLASKA * 0.36} -42 ${-FLASKA * 0.25}Z" fill="#4FD4C4"/>
+  <rect x="-26" y="${-FLASKA * 0.8 - 16}" width="52" height="20" rx="7" fill="#E8689A"/>
+  <path d="M-30 ${-FLASKA * 0.5}Q-34 ${-FLASKA * 0.1} -28 ${FLASKA * 0.15}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="0.8"/>`;
+// Pinnen sitter i elefantens kropp (följer gunget); ger ringens mitt i världens koordinater (R-lagret).
+function pinne(e) {
+  const kr = e.g.querySelector('.kropp'); if (!kr) return null;
+  let g = kr.querySelector(':scope > .pinne');
+  if (!g) { g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'pinne'); g.innerHTML = pinneSvg;
+    g.setAttribute('transform', `translate(${SNABELSPETS[0]} ${SNABELSPETS[1]}) rotate(${PV})`); kr.append(g); window.kant?.lagg(g); }
+  const b = PV * Math.PI / 180, ring = new DOMPoint(SNABELSPETS[0] + Math.sin(b) * PINNE, SNABELSPETS[1] - Math.cos(b) * PINNE);
+  return ring.matrixTransform(R().getCTM().inverse().multiply(kr.getCTM()));
+}
+const flaska = (x, y) => { const e = nod(F(), 'flaska', g => { g.innerHTML = flaskaSvg; }); tr(e, `translate(${f1(x)} ${f1(y)}) scale(${FS}) translate(0 ${-FLASKA * 0.4})`);
+  if (!e.kant) { e.kant = 1; window.kant?.lagg(e.g); } return e; };
+// Bubblorna i en rad: växer ur ringen på 0,25 s, lossnar och stiger 520 px på 2 s, alla i samma bana (båge åt vänster).
+const STORL = [24, 34, 18, 40, 28];   // olika stora (Sanna 2026-12-03 "different size bubbles"; förut alla 26)
+const blasBubblor = (S, x, y) => BLAS.map((t0, i) => { const u = S - t0; if (u < 0 || u > 2.2) return ''; const v = Math.min(1, u / 0.25), w = Math.max(0, u - 0.25) / 1.95;
+  return bubbla(x - 200 * w * w + 8 * Math.sin(w * 5), y - 34 * v - 520 * (w * .8 + w * w * .2), STORL[i] * pop(v), true, 1 - del(1.95, 2.2, u)); }).join('');
+const gungS = (S, fas = 0) => gung(takt4(S) - fas, mix(0.25, 0.7, del(137.8, 138.1, S)));
 function b38(S) {
   kam(1.5, (ELSA + ALF) / 2, 706); strandBak(S); const f = del(138.8, 139.1, S) * (1 - del(140.7, 141.0, S));
-  djur(F(), 'elsa', ELSA, SANDG, FS, mim('elsa', S, [[0, 'glad'], [139.0, 'jatteglad'], [140.9, 'glad']]), { ...gungS(S), upp: .4 * f });
+  const el = djur(F(), 'elsa', ELSA, SANDG, FS, mim('elsa', S, [[0, 'glad'], [139.0, 'jatteglad'], [140.9, 'glad']]), { ...gungS(S), upp: .4 * f });
+  flaska(ELSA + 175, SANDG);
   djur(F(), 'alma', ALF, SANDG, FS, mim('alma', S, [[0, 'glad'], [139.3, 'jatteglad']]), { ...gungS(S, 0.5), rikt: -.3 * f });
-  const [x, y] = SNABEL; ra(R(), 'fontan', blasBubblor(S, x, y)); strandFram(S);
+  const ring = pinne(el); if (ring) ra(R(), 'fontan', blasBubblor(S, ring.x, ring.y)); strandFram(S);
 }
 
 // 39: halvnära ubåten. Guppar kort på slaget (ubLage), apan och leoparden gungar i fönstren, några turkosa bubblor stiger och poppar
-const BL39 = [slag(253), slag(255), slag(257)];
+const BL39 = [150.31, 151.0, 151.7].map(t => varpTid(VARP.hejda, t));   // på v4-slagen i bilden (förut slag(253…), v2-slag som mest låg efter bilden)
 function b39(S) {
-  kam(...glid(S, 141.8, 3.8, [1.5, UB.x, UB.y - 20], [1.7, UB.x, UB.y - 30])); strandBak(S); const u = ubLage(S), g = GUNG(takt(S) - 0.25);
-  const e = strandUb(S, u, { alma: { f: mim(FON, S, [[0, 'glad'], [143.3, 'jatteglad'], [144.6, 'glad']]), p: { ...gung(takt(S) - 0.25, 0.6), armar: [24, 24] } }, nalle: NALLE(S, { titt: [.7 * g, 0] }) });
+  kam(...glid(S, 141.8, 3.8, [1.5, UB.x, UB.y - 20], [1.7, UB.x, UB.y - 30])); strandBak(S); const u = ubL(S), g = GUNG(takt4(S) - 0.25);
+  const e = strandUb(S, u, { alma: { f: mim(FON, S, [[0, 'glad'], [143.3, 'jatteglad'], [144.6, 'glad']]), p: { ...gung(takt4(S) - 0.25, 0.6), armar: [24, 24] } }, nalle: NALLE(S, { titt: [.7 * g, 0] }) });
   vatten(S, e, u); strandFram(S);
   const X = [-480, 380, 470];   // bredvid ubåten, inte framför den
-  ra(R(), 'blubb', BL39.map((t0, i) => stigBubbla(S, t0, u.x + X[i], YTA + 10, [40, 34, 46][i], { liv: 0.9, upp: 280, turkos: true })).join(''));
+  // Inga bubblor ur vattnet (Sanna 2026-12-03 "no bubbles from water"; förut BL39, tre turkosa bubblor ur ytan bredvid ubåten)
 }
 
 // 40: helbild. Ubåten guppar vid stranden, alla gungar i takt
 function b40(S) {
-  HEL(); strandBak(S); const u = ubLage(S);
-  const e = strandUb(S, u, { alma: { f: mim(FON, S, [[0, 'glad']]), p: { ...gungS(S, 0.25), armar: [20, 20] } }, nalle: NALLE(S, { titt: [.7 * GUNG(takt(S) - 0.25), 0] }) }); vatten(S, e, u);
+  HEL(); strandBak(S); const u = ubL(S);
+  const e = strandUb(S, u, { alma: { f: mim(FON, S, [[0, 'glad']]), p: { ...gungS(S, 0.25), armar: [20, 20] } }, nalle: NALLE(S, { titt: [.7 * GUNG(takt4(S) - 0.25), 0] }) }); vatten(S, e, u);
   strandFig(S, { elsa: { f: mim('elsa', S, [[0, 'glad']]), p: gungS(S) }, alma: { f: mim('alma', S, [[0, 'glad']]), p: gungS(S, 0.5) } }); strandFram(S);
 }
 
@@ -66,7 +98,7 @@ function b40(S) {
 // stänger 152,6–153,4 när ljudet tystnar (stängd 153,4), stjärnglimt när den stänger; sedan svart till 154,56
 const IRIS = [150.87, 152.2, 152.6, 153.4];
 function b41(S) {
-  const u = ubLage(S); narStor(u, 2.15); strandBak(S);
+  const u = ubL(S); narStor(u, 2.15); strandBak(S);
   const e = strandUb(S, u, { alma: { f: mim(FON, S, [[0, 'glad'], [151.9, 'jatteglad']]), p: { luta: 3 * Math.sin((S - 149.5) * 1.4) * (1 - del(152, 153, S)) } }, nalle: NALLE(S) }); vatten(S, e, u); strandFram(S);
   const [fx, fy] = skarm(...fonsterMitt(u)), r = S < IRIS[2] ? mix(1300, 330, del(IRIS[0], IRIS[1], S)) : mix(330, 0, del(IRIS[2], IRIS[3], S));
   if (S > IRIS[0]) iris(fx, fy - 10, Math.max(1, r));
@@ -78,4 +110,4 @@ kor({ fran: 129.9, till: 154.56, over: S => marken(S) + bubbelvagg((S - VAGG) / 
   bilder: [[129.9, b36], [BYT37, b37], [137.8, b38], [141.8, b39], [145.6, b40], [149.5, b41]],
   ljud: [ef(UPP36 - 0.1, 'blubb/blubb-1', 0.5, { langd: 1.4 }), ef(VAGG, 'swoosh/swoosh-2', 0.3),
     ef(BYT37, 'vagor/vagor-1', 2.0, { langd: 154.56 - BYT37, loop: true, fadeIn: 0.3, fade: 1.5 }), ef(UPP37 - 0.05, 'plopp/plopp-1', 0.8), ef(UPP37, 'plask/plask-3', 0.45), ef(HAVET, 'tindra/tindra-3', 0.45),
-    ef(138.9, 'elefant-trut/elefant-trut-1', 0.4), ...BLAS.filter((_, i) => i % 2 === 0).map(t0 => ef(t0 + 0.05, 'blubb/blubb-1', 0.35, { langd: 0.6, fade: 0.2 })), ef(152.7, 'glimt/glimt-1', 0.5)] });
+    ef(138.9, 'elefant-trut/elefant-trut-1', 0.4), ...BLAS.map((t0, i) => ef(t0 + 0.2, 'plupp/plupp-' + [1, 2, 3, 4, 2][i], 0.3)), ef(152.7, 'glimt/glimt-1', 0.5)] });

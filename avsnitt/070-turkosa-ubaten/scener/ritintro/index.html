@@ -6,7 +6,7 @@
 <script src="/verktyg/kritan-ritar.js"></script>
 <script>
 // Övergången från sångintrot är kritovergang (a-33cbbc i satt-ihop), den täcker scenens första 1,2 s: kritan och "Titta!" kommer efter.
-// Malin: "Titta!" 1,4 · "En ubåt!" på svaret (sångtid 2,55, slaget)
+// Malin: "Titta!" 1,4. "En ubåt!" borttagen 2026-12-03: sång v4 sjunger "Titta, titta, en ubåt!" från ca sångtid 2,9 (scentid 7,4).
 const T = { in: [1.25, 1.6], rit: [1.65, 6.4], vanta: [6.4, 7.0], ut: [7.55, 8.35] }, SVAR = 7.05, SLUT = 8.6, SANG_START = 4.5;
 window.DURATION = SLUT;
 // Ubåten på papperet: ubat.png (949×743), bildens mitt i (960, 560). Strandscenen öppnar papperet runt samma läge.
@@ -20,6 +20,7 @@ const DETALJ = ['M550 118 L550 58 Q552 30 582 30 L616 30 L616 62 L590 64 L588 11
 const hl = (cx, cy, r, b) => `<path d="M${cx - r * .62} ${cy - r * .3} Q${cx - r * .4} ${cy - r * .7} ${cx} ${cy - r * .8}" fill="none" stroke="#fff" stroke-width="${b}" stroke-linecap="round" opacity=".7"/>`;
 const FONSTER = [[331, 455, 60, 8], [691, 451, 117, 13]].map(([x, y, r, b]) => `<circle cx="${x}" cy="${y}" r="${r + 6}" fill="#B5EAE2"/>${hl(x, y, r, b)}`).join('');
 const ROST = '/assets/ljud/roster/', E = 'assets/ljud/effekter/';
+const PAPPER = `<image href="/verktyg/papper-textur.png" width="1920" height="1080" preserveAspectRatio="xMidYMid slice" opacity=".08" style="mix-blend-mode:multiply"/>`;
 const $ = id => document.getElementById(id), kl = k => Math.max(0, Math.min(1, k)), lerp = (a, b, k) => a + (b - a) * k, sm = k => (k = kl(k), k * k * (3 - 2 * k)), del = (a, b, t) => sm((t - a) / (b - a));
 const bump = (a, b, t) => t <= a || t >= b ? 0 : Math.sin(Math.PI * (t - a) / (b - a));
 const slump = x => { const v = Math.sin(x * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -45,10 +46,11 @@ window.ready = (async () => {
     if (kr && t > T.rit[0] && t < T.rit[1]) h += Array.from({ length: 8 }, (_, j) => { const b = Math.floor(t * 14) - j, age = t - b / 14, r = slump(b * 7.13), q = slump(b * 3.31 + 1.7), op = Math.max(0, 0.75 - age * 1.4), p = PKT(bana(Math.max(T.rit[0], b / 14)).spets);
       return b / 14 < T.rit[0] || op <= 0 ? '' : `<circle cx="${(p[0] + (r - 0.5) * 30).toFixed(1)}" cy="${(p[1] + 6 + age * 60 + q * 8).toFixed(1)}" r="${(2 + 3 * q).toFixed(1)}" fill="${FARG}" opacity="${op.toFixed(2)}"/>`; }).join('');
     if (kr) h += `<g filter="url(#kritskugga)">${kritaBild(kr.x, kr.y, kr)}</g>`;
-    $('ram').innerHTML = h;
+    // samma papperskorn som strandscenen lägger över allt (kit.js papperTextur), så att papperet inte byter ton vid klippet
+    $('ram').innerHTML = h + PAPPER;
   };
   // Malin: filer som inte är inspelade än hoppas över (rost-ritintro.txt; fråga Sanna innan nya ElevenLabs-repliker)
-  const rost = []; for (const [n, t] of [['titta-4', 1.4], ['en-ubat-1', SVAR + 0.05]]) if ((await fetch(`${ROST}${n}.m4a`, { method: 'HEAD' })).ok) rost.push({ fil: `${ROST.slice(1)}${n}.m4a`, t, vol: 2.5 });
+  const rost = []; for (const [n, t] of [['titta-4', 1.4]]) if ((await fetch(`${ROST}${n}.m4a`, { method: 'HEAD' })).ok) rost.push({ fil: `${ROST.slice(1)}${n}.m4a`, t, vol: 2.5 });
   // havet under: vågsus in över 1,2 s, några bubblor medan kritan ritar och på guppet
   window.LJUD = [{ t: 0, fil: E + 'vagor/vagor-1.m4a', vol: 0.8, langd: SLUT, fade: 0.1, fadeIn: 1.2, loop: true },
     { t: T.rit[0], fil: E + 'krita-ritar/krita-ritar-1.m4a', vol: 0.6, langd: 2.4, fade: 0.5 }, { t: T.rit[0] + 1.9, fil: E + 'krita-ritar/krita-ritar-2.m4a', vol: 0.6, langd: T.rit[1] - T.rit[0] - 1.9, fadeIn: 0.5, fade: 0.4 },

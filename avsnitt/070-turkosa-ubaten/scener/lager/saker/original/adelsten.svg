@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" width="600" height="520">
+<!-- Turkosa stenen (ädelsten, briljantslipad) i 070, "En sten! Stenen är turkos" (Sanna 2026-12-03, "make diamond look more like gem").
+     Fasetter med ljus uppe till vänster, gördel, glans och små blänk. Ansiktet läggs på i kit.js sten(). sten.png = denna i dubbel storlek.
+     Genererad av ett litet skript (fasetternas punkter T, G, P); ändra hellre i skriptet än för hand. -->
+<defs><filter id="hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+<filter id="korn"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.2 1.25"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<linearGradient id="sken" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="inre" cx=".45" cy=".55" r=".5"><stop offset="0" stop-color="#E9FFFC" stop-opacity=".45"/><stop offset="1" stop-color="#E9FFFC" stop-opacity="0"/></radialGradient>
+<clipPath id="form"><path d="M190 60 L410 60 L560 200 L554 214 L300 495 L46 214 L40 200 Z"/></clipPath></defs>
+<g filter="url(#hand)">
+<path d="M190 60 L410 60 L560 200 L554 214 L300 495 L46 214 L40 200 Z" fill="#fff" stroke="#fff" stroke-width="30" stroke-linejoin="round"/>
+<g clip-path="url(#form)">
+<path d="M190 60 L40 200 L170 200 Z" fill="#8FE9DC"/>
+<path d="M190 60 L170 200 L300 60 Z" fill="#C4F7EF"/>
+<path d="M300 60 L170 200 L300 200 Z" fill="#4FD1C1"/>
+<path d="M300 60 L300 200 L430 200 Z" fill="#22AE9F"/>
+<path d="M300 60 L410 60 L430 200 Z" fill="#6EDCCD"/>
+<path d="M410 60 L430 200 L560 200 Z" fill="#14857A"/>
+<path d="M46 214 L170 214 L300 495 Z" fill="#3CC6B6"/>
+<path d="M170 214 L300 214 L300 495 Z" fill="#72DDCF"/>
+<path d="M300 214 L430 214 L300 495 Z" fill="#1C9E90"/>
+<path d="M430 214 L554 214 L300 495 Z" fill="#0F756B"/>
+<path d="M40 200 H560 L554 214 H46 Z" fill="#E6FFFB" opacity=".9"/>
+<g fill="none" stroke="#F2FFFD" stroke-width="3" stroke-linejoin="round" opacity=".5"><path d="M190 60 L40 200 L170 200 Z" data-f="#8FE9DC"/><path d="M190 60 L170 200 L300 60 Z" data-f="#C4F7EF"/><path d="M300 60 L170 200 L300 200 Z" data-f="#4FD1C1"/><path d="M300 60 L300 200 L430 200 Z" data-f="#22AE9F"/><path d="M300 60 L410 60 L430 200 Z" data-f="#6EDCCD"/><path d="M410 60 L430 200 L560 200 Z" data-f="#14857A"/><path d="M46 214 L170 214 L300 495 Z" data-f="#3CC6B6"/><path d="M170 214 L300 214 L300 495 Z" data-f="#72DDCF"/><path d="M300 214 L430 214 L300 495 Z" data-f="#1C9E90"/><path d="M430 214 L554 214 L300 495 Z" data-f="#0F756B"/></g>
+<path d="M190 60 L410 60 L560 200 L40 200 Z" fill="url(#sken)"/>
+<rect width="600" height="520" filter="url(#korn)" opacity=".08"/>
+</g>
+<path d="M190 60 L410 60 L560 200 L554 214 L300 495 L46 214 L40 200 Z" fill="none" stroke="#0F6E64" stroke-width="5" stroke-linejoin="round" opacity=".5"/>
+<path d="M206 74 L262 74 L214 150 Z" fill="#fff" opacity=".75"/>
+<path d="M470 72 l8 -24 l8 24 l24 8 l-24 8 l-8 24 l-8 -24 l-24 -8 Z" fill="#fff"/>
+<path d="M120 300 l5 -14 l5 14 l14 5 l-14 5 l-5 14 l-5 -14 l-14 -5 Z" fill="#fff" opacity=".9"/>
+</g>
+</svg>
