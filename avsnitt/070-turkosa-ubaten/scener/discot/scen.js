@@ -38,7 +38,7 @@ const KLTID = [[114.8, 0], [KLAPP[0], 1], [KLAPP[1], 1.5], [KLAPP[2], 2], [KLAPP
 const klappT = S => { if (S <= KLTID[0][0] || S >= KLTID[4][0]) return -1;
   const i = KLTID.findLastIndex(q => q[0] <= S), [a, A] = KLTID[i], [b, B] = KLTID[i + 1]; return mix(A, B, (S - a) / (b - a)); };
 const PLOPP = 'assets/ljud/effekter/plopp/plopp-1.m4a';
-window.LJUD = [{ fil: PLOPP, t: slag(POPP1) - F3, vol: 0.6, langd: 0.6 },
+window.LJUD = [{ fil: PLOPP, t: slag(POPP1) - F3, vol: 0.6, langd: 0.6 }, { fil: 'assets/ljud/effekter/pop/pop-1.m4a', t: slag(17.65) - F3, vol: 0.4, langd: 0.6 },
   ...[POPP2, POPP3].flatMap(p => [0, 0.07, 0.14].map(d => ({ fil: PLOPP, t: slag(p) - F3 + d, vol: 0.5, langd: 0.6 })))];
 
 // ---------- figurerna ----------
@@ -149,7 +149,7 @@ const munPunkt = (n, d, X, Y, s) => { const [mx, my] = FIG[n].mun, FT = L[n].FOT
 // tassarna ligger på flaskan och pinnen, och får figurens vita kant.
 // Vem som håller sakerna (sångtid) och hur högt pinnen är lyft (0 i flaskan, 1 vid munnen), i slag.
 // Bara elefanten blåser (Sanna 2026-12-03 "make only elephant blow bubbles"); alpackan och apan dansar och tittar upp på bubblorna.
-const SAKER = { alma: [], elsa: [[106.45, 108.35], [112.6, 114.75], [116.7, 999]], alfons: [] };   // inte i klappen: händerna fria
+const SAKER = { alma: [], elsa: [[0, 999]], alfons: [] };   // elefanten håller bubblorna hela tiden och klappar inte (Sanna 2026-12-03 15:57: "elephant always have bubbles in hand"); förut släppte den dem i klappen   // inte i klappen: händerna fria
 const harSaker = (n, S) => SAKER[n].some(([a, b]) => S >= a && S < b);
 const lyftPinne = (n, x) => blasK(x);   // upp till munnen på "Blås", ner i flaskan igen före hoppet (BLAS)
 // handens mitt i armbilderna framför kroppen (arm-*-fram, 1024-rutan), mätt ur bilderna
@@ -201,7 +201,7 @@ function saker(n, S) {
 // blinkar, öppnar munnen på "dansa". Bara i helbilderna. (Elementens id heter fortfarande nalle*.)
 function nallen(S, syns) {
   $('nalle').style.display = syns ? '' : 'none'; if (!syns) return;
-  const x = takt(S), s = GUNG(x - 0.15), k = 225 / 867, b = ((S + 0.7) % 3.3) > 3.16 ? 1 : 0, mun = 0.5 * bula(x, 2.1, 0.8);
+  const x = takt(S), s = GUNG(x - 0.15), k = 225 / 867, b = ((S + 0.7) % 3.3) > 3.16 || (x > NOS_B[1] && x < NOS_B[1] + 0.9) ? 1 : 0, mun = 0.5 * bula(x, 2.1, 0.8);   // blinkar och ler när bubblan poppar på nosen
   $('nalleT').setAttribute('transform', `translate(92 1010) rotate(${(4 * s).toFixed(2)}) translate(0 ${(-6 * (1 + Math.cos(2 * Math.PI * x)) / 2).toFixed(1)}) scale(${k}) translate(-338 -862)`);
   $('nalleAns').innerHTML = nalleAnsikte(b, mun);
 }
@@ -297,6 +297,18 @@ function tre(S, punkter, [G, LOSS, POPP]) {
     return s; }).join('');
 }
 
+// Drama 2 #13: i omgång 2 svävar en av elefantens bubblor i en båge över elefantens huvud och ner till gosedjursleoparden i hörnet
+// och poppar på nosen; leoparden blinkar till och ler. Slag: lossnar NOS_B[0], poppar NOS_B[1]. NOSEN = nosen i bild (nalleT: 92, 1010, skala 225/867).
+const NOS_B = [15.45, 17.65], NOSEN = [92 + (350 - 338) * 225 / 867, 1010 + (340 - 862) * 225 / 867];
+// Banan: upp ur ringen, över elefantens huvud, vänster förbi örat och rakt ner till nosen (kubisk båge; går aldrig över ansiktet).
+function nosBubbla(S, start) {
+  const x = takt(S); if (x < NOS_B[0] || x > NOS_B[1] + 1.4 || !start) return '';
+  if (x >= NOS_B[1]) return gnistor(NOSEN[0] + 10, NOSEN[1] - 40, 60, (x - NOS_B[1]) / 1.4);   // gnistorna runt huvudet (leoparden ritas framför bubblorna)
+  const q = ease((x - NOS_B[0]) / (NOS_B[1] - NOS_B[0])), P = [start, [start[0] - 60, 150], [0, 260], [NOSEN[0] + 6, NOSEN[1] - 32]];
+  const b = k => (1 - q) ** 3 * P[0][k] + 3 * (1 - q) ** 2 * q * P[1][k] + 3 * (1 - q) * q * q * P[2][k] + q ** 3 * P[3][k];
+  return bubbla(b(0) + 10 * Math.sin(x * 3) * (1 - q), b(1), 30 * ease((x - NOS_B[0]) / 0.3), 1, 40 * S);
+}
+const NOSANKARE = {};
 // ---------- bilden ----------
 function scen(S) {
   const [, z, cx, cy, solo] = kamera(S);
@@ -315,7 +327,8 @@ function scen(S) {
     sk += `<ellipse cx="${(X + (d.p.x || 0) * d.s).toFixed(1)}" cy="${d.y + 4}" rx="${(190 * (1 + 0.0012 * (d.p.lyft || 0))).toFixed(1)}" ry="17" fill="${MORK}" opacity="0.22"/>`; });
   $('skugga').innerHTML = sk;
   vis.forEach(n => { const [d, X] = dd[n]; ritaFigur(n, d, X, d.y, d.s); mun[n] = saker(n, S) || munPunkt(n, d, X, d.y, d.s); });
-  let o = stora(S, mun.elsa);
+  if (!solo && x >= NOS_B[0] && !NOSANKARE.p && mun.elsa) NOSANKARE.p = mun.elsa.slice();   // ringens läge när bubblan lossnar
+  let o = stora(S, mun.elsa) + (!solo ? nosBubbla(S, x >= NOS_B[0] ? (NOSANKARE.p || mun.elsa) : null) : '');
   if (!solo && om) o += tre(S, [x >= om[1] ? ank.elsa : mun.elsa], om);
   $('bubblor').innerHTML = o;
   nallen(S, !solo);   // nallen sitter längst fram vid kanten; syns hela även i bild 28

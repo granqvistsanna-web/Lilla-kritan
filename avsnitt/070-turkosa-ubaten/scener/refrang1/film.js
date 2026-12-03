@@ -52,17 +52,19 @@ const u8 = S => { const u = resaLage(S); return { ...u, y: u.y + 25 * steg(S, NE
 function b08b(S) {
   resa(S, { u: u8(S), alma: ALMA(S, [[0, 'jatteglad'], [26.0, 'glad'], [26.7, 'jatteglad']]), nalle: NALLE(S) });
 }
-// 09: helbild med långsam inzoomning. "ubåten" 27,62: stimmet kommer in från höger som en lös grupp och simmar fram över ubåten;
-// första "turkos" 28,88: gruppen är runt tornet, glitter runt ubåten; andra "turkos" 29,64: glitter igen, apan tittar upp på fiskarna.
-// (Förut simmade fiskarna ihop till en båge, Sanna 2026-12-03: "som en grupp och inte som en linje eller formation".)
-const sx9 = S => 806 + 200 * (S - UBAT);
+// 09: helbild, kameran glider in till bubbla 1:s första utsnitt (z 1,15 kring (1010, 560)), så att klippet till bubblor1 möts (Sanna 2026-12-03,
+// "scenes seem disconnected"). Ubåten står still i bild som i resten av revet (revet glider förbi). "ubåten" 27,62: stimmet kommer ikapp bakifrån
+// (från vänster, nosen åt höger som ubåten) och lägger sig framför och ovanför den, där det simmar med (foljStim) in i bubblor1.
+// Första "turkos" 28,88: glitter runt ubåten; andra "turkos" 29,64: glitter igen, apan tittar upp på fiskarna.
+// Hjärnkorallen (bubblor1:s gömställe) glider in från höger redan här: samma upptackt() som bubblor1, så att den står på samma ställe i klippet.
+const GOM0 = upptackt({ fran: 30.4, in: [31.2, 33.0], ut: [40.3, 41.0], vid: [34, 1330], narma: [31.4, 33.4], nos: [31.6, 32.8], lyft: 36.1 }).gom(30.4);
 function b09(S) {
-  const u0 = resaLage(S), u = { ...u0, x: sx9(S), y: mix(u0.y + 90, u0.y + 20, del(B9, 30.4, S)) }, zk = del(B9, 30.4, S);
-  kam(mix(1, 1.2, zk), mix(960, u.x + 120, zk), mix(540, u.y - 20, zk)); revLangBak(S, panS(S));
-  const g = del(B9, TURK[0], S), gx = mix(u.x + 1150, u.x + 60, g) - 60 * Math.max(0, S - TURK[0]), gy = mix(u.y - 330, u.y - 230, g) + 10 * Math.sin(S * 1.4);
-  stim(F(), S, gx, gy, 1.1);
+  const u0 = resaLage(S), zk = del(B9, 30.4, S), u = { ...u0, y: mix(u0.y + 90, u0.y, zk) };
+  kam(mix(1, 1.15, zk), mix(960, 1010, zk), mix(540, 560, zk)); revLangBak(S, panS(S));
+  foljStim(S, u, -950 * (1 - ease(del(B9 - 0.2, TURK[1] + 0.5, S))), 60 * (1 - ease(del(B9, TURK[1], S))));   // lugnare in (Sanna 3/12 15:57: "slower fishes"): kortare väg på 2,5 s
   ubat(F(), u.x, u.y, u.k, { rot: u.rot, under: true, prop: 360 * S, surr: 1,
-    alma: ALMA(S, [[0, 'glad'], [TURK[0] - 0.1, 'jatteglad'], [TURK[1] - 0.15, { ...L[FON].param('jatteglad'), titt: [4, -8] }]], { rikt: .2 }), nalle: NALLE(S, { titt: [.3, -.6] }) });
+    alma: ALMA(S, [[0, 'glad'], [TURK[0] - 0.1, 'jatteglad'], [TURK[1] - 0.15, { ...L[FON].param('jatteglad'), titt: [8, -10] }]], { rikt: .2 }), nalle: NALLE(S, { titt: [.5, -.6] }) });
+  korall(F(), S, 'hjarnkorall', GOM0 + panS(30.4) - panS(S), 1000, 1.0, 9, false, 0);
   revLangFram(S, panS(S)); ra(R(), 'glitter', TURK.map(t0 => glans(S, t0, u.x + 10, u.y, 340, 250, 10, 1.1)).join(''));
 }
 kor({ fran: 18.85, till: 30.4,
