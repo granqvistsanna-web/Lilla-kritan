@@ -16297,9 +16297,10 @@
   "sec": 72,
   "tags": [],
   "note": "cat cat go inside rocket and fly away no transition needed",
-  "fixed": false,
+  "fixed": true,
   "at": 1796305045468,
-  "render": "2026-12-03 14:20"
+  "render": "2026-12-03 14:20",
+  "fixedAt": 1796306139568
  },
  "1f8ggfntoymx7lnko3": {
   "ep": "071",
