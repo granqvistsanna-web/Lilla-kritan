@@ -16286,9 +16286,10 @@
   "sec": 50,
   "tags": [],
   "note": "have cat exit with spade in hand",
-  "fixed": false,
+  "fixed": true,
   "at": 1796304998903,
-  "render": "2026-12-03 14:20"
+  "render": "2026-12-03 14:20",
+  "fixedAt": 1796306136864
  },
  "1fde9z06qjmx7ln7q4": {
   "ep": "071",
