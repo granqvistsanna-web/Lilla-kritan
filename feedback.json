@@ -16874,9 +16874,10 @@
   "sec": 29,
   "tags": [],
   "note": "add some shine effect to rocket",
-  "fixed": false,
+  "fixed": true,
   "at": 1796330504723,
-  "render": "2026-12-03 21:28 (feedback 17:25: månen på upp-upp-upp, kortare övergång, två månskutt, mindre halsband, putsade rymdvarelser, klappen i takt, mjukare dans, ugglans vinge, glädjehopp)"
+  "render": "2026-12-03 21:28 (feedback 17:25: månen på upp-upp-upp, kortare övergång, två månskutt, mindre halsband, putsade rymdvarelser, klappen i takt, mjukare dans, ugglans vinge, glädjehopp)",
+  "fixedAt": 1796334637343
  },
  "9ocrkqxydlmx80t71t": {
   "ep": "071",
@@ -16884,9 +16885,10 @@
   "sec": 139,
   "tags": [],
   "note": "shine effect to planet",
-  "fixed": false,
+  "fixed": true,
   "at": 1796330518769,
-  "render": "2026-12-03 21:28 (feedback 17:25: månen på upp-upp-upp, kortare övergång, två månskutt, mindre halsband, putsade rymdvarelser, klappen i takt, mjukare dans, ugglans vinge, glädjehopp)"
+  "render": "2026-12-03 21:28 (feedback 17:25: månen på upp-upp-upp, kortare övergång, två månskutt, mindre halsband, putsade rymdvarelser, klappen i takt, mjukare dans, ugglans vinge, glädjehopp)",
+  "fixedAt": 1796334637343
  },
  "d89wrc8z49mx80tkmt": {
   "ep": "071",
@@ -16894,8 +16896,9 @@
   "sec": 63,
   "tags": [],
   "note": "clea up white rims and add shine effect",
-  "fixed": false,
+  "fixed": true,
   "at": 1796330536373,
-  "render": "2026-12-03 21:28 (feedback 17:25: månen på upp-upp-upp, kortare övergång, två månskutt, mindre halsband, putsade rymdvarelser, klappen i takt, mjukare dans, ugglans vinge, glädjehopp)"
+  "render": "2026-12-03 21:28 (feedback 17:25: månen på upp-upp-upp, kortare övergång, två månskutt, mindre halsband, putsade rymdvarelser, klappen i takt, mjukare dans, ugglans vinge, glädjehopp)",
+  "fixedAt": 1796334637343
  }
 }
