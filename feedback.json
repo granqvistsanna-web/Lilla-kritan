@@ -16462,9 +16462,10 @@
   "sec": 44,
   "tags": [],
   "note": "yellow korall stone snap in view should be there from start",
-  "fixed": false,
+  "fixed": true,
   "at": 1796310990646,
-  "render": "2026-12-03 15:57"
+  "render": "2026-12-03 15:57",
+  "fixedAt": 1796311942589
  },
  "4stx938xy3mx7p6w66": {
   "ep": "070",
@@ -16472,9 +16473,10 @@
   "sec": 41,
   "tags": [],
   "note": "a bit better animation and slower fishes",
-  "fixed": false,
+  "fixed": true,
   "at": 1796311002462,
-  "render": "2026-12-03 15:57"
+  "render": "2026-12-03 15:57",
+  "fixedAt": 1796311942589
  },
  "lb0hzk01x9mx7p7c2f": {
   "ep": "070",
@@ -16482,9 +16484,10 @@
   "sec": -1,
   "tags": [],
   "note": "turkos color counting stickers",
-  "fixed": false,
+  "fixed": true,
   "at": 1796311023063,
-  "render": "2026-12-03 15:57"
+  "render": "2026-12-03 15:57",
+  "fixedAt": 1796311942589
  },
  "lv6ywfcrtkmx7p7v5o": {
   "ep": "070",
@@ -16492,9 +16495,10 @@
   "sec": 47,
   "tags": [],
   "note": "remove the star from this scene",
-  "fixed": false,
+  "fixed": true,
   "at": 1796311047804,
-  "render": "2026-12-03 15:57"
+  "render": "2026-12-03 15:57",
+  "fixedAt": 1796311942589
  },
  "4j58jwqdkwmx7p8n1e": {
   "ep": "070",
@@ -16502,9 +16506,10 @@
   "sec": 65,
   "tags": [],
   "note": "more turkosa  koraller growing",
-  "fixed": false,
+  "fixed": true,
   "at": 1796311083938,
-  "render": "2026-12-03 15:57"
+  "render": "2026-12-03 15:57",
+  "fixedAt": 1796311942589
  },
  "kwwmfus7tfmx7p93bi": {
   "ep": "070",
@@ -16512,9 +16517,10 @@
   "sec": 73,
   "tags": [],
   "note": "better flow of ubåt",
-  "fixed": false,
+  "fixed": true,
   "at": 1796311105038,
-  "render": "2026-12-03 15:57"
+  "render": "2026-12-03 15:57",
+  "fixedAt": 1796311942589
  },
  "u9u6d0r48imx7p9g2r": {
   "ep": "070",
@@ -16522,9 +16528,10 @@
   "sec": 74,
   "tags": [],
   "note": "remove the pink rim",
-  "fixed": false,
+  "fixed": true,
   "at": 1796311121571,
-  "render": "2026-12-03 15:57"
+  "render": "2026-12-03 15:57",
+  "fixedAt": 1796311942589
  },
  "q331y1eb04mx7pa2jk": {
   "ep": "070",
@@ -16542,9 +16549,10 @@
   "sec": 89,
   "tags": [],
   "note": "more close up",
-  "fixed": false,
+  "fixed": true,
   "at": 1796311171321,
-  "render": "2026-12-03 15:57"
+  "render": "2026-12-03 15:57",
+  "fixedAt": 1796311942589
  },
  "l5wdut5aeqmx7pbcmv": {
   "ep": "070",
@@ -16552,9 +16560,10 @@
   "sec": 122,
   "tags": [],
   "note": "a bit lighter disco",
-  "fixed": false,
+  "fixed": true,
   "at": 1796311210423,
-  "render": "2026-12-03 15:57"
+  "render": "2026-12-03 15:57",
+  "fixedAt": 1796311942589
  },
  "oqyjzzb0u8mx7pcabs": {
   "ep": "070",
@@ -16562,9 +16571,10 @@
   "sec": 128,
   "tags": [],
   "note": "elephant always have bubbles in hand and might not be able to do claps and such",
-  "fixed": false,
+  "fixed": true,
   "at": 1796311254088,
-  "render": "2026-12-03 15:57"
+  "render": "2026-12-03 15:57",
+  "fixedAt": 1796311942589
  },
  "na2imq7miomx7pctvi": {
   "ep": "070",
@@ -16572,9 +16582,10 @@
   "sec": 137,
   "tags": [],
   "note": "remove items from this shot",
-  "fixed": false,
+  "fixed": true,
   "at": 1796311279422,
-  "render": "2026-12-03 15:57"
+  "render": "2026-12-03 15:57",
+  "fixedAt": 1796311942589
  },
  "8vntkz7abhmx7pd7f8": {
   "ep": "070",
@@ -16582,9 +16593,10 @@
   "sec": 148,
   "tags": [],
   "note": "add eyes to fish",
-  "fixed": false,
+  "fixed": true,
   "at": 1796311296980,
-  "render": "2026-12-03 15:57"
+  "render": "2026-12-03 15:57",
+  "fixedAt": 1796311942589
  },
  "lg4iv6jw64mx7pdnjs": {
   "ep": "070",
@@ -16592,8 +16604,9 @@
   "sec": 137,
   "tags": [],
   "note": "maybe going deeper in ocean beyond cliff here",
-  "fixed": false,
+  "fixed": true,
   "at": 1796311317880,
-  "render": "2026-12-03 15:57"
+  "render": "2026-12-03 15:57",
+  "fixedAt": 1796311942589
  }
 }
