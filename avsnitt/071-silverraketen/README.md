@@ -92,3 +92,4 @@ Förslagen och vad som byggdes står i `drama-forslag.md` (13 förslag, 8 byggda
 - Samlingen: långsam inåkning och svaj (stjärnhimlen glider bakom märkena) och en glimt när varje märke landar, mitt i bild och i raden.
 - 09h: närbilden 09hN (två korta klipp, raketen avkapad) är en mjuk inåkning till hela raketen med lågan på vinken och ut igen.
 - Nerfärden hem: fartstreck och tre moln vid sidorna som susar förbi (`hemfart` i `slutet/scen.js`).
+- QA del 2 (samma kväll): resan 04b/04d hela raketen i sidled och nosen i bild (1,6–1,8 i stället för 2,0–2,4, åkningen 04c → 04d landar i 04d:s början); 7j "Titta, raketen!" panorerar från 7i till raketen, katten och kistan (förut bara den tomma raketen) och 7k börjar där; 9d hela raketen i sidled; 9e planeten hel i bild; mellanspelet 8b och 8c2 katten hel, 8c bara hålet (zoom 3,0); kritövergång (b, silver, fart 0,6) mellan kullen och cockpit i `film/satt-ihop.sh`.

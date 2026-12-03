@@ -116,13 +116,13 @@ window.seek = t => {
   // stilla, närmare utsnitt; högst en åkning per rad, 0,6–1,7 s, med stopp (granskningen p. 11, 2026-12-02)
   if (id === '03e') K = kamera(1.0, 960, 510);   // stilla: raketen lämnar bilden uppåt, röken ligger kvar på kullen   // helbild: motorn tänds, raketen darrar och lyfter (kameran följer bara uppåt)
   else if (id === '04a') { const u = sm((NU - (GLITTRAR - 0.2)) / 1.0); K = kamera(lerp(1.55, 1.85, u), mx + lerp(20, 60, u), my - lerp(80, 150, u)); }   // halvnära, en åkning in på "glittrar"
-  else if (id === '04b') { const u = sm((NU - 30.6) / 4.9); K = kamera(lerp(2.0, 2.1, u), vf[0] + 260, vf[1] - 120); }   // en långsam åkning in (inte stilla i 4,8 s)   // stilla: katten nere till vänster, månen uppe till höger
+  else if (id === '04b') { const u = sm((NU - 30.6) / 4.9); K = kamera(lerp(1.6, 1.66, u), vf[0] + 200, vf[1] - 125); }   // QA 2026-12-03 kväll: hela raketen i sidled (minst 5 % luft till vänster), nosen i bild (förut 2,0–2,1 kring vf + 260: vänsterkanten kapad 0:38–0:43)   // en långsam åkning in (inte stilla i 4,8 s)   // stilla: katten nere till vänster, månen uppe till höger
   // 04c → 04d utan hårt klipp (Sanna 2026-12-03 12:28, 0:44 "improve transition"): kameran åker in från månbilden till fönstret på 1,1 s, månen glider ut till höger
   // och silverplaneten växer fram; förut ett klipp från helbild till närbild på 37,8
-  else if (id === '04c' || NU < BLAND[1]) { const pk = sm((NU - 35.5) / 2.2), c = [lerp(1.0, 1.3, pk), mx + lerp(300, 380, pk), my - 300], b = sm((NU - BLAND[0]) / (BLAND[1] - BLAND[0])), d = [2.4, vf[0] + 230, vf[1] - 40];
+  else if (id === '04c' || NU < BLAND[1]) { const pk = sm((NU - 35.5) / 2.2), c = [lerp(1.0, 1.3, pk), mx + lerp(300, 380, pk), my - 300], b = sm((NU - BLAND[0]) / (BLAND[1] - BLAND[0])), d = [1.8, vf[0] + 150, vf[1] - 141];   // = 04d:s början
     K = kamera(c[0] * Math.pow(d[0] / c[0], b), lerp(c[1], d[1], b), lerp(c[2], d[2], b)); }   // en lång, jämn åkning mot månen till planeten (04c2 utgick)
   else if (id === '04c2') K = kamera(lerp(1.35, 1.75, sm((NU - 36.6) / 1.2)), MANE_P[0], MANE_P[1] + 20);   // kattens blick: månen kommer närmare
-  else { const u = sm((NU - BLAND[1]) / 1.5); K = kamera(lerp(2.4, 2.0, u), vf[0] + lerp(230, 300, u), vf[1] - lerp(40, 70, u)); }   // 04d: fönstret till vänster, silverplaneten uppe till höger (2026-12-03; förut fönstret i mitten)   // drar ut medan katten vinkar, stannar
+  else { const u = sm((NU - BLAND[1]) / 1.5); K = kamera(lerp(1.8, 1.6, u), vf[0] + 150, vf[1] - 141); }   // QA 2026-12-03 kväll: hela raketen i sidled (minst 5 % luft till vänster), nosen i bild (förut 2,4 → 2,0)   // 04d: fönstret till vänster, silverplaneten uppe till höger (2026-12-03; förut fönstret i mitten)   // drar ut medan katten vinkar, stannar
   const pov = id === '04c2'; for (const g of ['raket', 'figurer', 'rok', 'gnistor']) $(g).style.visibility = pov ? 'hidden' : '';
   // månen glider in från höger i rymden och ler; blinkar på "Hej, hej"
   // månen kommer långt bortifrån: liten, snurrar och växer till full storlek, mjukt ut (filmiskt, Sanna 2026-12-02)

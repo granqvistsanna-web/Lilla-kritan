@@ -260,8 +260,8 @@ function del1(id) {
   else if (id === '7g') K = kamera(3.0 * zTopp(T, [[A_HEJ, 0.05]]), 2160, 850);   // bara hålet: kistan, spaden och katten helt utanför (kistans kant 1828)   // månytan slutar vid x ca 2480   // närbild: hålet, rymdvarelserna kommer upp och vinkar
   else if (id === '7h') K = kamera(1.45, (X.k + HAL[0]) / 2, 655);   // halvnära: katten, kistan och rymdvarelserna tätt (Sanna 2026-12-03 feedback 1:07 "bring composition closer"; förut 1,25)
   else if (id === '7i') { const q = sm(del(58.7, 60.1, T)); K = kamera(Math.exp(lerp(Math.log(1.45), Math.log(1.05), q)), lerp((X.k + HAL[0]) / 2, 1500, q), lerp(655, 585, q)); }   // QA 2026-12-03 21:28 (1:06–1:09 hoppklipp mellan nästan samma utsnitt): fortsätter 7h:s utsnitt och glider ut, inget klipp syns   // raketen (till x 569) helt utanför   // katten, kistan och rymdvarelserna, raketen utanför
-  else if (id === '7j') K = kamera(1.32 * zSkott(T, 60.4, 62.6, 0.03), 495, 555);   // "Titta, raketen!": raketen stor och nära, blänker (Sanna 2026-12-03 15:10, 1:11)
-  else { const q = sm(del(62.7, 64.0, T)); K = kamera(lerp(1.15, 1.25, q), lerp(1500, 520, q), lerp(585, 560, q)); }   // 7k: följer katten till raketen och landar i 7j:s utsnitt, raketen lyfter ur bild   // 7l: raketen med katten i fönstret, lyfter ur bild uppåt   // alla hoppar: raketen, katten, rymdvarelserna, alla helt med (raketen blänker på ekot)
+  else if (id === '7j') { const q = sm(del(60.4, 61.3, T)); K = kamera(lerp(1.05, 1.0, q) * zSkott(T, 61.3, 62.6, 0.03), lerp(1500, 954, q), lerp(585, 560, q)); }   // QA 2026-12-03 kväll (1:12 tom raket): raketen, katten och kistan i samma bild, katten tittar på raketen (förut bara raketen, 1,32)   // "Titta, raketen!": raketen stor och nära, blänker (Sanna 2026-12-03 15:10, 1:11)
+  else { const q = sm(del(62.7, 64.0, T)); K = kamera(lerp(1.03, 1.25, q), lerp(954, 520, q), 560); }   // börjar i 7j:s utsnitt, så klippet 7j → 7k syns inte   // 7k: följer katten till raketen och landar i 7j:s utsnitt, raketen lyfter ur bild   // 7l: raketen med katten i fönstret, lyfter ur bild uppåt   // alla hoppar: raketen, katten, rymdvarelserna, alla helt med (raketen blänker på ekot)
 }
 
 const FOT = { lyft: [-36, 34, -40], pa: [-30, 40, -8], sats: [14, -6, -18], spark: [-52, 44, -30] };   // kattens högra ben: [vinkel, dx, dy]
@@ -348,9 +348,9 @@ function del2(id) {
   $('rok').innerHTML = rok; $('gnistor').innerHTML = `<g opacity="0.8">${gn}</g>`;
   // kameran (månytan slutar vid x ca 2480)
   if (id === '8a') K = kamera(1.25, 1700, 640);   // alla tre hoppar i takt
-  else if (id === '8b') K = kamera(1.7, 1900, HAL[1] - 200);   // dyker, katten förvånad, hålet bubblar
-  else if (id === '8c') K = kamera(2.3 * zTopp(NU, [[B_BLANK, 0.05]]), HAL[0] - 30, HAL[1] - 270);   // närbild: kulan på huvudena
-  else if (id === '8c2') K = kamera(1.85, 1770, 762);   // alla tre: kulan faller, rullar framför kistan, katten stoppar den med foten
+  else if (id === '8b') K = kamera(1.62, 1760, HAL[1] - 200);   // QA 2026-12-03 kväll: katten hel i bild (förut 1,7 kring 1900, vänstra sidan kapad)   // dyker, katten förvånad, hålet bubblar
+  else if (id === '8c') K = kamera(3.0 * zTopp(NU, [[B_BLANK, 0.05]]), 2158, HAL[1] - 260);   // bara hålet (x 1838–2478): kistan (till 1828) och katten helt utanför (förut 2,3 kring HAL − 30, kistan och kattens arm halvt vid kanten)   // närbild: kulan på huvudena
+  else if (id === '8c2') K = kamera(1.75, 1745, 762);   // katten och rymdvarelserna hela (förut 1,85 kring 1770, katten kapad till vänster)   // alla tre: kulan faller, rullar framför kistan, katten stoppar den med foten
   else {   // kastet, sedan matchzoom: kulan växer till discokulans plats (960, 520), radie 300, på 89,6
     const q = sm(del(MATCH[0], MATCH[1] - 0.05, NU)), z0 = 1.3, z = z0 * Math.pow(300 / B_R / z0, q);
     K = kamera(z, lerp(1740, kx, q), lerp(625, ky + 20 / z, q));   // 625 (förut 600): den lilla planeten uppe i himlen sticker inte in i överkanten

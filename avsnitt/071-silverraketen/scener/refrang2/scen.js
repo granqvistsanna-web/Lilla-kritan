@@ -116,8 +116,8 @@ window.seek = t => {
   if (id === '9a') { const b = ENSAM ? 0 : 1, m = [(rk(NU, 0).x + rk(NU, b).x) / 2, (rk(NU, 0).y + rk(NU, b).y) / 2]; K = kamera(ENSAM ? 1.15 : 0.95, m[0], m[1] - 40); }   // helbild, följer raketerna uppåt
   else if (id === '9b') K = kamera(lerp(1.75, 1.85, sm((NU - 57.7) / 1.1)), (vf[0] + vh[0]) / 2, (vf[1] + vh[1]) / 2 + 40);   // båda fönstren, medaljerna
   else if (id === '9c') K = kamera(1.15, ENSAM ? C[0] - 330 : C[0], C[1] + 20);   // månen och varvet, kameran står still
-  else if (id === '9d') K = ENSAM ? kamera(1.6, vf[0] + 260, vf[1] - 40) : kamera(1.45, (vf[0] + vh[0]) / 2, (vf[1] + vh[1]) / 2 + 30);   // båda fönstren: vinkarna; ensam: katten till vänster, månen uppe till höger
-  else { const u = sm((NU - NER[0]) / 2.4); K = kamera(lerp(1.1, 1.35, u), C[0], C[1] - lerp(420, 330, u)); }   // ner mot månen, drar in lite
+  else if (id === '9d') K = ENSAM ? kamera(1.6, vf[0] + 200, vf[1] - 120) : kamera(1.45, (vf[0] + vh[0]) / 2, (vf[1] + vh[1]) / 2 + 30);   // båda fönstren: vinkarna; ensam: katten till vänster, månen uppe till höger
+  else { const u = sm((NU - NER[0]) / 2.4); K = kamera(lerp(1.05, 1.2, u), C[0], C[1] - lerp(260, 171, u)); }   // QA 2026-12-03 kväll: planeten hel i bild hela vägen (förut halvt under nederkanten), raketen kommer in uppifrån och landar ovanför den   // ner mot månen, drar in lite
   K9d = K; $('mane').innerHTML = manen(id);
   const [r0, rb0] = rok(id, 0), [r1, rb1] = ENSAM ? ['', ''] : rok(id, 1);
   $('rok').innerHTML = r0 + r1; $('rokbak').innerHTML = rb0 + rb1 + (id === '9d' ? stjarnfall(K) : '');   // stjärnfallet bakom månen

@@ -15,7 +15,7 @@ R=../..; KV=$R/verktyg/kritovergang; E=$R/assets/ljud/effekter; PREN=$R/produkti
 # landningen 7,1 s (158,8–165,9: hunden och ugglan väntar, katten vinkar i fönstret, går ut och alla tre vinkar hej då), kritirisen 2 s runt dem,
 # prenumerera-kortet sist 167,9–174,0 till sångens slut. Inget outro (Sanna 2026-12-03 12:28, 2:54 och 3:00 "this scene not needed"; avviker
 # från format/regler.md, som har det vanliga outrot sist). Summa 8,7 + 174,0.
-DELAR=(intro/intro:8.7 scener/kritan-ritar/kritan-ritar:8.8 scener/kullen/kullen:11.77 scener/cockpit/cockpit:1.73
+DELAR=(intro/intro:8.7 scener/kritan-ritar/kritan-ritar:8.8 scener/kullen/kullen:11.77:b-9aa1b0:0.6 scener/cockpit/cockpit:1.73
   scener/resan/resan:16.4:b-9aa1b0:0.6 scener/racet-manen/racet-manen:26.6 scener/refrang2/refrang2:15.4:b-9aa1b0
   scener/racet-manen/mellan/mellan:8.9 scener/discot/discot:30.6:b-9aa1b0 scener/slutet/slutet-dans:38.6
   scener/racet-start/landning/landning:7.1 scener/kritiris/kritiris:2.0 $PREN/prenumerera:6.1)
