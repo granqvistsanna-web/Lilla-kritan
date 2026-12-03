@@ -87,7 +87,7 @@ function laga(x, y, v, len, t) { if (len < 2) return '';
 // t: silverglansen hela tiden (fasta blänk, svep var sjätte takt, glimtar; silverglans.js, Sanna 2026-12-02)
 function glans(r, u, t) {
   const x = lerp(-260, RAKET.w + 260, sm(u)), stor = u > 0 && u < 1;
-  r.glansG.innerHTML = (t === undefined ? '' : silverGlans(t, { svep: false }))   // inga svep utan ord, bara på ordet (glans(r, u)) + (stor ? `<rect x="${f1(x - 110)}" y="-200" width="220" height="${RAKET.h + 400}" fill="url(#glansband)" transform="rotate(18 ${f1(x)} ${RAKET.h / 2})" opacity="${f1(0.6 * Math.sin(Math.PI * u))}"/>` : '');   // svepet på ordet: mjukare (Sanna 2026-12-02: "a bit less light effects")
+  r.glansG.innerHTML = (t === undefined ? '' : silverGlans(t, { svep: !stor }))   // ett mjukt svep var åttonde takt även utan ord (Sanna 2026-12-03 21:28, 0:29 "add some shine effect to rocket"), plus svepet på ordet (glans(r, u)) + (stor ? `<rect x="${f1(x - 110)}" y="-200" width="220" height="${RAKET.h + 400}" fill="url(#glansband)" transform="rotate(18 ${f1(x)} ${RAKET.h / 2})" opacity="${f1(0.6 * Math.sin(Math.PI * u))}"/>` : '');   // svepet på ordet: mjukare (Sanna 2026-12-02: "a bit less light effects")
   r.glimt.innerHTML = t === undefined ? '' : silverGlimtar(t);
 }
 // katten i fönstret (rita med ny('katt', r.inne) och stallKatt). Armen över fönsterkanten: en andra katt i r.over med bara armen.
@@ -129,7 +129,19 @@ function planet(x, y, r, o = {}) {
   const v = -14, rx = r * 1.75, ry = r * 0.38, w = r * 0.24, ly = y + r * 0.34;   // ringen under munnen, inte genom ansiktet (Sanna 2026-12-03 0:45)
   const halv = upp => { const y = ly; const a = `M${f1(x - rx)} ${f1(y)} A${f1(rx)} ${f1(ry)} 0 0 ${upp ? 1 : 0} ${f1(x + rx)} ${f1(y)}`, b = `L${f1(x + rx - w)} ${f1(y)} A${f1(rx - w)} ${f1(ry - w * 0.3)} 0 0 ${upp ? 0 : 1} ${f1(x - rx + w)} ${f1(y)} Z`;
     return `<g transform="rotate(${v} ${f1(x)} ${f1(ly)})"><path d="${a} ${b}" fill="${upp ? '#AEB6C4' : '#DCE1E9'}"/><path d="M${f1(x - rx + w * 0.35)} ${f1(y)} A${f1(rx - w * 0.35)} ${f1(ry - w * 0.1)} 0 0 ${upp ? 1 : 0} ${f1(x + rx - w * 0.35)} ${f1(y)}" fill="none" stroke="${upp ? '#C9CFD9' : '#F4F6F9'}" stroke-width="${f1(w * 0.22)}"/></g>`; };
-  return `<g>${halv(true)}${mane(x, y, r, o).replace('url(#silvermane)', 'url(#silverplanet)')}${halv(false)}</g>`;
+  return `<g>${halv(true)}${mane(x, y, r, o).replace('url(#silvermane)', 'url(#silverplanet)')}${planetGlans(x, y, r, o.t ?? (typeof NU === 'number' ? NU : 0))}${halv(false)}</g>`;
+}
+// glansen på silverplaneten (Sanna 2026-12-03 21:28, 2:19 "shine effect to planet"): en ljus kant uppe till vänster, en mörkare nere till höger,
+// och ett mjukt snett glanssvep över klotet var 3,6 s (klippt i klotet, 1,2 s långt).
+function planetGlans(x, y, r, t) {
+  const id = 'pg' + Math.round(r * 10), arc = (a0, a1, rr) => { const p = a => [x + rr * Math.cos(a * Math.PI / 180), y + rr * Math.sin(a * Math.PI / 180)], [x0, y0] = p(a0), [x1, y1] = p(a1);
+    return `M${f1(x0)} ${f1(y0)} A${f1(rr)} ${f1(rr)} 0 0 1 ${f1(x1)} ${f1(y1)}`; };
+  const u = (((t - 0.6) % 3.6) + 3.6) % 3.6 / 1.2, sx = x - 1.6 * r + 3.2 * r * sm(Math.min(u, 1));
+  return `<defs><clipPath id="${id}"><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r * 0.97)}"/></clipPath></defs>
+    <path d="${arc(195, 255, r * 0.84)}" fill="none" stroke="#fff" stroke-width="${f1(r * 0.07)}" stroke-linecap="round" opacity="0.5"/>
+    <circle cx="${f1(x - r * 0.36)}" cy="${f1(y - r * 0.66)}" r="${f1(r * 0.045)}" fill="#fff" opacity="0.75"/>
+    <path d="${arc(15, 80, r * 0.9)}" fill="none" stroke="#5d6677" stroke-width="${f1(r * 0.12)}" stroke-linecap="round" opacity="0.12"/>
+    ${u < 1 ? `<g clip-path="url(#${id})"><rect x="${f1(sx - r * 0.22)}" y="${f1(y - 1.5 * r)}" width="${f1(r * 0.44)}" height="${f1(3 * r)}" fill="url(#glansband)" transform="rotate(22 ${f1(sx)} ${f1(y)})" opacity="${f1(0.55 * Math.sin(Math.PI * u))}"/></g>` : ''}`;
 }
 
 // --- saker i kod --------------------------------------------------------------------------------------------------------------------

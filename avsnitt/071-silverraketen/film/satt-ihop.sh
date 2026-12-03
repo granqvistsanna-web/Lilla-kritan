@@ -9,13 +9,14 @@ set -e
 cd "$(dirname "$0")/.."
 UT=${1:-film/avsnitt-071-grovklipp.mp4}; BREDD=${2:-1280}; HOJD=$((BREDD*9/16))
 R=../..; KV=$R/verktyg/kritovergang; E=$R/assets/ljud/effekter; PREN=$R/produktion/youtube/prenumerera
-# del:längd[:övergång ut]  (övergången ligger på skarven efter delen)
+# del:längd[:övergång ut[:fart]]  (övergången ligger på skarven efter delen; fart < 1 = kortare, t.ex. 0.6 = 1,26 s i stället för 2,1 s;
+# Sanna 2026-12-03 17:25, 0:47 "shorter transition" mellan resan och månen)
 # Supersnabba Silver Raket (2026-12-03, 174,0 s): längderna ur scenerna (scener/ny-sang.js och de nya konstanterna). Kortare slut (Sanna):
 # landningen 7,1 s (158,8–165,9: hunden och ugglan väntar, katten vinkar i fönstret, går ut och alla tre vinkar hej då), kritirisen 2 s runt dem,
 # prenumerera-kortet sist 167,9–174,0 till sångens slut. Inget outro (Sanna 2026-12-03 12:28, 2:54 och 3:00 "this scene not needed"; avviker
 # från format/regler.md, som har det vanliga outrot sist). Summa 8,7 + 174,0.
 DELAR=(intro/intro:8.7 scener/kritan-ritar/kritan-ritar:8.8 scener/kullen/kullen:11.77 scener/cockpit/cockpit:1.73
-  scener/resan/resan:16.4:b-9aa1b0 scener/racet-manen/racet-manen:26.6 scener/refrang2/refrang2:15.4:b-9aa1b0
+  scener/resan/resan:16.4:b-9aa1b0:0.6 scener/racet-manen/racet-manen:26.6 scener/refrang2/refrang2:15.4:b-9aa1b0
   scener/racet-manen/mellan/mellan:8.9 scener/discot/discot:30.6:b-9aa1b0 scener/slutet/slutet-dans:38.6
   scener/racet-start/landning/landning:7.1 scener/kritiris/kritiris:2.0 $PREN/prenumerera:6.1)
 # Dansen i raketen (Sanna 2026-12-03 15:10, 2:12 "maybe dancing inside ship here", 2:22 "too jagged and short clips"): inte längre inklippt i samlingen,
@@ -34,16 +35,16 @@ ffmpeg -loglevel error -y -i $E/skrrrrt-kort/skrrrrt-kort-1.m4a -i $E/skrrrrt-ko
  "[1]adelay=185:all=1[b];[2]adelay=370:all=1[c];[3]adelay=555:all=1[d];[4]adelay=980:all=1,volume=0.6[h];[0][b][c][d][h]amix=inputs=5:normalize=0,volume=-10dB,$ST" $T/kritdrag.wav
 ffmpeg -loglevel error -y -f lavfi -i anullsrc=r=48000:cl=stereo -t 1 $T/tyst.wav
 vin=(); vf=""; vl=""; ain=(); fx=""; al=""; vi=0; ai=0; k=0; t=0; inn=""; saknas=""
-for d in "${DELAR[@]}"; do f=$(echo $d | cut -d: -f1); l=$(echo $d | cut -d: -f2); ut=$(echo $d | cut -d: -f3); ms=$(python3 -c "print(round($t*1000))")
+for d in "${DELAR[@]}"; do f=$(echo $d | cut -d: -f1); l=$(echo $d | cut -d: -f2); ut=$(echo $d | cut -d: -f3); fa=$(echo $d | cut -d: -f4); fa=${fa:-1}; ms=$(python3 -c "print(round($t*1000))")
   if [ -f $f.mp4 ]; then vin+=(-i $f.mp4); else vin+=(-f lavfi -t $l -i color=c=black:s=${BREDD}x${HOJD}:r=30); saknas="$saknas ${f##*/}"; fi
   vf="$vf[$vi:v]scale=$BREDD:$HOJD:out_range=tv,fps=30,tpad=stop_mode=clone:stop_duration=1,trim=0:$l,setpts=PTS-STARTPTS,format=yuv420p,setsar=1[s$k];"; lab=s$k; vi=$((vi+1))
-  if [ -n "$inn" ]; then vin+=(-i $KV/bilder/$inn.mov); vf="$vf[$vi:v]scale=$BREDD:$HOJD,trim=start_frame=27,setpts=PTS-STARTPTS[i$k];[$lab][i$k]overlay=eof_action=pass[t$k];"; lab=t$k; vi=$((vi+1)); fi
+  if [ -n "$inn" ]; then vin+=(-i $KV/bilder/$inn.mov); vf="$vf[$vi:v]scale=$BREDD:$HOJD,trim=start_frame=27,setpts=(PTS-STARTPTS)*$innf[i$k];[$lab][i$k]overlay=eof_action=pass[t$k];"; lab=t$k; vi=$((vi+1)); fi
   e=""; case $f in intro/*) db=6 e=",afade=t=out:st=8.35:d=0.35";; *prenumerera) db=0;; *) db=3;; esac
-  if [ -n "$ut" ]; then S=$(python3 -c "print($l-0.9)"); vin+=(-i $KV/bilder/$ut.mov)
-    vf="$vf[$vi:v]scale=$BREDD:$HOJD,trim=end_frame=27,setpts=PTS+$S/TB[u$k];[$lab][u$k]overlay=eof_action=pass[w$k];"; lab=w$k; vi=$((vi+1))
-    sm=$(python3 -c "print(round(($t+$l-0.9)*1000))"); ain+=(-i $T/kritdrag.wav); fx="$fx[$ai:a]adelay=$sm|$sm[a$ai];"; al="$al[a$ai]"; ai=$((ai+1))
+  if [ -n "$ut" ]; then S=$(python3 -c "print($l-0.9*$fa)"); vin+=(-i $KV/bilder/$ut.mov)
+    vf="$vf[$vi:v]scale=$BREDD:$HOJD,trim=end_frame=27,setpts=PTS*$fa+$S/TB[u$k];[$lab][u$k]overlay=eof_action=pass[w$k];"; lab=w$k; vi=$((vi+1))
+    sm=$(python3 -c "print(round(($t+$l-0.9*$fa)*1000))"); ain+=(-i $T/kritdrag.wav); fx="$fx[$ai:a]atempo=$(python3 -c "print(1/$fa)"),adelay=$sm|$sm[a$ai];"; al="$al[a$ai]"; ai=$((ai+1))
     e="$e,afade=t=out:st=$(python3 -c "print($l-0.5)"):d=0.5"; fi
-  vf="$vf[$lab]format=yuv420p,setsar=1[v$k];"; vl="$vl[v$k]"; inn=$ut
+  vf="$vf[$lab]format=yuv420p,setsar=1[v$k];"; vl="$vl[v$k]"; inn=$ut; innf=$fa
   [ -f $f-effekter.wav ] && w=$f-effekter.wav || w=$T/tyst.wav
   ain+=(-i $w); fx="$fx[$ai:a]$ST,apad,atrim=0:$l$e,volume=${db}dB,adelay=$ms|$ms[a$ai];"; al="$al[a$ai]"; ai=$((ai+1))
   k=$((k+1)); t=$(python3 -c "print(round($t+$l,3))"); done

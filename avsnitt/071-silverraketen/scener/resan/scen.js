@@ -130,8 +130,12 @@ window.seek = t => {
   const mk = kl((NU - 35.3) / 1.2), me = 1 - Math.pow(1 - mk, 3), mr = MANE_R * (0.92 + 0.08 * me), mrot = 6 * Math.sin(NU * 0.9);
   const mb_ = sm((NU - BLAND[0]) / (BLAND[1] - BLAND[0])) ** 1.6, MUT = [1300 * mb_, -420 * mb_];   // månen glider ut uppåt till höger i åkningen
   const mg = 0, mb = Math.max(bump(36.55, 36.75, NU), bump(38.4, 38.6, NU));
-  const m4b = id === '04b' ? (() => { const g = 150 + 30 * del(31.5, 31.9, NU) + 30 * del(33.3, 33.7, NU), [wx, wy] = [K.cx + (1500 - 960) / K.z, K.cy + (250 - 540) / K.z];   // 04b: månen uppe till höger, växer lite på varje rad (granskningen p. 4)
-    return maneGlans(wx, wy + 4 * Math.sin(NU * 1.2) / K.z, g / K.z, K.z) + mane(wx, wy + 4 * Math.sin(NU * 1.2) / K.z, g / K.z, { sken: 0.8, le: 1 + 0.4 * del(31.6, 32.0, NU), titt: [-8, 6], blink: bump(33.9, 34.1, NU) }); })() : '';
+  // Sanna 2026-12-03 17:25, 0:40 "tajma upp upp upp med månens animation": månen hoppar upp ett steg och växer på varje "Upp" (UPPS, gammal tid för
+  // ny sångtid 29,92 · 30,48 · 31,03), med en liten studs, och ler stort på "månen" (ny 31,7 → gammal 32,43); växer en sista gång på ekot "Månen!"
+  const UPPS = [30.62, 31.19, 31.75], M_ORD = 32.43;
+  const m4b = id === '04b' ? (() => { const st = UPPS.reduce((m, a) => m + del(a - 0.06, a + 0.16, NU), 0), st2 = UPPS.reduce((m, a) => m + bump(a + 0.1, a + 0.4, NU), 0);
+    const g = 140 + 18 * st + 8 * st2 + 26 * del(33.3, 33.7, NU), [wx, wy0] = [K.cx + (1500 - 960) / K.z, K.cy + (305 - 540) / K.z], wy = wy0 - (16 * st - 5 * st2) / K.z;   // 04b: månen uppe till höger
+    return maneGlans(wx, wy + 4 * Math.sin(NU * 1.2) / K.z, g / K.z, K.z) + mane(wx, wy + 4 * Math.sin(NU * 1.2) / K.z, g / K.z, { sken: 0.8, le: 1 + 0.5 * del(M_ORD - 0.1, M_ORD + 0.2, NU) + 0.15 * st2, titt: [-8, 6], blink: bump(33.9, 34.1, NU) }); })() : '';
   // 04d "Till en silver planet!" (Supersnabba Silver Raket, 2026-12-03): silverplaneten kommer fram uppe till höger, bortom månen, och växer; katten vinkar till den
   const p4d = NU >= 37.9 ? (() => { const u = sm((NU - 37.9) / 1.4), [wx, wy] = [K.cx + (1500 - 960) / K.z, K.cy + (270 - 540) / K.z];
     return planet(wx, wy + 4 * Math.sin(NU * 1.2) / K.z, (40 + 160 * u) / K.z, { le: 1.2 + 0.3 * u, titt: [-10, 6], blink: bump(38.55, 38.75, NU) }); })() : '';

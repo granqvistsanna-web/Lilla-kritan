@@ -120,6 +120,12 @@ const HUND_X = 1355, UGGLA2 = 1745, UTE2 = RF.k[0] + 400;   // katten ute till h
 // nedfärden: börjar stilla (slutet stannar i himlen), störst fart i mitten, saktar in mjukt mot marken
 const landKurva = u => u < 0.5 ? 2 * u * u : 1 - Math.pow(2 - 2 * u, 3) / 4;
 const ID2 = [['2a', 161.0], ['2b', 163.85], ['2c', 165.0]];
+// Sanna 2026-12-03 17:25, 2:55 "jump joy": alla tre hoppar av glädje två gånger medan de vinkar, in i kritirisen (ugglan 0,08 s efter hunden,
+// hunden 0,08 s efter katten); parabel 46 px, en liten huk före och studs i landningen
+const GLADHOPP = [168.85, 169.4];
+function gladHopp(d) { let lyft = 0, sq = 0;
+  for (const a of GLADHOPP) { const t = NU - a - d, f = t / 0.48; if (f > 0 && f < 1) lyft += 46 * 4 * f * (1 - f); sq += bump(-0.12, 0.05, t) + bump(0.46, 0.66, t); }
+  return { lyft, strack: -0.06 * sq, bred: 0.045 * sq }; }
 // vinkningen (006 v2 kit.js vink(), minnet "vinkande arm bakom kroppen"): en arm snett ut förbi kroppens kant (bas 62° ± 14°),
 // en liten dipp före lyftet, mjukt lyft med lite översväng, svängar 1,25/s som saktar in i ändarna, kroppen gungar lugnt emot, mjukt ner
 const svingE = x => { const s = Math.sin(x); return Math.sign(s) * Math.pow(Math.abs(s), 0.7); };
@@ -152,7 +158,8 @@ function seekLand() {
     const [t0, t1] = UTGA, q = kl((NU - t0) / (t1 - t0)), steg = q > 0 && q < 1 ? Math.abs(Math.sin(3 * Math.PI * q)) : 0, w = vinkMjuk(HEJ.k, { bas: 76, amp: 16 });
     F.k.stall(lerp(RF.k[0], UTE2, sm(q)), GOLV, KS);
     const rikt = q < 1 ? 0.5 : lerp(0.5, 0.1, del(t1, t1 + 0.4, NU));   // vänder sig mot tittaren när den kommit ut (vänds aldrig runt)
-    F.k.rita(glad, pos(Lk, { rikt, upp: 0.2, lyft: -18 * steg, armar: [8 + w.arm, 8], luta: -w.luta, oron: [-5, -5] }, liv(0.5)));
+    const jk = gladHopp(0);
+    F.k.rita(glad, pos(Lk, { rikt, upp: 0.2, lyft: -18 * steg - jk.lyft, strack: jk.strack, bred: jk.bred, armar: [8 + w.arm, 8], luta: -w.luta, oron: [-5 - 6 * Math.sign(jk.lyft), -5 - 6 * Math.sign(jk.lyft)] }, liv(0.5)));
     medaljPa(F.k, sving, blank);
   }
   // hunden (Sanna 2026-12-03 2:48 "add dog here"): väntar på kullen, tittar upp mot raketen, hoppar till när den landar, tittar på katten, vinkar hej då
@@ -161,11 +168,17 @@ function seekLand() {
   F.h.vis(true); iKropp(F.h, 'medalj', '');
   if (F.h.g.parentNode !== $('figurer')) $('figurer').appendChild(F.h.g);
   F.h.stall(HUND_X, GOLV, KS);
-  F.h.rita({ ...fh, titt: [-10, -12 * uppH] }, pos(Lh, { rikt: lerp(-0.35, 0.05, del(HEJ.h[0] - 0.4, HEJ.h[0], NU)), lyft: -26 * hopp, armar: [8, 8 + wh.arm], luta: wh.luta }, liv(0.5)));
+  const jh = gladHopp(0.08);
+  F.h.rita({ ...fh, titt: [-10, -12 * uppH] }, pos(Lh, { rikt: lerp(-0.35, 0.05, del(HEJ.h[0] - 0.4, HEJ.h[0], NU)), lyft: -26 * hopp - jh.lyft, strack: jh.strack, bred: jh.bred, armar: [8, 8 + wh.arm], luta: wh.luta }, liv(0.5)));
   // ugglan: tittar upp mot raketen, vinkar med vingen när den landat och när alla vinkar (ingen flagga, Sanna 14:20 2:55)
   const Lu = F.u.L, vift = Math.max(...FLAGGVIFT.map(([a, b]) => puls(a, a + 0.3, b - 0.3, b, NU))), upp = 1 - sm(del(162.4, LANDA.k, NU));
   const fu = ans(Lu, 'glad', 'jatteglad', Math.max(del(LANDA.k, LANDA.k + 0.4, NU), vift));
-  F.u.stall(UGGLA2, GOLV, US); F.u.rita({ ...fu, titt: [-8, -10 * upp] }, pos(Lu, { rikt: -0.45 + 0.2 * vift, armar: [30 + 35 * vift * (0.6 + 0.4 * Math.sin(2 * Math.PI * NU / 0.8)), 8], lyft: -18 * bump(LANDA.k + 0.1, LANDA.k + 0.45, NU) }, liv(0.5)));
+  // Sanna 2026-12-03 17:25, 2:54 "make sure owl arm show": ugglan vände sig mot raketen (rikt −0,45) och vinkade med vingen in mot hunden, så att
+  // kroppen skymde den. Nu vinkar den med ytterVINGEN (bildens högra, bort från hunden) med vinkMjuk som de andra, snett ut förbi kroppens kant
+  // (bas 66° ± 16°), och vänder sig mot tittaren medan den vinkar; vid landningen lyfts samma vinge kort
+  const wu = vinkMjuk(FLAGGVIFT[1], { bas: 66, amp: 16 }), wl = vinkMjuk(FLAGGVIFT[0], { bas: 60, amp: 14 }), ju = gladHopp(0.16), mot = del(FLAGGVIFT[1][0] - 0.4, FLAGGVIFT[1][0], NU);
+  F.u.stall(UGGLA2, GOLV, US); F.u.rita({ ...fu, titt: [lerp(-8, -3, mot), -10 * upp] }, pos(Lu, { rikt: lerp(-0.45, -0.05, mot), armar: [8, 8 + wu.arm + wl.arm], luta: -(wu.luta + wl.luta),
+    lyft: -18 * bump(LANDA.k + 0.1, LANDA.k + 0.45, NU) - ju.lyft, strack: ju.strack, bred: ju.bred }, liv(0.5)));
   $('flagga').innerHTML = '';   // ingen flagga i landningen och kritirisen (Sanna 2026-12-03 14:20, 2:55 "remove flag"): ugglan vinkar med vingen
   // glimten på kattens medalj när alla vinkar
   $('gnistor').innerHTML = '';

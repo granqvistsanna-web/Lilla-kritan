@@ -65,8 +65,9 @@ function van(n, x, k, f, p) { const G = F[n]; G.stall(x, GOLV, k); G.rita(f, pos
 const zIn = (t, t0, amp = 0.07, d = 1.0) => 1 + amp * sm(kl((t - t0) / d));
 
 // --- DEL 1: 02a–03c ---------------------------------------------------------------------------------------------------------------
-const ID1 = [['02a', 10.6], ['02b', 13.43], ['03a', 15.64],   // klippen på slaget: sångtid 0,18 + k × 0,552 (granskningen 2026-12-02)
-             ['03b', 18.0], ['03c', 19.8]];
+const ID1 = [['02a', 10.6], ['02b', 13.43], ['03c', 19.8]];   // klippen på slaget: sångtid 0,18 + k × 0,552 (granskningen 2026-12-02)
+// QA 2026-12-03 21:28 (0:18–0:29 klippte fram och tillbaka mellan helbild och närbild fyra gånger): 02b–03b är nu en enda bild där kameran
+// glider ut till raketen på "raket" och in till katten igen före kawaiiögonen (förut klipp till 03a på 15,64 och 03b på 18,0)
 const SATS = 19.85, RAKET_ORD = 16.4;
 // 03c "Kom, nu åker vi!": går bakom raketen (försvinner bakom skrovets kant), ett kort slag (klonk), huvudet dyker upp i fönstret och vinkar
 const GA1 = [19.85, 20.75], KLONK1 = 20.82, POP1 = [20.95, 21.23], VINK1 = 21.3;   // dold ca 0,4 s
@@ -99,9 +100,9 @@ function del1(id) {
   // zoom (071-storyboard 2026-12-02 "more zoom effect"): långsam inåkning i varje bild, mjuk topp på "raket", stilla under hålet
   const T = zLugn(NU, [10.6]), VID = 1.1, VX = 800, VY = 490;   // helbilden: katten och raketen fyller bilden nu när vännerna är borta
   if (id === '02a') { const e = sm(kl((T - 11.8) / 1.4)); K = kamera(lerp(1, VID, e), lerp(960, VX, e), lerp(540, VY, e)); }   // hålet matchar ritintrot, sedan glider kameran in mot katten och raketen
-  else if (id === '02b') K = kamera(nara[0], nara[1], nara[2]);
-  else if (id === '03b') K = kamera(nara[0] * zIn(T, 18.3, 0.06), nara[1], nara[2]);   // en åkning på "silvrig raket"
-  else if (id === '03a') K = kamera(1.2 * zIn(T, RAKET_ORD - 0.35, 0.08), 960, 455);   // en åkning på "raket"
+  else if (id === '02b') {   // närbild → ut till raketen (15,2–16,3, landar på "raket") → in till katten (17,3–18,05) → åkning på "silvrig raket"
+    const w = sm(kl((NU - 15.2) / 1.1)) * (1 - sm(kl((NU - 17.3) / 0.75))), zR = 1.2 * zIn(T, RAKET_ORD - 0.35, 0.08), zN = nara[0] * zIn(T, 18.3, 0.06);
+    K = kamera(Math.exp(lerp(Math.log(zN), Math.log(zR), w)), lerp(nara[1], 960, w), lerp(nara[2], 455, w)); }
   else K = kamera(VID, VX, VY);
   $('over').innerHTML = papperHal((NU - T0) / HAL_T);
 }

@@ -211,15 +211,20 @@ function stjarna(x, y, r, v = 0, glad = 0) {
 // aning i magen, i antennkulorna och i kinderna, så att de två går att skilja åt.
 const ALIEN = { kropp: '#AEB7C6', mork: '#7A8496', mage: '#D4EEDD', kula: '#8EDCA6', kind: '#F2A3B5', linje: '#2E3440', glans: '#FFFFFF' }, AS = 0.85, A_TOPP = -339;
 const ALIEN2 = { ...ALIEN, mage: '#E2D8FA', kula: '#BCA6F0', kind: '#E9A6D2' };
+// glansen på rymdvarelsernas huvuden (Sanna 2026-12-03 21:28, 1:03 "add shine effect"): ett ljust svep över blänket och en liten glimt var 2,6 s
+function glimtHuvud(t, x, y) { const u = ((t % 2.6) + 2.6) % 2.6 / 0.55; if (u >= 1) return ''; const k = Math.sin(Math.PI * u), r = 15 * k;
+  return `<path d="M${f1(x - 50)} ${f1(y + 18)} Q${f1(x - 40)} ${f1(y - 14)} ${f1(x - 6)} ${f1(y - 20)}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="${f1(0.55 * k)}"/>
+    <path d="M${f1(x)} ${f1(y - r)}Q${f1(x + r * .15)} ${f1(y - r * .15)} ${f1(x + r)} ${f1(y)}Q${f1(x + r * .15)} ${f1(y + r * .15)} ${f1(x)} ${f1(y + r)}Q${f1(x - r * .15)} ${f1(y + r * .15)} ${f1(x - r)} ${f1(y)}Q${f1(x - r * .15)} ${f1(y - r * .15)} ${f1(x)} ${f1(y - r)}Z" fill="#fff" opacity="${f1(0.9 * k)}" transform="rotate(${f1(25 * u)} ${f1(x)} ${f1(y)})"/>`; }
 function alienSvg(t, { vagga = 1, glad = 0, munO = 0, blick = [0, 0], vink = 0, huk = 0, pal = ALIEN } = {}) {
   const sv = i => vagga * (6 + 4 * i) * Math.sin(2 * Math.PI * (t - 0.18 * i) / 1.3), hy = -238 + 26 * huk, hx = sv(3);
-  const ringar = [[-45, 52, 38], [-108, 47, 35], [-166, 43, 33]].map(([y, rx, ry], i) => `<ellipse cx="${f1(sv(i))}" cy="${f1(y + 8 * huk * i / 2)}" rx="${rx}" ry="${ry}" fill="${pal.kropp}"/>
+  // Sanna 2026-12-03 17:25, 1:33 "polish shapes a bit": ringarna överlappar mer (en mjuk kropp, inte lösa kulor), smalnar av mot huvudet
+  const ringar = [[-46, 54, 44], [-106, 48, 41], [-160, 42, 38]].map(([y, rx, ry], i) => `<ellipse cx="${f1(sv(i))}" cy="${f1(y + 8 * huk * i / 2)}" rx="${rx}" ry="${ry}" fill="${pal.kropp}"/>
     <ellipse cx="${f1(sv(i))}" cy="${f1(y + 8 * huk * i / 2 + ry * 0.72)}" rx="${f1(rx * 0.8)}" ry="${f1(ry * 0.3)}" fill="${pal.mork}" opacity="0.55"/>
     <ellipse cx="${f1(sv(i) - rx * 0.1)}" cy="${f1(y + 8 * huk * i / 2 + 2)}" rx="${f1(rx * 0.5)}" ry="${f1(ry * 0.5)}" fill="${pal.mage}"/>
     <path d="M${f1(sv(i) - rx * 0.78)} ${f1(y + 8 * huk * i / 2 - ry * 0.05)} Q${f1(sv(i) - rx * 0.7)} ${f1(y + 8 * huk * i / 2 - ry * 0.72)} ${f1(sv(i) - rx * 0.1)} ${f1(y + 8 * huk * i / 2 - ry * 0.86)}" fill="none" stroke="${pal.glans || '#fff'}" stroke-width="${f1(ry * 0.2)}" stroke-linecap="round" opacity="0.55"/>`).reverse().join('');
   const ant = s => { const bx = hx + s * 22, by = hy - 58, v = s * (14 + 16 * vink * Math.sin(2 * Math.PI * t / 0.5)) * Math.PI / 180, L = 70, tx = bx + s * 26 + Math.sin(v) * L, ty = by - Math.cos(v) * L;
-    return `<path d="M${f1(bx - 5)} ${f1(by + 6)} Q${f1(bx + s * 6)} ${f1(by - 34)} ${f1(tx - 3)} ${f1(ty)} L${f1(tx + 3)} ${f1(ty)} Q${f1(bx + s * 14)} ${f1(by - 30)} ${f1(bx + 5)} ${f1(by + 6)} Z" fill="${pal.mork}"/>
-      <circle cx="${f1(tx)}" cy="${f1(ty)}" r="14" fill="${pal.kula}"/><circle cx="${f1(tx - 4)}" cy="${f1(ty - 5)}" r="4" fill="#fff" opacity="0.8"/><circle cx="${f1(tx + 3)}" cy="${f1(ty + 5)}" r="14" fill="none" stroke="#9EA6B4" stroke-width="3" opacity="0.7"/>`; };
+    return `<path d="M${f1(bx - 9)} ${f1(by + 10)} Q${f1(bx + s * 4)} ${f1(by - 34)} ${f1(tx - 4)} ${f1(ty + 4)} L${f1(tx + 4)} ${f1(ty + 4)} Q${f1(bx + s * 16)} ${f1(by - 28)} ${f1(bx + 9)} ${f1(by + 10)} Z" fill="${pal.mork}" stroke="${pal.mork}" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="${f1(tx)}" cy="${f1(ty)}" r="16" fill="${pal.kula}"/><path d="M${f1(tx - 13)} ${f1(ty + 6)} A16 16 0 0 0 ${f1(tx + 13)} ${f1(ty + 6)}" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" opacity="0.12"/><circle cx="${f1(tx - 5)}" cy="${f1(ty - 6)}" r="4.5" fill="#fff" opacity="0.85"/>`; };
   const blink = (t % 2.9) < 0.12, oga = s => { const x = hx + s * 27 + blick[0], y = hy - 10 + blick[1];
     return glad > 0.5 || blink ? `<path d="M${f1(x - 13)} ${f1(y + 3)} Q${f1(x)} ${f1(y - 13)} ${f1(x + 13)} ${f1(y + 3)}" fill="none" stroke="${pal.linje}" stroke-width="6" stroke-linecap="round"/>`
       : `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="13" ry="17" fill="${pal.linje}"/><circle cx="${f1(x - 4)}" cy="${f1(y - 6)}" r="5" fill="#fff"/><circle cx="${f1(x + 4)}" cy="${f1(y + 6)}" r="2" fill="#fff"/>`; };
@@ -227,7 +232,7 @@ function alienSvg(t, { vagga = 1, glad = 0, munO = 0, blick = [0, 0], vink = 0, 
     : `<path d="M${f1(hx - 14 + blick[0] * 0.5)} ${f1(hy + 20)} Q${f1(hx + blick[0] * 0.5)} ${f1(hy + 34 + 6 * glad)} ${f1(hx + 14 + blick[0] * 0.5)} ${f1(hy + 20)}" fill="none" stroke="${pal.linje}" stroke-width="5.5" stroke-linecap="round"/>`;
   return `${ringar}${ant(-1)}${ant(1)}<ellipse cx="${f1(hx)}" cy="${f1(hy)}" rx="74" ry="${f1(66 - 6 * huk)}" fill="${pal.kropp}"/>
     <ellipse cx="${f1(hx)}" cy="${f1(hy + 4)}" rx="58" ry="${f1(48 - 5 * huk)}" fill="${pal.mage}" opacity="0.45"/>
-    <path d="M${f1(hx - 58)} ${f1(hy - 12)} Q${f1(hx - 52)} ${f1(hy - 52)} ${f1(hx - 12)} ${f1(hy - 60)}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity="0.6"/><circle cx="${f1(hx + 40)}" cy="${f1(hy - 42)}" r="6" fill="#fff" opacity="0.7"/>
+    <path d="M${f1(hx - 58)} ${f1(hy - 12)} Q${f1(hx - 52)} ${f1(hy - 52)} ${f1(hx - 12)} ${f1(hy - 60)}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity="0.6"/><circle cx="${f1(hx + 40)}" cy="${f1(hy - 42)}" r="6" fill="#fff" opacity="0.7"/>${glimtHuvud(t, hx + 40, hy - 42)}
     <g fill="${pal.kind}" opacity="0.75"><ellipse cx="${f1(hx - 48)}" cy="${f1(hy + 14)}" rx="13" ry="8"/><ellipse cx="${f1(hx + 48)}" cy="${f1(hy + 14)}" rx="13" ry="8"/></g>${oga(-1)}${oga(1)}${mun}`;
 }
 const ALIEN_BILD = svgUrl(`<g transform="translate(62 176) scale(0.5)">${alienSvg(0.6, { glad: 1, vagga: 0 })}</g><g transform="translate(140 182) scale(0.5)">${alienSvg(1.1, { glad: 1, vagga: 0, pal: ALIEN2 })}</g>`);

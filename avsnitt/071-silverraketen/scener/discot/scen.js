@@ -53,7 +53,9 @@ const TUR = {
   katt: [[86.0, 'dans'], ...V1, [98.6, 'titta'], [102.54, 'klapp'], [104.83, 'vinka']],
   hund: [[86.0, 'dans'], ...V1, [96.7, 'titta'], [98.6, 'klapp'], [100.6, 'titta'], [102.54, 'klapp'], [104.83, 'vinka']],
   uggla: [[86.0, 'dans'], ...V1, [96.7, 'titta'], [100.6, 'vicka'], [102.54, 'klapp'], [104.83, 'vinka']] };
-const KLAPP_C = [D0 + 11 * DB, D0 + 19 * DB, D0 + 27 * DB, D0 + 35.5 * DB];   // första "klapp" i varje klapprad (90,30 · 94,77 · 99,25 · 104,00)
+// första "klapp" i varje klapprad. Sanna 2026-12-03 17:25, 1:57 "tajma clap a bit better": rad 2 och 4 låg ett halvslag sent (händerna möttes
+// 0,3–0,5 s efter det sjungna "klapp"). Nu på den nya tagningens halvslag: ny sångtid 95,12 · 99,22 · (solot) · 108,24 (= scentid + 4,7)
+const KLAPP_C = [D0 + 11 * DB, 94.52, D0 + 27 * DB, 103.54];
 const OGON = { katt: 0, hund: 3, uggla: 6 };   // ögonens fas: blundar aldrig alla samtidigt
 const VINK0 = { katt: 0.1, hund: 0.35, uggla: 0.6 };   // vinkningarna 0,25 s isär
 const VINK = [[91.4, 93.56], [95.54, 98.6], [104.83, 106.6]];   // kattens solo vinkar vidare från gruppens vink   // sista vinkningen klipps mitt i (106,0)
@@ -62,9 +64,11 @@ const VARM = { katt: 0, hund: 0, uggla: 1 }, VSIDA = { katt: 1, hund: 0, uggla: 
 // 006 v2:s dans (lk-figur 3c): riggens dansa (mittdelen) satt på slagen, ett steg åt sidan per slag, kroppen sjunker på slaget,
 // huvudet 0,22 slag efter, svans och öron 0,4 slag efter; armarna turas om i fyra slag och är uppe i fyra (56° ± 6°). amp < 1: de som tittar på.
 function dans(L, amp = 1, armUpp = true) {
-  const x = takt(NU), s = GUNG(x), e = GUNG(x - 0.22), ner = (1 + Math.cos(2 * Math.PI * x)) / 2;
+  // Sanna 2026-12-03 17:25 "improve dancing more fluid and smooth": lite bredare gung (36 px), lutningen delad på luta 2 + boj 3,5 (huvudet går
+  // längre, fötterna står plattare), öron och svans följer 0,4 slag efter (ee) i stället för riggens hårda slag
+  const x = takt(NU), s = GUNG(x), e = GUNG(x - 0.22), ee = GUNG(x - 0.4), ner = (1 + Math.cos(2 * Math.PI * x)) / 2;
   const [, p] = L.ROR.dansa(1 + (((x / 2 + 0.25) % 1) + 1) % 1), c = ((x % 8) + 8) % 8, upp = +armUpp * del(4, 5, c) * (1 - del(7, 8, c));
-  return { ...p, x: 30 * amp * s, luta: 4 * amp * s, boj: (p.boj || 0) * amp, lyft: -16 * amp * (1 - ner), strack: -0.028 * amp * ner, bred: 0.018 * amp * ner,
+  return { ...p, x: 36 * amp * s, luta: 2 * amp * s, boj: 3.5 * amp * e, svans: 0.4 * (p.svans || 0) + 9 * amp * ee, oron: [5 * amp * ee, 5 * amp * ee], lyft: -16 * amp * (1 - ner), strack: -0.028 * amp * ner, bred: 0.018 * amp * ner,
     rikt: 0.1 * amp * e, upp: 0.12 * amp * (0.5 - ner), armar: p.armar.map((a, i) => lerp(a * amp, 56 + 6 * s * (i ? -1 : 1), upp)),
     ben: p.ben.map(a => a * amp), benY: [-30 * amp * Math.max(0, s), -30 * amp * Math.max(0, -s)] };
 }
@@ -228,8 +232,12 @@ window.seek = t => {
   NU = Math.min(T0 + t, T1 - 0.001); OFF = (window.NYT ?? NU) - NU;
   const kl0 = KLIPP.findLast(k => k[0] <= NU), K = kl0[1] || utdragning();
   const solo = SOLO = kl0[1] === SOLOK;
-  // fasta utsnitt, ingen åkning i bilderna (granskningen 11: närmare utsnitt i stället för fler åkningar; rörelsen i figurerna)
-  kamera(K[0], K[1], K[2]);
+  // fasta utsnitt; helbilden får en långsam inåkning över hela bilden (QA 2026-12-03 21:28: 1:39–1:48 och 1:51–2:07 stod helt still),
+  // 1,006 → 1,07 mot dansarna, utan takt-pulser (lugn rörelse, inte studsig)
+  // Räknas i den nya sångtiden (NYT), eftersom discots klocka hoppar tillbaka 110,7 → 88,6 mitt i den andra helbilden: [94,0–101,4] och [107,24–118,8].
+  const nyt = NU + OFF, seg = [[94.0, 101.4], [107.24, 118.8]].find(([a, b]) => nyt >= a && nyt < b), helbild = kl0[1] === HEL || (!kl0[1] && NU > 87.3);
+  if (seg && helbild) { const q = sm(kl((nyt - seg[0]) / (seg[1] - seg[0]))); kamera(K[0] + 0.064 * q, K[1], K[2] + 40 * q); }
+  else kamera(K[0], K[1], K[2]);
   ljus(); kula();
   let regn = '';
   for (const n of ['katt', 'hund', 'uggla']) {

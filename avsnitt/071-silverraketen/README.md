@@ -69,3 +69,26 @@ Förslagen och vad som byggdes står i `drama-forslag.md` (13 förslag, 8 byggda
 - 1:33,5–1:36,7 mellanspelet (förslag 7): rymdvarelserna tappar kulan (`TAPP`), den landar mellan kistan och hålet (`NEDSLAG`, `RULL[0]` 1875), rullar framför kistan till katten, som stoppar den med foten (`STOPP`, `FOT`) och sparkar tillbaka den (`SPARK`) i en båge ut åt höger och ner på huvudena (`bKula`); svansen svänger in bakom kroppen under sparken. Kattens jubel i halvbild (8d) utgick.
 - 2:38,5–2:42,7 bild 09h: rymdvarelserna reser sig bakom planeten och vinkar hej då (`#alienhej`, går på `window.NYT`), kort babbel 2:41,2.
 - Ny raket (Sanna 2026-12-03, "new more sleek rocket in flow", "i dont want the sparkles on it", "Use version 3"): `raket-sleek-utan-glitter-3.jpeg` (Flow, bildprompter.md 5b), utklippt med `lager/raket.py` i samma storlek som förut (608 × 825, fönstret (302,7, 399,1) r 113). `RAKET` i `varld.js`, `papper.js`, ritintrots `DETALJ`, konturen och `marke-raket.png` är uppdaterade; `silverglans.js` ritar inga glimtar längre. Äggraketen ligger i `assets/rekvisita/silverraketen/cut/aldre/`.
+
+## Feedback 2026-12-03 17:25 (renderingen med sleek raket)
+- 0:40 resan 04b: månen hoppar upp ett steg och växer på varje "Upp" (29,92 · 30,48 · 31,03), ler stort på "månen" (`UPPS`, `M_ORD` i `resan/scen.js`).
+- 0:47 kortare kritövergång resan → månen: fart 0,6 (1,26 s i stället för 2,1 s), fjärde fältet i `DELAR` i `film/satt-ihop.sh`; kritdragsljudet följer med (atempo).
+- 0:50 två stora skutt i månens tyngd (150 px, huk och studs) när katten kommer ut bakom raketen (`UTX`, `landUt` i `racet-manen/scen.js`).
+- 0:58 halsbandet mindre när det svävar (KS × 1,08, förut 1,4), glansen bakom krymper med.
+- 1:33 rymdvarelserna putsade (`alienSvg` i `kullen/saker.js`): ringarna överlappar till en mjuk kropp, tjockare antenner, kulan utan förskjuten dubbelkontur.
+- 1:57 discot: klappen på det sjungna "klapp" (rad 2 och 4 låg ett halvslag sent; `KLAPP_C`).
+- Dansen mjukare (Sanna "improve dancing more fluid and smooth"): discot 36 px gung, luta 2 + boj 3,5, öron och svans 0,4 slag efter; dansen i raketen (`cockpit-dans/dans.js`) armarna turas om i fyra slag, 56° ± 6°, in och ut på ett slag (förut −40° → 85° varje slag).
+- 2:54 ugglan vinkar med yttervingen (bort från hunden) med `vinkMjuk` och vänder sig mot tittaren. 2:55 alla tre hoppar av glädje två gånger (`GLADHOPP` i `racet-start/scen.js`), in i kritirisen.
+
+## Feedback 2026-12-03 21:28 (renderingen 21:28)
+- 0:29 raketen: ett mjukt glanssvep (ett brett och ett smalt band) var åttonde takt i alla scener, fasen så att ett svep går mitt över raketen på 0:29 (`silverglans.js`, `glans()` i `varld.js`); svepet på ordet "raket" som förut.
+- 1:03 rymdvarelserna: tunnare vit kant (`andel` 0,0045 i `racet-manen` och `slutet` #alienhej; gruppens ram tog med kropparna under hålet, så kanten blev ca 20 px i närbilden) och en glimt med ett ljust svep på huvudets blänk var 2,6 s (`glimtHuvud` i `kullen/saker.js`).
+- 2:19 planeten: ljus kant uppe till vänster, mörkare nere till höger och ett glanssvep över klotet var 3,6 s (`planetGlans` i `varld.js`).
+
+## QA 2026-12-03 kväll (klipp, övergångar och zoom)
+- Kullen 0:18–0:29: 02b–03b en enda bild, kameran glider ut till raketen på "raket" och in igen före kawaiiögonen (förut klipp fram och tillbaka 4 gånger).
+- Månen 1:06: 7i fortsätter 7h:s utsnitt och glider ut (förut hoppklipp mellan nästan samma utsnitt).
+- Discot: helbilderna åker långsamt in 1,006 → 1,07 (räknat i den nya sångtiden, så att klockhoppet 110,7 inte ger ett zoomhopp).
+- Samlingen: långsam inåkning och svaj (stjärnhimlen glider bakom märkena) och en glimt när varje märke landar, mitt i bild och i raden.
+- 09h: närbilden 09hN (två korta klipp, raketen avkapad) är en mjuk inåkning till hela raketen med lågan på vinken och ut igen.
+- Nerfärden hem: fartstreck och tre moln vid sidorna som susar förbi (`hemfart` i `slutet/scen.js`).
