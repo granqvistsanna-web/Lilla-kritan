@@ -13,17 +13,19 @@ from PIL import Image
 from scipy import ndimage
 
 ROT = Path(__file__).resolve().parents[3]
-SRC = ROT / 'assets/rekvisita/silverraketen/original/raket-b-sanna.jpg'
+SRC = ROT / 'assets/rekvisita/silverraketen/original/raket-sleek-utan-glitter-3.jpeg'   # sleek, utan glitter (Sanna 2026-12-03 "Use version 3"); förut raket-b-sanna.jpg (aldre/raket-agg.png)
 HUND = sys.argv[1:] == ['hund']
 UT = ROT / f"assets/rekvisita/{'hundraketen' if HUND else 'silverraketen'}/cut"; UT.mkdir(parents=True, exist_ok=True)
 
-rgb = np.asarray(Image.open(SRC).convert('RGB')).astype(float)
+_im = Image.open(SRC).convert('RGB')
+if _im.height > 1200: _im = _im.resize((round(_im.width * 866 / _im.height), 866), Image.LANCZOS)   # Flow 2K: samma storlek som förut (raketen ca 825 px hög), så att scenernas skalor gäller
+rgb = np.asarray(_im).astype(float)
 # helt i silver (Sanna 2026-12-02: "use fully silver rocket without red"): nosen och fenorna, som är korallröda i bilden, får
 # en lite mörkare silverton. Ljusheten (kornet, skuggorna, linjerna) behålls, bara färgen byts. Mjuk mask efter hur röd pixeln är.
 r_, g_, b_ = rgb[..., 0], rgb[..., 1], rgb[..., 2]
 rod = np.clip((r_ - np.maximum(g_, b_) - 2) / 18, 0, 1)
 lum = 0.3 * r_ + 0.59 * g_ + 0.11 * b_
-ref = np.median(lum[rod > 0.9])
+ref = np.median(lum[rod > 0.9]) if (rod > 0.9).any() else 1.0   # den sleeka raketen har ingen röd färg
 SILVER = np.array([170, 179, 194])                                     # en aning mörkare än skrovet, så att nos och fenor syns
 ny = np.clip(SILVER * (lum / ref)[..., None], 0, 255)
 if HUND:   # två silverraketer i olika toner (Sanna 2026-12-03: "maybe 2 silver rockets? a bit different shades"; turkos förut, aldre/raket-turkos.png):
@@ -35,7 +37,7 @@ if HUND:   # två silverraketer i olika toner (Sanna 2026-12-03: "maybe 2 silver
     ljus = np.clip(LJUS * (lum / ref)[..., None], 0, 255)
     rgb = rgb * (1 - gra[..., None] - rod[..., None]) + skrov * gra[..., None] + ljus * rod[..., None]
 else:
-    rgb = rgb * (1 - rod[..., None]) + ny * rod[..., None]
+    rgb = rgb * (1 - rod[..., None]) + np.nan_to_num(ny) * rod[..., None]
 mn, sat = rgb.min(2), rgb.max(2) - rgb.min(2)
 vit = (mn > 228) & (sat < 22)
 farg = ndimage.binary_opening(~vit, iterations=1)
@@ -45,8 +47,10 @@ fyll = ndimage.binary_fill_holes(ndimage.binary_closing(farg, iterations=6)) | f
 
 # fönstret: den vita skivan i mitten (flood från fönstrets mitt)
 H, W = mn.shape; cx = W // 2
-ys = [y for y in range(int(H * .3), int(H * .65)) if vit[y, cx]]
-y0 = ys[0]; lab2, _ = ndimage.label(vit); fonster = lab2 == lab2[y0 + 5, cx]
+# den största vita ytan som inte når bildkanten (bakgrunden gör det)
+lab2, n2 = ndimage.label(vit); kant_lab = set(np.unique(np.r_[lab2[0], lab2[-1], lab2[:, 0], lab2[:, -1]]))
+storlek = ndimage.sum(vit, lab2, range(1, n2 + 1)); kand = [(storlek[i - 1], i) for i in range(1, n2 + 1) if i not in kant_lab]
+fonster = lab2 == max(kand)[1]
 fy, fx = np.nonzero(fonster); fm = [float(fx.mean()), float(fy.mean())]; fr = float(np.sqrt(fonster.sum() / np.pi))
 
 hojd = np.nonzero(fyll.any(1))[0]; N = round(0.01 * (hojd[-1] - hojd[0]))

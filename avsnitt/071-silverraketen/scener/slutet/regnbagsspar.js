@@ -6,8 +6,9 @@
 (() => {
   const KORN = '/avsnitt/071-silverraketen/scener/kritsvep-korn.png';
   const BRED = 240;   // hela bågens bredd i världen (fem band)
-  // utifrån och in: ljusrosa, ljust lila, silver i mitten, ljusblått, ljust mint; korn = samma färg lite mörkare, i vaxkornet ovanpå
-  const BAND = [['#F2CCDA', '#D9A9BE'], ['#D9CDEF', '#B5A6D8'], ['#EEF1F5', '#AEB8C8'], ['#C8DEF2', '#9DBBDA'], ['#CBEADB', '#9FCDB6']];
+  // utifrån och in fem silvertoner (Sanna 2026-12-03 15:10, 2:11 "make the rainbow silver shades"; förut rosa, lila, silver, blått, mint):
+  // ljust silver, stålgrått, pärlvitt i mitten, blåaktigt silver, mörkare silver; korn = samma färg lite mörkare, i vaxkornet ovanpå
+  const BAND = [['#E4E8EE', '#C3CAD5'], ['#BCC4D0', '#9AA4B3'], ['#F6F7F9', '#D3D8E0'], ['#C9D3E0', '#A3B0C2'], ['#A9B2BF', '#8A94A3']];
   const DEFS = `<defs><filter id="rb-kant" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="17"/><feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter>
     <pattern id="rb-korn" patternUnits="userSpaceOnUse" width="890" height="510" patternTransform="rotate(-8) scale(1.3)"><image href="${KORN}" width="890" height="510"/></pattern>
     <mask id="rb-mask" maskUnits="userSpaceOnUse" x="-20000" y="-20000" width="40000" height="40000"><rect x="-20000" y="-20000" width="40000" height="40000" fill="url(#rb-korn)"/></mask></defs>`;

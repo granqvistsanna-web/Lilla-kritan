@@ -1,0 +1,60 @@
+# Sång v5 (2026-12-03, "Turkåas i havet", Suno, MAP-turks-i-havet (1).m4a, 3:21.2, suno-id 489c54cb) = sang-v5/sang-v5.m4a. Inte inkopplad: ../sang.m4a är fortfarande v4.
+# Whisper large-v3-turbo (whisper-cli). Introt och refräng 1 (0–30 s) är osäkrast (?), whisper hörde dem bara i korta bitar. Inte kontrollerat i örat.
+# Mot v4: bubbelverserna kommer före refrängerna, "Håll i er! Tre, två, ett!" före refräng 2 och 3, discot har ny text (simma, blås en bubbla, hoppa upp, klappa)
+# och slutet har "Upp, upp, upp" många gånger. Avvikelser i whisper i [hakparentes].
+0:00?   Titta, titta, en ubåt!   [whisper "urbåt"]
+0:05?   Vilken färg? Turkos!  Vilken färg? Turkos!
+0:10?   Den kan åka under vattnet.
+0:15.4? Ner, ner, ner.
+0:17.0? Är ni redo?
+0:18?   Tre, två, ett!
+0:20.0? REFRÄNG 1 Ner i havet, ner i havet,
+0:22?   Djupt, djupt, djupt!
+0:24?   Blubb, blubb!   [whisper "Plupp"]
+0:25?   Ner i havet, ner i havet,
+0:27?   Ubåten är turkos, turkos!
+0:35.48 BUBBLA 1 Bubblor, bubblor, vad är där? (0:42.64) Bubblor, bubblor, vad är där?   [whisper "vad är det är"]
+0:44.82 En fisk, en fisk, fisken är (0:47.50) turkos, turkos!
+0:50.12 BUBBLA 2 Bubblor, bubblor, vad är där? (0:52.62) Bubblor, bubblor, vad är där?
+0:54.62 En korall, en korall, korallen är (0:57.67) turkos, turkos!
+1:00.44 Håll i er!
+1:01.76 Tre,  1:02.72 två,  1:03.68 ett!
+1:04.28 REFRÄNG 2 Ner i havet, ner i havet,
+1:07.52 Djupt, djupt, djupt!
+1:09.10 Blubb, blubb!
+1:10.02 Ner i havet, ner i havet,
+1:12.52 Ubåten är (1:14.02) turkos, (1:15.52) turkos!
+1:20.67 BUBBLA 3 Bubblor, bubblor, vad är där? (1:27.58) Bubblor, bubblor, vad är där?
+1:29.82 En mussla, en mussla, (1:31.18) musslan är (1:32.44) turkos, turkos!
+1:34.78 En stor, stor bubbla, vad är där? (1:37.30) En stor, stor bubbla, vad är där?
+1:39.76 En sten, en sten, stenen är (1:42.48) turkos, turkos!
+1:45.59 Håll i er!
+1:46.68 Tre,  1:47.72 två,  1:48.71 ett!
+1:49.26 REFRÄNG 3 Ner i havet, ner i havet,
+1:52.48 Djupt, djupt, djupt!
+1:54.06 Blubb, blubb!
+1:55.12 Ner i havet, ner i havet,
+1:57.48 Ubåten är (1:58.94) turkos, (2:00.51) turkos!
+2:05.36 DISCOT Nu ska vi dansa!   [whisper-tiden 2:05–2:11 är utdragen, osäker]
+2:10.98 Simma, simma, (2:12.30) simma, simma,
+2:13.66 Blås en bubbla, (2:14.80) blås en bubbla,   [whisper "Blåsen, bubbla"]
+2:16.14 Hoppa upp! (2:17.18) Hoppa upp!
+2:18.40 En gång till!
+2:19.70 Simma, simma, (2:21.12) simma, simma,
+2:22.34 Blås en bubbla, (2:23.64) blås en bubbla,
+2:24.78 Hoppa upp! (2:25.92) Hoppa upp!
+2:27.10 Nu klappar vi!
+2:28.59 Klappa, klappa, (2:31.08) klappa, klappa,
+2:31.62 Blås en bubbla, (2:33.62) blås en bubbla,
+2:34.82 Hoppa upp! (2:35.90) Hoppa upp!
+2:37.08 Sista gången!
+2:38.56 Tre,  2:39.02 två,  2:39.46 ett!
+2:39.74 REFRÄNG 4 Ner i havet, ner i havet,
+2:42.36 Djupt, djupt, djupt!
+2:43.96 Blubb, blubb!
+2:44.98 Ner i havet, ner i havet,
+2:47.34 Ubåten är (2:48.80) turkos, (2:50.18) turkos!
+2:55.33 SLUTET Fisken, (2:58.35) korallen, (3:01.89) musslan, (3:03.16) stenen,   [whisper-tiderna utdragna, osäkra]
+3:04.18 Allt är turkos, (3:06.88) turkos, (3:08.44) turkos!
+3:10.10 Upp, upp, upp, (3:11.38) hej då havet, (3:12.96) hej då, (3:14.11) hej då!
+3:14.79 Upp, upp, upp, upp, upp, upp, upp, upp, upp …   [whisper-tiderna efter 3:16 är osäkra]

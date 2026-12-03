@@ -13,6 +13,16 @@ const RS = 1.05, C = [960, -4300], MR = 230, DX = 330;   // rymden högst upp i 
 const MITT = RAKET.fot - RAKET.mitt[1];
 const ID = [['9a', T0], ['9b', 57.7], ['9c', 58.85], ['9d', 62.9], ['9e', 64.85]];
 const GLITTRAR = 57.8, LOV = [58.95, 62.75], HEJ = [63.44, 64.3], SKRATT = 64.9, NER = [64.85, 67.4];
+// Dramatik 2026-12-03 (../../drama-forslag.md 9): ett stjärnfall på sista "hej" (ny sångtid ca 75,5–76,45, här i Silverracets klocka) drar
+// snett ner över himlen och försvinner bakom månen, i skärmens mått (SF) så att det aldrig går framför raketen eller månens ansikte. Katten följer det med blicken.
+const STJF = [64.02, 64.81], SF = [[1040, 95], [1440, 265]];
+const stjU = t => kl((t - STJF[0]) / (STJF[1] - STJF[0])), stjP = u => { const p = 0.35 * u + 0.65 * sm(u); return [lerp(SF[0][0], SF[1][0], p), lerp(SF[0][1], SF[1][1], p)]; };
+function stjarnfall(K) { const u = stjU(NU); if (u <= 0 || u >= 1) return '';
+  const a = Math.sin(Math.PI * u), [sx, sy] = stjP(u), dx = SF[1][0] - SF[0][0], dy = SF[1][1] - SF[0][1], n = Math.hypot(dx, dy), w = (x, y) => [K.cx + (x - 960) / K.z, K.cy + (y - 540) / K.z];
+  const [hx, hy] = w(sx, sy);
+  return [[230, 0.18, 8], [150, 0.3, 5.5], [75, 0.5, 3.5]].map(([l, o, b]) => { const [tx, ty] = w(sx - dx / n * l * a, sy - dy / n * l * a);
+    return `<line x1="${f1(tx)}" y1="${f1(ty)}" x2="${f1(hx)}" y2="${f1(hy)}" stroke="#FFF4D6" stroke-width="${f1(b / K.z)}" stroke-linecap="round" opacity="${f1(o * a)}"/>`; }).join('')
+    + silverGnista(hx, hy, 15 * a / K.z, 60 * u); }
 
 // --- raketerna: { mitt x, y, lutning v, skala s, bak } per sångtid, n 0 katten, 1 hunden ---------------------------------------
 const lovTh = t => Math.PI + 0.25 - (2 * Math.PI + 0.5) * ((u) => 0.45 * u + 0.55 * sm(u))(kl((t - LOV[0]) / (LOV[1] - LOV[0])));   // vänster → under (framför) → höger → över (bakom)
@@ -64,6 +74,9 @@ function figur(id, n) {
   else if (id === '9c') f = ans(L, 'glad', 'jatteglad', 0.6 + 0.4 * Math.sin(NU * 2.2 + n) ** 2);
   else if (id === '9d') { const m = del(62.95, 63.3, NU);   // vänder sig mot den andra raketen och vinkar; den andra vinkar tillbaka på nästa "hej"
     f = { ...ans(L, 'glad', 'jatteglad', 0.4 + 0.6 * puls(hej - 0.2, hej, 64.6, 64.85, NU)), titt: [-sg * 10 * m, -2 * m] }; p = { rikt: -sg * 0.6 * m, upp: 0.2 };
+    const sf = n ? 0 : puls(STJF[0] - 0.05, STJF[0] + 0.15, STJF[1] - 0.05, STJF[1] + 0.1, NU);   // stjärnfallet: öppna ögon, blicken följer det (katten i fönstret ca 544, 604 i bild)
+    if (sf) { const [sx, sy] = stjP(stjU(NU)), dx = sx - 544, dy = sy - 604, d = Math.hypot(dx, dy);
+      f = { ...ans(L, 'glad', 'jatteglad', 0.4 * (1 - sf)), titt: [lerp(f.titt[0], 10 * dx / d, sf), lerp(f.titt[1], 10 * dy / d, sf)] }; }
     vk = puls(hej - 0.4, hej, 64.45, 64.85, NU); vs = NU < hej ? 0 : Math.sin(2 * Math.PI * 1.25 * (NU - hej)) * del(hej, hej + 0.25, NU); }
   else { f = ans(L, 'glad', 'jatteglad', 0.5 + 0.5 * puls(SKRATT, SKRATT + 0.3, 66.2, 66.6, NU)); p = { upp: -0.4, rikt: 0.15 * sg }; }   // tittar ner mot månen
   let P = pos(L, p, liv(0.6 + 0.1 * n));
@@ -107,13 +120,13 @@ window.seek = t => {
   else { const u = sm((NU - NER[0]) / 2.4); K = kamera(lerp(1.1, 1.35, u), C[0], C[1] - lerp(420, 330, u)); }   // ner mot månen, drar in lite
   K9d = K; $('mane').innerHTML = manen(id);
   const [r0, rb0] = rok(id, 0), [r1, rb1] = ENSAM ? ['', ''] : rok(id, 1);
-  $('rok').innerHTML = r0 + r1; $('rokbak').innerHTML = rb0 + rb1;
+  $('rok').innerHTML = r0 + r1; $('rokbak').innerHTML = rb0 + rb1 + (id === '9d' ? stjarnfall(K) : '');   // stjärnfallet bakom månen
   $('gnistor').innerHTML = glitter(id);
   boil(NU); window.kant?.uppdatera();
 };
 const E = 'assets/ljud/effekter/';
 window.LJUD = [['sus/sus-1', T0, 0.7, 2.2], ['tindra/tindra-1', GLITTRAR, 0.3, 1.6], ['glitter/glitter-2', GLITTRAR + 0.1, 0.4, 1.6], ['maansken/maansken-2', 58.9, 0.3, 3.0],
-  ['swoosh/swoosh-3', 59.6, 3.5, 1.2], ['swoosh/swoosh-4', 61.1, 3.7, 1.2], ['fniss/fniss-6', SKRATT + 0.05, 1.0, 1.6], ['sus/sus-1', 65.6, 0.5, 1.8]]   // nivåerna som i förra refräng 2 (ca −20 till −24 dB)
+  ['swoosh/swoosh-3', 59.6, 3.5, 1.2], ['swoosh/swoosh-4', 61.1, 3.7, 1.2], ['tindra/tindra-2', STJF[0] + 0.1, 0.2, 1.0], ['fniss/fniss-6', SKRATT + 0.05, 1.0, 1.6], ['sus/sus-1', 65.6, 0.5, 1.8]]   // nivåerna som i förra refräng 2 (ca −20 till −24 dB)
   .map(([n, s, vol, langd]) => ({ fil: `${E}${n}.m4a`, t: s - T0, vol, langd, fadeIn: 0.002 }));
 window.ready = (async () => {
   await laddaRiggar();

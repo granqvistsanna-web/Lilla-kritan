@@ -1,6 +1,7 @@
 // 071 Silversången 03d: inne i silverraketen på "Tre, två, ett" (Sanna 2026-12-02: "we see inside the rocket the cat and control
 // panel on takeoff, then the fire of engine"). Allt i kod: mellangrå silvervägg, en
 // kontrollpanel med tre lampor och en stor gul knapp. Inget fönster (Sanna 2026-12-02: "remove window"). Katten sitter bakom panelen, lamporna tänds och klistermärkena 3 · 2 · 1 slås upp
+// Klistermärkena 3 · 2 · 1 neutrala: ljus platta #ECEAE5, skiffergrå siffror (Sanna 2026-12-03 0:30, som discots dansmärke).
 // på orden, på "ett" trycker katten på knappen och allt skakar till. Sångtid 22,3–23,8; sedan resan (närbild på motorn).
 // Silverracet (2026-12-03): tillbaka i filmen på nya sångens "Tre (19,5), två (20,2), ett (21,0)", från klippet 19,27 (på slaget) till 21,3; sedan resan.
 // Supersnabba Silver Raket (2026-12-03): "Tre (20,8), två (21,4), ett (22,0)", från klippet 20,57 till 22,3; sedan resan ("Wiii!" 22,5).
@@ -67,7 +68,7 @@ window.seek = t => {
   panel(); katt();
   const sk = puls(TRYCK + 0.05, TRYCK + 0.1, TRYCK + 0.12, TRYCK + 0.17, NU), z = 1.04 + 0.08 * del(TRYCK - 0.15, TRYCK + 0.15, NU);   // ett kort skak och en kort åkning på "ett", sedan helt stilla 23,67–23,89 före lyftet (granskningen D1, p. 11)
   kamera(z, 960 + 4 * Math.sin(NU * 53) * sk, 540 + 3 * Math.sin(NU * 47) * sk);
-  $('over').innerHTML = `<rect width="1920" height="1080" fill="#FFB27A" opacity="0.07" style="mix-blend-mode:soft-light"/><rect width="1920" height="1080" fill="url(#vinjettc)" opacity="0.13"/>` + ORD.map((t0, i) => klistermarke(NU, { skiva: '#4C6FE0', linje: '#FFF8E0', x: 200, y: 260 + 205 * i, d: 200, t0, siffra: String(3 - i), tilt: [-5, 4, -4][i], gung: true })).join('');
+  $('over').innerHTML = `<rect width="1920" height="1080" fill="#FFB27A" opacity="0.07" style="mix-blend-mode:soft-light"/><rect width="1920" height="1080" fill="url(#vinjettc)" opacity="0.13"/>` + ORD.map((t0, i) => klistermarke(NU, { skiva: '#ECEAE5', linje: '#5E6472', x: 200, y: 260 + 205 * i, d: 200, t0, siffra: String(3 - i), tilt: [-5, 4, -4][i], gung: true })).join('');
   boil(NU); window.kant?.uppdatera();
 };
 const E = 'assets/ljud/effekter/';

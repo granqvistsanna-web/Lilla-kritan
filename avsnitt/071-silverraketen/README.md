@@ -44,3 +44,28 @@ node avsnitt/071-silverraketen/scener/render.mjs avsnitt/071-silverraketen/scene
 - Cockpit: fönstret borta. Resan: molnbandet ersatt av tre stora moln med luckor (två framför raketen, ett bakom).
 - Månscenen två slag längre (till sångtid 64,464, närbilden på ringen) och en kritövergång (b, silver) in i refräng 2, som börjar 64,464.
 - Discot: större djur, renare rum i 013:s stil (se raden ovan). Slutet: glesare glitterregn och stjärnring (8 stjärnor); 09c börjar med raketen och månen där 09b slutar och drar ut till helbilden i stället för ett hårt hopp.
+
+## Feedback 2026-12-03 14:20
+- Refräng 2: ingen hjälm inne i raketen (`refrang2/scen.js`).
+- Discot som 012 Blå sångens disco i silver: 012:s `disco-bla.png` färgad till silver i kod, sex breda käglor och vita fläckar, djuren 495 px (385 / 1025 / 1575, fötterna 1000), solot 1,32. Dansmärket på neutral ljus platta (#ECEAE5) med skiffergrå motiv.
+- Samlingen: märkena mitt i bild mot stjärnhimlen, ingen planet och ingen raket; raden glider till mitten och växer när alla tre sitter. Klippen mellan märkena är `scener/cockpit-dans/` (katten dansar i takt inne i raketen, halsbandet på), inklippt i `film/satt-ihop.sh` (slutet 16,33–17,31 och 25,06–26,97 → `slutet/slutet-dans.mp4`).
+- Månen 0:50/1:12 (spaden, in i raketen utan övergång) och flaggan 2:55 görs i sessionen "071: QA-fixar på månen och kullen".
+
+## Feedback 2026-12-03 15:10 (renderingen 14:55)
+- 0:30 cockpit: siffermärkena 3 · 2 · 1 neutrala, ljus platta #ECEAE5 och skiffergrå siffror (som dansmärket).
+- 0:50 och 1:13 månen: katten går ut och in bakom raketen utan klipp (som på kullen; `RK.bak` i `racet-manen/scen.js`, klippt under fenorna, spaden följer med bakom skrovet). Ut: dyker ner i fönstret 40,25, skuttar fram bakom raketens högra sida 40,55–41,85 medan kameran glider från raketen (zoom 1,1, knyck på landningen) till 7b. In: skuttar bakom raketen 62,75–63,85, kameran följer, huvudet dyker upp i fönstret utan hjälm 63,95, lyfter 64,5. 7l finns inte längre.
+- 1:11 raketen större (RS 0,88, förut 0,72) och 7j nära på raketen (zoom 1,32).
+- 1:59 discot: blandningen vid klockhoppet (ny sångtid 110,7) 1,1 s i stället för 0,5 s.
+- 2:11 silverregnbågen i fem silvertoner. 2:15 sista refrängens 09a 18 % längre ut.
+- 2:12 och 2:22: dansen i raketen ligger nu i 09a2 (närbilden på fönstret), inte inklippt i samlingen. Samlingen är en lugn bild utan zoomknyckar och börjar 126,95 (ingen tom stjärnhimmel efter 09c).
+
+## Dramatik 2026-12-03 (förhandsvisning, `--snabb`)
+Förslagen och vad som byggdes står i `drama-forslag.md` (13 förslag, 8 byggda). Ändrat i `racet-manen/scen.js`, `slutet/scen.js` och `refrang2/scen.js`:
+- 0:48,6 landningen: silverglimtar rullar ut över marken från raketen (`LAND.k`), svagt glitterljud.
+- 0:52,4–0:55,0 grävandet: den vida bilden 7c är borta, 7b2 står kvar över alla tre tagen. Tag ett och två ger var sin gråsten (`grav()`), katten följer stenen med blicken (`nej`).
+- 0:55,0–0:56,3 ny bild 7c2: silversken och strålar ur gropen före kistan (`gropSken` i `#glod`), tindra-ljud.
+- 1:02,0 närbilden på hålet (7g) börjar 53,3 i stället för 54,1: bubblor, antenner, den mintgröna tittar upp och dyker ner (`KIK`). Den lila är blyg och reser sig helt först på ekot (`BLYG`).
+- 1:24,2–1:25,2 refräng 2 (förslag 9): ett stjärnfall på sista "hej", bakom månen och fritt från raketen (`stjarnfall()` i `#rokbak`, `STJF`, mätt i skärmens mått `SF`), katten följer det med öppna ögon, svagt tindra-ljud.
+- 1:33,5–1:36,7 mellanspelet (förslag 7): rymdvarelserna tappar kulan (`TAPP`), den landar mellan kistan och hålet (`NEDSLAG`, `RULL[0]` 1875), rullar framför kistan till katten, som stoppar den med foten (`STOPP`, `FOT`) och sparkar tillbaka den (`SPARK`) i en båge ut åt höger och ner på huvudena (`bKula`); svansen svänger in bakom kroppen under sparken. Kattens jubel i halvbild (8d) utgick.
+- 2:38,5–2:42,7 bild 09h: rymdvarelserna reser sig bakom planeten och vinkar hej då (`#alienhej`, går på `window.NYT`), kort babbel 2:41,2.
+- Ny raket (Sanna 2026-12-03, "new more sleek rocket in flow", "i dont want the sparkles on it", "Use version 3"): `raket-sleek-utan-glitter-3.jpeg` (Flow, bildprompter.md 5b), utklippt med `lager/raket.py` i samma storlek som förut (608 × 825, fönstret (302,7, 399,1) r 113). `RAKET` i `varld.js`, `papper.js`, ritintrots `DETALJ`, konturen och `marke-raket.png` är uppdaterade; `silverglans.js` ritar inga glimtar längre. Äggraketen ligger i `assets/rekvisita/silverraketen/cut/aldre/`.

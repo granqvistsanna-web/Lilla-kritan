@@ -1,6 +1,7 @@
 #!/bin/bash
 # 070 Turkosa sången: introt (8,7 s, hela jingeln), ritintrot (8,6 s; sången börjar 4,5 s in), sju sångscener + discot och prenumerera-kortet, som 008:s satt-ihop.sh.
-# Avsnittstid = sångtid + 13,2. Sången v4 (../sang.m4a, "Turkåas i havet", 2:37,6, 2026-12-03; v3 i sang-v3/, v2 i sang-v2/) oklippt.
+# Avsnittstid = sångtid + 13,2. Sången v5 (../sang.m4a, "Turkåas i havet", 3:21,2, 2026-12-03; v4 i sang-v4/, v3 i sang-v3/, v2 i sang-v2/) oklippt.
+# v5: scenerna spelas i v5-tid genom V54 i scener/varp.js (v5 → v4 ord för ord). Svepet ut ur discot: klippet v5 156,81, "Tre" 158,26, UT_IN 0,15 öppnar 158,16.
 # Scenerna är byggda för v2 och spelas i v4-tid genom scener/varp.js. v4 har en refräng till: scener/refrang3/ (kopia av refrang2) mellan bubblor2 och discot. Kritövergångar (skillen kritovergang), alla turkosa (Sanna 2026-12-02):
 # sångintrot → ritintrot (a klotter), refrang3 → discot (a klotter från höger, före "Nu ska vi dansa!" 103,4 i v4) och discot → sista refrängen (b snurra; UT_IN s in i sista refrängen så att svepet är öppet före "Tre" 120,9):
 # skarv.sh kortar inga klipp, så alla scengränser ligger kvar på sångens tider. Effekterna +3 dB, introts +6 dB, −14 LUFS / −1,5 dBTP.

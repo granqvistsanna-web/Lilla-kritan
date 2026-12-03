@@ -7,7 +7,7 @@
   // fasta blänk: en lång kant till vänster, en tunn bredvid, nosen, högerkanten, ringen runt fönstret
   const BLANK = [[148, 400, 24, 175, 10, 0.34], [192, 360, 8, 110, 8, 0.26], [222, 100, 15, 42, 32, 0.4], [528, 500, 10, 95, -14, 0.2]];   // en tredjedel svagare, en färre (Sanna 2026-12-02: "a bit less light effects")
   // glimtar där bilden redan har ritade stjärnor, plus nosen, ringen och fenorna
-  const GLIMT = [[462, 232], [120, 630], [565, 640]];   // tre glimtar i stället för sju, där bilden redan har ritade stjärnor
+  const GLIMT = [];   // inga glimtar (Sanna 2026-12-03: "i dont want the sparkles on it"); förut [[462, 232], [120, 630], [565, 640]] där äggraketen hade ritade stjärnor   // tre glimtar i stället för sju, där bilden redan har ritade stjärnor
   window.silverGlans = (t, { svep = false } = {}) => {   // svep bara när scenen ber om det (på ett ord)
     const p = 0.92 + 0.08 * Math.sin(t * 2.1);   // pulserar mindre
     let h = `<g fill="#fff">${BLANK.map(([x, y, rx, ry, v, o]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${v} ${x} ${y})" opacity="${f(o * p)}"/>`).join('')}</g>`;

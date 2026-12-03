@@ -12,7 +12,10 @@ const SLAG = 0.6965, B0 = 102.27, takt = S => (S - B0) / SLAG, slag = n => B0 + 
 const GUNG = y => Math.sin(Math.PI / 2 * Math.cos(Math.PI * y));                              // ±1 på slaget, mjukt emellan
 const MORK = '#0E4A46';   // väggens mörker och skuggorna (turkos)
 
-const TAB = VARP.discot, F3 = TAB[0][0], T3 = TAB[TAB.length - 1][0];
+// v5 (2026-12-03): sången som spelas är v5. S i koden är fortfarande v4-tid (händelserna, orden); V54.discot (../varp.js) ger S ur v5-tiden.
+// Gunget, ljuset, nallen och märket går på v5:s egna slag (PULS, 96 bpm, baskaggen 124,455 i v5), så att dansen är i takt fast orden ligger glesare.
+const TAB = VARP.discot, T54 = V54.discot, F3 = T54[0][0], T3 = T54[T54.length - 1][0];
+const PULS = S => (tid45('discot', S) - 124.455) / 0.625;
 window.DURATION = T3 - F3; window.SANG = [F3, T3];
 
 // ---------- orden i v4 (whisper-start → slag) ----------
@@ -38,8 +41,8 @@ const KLTID = [[114.8, 0], [KLAPP[0], 1], [KLAPP[1], 1.5], [KLAPP[2], 2], [KLAPP
 const klappT = S => { if (S <= KLTID[0][0] || S >= KLTID[4][0]) return -1;
   const i = KLTID.findLastIndex(q => q[0] <= S), [a, A] = KLTID[i], [b, B] = KLTID[i + 1]; return mix(A, B, (S - a) / (b - a)); };
 const PLOPP = 'assets/ljud/effekter/plopp/plopp-1.m4a';
-window.LJUD = [{ fil: PLOPP, t: slag(POPP1) - F3, vol: 0.6, langd: 0.6 }, { fil: 'assets/ljud/effekter/pop/pop-1.m4a', t: slag(17.65) - F3, vol: 0.4, langd: 0.6 },
-  ...[POPP2, POPP3].flatMap(p => [0, 0.07, 0.14].map(d => ({ fil: PLOPP, t: slag(p) - F3 + d, vol: 0.5, langd: 0.6 })))];
+window.LJUD = [{ fil: PLOPP, t: tid45('discot', slag(POPP1)) - F3, vol: 0.6, langd: 0.6 }, { fil: 'assets/ljud/effekter/pop/pop-1.m4a', t: tid45('discot', slag(17.65)) - F3, vol: 0.4, langd: 0.6 },
+  ...[POPP2, POPP3].flatMap(p => [0, 0.07, 0.14].map(d => ({ fil: PLOPP, t: tid45('discot', slag(p)) - F3 + d, vol: 0.5, langd: 0.6 })))];
 
 // ---------- figurerna ----------
 // Elefanten till vänster, alpackan i mitten, apan till höger. mun = munnen i riggen, fas = blinkfas.
@@ -102,7 +105,7 @@ function klappa(n, S, p) {
 // Vem gör vad. Omgång 1 en dansare per rörelse (bild 24–26), omgång 2 och 3 alla.
 function dansare(n, S) {
   const x = takt(S), F0 = FIG[n];
-  let p = gung(x, 1), f = L[n].param('glad');
+  let p = gung(PULS(S), 1), f = L[n].param('glad');
   p = plus(p, R.dansa(x, n));
   if (n === 'alma') p = plus(vagt(p, 1 - 0.5 * simVikt(x, SIM1)), R.simma(x, SIM1, n));
   if (n === 'elsa') p = plus(vagt(p, 1 - 0.7 * blasVikt(x)), R.blasa(x));
@@ -119,7 +122,7 @@ function dansare(n, S) {
   if (x > 1.9 && x < 3.5 || iLuften(x, HOPP2) || iLuften(x, HOPP3) || klappT(S) > 0.3) f = ans(n, 'glad', 'jatteglad', 1);
   if (n === 'alfons' && iLuften(x, HOPP1)) f = ans(n, 'glad', 'jatteglad', 1);
   // munnen öppen bara på slaget och liten (fargsang-v2: 0,72)
-  const ner = (1 + Math.cos(2 * Math.PI * x)) / 2;
+  const ner = (1 + Math.cos(2 * Math.PI * PULS(S))) / 2;
   if (f.mun && f.mun[0] > 0) f = { ...f, mun: [f.mun[0] * 0.72 * ner, f.mun[1] * 0.72 * ner, f.mun[2], f.mun[3]], streck: ner < 0.3 ? 1 : 0 };
   // blåsa: o-mun (bara elefanten; omgång 1 med kawaiiögon)
   const blas = n === 'elsa' ? del(6.3, 6.6, x) * (1 - del(8.2, 8.5, x)) : 0, blas2 = n === 'elsa' ? Math.max(del(15.0, 15.35, x) * (1 - del(16.3, 16.7, x)), del(21.0, 21.3, x) * (1 - del(22.3, 22.7, x))) : 0;
@@ -128,7 +131,7 @@ function dansare(n, S) {
   if (titt > 0.3) f = { ...f, titt: [0, -6 * titt] };
   f = { ...f, armar: L[n].NEUTRAL.armar };   // ansiktets armar neutrala, posen styr
   if (harSaker(n, S)) p = { ...p, fram: [1, 1], klapp: 0, hand: 0, armar: [0, 0] };   // håller flaskan och pinnen framför magen
-  return { f: blink(f, S, F0.fas), p, x: F0.x, y: GOLV, s: F0.s };
+  return { f: blink(f, tid45('discot', S), F0.fas), p, x: F0.x, y: GOLV, s: F0.s };
 }
 
 function ritaFigur(n, d, X, Y, skala) {
@@ -201,8 +204,8 @@ function saker(n, S) {
 // blinkar, öppnar munnen på "dansa". Bara i helbilderna. (Elementens id heter fortfarande nalle*.)
 function nallen(S, syns) {
   $('nalle').style.display = syns ? '' : 'none'; if (!syns) return;
-  const x = takt(S), s = GUNG(x - 0.15), k = 225 / 867, b = ((S + 0.7) % 3.3) > 3.16 || (x > NOS_B[1] && x < NOS_B[1] + 0.9) ? 1 : 0, mun = 0.5 * bula(x, 2.1, 0.8);   // blinkar och ler när bubblan poppar på nosen
-  $('nalleT').setAttribute('transform', `translate(92 1010) rotate(${(4 * s).toFixed(2)}) translate(0 ${(-6 * (1 + Math.cos(2 * Math.PI * x)) / 2).toFixed(1)}) scale(${k}) translate(-338 -862)`);
+  const x = takt(S), xp = PULS(S), s = GUNG(xp - 0.15), k = 225 / 867, b = ((S + 0.7) % 3.3) > 3.16 || (x > NOS_B[1] && x < NOS_B[1] + 0.9) ? 1 : 0, mun = 0.5 * bula(x, 2.1, 0.8);   // blinkar och ler när bubblan poppar på nosen
+  $('nalleT').setAttribute('transform', `translate(92 1010) rotate(${(4 * s).toFixed(2)}) translate(0 ${(-6 * (1 + Math.cos(2 * Math.PI * xp)) / 2).toFixed(1)}) scale(${k}) translate(-338 -862)`);
   $('nalleAns').innerHTML = nalleAnsikte(b, mun);
 }
 
@@ -220,9 +223,9 @@ const RUTOR = (() => { const W = 1920, H = 1080, GY = 0.64 * H, VP = [W / 2, -1.
   for (let j = 0; j < 5; j++) for (let i = 0; i < 15; i++) { const [y0, y1] = [rader[j], rader[j + 1]];
     u.push({ i, j, d: `M${at(xs[i], y0).toFixed(1)} ${y0.toFixed(1)}L${at(xs[i + 1], y0).toFixed(1)} ${y0.toFixed(1)}L${at(xs[i + 1], y1).toFixed(1)} ${y1.toFixed(1)}L${at(xs[i], y1).toFixed(1)} ${y1.toFixed(1)}Z` }); }
   return u; })();
-const KULA_IN = [102.2, 103.0];   // kulan hänger redan där när svepet öppnar
+const KULA_IN = [98.0, 98.8];   // kulan hänger redan där när svepet öppnar (v5: scenen börjar redan vid v4 99,0)
 function ljus(S) {
-  const x = takt(S), sl = Math.exp(-3 * ((x % 1 + 1) % 1)), on = del(KULA_IN[0], KULA_IN[1], S), n = Math.floor(x / 4), ov = klm((x / 4 - n) * 4 / 1.1);
+  const x = PULS(S), sl = Math.exp(-3 * ((x % 1 + 1) % 1)), on = del(KULA_IN[0], KULA_IN[1], S), n = Math.floor(x / 4), ov = klm((x / 4 - n) * 4 / 1.1);
   let s = `<rect width="1920" height="691" fill="${MORK}" opacity="${(0.08 * on).toFixed(3)}"/>`;   // väggen mörknar bara lite (Sanna 2026-12-02)
   // golvrutorna: en ny uppsättning tänds på varje slag i nästa färg och slocknar mjukt till nästa slag
   const nb = Math.floor(x), fb = x - nb, glod = Math.exp(-2.6 * fb) * (1 - Math.exp(-fb * 30));
@@ -341,8 +344,8 @@ window.ready = (async () => {
     g.fig = L[n].figur(0, 0, 1, g); g.fig.removeAttribute('transform'); NOD[n] = g; }
   // vänta tills alla bilder är avkodade, så att första bildrutan i varje bit är hel
   await Promise.all([...document.querySelectorAll('image')].map(i => { const im = new Image(); im.src = i.getAttribute('href'); return im.decode().catch(() => {}); }));
-  window.seek = t => scen(varpTid(TAB, F3 + t));
-  scen(varpTid(TAB, F3));
+  window.seek = t => scen(varpTid(TAB, tid54('discot', F3 + t)));
+  scen(varpTid(TAB, tid54('discot', F3)));
   return true;
 })();
 // I webbläsaren: spelar i loop (klick spelar sången från början). Renderingen sätter window.stilla via seek och styr själv.
@@ -350,5 +353,5 @@ if (!navigator.webdriver) window.ready.then(() => {
   const ljud = new Audio('../../sang.m4a'); let t0 = performance.now();
   document.addEventListener('click', () => { if (ljud.paused) { ljud.currentTime = F3; ljud.play(); } else ljud.pause(); });
   (function loop() { let S = ljud.paused ? F3 + ((performance.now() - t0) / 1000) % (T3 - F3) : ljud.currentTime;
-    if (!ljud.paused && S >= T3) ljud.currentTime = F3; scen(varpTid(TAB, S)); requestAnimationFrame(loop); })();
+    if (!ljud.paused && S >= T3) ljud.currentTime = F3; scen(varpTid(TAB, tid54('discot', S))); requestAnimationFrame(loop); })();
 });

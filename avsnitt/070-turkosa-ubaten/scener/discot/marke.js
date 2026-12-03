@@ -20,7 +20,7 @@ const mLinje = `<path d="M-60 44H60" stroke="${MBRUN}" stroke-width="6" stroke-l
 // såpbubblan i märket: samma som i scenen (bubbla i scen.js), på guldskivan med en mörkare turkos kant så att den syns
 const mBubbla = (x, y, r) => bubbla(x, y, r, 1, 0) + `<circle cx="${x}" cy="${y.toFixed(1)}" r="${(r + 1.5).toFixed(1)}" fill="none" stroke="#2BB3A5" stroke-width="3.5" opacity="0.9"/>`;
 function markMotiv(typ, t) {
-  const x = takt(t), n = Math.floor(x), p = x - n, s = Math.sin(Math.PI / 2 * Math.cos(Math.PI * x));
+  const x = PULS(t), n = Math.floor(x), p = x - n, s = Math.sin(Math.PI / 2 * Math.cos(Math.PI * x));
   // simtag: en tass i taget högst upp på slaget, över en våg
   if (typ === 'simma') { const c = (1 + Math.cos(Math.PI * (x - 201))) / 2;
     return `<path d="M-62 30Q-46 18 -31 30T0 30T31 30T62 30" fill="none" stroke="${MTURK}" stroke-width="7" stroke-linecap="round"/>` + [c, 1 - c].map((h, i) => mTass((i ? 1 : -1) * (30 - 8 * h), 22 - 62 * h, 20, 26, (i ? 1 : -1) * (24 - 30 * h))).join(''); }

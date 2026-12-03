@@ -168,6 +168,7 @@ function samlingen(S) {
 // Vågens framkant (bildens x) går över bilden på 1,5 s från "Allt". revGlitter: glitter över hela revet på andra "turkos" (samma i hejda).
 const turkVag = S => mix(-300, 2350, ease(del(ALLT - 0.1, ALLT + 1.4, S)));
 document.getElementById('defs')?.insertAdjacentHTML('beforeend', `<linearGradient id="turkvaggrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7FF0E0" stop-opacity="0"/><stop offset=".75" stop-color="#A6F7EC" stop-opacity=".8"/><stop offset="1" stop-color="#A6F7EC" stop-opacity="0"/></linearGradient>`);
+const verklig = t4;   // kit.js t4 (verklig tid); b35 har ett eget t4 (fjärde märket)
 function b35(S) {
   // Samlingen utan ubåt (Sanna 2026-12-03, "make stickers section less busy, no boat just stickers in center"): från första märket
   // bara vattnet och revet i helbild, och märkena i en rad mitt i bild (samlingen() i over). Före det: jättebubblan spricker vid ubåten.
@@ -175,7 +176,7 @@ function b35(S) {
     // "Allt är turkos, turkos!" (drama 2 #1): på "Allt" går en mjuk turkos ljusvåg från vänster till höger över revet; korallerna den
     // passerar blir turkosa och står kvar så. På andra "turkos" glittrar hela revet (märkena glittrar på första, samlingen()).
     const wx = turkVag(S); TURKV = x => klm((wx - x) / 260);
-    revLangBak(S, pan, { stjarna: false, djup: DJUPS }); revLangFram(S, pan);
+    revLangBak(verklig(S), pan, { stjarna: false, djup: DJUPS }); revLangFram(verklig(S), pan);   // revets gung i verklig tid (v5 håller länge före "Fisken")
     ra(R(), 'turkvag', wx > -400 && wx < 2400 ? `<g style="mix-blend-mode:screen"><rect x="${f1(wx - 420)}" y="-50" width="560" height="1180" fill="url(#turkvaggrad)" opacity="${f1(.55 * (1 - del(ALLT + 1.2, ALLT + 1.7, S)))}"/></g>` : '');
     ra(O(), 'revglitter', revGlitter(S, TURK_B)); return; }
   const u = urLage(S, { x: 720, y: 640 + 0.7 * lyft(S) }); kam(1.45, 960, 520);

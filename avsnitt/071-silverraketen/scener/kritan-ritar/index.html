@@ -10,7 +10,7 @@
 const T = { in: [0.35, 0.7], rit: [0.75, 4.55], vanta: [4.55, 5.05], ut: [5.5, 6.3] }, SVAR = 5.2, SILVER = 11.1, NU = 99, SLUT = 8.8;   // Supersnabba Silver Raket (2026-12-03, ../../rader.txt): ritintrot i samma fart, slut 8,8 när kullens hål öppnar sig; glanssvepet 11,1 kommer inte med
 window.DURATION = SLUT; window.SANG = [0, SLUT];   // sångens förspel spelar under ritandet (som 008, Sanna 2026-12-02)
 // Detaljerna, mätta i raket.png (612×825): nosens kant, fönstrets ytterring och fönstret, mittfenans ovansida (lager/raket.py)
-const DETALJ = ['M163 152 Q306 216 457 150', 'M304.4 243 A160 160 0 1 1 303.4 243', 'M304.4 286 A117 117 0 1 1 303.4 286', 'M258 722 C254 642 276 603 305.5 603 C335 603 356 642 352 722'];
+const DETALJ = ['M160 150 Q304 205 452 148', 'M302.7 251 A148 148 0 1 1 301.7 251', 'M302.7 286 A113 113 0 1 1 301.7 286', 'M282 770 C278 660 290 594 304 594 C318 594 330 660 326 770'];   // den sleeka raketen (2026-12-03): nosens kant, fönsterringen, fönstret, den smala mittfenan
 const ROST = '/assets/ljud/roster/', E = 'assets/ljud/effekter/';
 const $ = id => document.getElementById(id), kl = k => Math.max(0, Math.min(1, k)), lerp = (a, b, k) => a + (b - a) * k, sm = k => (k = kl(k), k * k * (3 - 2 * k)), del = (a, b, t) => sm((t - a) / (b - a));
 const bump = (a, b, t) => t <= a || t >= b ? 0 : Math.sin(Math.PI * (t - a) / (b - a));

@@ -28,7 +28,7 @@
   window.ready = window.ready.then(ok => {
     const [g0, g1] = window.SANG, n0 = K[0][0], n1 = K.at(-1)[0], seekGammal = window.seek;
     window.SANG = [n0, n1]; window.DURATION = n1 - n0;
-    window.seek = t => seekGammal(Math.max(0, Math.min(tillGammal(n0 + t) - g0, g1 - g0 - 0.001)));
+    window.seek = t => { window.NYT = n0 + t; seekGammal(Math.max(0, Math.min(tillGammal(n0 + t) - g0, g1 - g0 - 0.001))); };   // NYT: den nya sångtiden, för takten (planeten dansar i slutet)
     window.LJUD = (window.LJUD || []).map(l => { const n = tillNy(g0 + l.t); return n == null ? null : { ...l, t: n - n0 }; }).filter(l => l && l.t >= -0.05 && l.t < n1 - n0);
     window.seek(0); return ok;
   });

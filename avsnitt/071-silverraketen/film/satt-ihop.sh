@@ -15,9 +15,17 @@ R=../..; KV=$R/verktyg/kritovergang; E=$R/assets/ljud/effekter; PREN=$R/produkti
 # prenumerera-kortet sist 167,9–174,0 till sångens slut. Inget outro (Sanna 2026-12-03 12:28, 2:54 och 3:00 "this scene not needed"; avviker
 # från format/regler.md, som har det vanliga outrot sist). Summa 8,7 + 174,0.
 DELAR=(intro/intro:8.7 scener/kritan-ritar/kritan-ritar:8.8 scener/kullen/kullen:11.77 scener/cockpit/cockpit:1.73
-  scener/resan/resan:16.4:b-9aa1b0 scener/racet-manen/racet-manen:26.6:b-9aa1b0 scener/refrang2/refrang2:15.4:b-9aa1b0
-  scener/racet-manen/mellan/mellan:8.9 scener/discot/discot:30.6:b-9aa1b0 scener/slutet/slutet:38.6
+  scener/resan/resan:16.4:b-9aa1b0 scener/racet-manen/racet-manen:26.6 scener/refrang2/refrang2:15.4:b-9aa1b0
+  scener/racet-manen/mellan/mellan:8.9 scener/discot/discot:30.6:b-9aa1b0 scener/slutet/slutet-dans:38.6
   scener/racet-start/landning/landning:7.1 scener/kritiris/kritiris:2.0 $PREN/prenumerera:6.1)
+# Dansen i raketen (Sanna 2026-12-03 15:10, 2:12 "maybe dancing inside ship here", 2:22 "too jagged and short clips"): inte längre inklippt i samlingen,
+# utan i stället för närbilden på fönstret i sista refrängen (09a2, slutets scentid 2,451–4,191 = ny sångtid 122,65–124,39). cockpit-dans börjar på
+# ny sångtid 135,4; den förskjuts 24 slag (24 × 0,54671 = 13,121 s) så att dansen ligger i takt: dansens tid = slutets tid − 2,079.
+S=scener/slutet; if [ -f scener/cockpit-dans/cockpit-dans.mp4 ] && [ -f $S/slutet.mp4 ]; then
+  ffmpeg -loglevel error -y -i $S/slutet.mp4 -i scener/cockpit-dans/cockpit-dans.mp4 -filter_complex \
+    "[1:v]scale=1920:1080,setpts=PTS+2.079/TB[d];[0:v]scale=1920:1080[s];[s][d]overlay=eof_action=pass:enable='between(t,2.451,4.191)'" \
+    -c:v libx264 -preset veryfast -crf 18 -an $S/slutet-dans.mp4
+  ln -sf slutet-effekter.wav $S/slutet-dans-effekter.wav; fi
 for d in "${DELAR[@]}"; do f=${d%%:*}; [ -f $f.mp4 ] || continue   # en del som renderas just nu (ingen moov) ger en film som slutar för tidigt
   ffprobe -v error -show_entries format=duration -of csv=p=0 $f.mp4 >/dev/null 2>&1 || { echo "trasig eller ofärdig del: $f.mp4 (renderas den?)" >&2; exit 1; }; done
 T=film/.tmp; rm -rf $T; mkdir -p $T; ST="aformat=sample_rates=48000:channel_layouts=stereo"

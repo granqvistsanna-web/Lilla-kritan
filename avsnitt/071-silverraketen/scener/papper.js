@@ -1,11 +1,11 @@
 // 071 Silversången: raketen på ritpapperet och hålet i papperet. Delas av kritan-ritar/ (ritintrot) och dammen-scenen (hålet, sångtid 0–HAL_T).
 // Som 012:s papper.js. Linjen är en mörk ton av avsnittets färg (silver → mörkt blågrått), inte av raketens korallröda fenor.
 const HAL_T = 0.9, HAL = [960, 560];
-const RP = { f: '/assets/rekvisita/silverraketen/cut/raket.png', w: 612, h: 825, s: 0.9, mitt: [305.5, 451.4], fot: 812, x: 960, y: 560 };
+const RP = { f: '/assets/rekvisita/silverraketen/cut/raket.png', w: 608, h: 825, s: 0.9, mitt: [303.7, 445.9], fot: 812, x: 960, y: 560 };
 const LINJE_SILVER = 'hsl(220 22% 30%)';
 const raketLage = (dy = 0, v = 0) => `translate(${RP.x} ${(RP.y + (RP.fot - RP.mitt[1]) * RP.s + dy).toFixed(2)}) rotate(${v.toFixed(2)}) translate(0 ${(-(RP.fot - RP.mitt[1]) * RP.s).toFixed(2)}) scale(${RP.s}) translate(${-RP.mitt[0]} ${-RP.mitt[1]})`;
 // på papperet är fönstret mellangrått (samma insida som i flykten), utan katten: katten kommer först på lekplatsen
-const raketBild = (attr = '') => `<g ${attr}><circle cx="304.4" cy="403" r="123" fill="#868F9E"/><image href="${RP.f}" width="${RP.w}" height="${RP.h}"/></g>`;
+const raketBild = (attr = '') => `<g ${attr}><circle cx="302.7" cy="399.1" r="119" fill="#868F9E"/><image href="${RP.f}" width="${RP.w}" height="${RP.h}"/></g>`;
 // k 0–1: hålet växer från mitten med vaxig kant, papperet kommer närmare och raketen tonas ut (011:s papperHal, 012)
 function papperHal(k) {
   if (k >= 1) return '';

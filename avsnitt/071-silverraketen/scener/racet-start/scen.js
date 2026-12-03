@@ -162,12 +162,11 @@ function seekLand() {
   if (F.h.g.parentNode !== $('figurer')) $('figurer').appendChild(F.h.g);
   F.h.stall(HUND_X, GOLV, KS);
   F.h.rita({ ...fh, titt: [-10, -12 * uppH] }, pos(Lh, { rikt: lerp(-0.35, 0.05, del(HEJ.h[0] - 0.4, HEJ.h[0], NU)), lyft: -26 * hopp, armar: [8, 8 + wh.arm], luta: wh.luta }, liv(0.5)));
-  // ugglan: tittar upp mot raketen, viftar med flaggan när den landat och när alla vinkar
+  // ugglan: tittar upp mot raketen, vinkar med vingen när den landat och när alla vinkar (ingen flagga, Sanna 14:20 2:55)
   const Lu = F.u.L, vift = Math.max(...FLAGGVIFT.map(([a, b]) => puls(a, a + 0.3, b - 0.3, b, NU))), upp = 1 - sm(del(162.4, LANDA.k, NU));
   const fu = ans(Lu, 'glad', 'jatteglad', Math.max(del(LANDA.k, LANDA.k + 0.4, NU), vift));
   F.u.stall(UGGLA2, GOLV, US); F.u.rita({ ...fu, titt: [-8, -10 * upp] }, pos(Lu, { rikt: -0.45 + 0.2 * vift, armar: [30 + 35 * vift * (0.6 + 0.4 * Math.sin(2 * Math.PI * NU / 0.8)), 8], lyft: -18 * bump(LANDA.k + 0.1, LANDA.k + 0.45, NU) }, liv(0.5)));
-  const [vx, vy] = vingspets(F.u);
-  $('flagga').innerHTML = flaggaSvg(vx, vy, -8 - 10 * vift * Math.sin(2 * Math.PI * NU / 0.8), 0.8, NU, 25 * vift);
+  $('flagga').innerHTML = '';   // ingen flagga i landningen och kritirisen (Sanna 2026-12-03 14:20, 2:55 "remove flag"): ugglan vinkar med vingen
   // glimten på kattens medalj när alla vinkar
   $('gnistor').innerHTML = '';
   if (id === '2c' && !inne && F.k.g.querySelector('.medalj')) { const m = $('kamera').getCTM().inverse().multiply(F.k.g.querySelector('.medalj').getCTM()), p = new DOMPoint(MED_P[0], MED_P[1] + MED_L * 0.5).matrixTransform(m);
@@ -189,8 +188,8 @@ const NY_KARTA = [[161.0, 158.8], [163.2, 160.0], [163.85, 160.6], [165.0, 161.8
 const nyTid = g => { const i = Math.max(0, Math.min(NY_KARTA.length - 2, NY_KARTA.findIndex(p => p[0] > g) - 1)), [a, b] = [NY_KARTA[i], NY_KARTA[i + 1]];
   return a[1] + (g - a[0]) * (b[1] - a[1]) / (b[0] - a[0]); };
 const LJUD2 = [['raket-start/raket-start-1', 161.0, 0.25, 2.4], ['landa-mjuk/landa-mjuk-2', LANDA.k, 0.6, 1.0], ['moln-puff/moln-puff-3', LANDA.k + 0.05, 0.3, 1.4],
-  ['zipp/zipp-1', FLAGGVIFT[0][0], 0.3, 0.6], ['mjau-gullig/mjau-gullig-1', FVINK[0] + 0.15, 0.4, 1.2], ...steg(UTGA[0], UTGA[1], 3), ['mjau-gullig/mjau-gullig-2', HEJ.k[0] + 0.1, 0.45, 1.2],
-  ['vov-hej/vov-hej-1', HEJ.h[0] + 0.15, 0.4, 1.2], ['zipp/zipp-1', FLAGGVIFT[1][0], 0.25, 0.6], ['tindra/tindra-1', BLANK2, 0.3, 1.4]]
+  ['mjau-gullig/mjau-gullig-1', FVINK[0] + 0.15, 0.4, 1.2], ...steg(UTGA[0], UTGA[1], 3), ['mjau-gullig/mjau-gullig-2', HEJ.k[0] + 0.1, 0.45, 1.2],
+  ['vov-hej/vov-hej-1', HEJ.h[0] + 0.15, 0.4, 1.2], ['tindra/tindra-1', BLANK2, 0.3, 1.4]]
   .map(([n, s, vol, langd]) => ({ fil: `${E}${n}.m4a`, t: s - T0, vol: niva(n, vol), langd, fadeIn: 0.003 }));
 window.LJUD = DEL === 2 ? LJUD2 : LJUD1;
 

@@ -47,7 +47,7 @@ const vink = (a, b, f = 0) => puls(a + f, a + f + 0.35, b, b + 0.35, NU) * (84 +
 // --- silverraketen ------------------------------------------------------------------------------------------------------------------
 // Bilden: ../lager/raket.py (Sannas raket B, kant 8 px = 1 % av höjden, fönstret genomskinligt). Mått i bildens pixlar.
 const HUNDRAKET = A + 'rekvisita/hundraketen/cut/raket.png';   // samma mått (lager/raket.py hund): stålsilver, ljusa fenor (2026-12-03)
-const RAKET = { f: A + 'rekvisita/silverraketen/cut/raket.png', w: 612, h: 825, mitt: [305.5, 451.4], fonster: [304.4, 403.0], fonsterR: 117.2, fot: 812, munstycke: [306, 790] };
+const RAKET = { f: A + 'rekvisita/silverraketen/cut/raket.png', w: 608, h: 825, mitt: [303.7, 445.9], fonster: [302.7, 399.1], fonsterR: 113.0, fot: 812, munstycke: [304, 790] };   // sleek, utan glitter (Sanna 2026-12-03, raket-sleek-utan-glitter-3; lager/raket.py); förut äggraketen 612 × 825, fönstret (304.4, 403) r 117.2
 // Fönstrets hål i raket.png börjar vid r 119 (mätt 2026-12-02). kant.js lade sin vita kant även på hålets insida, en tunn ring över katten
 // som blinkade när kamerans zoom ändrade kantens bredd (Sanna 2026-12-02: "edge around window flickering white"); den klipps bort här.
 const FHAL = 121;   // innanför r 121 är bilden halvgenomskinlig, och där lyste kantens vita igenom

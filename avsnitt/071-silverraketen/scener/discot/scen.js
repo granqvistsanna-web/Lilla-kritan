@@ -18,14 +18,14 @@ const GUNG = y => Math.sin(Math.PI / 2 * Math.cos(Math.PI * y));   // ±1 på sl
 const ease = sm;
 
 // --- platsen ------------------------------------------------------------------------------------------------------------------------
-const HOJD = 510, GOLV = 1000, FX = { katt: 370, hund: 990, uggla: 1560 };   // större djur som 012 Blå sångens disco (Sanna 2026-12-03 1:41; 012: ca 560 px, 400/960/1520), förut 440 / 1030 / 400–1548
+const HOJD = 495, GOLV = 1000, FX = { katt: 385, hund: 1025, uggla: 1575 };   // större djur som 012 Blå sångens disco (Sanna 2026-12-03 1:41; 012: ca 560 px, 400/960/1520), förut 440 / 1030 / 400–1548
 //   // QA 2026-12-03 (granskning-qa-1203 design 7, fel 6): helbilden 41 % kroppshöjd (440 × 1,006 / 1080), minst 5 % (96 px) till bildkanten, soloklippen halvnära 57 %. Förut 500 och 342/1012/1597   // mätt 6 bilder/s 2026-12-03: med 288/960/1632 gick kattens kropp 30 px utanför vänsterkanten, ugglans vinge 50 px utanför högerkanten och kattens svans nuddade hundens arm. Hunden 40 px åt höger: kattens svans pekar mot den   // större igen (Sanna 2026-12-03 12:28, 1:46 "bigger animals"): 520 höga, 672 isär, fötterna nära underkanten   // 470 höga och 645 isär med tre (som 013: 460 och 610), så att kattens svans aldrig når hundens tass och ugglan är hel i bild   // hunden tillbaka som tredje dansare (Sanna 2026-12-03 feedback 1:45 "add third animal to dance party"), tre på rad som 013, 660 isär som förut med hunden   // utan hunden (Sanna 2026-12-03: "skip the dog"): katten och ugglan, 800 isär   // större djur (Sanna 2026-12-02: "bigger animals"); 530 och 660 isär så att kattens svans aldrig når hundens arm   // 013: fötterna på 985, tre på rad. Katten, hunden och ugglan är bredare än 013:s djur, så 460 px höga och 610 isär: svansar och armar når aldrig grannen
 const SK = { katt: HOJD / 711, hund: HOJD / 717, uggla: HOJD / 760 };   // lika stora: kroppsbilden fötter–hjässa 711 / 717 / 760 px i riggen
 const KULA = [960, 168, 128];        // 1,7 gånger 013:s kula (QA design 1: kulan större, silvret mot den mörka väggen), överst i mitten
 
 // --- kameran som 013: gruppen i helbild (1,012, en aning in), solot som egen bild med djuret ensamt mitt i bild (lika stort som 013:s) ---
 const HEL = [1.006, 960, 540],   // 1,006 (förut 1,012): 6 px mer i varje kant, plattan täcker fortfarande hela bilden
-      SOLOK = [1.3, 960, 640];   // 510 × 1,3 = 61 % (2026-12-03 1:41)
+      SOLOK = [1.32, 960, 640];   // 495 × 1,32 = 61 % (2026-12-03 1:41)
 //   // solot halvnära: 440 × 1,41 = 57 % av bildhöjden (QA design 7; förut 1,4 och 65 %)   // solot: underkanten inom plattan (1072)   // solot 1,55: lika stort som förut (530 px vid 1,4) nu när djuren är 470 höga   // solot: djuret ca 73 % av bildhöjden (Sanna 2026-12-02: "bigger animals")   // solot 1,45 (013: 1,3 på 574 px höga djur; här 460 px, så djuret blir lika stort i bild)
 // 87,2: matchklippet. Kameran står nära kulan (kulan har månens plats och storlek i bild) och drar ut till helbild på "Nu ska vi dansa!"
 const ZK = 300 / KULA[2], START = [ZK, KULA[0], KULA[1] - (520 - 540) / ZK];
@@ -215,8 +215,9 @@ function damm() {
 // --- seek ---------------------------------------------------------------------------------------------------------------------------
 let F;
 // Hoppet vid ny sångtid 110,7 (ny-sang.js: från Silverracets 106,0 tillbaka till 88,6, samma helbild): figurerna glider från sista
-// vinkens läge in i dansen på 0,5 s i stället för att hoppa, ljuset och takten fortsätter i den nya klockan.
-const HOPP = [110.7, 106.0 - 0.001, 0.5];
+// vinkens läge in i dansen på 1,1 s (två slag) i stället för att hoppa, ljuset och takten fortsätter i den nya klockan.
+// Sanna 2026-12-03 15:10, 1:59 "jagged cut here fix": 0,5 s var för kort, figurerna ryckte till när blandningen tog slut.
+const HOPP = [110.7, 106.0 - 0.001, 1.1];
 function lageH(n) {
   const nyt = NU + OFF, k = nyt >= HOPP[0] && nyt < HOPP[0] + HOPP[2] && NU < 95 ? sm((nyt - HOPP[0]) / HOPP[2]) : 1;
   if (k >= 1) return lage(n);
