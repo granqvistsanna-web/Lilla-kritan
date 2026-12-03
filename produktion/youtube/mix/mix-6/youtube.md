@@ -34,7 +34,7 @@ Tecknade bilderböcker i vaxkrita för de minsta, ungefär 1–4 år. Berättare
 27:03 Lammet badar
 31:07 Gissa teckningen
 31:30 Blå sången
-34:27 Gissa teckningen
+34:28 Gissa teckningen
 34:51 Lägg pussel
 36:40 Kaninen och vanten i boken
 41:09 Gissa teckningen

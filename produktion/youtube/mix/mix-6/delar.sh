@@ -7,9 +7,10 @@
 # 2026-12-02: nytt hej då i 064 (324,3, före stängningen 324,7) och 063 (318, räven ligger i löven, stängningen 318,4), 066 (269, vinkningen klar 268,3, stängningen 269,4), nya 6b-pusslet 112,1 s (109,2, före Hej då).
 # 2026-12-02 kväll: Gissa från bondgården, fordon och lekplatsen bytta mot dagens frukt, grönsaker och frukost (Sanna).
 # 2026-12-02 kväll: 064 utan rad 17 stänger boken vid 313,9 (S26), klipp 313,5.
+# 2026-12-03: 052 med nya "blå" (rad 39), öronen, uttrycken och halsduksteckningen; raden 0,04 s längre, klipp 224,85 → 224,89.
 DELAR=(
   "intro|$INTROMAPP/intro.mp4|||||Intro"
-  "djur|$A/052-zebran-klar-pa-sig/scener/sovrummet/sovrummet|a-c8412f|224.85|224.85|0.5|Zebran klär på sig"
+  "djur|$A/052-zebran-klar-pa-sig/scener/sovrummet/sovrummet|a-c8412f|224.89|224.89|0.5|Zebran klär på sig"
   "gissa|$G/arstider/snogubbe/snogubbe-liggande-mix.mp4|a-de4b2b-h||||Gissa teckningen: snögubben"
   "bok|$A/064-vintern-i-boken/scener/boken/boken|b-3b8fe0|313.5|313.5|0.5|Vintern i boken"
   "gissa|$G/frukt-och-gronsaker/svamp/svamp-liggande-mix.mp4|a-a8784e-h||||Gissa teckningen: svampen"

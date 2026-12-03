@@ -16,7 +16,7 @@ const langd = (namn, text) => existsSync(ROSTER + namn + '.m4a')
   : (UPPSKATTAD.push(namn), gissa(text));
 export const ROST = rader.map(([namn, text]) => [namn, text, langd(namn, text)]);
 const L = n => ROST[n - 1][2];
-const PA_MATT = { 11: 1.99, 30: 1.86, 33: 1.97, 39: 1.97, 49: 1.55, 52: 1.43 };   // 49, 52: tagning 4 (2026-11-26)
+const PA_MATT = { 11: 1.99, 30: 1.86, 33: 1.97, 39: 1.99, 49: 1.55, 52: 1.43 };   // 49, 52: tagning 4 (2026-11-26)
 // nya repliker (49, 52) innan de mätts: uppskattat ur texten fram till "…"
 const PA = n => PA_MATT[n] ?? +(0.35 + ROST[n - 1][1].split('…')[0].length / 14 + 0.4).toFixed(2);   // "på foten / på huvudet / runt halsen" börjar här i tagning 2 (tystnaden efter "…" slutar, mätt 2026-11-25)
 
