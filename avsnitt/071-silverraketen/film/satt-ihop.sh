@@ -1,19 +1,23 @@
 #!/bin/bash
-# 071 Silverracet (ny sång 2026-12-03, 187,4 s; delarna i plan-silverracet.md), grovklipp: sångintrot (8,7 s, hela jingeln), kritan-ritar med förspelet under, scenerna i sångordning, och slutet.
+# 071 Silverracet (sången byttes igen 2026-12-03 till "Supersnabba Silver Raket", 174,0 s; förut 187,4 s; delarna i plan-silverracet.md), grovklipp: sångintrot (8,7 s, hela jingeln), kritan-ritar med förspelet under, scenerna i sångordning, och slutet.
 # Avsnittstid = sångtid + 8,7. Sången (../sang.m4a) oklippt. Effekterna +3 dB, introts +6 dB, −14 LUFS / −1,5 dBTP (som 012).
 # Kritövergångar (skillen kritovergang, storyboarden "Kritövergångar"): bild 0–26 över slutet av delen före, bild 27–62 över början av nästa,
 # ljudet (fyra kritdrag + swoosh, −10 dB) 0,9 s före skarven.
-# Kritirisen, prenumerera-kortet och outrot: tar delarna om de finns, annars svart platshållare med samma längd (sången går vidare).
+# Kritirisen och prenumerera-kortet: tar delarna om de finns, annars svart platshållare med samma längd (sången går vidare).
 # Kör efter: node scener/render.mjs intro   och   node scener/render.mjs scener/<scen> --snabb för varje scen.
 set -e
 cd "$(dirname "$0")/.."
 UT=${1:-film/avsnitt-071-grovklipp.mp4}; BREDD=${2:-1280}; HOJD=$((BREDD*9/16))
 R=../..; KV=$R/verktyg/kritovergang; E=$R/assets/ljud/effekter; PREN=$R/produktion/youtube/prenumerera
 # del:längd[:övergång ut]  (övergången ligger på skarven efter delen)
-DELAR=(intro/intro:8.7 scener/kritan-ritar/kritan-ritar:12.4 scener/kullen/kullen:6.87 scener/cockpit/cockpit:2.03
-  scener/resan/resan:15.0:b-9aa1b0 scener/racet-manen/racet-manen:19.7:b-9aa1b0 scener/refrang2/refrang2:11.4:b-9aa1b0
-  scener/racet-manen/mellan/mellan:18.6 scener/discot/discot:20.0 scener/slutet/slutet:55.0
-  scener/racet-start/landning/landning:8.0 scener/kritiris/kritiris:3.5 $PREN/prenumerera:6.1 scener/outro/outro:8.8)
+# Supersnabba Silver Raket (2026-12-03, 174,0 s): längderna ur scenerna (scener/ny-sang.js och de nya konstanterna). Kortare slut (Sanna):
+# landningen 7,1 s (158,8–165,9: hunden och ugglan väntar, katten vinkar i fönstret, går ut och alla tre vinkar hej då), kritirisen 2 s runt dem,
+# prenumerera-kortet sist 167,9–174,0 till sångens slut. Inget outro (Sanna 2026-12-03 12:28, 2:54 och 3:00 "this scene not needed"; avviker
+# från format/regler.md, som har det vanliga outrot sist). Summa 8,7 + 174,0.
+DELAR=(intro/intro:8.7 scener/kritan-ritar/kritan-ritar:8.8 scener/kullen/kullen:11.77 scener/cockpit/cockpit:1.73
+  scener/resan/resan:16.4:b-9aa1b0 scener/racet-manen/racet-manen:26.6:b-9aa1b0 scener/refrang2/refrang2:15.4:b-9aa1b0
+  scener/racet-manen/mellan/mellan:8.9 scener/discot/discot:30.6:b-9aa1b0 scener/slutet/slutet:38.6
+  scener/racet-start/landning/landning:7.1 scener/kritiris/kritiris:2.0 $PREN/prenumerera:6.1)
 for d in "${DELAR[@]}"; do f=${d%%:*}; [ -f $f.mp4 ] || continue   # en del som renderas just nu (ingen moov) ger en film som slutar för tidigt
   ffprobe -v error -show_entries format=duration -of csv=p=0 $f.mp4 >/dev/null 2>&1 || { echo "trasig eller ofärdig del: $f.mp4 (renderas den?)" >&2; exit 1; }; done
 T=film/.tmp; rm -rf $T; mkdir -p $T; ST="aformat=sample_rates=48000:channel_layouts=stereo"

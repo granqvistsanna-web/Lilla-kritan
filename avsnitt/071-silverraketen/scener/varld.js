@@ -19,10 +19,12 @@ const laddaRiggar = async (namn = Object.keys(RIGGAR)) => { for (const k of namn
 // bakom .kropp), vridpunkten (758, 730) är densamma, så kattSvans och riggens svansvift fungerar som förut. kant.js lägger den vita kanten.
 // Omgjord (Sanna 2026-12-03 "tail still needs work"): tunnare (30), roten ut ur kroppens nedre högra sida och en mjuk båge upp till ögonhöjd
 // som 047:s, ett mjukt ljusare mittstråk som kroppens glans (kritkorn blev randigt), lite längre ut så att armen inte korsar den, och en mindre gräddvit spets som böjer sig ut.
+// Tjockare igen (Sanna 2026-12-03 12:28 "cat tail looks a bit thin", "polish again, look at katt åker buss"): 48 i stället för 30, som 047:s svans i förhållande
+// till kroppen, och en större gräddvit spets som kröker sig ut och ner som en krok (047).
 const KATT_SVANS = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <path d="M600 770 L690 772 C780 776 860 756 890 704 C918 654 910 600 898 560 C886 520 890 480 916 458 C936 442 962 446 972 466" fill="none" stroke="#2b2622" stroke-width="30" stroke-linecap="round"/>
-  <path d="M690 772 C780 776 860 756 890 704 C918 654 910 600 898 560 C886 520 890 480 916 458 C936 442 962 446 972 466" fill="none" stroke="#3d3530" stroke-width="12" stroke-linecap="round" opacity="0.7"/>
-  <path d="M922 453 C940 441 960 446 970 462 C975 469 977 477 976 485" fill="none" stroke="#efe8dc" stroke-width="31" stroke-linecap="round"/></svg>`);
+  <path d="M600 772 L688 774 C772 778 850 756 880 708 C908 662 902 606 888 566 C874 526 876 486 902 462 C924 442 956 444 974 466" fill="none" stroke="#2b2622" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M700 770 C776 772 846 750 872 706 C898 662 892 610 879 570" fill="none" stroke="#3f3732" stroke-width="18" stroke-linecap="round" opacity="0.3"/>
+  <path d="M896 470 C914 448 948 444 968 462 C980 473 986 488 986 504" fill="none" stroke="#efe8dc" stroke-width="50" stroke-linecap="round"/></svg>`);
 function ny(namn, p, { kant = true } = {}) {   // en figur: .stall(x, y, skala) och .rita(f, pose, ben)
   const L = RIGG[namn], g = L.figur(512, L.FOTTER, 1, p), blink = skapaBlinka({ katt: 11, hund: 23, uggla: 37 }[namn]);
   if (namn === 'katt') g.querySelectorAll('image.tail').forEach(e => e.setAttribute('href', KATT_SVANS));
@@ -106,12 +108,28 @@ const skarvMoln = () => `<g fill="#FAF3E0">${SKARV.map(([x, y, b]) => [0, 1, 2, 
 // Bildens yttre kant ligger på r 506,5 av 512, så bilden ritas 1,011 gånger större: månens kant hamnar exakt på r.
 const MANE = { f: A + 'bakgrunder/stjarnhimlen-saker/cut/mane-flow.png', k: 512 / 506.5 };
 function mane(x, y, r, { le = 1, blink = 0, titt = [0, 0], rot = 0, sken = 0 } = {}) {   // rot: kratrarna snurrar, ansiktet står upprätt; sken: bara en smal, svag ring (Sanna 2026-12-02: "less aura around moon"; förut tre ringar ut till 1,55 r)
-  const e = r * 0.16, oy = y - r * 0.08, ox = r * 0.3, ogon = [-1, 1].map(s => blink > 0.5 ? `<path d="M${f1(x + s * ox - e)} ${f1(oy)} Q${f1(x + s * ox)} ${f1(oy - e * 0.9)} ${f1(x + s * ox + e)} ${f1(oy)}" fill="none" stroke="#5b6478" stroke-width="${f1(r * 0.05)}" stroke-linecap="round"/>`
-    : `<ellipse cx="${f1(x + s * ox + titt[0])}" cy="${f1(oy + titt[1])}" rx="${f1(e * 0.62)}" ry="${f1(e * 0.85)}" fill="#3c4254"/><circle cx="${f1(x + s * ox + titt[0] + e * 0.2)}" cy="${f1(oy + titt[1] - e * 0.3)}" r="${f1(e * 0.22)}" fill="#fff"/>`).join('');
-  const R = r * MANE.k;   // sken används inte längre: inget sken eller aura runt månen (Sanna 2026-12-02)
-  return `<g><image href="${MANE.f}" filter="url(#gulare)" x="${f1(x - R)}" y="${f1(y - R)}" width="${f1(2 * R)}" height="${f1(2 * R)}" transform="rotate(${f1(rot)} ${f1(x)} ${f1(y)})"/>${ogon}
-    ${[-1, 1].map(s => `<ellipse cx="${f1(x + s * r * 0.48)}" cy="${f1(y + r * 0.12)}" rx="${f1(r * 0.11)}" ry="${f1(r * 0.065)}" fill="#e9a3b4" opacity="0.7"/>`).join('')}
-    <path d="M${f1(x - r * 0.17)} ${f1(y + r * 0.14)} Q${f1(x)} ${f1(y + r * (0.14 + 0.18 * le))} ${f1(x + r * 0.17)} ${f1(y + r * 0.14)}" fill="none" stroke="#5b6478" stroke-width="${f1(r * 0.05)}" stroke-linecap="round"/></g>`;
+  // Ansiktet putsat (Sanna 2026-12-03 12:28, 0:45 "polish face of silver planet", 1:24 "polish moon face"): större runda ögon med två glimtar,
+  // en ljus mjuk fläck under ansiktet så att kratrarna inte stör, hela ansiktet (inte bara ögonen) följer blicken, rundare kinder och ett mjukare leende.
+  // Luft mellan delarna (Sanna 2026-12-03: munnen får inte röra ögonen eller kinderna): ögonen högre, munnen smalare och grundare, kinderna längre ut och lägre.
+  const R = r * MANE.k, fx = x + titt[0], fy = y + titt[1], ox = r * 0.27, oy = fy - r * 0.1, ew = r * 0.08, eh = r * 0.1, lw = f1(r * 0.045);
+  const ogon = [-1, 1].map(s => { const ex = fx + s * ox, ey = oy;
+    return blink > 0.5 ? `<path d="M${f1(ex - ew * 1.2)} ${f1(ey)} Q${f1(ex)} ${f1(ey - eh)} ${f1(ex + ew * 1.2)} ${f1(ey)}" fill="none" stroke="#4a5266" stroke-width="${lw}" stroke-linecap="round"/>`
+      : `<ellipse cx="${f1(ex)}" cy="${f1(ey)}" rx="${f1(ew)}" ry="${f1(eh)}" fill="#353b4d"/><circle cx="${f1(ex + ew * 0.32)}" cy="${f1(ey - eh * 0.38)}" r="${f1(ew * 0.42)}" fill="#fff"/><circle cx="${f1(ex - ew * 0.35)}" cy="${f1(ey + eh * 0.42)}" r="${f1(ew * 0.18)}" fill="#fff" opacity="0.85"/>`; }).join('');
+  const my = fy + r * 0.12, mw = r * 0.12, mund = `<path d="M${f1(fx - mw)} ${f1(my)} Q${f1(fx)} ${f1(my + r * (0.07 + 0.06 * Math.min(le, 1.5)))} ${f1(fx + mw)} ${f1(my)}" fill="none" stroke="#4a5266" stroke-width="${lw}" stroke-linecap="round"/>`;
+  const id = 'mf' + Math.round(r * 10);   // ljus fläck under ansiktet (samma för samma storlek)
+  return `<g><image href="${MANE.f}" filter="url(#silvermane)" x="${f1(x - R)}" y="${f1(y - R)}" width="${f1(2 * R)}" height="${f1(2 * R)}" transform="rotate(${f1(rot)} ${f1(x)} ${f1(y)})"/>
+    <defs><radialGradient id="${id}"><stop offset="0" stop-color="#F6F7FA" stop-opacity="0.75"/><stop offset="0.6" stop-color="#F6F7FA" stop-opacity="0.5"/><stop offset="1" stop-color="#F6F7FA" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="${f1(fx)}" cy="${f1(fy + r * 0.03)}" rx="${f1(r * 0.56)}" ry="${f1(r * 0.4)}" fill="url(#${id})"/>${ogon}
+    ${[-1, 1].map(s => `<ellipse cx="${f1(fx + s * r * 0.47)}" cy="${f1(fy + r * 0.1)}" rx="${f1(r * 0.08)}" ry="${f1(r * 0.055)}" fill="#f0a7b8" opacity="0.65"/>`).join('')}${mund}</g>`;
+}
+
+// silverplaneten (Supersnabba Silver Raket, 2026-12-03: "Förbi månen … Till en silver planet!"): månens bild i silver (filtret #silverplanet)
+// med samma glada ansikte och en ljus ring runt, lutad. Bakre halvan av ringen ritas före planeten, främre efter. Uppe till höger, bortom månen.
+function planet(x, y, r, o = {}) {
+  const v = -14, rx = r * 1.75, ry = r * 0.38, w = r * 0.24, ly = y + r * 0.34;   // ringen under munnen, inte genom ansiktet (Sanna 2026-12-03 0:45)
+  const halv = upp => { const y = ly; const a = `M${f1(x - rx)} ${f1(y)} A${f1(rx)} ${f1(ry)} 0 0 ${upp ? 1 : 0} ${f1(x + rx)} ${f1(y)}`, b = `L${f1(x + rx - w)} ${f1(y)} A${f1(rx - w)} ${f1(ry - w * 0.3)} 0 0 ${upp ? 0 : 1} ${f1(x - rx + w)} ${f1(y)} Z`;
+    return `<g transform="rotate(${v} ${f1(x)} ${f1(ly)})"><path d="${a} ${b}" fill="${upp ? '#AEB6C4' : '#DCE1E9'}"/><path d="M${f1(x - rx + w * 0.35)} ${f1(y)} A${f1(rx - w * 0.35)} ${f1(ry - w * 0.1)} 0 0 ${upp ? 1 : 0} ${f1(x + rx - w * 0.35)} ${f1(y)}" fill="none" stroke="${upp ? '#C9CFD9' : '#F4F6F9'}" stroke-width="${f1(w * 0.22)}"/></g>`; };
+  return `<g>${halv(true)}${mane(x, y, r, o).replace('url(#silvermane)', 'url(#silverplanet)')}${halv(false)}</g>`;
 }
 
 // --- saker i kod --------------------------------------------------------------------------------------------------------------------
@@ -143,7 +161,7 @@ const zLugn = (t, skarvar = []) => { for (const s of skarvar) { if (t >= s - 0.9
 function kamera(z, cx, cy) { $('kamera').setAttribute('transform', `translate(${f1(960 - cx * z)} ${f1(540 - cy * z)}) scale(${z.toFixed(4)})`);
   $('flytt').setAttribute('scale', (2.5 / z).toFixed(3)); return { z, cx, cy, skarm: ([x, y]) => [960 + (x - cx) * z, 540 + (y - cy) * z] }; }
 const boil = s => $('brus').setAttribute('seed', Math.floor(s * 6) % 50 + 1);
-const DEFS = `<!-- gulare: månen och stjärnorna ljust smörgula (Sanna 2026-12-03 "stars and moon more yellow", sedan "more light yellow moon and stars"; förut 1.04/0.99/0.5) --><filter id="gulare" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.94 0 0 0 0.1  0 0.93 0 0 0.08  0 0 0.42 0 0.12  0 0 0 1 0"/></filter><filter id="boil" filterUnits="userSpaceOnUse" x="-4000" y="-7000" width="11000" height="9000"><feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/><feDisplacementMap id="flytt" in="SourceGraphic" scale="2.5"/></filter>`;
+const DEFS = `<!-- gulare: månen och stjärnorna ljust smörgula (Sanna 2026-12-03 "stars and moon more yellow", sedan "more light yellow moon and stars"; förut 1.04/0.99/0.5) --><!-- silvermane: månen i ljust varmt silver (Sanna 2026-12-03 feedback 1:22 "make moon more silver"), ljusare och varmare än silverplaneten --><filter id="silvermane" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.33 0.47 0.12 0 0.15  0.33 0.47 0.12 0 0.16  0.33 0.47 0.12 0 0.2  0 0 0 1 0"/></filter><filter id="silverplanet" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.3 0.45 0.12 0 0.08  0.3 0.45 0.12 0 0.1  0.3 0.45 0.12 0 0.16  0 0 0 1 0"/></filter><filter id="gulare" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.94 0 0 0 0.1  0 0.93 0 0 0.08  0 0 0.42 0 0.12  0 0 0 1 0"/></filter><filter id="boil" filterUnits="userSpaceOnUse" x="-4000" y="-7000" width="11000" height="9000"><feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/><feDisplacementMap id="flytt" in="SourceGraphic" scale="2.5"/></filter>`;
 document.querySelector('defs').innerHTML = DEFS;
 const bilderKlara = () => Promise.all([...document.querySelectorAll('image')].map(async e => { for (let i = 0; i < 5; i++) { try { await e.decode(); return; } catch { const h = e.getAttribute('href'); e.setAttribute('href', ''); await new Promise(r => setTimeout(r, 300)); e.setAttribute('href', h); } } throw new Error('bilden laddades inte: ' + e.getAttribute('href')); }));
 // kritirisen, samma som prenumerera-kortets: svart utanför, krämvit vinglig ring. r ≥ 1400 = öppet

@@ -1,5 +1,43 @@
 # 071 Silverracet – scenplan (förslag 2026-12-03, inte godkänd)
 
+## Ny sång: "Supersnabba Silver Raket" (2026-12-03)
+
+Sannas tagning av prompt v6 (`suno.md`), **2:54,0** (förut 3:07,4, alltså 13,4 s kortare), i `sang.m4a`, oklippt. Orden: `rader.txt` (±0,3 s, inte kontrollerade i örat). Silverracets sång och ord: `aldre/sang-silversangen.m4a`, `aldre/rader-silversangen.txt`. Avsnittstid = sångtid + 8,7, som förut. Tabellerna längre ner har Silverracets tider; scenerna görs om till de nya tiderna i `scener/ny-sang.js` eller i scenernas egna konstanter. Inget är renderat om: filmerna i `scener/*/` och grovklippet har de gamla tiderna tills scenerna renderas med `--snabb`.
+
+**Texten är ny i stora delar:** samma vers ("Titta, en raket! En silver raket! Kom, nu åker vi! Tre, två, ett … Wiii!"), men refrängen är "Supersnabba silver raket! / Upp, upp, upp till månen! / Förbi månen, hej, hej, hej! / Till en silver planet!" (inget "glittrar så"), letarversen börjar med "Nu letar vi silver!" och svaren är **smycken, aliens och raketen** (förut sked, mynt, medalj), dansen vinkar "till vännerna" (förut "till månen"), listan är raket, smycken, aliens, supersnabba raket (ingen extra slinga), och slutet är "Hej då, silver planet! Nu åker vi hem igen!".
+
+| Ny sångtid | Ord | Scen (ny tid) | Hur |
+|---|---|---|---|
+| 0–14,1 | förspel (14 s, förut 6) | `kritan-ritar/` 0–8,8 | samma fart; fyllningen 5,2 och skuttet blir kvar, scenen slutar 8,8 när kullens hål öppnar sig (glanssvepet på 11,1 utgår, ingen "silvrig" i förspelet) |
+| 14,1 · 16,3 · 18,6 | Titta, en raket! · En silver raket! · Kom, nu åker vi! | `kullen/` DEL 1, 8,8–20,57 | hela den första kullen (gamla sångens 10,6–22,37, med "Titta" och kawaiiögonen på "silvrig" som Silverracet hoppade över) i normal fart, 1,8 s tidigare: versen har nästan samma tider som "Silver till månen". "Kom" sjungs ca 0,6 s efter skuttet |
+| 20,8 · 21,4 · 22,0 | Tre · två · ett | `cockpit/` 20,57–22,3 | klistermärkena och knappen på de nya orden (0,6 s isär, förut 0,7–0,8) |
+| 22,5 · 25,4 · 29,9 · 34,7 · 36,4 | Wiii! · Supersnabba silver raket! · Upp, upp, upp till månen! · (Förbi månen) hej! · Till en silver planet! | `resan/` 22,3–38,7 | KARTA i scen.js: lyftet (lite långsammare, 0,5×), kobolt på "Supersnabba", molnen på "Upp", vinken mot månen på första "hej", 04d på "Till en silver planet" |
+| 38,7–65,3 | (Silver planet!) · Nu letar vi silver! · Kan du hitta silver? ×3 · smycken 47,8 · aliens 54,3 · raketen 60,6 | `racet-manen/` 38,7–65,3 | **Omskriven i den nya sångtiden** (Sanna 2026-12-03): landar på silverplaneten (silvergrå mark, månen i himlen) på ekot, katten letar (7b, halvnära på "Silver!" 43,5), glimt i kratern på frågan. **Smycken 47,8:** kistan reser sig, ett silverhalsband svävar upp, blänker på ekot 50,3 och flyger till kattens hals (50,6–51,1), närbild. **Aliens 54,3:** hålet bubblar på frågan (53,2), två rymdvarelser (mint och lila, silverkulor) kommer upp, vinkar med antennerna på ekot 55,9. **Raketen 60,6:** alla vänder sig mot raketen på frågan, raketen blänker på ordet och ekot, alla hoppar 63,4 · 64,4 |
+| 65,3 · 69,8 · 74,8 · 76,5–80,7 | refräng 2 | `refrang2/` 65,3–80,7 | ny-sang.js: 9a/9b på "Supersnabba", 9c på "Upp", vinken (9d) på första "hej", 9e på "Till en silver planet", 0,6–0,9× fart |
+| 80,7–89,6 | mellanspel, **8,9 s** utan sång | `racet-manen/mellan/` 80,7–89,6 | **Omskrivet** (Sanna 2026-12-03 "Rework the break"): katten och rymdvarelserna hoppar i takt (81,2 · 82,3), rymdvarelserna dyker ner i hålet (82,9), det bubblar (83,9), de kommer upp med en liten discokula mellan huvudena (84,5), katten jublar (halvnära 86,2), de knycker upp kulan (87,6), matchzoom in i kulan till discot (88,3–89,6). Inget mynt längre |
+| 89,6 · 91,8 · 94,0–103,2 · 103,2–107,4 · 107,4–116,3 · 116,3–120,2 | Danspaus! (Danspaus!) · varv 1 · klapp-paus · varv 2 · mellanspel | `discot/` 89,6–120,2 | ny-sang.js: intro 0,75×, varv 1 i takt (1×) på orden, kattens och ugglans solon i klapp-pausen, båda klappar 107,4 och vinkar 109,4 på orden, sedan klipp tillbaka till varv 1:s gruppdans för "Klappa" 111,4, "Vinka en gång till" 113,9 och mellanspelet. Takten är densamma (107,7 slag/min) |
+| 120,2–135,4 | sista refrängen | `slutet/` 120,2–158,8 | ny-sang.js: Silverracets refrängbild ca 1,6× fortare (den nya refrängen är 15 s, förut 21); silverplaneten i 09c |
+| 135,8 · 138,0 · 140,9 · 143,9 | Silver raket! · Silver smycken! · Silver aliens! · Supersnabba silver raket! | `slutet/` | ett märke per ord: raket, halsbandet, de två rymdvarelserna, raket igen (lutar åt andra hållet), till 149,6 |
+| 149,6 · 154,1 | Hej då, silver planet! · Hej då! | `slutet/` | klipp förbi tagningens extra slinga (finns inte längre) till hej då (silverplaneten), "Hej då!" på förra "(Hej då!)", nedfärden hem till 158,8 |
+| 158,8–161,8 | Nu åker vi hem igen! | `racet-start/landning/` | **3 s** (Sanna: kortare slut): nedfärden 1,6 s, landar 160,4, katten vinkar i fönstret, ugglan med flaggan |
+| 161,8–163,8 | instrumentalt | `kritiris/` | **2 s**: irisen runt kattens ansikte 1,2 s, 0,8 s svart |
+| 163,8–169,9 | instrumentalt | prenumerera-kortet (6,1 s) | sången spelar under |
+| 169,9–174,0 | tonar ut | `outro/` | **4,1 s**: irisen öppnar sig, katten och ugglan tittar upp och vinkar, LILLA KRITAN poppar fram, silversvepet 1,0 s till slutet. Raketen och lyftet är borta |
+| 174,0 | slut | – | sången och filmen slutar (8,7 + 174,0 = 182,7 s) |
+
+Längderna står i `film/satt-ihop.sh` (DELAR), summa 182,7 s.
+
+### Passar inte längre (Sanna bestämmer)
+
+1. ~~Letarversen~~ **löst 2026-12-03:** smycken (halsbandet ur kistan), aliens (två rymdvarelser ur hålet) och raketen, i den nya sångtiden. Halsbandet ersätter medaljen i alla scener (`kullen/saker.js` medaljSvg: silverpärlor och hänget).
+2. ~~Silverplaneten~~ **löst:** planeten med ring (`varld.js` planet) i resan 04d, refräng 2 (9a, 9e), sista refrängen (09c), samlingen och hej då (09h); marken i `racet-manen/` (båda delarna) är silvergrå med månen i himlen.
+3. ~~Mellanspelet~~ **löst:** omskrivet i den nya sångtiden, rymdvarelserna hämtar discokulan (matchklippet till discot), inget mynt.
+4. ~~Samlingen~~ **löst:** raket · smycken · aliens · raket.
+5. ~~Slutet~~ **löst ("kortare outro"):** landningen 3 s, kritirisen 2 s, kortet 163,8–169,9, outrot 4,1 s till 174,0, utan raketens lyft.
+6. **Ritintrot:** förspelet är 14 s. Ritintrot går i samma fart och slutar 8,8 utan glanssvepet; "Titta, en raket!" sjungs nu över kullen (katten tittar upp på raketen), inte på fyllningen.
+7. **Sista refrängen** går ca 1,6× fortare än förut, och `discot/` upprepar varv 1:s gruppdans för den sista raden och mellanspelet (ett klipp mitt i scenen, 110,7).
+
+
 Ny sång: Sannas tagning av prompt v5 i `suno.md` (Downloads `d9e93766-…mp4`, 3:07,4). Ersätter "Silver till månen". Början och refrängen har samma text som förut, så de byggda scenerna för kullen, resan och slutet kan till stor del återanvändas med nya tider.
 
 **Historien (ändrad 2026-12-03, Sanna: "one character mostly", "maybe just cat on the moon", "only cat gets medal"):** katten (silverraketen) och hunden (egen raket i stålsilver) tävlar till månen, ugglan startar dem med flaggan. Ledningen byter flera gånger (hunden drar ifrån i molnen, katten kommer ikapp med en extra låga), och katten vinner med en nos över mållinjen. Hunden vinkar och flyger hem. Katten landar ensam på månen, hittar skeden, skattkistan med silvermynt och får silvermedaljen. I mellanspelet hoppar katten av glädje, ett mynt rullar ner i ett hål och rymdvarelsen ger tillbaka det. Ärevarvet ensam (en loop till vänster om månen), dans i silverdiscot med hunden och ugglan, samlingen, hem till kullen där hunden och ugglan väntar. **Månen ligger alltid uppe till höger om raketen** (Sanna 2026-12-03). Bara katten har medalj.

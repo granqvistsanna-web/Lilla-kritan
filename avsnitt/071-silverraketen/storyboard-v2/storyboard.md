@@ -1,5 +1,8 @@
 # Storyboard – Avsnitt 071 · Silversången (utkast 2026-12-02)
 
+> **Gammal sång.** Den här planen gäller den första tagningen "Silver till månen" (`../aldre/`). Sedan 2026-12-03 är sången "Supersnabba Silver Raket" (`../rader.txt`); den gällande planen är [../plan-silverracet.md](../plan-silverracet.md).
+
+
 Sången: `../sang.m4a` (Sannas tagning *Silver till månen*, 3:11,6, ca 108 bpm, ett slag ≈ 0,555 s, oklippt). Orden och tiderna: `../rader.txt` (de tre osäkra raderna kontrollerade 2026-12-02). **Avsnittstid = sångtid + 8,7** (sångintro 8,7 s; sångens förspel spelar under ritintrot, som 008 2026-12-01; förut + 19,3). Tiden i tabellen är avsnittstid; sångtiden står i `../plan.md` (Regi v1) och i scenernas kod.
 
 Platser: **Kullen** (hemma: Tittuts Flow-platta `skogen-gron.png` med två trädrader och vitt golv, oförändrad med sin gröna vägg, längst ner i remsan; Sanna 2026-12-02) och **Remsan** (refrängens resa upp: en hög himmel i kod, teal → molnband → kobolt → djupblått → rymd, ingen rosa, `../lager/remsa.py`). Discot är undantaget. Raketen står alltid upprätt eller lutar lite åt höger; den vänds aldrig. Katten syns i det runda fönstret mot den mellangrå insidan (`#868F9E`). Inget annat silver eller grått i bild än det vi letar efter, månen och stjärnorna.

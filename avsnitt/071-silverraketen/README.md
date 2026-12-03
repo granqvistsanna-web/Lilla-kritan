@@ -6,7 +6,7 @@ Färgsång v2 (`format/fargsang-v2.md`): katten åker silverraketen upp genom tr
 
 Tre tidsbaser, som i 013 och 012:
 
-- **Sångtid**: tid i `sang.m4a` (3:11,6, oklippt). Orden i [rader.txt](rader.txt).
+- **Sångtid**: tid i `sang.m4a`, sedan 2026-12-03 Sannas tagning **"Supersnabba Silver Raket"** (2:54,0, oklippt, prompt v6 i `suno.md`). Orden i [rader.txt](rader.txt). Scenerna är skrivna i Silverracets sångtid (3:07,4, `aldre/sang-silversangen.m4a`) och görs om till den nya i `scener/ny-sang.js` (refräng 2, mellanspelet, discot, slutet, landningen, kritirisen) eller i scenens egna konstanter (ritintrot, kullen, cockpit, resan, månen = vers 2, outrot). Tabellen nedan har de gamla tiderna; de nya står i [plan-silverracet.md](plan-silverracet.md).
 - **Avsnittstid = sångtid + 8,7** (sångintrot 8,7 s; förspelet spelar under ritintrot, som 008, 2026-12-02; förut + 19,3). Storyboardtabellen är i avsnittstid.
 - **Filmtid** = avsnittstid (inget klipps bort i satt-ihop, som i 012).
 - **Scentid** (stillbilder): ritintrot 0 = introts slut (avsnittstid 8,7); `scener/cockpit/` 0 = sångtid 22,3; `scener/resan/` 0 = sångtid 23,8 (avsnittstid 43,1).

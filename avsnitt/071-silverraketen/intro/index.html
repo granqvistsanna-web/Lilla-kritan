@@ -410,8 +410,10 @@ const IN = [[-260, 820], [180, 420], [kortPunkt([-560, -380])[0], kortPunkt([-56
 
 // ---------- glimtar på väggen och sakerna på golvet ----------
 function himmel(t) {
+  for (const s of STJ) s.e.setAttribute('opacity', (0.72 + 0.22 * Math.sin(t * s.fart + s.fas)).toFixed(3));   // lugn tindring
+  const fart = BG === 'rymd' ? 1.1 : 2.4;
   const glimt = [[230, 150], [1640, 120], [1800, 330], [120, 520]].map(([x, y], i) => {
-    const k = 0.5 + 0.5 * Math.sin(t * 2.4 + i * 1.9), r = 6 + 6 * k;
+    const k = 0.5 + 0.5 * Math.sin(t * fart + i * 1.9), r = 6 + 6 * k;
     return `<path d="M${x} ${y - r * 1.6} Q${x} ${y} ${x + r * 1.6} ${y} Q${x} ${y} ${x} ${y + r * 1.6} Q${x} ${y} ${x - r * 1.6} ${y} Q${x} ${y} ${x} ${y - r * 1.6}Z" fill="#fff" opacity="${(0.35 + 0.5 * k).toFixed(2)}"/>`;
   }).join('');
   $('himmel-bak').innerHTML = glimt;
@@ -420,11 +422,12 @@ function himmel(t) {
 let ut3 = () => 1;
 // ?bg=himlen | moln: blå himmel i stället för mintväggen (prov). himlen = den målade kritplattan med sol,
 // moln = ljusblå himmel med klistermärkesmoln som driver sakta. Båda får ett gräsgolv i kod (vita kritklotter i himlen togs bort, Sanna 2026-11-08).
-const BG = Q.get('bg') || 'moln', MOLN = [];   // förval: himmel med moln (Sanna 2026-11-08); ?bg=mint ger mintväggen
+const BG = Q.get('bg') || 'rymd', MOLN = [], STJ = [];   // 071: förval rymd (Sanna 2026-12-03 "make intro space themed instead"); ?bg=moln ger himlen   // förval: himmel med moln (Sanna 2026-11-08); ?bg=mint ger mintväggen
 function byggHimmel() {
   if (BG === 'mint') return;
   const g = $('himmel'), H = 840;
   $('vagg').style.display = 'none';
+  if (BG === 'rymd') return byggRymd(g, H);
   if (BG === 'himlen') el('image', { href: A + 'bakgrunder/himlen/himlen.png', x: 0, y: 0, width: 1920, height: 1080, preserveAspectRatio: 'xMidYMid slice' }, g);
   else {
     const lg = el('linearGradient', { id: 'himmelton', x1: 0, y1: 0, x2: 0, y2: 1 }, document.querySelector('defs'));
@@ -441,6 +444,66 @@ function byggHimmel() {
   let kant = `M-20 ${H}`; for (let x = 0; x <= 1960; x += 10) kant += ` L${x} ${(H + 5 * Math.sin(x * 0.011) + 2 * Math.sin(x * 0.043)).toFixed(1)}`;
   el('path', { d: kant + ' L1960 1100 L-20 1100Z', fill: '#6dbf6a' }, g);
   el('path', { d: kant, fill: 'none', stroke: '#4fa152', 'stroke-width': 10, 'stroke-linecap': 'round', filter: 'url(#krita)' }, g);
+  el('rect', { x: 0, y: H + 30, width: 1920, height: 260, fill: '#000', filter: 'url(#pillkorn)', opacity: 0.05 }, g);
+}
+// rymd (071): marinblå rymd som avsnittets rymdscener, små stjärnor som tindrar lugnt, planeter som klistermärken som driver sakta
+// i stället för molnen, och en ljus månyta med mjuka kratrar i stället för gräset (samma krit-kant)
+function byggRymd(g, H) {
+  const defs = document.querySelector('defs');
+  const lg = el('linearGradient', { id: 'rymdton', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+  el('stop', { offset: 0, 'stop-color': '#141a48' }, lg); el('stop', { offset: 0.78, 'stop-color': '#232b6b' }, lg);
+  el('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: 'url(#rymdton)' }, g);
+  el('rect', { x: 0, y: 0, width: 1920, height: H + 20, fill: '#fff', filter: 'url(#pillkorn)', opacity: 0.05 }, g);
+  // stjärnor: fasta platser (seedad slump), inte bakom ordmärket/titeln
+  let fro = 7; const slump = () => (fro = (fro * 16807) % 2147483647) / 2147483647;
+  const sg = el('g', {}, g);
+  for (let i = 0; i < 90 && STJ.length < 46; i++) {
+    const x = slump() * 1920, y = 20 + slump() * (H - 80), r = 2.2 + slump() * 2.6;
+    if (x > 280 && x < 1640 && y > 220 && y < 780) continue;
+    STJ.push({ e: el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: r.toFixed(1), fill: '#fff8e8' }, sg), fas: slump() * 6.28, fart: 0.7 + slump() * 0.6 });
+  }
+  // planeter: [ritfunktion, bredd, höjd, x, y, fart px/s]
+  const kant = 9, P = [
+    [m => {   // liten silverplanet med ring
+      el('ellipse', { cx: 110, cy: 70, rx: 104, ry: 26, fill: 'none', stroke: '#fff', 'stroke-width': 14 + 2 * kant, transform: 'rotate(-14 110 70)' }, m);
+      el('circle', { cx: 110, cy: 70, r: 50 + kant, fill: '#fff' }, m);
+      const p = el('g', { filter: 'url(#vax-korn)' }, m);
+      el('circle', { cx: 110, cy: 70, r: 50, fill: '#b9c2d0' }, p);
+      el('ellipse', { cx: 96, cy: 54, rx: 30, ry: 18, fill: '#dfe5ee', opacity: 0.8 }, p);
+      el('ellipse', { cx: 124, cy: 92, rx: 14, ry: 8, fill: '#9aa4b1', opacity: 0.7 }, p);
+      el('path', { d: 'M6 70 A104 26 0 0 0 214 70', fill: 'none', stroke: '#8f9aab', 'stroke-width': 14, 'stroke-linecap': 'round', transform: 'rotate(-14 110 70)' }, p);
+      el('circle', { cx: 110, cy: 70, r: 50, fill: 'url(#glans)' }, m);
+    }, 220, 140, 1560, 610, 6],
+    [m => {   // liten orange planet
+      el('circle', { cx: 46, cy: 46, r: 38 + kant, fill: '#fff' }, m);
+      const p = el('g', { filter: 'url(#vax-korn)' }, m);
+      el('circle', { cx: 46, cy: 46, r: 38, fill: '#f2903e' }, p);
+      el('path', { d: 'M12 36 Q46 28 80 38', fill: 'none', stroke: '#e0732a', 'stroke-width': 7, 'stroke-linecap': 'round' }, p);
+      el('path', { d: 'M14 58 Q46 66 78 56', fill: 'none', stroke: '#f7b06a', 'stroke-width': 6, 'stroke-linecap': 'round' }, p);
+      el('circle', { cx: 46, cy: 46, r: 38, fill: 'url(#glans)' }, m);
+    }, 92, 92, 70, 330, 9],
+    [m => {   // liten rosa planet
+      el('circle', { cx: 32, cy: 32, r: 26 + kant, fill: '#fff' }, m);
+      const p = el('g', { filter: 'url(#vax-korn)' }, m);
+      el('circle', { cx: 32, cy: 32, r: 26, fill: '#ec7fb0' }, p);
+      el('circle', { cx: 24, cy: 38, r: 6, fill: '#d9609a' }, p); el('circle', { cx: 40, cy: 24, r: 4, fill: '#d9609a' }, p);
+      el('circle', { cx: 32, cy: 32, r: 26, fill: 'url(#glans)' }, m);
+    }, 64, 64, 150, 650, 7],
+  ];
+  for (const [rita, w, h, x, y, v] of P) {
+    const m = el('g', {}, g); rita(el('g', { filter: 'url(#kantskugga)' }, m));
+    MOLN.push({ m, x, y, v, w, h, t0: 0.05 + MOLN.length * 0.14 });
+  }
+  // månytan: ljus och varm som månen i avsnittet, ojämn kritkant och några mjuka kratrar
+  let k = `M-20 ${H}`; for (let x = 0; x <= 1960; x += 10) k += ` L${x} ${(H + 7 * Math.sin(x * 0.006 + 1) + 2 * Math.sin(x * 0.043)).toFixed(1)}`;
+  el('path', { d: k + ' L1960 1100 L-20 1100Z', fill: '#e3dccb' }, g);
+  for (const [cx, cy, rx] of [[1240, 935, 130], [1700, 880, 70], [140, 905, 64], [960, 1035, 110], [1560, 1040, 90]]) {
+    const ry = rx * 0.22;
+    el('ellipse', { cx, cy: cy + 4, rx: rx + 8, ry: ry + 4, fill: '#efe9dc' }, g);
+    el('ellipse', { cx, cy, rx, ry, fill: '#cdc4af' }, g);
+    el('ellipse', { cx, cy: cy + ry * 0.35, rx: rx * 0.8, ry: ry * 0.6, fill: '#d8d0bd' }, g);
+  }
+  el('path', { d: k, fill: 'none', stroke: '#c4baa3', 'stroke-width': 10, 'stroke-linecap': 'round', filter: 'url(#krita)' }, g);
   el('rect', { x: 0, y: H + 30, width: 1920, height: 260, fill: '#000', filter: 'url(#pillkorn)', opacity: 0.05 }, g);
 }
 function byggGolv() {

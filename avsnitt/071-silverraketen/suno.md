@@ -1,6 +1,8 @@
 # Suno – Avsnitt 071 Silversången
 
-**Tagningen (2026-12-02):** Sanna gjorde "Silver till månen" på sin egen text, inte på prompten nedan. Den ligger i `sang.m4a`, och orden och tiderna står i `rader.txt`. Prompten nedan används inte.
+**Tagningen nu (2026-12-03): "Supersnabba Silver Raket"**, Sannas tagning av **prompt v6** (längst ner), 2:54,0, i `sang.m4a` (omkodad oklippt från Downloads-mp3:n), orden och tiderna i `rader.txt`. Texten sjungs som i v6, ordagrant enligt whisper; skillnader: ekot efter "Silver raket!" i listan är hela "Silver raket!" (inte "Raket!"), "aliens" låter som "alien", och förspelet är ca 14 s (prompten bad om 2 takter). Mellanspelet blev 4 takter (8,9 s) i stället för 8, och efter varje danspausvarv kommer ett kort mellanspel. Förra tagningen, "Silverracet" (prompt v5, 3:07,4): `aldre/sang-silversangen.m4a` och `aldre/rader-silversangen.txt`.
+
+**Första tagningen (2026-12-02):** Sanna gjorde "Silver till månen" på sin egen text, inte på prompten nedan. Den ligger i `sang.m4a`, och orden och tiderna står i `rader.txt`. Prompten nedan används inte.
 
 Prompt v2 (2026-12-02): katten i stället för grisen, "Glitterregn!" i refrängen. Skriven på texten i `plan.md`. Ingen tagning gjord än. **Custom mode**, texten i **Lyrics**.
 

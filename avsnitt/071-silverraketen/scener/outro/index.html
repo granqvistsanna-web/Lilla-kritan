@@ -1,6 +1,6 @@
 <!doctype html><html lang="sv"><head><meta charset="utf-8"><title>071 – outro</title><style>html,body{margin:0;background:#000;overflow:hidden}svg{display:block;width:100vw;height:100vh}</style></head><body>
 <!-- 071 Silverracet, outrot (format/intro-outro.md), som 012:s outro: efter prenumerera-kortet, sångtid 178,6–187,4 (tagningens slut).
-     Kritirisen öppnar sig på papperet med dagens teckning (raketen ur ritintrot, papper.js), katten och ugglan tittar upp vid
+     Kortare sedan 2026-12-03 (4,1 s, 169,9–174,0, se S0 nedan): irisen, katten och ugglan vinkar, LILLA KRITAN, svepet; raketen ritas inte. Förut: dagens teckning (raketen ur ritintrot, papper.js), katten och ugglan tittar upp vid
      nederkanten och vinkar (180,3), katten med medaljen, raketen lyfter rakt upp och ut ur bilden, och LILLA KRITAN (introts
      bokstäver) poppar fram där den passerar, i silver, och gungar i sångens takt. Sist täcker introts silversvep bilden till slutet.
      Scentid 0 = sångtid 178,6; rörelsernas tider (LYFT, SVEP …) räknas från 179,5. Förut (Silversången) 182,6–191,6. -->
@@ -8,11 +8,13 @@
 <script src="/verktyg/blinka.js"></script><script src="/verktyg/kant.js"></script><script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script src="../silverglans.js"></script><script src="../varld.js"></script><script src="../papper.js"></script><script src="../kullen/saker.js"></script>
 <script>
-const S0 = 178.6, S1 = 179.5, HEJDA = 180.3, SLUTT = 187.4,   // Silverracet (2026-12-03): kortet 172,5–178,6, outrot till tagningens slut 187,4 (instrumentalt, tyst från 186,0)
+// Supersnabba Silver Raket (2026-12-03, Sanna: "kortare outro"): kortet 163,8–169,9, outrot 4,1 s till tagningens slut 174,0: irisen öppnar sig,
+// katten och ugglan tittar upp och vinkar, LILLA KRITAN poppar fram från mitten, silversvepet täcker. Raketen och lyftet är borta (förut 8,8 s, 178,6–187,4).
+const S0 = 169.9, S1 = 170.3, HEJDA = 170.8, SLUTT = 174.0, BOK = 1.0,   // BOK: bokstäverna börjar (rörelsetid)
       FARG = '#9AA5B8', MORK = '#6F7A8E';   // silvret: papper.js svep (#B9C2D0 / #7D889C), lite mörkare så att bokstäverna syns på papperet
-const RS_ = 0.5, FOT = 590, LYFT = 2.55, SVEP = 6.3;   // raketteckningens skala och fot; lyftet och svepet i scentid
+const RS_ = 0.5, FOT = 590, LYFT = 99, SVEP = 2.7, SVEPL = 1.0;   // LYFT 99: raketen lyfter aldrig och ritas inte; svepet 1,0 s till slutet
 window.DURATION = SLUTT - S0; window.SANG = [S0, SLUTT];
-window.LJUD = [['raket-start/raket-start-2', LYFT - 0.1, 0.21, 1.8], ['tindra/tindra-1', 3.15, 0.27, 1.6], ['swoosh/swoosh-1', SVEP, 0.49, 1.2]]   // vol: varje effekt toppar ca −22 dB i outro-effekter.wav (granskningen 3)
+window.LJUD = [['tindra/tindra-1', BOK, 0.27, 1.6], ['swoosh/swoosh-1', SVEP, 0.49, 1.2]]   // vol: varje effekt toppar ca −22 dB i outro-effekter.wav (granskningen 3)
   .map(([n, t, vol, langd]) => ({ fil: `assets/ljud/effekter/${n}.m4a`, t: t + S1 - S0, vol, langd, fade: 0.3 }));
 document.querySelector('defs').insertAdjacentHTML('beforeend', SVEPDEFS + `<filter id="krita" filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="11" result="korn"/><feTurbulence type="fractalNoise" baseFrequency="0.05 0.6" numOctaves="2" seed="4" result="strak"/><feComposite in="korn" in2="strak" operator="arithmetic" k2="0.5" k3="0.5" result="mix"/><feColorMatrix in="mix" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.2 0 0 0 2.9" result="tand"/><feComposite in="SourceGraphic" in2="tand" operator="in" result="fyll"/><feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7" result="vag"/><feDisplacementMap in="fyll" in2="vag" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
 <filter id="kantskugga" filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#3a4458" flood-opacity="0.22"/></filter>`);
@@ -22,7 +24,7 @@ const VERS = { L: ['M14 -168 Q10 -80 14 -4 Q48 -9 84 -2', 86], I: ['M18 -170 Q22
 const B = []; { let x = 0; for (const c of 'LILLA KRITAN') { if (c === ' ') { x += 50; continue; } const n = B.length; B.push({ d: VERS[c][0], x, w: VERS[c][1], r: (n % 3 - 1) * 2.2, y: (n % 2) * -6 }); x += VERS[c][1] + 22; } const w = x - 22; B.forEach(b => b.x -= w / 2); }
 const OS = 1.22, OX = 960, OY = 525;
 // bokstäverna poppar fram från mitten och utåt när raketen har passerat raden
-B.forEach(b => { b.t0 = 3.15 + 0.075 * Math.abs(OX + (b.x + b.w / 2) * OS - OX) / 60; });
+B.forEach(b => { b.t0 = BOK + 0.05 * Math.abs(OX + (b.x + b.w / 2) * OS - OX) / 60; });
 const FIG = [['katt', 640, 0.25, HEJDA - S1, 1], ['uggla', 1280, 0.45, HEJDA - S1 + 0.5, 711 / 760]];   // utan hunden (Sanna 2026-12-03)   // namn, x, upp vid, vinkar från, skala
 
 // raketen: står, hukar, lyfter rakt upp med en liten vickning (vänds aldrig); höjden över foten
@@ -39,7 +41,7 @@ window.seek = tt => { const t = tt - (S1 - S0);   // tt: scentid (0 = sångtid 1
   for (let i = 0; i < 5; i++) { const t0 = LYFT + 0.12 + 0.18 * i, u = (t - t0) / 0.7; if (u > 0 && u < 1) rok += `<g opacity="0.75">${stjarna(960 + 36 * Math.sin(i * 2.3), FOT - hojd(t0) + 10, 11 * bump(0, 1, u), t)}</g>`; }   // färre ljuseffekter (Sanna 2026-12-02): 5 små glimtar bara i lyftet
   $('rok').innerHTML = rok;
   const ute = FOT - dy > -40;
-  $('tag').innerHTML = !ute ? '' : (t > LYFT ? laga(960, FOT - dy + 2, v, 60 + 40 * del(LYFT, LYFT + 0.4, t), NU) : '') +
+  $('tag').innerHTML = !ute || LYFT > 50 ? '' : (t > LYFT ? laga(960, FOT - dy + 2, v, 60 + 40 * del(LYFT, LYFT + 0.4, t), NU) : '') +
     `<g transform="${raketTr(t, dy, sy, v)}">${raketBild()}</g>`;   // teckningen på papperet: inga silverglimtar (färre ljuseffekter, Sanna 2026-12-02)
   // bokstäverna ritas fram, studsar till och gungar i takt (012)
   let kant = '', farg = ''; B.forEach((b, i) => { const k = kl((t - b.t0) / 0.3); if (k <= 0) return; const s = 1 + 0.12 * bump(b.t0 + 0.22, b.t0 + 0.5, t), g = -5 * Math.abs(Math.sin(Math.PI * (NU - 84.146) / 0.55928 + i * 0.35)) * del(b.t0 + 0.5, b.t0 + 0.9, t);
@@ -48,13 +50,13 @@ window.seek = tt => { const t = tt - (S1 - S0);   // tt: scentid (0 = sångtid 1
   $('ord').innerHTML = `<g transform="translate(${OX} ${OY}) scale(${OS})"><g filter="url(#kantskugga)">${kant}</g><g filter="url(#krita)">${farg}</g></g>`;
   // figurerna tittar upp vid nederkanten, vinkar hej då, tittar efter raketen och jublar åt bokstäverna
   for (const [n, fx, t0, tv, sk] of FIG) { const q = F[n], u = kl((t - t0) / 0.55), upp = sm(u) + 0.06 * Math.sin(Math.PI * u);
-    const efter = puls(LYFT, LYFT + 0.4, 3.6, 4.0, t), jub = puls(3.5, 3.8, 5.6, 6.0, t), ar = [8 + vink(S1 + tv, S1 + LYFT - 0.2), 8 + 90 * jub];
+    const efter = 0, jub = puls(BOK + 0.5, BOK + 0.8, SVEP + 0.4, SVEP + 0.8, t), ar = [8 + vink(S1 + tv, S1 + BOK + 0.4), 8 + 90 * jub];
     q.stall(fx, 1680 - 450 * upp, 0.74 * sk);   // helt under bildkanten innan de tittar upp (outrot börjar 0,9 s tidigare, M20)
-    q.rita(ans(q.L, 'glad', 'jatteglad', Math.max(puls(tv - 0.1, tv + 0.2, LYFT, LYFT + 0.3, t), jub)), pos(q.L, { armar: ar, upp: 0.5 * efter, rikt: n === 'hund' ? 0.25 * efter : n === 'uggla' ? -0.25 * efter : 0, strack: 0.03 * bump(t0 + 0.1, t0 + 0.55, t) - 0.03 * bump(t0 + 0.5, t0 + 0.8, t) }, liv(0.55)), true);
-    if (n === 'katt') medaljPa(q, 4 * Math.sin(NU * 3.4), 0.6 * bump(LYFT + 0.6, LYFT + 1.4, t)); }   // kattens medalj från månen sitter kvar (bara katten vann)
-  kamera(1 + 0.02 * del(2, 6, t), 960, 540);
+    q.rita(ans(q.L, 'glad', 'jatteglad', Math.max(puls(tv - 0.1, tv + 0.2, BOK + 0.4, BOK + 0.7, t), jub)), pos(q.L, { armar: ar, upp: 0.5 * efter, rikt: n === 'hund' ? 0.25 * efter : n === 'uggla' ? -0.25 * efter : 0, strack: 0.03 * bump(t0 + 0.1, t0 + 0.55, t) - 0.03 * bump(t0 + 0.5, t0 + 0.8, t) }, liv(0.55)), true);
+    if (n === 'katt') medaljPa(q, 4 * Math.sin(NU * 3.4), 0.6 * bump(BOK + 0.3, BOK + 1.1, t)); }   // kattens medalj från månen sitter kvar (bara katten vann)
+  kamera(1 + 0.02 * del(0.5, 3.7, t), 960, 540);
   $('over').innerHTML = kritiris(lerp(0, 1400, sm(kl((tt - 0.05) / 0.75))), 960, 480, t);
-  svepInSilver((t - SVEP) / 1.6);
+  svepInSilver((t - SVEP) / SVEPL);
   boil(NU); window.kant?.uppdatera();
 };
 

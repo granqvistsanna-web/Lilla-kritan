@@ -15,7 +15,9 @@ const [T0, T1] = { 1: [10.6, 22.3], 2: [41.0, 60.6], 3: [163.0, 173.0], 4: [41.0
 // DEL 1 tillbaka i filmen, ny sångtid 12,4–19,27. Koden räknar i den gamla sångens tider; G1 gör om. 12,4–14,9 = gamla 10,6–13,1 (hålet, katten
 // går in och tittar upp), klipp till 03b på 14,9 = gamla 18,0 (glad, skuttar på "Kom, nu åker vi!" 15,1), går in bakom raketen och vinkar i fönstret,
 // klipp till cockpit 19,27. Båda bitarna i normal fart.
-const G1 = t => t < 14.9 ? t - 1.8 : t + 3.1, N1 = s => s < 13.1 ? s + 1.8 : s >= 18.0 ? s - 3.1 : null, S1 = [12.4, 19.27];
+// Supersnabba Silver Raket (2026-12-03, ../../rader.txt): versen har samma tider som den första sången igen, så hela DEL 1 (gamla 10,6–22,37) går i
+// normal fart 1,8 s tidigare: hålet 8,8, "Titta, en raket!" 14,1 (gamla 15,9), "En silver raket!" 16,3 (18,0), "Kom, nu åker vi!" 18,6 (19,8 → 18,0), klipp till cockpit 20,57.
+const G1 = t => t + 1.8, N1 = s => s - 1.8, S1 = [8.8, 20.57];
 if (DEL === 1) { window.DURATION = S1[1] - S1[0]; window.SANG = S1; } else { window.DURATION = T1 - T0; window.SANG = [T0, T1]; }
 
 const KS = DEL === 1 ? 0.52 : 0.46, US = KS * 711 / 760, KH = 711 * KS, GOLV = 905;   // kroppshöjd 711 (katt, hund) och 760 (ugglan) i riggen → alla 327 px
@@ -146,8 +148,8 @@ function del2(id) {
   else { const p = del(56.4, 59.9, NU); K = kamera(lerp(4.0, 4.2, p), RING_P[0], RING_P[1] - 72); }
   // klistermärkena (i bild): skeden på "sked", ringen på "ring"
   $('over').innerHTML = moln(1 - del(41.0, 41.8, NU), 'upp') + moln(del(59.9, 60.6, NU), 'ner')
-    + klistermarke(NU, { x: 220, y: 195, d: 230, t0: SKED_ORD, t1: 51.95, bild: SKED_BILD, tilt: -5 })
-    + klistermarke(NU, { x: 220, y: 195, d: 230, t0: RING_ORD, bild: RING_BILD, tilt: 4 });
+    + klistermarke(NU, { skiva: '#4C6FE0', linje: '#FFF8E0', x: 220, y: 195, d: 230, t0: SKED_ORD, t1: 51.95, bild: SKED_BILD, tilt: -5 })
+    + klistermarke(NU, { skiva: '#4C6FE0', linje: '#FFF8E0', x: 220, y: 195, d: 230, t0: RING_ORD, bild: RING_BILD, tilt: 4 });
 }
 
 // --- DEL 3: 10b–10c ---------------------------------------------------------------------------------------------------------------

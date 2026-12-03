@@ -85,10 +85,11 @@ function glitter(id) { if (id !== '9b') return ''; let h = '';
 function manen(id) {
   if (id === '9b') return '';
   if (id === '9d') return ENSAM ? mane(K9d.cx + (1560 - 960) / K9d.z, K9d.cy + (300 - 540) / K9d.z + 5 * Math.sin(NU * 1.2) / K9d.z, 150 / K9d.z, { le: 1.3 + 0.5 * puls(64.3, 64.5, 64.7, 64.85, NU), blink: bump(64.35, 64.6, NU), titt: [-8, 6] }) : '';   // ensam: månen uppe till höger vinkar tillbaka med en blinkning
-  if (id === '9a') { const u = sm((NU - T0) / 1.7); return mane(C[0] + 60, C[1] + 1150 + 500 * u, 260 * (1 - 0.3 * u), { rot: -30 * u, titt: [0, -8], le: 1.3 }); }   // sjunker bort under raketerna
+  // Supersnabba Silver Raket (2026-12-03): de lyfter från silverplaneten (9a) och åker ner mot den på "Till en silver planet!" (9e); 9c och 9d är månen ("Upp till månen", "Förbi månen, hej")
+  if (id === '9a') { const u = sm((NU - T0) / 1.7); return planet(C[0] + 60, C[1] + 1150 + 500 * u, 260 * (1 - 0.3 * u), { rot: -30 * u, titt: [0, -8], le: 1.3 }); }   // sjunker bort under raketerna
   const [ax, ay] = fot(rk(NU, 0)), [bx, by] = fot(rk(NU, ENSAM ? 0 : 1)), mx = (ax + bx) / 2, my = (ay + by) / 2, d = Math.hypot(mx - C[0], my - C[1]) || 1;
   const skratt = id === '9e' ? puls(SKRATT, SKRATT + 0.25, 66.0, 66.3, NU) : 0;
-  return mane(C[0], C[1] + 6 * Math.sin(NU * 1.2) - 10 * skratt * Math.abs(Math.sin(NU * 13)), MR, { rot: 4 * Math.sin(NU * 0.8), le: 1.4 + 0.9 * skratt + 0.4 * del(66.0, 66.6, NU), blink: Math.max(bump(61.2, 61.4, NU), skratt * 0.85), titt: [9 * (mx - C[0]) / d, 7 * (my - C[1]) / d] });
+  return (id === '9e' ? planet : mane)(C[0], C[1] + 6 * Math.sin(NU * 1.2) - 10 * skratt * Math.abs(Math.sin(NU * 13)), MR, { rot: 4 * Math.sin(NU * 0.8), le: 1.4 + 0.9 * skratt + 0.4 * del(66.0, 66.6, NU), blink: Math.max(bump(61.2, 61.4, NU), skratt * 0.85), titt: [9 * (mx - C[0]) / d, 7 * (my - C[1]) / d] });
 }
 
 window.seek = t => {

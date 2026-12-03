@@ -113,7 +113,13 @@ const medaljSvg = (l, blank = 0, hals = false) => { const bw = l * 0.2, by = l *
         a.push(`${f1(x + nx * (off + w / 2))} ${f1(y + ny * (off + w / 2))}`); b.unshift(`${f1(x + nx * (off - w / 2))} ${f1(y + ny * (off - w / 2))}`); }
       return `<path d="M${a.join('L')}L${b.join('L')}Z" fill="${c}"/>`; };
     return band(0, 1, 1, 1, 0, sg < 0 ? '#2E4BB8' : '#2741A3') + band(0, 1, 0.26, 0.26, -sg * W * 0.12, '#7C95EA') + band(0, 0.16, 1.02, 1.02, 0, '#1E2F78'); };
-  const remsa = sg => hals ? krage(sg) : strip(sg, bw, sg < 0 ? '#2E4BB8' : '#2741A3') + strip(sg, bw * 0.28, '#7C95EA');
+  // Supersnabba Silver Raket (2026-12-03): "Titta, smycken!" – medaljen är nu ett silversmycke: ett halsband av silverpärlor längs samma båge
+  // (runt halsen på figuren, från kroppens kant till hänget) med den runda stjärnskivan som hänge. Bandet i kobolt används inte längre.
+  // pärlorna ljusare med större blänk (Sanna 2026-12-03 12:28, 1:35 "add more shine to silver things")
+  const parlor = (A, C, B, n, rr) => Array.from({ length: n }, (_, i) => { const t = i / (n - 1), x = (1 - t) ** 2 * A[0] + 2 * t * (1 - t) * C[0] + t * t * B[0], y = (1 - t) ** 2 * A[1] + 2 * t * (1 - t) * C[1] + t * t * B[1];
+    return `<circle cx="${f1(x)}" cy="${f1(y + rr * 0.18)}" r="${f1(rr)}" fill="#8E97A5"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(rr)}" fill="#E1E5EB"/><circle cx="${f1(x - rr * 0.32)}" cy="${f1(y - rr * 0.35)}" r="${f1(rr * 0.42)}" fill="#fff" opacity="${f1(0.7 + 0.3 * blank)}"/>`; }).join('');
+  const remsa = sg => hals ? parlor([sg * l * 1.3, -l * 0.5], [sg * l * 0.95, by * 1.05], [sg * bw * 0.25, by], 12, bw * 0.4)
+    : parlor([sg * l * 0.5, -l * 0.06], [sg * l * 0.47, by * 0.45], [sg * bw * 0.3, by], 8, bw * 0.4);
   const bak = '';
   return `${bak}${remsa(-1)}${remsa(1)}<path d="${rundRekt(-r * 0.32, by - r * 0.22, r * 0.32, by + r * 0.2, r * 0.08)}" fill="#AEB5C1"/>
     <circle cx="0" cy="${f1(cy + r * 0.07)}" r="${f1(r)}" fill="#8E97A5"/><circle cx="0" cy="${f1(cy)}" r="${f1(r)}" fill="#C9CED6"/>
@@ -195,4 +201,49 @@ function stjarna(x, y, r, v = 0, glad = 0) {
     : `<ellipse cx="${xx}" cy="168" rx="12" ry="16" fill="${STJ_M}"/><circle cx="${xx + 4}" cy="162" r="5" fill="#fff"/>`;
   return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(v)}) scale(${s.toFixed(4)}) translate(${-STJ_BILD.c[0]} ${-STJ_BILD.c[1]})"><image href="${STJ_BILD.f}" width="${STJ_BILD.w}" height="${STJ_BILD.h}" filter="url(#gulare)"/>
     <g fill="#e9a3b4" opacity="0.7"><ellipse cx="114" cy="196" rx="17" ry="11"/><ellipse cx="234" cy="196" rx="17" ry="11"/></g>${oga(140)}${oga(208)}<path d="M158 198Q174 215 190 198" fill="none" stroke="${STJ_M}" stroke-width="8" stroke-linecap="round"/></g>`;
+}
+
+// flyttad från racet-manen/scen.js (2026-12-03), så att samlingen i slutet kan visa rymdvarelserna som märke
+// --- rymdvarelsen (i kod, bara fyllda former för kant.js; ansiktet med streck som de andra kodansiktena) -------------------------------
+// Mintgrön mask i tre ringar och ett runt huvud, två antenner med gula kulor. Origo = mitten av hålet, y uppåt negativt; AS = skalan.
+// Supersnabba Silver Raket (2026-12-03): kulorna i silver ("Supersnälla silver aliens"); ALIEN2 = den andra, lila, i vers 2 och samlingen.
+// Silverkroppar (Sanna 2026-12-03 feedback 1:07 "make aliens silver"): kroppen i silver med krit-glans, mint och lila finns kvar som en
+// aning i magen, i antennkulorna och i kinderna, så att de två går att skilja åt.
+const ALIEN = { kropp: '#AEB7C6', mork: '#7A8496', mage: '#D4EEDD', kula: '#8EDCA6', kind: '#F2A3B5', linje: '#2E3440', glans: '#FFFFFF' }, AS = 0.85, A_TOPP = -339;
+const ALIEN2 = { ...ALIEN, mage: '#E2D8FA', kula: '#BCA6F0', kind: '#E9A6D2' };
+function alienSvg(t, { vagga = 1, glad = 0, munO = 0, blick = [0, 0], vink = 0, huk = 0, pal = ALIEN } = {}) {
+  const sv = i => vagga * (6 + 4 * i) * Math.sin(2 * Math.PI * (t - 0.18 * i) / 1.3), hy = -238 + 26 * huk, hx = sv(3);
+  const ringar = [[-45, 52, 38], [-108, 47, 35], [-166, 43, 33]].map(([y, rx, ry], i) => `<ellipse cx="${f1(sv(i))}" cy="${f1(y + 8 * huk * i / 2)}" rx="${rx}" ry="${ry}" fill="${pal.kropp}"/>
+    <ellipse cx="${f1(sv(i))}" cy="${f1(y + 8 * huk * i / 2 + ry * 0.72)}" rx="${f1(rx * 0.8)}" ry="${f1(ry * 0.3)}" fill="${pal.mork}" opacity="0.55"/>
+    <ellipse cx="${f1(sv(i) - rx * 0.1)}" cy="${f1(y + 8 * huk * i / 2 + 2)}" rx="${f1(rx * 0.5)}" ry="${f1(ry * 0.5)}" fill="${pal.mage}"/>
+    <path d="M${f1(sv(i) - rx * 0.78)} ${f1(y + 8 * huk * i / 2 - ry * 0.05)} Q${f1(sv(i) - rx * 0.7)} ${f1(y + 8 * huk * i / 2 - ry * 0.72)} ${f1(sv(i) - rx * 0.1)} ${f1(y + 8 * huk * i / 2 - ry * 0.86)}" fill="none" stroke="${pal.glans || '#fff'}" stroke-width="${f1(ry * 0.2)}" stroke-linecap="round" opacity="0.55"/>`).reverse().join('');
+  const ant = s => { const bx = hx + s * 22, by = hy - 58, v = s * (14 + 16 * vink * Math.sin(2 * Math.PI * t / 0.5)) * Math.PI / 180, L = 70, tx = bx + s * 26 + Math.sin(v) * L, ty = by - Math.cos(v) * L;
+    return `<path d="M${f1(bx - 5)} ${f1(by + 6)} Q${f1(bx + s * 6)} ${f1(by - 34)} ${f1(tx - 3)} ${f1(ty)} L${f1(tx + 3)} ${f1(ty)} Q${f1(bx + s * 14)} ${f1(by - 30)} ${f1(bx + 5)} ${f1(by + 6)} Z" fill="${pal.mork}"/>
+      <circle cx="${f1(tx)}" cy="${f1(ty)}" r="14" fill="${pal.kula}"/><circle cx="${f1(tx - 4)}" cy="${f1(ty - 5)}" r="4" fill="#fff" opacity="0.8"/><circle cx="${f1(tx + 3)}" cy="${f1(ty + 5)}" r="14" fill="none" stroke="#9EA6B4" stroke-width="3" opacity="0.7"/>`; };
+  const blink = (t % 2.9) < 0.12, oga = s => { const x = hx + s * 27 + blick[0], y = hy - 10 + blick[1];
+    return glad > 0.5 || blink ? `<path d="M${f1(x - 13)} ${f1(y + 3)} Q${f1(x)} ${f1(y - 13)} ${f1(x + 13)} ${f1(y + 3)}" fill="none" stroke="${pal.linje}" stroke-width="6" stroke-linecap="round"/>`
+      : `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="13" ry="17" fill="${pal.linje}"/><circle cx="${f1(x - 4)}" cy="${f1(y - 6)}" r="5" fill="#fff"/><circle cx="${f1(x + 4)}" cy="${f1(y + 6)}" r="2" fill="#fff"/>`; };
+  const mun = munO > 0.1 ? `<ellipse cx="${f1(hx + blick[0] * 0.5)}" cy="${f1(hy + 26)}" rx="${f1(7 + 3 * munO)}" ry="${f1(6 + 6 * munO)}" fill="#7A3B4A"/>`
+    : `<path d="M${f1(hx - 14 + blick[0] * 0.5)} ${f1(hy + 20)} Q${f1(hx + blick[0] * 0.5)} ${f1(hy + 34 + 6 * glad)} ${f1(hx + 14 + blick[0] * 0.5)} ${f1(hy + 20)}" fill="none" stroke="${pal.linje}" stroke-width="5.5" stroke-linecap="round"/>`;
+  return `${ringar}${ant(-1)}${ant(1)}<ellipse cx="${f1(hx)}" cy="${f1(hy)}" rx="74" ry="${f1(66 - 6 * huk)}" fill="${pal.kropp}"/>
+    <ellipse cx="${f1(hx)}" cy="${f1(hy + 4)}" rx="58" ry="${f1(48 - 5 * huk)}" fill="${pal.mage}" opacity="0.45"/>
+    <path d="M${f1(hx - 58)} ${f1(hy - 12)} Q${f1(hx - 52)} ${f1(hy - 52)} ${f1(hx - 12)} ${f1(hy - 60)}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity="0.6"/><circle cx="${f1(hx + 40)}" cy="${f1(hy - 42)}" r="6" fill="#fff" opacity="0.7"/>
+    <g fill="${pal.kind}" opacity="0.75"><ellipse cx="${f1(hx - 48)}" cy="${f1(hy + 14)}" rx="13" ry="8"/><ellipse cx="${f1(hx + 48)}" cy="${f1(hy + 14)}" rx="13" ry="8"/></g>${oga(-1)}${oga(1)}${mun}`;
+}
+const ALIEN_BILD = svgUrl(`<g transform="translate(62 176) scale(0.5)">${alienSvg(0.6, { glad: 1, vagga: 0 })}</g><g transform="translate(140 182) scale(0.5)">${alienSvg(1.1, { glad: 1, vagga: 0, pal: ALIEN2 })}</g>`);
+
+// --- discokulan i kod: rutor på ett klot som snurrar (longituden vandrar), i silver med blänk och glimtar ---------------------------
+const KTON = ['#EEF2F8', '#CBD3DF', '#B5BFCD', '#F8FAFD', '#A3AEBF', '#DCE2EB'];
+const hexrgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+function kulan(cx, cy, r, vinkel, fas) {
+  const N = 9, M = 18, rad = Math.PI / 180; let h = '';
+  for (let i = 0; i < N; i++) { const a = -90 + 180 * i / N, b = a + 180 / N;
+    for (let j = 0; j < M; j++) { let c = ((j * 360 / M + fas) % 360 + 360) % 360 - 180, d = c + 360 / M; if (d <= -90 || c >= 90) continue; c = Math.max(c, -90); d = Math.min(d, 90);
+      const pt = (la, lo) => [cx + r * Math.sin(lo * rad) * Math.cos(la * rad), cy - r * Math.sin(la * rad)];
+      const q = [pt(a, c), pt(a, d), pt(b, d), pt(b, c)], mitt = (c + d) / 2, ljus = 0.62 + 0.38 * Math.cos((mitt + 25) * rad) * Math.cos(((a + b) / 2 - 25) * rad);
+      const ton = hexrgb(KTON[(i * 7 + j * 5) % KTON.length]).map(v => Math.round(Math.min(255, v * (0.55 + 0.5 * ljus))));
+      h += `<path d="M${q.map(([x, y]) => `${f1(x)} ${f1(y)}`).join('L')}Z" fill="rgb(${ton})"/>`; } }
+  return `<g transform="rotate(${f1(vinkel)} ${f1(cx)} ${f1(cy)})"><circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(r)}" fill="#7C879A"/><g stroke="#7C879A" stroke-width="${f1(r * 0.018)}" stroke-linejoin="round">${h}</g>
+    <ellipse cx="${f1(cx - r * 0.34)}" cy="${f1(cy - r * 0.38)}" rx="${f1(r * 0.3)}" ry="${f1(r * 0.2)}" transform="rotate(-35 ${f1(cx - r * 0.34)} ${f1(cy - r * 0.38)})" fill="#fff" opacity="0.32"/>
+    <path d="M${f1(cx + r * 0.62)} ${f1(cy - r * 0.55)} A${f1(r * 0.93)} ${f1(r * 0.93)} 0 0 1 ${f1(cx + r * 0.55)} ${f1(cy + r * 0.66)}" fill="none" stroke="#5d6677" stroke-width="${f1(r * 0.1)}" stroke-linecap="round" opacity="0.16"/></g>`;
 }

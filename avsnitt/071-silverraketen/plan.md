@@ -1,5 +1,8 @@
 # 071 Silversången – plan v2 (2026-12-02, utkast; Sanna: katten i stället för grisen, glitterregn i refrängen)
 
+> **Gammal sång.** Den här planen gäller den första tagningen "Silver till månen" (`aldre/`). Sedan 2026-12-03 är sången "Supersnabba Silver Raket" (`rader.txt`); den gällande planen är [plan-silverracet.md](plan-silverracet.md).
+
+
 Ny färgsång i formen från `format/fargsang-v2.md` (förlaga 013, 007 v2). Sången finns (Sannas tagning), raketen och himlen görs i Flow, inga scener än. Mappen fylls från `avsnitt/_mall/` när Sanna sagt ja. Numret är 071 (bytt från 070 2026-12-02, så att det inte krockar med 070 Turkosa ubåten).
 
 ## Kort
