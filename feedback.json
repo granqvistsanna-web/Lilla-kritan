@@ -16867,5 +16867,35 @@
   "fixed": false,
   "at": 1796324402906,
   "render": "2026-12-03 19:43 (v6b: djuphålan i refräng 2 och 4, tunneln i 2D, bubblorna vid fynden tillbaka, alpackans klapp, inga 3-2-1-siffror)"
+ },
+ "mgbv7awms4mx80sw7n": {
+  "ep": "071",
+  "time": "0:29",
+  "sec": 29,
+  "tags": [],
+  "note": "add some shine effect to rocket",
+  "fixed": false,
+  "at": 1796330504723,
+  "render": "2026-12-03 21:28 (feedback 17:25: månen på upp-upp-upp, kortare övergång, två månskutt, mindre halsband, putsade rymdvarelser, klappen i takt, mjukare dans, ugglans vinge, glädjehopp)"
+ },
+ "9ocrkqxydlmx80t71t": {
+  "ep": "071",
+  "time": "2:19",
+  "sec": 139,
+  "tags": [],
+  "note": "shine effect to planet",
+  "fixed": false,
+  "at": 1796330518769,
+  "render": "2026-12-03 21:28 (feedback 17:25: månen på upp-upp-upp, kortare övergång, två månskutt, mindre halsband, putsade rymdvarelser, klappen i takt, mjukare dans, ugglans vinge, glädjehopp)"
+ },
+ "d89wrc8z49mx80tkmt": {
+  "ep": "071",
+  "time": "1:03",
+  "sec": 63,
+  "tags": [],
+  "note": "clea up white rims and add shine effect",
+  "fixed": false,
+  "at": 1796330536373,
+  "render": "2026-12-03 21:28 (feedback 17:25: månen på upp-upp-upp, kortare övergång, två månskutt, mindre halsband, putsade rymdvarelser, klappen i takt, mjukare dans, ugglans vinge, glädjehopp)"
  }
 }
