@@ -31,8 +31,8 @@ function b37(S) {
   const w = del(DA - 0.3, DA + 0.1, S) * (1 - del(135.6, 136.0, S)), va = w * (50 + 18 * svingV(Math.max(0, S - DA - 0.1)));   // apan vinkar med armen i fönstret
   const o = Math.max(...BL37.map(t0 => bula(S, t0 - 0.05, 0.4)));
   const e = strandUb(S, u, { alma: { f: oMun(mim(FON, S, [[0, 'jatteglad'], [134.2, 'glad']]), o), p: { armar: [0, va] } }, nalle: { ...NALLE(S), mun: .5 * o } }); vatten(S, e, u);
-  strandFig(S, { elsa: { f: mim('elsa', S, [[0, 'jatteglad'], [136, 'glad']]), p: { ...gung(takt4(S), 0.25), ...vink(S - (DA + 0.25) + 0.5, 3.0) } }, alma: { f: mim('alma', S, [[0, 'jatteglad'], [136.2, 'glad']]), p: { ...gung(takt4(S) - 0.5, 0.25), ...vink(S - (DA + 0.5) + 0.5, 3.0) } } });
-  strandFram(S);
+  const fig = strandFig(S, { elsa: { f: mim('elsa', S, [[0, 'jatteglad'], [136, 'glad']]), p: { ...gung(takt4(S), 0.25), ...vink(S - (DA + 0.25) + 0.5, 3.0), ...HALL } }, alma: { f: mim('alma', S, [[0, 'jatteglad'], [136.2, 'glad']]), p: { ...gung(takt4(S) - 0.5, 0.25), ...vink(S - (DA + 0.5) + 0.5, 3.0) } } });
+  flaska(FLX, SANDG); pinne(fig.elsa); strandFram(S);
   const X = [400, 530, 430];   // till höger om ubåten: vänster om den gick bubblan genom alpackan
   // Inga bubblor ur vattnet vid stranden (Sanna 2026-12-03 "no bubbles from water"; förut BL37, tre turkosa bubblor ur ytan)
   ra(R(), 'plask', stank(S, UPP37 - 0.05, u.x, YTA, 11, 140) + glans(S, HAVET, 1300, 895, 400, 25, 10, 1.1));
@@ -46,24 +46,33 @@ const FONT = [139.1, 140.7];
 // Bubblorna kommer ur ringen en i taget, på varje halvslag i v4 (0,348 s), olika stora, och stiger i en lugn rad rakt upp och sedan
 // åt vänster över elefantens huvud (inte över alpackans ansikte).
 const BLAS = Array.from({ length: 5 }, (_, i) => FONT[0] + 0.348 * i);
-const PINNE = 110, RING = 24, FLASKA = 150, SNABELSPETS = [620, 625], PV = 12;   // i elefantens 1024-ruta; pinnens lutning (grader, åt höger)
-const pinneSvg = `<path d="M0 0V${-PINNE + RING}" stroke="#E8689A" stroke-width="11" stroke-linecap="round"/>
-  <circle cy="${-PINNE}" r="${RING}" fill="none" stroke="#E8689A" stroke-width="10"/><path d="M${-RING * 0.55} ${-PINNE - RING * 0.45}A${RING * 0.7} ${RING * 0.7} 0 0 1 ${RING * 0.1} ${-PINNE - RING * 0.72}" fill="none" stroke="#FFC4DA" stroke-width="4" stroke-linecap="round"/>`;
+// Sanna 2026-12-03 (andra omgången): "elefantens armar behöver lite jobb ... och behållaren dyker in och ut". Nu som i discot: elefanten
+// håller pinnen i högra handen (armen framför magen) hela slutet, och på "blås" vrids pinnen in mot snabelns spets (handen lyfts lite).
+// Flaskan står på samma ställe på sanden i alla strandbilderna (37, 38, 40), inte bara i halvnära bilden.
+const PINNE = 150, RING = 26, FLASKA = 150, PV = -12, HANDR = [842, 658], RINGMAL = [676, 552], FLX = ELSA + 175;
+const pinneSvg = L => `<path d="M0 0V${f1(-L + RING)}" stroke="#E8689A" stroke-width="11" stroke-linecap="round"/>
+  <circle cy="${f1(-L)}" r="${RING}" fill="none" stroke="#E8689A" stroke-width="10"/><path d="M${-RING * 0.55} ${f1(-L - RING * 0.45)}A${RING * 0.7} ${RING * 0.7} 0 0 1 ${RING * 0.1} ${f1(-L - RING * 0.72)}" fill="none" stroke="#FFC4DA" stroke-width="4" stroke-linecap="round"/>`;
 const flaskaSvg = `<path d="M-44 ${-FLASKA * 0.62}Q-48 ${FLASKA * 0.38} -30 ${FLASKA * 0.4}H30Q48 ${FLASKA * 0.38} 44 ${-FLASKA * 0.62}Q30 ${-FLASKA * 0.72} 22 ${-FLASKA * 0.8}H-22Q-30 ${-FLASKA * 0.72} -44 ${-FLASKA * 0.62}Z" fill="#DDF7F3"/>
   <path d="M-42 ${-FLASKA * 0.25}Q0 ${-FLASKA * 0.32} 42 ${-FLASKA * 0.25}Q46 ${FLASKA * 0.36} 30 ${FLASKA * 0.38}H-30Q-46 ${FLASKA * 0.36} -42 ${-FLASKA * 0.25}Z" fill="#4FD4C4"/>
   <rect x="-26" y="${-FLASKA * 0.8 - 16}" width="52" height="20" rx="7" fill="#E8689A"/>
   <path d="M-30 ${-FLASKA * 0.5}Q-34 ${-FLASKA * 0.1} -28 ${FLASKA * 0.15}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="0.8"/>`;
-// Pinnen sitter i elefantens kropp (följer gunget); ger ringens mitt i världens koordinater (R-lagret).
-function pinne(e) {
-  const kr = e.g.querySelector('.kropp'); if (!kr) return null;
-  let g = kr.querySelector(':scope > .pinne');
-  if (!g) { g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'pinne'); g.innerHTML = pinneSvg;
-    g.setAttribute('transform', `translate(${SNABELSPETS[0]} ${SNABELSPETS[1]}) rotate(${PV})`); kr.append(g); window.kant?.lagg(g); }
-  const b = PV * Math.PI / 180, ring = new DOMPoint(SNABELSPETS[0] + Math.sin(b) * PINNE, SNABELSPETS[1] - Math.cos(b) * PINNE);
-  return ring.matrixTransform(R().getCTM().inverse().multiply(kr.getCTM()));
+// Pinnen i elefantens högra hand (efter djur(): armen framför magen, fram [0, 1]). k 0–1: från rakt upp till ringen vid snabelns spets.
+// Ritas i figurens innersta grupp, under handen, med figurens vita kant. Ger ringens mitt i R-lagrets koordinater.
+function pinne(e, k = 0) {
+  const fig = e.fig, inre = fig.querySelector(':scope > g'), arm = [...inre.querySelectorAll(':scope > .arm-r')], vis = arm.find(a => a.getAttribute('opacity') !== '0') || arm[0];
+  if (k > 0) arm.forEach(a => a.setAttribute('transform', `translate(${f1(-12 * k)} ${f1(-26 * k)}) ${a.getAttribute('transform') || ''}`));
+  const t = vis.transform.baseVal.consolidate(), hr = new DOMPoint(...HANDR).matrixTransform(t ? t.matrix : new DOMMatrix());
+  const drag = inre.querySelector('.drag') || inre, M = new DOMPoint(...RINGMAL).matrixTransform(inre.getCTM().inverse().multiply(drag.getCTM()));
+  const v = mix(PV, Math.atan2(M.x - hr.x, hr.y - M.y) * 180 / Math.PI, k), L = mix(PINNE, Math.hypot(M.x - hr.x, M.y - hr.y), k), b = v * Math.PI / 180;
+  let g = inre.querySelector(':scope > .pinne');
+  const ny = !g; if (ny) { g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'pinne'); }
+  const Lr = Math.round(L); if (g.dataset.l != Lr) { g.innerHTML = pinneSvg(Lr); g.dataset.l = Lr; }
+  g.setAttribute('transform', `translate(${f1(hr.x)} ${f1(hr.y)}) rotate(${f1(v)})`); vis.before(g); if (ny) window.kant?.lagg(g);
+  return new DOMPoint(hr.x + Math.sin(b) * L, hr.y - Math.cos(b) * L).matrixTransform(R().getCTM().inverse().multiply(inre.getCTM()));
 }
 const flaska = (x, y) => { const e = nod(F(), 'flaska', g => { g.innerHTML = flaskaSvg; }); tr(e, `translate(${f1(x)} ${f1(y)}) scale(${FS}) translate(0 ${-FLASKA * 0.4})`);
   if (!e.kant) { e.kant = 1; window.kant?.lagg(e.g); } return e; };
+const HALL = { fram: [0, 1] };   // elefanten håller pinnen framför magen med högra armen
 // Bubblorna i en rad: växer ur ringen på 0,25 s, lossnar och stiger 520 px på 2 s, alla i samma bana (båge åt vänster).
 const STORL = [24, 34, 18, 40, 28];   // olika stora (Sanna 2026-12-03 "different size bubbles"; förut alla 26)
 const blasBubblor = (S, x, y) => BLAS.map((t0, i) => { const u = S - t0; if (u < 0 || u > 2.2) return ''; const v = Math.min(1, u / 0.25), w = Math.max(0, u - 0.25) / 1.95;
@@ -71,10 +80,10 @@ const blasBubblor = (S, x, y) => BLAS.map((t0, i) => { const u = S - t0; if (u <
 const gungS = (S, fas = 0) => gung(takt4(S) - fas, mix(0.25, 0.7, del(137.8, 138.1, S)));
 function b38(S) {
   kam(1.5, (ELSA + ALF) / 2, 706); strandBak(S); const f = del(138.8, 139.1, S) * (1 - del(140.7, 141.0, S));
-  const el = djur(F(), 'elsa', ELSA, SANDG, FS, mim('elsa', S, [[0, 'glad'], [139.0, 'jatteglad'], [140.9, 'glad']]), { ...gungS(S), upp: .4 * f });
-  flaska(ELSA + 175, SANDG);
+  const el = djur(F(), 'elsa', ELSA, SANDG, FS, mim('elsa', S, [[0, 'glad'], [139.0, 'jatteglad'], [140.9, 'glad']]), { ...gungS(S), upp: .4 * f, ...HALL });
+  flaska(FLX, SANDG);
   djur(F(), 'alma', ALF, SANDG, FS, mim('alma', S, [[0, 'glad'], [139.3, 'jatteglad']]), { ...gungS(S, 0.5), rikt: -.3 * f });
-  const ring = pinne(el); if (ring) ra(R(), 'fontan', blasBubblor(S, ring.x, ring.y)); strandFram(S);
+  const ring = pinne(el, f); if (ring) ra(R(), 'fontan', blasBubblor(S, ring.x, ring.y)); strandFram(S);
 }
 
 // 39: halvnära ubåten. Guppar kort på slaget (ubLage), apan och leoparden gungar i fönstren, några turkosa bubblor stiger och poppar
@@ -91,7 +100,8 @@ function b39(S) {
 function b40(S) {
   HEL(); strandBak(S); const u = ubL(S);
   const e = strandUb(S, u, { alma: { f: mim(FON, S, [[0, 'glad']]), p: { ...gungS(S, 0.25), armar: [20, 20] } }, nalle: NALLE(S, { titt: [.7 * GUNG(takt4(S) - 0.25), 0] }) }); vatten(S, e, u);
-  strandFig(S, { elsa: { f: mim('elsa', S, [[0, 'glad']]), p: gungS(S) }, alma: { f: mim('alma', S, [[0, 'glad']]), p: gungS(S, 0.5) } }); strandFram(S);
+  const fig = strandFig(S, { elsa: { f: mim('elsa', S, [[0, 'glad']]), p: { ...gungS(S), ...HALL } }, alma: { f: mim('alma', S, [[0, 'glad']]), p: gungS(S, 0.5) } });
+  flaska(FLX, SANDG); pinne(fig.elsa); strandFram(S);
 }
 
 // 41: närbild apan i fönstret, ler mot barnet. Slaget 150,87: kritirisen börjar sluta sig runt ansiktet, står kvar runt det 152,2–152,6,

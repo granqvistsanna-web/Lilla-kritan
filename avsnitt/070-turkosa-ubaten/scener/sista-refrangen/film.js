@@ -105,9 +105,12 @@ function b33(S) {
 }
 // 34: halvnära, överraskning 3. Ubåten lyfter lite från sanden när jättebubblan bildas; "turkos" 118,5: bubblan sluter sig runt ubåten (två bågar möts överst);
 // "ubåt" 120,15: den lyfter mjukt mot ljuset, apan jublar med kawaiiögon (3 av 3). Spricker 121,3 (bild 35).
-const lyft = S => -105 * del(118.15, 118.6, S) - 150 * del(LYFT - 0.1, LYFT + 0.9, S) * (1 - del(SPRICK + 0.05, SPRICK + 1.6, S)) + 10 * Math.sin((S - LYFT) * 2.2) * del(LYFT, LYFT + 0.5, S) * (S < SPRICK);
+// Jättebubblan runt ubåten är borta (Sanna 2026-12-03, "ta bort delen vid 2.26 när båten är inuti en bubbla"): ubåten står kvar på sanden,
+// glitter och jubel på "turkos, turkos" (jattebubbla() ritar inget längre).
+const lyft = S => 0;
 const JB_R = 320;
 function jattebubbla(S, x, y, r) {
+  return '';
   if (S > SPRICK + 0.6) return ''; const k = del(118.15, SLUT, S), C = 2 * Math.PI * r, L = C / 2 * k, sp = del(SPRICK, SPRICK + 0.25, S);
   if (S >= SPRICK) {   // spricker: ringen växer lite och blir droppar och glitter
     const R1 = r * (1 + .15 * sp); return Array.from({ length: 22 }, (_, i) => { const a = i / 22 * 2 * Math.PI, d = R1 + 120 * klm((S - SPRICK) / .6);
@@ -121,10 +124,10 @@ function jattebubbla(S, x, y, r) {
 function b34(S) {
   const v = ubVila(S), u = { ...v, y: VILA_Y + lyft(S), rot: mix(-0.5, -2, del(118.15, 118.6, S)) }, h = del(LYFT - 0.2, LYFT + 0.1, S), c = ubSak(u, [0, 0]);
   kam(1.4, c[0], 615 + 0.85 * (lyft(S) + 105)); const [sx] = SKATT(S, panX(S));
-  rev(S, u, { stjarna: false, botten: bottenFram(S), alma: { f: mim(FON, S, [[0, 'jatteglad'], [118.4, 'forvanad'], [118.9, 'jatteglad'], [LYFT - 0.1, 'kawaii']]), p: { armar: [44 * h, 44 * h], strack: .03 * h, oron: [-6 * h, -6 * h] } },
+  rev(S, u, { stjarna: false, botten: bottenFram(S), alma: { f: mim(FON, S, [[0, 'jatteglad'], [LYFT - 0.1, 'kawaii']]), p: { armar: [44 * h, 44 * h], strack: .03 * h, oron: [-6 * h, -6 * h] } },
     nalle: NALLE(S, { titt: [0, -.6] }), saker: () => { sjostjarna(F(), S, sx + 300, 1000, 110); snacka(F(), sx, 990, 80, S, { rot: -4 }); } });
   const bot = ubSak({ ...u, y: VILA_Y }, [0, 370]);
-  ra(R(), 'bubblan', sandpuff(S, 118.15, bot[0], 962, 180) + jattebubbla(S, c[0], c[1] - 20, JB_R) + glans(S, LYFT, c[0], c[1] - 20, JB_R + 10, JB_R + 10, 10, 1.1));
+  ra(R(), 'bubblan', glans(S, SLUT, c[0], c[1], 360, 250, 10, 1.0) + glans(S, LYFT, c[0], c[1], 380, 270, 12, 1.1));
 }
 // 35: halvnära, samlingen. Jättebubblan spricker med glitter 121,3 och ubåten sjunker mjukt tillbaka och börjar åka igen.
 // "fisk" · "korall" · "mussla" · "sten" (SAML): märket poppar upp på sin plats i raden mitt i bild (förut stort mitt i bild och upp till raden överst).
@@ -140,7 +143,7 @@ function b35(S) {
   const u = urLage(S, { x: 720, y: 640 + 0.7 * lyft(S) }); kam(1.45, 960, 520);
   const ga = (t0) => (S > t0 && S < t0 + 0.8) || (S > TURK_A - 0.05 && S < TURK_A + 0.9) ? 1 : 0;
   const upp = SAML.reduce((a, [t0]) => Math.max(a, bula(S, t0 - 0.1, 1.6)), 0), [t1, t2, t3, t4] = SAML.map(s => s[0]);
-  rev(S, u, { alma: { f: { ...mim(FON, S, [[0, 'kawaii'], [SPRICK + 0.1, 'forvanad'], [SPRICK + 0.5, 'jatteglad'], [t1 + 0.9, 'glad'], [t2, 'jatteglad'], [t2 + 0.9, 'glad'], [t3, 'jatteglad'], [t3 + 0.9, 'glad'], [t4, 'jatteglad']]), titt: [10, -16 * upp] }, p: { upp: .4 * upp } },
+  rev(S, u, { alma: { f: { ...mim(FON, S, [[0, 'kawaii'], [SPRICK + 0.3, 'jatteglad'], [t1 + 0.9, 'glad'], [t2, 'jatteglad'], [t2 + 0.9, 'glad'], [t3, 'jatteglad'], [t3 + 0.9, 'glad'], [t4, 'jatteglad']]), titt: [10, -16 * upp] }, p: { upp: .4 * upp } },
     nalle: NALLE(S, { titt: [.3, -1.1 * upp] }), saker: () => {
       if (S > t1 - 0.4) fisk(F(), mix(1750, 1480, del(t1 - 0.4, t1 + 0.8, S)) - 6 * Math.max(0, S - t1 - 0.8), 400 + 10 * Math.sin(S * 1.3), 140, S, { glad: ga(t1) });
       if (S > t2 - 0.4) krabba(F(), mix(1800, 1100, del(t2 - 0.4, t2 + 0.8, S)), 690 + 6 * Math.sin(S * 2), 130, S, { fas: S * 2.2, glad: ga(t2) });
@@ -158,5 +161,5 @@ kor({ fran: 100.9, till: 130.3, over: S => (S > TRE_S[0] - 0.3 && S < NER29[2] +
   ljud: [ef(100.9, 'sus/sus-1', 0.5, { langd: 29, loop: true, fadeIn: 0.6, fade: 0.05 }), ef(102.6, 'swoosh/swoosh-2', 0.3),
     ef(SOLG3[1] - 0.03, 'glitter/glitter-1', 0.4), ...BL30.map(t => ef(t, 'blubb/blubb-1', 0.3, { langd: 0.6, fade: 0.2 })), ef(TURK31, 'pling/pling-1', 0.5), ef(TURK31 + 0.02, 'tindra/tindra-2', 0.4), ef(TURK32, 'tindra/tindra-1', 0.5),
     ef(LAND - 0.03, 'landa-mjuk/landa-mjuk-1', 0.6), ef(LAND, 'sand/sand-1', 0.35),
-    ef(118.1, 'swoosh/swoosh-2', 0.35), ef(SLUT, 'plupp/plupp-1', 0.6), ef(LYFT, 'jippi/jippi-4', 0.6), ef(SPRICK, 'pop/pop-2', 0.7), ef(SPRICK + 0.02, 'glitter/glitter-1', 0.45),
+    ef(SLUT, 'tindra/tindra-2', 0.45), ef(LYFT, 'jippi/jippi-4', 0.6),
     ...SAML.map(([t], i) => ef(t - 0.03, 'klistra/klistra-' + (1 + i % 2), 0.45)), ...SAML.map(([t], i) => ef(t + 0.05, 'pling/pling-' + (i + 1), 0.7)), ef(TURK_A, 'tindra/tindra-1', 0.45)] });

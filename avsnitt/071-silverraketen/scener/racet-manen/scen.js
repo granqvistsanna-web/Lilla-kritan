@@ -16,7 +16,7 @@ window.DURATION = T1 - T0; window.SANG = [T0, T1];
 const KS = 0.46, KH = 711 * KS, GOLV = 905, RS = 0.72;
 const RF = { k: [300, 905], h: [720, 905] };                     // raketernas fötter: silverraketen till vänster, hundens bredvid
 const KR = [1730, 930], HAL = [2080, 948];                        // kratern med kistan; hålet som myntet rullar ner i (DEL 2)
-const X = DEL === 1 ? { k: 1180, h: 1475 } : { k: 1470, h: 1140 };   // DEL 2: hjälmarna rör inte varandra // var katten och hunden står
+const X = DEL === 1 ? { k: 1400, h: 1475 } : { k: 1470, h: 1140 };   // DEL 2: hjälmarna rör inte varandra // var katten och hunden står
 const SKED_L = 105;
 let F, RK, RH, K, SKED0, BS = 1;
 
@@ -29,7 +29,9 @@ const A_RUM = 53.2, A_UPP = [[54.3, 54.85], [54.6, 55.15]], A_HEJ = 55.9, A_X = 
 // gräver tre tag i takt (böjer sig, spadens spets når marken, aldrig genom den, damm och små stenar sprätter), på glimten sätter den spaden i marken
 // och tittar mot kratern; spaden står kvar där resten av vers 2 och i mellanspelet.
 const SP_L = 175;
-const GRAV = [X.k + 250, GOLV - 4], TAG = [43.75, 44.86, 45.97], SATT = [46.15, 46.5];   // gropen; tagen (vartannat slag); spaden sätts i marken
+// QA 2026-12-03 fel 5: katten står vid kratern (X.k 1400, förut 1180) och gräver i kraterns botten, där kistan sedan kommer upp (kistan x 1633–1828);
+// spaden lyfts ur gropen och sätts i marken vid kattens högra fot, lutad mot den, fri från kistan (PARK = spetsen, lutning i grader)
+const GRAV = [KR[0] - 80, KR[1] - 18], TAG = [43.75, 44.86, 45.97], SATT = [46.15, 46.5], PARK = [X.k + 185, GOLV + 4, 9];   // gropen; tagen (vartannat slag); spaden sätts i marken
 const tagK = t => TAG.reduce((m, a) => Math.max(m, t < a ? del(a - 0.42, a, t) ** 1.4 : 1 - del(a + 0.08, a + 0.6, t)), 0);   // 0 upprätt, 1 nere vid marken
 const VAND = [59.4, 59.8], RAK = 60.6, RAK2 = 62.8, HOPP = [63.4, 64.4];   // alla vänder sig mot raketen, "Titta, raketen!", ekot "Supersnabba silver raket!"
 // mellanspelet 80,7–89,6 (8,9 s utan sång, Sanna 2026-12-03 "Rework the break"): katten och rymdvarelserna hoppar i takt (8a), rymdvarelserna dyker
@@ -46,9 +48,13 @@ const varld = (fig, x, y) => { const m = $('kamera').getCTM().inverse().multiply
 // inte står upp bredvid tassen som en andra tass eller sticker ut över hjälmens kant; den svänger lugnt i takt och viftar till på saken.
 // Öronen spetsas på varje upptäckt (sked, mynt, medalj) och släpar efter, ibland vickar ett öra för sig.
 // Nya kodsvansen (2026-12-03, varld.js): ingen förskjutning ner längre (den hängde under kroppen), flyttad 120 px ut och lutad ca 10° (mellanspelet: ingen flytt och lite in, kistan står tätt bredvid), så att den går fri från armen med saken och hjälmen.
+// QA 2026-12-03 fel 5: i vers 2 (DEL 1) står spaden vid kattens högra sida, där svansen satt (svansens spets stack upp bakom skaftet och såg ut
+// att hålla spaden). Från 7b2 (spaden kommer fram) lutas svansen därför in bakom kroppen: ingen flytt ut och 40° in, så att spetsen göms bakom
+// kroppen och bara en kort båge syns vid höften, fri från skaftet. (Speglad till vänster sida provades: den såg ut som en andra arm.)
 function kattSvans(fig, vift = []) {
+  const in_ = DEL === 1 && NU >= ID1[2][1];
   const v = 10 + 3 * Math.sin(2 * Math.PI * (NU - TAKT0 - 0.3) / (2 * BEAT)) + vift.reduce((m, a) => m + 9 * bump(a, a + 0.6, NU) * Math.sin(2 * Math.PI * (NU - a) / 0.3), 0);
-  fig.g.querySelectorAll('.tail').forEach(e => e.setAttribute('transform', `translate(${DEL === 2 ? 0 : 120} 0) rotate(${f1(DEL === 2 ? v - 16 : v)} 758 730) ` + (e.getAttribute('transform') || '').replace(/^translate[^)]*\) rotate\([^)]*\) /, '')));
+  fig.g.querySelectorAll('.tail').forEach(e => e.setAttribute('transform', `translate(${DEL === 2 || in_ ? 0 : 120} 0) rotate(${f1(DEL === 2 ? v - 16 : in_ ? v - 50 : v)} 758 730) ` + (e.getAttribute('transform') || '').replace(/^translate[^)]*\) rotate\([^)]*\) /, '')));
 }
 const kattOron = (spets = [], ledsen = 0) => { const s = spets.reduce((m, a) => Math.max(m, puls(a - 0.05, a + 0.15, a + 0.7, a + 1.2, NU)), 0),
   vick = k => 7 * bump(k, k + 0.35, (NU % 3.7) + (k ? 0 : 1.6)) ;
@@ -81,9 +87,17 @@ function smycke(t) {
   if (t < UPPM[0] || t >= MED.k[1]) return null;
   if (t < UPPM[1]) { const q = del(UPPM[0], UPPM[1], t); return { x: KR[0], y: lerp(y0, S_TOPP, 1 - (1 - q) ** 3), s: S_SK, v: 0 }; }
   if (t < MED.k[0]) return { x: KR[0], y: sv(t), s: S_SK, v: 6 * Math.sin(t * 2.2) };
-  const q = sm(del(MED.k[0], MED.k[1], t)), [mx, my] = varld(F.k, ...MED_P);
-  return { x: lerp(KR[0], mx, q), y: lerp(sv(MED.k[0]), my, q) - 110 * Math.sin(Math.PI * q), s: lerp(S_SK, KS, q), v: 0 };
+  // QA 2026-12-03 fel 2: flyger i en båge ner och runt, utanför hjälmen (under och till höger om den), och kommer upp på bröstet underifrån;
+  // ändarna glider in under hjälmens krage (#flyg klipps mot hjälmen, se halsKlipp). Förut gick det rakt över glaset och ansiktet.
+  const q = sm(del(MED.k[0], MED.k[1], t)), [mx, my] = varld(F.k, ...MED_P), p0 = [KR[0], sv(MED.k[0])], c = [mx + 300, my + 330];
+  return { x: (1 - q) ** 2 * p0[0] + 2 * q * (1 - q) * c[0] + q * q * mx, y: (1 - q) ** 2 * p0[1] + 2 * q * (1 - q) * c[1] + q * q * my, s: lerp(S_SK, KS, q), v: 14 * Math.sin(Math.PI * q) };
 }
+// hjälmens bubbla och krage i världen (HJALM i saker.js: mitt (510, 390), radie 350, kragen ner till ca 676): det flygande halsbandet klipps
+// bort där, så att det aldrig ligger framför glaset och ser ut att gå in under kragen när det landar
+function halsKlipp(fig) { const C = [510, 390], r = 350, y = 560, a0 = Math.asin((y - C[1]) / r), pts = [];
+  for (let i = 0; i <= 24; i++) { const a = Math.PI + a0 - (Math.PI + 2 * a0) * i / 24; pts.push([C[0] + r * Math.cos(a), C[1] - r * Math.sin(a)]); }   // från vänster kant över toppen till höger kant
+  for (let i = 0; i <= 8; i++) { const u = i / 8, x = (1 - u) ** 2 * 824 + 2 * u * (1 - u) * 510 + u * u * 196, yy = (1 - u) ** 2 * 572 + 2 * u * (1 - u) * 680 + u * u * 572; pts.push([x, yy]); }   // kragens nederkant tillbaka
+  return `M-3000 -3000H6000V6000H-3000Z M${pts.map(p => varld(fig, ...p).map(f1).join(' ')).join('L')}Z`; }
 // rymdvarelserna: hur högt uppe (0 = nere i hålet); den första tittar upp med antennerna när hålet bubblar
 const aUpp = (i, t) => { const [a, b] = A_UPP[i]; return t < a ? (i ? 0 : 0.2 * puls(A_RUM + 0.3, A_RUM + 0.5, a - 0.05, a, t))
   : (1 - (1 - del(a, b, t)) ** 3) * (1 + 0.08 * bump(b - 0.1, b + 0.3, t)); };
@@ -99,13 +113,16 @@ function spadeSvg(x, y, a) {   // ren spade i kod (Sanna 2026-12-03 "draw new mo
     <path d="M${f1(-bw)} ${f1(bt)} H${f1(bw)} V${f1(bt + L * 0.18)} Q${f1(bw)} ${f1(L * 0.9)} 0 ${f1(L)} Q${f1(-bw)} ${f1(L * 0.9)} ${f1(-bw)} ${f1(bt + L * 0.18)} Z" fill="#E5483B" stroke="#E5483B" stroke-width="6" stroke-linejoin="round"/>
     <path d="M${f1(-bw * 0.6)} ${f1(bt + L * 0.06)} V${f1(bt + L * 0.2)} Q${f1(-bw * 0.55)} ${f1(L * 0.82)} ${f1(-bw * 0.2)} ${f1(L * 0.9)}" fill="none" stroke="#FF8A7A" stroke-width="${f1(L * 0.035)}" stroke-linecap="round" opacity="0.8"/></g>`; }
 // gropen, dammet och stenarna (utan vit kant, bakom katten)
-function grav(t) { const n = TAG.filter(a => t >= a).length, dj = n / 3; let h = '';
-  if (dj > 0) h += `<ellipse cx="${GRAV[0] + 4}" cy="${GRAV[1] + 6}" rx="${f1(18 + 26 * dj)}" ry="${f1(6 + 8 * dj)}" fill="#A99D7E" opacity="0.85"/><path d="M${f1(GRAV[0] + 30 + 10 * dj)} ${GRAV[1] + 10} q${f1(26 + 14 * dj)} ${f1(-18 - 14 * dj)} ${f1(56 + 26 * dj)} 0 z" fill="#D8CEAA"/>`;
+// QA 2026-12-03 fel 5: gropen ligger i kraterns botten där kistan kommer upp, högen till vänster om den (mot katten, inte där kistan reser sig),
+// i silverplanetens färger; allt tonas bort när kistan reser sig ur gropen
+function grav(t) { const n = TAG.filter(a => t >= a).length, dj = n / 3, ut = 1 - del(SMY - 0.3, SMY + 0.1, t); let h = '';
+  if (ut <= 0) return '';
+  if (dj > 0) h += `<ellipse cx="${GRAV[0] + 4}" cy="${GRAV[1] + 4}" rx="${f1(18 + 26 * dj)}" ry="${f1(5 + 6 * dj)}" fill="#7F8898" opacity="0.85"/><path d="M${f1(GRAV[0] - 30 - 10 * dj)} ${GRAV[1] + 8} q${f1(-26 - 14 * dj)} ${f1(-16 - 12 * dj)} ${f1(-56 - 26 * dj)} 0 z" fill="#B7BECB"/>`;
   for (const a of TAG) { const q = (t - a) / 0.9; if (q <= 0 || q >= 1) continue;
     h += puff(GRAV[0] + 30 * sm(q), GRAV[1] - 8 - 24 * sm(q), 14 + 26 * sm(q), 0.9 * (1 - sm((q - 0.4) / 0.6)));
     for (let i = 0; i < 4; i++) { const v = slump(a * 7 + i), vx = 60 + 110 * v, vy = 240 + 120 * slump(i + a), tt = q * 0.9;
-      h += `<circle cx="${f1(GRAV[0] + 20 + vx * tt)}" cy="${f1(Math.min(GRAV[1] + 6, GRAV[1] - 10 - vy * tt + 600 * tt * tt))}" r="${f1(5 + 4 * v)}" fill="${i % 2 ? '#BBAF8F' : '#CFC4A2'}" opacity="${f1(1 - sm((q - 0.7) / 0.3))}"/>`; } }
-  return h; }
+      h += `<circle cx="${f1(GRAV[0] + 20 + vx * tt)}" cy="${f1(Math.min(GRAV[1] + 6, GRAV[1] - 10 - vy * tt + 600 * tt * tt))}" r="${f1(5 + 4 * v)}" fill="${i % 2 ? '#9EA6B4' : '#C9CFD9'}" opacity="${f1(1 - sm((q - 0.7) / 0.3))}"/>`; } }
+  return `<g opacity="${f1(ut)}">${h}</g>`; }
 function del1(id) {
   raketer(NU);
   const inne = id === '7a', Lk = F.k.L;
@@ -124,8 +141,8 @@ function del1(id) {
   if (NU >= A_UPP[0][1]) fk = ans(Lk, 'forvanad', 'jatteglad', del(A_UPP[0][1], A_UPP[0][1] + 0.3, NU));
   if (id === '7i') fk = ans(Lk, 'glad', 'nyfiken', 0.7);
   if (NU >= RAK) fk = ans(Lk, 'nyfiken', 'jatteglad', del(RAK, RAK + 0.3, NU));
-  if (id === '7e') fk = kawaii(ans(Lk, 'glad', 'jatteglad', 1), puls(51.2, 51.4, 51.8, 52.0, NU));
-  if (id === '7h') fk = kawaii(ans(Lk, 'glad', 'jatteglad', 1), puls(56.4, 56.7, 58.2, 58.6, NU));
+  if (id === '7e') fk = kawaii(ans(Lk, 'glad', 'jatteglad', 1), NU >= 51.3 && NU < 51.9 ? 1 : 0);   // hårt byte, aldrig halva ögon (QA 2026-12-03)
+  if (id === '7h') fk = kawaii(ans(Lk, 'glad', 'jatteglad', 1), NU >= 56.55 && NU < 58.4 ? 1 : 0);
   const graver = !inne && NU >= ID1[2][1] && NU < SATT[1], gk = graver ? 1 - del(GLIMT - 0.1, GLIMT + 0.2, NU) : 0;   // gräver från 7b2 till glimten
   if (graver && NU < GLIMT) fk = ans(Lk, 'nyfiken', 'glad', 0.5 + 0.5 * TAG.reduce((m, a) => m + bump(a, a + 0.5, NU), 0));
   fk = { ...fk, titt: [8 * (tKr + tHal) - 9 * tRak, -12 * upp + 0]  };
@@ -138,14 +155,16 @@ function del1(id) {
   const KF = KR[1] + 32 - 74 * 1.25, sb = 0.3 + 0.7 * bump(SMY2 - 0.3, SMY2 + 0.9, NU), sl = smycke(NU);
   if (inne || NU < MED.k[1]) iKropp(F.k, 'medalj', '');
   else medaljPa(F.k, 8 * Math.exp(-(NU - MED.k[1]) * 2) * Math.sin((NU - MED.k[1]) * 9) + 4 * vaggar(NU, del(HOPP[0] - 0.3, HOPP[0], NU)), bump(MED2 - 0.2, MED2 + 0.8, NU) + bump(MED.k[1], MED.k[1] + 0.6, NU));
-  $('flyg').innerHTML = !sl ? '' : `<clipPath id="kistkant"><rect x="${KR[0] - 400}" y="-2000" width="800" height="${f1(KF + 2000)}"/></clipPath><g ${NU < UPPM[1] ? 'clip-path="url(#kistkant)"' : ''}>
-    <g transform="translate(${f1(sl.x)} ${f1(sl.y)}) rotate(${f1(sl.v)}) scale(${sl.s.toFixed(4)})">${medaljSvg(MED_L, sb)}</g></g>`;
+  // samma form hela vägen som på halsen (medaljSvg(..., true): U-öglan med hänget), så att den inte byter form mellan klippen (QA fel 2)
+  $('flyg').innerHTML = !sl ? '' : `<clipPath id="kistkant"><rect x="${KR[0] - 400}" y="-2000" width="800" height="${f1(KF + 2000)}"/></clipPath>
+    <clipPath id="hjalmklipp"><path clip-rule="evenodd" d="${halsKlipp(F.k)}"/></clipPath><g clip-path="url(#${NU < UPPM[1] ? 'kistkant' : 'hjalmklipp'})">
+    <g transform="translate(${f1(sl.x)} ${f1(sl.y)}) rotate(${f1(sl.v)}) scale(${sl.s.toFixed(4)})">${medaljSvg(MED_L, sb, true)}</g></g>`;
   // spaden: i tassen medan katten gräver (spetsen mot gropen, aldrig under marken), sedan satt i marken
   let sp = '';
-  if (!inne && NU >= ID1[2][1]) { const fast = [GRAV[0] - 6, GRAV[1] - SP_L + 2, 6];   // stående i marken: greppet rakt ovanför spetsen, lutad 6°
+  if (!inne && NU >= ID1[2][1]) { const pa = PARK[2] * Math.PI / 180, fast = [PARK[0] - SP_L * Math.sin(pa), PARK[1] - SP_L * Math.cos(pa), PARK[2]];   // stående i marken vid kattens fot, lutad mot katten
     let held = null; if (NU < SATT[1]) { const [px, py] = tass(F.k), dy = GRAV[1] - py, a = dy >= SP_L ? 8 : Math.asin(kl(Math.sqrt(Math.max(0, SP_L * SP_L - dy * dy)) / SP_L)) * 180 / Math.PI; held = [px, py, Math.min(a, 62)]; }
     const q = sm(del(...SATT, NU)), v = held ? held.map((h, i) => lerp(h, fast[i], q)) : fast;
-    if (q > 0 && held) { const tip = [GRAV[0], GRAV[1]], a = v[2] * Math.PI / 180; v[0] = lerp(v[0], tip[0] - SP_L * Math.sin(a), q); v[1] = lerp(v[1], tip[1] - SP_L * Math.cos(a), q); }
+    if (q > 0 && held) { const tip = [lerp(GRAV[0], PARK[0], q), lerp(GRAV[1], PARK[1], q) - 70 * Math.sin(Math.PI * q)], a = v[2] * Math.PI / 180;   /* lyfts ur gropen i en båge */ v[0] = lerp(v[0], tip[0] - SP_L * Math.sin(a), q); v[1] = lerp(v[1], tip[1] - SP_L * Math.cos(a), q); }
     sp = spadeSvg(...v); }
   $('sked').innerHTML = sp; if ($('grav')) $('grav').innerHTML = NU >= ID1[2][1] ? grav(NU) : '';
   // kistan: nere i kratern tills "Titta, smycken!", reser sig, locket öppnas, silvret blänker på ekot
@@ -177,20 +196,21 @@ function del1(id) {
   if (NU >= SMY + 0.8) gn += glimtar(kistPunkter(), NU + 0.3, 20);
   $('gnistor').innerHTML = `<g opacity="0.8">${gn}</g>`;
   if (NU >= RAK - 0.2) { glans(RK, (NU - RAK) / 0.9, NU); if (NU >= RAK2 - 0.1) glans(RK, (NU - RAK2) / 0.9, NU); }
-  // kameran: fasta utsnitt, högst en åkning per bild
+  // kameran: fasta utsnitt, högst en åkning per bild. QA 2026-12-03 fel 6: inget halvt i bild, minst 5 % luft till kanten (raketen x 80–521,
+  // katten 1220–1580 med spaden till 1625, kistan 1633–1828, rymdvarelserna 1939–2237, månytan x −400–2520, himlen från y −230)
   const T = NU;
   if (id === '7a') K = kamera(1, 960, 540);
-  else if (id === '7b') K = kamera(1.1, 1010, 600);
-  else if (id === '7b2') { const [z, cx, cy] = utsnitt('halv', { x: X.k, golv: GOLV, kropp: KH }, 0.5); K = kamera(z * zTopp(T, [[43.5, 0.05]]), cx, cy - 40); }   // "Silver!": letar
-  else if (id === '7c') K = kamera(1.05 * zTopp(T, [[GLIMT, 0.05]]), 1340, 600);
+  else if (id === '7b') K = kamera(1.06, 860, 600);   // raketen och katten helt med
+  else if (id === '7b2') { const z = 0.55 * 1080 / KH; K = kamera(z * zTopp(T, [[43.5, 0.05]]), X.k + 960 / 3 / z, GOLV - 0.4 * 1080 / z); }   // "Silver!": gräver; halvnära 55 %, fötterna 90 % ner så att spaden och gropen syns, katten på vänster tredjedel
+  else if (id === '7c') K = kamera(1.05 * zTopp(T, [[GLIMT, 0.05]]), 1500, 600);   // raketen utanför
   else if (id === '7d') K = kamera(1.4 * zTopp(T, [[SMY2, 0.07]]), (X.k + KR[0]) / 2 + 40, KR[1] - 260);   // katten och kistan, halsbandet ovanför
-  else if (id === '7e') { const [mx, my] = varld(F.k, 512, 520); K = kamera(2.6 * zTopp(T, [[MED2, 0.06]]), mx, my - 20); }
+  else if (id === '7e') K = kamera(1.85 * zTopp(T, [[MED2, 0.06]]), X.k + 70, GOLV - 0.42 * 1080 / 1.85);   // halvnära: hela hjälmen, halsbandet och spaden i bild (förut närbild 2,6 som kapade hjälmen och spaden)
   else if (id === '7f') K = kamera(1.05, 1500, 600);
-  else if (id === '7g') K = kamera(1.8 * zTopp(T, [[A_HEJ, 0.05]]), HAL[0] - 150, HAL[1] - 220);   // månytan slutar vid x ca 2480   // närbild: hålet, rymdvarelserna kommer upp och vinkar
+  else if (id === '7g') K = kamera(3.0 * zTopp(T, [[A_HEJ, 0.05]]), 2160, 850);   // bara hålet: kistan, spaden och katten helt utanför (kistans kant 1828)   // månytan slutar vid x ca 2480   // närbild: hålet, rymdvarelserna kommer upp och vinkar
   else if (id === '7h') K = kamera(1.45, (X.k + HAL[0]) / 2, 655);   // halvnära: katten, kistan och rymdvarelserna tätt (Sanna 2026-12-03 feedback 1:07 "bring composition closer"; förut 1,25)
-  else if (id === '7i') K = kamera(0.95, 1240, 580);
-  else if (id === '7j') K = kamera(1.35 * zSkott(T, 60.4, 62.6, 0.04), 720, 600);   // raketen och katten
-  else K = kamera(0.95, 1240, 580);   // alla hoppar: raketen, katten, rymdvarelserna
+  else if (id === '7i') K = kamera(1.05, 1445, 585);   // katten, kistan och rymdvarelserna, raketen utanför
+  else if (id === '7j') K = kamera(0.95 * zSkott(T, 60.4, 62.6, 0.04), 954, 600);   // raketen, katten med spaden och kistan, helt med
+  else K = kamera(0.8, 1158, 600);   // alla hoppar: raketen, katten, rymdvarelserna, alla helt med (raketen blänker på ekot)
 }
 
 // --- DEL 2: mellanspelet ------------------------------------------------------------------------------------------------------------

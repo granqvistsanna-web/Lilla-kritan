@@ -10,19 +10,21 @@
 <script src="/verktyg/blinka.js"></script><script src="/verktyg/kant.js"></script><script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script><script src="/verktyg/kritan-ritar.js"></script><script src="/verktyg/klistermarke.js"></script><script src="/verktyg/utsnitt.js"></script>
 <script src="../papper.js"></script><script src="../silverglans.js"></script><script src="../varld.js"></script><script src="../slutet/silverspar.js"></script><script src="../kullen/saker.js"></script><script src="../racet-start/scen.js"></script>
 <script>
-// Tider i Silverracets sångtid. Irisen: 1250 (strax utanför hörnen) → RUNT (ringen runt alla tre) 169,2–169,8, står, → 0 mot kattens ansikte 170,25–170,8.
-const IS0 = 169.1, IRIS = [169.2, 169.8, 170.25, 170.8], SVART = 0.3, RUNT = 760;   // kort svart: prenumerera-kortet öppnar ur svart
+// Tider i Silverracets sångtid. Irisen: 1250 (strax utanför hörnen) → RUNT (ringen runt alla tre) 169,25–169,95, står, → 0 170,45–171,0. Medan den stängs
+// glider kameran så att kattens ansikte hamnar i bildens mitt (960, 575), samma punkt där prenumerera-kortets iris öppnar.
+const IS0 = 169.1, IRIS = [169.25, 169.95, 170.45, 171.0], SVART = 0.1, RUNT = 760;   // QA 7: 0,1 s svart + kortets 0,07 s, kameran för kattens ansikte till mitten där kortet öppnar   // kort svart: prenumerera-kortet öppnar ur svart
 window.DURATION = IRIS[3] - IS0 + SVART; window.SANG = [IS0, IS0 + window.DURATION];
-window.LJUD = [['glimt/glimt-1', 169.85, 2.5, 1.2], ['tindra/tindra-4', 170.65, 0.22, 1.6]].map(([n, s, vol, langd]) => ({ fil: `assets/ljud/effekter/${n}.m4a`, t: s - IS0, vol, langd }));   // vol: varje effekt toppar ca −22 dB (granskningen 3)
+window.LJUD = [['glimt/glimt-1', 169.95, 2.5, 1.2], ['tindra/tindra-4', 170.75, 0.22, 1.6]].map(([n, s, vol, langd]) => ({ fil: `assets/ljud/effekter/${n}.m4a`, t: s - IS0, vol, langd }));   // vol: varje effekt toppar ca −22 dB (granskningen 3)
 function glimt(x, y, k, t) { return k > 0 ? `<path d="M0 -1 L.16 -.16 L1 0 L.16 .16 L0 1 L-.16 .16 L-1 0 L-.16 -.16Z" fill="#fff8e0" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(20 * t)}) scale(${f1(k)})"/>` : ''; }
 window.seek = t => {
   NU = IS0 + t;
   seekLand();                                    // landningens gruppbild och kamera, alla vinkar vidare
   const ansikte = $('kamera').getCTM().inverse().multiply(F.k.g.getCTM()), [fx, fy] = (p => [p.x, p.y])(new DOMPoint(512, F.k.L.FOTTER - 520).matrixTransform(ansikte));
-  const mitt = K.skarm([(UTE2 + UGGLA2) / 2 - 20, 740]), ka = K.skarm([fx, fy]), inn = sm(del(IRIS[2], IRIS[3], NU));
-  const cx = lerp(mitt[0], ka[0], inn), cy = lerp(mitt[1], ka[1], inn);
-  const r = NU < IRIS[2] ? Math.sqrt(lerp(1250 ** 2, RUNT ** 2, sm(del(IRIS[0], IRIS[1], NU)))) : lerp(RUNT, 0, inn);
-  const g = del(169.8, 170.0, NU) * (1 - del(170.7, 170.95, NU));
+  const inn = del(IRIS[2] - 0.15, IRIS[3], NU), z = K.z;
+  K = kamera(z, lerp(K.cx, fx, inn), lerp(K.cy, fy - 35 / z, inn));   // ansiktet glider till (960, 575)
+  const mitt = K.skarm([(UTE2 + UGGLA2) / 2 - 20, 740]), cx = lerp(mitt[0], 960, inn), cy = lerp(mitt[1], 575, inn);
+  const r = NU < IRIS[2] ? Math.sqrt(lerp(1250 ** 2, RUNT ** 2, sm(del(IRIS[0], IRIS[1], NU)))) : RUNT * (1 - del(IRIS[2], IRIS[3], NU));
+  const g = del(169.95, 170.15, NU) * (1 - del(170.75, 170.95, NU));
   $('over').innerHTML = (NU < IRIS[0] ? '' : kritiris(r, cx, cy, NU)) + glimt(cx + 0.6 * r, cy - 0.6 * r, (18 + 10 * inn) * g, NU);
   boil(NU); window.kant?.uppdatera();
 };

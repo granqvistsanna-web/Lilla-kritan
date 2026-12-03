@@ -116,7 +116,7 @@ const LJUD1 = [['tindra/tindra-1', 13.0, 0.3, 1.4], ['zipp/zipp-1', 13.65, 0.3, 
 const LANDA = { k: 163.2 }, NED = { k: 161.0 };
 const FVINK = [163.95, 165.2], UT = [165.1, 165.35], UTGA = [165.4, 166.3];
 const HEJ = { k: [166.45, 171.3], h: [166.7, 171.3] }, FLAGGVIFT = [[163.4, 164.7], [166.6, 171.3]], BLANK2 = 167.2;
-const HUND_X = 1340, UGGLA2 = 1740, UTE2 = RF.k[0] + 415;   // katten ute till höger om raketen (kanten 520 + 220), hunden och ugglan bredvid
+const HUND_X = 1355, UGGLA2 = 1745, UTE2 = RF.k[0] + 400;   // katten ute till höger om raketen (kanten 520 + 220), hunden och ugglan bredvid
 // nedfärden: börjar stilla (slutet stannar i himlen), störst fart i mitten, saktar in mjukt mot marken
 const landKurva = u => u < 0.5 ? 2 * u * u : 1 - Math.pow(2 - 2 * u, 3) / 4;
 const ID2 = [['2a', 161.0], ['2b', 163.85], ['2c', 165.0]];
@@ -174,14 +174,20 @@ function seekLand() {
     $('gnistor').innerHTML = silverGnista(p.x + 14, p.y - 18, 20 * bump(BLANK2, BLANK2 + 0.8, NU), 30 * NU); }
   // kameran
   if (id === '2a') {   // samma bild som slutets sista: raketen mitt i himlen; kameran följer den ner och lägger sig i helbild när den landar
-    const fot = lerp(-560, RF.k[1], landKurva(u)), rx = RF.k[0] + 30 * (1 - u), k = sm((NU - 161.3) / 1.6);
-    K = kamera(1, lerp(rx, 960, k), lerp(fot - (RAKET.fot - RAKET.mitt[1]) * RS + 82, 530, k)); }
+    // QA 3 (2026-12-03): kameran följde raketen och tiltade ner på ca 0,3 s, så raketen såg ut att åka uppåt. Nu glider kameran i en egen
+    // mjuk kurva på 1,4 s i den nya sångtiden (filmens tid) från slutets bild till gruppbilden, och raketen sjunker genom bilden och landar.
+    const k = del(158.85, 160.25, nyTid(NU)), y0 = -560 - (RAKET.fot - RAKET.mitt[1]) * RS + 82;
+    K = kamera(lerp(1, GRUPP.z, k), lerp(RF.k[0] + 30, GRUPP.x, k), lerp(y0, GRUPP.y, k)); }
   else if (id === '2b') K = kamera(2.0 * zSkott(NU, 163.85, 165.0, 0.04), RF.k[0] + 60, 560);   // kattens fönster
-  else K = kamera(GRUPP.z * zSkott(NU, 165.0, 171.1, 0.05), GRUPP.x, GRUPP.y);   // gruppbilden, fortsätter i kritirisen
+  else K = kamera(GRUPP.z * zSkott(NU, 165.0, 171.1, 0.03), GRUPP.x, GRUPP.y);   // gruppbilden, fortsätter i kritirisen
   $('over').innerHTML = '';
   boil(NU); window.kant?.uppdatera();
 }
-const GRUPP = { z: 1.17, x: 1085, y: 625 };
+const GRUPP = { z: 1.05, x: 1097, y: 625 };   // QA 4: utzoomad så att raketen och ugglans vinge har minst 5 % marginal även efter skjutsen (× 1,03)
+// Silverracets sångtid (NU) → den nya sångtiden (samma karta som ../../ny-sang.js 'racet-start/landning'), för rörelser som ska vara jämna i filmen
+const NY_KARTA = [[161.0, 158.8], [163.2, 160.0], [163.85, 160.6], [165.0, 161.8], [169.1, 165.9]];
+const nyTid = g => { const i = Math.max(0, Math.min(NY_KARTA.length - 2, NY_KARTA.findIndex(p => p[0] > g) - 1)), [a, b] = [NY_KARTA[i], NY_KARTA[i + 1]];
+  return a[1] + (g - a[0]) * (b[1] - a[1]) / (b[0] - a[0]); };
 const LJUD2 = [['raket-start/raket-start-1', 161.0, 0.25, 2.4], ['landa-mjuk/landa-mjuk-2', LANDA.k, 0.6, 1.0], ['moln-puff/moln-puff-3', LANDA.k + 0.05, 0.3, 1.4],
   ['zipp/zipp-1', FLAGGVIFT[0][0], 0.3, 0.6], ['mjau-gullig/mjau-gullig-1', FVINK[0] + 0.15, 0.4, 1.2], ...steg(UTGA[0], UTGA[1], 3), ['mjau-gullig/mjau-gullig-2', HEJ.k[0] + 0.1, 0.45, 1.2],
   ['vov-hej/vov-hej-1', HEJ.h[0] + 0.15, 0.4, 1.2], ['zipp/zipp-1', FLAGGVIFT[1][0], 0.25, 0.6], ['tindra/tindra-1', BLANK2, 0.3, 1.4]]

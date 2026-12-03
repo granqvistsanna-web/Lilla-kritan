@@ -18,13 +18,15 @@ const GUNG = y => Math.sin(Math.PI / 2 * Math.cos(Math.PI * y));   // ±1 på sl
 const ease = sm;
 
 // --- platsen ------------------------------------------------------------------------------------------------------------------------
-const HOJD = 500, GOLV = 1030, FX = { katt: 342, hund: 1012, uggla: 1597 };   // mätt 6 bilder/s 2026-12-03: med 288/960/1632 gick kattens kropp 30 px utanför vänsterkanten, ugglans vinge 50 px utanför högerkanten och kattens svans nuddade hundens arm. Hunden 40 px åt höger: kattens svans pekar mot den   // större igen (Sanna 2026-12-03 12:28, 1:46 "bigger animals"): 520 höga, 672 isär, fötterna nära underkanten   // 470 höga och 645 isär med tre (som 013: 460 och 610), så att kattens svans aldrig når hundens tass och ugglan är hel i bild   // hunden tillbaka som tredje dansare (Sanna 2026-12-03 feedback 1:45 "add third animal to dance party"), tre på rad som 013, 660 isär som förut med hunden   // utan hunden (Sanna 2026-12-03: "skip the dog"): katten och ugglan, 800 isär   // större djur (Sanna 2026-12-02: "bigger animals"); 530 och 660 isär så att kattens svans aldrig når hundens arm   // 013: fötterna på 985, tre på rad. Katten, hunden och ugglan är bredare än 013:s djur, så 460 px höga och 610 isär: svansar och armar når aldrig grannen
+const HOJD = 510, GOLV = 1000, FX = { katt: 370, hund: 990, uggla: 1560 };   // större djur som 012 Blå sångens disco (Sanna 2026-12-03 1:41; 012: ca 560 px, 400/960/1520), förut 440 / 1030 / 400–1548
+//   // QA 2026-12-03 (granskning-qa-1203 design 7, fel 6): helbilden 41 % kroppshöjd (440 × 1,006 / 1080), minst 5 % (96 px) till bildkanten, soloklippen halvnära 57 %. Förut 500 och 342/1012/1597   // mätt 6 bilder/s 2026-12-03: med 288/960/1632 gick kattens kropp 30 px utanför vänsterkanten, ugglans vinge 50 px utanför högerkanten och kattens svans nuddade hundens arm. Hunden 40 px åt höger: kattens svans pekar mot den   // större igen (Sanna 2026-12-03 12:28, 1:46 "bigger animals"): 520 höga, 672 isär, fötterna nära underkanten   // 470 höga och 645 isär med tre (som 013: 460 och 610), så att kattens svans aldrig når hundens tass och ugglan är hel i bild   // hunden tillbaka som tredje dansare (Sanna 2026-12-03 feedback 1:45 "add third animal to dance party"), tre på rad som 013, 660 isär som förut med hunden   // utan hunden (Sanna 2026-12-03: "skip the dog"): katten och ugglan, 800 isär   // större djur (Sanna 2026-12-02: "bigger animals"); 530 och 660 isär så att kattens svans aldrig når hundens arm   // 013: fötterna på 985, tre på rad. Katten, hunden och ugglan är bredare än 013:s djur, så 460 px höga och 610 isär: svansar och armar når aldrig grannen
 const SK = { katt: HOJD / 711, hund: HOJD / 717, uggla: HOJD / 760 };   // lika stora: kroppsbilden fötter–hjässa 711 / 717 / 760 px i riggen
-const KULA = [960, 128, 76];         // 013:s kula: liten, överst i mitten
+const KULA = [960, 168, 128];        // 1,7 gånger 013:s kula (QA design 1: kulan större, silvret mot den mörka väggen), överst i mitten
 
 // --- kameran som 013: gruppen i helbild (1,012, en aning in), solot som egen bild med djuret ensamt mitt i bild (lika stort som 013:s) ---
 const HEL = [1.006, 960, 540],   // 1,006 (förut 1,012): 6 px mer i varje kant, plattan täcker fortfarande hela bilden
-      SOLOK = [1.4, 960, 680];   // solot: underkanten inom plattan (1072)   // solot 1,55: lika stort som förut (530 px vid 1,4) nu när djuren är 470 höga   // solot: djuret ca 73 % av bildhöjden (Sanna 2026-12-02: "bigger animals")   // solot 1,45 (013: 1,3 på 574 px höga djur; här 460 px, så djuret blir lika stort i bild)
+      SOLOK = [1.3, 960, 640];   // 510 × 1,3 = 61 % (2026-12-03 1:41)
+//   // solot halvnära: 440 × 1,41 = 57 % av bildhöjden (QA design 7; förut 1,4 och 65 %)   // solot: underkanten inom plattan (1072)   // solot 1,55: lika stort som förut (530 px vid 1,4) nu när djuren är 470 höga   // solot: djuret ca 73 % av bildhöjden (Sanna 2026-12-02: "bigger animals")   // solot 1,45 (013: 1,3 på 574 px höga djur; här 460 px, så djuret blir lika stort i bild)
 // 87,2: matchklippet. Kameran står nära kulan (kulan har månens plats och storlek i bild) och drar ut till helbild på "Nu ska vi dansa!"
 const ZK = 300 / KULA[2], START = [ZK, KULA[0], KULA[1] - (520 - 540) / ZK];
 // Utdragningen 87,35–88,35, en rörelse på 1 s med mjuk start och stopp (granskning-dramatik M11: ingen tom dimma), zoomen och
@@ -32,7 +34,7 @@ const ZK = 300 / KULA[2], START = [ZK, KULA[0], KULA[1] - (520 - 540) / ZK];
 // hundansikte förbi kameran), sedan glider gruppen upp på plats.
 function utdragning() {
   const u = ease((NU - 86.15) / 1.0), z = Math.exp(lerp(Math.log(ZK), Math.log(HEL[0]), u));
-  const tak = GOLV - HOJD - 540 / z + 640 * kl((1.6 - z) / 0.6);   // bildens underkant högst så här långt ner i figurerna
+  const tak = GOLV - HOJD - 540 / z + 560 * sm((1.3 - z) / 0.3);   // huvudena kommer in först under zoom 1,3 och gruppen glider upp mjukt (QA fel 6: förut 1,6, katten och ugglan kapades 1:39,25–1:39,6)   // bildens underkant högst så här långt ner i figurerna
   return [z, 960, Math.min(lerp(START[2], HEL[2], u), tak)];
 }
 // varv 2 (granskning-dramatik D11): "Snurra runt!" närbild på kulan som snurrar, "Stampa med foten!" lite närmare och lägre, fötterna
@@ -112,7 +114,7 @@ function rorelse(n, typ, t0) {
 }
 // I helbilden når 520 höga djur nästan bildkanten: kattens vänstra och ugglans högra arm (och hundens arm mot kattens svans) får ett mjukt tak
 // när de inte vinkar, så att ingen klipps vid kanten eller når grannen. Gäller inte solona.
-const TAK = { katt: [0, 18], hund: [0, 18], uggla: [1, 18] }, tak = (a, c) => a < c - 14 ? a : c - 14 + 14 * Math.tanh((a - c + 14) / 14);
+const TAK = { katt: [0, 24], hund: [0, 22], uggla: [1, 24] }, tak = (a, c) => a < c - 14 ? a : c - 14 + 14 * Math.tanh((a - c + 14) / 14);
 function rorelseT(n, typ, t0) {
   const r = rorelse(n, typ, t0); if (SOLO || typ === 'vinka') return r;
   const [i, c] = TAK[n], armar = r[1].armar.map((a, j) => j === i ? tak(a, c) : a); return [r[0], { ...r[1], armar }];
@@ -155,25 +157,25 @@ function kula() {
 
 // --- discoljuset som 013 (005:s discoljus): fyra mjuka käglor från kulan och ljusfläckar som glider och byter ton var fjärde slag,
 // allt bakom figurerna. I silver: vita käglor, fläckar i vitt, kallt blått och lite guld. Käglorna 0,7 och fläckarna 0,26 (013: 0,9 och 0,33; Sanna 2026-12-02 "polish disco room, copy red and pink song", tidigare "less light effects").
-const DL = ['#FFFFFF', '#C9D6FF', '#FFEBC2', '#B4C6FF', '#F2F5FA', '#DCD2FF'];
-const FLACK = [[460, 900, 210, 66, 360, 40, 13, 0], [1250, 980, 240, 76, 420, 36, 16, 2.1], [890, 840, 180, 56, 530, 25, 11, 4.0],
-  [350, 420, 98, 98, 220, 120, 14, 1.0], [1560, 360, 90, 90, 240, 140, 12, 3.2], [980, 280, 106, 106, 460, 56, 17, 5.1]];
-const KAGLA = [-58, -22, 22, 58];
+const DL = ['#FFFFFF', '#EEF3FF', '#FFFFFF'];   // vita fläckar som 012 (2026-12-03 1:41); förut smörgult, rosa, mint
+//   // varma fläckar (QA design 1): smörgult, rosa, mint, tonar långsamt över i varandra (ca 9 s), inget blinkar
+const FLACK = [[560, 900, 210, 58, 300, 34, 19, 0], [1380, 975, 230, 66, 330, 30, 23, 2.1], [960, 1030, 200, 52, 430, 22, 21, 4.0], [760, 790, 150, 38, 240, 16, 25, 1.3], [1180, 805, 150, 38, 260, 16, 27, 5.0]];   // bara på golvet, glider lugnt (19–27 s varvet)
+const KAGLA = [-62, -36, -12, 12, 36, 62];   // sex breda käglor som 012:s disco (2026-12-03 1:41)
 function ljus() {
   const on = del(86.1, 87.1, NU), x = takt(NU), n = Math.floor(x / 4), ov = kl((x / 4 - n) * 4 * NP / 0.6), k = NU + OFF - T0;   // k i ny sångtid: fläckarna och käglorna fortsätter genom hoppet 110,7
-  const ton = j => { const a = hexrgb(DL[(j + 600) % 6]), b = hexrgb(DL[(j + 601) % 6]); return `rgb(${a.map((v, q) => Math.round(lerp(v, b[q], ov)))})`; };
+  const ton = j => { const u = k / 9 + j * 0.8, i0 = Math.floor(u), w = sm(u - i0), a = hexrgb(DL[(i0 % 3 + 3) % 3]), b = hexrgb(DL[((i0 + 1) % 3 + 3) % 3]); return `rgb(${a.map((v, q) => Math.round(lerp(v, b[q], w)))})`; };
   const { x: kx, y: ky } = kulLage(), sn = SNURR_FAS(NU) / 40, snurr = puls(SNURR[0], SNURR[0] + 0.3, SNURR[1], SNURR[1] + 0.6, NU);
   if (on < 0.01) { $('ljus').innerHTML = ''; return; }
   const flackar = FLACK.map(([X, Y, rx, ry, ax, ay, p, fa], i) => { const v = 2 * Math.PI * k / p + fa; return `<ellipse cx="${f1(X + ax * Math.sin(v))}" cy="${f1(Y + ay * Math.sin(2 * v + 1))}" rx="${rx}" ry="${ry}" fill="${ton(n - 1 + i)}"/>`; }).join('');
-  const kaglor = KAGLA.map((a, i) => `<path d="M-16 0L16 0L230 1150L-230 1150Z" fill="url(#kagla)" transform="translate(${f1(kx)} ${f1(ky)}) rotate(${f1(a + 10 * Math.sin(2 * Math.PI * k / 14 + i * 1.7) + 40 * Math.sin(sn * 0.6 + i) * snurr)})"/>`).join('');
-  $('ljus').innerHTML = `<g opacity="${f1(on)}">${golvljus()}</g><g opacity="${f1(0.26 * on)}" filter="url(#ljusoskarpa)">${flackar}</g><g opacity="${f1(0.7 * on)}" filter="url(#kaglaoskarpa)">${kaglor}</g>`;
+  const kaglor = KAGLA.map((a, i) => `<path d="M-14 0L14 0L190 1150L-190 1150Z" fill="url(#kagla)" transform="translate(${f1(kx)} ${f1(ky)}) rotate(${f1(a + 10 * Math.sin(2 * Math.PI * k / 14 + i * 1.7) + 40 * Math.sin(sn * 0.6 + i) * snurr)})"/>`).join('');
+  $('ljus').innerHTML = `<g opacity="${f1(on)}">${golvljus()}</g><g opacity="${f1(0.5 * on)}" filter="url(#flackoskarpa)">${flackar}</g><g opacity="${f1(0.85 * on)}">${kaglor}</g>`;
 }
 
 // --- golvet lyser (Sanna 2026-12-03 feedback 2:05 "subtle glow to floor, review pink song"; 005:s discoljus.js GOLV): några rutor
 // i schackgolvet (lager/disco-silver.jpg, mätt: radernas kanter y 692 · 724 · 778 · 856 · 972 · 1080, rutorna 229 px breda vid y 700
 // och 253 vid 1060, mitten x 960) tänds mjukt och långsamt i vitt och kallt blått, fyra nya varje takt, två lager en halv takt isär så
 // att något alltid tonar in medan något annat tonar ut. Inget blinkar. Under varje djur en mjuk ljuspöl som andas med takten.
-const GRAD = [692, 724, 778, 856, 972, 1090], GB = y => 229 + 24 * (y - 700) / 360, GX = (y, e) => 960 + e * GB(y);
+const GRAD = [688, 725, 772, 854, 974, 1090], GB = y => 229 + 24 * (y - 700) / 360, GX = (y, e) => 960 + e * GB(y);
 const GFARG = ['#FFFFFF', '#D6E2FF', '#EEF2FF', '#C4D4FF'];
 function golvRuta(i, j) { const [y0, y1] = [GRAD[j], GRAD[j + 1]], e0 = i - 0.5, e1 = i + 0.5;
   return `M${f1(GX(y0, e0))} ${y0}L${f1(GX(y0, e1))} ${y0}L${f1(GX(y1, e1))} ${y1}L${f1(GX(y1, e0))} ${y1}Z`; }
@@ -249,7 +251,7 @@ const E = 'assets/ljud/effekter/';
 window.LJUD = [['pling/pling-2', 86.0, 0.3, 1.2], ['disco-skimmer/disco-skimmer-1', 86.05, 0.45, 2.5], ['tindra/tindra-4', 91.45, 0.28, 1.6], ['glitter/glitter-1', 96.75, 0.35, 2.5],
   ['tindra/tindra-4', 104.9, 0.28, 1.1]].map(([n, s, vol, langd]) => ({ fil: `${E}${n}.m4a`, t: s - T0, vol, langd }));
 
-document.querySelector('defs').insertAdjacentHTML('beforeend', `<filter id="ljusoskarpa" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="30"/></filter><filter id="golvoskarpa" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="7"/></filter><radialGradient id="ljuspol"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="0.55" stop-color="#E4ECFF" stop-opacity="0.35"/><stop offset="1" stop-color="#E4ECFF" stop-opacity="0"/></radialGradient><filter id="kaglaoskarpa" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="9"/></filter>
+document.querySelector('defs').insertAdjacentHTML('beforeend', `<filter id="ljusoskarpa" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="30"/></filter><filter id="flackoskarpa" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="16"/></filter><filter id="golvoskarpa" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="7"/></filter><radialGradient id="ljuspol"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="0.55" stop-color="#E4ECFF" stop-opacity="0.35"/><stop offset="1" stop-color="#E4ECFF" stop-opacity="0"/></radialGradient><filter id="kaglaoskarpa" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="9"/></filter>
   <linearGradient id="kagla" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1150"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.5"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
   <radialGradient id="klippmork" gradientUnits="userSpaceOnUse" cx="960" cy="520" r="900"><stop offset="0.36" stop-color="#141B45" stop-opacity="0"/><stop offset="0.6" stop-color="#141B45" stop-opacity="0.85"/><stop offset="1" stop-color="#141B45" stop-opacity="1"/></radialGradient><radialGradient id="vinjett" cx="50%" cy="48%" r="75%"><stop offset="0.55" stop-color="#101a40" stop-opacity="0"/><stop offset="1" stop-color="#101a40" stop-opacity="1"/></radialGradient>
   <filter id="ikonkant" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter><filter id="dekalskugga" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
@@ -259,8 +261,14 @@ document.querySelector('defs').insertAdjacentHTML('beforeend', `<filter id="ljus
 const mork = () => { const k = 1 - ease((NU - 86.0) / 0.35); return k > 0.001 ? `<rect width="1920" height="1080" fill="url(#klippmork)" opacity="${f1(k)}"/>` : ''; };
 const TON = `<rect width="1920" height="1080" fill="#FFB27A" opacity="0.07" style="mix-blend-mode:soft-light"/><rect width="1920" height="1080" fill="url(#vinjett)" opacity="0.13"/>`;
 
-// ovanför rummet (syns i utdragningen): väggen speglad uppåt, så att blänken fortsätter utan skarv
-$('rum').innerHTML = `<image href="/avsnitt/071-silverraketen/lager/disco-silver.jpg" width="1920" height="1080" transform="translate(0 3) scale(1 -1)"/><image href="/avsnitt/071-silverraketen/lager/disco-silver.jpg" width="1920" height="1080"/>`;
+// Rummet (Sanna 2026-12-03 1:41 "look at blue song and make more similar composition and styling but keep silver"): 012 Blå sångens
+// disco-bla.png (en ton, slät vägg, rutigt golv, horisonten y 688) färgat till silver i kod: ljusheten görs om till en kall silverskala
+// (väggen ljust silver ca #CDD3DC, golvet mellansilver med ljusare rutor). Ovanför rummet (syns i utdragningen) är väggen speglad uppåt.
+const BILD = '/avsnitt/012-bla-mopeden/storyboard-v2/lager/disco-bla.png', LUM = '<feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0"/>';
+const skala = (id, [r, g, b]) => `<filter id="${id}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">${LUM}<feComponentTransfer><feFuncR type="linear" slope="${r[0]}" intercept="${r[1]}"/><feFuncG type="linear" slope="${g[0]}" intercept="${g[1]}"/><feFuncB type="linear" slope="${b[0]}" intercept="${b[1]}"/></feComponentTransfer></filter>`;
+document.querySelector('defs').insertAdjacentHTML('beforeend', skala('silverrum', [[0.89, 0.304], [0.85, 0.357], [0.73, 0.464]])
+  + '<clipPath id="vaggklipp"><rect x="-10" y="-1100" width="1940" height="1789"/></clipPath>');
+$('rum').innerHTML = `<g filter="url(#silverrum)"><g clip-path="url(#vaggklipp)"><image href="${BILD}" width="1920" height="1080" transform="translate(0 3) scale(1 -1)"/></g><image href="${BILD}" width="1920" height="1080"/></g>`;
 
 window.ready = (async () => {
   await laddaRiggar();

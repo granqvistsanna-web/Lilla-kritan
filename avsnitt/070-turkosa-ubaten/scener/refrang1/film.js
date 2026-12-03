@@ -3,7 +3,9 @@
 // Orden ur sang-v4/ord.json: Ner 19,06 · havet 19,73 · ner 20,83 · havet 21,32 · djupt 21,96 · 22,47 · 23,05 · blubb 23,38 · 23,91 · 24,49 ·
 // ner 24,66 · havet 25,24 · ner 26,26 · havet 26,83 · ubåten 27,62 · turkos 28,88 · turkos 29,64.
 const NER1 = [19.06, 19.73, 20.83];                   // ett steg ner och ett plask per ord, märkena 3-2-1 poppar ett i taget
-const VATT = 21.32, BYT = 21.6;                       // andra "havet": nosen tippar och ubåten dyker; bubbelväggen täcker och platsen byts vid BYT
+// Snabbare ner (Sanna 2026-12-03, andra omgången: "någon sekund där den liksom är stilla och avvaktar"): ubåten dyker redan på första "havet"
+// (förut andra, 21,32), och i revet glider den ner hela tiden fram till "djupt".
+const VATT = 19.73, BYT = 20.05;                      // första "havet": nosen tippar och ubåten dyker; bubbelväggen täcker och platsen byts vid BYT
 const DJUPT = [21.96, 22.47, 23.05];                  // ett tydligt steg djupare per "djupt" (helbilden), bubbelspår ur propellern
 const BLUBB = [23.38, 23.91, 24.49];                  // närbild C: o-mun och en bubbla förbi glaset per "blubb"
 const NER2 = [24.66, 25.24, 26.26, 26.83];            // utsnitt B: ett steg djupare per ord (ner, havet, ner, havet), revet stiger
@@ -19,20 +21,20 @@ const nick = (S, tider) => tider.reduce((a, t0) => a + bula(S, t0 - 0.05, 0.5), 
 // Andra "havet" 21,32: nosen tippar ner och ubåten dyker, stort plask, bubbelväggen stiger upp underifrån.
 function b06(S) {
   HALV_U(); strandBak(S);
-  const st = 12 * steg(S, NER1, 0.25), tip = del(VATT - 0.15, VATT + 0.3, S), dyk = 320 * del(VATT - 0.05, VATT + 0.6, S) ** 1.6;
-  const sats = bula(S, VATT - 0.6, 0.6), anda = del(VATT - 0.55, VATT - 0.3, S);   // sats före dyket: nosen upp, lite upp, apan drar efter andan (Sanna 2026-12-03 "drama … boat going under water")
+  const st = 12 * steg(S, NER1.slice(0, 1), 0.25), tip = del(VATT - 0.15, VATT + 0.3, S), dyk = 320 * del(VATT - 0.05, VATT + 0.6, S) ** 1.6;
+  const sats = bula(S, VATT - 0.45, 0.45), anda = del(VATT - 0.45, VATT - 0.2, S);   // sats före dyket: nosen upp, lite upp, apan drar efter andan (Sanna 2026-12-03 "drama … boat going under water")
   const u = { ...ubLage(SL4(S), 72 + st + dyk - 22 * sats), rot: -2 + 0.8 * Math.sin(S * .8) + 18 * tip - 8 * sats };
-  const a = ALMA(S, [[0, 'jatteglad'], [NER1[0] - 0.1, 'jatteglad'], [VATT - 0.6, 'forvanad']], { armar: [55, 55], strack: 0.02 + 0.03 * anda, upp: .2 * anda });
+  const a = ALMA(S, [[0, 'jatteglad'], [NER1[0] - 0.1, 'jatteglad'], [VATT - 0.45, 'forvanad']], { armar: [55, 55], strack: 0.02 + 0.03 * anda, upp: .2 * anda });
   const e = strandUb(S, u, { prop: propL(S), surr: 1, alma: { ...a, f: oMun(a.f, .8 * anda) }, nalle: NALLE(S) });
   vatten(S, e, u); strandFram(S);
-  ra(R(), 'plask', NER1.map((t0, i) => stank(S, t0, u.x - 200 + 160 * i, YTA, 6, 70)).join('') + stank(S, VATT, u.x, YTA, 11, 160) + stank(S, VATT + 0.12, u.x + 140, YTA, 7, 110));
+  ra(R(), 'plask', stank(S, NER1[0], u.x - 200, YTA, 6, 70) + stank(S, VATT, u.x, YTA, 11, 160) + stank(S, VATT + 0.12, u.x + 140, YTA, 7, 110));
 }
 // 07: helbild långa revet. "djupt, djupt, djupt": ubåten kommer ner uppifrån i tre tydliga steg, nosen nickar ner på varje,
 // och ett litet bubbelspår ur propellern blir kvar bakom (åt vänster).
-const u7 = S => { const u = resaLage(S), k = steg(S, DJUPT) / 3;
-  return { ...u, y: mix(150, u.y, k), rot: mix(12, u.rot, del(BYT, 22.2, S)) + 6 * nick(S, DJUPT) }; };
+const u7 = S => { const u = resaLage(S), k = steg(S, DJUPT) / 3, in_ = del(BYT - 0.1, DJUPT[0] - 0.1, S);   // glider ner uppifrån direkt efter bubbelväggen
+  return { ...u, y: mix(mix(-170, 150, in_), u.y, k), rot: mix(14, u.rot, del(DJUPT[0], 22.6, S)) + 6 * nick(S, DJUPT) }; };
 function b07(S) {
-  HEL(); revLangBak(S, panS(S)); const u = u7(S);
+  const u = u7(S); kam(mix(1, 1.18, del(BYT, BLUBB[0], S)), mix(960, u.x + 80, del(BYT, BLUBB[0], S)), 540); revLangBak(S, panS(S));   // kameran glider långsamt in (mer dynamik)
   ubat(F(), u.x, u.y, u.k, { rot: u.rot, under: true, prop: 360 * S, surr: 1, alma: ALMA(S, [[0, 'jatteglad'], [22.3, 'ivrig']]), nalle: NALLE(S) });
   revLangFram(S, panS(S));
   ra(R(), 'blubb', DJUPT.map(t0 => { const [px, py] = ubSak(u7(t0 + 0.1), UF.prop);
@@ -50,23 +52,22 @@ const u8 = S => { const u = resaLage(S); return { ...u, y: u.y + 25 * steg(S, NE
 function b08b(S) {
   resa(S, { u: u8(S), alma: ALMA(S, [[0, 'jatteglad'], [26.0, 'glad'], [26.7, 'jatteglad']]), nalle: NALLE(S) });
 }
-// 09: helbild. "ubåten" 27,62: småfiskarna simmar ihop till en båge (alltid åt vänster) som glider åt vänster med revet;
-// första "turkos" 28,88: ubåten glider genom bågen, glitter runt ubåten; andra "turkos" 29,64: glitter igen, apan tittar upp på bågen.
-const BAGE = Array.from({ length: 11 }, (_, i) => { const v = Math.PI * (1 - i / 10); return [Math.cos(v) * 480, -Math.sin(v) * 300 - 120, .75 + .25 * hash(i)]; });
+// 09: helbild med långsam inzoomning. "ubåten" 27,62: stimmet kommer in från höger som en lös grupp och simmar fram över ubåten;
+// första "turkos" 28,88: gruppen är runt tornet, glitter runt ubåten; andra "turkos" 29,64: glitter igen, apan tittar upp på fiskarna.
+// (Förut simmade fiskarna ihop till en båge, Sanna 2026-12-03: "som en grupp och inte som en linje eller formation".)
 const sx9 = S => 806 + 200 * (S - UBAT);
 function b09(S) {
-  HEL(); revLangBak(S, panS(S)); const u0 = resaLage(S), u = { ...u0, x: sx9(S), y: mix(u0.y + 90, u0.y + 20, del(B9, 30.4, S)) };
-  const kx = sx9(UBAT) - 180 * (S - UBAT), ky = u.y + 20;
-  BAGE.forEach(([dx, dy, s], i) => { const t0 = B9 + 0.15 + [5, 4, 6, 3, 7, 2, 8, 1, 9, 0, 10][i] * 0.04, a = del(t0, t0 + 0.85, S);   // ändarna först, toppen sist
-    const X = mix(kx + dx + 420 + 60 * hash(i + 2), kx + dx, a), Y = mix(ky + dy + 90 * Math.sin(i * 1.7), ky + dy, a) - 40 * Math.sin(Math.PI * a);
-    smafisk(F(), X, Y + 8 * Math.sin(S * 2 + i), s * 1.05, S, i); });
+  const u0 = resaLage(S), u = { ...u0, x: sx9(S), y: mix(u0.y + 90, u0.y + 20, del(B9, 30.4, S)) }, zk = del(B9, 30.4, S);
+  kam(mix(1, 1.2, zk), mix(960, u.x + 120, zk), mix(540, u.y - 20, zk)); revLangBak(S, panS(S));
+  const g = del(B9, TURK[0], S), gx = mix(u.x + 1150, u.x + 60, g) - 60 * Math.max(0, S - TURK[0]), gy = mix(u.y - 330, u.y - 230, g) + 10 * Math.sin(S * 1.4);
+  stim(F(), S, gx, gy, 1.1);
   ubat(F(), u.x, u.y, u.k, { rot: u.rot, under: true, prop: 360 * S, surr: 1,
-    alma: ALMA(S, [[0, 'glad'], [TURK[0] - 0.1, 'jatteglad'], [TURK[1] - 0.15, { ...L[FON].param('jatteglad'), titt: [10, -6] }]], { rikt: .2 }), nalle: NALLE(S, { titt: [.6, -.3] }) });
+    alma: ALMA(S, [[0, 'glad'], [TURK[0] - 0.1, 'jatteglad'], [TURK[1] - 0.15, { ...L[FON].param('jatteglad'), titt: [4, -8] }]], { rikt: .2 }), nalle: NALLE(S, { titt: [.3, -.6] }) });
   revLangFram(S, panS(S)); ra(R(), 'glitter', TURK.map(t0 => glans(S, t0, u.x + 10, u.y, 340, 250, 10, 1.1)).join(''));
 }
 kor({ fran: 18.85, till: 30.4,
-  over: S => (S < BYT ? tre21(S, TRE, 690, 230, 270, 250, NER1) : '') + bubbelvagg((S - (BYT - 0.6)) / 1.2),
+  over: S => (S < BYT ? tre21(S, TRE, 690, 230, 270, 250, [NER1[0], NER1[0] + 0.3, NER1[1]]) : '') + bubbelvagg((S - (BYT - 0.6)) / 1.2),
   bilder: [[18.85, b06], [BYT, b07], [BLUBB[0], b08], [NER2[0], b08b], [B9, b09]],
-  ljud: [ef(18.85, 'vagor/vagor-2', 0.9, { langd: 2, fade: 0.6 }), ...NER1.map((t, i) => ef(t, 'plask/plask-' + (i + 1), 0.45)),
-    ef(VATT, 'plask-stor/plask-stor-1', 0.8), ef(VATT + 0.1, 'blubb/blubb-1', 0.6, { langd: 1.4 }), ef(21.45, 'sus/sus-1', 0.45, { langd: 8.95, loop: true, fadeIn: 0.4, fade: 0.05 }),
+  ljud: [ef(18.85, 'vagor/vagor-2', 0.9, { langd: 2, fade: 0.6 }), ef(NER1[0], 'plask/plask-1', 0.45),
+    ef(VATT, 'plask-stor/plask-stor-1', 0.8), ef(VATT + 0.1, 'blubb/blubb-1', 0.6, { langd: 1.4 }), ef(BYT - 0.15, 'sus/sus-1', 0.45, { langd: 30.4 - BYT + 0.15, loop: true, fadeIn: 0.4, fade: 0.05 }),
     ef(TURK[0], 'tindra/tindra-2', 0.5), ef(UBAT - 0.1, 'swoosh/swoosh-2', 0.35), ef(TURK[1], 'tindra/tindra-1', 0.4)] });

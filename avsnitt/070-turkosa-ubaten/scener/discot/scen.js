@@ -155,8 +155,11 @@ const lyftPinne = (n, x) => blasK(x);   // upp till munnen på "Blås", ner i fl
 // handens mitt i armbilderna framför kroppen (arm-*-fram, 1024-rutan), mätt ur bilderna
 const HANDF = { alma: { l: [266, 505], r: [752, 505] }, elsa: { l: [178, 658], r: [842, 658] }, alfons: { l: [172, 656], r: [843, 656] } };
 const PINNE = 190, RING = 30, FLASKA = 150, PV = -12, GREPP = { alma: 70, elsa: 30, alfons: 30 };   // GREPP: flaskan hänger så långt under handen (alpackans tassar sitter högt)   // pinnens längd, ringens radie, flaskans höjd (riggens px), pinnens lutning
-const pinneSvg = `<g><path d="M0 0V${-PINNE + RING}" stroke="#E8689A" stroke-width="11" stroke-linecap="round"/>
-  <circle cy="${-PINNE}" r="${RING}" fill="none" stroke="#E8689A" stroke-width="10"/><path d="M${-RING * 0.55} ${-PINNE - RING * 0.45}A${RING * 0.7} ${RING * 0.7} 0 0 1 ${RING * 0.1} ${-PINNE - RING * 0.72}" fill="none" stroke="#FFC4DA" stroke-width="4" stroke-linecap="round"/></g>`;
+const pinneSvg = (L = PINNE) => `<g><path d="M0 0V${f1(-L + RING)}" stroke="#E8689A" stroke-width="11" stroke-linecap="round"/>
+  <circle cy="${f1(-L)}" r="${RING}" fill="none" stroke="#E8689A" stroke-width="10"/><path d="M${-RING * 0.55} ${f1(-L - RING * 0.45)}A${RING * 0.7} ${RING * 0.7} 0 0 1 ${RING * 0.1} ${f1(-L - RING * 0.72)}" fill="none" stroke="#FFC4DA" stroke-width="4" stroke-linecap="round"/></g>`;
+// Ringen vid snabelns spets (Sanna 2026-12-03, "elefantens armar behöver lite jobb när den blåser bubblor"): i elefantens 1024-ruta, i ansiktets grupp
+// (.drag, där snabeln sitter), precis till höger om spetsen (640, 567), så att snabeln blåser i ringen.
+const RINGMAL = [676, 552];
 // flaskan: greppet (handen) mitt på, öppningen överst; turkos såpa i en klar flaska med rosa kork-ring
 const flaskaSvg = `<g><path d="M-44 ${-FLASKA * 0.62}Q-48 ${FLASKA * 0.38} -30 ${FLASKA * 0.4}H30Q48 ${FLASKA * 0.38} 44 ${-FLASKA * 0.62}Q30 ${-FLASKA * 0.72} 22 ${-FLASKA * 0.8}H-22Q-30 ${-FLASKA * 0.72} -44 ${-FLASKA * 0.62}Z" fill="#DDF7F3"/>
   <path d="M-42 ${-FLASKA * 0.25}Q0 ${-FLASKA * 0.32} 42 ${-FLASKA * 0.25}Q46 ${FLASKA * 0.36} 30 ${FLASKA * 0.38}H-30Q-46 ${FLASKA * 0.36} -42 ${-FLASKA * 0.25}Z" fill="#4FD4C4"/>
@@ -166,7 +169,7 @@ const flaskaTopp = -FLASKA * 0.8 - 16;
 function sakerNod(n) {
   const e = NOD[n]; if (e.saker) return e.saker;
   const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('filter', 'url(#sakkant)');
-  g.innerHTML = `<g class="pinne">${pinneSvg}</g><g class="flaska">${flaskaSvg}</g>`; return e.saker = g;
+  g.innerHTML = `<g class="pinne">${pinneSvg()}</g><g class="flaska">${flaskaSvg}</g>`; return e.saker = g;
 }
 // Efter L.rita: placerar flaskan och pinnen och glider högra armen. Ger ringens mitt i kamerans ruta (för bubblan) eller null.
 function saker(n, S) {
@@ -174,16 +177,18 @@ function saker(n, S) {
   if (!harSaker(n, S)) { g.remove(); return null; }
   const arm = s => [...fig.querySelectorAll(':scope > g > .arm-' + s)], vis = s => arm(s).find(a => a.getAttribute('opacity') !== '0') || arm(s)[0];
   const hand = s => { const t = vis(s).transform.baseVal.consolidate(), m = t ? t.matrix : new DOMMatrix(); return new DOMPoint(...HANDF[n][s]).matrixTransform(m); };
-  const munn = inre.querySelector('.munnen') || inre.querySelector('.drag') || inre;
-  const M = new DOMPoint(...FIG[n].mun).matrixTransform(inre.getCTM().inverse().multiply(munn.getCTM()));
-  const hl = hand('l'), b = PV * Math.PI / 180, ux = Math.sin(b) * PINNE, uy = -Math.cos(b) * PINNE;
-  const ned = [hl.x, hl.y + GREPP[n] + flaskaTopp + 40], upp = [M.x, M.y + 8], k = lyftPinne(n, takt(S));   // ringen i flaskan → vid munnen
-  const mal = [mix(ned[0], upp[0], k), mix(ned[1], upp[1], k) - 26 * Math.sin(Math.PI * k)];   // en liten båge upp ur flaskan
-  const hr0 = hand('r'), dx = mal[0] - ux - hr0.x, dy = mal[1] - uy - hr0.y;
-  arm('r').forEach(a => a.setAttribute('transform', `translate(${dx.toFixed(1)} ${dy.toFixed(1)}) ${a.getAttribute('transform')}`));
-  const hr = hand('r');
-  g.querySelector('.pinne').setAttribute('transform', `translate(${hr.x.toFixed(1)} ${hr.y.toFixed(1)}) rotate(${PV})`);
-  g.querySelector('.flaska').setAttribute('transform', `translate(${hl.x.toFixed(1)} ${(hl.y + GREPP[n]).toFixed(1)})`);
+  // Förut gled högra armen i ett stycke över magen till munnen och pinnen stod i flaskan: armen såg lös ut (Sanna 2026-12-03).
+  // Nu stannar högra handen där armen sitter (bara en liten lyftning), och pinnen vrids från rakt upp i handen till snett in mot snabelns spets.
+  const k = lyftPinne(n, takt(S));
+  if (k > 0) arm('r').forEach(a => a.setAttribute('transform', `translate(${f1(-12 * k)} ${f1(-26 * k)}) ${a.getAttribute('transform')}`));
+  const hr = hand('r'), hl = hand('l'), drag = inre.querySelector('.drag') || inre;
+  const M = new DOMPoint(...RINGMAL).matrixTransform(inre.getCTM().inverse().multiply(drag.getCTM()));
+  const v1 = Math.atan2(M.x - hr.x, hr.y - M.y) * 180 / Math.PI, L1 = Math.hypot(M.x - hr.x, M.y - hr.y);
+  const v = mix(PV, v1, k), Lp = mix(PINNE, L1, k), b = v * Math.PI / 180, ux = Math.sin(b) * Lp, uy = -Math.cos(b) * Lp;
+  const pg = g.querySelector('.pinne'), Lr = Math.round(Lp);
+  if (pg.dataset.l != Lr) { pg.innerHTML = pinneSvg(Lr); pg.dataset.l = Lr; }
+  pg.setAttribute('transform', `translate(${f1(hr.x)} ${f1(hr.y)}) rotate(${f1(v)})`);
+  g.querySelector('.flaska').setAttribute('transform', `translate(${f1(hl.x)} ${f1(hl.y + GREPP[n])})`);
   vis('l').before(g);   // mellan kroppen och tassarna (båda armarna är framför kroppen)
   if (vis('r').compareDocumentPosition(g) & Node.DOCUMENT_POSITION_FOLLOWING) vis('r').before(g);
   const ring = new DOMPoint(hr.x + ux, hr.y + uy).matrixTransform($('kamera').getCTM().inverse().multiply(inre.getCTM()));

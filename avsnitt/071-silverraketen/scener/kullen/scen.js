@@ -75,9 +75,11 @@ function del1(id) {
   // katten går in från vänster (10,9–12,5) med små skutt, stannar, tittar upp på raketen (12,7), öronen reser sig
   if (NU < SATS) {
     const ga = kl((NU - 10.9) / 1.6), x = lerp(-260, STA.katt, sm(ga)), steg = ga > 0 && ga < 1 ? Math.abs(Math.sin(4 * Math.PI * ga)) : 0;
-    const titt = del(12.6, 13.0, NU), glad = Math.max(puls(18.0, 18.25, 19.6, 19.9, NU), del(19.75, 19.95, NU)), kaw = puls(18.1, 18.35, 19.5, 19.8, NU);
-    let f = ans(L, 'nyfiken', 'forvanad', del(13.4, 13.9, NU) * (1 - glad));
-    if (glad > 0) f = kawaii(ans(L, 'forvanad', 'jatteglad', glad), kaw);
+    const titt = del(12.6, 13.0, NU), glad = Math.max(puls(18.0, 18.25, 19.6, 19.9, NU), del(19.75, 19.95, NU));
+    let f = ans(L, 'nyfiken', 'forvanad', del(13.4, 13.9, NU));
+    // QA 2026-12-03 fel 1: hårt byte av hela ansiktet, som discot (en övertoning gav halvgenomskinliga ögon och en mun som korsade sig själv,
+    // så att himlen syntes som en gnista): förvånad → kawaiiögon på 18,1 → glada stängda ögon på 19,65
+    if (NU >= 18.1) { const J = ans(L, 'forvanad', 'jatteglad', 1); f = NU < 19.65 ? kawaii(J, 1) : J; }
     f = { ...f, titt: [6 * titt, -9 * titt] };
     const skutt = Math.max(bump(18.15, 18.5, NU), bump(18.5, 18.85, NU)) * 26;
     kattUte(x, GOLV, KS, f, pos(L, { rikt: 0.5 * (1 - titt) + 0.35 * titt, upp: titt, oron: [-7 * del(13.4, 13.8, NU), -7 * del(13.4, 13.8, NU)], lyft: -24 * steg - skutt,

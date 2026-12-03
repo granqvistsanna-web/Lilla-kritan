@@ -282,12 +282,14 @@ function smafisk(p, x, y, sk, t, i, rot = null) {
   e.g.querySelector('.sv').setAttribute('transform', `translate(590 0) skewY(${f1(Math.sin(t * 6.5 + i * 1.7) * 8)}) translate(-590 0)`);
   e.g.querySelector('.ans').innerHTML = ansikte([[168, 253]], [[193, 353]], [90, 348, 46], 40, blinkS(t, i * .37));
 }
-const STIM = [[0, 0, 1], [110, -60, .9], [120, 55, .95], [230, -10, .85], [245, -100, .8], [250, 90, .85], [355, -50, .8], [365, 40, .75], [470, 0, .7]];
-// Stimmet simmar som en våg (Sanna 2026-12-03, "polish stim"): alla följer samma mjuka bana, de bakre lite senare, och lutar med kurvan.
-// Små egna skillnader i fart (fram/bak 10 px) och djup, så att det inte ser stelt ut. t i scenens tid.
+// Stimmet som en lös grupp (Sanna 2026-12-03, andra omgången: "de gula fiskarna i stimmet ska komma med som en grupp och inte som en linje
+// eller formation"): 13 fiskar utspridda i en oval (inte ett mönster), var och en med egen takt och egen liten slinga, så att gruppen
+// lever men håller ihop. (Förut: nio fiskar i en romb som simmade i samma våg, och i refräng 1 en båge.) t i scenens tid.
+const STIM = Array.from({ length: 13 }, (_, i) => { const a = hash(i + 300) * 2 * Math.PI, r = .25 + .75 * Math.sqrt(hash(i + 330));
+  return [Math.cos(a) * r * 240, Math.sin(a) * r * 115, .72 + .32 * hash(i + 360)]; }).sort((a, b) => a[2] - b[2]);   // de mindre (längre bort) först
 const stim = (p, t, X, Y, sk = 1) => STIM.forEach(([dx, dy, s], i) => {
-  const fas = 0.011 * dx - 1.4 * t, bana = 22 * Math.sin(fas), lut = Math.atan(22 * 0.011 * Math.cos(fas)) * 180 / Math.PI;   // lutning åt vänster: nosen följer banan
-  smafisk(p, X + dx * sk + 10 * Math.sin(t * .6 + i * 2.1), Y + (dy + bana + 5 * Math.sin(t * 1.1 + i * 1.3)) * sk, s * sk, t + i * .13, i, -lut * .8); });
+  const w = 1 + .35 * hash(i + 390), x = X + (dx + 22 * Math.sin(t * .55 * w + i * 2.3)) * sk, y = Y + (dy + 14 * Math.sin(t * 1.1 * w + i * 1.9)) * sk;
+  smafisk(p, x, y, s * sk, t + i * .17, i, 6 * Math.cos(t * 1.1 * w + i * 1.9)); });
 
 // ============ FIGURERNA (v2-riggarna, som 008 och prov/discot.html) ============
 const FAS = { alma: 0, elsa: 1.1, alfons: 2.0 };
@@ -516,8 +518,9 @@ const ALMA = (S, lista, p = {}) => ({ f: mim(FON, S, lista), p });   // figuren 
 const NALLE = (S, o = {}) => ({ blink: ((S + 1.3) % 3.3) > 3.16 ? 1 : 0, ...o });
 function strandFig(S, o = {}) {
   const e = o.elsa || {}, a = o.alma || {};   // alpackan bredvid elefanten (apan kör ubåten)
-  djur(F(), 'elsa', ELSA, SANDG, FS, e.f || mim('elsa', S, [[0, 'glad']]), { ...gung(takt(S), 0.25), ...(e.p || {}) });
-  djur(F(), 'alma', ALF, SANDG, FS, a.f || mim('alma', S, [[0, 'glad']]), { ...gung(takt(S) - 0.5, 0.25), ...(a.p || {}) });
+  const el = djur(F(), 'elsa', ELSA, SANDG, FS, e.f || mim('elsa', S, [[0, 'glad']]), { ...gung(takt(S), 0.25), ...(e.p || {}) });
+  const al = djur(F(), 'alma', ALF, SANDG, FS, a.f || mim('alma', S, [[0, 'glad']]), { ...gung(takt(S) - 0.5, 0.25), ...(a.p || {}) });
+  return { elsa: el, alma: al };
 }
 function strandUb(S, u, uo = {}) { const e = ubat(F(), u.x, u.y, u.k, { rot: u.rot, ...uo }); return e; }
 // vinkningen: vänster arm, bort från svansen (Lila), u sekunder in, W lång

@@ -119,6 +119,6 @@ window.ready = (async () => {
   await laddaRiggar();
   R = byggRaket($('raket')); RH = byggRaket($('raket'), HUNDRAKET, '-h');
   F = { katt: ny('katt', R.inne, { kant: false }), hund: ny('hund', RH.inne, { kant: false }) };
-  stallKatt(F.katt); stallKatt(F.hund); hjalm(F.katt); hjalm(F.hund);   // hjälmarna från månen (kullen/saker.js)
+  stallKatt(F.katt); stallKatt(F.hund);   // ingen hjälm inne i raketen (Sanna 2026-12-03 1:20)
   await bilderKlara(); window.seek(0); return true;
 })();
