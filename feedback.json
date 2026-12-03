@@ -16306,9 +16306,10 @@
   "sec": 80,
   "tags": [],
   "note": "inside rocket remove helmet on cat",
-  "fixed": false,
+  "fixed": true,
   "at": 1796305062243,
-  "render": "2026-12-03 14:20"
+  "render": "2026-12-03 14:20",
+  "fixedAt": 1796305644658
  },
  "xkv581xyc3mx7lodla": {
   "ep": "071",
@@ -16316,9 +16317,10 @@
   "sec": 101,
   "tags": [],
   "note": "bigger animals look at blue song and make more similar composition and styling but keep silver",
-  "fixed": false,
+  "fixed": true,
   "at": 1796305099726,
-  "render": "2026-12-03 14:20"
+  "render": "2026-12-03 14:20",
+  "fixedAt": 1796305644658
  },
  "xvdln2gfrimx7loulk": {
   "ep": "071",
@@ -16326,9 +16328,10 @@
   "sec": 121,
   "tags": [],
   "note": "neutral color in the stickers bg",
-  "fixed": false,
+  "fixed": true,
   "at": 1796305121768,
-  "render": "2026-12-03 14:20"
+  "render": "2026-12-03 14:20",
+  "fixedAt": 1796305644658
  },
  "xl5gjv46itmx7lpvlq": {
   "ep": "071",
@@ -16336,9 +16339,10 @@
   "sec": 152,
   "tags": [],
   "note": "stickers scene have the stickers center no planet or rocket with cat",
-  "fixed": false,
+  "fixed": true,
   "at": 1796305169726,
-  "render": "2026-12-03 14:20"
+  "render": "2026-12-03 14:20",
+  "fixedAt": 1796305644658
  },
  "p2gucqsjkxmx7lq5b9": {
   "ep": "071",
