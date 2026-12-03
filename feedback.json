@@ -16363,9 +16363,10 @@
   "sec": 30,
   "tags": [],
   "note": "neutral colors for counting stickers",
-  "fixed": false,
+  "fixed": true,
   "at": 1796309604782,
-  "render": "2026-12-03 14:55 (Feedback 14:20: spaden i tassen, in i raketen utan övergång, ingen hjälm, discot som Blå sången i silver, neutralt dansmärke, märkena i mitten med katten som dansar inne i raketen, ingen flagga)"
+  "render": "2026-12-03 14:55 (Feedback 14:20: spaden i tassen, in i raketen utan övergång, ingen hjälm, discot som Blå sången i silver, neutralt dansmärke, märkena i mitten med katten som dansar inne i raketen, ingen flagga)",
+  "fixedAt": 1796311834836
  },
  "g9ld83d51wmx7oe012": {
   "ep": "071",
@@ -16373,9 +16374,10 @@
   "sec": 50,
   "tags": [],
   "note": "polish transtion and work more with camera zoom effects",
-  "fixed": false,
+  "fixed": true,
   "at": 1796309654438,
-  "render": "2026-12-03 14:55 (Feedback 14:20: spaden i tassen, in i raketen utan övergång, ingen hjälm, discot som Blå sången i silver, neutralt dansmärke, märkena i mitten med katten som dansar inne i raketen, ingen flagga)"
+  "render": "2026-12-03 14:55 (Feedback 14:20: spaden i tassen, in i raketen utan övergång, ingen hjälm, discot som Blå sången i silver, neutralt dansmärke, märkena i mitten med katten som dansar inne i raketen, ingen flagga)",
+  "fixedAt": 1796311834836
  },
  "tssdtk54qumx7oernr": {
   "ep": "071",
@@ -16383,9 +16385,10 @@
   "sec": 71,
   "tags": [],
   "note": "have rocket be bigger and closer",
-  "fixed": false,
+  "fixed": true,
   "at": 1796309690247,
-  "render": "2026-12-03 14:55 (Feedback 14:20: spaden i tassen, in i raketen utan övergång, ingen hjälm, discot som Blå sången i silver, neutralt dansmärke, märkena i mitten med katten som dansar inne i raketen, ingen flagga)"
+  "render": "2026-12-03 14:55 (Feedback 14:20: spaden i tassen, in i raketen utan övergång, ingen hjälm, discot som Blå sången i silver, neutralt dansmärke, märkena i mitten med katten som dansar inne i raketen, ingen flagga)",
+  "fixedAt": 1796311834836
  },
  "tzed0qu95nmx7of0t5": {
   "ep": "071",
@@ -16393,9 +16396,10 @@
   "sec": 73,
   "tags": [],
   "note": "polish transition going in to the rocket",
-  "fixed": false,
+  "fixed": true,
   "at": 1796309702105,
-  "render": "2026-12-03 14:55 (Feedback 14:20: spaden i tassen, in i raketen utan övergång, ingen hjälm, discot som Blå sången i silver, neutralt dansmärke, märkena i mitten med katten som dansar inne i raketen, ingen flagga)"
+  "render": "2026-12-03 14:55 (Feedback 14:20: spaden i tassen, in i raketen utan övergång, ingen hjälm, discot som Blå sången i silver, neutralt dansmärke, märkena i mitten med katten som dansar inne i raketen, ingen flagga)",
+  "fixedAt": 1796311834836
  },
  "qjh0e73dxxmx7og88l": {
   "ep": "071",
@@ -16403,9 +16407,10 @@
   "sec": 119,
   "tags": [],
   "note": "jagged vut here fix",
-  "fixed": false,
+  "fixed": true,
   "at": 1796309758389,
-  "render": "2026-12-03 14:55 (Feedback 14:20: spaden i tassen, in i raketen utan övergång, ingen hjälm, discot som Blå sången i silver, neutralt dansmärke, märkena i mitten med katten som dansar inne i raketen, ingen flagga)"
+  "render": "2026-12-03 14:55 (Feedback 14:20: spaden i tassen, in i raketen utan övergång, ingen hjälm, discot som Blå sången i silver, neutralt dansmärke, märkena i mitten med katten som dansar inne i raketen, ingen flagga)",
+  "fixedAt": 1796311834836
  },
  "jv1u6cm64vmx7ognw0": {
   "ep": "071",
@@ -16413,9 +16418,10 @@
   "sec": 131,
   "tags": [],
   "note": "make the rainbow silver shades",
-  "fixed": false,
+  "fixed": true,
   "at": 1796309778672,
-  "render": "2026-12-03 14:55 (Feedback 14:20: spaden i tassen, in i raketen utan övergång, ingen hjälm, discot som Blå sången i silver, neutralt dansmärke, märkena i mitten med katten som dansar inne i raketen, ingen flagga)"
+  "render": "2026-12-03 14:55 (Feedback 14:20: spaden i tassen, in i raketen utan övergång, ingen hjälm, discot som Blå sången i silver, neutralt dansmärke, märkena i mitten med katten som dansar inne i raketen, ingen flagga)",
+  "fixedAt": 1796311834836
  },
  "2w8apvikvwmx7ogvi3": {
   "ep": "071",
@@ -16423,9 +16429,10 @@
   "sec": 135,
   "tags": [],
   "note": "zoom out a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1796309788538,
-  "render": "2026-12-03 14:55 (Feedback 14:20: spaden i tassen, in i raketen utan övergång, ingen hjälm, discot som Blå sången i silver, neutralt dansmärke, märkena i mitten med katten som dansar inne i raketen, ingen flagga)"
+  "render": "2026-12-03 14:55 (Feedback 14:20: spaden i tassen, in i raketen utan övergång, ingen hjälm, discot som Blå sången i silver, neutralt dansmärke, märkena i mitten med katten som dansar inne i raketen, ingen flagga)",
+  "fixedAt": 1796311834836
  },
  "cvx928stycmx7oiijb": {
   "ep": "071",
@@ -16433,9 +16440,10 @@
   "sec": 142,
   "tags": [],
   "note": "this section needs work looks to jagged and short clips",
-  "fixed": false,
+  "fixed": true,
   "at": 1796309865047,
-  "render": "2026-12-03 14:55 (Feedback 14:20: spaden i tassen, in i raketen utan övergång, ingen hjälm, discot som Blå sången i silver, neutralt dansmärke, märkena i mitten med katten som dansar inne i raketen, ingen flagga)"
+  "render": "2026-12-03 14:55 (Feedback 14:20: spaden i tassen, in i raketen utan övergång, ingen hjälm, discot som Blå sången i silver, neutralt dansmärke, märkena i mitten med katten som dansar inne i raketen, ingen flagga)",
+  "fixedAt": 1796311834836
  },
  "gt6l7f2ftxmx7oj23y": {
   "ep": "071",
@@ -16443,8 +16451,9 @@
   "sec": 132,
   "tags": [],
   "note": "maybe dancing inside ship here",
-  "fixed": false,
+  "fixed": true,
   "at": 1796309890414,
-  "render": "2026-12-03 14:55 (Feedback 14:20: spaden i tassen, in i raketen utan övergång, ingen hjälm, discot som Blå sången i silver, neutralt dansmärke, märkena i mitten med katten som dansar inne i raketen, ingen flagga)"
+  "render": "2026-12-03 14:55 (Feedback 14:20: spaden i tassen, in i raketen utan övergång, ingen hjälm, discot som Blå sången i silver, neutralt dansmärke, märkena i mitten med katten som dansar inne i raketen, ingen flagga)",
+  "fixedAt": 1796311834836
  }
 }
