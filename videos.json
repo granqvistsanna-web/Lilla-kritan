@@ -7290,5 +7290,12 @@
   "rendered": "2026-12-04 22:30",
   "file": "avsnitt/068-musen-och-moroten-i-boken/film/avsnitt-068-en.mp4",
   "status": "granska"
+ },
+ "062-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/062-en-1204-2333.mp4",
+  "duration": 319.8,
+  "rendered": "2026-12-04 23:34",
+  "file": "avsnitt/062-sommaren-i-boken/film/avsnitt-062-en.mp4",
+  "status": "granska"
  }
 }
