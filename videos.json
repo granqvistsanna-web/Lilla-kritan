@@ -7320,5 +7320,12 @@
   "rendered": "2026-12-04 23:48",
   "file": "avsnitt/066-kaninen-och-vanten-i-boken/film/avsnitt-066-en.mp4",
   "status": "granska"
+ },
+ "063-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/063-en-1204-2356.mp4",
+  "duration": 373.2,
+  "rendered": "2026-12-04 23:56",
+  "file": "avsnitt/063-hosten-i-boken/film/avsnitt-063-en.mp4",
+  "status": "granska"
  }
 }
