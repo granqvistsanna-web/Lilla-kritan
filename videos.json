@@ -2987,7 +2987,7 @@
  },
  "055-en": {
   "name": "Räven borstar tänderna (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -3201,7 +3201,11 @@
    ]
   ],
   "manusAt": "2026-12-04 15:14",
-  "manusOk": 1796393855143
+  "manusOk": 1796393855143,
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/055-en-1204-1530.mp4",
+  "duration": 220.4,
+  "rendered": "2026-12-04 15:30 (engelsk förhandsvisning (--snabb))",
+  "file": "avsnitt/055-raven-borstar-tanderna/film/avsnitt-055-en.mp4"
  },
  "052-en": {
   "name": "Zebran klär på sig (engelska)",
