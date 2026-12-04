@@ -174,3 +174,12 @@ export const RADER = [
 // 0,15 s extra luft (förut 0,7) på varje rad med en replik (som 023), inte i ritintrot och inte före klippet i 19a.
 export const GLES = 0.15;   // 0,7 → 0,15 efter Sannas feedback 2026-11-25: "a bit faster pace"
 for (const r of RADER) if (r.malin && !['01a', '01b', '19a'].includes(r.id)) r.d += GLES;
+
+// Engelska (Sanna 2026-12-04: "Shanny is overall a bit too fast. In between lines need pauses and time for reactions"): rösten rörs
+// inte (malin-taltempo). PAUS efter varje replik och ett reaktionsslag SLAG (s) efter frågor och händelser, som 066, i slutet av
+// raden: kattens svar, öronen eller leendet hinner synas innan nästa replik. Inte i ritintrot och inte i klippet 19a.
+export const PAUS = 0.6, SLAG = { '1': 0.4, '1b': 0.8, '2': 0.6, '3': 1.0, '3b': 0.4, '4': 0.8, '5': 1.0, '5b': 0.4, '6': 0.6, '7': 0.6,
+  '8': 1.0, '8b': 1.2, '10': 0.8, '10b': 0.8, '11': 0.6, '12': 0.4, '13': 0.8, '14': 1.0, '14b': 1.0, '15': 0.6, '16': 0.6, '17': 0.8,
+  '17b': 0.4, '18': 1.2, '20': 0.8, '21': 0.6, '22': 0.6, '23': 0.8, '24': 0.6, '25': 1.2, '25b': 0.8, '27': 1.0, '28': 0.6, '28b': 1.2,
+  '28c': 0.4, '29': 0.6, '30': 0.4 };
+if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '19a'].includes(r.id)) r.d += PAUS + (SLAG[r.id] ?? 0);
