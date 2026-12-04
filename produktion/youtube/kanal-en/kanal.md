@@ -38,7 +38,8 @@ Sökord: kids songs, toddler songs, songs for toddlers, sing along, learn colors
 
 ## Kanalbilder
 
-- Banner: `kanalbanner.png` (2560×1440), renderad av `../kanal/render.mjs` (`kanal.js#en`, med kritbokstäverna o, c, v och y tillagda).
+- Banner: `kanalbanner.png` (2560×1440), samma nya design som lilla kritans (himmel, gräs, Fia, kritan), ordet "TINY CRAYON" utan tv (Sanna 2026-12-04). Renderas med `node verktyg/youtube-kanal.mjs produktion/youtube/kanal-en en`. Inte uppladdad på YouTube än.
+  (Den gamla lila bannern "tiny crayon tv" kom från `../kanal/render.mjs` / `kanal.js#en`; kör inte den, den skriver över den nya.)
 - Profilbild och vattenstämpel: samma som lilla kritan, `../kanal/profilbild.png` och `../kanal/vattenstampel.png` (kritan, ingen text).
 
 ## Avsnitten
