@@ -3906,5 +3906,237 @@
    ]
   ],
   "manusAt": "2026-12-04 14:43"
+ },
+ "053-en": {
+  "name": "Leoparden städar (engelska)",
+  "status": "plan",
+  "manus": [
+   [
+    "01-kritan-ritar",
+    "Kritan ritar …",
+    "[warm] Here comes the crayon…"
+   ],
+   [
+    "02-vad-blir-det",
+    "Hm … vad ritar kritan?",
+    "[curious] Hmm… what's it going to be?"
+   ],
+   [
+    "03-en-trekant",
+    "Oj! En trekant!",
+    "[happy] Oh! A triangle!"
+   ],
+   [
+    "04-hej-leoparden",
+    "Hej, leoparden! Hej, hej!",
+    "[happy] Hi there, little leopard!"
+   ],
+   [
+    "05-lekt-med-klossarna",
+    "Har du lekt med klossarna?",
+    "[curious] Were you playing with your blocks?"
+   ],
+   [
+    "06-ja-vad-kul",
+    "Ja, vad kul!",
+    "[happy] Oh, fun!"
+   ],
+   [
+    "07-oj-klossar-overallt",
+    "Oj, oj, oj! Klossar överallt!",
+    "[laughs] Whoa! Blocks everywhere!"
+   ],
+   [
+    "08-en-cirkel",
+    "En cirkel …",
+    "[warm] A circle…"
+   ],
+   [
+    "09-en-fyrkant",
+    "en fyrkant …",
+    "[warm] a square…"
+   ],
+   [
+    "10-och-en-trekant",
+    "och en trekant!",
+    "[happy] and a triangle!"
+   ],
+   [
+    "11-ska-vi-stada",
+    "Ska vi städa undan klossarna?",
+    "[cheerful] Should we clean up the blocks?"
+   ],
+   [
+    "12-ja-bra-ide",
+    "Ja, bra idé!",
+    "[happy] Good idea!"
+   ],
+   [
+    "13-oj-da",
+    "Oj då! Cirkeln trillade ner.",
+    "[surprised] Uh-oh! Down came the circle!"
+   ],
+   [
+    "14-korgen-ar-full",
+    "Korgen är full.",
+    "[curious] The basket is all full!"
+   ],
+   [
+    "15-far-inte-plats",
+    "Klossarna får inte plats i korgen.",
+    "[warm] No room for the blocks."
+   ],
+   [
+    "16-inte-sa-latt",
+    "Nej, fyrkanten trillade också ner.",
+    "[warm] Aww. Down came the square, too."
+   ],
+   [
+    "17-vad-gor-vi-nu",
+    "Hm … var ska klossarna vara?",
+    "[curious] Hmm… where should the blocks go?"
+   ],
+   [
+    "18-kritan-ritar-nagot",
+    "Titta! Kritan ritar något till klossarna.",
+    "[happy] Look! The crayon is drawing something for the blocks!"
+   ],
+   [
+    "19-en-lada",
+    "En låda! Med tre hål.",
+    "[happy] A box! With three holes!"
+   ],
+   [
+    "20-varsagod",
+    "Varsågod, leoparden. Lådan är till klossarna.",
+    "[warm] Here you go, little leopard. A box for your blocks!"
+   ],
+   [
+    "21-tycker-du-om-ladan",
+    "Tycker du om lådan?",
+    "[curious] Do you like the box?"
+   ],
+   [
+    "22-den-ar-sa-fin",
+    "Ja, den är så fin!",
+    "[happy] Oh, it's so pretty!"
+   ],
+   [
+    "24-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "25-vad-ska-du-gora",
+    "Vad ska du göra med trekanten?",
+    "[curious] What are you going to do with the triangle?"
+   ],
+   [
+    "26-oj-en-hatt",
+    "Oj! Trekanten blev en hatt!",
+    "[laughs] Oh! The triangle is a hat!"
+   ],
+   [
+    "27-en-spetsig-hatt",
+    "En spetsig hatt!",
+    "[happy] A pointy hat!"
+   ],
+   [
+    "28-hoppsan",
+    "Hoppsan! Hatten ramlade av.",
+    "[chuckles] Oops! There goes the hat!"
+   ],
+   [
+    "29-forst-cirkeln",
+    "Nu städar vi. Först cirkeln.",
+    "[cheerful] Let's clean up! First, the circle."
+   ],
+   [
+    "30-inte-dar",
+    "Hm … cirkeln passar inte där.",
+    "[curious] Hmm… not that hole!"
+   ],
+   [
+    "31-ner-i-halet-1",
+    "Cirkeln ner i det runda hålet … plopp!",
+    "[playful] Circle in the round hole… plop!"
+   ],
+   [
+    "32-dar-passade-den",
+    "Ja, cirkeln passade!",
+    "[happy] Yay! It fits!"
+   ],
+   [
+    "33-och-fyrkanten",
+    "Nu tar du fyrkanten.",
+    "[cheerful] Now the square!"
+   ],
+   [
+    "34-ner-i-halet-2",
+    "Fyrkanten ner i det fyrkantiga hålet … plopp!",
+    "[playful] Square in the square hole… plop!"
+   ],
+   [
+    "35-var-ar-trekanten",
+    "Och nu trekanten … Oj! Var är trekanten?",
+    "[surprised] And now the triangle… Oh! Where's the triangle?"
+   ],
+   [
+    "36-vet-inte-var",
+    "Leoparden vet inte var.",
+    "[curious] Do you know where it is, little leopard?"
+   ],
+   [
+    "37-kan-du-hjalpa",
+    "Kan du hjälpa leoparden? Kan du se var trekanten är?",
+    "[warm] Can you help the leopard? Can you see the triangle?"
+   ],
+   [
+    "38-ja-dar",
+    "Ja, där! Bakom kaktusen!",
+    "[happy] There it is! Behind the cactus!"
+   ],
+   [
+    "39-ner-i-halet-3",
+    "Trekanten ner i det trekantiga hålet … plopp!",
+    "[playful] Triangle in the triangle hole… plop!"
+   ],
+   [
+    "40-nu-ar-det-statat",
+    "Nu är det städat!",
+    "[happy] All cleaned up!"
+   ],
+   [
+    "41-alla-i-ladan",
+    "Cirkeln, fyrkanten och trekanten. Alla i lådan.",
+    "[happy sigh] Circle, square, and triangle. All in the box!"
+   ],
+   [
+    "42-det-skramlar",
+    "Hör du? Det skramlar!",
+    "[laughs] Hear that? Rattle, rattle!"
+   ],
+   [
+    "43-kul-att-stada",
+    "Var det kul att städa?",
+    "[warm] Did you have fun cleaning up?"
+   ],
+   [
+    "44-tyckte-jag-ocksa",
+    "Ja, det tyckte jag också!",
+    "[happy] Mm-hmm! Me too!"
+   ],
+   [
+    "45-hej-da-leoparden",
+    "Hej då, leoparden! Hej då, klossarna!",
+    "[happy] Bye-bye, little leopard! Bye-bye, blocks!"
+   ],
+   [
+    "46-vi-ses-snart",
+    "Hej då! Vi ses snart!",
+    "[warm] See you soon!"
+   ]
+  ],
+  "manusAt": "2026-12-04 14:43"
  }
 }
