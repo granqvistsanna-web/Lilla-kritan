@@ -1,0 +1,45 @@
+01-kritan-ritar  Kritan ritar …
+02-vad-blir-det  Hm … vad blir det nu?
+03-oj-en-spade  Oj! En spade!
+04-hej-tvattbjornen  Hej, tvättbjörnen! Hej, hej!
+05-hur-ar-det  Hur är det, tvättbjörnen?
+06-tycker-om-stranden  Jaså, du tycker om stranden!
+07-spade-i-sanden  Titta, en spade i sanden!
+08-grava-med-spaden  Ska du gräva med spaden?
+09-ja-vad-kul  Ja, vad kul!
+46-grav-pa  Ja, gräv på! Oj, vilken djup grop det blir!
+11-vatten-i-gropen  Oj! Det kommer vatten i gropen!
+12-en-liten-pol  En liten pöl!
+47-vill-tvatta  Jaså, du vill tvätta tassarna i pölen. Gnugg, gnugg!
+14-riktig-tvattbjorn  Ja, du är en riktig tvättbjörn!
+15-mer-vatten  Vill du ha mer vatten i pölen?
+16-dar-borta  Där borta finns mycket vatten.
+48-forsoker-ta  Ja, du försöker ta vatten i tassarna och fylla på pölen!
+49-rann-ju-ut  Oj då! Vattnet rann ju ut!
+19-rinner-ut-igen  En gång till … Oj! Det rinner ut igen!
+20-vill-inte-stanna  Vattnet vill inte stanna i tassarna.
+21-inte-latt  Mm, det var inte lätt.
+22-hur-ska-vattnet  Hm … hur ska vattnet komma till gropen?
+23-kritan-ritar-nagot  Titta! Kritan ritar något i sanden.
+24-en-hink-varsagod  En hink! Varsågod, tvättbjörnen.
+25-fin-hink  Oj, vilken fin hink!
+26-tack-kritan  Tack, kritan!
+27-bara-vatten  Ska du bära vatten i hinken?
+28-ja-det-gor-vi  Ja, det gör vi!
+50-blir-full  Där kommer en våg … Nu blir hinken full!
+30-vatten-plask-1  Vatten i hinken … plask!
+31-mer-vatten-i-gropen  Oj, mer vatten i gropen!
+32-vatten-plask-2  En gång till. Vatten i hinken … plask!
+51-sandig  Spaden var visst lite sandig. Gnugg, gnugg!
+34-var-ar-hinken  Men … var är hinken? Tvättbjörnen vet inte var.
+35-kan-du-hjalpa  Kan du hjälpa tvättbjörnen? Kan du se hinken?
+36-ja-dar-i-vagorna  Ja, där! I vågorna!
+37-fick-tillbaka  Vågen kommer med hinken. Du fick tillbaka den!
+38-vatten-plask-3  Vatten i hinken … plask!
+39-en-liten-sjo  Nu är gropen full med vatten. En liten sjö!
+40-vad-bra-det-blev  Vad bra det blev!
+52-skvatter  Plask, plask! Det skvätter ju ända hit!
+42-roligt-gora-sjo  Var det roligt att göra en sjö?
+53-plaskande  Vilket plaskande det blev!
+44-hej-da-tvattbjornen  Hej då, tvättbjörnen! Hej då, hinken!
+45-vi-ses-snart  Hej då! Vi ses snart! [giggles]

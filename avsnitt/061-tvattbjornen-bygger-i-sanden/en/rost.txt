@@ -1,0 +1,45 @@
+01-kritan-ritar  [warm] Here comes the crayon.
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+03-oj-en-spade  [happy] Oh! A shovel!
+04-hej-tvattbjornen  [happy] Hello, little raccoon!
+05-hur-ar-det  [curious] How are you today, little raccoon?
+06-tycker-om-stranden  [happy] Oh, you love the beach!
+07-spade-i-sanden  [happy] Look! There's the shovel, in the sand.
+08-grava-med-spaden  [curious] Want to dig with the shovel?
+09-ja-vad-kul  [cheerful] Yay! Digging time!
+46-grav-pa  [cheerful] Dig, dig, dig! Whoa, what a deep hole!
+11-vatten-i-gropen  [surprised] Oh! Water in the hole!
+12-en-liten-pol  [happy] A little puddle!
+47-vill-tvatta  [playful] Washing your paws in the puddle? Rub, rub!
+14-riktig-tvattbjorn  [chuckles] Raccoons love to wash things!
+15-mer-vatten  [curious] Want more water in the puddle?
+16-dar-borta  [warm] There's lots of water over there.
+48-forsoker-ta  [cheerful] A scoop of water in your paws… back to the puddle!
+49-rann-ju-ut  [surprised] Uh-oh! All the water dripped out!
+19-rinner-ut-igen  [chuckles] One more try. Whoops! Dripping out again!
+20-vill-inte-stanna  [warm] Aww. The water won't stay in your paws.
+21-inte-latt  [warm] That's a tricky one, huh?
+22-hur-ska-vattnet  [curious] Hmm… how can we get the water to the hole?
+23-kritan-ritar-nagot  [happy] Look! The crayon is drawing something in the sand.
+24-en-hink-varsagod  [happy] A bucket! Here you go, little raccoon.
+25-fin-hink  [happy] Wow! A bright yellow bucket!
+26-tack-kritan  [happy] Thank you, crayon!
+27-bara-vatten  [curious] Want to carry water in the bucket?
+28-ja-det-gor-vi  [cheerful] Yes! Let's do it!
+50-blir-full  [warm] Here comes a wave… and now the bucket is full!
+30-vatten-plask-1  [happy] In goes the water… splash!
+31-mer-vatten-i-gropen  [happy] Whoa, more water in the hole!
+32-vatten-plask-2  [cheerful] And again! In goes the water… splash!
+51-sandig  [playful] Oh, a sandy shovel! Rub, rub!
+34-var-ar-hinken  [curious] Hmm… where's the bucket? The little raccoon can't find it.
+35-kan-du-hjalpa  [warm] Can you help the raccoon? Can you see the bucket?
+36-ja-dar-i-vagorna  [happy] There it is! In the waves!
+37-fick-tillbaka  [happy] A wave brings the bucket back. Got it!
+38-vatten-plask-3  [happy] In goes the water… splash!
+39-en-liten-sjo  [happy sigh] Full to the top! A little lake!
+40-vad-bra-det-blev  [happy] Oh, it's perfect!
+52-skvatter  [playful] Splash, splash! Hey, it's splashing all the way over here!
+42-roligt-gora-sjo  [curious] Was it fun making a lake?
+53-plaskande  [laughs] Ha-ha! So much splashing!
+44-hej-da-tvattbjornen  [happy] Bye-bye, little raccoon! Bye, bucket!
+45-vi-ses-snart  [warm] See you soon!
