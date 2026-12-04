@@ -1,12 +1,12 @@
 # YouTube – Avsnitt 071 Silversången
 
-**Inte uppladdad.** Utkast 2026-12-02, skrivet efter 008 och 012 (`avsnitt/_mall/` har ingen youtube-fil).
+**Uppladdad 2026-12-04, schemalagd 12 dec 2026 12:00:** https://youtu.be/gIzLMLZhw3k (godkänd på feedbacksidan 4/12; spellistor, taggar, miniatyr och barninställning satta och kontrollerade i Studio)
 
-Kanal: **lilla kritan**. Fil: `film/avsnitt-071-final.mp4` när slutfilmen finns (ca 3:03: sångintrot 8,7 s + sången "Supersnabba Silver Raket" 2:54,0; ritintrot ligger över förspelet, prenumerera-kortet och outrot ryms inom sången). Miniatyr: görs med skillen `miniatyrer` (färgstrimman i silver, "3 min"). Ställ in **Ja, det är gjort för barn**.
+Kanal: **lilla kritan**. Fil: `film/avsnitt-071.mp4` (3:03, 1080p-slutfilmen ur `film/satt-ihop.sh`, 4 dec 13:57: sångintrot 8,7 s + sången "Supersnabba Silver Raket" 2:54,0). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman i silver, "3 min"). Ställ in **Ja, det är gjort för barn**.
 
-Kapitlen är sångtiden i `rader.txt` + 8,7 s (README, "Tider"), avrundat nedåt, minst 10 s per kapitel (ny sång 2026-12-03). Kritan ritar från 0:08, men kapitlet står på 0:10 så att det första blir 10 s. "Titta, en raket!" (0:22) och "Tre, två, ett" (0:29) är ett kapitel från 0:20, mellanspelet (1:29) får inget eget. Beskrivningen följer sångtexten, och bilden visar samma sak sedan 2026-12-03 (halsbandet, två rymdvarelser, raketen, silverplaneten). Räkna om kapitlen mot slutfilmen innan uppladdningen.
+Kapitlen är sångtiden i `rader.txt` + 8,7 s (README, "Tider"), avrundat nedåt, minst 10 s per kapitel (ny sång 2026-12-03). Kritan ritar från 0:08, men kapitlet står på 0:10 så att det första blir 10 s. "Titta, en raket!" (0:22) och "Tre, två, ett" (0:29) är ett kapitel från 0:20, mellanspelet (1:29) får inget eget. Beskrivningen följer sångtexten, och bilden visar samma sak sedan 2026-12-03 (halsbandet, två rymdvarelser, raketen, silverplaneten). Kapitlen kontrollerade mot slutfilmen 2026-12-04.
 
-Inga ljud med CC BY-krav är kända i scenerna än. Kolla `scener/*/scen.js` och `*-effekter.wav`-listorna innan uppladdningen, och lägg till en rad "Ljud: …" före prenumerera-raden om något behöver krediteras.
+Inga CC BY-ljud i filmen (`krita-ritar`, `pling`, `skogsljud`, `mjau-ny`; kollat mot `assets/ljud/effekter/README.md` 2026-12-04).
 
 ## Titel
 
@@ -17,7 +17,7 @@ Silversången 🚀🌙 | Barnsång om färger – katten åker raket till månen
 ## Beskrivning
 
 ```
-Titta, en raket! En silver raket! Tre, två, ett – wiii! Katten flyger med den supersnabba silverraketen upp, upp, upp förbi månen, till en silverplanet. Där letar vi silver: supersnygga silversmycken, supersnälla silveraliens och den supersnabba silverraketen! Sedan blir det danspaus: klappa händerna och vinka till vännerna. Sist säger vi hej då och åker hem igen.
+Titta, en raket! En silver raket! Tre, två, ett – wiii! Katten flyger med den supersnabba silverraketen upp, upp, upp förbi månen, till en silverplanet. Där letar vi silver: supersnygga silversmycken, supersnälla silveraliens och den supersnabba silverraketen! Sedan blir det danspaus med hunden och ugglan: klappa händerna och vinka till vännerna. Sist säger vi hej då och åker hem igen.
 
 En glad sång med enkla bilder för de minsta, ungefär 1–3 år. Räkna ner tre, två, ett, ropa wiii, leta efter något som är silver och dansa med!
 
@@ -42,13 +42,13 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 ## Taggar
 
 ```
-barnsång, barnsånger, barnvisor, sånger för barn, svenska barnsånger, färger, lära sig färger, silver, silversången, färgsång, raket, raketsång, rymden, månen, stjärnor, nedräkning, tre två ett, silverraket, silverplanet, smycken, aliens, katt, uggla, danspaus, dansa, disco, klappa händer, vinka, tecknat för barn, barnprogram, för de minsta, småbarn, 1 år, 2 år, 3 år, sjung med, lilla kritan
+barnsång, barnsånger, barnvisor, sånger för barn, svenska barnsånger, färger, lära sig färger, silver, silversången, färgsång, raket, raketsång, rymden, månen, stjärnor, nedräkning, tre två ett, silverraket, silverplanet, smycken, aliens, katt, hund, uggla, danspaus, dansa, disco, klappa händer, vinka, tecknat för barn, barnprogram, för de minsta, småbarn, 1 år, 2 år, 3 år, sjung med, lilla kritan
 ```
 
 ## Inställningar
 
 - Målgrupp: Ja, det är gjort för barn
-- Spellista: färgsångerna (samma som 005–008, 012–014)
+- Spellista: lilla kritan – alla avsnitt, Färgsånger
 - Kategori: samma som 012
 - Språk: svenska
-- Synlighet: Offentlig
+- Synlighet: schemalagd 12 dec 2026 12:00
