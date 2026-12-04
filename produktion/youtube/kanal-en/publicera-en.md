@@ -42,3 +42,7 @@ Bilderböckernas kapitel mäts med whisper på den slutrenderade filmen (introt 
 5. Spellistor enligt `en/youtube.md`. Spellisterutan laddar sent: vänta tills den har laddat innan något kryssas.
 6. "Yes, it's made for kids", språk English (US), offentlig.
 7. Skriv länken och datumet överst i `en/youtube.md` och ✅ i tabellen ovan.
+
+## Shorts
+
+11 engelska Shorts (4 dec) ur 046, 055, 057, 059 och 060, samma ögonblick som de svenska: `produktion/youtube/shorts/<namn>/en/` (film, `.srt`, `texter.md`). Görs med `python3 verktyg/shorts-en.py produktion/youtube/shorts/<namn>` (skriver `en/klipp.sh`), `bash …/en/klipp.sh`, sedan samma verktyg med `--srt`. Ladda upp dem efter sitt avsnitt, så att "Full episode" kan länka dit.
