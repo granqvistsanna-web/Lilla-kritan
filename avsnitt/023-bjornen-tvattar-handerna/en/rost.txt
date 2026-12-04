@@ -1,0 +1,33 @@
+01-kritan-ritar  [warm] Here comes the crayon…
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+03-bjorn  [happy] Oh! A bear!
+04-hej-bjornen-hej  [happy] Hi there, little bear!
+05-vad-kladdig-ar  [laughs] Oh my! What a sticky bear!
+06-titta-honung-golvet  [chuckles] Look! Honey on the floor, too!
+07-val-tvatta-handerna  [curious] Time to wash your paws?
+08-bjornen-gommer-visst  [chuckles] Uh-oh. Hiding your paws, little bear?
+09-vad-gor  [curious] Hmm… what can we do?
+10-titta-kritan-ritar  [happy] Look! The crayon is drawing something!
+11-tval-varsagod-bjornen  [happy] A bar of soap! Here you go, little bear.
+12-saga-tack  [happy] Thank you, crayon!
+13-tack  [cheerful] Let's wash!
+14-tvalen-ar-hal  [surprised] Whoa! Slippery soap!
+15-gang-till  [laughs] Ha-ha! Again!
+16-tvatta-bort-all  [cheerful] Let's wash off all that honey!
+17-forst-ena-tassen  [happy] First, one paw. Scrub, scrub… gone!
+18-andra-tassen-gnugga  [happy] And now the other paw. Scrub, scrub… gone!
+19-lite-honung-ar  [curious] Hmm… there's still a little honey somewhere. Where is it, little bear?
+20-hjalpa-bjornen-se  [warm] Can you help the bear? Can you see the honey?
+21-dar-nosen  [happy] There it is! On the nose!
+22-gnugga-gnugga-ren  [happy] Now the nose. Scrub, scrub… gone!
+23-bubblor  [surprised] Ooh! Bubbles!
+24-ar-alldeles-ren  [happy] All clean, little bear! Are you happy?
+25-klapp-klapp-klapp  [cheerful] Clap, clap, clap!
+26-mmm-mjuk-handduk  [happy sigh] Mmm… nice and soft.
+27-hej-bjornen-hej  [happy] Bye-bye, little bear! Bye-bye, soap!
+28-hej-ses-snart  [warm] See you soon!
+26b-blota-tassar  [surprised] Oh! Wet paws! Drip, drip.
+26c-var-ar-handduken  [curious] Hmm… where's the towel?
+26d-kritan-ritar-igen  [happy] Look! The crayon is drawing again!
+26e-en-handduk-varsagod  [happy] A towel! Here you go, little bear.
+26f-tack-kritan  [happy] Thank you, crayon!
