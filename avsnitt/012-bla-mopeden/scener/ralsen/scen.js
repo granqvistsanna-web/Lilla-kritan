@@ -78,6 +78,8 @@ const hjulLyft = wx => { const r = HR * LS, d = Math.abs(wx - SX); return d * d 
 const stenLyft = (i, x) => { const l = HJ[i ? 'vagn' : 'lok'].map(([hx]) => hjulLyft(x + i * VX + hx * LS)), m = i ? 0 : 0.8 * l[1]; return [Math.max(l[0], m), Math.max(l[l.length - 1], m)]; };
 const SCEN13 = id => id >= '13' || id === '04g', fart = (b, s) => { if (SCEN13(b.id)) return ['13a', '13b', '13h'].includes(b.id) ? 0 : b.id === '13c' ? del(143.9, 145.5, NU) : 1; return kl((b.x(s + 0.05) - b.x(s - 0.05)) / 10 / 12); };
 let F, TROG = 0;
+// ett bär in i munnen: lyfter lite, sjunker till munnens höjd vid sidan av ansiktet och glider sist in i munnen (inte ner genom ögonen)
+const iMun = (u, x0, y0, x1, y1, h) => { u = kl(u); return [lerp(x0, x1, u * u), lerp(y0, y1, 1 - (1 - u) ** 2) - h * Math.sin(Math.PI * u) * (1 - u)]; };
 // trögheten: när tåget tar fart lutar sig alla lite bakåt, när det bromsar lite framåt. Tågets läge jämförs 0,42 s före och efter (i sångtid, inom bilden: utanför klippet fortsätter tåget rakt fram), så att lutningen sväller och klingar av utan hopp.
 const troghet = (b, n0, n1) => { const nu = NU, a = 0.42, p = t => { NU = t; const v = b.x(tillS(t)); NU = nu; return v; };
   const x = t => t < n0 ? p(n0) + (p(n0 + 0.05) - p(n0)) / 0.05 * (t - n0) : t > n1 ? p(n1) + (p(n1) - p(n1 - 0.05)) / 0.05 * (t - n1) : p(t);
@@ -103,8 +105,8 @@ function passagerare(s, b, x) {
       continue; }
     F[n].vis(false); fig.vis(ombord); if (!ombord) continue;
     let f = ans(L, 'glad', 'jatteglad', Math.max(puls(50.8, 51.1, 53, 53.4, s), puls(62.6, 62.9, 66, 66.6, s), puls(76.8, 77, 79, 79.4, s), puls(81.0, 81.2, 82.4, 82.8, s))), p = {}, ner = b.tunnel ? duck(wx) : 0;
-    if (b.id === '07e') { const t1 = n === 'tilda' ? 80.95 : 81.35, gap = puls(t1 - 0.4, t1 - 0.2, t1, t1 + 0.12, s), tugg = del(t1 + 0.1, t1 + 0.25, s);
-      f = ans(L, 'nyfiken', 'glad', tugg); if (gap > 0.02) f = { ...f, mun: [18, 14 * gap, 1, 456], streck: 0 }; p = { upp: 0.5 * gap, strack: -0.02 * tugg * Math.abs(Math.sin(Math.PI * (s - t1) / 0.5)) }; }
+    if (b.id === '07e') { const t1 = n === 'tilda' ? 80.95 : 81.35, gap = puls(t1 - 0.6, t1 - 0.35, t1, t1 + 0.12, s), tugg = del(t1 + 0.1, t1 + 0.25, s);
+      f = ans(L, 'nyfiken', 'glad', tugg); if (gap > 0.02) f = { ...f, mun: [30, 48 * gap, 1, 456], streck: 0 }; p = { upp: 0.5 * gap, strack: -0.02 * tugg * Math.abs(Math.sin(Math.PI * (s - t1) / 0.5)) }; }
     if (['13b', '13h', '13c', '13f'].includes(b.id)) { const f2 = n === 'tilda' ? 0.25 : 0.5; f = ans(L, 'glad', 'jatteglad', 1); p = { armar: [8, 8 + (NU > 143.9 ? vink(144.3, 149, f2) : vink(138.9, 143.4, f2))] }; }
     if (b.id === '07b' || b.id === '07a' && s > 67.3) f = ans(L, 'glad', 'forvanad', 0.8);
     fig.stall(xx, 520 + 210 * ner, FS); fig.rita(s, f, pos(L, p, trog(l)), false);
@@ -130,15 +132,15 @@ function saker(s, b, x) {
       else if (v < 1) { const q = BAR0[j], [bx, by] = bage(v, q.x1, q.y1, x + 3 * VX + a * LS, TY + c * LS, 70); if (v < 0.7) ute += bar(bx, by, 21); else inne += bar((bx - x - 3 * VX) / LS, (by - TY) / LS, 36); } else inne += bar(a, c, 36); return; }
     if (u < 1) { const [bx, by] = bage(u, 885, 835, x + 3 * VX + a * LS, TY + c * LS, 60); if (u < 0.75) ute += bar(bx, by, 21); else inne += bar((bx - x - 3 * VX) / LS, (by - TY) / LS, 36); }
     else if (!(SLUT || b.id === '07e' || s > 80) || i < 3 || i > 4) inne += bar(a, c + (b.id === '07a' ? -18 * bump(66.95, 67.3, s) : 0), 36); });
-  if (b.id === '07e') [[4, 3, 640, 80.5, 80.95], [3, 4, 520, 80.9, 81.35]].forEach(([i, v, xx, t0, t1]) => { const [a, c] = BARPL[i], u = (s - t0) / (t1 - t0); if (u < 0) inne += bar(a, c, 36); else if (u < 1) { const [bx, by] = bage(u, x + 3 * VX + a * LS, TY + c * LS, x + v * VX + xx * LS, TY + 520 * LS - 465 * FS * LS, 70); ute += bar(bx, by, lerp(21, 13, del(0.7, 1, u))); } });
+  if (b.id === '07e') [[4, 3, 640, 80.3, 80.95, 16], [3, 4, 520, 80.7, 81.35, 0]].forEach(([i, v, xx, t0, t1, dy]) => { const [a, c] = BARPL[i], u = (s - t0) / (t1 - t0); if (u < 0) inne += bar(a, c, 36); else if (u < 1) { const [bx, by] = iMun(u, x + 3 * VX + a * LS, TY + c * LS, x + v * VX + xx * LS, TY + 520 * LS - 465 * FS * LS + 8 + dy, 55); ute += bar(bx, by, lerp(21, 13, del(0.7, 1, u))); } });
   // fågeln i mellanspelet
   if (s >= 73 && s < 77) { const st = BAR0.map(q => q.x1 - 78), i = s < 74.5 ? 0 : s < 75.5 ? 1 : 2, h = s < 74.5 ? 0 : s < 75.5 ? kl((s - 74.45) / 0.4) : kl((s - 75.45) / 0.4);
     let fx, fy = 975; if (s < 73.8) { const u = sm((s - 73) / 0.8); fx = lerp(st[0] - 330, st[0], u); fy = lerp(640, 975, u); } else fx = i ? lerp(st[i - 1], st[i], h) : st[0]; fy -= i ? 30 * Math.sin(Math.PI * h) : 0;
     const pick = Math.max(...PICK.map(t => puls(t - 0.18, t + 0.02, t + 0.12, t + 0.35, s)));
     ute += fagel(fx, fy, 200, { t: s, flax: 1 - del(73.65, 73.85, s), oppen: 0.7 * pick }, 26 * pick); }
   if (b.id === '07d') { const kom = sm((s - 77) / 0.6), ga = del(78.9, 79.9, s), bx = x + RAVX * LS, fx = bx - 150 - 260 * (1 - kom) + 60 * ga, fy = 610 - 60 * (1 - kom) - 420 * ga + 5 * Math.sin(s * 6);
-    ute += fagel(fx, fy, 150, { t: s, flax: 1, oppen: puls(77.9, 78, 78.4, 78.6, s) }); const nb = [fx + 72, fy - 92], mu = [bx + 0, 769 - 470 * FSR * LS], u = (s - 78.0) / 0.35;
-    if (u < 0) ute += bar(nb[0] + 4, nb[1], 13); else if (u < 1) { const [p, q] = bage(u, nb[0] + 4, nb[1], ...mu, 18); ute += bar(p, q, lerp(13, 9, u)); } }
+    ute += fagel(fx, fy, 150, { t: s, flax: 1, oppen: puls(77.7, 77.82, 78.2, 78.4, s) }); const nb = [fx + 72, fy - 92], mu = [bx + 0, 779 - 470 * FSR * LS], u = (s - 77.85) / 0.55;
+    if (u < 0) ute += bar(nb[0] + 4, nb[1], 13); else if (u < 1) { const [p, q] = iMun(u, nb[0] + 4, nb[1], ...mu, 12); ute += bar(p, q, lerp(13, 8, u)); } }
   sak[2].innerHTML = inne; fore.innerHTML = ute;
 }
 grupp($('bakom'), '', 'tvatt'); grupp($('bakom'), '', 'strumpalina'); grupp($('bakom'), '', 'klammor');
@@ -174,7 +176,7 @@ const SPEL = {
   '07a': (s, x) => { const o = del(67.1, 67.5, s); rav(s, R('glad', 'forvanad', o), { rikt: -0.6 * o }); kamera(0.975, x - 330 - 600 * del(66.0, 67.6, s), 558); },
   '07b': (s, x) => { const l = del(71, 71.6, s), suck = bump(71.9, 72.8, s); rav(s, R('forvanad', 'ledsen', l), { rikt: -0.75 + 0.55 * puls(70.7, 71.0, 71.5, 71.8, s), upp: -0.4 * l, strack: 0.02 * bump(71.7, 72.1, s) - 0.04 * suck }, liv(s, 0.3)); kamera(lerp(2.2, 2.5, del(70, 73, s)), x + 335, 690); },
   '07c': (s, x) => { rav(s, R('ledsen', 'glad', del(74, 75, s)), {}); kamera(1.75, lerp(BAR0[0].x1, BAR0[2].x1, del(74.3, 76.1, s)) + 90, 800); },
-  '07d': (s, x) => { const gap = puls(77.6, 77.9, 78.35, 78.5, s), tugg = del(78.4, 78.7, s); let f = R('nyfiken', 'jatteglad', tugg * (s > 79.2 ? 1 : 0.35)); if (gap > 0.02) f = { ...f, mun: [18, 14 * gap, 1, 456], streck: 0 };
+  '07d': (s, x) => { const gap = puls(77.45, 77.75, 78.4, 78.55, s), tugg = del(78.45, 78.75, s); let f = R('nyfiken', 'jatteglad', tugg * (s > 79.2 ? 1 : 0.35)); if (gap > 0.02) f = { ...f, mun: [30, 50 * gap, 1, 456], streck: 0 };
     rav(s, f, { rikt: -0.35 * (1 - tugg), strack: -0.02 * tugg * (1 - del(79.2, 79.4, s)) * Math.abs(Math.sin(2 * Math.PI * (s - 78.5))), armar: [8 + 92 * puls(79.2, 79.5, 80.2, 80.4, s), 8] }, liv(s, 0.5)); kamera(2.4, x + 200, 675); },
   '07e': (s, x) => { rav(s, R('glad', 'glad', 0), {}); kamera(1.5, x + 3.5 * VX + 330, 640); },
   '07f': (s, x) => { const v = puls(84.6, 85, 87.6, 88.2, NU); rav(s, R('glad', 'jatteglad', v), { armar: [8, 8 + v * (84 + 12 * Math.sin(2 * Math.PI * (NU - 85) / 0.6))] }); kamera(0.975, x - 930 + 600 * del(84.4, 87.0, NU), 558); },
