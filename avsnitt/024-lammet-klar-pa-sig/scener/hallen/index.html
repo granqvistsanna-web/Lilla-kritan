@@ -129,7 +129,7 @@ function kamera([z, cx, cy]) {
   const tx = Math.max(1920 - 1920 * z, Math.min(0, 960 - cx * z)), ty = Math.max(1080 - 1080 * z, Math.min(0, 540 - cy * z));
   KAM = [z, tx, ty];
   $('kamera').setAttribute('transform', `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${z.toFixed(4)})`);
-  $('brus').nextElementSibling.setAttribute('scale', (5 / z).toFixed(2));
+  $('brus').nextElementSibling.setAttribute('scale', (2.5 / z).toFixed(2));   // 2,5 px i bild (CLAUDE.md, Sanna 2026-11-21; var 5)
 }
 const skarm = ([x, y]) => [KAM[1] + x * KAM[0], KAM[2] + y * KAM[0]];
 
@@ -444,7 +444,8 @@ const S = {
   // "Ska vi säga tack?" … paus 4 s; lammet tittar på mössan, öronen reser sig
   '6a': tl => HALL({ kam: K_HALV, f: ANS('nyfiken', { titt: [12, -4] }), p: POS({ rikt: 1, upp: 0.4, oron: [-12 * del(0.6, 1.0, tl), -12 * del(0.6, 1.0, tl)] }), mossaFri: { pos: LUFT } }),
   // nicken precis på "Tack!" (repliken börjar vid 0)
-  '6b': tl => { const n = bump(0.0, 0.55, tl); return HALL({ kam: K_HALV, f: ANS('jatteglad'), p: POS({ rikt: 0.6, strack: -0.06 * n, bred: 0.04 * n, oron: [oronVipp(tl, 0.4) - 10, -oronVipp(tl, 0.4) - 10] }), mossaFri: { pos: LUFT } }); },
+  // nicken: på svenska på "Tack!", på engelska efter frågan "Do you like it?" (ORD.nick)
+  '6b': tl => { const k = ORD.nick, n = bump(k, k + 0.55, tl); return HALL({ kam: K_HALV, f: ANS('jatteglad'), p: POS({ rikt: 0.6, strack: -0.06 * n, bred: 0.04 * n, oron: [oronVipp(tl, k + 0.4) - 10, -oronVipp(tl, k + 0.4) - 10] }), mossaFri: { pos: LUFT } }); },
   // "Mössan på!": mössan glider i en båge till huvudet och sitter; öronen sticker ut under kanten
   // mössan landar på "på!" (repliken 0,7 s + 1,32 s in i den)
   '7': tl => { const u = del(0.2, 2.0, tl); return HALL({ kam: K_HALV, f: ANS('glad', { titt: [lerp(12, 0, u), lerp(-6, -10, u)] }), p: POS({ ...satt(tl, 2.0), rikt: 0.6 * (1 - u), oron: [oronVipp(tl, 2.0) + 8, -oronVipp(tl, 2.0) + 8] }),
@@ -584,13 +585,14 @@ function baVariant(f) {
   const m = f.match(/^ba-gullig\/ba-gullig-(\d)$/); if (!m) return f;
   const k = BA_N[m[1]] = (BA_N[m[1]] ?? -1) + 1; return k % 2 ? f + 'b' : f;
 }
+const ROSTMAPP = 'assets/ljud/roster/lammet-klar-pa-sig';   // + -en med ?en; skriven så att qa-scen.py hittar mappen
 function ljud() {
   const ut = []; BA_N = {};
   for (const r of RAD) {
-    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/lammet-klar-pa-sig${EN ? '-en' : ''}/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
+    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: ROSTMAPP + (EN ? '-en' : '') + `/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
     for (const [f0, o] of r.ljud || []) if (!/^(krita-ritar|skrrrrt)/.test(f0)) { const f = baVariant(f0);
       const bv = (f.match(/^ba-gullig\/ba-gullig-(\w+)$/) || [])[1];
-      ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: bv ? BA_VOL[bv] : /^ba/.test(f) ? 1.4 : /strumpa|prassel/.test(f) ? 1.2 : /^glimt/.test(f) ? 2.0 : 1.0 }); }   // glimt (för tindra-blippen, 022:s QA) är 5–10 dB svagare
+      ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: bv ? BA_VOL[bv] : /^ba-gullig-en\//.test(f) ? 0.58 : /^ba/.test(f) ? 1.4 : /strumpa|prassel/.test(f) ? 1.2 : /^glimt/.test(f) ? 2.0 : 1.0 }); }   // glimt (för tindra-blippen, 022:s QA) är 5–10 dB svagare
   }
   ut.push({ t: M0('01a') + 2.5, fil: E + 'krita-ritar/krita-ritar-1.m4a', vol: 1.1, langd: 7, loop: true, fade: 0.4 });     // kritan ritar lammet
   ut.push({ t: M0('5b'), fil: E + 'krita-ritar/krita-ritar-2.m4a', vol: 1.0, langd: 4, loop: true, fade: 0.3 });           // och mössan

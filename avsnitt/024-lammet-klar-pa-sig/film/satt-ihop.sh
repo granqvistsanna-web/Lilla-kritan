@@ -5,21 +5,36 @@
 # Ingen sång. Mixen som 020/021: effekter +6 dB; mastras i två pass till −14 LUFS / −1,5 dBTP, AAC 192k → film/avsnitt-024.mp4.
 set -e
 cd "$(dirname "$0")/.."
-UT=film/avsnitt-024.mp4
+# --en: engelska versionen (som 023): introt "Little Animal Stories!" med lammet (intro-en-lammet-ludde), hallen-en och sist
+# prenumerera-kortet på engelska (prenumerera-en; den svenska filmen har inget kort och är orörd) → film/avsnitt-024-en.mp4 (2026-12-05)
+X=""; IN0=intro; [ "$1" = --en ] && X=-en && IN0=intro-en-lammet-ludde && shift
+UT=${1:-film/avsnitt-024$X.mp4}   # annan utfil för förhandsvisningen
 I=../../produktion/youtube/bilderbok-intro
+PREN=../../produktion/youtube/prenumerera
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
-test -f $I/intro.mp4 && test -f $I/intro-effekter.wav || { echo "bilderboksintrot saknas i $I" >&2; exit 1; }
+test -f $I/$IN0.mp4 && test -f $I/$IN0-effekter.wav || { echo "bilderboksintrot saknas i $I" >&2; exit 1; }
 T=film/.tmp; mkdir -p $T
 V="-c:v libx264 -pix_fmt yuv420p -r 30 -an"
-ffmpeg -loglevel error -y -i $I/intro.mp4 -vf scale=1920:1080 $V $T/00.mp4
-ffmpeg -loglevel error -y -i scener/hallen/hallen.mp4 -vf scale=1920:1080 $V $T/01.mp4
-printf "file '00.mp4'\nfile '01.mp4'\n" > $T/bild.txt
+ffmpeg -loglevel error -y -i $I/$IN0.mp4 -vf scale=1920:1080:out_range=tv $V $T/00.mp4
+ffmpeg -loglevel error -y -i scener/hallen/hallen$X.mp4 -vf scale=1920:1080:out_range=tv $V $T/01.mp4
+if [ -n "$X" ]; then
+  ffmpeg -loglevel error -y -i $PREN/prenumerera$X.mp4 -vf scale=1920:1080:out_range=tv $V $T/02.mp4
+  printf "file '00.mp4'\nfile '01.mp4'\nfile '02.mp4'\n" > $T/bild.txt
+else
+  printf "file '00.mp4'\nfile '01.mp4'\n" > $T/bild.txt
+fi
 ffmpeg -loglevel error -y -f concat -safe 0 -i $T/bild.txt -c copy $T/bild.mp4
-IN=$(langd $T/00.mp4); TOT=$(langd $T/bild.mp4)
-MS=$(awk "BEGIN{printf \"%d\", $IN*1000}")
+IN=$(langd $T/00.mp4); SC=$(langd $T/01.mp4); TOT=$(langd $T/bild.mp4)
+MS=$(awk "BEGIN{printf \"%d\", $IN*1000}"); PS=$(awk "BEGIN{printf \"%d\", ($IN+$SC)*1000}")
+if [ -n "$X" ]; then
+ffmpeg -loglevel error -y -i $I/$IN0-effekter.wav -i scener/hallen/hallen$X-effekter.wav -i $PREN/prenumerera$X-effekter.wav -filter_complex \
+  "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,apad[i];[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,adelay=$MS|$MS[e];[2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,adelay=$PS|$PS[p];[i][e][p]amix=inputs=3:duration=longest:normalize=0,apad[m];[m]atrim=0:$TOT[a]" \
+  -map "[a]" -c:a pcm_s24le $T/mix.wav
+else
 ffmpeg -loglevel error -y -i $I/intro-effekter.wav -i scener/hallen/hallen-effekter.wav -filter_complex \
   "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,apad[i];[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,adelay=$MS|$MS[e];[i][e]amix=inputs=2:duration=longest:normalize=0,apad[m];[m]atrim=0:$TOT[a]" \
   -map "[a]" -c:a pcm_s24le $T/mix.wav
+fi
 # Mastring: −14 LUFS, true peak ≤ −1,5 dBTP. Loudnorm i två pass: mät först, sedan linjär normalisering med de mätta värdena.
 M=$(ffmpeg -hide_banner -i $T/mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | awk '/^\{/,/^\}/')
 v() { echo "$M" | sed -n "s/.*\"$1\" : \"\(.*\)\".*/\1/p"; }

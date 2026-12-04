@@ -45,19 +45,25 @@ export const L = n => ROST[n - 1][2] ?? r2(Math.max(0.9, 0.075 * ROST[n - 1][1].
 //   pa     var "på!" / "on!" börjar i 19, 20 och 24: plagget sitter exakt där
 //   dra    de två "dra" / "pull" före: plagget glider en bit på för varje
 //   stamp  de tre "stamp" / "stomp" i 26 (s in i repliken): ett stamp och ett steg-ljud på varje
+//   tack   pausen efter 11 i rad 6a: på svenska säger barnet tack ("Ska vi säga tack?"); på engelska säger Shanny "Thank you,
+//          crayon!" själv, så pausen är bara en kort reaktion före "Do you like it?"
+//   nick   när lammet nickar i rad 6b (s in i raden): på svenska på "Tack!", på engelska efter frågan "Do you like it?"
 // Svenska: silencedetect −35 dB på tagningen 2026-11-11, stampen tredjedelar av L(26) som förut (oförändrad film).
 // Engelska: whisper -ml 1 och ljudnivån i 20 ms-steg på Shannys filer (4/12): "pull" och "on" där p-smällen/vokalen börjar
 // ("and on" hänger ihop, "on" efter d-dippen); stampen på varje "stomp":s t-smäll (vokalen direkt efter), där foten landar.
 export const ORD = EN
-  ? { pa: { 19: 3.56, 20: 3.14, 24: 1.84 }, dra: { 19: [1.88, 2.34], 20: [1.62, 2.20], 24: [0.06, 0.64] }, stamp: [0.28, 0.78, 1.36] }
-  : { pa: { 19: 3.85, 20: 3.51, 24: 1.73 }, dra: { 19: [2.17, 2.96], 20: [1.88, 2.68], 24: [0.05, 0.88] }, stamp: [0, 1, 2].map(k => k * L(26) / 3) };
+  ? { pa: { 19: 3.56, 20: 3.14, 24: 1.84 }, dra: { 19: [1.88, 2.34], 20: [1.62, 2.20], 24: [0.06, 0.64] }, stamp: [0.28, 0.78, 1.36],
+      tack: 0.9, nick: L(12) + 0.2 }
+  : { pa: { 19: 3.85, 20: 3.51, 24: 1.73 }, dra: { 19: [2.17, 2.96], 20: [1.88, 2.68], 24: [0.05, 0.88] }, stamp: [0, 1, 2].map(k => k * L(26) / 3),
+      tack: 1.8, nick: 0 };
 export const PA = n => ORD.pa[n];
 export const DRA = n => ORD.dra[n];
 
 // Lammets ljud: ba-gullig, en känsla per nummer (format/bilderbok.md, assets/ljud/effekter/README.md): 1 hej, 2 förtjust, 3 fniss,
 // 4 mysig suck, 5 nyfiken, 6 trumpen, 7 frågande, 8 hej då. Varje känsla har två tagningar (N och Nb); scenen växlar mellan dem.
 const BAG = n => `ba-gullig/ba-gullig-${n}`;
-const BA = { glad: BAG(1), fortjust: BAG(2), trumpen: BAG(6), nyfiken: BAG(5), fragande: BAG(7), liten: BAG(4), hejda: BAG(8),
+// hej: på engelska lammets "Hi!" (ba-gullig-en/ba-gullig-1, 4/12) i stället för det svenska "meh-eh" (whisper hör "Yay!")
+const BA = { hej: EN ? 'ba-gullig-en/ba-gullig-1' : BAG(1), glad: BAG(1), fortjust: BAG(2), trumpen: BAG(6), nyfiken: BAG(5), fragande: BAG(7), liten: BAG(4), hejda: BAG(8),
   fniss: BAG(3), fnissLang: BAG(3), fnissKort: BAG(3) };
 
 // Malin efter handlingen (Sanna 2026-11-11: "malin needs some delay when actions are animated"): rörelsen börjar först,
@@ -72,7 +78,7 @@ export const RADER = [
   { id: '01c', d: 0.6 + L(3) + 0.5, plats: 'Papperet, helbild → zoom in', malin: [[3, 0.6]],
     bild: 'Det riktiga lammet fylls i inifrån. Sista 0,8 s: zoom in i teckningen', ljudtext: '–', ansikte: 'glad' },
 
-  { id: '1', d: 1.6 + L(4) + 1.4, plats: 'Hallen, helbild', malin: [[4, 1.6]], ljud: [['smasteg/smasteg-1', 0.2], [BA.glad, 1.9 + L(4)]],
+  { id: '1', d: 1.6 + L(4) + 1.4, plats: 'Hallen, helbild', malin: [[4, 1.6]], ljud: [['smasteg/smasteg-1', 0.2], [BA.hej, 1.9 + L(4)]],
     bild: 'Lammet trippar in från vänster (riggens gång), stannar och vinkar: armen bakom kroppen, snett ut förbi kanten', ljudtext: 'små steg, glatt `ba`', ansikte: 'glad' },
   { id: '2', d: 0.3 + L(5) + 1.6, plats: 'Hallen, halvbild', malin: [[5, 0.3]], ljud: [[BA.fortjust, 0.5 + L(5)]],
     bild: 'Lammet tittar mot dörren (till vänster i hallen, riktning vänster), öronen vippar', ljudtext: 'förtjust `ba`', ansikte: 'jätteglad' },
@@ -87,10 +93,10 @@ export const RADER = [
   { id: '5c', d: 0.5 + L(10) + 0.5,   // Sanna: "make tack scene a bit faster" (1,2 → 0,5 s efter repliken)
     plats: 'Hallen, halvbild', malin: [[10, 0.5]], ljud: [['glitter/glitter-1', 0.0]],
     bild: 'Den riktiga mössan fylls i inifrån och svävar framför lammet. Kritan flyger iväg', ljudtext: 'glitter', ansikte: 'förvånad' },
-  { id: '6a', d: 0.3 + L(11) + 1.8,   // pausen 4 → 2,5 s (1,8 + GLES 0,7)
+  { id: '6a', d: 0.3 + L(11) + ORD.tack,   // pausen 4 → 2,5 s (1,8 + GLES 0,7); på engelska kortare (ORD.tack)
     plats: 'Hallen, halvbild', malin: [[11, 0.3]], ljud: [[BA.nyfiken, 0.6 + L(11)]],
     bild: 'Lammet tittar på mössan, öronen reser sig. Paus 2,5 s: barnet säger tack', ljudtext: 'nyfiket `ba`, sedan tyst', ansikte: 'nyfiken' },
-  { id: '6b', d: L(12) + 1.0, plats: 'Samma', malin: [[12, 0.0]], ljud: [[BA.fortjust, L(12) + 0.3]],
+  { id: '6b', d: L(12) + 1.0, plats: 'Samma', malin: [[12, 0.0]], ljud: [[BA.fortjust, Math.max(ORD.nick, L(12)) + 0.3]],
     bild: 'Lammet nickar precis på *"Tack!"* (ägget trycks ihop och sträcks en gång)', ljudtext: 'förtjust `ba`', ansikte: 'jätteglad' },
   { id: '7', d: 0.7 + L(13) + 1.8, plats: 'Hallen, halvbild', malin: [[13, 0.7]], ljud: [['prassel-tyg/prassel-tyg-1', 0.2], [BA.glad, 1.0 + L(13)]],
     bild: 'Mössan glider ner uppifrån och stannar på huvudet. Öronen sticker ut under kanten', ljudtext: '`prassel-tyg`, fniss', ansikte: 'glad' },
@@ -126,6 +132,15 @@ export const RADER = [
 
 export const GLES = 0.7;   // 0,7 s extra luft på varje rad med en replik (receptet), utom ritintrots två fasta rader
 for (const r of RADER) if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLES;
+
+// Engelska (Sanna 4/12: "Shanny is overall a bit too fast. In between lines need pauses and time for reactions."): rösten saktas
+// aldrig ner (minnet malin-taltempo). I stället PAUS_EN efter varje rad med en replik och ett reaktionsslag SLAG_EN (s) efter frågor och
+// händelser, där lammets bää, nicken, mössan eller plagget hinner synas före nästa replik. Läggs sist i raden, så att allt inne i
+// raden (ljuden, ORD, rörelserna) står kvar på sina tider. Inte i ritintrot (01a–01c). Bara EN (som 023).
+export const PAUS_EN = 0.6;
+export const SLAG_EN = { '1': 0.5, '2': 0.6, '3': 0.6, '4': 0.8, '5c': 0.4, '6b': 0.6, '7': 0.4, '9': 0.4, '10': 0.4, '11': 0.6,
+  '12': 0.4, '13': 0.4, '14': 0.6, '16': 0.4, '17': 0.6, '18': 0.6, '19': 0.4 };
+if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);
 for (const r of RADER) r.d = r2(r.d);
 
 // Extra provbilder (inte i filmen): bygg.mjs tar dem till frames/ men de räknas inte i tiden.
