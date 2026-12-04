@@ -5167,7 +5167,7 @@
  },
  "020-en": {
   "name": "Grisen badar (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -5341,6 +5341,10 @@
    ]
   ],
   "manusAt": "2026-12-04 14:52",
-  "manusOk": 1796392942536
+  "manusOk": 1796392942536,
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/020-en-1204-1704.mp4",
+  "duration": 277.7,
+  "rendered": "2026-12-04 17:05 (förhandsvisning (--snabb), Little Animal Stories!-introt med grisen)",
+  "file": "avsnitt/020-grisen-badar/film/avsnitt-020-en.mp4"
  }
 }
