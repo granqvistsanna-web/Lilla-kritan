@@ -5,7 +5,12 @@
 //
 // Malins repliker, uppmätta (ffprobe, −3 dBFS; tagning 1a + de 15 tydligare 2026-11-25, grind 3 godkänd). Text ur ../rost.txt, längder ur ../rost-langder.txt.
 export const UPPSKATTAD = false;
-export const ROST = [
+// EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04.
+// Shanny är snabbare än Malin (Sanna 4/12): rösten saktas inte ner; PAUS efter varje replik (räknas in i längden, så att bild, ljud och
+// scenens LN() följer med) och SLAG, ett reaktionsslag i slutet av raden efter frågor och händelser (som 055, minnet malin-taltempo).
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+const PAUS = 0.6;
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST.map(([n, l, t]) => [n, l ? +(l + PAUS).toFixed(2) : 0, t]) : [
   ['01-kritan-ritar', 1.92, 'Kritan ritar …'],
   ['02-vad-blir-det', 1.97, 'Hm … vad blir det nu?'],
   ['03-en-nalle', 1.83, 'Oj! En nalle!'],
@@ -51,10 +56,14 @@ export const ROST = [
   ['43-hej-da-raven', 3.10, 'Hej då, räven! Hej då, nallen!'],
   ['44-vi-ses-snart', 3.68, 'Hej då! Vi ses snart!'],];
 export const L = n => ROST[n - 1][1];
+// Alla ordtider inne i replikerna (receptändring 3): klick = var lampan klickar i replik 14 ("lampan"/"out"), 21, 23 och 26 ("Klick"/"Click",
+// ordet står först). Engelska 2026-12-04: whisper -ml 1 och energi per 25 ms, klicket på K-et (som Malins: ca 0,08 s före vokalen).
+// Svenska 14 skrivs som förut i rad '6' (L(14) − 0,4), så att flyttalen och rader.json blir byte-lika.
+export const ORD = EN ? { klick: { 14: 1.50, 21: 0.08, 23: 0.13, 26: 0.08 } } : { klick: { 14: L(14) - 0.4, 21: 0.1, 23: 0.05, 26: 0.05 } };
 
 // Rävens röst (grind 4, Sanna 2026-11-25 "Pick the first takes"): rav-gullig-N, N = 1 hej, 2 förtjust, 3 kort fniss, 4 mysig suck,
 // 5 nyfiken, 6 trumpen, 7 pratar, 8 hej då. Långt fniss: rav-fniss-1 och -3. Aldrig samma rävljud två bilder i rad.
-const RAV = (n, o) => ['rav-gullig/rav-gullig-' + n, o];
+const RAV = (n, o) => [(EN && (n === 1 || n === 8) ? 'rav-gullig-en/rav-gullig-' : 'rav-gullig/rav-gullig-') + n, o];   // engelska: "Hi!"/"Bye-bye!" ur rav-gullig-en
 const FNISS = (n, o) => ['rav-fniss/rav-fniss-' + n, o];
 const KLICK = o => ['lampa-klick/lampa-klick-1', o];
 const SVAR = 1.6;       // rävens svar i pausen mellan Malins fråga och reaktion (snabbare: 2,0 → 1,6)
@@ -90,7 +99,7 @@ export const RADER = [
     bild: 'Räven lutar sig mot nallen och sluter ögonen, myser. Täcket ligger över magen', ljudtext: 'prassel, rav-gullig-4 (mysig suck)', ansikte: 'kawaii, blundar' },
 
   // --- Mörkt ---
-  { id: '6', d: 0.3 + L(14) + 0.3, plats: 'Närbild rumslampan', malin: [[14, 0.3]], ljud: [KLICK(0.3 + L(14) - 0.4)],
+  { id: '6', d: 0.3 + L(14) + 0.3, plats: 'Närbild rumslampan', malin: [[14, 0.3]], ljud: [KLICK(EN ? 0.3 + ORD.klick[14] : 0.3 + L(14) - 0.4)],
     bild: 'Rumslampan på nattduksbordet: skenet släcks på *lampan* (0,4 s), rummet blir kvällsblått', ljudtext: 'lampa-klick', ansikte: '–' },
   { id: '7', d: 0.6 + L(15) + 0.5, plats: 'Närbild ansiktet, mörkt', malin: [[15, 0.6]], ljud: [RAV(5, 0.2)],
     bild: '**Reaktion:** stora ögon (förvånad, 0,3 s stilla), sedan lite rädd: öronen bakåt, svansen tätt intill, ögonen åt sidorna. Varmt kvällsblått, aldrig svart', ljudtext: 'rav-gullig-5', ansikte: 'förvånad → lite rädd' },
@@ -101,13 +110,13 @@ export const RADER = [
   { id: '9a', d: 0.3 + L(19) + 0.8, plats: 'Detalj golvet vid huvudgaveln', malin: [[19, 0.3]], ljud: [['krita-ritar/krita-ritar-2', 0.3]],
     bild: 'Kritan flyger in och ritar en liten lampa på golvet (skärmens rundel, foten, sladden)', ljudtext: 'kritan ritar', ansikte: '–' },
   { id: '9b', d: 3.0, plats: 'Samma', bild: 'Gisspaus 3 s: konturen klar, kritan svävar och svajar (knackar aldrig)', ljudtext: 'tyst', ansikte: '–' },
-  { id: '10', d: 0.2 + L(20) + 0.2 + L(21) + 0.3, plats: 'Detalj den lilla lampan', malin: [[20, 0.2], [21, 0.4 + L(20)]], ljud: [['glitter/glitter-2', 0.0], KLICK(0.4 + L(20) + 0.1)],
+  { id: '10', d: 0.2 + L(20) + 0.2 + L(21) + 0.3, plats: 'Detalj den lilla lampan', malin: [[20, 0.2], [21, 0.4 + L(20)]], ljud: [['glitter/glitter-2', 0.0], KLICK(0.4 + L(20) + ORD.klick[21])],
     bild: 'Den lilla lampan fylls i, tänds på *Klick*: en pytteliten prick av ljus', ljudtext: 'glitter, klick', ansikte: '–' },
   { id: '10r', d: R, plats: 'Närbild ansiktet', ljud: [RAV(5, 0.1)],
     bild: '**Reaktion:** räven tittar ner på den lilla lampan, tänker, ett öra vickar', ljudtext: 'rav-gullig-5', ansikte: 'tänker' },
   { id: '11', d: 0.3 + L(22) + 1.6, plats: 'Sovrummet, helbild', malin: [[22, 0.3]], ljud: [['krita-ritar/krita-ritar-3', 0.2], ['glitter/glitter-3', 0.3 + L(22) + 1.0]],
     bild: 'Kritan ritar en jättestor lampa på samma ställe, högre än fönstret, och den fylls i', ljudtext: 'kritan ritar, glitter', ansikte: 'nyfiken, tittar upp' },
-  { id: '12', d: 0.2 + L(23) + 0.3, plats: 'Sovrummet, helbild', malin: [[23, 0.2]], ljud: [KLICK(0.25)],
+  { id: '12', d: 0.2 + L(23) + 0.3, plats: 'Sovrummet, helbild', malin: [[23, 0.2]], ljud: [KLICK(0.2 + ORD.klick[23])],
     bild: 'Klick: hela rummet blir alldeles ljust', ljudtext: 'klick', ansikte: 'kniper ihop ögonen' },
   { id: '12r', d: 1.4, plats: 'Närbild ansiktet', ljud: [FNISS(1, 0.0)],
     bild: '**Reaktion:** räven kniper ihop ögonen (bågögon) och fnissar, öronen bakåt, svansen viftar', ljudtext: 'rav-fniss-1', ansikte: 'fnissig' },
@@ -115,7 +124,7 @@ export const RADER = [
     bild: 'Kritan suddar den stora lampan (linjen baklänges), det blir mörkt igen. Den lilla lampan glider till fotänden', ljudtext: 'kritan baklänges, glimt', ansikte: 'nyfiken' },
   { id: '14', d: 0.3 + L(25) + 1.2, plats: 'Halvbild', malin: [[25, 0.3]], ljud: [['krita-ritar/krita-ritar-2', 0.3], ['glitter/glitter-1', 0.3 + L(25) + 0.6]],
     bild: 'Kritan ritar en lagom lampa, lika hög som huvudgaveln, och den fylls i', ljudtext: 'kritan ritar, glitter', ansikte: 'nyfiken' },
-  { id: '15', d: 0.2 + L(26) + 0.3 + L(27) + SVAR + L(28) + 0.5, plats: 'Halvbild', malin: [[26, 0.2], [27, 0.5 + L(26)], [28, 0.5 + L(26) + L(27) + SVAR]], ljud: [KLICK(0.25), ['tindra/tindra-3', 0.6], RAV(4, 0.7 + L(26) + L(27))],
+  { id: '15', d: 0.2 + L(26) + 0.3 + L(27) + SVAR + L(28) + 0.5, plats: 'Halvbild', malin: [[26, 0.2], [27, 0.5 + L(26)], [28, 0.5 + L(26) + L(27) + SVAR]], ljud: [KLICK(0.2 + ORD.klick[26]), ['tindra/tindra-3', 0.6], RAV(4, 0.7 + L(26) + L(27))],
     bild: 'Klick: ett mjukt varmt sken över sängen och räven, resten av rummet kvällsblått. *Varsågod*', ljudtext: 'klick, tindra, rav-gullig-4 (lättad suck)', ansikte: 'lättad → kawaii' },
   { id: '15r', d: R, plats: 'Närbild ansiktet', bild: '**Reaktion:** lättad, kawaii-ögon i lampans sken, öronen reser sig', ljudtext: 'tyst', ansikte: 'kawaii' },
   { id: '16', d: 0.2 + L(29) + 2.5 + L(30) + 0.6, plats: 'Halvbild', malin: [[29, 0.2], [30, 0.2 + L(29) + 2.5]], ljud: [RAV(2, 0.3 + L(29) + 2.5 + L(30))],
@@ -161,3 +170,7 @@ export const RADER = [
 // slutet (25–27) lugnare 0,9 s. Pauserna för barnet (9b 3 s, 16 2,5 s, 21 5,5 s) står i raderna.
 export const GLES = 0.4, GLES_SLUT = 0.9;
 for (const r of RADER) if (r.malin && !['01a', '01b'].includes(r.id)) r.d += ['25', '25b', '26', '27'].includes(r.id) ? GLES_SLUT : GLES;
+// Engelska reaktionsslag (s) efter frågor och händelser: rävens svar, öronen, leendet eller ljuset hinner synas före nästa replik.
+const SLAG = { '1': 0.6, '1b': 0.4, '2': 0.4, '3b': 0.5, '4': 0.5, '5': 0.6, '6': 0.6, '7': 0.8, '8': 0.6, '10': 0.6, '12': 0.4, '13': 0.4,
+  '15': 0.6, '16': 0.6, '17': 0.6, '18': 0.5, '19': 0.6, '19b': 0.4, '20': 0.8, '22': 0.6, '23': 0.4, '24': 0.4, '25b': 0.6, '26': 0.6 };
+if (EN) for (const r of RADER) r.d = +(r.d + (SLAG[r.id] || 0)).toFixed(3);

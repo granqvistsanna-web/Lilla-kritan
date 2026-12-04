@@ -9,14 +9,16 @@ import { existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, extname } from 'node:path';
 import { homedir, tmpdir } from 'node:os';
-import { RADER, ROST, UPPSKATTAD } from './rader.mjs';
+import { RADER, ROST, UPPSKATTAD, EN } from './rader.mjs';
 const { chromium } = await import(join(homedir(), '.claude/skills/launch-video/scripts/node_modules/playwright/index.mjs'));
 
 const HÄR = new URL('./', import.meta.url).pathname, ROT = new URL('../../../', import.meta.url).pathname;
 const EFF = ROT + 'assets/ljud/effekter/', RÖST = ROT + 'assets/ljud/roster/raven-gar-och-lagger-sig/';
 // scenens tider (grind 6): scener/sovrummet/rader.json
 await mkdir(HÄR + '../scener/sovrummet', { recursive: true });
-await writeFile(HÄR + '../scener/sovrummet/rader.json', JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST }));
+// EN=1 node …/bygg.mjs: bara rader-en.json (engelska versionen), inga stillbilder eller tabeller (2026-12-04, som 055).
+await writeFile(HÄR + `../scener/sovrummet/rader${EN ? '-en' : ''}.json`, JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST }));
+if (EN) process.exit(0);
 let t = 0; for (const r of RADER) { r.t = t; t += r.d; }
 const LANGD = t, tid = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
 

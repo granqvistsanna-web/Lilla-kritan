@@ -22,7 +22,7 @@
 22-ritar-igen  [cheerful] Let's try a new lamp!
 23-for-stor  [laughs] Click… whoa, too big! So bright!
 24-bort-med-den  [playful] Erase, erase… bye-bye, big lamp!
-25-en-gang-till  [curious] One more lamp…
+25-en-gang-till  [curious] One more lamp.
 26-lagom  [happy] Click… just right!
 27-varsagod  [warm] Here you go, little fox.
 28-sa-fint  [happy] Ooh, what a pretty glow!

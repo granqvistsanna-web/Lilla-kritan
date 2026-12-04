@@ -1,0 +1,44 @@
+01-kritan-ritar  Kritan ritar …
+02-vad-blir-det  Hm … vad blir det nu?
+03-en-nalle  Oj! En nalle!
+04-hej-raven  Hej, räven! Hej, hej!
+05-borstat-tanderna  Har du borstat tänderna?
+06-ja-vad-bra  Ja, vad bra!
+07-det-ar-kvall  Det är kväll nu. Snart ska räven sova.
+08-dar-ar-nallen  Och där är nallen!
+09-ska-nallen-sova  Ska nallen också sova?
+10-ja-sa-klart  Ja, så klart!
+11-upp-i-sangen  Hopp! Upp i sängen!
+12-kramar-nallen  Mmm … ja, krama nallen! Så mysigt.
+13-vad-mjuk  Åh, vad mjuk nallen är!
+14-slacker-lampan  Nu släcker vi lampan.
+15-sa-morkt  Oj! Så mörkt! Räven ser ingenting.
+16-tycker-inte-om  Räven tycker inte om när det är så mörkt.
+17-det-forstar-jag  Nej, det förstår jag.
+18-vad-gor-vi-nu  Hm … räven vill ha lite ljus.
+19-kritan-ritar-nagot  Titta! Kritan ritar något.
+20-en-lampa  En lampa!
+21-for-liten  Klick … oj, lampan är för liten!
+22-ritar-igen  Kritan ritar en ny lampa.
+23-for-stor  Klick … oj, lampan är för stor! Så ljust!
+24-bort-med-den  Kritan suddar bort den stora lampan.
+25-en-gang-till  Kritan ritar en lampa till …
+26-lagom  Klick … nu är lampan lagom!
+27-varsagod  Varsågod, räven.
+28-sa-fint  Oj, vad fint lampan lyser!
+29-ska-vi-saga-tack  Ska vi säga tack?
+30-tack  Tack!
+31-titta-pa-vaggen  Oj! Titta, en skugga på väggen!
+32-stor-rav  En stor räv på väggen!
+33-liten-rav  Och en liten räv på väggen!
+34-tycker-du  Jaså, tycker du att skuggan är rolig? Mm, jag också.
+35-var-ar-nallen  Oj, var är nallen? Räven vet inte var nallen tog vägen.
+36-ser-du-nallen  Kan du hjälpa räven? Ser du nallen?
+37-ja-dar-under-sangen  Ja, där! Ja, under sängen!
+38-dar-ar-nallen-igen  Där är nallen!
+39-lilla-lampan  Och den lilla lampan … den får nallen!
+40-lysa-hela-natten  Lampan får lysa hela natten.
+41-ar-du-somnig  Är du sömnig nu?
+42-det-horde-jag  Ja, räven gäspar! Det hörde jag!
+43-hej-da-raven  Hej då, räven! Hej då, nallen!
+44-vi-ses-snart  Hej då! Vi ses snart!
