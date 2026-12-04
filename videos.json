@@ -4994,7 +4994,7 @@
  },
  "023-en": {
   "name": "Björnen tvättar händerna (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -5163,7 +5163,11 @@
    ]
   ],
   "manusAt": "2026-12-04 14:52",
-  "manusOk": 1796392942536
+  "manusOk": 1796392942536,
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/023-en-1204-1710.mp4",
+  "duration": 225.9,
+  "rendered": "2026-12-04 17:10 (Engelska, --snabb: Shannys repliker, 0,6 s paus + reaktionsslag, intro Little Animal Stories! (björnen), prenumerera-en)",
+  "file": "avsnitt/023-bjornen-tvattar-handerna/film/avsnitt-023-en.mp4"
  },
  "020-en": {
   "name": "Grisen badar (engelska)",
