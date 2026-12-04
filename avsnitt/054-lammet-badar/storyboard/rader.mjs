@@ -11,7 +11,10 @@ export const EN = process.env.EN === '1';
 const HAR = new URL('./', import.meta.url).pathname, ROSTER = new URL(`../../../assets/ljud/roster/lammet-badar${EN ? '-en' : ''}/`, import.meta.url).pathname;
 const rader = readFileSync(HAR + (EN ? '../en/rost.txt' : '../rost.txt'), 'utf8').trim().split('\n').map(l => l.match(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/).slice(1));
 const langd = namn => +(+execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', ROSTER + namn + '.m4a'])).toFixed(2);
-export const ROST = rader.map(([namn, text]) => [namn, text, langd(namn)]);   // [namn, text, längd]
+// Engelska: Shanny var för snabb (Sanna 4/12). Rösten saktas inte ner; i stället PAUS efter varje replik (räknas in i längden, så att bild,
+// ljud och scenens LN() följer med) och SLAG, ett reaktionsslag i slutet av raden efter frågor och händelser (som 055, minnet malin-taltempo).
+const PAUS = EN ? 0.6 : 0;
+export const ROST = rader.map(([namn, text]) => [namn, text, +(langd(namn) + PAUS).toFixed(2)]);   // [namn, text, längd]
 const NR = Object.fromEntries(ROST.map((r, i) => [+r[0].slice(0, 2), i]));
 export const R = n => ROST[NR[n]];   // repliken med nummer n
 export const L = n => R(n)[2];
@@ -159,3 +162,8 @@ export const RADER = [
 // Receptets luft: 0,7 s extra på varje rad med en replik (inte under ritintrots kontur och gisspaus).
 export const GLES = 0.15;
 for (const r of RADER) if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLES;
+// Engelska reaktionsslag (s) efter frågor och händelser: lammets svar, öronen, skuttet, plasket eller leendet hinner synas före nästa replik.
+const SLAG = { '1': 0.4, '1b': 0.5, '2': 0.6, '3': 0.8, '4': 0.5, '5': 0.6, '6b': 0.8, '7': 0.4, 'b3': 0.6, 'b4': 0.5, '8': 0.6, '9': 0.6,
+  '10': 0.6, '11': 0.8, '13': 0.6, '15': 0.4, '16': 0.4, '18': 0.4, '19': 0.4, '20': 0.6, '21': 0.5, '22': 0.6, '23a': 0.6, '23b': 0.8,
+  '24': 0.6, '26c': 0.4, '26d': 0.5, '27': 0.4 };
+if (EN) for (const r of RADER) r.d = +(r.d + (SLAG[r.id] || 0)).toFixed(3);

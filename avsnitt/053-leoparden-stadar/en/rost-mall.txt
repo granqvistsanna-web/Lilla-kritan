@@ -1,0 +1,46 @@
+01-kritan-ritar  Kritan ritar …
+02-vad-blir-det  Hm … vad ritar kritan?
+03-en-trekant  Oj! En trekant!
+04-hej-leoparden  Hej, leoparden! Hej, hej!
+05-lekt-med-klossarna  Har du lekt med klossarna?
+06-ja-vad-kul  Ja, vad kul!
+07-oj-klossar-overallt  Oj, oj, oj! Klossar överallt!
+08-en-cirkel  En cirkel …
+09-en-fyrkant  en fyrkant …
+10-och-en-trekant  och en trekant!
+11-ska-vi-stada  Ska vi städa undan klossarna?
+12-ja-bra-ide  Ja, bra idé!
+13-oj-da  Oj då! Cirkeln trillade ner.
+14-korgen-ar-full  Korgen är full.
+15-far-inte-plats  Klossarna får inte plats i korgen.
+16-inte-sa-latt  Nej, fyrkanten trillade också ner.
+17-vad-gor-vi-nu  Hm … var ska klossarna vara?
+18-kritan-ritar-nagot  Titta! Kritan ritar något till klossarna.
+19-en-lada  En låda! Med tre hål.
+20-varsagod  Varsågod, leoparden. Lådan är till klossarna.
+21-tycker-du-om-ladan  Tycker du om lådan?
+22-den-ar-sa-fin  Ja, den är så fin!
+23-ska-vi-saga-tack  Ska vi säga tack?
+24-tack-kritan  Tack, kritan!
+25-vad-ska-du-gora  Vad ska du göra med trekanten?
+26-oj-en-hatt  Oj! Trekanten blev en hatt!
+27-en-spetsig-hatt  En spetsig hatt!
+28-hoppsan  Hoppsan! Hatten ramlade av.
+29-forst-cirkeln  Nu städar vi. Först cirkeln.
+30-inte-dar  Hm … cirkeln passar inte där.
+31-ner-i-halet-1  Cirkeln ner i det runda hålet … plopp!
+32-dar-passade-den  Ja, cirkeln passade!
+33-och-fyrkanten  Nu tar du fyrkanten.
+34-ner-i-halet-2  Fyrkanten ner i det fyrkantiga hålet … plopp!
+35-var-ar-trekanten  Och nu trekanten … Oj! Var är trekanten?
+36-vet-inte-var  Leoparden vet inte var.
+37-kan-du-hjalpa  Kan du hjälpa leoparden? Kan du se var trekanten är?
+38-ja-dar  Ja, där! Bakom kaktusen!
+39-ner-i-halet-3  Trekanten ner i det trekantiga hålet … plopp!
+40-nu-ar-det-statat  Nu är det städat!
+41-alla-i-ladan  Cirkeln, fyrkanten och trekanten. Alla i lådan.
+42-det-skramlar  Hör du? Det skramlar!
+43-kul-att-stada  Var det kul att städa?
+44-tyckte-jag-ocksa  Ja, det tyckte jag också!
+45-hej-da-leoparden  Hej då, leoparden! Hej då, klossarna!
+46-vi-ses-snart  Hej då! Vi ses snart!

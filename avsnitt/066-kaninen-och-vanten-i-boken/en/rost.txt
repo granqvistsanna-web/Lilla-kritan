@@ -1,0 +1,72 @@
+01-titta-en-bok  [warm] Look! A book.
+02-ska-vi-se  [curious] What's inside? Let's see!
+03-boken-oppnar  [warm] The book is opening.
+04-vinter-i-boken  [warm] It's winter in the book. The snow is soft and white.
+05-hej-kaninen  [happy] Here comes the bunny. Hello, little bunny!
+06-vad-vill-du  [curious] What would you like to do in the snow today?
+07-vill-aka-pulka  [warm] Oh, you want to go sledding!
+08-ingen-pulka  [curious] Uh-oh. There's no sled.
+09-dar-kommer-kritan  [warm] Look, here comes the crayon.
+10-hm  [curious] Hmm. What's it going to be?
+11-en-pulka  [happy] A sled! A red sled!
+12-varsagod-pulkan  [warm] Here you go, little bunny.
+13-tack-pulkan  [happy] Thank you, crayon!
+14-sitter-du-bra  [curious] All comfy?
+15-nerfor-backen  [warm] Now let's go down the hill.
+16-klara-fardiga-ak  [playful] Ready, set… go! Wheee!
+17-heja-kaninen  [cheerful] Go, bunny, go!
+18-vanten-flyger  [surprised] Whoops! There goes a mitten!
+19-var-tog-vanten-vagen  [curious] Where did the mitten go, little bunny?
+20-den-ar-borta  [warm] Oh no. It's gone.
+21-kanns-det-kallt  [curious] Is your paw chilly?
+22-hjalps-at  [warm] Let's find the mitten together.
+23-vem-piper  [curious] Who's that chirping?
+24-en-gul-fagel  [warm] A yellow bird! It's sitting in the tree.
+25-hej-fageln  [happy] Hi, little bird!
+26-ser-du-vanten  [curious] Do you see the pink mitten?
+27-uppe-pa-grenen  [warm] There! Up on the branch.
+28-en-liten-kvist  [warm] The mitten got stuck on a little twig.
+29-tassen-stracks  [playful] Stretch up high!
+30-nar-du  [curious] Can you reach?
+31-nastan  [warm] Almost. Not quite.
+32-vad-gor-vi  [curious] Hmm… what can we do now?
+33-kritan-har-en-ide  [warm] The crayon has an idea!
+34-kritan-ritar-pallen  [curious] Look, the crayon is drawing something.
+35-en-pall  [happy] A step stool!
+36-varsagod-pallen  [warm] Here you go, little bunny.
+37-tack-for-pallen  [happy] Thank you, crayon!
+38-ett-steg  [warm] One step.
+39-tva-steg  [warm] Two steps.
+40-nu-nar-du  [happy] Now you can reach it!
+41-forsiktigt  [warm] Careful now, little bunny.
+42-lite-sno  [surprised] Uh-oh. Here comes some snow!
+43-rakt-pa-nosen  [chuckles] Right on the nose!
+44-skakar-av-snon  [playful] Shake, shake, shake! No more snow.
+45-nu-har-du-vanten  [happy] You got the mitten!
+46-vanten-pa-igen  [warm] There we go. Mitten back on. Good job, little bunny!
+47-en-vante-tva-vantar  [warm] One mitten. Two mittens.
+49-dags-for-paus  [curious] What's that, little bunny? Time for a little break?
+50-en-fikapaus  [happy] Yes! Snack time in the snow.
+52-kritan-ritar-igen  [curious] Oh, look! The crayon is drawing again.
+53-vad-blir-det  [curious] Hmm… what's it going to be this time?
+54-en-mugg  [happy] A mug!
+55-lite-anga  [warm] A little steam is coming out.
+56-varm-choklad  [happy] It's full of hot chocolate!
+57-varsagod-chokladen  [warm] Here you go, little bunny.
+58-tack-chokladen  [happy] Thank you, crayon!
+59-muggen-mellan-tassarna  [warm] Two paws around the mug.
+60-blaser-lite  [playful] First, blow, blow.
+61-en-liten-klunk  [warm] Then a little sip.
+62-gott-med-choklad  [happy] Mmm, yummy hot chocolate!
+64-fageln-piper-igen  [curious] Listen! The bird is chirping again.
+66-fagelmat  [curious] Look! The crayon is drawing some birdseed.
+67-fikapaus-med-sallskap-igen  [warm] Snack time with a friend.
+68-mysig-vinterdag  [happy] Oh, what a cozy winter day!
+69-aka-hem-med-pulkan  [curious] What did you say, little bunny? Time to ride home on your sled?
+70-ja-gor-det  [warm] Okay! Off you go!
+71-da-sager-vi-hej-da  [warm] Let's say goodbye.
+72-hej-da-fageln  [happy] Bye, little bird!
+73-hej-da-tradet  [warm] Bye-bye, tree!
+74-hej-da-kritan  [warm] Bye, crayon. Thanks for your help!
+75-hej-da-pulkan  [playful] Bye, little sled!
+76-hej-da-kaninen  [warm] And bye-bye, little bunny! See you soon!

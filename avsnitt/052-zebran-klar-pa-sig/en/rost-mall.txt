@@ -1,0 +1,53 @@
+01-kritan-ritar  Kritan ritar …
+02-vad-blir-det  Hm … vad blir det nu?
+03-rod-halsduk  Oj! En röd halsduk!
+04-hej-zebran-hej  Hej, zebran! Hej, hej!
+05-sovit-gott  Har du sovit gott?
+06-vad-bra  Mm, vad bra!
+07-titta-snoar  Titta! Det snöar!
+08-vad-fint  Åh, vad fin snö!
+09-ga-ut-snon-leka  Vill du gå ut i snön och leka? Ja, vad kul!
+10-kla-pa-kroken-strumporna  Då ska vi klä på oss. Kläderna hänger på kroken. Ja, vad ska vi ta på först? Ja, strumporna, bra idé! Först strumporna.
+11-bla-strumpan-pa  Den blå strumpan … på foten!
+12-var-andra-strumpan  Oj! Var är den andra strumpan?
+13-under-pallen  Är strumpan under pallen?
+14-nej  Nej!
+15-i-korgen  Är strumpan i korgen?
+16-nej  Nej!
+17-lite-ledsen  Åh. Zebran blir lite ledsen.
+18-jag-forstar-letar  Mm. Jag förstår. Vi letar tillsammans.
+19-vad-gor  Hm … vad ska zebran ha på huvudet?
+20-titta-kritan-ritar  Titta! Kritan ritar något till zebran.
+21-en-mossa  En mössa!
+22-for-liten  Oj! Mössan är för liten!
+23-en-gang-till  Kritan ritar en gång till …
+24-for-stor  Oj, oj! Mössan är för stor!
+25-ar-du-dar-inne  Hallå? Är du där inne?
+26-en-gang-till  Kritan ritar en gång till …
+27-lagom-varsagod  Mössan är lagom! Varsågod, zebran.
+28-tack-kritan  Tack, kritan!
+29-tack  Tack!
+30-gula-mossan-pa  Den gula mössan … på huvudet!
+31-tycker-du-om  Jaså, du tycker om mössan!
+32-dar-ar-halsduken  Och där är halsduken!
+33-roda-halsduken-pa  Den röda halsduken … runt halsen!
+34-varm-och-mjuk  Mmm … halsduken är varm och mjuk.
+35-jag-ocksa  Mm, du tycker om halsduken.
+36-strumpan-da  Men strumpan då? Zebran vet inte var.
+37-hjalpa-zebran-se  Kan du hjälpa zebran? Ser du den blå strumpan?
+38-i-stoveln  Ja, där! I stöveln!
+39-bla-strumpan-pa  Den blå strumpan … på foten!
+40-vad-skont  Ja, vad skönt!
+41-rod-gul-bla  Röd, gul … och blå!
+42-sa-fin  Oj, så fin du är!
+43-ar-du-fardig  Har du alla kläderna på dig nu?
+44-ga-ut-i-snon  Nu kan zebran gå ut i snön!
+45-hej-da-zebran  Hej då, zebran! Hej då, mössan!
+46-roligt-i-snon  Ha det så roligt i snön!
+47-hej-da-ses-snart  Hej då! Vi ses snart!
+48-dar-ar-jackan  Och där är jackan!
+49-grona-jackan-pa  Den gröna jackan … på!
+50-pa-fotterna  Vad ska zebran ha på fötterna?
+51-ja-stovlarna  Ja, stövlarna! Såklart!
+52-gula-stovlarna-pa  De gula stövlarna … på fötterna!
+53-alla-kladerna  Strumpor, mössa, halsduk, jacka … och stövlar!

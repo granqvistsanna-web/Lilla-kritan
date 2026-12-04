@@ -1,0 +1,55 @@
+01-titta-en-bok  [warm] Look! A book.
+02-vinter-i-boken  [happy] Oh! It's winter in the book!
+03-var-ar-snon  [shivers] Brrrr… so cold! [curious] Where's the snow?
+04-kritan-ritar  [warm] Here comes the crayon.
+05-vad-blir-det  [curious] Hmm… what's it going to be?
+06-en-snoflinga  [happy] A snowflake!
+07-det-snoar  [warm] Look, it's snowing.
+08-vit-och-kall  [warm] Snow! So white and cold.
+09-hej-kaninen  [happy] Hello, little bunny!
+10-tycker-om-snon  [curious] Do you like the snow, little bunny?
+11-leka-i-snon  [happy] Yay! Let's play in the snow!
+12-snon-knarrar  [playful] Crunch, crunch. Snowy footsteps!
+13-landar-pa-oronen  [warm] Oh! Snowflakes on your ears!
+14-fryser-du  [curious] Are your ears chilly?
+15-vad-gor-vi-nu  [curious] Hmm… what can we do?
+16-kritan-ritar-nagot  [warm] Look. The crayon is drawing something.
+17-ett-pannband-varsagod  [happy] A warm headband! Here you go, little bunny.
+18-tack-kritan  [happy] Thank you, crayon!
+19-tar-pa-pannbandet  [warm] On goes the headband.
+20-bara-ett-ora  [playful] Pop! Uh-oh, just one ear.
+21-dar-kom-det  [laughs] Pop! There it is!
+22-skont-med-pannbandet  [curious] Does the headband feel nice?
+23-oronen-varma  [happy sigh] Mmm… warm ears again!
+24-gora-snogubbe  [curious] Want to build a snowman?
+25-ja-en-stor  [happy] Yes, a big one!
+26-rulla-snoboll  [playful] Roll, roll… snowball!
+27-stor-mellan-liten  [warm] A big one, a middle one, and a little one.
+28-en-tva-tre  [warm] One, two, three snowballs!
+30-vem-piper  [curious] Who's that chirping?
+31-det-ar-faglarna  [happy] It's the birds! They're up in the tree.
+32-en-rod-fagel  [warm] A red bird.
+33-en-bla-fagel  [warm] A blue bird.
+34-och-en-gul  [warm] And a yellow bird.
+35-faglarna-sager-hej  [happy] The birds say hi, little bunny!
+36-vad-ska-det-bli  [curious] Three snowballs… what can we make with them?
+37-ja-en-snogubbe  [happy] Yes, a snowman!
+37b-inget-ansikte  [curious] Uh-oh. The snowman has no face.
+37c-tva-ogon  [warm] Two eyes.
+37d-en-morot  [playful] And a carrot nose!
+37e-tva-armar  [warm] Two stick arms.
+37f-rod-halsduk  [warm] And a red scarf, so the snowman stays warm.
+37g-vad-fin  [happy] What a lovely snowman!
+44-dar-ar-tva-stenar  [happy] Look! Two little stones!
+45-dar-ar-tva-pinnar  [happy] And there are two sticks!
+46-ingen-nasa  [curious] Hmm… the snowman has no nose.
+47-en-morot  [happy] A carrot!
+48-snogubben-blinkar  [surprised] Whoa! The snowman winked!
+49-vilken-kul-vinterdag  [happy] Oh, what a fun winter day!
+50-ska-du-ga-in  [curious] What's that, little bunny? Time to go in and warm up?
+51-ja-vad-skont  [warm] Yes, nice and cozy!
+52-da-sager-vi-hej-da  [warm] Let's say goodbye.
+53-hej-da-snoflingan-2  [cheerful] Bye-bye, snowflake!
+54-hej-da-faglarna-2  [happy] Bye, birds!
+55-hej-da-snogubben-2  [playful] Bye, snowman!
+56-hej-da-kaninen-vi-ses  [warm] And bye-bye, little bunny! See you soon!

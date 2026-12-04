@@ -1,0 +1,61 @@
+01-titta-en-bok  [warm] Look! A book.
+02-sommar-i-boken  [happy] Oh! It's summer in the book!
+03-var-ar-solen  [curious] The sky is blue. Where's the sun?
+04-kritan-ritar  [warm] Here comes the crayon.
+05-vad-blir-det  [curious] Hmm… what's it going to be?
+06-oj-en-sol  [happy] Yay! The sun!
+07-hej-grodan  [happy] Hello, little frog!
+08-hur-ar-det  [warm] How are you, little frog?
+09-tycker-om-sommaren  [happy] Oh, you love summertime!
+65-grodan-solar-sig  [happy] Ahh, sunshine!
+66-sa-skont  [happy sigh] So warm and cozy.
+67-oj-da-svettas  [warm] Uh-oh. So sweaty!
+68-lite-for-varmt  [curious] Is it too hot in the sun?
+69-hmm-svalkande  [curious] Hmm. Something cool would be nice.
+14-kritan-ritar-nagot  [warm] Look. The crayon is drawing something.
+15-en-glass-varsagod  [happy] An ice cream cone! Here you go, little frog.
+16-tack-kritan  [happy] Thank you, crayon!
+17-smakar-mums  [warm] A little taste. Yum!
+18-kall-och-god  [curious] Is it nice and cold?
+19-kall-glass  [happy sigh] Mmm. Cold ice cream on a hot day!
+20-glass-pa-nasan  [surprised] Whoa! Ice cream on your nose!
+21-hoppsan  [laughs] Ha-ha! Oopsie!
+22-glassen-slut  [warm] All gone! Phew, it's still so hot.
+23-svalka-dig  [cheerful] Want to cool off in the pond?
+24-bra-ide  [happy] Yes! Good idea!
+25-hopp-plask  [playful] Hop… splash!
+26-vad-skont  [happy sigh] Ahh, that feels good!
+47-grodan-badar  [happy] Swimming in the pond!
+48-ar-vattnet-svalt  [curious] Is the water nice and cool?
+49-plask-plask  [playful] Splash, splash, splash!
+27-sval-och-glad  [happy] All cool and happy!
+28-vad-mer-finns  [curious] What else do we see in summer?
+40-ser-du-blommor  [curious] Do you see any flowers?
+32-ja-dar-blommorna  [happy] Yes! There are the flowers!
+41-en-rod-blomma  [happy] A red flower!
+42-en-gul-blomma  [happy] A yellow flower!
+43-lila-och-rosa  [warm] And a purple one, and a pink one!
+33-vad-fina  [happy] So pretty!
+34-luktar-gott  [happy sigh] Mmm. They smell so good.
+70-vilken-favorit  [curious] Which one is your favorite, little frog?
+71-den-gula  [warm] The yellow one? Yes, it's beautiful.
+72-lika-fina  [chuckles] I like them all!
+35-och-sand  [happy] And sand!
+50-hink-och-spade  [happy] A bucket and a shovel!
+51-bygga-sandslott  [curious] Are you going to build a sandcastle?
+52-ja-vad-kul  [happy] Oh, fun!
+53-fyller-hinken  [playful] Scoop, scoop. Fill the bucket!
+54-vand-pa-hinken  [playful] Flip the bucket… and lift!
+55-ett-torn  [happy] A tower!
+56-en-gang-till  [playful] One more time… and lift!
+57-ett-tva-torn  [happy] One, two towers!
+36-sandslott  [happy] Ta-da! A sandcastle!
+76-harlig-sommardag  [happy] Oh, what a lovely summer day!
+77-dopp-i-dammen  [curious] What's that, little frog? One more swim in the pond?
+78-ja-vad-skont  [warm] Oh, that sounds nice!
+79-da-sager-vi-hejda  [warm] Let's say goodbye.
+80-hejda-solen  [happy] Bye-bye, sun!
+81-hejda-blommorna  [warm] Bye, flowers!
+82-hejda-sandslottet  [playful] Bye-bye, sandcastle!
+83-hejda-dammen  [cheerful] Bye, little pond!
+84-hejda-grodan-vi-ses  [warm] And bye-bye, little frog! See you soon!

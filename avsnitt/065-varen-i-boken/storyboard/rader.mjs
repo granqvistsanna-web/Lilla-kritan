@@ -7,8 +7,11 @@
 // Malins repliker, uppmätta (ffprobe, −3 dBFS, Sannas tagning 1 2026-11-27, grind 3). Text ur ../rost.txt.
 // 02, 04, 05 och 11 omklippta 28/11 (Sanna 0:12 "VO clipped here on kritan ri (CUT) tar"): tagningen var delad inne i ordet, så att
 // "tar" låg i början av 05, "k" ur "bok" i 02 och slutet av "vår" i 11.
+import { ROST_EN } from './rost-en.mjs';
+// EN: engelska versionen (?en i sidan, EN=1 i node). Shannys repliker ur en/rost.txt, längderna i rost-en.mjs (verktyg/rost-en.py), 2026-12-04
+export const EN = typeof location !== 'undefined' ? new URLSearchParams(location.search).has('en') : process.env.EN === '1';
 export const UPPSKATTAD = false;
-export const ROST = [
+const ROST_SV = [
   ['01-titta-en-bok', 1.43, 'Titta! En bok.'],
   ['02-var-i-boken', 1.96, 'Det är vår i boken.'],
   ['03-var-ar-blommorna', 3.07, 'Gräset är grönt. Men var är blommorna?'],
@@ -78,6 +81,7 @@ export const ROST = [
   ['63-hej-da-fagelboet-2', 1.78, 'Hej då, fågelboet!'],
   ['64-hej-da-musen-vi-ses', 2.40, 'Och hej då, musen! Vi ses!'],
 ];
+export const ROST = EN ? ROST_SV.map((r, i) => ROST_EN[i + 1] ?? r) : ROST_SV;
 export const L = n => ROST[n - 1][1];
 
 // Musens röst (grind 4, Sanna 2026-11-27 "Ta dina förslag"): befintliga ljud, valen i ../ljud-effekter.md.

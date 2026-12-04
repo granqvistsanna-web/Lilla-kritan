@@ -1,0 +1,53 @@
+01-titta-en-bok  [warm] Look! A book.
+02-var-i-boken  [happy] It's spring in the book!
+03-odlingsladan-ar-tom  [curious] The garden box is empty. What's going to grow here?
+04-vad-blir-det  [curious] Hmm… what's it going to be?
+05-en-morot  [happy] A carrot! A packet of carrot seeds.
+06-hej-musen  [happy] Hello there, little mouse!
+07-ska-du-odla  [curious] Are you going to grow carrots?
+08-varsagod-frona  [warm] Here you go, little mouse. Some seeds for you!
+09-tack-kritan  [happy] Thank you, crayon!
+10-ett-fro-1  [playful] One seed… plop!
+11-ett-fro-2  [playful] One seed… plop!
+12-ett-fro-3  [playful] One seed… plop!
+13-klapp-klapp  [warm] Pat, pat. The seeds are tucked in the dirt.
+14-frona-ar-torstiga  [curious] Nothing's growing yet. The seeds are thirsty.
+15-kritan-ritar-igen  [curious] Look. The crayon is drawing again.
+16-ett-moln  [happy] A cloud!
+17-regn-pa-frona  [warm] Pitter-patter. Rain for the seeds.
+18-blot-nos  [chuckles] Oops! A wet nose!
+19-titta-under-jorden  [curious] Should we peek under the ground?
+20-frona-sover  [warm] There are the seeds, fast asleep.
+21-en-liten-rot  [warm] One seed wakes up. A little root is growing.
+22-god-natt  [warm] The sun is going down. Good night, little mouse.
+23-god-morgon  [happy] The sun is coming up. Good morning, little mouse!
+24-gron-blast  [happy] Look, it's growing! Green carrot tops.
+25-vilken-ar-storst  [curious] Which one is the biggest?
+26-liten-mellan-stor  [warm] Yes, that one! Small, bigger, biggest.
+27-dra-upp-en-morot  [cheerful] Can you pull up a carrot?
+28-dra-upp-1  [playful] Pull, pull… up!
+29-en-liten-morot  [chuckles] A teeny, tiny carrot.
+30-dra-upp-2  [playful] Pull, pull… up!
+31-en-storre-morot  [happy] A bigger carrot!
+32-dra-dra  [playful] Pull, pull, pull.
+33-sitter-fast  [chuckles] Oopsie! The carrot is stuck.
+34-vem-graver  [curious] Who's digging down there?
+35-en-mullvad  [happy] A mole! Hello, little mole!
+36-drar-och-knuffar  [warm] The mouse pulls. The mole pushes.
+37-dra-upp-3  [playful] Pull, pull… up!
+38-en-stor-morot  [surprised] Whoa! A great big carrot!
+39-en-bit-till-dig  [warm] Thank you, mole! A piece for you.
+40-knapra  [playful] Munch, munch… yum!
+41-dags-att-saga-hej-da  [warm] It's time to say goodbye.
+42-hej-da-molnet  [warm] Bye, cloud! Bye, sun!
+43-hej-da-mullvaden  [warm] Goodbye, carrot! Goodbye, mole!
+44-hej-da-kritan  [warm] Bye, crayon. Thanks for helping!
+45-hej-da-musen  [warm] Bye, little mouse!
+46-vi-ses-snart  [happy] Bye-bye! See you soon!
+47-en-spade  [happy] Look, a shovel! Do you want to dig?
+48-grav-1  [playful] Dig, dig… one hole!
+49-grav-2  [playful] Dig, dig… two holes!
+50-grav-3  [happy] Dig, dig… three holes!
+51-knack  [surprised] Snap! Two pieces.
+52-en-odlingslada  [warm] This is a garden box. You can grow things in the dirt.
+53-vad-kul-det-var  [happy] That was so much fun!

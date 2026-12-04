@@ -20,12 +20,14 @@ export const reser = k => { k = k01(k); const s = 0.9; return 1 + (s + 1) * (k -
 export const v3 = (...a) => new THREE.Vector3(...a);
 
 // ---- raderna: rader.mjs → tider. Scenens t = 0 är första raden efter loggan (rad 00 läggs på i sammansättningen) ----
-export function rader({ RADER, ROST, ...ovrigt }) {
+// EN (?en): Shanny är snabbare än Malin, så varje rad med en replik får PAUS_EN s extra i slutet (r.enPaus byter den), Sanna 2026-12-04
+export const PAUS_EN = 0.6;
+export function rader({ RADER, ROST, EN = false, ...ovrigt }) {
   let acc = 0;
-  const RAD = RADER.filter(r => r.id !== '00').map(r => { const s = acc; acc += r.d; return { ...r, st: r.s, s }; });
+  const RAD = RADER.filter(r => r.id !== '00').map(r => { const s = acc, d = r.d + (EN && r.malin?.length ? r.enPaus ?? PAUS_EN : 0); acc += d; return { ...r, d, st: r.s, s }; });
   const RR = Object.fromEntries(RAD.map(r => [r.id, r])), S = id => RR[id].s, LN = n => ROST[n - 1][1];
   const MAL = (id, n) => S(id) + RR[id].malin.find(m => m[0] === n)[1];   // när Malins replik n börjar
-  return { ...ovrigt, RAD, ROST, RR, S, LN, MAL, DURATION: acc, rad: t => RAD[Math.max(0, RAD.findLastIndex(r => r.s <= t))],
+  return { ...ovrigt, EN, RAD, ROST, RR, S, LN, MAL, DURATION: acc, rad: t => RAD[Math.max(0, RAD.findLastIndex(r => r.s <= t))],
     SVAR: (id, n) => MAL(id, n) + LN(n) + 0.2 };   // figurens svar: 0,2 s efter repliken
 }
 
@@ -381,12 +383,20 @@ export function kamera(cam, vyerna, { blur, lyft = () => 0, fovGlid = false }) {
 // rost: mappen i assets/ljud/roster/ (eller n => hela mappen). vol: fil → volym. matta: [fil, volym] under hela scenen.
 // RIT: kritans teckningar (ritljudet som slinga). extra: avsnittets egna ljud. Radernas ljud: [fil, tid, volym] (volym 0,7 = vol(fil)).
 const EF = 'assets/ljud/effekter/';
+// Djurljud som säger ett svenskt ord ("hej", "hej då", grodans "kvack") har engelska tagningar i <mapp>-en/ med samma filnamn
+// (plan-alla-avsnitt.md fas 0). Med ?en byts mappen. Nya -en-tagningar för bokens djur läggs till här.
+const LJUD_EN = { 'groda-fortjust-en': ['1', '2', '3'], 'groda-hej-en': ['1', '2'], 'groda-hejda-en': ['1', '2'], 'groda-nyfiken-en': ['1', '3'],
+  'kanin-gullig-en': ['kanin-hej-1', 'kanin-hej-4', 'kanin-hejda-2', 'kanin-hejda-3'], 'kanin-ny-en': ['kanin-ny-hej-2'], 'mus-hej-en': ['1', '2', '3'],
+  'mus-hejda-en': ['1', '3'], 'rav-gullig-en': ['1', '1b', '8', '8b', '8c'] };
+const EN_FIL = Object.fromEntries(Object.entries(LJUD_EN).flatMap(([d, fs]) => fs.map(f => [/-/.test(f) ? f : d.replace(/-en$/, '') + '-' + f, d])));
+const ljudEn = f => { const n = f.split('/').pop(); return EN_FIL[n] ? `${EN_FIL[n]}/${n}` : f; };
 export function starta({ RAD, ROST, DURATION }, plan, bildruta, { rost, vol, matta, RIT, extra = [] }) {
   const LJUD = [], hoppa = new RegExp(`^(krita-ritar|${matta[0].split('/')[0]})/`);   // ritljudet och mattan läggs på här, inte ur raderna
   const EN = new URLSearchParams(location.search).has('en') ? '-en' : '';   // ?en: Shannys filer i roster/<mapp>-en/ (render.mjs --en)
   for (const r of RAD) {
     for (const [n, o] of r.malin || []) LJUD.push({ t: r.s + o, fil: `${typeof rost === 'function' ? rost(n) : 'assets/ljud/roster/' + rost}${EN}/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
-    for (const [f, o, v] of r.ljud || []) if (!hoppa.test(f)) LJUD.push({ t: r.s + o, fil: EF + f + (/\.\w+$/.test(f) ? '' : '.m4a'), vol: vol(f) * (v != null ? v / 0.7 : 1) });
+    for (const [f0, o, v] of r.ljud || []) { const f = EN ? ljudEn(f0) : f0;
+      if (!hoppa.test(f)) LJUD.push({ t: r.s + o, fil: EF + f + (/\.\w+$/.test(f) ? '' : '.m4a'), vol: vol(f) * (v != null ? v / 0.7 : 1) }); }
   }
   for (const [i, D] of RIT.entries()) LJUD.push({ t: D.T.rit[0], fil: EF + `krita-ritar/krita-ritar-${i + 1}.m4a`, vol: 1.2, langd: D.T.rit[1] - D.T.rit[0] + 0.3, loop: true, fade: 0.4 });
   LJUD.push({ t: 0, fil: EF + matta[0] + '.m4a', vol: matta[1], langd: DURATION, loop: true, fadeIn: 1.0, fade: 2.0 });

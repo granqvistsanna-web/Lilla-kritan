@@ -1,0 +1,64 @@
+01-titta-en-bok  [warm] Look! A book.
+02-host-i-boken  [happy] Oh! It's fall in the book!
+03-titta-tradet  [curious] Look at the tree.
+04-kritan-ritar  [warm] Here comes the crayon.
+05-vad-blir-det  [curious] Hmm… what's it going to be?
+06-oj-ett-lov  [happy] Oh! A leaf!
+07-sa-manga-lov  [warm] So many leaves!
+08-roda-och-gula  [warm] In the fall, the leaves turn red and yellow.
+09-faller-ner  [warm] And then they float down… slowly, slowly.
+10-hej-raven  [happy] Hello, little fox!
+11-nu-ar-det-host  [warm] It's fall, little fox!
+12-nu-blaser-det  [surprised] Whoa! It's windy!
+13-brr-fryser  [warm] Brr! So chilly!
+14-vad-gor-vi-nu  [curious] Hmm… what can we do?
+15-kritan-ritar-varmt  [warm] The crayon is drawing something warm.
+16-vad-blir-det-2  [curious] Can you guess?
+17-en-halsduk-varsagod  [happy] A scarf! Here you go, little fox.
+18-tack-kritan  [happy] Thank you, crayon!
+19-tar-pa-halsduken  [warm] On goes the scarf. There!
+20-mjuk-och-varm  [curious] Is your scarf soft and warm?
+21-kall-och-varm  [happy sigh] Mmm. The wind is cold, but the scarf is so cozy.
+22-en-lovhog  [warm] Ooh, a great big pile of leaves!
+23-hoppa-i-loven  [cheerful] Do you want to jump in the leaves?
+24-bra-ide  [happy] Yes! Good idea!
+25-hopp  [playful] Jump!
+26-en-gang-till  [warm] One more time… jump!
+27-lov-pa-huvudet  [chuckles] Ha-ha! Leaves on your head!
+28-vad-mer-finns  [curious] What else do we see in the fall?
+29-ser-du-lov  [curious] Do you see any leaves on the ground?
+30-ett-rott-lov  [warm] A red leaf.
+31-ett-gult-lov  [warm] A yellow leaf.
+32-ett-brunt-lov  [warm] And a brown leaf.
+33-ser-du-ekollonen  [curious] Can you find the acorns?
+34-vi-raknar  [warm] There they are! Let's count. One… two… three.
+35-vad-fina-ekollon  [warm] Such pretty acorns!
+36-luktar-skog  [happy sigh] Mmm… they smell like the forest.
+37-ekorren-samlar  [warm] Squirrels love acorns. They save them for winter.
+38-hej-ekorren  [happy] Look, there it is! Hello, little squirrel!
+39-vad-vaxer-dar  [curious] What's growing over there?
+40-en-svamp  [happy] A mushroom! A red mushroom with white dots.
+41-giftig  [warm] It's poisonous. Not for eating!
+42-titta-pa-den  [warm] But we can look at it.
+50-droppe-pa-nosen  [surprised] Oh! A drop on your nose!
+51-nu-regnar-det  [warm] It's raining! Drip, drop, drip.
+52-tycker-du-om-regn  [curious] Do you like the rain, little fox?
+53-tassarna-blota  [warm] Uh-oh. Wet paws!
+54-kritan-ritar-gult  [curious] Now the crayon is drawing something yellow.
+55-gula-stovlar  [happy] Yellow boots! Here you go, little fox.
+56-en-stovel-pa  [warm] One boot on… and one more. There!
+57-en-vattenpol  [happy] Oh, a puddle!
+58-hoppa-i-vattenpolen  [cheerful] Do you want to jump in the puddle?
+59-hopp-plask  [playful] One more time… jump… splash!
+60-vad-det-skvatter  [chuckles] Ha-ha! What a big splash!
+61-nu-slutar-regnet  [warm] The rain is stopping. Look, here comes the sun!
+63-hopp-plask-1  [playful] Jump… splash!
+64-rolig-hostdag  [happy] Oh, what a fun fall day!
+65-sova-i-lovhogen  [curious] What's that, little fox? Time for a nap in the leaves?
+66-later-mysigt  [warm] Yes! That sounds cozy!
+67-da-sager-vi-hejda  [warm] Let's say goodbye.
+68-hejda-ekorren  [happy] Bye, little squirrel!
+69-hejda-loven  [warm] Bye-bye, leaves!
+70-hejda-svampen  [playful] Bye, mushroom!
+71-hejda-vattenpolen  [happy] Bye, puddle!
+72-och-hejda-raven  [warm] And bye-bye, little fox! See you soon!

@@ -10,17 +10,23 @@ import { RQ, KH, BO_OFF, MH, TH, MUSPOS, LUFT, INSEKTER, byggUppslaget } from '/
 import { fagelBo, maskDuk, RAM, UNGE_X, MUN } from './fagelungar.js';
 
 // ---- raderna ----
-const RD = rader(await import('/avsnitt/065-varen-i-boken/storyboard/rader.mjs')), { RAD, RR, S, LN, MAL, SVAR, DURATION, rad, GLES } = RD;
+const RD = rader(await import('/avsnitt/065-varen-i-boken/storyboard/rader.mjs')), { RAD, RR, S, LN, MAL, SVAR, DURATION, rad, GLES, EN } = RD;
 const ORD = (id, n, s) => MAL(id, n) + s;   // ett ord i replik n, s in i röstfilen
+// Orden i Shannys engelska filer (whisper -ml 1 + silencedetect −32 dB, 2026-12-04). sv = Malins (uppmätta 2026-11-27, se nedan)
+const O = EN
+  ? { upp: [1.74, 1.80, 1.90], siffra: [1.71, 1.49, 1.59], rakna: [0.06, 0.79, 1.49], agg: [0.05, 0.84, 1.67], fjaril: 0.29, piga: 0.56, bo: 0.10,
+      hejBlommor: 0.41, hejFjaril: 0.23, hejPiga: 1.95, hejBo: 0.28, fagel: [0.05, 1.52, 2.70], sol: [0.75, 0.86] }
+  : { upp: [2.35, 2.48, 2.39], siffra: [1.64, 1.54, 1.45], rakna: [0.07, 1.10, 2.20], agg: [0.05, 0.98, 1.97], fjaril: 0.24, piga: 0.59, bo: 0.35,
+      hejBlommor: 0.5, hejFjaril: 0.5, hejPiga: 1.9, hejBo: 0.62, fagel: [0.05, 1.08, 2.13], sol: [1.35, 1.0] };
 
 // Orden, uppmätta 2026-11-27 (whisper-cli large-v3-turbo + ljudets energi, sekunder in i röstfilen)
-const UPP = { rod: ORD('14', 22, 2.35), gul: ORD('15', 24, 2.48), lila: ORD('19', 29, 2.39) };   // "upp": blomman reser sig
-const SIFFRA_T = [ORD('14b', 23, 1.64), ORD('15b', 25, 1.54), ORD('19b', 30, 1.45)];   // "En!", "Två!", "Tre!"
-const RAKNA = [0.07, 1.10, 2.20].map(s => ORD('20', 31, s));   // "En, två, tre." (rad 20)
-const AGG = [0.05, 0.98, 1.97].map(s => ORD('24c', 40, s));     // "Ett, två, tre små ägg."
-const ORD_FJARIL = ORD('22', 34, 0.24), ORD_PIGA = ORD('22b', 35, 0.59), ORD_BO = ORD('24b', 39, 0.35);
+const UPP = { rod: ORD('14', 22, O.upp[0]), gul: ORD('15', 24, O.upp[1]), lila: ORD('19', 29, O.upp[2]) };   // "upp": blomman reser sig
+const SIFFRA_T = [ORD('14b', 23, O.siffra[0]), ORD('15b', 25, O.siffra[1]), ORD('19b', 30, O.siffra[2])];   // "En!", "Två!", "Tre!"
+const RAKNA = O.rakna.map(s => ORD('20', 31, s));   // "En, två, tre." (rad 20)
+const AGG = O.agg.map(s => ORD('24c', 40, s));     // "Ett, två, tre små ägg."
+const ORD_FJARIL = ORD('22', 34, O.fjaril), ORD_PIGA = ORD('22b', 35, O.piga), ORD_BO = ORD('24b', 39, O.bo);
 // hej då (Sanna 2026-12-02, v4-tagningarna 61–63, whisper 2/12): "blommorna" 0,49, "fjärilen" 0,47, "nyckelpigan" 1,87, "fågelboet" ca 0,6
-const HEJ_BLOMMOR = ORD('26b', 61, 0.5), HEJ_FJARIL = ORD('26c', 62, 0.5), HEJ_PIGA = ORD('26c', 62, 1.9), HEJ_BO = ORD('26d', 63, 0.62);
+const HEJ_BLOMMOR = ORD('26b', 61, O.hejBlommor), HEJ_FJARIL = ORD('26c', 62, O.hejFjaril), HEJ_PIGA = ORD('26c', 62, O.hejPiga), HEJ_BO = ORD('26d', 63, O.hejBo);
 
 // ---- renderaren ----
 const SC = scenen(), { scen, cam } = SC;
@@ -205,7 +211,7 @@ const BOB = await fagelBo(await bild('/produktion/three-rum/popupbok/bilder/fage
 { const m = BOET.m, g = new THREE.PlaneGeometry(RAM.w * BOU, RAM.h * BOU); g.translate((RAM.x + RAM.w / 2 - 202) * BOU, (273 - RAM.y - RAM.h / 2) * BOU, 0);
   m.geometry = g; m.material.map = BOT; m.material.needsUpdate = true; m.customDepthMaterial = djup(BOT); m.children.forEach(c => { c.visible = false; }); }
 const T_AGG = S('24e'), VAGG = [2.9, 6.6, 9.4].map(d => T_AGG + d), UPPE = VAGG.map(w => w + 2.55), T_TRE = S('24f2'), T_HUNG = MAL('24f2', 52), AV = [UPPE[0] + 1.6, T_TRE + 2.3, UPPE[2] + 0.9];   // av: skalmössan tippar av (mittens sist)
-const FAGELORD = [0.05, 1.08, 2.13].map(s => ORD('24e', 54, s));   // "En fågel … två fåglar … tre fåglar!"
+const FAGELORD = O.fagel.map(s => ORD('24e', 54, s));   // "En fågel … två fåglar … tre fåglar!"
 const T_MAT = S('24g'), MATT = [3.4, 5.1, 7.4].map(d => T_MAT + d), SKUTTM = [[T_MAT + 4.4, T_MAT + 4.8], [T_MAT + 6.4, T_MAT + 6.8]];
 const PIPP = [0, 1, 2].flatMap(i => [UPPE[i] + 0.75, FAGELORD[i] + 0.5, MATT[i] + 1.3].map((t, j) => ({ i, t, vol: j === 1 ? 0.3 : 0.45 })))
   .concat(VAGG.map((w, i) => ({ i, t: w + 1.72, vol: 0.28 })))   // ett litet pip inifrån när ungen kikar ut
@@ -535,7 +541,7 @@ function musen(t) {
 
 // solens ansikte (Sanna 28/11 0:47 "add more expression/personality, happy face or wink eye"): blinkar då och då, skrattar när den glimtar
 // (rad 07 och 20b) och blinkar med ena ögat mot barnet efter "Solen skiner." och när fågeln flyger förbi
-const SOL_GLAD = [[S('07') + 0.35, S('07') + 4.6], [S('20b') + 0.2, S('20b') + 3.0]], SOL_BLINK = [MAL('07', 11) + 1.35, MAL('20b', 32) + 1.0];   // 20b: blinkar på "sol" (fågeln flyger inte längre förbi)
+const SOL_GLAD = [[S('07') + 0.35, S('07') + 4.6], [S('20b') + 0.2, S('20b') + 3.0]], SOL_BLINK = [MAL('07', 11) + O.sol[0], MAL('20b', 32) + O.sol[1]];   // 20b: blinkar på "sol" (fågeln flyger inte längre förbi)
 const SOL_NER = [[S('07') + 2.9, S('07b') + 0.3], [TILT[0] - 0.5, TILT[1]]];   // tittar ner mot blommorna
 const SOL_MJUK = t => Math.max(...SOL_GLAD.map(([a, b]) => bump(a, b, t, 0.9)));
 let solNyckel = '';
@@ -801,6 +807,7 @@ const planK = KAM.plan(DURATION);
 const MUS_LUFS = { 'mus-hej-1': -15.4, 'mus-hej-2': -13.9, 'mus-hej-3': -13.7, 'mus-fortjust-1': -20.1, 'mus-fortjust-2': -19.9, 'mus-fortjust-3': -20.0,
   'mus-fortjust-4': -20.2, 'mus-nyfiken-1': -19.4, 'mus-nyfiken-3': -19.5, 'mus-pratar-1': -19.4, 'mus-pratar-3': -19.5, 'oj-oj-1': -16.0, 'mus-fniss-4': -17.2,
   'mus-suck-1': -11.5, 'mus-suck-2': -15.6, 'ooh-1': -14.2, 'mus-fniss-kort-1': -20.1, 'mus-hejda-1': -16.0, 'mus-hejda-3': -14.1 };
+if (EN) Object.assign(MUS_LUFS, { 'mus-hej-1': -10.3, 'mus-hej-2': -10.6, 'mus-hej-3': -10.6, 'mus-hejda-3': -12.7 });   // engelska tagningarna (mus-hej-en/, mus-hejda-en/)
 const musVol = f => { const L = MUS_LUFS[f.split('/').pop()]; return L == null ? 1.5 : 2.5 * 10 ** ((-18.4 - 3 - L) / 20); };
 const VOL = f => /mus-|oj-oj|ooh/.test(f) ? musVol(f) : /regn-droppar-1-stark/.test(f) ? 2.0 : /(glitter|glimt)/.test(f) ? 0.85 : /tindra/.test(f) ? 0.6 : /prassel-tyg/.test(f) ? 0.9
   : /(pop|swoosh|hopp-mjuk|landa-mjuk)/.test(f) ? 0.7 : /regn-droppar|fagel-pip/.test(f) ? 0.5 : /droppar/.test(f) ? 0.8 : 1.0;
@@ -809,5 +816,5 @@ const BOLJUD = [...VAGG.flatMap((w, i) => [0.5, 0.85, 1.2].map((d, j) => ({ t: w
   ...VAGG.map(w => ({ t: w + 1.4, fil: 'assets/ljud/effekter/knaster/knaster-1.m4a', vol: 0.6, langd: 0.4, fade: 0.2 })), ...UPPE.map((t, i) => ({ t: t + 0.15, fil: `assets/ljud/effekter/pop/pop-${1 + i % 2}.m4a`, vol: 0.5 })),
   ...PIPP.map((p, k) => ({ t: p.t, fil: `assets/ljud/effekter/fagelunge-pip/fagelunge-pip-${k % 3 + 1}.m4a`, vol: p.vol }))];
 // mattan: kopian +22,8 dB (−26,8 LUFS som 062:s skogsljud), vol 0,4 ger pauser runt −42 LUFS
-starta(RD, planK, bildruta, { rost: n => 'assets/ljud/roster/' + ([54, 55].includes(n) ? 'grisen-matar-faglarna' : 'varen-i-boken'), vol: VOL, matta: ['fagelkvitter/fagelkvitter-1-stark', 0.4], RIT: KR.RIT,
+starta(RD, planK, bildruta, { rost: n => 'assets/ljud/roster/' + (!EN && [54, 55].includes(n) ? 'grisen-matar-faglarna' : 'varen-i-boken'), vol: VOL, matta: ['fagelkvitter/fagelkvitter-1-stark', 0.4], RIT: KR.RIT,
   extra: [...VATTENLJUD, ...BOLJUD, ...STEGLJUD, ...[0.5, 1.0].map((k, i) => ({ t: KLAPP + 1.0 + k, fil: `assets/ljud/effekter/klapp/klapp-${2 - i}.m4a`, vol: 1.0 }))] });   // riggens andra och tredje klapp

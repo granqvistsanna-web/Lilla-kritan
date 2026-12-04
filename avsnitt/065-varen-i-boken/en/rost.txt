@@ -1,0 +1,56 @@
+01-titta-en-bok  [warm] Look! A book.
+02-var-i-boken  [happy] It's spring in the book!
+03-var-ar-blommorna  [curious] The grass is green. Hmm… where are the flowers?
+04-kritan-ritar  [warm] Here comes the crayon.
+05-vad-blir-det  [curious] Hmm… what's it going to be?
+06-en-gul-tulpan  [happy] A yellow tulip!
+07-knopparna-blir-blommor  [warm] Look. The buds are turning into flowers.
+08-hej-musen  [happy] Hello, little mouse!
+09-tycker-du-om-blommorna  [curious] Do you like the flowers?
+10-nu-ar-det-var  [happy] Yes! It's springtime!
+11-solen-skiner  [warm] The sun is shining.
+12-blommorna-hanger-ner  [curious] Uh-oh. The flowers are drooping.
+13-behover-vatten  [warm] They're thirsty. Flowers need water.
+14-vad-gor-vi-nu  [curious] Hmm… what can we do?
+15-kritan-ritar-nagot  [warm] Look. The crayon is drawing something.
+16-vattenkanna-varsagod  [happy] A watering can! Here you go, little mouse.
+17-tack-kritan  [happy] Thank you, crayon!
+18-vatten-pa-fotterna  [surprised] Whoa! Water on your feet!
+19-blota-fotter  [laughs] Ha-ha! Wet feet!
+20-ska-du-vattna  [cheerful] Are you going to water the flowers?
+21-vi-hjalper-dem  [warm] Let's help them!
+22-vattna-upp-1  [playful] Sprinkle, sprinkle… up!
+23-den-roda-en  [happy] The red one is up. One!
+24-vattna-upp-2  [playful] Sprinkle, sprinkle… up!
+25-den-gula-tva  [happy] The yellow one. Two!
+26-hanger-fortfarande  [curious] One flower is still drooping.
+27-vilken-ar-torstig  [curious] Which flower is thirsty?
+28-ja-den-lila  [happy] Yes, the purple one!
+29-vattna-upp-3  [playful] Sprinkle, sprinkle… up!
+30-den-lila-tre  [happy] The purple one. Three!
+31-en-tva-tre  [warm] One, two, three. All the flowers are standing up!
+32-vatten-och-sol  [warm] Water and sunshine. That's how flowers grow.
+33-sma-djur  [curious] Do you see any little bugs on the flowers?
+34-en-fjaril  [happy] A butterfly!
+35-en-nyckelpiga  [warm] And a ladybug. Red with black spots.
+36-fjarilen-pa-huvudet  [chuckles] The butterfly landed on your head!
+37-det-kittlas  [laughs] Ha-ha! That tickles!
+38-vad-finns-i-tradet  [curious] Look up in the tree. What's up there?
+39-ett-fagelbo  [happy] A bird's nest!
+40-tre-sma-agg  [warm] One, two, three little eggs.
+41-fagler-lagger-agg  [warm] In the spring, birds lay eggs.
+49-aggen-ror-sig  [curious] Look, the eggs are wiggling!
+50-ett-litet-hal  [curious] Tap, tap… a little crack!
+51-tre-sma-fagelungar  [happy] Three baby birds!
+52-de-ar-hungriga  [warm] They're hungry.
+53-mamman-har-mat  [happy] Here comes Mama with food.
+54-en-tva-tre-faglar  [warm] One bird… two birds… three birds!
+55-lilla-fageln-ocksa  [warm] And now the little one gets some too. Yum!
+57-vilken-fin-vardag  [happy] Oh, what a lovely spring day!
+58-ska-du-vila  [curious] What's that, little mouse? Time for a rest?
+59-bra-ide  [warm] Good idea!
+60-da-sager-vi-hej-da  [warm] Let's say goodbye.
+61-hej-da-blommorna-2  [warm] Bye-bye, flowers!
+62-hej-da-fjarilen-2  [happy] Bye, butterfly! Bye, ladybug!
+63-hej-da-fagelboet-2  [cheerful] Bye, little nest!
+64-hej-da-musen-vi-ses  [warm] And bye-bye, little mouse! See you soon!

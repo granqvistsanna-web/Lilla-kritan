@@ -1,0 +1,47 @@
+01-kritan-ritar  Kritan ritar …
+02-vad-blir-det  Hm … vad blir det nu?
+03-oj-en-toarulle  Oj! En toarulle!
+04-hej-kaninen  Hej, kaninen! Hej, hej!
+05-vad-gor-du  Vad gör du, kaninen?
+06-leker-med-bollen  Jaså, du leker med bollen!
+07-behover-du-kissa  Oj! Du vickar på dig. Behöver du kissa?
+08-leka-mer  Nähä? Du vill leka mer med bollen.
+09-vickar-annu-mer  Oj, oj. Nu vickar du ännu mer!
+10-du-behover-kissa  Jaha, du behöver kissa! Då går vi till pottan.
+11-bollen-kan-vanta  Lägg bollen bredvid pottan. Den kan vänta på dig.
+12-satta-dig-pa-pottan  Ska du sätta dig på pottan nu?
+13-ja-vad-bra  Ja, vad bra!
+14-nu-sitter-du  Nu sitter du på pottan.
+15-vanta-inget-an-1  Vänta … inget än.
+16-svart-att-sitta-still  Hm. Det är svårt att sitta still och vänta.
+17-kritan-ritar-nagot  Titta! Kritan ritar något vid pottan.
+18-en-bok  En bok! En bilderbok! Varsågod, kaninen.
+19-tack-kritan-1  Tack, kritan!
+20-oj-en-morot  Oj! En morot!
+21-tycker-du-om-morotter  Tycker du om morötter?
+22-morotter-ar-goda  Ja, morötter är goda!
+23-vanta-inget-an-2  Vänta … inget än.
+24-titta-kanin-pa-potta  Titta! En liten kanin på en potta.
+25-precis-som-du  Precis som du!
+26-vanta-3  Vänta, vänta …
+27-kissade-i-pottan  Ja! Kaninen kissade i pottan!
+28-sa-bra  Så bra, kaninen!
+29-var-ar-toarullen  Nu behövs det papper. Men … var är toarullen?
+30-kan-du-hjalpa  Kan du hjälpa kaninen? Var är toarullen?
+31-ja-dar-bakom-toaletten  Ja, där! Bakom toaletten!
+32-hamtar-toarullen  Kaninen hämtar toarullen. Hopp, hopp!
+33-torka-klart  Dags att torka sig med papperet. Torka, torka … klart!
+34-tommer-pottan  Nu tömmer kaninen pottan i toaletten.
+35-spolar  Och så spolar kaninen. Schhh!
+36-hej-da-kisset  Hej då, kisset!
+37-tvattar-tassarna  Dags att tvätta tassarna! Tvål och vatten. Tvätta, tvätta!
+38-torkar-tassarna  Och torkar tassarna på handduken. Så!
+39-kritan-ritar-igen  Titta! Kritan ritar igen.
+40-en-stjarna  En stjärna! Ett klistermärke till dig.
+41-var-vill-du-satta  Var vill du sätta stjärnan?
+42-pa-pottan  På pottan! Bra idé!
+43-tack-kritan-2  Tack, kritan!
+44-leka-igen  Vill du leka med bollen igen?
+45-bollen-har-vantat  Ja, bollen har väntat på dig!
+46-hej-da-kaninen  Hej då, kaninen! Hej då, pottan!
+47-vi-ses-snart  Hej då! Vi ses snart! [giggles]

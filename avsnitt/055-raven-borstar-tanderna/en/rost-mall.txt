@@ -1,0 +1,50 @@
+01-kritan-ritar  Kritan ritar …
+02-vad-blir-det  Hm … vad blir det nu?
+03-en-tandborste  Oj! En tandborste!
+04-hej-raven  Hej, räven! Hej, hej!
+05-hur-mar-du  Hur mår du i dag?
+06-vad-roligt  Bra? Vad roligt!
+07-bla-bar  Oj, oj, oj! Blåbär på tänderna!
+08-atit-blabar  Har du ätit blåbär?
+09-vad-gott  Mm, vad gott!
+10-ska-vi-borsta  Ska du borsta tänderna med tandborsten?
+11-bra-ide  Ja, bra idé!
+12-for-liten  Oj! Tandborsten är för liten!
+13-sa-manga-tander  Så liten … och så många tänder.
+14-gar-inte-bra  Tandborsten når inte alla tänderna, va?
+15-nej-det-gor  Nej, den är för liten.
+16-vad-gor-vi  Hm … hur ska räven borsta alla tänderna?
+17-kritan-ritar-nagot  Titta! Kritan ritar något.
+18-stor-tandborste  En stor tandborste! Varsågod, räven.
+19-saga-tack  Ska vi säga tack?
+20-tack  Tack!
+21-lagom-nu  Är den stora tandborsten lagom nu?
+22-ja-lagom  Ja, den når alla tänderna!
+23-liten-och-stor  En liten tandborste … och en stor.
+24-kittlar  Ha ha! Tandborsten kittlar på nosen!
+25-behovs-tandkram  Nu ska vi ha tandkräm på tandborsten.
+26-var-ar-tandkramen  Oj! Var är tandkrämen?
+27-vet-inte-var  Räven vet inte var.
+28-kan-du-hjalpa  Kan du hjälpa räven? Ser du tandkrämen?
+29-ja-dar  Ja, där! Bakom muggen!
+30-plutt  Lite tandkräm på tandborsten … plutt!
+31-forst-uppe  Först tänderna uppe. Borsta, borsta … ett, två, tre!
+32-och-nere  Och tänderna nere. Borsta, borsta … ett, två, tre!
+33-langst-fram  Och tänderna längst fram. Borsta, borsta … ett, två, tre!
+34-blanka-tander  Titta! Blanka tänder!
+35-hur-kanns  Hur känns tänderna nu?
+36-rena-tander  Åh, så rena tänder!
+37-far-inte-plats  Oj! Den stora tandborsten får inte plats i muggen!
+38-bredvid  Där. Den stora ligger bredvid muggen.
+39-ga-och-leka  Ska du gå och leka nu?
+40-vad-kul  Ja, vad kul!
+41-hej-da-raven  Hej då, räven! Hej då, stora tandborsten!
+42-vi-ses-snart  Hej då! Vi ses snart!
+43-jattestor  Oj! En jättestor tandborste!
+44-for-stor  Den är för stor! Den får inte plats i munnen.
+45-en-till  Kritan ritar en till …
+46-lagom-tandborste  En lagom tandborste! Varsågod, räven.
+47-tack-kritan  Tack, kritan!
+48-lagom-nu  Är tandborsten lagom nu?
+49-tre-tandborstar  En liten … en jättestor … och en lagom!
+50-hej-da-tandborstarna  Hej då, räven! Hej då, tandborstarna!
