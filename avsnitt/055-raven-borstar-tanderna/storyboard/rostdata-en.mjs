@@ -23,7 +23,7 @@ export const ROST = [
   ["21-lagom-nu",0,""],
   ["22-ja-lagom",2.09,"Yes! All the teeth!"],
   ["23-liten-och-stor",0,""],
-  ["24-kittlar",2.96,"Hee-hee! Does that tickle your nose?"],
+  ["24-kittlar",2.72,"Ha-ha! Does that tickle your nose?"],
   ["25-behovs-tandkram",1.76,"Let's get some toothpaste!"],
   ["26-var-ar-tandkramen",2.33,"Oh! Where's the toothpaste?"],
   ["27-vet-inte-var",2.21,"Hmm… where did it go?"],
