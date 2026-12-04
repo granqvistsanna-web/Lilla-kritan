@@ -16966,8 +16966,9 @@
   "sec": 111,
   "tags": [],
   "note": "remove the bathroom water sound background sound",
-  "fixed": false,
+  "fixed": true,
   "at": 1796414166355,
-  "render": "2026-12-04 20:40 (nytt Little Animal Stories!-intro (gult omslag))"
+  "render": "2026-12-04 20:40 (nytt Little Animal Stories!-intro (gult omslag))",
+  "fixedAt": 1796418046256
  }
 }
