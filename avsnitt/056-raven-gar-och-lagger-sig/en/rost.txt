@@ -1,0 +1,44 @@
+01-kritan-ritar  [warm] Here comes the crayon…
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+03-en-nalle  [happy] Oh! A teddy bear!
+04-hej-raven  [happy] Hi there, little fox!
+05-borstat-tanderna  [curious] Did you brush your teeth?
+06-ja-vad-bra  [happy] Oh, good! So shiny!
+07-det-ar-kvall  [warm] Ooh, stars! It's nighttime.
+08-dar-ar-nallen  [happy] And there's the teddy bear!
+09-ska-nallen-sova  [curious] Is the teddy bear sleepy too?
+10-ja-sa-klart  [warm] Of course!
+11-upp-i-sangen  [cheerful] Hop! Up into bed!
+12-kramar-nallen  [happy sigh] Mmm… a big hug! So cozy.
+13-vad-mjuk  [warm] Aww, such a soft teddy bear!
+14-slacker-lampan  [warm] Time for bed… lights out!
+15-sa-morkt  [surprised] Whoa! It's so dark! Can you see anything?
+16-tycker-inte-om  [warm] Uh-oh. Don't like the dark, little fox?
+17-det-forstar-jag  [warm] Aww… I know.
+18-vad-gor-vi-nu  [curious] Hmm… how about a little light?
+19-kritan-ritar-nagot  [happy] Look! The crayon is drawing something.
+20-en-lampa  [happy] A lamp!
+21-for-liten  [chuckles] Click… oh! That lamp is too small!
+22-ritar-igen  [cheerful] Let's try a new lamp!
+23-for-stor  [laughs] Click… whoa, too big! So bright!
+24-bort-med-den  [playful] Erase, erase… bye-bye, big lamp!
+25-en-gang-till  [curious] One more lamp…
+26-lagom  [happy] Click… just right!
+27-varsagod  [warm] Here you go, little fox.
+28-sa-fint  [happy] Ooh, what a pretty glow!
+29-ska-vi-saga-tack  [happy] Thank you, crayon!
+30-tack  [happy] Much better!
+31-titta-pa-vaggen  [surprised] Oh! Look, a shadow on the wall!
+32-stor-rav  [happy] A great big fox on the wall!
+33-liten-rav  [laughs] And a teeny-tiny fox on the wall!
+34-tycker-du  [chuckles] Oh, you like the shadows? Me too!
+35-var-ar-nallen  [surprised] Uh-oh, where's the teddy bear? Where did it go?
+36-ser-du-nallen  [warm] Can you help the fox? Can you see the teddy bear?
+37-ja-dar-under-sangen  [happy] Yes, there! Under the blanket!
+38-dar-ar-nallen-igen  [happy] Peekaboo, teddy bear!
+39-lilla-lampan  [warm] And the little lamp… that's for the teddy bear!
+40-lysa-hela-natten  [warm] The lights can stay on all night long.
+41-ar-du-somnig  [curious] Are you sleepy now?
+42-det-horde-jag  [chuckles] Ooh, a big yawn! I heard that!
+43-hej-da-raven  [warm] Night-night, little fox! Night-night, teddy bear!
+44-vi-ses-snart  [warm] Sweet dreams! See you soon!
