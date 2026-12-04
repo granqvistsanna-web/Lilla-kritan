@@ -4827,7 +4827,7 @@
  },
  "021-en": {
   "name": "Hunden leker (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -4986,7 +4986,11 @@
    ]
   ],
   "manusAt": "2026-12-04 14:52",
-  "manusOk": 1796392942536
+  "manusOk": 1796392942536,
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/021-en-1204-1702.mp4",
+  "duration": 242.4,
+  "rendered": "2026-12-04 17:03 (förhandsvisning (--snabb), Shanny, 0,6 s paus + reaktionsslag, Little Animal Stories!-intro)",
+  "file": "avsnitt/021-hunden-leker/film/avsnitt-021-en.mp4"
  },
  "023-en": {
   "name": "Björnen tvättar händerna (engelska)",
