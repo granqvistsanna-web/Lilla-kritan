@@ -2735,5 +2735,13 @@
   "file": "avsnitt/071-silverraketen/film/avsnitt-071-grovklipp.mp4",
   "status": "granska",
   "name": "071 Silversången"
+ },
+ "mix-8": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/mix-8-1204-1236.mp4",
+  "duration": 1166.0,
+  "rendered": "2026-12-04 12:37 (Utkast: titta på skarvarna 3:54, 7:20, 10:53, 13:50, 16:38. Turkos (v6e) och silver (grovklipp) byts mot slutfilmerna.)",
+  "file": "produktion/youtube/mix/mix-8/mix-8.mp4",
+  "status": "granska",
+  "name": "Mix 8 Färgsånger 2 (utkast)"
  }
 }
