@@ -11,8 +11,8 @@ import { kulleSno } from '/avsnitt/064-vintern-i-boken/kod/vinter.js';
 export const P = '/produktion/three-rum/popupbok/bilder/', B = '/assets/bakgrunder/', RQ = '/assets/rekvisita/';
 export const BOK = 1.3;
 // kritans tre teckningar: urklipp (.png) med kontur (-kontur.json)
-export const MANE = RQ + 'manen/cut/manen-ansikte',   // med ansikte (Sanna 2026-12-04 "moon have face too", kod/ansikten.py)
-export const MANE_ORIG = RQ + 'manen/cut/manen', STJARNA = RQ + 'stjarna-gul/cut/stjarna-gul', TACKE = RQ + 'tacket/cut/tacket';
+// månen med ansikte (Sanna 2026-12-04 "moon have face too", kod/ansikten.py)
+export const MANE = RQ + 'manen/cut/manen-ansikte', STJARNA = RQ + 'stjarna-gul/cut/stjarna-gul', TACKE = RQ + 'tacket/cut/tacket';
 export const MAN = { x: -0.46, upp: 0.96, h: 0.34 };                                   // månen på himlen, högt upp till vänster
 export const STJ = [[-0.04, 1.1], [0.26, 0.97], [0.52, 1.12]], STJH = 0.13;             // stjärnorna (den första ritar kritan)
 export const FALLBANA = [[0.74, 1.16], [1.08, 0.7]];                                    // stjärnfallet: snett ner till höger, bakom kullen

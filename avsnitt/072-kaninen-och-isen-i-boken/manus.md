@@ -10,8 +10,8 @@ Den tredje vinterboken i **Kritans bok** ([`format/kritans-bok.md`](../../format
 | 2 · Rekvisita | ✅ godkänd av Sanna 2026-12-04: skridskorna (kod ur fötterna), kälken tagning 3 (ersatte sparken) | [`bildlista.md`](bildlista.md) |
 | 3 · Röst | ✅ godkänd av Sanna 2026-12-04 (*"yes approved"*). Malins tagning 1 gjord 2026-12-04 (Eleven **v4**, en tagning, 99,6 s), delad i 43 filer med `dela-tagning.py`, toppnormaliserad −3 dBFS, kontrollerad med whisper. Original, inspelningsskript och odelade i `produktion/ljud-original/roster/072/`. | `assets/ljud/roster/kaninen-och-isen-i-boken/` |
 | 4 · Ljud | ✅ godkänd av Sanna 2026-12-04 (*"Kör på förslagen"*): `is-glid` 1–3 och `knack-is` 1–2 nya ur Openverse (CC0), resten finns | [`ljud-effekter.md`](ljud-effekter.md), `ljud/provlyssna-072.m4a` |
-| 5 · Animatik | ⏳ klar 2026-12-04, väntar på Sannas ja. **Kälken struken** (Sanna 2026-12-04, under grind 5: *"remove the släde and bunny will åka skidskor on ice"*): raderna 20–24 och 40 stryks, kaninen åker skridskor hela andra halvan, *"Glid, glid … stopp!"* tre gånger på skridskorna. Ingen ny rösttagning. 40 bilder, 2:50 | `storyboard/animatik.mp4`, `storyboard/index.html`, `storyboard/kontaktark.jpg` |
-| 6 | inte började | – |
+| 5 · Animatik | ✅ godkänd av Sanna 2026-12-04 (*"Ja, bygg scenen"*). **Kälken struken** (Sanna 2026-12-04, under grind 5: *"remove the släde and bunny will åka skidskor on ice"*): raderna 20–24 och 40 stryks, kaninen åker skridskor hela andra halvan, *"Glid, glid … stopp!"* tre gånger på skridskorna. Ingen ny rösttagning. 40 bilder, 2:50 | `storyboard/animatik.mp4`, `storyboard/index.html`, `storyboard/kontaktark.jpg` |
+| 6 · Scenen | ⏳ 6a klar 2026-12-04: en stillbild per rad ur den riktiga scenen, genomgången mot Bokkollen (bordet syntes på rad 04–05 och siffran 2 klipptes på rad 30, båda rättade). Kaninen glider längs en ellips, så spåren blir ringen. Ankungen vänder sig med ett skutt (Sanna 2026-12-04: *"duck must be able to turn"*), mot kaninen på rad 33. Väntar på Sannas ja före 6b (`--snabb`) | `scener/boken/stills/kontaktark-6a.jpg`, `scener/boken/boken.js` |
 
 ## Ändring 2026-12-04: ingen kälke
 
