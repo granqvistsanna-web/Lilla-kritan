@@ -4627,5 +4627,157 @@
    ]
   ],
   "manusAt": "2026-12-04 14:44"
+ },
+ "022-en": {
+  "name": "Kaninen äter frukost (engelska)",
+  "status": "plan",
+  "manus": [
+   [
+    "01-kritan-ritar",
+    "Kritan ritar …",
+    "[warm] Here comes the crayon…"
+   ],
+   [
+    "02-vad-blir-det",
+    "Hm … vad blir det nu?",
+    "[curious] Hmm… what's it going to be?"
+   ],
+   [
+    "03-kanin",
+    "Oj! En kanin!",
+    "[happy] Oh! A bunny!"
+   ],
+   [
+    "04-hej-kaninen-hej",
+    "Hej, kaninen! Hej, hej! God morgon!",
+    "[happy] Hi there, little bunny! Good morning!"
+   ],
+   [
+    "05-det-kurrar-magen",
+    "Oj! Det kurrar i magen!",
+    "[surprised] Whoa! A rumbly tummy!"
+   ],
+   [
+    "06-bordet-ar-visst",
+    "Oj då. Bordet är visst tomt.",
+    "[warm] Uh-oh. Nothing on the table."
+   ],
+   [
+    "07-vad-gor",
+    "Hm … vad gör vi nu?",
+    "[curious] Hmm… what should we do?"
+   ],
+   [
+    "08-titta-kritan-ritar",
+    "Titta! Kritan ritar något.",
+    "[happy] Look! The crayon is drawing something!"
+   ],
+   [
+    "09-banan-varsagod-kaninen",
+    "En banan! Varsågod, kaninen.",
+    "[happy] A banana! Here you go, little bunny."
+   ],
+   [
+    "10-saga-tack",
+    "Ska vi säga tack?",
+    "[curious] Ooh! Is that for you?"
+   ],
+   [
+    "11-tack",
+    "Tack!",
+    "[happy] Yay! Thank you, crayon!"
+   ],
+   [
+    "12-kritan-ritar-mer",
+    "Kritan ritar mer …",
+    "[curious] And the crayon is drawing more…"
+   ],
+   [
+    "13-smorgas",
+    "En smörgås!",
+    "[happy] A sandwich!"
+   ],
+   [
+    "14-glas-mjolk",
+    "Och ett glas mjölk!",
+    "[happy] And a glass of milk!"
+   ],
+   [
+    "gamla/15-sa-mycket-gott",
+    "Oj, så mycket gott!",
+    "[happy] Wow! So much yummy food!"
+   ],
+   [
+    "gamla/16-var-ar-kaninen",
+    "Oj! Var är kaninen?",
+    "[surprised] Uh-oh! Where's the bunny?"
+   ],
+   [
+    "gamla/17-tittut",
+    "Tittut!",
+    "[playful] Peekaboo!"
+   ],
+   [
+    "gamla/18-ata-frukost",
+    "Ska du äta frukost nu?",
+    "[warm] Ready for breakfast?"
+   ],
+   [
+    "19-forst-bananen-tugga",
+    "Först bananen. En tugga … mums!",
+    "[cheerful] First, the banana. Chomp… yum!"
+   ],
+   [
+    "20-smorgasen-tugga-mums",
+    "Och smörgåsen. En tugga … mums!",
+    "[cheerful] Now the sandwich. Chomp… yum!"
+   ],
+   [
+    "15-glaset-var",
+    "Oj, glaset med mjölk! Var tog det vägen?",
+    "[curious] And the milk? Hmm… where did the glass go?"
+   ],
+   [
+    "16-kan-du-hitta-glaset",
+    "Kan du hjälpa kaninen? Kan du hitta glaset?",
+    "[warm] Can you help the bunny? Can you find the milk?"
+   ],
+   [
+    "17-dar-ar-glaset",
+    "Ja, där! Där är glaset!",
+    "[happy] There it is! Right there!"
+   ],
+   [
+    "18-och-mjolken",
+    "Och mjölken. En klunk … mums!",
+    "[cheerful] And now the milk. Gulp… yum!"
+   ],
+   [
+    "25-dricker-kaninen-mjolk",
+    "Oj! Nu dricker kaninen mjölk!",
+    "[happy] More milk? Glug, glug, glug…"
+   ],
+   [
+    "26-mjolkmustasch",
+    "Ha ha! En mjölkmustasch!",
+    "[laughs] Ha-ha! A milk mustache!"
+   ],
+   [
+    "27-mmm-matt-magen",
+    "Mmm … mätt i magen.",
+    "[happy sigh] Mmm… a nice, full tummy."
+   ],
+   [
+    "28-hej-kaninen",
+    "Hej då, kaninen!",
+    "[happy] Bye-bye, little bunny!"
+   ],
+   [
+    "29-hej-ses-snart",
+    "Hej då! Vi ses snart!",
+    "[warm] See you soon!"
+   ]
+  ],
+  "manusAt": "2026-12-04 14:51"
  }
 }
