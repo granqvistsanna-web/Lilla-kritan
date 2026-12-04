@@ -3209,7 +3209,7 @@
  },
  "052-en": {
   "name": "Zebran klär på sig (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -3458,7 +3458,11 @@
    ]
   ],
   "manusAt": "2026-12-04 15:15",
-  "manusOk": 1796393855143
+  "manusOk": 1796393855143,
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/052-en-1204-1533.mp4",
+  "duration": 235.5,
+  "rendered": "2026-12-04 15:34 (engelsk förhandsvisning (--snabb))",
+  "file": "avsnitt/052-zebran-klar-pa-sig/film/avsnitt-052-en.mp4"
  },
  "057-en": {
   "name": "Katten tvättar händerna (engelska)",
