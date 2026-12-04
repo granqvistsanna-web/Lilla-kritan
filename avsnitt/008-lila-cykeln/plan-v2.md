@@ -236,3 +236,8 @@ Avsnittstid = sångtid + **10,6** (förspelet under ritandet): sångintrot 7,3 s
 ## 2026-12-01: 1:57, blomdansen och bollen (Sanna: "a bit jagged cuts for flowers and ball and fjäril goes away and moves suddenly")
 - 103,45–115,1 är en enda bild: samma kamera (`KAMANG`), hunden på ett ställe, bollen, blommorna och fjärilen (`FJ`) går vidare utan hopp. Hon är kvar hela vägen, och lyfter från hjälmen i s10b.
 - Släta kanter: `scener/lager/slata.py` → `tulpan-slat.png`, `boll-slat.png` (bara 008; originalen i rekvisita orörda). Styrrörets krage på cykeln slätad.
+
+## 2026-12-04: övergången till blomdansen och hemvägen (Sanna: "bättre övergång", "slutet kändes utdraget")
+- Tredje boing: bollen studsar mot kameran och fyller bilden (`linsboll`), blomdansen börjar bakom den och bollen studsar ut uppe till höger.
+- Hemvägen från 204,9 med en händelse per sekund: bollen studsar efter cykeln och fjärilen följer den (s17a, s17b), tulpanerna längs vägen har ansikten och vinkar, kaninen och räven väntar och vinkar (s16v), cykeln rullar in och stannar, klockan plingar, fjärilen landar på nosen och irisen sluter sig på sista ackordet (s16c, s16d).
+- Slutrenderad 4/12 13:22, QA utan anmärkning (introts egen krita är från före 052), uppe på feedbacksidan som 008 (granska).
