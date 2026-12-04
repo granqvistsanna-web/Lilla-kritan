@@ -2784,7 +2784,7 @@
    [
     "06-leker-med-bollen",
     "Jaså, du leker med bollen!",
-    "[happy] Oh, fun! The bunny is playing ball!"
+    "[happy] Oh, playing ball! Fun!"
    ],
    [
     "07-behover-du-kissa",
@@ -2794,7 +2794,7 @@
    [
     "08-leka-mer",
     "Nähä? Du vill leka mer med bollen.",
-    "[chuckles] No? The bunny wants to play some more."
+    "[chuckles] No? Okay, more ball first!"
    ],
    [
     "09-vickar-annu-mer",
@@ -2804,12 +2804,12 @@
    [
     "10-du-behover-kissa",
     "Jaha, du behöver kissa! Då går vi till pottan.",
-    "[warm] Aha! The bunny needs to pee! Okay, let's go to the potty."
+    "[warm] Aha! Time to pee! Okay, little bunny, let's go to the potty."
    ],
    [
     "11-bollen-kan-vanta",
     "Lägg bollen bredvid pottan. Den kan vänta på dig.",
-    "[cheerful] The ball goes right next to the potty. It can wait!"
+    "[cheerful] Ball by the potty. There! It can wait for you."
    ],
    [
     "12-satta-dig-pa-pottan",
@@ -2824,17 +2824,17 @@
    [
     "14-nu-sitter-du",
     "Nu sitter du på pottan.",
-    "[warm] There! The bunny is sitting on the potty."
+    "[warm] There! All set on the potty."
    ],
    [
     "16-svart-att-sitta-still",
     "Hm. Det är svårt att sitta still och vänta.",
-    "[warm] Hmm. It's hard to sit still and wait."
+    "[warm] Hmm. Sitting still is hard, huh?"
    ],
    [
     "17-kritan-ritar-nagot",
     "Titta! Kritan ritar något vid pottan.",
-    "[happy] Look! The crayon is drawing something by the potty."
+    "[happy] Look! The crayon is drawing something!"
    ],
    [
     "18-en-bok",
@@ -2879,7 +2879,7 @@
    [
     "27-kissade-i-pottan",
     "Ja! Kaninen kissade i pottan!",
-    "[happy] Yay! The bunny went pee in the potty!"
+    "[happy] Yay! Pee in the potty!"
    ],
    [
     "28-sa-bra",
@@ -2904,22 +2904,22 @@
    [
     "32-hamtar-toarullen",
     "Kaninen hämtar toarullen. Hopp, hopp!",
-    "[cheerful] The bunny goes to get the toilet paper. Hop, hop!"
+    "[cheerful] Let's get the toilet paper. Hop, hop!"
    ],
    [
     "33-torka-klart",
     "Dags att torka sig med papperet. Torka, torka … klart!",
-    "[warm] Time to wipe with the paper. Wipe, wipe… all done!"
+    "[warm] Time to wipe. Wipe, wipe, wipe… all done!"
    ],
    [
     "34-tommer-pottan",
     "Nu tömmer kaninen pottan i toaletten.",
-    "[cheerful] Now the bunny empties the potty into the toilet."
+    "[cheerful] Pick up the potty… and into the toilet it goes!"
    ],
    [
     "35-spolar",
     "Och så spolar kaninen. Schhh!",
-    "[playful] And flush it all away. Whoosh!"
+    "[playful] Push the button… whoosh!"
    ],
    [
     "36-hej-da-kisset",
@@ -2929,12 +2929,12 @@
    [
     "37-tvattar-tassarna",
     "Dags att tvätta tassarna! Tvål och vatten. Tvätta, tvätta!",
-    "[happy] Time to wash those paws! Soap and water. Scrub, scrub!"
+    "[happy] Paws in the water! Soap… scrub, scrub!"
    ],
    [
     "38-torkar-tassarna",
     "Och torkar tassarna på handduken. Så!",
-    "[happy sigh] Then dry them on the towel. There we go!"
+    "[happy sigh] Now the towel! Rub, rub… there we go!"
    ],
    [
     "39-kritan-ritar-igen",
@@ -2982,7 +2982,7 @@
     "[warm] See you soon! [chuckles]"
    ]
   ],
-  "manusAt": "2026-12-04 14:31"
+  "manusAt": "2026-12-04 14:36"
  },
  "055-en": {
   "name": "Räven borstar tänderna (engelska)",
