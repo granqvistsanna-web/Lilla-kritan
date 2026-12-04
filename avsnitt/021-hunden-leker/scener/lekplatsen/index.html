@@ -62,7 +62,8 @@
 <script src="/verktyg/kant.js"></script>
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module">
-import { RADER, ROST, KLIV, L as LANGD } from '/avsnitt/021-hunden-leker/storyboard/rader.mjs';
+import { RADER, ROST, KLIV, ORD, L as LANGD } from '/avsnitt/021-hunden-leker/storyboard/rader.mjs';   // ?en: rader.mjs läser sidans ?en själv (Shannys ROST, ORD, pauserna)
+const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';   // ?en: engelska versionen, 2026-12-04
 const $ = id => document.getElementById(id);
 const A = '/assets/', SAK = A + 'bakgrunder/lekplatsen-saker/';
 const PLATTA = A + 'bakgrunder/lekplatsen/lekplatsen.png', FORGRUND = A + 'bakgrunder/lekplatsen/lekplatsen-forgrund.png';
@@ -235,7 +236,7 @@ let acc = 0;
 const RAD = RADER.filter(r => r.id !== '00').map(r => { const s = acc; acc += r.d; return { ...r, s }; });
 const R = Object.fromEntries(RAD.map(r => [r.id, r]));
 const SVART = 0.6, DURATION = RAD.at(-1).s + RAD.at(-1).d + SVART;
-const DAR = { 15: 2.83, 16: 1.80, 20: 2.01 }, HOPP = [3.14, 3.71], LEK19 = 6.0;   // samma som rader.mjs: "där" och "hopp" i replikerna
+const DAR = ORD.dar, HOPP = ORD.hopp, LEK19 = 6.0;   // ur rader.mjs ORD (sv/en): "där"/"there" och "hopp"/"jump" i replikerna
 
 // Ritintrot: kroppen (uppmätt ur hugo-body.png), öronen, ansiktet, armarna, benen och svansen, ett drag per del, ca 7 s
 const KROPP = [[511, 206], [580, 216], [643, 245], [694, 290], [735, 341], [762, 398], [784, 457], [795, 520], [796, 584], [782, 650], [755, 714],
@@ -532,18 +533,22 @@ const E = 'assets/ljud/effekter/';
 // ersatte det "yes"-lika ljudet; tagning 1 valdes utan att lyssnas på, byt nummer i rader.mjs om en annan låter mer som ordet).
 const SAKNAS = { '3 null': ['vov-ja/vov-ja-2', 0.4] };
 const VOVJA = {};
+// ?en: hundens hej och hej då på engelska ("Hi!", "Bye-bye!", effekter/vov-hej-en/, vov-hejda-en/)
+const EN_LJUD = { 'vov-hej/vov-hej-3': 'vov-hej-en/vov-hej-3', 'vov-hejda/vov-hejda-1': 'vov-hejda-en/vov-hejda-1', 'vov-hejda/vov-hejda-2': 'vov-hejda-en/vov-hejda-2' };
+const ROSTMAPP = 'assets/ljud/roster/hunden-leker';   // + X; skriven så att qa-scen.py hittar mappen
 // De nya vov-ja ("ja!") och vov-hejda är mastrade mycket hetare (−6 / −9 LUFS) än resten av hundens röst (vov-babbel, vov-fniss ca −19 vid 1,6):
 // vov-ja sänks till ca −15 LUFS, vov-hejda ytterligare ner (ca −16, Sanna 2026-11-11 "turn down dog hejdå"). Malin ligger på ca −7.
-const VOL = f => /^vov-hejda/.test(f) ? 0.38 : /^vov-ja/.test(f) ? 0.55 : /^vov|flamt/.test(f) ? 1.6 :
+// vov-hej-en ('Hi!') är mastrad på −8 LUFS mot den svenska vov-hej-3:s −19: samma nivå som vov-hejda (0,38 → ca −16), inte vov-babbels 1,6
+const VOL = f => /^vov-hejda|^vov-hej-en/.test(f) ? 0.38 : /^vov-ja/.test(f) ? 0.55 : /^vov|flamt/.test(f) ? 1.6 :
    /^(glitter|tindra)/.test(f) ? 0.9 : /^(lysmask|glimt)/.test(f) ? 0.5 : /^nos/.test(f) ? 2.0 : /^landa-mjuk/.test(f) ? 0.8 : /^gasp/.test(f) ? 0.7 : /^smasteg/.test(f) ? 0.9 : /^(rull|svansvift|boing|trav|smasteg|hopp-mjuk|hink-dunk)/.test(f) ? 1.0 : 1.2;   // nos +6 dB (QA: −22 dBFS, hördes knappt)
 function ljud() {
   const ut = [];
   for (const r of RAD) {
-    for (const [n, o] of r.malin || []) if (ROST[n - 1][2] !== 'saknas') ut.push({ t: r.s + o, fil: `assets/ljud/roster/hunden-leker/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
+    for (const [n, o] of r.malin || []) if (ROST[n - 1][2] !== 'saknas' && ROST[n - 1][1] > 0) ut.push({ t: r.s + o, fil: ROSTMAPP + X + `/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
     for (let [f, o, lg] of r.ljud || []) { const byt = SAKNAS[r.id + ' ' + f]; let v;
       if (byt) [f, v] = byt;
       if (VOVJA[f]) f = VOVJA[f];
-      if (f && !f.startsWith('krita-ritar')) ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: v ?? VOL(f), ...(lg ? { langd: lg, fade: 0.3 } : {}) }); }
+      if (f && !f.startsWith('krita-ritar')) ut.push({ t: r.s + o, fil: E + (EN && EN_LJUD[f] || f) + '.m4a', vol: v ?? VOL(EN && EN_LJUD[f] || f), ...(lg ? { langd: lg, fade: 0.3 } : {}) }); }
   }
   ut.push({ t: INN, fil: E + 'krita-ritar/krita-ritar-1.m4a', vol: 1.1, langd: 7, loop: true, fade: 0.4 });   // kritan ritar konturen
   ut.push({ t: R['4b'].s, fil: E + 'krita-ritar/krita-ritar-2.m4a', vol: 1.0, langd: 4, loop: true, fade: 0.3 });   // kritan ritar bollen

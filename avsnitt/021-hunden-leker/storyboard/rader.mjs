@@ -5,7 +5,10 @@
 //
 // Längderna i ROST är uppmätta (ffprobe) på Malins tagning i assets/ljud/roster/hunden-leker/ (rost.txt, 2026-11-11).
 // Byts en fil med samma namn: node avsnitt/021-hunden-leker/storyboard/mat-rost.mjs (raderna räknar sina tider ur L(n)).
-export const ROST = [
+// EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04.
+// Raderna 09 ("Ska vi säga tack?"), 22 och 23 finns inte på engelska (längd 0): Malin säger direkt "Thank you, crayon!".
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : [
   ['01-kritan-ritar', 1.70], ['02-vad-blir-det', 1.56], ['03-hund', 1.93], ['04-hej-hunden-hej', 2.03], ['05-hunden-har-visst', 3.15],
   ['06-vad-gor', 2.03], ['07-titta-kritan-ritar', 2.34], ['08-boll-varsagod-hunden', 2.88], ['09-saga-tack', 0.86], ['10-tack', 1.71],
   ['11-puffar-hunden-bollen', 2.88], ['12-ni-pratar-visst', 2.17], ['13-bollen-hoppade-ner', 2.94], ['14-bollen-rulla', 1.48], ['15-rulla-rulla-dar', 4.63],
@@ -29,10 +32,16 @@ export const TEXT = ['Kritan ritar …', 'Hm … vad blir det nu?', 'Oj! En hund
   'Tack, kritan!', 'Kliv … kliv … kliv!', 'Där är bollen! Ner med den!', 'Och ner igen. Hopp!'];
 
 export const L = n => ROST[n - 1][1];
-// var "där!" börjar i "Rulla, rulla … där!" (silencedetect −35 dB på tagningen); bollen stannar och vov-ja hörs där
-const DAR = { 15: 2.83, 16: 1.80, 20: 2.01 };
-const HOPP = [3.14, 3.71], LEK = 6.0;
-export const KLIV = [0.02, 1.47, 3.09];   // var orden börjar i "Kliv … kliv … kliv!" (uppmätt på ljudstyrkan, bildsessionen 2026-11-11)   // LEK: hunden leker själv innan Malin säger "Nu leker hunden" (Sanna 2026-11-11)   // "Hopp," och "hopp!" i replik 24 (whisper ord för ord): skutten landar på orden
+// Ordtider inne i replikerna, s från replikens början (receptändring 3: sv och en här, scenen läser bara ORD).
+//   dar   var "där!"/"there!" börjar i "Rulla, rulla … där!" (15, 16, 20): bollen stannar och vov-ja hörs där
+//         (sv: silencedetect −35 dB på tagningen; en: whisper -ml 1 på Shannys filer, 4/12)
+//   hopp  "Hopp," och "hopp!" / "Jump, jump!" i replik 24: skutten landar på orden
+//   kliv  var orden börjar i "Kliv … kliv … kliv!" / "Up… up… up!" (stege-6, uppmätt på ljudstyrkan, bildsessionen 2026-11-11)
+export const ORD = EN
+  ? { dar: { 15: 1.64, 16: 1.38, 20: 1.65 }, hopp: [1.27, 1.88], kliv: [0.04, 0.63, 1.30] }
+  : { dar: { 15: 2.83, 16: 1.80, 20: 2.01 }, hopp: [3.14, 3.71], kliv: [0.02, 1.47, 3.09] };
+const DAR = ORD.dar, HOPP = ORD.hopp, LEK = 6.0;
+export const KLIV = ORD.kliv;   // LEK: hunden leker själv innan Malin säger "Nu leker hunden" (Sanna 2026-11-11)
 
 export const RADER = [
   { id: '00', d: 1.0, plats: 'Intro', bild: 'Lilla Kritans logotyp i 1 s. Ingen jingel, inget titelkort (Sanna 2026-11-11)', ljudtext: '–', ansikte: '–' },
@@ -60,6 +69,9 @@ export const RADER = [
   { id: '4c', d: 0.4 + L(8) + 0.4, plats: 'Lekplatsen, bollens utsnitt → helbild (klipp mitt i)', malin: [[8, 0.4]], ljud: [['glitter/glitter-2', 0.1]],
     bild: 'Den riktiga bollen fylls i inifrån och guppar en gång på marken. Kritan flyger ut uppe till höger', ljudtext: 'glitter', ansikte: 'förvånad' },
 
+  // Engelska: ingen tack-fråga (Malin säger direkt "Thank you, crayon!" i rad 6), så tackpausen blir kort: hunden ser bollen, öronen upp, vov-ja
+  EN ? { id: '5', d: 1.6, plats: 'Lekplatsen, halvbild hunden och bollen', ljud: [['vov-ja/vov-ja-1', 0.8]],
+    bild: 'Hunden tittar på bollen (riktning höger), öronen reser sig. Kort paus, ingen tack-fråga på engelska', ljudtext: 'nyfiket `vov-ja`', ansikte: 'nyfiken' } :
   { id: '5', d: 0.3 + L(9) + 1.8, plats: 'Lekplatsen, halvbild hunden och bollen', malin: [[9, 0.3]], ljud: [['vov-ja/vov-ja-1', 0.3 + L(9) + 1.3]],
     bild: 'Hunden tittar på bollen (riktning höger), öronen reser sig. Paus 2,5 s (1,8 + GLES 0,7): barnet säger tack (Sanna 2026-11-11 "make tack scene a bit faster")', ljudtext: 'nyfiket `vov-ja` sent i pausen', ansikte: 'nyfiken' },
   { id: '6', d: L(10) + 0.9, plats: 'Samma', malin: [[10, 0.0]], ljud: [['vov-ja/vov-ja-3', L(10) + 0.1], ['svansvift/svansvift-1', L(10) + 0.45]],
@@ -131,3 +143,12 @@ export const RADER = [
 
 export const GLES = 0.7;   // 020 runda 5: "malin narration a bit more spaced out, slower pace in video"
 for (const r of RADER) if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLES;
+
+// Engelska (Sanna 4/12: "Shanny is overall a bit too fast. In between lines need pauses and time for reactions."): rösten saktas
+// aldrig ner (minnet malin-taltempo). I stället PAUS_EN efter varje rad med en replik och ett reaktionsslag SLAG_EN (s) efter frågor och
+// händelser, där hundens svar, öronen, skutten eller leendet hinner synas före nästa replik. Läggs sist i raden, så att allt inne i
+// raden (ljuden, ORD, rörelserna) står kvar på sina tider. Inte i ritintrot. Bara EN (som 060).
+export const PAUS_EN = 0.6;
+export const SLAG_EN = { '1': 0.4, '3': 0.8, '4c': 0.6, '6': 0.4, '7': 0.6, '8': 0.4, '9': 0.6, '10': 0.6, '13': 0.8, '15': 0.4, '16': 0.4,
+  '17': 0.6, 'st1': 0.6, 'st2': 0.8, 'st4': 0.6, 'st5': 0.4, 'st6': 0.4, 'st7': 0.6, 'st8': 0.4, '19b': 0.6, '20': 0.4 };
+if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);
