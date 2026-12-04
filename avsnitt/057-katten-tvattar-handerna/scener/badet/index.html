@@ -78,7 +78,8 @@ const KRAN = [HX + (598 - 401) * HK, RIM - (177 - 44) * HK];
 const HANDDUK_POS = [HX + 520, 170, 300];
 let VID, PALL_KS, PALL_X0, PALL_Y0, STEG1;
 
-let L, G, BLINKA, TT = 0, ZOOM = 1, RAD = [], RR = {}, IDX = {}, ROSTER = [], BORTA = {}, FARG = {}, DURATION = 0, PK;
+let L, G, BLINKA, TT = 0, ZOOM = 1, RAD = [], RR = {}, IDX = {}, ROSTER = [], BORTA = {}, FARG = {}, ORD = {}, DURATION = 0, PK;
+const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';   // ?en: engelska (rader-en.json, Shannys röst), 2026-12-04
 const SVART = 0.6;
 const LN = n => ROSTER[n - 1][1];
 const M = (id, n) => RR[id].malin.find(x => x[0] === n)[1];
@@ -387,7 +388,7 @@ const S = {
   // tvålen skummar lite medan Malin säger handlingen, det stora skummet kommer på "Oj!" (whisper: 2,46 s in i replik 23)
   // först blöts högra tassen under strålen (strålen slutar på tassen), sedan möts tassarna framför bröstet, tvålen kommer dit och
   // tassarna gnuggar lugnt; skummet växer på tassarna och följer dem, strålen faller i handfatet när tassen gått därifrån
-  '13': (tl, d) => { const OJ13 = 0.8 + 2.42, ta = del(0.45, 0.95, tl), in_ = del(0.4, 0.95, tl);   // Malin på 0,8, när tvålen kommer
+  '13': (tl, d) => { const OJ13 = 0.8 + ORD.skum[23], ta = del(0.45, 0.95, tl), in_ = del(0.4, 0.95, tl);   // Malin på 0,8, när tvålen kommer
     const re = tl > 0.8 + LN(23) + 0.05;   // reaktionsslaget: närbild, förtjust, öronen upp
     const gk = del(0.95, 1.35, tl) * (1 - 0.6 * (re ? 1 : 0));
     return BAD({ kam: re ? K_NARA_ANS() : K_NARA_TASS, f: F(re ? 'jatteglad' : 'glad', re ? {} : { titt: [lerp(10, 0, in_), lerp(10, 8, in_)] }), p: L.blandaPose(A20({ armar: [20, -20] }), gnugg(tl, gk), in_), armR: [0, 22 * (1 - in_)], kran: del(0, 0.4, tl),
@@ -420,7 +421,7 @@ const S = {
     return BAD({ f: F('nyfiken', { titt: [-14 * v, tl < 0.6 ? 10 : 2] }), p: visa(tl, { rikt: -0.4 * v }), farg: ORA, tval: TVAL, skum: 1 }); },
   '19a': (tl, d) => BAD({ f: F('nyfiken'), p: A20(), farg: ORA, tval: TVAL, skum: 1 }),
   // närbild örat: den blå fläcken; efter ca 3 s skimrar den svagt
-  '19b': (tl, d) => { const g = tl - (0.3 + LN(31) - 2.0 + 3.0);
+  '19b': (tl, d) => { const g = tl - (0.3 + LN(31) - ORD.klipp[31] + 3.0);
     return BAD({ kam: K_NARA_ORA(), f: F('nyfiken'), p: A20(), farg: ORA, oraSkim: 0.4 * del(0, 0.6, g) }); },
   // fläcken skimrar tydligt, örat vippar
   '20': (tl, d) => { const v = oronVipp(tl, 0.6 + LN(32));
@@ -589,12 +590,12 @@ function rita(t) {
 
 // --- Ljudet -----------------------------------------------------------------------------------------------------------------
 const E = 'assets/ljud/effekter/';
-const VOL = f => /^mjau-gullig\/mjau-gullig-8/.test(f) ? 0.7 : /^(mjau|mjau-)/.test(f) ? 0.85 : /^(glitter|tindra|glimt)/.test(f) ? 0.85 :
+const VOL = f => /^mjau-gullig(-en)?\/mjau-gullig-8/.test(f) ? 0.7 : /^(mjau|mjau-)/.test(f) ? 0.85 : /^(glitter|tindra|glimt)/.test(f) ? 0.85 :
   /^(tass|plask)/.test(f) ? 0.7 : /^droppar/.test(f) ? 0.8 : /^handduk-gnugg/.test(f) ? 1.2 : /^kran/.test(f) ? 0.8 : /^pop/.test(f) ? 0.9 : 1.0;
 function ljud() {
   const ut = [];
   for (const r of RAD) {
-    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/katten-tvattar-handerna/${ROSTER[n - 1][0]}.m4a`, vol: 2.5 });
+    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/katten-tvattar-handerna${X}/${ROSTER[n - 1][0]}.m4a`, vol: 2.5 });
     for (const [f, o, v] of r.ljud || []) if (f && !/^(krita-ritar|skogsljud|badrumsljud)\//.test(f))
       ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: VOL(f) * (v != null ? v / 0.7 : 1), ...(/^handduk-gnugg/.test(f) ? { langd: 1.4, fade: 0.3 } : {}) });
   }
@@ -610,8 +611,8 @@ function ljud() {
 window.seek = t => { window.stilla = true; rita(t); };
 window.ready = (async () => {
   LF_PENSEL = await linjeFargAv(PENSEL);
-  const { RADER, ROST, BORTA: B, FARG: FG } = await (await fetch('/avsnitt/057-katten-tvattar-handerna/scener/badet/rader.json')).json();
-  ROSTER = ROST; BORTA = B; FARG = FG; let acc = 0;
+  const { RADER, ROST, BORTA: B, FARG: FG, ORD: O } = await (await fetch(`/avsnitt/057-katten-tvattar-handerna/scener/badet/rader${X}.json`)).json();
+  ROSTER = ROST; BORTA = B; FARG = FG; ORD = O; let acc = 0;
   RAD = RADER.filter(r => r.id !== '00').map(r => { const s = acc; acc += r.d; return { ...r, s }; });
   RR = Object.fromEntries(RAD.map(r => [r.id, r])); IDX = Object.fromEntries(RAD.map((r, i) => [r.id, i]));
   DURATION = acc + SVART; window.DURATION = DURATION;

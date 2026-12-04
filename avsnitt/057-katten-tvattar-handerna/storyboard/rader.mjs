@@ -7,7 +7,9 @@
 // Malins repliker, tagning A 2026-11-25, normaliserade till −3 dBFS. Filnamn och text ur ../rost.txt, längderna ur
 // ../rost-langder.txt. Mät om om tagningen byts. Pauserna är manusets.
 export const UPPSKATTAD = false;
-export const ROST = [
+// EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : [
   ['01-kritan-ritar', 1.93, 'Kritan ritar …'],
   ['02-vad-blir-det', 1.88, 'Hm … vad blir det nu?'],
   ['03-oj-en-pensel', 2.16, 'Oj! En pensel!'],
@@ -59,10 +61,18 @@ export const L = n => ROST[n - 1][1];
 // avtrycken fylls i på färgorden. Mät om om tagningen byts.
 // 06/07 och 12/13 omklippta 2026-11-25 (grind 6, qa-scen: slutet av "dag" och "idé" låg i nästa fil); FARG[7] −0,22 s
 // 08 11 13 14 17 18 23 33 36 38 39: tydligare repliker, tagning 2 generation 2 (2b) 2026-11-25; BORTA[33] mätt med whisper
-export const BORTA = { 26: 4.04, 27: 3.93, 33: 4.20 };
-export const FARG = { 7: [1.98, 4.08], 35: [0.95, 2.6, 4.1], 40: [1.7, 3.1, 4.6] };
+// Alla tider inne i replikerna står i ORD (sv + en, scenen läser dem ur rader.json): borta = "borta"/"gone", farg = färgorden,
+// skum = "Oj!"/"Whoa" i 23 (skummet växer), klipp = rad 19a:s längd (klippet till örat vid andra frågan i 31),
+// tackpaus = pausen efter 21 (svenska: barnet säger tack; engelska: Malin tackar själv, receptändring 7).
+// Engelska 2026-12-04: whisper -ml 1 + silencedetect −35 dB på Shannys filer. I 35 spricker den blå bubblan på "Pop!".
+export const ORD = EN
+  ? { borta: { 26: 3.45, 27: 3.45, 33: 3.08 }, farg: { 7: [1.8, 3.35], 35: [0.25, 1.5, 4.15], 40: [1.35, 2.45, 3.6] },
+      skum: { 23: 1.0 }, klipp: { 31: 2.05 }, tackpaus: 1.2 }
+  : { borta: { 26: 4.04, 27: 3.93, 33: 4.20 }, farg: { 7: [1.98, 4.08], 35: [0.95, 2.6, 4.1], 40: [1.7, 3.1, 4.6] },
+      skum: { 23: 2.42 }, klipp: { 31: 2.0 }, tackpaus: 2.5 };
+export const BORTA = ORD.borta, FARG = ORD.farg;
 
-const MJAU = (n, o, v) => [`mjau-gullig/mjau-gullig-${n}`, o, v];   // 1 hej, 2 förtjust/glatt svar, 3 fniss, 4 mysig suck, 5 nyfiken, 6 trumpen, 7 pratar, 8 hej då
+const MJAU = (n, o, v) => [EN && [1, 8].includes(n) ? `mjau-gullig-en/mjau-gullig-${n}` : `mjau-gullig/mjau-gullig-${n}`, o, v];   // engelska "Hi!"/"Bye-bye!"   // 1 hej, 2 förtjust/glatt svar, 3 fniss, 4 mysig suck, 5 nyfiken, 6 trumpen, 7 pratar, 8 hej då
 const BADRUM = ['badrumsljud/badrumsljud-2', 0, 0.25];
 
 export const RADER = [
@@ -105,11 +115,11 @@ export const RADER = [
     bild: 'Den riktiga tvålen fylls i inifrån, kritan flyger ut. Öronen upp. *Varsågod*', ljudtext: '`glitter`, `mjau-ooo`', ansikte: 'förvånad → glad' },
   { id: '10b', d: 1.0 + L(20) + 1.6, plats: 'Handfatet, närbild', malin: [[20, 1.0]], ljud: [MJAU(4, 1.3 + L(20))],
     bild: 'Katten lutar sig mot tvålen och nosar (nosen puffar), blundar. **Pausen:** mysig suck med spinn', ljudtext: 'mysig suck', ansikte: 'blundar, ler' },
-  { id: '11', d: 0.2 + L(21) + 2.5, plats: 'Tvålen och katten, nära', malin: [[21, 0.2]], ljud: [['mjau-fraga/mjau-fraga-2', 0.4 + L(21)]],
+  { id: '11', d: 0.2 + L(21) + ORD.tackpaus, plats: 'Tvålen och katten, nära', malin: [[21, 0.2]], ljud: [['mjau-fraga/mjau-fraga-2', 0.4 + L(21)]],
     bild: 'Katten tittar på tvålen. Paus 2,5 s: barnet säger tack', ljudtext: 'nyfiket mjau', ansikte: 'nyfiken' },
   { id: '12', d: 0.5 + L(22) + 1.2, plats: 'Närbild ansiktet', malin: [[22, 0.5]], ljud: [['mjau-aah/mjau-aah-2', 0.7 + L(22)]],
     bild: 'Katten nickar direkt på *Tack!*', ljudtext: 'förtjust mjau', ansikte: 'jätteglad' },
-  { id: '13', d: 0.8 + L(23) + 1.1, plats: 'Handfatet, halvbild → närbild på mjauet', malin: [[23, 0.8]], ljud: [BADRUM, ['skrubb/skrubb-1', 0.3], ['puff/puff-1', 0.75, 0.45], ['puff/puff-2', 1.75, 0.45], ['moln-puff/moln-puff-2', 0.8 + 2.42, 0.4], ['mjau-ooo/mjau-ooo-2', 0.9 + L(23)]],   // kranen rinner 13–16: en loop i scenens ljud()
+  { id: '13', d: 0.8 + L(23) + 1.1, plats: 'Handfatet, halvbild → närbild på mjauet', malin: [[23, 0.8]], ljud: [BADRUM, ['skrubb/skrubb-1', 0.3], ['puff/puff-1', 0.75, 0.45], ['puff/puff-2', 1.75, 0.45], ['moln-puff/moln-puff-2', 0.8 + ORD.skum[23], 0.4], ['mjau-ooo/mjau-ooo-2', 0.9 + L(23)]],   // kranen rinner 13–16: en loop i scenens ljud()
     bild: 'Kranen rinner, tvålen mellan tassarna (klappen), skummet växer i tre steg', ljudtext: '`skrubb`, `kran`', ansikte: 'glad' },
   { id: '14', d: 0.8 + L(24) + 1.7, plats: 'Närbild ansiktet', malin: [[24, 0.8]], ljud: [['puff/puff-3', 0.85, 0.5], MJAU(3, 1.2 + L(24))],
     bild: 'En skumtuss landar under hakan: skumskägg. Katten tittar ner på den. **Pausen:** fniss-mjau', ljudtext: 'fniss-mjau', ansikte: 'fnissig, tittar ner' },
@@ -125,9 +135,9 @@ export const RADER = [
     bild: 'Svansen vippar', ljudtext: '–', ansikte: 'jätteglad' },
   { id: '18', d: 0.6 + L(30) + 1.3, plats: 'Samma', malin: [[30, 0.6]], ljud: [['mjau-fraga/mjau-fraga-4', 0.8 + L(30)]],
     bild: 'Katten tittar på tassarna, sedan åt vänster och höger. Den blå fläcken på högra örat syns lite', ljudtext: 'frågande mjau', ansikte: 'nyfiken' },
-  { id: '19a', d: 2.0, plats: 'Samma (örat syns)', malin: [[31, 0.3]],
+  { id: '19a', d: ORD.klipp[31], plats: 'Samma (örat syns)', malin: [[31, 0.3]],
     bild: '*Kan du hjälpa katten?* Klipp efter 2 s', ljudtext: 'tyst', ansikte: 'nyfiken' },
-  { id: '19b', d: 0.3 + L(31) - 2.0 + 4.6, plats: 'Närbild örat (klipp)', ljud: [['glimt/glimt-2', 0.3 + L(31) - 2.0 + 3.0, 0.35]],
+  { id: '19b', d: 0.3 + L(31) - ORD.klipp[31] + 4.6, plats: 'Närbild örat (klipp)', ljud: [['glimt/glimt-2', 0.3 + L(31) - ORD.klipp[31] + 3.0, 0.35]],
     bild: 'Den blå fläcken på örat. Paus 5 s; efter ca 3 s skimrar fläcken svagt', ljudtext: 'tyst, `glimt-2` svagt', ansikte: 'nyfiken' },
   { id: '20', d: 0.4 + L(32) + 1.2, plats: 'Samma', malin: [[32, 0.4]], ljud: [['glimt/glimt-1', 0.2, 0.6], ['mjau-oj/mjau-oj-1', 0.6 + L(32)]],
     bild: 'Fläcken skimrar tydligt, örat vippar', ljudtext: '`mjau-oj`, `glimt`', ansikte: 'förvånad' },
