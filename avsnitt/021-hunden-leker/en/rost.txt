@@ -1,0 +1,31 @@
+01-kritan-ritar  [warm] Here comes the crayon…
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+03-hund  [happy] Oh! A puppy!
+04-hej-hunden-hej  [happy] Hi there, little puppy!
+05-hunden-har-visst  [warm] Aww. Nothing to play with?
+06-vad-gor  [curious] Hmm… what should we do?
+07-titta-kritan-ritar  [happy] Look! The crayon is drawing something!
+08-boll-varsagod-hunden  [happy] A ball! Here you go, little puppy.
+10-tack  [happy] Thank you, crayon!
+11-puffar-hunden-bollen  [surprised] Whoa! A nose boop!
+12-ni-pratar-visst  [laughs] Woof… boing! Woof… boing!
+13-bollen-hoppade-ner  [surprised] Oh! Right into the bucket!
+14-bollen-rulla  [curious] Ready to roll?
+15-rulla-rulla-dar  [cheerful] Roll, roll… there! Behind the boot.
+16-rulla-rulla-dar  [cheerful] Roll, roll… there! Behind the playhouse.
+17-ar-bollen-borta  [surprised] Uh-oh! The ball is gone! Where did it go?
+18-hjalpa-hunden-se  [warm] Can you help the puppy? Can you see the ball?
+19-dar-bakom-rutschkanan  [happy] There it is! Behind the slide!
+20-rulla-rulla-dar  [cheerful] Roll, roll… there!
+21-ar-hunden-glad  [happy] Yay! You found your ball!
+24-leker-hunden-hopp  [cheerful] Playtime! Jump, jump!
+25-hej-hunden-hej  [happy] Bye-bye, little puppy! Bye-bye, ball!
+26-hej-ses-snart  [warm] See you soon!
+stege-1-pa-taket  [surprised] Uh-oh! Up on the roof!
+stege-2-hur-na  [curious] Too high? Hmm… how can we reach it?
+stege-3-ritar-igen  [happy] Look! The crayon is drawing again!
+stege-4-en-stege  [happy] A ladder! Here you go, little puppy.
+stege-5-tack-kritan  [happy] Thank you, crayon!
+stege-6-kliv  [cheerful] Up… up… up!
+stege-7-ner-med-den  [happy] There's the ball! Off the roof it goes!
+stege-8-ner-igen  [cheerful] And down we go… jump!
