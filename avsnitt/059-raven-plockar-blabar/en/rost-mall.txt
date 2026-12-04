@@ -1,0 +1,44 @@
+01-kritan-ritar  Kritan ritar …
+02-vad-blir-det  Hm … vad blir det nu?
+03-en-blabarsbuske  Oj! En blåbärsbuske!
+04-hej-raven  Hej, räven! Hej, hej!
+05-vad-ska-du-gora  Vad ska du göra i skogen i dag?
+06-plocka-blabar  Jaså, plocka blåbär! Vad kul!
+07-sa-manga-blabar  Titta, så många blåbär på busken!
+08-plockar-med-tassarna  Räven plockar blåbär med tassarna.
+09-tassarna-ar-fulla  Oj! Tassarna är fulla. Ett blåbär rullar iväg!
+10-ett-till-rullar  Oj då. Ett blåbär till rullar iväg.
+11-far-inte-plats  Blåbären får inte plats i tassarna, va?
+12-for-manga  Nej, det är för många blåbär.
+13-var-ska-raven-lagga  Hm … var ska räven lägga blåbären?
+14-kritan-ritar-nagot  Titta! Kritan ritar något.
+15-en-korg  En korg! Varsågod, räven.
+16-ska-vi-saga-tack  Ska vi säga tack?
+17-tack  Tack!
+18-lagger-i-korgen  Räven lägger blåbären i korgen. Plopp, plopp!
+19-ska-du-smaka  Ska du smaka på ett blåbär?
+20-mums  Mums!
+21-vad-gott  Mm, vad gott blåbäret var!
+22-bla-tunga  Ha ha! Räven har blå tunga!
+23-plocka-fler  Ska du plocka fler blåbär i korgen?
+24-ja-bra-ide  Ja, bra idé!
+25-lilla-busken  Först den lilla busken. Plocka, plocka … i korgen!
+26-sitter-hogt  Oj! Blåbären sitter högt uppe på den stora busken.
+27-nar-du-inte  Når du inte blåbären, räven?
+28-for-hogt  Nej, blåbären sitter för högt.
+29-kritan-ritar-igen  Titta! Kritan ritar igen.
+30-en-pall  En pall! Varsågod, räven.
+31-tack-kritan  Tack, kritan!
+32-upp-pa-pallen  Räven kliver upp på pallen. Ett steg … två steg.
+33-stora-busken  Och den stora busken. Plocka, plocka … i korgen!
+34-sa-manga-i-korgen  Titta, så många blåbär i korgen!
+35-finns-det-fler  Finns det fler blåbär? Räven vet inte var.
+36-ser-du-fler-blabar  Kan du hjälpa räven? Ser du fler blåbär?
+37-ja-dar  Ja, där! Bakom stubben!
+38-sista-busken  Och den sista busken. Plocka, plocka … i korgen!
+39-korgen-ar-full  Nu är korgen full av blåbär!
+40-smakar-pa-blabaren  Räven smakar på blåbären. Mums, mums!
+41-bla-nos  Ha ha! Blå nos … och blå tunga!
+42-borsta-tanderna  Sedan får du borsta tänderna, räven.
+43-hej-da-raven  Hej då, räven! Hej då, korgen!
+44-vi-ses-snart  Hej då! Vi ses snart!
