@@ -271,7 +271,8 @@ const glad = (tl, a, b) => 14 * Math.sin(2 * Math.PI * 1.3 * (tl - a)) * del(a, 
 const nej = (tl, a) => { const [sk, sl] = R.skaka(tl, a, a + 1.3); return [{ luta: 6 * sk, oron: [6 * sl, -6 * sl] }, [sk, sl]]; };
 
 // --- Raderna ----------------------------------------------------------------------------------------------------------------
-let L, G, RAD = [], RR = {}, IDX = {}, ROST = [], PAW = {}, DURATION = 0, LJUD = [];
+let L, G, RAD = [], RR = {}, IDX = {}, ROST = [], PAW = {}, ORD = {}, DURATION = 0, LJUD = [];
+const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';   // ?en: engelska (rader-en.json, Shannys röst, zebrans -en-ljud), 2026-12-04
 const SVART = 0.6, SVAR = 1.0;
 const LN = n => ROST[n - 1][1];   // rader.json: ROST = [namn, längd, text]
 const M = (id, n) => RR[id].malin.find(x => x[0] === n)[1];
@@ -299,10 +300,10 @@ const SC = {
   '2': (tl, d) => { const c = M('2', 7) + LN(7) + 0.2, up = del(c + 0.2, c + 0.6, tl);   // dörren glider upp, Malin säger "Titta! Det snöar!", sedan zebran
     return RUM('2', { kam: tl < c ? K.DORR : K.NARA, dorr: del(0.05, 0.7, tl), f: F('jatteglad', { titt: [-14, -8], ogonS: [1.1, 1.1] }), p: P({ rikt: -0.3, oron: [-12 * up, -12 * up] }), svans: glad(tl, c + 0.2, d) }); },
   // vill du gå ut i snön? nickar, glatt skutt på "Ja, vad kul!"
-  '3': (tl, d) => { const kul = 0.4 + LN(9) * 0.72; let [f, p] = nick(F('jatteglad', { titt: [-10, -4] }), P({ rikt: -0.3 }), tl - (0.4 + LN(9) * 0.45), 0.9);   // nicket är klart före skuttet
+  '3': (tl, d) => { const kul = 0.4 + ORD.kul[1]; let [f, p] = nick(F('jatteglad', { titt: [-10, -4] }), P({ rikt: -0.3 }), tl - (0.4 + ORD.kul[0]), 0.9);   // nicket är klart före skuttet
     return RUM('3', { kam: K.HALV, f, p: skutt(p, tl, kul, 20) }); },
   // kläderna på kroken: helbild, närbild kroken, zebran tittar, närbild strumpan
-  '4': (tl, d) => { const m = M('4', 10), krok = m + 1.5, tillbaka = m + 5.0, str = m + 9.6;   // klippen i replikens tystnader (efter "oss.", före "Ja, vad ska vi", före "Ja, strumporna")
+  '4': (tl, d) => { const m = M('4', 10), krok = m + ORD.rad10.krok, tillbaka = m + ORD.rad10.tillbaka, str = m + ORD.rad10.str;   // klippen i replikens tystnader (efter "oss.", före "Ja, vad ska vi", före "Ja, strumporna"; ORD i rader.mjs)
     const kam = tl < krok ? K.HEL : tl < tillbaka ? K.KROK : tl < str ? K.HALV : K.SKROK;
     return RUM('4', { kam, dorr: 1 - del(0.2, 1.0, tl), f: F(tl > str ? 'jatteglad' : 'nyfiken', { titt: [-16, -6] }), p: P({ rikt: -0.4 }),
       skim: tl > krok && tl < tillbaka ? [[KROK[0][0], KROK[0][1] + 90], 0.6 * bump(krok, tillbaka, tl)] : tl > str ? [[S_HANG[0] + 30, S_HANG[1] - 20], 0.7 * bump(str, str + 1.6, tl)] : null }); },
@@ -327,7 +328,7 @@ const SC = {
   '8': (tl, d) => { const n = M('8', 16) - 0.1; if (tl < n) return RUM('8', { kam: K.KORG, zebra: false });
     const [p, skak] = nej(tl, n + LN(16) + 0.1); return RUM('8', { kam: K.NARA, f: FM('tanker', 'ledsen', 0.5), p: P(p), skak }); },
   // lite ledsen: öronen faller, tittar ner, 2 s stilla; öronen lyfts lite på "tillsammans"
-  '9': (tl, d) => { const ner = del(0.3, 1.0, tl), upp = del(M('9', 18) + LN(18) * 0.7, M('9', 18) + LN(18) * 0.7 + 0.5, tl);
+  '9': (tl, d) => { const ner = del(0.3, 1.0, tl), upp = del(M('9', 18) + ORD.upp18, M('9', 18) + ORD.upp18 + 0.5, tl);
     return RUM('9', { kam: K.NARA, svans: -22 * ner * (1 - 0.5 * upp), f: FM('ledsen', 'glad', 0.7 * upp, { titt: [0, 18 * ner * (1 - 0.6 * upp)] }), p: P({ upp: -0.3 * ner * (1 - upp), oron: [-6 * (1 - ner), -6 * (1 - ner)] }) }); },   // uttrycket hänger öronen (28°), posen lägger inget till
 
   // kritan flyger in; ritar mössan i luften, gisspaus, den fylls i pytteliten
@@ -339,7 +340,7 @@ const SC = {
     return RUM('12', { kam: pa ? K.MOSSA : K.RIT, f: F(fn ? 'fnissig' : 'forvanad', { titt: [12 * u, -14 * u] }), p: P({ rikt: 0.15 * u }),
       luft: pa ? null : { typ: 'liten', glid: u }, mossa: pa ? { typ: 'liten' } : null }); },
   // en gång till: den lilla tonas bort, kritan ritar en jättestor, den glider ner över ögonen; "Är du där inne?": kanten lyfts
-  '13': (tl, d) => { const r0 = 0.3 + LN(23), fy = r0 + 2.0, g0 = r0 + 2.3, g1 = g0 + 0.8, m25 = M('13', 25), lyft = bump(m25 + LN(25) * 0.5, m25 + LN(25) + SVAR, tl);
+  '13': (tl, d) => { const r0 = 0.3 + LN(23), fy = r0 + 2.0, g0 = r0 + 2.3, g1 = g0 + 0.8, m25 = M('13', 25), lyft = bump(m25 + ORD.lyft25, m25 + LN(25) + SVAR, tl);
     const pa = tl > g1, fn = tl > m25 + LN(25) + 0.1;
     return RUM('13', { kam: pa ? K.MOSSA : K.RITS, f: F(fn ? 'skrattar' : 'glad', fn ? {} : { titt: [0, -10] }), p: P({ oron: pa ? [-8, -8] : [0, 0] }),
       lillaUt: 1 - del(0, 0.4, tl), luft: pa ? null : { typ: 'stor', ritad: 1, fyll: del(fy, fy + 0.4, tl), glid: del(g0, g1, tl) },
@@ -389,9 +390,9 @@ const SC = {
       f: tl > pa + 1.4 ? F('glad', { lock: [1, 1] }) : F(tl > pa ? 'jatteglad' : 'nyfiken', { titt: [tl < g0 ? -14 : 0, tl < g0 ? 0 : 14] }), p: P({ rikt: tl < g0 ? -0.3 : 0, benY: [0, -34 * ben], ben: [0, -6 * ben], upp: tl > pa + 1.4 ? -0.3 : 0, oron: tl > pa + 1.4 ? [4, 4] : [0, 0] }) }); },   // "Ja, vad skönt!": blundar mysigt
 
   // röd, gul … och blå! plaggen glimtar på färgerna, ett lugnt skutt
-  '25': (tl, d) => { const m = M('25', 53), n = LN(53), gl = (t0, P0) => bump(t0, t0 + 1.0, tl) > 0 ? [P0, 0.9 * bump(t0, t0 + 1.0, tl), 1.2] : null;
+  '25': (tl, d) => { const m = M('25', 53), gl = (t0, P0) => bump(t0, t0 + 1.0, tl) > 0 ? [P0, 0.9 * bump(t0, t0 + 1.0, tl), 1.2] : null;
     // "Strumpor, mössa, halsduk, jacka … och stövlar!": varje plagg glimtar när det nämns
-    const skim = [[0.05, [520, 880]], [0.25, [512, 200]], [0.45, [516, 660]], [0.62, [512, 800]], [0.9, [606, 905]]].map(([k, P0]) => gl(m + n * k, iZ(P0))).find(Boolean) || null;
+    const skim = [[520, 880], [512, 200], [516, 660], [512, 800], [606, 905]].map((P0, i) => gl(m + ORD.klader[i], iZ(P0))).find(Boolean) || null;
     return RUM('25', { kam: [1.6, 1150, 760], svans: glad(tl, 0, d), f: F('stolt'), p: skutt(P(), tl, M('25', 42) + 0.4, 20), skim }); },
   // jackan på andra knoppen glimtar; den sjunker ner bakom zebran och viks fram över magen på "på!", ärmarna kommer
   'J1': (tl, d) => RUM('J1', { kam: K.JKROK, zebra: false, skim: [[J_HANG[0], J_HANG[1] + 90], 0.8 * bump(0.3, d - 0.3, tl), 1.4] }),
@@ -571,7 +572,7 @@ const VOL = f => /gnagg-gullig-8/.test(f) ? 0.8 : /gnagg/.test(f) ? 1.2 : /(glit
 async function ljud() {
   const ut = [];
   for (const r of RAD) {
-    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/zebran-klar-pa-sig/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
+    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/zebran-klar-pa-sig${X}/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
     for (const [f, o] of r.ljud || []) if (!/^krita-ritar\//.test(f)) ut.push({ t: r.s + o, fil: EF + f + '.m4a', vol: VOL(f) });
   }
   const rit = (T, n) => ut.push({ t: T.rit[0], fil: EF + `krita-ritar/krita-ritar-${n}.m4a`, vol: 1.2, langd: T.rit[1] - T.rit[0] + 0.3, loop: true, fade: 0.4 });
@@ -584,8 +585,8 @@ async function ljud() {
 window.seek = t => { window.stilla = true; rita(t); };
 window.ready = (async () => {
   LF = { hals: await linjeFargAv(HALSDUK.bild), mossa: await linjeFargAv(MOSSA.bild) };
-  const data = await (await fetch(E + 'scener/sovrummet/rader.json')).json();
-  ROST = data.ROST; PAW = data.PA; let acc = 0;
+  const data = await (await fetch(E + `scener/sovrummet/rader${X}.json`)).json();
+  ROST = data.ROST; PAW = data.PA; ORD = data.ORD; let acc = 0;
   RAD = data.RADER.map(r => { const s = acc; acc += r.d; return { ...r, s }; });
   RR = Object.fromEntries(RAD.map(r => [r.id, r])); IDX = Object.fromEntries(RAD.map((r, i) => [r.id, i]));
   DURATION = acc; window.DURATION = DURATION;

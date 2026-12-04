@@ -3,6 +3,8 @@
 // d = radens längd i s. malin = [[replikens nr i ../rost.txt, sekunder in i raden]]. ljud = [[fil under assets/ljud/effekter/ utan .m4a,
 // sekunder in i raden]]. Längderna mäts med ffprobe på assets/ljud/roster/zebran-klar-pa-sig/<namn>.m4a. Tills rösten är inspelad
 // (grind 3) uppskattas de ur texten (UPPSKATTAD), så en ny tagning räknar om tiderna av sig själv.
+//   EN=1 node avsnitt/052-zebran-klar-pa-sig/storyboard/rader.mjs -> ../scener/sovrummet/rader-en.json: engelska versionen (Shannys repliker
+//   i roster/zebran-klar-pa-sig-en/ via rostdata-en.mjs, engelska ordtider i ORD, zebrans ljud ur <familj>-en/ där en engelsk fil finns), 2026-12-04
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
@@ -14,15 +16,30 @@ const UPPSKATTAD = [];
 const langd = (namn, text) => existsSync(ROSTER + namn + '.m4a')
   ? +(+execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', ROSTER + namn + '.m4a'])).toFixed(2)
   : (UPPSKATTAD.push(namn), gissa(text));
-export const ROST = rader.map(([namn, text]) => [namn, text, langd(namn, text)]);
+export const EN = globalThis.process?.env.EN === '1';
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : rader.map(([namn, text]) => [namn, text, langd(namn, text)]);
 const L = n => ROST[n - 1][2];
 const PA_MATT = { 11: 1.99, 30: 1.86, 33: 1.97, 39: 1.99, 49: 1.55, 52: 1.43 };   // 49, 52: tagning 4 (2026-11-26)
 // nya repliker (49, 52) innan de mätts: uppskattat ur texten fram till "…"
-const PA = n => PA_MATT[n] ?? +(0.35 + ROST[n - 1][1].split('…')[0].length / 14 + 0.4).toFixed(2);   // "på foten / på huvudet / runt halsen" börjar här i tagning 2 (tystnaden efter "…" slutar, mätt 2026-11-25)
+// Ordtider inne i replikerna (s från replikens början), svenska och engelska (receptändring 3; scenen läser bara ORD ur rader.json):
+//   pa = ordet efter "…" i 11, 30, 33, 39, 49, 52 (plagget landar); rad10 = replik 10: klippen (krok, tillbaka, str), zebrans två ljud
+//   (nyfiken, svar); kul = [nicket, skuttet] i replik 9; upp18 = "tillsammans"/"together" (öronen lyfts); lyft25 = "där inne"/"in there"
+//   (mössans kant lyfts); klader = strumpor, mössa, halsduk, jacka, stövlar i 53 (varje plagg glimtar).
+// Engelska: tystnaderna i Shannys filer (silencedetect) och whisper ord för ord, 2026-12-04. Svenska som förut (bråkdelar av replikens längd).
+export const ORD = EN
+  ? { pa: { 11: 1.21, 30: 1.14, 33: 1.41, 39: 1.16, 49: 1.32, 52: 1.19 },
+      rad10: { krok: 1.3, nyfiken: 1.64, tillbaka: 3.95, svar: 6.5, str: 7.85 },   // ingen lång paus efter "first?": zebran svarar efter "Socks?", närbilden på "Socks first."
+      kul: [1.5, 2.45], upp18: 2.5, lyft25: 1.45, klader: [0.05, 0.86, 1.47, 2.37, 3.48] }
+  : { pa: Object.fromEntries([11, 30, 33, 39, 49, 52].map(n => [n, PA_MATT[n] ?? +(0.35 + ROST[n - 1][1].split('…')[0].length / 14 + 0.4).toFixed(2)])),   // "på foten / på huvudet / runt halsen" börjar här i tagning 2 (tystnaden efter "…" slutar, mätt 2026-11-25)
+      rad10: { krok: 1.5, nyfiken: 2.0, tillbaka: 5.0, svar: 7.3, str: 9.6 },   // replik 10 har 2 s paus efter "… först?" (7,0 s in i filen): zebran svarar där
+      kul: [L(9) * 0.45, L(9) * 0.72], upp18: L(18) * 0.7, lyft25: L(25) * 0.5, klader: [0.05, 0.25, 0.45, 0.62, 0.9].map(k => L(53) * k) };
+const PA = n => ORD.pa[n];
 
 // Zebrans röst: gnagg-mjuk (027, Sannas mjukare tagningar), hej/hej då på svenska ur gnagg-gullig, nej ur gnagg-nej.
 const Z = (k, b = '') => `gnagg-mjuk/gnagg-mjuk-${k}${b ? '-' + b : ''}`;
 const HEJ = 'gnagg-gullig/gnagg-gullig-1c', HEJDA = 'gnagg-gullig/gnagg-gullig-8c', NEJ = 'gnagg-nej/gnagg-nej-3';
+// zebrans svar i replik 10: på svenska det långa pratet i pausen (2,4 s), på engelska ett kort förtjust (pausen är 0,4 s)
+const SVAR10 = EN ? Z('fortjust') : 'gnagg-gullig/gnagg-gullig-7b';
 const SVAR = 1.0;   // pausen där zebran svarar innan Malin reagerar
 export const VANTA = 4.0, HJALP = 5.0, TACK = 1.3;   // gisspausen i ritintrot, frågan till barnet, zebrans svar på "Tack, kritan!" (ingen tack-fråga, Sanna 2026-11-27)
 
@@ -37,7 +54,7 @@ export const RADER = [
   { id: '1b', d: 0.3 + L(5) + SVAR + L(6) + 0.6, malin: [[5, 0.3], [6, 0.3 + L(5) + SVAR]], ljud: [['gnagg-gullig/gnagg-gullig-7', 0.4 + L(5)]], bild: 'halvnära, nickar i pausen' },
   { id: '2', d: 0.6 + L(7) + 0.3 + SVAR + L(8) + 0.6, malin: [[7, 0.6], [8, 0.6 + L(7) + 0.3 + SVAR]], ljud: [['glimt/glimt-1', 0.3], [Z('fortjust'), 0.8 + L(7) + 0.3]], bild: 'närbild fönstret med snön, klipp till zebran' },
   { id: '3', d: 0.3 + L(9) + 0.9, malin: [[9, 0.3]], ljud: [[Z('fniss'), 0.3 + L(9) - 0.6]], bild: 'halvnära, nickar, glatt skutt på "Ja, vad kul!"' },
-  { id: '4', d: 0.4 + L(10) + 0.6, malin: [[10, 0.4]], ljud: [[Z('nyfiken'), 2.4], ['gnagg-gullig/gnagg-gullig-7b', 0.4 + 7.3]], bild: 'helbild → närbild kroken → den blå strumpan' },   // replik 10 har 2 s paus efter "… först?" (7,0 s in i filen): zebran svarar där
+  { id: '4', d: 0.4 + L(10) + 0.6, malin: [[10, 0.4]], ljud: [[Z('nyfiken'), 0.4 + ORD.rad10.nyfiken], [SVAR10, 0.4 + ORD.rad10.svar]], bild: 'helbild → närbild kroken → den blå strumpan' },
 
   // --- Strumpan, och den andra är borta ---
   { id: '5', d: 1.2 + L(11) + 2.0, malin: [[11, 1.2]], ljud: [['strumpa/strumpa-1', 1.2 + PA(11) - 0.3], ['tindra/tindra-3', 1.2 + PA(11) + 0.1], [Z('fortjust', 'b'), 1.4 + L(11)]], bild: 'närbild benen, strumpan glider på' },
@@ -85,7 +102,7 @@ export const RADER = [
   { id: 'S3', d: 1.4 + L(52) + 1.6, malin: [[52, 1.4]], ljud: [['swoosh/swoosh-1', 1.2], ['landa-mjuk/landa-mjuk-1', 1.4 + PA(52)], ['tindra/tindra-3', 1.4 + PA(52) + 0.15], [Z('fniss'), 1.4 + PA(52) + 1.3]], bild: 'stövlarna hoppar från dörren till hovarna, glad närbild på benen' },
 
   // --- Färdig, hej då ---
-  { id: '25', d: 0.6 + L(53) + 0.3 + L(42) + 1.0, malin: [[53, 0.6], [42, 0.6 + L(53) + 0.3]], ljud: [0.05, 0.25, 0.45, 0.62, 0.9].map((k, i) => [`glimt/glimt-${1 + i % 2}`, 0.6 + L(53) * k]).concat([[Z('fortjust', 'b'), 1.2 + L(53) + 0.3 + L(42)]]),
+  { id: '25', d: 0.6 + L(53) + 0.3 + L(42) + 1.0, malin: [[53, 0.6], [42, 0.6 + L(53) + 0.3]], ljud: ORD.klader.map((k, i) => [`glimt/glimt-${1 + i % 2}`, 0.6 + k]).concat([[Z('fortjust', 'b'), 1.2 + L(53) + 0.3 + L(42)]]),
     bild: 'halvbild, allt på, varje plagg glimtar när det nämns, stolt' },
   { id: '26', d: 0.4 + L(43) + SVAR + L(44) + 1.2, malin: [[43, 0.4], [44, 0.4 + L(43) + SVAR]], ljud: [[Z('hej'), 0.5 + L(43)], [Z('langt-fniss', 'b'), 0.5 + L(43) + SVAR + L(44)]], bild: 'tittar mot snön, nickar' },
   { id: '27', d: 0.6 + L(45) + SVAR + L(46) + 0.6, malin: [[45, 0.6], [46, 0.6 + L(45) + SVAR]], ljud: [[HEJDA, 0.7 + L(45)]], bild: 'vinkar' },
@@ -98,9 +115,12 @@ export const RADER = [
 export const GLES = 0.3;
 for (const r of RADER) if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLES;
 for (const r of RADER) r.d = +r.d.toFixed(2);
+// engelska: zebrans hej/hej då ur <familj>-en/ (samma filnamn) där en engelsk tagning finns (plan-alla-avsnitt.md, receptändring 4)
+const EF = new URL('../../../assets/ljud/effekter/', import.meta.url).pathname;
+if (EN) for (const r of RADER) for (const l of r.ljud || []) { const [fam, fil] = l[0].split('/'); if (existsSync(`${EF}${fam}-en/${fil}.m4a`)) l[0] = `${fam}-en/${fil}`; }
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {
-  writeFileSync(HAR + '../scener/sovrummet/rader.json', JSON.stringify({ RADER, ROST: ROST.map(([n, t, l]) => [n, l, t]), PA: Object.fromEntries([11, 30, 33, 39, 49, 52].map(n => [n, +PA(n).toFixed(2)])), UPPSKATTAD }, null, 1));
+  writeFileSync(HAR + `../scener/sovrummet/rader${EN ? '-en' : ''}.json`, JSON.stringify({ RADER, ROST: ROST.map(([n, t, l]) => [n, l, t]), PA: Object.fromEntries([11, 30, 33, 39, 49, 52].map(n => [n, +PA(n).toFixed(2)])), UPPSKATTAD, ORD }, null, 1));
   const tot = RADER.reduce((a, r) => a + r.d, 0);
   console.log(`${RADER.length} rader, ${tot.toFixed(1)} s (${Math.floor(tot / 60)}:${String(Math.round(tot % 60)).padStart(2, '0')})${UPPSKATTAD.length ? `, ${UPPSKATTAD.length} repliker uppskattade` : ''}`);
 }
