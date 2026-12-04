@@ -11,8 +11,25 @@ const HAR = new URL('./', import.meta.url).pathname;
 const rader = readFileSync(HAR + '../rost.txt', 'utf8').trim().split('\n').map(l => l.match(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+?)(?:\s*\[[^\]]*\])?$/).slice(1));
 const las = f => existsSync(HAR + f) ? readFileSync(HAR + f, 'utf8').trim().split('\n').map(l => l.split(/\s+/)).map(([n, s]) => [n, +s]) : [];
 const matt = Object.fromEntries([...las('../rost-langder-uppskattade.txt'), ...las('../rost-langder.txt')]);   // uppmätta vinner
-export const ROST = rader.map(([namn, text]) => [namn, text, matt[namn]]);   // [namn, text, längd]
+// EN=1 (node) eller ?en: engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs, mätta med ffprobe), 2026-12-04.
+// Svenska längderna står kvar i ../rost-langder.txt.
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : rader.map(([namn, text]) => [namn, text, matt[namn]]);   // [namn, text, längd]
 export const L = n => ROST[n - 1][2];
+// Ordtider inne i replikerna, s från replikens början (receptändring 3: alla tider inne i en replik står här, sv och en; scenen läser
+// bara ORD ur rader.json). Svenska: de gamla bråkdelarna av replikens längd, oförändrade. Engelska: whisper -ml 1 på Shannys filer (4/12),
+// samma avstånd till ordet som på svenska (t.ex. hjärtslaget 0,49 s före "thump" i 52 som före "Dunk").
+//   hopp15a/b  "hopp" / "Hop" och "och hopp!" / "and hop!" (15): skutten upp på pallen och britsen (rad 10)
+//   klick22    "lampa" / "light" (22): lampan tänds (rad 16)
+//   tindra53   "bra ut" / "all good" (53): skimret på leopardens öra (rad 17)
+//   dunk52, dunk18  hjärtslaget börjar strax före "dunk, dunk" / "thump, thump" (rad 12 och 13)
+//   gapa54, fniss54  "Gapa" / "Open wide" och "oj" / "oh!" (54): kaninen gapar och visar, sedan fnissar (rad 23)
+//   gapa31     "aaa" / "aaah" (31): kaninen gapar (rad 24)
+//   klipp28    klippet till pallen i rad 28 kommer så här långt efter frågan (replik 57) + 1 s; på svenska den gamla repliken 36:s längd
+export const ORD = EN
+  ? { hopp15a: 0.96, hopp15b: 2.77, klick22: 1.78, tindra53: 3.34, dunk52: 2.18, dunk18: 2.88, gapa54: 1.64, fniss54: 3.44, gapa31: 2.11, klipp28: L(57) }
+  : { hopp15a: L(15) * 0.55, hopp15b: L(15) * 0.95, klick22: L(22) * 0.4, tindra53: L(53) * 0.8, dunk52: L(52) * 0.62, dunk18: L(18) * 0.62,
+      gapa54: L(54) * 0.22, fniss54: L(54) * 0.5, gapa31: L(31) * 0.55, klipp28: L(36) };
 
 // Kaninens röst: kanin-gullig (1 hej, 2 förtjust, 3 fniss, 4 mysig suck, 5 nyfiken, 6 trumpen, 7 frågande, 8 hej då) och kanin-ny.
 const K = n => `kanin-gullig/kanin-gullig-${n}`, KN = (n, i = 1) => `kanin-ny/kanin-ny-${n}-${i}`;
@@ -23,7 +40,7 @@ const HJARTA = n => `hjartslag/hjartslag-${n}`;   // hjärtslagen (ElevenLabs SF
 // Doktorns små ljud (ElevenLabs SFX 2026-11-20, normaliserade −20 LUFS), valda tagningar; doktorn säger inga meningar
 const DV = { hej: 2, hmm: 2, ooo: 2, aaa: 4, mhm: 1, fniss: 5, oj: 2, bra: 1, hejda: 1 }, DOK = n => `doktor-${n}/doktor-${n}-${DV[n]}`;
 const G = 1.6;   // glest tempo: extra luft på varje rad med en replik (receptets GLES; 0,9 → 1,3 → 1,6, Sanna 2026-11-20: "a bit slower pace overall", två gånger)
-// "dunk, dunk" i repliken: slagen på de två sista ordens plats (ca 72 % och 90 % in i repliken)
+// "dunk, dunk" i repliken: slagen på de två sista ordens plats (ORD.dunk52 och ORD.dunk18)
 // Nya repliker 61–63 (Sanna 2026-11-21: kallt, kittlas, duktig) kommer med först när Malins inspelning finns.
 const HAR_R = n => existsSync(HAR + `../../../assets/ljud/roster/kaninen-gar-till-doktorn/${ROST[n - 1][0]}.m4a`);
 const R13 = (() => { const a = 0.5 + L(18), b = a + 1.2;   // doktorns ooo, sedan kaninens brr (kallt) och fniss (det kittlas)
@@ -32,7 +49,7 @@ const R13 = (() => { const a = 0.5 + L(18), b = a + 1.2;   // doktorns ooo, seda
   return { d: f + 1.6 + G, malin: [[18, 0.4], [61, m61], ...(HAR_R(62) ? [[62, m62]] : [])], brr: b, fniss: HAR_R(62) ? f : m62 }; })();
 const R14 = (() => { const e = HAR_R(63) ? 0.6 + L(19) + L(63) : 0.4 + L(19);
   return { d: e + G + 1.4, malin: [[19, 0.4], ...(HAR_R(63) ? [[63, 0.6 + L(19)]] : [])], mhm: e + 0.1, ja: e + 1.2 }; })();
-const dunkar = (o, n, t = 2) => [[HJARTA(t), o + L(n) * 0.62]];   // ett hjärtslag (två slag) som börjar strax före "dunk, dunk"
+const dunkar = (o, n, t = 2) => [[HJARTA(t), o + ORD['dunk' + n]]];   // ett hjärtslag (två slag) som börjar strax före "dunk, dunk"
 
 export const RADER = [
   { id: '00', d: 1.0, plats: 'Logotypen', bild: 'Lilla Kritans logotyp i 1 s, sedan papperet', ljudtext: '–', ansikte: '–' },
@@ -67,7 +84,7 @@ export const RADER = [
     bild: 'Kaninen nickar direkt och kramar nallen', ljudtext: 'förtjust', ansikte: 'glad' },
   { id: '9', d: 0.4 + L(51) + G + 1.2, plats: 'Närbild: kaninen med nallen', malin: [[51, 0.4]], ljud: [[K(4), 0.6 + L(51)]],
     bild: 'Nallen i famnen, huvudet lutar mot nallen', ljudtext: 'mysig suck (4)', ansikte: 'blundar nöjt' },
-  { id: '10', d: 0.3 + L(15) + G + 1.6, plats: 'Mottagningen, helbild', malin: [[15, 0.3]], ljud: [[HOPP(1), 0.3 + L(15) * 0.55], [HOPP(2), 0.3 + L(15) * 0.95], [DOK('bra'), 0.7 + L(15)]],
+  { id: '10', d: 0.3 + L(15) + G + 1.6, plats: 'Mottagningen, helbild', malin: [[15, 0.3]], ljud: [[HOPP(1), 0.3 + ORD.hopp15a], [HOPP(2), 0.3 + ORD.hopp15b], [DOK('bra'), 0.7 + L(15)]],
     bild: 'Kaninen skuttar upp på pallen (*"hopp"*), sedan på britsen (*"och hopp!"*), och sätter sig med nallen i famnen', ljudtext: 'hopp × 2', ansikte: 'glad' },
 
   // --- Kritan ritar stetoskopet (Sanna 2026-11-20), lyssna på magen ---
@@ -88,9 +105,9 @@ export const RADER = [
     bild: 'Paus 4 s: barnet visar öronen. Kaninen vickar på öronen', ljudtext: 'fniss (3)', ansikte: 'fnissig' },
 
   // --- Gapa ---
-  { id: '16', d: 0.4 + L(22) + G, plats: 'Sakbild: öronlampan på rosa', malin: [[22, 0.4]], ljud: [[KLICK, 0.4 + L(22) * 0.4]],
+  { id: '16', d: 0.4 + L(22) + G, plats: 'Sakbild: öronlampan på rosa', malin: [[22, 0.4]], ljud: [[KLICK, 0.4 + ORD.klick22]],
     bild: 'Doktorn håller upp öronlampan, ljuset tänds', ljudtext: '`lampa-klick`', ansikte: 'doktorn nyfiken' },
-  { id: '17', d: 0.4 + L(53) + G, plats: 'Närbild: nallens öra', malin: [[53, 0.4]], ljud: [[TINDRA, 0.4 + L(53) * 0.8], [DOK('hmm'), 0.5 + L(53)]],
+  { id: '17', d: 0.4 + L(53) + G, plats: 'Närbild: nallens öra', malin: [[53, 0.4]], ljud: [[TINDRA, 0.4 + ORD.tindra53], [DOK('hmm'), 0.5 + L(53)]],
     bild: 'Lampan lyser på nallens öra. Doktorn i bild', ljudtext: '`tindra`', ansikte: '–' },
   { id: '18', d: 0.4 + L(24) + G + 1.4, plats: 'Närbild: kaninens öra', malin: [[24, 0.4]], ljud: [[DOK('ooo'), 0.5 + L(24)], [K(2), 1.6 + L(24)]],
     bild: 'Lampan lyser på kaninens långa öra, örat glöder. Doktorn i bild', ljudtext: 'förtjust (2)', ansikte: 'glad' },
@@ -142,3 +159,13 @@ export const RADER = [
     bild: 'Samma, kaninen vinkar klart', ljudtext: '–', ansikte: 'glad' },
   { id: '39', d: 3.0, plats: 'Kritirisen', bild: 'Kritirisen runt kaninen och nallen, 0,6 s svart', ljudtext: '–', ansikte: '–' },
 ];
+
+// Engelska (Sanna 4/12: "Shanny is overall a bit too fast. In between lines need pauses and time for reactions."): rösten saktas
+// aldrig ner (minnet malin-taltempo). I stället PAUS_EN efter varje rad med en replik och ett reaktionsslag SLAG_EN (s) efter frågor och
+// händelser, där kaninens svar, öronen, skutten eller doktorns nick hinner synas före nästa replik. Läggs sist i raden, så att allt inne i
+// raden (ljuden, ORD, rörelserna) står kvar på sina tider. Inte i ritintrot (01a–01c). Bara EN.
+export const PAUS_EN = 0.6;
+export const SLAG_EN = { '1': 0.4, '2': 0.4, '3': 0.6, '4': 0.6, '5': 0.6, '6b': 0.6, '8': 0.4, '9': 0.4, '10': 0.6, '11': 0.4, '12': 0.4,
+  '13': 0.6, '14': 0.4, '15': 0.4, '21': 0.4, '16': 0.4, '17': 0.4, '18': 0.6, '19': 0.8, '20': 0.6, '23': 0.6, '24': 0.4, '25': 0.6,
+  '26': 1.0, '27': 0.6, '29': 0.6, '30': 0.6, '31b': 0.6, '32': 0.4, '33': 0.4, '34': 0.6, '35': 0.4, '37': 0.6 };
+if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);

@@ -1,4 +1,4 @@
-01-kritan-ritar  [warm] Here comes the crayon…
+01-kritan-ritar  [warm] Here comes the crayon.
 02-vad-blir-det  [curious] Hmm… what's it going to be?
 04-hej-kaninen  [happy] Hi there, little bunny!
 05-dar-ar-doktorn  [cheerful] Look, there's the doctor! Hello, doctor!
@@ -47,5 +47,5 @@
 59-till-leoparden  [laughs] And one for the leopard!
 60-hejda-kaninen-leoparden  [happy] Bye-bye, little bunny! Bye-bye, leopard!
 61-lite-kallt  [surprised] Ooh! A little cold?
-62-det-kittlas  [laughs] And it tickles! Hee-hee.
+62-det-kittlas  [laughs] And it tickles! Ha-ha!
 63-vad-duktig  [warm] You did so well, bunny!
