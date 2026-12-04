@@ -190,14 +190,40 @@ Lyssnas först (Sanna, ca 5 min, listan i whisper-filen): `vov-ja`, `gnagg-nej`,
 | 5 | 028+029 (en session, delar leoparden), 062, 063, 064 | Kritans bok efter fas 0:s gemensamma kod |
 | 6 | 065, 066, 068, sedan 067 och 069 när de svenska är godkända | |
 
-Mixen *Animal Days!* (motsvarar *Djuren hittar på!*) byggs när omgång 1–3 är klara.
+Mixen (motsvarar *Djuren hittar på!*, namnet följer det nya introt: *Little Animal Stories!*) byggs när omgång 1–3 är klara.
+
+### Läget och lärdomar efter omgång 1 (4/12)
+
+**Läget:** manus för omgång 1–3 (12 avsnitt) godkända. Omgång 1 (055, 060, 052, 057) inspelad med Shanny, EN-växeln inkopplad och `--snabb`-förhandsvisningar i fliken. Sanna: *"overall the english förhandsvisningar look and sound great"*. Kvar: längre pauser (pågår), nytt intro, slutrendering i molnet.
+
+**Manus**
+- Malin pratar med djuret i stunden, berättar inte (`engelska-manus.md`, "Prata med djuret"). Första utkasten berättade i tredje person ("The bunny goes to …") och fick skrivas om.
+- En session per avsnitt med `rostdata.mjs --mall` + `feedback.py manus NNN-en`, Opus granskar alla fyra före Sanna. Ett ändrat ord nollställer godkännandet: säg det till Sanna.
+
+**Röst (Shanny, `eleven-repliker.py`)**
+- Repliker som slutar på "…" klipps tvärt ("Here comes the crayon…", "One more time…"): skriv "." i stället.
+- 01 "Here comes the crayon…" är samma i alla avsnitt: använd 054:s godkända `lammet-badar-en/01-kritan-ritar.m4a` i stället för att spela in den igen.
+- Shanny säger inte "Hee-hee": skriv `[laughs] Ha-ha!`.
+- Fyra sessioner spelade in samtidigt utan problem (ca 45–50 anrop per avsnitt plus några omtagningar).
+
+**Scen och film**
+- Shanny är snabbare än Malin (052: 114,5 s mot 131,6 s). Sanna 4/12: *"too fast … in between lines need pauses and time for reactions"*. Rösten saktas aldrig ner (ingen atempo, ingen ny inspelning i lägre fart): längre pauser och `SLAG` bakom `EN` (recept steg 5).
+- Renderplatser när flera sessioner renderar: `until mkdir /tmp/lk-render-plats-1 2>/dev/null || mkdir /tmp/lk-render-plats-2 2>/dev/null; do sleep 20; done`, `rmdir` efteråt. Högst två åt gången.
+- Säg i briefen att sessionen väntar klart på QA innan turen slutar: två sessioner stannade med renderingen i bakgrunden och fick knuffas.
+- `qa-film.sh`:s röstfilskoll läser bara den svenska `rader.json`; kolla Shannys filer med whisper i inspelningssteget.
+
+**Introt (Sanna 4/12): *Little Animal Stories!*, bokomslaget**
+- "Animal Days!" (tunna kritbokstäver i alla färger på krämpapper) föll bort: *"i dont love the title or intro"*, *"polish font and styling"*, *"polish transition too"*.
+- Vald riktning ur tre skisser (`produktion/youtube/bilderbok-intro/skiss-en/`, `tre-riktningar.jpg`): **3 · Storybook cover**. En bilderbok faller in på en persikovägg med trägolv; titeln poppar fram på omslaget i kanalbannerns tjocka bokstäver med vit kant, **alla i samma turkos som standardintrot (`#2FB5A8`) med kritkorn, utan glans** (Sanna: *"less saturated letters, all letters same color as the default lilla kritan intro"*); avsnittets djur vinkar i ett fönster på omslaget; omslaget slår upp från ryggen och kameran glider in i krämsidan, samma papper som avsnittet börjar på (`overgang.jpg`).
+- Djuren tas ur sina riggar som genomskinliga PNG med `verktyg/figur-png.mjs` (glada, neutral pose).
+- Kvar: bygga det i `bilderbok-intro/index.html?en` (fönstret tar avsnittets djur, så introt blir ett per avsnitt eller ett med `?djur=`), Shanny läser "Little Animal Stories!" (en replik, krediter), ljud till omslaget som slår upp, rendera och sätta ihop omgång 1 igen.
 
 ### Frågor till Sanna (bilderböckerna)
 
 1. ~~Får "Hej!" ligga kvar?~~ **Beslutat 4/12: nej, "hej"-ljuden görs nya** ("Hi!"), ca 45 nya ljud.
 2. 068 och 069 slutar med "Hej då! Vi ses snart!": ska de svenska sluten göras om först, eller räcker det att det engelska slutet följer dagens regel?
 3. Ska 049 Kaninen går till tandläkaren med?
-4. 020: eget intro på engelska, eller *Animal Days!*-introt som de andra?
+4. 020: eget intro på engelska, eller *Little Animal Stories!*-introt som de andra?
 
 ## Ordning för resten
 

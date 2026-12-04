@@ -62,6 +62,12 @@ Malin är med i stunden och pratar med djuret, hon läser inte upp en berättels
 - Djurets namn ("the bunny", "little fox") används när Malin hälsar, frågar eller berömmer, inte som subjekt i en beskrivning.
 - Fortfarande inga påståenden om barnet med "you" ("Now you wash your paws"): utropet säger vad som händer utan subjekt.
 
+## Skriv för Shannys röst (lärdomar 4/12)
+
+- Sluta inte en replik på "…": ElevenLabs klipper slutet. Skriv "." ("One more time.").
+- Shanny säger inte "Hee-hee". Skriv `[laughs] Ha-ha!`.
+- Hon tappar ibland "Mmm", "Ooh" och "Brrr" (`[shivers] Brrrr…`): kolla dem i whisper-utskriften.
+
 ## Putsning (läs som en engelsktalande)
 
 - **Inga dubbla hälsningar:** "Hi, hi!", "Hello, hello!", "Hi, hello!" låter svenska. Bara "Bye-bye!" dubblas.

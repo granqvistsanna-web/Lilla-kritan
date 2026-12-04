@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Sketch: Little Animal Stories! intro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=block">
+<style>
+  :root { --ui:#1d1a26; --uibg:#f4f1ea; }
+  [data-theme=dark] { --ui:#f4f1ea; --uibg:#17151d; }
+  body { margin:0; background:var(--uibg); color:var(--ui); font-family:Fredoka, system-ui, sans-serif; }
+  .bar { position:fixed; top:10px; left:50%; transform:translateX(-50%); z-index:9; display:flex; gap:6px; background:var(--uibg);
+         border:1px solid color-mix(in srgb, var(--ui) 20%, transparent); border-radius:999px; padding:6px; box-shadow:0 4px 18px #0002; }
+  .bar button { font:600 14px Fredoka; border:0; border-radius:999px; padding:7px 14px; background:transparent; color:var(--ui); cursor:pointer; }
+  .bar button.on { background:var(--ui); color:var(--uibg); }
+  main { padding:70px 24px 30px; display:grid; gap:22px; justify-items:center; }
+  main.alla { grid-template-columns:repeat(3, 1fr); }
+  .v { width:min(96vw, 1280px); display:none; }
+  main.alla .v, .v.on { display:block; }
+  main.alla .v { width:100%; }
+  .v h2 { font:600 16px Fredoka; margin:0 0 6px; } .v p { margin:6px 0 0; font:500 14px/1.35 Fredoka; opacity:.75; }
+  .ram { position:relative; aspect-ratio:16/9; overflow:hidden; border-radius:10px; box-shadow:0 6px 24px #0003; container-type:inline-size; }
+  svg.f { position:absolute; inset:0; width:100%; height:100%; }
+  /* pop-in */
+  .pop { transform-box:fill-box; transform-origin:50% 80%; animation:pop .32s cubic-bezier(.3,1.6,.5,1) both; }
+  @keyframes pop { from { transform:scale(0); opacity:0 } 60% { opacity:1 } to { transform:scale(1) } }
+  .upp { transform-box:fill-box; animation:upp .55s cubic-bezier(.25,1.4,.5,1) both; }
+  @keyframes upp { from { transform:translateY(110%) } to { transform:translateY(0) } }
+  .vink { transform-box:fill-box; transform-origin:50% 100%; animation:vink 1.6s ease-in-out infinite; }
+  @keyframes vink { 0%,100% { transform:rotate(-3deg) } 50% { transform:rotate(3deg) } }
+  .studs { transform-box:fill-box; transform-origin:50% 100%; animation:studs 1.2s ease-in-out infinite; }
+  @keyframes studs { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-14px) } }
+  .bok { transform-box:fill-box; transform-origin:50% 50%; animation:bok .7s cubic-bezier(.3,1.3,.5,1) both; }
+  @keyframes bok { from { transform:scale(.6) rotate(-8deg); opacity:0 } to { transform:scale(1) rotate(-2deg); opacity:1 } }
+.oppna { transform-box:view-box; transform-origin:548px 540px; animation:oppna .75s cubic-bezier(.5,0,.4,1) 3.4s both; }
+  @keyframes oppna { 0% { transform:scaleX(1) } 55% { transform:scaleX(.05) skewY(-7deg); opacity:1 } 100% { transform:scaleX(-.35) skewY(-10deg); opacity:0 } }
+  .zoom { transform-box:view-box; transform-origin:963px 537px; animation:zoom .85s cubic-bezier(.6,0,.25,1) 3.95s both; }
+  @keyframes zoom { to { transform:scale(2.45) rotate(2deg) } }
+  .fade { animation:fade .4s ease 3.95s both } @keyframes fade { to { opacity:0 } }
+</style></head>
+<body>
+<div class="bar">
+  <button data-v="1">1 · Banner room</button><button data-v="2">2 · Peekaboo hills</button><button data-v="3">3 · Storybook cover</button>
+  <button data-v="0">0 · All</button><button id="spela">▶ Replay</button><button id="mork">d · Dark</button>
+</div>
+<main id="m">
+  <section class="v" id="v1"><h2>1 · Banner room</h2><div class="ram"><svg class="f" viewBox="0 0 1920 1080"></svg></div>
+    <p>The channel banner come to life: purple wall and wood floor, bubble letters with a thick white rim and gloss, three animals step in and wave. Safe, matches Tiny Crayon TV exactly.</p></section>
+  <section class="v" id="v2"><h2>2 · Peekaboo hills</h2><div class="ram"><svg class="f" viewBox="0 0 1920 1080"></svg></div>
+    <p>Title on a torn paper card over green hills; the whole cast pops up from behind the hills one by one, like peekaboo. More characters, more to look at, busier.</p></section>
+  <section class="v" id="v3"><h2>3 · Storybook cover</h2><div class="ram"><svg class="f" viewBox="0 0 1920 1080"></svg></div>
+    <p>A picture book drops in, the title pops on in the intro's teal crayon, the episode's animal waves from the window, then the cover swings open from the spine and the camera pushes into the cream page, the same paper the episode starts on.</p></section>
+</main>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p?.appendChild(e); return e; };
+// kanal.js / intro letters (same hand as the channel banner)
+const GLYF = {
+  l: { d: 'M20 -182 Q17 -90 19 -20 Q20 2 36 -4', b: 44 },
+  i: { d: 'M16 -98 Q14 -50 16 0', b: 32, prick: [16, -150] },
+  t: { d: 'M32 -158 Q30 -80 32 -22 Q34 2 58 -6 M6 -100 Q34 -103 62 -98', b: 66 },
+  e: { d: 'M8 -52 Q44 -48 80 -56 Q80 -100 44 -98 Q6 -96 6 -50 Q6 -2 44 -2 Q66 -2 80 -18', b: 86 },
+  a: { d: 'M74 -78 Q58 -106 32 -98 Q2 -88 4 -46 Q6 -2 36 -2 Q64 -2 74 -40 M76 -100 Q74 -50 78 0', b: 92, glans: 1 },
+  n: { d: 'M16 -98 Q14 -50 16 0 M16 -62 Q28 -104 56 -100 Q80 -96 79 -58 Q78 -30 80 0', b: 96 },
+  m: { d: 'M16 -98 Q14 -50 16 0 M16 -60 Q26 -100 46 -98 Q68 -96 68 -60 Q68 -30 70 0 M70 -60 Q80 -100 102 -98 Q124 -96 124 -60 Q124 -30 126 0', b: 134 },
+  s: { d: 'M70 -88 Q56 -102 36 -98 Q8 -94 12 -70 Q16 -52 44 -48 Q76 -44 74 -22 Q72 0 40 -2 Q18 -2 8 -14', b: 82 },
+  o: { d: 'M48 -98 Q8 -100 6 -50 Q4 -2 46 -2 Q86 -2 86 -50 Q86 -98 48 -98', b: 92 },
+  r: { d: 'M16 -98 Q14 -50 16 0 M16 -56 Q26 -100 66 -94', b: 70 },
+  '!': { d: 'M20 -182 Q17 -120 19 -58', b: 38, prick: [19, -8] },
+};
+const PAL = ['#e23d36', '#f0802a', '#f6c53b', '#2f7fd6', '#e0397f', '#4fae4a'];
+const VRID = [3, -4, 2.5, -3, 4, -2.5, 3.5, -4, 2, -3.5, 3];
+let N = 0;
+// bubble word, banner style: shadow in the wall colour, white rim, flat colour, gloss dash. Returns width.
+function ord(svg, text, cx, bas, s, skugga, t0, steg = 0.07, mono = null) {
+  let x = 0; const pos = [];
+  for (const ch of text) { if (ch === ' ') { x += 40; continue; } pos.push({ ch, x }); x += GLYF[ch].b + 32; }
+  const w = x - 32, g = el('g', { transform: `translate(${cx} ${bas}) scale(${s}) translate(${-w / 2} 0)` }, svg);
+  const st = { fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+  pos.forEach((b, i) => {
+    const gl = GLYF[b.ch], f = mono || PAL[(N++) % PAL.length];
+    const ytt = el('g', { transform: `translate(${b.x} ${[0, -6, 3, -3, 5, -2][i % 6]}) rotate(${VRID[i % VRID.length] * 0.5} ${gl.b / 2} -60)` }, g);
+    const p = el('g', { class: 'pop', style: `animation-delay:${(t0 + i * steg).toFixed(2)}s` }, ytt);
+    el('path', { ...st, d: gl.d, stroke: skugga, 'stroke-width': 54, opacity: .45, transform: 'translate(0 8)' }, p);
+    el('path', { ...st, d: gl.d, stroke: '#fff', 'stroke-width': 54 }, p);
+    el('path', { ...st, d: gl.d, stroke: f, 'stroke-width': 34 }, mono ? el('g', { filter: 'url(#vax)' }, p) : p);
+    if (mono) el('path', { ...st, d: gl.d, stroke: f, 'stroke-width': 34, opacity: .55 }, p);
+    const delar = gl.d.split(' M'), sp = gl.glans || 0;
+    if (!mono) el('path', { ...st, d: (sp ? 'M' : '') + delar[sp], stroke: '#fff', 'stroke-width': 7, opacity: .85, 'stroke-dasharray': '22 99999', 'stroke-dashoffset': -10, transform: 'translate(-6 0)' }, p);
+    if (gl.prick) { const [px, py] = gl.prick;
+      el('circle', { cx: px, cy: py + 8, r: 27, fill: skugga, opacity: .45 }, p); el('circle', { cx: px, cy: py, r: 27, fill: '#fff' }, p);
+      el('circle', { cx: px, cy: py, r: 17, fill: f, opacity: mono ? .8 : 1 }, p); if (!mono) el('circle', { cx: px - 6, cy: py - 6, r: 4.5, fill: '#fff', opacity: .85 }, p); }
+  });
+  return w * s;
+}
+const DJ = { bjorn: 'bjornen-bulle', gris: 'grisen-greta', hund: 'hunden-hugo', kanin: 'kaninen-kanel', katt: 'katten-kaj', lamm: 'lammet-ludde', leopard: 'leoparden-lova', rav: 'raven-rut', zebra: 'zebran-zebbe' };
+const ASP = { bjorn: 650/690, gris: 705/719, hund: 703/668, kanin: 767/849, katt: 785/692, lamm: 799/691, leopard: 755/689, rav: 751/748, zebra: 728/755 };
+function djur(p, namn, x, botten, h, extra = {}) {   // x = centre, botten = feet y
+  const w = h * ASP[namn];
+  return el('image', { href: `img/t-${DJ[namn]}.png`, x: x - w / 2, y: botten - h, width: w, height: h, ...extra }, p);
+}
+const bg = (svg, fil) => el('image', { href: `img/${fil}.png`, x: 0, y: 0, width: 1920, height: 1080, preserveAspectRatio: 'xMidYMid slice' }, svg);
+function skuggaUnder(p, x, y, w) { el('ellipse', { cx: x, cy: y, rx: w / 2, ry: w / 12, fill: '#3b2440', opacity: .18 }, p); }
+function gnistor(svg, pts, t0) {
+  const S = 'M0 -1 Q0.16 -0.16 1 0 Q0.16 0.16 0 1 Q-0.16 0.16 -1 0 Q-0.16 -0.16 0 -1Z';
+  pts.forEach(([x, y, r], i) => { const g = el('g', { transform: `translate(${x} ${y})` }, svg);
+    el('path', { d: S, fill: i % 2 ? '#FFE27A' : '#fff', stroke: '#F2C94C', 'stroke-width': .06, transform: `scale(${r})`, class: 'pop', style: `animation-delay:${t0 + i * .06}s` }, g); });
+}
+function papperDefs(svg) {
+  const d = el('defs', {}, svg);
+  d.innerHTML = `<filter id="riv" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="9"/><feDisplacementMap in="SourceGraphic" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="korn" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="2"/><feColorMatrix type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.47  0 0 0 0 0.36  1.1 0 0 0 -0.5"/></filter>
+  <filter id="mjuk"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="vax" x="-50%" y="-50%" width="200%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="2" seed="3" result="korn"/><feTurbulence type="fractalNoise" baseFrequency="0.035 0.55" numOctaves="2" seed="8" result="strak"/><feComposite in="korn" in2="strak" operator="arithmetic" k2="0.55" k3="0.45" result="mix"/><feColorMatrix in="mix" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -7 0 0 0 4.5" result="tand"/><feComposite in="SourceGraphic" in2="tand" operator="in"/></filter>`;
+}
+
+function bygg() {
+  N = 0;
+  for (const s of document.querySelectorAll('svg.f')) s.innerHTML = '';
+  // 1 · Banner room ------------------------------------------------------------------
+  { const s = document.querySelector('#v1 svg'); papperDefs(s);
+    el('rect', { width: 1920, height: 1080, fill: '#e4b571' }, s); bg(s, 'lila-tragolv');
+    ord(s, 'little animal', 960, 330, 0.62, '#5e3f8f', 0.05);
+    ord(s, 'stories!', 960, 520, 0.8, '#5e3f8f', 0.86, 0.09);
+    gnistor(s, [[520, 200, 34], [1430, 230, 28], [1500, 470, 40], [430, 460, 26], [1270, 130, 22]], 1.7);
+    [['rav', 470, 1000, 380, 1.6], ['kanin', 960, 1010, 400, 1.75], ['katt', 1450, 1000, 360, 1.9]].forEach(([n, x, y, h, t]) => {
+      const g = el('g', { class: 'upp', style: `animation-delay:${t}s` }, s); skuggaUnder(g, x, y - 6, h * 0.8);
+      const v = el('g', { class: 'vink', style: `animation-delay:${t + .5}s` }, g); djur(v, n, x, y, h); });
+  }
+  // 2 · Peekaboo hills ----------------------------------------------------------------
+  { const s = document.querySelector('#v2 svg'); papperDefs(s);
+    bg(s, 'mint-kullar');
+    // torn cream card
+    const kort = el('g', { class: 'bok', style: 'animation-delay:0s' }, s);
+    el('path', { d: 'M470 110 H1450 V500 H470 Z', fill: '#2f6b47', opacity: .25, filter: 'url(#riv)', transform: 'translate(0 14)' }, kort);
+    el('path', { d: 'M470 110 H1450 V500 H470 Z', fill: '#FBF7EE', filter: 'url(#riv)' }, kort);
+    ord(s, 'little animal', 960, 275, 0.56, '#7a6a52', 0.25);
+    ord(s, 'stories!', 960, 450, 0.72, '#7a6a52', 1.05, 0.09);
+    const back = el('g', {}, s);
+    const rad = ['bjorn', 'gris', 'hund', 'kanin', 'katt', 'lamm', 'leopard', 'rav', 'zebra'];
+    rad.forEach((n, i) => { const x = 150 + i * 202, h = 330 + (i % 2) * 30;
+      const g = el('g', { class: 'upp', style: `animation-delay:${1.4 + i * 0.12}s` }, back);
+      const v = el('g', { class: 'studs', style: `animation-delay:${2.2 + i * 0.15}s` }, g); djur(v, n, x, 1080 + 120, h + 120); });
+    // front hill strip in front of the animals' feet
+    el('path', { d: 'M0 980 Q240 930 480 960 T960 950 T1440 965 T1920 940 V1080 H0 Z', fill: '#54a754' }, s);
+    el('path', { d: 'M0 980 Q240 930 480 960 T960 950 T1440 965 T1920 940', fill: 'none', stroke: '#3f8f40', 'stroke-width': 6, opacity: .5 }, s);
+  }
+  // 3 · Storybook cover ---------------------------------------------------------------
+  { const s = document.querySelector('#v3 svg'); papperDefs(s);
+    el('rect', { width: 1920, height: 1080, fill: '#f7c49c' }, s); el('rect', { y: 800, width: 1920, height: 280, fill: '#e4b571' }, s); el('path', { d: 'M0 800 H1920', stroke: '#c9945a', 'stroke-width': 6 }, s); for (const y of [880, 980]) el('path', { d: `M0 ${y} H1920`, stroke: '#d4a262', 'stroke-width': 3 }, s);
+    const vy = el('g', { class: 'zoom' }, s);
+    const bok = el('g', { class: 'bok' }, vy);
+    el('rect', { x: 560, y: 150, width: 820, height: 820, rx: 26, fill: '#6b3a24', opacity: .25, filter: 'url(#mjuk)', transform: 'translate(14 22)' }, bok);
+    // the pages under the cover: the same cream paper every episode starts on
+    el('rect', { x: 556, y: 128, width: 830, height: 826, rx: 18, fill: '#e9e1d0' }, bok);
+    el('rect', { x: 548, y: 124, width: 830, height: 826, rx: 18, fill: '#FBF7EE' }, bok);
+    el('rect', { x: 548, y: 124, width: 830, height: 826, rx: 18, filter: 'url(#korn)' }, bok);
+    const omslag = el('g', { class: 'oppna' }, bok);
+    el('rect', { x: 540, y: 120, width: 840, height: 840, rx: 26, fill: '#e23d36' }, omslag);                     // cloth cover
+    el('rect', { x: 540, y: 120, width: 70, height: 840, rx: 20, fill: '#b82a26' }, omslag);                      // spine
+    el('rect', { x: 640, y: 150, width: 710, height: 780, rx: 16, fill: '#FBF7EE' }, omslag);                    // cream label
+    el('rect', { x: 640, y: 150, width: 710, height: 780, rx: 16, filter: 'url(#korn)' }, omslag);
+    // window with the episode's animal
+    el('rect', { x: 735, y: 450, width: 520, height: 430, rx: 210, fill: '#9fd6ef' }, omslag);
+    
+    const cp = el('clipPath', { id: 'fonster' }, s.querySelector('defs')); el('rect', { x: 735, y: 450, width: 520, height: 430, rx: 210 }, cp);
+    const fg = el('g', { 'clip-path': 'url(#fonster)' }, omslag);
+    el('path', { d: 'M735 760 Q860 720 995 750 T1255 740 V880 H735 Z', fill: '#7cc36f' }, fg);
+    const ug = el('g', { class: 'upp', style: 'animation-delay:1.7s' }, fg); const v = el('g', { class: 'vink', style: 'animation-delay:2.3s' }, ug);
+    djur(v, 'rav', 995, 915, 400);
+    el('rect', { x: 735, y: 450, width: 520, height: 430, rx: 210, fill: 'none', stroke: '#f6c53b', 'stroke-width': 14 }, omslag);
+    ord(omslag, 'little animal', 995, 270, 0.42, '#1f5a4a', 0.55, 0.07, '#2FB5A8');
+    ord(omslag, 'stories!', 995, 400, 0.56, '#1f5a4a', 1.15, 0.09, '#2FB5A8');
+    gnistor(omslag, [[700, 190, 26], [1300, 210, 30], [1330, 480, 22], [680, 520, 20]], 1.9);
+    // crayon lying beside the book
+    const k = el('g', { transform: 'translate(1600 890) rotate(-18) scale(.32)' }, el('g', { class: 'fade' }, s));
+    const kr = 'M-330 -80 Q-350 -80 -350 -60 L-350 60 Q-350 80 -330 80 L190 80 L360 18 Q384 0 360 -18 L190 -80 Z';
+    el('path', { d: kr, fill: '#fff', stroke: '#fff', 'stroke-width': 44, 'stroke-linejoin': 'round' }, k); el('path', { d: kr, fill: '#2FB5A8' }, k);
+    el('rect', { x: -250, y: -80, width: 380, height: 160, fill: '#FBF7EE' }, k);
+    for (const rx of [-200, 80]) el('path', { d: `M${rx} -80 Q${rx + 14} 0 ${rx} 80`, fill: 'none', stroke: '#2FB5A8', 'stroke-width': 18, 'stroke-linecap': 'round' }, k);
+  }
+}
+const m = document.getElementById('m');
+function visa(v) { m.classList.toggle('alla', v === '0');
+  document.querySelectorAll('.v').forEach(s => s.classList.toggle('on', s.id === 'v' + v));
+  document.querySelectorAll('.bar [data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); bygg(); }
+document.querySelectorAll('.bar [data-v]').forEach(b => b.onclick = () => visa(b.dataset.v));
+document.getElementById('spela').onclick = bygg;
+document.getElementById('mork').onclick = () => document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? '' : 'dark';
+addEventListener('keydown', e => { if ('0123'.includes(e.key)) visa(e.key); if (e.key === 'd') document.getElementById('mork').click(); if (e.key === ' ') { e.preventDefault(); bygg(); } });
+document.fonts.load('600 16px Fredoka').finally(() => visa(location.hash.slice(1) || '0'));
+</script>
+</body></html>
