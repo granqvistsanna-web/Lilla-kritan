@@ -9,7 +9,11 @@
 // Malins repliker, tagning 1 2026-11-27 (godkänd), normaliserade till −3 dBFS. Filnamn och text ur ../rost.txt, längderna ur
 // ../rost-langder.txt. Mät om om tagningen byts. Pauserna är manusets.
 export const UPPSKATTAD = false;
-export const ROST = [
+// EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04.
+// Shanny är snabbare än Malin (Sanna 4/12): rösten saktas inte ner; i stället PAUS efter varje replik och SLAG (längst ner).
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+const PAUS = 0.6;
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST.map(([n, l, t]) => [n, l ? +(l + PAUS).toFixed(2) : 0, t]) : [
   ['01-kritan-ritar', 1.76, 'Kritan ritar …'],
   ['02-vad-blir-det', 2.19, 'Hm … vad blir det nu?'],
   ['03-oj-en-spade', 2.01, 'Oj! En spade!'],
@@ -59,10 +63,16 @@ export const ROST = [
 export const L = n => ROST[n - 1][1];
 // ordtider i replikerna (whisper ord för ord, tagning 1, 2026-11-27): vattnet kommer på "vatten", tassarna gnids på "gnugg",
 // tassarna är tomma på "rinner", stänket i gropen på "plask". Mät om om tagningen byts.
-export const VATTEN = { 11: 1.05 };
-export const GNUGG = { 13: [3.43, 3.85], 33: [2.48, 2.92] };
-export const RINNER = { 18: 1.34, 19: 2.0 };
-export const PLASK = { 30: 1.85, 32: 3.42, 38: 1.80, 41: [0.05, 0.68] };
+// Engelska (Shanny, whisper ord för ord + energin per 10 ms, 2026-12-04): "water", "Rub, rub", "dripped"/"dripping", "splash".
+// KLIPP (s in i repliken): klippet till gropen i rad 11 (efter "En gång till …"/"One more try.") och 17 (efter "En gång till."/"And again!").
+// RAD9 (s in i rad 9, fast för den svenska repliken): [tittar bort mot pölen på "fylla på pölen"/"back to the puddle", börjar gå].
+// Svenska rader.json saknar KLIPP och RAD9: scenen faller då tillbaka på samma tal som förut.
+export const VATTEN = EN ? { 11: 0.75 } : { 11: 1.05 };
+export const GNUGG = EN ? { 13: [2.2, 2.58], 33: [2.0, 2.5] } : { 13: [3.43, 3.85], 33: [2.48, 2.92] };
+export const RINNER = EN ? { 18: 1.85, 19: 2.92 } : { 18: 1.34, 19: 2.0 };
+export const PLASK = EN ? { 30: 1.8, 32: 2.6, 38: 1.75, 41: [0.1, 0.9] } : { 30: 1.85, 32: 3.42, 38: 1.80, 41: [0.05, 0.68] };
+export const KLIPP = EN ? { 11: 2.0, 17: 1.15 } : { 11: 1.35, 17: 1.45 };
+export const RAD9 = [3.2, 3.7];
 
 // 1 hej, 2 förtjust, 3 fniss, 4 mysig suck, 5 nyfiken, 6 trumpen, 7 pratar, 8 hej då. Tagning: '2', '2b', '2c', '2d' (hej: 1–1c)
 const TB = (n, o, v) => [`tvattbjorn-gullig/tvattbjorn-gullig-${n}`, o, v];
@@ -167,3 +177,8 @@ export const RADER = [
 // 0,15 s extra luft på varje rad med en replik (som 057), inte i ritintrot och inte före klippet i 20a.
 export const GLES = 0.15;
 for (const r of RADER) if (r.malin && !['01a', '01b', '20a'].includes(r.id)) r.d += GLES;
+// Engelska reaktionsslag (s) efter frågor och händelser: tvättbjörnens svar, öronen eller leendet hinner synas före nästa replik.
+const SLAG = { '1': 0.6, '1b': 0.4, '2': 0.4, '3': 0.4, '3b': 0.4, '4': 0.4, '5': 0.6, '6': 0.6, '7': 0.6, '7b': 0.4, '8': 0.6, '10': 0.6, '11': 0.6,
+  '12': 0.4, '12b': 0.6, '13b': 0.6, '13c': 0.4, '13d': 0.6, '14': 0.4, '15b': 0.6, '16': 0.6, '17': 0.6, '18': 0.6, '19b': 0.6, '21': 0.6,
+  '22': 0.6, '23': 0.6, '24': 0.4, '24b': 0.6, '25': 0.8, '26': 0.4, '26b': 0.6, '27': 0.4 };
+if (EN) for (const r of RADER) r.d = +(r.d + (SLAG[r.id] || 0)).toFixed(3);

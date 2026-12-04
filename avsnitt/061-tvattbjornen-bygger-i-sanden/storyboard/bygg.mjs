@@ -15,8 +15,12 @@ const HÄR = new URL('./', import.meta.url).pathname, ROT = new URL('../../../',
 const EFF = ROT + 'assets/ljud/effekter/', RÖST = ROT + 'assets/ljud/roster/tvattbjornen-bygger-i-sanden/';
 let t = 0; for (const r of RADER) { r.t = t; t += r.d; }
 // scenens rader (grind 6): scener/stranden/index.html läser tiderna härifrån
-import { VATTEN, GNUGG, RINNER, PLASK } from './rader.mjs';
+import { VATTEN, GNUGG, RINNER, PLASK, KLIPP, RAD9, EN } from './rader.mjs';
 await mkdir(HÄR + '../scener/stranden', { recursive: true });
+// EN=1 node …/bygg.mjs: bara rader-en.json (engelska versionen, 2026-12-04), inga stillbilder eller tabeller. Djurljud med en engelsk fil
+// (effekter/<familj>-en/, samma filnamn: tvättbjörnens hej och hej då) byts till den. Den svenska rader.json skrivs som förut.
+const enLjud = ljud => ljud && ljud.map(([f, ...r]) => [f && existsSync(EFF + f.replace('/', '-en/') + '.m4a') ? f.replace('/', '-en/') : f, ...r]);
+if (EN) { await writeFile(HÄR + '../scener/stranden/rader-en.json', JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud: enLjud(ljud) })), ROST, VATTEN, GNUGG, RINNER, PLASK, KLIPP, RAD9 })); process.exit(0); }
 await writeFile(HÄR + '../scener/stranden/rader.json', JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST, VATTEN, GNUGG, RINNER, PLASK }));
 const LANGD = t, tid = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
 

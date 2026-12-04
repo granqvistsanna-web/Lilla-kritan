@@ -128,8 +128,8 @@ export const RADER = [
     bild: 'Kaninen skuttar tillbaka till stubben, gäspar och lägger sig på sidan i snön. Sedan hackar den till: brr', ljudtext: 'knarr-sno, gaspning-2, kanin-ny-brr-1', s: { vy: 'ligg', kanin: 'ligger', plats: 'ligg', glimt: '' } },
   { id: '29b', d: 0.4 + L('29b') + GISS, plats: 'Snön bredvid kaninen', malin: [M('29b', 0.4)],
     bild: 'Kritan ritar något stort och fyrkantigt på snön bredvid kaninen. **Gisspaus 3 s**', ljudtext: 'krita-ritar', s: { vy: 'tacke', tacke: 'kontur', kritan: true } },
-  { id: '29c', d: 1.8 + L('29c') + 0.8 + GLES, plats: 'Kaninen under täcket', malin: [M('29c', 1.8)], ljud: [['glitter/glitter-3', 0.1], ['prassel-tyg/prassel-tyg-1', 0.9], K('mmm-1', 1.8 + L('29c') + 0.1)],
-    bild: 'Täcket fylls i och glider över kaninen. Kaninen myser, öronen sjunker', ljudtext: 'glitter, prassel-tyg, kanin-ny-mmm-1', s: { vy: 'ligg', tacke: 'ja', kanin: 'tacke', kritan: false } },
+  { id: '29c', d: 1.8 + L('29c') + 0.8 + GLES, plats: 'Kaninen under täcket', malin: [M('29c', 1.8)], ljud: [['glitter/glitter-3', 0.1], ['prassel-tyg/prassel-tyg-1', 0.6], K('mmm-1', 1.8 + L('29c') + 0.1)],
+    bild: 'Täcket fylls i och glider över kaninen. Kaninen myser, öronen sjunker', ljudtext: 'glitter, prassel-tyg, kanin-ny-mmm-1', s: { tacke: 'ja', kanin: 'tacke', kritan: false } },   // grind 6: kvar i täckets vy medan täcket glider över kaninen
   { id: '29d', d: 0.3 + L('14') + 1.0 + GLES, plats: 'Kaninen under täcket, närbild', malin: [M('14', 0.3)], ljud: [['kanin-tack/kanin-tack-1', 0.3 + L('14') + 0.2]],
     bild: 'Kaninen nickar under täcket (rad 14:s tagning)', ljudtext: 'kanin-tack-1', s: { vy: 'nara-ligg' } },
   { id: '30', d: 0.5 + L('30') + GLES, plats: 'Hela uppslaget', malin: [M('30', 0.5)],

@@ -4,7 +4,7 @@ Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-052-en.mp4` (4:4
 
 En bilderbok utan sång (Little Animal Stories): Shanny berättar och zebran svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).
 
-Kapitlen är uppmätta med whisper (ordtider) på den färdiga engelska filmen (introt *Little Animal Stories!* 5,2 s, scenen omrenderad med putsade öron), 4 dec 2026, avrundat nedåt, minst 10 s per kapitel. Mät om om filmen ändras.
+Kapitlen är uppmätta med whisper (ordtider) på den färdiga engelska filmen (introt *Little Animal Stories!* 5,2 s, scenen omrenderad med putsade öron), 4 dec 2026, avrundat nedåt, minst 10 s per kapitel (introt *Little Animal Stories!* ingår i första kapitlet, eftersom YouTube kräver minst 10 s per kapitel). Mät om om filmen ändras.
 
 Inga CC BY-krediter behövs: rösten och effekterna är ElevenLabs eller CC0 (som den svenska 052, se `assets/ljud/effekter/README.md`).
 
@@ -21,8 +21,7 @@ The crayon draws a red scarf, and the little zebra is awake. Look, it's snowing!
 
 A crayon picture book for little kids, about 1–3 years old. The storyteller talks with the zebra, and the zebra answers with happy little sounds. Look for the sock, say thank you for the hat and name the clothes together: socks, hat, scarf, jacket … and boots!
 
-0:00 Little Animal Stories
-0:05 The crayon draws – what is it?
+0:00 The crayon draws – what is it?
 0:21 Hi there, little zebra!
 0:34 Look, it's snowing!
 0:50 Let's get dressed – socks first

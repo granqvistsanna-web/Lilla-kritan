@@ -168,7 +168,8 @@ export const RADER = [
     bild: 'Pandan puffar bollen uppåt, en hög båge mot trädkronan, ögonen följer', ljudtext: '`tass`, `swoosh`', ansikte: 'förvånad' },
   { id: '19', d: 0.9 + L('27') + 1.2, plats: 'Trädets utsnitt → närbild', malin: [M('27', 0.9)], ljud: [E('prassel-lov/prassel-lov-1', 0.2), E('vick/vick-1', 0.6), BR('7', 1.1 + L('27'), undefined, 0.94)],
     bild: 'Bollen landar i en klyka bland äpplena, vickar och ligger still', ljudtext: '`prassel-lov`, `vick`, förvånad', ansikte: 'förvånad' },
-  { id: '20', d: 11.5, plats: 'Trädets utsnitt, sakta inåt → närbild', malin: [M('28', 1.5), M('29', 8.1)],
+  { id: '20', d: 11.5, plats: 'Trädets utsnitt, sakta inåt → närbild', malin: [M('28', EN ? 1.2 : 1.5), M('29', 8.1)],   // EN: Shannys 28 är 1,94 s, börjar 1,2 så att den slutar före pandans brum på 3,3 (29 och 31 i rad 21 ryms på sina tider)
+   
     ljud: [E('smasteg/smasteg-2', 0.2, 1.0), BR('7', 3.3, undefined, 0.95), E('hopp-mjuk/hopp-mjuk-4', 3.75, 0.4), E('hopp-mjuk/hopp-mjuk-5', 4.95, 0.5), E('prassel-lov/prassel-lov-1', 5.2, 0.4), E('duns/duns-1', 6.1, 0.3), BR('6', 6.75, undefined, 0.9), BR('7b', 10.6, undefined, 1.05)],
     bild: 'Pandan går dit, tittar upp, sträcker armen och skuttar, tar sats och skuttar högt: löven prasslar, men den når inte. Sätter sig, duns. **Närbild:** öronen faller, djup suck. "Nej, trädet är för högt." Sedan tittar den upp, öronen upp: en idé, och reser sig (Sanna 30/11: "a bit more drama")', ljudtext: '`smasteg`, `hopp-mjuk` ×2, `prassel-lov`, `duns`, trumpen suck, nyfiken', ansikte: 'nyfiken → arg/bestämd → ledsen → nyfiken' },
   { id: '21', d: 4.76667, plats: 'Trädets utsnitt', malin: [M('31', 2.1)],
@@ -223,5 +224,6 @@ const SLAG = { '1': 0.4, '1b': 0.4, '2': 0.6, '3': 0.6, '4': 0.6, '4b': 0.6, '4c
 if (EN) for (const r of RADER) r.d = +(r.d + (SLAG[r.id] || 0)).toFixed(3);
 
 // ordtider (whisper ord för ord, 2026-11-27): bollen stannar på "där", gunganden vippar på "gung". Mät om om en tagning byts.
-export const DAR = { '19': 2.6, '20': 1.32, '24': 2.64 };
-export const GUNG = { '16b': [0.07, 0.3], '46': [1.72, 2.17] };
+// Engelska (Shanny, 2026-12-04): början av "there" och "rock" ur pauserna i filerna (silencedetect −32 dB), whisper ord för ord som kontroll.
+export const DAR = EN ? { '19': 2.93, '20': 1.69, '24': 3.04 } : { '19': 2.6, '20': 1.32, '24': 2.64 };
+export const GUNG = EN ? { '16b': [0.05, 0.49], '46': [1.42, 2.74] } : { '16b': [0.07, 0.3], '46': [1.72, 2.17] };

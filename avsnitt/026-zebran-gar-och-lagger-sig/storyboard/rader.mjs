@@ -59,7 +59,9 @@ export const L = n => ROST[n - 1][1] ?? Math.max(0.7, 0.075 * ROST[n - 1][2].len
 // (whisper -ml 1, 4/12): Gäsp → "Yawn", natt → första "night" i "night-night", och närbildsorden (nara) månen → moon, kudde/kudden →
 // pillow, lampan → lamp, täcke → blanket, nallen → teddy. paus6 = pausen efter "Thank you, crayon!" (rad 6 och 18f): på svenska säger
 // barnet tack, på engelska säger Shanny det själv, så bara en kort reaktion. paus18a = pausen efter rad 25 (förut "Kan du också gäspa?").
-export const ORD = EN ? __ORD_EN__
+export const ORD = EN ? { 5: { 'månen': 2.50 }, 10: { 'kudde': 0.28 }, 13: { 'kudde': 2.21 }, 19: { 'lampan': 0.87, 'Gäsp': 1.95, 'natt': 3.32 },
+    20: { 'månen': 1.05, 'Gäsp': 1.86, 'natt': 3.15 }, 24: { 'Gäsp': 0.90, 'natt': 1.58 }, 27: { 'kudden': 2.10 }, 29: { 'täcke': 1.50 },
+    31: { 'täcke': 0.15 }, 37: { 'nallen': 2.32 }, paus6: 1.2, paus18a: 1.6 }
   : { 19: { 'Gäsp': 2.40, 'natt': 4.60 }, 20: { 'Gäsp': 1.92, 'natt': 4.30 }, 24: { 'Gäsp': 0.86, 'natt': 3.15 }, paus6: 2.5, paus18a: 4.0 };   // uppmätt 2026-11-11 (whisper-cli + silencedetect, tagning b)
 export const ord = (n, w) => ORD[n]?.[w] ?? L(n) * ROST[n - 1][2].indexOf(w) / ROST[n - 1][2].length;
 

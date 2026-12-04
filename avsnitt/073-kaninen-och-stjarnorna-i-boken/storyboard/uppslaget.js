@@ -17,7 +17,7 @@ export const MAN = { x: -0.46, upp: 0.96, h: 0.34 };                            
 export const STJ = [[-0.04, 1.1], [0.26, 0.97], [0.52, 1.12]], STJH = 0.13;             // stjärnorna (den första ritar kritan)
 export const FALLBANA = [[0.74, 1.16], [1.08, 0.7]];                                    // stjärnfallet: snett ner till höger, bakom kullen
 export const STUBBE = [0.0, 0.0, 0.15], STEN = [-0.56, -0.02, 0.11], TRAD = [0.62, -0.2, 0.74];   // [x, z, höjd]
-export const TACKPOS = [-0.15, 0.34], TACKH = 0.1;   // grind 6: mindre, fri från fågeln (förut 0,13 bred som fågelns plats)                                     // täcket: ritas stående bredvid kaninen, glider sedan över den
+export const TACKPOS = [-0.1, 0.34], TACKH = 0.1;   // grind 6: mindre, fri från fågeln (förut 0,13 bred som fågelns plats)                                     // täcket: ritas stående bredvid kaninen, glider sedan över den
 export const KANTACKE = '/assets/karaktarer/kaninen-kanel/tacke/kanin-tacke.png', KANLIGG = '/assets/karaktarer/kaninen-kanel/tacke/kanin-ligger.png', TACKEH = 0.2;
 // Sanna 2026-12-04 "match bunny laying down before and after cover, same position": kanin-ligger.png är samma Flow-bild utan täcket,
 // urklippt i samma ruta, så att bilderna byts utan hopp (samma höjd TACKEH, samma plats PLATS.ligg)   // liggande kaninen, och under täcket (Flow, Sanna 2026-12-04)
@@ -115,7 +115,7 @@ export async function byggUppslaget(scen) {
     hopp: g => [g.clone().add(v3(-0.06, 0.22, 1.2)), v3(0.08, 0.52, -0.5), 32],        // kaninen nere, stjärnorna uppe
     sno: () => [v3(0.02, 0.62, 1.4), v3(0.02, 0.06, 0.15), 32],
     spar: () => [v3(0.02, 0.55, 1.2), v3(0.02, 0.04, 0.25), 32],
-    'spar-fagel': () => [v3(-0.3, 0.36, 0.72), v3(-0.34, 0.03, 0.28), 30],
+    'spar-fagel': () => [v3(-0.37, 0.36, 0.72), v3(-0.41, 0.03, 0.28), 30],   // grind 6: kaninens fot utanför bild
     sten: () => [v3(-0.46, 0.2, 0.62), v3(-0.5, 0.07, 0.0), 30],
     'spar-ekorre': () => [v3(0.57, 0.36, 0.72), v3(0.53, 0.03, 0.25), 30],   // grind 6: kaninens fötter utanför bild
     trad: () => [v3(0.58, 0.24, 0.66), v3(0.62, 0.12, -0.12), 30],

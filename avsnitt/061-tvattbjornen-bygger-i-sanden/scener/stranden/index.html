@@ -112,6 +112,7 @@ const HINK_DETALJ = ['M250 590 C250 -10 1210 -10 1210 590',                     
 
 let VAGOR, MUNLJUD, L, G, BLINKA, SK, HK, TT = 0, ZOOM = 1, RAD = [], RR = {}, ROSTER = [], DURATION = 0, J = {};
 let T_RIT, T_H;
+const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';   // ?en: engelska (rader-en.json, Shannys röst, tvättbjörnens engelska hej/hej då), 2026-12-04
 const LN = n => ROSTER[n - 1][1];
 const M = (id, n) => RR[id].malin.find(x => x[0] === n)[1];
 const iFig = ([x, fot], [px, py], s = GS) => [x + (px - 512) * s, fot + (py - L.FOTTER) * s];
@@ -302,7 +303,7 @@ const oronUpp = (tl, a, b, h = 12) => -h * del(a, a + 0.3, tl) * (1 - del(b, b +
 // följer styrkan, formen glider mellan rund och bred, ω-strecket försvinner innan munnen öppnas, kroppen följer med lite
 function munnen(f, p, t) {
   let e = 0, u = 0;
-  for (const r of RAD) for (const [fil, o] of r.ljud || []) { const n = fil.split('tvattbjorn-gullig-')[1], m = n && MUNLJUD[n]; if (!m) continue;
+  for (const r of RAD) for (const [fil, o] of r.ljud || []) { const n = fil.includes('tvattbjorn-gullig-') && (fil.includes('-en/') ? 'en-' : '') + fil.split('tvattbjorn-gullig-').at(-1), m = n && MUNLJUD[n]; if (!m) continue;
     const k = (t - r.s - o) * 30; if (k < 0 || k >= m.length - 1) continue;
     const i = Math.floor(k); e = lerp(m[i], m[i + 1], k - i); u = (t - r.s - o); }
   if (e < 0.02) return [f, p];
@@ -436,14 +437,14 @@ const RS = {
   // vid vågen: en liten våg glider upp, tassarna som en skål får vatten
   // (30/11) på "fylla på pölen" tittar den bort mot pölen och det börjar droppa ur tassarna
   // (30/11 'abrupt cut') sedan går den till gropen med vattnet, kameran följer med, och det droppar ett spår i sanden (inget klipp till rad 10)
-  '9': (tl, d) => { const bort = del(3.2, 3.6, tl), k = Math.max(svall(tl, 0, 1.3), 0.7 * svall(tl, 2.0, 1.9)), g = BAR(tl, 3.7, d - 0.05, { sank: 20 * bump(0.2, 0.9, tl), luta: -3 * bort * (1 - del(3.7, 4.2, tl)) });
+  '9': (tl, d) => { const [b9, g9] = J.RAD9 || [3.2, 3.7], bort = del(b9, b9 + 0.4, tl), k = Math.max(svall(tl, 0, 1.3), 0.7 * svall(tl, 2.0, 1.9)), g = BAR(tl, g9, d - 0.05, { sank: 20 * bump(0.2, 0.9, tl), luta: -3 * bort * (1 - del(g9, g9 + 0.5, tl)) });
     return ST({ kam: HALV(VID), folj: g.pos[0] - VID[0], pos: g.pos, f: F('glad', { titt: [-16 * bort, 14 - 6 * bort] }), p: g.p, vagor: [[VID[0] - 280, VID[0] + 340, k]], vagFram: [[VID[0] - 280, VID[0] + 340, k]],
-      skal: del(0.6, 0.8, tl) * (1 - 0.35 * del(4.0, d, tl)), droppar: [4.0, d - 0.3], droppX: t0 => BAR(t0, 3.7, d - 0.05).pos[0], spar: g.m > 0 ? 1 : 0, sparFran: g.pos[0] + 60 }); },
+      skal: del(0.6, 0.8, tl) * (1 - 0.35 * del(4.0, d, tl)), droppar: [4.0, d - 0.3], droppX: t0 => BAR(t0, g9, d - 0.05).pos[0], spar: g.m > 0 ? 1 : 0, sparFran: g.pos[0] + 60 }); },
   // vid gropen: tassarna är tomma på "rinner", droppar har lämnat ett spår i sanden
   '10': (tl, d) => { const r = M('10', 18) + J.RINNER[18];
     return ST({ kam: HALV(VID), folj: STA[0] - VID[0], f: F(tl < r ? 'glad' : 'forvanad', { titt: [0, 14] }), p: SKOPA({ oron: [-8 * del(r, r + 0.3, tl), -8 * del(r, r + 0.3, tl)] }), skal: 0.65 * (1 - del(r - 0.6, r, tl)), droppar: [0, r], spar: 1 }); },
   // en gång till, snabbare och i helbild: vatten i skålen vid vågen, går till gropen; klipp när den är framme, tomt igen; fniss
-  '11': (tl, d) => { const klipp = M('11', 19) + 1.35, r = M('11', 19) + J.RINNER[19];
+  '11': (tl, d) => { const klipp = M('11', 19) + (J.KLIPP?.[11] ?? 1.35), r = M('11', 19) + J.RINNER[19];
     if (tl < klipp) { const g = BAR(tl, 1.0, klipp - 0.05, { sank: 20 * bump(0.1, 0.7, tl) }), k = svall(tl, 0, 1.2);
       return ST({ kam: K_HEL, pos: g.pos, f: F('glad', { titt: [-10 * g.m, 14] }), p: g.p, vagor: [[VID[0] - 280, VID[0] + 340, k]], vagFram: [[VID[0] - 280, VID[0] + 340, k]], skal: del(0.45, 0.6, tl) * (1 - 0.3 * g.m), droppar: [1.2, klipp - 0.2], droppX: t0 => BAR(t0, 1.0, klipp - 0.05).pos[0], spar: 1 }); }
     return ST({ f: F(tl < r + 0.3 ? 'forvanad' : 'fnissig', { titt: [0, 14] }), p: SKOPA(), skal: 0.7 * (1 - del(r - 0.5, r, tl)), droppar: [klipp, r], spar: 1 }); },
@@ -471,7 +472,7 @@ const RS = {
   '16': (tl, d) => { const klipp = M('16', 31) + LN(31);
     return ST({ kam: tl < klipp ? K_GROP : NARA(STA), f: F('jatteglad'), p: P({ rikt: -0.2, svans: vipp(tl, klipp + 0.1, 1.4) }), hink: { tass: 'l' }, skim: [[GROP[0] - 30, GROP[1] - 4, 0.5 * bump(0, klipp + 0.4, tl), 0.9]] }); },
   // fyller vid vågen på "En gång till", klipp på "Vatten i hinken", häller i gropen på "plask"
-  '17': (tl, d) => { const klipp = M('17', 32) + 1.45, pl = M('17', 32) + J.PLASK[32];
+  '17': (tl, d) => { const klipp = M('17', 32) + (J.KLIPP?.[17] ?? 1.45), pl = M('17', 32) + J.PLASK[32];
     if (tl < klipp) return VI({ f: F('glad', { titt: [10, 14] }), p: DOPP(tl, 0.2), hink: { tass: 'r', full: del(0.7, 1.0, tl), vag: svall(tl, 0.1, 1.4) }, vagor: [[VID[0] - 230, VID[0] + 400, svall(tl, 0.1, 1.4)]], vagFram: [[VID[0] - 230, VID[0] + 400, svall(tl, 0.1, 1.4)]] });
     const h = HALLER(tl, pl - 0.9, pl + 0.7);
     return ST({ kam: K_HALL, f: F('glad', { titt: [-14, 14] }), p: h.p, hink: { ...h.hink, full: 1 - del(pl - 0.3, pl + 0.6, tl) }, stank: (tl - pl) / 0.7 }); },
@@ -654,7 +655,7 @@ const VOL = f => /^tvattbjorn-/.test(f) ? 0.85 : /^(glitter|tindra|glimt)/.test(
 function ljud() {
   const ut = [];
   for (const r of RAD) {
-    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/tvattbjornen-bygger-i-sanden/${ROSTER[n - 1][0]}.m4a`, vol: 2.5 });
+    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/tvattbjornen-bygger-i-sanden${X}/${ROSTER[n - 1][0]}.m4a`, vol: 2.5 });
     for (const [f, o, v] of r.ljud || []) if (f && !/^(krita-ritar|skogsljud)\//.test(f))
       ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: VOL(f) * (v != null ? v / 0.7 : 1) });
   }
@@ -668,7 +669,7 @@ function ljud() {
 
 window.seek = t => { window.stilla = true; rita(t); };
 window.ready = (async () => {
-  J = await (await fetch('/avsnitt/061-tvattbjornen-bygger-i-sanden/scener/stranden/rader.json')).json();
+  J = await (await fetch(`/avsnitt/061-tvattbjornen-bygger-i-sanden/scener/stranden/rader${X}.json`)).json();
   ROSTER = J.ROST; let acc = 0;
   RAD = J.RADER.filter(r => r.id !== '00').map(r => { const s = acc; acc += r.d; return { ...r, s }; });
   RR = Object.fromEntries(RAD.map(r => [r.id, r]));

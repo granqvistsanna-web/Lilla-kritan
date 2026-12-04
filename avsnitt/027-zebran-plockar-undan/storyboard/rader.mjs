@@ -57,7 +57,9 @@ export const L = n => ROST[n - 1][1] ?? Math.max(0.7, 0.075 * ROST[n - 1][2].len
 // (whisper -ml 1, 4/12): Ett → "One", två → "two", i korgen/korgen → "in the basket"/"basket", Rulla → "Roll", dig → "you", zebran →
 // "zebra", och → "and", tillbaka → "back", och närbildsorden (nara) leksaker → toys, korg/korgen → basket, radio, bilen → car,
 // båten → boat, bollen → ball. paus6 = pausen efter "Thank you, crayon!" (rad 6): på svenska säger barnet tack, på engelska Shanny själv.
-export const ORD = EN ? __ORD_EN__
+export const ORD = EN ? { 5: { 'leksaker': 1.51 }, 10: { 'korg': 0.20 }, 21: { 'Rulla': 1.61, 'dig': 3.28 }, 23: { 'Rulla': 0.19, 'zebran': 1.91 },
+    24: { 'och': 0.66, 'tillbaka': 0.96 }, 25: { 'bollen': 0.60, 'Ett': 1.22, 'två': 2.01, 'i korgen': 2.82, 'korgen': 3.36 }, 27: { 'korgen': 2.05 },
+    30: { 'radio': 0.12 }, 32: { 'bilen': 0.92 }, 34: { 'två': 0.05, 'i korgen': 0.42 }, 35: { 'båten': 0.54 }, 37: { 'två': 0.04, 'i korgen': 0.48 }, paus6: 1.2 }
   : { 16: { 'Ett': 3.03, 'två': 4.12, 'i korgen': 5.25, 'korgen': 5.40 }, 17: { 'Ett': 2.90, 'två': 4.03, 'i korgen': 5.35, 'korgen': 5.45 }, 21: { 'Rulla': 2.01, 'dig': 3.65 }, 23: { 'Rulla': 0.05, 'zebran': 1.66 }, 24: { 'och': 1.33, 'tillbaka': 1.55 }, 25: { 'Ett': 2.58, 'två': 3.70, 'i korgen': 4.89, 'korgen': 5.00 }, 34: { 'två': 0.12, 'i korgen': 1.25 }, 37: { 'två': 0.13, 'i korgen': 1.45 }, paus6: 2.5 };   // uppmätt 2026-11-11 (whisper-cli + silencedetect, tagning b)
 export const ord = (n, w) => ORD[n]?.[w] ?? L(n) * ROST[n - 1][2].indexOf(w) / ROST[n - 1][2].length;
 

@@ -1,6 +1,6 @@
 # Suno – 070 The Turquoise Song (English)
 
-**Status:** engelskt utkast 2026-12-04 (Claude), inte godkänt av Sanna. Ingen tagning gjord.
+**Status:** engelskt utkast 2026-12-04 (Claude), granskat och putsat samma dag, inte godkänt av Sanna. Ingen tagning gjord.
 Från sång v6 (`../sang-v6/rader-v6.txt`, som är `../sang.m4a`), rad för rad, så att scenerna kan tajmas om. Sången klipps inte.
 
 **Anpassat, inte översatt:**
@@ -9,6 +9,9 @@ Från sång v6 (`../sang-v6/rader-v6.txt`, som är `../sang.m4a`), rad för rad,
 - *"Vad är där?"* blir *"what's down there?"*: ubåten är på väg ner.
 - *"En mussla"* blir *"a shell"*, *"en sten"* blir *"a rock"*: de ord en tvååring i USA känner.
 - *"Håll i er!"* blir *"Hold on tight!"*.
+- *"En fisk. Fisken är turkos"* blir *"A fish! A fish! The fish is turquoise"*: saken sägs två gånger som ett utrop och meningen hålls på en rad, inte bruten mitt i ("the fish is / turquoise"). Korallen blir *"Coral, coral!"*, eftersom "a coral" låter konstigt på amerikanska.
+- *"Blubb"* blir *"Blub, blub"*, bubbelordet för undervatten. Bubblorna syns i bild på varje blub, som förut.
+- *"Bubbles, bubbles, what's down there?"* passar bilden: ekoringen på "vad är där?" och ubåten som åker nedåt mot saken.
 
 ```
 Title: The Turquoise Song
@@ -23,7 +26,7 @@ Look, look, a submarine!
 Look, look, a submarine!
 What color? Turquoise!
 What color? Turquoise!
-It can go under the water.
+It can go under the water!
 Down, down, down.
 Are you ready?
 Three, two, one!
@@ -38,12 +41,12 @@ the submarine is turquoise, turquoise!
 [Verse]
 Bubbles, bubbles, what's down there?
 Bubbles, bubbles, what's down there?
-A fish, a fish, the fish is
-turquoise, turquoise!
+A fish! A fish!
+The fish is turquoise, turquoise!
 Bubbles, bubbles, what's down there?
 Bubbles, bubbles, what's down there?
-A coral, a coral, the coral is
-turquoise, turquoise!
+Coral, coral!
+The coral is turquoise, turquoise!
 Hold on tight!
 Three, two, one!
 
@@ -57,12 +60,12 @@ the submarine is turquoise, turquoise!
 [Verse]
 Bubbles, bubbles, what's down there?
 Bubbles, bubbles, what's down there?
-A shell, a shell, the shell is
-turquoise, turquoise!
+A shell! A shell!
+The shell is turquoise, turquoise!
 A big, big bubble, what's down there?
 A big, big bubble, what's down there?
-A rock, a rock, the rock is
-turquoise, turquoise!
+A rock! A rock!
+The rock is turquoise, turquoise!
 Hold on tight!
 Three, two, one!
 
