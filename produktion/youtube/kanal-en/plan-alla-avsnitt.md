@@ -92,7 +92,7 @@ Kartlagt 4 dec 2026 (bara läst, inget spelat in eller renderat). En rapport per
   - **B2** – scenen importerar `rader.mjs` direkt i webbläsaren (ingen `rader.json`): 020–024, 026–029.
   - **Bok** – Kritans bok, den delade `three-rum/popupbok/uppslag.js` importerar `rader.mjs`: 062–069. Engelska görs en gång i den delade koden.
 - **Ingen svensk text syns i bilden** i något avsnitt (sökt i koden; bokens pärm är bara en siluett). Bara prenumerera-kortet, som redan finns på engelska.
-- **Djurljuden (whisper):** "hej då" hörs som svenska överallt ("Hey, door!", "Hey, dog!") och måste bytas. "Hej!" hör engelska whisper nästan alltid som **"Hey!"**, och "ja"/"nej" som "Yeah!"/"No!" – de kan troligen ligga kvar (fråga 1 nedan). Grodans glada ljud säger **"Quack!"** (svenska grodor säger kvack, engelska *ribbit*) och byts. Doktorns "Bra!" byts. `kanin-tack` är ett fniss ("Tee-hee"), grisens `noff-*` hörs som "Oink"/grymtningar: inget byte (receptets lista rättas).
+- **Djurljuden (whisper):** "hej då" hörs som svenska överallt ("Hey, door!", "Hey, dog!") och måste bytas. "Hej!" hör engelska whisper som "Hey!", men **Sanna 4/12: "hej"-ljuden görs också nya** ("Hi!"). "Ja"/"nej" hörs som "Yeah!"/"No!" och lyssnas på först. Grodans glada ljud säger **"Quack!"** (svenska grodor säger kvack, engelska *ribbit*) och byts. Doktorns "Bra!" byts. `kanin-tack` är ett fniss ("Tee-hee"), grisens `noff-*` hörs som "Oink"/grymtningar: inget byte (receptets lista rättas).
 - **Zebran och björnen har redan engelska tagningar** (`gnagg-gullig-1/1b/8/8b`, `brum-gullig-1/1b`, README: "låter som engelska 'Hello!'"): de svenska c–f-tagningarna byts bara tillbaka, inga nya ljud. Leopardens engelska tagningar är raderade (README) och görs om.
 - **Klart på svenska?** 067 och 069 har bara förhandsvisningar och väntar på Sannas godkännande: de görs på engelska sist. 068 och 069 slutar fortfarande med "Hej då! Vi ses snart!" (äldre slut).
 
@@ -102,61 +102,64 @@ Repliker = de som används i filmen. Tecken = talad text utan taggar (= ungefär
 
 | Avsnitt | Kod | Repliker / tecken | Svenska djurljud att byta | Ordtider att mäta om (urval) | Storlek | Hinder / att fråga |
 |---|---|---|---|---|---|---|
-| 052 Zebran klär på sig | A | 49 / 1 305 | `gnagg-gullig-8c` → engelska 8/8b; `gnagg-mjuk-hejda` (ny eller 8/8b) | 6 uppmätta + 9 bråkdelar av repliker, dubblerade i scenen | M | – |
-| 055 Räven borstar tänderna | B1 | 42 / 1 167 | `rav-gullig-8`, `-8b` | `RAKNA` ett-två-tre ×3, `PLUTT`, liten/jättestor/lagom i scen '9' | M | "lagom" → *just right*; ROST har nr 43–50 som saknas i `rost.txt` |
-| 056 Räven går och lägger sig | B1 | 44 / 1 133 | `rav-gullig-8` | fyra "Klick" i `KLICK()` | S | "Klick" ska ligga kvar först i repliken |
-| 057 Katten tvättar händerna | B1 | 45 / 1 306 | `mjau-gullig-8` | `BORTA`, `FARG`, skum-utropet 2,42 s och klippet 2,0 s dubblerade i scenen | M | "Ska vi säga tack?" |
-| 058 Pandan leker ute | B1 | 66 / 1 762 | lyssna: `brum-gullig-8`/`8b` ("Brum brum"), `brum-fniss-4–6` | `DAR`, `GUNG`, rad 20 (fem fasta tider), rad 21 fast 4,77 s | **L** | "gung/gungande" ordlek; `satt-ihop.sh` tar `$1` som utfil |
-| 059 Räven plockar blåbär | B1 | 43 / 1 304 | `rav-gullig-8`, `-8b` | 9 ordtidsgrupper, dubblerade som tal i scen och rader | M | – |
-| 060 Kaninen går på pottan | B1 | 47 / ca 1 250 | `kanin-hejda-2`; lyssna `kanin-hejda-1` | hopp-landningar `[3.7, 4.25, 4.9, 5.35]` gjorda för svenska L(10) | M | – |
-| 061 Tvättbjörnen bygger i sanden | B1 | 45 / 1 344 | `tvattbjorn-gullig-8`, `-8b` | `VATTEN`, `GNUGG`, `RINNER`, `PLASK`; rad 9 fast 3,2–5,5 s | M | "du är en riktig tvättbjörn" går inte på engelska; filnummer 46–53 i fel ordning |
-| 046 Kaninen går till doktorn | B1 | 51 / 1 378 | `doktor-hejda-1`, `doktor-bra-1`; lyssna `kanin-hejda-1`, `doktor-oj-2` | nio ordlägen som procent av repliken (två dubblerade) | M | tack-frågor ×2; längder ur handskriven fil |
-| 053 Leoparden städar | C | 45 / 1 172 | `spinn-gullig-8c`, `-8e` | offset-formler dubblerade i scenen | M | `rader.json` är den riktiga källan, `rader.mjs` ligger efter |
+| 052 Zebran klär på sig | A | 49 / 1 305 | `gnagg-gullig-8c` → engelska 8/8b; `gnagg-mjuk-hejda` (ny eller 8/8b); hej `gnagg-gullig-1c` → engelska 1/1b, `gnagg-mjuk-hej`/`-hej-b` ny | 6 uppmätta + 9 bråkdelar av repliker, dubblerade i scenen | M | – |
+| 055 Räven borstar tänderna | B1 | 42 / 1 167 | `rav-gullig-8`, `-8b`; hej `rav-gullig-1` | `RAKNA` ett-två-tre ×3, `PLUTT`, liten/jättestor/lagom i scen '9' | M | "lagom" → *just right*; ROST har nr 43–50 som saknas i `rost.txt` |
+| 056 Räven går och lägger sig | B1 | 44 / 1 133 | `rav-gullig-8`; hej `rav-gullig-1` | fyra "Klick" i `KLICK()` | S | "Klick" ska ligga kvar först i repliken |
+| 057 Katten tvättar händerna | B1 | 45 / 1 306 | `mjau-gullig-8`; hej `mjau-gullig-1` | `BORTA`, `FARG`, skum-utropet 2,42 s och klippet 2,0 s dubblerade i scenen | M | "Ska vi säga tack?" |
+| 058 Pandan leker ute | B1 | 66 / 1 762 | lyssna: `brum-gullig-8`/`8b` ("Brum brum"), `brum-fniss-4–6`; hej `brum-gullig-1c` → engelska 1/1b | `DAR`, `GUNG`, rad 20 (fem fasta tider), rad 21 fast 4,77 s | **L** | "gung/gungande" ordlek; `satt-ihop.sh` tar `$1` som utfil |
+| 059 Räven plockar blåbär | B1 | 43 / 1 304 | `rav-gullig-8`, `-8b`; hej `rav-gullig-1` | 9 ordtidsgrupper, dubblerade som tal i scen och rader | M | – |
+| 060 Kaninen går på pottan | B1 | 47 / ca 1 250 | `kanin-hejda-2`; lyssna `kanin-hejda-1`; hej `kanin-hej-4` | hopp-landningar `[3.7, 4.25, 4.9, 5.35]` gjorda för svenska L(10) | M | – |
+| 061 Tvättbjörnen bygger i sanden | B1 | 45 / 1 344 | `tvattbjorn-gullig-8`, `-8b`; hej `tvattbjorn-gullig-1` | `VATTEN`, `GNUGG`, `RINNER`, `PLASK`; rad 9 fast 3,2–5,5 s | M | "du är en riktig tvättbjörn" går inte på engelska; filnummer 46–53 i fel ordning |
+| 046 Kaninen går till doktorn | B1 | 51 / 1 378 | `doktor-hejda-1`, `doktor-bra-1`; lyssna `kanin-hejda-1`, `doktor-oj-2`; hej `doktor-hej-2`, `kanin-hej-1` | nio ordlägen som procent av repliken (två dubblerade) | M | tack-frågor ×2; längder ur handskriven fil |
+| 053 Leoparden städar | C | 45 / 1 172 | `spinn-gullig-8c`, `-8e`; hej `spinn-gullig-1d` | offset-formler dubblerade i scenen | M | `rader.json` är den riktiga källan, `rader.mjs` ligger efter |
 | 023 Björnen tvättar händerna | B2 | 33 / 850 | inga nya: `brum-gullig-1c/1d` → engelska 1/1b, hej då → engelsk tagning | `REN` ×3, `TASSDROPP`; klappen `[0.40, 0.77, 1.14]` bara i scenen (två ställen) | M | tack-fråga, "Kan du klappa?" |
 | 020 Grisen badar | B2 | 34 / 871 | inga säkra (grymtningar) | `BORTA` ×3, hoppstegen, bubblan, "Plask" | **L** | eget intro med titelkort (har `?en` men ingen engelsk render), egen `satt-ihop`; "Vad säger man?" |
-| 021 Hunden leker | B2 | 32 / 810 | `vov-hejda-1`, `-2`; lyssna `vov-ja-1–4` (hörs "Yeah!"), `vov-fniss-3` | `DAR`, `HOPP`, `LEK`, `KLIV`, dubblerade i scenen | M | tack-fråga |
-| 022 Kaninen äter frukost | B2 | 29 / 650 | `kanin-hejda-2` | `ORD` (tugga, mums, klunk) redan samlat | M | fyra svenska röstfiler i `gamla/` saknas (rör bara svenska omrenderingar) |
-| 024 Lammet klär på sig | B2 | 28 / 640 | inga säkra; lyssna `ba-gullig-1`, `-7` | `PA` ×3, `DRA` ×6, stampen = tredjedelar av svenska L(26) på tre ställen | M | tack-fråga, "Kan du stampa?" |
+| 021 Hunden leker | B2 | 32 / 810 | `vov-hejda-1`, `-2`; lyssna `vov-ja-1–4` (hörs "Yeah!"), `vov-fniss-3`; hej `vov-hej-3` | `DAR`, `HOPP`, `LEK`, `KLIV`, dubblerade i scenen | M | tack-fråga |
+| 022 Kaninen äter frukost | B2 | 29 / 650 | `kanin-hejda-2`; hej `kanin-hej-4` | `ORD` (tugga, mums, klunk) redan samlat | M | fyra svenska röstfiler i `gamla/` saknas (rör bara svenska omrenderingar) |
+| 024 Lammet klär på sig | B2 | 28 / 640 | hej `ba-gullig-1`; lyssna `ba-gullig-7` | `PA` ×3, `DRA` ×6, stampen = tredjedelar av svenska L(26) på tre ställen | M | tack-fråga, "Kan du stampa?" |
 | 026 Zebran går och lägger sig | B2 | 35 / 750 | inga nya: `gnagg-gullig-1c–1f`/`8c–8f` → engelska 1/1b/8/8b | `ORD` gäsp/natt (lampan släcks, månen tänds) | M | tack-fråga; "Kan du också gäspa?" |
 | 027 Zebran plockar undan | B2 | 34 / 816 | som 026 + lyssna `gnagg-nej-3`, `gnagg-mjuk` | `ORD` + räkningen i egna filer (32–37), `BAR/B0` | **L** | radiomusiken byggs ur replikernas tider (`radio.mjs`) och måste byggas om; använder 026:s `rum.js` |
-| 028 Leoparden bygger i sanden | B2 | 34 / 823 | `spinn-gullig-8c`; hej (1c–1f) behöver nya engelska tagningar om de inte får ligga kvar | `MATT` (rasar, klapp, där, hopp) | M | "Kan du också hoppa?"; rad 29–34 finns bara i `rader.mjs`, inte i `rost.txt` |
+| 028 Leoparden bygger i sanden | B2 | 34 / 823 | `spinn-gullig-8c`; hej `spinn-gullig-1c–1f` (de engelska tagningarna är raderade) | `MATT` (rasar, klapp, där, hopp) | M | "Kan du också hoppa?"; rad 29–34 finns bara i `rader.mjs`, inte i `rost.txt` |
 | 029 Leoparden plockar äpplen | B2 | 35 / 818 | som 028 | `MATT`, `MK` (korgen 0,1 s efter äpplet) | M | "Vips", "Tittut!"; rad 30–35 bara i `rader.mjs` |
-| 062 Sommaren i boken | Bok | 61 / 1 341 | `groda-hejda-2`; "Quack" → ribbit: `groda-fortjust-1–3`, `groda-nyfiken-1`, `-3` | `GLIMT`, `UPP_SLOTT`, blomfärgerna; `ROST_DB` (volym per replik) | **L** | – |
-| 063 Hösten i boken | Bok | 64 / 1 566 | `rav-gullig-8c`; lyssna `rav-fniss-2` | ekollonräkningen dubblerad (rader.mjs och boken.js med olika värden), "Så där", stövlarna, plasket | **L** | intromusiken 9,05 s mot första teckningen ca 9 s |
-| 064 Vintern i boken | Bok | 55 / 1 285 | `kanin-hejda-3` | `ORD` med 25 nycklar dubblerad i rader.mjs och boken.js | **L** | "du"-repliker i berättelsen |
-| 065 Våren i boken | Bok | 56 / 1 312 | `mus-hejda-3` | spridda `ORD(...)` i boken.js; tre rader med fasta offset | M | replik 54–55 lånade från 043:s röstmapp |
-| 066 Kaninen och vanten | Bok | 76 / 1 841 | lyssna `kanin-hejda-1` | ca 15 i boken.js ("åk", "En vante. Två vantar.") | M–L | "fikapaus" ×3; publicerad 4/12 |
-| 067 Grodan och badbollen | Bok | 53 / 1 348 | `groda-hejda-1`, `groda-fortjust-1`, `groda-nyfiken-1` | ca 12 i boken.js + ca 45 fasta ljudtider i rader.mjs | M | **svenska inte godkänd än** |
-| 068 Musen och moroten | Bok | 53 / 1 286 | `mus-hejda-1`, `-3` | ca 30, mest från replikstart/-slut | M | gammalt slut "Hej då! Vi ses snart!" |
-| 069 Räven och äpplena | Bok | 48 / 1 293 | `rav-gullig-8`, `-8b` | `LOVN` (räkning) + ca 25 fasta tider | M | **svenska inte godkänd än**; gammalt slut |
+| 062 Sommaren i boken | Bok | 61 / 1 341 | `groda-hejda-2`; "Quack" → ribbit: `groda-fortjust-1–3`, `groda-nyfiken-1`, `-3`; hej `groda-hej-2` | `GLIMT`, `UPP_SLOTT`, blomfärgerna; `ROST_DB` (volym per replik) | **L** | – |
+| 063 Hösten i boken | Bok | 64 / 1 566 | `rav-gullig-8c`; lyssna `rav-fniss-2`; hej `rav-gullig-1`, `-1b` | ekollonräkningen dubblerad (rader.mjs och boken.js med olika värden), "Så där", stövlarna, plasket | **L** | intromusiken 9,05 s mot första teckningen ca 9 s |
+| 064 Vintern i boken | Bok | 55 / 1 285 | `kanin-hejda-3`; hej `kanin-hej-4`, `kanin-ny-hej-2` | `ORD` med 25 nycklar dubblerad i rader.mjs och boken.js | **L** | "du"-repliker i berättelsen |
+| 065 Våren i boken | Bok | 56 / 1 312 | `mus-hejda-3`; hej `mus-hej-1–3` | spridda `ORD(...)` i boken.js; tre rader med fasta offset | M | replik 54–55 lånade från 043:s röstmapp |
+| 066 Kaninen och vanten | Bok | 76 / 1 841 | lyssna `kanin-hejda-1`; hej `kanin-hej-4` | ca 15 i boken.js ("åk", "En vante. Två vantar.") | M–L | "fikapaus" ×3; publicerad 4/12 |
+| 067 Grodan och badbollen | Bok | 53 / 1 348 | `groda-hejda-1`, `groda-fortjust-1`, `groda-nyfiken-1`; hej `groda-hej-1` | ca 12 i boken.js + ca 45 fasta ljudtider i rader.mjs | M | **svenska inte godkänd än** |
+| 068 Musen och moroten | Bok | 53 / 1 286 | `mus-hejda-1`, `-3`; hej `mus-hej-1–3` | ca 30, mest från replikstart/-slut | M | gammalt slut "Hej då! Vi ses snart!" |
+| 069 Räven och äpplena | Bok | 48 / 1 293 | `rav-gullig-8`, `-8b`; hej `rav-gullig-1`, `-1b` | `LOVN` (räkning) + ca 25 fasta tider | M | **svenska inte godkänd än**; gammalt slut |
 
 **Summa:** 27 avsnitt (054 klart), ca **31 400 tecken** engelska repliker. Med omtagningar räknas ca 40 000 ElevenLabs-tecken. Storlek: 5 L, 21 M, 1 S.
 
 ### Engelska djurljud att göra först (fas 0)
 
-Samma ElevenLabs SFX-prompt som originalet (`kanslor.md`, README), engelskt ord, mapp med `-en` och samma nummer (receptet steg 3). Ca 25 filer.
+Samma ElevenLabs SFX-prompt som originalet (`kanslor.md`, README), engelskt ord, mapp med `-en` och samma nummer (receptet steg 3). Ca 45 filer (hej och hej då, Sanna 4/12).
 
 | Familj | Filer | Engelska | Används i |
 |---|---|---|---|
-| `rav-gullig-en` | 8, 8b, 8c | "Bye-bye!" | 055, 056, 059, 063, 069 |
-| `groda-*-en` | hejda-1, -2; fortjust-1–3; nyfiken-1, -3 | "Bye-bye!", "Ribbit!", "Ribbit?" | 062, 067 |
-| `kanin-gullig-en` | hejda-2, -3 (+1 om den låter svensk) | "Bye-bye!" | 022, 060, 064 (046, 066) |
-| `mus-hejda-en` | 1, 3 | "Bye-bye!" | 065, 068 |
-| `spinn-gullig-en` | 8c, 8e (+ hej 1c–1f om de inte får ligga kvar) | "Bye-bye!" ("Hi!") | 028, 029, 053 |
-| `vov-hejda-en` | 1, 2 | "Bye-bye!" | 021 |
-| `doktor-*-en` | hejda-1, bra-1 | "Bye-bye!", "Good!" | 046 |
-| `mjau-gullig-en` | 8 | "Bye-bye!" | 057 |
-| `tvattbjorn-gullig-en` | 8, 8b | "Bye-bye!" | 061 |
-| `gnagg-mjuk-en` | hejda | "Bye-bye!" (eller zebrans engelska 8/8b) | 052 |
+| `rav-gullig-en` | 1, 1b; 8, 8b, 8c | "Hi!", "Bye-bye!" | 055, 056, 059, 063, 069 |
+| `groda-*-en` | hej-1, -2; hejda-1, -2; fortjust-1–3; nyfiken-1, -3 | "Hi!", "Bye-bye!", "Ribbit!", "Ribbit?" | 062, 067 |
+| `kanin-*-en` | hej-1, hej-4, ny-hej-2; hejda-2, -3 (+1 om den låter svensk) | "Hi!", "Bye-bye!" | 022, 046, 060, 064, 066 |
+| `mus-*-en` | hej-1–3; hejda-1, -3 | "Hi!", "Bye-bye!" | 065, 068 |
+| `spinn-gullig-en` | 1c–1f; 8c, 8e | "Hi!", "Bye-bye!" | 028, 029, 053 |
+| `vov-*-en` | hej-3; hejda-1, -2 | "Hi!", "Bye-bye!" | 021 |
+| `doktor-*-en` | hej-2, hejda-1, bra-1 | "Hi!", "Bye-bye!", "Good!" | 046 |
+| `mjau-gullig-en` | 1, 8 | "Hi!", "Bye-bye!" | 057 |
+| `tvattbjorn-gullig-en` | 1; 8, 8b | "Hi!", "Bye-bye!" | 061 |
+| `gnagg-mjuk-en` | hej, hej-b, hejda | "Hi!", "Bye-bye!" (eller zebrans engelska 1/1b, 8/8b) | 052 |
+| `ba-gullig-en` | 1 | "Hi!" | 024, 054 (054-en byts när den nya finns) |
 
-Lyssnas först (Sanna, ca 5 min, listan i whisper-filen): alla "hej"-ljud, `vov-ja`, `gnagg-nej`, `kanin-hejda-1`, `rav-fniss-2/-3`, `rav-gullig-6/-7b/-7d`, `brum-gullig-8/8b`, `doktor-oj-2`, `ba-gullig-1/-7`, `fniss-anka-1`.
+Zebran (`gnagg-gullig`) och björnen/pandan (`brum-gullig`) använder sina befintliga engelska tagningar 1/1b och 8/8b. Lammets `ba-gullig-1` ("Hej"/"Yay") får också en ny "Hi!".
+
+Lyssnas först (Sanna, ca 5 min, listan i whisper-filen): `vov-ja`, `gnagg-nej`, `kanin-hejda-1`, `rav-fniss-2/-3`, `rav-gullig-6/-7b/-7d`, `brum-gullig-8/8b`, `doktor-oj-2`, `ba-gullig-1/-7`, `fniss-anka-1`.
 
 ### Ändringar i receptet
 
 1. **Röstlängderna mäts, skrivs inte för hand.** Nytt delat verktyg (fas 0): `verktyg/rostdata.mjs <avsnitt> --en` läser `en/rost.txt`, mäter `roster/<namn>-en/` med ffprobe och skriver `storyboard/rostdata-en.mjs` (`export const ROST`). Den fungerar både för avsnitt som bygger `rader.json` och för dem som importerar `rader.mjs` i webbläsaren (B2, Bok). Den svenska handskrivna ROST rörs inte.
 2. **`en/rost.txt` följer ROST-listans ordning, inte `rost.txt`.** Raderna slås upp på plats i listan (`malin: [[n, o]]` = plats), och ROST skiljer sig ofta från `rost.txt` (055: nr 43–50 ur en annan omgång, 028/029: rad 29–35 finns bara i `rader.mjs`, 061 och 068/069 i annan ordning, 058 slår upp på filnamn). Verktyget kontrollerar att antalet och namnen stämmer. Tupelordningen skiljer sig också (`[namn, längd, text]` i 055–061 men `[namn, text, längd]` i 054): verktyget skriver samma ordning som avsnittet.
 3. **Alla tider inne i en replik samlas i `ORD` (sv + en)** – också bråkdelar av replikens längd (046, 052, 024), tal som står två gånger i rader och scen (057, 059, 021, 023, 063, 064) och rader med fast längd gjorda för en svensk replik (058 rad 20–21, 060 rad 4b, 061 rad 9, 062 rad 22c, 063 rad 23c, 065 rad 24e–g). Scenen läser bara `ORD`.
-4. **Djurljud (rättar steg 3):** "hej då" byts alltid. "Hej!", "ja", "nej" hörs som engelska och ligger kvar om Sanna godkänner det (fråga 1). Grodans "kvack" byts mot *ribbit*. Zebran och björnen byter tillbaka till sina engelska tagningar. `kanin-tack` och grisens ljud byts inte.
+4. **Djurljud (rättar steg 3):** "hej" och "hej då" byts alltid (Sanna 4/12, fast whisper hör "hej" som "Hey!"). "Ja" och "nej" hörs som engelska och lyssnas på först. Grodans "kvack" byts mot *ribbit*. Zebran och björnen byter tillbaka till sina engelska tagningar. `kanin-tack` och grisens ljud byts inte.
 5. **Kritans bok (en gång för alla åtta):** `produktion/three-rum/render.mjs` får `--en` (i dag läses `--en` som en lista med stillbildstider) och skriver `boken-en.mp4`/`boken-en-effekter.wav`; `uppslag.js` byter röstmapp till `-en`. Inget engelskt intro behövs (boken är introt). Kolla att första teckningen inte hamnar efter intromusiken (`musik.sh` 9,05 s). 062:s `ROST_DB` (volym per replik) får en engelsk tabell.
 6. **Prenumerera-kortet:** 020–029 och 062 saknar kortet på svenska. De engelska versionerna får `prenumerera-en.mp4` före slutet, som regeln säger.
 7. **Manus:** tack-frågorna ("Ska vi säga tack?", "Vad säger man?") blir direkt "Thank you, crayon!", och "Kan du hoppa/klappa/stampa/gäspa?" skrivs om (minnesreglerna för bilderböcker). Repliker som är lika i flera avsnitt (kritan ritar, "Hm … vad blir det nu?", hej då-paret) får samma engelska text överallt.
@@ -167,7 +170,7 @@ Lyssnas först (Sanna, ca 5 min, listan i whisper-filen): alla "hej"-ljud, `vov-
 **Fas 0 – en session (Opus styr, Sonnet gör koden):**
 - `verktyg/rostdata.mjs` (ändring 1–2) och `--en` i Kritans boks delade render/uppslag (ändring 5), provat på ett avsnitt var.
 - Fliken **Engelska** på feedbacksidan, som Jul-fliken: alla `NNN-en`, steg för steg (manus → röst → förhandsvisning → klar). Manuset visas svenska | engelska sida vid sida; `feedback.py manus NNN-en` lägger `en/rost.txt` på grenen `data` så att sidan kan visa den och Sanna godkänner i fliken.
-- Sanna lyssnar på listan ovan, sedan görs de ca 25 engelska djurljuden (krediter: fråga först).
+- Sanna lyssnar på listan ovan, sedan görs de ca 45 engelska djurljuden (krediter: fråga först).
 
 **Fas 1 – manus (Opus, två sessioner parallellt):** en för bilderböckerna, en för Kritans bok. Alla engelska manus skrivs enligt `engelska-manus.md`, granskas av Opus och läggs i fliken. Sanna godkänner i omgångar. Ingen inspelning före ja.
 
@@ -188,7 +191,7 @@ Mixen *Animal Days!* (motsvarar *Djuren hittar på!*) byggs när omgång 1–3 �
 
 ### Frågor till Sanna (bilderböckerna)
 
-1. **Får "Hej!" ligga kvar?** Engelska whisper hör nästan alla "hej"-ljud som "Hey!". Då behövs bara "hej då"-ljuden (ca 25 nya i stället för ca 45).
+1. ~~Får "Hej!" ligga kvar?~~ **Beslutat 4/12: nej, "hej"-ljuden görs nya** ("Hi!"), ca 45 nya ljud.
 2. 068 och 069 slutar med "Hej då! Vi ses snart!": ska de svenska sluten göras om först, eller räcker det att det engelska slutet följer dagens regel?
 3. Ska 049 Kaninen går till tandläkaren med?
 4. 020: eget intro på engelska, eller *Animal Days!*-introt som de andra?
