@@ -45,6 +45,23 @@ Skriv det en amerikansk förskolelärare eller en förälder skulle säga till e
 - **Längden får ändras:** tiderna räknas ur ljudfilerna, så en engelsk replik får vara kortare eller längre än den svenska. Ord som bilden väntar på (som "splash", "dry") ska finnas med; deras tider mäts om med whisper.
 - **v4-taggar:** [happy], [warm], [curious], [playful], [cheerful], [surprised], [laughs], [chuckles], [happy sigh]. Aldrig [excited], [softly] eller [gently].
 
+## Prata med djuret, berätta inte (Sanna 2026-12-04)
+
+Malin är med i stunden och pratar med djuret, hon läser inte upp en berättelse. Hellre korta utrop om det som händer just nu än hela meningar om vad djuret gör.
+
+| Inte (berättar) | Utan (är med) |
+|---|---|
+| The paws go under the water. Splash, splash… | Paws in the water. Splash! |
+| The kitty washes with soap. Whoa! So many bubbles! | Soap! Whoa, so many bubbles! |
+| The bunny goes to get the toilet paper. Hop, hop! | Let's get the toilet paper. Hop, hop! |
+| Now the bunny empties the potty into the toilet. | Into the toilet it goes! |
+| The zebra feels a little sad. | Aww. A little sad? |
+
+- Kortare: en eller två korta fraser, sällan en hel mening med subjekt och verb.
+- "Let's …", "Here we go!", "There!" och frågor till djuret ("Ready?", "All clean?") före "The bunny …".
+- Djurets namn ("the bunny", "little fox") används när Malin hälsar, frågar eller berömmer, inte som subjekt i en beskrivning.
+- Fortfarande inga påståenden om barnet med "you" ("Now you wash your paws"): utropet säger vad som händer utan subjekt.
+
 ## Putsning (läs som en engelsktalande)
 
 - **Inga dubbla hälsningar:** "Hi, hi!", "Hello, hello!", "Hi, hello!" låter svenska. Bara "Bye-bye!" dubblas.
