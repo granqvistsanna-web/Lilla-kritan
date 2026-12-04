@@ -84,7 +84,7 @@ const GA = [[S('04') + 0.05, S('04') + 1.9, [1.16, 0.52], HEM], [S('23') + 0.15,
 const PLOCK = [0, 1, 2].map(i => MAL('25', 35) + LN(35) + 0.7 + 0.9 * i), RULL = S('26') + 0.5;
 const STRA_KLAR = S('28') + 0.55, STRA_TA = O.stra.map(o => MAL('28', 38) + o);
 const PLOPP = [['29', 40], ['29b', 41], ['29c', 42]].map(([r, n], i) => MAL(r, n) + O.plopp[i]);
-const JUBEL = S('29c') + 2.87;   // klippet till ankungens jubel efter tredje plopp
+const JUBEL = MAL('29c', 42) + RM.ROST[41][1] + 0.15;   // klippet till ankungens jubel efter tredje plopp (0,15 s efter repliken; sv 2,87 som förut)
 // hej då (Sanna 2/12): varje sak på sitt ord (mätt i röstfilerna), grodan vinkar och lägger sig sedan på sidan och sover
 const ORD = { anka: MAL('36', 50) + O.hejda[0], boll: MAL('36b', 51) + O.hejda[1], planta: MAL('36c', 52) + O.hejda[2] }, SVARET = MAL('34', 47) + LN(47) + 0.35;
 const VINKA = MAL('37', 53) + 0.1, LAGG = MAL('37', 53) + LN(53) + 0.25, LAGGD = 3.6;
