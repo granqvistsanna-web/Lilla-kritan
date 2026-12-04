@@ -3684,5 +3684,227 @@
    ]
   ],
   "manusAt": "2026-12-04 14:36"
+ },
+ "059-en": {
+  "name": "Räven plockar blåbär (engelska)",
+  "status": "plan",
+  "manus": [
+   [
+    "01-kritan-ritar",
+    "Kritan ritar …",
+    "[warm] Here comes the crayon…"
+   ],
+   [
+    "02-vad-blir-det",
+    "Hm … vad blir det nu?",
+    "[curious] Hmm… what's it going to be?"
+   ],
+   [
+    "03-en-blabarsbuske",
+    "Oj! En blåbärsbuske!",
+    "[happy] Oh! A blueberry bush!"
+   ],
+   [
+    "04-hej-raven",
+    "Hej, räven! Hej, hej!",
+    "[happy] Hi there, little fox!"
+   ],
+   [
+    "05-vad-ska-du-gora",
+    "Vad ska du göra i skogen i dag?",
+    "[curious] What are you doing in the woods today?"
+   ],
+   [
+    "06-plocka-blabar",
+    "Jaså, plocka blåbär! Vad kul!",
+    "[happy] Picking blueberries? Oh, fun!"
+   ],
+   [
+    "07-sa-manga-blabar",
+    "Titta, så många blåbär på busken!",
+    "[happy] Look at all the blueberries on the bush!"
+   ],
+   [
+    "08-plockar-med-tassarna",
+    "Räven plockar blåbär med tassarna.",
+    "[cheerful] Pick, pick, pick… right into your paws!"
+   ],
+   [
+    "09-tassarna-ar-fulla",
+    "Oj! Tassarna är fulla. Ett blåbär rullar iväg!",
+    "[surprised] Whoa! Full paws! Uh-oh… there goes a blueberry!"
+   ],
+   [
+    "10-ett-till-rullar",
+    "Oj då. Ett blåbär till rullar iväg.",
+    "[chuckles] Oops! There goes another one."
+   ],
+   [
+    "11-far-inte-plats",
+    "Blåbären får inte plats i tassarna, va?",
+    "[warm] Your paws can't hold them all, huh?"
+   ],
+   [
+    "12-for-manga",
+    "Nej, det är för många blåbär.",
+    "[warm] Nope… too many blueberries."
+   ],
+   [
+    "13-var-ska-raven-lagga",
+    "Hm … var ska räven lägga blåbären?",
+    "[curious] Hmm… where can we put them all?"
+   ],
+   [
+    "14-kritan-ritar-nagot",
+    "Titta! Kritan ritar något.",
+    "[happy] Look! The crayon is drawing something!"
+   ],
+   [
+    "15-en-korg",
+    "En korg! Varsågod, räven.",
+    "[happy] A basket! Here you go, little fox."
+   ],
+   [
+    "17-tack",
+    "Tack!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "18-lagger-i-korgen",
+    "Räven lägger blåbären i korgen. Plopp, plopp!",
+    "[cheerful] Into the basket they go. Plop, plop!"
+   ],
+   [
+    "19-ska-du-smaka",
+    "Ska du smaka på ett blåbär?",
+    "[curious] Want to taste a blueberry?"
+   ],
+   [
+    "20-mums",
+    "Mums!",
+    "[playful] Yum!"
+   ],
+   [
+    "21-vad-gott",
+    "Mm, vad gott blåbäret var!",
+    "[happy sigh] Mmm… so sweet and juicy!"
+   ],
+   [
+    "22-bla-tunga",
+    "Ha ha! Räven har blå tunga!",
+    "[laughs] Ha-ha! A blue tongue!"
+   ],
+   [
+    "23-plocka-fler",
+    "Ska du plocka fler blåbär i korgen?",
+    "[cheerful] Want to pick more blueberries for the basket?"
+   ],
+   [
+    "24-ja-bra-ide",
+    "Ja, bra idé!",
+    "[happy] Yes! Good idea!"
+   ],
+   [
+    "25-lilla-busken",
+    "Först den lilla busken. Plocka, plocka … i korgen!",
+    "[cheerful] First, the little bush. Pick, pick… into the basket!"
+   ],
+   [
+    "26-sitter-hogt",
+    "Oj! Blåbären sitter högt uppe på den stora busken.",
+    "[surprised] Oh! Way up high on the big bush!"
+   ],
+   [
+    "27-nar-du-inte",
+    "Når du inte blåbären, räven?",
+    "[curious] Can't reach them, little fox?"
+   ],
+   [
+    "28-for-hogt",
+    "Nej, blåbären sitter för högt.",
+    "[warm] Nope… too high."
+   ],
+   [
+    "29-kritan-ritar-igen",
+    "Titta! Kritan ritar igen.",
+    "[happy] Look! The crayon is drawing again!"
+   ],
+   [
+    "30-en-pall",
+    "En pall! Varsågod, räven.",
+    "[happy] A step stool! Here you go, little fox."
+   ],
+   [
+    "31-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "32-upp-pa-pallen",
+    "Räven kliver upp på pallen. Ett steg … två steg.",
+    "[cheerful] Up we go! One step… two steps!"
+   ],
+   [
+    "33-stora-busken",
+    "Och den stora busken. Plocka, plocka … i korgen!",
+    "[cheerful] And now the big bush. Pick, pick… into the basket!"
+   ],
+   [
+    "34-sa-manga-i-korgen",
+    "Titta, så många blåbär i korgen!",
+    "[happy] Wow! So many blueberries in the basket!"
+   ],
+   [
+    "35-finns-det-fler",
+    "Finns det fler blåbär? Räven vet inte var.",
+    "[curious] Any more blueberries, little fox? Hmm… where could they be?"
+   ],
+   [
+    "36-ser-du-fler-blabar",
+    "Kan du hjälpa räven? Ser du fler blåbär?",
+    "[warm] Can you help the fox? Can you see more blueberries?"
+   ],
+   [
+    "37-ja-dar",
+    "Ja, där! Bakom stubben!",
+    "[happy] There! Behind the stump!"
+   ],
+   [
+    "38-sista-busken",
+    "Och den sista busken. Plocka, plocka … i korgen!",
+    "[cheerful] And one more bush! Pick, pick… into the basket!"
+   ],
+   [
+    "39-korgen-ar-full",
+    "Nu är korgen full av blåbär!",
+    "[happy] Ta-da! A basket full of blueberries!"
+   ],
+   [
+    "40-smakar-pa-blabaren",
+    "Räven smakar på blåbären. Mums, mums!",
+    "[playful] A little taste? Yum, yum!"
+   ],
+   [
+    "41-bla-nos",
+    "Ha ha! Blå nos … och blå tunga!",
+    "[laughs] Ha-ha! A blue nose… and a blue tongue!"
+   ],
+   [
+    "42-borsta-tanderna",
+    "Sedan får du borsta tänderna, räven.",
+    "[chuckles] Blue teeth, too! Toothbrush time soon, little fox."
+   ],
+   [
+    "43-hej-da-raven",
+    "Hej då, räven! Hej då, korgen!",
+    "[happy] Bye-bye, little fox! Bye-bye, basket!"
+   ],
+   [
+    "44-vi-ses-snart",
+    "Hej då! Vi ses snart!",
+    "[warm] See you soon!"
+   ]
+  ],
+  "manusAt": "2026-12-04 14:43"
  }
 }
