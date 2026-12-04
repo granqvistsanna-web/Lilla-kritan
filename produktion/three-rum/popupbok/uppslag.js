@@ -383,8 +383,9 @@ export function kamera(cam, vyerna, { blur, lyft = () => 0, fovGlid = false }) {
 const EF = 'assets/ljud/effekter/';
 export function starta({ RAD, ROST, DURATION }, plan, bildruta, { rost, vol, matta, RIT, extra = [] }) {
   const LJUD = [], hoppa = new RegExp(`^(krita-ritar|${matta[0].split('/')[0]})/`);   // ritljudet och mattan läggs på här, inte ur raderna
+  const EN = new URLSearchParams(location.search).has('en') ? '-en' : '';   // ?en: Shannys filer i roster/<mapp>-en/ (render.mjs --en)
   for (const r of RAD) {
-    for (const [n, o] of r.malin || []) LJUD.push({ t: r.s + o, fil: `${typeof rost === 'function' ? rost(n) : 'assets/ljud/roster/' + rost}/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
+    for (const [n, o] of r.malin || []) LJUD.push({ t: r.s + o, fil: `${typeof rost === 'function' ? rost(n) : 'assets/ljud/roster/' + rost}${EN}/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
     for (const [f, o, v] of r.ljud || []) if (!hoppa.test(f)) LJUD.push({ t: r.s + o, fil: EF + f + (/\.\w+$/.test(f) ? '' : '.m4a'), vol: vol(f) * (v != null ? v / 0.7 : 1) });
   }
   for (const [i, D] of RIT.entries()) LJUD.push({ t: D.T.rit[0], fil: EF + `krita-ritar/krita-ritar-${i + 1}.m4a`, vol: 1.2, langd: D.T.rit[1] - D.T.rit[0] + 0.3, loop: true, fade: 0.4 });

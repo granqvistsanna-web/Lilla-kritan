@@ -3,6 +3,7 @@
 //   node render.mjs <scenmapp> 0 5 9.5                  -> <scenmapp>/stills/<t>.jpg + stills/sheet.jpg
 //   node render.mjs <scenmapp> --krita                  -> <scenmapp>/stills/krita/<teckning>.jpg: 9 bilder per teckning kritan ritar (in, 20–100 %, gisspausen, fyllningen)
 //   node render.mjs <scenmapp> --snabb                  -> förhandsvisning 960×540, 15 fps
+//   node render.mjs <scenmapp> --en                     -> engelska: sidan får ?en, filerna -en (<scen>-en.mp4, -en-effekter.wav, stills-en/)
 //   node render.mjs <scenmapp> --fran 2 --till 4 [--ut fil.mp4] [--langd] [--bara-ljud] [--tider] [--fraga 'lucka=5&del=slut']   (för verktyg/render-delat.mjs)
 // Sidan sätter window.ready (promise), window.seek(t) (promise, ritar bildrutan för tiden t) och window.DURATION.
 import { createServer } from 'node:http';
@@ -17,6 +18,7 @@ const HAR = dirname(fileURLToPath(import.meta.url)), ROT = resolve(HAR, '../..')
 const args = process.argv.slice(2), dir = resolve(args.shift());
 const flagga = n => { const i = args.indexOf(n); return i < 0 ? undefined : +args.splice(i, 2)[1]; };
 const ta = n => args.includes(n) && !!args.splice(args.indexOf(n), 1);
+const EN = ta('--en'), X = EN ? '-en' : '';   // --en: engelska versionen (Kritans bok, plan-alla-avsnitt.md fas 0, 2026-12-04)
 const KRITA = ta('--krita'), baraLjud = ta('--bara-ljud'), snabb = ta('--snabb'), LANGD = ta('--langd'), TIDER = ta('--tider');   // --tider: sidans window.TIDER som json
 const UT = args.includes('--ut') ? resolve(args.splice(args.indexOf('--ut'), 2)[1]) : undefined;
 const FRAGA = args.includes('--fraga') ? args.splice(args.indexOf('--fraga'), 2)[1] : '';   // extra sidfråga, t.ex. armar=b
@@ -30,7 +32,7 @@ const server = createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': TYP[extname(fil)] || 'application/octet-stream' }); res.end(data); }
   catch { console.error('saknas:', req.url); res.writeHead(404); res.end(); }
 }).listen(0);
-const url = `http://localhost:${server.address().port}/${relative(ROT, dir)}/index.html?${[snabb ? 'snabb' : '', FRAGA].filter(Boolean).join('&')}`;
+const url = `http://localhost:${server.address().port}/${relative(ROT, dir)}/index.html?${[snabb ? 'snabb' : '', EN ? 'en' : '', FRAGA].filter(Boolean).join('&')}`;
 
 // KRITA_GL: grafikläge, t.ex. swiftshader (CPU, som molnet utan GPU) eller vulkan/gl-egl (Linux med GPU); standard metal (Mac)
 const b = await chromium.launch({ channel: process.env.KRITA_KANAL || undefined, args: [`--use-angle=${process.env.KRITA_GL || 'metal'}`, '--enable-gpu', '--ignore-gpu-blocklist'] });   // KRITA_KANAL=chromium: hela Chromium (GPU i Linux) i stället för headless shell
@@ -42,7 +44,7 @@ await p.waitForFunction(() => window.ready);
 await p.evaluate(() => window.ready);
 const seek = t => p.evaluate(t => window.seek(t), t);
 const DURATION = await p.evaluate(() => window.DURATION);
-const till = tillArg ?? DURATION, ut = UT ?? join(dir, `${basename(dir)}${fran || tillArg ? `-${fran}-${till}` : ''}.mp4`);
+const till = tillArg ?? DURATION, ut = UT ?? join(dir, `${basename(dir)}${X}${fran || tillArg ? `-${fran}-${till}` : ''}.mp4`);
 
 // Ljudet: sidans window.LJUD = [{ t, fil, vol }], varje fil fördröjd till sin tid, vol × 0,4 (som avsnittens render.mjs),
 // blandat till <scen>-effekter.wav i scenens hela längd. Filmen får den (avklippt till --fran/--till); render-delat.mjs lägger på samma wav.
@@ -52,7 +54,7 @@ async function effektWav() {
     let f = `[${i + 1}:a]aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=${c.fadeIn ?? 0.02}`;
     if (c.langd != null) { const fade = c.fade ?? 0.3; f += `,atrim=0:${c.langd.toFixed(3)},afade=t=out:st=${Math.max(0, c.langd - fade).toFixed(3)}:d=${(+fade).toFixed(3)}`; }   // toFixed: 5.55e-15 får ffmpeg att fela
     ked.push(f + `,volume=${(c.vol * 0.4).toFixed(3)},adelay=${Math.round(c.t * 1000)}:all=1[e${i}]`); nmn.push(`[e${i}]`); });
-  const wav = join(dir, `${basename(dir)}-effekter.wav`);
+  const wav = join(dir, `${basename(dir)}${X}-effekter.wav`);
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...ing, '-filter_complex', [...ked, `${nmn.join('')}amix=inputs=${nmn.length}:normalize=0:duration=first,alimiter=limit=0.95[a]`].join(';'),
     '-map', '[a]', '-t', DURATION, '-c:a', 'pcm_s16le', wav].map(String));
   return wav;
@@ -61,7 +63,7 @@ if (TIDER) { console.log(JSON.stringify(await p.evaluate(() => ({ ...window.TIDE
 else if (LANGD) { console.log(JSON.stringify({ langd: till - fran, fps: FPS, ut })); }
 else if (baraLjud) { console.log(await effektWav());
 } else if (KRITA) {   // kritans teckningar (window.KRITA_RIT ur uppslag.js kritan()): ett ark per teckning, att godkänna innan scenen renderas om
-  const UTK = join(dir, 'stills', 'krita'); await mkdir(UTK, { recursive: true });
+  const UTK = join(dir, `stills${X}`, 'krita'); await mkdir(UTK, { recursive: true });
   for (const { namn, T, fyll: [f0, f1] } of await p.evaluate(() => (window.KRITA_RIT || []).map(({ namn, T, fyll }) => ({ namn, T, fyll })))) {
     const rit = k => T.rit[0] + k * (T.rit[1] - T.rit[0]), tider = [T.in[1], rit(0.2), rit(0.4), rit(0.6), rit(0.8), rit(1), (T.vanta[1] + T.ut[0]) / 2, (f0 + f1) / 2, f1 + 0.3];
     const files = [];
@@ -72,7 +74,7 @@ else if (baraLjud) { console.log(await effektWav());
     console.log(join(UTK, `${namn}.jpg`), JSON.stringify({ rit: T.rit, fyll: [f0, f1] }));
   }
 } else if (ts.length) {
-  const STILLS = join(dir, 'stills'); await mkdir(STILLS, { recursive: true });
+  const STILLS = join(dir, `stills${X}`); await mkdir(STILLS, { recursive: true });
   const files = [];
   for (const t of ts) { await seek(+t); files.push(join(STILLS, `${t}.jpg`)); await p.screenshot({ path: files.at(-1), type: 'jpeg', quality: 92 }); }
   if (files.length > 1) {

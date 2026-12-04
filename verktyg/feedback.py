@@ -10,10 +10,12 @@ media: releasen `forhandsvisningar`. Kräver gh (inloggad) och ffmpeg.
   python3 verktyg/feedback.py status STATUS EP [EP ...]   sätt status (plan/pagar/granska/klar/schemalagd/live/arkiv) på videodokument
   python3 verktyg/feedback.py bilder EP FIL [FIL ...] [--etikett "0:29" ...] [--namn N] [--rader]
                                                      stillbilder i stället för film (bakgrunder, luckor)
+  python3 verktyg/feedback.py manus EP [--torr]      engelskt manus (avsnitt/NNN-*/en/rost.txt) bredvid det svenska till Engelska-fliken; EP t.ex. 055-en
 """
-import time
+import time, glob
 import argparse, base64, datetime, json, os, re, subprocess, sys, tempfile
 
+REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = "granqvistsanna-web/Lilla-kritan"
 REL = f"https://github.com/{REPO}/releases/download/forhandsvisningar/"
 
@@ -90,6 +92,10 @@ def cmd_lokal(a):
                 if m is None:
                     d.pop(k, None)
                 elif name == "videos" and r:   # same rule as pickVideo on the page: only status, only for the render on GitHub
+                    if "manusOk" in m and r.get("manusAt") == m.get("manusAt"):   # manusgodkännandet har ingen rendering
+                        r["manusOk"] = m["manusOk"]
+                        if m["manusOk"] is None:
+                            r.pop("manusOk")
                     if r.get("rendered") == m.get("rendered") and not (r.get("status") in ("live", "schemalagd") and m.get("status") in ("klar", "granska")):
                         r.update(status=m.get("status"), approved=m.get("approved"))
                 elif not (name == "feedback" and r and r.get("fixed") and (r.get("fixedAt") or 1) > (m.get("fixedAt") or 0)):
@@ -123,6 +129,39 @@ def cmd_status(a):
                 d[e].setdefault("approved", int(time.time() * 1000))  # Att publicera sorterar på godkänt-tiden
     mutate("videos", fn, f"videos status {a.status}: {', '.join(a.ep)}")
     print(a.status + ":", *a.ep)
+
+
+def rost(path, tag):
+    """rost.txt → {namn: text}; tag=False tar bort [taggen], True behåller den."""
+    out = {}
+    for l in open(path, encoding="utf-8") if os.path.exists(path) else []:
+        m = re.match(r"^(\S+)\s+(.*)$", l.strip()) if l.strip() and not l.lstrip().startswith("#") else None
+        if m:
+            out[m[1]] = m[2] if tag else re.sub(r"^\[[^\]]*\]\s*", "", m[2])
+    return out
+
+
+def cmd_manus(a):
+    nr = a.ep.removesuffix("-en")
+    dirs = [d for d in glob.glob(os.path.join(REPO_DIR, "avsnitt", nr + "-*")) if os.path.isdir(d)]
+    if not dirs:
+        raise SystemExit(f"hittar ingen avsnitt/{nr}-*/")
+    en = rost(os.path.join(dirs[0], "en", "rost.txt"), True)
+    if not en:
+        raise SystemExit("en/rost.txt saknas eller är tom")
+    sv = rost(os.path.join(dirs[0], "rost.txt"), False)
+    manus = [[n, sv.get(n, ""), t] for n, t in en.items()]
+
+    def fn(d):
+        v = d.get(a.ep)
+        if v is None:
+            v = d[a.ep] = {"name": (d[nr]["name"] + " (engelska)") if nr in d and d[nr].get("name") else a.ep, "status": "plan"}
+        v.update(manus=manus, manusAt=now(None))
+        v.pop("manusOk", None)   # nytt manus behöver nytt godkännande
+    if a.torr:
+        d = read("videos")[1]; fn(d); print(json.dumps(d[a.ep], ensure_ascii=False, indent=1)); return
+    mutate("videos", fn, f"videos {a.ep}: engelskt manus")
+    print(f"{a.ep}: manus, {len(manus)} rader")
 
 
 def cmd_video(a):
@@ -173,6 +212,7 @@ x = s.add_parser("fixad"); x.add_argument("id", nargs="+"); x.set_defaults(f=cmd
 x = s.add_parser("status"); x.add_argument("status", choices=["plan", "pagar", "granska", "klar", "schemalagd", "live", "arkiv"])
 x.add_argument("ep", nargs="+"); x.set_defaults(f=cmd_status)
 x.add_argument("--publicering", help='när den går ut, "2026-12-01 05:00"'); x.add_argument("--youtube", help="länken")
+x = s.add_parser("manus"); x.add_argument("ep"); x.add_argument("--torr", action="store_true"); x.set_defaults(f=cmd_manus)
 for name, f in (("video", cmd_video), ("bilder", cmd_bilder)):
     x = s.add_parser(name); x.add_argument("ep")
     x.add_argument("fil", nargs="+" if name == "bilder" else None)

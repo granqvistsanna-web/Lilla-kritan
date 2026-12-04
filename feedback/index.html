@@ -131,6 +131,8 @@ h2.sec:first-of-type { margin-top: 0; }
 
 /* Julkalendern */
 .jrow { grid-template-columns: 22px minmax(0, 1fr) 170px 40px; }
+.manus { margin-bottom: var(--s-7); } .manus table { width: 100%; border-collapse: collapse; font-size: 14px; } .manus td, .manus th { text-align: left; vertical-align: top; padding: var(--s-3) var(--s-4); border-top: 1px solid var(--hairline); }
+.manus th { font-weight: 500; color: var(--ink-4); border-top: 0; } .manus .nm { color: var(--ink-5); font: 12px var(--font-code); white-space: nowrap; } .manus .tg { color: var(--ink-4); font: 12px var(--font-code); }
 .jrow[disabled] { cursor: default; } .jrow[disabled]:hover { background: none; } .jrow[disabled] .name { color: var(--ink-5); }
 .jrow.done .name { color: var(--ink-3); }
 .tick { width: 22px; height: 22px; border-radius: 50%; background: var(--wash-2); display: grid; place-items: center; }
@@ -224,6 +226,7 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
       <button class="tab" type="button" data-tab="todo">Att göra <span class="cnt" id="nTodo"></span></button>
       <button class="tab" type="button" data-tab="publicera">Publicera <span class="cnt" id="nPub"></span></button>
       <button class="tab" type="button" data-tab="jul">Jul <span class="cnt" id="nJul"></span></button>
+      <button class="tab" type="button" data-tab="engelska">Engelska <span class="cnt" id="nEng"></span></button>
       <button class="tab" type="button" data-tab="shorts">Shorts <span class="cnt" id="nShorts"></span></button>
       <button class="tab" type="button" data-tab="alla">Alla videor</button>
       <button class="tab" type="button" data-tab="assets">Assets</button>
@@ -254,6 +257,11 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
   <section class="view" id="v-jul" hidden>
     <div class="vhead"><div><h1>Julkalendern</h1><p class="lead" id="julLead"></p></div></div>
     <div class="panel"><div class="rows" id="julRows"></div></div>
+  </section>
+
+  <section class="view" id="v-engelska" hidden>
+    <div class="vhead"><div><h1>Engelska</h1><p class="lead" id="engLead"></p></div></div>
+    <div class="panel"><div class="rows" id="engRows"></div></div>
   </section>
 
   <section class="view" id="v-shorts" hidden>
@@ -291,6 +299,7 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
         <button class="btn" type="button" id="nextBtn">Klar, nästa →</button>
       </div>
     </div>
+    <div id="manus"></div>
     <div class="review">
       <div class="stage">
         <div class="player" id="player"></div>
@@ -347,7 +356,7 @@ const isShort = id => /^(ABC-SH|GA|GB|G|JP|T)-/.test(id) || id.startsWith("gissa
 const typeOf = id => /^\d{3}/.test(id) ? "avsnitt" : /^J\d\d/.test(id) ? "jul" : id.startsWith("B-") ? "bg" : "ovrigt";
 const ORDER = ["avsnitt", "jul", "ovrigt", "bg"];
 
-const LISTS = ["granska", "todo", "publicera", "jul", "shorts", "alla", "assets"];
+const LISTS = ["granska", "todo", "publicera", "jul", "engelska", "shorts", "alla", "assets"];
 let ALL = GROUPS.flatMap(g => g.eps.map(e => ({ id: e[0], name: e[1], group: g.name })));
 let items = [], videos = {}, db = null, loaded = false;
 let view = "granska", from = "granska", filter = "alla";
@@ -421,6 +430,7 @@ function render() {
   $("#nTodo").textContent = nt || "";
   $("#nPub").textContent = ready().length || "";
   $("#nJul").textContent = julDone() + "/24";
+  $("#nEng").textContent = engWaiting() || "";
   $("#nShorts").textContent = shortsWaiting() || "";
   document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-current", String(b.dataset.tab === (isList ? view : from))));
   for (const v of [...LISTS, "video"]) $("#v-" + v).hidden = v !== (isList ? view : "video");
@@ -429,6 +439,7 @@ function render() {
   else if (view === "todo") renderTodo();
   else if (view === "publicera") renderPub();
   else if (view === "jul") renderJul();
+  else if (view === "engelska") renderEng();
   else if (view === "shorts") renderShorts();
   else if (view === "alla") renderAlla();
   else if (view === "assets") renderAssets();
@@ -498,6 +509,22 @@ function renderJul() {
       <span class="st">${has ? `<span class="dot ${st}"></span>${esc(st === "klar" ? "Godkänd, inte uppladdad" : statusText(id))}` : ""}</span>
       <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join(""));
 }
+// Engelska: de engelska bilderböckerna (`NNN-en`) i planerad ordning. Manus (svenska | engelska) godkänns först, sedan granskas filmen som vanligt.
+const ENG = ["054","055","060","052","057","059","056","046","053","023","021","022","020","024","058","061","026","027","028","029","062","063","064","065","066","068","067","069"];
+const engHas = id => ALL.some(e => e.id === id + "-en");
+const engManus = id => !!V(id + "-en").manus && !V(id + "-en").manusOk && !hasMedia(id + "-en");   // manus väntar på godkännande
+const engFilm = id => statusOf(id + "-en") === "granska" && hasMedia(id + "-en");
+const engWaiting = () => ENG.filter(id => engManus(id) || engFilm(id)).length;
+function renderEng() {
+  const n = f => ENG.filter(f).length;
+  $("#engLead").textContent = !loaded ? "Laddar…" : `${n(engManus)} manus att godkänna, ${n(engFilm)} filmer att granska, ${n(id => julIsDone(id + "-en"))} av ${ENG.length} live eller schemalagda.`;
+  put($("#engRows"), ENG.map(id => { const en = id + "-en", has = engHas(id), ok = julIsDone(en), c = openItems().filter(i => i.ep === en).length, v = V(en), hot = engManus(id);
+    const step = !has ? "Inte påbörjad" : hot ? "Manus att godkänna" : v.manus && v.manusOk && !hasMedia(en) ? "Manus godkänt" : statusText(en);
+    return `<button class="vrow jrow${ok ? " done" : ""}" type="button" ${has ? `data-go="${en}"` : "disabled"}><span class="tick${ok ? " on" : ""}" aria-label="${ok ? "Klar" : "Inte klar"}"></span>
+      <span class="name"><span class="num">${id}</span>&nbsp; ${esc(nameOf(id))}</span>
+      <span class="st">${has ? `<span class="dot ${hot ? "granska" : statusOf(en)}"></span>${esc(step)}` : esc(step)}</span>
+      <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join(""));
+}
 // Shorts: egen flik så att avsnittsvyerna bara handlar om avsnitten. Parkerade (arkiv) shorts visas inte.
 const shortsAll = () => ALL.filter(e => isShort(e.id) && statusOf(e.id) !== "arkiv");
 const shortsWaiting = () => shortsAll().filter(e => statusOf(e.id) === "granska" && hasMedia(e.id)).length;
@@ -564,7 +591,7 @@ function renderVideo() {
   const id = view, v = V(id);
   if (!ALL.find(e => e.id === id)) { $("#epTitle").textContent = loaded ? "Hittar inte " + id : "Laddar…";
     for (const s of ["#epMeta", "#player", "#marks", "#pics", "#comments"]) put($(s), ""); shownVideo = null; return; }
-  $("#backBtn").textContent = "← " + { granska: "Att granska", todo: "Att göra", publicera: "Att publicera", jul: "Julkalendern", shorts: "Shorts", alla: "Alla videor", assets: "Assets" }[from];
+  $("#backBtn").textContent = "← " + { granska: "Att granska", todo: "Att göra", publicera: "Att publicera", jul: "Julkalendern", engelska: "Engelska", shorts: "Shorts", alla: "Alla videor", assets: "Assets" }[from];
   $("#epTitle").textContent = titleOf(id);
   const st = statusOf(id), d = rDate(v.rendered);
   $("#epMeta").innerHTML = `<span><span class="dot ${st}"></span> ${esc(statusText(id))}</span>` + (d ? `<span>Renderad <b>${esc(when(d))}</b>${rNote(v.rendered) ? " · " + esc(rNote(v.rendered)) : ""}</span>` : "")
@@ -578,6 +605,10 @@ function renderVideo() {
   $("#approveBtn").title = st === "klar" ? "Klicka för att ångra" : "Klar att publicera, flyttas till Att publicera";
   $("#file").textContent = v.file ? "Fil: " + v.file : "";
   $("#ytLink").hidden = !v.youtube; if (v.youtube) $("#ytLink").href = v.youtube;
+  const m = v.manus;
+  put($("#manus"), m ? `<div class="panel manus"><div class="vhead"><h2 class="sec" style="margin:0">Manus</h2>${v.manusOk ? `<span class="pill ink">Godkänt ${esc(when(new Date(v.manusOk)))}</span><button class="btn ghost small" type="button" data-manus="0">Ångra</button>` : `<button class="btn small" type="button" data-manus="1"${db ? "" : " disabled"}>Godkänn manus</button>`}</div>
+    <table><tr><th></th><th>Svenska</th><th>Engelska</th></tr>${m.map(([n, sv, en]) => { const t = /^(\[[^\]]*\])\s*(.*)$/.exec(en) || ["", "", en];
+      return `<tr><td class="nm">${esc(n)}</td><td>${esc(sv)}</td><td>${t[1] ? `<span class="tg">${esc(t[1])}</span> ` : ""}${esc(t[2])}</td></tr>`; }).join("")}</table></div>` : "");
   const nx = nextOf(id); $("#nextBtn").textContent = nx ? "Klar, nästa →" : "Klar ✓";
   const key = id + "|" + (v.video || "") + "|" + (v.stills || []).map(s => s.src).join() + "|" + loaded;
   if (key !== shownVideo) {
@@ -689,6 +720,12 @@ $("#approveBtn").addEventListener("click", async () => {
   catch (err) { toast("Kunde inte godkänna: " + (err.message || err)); }
   renderVideo();
 });
+document.addEventListener("click", async e => {   // Godkänn manus / Ångra: manusOk sparas som vilken videoändring som helst (GitHub, annars webbläsaren → lk-lokal)
+  const b = e.target.closest("[data-manus]"); if (!b || !db) return; b.disabled = true;
+  try { await db.doc("videos/" + view).update({ manusOk: b.dataset.manus === "1" ? Date.now() : null }); toast(b.dataset.manus === "1" ? "Manus godkänt" : "Godkännandet borttaget"); }
+  catch (err) { toast("Kunde inte spara: " + (err.message || err)); }
+  renderVideo();
+});
 $("#statusPick").addEventListener("change", async e => {
   if (!db) return;
   try { await db.doc("videos/" + view).set({ ...V(view), status: e.target.value, approved: e.target.value === "klar" ? V(view).approved || Date.now() : V(view).approved }); toast("Status ändrad"); } catch (err) { toast("Kunde inte ändra status"); e.target.value = statusOf(view); }
@@ -764,7 +801,9 @@ const LOCAL = "lk-feedback-lokal", remote = { feedback: {}, videos: {} };
 const readLocal = () => { try { return JSON.parse(localStorage.getItem(LOCAL)) || { feedback: {}, videos: {} }; } catch (e) { return { feedback: {}, videos: {} }; } };
 // A browser copy of a video is a whole old document: take only its status, and only while it is about the render on GitHub.
 // Never undo Live with a Godkänd or Att granska from before it went up.
-const pickVideo = (r, m) => !r ? m : r.rendered !== m.rendered || (["live", "schemalagd"].includes(r.status) && ["klar", "granska"].includes(m.status)) ? r : { ...r, status: m.status, approved: m.approved };
+// manusOk (manusgodkännandet) följer med så länge manuset är samma som på GitHub
+const pickVideo = (r, m) => { const x = pickVideo0(r, m); return r && r.manusAt === m.manusAt && "manusOk" in m ? { ...x, manusOk: m.manusOk } : x; };
+const pickVideo0 = (r, m) => !r ? m : r.rendered !== m.rendered || (["live", "schemalagd"].includes(r.status) && ["klar", "granska"].includes(m.status)) ? r : { ...r, status: m.status, approved: m.approved };
 const merge = (r, l = {}, vid = false) => { const d = { ...r }; for (const k in l) l[k] === null ? delete d[k] : d[k] = vid ? pickVideo(r[k], l[k]) : l[k]; return d; };
 const localMutate = async (name, fn) => {
   const l = readLocal(), d = JSON.parse(JSON.stringify(merge(remote[name], l[name], name === "videos"))); fn(d);
