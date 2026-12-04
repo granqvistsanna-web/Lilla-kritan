@@ -4,7 +4,7 @@
 <style>html, body { margin:0; background:#000; overflow:hidden } svg { width:100vw; height:100vh; display:block; }</style></head>
 <body>
 <!-- 014 Gröna sången v2: bondgården (storyboard-v2 10–14h, avsnittstid 1:46.0–2:50.5). Renderas med ../render.mjs.
-     Gult kritsvep in (kit SVEP 106,0), traktorn kör in och stannar i vänsterkanten (vagnen bakom, utanför bild), Lova kliver ur och går
+     Gul kritövergång in (klotter, läggs på i film/satt-ihop-v2.sh), traktorn kör in och stannar i vänsterkanten (vagnen bakom, utanför bild), Lova kliver ur och går
      fram till bänkens vänstra ände (aldrig genom bänken). Pip och Gurra sitter på bänken under ärtvalvet framför ladans dörr.
      11a kameran glider upp mot den mogna skidan, Pip pekar. 11b skidan hoppar ner till Pip, knäpp, en ärta per räkneord. 11b2 Lova
      sätter sig, Pip ger var och en sin ärta. 11c–f leken: ärtan på nosen, Lova kastar och fångar, Gurras ärta på huvudet, det höga kastet.
@@ -36,6 +36,7 @@ const T = {
   ARTUT: [158.75, 159.25], PUPP: [159.0, 159.3], GE2: [159.3, 159.95], TACK: [160.2, 160.6, 161.0],
   TILLBAKA: [161.15, 162.05], MUMS: [162.7, 163.2, 163.7], HURRA: 164.1, GRONT: [165.2, 168.7], SLUT: 170.5,
 };
+const T_STILLA = [T.STUDS[0], T.PIPHOPP[0] - 1.7], T_GLAD = T.TILLBAKA[1];
 const OHNEJ1 = 143.6;   // första "(Åh nej!)" (sångtid 2:14,7); T.OHNEJ är det andra
 const OVD = 5.5, OV0 = T.SLUT - OVD;
 const SX = { lova: G.PLATS.lova, pip: G.PLATS.pip, gurra: G.PLATS.gurra };
@@ -57,19 +58,23 @@ const bage = (A, B, u, h) => { const m = mjuk(u); return [lerp(A[0], B[0], m), l
 const kast = (A, B, u, h) => { u = kl(u); return [lerp(A[0], B[0], u), lerp(A[1], B[1], u) - 4 * h * u * (1 - u)]; };   // fysisk båge (jämn fart)
 const skutt = (p, t, a, b, h = 18) => { const u = kl((t - a) / (b - a)), huk = bump(a - 0.15, a + 0.05, t), land = bump(b - 0.02, b + 0.25, t);
   return { ...p, lyft: (p.lyft || 0) - h * Math.sin(Math.PI * u), strack: (p.strack || 0) - 0.05 * huk + 0.03 * Math.sin(Math.PI * u) - 0.05 * land, bred: (p.bred || 0) + 0.04 * huk + 0.035 * land }; };
-const gung = (t, fas = 0) => Math.sin(2 * Math.PI * (t - K.SANG0) / (2 * K.BEAT) + fas);   // gung i takt (två slag per vagg)
+const gung = (t, fas = 0) => K.sida(t, 0.15 * fas);   // gung i takt (de uppmätta slagen, två slag per vagg); fas = hur många 0,15 slag efter
+// takt-livet på bänken (QA 4/12: de satt frysta långa stunder): svagt gung i takt och andning hela leken, nästan stilla när ärtan
+// är borta och Lova är ledsen, tydligt när alla är glada igen. De som står eller hoppar på golvet andas bara.
+const LIV = [[106, 0.3], [T_STILLA[0], 0.06], [T_STILLA[1], 0.3], [T_GLAD, 0.55]];
+const flamt = t => { const k = bump(137.2, 137.75, t); return { strack: 0.045 * k, bred: -0.02 * k, lyft: -5 * k }; };   // alla tre drar efter andan när ärtan landat på golvet
 const HALL = [512, 690];     // där en ärta ligger mellan tassarna i 'magen'-posen (riggens ruta)
 const NOS = [512, 436];      // nosens topp (där ärtan balanserar): nosen är y 439–471, ansiktet glider 10 px upp när hon tittar upp (upp 0,5)
 // ritar figuren; sitter = på bänken (i #figurer, bänkens sits framför), annars framför bänken (#framfor)
-const fig = (n, pos, f, p, { lager } = {}) => K.figur(n, pos, f, p, { s: S, lager: lager || 'pynt' });
-const sitter = (n, f, p = {}, x = SX[n]) => fig(n, [x, G.SITT], f, { ...L(n).blandaPose('neutral', 'sitter', 1), ...p }, { lager: 'figurer' });
+const fig = (n, pos, f, p, { lager, liv = 0 } = {}) => K.figur(n, pos, f, p, { s: S, lager: lager || 'pynt', liv });
+const sitter = (n, f, p = {}, x = SX[n]) => fig(n, [x, G.SITT], f, { ...L(n).blandaPose('neutral', 'sitter', 1), ...p }, { lager: 'figurer', liv: K.livAt(LIV, K.TID) });
 
 // --- bilderna ------------------------------------------------------------------------------------------------------------------
 function scen(t, { valvMogen = 1, nya = 0, gungV = 0 } = {}) {
-  G.rum(); G.valv({ mogen: valvMogen, nya, gung: gungV }); G.bank();
+  G.rum(); G.valv({ mogen: valvMogen, nya, gung: gungV, vaxt: del(T.GRONT[0] - 0.2, T.GRONT[0] + 3.2, t) }); G.bank();
   // traktorn i vänsterkanten (vagnen bakom den, utanför bild)
   const x = lerp(-760, TRAKTOR_X, mjuk(del(T.IN[0], T.IN[1], t) ** 0.85)), skump = t < T.IN[1] ? 3 * Math.abs(Math.sin(t * 9)) : 0;
-  K.traktor({ x, fot: TRAKTOR_FOT - skump, rull: x, flagg: t < T.IN[1] ? 6 : 0 });
+  K.traktor({ x, fot: TRAKTOR_FOT - skump, rull: x, flagg: t < T.IN[1] ? 6 : 0, mark: TRAKTOR_FOT });
   K.vagnBakom({ x, fot: TRAKTOR_FOT, rull: x });
 }
 // ärtorna: [lova, pip, gurra] var de är (null = i figurens hand/ej ritad)
@@ -152,13 +157,14 @@ function pipOchGurra(t, lv) {
     else if (t < T.HOG[0]) { f = t < T.GKAST[1] ? K.F('lova', 'forvanad') : K.F('lova', 'skrattar'); p = { ...p, rikt: 0.6 * del(T.GKAST[0] - 0.3, T.GKAST[0], t), upp: t < T.GKAST[1] ? 0.6 : 0.2 }; }   // tittar på Gurras ärta
     else if (t < T.HOG[0]) f = K.F('lova', 'skrattar');
     else if (t < T.NED[0]) { f = fb('lova', 'ivrig', 'forvanad', del(T.HOG[1], T.HOG[1] + 0.4, t)); p = { ...p, upp: t < T.HOG[1] + 0.2 ? 0.3 : 1 }; }
-    else if (t < T.LNER[0]) { f = K.F('lova', 'forvanad'); p = { ...p, rikt: 0.6, ner: 1 }; }
+    else if (t < T.LNER[0]) { f = K.F('lova', 'forvanad'); const sk = Math.sin(2 * Math.PI * (t - 137.75) / 0.75) * bump(137.75, 138.9, t);   // reaktionsslag (QA 4/12): drar efter andan, skakar sakta på huvudet
+      p = { ...p, rikt: 0.6, ner: 1, ...flamt(t), skak: [0.55 * sk, 0.55 * Math.sin(2 * Math.PI * (t - 137.85) / 0.75) * bump(137.85, 139.0, t)] }; }
     // tillbaka på bänken (14d–): håller upp ärtan, mums, hurra, gungar
     if (t > T.TILLBAKA[1]) {
       f = t < T.MUMS[0] - 0.1 ? fb('lova', 'glad', 'skrattar', del(T.TILLBAKA[1], T.TILLBAKA[1] + 0.3, t)) : t < T.HURRA ? K.F('lova', 'mums') : fb('lova', 'mums', 'jatteglad', del(T.HURRA, T.HURRA + 0.25, t));
       if (t > T.GRONT[0]) f = fb('lova', 'jatteglad', 'skrattar', del(T.GRONT[0] + 1.6, T.GRONT[0] + 2, t));
       p = t < T.HURRA ? p : { armar: [70, 70], strack: 0.03 };
-      if (t > T.GRONT[0]) p = { ...p, luta: 5 * gung(t) };
+      if (t > T.GRONT[0]) p = { ...p, luta: 2.5 * gung(t) };
       if (t < T.MUMS[0] - 0.1) p = skutt(p, t, T.TILLBAKA[1] + 0.2, T.TILLBAKA[1] + 0.6, 14);
     }
     sitter('lova', f, p);
@@ -205,13 +211,13 @@ function pipOchGurra(t, lv) {
       f = t < T.NOS[1] ? fb('pip', 'nyfiken', 'skrattar', Math.max(hoppa, del(T.NOS[1] - 0.3, T.NOS[1], t))) : ik >= 0 ? fb('pip', 'forvanad', 'skrattar', del(T.KAST[ik][1] - 0.1, T.KAST[ik][1] + 0.2, t)) : K.F('pip', 'skrattar');
       p = { armar: [-95, -95], fram: [1, 1], rikt: -0.6, upp: t < T.NOS[1] ? 0.3 : ik >= 0 ? 0.9 * bump(T.KAST[ik][0], T.KAST[ik][1], t) : 0, lyft: -8 * hoppa }; }
     else if (t < T.STUDS[0]) { f = t < T.GKAST[0] ? K.F('pip', 'skrattar') : t < T.GNER[1] ? fb('pip', 'skrattar', 'fnissig', del(T.GKAST[1], T.GKAST[1] + 0.3, t)) : K.F('pip', 'skrattar'); p = { armar: [-95, -95], fram: [1, 1], rikt: t > T.GKAST[0] && t < T.GNER[1] ? 0.5 : 0 }; }
-    else if (t < T.RULL[0]) { f = K.F('pip', 'forvanad'); p = { ner: 1, armar: [-95, -95], fram: [1, 1] }; }
+    else if (t < T.RULL[0]) { f = K.F('pip', 'forvanad'); const se = bump(137.7, 138.8, t); p = { ner: 1 - 0.7 * se, rikt: 0.55 * se, armar: [-95, -95], fram: [1, 1], ...flamt(t) }; }   // tittar på Gurra och ner igen
     else if (t < T.NA[0]) { f = K.F('pip', 'fnissig'); p = { ner: 1, rikt: -0.4, armar: [-95, -95], fram: [1, 1] }; }
     else if (t < T.PIPHOPP[0] - 1.7) { f = t < OHNEJ1 ? K.F('pip', 'nyfiken') : t < T.NA[1] ? K.F('pip', 'forvanad') : t < T.VEM[0] ? K.F('pip', 'ledsen') : K.F('pip', 'nyfiken'); p = { armar: [-95, -95], fram: [1, 1], upp: t < OHNEJ1 ? 0.4 : 0, rikt: t > T.VEM[0] ? -0.5 + 0.6 * Math.sin((t - T.VEM[0]) * 2.2) : -0.5 }; }
     else {   // 14a: "Kycklingen!" ögonen stora, vingarna upp
       f = fb('pip', 'forvanad', 'jatteglad', del(154.2, 154.5, t)); p = { ...L('pip').blandaPose('neutral', 'hurra', mjuk(del(153.4, 153.8, t))), strack: 0.04 * bump(153.3, 153.9, t) };
     }
-    sitter('pip', f, { ...p, luta: t > T.GRONT[0] ? 5 * gung(t, 1) : 0 });
+    sitter('pip', f, p);
   } else if (t < T.TRILL[0]) {   // hoppar över bänkens framkant och ner
     const u = (t - T.PIPHOPP[0]) / (T.PIPHOPP[1] - T.PIPHOPP[0]), pos = bage([SX.pip, G.SITT], [PIP_GOLV, G.STA], u, 120);
     fig('pip', pos, K.F('pip', 'forvanad'), pb('pip', 'sitter', 'hurra', u * 2), { lager: u > 0.25 ? 'pynt' : 'figurer' });
@@ -233,7 +239,7 @@ function pipOchGurra(t, lv) {
   } else {   // på bänken igen: håller upp ärtan, mums, hurra; 14g håller upp den tomma skidan, gungar
     let f = t < T.MUMS[0] - 0.1 ? fb('pip', 'glad', 'skrattar', del(T.TILLBAKA[1], T.TILLBAKA[1] + 0.3, t)) : t < T.HURRA ? K.F('pip', 'mums') : K.F('pip', 'jatteglad');
     let p = t < T.HURRA ? { armar: [-95, -95], fram: [1, 1] } : { armar: [70, 70], strack: 0.03 };
-    if (t > T.GRONT[0]) { f = fb('pip', 'jatteglad', 'skrattar', del(T.GRONT[0] + 1.6, T.GRONT[0] + 2, t)); p = { armar: [20, 100], luta: 5 * gung(t, 1) }; }
+    if (t > T.GRONT[0]) { f = fb('pip', 'jatteglad', 'skrattar', del(T.GRONT[0] + 1.6, T.GRONT[0] + 2, t)); p = { armar: [20, 100], luta: 2.5 * gung(t, 1) }; }
     if (t < T.MUMS[0] - 0.1) p = skutt(p, t, T.TILLBAKA[1] + 0.25, T.TILLBAKA[1] + 0.65, 14);
     sitter('pip', f, p);
   }
@@ -253,12 +259,12 @@ function pipOchGurra(t, lv) {
       p = bal ? { armar: [36 + 10 * Math.sin((t - T.GKAST[1]) * 3), 36 - 10 * Math.sin((t - T.GKAST[1]) * 3)], fram: [0, 0], upp: 0.5, luta: 4 * Math.sin((t - T.GKAST[1]) * 3) } : { ...p, upp: t < T.GKAST[1] ? 1 : 0.4 };
       if (t >= T.GNER[0]) p = skutt({ ...p, upp: 0 }, t, T.GNER[1] - 0.05, T.GNER[1] + 0.35, 10); }
     else if (t < T.STUDS[0]) { f = t > T.HOG[0] && t < T.NED[1] ? K.F('gurra', 'forvanad') : K.F('gurra', 'skrattar'); if (t > T.HOG[0] && t < T.NED[1]) p = { ...p, upp: 1, rikt: -0.3 }; }
-    else if (t < T.NA[0]) { f = K.F('gurra', 'forvanad'); p = { ...p, ner: 1, rikt: -0.5 }; }
+    else if (t < T.NA[0]) { f = K.F('gurra', 'forvanad'); const se = bump(137.8, 138.9, t); p = { ...p, ner: 1 - 0.7 * se, rikt: -0.5 - 0.1 * se, ...(t < T.RULL[0] ? flamt(t) : {}) }; }   // tittar på Pip och ner igen
     else if (t < T.PIPHOPP[0]) { f = t < OHNEJ1 ? K.F('gurra', 'nyfiken') : t < T.NA[1] ? K.F('gurra', 'forvanad') : t < T.VEM[0] ? K.F('gurra', 'ledsen') : K.F('gurra', 'nyfiken'); p = { ...p, upp: t < OHNEJ1 ? 0.4 : 0, rikt: t > T.VEM[0] ? -0.5 - 0.6 * Math.sin((t - T.VEM[0]) * 2.2) : -0.5 }; }
     else if (t < T.TILLBAKA[1]) { f = t < T.TRILL[0] + 0.2 ? K.F('gurra', 'forvanad') : K.F('gurra', 'skrattar'); p = { ...p, ner: 0.6, rikt: -0.5 }; }
     else { f = t < T.MUMS[0] - 0.1 ? fb('gurra', 'glad', 'skrattar', del(T.TILLBAKA[1], T.TILLBAKA[1] + 0.3, t)) : t < T.HURRA ? K.F('gurra', 'mums') : K.F('gurra', 'jatteglad');
       if (t > T.HURRA) p = { armar: [70, 70], strack: 0.03 };
-      if (t > T.GRONT[0]) { f = fb('gurra', 'jatteglad', 'skrattar', del(T.GRONT[0] + 1.6, T.GRONT[0] + 2, t)); p = { armar: [70, 70], luta: 5 * gung(t, 2) }; } }
+      if (t > T.GRONT[0]) { f = fb('gurra', 'jatteglad', 'skrattar', del(T.GRONT[0] + 1.6, T.GRONT[0] + 2, t)); p = { armar: [70, 70], luta: 2.5 * gung(t, 2) }; } }
     sitter('gurra', f, p);
   }
 }
@@ -351,7 +357,8 @@ function ritaArta([x, y], t, lager = 'pynt', k = 1) {
 const KAM = {
   // QA 26/11 (bildutsnitt.md): inga kapade huvuden och ingen figur halvt vid kanten. Närbilderna på Lova och Pip är så täta att
   // grannen på bänken är helt ute; tvåbilderna så breda att alla som syns är helt med.
-  HEL: [1, 960, 540], VALV: [2.3, 1260, 250], TVA: [1.55, 1150, 660], LOVA: [1.75, 1180, 600], GURRA: [1.75, 1330, 600],   // alla tre helt med (bänken är för trång för tvåbilder utan att kapa grannen)
+  HEL: [1, 960, 540], VALV: [1.7, 1260, 385],   // QA 4/12: 2,3 kapade Pips och Grodans huvuden vid ögonen; nu syns skidan och hela huvudena
+   TVA: [1.55, 1150, 660], LOVA: [1.75, 1180, 600], GURRA: [1.75, 1330, 600],   // alla tre helt med (bänken är för trång för tvåbilder utan att kapa grannen)
   BRED: [1.45, 1255, 640],
   LAG: [1.45, 1120, 700], LAGV: [1.45, 1060, 700], LNARA: [3.0, 800, 740], PIP: [2.6, 1360, 600], PIPL: [1.45, 1120, 700], TVA2: [1.55, 1040, 720], ALLA: [1.35, 1250, 640], SKIDA: [1.6, 1220, 600], PICK: [1.9, 1110, 820],   // QA 26/11: Lova helt med till vänster
  

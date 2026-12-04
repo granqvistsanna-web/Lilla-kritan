@@ -85,15 +85,15 @@ const SPEL = {
   '09a': s => ALLA(s, puls(89.7, 90.1, 91.0, 91.4, s)),
   '09b': s => { ALLA(s, 1); $('over').innerHTML += stj(s, 93.25, [[700, 330, .7], [1220, 330, .7]]); },
   '09c': s => { ALLA(s, 1); $('over').innerHTML += stj(s, 95.5, [[240, 900, .8], [1690, 900, .8]]); },
-  '09d': s => { const upp = tittut(s, [[96, 96.5], [100.55, 110]]); nara('tilda', s, upp, 960, 1.15, 1180, 1580, [98.0, 98.8]); kamera(lerp(1.12, 1.2, del(96.1, 100.4, s)), 960, lerp(601, 624, del(96.1, 100.4, s))); $('over').innerHTML += stj(s, 100.6, [[440, 420, 1], [1450, 380, 1], [380, 700, .7]]); },
+  '09d': s => { const upp = tittut(s, [[95.4, 96.45], [100.55, 110]]); nara('tilda', s, upp, 960, 1.15, 1180, 1580, [98.0, 98.8]); kamera(lerp(1.12, 1.2, del(96.1, 100.4, s)), 960, lerp(601, 624, del(96.1, 100.4, s))); $('over').innerHTML += stj(s, 100.6, [[440, 420, 1], [1450, 380, 1], [380, 700, .7]]); },
   '09e': s => { ALLA(s, 1); $('over').innerHTML += stj(s, 101.6, [[695, 560, .8], [1225, 560, .8]]); },
   '09f': s => ALLA(s, 1),
-  '09g': s => { const upp = tittut(s, [[96, 105.6], [109.55, 120]]); for (const n of AL) nara(n, s, upp, lerp(960, DX[n], 0.94), 0.92, 1230, 1480, { tilda: [107.0, 107.6], rav: [107.6, 108.2], pim: [108.2, 108.8] }[n]); kamera(lerp(1.12, 1.18, del(105.2, 109.4, s)), 960, lerp(602, 618, del(105.2, 109.4, s))); },
+  '09g': s => { const upp = tittut(s, [[96, 105.6], [109.55, 120]]); for (const n of AL) nara(n, s, upp, lerp(960, DX[n], 0.95), 0.8, 1150, 1400, { tilda: [107.0, 107.6], rav: [107.6, 108.2], pim: [108.2, 108.8] }[n]); kamera(lerp(1.08, 1.13, del(105.2, 109.4, s)), 960, lerp(602, 618, del(105.2, 109.4, s))); },
   '09h': s => ALLA(s, 1),
-  '10a': s => { for (const n of AL) { const gl = Math.max(...MARK.slice(0, 3).map(([t]) => puls(t + 0.2, t + 0.4, t + 0.8, t + 1.0, s))); fig(n, s, U(n, 'nyfiken', 'jatteglad', gl), { upp: 0.9 * (1 - 0.5 * gl) }, DX[n], 1330, 0.68, dans(s - FORS[n], 0.7)); } kamera(1, 960, 540); },
+  '10a': s => kamera(1 + 0.03 * del(111.9, 115.1, s), 960, 540),   // samlingen: bara klistermärket, 480 px mitt i bild, inga djur (Sanna 2026-12-01 om 008, regeln för alla färgsånger)
   '10d': s => { const t = puls(115.3, 115.55, 116.3, 116.6, s); fig('rav', s, { ...U('rav', 'glad', 'jatteglad', 1), ...TUNGA(t) }, {}, 960, 1250, 1.15, dans(s, 0.3)); kamera(1, 960, 540); $('over').innerHTML += stj(s, 115.7, [[480, 480, .9], [1430, 420, 1]]); },
   // Oj! alla har blå tunga
-  '10e': s => { const t = puls(116.45, 116.7, 117.3, 117.6, s); for (const n of AL) fig(n, s, { ...U(n, 'glad', 'jatteglad', 1), ...TUNGA(t) }, {}, DX[n], 1250, 0.92, dans(s, 0.3)); kamera(1.15, 960, 590); },
+  '10e': s => { const t = puls(116.45, 116.7, 117.3, 117.6, s); for (const n of AL) fig(n, s, { ...U(n, 'glad', 'jatteglad', 1), ...TUNGA(t) }, {}, lerp(960, DX[n], 0.95), 1215, 0.82, dans(s, 0.3)); kamera(1.1, 960, 590); },
 };
 window.seek = t => {
   const s = NU = Math.min(S0 + t, SLUT), i = KL.findLastIndex(k => k <= s), id = ID[Math.max(0, i)];
@@ -103,9 +103,9 @@ window.seek = t => {
   const q = TID.findLast(k => k[0] <= s + 0.1); let h = '';
   $('mk').style.display = 'none'; if (q && q[1]) market(s, q);
   // samlingen: stort på ordet, flyger till bågen efter 1,2 s
-  if (s > 111.5) MARK.forEach(([t0, n], k) => { const u = s - t0; if (u < -0.18) return; const g = n === 't' ? 1 : sm((u - 0.62) / 0.4), x = lerp(960, PL[k][0], g), y = lerp(470, PL[k][1], g) - 60 * Math.sin(Math.PI * g) * (n === 't' ? 0 : 1), r = lerp(205, 84, g), sl = markeSlag(n === 't' ? u : Math.min(u, 0.6));
-    h += marke(x, y, r, { ...sl, rot: sl.rot + (u > 0 ? 1.5 * Math.sin(1.9 * s + k) : 0) }, SAK[n](r)); if (n !== 't') h += stj(s, t0, [[690, 350, .9], [1240, 330, .8], [1260, 600, .7]]); });
-  $('over').innerHTML += h + moln(Math.max(1 - del(88.9, 89.65, s), del(116.75, 117.4, s)));
+  if (s > 111.5) MARK.forEach(([t0, n], k) => { const u = s - t0; if (u < -0.18) return; const g = n === 't' ? 1 : sm((u - 0.62) / 0.4), x = lerp(960, PL[k][0], g), y = lerp(570, PL[k][1], g) - 60 * Math.sin(Math.PI * g) * (n === 't' ? 0 : 1), r = lerp(240, 84, g), sl = markeSlag(n === 't' ? u : Math.min(u, 0.6));
+    h += marke(x, y, r, { ...sl, rot: sl.rot + (u > 0 ? 1.5 * Math.sin(1.9 * s + k) : 0) }, SAK[n](r)); if (n !== 't') h += stj(s, t0, [[640, 380, .9], [1290, 360, .8], [1310, 720, .7]]); });
+  $('over').innerHTML += h + (s < 100 ? moln(1 - (s - 88.9) / 0.9, true) : moln((s - 116.75) / 0.65));
   boil(NU); window.kant?.uppdatera();
 };
 document.querySelector('defs').insertAdjacentHTML('beforeend', `<filter id="kritkorn" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="9" result="v"/><feDisplacementMap in="SourceGraphic" in2="v" scale="5" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -6 2.3" result="p"/><feComposite in="p" in2="d" operator="in" result="pk"/><feMerge><feMergeNode in="d"/><feMergeNode in="pk"/></feMerge></filter>`);

@@ -26,10 +26,9 @@ const SLAG = [160.311, 161.03, 161.773, 162.493, 163.213, 163.933, 164.653, 165.
   170.388, 171.108, 171.828, 172.547, 173.267, 173.987, 174.707, 175.427, 176.17, 176.89, 177.609, 178.329, 179.049, 179.769, 180.489,
   181.209, 181.928, 182.648, 183.368, 184.088, 184.831, 185.551, 186.27, 186.99, 187.733, 188.476, 189.196, 189.916, 190.636, 191.356,
   192.075, 192.795, 193.515, 194.235, 194.955, 195.675, 196.394, 197.114, 197.834, 198.554, 199.274, 199.993].map(s => s + K.SANG0);
-const slagI = t => { let i = SLAG.findLastIndex(s => s <= t); if (i < 0) i = 0; if (i >= SLAG.length - 1) i = SLAG.length - 2; return i; };
-const fas = t => { const i = slagI(t); return i + (t - SLAG[i]) / (SLAG[i + 1] - SLAG[i]); };   // slagnummer + andel
-const narSlag = t => Math.min(...SLAG.map(s => Math.abs(t - s)));
-const oppen = t => kl(1 - narSlag(t) / 0.2);   // munnen öppen bara runt slaget
+// QA 4/12: takten räknas av K.slagnr (heltal = på slaget); SLAG behövs bara för ljuden nedan
+const fas = K.slagnr;
+const oppen = t => { const x = fas(t); return kl(1 - Math.abs(x - Math.round(x)) / 0.28); };   // munnen öppen bara runt slaget (±0,2 s)
 const slagMellan = (a, b) => SLAG.filter(s => s >= a - 0.05 && s < b - 0.05);
 
 // --- Tider (avsnittstid, sångtid + 9 ur ../../rader.txt) -----------------------------------------------------------------------
@@ -120,7 +119,6 @@ function klistermarken(t) {
 // hur mycket figurerna tittar upp mot ett nytt klistermärke (0–1), och om det är "grön!"-stunden
 const tittUpp = t => Math.max(0, ...POP.map((p, i) => bump(p - 0.1, Math.min(FLYG[i] + 0.4, p + 1.6), t)));
 const GRON_ROP = [T.grodanG, T.lampanG, T.grontG];
-const ropar = t => GRON_ROP.some(g => t > g - 0.1 && t < g + 0.7);
 
 // --- Figurerna -----------------------------------------------------------------------------------------------------------------
 const L = n => K.FIG[n].L;
@@ -128,14 +126,83 @@ const pose = (n, namn = 'neutral', k = 1, o = {}) => ({ ...L(n).blandaPose('neut
 // QA 26/11: munnen öppnas på slaget, men ögonen står kvar som i grunduttrycket (förut blandades de 72 % mot glada bågar på varje
 // slag och såg suddiga ut)
 const ansikte = (n, bas, t, oppna = 'skrattar', k = 0.72) => { const A = L(n).blanda(bas, bas, 1); return { ...L(n).blanda(bas, oppna, k * oppen(t)), glad: A.glad, lock: A.lock, ogonY: A.ogonY }; };
-// lugn dans: gung i sidled, armarna upp och ner i takt, ett litet skutt på slaget (sw växlar tecken varje slag)
-function dans(n, t, { upp = 1, hopp = 14, arm = 40 } = {}) {
-  const f = fas(t), sw = Math.sin(Math.PI * f), h = Math.abs(sw);
-  return { armar: [f1(arm * upp + 22 * sw), f1(arm * upp - 22 * sw)].map(Number), luta: 4 * sw, lyft: -hopp * h, strack: 0.015 * h };
+// Dansen (006 v2 dans, Sanna 28/11 "fluid motion"): tyngden landar på slaget (K.ner), kroppen gungar åt sidan över två slag (K.sida),
+// riggens dansa ger armar/ben. amp < 1: de som tittar på dansar mindre och utan hurra; hurra 0–1 lyfter armarna (56–62° med vink).
+function dans(n, t, amp = 1, hurra = 0) {
+  const x = fas(t), s = K.sida(t), ner = K.ner(t), Ln = L(n);
+  if (n === 'fia') { const [, p] = Ln.ROR.flaxa(t); return { ...p, luta: 7 * amp * s, lyft: p.lyft + 18 * amp * ner }; }
+  const [, p] = Ln.ROR.dansa(1 + (((x / 2 + 0.25) % 1) + 1) % 1), c = ((x % 8) + 8) % 8, upp = Math.max(hurra, amp < 1 ? 0 : del(4, 5, c) * (1 - del(7, 8, c)));
+  return { ...p, x: 36 * amp * s, luta: 4 * amp * s, boj: (p.boj || 0) * amp, lyft: -16 * amp * (1 - ner), strack: -0.028 * amp * ner, bred: 0.018 * amp * ner,
+    armar: p.armar.map((a, i) => lerp(a * amp, 56 + 6 * s * (i ? -1 : 1), upp)), vink: upp, ben: p.ben.map(a => a * amp), benY: [-30 * amp * Math.max(0, s), -30 * amp * Math.max(0, -s)] };
 }
-const ALLA = t => t >= T.alla && t < T.grodan ? { arm: 60, hopp: 40 } : {};   // "Alla dansar – grön dans!": större skutt
+const till = (n, b, namn, k) => ({ ...b, ...L(n).blandaPose(b, pose(n, namn), kl(k)) });   // pose b glider mot en namngiven pose
+// blicken mot en punkt (006 tittaPa): ögonen och lite av huvudet vänds dit
+function tittaPa(f, p, fran, mal, k = 1) {
+  const dx = mal[0] - fran[0], dy = mal[1] - fran[1], d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+  return [{ ...f, titt: [lerp(f.titt[0], 16 * ux, k), lerp(f.titt[1], 13 * uy, k)] }, { ...p, rikt: lerp(p.rikt || 0, 0.45 * ux, k), upp: lerp(p.upp || 0, -0.5 * uy, k) }];
+}
 const lovaStar = () => K.FIG.lova.G.querySelectorAll('.tail, .skugga').forEach(e => e.removeAttribute('display'));   // lovaKor gömmer dem
 function rita(n, x, fot, f, p, s = S) { if (n === 'lova') lovaStar(); K.figur(n, [x, fot], f, p, { s }); }
+
+// Traktorn i 16d: längst bak vid klippet (T.bak), kör fram från T.kor2
+const TR_BAK = { x: 960, fot: 742, k: 0.3 }, TR_FRAM = { x: 960, fot: 1050, k: 0.78 };
+const trAt = t => { const kor = mjuk(del(T.kor2, T.kor2 + 3.6, t)); return { kor, fot: lerp(TR_BAK.fot, TR_FRAM.fot, kor), k: lerp(TR_BAK.k, TR_FRAM.k, kor) }; };
+
+// Varje figurs [ansikte, pose] vid avsnittstid t; byten mellan lägena glider över 0,4 s i stället för att hoppa (006 lageMjuk)
+// "grön!"-ropen: 0–1, mjukt in och ut så att dansen och blicken glider
+const ropK = t => Math.max(0, ...GRON_ROP.map(g => del(g - 0.1, g + 0.2, t) * (1 - del(g + 0.5, g + 0.8, t))));
+function lageSido(n, t) {   // Pip och Gurra
+  const Ln = L(n), pip = n === 'pip', rk = ropK(t), tU = tittUpp(t), glad = ansikte(n, 'glad', t), amp = 0.7;
+  const solo = t >= T.hoppa && t < T.flyga, gurraSolo = t < T.vicka;   // Gurra hoppar (hoppa–vicka), Pip vickar (vicka–flyga)
+  if (solo && pip === gurraSolo) return [Ln.blanda('neutral', 'glad', 1), dans(n, t, 0.5)];   // den andra tittar på solisten
+  if (solo && !pip) { const f = fas(t) % 1, u = Math.sin(Math.PI * f), land = bump(0.85, 1, f) + bump(0, 0.15, f);   // ett lugnt hopp per slag (tryck ihop före och vid landningen)
+    return [ansikte(n, 'skrattar', t, 'jatteglad', 0.72), { ...pose(n, 'hurra', 0.7), lyft: -150 * u, strack: 0.05 * u - 0.05 * land, bred: 0.04 * land }]; }
+  if (solo) { const sw = Math.sin(Math.PI * fas(t));   // Pip vickar på slaget
+    return [ansikte(n, 'fnissig', t, 'jatteglad'), { ...pose(n, 'neutral'), luta: 10 * sw, armar: [40 - 30 * sw, 40 + 30 * sw], bred: 0.03 * Math.abs(sw) }]; }   // QA 26/11: 18° tippade henne ur bild och in i Lova
+  if (t >= T.flyga && t < T.alla) return [Ln.blanda('neutral', 'glad', 1), till(n, dans(n, t, 0.5), 'upp', 0.6 * bump(T.flyga, T.alla + 0.3, t))];
+  if (t >= T.alla && t < T.grodan) return [glad, dans(n, t, amp, 1)];   // "grön dans": armarna upp
+  if (t >= T.grodan && t < T.gront) {   // tittar upp mot varje klistermärke, ropar på "grön!"
+    const fL = Ln.blanda('glad', 'forvanad', tU), pL = till(n, dans(n, t, 0.5), 'upp', 0.8 * tU), fR = ansikte(n, 'jatteglad', t, 'skrattar', 1), pR = dans(n, t, amp, 1);
+    let f = Ln.blanda(fL, fR, rk), p = { ...pR, ...Ln.blandaPose(pL, pR, rk) };
+    if (!pip && t < T.grodanG + 0.9) { f = Ln.blanda('neutral', 'blinkar', 1); p = { ...p, lyft: (p.lyft || 0) - 110 * bump(T.grodanG - 0.1, T.grodanG + 0.45, t) }; }   // Gurra på skivan: blinkar och skuttar till på "grön!"
+    return [f, p]; }
+  // från "gröna": dansar (Pip och Gurra amp 0,7), pekar på "kör", är nära i Lovas närbild, tittar på traktorn i 16d, vinkar från "hej då"
+  let f = glad, p = dans(n, t, amp);
+  if (t >= T.kor && t < T.kor + 0.9) p = till(n, p, 'pekar', 1.6 * bump(T.kor - 0.1, T.kor + 0.9, t));
+  if (t < T.bak) p = { ...p, ...Ln.blandaPose(p, pose(n, 'neutral', 1, { armar: [-20, -20] }), del(T.arta - 0.3, T.arta + 0.4, t)) };   // QA 26/11: i Lovas närbild håller grannarna armarna nere
+  else {   // 16d: traktorn dyker upp längst bak: de ser åt den, ett litet skutt och 'forvanad' → 'jatteglad' (QA 4/12: stod nästan stilla), fortsätter dansa lugnt
+    const w1 = del(T.bak, T.bak + 0.15, t) * (1 - del(T.bak + 0.5, T.bak + 0.8, t)), w2 = del(T.bak + 0.5, T.bak + 0.8, t) * (1 - del(T.bak + 1.6, T.bak + 2, t));
+    f = Ln.blanda(Ln.blanda(glad, 'forvanad', w1), 'jatteglad', w2); p = dans(n, t, 0.6);
+    p.lyft += -26 * bump(T.bak + 0.05, T.bak + 0.65, t);
+    const tr = trAt(t); [f, p] = tittaPa(f, p, [pip ? X0.pip : X0.gurra, FOT - 330 * S], [960, tr.fot - 200 * tr.k], del(T.bak, T.bak + 0.3, t) * (1 - del(T.hej + 0.3, T.hej + 1, t))); }
+  if (t >= T.hej) {
+    f = pip ? Ln.blanda('skrattar', 'glad', del(T.hej + 1.8, T.hej + 2.2, t))   // Pip skrattar och blir glad
+      : Ln.blanda(Ln.blanda('neutral', 'skrattar', 1 - del(T.hej + 2.3, T.hej + 2.7, t)), 'blinkar', bump(T.hej + 4, T.hej + 4.8, t));
+    const t0 = T.hej + (pip ? 0.25 : 0.5), k = del(t0, t0 + 0.3, t), ph = pip ? 0.8 : 2.1;   // vinkningen börjar mjukt, en i taget
+    p = { ...p, armar: [lerp(p.armar[0], 10, k), lerp(p.armar[1], 92 + 20 * Math.sin(2 * Math.PI * 1.4 * (t - t0) + ph), k)], vink: 0 };
+  }
+  return [f, p];
+}
+function lageLova(t) {
+  const Ln = L('lova'), rk = ropK(t), tU = tittUpp(t), f0 = ansikte('lova', 'glad', t);
+  if (t < T.hoppa) return [f0, dans('lova', t, 1)];
+  if (t < T.flyga) return [f0, dans('lova', t, 0.5)];
+  if (t < T.alla) return [Ln.blanda('glad', 'forvanad', 1), till('lova', dans('lova', t, 0.5), 'upp', 0.7 * bump(T.flyga, T.alla + 0.3, t))];
+  if (t < T.grodan) return [f0, dans('lova', t, 1, 1)];
+  if (t < T.gront) {   // tittar upp förvånad mot varje klistermärke, ropar på "grön!"
+    const fL = Ln.blanda('glad', 'forvanad', tU), pL = till('lova', dans('lova', t, 0.6), 'upp', 0.85 * tU), fR = ansikte('lova', 'jatteglad', t, 'skrattar', 1), pR = dans('lova', t, 1, 1);
+    return [Ln.blanda(fL, fR, rk), { ...pR, ...Ln.blandaPose(pL, pR, rk) }]; }
+  if (t < T.arta) { const p = dans('lova', t, 1); return [f0, t >= T.kor ? till('lova', p, 'pekar', 1.6 * bump(T.kor - 0.1, T.kor + 0.9, t)) : p]; }
+  return [Ln.blanda('glad', 'kawaii', mjuk(bump(T.arta, T.bak - 0.1, t) * 1.5)), till('lova', dans('lova', t, 0.6), 'hurra', 0.5 * bump(T.arta, T.bak, t))];   // "grön som en liten ärta": kawaii (tredje och sista)
+}
+const LAGE = { pip: lageSido, gurra: lageSido, lova: (n, t) => lageLova(t) };
+const BYTEN = [T.hoppa, T.vicka, T.flyga, T.alla, T.grodan, T.grodanG + 0.9, T.gront, T.arta, T.bak, T.hej];
+function lageMjuk(n, t) {
+  const b = BYTEN.findLast(b => t >= b && t < b + 0.4), nu = LAGE[n](n, t);
+  if (b === undefined || (n === 'lova' && b >= T.bak)) return nu;
+  const fore = LAGE[n](n, b - 0.001), k = mjuk((t - b) / 0.4), Ln = L(n);
+  return [Ln.blanda(fore[0], nu[0], k), { ...nu[1], ...Ln.blandaPose(fore[1], nu[1], k) }];
+}
 
 // --- Rörelserna i ordning -----------------------------------------------------------------------------------------------------
 function scen(t) {
@@ -148,70 +215,21 @@ function scen(t) {
   // 16d: Lova skuttar bakåt till traktorn, hoppar i, traktorn kör fram genom luckan; Pip och Gurra glider isär
   const isar = mjuk(del(T.kor2, T.kor2 + 3.2, t)), sKrymp = lerp(S, 0.72, isar);
   const px = lerp(X0.pip, 300, isar), gx = lerp(X0.gurra, 1620, isar);
-  const tittU = tittUpp(t), rop = ropar(t);
-  const vinka = (t0, fas0) => t >= t0 ? { armar: [10, 92 + 20 * Math.sin(2 * Math.PI * 1.4 * (t - t0) + fas0)] } : {};
-
-  // Pip
-  let pf, pp;
-  if (t < T.hoppa || (t >= T.alla && t < T.grodan) || (t >= T.gront && t < T.hej)) {
-    pf = ansikte('pip', 'glad', t); pp = pose('pip', 'neutral', 1, dans('pip', t, ALLA(t)));
-    if (t >= T.kor && t < T.kor + 0.9) pp = pose('pip', 'pekar', mjuk(bump(T.kor - 0.1, T.kor + 0.9, t) * 1.6));
-  } else if (t < T.vicka) { pf = L('pip').blanda('neutral', 'glad', 1); pp = pose('pip', 'neutral', 1, { luta: 2 * Math.sin(Math.PI * fas(t)) }); }
-  else if (t < T.flyga) {   // Pip vickar på slaget
-    const sw = Math.sin(Math.PI * fas(t)); pf = ansikte('pip', 'fnissig', t, 'jatteglad');
-    pp = pose('pip', 'neutral', 1, { luta: 10 * sw, armar: [40 - 30 * sw, 40 + 30 * sw], bred: 0.03 * Math.abs(sw) });   // QA 26/11: 18° tippade henne ur bild och in i Lova
-  } else if (t < T.alla) { pf = L('pip').blanda('neutral', 'glad', 1); pp = pose('pip', 'upp', 0.6 * bump(T.flyga, T.alla + 0.3, t)); }
-  else if (t < T.gront) { pf = rop ? ansikte('pip', 'jatteglad', t, 'skrattar', 1) : L('pip').blanda('glad', 'forvanad', tittU); pp = pose('pip', 'upp', 0.8 * tittU, rop ? dans('pip', t, { hopp: 10, arm: 60 }) : {}); }
-  else { pf = L('pip').blanda('neutral', t < T.hej + 2 ? 'skrattar' : 'glad', 1); pp = pose('pip', 'neutral', 1, vinka(T.hej + 0.25, 0.8)); }
-  const narA = t > T.arta - 0.3 && t < T.bak;   // QA 26/11: i Lovas närbild håller grannarna armarna nere, annars sticker spetsarna in i kanten
-  const isarA = narA ? 240 * mjuk(del(T.arta - 0.3, T.arta + 0.4, t)) : 0;   // och glider lite isär medan kameran går in
-  if (narA) pp = pose('pip', 'neutral', 1, { armar: [-20, -20] });
-  rita('pip', px - isarA, FOT, pf, pp, sKrymp);
-
-  // Gurra
-  let gf, gp;
-  if (t < T.hoppa || (t >= T.alla && t < T.grodan) || (t >= T.gront && t < T.hej)) {
-    gf = ansikte('gurra', 'glad', t); gp = pose('gurra', 'neutral', 1, dans('gurra', t, ALLA(t)));
-    if (t >= T.kor && t < T.kor + 0.9) gp = pose('gurra', 'pekar', mjuk(bump(T.kor - 0.1, T.kor + 0.9, t) * 1.6));
-  } else if (t < T.vicka) {   // Gurra hoppar, ett lugnt hopp per slag (tryck ihop före och vid landningen)
-    const f = fas(t) % 1, u = Math.sin(Math.PI * f), land = bump(0.85, 1, f) + bump(0, 0.15, f);
-    gf = ansikte('gurra', 'skrattar', t, 'jatteglad', 0.72);
-    gp = pose('gurra', 'hurra', 0.7, { lyft: -150 * u, strack: 0.05 * u - 0.05 * land, bred: 0.04 * land });
-  } else if (t < T.alla) { gf = L('gurra').blanda('neutral', 'glad', 1); gp = pose('gurra', t > T.flyga ? 'upp' : 'neutral', t > T.flyga ? 0.6 * bump(T.flyga, T.alla + 0.3, t) : 1, t < T.flyga ? { luta: -2 * Math.sin(Math.PI * fas(t)) } : {}); }
-  else if (t < T.gront) { gf = rop ? ansikte('gurra', 'jatteglad', t, 'skrattar', 1) : L('gurra').blanda('glad', 'forvanad', tittU); gp = pose('gurra', 'upp', 0.8 * tittU, rop ? dans('gurra', t, { hopp: 10, arm: 60 }) : {});
-    if (t > T.grodan && t < T.grodanG + 0.9) { gf = L('gurra').blanda('neutral', 'blinkar', 1);   // Gurra på skivan: han blinkar och skuttar till på "grön!"
-      gp = { ...gp, lyft: -110 * bump(T.grodanG - 0.1, T.grodanG + 0.45, t) }; } }   // Gurra på skivan: han blinkar
-  else { gf = L('gurra').blanda('neutral', t < T.hej + 2.5 ? 'skrattar' : 'blinkar', t < T.hej + 2.5 ? 1 : bump(T.hej + 4, T.hej + 4.8, t)); gp = pose('gurra', 'neutral', 1, vinka(T.hej + 0.5, 2.1)); }
-  if (narA) gp = pose('gurra', 'neutral', 1, { armar: [-20, -20] });
-  rita('gurra', gx + isarA, FOT, gf, gp, sKrymp);
+  const narA = t > T.arta - 0.3 && t < T.bak, isarA = narA ? 240 * mjuk(del(T.arta - 0.3, T.arta + 0.4, t)) : 0;   // grannarna glider lite isär medan kameran går in på Lova
+  { const [f, p] = lageMjuk('pip', t); rita('pip', px - isarA, FOT, f, p, sKrymp); }
+  { const [f, p] = lageMjuk('gurra', t); rita('gurra', gx + isarA, FOT, f, p, sKrymp); }
 
   // Lova: dansar i mitten fram till 16d; från klippet på T.bak sitter hon i traktorn längst bak, som sedan kör fram
-  const TR_BAK = { x: 960, fot: 742, k: 0.3 }, TR_FRAM = { x: 960, fot: 1050, k: 0.78 };
-  const kor = mjuk(del(T.kor2, T.kor2 + 3.6, t));
-  const tr = { x: TR_BAK.x, fot: lerp(TR_BAK.fot, TR_FRAM.fot, kor), k: lerp(TR_BAK.k, TR_FRAM.k, kor) };
+  const tr = { x: TR_BAK.x, ...trAt(t) };
   // QA 26/11: traktorn rullade in bakom Lova och hon krympte in i den. Nu: närbild på Lova i "grön som en liten ärta",
   // klipp på T.bak till helbilden där hon redan sitter i traktorn längst bak (samma skala som traktorn), sedan kör den fram.
-  const trx = TR_BAK.x, rull = 700 * kor;
+  const rull = 700 * tr.kor;
   if (t >= T.bak) {
     const putt = bump(T.putt, T.putt + 0.3, t) + bump(T.putt + 0.36, T.putt + 0.66, t);
-    K.traktor({ x: trx, fot: tr.fot - 10 * putt * tr.k, k: tr.k, rull, flagg: 10 * bump(T.kor2, T.kor2 + 3.6, t), lut: -1.5 * putt });
+    K.traktor({ x: tr.x, fot: tr.fot - 10 * putt * tr.k, k: tr.k, rull, flagg: 10 * bump(T.kor2, T.kor2 + 3.6, t), lut: -1.5 * putt, mark: tr.fot });   // QA 4/12: mark-skugga
   }
-  if (t < T.bak) {
-    let lf, lp;
-    if (t < T.hoppa) { lf = ansikte('lova', 'glad', t); lp = pose('lova', 'neutral', 1, dans('lova', t)); }
-    else if (t < T.flyga) { lf = ansikte('lova', 'glad', t); lp = pose('lova', 'neutral', 1, { luta: 2 * Math.sin(Math.PI * fas(t)), armar: [12, 12] }); }
-    else if (t < T.alla) { lf = L('lova').blanda('glad', 'forvanad', 1); lp = pose('lova', 'upp', 0.7 * bump(T.flyga, T.alla + 0.3, t)); }
-    else if (t < T.grodan) { lf = ansikte('lova', 'glad', t); lp = pose('lova', 'neutral', 1, dans('lova', t, { arm: 70, hopp: 40 })); }
-    else if (t < T.gront) {   // tittar upp förvånad mot varje klistermärke, ropar på "grön!"
-      lf = rop ? ansikte('lova', 'jatteglad', t, 'skrattar', 1) : L('lova').blanda('glad', 'forvanad', tittU);
-      lp = pose('lova', 'upp', 0.85 * tittU, rop ? dans('lova', t, { hopp: 10, arm: 65 }) : {}); }
-    else if (t < T.arta) { lf = ansikte('lova', 'glad', t); lp = pose('lova', 'neutral', 1, dans('lova', t, { arm: 55 }));
-      if (t >= T.kor) lp = pose('lova', 'pekar', mjuk(bump(T.kor - 0.1, T.kor + 0.9, t) * 1.6)); }
-    else {   // "grön som en liten ärta": kawaii (tredje och sista), lugnt gung
-      lf = L('lova').blanda('glad', 'kawaii', mjuk(bump(T.arta, T.bak - 0.1, t) * 1.5));
-      lp = pose('lova', 'hurra', 0.5 * bump(T.arta, T.bak, t), { luta: 3 * Math.sin(Math.PI * fas(t)) }); }
-    rita('lova', X0.lova, FOT, lf, lp);
-  } else {   // i traktorn: kör fram, vinkar från "Hej då"; glad + en blinkning
+  if (t < T.bak) { const [f, p] = lageMjuk('lova', t); rita('lova', X0.lova, FOT, f, p); }
+  else {   // i traktorn: kör fram, vinkar från "Hej då"; glad + en blinkning
     const blink = bump(T.hej + 3.2, T.hej + 4, t) + bump(T.hej + 7.4, T.hej + 8.2, t);
     const lf = L('lova').blanda(t < T.hej ? 'jatteglad' : 'glad', 'blinkar', mjuk(blink + bump(T.bak + 0.3, T.bak + 0.8, t)));
     K.lovaKor(lf, t >= T.hej ? { armar: [8, 90 + 22 * Math.sin(2 * Math.PI * 1.4 * (t - T.hej))] } : { armar: [30, 30] }, { upp: t >= T.hej ? 10 : 0 });
@@ -224,9 +242,9 @@ function scen(t) {
     const ut = mjuk(del(T.grodan - 1.1, T.grodan - 0.1, t));
     x += 500 * ut; y -= 300 * ut + 12 * Math.sin(2 * Math.PI * 0.9 * t) * (1 - ut);
     const vx = -Math.sin(v);   // riktning i bågen
-    const flax = Math.sin(2 * Math.PI * 4 * t);
     const ff = t > T.alla ? ansikte('fia', 'glad', t, 'jatteglad') : L('fia').blanda('neutral', 'glad', 1);
-    rita('fia', x, y + 140, ff, pose('fia', 'neutral', 1, { luta: 10 * vx * (1 - ut) + 8 * ut, vingar: [16 + 12 * flax, 16 + 12 * flax] }), 0.5);
+    const fp = dans('fia', t, 0.7);   // riggens flaxa (vingslagen), lyft på slaget
+    rita('fia', x, y + 140, ff, { ...fp, luta: 10 * vx * (1 - ut) + 8 * ut }, 0.5);
   }
 
   // kameran: lugn, en liten knuff mot Gurra och Pip i deras solon, långsamt in mot traktorn i hejdå (ingen still bild över 5 s)

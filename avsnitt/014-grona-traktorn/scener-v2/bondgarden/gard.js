@@ -1,7 +1,7 @@
 // Bondgården v2 (014 v2, 10–14h): rummet, bänken och ärtvalvet i kod. Scenens koordinater 1920 × 1080.
 // Gul vägg #F6C21C och vitt golv i kod; ladans dörr och höet är PLATSHÅLLARE ur v1-plattan (lager/dorr-v1.png, lager/ho-v1.png)
 // tills Sannas v2-bilder finns (bildlista.md, v2). Ärtskidan ritas i kod (feedback 26/11, 1:49 "better peas in a pod drawing").
-import { $, lagg, f1, lerp, kl, mjuk, HAR } from '../kit.js';
+import { $, lagg, f1, lerp, kl, mjuk, HAR, TID } from '../kit.js';
 
 export const VAGG = 700;                 // väggens nederkant (golvets början)
 export const BANK = { x0: 800, x1: 1720, sits: 740, tjock: 34, fot: 880 };   // sitsens överkant y 740, benen ner till golvet y 880
@@ -53,12 +53,17 @@ const EXTRA = [0.16, 0.25, 0.34, 0.44, 0.56, 0.66, 0.75, 0.84];
 const skidaLiten = ([x, y], v, k = 1) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(v)}) scale(${k.toFixed(3)})">
   <path d="M0 0 C 6 26 4 48 -4 70 C -16 60 -20 26 0 0Z" fill="${SKIDA}" stroke="#fff" stroke-width="5" paint-order="stroke"/>
   <path d="M-1 8 C 2 28 0 46 -4 62" stroke="${RANKA}" stroke-width="3" fill="none" opacity="0.6"/></g>`;
-export function valv({ mogen = 1, nya = 0, gung = 0 } = {}) {
+// vaxt 0–1 (14g–h, QA 4/12 "more growing greens"): valvet grönskar – ett nytt blad vecklas ut mellan varje bladpar, från stolparnas
+// fot upp mot kronan, och de gamla bladen växer lite. Bladen svajar svagt hela tiden.
+export function valv({ mogen = 1, nya = 0, gung = 0, vaxt = 0 } = {}) {
   const pts = Array.from({ length: 61 }, (_, i) => valvP(i / 60)), d = 'M' + pts.map(p => p.map(f1).join(' ')).join('L');
   let h = `<path d="${d}" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${RANKA}" stroke-width="18" stroke-linecap="round"/>`;
   // bladen: parvis längs rankan
-  for (let i = 1; i < 30; i++) { const u = i / 30, [x, y] = valvP(u), s = i % 2 ? 1 : -1, v = (i * 47) % 60 - 30 + gung * 4 * Math.sin(i);
-    h += `<ellipse cx="${f1(x + s * 22)}" cy="${f1(y + 6)}" rx="26" ry="15" transform="rotate(${f1(v + s * 30)} ${f1(x + s * 22)} ${f1(y + 6)})" fill="${BLAD}" stroke="#fff" stroke-width="5" paint-order="stroke"/>`; }
+  for (let i = 1; i < 30; i++) { const u = i / 30, [x, y] = valvP(u), s = i % 2 ? 1 : -1, v = (i * 47) % 60 - 30 + gung * 4 * Math.sin(i) + 2.5 * Math.sin(TID * 1.6 + i * 1.3), st = 1 + 0.22 * vaxt;
+    h += `<ellipse cx="${f1(x + s * 22)}" cy="${f1(y + 6)}" rx="${f1(26 * st)}" ry="${f1(15 * st)}" transform="rotate(${f1(v + s * 30)} ${f1(x + s * 22)} ${f1(y + 6)})" fill="${BLAD}" stroke="#fff" stroke-width="5" paint-order="stroke"/>`;
+    const b = (vaxt - 0.75 * (1 - Math.abs(2 * u - 1))) / 0.25; if (b <= 0) continue;   // nya blad: nerifrån och upp på båda sidor
+    const [nx, ny] = valvP(u + 1 / 60), m = mjuk(b), sk = m * (1 + 0.2 * Math.sin(Math.PI * kl(b))), nv = -s * (34 + 50 * (1 - m)) + ((i * 31) % 40 - 20) + 3 * Math.sin(TID * 1.9 + i);
+    h += `<ellipse cx="${f1(nx - s * 24 * sk)}" cy="${f1(ny + 4)}" rx="${f1(24 * sk)}" ry="${f1(13 * sk)}" transform="rotate(${f1(nv)} ${f1(nx - s * 24 * sk)} ${f1(ny + 4)})" fill="#80C446" stroke="#fff" stroke-width="5" paint-order="stroke"/>`; }
   SMA.forEach((u, i) => { const [x, y] = valvP(u); h += skidaLiten([x + (i % 2 ? 14 : -14), y + 10], (i % 2 ? -10 : 10) + gung * 6 * Math.sin(i + 1), 0.9); });
   EXTRA.forEach((u, i) => { if (i >= Math.ceil(nya)) return; const pop = i < Math.floor(nya) ? 1 : nya - Math.floor(nya);
     const k = pop < 1 ? 1.25 * Math.sin(Math.PI / 2 * kl(pop / 0.7)) - 0.25 * del01(pop, 0.7, 1) : 1, [x, y] = valvP(u);

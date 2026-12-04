@@ -182,8 +182,14 @@ function s07l(t) {
   fjaril(F(), 1440, 840 - 18 * h, 0.26, t, MF(t, [87, 'nyfiken']), { rikt: -0.7 }); boll(F(), 1200, A - 62 * h, 190, 14 * Math.sin(t * 2), A, pl);
 }
 const HJT = 478;        // hjälmens ovansida när hunden står på A
+// Tredje boing: bollen studsar mot kameran och fyller hela bilden (O(), bildens egna mått). Blomdansen (s09v) börjar bakom den,
+// och bollen studsar vidare upp till höger och ut. Den kommer tillbaka från höger i s09w. (Sanna 2026-12-04: bättre övergång)
+const LINS0 = 93.66, LINS1 = 94.4;
+function linsboll(t) { const k = klm((t - BOING[2]) / 0.62), u = klm((t - LINS0) / (LINS1 - LINS0)), e = ease(k);
+  const h = u > 0 ? 130 + 2870 * (1 - u) ** 3 : mix(247, 3000, k ** 2.4), cx = u > 0 ? mix(960, 2150, u ** 1.3) : mix(1184, 960, e), cy = u > 0 ? mix(540, -200, u ** 1.1) : mix(878, 540, e) - 150 * Math.sin(Math.PI * k) * (1 - k);
+  boll(O(), cx, cy + h / 2, h, 60 + 190 * (t - BOING[2]), 5000); }
 function s07b(t) {
-  angen(P()); kam(1.3, 1090, 575); const [B1, B2, B3] = BOING, q1 = klm((t - B1) / (B2 - B1)), q2 = klm((t - B2) / (B3 - B2)), k = klm((t - B3) / 0.75), st = damp(t, B2, 15, 6);
+  angen(P()); kam(1.3, 1090, 575); const [B1, B2, B3] = BOING, q1 = klm((t - B1) / (B2 - B1)), q2 = klm((t - B2) / (B3 - B2)), st = damp(t, B2, 15, 6);
   let x, y, pl = 0; const lag = (t - B1 + 0.54) / 0.54;
   if (t < B1) { x = 1200; y = A - 62 * 4 * klm(lag) * (1 - klm(lag)); }
   else if (t < B2) { x = mix(1200, 888, q1 ** 1.6); y = mix(A, HJT, q1) - 300 * 4 * q1 * (1 - q1); }
@@ -191,7 +197,7 @@ function s07b(t) {
   for (const b of BOING) pl = Math.max(pl, 0.13 * (1 - klm(Math.abs(t - b) / 0.06)));
   djur(F(), 'hund', 880, A, 0.6, M(t, [90, 'jatteglad'], [91.1, 'nyfiken'], [B2, 'forvanad'], [B2 + 0.65, 'fnissig'], [B3 + 0.05, 'forvanad']), { rikt: t < B2 ? mix(0.6, 0.1, q1) : mix(0, 0.7, klm(q2 * 2)), upp: t < B2 ? 0.9 * q1 : 0.7 * (1 - q2), strack: -0.06 * st, bred: 0.04 * st, armar: [14 + 20 * Math.abs(st), 14 + 20 * Math.abs(st)], oron: [6 * st, 6 * st], svans: 12 * Math.sin(t * 9), hjalm: { dy: 12 * Math.max(0, st) } });
   fjaril(F(), 1540, 600 + 26 * Math.sin(t * 2), 0.28, t, MF(t, [90, 'glad'], [B2, 'jatteglad'], [B3, 'forvanad']), { rikt: -0.6 });
-  if (t < B3) boll(F(), x, y, 190, 60 + 40 * Math.sin(t), t < B1 || q2 > 0.45 ? A : 5000, pl); else boll(F(), mix(1262, 1250, k), mix(A, 1000, k) - 260 * 4 * k * (1 - k) * 0.8, mix(190, 620, k * k), 60 + 120 * k, 5000);
+  if (t < B3) boll(F(), x, y, 190, 60 + 40 * Math.sin(t), t < B1 || q2 > 0.45 ? A : 5000, pl); else linsboll(t);
 }
 function s08a(t) {
   angen(P()); kam(1.5, 1080, 640); djur(F(), 'hund', 900, A, 0.6, M(t, [69, 'tanker']), { upp: 0.2, luta: 2 * del(70.2, 70.6, t), rikt: 0.2, hjalm: true });
@@ -223,9 +229,10 @@ const DANS = (t, i) => { const x = takt(t), b = Math.abs(Math.sin(Math.PI * x)),
 const dansT = (t, n = 5) => rad(n, i => DANS(t, i));
 const gungHund = (t, u = 1) => { const s = Math.sin(Math.PI / 2 * Math.cos(Math.PI * takt(t))), sl = Math.sin(Math.PI / 2 * Math.cos(Math.PI * (takt(t) - 0.25))); return { luta: 7 * s * u, x: 26 * s * u, armar: [18 - 22 * s * u, 18 + 22 * s * u], oron: [5 * sl, 5 * sl], svans: -10 * sl, hjalm: true }; };
 function s09v(t) {       // en tulpan per slag, hunden tittar på var och en
-  angen(P()); kam(1, 960, 540); cyk(400, { hund: false }, A - 10); const k = del(94, 97, t);
-  djur(F(), 'hund', DX, A, 0.6, M(t, [93, 'nyfiken'], [94, 'forvanad'], [95.4, 'jatteglad']), { rikt: mix(0.55, 0.95, k), upp: -0.4, strack: 0.02 * Math.cos(2 * Math.PI * takt(t)), luta: 2 * Math.sin(Math.PI * takt(t)), hjalm: true });
-  fjaril(F(), mix(1190, 1560, k), 480 + 30 * Math.sin(Math.PI * takt(t)), 0.28, t, 'jatteglad', { rikt: -0.2 }); dansT(t);
+  angen(P()); kam(1, 960, 540); cyk(400, { hund: false }, A - 10); const k = del(94, 97, t), ner = del(94.2, 94.65, t);      // först följer de bollen upp till höger, sedan ser de blomman
+  djur(F(), 'hund', DX, A, 0.6, { ...M(t, [93, 'forvanad'], [94.6, 'nyfiken'], [95.4, 'jatteglad']), ...(ner < 1 ? { titt: [11 * (1 - ner), -11 * (1 - ner)] } : {}) }, { rikt: mix(0.8, mix(0.55, 0.95, k), ner), upp: mix(0.8, -0.4, ner), strack: 0.02 * Math.cos(2 * Math.PI * takt(t)), luta: 2 * Math.sin(Math.PI * takt(t)), hjalm: true });
+  fjaril(F(), mix(1190, 1560, k), 480 + 30 * Math.sin(Math.PI * takt(t)), 0.28, t, MF(t, [93, 'forvanad'], [94.7, 'jatteglad']), { rikt: mix(0.5, -0.2, ner), upp: 0.6 * (1 - ner) }); dansT(t);
+  if (t < LINS1) linsboll(t);
 }
 function s09m(t) {       // marschen: hunden gungar bredvid raden
   angen(P()); kam(1.35, 1170, 650); djur(F(), 'hund', DX, A, 0.6, M(t, [97, 'jatteglad']), { ...gungHund(t), rikt: 0.5 }); fjaril(F(), 1560, 490 + 26 * Math.sin(Math.PI * takt(t)), 0.28, t, 'jatteglad', { rikt: -0.6 }); dansT(t);
@@ -403,34 +410,66 @@ function s15c(t) {       // Hurra: alla fryser i luften medan bandet tystnar, la
   if (t > 196.3) fjarilsvep(t - 197.2, t);
 }
 function fjarilsvep(u, t) { const [a, b] = svepT(u); svep(a, b); if (b < 2300) fjaril(O(), b + 60, 700 + 50 * Math.sin(t * 9), 0.55, t, 'jatteglad', { luta: 12, rikt: 0.7 }); }
+// ---------- HEMÅT (Sanna 2026-12-04: slutet kändes utdraget; nya bilder från 204,9, en händelse per sekund) ----------
+const gnist = (p, typ, html) => { nod(p, typ, () => {}).g.innerHTML = html; };
+const pling = (x, t, ...ts) => { const [a, b] = pk(x, STYRE); gnist(F(), 'pling', ts.map((q, i) => gnistor(a + 6, b - 34, 74, (t - q) * 1.6, 3 + i)).join('')); };      // klockan plingar: gnistor vid styret
+// vägens tulpaner har ansikten på hemvägen: de tittar på det som åker förbi (nara = [x, …]), skrattar och vinkar med bladen när det är nära
+function hejT(x, y, h, t, nara, i, o = {}) { let w = o.alla || 0, dx = 9e9; for (const c of nara) { w = Math.max(w, ease(1 - Math.abs(x - c) / 300)); if (Math.abs(c - x) < Math.abs(dx)) dx = c - x; }
+  const s = Math.sin(2 * Math.PI * 1.5 * t + i * 2.1), g = GUNG(takt(t) - 0.3 - 0.1 * i);
+  tulpanF(F(), x, y, h, { k: o.k ?? 1, v: svaj(t, i) * (1 - w) + 4 * g * w, huv: 5 * g * w + 5 * klm(dx / 500, -1, 1) * (1 - w), tryck: -0.04 * w, blad: [w * (15 + 13 * s), w * (15 - 13 * s)], min: w > 0.35 ? 'glad' : 'le', blund: ((NU + i * 0.83) % 3.4) > 3.27, titt: [klm(dx / 420, -1, 1) * (1 - w), -0.25 * (1 - w)] }); }
+// växer upp i takt till höger och åker med vägen, som langs
+const langsF = (t, V, x0, nara, h = 176) => { const n0 = Math.floor(takt(t) / 2); for (let n = n0 - 8; n <= n0; n++) { const tp = tid(n * 2), x = x0 - V * (t - tp); if (x > -170) hejT(x, 772 + (n & 1) * 8, h * (1 + 0.08 * (((n % 3) + 3) % 3)), t, nara, n, { k: Math.max(0.01, pop((t - tp) / 0.4)) }); } };
 function s16a(t) {
-  const d = 290 * t; vagen(P(), d); kam(t < 203 ? 1 : 1.2, 900, 640); const n0 = Math.floor(d / 140); for (let n = n0; n < n0 + 16; n++) tulpan(F(), n * 140 - d + 60, 772 + (n & 1) * 8, 165 * (1 + 0.1 * (n % 3)), { v: svaj(t, n) });
-  const q = tramp(t, d), [x, y] = pk(860, HJALMTOPP); cyk(860, { ...q, tit: 0.5 * bula(t, 199.2, 1.4), f: M(t, [195, 'glad'], [199, 'jatteglad']) }); fjaril(F(), x + 4, y + 28 + (q.sank + q.hjdy) * 0.5, 0.2, t, 'glad', { land: 1 }); if (t < 198.1) { const [a, b] = svepT(t - 197.2); svep(a, b); }
+  const d = 290 * t; vagen(P(), d); kam(1, 900, 640); const n0 = Math.floor(d / 140); for (let n = n0; n < n0 + 16; n++) tulpan(F(), n * 140 - d + 60, 772 + (n & 1) * 8, 165 * (1 + 0.1 * (n % 3)), { v: svaj(t, n) });
+  const q = tramp(t, d), [x, y] = pk(860, HJALMTOPP); cyk(860, { ...q, tit: 0.5 * bula(t, 199.2, 1.4), f: M(t, [195, 'glad'], [199, 'jatteglad']) }); fjaril(F(), x + 4, y + 28 + (q.sank + q.hjdy) * 0.5, 0.2, t, 'glad', { land: 1 });
+  pling(860, t, 199.55, 200.075); if (t < 198.1) { const [a, b] = svepT(t - 197.2); svep(a, b); }
 }
 function s16b(t) {
   const d = 200 * t; vagen(P(), d); const [hx, hy] = pk(860, [345, -46]); kam(1.85, hx, hy - 60 + 540 / 1.85); langs(t, 200, 1500, 165);
-  const vk = del(200.6, 201.2, t) * (1 - del(204.2, 204.8, t)), q = tramp(t, d), [x, y] = pk(860, HUVUD), nk = 0, [tx, ty] = pk(860, HJALMTOPP);
+  const vk = del(200.6, 201.2, t) * (1 - del(204.2, 204.8, t)), q = tramp(t, d), [tx, ty] = pk(860, HJALMTOPP);
   cyk(860, { ...q, luta: q.luta * 0.4, sank: q.sank * 0.4, tit: 1, vink: vk, vinkU: t - 200.6, vinkW: 4.2, t, f: M(t, [199, 'jatteglad']) });
-  const gx = vinkV(t - 200.6, 4.2, { bas: 14 }).luta * vk; fjaril(F(), mix(tx + 4 + 6.8 * gx, x + 8, nk) + 130 * Math.sin(Math.PI * nk), mix(ty + 28, y + 38 + q.sank * 0.25, nk), mix(0.2, 0.135, nk), t, 'glad', { land: 1 - Math.min(1, 4 * nk * (1 - nk) * 2) });
+  const gx = vinkV(t - 200.6, 4.2, { bas: 14 }).luta * vk; fjaril(F(), tx + 4 + 6.8 * gx, ty + 28, 0.2, t, 'glad', { land: 1 });
 }
-// hemma: vägen saktar in, kaninen och räven står och vinkar vid kanten
-const HEM = t => { const u = klm((t - 209.4) / 3); return 870 * (u - u ** 3 + u ** 4 / 2); };
-function hemma(t, vanner = true) {
-  const d = HEM(t); vagen(P(), 1200 + d); for (let n = 0; n < 17; n++) tulpan(F(), n * 140 - d + 60, 772 + (n & 1) * 8, 165 * (1 + 0.1 * (n % 3)), { v: svaj(t, n) });
-  const kvar = 435 - d; (vanner ? [['kanin', 1165], ['rav', 1640]] : []).forEach(([l, x], i) => { const T0 = 210.6 + 0.35 * i, f = mim(l, t, [[209, 'glad'], [210.6, 'jatteglad']]), v = vinkV(t - T0, 6.6, { bas: l === 'rav' ? 28 : 24, amp: 18 }), g = Math.sin(Math.PI * takt(t));
-    djur(F(), l, x + kvar, G, 0.6, { ...f, armar: [0, 0], titt: [-10, 0] }, { ...v, luta: v.luta + 0.8 * g, oron: [v.oron[0] + 2 * g, v.oron[1] + 2 * g] }); });
-  return d;
+// bollen kommer studsande efter cykeln (en studs på två slag) och stannar 530 px bakom den; fjärilen lyfter från hjälmen och följer bollen
+const BX = t => mix(-170, 330, 1 - (1 - klm((t - 205.05) / 1.5)) ** 2), BY = G + 44;
+const hemboll = (t, d, x = BX(t), hk = 1) => { const [h, pl] = studsar(t); boll(F(), x, BY - 200 * h * hk, 190, (d + x) * 0.5, BY, pl * hk); return h; };
+const FLYG = t => ease((t - 205.75) / 1.15);
+function s17a(t) {       // helbild: tulpanerna vinkar när cykeln går förbi, hunden ser bollen komma
+  const d = 290 * t; vagen(P(), d); kam(1, 960, 540); langsF(t, 290, 1840, [860, BX(t)]);
+  const q = tramp(t, d), [x, y] = pk(860, HJALMTOPP), ser = bula(t, 205.55, 1.35), lu = FLYG(t);
+  cyk(860, { ...q, tit: 0.8 * ser, f: { ...M(t, [204, 'glad'], [205.6, 'forvanad'], [206.2, 'jatteglad']), titt: [-11 * ser, 3 * ser] } });
+  const h = hemboll(t, d); fjaril(F(), mix(x + 4, 130, lu), mix(y + 28 + (q.sank + q.hjdy) * 0.5, 790 - 50 * h, lu) - 70 * Math.sin(Math.PI * lu), mix(0.2, 0.25, lu), t, MF(t, [204, 'glad'], [205.7, 'jatteglad']), { land: lu < 0.02 ? 1 : 0, rikt: -0.6 * lu, luta: -8 * Math.sin(Math.PI * lu) });
 }
-function s16c(t) {
-  kam(1, 960, 540); const d = hemma(t), gar = 1 - del(211.6, 212.4, t), q = gar > 0 ? tramp(t, d) : {}, r = rulla(t, d), v = Math.min(del(212.3, 212.7, t), 1 - del(213.4, 213.8, t)); const [x, y] = pk(560, HJALMTOPP);
-  cyk(560, { ...(t < 211.4 ? { ...q, fas: FASSTOPP(t) } : { ...r, fas: FASSTOPP(t) }), tit: 0.4 * v, f: M(t, [208, 'glad'], [210.8, 'jatteglad']) }); fjaril(F(), x + 4, y + 28, 0.2, t, 'glad', { land: 1 });
+function s17b(t) {       // nära marken: bollen studsar efter bakhjulet, fjärilen bredvid, tulpanerna skrattar
+  const d = 290 * t; vagen(P(), d); fri(2.3, 450, 810, -4); langsF(t, 290, 1840, [860, 330]);
+  cyk(860, { ...tramp(t, d), f: M(t, [206, 'jatteglad']) }); const h = hemboll(t, d, 330);
+  fjaril(F(), 130 + 8 * Math.sin(t * 1.7), 790 - 50 * h, 0.25, t, 'jatteglad', { rikt: 0.5, luta: 5 * Math.sin(Math.PI * takt(t)) });
 }
-const FASSTOPP = t => { const u = klm((t - 209.4) / 2.6); return 170 * 2.6 * (u - u * u / 2); };      // trampen saktar in mjukt
-function s16d(t) {       // sist: nära, hunden vinkar, kritirisen på sångens svans
-  const [hx, hy] = pk(560, [345, -46]); kam(1.85, hx, hy - 60 + 540 / 1.85); const d = hemma(t, false), v = Math.min(del(214.2, 214.8, t), 1 - del(217.6, 218.2, t)), [x, y] = pk(560, HUVUD), [tx, ty] = pk(560, HJALMTOPP), nk = del(214.4, 215.4, t);
-  cyk(560, { ...rulla(t, d), fas: FASSTOPP(t), luta: 0.5 * Math.sin(t * 2), tit: 1, vink: v, vinkU: t - 214.2, vinkW: 4, t, f: M(t, [213, 'jatteglad'], [218, 'glad']) });
-  const gx = vinkV(t - 214.2, 4, { bas: 14 }).luta * v + 0.5 * Math.sin(t * 2); fjaril(F(), mix(tx + 4 + 6.8 * gx, x + 4 + 5 * gx, nk) + 130 * Math.sin(Math.PI * nk), mix(ty + 28, y + 38, nk), mix(0.2, 0.135, nk), t, 'glad', { land: 1 - Math.min(1, 4 * nk * (1 - nk) * 2) });
-  const ix = Math.min(960, hx * 1.85), r = t < 220 ? mix(1300, 540, del(218.2, 219.6, t)) : mix(540, 0, del(220.4, 221.4, t)); if (t > 218.2) iris(ix - 24, 530, Math.max(1, r)); if (t > 221.4) form(O(), 'svart', { d: 'M-9 -9H1930V1090H-9Z', fill: '#3a1d5c' });
+// hemma står vägen still: kaninen och räven väntar vid kanten och ser cykeln komma (s16v), cykeln rullar in från vänster och stannar,
+// bollen studsar efter och lägger sig, fjärilen flyger upp på hjälmen (s16c), och sist nära (s16d)
+const VAN = [['kanin', 1165, 209.85], ['rav', 1640, 210.1]], HEMT = [96, 925, 1400, 1875], HV0 = 212.2, HVW = 3.1;      // hunden vinkar HV0–HV0 + HVW, över klippet till närbilden
+const INU = t => klm((t - 210.5) / 2.1), CXH = t => mix(40, 560, 1 - (1 - INU(t)) ** 2), FASIN = t => 630 * (INU(t) - INU(t) ** 2 / 2);      // cykeln stannar 212,6, trampen saktar in med den
+function hemma(t, bild) {
+  const cx = CXH(t), bx = cx - 410, vagg = del(209.6, 210.0, t); vagen(P(), 1635);
+  HEMT.forEach((x, i) => hejT(x, 772 + (i & 1) * 8, 196 * (1 + 0.08 * (i % 3)), t, [cx], i, { alla: bild === 'nara' ? 0 : vagg }));
+  if (bild !== 'nara') VAN.forEach(([l, x, T0], i) => { const kom = del(209.4 + 0.12 * i, 209.7 + 0.12 * i, t), f = mim(l, t, [[208, 'nyfiken'], [209.45 + 0.12 * i, 'jatteglad']]), v = vinkV(t - T0, 7, { bas: l === 'rav' ? 28 : 24, amp: 18 }), g = Math.sin(Math.PI * takt(t)), skutt = bula(t, 209.45 + 0.12 * i, 0.42);
+    djur(F(), l, x, G, 0.6, { ...f, armar: [0, 0], titt: [-10, 0] }, { ...v, rikt: mix(-0.75, v.rikt - 0.2, kom), lyft: -34 * skutt, strack: (v.strack || 0) + 0.03 * skutt, luta: v.luta + 0.8 * g, oron: [v.oron[0] + 2 * g, v.oron[1] + 2 * g] }); });
+  if (bild === 'vanner') return;
+  const q = tramp(t, cx), k = del(211.5, 212.5, t), vk = del(HV0, HV0 + 0.5, t) * (1 - del(HV0 + HVW - 0.6, HV0 + HVW, t)), [tx, ty] = pk(cx, HJALMTOPP), [nx, ny] = pk(cx, HUVUD), nara = bild === 'nara';
+  const nos = del(215.1, 216.1, t), ser = del(215.9, 216.2, t) * (1 - del(217.3, 217.7, t)), gung = nara ? 0.5 * Math.sin(t * 2) : 0;
+  cyk(cx, { fas: FASIN(t), rull: cx, luta: nara ? gung : mix(q.luta, 1.2, k), sank: q.sank * (1 - k), strack: q.strack * (1 - k), bred: q.bred * (1 - k), armTryck: q.armTryck * (1 - k), skumpa: q.skumpa * (1 - k), hjdy: q.hjdy * (1 - k), svans: mix(q.svans, 6 * Math.sin(t * 5), k), oron: [mix(q.oron[0], 3, k), mix(q.oron[1], 6, k)],
+    tit: mix(0.3, 1, del(HV0 - 0.3, HV0 + 0.2, t)), vink: vk, vinkU: t - HV0, vinkW: HVW, t,
+    f: { ...M(t, [208, 'glad'], [210.9, 'jatteglad'], [215.9, 'forvanad'], [216.55, 'fnissig'], [217.6, 'kawaii']), luta: 0, leX: 0, titt: [0, 9 * ser], ...(t > 219.0 && t < 219.65 ? { glad: [0, 1] } : {}) } });      // en blinkning med ena ögat inne i irisen
+  const gx = vinkV(t - HV0, HVW, { bas: 14 }).luta * vk + gung, upp = ease((t - 211.7) / 1.3), lugn = 1 - del(211.9, 213.2, t);
+  if (!nara) { const [h, pl] = studsar(t); boll(F(), bx, BY - 200 * h * lugn, 190, bx * 0.5, BY, pl * lugn);
+    if (upp < 1) { fjaril(F(), mix(bx - 200, tx + 4, upp), mix(790 - 50 * h, ty + 28, upp) - 110 * Math.sin(Math.PI * upp), mix(0.25, 0.2, upp), t, 'jatteglad', { rikt: 0.5 * (1 - upp), luta: 8 * Math.sin(Math.PI * upp) }); return; } }
+  fjaril(F(), mix(tx + 4 + 6.8 * gx, nx + 4 + 5 * gx, nos) + 130 * Math.sin(Math.PI * nos), mix(ty + 28, ny + 38, nos), mix(0.2, 0.135, nos), t, MF(t, [212, 'glad'], [216.5, 'jatteglad']), { land: 1 - Math.min(1, 4 * nos * (1 - nos) * 2) });
+}
+function s16v(t) { kam(1.5, 1400, 640); hemma(t, 'vanner'); }      // halvnära: kaninen och räven tittar dit cykeln kommer ifrån, blir glada och börjar vinka
+function s16c(t) { kam(1, 960, 540); hemma(t, 'hel'); pling(560, t, 213.0, 213.5); }
+function s16d(t) {       // sist: nära. Vinkningen klingar av, fjärilen landar på nosen, hunden fnissar. Kritirisen sluter sig om ansiktet på sångens sista ackord (218,6)
+  const [hx, hy] = pk(560, [345, -46]); kam(1.85, hx, hy - 60 + 540 / 1.85); hemma(t, 'nara');
+  const ix = Math.min(960, hx * 1.85), r = t < 220.3 ? mix(1300, 350, del(217.4, 218.6, t)) : mix(350, 0, del(220.3, 221.1, t)); if (t > 217.4) iris(ix - 24, mix(455, 505, del(220.3, 221.1, t)), Math.max(1, r)); if (t > 221.1) form(O(), 'svart', { d: 'M-9 -9H1930V1090H-9Z', fill: '#3a1d5c' });
 }
 // [sångtid, bild, [[sångtid, bildens egen tid], …]]. Utan lista räknar bilden i sångtid.
 const BOING = [168, 170, 172].map(n => SLAGEN[n]);      // "boing, boing, boing": marken, hjälmen, marken
@@ -450,15 +489,15 @@ const BILDER = [
   [120, s10a, [[120, 87.5], [122.2, 89.6]]], [122.2, s10b, [[122.2, 90.6], [123.4, 91.7], [124.5, 93]]], [124.5, s10c, [[124.5, 93.4], [126.5, 95.3]]], [126.5, s10d, [[126.5, 95.5], [128.1, 97.1], [131.9, 100.5]]],
   // refräng 3
   [131.9, s11a, [[131.9, 100.5], [133.5, 102.1]]], [133.5, s11b, [[133.5, 103.4], [135.4, 105.4]]], [135.4, s11c, [[135.4, 105.4], [137.4, 106.6], [139.3, 107.7]]], [139.3, s11k, [[139.3, 107.7], [140.2, 108.5]]],
-  [140.2, s12], [189.9, s15b], [192.7, s15c], [197.2, s16a], [200.6, s16b], [204.9, s16a], [209.2, s16c], [213.9, s16d]];
+  [140.2, s12], [189.9, s15b], [192.7, s15c], [197.2, s16a], [200.6, s16b], [204.9, s17a], [207.0, s17b], [209.0, s16v], [210.575, s16c], [213.746, s16d]];
 const E = (t, n, vol = 1, o = {}) => ({ t: t + VANT, fil: 'assets/ljud/effekter/' + n + '.m4a', vol, ...o });
 window.DURATION = SLUT + VANT; window.SANG = [-VANT, SLUT];
 window.LJUD = [E(6.6, 'swoosh/swoosh-1', 0.5), ...[7.6, 7.85, 8.1, 8.6].map(t => E(t, 'plopp/plopp-1', 0.5)), E(14.5, 'cykelklocka/cykelklocka-1', 0.9), E(18.6, 'landa-mjuk/landa-mjuk-1', 0.9), E(25.4, 'swoosh/swoosh-2', 0.5),
   ...[[29.6, 0.55], [33.8, 0.65], [38.25, 0.8]].flatMap(([t, d]) => [E(t, 'hopp-mjuk/hopp-mjuk-1', 0.8), E(t + d, 'landa-mjuk/landa-mjuk-2', 0.7)]),
   E(42.9, 'plopp/plopp-1', 0.5), E(52.4, 'fladder/fladder-1', 0.8), E(57.5, 'swoosh/swoosh-3', 0.7), E(58.4, 'tindra/tindra-1', 0.5), E(61.0, 'swoosh/swoosh-1', 0.4), E(67.65, 'wiii/wiii-1', 0.6), E(68.4, 'tindra/tindra-2', 0.6), E(75.9, 'moln-puff/moln-puff-1', 0.9), E(77.45, 'landa-mjuk/landa-mjuk-3', 0.8),
-  ...STUDSTID.map(t => E(t, 'studs/studs-1', 0.5)), ...BOING.map((b, i) => E(b, 'boing/boing-' + [2, 1, 2][i], 0.8)), ...[0, 1, 2, 3, 4].map(i => E(TULPT(i), 'plopp/plopp-1', 0.4)), E(107.1, 'studs/studs-1', 0.5), E(108.2, 'prassel-gras/prassel-gras-1', 0.5), E(110.28, 'boing/boing-1', 0.8), E(113.9, 'glid/glid-1', 0.8), E(116.5, 'fladder/fladder-2', 0.7), E(125.9, 'landa-mjuk/landa-mjuk-1', 0.6),
+  ...STUDSTID.map(t => E(t, 'studs/studs-1', 0.5)), ...BOING.map((b, i) => E(b, 'boing/boing-' + [2, 1, 2][i], 0.8)), ...[0, 1, 2, 3, 4].map(i => E(TULPT(i), 'plopp/plopp-1', 0.4)), E(107.1, 'studs/studs-1', 0.5), E(108.2, 'prassel-gras/prassel-gras-1', 0.5), E(93.37, 'landa-mjuk/landa-mjuk-1', 0.6), E(93.68, 'swoosh/swoosh-2', 0.4), E(110.28, 'boing/boing-1', 0.8), E(113.9, 'glid/glid-1', 0.8), E(116.5, 'fladder/fladder-2', 0.7), E(125.9, 'landa-mjuk/landa-mjuk-1', 0.6),
   E(131.0, 'swoosh/swoosh-1', 0.9), E(135.4, 'wiii/wiii-2', 0.6), E(139.65, 'landa-mjuk/landa-mjuk-1', 1), E(150.4, 'hopp-mjuk/hopp-mjuk-1', 0.7), E(167.0, 'hopp-mjuk/hopp-mjuk-3', 0.9), E(168.3, 'landa-mjuk/landa-mjuk-2', 0.7), E(168.75, 'plopp/plopp-1', 0.45), E(170.3, 'fladder/fladder-2', 0.6), E(173.3, 'studs/studs-1', 0.45), E(175.5, 'landa-mjuk/landa-mjuk-1', 0.5), E(182.3, 'swoosh/swoosh-2', 0.6), E(182.7, 'tindra/tindra-3', 0.6),
-  ...DMARKE.map(([a], i) => E(a, 'klistra/klistra-' + (1 + i % 2), 0.45)), E(193.0, 'hopp-mjuk/hopp-mjuk-2', 0.9), E(194.72, 'landa-mjuk/landa-mjuk-2', 0.7), E(196.5, 'swoosh/swoosh-3', 0.8), E(199.4, 'cykelklocka/cykelklocka-1', 0.7), E(213.0, 'cykelklocka/cykelklocka-1', 0.7)];
+  ...DMARKE.map(([a], i) => E(a, 'klistra/klistra-' + (1 + i % 2), 0.45)), E(193.0, 'hopp-mjuk/hopp-mjuk-2', 0.9), E(194.72, 'landa-mjuk/landa-mjuk-2', 0.7), E(196.5, 'swoosh/swoosh-3', 0.8), E(199.4, 'cykelklocka/cykelklocka-1', 0.7), E(205.8, 'fladder/fladder-2', 0.5), ...[386, 388, 390, 398].map(n => E(SLAGEN[n], 'studs/studs-1', 0.4)), E(213.0, 'cykelklocka/cykelklocka-1', 0.7), E(215.2, 'fladder/fladder-1', 0.4)];
 let KONT = '';
 window.seek = s => { NU = s - VANT; let i = 0; while (i + 1 < BILDER.length && NU >= BILDER[i + 1][0]) i++; VARP = BILDER[i][2] || [[0, 0], [1, 1]]; $('marken').innerHTML = ''; borja(); BILDER[i][1](varp(NU, 0, 1)); sluta(); $('brus').setAttribute('seed', Math.floor(s * 6) % 50 + 1); };
 window.ready = (async () => { KONT = (await (await fetch('/assets/rekvisita/tulpan-lila/cut/tulpan-lila-kontur.json')).json()).d; await laddaKit();

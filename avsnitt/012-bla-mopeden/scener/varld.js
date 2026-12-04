@@ -29,7 +29,8 @@ function stallTag(t, x, s, rull, antal = t.v.length - 1, extra = () => 0) {   //
   t.v.forEach((d, i) => { d.g.style.display = i > antal ? 'none' : '';
     if (i > antal) return;
     const e = extra(i), [a, b] = Array.isArray(e) ? e : [e, e];   // lyft vid bakre och främre hjulet: vagnen lutar mellan dem
-    d.g.setAttribute('transform', `translate(${f1(x + d.dx)} ${f1(TY - rull * gupp(s, d.fas) - (a + b) / 2)}) scale(${LS}) rotate(${f1(Math.atan((a - b) / (475 * LS)) * 57.2958)} 524 744)`);
+    const pu = rull * Math.sin(2 * Math.PI * ((NU - TAKT0) / BEAT - d.fas));   // pulsen: ett andetag per slag, vagnarna följer efter loket en i taget
+    d.g.setAttribute('transform', `translate(${f1(x + d.dx)} ${f1(TY - rull * gupp(s, d.fas) - (a + b) / 2)}) scale(${LS}) rotate(${f1(Math.atan((a - b) / (475 * LS)) * 57.2958)} 524 744) translate(524 845) scale(${(1 - 0.004 * pu).toFixed(4)} ${(1 + 0.008 * pu).toFixed(4)}) translate(-524 -845)`);
     for (const h of d.g.querySelectorAll('.hjul')) h.setAttribute('transform', `rotate(${f1((x + 9000) / (HR * LS) * 57.2958 % 360)} ${h.dataset.x} ${h.dataset.y})`); });
   t.skugga.setAttribute('rx', 270 - antal * VX / 2); t.skugga.setAttribute('cx', f1(x + 310 + antal * VX / 2)); t.skugga.setAttribute('cy', RALS + 6);
 }
@@ -57,11 +58,14 @@ const blundar = L => { const c = ((((NU - TAKT0) / BEAT + 3 * Object.values(RIGG
 const TUNGA = k => k <= 0.02 ? {} : { mun: [20, 14 * k, 1, 456], streck: 0, tungan: [1.35 * k, 0, 0] };
 // sittande liv i takt (lk-figur 3c, dämpat): tyngden på slaget, huvud och svans senare
 function liv(s, k = 1) { const x = (NU - TAKT0) / BEAT / 2, g = Math.sin(Math.PI / 2 * Math.cos(Math.PI * x)), e = Math.cos(Math.PI * (x - 0.22)), ee = Math.cos(Math.PI * (x - 0.4)), n = (1 + Math.cos(2 * Math.PI * x)) / 2;
-  return { x: 9 * g * k, luta: 1.8 * g * k, strack: (0.01 - 0.026 * n) * k, bred: 0.014 * n * k, rikt: 0.08 * e * k, svans: 5 * ee * k }; }
+  return { x: 8 * g * k, luta: 1.1 * g * k, boj: 2.8 * g * k, strack: (0.012 - 0.03 * n) * k, bred: 0.015 * n * k, rikt: 0.1 * e * k, upp: 0.1 * (0.5 - n) * k, svans: 7 * ee * k, oron: [5 * ee * k, -5 * ee * k], arm: 5 * ee * k }; }
 // stående dans (lk-figur 3c: 36 px, 4°, sjunker på slaget)
 function dans(s, k = 1) { const x = (NU - TAKT0) / BEAT / 2, g = Math.sin(Math.PI / 2 * Math.cos(Math.PI * x)), e = Math.cos(Math.PI * (x - 0.22)), ee = Math.cos(Math.PI * (x - 0.4)), n = (1 + Math.cos(4 * Math.PI * x)) / 2;
-  return { x: 32 * g * k, luta: 3.6 * g * k, strack: -0.026 * n * k, bred: 0.017 * n * k, rikt: 0.1 * e * k, svans: 7 * ee * k, upp: 0.12 * (0.5 - n) * k }; }
-const pos = (L, o, l) => { const r = { armar: [8, 8], ...o }; for (const k of Object.keys(l)) r[k] = (r[k] || 0) + l[k]; return { ...L.POSE0, ...r }; };
+  return { x: 32 * g * k, luta: 1.6 * g * k, boj: 3 * g * k, strack: -0.026 * n * k, bred: 0.017 * n * k, rikt: 0.1 * e * k, svans: 7 * ee * k, upp: 0.12 * (0.5 - n) * k, oron: [5 * ee * k, -5 * ee * k], arm: 6 * ee * k }; }
+// skottets pose o + gunget l. Bara lediga armar (nära vilan) svajar med, mjukt avtagande upp till 22°: en arm som vinkar eller jublar rörs inte
+const pos = (L, o, l) => { const r = { armar: [8, 8], ...o }, { arm = 0, ...g } = l;
+  for (const k of Object.keys(g)) r[k] = Array.isArray(g[k]) ? g[k].map((v, i) => v + (r[k]?.[i] ?? L.POSE0[k]?.[i] ?? 0)) : (r[k] || 0) + g[k];
+  r.armar = r.armar.map((v, i) => v + arm * (i ? -1 : 1) * (1 - kl((v - 12) / 10))); return { ...L.POSE0, ...r }; };
 
 // --- sakerna ------------------------------------------------------------------------------------------------------------------------
 const bar = (x, y, r = 22) => `<g transform="translate(${f1(x)} ${f1(y)})"><circle r="${f1(r * 1.16)}" fill="#FFFDF6"/><circle r="${f1(r)}" fill="#3F5FA8"/><path d="M${f1(-r * .35)} ${f1(-r * .7)} L0 ${f1(-r * .45)} L${f1(r * .35)} ${f1(-r * .7)}" fill="none" stroke="#2A4178" stroke-width="${f1(r * .22)}" stroke-linecap="round"/><circle cx="${f1(-r * .38)}" cy="${f1(-r * .2)}" r="${f1(r * .22)}" fill="#fff" opacity=".75"/></g>`;
@@ -71,20 +75,25 @@ const stjarna = (x, y, r) => r < 0.5 ? '' : `<path d="M${f1(x)} ${f1(y - r)}Q${f
 const puff = (x, y, r, o) => { const c = (k, d) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r + d)}"/><circle cx="${f1(x + r * .75)}" cy="${f1(y + r * .25)}" r="${f1(r * .72 + d)}"/><circle cx="${f1(x - r * .7)}" cy="${f1(y + r * .3)}" r="${f1(r * .6 + d)}"/>`; return o < 0.01 ? '' : `<g opacity="${f1(o)}"><g fill="#E9DFC8">${c(1, 3)}</g><g fill="#fff">${c(1, 0)}</g></g>`; };
 // en båge: från (x0,y0) till (x1,y1) med toppen h px över den högsta änden
 const bage = (u, x0, y0, x1, y1, h) => { u = kl(u); const top = Math.min(y0, y1) - h, a = Math.sqrt(y0 - top), b = Math.sqrt(y1 - top), v = u * (a + b) - a; return [lerp(x0, x1, u), top + v * v]; };
-// molnpassagen: k 0 = öppet, 1 = helt täckt. Molnen kommer från sidorna, olika stora
-const MOLN = [[-1, 130, 330], [-1, 420, 300], [-1, 720, 360], [-1, 1000, 340], [1, 90, 320], [1, 380, 340], [1, 690, 310], [1, 980, 360]];
-function moln(k) { if (k < 0.01) return ''; let h = `<g fill="#fff">`;
-  for (const [sida, y, r] of MOLN) { const x = sida < 0 ? lerp(-r * 2.2, 620, k) : lerp(1920 + r * 2.2, 1300, k);
-    h += `<ellipse cx="${f1(x)}" cy="${y}" rx="${f1(r * 1.75)}" ry="${f1(r * .8)}"/><circle cx="${f1(x - sida * r * .9)}" cy="${y - 40}" r="${f1(r * .62)}"/><rect x="${f1(sida < 0 ? x - 3000 : x)}" y="${f1(y - r * .62)}" width="3000" height="${f1(r * 1.24)}"/>`; }
-  return h + '</g>'; }
+// molnpassagen (007 v2:s putsade kritmoln, Sanna 2026-11-09): moln i olika storlek och två toner med mjuk skugga glider in från sidorna, guppar lite på vägen,
+// täcker bilden helt en kort stund och delar sig från mitten som en ridå. k 0 = öppet, 1 = helt täckt; ut = öppnar. Samma bild vid k = 1 i båda scenerna.
+const MOLNBILD = '/avsnitt/007-bruna-ladbilen/film/moln/moln.png', MOLNKLAR = Object.assign(new Image(), { src: MOLNBILD });
+const MOLN = [[-1, 150, 120, 1.15], [1, 560, 80, 0.95], [-1, 380, 320, 1.2], [1, 980, 290, 1.1], [-1, 240, 540, 1.05], [1, 780, 560, 1.25], [-1, 620, 740, 1.1], [1, 1180, 720, 1.2], [1, 1250, 110, 1.05], [-1, 60, 700, 1], [1, 1300, 450, 1.15], [-1, 700, 420, 0.95], [-1, 980, 40, 0.9], [1, 420, 660, 0.9]];
+function moln(k, ut) { if (k < 0.005) return ''; k = kl(k / 0.9);
+  return `<g transform="scale(${1920 / 1376})"><rect x="-30" y="-30" width="1440" height="830" fill="#EDF4FE" opacity="${f1(sm((k - 0.8) / 0.2))}"/>` + MOLN.map(([fran, x, y, sk], i) => { const q = sm(k * 1.3 - i * 0.022), sida = ut ? (x < 688 ? -1 : 1) : fran, w = 450 * sk;
+    return `<image href="${MOLNBILD}" x="${f1(lerp(sida < 0 ? -2 * w - 100 : 1476, x - w, q) + Math.sin(i * 2.3) * 10)}" y="${f1(y - 163 * sk - (i % 2 ? 14 : -14) * Math.sin(Math.PI * q))}" width="${900 * sk}" height="${326 * sk}" filter="url(#moln${i % 3 ? 'F' : 'B'})"/>`; }).join('') + '</g>'; }
 function kamera(z, cx, cy) { $('kamera').setAttribute('transform', `translate(${f1(960 - cx * z)} ${f1(540 - cy * z)}) scale(${z.toFixed(4)})`);
+  $('fjarran')?.setAttribute('transform', `translate(${f1(cx * (1 - DJUP))} 0)`);   // himlen och kullarna glider långsammare än spåret
   $('flytt').setAttribute('scale', (2.5 / z).toFixed(3)); }
+const DJUP = 0.45;
 const boil = s => $('brus').setAttribute('seed', Math.floor(s * 6) % 50 + 1);
 const DEFS = `<filter id="boil" filterUnits="userSpaceOnUse" x="-4000" y="-400" width="11000" height="2000"><feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/><feDisplacementMap id="flytt" in="SourceGraphic" scale="2.5"/></filter>
 <filter id="vax" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter>
-<clipPath id="karet"><rect x="-400" y="-900" width="1900" height="1625"/></clipPath>`;
+<clipPath id="karet"><rect x="-400" y="-900" width="1900" height="1625"/></clipPath>
+<filter id="molnF" x="-10%" y="-25%" width="120%" height="160%"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/><feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#1f56a8" flood-opacity="0.24"/></filter>
+<filter id="molnB" x="-10%" y="-25%" width="120%" height="160%"><feColorMatrix type="matrix" values="0 0 0 0 0.84  0 0 0 0 0.91  0 0 0 0 0.99  0 0 0 1 0"/><feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#1f56a8" flood-opacity="0.16"/></filter>`;
 document.querySelector('defs').innerHTML = DEFS;
-const bilderKlara = () => Promise.all([...document.querySelectorAll('image')].map(async e => { for (let i = 0; i < 5; i++) { try { await e.decode(); return; } catch { const h = e.getAttribute('href'); e.setAttribute('href', ''); await new Promise(r => setTimeout(r, 300)); e.setAttribute('href', h); } } throw new Error('bilden laddades inte: ' + e.getAttribute('href')); }));
+const bilderKlara = () => Promise.all([MOLNKLAR.decode(), ...[...document.querySelectorAll('image')].map(async e => { for (let i = 0; i < 5; i++) { try { await e.decode(); return; } catch { const h = e.getAttribute('href'); e.setAttribute('href', ''); await new Promise(r => setTimeout(r, 300)); e.setAttribute('href', h); } } throw new Error('bilden laddades inte: ' + e.getAttribute('href')); })]);
 // kritsvep.js (006) behöver de här
 window.kit = { el: (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p?.appendChild(e); return e; }, lerp, clamp: kl,
   inUt: k => (k = kl(k), k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2), del: (a, b, t) => kl((t - a) / (b - a)), lager: { overst: $('svep') } };

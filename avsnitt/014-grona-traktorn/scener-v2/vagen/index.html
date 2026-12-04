@@ -52,15 +52,19 @@ const HEL = (z = 1) => K.kamera(z, 900, 540);
 const L = () => K.FIG.lova.L;
 const ans = (a, b = a, k = 1) => K.skarp(L(), a, b, k);   // QA 26/11: inga halvblandade ögon
 const pose = (...namn) => Object.assign({}, ...namn.map(n => { const { namn: _, ...p } = L().POSER[n]; return p; }));
-// skumpet: ett litet gupp per slag när den kör (sångtid = TID − 9), lugnt
-const gupp = (t, h = 5) => h * Math.pow(Math.abs(Math.sin(Math.PI * (t - 9.0) / K.BEAT)), 6) * kl(fart(t) / 150);
+// skumpet: traktorn lättar lite mellan slagen och landar på slaget (de uppmätta slagen, K.ner), lugnt; står den still guppar den inte
+const gupp = (t, h = 5) => h * (1 - K.ner(t)) ** 2 * kl(fart(t) / 150);
 function kor({ x = TX, lut = 0, k = 1, flagg = 0, synlig = true } = {}) {
   const t = K.TID, o = vag(t);
-  K.vagen(o);
-  K.traktor({ x, fot: FOT - gupp(t), rull: o, lut: lut - 0.6 * gupp(t), k, flagg: flagg + 6 * kl((fart(t) - 150) / 260), synlig });
+  K.vagen(o); vagkant(o);
+  K.traktor({ x, fot: FOT - gupp(t), rull: o, lut: lut - 0.6 * gupp(t), k, flagg: flagg + 6 * kl((fart(t) - 150) / 260), synlig, mark: FOT });
 }
-function lova(f, p = {}, upp = 0) { const st = kl(upp / STA_H) * (upp > 60);   // reser hon sig: benen rätas ut mot sätet
-  K.lovaKor(typeof f === 'string' ? ans(f) : f, st ? { ...L().blandaPose('sitter', 'neutral', st), ...p } : p, { upp: upp + 0.6 * gupp(K.TID) }); }
+// Lovas takt-liv (QA 4/12: hon satt stel i sätet): gungar mjukt med traktorn i takt när den kör, nästan stilla (andas) när den
+// står; lägre i 08a–c, där hon spelar mot tittaren i egen takt
+const LIV = [[30, 0.6], [79.3, 0.2], [93.0, 0.6]];
+function lova(f, p = {}, upp = 0) { const st = kl(upp / STA_H) * (upp > 60), t = K.TID;   // reser hon sig: benen rätas ut mot sätet
+  K.lovaKor(typeof f === 'string' ? ans(f) : f, st ? { ...L().blandaPose('sitter', 'neutral', st), ...p } : p,
+    { upp: upp + 0.6 * gupp(t), liv: K.livAt(LIV, t) * (0.2 + 0.8 * kl(fart(t) / 150)) }); }
 const STA_H = 22;   // feedback 26/11 (1:28 "head cut by roof, can't stand in tractor"): hon sitter kvar och sträcker bara lite på sig
 // står upp i sätet från "Jackan är grön" till sista "zipp" (traktorns px), så att jackan syns ovanför huven
 const STA = () => STA_H * del(87.9, 88.6, K.TID) * (1 - del(ZIPP[2] + 0.5, ZIPP[2] + 0.9, K.TID));
@@ -115,21 +119,31 @@ function arta(x, y, r, { lager = 'pynt', mun = 0, blink = 0, kawaii = 0 } = {}) 
 }
 document.querySelector('defs').insertAdjacentHTML('beforeend', `<radialGradient id="artskuggaG" cx="0.35" cy="0.3" r="0.8"><stop offset="0.5" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
   <mask id="artskugga" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#artskuggaG)"/></mask>`);
-// en grodd: stjälk och två blad, växer ur jorden. k 0–1 = poppar upp (litet överslag), sedan fortsätter den växa (k 1–9: 30 % högre,
-// ett andra bladpar vecklas ut), h = höjd. Feedback 26/11 (014 0:49 "clearer sprouts and more growing").
-function grodd(x, fot, h, k, lager = 'bakom') {
-  if (k <= 0.01) return;
-  const pop = k < 1 ? mjuk(k) * (1 + 0.18 * Math.sin(Math.PI * k)) : 1 + 0.3 * mjuk((k - 1) / 8), s = h / 100 * (0.15 + 0.85 * pop);
-  const vik = 5 * Math.sin(K.TID * 2.2 + x * 0.01), b2 = mjuk((k - 1.5) / 3);
-  lagg(lager, `<g transform="translate(${f1(x)} ${f1(fot)}) scale(${s.toFixed(3)}) rotate(${f1(vik)})"><g stroke="#fff" stroke-width="10" stroke-linejoin="round" paint-order="stroke">
-    <path d="M0 4 Q-5 -50 0 -82" fill="none" stroke="#3F8F2A" stroke-width="10" stroke-linecap="round"/>
-    ${b2 > 0.02 ? `<g transform="translate(0 -40) scale(${f1(b2)})"><path d="M0 0 Q-34 -14 -38 10 Q-16 16 0 0Z" fill="#6FBF47"/><path d="M0 -4 Q32 -22 40 4 Q18 12 0 -4Z" fill="#80C446"/></g>` : ''}
-    <path d="M0 -74 Q-56 -104 -62 -60 Q-26 -48 0 -74Z" fill="#6FBF47"/><path d="M0 -80 Q54 -118 66 -74 Q30 -58 0 -80Z" fill="#80C446"/></g>
-    <path d="M-6 -72 Q-34 -78 -46 -64 M6 -80 Q34 -92 50 -78" stroke="#4E9A2E" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.6"/></g>`);
+// Vägkanten grönskar i refrängerna (QA 4/12 "more growing greens"): ärtplantor längs vägens bakre kant, fasta i världen. De
+// skjuter upp i en våg när traktorn susar in efter åkern och sedan en och en strax innan traktorn når dem, och glider ut åt vänster
+// med vägen. D = plantans läge längs vägen (px), skärmens x = D − vag(t).
+function vagkant(o) {
+  for (const R of [R1, R2]) { if (K.TID < R.ut) continue;
+    const o0 = vag(R.ut), i0 = Math.ceil((o0 - 120) / 215), i1 = Math.floor((vag(R.slut) + 1000) / 215);
+    for (let i = i0; i <= i1; i++) { const sx = i * 215 + 40 * Math.sin(i * 2.3) - o; if (sx < -140 || sx > 2060) continue;
+      const k = Math.min(2, (1560 - sx) / 240, (K.TID - R.ut - 0.15 - 0.4 * kl((i * 215 - o0) / 1920)) / 0.45);
+      K.artplanta(sx, 880, 135 + 45 * Math.abs(Math.sin(i * 1.7)), k, { skidor: 1 + i % 2 }); } }
+}
+// Hålet i papperet ut ur ritscenen (format/ritintro.md, som 071 papper.js; i stället för det gröna kritsvepet): ritscenen slutar
+// med traktorn på papperet precis där vägens traktor står (skärmen, skala 1). Papperet får ett hål med riven kant som växer ut
+// från traktorn medan papperet zoomas förbi kameran, och genom hålet syns vägen med Lova i traktorn.
+const HAL_T = 0.9, HAL = [880, 640];
+function papperHal(k) {
+  if (k >= 1) return;
+  const e = mjuk(k), z = 1 + 2.2 * k * k;
+  lagg('ram', `<defs><filter id="halkant" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="5000"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="70" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <mask id="halm" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="5000"><rect x="-2000" y="-2000" width="6000" height="5000" fill="#fff"/><circle cx="${HAL[0]}" cy="${HAL[1]}" r="${f1(1350 * e)}" fill="#000" filter="url(#halkant)"/></mask></defs>
+    <g mask="url(#halm)"><g transform="translate(${HAL[0]} ${HAL[1]}) scale(${z.toFixed(4)}) translate(${-HAL[0]} ${-HAL[1]})"><rect x="-500" y="-500" width="3000" height="2100" fill="#FDFBF4"/>
+      <g filter="url(#boil)">${K.traktorKopia({ x: TX, fot: FOT, rull: 70 / 0.82 })}</g></g></g>`);
 }
 // åkern: vägens himmel och vägg ligger kvar, marken blir brun jord med fåror; gron 0–1 = åkern grönskar
 function aker(o, gron = 0) {
-  K.platta(K.VAG);
+  K.platta(K.VAG); K.moln(o);
   const f = Array.from({ length: 5 }, (_, i) => { const y = 900 + i * 38; return `<path d="M-20 ${y} Q960 ${y - 10} 1940 ${y}" stroke="#5C3C26" stroke-width="${7 + i * 2}" fill="none" stroke-linecap="round" opacity="0.55"/>`; }).join('');
   lagg('bakom', `<rect x="-20" y="868" width="1960" height="240" fill="#8A5A3B"/><rect x="-20" y="868" width="1960" height="240" fill="#6FBF47" opacity="${f1(0.55 * gron)}"/>
     <path d="M-20 870 Q960 856 1940 870" stroke="#fff" stroke-width="10" fill="none"/>${f}
@@ -137,15 +151,20 @@ function aker(o, gron = 0) {
 }
 
 // --- Refrängen: Ärtresan (05a–g och 09a–g likadana, R = tiderna) --------------------------------------------------------------
-const GRODD_X = [1420, 1640, 1840, 1740], GRODD_STOR = [-40, 200, 450, 700, 960, 1220, 1480, 1720, 1960], GRODD_BAK = [80, 360, 1300, 1560, 1820];   // främre raden syns hela tiden (framför traktorn)
+// Åkern (QA 4/12 "more growing greens"): för varje "Grönt!" skjuter en stor ärtplanta upp i förgrunden och tre i raden bakom,
+// blad för blad; på "Grönt betyder" en rad till, och på "kör" går en våg av plantor över hela åkern och skidorna sväller.
+const FALT_FRAM = [1500, 700, 1830, 1200], FALT_H = [215, 250, 190];
+const FALT_MITT = [-60, 230, 1360, 1590, 1810, 2030], FALT_VAG = [-40, 200, 450, 700, 960, 1220, 1480, 1720, 1960];
 function refrang(R) {
   const t = K.TID, o = vag(t);
-  if (t < R.ut) {   // a–c: åkern, en grodd per "Grönt!", trafikljuset blir grönt på "kör", traktorn rusar ut åt höger
+  if (t < R.ut) {   // a–c: åkern, plantor per "Grönt!", trafikljuset blir grönt på "kör", traktorn rusar ut åt höger
     const ruta = mjuk((t - R.kor) / 0.8), x = TX + 1500 * ruta * ruta;
     aker(o, del(R.kor, R.kor + 0.7, t));
-    R.gront.forEach((a, i) => grodd(varld(GRODD_X[i], a), 1066, 170, (t - a) / 0.4, 'framfor'));   // en stor grodd per "Grönt!", växer vidare
-    GRODD_BAK.forEach((gx, i) => grodd(varld(gx, R.gbk), 884, 120, (t - R.gbk - 0.3 - i * 0.07) / 0.45));   // bakre raden på "Grönt betyder …"
-    GRODD_STOR.forEach((gx, i) => grodd(varld(gx, R.kor), 880, 165, (t - R.kor - i * 0.06) / 0.4));   // "kör": en våg över hela åkern (bakom traktorn, som far iväg)
+    FALT_VAG.forEach((gx, i) => K.artplanta(varld(gx, R.kor), 880, 235, (t - R.kor - i * 0.05) / 0.4));   // "kör": vågen över hela åkern (bakom traktorn, som far iväg)
+    R.gront.forEach((a, i) => { const fx = FALT_FRAM[i];
+      FALT_H.forEach((h, j) => K.artplanta(varld(fx + [-190, 70, 290][j], a), 886 + 5 * j, h, (t - a - 0.1 - j * 0.09) / 0.5));
+      K.artplanta(varld(fx, a), 1066, 195, (t - a) / 0.45, { lager: 'framfor' }); });
+    FALT_MITT.forEach((gx, i) => K.artplanta(varld(gx, R.gbk), 932, 165, (t - R.gbk - 0.25 - i * 0.07) / 0.45, { skidor: 1 }));   // "Grönt betyder …"
     const lx = varld(1650, R.gbk), up = mjuk((t - R.gbk) / 0.4);
     if (t > R.gbk) trafikljus(lx, 880 + 60 * (1 - up), 470 * up, t >= R.kor ? 'gron' : 'rod', 1, t >= R.kor ? (t - R.kor) / 0.8 : -1);
     K.traktor({ x, fot: FOT - gupp(t, 9), rull: o + 600 * ruta, lut: -3 * ruta, flagg: 14 * ruta });
@@ -162,8 +181,8 @@ function refrang(R) {
   R.artor.forEach((a, i) => {
     if (t < a || (i === 2 && t >= R.tak)) return;   // den tredje hoppar upp på taket på "Grön som en liten ärta"
     const u = (t - a) / 0.7, mal = x + ARTPLATS[i], start = -120;
-    const ax = u < 1 ? lerp(start, mal, mjuk(u)) : mal, hopp = Math.abs(Math.sin(Math.PI * (t - a) / (K.BEAT * 1.0)));
-    const y = FOT - 48 - (u < 1 ? 150 * Math.sin(Math.PI * kl(u)) : 40 * Math.pow(hopp, 2));
+    const ax = u < 1 ? lerp(start, mal, mjuk(u)) : mal, hopp = 1 - K.ner(t);   // i luften mellan slagen, landar på slaget
+    const y = FOT - 48 - (u < 1 ? 150 * Math.sin(Math.PI * kl(u)) : 40 * hopp * del(a + 0.7, a + 1.0, t));
     arta(ax, y, 46, { mun: hopp > 0.7 ? 1 : 0, blink: bump(a + 2 + i, a + 2.15 + i, t) });
   });
   // ärtan på taket: hoppar upp från vägen på "Grön som en liten ärta!", blinkar, sitter kvar och gungar
@@ -171,7 +190,7 @@ function refrang(R) {
   if (t >= R.tak) {
     const u = kl((t - R.tak) / 0.9), fr = [x - 780, FOT - 48], y = lerp(fr[1], tak[1], mjuk(u)) - 260 * Math.sin(Math.PI * u);
     const blink = bump(R.tak + 1.6, R.tak + 1.85, t);
-    arta(lerp(fr[0], tak[0], mjuk(u)), y - 8 * Math.pow(Math.abs(Math.sin(Math.PI * (t - 9) / K.BEAT)), 2) * (u >= 1), 38,
+    arta(lerp(fr[0], tak[0], mjuk(u)), y - 8 * (1 - K.ner(t)) * (u >= 1), 38,
       { lager: 'framfor', mun: u >= 1 ? 1 : 0, blink, kawaii: R.kawaii && t > R.tak + 0.9 && t < R.putt[0] ? 1 : 0 });
     if (u >= 1 && t < R.tak + 2.2) glitter(tak[0], tak[1], 60, R.tak + 0.9, 1.2);
   }
@@ -206,8 +225,8 @@ function artorUt() {
 
 // --- Bilderna -------------------------------------------------------------------------------------------------------------
 const ANIM = {
-  // 03: in på vägen under det gröna svepet; vägen börjar glida, Lova jätteglad → glad
-  '03': (u, s) => { kor(); zipp(); lova(ans('jatteglad', 'glad', del(31.5, 32.5, K.TID))); HEL(); },
+  // 03: in på vägen genom hålet i papperet; vägen börjar glida, Lova jätteglad → glad
+  '03': (u, s) => { kor(); zipp(); lova(ans('jatteglad', 'glad', del(31.5, 32.5, K.TID))); HEL(); papperHal(s / HAL_T); },
   // 03a: närbild, en vinkning (armen bakom kroppen, snett ut), tittar framåt igen och blinkar
   '03a': (u, s) => { kor(); zipp(); const v = bump(0.2, 2.4, s), vink = 15 * Math.sin(2 * Math.PI * (s - 0.2) / 0.7) * v;
     lova(s > 2.6 ? ans('glad', 'blinkar', bump(2.6, 3.2, s)) : 'glad', { armar: [6, 6 + 80 * mjuk(v * 2) + vink], rikt: -0.3 * (1 - v) }); NARA(); },
@@ -230,18 +249,21 @@ const ANIM = {
     else lova(ans('forvanad', 'jatteglad', del(44.8, 45.1, t)), { armar: [6, 6 + 26 * del(44.8, 45.2, t)], boj: 2.5, luta: 1 });
     NARA(); },
   '05a–g': () => { zipp(); refrang(R1); },
-  // 06: Gurra hoppar över vägen framför traktorn (från förgrunden in mot andra sidan), tre hopp; Lova studsar per hopp
+  // 06 (QA 4/12: grodan åkte upp som en hiss ur underkanten och stod med fötterna utanför bild): Gurra hoppar in från högerkanten
+  // i förgrunden (fötterna i bild), kväker, och hoppar sedan över vägen framför traktorn i tre hopp på "hopp". Varje hopp har en
+  // sats (hon sjunker ihop), sträcker sig i luften och landar mjukt (sjunker ihop och fjädrar tillbaka). Skuggan stannar på marken.
   '06': (u, s) => { const t = K.TID; kor(); zipp(); puffar([]); artorUt();
-    const B = [[1600, 1120, 0.7], [1625, 1010, 0.64], [1655, 940, 0.58], [1690, 868, 0.53]];   // större groda: 80 px längre från traktorns front, så att armen aldrig når in i framhjulet   // förgrunden → vägen → andra sidan; feedback 26/11 (1:06 "bigger frog")
-    const fas = HOPP.findLastIndex(a => t >= a), titt = del(64.8, 65.6, t);
+    const B = [[2130, 1062, 0.7], [1640, 1062, 0.7], [1655, 1004, 0.64], [1675, 938, 0.58], [1700, 868, 0.53]];   // 80 px från traktorns front, så att armen aldrig når in i framhjulet
+    const AV = [64.75, ...HOPP], D = [0.6, 0.55, 0.55, 0.55], H = [190, 220, 220, 220], fas = AV.findLastIndex(a => t >= a), titt = del(64.8, 65.6, t);
     let [gx, gy, gs] = B[0], hojd = 0;
-    if (fas < 0) { gy = lerp(1650, 1120, titt); }
-    else { const a = HOPP[fas], u2 = kl((t - a) / 0.55), A = B[fas], C = B[fas + 1];
-      gx = lerp(A[0], C[0], mjuk(u2)); gy = lerp(A[1], C[1], mjuk(u2)); gs = lerp(A[2], C[2], u2); hojd = 220 * Math.sin(Math.PI * u2); }
-    if (t > HOPP[2] + 0.55) { gx = varld(B[3][0], 70.0); }
-    const iLuft = hojd > 20, gf = iLuft ? K.F('gurra', 'jatteglad') : fas >= 2 ? K.F('gurra', 'fnissig') : K.F('gurra', 'glad');
-    const sista = fas >= 2 && t > HOPP[2] + 0.55;
-    K.figur('gurra', [gx, gy - hojd], gf, K.P('gurra', iLuft ? { strack: 0.08 } : {}), { s: gs, lager: sista ? 'bakom' : 'framfor' });
+    if (fas >= 0) { const u2 = kl((t - AV[fas]) / D[fas]), A = B[fas], C = B[fas + 1];
+      gx = lerp(A[0], C[0], u2); gy = lerp(A[1], C[1], u2); gs = lerp(A[2], C[2], u2); hojd = H[fas] * Math.sin(Math.PI * u2); }
+    if (t > HOPP[2] + 0.55) gx = varld(B[4][0], 70.0);
+    const sats = AV.reduce((m, a) => Math.max(m, bump(a - 0.24, a + 0.03, t)), 0), land = AV.reduce((m, a, i) => Math.max(m, bump(a + D[i] - 0.02, a + D[i] + 0.3, t)), 0);
+    const tryck = 0.08 * sats + 0.1 * land, iLuft = hojd > 20, kvak = bump(65.3, 65.75, t), sista = t > HOPP[2] + 0.55;
+    const gf = iLuft || kvak > 0.3 ? K.F('gurra', 'jatteglad') : sista ? K.F('gurra', 'fnissig') : K.F('gurra', 'glad');
+    if (fas >= 0) K.figur('gurra', [gx, gy], gf, K.P('gurra', { lyft: -hojd / gs, strack: (iLuft ? 0.07 * Math.sin(Math.PI * kl((t - AV[fas]) / D[fas])) : 0) - tryck, bred: 0.7 * tryck,
+      armar: [6 + 34 * (hojd / 220), 6 + 34 * (hojd / 220)] }), { s: gs, lager: sista ? 'bakom' : 'framfor' });
     const studs = HOPP.reduce((m, a) => Math.max(m, bump(a, a + 0.45, t)), 0);
     const f = t < 65.0 ? ans('glad', 'nyfiken', del(62.5, 62.9, t)) : t < HOPP[0] ? ans('nyfiken', 'forvanad', del(65.4, 65.8, t)) : ans('forvanad', 'skrattar', 1.4 * studs);
     lova(f, { rikt: 0.5 * titt, armar: [6, 6] }, 10 * studs);
@@ -249,7 +271,7 @@ const ANIM = {
   // 07a: trafikljuset glider in och lyser rött, traktorn stannar mjukt
   '07a': () => { const t = K.TID; kor(); zipp();
     { const u = (t - 70.4) / 1.1;   // QA 26/11: grodan hoppar vidare ut åt höger i två skutt i stället för att försvinna
-      if (u < 1) { const h = Math.abs(Math.sin(Math.PI * 2 * u)), gx = varld(1690, 70.0) + 860 * u;
+      if (u < 1) { const h = Math.abs(Math.sin(Math.PI * 2 * u)), gx = varld(1700, 70.0) + 860 * u;
         K.figur('gurra', [gx, 868 - 190 * h], K.F('gurra', 'jatteglad'), K.P('gurra', h > 0.2 ? { strack: 0.08 } : {}), { s: 0.53, lager: 'bakom' }); } }
     // feedback 27/11 (1:09 "smoother transition of the traffic light"): växer mjukt upp ur marken (litet överslag) i stället för att
     // stå där vid klippet, sedan tänds den röda lampan

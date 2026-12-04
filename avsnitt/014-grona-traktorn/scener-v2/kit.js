@@ -11,7 +11,27 @@ export const mjuk = k => (k = kl(k), k * k * (3 - 2 * k)), del = (a, b, t) => mj
 export const bump = (a, b, t) => (t <= a || t >= b) ? 0 : Math.sin(Math.PI * (t - a) / (b - a));
 export const f1 = v => v.toFixed(1);
 export const lagg = (id, h) => $(id).insertAdjacentHTML('beforeend', h);
-export const studs = s => Math.abs(Math.sin(Math.PI * s / BEAT));   // ett skutt per slag (s = sångtid)
+// --- Takten: de uppmätta slagen ur sången (v1:s lager/matt.json SLAG, sångtid; 283 slag, ca 0,72 s isär). BEAT (85 bpm) är bara
+// nominell och glider ca 1,8 s på 90 s, så allt som ska gå i takt räknar med slagnr(t): t = avsnittstid, heltal = på slaget.
+// Receptet för flytande rörelse (lk-figur 3c, 006 v2, Sanna 28/11): tyngden landar på slaget (ner = 1), kroppen gungar åt sidan
+// över två slag (sida), huvudet följer 0,22 slag efter och svansen/fria armar 0,4 slag efter.
+let SL = [SANG0];
+export const slagnr = t => { const n = SL.length, i = SL.findLastIndex(s => s <= t);
+  return i < 0 ? (t - SL[0]) / 0.72 : i >= n - 1 ? n - 1 + (t - SL[n - 1]) / 0.72 : i + (t - SL[i]) / (SL[i + 1] - SL[i]); };
+export const sida = (t, efter = 0) => Math.sin(Math.PI / 2 * Math.cos(Math.PI * (slagnr(t) - efter)));   // −1 … 1, vänder på slaget
+export const ner = t => (1 + Math.cos(2 * Math.PI * slagnr(t))) / 2;                                          // 1 på slaget, 0 mitt emellan
+export function taktLiv(p, t, k = 1) {   // lägger takt-livet på en pose; k = styrka (0 = bara andning). Fria armar svajar högst 7°.
+  const s = sida(t), e = sida(t, 0.22), ee = sida(t, 0.4), n = ner(t), an = Math.sin(2 * Math.PI * t / 3.6), ar = p.armar || [0, 0], fr = p.fram || [0, 0];
+  const ledig = i => (1 - kl(p.vink || 0)) * (1 - kl(fr[i])) * (1 - mjuk((Math.abs(ar[i]) - 8) / 10));
+  return { ...p, x: (p.x || 0) + 14 * k * s, luta: (p.luta || 0) + 3.2 * k * s, strack: (p.strack || 0) + k * (0.012 - 0.034 * n) + 0.008 * an, bred: (p.bred || 0) + 0.016 * k * n + 0.004 * an,
+    rikt: (p.rikt || 0) + 0.1 * k * e, upp: (p.upp || 0) + 0.12 * k * (0.5 - n), svans: (p.svans || 0) + 7 * k * ee,
+    armar: ar.map((a, i) => a + 7 * k * ee * (i ? -1 : 1) * ledig(i)) };
+}
+// styrkan över tid ur en tabell [[tid, k], …] (mjuka byten, 0,8 s)
+export const livAt = (T, t) => { let k = T[0][1]; for (const [a, v] of T) k = lerp(k, v, del(a - 0.3, a + 0.5, t)); return k; };
+// ögonen blandas aldrig halvvägs till glada bågar: under 0,5 kniper de bara ihop lite, från 0,5 är bågen hel (006 v2 rentOga, per öga så att blinkningen med ett öga finns kvar)
+const rentOga = f => { const g = f.glad; if (!g || !f.ogonS) return f; const m = Math.max(...g);
+  return m < 0.5 ? { ...f, glad: [0, 0], ogonS: [f.ogonS[0], f.ogonS[1] * (1 - m)] } : { ...f, glad: g.map(v => +(v >= 0.5)) }; };
 
 document.body.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 1920 1080">
   <defs>
@@ -20,6 +40,7 @@ document.body.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 1920 1080">
       <feDisplacementMap in="SourceGraphic" scale="2.5"/>
     </filter>
     <filter id="mjuk" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="skugga" x="-0.3" y="-1.5" width="1.6" height="4"><feGaussianBlur stdDeviation="9"/></filter>
     <filter id="delsiluett" x="0" y="0" width="1" height="1"><feMorphology in="SourceAlpha" operator="erode" radius="8"/>
       <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter>
     <filter id="tygkrita" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.16" numOctaves="2" seed="3" result="n"/>
@@ -67,19 +88,27 @@ function hjulDetalj(cx, cy, R, r) {
   return `<g>${klack}<circle cx="${cx}" cy="${cy}" r="${f1(r * 0.86)}" fill="none" stroke="#A9A9A5" stroke-width="${f1(r * 0.07)}"/>${bult}
     <circle cx="${cx}" cy="${cy}" r="${f1(r * 0.24)}" fill="#9C9C98"/><circle cx="${f1(cx - r * 0.06)}" cy="${f1(cy - r * 0.07)}" r="${f1(r * 0.08)}" fill="#fff" opacity="0.5"/></g>`;
 }
-$('fordon').innerHTML = `<g id="traktor">
-  <g id="flagga"><image href="${HAR}lager/flagga-gron.png" width="543" height="811"/></g>
-  <image href="${TR}traktor-bak.png" width="1024" height="1024"/>
-  <g id="forare"></g>
+// delarna i traktorns pixlar. Med id: den levande traktorn (föraren och flaggan fylls i). Utan: en stilla kopia utan förare och
+// flagga, hjulen vridna v grader (traktorn på papperet i hålet ut ur ritscenen).
+const traktorDelar = (id, v = 0) => { const hj = (n, [cx, cy]) => id ? `id="hjul-${n}"` : `transform="rotate(${f1(v / (n === 'bak' ? TRAKTOR.hjulBak[2] : TRAKTOR.hjulFram[2]))} ${cx} ${cy})"`;
+  return `${id ? `<g id="flagga"><image href="${HAR}lager/flagga-gron.png" width="543" height="811"/></g>` : ''}
+  <image href="${TR}traktor-bak.png" width="1024" height="1024"/>${id ? '<g id="forare"></g>' : ''}
   <image href="${TR}traktor-fram.png" width="1024" height="1024"/>
-  <g stroke-linecap="round"><path d="M175 690 L96 770" stroke="#fff" stroke-width="42"/><path d="M175 690 L96 770" stroke="#3E9A43" stroke-width="30"/></g>   <!-- dragkroken bakom bakhjulet -->
-  <g id="hjul-bak"><image href="${TR}hjul-bak.png" width="1024" height="1024"/>${hjulDetalj(...TRAKTOR_HJUL.bak)}</g>
-  <g id="hjul-fram"><image href="${TR}hjul-fram.png" width="1024" height="1024"/>${hjulDetalj(...TRAKTOR_HJUL.fram)}</g>
-</g>`;
+  <g stroke-linecap="round"><path d="M175 690 L96 770" stroke="#fff" stroke-width="42"/><path d="M175 690 L96 770" stroke="#3E9A43" stroke-width="30"/></g>
+  <g ${hj('bak', TRAKTOR_HJUL.bak)}><image href="${TR}hjul-bak.png" width="1024" height="1024"/>${hjulDetalj(...TRAKTOR_HJUL.bak)}</g>
+  <g ${hj('fram', TRAKTOR_HJUL.fram)}><image href="${TR}hjul-fram.png" width="1024" height="1024"/>${hjulDetalj(...TRAKTOR_HJUL.fram)}</g>`; };
+$('fordon').innerHTML = `<g id="traktor">${traktorDelar(true)}</g>`;
+// stilla kopia (utan Lova och flagga) med mitten i x och hjulen på fot, rullad rull px: papperets traktor i hålet (vagen/)
+export const traktorKopia = ({ x, fot, k = 1, rull = 0 }) => `<g transform="translate(${f1(x - TRAKTOR.mitt * TS * k)} ${f1(fot - TRAKTOR.botten * TS * k)}) scale(${(TS * k).toFixed(4)})">${traktorDelar(false, rull / (TS * k) * 180 / Math.PI)}</g>`;
+// mjuk markskugga (premium-finputs): en suddig ellips på marken, lite åt höger; mindre och ljusare när saken lyfter (lyft px)
+export const markskugga = (x, mark, rx, { lyft = 0, lager = 'bakom' } = {}) => { const k = 1 / (1 + lyft / 160);
+  lagg(lager, `<ellipse cx="${f1(x + 0.05 * rx)}" cy="${f1(mark - 4)}" rx="${f1(rx * k)}" ry="${f1(Math.max(8, rx * 0.075) * k)}" fill="#3a2a22" opacity="${(0.2 * k).toFixed(3)}" filter="url(#skugga)"/>`); };
 // x = traktorns mitt i scenen, fot = hjulens underkant; rull = hur långt den rullat (px i scenen), lut i grader, synlig
-export function traktor({ x = 700, fot = 1000, rull = 0, lut = 0, k = 1, synlig = true, flagg = 0 } = {}) {   // flagg: extra lutning bakåt (grader) när den far iväg
+export function traktor({ x = 700, fot = 1000, rull = 0, lut = 0, k = 1, synlig = true, flagg = 0, mark = null } = {}) {   // flagg: extra lutning bakåt (grader) när den far iväg; mark = markens y (skuggan ligger där), null = ingen skugga
   const s = TS * k, g = $('traktor');
   g.setAttribute('display', synlig ? 'inline' : 'none'); if (!synlig) return;
+  $('flagga').setAttribute('display', 'inline');
+  if (mark !== null) markskugga(x, mark, 400 * s, { lyft: mark - fot });
   const fl = 4 * Math.sin(TID * 5.1) + 2 * Math.sin(TID * 8.3 + 1);   // fladdret: lugnt, samma t ger samma bild
   $('flagga').setAttribute('transform', `translate(${FLAGGA.fot[0]} ${FLAGGA.fot[1]}) rotate(${f1(-flagg - 3)}) skewY(${f1(fl * 0.5)}) scale(${FLAGGA.s}, ${(FLAGGA.s * (1 + fl * 0.01)).toFixed(4)}) translate(-485 -790)`);
   g.setAttribute('transform', `translate(${f1(x - TRAKTOR.mitt * s)} ${f1(fot - TRAKTOR.botten * s)}) scale(${s.toFixed(4)}) rotate(${f1(lut)} ${TRAKTOR.mitt} ${TRAKTOR.botten})`);
@@ -153,19 +182,20 @@ export const skarp = (L, a, b, k) => { k = kl(k); const f = L.blanda(a, b, k), o
 export const F = (n, f, o = {}) => typeof f === 'string' ? { ...FIG[n].L.blanda('neutral', f, 1), ...o } : { ...f, ...o };
 export const P = (n, o = {}) => typeof o === 'string' ? FIG[n].L.blandaPose('neutral', o, 1) : { ...FIG[n].L.POSE0, ...o };
 // ritar figuren n med fötterna i (x, fot) i lagret (standard #figurer), skala s (scenens px per riggpx)
-export function figur(n, [x, fot], f, p, { s = 0.57, lager = 'figurer', t = TID } = {}) {
+// liv: takt-livets styrka (taktLiv), null = orörd pose (ingen andning heller)
+export function figur(n, [x, fot], f, p, { s = 0.57, lager = 'figurer', t = TID, liv = null } = {}) {
   const { L, G, blinka } = FIG[n];
   $(lager).appendChild(G);
   G.setAttribute('transform', `translate(${f1(x)} ${f1(fot)}) scale(${s.toFixed(4)}) translate(-512 ${-L.FOTTER})`);
-  L.rita(G, blinka(f, t), p);
+  L.rita(G, blinka(rentOga(f), t), liv === null ? p : taktLiv(p, t, liv));
   if (n === 'lova') armar(G);
 }
 // Lova i traktorn: sitter i karet, armarna fria mellan stolparna
-export function lovaKor(f, p = {}, { upp = 0 } = {}) {   // upp: hon reser sig i sätet (px i traktorns pixlar), så att armarna syns när hon vinkar/hejar
-  const { L, G, blinka } = FIG.lova;
+export function lovaKor(f, p = {}, { upp = 0, liv = null } = {}) {   // upp: hon reser sig i sätet (px i traktorns pixlar), så att armarna syns när hon vinkar/hejar
+  const { L, G, blinka } = FIG.lova, pp = { ...L.blandaPose('neutral', 'sitter', 1), ...p };
   $('forare').appendChild(G);
   G.setAttribute('transform', `translate(${SITS[0]} ${SITS[1] - upp}) scale(${LT}) translate(-512 ${-L.FOTTER})`);
-  L.rita(G, blinka(f, TID), { ...L.blandaPose('neutral', 'sitter', 1), ...p });
+  L.rita(G, blinka(rentOga(f), TID), liv === null ? pp : taktLiv(pp, TID, liv));
   armar(G);
   G.querySelectorAll('.tail, .skugga').forEach(e => e.setAttribute('display', 'none'));   // svansen och skuggan syns inte i karet
 }
@@ -174,14 +204,46 @@ export function lovaKor(f, p = {}, { upp = 0 } = {}) {   // upp: hon reser sig i
 // Vägen på y ca 875–1015, mittlinjen 940–951 (den inbakade täcks och ritas i kod så att den glider med marken).
 export const VAG = HAR + 'lager/vagen-ljusbla.png', VAG_FOT = 990;
 export function vagen(o = 0) {
-  platta(VAG);
+  platta(VAG); moln(o);
   lagg('bakom', `<rect x="-20" y="936" width="1960" height="20" fill="rgb(203,199,188)"/>
     ${Array.from({ length: 16 }, (_, i) => `<rect x="${f1(1920 - (((i * 133 + o) % 2128) - 133))}" y="940" width="70" height="11" rx="5.5" fill="#F7F5EF"/>`).join('')}`);
 }
 
+// --- Moln: tre stora vita kritmoln högt på väggen, glider långsamt (parallax 8 % av vägen + egen drift). Vita, inget grönt. -----
+const MOLN = [[260, 150, 1.25], [1180, 230, 0.9], [1900, 120, 1.1], [2560, 250, 0.8]];
+export function moln(o = 0) {
+  lagg('bakom', MOLN.map(([x0, y, s], i) => { const x = (((x0 - 0.08 * o - 6 * TID) % 2900) + 2900) % 2900 - 420, dy = 5 * Math.sin(TID * 0.5 + i * 2);
+    return `<g transform="translate(${f1(x)} ${f1(y + dy)}) scale(${s})"><g fill="#E6EFF8"><ellipse cx="0" cy="26" rx="170" ry="34"/></g>
+      <g fill="#fff"><ellipse cx="0" cy="14" rx="172" ry="36"/><circle cx="-78" cy="-8" r="52"/><circle cx="-6" cy="-36" r="72"/><circle cx="76" cy="-10" r="56"/></g></g>`; }).join(''));
+}
+// --- Ärtplantan (i kod): växer ur jorden. k 0–1: stjälken växer i en mjuk S-kurva och bladen vecklas ut ett i taget när toppen
+// passerar dem (litet överslag); k 1–2: klängets krull rullas ut och ärtskidorna sväller. h = full höjd i scenens px.
+// Den svajar lite hela tiden, bladen fladdrar var för sig. Vit kant 3 px + 1 % av höjden (vita-kanter).
+const STJALK = u => [9 * Math.sin(u * 3.4) * u, -100 * u];
+const BLAD = [[0.3, -1, 0.9], [0.5, 1, 1], [0.7, -1, 0.85], [0.86, 1, 0.7]];   // [läge på stjälken, sida, storlek]
+export function artplanta(x, fot, h, k, { lager = 'bakom', skidor = 2 } = {}) {
+  if (k <= 0.01) return;
+  const g = mjuk(kl(k)), s = h / 100, kant = (2 * (3 + 0.01 * h) / s).toFixed(1), fas = x * 0.013, vik = 2.6 * Math.sin(TID * 1.9 + fas) * g;
+  const pts = Array.from({ length: 11 }, (_, i) => STJALK(g * i / 10)), d = 'M' + pts.map(p => `${f1(p[0])} ${f1(p[1])}`).join('L'), topp = pts[10];
+  const blad = BLAD.map(([u, sd, st], i) => { const b = (g - u) / 0.2; if (b <= 0) return '';
+    const m = mjuk(b), sk = st * m * (1 + 0.16 * Math.sin(Math.PI * kl(b))), [bx, by] = STJALK(u), v = sd * (58 * (1 - m) + 5 * Math.sin(TID * 2.6 + i * 1.7 + fas));
+    return `<g transform="translate(${f1(bx)} ${f1(by)}) rotate(${f1(v)}) scale(${(sd * sk).toFixed(3)} ${sk.toFixed(3)})"><path d="M0 0 Q26 -34 62 -22 Q52 12 0 0Z" fill="${i % 2 ? '#80C446' : '#6FBF47'}"/><path d="M6 -3 Q30 -14 50 -17" stroke="#4E9A2E" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.6"/></g>`; }).join('');
+  const tp = mjuk(kl((g - 0.9) / 0.1)), kr = mjuk(kl((k - 1) / 0.6)), sv = mjuk(kl((k - 1.1) / 0.9));
+  const toppblad = tp > 0.02 ? `<g transform="translate(${f1(topp[0])} ${f1(topp[1])}) scale(${(0.62 * tp).toFixed(3)})"><path d="M0 0 Q-40 -30 -46 6 Q-20 16 0 0Z" fill="#6FBF47"/><path d="M0 -4 Q38 -40 50 -2 Q24 12 0 -4Z" fill="#80C446"/></g>` : '';
+  const klange = kr > 0.02 ? `<path d="M${f1(topp[0])} ${f1(topp[1])} q4 -22 18 -24 q14 0 12 12 q-3 9 -11 6" fill="none" stroke="#4E9A2E" stroke-width="3.2" stroke-linecap="round" pathLength="100" stroke-dasharray="${f1(100 * kr)} 100"/>` : '';
+  const skida = [[0.5, 1], [0.3, -1], [0.7, -1]].slice(0, skidor).map(([u, sd], i) => { if (sv <= 0.02) return ''; const [bx, by] = STJALK(u), q = sv * (1 + 0.12 * Math.sin(Math.PI * sv));
+    return `<g transform="translate(${f1(bx + sd * 10)} ${f1(by + 3)}) rotate(${f1(sd * -16 + 5 * Math.sin(TID * 2.1 + i + fas))}) scale(${(0.8 * q).toFixed(3)})"><path d="M0 0 C 11 12 10 34 -2 50 C -14 38 -15 12 0 0Z" fill="#86CF6E"/>
+      <g fill="#A6DE8C">${[13, 25, 36].map(y => `<circle cx="-1.5" cy="${y}" r="4.6"/>`).join('')}</g></g>`; }).join('');
+  lagg(lager, `<g transform="translate(${f1(x)} ${f1(fot)}) scale(${s.toFixed(3)}) rotate(${f1(vik)})">
+    <path d="${d}" fill="none" stroke="#fff" stroke-width="${(8 + +kant).toFixed(1)}" stroke-linecap="round"/>
+    <g stroke="#fff" stroke-width="${kant}" stroke-linejoin="round" paint-order="stroke">${skida}${blad}${toppblad}</g>
+    <path d="${d}" fill="none" stroke="#3F8F2A" stroke-width="8" stroke-linecap="round"/>${klange}</g>`);
+}
 
 // --- Kritsvepet (013:s rodsvep, format/fargsang-v2.md): vaxkorn, 1,6 s, ingen sak i svepet. In 0–0,46, helt i färg 0,46–0,54
-// (klippet sker vid 0,5), ut 0,54–1. Ritas i #ram över skarven: båda scenerna runt ett byte har samma rad i SVEP (avsnittstid).
+// (klippet sker vid 0,5), ut 0,54–1. Används bara när introts gröna svep glider undan (kritan-ritar 9,0–9,8, färgerna SVEP[0]).
+// Skarvarna mellan scenerna (QA 4/12): hålet i papperet ut ur ritscenen (vagen/), kritövergångar (skillen kritovergang) i
+// film/satt-ihop-v2.sh till bondgården och åkern.
 export const SV = 0.8;
 export const SVEP = [[30.0, '#4FA34A', '#2F7A33'], [106.0, '#F6C21C', '#C9930C'], [204.0, '#9A6535', '#6E4524']];   // gröna in på vägen, gula till bondgården, bruna till åkern
 const svepVax = (id, yta, F, FM, drag, kant) => `<defs>
@@ -230,6 +292,7 @@ const RENSA = ['bakom', 'framfor', 'pynt', 'ram'];
 // starta({ ANIM, figurer: [[namn, mapp, frö]], forladda: [...] })
 export async function starta({ ANIM, figurer: fl = [], forladda = [], ljud: ljudlista }) {
   const T = await tider(), [forsta, sista] = window.SCEN; A0 = T[forsta][0]; const A1 = T[sista][1];
+  SL = (await (await fetch('/avsnitt/014-grona-traktorn/scener/lager/matt.json')).json()).SLAG.map(s => s + SANG0);
   window.DURATION = A1 - A0;
   if (A1 > SANG0) window.SANG = [Math.max(0, A0 - SANG0), A1 - SANG0];
   await Promise.all([VAG, ...forladda].map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; })));
@@ -243,7 +306,6 @@ export async function starta({ ANIM, figurer: fl = [], forladda = [], ljud: ljud
     traktor({ synlig: false }); kamera(1);
     BILD = id; BILD0 = a;
     (ANIM[id] || ANIM.standard)((TID - a) / (b - a), TID - a, b - a);
-    for (const [c, F, FM] of SVEP) if (Math.abs(TID - c) < SV) kritsvep(0.5 + (TID - c) / (2 * SV), F, FM);
     $('brus').setAttribute('seed', Math.floor(TID * 6) % 50 + 1);
     $('brus').nextElementSibling.setAttribute('scale', (2.5 / ZOOM).toFixed(3));
     window.kant?.uppdatera();
@@ -262,6 +324,7 @@ export const KROK = [96, 770];   // kroken i traktorns pixlar (fästet ritas i t
 export function vagn({ x = 300, fot = 1000, h = 300, rull = 0, krok = null } = {}) {
   const s = h / 120, x0 = x - 100 * s, y0 = fot - 120 * s, t = `translate(${f1(x0)} ${f1(y0)}) scale(${s.toFixed(4)})`, vr = f1(rull / (VHR * s) * 180 / Math.PI);
   const kant = f1(6 / s);
+  markskugga(x, fot, 115 * s);
   lagg('bakom', `<g transform="${t}"><rect x="6" y="2" width="188" height="44" rx="6" fill="${VMORK}" stroke="#fff" stroke-width="${kant}"/></g>`);
   const fram = [x0 + 198 * s, y0 + 70 * s], k = krok || [fram[0] + 40 * s, fram[1]];
   lagg('framfor', `<path d="M${f1(fram[0])} ${f1(fram[1])} L${f1(k[0])} ${f1(k[1])}" stroke="#fff" stroke-width="${f1(10 * s + 8)}" stroke-linecap="round"/>
