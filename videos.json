@@ -3021,7 +3021,7 @@
    [
     "07-bla-bar",
     "Oj, oj, oj! Blåbär på tänderna!",
-    "[surprised] Oh my! Blueberries all over those teeth!"
+    "[surprised] Oh my! Blueberries on your teeth!"
    ],
    [
     "08-atit-blabar",
@@ -3036,7 +3036,7 @@
    [
     "10-ska-vi-borsta",
     "Ska du borsta tänderna med tandborsten?",
-    "[cheerful] Do you want to brush your teeth with the toothbrush?"
+    "[cheerful] Want to brush your teeth?"
    ],
    [
     "11-bra-ide",
@@ -3046,7 +3046,7 @@
    [
     "12-for-liten",
     "Oj! Tandborsten är för liten!",
-    "[surprised] Uh-oh! The toothbrush is too small!"
+    "[surprised] Uh-oh! That toothbrush is too small!"
    ],
    [
     "13-sa-manga-tander",
@@ -3056,7 +3056,7 @@
    [
     "14-gar-inte-bra",
     "Tandborsten når inte alla tänderna, va?",
-    "[curious] It can't reach all the teeth, can it?"
+    "[curious] Can it reach all your teeth?"
    ],
    [
     "15-nej-det-gor",
@@ -3066,7 +3066,7 @@
    [
     "16-vad-gor-vi",
     "Hm … hur ska räven borsta alla tänderna?",
-    "[curious] Hmm… how can the fox brush all those teeth?"
+    "[curious] Hmm… how can we brush all those teeth?"
    ],
    [
     "17-kritan-ritar-nagot",
@@ -3076,17 +3076,17 @@
    [
     "22-ja-lagom",
     "Ja, den når alla tänderna!",
-    "[happy] Yes! It reaches all the teeth!"
+    "[happy] Yes! All the teeth!"
    ],
    [
     "24-kittlar",
     "Ha ha! Tandborsten kittlar på nosen!",
-    "[laughs] Tickle, tickle! The toothbrush is tickling the fox's nose!"
+    "[laughs] Hee-hee! Does that tickle your nose?"
    ],
    [
     "25-behovs-tandkram",
     "Nu ska vi ha tandkräm på tandborsten.",
-    "[cheerful] Now we need some toothpaste!"
+    "[cheerful] Let's get some toothpaste!"
    ],
    [
     "26-var-ar-tandkramen",
@@ -3096,7 +3096,7 @@
    [
     "27-vet-inte-var",
     "Räven vet inte var.",
-    "[warm] The fox can't find it."
+    "[curious] Hmm… where did it go?"
    ],
    [
     "28-kan-du-hjalpa",
@@ -3111,12 +3111,12 @@
    [
     "30-plutt",
     "Lite tandkräm på tandborsten … plutt!",
-    "[playful] A little bit on the toothbrush… plop!"
+    "[playful] Just a little bit… plop!"
    ],
    [
     "31-forst-uppe",
     "Först tänderna uppe. Borsta, borsta … ett, två, tre!",
-    "[cheerful] First, the top teeth. Brush, brush… one, two, three!"
+    "[cheerful] Top teeth first. Brush, brush… one, two, three!"
    ],
    [
     "32-och-nere",
@@ -3126,7 +3126,7 @@
    [
     "33-langst-fram",
     "Och tänderna längst fram. Borsta, borsta … ett, två, tre!",
-    "[playful] And now… the front teeth! Brush, brush… one, two, three!"
+    "[playful] And the front teeth! Brush, brush… one, two, three!"
    ],
    [
     "34-blanka-tander",
@@ -3136,7 +3136,7 @@
    [
     "35-hur-kanns",
     "Hur känns tänderna nu?",
-    "[curious] How do those teeth feel now?"
+    "[curious] How do your teeth feel now?"
    ],
    [
     "36-rena-tander",
@@ -3146,7 +3146,7 @@
    [
     "39-ga-och-leka",
     "Ska du gå och leka nu?",
-    "[curious] Do you want to go play now?"
+    "[curious] Ready to go play?"
    ],
    [
     "40-vad-kul",
@@ -3166,7 +3166,7 @@
    [
     "44-for-stor",
     "",
-    "[laughs] It's too big! It won't fit in the fox's mouth!"
+    "[laughs] Too big! It won't fit in your mouth!"
    ],
    [
     "45-en-till",
@@ -3199,7 +3199,7 @@
     "[happy] Bye-bye, little fox! Bye-bye, toothbrushes!"
    ]
   ],
-  "manusAt": "2026-12-04 14:31"
+  "manusAt": "2026-12-04 14:36"
  },
  "052-en": {
   "name": "Zebran klär på sig (engelska)",
