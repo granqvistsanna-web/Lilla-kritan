@@ -124,7 +124,19 @@ function abcKloss(g, farg, bokstav) {
   text(bokstav, x + s / 2, y + s / 2 + (bokstav.length > 1 ? 24 : 58), 168, s - (bokstav.length > 1 ? 84 : 64), farg, m, { stroke: '#fff', 'stroke-width': 6, 'paint-order': 'stroke' });
 }
 
-async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = null, abc = null, etikett = '' }) {
+// Del i en serie (Färgsånger 2, Sanna 2026-12-04): siffran som ett klistermärke (skillen klistermarken: vit kant, ljust gyllene
+// platta, siffran i brun krita med samma bana som MARKE_SIFFROR i klistermarke.js), slaget snett över strimmans kant under titeln.
+const DEL_SIFFROR = { 2: 'M20 46 C20 6 88 4 86 46 C84 78 40 96 18 128 L90 128', 3: 'M22 26 C44 4 90 12 82 44 C77 64 52 68 44 68 C62 68 92 76 86 102 C80 136 30 136 16 112' };
+function delMarke(g, siffra) {
+  const [x, y, r] = [318, 620, 90], m = el('g', { transform: `rotate(8 ${x} ${y})`, filter: 'url(#mi-skugga)' }, g);
+  el('circle', { cx: x, cy: y, r: r + 10, fill: '#fff' }, m);
+  el('circle', { cx: x, cy: y, r, fill: '#F6DC94', filter: 'url(#mi-vax-latt)' }, m);
+  const s = r * 1.28 / 140;   // siffran ca 64 % av märket, banan i en 100 × 140-ruta
+  el('path', { d: DEL_SIFFROR[siffra], transform: `translate(${x - 54 * s} ${y - 68 * s}) scale(${s})`, fill: 'none', stroke: '#6B3F1D',
+    'stroke-width': 20, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', filter: 'url(#mi-vax-latt)' }, m);
+}
+
+async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = null, abc = null, etikett = '', del = '' }) {
   if (jul) cirkel = [];
   const svg = parent.ownerSVGElement; defs(svg);
   await document.fonts.load('600 100px Fredoka', titel.join(' ') + kanal + etikett + '0123456789 min');
@@ -167,6 +179,7 @@ async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = nul
   }
   if (kanal) text(kanal, 196, 664, 40, 300, fg, g, { opacity: 0.95, transform: 'rotate(-7 196 664)' });
   if (jul) julpynt(g, jul.lucka);
+  if (del) delMarke(g, del);
   return g;
 }
 
