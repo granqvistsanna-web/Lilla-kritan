@@ -6894,5 +6894,202 @@
    ]
   ],
   "manusAt": "2026-12-04 21:57"
+ },
+ "026-en": {
+  "name": "Zebran går och lägger sig (engelska)",
+  "status": "plan",
+  "manus": [
+   [
+    "01-kritan-ritar",
+    "Kritan ritar …",
+    "[warm] Here comes the crayon."
+   ],
+   [
+    "02-vad-blir-det",
+    "Hm … vad blir det nu?",
+    "[curious] Hmm… what's it going to be?"
+   ],
+   [
+    "03-zebra",
+    "Oj! En zebra!",
+    "[happy] Oh! A zebra!"
+   ],
+   [
+    "04-hej-zebran",
+    "",
+    "[happy] Hello, little zebra!"
+   ],
+   [
+    "05-kvall-manen",
+    "Det är kväll nu. Titta, månen!",
+    "[warm] It's nighttime now. Look, the moon!"
+   ],
+   [
+    "06-val-lagga-dig",
+    "Nu ska du väl gå och lägga dig?",
+    "[warm] Time for bed, little zebra?"
+   ],
+   [
+    "07-zebran-vill-visst",
+    "Oj då. Zebran vill visst inte lägga sig.",
+    "[chuckles] Uh-oh. Not sleepy yet?"
+   ],
+   [
+    "08-vad-gor",
+    "Hm … vad gör vi nu?",
+    "[curious] Hmm… what can we do?"
+   ],
+   [
+    "09-titta-kritan-ritar",
+    "Titta! Kritan ritar något.",
+    "[happy] Look! The crayon is drawing something!"
+   ],
+   [
+    "10-kudde-varsagod-zebran",
+    "En kudde! Varsågod, zebran.",
+    "[happy] A pillow! Here you go, little zebra."
+   ],
+   [
+    "11-saga-tack",
+    "Ska vi säga tack?",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "12-tack",
+    "Tack!",
+    "[cheerful] Yay!"
+   ],
+   [
+    "13-mjuk-kudde",
+    "Mmm … vilken mjuk kudde!",
+    "[warm] Ooh… such a soft, cozy pillow!"
+   ],
+   [
+    "14-var-ar-zebran",
+    "Oj! Var är zebran?",
+    "[playful] Uh-oh! Where did the zebra go?"
+   ],
+   [
+    "15-tittut",
+    "Tittut!",
+    "[laughs] Peekaboo!"
+   ],
+   [
+    "16-var-ar-zebran",
+    "Var är zebran?",
+    "[playful] Where's the zebra?"
+   ],
+   [
+    "17-tittut",
+    "Tittut!",
+    "[happy] Peekaboo! There you are!"
+   ],
+   [
+    "18-gaspning-trott",
+    "Oj, en gäspning! Är du trött nu?",
+    "[surprised] Oh, a big yawn! Are you sleepy now?"
+   ],
+   [
+    "19-forst-lampan",
+    "Först lampan. Gäsp … god natt!",
+    "[warm] First, the lamp. Yawn… night-night, lamp!"
+   ],
+   [
+    "20-och-manen",
+    "Och månen. Gäsp … god natt!",
+    "[warm] And now the moon. Yawn… night-night!"
+   ],
+   [
+    "21-nallen-zebran-vet",
+    "Oj, nallen då? Zebran vet inte var.",
+    "[curious] Hmm… where's the teddy?"
+   ],
+   [
+    "22-hjalpa-zebran-se",
+    "Kan du hjälpa zebran? Kan du se var nallen är?",
+    "[warm] Can you help? Can you see the teddy?"
+   ],
+   [
+    "23-dar-bakom-kudden",
+    "Ja, där! Ja, bakom kudden!",
+    "[happy] Yes, there! Behind the pillow!"
+   ],
+   [
+    "24-gasp-god-natt",
+    "Gäsp … god natt!",
+    "[happy sigh] Yawn… night-night, teddy!"
+   ],
+   [
+    "25-ocksa-gaspa",
+    "Kan du också gäspa?",
+    "[playful] Uh-oh… another yawn is coming!"
+   ],
+   [
+    "26-gaasp",
+    "Gääsp …",
+    "[warm] Yaaawn. So sleepy."
+   ],
+   [
+    "27-hej-da-zebran-kudden",
+    "Hej då, zebran! Hej då, kudden!",
+    "[warm] Bye-bye, little zebra! Bye-bye, pillow!"
+   ],
+   [
+    "28-hej-ses-snart",
+    "Hej då! Vi ses snart!",
+    "[warm] Sweet dreams! See you soon!"
+   ],
+   [
+    "29-inget-tacke",
+    "Oj. Zebran har inget täcke.",
+    "[warm] Oh no. No blanket?"
+   ],
+   [
+    "30-kritan-ritar-igen",
+    "Titta! Kritan ritar igen.",
+    "[happy] Look! The crayon is drawing again!"
+   ],
+   [
+    "31-tacke-varsagod",
+    "Ett täcke! Varsågod, zebran.",
+    "[happy] A blanket! Here you go, little zebra."
+   ],
+   [
+    "32-vatten-vill-du",
+    "Vill du ha lite vatten?",
+    "[curious] A sip of water first?"
+   ],
+   [
+    "33-gott-vatten",
+    "Mmm. Gott med vatten!",
+    "[happy] Ahh! Nice cool water."
+   ],
+   [
+    "34-vad-letar-du",
+    "Vad letar du efter?",
+    "[curious] What are you looking for?"
+   ],
+   [
+    "35-jaha-nallen",
+    "Jaha, nallen!",
+    "[happy] Oh! Your teddy!"
+   ],
+   [
+    "36-hittar-inte-hjalpa",
+    "Men du hittar den inte. Kan du hjälpa?",
+    "[warm] Oh no, it's lost! Can you help?"
+   ],
+   [
+    "37-dar-ar-nallen",
+    "Ja, där! Där är nallen!",
+    "[happy] Yes! There it is! There's the teddy!"
+   ],
+   [
+    "38-var-ar-nallen-kan-du-se",
+    "Var är nallen? Kan du se?",
+    "[curious] Where's the teddy? Can you see it?"
+   ]
+  ],
+  "manusAt": "2026-12-04 21:57"
  }
 }
