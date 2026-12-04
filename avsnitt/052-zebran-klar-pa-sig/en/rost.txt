@@ -23,7 +23,7 @@
 23-en-gang-till  [playful] Let's try again…
 24-for-stor  [laughs] Whoa! Too big!
 25-ar-du-dar-inne  [playful] Hello? Are you in there?
-26-en-gang-till  [playful] One more time…
+26-en-gang-till  [playful] One more time.
 27-lagom-varsagod  [happy] Just right! Here you go, little zebra.
 28-tack-kritan  [happy] Thank you, crayon!
 30-gula-mossan-pa  [happy] Yellow hat… right on top!

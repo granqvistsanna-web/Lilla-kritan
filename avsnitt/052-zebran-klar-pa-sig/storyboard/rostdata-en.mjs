@@ -1,6 +1,6 @@
 // Skriven av verktyg/rostdata.mjs ur en/rost.txt och assets/ljud/roster/zebran-klar-pa-sig-en/ (ffprobe). Ändra inte för hand: kör om.
 export const ROST = [
-  ["01-kritan-ritar","Here comes the crayon…",1.55],
+  ["01-kritan-ritar","Here comes the crayon…",1.71],
   ["02-vad-blir-det","Hmm… what's it going to be?",2.35],
   ["03-rod-halsduk","Oh! A red scarf!",2.07],
   ["04-hej-zebran-hej","Hi there, little zebra!",1.55],
@@ -25,7 +25,7 @@ export const ROST = [
   ["23-en-gang-till","Let's try again…",1.42],
   ["24-for-stor","Whoa! Too big!",2.34],
   ["25-ar-du-dar-inne","Hello? Are you in there?",2.23],
-  ["26-en-gang-till","One more time…",1.48],
+  ["26-en-gang-till","One more time.",1.32],
   ["27-lagom-varsagod","Just right! Here you go, little zebra.",3.2],
   ["28-tack-kritan","Thank you, crayon!",1.28],
   ["29-tack","",0],
