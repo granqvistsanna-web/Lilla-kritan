@@ -7327,5 +7327,12 @@
   "rendered": "2026-12-04 23:56",
   "file": "avsnitt/063-hosten-i-boken/film/avsnitt-063-en.mp4",
   "status": "granska"
+ },
+ "064-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/064-en-1204-2358.mp4",
+  "duration": 368.1,
+  "rendered": "2026-12-04 23:59",
+  "file": "avsnitt/064-vintern-i-boken/film/avsnitt-064-en.mp4",
+  "status": "granska"
  }
 }
