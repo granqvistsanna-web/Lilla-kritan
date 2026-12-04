@@ -7309,5 +7309,12 @@
   "file": "avsnitt/072-kaninen-och-isen-i-boken/film/avsnitt-072-snabb.mp4",
   "status": "granska",
   "name": "072 Kaninen och isen i boken"
+ },
+ "066-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/066-en-1204-2347.mp4",
+  "duration": 334.7,
+  "rendered": "2026-12-04 23:48",
+  "file": "avsnitt/066-kaninen-och-vanten-i-boken/film/avsnitt-066-en.mp4",
+  "status": "granska"
  }
 }
