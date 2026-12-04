@@ -3934,7 +3934,7 @@
  },
  "053-en": {
   "name": "Leoparden städar (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -4163,7 +4163,11 @@
    ]
   ],
   "manusAt": "2026-12-04 14:43",
-  "manusOk": 1796392942536
+  "manusOk": 1796392942536,
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/053-en-1204-1646.mp4",
+  "duration": 256.4,
+  "rendered": "2026-12-04 16:46 (förhandsvisning (--snabb), Shanny, 0,6 s paus + reaktionsslag, gamla intro-en (leopardintrot inte renderat än))",
+  "file": "avsnitt/053-leoparden-stadar/film/avsnitt-053-en.mp4"
  },
  "056-en": {
   "name": "Räven går och lägger sig (engelska)",
