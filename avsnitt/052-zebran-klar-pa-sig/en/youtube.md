@@ -29,7 +29,7 @@ A crayon picture book for little kids, about 1–3 years old. The storyteller ta
 1:43 Can you find the blue sock?
 2:07 The crayon draws a hat
 2:25 Too small, too big!
-2:46 Just right! Thank you, crayon!
+2:51 Just right! Thank you, crayon!
 3:12 The red scarf
 3:30 The jacket and the boots
 4:01 Socks, hat, scarf, jacket and boots!
