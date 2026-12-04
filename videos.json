@@ -2751,5 +2751,237 @@
   "file": "avsnitt/054-lammet-badar/film/avsnitt-054-en.mp4",
   "status": "granska",
   "name": "054 The Lamb Takes a Bath (engelska)"
+ },
+ "060-en": {
+  "name": "Kaninen går på pottan (engelska)",
+  "status": "plan",
+  "manus": [
+   [
+    "01-kritan-ritar",
+    "Kritan ritar …",
+    "[warm] Here comes the crayon…"
+   ],
+   [
+    "02-vad-blir-det",
+    "Hm … vad blir det nu?",
+    "[curious] Hmm… what's it going to be?"
+   ],
+   [
+    "03-oj-en-toarulle",
+    "Oj! En toarulle!",
+    "[happy] Oh! A roll of toilet paper!"
+   ],
+   [
+    "04-hej-kaninen",
+    "Hej, kaninen! Hej, hej!",
+    "[happy] Hi there, little bunny!"
+   ],
+   [
+    "05-vad-gor-du",
+    "Vad gör du, kaninen?",
+    "[warm] What are you doing?"
+   ],
+   [
+    "06-leker-med-bollen",
+    "Jaså, du leker med bollen!",
+    "[happy] Oh, fun! The bunny is playing ball!"
+   ],
+   [
+    "07-behover-du-kissa",
+    "Oj! Du vickar på dig. Behöver du kissa?",
+    "[curious] Uh-oh! Wiggle, wiggle! Do you need to pee?"
+   ],
+   [
+    "08-leka-mer",
+    "Nähä? Du vill leka mer med bollen.",
+    "[chuckles] No? The bunny wants to play some more."
+   ],
+   [
+    "09-vickar-annu-mer",
+    "Oj, oj. Nu vickar du ännu mer!",
+    "[warm] Oh my! Now even more wiggles!"
+   ],
+   [
+    "10-du-behover-kissa",
+    "Jaha, du behöver kissa! Då går vi till pottan.",
+    "[warm] Aha! The bunny needs to pee! Okay, let's go to the potty."
+   ],
+   [
+    "11-bollen-kan-vanta",
+    "Lägg bollen bredvid pottan. Den kan vänta på dig.",
+    "[cheerful] The ball goes right next to the potty. It can wait!"
+   ],
+   [
+    "12-satta-dig-pa-pottan",
+    "Ska du sätta dig på pottan nu?",
+    "[warm] Do you want to sit on the potty now?"
+   ],
+   [
+    "13-ja-vad-bra",
+    "Ja, vad bra!",
+    "[happy] Oh, good!"
+   ],
+   [
+    "14-nu-sitter-du",
+    "Nu sitter du på pottan.",
+    "[warm] There! The bunny is sitting on the potty."
+   ],
+   [
+    "16-svart-att-sitta-still",
+    "Hm. Det är svårt att sitta still och vänta.",
+    "[warm] Hmm. It's hard to sit still and wait."
+   ],
+   [
+    "17-kritan-ritar-nagot",
+    "Titta! Kritan ritar något vid pottan.",
+    "[happy] Look! The crayon is drawing something by the potty."
+   ],
+   [
+    "18-en-bok",
+    "En bok! En bilderbok! Varsågod, kaninen.",
+    "[happy] A book! A picture book! Here you go, little bunny."
+   ],
+   [
+    "19-tack-kritan-1",
+    "Tack, kritan!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "20-oj-en-morot",
+    "Oj! En morot!",
+    "[happy] Ooh! A carrot!"
+   ],
+   [
+    "21-tycker-du-om-morotter",
+    "Tycker du om morötter?",
+    "[curious] Do you like carrots?"
+   ],
+   [
+    "22-morotter-ar-goda",
+    "Ja, morötter är goda!",
+    "[chuckles] Yes! Carrots are yummy!"
+   ],
+   [
+    "24-titta-kanin-pa-potta",
+    "Titta! En liten kanin på en potta.",
+    "[happy] Look! A little bunny on a potty!"
+   ],
+   [
+    "25-precis-som-du",
+    "Precis som du!",
+    "[laughs] Just like you!"
+   ],
+   [
+    "26-vanta-3",
+    "Vänta, vänta …",
+    "[playful] Wait… wait…"
+   ],
+   [
+    "27-kissade-i-pottan",
+    "Ja! Kaninen kissade i pottan!",
+    "[happy] Yay! The bunny went pee in the potty!"
+   ],
+   [
+    "28-sa-bra",
+    "Så bra, kaninen!",
+    "[warm] Great job, bunny!"
+   ],
+   [
+    "29-var-ar-toarullen",
+    "Nu behövs det papper. Men … var är toarullen?",
+    "[curious] Time for some toilet paper. Hmm… where did it go?"
+   ],
+   [
+    "30-kan-du-hjalpa",
+    "Kan du hjälpa kaninen? Var är toarullen?",
+    "[warm] Can you help the bunny? Where's the toilet paper?"
+   ],
+   [
+    "31-ja-dar-bakom-toaletten",
+    "Ja, där! Bakom toaletten!",
+    "[happy] There it is! Behind the toilet!"
+   ],
+   [
+    "32-hamtar-toarullen",
+    "Kaninen hämtar toarullen. Hopp, hopp!",
+    "[cheerful] The bunny goes to get the toilet paper. Hop, hop!"
+   ],
+   [
+    "33-torka-klart",
+    "Dags att torka sig med papperet. Torka, torka … klart!",
+    "[warm] Time to wipe with the paper. Wipe, wipe… all done!"
+   ],
+   [
+    "34-tommer-pottan",
+    "Nu tömmer kaninen pottan i toaletten.",
+    "[cheerful] Now the bunny empties the potty into the toilet."
+   ],
+   [
+    "35-spolar",
+    "Och så spolar kaninen. Schhh!",
+    "[playful] And flush it all away. Whoosh!"
+   ],
+   [
+    "36-hej-da-kisset",
+    "Hej då, kisset!",
+    "[chuckles] Bye-bye, pee-pee!"
+   ],
+   [
+    "37-tvattar-tassarna",
+    "Dags att tvätta tassarna! Tvål och vatten. Tvätta, tvätta!",
+    "[happy] Time to wash those paws! Soap and water. Scrub, scrub!"
+   ],
+   [
+    "38-torkar-tassarna",
+    "Och torkar tassarna på handduken. Så!",
+    "[happy sigh] Then dry them on the towel. There we go!"
+   ],
+   [
+    "39-kritan-ritar-igen",
+    "Titta! Kritan ritar igen.",
+    "[happy] Look! The crayon is drawing again."
+   ],
+   [
+    "40-en-stjarna",
+    "En stjärna! Ett klistermärke till dig.",
+    "[happy] A star! A sticker just for you!"
+   ],
+   [
+    "41-var-vill-du-satta",
+    "Var vill du sätta stjärnan?",
+    "[curious] Where do you want to put the star?"
+   ],
+   [
+    "42-pa-pottan",
+    "På pottan! Bra idé!",
+    "[happy] On the potty! Great idea!"
+   ],
+   [
+    "43-tack-kritan-2",
+    "Tack, kritan!",
+    "[warm] Thank you, crayon!"
+   ],
+   [
+    "44-leka-igen",
+    "Vill du leka med bollen igen?",
+    "[cheerful] Do you want to play with the ball again?"
+   ],
+   [
+    "45-bollen-har-vantat",
+    "Ja, bollen har väntat på dig!",
+    "[happy] Yes! The ball was waiting for you!"
+   ],
+   [
+    "46-hej-da-kaninen",
+    "Hej då, kaninen! Hej då, pottan!",
+    "[happy] Bye-bye, little bunny! Bye-bye, potty!"
+   ],
+   [
+    "47-vi-ses-snart",
+    "Hej då! Vi ses snart! [giggles]",
+    "[warm] See you soon! [chuckles]"
+   ]
+  ],
+  "manusAt": "2026-12-04 14:31"
  }
 }
