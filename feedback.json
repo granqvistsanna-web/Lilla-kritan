@@ -16926,9 +16926,10 @@
   "sec": 37,
   "tags": [],
   "note": "add stars",
-  "fixed": false,
+  "fixed": true,
   "at": 1796412676159,
-  "render": "2026-12-04 17:00 (slutrendering i molnet (1080p), längre pauser och reaktioner)"
+  "render": "2026-12-04 17:00 (slutrendering i molnet (1080p), längre pauser och reaktioner)",
+  "fixedAt": 1796424499527
  },
  "sbpv7normnmx94dv9d": {
   "ep": "052-en",
