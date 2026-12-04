@@ -4670,7 +4670,7 @@
  },
  "022-en": {
   "name": "Kaninen äter frukost (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -4819,7 +4819,11 @@
    ]
   ],
   "manusAt": "2026-12-04 14:51",
-  "manusOk": 1796392942536
+  "manusOk": 1796392942536,
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/022-en-1204-1702.mp4",
+  "duration": 210.4,
+  "rendered": "2026-12-04 17:02 (förhandsvisning (--snabb), Shanny, pauser och reaktionsslag, Little Animal Stories!-introt)",
+  "file": "avsnitt/022-kaninen-ater-frukost/film/avsnitt-022-en.mp4"
  },
  "021-en": {
   "name": "Hunden leker (engelska)",
