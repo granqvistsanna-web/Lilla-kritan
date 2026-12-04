@@ -19,7 +19,10 @@
 <script src="/verktyg/kant.js"></script>
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module">
-import { RADER, ROST, L as LANGD, ord, BAR, barStart, B0 } from '/avsnitt/027-zebran-plockar-undan/storyboard/rader.mjs';
+import { RADER, ROST, L as LANGD, ord, ORD, BAR, barStart, B0 } from '/avsnitt/027-zebran-plockar-undan/storyboard/rader.mjs';
+// ?en: engelska versionen (rader.mjs läser Shannys repliker ur rostdata-en.mjs, rösterna i roster/zebran-plockar-undan-en/, radiomusiken
+// radio-musik-en.m4a byggd ur de engelska tiderna med EN=1 node radio.mjs), 2026-12-04
+const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';
 import * as R from '/avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet/rum.js';
 import { PA, AV, SLAG, sankt, spelar, fas, nastaSlag } from '/avsnitt/027-zebran-plockar-undan/storyboard/radio-tider.mjs';
 const { $, kl, lerp, mjuk, del, bump, f1, lagg, K, ZX, VID, RIM, GS, GOLV, BED, ANS, POS, vink, oronVipp, nick, skaka } = R;
@@ -276,7 +279,7 @@ const S = {
     return UTAN({ kam: KG.KORG, korg: false, f: R.L.blanda(ANS('forvanad', { titt: [-12, 8] }), ANS('glad', { titt: [-12, 8] }), del(1.6, 2.0, tl)),
       p: POS({ rikt: -0.5, oron: [oronVipp(tl, 1.0) - 4, -oronVipp(tl, 1.0) - 4] }), rit: { fyll: del(0, 1.6, tl), krita: tl < 2.6 ? [lerp(w[0], w[0] + 700, u), lerp(w[1], w[1] - 600, u)] : null },
       glitter: 0.8 * bump(0, 2.4, tl) }); },
-  '6': tl => { const e = 0.2 + LANGD(11) + 2.5;   // "Tack!" börjar: nicken och glädjen på ordet
+  '6': tl => { const e = 0.2 + LANGD(11) + ORD.paus6;   // "Tack!" börjar: nicken och glädjen på ordet
     return UTAN({ kam: KG.KORG, f: R.L.blanda(ANS('nyfiken', { titt: [-12, 8] }), ANS('ivrig', { titt: [-6, 4] }), del(e - 0.2, e + 0.2, tl)),
       p: POS({ rikt: -0.5 + 0.3 * del(e, e + 0.5, tl), upp: nick(tl, e), oron: [oronVipp(tl, e + 0.1) - 6, -oronVipp(tl, e + 0.1) - 6] }) }); },
   // nallen skuttar ner i korgen; zebran följer den med blicken
@@ -385,7 +388,8 @@ const MJUK = { hej: 'hej', 'förtjust': 'fortjust', fniss: 'fniss', 'långt fnis
 const mjukRost = c => { const s = MJUK[c.text]; if (!s) return c; const b = (MJUK_N[s] = (MJUK_N[s] || 0) + 1) % 2 === 0 ? '-b' : '';
   return { ...c, fil: `assets/ljud/effekter/gnagg-mjuk/gnagg-mjuk-${s}${b}.m4a`, vol: 1.3 }; };
 async function ljud() {
-  const ut = await Promise.all((await R.ljudLista(RAD, ROST, 'zebran-plockar-undan', MER)).map(async c => { const m = mjukRost(c); return m !== c && await R.finns('/' + m.fil) ? m : c; }));   // gamla tagningen tills den mjuka finns
+  const ut = await Promise.all((await R.ljudLista(RAD, ROST, 'zebran-plockar-undan' + X, MER)).map(async c => { const m = mjukRost(c); return m !== c && await R.finns('/' + m.fil) ? m : c; }));
+  if (EN) ut.splice(0, ut.length, ...ut.map(R.enLjud));   // zebrans engelska hej, hej då och nej   // gamla tagningen tills den mjuka finns
   ut.push({ t: 2.5, fil: E + 'krita-ritar/krita-ritar-1.m4a', vol: 1.1, langd: R.KT, loop: true, fade: 0.4 });                 // kritan ritar zebran
   ut.push({ t: Rd['5a'].s + 1.0, fil: E + 'krita-ritar/krita-ritar-2.m4a', vol: 1.0, langd: 4.0, loop: true, fade: 0.3 });   // och korgen
   ut.push({ t: Rd['4b'].s + 1.0, fil: E + 'krita-ritar/krita-ritar-2.m4a', vol: 1.0, langd: 4.0, loop: true, fade: 0.3 });   // och radion
@@ -394,7 +398,7 @@ async function ljud() {
   ut.push({ t: b0, fil: E + 'hemmaljud/hemmaljud-1.m4a', vol: 0.25, langd: b1 - b0, loop: true, fade: 1.5, fadeIn: 1.0 });       // platsmattan: klockan tickar lågt (0,25, under Malin; Sanna 2026-11-22 "lower ticking"), en gång i sekunden 0,53 s in i slingan
   // radion: klick på, musiken (radio.mjs bygger filen med nedtoningen), klick av; leksakerna dunsar när de landar på takten
   ut.push({ t: PA - 0.12, fil: E + 'lampa-klick/lampa-klick-2.m4a', vol: 1.4 }, { t: AV, fil: E + 'lampa-klick/lampa-klick-3.m4a', vol: 1.4 });
-  ut.push({ t: PA, fil: 'avsnitt/027-zebran-plockar-undan/ljud/radio-musik.m4a', vol: 2.5, langd: AV - PA, fade: 0.3 });
+  ut.push({ t: PA, fil: 'avsnitt/027-zebran-plockar-undan/ljud/radio-musik' + X + '.m4a', vol: 2.5, langd: AV - PA, fade: 0.3 });
   return (await R.bara(ut)).filter(c => c.t < DURATION);
 }
 

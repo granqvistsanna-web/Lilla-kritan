@@ -1,0 +1,53 @@
+01-titta-en-bok  Titta! En bok.
+02-sommar-i-boken  Det är sommar i boken.
+03-solen-skiner  Solen skiner på dammen.
+04-hej-grodan  Hej, grodan! Hej, hej!
+05-vad-vill-du-gora  Vad vill du göra i dag, grodan?
+06-leka-vid-dammen  Jaså, du vill leka vid dammen.
+07-inget-att-leka-med  Men du har inget att leka med.
+08-kritan-ritar-nagot  Titta, kritan ritar något.
+09-vad-blir-det-nu  Hm … vad blir det nu?
+10-en-badboll  En badboll! Varsågod, grodan.
+11-tack-kritan  Tack, kritan!
+12-alldeles-platt  Titta, bollen blev alldeles platt.
+13-blasa-upp-bollen  Ska du blåsa upp badbollen?
+14-blas-puh  Blås, blås … puh!
+15-bollen-ar-liten  Bollen är liten.
+16-lite-storre  Nu är den lite större.
+17-bollen-ar-stor  Nu är bollen stor!
+18-dar-flog-bollen  Hoppsan! Där flög bollen!
+19-platt-som-pannkaka  Platt som en pannkaka … på huvudet!
+20-bollen-behover-propp  Bollen behöver sin propp.
+21-en-gang-till-puh  En gång till. Blås, blås … puh!
+22-i-med-proppen  Och i med proppen. Så där.
+23-vem-kommer-dar  Vem kommer där, i vassen?
+24-en-gul-ankunge  En liten gul ankunge! Hej, ankungen!
+25-vill-du-ocksa-leka  Vill du också leka med bollen, ankungen?
+26-leka-tillsammans  Då kan ni leka tillsammans.
+27-ett-tva-tre-kasta  Ett, två, tre … kasta!
+28-plask  Plask!
+29-puttar-med-nabben  Ankungen puttar tillbaka bollen med näbben.
+30-den-flog-langt  Oj! Den flög långt!
+31-var-ar-badbollen  Var är badbollen?
+32-dar-bland-bladen  Ja, där! Bland de gröna bladen.
+33-hittat-nagot-rott  Grodan har hittat något rött.
+34-sma-roda-smultron  Smultron! Små, röda smultron.
+35-ska-du-plocka  Ska du plocka smultron, grodan?
+36-rullade-ur-handen  Hoppsan! Smultronen rullade ur handen.
+37-bara-ett-streck  Bara ett streck? Vad blir det?
+38-ett-stra  Ett strå! Varsågod, grodan.
+39-tack-for-straet  Tack för strået, kritan!
+40-ett-smultron  Ett smultron … plopp!
+41-tva-smultron  Två smultron … plopp!
+42-tre-smultron  Tre smultron … plopp!
+43-till-ankungen  Ett smultron till ankungen.
+44-till-grodan-mums  Och ett till grodan. Mums!
+45-det-sista-till-dig  Och det sista smultronet … det är till dig!
+46-fin-sommardag  Åh, vilken fin sommardag!
+47-sova-middag  Vad sa du, grodan? Ska du sova middag nu?
+48-bra-ide  Ja, bra idé!
+49-da-sager-vi-hej-da  Då säger vi hej då.
+50-hej-da-ankungen  Hej då, ankungen!
+51-hej-da-badbollen  Hej då, badbollen!
+52-hej-da-smultronen  Hej då, smultronen!
+53-hej-da-grodan-vi-ses  Och hej då, grodan! Vi ses!

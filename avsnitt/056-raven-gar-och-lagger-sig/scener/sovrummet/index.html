@@ -146,6 +146,12 @@ function regn(cx, cy, r) {
     + [[-0.28, -0.08, 0.17], [-0.05, -0.17, 0.23], [0.22, -0.09, 0.16]].map(([dx, dy, rr]) => `<circle cx="${f1(x + dx * w)}" cy="${f1(y + dy * w)}" r="${f1(rr * w)}"/>`).join('') + '</g>';
   const moln = puff(cx - 105 + drift, cy - 95, 190, '#5A6BA6', 1) + puff(cx - 10 + drift, cy - 150, 230, '#5A6BA6', 1);
   const slinga = puff(mx - 40 + 3 * drift, my + 44, 120, '#6F7FB6', 1);   // ett litet moln som glider förbi månens nederkant
+  // små stjärnor i natthimlen (Sanna 2026-12-04, 056-en: "add stars"): mjuka femuddiga som tapetens, ljusgula och platta som månen;
+  // bara i den fria himlen under molnen och utanför månens sken, bakom regnet; blinkar lugnt (ljusare/mindre i egen takt)
+  const stjarnor = [[-122, 48, 11], [-78, 112, 9], [-28, 64, 8], [42, 122, 10], [102, 90, 9], [-138, -20, 8], [-6, 148, 7.5]].map(([dx, dy, sr], i) => {
+    const b = 0.5 + 0.5 * Math.sin(TT * (1.6 + 0.3 * hash(i + 7)) + i * 2.1), s = sr * (0.85 + 0.15 * b);
+    const pts = Array.from({ length: 10 }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? 0.5 : 1; return `${f1(cx + dx + s * rr * Math.cos(a))},${f1(cy + dy + s * rr * Math.sin(a))}`; }).join(' ');
+    return `<polygon points="${pts}" fill="#FFF1C2" stroke="#FFF1C2" stroke-width="${f1(s * 0.35)}" stroke-linejoin="round" opacity="${(0.7 + 0.3 * b).toFixed(2)}"/>`; }).join('');
   const fall = 2 * r + 80;
   const droppar = (n, bas, { fart, lang, bred, o }) => Array.from({ length: n }, (_, j) => { const i = bas + j, h1 = hash(i), h2 = hash(i + 50), h3 = hash(i + 99);
     const v = fart * (0.8 + 0.4 * h2), L = lang * (0.75 + 0.5 * h3), y = cy - r - 40 + ((TT * v + h1 * fall) % fall), x = cx - r + h3 * 2 * r + 60 - 0.2 * (y - cy + r);
@@ -154,7 +160,7 @@ function regn(cx, cy, r) {
   // farten sänkt till ca 40 % av modulens (Sanna: "slow rain"), droppar rinner sakta nerför rutan
   const lager = [{ p: -0.8, n: 26, l: 12, b: 2, fart: 90, o: 0.3, mjuk: true }, { p: -0.45, n: 18, l: 18, b: 3, fart: 125, o: 0.5 }, { p: -0.25, n: 10, l: 24, b: 3.8, fart: 160, o: 0.65 }];
   const tr = djup.lagerTr(-0.8 + 0.1);
-  return `<g${tr ? ` transform="${tr}"` : ''}>${mane + moln + slinga}</g>` + djup.regn({ ruta: [cx - r, cy - r, 2 * r, 2 * r], vard: -0.1, lager, t: TT });
+  return `<g${tr ? ` transform="${tr}"` : ''}>${stjarnor}${mane + moln + slinga}</g>` + djup.regn({ ruta: [cx - r, cy - r, 2 * r, 2 * r], vard: -0.1, lager, t: TT });
 }
 // natt 0–1: varmt kvällsblått (högst 0,42, aldrig svart); rumslampa 0–1; ljus [[x, y, R, styrka]] ger hål i mörkret och ett sken
 function rum({ natt = 0, rumslampa = 1, ljus = [], ljust = 0 }) {

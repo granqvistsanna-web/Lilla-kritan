@@ -5,7 +5,9 @@ import { E, AH, SKK, TRADX, TRADH, KRATTA, HOG1, HOG2, IG, IGH, FRAMME, GREPP, T
 export const TITEL = 'Räven och äpplena i boken', ROSTMAPP = 'raven-och-applena-i-boken';
 export const MATTA = ['skog-lugn/skog-lugn-1', 0.14];
 export const UPPSKATTAD = false;
-export const ROST = [
+// EN: engelska versionen (?en i sidan, EN=1 i node). Shannys längder i rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+const ROST_SV = [
   ['01-titta-en-bok', 1.73, 'Titta! En bok.'],
   ['02-host-i-boken', 2.04, 'Oj! Det är höst i boken!'],
   ['03-appeltrad', 3.23, 'Titta, äppelträd! Så många äpplen!'],
@@ -55,7 +57,11 @@ export const ROST = [
   ['47-vi-ses-snart', 2.22, 'Hej då! Vi ses snart!'],
   ['48-fin-dag', 4.10, 'Vilken fin dag! Men nu är det dags att säga hej då.'],
 ];
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
 export const L = n => ROST[n - 1][1];
+const LSV = n => ROST_SV[n - 1][1];
+// tider inne i repliker (s från replikens start): lovn = "Ett löv … två löv … tre löv" / "One leaf… two leaves… three leaves" (whisper + silencedetect)
+export const ORD = { lovn: EN ? [1.35, 2.60, 3.96] : [1.74, 2.83, 3.95] };
 export const GLES = 1.0, PAUS = 0.6, GISS = 3.0;   // reaktionsslaget i radens slut, luften mellan repliker, gisspausen
 
 const Y = 0.075, F = (p, e = 'glad', po = {}) => ({ p, e, po }), PUSH = { rikt: -0.8, bada: 1 };
@@ -69,9 +75,18 @@ const G1 = [0, 0.46], G2 = [-0.18, 0.46], G3 = [-0.4, 0.46], GS = [-0.36, 0.42];
 const START = { vy: 'bord', parm: 0, kort: 0, fig: null, plockat: [], fjarde: 0, skaka: null, lost: {}, karra: null, atit: 0, kratta: null, hog1: 1, hog2: 0, ig: null, marklov: 0, yra: 0, drag: null, tacke: 0, kontur: null, delar: 0, siffra: null, glimt: null, zz: null };
 const ENG = { siffra: null, glimt: null, zz: null, skaka: null };   // gäller bara sin rad
 // en rad: rep = [replik, luft före]; d räknas ur replikerna + svans
-function R(id, plats, rep, svans, bild, s = {}, ljud = []) {
-  let t = 0; const malin = rep.map(([n, fore]) => { t += fore; const m = [n, +t.toFixed(2)]; t += L(n); return m; });
-  return { id, plats, bild, malin, ljud, ljudtext: ljud.map(l => l[0]).join(', ') || '–', d: +(t + svans).toFixed(2), s: { ...ENG, ...s } };
+// rävens engelska tagningar (rav-gullig-en) är 7–11 dB starkare än de svenska (ebur128): ner till samma nivå
+const EN_VOL = { 'rav-gullig/rav-gullig-1': 0.47, 'rav-gullig/rav-gullig-1b': 0.35, 'rav-gullig/rav-gullig-8': 0.27, 'rav-gullig/rav-gullig-8b': 0.38 };
+// EN: ljudens tider flyttas med Shannys längd (före repliken orörda, inne i den i proportion, efter den med skillnaden); fast = tiderna redan rätt.
+// enPaus 0,6 s bara där Shannys replik är kortare än Malins (som 068), annars 0
+function R(id, plats, rep, svans, bild, s = {}, ljud = [], fast = false) {
+  let t = 0, ts = 0; const karta = [];
+  const malin = rep.map(([n, fore]) => { t += fore; ts += fore; const m = [n, +t.toFixed(2)]; karta.push([ts, ts + LSV(n), t, t + L(n)]); t += L(n); ts += LSV(n); return m; });
+  const tid = x => { let d = 0; for (const [a, b, c, e] of karta) { if (x < a) break; if (x < b) return c + (x - a) * (e - c) / (b - a); d = e - b; } return x + d; };
+  if (EN && !fast) ljud = ljud.map(([f, x, ...v]) => [f, +tid(x).toFixed(2), ...v]);
+  if (EN) ljud = ljud.map(([f, x, v]) => [f, x, +(v * (EN_VOL[f] ?? 1)).toFixed(2)]);
+  const enPaus = rep.some(([n]) => L(n) < LSV(n)) ? 0.6 : 0;
+  return { id, plats, bild, malin, ljud, ljudtext: ljud.map(l => l[0]).join(', ') || '–', d: +(t + svans).toFixed(2), s: { ...ENG, ...s }, enPaus };
 }
 const rav = n => `rav-gullig/rav-gullig-${n}`;
 export const RADER = [
@@ -118,7 +133,7 @@ export const RADER = [
   R('37', 'Krattar', [[37, 0.4]], 0.4, 'Två tag till', { vy: 'krattar', fig: F(G3, 'glad', PUSH), kratta: krGrepp(G3), marklov: 0, drag: [G3[0] - TASS - 0.1, 0.46] }, [['kratta/kratta-2', 0.3, 0.45], ['kratta/kratta-3', 1.2, 0.45]]),
   R('38', 'Den stora högen', [[38, 0.5]], 2.2, 'Stor hög, räven jätteglad, två små skutt', { vy: 'ny-bred', drag: null, hog2: 1.1, fig: F([-0.26, 0.42], 'jatteglad', { strack: 0.02 }), kratta: [KF.p[0] + 0.3, KF.p[1] + 0.05, 0.32], ig: { p: IG, o: 'oppen' } }, [['glimt/glimt-1', 0.2, 0.35], ['rav-fniss/rav-fniss-3', 2.4, 0.6]]),
   R('39', 'Högen, närbild', [[39, 1.0]], 1.6, 'Igelkotten går in mellan halvorna', { vy: 'ny', ig: { p: [HOG2[0] - 0.12, HOG2[1] + 0.035], o: 'smal' }, fig: F([-0.26, 0.42], 'glad') }, [['smasteg/smasteg-1', 0.2, 0.3], ['prassel-lov/prassel-lov-1', 0.9, 0.4]]),
-  R('40', 'Högen, räven', [[40, 0.8]], GLES, 'Rött, gult, brunt, ett på varje tal', { vy: 'ny-bred', fig: F(GS, 'glad', PUSH), ig: { p: [HOG2[0] + 0.12, HOG2[1] + 0.035], o: 'blund' }, tacke: 3, siffra: [[1, [HOG2[0] - 0.12, Y + 0.27, HOG2[1] + 0.09]], [2, [HOG2[0], Y + 0.3, HOG2[1] + 0.09]], [3, [HOG2[0] + 0.12, Y + 0.27, HOG2[1] + 0.09]]] }, [['prassel-lov/prassel-lov-1', 2.3, 0.3], ['prassel-lov/prassel-lov-1', 3.4, 0.3], ['prassel-lov/prassel-lov-1', 4.6, 0.3]]),
+  R('40', 'Högen, räven', [[40, 0.8]], GLES, 'Rött, gult, brunt, ett på varje tal', { vy: 'ny-bred', fig: F(GS, 'glad', PUSH), ig: { p: [HOG2[0] + 0.12, HOG2[1] + 0.035], o: 'blund' }, tacke: 3, siffra: [[1, [HOG2[0] - 0.12, Y + 0.27, HOG2[1] + 0.09]], [2, [HOG2[0], Y + 0.3, HOG2[1] + 0.09]], [3, [HOG2[0] + 0.12, Y + 0.27, HOG2[1] + 0.09]]] }, (EN ? ORD.lovn.map(o => +(0.8 + o - 0.24).toFixed(2)) : [2.3, 3.4, 4.6]).map(x => ['prassel-lov/prassel-lov-1', x, 0.3]), true),
   R('41', 'Närbild', [[41, 1.0]], 2.0, 'Igelkotten blundar, högen andas', { vy: 'ny', fig: F([-0.26, 0.42]), zz: [HOG2[0] + 0.2, Y + 0.2, HOG2[1] + 0.05] }, [['snark-pip/snark-pip-2', 2.6, 0.4]]),
   R('42', 'Kärran, halvbild', [[42, 2.8]], 1.6, 'Räven tar det gröna äpplet, tuggar tyst, tittar mot högen', { vy: 'ater', fig: F([KF.p[0] + 0.12, 0.06], 'mums', { armar: [0, 0] }), atit: 1, lost: { gront: [KF.p[0] + 0.12, Y + 0.185, 0.16] } }, [['nom/nom-2', 1.6, 0.25], ['nom/nom-2', 6.1, 0.2]]),
   R('42b', 'Hela uppslaget', [[48, 2.6]], 1.2, 'Äpplet är slut. Kameran glider ut till hela uppslaget, räven ser sig om, nickar', { vy: 'uppslag', fig: F([KF.p[0] + 0.12, 0.06], 'glad'), lost: {} }, [['glimt/glimt-1', 1.2, 0.3]]),

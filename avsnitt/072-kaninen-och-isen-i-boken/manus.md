@@ -6,9 +6,16 @@ Den tredje vinterboken i **Kritans bok** ([`format/kritans-bok.md`](../../format
 
 | Grind | Status | Underlag |
 |---|---|---|
-| 1 · Manus | ⏳ **klart för granskning 2026-12-04.** Sanna bad om *"2 new winter episodes"* och godkände idén med ankan (*"Ja, båda"*), sedan: *"nej använd alltid kaninen för vinter"*. Omskrivet med kaninen | den här filen, [`rost.txt`](rost.txt) |
-| 2 · Rekvisita | inte börjad | *Nya saker* nedan |
-| 3–6 | inte började | – |
+| 1 · Manus | ✅ **godkänd av Sanna 2026-12-04** (*"Ja, båda"*, efter kaninen, ankungen och tredje teckningen). Sanna bad om *"2 new winter episodes"* och godkände idén med ankan (*"Ja, båda"*), sedan: *"nej använd alltid kaninen för vinter"*. Omskrivet med kaninen | den här filen, [`rost.txt`](rost.txt) |
+| 2 · Rekvisita | ✅ godkänd av Sanna 2026-12-04: skridskorna (kod ur fötterna), kälken tagning 3 (ersatte sparken) | [`bildlista.md`](bildlista.md) |
+| 3 · Röst | ✅ godkänd av Sanna 2026-12-04 (*"yes approved"*). Malins tagning 1 gjord 2026-12-04 (Eleven **v4**, en tagning, 99,6 s), delad i 43 filer med `dela-tagning.py`, toppnormaliserad −3 dBFS, kontrollerad med whisper. Original, inspelningsskript och odelade i `produktion/ljud-original/roster/072/`. | `assets/ljud/roster/kaninen-och-isen-i-boken/` |
+| 4 · Ljud | ✅ godkänd av Sanna 2026-12-04 (*"Kör på förslagen"*): `is-glid` 1–3 och `knack-is` 1–2 nya ur Openverse (CC0), resten finns | [`ljud-effekter.md`](ljud-effekter.md), `ljud/provlyssna-072.m4a` |
+| 5 · Animatik | ⏳ klar 2026-12-04, väntar på Sannas ja. **Kälken struken** (Sanna 2026-12-04, under grind 5: *"remove the släde and bunny will åka skidskor on ice"*): raderna 20–24 och 40 stryks, kaninen åker skridskor hela andra halvan, *"Glid, glid … stopp!"* tre gånger på skridskorna. Ingen ny rösttagning. 40 bilder, 2:50 | `storyboard/animatik.mp4`, `storyboard/index.html`, `storyboard/kontaktark.jpg` |
+| 6 | inte började | – |
+
+## Ändring 2026-12-04: ingen kälke
+
+Sanna strök kälken under grind 5. Efter drivan (19) reser sig kaninen, kliver försiktigt ut på isen igen, tar sats och glider lugnt: *"Glid, glid … stopp!"* (25, 30, 32). Raderna 20–24 (*"Det går för fort …"*, kälken ritas, tack, sitter) och 40 (*"Hej då, kälken!"*) används inte; tagningarna ligger kvar. Kritan ritar nu två saker: skridskorna och de små skridskorna. Gisspauserna blir tre (skridskorna, vem som piper, de små skridskorna). Ankungen är vänd åt höger och speglas aldrig, så den gömmer sig bakom en **liten driva vid dammens vänstra bakkant** och glider åt höger längs bortre kanten. Kaninens glidturer (fram, vänstra änden, bortre kanten) och den första mot drivan bildar ringen. Tabellerna nedan är grind 1-versionen.
 
 ## Kort
 
@@ -19,12 +26,12 @@ Den tredje vinterboken i **Kritans bok** ([`format/kritans-bok.md`](../../format
 | **Figurer (1)** | **Kaninen** ([`kaninen-kanel`](../../karaktarer/kaninen-kanel.md), ✅ referensark klart, rörs inte), v2-riggen som i 064 och 066, med pannbandet från 064 på huvudet |
 | **Statister (1)** | **gula ankungen** från 067 ([`ankunge-gul`](../../rekvisita/ankunge-gul.md), delarna och koden i `avsnitt/067-grodan-och-badbollen-i-boken/prov/ankunge/`): från sidan, näbben, vingen, benen och huvudet rör sig, ögat i kod. Bara pip, som i 067. Sanna 2026-12-04: inte fågeln i båda böckerna, *"maybe a little duck wants to åka skridskor"* |
 | **Plats (1)** | vinteruppslaget från 064 (snö på kullarna, det kala trädet till höger) med **062:s damm** i mitten, frusen: ljusblå is med glans i kod. En **snödriva** vid dammens högra kant. Inget platsbyte |
-| **Kritans tre teckningar** | 1) **skridskorna** (två kängor med skenor, **skenan först**) · 2) **sparken** (sparkstötting: medarna först, sedan stolen och handtaget) · 3) **små skridskor** till ankungen (samma bild, liten). Alla tre löser ett problem (Sanna 2026-12-04: *"incl some kritan ritar to solve problems too"*) |
-| **Nya saker (2)** | skridskorna och sparken, Flow i grind 2. Allt annat finns (067:s ankunge, 064:s snö och träd, 062:s damm, `snotuss`) |
+| **Kritans tre teckningar** | 1) **skridskorna** (två kängor med skenor, **skenan först**) · 2) **kälken** (träkälke: medarna först, sedan sitsen och snöret; Sanna 2026-12-04 bytte sparken mot en kälke) · 3) **små skridskor** till ankungen (samma bild, liten). Alla tre löser ett problem (Sanna 2026-12-04: *"incl some kritan ritar to solve problems too"*) |
+| **Nya saker (2)** | skridskorna och kälken, Flow i grind 2. Allt annat finns (067:s ankunge, 064:s snö och träd, 062:s damm, `snotuss`) |
 | **I kod** | isen och glansen, spåren efter skridskorna (vita streck som blir en ring), snön på kaninens öron, snöpuffen i drivan, ankungens öga (067:s kod), skimret, siffrorna 1, 2, 3 i krita, bokens öppning och stängning |
 | **Musik** | ingen ny. Bokens E i intro och slut (`musik.sh`), `skog-lugn-1` lågt under |
-| **Kärna** | Kaninen skuttar ut på dammen, men dammen har frusit. Den halkar och dimper ner på rumpan. Isen är hal, kall och hård: knack, knack. Kritan ritar skridskor. Det går fort, för fort, och kaninen glider rakt in i snödrivan. Kritan ritar en spark att hålla i, och nu kan den stanna: *"Glid, glid … stopp!"* Det piper bakom snödrivan: en liten gul ankunge vaggar ut på isen och halkar, den också. Ankungen vill också åka skridskor, så kritan ritar små, små skridskor åt den, och de glider tillsammans. Sist glittrar spåren: kaninen har ritat en stor ring i isen. Hej då, och boken stängs |
-| **Barnet** | gissar fyra gånger (skridskorna, sparken, vem som piper, de små skridskorna), lär sig att is är hal, kall och hård, fort och sakta, räknar till tre och ser en ring |
+| **Kärna** | Kaninen skuttar ut på dammen, men dammen har frusit. Den halkar och dimper ner på rumpan. Isen är hal, kall och hård: knack, knack. Kritan ritar skridskor. Det går fort, för fort, och kaninen glider rakt in i snödrivan. Kritan ritar en kälke att sitta på, och nu glider den lugnt och stannar: *"Glid, glid … stopp!"* Det piper bakom snödrivan: en liten gul ankunge vaggar ut på isen och halkar, den också. Ankungen vill också åka skridskor, så kritan ritar små, små skridskor åt den, och de glider tillsammans. Sist glittrar spåren: kaninen har ritat en stor ring i isen. Hej då, och boken stängs |
+| **Barnet** | gissar fyra gånger (skridskorna, kälken, vem som piper, de små skridskorna), lär sig att is är hal, kall och hård, fort och sakta, räknar till tre och ser en ring |
 | **Favoriter** | 🐰 kanin · ⛸️ skridskor · 🐥 ankunge · ❄️ is |
 
 **Så skiljer den sig från 064 och 066:** ingen snögubbe, inga snöbollar, ingen pulka, inga vantar, inget pannband, inga fåglar, ingen fika. Kylan är inget problem här: problemet är att isen är hal och att det går för fort.
@@ -43,7 +50,7 @@ Bakifrån och fram. Luftigt som 064 efter 28/11: inga granar eller buskar som fy
 | **Ankungen** bakom snödrivan | 067:s ankunge, vänd åt höger, gömd bakom drivans bakre halva tills rad 27 | finns |
 | **Snödrivan** vid dammens högra kant | `snotuss` uppskalad eller vit kritkulle i kod, delad i bakre och främre halva så att kaninen kan försvinna **in** i den | kod |
 | **Skridskorna** | på fötterna läggs de på i kod och följer fotens vridpunkt | **ny** |
-| **Sparken** | står på isen, kaninen bakom med tassarna på handtaget | **ny** |
+| **Kälken** | står på isen, kaninen sitter på den | **ny** (`rekvisita/kalke.md`) |
 | Kaninen | v2-riggen, sist upp | finns |
 
 ## Så rör det sig
@@ -57,12 +64,12 @@ Rörelsen börjar före Malin (0,4–0,8 s), frågorna kommer före. Riktiga ste
 | Skridskorna på | Kaninen lyfter ena foten, skridskon poppar på (`pop`), sedan den andra. Fötterna står stilla på marken medan det händer |
 | Glida | Hela figuren flyttas, benen stilla, kroppen lutar 4° framåt, öronen släpar efter. Spåret ritas efter skenorna. **Ansats:** hukar och gungar en gång innan första glidningen |
 | In i drivan | Glidningen tar inte slut: kaninen glider in mellan drivans halvor, **puff** (snötussar i kod), bara öronspetsarna syns. Paus 1 s. Sedan kommer den upp med en snötuss på öronen och skakar den av sig (två små vickningar, snön faller **utanför** kroppen) |
-| Sparken | Kaninen står på medarna bakom stolen, båda tassarna framåt mot handtaget (`rikt`, `bada 1`, som när kaninen knuffar snöbollarna i 064). Kaninen och sparken är **en grupp** som glider som ett stycke. Tassarna ligger **framför** handtaget |
-| Stopp | sparken saktar in, kaninen gungar fram en gång och tillbaka. Ingen studs |
-| Ankungen | vaggar fram bakom snödrivan med korta steg (vänd åt höger, speglas aldrig), sätter foten på isen, fötterna glider 0,3 s och den sätter sig på stjärten. Paus 0,8 s. Den försöker resa sig, fötterna glider isär. Kritan ritar de små skridskorna bredvid den, de läggs på fötterna i kod som kaninens. Sedan glider ankungen bredvid sparken, lite efter, och gungar vid stoppen |
+| Kälken | Kaninen sitter på sitsen (`sitter`, sitta i ett fordon i `lk-figur`), fötterna fram mot bågen. Kaninen och kälken är **en grupp** som glider som ett stycke, lätt nedför mot dammens mitt. Rumpan ligger **på** sitsen, inte i den |
+| Stopp | kälken saktar in, kaninen gungar fram en gång och tillbaka. Ingen studs |
+| Ankungen | vaggar fram bakom snödrivan med korta steg (vänd åt höger, speglas aldrig), sätter foten på isen, fötterna glider 0,3 s och den sätter sig på stjärten. Paus 0,8 s. Den försöker resa sig, fötterna glider isär. Kritan ritar de små skridskorna bredvid den, de läggs på fötterna i kod som kaninens. Sedan glider ankungen bredvid kälken, lite efter, och gungar vid stoppen |
 | Ringen | spåren efter tre glidturer bildar tillsammans en sluten ring. På *"ring"* glittrar den runt, ett varv |
 
-**Prov S1 (stillbilder, före allt annat):** kaninen med tassarna på sparkens handtag i tre lägen (står, glider, stannar). Handtagets höjd mäts ur riggen i 064:s knuffpose och **sparken görs efter armarna**, inte tvärtom. **Reserv:** kaninen sitter på sparkens stol (sitta i ett fordon, `lk-figur`) och sparken glider av sig själv, lätt nedför.
+**Prov S1 (stillbilder, före allt annat):** kaninen sittande på kälken i tre lägen (sätter sig, glider, stannar). Sitsens höjd mäts mot riggens `sitter`-pose; **kälken skalas i kod**, inte kaninen.
 
 **Inget går genom något:** täta bilder (6/s) vid halkningen, tassen mot isen, skridskorna på fötterna, drivan, handtaget och stoppen.
 
@@ -89,12 +96,12 @@ Rörelsen börjar före Malin (0,4–0,8 s), frågorna kommer före. Riktiga ste
 | 17 | Halvbild: det går fortare, kaninen vickar, fortare … | Oj, oj, det går fort! | `glid`, `kanin-ny-ja-1` |
 | 18 | Kaninen glider rakt in i snödrivan, **puff**, bara öronspetsarna syns. **Paus 1 s** | Oj! Rakt in i snön! | `puff-1` |
 | 19 | Kaninen kommer upp med snö på huvudet, skakar av den | Ha ha! Kaninen har snö på öronen. | `kanin-ny-fniss-1` |
-| 20 ✱ | Närbild: kaninen tittar på isen, sedan på oss. *Pausen:* skakar på huvudet | Det går för fort. Kan du inte stanna, kaninen? | `kanin-ny-fragande-2` |
-| 21 | Kritan ritar två långa medar, sedan stolen och handtaget. **Gisspaus 3 s** | Kritan ritar något att hålla i. Vad blir det? | `krita-ritar` |
-| 22 | Sparken fylls i, står klar 0,4 s före namnet | En spark! Varsågod, kaninen. | `glitter`, `pop`, `kanin-ny-fortjust-1` |
-| 23 | Kaninen nickar och ställer sig bakom sparken, tassarna på handtaget | Tack för sparken, kritan! | `kanin-ny-ja-1` |
-| 24 | Halvbild: kaninen står stadigt, blicken mot isen | Nu kan kaninen hålla i sig. | – |
-| 25 | Ansats, sedan glider sparken lugnt, saktar in och **stannar på "stopp"**. Klistermärket 1 | Glid, glid … stopp! | `glid` |
+| 20 ✱ | Närbild: kaninen tittar på isen, sedan på oss. *Pausen:* skakar på huvudet | Det går för fort. Vill du sitta ner, kaninen? | `kanin-ny-fragande-2` |
+| 21 | Kritan ritar två långa medar med bågen, sedan sitsen och snöret. **Gisspaus 3 s** | Kritan ritar något att sitta på. Vad blir det? | `krita-ritar` |
+| 22 | Kälken fylls i, står klar 0,4 s före namnet | En kälke! Varsågod, kaninen. | `glitter`, `pop`, `kanin-ny-fortjust-1` |
+| 23 | Kaninen nickar och sätter sig på kälken | Tack för kälken, kritan! | `kanin-ny-ja-1` |
+| 24 | Halvbild: kaninen sitter på kälken, blicken mot isen | Nu sitter kaninen på kälken. | – |
+| 25 | Kälken glider lugnt nedför över isen, saktar in och **stannar på "stopp"**. Klistermärket 1 | Glid, glid … stopp! | `glid` |
 | 26 | Kaninen står stilla. Det piper bakom snödrivan, kaninen tittar dit. **Gisspaus 3 s**, en liten gul stjärt syns ovanför drivan efter 2 s | Pip, pip. Vem är det som piper? | ankungens pip (067) |
 | 27 | Ankungen vaggar fram, sätter foten på isen, glider och sätter sig på stjärten. **Paus 0,8 s** | En ankunge! Den halkar också! | ankungens pip, `kanin-ny-fniss-1` |
 | 28 | Kaninen vinkar, ankungen skakar på sig | Hej, ankungen! En liten gul ankunge. | `kanin-ny-hej-2` |
@@ -102,7 +109,7 @@ Rörelsen börjar före Malin (0,4–0,8 s), frågorna kommer före. Riktiga ste
 | 29b | Kritan ritar två små, små skenor bredvid ankungen. **Gisspaus 3 s** | Kritan ritar något litet, litet. Vad blir det? | `krita-ritar` |
 | 29c | De små skridskorna fylls i och poppar på ankungens fötter | Små skridskor! Varsågod, ankungen. | `glitter`, `pop`, ankungens pip |
 | 29d | Ankungen gungar glatt, kaninen nickar | Tack, kritan! *(rad 14:s tagning)* | `kanin-ny-ja-1` |
-| 30 | Kaninen glider igen, ankungen glider bredvid. **Stopp**. Klistermärket 2 | Glid, glid … stopp! | `glid` |
+| 30 | Kaninen glider igen på kälken, ankungen glider bredvid. **Stopp**. Klistermärket 2 | Glid, glid … stopp! | `glid` |
 | 31 | Halvbild: ankungen glider förbi kaninen och stannar | Ankungen åker också skridskor! | ankungens pip |
 | 32 | Kaninen glider runt dammens andra sida. **Stopp**. Klistermärket 3 | Glid, glid … stopp! | `glid`, `kanin-ny-fortjust-1` |
 | 33 | Kameran glider upp, helbild över dammen: spåren bildar en ring som glittrar ett varv **på "ring"** | Titta! Kaninen har ritat en stor ring i isen. | `glitter` |
@@ -112,14 +119,14 @@ Rörelsen börjar före Malin (0,4–0,8 s), frågorna kommer före. Riktiga ste
 | 37 | Samma | Ja, gör det! | – |
 | 38 | Kameran glider ut lite | Då säger vi hej då. | – |
 | 39 | Ankungen på sina små skridskor, piper | Hej då, ankungen! | ankungens pip |
-| 40 | Sparken, glimt | Hej då, sparken! | `glimt` |
+| 40 | Kälken, glimt | Hej då, kälken! | `glimt` |
 | 41 | Dammen, glansen | Hej då, dammen! | `glimt` |
 | 42 | Halvbild, kaninen vinkar, armen bakom kroppen snett ut förbi kanten | Och hej då, kaninen! Vi ses! | `kanin-ny-fortjust-1` |
 | 43 | Kameran glider ut, korten fälls ner, kaninen först, pärmen slås igen (`SLUTET`, 3,05 s) | – | `prassel-tyg`, `landa-mjuk`, musik E |
 
 ## Gissa, lära, lugnt
 
-- **Gissa:** fyra gisspauser på 3 s: skridskorna (*"något långt och rakt"*), sparken (*"något att hålla i"*), vem som piper och de små skridskorna (*"något litet, litet"*). Ankungens stjärt syns ovanför drivan i slutet av pausen.
+- **Gissa:** fyra gisspauser på 3 s: skridskorna (*"något långt och rakt"*), kälken (*"något att sitta på"*), vem som piper och de små skridskorna (*"något litet, litet"*). Ankungens stjärt syns ovanför drivan i slutet av pausen.
 - **Lära, en gång var:** is är hal (06), hård (08) och kall (09) · fort och sakta (17, 25) · en liten gul ankunge (28) · räkna till tre (klistermärkena 1, 2, 3 på stoppen) · en ring (33).
 - **Lugnt:** `GLES` 1,0 s. Glidningarna är lugna utom den för snabba (17–18). Andra halvan blir lugnare, ankungen åker med.
 - **Visa, vänta, säg:** foten glider före *"halkade"*, knackningen före *"Knack, knack"*, ansats före varje glidning, tystnad efter dunsen och efter drivan.
@@ -148,11 +155,11 @@ Malin – Professional Swedish Narration, **Eleven v4** (`eleven_v4`, språk sv)
 [surprised] Oj, oj, det går fort!
 [surprised] Oj! Rakt in i snön!
 [chuckles] Ha ha! Kaninen har snö på öronen.
-[curious] Det går för fort. Kan du inte stanna, kaninen?
-[curious] Kritan ritar något att hålla i. Vad blir det?
-[happy] En spark! Varsågod, kaninen.
-[happy] Tack för sparken, kritan!
-[warmly] Nu kan kaninen hålla i sig.
+[curious] Det går för fort. Vill du sitta ner, kaninen?
+[curious] Kritan ritar något att sitta på. Vad blir det?
+[happy] En kälke! Varsågod, kaninen.
+[happy] Tack för kälken, kritan!
+[warmly] Nu sitter kaninen på kälken.
 [playfully] Glid, glid … stopp!
 [curious] Pip, pip. Vem är det som piper?
 [surprised] En ankunge! Den halkar också!
@@ -169,12 +176,12 @@ Malin – Professional Swedish Narration, **Eleven v4** (`eleven_v4`, språk sv)
 [cheerfully] Ja, gör det!
 [warmly] Då säger vi hej då.
 [warmly] Hej då, ankungen!
-[warmly] Hej då, sparken!
+[warmly] Hej då, kälken!
 [warmly] Hej då, dammen!
 [happy] Och hej då, kaninen! Vi ses!
 ```
 
-**Lyssna extra på:** *"skridskor"*, *"sparken"* (inte "sparkar"), *"Knack, knack"* (två korta, inte utdragna) och *"stopp"*. Ord att mäta: *"stopp"* (25, 30, 32) och *"ring"* (33).
+**Lyssna extra på:** *"skridskor"*, *"kälken"* (inte "kälkar"), *"Knack, knack"* (två korta, inte utdragna) och *"stopp"*. Ord att mäta: *"stopp"* (25, 30, 32) och *"ring"* (33).
 
 ## Längd, uppskattad
 
@@ -183,7 +190,7 @@ Malin – Professional Swedish Narration, **Eleven v4** (`eleven_v4`, språk sv)
 ## Regelkoll
 
 - [x] En riggad figur, en statist som redan finns (ankungen från 067), en plats
-- [x] Två nya saker (skridskorna, sparken), högst två
+- [x] Två nya saker (skridskorna, kälken), högst två
 - [x] Tre kritteckningar, alla saker som löser ett problem, aldrig figuren. De små skridskorna är samma bild som de stora
 - [x] Inga djurnamn i repliker eller filnamn
 - [x] Alla 43 repliker har v4-tagg, ingen `[excited]`, `[softly]` eller `[gently]`
@@ -195,15 +202,15 @@ Malin – Professional Swedish Narration, **Eleven v4** (`eleven_v4`, språk sv)
 - [x] Inget läskigt: halkningen och drivan är mjuka och följs av skratt. Ingen ny musik
 - [ ] **Avsteg: huvudsaken.** Ingenting saknas från början, som i 066 och 069: isen finns, och kritans första teckning är skridskorna, som också är siluetten
 - [ ] **Avsteg: två små problem** (isen är hal, det går för fort), som 059, 063 och 069
-- [ ] **Kaninen på is** är rigg-risken: sparken måste passa armarnas höjd (prov S1). Mindre risk än med ankan: 064:s knuffpose finns
+- [ ] **Kaninen på is** är rigg-risken: kaninen ska sitta på kälkens sits (prov S1). Liten risk: `sitter` och sitta i ett fordon finns i riggen
 
-## Rad till `harriets-favoriter.md` (läggs in när Sanna säger till)
+## Rad till `harriets-favoriter.md` (inlagd 2026-12-04)
 
-`| **Kaninen och isen i boken** → 072 (plan, grind 1) | Kritans bok, den tredje vinterboken: dammen har frusit, kaninen halkar, kritan ritar skridskor och en spark, "Glid, glid … stopp!", ankungen som halkar och får små skridskor, en stor ring i isen. | Kanel | Vinteruppslaget med dammen | – |`
+`| **Kaninen och isen i boken** → 072 (plan, grind 1) | Kritans bok, den tredje vinterboken: dammen har frusit, kaninen halkar, kritan ritar skridskor och en kälke, "Glid, glid … stopp!", ankungen som halkar och får små skridskor, en stor ring i isen. | Kanel | Vinteruppslaget med dammen | – |`
 
 ## Öppet (förslag i parentes)
 
-1. **Sparken eller något annat att hålla i?** (Sparken: svensk, rolig, går att glida med. Alternativ: ett räcke längs dammkanten, enklare för armarna men tråkigare.)
+1. ~~Sparken eller något annat?~~ **Kälken** (Sanna 2026-12-04, tagning 3).
 2. **Ankungen eller en uggla?** (Ankungen: den finns från 067, den hör hemma vid dammen, och 073 har redan en fågel.)
 3. **Ringen eller ett hjärta?** (Ringen: en form småbarn känner igen, och den blir av sig själv efter tre glidturer.)
 4. **Ska kaninen bada till sist?** Kritan kunde rita ett hål i isen. (Nej: ett hål i isen är inget att visa små barn.)

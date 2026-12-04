@@ -17,11 +17,11 @@
 17-det-gar-fort  [surprised] Oj, oj, det går fort!
 18-rakt-in-i-snon  [surprised] Oj! Rakt in i snön!
 19-sno-pa-oronen  [chuckles] Ha ha! Kaninen har snö på öronen.
-20-kan-du-inte-stanna  [curious] Det går för fort. Kan du inte stanna, kaninen?
-21-nagot-att-halla-i  [curious] Kritan ritar något att hålla i. Vad blir det?
-22-en-spark  [happy] En spark! Varsågod, kaninen.
-23-tack-for-sparken  [happy] Tack för sparken, kritan!
-24-halla-i-sig  [warmly] Nu kan kaninen hålla i sig.
+20-vill-du-sitta-ner  [curious] Det går för fort. Vill du sitta ner, kaninen?
+21-nagot-att-sitta-pa  [curious] Kritan ritar något att sitta på. Vad blir det?
+22-en-kalke  [happy] En kälke! Varsågod, kaninen.
+23-tack-for-kalken  [happy] Tack för kälken, kritan!
+24-sitter-pa-kalken  [warmly] Nu sitter kaninen på kälken.
 25-glid-stopp-1  [playfully] Glid, glid … stopp!
 26-vem-piper  [curious] Pip, pip. Vem är det som piper?
 27-ankungen-halkar  [surprised] En ankunge! Den halkar också!
@@ -38,6 +38,6 @@
 37-ja-gor-det  [cheerfully] Ja, gör det!
 38-da-sager-vi-hej-da  [warmly] Då säger vi hej då.
 39-hej-da-ankungen  [warmly] Hej då, ankungen!
-40-hej-da-sparken  [warmly] Hej då, sparken!
+40-hej-da-kalken  [warmly] Hej då, kälken!
 41-hej-da-dammen  [warmly] Hej då, dammen!
 42-hej-da-kaninen  [happy] Och hej då, kaninen! Vi ses!

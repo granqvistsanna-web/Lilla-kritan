@@ -63,6 +63,19 @@ const mal = (X = null) => p.evaluate(([B, FIGUR, X]) => {
   if (kr && Math.max(h, kr.right) - Math.min(l, kr.left) < B) { l = Math.min(l, kr.left); h = Math.max(h, kr.right); }
   return (l + h) / 2;
 }, [B, FIGUR, X]);
+// Line boil 2,5 px i den färdiga bilden (Sanna 2026-12-04): fönstret förstoras DSF (1,78) gånger, så värdet blir 2,5 / zoom / DSF varje
+// bildruta, med zoomen ur #kamera (eller --kam). Sätts oberoende av scenens eget värde: äldre scener (020–022) har 5/zoom.
+// Utan #kamera: scenens värde delat med DSF (ett värde scenen satt känns igen på att det inte är vårt eget senast skrivna).
+const boil = kam => p.evaluate(([kam, DSF]) => {
+  const d = document.querySelector('#boil feDisplacementMap') ?? document.getElementById('brus')?.nextElementSibling;
+  if (!d) return 'ingen boil hittad';
+  const s = d.getAttribute('scale'), k = document.getElementById('kamera')?.getScreenCTM();
+  if (s !== window.__boilUt) window.__boilIn = +s;
+  const z = kam ? 2.5 / window.__boilKam : k ? Math.hypot(k.a, k.b) : null;
+  window.__boilUt = String((z ? 2.5 / z : window.__boilIn) / DSF);
+  d.setAttribute('scale', window.__boilUt);
+  return `boil ${s} → ${window.__boilUt} (zoom ${z?.toFixed(2) ?? '?'})`;
+}, [kam, DSF]).then(r => process.env.BOIL_LOGG && console.error(r));
 let x = null;
 const ruta = async t => {
   await p.evaluate(t => window.seek(t), t);
@@ -70,9 +83,10 @@ const ruta = async t => {
   if (k) await p.evaluate(([z, X, Y]) => {
     const kam = document.getElementById('kamera'), ty = z < 1 ? 1080 - 1080 * z : Math.max(1080 - 1080 * z, Math.min(0, 540 - Y * z));
     kam.setAttribute('transform', `translate(${960 - X * z} ${ty}) scale(${z})`);
-    document.querySelector('#boil feDisplacementMap')?.setAttribute('scale', 2.5 / z * 0.5625);   // 2,5 px i den färdiga 1080-bilden (DSF 1,78)
+    window.__boilKam = 2.5 / z;   // scenens värde för den här zoomen; boil() nedan räknar om det till den färdiga bilden
     const pl = document.querySelector('#platta image'); if (z < 1 && pl) { const s = pl.cloneNode(); s.setAttribute('transform', 'scale(1 -1)'); pl.before(s); }
   }, k.f.map((v, i) => { const u = (t - k.a) / (k.b - k.a); return v + (k.t[i] - v) * u * u * (3 - 2 * u); }));
+  await boil(!!k);
   const fast = k ? [0, 0, 960] : FAST.find(([a, b]) => t >= a && t < b), mot = MOTIV.find(([a, b]) => t >= a && t < b);
   const m = fast ? fast[2] : (await mal(mot ? mot[2] : null)) ?? 960;
   if (x == null || fast?.[3] || Math.abs(m - x) > 250) x = m;          // klipp

@@ -1,0 +1,15 @@
+1
+00:00:00,296 --> 00:00:03,456
+What are you going to do with the triangle?
+
+2
+00:00:06,306 --> 00:00:09,836
+Oh! The triangle is a hat!
+
+3
+00:00:11,786 --> 00:00:14,066
+A pointy hat!
+
+4
+00:00:17,516 --> 00:00:20,566
+Oops! There goes the hat!

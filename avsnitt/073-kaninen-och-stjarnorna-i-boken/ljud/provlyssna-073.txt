@@ -1,0 +1,33 @@
+   0.0 s  månsken tänds (06)                           maansken-1
+   4.2 s  månsken tänds                                maansken-2
+   8.0 s  stjärnan fylls i (13)                        glitter-1
+   9.5 s  stjärna tänds på "blink" (16,17)             tindra-3
+  11.3 s  stjärna tänds                                tindra-4
+  13.0 s  glimt (15, 21, 28, hej då)                   glimt-1
+  16.0 s  glimt                                        glimt-2
+  19.0 s  stjärnfall (18) NY                           stjarnfall-1
+  21.4 s  stjärnfall långsammare NY                    stjarnfall-2
+  24.1 s  stjärnfall mjukt svep NY                     stjarnfall-3
+  27.6 s  hopp i snö (16,17)                           knarr-sno-1
+  30.5 s  hopp i snö                                   knarr-sno-2
+  33.6 s  hej (08)                                     kanin-hej-4
+  35.2 s  ja, nick (09)                                kanin-ny-ja-1
+  37.6 s  frågande (11)                                kanin-ny-fragande-1
+  40.0 s  förtjust (13)                                kanin-ny-fortjust-1
+  42.4 s  tack (14, 29d)                               kanin-tack-1
+  44.0 s  jippi (17)                                   kanin-ny-jippi-1
+  46.4 s  förtjust (19)                                kanin-ny-fortjust-2
+  48.8 s  hej till ekorren (25)                        kanin-ny-hej-2
+  51.2 s  förvånad (26)                                kanin-ny-fragande-2
+  53.6 s  fniss (27)                                   kanin-ny-fniss-1
+  56.0 s  brr (29)                                     kanin-ny-brr-1
+  58.4 s  gäspning (29, 31)                            gaspning-2
+  60.8 s  mmm under täcket (29c, 31)                   kanin-ny-mmm-1
+  63.2 s  hej då (37)                                  kanin-hejda-2
+  65.1 s  fågeln (23)                                  fagel-pip-1
+  66.3 s  fågeln hej då (36)                           fagel-pip-2
+  67.4 s  ekorren skuttar (25)                         hopp-mjuk-1
+  68.3 s  täcket glider på (29c)                       prassel-tyg-1
+  70.7 s  kritan ritar                                 krita-ritar-1
+  75.5 s  matta: skog-lugn-1-sus (utan fåglar, 8 s)    skog-lugn-1-sus
+  84.3 s  matta: vinterljud-2 (8 s)                    vinterljud-2

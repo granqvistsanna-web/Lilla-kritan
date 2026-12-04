@@ -1,0 +1,23 @@
+1
+00:00:01,503 --> 00:00:04,403
+Look! The crayon is drawing something!
+
+2
+00:00:11,403 --> 00:00:14,513
+A bar of soap! Here you go, little bear.
+
+3
+00:00:16,863 --> 00:00:18,303
+Thank you, crayon!
+
+4
+00:00:19,503 --> 00:00:20,703
+Let's wash!
+
+5
+00:00:28,003 --> 00:00:30,293
+Whoa! Slippery soap!
+
+6
+00:00:35,593 --> 00:00:37,833
+Ha-ha! Again!

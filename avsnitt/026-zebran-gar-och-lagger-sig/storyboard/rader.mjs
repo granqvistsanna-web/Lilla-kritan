@@ -7,7 +7,9 @@
 // Malins repliker: filnamn och text ur ../rost.txt. Längden (andra värdet) är null tills tagningen är delad och uppmätt;
 // då räknas den som 0,075 s per tecken (UPPSKATTAD). Mät med ffprobe och skriv in sekunderna.
 export const TITEL = 'Zebran går och lägger sig', ROSTMAPP = 'zebran-gar-och-lagger-sig';
-export const ROST = [
+// EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : [
   ['01-kritan-ritar', 2.17, 'Kritan ritar …'],
   ['02-vad-blir-det', 1.93, 'Hm … vad blir det nu?'],
   ['03-zebra', 2.53, 'Oj! En zebra!'],
@@ -49,11 +51,16 @@ export const ROST = [
   ['37-dar-ar-nallen', 1.79, 'Ja, där! Där är nallen!'],
   // Sanna 2026-11-13 "add VO var är nallen? kan du se?" (ElevenLabs v3, [curious], tagning a av två)
   ['38-var-ar-nallen-kan-du-se', 2.31, 'Var är nallen? Kan du se?'],
-];
+]; // slut på svenska ROST
 export const UPPSKATTAD = ROST.some(r => r[1] == null);
 export const L = n => ROST[n - 1][1] ?? Math.max(0.7, 0.075 * ROST[n - 1][2].length);
 // var ett ord börjar i repliken (s): uppmätt när tagningen finns (ORD), annars räknat på tecknen
-export const ORD = { 19: { 'Gäsp': 2.40, 'natt': 4.60 }, 20: { 'Gäsp': 1.92, 'natt': 4.30 }, 24: { 'Gäsp': 0.86, 'natt': 3.15 } };   // uppmätt 2026-11-11 (whisper-cli + silencedetect, tagning b)
+// Engelska (receptändring 3): samma svenska nycklar, så att scenen inte ändras; tiderna är var det engelska ordet börjar i Shannys fil
+// (whisper -ml 1, 4/12): Gäsp → "Yawn", natt → första "night" i "night-night", och närbildsorden (nara) månen → moon, kudde/kudden →
+// pillow, lampan → lamp, täcke → blanket, nallen → teddy. paus6 = pausen efter "Thank you, crayon!" (rad 6 och 18f): på svenska säger
+// barnet tack, på engelska säger Shanny det själv, så bara en kort reaktion. paus18a = pausen efter rad 25 (förut "Kan du också gäspa?").
+export const ORD = EN ? __ORD_EN__
+  : { 19: { 'Gäsp': 2.40, 'natt': 4.60 }, 20: { 'Gäsp': 1.92, 'natt': 4.30 }, 24: { 'Gäsp': 0.86, 'natt': 3.15 }, paus6: 2.5, paus18a: 4.0 };   // uppmätt 2026-11-11 (whisper-cli + silencedetect, tagning b)
 export const ord = (n, w) => ORD[n]?.[w] ?? L(n) * ROST[n - 1][2].indexOf(w) / ROST[n - 1][2].length;
 
 const GN = (kansla, o) => [null, o, 'gnagg-gullig: ' + kansla];   // zebrans ljudfamilj (manus.md "Zebrans röst")
@@ -81,7 +88,7 @@ export const RADER = [
     bild: 'Kritan kommer in och ritar kuddens kontur på sängens vänstra ände (4 s), väntar sedan bredvid och vajar: gisspaus 3 s', ljudtext: 'kritan ritar', ansikte: 'nyfiken' },
   { id: '5b', nara: [[10, 'kudde', 'KUDDE', 2.0]], still: 0.5, d: 1.3 + L(10) + 0.5, plats: 'Samma → halvbild', malin: [[10, 1.3]], ljud: [['glitter/glitter-1', 0.0]],
     bild: 'Den riktiga kudden fylls i inifrån. *Varsågod*', ljudtext: 'glitter', ansikte: 'förvånad' },
-  { id: '6', d: 0.2 + L(11) + 2.5 + L(12) + 1.2, plats: 'Halvbild', malin: [[11, 0.2], [12, 0.2 + L(11) + 2.5]], ljud: [GN('nyfiken', 0.4 + L(11))],
+  { id: '6', d: 0.2 + L(11) + ORD.paus6 + L(12) + 1.2, plats: 'Halvbild', malin: [[11, 0.2], [12, 0.2 + L(11) + ORD.paus6]], ljud: [GN('nyfiken', 0.4 + L(11))],
     bild: 'Zebran tittar på kudden, öronen reser sig. Paus 4 s: barnet säger tack. Efter *Tack!* nickar zebran', ljudtext: 'nyfiket gnägg', ansikte: 'nyfiken → jätteglad' },
   // Sanna 2026-11-12: ett litet nattbord vid sängen med ett glas vatten; zebran dricker innan han lägger sig (riggens plocka och dricka)
   { id: '6v', d: 0.3 + L(32) + 0.8 + 1.8 + 2.2 + 4.4, plats: 'Halvbild, nattbordet', malin: [[32, 0.3]], ljud: [['trav/trav-1', 0.3 + L(32) + 0.8, 0.8], ['slurp/slurp-3', 0.3 + L(32) + 0.8 + 1.8 + 2.2 + 1.45, 0.9], ['mmm/mmm-2', 0.3 + L(32) + 0.8 + 1.8 + 2.2 + 3.3, 0.8]],
@@ -113,7 +120,7 @@ export const RADER = [
     bild: 'Nallen skimrar tydligt, zebran ser den och blir jätteglad', ljudtext: '`tindra`, `gasp`', ansikte: 'jätteglad' },
   { id: '17', d: 2.4 + L(24) + 1.6 + 1.8, plats: 'Halvbild', malin: [[24, 2.4]], ljud: [['nalle-hopp/nalle-hopp-1', 0.3], ['puff/puff-2', 1.75, 0.6], GN('mysig suck', 2.4 + L(24))],
     bild: 'Nallen gör ett lugnt skutt från golvet upp i sängen och sätter sig bredvid zebran. Zebran gäspar på *"Gäsp"*', ljudtext: '`nalle-hopp`, mysig suck', ansikte: 'sömnig, gäspar' },
-  { id: '18a', d: 0.3 + L(25) + 4.0, plats: 'Halvbild', malin: [[25, 0.3]],
+  { id: '18a', d: 0.3 + L(25) + ORD.paus18a, plats: 'Halvbild', malin: [[25, 0.3]],
     bild: 'Zebran tittar på barnet. Paus 4 s: barnet gäspar', ljudtext: 'tyst i pausen', ansikte: 'sömnig' },
   { id: '18b', d: L(26) + 1.6, plats: 'Samma', malin: [[26, 0.0]], ljud: [['gaspning/gaspning-1', 0.05], GN('mysig suck', 0.3 + L(26))],
     bild: 'Zebran gäspar en gång till på *"Gääsp"*. **Leken (gäspa med). Shorten slutar här**', ljudtext: '`gaspning`, mysig suck', ansikte: 'gäspar → sömnig' },
@@ -124,7 +131,7 @@ export const RADER = [
     bild: 'Kritan kommer in och ritar täckets kontur på golvet framför sängen: kanten med bågarna, vecket och tre sömmar (4 s). Konturen står kvar 1,2 s medan kritan vajar', ljudtext: '`krita-ritar`', ansikte: 'nyfiken' },
   { id: '18e', nara: [[31, 'täcke', 'TACKE', 2.0]], still: 0.5, d: 1.3 + L(31) + 0.6, plats: 'Samma → halvbild', malin: [[31, 1.3]], ljud: [['glitter/glitter-1', 0.0], ['pling/pling-3', 1.3]],
     bild: 'Det riktiga täcket fylls i inifrån, skimrar. *Varsågod*', ljudtext: '`glitter`, `pling`', ansikte: 'förvånad → glad' },
-  { id: '18f', d: 0.2 + L(11) + 2.5 + L(12) + 1.2, plats: 'Halvbild', malin: [[11, 0.2], [12, 0.2 + L(11) + 2.5]], ljud: [GN('nyfiken', 0.4 + L(11))],
+  { id: '18f', d: 0.2 + L(11) + ORD.paus6 + L(12) + 1.2, plats: 'Halvbild', malin: [[11, 0.2], [12, 0.2 + L(11) + ORD.paus6]], ljud: [GN('nyfiken', 0.4 + L(11))],
     bild: 'Zebran tittar på täcket. Paus 2,5 s: barnet säger tack. Zebran nickar direkt på *Tack!*', ljudtext: 'nyfiket gnägg', ansikte: 'nyfiken → jätteglad' },
   { id: '19', nara: [[27, 'kudden', 'KUDDE', 1.6]], d: 0.7 + L(27) + 1.5, plats: 'Halvbild', malin: [[27, 0.7]], ljud: [GN('hej då', 0.9 + L(27))],
     bild: 'Zebran vinkar sömnigt (armen bakom kroppen, snett ut förbi kanten). **Hej då med vinkning**', ljudtext: 'mjukt hej då-gnägg', ansikte: 'sömnig, glad' },
@@ -138,3 +145,12 @@ export const GLES = 0.9;   // extra luft på varje rad med en replik (0,7 som 02
 // reaktion (Sanna 2026-11-12: "more cuts zoom close crops on thing on mention"); raden får 1 s extra för reaktionen efter klippet
 export const NARA_EXTRA = 1.0;
 for (const r of RADER) { if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLES; if (r.nara) r.d += NARA_EXTRA; }
+
+// Engelska (Sanna 4/12: "Shanny is overall a bit too fast. In between lines need pauses and time for reactions."): rösten saktas
+// aldrig ner (minnet malin-taltempo). I stället PAUS_EN efter varje rad med en replik och ett reaktionsslag SLAG_EN (s) efter frågor och
+// händelser, så att zebrans gnägg, nicken eller leendet hinner synas före nästa replik. Läggs sist i raden, så att allt inne i raden
+// (ljuden, ORD, närbilderna) står kvar på sina tider. Inte i ritintrot (01a–01c). Bara EN.
+export const PAUS_EN = 0.6;
+export const SLAG_EN = { '1': 0.5, '2': 0.6, '3': 0.6, '4': 0.6, '5b': 0.4, '6': 0.4, '6w': 0.4, '7': 0.6, '10': 0.6, '11': 0.6, '12': 0.4,
+  '13': 0.6, '14': 0.6, '14b': 0.6, '16': 0.6, '17': 0.4, '18c': 0.6, '18e': 0.4, '18f': 0.4, '19': 0.4 };
+if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);

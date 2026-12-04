@@ -5,7 +5,12 @@
 //
 // Malins repliker (tagning 1–5 2026-11-27), normaliserade till −3 dBFS. Filnamn och text ur ../rost.txt, längderna mätta.
 export const UPPSKATTAD = false;
-export const ROST = [
+// EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04 (som 059).
+// Shanny är snabbare än Malin (Sanna 4/12): rösten saktas inte ner; i stället PAUS efter varje replik (räknas in i längden, så att bild,
+// ljud och scenens ML() följer med) och SLAG, ett reaktionsslag i slutet av raden efter frågor och händelser (längst ner).
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+const PAUS = 0.6;
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST.map(([n, l, t]) => [n, l ? +(l + PAUS).toFixed(2) : 0, t]) : [
   ['01-kritan-ritar', 1.69, 'Kritan ritar …'],
   ['02-vad-blir-det', 1.76, 'Hm … vad blir det nu?'],
   ['03-oj-en-gungand', 1.76, 'Oj! En gungand!'],
@@ -83,7 +88,8 @@ const M = (k, o) => [NR(k), o];
 // 6/6b trumpen, 7/7b ljust "mm-hm?" (förvånad, pratar), 8/8b hej då, 1e glad.
 // fart = tonhöjden (1 = som den är), så att samma brum inte låter likadant varje gång; 1e och 5b används inte (de väser, Sanna 30/11, 3:31).
 // FN = björnens korta fniss (brum-fniss 4–6), langd = ljudet kortas till så många sekunder.
-const BR = (n, o, v, fart) => [`brum-gullig/brum-gullig-${n}`, o, v, undefined, fart];
+// EN: hej (1c, hörs som "Hey!") byts mot björnens engelska tagning 1 ("Hello!"); hej då 8/8b är redan brum utan ord.
+const BR = (n, o, v, fart) => [`brum-gullig/brum-gullig-${EN && n === '1c' ? '1' : n}`, o, v, undefined, fart];
 const FN = (n, o, v, fart) => [`brum-fniss/brum-fniss-${n}`, o, v, undefined, fart];
 const E = (f, o, v, langd) => [f, o, v, langd];
 
@@ -209,6 +215,12 @@ export const RADER = [
 // 0,15 s extra luft på varje rad med en replik (som 061), inte i ritintrot och inte före klippet i 14.
 export const GLES = 0.15;
 for (const r of RADER) if (r.malin && !['01a', '01b', '14'].includes(r.id)) r.d += GLES;
+// Engelska reaktionsslag (s) efter frågor och händelser: pandans svar, öronen, skuttet eller leendet hinner synas före nästa replik.
+// Inte i raderna med fast längd (8, 14b, 20, 21, 23, 24d, 25b, 30) eller i ritintrot.
+const SLAG = { '1': 0.4, '1b': 0.4, '2': 0.6, '3': 0.6, '4': 0.6, '4b': 0.6, '4c': 0.6, '6': 0.6, '6c': 0.4, '6d': 0.4, '7': 0.6, '9': 0.6, '9b': 0.6,
+  '10': 0.6, '11': 0.4, '11b': 0.6, '12': 0.4, '12b': 0.6, '13': 0.8, '15': 0.6, '16': 0.4, '17': 0.6, '18': 0.4, '19': 0.6, '21b': 0.6, '22': 0.4,
+  '22b': 0.6, '24a': 0.6, '24b': 0.6, '24c': 0.6, '25': 0.6, '26': 0.4, '26b': 0.6, '27': 0.6, '28': 0.4 };
+if (EN) for (const r of RADER) r.d = +(r.d + (SLAG[r.id] || 0)).toFixed(3);
 
 // ordtider (whisper ord för ord, 2026-11-27): bollen stannar på "där", gunganden vippar på "gung". Mät om om en tagning byts.
 export const DAR = { '19': 2.6, '20': 1.32, '24': 2.64 };

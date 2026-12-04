@@ -1,0 +1,48 @@
+01-titta-en-bok  [warm] Look! A book.
+02-host-i-boken  [happy] Oh! It's fall in the book!
+03-appeltrad  [warm] Look, apple trees! So many apples!
+04-hej-raven  [happy] Hello, little fox!
+05-plocka-applen  [curious] Do you want to pick apples, little fox?
+06-applena-ar-mogna  [warm] Yes! The apples are ripe.
+07-var-ska-applena-ligga  [curious] Hmm… where should the apples go?
+08-kritan-ritar-runt  [warm] Look. The crayon is drawing something round.
+09-ett-hjul  [curious] A wheel. Hmm… what's it going to be?
+10-en-skottkarra  [happy] A wheelbarrow! Here you go, little fox.
+11-tack-kritan  [happy] Thank you, crayon!
+12-raven-skakar  [cheerful] Let's shake the tree!
+13-ett-apple  [warm] One apple.
+14-tva-applen  [warm] Two apples.
+15-tre-applen  [happy] Three apples!
+16-apple-pa-huvudet  [surprised] Whoa! An apple on your head!
+17-applet-rullar-ivag  [chuckles] Ha-ha! And away it rolls!
+18-ska-du-hamta  [curious] Little fox, can you go get that apple?
+19-ta-med-skottkarran  [cheerful] Good idea! Bring the wheelbarrow.
+20-hjulet-snurrar  [playful] Round and round goes the wheel!
+21-ser-du-applet  [curious] Where's the apple now? Can you see it?
+22-vid-lovhogen  [happy] There it is! By the pile of leaves.
+23-lovhogen-snarkar  [surprised] Listen… the leaves are snoring!
+24-vem-snarkar  [curious] Who's that snoring?
+25-en-igelkott  [happy] A hedgehog! Hello, little hedgehog!
+26-smakar-pa-applet  [chuckles] A little taste of apple. Yum!
+27-sova-hela-vintern  [warm] A big yawn! Hedgehogs sleep all winter long.
+28-loven-blaser-bort  [surprised] Uh-oh! All the leaves blew away!
+29-inga-lov-att-sova-i  [curious] Hmm… now there are no leaves to sleep in.
+30-kritan-ritar-langt  [curious] The crayon is drawing something long. Can you guess?
+31-en-kratta  [happy] A rake! Here you go, little fox.
+32-tack-for-krattan  [happy] Thank you, crayon!
+33-kratta-lov-1  [playful] Rake, rake… leaves!
+34-en-liten-lovhog  [warm] A little pile.
+35-kratta-lov-2  [playful] Rake, rake… leaves!
+36-en-mellanstor-lovhog  [warm] A bigger pile.
+37-kratta-lov-3  [playful] Rake, rake… leaves!
+38-en-stor-lovhog  [happy] A great big pile!
+39-kryper-in  [warm] Snuggle into the leaves, little hedgehog.
+40-raven-baddar-om  [warm] Tuck, tuck. One leaf… two leaves… three leaves.
+41-god-natt  [warm] Good night, little hedgehog.
+42-ater-tyst  [warm] Munch, munch. Shh, quietly now.
+43-hej-da-appeltraden  [warm] Bye-bye, apple trees!
+44-hej-da-skottkarran  [playful] Bye, wheelbarrow! Bye, rake!
+45-sov-gott  [warm] Bye, little hedgehog. Sleep tight.
+46-hej-da-raven  [warm] Bye, little fox!
+47-vi-ses-snart  [warm] Bye-bye! See you soon!
+48-fin-dag  [happy] Oh, what a lovely fall day! [warm] Let's say goodbye.

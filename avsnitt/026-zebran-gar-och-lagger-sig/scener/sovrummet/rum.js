@@ -459,6 +459,11 @@ const LUFS = { 'gnagg-gullig-1': -13.2, 'gnagg-gullig-1b': -14.2, 'gnagg-gullig-
   'gnagg-gullig-7': -15.6, 'gnagg-gullig-7b': -13.0, 'gnagg-gullig-8': -16.0, 'gnagg-gullig-8b': -13.8, 'gnagg-fniss-1': -22.1, 'gnagg-fniss-2': -19.6,
   'gnagg-gullig-1c': -10.9, 'gnagg-gullig-1d': -12.0, 'gnagg-gullig-8c': -15.2, 'gnagg-gullig-8d': -12.8 };
 const jamn = f => { const i = LUFS[f.split('/').pop()]; return i == null ? 1 : Math.min(2, 10 ** ((-15 - i) / 20)); };
+// ?en: zebrans engelska tagningar (hej, hej då, nej) ligger i <familj>-en/ med samma filnamn (effekter/README "Engelska djurljud",
+// som 052-en). Zebrans gamla engelska gnagg-gullig-1/1b/8/8b läser upp prompten och används inte. Bara när scenen har ?en, 2026-12-04
+const EN_LJUD = new Set(['gnagg-gullig-1c', 'gnagg-gullig-1d', 'gnagg-gullig-1e', 'gnagg-gullig-1f', 'gnagg-gullig-8c', 'gnagg-gullig-8d', 'gnagg-gullig-8e',
+  'gnagg-gullig-8f', 'gnagg-mjuk-hej', 'gnagg-mjuk-hej-b', 'gnagg-mjuk-hejda', 'gnagg-mjuk-nej', 'gnagg-nej-3']);
+export const enLjud = c => { const m = c.fil.match(/^(assets\/ljud\/effekter\/)([^/]+)\/([^/]+)\.m4a$/); return m && EN_LJUD.has(m[3]) ? { ...c, fil: `${m[1]}${m[2]}-en/${m[3]}.m4a` } : c; };
 export async function ljudLista(RAD, ROST, rostMapp, MER = {}) {
   let forra = null;
   const E = 'assets/ljud/effekter/', ut = [];

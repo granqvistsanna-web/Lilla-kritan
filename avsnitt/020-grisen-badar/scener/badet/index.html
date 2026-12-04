@@ -686,7 +686,7 @@ function ljud() {
   const k0 = R['3'].s + 1.6;   // kranen rinner medan badet fylls, tyst under Malin, slutar när grisen hoppar i
   ut.push({ t: k0, fil: E + 'kran/kran-1.m4a', vol: 0.6, langd: R['8'].s + 2.2 - k0, loop: true, fadeIn: 0.8, fade: 0.6 });
   const b0 = R['1'].s, b1 = R['20'].s + R['20'].d;
-  ut.push({ t: b0, fil: E + 'badrumsljud/badrumsljud-2.m4a', vol: 1.0, langd: b1 - b0, fade: 1.5, fadeIn: 1.0 });   // "bathroom sounds background"
+  if (!EN) ut.push({ t: b0, fil: E + 'badrumsljud/badrumsljud-2.m4a', vol: 1.0, langd: b1 - b0, fade: 1.5, fadeIn: 1.0 });   // "bathroom sounds background"
   const t9 = R['9'].s - 2, slut = R['20'].s - R['9'].s;
   const upptaget = ut.filter(c => !c.loop).map(c => c.t);   // runda 8 ("a bit overlapping sounds"): bubblornas plopp bara där inget annat börjar
   BUBBLOR.forEach((b, i) => { const t = t9 + b.fodd + b.liv; if (i % 3 === 0 && b.fodd <= slut && upptaget.every(u => Math.abs(u - t) > 0.8)) ut.push({ t, fil: E + 'plopp/plopp-1.m4a', vol: 0.3 }); });

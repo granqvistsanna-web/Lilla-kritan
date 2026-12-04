@@ -671,7 +671,7 @@ function ljud() {
   const k0 = R['11'].s + 0.1, k1 = R['12'].s + R['12'].d - 0.3;   // kranen rinner bara medan tassarna tvättas (rad 11–12, Sanna 2026-11-11)
   ut.push({ t: k0, fil: E + 'kran/kran-1.m4a', vol: 0.5, langd: k1 - k0, loop: true, fadeIn: 0.3, fade: 0.4 });
   const b0 = R['1'].s, b1 = R['22'].s + R['22'].d;
-  ut.push({ t: b0, fil: E + 'badrumsljud/badrumsljud-2.m4a', vol: 0.5,   // −6 dB (Sanna 2026-11-11: "turn down bathroom soundtrack")
+  if (!EN) ut.push({ t: b0, fil: E + 'badrumsljud/badrumsljud-2.m4a', vol: 0.5,   // −6 dB (Sanna 2026-11-11: "turn down bathroom soundtrack")
     langd: b1 - b0, fade: 1.5, fadeIn: 1.0 });
   // björnens brum slutar minst 0,15 s före Malins nästa replik (de är 1–2 s långa)
   const malin = ut.filter(c => c.fil?.includes('/roster/')).map(c => c.t);

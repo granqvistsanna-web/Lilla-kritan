@@ -1,0 +1,272 @@
+// 073 Kaninen och stjärnorna i boken, grind 6: hela scenen. Motorn i produktion/three-rum/popupbok/uppslag.js, uppslaget i ../../storyboard/uppslaget.js
+// (samma som storyboarden), raderna i ../../storyboard/rader.mjs. Scenens t = 0 är rad 01 (ingen logga, format/kritans-bok.md).
+//   node avsnitt/073-kaninen-och-stjarnorna-i-boken/scener/render.mjs avsnitt/073-kaninen-och-stjarnorna-i-boken/scener/boken --snabb   (eller tider: 3 12 40)
+// Kaninen: v2-riggen på ett kort när den står (rad 07–29). Liggande är den Flow-bilden kanin-ligger.png och under täcket kanin-tacke.png,
+// samma ruta och samma läge (Sanna 2026-12-04 "match bunny laying down before and after cover, same position"). Vakna ögon: *-vaken.png
+// (ogon_vaken.py, ögonen i kod). Sovande figurer ligger alltid ner, aldrig stående.
+import * as THREE from 'three';
+import { SIDA, duk, tex } from '/produktion/three-rum/popupbok/bok-parm.js';
+import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, lad, kontur, vik, stall, PARM, SLUTET, fallning, figurKort, renaOgon, vink, kritan,
+  ljuset, djupskarpa, kamera, starta } from '/produktion/three-rum/popupbok/uppslag.js';
+import { STJ as STJ_P, MANE, STJARNA, TACKE, KANTACKE, KANLIGG, TACKEH, TACKPOS, TACKH, FALLBANA, FH, PLATS, FAGEL, EKORRE, SPAR, MW, MD, byggUppslaget } from '../../storyboard/uppslaget.js';
+
+const RM = await import('../../storyboard/rader.mjs');
+const RD = rader(RM), { RAD, RR, S, MAL, LN, DURATION, rad, GLES, MATTA, ROSTMAPP, ANSATS, ORD } = RD, N = RM.N, FALLTID = RM.FALL;
+const M = (id, rid = id) => MAL(id, N(rid)), SV = (id, rid = id) => M(id, rid) + LN(N(rid)) + 0.2, slut = id => S(id) + RR[id].d;   // Malins replik i raden; djurets svar 0,2 s efter
+const SC = scenen(), { scen, cam } = SC, U = await byggUppslaget(scen);
+const { MANEN, MANE_R, STJARNOR, STJ_R, FALLSTJ, MARK, MARKEN, SPAREN, TRADET, STENEN, STUBBEN, FAGELN, EKORREN, TACKET, TACKE_R } = U;
+
+// ---- kaninen: riggen på ett kort, och de två liggande bilderna (sover = slutna ögon, vaken = ögonen i kod) ----
+const L = await v2rigg('kaninen-kanel'), FOT = L.FOTTER || 947, TOPP = 31, G = L.figur(512, FOT, 1, $('figurer'));
+const FIG = await figurKort(scen, cam, L, G, { fot: FOT, topp: TOPP, hojd: FH }), { m: kanin, BL, nick } = FIG;
+const KT = '/assets/karaktarer/kaninen-kanel/tacke/';
+const [LIGG_S, LIGG_V, TACK_S, TACK_V] = await Promise.all([KANLIGG, KT + 'kanin-ligger-vaken.png', KANTACKE, KT + 'kanin-tacke-vaken.png'].map(lad));
+const LIGGER = U.kort(LIGG_S, TACKEH, ...PLATS.ligg), UNDER = U.kort(TACK_S, TACKEH, PLATS.ligg[0], PLATS.ligg[1] + 0.002);
+for (const k of [LIGGER, UNDER, TACKET]) { k.m.material.transparent = true; k.m.children[0].material.transparent = true; }
+const tona = (k, o) => { k.m.material.opacity = o; k.m.children[0].material.opacity = o; k.m.visible = o > 0.01; if (k.flik) k.flik.visible = o > 0.5; };
+
+// ---- ljuset: kallt och svagt före månen, månsken efter ----
+const { hemi, ljus } = ljuset(scen, { himmel: ['#B8C8F0', '#3A4670', 1.5], sol: ['#F2EEDC', 1.2] });
+const DOF = djupskarpa(SC), KR = kritan(cam), { glimt, skarm } = KR;
+
+// ---- boken och korten ----
+const OPPNA = S('02'), STANG = S('38'), FALL = fallning(U.satt, OPPNA, STANG, { ner: SLUTET.ner, parm: SLUTET.parm, slag: true });
+const ORDNING = FALL.upp([...U.BAK, TRADET, STENEN, STUBBEN, FAGELN, EKORREN]);
+FALL.ner([...ORDNING, FIG, LIGGER, UNDER, TACKET]);   // framifrån: kaninen först
+
+// ---- tiderna ----
+const MANE_KLAR = S('06') + 0.5, STJ_KLAR = S('13') + 0.35, TACK_KLAR = S('29c') + 0.35;
+const MANSKEN = [S('06') + 0.4, S('06') + 1.6];                         // månskenet sveper över snön från vänster, klart före "Nu lyser snön" (1,8 s in)
+const ORON = [S('07') - 0.1, S('07') + 0.5], VICK = [S('07') + 0.3, S('07') + 0.8];   // öronen upp bakom stubben, vickar en gång före repliken
+const FRAM = [S('08') + 0.15, S('08') + 0.8];                           // skuttar fram bredvid stubben (pop 0,2, knarr 0,5)
+const BLINK = [ANSATS + ORD.blink16 + S('16'), ANSATS + ORD.blink17 + S('17')];   // stjärna 2 och 3 tänds i hoppets topp, på "blink"
+const HOPP = [];   // [toppen, höjd]: två små på "hopp, hopp", det stora på "blink"
+[['16', ORD.hopp16, BLINK[0]], ['17', ORD.hopp17, BLINK[1]]].forEach(([id, h, b]) => { h.forEach(o => HOPP.push([S(id) + ANSATS + o + 0.08, 0.018])); HOPP.push([b - 0.04, 0.07]); });
+const FALLA = [S('18') + ANSATS + 0.2, S('18') + ANSATS + 0.2 + FALLTID]; HOPP.push([S('18') + ANSATS + 0.15, 0.06]);   // ett hopp till: stjärnan lossnar
+const SATS = ['16', '17', '18'].map(id => S(id) + 0.45);                // ansatsen: tittar upp (0–0,45), hukar och gungar (0,45–1,25)
+HOPP.push([S('29') + 0.18, 0.025]);                                     // skuttar tillbaka till stubben (knarr 0,3)
+const GASP = [S('29') + 1.2, S('29') + 2.1], LAGG = [S('29') + 2.15, S('29') + 2.75];   // gäspar, lägger sig (riggen hukar, bilden tar över)
+const BRR = SV('29'), MYS = SV('29c') - 0.1;
+const GLID_T = [S('29c') + 0.6, S('29c') + 1.45];                        // täcket glider i en båge över kaninen (prassel 0,9)
+const FAGEL_UT = [S('23') + 0.2, S('23') + 0.75], EKORRE_UT = [S('25') + 0.25, S('25') + 0.85];
+const HEJ_FAGEL = M('36') + ORD.fageln, HEJ_EKORRE = M('36') + ORD.ekorren, BLUNDA = M('37') + LN(N('37')) + 0.7;
+
+// ---- kritan: månen (rad 04–05), stjärnan (rad 12), täcket (rad 29b) ----
+{ const a = S('04'), c = S('05'), e = slut('05');
+  KR.teckning('mane', MANE + '.png', await kontur(MANE + '-kontur.json'), MANE_R, MANEN,
+    { in: [a + 0.1, a + 0.5], rit: [a + 0.6, c + 0.15], vanta: [c + 0.25, e - 0.05], ut: [e + 0.05, e + 0.8] }, [e, MANE_KLAR], [330, 60]);
+  const s12 = S('12'), q = M('12') + 1.55, e12 = slut('12');   // ritar klart före "Vad blir det?"
+  KR.teckning('stjarna', STJARNA + '.png', await kontur(STJARNA + '-kontur.json'), STJ_R, STJARNOR[0],
+    { in: [s12 + 0.05, s12 + 0.45], rit: [s12 + 0.5, q], vanta: [q + 0.1, e12 - 0.1], ut: [e12 + 0.05, e12 + 0.8] }, [e12 - 0.1, STJ_KLAR], [280, 40]);
+  const s29 = S('29b'), q2 = M('29b') + 1.65, e29 = slut('29b');
+  KR.teckning('tacke', TACKE + '.png', await kontur(TACKE + '-kontur.json'), TACKE_R, TACKET.m,
+    { in: [s29 + 0.05, s29 + 0.45], rit: [s29 + 0.5, q2], vanta: [q2 + 0.1, e29 - 0.1], ut: [e29 + 0.05, e29 + 0.8] }, [e29 - 0.1, TACK_KLAR], [-320, -120]); }   // linjen: kritans vanliga mörka ton av sakens färg (Sanna 2026-12-04 "use lilla kritan krita")
+
+// ---- månskenet på snön: den ljusa marken sveper in från vänster (alphaMap som skjuts) ----
+const SVEP = (() => { const c = duk(256, 4), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 256, 0);
+  g.addColorStop(0, '#fff'); g.addColorStop(0.44, '#fff'); g.addColorStop(0.56, '#000'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, 0, 256, 4);
+  const T = tex(c); T.wrapS = T.wrapT = THREE.ClampToEdgeWrapping; T.repeat.set(0.5, 1); return T; })();
+const MANMARK = U.platt(MARK[1], MW, 0, 0, MD, SIDA + 0.0006);
+Object.assign(MANMARK.material, { alphaMap: SVEP, transparent: true, alphaTest: 0.01, depthWrite: false }); MANMARK.material.needsUpdate = true; MANMARK.renderOrder = 0;
+// stjärnfallets svans: en ljus strimma bakom stjärnan längs banan
+const [[FX0, FY0], [FX1, FY1]] = FALLBANA, FDX = FX1 - FX0, FDY = FY1 - FY0, FL = Math.hypot(FDX, FDY), SVW = 0.3;
+const SVANS = (() => { const c = duk(512, 64), q = c.getContext('2d'), g = q.createLinearGradient(0, 0, 512, 0);
+  g.addColorStop(0, 'rgba(255,240,190,0)'); g.addColorStop(1, 'rgba(255,244,205,0.95)'); q.fillStyle = g; q.beginPath(); q.moveTo(0, 32); q.lineTo(512, 18); q.lineTo(512, 46); q.fill();
+  const m = U.pa(tex(c), 0.035, FX0, FY0, 0.017, SVW); m.rotation.y = Math.atan2(-FDY, FDX); m.material.transparent = true; m.castShadow = false; return m; })();
+FALLSTJ.castShadow = false;
+// månen och stjärnorna lyser själva (annars blev månen mörkbrun i kvällsljuset före månskenet)
+for (const m of [MANEN, ...STJARNOR, FALLSTJ]) { Object.assign(m.material, { emissive: new THREE.Color(0.62, 0.6, 0.52), emissiveMap: m.material.map }); m.material.needsUpdate = true; }
+// små stjärnor (Sanna 2026-12-04 "more small stars too in night sky"): tänds en och en när stjärnan faller, så att himlen är tom i rad 11
+const SMA = (() => { const c = duk(64, 64), q = c.getContext('2d'); q.fillStyle = '#FFF3C4'; q.beginPath();
+  for (let i = 0; i < 8; i++) { const a = i / 8 * 2 * Math.PI - Math.PI / 2, r = i % 2 ? 9 : 30; q[i ? 'lineTo' : 'moveTo'](32 + r * Math.cos(a), 32 + r * Math.sin(a)); } q.closePath(); q.fill();
+  const T = tex(c); let fro = 7; const sl = () => (fro = (fro * 9301 + 49297) % 233280) / 233280, ut = [];
+  const fritt = (x, y) => Math.hypot(x - (-0.46), y - 0.96) > 0.24 && !STJ_P.some(([a, b]) => Math.hypot(x - a, y - b) < 0.1) && Math.hypot(x - FX0, y - FY0) > 0.08;
+  while (ut.length < 46) { const x = -1.25 + 2.5 * sl(), y = 0.8 + 0.6 * sl(); if (!fritt(x, y)) continue;
+    const m = U.pa(T, 0.016 + 0.018 * sl(), x, y, 0.013); m.castShadow = false; Object.assign(m.material, { emissive: new THREE.Color(0.8, 0.78, 0.6), emissiveMap: T }); m.material.needsUpdate = true;
+    m.userData = { fas: sl() * 6, fart: 1.2 + 1.5 * sl() }; ut.push(m); }
+  return ut; })();
+
+// ---- kaninens plats: bakom stubben (öronen), skuttar fram, står vid stubben ----
+function kaninPos(t) {
+  const [bx, bz] = PLATS.bakom, [sx, sz] = PLATS.stubbe;
+  let x = sx, z = sz, y = 0;
+  if (t < FRAM[0]) { x = bx; z = bz; }
+  else if (t < FRAM[1]) { const u = (t - FRAM[0]) / (FRAM[1] - FRAM[0]); x = lerp(bx, sx, mjuk(u / 0.65)); z = lerp(bz, sz, mjuk((u - 0.35) / 0.65)); y = 0.07 * Math.sin(Math.PI * u); }   // först åt sidan förbi stubben, sedan fram
+  for (const [top, h] of HOPP) { const u = (t - top + 0.25) / 0.5; if (u > 0 && u < 1) y = Math.max(y, h * Math.sin(Math.PI * u)); }
+  return [x, y, z];
+}
+const sank = t => t < FRAM[0] ? lerp(0.33, 0.14, mjuk((t - ORON[0]) / (ORON[1] - ORON[0]))) : 0.14 * (1 - mjuk((t - FRAM[0]) / 0.35));   // under sidan bakom stubben: bara öronspetsarna syns
+
+// ---- kaninen per rad (stående riggen) ----
+const REAKTION = { '08': 'jatteglad', '09': 'glad', '10': 'kawaii', '13': 'jatteglad', '14': 'kawaii', '16': 'jatteglad', '17': 'jatteglad', '19': 'jatteglad', '25': 'glad', '27': 'skrattar' };
+function kaninen(t) {
+  const r = rad(t), tl = t - r.s, id = r.id, B = n => L.blanda('neutral', n, 1);
+  let f = B('glad'), p = { ...L.POSE0, armar: [0, 0], fram: [0, 0] };
+  [f, p] = L.vila(f, p, t); p = { ...p, armar: p.armar || [0, 0], fram: p.fram || [0, 0] };
+  const blick = (x, y) => { f = { ...f, titt: [x, y] }; };
+  switch (id) {
+    case '07': { const v = bump(VICK[0], VICK[1], t, 0.12); p.oron = [12 * v * Math.sin((t - VICK[0]) * 14), -12 * v * Math.sin((t - VICK[0]) * 14)]; f = B('nyfiken'); break; }
+    case '08': { f = L.blanda(B('glad'), 'jatteglad', mjuk((t - FRAM[1]) / 0.3)); [f, p] = vink(f, p, t - M('08') - 0.9, 2.2); break; }
+    case '09': { const g = bump(S('09') + 0.05, S('09') + 1.0, t, 0.25); f = L.blanda(B('glad'), { ...B('somnig'), mun: B('forvanad').mun }, g); p.strack = 0.02 * g;   // gäspar först
+      [f, p] = nick(f, p, t - SV('09')); break; }
+    case '10': blick(-12, -13); p.rikt = -0.25; p.upp = 0.3; break;
+    case '11': { const k = mjuk((tl - 0.2) / 1.4), m = mjuk((t - M('11') - LN(N('11'))) / 0.4); blick(lerp(lerp(-12, 12, k), 0, m), lerp(-13, 0, m)); p.upp = 0.3 * (1 - m); if (m > 0) f = L.blanda(f, 'nyfiken', m); break; }
+    case '12': blick(10, -14); p.upp = 0.35; f = L.blanda(f, 'nyfiken', 0.7); break;
+    case '13': { f = L.blanda({ ...B('nyfiken'), titt: [6, -14] }, { ...B('jatteglad'), titt: [6, -14] }, mjuk((t - STJ_KLAR + 0.1) / 0.3)); p.upp = 0.35; break; }
+    case '14': [f, p] = nick({ ...f, titt: [0, 0] }, p, t - SV('14')); break;
+    case '16': case '17': case '18': {
+      const s0 = S(id), sats = SATS[['16', '17', '18'].indexOf(id)], gung = bump(sats, sats + 0.8, t, 0.2);
+      blick(id === '18' ? lerp(4, 14, mjuk((t - FALLA[0]) / FALLTID)) : 4, id === '18' ? lerp(-14, 6, mjuk((t - FALLA[0]) / FALLTID)) : -14 * mjuk(tl / 0.4));
+      p.upp = 0.35 * mjuk(tl / 0.4); p = L.blandaPose(p, 'huka', 0.6 * gung * (0.75 + 0.25 * Math.sin((t - sats) * 7.8)));   // hukar och gungar i knäna före hoppen
+      if (id === '18') { f = L.blanda(f, 'forvanad', bump(FALLA[0] + 0.2, FALLA[1] + 0.6, t, 0.3)); p.rikt = 0.3 * mjuk((t - FALLA[0]) / 0.6); }
+      else f = L.blanda(f, 'jatteglad', bump(BLINK[+(id === '17')], BLINK[+(id === '17')] + 1.6, t, 0.2));
+      break; }
+    case '19': { f = L.blanda(B('jatteglad'), 'kawaii', 0.5); const v = bump(S('19') + 0.2, S('19') + 1.0, t, 0.15); p.oron = [10 * v * Math.sin(tl * 16), -10 * v * Math.sin(tl * 16)]; break; }
+    case '20': case '21': blick(0, 10); break;
+    case '22': case '23': blick(-13, 5); p.rikt = -0.35; break;
+    case '24': case '25': blick(13, 3); p.rikt = 0.35; break;
+    case '26': { blick(0, 13); f = L.blanda(f, 'forvanad', mjuk((t - SV('26') + 0.4) / 0.4)); break; }
+    case '27': { const k = bump(S('27') + 0.3, S('27') + 1.5, t, 0.3); blick(4, 14); p = L.blandaPose(p, 'stampar', 0.7 * k); f = L.blanda(f, 'fnissig', mjuk((t - M('27')) / 0.3)); break; }
+    case '28': blick(0, 12); break;
+    case '29': { f = L.blanda(B('glad'), { ...B('somnig'), mun: B('forvanad').mun }, bump(GASP[0], GASP[1], t, 0.3)); p.strack = 0.025 * bump(GASP[0], GASP[1], t, 0.3);
+      p = L.blandaPose(p, 'huka', mjuk((t - LAGG[0]) / (LAGG[1] - LAGG[0]))); f = L.blanda(f, 'somnig', mjuk((t - LAGG[0]) / 0.3)); break; }
+  }
+  // hoppen: hukar före, sträcker i luften, landar mjukt
+  for (const [top] of HOPP) { p = L.blandaPose(p, 'huka', 0.6 * bump(top - 0.45, top - 0.23, t, 0.1) + 0.4 * bump(top + 0.22, top + 0.42, t, 0.1)); p.strack = (p.strack || 0) + 0.02 * bump(top - 0.2, top + 0.2, t, 0.1); }
+  p = L.blandaPose(p, 'huka', 0.5 * bump(FRAM[0] - 0.25, FRAM[0] + 0.05, t, 0.1));
+  const RE = REAKTION[id]; if (RE) { const k = bump(r.d - GLES - 0.15, r.d + 0.35, tl, 0.3); f = L.blanda(f, RE, 0.85 * k); p.luta = (p.luta || 0) + (RAD.indexOf(r) % 2 ? 2.5 : -2.5) * k; }
+  p.strack = (p.strack || 0) + 0.006 * Math.sin(t * 2.4);
+  return [renaOgon(BL, f, t), p];
+}
+
+// ---- de liggande bilderna: vaken eller sover, en lugn nick, huttrar på brr, blinkar ----
+function oppnaOgon(t) {
+  if (t < LAGG[1]) return true;
+  if (t < BRR - 0.35) return false;                     // försöker sova i snön
+  if (t < MYS) return true;                             // brr: vaken och kall, ser täcket komma
+  if (t < S('29d') + 0.1) return false;                 // myser under täcket
+  return t < BLUNDA;                                    // tackar, tittar på oss, vinkar hej då med blicken, blundar
+}
+function ligg(t) {
+  const lagd = mjuk((t - LAGG[1] + 0.2) / 0.25), under = mjuk((t - GLID_T[1] + 0.05) / 0.3);
+  const vaken = oppnaOgon(t) && !(t % 3.3 > 3.15);   // blinkar
+  LIGGER.m.material.map = vaken ? LIGG_V : LIGG_S; UNDER.m.material.map = vaken ? TACK_V : TACK_S;
+  const nyck = [SV('29d', '14') - 0.15, SV('31') - 0.1].reduce((m, a) => m + 0.035 * Math.sin(Math.PI * 2 * k01((t - a) / 0.9)) * (t > a && t < a + 0.9), 0);   // nickar (huvudet till vänster)
+  const brr = bump(BRR - 0.1, BRR + 0.9, t, 0.15) * 0.02 * Math.sin(t * 42);
+  const satt = 1 - 0.06 * Math.exp(-Math.max(0, t - LAGG[1] + 0.2) * 7) * (t > LAGG[1] - 0.2);   // landar mjukt i snön
+  const andas = 1 + 0.008 * Math.sin(t * 1.9);
+  for (const [k, o] of [[LIGGER, lagd], [UNDER, under]]) {
+    vik(k, FALL.e(k, t, 1)); k.m.rotation.z = nyck + brr; if (t < STANG) k.m.scale.set(1, satt * andas, 1);
+    if (o < 1 && o > 0) k.m.scale.y *= lerp(0.9, 1, o); }
+  tona(LIGGER, lagd); tona(UNDER, under);
+  return lagd;
+}
+
+// ---- täcket: står där kritan ritade det, glider i en båge och läggs över kaninen, blir täcket på bilden ----
+function tacket(t) {
+  const K = TACKET, mal = [PLATS.ligg[0] + 0.05, PLATS.ligg[1] + 0.006], u = k01((t - GLID_T[0]) / (GLID_T[1] - GLID_T[0])), e = mjuk(u);
+  const syns = t >= TACK_KLAR - 0.05 && t < GLID_T[1] + 0.35;
+  tona(K, syns ? 1 - mjuk((t - GLID_T[1] + 0.05) / 0.3) : 0); if (!syns) return;
+  K.m.rotation.x = 0; K.m.rotation.z = -0.08 * Math.sin(Math.PI * u);
+  K.m.position.set(lerp(TACKPOS[0], mal[0], e), SIDA + 0.17 * Math.sin(Math.PI * u) + 0.012 * mjuk((u - 0.6) / 0.4), lerp(TACKPOS[1], mal[1], e));
+  const s = lerp(1, 0.6, e) * (1 + 0.05 * bump(TACK_KLAR, TACK_KLAR + 0.4, t, 0.12)); K.m.scale.set(s, s * lerp(1, 0.8, e), 1);
+}
+
+// ---- statisterna: fågeln och ekorren kikar fram, skuttar och viftar ----
+function statister(t) {
+  const fu = mjuk((t - FAGEL_UT[0]) / (FAGEL_UT[1] - FAGEL_UT[0])), eu = mjuk((t - EKORRE_UT[0]) / (EKORRE_UT[1] - EKORRE_UT[0]));
+  const skutt = (a, h = 0.018) => { const u = (t - a) / 0.3; return u > 0 && u < 1 ? h * Math.sin(Math.PI * u) : 0; };
+  const fy = skutt(S('23') + 0.45) + skutt(S('23') + 0.75) + skutt(HEJ_FAGEL - 0.1) + skutt(HEJ_FAGEL + 0.25, 0.012);
+  FAGELN.m.position.set(lerp(FAGEL.gomd[0], FAGEL.fram[0], fu), FAGELN.y + fy, lerp(FAGEL.gomd[1], FAGEL.fram[1], fu));
+  FAGELN.m.rotation.z = 0.06 * Math.sin(t * 2.3) * fu;
+  EKORREN.m.position.set(lerp(EKORRE.gomd[0], EKORRE.fram[0], eu), EKORREN.y + skutt(S('25') + 0.4, 0.02), lerp(EKORRE.gomd[1], EKORRE.fram[1], eu));
+  EKORREN.m.rotation.z = (0.09 * bump(EKORRE_UT[1], EKORRE_UT[1] + 1.4, t, 0.2) + 0.09 * bump(HEJ_EKORRE - 0.1, HEJ_EKORRE + 0.9, t, 0.15)) * Math.sin(t * 9);   // viftar
+}
+
+// ---- stjärnorna, månen, stjärnfallet ----
+const TANDS = [STJ_KLAR, BLINK[0], BLINK[1]];
+function himlen(t) {
+  MANEN.visible = t >= MANE_KLAR - 0.05; MANEN.scale.setScalar(1 + 0.05 * bump(MANE_KLAR - 0.05, MANE_KLAR + 0.4, t, 0.12) + 0.05 * bump(M('34') + 0.15, M('34') + 0.7, t, 0.15));
+  STJARNOR.forEach((m, i) => { const a = TANDS[i]; m.visible = t >= a - 0.02; if (!m.visible) return;
+    const hej = bump(M('35') + 0.1 + 0.4 * i, M('35') + 0.55 + 0.4 * i, t, 0.12);
+    m.scale.setScalar(Math.max(0.01, (i ? reser((t - a) / 0.3) : 1) * (1 + 0.04 * Math.sin(t * 2.1 + i * 2)) * (1 + 0.12 * hej)));
+    m.rotation.y = 0.06 * Math.sin(t * 1.3 + i); });
+  SMA.forEach((m, i) => { const a = FALLA[0] + 0.3 + 2.6 * i / SMA.length, u = (t - a) / 0.35; m.visible = u > 0; if (!m.visible) return;
+    m.scale.setScalar(Math.max(0.01, reser(u) * (0.75 + 0.25 * Math.sin(t * m.userData.fart + m.userData.fas)))); });
+  const u = k01((t - FALLA[0]) / FALLTID), e = u * u * (3 - 2 * u) * 0.3 + u * 0.7, syns = t >= FALLA[0] && u < 1;
+  FALLSTJ.visible = SVANS.visible = syns;
+  if (syns) { const x = FX0 + FDX * e, y = FY0 + FDY * e, k = 1 - mjuk((u - 0.75) / 0.25);
+    FALLSTJ.position.set(x, -0.016, y); FALLSTJ.scale.setScalar(Math.max(0.01, k * reser(u * 5)));
+    SVANS.position.set(x - FDX / FL * SVW / 2, -0.017, y - FDY / FL * SVW / 2); SVANS.scale.set(Math.max(0.01, mjuk(u * 3)), 1, 1); SVANS.material.opacity = k; }
+}
+
+// ---- månskenet och spåren ----
+function snon(t) {
+  const k = mjuk((t - MANSKEN[0]) / (MANSKEN[1] - MANSKEN[0]));
+  MANMARK.visible = k > 0 && t < STANG + 0.5; SVEP.offset.x = 0.56 - 0.62 * k;
+  hemi.intensity = lerp(0.9, 1.6, k); ljus.intensity = lerp(0.35, 1.3, k);
+  const r = rad(t), aktiv = { '22': 'fagel', '24': 'ekorre', '26': 'kanin', '28': 'kanin' }[r.id] || '', tydlig = t >= S('21') ? 1 : 0;
+  for (const [n, m] of Object.entries(SPAREN)) { m.visible = t > OPPNA + 0.8 && t < STANG + 0.3;
+    m.material.opacity = lerp(0.45, aktiv && aktiv !== n ? 0.6 : 1, mjuk((t - S('21')) / 0.5)) * tydlig + 0.45 * (1 - tydlig);
+    m.material.color.set(aktiv === n ? '#FFF6D8' : '#FFFFFF'); }
+}
+// glimtar: snön glittrar från vänster till höger, stjärnorna tänds, spåren, hej då
+const SPARPUNKT = (n, u) => { const [[x0, z0], [x1, z1]] = SPAR[n]; return v3(lerp(x0, x1, u), SIDA + 0.01, lerp(z0, z1, u)); };
+const GLIMTAR = [
+  ...[-0.85, -0.55, -0.25, 0.05, 0.35, 0.65, 0.9].map((x, i) => [MANSKEN[0] + 0.15 * i + 0.1, () => v3(x, SIDA + 0.02, 0.15 + 0.18 * Math.sin(i * 2.1)), 70]),
+  ...TANDS.map((a, i) => [a, () => STJARNOR[i].getWorldPosition(v3()), 90]),
+  ...[0.2, 0.5, 0.8].flatMap((u, i) => [[S('21') + 0.2 + 0.25 * i, () => SPARPUNKT('fagel', u), 60], [S('21') + 0.3 + 0.25 * i, () => SPARPUNKT('ekorre', u), 60], [S('21') + 0.4 + 0.25 * i, () => SPARPUNKT('kanin', u), 60]]),
+  ...[0.3, 0.7].map(u => [S('22') + 0.4, () => SPARPUNKT('fagel', u), 70]), ...[0.3, 0.7].map(u => [S('24') + 0.4, () => SPARPUNKT('ekorre', u), 70]),
+  ...[0.4, 0.85].map(u => [S('26') + 0.3, () => SPARPUNKT('kanin', u), 70]),
+  [M('28') + ORD.langa, () => SPARPUNKT('kanin', 0.45), 90], [M('28') + ORD.sma, () => SPARPUNKT('kanin', 0.6), 90],
+  [M('34') + 0.2, () => MANEN.getWorldPosition(v3()), 120], [FAGEL_UT[1], () => FAGELN.m.getWorldPosition(v3()).add(v3(0, 0.05, 0.01)), 70], [EKORRE_UT[1], () => EKORREN.m.getWorldPosition(v3()).add(v3(0, 0.08, 0.01)), 70],
+];
+// klistermärkena 1, 2, 3 vid stjärnorna (rad 15–17)
+function siffror(t) {
+  let h = ''; const t1 = slut('17') - 0.2;
+  TANDS.forEach((_, i) => { const t0 = i ? TANDS[i] + 0.05 : S('15') + 0.3; if (t < t0 - 0.4 || t > t1 + 0.4) return;
+    const p = STJARNOR[i].getWorldPosition(v3()), [x, y] = skarm(p.clone().add(v3(0, -0.14, 0))), [y1, y2] = [skarm(p.clone().add(v3(0, -0.09, 0)))[1], skarm(p.clone().add(v3(0, -0.19, 0)))[1]];
+    h += klistermarke(t, { x, y, d: Math.abs(y1 - y2), t0, t1, siffra: String(i + 1), tilt: [-5, 4, -3][i] }); });
+  return h;
+}
+
+// ---- en bildruta ----
+async function bildruta(t) {
+  FALL.parm(t);
+  for (const k of ORDNING) stall(k, FALL.e(k, t));
+  himlen(t); snon(t); statister(t);
+  // stående kaninen: kortet syns från öronen (rad 07) tills den har lagt sig
+  const [x, y, z] = kaninPos(t), lagd = ligg(t);
+  kanin.position.set(x, FIG.y, z); vik(FIG, FALL.e(FIG, t, 1)); kanin.position.y += y - (t < S('08') + 1 ? sank(t) : 0);
+  kanin.visible = t >= ORON[0] && lagd < 0.99;
+  if (kanin.visible) { const [f, p] = kaninen(t); L.rita(G, f, p); kanin.scale.set(1, 1 - 0.12 * mjuk((t - LAGG[0]) / (LAGG[1] - LAGG[0])), 1); await FIG.textur(t); }
+  kanin.material.transparent = true; kanin.material.opacity = 1 - lagd;
+  tacket(t);
+  DOF.fokus(KAM.aktiv(t)); scen.updateMatrixWorld(true);
+  let ov = KR.rita(t) + siffror(t);
+  for (const [t0, p, r] of GLIMTAR) ov += glimt(t, t0, p(), r);
+  if (t >= FALLA[0] && t < FALLA[1]) for (let i = 0; i < 4; i++) ov += glimt(t, FALLA[0] + 0.3 * i, FALLSTJ.getWorldPosition(v3()), 55, 3);
+  $('ov').innerHTML = ov;
+  DOF.komp.render();
+}
+
+// ---- kameran: radernas vyer, glid mellan närliggande vyer, klipp när platsen byts ----
+U.satt(PARM[1]); scen.updateMatrixWorld(true);
+const KAM = kamera(cam, U.VY, { fovGlid: true, blur: n => /nara|stubbe/.test(n) ? 0.008 : /halv|ligg|tacke|hejda|spar-|sten|trad/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
+const GLID = { '03': [0, 1.6], '06': [0.3, 1.3], '10': [0, 1.0], '11': [0, 1.0], '20': [0, 1.2], '33': [0, 1.2], '16': [0, 1.0] };
+let forra = '';
+for (const r of RAD) {
+  const namn = r.st.vy, pl = PLATS[r.st.plats] || PLATS.stubbe, g = v3(pl[0], SIDA, pl[1]), key = namn + (KAM.VY[namn].length ? r.st.plats : '');
+  if (r.id === '01') { KAM.oppning(r.s, S('02') + 0.6, 'in'); forra = 'in'; continue; }
+  if (r.id === '02') continue;
+  if (r.id === '38') { KAM.slutet(r.s, U.insida); continue; }
+  if (r.id === '08') { glid(FRAM[1] - 0.1, 1.1, 'halv', g); forra = 'halv' + r.st.plats; continue; }   // följer kaninen när den skuttat fram (stubbens vy från rad 07)
+  if (key === forra) continue; forra = key;
+  if (GLID[r.id]) glid(r.s + GLID[r.id][0], GLID[r.id][1], namn, g); else vy(r.s, namn, g);
+}
+
+// ---- ljudet: kaninens ljud 3 dB under Malin (064:s mätningar), resten som i bokavsnitten ----
+const KANIN_M = { 'gullig-2': -11.6, 'gullig-3': -12.6, 'gullig-5': -14.7, 'gullig-7': -11.0, 'hej-4': -9.0, 'hejda-2': -10.0, 'hejda-3': -9.7, 'ny-brr-1': -15.6, 'ny-fniss-1': -14.7, 'ny-fniss-2': -13.4, 'ny-fortjust-1': -12.0, 'ny-fortjust-2': -11.0, 'ny-fragande-1': -9.5, 'ny-fragande-2': -10.2, 'ny-hej-2': -11.6, 'ny-ja-1': -8.6, 'ny-jippi-1': -9.8, 'ny-jippi-2': -10.6, 'ny-mmm-1': -7.4, 'tack-1': -14.6 };
+const kaninVol = f => { const m = KANIN_M[f.match(/kanin-([\w-]+?)(\.m4a)?$/)[1]]; return m == null ? 1.2 : Math.min(3, 10 ** ((-6.4 - 3 - m) / 20)); };
+const VOL = f => /kanin-/.test(f) ? kaninVol(f) : /(glitter|tindra|glimt|maansken)/.test(f) ? 0.85 : /prassel/.test(f) ? 0.9 : /stjarnfall/.test(f) ? 0.8 : /(pop|swoosh|landa-mjuk)/.test(f) ? 0.7 : 1.0;
+starta(RD, KAM.plan(DURATION), bildruta, { rost: ROSTMAPP, vol: VOL, matta: MATTA, RIT: KR.RIT });

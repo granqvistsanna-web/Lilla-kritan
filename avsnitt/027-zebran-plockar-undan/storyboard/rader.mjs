@@ -7,7 +7,9 @@
 // Malins repliker: filnamn och text ur ../rost.txt. Längden (andra värdet) är null tills tagningen är delad och uppmätt;
 // då räknas den som 0,075 s per tecken (UPPSKATTAD). Mät med ffprobe och skriv in sekunderna.
 export const TITEL = 'Zebran plockar undan', ROSTMAPP = 'zebran-plockar-undan';
-export const ROST = [
+// EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : [
   ['01-kritan-ritar', 1.75, 'Kritan ritar …'],
   ['02-vad-blir-det', 1.97, 'Hm … vad blir det nu?'],
   ['03-zebra', 2.27, 'Oj! En zebra!'],
@@ -47,11 +49,16 @@ export const ROST = [
   ['35-och-baten-hinken', 2.3, 'Och båten och hinken.'],
   ['36-ett', 1.05, 'Ett,'],
   ['37-tva-i-korgen', 2.52, 'två … i korgen!'],
-];
+]; // slut på svenska ROST
 export const UPPSKATTAD = ROST.some(r => r[1] == null);
 export const L = n => ROST[n - 1][1] ?? Math.max(0.7, 0.075 * ROST[n - 1][2].length);
 // var ett ord börjar i repliken (s): uppmätt när tagningen finns (ORD), annars räknat på tecknen
-export const ORD = { 16: { 'Ett': 3.03, 'två': 4.12, 'i korgen': 5.25, 'korgen': 5.40 }, 17: { 'Ett': 2.90, 'två': 4.03, 'i korgen': 5.35, 'korgen': 5.45 }, 21: { 'Rulla': 2.01, 'dig': 3.65 }, 23: { 'Rulla': 0.05, 'zebran': 1.66 }, 24: { 'och': 1.33, 'tillbaka': 1.55 }, 25: { 'Ett': 2.58, 'två': 3.70, 'i korgen': 4.89, 'korgen': 5.00 }, 34: { 'två': 0.12, 'i korgen': 1.25 }, 37: { 'två': 0.13, 'i korgen': 1.45 } };   // uppmätt 2026-11-11 (whisper-cli + silencedetect, tagning b)
+// Engelska (receptändring 3): samma svenska nycklar, så att scenen inte ändras; tiderna är var det engelska ordet börjar i Shannys fil
+// (whisper -ml 1, 4/12): Ett → "One", två → "two", i korgen/korgen → "in the basket"/"basket", Rulla → "Roll", dig → "you", zebran →
+// "zebra", och → "and", tillbaka → "back", och närbildsorden (nara) leksaker → toys, korg/korgen → basket, radio, bilen → car,
+// båten → boat, bollen → ball. paus6 = pausen efter "Thank you, crayon!" (rad 6): på svenska säger barnet tack, på engelska Shanny själv.
+export const ORD = EN ? __ORD_EN__
+  : { 16: { 'Ett': 3.03, 'två': 4.12, 'i korgen': 5.25, 'korgen': 5.40 }, 17: { 'Ett': 2.90, 'två': 4.03, 'i korgen': 5.35, 'korgen': 5.45 }, 21: { 'Rulla': 2.01, 'dig': 3.65 }, 23: { 'Rulla': 0.05, 'zebran': 1.66 }, 24: { 'och': 1.33, 'tillbaka': 1.55 }, 25: { 'Ett': 2.58, 'två': 3.70, 'i korgen': 4.89, 'korgen': 5.00 }, 34: { 'två': 0.12, 'i korgen': 1.25 }, 37: { 'två': 0.13, 'i korgen': 1.45 }, paus6: 2.5 };   // uppmätt 2026-11-11 (whisper-cli + silencedetect, tagning b)
 export const ord = (n, w) => ORD[n]?.[w] ?? L(n) * ROST[n - 1][2].indexOf(w) / ROST[n - 1][2].length;
 
 // Sanna 2026-11-12: zebran bär sakerna till korgen (riggens plocka). En sak: gå dit (GA), plocka upp (PL), gå till korgen (GA),
@@ -81,7 +88,7 @@ export const RADER = [
     bild: 'Kritan kommer in och ritar korgens kontur på golvet till vänster om sängen (4 s), väntar sedan bredvid och vajar: gisspaus 3 s', ljudtext: 'kritan ritar', ansikte: 'nyfiken' },
   { id: '5b', nara: [[10, 'korg', 'KORG', 2.0]], still: 0.5, d: 1.3 + L(10) + 0.5, plats: 'Samma → golvet och korgen', malin: [[10, 1.3]], ljud: [['glitter/glitter-1', 0.0]],
     bild: 'Den riktiga korgen fylls i inifrån. *Varsågod*', ljudtext: 'glitter', ansikte: 'förvånad' },
-  { id: '6', d: 0.2 + L(11) + 2.5 + L(12) + 1.2, plats: 'Golvet och korgen', malin: [[11, 0.2], [12, 0.2 + L(11) + 2.5]], ljud: [GN('nyfiken', 0.4 + L(11)), GN('förtjust', 0.3 + L(11) + 2.5 + L(12))],
+  { id: '6', d: 0.2 + L(11) + ORD.paus6 + L(12) + 1.2, plats: 'Golvet och korgen', malin: [[11, 0.2], [12, 0.2 + L(11) + ORD.paus6]], ljud: [GN('nyfiken', 0.4 + L(11)), GN('förtjust', 0.3 + L(11) + ORD.paus6 + L(12))],
     bild: 'Zebran tittar på korgen, öronen reser sig. Paus 4 s: barnet säger tack. Efter *Tack!* nickar zebran', ljudtext: 'nyfiket gnägg, sedan förtjust gnägg', ansikte: 'nyfiken → jätteglad' },
   { id: '3', d: 0.3 + L(6) + 2.6, plats: 'Halvbild', malin: [[6, 0.3]], ljud: [['puff/puff-1', 0.6 + L(6)], GN('nej', 0.5 + L(6))],
     bild: 'Korgen står tom. Zebran skakar på huvudet: ägget lutar ±6° tre gånger', ljudtext: 'trumpet frust', ansikte: 'trumpen' },
@@ -128,10 +135,19 @@ export const RADER = [
   { id: '21', d: 0.3 + L(28) + 1.6, plats: 'Samma', malin: [[28, 0.3]], ljud: [],
     bild: 'Zebran vinkar klart, armen sjunker', ljudtext: '–', ansikte: 'glad' },
   { id: '22', still: 1.7, d: 2.5, plats: 'Sovrummet → kritirisen', bild: 'Kritirisen drar ihop sig runt zebran och korgen', ljudtext: '–', ansikte: 'glad' },
-];
+]; // slut på svenska ROST
 
 export const GLES = 1.2;   // extra luft på varje rad med en replik (0,7 som 020 runda 5; 1,2 sedan Sanna 2026-11-12 "longer clips overall")
 // nara: [[replik, ord, kamera, s]] = klipp till närbild på saken när Malin säger ordet, kvar s sekunder, sedan tillbaka till zebrans
 // reaktion (Sanna 2026-11-12: "more cuts zoom close crops on thing on mention"); raden får 1 s extra för reaktionen efter klippet
 export const NARA_EXTRA = 1.0;
 for (const r of RADER) { if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLES; if (r.nara) r.d += NARA_EXTRA; }
+
+// Engelska (Sanna 4/12: "Shanny is overall a bit too fast. In between lines need pauses and time for reactions."): rösten saktas
+// aldrig ner (minnet malin-taltempo). I stället PAUS_EN efter varje rad med en replik och ett reaktionsslag SLAG_EN (s) efter frågor och
+// händelser, så att zebrans gnägg, nicken eller leendet hinner synas före nästa replik. Läggs sist i raden, så att allt inne i raden
+// (ljuden, ORD, bärandet i takt) står kvar på sina tider. Inte i ritintrot (01a–01c). Bara EN. Radiomusiken följer (EN=1 node radio.mjs).
+export const PAUS_EN = 0.6;
+export const SLAG_EN = { '1': 0.5, '2': 0.6, '5b': 0.4, '6': 0.4, '3': 0.6, '4': 0.6, '4c': 0.4, '7': 0.6, '8': 0.4, '9': 0.6,
+  '10': 0.4, '11': 0.4, '12': 0.6, '14': 0.4, '15': 0.4, '17': 0.4, '18': 0.6, '19': 0.4 };
+if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);

@@ -1,0 +1,41 @@
+   0.0 s  hej (rad 04)                     kanin-gullig/kanin-hej-4
+   1.6 s  ja, nick (05, 14, 23, 36)        kanin-ny/kanin-ny-ja-1
+   4.0 s  ja, andra                        kanin-ny/kanin-ny-ja-2
+   6.4 s  frågande (09)                    kanin-ny/kanin-ny-fragande-1
+   8.8 s  frågande (10, 20)                kanin-ny/kanin-ny-fragande-2
+  11.2 s  förtjust (13, 22, 32, 42)        kanin-ny/kanin-ny-fortjust-1
+  13.6 s  förtjust, andra                  kanin-ny/kanin-ny-fortjust-2
+  16.0 s  fniss (19, 27, 34)               kanin-ny/kanin-ny-fniss-1
+  18.4 s  fniss, andra                     kanin-ny/kanin-ny-fniss-2
+  20.8 s  hej till ankungen (28)           kanin-ny/kanin-ny-hej-2
+  23.2 s  tack                             kanin-tack/kanin-tack-1
+  24.8 s  jippi (34?)                      kanin-ny/kanin-ny-jippi-1
+  27.2 s  ankungen: kvack (26, 29)         kvack/kvack-1
+  28.4 s  ankungen: kvack, andra           kvack/kvack-2
+  29.6 s  ankungen: glad (27, 31, 39)      kvack-glad/kvack-glad-1
+  31.0 s  ankungen: fniss                  fniss-anka/fniss-anka-1
+  33.4 s  halkar: duns (06)                duns/duns-1
+  35.2 s  halkar: landa-mjuk (06)          landa-mjuk/landa-mjuk-1
+  36.2 s  knack trä (finns)                knack/knack-1
+  37.3 s  knack trä, andra                 knack/knack-2
+  38.3 s  NY knack på is 1                 knack-is-1
+  39.5 s  NY knack på is 2                 knack-is-2
+  40.6 s  NY knack på is 3                 knack-is-3
+  41.8 s  NY knack på is 4                 knack-is-4
+  42.9 s  NY knack på is 5                 knack-is-5
+  44.1 s  glid, rutschkana (finns)         glid/glid-1
+  46.3 s  NY skridskoglid a                is-glid-a
+  48.9 s  NY skridskoglid b                is-glid-b
+  50.9 s  NY skridskoglid c                is-glid-c
+  53.7 s  NY skridskoglid d                is-glid-d
+  56.5 s  NY skridskoglid e                is-glid-e
+  59.3 s  kälken: pulka-glid 1             pulka-glid/pulka-glid-1
+  61.7 s  kälken: pulka-glid 2             pulka-glid/pulka-glid-2
+  64.7 s  drivan: sno-duns 1 (18)          sno-duns/sno-duns-1
+  66.1 s  drivan: sno-duns 2               sno-duns/sno-duns-2
+  67.5 s  drivan: puff 1                   puff/puff-1
+  68.6 s  drivan: puff 2                   puff/puff-2
+  69.8 s  skakar snön: knarr-sno           knarr-sno/knarr-sno-1
+  72.7 s  skridskon på: pop                pop/pop-1
+  74.0 s  teckningen klar: glitter         glitter/glitter-1
+  75.5 s  matta: skog-lugn-1-sus (10 s)    skog-lugn/skog-lugn-1-sus

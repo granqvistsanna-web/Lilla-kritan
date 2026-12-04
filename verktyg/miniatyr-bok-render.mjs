@@ -1,4 +1,4 @@
-// Kritans bok-miniatyren: node verktyg/miniatyr-bok-render.mjs [id …] → <ut>/miniatyr-bok.png (1280×720) per rad i verktyg/miniatyr-bok.html
+// Kritans bok-miniatyren: node verktyg/miniatyr-bok-render.mjs [id …] → <ut>/miniatyr-bok.png (1280×720) per rad, och miniatyr-bok-en.png för rader med en: i verktyg/miniatyr-bok.html
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { join, dirname, extname } from 'node:path';
@@ -14,10 +14,10 @@ const server = createServer(async (req, res) => {
 const bas = `http://localhost:${server.address().port}/verktyg/miniatyr-bok.html`;
 const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 720 } });
 await p.goto(bas); await p.waitForSelector('body[data-klar]');
-const rader = (await p.evaluate(() => window.BOK.map(({ id, ut }) => ({ id, ut })))).filter(r => process.argv.length < 3 || process.argv.slice(2).includes(r.id));
-for (const r of rader) {
-  await p.goto(`${bas}?id=${r.id}`); await p.waitForSelector('body[data-klar]'); await p.waitForTimeout(300);
-  const fil = join(ROT, r.ut, 'miniatyr-bok.png'); await p.screenshot({ path: fil });
-  console.log(`${r.ut}/miniatyr-bok.png ${Math.round((await stat(fil)).size / 1000)} kB`);
+const rader = (await p.evaluate(() => window.BOK.map(({ id, ut, en }) => ({ id, ut, en: !!en })))).filter(r => process.argv.length < 3 || process.argv.slice(2).includes(r.id));
+for (const r of rader) for (const sprak of r.en ? ['', '-en'] : ['']) {
+  await p.goto(`${bas}?id=${r.id}${sprak && '&en'}`); await p.waitForSelector('body[data-klar]'); await p.waitForTimeout(300);
+  const fil = join(ROT, r.ut, `miniatyr-bok${sprak}.png`); await p.screenshot({ path: fil });
+  console.log(`${r.ut}/miniatyr-bok${sprak}.png ${Math.round((await stat(fil)).size / 1000)} kB`);
 }
 await b.close(); server.close();

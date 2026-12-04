@@ -16,7 +16,7 @@ Fyll i avsnittsnumret när en sak har varit med (B = bara i bakgrunden, S = stat
 | 🍎 Äpple | rekvisita, Äppelträdet | 013 (plan) |
 | 🚗 Bil | Bilen Brum, Rosa bilen (sak) | 005 (Rosa bilen), 019 (Rosa bilen, plan), 027 (röda bilen, plan), 037 (röda bilen) |
 | 🍦 Glass | rekvisita | 001, 005, 019 (glassberget, plan) |
-| 🐰 Kanin | Kaninen Kanel | 003, 005 (S), 008 (S, plan), 012 (plan), 013 (S, plan), 018 (plan), 019 (plan), 022 (plan), 030 (plan), 037, 038 (plan), 039 (plan), 041, 066 (manusplan) |
+| 🐰 Kanin | Kaninen Kanel | 003, 005 (S), 008 (S, plan), 012 (plan), 013 (S, plan), 018 (plan), 019 (plan), 022 (plan), 030 (plan), 037, 038 (plan), 039 (plan), 041, 066 (manusplan), 072 (plan), 073 (plan) |
 | 🦕 Dinosaurie | Dinon Disa | 005 (S), 006 (plan), 012 (S, plan), 033 (plan) |
 | 🐸 Groda | Grodan Gurra | 004, 005, 006 (S, plan), 007 (S, plan), 009 (S, plan), 011 (plan), 012 (S, plan), 014 |
 | 🐯 Tiger | (ingen figur än) | |
@@ -118,3 +118,5 @@ Bygger på de mest sedda svenska barnvideorna på YouTube (vidIQ, 6–7 nov 2026
 | **46. Hösten i boken** → 063 (✅ godkänd av Sanna 2026-11-30, slutrenderad), se `avsnitt/063-hosten-i-boken/manus.md`. Kritans bok på hösten: kritan ritar ett löv och trädet blir rött och gult, räven fryser och kritan ritar en halsduk, "Hopp!" i lövhögen, tre löv och tre ekollon, ekorren, svampen, regnet, gula stövlar och "Hopp … plask!" i vattenpölen, solen. | Rut | Höstuppslaget | – |
 | **47. Vintern i boken** → 064 (✅ grind 1–6 klara 2026-11-27, slutrenderad), se `avsnitt/064-vintern-i-boken/manus.md`. Kritans bok i vinter: det är kallt men ingen snö, kritan ritar en snöflinga och det börjar snöa, kaninens öron fryser och kritan ritar ett pannband ("Plopp! … bara ett öra"), tre snöbollar blir en snögubbe, fåglarna i det kala trädet. | Kanel | Vinteruppslaget | – |
 | **48. Våren i boken** → 065 (✅ grind 1–6 klara 2026-11-28, slutrenderad), se `avsnitt/065-varen-i-boken/manus.md`. Kritans bok på våren: gräset är tomt, kritan ritar en tulpan i knopp som slår ut, blommorna blir törstiga och kritan ritar en vattenkanna, musen vattnar röd, gul och lila (en, två, tre), fjärilen på huvudet, nyckelpigan och fågelboet med tre ägg. | Mille | Våruppslaget | – |
+| **49. Kaninen och isen i boken** → 072 (✅ grind 1 godkänd 2026-12-04), se `avsnitt/072-kaninen-och-isen-i-boken/manus.md`. Kritans bok, vinter: dammen har frusit, kaninen halkar, kritan ritar skridskor, en kälke och små skridskor åt ankungen, "Glid, glid … stopp!", en stor ring i isen. | Kanel (ankungen som statist) | Vinteruppslaget med dammen | – |
+| **50. Kaninen och stjärnorna i boken** → 073 (✅ grind 1 godkänd 2026-12-04), se `avsnitt/073-kaninen-och-stjarnorna-i-boken/manus.md`. Kritans bok, vinterkväll: kritan ritar månen, en stjärna och ett täcke, "Hopp, hopp … blink!", ett stjärnfall, tre spår i snön: fågelns, ekorrens och kaninens egna. | Kanel (fågeln och ekorren som statister) | Vinteruppslaget på kvällen | – |

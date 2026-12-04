@@ -604,7 +604,7 @@ function ljud() {
   ut.push({ t: 0.2, fil: E + 'skogsljud/skogsljud-1.m4a', vol: 0.4, langd: RR['1'].s + 1.2, loop: true, fadeIn: 1.0, fade: 1.2 });
   const b0 = RR['1'].s;
   ut.push({ t: RR['13'].s, fil: E + 'kran/kran-1.m4a', vol: VOL('kran/kran-1') * 0.4 / 0.7, langd: RR['17'].s - RR['13'].s - 0.3, loop: true, fadeIn: 0.3, fade: 0.6 });   // kranen rinner 13–16
-  ut.push({ t: b0, fil: E + 'badrumsljud/badrumsljud-2.m4a', vol: 0.45, langd: DURATION - SVART - b0, loop: true, fadeIn: 0.6, fade: 1.5 });
+  if (!EN) ut.push({ t: b0, fil: E + 'badrumsljud/badrumsljud-2.m4a', vol: 0.45, langd: DURATION - SVART - b0, loop: true, fadeIn: 0.6, fade: 1.5 });   // engelska: inget badrumsljud (Sanna 2026-12-04)
   return ut.filter(c => c.t < DURATION);
 }
 

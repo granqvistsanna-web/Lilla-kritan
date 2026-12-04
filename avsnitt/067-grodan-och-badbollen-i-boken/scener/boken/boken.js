@@ -7,7 +7,7 @@ import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, kontur, vik, stall,
   starta } from '/produktion/three-rum/popupbok/uppslag.js';
 import { HUVUDSAK, FH, BOLLPOS, DAMM, STRAPOS, PLANTA, byggUppslaget } from '../../storyboard/uppslaget.js';
 
-const RM = await import('../../storyboard/rader.mjs'), { HEM, BORT, HAND, MUNV } = RM;
+const RM = await import('../../storyboard/rader.mjs'), { HEM, BORT, HAND, MUNV, ORD: O } = RM;   // O: ordtiderna (sv + en)
 const RD = rader(RM), { RAD, S, MAL, SVAR, LN, DURATION, rad, GLES, MATTA, ROSTMAPP } = RD, Y = SIDA;
 const SC = scenen(), { scen, cam } = SC, U = await byggUppslaget(scen), { satt, insida, VY } = U;
 
@@ -75,20 +75,20 @@ const BAKSIDOR = [...ORDNING, FIG].map(k => [k.m, k.m.children.find(c => c.isMes
 const dubbel = [U.anka, ...U.boll.children.filter(m => m.isMesh)];
 function stangsida(pa) { for (const [c, vit, ny] of BAKSIDOR) c.material = pa ? ny : vit;
   for (const m of dubbel) { const s = pa ? THREE.DoubleSide : THREE.FrontSide; if (m.material.side !== s) { m.material.side = s; m.material.needsUpdate = true; } } }
-const PUH = [['11', 14, 1.68], ['11b', 14, 1.68], ['11c', 14, 1.68], ['14', 21, 2.12]].map(([r, n, o]) => ({ r, n, t: MAL(r, n) + o, a: MAL(r, n) + (n === 21 ? 0.6 : 0) }));
-const KAST = ['18', '19', '20'].map(r => ({ r, a: MAL(r, 27), slapp: MAL(r, 27) + 1.6 }));   // ett 0,05 · två 0,57 · tre 1,0 · kasta 1,57
-const LUFT = S('12') + 0.5, FLYG = [LUFT + 0.5, S('12b') + 0.35], PROPP_I = MAL('14b', 22) + 0.6;
+const PUH = [['11', 14, O.puh[0]], ['11b', 14, O.puh[0]], ['11c', 14, O.puh[0]], ['14', 21, O.puh[1]]].map(([r, n, o]) => ({ r, n, t: MAL(r, n) + o, a: MAL(r, n) + (n === 21 ? 0.6 : 0) }));
+const KAST = ['18', '19', '20'].map(r => ({ r, a: MAL(r, 27) + O.kasta - 1.6, slapp: MAL(r, 27) + O.kasta }));   // ett 0,05 · två 0,57 · tre 1,0 · kasta 1,57
+const LUFT = S('12') + 0.5, FLYG = [LUFT + 0.5, S('12b') + 0.35], PROPP_I = MAL('14b', 22) + O.propp;
 const GA = [[S('04') + 0.05, S('04') + 1.9, [1.16, 0.52], HEM], [S('23') + 0.15, S('23') + 3.0, HEM, BORT],
   [S('25') - 0.8, S('25') + 0.3, BORT, [BORT[0] - 0.3, BORT[1]]],
   [S('26') - 0.85, S('26') + 0.25, [BORT[0] - 0.3, BORT[1]], BORT]];
 const PLOCK = [0, 1, 2].map(i => MAL('25', 35) + LN(35) + 0.7 + 0.9 * i), RULL = S('26') + 0.5;
-const STRA_KLAR = S('28') + 0.55, STRA_TA = [MAL('28', 38) + 0.75, MAL('28', 38) + 1.85];
-const PLOPP = [['29', 40, 1.12], ['29b', 41, 1.24], ['29c', 42, 1.31]].map(([r, n, o]) => MAL(r, n) + o);
+const STRA_KLAR = S('28') + 0.55, STRA_TA = O.stra.map(o => MAL('28', 38) + o);
+const PLOPP = [['29', 40], ['29b', 41], ['29c', 42]].map(([r, n], i) => MAL(r, n) + O.plopp[i]);
 const JUBEL = S('29c') + 2.87;   // klippet till ankungens jubel efter tredje plopp
 // hej då (Sanna 2/12): varje sak på sitt ord (mätt i röstfilerna), grodan vinkar och lägger sig sedan på sidan och sover
-const ORD = { anka: MAL('36', 50) + 0.95, boll: MAL('36b', 51) + 1.0, planta: MAL('36c', 52) + 0.9 }, SVARET = MAL('34', 47) + LN(47) + 0.35;
+const ORD = { anka: MAL('36', 50) + O.hejda[0], boll: MAL('36b', 51) + O.hejda[1], planta: MAL('36c', 52) + O.hejda[2] }, SVARET = MAL('34', 47) + LN(47) + 0.35;
 const VINKA = MAL('37', 53) + 0.1, LAGG = MAL('37', 53) + LN(53) + 0.25, LAGGD = 3.6;
-const NASA = S('30') + 0.7, TILLG = MAL('31', 44) + 0.35, MUMS = MAL('31', 44) + 1.5, DIG = [S('32') + 0.5, MAL('32', 45) + 1.6];
+const NASA = S('30') + 0.7, TILLG = MAL('31', 44) + O.tillg, MUMS = MAL('31', 44) + O.mums, DIG = [S('32') + 0.5, MAL('32', 45) + O.dig];
 
 // ---- kritan: bollen (rad 07) och strået (rad 27, ett enda streck) ----
 { const a = S('07'), b = S('08'), DRAG = await kontur(HUVUDSAK + '-kontur.json');
@@ -331,7 +331,7 @@ function nabbP(A) {
 }
 function bar(i, t) {   // { p, r, k }
   const pl = U.barPa(i), st = straL(t), P = PLOPP[i], N = ['29', '29b', '29c'][i], a = S(N) + 0.35;
-  if (t < PLOCK[i]) return { p: pl, r: 0.03 * Math.sin(t * 2 + i), k: 1 + 0.22 * bump(MAL('24', 34) + [0.92, 1.26, 1.64][i], MAL('24', 34) + [0.92, 1.26, 1.64][i] + 0.5, t, 0.18) };
+  if (t < PLOCK[i]) return { p: pl, r: 0.03 * Math.sin(t * 2 + i), k: 1 + 0.22 * bump(MAL('24', 34) + O.bar[i], MAL('24', 34) + O.bar[i] + 0.5, t, 0.18) };
   if (t < RULL + 0.12 * i) return { p: bage(pl, HANDB(i, t), 0.07, mjuk((t - PLOCK[i]) / 0.55)), r: 0, k: 1 };
   if (t < a) { const u = k01((t - RULL - 0.12 * i) / 0.9), b = GRAS[i], p = bage(HANDB(i, t), b, 0.03, u); if (u > 0.75) p[1] = b[1] + 0.012 * Math.abs(Math.sin((u - 0.75) * 4 * Math.PI)); return { p, r: -(3 + i) * mjuk(u) + 0.2, k: 1 }; }
   const topp = paStra(st, 0.118); if (t < P - 0.42) { const u = mjuk((t - a) / (P - 0.42 - a)); return { p: VAG(GRAS[i], topp).getPointAt(u).toArray(), r: lerp(0.2 - 3 - i, 0, u) + (u < 1 ? 0 : 0), k: 1 }; }
@@ -447,9 +447,9 @@ async function bildruta(t) {
   const barUpp = reser((t - OPPNA - 1.5) / 0.4); U.BAREN.forEach((m, i) => { const q = bar(i, t), k = q.k * (t < OPPNA + 2.2 ? Math.max(0, barUpp) : 1); m.visible = k > 0.02 && t > OPPNA + 1.5 && t < S('33'); m.position.set(...q.p); m.rotation.z = q.r; m.scale.setScalar(k); });
   DOF.fokus(KAM.aktiv(t)); scen.updateMatrixWorld(true);
   let ov = plask(t) + luft(t) + KR.rita(t) + siffror(t);
-  U.BAREN.forEach((m, i) => ov += glimt(t, MAL('24', 34) + [0.92, 1.26, 1.64][i], v3(...U.barPa(i)).add(v3(0, 0.02, 0.02)), 70));
+  U.BAREN.forEach((m, i) => ov += glimt(t, MAL('24', 34) + O.bar[i], v3(...U.barPa(i)).add(v3(0, 0.02, 0.02)), 70));
   PLOPP.forEach((P, i) => ov += glimt(t, P, v3(...paStra(st, SLOT(i))), 60));
-  ov += glimt(t, MAL('22', 32) + 0.3, v3(...GOM).add(v3(0, 0.06, 0.02)), 110) + glimt(t, ORD.boll + 0.15, v3(...VILA).add(v3(0, 0.04, 0.02)), 120) + glimt(t, ORD.planta + 0.1, v3(PLANTA[0], Y + 0.14, PLANTA[1]), 120) + glimt(t, MAL('33', 46) + 1.3, v3(DAMM.x + 0.1, Y + 0.02, DAMM.z), 150) + glimt(t, DIG[1], v3(...paStra(st, 0.06)), 100);
+  ov += glimt(t, MAL('22', 32) + 0.3, v3(...GOM).add(v3(0, 0.06, 0.02)), 110) + glimt(t, ORD.boll + 0.15, v3(...VILA).add(v3(0, 0.04, 0.02)), 120) + glimt(t, ORD.planta + 0.1, v3(PLANTA[0], Y + 0.14, PLANTA[1]), 120) + glimt(t, MAL('33', 46) + O.dag, v3(DAMM.x + 0.1, Y + 0.02, DAMM.z), 150) + glimt(t, DIG[1], v3(...paStra(st, 0.06)), 100);
   $('ov').innerHTML = ov; DOF.komp.render();
 }
 
@@ -474,5 +474,7 @@ for (const r of RAD) {
 }
 
 // ---- ljudet ----
-const VOL = f => /groda-/.test(f) ? 2.6 : /kvack|fniss/.test(f) ? 1.4 : /(glitter|tindra|glimt)/.test(f) ? 0.85 : /prassel/.test(f) ? 0.9 : /(pop|swoosh|landa-mjuk|plupp|plopp)/.test(f) ? 0.7 : /plask/.test(f) ? 0.55 : 1.0;
+// EN: grodans engelska tagningar (groda-*-en, gjorda för 062) är starkare än de svenska; skalas till samma LUFS (mätt 4/12: hej +5,0 dB, hejda +3,7, förtjust +4,1, nyfiken +1,5)
+const VOL_EN = { 'groda-hej-en': 0.56, 'groda-hejda-en': 0.65, 'groda-fortjust-en': 0.62, 'groda-nyfiken-en': 0.84 };
+const VOL = f => /groda-/.test(f) ? 2.6 * (VOL_EN[f.split('/')[0]] ?? 1) : /kvack|fniss/.test(f) ? 1.4 : /(glitter|tindra|glimt)/.test(f) ? 0.85 : /prassel/.test(f) ? 0.9 : /(pop|swoosh|landa-mjuk|plupp|plopp)/.test(f) ? 0.7 : /plask/.test(f) ? 0.55 : 1.0;
 starta({ ...RD, RAD: RAD.map(r => ({ ...r, ljud: (r.ljud || []).filter(l => l[0]) })) }, KAM.plan(DURATION), bildruta, { rost: ROSTMAPP, vol: VOL, matta: MATTA, RIT: KR.RIT });

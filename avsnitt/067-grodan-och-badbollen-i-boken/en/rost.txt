@@ -1,0 +1,53 @@
+01-titta-en-bok  [warm] Look! A book.
+02-sommar-i-boken  [happy] It's summer in the book!
+03-solen-skiner  [warm] The sun is shining on the pond.
+04-hej-grodan  [happy] Hello, little frog!
+05-vad-vill-du-gora  [curious] What would you like to do today, little frog?
+06-leka-vid-dammen  [happy] Oh, you want to play by the pond!
+07-inget-att-leka-med  [warm] Uh-oh. There's nothing to play with.
+08-kritan-ritar-nagot  [warm] Look. The crayon is drawing something.
+09-vad-blir-det-nu  [curious] Hmm… what's it going to be?
+10-en-badboll  [happy] A beach ball! Here you go, little frog.
+11-tack-kritan  [happy] Thank you, crayon!
+12-alldeles-platt  [warm] Oh no. The ball is all flat!
+13-blasa-upp-bollen  [curious] Want to blow it up?
+14-blas-puh  [playful] Blow, blow… puff!
+15-bollen-ar-liten  [warm] A little ball.
+16-lite-storre  [warm] A bit bigger.
+17-bollen-ar-stor  [happy] And now it's big!
+18-dar-flog-bollen  [surprised] Whoops! There goes the ball!
+19-platt-som-pannkaka  [laughs] Ha-ha! Flat as a pancake… on your head!
+20-bollen-behover-propp  [warm] The ball needs its plug.
+21-en-gang-till-puh  [playful] One more time. Blow, blow… puff!
+22-i-med-proppen  [warm] And in goes the plug. There!
+23-vem-kommer-dar  [curious] Who's that in the reeds?
+24-en-gul-ankunge  [happy] A little yellow duckling! Hi, duckling!
+25-vill-du-ocksa-leka  [curious] Do you want to play ball too, little duckling?
+26-leka-tillsammans  [happy] Yay! You can play together!
+27-ett-tva-tre-kasta  [playful] One, two, three… throw!
+28-plask  [happy] Splash!
+29-puttar-med-nabben  [warm] A little push with the beak… back it goes!
+30-den-flog-langt  [surprised] Whoa! It went so far!
+31-var-ar-badbollen  [curious] Where's the beach ball?
+32-dar-bland-bladen  [happy] There it is! In the green leaves.
+33-hittat-nagot-rott  [curious] What did you find? Something red!
+34-sma-roda-smultron  [happy] Wild strawberries! Tiny red ones.
+35-ska-du-plocka  [curious] Want to pick some, little frog?
+36-rullade-ur-handen  [surprised] Oopsie! They all rolled away!
+37-bara-ett-streck  [curious] Just one line? Can you guess?
+38-ett-stra  [happy] A long piece of grass! Here you go, little frog.
+39-tack-for-straet  [happy] Thank you, crayon!
+40-ett-smultron  [playful] One strawberry… plop!
+41-tva-smultron  [playful] Two strawberries… plop!
+42-tre-smultron  [happy] Three strawberries… plop!
+43-till-ankungen  [warm] One for the duckling.
+44-till-grodan-mums  [happy] And one for the frog. Yum!
+45-det-sista-till-dig  [warm] And the last one… is for you!
+46-fin-sommardag  [happy] Oh, what a lovely summer day!
+47-sova-middag  [curious] What's that, little frog? Time for a nap?
+48-bra-ide  [warm] Good idea!
+49-da-sager-vi-hej-da  [warm] Let's say goodbye.
+50-hej-da-ankungen  [happy] Bye, little duckling!
+51-hej-da-badbollen  [playful] Bye-bye, beach ball!
+52-hej-da-smultronen  [warm] Bye, strawberries!
+53-hej-da-grodan-vi-ses  [warm] And bye-bye, little frog! See you soon!

@@ -15,7 +15,7 @@ const HÄR = new URL('./', import.meta.url).pathname, ROT = new URL('../../../',
 const EFF = ROT + 'assets/ljud/effekter/', RÖST = ROT + 'assets/ljud/roster/' + ROSTMAPP + '/';
 // scenens tider (grind 6): scener/boken/rader.json
 await mkdir(HÄR + '../scener/boken', { recursive: true });
-await writeFile(HÄR + '../scener/boken/rader.json', JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST }));
+await writeFile(HÄR + `../scener/boken/rader${process.env.EN === '1' ? '-en' : ''}.json`, JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST }));
 let t = 0; for (const r of RADER) { r.t = t; t += r.d; }
 const LANGD = t, tid = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
 

@@ -51,7 +51,7 @@ function gang(f, p, t, w) {
 // ---- tiderna ----
 const SKAKA = { gront: S('13a') + 0.15, gult: S('14a') + 2.75, rott: S('15a') + 2.75 }, LANDAR = { gront: MAL('13', 13) + 0.1, gult: MAL('14', 14) + 0.1, rott: MAL('15', 15) + 0.1 };
 const LAND4 = S('16') + 1.9, AV = [S('17') + 0.5, S('17') + 1.15], RULLAR = [AV[1], S('18') + 0.9];
-const VIND = [S('28') + 0.2, S('28') + 3.2], LOVN = [0, 1, 2].map(i => MAL('40', 40) + [1.74, 2.83, 3.95][i]), TUGG = [S('26') + 1.3, S('26') + 2.0], TA = S('42') + 0.5, ATER = [S('42') + 1.6, S('42') + 2.2];
+const VIND = [S('28') + 0.2, S('28') + 3.2], LOVN = [0, 1, 2].map(i => MAL('40', 40) + RM.ORD.lovn[i]), TUGG = [S('26') + 1.3, S('26') + 2.0], TA = S('42') + 0.5, ATER = [S('42') + 1.6, S('42') + 2.2];
 const LADD = [[0, 1], [1, 2], [2, 3]];
 
 // ---- äpplena ----

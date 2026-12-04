@@ -18,7 +18,9 @@
 <script src="/verktyg/kant.js"></script>
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module">
-import { RADER, ROST, L as LANGD, ord } from '/avsnitt/026-zebran-gar-och-lagger-sig/storyboard/rader.mjs';
+import { RADER, ROST, L as LANGD, ord, ORD } from '/avsnitt/026-zebran-gar-och-lagger-sig/storyboard/rader.mjs';
+// ?en: engelska versionen (rader.mjs läser Shannys repliker ur rostdata-en.mjs, rösterna i roster/zebran-gar-och-lagger-sig-en/), 2026-12-04
+const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';
 import * as R from '/avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet/rum.js';
 const { $, kl, lerp, mjuk, del, bump, f1, lagg, K, ZX, RIM, GS, KUDDE, NALLE, NALLE_POS, ANS, POS, gasp, oronVipp, nick, skaka } = R;
 
@@ -146,7 +148,7 @@ const S = {
       p: POS({ rikt: -0.4, oron: [oronVipp(tl, 1.0) - 4, -oronVipp(tl, 1.0) - 4] }), ritKudde: { fyll: del(0, 1.6, tl), krita: tl < 2.6 ? [lerp(w[0], w[0] + 700, u), lerp(w[1], w[1] - 600, u)] : null },
       glitter: 0.8 * bump(0, 2.4, tl) }); },
   // "Ska vi säga tack?" … paus 4 s … "Tack!": öronen reser sig, nickar efter tacket
-  '6': tl => { const e = 0.2 + LANGD(11) + 2.5;   // "Tack!" börjar: nicken och glädjen på ordet
+  '6': tl => { const e = 0.2 + LANGD(11) + ORD.paus6;   // "Tack!" börjar: nicken och glädjen på ordet
     return FRAM({ kam: tl > 0.4 + LANGD(11) ? KF.NARA : KF.HALV, f: R.L.blanda(ANS('nyfiken', { titt: [-10, 4] }), ANS('ivrig', { titt: [-4, 0] }), del(e - 0.2, e + 0.2, tl)),
       p: POS({ rikt: -0.4 + 0.3 * del(e, e + 0.5, tl), upp: nick(tl, e), oron: [oronVipp(tl, e + 0.1) - 6, -oronVipp(tl, e + 0.1) - 6] }) }); },
   // "Vill du ha lite vatten?": nickar, går till nattbordet, tar glaset (plocka från bordet) och dricker två små klunkar
@@ -219,7 +221,7 @@ const S = {
     return NATT({ ...SANGNALLE(), kam: KT.RIT, f: R.L.blanda(ANS('forvanad', { titt: [0, 14] }), ANS('glad', { titt: [0, 12] }), del(1.5, 1.9, tl)), p: POS({ oron: [oronVipp(tl, 1.0) - 4, -oronVipp(tl, 1.0) - 4] }),
       rit: { fyll: del(0, 1.6, tl), krita: tl < 2.6 ? [lerp(w[0], w[0] + 700, u), lerp(w[1], w[1] - 600, u)] : null }, tackeGlitter: 0.8 * bump(0, 2.4, tl) }); },
   // "Ska vi säga tack?" … paus 2,5 s … "Tack!": nicken direkt på ordet
-  '18f': tl => { const e = 0.2 + LANGD(11) + 2.5;
+  '18f': tl => { const e = 0.2 + LANGD(11) + ORD.paus6;
     return NATT({ ...SANGNALLE(), kam: KT.RIT, golvTacke: true, f: R.L.blanda(SOMNIG({ titt: [0, 12], lock: [0.2, 0.2] }), ANS('jatteglad', { titt: [0, 6] }), del(e - 0.2, e + 0.2, tl)),
       p: POS({ upp: nick(tl, e), oron: [oronVipp(tl, e + 0.1) - 6, -oronVipp(tl, e + 0.1) - 6] }) }); },
   // "Hej då, zebran! Hej då, kudden!": vinkar sömnigt (armen bakom kroppen, snett ut förbi kanten), långsamt
@@ -344,7 +346,7 @@ function ritaRum(st, t) {
 const E = 'assets/ljud/effekter/';
 const MER = { '1': [['trav/trav-1', 1.6, 1.0]] };
 async function ljud() {
-  const ut = await R.ljudLista(RAD, ROST, 'zebran-gar-och-lagger-sig', MER);
+  const ut = (await R.ljudLista(RAD, ROST, 'zebran-gar-och-lagger-sig' + X, MER)).map(c => EN ? R.enLjud(c) : c);
   ut.push({ t: 2.5, fil: E + 'krita-ritar/krita-ritar-1.m4a', vol: 1.1, langd: R.KT, loop: true, fade: 0.4 });                 // kritan ritar zebran
   ut.push({ t: Rd['5a'].s + 1.0, fil: E + 'krita-ritar/krita-ritar-2.m4a', vol: 1.0, langd: 4.0, loop: true, fade: 0.3 });   // och kudden
   ut.push({ t: Rd['18d'].s + 1.0, fil: E + 'krita-ritar/krita-ritar-2.m4a', vol: 1.0, langd: 4.0, loop: true, fade: 0.3 });  // och täcket

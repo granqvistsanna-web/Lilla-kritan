@@ -6,9 +6,12 @@ Den fjärde vinterboken i **Kritans bok** ([`format/kritans-bok.md`](../../forma
 
 | Grind | Status | Underlag |
 |---|---|---|
-| 1 · Manus | ⏳ **klart för granskning 2026-12-04.** Sanna bad om *"2 new winter episodes"* och godkände idén med ugglan (*"Ja, båda"*), sedan: *"nej använd alltid kaninen för vinter"*. Omskrivet med kaninen. Ugglan är borta helt, också hoo-gissningen | den här filen, [`rost.txt`](rost.txt) |
-| 2 · Rekvisita | inte börjad | *Nya saker* nedan |
-| 3–6 | inte började | – |
+| 1 · Manus | ✅ **godkänd av Sanna 2026-12-04** (*"Ja, båda"*, efter kaninen, ankungen och tredje teckningen). Sanna bad om *"2 new winter episodes"* och godkände idén med ugglan (*"Ja, båda"*), sedan: *"nej använd alltid kaninen för vinter"*. Omskrivet med kaninen. Ugglan är borta helt, också hoo-gissningen | den här filen, [`rost.txt`](rost.txt) |
+| 2 · Rekvisita | ✅ godkänd av Sanna 2026-12-04: månen tagning 4, stjärnan och täcket fanns | [`bildlista.md`](bildlista.md) |
+| 3 · Röst | ✅ godkänd av Sanna 2026-12-04 (*"yes approved"*). Malins tagning 1 gjord 2026-12-04 (Eleven **v4**, en tagning, 90,6 s), delad i 39 filer med `dela-tagning.py`, toppnormaliserad −3 dBFS, kontrollerad med whisper. Original, inspelningsskript och odelade i `produktion/ljud-original/roster/073/`. | `assets/ljud/roster/kaninen-och-stjarnorna-i-boken/` |
+| 4 · Ljud | ✅ godkänd av Sanna 2026-12-04 (*"Ja, stjärnfall 2"*). Ett nytt ljud, `stjarnfall` 1–3 (CC0, Openverse 2026-12-04), resten finns (064:s kaninljud, `maansken`, `tindra`, `glimt`, `knarr-sno`). Matta `skog-lugn-1-sus` | [`ljud-effekter.md`](ljud-effekter.md), [`ljud/provlyssna-073.m4a`](ljud/provlyssna-073.m4a) |
+| 5 · Animatik | ✅ godkänd av Sanna 2026-12-04 ("Ja, grind 6"). 41 bilder i three.js-boken, 3:10 (räknat ur röstlängderna, `GLES` 1,1, gisspauser 3 s). Sanna 2026-12-04 *"sleeping position looks odd … custom flow image with bunny + duvet"*: kaninen under täcket är en Flow-bild (tagning 1 av 4, ögonen i kod när den är vaken), liggande i snön samma Flow-bild utan täcket (`kanin-ligger.png`, samma läge före och efter täcket) | [`storyboard/`](storyboard/storyboard.md), `storyboard/animatik.mp4`, feedbacksidan #073 |
+| 6 · Förhandsvisning | pågår (Sanna 2026-12-04 "Ja, grind 6"). Sanna 2026-12-04 *"match bunny laying down before and after cover, same position"*: liggande utan täcket är nu samma Flow-bild med täcket borttaget (tagning 3) | `scener/boken/`, feedbacksidan #073 |
 
 ## Kort
 
@@ -183,7 +186,7 @@ Malin – Professional Swedish Narration, **Eleven v4** (`eleven_v4`, språk sv)
 - [ ] **Avsteg: problemet** är inte kaninens. Det är kvällens (månen och stjärnorna saknas). Kaninen hjälper till att tända stjärnorna
 - [ ] **Kvällsbok:** första boken som inte är på dagen. Pärmen blir den enda mörka i raden
 
-## Rad till `harriets-favoriter.md` (läggs in när Sanna säger till)
+## Rad till `harriets-favoriter.md` (inlagd 2026-12-04)
 
 `| **Kaninen och stjärnorna i boken** → 073 (plan, grind 1) | Kritans bok, vinterkvällen: kritan ritar månen och en stjärna, öronen bakom stubben, "Hopp, hopp … blink!", ett stjärnfall, tre spår i snön: fågelns, ekorrens och kaninens egna, täcket i snön. | Kanel | Vinteruppslaget på kvällen | – |`
 

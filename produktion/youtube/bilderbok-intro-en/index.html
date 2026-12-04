@@ -29,7 +29,7 @@
   <rect width="1920" height="1080" fill="#FBF7EE"/><rect width="1920" height="1080" filter="url(#korn)"/>
   <!-- avsnittens 'ram' (varm ton + vinjett, t.ex. 054 badet/index.html), så att sista rutan är samma papper som avsnittets första -->
   <radialGradient id="ram" cx="50%" cy="50%" r="75%"><stop offset="0.55" stop-color="#3a2410" stop-opacity="0"/><stop offset="1" stop-color="#3a2410" stop-opacity="0.14"/></radialGradient>
-  <rect x="-50" y="-50" width="2020" height="1180" fill="#FFB46A" opacity="0.07" style="mix-blend-mode:soft-light"/><rect width="1920" height="1080" fill="url(#ram)"/></svg>
+  <g id="ramlager"><rect x="-50" y="-50" width="2020" height="1180" fill="#FFB46A" opacity="0.07" style="mix-blend-mode:soft-light"/><rect width="1920" height="1080" fill="url(#ram)"/></g></svg>
 <script type="module">
 import * as THREE from 'three';
 import { duk, kritYta, tex, ton, slump } from '/produktion/three-rum/popupbok/bok-parm.js';
@@ -41,6 +41,8 @@ const bump = (u, d) => u > 0 && u < d ? Math.sin(Math.PI * u / d) : 0;   // 0 �
 
 const val = await fetch('djur.json').then(r => r.json()).catch(() => ({}));
 const DJUR = val.djur || 'raven-rut';
+// 023 (björnen) och 053 (leoparden) börjar på rent papper och tonar in sin egen ram, så deras intro slutar utan ram
+if (['bjornen-bulle', 'leoparden-lova'].includes(DJUR)) document.getElementById('ramlager').remove();
 const FARGER = { turkos: { f: '#2FB5A8', s: '#1f5a4a' }, rod: { f: '#df4a3c', s: '#6e1f18' } };   // turkos = standardintrots #2FB5A8
 const F = val.titel ? { f: val.titel, s: ton(val.titel, -0.3) } : FARGER[val.farg] || FARGER.turkos;
 

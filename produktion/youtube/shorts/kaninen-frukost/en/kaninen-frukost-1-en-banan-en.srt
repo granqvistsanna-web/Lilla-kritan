@@ -1,0 +1,15 @@
+1
+00:00:00,896 --> 00:00:03,706
+Look! The crayon is drawing something!
+
+2
+00:00:09,396 --> 00:00:12,086
+A banana! Here you go, little bunny.
+
+3
+00:00:14,686 --> 00:00:16,846
+Ooh! Is that for you?
+
+4
+00:00:20,846 --> 00:00:23,166
+Yay! Thank you, crayon!

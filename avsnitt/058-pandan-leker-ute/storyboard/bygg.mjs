@@ -15,9 +15,11 @@ const HÄR = new URL('./', import.meta.url).pathname, ROT = new URL('../../../',
 const EFF = ROT + 'assets/ljud/effekter/', RÖST = ROT + 'assets/ljud/roster/pandan-leker-ute/';
 let t = 0; for (const r of RADER) { r.t = t; t += r.d; }
 // scenens rader (grind 6): scener/lekplatsen/index.html läser tiderna härifrån
-import { DAR, GUNG } from './rader.mjs';
+// EN=1 node …/bygg.mjs: bara rader-en.json (engelska versionen), inga stillbilder eller tabeller (2026-12-04, som 059).
+import { DAR, GUNG, EN } from './rader.mjs';
 await mkdir(HÄR + '../scener/lekplatsen', { recursive: true });
-await writeFile(HÄR + '../scener/lekplatsen/rader.json', JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST, DAR, GUNG }));
+await writeFile(HÄR + `../scener/lekplatsen/rader${EN ? '-en' : ''}.json`, JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST, DAR, GUNG }));
+if (EN) process.exit(0);
 const LANGD = t, tid = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
 
 // --- stillbilderna ---------------------------------------------------------------------------------------------------------

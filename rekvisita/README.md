@@ -227,6 +227,9 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | De gråa vantarna | [vantar-gra.md](vantar-gra.md) | 039 |
 | De rosa tumvantarna | [tumvantar-rosa.md](tumvantar-rosa.md) | 039 |
 | Pannbandet | [pannband.md](pannband.md) | 039 |
+| Skridskorna | [skridskor.md](skridskor.md) | 072 |
+| Kälken | [kalke.md](kalke.md) | 072 |
+| Månen | [manen.md](manen.md) | 073 |
 | Pyjamasskjortan | [pyjamasskjorta.md](pyjamasskjorta.md) | 040 |
 | Adventsstjärnan | [adventsstjarna.md](adventsstjarna.md) | 040 |
 | Fläkten | [flakt.md](flakt.md) | 041 |

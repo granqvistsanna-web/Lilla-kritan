@@ -4,7 +4,7 @@
 // med vol 2.5 (= gånger 1 i render.mjs). Kör om när rader.mjs ändras:  node radio.mjs  (från storyboard/)
 import { execFileSync } from 'node:child_process'; import { mkdirSync } from 'node:fs'; import { dirname, join, resolve } from 'node:path'; import { fileURLToPath } from 'node:url';
 import { MUSIK, SLAG0, SLAG, PA, AV, SANKT, RAMP } from './radio-tider.mjs';
-const HAR = dirname(fileURLToPath(import.meta.url)), ROT = resolve(HAR, '../../..'), UT = join(HAR, '../ljud/radio-musik.m4a');
+const HAR = dirname(fileURLToPath(import.meta.url)), ROT = resolve(HAR, '../../..'), UT = join(HAR, `../ljud/radio-musik${process.env.EN === '1' ? '-en' : ''}.m4a`);   // EN=1 node radio.mjs: engelska tiderna → radio-musik-en.m4a (2026-12-04)
 const FULL = -12.9, NER = 8;   // dB på källan (gissa-bad topp −1,7 dBFS → −11,3; stada-radion −3,2 → −9,8; Midtempo Bloom −0,1 → −12,9)
 // Midtempo Bloom (Mureka) är längre än radiodelen: hela låten från första slaget, ingen slinga (stream_loop gör inget då),
 // tonas ut de sista 2 s när radion slås av. (stada-radion, 94 s, behövde en slinga på 128 slag.)

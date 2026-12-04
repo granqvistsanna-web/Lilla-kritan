@@ -1,0 +1,35 @@
+1
+00:00:00,303 --> 00:00:04,103
+Ooh, look! What's the crayon drawing?
+
+2
+00:00:10,103 --> 00:00:11,633
+A hat!
+
+3
+00:00:14,333 --> 00:00:17,253
+Oops! Too small!
+
+4
+00:00:19,853 --> 00:00:21,873
+Let's try again…
+
+5
+00:00:24,273 --> 00:00:27,213
+Whoa! Too big!
+
+6
+00:00:28,013 --> 00:00:30,843
+Hello? Are you in there?
+
+7
+00:00:34,543 --> 00:00:36,463
+One more time.
+
+8
+00:00:39,463 --> 00:00:43,263
+Just right! Here you go, little zebra.
+
+9
+00:00:45,363 --> 00:00:47,243
+Thank you, crayon!
