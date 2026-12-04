@@ -41,7 +41,7 @@
 27-fastnade-i-tradet  [surprised] Oh no! The ball is stuck up in the tree!
 28-kan-du-na-bollen  [curious] Can you reach it, little panda?
 29-tradet-ar-for-hogt  [warm] Nope. Too high.
-30-puffar-pa-tradet  [playful] A push on the tree with the paw.
+30-puffar-pa-tradet  [playful] Push! A little push on the tree.
 31-ett-apple  [surprised] Oh! An apple fell down!
 32-applet-rullade-ivag  [chuckles] Oops! The apple rolled away.
 33-vilken-farg  [curious] What color is the apple?

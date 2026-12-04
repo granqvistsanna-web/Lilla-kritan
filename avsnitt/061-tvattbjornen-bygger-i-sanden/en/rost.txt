@@ -31,7 +31,7 @@
 31-mer-vatten-i-gropen  [happy] Whoa, more water in the hole!
 32-vatten-plask-2  [cheerful] And again! In goes the water… splash!
 51-sandig  [playful] Oh, a sandy shovel! Rub, rub!
-34-var-ar-hinken  [curious] Hmm… where's the bucket? The little raccoon can't find it.
+34-var-ar-hinken  [curious] Hmm… where's the bucket? Can't find it, little raccoon?
 35-kan-du-hjalpa  [warm] Can you help the raccoon? Can you see the bucket?
 36-ja-dar-i-vagorna  [happy] There it is! In the waves!
 37-fick-tillbaka  [happy] A wave brings the bucket back. Got it!

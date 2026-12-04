@@ -22,7 +22,7 @@
 22-hjalpa-zebran-se  [warm] Can you help? Can you see the teddy?
 23-dar-bakom-kudden  [happy] Yes, there! Behind the pillow!
 24-gasp-god-natt  [happy sigh] Yawn… night-night, teddy!
-25-ocksa-gaspa  [playful] Uh-oh… another yawn is coming!
+25-ocksa-gaspa  [playful] Ooh… here comes another yawn!
 26-gaasp  [warm] Yaaawn. So sleepy.
 27-hej-da-zebran-kudden  [warm] Bye-bye, little zebra! Bye-bye, pillow!
 28-hej-ses-snart  [warm] Sweet dreams! See you soon!
