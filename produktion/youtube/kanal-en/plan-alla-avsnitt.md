@@ -191,6 +191,12 @@ Lyssnas först (Sanna, ca 5 min, listan i whisper-filen): `vov-ja`, `gnagg-nej`,
 
 Mixen (motsvarar *Djuren hittar på!*, namnet följer det nya introt: *Little Animal Stories!*) byggs när omgång 1–3 är klara.
 
+### Läget 4/12 kväll
+
+- **Omgång 1–3 klara:** 020–023, 046, 052–057, 059, 060 slutrenderade, med miniatyrer och `en/youtube.md` (se `publicera-en.md`). Uppladdning till Tiny Crayon TV väntar på att Claude in Chrome kopplas in igen: 021, 022, 046, 053, 055, 059, 060 är klara att ladda upp; 020, 023, 054, 057 (badrumsljudet borta) och 056 (stjärnorna) väntar på Sannas granskning. Kapitlen börjar på 0:00 med kritan (YouTube kräver minst 10 s per kapitel).
+- **Omgång 4:** manus för 024, 058, 061, 026 och 027 godkända av Sanna 4/12; inspelning och förhandsvisningar pågår, en session per avsnitt (026 + 027 i en).
+- **Kritans bok:** 065 och 068 har engelska filmer; 062, 063, 064, 066 har röster, förhandsvisningar pågår; 067 och 069 väntar på svenska godkännandet.
+
 ### Läget och lärdomar efter omgång 1 (4/12)
 
 **Läget:** manus för omgång 1–3 (12 avsnitt) godkända. Omgång 1 (055, 060, 052, 057) inspelad med Shanny, EN-växeln inkopplad och `--snabb`-förhandsvisningar i fliken. Sanna: *"overall the english förhandsvisningar look and sound great"*. Kvar: längre pauser (pågår), nytt intro, slutrendering i molnet.
