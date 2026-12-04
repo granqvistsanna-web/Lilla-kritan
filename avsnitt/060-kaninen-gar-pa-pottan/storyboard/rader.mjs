@@ -205,3 +205,12 @@ export const RADER = [
 // en replik, slutet (30–31) lugnare 0,9 s. 13, 15 och 24b har fast längd utan luft (som den godkända filmens rader.json; synkat 4/12). Pauserna för barnet (01b, 10, 27 3 s, 19b 5 s) står i raderna.
 export const GLES = 0.4, GLES_SLUT = 0.9;
 for (const r of RADER) if (r.malin && !['01a', '01b', '19a', '13', '15', '24b'].includes(r.id)) r.d += ['30', '31'].includes(r.id) ? GLES_SLUT : GLES;
+
+// Engelska (Sanna 4/12: "Shanny is overall a bit too fast. In between lines need pauses and time for reactions."): rösten saktas
+// aldrig ner (minnet malin-taltempo). I stället PAUS_EN efter varje rad med en replik och ett reaktionsslag SLAG_EN (s) efter frågor och
+// händelser, där kaninens svar, öronen, skutten eller leendet hinner synas före nästa replik. Läggs sist i raden, så att allt inne i
+// raden (ljuden, ORD, rörelserna) står kvar på sina tider. Inte i ritintrot och inte i 19a (repliken fortsätter i 19b). Bara EN.
+export const PAUS_EN = 0.6;
+export const SLAG_EN = { '1': 0.5, '1b': 0.4, '2': 0.6, '3a': 0.4, '4': 0.4, '4b': 0.6, '5': 0.4, '7': 0.6, '9': 0.4, '11': 0.6, '12': 0.4,
+  '13b': 0.4, '15b': 0.6, '17': 1.0, '17b': 0.6, '18': 0.8, '20': 0.6, '22': 0.4, '23': 0.4, '24': 0.4, '26': 0.4, '28': 0.6, '28b': 0.6 };
+if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '01c', '19a'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);
