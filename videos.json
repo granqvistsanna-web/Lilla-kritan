@@ -6315,5 +6315,237 @@
    ]
   ],
   "manusAt": "2026-12-04 21:56"
+ },
+ "061-en": {
+  "name": "061 Tvättbjörnen bygger i sanden (engelska)",
+  "status": "plan",
+  "manus": [
+   [
+    "01-kritan-ritar",
+    "Kritan ritar …",
+    "[warm] Here comes the crayon."
+   ],
+   [
+    "02-vad-blir-det",
+    "Hm … vad blir det nu?",
+    "[curious] Hmm… what's it going to be?"
+   ],
+   [
+    "03-oj-en-spade",
+    "Oj! En spade!",
+    "[happy] Oh! A shovel!"
+   ],
+   [
+    "04-hej-tvattbjornen",
+    "Hej, tvättbjörnen! Hej, hej!",
+    "[happy] Hello, little raccoon!"
+   ],
+   [
+    "05-hur-ar-det",
+    "Hur är det, tvättbjörnen?",
+    "[curious] How are you today, little raccoon?"
+   ],
+   [
+    "06-tycker-om-stranden",
+    "Jaså, du tycker om stranden!",
+    "[happy] Oh, you love the beach!"
+   ],
+   [
+    "07-spade-i-sanden",
+    "Titta, en spade i sanden!",
+    "[happy] Look! There's the shovel, in the sand."
+   ],
+   [
+    "08-grava-med-spaden",
+    "Ska du gräva med spaden?",
+    "[curious] Want to dig with the shovel?"
+   ],
+   [
+    "09-ja-vad-kul",
+    "Ja, vad kul!",
+    "[cheerful] Yay! Digging time!"
+   ],
+   [
+    "46-grav-pa",
+    "Ja, gräv på! Oj, vilken djup grop det blir!",
+    "[cheerful] Dig, dig, dig! Whoa, what a deep hole!"
+   ],
+   [
+    "11-vatten-i-gropen",
+    "Oj! Det kommer vatten i gropen!",
+    "[surprised] Oh! Water in the hole!"
+   ],
+   [
+    "12-en-liten-pol",
+    "En liten pöl!",
+    "[happy] A little puddle!"
+   ],
+   [
+    "47-vill-tvatta",
+    "Jaså, du vill tvätta tassarna i pölen. Gnugg, gnugg!",
+    "[playful] Washing your paws in the puddle? Rub, rub!"
+   ],
+   [
+    "14-riktig-tvattbjorn",
+    "Ja, du är en riktig tvättbjörn!",
+    "[chuckles] Raccoons love to wash things!"
+   ],
+   [
+    "15-mer-vatten",
+    "Vill du ha mer vatten i pölen?",
+    "[curious] Want more water in the puddle?"
+   ],
+   [
+    "16-dar-borta",
+    "Där borta finns mycket vatten.",
+    "[warm] There's lots of water over there."
+   ],
+   [
+    "48-forsoker-ta",
+    "Ja, du försöker ta vatten i tassarna och fylla på pölen!",
+    "[cheerful] A scoop of water in your paws… back to the puddle!"
+   ],
+   [
+    "49-rann-ju-ut",
+    "Oj då! Vattnet rann ju ut!",
+    "[surprised] Uh-oh! All the water dripped out!"
+   ],
+   [
+    "19-rinner-ut-igen",
+    "En gång till … Oj! Det rinner ut igen!",
+    "[chuckles] One more try. Whoops! Dripping out again!"
+   ],
+   [
+    "20-vill-inte-stanna",
+    "Vattnet vill inte stanna i tassarna.",
+    "[warm] Aww. The water won't stay in your paws."
+   ],
+   [
+    "21-inte-latt",
+    "Mm, det var inte lätt.",
+    "[warm] That's a tricky one, huh?"
+   ],
+   [
+    "22-hur-ska-vattnet",
+    "Hm … hur ska vattnet komma till gropen?",
+    "[curious] Hmm… how can we get the water to the hole?"
+   ],
+   [
+    "23-kritan-ritar-nagot",
+    "Titta! Kritan ritar något i sanden.",
+    "[happy] Look! The crayon is drawing something in the sand."
+   ],
+   [
+    "24-en-hink-varsagod",
+    "En hink! Varsågod, tvättbjörnen.",
+    "[happy] A bucket! Here you go, little raccoon."
+   ],
+   [
+    "25-fin-hink",
+    "Oj, vilken fin hink!",
+    "[happy] Wow! A bright yellow bucket!"
+   ],
+   [
+    "26-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "27-bara-vatten",
+    "Ska du bära vatten i hinken?",
+    "[curious] Want to carry water in the bucket?"
+   ],
+   [
+    "28-ja-det-gor-vi",
+    "Ja, det gör vi!",
+    "[cheerful] Yes! Let's do it!"
+   ],
+   [
+    "50-blir-full",
+    "Där kommer en våg … Nu blir hinken full!",
+    "[warm] Here comes a wave… and now the bucket is full!"
+   ],
+   [
+    "30-vatten-plask-1",
+    "Vatten i hinken … plask!",
+    "[happy] In goes the water… splash!"
+   ],
+   [
+    "31-mer-vatten-i-gropen",
+    "Oj, mer vatten i gropen!",
+    "[happy] Whoa, more water in the hole!"
+   ],
+   [
+    "32-vatten-plask-2",
+    "En gång till. Vatten i hinken … plask!",
+    "[cheerful] And again! In goes the water… splash!"
+   ],
+   [
+    "51-sandig",
+    "Spaden var visst lite sandig. Gnugg, gnugg!",
+    "[playful] Oh, a sandy shovel! Rub, rub!"
+   ],
+   [
+    "34-var-ar-hinken",
+    "Men … var är hinken? Tvättbjörnen vet inte var.",
+    "[curious] Hmm… where's the bucket? The little raccoon can't find it."
+   ],
+   [
+    "35-kan-du-hjalpa",
+    "Kan du hjälpa tvättbjörnen? Kan du se hinken?",
+    "[warm] Can you help the raccoon? Can you see the bucket?"
+   ],
+   [
+    "36-ja-dar-i-vagorna",
+    "Ja, där! I vågorna!",
+    "[happy] There it is! In the waves!"
+   ],
+   [
+    "37-fick-tillbaka",
+    "Vågen kommer med hinken. Du fick tillbaka den!",
+    "[happy] A wave brings the bucket back. Got it!"
+   ],
+   [
+    "38-vatten-plask-3",
+    "Vatten i hinken … plask!",
+    "[happy] In goes the water… splash!"
+   ],
+   [
+    "39-en-liten-sjo",
+    "Nu är gropen full med vatten. En liten sjö!",
+    "[happy sigh] Full to the top! A little lake!"
+   ],
+   [
+    "40-vad-bra-det-blev",
+    "Vad bra det blev!",
+    "[happy] Oh, it's perfect!"
+   ],
+   [
+    "52-skvatter",
+    "Plask, plask! Det skvätter ju ända hit!",
+    "[playful] Splash, splash! Hey, it's splashing all the way over here!"
+   ],
+   [
+    "42-roligt-gora-sjo",
+    "Var det roligt att göra en sjö?",
+    "[curious] Was it fun making a lake?"
+   ],
+   [
+    "53-plaskande",
+    "Vilket plaskande det blev!",
+    "[laughs] Ha-ha! So much splashing!"
+   ],
+   [
+    "44-hej-da-tvattbjornen",
+    "Hej då, tvättbjörnen! Hej då, hinken!",
+    "[happy] Bye-bye, little raccoon! Bye, bucket!"
+   ],
+   [
+    "45-vi-ses-snart",
+    "Hej då! Vi ses snart! [giggles]",
+    "[warm] See you soon!"
+   ]
+  ],
+  "manusAt": "2026-12-04 21:57"
  }
 }
