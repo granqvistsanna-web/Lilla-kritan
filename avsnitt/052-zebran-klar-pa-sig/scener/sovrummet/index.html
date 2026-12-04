@@ -468,6 +468,8 @@ function kritanRum(t, z) {
 const PA_X = 960, PA_Y = 500, PA_W = 540, PA_K = PA_W / HALSDUK.bredd;   // halsduken på papperet: 540 × 768 px, tofsarna ryms i bild
 function ritaPapper(st, t) {
   R.papper();
+  // varm ton och vinjett över papperet som i 054–060 (rum.js lägger dem bara över rummet), så att Little Animal Stories!-introt klipps in osynligt (Sanna 2026-12-04)
+  lagg('ram', `<radialGradient id="vinjettP" cx="50%" cy="50%" r="75%"><stop offset="0.55" stop-color="#3a2410" stop-opacity="0"/><stop offset="1" stop-color="#3a2410" stop-opacity="0.14"/></radialGradient><rect x="-50" y="-50" width="2020" height="1180" fill="#FFB46A" opacity="0.07" style="mix-blend-mode:soft-light"/><rect width="1920" height="1080" fill="url(#vinjettP)"/>`);
   const kryp = 1 + 0.12 * (st.kryp || 0), z = (st.zoom || 1) * kryp;
   R.kamera([z, PA_X, PA_Y]); boil(z);
   const f = st.fyll || 0, k = ritfart((t - T_RIT.rit[0]) / (T_RIT.rit[1] - T_RIT.rit[0]));
