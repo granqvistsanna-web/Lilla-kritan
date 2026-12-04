@@ -5,8 +5,11 @@
 // s = bildens läge i boken (scen.js läser det): vy, pärmen, korten, solen, glassen, blommorna, sandslottet, grodans plats.
 //
 // Malins repliker, uppmätta (ffprobe, −3 dBFS, Sannas tagning 1 2026-11-27). Text ur ../rost.txt.
+import { ROST_EN } from './rost-en.mjs';
+// EN: engelska versionen (?en i sidan, EN=1 i node). Shannys repliker ur ../en/rost.txt, längderna i rost-en.mjs (verktyg/rost-en.py), 2026-12-04
+export const EN = typeof location !== 'undefined' ? new URLSearchParams(location.search).has('en') : process.env.EN === '1';
 export const UPPSKATTAD = false;
-export const ROST = [
+const ROST_SV = [
   ['01-titta-en-bok', 1.69, 'Titta! En bok.'],
   ['02-sommar-i-boken', 2.25, 'Oj! Det är sommar i boken!'],
   ['03-var-ar-solen', 2.79, 'Himlen är blå. Men var är solen?'],
@@ -102,11 +105,18 @@ export const ROST = [
   ['83-hejda-dammen', 1.09, 'Hej då, dammen!'],
   ['84-hejda-grodan-vi-ses', 2.13, 'Och hej då, grodan! Vi ses!'],
 ];
+export const ROST = EN ? ROST_SV.map((r, i) => ROST_EN[i + 1] ?? r) : ROST_SV;
 export const L = n => ROST[n - 1][1];
 
 // Grodans röst (grind 4, Sanna 2026-11-27): befintliga ljud, valen i ../ljud-effekter.md.
 const G = (f, o) => [f.replace(/-\d+$/, '') + '/' + f, o];
-export const ORD = 0.35;   // hej då-raderna (80–83): saken sägs ca 0,35 s in i repliken (whisper ord för ord, tagning 3, 2/12)
+// Orden inne i replikerna, s in i röstfilen (sv: whisper ord för ord 2/12 och tidigare; en: Shannys filer, whisper -ml 1, 2026-12-04)
+// hej: saken i hej då-raderna 80–83 ("solen", "blommorna" …), mums: "Mums"/"Yum" i 17, plask: "plask"/"splash" i 25, blom: färgerna i 41–43, torn: "ett", "två" i 57
+// EN: Shanny är snabbare än Malin, så två repliker i rad i samma bild får 0,6 s mellan sig (sv 0,4), Sanna 4/12 "in between lines need pauses"
+export const MELLAN = EN ? 0.6 : 0.4;
+export const O = EN
+  ? { hej: [0.56, 0.6, 0.57, 0.6], mums: 1.48, plask: 0.74, blom: [0.15, 0.15, 0.48, 2.1], torn: [0.05, 0.93] }
+  : { hej: [0.35, 0.35, 0.35, 0.35], mums: 2.1, plask: 0.9, blom: [0.15, 0.15, 0.55, 1.55], torn: [0.03, 0.55] };
 const SVAR = 1.6;   // grodans svar i pausen mellan Malins fråga och hennes reaktion (som 056 och 059)
 // runda 12 (28/11): radernas egna tider som scenen också läser
 export const TA14 = 2.6, UPP15 = 1.7, FRAGA22B = 5.1, GRAV22F = 3.35, RIT22G = 5.4;   // tån i vattnet före frågan; laddar före hoppet; bygger före frågan; gräver tre skopor; kritan ritar slottet
@@ -119,11 +129,11 @@ export const RADER = [
   { id: '00', d: 1.0, plats: 'Logga', bild: 'Lilla Kritans logotyp, 1 s', ljudtext: '–', s: { ...START, vy: 'logga' } },
 
   // --- Boken öppnas ---
-  { id: '01a', d: 0.3 + L(1) + 0.3, plats: 'Skrivbordet, helbild', malin: [[1, 0.3]], ljud: [['skogsljud/skogsljud-1', 0], ['glimt/glimt-1', 0.2]],
+  { id: '01a', d: 0.3 + L(1) + 0.3, enPaus: 0, plats: 'Skrivbordet, helbild', malin: [[1, 0.3]], ljud: [['skogsljud/skogsljud-1', 0], ['glimt/glimt-1', 0.2]],
     bild: 'Den stängda boken med grodans siluett, ljuset glimtar över pärmen', ljudtext: 'skogsljud lågt, glimt', s: { ...START } },
-  { id: '01b', d: 0.5 + L(2) + 0.4, plats: 'Skrivbordet, kameran börjar glida in', malin: [[2, 0.5]], ljud: [['prassel-tyg/prassel-tyg-1', 0], ['pop/pop-1', 0.6]],
+  { id: '01b', d: 0.5 + L(2) + 0.4, enPaus: 0, plats: 'Skrivbordet, kameran börjar glida in', malin: [[2, 0.5]], ljud: [['prassel-tyg/prassel-tyg-1', 0], ['pop/pop-1', 0.6]],
     bild: 'Pärmen slås upp till stående med himlen på insidan, alla kort fälls upp, också grodan och sandslottet (Sanna 27/11 runda 5 "flip up all")', ljudtext: 'prassel-tyg, pop mjukt', s: { vy: 'in', parm: 1, kort: 1 } },
-  { id: '02', d: 0.2 + L(3) + 0.6, plats: 'Inne i boken, bred', malin: [[3, 0.2]],
+  { id: '02', d: 0.2 + L(3) + 0.6, enPaus: 0, plats: 'Inne i boken, bred', malin: [[3, 0.2]],
     bild: 'Kameran åker upp från landskapet till himlen på "Himlen är blå" och stannar där. Himlen är tom, molnen glider', ljudtext: '–', s: { vy: 'bred' } },
   { id: '03', d: 0.4 + L(4) + 0.6 + L(5) + 3.0, plats: 'Himlen, nära', malin: [[4, 0.4], [5, 0.4 + L(4) + 0.6]], ljud: [['krita-ritar/krita-ritar-1', 0.2]],
     bild: 'Kritan ritar solens kontur på himlen: skivan, sedan tolv strålar. Gisspaus 3 s, kritan svajar', ljudtext: 'kritan ritar', s: { vy: 'himmel', sol: 'kontur', kritan: true } },
@@ -153,7 +163,7 @@ export const RADER = [
     bild: 'Glassen fylls i och står där kritan ritade den. Grodan ser den, stora glada ögon', ljudtext: 'glitter, pop, kvak-dubbel (förtjust)', s: { glass: 'kort', kritan: false } },
   { id: '10', d: 0.3 + L(16) + 1.2, plats: 'Grodan, närbild', malin: [[16, 0.3]], ljud: [G('groda-prat-1', 0.3 + L(16) + 0.2)],
     bild: 'Grodan nickar', ljudtext: 'kvak (glad)', s: { vy: 'nara' } },
-  { id: '11', d: 0.6 + L(17) + 0.8, plats: 'Grodans blad, halvbild', malin: [[17, 0.6]], ljud: [['swoosh/swoosh-1', 0.1], ['slick/slick-1', 0.6 + 2.1]],
+  { id: '11', d: 0.6 + L(17) + 0.8, plats: 'Grodans blad, halvbild', malin: [[17, 0.6]], ljud: [['swoosh/swoosh-1', 0.1], ['slick/slick-1', 0.6 + O.mums]],
     bild: 'Glassen glider till grodans hand. Grodan smakar, en bit av kulan är borta på "Mums"', ljudtext: 'swoosh mjukt, slick på "Mums"', s: { vy: 'halv', glass: 'hand' } },
   { id: '11b', d: 0.2 + L(18) + SVAR + L(19) + 0.8, plats: 'Grodan, närbild', malin: [[18, 0.2], [19, 0.2 + L(18) + SVAR]], ljud: [G('groda-mysig-suck-3', 0.2 + L(18) + 0.2)],
     bild: 'Grodan blundar glatt. Pausen: mysig suck', ljudtext: 'mus-suck (mysig)', s: { vy: 'nara' } },
@@ -167,7 +177,8 @@ export const RADER = [
   // --- Dammen ---
   { id: '14', d: TA14 + L(23) + SVAR + L(24) + 0.8, plats: 'Bladet, halvbild, sedan dammen', malin: [[23, TA14], [24, TA14 + L(23) + SVAR]], ljud: [['vagor/vagor-1', 0], ['plupp/plupp-2', 0.95], ['droppar/droppar-1', 1.6, 0.3], G('groda-fniss-2', 1.75), G('groda-fortjust-1', TA14 + L(23) + 0.2)],
     bild: 'Grodan doppar tån i vattnet (plupp, liten ring) och fnissar, sedan frågar Malin. Bred bild över dammen, grodan nickar', ljudtext: 'vågor svagt, kvak-dubbel (förtjust)', s: { vy: 'damm' } },
-  { id: '15', d: UPP15 + 0.5 + L(25) + 0.9, plats: 'Dammen, halvbild', malin: [[25, UPP15 + 0.5]], ljud: [['hopp-mjuk/hopp-mjuk-1', 0.35, 0.35], ['hopp-mjuk/hopp-mjuk-1', 0.95, 0.45], ['hopp-mjuk/hopp-mjuk-2', UPP15 + 0.4], ['plask/plask-1', UPP15 + 1.4], ['droppar/droppar-1', UPP15 + 1.5]],
+  { id: '15', d: UPP15 + 1.4 - O.plask + L(25) + 0.9, plats: 'Dammen, halvbild', malin: [[25, UPP15 + 1.4 - O.plask]],   // "plask" när grodan landar (UPP15 + 1,4)
+    ljud: [['hopp-mjuk/hopp-mjuk-1', 0.35, 0.35], ['hopp-mjuk/hopp-mjuk-1', 0.95, 0.45], ['hopp-mjuk/hopp-mjuk-2', UPP15 + 0.4], ['plask/plask-1', UPP15 + 1.4], ['droppar/droppar-1', UPP15 + 1.5]],
     bild: 'Grodan laddar (gungar i knäna två gånger, hukar djupt), hoppar ut i dammen (helbild) och landar mitt i vattnet på "plask": hon sjunker ner till axlarna (bad 4, inget vågkort), vattnet stänker och ringar sig', ljudtext: 'hopp-mjuk, plask, droppar', s: { vy: 'halv2', blad: 'bad', stank: true } },
   { id: '15b', d: 0.4 + L(26) + 1.1, plats: 'Grodan, närbild', malin: [[26, 0.4]], ljud: [G('groda-prat-2', 0.4 + L(26) + 0.2)],
     bild: 'Droppar faller på grodan, hon blundar glatt. Hon har sjunkit ner till bröstet i vattnet', ljudtext: 'kvak (glad)', s: { vy: 'nara2', stank: false } },
@@ -189,9 +200,9 @@ export const RADER = [
     bild: 'Hela uppslaget med blommorna. Barnet tittar (3 s), blommorna skimrar svagt efter 2 s', ljudtext: 'tyst, glimt svagt när skimret börjar', s: { vy: 'buske-nara' } },
   { id: '19', d: 0.2 + L(32) + 1.0, plats: 'Blommorna, nära', malin: [[32, 0.2]], ljud: [['glimt/glimt-1', 0], G('groda-fortjust-3', 0.2 + L(32) + 0.2)],
     bild: 'Blommorna skimrar tydligt och studsar lite. Grodan glad', ljudtext: 'glimt, kvak-dubbel (förtjust)', s: { vy: 'blommor-nara' } },
-  { id: '19b', d: 0.4 + L(41) + 0.4 + L(42) + 0.4 + L(43) + 0.6, plats: 'Blommorna, nära',
-    malin: [[41, 0.4], [42, 0.4 + L(41) + 0.4], [43, 0.4 + L(41) + 0.4 + L(42) + 0.4]],
-    ljud: [['glimt/glimt-1', 0.3], ['glimt/glimt-2', 0.4 + L(41) + 0.3], ['tindra/tindra-2', 0.4 + L(41) + 0.4 + L(42) + 0.4]],
+  { id: '19b', d: 0.4 + L(41) + MELLAN + L(42) + MELLAN + L(43) + 0.6, plats: 'Blommorna, nära',
+    malin: [[41, 0.4], [42, 0.4 + L(41) + MELLAN], [43, 0.4 + L(41) + MELLAN + L(42) + MELLAN]],
+    ljud: [['glimt/glimt-1', 0.3], ['glimt/glimt-2', 0.4 + L(41) + MELLAN - 0.1], ['tindra/tindra-2', 0.4 + L(41) + MELLAN + L(42) + MELLAN]],
     bild: 'Malin säger färgerna. Röda, gula, lila och rosa blomman studsar och glimtar var och en på sitt ord', ljudtext: 'glimt per blomma', s: {} },
   { id: '20', d: 0.9 + L(33) + 1.1, plats: 'Stranden vid blommorna, halvbild', malin: [[33, 0.9]], ljud: [['hopp-mjuk/hopp-mjuk-2', 0.2], G('groda-prat-2', 0.9 + L(33) + 0.2)],
     bild: 'Grodan hoppar till stranden bredvid blommorna och tittar på dem', ljudtext: 'hopp-mjuk, kvak (glad)', s: { vy: 'blommor', blad: 3 } },
@@ -206,8 +217,8 @@ export const RADER = [
   // --- Sanden och hej då ---
   // grodan bygger sandslottet (utkast B, Sanna 27/11 "maybe add scene where frog build sand castle"): sandhögen och hinken står uppe
   // från början, slottet är inte byggt. Två torn med hinken, sedan reser sig hela slottet på "sandslott".
-  { id: '22', d: 2.5 + L(35) + 0.4 + L(50) + 0.8, plats: 'Sandhörnet, bred', malin: [[35, 2.5], [50, 2.5 + L(35) + 0.4]],
-    ljud: [['hopp-mjuk/hopp-mjuk-1', 0.1], ['hopp-mjuk/hopp-mjuk-2', 0.75], ['hopp-mjuk/hopp-mjuk-1', 1.6], ['landa-mjuk/landa-mjuk-2', 2.3], G('groda-nyfiken-3', 2.5 + L(35) + 0.4 + L(50) + 0.2)],
+  { id: '22', d: 2.5 + L(35) + MELLAN + L(50) + 0.8, plats: 'Sandhörnet, bred', malin: [[35, 2.5], [50, 2.5 + L(35) + MELLAN]],
+    ljud: [['hopp-mjuk/hopp-mjuk-1', 0.1], ['hopp-mjuk/hopp-mjuk-2', 0.75], ['hopp-mjuk/hopp-mjuk-1', 1.6], ['landa-mjuk/landa-mjuk-2', 2.3], G('groda-nyfiken-3', 2.5 + L(35) + MELLAN + L(50) + 0.2)],
     bild: 'Hela uppslaget medan grodan hoppar över bladen, kameran glider med till sandhörnet när hon landar bredvid hinken. Sandhögen utan slott, hinken med spaden', ljudtext: 'hopp ×3, landa-mjuk, nyfiket kvak', s: { vy: 'bygge', blad: 'sand', luktar: false } },
   { id: '22b', d: FRAGA22B + L(51) + SVAR + L(52) + 0.8, plats: 'Sandhörnet, halvbild', malin: [[51, FRAGA22B], [52, FRAGA22B + L(51) + SVAR]],   // runda 12 (Sanna 28/11, 2:46 "start building before malin say")
     ljud: [['swoosh/swoosh-1', 0.25], ['hink-dunk/hink-dunk-1', 2.75], ['swoosh/swoosh-1', 3.0], ['grav/grav-1', 4.0], ['sand/sand-1', 4.5], G('groda-fortjust-3', FRAGA22B + L(51) + 0.2)],
@@ -226,7 +237,7 @@ export const RADER = [
     bild: 'Tre skopor till, hinken vänds på andra sidan om mitten, och på "lyft!" står torn två kvar', ljudtext: 'gräv + sand ×3, swoosh, hink-dunk, pop', s: { vy: 'bygge' } },
   // runda 9 (Sanna 28/11, 3:10 "a bit slower"): längre paus före "Titta, ett sandslott!" (kritan flyger in lugnare) och längre efteråt
   { id: '22g', d: 0.4 + L(57) + RIT22G + L(36) + 2.6, plats: 'Sandhörnet, halvbild', malin: [[57, 0.4], [36, 0.4 + L(57) + RIT22G]],
-    ljud: [['glimt/glimt-1', 0.45], ['glimt/glimt-2', 0.4 + 0.55], ['pop/pop-3', 0.4 + L(57) + RIT22G + 0.9], ['tindra/tindra-2', 0.4 + L(57) + RIT22G + 1.3],
+    ljud: [['glimt/glimt-1', 0.42 + O.torn[0]], ['glimt/glimt-2', 0.4 + O.torn[1]], ['pop/pop-3', 0.4 + L(57) + RIT22G + 0.9], ['tindra/tindra-2', 0.4 + L(57) + RIT22G + 1.3],
       ['swoosh/swoosh-1', 0.4 + L(57) + RIT22G + 1.85], ['klapp/klapp-1', 0.4 + L(57) + RIT22G + 3.2], G('groda-fniss-2', 0.4 + L(57) + RIT22G + 3.8)],   // spaden framför hinken, sedan klappen (QA 28/11 F5)
     bild: 'Tornen (vanliga hinktorn) glimtar på "ett" och "två". Kritan ritar slottet på högen (4,3 s: konturen, taket, muren, porten och fönstren), svajar, och i ett puff blir det ett sandslott på "sandslott", sedan lägger grodan spaden i hinken (swoosh) och klappar', ljudtext: 'glimt ×2, pop och tindra på "sandslott", klapp, olle-fniss', s: { slott: true } },
   // Hej då, samma i alla böcker (Sanna 2026-12-02, mix 7, format/kritans-bok.md): dagen, frågan till grodan, hennes svar och Malins reaktion,
@@ -239,13 +250,13 @@ export const RADER = [
     bild: 'Malin frågar, grodan tittar mot dammen. Pausen: kvak och en nick. Efter "Ja, vad skönt!" ett litet glatt skutt på stället, vänd mot dammen', ljudtext: 'kvak, hopp-mjuk, fniss', s: { vy: 'nara3' } },
   { id: '23c', d: 0.4 + L(79) + 0.5, plats: 'Grodan, halvbild', malin: [[79, 0.4]],
     bild: 'Grodan tittar på oss, glad', ljudtext: '–', s: { vy: 'hejda' } },
-  { id: '24', d: 0.3 + L(80) + 0.6, plats: 'Solen', malin: [[80, 0.3]], ljud: [['glimt/glimt-2', 0.3 + ORD]],
+  { id: '24', d: 0.3 + L(80) + 0.6, plats: 'Solen', malin: [[80, 0.3]], ljud: [['glimt/glimt-2', 0.3 + O.hej[0]]],
     bild: 'Solen på himlen glimtar, blinkar två gånger och skuttar lite på "solen"', ljudtext: 'glimt', s: { vy: 'himmel' } },
-  { id: '24b', d: 0.3 + L(81) + 0.6, plats: 'Blommorna, halvbild', malin: [[81, 0.3]], ljud: [['glimt/glimt-1', 0.3 + ORD]],
+  { id: '24b', d: 0.3 + L(81) + 0.6, plats: 'Blommorna, halvbild', malin: [[81, 0.3]], ljud: [['glimt/glimt-1', 0.3 + O.hej[1]]],
     bild: 'Blommorna studsar och glimtar på "blommorna"', ljudtext: 'glimt', s: { vy: 'blommor' } },
-  { id: '24c', d: 0.3 + L(82) + 0.6, plats: 'Sandslottet, nära', malin: [[82, 0.3]], ljud: [['glimt/glimt-2', 0.3 + ORD + 0.1]],
+  { id: '24c', d: 0.3 + L(82) + 0.6, plats: 'Sandslottet, nära', malin: [[82, 0.3]], ljud: [['glimt/glimt-2', 0.3 + O.hej[2] + 0.1]],
     bild: 'Sandslottet studsar och glimtar på "sandslottet"', ljudtext: 'glimt', s: { vy: 'rita' } },
-  { id: '24d', d: 0.3 + L(83) + 0.6, plats: 'Dammen, bred', malin: [[83, 0.3]], ljud: [['vagor/vagor-1', 0], ['plupp/plupp-2', 0.3 + ORD]],
+  { id: '24d', d: 0.3 + L(83) + 0.6, plats: 'Dammen, bred', malin: [[83, 0.3]], ljud: [['vagor/vagor-1', 0], ['plupp/plupp-2', 0.3 + O.hej[3]]],
     bild: 'Vattnet ringar sig lugnt runt bladen på "dammen"', ljudtext: 'vågor, plupp', s: { vy: 'damm' } },
   { id: '25', d: 0.3 + L(84) + 1.4, plats: 'Grodan, halvbild', malin: [[84, 0.3]], ljud: [G('groda-hejda-2', 0.3 + L(84) + 0.2)],
     bild: 'Grodan vinkar (armen bakom kroppen) och kvakar hej då', ljudtext: 'mus-hejda', s: { vy: 'hejda', vink: true } },
@@ -257,5 +268,6 @@ RADER.reduce((f, r) => (r.s = { ...f, ...r.s }), START);
 // Lugnare tempo (Sanna 27/11, grind 6: "a bit slower pace and more expressions"): varje rad får GLES s luft i slutet, där grodan
 // reagerar (reaktionsslaget, Reaktionstid för små barn), i stället för att rörelserna blir segare.
 export const GLES = 0.9;
-// snabbare intro (Sanna 27/11 "we need a faster intro"): öppningen får ingen extra luft
+// snabbare intro (Sanna 27/11 "we need a faster intro"): öppningen får ingen extra luft, inte heller EN:s 0,6 s (enPaus 0 i 01a–02):
+// kritan börjar rita solen när intromusiken tar slut (musik.sh 9,05 s; EN 8,9 s, sv 9,0 s)
 for (const r of RADER) if (!['00', '01a', '01b', '02', '26'].includes(r.id)) r.d += GLES;

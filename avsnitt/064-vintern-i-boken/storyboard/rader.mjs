@@ -7,7 +7,9 @@
 // Malins repliker, uppmätta (filernas längd efter normalisering). Tagning 1, grind 3 godkänd 2026-11-27.
 // Orden som bilden träffar är mätta med whisper (ord för ord) 2026-11-27 och står vid raderna (ORD).
 export const UPPSKATTAD = false;
-export const ROST = [
+// EN: engelska versionen (?en i sidan, EN=1 i node). Shannys repliker ur ../en/rost.txt, längderna i rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+const ROST_SV = [
   ['01-titta-en-bok', 1.43, 'Titta! En bok.'],
   ['02-vinter-i-boken', 1.97, 'Oj, det är vinter i boken.'],
   ['03-var-ar-snon', 2.34, 'Det är kallt. Men var är snön?'],
@@ -74,13 +76,20 @@ export const ROST = [
   ['55-hej-da-snogubben-2', 1.95, 'Hej då, snögubben!'],
   ['56-hej-da-kaninen-vi-ses', 2.39, 'Och hej då, kaninen! Vi ses!'],
 ];
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
 export const L = n => ROST[n - 1][1];
-// ordens tider i sina filer (whisper, s)
-const ORD = { snoflinga: 0.37, knarr1: 0.06, knarr2: 0.73, plopp1: 0.05, plopp2: 0.15, snoboll: 1.2, stor: 0.22, mellan: 1.11, liten: 2.4,
+// ordens tider i sina filer (whisper, s). Scenen (boken.js) läser samma ORD.
+const ORD_SV = { snoflinga: 0.37, knarr1: 0.06, knarr2: 0.73, plopp1: 0.05, plopp2: 0.15, snoboll: 1.2, stor: 0.22, mellan: 1.11, liten: 2.4,
   en: 0.06, tva: 0.72, tre: 1.15, rod: 0.26, bla: 0.27, gul: 0.49, snogubbe: 0.75,
   ogon: 0.33, morot: 0.35, armar: 0.24, halsduk: 0.6, fin: 0.44,
   stenar: 0.61, pinnar: 0.72, morot2: 0.48, blinkar: 1.81,
-  hejFlinga: 0.52, hejFaglar: 0.62, hejGubbe: 0.63, hejKanin: 0.57 };   // hej då-orden i 53–56 (2/12)
+  hejFlinga: 0.52, hejFaglar: 0.62, hejGubbe: 0.63, hejKanin: 0.57, vinterdag: 1.21 };   // hej då-orden i 53–56 (2/12)
+// Shannys ord (whisper -ml 1 + silencedetect −35 dB, 2026-12-04): "snowflake", "Crunch, crunch", "Pop!" (21 börjar med ett skratt), "snowball",
+// "big … middle … little", "One, two, three", "red/blue/yellow", "snowman", "lovely", "stones", "winked", "snowflake/birds/snowman" i hej då, "winter day"
+const ORD_EN = { snoflinga: 0.15, knarr1: 0.05, knarr2: 0.55, plopp1: 0.05, plopp2: 0.82, snoboll: 1.0, stor: 0.3, mellan: 1.12, liten: 2.55,
+  en: 0.05, tva: 0.8, tre: 1.5, rod: 0.2, bla: 0.15, gul: 0.48, snogubbe: 0.9, fin: 0.6, stenar: 1.66, blinkar: 1.55,
+  hejFlinga: 0.47, hejFaglar: 0.32, hejGubbe: 0.32, vinterdag: 1.42 };
+export const ORD = EN ? ORD_EN : ORD_SV;
 
 // Kaninens röst (grind 4, ljud-effekter.md): kanin-gullig, kanin-ny, kanin-tack; aldrig samma två rader i följd
 const K = (fil, o) => [(fil.startsWith('kanin-ny') ? 'kanin-ny/' : fil.startsWith('kanin-tack') ? 'kanin-tack/' : 'kanin-gullig/') + fil, o];
@@ -230,7 +239,7 @@ export const RADER = [
     bild: 'Snögubben lever: den blinkar med båda ögonen, sedan **blinkar den åt kaninen** med ett öga (tindra). Kaninen blir förvånad. Efter *"blinkar"* vinkar snögubben lugnt med ena pinnarmen och gungar lite glatt på stället (ingen snurr, inga hopp). Kaninen skrattar. Kameran skjuter sakta in', ljudtext: 'tindra ×2, kanin-gullig-2, glitter, kanin-ny-fniss-1', s: { vy: 'gubbansikte' } },
 
   // --- Hej då ---
-  { id: '23', d: 0.4 + L(55) + 0.5, plats: 'Uppslaget, halvbild', malin: [[55, 0.4]], ljud: [['glimt/glimt-1', 0.4 + 1.21]],
+  { id: '23', d: 0.4 + L(55) + 0.5, plats: 'Uppslaget, halvbild', malin: [[55, 0.4]], ljud: [['glimt/glimt-1', 0.4 + ORD.vinterdag]],
     bild: 'Kaninen och snögubben i snön, kaninen jätteglad mot oss (hej då-mönstret, Sanna 2/12)', ljudtext: 'glimt på "vinterdag"', s: { vy: 'hejda' } },
   { id: '23b', d: 0.2 + L(56) + SVAR, plats: 'Kaninen, närbild', malin: [[56, 0.2]], ljud: [K('kanin-ny-ja-1', 0.2 + L(56) + 0.2)],
     bild: 'Kaninen lyssnar på frågan. Pausen: kaninen svarar med sitt läte och nickar', ljudtext: 'kanin-ny-ja-1', s: { vy: 'nara' } },
@@ -252,3 +261,17 @@ RADER.reduce((f, r) => (r.s = { ...f, ...r.s }), START);
 // Lugnt tempo (manus: GLES 1,0 s, reaktionsslaget i slutet av varje rad; öppningen och slutet utan)
 export const GLES = 1.0;
 for (const r of RADER) if (!['00', '01a', '01b', '02', '26'].includes(r.id)) r.d += GLES;
+
+// EN (Sanna 4/12: "in between lines need pauses and time for reactions"). rader() i uppslag.js ger varje rad med en replik 0,6 s extra.
+// Shanny är i 064 sammanlagt långsammare än Malin (123,7 s mot 112,1 s), så reaktionsslaget (SLAG) läggs bara på raderna där hennes repliker
+// är kortare än Malins, efter frågor och händelser, så att kaninens svar hinner synas. Rösten saktas aldrig ner.
+// Öppningen blir i stället tätare och utan extra paus: Shannys rad 03 är 4,7 s (Malins 2,3), och kritan ska komma in när intromusiken
+// (musik.sh, 9,05 s) tonar ut (rad 03 börjar 9,8 s, svenska 9,2 s).
+const SLAG = { '06': 0.5, '11': 0.4, '13': 0.6, '15c': 0.4, '19': 0.4, '20': 0.5, '22i': 0.5, '22j': 0.4, '22m': 0.6, '23b': 0.4 };
+if (EN) {
+  const R = id => RADER.find(r => r.id === id);
+  Object.assign(R('01a'), { d: 0.2 + L(1) + 0.3, malin: [[1, 0.2]], enPaus: 0 });
+  Object.assign(R('01b'), { d: 0.3 + L(2) + 0.45, malin: [[2, 0.3]], enPaus: 0 });
+  Object.assign(R('02'), { d: 0.05 + L(3) + 0.1, malin: [[3, 0.05]], enPaus: 0 });
+  for (const r of RADER) r.d = +(r.d + (SLAG[r.id] || 0)).toFixed(3);
+}

@@ -1,0 +1,43 @@
+01-titta-en-bok  [warmly] Titta! En bok.
+02-vinter-i-boken  [happy] Oj! Det är vinter i boken!
+03-en-damm  [warmly] Titta, en damm. Den är alldeles blank.
+04-hej-kaninen  [happy] Hej, kaninen! Hej, hej!
+05-leka-pa-dammen  [curious] Vill du leka på dammen, kaninen?
+06-kaninen-halkade  [surprised] Oj! Kaninen halkade!
+07-dammen-har-frusit  [warmly] Dammen har frusit. Det är is.
+08-isen-ar-hard  [playfully] Knack, knack. Isen är hård.
+09-kall-och-hal  [warmly] Och den är kall och hal.
+10-hur-ska-kaninen-leka  [curious] Hm … hur ska kaninen leka på isen?
+11-kritan-ritar-langt  [warmly] Titta, kritan ritar något långt och rakt.
+12-tva-vad-blir-det  [curious] Två … Vad blir det nu?
+13-skridskor  [happy] Skridskor! Varsågod, kaninen.
+14-tack-kritan  [happy] Tack, kritan!
+15-tar-pa-skridskorna  [warmly] Kaninen tar på sig skridskorna.
+16-aker-skridskor  [happy] Titta! Kaninen åker skridskor!
+17-det-gar-fort  [surprised] Oj, oj, det går fort!
+18-rakt-in-i-snon  [surprised] Oj! Rakt in i snön!
+19-sno-pa-oronen  [chuckles] Ha ha! Kaninen har snö på öronen.
+20-kan-du-inte-stanna  [curious] Det går för fort. Kan du inte stanna, kaninen?
+21-nagot-att-halla-i  [curious] Kritan ritar något att hålla i. Vad blir det?
+22-en-spark  [happy] En spark! Varsågod, kaninen.
+23-tack-for-sparken  [happy] Tack för sparken, kritan!
+24-halla-i-sig  [warmly] Nu kan kaninen hålla i sig.
+25-glid-stopp-1  [playfully] Glid, glid … stopp!
+26-vem-piper  [curious] Pip, pip. Vem är det som piper?
+27-ankungen-halkar  [surprised] En ankunge! Den halkar också!
+28-hej-ankungen  [happy] Hej, ankungen! En liten gul ankunge.
+29-vill-ocksa-aka  [warmly] Ankungen vill också åka skridskor.
+29b-nagot-litet  [curious] Kritan ritar något litet, litet. Vad blir det?
+29c-sma-skridskor  [happy] Små skridskor! Varsågod, ankungen.
+30-glid-stopp-2  [playfully] Glid, glid … stopp!
+31-aker-ocksa-skridskor  [happy] Ankungen åker också skridskor!
+32-glid-stopp-3  [playfully] Glid, glid … stopp!
+33-en-stor-ring  [happy] Titta! Kaninen har ritat en stor ring i isen.
+35-harlig-vinterdag  [warmly] Åh, vilken härlig vinterdag!
+36-varma-tassarna  [curious] Vad sa du, kaninen? Ska du gå hem och värma tassarna?
+37-ja-gor-det  [cheerfully] Ja, gör det!
+38-da-sager-vi-hej-da  [warmly] Då säger vi hej då.
+39-hej-da-ankungen  [warmly] Hej då, ankungen!
+40-hej-da-sparken  [warmly] Hej då, sparken!
+41-hej-da-dammen  [warmly] Hej då, dammen!
+42-hej-da-kaninen  [happy] Och hej då, kaninen! Vi ses!

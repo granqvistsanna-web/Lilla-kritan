@@ -3,20 +3,22 @@
 # effekterna och platsljudet i scener/boken/boken-effekter.wav) och sist prenumerera-kortet. Ingen logotyp före
 # (Sanna 2026-11-28: "remove lilla kritan intro and start with book"; boken är introt).
 # Prenumerera-kortet: produktion/youtube/prenumerera. Mixen som 058: effekterna +6 dB; mastras i två pass till −14 LUFS / −1,5 dBTP, AAC 192k → film/avsnitt-063.mp4.
+# --en: engelska versionen (boken-en, prenumerera-en) → film/avsnitt-063-en.mp4 (2026-12-04)
 set -e
+X=""; [ "$1" = --en ] && X=-en
 cd "$(dirname "$0")/.."
-UT=film/avsnitt-063.mp4
+UT=film/avsnitt-063$X.mp4
 PREN=../../produktion/youtube/prenumerera
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
-T=film/.tmp; mkdir -p $T
+T=film/.tmp$X; mkdir -p $T
 V="-c:v libx264 -pix_fmt yuv420p -r 30 -an"
-ffmpeg -loglevel error -y -i scener/boken/boken.mp4 -vf scale=1920:1080:out_range=tv $V $T/01.mp4
-ffmpeg -loglevel error -y -i $PREN/prenumerera.mp4 -vf scale=1920:1080:out_range=tv $V $T/02.mp4
+ffmpeg -loglevel error -y -i scener/boken/boken$X.mp4 -vf scale=1920:1080:out_range=tv $V $T/01.mp4
+ffmpeg -loglevel error -y -i $PREN/prenumerera$X.mp4 -vf scale=1920:1080:out_range=tv $V $T/02.mp4
 printf "file '01.mp4'\nfile '02.mp4'\n" > $T/bild.txt
 ffmpeg -loglevel error -y -f concat -safe 0 -i $T/bild.txt -c copy $T/bild.mp4
 SC=$(langd $T/01.mp4); TOT=$(langd $T/bild.mp4)
 PS=$(awk "BEGIN{printf \"%d\", $SC*1000}")
-ffmpeg -loglevel error -y -i scener/boken/boken-effekter.wav -i $PREN/prenumerera-effekter.wav -filter_complex \
+ffmpeg -loglevel error -y -i scener/boken/boken$X-effekter.wav -i $PREN/prenumerera$X-effekter.wav -filter_complex \
   "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB[e];[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,adelay=$PS|$PS[p];[e][p]amix=inputs=2:duration=longest:normalize=0,apad,atrim=0:$TOT[a]" \
   -map "[a]" -c:a pcm_s24le $T/utan-musik.wav
 bash ../../produktion/three-rum/popupbok/musik.sh $T/utan-musik.wav $SC $T/mix.wav   # bokens musik i introt och slutet

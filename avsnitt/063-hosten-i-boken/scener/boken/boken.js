@@ -15,7 +15,7 @@ const LUFT = (new URLSearchParams(location.search).get('prov') || '') !== 'gamma
 const L85 = LUFT ? 0.85 : 1, KDRAG = LUFT ? 1.065 : 1;
 
 // ---- raderna ----
-const RD = rader(await import('/avsnitt/063-hosten-i-boken/storyboard/rader.mjs')), { RAD, S, LN, MAL, SVAR, DURATION, rad, GLES, UPP16, UPPR8, DR1, DOPP_R7, PRAT, HOG_HOPP, VINK_EFTER, LAGG } = RD;
+const RD = rader(await import('/avsnitt/063-hosten-i-boken/storyboard/rader.mjs')), { RAD, S, LN, MAL, SVAR, DURATION, rad, GLES, UPP16, UPPR8, DR1, DOPP_R7, PRAT, HOG_HOPP, VINK_EFTER, LAGG, EN, ORD } = RD;   // ORD: tiderna inne i replikerna, svenska och engelska (rader.mjs)
 
 // ---- renderaren ----
 const SC = scenen(), { scen, cam } = SC;
@@ -229,10 +229,10 @@ const PLATS = { in: [-0.64, 0.2], mitt: [0.08, 0.2], 'fore-hog': [0.06, 0.48], h
 // hopp: xz flyttas inom [xz0, xz1] av hoppet (in i högen: först fram, sedan rakt ner; ut ur högen: först upp, sedan fram)
 const HOPP = [
   { t0: S('16') + UPP16 + 0.1, t1: S('16') + UPP16 + 0.8, fran: PLATS['fore-hog'], till: PLATS.hog, h: 0.165, xz: [0.15, 0.75] },   // efter ansatsen (UPP16) in i högen över främre halvan, landar på "Hopp!"
-  { t0: MAL('16b', 26) + 1.25, t1: MAL('16b', 26) + 1.85, fran: PLATS.hog, till: PLATS.hog, h: 0.14, xz: [0, 1] },   // en gång till … hopp! "hopp" är 1,63–1,80 s in (uppmätt): i luften på ordet, landar när det slutar
+  { t0: MAL('16b', 26) + ORD.hopp[0], t1: MAL('16b', 26) + ORD.hopp[1], fran: PLATS.hog, till: PLATS.hog, h: 0.14, xz: [0, 1] },   // en gång till … hopp! "hopp" är 1,63–1,80 s in (uppmätt): i luften på ordet, landar när det slutar
   { t0: S('17') - 1.4, t1: S('17') - 0.7, fran: PLATS.hog, till: PLATS['framfor-hog'], h: 0.165, xz: [0.35, 1] },   // ut ur högen, över främre halvan, i högens vy: har landat och satt sig 0,7 s före klippet (QA 29/11, fynd 8)
-  { t0: MAL('r8', 63) + 0.07, t1: MAL('r8', 63) + 0.64, fran: PLATS.polkant, till: PLATS.pol, h: 0.05, xz: [0.1, 0.95] },   // efter ansatsen (UPPR8) i pölen, landar på "plask"
-  { t0: MAL('r8b', 59) + 1.28, t1: MAL('r8b', 59) + 1.88, fran: PLATS.pol, till: PLATS.pol, h: 0.065, xz: [0, 1] },
+  { t0: MAL('r8', 63) + ORD.plask63[0], t1: MAL('r8', 63) + ORD.plask63[1], fran: PLATS.polkant, till: PLATS.pol, h: 0.05, xz: [0.1, 0.95] },   // efter ansatsen (UPPR8) i pölen, landar på "plask"
+  { t0: MAL('r8b', 59) + ORD.plask59[0], t1: MAL('r8b', 59) + ORD.plask59[1], fran: PLATS.pol, till: PLATS.pol, h: 0.065, xz: [0, 1] },
   { t0: S('r9b') + 2.75, t1: S('r9b') + 3.2, fran: PLATS.pol, till: PLATS.mitt, h: 0.03, xz: [0.1, 0.9] },   // kliver ur med ett litet hopp
   { t0: S('23c') + HOG_HOPP[0], t1: S('23c') + HOG_HOPP[1], fran: PLATS['fore-hog'], till: PLATS.hog, h: 0.165, xz: [0.15, 0.75] },   // hej då (2/12): in i högen för att sova, som rad 16
 ];
@@ -289,14 +289,14 @@ function sats(t) {   // [huk 0–1.25, armarna upp 0–1, vick 0–1, i]
 const HD_KLAR = S('11') + 0.6, HD_UPP = HD_KLAR, HD_GLID = [S('13') + 0.3, S('13') + 1.9], HD_PA = HD_GLID[1];
 // regndelen
 const DROPP_NOS = S('r1') + DR1, DROPP_FALL = 0.8, DROPP_AV = MAL('r1', 50) + LN(50) - 0.1, REGN_T = [S('r2') - 0.1, S('r9') + 0.4];   // droppen faller 0,8 s uppifrån bildens överkant, ligger kvar på nosen medan Malin säger "på nosen" och skakas av DROPP_AV (Sanna 30/11 "improve animation"), och landar DR1 s in (QA 29/11, fynd 4)
-const SOL_T = [MAL('r9', 61) + 0.7, MAL('r9', 61) + 2.1];   // solen kikar fram efter "Nu slutar regnet." och är nästan uppe på "Titta" (1,59 s in, uppmätt), före "där kommer solen" (QA 29/11, fynd 3)
+const SOL_T = [MAL('r9', 61) + ORD.sol[0], MAL('r9', 61) + ORD.sol[1]];   // solen kikar fram efter "Nu slutar regnet." och är nästan uppe på "Titta" (1,59 s in, uppmätt), före "där kommer solen" (QA 29/11, fynd 3)
 const DOPP = DOPP_R7.map(o => S('r7b') + o), PET = S('15b') - 1.0;   // räven doppar foten i pölen (r7) och petar i lövhögen (15) före frågorna (QA 29/11, fynd 5)
-const ST_KLAR = S('r5') + 0.6, M6 = MAL('r6', 56), ST_GLID = [[M6 - 0.45, M6 + 0.72], [M6 + 1.1, M6 + 2.25]], ST_PA = ST_GLID.map(g => g[1]);   // på "på" och "till"
+const ST_KLAR = S('r5') + 0.6, M6 = MAL('r6', 56), ST_GLID = [[M6 + ORD.stovel[0] - 1.17, M6 + ORD.stovel[0]], [M6 + ORD.stovel[1] - 1.15, M6 + ORD.stovel[1]]], ST_PA = ST_GLID.map(g => g[1]);   // på "på" och "till"
 const regnK = t => mjuk((t - REGN_T[0]) / 2.2) * (1 - mjuk((t - REGN_T[1]) / 2.0));
 const graK = t => mjuk((t - REGN_T[0]) / 2.0) * (1 - mjuk((t - SOL_T[0]) / 1.4));
 const POL_T = [S('r7') + 0.1, S('r7') + 2.0], PLASK = [HOPP[3].t1, HOPP[4].t1];
-const DARR = [S('09') - 0.2, MAL('13', 19) + 2.4];   // fryser: från "Brr" till "Så där"
-const SADAR = MAL('13', 19) + 2.37, HALS_ARM = -4;   // "Så där" (uppmätt 2,37 s in i repliken); armarnas vinkel med tassarna vid halsen
+const DARR = [S('09') - 0.2, MAL('13', 19) + ORD.sadar + 0.03];   // fryser: från "Brr" till "Så där"
+const SADAR = MAL('13', 19) + ORD.sadar, HALS_ARM = -4;   // "Så där" (uppmätt 2,37 s in i repliken); armarnas vinkel med tassarna vid halsen
 const HUVUDLOV = [S('17') - 0.75, S('26') + 0.3], LOV_AV = MAL('17', 27) + LN(27) + 0.4;   // ett löv faller av när räven skakar
 const LOV_AV_ALLA = [LOV_AV - 0.25, LOV_AV, LOV_AV + 0.25];   // alla tre faller av när räven skakar på huvudet (Sanna 28/11 "leaves fall off fox head earlier"; förut två av dem först vid ekollonen, rad 21b)
 // hej då (2/12): gäspningen efter frågan, vinkningen i högen, sedan lägger sig räven på sidan (riggens laggaSig: sätter sig, blundar, lägger sig)
@@ -363,7 +363,7 @@ function raven(t) {
       f = L.blanda(f, { ...B('kawaii'), sov: 1, titt: [-8, 12] }, k); p.rikt = -0.3; p = L.blandaPose(L.blandaPose(p, 'ner', k), 'huka', 0.6 * k);
       p.luta = (p.luta || 0) - 7 * k; p.boj = (p.boj || 0) - 6 * k; p.strack = (p.strack || 0) - 0.02 * k; break; }
     case '21c': f = L.blanda({ ...B('nyfiken'), titt: [-14, -2] }, { ...B('forvanad'), titt: [-14, -2] }, bump(1.4, 2.6, tl, 0.3)); p.rikt = -0.45; break;   // en svans bakom stammen!
-    case '21d': { f = { ...B('jatteglad'), titt: [-14, -2] }; p.rikt = -0.45; const a = MAL('21d', 38) + 2.0; [f, p] = vink(f, p, t - a, 2.2); break; }
+    case '21d': { f = { ...B('jatteglad'), titt: [-14, -2] }; p.rikt = -0.45; const a = MAL('21d', 38) + ORD.vink; [f, p] = vink(f, p, t - a, 2.2); break; }
     case '22': f = { ...B('nyfiken'), titt: [12, 4] }; p.rikt = 0.4; p.luta = (p.luta || 0) + 4 * bump(1.0, r.d - GLES, tl, 0.5); break;   // vad växer där?
     case '22b': f = L.blanda(B('nyfiken'), 'forvanad', bump(MAL('22b', 40) + 0.4, MAL('22b', 40) + 1.4, t)); f.titt = [12, 6]; break;
     case '22c': { const a = MAL('22c', 41) + 0.4; f = { ...B('glad'), titt: [10, 6] }; p.rikt = 0.35;
@@ -457,7 +457,7 @@ RAVKORT.upp = RAV_IN - 0.6; EKORREN.upp = S('21c') + 0.1; SVAMPEN.upp = S('18') 
 // ner: sakerna framifrån och bakåt, räven och ekorren sist (huvudpersonerna säger hej då längst), sedan pärmen
 KORTEN.ner([...ORDNING, SVAMPEN]);
 EKORREN.ner = STANG + SLUTET.ner[0] + 0.25; RAVKORT.ner = STANG + SLUTET.ner[0] + 0.35; EKORREN.hog = RAVKORT.hog = 0.02;   // ligger överst när de fällts (över högen och svampen)
-const SVAMP_UPP = MAL('22', 39) + 0.5, SVAMP_ORD = MAL('22b', 40) + 0.45;   // helt upp på "Titta, vid stubben" (Sanna 27/11), studsar på "svamp"
+const SVAMP_UPP = MAL('22', 39) + 0.5, SVAMP_ORD = MAL('22b', 40) + ORD.svamp;   // helt upp på "Titta, vid stubben" (Sanna 27/11), studsar på "svamp"
 
 // ---- kritan ritar ----
 const KR = kritan(cam), { skarm } = KR;
@@ -700,7 +700,7 @@ async function bildruta(t) {
   // kritan och glimtarna i #ov
   let ov = KR.rita(t);
   MARKLOV.forEach((k, i) => { const p = k.m.position.clone().add(v3(0, 0.04, -0.08)); ov += glimt(t, ORD[i], p); ov += glimt(t, hejLov + i * 0.12, p, 70, 3); });
-  const ORD3 = [3.08, 4.01, 4.94].map(s => MAL('20b', 34) + s);   // "Ett … två … tre" (34-vi-raknar-snabb, pauserna kortade)
+  const ORD3 = RD.ORD.rakna.map(s => MAL('20b', 34) + s);   // "Ett … två … tre" (34-vi-raknar-snabb, pauserna kortade)
   ov += siffror(t, ORD3);
   EKOLLONEN.forEach((k, i) => { const h = bump(ORD3[i], ORD3[i] + 0.5, t, 0.15), famn = i === 0 ? lerp(1, 0.62, mjuk((t - TAR) / 0.3)) : 1;
     k.m.scale.setScalar((1 + 0.25 * h) * famn); ov += glimt(t, ORD3[i], k.m.position.clone().add(v3(0, 0.03, 0)), 60, 3); });
@@ -781,6 +781,7 @@ const RAV_LUFS = { 'rav-gullig-1b': -23.8, 'rav-gullig-2': -19.9, 'rav-gullig-2b
   'rav-gullig-4b': -20.0, 'rav-gullig-4c': -22.0, 'rav-gullig-5': -22.7, 'rav-gullig-5b': -22.4, 'rav-gullig-6': -24.7, 'rav-gullig-7': -24.6, 'rav-gullig-7b': -30.3,
   'rav-gullig-8': -25.6, 'rav-gullig-8b': -23.6, 'rav-fniss-1': -26.4, 'rav-gullig-3b': -25.8, 'rav-gullig-7d': -24.4, 'rav-gullig-6c': -22.5, 'rav-gullig-7c': -27.7, 'rav-gullig-4d': -19.9,
   'rav-fniss-2': -26.0, 'rav-fniss-3': -26.3, 'rav-gullig-8c': -24.0 };
+if (EN) Object.assign(RAV_LUFS, { 'rav-gullig-1': -14.6, 'rav-gullig-1b': -14.7, 'rav-gullig-8c': -14.0 });   // engelska tagningarna (rav-gullig-en/, ebur128 2026-12-04)
 const ravVol = f => Math.min(5, 10 ** ((-9.6 - 3 - (RAV_LUFS[f.split('/').pop()] ?? -20)) / 20));
 const VOL = f => /rav-/.test(f) ? ravVol(f) : /(glitter|tindra|glimt)/.test(f) ? 0.85 : /prassel/.test(f) ? 0.9 : /(pop|swoosh|hopp-mjuk|landa-mjuk)/.test(f) ? 0.7 : 1.0;
 // radljud med ett fjärde fält { langd, fade } (vindstötarna) läggs in som extra, så att de tonas ut i stället för att spelas hela filen

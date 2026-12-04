@@ -1,0 +1,194 @@
+# Avsnitt 073 – Kaninen och stjärnorna i boken (plan)
+
+Den fjärde vinterboken i **Kritans bok** ([`format/kritans-bok.md`](../../format/kritans-bok.md)), och den första på kvällen. Ingen sång. Malin pratar med kaninen, och kaninen svarar med pip, öronen och små skutt. Samma kanin som 064, 066 och 072: vinterböckerna har alltid kaninen (Sanna 2026-12-04).
+
+## Status
+
+| Grind | Status | Underlag |
+|---|---|---|
+| 1 · Manus | ⏳ **klart för granskning 2026-12-04.** Sanna bad om *"2 new winter episodes"* och godkände idén med ugglan (*"Ja, båda"*), sedan: *"nej använd alltid kaninen för vinter"*. Omskrivet med kaninen. Ugglan är borta helt, också hoo-gissningen | den här filen, [`rost.txt`](rost.txt) |
+| 2 · Rekvisita | inte börjad | *Nya saker* nedan |
+| 3–6 | inte började | – |
+
+## Kort
+
+| | |
+|---|---|
+| **Titel** | Kaninen och stjärnorna i boken (avsnitt 73) |
+| **Pärm och siluett** | **mörkblå** kvällspärm (förslag `#2E4A86`, ljusare än natt), siluetten är **månen** |
+| **Figurer (1)** | **Kaninen** ([`kaninen-kanel`](../../karaktarer/kaninen-kanel.md), ✅ referensark klart, rörs inte), v2-riggen som i 064 och 066, med pannbandet från 064 |
+| **Statister (2)** | en liten **röd fågel** (064:s `fagel.js`) och **ekorren** (063). Platta, ett ljud och en rörelse var. Båda finns |
+| **Plats (1)** | vinteruppslaget från 064 på kvällen: mörkblå himmel i kod, snö på kullarna och marken, det kala trädet till höger, en sten till vänster och **stubben** (`assets/rekvisita/stubbe`) i mitten. Inget platsbyte |
+| **Kritans tre teckningar** | 1) **månen** (rund, två små kratrar som detaljstreck) · 2) **en stjärna** (`assets/rekvisita/stjarna-gul`, fem uddar) · 3) **täcket** (`assets/rekvisita/tacket`), när snön är för kall att sova i. Alla tre löser ett problem (Sanna 2026-12-04: *"incl some kritan ritar to solve problems too"*) |
+| **Nya saker (1)** | månen, Flow i grind 2. Allt annat finns (stjärnan, täcket) |
+| **I kod** | kvällshimlen (mörkblå, mjuk, aldrig svart), månskenet som får snön att glittra, stjärnorna som tänds och blinkar, stjärnfallet, de tre spåren i snön (fågelns små pilar, ekorrens hopp-par, kaninens två långa och två små), andedräkten, skimret, bokens öppning och stängning |
+| **Musik** | ingen ny. Bokens E i intro och slut, `skog-lugn-1` mycket lågt (ca 0,2) |
+| **Kärna** | Boken öppnas och det är kväll i boken, men det är mörkt: månen saknas. Kritan ritar månen, och snön glittrar. Två långa öron sticker upp bakom stubben: kaninen. Himlen är tom, så kritan ritar en stjärna, och kaninen hoppar fram två till: *"Hopp, hopp … blink!"* Tredje gången faller en stjärna över himlen. I månskenet syns spår i snön, och barnet gissar vems: fågelns, ekorrens och sist kaninens egna. Kaninen lägger sig att sova, men snön är kall: brr. Kritan ritar ett täcke, och kaninen kryper in under det. Hej då, och boken stängs |
+| **Barnet** | gissar sex gånger (månen, vems öronen är, stjärnan, två spår, täcket), lär sig att månen och stjärnorna lyser på kvällen, att djur lämnar spår, räknar stjärnorna och ser kaninens spår: två långa och två små |
+| **Favoriter** | 🐰 kanin · 🌙 måne · ⭐ stjärnor · ❄️ snö |
+
+**Så skiljer den sig från 064, 066 och 072:** kväll i stället för dag, ingen snölek, ingen is. Fåglarna i 064 sitter i trädet och säger färger, här lämnar en fågel spår. Ingen hjälpsak för kyla.
+
+## Uppslaget – korten
+
+| Kort | Bild | Finns? |
+|---|---|---|
+| Kvällshimlen | `himmel.png` färgad mörkblå i kod, ljusare mot horisonten. Inga moln, ingen sol | finns + kod |
+| Månen (teckning 1, pärmens siluett) | högt upp till vänster, ritas av kritan på himlen | **ny** |
+| Stjärnorna | `stjarna-gul` × 3 (den första ritas av kritan, två tänds), plus stjärnfallet i kod | finns + kod |
+| Kullarna med snö | 064:s kod, månljus i kod | finns |
+| Det kala trädet med snö, höger | `kaltTrad({ sno: 1 })` ur 064. Ekorren kikar fram bakom stammen | finns |
+| Stenen, vänster | `sten.png` med snökudde i kod. Fågeln sitter bakom den | finns |
+| **Stubben**, mitt | `assets/rekvisita/stubbe` med snö på kanterna. Kaninens kort fälls upp **bakom** stubben | finns |
+| **Spåren** i snön | tre spår i kod, synliga från rad 21: små pilar till stenen, hopp-par till trädet, kaninens (två långa bak, två små fram) till stubben | kod |
+| Kaninen | v2-riggen, sist upp | finns |
+| Fågeln och ekorren | 064:s `fagel.js` (röd), 063:s ekorre | finns |
+
+## Så rör det sig
+
+Lugnast av vinterböckerna: kvällsljud, få rörelser, mjukt blinkande.
+
+| Rörelse | Hur |
+|---|---|
+| Månen ritas | kritan ritar konturen och två kratrar, fyllningen inifrån. När den är klar **tänds månskenet**: snön glittrar från vänster till höger på 1,5 s, **före** Malins replik |
+| Öronen bakom stubben | kaninens kort står lågt bakom stubben, bara öronspetsarna syns och vickar en gång. Efter gisspausen skuttar kaninen fram bredvid stubben |
+| Hopp för stjärnorna | **Ansats:** kaninen tittar upp mot platsen där stjärnan kommer, hukar, gungar en gång. Sedan ett lugnt hopp, och i hoppets topp tänds stjärnan **på "blink"**. Landar mjukt, öronen svänger efter |
+| Stjärna tänds | liten glimt, stjärnan poppar fram ur glimten och blinkar sedan lugnt (skala ± 4 %, en gång per 2 s) |
+| Stjärnfallet | en stjärna lossnar, glider snett ner över himlen i 1,5 s med en svans av gnistor och försvinner bakom kullen. Synligt hela vägen. Kaninen följer den med blicken, stora ögon, **paus 1 s utan ord** |
+| Fågeln | kikar fram bakom stenen, två små skutt, piper |
+| Ekorren | kikar fram bakom stammen, svansen viftar en gång |
+| Kaninens spår | kaninen tittar ner på spåren, sedan på sina fötter, lyfter ena foten. De långa och de små spåren glimtar var för sig |
+| Somnar | rad 29: gäspar och lägger sig på sidan i snön bredvid stubben, hackar till två gånger (brr), öronen ihop. Kritan ritar täcket på snön bredvid, och täcket glider över kaninen (bild i kod, ligger **på** kroppen, aldrig in i den). Huvudet och öronen syns ovanför. Liggande resten av avsnittet: vinkar liggande i rad 37 och blundar när boken stängs (sova liggande) |
+
+**Prov S1 (stillbild):** kaninen bakom och bredvid stubben, och mörkblå himmel med månsken. Kolla att kvällen är **mysig, inte läskig**: inga svarta ytor, varm gul måne, snön ljus.
+
+## Uppslagen
+
+| # | Bild (en rörelse) | Malin säger | Kaninen svarar, ljud |
+|---|---|---|---|
+| 01 | Helbild, skrivbordet: den stängda mörkblå boken med månen i siluett | Titta! En bok. | matta lågt, `glimt`, musik E |
+| 02 | Pärmen slås upp, korten fälls upp i halvmörker, kameran glider in | Oj! Det är kväll i boken. | `prassel-tyg`, `pop` mjukt |
+| 03 | Kameran glider över den mörka himlen, ingenting där | Men det är så mörkt. Var är månen? | – |
+| 04 | Kritan kommer in och ritar en rund kontur högt uppe på himlen. Repliken 0,5 s in | Titta, kritan ritar något runt. | `krita-ritar` |
+| 05 | Två små kratrar. Kritan svajar. **Gisspaus 3 s** | Vad blir det nu? | `krita-ritar` |
+| 06 | Månen fylls i, månskenet tänds, snön glittrar **först** | Månen! Nu lyser snön. | `glitter` |
+| 07 | Halvbild mot stubben: två öronspetsar sticker upp bakom den och vickar. **Gisspaus 3 s** | Titta, två långa öron. Vems öron är det? | – |
+| 08 | Kaninen skuttar fram bredvid stubben och vinkar | En kanin! Hej, kaninen! Hej, hej! | `kanin-hej-4` |
+| 09 ✱ | Halvbild: kaninen gäspar lite **först**. *Pausen:* nick, ett litet pip | Är du vaken så sent, kaninen? | `kanin-ny-ja-1` |
+| 10 | Kaninen tittar upp mot månen | På kvällen lyser månen. Och stjärnorna. | – |
+| 11 | Kaninen letar med blicken över himlen **först**, sedan på oss | Men titta, himlen är tom. Var är stjärnorna? | `kanin-ny-fragande-1` |
+| 12 | Kritan ritar fem uddar till höger om månen. **Gisspaus 3 s** | Kritan ritar något spetsigt. Vad blir det? | `krita-ritar` |
+| 13 | Stjärnan fylls i och blinkar. Kaninen stora glada ögon | En stjärna! Varsågod, kaninen. | `glitter`, `pop`, `kanin-ny-fortjust-1` |
+| 14 | Närbild, kaninen nickar | Tack, kritan! | `kanin-tack-1` |
+| 15 | Helbild på himlen, stjärnan blinkar. Klistermärket 1 | En stjärna. | `glimt` |
+| 16 | Ansats, kaninen hoppar, en ny stjärna tänds **på "blink"**. Klistermärket 2 | Hopp, hopp … blink! Två stjärnor. | `knarr-sno-1`, `glimt` |
+| 17 | Samma, en tredje stjärna **på "blink"**. Klistermärket 3 | Hopp, hopp … blink! Tre stjärnor! | `knarr-sno-2`, `glimt`, `kanin-ny-jippi-1` |
+| 18 | Kaninen hoppar en gång till, men nu lossnar en stjärna och faller över himlen. Kaninen följer den med blicken. **Paus 1 s** | Oj! En stjärna som faller! | `glitter` långt och svagt |
+| 19 | Närbild, kaninen blinkar förtjust, öronen vippar | Vad fint! | `kanin-ny-fortjust-2` |
+| 20 | Kameran glider ner till snön, månskenet över den | Titta, i snön. | – |
+| 21 | Halvbild: de tre spåren syns tydligt i månljuset, alla på en gång | Spår! Någon har gått här. | `glimt` |
+| 22 | Närbild på de små pilarna som går till stenen. **Gisspaus 3 s** | Små, små spår. Vems spår är det? | – |
+| 23 | Den röda fågeln kikar fram bakom stenen, två skutt | En fågel! Fågeln har gått här. | `fagel-pip-1` |
+| 24 | Närbild på hopp-paren som går till trädet. **Gisspaus 3 s** | Hopp, hopp, hopp. Vems spår är det? | – |
+| 25 | Ekorren kikar fram bakom stammen, svansen viftar | En ekorre! Hej, ekorren! | `kanin-ny-hej-2` |
+| 26 | Närbild på de sista spåren, de går rakt till stubben. Kaninen tittar ner, ser förvånad ut | Och de här spåren går till stubben. | `kanin-ny-fragande-2` |
+| 27 | Kaninen tittar på sina fötter och lyfter ena foten. **Paus 1 s**, sedan Malin | Ha ha! Det är kaninens egna spår! | `kanin-ny-fniss-1` |
+| 28 | Närbild på spåren: de två långa glimtar, sedan de två små | Två långa och två små. | `glimt` × 2 |
+| 29 | Kaninen skuttar tillbaka till stubben, gäspar och lägger sig på sidan i snön. Sedan hackar den till: brr | Oj, snön är kall att sova i. | `knarr-sno-1`, `kanin-ny-brr-1` |
+| 29b | Kritan ritar något stort och fyrkantigt på snön bredvid kaninen. **Gisspaus 3 s** | Kritan ritar något mjukt. Vad blir det? | `krita-ritar` |
+| 29c | Täcket fylls i och glider över kaninen. Kaninen myser, öronen sjunker | Ett täcke! Varsågod, kaninen. | `glitter`, `prassel-tyg`, `kanin-ny-mmm-1` |
+| 29d | Närbild, kaninen nickar under täcket | Tack, kritan! *(rad 14:s tagning)* | `kanin-tack-1` |
+| 30 | Helbild: månen, de tre stjärnorna, fågeln och ekorren, allt blinkar lugnt | Åh, vilken mysig vinterkväll! | – |
+| 31 ✱ | Halvbild: kaninen under täcket gäspar. *Pausen:* pip och nick | Vad sa du, kaninen? Ska du sova nu? | `kanin-ny-mmm-1` |
+| 32 | Samma | Ja, vad skönt! | – |
+| 33 | Kameran glider ut lite | Då säger vi hej då. | – |
+| 34 | Månen, glimt | Hej då, månen! | `glimt` |
+| 35 | Stjärnorna, var sin glimt | Hej då, stjärnorna! | `glimt` × 3 |
+| 36 | Fågeln skuttar, ekorren viftar | Hej då, fågeln! Hej då, ekorren! | `fagel-pip-2` |
+| 37 | Halvbild, kaninen vinkar liggande under täcket, sedan blundar den | Och hej då, kaninen! Vi ses! | `kanin-hejda-2` |
+| 38 | Kameran glider ut, korten fälls ner, kaninen först, pärmen slås igen (`SLUTET`, 3,05 s) | – | `prassel-tyg`, `landa-mjuk`, musik E |
+
+## Gissa, lära, lugnt
+
+- **Gissa:** sex gisspauser på 3 s: månen (*"något runt"*), vems öronen är, stjärnan (*"något spetsigt"*), fågelns spår, ekorrens spår och täcket (*"något mjukt"*). Kaninens egna spår är skämtet, ingen gissning.
+- **Lära, en gång var:** månen och stjärnorna lyser på kvällen (10) · djur lämnar spår i snön (21) · räkna till tre (stjärnorna 15–17) · rund och spetsig (04, 12) · långa och små (28).
+- **Lugnt:** `GLES` 1,1 s. Inga skutt utom kaninens hopp och fågelns. Andra halvan är tystast: mattan sänks från rad 30, och kaninen somnar.
+- **Visa, vänta, säg:** snön glittrar före *"Nu lyser snön"*, gäspningen före frågan, ansats före varje hopp, stjärnfallet syns helt före *"Oj!"*, kaninen tittar på foten före *"egna spår"*.
+
+## Malins repliker att klistra in (ElevenLabs)
+
+Malin – Professional Swedish Narration, **Eleven v4** (`eleven_v4`, språk sv), stability 0,5, similarity 0,75. Ett block, en tagning. 39 repliker (29d återanvänder rad 14). Hej då-raderna (30–37) följer receptet från 2026-12-02.
+
+```
+[warmly] Titta! En bok.
+[happy] Oj! Det är kväll i boken.
+[curious] Men det är så mörkt. Var är månen?
+[warmly] Titta, kritan ritar något runt.
+[curious] Vad blir det nu?
+[happy] Månen! Nu lyser snön.
+[curious] Titta, två långa öron. Vems öron är det?
+[happy] En kanin! Hej, kaninen! Hej, hej!
+[curious] Är du vaken så sent, kaninen?
+[warmly] På kvällen lyser månen. Och stjärnorna.
+[curious] Men titta, himlen är tom. Var är stjärnorna?
+[curious] Kritan ritar något spetsigt. Vad blir det?
+[happy] En stjärna! Varsågod, kaninen.
+[happy] Tack, kritan!
+[warmly] En stjärna.
+[playfully] Hopp, hopp … blink! Två stjärnor.
+[playfully] Hopp, hopp … blink! Tre stjärnor!
+[surprised] Oj! En stjärna som faller!
+[warmly] Vad fint!
+[curious] Titta, i snön.
+[happy] Spår! Någon har gått här.
+[curious] Små, små spår. Vems spår är det?
+[happy] En fågel! Fågeln har gått här.
+[curious] Hopp, hopp, hopp. Vems spår är det?
+[happy] En ekorre! Hej, ekorren!
+[curious] Och de här spåren går till stubben.
+[chuckles] Ha ha! Det är kaninens egna spår!
+[warmly] Två långa och två små.
+[surprised] Oj, snön är kall att sova i.
+[curious] Kritan ritar något mjukt. Vad blir det?
+[happy] Ett täcke! Varsågod, kaninen.
+[warmly] Åh, vilken mysig vinterkväll!
+[curious] Vad sa du, kaninen? Ska du sova nu?
+[cheerfully] Ja, vad skönt!
+[warmly] Då säger vi hej då.
+[warmly] Hej då, månen!
+[warmly] Hej då, stjärnorna!
+[warmly] Hej då, fågeln! Hej då, ekorren!
+[happy] Och hej då, kaninen! Vi ses!
+```
+
+**Lyssna extra på:** *"spetsigt"*, *"stubben"* och *"blink"*. Ord att mäta: *"blink"* (16, 17) och *"långa"*, *"små"* (28).
+
+## Längd, uppskattad
+
+39 repliker (ca 85 s röst) + luft 1,1 s × 39 + rörelser och reaktionsslag (ca 55 s) + sex gisspauser (18 s) + stängningen ≈ **3:30–3:55**, före prenumerera-kortet och outrot. Den kortaste av vinterböckerna, med flest gissningar.
+
+## Regelkoll
+
+- [x] En riggad figur (låst, bara riggens poser), två statister som redan finns, en plats
+- [x] En ny sak (månen), stjärnan och täcket finns
+- [x] Tre kritteckningar, alla saker som löser ett problem, aldrig figuren. Månen är både det som saknas och siluetten, som receptet vill
+- [x] Inga djurnamn i repliker eller filnamn
+- [x] Alla 39 repliker har v4-tagg, ingen `[excited]`, `[softly]` eller `[gently]`
+- [x] Aldrig *"Vad kan det vara?"*, *"Vad säger man?"*, *"Ska vi säga tack?"*. *"Varsågod"* och *"Tack, kritan!"* direkt
+- [x] Inget gömt: spåren syns hela tiden från rad 21, öronen syns ovanför stubben, statisterna kikar fram efter gissningen
+- [x] Fras tre gånger: *"Hopp, hopp … blink!"* (två gånger med stjärna, tredje med stjärnfallet), räknat till tre
+- [x] Hej då i receptets ordning (2026-12-02), kaninen sover liggande på slutet
+- [x] Raka armar i ett stycke, ingen spegling, ingen snurr
+- [x] Inget läskigt: kvällen är mörkblå och varm, månen gul, ingen skugga eller svart yta
+- [ ] **Avsteg: problemet** är inte kaninens. Det är kvällens (månen och stjärnorna saknas). Kaninen hjälper till att tända stjärnorna
+- [ ] **Kvällsbok:** första boken som inte är på dagen. Pärmen blir den enda mörka i raden
+
+## Rad till `harriets-favoriter.md` (läggs in när Sanna säger till)
+
+`| **Kaninen och stjärnorna i boken** → 073 (plan, grind 1) | Kritans bok, vinterkvällen: kritan ritar månen och en stjärna, öronen bakom stubben, "Hopp, hopp … blink!", ett stjärnfall, tre spår i snön: fågelns, ekorrens och kaninens egna, täcket i snön. | Kanel | Vinteruppslaget på kvällen | – |`
+
+## Öppet (förslag i parentes)
+
+1. **Kaninens eget problem?** Ett alternativ: kaninen vill se stjärnorna men det är molnigt. (Behåll som det är: lugnare, och stjärnorna blir kaninens lek.)
+2. **Hej då-frågan:** *"Ska du sova nu?"* (Ja: kaninen ligger redan under täcket, kvällsboken slutar med att den somnar.)
+3. **Stjärnfallet:** kan bytas mot att alla stjärnor tänds på en gång. (Stjärnfallet: en överraskning med paus.)

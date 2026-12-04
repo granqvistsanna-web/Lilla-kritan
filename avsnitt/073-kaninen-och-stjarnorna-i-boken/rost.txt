@@ -1,0 +1,39 @@
+01-titta-en-bok  [warmly] Titta! En bok.
+02-kvall-i-boken  [happy] Oj! Det är kväll i boken.
+03-var-ar-manen  [curious] Men det är så mörkt. Var är månen?
+04-kritan-ritar-runt  [warmly] Titta, kritan ritar något runt.
+05-vad-blir-det  [curious] Vad blir det nu?
+06-manen  [happy] Månen! Nu lyser snön.
+07-vems-oron  [curious] Titta, två långa öron. Vems öron är det?
+08-hej-kaninen  [happy] En kanin! Hej, kaninen! Hej, hej!
+09-vaken-sa-sent  [curious] Är du vaken så sent, kaninen?
+10-manen-och-stjarnorna  [warmly] På kvällen lyser månen. Och stjärnorna.
+11-var-ar-stjarnorna  [curious] Men titta, himlen är tom. Var är stjärnorna?
+12-nagot-spetsigt  [curious] Kritan ritar något spetsigt. Vad blir det?
+13-en-stjarna  [happy] En stjärna! Varsågod, kaninen.
+14-tack-kritan  [happy] Tack, kritan!
+15-en-stjarna-1  [warmly] En stjärna.
+16-blink-tva  [playfully] Hopp, hopp … blink! Två stjärnor.
+17-blink-tre  [playfully] Hopp, hopp … blink! Tre stjärnor!
+18-stjarnfall  [surprised] Oj! En stjärna som faller!
+19-vad-fint  [warmly] Vad fint!
+20-i-snon  [curious] Titta, i snön.
+21-spar  [happy] Spår! Någon har gått här.
+22-sma-spar  [curious] Små, små spår. Vems spår är det?
+23-en-fagel  [happy] En fågel! Fågeln har gått här.
+24-hopp-spar  [curious] Hopp, hopp, hopp. Vems spår är det?
+25-en-ekorre  [happy] En ekorre! Hej, ekorren!
+26-till-stubben  [curious] Och de här spåren går till stubben.
+27-kaninens-egna-spar  [chuckles] Ha ha! Det är kaninens egna spår!
+28-langa-och-sma  [warmly] Två långa och två små.
+29-snon-ar-kall  [surprised] Oj, snön är kall att sova i.
+29b-nagot-mjukt  [curious] Kritan ritar något mjukt. Vad blir det?
+29c-ett-tacke  [happy] Ett täcke! Varsågod, kaninen.
+30-mysig-vinterkvall  [warmly] Åh, vilken mysig vinterkväll!
+31-sova-nu  [curious] Vad sa du, kaninen? Ska du sova nu?
+32-vad-skont  [cheerfully] Ja, vad skönt!
+33-da-sager-vi-hej-da  [warmly] Då säger vi hej då.
+34-hej-da-manen  [warmly] Hej då, månen!
+35-hej-da-stjarnorna  [warmly] Hej då, stjärnorna!
+36-hej-da-fageln-ekorren  [warmly] Hej då, fågeln! Hej då, ekorren!
+37-hej-da-kaninen  [happy] Och hej då, kaninen! Vi ses!

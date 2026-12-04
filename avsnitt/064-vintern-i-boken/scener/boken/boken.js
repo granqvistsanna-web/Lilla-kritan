@@ -11,10 +11,7 @@ import { kaltTrad, sittplats, W as TW, H as TH } from '/avsnitt/064-vintern-i-bo
 import { granSno, kulleSno, frost } from '/avsnitt/064-vintern-i-boken/kod/vinter.js';
 
 // ---- raderna ----
-const RD = rader(await import('/avsnitt/064-vintern-i-boken/storyboard/rader.mjs')), { RAD, RR, S, LN, MAL, SVAR, DURATION, rad, GLES, MATTA, GA_STEN, GA_TILL, GA_PINNE, GA_RUNT, PLOCK } = RD;
-const ORD = { snoflinga: 0.37, knarr1: 0.06, knarr2: 0.73, plopp1: 0.05, plopp2: 0.15, snoboll: 1.2, stor: 0.22, mellan: 1.11, liten: 2.4,
-  en: 0.06, tva: 0.72, tre: 1.15, rod: 0.26, bla: 0.27, gul: 0.49, snogubbe: 0.75, ogon: 0.33, morot: 0.35, armar: 0.24, halsduk: 0.6, fin: 0.44,
-  stenar: 0.61, pinnar: 0.72, morot2: 0.48, blinkar: 1.81, hejFlinga: 0.52, hejFaglar: 0.62, hejGubbe: 0.63, hejKanin: 0.57 };   // samma som rader.mjs (whisper)
+const RD = rader(await import('/avsnitt/064-vintern-i-boken/storyboard/rader.mjs')), { RAD, RR, S, LN, MAL, SVAR, DURATION, rad, GLES, MATTA, GA_STEN, GA_TILL, GA_PINNE, GA_RUNT, PLOCK, ORD, EN } = RD;   // ORD: ordens tider (sv/en) i rader.mjs
 
 // ---- renderaren ----
 const SC = scenen(), { scen, cam } = SC;
@@ -775,6 +772,7 @@ const plan = KAM.plan(DURATION);
 // kaninens ljud: varje fil får sin egen volym så att den ligger 3 dB under Malin (största momentana ljudstyrkan, ebur128 M, mätt 2026-11-28;
 // Malins repliker: median −14,4 LUFS × 2,5 = −6,4). Förut 2,0 på alla: de starkaste låg 9 dB över henne.
 const KANIN_M = { 'gullig-2': -11.6, 'gullig-3': -12.6, 'gullig-5': -14.7, 'gullig-7': -11.0, 'hej-4': -9.0, 'hejda-2': -10.0, 'hejda-3': -9.7, 'ny-brr-1': -15.6, 'ny-fniss-1': -14.7, 'ny-fniss-2': -13.4, 'ny-fortjust-1': -12.0, 'ny-fortjust-2': -11.0, 'ny-fragande-1': -9.5, 'ny-fragande-2': -10.2, 'ny-hej-2': -11.6, 'ny-ja-1': -8.6, 'ny-jippi-1': -9.8, 'ny-jippi-2': -10.6, 'ny-mmm-1': -7.4, 'tack-1': -14.6 };
+if (EN) Object.assign(KANIN_M, { 'ny-hej-2': -8.4, 'hej-4': -8.8, 'hejda-3': -9.6 });   // engelska tagningarna (kanin-gullig-en/, kanin-ny-en/), mätta 2026-12-04
 const kaninVol = f => { const m = KANIN_M[f.match(/kanin-([\w-]+?)(\.m4a)?$/)[1]]; return m == null ? 1.2 : Math.min(3, 10 ** ((-6.4 - 3 - m) / 20)); };
 const VOL = f => /kanin-/.test(f) ? kaninVol(f) : /(glitter|tindra|glimt)/.test(f) ? 0.85 : /prassel/.test(f) ? 0.9 : /(pop|swoosh|landa-mjuk)/.test(f) ? 0.7 : 1.0;
 const STEGLJUD = STEGTID.filter(x => !(x > S('06c') && x < S('07'))).map((x, i) => ({ t: x, fil: 'assets/ljud/effekter/knarr-sno/knarr-sno-' + (1 + i % 4) + '.m4a', vol: 0.5 }));   // ett knarr per steg (06c har sina på Malins "Knarr, knarr")

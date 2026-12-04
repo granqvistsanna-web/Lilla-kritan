@@ -8,7 +8,7 @@ import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, bild, lad, ruta, ko
   renaOgon, kritan, ljuset, djupskarpa, SLUTET, kamera, starta, VB } from '/produktion/three-rum/popupbok/uppslag.js';
 import { RQ, P, H, ZM, HAL, KROPP, MH, PASE_H, MULL_H, FRO_H, PASEPOS, PASEPOS2, MOLNPOS, MUSZ, MARK, byggUppslaget, jordlandet, saken, morotbilder, mullvadsbild, MULLD, MULL_K, bitar, DELAD } from '../../storyboard/uppslaget.js';
 
-const RD = rader(await import('../../storyboard/rader.mjs')), { RAD, RR, S, LN, MAL, DURATION, rad } = RD;
+const RD = rader(await import('../../storyboard/rader.mjs')), { RAD, RR, S, LN, MAL, DURATION, rad, EN: ENG, ORD } = RD;   // ORD: orden inne i replikerna (sv/en), rader.mjs
 const M = id => MAL(id, RR[id].malin[0][0]), E = id => M(id) + LN(RR[id].malin[0][0]), SV = id => E(id) + 0.2;
 const SC = scenen(), { scen, cam, R } = SC, U = await byggUppslaget(scen), J = jordlandet(scen), { insida, satt, BAK, SOLEN, SKOG, KSKUGGA, VY } = U;
 R.localClippingEnabled = true;
@@ -99,10 +99,10 @@ const SMASKUTT = [SV('07') + 0.6];
 const GREPP = [[0, M('28') - 0.6, E('28') - 0.45, S('30') + 0.05, 'drar'], [1, M('30') - 0.6, E('30') - 0.45, S('32') + 0.05, 'drar'], [2, M('32') - 0.6, null, S('33') + 0.3, 'drar'], [2, S('36') + 0.6, E('37') - 0.45, S('39'), 'drar'],
   [2, S('40'), null, RESER, 'ater']];
 const greppet = t => GREPP.find(g => t >= g[1] && t < g[3]);
-const TUGGA = [M('40') + 0.15, M('40') + 0.8], MUMS = M('40') + 1.45;
+const TUGGA = ORD.tugga.map(o => M('40') + o), MUMS = M('40') + ORD.mums;
 const SOVER = [S('22') + 4.75, E('23') + 0.75], sover = t => t >= SOVER[0] && t < SOVER[1];
 const PASE_TA = S('08') + 1.75, PASETID = [[PASE_TA, S('g0') + 0.15, S('g0') + 0.8, PASEPOS], [S('g4') + 1.8, E('12') + 1.05, S('13'), PASEPOS2]], paseHand = t => PASETID.find(p => t >= p[0] && t < p[2]);   // [tar, ställer ner, står, var]
-const TACKT = [M('13') + 0.1, M('13') + 0.7], LUCKA = [[S('20') + 0.5, S('22') + 0.1, 0.8], [S('35') + 0.6, E('43') + 0.5, 0.8]];
+const TACKT = [M('13') + ORD.klapp[0], M('13') + ORD.klapp[1] + 0.1], LUCKA = [[S('20') + 0.5, S('22') + 0.1, 0.8], [S('35') + 0.6, E('43') + 0.5, 0.8]];
 const lucka = t => { for (const [a, b, d] of LUCKA) if (t >= a - 0.3 && t < b + d + 0.3) { const u = (t - a) / 0.75; return t < a ? 0.05 * Math.max(0, Math.sin(Math.PI * (t - a + 0.3) / 0.3)) : t < b ? (u < 1 ? u * u : 1 - 0.06 * Math.sin(Math.PI * k01((u - 1) / 0.35))) : 1 - mjuk((t - b) / d); } return 0.03 * Math.abs(Math.sin((t - S('34')) * 9)) * bump(S('34') + 0.5, S('34') + 1.6, t, 0.2); };
 const natt = t => mjuk((t - S('22') - 0.6) / 3.4) * (1 - mjuk((t - S('23') - 0.9) / 4));
 const VAXER = [0.4, 0.8, 1.2].map(o => S('24') + o);
@@ -200,10 +200,10 @@ const HELURL = G.querySelector('.m2').getAttribute('href'), HALVURL = HALV.toDat
 function mullen(t, kn) {
   const A = S('35'), r = { arm: [-75, -75], nos: [0, 0], tryck: 0.012 * Math.sin(t * 2.6) }, mot = (arm, k) => r.arm = r.arm.map((a, i) => lerp(a, arm[i], k)), ser = (x, y, k) => { r.nos = [lerp(r.nos[0], x * 1.3, k), lerp(r.nos[1], y * 1.2, k)]; };
   mot([-50 + 45 * Math.sin(t * 9), -50 - 45 * Math.sin(t * 9)], 1 - mjuk((t - A - 1.5) / 0.4));
-  ser(-9, -9, mjuk((t - A - 1.9) / 0.4) * (1 - mjuk((t - S('38')) / 0.3))); ser(-10, 0, bump(S('39') + 1.0, GIV + 0.9, t, 0.4)); ser(-9, -3, bump(M('43') + 0.9, E('43'), t, 0.4));
+  ser(-9, -9, mjuk((t - A - 1.9) / 0.4) * (1 - mjuk((t - S('38')) / 0.3))); ser(-10, 0, bump(S('39') + 1.0, GIV + 0.9, t, 0.4)); ser(-9, -3, bump(M('43') + ORD.mull, E('43'), t, 0.4));
   r.nos = [r.nos[0] + 5 * Math.sin(t * 15) * Math.max(bump(A + 2.3, A + 3.2, t, 0.2), bump(S('39') + 1.0, S('39') + 1.6, t, 0.2), bump(GIV + 0.5, GIV + 1.3, t, 0.2)), r.nos[1]];
-  mot([r.arm[0], 22 + 17 * Math.sin(t * 8)], bump(E('35') - 0.9, E('35') + 1.1, t, 0.3)); mot([r.arm[0], 22 + 17 * Math.sin(t * 8)], bump(M('43') + 1.1, E('43') + 0.1, t, 0.3));
-  mot([38, 38], kn); r.tryck += 0.06 * bump(M('36') + 1.1, M('36') + 1.6, t, 0.15) - 0.03 * kn;
+  mot([r.arm[0], 22 + 17 * Math.sin(t * 8)], bump(E('35') - 0.9, E('35') + 1.1, t, 0.3)); mot([r.arm[0], 22 + 17 * Math.sin(t * 8)], bump(M('43') + ORD.mull + 0.2, E('43') + 0.1, t, 0.3));
+  mot([38, 38], kn); r.tryck += 0.06 * bump(M('36') + ORD.knuff, M('36') + ORD.knuff + 0.5, t, 0.15) - 0.03 * kn;
   mot([-8, -60], bump(GIV - 0.7, GIV + 0.35, t, 0.35)); const hall = mjuk((t - GIV - 0.2) / 0.45) * (1 - mjuk((t - MUMS - 1.2) / 0.5)); mot([-166, -166], hall);
   if (t >= GIV + 0.45 && t < MUMS + 0.9) { r.bit = SPETS; r.bitH = BITH; r.tuggor = TUGGA.filter(x => t >= x + 0.1).length; } if (t >= MUMS + 0.9) r.bit = null;
   const tu = Math.max(...TUGGA.map(x => bump(x - 0.18, x + 0.22, t, 0.14))); r.mun = Math.max(tu, 0.5 * bump(GIV - 0.1, GIV + 0.5, t, 0.2), 0.7 * bump(A + 1.6, A + 2.2, t, 0.2)); if (t > MUMS && t < MUMS + 0.9) { r.mun = 0.12 + 0.1 * Math.sin(t * 14); }
@@ -218,7 +218,7 @@ function ritaTass(t) {
   if (t >= S('39') && t < GIV) bi.setAttribute('transform', matris(h[0] + 4, h[1] - 4, -72, BITH / EN / SPETS.height, SPETS.width / 2, SPETS.height * 0.16));
 }
 const LYFT = (m, t, [, a, upp, , satt]) => { if (satt !== 'drar') return 0; let y = 0; if (upp == null) return 0.002 * Math.sin((t - M('32')) * 8) * bump(M('32'), E('32'), t, 0.2);
-  if (m === 2) { y = 0.02 * (mjuk((t - M('36') - 1.6) / 0.3) + mjuk((t - M('37')) / 0.3)); } else y = 0.005 * (1 - Math.cos(2 * Math.PI * 2 * k01((t - DRAG(m, a, upp)) / (upp - DRAG(m, a, upp))))); return y + (KROPP[m] + 0.02) * mjuk((t - upp) / 0.28); };
+  if (m === 2) { y = 0.02 * (mjuk((t - M('36') - ORD.knuff - 0.5) / 0.3) + mjuk((t - M('37')) / 0.3)); } else y = 0.005 * (1 - Math.cos(2 * Math.PI * 2 * k01((t - DRAG(m, a, upp)) / (upp - DRAG(m, a, upp))))); return y + (KROPP[m] + 0.02) * mjuk((t - upp) / 0.28); };
 
 // påsen ställs ner (slutet av rad 12): från handen rakt ner på jorden, lite bakåt
 function paseNer(t) { const P = paseHand(t); if (!P || t < P[1]) return; const im = G.querySelector('.pasehand'), w = varld((a => [a.x, a.y])(iK(im).transformPoint(new DOMPoint(PO.width / 2, PO.height * 0.985)))), u = mjuk((t - P[1]) / 0.5), mal = P[3]; PASEO.satt(lerp(w.x, mal[0], u), lerp(w.y - MARK, H, u), lerp(w.z - 0.03, mal[1], u), 0.07 * (1 - u)); }
@@ -249,7 +249,7 @@ async function bildruta(t) {
   for (const o of REGN) { const u = (t / 0.85 + o.fas) % 1; o.d.visible = rk > 0.5 + 0.49 * (o.fas - 0.5); o.d.position.set(o.x, lerp(topp, YTA + 0.006, u), o.z); }
   FLACK.forEach((f, i) => { const k = mjuk((t - S('17') - 1.4 - 0.5 * i) / 2.5) * (1 - mjuk((t - S('23') - 2) / 3)); f.visible = k > 0.01 && oppet; f.scale.set(0.3 + 0.7 * k, 0.6 * (0.3 + 0.7 * k), 1); f.material.opacity = 0.5 * k; });
   // fröna under jorden
-  const sov = t >= S('19') && t < S('24'), vak = t - M('21'), RT0 = M('21') + 1.9;
+  const sov = t >= S('19') && t < S('24'), vak = t - M('21'), RT0 = M('21') + ORD.rot;
   FRO.forEach((m, i) => { if (!sov) return; const mitt = i === 1, u = mitt ? mjuk((t - RT0) / 3.6) : 0.62 * mjuk((t - RT0 - [2.4, 0, 2.8][i]) / 2.2), ror = mitt ? bump(S('21') + 1.1, S('21') + 2.1, t, 0.25) : 0, v = mjuk((t - RT0) / 0.8) * (1 - mjuk((t - RT0 - 3.4) / 1.2));
     const oppen = mitt ? Math.max(0, 0.42 * bump(0.15, 1.05, vak, 0.35), mjuk((vak - 1.15) / 0.8) * (1 - bump(2.9, 3.1, vak, 0.08) - bump(5.0, 5.2, vak, 0.08))) : 0;
     if (mitt) { const le = mjuk((vak - 1.6) / 0.8), n = [oppen, le].map(a => a.toFixed(2)).join(); if (n !== FROD.n) { FROD.n = n; fro(FROD[1], oppen, le); m.material.map.needsUpdate = true; } }
@@ -261,8 +261,8 @@ async function bildruta(t) {
   { const s = SADD.find(x => t >= x.slapp && t < x.plopp + 0.02); if (s) { const i = SADD.indexOf(s), u = (t - s.slapp) / (s.plopp - s.slapp), a = [HAL[i][0] - (i === 2 ? 0.05 : 0.02), H + 0.085, 0.03]; FALLFRO.satt(lerp(a[0], HAL[i][0], mjuk(u * 1.3)), lerp(a[1], -0.03, u * u), lerp(a[2], ZM, k01(u * 2)), 0); } }
   // mullvaden: under, knuffar, uppe
   { const i = 2, A = S('35'), UP = S('39') + 0.2, NER = E('43') - 0.2, hu = mjuk((t - UP) / 0.8) * (1 - mjuk((t - NER) / 0.9)), sy = t >= S('34') + 1.8 && t < S('44') + 0.5;
-    if (sy && oppet) { const kn = Math.max(bump(M('36') + 1.5, E('36') + 0.3, t, 0.25), bump(M('37') - 0.2, E('37'), t, 0.3));
-      const steg = 0.02 * (mjuk((t - M('36') - 1.6) / 0.3) + mjuk((t - M('37')) / 0.3)) * (t < S('38') ? 1 : 0);
+    if (sy && oppet) { const kn = Math.max(bump(M('36') + ORD.knuff + 0.4, E('36') + 0.3, t, 0.25), bump(M('37') - 0.2, E('37'), t, 0.3));
+      const steg = 0.02 * (mjuk((t - M('36') - ORD.knuff - 0.5) / 0.3) + mjuk((t - M('37')) / 0.3)) * (t < S('38') ? 1 : 0);
       ritaMull(mullen(t, kn), MC); MULL.material.map.needsUpdate = true; HOG.satt(HAL[i][0], 0, ZM - 0.012); HOG.scale.y = Math.max(0.12, lerp(0.12 + steg * 10, 1.75, hu));
       MULL.satt(HAL[i][0], Math.max(0.004, lerp(0.004 + steg, 0.178, hu)), ZM - 0.006, 0.035 * Math.sin(t * 2.1) * bump(A + 1.6, NER, t, 0.5)); } }
   // morötterna
@@ -271,7 +271,7 @@ async function bildruta(t) {
   MOROT.forEach((m, i) => { m.scale.setScalar(1); if (t < VAXER[i] || !oppet) return; const hand = g && g[0] === i, uppe = hand && (g[4] !== 'drar' || (g[2] && t > g[2] + 0.06)); if (uppe) return; const l = LAGD[i].findLast(x => t >= x[0]);
     if (hand) { m.satt(HAL[i][0], H - KROPP[i] + LYFT(i, t, g), ZM); return; }
     if (l) { const w = l[2] ? mjuk((t - l[0]) / 0.45) : 1, [x, y, z, v] = l[1].map((b, j) => l[2] ? lerp(l[2][j], b, w) : b), st = i === 1 ? 0.03 * bump(M('43'), M('43') + 1.4, t, 0.2) * Math.abs(Math.sin((t - M('43')) * 6)) : 0; m.satt(x, y + st, z, v); return; }
-    const v = reser((t - VAXER[i]) / 0.6), st = [1.15, 1.75, 2.35][i] + M('26') - 0.1; m.satt(HAL[i][0], H - KROPP[i] - (MB[i].h - KROPP[i]) * (1 - v), ZM, i === 2 ? 0.06 * Math.exp(-2 * Math.max(0, t - S('33'))) * Math.sin((t - S('33')) * 12) * (t > S('33') ? 1 : 0) : 0); m.position.y += 0.012 * bump(st, st + 0.35, t, 0.15); });
+    const v = reser((t - VAXER[i]) / 0.6), st = (ENG ? ORD.storlek : [1.15, 1.75, 2.35])[i] + M('26') - 0.1; m.satt(HAL[i][0], H - KROPP[i] - (MB[i].h - KROPP[i]) * (1 - v), ZM, i === 2 ? 0.06 * Math.exp(-2 * Math.max(0, t - S('33'))) * Math.sin((t - S('33')) * 12) * (t > S('33') ? 1 : 0) : 0); m.position.y += 0.012 * bump(st, st + 0.35, t, 0.15); });
   SKIM.visible = t > E('25') + 2.5 && t < S('27'); SKIM.material.opacity = (t < S('26') ? 0.45 : 1) * (0.75 + 0.25 * Math.sin(t * 4)) * bump(E('25') + 2.5, S('27'), t, 0.3);
   // musen
   ritaMus(t); ritaTass(t); if (oppet) paseNer(t); ritaBit(t); const me = FALL.e(FIG, t, 1); FIG.y = lerp(SIDA + 0.004, FIG.y, me); vik(FIG, me); mus.visible = t >= S('06') + 0.25 && !sover(t) && me > 0.01; if (sover(t)) { SOV.satt(musPos(t).x, H, MUSZ); const b = Math.max(bump(E('23') - 0.35, E('23') + 0.1, t, 0.18), bump(E('23') + 0.2, SOVER[1] + 0.2, t, 0.25)), a = 0.012 * Math.sin(t * 1.9); SOV.scale.set(1 + a + 0.02 * b, 1 + a - 0.06 * b, 1); }
@@ -284,14 +284,14 @@ async function bildruta(t) {
   if (t >= STANG) for (const k of SAKER) if (k.visible) { const fe = 1 - mjuk((t - STANG - 0.3) / 0.4); k.rotation.x = Math.PI / 2 * (1 - fe); k.position.y = MARK + 0.004 + (k.position.y - MARK) * fe; if (k === MOLN) k.visible = fe > 0.02; if (fe < 0.02) k.visible = false; } else k.rotation.x = 0; else for (const k of SAKER) k.rotation.x = 0;
   await FIG.textur(t); DOF.fokus(KAM.aktiv(t)); scen.updateMatrixWorld(true);
   let ov = marken(t) + KR.rita(t); const G1 = (t0, p, r, k) => KR.glimt(t, t0, p, r, k);
-  ov += G1(M('05') + 0.4, v3(PASEPOS[0], YTA + 0.06, PASEPOS[1]), 60, 4) + G1(M('26'), v3(HAL[2][0], YTA + 0.05, ZM), 70, 4) + zzz(t) + kritanHej(t);
+  ov += G1(M('05') + ORD.morot, v3(PASEPOS[0], YTA + 0.06, PASEPOS[1]), 60, 4) + G1(M('26'), v3(HAL[2][0], YTA + 0.05, ZM), 70, 4) + zzz(t) + kritanHej(t);
   $('ov').innerHTML = ov; DOF.komp.render();
 }
-let solN = ''; function ritaSol(t) { const r = v => Math.round(v * 12) / 12, g = r(0.6 * Math.max(bump(M('16') - 0.3, E('16') + 1.2, t, 0.6), bump(M('42') + 1.2, E('42') + 0.8, t, 0.5))), v = r(bump(E('42') - 0.2, E('42') + 0.8, t, 0.25)), b = r(0.6 * bump(0, 0.26, t % 4.3, 0.11)), n = [g, v, b].join(); if (n === solN) return; solN = n;
+let solN = ''; function ritaSol(t) { const r = v => Math.round(v * 12) / 12, g = r(0.6 * Math.max(bump(M('16') - 0.3, E('16') + 1.2, t, 0.6), bump(M('42') + ORD.sol, E('42') + 0.8, t, 0.5))), v = r(bump(E('42') - 0.2, E('42') + 0.8, t, 0.25)), b = r(0.6 * bump(0, 0.26, t % 4.3, 0.11)), n = [g, v, b].join(); if (n === solN) return; solN = n;
   SOLEN.material.map.image = U.solMin({ glad: g, blink: [Math.max(b, 0.12 * v), Math.max(b, v)] }); SOLEN.material.map.needsUpdate = true; }
 const SOL0 = SOLEN.position.z;
 // räkna hålen: 1, 2, 3 på framsidan rakt under varje hål, på orden "ett", "två", "tre". Studsar till på rad när alla är grävda
-const ORDT = [M('g1') + 1.43, M('g2') + 1.27, M('g3') + 1.2], RAKNAT = S('g4') + 1.7;
+const ORDT = ['g1', 'g2', 'g3'].map((id, i) => M(id) + ORD.hal[i]), RAKNAT = S('g4') + 1.7;
 function marken(t) { if (t < ORDT[0] - 0.5 || t > S('10')) return ''; return HAL.map(([x], i) => { const hopp = 0.026 * Math.sin(Math.PI * k01((t - RAKNAT - 0.3 * i) / 0.36)), p = v3(x, MARK + 0.088 + hopp, 0.13), [X, Y] = KR.skarm(p), [, Y2] = KR.skarm(p.clone().add(v3(0, 0.1, 0)));
   return klistermarke(t, { x: X, y: Y, d: Math.abs(Y - Y2), t0: ORDT[i], t1: S('g4') + 3.3, siffra: String(i + 1), tilt: [-5, 4, -4][i] }); }).join(''); }
 function zzz(t) { if (t < SOVER[0] + 0.6 || t > E('23') - 0.3) return ''; const [x, y] = KR.skarm(v3(musPos(t).x + 0.07, YTA + 0.2, MUSZ)); return [0, 1, 2].map(i => { const u = ((t - SOVER[0]) / 3 + i / 3) % 1, s = 40 + 44 * u; return `<text x="${x + 90 * u + 14 * Math.sin(u * 6)}" y="${y - 190 * u}" font-family="Fredoka, sans-serif" font-weight="700" font-size="${s}" fill="#fff" stroke="#4a5a8c" stroke-width="3" paint-order="stroke" opacity="${(bump(0, 1, u, 0.25) * (1 - mjuk((t - E('23') + 1) / 0.7))).toFixed(2)}">z</text>`; }).join(''); }
@@ -311,5 +311,6 @@ for (const r of RAD.slice(2)) { if (r.id === '47') { KAM.slutet(r.s, insida); co
 const MUS_LUFS = { 'mus-hej-1': -15.4, 'mus-hej-2': -13.7, 'mus-hej-3': -13.9, 'mus-fortjust-1': -20.4, 'mus-fortjust-2': -20.3, 'mus-fortjust-3': -20.4, 'mus-fortjust-4': -20.5, 'mus-nyfiken-1': -20.9, 'mus-nyfiken-2': -12.3, 'mus-nyfiken-3': -20, 'mus-pratar-1': -20.2, 'mus-pratar-3': -20.4, 'mus-fniss-kort-1': -20.6, 'mus-fniss-kort-2': -20.6, 'mus-fniss-kort-3': -20.5, 'mus-suck-1': -11.3, 'mus-suck-2': -14.9, 'mus-hejda-1': -17.4, 'mus-hejda-3': -15, 'ohoh-2': -18.6, 'ooh-1': -13.8, 'gaspning-2': -21.4, 'mums-7': -13, 'snark-pip-2': -13 };
 const NIVA = [[/glitter|glimt/, 0.85], [/prassel-tyg/, 0.9], [/fro-prassel/, 2], [/pop|hopp|landa/, 0.7], [/sand/, 4], [/plopp|plupp/, 1.5], [/tass-klapp/, 0.5], [/grav/, 5], [/duns/, 2.5], [/knaper/, 4], [/^knack/, 1.5], [/nos|fnys/, 1.6], [/regn/, 2], [/syrsor/, 0.6]];
 const FAGEL = 'fagelkvitter/fagelkvitter-1-stark';   // fåglarna på dagen: tysta under regnet och natten
+if (ENG) Object.assign(MUS_LUFS, { 'mus-hej-1': -10.3, 'mus-hej-2': -10.6, 'mus-hej-3': -10.6, 'mus-hejda-1': -11.5, 'mus-hejda-3': -12.7 });   // engelska tagningarna (mus-hej-en/, mus-hejda-en/)
 const VOL = f => { const L = MUS_LUFS[f.split('/').pop()]; return L !== undefined ? 2.5 * 10 ** ((-18.4 - 3 - L) / 20) : NIVA.find(([r]) => r.test(f))?.[1] ?? 1; };
 starta(RD, KAM.plan(DURATION), bildruta, { rost: 'musen-och-moroten-i-boken', vol: VOL, matta: [FAGEL, 0.06], extra: [[0, S('17') + 1], [S('19') + 0.5, S('22') + 1.5], [S('23') + 1, DURATION]].map(([a, b]) => ({ t: a, fil: `assets/ljud/effekter/${FAGEL}.m4a`, vol: 0.34, langd: b - a, loop: true, fadeIn: 1, fade: 1.5 })), RIT: KR.RIT });

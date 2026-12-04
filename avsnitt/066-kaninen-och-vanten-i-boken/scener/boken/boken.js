@@ -6,7 +6,7 @@ import { $, v3, rader, scenen, kontur, vik, stall, PARM, SLUTET, fallning, figur
 import { FH, PLATS, KVIST, SRC, PALLX, PALLZ, PALLSTEG, MUGGH, backeY, byggUppslaget } from '../../storyboard/uppslaget.js';
 import { pulkaLage, BUMP_X } from '../../kod/pulkabacke.js';
 
-const RD=rader(await import('../../storyboard/rader.mjs')), {RAD,S,LN,MAL,SVAR,DURATION,rad,ROSTMAPP,MATTA}=RD;
+const RD=rader(await import('../../storyboard/rader.mjs')), {RAD,S,LN,MAL,SVAR,DURATION,rad,ROSTMAPP,MATTA,ORDTID}=RD;
 const SC=scenen(), {scen,cam}=SC, U=await byggUppslaget(scen);
 const {satt,insida,BAK,MOLN,TRAD,RAMP,PULKA,PALL,MUGG,VANTE,MAT,DRAW,VY}=U;
 const key=n=>String(n).padStart(2,'0'), s=n=>S(key(n)), tyst=n=>!RAD.find(r=>r.id===key(n)).malin.length;
@@ -15,7 +15,7 @@ const m=n=>tyst(n)?s(n)+0.25:MAL(key(n),n), sv=n=>tyst(n)?s(n)+0.25:SVAR(key(n),
 const ease5=u=>(u=Math.max(0,Math.min(1,u)),u*u*u*(u*(u*6-15)+10));
 const e=(t,a,b)=>ease5((t-a)/(b-a)),gate=(t,a,b)=>bump(a,b,t,0.28);
 // Hej då (Sanna 2/12): saken studsar och glimtar på sitt ord. Ordets start i röstfilen (72 fågeln, 73 trädet, 75 pulkan).
-const ORD={72:1.25,73:0.95,75:1.05},ord=n=>m(n)+ORD[n];
+const ORD=ORDTID,ord=n=>m(n)+ORD[n];   // sv och en i rader.mjs ORDTID
 const L=await v2rigg('kaninen-kanel'), FOT=L.FOTTER||947, G=L.figur(512,FOT,1,$('figurer'));
 const A=L.ARMROR, E=FH/(FOT-31);
 // Kaninens egna baktassar vilar på sitsen; benen ligger bakom magen.
@@ -117,7 +117,7 @@ function rideProgress(u){u=Math.max(0,Math.min(1,u));let j=1;while(j<RIDE_KEYS.l
   const [a,p0,v0]=RIDE_KEYS[j-1],[b,p1,v1]=RIDE_KEYS[j],d=b-a,x=(u-a)/d;
   return (2*x**3-3*x*x+1)*p0+(x**3-2*x*x+x)*d*v0+(-2*x**3+3*x*x)*p1+(x**3-x*x)*d*v1;}
 function invRide(v){let a=0,b=1;for(let i=0;i<26;i++){const c=(a+b)/2;if(rideProgress(c)<v)a=c;else b=c;}return(a+b)/2;}
-const rideA=m(16)+1.98,rideB=rideA+4.6,lose=rideA+4.6*invRide((BUMP_X+1.06)/0.98),land=lose+1.0;
+const rideA=ord(16),rideB=rideA+4.6,lose=rideA+4.6*invRide((BUMP_X+1.06)/0.98),land=lose+1.0;
 const sitFika=s(51)+3.2;
 // Bulan: pulkan studsar, är i luften 0,42 s och landar mjukt (Sanna 30/11 "a little bump on end of hill to make vante fly off").
 const HOPP=0.42,hoppU=t=>(t-lose)/HOPP,hoppK=t=>{const u=hoppU(t);return u>0&&u<1?u:0;};
@@ -220,7 +220,7 @@ function rawPose(t){const n=+rad(t).id||76;let f=faceAt(t),p={...L.POSE0,armar:[
   if(n===25)[f,p]=vink(f,p,t-m(25)-0.2,1.9);
   // vinkar till fågeln, trädet och kritan med vänster arm (sittande)
   for(const i of [72,73,74]){const k=gate(t,m(i)+0.1,m(i)+(i===74?2.5:1.5));if(k>0)[f,p]=A.satt(f,p,0,34+15*Math.sin((t-m(i))*8.2),k);}
-  if(n===47){const u=gate(t,m(47),m(47)+1.0),v=gate(t,m(47)+1.1,m(47)+2.2);[f,p]=A.satt(f,p,0,25,u);[f,p]=A.satt(f,p,1,25,v);}
+  if(n===47){const u=gate(t,m(47),ord(47)-0.1),v=gate(t,ord(47),ord(47)+1.1);[f,p]=A.satt(f,p,0,25,u);[f,p]=A.satt(f,p,1,25,v);}
     if(n===60)f={...f,mun:[6,7,0,468],streck:0,titt:[-4,10]};
     if(n===61)f=L.ataDel('dricka',t-s(61),5.2)[0];
   if(n===64||n===65||n===67)f={...f,titt:[16,-8]};

@@ -5,8 +5,11 @@
 // s = bildens läge i boken (scen.js läser det).
 //
 // Malins repliker, uppmätta (ffprobe, filernas längd ur dela-tagning.py). Tagning 1 + omtagningen av 07, 08, 11, 28, 30 (grind 3 godkänd 2026-11-27).
+import { ROST_EN } from './rost-en.mjs';
+// EN: engelska versionen (?en i sidan, EN=1 i node). Shannys repliker ur en/rost.txt, längderna i rost-en.mjs (verktyg/rost-en.py), 2026-12-04
+export const EN = typeof location !== 'undefined' ? new URLSearchParams(location.search).has('en') : process.env.EN === '1';
 export const UPPSKATTAD = false;
-export const ROST = [
+const ROST_SV = [
   ['01-titta-en-bok', 1.78, 'Titta! En bok.'],
   ['02-host-i-boken', 2.27, 'Oj! Det är höst i boken!'],
   ['03-titta-tradet', 1.48, 'Titta, trädet.'],   // feedback 27/11: eken är grön från början, "Men var är löven?" klippt bort (originalet 03-var-ar-loven ligger kvar)
@@ -82,7 +85,19 @@ export const ROST = [
   ['71-hejda-vattenpolen', 1.82, 'Hej då, vattenpölen!'],
   ['72-och-hejda-raven', 2.21, 'Och hej då, räven! Vi ses!'],
 ];
+export const ROST = EN ? ROST_SV.map((r, i) => ROST_EN[i + 1] ?? r) : ROST_SV;
 export const L = n => ROST[n - 1][1];
+
+// Alla tider inne i en replik (s in i röstfilen), svenska (Malin, uppmätta 27–30/11) och engelska (Shanny, whisper -ml 1 + energi, 2026-12-04).
+// Scenen (boken.js) läser bara ORD. lov: "löv" (rad 07). sadar: "Så där"/"There!" (19). hopp: "hopp"/"jump" börjar, slutar (26).
+// rakna: "Ett … två … tre" (34). hejEkorre: "Hej, ekorren"/"Hello" (38), vink: räven vinkar. svamp: "svamp" (40). stovel: "på"/"on" och
+// "till"/"more" (56). plask63/plask59: hoppet lyfter och landar på "plask"/"splash". sol: solen börjar, uppe på "Titta"/"Look", glitter (61).
+// hogIn: rad 23c hade fast längd för Malins "Ja, det låter mysigt!" (räven går och hoppar i högen efter repliken).
+export const ORD = EN
+  ? { lov: 0.8, sadar: 2.0, hopp: [1.14, 1.85], rakna: [2.57, 3.54, 4.41], hejEkorre: 3.1, vink: 1.85, svamp: 0.2, stovel: [0.95, 2.5],
+      plask63: [0.17, 0.75], plask59: [1.54, 2.14], sol: [0.84, 2.24, 3.3], hogIn: 4.0 }   // "Yes! That sounds cozy!" 2,3 s som Malins, 23c oförändrad
+  : { lov: 0.9, sadar: 2.37, hopp: [1.25, 1.85], rakna: [3.08, 4.01, 4.94], hejEkorre: 3.0, vink: 2.0, svamp: 0.45, stovel: [0.72, 2.25],
+      plask63: [0.07, 0.64], plask59: [1.28, 1.88], sol: [0.7, 2.1, 2.2], hogIn: 4.0 };
 
 // Rävens röst (grind 4): familjen rav-gullig 1–8 med b–d-varianter och rav-fniss, valen i manus.md (aldrig samma två gånger i rad)
 const R = (v, o) => ['rav-gullig/rav-gullig-' + v, o];
@@ -115,7 +130,7 @@ export const RADER = [
     bild: 'Kritan ritar det orange lövets kontur på en gren, sedan skaftet och nerverna. Gisspaus 3 s, kritan svajar', ljudtext: 'kritan ritar', s: { vy: 'gren', lov: 'kontur', kritan: true } },
   { id: '04', d: 1.0 + L(6) + 0.8, plats: 'Ekens gren, närbild', malin: [[6, 1.0]], ljud: [['glitter/glitter-1', 0.1]],
     bild: 'Lövet fylls i inifrån och glimtar. Barnet hinner se det (0,4 s) före *"Oj! Ett löv!"*. Kronan börjar färgas runt lövet i slutet', ljudtext: 'glitter', s: { lov: 'ja', kritan: false } },
-  { id: '05', d: 0.4 + L(7) + 0.3 + L(8) + 0.6, plats: 'Eken, kameran glider ut till halvbild', malin: [[7, 0.4], [8, 0.4 + L(7) + 0.3]], ljud: [['tindra/tindra-2', 0.4 + 0.9]],
+  { id: '05', d: 0.4 + L(7) + 0.3 + L(8) + 0.6, plats: 'Eken, kameran glider ut till halvbild', malin: [[7, 0.4], [8, 0.4 + L(7) + 0.3]], ljud: [['tindra/tindra-2', 0.4 + ORD.lov]],
     bild: 'På *"Så många löv"* växer kronan ut från det ritade lövet: eken fylls av orange, röda och gula löv', ljudtext: 'tindra mjukt på "löv"', s: { vy: 'ek', ek: 'host' } },
   { id: '06', d: 0.3 + L(9) + 0.8, plats: 'Eken, halvbild', malin: [[9, 0.3]], ljud: [['prassel-lov/prassel-lov-1', 0.4, 0.4]],
     bild: 'Ett löv lossnar ur kronan och singlar sakta ner till marken, sedan ett till', ljudtext: 'prassel-lov svagt', s: { falla: 2 } },
@@ -139,7 +154,7 @@ export const RADER = [
     bild: 'Halsduken fylls i, grön och gul, och står upprätt med ett pop och en liten studs. Räven ser den, stora glada ögon, sedan *"En halsduk!"*', ljudtext: 'glitter, pop, rav-gullig-2b', s: { halsduk: 'kort', kritan: false } },
   { id: '12', d: 0.3 + L(18) + 0.9, plats: 'Räven, närbild', malin: [[18, 0.3]], ljud: [R('7', 0.3 + L(18) + 0.2)],
     bild: 'Räven nickar', ljudtext: 'rav-gullig-7 (pratar)', s: { vy: 'nara' } },
-  { id: '13', d: 0.6 + L(19) + 0.8, plats: 'Rävens plats, halvbild', malin: [[19, 0.6]], ljud: [['swoosh/swoosh-1', 0.1], ['prassel-tyg/prassel-tyg-1', 0.6 + 2.4, 0.5]],
+  { id: '13', d: 0.6 + L(19) + 0.8, plats: 'Rävens plats, halvbild', malin: [[19, 0.6]], ljud: [['swoosh/swoosh-1', 0.1], ['prassel-tyg/prassel-tyg-1', 0.6 + ORD.sadar + 0.03, 0.5]],
     bild: 'Halsduken glider sakta i en båge till räven och lägger sig runt halsen, räven lyfter tassarna mot halsen och tar emot den. Darrandet slutar och tassarna sänks på *"Så där"*', ljudtext: 'swoosh mjukt, prassel-tyg', s: { vy: 'halv', halsduk: 'pa' } },
   { id: '13b', d: 0.2 + L(20) + SVAR + L(21) + 0.8, plats: 'Räven, närbild', malin: [[20, 0.2], [21, 0.2 + L(20) + SVAR]], ljud: [R('4', 0.2 + L(20) + 0.2), ['vind-host/vind-host-1', 0.2 + L(20) + SVAR + 0.8, 0.25, { langd: 6.0, fade: 2.0 }]],
     bild: 'Räven trycker nosen ner i halsduken och blundar. Pausen: mysig suck. En svag vindkrumelur glider förbi, räven sitter kvar varm', ljudtext: 'rav-gullig-4 (mysig), vind svagt', s: { vy: 'nara' } },
@@ -151,7 +166,7 @@ export const RADER = [
     bild: 'Räven tittar på oss. Pausen: förtjust, nick', ljudtext: 'rav-gullig-2c', s: {} },
   { id: '16', d: UPP16 + 0.5 + L(25) + 1.2, plats: 'Lövhögen, halvbild, kameran glider ut med hoppet', malin: [[25, UPP16 + 0.5]], ljud: [['hopp-mjuk/hopp-mjuk-1', 0.3, 0.3], ['hopp-mjuk/hopp-mjuk-1', 0.75, 0.4], ['hopp-mjuk/hopp-mjuk-2', UPP16 + 0.1], ['hostlov/lovhog.mp3', UPP16 + 0.5, 0.6]],
     bild: 'Ansatsen (UPP16): räven tittar på högen, gungar två gånger i knäna med armarna bakåt, hukar djupt och vickar. Kameran står still. Sedan hoppar den lugnt in i lövhögen och kameran glider ut med hoppet. På *"Hopp!"* sjunker den ner mellan högens två halvor, bara huvudet och öronen syns, löven yr upp', ljudtext: 'hopp-mjuk, hostlov', s: { plats: 'hog', yra: true } },
-  { id: '16b', d: 0.6 + L(26) + 1.2, plats: 'Lövhögen, halvbild', malin: [[26, 0.6]], ljud: [['hopp-mjuk/hopp-mjuk-3', 0.6 + 1.25], ['hostlov/lovhog.mp3', 0.6 + 1.8, 0.6]],
+  { id: '16b', d: 0.6 + L(26) + 1.2, plats: 'Lövhögen, halvbild', malin: [[26, 0.6]], ljud: [['hopp-mjuk/hopp-mjuk-3', 0.6 + ORD.hopp[0]], ['hostlov/lovhog.mp3', 0.6 + ORD.hopp[1] - 0.05, 0.6]],
     bild: 'En lugn paus, räven reser sig lite på *"En gång till"*, hukar (kort ansats) och hoppar upp ur högen och ner igen på *"hopp"*, löven yr. I slutet hoppar räven ut ur högen och har landat 0,7 s före klippet', ljudtext: 'hopp-mjuk, hostlov', s: {} },
   { id: '17', d: 0.5 + L(27) + 1.2, plats: 'Räven vid högen, närbild', malin: [[27, 0.5]], ljud: [['rav-fniss/rav-fniss-1', 0.5 + L(27) + 0.2]],
     bild: 'Räven står framför högen med tre små löv på huvudet. Den tittar upp mot dem, skakar lugnt, ett faller av', ljudtext: 'rav-fniss', s: { vy: 'nara', plats: 'framfor-hog', yra: false, huvudlov: true } },
@@ -166,7 +181,7 @@ export const RADER = [
     bild: 'Varje löv studsar lugnt och glimtar på sitt färgord: det röda, det gula, det bruna', ljudtext: 'glimt per löv', s: { glimt: 'lov' } },
   { id: '20', d: 0.3 + L(33) + GISS, plats: 'Under eken, halvbild', malin: [[33, 0.3]],
     bild: 'Kameran glider från hela uppslaget ner mot ekollonen under eken. Barnet tittar (3 s)', ljudtext: 'tyst', s: { vy: 'ekmark', glimt: null } },
-  { id: '20b', d: 0.4 + L(34) + 0.6 + 0.5, plats: 'Ekollonen, närbild', malin: [[34, 0.4]], ljud: [['glimt/glimt-1', 0.4 + 3.15], ['glimt/glimt-2', 0.4 + 4.08], ['glimt/glimt-1', 0.4 + 5.0]],
+  { id: '20b', d: 0.4 + L(34) + 0.6 + 0.5, plats: 'Ekollonen, närbild', malin: [[34, 0.4]], ljud: ORD.rakna.map((s, i) => [`glimt/glimt-${1 + i % 2}`, 0.4 + s + 0.07]),
     bild: 'Kameran glider in mot ekollonen på *"Där är ekollonen"*. De glimtar ett i taget på *"Ett … två … tre"*', ljudtext: 'glimt per ekollon', s: { vy: 'ekollon', glimt: 'ekollon' } },
   { id: '21', d: 2.0 + L(35) + 1.0, plats: 'Under eken, halvbild', malin: [[35, 2.0]], ljud: [R('4b', 2.0 + L(35) + 0.2)],
     bild: 'Kameran glider ut igen medan räven går långsamt till ekollonen (riktningsposen, speglas aldrig) och tittar på dem', ljudtext: 'rav-gullig-4b', s: { vy: 'ekmark', plats: 'ekollon', glimt: null } },
@@ -174,13 +189,13 @@ export const RADER = [
     bild: 'Räven böjer sig ner mot ekollonen, nosen ner, blundar och luktar. Räven hel och ekollonen vid fötterna i bild', ljudtext: 'nos, mysig suck', s: { vy: 'nos' } },
   { id: '21c', d: 0.4 + L(37) + 0.8, plats: 'Ekens stam, halvbild', malin: [[37, 0.4]],
     bild: 'Halvbild mot ekollonen och stammen. Ekorrens svans syns lite bakom stammen. I slutet skuttar ekorren fram bredvid stammen (före *"Titta"*)', ljudtext: 'pop, hopp-mjuk litet', ljud: [], s: { vy: 'stam', ekorre: 'svans' } },
-  { id: '21d', d: 0.3 + L(38) + 1.0, plats: 'Ekens stam, halvbild', malin: [[38, 0.3]], ljud: [['hopp-mjuk/hopp-mjuk-4', 0.3 + 0.1, 0.6], ['hopp-mjuk/hopp-mjuk-5', 0.3 + 0.6, 0.6], R('1b', 0.3 + 3.2)],
+  { id: '21d', d: 0.3 + L(38) + 1.0, plats: 'Ekens stam, halvbild', malin: [[38, 0.3]], ljud: [['hopp-mjuk/hopp-mjuk-4', 0.3 + 0.1, 0.6], ['hopp-mjuk/hopp-mjuk-5', 0.3 + 0.6, 0.6], R('1b', 0.3 + ORD.hejEkorre + 0.2)],
     bild: 'Ekorren har skuttat fram före *"Titta"*, två små skutt fram till ekollonen, den tar ett och skuttar tillbaka. Räven vinkar på *"Hej, ekorren"*', ljudtext: 'pop, hopp-mjuk litet ×2, rav-gullig-1b', s: { ekorre: 'uppe' } },
 
   // --- Svampen ---
   { id: '22', d: 0.3 + L(39) + GISS, plats: 'Stubben, halvbild', malin: [[39, 0.3]], ljud: [['pop/pop-2', 0.3 + 0.5]],
     bild: 'Halvbild mot svampen (mitt i bild). Svampens röda hatt syns lite över gräset. Barnet gissar (3 s)', ljudtext: 'tyst', s: { vy: 'stubbe' } },
-  { id: '22b', d: 0.4 + L(40) + 0.8, plats: 'Stubben, halvbild', malin: [[40, 0.4]], ljud: [['glimt/glimt-2', 0.4 + 0.5]],
+  { id: '22b', d: 0.4 + L(40) + 0.8, plats: 'Stubben, halvbild', malin: [[40, 0.4]], ljud: [['glimt/glimt-2', 0.4 + ORD.svamp + 0.05]],
     bild: 'Svampens kort fälls upp helt på *"svamp"* och studsar lite. Räven går lugnt dit och kameran följer med till räven och svampen', ljudtext: 'pop på "svamp"', s: { svamp: 'uppe', plats: 'svamp' } },
   { id: '22c', d: 0.4 + L(41) + 0.4 + L(42) + 0.4, plats: 'Räven och svampen, halvbild', malin: [[41, 0.4], [42, 0.4 + L(41) + 0.4]], ljud: [R('7b', 0.4 + L(41) + 0.4 + L(42) + 0.2)],
     bild: 'Räven skakar lugnt på huvudet, sedan lutar den sig fram och tittar på svampen med stora ögon. Ingen rädd min', ljudtext: 'rav-gullig-7b', s: { vy: 'rav-svamp' } },
@@ -200,19 +215,19 @@ export const RADER = [
     bild: 'Stövlarna fylls i, gula, och står klara 0,5 s före *"Gula stövlar!"*. Räven blir jätteglad', ljudtext: 'glitter, rav-gullig-2c', s: { kritan: false } },
   { id: 'r5b', d: 0.3 + L(18) + 0.8, plats: 'Räven, närbild', malin: [[18, 0.3]], ljud: [R('7c', 0.3 + L(18) + 0.2)],
     bild: 'Räven nickar', ljudtext: 'rav-gullig-7c', s: { vy: 'nara' } },
-  { id: 'r6', d: 0.8 + L(56) + 0.8, plats: 'Gräset bredvid räven, nära', malin: [[56, 0.8]], ljud: [['swoosh/swoosh-1', 0.3, 0.5], ['pop/pop-3', 0.8 + 0.75, 0.5], ['swoosh/swoosh-1', 0.8 + 1.1, 0.5], ['pop/pop-1', 0.8 + 2.3, 0.5]],
+  { id: 'r6', d: 0.8 + L(56) + 0.8, plats: 'Gräset bredvid räven, nära', malin: [[56, 0.8]], ljud: [['swoosh/swoosh-1', 0.8 + ORD.stovel[0] - 1.22, 0.5], ['pop/pop-3', 0.8 + ORD.stovel[0] + 0.03, 0.5], ['swoosh/swoosh-1', 0.8 + ORD.stovel[1] - 1.15, 0.5], ['pop/pop-1', 0.8 + ORD.stovel[1] + 0.05, 0.5]],
     bild: 'En stövel i taget glider i en låg båge till rävens fot och sitter på. "Så där": räven tittar ner, jätteglad', ljudtext: 'swoosh, pop ×2', s: { vy: 'halsduk' } },
   { id: 'r7', d: 1.6 + L(57) + 0.8, plats: 'Pölen framför räven', malin: [[57, 1.6]], ljud: [['regn-droppar/regn-droppar-1-stark', 0.1, 0.45], ['glimt/glimt-2', 1.6]],
     bild: 'En vattenpöl växer på marken bredvid räven, dropparna ritar ringar i den. I slutet tar räven ett litet steg fram till kanten och doppar foten i pölen två gånger, det ringar (före frågan)', ljudtext: 'droppar, glimt, plupp ×2', s: { vy: 'pol' } },
   { id: 'r7b', d: 0.3 + L(58) + SVAR + L(24) + 0.6, plats: 'Pölen framför räven', malin: [[58, 0.3], [24, 0.3 + L(58) + SVAR]], ljud: [R('2', 0.3 + L(58) + 0.2)],
     bild: 'Räven tittar på oss. Pausen: förtjust, nick', ljudtext: 'rav-gullig-2', s: { vy: 'pol' } },
-  { id: 'r8', d: UPPR8 + L(63) + 1.0, plats: 'Pölen framför räven', malin: [[63, UPPR8]], ljud: [['hopp-mjuk/hopp-mjuk-1', 0.25, 0.3], ['hopp-mjuk/hopp-mjuk-1', 0.7, 0.4], ['hopp-mjuk/hopp-mjuk-2', UPPR8 + 0.05], ['plask/plask-3', UPPR8 + 0.62, 0.8], ['plask-stor/plask-stor-3', UPPR8 + 0.62, 0.25], ['rav-fniss/rav-fniss-2', UPPR8 + L(63) + 0.3]],
+  { id: 'r8', d: UPPR8 + L(63) + 1.0, plats: 'Pölen framför räven', malin: [[63, UPPR8]], ljud: [['hopp-mjuk/hopp-mjuk-1', 0.25, 0.3], ['hopp-mjuk/hopp-mjuk-1', 0.7, 0.4], ['hopp-mjuk/hopp-mjuk-2', UPPR8 + 0.05], ['plask/plask-3', UPPR8 + ORD.plask63[1] - 0.02, 0.8], ['plask-stor/plask-stor-3', UPPR8 + ORD.plask63[1] - 0.02, 0.25], ['rav-fniss/rav-fniss-2', UPPR8 + L(63) + 0.3]],
     bild: 'Ansatsen (UPPR8): räven tittar ner i pölen, gungar två gånger i knäna med armarna bakåt och hukar, kameran står still. Sedan hoppar den lugnt i pölen och kameran glider ut lite. På *"plask"* skvätter det runda droppar åt sidorna och ringar växer ut', ljudtext: 'hopp-mjuk, plask, rav-fniss', s: {} },
-  { id: 'r8b', d: 0.5 + L(59) + 0.6, plats: 'Pölen framför räven', malin: [[59, 0.5]], ljud: [['hopp-mjuk/hopp-mjuk-3', 0.5 + 1.26], ['plask/plask-1', 0.5 + 1.87, 1.0], ['plask-stor/plask-stor-3', 0.5 + 1.87, 0.25]],
+  { id: 'r8b', d: 0.5 + L(59) + 0.6, plats: 'Pölen framför räven', malin: [[59, 0.5]], ljud: [['hopp-mjuk/hopp-mjuk-3', 0.5 + ORD.plask59[0] - 0.02], ['plask/plask-1', 0.5 + ORD.plask59[1] - 0.01, 1.0], ['plask-stor/plask-stor-3', 0.5 + ORD.plask59[1] - 0.01, 0.25]],
     bild: 'En gång till: en kort ansats på *"En gång till"*, sedan rakt upp och ner i pölen, lite högre', ljudtext: 'hopp-mjuk, plask', s: {} },
   { id: 'r8c', d: 0.4 + L(60) + 1.0, plats: 'Räven i pölen, närbild', malin: [[60, 0.4]], ljud: [['rav-fniss/rav-fniss-3', 0.4 + L(60) + 0.1]],
     bild: 'Räven skrattar', ljudtext: 'rav-fniss', s: { vy: 'nara', plats: 'pol' } },
-  { id: 'r9', d: 0.8 + L(61) + 1.6, plats: 'Uppslaget med himlen', malin: [[61, 0.8]], ljud: [['glitter/glitter-2', 0.8 + 2.2, 0.6], R('4d', 0.8 + L(61) + 0.4)],
+  { id: 'r9', d: 0.8 + L(61) + 1.6, plats: 'Uppslaget med himlen', malin: [[61, 0.8]], ljud: [['glitter/glitter-2', 0.8 + ORD.sol[2], 0.6], R('4d', 0.8 + L(61) + 0.4)],
     bild: 'Regnet tunnas ut och slutar, himlen ljusnar. På *"där kommer solen"* går solen upp på himlen och ljuset blir varmt. Räven tittar upp', ljudtext: 'regnet tonar ut, glitter, rav-gullig-4d', s: { vy: 'sol', regn: false } },
   { id: 'r9b', d: 2.6, plats: 'Pölen framför räven', malin: [], ljud: [['glimt/glimt-1', 0.6], ['hopp-mjuk/hopp-mjuk-4', 2.75, 0.5]],
     bild: 'Solen speglar sig i pölen. Räven tittar ner på den, sedan på oss, och kliver ur pölen med ett litet hopp', ljudtext: 'glimt, hopp-mjuk litet', s: { vy: 'pol', plats: 'mitt' } },
@@ -222,7 +237,7 @@ export const RADER = [
     bild: 'Räven jätteglad, svansen viftar', ljudtext: 'glimt', s: { vy: 'hejda' } },
   { id: '23b', d: PRAT + L(65) + GASP, plats: 'Räven, närbild', malin: [[65, PRAT]], ljud: [R('7', 0.15), ['gaspning/gaspning-2', PRAT + L(65) + 0.3, 1.8]],
     bild: 'Räven pratar lite. Malin frågar. Räven gäspar stort och nickar', ljudtext: 'rav-gullig-7, gaspning-2', s: { vy: 'nara' } },
-  { id: '23c', d: HOG_IN, plats: 'Lövhögen, halvbild', malin: [[66, 0.3]], ljud: [['hopp-mjuk/hopp-mjuk-2', HOG_HOPP[0] + 0.05], ['hostlov/lovhog.mp3', HOG_HOPP[1], 0.6]],
+  { id: '23c', d: ORD.hogIn, plats: 'Lövhögen, halvbild', malin: [[66, 0.3]], ljud: [['hopp-mjuk/hopp-mjuk-2', HOG_HOPP[0] + 0.05], ['hostlov/lovhog.mp3', HOG_HOPP[1], 0.6]],
     bild: 'Räven går till lövhögen och hoppar i', ljudtext: 'steg, hopp-mjuk, lövhög', s: { vy: 'hog', plats: 'hog' } },
   { id: '24', d: 0.4 + L(67), plats: 'Lövhögen, halvbild', malin: [[67, 0.4]],
     bild: 'Räven i högen tittar på oss, glad', ljudtext: '–', s: {} },
@@ -240,6 +255,8 @@ export const RADER = [
     bild: 'Kameran glider ut ur boken (0,9 s). Korten fälls ner framifrån, pärmen slår igen med en liten studs, kameran åker upp mot lövet på pärmen och kritirisen sluter sig runt det till svart', ljudtext: 'prassel-tyg, landa-mjuk', s: { vy: 'bord', parm: 0, kort: 0, rav: 'nere', ekorre: 'nere', svamp: 'nere', huvudlov: false } },
 ];
 RADER.reduce((f, r) => (r.s = { ...f, ...r.s }), START);
+// EN: öppningen (boken, eken) får ingen extra paus, så att kritan börjar rita före intromusikens slut (musik.sh 9,05 s): ca 8,3 s in
+for (const r of RADER) if (['01a', '01b', '02'].includes(r.id)) r.enPaus = 0;
 // Lugnt tempo (manus: GLES 1,1 s, reaktionsslaget i slutet av varje rad; öppningen och slutet utan)
 export const GLES = 1.1;
 // hej då-åkningen (24b–24f): kameran glider till nästa sak medan förra raden tonar ut, så slaget i slutet är kortare (QA 29/11, fynd 6 och 9)

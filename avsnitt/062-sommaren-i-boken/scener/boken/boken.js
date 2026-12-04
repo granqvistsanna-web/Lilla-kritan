@@ -20,7 +20,8 @@ const FIGS = 1 - (1 - STOR) * 0.714, KDRAG = 1 + (1 - STOR) * 0.43;   // grodan 
 
 // ---- raderna ----
 // rader.mjs direkt (läget per rad, st, finns inte i rader.json; rader.json skrivs för qa-verktygen)
-const RM = await import('/avsnitt/062-sommaren-i-boken/storyboard/rader.mjs'), RD = rader(RM), { IN05, TA14, UPP15, FRAGA22B, GRAV22F, ORD } = RM, { RAD, RR, S, LN, SVAR, MAL, DURATION, rad, GLES, UPPSKATTAD } = RD;
+const RM = await import('/avsnitt/062-sommaren-i-boken/storyboard/rader.mjs'), RD = rader(RM), { IN05, TA14, UPP15, FRAGA22B, GRAV22F, O, EN, MELLAN } = RM, { RAD, RR, S, LN, SVAR, MAL, DURATION, rad, GLES, UPPSKATTAD } = RD;
+const [ORD_SOL, ORD_BLOM, ORD_SLOTT, ORD_DAMM] = O.hej;   // hej då-raderna: saken sägs så här långt in i repliken (rader.mjs O, sv och en)
 
 // ---- renderaren ----
 const SC = scenen(), { scen, cam } = SC;
@@ -302,7 +303,7 @@ function ringar(t) {
   for (let tt = PLASK, i = 0; tt < UPPUR; tt += SIM[0] < tt && tt < SIM[1] ? 0.8 : 1.4, i++) { const [x, , z] = grodPos(tt); E.push([x, z, tt, i ? 0.35 : 0.6]); }   // följer henne när hon simmar
   for (const a of PLASK3) { const [x, , z] = grodPos(a); E.push([x, z, a, 0.4]); }
   E.push([...BLADPOS[2], HOPP[3].t1, 0.4], [...BLADPOS[1], HOPP[4].t1, 0.4]);   // hoppen till sandhörnet (utkast B)
-  E.push([...BLADPOS.bad, S('24d') + 0.2 + ORD, 0.45], [...BLADPOS[1], S('24d') + 0.6 + ORD, 0.4], [...BLADPOS[2], S('24d') + 1.0 + ORD, 0.4]);   // hej då, dammen: ringarna på "dammen" (2/12)
+  E.push([...BLADPOS.bad, S('24d') + 0.2 + ORD_DAMM, 0.45], [...BLADPOS[1], S('24d') + 0.6 + ORD_DAMM, 0.4], [...BLADPOS[2], S('24d') + 1.0 + ORD_DAMM, 0.4]);   // hej då, dammen: ringarna på "dammen" (2/12)
   const nu = E.filter(([, , t0]) => t >= t0 && t < t0 + 2.2);
   RINGAR.forEach((m, i) => { const e = nu[i]; m.visible = !!e; if (!e) return;
     // runda 8 (2:13 "avoid ripple to the grass"): ringen växer bara till dammens inre kant (vattnet x ±0,585, z ±0,248 kring −0,02/0,06)
@@ -418,7 +419,7 @@ const PLASK = HOPP[0].t1, UPPUR = HOPP[1].t1;
 const SJUNK = BAD === 4 ? 300 : BAD === 3 ? 0 : BAD === 2 ? 170 : 250, VATTEN = BAD === 4 ? 0.004 : 0.12 * STOR * (BAD === 2 ? 0.8 : 1);   // px i riggen, vattenlinjen i världens höjd över fötterna (vågkortet döljer den)
 // medan hon simmar och plaskar (15c–15d) ligger hon högre, så att armarna kommer över ytan (QA 28/11 R1)
 const sjunk = t => (SJUNK * (1 - 0.3 * bump(SIM[0] - 0.4, PLASK3[2] + 0.7, t, 0.5)) + (BAD === 4 ? 10 * Math.sin(t * 2.2) : 0)) * mjuk((t - PLASK - 0.05) / 0.7) * (1 - (BAD === 4 ? mjuk((t - HOPP[1].t0 + 0.2) / 0.32) : mjuk((t - (HOPP[1].t0 - 0.75)) / 0.45)));   // bad 4: upp ur vattnet i själva hoppet, aldrig stående på vattnet
-const GLIDA = [S('11') + 0.1, S('11') + 0.9], MUMS = S('11') + 0.6 + 2.1, KON_UT = S('13') + 3.3;   // KON_UT: allt är uppätet, handen tom när sista tuggan är klar (3,3, förut 3,5: vita kantbitar, QA 28/11 F6)   // glassen till handen, tuggan på "Mums", struten släpps
+const GLIDA = [S('11') + 0.1, S('11') + 0.9], MUMS = S('11') + 0.6 + O.mums, KON_UT = S('13') + 3.3;   // KON_UT: allt är uppätet, handen tom när sista tuggan är klar (3,3, förut 3,5: vita kantbitar, QA 28/11 F6)   // glassen till handen, tuggan på "Mums", struten släpps
 // grodan lägger spaden i hinken när slottet står (storyboarden 22g), sedan klappar hon (QA 28/11 F5); riggens klapp möts vid 1, 1,5 och 2 s
 // runda 9 (3:10 "a bit slower"): spaden läggs framför hinken senare och lugnare, klappen efter
 const KLAPP10 = 0;   // runda 10: klappen i rad 10 (s in i raden)
@@ -619,7 +620,7 @@ function grodan(t) {
 }
 
 // ---- utkast B: spaden, sanden, hinken som vänds och slottet som byggs ----
-const GLIMT = [S('22g') + 0.43, S('22g') + 0.95];   // tornen glimtar på "ett" och "två" (orden mätta i 57-ett-tva-torn.m4a: 0,03 och 0,55 s in)
+const GLIMT = O.torn.map(o => S('22g') + 0.4 + o);   // tornen glimtar på "ett" och "två" (orden mätta i 57-ett-tva-torn.m4a: 0,03 och 0,55 s in)
 // siffrorna 1 och 2 (28/11, samma siffror i alla bokavsnitten): det delade klistermärket (verktyg/klistermarke.js, som 065 siffror()),
 // slås upp på sitt ord snett ovanför sitt torn, utåt (aldrig över tornen), borta innan kritan flyger in
 function siffror(t) {
@@ -810,20 +811,20 @@ async function bildruta(t) {
   }
   { const e = 1 - SLOTTET.m.rotation.x / (Math.PI / 2); SANDFLACK.visible = e > 0.02; SANDFLACK.scale.setScalar(Math.max(0.02, Math.min(1, e))); }
   // hej då (rad 24b, 24c): blommorna och sandslottet studsar lite på sitt "hej då"
-  { const hs = Math.max(bump(S('24c') + 0.3 + ORD, S('24c') + 0.95 + ORD, t, 0.2), 0);   // på "sandslott" reser sig mitten i stället (bygge)
+  { const hs = Math.max(bump(S('24c') + 0.3 + ORD_SLOTT, S('24c') + 0.95 + ORD_SLOTT, t, 0.2), 0);   // på "sandslott" reser sig mitten i stället (bygge)
     SLOTTET.m.scale.setScalar(1 + 0.1 * hs); SLOTTET.m.position.y += 0.015 * hs; }
   // hej då, solen (rad 24): solen glimtar
-  SOLEN.scale.setScalar((1 + 0.08 * bump(S('24') + 0.2 + ORD, S('24') + 1.05 + ORD, t, 0.2)) * (1 + 0.1 * bump(SOL_KLAR - 0.05, SOL_KLAR + 0.55, t, 0.2) + 0.05 * bump(SOL_KLAR + 0.55, SOL_KLAR + 0.95, t, 0.15)));   // runda 9: glatt skutt när den är ritad
+  SOLEN.scale.setScalar((1 + 0.08 * bump(S('24') + 0.2 + ORD_SOL, S('24') + 1.05 + ORD_SOL, t, 0.2)) * (1 + 0.1 * bump(SOL_KLAR - 0.05, SOL_KLAR + 0.55, t, 0.2) + 0.05 * bump(SOL_KLAR + 0.55, SOL_KLAR + 0.95, t, 0.15)));   // runda 9: glatt skutt när den är ritad
   // och blinkar två gånger och skuttar lite längs pärmen (ingen lutning, den går genom pärmen)
-  { const a = S('24') + 0.4 + ORD, w = SOL_KLAR + 1.2, bl = (t > a && t < a + 0.14) || (t > a + 0.4 && t < a + 0.54) || (t > SOL_KLAR + 2 && ((t - SOL_KLAR) % 4.3) < 0.13);   // runda 9: blinkar var 4,3 s
+  { const a = S('24') + 0.4 + ORD_SOL, w = SOL_KLAR + 1.2, bl = (t > a && t < a + 0.14) || (t > a + 0.4 && t < a + 0.54) || (t > SOL_KLAR + 2 && ((t - SOL_KLAR) % 4.3) < 0.13);   // runda 9: blinkar var 4,3 s
     const map = t > w && t < w + 0.4 ? SOL_BLINKA : bl ? SOL_BL : SOL; if (SOLEN.material.map !== map) { SOLEN.material.map = map; SOLEN.material.needsUpdate = true; }
     SOLEN.position.z = 0.9 + 0.03 * bump(a - 0.2, a + 0.45, t, 0.2); }
   BLOMMOR_UPPE.m.visible = t >= S('19') && !BLOM; BLOMMOR_UPPE.flik.visible &&= t >= S('19') && !BLOM;   // skuggan bara när kortet syns (QA 28/11)
   // blommorna skimrar: svagt 3 s in i letandet (rad 18), tydligt när de hittas
   // blommorna studsar på sina färgord (rad 19b: röd, gul, lila, rosa) och alla lite på "Ja, där är blommorna!"
-  { const m = S('19b') + 0.4, a = m + LN(41) + 0.4, b = a + LN(42) + 0.4, ORD = [m + 0.15, a + 0.15, b + 0.55, b + 1.55];
+  { const m = S('19b') + 0.4, a = m + LN(41) + MELLAN, b = a + LN(42) + MELLAN, ORD = [m + O.blom[0], a + O.blom[1], b + O.blom[2], b + O.blom[3]];
     BLOMS_K.forEach((k, i) => { const h = Math.max(bump(ORD[i] ?? -9, (ORD[i] ?? -9) + 0.5, t, 0.2), 0.5 * bump(S('19') + 0.2, S('19') + 0.75, t, 0.2),
-      0.8 * bump(S('24b') + 0.2 + RM.ORD + i * 0.12, S('24b') + 0.8 + RM.ORD + i * 0.12, t, 0.2),
+      0.8 * bump(S('24b') + 0.2 + ORD_BLOM + i * 0.12, S('24b') + 0.8 + ORD_BLOM + i * 0.12, t, 0.2),
       i === 1 ? bump(MAL('21b', 71) + 0.15, MAL('21b', 71) + 0.75, t, 0.2) : 0, 0.7 * bump(MAL('21b', 72) + 0.9 + i * 0.15, MAL('21b', 72) + 1.5 + i * 0.15, t, 0.2));   // favoriten   // hej då, blommorna
       k.m.position.y += 0.025 * h; k.m.scale.setScalar(1 + 0.12 * h); k.m.material.emissive.setScalar(0.015 * h); }); }   // svagt: emissive räknas linjärt och bleker färgen snabbt
   const sk0 = S('18') + 0.3 + LN(40) + 2.0, skim = t < S('19') ? 0.35 * k01((t - sk0) / 0.6) * (0.6 + 0.4 * Math.sin((t - sk0) * 5)) : bump(S('19') - 0.1, S('19') + 1.2, t, 0.3);
@@ -946,7 +947,7 @@ let forra = '';
 // 19b:s första glidning i fel läge)
 const bp = i => v3(BLOMS_K[i].x, SIDA, BLOMS_K[i].z);
 const MITT = BLOM ? {
-  '19b': () => { const m = S('19b') + 0.4, a = m + LN(41) + 0.4, b = a + LN(42) + 0.4; glid(m - 0.35, 0.5, 'blomma', bp(0)); glid(a - 0.3, 0.5, 'blomma', bp(1)); glid(b - 0.25, 0.6, 'blomma', bp(2).lerp(bp(3), 0.5).add(v3(0, 0, 0.05))); },   // röd, gul, sedan lila och rosa tillsammans
+  '19b': () => { const m = S('19b') + 0.4, a = m + LN(41) + MELLAN, b = a + LN(42) + MELLAN; glid(m - 0.35, 0.5, 'blomma', bp(0)); glid(a - 0.3, 0.5, 'blomma', bp(1)); glid(b - 0.25, 0.6, 'blomma', bp(2).lerp(bp(3), 0.5).add(v3(0, 0, 0.05))); },   // röd, gul, sedan lila och rosa tillsammans
   '21b': () => { glid(MAL('21b', 71) - 0.1, 0.8, 'blomma', bp(1)); glid(MAL('21b', 72) - 0.25, 1.0, 'favorit', v3()); },   // den gula, sedan alla
   '22g': () => glid(S('22g') + 1.9, 1.6, 'rita', v3()),   // kritan ritar slottet
 } : {};
@@ -999,7 +1000,15 @@ const VOL = f => /groda-/.test(f) ? 2.8 : /kvak|suck|fniss|oj-oj|hejda/.test(f) 
 const ROST_DB = {1: -2.1, 2: -1.1, 3: -0.7, 4: -1.3, 5: -1.7, 6: -2.0, 7: 0.1, 8: -1.4, 9: 0.4, 10: -0.6, 11: -0.7, 12: -1.2, 13: -3.2, 14: 2.4, 15: -0.9, 16: 2.5, 17: -0.3, 18: -3.0, 19: -0.4, 20: -0.9, 21: 2.4, 22: 1.4, 23: -0.7, 24: -3.7, 25: 2.1, 26: 0.0, 27: -1.3, 28: -2.2, 29: -4.4, 30: -2.5, 31: 1.1, 32: -1.9, 33: -3.0, 34: 0.6, 35: -1.7, 36: 0.8, 37: -2.4, 38: -0.3, 39: -1.4, 40: -4.2, 41: -6.5, 42: -5.6, 43: -1.8, 44: -7.6, 45: -4.7, 46: -2.6, 47: -2.0, 48: -0.2, 49: 0.2, 50: -0.5, 51: 0.9, 52: -2.3, 53: 0.0, 54: -2.8, 55: -0.6, 56: -2.2, 57: -0.1, 58: -0.4, 59: 4.2, 60: 0.0, 61: 5.0, 62: -1.4, 63: 0.8, 64: 5.0,
   65: -1.0, 66: 6.3, 67: 8.5, 68: 4.1, 69: 6.7, 70: 0.0, 71: -3.3, 72: -0.8, 73: 2.1, 74: 0.5, 75: 7.9,   // tagning 6 (v4)
   76: -1.4, 77: 0.9, 78: -2.0, 79: -1.7, 80: -2.2, 81: -5.3, 82: -3.0, 83: -2.0, 84: -0.9};   // hej då 2/12: en hel v4-tagning (62-slut-hel-3), mätt med ebur128   // 64 = 61 utan "Oj då!"
+// EN: Shannys filer (sommaren-i-boken-en/, 04 = 054:s "Here comes the crayon."), samma mål −20 LUFS, mätta med ebur128 2026-12-04
+const ROST_DB_EN = {1: 0.2, 2: -1.9, 3: -0.3, 4: -3.6, 5: 2.4, 6: -1.5, 7: -1.3, 8: -2.9, 9: -0.5, 14: 2.5, 15: 1.5, 16: -0.3, 17: -1.7, 18: 1.3, 19: 0.5, 20: 2.0,
+  21: 2.2, 22: -1.9, 23: 0.8, 24: -1.0, 25: 0.0, 26: 0.9, 27: 3.5, 28: -2.0, 32: -2.3, 33: -0.2, 34: -2.6, 35: -3.9, 36: -2.3, 40: -0.8, 41: -3.1, 42: -2.4, 43: -1.3,
+  47: -1.7, 48: 0.3, 49: 1.3, 50: -0.3, 51: -0.6, 52: -0.8, 53: 0.4, 54: -0.1, 55: -2.4, 56: 1.3, 57: 0.5, 65: -2.4, 66: 0.8, 67: 0.5, 68: -2.3, 69: -0.5, 70: -0.7,
+  71: 0.4, 72: -0.3, 76: -0.3, 77: 1.2, 78: -0.7, 79: -2.9, 80: -2.3, 81: 0.5, 82: -1.8, 83: -1.1, 84: 0.2};
 const FIGUR_DB = {'groda-fniss-1': 0.9, 'groda-fniss-2': 2.5, 'groda-fniss-3': 2.1, 'groda-fortjust-1': -0.2, 'groda-fortjust-2': 0.5, 'groda-fortjust-3': -2.0, 'groda-hej-2': -5.6, 'groda-hejda-1': -1.5, 'groda-hejda-2': -2.0, 'groda-mysig-suck-2': -3.8, 'groda-mysig-suck-3': -2.1, 'groda-nyfiken-1': -3.9, 'groda-nyfiken-2': -2.9, 'groda-nyfiken-3': -3.4, 'groda-prat-1': 2.2, 'groda-prat-2': -0.8, 'oj-oj-1': -7.5};
+// EN: grodans engelska tagningar (effekter/groda-*-en/, samma filnamn, uppslag.js LJUD_EN) är starkare: samma mål −23 LUFS, ebur128 2026-12-04
+if (EN) Object.assign(FIGUR_DB, { 'groda-fortjust-1': -4.3, 'groda-fortjust-2': -4.5, 'groda-fortjust-3': -2.1, 'groda-hej-2': -9.3, 'groda-hejda-1': -5.2, 'groda-hejda-2': -8.0,
+  'groda-nyfiken-1': -5.4, 'groda-nyfiken-3': -5.7 });
 const dB = x => 10 ** (x / 20);
 starta(RD, plan, bildruta, { matta: ['skogsljud/skogsljud-1', 0.3], RIT: KR.RIT,
   vol: f => { const b = f.split('/').pop(); return b in FIGUR_DB ? 2.5 * dB(FIGUR_DB[b]) : VOL(f); },
@@ -1009,4 +1018,4 @@ starta(RD, plan, bildruta, { matta: ['skogsljud/skogsljud-1', 0.3], RIT: KR.RIT,
     ...[1.0, 1.5, 2.0].map((k, i) => ({ t: S('10') + KLAPP10 + k, fil: `assets/ljud/effekter/klapp/klapp-${1 + i % 2}.m4a`, vol: 0.8 }))] });   // runda 10: klappen i rad 10
 // starta ger Malin 2,5 för alla filer: varje röstfil får här sin förstärkning ur ROST_DB
 { const N = new Map(RD.ROST.map(([fil], i) => [fil, i + 1]));
-  for (const c of window.LJUD) { const n = /\/(roster|platshallare)\//.test(c.fil) && N.get(c.fil.split('/').pop().replace(/\.m4a$/, '')); if (n) c.vol *= dB(ROST_DB[n] ?? 0); } }
+  for (const c of window.LJUD) { const n = /\/(roster|platshallare)\//.test(c.fil) && N.get(c.fil.split('/').pop().replace(/\.m4a$/, '')); if (n) c.vol *= dB((EN ? ROST_DB_EN : ROST_DB)[n] ?? 0); } }

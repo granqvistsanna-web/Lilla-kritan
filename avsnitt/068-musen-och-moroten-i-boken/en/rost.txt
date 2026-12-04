@@ -43,7 +43,7 @@
 43-hej-da-mullvaden  [warm] Goodbye, carrot! Goodbye, mole!
 44-hej-da-kritan  [warm] Bye, crayon. Thanks for helping!
 45-hej-da-musen  [warm] Bye, little mouse!
-46-vi-ses-snart  [happy] Bye-bye! See you soon!
+46-vi-ses-snart  [warm] Bye-bye! See you soon!
 47-en-spade  [happy] Look, a shovel! Do you want to dig?
 48-grav-1  [playful] Dig, dig… one hole!
 49-grav-2  [playful] Dig, dig… two holes!
