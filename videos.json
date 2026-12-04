@@ -3452,5 +3452,237 @@
    ]
   ],
   "manusAt": "2026-12-04 14:31"
+ },
+ "057-en": {
+  "name": "Katten tvättar händerna (engelska)",
+  "status": "plan",
+  "manus": [
+   [
+    "01-kritan-ritar",
+    "Kritan ritar …",
+    "[warm] Here comes the crayon…"
+   ],
+   [
+    "02-vad-blir-det",
+    "Hm … vad blir det nu?",
+    "[curious] Hmm… what's it going to be?"
+   ],
+   [
+    "03-oj-en-pensel",
+    "Oj! En pensel!",
+    "[happy] Oh! A paintbrush!"
+   ],
+   [
+    "04-hej-katten",
+    "Hej, katten! Hej, hej!",
+    "[happy] Hi there, little kitty!"
+   ],
+   [
+    "05-hur-ar-det",
+    "Hur är det, katten?",
+    "[warm] How are you, kitty?"
+   ],
+   [
+    "06-glad-i-dag",
+    "Jaså, du är glad i dag!",
+    "[happy] Oh! Such a happy kitty today!"
+   ],
+   [
+    "07-rod-tass-gul-tass",
+    "Oj, oj, oj! En röd tass … och en gul tass!",
+    "[laughs] Oh my! A red paw… and a yellow paw!"
+   ],
+   [
+    "08-har-du-malat",
+    "Har du målat med tassarna, katten?",
+    "[curious] Did you paint with your paws, kitty?"
+   ],
+   [
+    "09-ja-vad-kul",
+    "Ja, vad kul!",
+    "[happy] Oh, fun!"
+   ],
+   [
+    "10-tassar-pa-golvet",
+    "Titta, röda och gula tassar på golvet!",
+    "[chuckles] Look! Red and yellow paw prints all over the floor!"
+   ],
+   [
+    "11-ska-vi-tvatta",
+    "Ska du tvätta bort färgen från tassarna?",
+    "[cheerful] Do you want to wash the paint off your paws?"
+   ],
+   [
+    "12-ja-bra-ide",
+    "Ja, bra idé!",
+    "[happy] Good idea!"
+   ],
+   [
+    "13-bara-vatten",
+    "Nu tvättar du tassarna med vatten. Plask, plask …",
+    "[warm] The paws go under the water. Splash, splash…"
+   ],
+   [
+    "14-fargen-sitter-kvar",
+    "Hm. Färgen sitter kvar på tassarna.",
+    "[curious] Hmm. The paint is still on the paws."
+   ],
+   [
+    "15-sitter-fast",
+    "Oj då. Färgen sitter visst fast.",
+    "[chuckles] Uh-oh. The paint just won't come off!"
+   ],
+   [
+    "16-inte-roligt",
+    "Mm, det är inte roligt.",
+    "[warm] Aww, that's no fun."
+   ],
+   [
+    "17-vad-gor-vi-nu",
+    "Hm … hur får vi bort färgen?",
+    "[curious] Hmm… how can we get the paint off?"
+   ],
+   [
+    "18-kritan-ritar-nagot",
+    "Titta! Kritan ritar något på handfatet.",
+    "[happy] Look! The crayon is drawing something on the sink."
+   ],
+   [
+    "19-en-tval",
+    "En tvål! Varsågod, katten.",
+    "[happy] A bar of soap! Here you go, kitty."
+   ],
+   [
+    "20-luktar-gott",
+    "Mm, den luktar gott!",
+    "[happy sigh] Mmm, it smells so good!"
+   ],
+   [
+    "21-saga-tack",
+    "Ska vi säga tack?",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "22-tack",
+    "Tack!",
+    "[cheerful] Time to wash!"
+   ],
+   [
+    "23-mycket-skum",
+    "Du tvättar tassarna med tvål. Oj! Mycket skum!",
+    "[happy] The kitty washes with soap. Whoa! So many bubbles!"
+   ],
+   [
+    "24-skumskagg",
+    "Ha ha! Ett skumskägg!",
+    "[laughs] Ha-ha! A bubble beard!"
+   ],
+   [
+    "25-jasa-roligt",
+    "Jaså, det tycker du är roligt?",
+    "[chuckles] Oh! Is that funny, kitty?"
+   ],
+   [
+    "26-roda-tassen",
+    "Först den röda tassen. Tvätta, tvätta … borta!",
+    "[happy] First, the red paw. Scrub, scrub… gone!"
+   ],
+   [
+    "27-gula-tassen",
+    "Och den gula tassen. Tvätta, tvätta … borta!",
+    "[happy] And now the yellow paw. Scrub, scrub… gone!"
+   ],
+   [
+    "28-rena-tassar",
+    "Rena tassar!",
+    "[warm] Squeaky-clean paws!"
+   ],
+   [
+    "29-sa-fina",
+    "Oj, så fina!",
+    "[happy] Ooh, so pretty!"
+   ],
+   [
+    "30-lite-blatt-kvar",
+    "Men lite blått är kvar. Katten vet inte var.",
+    "[curious] Hmm… there's still a little blue somewhere. The kitty has no clue!"
+   ],
+   [
+    "31-kan-du-hjalpa",
+    "Kan du hjälpa katten? Kan du se den blå fläcken?",
+    "[warm] Can you help the kitty? Can you see the blue spot?"
+   ],
+   [
+    "32-ja-dar-pa-orat",
+    "Ja, där! På örat!",
+    "[happy] There it is! On the ear!"
+   ],
+   [
+    "33-tvatta-borta",
+    "Nu tvättar du örat. Tvätta, tvätta … borta!",
+    "[happy] Now the ear. Scrub, scrub… gone!"
+   ],
+   [
+    "34-bubblor",
+    "Oj! Bubblor!",
+    "[surprised] Ooh! Bubbles!"
+   ],
+   [
+    "35-rod-gul-bla-plopp",
+    "En röd … en gul … och en blå. Plopp!",
+    "[playful] A red one… a yellow one… and a blue one. Pop!"
+   ],
+   [
+    "36-torka-torka",
+    "Nu torkar du tassarna med handduken. Torka, torka.",
+    "[happy sigh] Now the towel. Pat, pat… all dry!"
+   ],
+   [
+    "37-vad-har-du-malat",
+    "Men vad har du målat, katten?",
+    "[curious] So… what did you paint, kitty?"
+   ],
+   [
+    "38-far-vi-se",
+    "Jaså? Får vi se din målning?",
+    "[curious] Oh, really? Can we see it?"
+   ],
+   [
+    "39-kritan-ritar-igen",
+    "Titta! Kritan ritar din målning på väggen.",
+    "[happy] Look! The crayon is drawing the kitty's painting on the wall."
+   ],
+   [
+    "40-tassar-rod-gul-bla",
+    "Tassar! En röd, en gul … och en blå!",
+    "[happy] Paw prints! A red one, a yellow one… and a blue one!"
+   ],
+   [
+    "41-fin-malning",
+    "Vilken fin målning! Tack, kritan!",
+    "[warm] What a beautiful painting! Thank you, crayon!"
+   ],
+   [
+    "42-roligt-att-tvatta",
+    "Var det roligt att tvätta tassarna?",
+    "[warm] Did you have fun washing your paws?"
+   ],
+   [
+    "43-jag-ocksa",
+    "Mm, jag tyckte också det!",
+    "[happy] Mm-hmm, I had fun too!"
+   ],
+   [
+    "44-hej-da-katten",
+    "Hej då, katten! Hej då, tvålen!",
+    "[happy] Bye-bye, kitty! Bye-bye, soap!"
+   ],
+   [
+    "45-vi-ses-snart",
+    "Hej då! Vi ses snart! [giggles]",
+    "[warm] See you soon! [chuckles]"
+   ]
+  ],
+  "manusAt": "2026-12-04 14:31"
  }
 }
