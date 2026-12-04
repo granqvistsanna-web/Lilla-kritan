@@ -6,7 +6,7 @@ Från tagning 3 (`../rader.txt`), rad för rad, så att scenerna kan tajmas om. 
 **Anpassat, inte översatt:**
 - *"Li-la, li-la, la!"* bygger på att *lila* låter som *la-la*. Det går inte på engelska, så kroken blir allitteration i stället: *"Purple, purple, pedal!"* (PUR-ple PUR-ple PE-dal, tre trokéer i samma takt som LI-la LI-la LA). Barnet kan trampa med fötterna på den. Granskat 2026-12-04 mot alternativ (*"Purple, purple, pur!"*, *"Pedal, pedal, purple!"*): kroken behålls, den har färgordet först och handlingen i bild på samma rad.
 - *"Trampa på!"* blir *"Round and round!"* (benen och hjulen).
-- *"vilken himla fin färg"* blir *"what a pretty color!"* – sex stavelser som på svenska, så raden ryms i samma fyra sekunder (förut *"what a pretty color"*, åtta stavelser och trångt).
+- *"vilken himla fin färg"* blir *"what a pretty color!"* – sex stavelser som på svenska, så raden ryms i samma fyra sekunder (förut *"such a pretty, pretty color"*, åtta stavelser och trångt).
 - Frågorna rimmar som på svenska: *see / be* (blomman) och *here / near* (fjärilen, som *fladdrar* förbi). Förut *there / there*, samma ord två gånger.
 - Introt varierar verben som på svenska (*åker / cyklar*): *"let's go!"* … *"let's ride!"*.
 - *"Spänn fast hjälmen"* blir *"Buckle your helmet"*, som en förälder säger det.
