@@ -16937,9 +16937,10 @@
   "sec": 85,
   "tags": [],
   "note": "change zebra english no",
-  "fixed": false,
+  "fixed": true,
   "at": 1796396988289,
-  "render": "2026-12-04 16:02 (längre pauser och reaktioner)"
+  "render": "2026-12-04 16:02 (längre pauser och reaktioner)",
+  "fixedAt": 1796424629691
  },
  "nu819sxqj9mx94eawk": {
   "ep": "052-en",
@@ -16947,9 +16948,10 @@
   "sec": 56,
   "tags": [],
   "note": "make some time to let zebra reply to what goes on first",
-  "fixed": false,
+  "fixed": true,
   "at": 1796397008564,
-  "render": "2026-12-04 16:02 (längre pauser och reaktioner)"
+  "render": "2026-12-04 16:02 (längre pauser och reaktioner)",
+  "fixedAt": 1796424629691
  },
  "fj7tqpyo11mx94ezbh": {
   "ep": "052-en",
@@ -16957,9 +16959,10 @@
   "sec": 145,
   "tags": [],
   "note": "polish zebra ears, looks a bit odd and jagged",
-  "fixed": false,
+  "fixed": true,
   "at": 1796397040205,
-  "render": "2026-12-04 16:02 (längre pauser och reaktioner)"
+  "render": "2026-12-04 16:02 (längre pauser och reaktioner)",
+  "fixedAt": 1796424629691
  },
  "wn3mfbi475mx9em1xv": {
   "ep": "057-en",
