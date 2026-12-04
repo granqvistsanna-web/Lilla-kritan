@@ -1,6 +1,6 @@
 // Skriven av verktyg/rostdata.mjs ur en/rost.txt och assets/ljud/roster/katten-tvattar-handerna-en/ (ffprobe). Ändra inte för hand: kör om.
 export const ROST = [
-  ["01-kritan-ritar",1.36,"Here comes the crayon…"],
+  ["01-kritan-ritar",1.71,"Here comes the crayon…"],
   ["02-vad-blir-det",2.78,"Hmm… what's it going to be?"],
   ["03-oj-en-pensel",1.84,"Oh! A paintbrush!"],
   ["04-hej-katten",1.5,"Hi there, little kitty!"],
