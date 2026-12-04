@@ -22,10 +22,10 @@
 24-plopp  [playful] Fff… pop!
 25-hej-da  [happy] Bye-bye, little piggy! Bye-bye, ducky!
 26-lerfotter  [surprised] Uh-oh! Muddy feet, too!
-27-ritar-mer  [curious] Ooh… and something else…
+27-ritar-mer  [curious] Ooh… and something else.
 28-en-bat  [happy] A boat!
 29-bubblor  [playful] And bubbles!
-30-pallen  [cheerful] Up the step stool we go… one step… two steps…
+30-pallen  [cheerful] Up the step stool we go… one step… two steps.
 31-hej-da-baten  [warm] And goodbye, little boat!
 32-vet-inte-var  [curious] Hmm… there's still a little mud. Where is it, piggy?
 33-kan-du-hjalpa  [warm] Can you help the piggy? Can you see the mud?

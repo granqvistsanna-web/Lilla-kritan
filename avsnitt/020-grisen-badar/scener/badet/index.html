@@ -55,7 +55,9 @@
 <script src="/verktyg/kant.js"></script>
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module">
-import { RADER, ROST, L as LANGD, BORTA } from '/avsnitt/020-grisen-badar/storyboard/rader.mjs';
+import { RADER, ROST, L as LANGD, BORTA, EN, VANTA, vtid } from '/avsnitt/020-grisen-badar/storyboard/rader.mjs';
+// ?en: Shannys repliker ur roster/grisen-badar-en/; VANTA (rader.mjs) håller radens tid still medan en längre engelsk replik tar slut
+const stilla = (id, tl) => { const v = VANTA[id]; return !v || tl < v[0] ? tl : Math.max(v[0], tl - v[1]); };
 const $ = id => document.getElementById(id);
 const A = '/assets/';
 // --- Filer: badkaret i EN konstant (Sanna byter färg på det, 2026-11-10) ------------------------------------------------
@@ -506,9 +508,9 @@ const S = {
 
 function lage(t) {
   let i = RAD.findIndex(r => t < r.s + r.d); if (i < 0) i = RAD.length - 1;
-  const r = RAD[i], tl = t - r.s, st = S[r.id](tl, r.d);
+  const r = RAD[i], tl = t - r.s, st = S[r.id](stilla(r.id, tl), r.d);
   if (i > 0) {
-    const fr = RAD[i - 1], f0 = S[fr.id](fr.d, fr.d), kb = del(0, 0.9, tl), gb = del(0, 0.45, tl);
+    const fr = RAD[i - 1], f0 = S[fr.id](stilla(fr.id, fr.d), fr.d), kb = del(0, 0.9, tl), gb = del(0, 0.45, tl);
     if (f0.plats === st.plats) {
       if (st.f && f0.f && gb < 1) { st.f = L.blanda(f0.f, st.f, gb); st.p = L.blandaPose(f0.p, st.p, gb); }
     }
@@ -669,8 +671,8 @@ const SEN = 0.35;   // runda 7 ("she is often a bit too early on actions"): Mali
 function ljud() {
   const ut = [];
   for (const r of RAD) {
-    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o + SEN, fil: `assets/ljud/roster/grisen-badar/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
-    for (let [f, o, v, l] of [...(r.ljud || []), ...(GLADARE[r.id] || [])]) { f = (r.id + ' ' + f) in BYT ? BYT[r.id + ' ' + f] : SOT[f] || f;
+    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o + SEN, fil: `assets/ljud/roster/grisen-badar${EN ? '-en' : ''}/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
+    for (let [f, o, v, l] of [...(r.ljud || []), ...(GLADARE[r.id] || []).map(([f, o, ...x]) => [f, vtid(r.id, o), ...x])]) { f = (r.id + ' ' + f) in BYT ? BYT[r.id + ' ' + f] : SOT[f] || f;
       if (Array.isArray(f)) [f, l] = f;
       const svar = /noff|fnys|gullig|fniss/.test(f || '') && (r.malin || []).some(([, mo]) => mo < o) ? SEN : 0;   // grisens svar på en replik flyttar med Malin
       if (f && !f.startsWith('krita-ritar')) ut.push({ t: r.s + o + svar, fil: E + f + '.m4a', vol: typeof v === 'number' ? v : /gullig/.test(f) ? 2.0 : /fniss/.test(f) ? 1.3 : /-sot/.test(f) ? 1.3 : 1.6, ...(l ? { langd: l, fade: 0.3 } : {}) }); }
