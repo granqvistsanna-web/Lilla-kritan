@@ -1,0 +1,45 @@
+01-kritan-ritar  [warm] Here comes the crayon…
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+03-en-badanka  [happy] Oh! A rubber ducky!
+04-hej-lammet  [happy] Hi there, little lamb!
+05-vill-du-bada  [cheerful] Do you want to take a bath?
+06-ja-vad-kul  [happy] Yay! Bath time!
+07-ankan-i-badet  [happy] Look! The duck is already in the tub!
+08-ett-skutt-plask  [cheerful] Up the step stool we go… one hop… two hops… and… splash!
+09-ar-det-varmt  [curious] Is the water warm?
+10-varmt-och-skont  [happy sigh] Mmm… nice and warm.
+12-vad-sager-ankan  [curious] What does the duck say?
+13-jasa-det-tycker-ankan  [chuckles] Oh, really? Silly duck!
+14-skumhatt  [laughs] Whoa! Bubbles on your head! A bubble hat!
+15-nu-ar-du-ren  [cheerful] All clean!
+16-ett-skutt-ner  [cheerful] One hop… two hops… and down we go!
+17-ullen-blot  [surprised] Uh-oh! The lamb's wool is soaking wet!
+18-och-platt  [warm] And so flat!
+19-fryser-du  [shivers] Brrrr… [warm] are you chilly?
+20-lilla-van  [warm] Aww, poor little lamb.
+21-vad-gor-vi-nu  [curious] Hmm… how can we get the wool dry?
+22-kritan-ritar-nagot  [happy] Look! The crayon is drawing something.
+23-en-handduk  [happy] A towel! A great big towel! Here you go, little lamb.
+25-tack  [happy] Thank you, crayon!
+26-vad-mjuk  [happy sigh] Ooh, it's so soft!
+27-forst-oronen  [warm] First, the ears. Rub, rub, rub… all dry!
+28-och-magen  [warm] Now the tummy. Rub, rub, rub… all dry!
+29-hela-lammet  [playful] And now… the whole lamb! Rub, rub, rub… all dry!
+30-ett-ullmoln  [surprised] Oh! Dry and fluffy! Just like a little cloud!
+31-ar-det-skont-nu  [warm] Is that better? All nice and dry?
+32-mjukt-och-varmt  [happy sigh] Mmm, so warm and cozy!
+35-bakom-pallen  [happy] There's the brush! Behind the step stool!
+38-sa-fint  [happy] Ooh, the wool is so smooth and pretty!
+39-roligt-bad  [warm] Did you have a fun bath?
+40-ja-vad-bra  [happy] Oh, I'm so glad!
+41-hej-da-lammet  [happy] Bye-bye, little lamb! Bye-bye, little duck!
+42-vi-ses-snart  [warm] See you soon!
+43-en-bat  [happy] A boat! A little boat for the tub!
+44-tut-tut  [cheerful] Toot-toot! The boat sails over to the duck.
+45-vad-fluffigt  [laughs] Oh my! The wool is sticking out everywhere! Time for the brush!
+46-var-ar-borsten  [curious] Hmm… where's the brush?
+47-ser-du-borsten  [warm] Can you help the lamb? Can you find the brush?
+49-borsta-fint  [warm] First, the ears. Brush, brush… so nice!
+50-borsta-mjukt  [warm] Now the tummy. Brush, brush… so soft!
+51-och-sist-borsta  [warm] And now… the whole lamb! Brush, brush… so pretty!
+52-nu-kliver-vi-upp  [cheerful] Time to hop out of the tub!

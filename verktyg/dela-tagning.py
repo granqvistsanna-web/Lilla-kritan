@@ -5,16 +5,17 @@
 
 lista.txt: en rad per replik i samma ordning som i tagningen, "filnamn  [tagg] Text"
 (samma format som kodblocken i manus.md). Raderna utan text hoppas över.
-Utmapp är assets/ljud/roster/tittut om inget annat anges. Befintliga filer skrivs inte över.
+Utmapp är assets/ljud/roster/tittut om inget annat anges. Engelska tagningar: SPRAK=en python3 verktyg/dela-tagning.py … Befintliga filer skrivs inte över.
 Kräver ffmpeg och whisper-cli med modellen nedan. Skriver ut vad varje fil säger och kör QA:s koll av röstfilerna (börjar/slutar mitt i ett ord).
 """
 import re, subprocess, sys, tempfile, os, difflib
 
 MODELL = os.path.expanduser('~/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin')
+SPRAK = os.environ.get('SPRAK', 'sv')   # whispers språk
 bokst = lambda s: re.sub(r'[^a-zåäö]', '', s.lower())
 
 def whisper(wav, ord_for_ord):
-    ut = subprocess.run(['whisper-cli', '-m', MODELL, '-l', 'sv', '-f', wav] + (['-ml', '1', '-sow'] if ord_for_ord else ['-nt']),
+    ut = subprocess.run(['whisper-cli', '-m', MODELL, '-l', SPRAK, '-f', wav] + (['-ml', '1', '-sow'] if ord_for_ord else ['-nt']),
                         capture_output=True, text=True).stdout
     if not ord_for_ord: return ut.replace('\n', ' ').strip()
     t = lambda s: sum(float(x) * m for x, m in zip(s.split(':'), (3600, 60, 1)))
@@ -27,6 +28,14 @@ def main(tagning, lista, utmapp='assets/ljud/roster/tittut'):
     ord_ = whisper(wav, True)
     tyst = subprocess.run(['ffmpeg', '-i', wav, '-af', 'silencedetect=noise=-30dB:d=0.08', '-f', 'null', '-'], capture_output=True, text=True).stderr
     tyst = list(zip(map(float, re.findall(r'silence_start: ([\d.]+)', tyst)), map(float, re.findall(r'silence_end: ([\d.]+)', tyst))))
+    # snittet läggs i pausens tystaste 20 ms, inte i mitten: en −30 dB-paus kan rymma ett svagt ordslut ("time")
+    # eller en suck, som mitten skar av (Sanna 2026-12-04)
+    import numpy as np
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', wav, '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
+    def tystast(a, b, v=320):
+        i0, i1 = int(a * 16000), max(int(b * 16000), int(a * 16000) + v)
+        e = [(x[i:i + v] ** 2).mean() for i in range(i0, i1 - v + 1, v // 4)] or [0]
+        return round((i0 + int(np.argmin(e)) * (v // 4) + v / 2) / 16000, 3)
     slut = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', wav], capture_output=True, text=True).stdout)
     # gränsen efter varje replik: manusets bokstäver läggs mot det som hördes (difflib), så att ett utelämnat
     # "hihi" eller "shh" bara stör där det sitter
@@ -46,7 +55,7 @@ def main(tagning, lista, utmapp='assets/ljud/roster/tittut'):
         # sista ordet vinna, så att repliken slutade för tidigt och ordet hamnade i början av nästa fil (Sanna 2026-11-25)
         nara = [p for p in tyst if p[1] > a + 0.03 and p[0] < b + 0.05]
         p = max(nara, key=lambda p: p[1] - p[0]) if nara else (a, b)
-        snitt.append(round((p[0] + p[1]) / 2, 3))
+        snitt.append(tystast(*p))
     snitt.append(slut)
     # whisper tappar ibland ett ord ("Tack!" direkt efter "tack?"), så att två gränser hamnar på samma ställe:
     # lägg då gränsen i den längsta pausen mellan grannarna
@@ -55,14 +64,14 @@ def main(tagning, lista, utmapp='assets/ljud/roster/tittut'):
             lo, hi = snitt[i - 1] + 0.3, snitt[i + 1] - 0.3
             inne = [p for p in tyst if p[0] > lo and p[1] < hi]
             if inne:
-                p = max(inne, key=lambda p: p[1] - p[0]); snitt[i] = round((p[0] + p[1]) / 2, 3)
+                p = max(inne, key=lambda p: p[1] - p[0]); snitt[i] = tystast(*p)
     os.makedirs(utmapp, exist_ok=True)
     for (namn, text), a, b in zip(rader, snitt, snitt[1:]):
         fil = f'{utmapp}/{namn}.m4a'
         if os.path.exists(fil): print(f'{namn:18} FINNS REDAN, hoppar över'); continue
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(a), '-to', str(b), '-i', tagning, '-af',
-                        'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,'
-                        'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.1,areverse,afade=t=in:d=0.02',
+                        'silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.05,areverse,'
+                        'silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.1,areverse,afade=t=in:d=0.02',
                         '-c:a', 'aac', '-b:a', '128k', fil], check=True)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', fil, '-ar', '16000', '-ac', '1', wav], check=True)
         print(f'{namn:18} {b - a:4.1f} s  manus: {text:32} hörs: {whisper(wav, False)}')

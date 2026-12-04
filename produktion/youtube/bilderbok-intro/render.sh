@@ -4,8 +4,10 @@
 set -e -o pipefail
 cd "$(dirname "$0")"
 R=../../../avsnitt/023-bjornen-tvattar-handerna/scener/render.mjs
-if [ $# -gt 0 ]; then node $R . "$@"; exit; fi
-node $R . > /dev/null
+# ./render.sh en → intro-en.mp4 + intro-en-effekter.wav ("Animal Days!", ?en)
+X=""; [ "$1" = en ] && { X="-en"; shift; set -- --en "$@"; }
+if [ $# -gt 0 ] && [ "$1" != --en -o $# -gt 1 ]; then node $R . "$@"; exit; fi
+node $R . "$@" > /dev/null
 D=$(basename "$PWD")
-mv "$D.mp4" intro.mp4; mv "$D-effekter.wav" intro-effekter.wav
-ffprobe -v error -show_entries format=duration -of csv=p=0 intro.mp4
+mv "$D$X.mp4" intro$X.mp4; mv "$D$X-effekter.wav" intro$X-effekter.wav
+ffprobe -v error -show_entries format=duration -of csv=p=0 intro$X.mp4

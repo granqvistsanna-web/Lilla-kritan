@@ -162,39 +162,41 @@ Samma regler som ovan: `assets/ljud/effekter/<namn>/<namn>-1.m4a` och en rad i e
 
 Samma inställningar och ljudtaggar som de svenska raderna, men en varm engelsk berättarröst (samma i alla). Amerikansk engelska (sandbox, airplane, fire truck); för brittisk: *sandpit*, *aeroplane*, *fire engine … nee-naw*. Filerna heter som de svenska, i en `en/`-mapp: `assets/ljud/roster/en/intro-1.m4a` och `<short>/en/svar.m4a`. Motorn läser dem med `?en` i adressen (rendera med `render.mjs <short> --staende --en`, ger `<ord>-staende-en.mp4`); texterna står i varje Shorts `index.html` under `en:`. Samlingen: `bondgarden/samling/en/var-ar-kon.m4a` (`Where is the cow?`) och `en/dar-ar-kon.m4a` (`There's the cow!`).
 
-| # | intro | hmm | vad-kan-det-vara | hej-da |
+**Omskrivet 2026-12-04** (`produktion/youtube/kanal-en/engelska-manus.md`: anpassat, inte översatt). De inspelade filerna i `roster/en/` och `<short>/en/` har de gamla texterna; spelas in igen med Shanny (`qlnUbSLa6XkXV9pK52QP`, eleven_v4), och samtidigt byts `en:`-texterna i varje Shorts `index.html`. Ändrade rader har gamla texten inom parentes.
+
+| # | intro | hmm | vad-kan-det-vara (frågan) | hej-da |
 |---|---|---|---|---|
-| 1 | `[excited] Guess the drawing!` | `[thoughtful] Hmm…` | `What can it be?` | `[warm] Bye-bye!` |
-| 2 | `[excited] Hi! Let's guess the drawing!` | `[curious] Hmmm… what's this going to be?` | `Hmm… what can it be?` | `[warm] Bye-bye! See you soon.` |
-| 3 | `[excited] Guess the drawing! The crayon is drawing.` | `[surprised] Oh! Look…` | `What do you think it is?` | `[warm] Thank you for guessing! Bye-bye!` |
-| 4 | `[curious] Look, the crayon is drawing! Guess the drawing!` | `[thoughtful] Mmm… I wonder…` | `Do you know what it is?` | `[warm] Bye-bye! Soon the crayon will draw something new.` |
-| 5 | `[excited] Hello, hello! Guess the drawing!` | `[curious] Hmm, what is the crayon drawing now?` | `What could the crayon have drawn?` | `[warm] Bye-bye! We'll draw more another time.` |
+| 1 | `[happy] Guess the drawing!` | `[curious] Hmm…` | `[curious] What do you think it is?` (What can it be?) | `[warm] Bye-bye!` |
+| 2 | `[happy] Hi! Let's guess the drawing!` | `[curious] Hmm… what's it going to be?` | `[curious] Hmm… what is it?` (Hmm… what can it be?) | `[warm] Bye-bye! See you soon!` |
+| 3 | `[happy] Let's guess what the crayon draws!` (Guess the drawing! The crayon is drawing.) | `[surprised] Ooh! Look…` | `[curious] Can you guess?` (What do you think it is?) | `[warm] Thanks for guessing! Bye-bye!` |
+| 4 | `[curious] Look! The crayon's drawing something. Can you guess what?` | `[curious] Mmm… I wonder…` | `[curious] Do you know what it is?` | `[warm] Bye-bye! Next time, the crayon will draw something new!` |
+| 5 | `[happy] Hi there! Let's play Guess the Drawing!` (Hello, hello! Guess the drawing!) | `[curious] Hmm… what's the crayon drawing now?` | `[curious] What did the crayon draw?` (What could the crayon have drawn?) | `[warm] Bye-bye! Let's draw again soon!` |
 
 | Mapp | svar | namn | saga |
 |---|---|---|---|
-| `bondgarden/ko/` | `A cow!` | `It's a cow.` | `The cow says moo.` |
-| `bondgarden/gris/` | `A pig!` | `It's a pig.` | `The pig says oink.` |
-| `bondgarden/far/` | `A sheep!` | `It's a sheep.` | `The sheep says baa.` |
-| `bondgarden/hast/` | `A horse!` | `It's a horse.` | `The horse says neigh.` |
-| `bondgarden/hona/` | `A hen!` | `It's a hen.` | `The hen says cluck cluck.` |
-| `bondgarden/anka/` | `A duck!` | `It's a duck.` | `The duck says quack.` |
-| `bondgarden/katt/` | `A cat!` | `It's a cat.` | `The cat says meow.` |
-| `bondgarden/hund/` | `A dog!` | `It's a dog.` | `The dog says woof.` |
-| `bondgarden/traktor/` | `A tractor!` | `It's a tractor.` | `The tractor goes chug chug.` |
-| `fordon/bil/` | `A car!` | `It's a car.` | `The car goes beep beep.` |
-| `fordon/buss/` | `A bus!` | `It's a bus.` | `The bus drives.` |
-| `fordon/brandbil/` | `A fire truck!` | `It's a fire truck.` | `The fire truck goes wee-oo wee-oo.` |
-| `fordon/tag/` | `A train!` | `It's a train.` | `The train goes choo choo.` |
-| `fordon/bat/` | `A boat!` | `It's a boat.` | `The boat bobs.` |
-| `fordon/flygplan/` | `An airplane!` | `It's an airplane.` | `The airplane flies.` |
-| `fordon/cykel/` | `A bike!` | `It's a bike.` | `The bike goes ring ring.` |
-| `lekplatsen/boll/` | `A ball!` | `It's a ball.` | `The ball bounces.` |
-| `lekplatsen/gunga/` | `A swing!` | `It's a swing.` | `The swing swings.` |
-| `lekplatsen/gungbrada/` | `A seesaw!` | `It's a seesaw.` | `The seesaw goes up and down.` |
-| `lekplatsen/hink/` | `A bucket!` | `It's a bucket.` | `The bucket pours.` |
-| `lekplatsen/rutschkana/` | `A slide!` | `It's a slide.` | `Wheee, down the slide!` |
-| `lekplatsen/sandlada/` | `A sandbox!` | `It's a sandbox.` | `The sand flies up.` |
-| `lekplatsen/spade/` | `A shovel!` | `It's a shovel.` | `The shovel digs.` |
+| `bondgarden/ko/` | `A cow!` | `It's a cow!` | `The cow says moo.` |
+| `bondgarden/gris/` | `A pig!` | `It's a pig!` | `The pig says oink, oink.` |
+| `bondgarden/far/` | `A sheep!` | `It's a sheep!` | `The sheep says baa.` |
+| `bondgarden/hast/` | `A horse!` | `It's a horse!` | `The horse says neigh.` |
+| `bondgarden/hona/` | `A hen!` | `It's a hen!` | `The hen says cluck, cluck.` |
+| `bondgarden/anka/` | `A duck!` | `It's a duck!` | `The duck says quack, quack.` |
+| `bondgarden/katt/` | `A cat!` | `It's a cat!` | `The cat says meow.` |
+| `bondgarden/hund/` | `A dog!` | `It's a dog!` | `The dog says woof, woof.` |
+| `bondgarden/traktor/` | `A tractor!` | `It's a tractor!` | `The tractor goes chug, chug.` |
+| `fordon/bil/` | `A car!` | `It's a car!` | `The car goes beep, beep.` |
+| `fordon/buss/` | `A bus!` | `It's a bus!` | `The bus drives down the road.` (The bus drives.) |
+| `fordon/brandbil/` | `A fire truck!` | `It's a fire truck!` | `The fire truck goes wee-oo, wee-oo.` |
+| `fordon/tag/` | `A train!` | `It's a train!` | `The train goes choo-choo.` |
+| `fordon/bat/` | `A boat!` | `It's a boat!` | `The boat bobs on the water.` (The boat bobs.) |
+| `fordon/flygplan/` | `An airplane!` | `It's an airplane!` | `The airplane flies up high.` (The airplane flies.) |
+| `fordon/cykel/` | `A bike!` | `It's a bike!` | `The bike goes ring, ring.` |
+| `lekplatsen/boll/` | `A ball!` | `It's a ball!` | `Bounce, bounce goes the ball!` (The ball bounces.) |
+| `lekplatsen/gunga/` | `A swing!` | `It's a swing!` | `Wheee! Back and forth on the swing!` (The swing swings.) |
+| `lekplatsen/gungbrada/` | `A seesaw!` | `It's a seesaw!` | `The seesaw goes up and down.` |
+| `lekplatsen/hink/` | `A bucket!` | `It's a bucket!` | `Fill the bucket with sand!` (The bucket pours.) |
+| `lekplatsen/rutschkana/` | `A slide!` | `It's a slide!` | `Wheee, down the slide!` |
+| `lekplatsen/sandlada/` | `A sandbox!` | `It's a sandbox!` | `Let's play in the sand!` (The sand flies up.) |
+| `lekplatsen/spade/` | `A shovel!` | `It's a shovel!` | `Dig, dig, dig with the shovel!` (The shovel digs.) |
 
 ## Engelska repliker, varmare röst (2026-11-07)
 
@@ -208,7 +210,7 @@ Allt engelskt tal i Gissa görs om med en varmare röst. Ett manus i ett svep (E
 2. `[warmly] Hello there!`
 3. `[warmly] Hi there!`
 4. `[warmly] Hello, little friend!`
-5. `[warmly] Hi, hello!`
+5. `[warm] Hi, friends!` (Hi, hello! – dubbelt hej låter svenskt, 2026-12-04)
 
 ## Julkalendern (2026-11-11, piloterna lucka 1 och 2)
 
@@ -267,7 +269,7 @@ Sagoraderna varierar: smak, färg, en lekfull iakttagelse, en handling (som glas
 | `frukt-och-gronsaker/majs` | `[happy] En majskolv!` | `[playful] Majskolven hoppar.` | `hopp-mjuk` / hoppar ut (`ga`) |
 | `frukt-och-gronsaker/ananas` | `[happy] En ananas!` | `[warm] Ananasen är söt.` | `hopp-mjuk` / hoppar ut (`ga`) |
 
-Engelska (`en/svar.m4a`, `en/saga.m4a`): `A pear!` / `The pear is yummy.`, `A bell pepper!` / `The pepper is red.`, `A broccoli!` / `The broccoli looks like a tree.`, `A corn cob!` / `The corn cob hops.`, `A pineapple!` / `The pineapple is sweet.`
+Engelska (`en/svar.m4a`, `en/saga.m4a`, omskrivet 2026-12-04): `A pear!` / `Mmm, a yummy pear!`, `A bell pepper!` / `A bright red pepper!`, `Broccoli!` / `It looks like a little tree!`, `Corn on the cob!` / `Hop, hop goes the corn!`, `A pineapple!` / `Mmm, sweet pineapple!`
 
 ## Hallon, kiwi, morot och gurka (2026-12-02)
 

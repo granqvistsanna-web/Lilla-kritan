@@ -95,6 +95,11 @@ const boGolv = x => { const u = kl((x - BO_START[0]) / (BO_PALL[0] - BO_START[0]
 let L, G, BLINKA, TT = 0, ZOOM = 1, RAD = [], RR = {}, IDX = {}, ROSTER = [], BORTA = {}, DURATION = 0;
 const SVART = 0.6;
 const LN = n => ROSTER.find(r => +r[0].slice(0, 2) === n).at(-1);   // rader.json: [namn, längd]
+const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';   // ?en: engelska (rader-en.json, Shannys röst), 2026-12-04
+let ORD = {};
+// andra borstdraget (tid i scenen): på andra "borsta"/"brush", men tidigast när det första (0,85 s + 0,1) är klart.
+// ponytail: på engelska ligger "Brush, brush" 0,26 s isär, så andra draget släpar ca 0,7 s efter ordet; spela in med längre paus om det syns
+const drag2 = (start, n) => start + Math.max(ORD.borsta[n][1], ORD.borsta[n][0] + 0.95);
 const M = (id, n) => RR[id].malin.find(x => x[0] === n)[1];        // när repliken n börjar i raden
 const fran = (id, n) => IDX[id] >= IDX[n];
 const iFig = ([x, fot], [px, py], s = GS) => [x + (px - 512) * s, fot + (py - FOT) * s];
@@ -436,17 +441,17 @@ const S = {
     return RUM({ kam: K_HALV, oron: 1, mage: 1, moln: 1, f: F(tl > 2.5 ? 'jatteglad' : 'nyfiken', { titt: [14 * mot, 10 * mot - 6 * bump(1.2, 2.5, tl)] }), p: P({ rikt: 0.4 * mot, luta: 4 * mot }),
       bo: [bp, r, lag, sp], reaktDx: 110 }); },   // QA 26/11: borsten nuddade ramen i närbilden
   // borsta tre gånger, ett drag på varje "borsta" (whisper, 2026-11-25): öronen, magen, hela lammet. Ullen blir slät där borsten går
-  '26a': (tl, d) => { const m = M('26a', 49) + 1.87, s1 = del(m + 0.05, m + 0.9, tl), s2 = del(m + 1.16, m + 2.01, tl), oga = tl > m + 0.2 && tl < m + 2.16;   // m = första "Borsta"
+  '26a': (tl, d) => { const m = M('26a', 49) + ORD.borsta[49][0], m2 = drag2(M('26a', 49), 49) - m, s1 = del(m + 0.05, m + 0.9, tl), s2 = del(m + m2, m + m2 + 0.85, tl), oga = tl > m + 0.2 && tl < m + m2 + 1.0;   // m = första "Borsta"
     const [bp, r] = vag(tl, [BO_HALL(), -90], [[m - 0.45, 0.45, iFig(STA, [230 + 85 * Math.cos(Math.PI * 190 / 180), 300 + 85 * Math.sin(Math.PI * 190 / 180)]), 100, 60],
-      [m + 0.05, 0.85, bue(STA, [230, 300], 85, 85, 190, 300)], [m + 0.9, 0.26, iFig(STA, [795 + 85 * Math.cos(Math.PI * 240 / 180), 300 + 85 * Math.sin(Math.PI * 240 / 180)]), 150, 60],
-      [m + 1.16, 0.85, bue(STA, [795, 300], 85, 85, 240, 350)], [m + 2.16, 0.6, BO_HALL(), -90, 40]]);
-    return RUM({ kam: K_NARA(1.9), oron: 1, mage: 1, moln: 1, slat: { o: [s1, s2] }, f: F('glad', oga ? { lock: [0.75, 0.75] } : {}), p: P({ luta: -2 * bump(m, m + 0.9, tl) + 2 * bump(m + 1.16, m + 2.06, tl) }), bo: [bp, r, 'saker'] }); },
-  '26b': (tl, d) => { const m = M('26b', 50) + 2.09, s1 = del(m + 0.05, m + 0.9, tl), s2 = del(m + 1.22, m + 2.07, tl), c = m + 2.37;   // m = första "Borsta"
+      [m + 0.05, 0.85, bue(STA, [230, 300], 85, 85, 190, 300)], [m + 0.9, m2 - 0.9, iFig(STA, [795 + 85 * Math.cos(Math.PI * 240 / 180), 300 + 85 * Math.sin(Math.PI * 240 / 180)]), 150, 60],
+      [m + m2, 0.85, bue(STA, [795, 300], 85, 85, 240, 350)], [m + m2 + 1.0, 0.6, BO_HALL(), -90, 40]]);
+    return RUM({ kam: K_NARA(1.9), oron: 1, mage: 1, moln: 1, slat: { o: [s1, s2] }, f: F('glad', oga ? { lock: [0.75, 0.75] } : {}), p: P({ luta: -2 * bump(m, m + 0.9, tl) + 2 * bump(m + m2, m + m2 + 0.9, tl) }), bo: [bp, r, 'saker'] }); },
+  '26b': (tl, d) => { const m = M('26b', 50) + ORD.borsta[50][0], m2 = drag2(M('26b', 50), 50) - m, s1 = del(m + 0.05, m + 0.9, tl), s2 = del(m + m2, m + m2 + 0.85, tl), c = m + m2 + 1.15;   // m = första "Borsta"
     const [bp, r] = vag(tl, [BO_HALL(), -90], [[m - 0.45, 0.45, iFig(STA, [450, 640]), 195, 40], [m + 0.05, 0.85, linje(STA, [450, 640], [450, 800], 195)],
-      [m + 0.9, 0.32, iFig(STA, [595, 640]), 195, 40], [m + 1.22, 0.85, linje(STA, [595, 640], [595, 800], 195)], [m + 2.17, 0.6, BO_HALL(), -90, 40]]);
+      [m + 0.9, m2 - 0.9, iFig(STA, [595, 640]), 195, 40], [m + m2, 0.85, linje(STA, [595, 640], [595, 800], 195)], [m + m2 + 0.95, 0.6, BO_HALL(), -90, 40]]);
     return RUM({ kam: tl < c ? [2.3, STA[0] + 60, GOLV - 170] : [2.6, STA[0], LAMM_TOPP() + 130], oron: 1, mage: 1, moln: 1, slat: { o: [1, 1], m: [s1, s2] },
       f: F(tl < c ? 'glad' : 'kawaii', tl > c + 0.2 && tl < c + 1.2 ? { lock: [0.6, 0.6] } : {}), p: P({}), bo: [bp, r, 'saker'] }); },
-  '26c': (tl, d) => { const m = M('26c', 51), a1 = m + 3.01, a2 = m + 4.31, s1 = del(a1, a1 + 0.9, tl), s2 = del(a2, a2 + 0.9, tl), C = [511, 506], RX = 350, RY = 365;   // borsten går längs den smala ullkanten
+  '26c': (tl, d) => { const m = M('26c', 51), a1 = m + ORD.borsta[51][0], a2 = drag2(m, 51), s1 = del(a1, a1 + 0.9, tl), s2 = del(a2, a2 + 0.9, tl), C = [511, 506], RX = 350, RY = 365;   // borsten går längs den smala ullkanten
     const pa = (a) => iFig(STA, [C[0] + RX * Math.cos(a * Math.PI / 180), C[1] + RY * Math.sin(a * Math.PI / 180)]);
     const [bp, r] = vag(tl, [BO_HALL(), -90], [[a1 - 0.6, 0.6, pa(265), 175, 80], [a1, 0.9, bue(STA, C, RX, RY, 265, 95)], [a1 + 0.9, 0.26, pa(-85), -175, 120],
       [a2, 0.9, bue(STA, C, RX, RY, -85, 85)], [a2 + 1.0, 0.6, BO_HALL(), -90, 40]]);
@@ -610,7 +615,7 @@ const VOL = f => /^ba-gullig\/ba-gullig-8/.test(f) ? 0.6 : /^ba-gullig\/ba-gulli
 function ljud() {
   const ut = [];
   for (const r of RAD) {
-    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/lammet-badar/${ROSTER.find(x => +x[0].slice(0, 2) === n)[0]}.m4a`, vol: 2.5 });
+    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/lammet-badar${X}/${ROSTER.find(x => +x[0].slice(0, 2) === n)[0]}.m4a`, vol: 2.5 });
     for (const [f, o] of r.ljud || []) if (f && !/^krita-ritar\//.test(f)) ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: VOL(f), ...(/^handduk-gnugg/.test(f) ? { langd: 1.4, fade: 0.3 } : {}) });   // gnugget ca 1,4 s per torkning
   }
   const rit = (T, n) => ut.push({ t: T.rit[0], fil: E + `krita-ritar/krita-ritar-${n}.m4a`, vol: 1.2, langd: T.rit[1] - T.rit[0] + 0.3, loop: true, fade: 0.4 });
@@ -625,12 +630,12 @@ function ljud() {
 window.seek = t => { window.stilla = true; rita(t); };
 window.ready = (async () => {
   LF = Object.fromEntries(await Promise.all(Object.entries({ anka: ANKA_BILD, hd: HD, bat: BAT_BILD }).map(async ([n, u]) => [n, await linjeFargAv(u)])));
-  const { RADER, ROST, BORTA_T } = await (await fetch('/avsnitt/054-lammet-badar/scener/badet/rader.json')).json();
-  ROSTER = ROST; BORTA = BORTA_T; let acc = 0;
+  const { RADER, ROST, BORTA_T, ORD: O } = await (await fetch(`/avsnitt/054-lammet-badar/scener/badet/rader${X}.json`)).json();
+  ROSTER = ROST; BORTA = BORTA_T; ORD = O; let acc = 0;
   RAD = RADER.filter(r => r.id !== '00').map(r => { const s = acc; acc += r.d; return { ...r, s }; });
   RR = Object.fromEntries(RAD.map(r => [r.id, r])); IDX = Object.fromEntries(RAD.map((r, i) => [r.id, i]));
   DURATION = acc; window.DURATION = DURATION;   // rad 29 har redan 0,6 s svart på slutet
-  SKUTT = { 8: [1.55, 2.53, 3.29], 16: [0.30, 1.25, 1.92] };   // ordtiderna i replik 8 och 16 (whisper, som rader.mjs)
+  SKUTT = ORD.skutt;   // ordtiderna i replik 8 och 16 (whisper, rader.mjs ORD)
   const a = RR['01a'].s, b = RR['01b'].s, c = RR['01c'].s;
   T_RIT = { in: [a + 0.1, a + 0.5], rit: [a + 0.6, a + 3.4], vanta: [b + 0.1, b + 0.9], ut: [c, c + 0.8] };
   const h = RR['12a'].s, hb = RR['12b'].s, hc = RR['13'].s;

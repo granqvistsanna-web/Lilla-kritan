@@ -6,8 +6,10 @@
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
-const HAR = new URL('./', import.meta.url).pathname, ROSTER = new URL('../../../assets/ljud/roster/lammet-badar/', import.meta.url).pathname;
-const rader = readFileSync(HAR + '../rost.txt', 'utf8').trim().split('\n').map(l => l.match(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/).slice(1));
+// EN=1: engelska versionen (en/rost.txt, Shannys filer i roster/lammet-badar-en/, engelska ordtider), 2026-12-04
+export const EN = process.env.EN === '1';
+const HAR = new URL('./', import.meta.url).pathname, ROSTER = new URL(`../../../assets/ljud/roster/lammet-badar${EN ? '-en' : ''}/`, import.meta.url).pathname;
+const rader = readFileSync(HAR + (EN ? '../en/rost.txt' : '../rost.txt'), 'utf8').trim().split('\n').map(l => l.match(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/).slice(1));
 const langd = namn => +(+execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', ROSTER + namn + '.m4a'])).toFixed(2);
 export const ROST = rader.map(([namn, text]) => [namn, text, langd(namn)]);   // [namn, text, längd]
 const NR = Object.fromEntries(ROST.map((r, i) => [+r[0].slice(0, 2), i]));
@@ -17,10 +19,17 @@ export const L = n => R(n)[2];
 // Lammets röst (ba-gullig, 024): 1 hej, 2 förtjust, 3 fniss, 4 mysig suck, 5 nyfiken, 6 trumpen, 7 frågande/pratar, 8 hej då.
 // b = andra tagningen. Det långa fnisset är ba-fniss. Ankan: badanka-pip 1 frågande, 2 mjukt sjunkande.
 const B = (n, b = '') => `ba-gullig/ba-gullig-${n}${b}`, FNISS = n => `ba-fniss/ba-fniss-${n}`, PIP = n => `badanka-pip/badanka-pip-${n}`;
-// Ordtider inne i replikerna (whisper ord för ord, 2026-11-25): där "torrt!" börjar, och skutten i 8 och 16.
-export const BORTA_T = { 27: 5.96, 28: 6.15, 29: 5.58 };   // omgång 3 (tydligare repliker, 25/11)
+// Ordtider inne i replikerna (whisper ord för ord): torrt = "torrt!"/"dry", skutt = skutten i 8 och 16, gnugg = första
+// "blött"/"Rub" (handduken gnuggar), borsta = de två "borsta"/"Brush" i 49–51 (borstdragen i scenen, rad 26a–c).
+// Svenska 2026-11-25 (omgång 3), engelska 2026-12-04.
+export const ORD = EN
+  ? { torrt: { 27: 4.23, 28: 3.92, 29: 4.66 }, skutt: { 8: [2.04, 2.89, 3.95], 16: [0.30, 1.09, 2.00] }, gnugg: { 27: 2.30, 28: 1.56, 29: 3.05 },
+      borsta: { 49: [1.90, 2.47], 50: [1.52, 2.17], 51: [2.70, 3.28] } }   // Shanny, en fil per replik (eleven-repliker.py)
+  : { torrt: { 27: 5.96, 28: 6.15, 29: 5.58 }, skutt: { 8: [1.55, 2.53, 3.29], 16: [0.30, 1.25, 1.92] }, gnugg: { 27: 2.8, 28: 2.7, 29: 2.3 },
+      borsta: { 49: [1.87, 3.03], 50: [2.09, 3.31], 51: [3.01, 4.31] } };
+export const BORTA_T = ORD.torrt;
 const TORRT = n => BORTA_T[n];
-const SKUTT = { 8: [1.55, 2.53, 3.29], 16: [0.30, 1.25, 1.92] };
+const SKUTT = ORD.skutt;
 const SVAR = 0.9;   // pausen där lammet svarar innan Malin reagerar
 
 export const RADER = [
@@ -99,15 +108,15 @@ export const RADER = [
 
   // --- Torka tre gånger ---
   { id: '16', d: 1.7 + L(26) + 0.3 + L(27) + 0.6, plats: 'Badrummet, helbild', malin: [[26, 1.7], [27, 1.7 + L(26) + 0.3]],
-    ljud: [['prassel-tyg/prassel-tyg-1', 0.6], ['handduk-gnugg/handduk-gnugg-4', 1.7 + L(26) + 0.3 + 2.8], ['puff/puff-1', 1.7 + L(26) + 0.3 + TORRT(27)], ['tindra/tindra-3', 1.7 + L(26) + 0.3 + TORRT(27) + 0.1]],
+    ljud: [['prassel-tyg/prassel-tyg-1', 0.6], ['handduk-gnugg/handduk-gnugg-4', 1.7 + L(26) + 0.3 + ORD.gnugg[27]], ['puff/puff-1', 1.7 + L(26) + 0.3 + TORRT(27)], ['tindra/tindra-3', 1.7 + L(26) + 0.3 + TORRT(27) + 0.1]],
     bild: 'Handduken glider ner från kroken och lägger sig tvärs över lammets hjässa och öron (ansiktet syns). Den torkar med en lugn gungning. På "torrt!" lyfts den: öronen är fluffiga', ljudtext: '`prassel-tyg` när den glider, `handduk-gnugg`, `puff` + `tindra` på "torrt!"', ansikte: 'blundar nöjt → glad' },
   { id: '17', d: 1.6, plats: 'Närbild öronen', ljud: [['tindra/tindra-3', 0.2], [B(2, 'b'), 0.6]],
     bild: 'Reaktion: lammet tittar upp på sina fluffiga öron, blinkar och ler', ljudtext: 'förtjust (2)', ansikte: 'jätteglad' },
   { id: '18', d: 0.8 + L(28) + 0.6, plats: 'Halvnära', malin: [[28, 0.8]],
-    ljud: [['prassel-tyg/prassel-tyg-1', 0.2], ['handduk-gnugg/handduk-gnugg-4', 0.8 + 2.7], ['puff/puff-2', 0.8 + TORRT(28)], ['tindra/tindra-4', 0.8 + TORRT(28) + 0.1]],
+    ljud: [['prassel-tyg/prassel-tyg-1', 0.2], ['handduk-gnugg/handduk-gnugg-4', 0.8 + ORD.gnugg[28]], ['puff/puff-2', 0.8 + TORRT(28)], ['tindra/tindra-4', 0.8 + TORRT(28) + 0.1]],
     bild: 'Handduken glider ner framför magen och torkar med en lugn gungning. På "torrt!" glider den undan: magen är fluffig', ljudtext: '`prassel-tyg`, `handduk-gnugg`, `puff` + `tindra`', ansikte: 'glad' },
   { id: '19', d: 1.0 + L(29) + 0.7, plats: 'Badrummet, helbild', malin: [[29, 1.0]],
-    ljud: [['prassel-tyg/prassel-tyg-1', 0.3], ['handduk-gnugg/handduk-gnugg-4', 1.0 + 2.3], ['tindra/tindra-3', 1.0 + TORRT(29)]],
+    ljud: [['prassel-tyg/prassel-tyg-1', 0.3], ['handduk-gnugg/handduk-gnugg-4', 1.0 + ORD.gnugg[29]], ['tindra/tindra-3', 1.0 + TORRT(29)]],
     bild: 'Handduken lägger sig framför hela lammet, från huvudet till golvet. Öronen och sidorna tittar fram. Den torkar med en lugn gungning. På "torrt!" lyfts den och glider tillbaka till kroken', ljudtext: '`prassel-tyg`, `handduk-gnugg`, `tindra`', ansikte: '– (under handduken)' },
   { id: '20', d: 1.25 + L(30) + 1.3, plats: 'Halvnära', malin: [[30, 1.25]],
     ljud: [['puff/puff-1', 0.1], ['puff/puff-3', 0.45], ['puff/puff-2', 0.8], [FNISS(2), 1.45 + L(30)]],

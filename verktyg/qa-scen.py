@@ -205,7 +205,7 @@ utan_laten = lambda w: w[next((i for i, x in enumerate(w) if x not in LATEN), le
 def hor(f, sr=16000):
     wav = tempfile.mktemp(suffix='.wav')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-ac', '1', '-ar', str(sr), wav], check=True)
-    ut = subprocess.run(['whisper-cli', '-m', MODELL, '-l', 'sv', '-nt', '-t', '2', '-f', wav], capture_output=True, text=True).stdout
+    ut = subprocess.run(['whisper-cli', '-m', MODELL, '-l', os.environ.get('SPRAK', 'sv'), '-nt', '-t', '2', '-f', wav], capture_output=True, text=True).stdout
     os.remove(wav)
     return ord_(ut)
 

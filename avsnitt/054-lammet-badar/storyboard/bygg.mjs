@@ -8,7 +8,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { join, extname } from 'node:path';
 import { homedir, tmpdir } from 'node:os';
-import { RADER, ROST, R, BORTA_T } from './rader.mjs';
+import { RADER, ROST, R, BORTA_T, ORD, EN } from './rader.mjs';
 const { chromium } = await import(join(homedir(), '.claude/skills/launch-video/scripts/node_modules/playwright/index.mjs'));
 
 const HÄR = new URL('./', import.meta.url).pathname, ROT = new URL('../../../', import.meta.url).pathname;
@@ -25,7 +25,9 @@ p.on('pageerror', e => console.error('sidfel:', e.message));
 await mkdir(HÄR + 'frames', { recursive: true });
 // raderna som json åt kodscenen (rader.mjs läser filer med node och går inte att importera i webbläsaren)
 await mkdir(HÄR + '../scener/badet', { recursive: true });
-await writeFile(HÄR + '../scener/badet/rader.json', JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST: ROST.map(r => [r[0], r[2]]), BORTA_T }));
+// EN=1 node …/bygg.mjs: bara rader-en.json (engelska versionen), inga stillbilder eller tabeller
+await writeFile(HÄR + `../scener/badet/rader${EN ? '-en' : ''}.json`, JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST: ROST.map(r => [r[0], r[2]]), BORTA_T, ORD }));
+if (EN) { await b.close(); srv.close(); process.exit(0); }
 const bara = process.argv.find(a => a.startsWith('--rader='))?.slice(8).split(',');   // --rader=14,15: bara de stillbilderna
 // stillbilderna tas ur kodscenen själv (omgång 2, 2026-11-25): mitt i varje rad (60 %), så att storyboarden alltid visar filmen
 await p.goto(`http://localhost:${srv.address().port}/avsnitt/054-lammet-badar/scener/badet/index.html`);
