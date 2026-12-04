@@ -4,8 +4,7 @@ Skriven 4 dec 2026. Bygger på `oversattning.md` (arbetsgången per sångavsnitt
 
 ## Läget
 
-- **Tiny Crayon TV:** 3 uppladdade (005 Pink, 007 Brown, 014 Green), 10 visningar på 3 veckor.
-- **Klara men inte uppladdade:** 003 The Bus Comes to Visit, 004 Let's Go Swimming!, 006 The Orange Song (`film/avsnitt-NNN-en.mp4`).
+- **Tiny Crayon TV:** 6 uppladdade: 005 Pink, 007 Brown, 014 Green (nov), 003 The Bus Goes Visiting, 004 Let's Go Swimming!, 006 The Orange Song (4 dec). Status per video i `publicera-en.md`.
 - **Påbörjade:** 001 och 002 har `en/suno.md` (001 också `en/sang.m4a`).
 
 ## Vad som går bäst på lilla kritan (visningar 4 dec)
@@ -228,7 +227,7 @@ Mixen (motsvarar *Djuren hittar på!*, namnet följer det nya introt: *Little An
 ## Ordning för resten
 
 **Våg 0 – gratis, nu**
-- Ladda upp 003, 004 och 006 på Tiny Crayon TV (spellistor enligt `kanal.md`).
+- ~~Ladda upp 003, 004 och 006 på Tiny Crayon TV~~ gjort 4 dec.
 
 **Våg 1 – det som går bäst + första engelska mixen**
 - 031 Brush Your Teeth on the Farm, 030 Brush Your Teeth, 033 Brush Your Teeth with Dinosaurs → mix *Brush Your Teeth Songs*.
@@ -255,4 +254,4 @@ Mixen (motsvarar *Djuren hittar på!*, namnet följer det nya introt: *Little An
 1. ~~Suno-kostnaden.~~ **Beslutat 4/12: bilderböckerna först**, sångerna väntar.
 2. ~~Engelsk röst.~~ **Beslutat 4/12: Shanny** (`qlnUbSLa6XkXV9pK52QP`, Shanny - Kids American Storyteller), eleven_v4, stability 0,5, similarity 0,75. Proven med Clara och Gabby ligger i `rost-prov/`. Shanny tappade "Mmm" i provet: kolla ljud som "Mmm", "Ooh" och "Brrr" i varje tagning.
 4. ~~Serienamnet på engelska.~~ **Beslutat 4/12: *Animal Days!*** (förut *The Animals Get Busy!*, för lång) (bilderboksintrot och mixen motsvarande *Djuren hittar på!*).
-3. **Samma kanal eller Tiny Crayon TV?** Tiny Crayon TV har nästan inga visningar. Alternativet är engelska ljudspår på de svenska videorna (YouTubes flerspråkiga ljud), om det går att slå på för kanalen – inte kollat än.
+3. **Samma kanal eller Tiny Crayon TV?** (4/12: flerspråkigt ljud går inte, de engelska filmerna är omtajmade och bilden skiljer sig från den svenska; se `publicera-en.md`.) Tiny Crayon TV har nästan inga visningar. Alternativet är engelska ljudspår på de svenska videorna (YouTubes flerspråkiga ljud), om det går att slå på för kanalen – inte kollat än.
