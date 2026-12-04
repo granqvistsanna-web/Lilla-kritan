@@ -3707,7 +3707,7 @@
  },
  "059-en": {
   "name": "Räven plockar blåbär (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -3926,7 +3926,11 @@
    ]
   ],
   "manusAt": "2026-12-04 14:43",
-  "manusOk": 1796392942536
+  "manusOk": 1796392942536,
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/059-en-1204-1643.mp4",
+  "duration": 262.7,
+  "rendered": "2026-12-04 16:43 (förhandsvisning (--snabb): Shanny, 0,6 s paus + reaktionsslag, Little Animal Stories!-introt med räven)",
+  "file": "avsnitt/059-raven-plockar-blabar/film/avsnitt-059-en.mp4"
  },
  "053-en": {
   "name": "Leoparden städar (engelska)",
