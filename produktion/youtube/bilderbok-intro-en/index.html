@@ -1,12 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Little Animal Stories! intro</title>
-<!-- Engelska bilderboksintrot "Little Animal Stories!" i three.js (Sanna 2026-12-04: "polish colours light blue bg, make animal wave hello
-     and more alive", "add some motion to the crayon", "polish book and make it look more real", "consider three js effects",
-     "maybe some slight camera motion"). Samma upplägg och tider som 2D-versionen (aldre/index-2d.html): en riktig inbunden bok faller in
-     och lutar sig mot en ljusblå vägg på ett ljust träbord, titeln poppar fram på jingelns sju slag, djuret kommer upp i fönstret och
-     vinkar med sin egen rigg (verktyg/figur-vink.mjs), kritan bredvid nickar i takt, hoppar och vinkar tillbaka. Sedan slår omslaget upp
-     runt ryggen och kameran glider in i krämsidan, samma papper som avsnittet börjar på. Mjuka skuggor, gnistor i luften, kameran
-     andas lite hela tiden. Djuret: djur.json ({ "djur": "raven-rut", "farg": "turkos" | "rod" }), skrivs av ./render.sh. -->
+<!-- Engelska bilderboksintrot "Little Animal Stories!" i three.js (Sanna 2026-12-04). En riktig bilderbok faller in och lutar sig mot en
+     ljusblå vägg på ett ljust träbord: gult tryckt omslag med tunna ränder ton i ton, tygrygg i en mörkare ton av omslaget, titeln i turkos
+     med vit kant, och avsnittets djur framför en platt blå cirkel. Boken landar på jingelns första slag och titeln poppar fram på de sju
+     slagen. Djuret står på omslaget från första rutan (cirkeln är aldrig tom), gungar på slagen och vinkar med sin egen rigg
+     (verktyg/figur-vink.mjs) från utropstecknet. Bredvid ligger kanalens röda krita: den nickar i takt, hoppar och vinkar tillbaka, och när
+     omslaget slår upp runt ryggen lyfter den och flyger ut uppe till höger, där den strax kommer in och ritar i avsnittet. Kameran glider
+     in i krämsidan och sista rutan är samma papper som avsnittet börjar på (med avsnittens 'ram'). Mjuka skuggor, gnistor, kameran andas.
+     Djuret: djur.json ({ "djur": "raven-rut", "farg": "turkos" | "rod" }), skrivs av ./render.sh.
+     Färgprov: "omslag", "rygg", "cirkel", "titel" och "vagg" (hex) i djur.json byter bokens, titelns och väggens färger;
+     "rander": "lod" | "tunn" | "vag" | "sned" | "inga" väljer ränder ton i ton på omslaget (tunn är standard). -->
 <style>
   html, body { margin: 0; background: #FBF7EE; overflow: hidden; }
   canvas#bild { display: block; width: 100vw; height: 100vh; }
@@ -23,7 +26,10 @@
 <svg id="papper" viewBox="0 0 1920 1080" preserveAspectRatio="none"><filter id="korn" x="0" y="0" width="1" height="1">
   <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="2"/>
   <feColorMatrix type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.47  0 0 0 0 0.36  1.1 0 0 0 -0.47"/></filter>
-  <rect width="1920" height="1080" fill="#FBF7EE"/><rect width="1920" height="1080" filter="url(#korn)"/></svg>
+  <rect width="1920" height="1080" fill="#FBF7EE"/><rect width="1920" height="1080" filter="url(#korn)"/>
+  <!-- avsnittens 'ram' (varm ton + vinjett, t.ex. 054 badet/index.html), så att sista rutan är samma papper som avsnittets första -->
+  <radialGradient id="ram" cx="50%" cy="50%" r="75%"><stop offset="0.55" stop-color="#3a2410" stop-opacity="0"/><stop offset="1" stop-color="#3a2410" stop-opacity="0.14"/></radialGradient>
+  <rect x="-50" y="-50" width="2020" height="1180" fill="#FFB46A" opacity="0.07" style="mix-blend-mode:soft-light"/><rect width="1920" height="1080" fill="url(#ram)"/></svg>
 <script type="module">
 import * as THREE from 'three';
 import { duk, kritYta, tex, ton, slump } from '/produktion/three-rum/popupbok/bok-parm.js';
@@ -36,22 +42,24 @@ const bump = (u, d) => u > 0 && u < d ? Math.sin(Math.PI * u / d) : 0;   // 0 �
 const val = await fetch('djur.json').then(r => r.json()).catch(() => ({}));
 const DJUR = val.djur || 'raven-rut';
 const FARGER = { turkos: { f: '#2FB5A8', s: '#1f5a4a' }, rod: { f: '#df4a3c', s: '#6e1f18' } };   // turkos = standardintrots #2FB5A8
-const F = FARGER[val.farg] || FARGER.turkos;
+const F = val.titel ? { f: val.titel, s: ton(val.titel, -0.3) } : FARGER[val.farg] || FARGER.turkos;
 
 // --- tider (s): jingelns sju slag som det svenska introt, sedan omslaget och kameran --------------------------------------
 const SLAG = [0.05, 0.29, 0.43, 0.86, 1.14, 1.30, 1.57];
 const GRUPP = [['l', 'i', 't'], ['t', 'l', 'e'], ['a', 'n', 'i'], ['m', 'a', 'l'], ['s', 't', 'o'], ['r', 'i', 'e', 's'], ['!']];
 const NAR = GRUPP.flatMap((g, i) => g.map((_, j) => SLAG[i] + 0.06 * j));
 const STUDS = SLAG[6] + 0.08;
-const T = { bok: [0, 0.55], djur: [1.75, 2.3], vink: 2.0, oppna: [3.35, 4.1], zoom: [3.8, 4.7] };
-const DURATION = 4.8;
+// boken landar på första slaget (är redan i bild i första rutan); djuret står på omslaget från början, gungar på slagen och vinkar från utropstecknet
+const LANDAR = SLAG[0];
+const T = { vink: SLAG[6], oppna: [3.75, 4.5], zoom: [4.2, 5.1] };
+const DURATION = 5.2;
 
 // --- rendering ---------------------------------------------------------------------------------------------------------------
 const SNABB = location.search.includes('snabb'), W = SNABB ? 960 : 1920, H = SNABB ? 540 : 1080, PR = SNABB ? 1 : 1.5;
 const R = new THREE.WebGLRenderer({ canvas: document.getElementById('bild'), antialias: true, preserveDrawingBuffer: true });
 R.setPixelRatio(PR); R.setSize(W, H, false);
 R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
-const scen = new THREE.Scene(); scen.background = new THREE.Color('#C6E8F6');
+const scen = new THREE.Scene(); scen.background = new THREE.Color(val.vagg || '#C6E8F6');
 const cam = new THREE.PerspectiveCamera(28, W / H, 0.05, 40);
 const mat = (map, o = {}) => new THREE.MeshLambertMaterial({ map, ...o });
 const skugga = m => { m.castShadow = m.receiveShadow = true; return m; };
@@ -60,8 +68,8 @@ const kritDuk = (w, h, farg, streck, dl = 0.06) => { const c = duk(w, h); kritYt
 // --- rummet: ljusblå vägg med kritstruktur, ljust träbord ---------------------------------------------------------------------
 const VAGG_Z = -0.17;
 // väggen får lite eget ljus (emissive): klart ljusblå, inte grå under det varma ljuset
-{ const t = tex(kritDuk(1024, 1024, '#C2E8FB', 0.5, 0.03)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 2);
-  const vagg = new THREE.Mesh(new THREE.PlaneGeometry(16, 9), mat(t, { emissive: '#264A66' })); vagg.position.set(0, 4.5, VAGG_Z); vagg.receiveShadow = true; scen.add(vagg); }
+{ const t = tex(kritDuk(1024, 1024, val.vagg || '#C2E8FB', 0.5, 0.03)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 2);
+  const vagg = new THREE.Mesh(new THREE.PlaneGeometry(16, 9), mat(t, { emissive: val.vagg ? new THREE.Color(val.vagg).multiplyScalar(0.3) : '#264A66' })); vagg.position.set(0, 4.5, VAGG_Z); vagg.receiveShadow = true; scen.add(vagg); }
 { const c = duk(1024, 1024), x = c.getContext('2d'); kritYta(x, 1024, 1024, '#E8BE88', '#F2D0A2', '#D2A26C', 0.5);
   x.globalAlpha = 0.18; x.strokeStyle = '#B98552';   // ådring
   for (let i = 0; i < 22; i++) { const y0 = slump() * 1024; x.lineWidth = 2 + slump() * 4; x.beginPath(); x.moveTo(0, y0);
@@ -78,48 +86,49 @@ sol.shadow.mapSize.set(4096, 4096); sol.shadow.bias = -0.0004; sol.shadow.normal
 
 // --- boken: rundade pärmar i tyg med väv, en rundad rygg, bladbunt med sidlinjer, omslagets tryck ritat varje bildruta ------------
 const BW = 1.74, BH = 1.8, PT = 0.034, BUNT = 0.13, TJOCK = BUNT + 2 * PT;   // 1 enhet ≈ 10 cm
-const ROD = '#DD5A4B', RYGG = '#B8443A', KRAM = '#FBF5E8', PAPPER = '#FBF7EE';
-function rundRekt(w, h, r) { const s = new THREE.Shape(); s.moveTo(-w / 2 + r, -h / 2); s.lineTo(w / 2 - r, -h / 2); s.absarc(w / 2 - r, -h / 2 + r, r, -Math.PI / 2, 0);
-  s.lineTo(w / 2, h / 2 - r); s.absarc(w / 2 - r, h / 2 - r, r, 0, Math.PI / 2); s.lineTo(-w / 2 + r, h / 2); s.absarc(-w / 2 + r, h / 2 - r, r, Math.PI / 2, Math.PI);
-  s.lineTo(-w / 2, -h / 2 + r); s.absarc(-w / 2 + r, -h / 2 + r, r, Math.PI, Math.PI * 1.5); return s; }
+const OMSLAG = val.omslag || '#F7D774', RYGG = val.rygg || ton(OMSLAG, -0.14, 0.05), CIRKEL = val.cirkel || '#7CC6EA', PAPPER = '#FBF7EE';   // OMSLAG: det tryckta papperet på pärmarna
+function rundRekt(w, h, r, rak = false) {   // rak: raka hörn mot ryggen (vänster), så att ryggen möter pärmarna utan hack
+  const s = new THREE.Shape(); s.moveTo(rak ? -w / 2 : -w / 2 + r, -h / 2); s.lineTo(w / 2 - r, -h / 2); s.absarc(w / 2 - r, -h / 2 + r, r, -Math.PI / 2, 0);
+  s.lineTo(w / 2, h / 2 - r); s.absarc(w / 2 - r, h / 2 - r, r, 0, Math.PI / 2);
+  if (rak) s.lineTo(-w / 2, h / 2);
+  else { s.lineTo(-w / 2 + r, h / 2); s.absarc(-w / 2 + r, h / 2 - r, r, Math.PI / 2, Math.PI); s.lineTo(-w / 2, -h / 2 + r); s.absarc(-w / 2 + r, -h / 2 + r, r, Math.PI, Math.PI * 1.5); }
+  return s; }
 const uvRuta = (g, w, h) => { const p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / w + 0.5, p.getY(i) / h + 0.5); return g; };
 function vav(x, w, h, a) { x.fillStyle = `rgba(40,20,5,${a})`; for (let y = 0; y < h; y += 4) x.fillRect(0, y, w, 1); x.fillStyle = `rgba(255,250,240,${a})`; for (let u = 0; u < w; u += 4) x.fillRect(u, 0, 1, h); }
-const tyg = (farg, w = 512, h = 512) => { const c = kritDuk(w, h, farg, 0.4, 0.05); vav(c.getContext('2d'), w, h, 0.06); return c; };
-const TYG = mat(tex(tyg(ROD))), TYG_R = mat(tex(tyg(RYGG)));
-// en pärm: rundad skiva i tyg (kanter och baksida), med en tunn tryckt yta framtill
+const tyg = (farg, w = 512, h = 512) => { const c = kritDuk(w, h, farg, 0.4, 0.05); vav(c.getContext('2d'), w, h, 0.09); return c; };
+const PARM_M = mat(tex(kritDuk(512, 512, OMSLAG, 0.3, 0.04))), TYG_R = mat(tex(tyg(RYGG)));
+// (insidan vänds kring x, inte y, så att de raka hörnen stannar mot ryggen)
+// en pärm: rundad pappskiva klädd i omslagets papper (kanter och baksida), med en tunn tryckt yta framtill
 function parm(fram, bak) {
-  const g = new THREE.Group(), geo = new THREE.ExtrudeGeometry(rundRekt(BW - 0.02, BH - 0.02, 0.05), { depth: PT - 0.012, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.01, bevelSegments: 3, curveSegments: 10 });
-  geo.translate(0, 0, -(PT - 0.012) / 2); g.add(skugga(new THREE.Mesh(geo, TYG)));
-  const yta = (m, z, vand) => { const s = uvRuta(new THREE.ShapeGeometry(rundRekt(BW, BH, 0.056), 10), BW, BH), y = skugga(new THREE.Mesh(s, m));
-    y.position.z = z; if (vand) { y.rotation.y = Math.PI; } g.add(y); return y; };
+  const g = new THREE.Group(), geo = new THREE.ExtrudeGeometry(rundRekt(BW - 0.02, BH - 0.02, 0.05, true), { depth: PT - 0.012, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.01, bevelSegments: 3, curveSegments: 10 });
+  geo.translate(0, 0, -(PT - 0.012) / 2); g.add(skugga(new THREE.Mesh(geo, PARM_M)));
+  const yta = (m, z, vand) => { const s = uvRuta(new THREE.ShapeGeometry(rundRekt(BW, BH, 0.056, true), 10), BW, BH), y = skugga(new THREE.Mesh(s, m));
+    y.position.z = z; if (vand) y.rotation.x = Math.PI; g.add(y); return y; };
   if (fram) yta(fram, PT / 2 + 0.0005); if (bak) yta(bak, -PT / 2 - 0.0005, true);
   return g;
 }
-// omslagets tryck (CW × CH px): tygets röda kant och rygg, krämvit etikett, titeln och fönstret med djuret ritas på det varje bildruta
+// omslagets tryck (CW × CH px): tryckt papper ända ut i kanterna och en tygrygg; titeln och cirkeln med djuret ritas på det varje bildruta
 const CW = 1400, CH = Math.round(CW * BH / BW), S = CW / 840;
-const BAS = (() => { const c = kritDuk(CW, CH, ROD, 0.35, 0.05), x = c.getContext('2d'); vav(x, CW, CH, 0.05);
-  const glans = x.createRadialGradient(CW * 0.4, CH * 0.32, 0, CW * 0.5, CH * 0.5, CW * 0.75);   // mjukt ljus uppe till vänster, mörkare ut mot kanterna
-  glans.addColorStop(0, 'rgba(255,240,225,0.16)'); glans.addColorStop(0.55, 'rgba(255,240,225,0)'); glans.addColorStop(1, 'rgba(60,15,5,0.16)'); x.fillStyle = glans; x.fillRect(0, 0, CW, CH);
-  const rygg = tyg(RYGG, Math.round(78 * S), CH); x.drawImage(rygg, 0, 0);   // tygryggen som viks över på framsidan
-  x.fillStyle = 'rgba(40,10,0,0.28)'; x.fillRect(78 * S, 0, 5, CH); x.fillStyle = 'rgba(255,240,230,0.16)'; x.fillRect(78 * S + 5, 0, 3, CH);
-  x.fillStyle = 'rgba(40,10,0,0.18)'; x.fillRect(92 * S, 0, 7, CH); x.fillStyle = 'rgba(255,240,230,0.18)'; x.fillRect(92 * S + 7, 0, 5, CH);   // fogen där pärmen viks
-  // etiketten: krämpapper intryckt i tyget, med en tunn skugga och ljuskant
-  const [ex, ey, ew, eh] = [118 * S, 30 * S, 692 * S, CH - 60 * S];
-  x.save(); x.filter = 'blur(6px)'; x.fillStyle = 'rgba(70,15,5,0.35)'; x.beginPath(); x.roundRect(ex, ey + 5, ew, eh, 22); x.fill(); x.restore();
-  const et = kritDuk(Math.round(ew), Math.round(eh), KRAM, 0.25, 0.03), ek = et.getContext('2d');
-  const inre = ek.createRadialGradient(ew * 0.5, eh * 0.45, eh * 0.3, ew * 0.5, eh * 0.5, eh * 0.75); inre.addColorStop(0, 'rgba(160,110,60,0)'); inre.addColorStop(1, 'rgba(160,110,60,0.10)');
-  ek.fillStyle = inre; ek.fillRect(0, 0, ew, eh);
-  x.save(); x.beginPath(); x.roundRect(ex, ey, ew, eh, 22); x.clip(); x.drawImage(et, ex, ey); x.restore();
-  x.strokeStyle = 'rgba(120,70,30,0.22)'; x.lineWidth = 3; x.beginPath(); x.roundRect(ex + 1.5, ey + 1.5, ew - 3, eh - 3, 21); x.stroke();
+const RANDER = { lod: [62, 124, 0], tunn: [22, 62, 0], vag: [62, 124, 90], sned: [58, 116, 45] }[val.rander || 'tunn'];   // [bredd, period, vinkel] i omslagets enheter; "rander": "inga" ger slätt omslag
+const BAS = (() => { const c = kritDuk(CW, CH, OMSLAG, 0.3, 0.04), x = c.getContext('2d');
+  if (RANDER) { const [b, p, v] = RANDER, ljus = kritDuk(CW, CH, ton(OMSLAG, 0.05), 0.3, 0.04), L = CW + CH;   // ränder ton i ton: samma färg, lite ljusare
+    x.save(); x.translate(CW / 2, CH / 2); x.rotate(v * Math.PI / 180); x.beginPath(); for (let u = -L; u < L; u += p * S) x.rect(u, -L, b * S, 2 * L);
+    x.restore(); x.save(); x.clip(); x.drawImage(ljus, 0, 0); x.restore(); }
+  const glans = x.createRadialGradient(CW * 0.4, CH * 0.32, 0, CW * 0.5, CH * 0.5, CW * 0.75);   // mjukt ljus uppe till vänster, lite mörkare ut mot kanterna
+  glans.addColorStop(0, 'rgba(255,250,235,0.16)'); glans.addColorStop(0.55, 'rgba(255,250,235,0)'); glans.addColorStop(1, 'rgba(90,50,10,0.10)'); x.fillStyle = glans; x.fillRect(0, 0, CW, CH);
+  // tygryggen som viks över på framsidan: buktar lite (ljusare en bit in, mörkare mot kanterna), med en liten skugga där tygkanten ligger på papperet
+  const RB = 68 * S; x.drawImage(tyg(RYGG, Math.round(RB), CH), 0, 0);
+  const bukt = x.createLinearGradient(0, 0, RB, 0); bukt.addColorStop(0, 'rgba(50,10,0,0.14)'); bukt.addColorStop(0.35, 'rgba(255,235,220,0.14)'); bukt.addColorStop(1, 'rgba(50,10,0,0.14)');
+  x.fillStyle = bukt; x.fillRect(0, 0, RB, CH);
+  const kant = x.createLinearGradient(RB, 0, RB + 9 * S, 0); kant.addColorStop(0, 'rgba(70,30,0,0.32)'); kant.addColorStop(1, 'rgba(70,30,0,0)'); x.fillStyle = kant; x.fillRect(RB, 0, 9 * S, CH);
+  // fogen där pärmen viks: en mjuk ränna i papperet
+  const fog = x.createLinearGradient(RB + 12 * S, 0, RB + 30 * S, 0); fog.addColorStop(0, 'rgba(70,30,0,0)'); fog.addColorStop(0.45, 'rgba(70,30,0,0.20)'); fog.addColorStop(0.6, 'rgba(255,250,235,0.30)'); fog.addColorStop(1, 'rgba(255,250,235,0)');
+  x.fillStyle = fog; x.fillRect(RB + 12 * S, 0, 18 * S, CH);
   return c; })();
-// fönstret: ljus himmel som blir varmare nedåt, ett litet moln, mjuk innerskugga upptill (fönstret är en öppning i etiketten)
-const FON = { x: 195 * S, y: 354 * S + (CH - 840 * S) * 0.6, w: 520 * S, h: 400 * S };
-const HIMMEL = (() => { const c = duk(Math.round(FON.w), Math.round(FON.h)), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, FON.h);
-  g.addColorStop(0, '#8FCDE8'); g.addColorStop(0.7, '#CDEBF5'); g.addColorStop(1, '#F3F0DA'); x.fillStyle = g; x.fillRect(0, 0, FON.w, FON.h);
-  x.fillStyle = 'rgba(255,255,255,0.85)'; for (const [cx, cy, r] of [[0.2, 0.2, 0.07], [0.27, 0.17, 0.09], [0.34, 0.21, 0.065], [0.82, 0.3, 0.05], [0.87, 0.27, 0.065]])
-    { x.beginPath(); x.arc(cx * FON.w, cy * FON.h, r * FON.w, 0, Math.PI * 2); x.fill(); }
-  const d = x.getImageData(0, 0, c.width, c.height), p = d.data; for (let i = 0; i < p.length; i += 4) { const n = (slump() - 0.5) * 14; p[i] += n; p[i + 1] += n; p[i + 2] += n; } x.putImageData(d, 0, 0);
-  return c; })();
+// cirkeln bakom djuret: platt blå (det vita lammet och den svarta katten syns båda), tryckt på omslaget
+const FON = { x: 255 * S, y: 390 * S, w: 430 * S, h: 430 * S };
+const fonster = x => { x.beginPath(); x.arc(FON.x + FON.w / 2, FON.y + FON.h / 2, FON.w / 2, 0, Math.PI * 2); };
+const HIMMEL = kritDuk(Math.round(FON.w), Math.round(FON.h), CIRKEL, 0.3, 0.03);
 
 // titeln: kanalbannerns bokstäver, en färg, jämnt kritkorn, vit kant; varje bokstav förritad i en egen duk
 const GLYF = {
@@ -138,20 +147,21 @@ const GLYF = {
 const KORN = (() => { const c = duk(256, 256), x = c.getContext('2d'), d = x.createImageData(256, 256);   // jämnt ljust korn
   for (let i = 0; i < d.data.length; i += 4) { const v = slump(); d.data[i] = d.data[i + 1] = d.data[i + 2] = 255; d.data[i + 3] = v < 0.5 ? 0 : (v - 0.5) * 60; }
   x.putImageData(d, 0, 0); return c; })();
+const VIT_TITEL = new THREE.Color(F.f).getHSL({}).l > 0.9;   // vit titel: ingen bred vit kant, annars växer bokstäverna igen
 function glyfDuk(ch, sk) {
   const g = GLYF[ch], w = Math.ceil((g.b + 60) * sk), h = Math.ceil(270 * sk), ox = 30, oy = 220, p = new Path2D(g.d);
   const lager = (farg, bredd, alfa, dy = 0) => { const c = duk(w, h), x = c.getContext('2d'); x.scale(sk, sk); x.translate(ox, oy + dy);
     x.strokeStyle = x.fillStyle = farg; x.lineWidth = bredd; x.lineCap = x.lineJoin = 'round'; x.stroke(p);
     if (g.prick) { x.beginPath(); x.arc(g.prick[0], g.prick[1], bredd / 2, 0, Math.PI * 2); x.fill(); } return [c, alfa]; };
-  const ut = duk(w, h), x = ut.getContext('2d'), [skug] = lager(F.s, 54, 0.3, 8), [vit] = lager('#fff', 54), [f] = lager(F.f, 34);
+  const KANT = VIT_TITEL ? 38 : 54, ut = duk(w, h), x = ut.getContext('2d'), [skug] = lager(F.s, KANT, 0.3, 9), [vit] = lager('#fff', KANT), [f] = lager(F.f, 34);
   const fx = f.getContext('2d'); fx.globalCompositeOperation = 'source-atop'; fx.fillStyle = fx.createPattern(KORN, 'repeat'); fx.fillRect(0, 0, w, h);
-  x.globalAlpha = 0.3; x.drawImage(skug, 0, 0); x.globalAlpha = 1; x.drawImage(vit, 0, 0); x.drawImage(f, 0, 0);
+  x.globalAlpha = 0.42; x.drawImage(skug, 0, 0); x.globalAlpha = 1; x.drawImage(vit, 0, 0); x.drawImage(f, 0, 0);
   return { c: ut, ox: ox * sk, oy: oy * sk, b: g.b * sk };
 }
 const VRID = [3, -4, 2.5, -3, 4, -2.5, 3.5, -4, 2, -3.5, 3], LYFT = [0, -6, 3, -3, 5, -2];
-const TX = 455 * S, TY0 = 30 * S + (CH - 840 * S) * 0.3;
+const TX = 470 * S, TY0 = 30 * S + (CH - 840 * S) * 0.3;
 let nr = 0;
-const BOKST = [['little animal', 170, 0.36], ['stories!', 290, 0.47]].flatMap(([text, bas, s]) => {
+const BOKST = [['little animal', 120, 0.44], ['stories!', 274, 0.62]].flatMap(([text, bas, s]) => {
   const sk = s * S; let x = 0; const pos = [];
   for (const ch of text) { if (ch === ' ') { x += 90; continue; } pos.push({ ch, x }); x += GLYF[ch].b + 32; }
   const x0 = TX - (x - 32) / 2 * sk;
@@ -161,21 +171,21 @@ const BOKST = [['little animal', 170, 0.36], ['stories!', 290, 0.47]].flatMap(([
 // djuret som vinkar: 12 rutor där armen kommer upp, sedan en slinga på 16 rutor (verktyg/figur-vink.mjs)
 const VD = `../bilderbok-intro/djur/vink/${DJUR}/`, VR = await fetch(VD + 'ruta.json').then(r => r.json());
 const VINK = await Promise.all(Array.from({ length: VR.rutor }, (_, i) => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.src = VD + String(i).padStart(2, '0') + '.png'; })));
-const FORM = VR.w / VR.h, DH = Math.min(372, 362 / Math.sqrt(FORM)) * S, DW = DH * FORM;
+const FORM = VR.w / VR.h, DH = Math.min(520, 505 / Math.sqrt(FORM)) * S, DW = DH * FORM, SKUREN = 0.10;   // nedersta 10 % (fötterna) är under cirkelns kant
 
 const TRYCK = duk(CW, CH), TX2 = TRYCK.getContext('2d'), TRYCK_T = tex(TRYCK);
 function trycket(t) {
   const x = TX2; x.drawImage(BAS, 0, 0);
-  // fönstret med djuret: kommer upp och sätter sig, vinkar
-  x.save(); x.beginPath(); x.roundRect(FON.x, FON.y, FON.w, FON.h, FON.h / 2); x.clip(); x.drawImage(HIMMEL, FON.x, FON.y);
-  const d = utE(del(T.djur[0], T.djur[1], t)), upp = ((1 - d) * 420 - 14 * Math.sin(Math.PI * clamp(d * 1.2))) * S;
-  if (d > 0) { const tl = t - T.vink, f = Math.floor(Math.max(0, tl) * 30), i = f < VR.in ? f : VR.in + (f - VR.in) % VR.slinga;
-    x.drawImage(VINK[i], FON.x + FON.w / 2 - DW / 2, FON.y + FON.h - DH + 4 * S + upp, DW, DH); }
-  const skug = x.createLinearGradient(0, FON.y, 0, FON.y + 40 * S); skug.addColorStop(0, 'rgba(40,60,70,0.28)'); skug.addColorStop(1, 'rgba(40,60,70,0)');
-  x.fillStyle = skug; x.fillRect(FON.x, FON.y, FON.w, 40 * S); x.restore();
-  x.strokeStyle = 'rgba(120,70,30,0.25)'; x.lineWidth = 4; x.beginPath(); x.roundRect(FON.x, FON.y, FON.w, FON.h, FON.h / 2); x.stroke();
+  x.save(); fonster(x); x.clip(); x.drawImage(HIMMEL, FON.x, FON.y); x.restore();
+  // djuret står framför cirkeln från första rutan (cirkeln är aldrig tom) och lever: det sjunker ihop lite när boken landar och på varje slag
+  // (tyngden på slaget) medan bokstäverna poppar, och vinkar från utropstecknet. Cirkelns nederkant klipper fötterna, annars ligger djuret
+  // som ett klistermärke framför cirkeln, så att armar och öron får sticka ut över kanten
+  { const f = Math.floor(Math.max(0, t - T.vink) * 30), i = f < VR.in ? f : VR.in + (f - VR.in) % VR.slinga;
+    const gung = 0.05 * bump(t - LANDAR, 0.3) + SLAG.slice(1).reduce((g, a) => g + 0.03 * bump(t - a, 0.22), 0);
+    x.save(); fonster(x); x.rect(0, 0, CW, FON.y + FON.h * 0.93); x.clip();
+    x.translate(FON.x + FON.w / 2, FON.y + FON.h); x.scale(1 + gung * 0.6, 1 - gung); x.drawImage(VINK[i], -DW / 2, -DH * (1 - SKUREN), DW, DH); x.restore(); }
   // titeln: bokstäverna poppar 0 → 1,18 → 1 på 0,3 s, och hela titeln studsar på utropstecknet
-  const studs = 1 + 0.06 * Math.sin(Math.PI * del(STUDS, STUDS + 0.26, t)), cy = TY0 + 230 * S;
+  const studs = 1 + 0.06 * Math.sin(Math.PI * del(STUDS, STUDS + 0.26, t)), cy = TY0 + 200 * S;
   for (const L of BOKST) {
     const q = del(L.t - 0.06, L.t + 0.24, t); if (q <= 0) continue;
     const k = clamp(q * 3), s2 = (q < 0.6 ? 1.18 * utE(q / 0.6) : lerp(1.18, 1, mjuk((q - 0.6) / 0.4))) * studs;
@@ -185,7 +195,7 @@ function trycket(t) {
   }
   TRYCK_T.needsUpdate = true;
 }
-const INSIDAN = (() => { const c = kritDuk(1024, Math.round(1024 * BH / BW), ROD, 0.4), x = c.getContext('2d'), m = 24;   // försättsbladet, tyget viks in runt om
+const INSIDAN = (() => { const c = kritDuk(1024, Math.round(1024 * BH / BW), OMSLAG, 0.4), x = c.getContext('2d'), m = 24;   // försättsbladet, omslagets papper viks in runt om
   x.drawImage(kritDuk(1024 - 2 * m, c.height - 2 * m, '#F1E8D6', 0.3, 0.03), m, m);
   x.strokeStyle = 'rgba(80,50,20,0.14)'; x.lineWidth = 3; x.strokeRect(m + 1.5, m + 1.5, 1024 - 2 * m - 3, c.height - 2 * m - 3); return tex(c); })();
 // bladbuntens kanter: tunna sidlinjer längs sidorna
@@ -202,7 +212,7 @@ const sidX = mat(sidlinjer(true)), sidY = mat(sidlinjer(false));
 const BW_B = BW - 0.07, BH_B = BH - 0.06;
 const bunt = skugga(new THREE.Mesh(new THREE.BoxGeometry(BW_B, BH_B, BUNT, 1, 1, 1), [sidX, sidX, sidY, sidY, SIDA, SIDA]));
 bunt.position.set(-BW / 2 + 0.02 + BW_B / 2, BH / 2, 0); INNE.add(bunt);
-{ const rg = new THREE.CylinderGeometry(TJOCK / 2, TJOCK / 2, BH - 0.012, 24, 1, false, Math.PI, Math.PI);   // den rundade ryggen
+{ const rg = new THREE.CylinderGeometry(TJOCK / 2, TJOCK / 2, BH - 0.002, 24, 1, false, Math.PI, Math.PI);   // den rundade ryggen
   const rygg = skugga(new THREE.Mesh(rg, TYG_R)); rygg.position.set(-BW / 2 + 0.006, BH / 2, 0); rygg.scale.x = 0.55; INNE.add(rygg); }
 // framärmen, med gångjärn i ryggens framkant
 const GANG = new THREE.Group(); GANG.position.set(-BW / 2, BH / 2, TJOCK / 2 - PT / 2); INNE.add(GANG);
@@ -218,24 +228,29 @@ const GNISTA = [[-0.62, 1.62, 0, 0.11], [0.78, 1.58, 0.08, 0.13], [0.86, 0.95, 0
 
 // --- kritan: en riktig krita i titelns färg med pappersomslag, ligger bredvid boken -----------------------------------------
 const KR = 0.052, KL = 0.6;
-const KRITA = new THREE.Group(); KRITA.position.set(1.65, 0, 0.72); KRITA.rotation.y = 2.75; scen.add(KRITA);   // svansen på bordet, spetsen mot boken
+const K0 = new THREE.Vector3(1.65, 0, 0.72), K1 = new THREE.Vector3(2.7, 3.4, 0.9);   // på bordet → ut uppe till höger, där kritan kommer in i avsnittet
+const KRITA = new THREE.Group(); KRITA.position.copy(K0); KRITA.rotation.y = 2.75; scen.add(KRITA);   // svansen på bordet, spetsen mot boken
 const NICK = new THREE.Group(); NICK.position.y = KR; KRITA.add(NICK);   // vrids kring svansens mitt, så svansen aldrig går ner i bordet
 { const g = new THREE.Group(); g.position.set(KL / 2, 0, 0); g.rotation.z = -Math.PI / 2; NICK.add(g);   // längs +x, spetsen i x = KL
-  const fm = mat(null, { color: F.f }), pm = mat(tex(kritDuk(256, 256, '#F7F0DC', 0.4, 0.03)));
+  const fm = mat(tex(kritDuk(256, 256, '#E2472F', 0.5, 0.05))), pm = mat(tex(kritDuk(256, 256, '#F7E7B5', 0.4, 0.03)));   // som assets/rekvisita/krita-rod
   const delar = [new THREE.Mesh(new THREE.CylinderGeometry(KR, KR, KL - 0.12, 32), fm), new THREE.Mesh(new THREE.CylinderGeometry(KR + 0.003, KR + 0.003, 0.3, 32), pm),
-    new THREE.Mesh(new THREE.CylinderGeometry(0.014, KR, 0.12, 32), fm), new THREE.Mesh(new THREE.SphereGeometry(KR, 24, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), fm)];
+    new THREE.Mesh(new THREE.CylinderGeometry(0.024, KR * 0.86, 0.12, 32), fm), new THREE.Mesh(new THREE.SphereGeometry(KR, 24, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), fm)];
   delar[0].position.y = -0.06; delar[1].position.y = -0.05; delar[2].position.y = KL / 2 - 0.06; delar[3].position.y = -KL / 2;
-  for (const y of [-0.17, 0.07]) { const r = new THREE.Mesh(new THREE.CylinderGeometry(KR + 0.0045, KR + 0.0045, 0.018, 32), fm); r.position.y = y; delar.push(r); }
+  for (const y of [-0.178, -0.158, 0.058, 0.078]) { const r = new THREE.Mesh(new THREE.CylinderGeometry(KR + 0.0045, KR + 0.0045, 0.009, 32), fm); r.position.y = y; delar.push(r); }
   delar.forEach(m => g.add(skugga(m))); }
 function kritan(t) {
   // nickar på jingelns slag (spetsen lyfts kring svansen), skakas till när boken landar, hoppar på utropstecknet,
-  // vinkar tillbaka till djuret (spetsen vickar åt sidorna) och gör ett litet glädjehopp när omslaget öppnas
+  // vinkar tillbaka till djuret (spetsen vickar åt sidorna); när omslaget öppnas tar den sats, lyfter med spetsen nedåt (som när den ritar)
+  // och flyger ut uppe till höger: det är samma krita som strax kommer in och ritar i avsnittet
   const nick = SLAG.reduce((s, a) => s + 0.16 * bump(t - a, 0.24), 0);
-  const hopp = 0.06 * bump(t - 0.3, 0.22) + 0.2 * bump(t - STUDS, 0.5) + 0.14 * bump(t - T.oppna[0] - 0.1, 0.45);
+  const hopp = 0.06 * bump(t - LANDAR, 0.22) + 0.2 * bump(t - STUDS, 0.5) + 0.14 * bump(t - T.oppna[0] - 0.1, 0.45);
   const lyft = 0.35 * bump(t - STUDS, 0.5) + 0.25 * bump(t - T.oppna[0] - 0.1, 0.45);
   const vk = mjuk(del(T.vink + 0.1, T.vink + 0.5, t)) * (1 - mjuk(del(T.oppna[0] - 0.2, T.oppna[0] + 0.1, t)));
   const vink = vk * 0.16 * Math.sin(2 * Math.PI * (t - T.vink) / (16 / 30));
-  NICK.position.y = KR + hopp; NICK.rotation.z = nick + lyft + vk * 0.12; KRITA.rotation.y = 2.75 + vink;
+  const fl = del(T.oppna[0] + 0.2, T.oppna[0] + 0.9, t), fx = mjuk(fl);
+  KRITA.position.set(lerp(K0.x, K1.x, fl * fl), lerp(K0.y, K1.y, fx), lerp(K0.z, K1.z, fx));
+  const ner = -0.9 * clamp(KRITA.position.y / 0.7);   // spetsen sänks först när kritan är så högt att den inte når bordet
+  NICK.position.y = KR + hopp; NICK.rotation.z = nick + lyft + vk * 0.12 + ner; KRITA.rotation.y = lerp(2.75, Math.PI, fx) + vink;
 }
 
 // --- kameran: andas lite hela tiden och glider långsamt in, sedan in i första sidan ------------------------------------------
@@ -259,8 +274,8 @@ function kameran(t) {
 const PAPP = document.getElementById('papper');
 function render(t) {
   // boken faller in uppifrån, landar på bordet och lutar sig bakåt mot väggen med en liten mjuk gunga
-  const fall = del(0, 0.3, t), sat = del(0.3, 0.75, t);
-  BOK.position.y = fall < 1 ? 3.2 * (1 - fall ** 1.8) : 0.035 * bump(t - 0.3, 0.18);
+  const fall = del(LANDAR - 0.3, LANDAR, t), sat = del(LANDAR, LANDAR + 0.45, t);
+  BOK.position.y = fall < 1 ? 3.2 * (1 - fall ** 1.8) : 0.035 * bump(t - LANDAR, 0.18);
   // lutningen: toppen når väggen; gungan går bara bort från väggen (aldrig in i den), boken lutar aldrig åt sidan på bordet (hörnen går inte ner i bordet)
   const LUT = Math.asin(VAGG_Z / BH);
   BOK.rotation.x = fall < 1 ? 0 : LUT * utE(sat) + 0.018 * Math.sin(Math.PI * clamp((sat - 0.55) / 0.45));
@@ -272,7 +287,7 @@ function render(t) {
   // omslaget slår upp runt ryggen och stannar nästan platt åt vänster
   GANG.rotation.y = -0.94 * Math.PI * inUt(del(T.oppna[0], T.oppna[1], t));
   kritan(t); kameran(t);
-  PAPP.style.opacity = mjuk(del(DURATION - 0.22, DURATION - 0.04, t)).toFixed(3);   // samma papper som avsnittet börjar på
+  PAPP.style.opacity = mjuk(del(DURATION - 0.3, DURATION - 0.04, t)).toFixed(3);   // samma papper som avsnittet börjar på
   R.render(scen, cam);
 }
 
@@ -282,7 +297,7 @@ const finns = async f => { try { return (await fetch('/' + f, { method: 'HEAD' }
 const ROST = 'assets/ljud/roster/djuren-hittar-pa/en/little-animal-stories.m4a', ROST_T = 0.10;
 const LJUD = [
   { t: 0, fil: 'assets/ljud/musik/tittut-jingel.m4a', vol: 1 },
-  { t: 0.3, fil: E + 'landa-mjuk/landa-mjuk-2.m4a', vol: 0.35 },
+  { t: LANDAR, fil: E + 'landa-mjuk/landa-mjuk-2.m4a', vol: 0.35 },
   { t: STUDS, fil: E + 'pop/pop-1.m4a', vol: 0.55 },
   { t: STUDS + 0.1, fil: E + 'glitter/glitter-1.m4a', vol: 0.6, langd: 1.4, fade: 0.5 },
   { t: T.oppna[0] - 0.05, fil: E + 'prassel-tyg/prassel-tyg-1.m4a', vol: 0.5, langd: 0.8, fade: 0.3 },
