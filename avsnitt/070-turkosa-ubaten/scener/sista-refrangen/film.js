@@ -178,10 +178,11 @@ function samlingen(S) {
 const turkVag = S => mix(-300, 2350, ease(del(ALLT - 0.1, ALLT + 1.4, S)));
 document.getElementById('defs')?.insertAdjacentHTML('beforeend', `<linearGradient id="turkvaggrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7FF0E0" stop-opacity="0"/><stop offset=".75" stop-color="#A6F7EC" stop-opacity=".8"/><stop offset="1" stop-color="#A6F7EC" stop-opacity="0"/></linearGradient>`);
 const verklig = t4;   // kit.js t4 (verklig tid); b35 har ett eget t4 (fjärde märket)
+const SAML_Z = 1.06, SAML_SLUT = 127.21;   // scenens sista bildruta (NU 127,21); hejda bild 36 börjar i samma kamera
 function b35(S) {
   // Samlingen utan ubåt (Sanna 2026-12-03, "make stickers section less busy, no boat just stickers in center"): från första märket
   // bara vattnet och revet i helbild, och märkena i en rad mitt i bild (samlingen() i over). Före det: jättebubblan spricker vid ubåten.
-  if (S > SAML[0][0] - 0.35) { kam(1, 960, 540); const pan = panX(S);
+  if (S > SAML[0][0] - 0.35) { const dz = del(SAML[0][0] - 0.35, SAML_SLUT, S); kam(mix(1, SAML_Z, dz), 960, mix(540, 560, dz)); const pan = panX(S);   // QA 4/12: revet glider sakta in bakom märkena (märkena ligger i over och står still); inga nya glimtar (Sanna 4/12: "reduce use of shine")
     // "Allt är turkos, turkos!" (drama 2 #1): på "Allt" går en mjuk turkos ljusvåg från vänster till höger över revet; korallerna den
     // passerar blir turkosa och står kvar så. På andra "turkos" glittrar hela revet (märkena glittrar på första, samlingen()).
     const wx = turkVag(S); TURKV = x => klm((wx - x) / 260);

@@ -3,7 +3,7 @@
 // Missödet med nallen är borta (Sanna 2026-12-03). Efter irisen svart; prenumerera-kortet och outrot i satt-ihop.sh.
 
 // Samlingens fyra märken (bild 35) står kvar i raden överst första sekunden och tonar bort. MARKEN ska stå där samlingen lämnar dem.
-const MARKEN = [[LAG + 'saker/fisk.png', 615 / 803], [LAG + 'saker/korall-turkos.png', 323 / 291], ['/assets/rekvisita/snacka-turkos/cut/snacka-turkos.png', 903 / 997], [LAG + 'saker/sten.png', 520 / 600]];
+const MARKEN = [[LAG + 'saker/fisk-ansikte.png', 615 / 803], [LAG + 'saker/korall-turkos.png', 323 / 291], ['/assets/rekvisita/snacka-turkos/cut/snacka-turkos.png', 903 / 997], [LAG + 'saker/sten.png', 520 / 600]];
 const RAD4 = i => [960 + 290 * (i - 1.5), 540];   // samma rad och storlek (d 260) som sista refrängens samling (mitt i bild, 2026-12-03)
 // Sång v4 går i ca 86 bpm (slag 0,696 s, ett slag 145,44; mätt i ljudet 2026-12-03), kit.js takt() i v2:s 107 bpm. takt4 = slaget i v4,
 // ubL = ubåtens gupp på v4-slaget (kit:s ubLage med en v2-tid som ligger på samma slagfas).
@@ -22,7 +22,8 @@ const UPP36 = 131.1, VAGG = 131.1, BYT37 = 131.7;
 const PAN36 = 841;
 function b36(S) {
   TURKV = () => 1;   // revet är kvar turkost efter "Allt är turkos" (drama 2 #1)
-  kam(1, 960, 540); const pan = panS(S) - PAN36; revLangBak(S, pan, { djup: 0.6 }); revLangFram(S, pan);
+  kam(1.06, 960, 560); const pan = panS(S) - PAN36;   // samma kamera som slutet av sista refrängens samling (SAML_Z)
+  revLangBak(S, pan, { djup: 0.6 }); revLangFram(S, pan);
   ra(R(), 'blubb', puff(S, 131.0, 960, 1000, 9, 26, { liv: 0.9, upp: 420, sprid: 600 }));   // bubblor ur revet på "upp"
   ra(O(), 'revglitter', revGlitter(S, varpTid(VARP.hejda, 139.04)));   // fortsätter glittret från sista refrängen (andra "turkos")
 }
