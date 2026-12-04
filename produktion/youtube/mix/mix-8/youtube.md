@@ -2,7 +2,7 @@
 
 **Uppladdad 2026-12-04, schemalagd 13 dec 2026 12:00:** https://youtu.be/-ic74SNzVmw (dagen efter silversången, så att 070 och 071 har premiär som egna videor först; titel, beskrivning, taggar, miniatyren "19 min", gjord för barn och fyra spellistor satta och kontrollerade i Studio). Fil: `mix-8.mp4` (19:25, slutbygget 4/12 14:53), flyttad till iCloud `Mixar/` med en länk hit.
 Kanal: **lilla kritan**. Miniatyr: `thumbnail/miniatyr-strimma.png` (lila strimma, "Färg- / sånger", klistermärket 2, "19 min").
-Del 1 är Mix 4 (https://youtu.be/rvq6PHpKOK0). Den döps om till "Färgsånger 1! …" när det blir av (se `../mix-8-plan.md`).
+Del 1 är Mix 4 (https://youtu.be/rvq6PHpKOK0). Den heter "Färgsånger 1! …" sedan 2026-12-04.
 
 Kapitlen kommer ur `kapitel.txt` (utkastet), med ändringar för YouTube: introt (9 s) ingår i första kapitlet och prenumerera-kortet (7 s) i det sista, eftersom kapitel måste vara minst 10 s. Kapitlen kontrollerade mot slutbygget 2026-12-04 (oförändrade). Lila, grön, orange och blå ändras inte.
 **Ljudkrediterna (CC BY) måste stå i beskrivningen:** `klonk` (012), `puff` (014 v2), `blubb-1`/`blubb-2` (070). 070:s och 071:s slutversioner kollade 2026-12-04: 071 har inga CC BY-ljud.

@@ -45,7 +45,7 @@ Mix 4 (https://youtu.be/rvq6PHpKOK0) har miniatyren "Färg- / sånger" och titel
 - **YouTube-titeln:** `Färgsånger 2! 🎨 Lila, gröna, orangea, blå, silver- och turkosa sången | Lilla Kritan`
 - **Beskrivningen:** första raden säger att det är del 2 och länkar del 1 (Mix 4). Spellistan "Färgsånger – lär dig färgerna", så att delarna ligger efter varandra.
 
-**Mix 4 döps om till "Färgsånger 1! 🎨 Rosa, röda, bruna och gula sången + fler barnsånger | Lilla Kritan"** (Sanna 4/12). Inte gjort än: Chrome-tillägget var inte anslutet och den inbyggda webbläsaren är inte inloggad på YouTube. Uppdatera `mix-4/youtube.md` när det är gjort.
+**Mix 4 döps om till "Färgsånger 1! 🎨 Rosa, röda, bruna och gula sången + fler barnsånger | Lilla Kritan"** (Sanna 4/12). Gjort 4/12 i Studio, `mix-4/youtube.md` uppdaterad.
 
 ## Skarvarna
 
@@ -58,7 +58,7 @@ Mix 4 (https://youtu.be/rvq6PHpKOK0) har miniatyren "Färg- / sånger" och titel
 
 1. ~~Orange och grön~~: **v2** (Sanna 4/12).
 2. ~~Ordningen~~: lila först, turkos sist (Sanna 4/12).
-3. ~~Titel~~: "Färgsånger 2" (Sanna 4/12). Mix 4 döps om till "Färgsånger 1" (Sanna 4/12, inte gjort än).
+3. ~~Titel~~: "Färgsånger 2" (Sanna 4/12). Mix 4 döps om till "Färgsånger 1" (Sanna 4/12, gjort 4/12).
 
 ## Utkastet (4/12)
 
@@ -74,4 +74,4 @@ Alla sex sånger är slutfilmer: 008 (`avsnitt-008-final.mp4`, 13:22), 014 v2 (s
 ## Kvar
 
 1. Sanna tittar på mixen (skarvarna).
-2. Ladda upp; Mix 4 döps om till "Färgsånger 1".
+2. ~~Ladda upp; Mix 4 döps om till "Färgsånger 1".~~ Gjort 4/12: Mix 8 schemalagd 13 dec 12:00.
