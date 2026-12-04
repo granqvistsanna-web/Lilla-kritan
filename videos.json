@@ -4398,8 +4398,8 @@
   "manusOk": 1796392942536
  },
  "046-en": {
-  "name": "046-en",
-  "status": "plan",
+  "name": "Kaninen går till doktorn (engelska)",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -4658,7 +4658,11 @@
    ]
   ],
   "manusAt": "2026-12-04 14:44",
-  "manusOk": 1796392942536
+  "manusOk": 1796392942536,
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/046-en-1204-1646.mp4",
+  "duration": 351.6,
+  "rendered": "2026-12-04 16:46 (förhandsvisning, Shanny, pauser och reaktioner)",
+  "file": "avsnitt/046-kaninen-gar-till-doktorn/film/avsnitt-046-en.mp4"
  },
  "022-en": {
   "name": "Kaninen äter frukost (engelska)",
