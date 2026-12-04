@@ -15,9 +15,9 @@ PREN=../../produktion/youtube/prenumerera
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
 T=film/.tmp; mkdir -p $T
 V="-c:v libx264 -pix_fmt yuv420p -r 30 -an"
-ffmpeg -loglevel error -y -i $INTRO/$IN_NAMN.mp4 -vf scale=1920:1080 $V $T/00.mp4
-ffmpeg -loglevel error -y -i scener/sovrummet/sovrummet$X.mp4 -vf scale=1920:1080 $V $T/01.mp4
-ffmpeg -loglevel error -y -i $PREN/prenumerera$X.mp4 -vf scale=1920:1080 $V $T/02.mp4
+ffmpeg -loglevel error -y -i $INTRO/$IN_NAMN.mp4 -vf scale=1920:1080:out_range=tv $V $T/00.mp4
+ffmpeg -loglevel error -y -i scener/sovrummet/sovrummet$X.mp4 -vf scale=1920:1080:out_range=tv $V $T/01.mp4
+ffmpeg -loglevel error -y -i $PREN/prenumerera$X.mp4 -vf scale=1920:1080:out_range=tv $V $T/02.mp4
 printf "file '00.mp4'\nfile '01.mp4'\nfile '02.mp4'\n" > $T/bild.txt
 ffmpeg -loglevel error -y -f concat -safe 0 -i $T/bild.txt -c copy $T/bild.mp4
 IN=$(langd $T/00.mp4); SC=$(langd $T/01.mp4); TOT=$(langd $T/bild.mp4)

@@ -25,6 +25,9 @@ for s in 'lr':
     gra = fyll & (t > 0.33) & (kantavst <= 11) & (ljus < 675)               # rotens grå kontur (innerörat ligger längre in)
     mork = fyll & (rgb.max(-1) < 90)                                        # svarta prickar
     ny = ndimage.binary_fill_holes(ndimage.binary_closing(fyll, structure=skiva(9)) | fyll)   # hacket där roten möter örat
+    # puts 2 (4/12 kväll): kvarvarande puckel i kanten där spetsen möter roten jämnas (utjämnad siluett från en bit under spetsen)
+    jamn = ndimage.binary_fill_holes(ndimage.gaussian_filter(ny.astype(float), 4) > 0.5)
+    ny = np.where(t < 0.2, ny, jamn | (ny & (t < 0.25)))
     kram = fyll & ~gra & ~mork & (ljus >= 690)
     _, (iy, ix) = ndimage.distance_transform_edt(~kram, return_indices=True)
     byt = ny & (gra | mork | ~fyll | vit)   # vit: kantens hörn som hamnade innanför
@@ -34,7 +37,12 @@ for s in 'lr':
     ut[byt, :3] = a[iy[byt], ix[byt], :3]
     rotfarg = np.median(a[kram & (t > 0.45), :3], 0).astype(np.uint8)    # roten i en jämn krämfärg (närmaste pixel gav fläckar)
     ut[byt & (t > 0.36), :3] = rotfarg
+    # puts 2: små grå prickar kvar i roten (under innerörat) blir rotens krämfärg; innerörat är en stor bit och står kvar
+    m = ny & (t > 0.3) & (ut[..., :3].astype(int).sum(-1) < 690)
+    lab, n = ndimage.label(m); stor = ndimage.sum(m, lab, range(1, n + 1))
+    prick = np.isin(lab, 1 + np.nonzero(stor < 150)[0])
+    ut[ndimage.binary_dilation(prick, iterations=1) & ny, :3] = rotfarg
     yttre = ndimage.distance_transform_edt(~ny)                             # vit kant KANT px, mjuk ytterkant
     ut[..., 3] = (np.clip(KANT + 0.5 - yttre, 0, 1) * 255).astype(np.uint8)
     Image.fromarray(ut).save(f'cut-slat/zebbe-ear-{s}.png')
-    print(s, 'grå', gra.sum(), 'mörka', mork.sum(), 'nya', (ny & ~fyll).sum())
+    print(s, 'grå', gra.sum(), 'mörka', mork.sum(), 'nya', (ny & ~fyll).sum(), 'prickar', prick.sum())
