@@ -1,0 +1,34 @@
+01-kritan-ritar  [warm] Here comes the crayon…
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+03-en-gris  [happy] Oh! A little piggy!
+04-hej-grisen  [happy] Hi there, little piggy!
+05-smutsig  [surprised] Oh my! You're all muddy!
+06-bada  [curious] Bath time, piggy?
+07-vill-inte-bada  [chuckles] Oh dear. No bath today?
+08-vad-gor-vi  [curious] Hmm… how can we get the mud off?
+09-kritan-ritar-nagot  [happy] Look! The crayon is drawing something!
+10-badanka  [happy] A rubber ducky! Here you go, little piggy.
+11-vad-sager-man  [curious] Ooh… do you like it, piggy?
+12-tack  [happy] Thank you, crayon!
+13-hoppar-i  [surprised] Whoa! Into the tub… splash!
+14-inte-dumt  [laughs] Ha-ha! Not so bad after all, huh?
+15-pratar  [chuckles] Oink… squeak! Oink… squeak!
+16-skont  [happy sigh] Mmm… nice and warm.
+17-ankan-sitter  [laughs] Oh! The duck is on your head!
+18-tvatta  [cheerful] Ready to wash off all that mud?
+19-trynet  [happy] First, the snout. Scrub, scrub… gone!
+20-oronen  [happy] And now the ears. Scrub, scrub… gone!
+23-ren-bubbla  [warm] All clean! Can you blow a bubble, piggy?
+24-plopp  [playful] Fff… pop!
+25-hej-da  [happy] Bye-bye, little piggy! Bye-bye, ducky!
+26-lerfotter  [surprised] Uh-oh! Muddy feet, too!
+27-ritar-mer  [curious] Ooh… and something else…
+28-en-bat  [happy] A boat!
+29-bubblor  [playful] And bubbles!
+30-pallen  [cheerful] Up the step stool we go… one step… two steps…
+31-hej-da-baten  [warm] And goodbye, little boat!
+32-vet-inte-var  [curious] Hmm… there's still a little mud. Where is it, piggy?
+33-kan-du-hjalpa  [warm] Can you help the piggy? Can you see the mud?
+34-ja-pa-kinden  [happy] There it is! On the cheek!
+35-skrubba-kinden  [happy] Scrub, scrub… gone!
+36-leker  [happy] Playtime in the tub! Splash, splash!
