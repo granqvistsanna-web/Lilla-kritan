@@ -99,6 +99,8 @@ function kladerIn(g) {
   g.querySelector('.kropp > image').insertAdjacentHTML('beforebegin', `<g class="pl-halsduk-bak"></g>`);
   // öronen sticker upp genom mössan: kopior av riggens öron framför mössan, klippta där de går in i den (Sanna 2026-11-25)
   g.querySelector('image.ear-l').id = 'ora-l'; g.querySelector('image.ear-r').id = 'ora-r';
+  // ?en: släta öron (cut-slat/, skript/zebbe_ora_slat.py): rotens grå kontur, hacket och den svarta pricken borta (Sanna 2026-12-04, 052-en 2:25 "polish zebra ears")
+  if (EN) for (const n of ['l', 'r']) g.querySelector('image.ear-' + n).setAttribute('href', A + `karaktarer/zebran-zebbe/premium/cut-slat/zebbe-ear-${n}.png`);
   g.querySelector('.kropp').insertAdjacentHTML('afterend', `<g class="pl-oron" mask="url(#oronMask)" display="none"><g transform="translate(0 ${-ORON_UPP})"><use href="#ora-l"/><use href="#ora-r"/></g></g>`);
 }
 // mössan: brättets nederkant (mitt) i (x, y), brättets bredd w, vinkel v. I riggens ruta (w i riggens px) eller i scenen (w·GS)
@@ -303,7 +305,7 @@ const SC = {
   '3': (tl, d) => { const kul = 0.4 + ORD.kul[1]; let [f, p] = nick(F('jatteglad', { titt: [-10, -4] }), P({ rikt: -0.3 }), tl - (0.4 + ORD.kul[0]), 0.9);   // nicket är klart före skuttet
     return RUM('3', { kam: K.HALV, f, p: skutt(p, tl, kul, 20) }); },
   // kläderna på kroken: helbild, närbild kroken, zebran tittar, närbild strumpan
-  '4': (tl, d) => { const m = M('4', 10), krok = m + ORD.rad10.krok, tillbaka = m + ORD.rad10.tillbaka, str = m + ORD.rad10.str;   // klippen i replikens tystnader (efter "oss.", före "Ja, vad ska vi", före "Ja, strumporna"; ORD i rader.mjs)
+  '4': (tl, d) => { const m = M('4', 10), krok = m + ORD.rad10.krok, tillbaka = m + ORD.rad10.tillbaka, str = M('4', ORD.rad10.strNr ?? 10) + ORD.rad10.str;   // klippen i replikens tystnader (efter "oss.", före "Ja, vad ska vi", före "Ja, strumporna"; ORD i rader.mjs)
     const kam = tl < krok ? K.HEL : tl < tillbaka ? K.KROK : tl < str ? K.HALV : K.SKROK;
     return RUM('4', { kam, dorr: 1 - del(0.2, 1.0, tl), f: F(tl > str ? 'jatteglad' : 'nyfiken', { titt: [-16, -6] }), p: P({ rikt: -0.4 }),
       skim: tl > krok && tl < tillbaka ? [[KROK[0][0], KROK[0][1] + 90], 0.6 * bump(krok, tillbaka, tl)] : tl > str ? [[S_HANG[0] + 30, S_HANG[1] - 20], 0.7 * bump(str, str + 1.6, tl)] : null }); },

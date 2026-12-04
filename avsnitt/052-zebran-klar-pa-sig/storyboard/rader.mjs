@@ -22,6 +22,12 @@ export const EN = globalThis.process?.env.EN === '1';
 export const PAUS = EN ? 0.6 : 0;
 export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST.map(([n, t, l]) => [n, t, l ? +(l + PAUS).toFixed(2) : 0])
   : rader.map(([namn, text]) => [namn, text, langd(namn, text)]);
+// Engelska replik 10 delad vid pausen efter "first?" (5,67 s), så att zebran hinner svara (Sanna 4/12, 0:56 "make some time to let zebra
+// reply to what goes on first"): 10 = 10a, 54 = 10b (ROST-platser efter de 53 svenska; rostdata-en.mjs har hela tagningen).
+if (EN) { const ENR = new URL('../../../assets/ljud/roster/zebran-klar-pa-sig-en/', import.meta.url).pathname,
+  m = n => +(+execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', ENR + n + '.m4a'])).toFixed(2) + PAUS;
+  ROST[9] = ['10a-kla-pa-kroken-forst', "Let's get dressed! Clothes on the hook. Hmm… what goes on first?", m('10a-kla-pa-kroken-forst')];
+  ROST[53] = ['10b-strumporna-bra-ide', 'Socks? Good idea! Socks first.', m('10b-strumporna-bra-ide')]; }
 const L = n => ROST[n - 1][2];
 const PA_MATT = { 11: 1.99, 30: 1.86, 33: 1.97, 39: 1.99, 49: 1.55, 52: 1.43 };   // 49, 52: tagning 4 (2026-11-26)
 // nya repliker (49, 52) innan de mätts: uppskattat ur texten fram till "…"
@@ -32,7 +38,7 @@ const PA_MATT = { 11: 1.99, 30: 1.86, 33: 1.97, 39: 1.99, 49: 1.55, 52: 1.43 }; 
 // Engelska: tystnaderna i Shannys filer (silencedetect) och whisper ord för ord, 2026-12-04. Svenska som förut (bråkdelar av replikens längd).
 export const ORD = EN
   ? { pa: { 11: 1.21, 30: 1.14, 33: 1.41, 39: 1.16, 49: 1.32, 52: 1.19 },
-      rad10: { krok: 1.3, nyfiken: 1.64, tillbaka: 3.95, svar: 6.5, str: 7.85 },   // ingen lång paus efter "first?": zebran svarar efter "Socks?", närbilden på "Socks first."
+      rad10: { krok: 1.3, nyfiken: 1.64, tillbaka: 3.95, svar: 5.87, b: 8.56, str: 2.18, strNr: 54 },   // svar efter 10a (5,67 s), 10b (54) börjar när pratet (2,4 s) är klart; närbilden på "Socks first." i 10b
       kul: [1.5, 2.45], upp18: 2.5, lyft25: 1.45, klader: [0.05, 0.86, 1.47, 2.37, 3.48] }
   : { pa: Object.fromEntries([11, 30, 33, 39, 49, 52].map(n => [n, PA_MATT[n] ?? +(0.35 + ROST[n - 1][1].split('…')[0].length / 14 + 0.4).toFixed(2)])),   // "på foten / på huvudet / runt halsen" börjar här i tagning 2 (tystnaden efter "…" slutar, mätt 2026-11-25)
       rad10: { krok: 1.5, nyfiken: 2.0, tillbaka: 5.0, svar: 7.3, str: 9.6 },   // replik 10 har 2 s paus efter "… först?" (7,0 s in i filen): zebran svarar där
@@ -42,8 +48,7 @@ const PA = n => ORD.pa[n];
 // Zebrans röst: gnagg-mjuk (027, Sannas mjukare tagningar), hej/hej då på svenska ur gnagg-gullig, nej ur gnagg-nej.
 const Z = (k, b = '') => `gnagg-mjuk/gnagg-mjuk-${k}${b ? '-' + b : ''}`;
 const HEJ = 'gnagg-gullig/gnagg-gullig-1c', HEJDA = 'gnagg-gullig/gnagg-gullig-8c', NEJ = 'gnagg-nej/gnagg-nej-3';
-// zebrans svar i replik 10: på svenska det långa pratet i pausen (2,4 s), på engelska ett kort förtjust (pausen är 0,4 s)
-const SVAR10 = EN ? Z('fortjust') : 'gnagg-gullig/gnagg-gullig-7b';
+const SVAR10 = 'gnagg-gullig/gnagg-gullig-7b';   // zebrans svar i replik 10 (pratet, 2,4 s)
 const SVAR = 1.0;   // pausen där zebran svarar innan Malin reagerar
 export const VANTA = 4.0, HJALP = 5.0, TACK = 1.3;   // gisspausen i ritintrot, frågan till barnet, zebrans svar på "Tack, kritan!" (ingen tack-fråga, Sanna 2026-11-27)
 
@@ -58,7 +63,7 @@ export const RADER = [
   { id: '1b', d: 0.3 + L(5) + SVAR + L(6) + 0.6, malin: [[5, 0.3], [6, 0.3 + L(5) + SVAR]], ljud: [['gnagg-gullig/gnagg-gullig-7', 0.4 + L(5)]], bild: 'halvnära, nickar i pausen' },
   { id: '2', d: 0.6 + L(7) + 0.3 + SVAR + L(8) + 0.6, malin: [[7, 0.6], [8, 0.6 + L(7) + 0.3 + SVAR]], ljud: [['glimt/glimt-1', 0.3], [Z('fortjust'), 0.8 + L(7) + 0.3]], bild: 'närbild fönstret med snön, klipp till zebran' },
   { id: '3', d: 0.3 + L(9) + 0.9, malin: [[9, 0.3]], ljud: [[Z('fniss'), 0.3 + L(9) - 0.6]], bild: 'halvnära, nickar, glatt skutt på "Ja, vad kul!"' },
-  { id: '4', d: 0.4 + L(10) + 0.6, malin: [[10, 0.4]], ljud: [[Z('nyfiken'), 0.4 + ORD.rad10.nyfiken], [SVAR10, 0.4 + ORD.rad10.svar]], bild: 'helbild → närbild kroken → den blå strumpan' },
+  { id: '4', d: EN ? 0.4 + ORD.rad10.b + L(54) + 0.6 : 0.4 + L(10) + 0.6, malin: EN ? [[10, 0.4], [54, 0.4 + ORD.rad10.b]] : [[10, 0.4]], ljud: [[Z('nyfiken'), 0.4 + ORD.rad10.nyfiken], [SVAR10, 0.4 + ORD.rad10.svar]], bild: 'helbild → närbild kroken → den blå strumpan' },
 
   // --- Strumpan, och den andra är borta ---
   { id: '5', d: 1.2 + L(11) + 2.0, malin: [[11, 1.2]], ljud: [['strumpa/strumpa-1', 1.2 + PA(11) - 0.3], ['tindra/tindra-3', 1.2 + PA(11) + 0.1], [Z('fortjust', 'b'), 1.4 + L(11)]], bild: 'närbild benen, strumpan glider på' },
