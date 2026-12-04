@@ -16929,5 +16929,35 @@
   "fixed": false,
   "at": 1796412676159,
   "render": "2026-12-04 17:00 (slutrendering i molnet (1080p), längre pauser och reaktioner)"
+ },
+ "sbpv7normnmx94dv9d": {
+  "ep": "052-en",
+  "time": "1:25",
+  "sec": 85,
+  "tags": [],
+  "note": "change zebra english no",
+  "fixed": false,
+  "at": 1796396988289,
+  "render": "2026-12-04 16:02 (längre pauser och reaktioner)"
+ },
+ "nu819sxqj9mx94eawk": {
+  "ep": "052-en",
+  "time": "0:56",
+  "sec": 56,
+  "tags": [],
+  "note": "make some time to let zebra reply to what goes on first",
+  "fixed": false,
+  "at": 1796397008564,
+  "render": "2026-12-04 16:02 (längre pauser och reaktioner)"
+ },
+ "fj7tqpyo11mx94ezbh": {
+  "ep": "052-en",
+  "time": "2:25",
+  "sec": 145,
+  "tags": [],
+  "note": "polish zebra ears, looks a bit odd and jagged",
+  "fixed": false,
+  "at": 1796397040205,
+  "render": "2026-12-04 16:02 (längre pauser och reaktioner)"
  }
 }
