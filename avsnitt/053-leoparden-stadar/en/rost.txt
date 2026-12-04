@@ -5,8 +5,8 @@
 05-lekt-med-klossarna  [curious] Were you playing with your blocks?
 06-ja-vad-kul  [happy] Oh, fun!
 07-oj-klossar-overallt  [laughs] Whoa! Blocks everywhere!
-08-en-cirkel  [warm] A circle…
-09-en-fyrkant  [warm] a square…
+08-en-cirkel  [warm] A circle.
+09-en-fyrkant  [warm] a square.
 10-och-en-trekant  [happy] and a triangle!
 11-ska-vi-stada  [cheerful] Should we clean up the blocks?
 12-ja-bra-ide  [happy] Good idea!

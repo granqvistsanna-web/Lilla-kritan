@@ -20,6 +20,9 @@ import * as R from '/avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet/rum.
 const { $, lagg, A, kl, lerp, mjuk, del, bump, f1 } = R;
 const lerp2 = (P, Q, k) => [lerp(P[0], Q[0], k), lerp(P[1], Q[1], k)];
 const HAR = '/avsnitt/053-leoparden-stadar/scener/sovrummet/';
+const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';   // ?en: engelska (rader-en.json, Shannys röst, leopardens engelska hej/hej då), 2026-12-04
+import { ORD as ORDEN } from '/avsnitt/053-leoparden-stadar/storyboard/ord.mjs';
+const ORD = ORDEN[EN ? 'en' : 'sv'];   // tiderna inne i replikerna (plopp, "Oj!", glimten), svenska och engelska
 
 // --- Saker (som storyboarden) ----------------------------------------------------------------------------------------------
 let LF;
@@ -205,7 +208,7 @@ function landStuds(t0, t) {
 function klossLage(n, t) {
   const r = id => S0(id), dl = (id, a, b) => del(r(id) + a, r(id) + b, t);
   if (n === 'cirkel') {
-    const k5 = K.c5, k19 = K.c19, l5 = landar(k5), l19 = landar(k19), t20 = r('20'), o20 = t20 + 0.4 + LN(31) - 0.45, RR = 40;   // RR: cirkelns radie i bild (rullar)
+    const k5 = K.c5, k19 = K.c19, l5 = landar(k5), l19 = landar(k19), t20 = r('20'), o20 = t20 + 0.4 + LN(31) - ORD.plopp[31], RR = 40;   // RR: cirkelns radie i bild (rullar)
     if (t < k5.t0) return { p: GOLVET.cirkel };
     if (t < k5.t0 + KAST.slapp) return { tass: k5 };
     if (t < l5) return iLuften(k5, t);
@@ -226,7 +229,7 @@ function klossLage(n, t) {
     return null;
   }
   if (n === 'fyrkant') {
-    const k7 = K.f7, k21 = K.f21, l7 = landar(k7), l21 = landar(k21), o22 = r('22') + 0.4 + LN(34) - 0.45;
+    const k7 = K.f7, k21 = K.f21, l7 = landar(k7), l21 = landar(k21), o22 = r('22') + 0.4 + LN(34) - ORD.plopp[34];
     if (t < k7.t0) return { p: GOLVET.fyrkant };
     if (t < k7.t0 + KAST.slapp) return { tass: k7 };
     if (t < l7) return iLuften(k7, t);
@@ -240,7 +243,7 @@ function klossLage(n, t) {
     return null;
   }
   // trekanten: på golvet, hatt (15–17), bakom kaktusen (17–27a), i lådan (27b)
-  const t15 = r('15'), t17 = r('17'), t27a = r('27a'), o27 = r('27b') + 0.3 + LN(39) - 0.45;
+  const t15 = r('15'), t17 = r('17'), t27a = r('27a'), o27 = r('27b') + 0.3 + LN(39) - ORD.plopp[39];
   if (t < t15 + 0.2) return { p: GOLVET.trekant, v: 6, fys: true };
   if (t < t17 + 0.5) { const h = HATT(t), u = del(t15 + 0.2, t15 + 0.7, t);
     return u < 1 ? { p: bage(t, t15 + 0.2, 0.5, GOLVET.trekant, h, 160), v: lerp(6, -8, u), s: lerp(KS, KS * 0.95, u), golv: null, fram: true, fys: true } : { p: h, v: -8, s: KS * 0.95, golv: null, fram: true, fys: true }; }   // fys: vrids kring mitten som i fallet, inget hopp när hatten glider av
@@ -354,7 +357,7 @@ const SR = {
     if (tl < l + 0.1) return kastRad(K.c19, t, HB_LADA);
     return RUM({ kam: n ? NARA() : LADA_VY, f: F('tanker', { titt: [10, 6] }), p: P({ rikt: 0.3 * (1 - del(0, 0.4, tl - l)), luta: 6 * del(m + LN(30) - 0.1, m + 0.5 + LN(30), tl) }) }); },
   // cirkeln rullar till det runda hålet (ett litet hopp över det fyrkantiga) och sjunker ner; leoparden följer den med blicken
-  '20': (tl, d) => { const o = 0.4 + LN(31) - 0.45, pl = del(o, o + 0.3, tl);
+  '20': (tl, d) => { const o = 0.4 + LN(31) - ORD.plopp[31], pl = del(o, o + 0.3, tl);
     return RUM({ kam: LADA_VY, f: F(pl > 0 ? 'jatteglad' : 'nyfiken', { titt: [12 - 3 * del(0.5, o - 1.0, tl), 7 + 3 * del(o - 0.6, o, tl)] }), p: P({ rikt: 0.3, oron: UPP(pl), luta: 3 * bump(0.5, o - 0.9, tl) }),
       skimHal: [0.8 * bump(d - 0.4, d + 0.8, tl), 0, 0] }); },
   // klappar tassarna på "Ja, cirkeln passade!" (Sanna 2026-11-26: "clapping"): riggens klapp, tassarna möts vid 0,9, 1,4 och 1,9 s
@@ -368,7 +371,7 @@ const SR = {
     return RUM({ kam: n ? NARA() : LADA_VY, lyft: n ? lyft(tl, s0, 36) : 0, f: F(n ? 'jatteglad' : 'nyfiken', n ? {} : { titt: [12, 7] }),
       p: skutt(P({ oron: UPP(n ? 1 : 0.4), rikt: n ? 0 : 0.3, svans: vipp(tl, 0.5 + LN(34)) }), tl, s0), skimHal: [0, 0.8 * bump(n0 - 0.2, n0 + 1.4, tl), 0] }); },
   // det trekantiga hålet är tomt; tassen till huvudet: hatten är borta
-  '23': (tl, d) => { const n = tl > 0.6 + LN(35) * 0.5, h = del(0.6 + LN(35) * 0.5 + 0.1, 0.6 + LN(35) * 0.5 + 0.6, tl);
+  '23': (tl, d) => { const n = tl > 0.6 + ORD.oj, h = del(0.6 + ORD.oj + 0.1, 0.6 + ORD.oj + 0.6, tl);
     return RUM({ kam: n ? NARA() : D_LADA(), f: F('forvanad', { titt: [0, -10 * h] }), p: P({ armar: [0, 140 * h], oron: UPP(0.8) }) }); },
   '24': (tl, d) => { const v = del(0.3, 0.8, tl) - 2 * del(1.4, 2.0, tl) + del(d - 0.8, d - 0.3, tl);
     return RUM({ kam: NARA(), f: F('tanker', { titt: [-14 * v, 0] }), p: P({ rikt: -0.3 * v }) }); },
@@ -387,7 +390,7 @@ const SR = {
     return RUM({ kam: HEL, lyft: lyft(tl, t0, 40), f: F('glad'), p: skutt(P({ oron: UPP(0.6) }), tl, t0) }); },
   // hålen glimtar ett i taget, sedan leoparden
   '29': (tl, d) => { const n = tl > 0.5 + LN(41);
-    return RUM({ kam: n ? NARA() : D_LADA(), f: F('stolt'), p: P({ svans: vipp(tl, 0.5) }), skimHal: [0.6, 1.5, 2.4].map(a => 0.6 * bump(a - 0.1, a + 0.9, tl)) }); },
+    return RUM({ kam: n ? NARA() : D_LADA(), f: F('stolt'), p: P({ svans: vipp(tl, 0.5) }), skimHal: ORD.glimt.map(a => 0.6 * bump(a - 0.1, a + 0.9, tl)) }); },
   // tassen puffar lådan två gånger, den skramlar; fniss i närbild
   '30': (tl, d) => { const n = tl > 1.6 + LN(42);
     return RUM({ kam: n ? NARA() : [2.0, LADA_POS.x - 140, LADA_POS.fot - 150], f: F(n ? 'fnissig' : 'ivrig', n ? {} : { titt: [12, 10] }), p: NAR_H(0.75 + 0.25 * (bump(0.05, 0.4, tl) + bump(0.65, 1.0, tl))),
@@ -477,7 +480,7 @@ const VOL = f => /^spinn/.test(f) ? 0.9 : /^(glitter|tindra|glimt)/.test(f) ? 0.
 function ljud() {
   const ut = [];
   for (const r of RAD) {
-    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/leoparden-stadar/${ROSTER[n - 1][0]}.m4a`, vol: 2.5 });
+    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/leoparden-stadar${X}/${ROSTER[n - 1][0]}.m4a`, vol: 2.5 });
     for (const [f, o, v] of r.ljud || []) if (f && !/^(krita-ritar|skogsljud)\//.test(f)) ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: VOL(f) * (v != null ? v / 0.7 : 1) });
   }
   for (const [f, fil] of [[K.c5.fall, 'duns-1'], [K.f7.fall, 'duns-2']]) djup.studs({ ...f, t: 0 }).traffar.forEach(([tt, k]) => ut.push({ t: tt, fil: E + `duns/${fil}.m4a`, vol: 0.8 / 0.7 * 0.55 * k / 0.8 }));   // dunsen där klossen träffar golvet (andra studsen svagare)
@@ -491,7 +494,7 @@ window.seek = t => { window.stilla = true; rita(t); };
 window.ready = (async () => {
   LF = Object.fromEntries(await Promise.all(Object.entries({ lada: LADA.bild, trekant: KL.trekant[0] }).map(async ([n, u]) => [n, await linjeFargAv(u)])));
   LF.trekant = LF.trekant.replace(/hsl\((\d+)/, (m, h) => `hsl(${(+h + 135) % 360}`);   // klossen visas med filtret lila (hueRotate 135)
-  const { RADER, ROST } = await (await fetch(HAR + 'rader.json')).json();
+  const { RADER, ROST } = await (await fetch(HAR + `rader${X}.json`)).json();
   ROSTER = ROST; let acc = 0;
   RAD = RADER.filter(r => r.id !== '00').map(r => { const s = acc; acc += r.d; return { ...r, s }; });
   RR = Object.fromEntries(RAD.map(r => [r.id, r]));
