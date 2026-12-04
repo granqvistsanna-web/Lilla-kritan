@@ -1,0 +1,45 @@
+# Engelska pusselrepliker (Shanny, eleven_v4), utkast 2026-12-04 – för pussel-mix-6 (badankan, paraplyet, tandborsten)
+# och pussel-mix-6b (vattenkannan, glassen, vanten) i Little Animal Stories!-mixen. Samma id som de svenska; delade repliker
+# spelas in i flera tagningar (som på svenska), en fil per id i assets/ljud/roster/pussel-en/.
+ska-vi-lagga          [happy] Let's do a puzzle!
+nytt-pussel           [warm] A new puzzle!
+dar                   [pleased] There!
+den-passar            [pleased] It fits!
+vad-blir-det          [curious] Hmm. What will it be?
+badankan-gult         [curious] Something yellow.
+badankan-runt         [curious] Something round.
+badankan-vinge        [curious] A little wing.
+badankan-oga          [curious] A little eye.
+badankan-nabb         [happy] An orange beak!
+en-badanka            [happy] A rubber duck!
+paraplyet-rott        [curious] Something red.
+paraplyet-prickar     [curious] White dots!
+paraplyet-spets       [curious] A little point.
+paraplyet-pinne       [curious] A stick.
+paraplyet-handtag     [happy] A curvy handle!
+ett-paraply           [happy] An umbrella!
+tandborsten-blatt     [curious] Something blue.
+tandborsten-langt     [curious] Something long.
+tandborsten-gult      [curious] A little yellow.
+tandborsten-stran     [curious] White bristles!
+tandborsten-tandkram  [happy] Toothpaste!
+en-tandborste         [happy] A toothbrush!
+vattenkannan-gront    [curious] Something green.
+vattenkannan-runt     [curious] Something round.
+vattenkannan-handtag  [curious] A handle.
+vattenkannan-pip      [curious] A long spout.
+vattenkannan-droppar  [happy] Water drops!
+en-vattenkanna        [happy] A watering can!
+glassen-rosa          [curious] Something pink.
+glassen-runt          [curious] Something round.
+glassen-prickar       [curious] Little sprinkles!
+glassen-rutor         [curious] Little squares.
+glassen-strut         [happy] A cone!
+en-glass              [happy] Ice cream!
+vanten-rott           [curious] Something red.
+vanten-mjukt          [curious] Something soft.
+vanten-prickar        [curious] White dots.
+vanten-kant           [curious] A white cuff.
+vanten-tumme          [happy] A thumb!
+en-vante              [happy] A mitten!
+sa-fint-hej-da        [warm] So pretty! Bye-bye!

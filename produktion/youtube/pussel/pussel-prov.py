@@ -79,6 +79,16 @@ PUSSEL = [
 FILMER = {'pussel-prov-3': ['applet', 'bilen', 'kaninen']}
 import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from liv_extra import Extra; import pusseldata; pusseldata.anslut(PUSSEL, REPLIKER, FILMER)   # Vanliga och Jul
+# --en (2026-12-04): Shannys engelska repliker ur en/rost.txt (samma id, delade repliker utan tagningsnummer) och
+# roster/pussel-en/; filmen blir <namn>-en.mp4. Bara pusslen som finns i en/rost.txt har engelska.
+EN = '--en' in sys.argv
+EN_IDS = set()
+if EN:
+    ROST = 'assets/ljud/roster/pussel-en/'
+    en_text = dict(l.split(None, 1) for l in open(os.path.join(UT, 'en/rost.txt')) if l.strip() and not l.startswith('#'))
+    for rid in REPLIKER:
+        bas = rid if rid in en_text else rid.rsplit('-', 1)[0]
+        if bas in en_text: REPLIKER[rid] = en_text[bas].strip(); EN_IDS.add(rid)
 # tider (s)
 IN, VISA, LAGG, MELLAN = 0.8, 1.3, 0.8, 0.8      # lugnare: biten visas längre, längre paus mellan bitarna
 FRAGA = 4.0                             # tyst gissningspaus efter frågan
@@ -685,7 +695,7 @@ def remsa(p):
 
 if __name__ == '__main__':
     import shutil
-    a = [x for x in sys.argv[1:] if x != '--hd']
+    a = [x for x in sys.argv[1:] if x not in ('--hd', '--en')]
     tider = '--tider' in a; a = [x for x in a if x != '--tider']     # --tider: räkna bara tiderna och kolla Malins repliker (verktyg/qa-scen.py)
     if '--rost' in a:
         skriv_rost(); sys.exit()
@@ -698,7 +708,7 @@ if __name__ == '__main__':
     else: namn = 'pussel-test'
     lista = FILMER[a[0]] if a and a[0] in FILMER else (a or FILMER['pussel-prov-3'])
     val = [next(p for p in PUSSEL if p['namn'] == n) for n in lista]
-    VISA_TEXT = any(replik(r)[0] is None for r in REPLIKER)
+    VISA_TEXT = any(replik(r)[0] is None for r in (EN_IDS if EN else REPLIKER))
     if namn in UTAN_DEN_PASSAR: TAKTER['dar'] = [0]
     FORSTA_TYST = namn in TYST_FORSTA
     NAMN = namn; LIGG_KOMMENTAR = namn in TYSTA_BITAR or namn in LIGG_ALLA
@@ -712,7 +722,7 @@ if __name__ == '__main__':
         fel = [f'{a[2]} ({a[0]:.1f}s) slutar {a[0] + a[1] - b[0]:.2f}s inne i {b[2]}' for a, b in zip(rost, rost[1:]) if a[0] + a[1] > b[0] + 0.02]
         fel += [f'{n} ({t:.1f}s) går förbi filmens slut' for t, d, n in rost if t + d > f0 / FPS + 0.02]
         print(f'{len(rost)} repliker, {f0 / FPS:.0f}s', '; '.join(fel)); sys.exit()
-    rd = os.path.join(UT, 'rutor-' + namn); os.makedirs(rd, exist_ok=True)
+    rd = os.path.join(UT, 'rutor-' + namn + ('-en' if EN else '')); os.makedirs(rd, exist_ok=True)
     for x in os.listdir(rd): os.remove(os.path.join(rd, x))
     ljud, f0, tagn = [], 0, Tagningar()
     starter = []
@@ -747,7 +757,7 @@ if __name__ == '__main__':
         filt.append(f'[{k + 2}:a]aformat=channel_layouts=stereo,{kort}adelay={int(tid * 1000)}:all=1,volume={vol}[a{k}]')
         lab.append(f'[a{k}]')
     filt.append(''.join(lab) + f'amix=inputs={len(lab)}:normalize=0,apad,atrim=0:{total}[ut]')
-    film = os.path.join(UT, namn + '.mp4')
+    film = os.path.join(UT, namn + ('-en' if EN else '') + '.mp4')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', f'{rd}/%05d.png', *args,
                     '-filter_complex', ';'.join(filt), '-map', '0:v', '-map', '[ut]', '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
                     '-crf', '18', '-c:a', 'aac', '-shortest', film], check=True)

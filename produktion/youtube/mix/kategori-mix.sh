@@ -4,7 +4,7 @@
 # ingen egen mixintro – första delen behåller sitt intro (hopp 0), sista delen behåller sitt outro (kapa 0),
 # alla andra hoppar sitt intro och kapas före sitt outro. Skarvarna är mixens kritsvep (mix-1/kritsvep) med skrrrrt-ljudet.
 # Används så här (i mixens egen satt-ihop.sh):  UT=namn.mp4; DELAR=("typ|fil|färg|hopp|egen|kapa" …); source ../kategori-mix.sh
-#   typ   tittut (nivå -15,5 LUFS) eller bok (bilderbok, ljudet orört)
+#   typ   tittut (nivå -15,5 LUFS), pussel (-14 LUFS, som bilderböckerna) eller bok (bilderbok, ljudet orört)
 #   färg  kritsvepets färg in i delen (tom på första delen)
 #   hopp  sekunder som hoppas över i början (delens intro)
 #   egen  delen börjar täckt av sitt eget kritsvep (020): mixens svep täcker bara slutet av delen före
@@ -29,7 +29,7 @@ i=0; for d in "${DELAR[@]}"; do
   hopp=${hopp:-0}; kapa=${kapa:-0}
   L0=$(awk "BEGIN{print $(langd $fil)-$hopp-$kapa}")
   UTT=$(awk "BEGIN{print $L0-0.5}")
-  if [ $typ = tittut ]; then LJ="$(niva $fil $hopp -15.5 $L0),"; else LJ=""; fi
+  case $typ in tittut) LJ="$(niva $fil $hopp -15.5 $L0),";; pussel) LJ="$(niva $fil $hopp -14 $L0),";; *) LJ="";; esac
   # -ss som indataflagga (afade räknas då från delens början), -t som utdataflagga (QA 2026-11-13)
   ffmpeg -loglevel error -y -ss $hopp -i $fil -t $L0 -af "${LJ}afade=t=out:st=$UTT:d=0.5" $AU $T/$n.wav
   ex=(); fk="[0:v]scale=1920:1080,fps=30[b0]"; sist=b0; k=1
