@@ -6558,7 +6558,7 @@
  },
  "058-en": {
   "name": "Pandan leker ute (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -6901,7 +6901,11 @@
     "[warm] See you soon!"
    ]
   ],
-  "manusAt": "2026-12-04 22:07"
+  "manusAt": "2026-12-04 22:07",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/058-en-1205-0001.mp4",
+  "duration": 389.7,
+  "rendered": "2026-12-05 00:01 (förhandsvisning (--snabb), Shanny, Little Animal Stories!-intro med pandan)",
+  "file": "avsnitt/058-pandan-leker-ute/film/avsnitt-058-en.mp4"
  },
  "026-en": {
   "name": "Zebran går och lägger sig (engelska)",
