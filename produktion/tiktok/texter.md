@@ -2,7 +2,7 @@
 
 Befintliga Shorts, inga nya renderingar. Filerna ligger i iCloud Drive/Lilla Kritan/`TikTok/` med nummer i postningsordning, så de kan läggas upp från telefonen. Varje rubrik har sitt datum. Omgång 1 ligger i TikTok Studio, omgång 2 är förslag.
 
-- **Omgång 1 (01–10, gjord 2026-12-04):** jul-luckor 1 och 4 och ett urval av Gissa, Borsta och Gula. 01 och 02 publicerades 4 dec kl. 11, 03–10 är schemalagda 5–12 dec kl. 17 med AI-etiketten på.
+- **Omgång 1 (01–10, gjord 2026-12-04):** jul-luckor 1 och 4 och ett urval av Gissa, Borsta och Gula. 01 och 02 publicerades 4 dec kl. 11.24, 03–10 är schemalagda 5–12 dec kl. 17. Ingen AI-etikett (Sanna 4/12: AI är med i processen men innehållet är inte AI-genererat). Etiketten går inte att ta bort i efterhand, bara genom att radera och ladda upp igen.
 - **Omgång 2 (11–37, gjord 2026-12-04):** resten av jul-luckorna, Blinka och alla andra Borsta. Varje lucka postas samma dag som luckan, alltså två klipp den 6, 7, 8 och 12 dec. Borsta jul kommer först 20 dec, när lucka 20 med hela sången har öppnats. De övriga fyller dagarna emellan, till och med 5 jan.
 
 **Samma för alla:**
@@ -13,7 +13,8 @@ Befintliga Shorts, inga nya renderingar. Filerna ligger i iCloud Drive/Lilla Kri
 - Skriv "små barn", aldrig "bebisar", och kalla aldrig sångerna lugna.
 - Föreslagen takt: ett klipp om dagen kl. 17, samma tid som på YouTube.
 - `Ljud:`-raderna (CC BY) ska stå kvar i texten. Licensen kräver dem här också.
-- Bio (förslag): `Sånger och små berättelser för de minsta 🖍️ Ritade med krita. Hela avsnitten på YouTube ↓`
+- Profil (satt 4/12): bilden är YouTube-kanalens `produktion/youtube/kanal/profilbild.png`, och bion är `Sånger och sagor för de minsta 🖍️ Hela avsnitten på YouTube: lilla kritan` (max 80 tecken). En klickbar länk kräver 1 000 följare eller ett företagskonto.
+- Omslag: välj en bild där kritan ritar (ca 0:04) under Redigera omslag före Schemalägg. Gissa avslöjar inte svaret där. Schemalagda inlägg går inte att redigera.
 
 ---
 
