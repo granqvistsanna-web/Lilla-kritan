@@ -4365,5 +4365,267 @@
    ]
   ],
   "manusAt": "2026-12-04 14:44"
+ },
+ "046-en": {
+  "name": "046-en",
+  "status": "plan",
+  "manus": [
+   [
+    "01-kritan-ritar",
+    "Kritan ritar …",
+    "[warm] Here comes the crayon…"
+   ],
+   [
+    "02-vad-blir-det",
+    "Hm … vad blir det nu?",
+    "[curious] Hmm… what's it going to be?"
+   ],
+   [
+    "04-hej-kaninen",
+    "Hej, kaninen! Hej, hej!",
+    "[happy] Hi there, little bunny!"
+   ],
+   [
+    "05-dar-ar-doktorn",
+    "Titta, där är doktorn. Hej, doktorn!",
+    "[cheerful] Look, there's the doctor! Hello, doctor!"
+   ],
+   [
+    "06-hos-doktorn",
+    "Idag är kaninen hos doktorn.",
+    "[warm] Doctor time today, bunny?"
+   ],
+   [
+    "07-lite-osaker",
+    "Oj. Kaninen är visst lite osäker.",
+    "[warm] Aww. A little bit shy?"
+   ],
+   [
+    "08-vaxer-och-mar-bra",
+    "Doktorn ska bara titta att du växer och mår bra.",
+    "[warm] The doctor just wants to see you're growing big and strong."
+   ],
+   [
+    "09-vad-gor-vi",
+    "Hm … vad gör vi nu?",
+    "[curious] Hmm… what can we do?"
+   ],
+   [
+    "10-kritan-ritar-nagot",
+    "Titta! Kritan ritar något.",
+    "[happy] Look! The crayon is drawing something!"
+   ],
+   [
+    "12-saga-tack",
+    "Ska vi säga tack?",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "13-tack",
+    "Tack!",
+    "[warm] Aww, a big hug!"
+   ],
+   [
+    "15-upp-pa-britsen",
+    "Upp på britsen! Hopp … och hopp!",
+    "[cheerful] Up on the table! Hop… and hop!"
+   ],
+   [
+    "16-ett-stetoskop",
+    "Titta, ett stetoskop. Med det lyssnar doktorn.",
+    "[curious] Look, the stethoscope! The doctor listens with it."
+   ],
+   [
+    "18-nu-kaninen-lyssna",
+    "Nu kaninen. Lyssna, lyssna … dunk, dunk!",
+    "[happy] Now the bunny. Listen, listen… thump, thump!"
+   ],
+   [
+    "19-horde-magen",
+    "Fint! Doktorn hörde magen.",
+    "[cheerful] There! The doctor heard your tummy."
+   ],
+   [
+    "20-var-ar-magen",
+    "Kan du visa var din mage är?",
+    "[warm] Can you show me your tummy?"
+   ],
+   [
+    "21-dar-magen",
+    "Där!",
+    "[happy] There it is!"
+   ],
+   [
+    "22-en-lampa",
+    "Och här är en lampa. Doktorn tittar i öronen.",
+    "[curious] And here's a little light. Let's look in the ears."
+   ],
+   [
+    "24-nu-kaninen-titta",
+    "Nu kaninen. Vilka långa öron! Titta, titta … fint!",
+    "[happy] Now the bunny. Such long ears! Look, look… all good!"
+   ],
+   [
+    "25-oret-ramlade",
+    "Oj! Örat ramlade ner!",
+    "[surprised] Whoa! The ear flopped down!"
+   ],
+   [
+    "26-upp-igen",
+    "Ha ha! Upp igen.",
+    "[laughs] Ha-ha! Back up it goes."
+   ],
+   [
+    "27-var-ar-oronen",
+    "Var är dina öron?",
+    "[warm] Where are your ears?"
+   ],
+   [
+    "28-dar-oronen",
+    "Där!",
+    "[happy] There they are!"
+   ],
+   [
+    "29-titta-i-munnen",
+    "Nu ska doktorn titta i munnen.",
+    "[cheerful] Next, let's look in the mouth!"
+   ],
+   [
+    "31-nu-kaninen-gapa",
+    "Nu kaninen. Gapa … aaa!",
+    "[happy] Now the bunny. Open wide… aaah!"
+   ],
+   [
+    "32-kan-du-gapa",
+    "Fint! Kan du också gapa?",
+    "[cheerful] Great! Can you open wide too?"
+   ],
+   [
+    "33-aaa",
+    "Aaa!",
+    "[playful] Aaah!"
+   ],
+   [
+    "37-bakom-pallen",
+    "Ja, där! Bakom pallen!",
+    "[happy] There it is! Behind the stool!"
+   ],
+   [
+    "39-kritan-ritar-igen",
+    "Titta! Kritan ritar igen.",
+    "[happy] Look! The crayon is drawing again."
+   ],
+   [
+    "40-en-stjarna",
+    "En stjärna! Ett klistermärke!",
+    "[happy] A star! A sticker!"
+   ],
+   [
+    "41-till-kaninen",
+    "Till kaninen.",
+    "[happy] One for the bunny."
+   ],
+   [
+    "43-nu-ar-det-klart",
+    "Bra, kaninen! Nu är det klart.",
+    "[warm] Great job, bunny! All done!"
+   ],
+   [
+    "44-tack-till-doktorn",
+    "Ska vi säga tack till doktorn?",
+    "[warm] Thank you, doctor!"
+   ],
+   [
+    "45-tack-doktorn",
+    "Tack, doktorn!",
+    "[chuckles] Nod, nod!"
+   ],
+   [
+    "46-hejda-doktorn",
+    "Hej då, doktorn!",
+    "[happy] Bye-bye, doctor!"
+   ],
+   [
+    "48-vi-ses-snart",
+    "Hej då! Vi ses snart! [giggles]",
+    "[warm] See you soon! [chuckles]"
+   ],
+   [
+    "49-ett-stetoskop",
+    "Ett stetoskop! Med det lyssnar doktorn.",
+    "[happy] A stethoscope! For listening!"
+   ],
+   [
+    "50-en-leopard",
+    "En leopard! Varsågod, kaninen.",
+    "[happy] A cuddly leopard! Here you go, little bunny."
+   ],
+   [
+    "51-leoparden-ar-med",
+    "Leoparden är med. Då går det bra.",
+    "[happy sigh] The leopard is here too. All better!"
+   ],
+   [
+    "52-forst-leoparden-lyssna",
+    "Först leoparden. Lyssna, lyssna … dunk, dunk!",
+    "[happy] First the leopard. Listen, listen… thump, thump!"
+   ],
+   [
+    "53-forst-leoparden-titta",
+    "Först leoparden. Titta, titta … fint!",
+    "[happy] First the leopard. Look, look… all good!"
+   ],
+   [
+    "54-leoparden-kan-inte-gapa",
+    "Först leoparden. Gapa … oj! Leoparden kan inte gapa!",
+    "[chuckles] First the leopard. Open wide… oh! The leopard can't open wide!"
+   ],
+   [
+    "55-var-ar-leoparden",
+    "Oj! Var är leoparden?",
+    "[surprised] Uh-oh! Where's the leopard?"
+   ],
+   [
+    "56-vet-inte-leoparden",
+    "Kaninen vet inte var leoparden är.",
+    "[curious] Hmm… where did the leopard go?"
+   ],
+   [
+    "57-kan-du-hjalpa-leoparden",
+    "Kan du hjälpa kaninen? Kan du se var leoparden är?",
+    "[warm] Can you help the bunny? Can you see the leopard?"
+   ],
+   [
+    "58-dar-ar-du-leoparden",
+    "Där är du, leoparden!",
+    "[happy] There you are, leopard!"
+   ],
+   [
+    "59-till-leoparden",
+    "Och en till leoparden!",
+    "[laughs] And one for the leopard!"
+   ],
+   [
+    "60-hejda-kaninen-leoparden",
+    "Hej då, kaninen! Hej då, leoparden!",
+    "[happy] Bye-bye, little bunny! Bye-bye, leopard!"
+   ],
+   [
+    "61-lite-kallt",
+    "Oj! Stetoskopet är lite kallt.",
+    "[surprised] Ooh! A little cold?"
+   ],
+   [
+    "62-det-kittlas",
+    "Och det kittlas! Hi hi.",
+    "[laughs] And it tickles! Hee-hee."
+   ],
+   [
+    "63-vad-duktig",
+    "Vad duktig du är, kaninen!",
+    "[warm] You did so well, bunny!"
+   ]
+  ],
+  "manusAt": "2026-12-04 14:44"
  }
 }
