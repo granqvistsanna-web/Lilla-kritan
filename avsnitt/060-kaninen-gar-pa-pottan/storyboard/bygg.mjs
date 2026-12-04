@@ -1,5 +1,6 @@
 // Bildstoryboarden för 060 Kaninen går på pottan (förlaga: 059 och 042). Kör från repots rot:
 //   node avsnitt/060-kaninen-gar-pa-pottan/storyboard/bygg.mjs              stillbilderna (frames/<id>.jpg), index.html och tabellen i storyboard.md
+//   EN=1 node avsnitt/060-kaninen-gar-pa-pottan/storyboard/bygg.mjs        bara scener/badrummet/rader-en.json (engelska)
 //   node avsnitt/060-kaninen-gar-pa-pottan/storyboard/bygg.mjs --animatik   dessutom animatik.mp4: stillbilderna i radernas längd och de ljud som finns på sina tider
 // Raderna står i rader.mjs, scenerna i scen.html. Kostar inga krediter.
 import { createServer } from 'node:http';
@@ -8,14 +9,16 @@ import { existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, extname } from 'node:path';
 import { homedir, tmpdir } from 'node:os';
-import { RADER, ROST, UPPSKATTAD } from './rader.mjs';
+import { RADER, ROST, UPPSKATTAD, ORD, EN } from './rader.mjs';
 const { chromium } = await import(join(homedir(), '.claude/skills/launch-video/scripts/node_modules/playwright/index.mjs'));
 
 const HÄR = new URL('./', import.meta.url).pathname, ROT = new URL('../../../', import.meta.url).pathname;
 const EFF = ROT + 'assets/ljud/effekter/', RÖST = ROT + 'assets/ljud/roster/kaninen-gar-pa-pottan/';
 // scenens tider (grind 6): scener/badrummet/rader.json
 await mkdir(HÄR + '../scener/badrummet', { recursive: true });
-await writeFile(HÄR + '../scener/badrummet/rader.json', JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST }));
+// EN=1 node …/bygg.mjs: bara rader-en.json (engelska versionen, Shannys repliker), inga stillbilder eller tabeller (2026-12-04)
+await writeFile(HÄR + `../scener/badrummet/rader${EN ? '-en' : ''}.json`, JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST, ORD }));
+if (EN) process.exit(0);
 let t = 0; for (const r of RADER) { r.t = t; t += r.d; }
 const LANGD = t, tid = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
 

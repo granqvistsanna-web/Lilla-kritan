@@ -7,7 +7,9 @@
 // Malins repliker, tagningen 2026-11-27 (27, 29, 32–35 och 37 omgjorda utan "du" 2026-12-02, slut-1202), normaliserade till −3 dBFS och tystnaden klippt. Filnamn och text ur ../rost.txt,
 // längderna ur ../rost-langder.txt. Mät om om tagningen byts. Pauserna är manusets.
 export const UPPSKATTAD = false;
-export const ROST = [
+// EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : [
   ['01-kritan-ritar', 1.53, 'Kritan ritar …'],
   ['02-vad-blir-det', 1.75, 'Hm … vad blir det nu?'],
   ['03-oj-en-toarulle', 1.87, 'Oj! En toarulle!'],
@@ -55,17 +57,30 @@ export const ROST = [
   ['45-bollen-har-vantat', 2.33, 'Ja, bollen har väntat på dig!'],
   ['46-hej-da-kaninen', 2.66, 'Hej då, kaninen! Hej då, pottan!'],
   ['47-vi-ses-snart', 2.93, 'Hej då! Vi ses snart! [giggles]'],
-];
+]; // slut på svenska ROST
 export const L = n => ROST[n - 1][1];
-// ordtider (silencedetect −35 dB, tagningen 2026-11-27): nicken på "klart", spolningen på "Schhh"
-export const KLART = 4.44, SCHHH = 1.88;   // tagningen 2026-12-02 (förut 4,85 och 1,69)
+// Ordtider inne i replikerna, s från replikens början (receptändring 3: alla tider inne i en replik står här, sv och en; scenen läser
+// bara ORD ur rader.json). Svenska: silencedetect −35 dB på tagningen 2026-12-02 och scenens gamla tal. Engelska: whisper -ml 1 på Shannys filer (4/12).
+//   gar10     "Då går vi" / "let's go" (replik 10): skutten i rad 4b börjar på "till pottan"
+//   var29     "var är (toarullen)" / "where (did it go)" (29): kaninen tittar på golvet där rullen stod (rad 18)
+//   klart33   "Klart!" / "(All) done!" (33): nicken i rad 22
+//   tvatta37  "Tvätta, tvätta!" / "Scrub, scrub!" (37): gungningarna i rad 25
+//   skift4b   hur mycket senare skutten i rad 4b (och bollen, kameran, ljuden) går på engelska: gar10 en − sv
+//   skift24b  rad 24b har fast längd (7,4 s) gjord för "Hej då, kisset!" (1,28 s): så mycket längre repliken är, vinkningen
+//             blir lika mycket längre och resten av raden flyttas lika mycket
+const GAR10_SV = 1.98;
+export const ORD = EN
+  ? { gar10: 3.60, var29: 3.0, klart33: 3.5, tvatta37: 2.4, skift4b: 3.60 - GAR10_SV, skift24b: Math.max(0, L(36) - 1.28) }
+  : { gar10: GAR10_SV, var29: 2.8, klart33: 4.44, tvatta37: L(37) - 1.3, skift4b: 0, skift24b: 0 };
+// nicken på "klart", spolningen på "Schhh" (SCHHH används inte i scenen; spolljudet ligger fast 0,3 s in i rad 24)
+export const KLART = ORD.klart33, SCHHH = 1.88;   // tagningen 2026-12-02 (förut 4,85 och 1,69)
 
 // Kaninens ljud (grind 4, manus "Kaninens röst och ljuden"). Aldrig samma tagning två bilder i rad.
 const NY = (n, o, v) => ['kanin-ny/kanin-ny-' + n, o, v];
 const GU = (n, o, v) => ['kanin-gullig/kanin-' + n, o, v];        // kanin-gullig-N, kanin-hej-4, kanin-hejda-N
 const TACK = (n, o) => ['kanin-tack/kanin-tack-' + n, o];
 const TASS = (n, o, v = 0.5) => ['tass/tass-' + n, o, v], HOPP = (n, o) => ['hopp-mjuk/hopp-mjuk-' + n, o, 0.4], LANDA = (n, o) => ['landa-mjuk/landa-mjuk-' + n, o, 0.5];
-const RULL = (o, langd) => ['rull/rull-1', o, 0.6, langd];
+const RULL = (o, langd) => ['rull/rull-2', o, 0.6, langd];   // rull-2 som i den godkända filmens rader.json (rader.mjs hade rull-1, synkat 4/12)
 const BLAD = o => ['prassel-tyg/prassel-tyg-1', o, 0.6, 0.6];      // blad = prassel-tyg-1, de första 0,6 s
 const PLINK = o => ['droppar/droppar-1', o, 0.8];                  // plink = droppar-1
 const KLICK = o => ['lampa-klick/lampa-klick-4', o, 0.6];          // klick = lampa-klick-4
@@ -105,7 +120,7 @@ export const RADER = [
     bild: 'Kaninen puffar bollen med foten, den rullar och stannar tätt intill pottan. Närbild på bollen vid pottan', ljudtext: '`rull` kort, `kanin-gullig-5`', ansikte: 'nyfiken' },
   { id: '6', d: 0.3 + L(12) + SVAR + L(13) + 0.6, plats: 'Halvnära', malin: [[12, 0.3], [13, 0.3 + L(12) + SVAR]], ljud: [NY('ja-2', 0.6 + L(12))],
     bild: 'Kaninen tittar på bollen, sedan på pottan. **Pausen:** nickar, öronen vippar', ljudtext: '`kanin-ny-ja-2`', ansikte: 'nyfiken → glad' },
-  { id: '7', d: 2.1 + L(14) + 0.6, plats: 'Badrummet, helbild', malin: [[14, 2.1]], ljud: [HOPP(4, 0.15), TASS(1, 0.6, 0.35), TASS(2, 1.1, 0.35), HOPP(2, 1.3), LANDA(1, 1.75)],   // tre skutt till pottan (Sanna 28/11)
+  { id: '7', d: 2.1 + L(14) + 0.6, plats: 'Badrummet, helbild', malin: [[14, 2.5]], ljud: [HOPP(4, 0.2), TASS(1, 0.7, 0.35), ['hopp-mjuk/hopp-mjuk-1', 0.95, 0.3], TASS(2, 1.4, 0.35), HOPP(2, 1.6), LANDA(1, 2.15)],   // tre skutt till pottan (Sanna 28/11); landningarna 0,7 1,4 2,15 som scenen (synkat med rader.json 4/12)
     bild: 'Kaninen skuttar upp och sätter sig på pottan (posen `sitter`, pottan framför benen)', ljudtext: '`hopp-mjuk`, `landa-mjuk`', ansikte: 'glad' },
 
   // --- Vänta, vänta: första gången och kritan ritar boken ---
@@ -159,7 +174,7 @@ export const RADER = [
     bild: 'Kaninen lyfter pottan, skuttar till toaletten och tippar pottan över kanten. Ställer tillbaka den', ljudtext: '`hopp-mjuk`, `porl` (kort, tyst), `landa-mjuk`', ansikte: 'glad' },
   { id: '24', d: 0.7 + L(35) + 1.2, plats: 'Halvnära vid toaletten', malin: [[35, 0.7]], ljud: [KLICK(0.2), SPOL(0.3), ['porl/porl-1', 1.8, 0.35], NY('fniss-3', 0.9 + L(35))],
     bild: 'Kaninen trycker på knappen. Rycker till av ljudet, öronen upp. Närbild: fnissar', ljudtext: '`klick` (`lampa-klick-4`), `spol` (`kran-1` lågpassad), `kanin-ny-fniss-3`', ansikte: 'förvånad → fnissig' },
-  { id: '24b', d: 7.4, plats: 'Samma → helbild', malin: [[36, 0.3]],
+  { id: '24b', d: 7.4 + ORD.skift24b, plats: 'Samma → helbild', malin: [[36, 0.3]],
     bild: 'Kaninen vinkar kort åt toaletten, tar pottan och skuttar tillbaka med den till mitten (Sanna 28/11)', ljudtext: '–', ansikte: 'glad' },
   { id: '25', d: 1.0 + L(37) + 0.8, plats: 'Halvnära vid handfatet', malin: [[37, 1.0]], ljud: [TASS(5, 0.1), ['kran/kran-1', 0.4, 0.4, 4.5], ['skrubb/skrubb-1', 1.2]],
     bild: 'Kaninen på pallen bakom handfatet, kranen rinner, tvålen mellan tassarna, skumtussen växer', ljudtext: '`tass`, `kran`, `skrubb`', ansikte: 'glad' },
@@ -187,6 +202,6 @@ export const RADER = [
 ];
 
 // Malin efter handlingen: rörelsen först, repliken 0,4–0,8 s in; frågor före. Takten som 059: 0,4 s extra luft på varje rad med
-// en replik, slutet (30–31) lugnare 0,9 s. Pauserna för barnet (01b, 10, 27 3 s, 19b 5 s) står i raderna.
+// en replik, slutet (30–31) lugnare 0,9 s. 13, 15 och 24b har fast längd utan luft (som den godkända filmens rader.json; synkat 4/12). Pauserna för barnet (01b, 10, 27 3 s, 19b 5 s) står i raderna.
 export const GLES = 0.4, GLES_SLUT = 0.9;
-for (const r of RADER) if (r.malin && !['01a', '01b', '19a'].includes(r.id)) r.d += ['30', '31'].includes(r.id) ? GLES_SLUT : GLES;
+for (const r of RADER) if (r.malin && !['01a', '01b', '19a', '13', '15', '24b'].includes(r.id)) r.d += ['30', '31'].includes(r.id) ? GLES_SLUT : GLES;
