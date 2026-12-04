@@ -5641,5 +5641,252 @@
    ]
   ],
   "manusAt": "2026-12-04 18:34"
+ },
+ "069-en": {
+  "name": "069-en",
+  "status": "plan",
+  "manus": [
+   [
+    "01-titta-en-bok",
+    "Titta! En bok.",
+    "[warm] Look! A book."
+   ],
+   [
+    "02-host-i-boken",
+    "Oj! Det är höst i boken!",
+    "[happy] Oh! It's fall in the book!"
+   ],
+   [
+    "03-appeltrad",
+    "Titta, äppelträd! Så många äpplen!",
+    "[warm] Look, apple trees! So many apples!"
+   ],
+   [
+    "04-hej-raven",
+    "Hej, räven! Hej, hej!",
+    "[happy] Hello, little fox!"
+   ],
+   [
+    "05-plocka-applen",
+    "Vill du plocka äpplen, räven?",
+    "[curious] Do you want to pick apples, little fox?"
+   ],
+   [
+    "06-applena-ar-mogna",
+    "Ja, nu är äpplena mogna.",
+    "[warm] Yes! The apples are ripe."
+   ],
+   [
+    "07-var-ska-applena-ligga",
+    "Men var ska äpplena ligga?",
+    "[curious] Hmm… where should the apples go?"
+   ],
+   [
+    "08-kritan-ritar-runt",
+    "Titta, kritan ritar något runt.",
+    "[warm] Look. The crayon is drawing something round."
+   ],
+   [
+    "09-ett-hjul",
+    "Ett hjul … Vad blir det nu?",
+    "[curious] A wheel. Hmm… what's it going to be?"
+   ],
+   [
+    "10-en-skottkarra",
+    "En skottkärra! Varsågod, räven.",
+    "[happy] A wheelbarrow! Here you go, little fox."
+   ],
+   [
+    "11-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "12-raven-skakar",
+    "Räven skakar på trädet.",
+    "[cheerful] Let's shake the tree!"
+   ],
+   [
+    "13-ett-apple",
+    "Ett äpple.",
+    "[warm] One apple."
+   ],
+   [
+    "14-tva-applen",
+    "Två äpplen.",
+    "[warm] Two apples."
+   ],
+   [
+    "15-tre-applen",
+    "Tre äpplen!",
+    "[happy] Three apples!"
+   ],
+   [
+    "16-apple-pa-huvudet",
+    "Oj! Ett äpple på huvudet!",
+    "[surprised] Whoa! An apple on your head!"
+   ],
+   [
+    "17-applet-rullar-ivag",
+    "Ha ha! Och nu rullar äpplet iväg.",
+    "[chuckles] Ha-ha! And away it rolls!"
+   ],
+   [
+    "18-ska-du-hamta",
+    "Räven, ska du hämta äpplet?",
+    "[curious] Little fox, can you go get that apple?"
+   ],
+   [
+    "19-ta-med-skottkarran",
+    "Bra idé! Ta med dig skottkärran.",
+    "[cheerful] Good idea! Bring the wheelbarrow."
+   ],
+   [
+    "20-hjulet-snurrar",
+    "Hjulet snurrar, runt, runt, runt.",
+    "[playful] Round and round goes the wheel!"
+   ],
+   [
+    "21-ser-du-applet",
+    "Var är äpplet nu? Ser du det?",
+    "[curious] Where's the apple now? Can you see it?"
+   ],
+   [
+    "22-vid-lovhogen",
+    "Där! Äpplet ligger vid lövhögen.",
+    "[happy] There it is! By the pile of leaves."
+   ],
+   [
+    "23-lovhogen-snarkar",
+    "Men … lövhögen snarkar!",
+    "[surprised] Listen… the leaves are snoring!"
+   ],
+   [
+    "24-vem-snarkar",
+    "Vem är det som snarkar?",
+    "[curious] Who's that snoring?"
+   ],
+   [
+    "25-en-igelkott",
+    "En igelkott! Hej, igelkotten!",
+    "[happy] A hedgehog! Hello, little hedgehog!"
+   ],
+   [
+    "26-smakar-pa-applet",
+    "Igelkotten smakar på äpplet. Mums!",
+    "[chuckles] A little taste of apple. Yum!"
+   ],
+   [
+    "27-sova-hela-vintern",
+    "Nu gäspar den. Igelkotten ska sova hela vintern.",
+    "[warm] A big yawn! Hedgehogs sleep all winter long."
+   ],
+   [
+    "28-loven-blaser-bort",
+    "Oj då! Alla löven blåste bort.",
+    "[surprised] Uh-oh! All the leaves blew away!"
+   ],
+   [
+    "29-inga-lov-att-sova-i",
+    "Hm … nu har igelkotten inga löv att sova i.",
+    "[curious] Hmm… now there are no leaves to sleep in."
+   ],
+   [
+    "30-kritan-ritar-langt",
+    "Kritan ritar något långt. Vad blir det?",
+    "[curious] The crayon is drawing something long. Can you guess?"
+   ],
+   [
+    "31-en-kratta",
+    "En kratta! Varsågod, räven.",
+    "[happy] A rake! Here you go, little fox."
+   ],
+   [
+    "32-tack-for-krattan",
+    "Tack för krattan, kritan!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "33-kratta-lov-1",
+    "Kratta, kratta … löv!",
+    "[playful] Rake, rake… leaves!"
+   ],
+   [
+    "34-en-liten-lovhog",
+    "En liten lövhög.",
+    "[warm] A little pile."
+   ],
+   [
+    "35-kratta-lov-2",
+    "Kratta, kratta … löv!",
+    "[playful] Rake, rake… leaves!"
+   ],
+   [
+    "36-en-mellanstor-lovhog",
+    "En mellanstor lövhög.",
+    "[warm] A bigger pile."
+   ],
+   [
+    "37-kratta-lov-3",
+    "Kratta, kratta … löv!",
+    "[playful] Rake, rake… leaves!"
+   ],
+   [
+    "38-en-stor-lovhog",
+    "En stor lövhög!",
+    "[happy] A great big pile!"
+   ],
+   [
+    "39-kryper-in",
+    "Nu kryper igelkotten in i löven.",
+    "[warm] Snuggle into the leaves, little hedgehog."
+   ],
+   [
+    "40-raven-baddar-om",
+    "Räven bäddar om den. Ett löv … två löv … tre löv.",
+    "[warm] Tuck, tuck. One leaf… two leaves… three leaves."
+   ],
+   [
+    "41-god-natt",
+    "God natt, igelkotten.",
+    "[warm] Good night, little hedgehog."
+   ],
+   [
+    "42-ater-tyst",
+    "Räven äter ett äpple. Tyst, tyst.",
+    "[warm] Munch, munch. Shh, quietly now."
+   ],
+   [
+    "43-hej-da-appeltraden",
+    "Hej då, äppelträden!",
+    "[warm] Bye-bye, apple trees!"
+   ],
+   [
+    "44-hej-da-skottkarran",
+    "Hej då, skottkärran! Hej då, krattan!",
+    "[playful] Bye, wheelbarrow! Bye, rake!"
+   ],
+   [
+    "45-sov-gott",
+    "Hej då, igelkotten. Sov gott.",
+    "[warm] Bye, little hedgehog. Sleep tight."
+   ],
+   [
+    "46-hej-da-raven",
+    "Hej då, räven!",
+    "[warm] Bye, little fox!"
+   ],
+   [
+    "47-vi-ses-snart",
+    "Hej då! Vi ses snart! [giggles]",
+    "[warm] Bye-bye! See you soon!"
+   ],
+   [
+    "48-fin-dag",
+    "Vilken fin dag! Men nu är det dags att säga hej då.",
+    "[happy] Oh, what a lovely fall day! [warm] Let's say goodbye."
+   ]
+  ],
+  "manusAt": "2026-12-04 19:45"
  }
 }
