@@ -6322,7 +6322,7 @@
  },
  "061-en": {
   "name": "061 Tvättbjörnen bygger i sanden (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -6550,7 +6550,11 @@
     "[warm] See you soon!"
    ]
   ],
-  "manusAt": "2026-12-04 22:07"
+  "manusAt": "2026-12-04 22:07",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/061-en-1204-2355.mp4",
+  "duration": 276.3,
+  "rendered": "2026-12-04 23:56 (Förhandsvisning (--snabb, 960×540): Shanny, Little Animal Stories!-introt med tvättbjörnen, 0,6 s paus och reaktionsslag. Slutrendering i molnet efter ja.)",
+  "file": "avsnitt/061-tvattbjornen-bygger-i-sanden/film/avsnitt-061-en.mp4"
  },
  "058-en": {
   "name": "Pandan leker ute (engelska)",
