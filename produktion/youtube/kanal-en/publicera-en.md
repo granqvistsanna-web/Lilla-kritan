@@ -16,20 +16,20 @@ Egna uppladdningar på **Tiny Crayon TV**. YouTubes flerspråkiga ljudspår (eng
 | **003 The Bus Goes Visiting** | klar (3:19) | `miniatyr-strimma-en.png` | klar 4 dec | ✅ 4 dec, https://youtu.be/Rzbb1gUDE0Q |
 | **004 Let's Go Swimming!** | klar (4:16) | `miniatyr-strimma-en.png` | klar 4 dec | ✅ 4 dec, https://youtu.be/kCz-ICmDOek |
 | **006 The Orange Song** | klar (3:33) | `miniatyr-strimma-en.png` | klar 4 dec | ✅ 4 dec, https://youtu.be/AUjWBcFvvvA |
-| 021 Hunden leker (Play Time!) | klar (4:02) | `miniatyr-strimma-en.png` (slutlängd) | klar 4 dec | |
-| 022 Kaninen äter frukost (Breakfast Time!) | klar (3:30) | `miniatyr-strimma-en.png` (slutlängd) | klar 4 dec | |
-| 046 Kaninen går till doktorn (Doctor Visit) | klar (5:52) | `miniatyr-strimma-en.png` (slutlängd) | klar 4 dec | |
-| 053 Leoparden städar (Tidy Up!) | klar (4:18) | `miniatyr-strimma-en.png` (slutlängd) | klar 4 dec | |
-| 055 Räven borstar tänderna (Brushing Teeth) | klar (4:17) | `miniatyr-strimma-en.png` (slutlängd) | klar 4 dec | |
-| 057 Katten tvättar händerna (Washing Paws) | klar (4:51) | `miniatyr-strimma-en.png` (slutlängd) | klar 4 dec | |
-| 059 Räven plockar blåbär (Blueberry Picking) | klar (4:23) | `miniatyr-strimma-en.png` (slutlängd) | klar 4 dec | |
-| 060 Kaninen går på pottan (Potty Time!) | klar (4:47) | `miniatyr-strimma-en.png` (slutlängd) | klar 4 dec | |
+| 021 Hunden leker (Play Time!) | klar (4:02) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | |
+| 022 Kaninen äter frukost (Breakfast Time!) | klar (3:30) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | |
+| 046 Kaninen går till doktorn (Doctor Visit) | klar (5:52) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | |
+| 053 Leoparden städar (Tidy Up!) | klar (4:18) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | |
+| 055 Räven borstar tänderna (Brushing Teeth) | klar (4:17) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | |
+| 057 Katten tvättar händerna (Washing Paws) | klar (4:51) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | |
+| 059 Räven plockar blåbär (Blueberry Picking) | klar (4:23) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | |
+| 060 Kaninen går på pottan (Potty Time!) | klar (4:47) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | |
 | 052 Zebran klär på sig | omrenderas (feedback 4/12 kväll), fix-052-en | `miniatyr-strimma-en.png` (fix-052-en uppdaterar tid) | saknas | |
-| 020 Grisen badar (Muddy Bath) | klar utan badrumsljudet (4:38) | `miniatyr-strimma-en.png` (slutlängd) | klar 4 dec, väntar på Sannas granskning | |
-| 023 Björnen tvättar händerna (Clean Paws!) | klar utan badrumsljudet (3:46) | `miniatyr-strimma-en.png` (slutlängd) | klar 4 dec, väntar på Sannas granskning | |
-| 054 Lammet badar (Bath Time!) | klar utan badrumsljudet (5:04) | `miniatyr-strimma-en.png` (slutlängd), nu 5 min | klar 4 dec, väntar på Sannas granskning | |
-| 056 Räven lägger sig (Good Night!) | klar med stjärnorna (4:10) | `miniatyr-strimma-en.png` (slutlängd) | klar 4 dec, väntar på Sannas granskning | |
-| 065 Våren i boken (Spring) | klar | `miniatyr-bok-en.png` (Kritans bok, ingen längd) | | |
+| 020 Grisen badar (Muddy Bath) | klar utan badrumsljudet (4:38) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen), väntar på Sannas granskning | |
+| 023 Björnen tvättar händerna (Clean Paws!) | klar utan badrumsljudet (3:46) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen), väntar på Sannas granskning | |
+| 054 Lammet badar (Bath Time!) | klar utan badrumsljudet (5:04) | `miniatyr-strimma-en.png` (slutlängd), nu 5 min | ✅ klar 5 dec (kapitel ur slutfilmen), väntar på Sannas granskning | |
+| 056 Räven lägger sig (Good Night!) | klar med stjärnorna (4:10) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen), väntar på Sannas granskning | |
+| 065 Våren i boken (Spring) | klar (5:26) | `miniatyr-bok-en.png` (Kritans bok, ingen längd) | ✅ klar 5 dec (första kapitlet "A book! It's spring", boken är introt) | |
 
 Bilderböckernas engelska miniatyrer har titeln och YouTube-titeln i `verktyg/miniatyr.html` (*… with the Lamb | Little Animal Stories – … | Tiny Crayon TV*) och längden ur slutfilmen (4 dec kväll); ändras filmen till en annan hel minut, ändra `tid` och rendera om. Kapitlen börjar med kritan vid 0:00 (introt ingår, YouTube kräver minst 10 s per kapitel).
 

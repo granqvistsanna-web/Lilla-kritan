@@ -4,7 +4,7 @@ Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-060-en.mp4` (4:4
 
 En bilderbok utan sång (Little Animal Stories): Shanny berättar och kaninen svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).
 
-Kapitlen är uppmätta med whisper (ordtider) på den färdiga engelska filmen, 4 dec 2026, avrundat nedåt, minst 10 s per kapitel (introt *Little Animal Stories!* ingår i första kapitlet, eftersom YouTube kräver minst 10 s per kapitel; rösten börjar vid ca 3,8 s). Mät om om filmen ändras.
+Kapitlen är uppmätta med whisper (ordtider) på den färdiga engelska filmen med det nya introt, 5 dec 2026, avrundat nedåt, minst 10 s per kapitel (introt *Little Animal Stories!* ingår i första kapitlet, eftersom YouTube kräver minst 10 s per kapitel; rösten börjar vid ca 3,8 s). Mät om om filmen ändras.
 
 **Krediten för `rull-2` (CC BY) måste stå i beskrivningen** (som den svenska 060, se `assets/ljud/effekter/README.md`). Den står före subscribe-raden nedan. De andra effekterna är CC0, ElevenLabs eller egna.
 
@@ -21,12 +21,12 @@ The little bunny is playing with a ball. But uh-oh, now the bunny is wiggling! D
 
 A crayon picture book for little kids, about 1–3 years old, about going to the potty. The storyteller talks with the bunny, and the bunny answers with happy little sounds. Help the bunny find the toilet paper, say thank you to the crayon, and wash along: scrub, scrub!
 
-0:00 The crayon draws – what is it?
+0:00 Little Animal Stories
 0:19 Hi there, little bunny! Wiggle, wiggle …
 0:47 Even more wiggles – time to pee!
 1:00 The ball waits by the potty
 1:23 Sitting still is hard – look, a book!
-1:48 A carrot! Do you like carrots?
+1:49 A carrot! Do you like carrots?
 2:10 A little bunny on a potty!
 2:22 Wait … wait … pee in the potty!
 2:40 Where's the toilet paper?

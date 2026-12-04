@@ -4,7 +4,7 @@ Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-057-en.mp4` (4:5
 
 En bilderbok utan sång (Little Animal Stories): Shanny berättar och katten svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).
 
-Kapitlen är uppmätta med whisper (ordtider) på den färdiga engelska filmen, 4 dec 2026, avrundat nedåt, minst 10 s per kapitel (introt *Little Animal Stories!* ingår i första kapitlet, eftersom YouTube kräver minst 10 s per kapitel; rösten börjar vid ca 3,8 s). Mät om om filmen ändras.
+Kapitlen är uppmätta med whisper (ordtider) på den färdiga engelska filmen med det nya introt, 5 dec 2026, avrundat nedåt, minst 10 s per kapitel (introt *Little Animal Stories!* ingår i första kapitlet, eftersom YouTube kräver minst 10 s per kapitel; rösten börjar vid ca 3,8 s). Mät om om filmen ändras.
 
 **Krediterna för `blubb` och `puff` (CC BY 4.0) måste stå i beskrivningen** (som den svenska 057, se `assets/ljud/effekter/README.md`). De står före subscribe-raden nedan. Badrumsljudet, dropparna, tassarna och skutten är CC0, rösten, mjauen och de andra effekterna är ElevenLabs eller egna.
 
@@ -21,7 +21,7 @@ The crayon draws a paintbrush, and the little kitty has been painting with its p
 
 A crayon picture book for little kids, about 1–3 years old. The storyteller talks with the kitty, and the kitty answers with happy little meows. Look for the blue spot, say thank you to the crayon, and wash along: scrub, scrub … gone!
 
-0:00 The crayon draws – what is it?
+0:00 Little Animal Stories
 0:23 Hi there, little kitty!
 0:37 A red paw and a yellow paw!
 0:55 Paw prints on the floor
@@ -33,7 +33,7 @@ A crayon picture book for little kids, about 1–3 years old. The storyteller ta
 3:14 There it is! On the ear!
 3:27 Bubbles – pop!
 3:39 Pat, pat – all dry! What did you paint?
-3:57 The crayon draws your painting
+3:56 The crayon draws your painting
 4:14 What a beautiful painting!
 4:31 Bye-bye, kitty!
 

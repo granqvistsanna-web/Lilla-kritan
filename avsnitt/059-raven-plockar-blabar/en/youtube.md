@@ -4,7 +4,7 @@ Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-059-en.mp4` (4:2
 
 En bilderbok utan sång (Little Animal Stories): Shanny berättar och räven svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).
 
-Kapitlen är uppmätta med whisper (ordtider) på den färdiga engelska filmen, 4 dec 2026, avrundat nedåt, minst 10 s per kapitel (introt *Little Animal Stories!* ingår i första kapitlet, eftersom YouTube kräver minst 10 s per kapitel; rösten börjar vid ca 3,8 s). Mät om om filmen ändras.
+Kapitlen är uppmätta med whisper (ordtider) på den färdiga engelska filmen med det nya introt, 5 dec 2026, avrundat nedåt, minst 10 s per kapitel (introt *Little Animal Stories!* ingår i första kapitlet, eftersom YouTube kräver minst 10 s per kapitel; rösten börjar vid ca 3,8 s). Mät om om filmen ändras.
 
 Inga CC BY-krediter behövs: rösten och effekterna är ElevenLabs, egna eller CC0 (som den svenska 059, se `assets/ljud/effekter/README.md`).
 
@@ -21,7 +21,7 @@ The crayon draws a blueberry bush, and the little fox is out in the woods! Look 
 
 A crayon picture book for little kids, about 1–3 years old. The storyteller talks with the fox, and the fox answers with happy little sounds. Help the fox find more blueberries, say thank you to the crayon, and pick along: pick, pick … into the basket!
 
-0:00 The crayon draws – what is it?
+0:00 Little Animal Stories
 0:20 Hi there, little fox! Picking blueberries?
 0:33 So many blueberries – pick, pick, pick!
 0:45 Full paws – there goes a blueberry!
