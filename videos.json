@@ -4779,5 +4779,167 @@
    ]
   ],
   "manusAt": "2026-12-04 14:51"
+ },
+ "021-en": {
+  "name": "Hunden leker (engelska)",
+  "status": "plan",
+  "manus": [
+   [
+    "01-kritan-ritar",
+    "Kritan ritar …",
+    "[warm] Here comes the crayon…"
+   ],
+   [
+    "02-vad-blir-det",
+    "Hm … vad blir det nu?",
+    "[curious] Hmm… what's it going to be?"
+   ],
+   [
+    "03-hund",
+    "Oj! En hund!",
+    "[happy] Oh! A puppy!"
+   ],
+   [
+    "04-hej-hunden-hej",
+    "Hej, hunden! Hej, hej!",
+    "[happy] Hi there, little puppy!"
+   ],
+   [
+    "05-hunden-har-visst",
+    "Oj då. Hunden har visst inget att leka med.",
+    "[warm] Aww. Nothing to play with?"
+   ],
+   [
+    "06-vad-gor",
+    "Hm … vad gör vi nu?",
+    "[curious] Hmm… what should we do?"
+   ],
+   [
+    "07-titta-kritan-ritar",
+    "Titta! Kritan ritar något.",
+    "[happy] Look! The crayon is drawing something!"
+   ],
+   [
+    "08-boll-varsagod-hunden",
+    "En boll! Varsågod, hunden.",
+    "[happy] A ball! Here you go, little puppy."
+   ],
+   [
+    "10-tack",
+    "Tack!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "11-puffar-hunden-bollen",
+    "Oj! Nu puffar hunden på bollen!",
+    "[surprised] Whoa! A nose boop!"
+   ],
+   [
+    "12-ni-pratar-visst",
+    "Ni pratar visst med varandra.",
+    "[laughs] Woof… boing! Woof… boing!"
+   ],
+   [
+    "13-bollen-hoppade-ner",
+    "Oj! Bollen hoppade ner i hinken!",
+    "[surprised] Oh! Right into the bucket!"
+   ],
+   [
+    "14-bollen-rulla",
+    "Ska bollen rulla nu?",
+    "[curious] Ready to roll?"
+   ],
+   [
+    "15-rulla-rulla-dar",
+    "Rulla, rulla … där! Bakom stöveln.",
+    "[cheerful] Roll, roll… there! Behind the boot."
+   ],
+   [
+    "16-rulla-rulla-dar",
+    "Rulla, rulla … där! Bakom lekstugan.",
+    "[cheerful] Roll, roll… there! Behind the playhouse."
+   ],
+   [
+    "17-ar-bollen-borta",
+    "Oj, nu är bollen borta. Hunden vet inte var.",
+    "[surprised] Uh-oh! The ball is gone! Where did it go?"
+   ],
+   [
+    "18-hjalpa-hunden-se",
+    "Kan du hjälpa hunden? Kan du se var bollen är?",
+    "[warm] Can you help the puppy? Can you see the ball?"
+   ],
+   [
+    "19-dar-bakom-rutschkanan",
+    "Ja, där! Ja, bakom rutschkanan!",
+    "[happy] There it is! Behind the slide!"
+   ],
+   [
+    "20-rulla-rulla-dar",
+    "Rulla, rulla … där!",
+    "[cheerful] Roll, roll… there!"
+   ],
+   [
+    "21-ar-hunden-glad",
+    "Nu är hunden glad!",
+    "[happy] Yay! You found your ball!"
+   ],
+   [
+    "24-leker-hunden-hopp",
+    "Nu leker hunden! Hopp, hopp!",
+    "[cheerful] Playtime! Jump, jump!"
+   ],
+   [
+    "25-hej-hunden-hej",
+    "Hej då, hunden! Hej då, bollen!",
+    "[happy] Bye-bye, little puppy! Bye-bye, ball!"
+   ],
+   [
+    "26-hej-ses-snart",
+    "Hej då! Vi ses snart!",
+    "[warm] See you soon!"
+   ],
+   [
+    "stege-1-pa-taket",
+    "Oj! Bollen hamnade på taket!",
+    "[surprised] Uh-oh! Up on the roof!"
+   ],
+   [
+    "stege-2-hur-na",
+    "Hm … hur ska hunden nå den?",
+    "[curious] Too high? Hmm… how can we reach it?"
+   ],
+   [
+    "stege-3-ritar-igen",
+    "Titta! Kritan ritar igen.",
+    "[happy] Look! The crayon is drawing again!"
+   ],
+   [
+    "stege-4-en-stege",
+    "En stege! Varsågod, hunden.",
+    "[happy] A ladder! Here you go, little puppy."
+   ],
+   [
+    "stege-5-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "stege-6-kliv",
+    "Kliv … kliv … kliv!",
+    "[cheerful] Up… up… up!"
+   ],
+   [
+    "stege-7-ner-med-den",
+    "Där är bollen! Ner med den!",
+    "[happy] There's the ball! Off the roof it goes!"
+   ],
+   [
+    "stege-8-ner-igen",
+    "Och ner igen. Hopp!",
+    "[cheerful] And down we go… jump!"
+   ]
+  ],
+  "manusAt": "2026-12-04 14:52"
  }
 }
