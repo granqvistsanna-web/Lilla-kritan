@@ -1,0 +1,38 @@
+01-kritan-ritar  [warm] Here comes the crayon.
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+03-zebra  [happy] Oh! A zebra!
+04-hej-zebran  [happy] Hello, little zebra!
+05-kvall-manen  [warm] It's nighttime now. Look, the moon!
+06-val-lagga-dig  [warm] Time for bed, little zebra?
+07-zebran-vill-visst  [chuckles] Uh-oh. Not sleepy yet?
+08-vad-gor  [curious] Hmm… what can we do?
+09-titta-kritan-ritar  [happy] Look! The crayon is drawing something!
+10-kudde-varsagod-zebran  [happy] A pillow! Here you go, little zebra.
+11-saga-tack  [happy] Thank you, crayon!
+12-tack  [cheerful] Yay!
+13-mjuk-kudde  [warm] Ooh… such a soft, cozy pillow!
+14-var-ar-zebran  [playful] Uh-oh! Where did the zebra go?
+15-tittut  [laughs] Peekaboo!
+16-var-ar-zebran  [playful] Where's the zebra?
+17-tittut  [happy] Peekaboo! There you are!
+18-gaspning-trott  [surprised] Oh, a big yawn! Are you sleepy now?
+19-forst-lampan  [warm] First, the lamp. Yawn… night-night, lamp!
+20-och-manen  [warm] And now the moon. Yawn… night-night!
+21-nallen-zebran-vet  [curious] Hmm… where's the teddy?
+22-hjalpa-zebran-se  [warm] Can you help? Can you see the teddy?
+23-dar-bakom-kudden  [happy] Yes, there! Behind the pillow!
+24-gasp-god-natt  [happy sigh] Yawn… night-night, teddy!
+25-ocksa-gaspa  [playful] Uh-oh… another yawn is coming!
+26-gaasp  [warm] Yaaawn. So sleepy.
+27-hej-da-zebran-kudden  [warm] Bye-bye, little zebra! Bye-bye, pillow!
+28-hej-ses-snart  [warm] Sweet dreams! See you soon!
+29-inget-tacke  [warm] Oh no. No blanket?
+30-kritan-ritar-igen  [happy] Look! The crayon is drawing again!
+31-tacke-varsagod  [happy] A blanket! Here you go, little zebra.
+32-vatten-vill-du  [curious] A sip of water first?
+33-gott-vatten  [happy] Ahh! Nice cool water.
+34-vad-letar-du  [curious] What are you looking for?
+35-jaha-nallen  [happy] Oh! Your teddy!
+36-hittar-inte-hjalpa  [warm] Oh no, it's lost! Can you help?
+37-dar-ar-nallen  [happy] Yes! There it is! There's the teddy!
+38-var-ar-nallen-kan-du-se  [curious] Where's the teddy? Can you see it?
