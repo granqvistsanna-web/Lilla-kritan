@@ -2754,7 +2754,7 @@
  },
  "060-en": {
   "name": "Kaninen går på pottan (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -2983,7 +2983,11 @@
    ]
   ],
   "manusAt": "2026-12-04 14:36",
-  "manusOk": 1796392942536
+  "manusOk": 1796392942536,
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/060-en-1204-1536.mp4",
+  "duration": 252.1,
+  "rendered": "2026-12-04 15:36 (engelsk förhandsvisning (--snabb))",
+  "file": "avsnitt/060-kaninen-gar-pa-pottan/film/avsnitt-060-en.mp4"
  },
  "055-en": {
   "name": "Räven borstar tänderna (engelska)",
