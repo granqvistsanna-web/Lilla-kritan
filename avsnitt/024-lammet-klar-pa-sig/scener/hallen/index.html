@@ -76,7 +76,7 @@
 <script src="/verktyg/kant.js"></script>
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module">
-import { RADER, ROST, L as LANGD, PA, DRA } from '/avsnitt/024-lammet-klar-pa-sig/storyboard/rader.mjs';
+import { RADER, ROST, L as LANGD, PA, DRA, ORD, EN } from '/avsnitt/024-lammet-klar-pa-sig/storyboard/rader.mjs';
 const $ = id => document.getElementById(id);
 const A = '/assets/';
 const HALL_PLATTA = A + 'bakgrunder/hallen/hallen-v1.jpeg';
@@ -391,7 +391,7 @@ function gnistor(x, y, age, R = 90) {
   lagg('fram', [-165, -128, -90, -52, -15].map((v, i) => { const a = (v + 7 * Math.sin(i * 2.1)) * Math.PI / 180, r = R * (0.55 + 0.6 * mjuk(u)) * (i % 2 ? 0.82 : 1);
     return stjarna(x + r * Math.cos(a), y + r * Math.sin(a), (i % 2 ? 9 : 13) * Math.sin(Math.PI * Math.min(1, 0.1 + 1.1 * u)), 1 - u * u, '#ffe47a'); }).join(''));
 }
-const T18 = () => [0, 1, 2].map(k => 4.6 + LANGD(25) + k * LANGD(26) / 3 + 0.12);
+const T18 = () => [0, 1, 2].map(k => 4.6 + LANGD(25) + ORD.stamp[k] + 0.12);
 // Per rad: läggs ovanpå radens läge (st). gnista: { p: [x, y] | ben: 'l' | 'r', age, R } · glans: kawaii-glans i ögonen · mossaVipp: grader
 const GLADJE = {
   // ögonen följer kritan medan den ritar mössan; gnistor när mössan är färdigritad
@@ -474,7 +474,7 @@ const S = {
   '17': tl => { const x = tl - 1.0, v = n => x < DRA(24)[0] - 0.05 ? -1 + del(-0.9, DRA(24)[0] - 0.05, x) : paKurva(x, 24);
     return HALL({ f: L.blanda(ANS('jatteglad', { titt: [10, 6] }), ANS('jatteglad'), del(0, 0.5, x)), p: POS({ ...SITT, ...satt(x, PA(24), SITT.bred), oron: [oronVipp(x, PA(24) + 0.2) - 4, -oronVipp(x, PA(24) + 0.2) - 4] }), mossa: 0, strumpor: [1, 1], stovlar: [v(), v()] }); },
   // "Nu är du färdig! Kan du stampa …": reser sig, står stolt, paus 4 s, sedan tre lugna stamp (ett ben i taget) på "Stamp, stamp, stamp!"
-  '18': tl => { const T = [0, 1, 2].map(k => 4.6 + LANGD(25) + k * LANGD(26) / 3 + 0.12), ben = [0, 0];
+  '18': tl => { const T = [0, 1, 2].map(k => 4.6 + LANGD(25) + ORD.stamp[k] + 0.12), ben = [0, 0];
     T.forEach((t0, k) => { ben[k % 2] += -36 * bump(t0 - 0.4, t0, tl); });
     const streck = Math.max(0, ...T.map((t0, k) => k % 2 === 0 ? bump(t0 - 0.02, t0 + 0.35, tl) : 0)), streckR = Math.max(0, ...T.map((t0, k) => k % 2 ? bump(t0 - 0.02, t0 + 0.35, tl) : 0));
     return HALL({ f: L.blanda(ANS('stolt'), ANS('jatteglad'), del(T[0] - 0.6, T[0] - 0.2, tl)), p: L.blandaPose(POS(SITT), POS({ benY: ben, oron: [-4, -4] }), del(0.1, 0.8, tl)),
@@ -587,7 +587,7 @@ function baVariant(f) {
 function ljud() {
   const ut = []; BA_N = {};
   for (const r of RAD) {
-    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/lammet-klar-pa-sig/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
+    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/lammet-klar-pa-sig${EN ? '-en' : ''}/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
     for (const [f0, o] of r.ljud || []) if (!/^(krita-ritar|skrrrrt)/.test(f0)) { const f = baVariant(f0);
       const bv = (f.match(/^ba-gullig\/ba-gullig-(\w+)$/) || [])[1];
       ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: bv ? BA_VOL[bv] : /^ba/.test(f) ? 1.4 : /strumpa|prassel/.test(f) ? 1.2 : /^glimt/.test(f) ? 2.0 : 1.0 }); }   // glimt (för tindra-blippen, 022:s QA) är 5–10 dB svagare

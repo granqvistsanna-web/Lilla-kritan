@@ -6,7 +6,9 @@
 // Malins repliker: assets/ljud/roster/lammet-klar-pa-sig/<namn>.m4a (../rost.txt). Tredje värdet är den uppmätta längden
 // (../rost-langder.txt, normaliserat till −3 dBFS, 2026-11-11). Raderna räknar sina tider från L(n), så de flyttar med en ny tagning.
 // Utan tredje värde uppskattas längden ur texten (0,075 s per tecken, minst 0,9 s).
-export const ROST = [
+// EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : [
   ['01-kritan-ritar', 'Kritan ritar …', 1.83],
   ['02-vad-blir-det', 'Hm … vad blir det nu?', 1.69],
   ['03-lamm', 'Oj! Ett lamm!', 1.96],
@@ -34,17 +36,23 @@ export const ROST = [
   ['25-ar-fardig-stampa', 'Nu är du färdig! Kan du stampa med fötterna?', 3.35],
   ['26-stamp-stamp-stamp', 'Stamp, stamp, stamp!', 2.57],
   ['27-hej-lammet-hej', 'Hej då, lammet! Hej då, mössan!', 2.54],
-  ['28-hej-ses-snart', 'Hej då! Vi ses snart!', 2.39]];
+  ['28-hej-ses-snart', 'Hej då! Vi ses snart!', 2.39]]; // slut på svenska ROST
 
 const r2 = x => Math.round(x * 100) / 100;
 export const UPPSKATTAD = n => ROST[n - 1][2] == null;
 export const L = n => ROST[n - 1][2] ?? r2(Math.max(0.9, 0.075 * ROST[n - 1][1].length));
-// var "på!" börjar i replikerna 19, 20 och 24 (silencedetect −35 dB, tagning 2026-11-11); plagget sitter exakt där. Mät om om tagningen byts.
-const PA_TID = { 19: 3.85, 20: 3.51, 24: 1.73 };
-export const PA = n => PA_TID[n];
-// och de två "dra" före (samma mätning): plagget glider en bit på för varje dra
-const DRA_TID = { 19: [2.17, 2.96], 20: [1.88, 2.68], 24: [0.05, 0.88] };
-export const DRA = n => DRA_TID[n];
+// Ordtider inne i replikerna, sv och en (receptändring 3). Scenen och raderna läser bara ORD. Mät om om en tagning byts.
+//   pa     var "på!" / "on!" börjar i 19, 20 och 24: plagget sitter exakt där
+//   dra    de två "dra" / "pull" före: plagget glider en bit på för varje
+//   stamp  de tre "stamp" / "stomp" i 26 (s in i repliken): ett stamp och ett steg-ljud på varje
+// Svenska: silencedetect −35 dB på tagningen 2026-11-11, stampen tredjedelar av L(26) som förut (oförändrad film).
+// Engelska: whisper -ml 1 och ljudnivån i 20 ms-steg på Shannys filer (4/12): "pull" och "on" där p-smällen/vokalen börjar
+// ("and on" hänger ihop, "on" efter d-dippen); stampen på varje "stomp":s t-smäll (vokalen direkt efter), där foten landar.
+export const ORD = EN
+  ? { pa: { 19: 3.56, 20: 3.14, 24: 1.84 }, dra: { 19: [1.88, 2.34], 20: [1.62, 2.20], 24: [0.06, 0.64] }, stamp: [0.28, 0.78, 1.36] }
+  : { pa: { 19: 3.85, 20: 3.51, 24: 1.73 }, dra: { 19: [2.17, 2.96], 20: [1.88, 2.68], 24: [0.05, 0.88] }, stamp: [0, 1, 2].map(k => k * L(26) / 3) };
+export const PA = n => ORD.pa[n];
+export const DRA = n => ORD.dra[n];
 
 // Lammets ljud: ba-gullig, en känsla per nummer (format/bilderbok.md, assets/ljud/effekter/README.md): 1 hej, 2 förtjust, 3 fniss,
 // 4 mysig suck, 5 nyfiken, 6 trumpen, 7 frågande, 8 hej då. Varje känsla har två tagningar (N och Nb); scenen växlar mellan dem.
@@ -107,7 +115,7 @@ export const RADER = [
   { id: '17', d: 1.0 + L(24) + 1.6, plats: 'Hallen, helbild', malin: [[24, 1.0]], ljud: [['strumpa/strumpa-3', 1.0 + PA(24)], ['duns/duns-1', 1.3 + L(24)]],
     bild: 'Stövlarna glider fram från pallen över golvet och upp på benen, på plats på *"på!"*', ljudtext: '`strumpa`, `duns`', ansikte: 'jätteglad' },
   { id: '18', d: 0.6 + L(25) + 4.0 + L(26) + 1.8, plats: 'Hallen, helbild', malin: [[25, 0.6], [26, 4.6 + L(25)]],
-    ljud: [['steg/steg-1', 4.6 + L(25)], ['steg/steg-2', 4.6 + L(25) + L(26) / 3], ['steg/steg-3', 4.6 + L(25) + 2 * L(26) / 3], [BA.fniss, 4.8 + L(25) + L(26)]],
+    ljud: [...[1, 2, 3].map(k => [`steg/steg-${k}`, 4.6 + L(25) + ORD.stamp[k - 1]]), [BA.fniss, 4.8 + L(25) + L(26)]],
     bild: 'Lammet står med mössa, strumpor och stövlar. Paus 4 s, sedan stampar det tre gånger, lugnt: ett ben i taget lyfts 20 px. Små streck vid foten', ljudtext: '`steg` ×3, `ba-gullig-3` (fniss)', ansikte: 'stolt → jätteglad' },
   { id: '19', d: 0.6 + L(27) + 1.6, plats: 'Hallen, halvbild', malin: [[27, 0.6]], ljud: [[BA.hejda, 0.8 + L(27)]],
     bild: 'Lammet vinkar (armen bakom kroppen, snett ut förbi kanten)', ljudtext: 'hej då-`ba`', ansikte: 'jätteglad' },
