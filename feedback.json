@@ -12947,9 +12947,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): nya versionen (v2). Ska den ersätta den som ligger ute? Det blir en ny uppladdning.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1796388889388
  },
  "attgora-057-1": {
   "ep": "057",
@@ -13185,9 +13186,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): v2, förhandsvisningen 28/11. Ska den ersätta den som ligger ute? Det blir en ny uppladdning.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1796388889388
  },
  "attgora-GA-apple-1": {
   "ep": "GA-apple",
