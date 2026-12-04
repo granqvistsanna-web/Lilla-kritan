@@ -1,0 +1,68 @@
+01-kritan-ritar  [warm] Here comes the crayon.
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+03-oj-en-gungand  [happy] Oh! A rocking duck!
+03b-vilken-farg-gunganden  [curious] What color is the rocking duck?
+03c-gul-gungand  [happy] Yellow! A yellow rocking duck.
+04-hej-pandan  [happy] Hi there, little panda!
+04b-roligt-att-du-kom-ut  [warm] Oh, I'm so glad you're here!
+05-vill-du-leka-ute  [cheerful] Want to play outside?
+06-vad-kul-nu-leker-vi  [happy] Oh, fun! Let's play!
+07-vad-sager-du  [curious] What's that, little panda?
+08-inget-att-leka-med  [warm] Nothing to play with?
+09-massor-av-saker  [curious] Hmm… there are lots of things at the playground.
+09b-vill-du-gunga  [curious] Want a ride on the rocking duck?
+09c-inte-nu-okej  [warm] Not now? Okay.
+09d-vill-du-leka-i-sandladan  [curious] Want to play in the sandbox?
+09e-inte-det-heller  [warm] Not that either, huh?
+10-naha-oj-da  [warm] Aww. Oh, dear.
+11-vad-ska-pandan-leka-med  [curious] Hmm… what can the panda play with?
+12-kritan-ritar-nagot  [happy] Look! The crayon is drawing something on the ground.
+13-en-boll  [happy] A ball! Here you go, little panda.
+14-tack-kritan  [happy] Thank you, crayon!
+14b-vilken-farg-bollen  [curious] What color is the ball?
+14c-rod-boll  [happy] Red! A red ball.
+15-puffar-pa-bollen  [surprised] Whoa! A little push with the paw!
+16-bollen-gungar  [laughs] Oh! The ball is riding the rocking duck!
+16b-gung-gung-bollen  [playful] Rock, rock, little ball!
+16c-vill-du-ocksa-gunga  [curious] Do you want a turn too, little panda?
+16d-sen-forst-bollen  [warm] Later! First, let's play with the ball.
+17-ska-bollen-rulla  [cheerful] Ready to roll the ball?
+18-ja-bra-ide  [happy] Yes! Good idea!
+19-i-sandladan  [happy] Off it goes! Roll, roll… there! In the sandbox.
+19b-full-av-sand  [laughs] Ha-ha! The ball is all sandy!
+20-bakom-gunganden  [happy] Roll, roll… there! Behind the rocking duck.
+20b-ser-du-bollen  [curious] Do you see the ball, little panda? Yes! There it is!
+21-bollen-ar-borta  [surprised] Uh-oh! The ball is gone! Where did it go?
+22-kan-du-hjalpa  [warm] Can you help the panda? Can you find the ball?
+23-bakom-tradet  [happy] There! Behind the tree!
+24-bollen-rullar-fram  [happy] Here it comes! Roll, roll… there!
+25-bollen-ar-tillbaka  [happy] The ball is back! One happy panda!
+26-puffade-hogt  [surprised] Whoa! Way up high!
+27-fastnade-i-tradet  [surprised] Oh no! The ball is stuck up in the tree!
+28-kan-du-na-bollen  [curious] Can you reach it, little panda?
+29-tradet-ar-for-hogt  [warm] Nope. Too high.
+30-puffar-pa-tradet  [playful] A push on the tree with the paw.
+31-ett-apple  [surprised] Oh! An apple fell down!
+32-applet-rullade-ivag  [chuckles] Oops! The apple rolled away.
+33-vilken-farg  [curious] What color is the apple?
+34-ar-det-gront  [playful] Is it green? No!
+35-ar-det-gult  [playful] Is it yellow? No!
+36-det-ar-rott  [happy] It's red! Just like the ball.
+37-rott-apple-rod-boll  [warm] A red apple and a red ball.
+38-rullar-ocksa-ivag  [curious] Hmm… if the ball falls down, it will roll away too.
+39-kritan-ritar-under-tradet  [happy] Look! The crayon is drawing something under the tree.
+40-en-hink  [happy] A bucket! Now the ball can land in the bucket.
+41-tack-for-hinken  [happy] Thank you, crayon!
+42-puffa-en-gang-till  [playful] One more push!
+43-rakt-ner-i-hinken  [happy] Down comes the ball… right into the bucket!
+44-ska-du-smaka  [cheerful] Want a taste of the apple, little panda?
+45-mums-vad-gott  [happy] Yum! So good!
+45b-nu-far-pandan-gunga  [happy] Now it's the panda's turn!
+46-nu-gungar-pandan  [warm] Here we go! Rock… rock.
+46b-kul-att-gunga  [curious] Do you like rocking, little panda?
+46c-vad-mysigt  [happy sigh] Aww, so cozy!
+47-var-det-roligt  [warm] Did you have fun playing outside?
+48-ja-det-tyckte-jag  [happy] Me too!
+49-hej-da-pandan  [happy] Bye-bye, little panda! Bye, red ball!
+49b-hej-da-gunganden  [happy] And bye, rocking duck!
+50-vi-ses-snart  [warm] See you soon!
