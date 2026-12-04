@@ -4171,7 +4171,7 @@
  },
  "056-en": {
   "name": "Räven går och lägger sig (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -4396,9 +4396,9 @@
   ],
   "manusAt": "2026-12-04 14:44",
   "manusOk": 1796392942536,
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/056-en-1204-2036.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/056-en-1204-2347.mp4",
   "duration": 250.8,
-  "rendered": "2026-12-04 20:37 (nytt gult Little Animal Stories!-intro, scenen oförändrad)",
+  "rendered": "2026-12-04 23:48 (stjärnor i fönstret)",
   "file": "avsnitt/056-raven-gar-och-lagger-sig/film/avsnitt-056-en.mp4"
  },
  "046-en": {
