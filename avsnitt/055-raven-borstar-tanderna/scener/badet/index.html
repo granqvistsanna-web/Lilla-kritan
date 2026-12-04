@@ -98,7 +98,8 @@ const BAKOM = [MUGGX + MW / 2 + 14, RIM + 4, 0];                      // tuben s
 const TASS_L = [168, 655], HA = 125;   // HA: vänstra armen lyft ut förbi kroppens kant (som vinkningen), så att tassen och saken syns                                                 // vänstra tassen i riggens ruta (där en sak hålls)
 let VID, PALL_KS, PALL_X0, PALL_Y0, STEG1;
 
-let LF, L, G, SAKG, BLINKA, PK, TT = 0, ZOOM = 1, RAD = [], RR = {}, ROSTER = [], RAKNA = {}, PLUTT = 0, DURATION = 0;
+let LF, L, G, SAKG, BLINKA, PK, TT = 0, ZOOM = 1, RAD = [], RR = {}, ROSTER = [], RAKNA = {}, PLUTT = 0, ORD = {}, DURATION = 0;
+const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';   // ?en: engelska (rader-en.json, Shannys röst, rävens engelska hej/hej då), 2026-12-04
 const SVART = 0.6;
 const LN = n => ROSTER[n - 1][1];
 const iFig = ([x, fot], [px, py], s = GS) => [x + (px - 512) * s, fot + (py - L.FOTTER) * s];
@@ -360,8 +361,9 @@ const S = {
   '8b': (tl, d) => { const sv = 0.6 + LN(48), [f, p] = nick(F(tl > M('8b', 22) ? 'jatteglad' : 'glad'), BORST(0.1 + 0.05 * Math.sin(tl * 2), -0.2, { borstNer: 0 }), tl - sv);
     return BAD({ kam: K_ANS(), f, p, riggB: { stor: true } }); },
   // de tre borstarna i en bild: "liten" – den lilla stiger ur muggen och skimrar; "jättestor" – den vid väggen skimrar; "lagom" – den i tassen lyfts och skimrar
-  '9': (tl, d) => { const m = 0.6, l = LN(49), li = bump(m + 0.05, m + 1.15, tl), ja = bump(m + 1.0, m + 2.3, tl), st = bump(m + 2.45, m + 3.8, tl), ut = m + l + 0.7;   // whisper: liten 0,2, jättestor 1,11, lagom 2,59 s in i 49
-    const till = del(m + 0.9, m + 1.25, tl), fran = del(m + 2.3, m + 2.65, tl), titt = [-12 + 26 * till - 24 * fran, 4 - 14 * till + 6 * fran];
+  '9': (tl, d) => { const m = 0.6, l = LN(49), [w0, w1, w2] = ORD.tre;   // orden i 49 (ORD i rader.mjs): liten/"Too small", jättestor/"too big", lagom/"just right"
+    const li = bump(m + w0 - 0.15, m + w1 + 0.04, tl), ja = bump(m + w1 - 0.11, m + w2 - 0.29, tl), st = bump(m + w2 - 0.14, m + w2 + 1.21, tl), ut = m + l + 0.7;
+    const till = del(m + w1 - 0.21, m + w1 + 0.14, tl), fran = del(m + w2 - 0.29, m + w2 + 0.06, tl), titt = [-12 + 26 * till - 24 * fran, 4 - 14 * till + 6 * fran];
     return BAD({ kam: [1.45, HX + 40, RIM - 165], f: tl > ut ? F('blinkar') : F('glad', { titt }), p: P({ armar: [HA - 14 + 16 * st, 0], rikt: ja > 0 ? 0.3 * ja : -0.3 * (li + st), oron: [-8 * (li + ja + st), -8 * (li + ja + st)] }),
       hall: { href: LAGOM, v: 90, s: SK * (1 + 0.06 * st) }, riggB: { stor: true, syns: false }, hartKlipp: true, kant: { litenDy: 30 * MINI * li, litenV: 3 * Math.sin(2 * Math.PI * 0.8 * tl) * li }, litenSkim: 0.55 * li, storSkim: 0.55 * st, vaggSkim: 0.55 * ja }); },
   // borsten kittlar på nosen två gånger, räven blundar och fnissar; skaftet stöter till tuben, som glider bakom muggen;
@@ -557,12 +559,12 @@ function rita(t) {
 
 // --- Ljudet -----------------------------------------------------------------------------------------------------------------
 const E = 'assets/ljud/effekter/';
-const VOL = f => /^rav-gullig\/rav-gullig-8/.test(f) ? 0.7 : /^rav-/.test(f) ? 0.85 : /^(glitter|tindra|glimt)/.test(f) ? 0.85 :
+const VOL = f => /^rav-gullig(-en)?\/rav-gullig-8/.test(f) ? 0.7 : /^rav-/.test(f) ? 0.85 : /^(glitter|tindra|glimt)/.test(f) ? 0.85 :
   /^(tass|smasteg)/.test(f) ? 0.7 : /^borsta/.test(f) ? 0.9 : /^(rull|plupp|swoosh|slick)/.test(f) ? 0.9 : 1.0;
 function ljud() {
   const ut = [];
   for (const r of RAD) {
-    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/raven-borstar-tanderna/${ROSTER[n - 1][0]}.m4a`, vol: 2.5 });
+    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/raven-borstar-tanderna${X}/${ROSTER[n - 1][0]}.m4a`, vol: 2.5 });
     for (const [f, o, v] of r.ljud || []) if (f && !/^(krita-ritar|skogsljud|badrumsljud)\//.test(f))
       ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: VOL(f) * (v != null ? v / 0.7 : 1) });
   }
@@ -577,8 +579,8 @@ function ljud() {
 window.seek = t => { window.stilla = true; rita(t); };
 window.ready = (async () => {
   LF = Object.fromEntries(await Promise.all(Object.entries({ liten: LITEN, stor: STOR, lagom: LAGOM }).map(async ([n, u]) => [n, await linjeFargAv(u)])));
-  const J = await (await fetch('/avsnitt/055-raven-borstar-tanderna/scener/badet/rader.json')).json();
-  ROSTER = J.ROST; RAKNA = J.RAKNA; PLUTT = J.PLUTT; let acc = 0;
+  const J = await (await fetch(`/avsnitt/055-raven-borstar-tanderna/scener/badet/rader${X}.json`)).json();
+  ROSTER = J.ROST; RAKNA = J.RAKNA; PLUTT = J.PLUTT; ORD = J.ORD; let acc = 0;
   RAD = J.RADER.filter(r => r.id !== '00').map(r => { const s = acc; acc += r.d; return { ...r, s }; });
   RR = Object.fromEntries(RAD.map(r => [r.id, r]));
   DURATION = acc + SVART; window.DURATION = DURATION;

@@ -9,14 +9,18 @@ import { existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, extname } from 'node:path';
 import { homedir, tmpdir } from 'node:os';
-import { RADER, ROST, UPPSKATTAD, RAKNA, PLUTT } from './rader.mjs';
+import { RADER, ROST, UPPSKATTAD, RAKNA, PLUTT, ORD, EN } from './rader.mjs';
 const { chromium } = await import(join(homedir(), '.claude/skills/launch-video/scripts/node_modules/playwright/index.mjs'));
 
 const HÄR = new URL('./', import.meta.url).pathname, ROT = new URL('../../../', import.meta.url).pathname;
 const EFF = ROT + 'assets/ljud/effekter/', RÖST = ROT + 'assets/ljud/roster/raven-borstar-tanderna/';
 // scenens tider (grind 6): scener/badet/rader.json
+// EN=1 node …/bygg.mjs: bara rader-en.json (engelska versionen), inga stillbilder eller tabeller. Djurljud med en engelsk fil
+// (effekter/<familj>-en/, samma filnamn: rävens hej och hej då) byts till den.
+const enLjud = ljud => ljud && ljud.map(([f, ...r]) => [f && existsSync(EFF + f.replace('/', '-en/') + '.m4a') ? f.replace('/', '-en/') : f, ...r]);
 await mkdir(HÄR + '../scener/badet', { recursive: true });
-await writeFile(HÄR + '../scener/badet/rader.json', JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST, RAKNA, PLUTT }));
+await writeFile(HÄR + `../scener/badet/rader${EN ? '-en' : ''}.json`, JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud: EN ? enLjud(ljud) : ljud })), ROST, RAKNA, PLUTT, ORD }));
+if (EN) process.exit(0);
 let t = 0; for (const r of RADER) { r.t = t; t += r.d; }
 const LANGD = t, tid = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
 

@@ -7,7 +7,9 @@
 // Malins repliker, uppmätta (ffprobe, −3 dBFS, tagning 1 2026-11-25, grind 3 godkänd). Filnamn och text ur ../rost.txt,
 // längderna ur ../rost-langder.txt. Mät om dem om tagningen byts. Pauserna är manusets.
 export const UPPSKATTAD = false;
-export const ROST = [
+// EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : [
   ['01-kritan-ritar', 1.83, 'Kritan ritar …'],
   ['02-vad-blir-det', 2.09, 'Hm … vad blir det nu?'],
   ['03-en-tandborste', 2.18, 'Oj! En tandborste!'],
@@ -64,8 +66,15 @@ export const ROST = [
 export const L = n => ROST[n - 1][1];
 // var räkneorden börjar i replikerna (whisper ord för ord, ../manus.md grind 3): ett borstdrag per ord, blåbären borta på "tre".
 // 32:s "två" var osäkert hos whisper (3,73); här mitt emellan. Mät om om tagningen byts.
-export const RAKNA = { 31: [3.73, 4.47, 5.32], 32: [3.49, 4.32, 5.25], 33: [3.96, 4.77, 5.66] };   // "ett, två, tre" i tagningen 2026-11-25 (pauser + whisper)
-export const PLUTT = 2.66;   // "plutt!" i 30-plutt: klicken växer där
+// Alla ordtider inne i replikerna (receptändring 3): rakna = "ett, två, tre"/"one, two, three" i 31–33, plutt = "plutt!"/"plop!" i 30,
+// tre = de tre borstarna i 49 (liten, jättestor, lagom / "Too small", "too big", "just right"; scenens rad '9').
+// Engelska 2026-12-04: whisper (-ml 1) hamnade ett ord för sent i 31–33, så orden är tagna ur pauserna (energi per 25 ms).
+export const ORD = EN
+  ? { rakna: { 31: [2.73, 3.38, 3.85], 32: [2.90, 3.52, 3.95], 33: [2.65, 3.17, 3.52] }, plutt: 1.90, tre: [0.10, 1.68, 3.40] }
+  : { rakna: { 31: [3.73, 4.47, 5.32], 32: [3.49, 4.32, 5.25], 33: [3.96, 4.77, 5.66] },   // "ett, två, tre" i tagningen 2026-11-25 (pauser + whisper)
+      plutt: 2.66,   // "plutt!" i 30-plutt: klicken växer där
+      tre: [0.2, 1.11, 2.59] };   // whisper: liten, jättestor, lagom
+export const RAKNA = ORD.rakna, PLUTT = ORD.plutt;
 
 // Rävens röst: rav-gullig (känsla 1 hej, 2 förtjust, 3 kort fniss, 4 mysig suck, 5 nyfiken, 6 trumpen, 7 pratar, 8 hej då;
 // N, Nb, Nc, Nd = fyra tagningar; 1 och 8 säger "Hej!"/"Hej då!") och rav-fniss (långt, 1 = "hahaha"). Gjorda av
