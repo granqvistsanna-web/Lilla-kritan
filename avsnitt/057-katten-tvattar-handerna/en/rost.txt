@@ -7,27 +7,27 @@
 07-rod-tass-gul-tass  [laughs] Oh my! A red paw… and a yellow paw!
 08-har-du-malat  [curious] Did you paint with your paws, kitty?
 09-ja-vad-kul  [happy] Oh, fun!
-10-tassar-pa-golvet  [chuckles] Look! Red and yellow paw prints all over the floor!
+10-tassar-pa-golvet  [chuckles] Look! Red and yellow paw prints on the floor!
 11-ska-vi-tvatta  [cheerful] Do you want to wash the paint off your paws?
 12-ja-bra-ide  [happy] Good idea!
-13-bara-vatten  [warm] The paws go under the water. Splash, splash…
-14-fargen-sitter-kvar  [curious] Hmm. The paint is still on the paws.
-15-sitter-fast  [chuckles] Uh-oh. The paint just won't come off!
+13-bara-vatten  [warm] Paws in the water. Splash!
+14-fargen-sitter-kvar  [curious] Hmm. Still red and yellow!
+15-sitter-fast  [chuckles] Uh-oh. It won't come off!
 16-inte-roligt  [warm] Aww, that's no fun.
 17-vad-gor-vi-nu  [curious] Hmm… how can we get the paint off?
-18-kritan-ritar-nagot  [happy] Look! The crayon is drawing something on the sink.
+18-kritan-ritar-nagot  [happy] Look! The crayon is drawing something!
 19-en-tval  [happy] A bar of soap! Here you go, kitty.
 20-luktar-gott  [happy sigh] Mmm, it smells so good!
 21-saga-tack  [happy] Thank you, crayon!
-22-tack  [cheerful] Time to wash!
-23-mycket-skum  [happy] The kitty washes with soap. Whoa! So many bubbles!
+22-tack  [cheerful] Let's wash!
+23-mycket-skum  [happy] Soap! Whoa, so many bubbles!
 24-skumskagg  [laughs] Ha-ha! A bubble beard!
 25-jasa-roligt  [chuckles] Oh! Is that funny, kitty?
 26-roda-tassen  [happy] First, the red paw. Scrub, scrub… gone!
 27-gula-tassen  [happy] And now the yellow paw. Scrub, scrub… gone!
 28-rena-tassar  [warm] Squeaky-clean paws!
 29-sa-fina  [happy] Ooh, so pretty!
-30-lite-blatt-kvar  [curious] Hmm… there's still a little blue somewhere. The kitty has no clue!
+30-lite-blatt-kvar  [curious] Hmm… there's still a little blue somewhere. Where is it, kitty?
 31-kan-du-hjalpa  [warm] Can you help the kitty? Can you see the blue spot?
 32-ja-dar-pa-orat  [happy] There it is! On the ear!
 33-tvatta-borta  [happy] Now the ear. Scrub, scrub… gone!
@@ -36,7 +36,7 @@
 36-torka-torka  [happy sigh] Now the towel. Pat, pat… all dry!
 37-vad-har-du-malat  [curious] So… what did you paint, kitty?
 38-far-vi-se  [curious] Oh, really? Can we see it?
-39-kritan-ritar-igen  [happy] Look! The crayon is drawing the kitty's painting on the wall.
+39-kritan-ritar-igen  [happy] Look! The crayon is drawing it on the wall!
 40-tassar-rod-gul-bla  [happy] Paw prints! A red one, a yellow one… and a blue one!
 41-fin-malning  [warm] What a beautiful painting! Thank you, crayon!
 42-roligt-att-tvatta  [warm] Did you have fun washing your paws?
