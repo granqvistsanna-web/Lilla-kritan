@@ -3,17 +3,17 @@
 03-oj-en-toarulle  [happy] Oh! A roll of toilet paper!
 04-hej-kaninen  [happy] Hi there, little bunny!
 05-vad-gor-du  [warm] What are you doing?
-06-leker-med-bollen  [happy] Oh, fun! The bunny is playing ball!
+06-leker-med-bollen  [happy] Oh, playing ball! Fun!
 07-behover-du-kissa  [curious] Uh-oh! Wiggle, wiggle! Do you need to pee?
-08-leka-mer  [chuckles] No? The bunny wants to play some more.
+08-leka-mer  [chuckles] No? Okay, more ball first!
 09-vickar-annu-mer  [warm] Oh my! Now even more wiggles!
-10-du-behover-kissa  [warm] Aha! The bunny needs to pee! Okay, let's go to the potty.
-11-bollen-kan-vanta  [cheerful] The ball goes right next to the potty. It can wait!
+10-du-behover-kissa  [warm] Aha! Time to pee! Okay, little bunny, let's go to the potty.
+11-bollen-kan-vanta  [cheerful] Ball by the potty. There! It can wait for you.
 12-satta-dig-pa-pottan  [warm] Do you want to sit on the potty now?
 13-ja-vad-bra  [happy] Oh, good!
-14-nu-sitter-du  [warm] There! The bunny is sitting on the potty.
-16-svart-att-sitta-still  [warm] Hmm. It's hard to sit still and wait.
-17-kritan-ritar-nagot  [happy] Look! The crayon is drawing something by the potty.
+14-nu-sitter-du  [warm] There! All set on the potty.
+16-svart-att-sitta-still  [warm] Hmm. Sitting still is hard, huh?
+17-kritan-ritar-nagot  [happy] Look! The crayon is drawing something!
 18-en-bok  [happy] A book! A picture book! Here you go, little bunny.
 19-tack-kritan-1  [happy] Thank you, crayon!
 20-oj-en-morot  [happy] Ooh! A carrot!
@@ -22,18 +22,18 @@
 24-titta-kanin-pa-potta  [happy] Look! A little bunny on a potty!
 25-precis-som-du  [laughs] Just like you!
 26-vanta-3  [playful] Wait… wait…
-27-kissade-i-pottan  [happy] Yay! The bunny went pee in the potty!
+27-kissade-i-pottan  [happy] Yay! Pee in the potty!
 28-sa-bra  [warm] Great job, bunny!
 29-var-ar-toarullen  [curious] Time for some toilet paper. Hmm… where did it go?
 30-kan-du-hjalpa  [warm] Can you help the bunny? Where's the toilet paper?
 31-ja-dar-bakom-toaletten  [happy] There it is! Behind the toilet!
-32-hamtar-toarullen  [cheerful] The bunny goes to get the toilet paper. Hop, hop!
-33-torka-klart  [warm] Time to wipe with the paper. Wipe, wipe… all done!
-34-tommer-pottan  [cheerful] Now the bunny empties the potty into the toilet.
-35-spolar  [playful] And flush it all away. Whoosh!
+32-hamtar-toarullen  [cheerful] Let's get the toilet paper. Hop, hop!
+33-torka-klart  [warm] Time to wipe. Wipe, wipe, wipe… all done!
+34-tommer-pottan  [cheerful] Pick up the potty… and into the toilet it goes!
+35-spolar  [playful] Push the button… whoosh!
 36-hej-da-kisset  [chuckles] Bye-bye, pee-pee!
-37-tvattar-tassarna  [happy] Time to wash those paws! Soap and water. Scrub, scrub!
-38-torkar-tassarna  [happy sigh] Then dry them on the towel. There we go!
+37-tvattar-tassarna  [happy] Paws in the water! Soap… scrub, scrub!
+38-torkar-tassarna  [happy sigh] Now the towel! Rub, rub… there we go!
 39-kritan-ritar-igen  [happy] Look! The crayon is drawing again.
 40-en-stjarna  [happy] A star! A sticker just for you!
 41-var-vill-du-satta  [curious] Where do you want to put the star?
