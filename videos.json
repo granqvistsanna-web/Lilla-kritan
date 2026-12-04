@@ -6547,5 +6547,352 @@
    ]
   ],
   "manusAt": "2026-12-04 21:57"
+ },
+ "058-en": {
+  "name": "Pandan leker ute (engelska)",
+  "status": "plan",
+  "manus": [
+   [
+    "01-kritan-ritar",
+    "Kritan ritar …",
+    "[warm] Here comes the crayon."
+   ],
+   [
+    "02-vad-blir-det",
+    "Hm … vad blir det nu?",
+    "[curious] Hmm… what's it going to be?"
+   ],
+   [
+    "03-oj-en-gungand",
+    "Oj! En gungand!",
+    "[happy] Oh! A rocking duck!"
+   ],
+   [
+    "03b-vilken-farg-gunganden",
+    "Vilken färg har gunganden?",
+    "[curious] What color is the rocking duck?"
+   ],
+   [
+    "03c-gul-gungand",
+    "Gul! En gul gungand.",
+    "[happy] Yellow! A yellow rocking duck."
+   ],
+   [
+    "04-hej-pandan",
+    "Hej, pandan! Hej, hej!",
+    "[happy] Hi there, little panda!"
+   ],
+   [
+    "04b-roligt-att-du-kom-ut",
+    "Vad roligt att du kom ut, pandan!",
+    "[warm] Oh, I'm so glad you're here!"
+   ],
+   [
+    "05-vill-du-leka-ute",
+    "Vill du leka ute, pandan?",
+    "[cheerful] Want to play outside?"
+   ],
+   [
+    "06-vad-kul-nu-leker-vi",
+    "Ja, vad kul! Nu leker vi!",
+    "[happy] Oh, fun! Let's play!"
+   ],
+   [
+    "07-vad-sager-du",
+    "Vad säger du, pandan?",
+    "[curious] What's that, little panda?"
+   ],
+   [
+    "08-inget-att-leka-med",
+    "Har du inget att leka med?",
+    "[warm] Nothing to play with?"
+   ],
+   [
+    "09-massor-av-saker",
+    "Hm … det finns ju massor av saker på lekplatsen.",
+    "[curious] Hmm… there are lots of things at the playground."
+   ],
+   [
+    "09b-vill-du-gunga",
+    "Vill du gunga på gunganden?",
+    "[curious] Want a ride on the rocking duck?"
+   ],
+   [
+    "09c-inte-nu-okej",
+    "Inte nu? Okej.",
+    "[warm] Not now? Okay."
+   ],
+   [
+    "09d-vill-du-leka-i-sandladan",
+    "Vill du leka i sandlådan?",
+    "[curious] Want to play in the sandbox?"
+   ],
+   [
+    "09e-inte-det-heller",
+    "Inte det heller.",
+    "[warm] Not that either, huh?"
+   ],
+   [
+    "10-naha-oj-da",
+    "Nähä. Oj då.",
+    "[warm] Aww. Oh, dear."
+   ],
+   [
+    "11-vad-ska-pandan-leka-med",
+    "Hm … vad ska pandan leka med?",
+    "[curious] Hmm… what can the panda play with?"
+   ],
+   [
+    "12-kritan-ritar-nagot",
+    "Titta! Kritan ritar något på marken.",
+    "[happy] Look! The crayon is drawing something on the ground."
+   ],
+   [
+    "13-en-boll",
+    "En boll! Varsågod, pandan.",
+    "[happy] A ball! Here you go, little panda."
+   ],
+   [
+    "14-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "14b-vilken-farg-bollen",
+    "Vilken färg har bollen?",
+    "[curious] What color is the ball?"
+   ],
+   [
+    "14c-rod-boll",
+    "Röd! En röd boll.",
+    "[happy] Red! A red ball."
+   ],
+   [
+    "15-puffar-pa-bollen",
+    "Oj! Du puffar på bollen med tassen!",
+    "[surprised] Whoa! A little push with the paw!"
+   ],
+   [
+    "16-bollen-gungar",
+    "Oj! Bollen gungar på gunganden!",
+    "[laughs] Oh! The ball is riding the rocking duck!"
+   ],
+   [
+    "16b-gung-gung-bollen",
+    "Gung, gung, bollen!",
+    "[playful] Rock, rock, little ball!"
+   ],
+   [
+    "16c-vill-du-ocksa-gunga",
+    "Vill du också gunga, pandan?",
+    "[curious] Do you want a turn too, little panda?"
+   ],
+   [
+    "16d-sen-forst-bollen",
+    "Sen! Först leker vi med bollen.",
+    "[warm] Later! First, let's play with the ball."
+   ],
+   [
+    "17-ska-bollen-rulla",
+    "Ska bollen rulla nu, pandan?",
+    "[cheerful] Ready to roll the ball?"
+   ],
+   [
+    "18-ja-bra-ide",
+    "Ja, bra idé!",
+    "[happy] Yes! Good idea!"
+   ],
+   [
+    "19-i-sandladan",
+    "Bollen rullar. Rulla, rulla … där! I sandlådan.",
+    "[happy] Off it goes! Roll, roll… there! In the sandbox."
+   ],
+   [
+    "19b-full-av-sand",
+    "Oj, bollen är full av sand!",
+    "[laughs] Ha-ha! The ball is all sandy!"
+   ],
+   [
+    "20-bakom-gunganden",
+    "Rulla, rulla … där! Bakom gunganden.",
+    "[happy] Roll, roll… there! Behind the rocking duck."
+   ],
+   [
+    "20b-ser-du-bollen",
+    "Ser du bollen, pandan? Ja, där är den!",
+    "[curious] Do you see the ball, little panda? Yes! There it is!"
+   ],
+   [
+    "21-bollen-ar-borta",
+    "Oj, nu är bollen borta. Pandan vet inte var bollen är.",
+    "[surprised] Uh-oh! The ball is gone! Where did it go?"
+   ],
+   [
+    "22-kan-du-hjalpa",
+    "Kan du hjälpa pandan? Kan du se var bollen är?",
+    "[warm] Can you help the panda? Can you find the ball?"
+   ],
+   [
+    "23-bakom-tradet",
+    "Ja, där! Bakom trädet!",
+    "[happy] There! Behind the tree!"
+   ],
+   [
+    "24-bollen-rullar-fram",
+    "Bollen rullar fram. Rulla, rulla … där!",
+    "[happy] Here it comes! Roll, roll… there!"
+   ],
+   [
+    "25-bollen-ar-tillbaka",
+    "Bollen är tillbaka! Nu är pandan glad.",
+    "[happy] The ball is back! One happy panda!"
+   ],
+   [
+    "26-puffade-hogt",
+    "Oj! Du puffade bollen högt!",
+    "[surprised] Whoa! Way up high!"
+   ],
+   [
+    "27-fastnade-i-tradet",
+    "Oj! Bollen fastnade uppe i trädet!",
+    "[surprised] Oh no! The ball is stuck up in the tree!"
+   ],
+   [
+    "28-kan-du-na-bollen",
+    "Kan du nå bollen, pandan?",
+    "[curious] Can you reach it, little panda?"
+   ],
+   [
+    "29-tradet-ar-for-hogt",
+    "Nej, trädet är för högt.",
+    "[warm] Nope. Too high."
+   ],
+   [
+    "30-puffar-pa-tradet",
+    "Du puffar på trädet med tassen.",
+    "[playful] A push on the tree with the paw."
+   ],
+   [
+    "31-ett-apple",
+    "Oj! Ett äpple ramlade ner!",
+    "[surprised] Oh! An apple fell down!"
+   ],
+   [
+    "32-applet-rullade-ivag",
+    "Oj då. Äpplet rullade iväg.",
+    "[chuckles] Oops! The apple rolled away."
+   ],
+   [
+    "33-vilken-farg",
+    "Vilken färg har äpplet?",
+    "[curious] What color is the apple?"
+   ],
+   [
+    "34-ar-det-gront",
+    "Är det grönt? Nej.",
+    "[playful] Is it green? No!"
+   ],
+   [
+    "35-ar-det-gult",
+    "Är det gult? Nej.",
+    "[playful] Is it yellow? No!"
+   ],
+   [
+    "36-det-ar-rott",
+    "Det är rött! Precis som bollen.",
+    "[happy] It's red! Just like the ball."
+   ],
+   [
+    "37-rott-apple-rod-boll",
+    "Ett rött äpple och en röd boll.",
+    "[warm] A red apple and a red ball."
+   ],
+   [
+    "38-rullar-ocksa-ivag",
+    "Hm … om bollen ramlar ner, då rullar den också iväg.",
+    "[curious] Hmm… if the ball falls down, it will roll away too."
+   ],
+   [
+    "39-kritan-ritar-under-tradet",
+    "Titta! Kritan ritar något under trädet.",
+    "[happy] Look! The crayon is drawing something under the tree."
+   ],
+   [
+    "40-en-hink",
+    "En hink! Då landar bollen i hinken.",
+    "[happy] A bucket! Now the ball can land in the bucket."
+   ],
+   [
+    "41-tack-for-hinken",
+    "Tack för hinken, kritan!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "42-puffa-en-gang-till",
+    "Puffa en gång till!",
+    "[playful] One more push!"
+   ],
+   [
+    "43-rakt-ner-i-hinken",
+    "Där kommer bollen! Rakt ner i hinken!",
+    "[happy] Down comes the ball… right into the bucket!"
+   ],
+   [
+    "44-ska-du-smaka",
+    "Ska du smaka på äpplet, pandan?",
+    "[cheerful] Want a taste of the apple, little panda?"
+   ],
+   [
+    "45-mums-vad-gott",
+    "Mums! Vad gott!",
+    "[happy] Yum! So good!"
+   ],
+   [
+    "45b-nu-far-pandan-gunga",
+    "Nu får pandan gunga!",
+    "[happy] Now it's the panda's turn!"
+   ],
+   [
+    "46-nu-gungar-pandan",
+    "Nu gungar pandan. Gung … gung …",
+    "[warm] Here we go! Rock… rock."
+   ],
+   [
+    "46b-kul-att-gunga",
+    "Är det kul att gunga, pandan?",
+    "[curious] Do you like rocking, little panda?"
+   ],
+   [
+    "46c-vad-mysigt",
+    "Vad mysigt!",
+    "[happy sigh] Aww, so cozy!"
+   ],
+   [
+    "47-var-det-roligt",
+    "Var det roligt att leka ute?",
+    "[warm] Did you have fun playing outside?"
+   ],
+   [
+    "48-ja-det-tyckte-jag",
+    "Ja, det tyckte jag också!",
+    "[happy] Me too!"
+   ],
+   [
+    "49-hej-da-pandan",
+    "Hej då, pandan! Hej då, bollen!",
+    "[happy] Bye-bye, little panda! Bye, red ball!"
+   ],
+   [
+    "49b-hej-da-gunganden",
+    "Hej då, gunganden!",
+    "[happy] And bye, rocking duck!"
+   ],
+   [
+    "50-vi-ses-snart",
+    "Hej då! Vi ses snart! [giggles]",
+    "[warm] See you soon!"
+   ]
+  ],
+  "manusAt": "2026-12-04 21:57"
  }
 }
