@@ -1,8 +1,8 @@
 # TikTok – lilla kritan
 
-Befintliga Shorts, inga nya renderingar. Filerna ligger i iCloud Drive/Lilla Kritan/`TikTok/` med nummer i postningsordning, så de kan läggas upp från telefonen. Sanna postar själv i appen. Varje rubrik har ett föreslaget datum.
+Befintliga Shorts, inga nya renderingar. Filerna ligger i iCloud Drive/Lilla Kritan/`TikTok/` med nummer i postningsordning, så de kan läggas upp från telefonen. Varje rubrik har sitt datum. Omgång 1 ligger i TikTok Studio, omgång 2 är förslag.
 
-- **Omgång 1 (01–10, gjord 2026-12-04):** jul-luckor 1 och 4 och ett urval av Gissa, Borsta och Gula. Ett klipp om dagen, 4–13 dec.
+- **Omgång 1 (01–10, gjord 2026-12-04):** jul-luckor 1 och 4 och ett urval av Gissa, Borsta och Gula. 01 och 02 publicerades 4 dec kl. 11, 03–10 är schemalagda 5–12 dec kl. 17 med AI-etiketten på.
 - **Omgång 2 (11–37, gjord 2026-12-04):** resten av jul-luckorna, Blinka och alla andra Borsta. Varje lucka postas samma dag som luckan, alltså två klipp den 6, 7, 8 och 12 dec. Borsta jul kommer först 20 dec, när lucka 20 med hela sången har öppnats. De övriga fyller dagarna emellan, till och med 5 jan.
 
 **Samma för alla:**
@@ -26,7 +26,7 @@ Lucka 1 i Lilla Kritans julkalender – hela luckan finns på YouTube: lilla kri
 #lillakritan #julkalender #barnsång #småbarn #jul
 ```
 
-### 02 – Lucka 4 – Grisen och björnen åker · 5 dec
+### 02 – Lucka 4 – Grisen och björnen åker · 4 dec
 ```
 Björnen sätter sig där bak, och nu åker pulkan över kullarna 🛷 Kan ni säga wiii?
 
@@ -35,14 +35,14 @@ Lucka 4 i Lilla Kritans julkalender – hela luckan finns på YouTube: lilla kri
 #lillakritan #julkalender #barnsång #småbarn #jul
 ```
 
-### 03 – Gissa – ko · 6 dec
+### 03 – Gissa – ko · 5 dec
 ```
 Vad ritar kritan? 🖍️ En stor kropp på fyra ben, och sedan kommer fläckarna … Gissa i pausen och säg muu med!
 
 #lillakritan #gissateckningen #småbarn #barnsång #rita
 ```
 
-### 04 – Borsta – Katten · 7 dec
+### 04 – Borsta – Katten · 6 dec
 ```
 Borsta tänderna med katten! 🐱🪥 Gapa stort och borsta uppe och nere, en gång till – rena tänder, hurra!
 
@@ -51,14 +51,14 @@ Hela tandborstsången finns på YouTube: lilla kritan
 #lillakritan #borstatänderna #barnsång #småbarn #tandborstning
 ```
 
-### 05 – Gissa – brandbil · 8 dec
+### 05 – Gissa – brandbil · 7 dec
 ```
 Vad ritar kritan? 🖍️ En röd kropp, en hytt, ett blått ljus och hjul … Gissa i pausen och säg ijo ijo!
 
 #lillakritan #gissateckningen #småbarn #brandbil #rita
 ```
 
-### 06 – Gula – Upp till solen · 9 dec
+### 06 – Gula – Upp till solen · 8 dec
 ```
 Upp, upp, upp – till solen! 🚁☀️ Helikoptern snurrar och flyger upp, och solen bjuder på en banan. Ropa "Gul-li-gul!" med!
 
@@ -67,28 +67,28 @@ Hela gula sången finns på YouTube: lilla kritan
 #lillakritan #barnsång #färger #småbarn #gul
 ```
 
-### 07 – Gissa – anka · 10 dec
+### 07 – Gissa – anka · 9 dec
 ```
 Vad ritar kritan? 🖍️ En rund kropp och två små ben … Gissa i pausen och säg kvack med!
 
 #lillakritan #gissateckningen #småbarn #barnsång #rita
 ```
 
-### 08 – Gissa – bil · 11 dec
+### 08 – Gissa – bil · 10 dec
 ```
 Vad ritar kritan? 🖍️ En lång kropp, ett tak och två fönster … Gissa i pausen och säg tut tut!
 
 #lillakritan #gissateckningen #småbarn #fordon #rita
 ```
 
-### 09 – Gissa – gris · 12 dec
+### 09 – Gissa – gris · 11 dec
 ```
 Vad ritar kritan? 🖍️ En rosa kropp och en liten knorr … Gissa i pausen och säg nöff med!
 
 #lillakritan #gissateckningen #småbarn #barnsång #rita
 ```
 
-### 10 – Gissa – boll · 13 dec
+### 10 – Gissa – boll · 12 dec
 ```
 Vad ritar kritan? 🖍️ En cirkel som färgläggs … Gissa i pausen och se den studsa, studsa, studsa!
 
