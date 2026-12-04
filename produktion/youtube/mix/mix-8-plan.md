@@ -67,9 +67,11 @@ Mix 4 (https://youtu.be/rvq6PHpKOK0) har miniatyren "Färg- / sånger" och titel
 - **Silver:** sångens instrumentala slut tonar ut under prenumerera-kortet (till sångtid ca 171,5). I mixen klipps den där kortet börjar, med 0,6 s uttoning, alltså ca 3,6 s instrumentalt slut bort. Sanna 4/12: klippet går bra ("Cut is fine").
 - **Turkos** börjar 9,9 s in, där introts egen kritövergång har öppnat, så att mixens regnbåge inte läggs på en annan övergång.
 
+## Slutbygget (4/12 14:12)
+
+Alla sex sånger är slutfilmer: 008 (`avsnitt-008-final.mp4`, 13:22), 014 v2 (scenerna slutrenderade 1080p30 4/12, `avsnitt-014-v2-grovklipp.mp4`), 006 v2, 012 (`mix-8/bla-sangen.sh`, kopia av Mix 6:s skript på 012:s slutfilm med blåbären), 071 (`avsnitt-071.mp4`, 1920, byggd ur de slutrenderade scenerna) och 070 (`avsnitt-070.mp4`). Samma längder som utkastet, så klipptiderna i `delar.sh` gäller. `mix-8.mp4`: 19:26, 1080p30, −14,1 LUFS, QA ren (svart bara i slutets uttoning). Förra bygget: `mix-8-forra.mp4`.
+
 ## Kvar
 
-1. 070 och 071 godkända och slutrenderade; byt filerna i `delar.sh` och mät om slutet (kortets början).
-2. Sanna tittar på utkastet (skarvarna).
-3. Slutbygget, QA (`qa-film.sh`), feedbacksidan.
-4. `mix-8/youtube.md` (aldrig "lugn", aldrig "bebisar", prenumerera-raden sist). Miniatyren är gjord 4/12 (`mix-8/thumbnail/miniatyr-strimma.png`).
+1. Sanna tittar på mixen (skarvarna).
+2. Ladda upp; Mix 4 döps om till "Färgsånger 1".
