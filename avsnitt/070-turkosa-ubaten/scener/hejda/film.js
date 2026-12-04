@@ -4,25 +4,26 @@
 
 // Samlingens fyra märken (bild 35) står kvar i raden överst första sekunden och tonar bort. MARKEN ska stå där samlingen lämnar dem.
 const MARKEN = [[LAG + 'saker/fisk.png', 615 / 803], [LAG + 'saker/korall-turkos.png', 323 / 291], ['/assets/rekvisita/snacka-turkos/cut/snacka-turkos.png', 903 / 997], [LAG + 'saker/sten.png', 520 / 600]];
-const RAD4 = i => [960 + 250 * (i - 1.5), 540];   // samma rad som sista refrängens samling (mitt i bild, 2026-12-03)
+const RAD4 = i => [960 + 290 * (i - 1.5), 540];   // samma rad och storlek (d 260) som sista refrängens samling (mitt i bild, 2026-12-03)
 // Sång v4 går i ca 86 bpm (slag 0,696 s, ett slag 145,44; mätt i ljudet 2026-12-03), kit.js takt() i v2:s 107 bpm. takt4 = slaget i v4,
 // ubL = ubåtens gupp på v4-slaget (kit:s ubLage med en v2-tid som ligger på samma slagfas).
 // v6 (2026-12-03 kväll; förut v5): slaget i v6 (0,6235 s, en baskagge 143,66 i v6, uppmätt 140,54–154,89), v4-tiden ur VARP.hejda omräknad till v6 med tid45.
 const takt4 = S => (tid45('hejda', varpTill3(VARP.hejda, S) ?? S + 8.6) - 143.66) / 0.6235;
 const ubL = (S, sjunk = 0) => ({ ...ubLage(slag(takt4(S)), sjunk), rot: -2 + 0.8 * Math.sin(S * .8) });
 // Märkena slutar med sista refrängen (Sanna 2026-12-03: raden står nu mitt i bild, och här skulle den tona bort över ubåten).
-const marken = S => true ? '' : MARKEN.map(([bild, hb], i) => { const [x, y] = RAD4(i); return klistermarke(S, { x, y, d: 220, t0: 120, t1: 131.0, bild, hb, skiva: '#D8F5F0', tilt: [-5, 4, -4, 5][i], gnistor: false }); }).join('');
+// QA 4/12 (2:40): klippet från samlingen till ubåten var hårt. Nu fortsätter bild 36 samlingen: samma rev, samma rad märken, ingen ubåt,
+// och på "upp" stiger märkena med bubbelväggen, som tar oss upp till stranden (spegelbild av dyket 0:32, där väggen tar oss ner).
+const marken = S => S >= BYT37 ? '' : MARKEN.map(([bild, hb], i) => { const [x, y] = RAD4(i), u = ease(del(VAGG + 0.04 * i, VAGG + 0.75 + 0.04 * i, S));
+  return klistermarke(S, { x, y: y - 760 * u * u, d: 260, t0: 120, bild, hb, skiva: '#D8F5F0', tilt: [-5, 4, -4, 5][i] + 8 * u * (i % 2 ? 1 : -1), gnistor: false }); }).join('');
 
-// 36: helbild långa revet. "upp" 131,1: ubåten stiger med nosen upp, bubblorna börjar; bubbelväggen (131,1–132,3) täcker bilden kring 131,7
+// 36: helbild långa revet med märkena (samlingen fortsätter, ingen ubåt). "upp" 131,1: bubblor ur revet, märkena stiger, bubbelväggen (131,1–132,3) täcker bilden kring 131,7
 const UPP36 = 131.1, VAGG = 131.1, BYT37 = 131.7;
-// Stigningen är lugnare (Sanna 2026-12-03: "går för fort"): 380 px på 1,3 s, förut 520 px på 1,0 s; bubbelväggen täcker resten.
+// Revet står där sista refrängen slutar: panS här ligger 841 px före sista refrängens panX vid skarven (mätt 4/12: 26427,6 mot 25574,0, minus 0,07 s fart).
+const PAN36 = 841;
 function b36(S) {
   TURKV = () => 1;   // revet är kvar turkost efter "Allt är turkos" (drama 2 #1)
-  kam(1, 960, 540); const s = del(UPP36 - 0.3, UPP36 + 1.0, S); revLangBak(S, panS(S), { djup: 0.6 * (1 - s) }); const u = resaLage(S, { y: 560 - 380 * s ** 1.3, rot: -2 - 9 * del(UPP36 - 0.2, UPP36 + 0.25, S) });
-  const h = del(UPP36 - 0.3, UPP36, S);
-  ubat(F(), u.x, u.y, u.k, { rot: u.rot, under: true, prop: 360 * S, surr: 1, alma: ALMA(S, [[0, 'glad'], [130.6, 'jatteglad']], { armar: [40 * h, 40 * h] }), nalle: NALLE(S) });
-  revLangFram(S, panS(S)); ra(O(), 'fartbubblor', fartbubblor(S, 1, .6));
-  const [px, py] = ubSak(u, [0, 300]); ra(R(), 'blubb', puff(S, 131.0, px, py, 6, 24, { liv: 0.8, upp: 240, sprid: 14 }));
+  kam(1, 960, 540); const pan = panS(S) - PAN36; revLangBak(S, pan, { djup: 0.6 }); revLangFram(S, pan);
+  ra(R(), 'blubb', puff(S, 131.0, 960, 1000, 9, 26, { liv: 0.9, upp: 420, sprid: 600 }));   // bubblor ur revet på "upp"
   ra(O(), 'revglitter', revGlitter(S, varpTid(VARP.hejda, 139.04)));   // fortsätter glittret från sista refrängen (andra "turkos")
 }
 
@@ -38,7 +39,7 @@ const hoppFisk = S => { if (S < HOPP_UT - 0.05 || S > HOPP_IN + 0.1) return null
 function b37(S) {
   const k = del(BYT37, UPP37, S), u = { ...ubL(S, mix(260, 0, k) - 24 * bula(S, UPP37 - 0.05, 0.35)), rot: mix(-10, -2, k) };
   // Sanna 2026-12-03, 2:46 "more zoom to monkey": efter fiskhoppet glider kameran in mot apan i fönstret (z 1 → 1,7) och stannar där till klippet.
-  const [mx, my] = fonsterMitt(u), zi = ease(del(Math.max(HOPP_IN + 0.15, 134.0), 135.1, S)); kam(mix(1, 1.7, zi), mix(960, mx - 90, zi), mix(540, my - 15, zi)); strandBak(S);
+  const zi = ease(del(Math.max(HOPP_IN + 0.15, 134.0), 135.1, S)); kam(mix(1, 1.25, zi), mix(960, 812, zi), mix(540, 648, zi)); strandBak(S);   // QA 4/12 (2:44): elefanten och alpackan hela i bild, apan i fönstret till höger (förut z 1,7 mot apan)
   const w = del(DA - 0.3, DA + 0.1, S) * (1 - del(135.6, 136.0, S)), va = w * (50 + 18 * svingV(Math.max(0, S - DA - 0.1)));   // apan vinkar med armen i fönstret, framför kroppen (fram), aldrig bakom (Sanna 4/12: "monkey arms never behind body on wave")
   const o = Math.max(...BL37.map(t0 => bula(S, t0 - 0.05, 0.4)));
   const e = strandUb(S, u, { alma: { f: oMun(mim(FON, S, [[0, 'jatteglad'], [134.2, 'glad']]), o), p: { armar: [0, va], fram: [0, w], klapp: 1 } }, nalle: { ...NALLE(S), mun: .5 * o } }); vatten(S, e, u);

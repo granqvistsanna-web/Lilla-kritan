@@ -30,7 +30,14 @@ const Z28 = 1.08, CX28 = 889, CY28 = 600;
 const BILD = [[S0, 1, 960, 540], [104.65, 1.6, 960, 700, 'alma'], [106.45, 2.3, 960, 600, 'elsa'], [108.35, 1.6, 960, 680, 'alfons'],
   [110.15, 1, 960, 540], [112.6, Z28, CX28, CY28], [114.75, 1, 960, 540], [116.7, Z28, CX28, CY28]];
 const bildNu = S => { let b = BILD[0]; for (const q of BILD) if (S >= q[0]) b = q; return b; };
-const kamera = bildNu;
+// Helbilderna stod stilla ca 20 s (QA 4/12, 1:55–2:15): nu glider kameran sakta in i dem, och på de tre "Klappa!" klipps det
+// till en närbild per dansare (elefanten, alpackan, apan), på slaget strax före ordet. Halvnära 28 glider bara lite, så att leoparden i hörnet och apan syns hela.
+const KLNAR = [[115.31, 440], [115.72, 960], [116.23, 1480]];
+const kamera = S => { const b = bildNu(S), t0 = b[0];
+  if (t0 === 110.15) { const k = del(110.6, 112.6, S); return [t0, mix(1, 1.1, k), mix(960, 873, k), mix(540, 620, k)]; }
+  if (t0 === 112.6 || t0 === 116.7) { const k = del(t0, t0 + 2.4, S); return [t0, mix(Z28, 1.09, k), mix(CX28, 880, k), mix(CY28, 612, k)]; }
+  if (t0 === 114.75) { const c = KLNAR.findLast(([t]) => S >= t); if (c) return [t0, 1.85, c[1], 650]; }
+  return b; };
 
 // Hoppen: [högst upp (slag), halva tiden i luften (slag)]; högst upp på "upp". Bubblorna poppar när de som hoppar är högst upp.
 const HOPP1 = [[9.5, 0.45], [10.5, 0.45]], HOPP2 = [[17.4, 0.45]], HOPP3 = [[23.5, 0.45], [24.38, 0.3]];   // sista landar vid scenens slut
