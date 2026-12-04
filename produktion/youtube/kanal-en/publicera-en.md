@@ -25,10 +25,10 @@ Egna uppladdningar på **Tiny Crayon TV**. YouTubes flerspråkiga ljudspår (eng
 | 059 Räven plockar blåbär (Blueberry Picking) | klar (4:23) | `miniatyr-strimma-en.png` (slutlängd) | klar 4 dec | |
 | 060 Kaninen går på pottan (Potty Time!) | klar (4:47) | `miniatyr-strimma-en.png` (slutlängd) | klar 4 dec | |
 | 052 Zebran klär på sig | omrenderas (feedback 4/12 kväll), fix-052-en | `miniatyr-strimma-en.png` (fix-052-en uppdaterar tid) | saknas | |
-| 020 Grisen badar (Muddy Bath) | badrumsljudet omgjort, väntar på att den nya filmen rapporteras | rad klar, renderas med slutlängden | saknas | |
-| 023 Björnen tvättar händerna (Clean Paws!) | som 020 | som 020 | saknas | |
-| 054 Lammet badar (Bath Time!) | som 020 | `miniatyr-strimma-en.png` (tid ändras med slutfilmen) | saknas | |
-| 056 Räven lägger sig (Good Night!) | stjärnorna i fönstret görs om, fix-056-en | som 020 | saknas | |
+| 020 Grisen badar (Muddy Bath) | klar utan badrumsljudet (4:38) | `miniatyr-strimma-en.png` (slutlängd) | klar 4 dec, väntar på Sannas granskning | |
+| 023 Björnen tvättar händerna (Clean Paws!) | klar utan badrumsljudet (3:46) | `miniatyr-strimma-en.png` (slutlängd) | klar 4 dec, väntar på Sannas granskning | |
+| 054 Lammet badar (Bath Time!) | klar utan badrumsljudet (5:04) | `miniatyr-strimma-en.png` (slutlängd), nu 5 min | klar 4 dec, väntar på Sannas granskning | |
+| 056 Räven lägger sig (Good Night!) | stjärnorna i fönstret görs om, fix-056-en | rad klar, renderas med slutlängden | saknas | |
 | 065 Våren i boken (Spring) | klar | `miniatyr-bok-en.png` (Kritans bok, ingen längd) | | |
 
 Bilderböckernas engelska miniatyrer har titeln och YouTube-titeln i `verktyg/miniatyr.html` (*… with the Lamb | Little Animal Stories – … | Tiny Crayon TV*) och längden ur slutfilmen (4 dec kväll); ändras filmen till en annan hel minut, ändra `tid` och rendera om. Kapitlen börjar med kritan vid 0:00 (introt ingår, YouTube kräver minst 10 s per kapitel).
