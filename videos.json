@@ -5895,7 +5895,7 @@
  },
  "067-en": {
   "name": "067 Grodan och badbollen i boken (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-titta-en-bok",
@@ -6163,7 +6163,11 @@
     "[warm] And bye-bye, little frog! See you soon!"
    ]
   ],
-  "manusAt": "2026-12-04 19:45"
+  "manusAt": "2026-12-04 19:45",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/067-en-1205-0018.mp4",
+  "duration": 289.2,
+  "rendered": "2026-12-05 00:19",
+  "file": "avsnitt/067-grodan-och-badbollen-i-boken/film/avsnitt-067-en.mp4"
  },
  "073": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-1204-2348.mp4",
