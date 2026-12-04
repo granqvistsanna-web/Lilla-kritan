@@ -5888,5 +5888,277 @@
    ]
   ],
   "manusAt": "2026-12-04 19:45"
+ },
+ "067-en": {
+  "name": "067 Grodan och badbollen i boken (engelska)",
+  "status": "plan",
+  "manus": [
+   [
+    "01-titta-en-bok",
+    "Titta! En bok.",
+    "[warm] Look! A book."
+   ],
+   [
+    "02-sommar-i-boken",
+    "Det är sommar i boken.",
+    "[happy] It's summer in the book!"
+   ],
+   [
+    "03-solen-skiner",
+    "Solen skiner på dammen.",
+    "[warm] The sun is shining on the pond."
+   ],
+   [
+    "04-hej-grodan",
+    "Hej, grodan! Hej, hej!",
+    "[happy] Hello, little frog!"
+   ],
+   [
+    "05-vad-vill-du-gora",
+    "Vad vill du göra i dag, grodan?",
+    "[curious] What would you like to do today, little frog?"
+   ],
+   [
+    "06-leka-vid-dammen",
+    "Jaså, du vill leka vid dammen.",
+    "[happy] Oh, you want to play by the pond!"
+   ],
+   [
+    "07-inget-att-leka-med",
+    "Men du har inget att leka med.",
+    "[warm] Uh-oh. There's nothing to play with."
+   ],
+   [
+    "08-kritan-ritar-nagot",
+    "Titta, kritan ritar något.",
+    "[warm] Look. The crayon is drawing something."
+   ],
+   [
+    "09-vad-blir-det-nu",
+    "Hm … vad blir det nu?",
+    "[curious] Hmm… what's it going to be?"
+   ],
+   [
+    "10-en-badboll",
+    "En badboll! Varsågod, grodan.",
+    "[happy] A beach ball! Here you go, little frog."
+   ],
+   [
+    "11-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "12-alldeles-platt",
+    "Titta, bollen blev alldeles platt.",
+    "[warm] Oh no. The ball is all flat!"
+   ],
+   [
+    "13-blasa-upp-bollen",
+    "Ska du blåsa upp badbollen?",
+    "[curious] Want to blow it up?"
+   ],
+   [
+    "14-blas-puh",
+    "Blås, blås … puh!",
+    "[playful] Blow, blow… puff!"
+   ],
+   [
+    "15-bollen-ar-liten",
+    "Bollen är liten.",
+    "[warm] A little ball."
+   ],
+   [
+    "16-lite-storre",
+    "Nu är den lite större.",
+    "[warm] A bit bigger."
+   ],
+   [
+    "17-bollen-ar-stor",
+    "Nu är bollen stor!",
+    "[happy] And now it's big!"
+   ],
+   [
+    "18-dar-flog-bollen",
+    "Hoppsan! Där flög bollen!",
+    "[surprised] Whoops! There goes the ball!"
+   ],
+   [
+    "19-platt-som-pannkaka",
+    "Platt som en pannkaka … på huvudet!",
+    "[laughs] Ha-ha! Flat as a pancake… on your head!"
+   ],
+   [
+    "20-bollen-behover-propp",
+    "Bollen behöver sin propp.",
+    "[warm] The ball needs its plug."
+   ],
+   [
+    "21-en-gang-till-puh",
+    "En gång till. Blås, blås … puh!",
+    "[playful] One more time. Blow, blow… puff!"
+   ],
+   [
+    "22-i-med-proppen",
+    "Och i med proppen. Så där.",
+    "[warm] And in goes the plug. There!"
+   ],
+   [
+    "23-vem-kommer-dar",
+    "Vem kommer där, i vassen?",
+    "[curious] Who's that in the reeds?"
+   ],
+   [
+    "24-en-gul-ankunge",
+    "En liten gul ankunge! Hej, ankungen!",
+    "[happy] A little yellow duckling! Hi, duckling!"
+   ],
+   [
+    "25-vill-du-ocksa-leka",
+    "Vill du också leka med bollen, ankungen?",
+    "[curious] Do you want to play ball too, little duckling?"
+   ],
+   [
+    "26-leka-tillsammans",
+    "Då kan ni leka tillsammans.",
+    "[happy] Yay! You can play together!"
+   ],
+   [
+    "27-ett-tva-tre-kasta",
+    "Ett, två, tre … kasta!",
+    "[playful] One, two, three… throw!"
+   ],
+   [
+    "28-plask",
+    "Plask!",
+    "[happy] Splash!"
+   ],
+   [
+    "29-puttar-med-nabben",
+    "Ankungen puttar tillbaka bollen med näbben.",
+    "[warm] A little push with the beak… back it goes!"
+   ],
+   [
+    "30-den-flog-langt",
+    "Oj! Den flög långt!",
+    "[surprised] Whoa! It went so far!"
+   ],
+   [
+    "31-var-ar-badbollen",
+    "Var är badbollen?",
+    "[curious] Where's the beach ball?"
+   ],
+   [
+    "32-dar-bland-bladen",
+    "Ja, där! Bland de gröna bladen.",
+    "[happy] There it is! In the green leaves."
+   ],
+   [
+    "33-hittat-nagot-rott",
+    "Grodan har hittat något rött.",
+    "[curious] What did you find? Something red!"
+   ],
+   [
+    "34-sma-roda-smultron",
+    "Smultron! Små, röda smultron.",
+    "[happy] Wild strawberries! Tiny red ones."
+   ],
+   [
+    "35-ska-du-plocka",
+    "Ska du plocka smultron, grodan?",
+    "[curious] Want to pick some, little frog?"
+   ],
+   [
+    "36-rullade-ur-handen",
+    "Hoppsan! Smultronen rullade ur handen.",
+    "[surprised] Oopsie! They all rolled away!"
+   ],
+   [
+    "37-bara-ett-streck",
+    "Bara ett streck? Vad blir det?",
+    "[curious] Just one line? Can you guess?"
+   ],
+   [
+    "38-ett-stra",
+    "Ett strå! Varsågod, grodan.",
+    "[happy] A long piece of grass! Here you go, little frog."
+   ],
+   [
+    "39-tack-for-straet",
+    "Tack för strået, kritan!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "40-ett-smultron",
+    "Ett smultron … plopp!",
+    "[playful] One strawberry… plop!"
+   ],
+   [
+    "41-tva-smultron",
+    "Två smultron … plopp!",
+    "[playful] Two strawberries… plop!"
+   ],
+   [
+    "42-tre-smultron",
+    "Tre smultron … plopp!",
+    "[happy] Three strawberries… plop!"
+   ],
+   [
+    "43-till-ankungen",
+    "Ett smultron till ankungen.",
+    "[warm] One for the duckling."
+   ],
+   [
+    "44-till-grodan-mums",
+    "Och ett till grodan. Mums!",
+    "[happy] And one for the frog. Yum!"
+   ],
+   [
+    "45-det-sista-till-dig",
+    "Och det sista smultronet … det är till dig!",
+    "[warm] And the last one… is for you!"
+   ],
+   [
+    "46-fin-sommardag",
+    "Åh, vilken fin sommardag!",
+    "[happy] Oh, what a lovely summer day!"
+   ],
+   [
+    "47-sova-middag",
+    "Vad sa du, grodan? Ska du sova middag nu?",
+    "[curious] What's that, little frog? Time for a nap?"
+   ],
+   [
+    "48-bra-ide",
+    "Ja, bra idé!",
+    "[warm] Good idea!"
+   ],
+   [
+    "49-da-sager-vi-hej-da",
+    "Då säger vi hej då.",
+    "[warm] Let's say goodbye."
+   ],
+   [
+    "50-hej-da-ankungen",
+    "Hej då, ankungen!",
+    "[happy] Bye, little duckling!"
+   ],
+   [
+    "51-hej-da-badbollen",
+    "Hej då, badbollen!",
+    "[playful] Bye-bye, beach ball!"
+   ],
+   [
+    "52-hej-da-smultronen",
+    "Hej då, smultronen!",
+    "[warm] Bye, strawberries!"
+   ],
+   [
+    "53-hej-da-grodan-vi-ses",
+    "Och hej då, grodan! Vi ses!",
+    "[warm] And bye-bye, little frog! See you soon!"
+   ]
+  ],
+  "manusAt": "2026-12-04 19:45"
  }
 }
