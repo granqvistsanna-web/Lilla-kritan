@@ -9,7 +9,10 @@
 export const UPPSKATTAD = false;
 // EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
 export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : [
+// Engelska: Shanny var för snabb (Sanna 4/12). Rösten saktas inte ner; i stället PAUS efter varje replik (räknas in i längden, så att bild,
+// ljud och scenens LN() följer med) och SLAG, ett reaktionsslag i slutet av raden efter frågor och händelser (som 066, minnet malin-taltempo).
+const PAUS = 0.6;
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST.map(([n, l, t]) => [n, l ? +(l + PAUS).toFixed(2) : 0, t]) : [
   ['01-kritan-ritar', 1.83, 'Kritan ritar …'],
   ['02-vad-blir-det', 2.09, 'Hm … vad blir det nu?'],
   ['03-en-tandborste', 2.18, 'Oj! En tandborste!'],
@@ -176,3 +179,7 @@ export const RADER = [
 // Malin efter handlingen: rörelsen först, repliken 0,4–0,8 s in; frågor före. Fniss bara på rad 10 och 21.
 export const GLES = 0.4;   // 0,7 s extra luft på varje rad med en replik (som 020 runda 5), utom ritintrot
 for (const r of RADER) if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLES;
+// Engelska reaktionsslag (s) efter frågor och händelser: rävens svar, öronen, skuttet eller leendet hinner synas före nästa replik.
+const SLAG = { '1': 0.6, '2': 0.5, '4': 0.6, '5': 0.4, '6': 0.8, '7b': 0.6, '7c': 0.4, '7e': 0.4, '8': 0.4, '9': 0.6, '10': 0.6, '11': 0.6,
+  '12': 0.4, '14': 0.8, '15': 0.5, '17': 0.4, '18': 0.4, '19': 0.4, '20': 0.8, '22': 0.4 };
+if (EN) for (const r of RADER) r.d = +(r.d + (SLAG[r.id] || 0)).toFixed(3);
