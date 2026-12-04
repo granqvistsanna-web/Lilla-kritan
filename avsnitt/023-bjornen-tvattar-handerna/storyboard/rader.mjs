@@ -7,7 +7,9 @@
 // Malins repliker, uppmätta (ffprobe, normaliserade till −3 dBFS, tagningen 2026-11-11). Filnamn och text ur ../rost.txt,
 // längderna ur ../rost-langder.txt. Mät om dem om tagningen byts. Pauserna är manusets.
 export const UPPSKATTAD = false;
-export const ROST = [
+// EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : [
   ['01-kritan-ritar', 1.52, 'Kritan ritar …'],
   ['02-vad-blir-det', 1.79, 'Hm … vad blir det nu?'],
   ['03-bjorn', 1.96, 'Oj! En björn!'],
@@ -42,13 +44,20 @@ export const ROST = [
   ['26d-kritan-ritar-igen', 2.44, 'Titta! Kritan ritar igen.'],
   ['26e-en-handduk-varsagod', 2.78, 'En handduk! Varsågod, björnen.'],
   ['26f-tack-kritan', 1.04, 'Tack, kritan!'],
-];
-// blöta tassar (rad 18c): när dropparna från tassarna landar (s in i raden); bilden och dropp-ljuden använder samma tider
-export const TASSDROPP = [0.25, 0.7, 1.3, 2.0, 2.9, 4.1, 5.05];   // de två sista landar på Malins "Dropp, dropp." (26b 3,3 s och 4,2 s in)
+]; // slut på svenska ROST
+// Ordtider inne i replikerna, sv och en (receptändring 3). Svenska: silencedetect −35 dB på tagningen 2026-11-11. Engelska: whisper -ml 1
+// och silencedetect på Shannys filer (4/12). Mät om om en tagning byts.
+//   ren        var "ren!" / "gone!" börjar i 17, 18 och 22: kladdet är borta exakt där
+//   dropp      blöta tassar (rad 18c): när dropparna landar (s in i raden); de två sista på "Dropp, dropp." / "Drip, drip." (26b, 0,8 s in)
+//   paus7      pausen mellan 12 och 13 i rad 7: på svenska säger barnet tack ("Ska vi säga tack?"); på engelska säger Shanny
+//              "Thank you, crayon!" själv, så pausen är bara en kort reaktion före "Let's wash!"
+export const ORD = EN
+  ? { ren: { 17: 3.27, 18: 3.18, 22: 2.79 }, dropp: [0.25, 0.7, 1.2, 1.8, 2.4, 0.8 + 2.29, 0.8 + 2.78], paus7: 1.2 }
+  : { ren: { 17: 4.32, 18: 4.62, 22: 2.19 }, dropp: [0.25, 0.7, 1.3, 2.0, 2.9, 4.1, 5.05], paus7: 2.5 };
+export const TASSDROPP = ORD.dropp;
 
 export const L = n => ROST[n - 1][1];
-// var "ren!" börjar i replikerna (silencedetect −35 dB, tagningen 2026-11-11): kladdet är borta exakt där. Mät om om tagningen byts.
-export const REN = { 17: 4.32, 18: 4.62, 22: 2.19 };
+export const REN = ORD.ren;
 
 const BRUM = (kansla, o) => [null, o, 'brum-gullig: ' + kansla];   // ⚠ björnens ljudfamilj brum-gullig finns inte än (manus.md "Björnens röst")
 const FNISS = o => [null, o, 'brum-gullig: fniss'];
@@ -78,7 +87,7 @@ export const RADER = [
   { id: '6b', d: 0.55 + L(11) + 0.5,   // Sanna 2026-11-11 "make tack scene a bit faster": mindre luft kring Varsågod
     plats: 'Samma', malin: [[11, 0.6]], ljud: [['glitter/glitter-1', 0.0]],
     bild: 'Den riktiga tvålen fylls i inifrån. *Varsågod*', ljudtext: 'glitter', ansikte: 'förvånad' },
-  { id: '7', d: 0.2 + L(12) + 2.5 + L(13) + 1.0, plats: 'Samma', malin: [[12, 0.2], [13, 0.2 + L(12) + 2.5]], ljud: [['swoosh/swoosh-3', 0.3, 1.8], BRUM('nyfiken', 0.5 + L(12)), BRUM('förtjust', 0.3 + L(12) + 2.5 + L(13))],   // paus 2,5 s (var 4)
+  { id: '7', d: 0.2 + L(12) + ORD.paus7 + L(13) + 1.0, plats: 'Samma', malin: [[12, 0.2], [13, 0.2 + L(12) + ORD.paus7]], ljud: [['swoosh/swoosh-3', 0.3, 1.8], BRUM('nyfiken', 0.5 + L(12)), BRUM('förtjust', 0.3 + L(12) + ORD.paus7 + L(13))],   // paus 2,5 s (var 4)
     bild: 'Björnen tittar på tvålen och tassarna kommer fram igen. Paus 2,5 s: barnet säger tack. På *Tack!* nickar björnen', ljudtext: 'nyfiket brum, sedan förtjust brum (⚠)', ansikte: 'nyfiken → jätteglad' },
   { id: '8a', d: 3.0, plats: 'Badrummet, helbild', ljud: [['smasteg/smasteg-2', 0.4]],
     bild: 'Upp på pallen: ett lugnt skutt per steg, sedan står björnen bakom handfatet, synlig från magen och upp', ljudtext: 'två mjuka steg', ansikte: 'glad' },
@@ -128,3 +137,12 @@ export const RADER = [
 // fniss bara på rad 3, 9, 12 och 18b (polish 2026-11-11: högst 3–4, aldrig på rader i följd)
 export const GLES = 0.7;   // 0,7 s extra luft på varje rad med en replik (som 020 runda 5)
 for (const r of RADER) if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLES;
+
+// Engelska (Sanna 4/12: "Shanny is overall a bit too fast. In between lines need pauses and time for reactions."): rösten saktas
+// aldrig ner (minnet malin-taltempo). I stället PAUS_EN efter varje rad med en replik och ett reaktionsslag SLAG_EN (s) efter frågor och
+// händelser, där björnens brum, nicken, tvålen eller leendet hinner synas före nästa replik. Läggs sist i raden, så att allt inne i
+// raden (ljuden, ORD, rörelserna) står kvar på sina tider. Inte i ritintrot (01a–01c). Bara EN.
+export const PAUS_EN = 0.6;
+export const SLAG_EN = { '1': 0.5, '2': 0.6, '3': 0.4, '4': 0.8, '5': 0.6, '6b': 0.4, '7': 0.4, '8b': 0.6, '9': 0.6, '13': 0.6, '15': 0.6,
+  '16': 0.4, '17': 0.4, '18b': 0.4, '18c': 0.6, '18e': 0.6, '19': 0.4 };
+if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);
