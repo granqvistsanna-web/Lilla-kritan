@@ -75,7 +75,7 @@ const V5 = [
   [137.3, 134.02], [138.28, 134.7], [139.11, 135.56], [140.6, 136.25], [141.68, 137.21], [143.7, 138.11], [146.32, 139.04],
   [147.36, 139.4], [147.7, 139.9], [148.05, 140.4], [148.24, 140.91], [149.12, 141.46], [149.78, 142.42], [151.5, 143.92], [152.51, 144.23], [153.45, 144.55],
   // efter tredje blubb: rakt till hoppet i VARP.hejda (152,2) och irisen, som stänger när musiken slutar
-  [153.5, 144.61], [153.56, 152.2], [157.6, 156.3],
+  [153.53, 144.61], [153.53, 152.2], [157.6, 156.3],   // samma v6-tid: ett rent klipp (förut 0,06 s ramp som blinkade förbi b38–b40 i hejda, QA 2026-12-03)
 ];
 const DELA = { discot: 1 };   // discot får hela pausen före "Nu ska vi dansa!" (de dansar redan till musiken)
 const lin = (tab, t, a = 0, b = 1) => { if (t <= tab[0][a]) return tab[0][b] + t - tab[0][a];

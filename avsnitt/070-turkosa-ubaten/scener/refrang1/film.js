@@ -62,7 +62,7 @@ const GOM_A = upptackt({ fran: 30.4, in: [31.2, 33.0], ut: [40.3, 41.0], vid: [3
 function b09(S) {
   const u0 = resaLage(S), zk = del(B9, 30.4, S), u = { ...u0, y: mix(u0.y + 90, u0.y, zk) };
   kam(mix(1, 1.15, zk), mix(960, 1010, zk), mix(540, 560, zk)); revLangBak(S, panS(S));
-  foljStim(S, u, -950 * (1 - ease(del(B9 - 0.2, TURK[1] + 0.5, S))), 60 * (1 - ease(del(B9, TURK[1], S))));   // lugnare in (Sanna 3/12 15:57: "slower fishes"): kortare väg på 2,5 s
+  foljStim(S, u, -950 * (1 - ease(del(B9 - 0.2, TURK[1] + 0.5, S))), 60 * (1 - ease(del(B9, TURK[1], S))) - 90);   // −90 som i bubblor1: stimmet simmade genom periskopet (QA 2026-12-03)   // lugnare in (Sanna 3/12 15:57: "slower fishes"): kortare väg på 2,5 s
   ubat(F(), u.x, u.y, u.k, { rot: u.rot, under: true, prop: 360 * S, surr: 1,
     alma: ALMA(S, [[0, 'glad'], [TURK[0] - 0.1, 'jatteglad'], [TURK[1] - 0.15, { ...L[FON].param('jatteglad'), titt: [8, -10] }]], { rikt: .2 }), nalle: NALLE(S, { titt: [.5, -.6] }) });
   korall(F(), S, 'hjarnkorall', GOM_A.gom(30.4) + panS(30.4) - panS(S), 1000, 1.0, 9, false, 0);

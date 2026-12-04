@@ -133,8 +133,8 @@ function b24(S) {
   const u = D.U(S), [sx, sy] = stenLage(S), [tx, ty] = blick(u, [sx, sy]), j = del(87.5, 87.8, S) * (1 - del(88.1, 88.4, S));
   resa(S, { u, glest: D.glest(320), z: 1.45, djup: DJ2, pan: D.pan(S), fart: D.stopp(S), alma: { f: { ...mim(FON, S, [[0, 'forvanad'], [STEN_T + 0.1, 'kawaii'], [84.6, 'jatteglad'], [86.05, 'skrattar'], [87.3, 'jatteglad']]), titt: S < 87.5 ? [14 * tx, 12 * ty] : [0, 0] }, p: { armar: [60 * j, 60 * j], strack: .03 * j } },
     nalle: leo(S, S < 87.7 ? blick(D.U(S - .2), stenLage(S - .2)) : [0, 0], [], STEN_G), sken: stenSken(S) });
-  // närbild på stenen till höger (1:35), sista 0,6 s glider kameran ut mot ubåten inför refräng 3
-  const ut = ease(del(87.8, 88.4, S)); kam(mix(2.3, 1.45, ut), mix(D.gom(S) + STEN_X, (fonsterMitt(u)[0] + D.gom(S)) / 2 + 40, ut), mix(KY - 140, 710, ut)); stenen(S);
+  // närbild på stenen till höger (1:35)
+  kam(2.3, D.gom(S) + STEN_X, KY - 140); stenen(S);   // närbilden står kvar till klippet (QA 2026-12-03: utzoomningen hann bara 0,2 s i v6 och såg ut som ett ryck)
   ra(R(), 'glitter', glans(S, STEN_T + 0.5, D.gom(STEN_T) + STEN_X, KY - 90, 150, 120, 9) + STEN_G.map(t0 => { const [gx, gy] = stenLage(t0 + 0.2); return glans(S, t0, gx, gy, 120, 110, 8, 1.1); }).join(''));
 }
 

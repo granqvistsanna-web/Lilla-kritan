@@ -24,7 +24,7 @@ const u15 = S => { const x = kurva(BANA15, S, 1), y = kurva(BANA15, S, 2), vx = 
 function b15(S) {
   const u = u15(S), ned = steg(S, DJ3) / 3, z = mix(1.2, 0.65, ease(del(52.6, 53.9, S))), f = ease(del(S15, 53.2, S));
   // kameran går lite före (drama 2 #11): den följer ubåtens läge 0,3 s fram i tiden
-  const uf = u15(S + 0.3); stupKam(z, mix(1060, uf.x + 120, f), mix(820, uf.y + 60, f), DIP_W);
+  const uf = u15(S + 0.3); stupKam(z, mix(1060, uf.x + 120, f), mix(730, uf.y - 40, f), DIP_W);   // 730 och uf.y − 40 (förut 820 och + 60): periskopet klipptes av i bildens överkant i början (QA 2026-12-03)
   // lyktan tänds när ubåten glider ut över kanten (drama 2 #4), ljusnätet på skrovet tonar bort
   LYKTA = del(LYKT_T, LYKT_T + 0.3, S) * (1 - del(56.05, 56.3, S));   // släcks när nosen går in bakom klippan DJUP_NU = .45 * del(S15 + .3, LYKT_T + .4, S);
   stupPlatta(true); stupBotten(S);

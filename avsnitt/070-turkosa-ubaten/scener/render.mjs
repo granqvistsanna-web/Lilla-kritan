@@ -66,7 +66,7 @@ if (ts.length) {
     for (const c of effekter) {
       const i = namn.length + forst, borja = Math.max(0, fran - c.t), fade = c.fade ?? 0.3;
       if (c.loop) ingang.push('-stream_loop', -1);
-      ingang.push('-ss', borja, '-i', join(ROT, c.fil));
+      ingang.push('-ss', borja.toFixed(3), '-i', join(ROT, c.fil));   // toFixed: 1.4e-14 fick ffmpeg att fela och renderingen att hänga (2026-12-03)
       let f = `[${i}:a]aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=${c.fadeIn ?? 0.02}`;
       if (c.langd != null) { const l = Math.max(0.05, c.langd - borja); f += `,atrim=0:${l.toFixed(3)},afade=t=out:st=${Math.max(0, l - fade).toFixed(3)}:d=${(+fade).toFixed(3)}`; }   // toFixed: 5.55e-15 får ffmpeg att fela
       f += `,volume=${(c.vol * 0.4).toFixed(3)},adelay=${Math.round(Math.max(0, c.t - fran) * 1000)}:all=1[e${i}]`;
@@ -76,7 +76,7 @@ if (ts.length) {
   const ingang = [], kedja = [], namn = [];
   if (sang) {
     const a1 = sang[0] + fran, a = Math.max(0, a1), vant = Math.round((a - a1) * 1000), len = Math.max(0, sang[1] - a);   // sang[0] < 0: sången väntar
-    ingang.push('-ss', a, '-t', len, '-i', SANG_FIL);
+    ingang.push('-ss', a.toFixed(3), '-t', len.toFixed(3), '-i', SANG_FIL);
     kedja.push(`[1:a]aformat=sample_rates=48000:channel_layouts=stereo,afade=t=out:st=${Math.max(0, len - 0.4)}:d=0.4,adelay=${vant}:all=1,apad[s0]`); namn.push('[s0]');
   }
   effektKedja(ingang, kedja, namn, 1);
@@ -96,6 +96,7 @@ if (ts.length) {
   if (baraLjud) { effektWav(); await b.close(); server.close(); process.exit(0); }
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', FPS, '-i', '-', ...ljudArg,
     '-c:v', 'libx264', ...KOD, '-pix_fmt', 'yuv420p', '-movflags', '+faststart', ut].map(String), { stdio: ['pipe', 'inherit', 'inherit'] });
+  ff.on('close', c => { if (c) { console.error(`ffmpeg avslutades med ${c}: ${ut}`); process.exit(1); } });   // annars hänger skrivningen till stdin
   const n0 = Math.round(fran * FPS), n1 = Math.round(till * FPS);
   for (let f = n0; f < n1; f++) { await seek(f / FPS); ff.stdin.write(await p.screenshot({ type: 'jpeg', quality: snabb ? 85 : 92 })); }
   ff.stdin.end(); await new Promise(r => ff.on('close', r));

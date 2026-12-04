@@ -64,7 +64,7 @@ const blickMot = (S, [x, y], u = U(S)) => { const [fx, fy] = fonsterMitt(u); ret
 // "vad är där?" 32,2: apan följer bubblorna med blicken och lutar sig mot glaset.
 function b10(S) {
   // stimmet från refräng 1 simmar vidare framför ubåten och iväg framåt (ut till höger) medan revet saktar in, i stället för att försvinna i klippet
-  if (S < 32.6) foljStim(S, resaLage(S), 1600 * del(30.5, 32.5, S) ** 1.6, -120 * del(30.5, 32.5, S));
+  if (S < 32.6) foljStim(S, resaLage(S), 1600 * del(30.5, 32.5, S) ** 1.6, -120 * del(30.5, 32.5, S) - 90);   // −90: stimmet simmade genom periskopet (QA 2026-12-03)
   const u = U(S), [tx, ty] = blickMot(S, [gom(S), MY - 360 - 120 * del(31, 32, S)]), f = del(30.8, 31.2, S), l = del(32.2, 32.8, S);
   resa(S, { u, z: 1.15, pan: PAN1(S), fart: STOPP(S), alma: { f: { ...mim(FON, S, [[0, 'glad'], [30.8, 'nyfiken'], [32.2, 'tanker'], [32.9, 'nyfiken']]), titt: [14 * tx * f, 12 * ty * f] }, p: { rikt: .45 * tx * f + .15 * l, luta: 4 * l, x: 10 * l } },
     nalle: leo(S, blickMot(S - .2, [gom(S), MY - 360 - 120 * del(31, 32, S - .2)]).map(v => v * del(30.8, 31.2, S - .2))) });
@@ -170,7 +170,7 @@ const HALL = 52.38, TRE_B = [53.84, 54.45, 55.13], POPP_B = [55.25, 55.35, 55.45
 // ubåten har stannat precis vid kanten med nosen ut över det mörka, apan och leoparden tittar ner med o-mun. Kameran glider sakta ner mot
 // mörkret och upp igen under "Håll i er! Tre, två"; på "ett" tippar nosen ner. (Förut en närbild på apan i öppet vatten.)
 const KANT_U = { x: 880, y: 595, k: UR.k };   // samma som refrang2:s u15 vid start; y 595 (förut 650): skrovet sjönk ner i sanden, QA 2026-12-03
-const kantKam = S => stupKam(1.2, 1060, 820 + 200 * bula(S, 52.9, 2.15));
+const kantKam = S => stupKam(1.2, 1060, 730 + 70 * bula(S, 52.9, 2.15));   // 730 + 70 (förut 820 + 200): periskopet klipptes av i överkanten (QA 2026-12-03), samma start som refrang2
 function b15(S) {
   const h = del(HALL + 0.05, HALL + 0.55, S), ner = del(55.1, 55.55, S), o = del(52.6, 53.0, S) * (1 - del(55.0, 55.3, S)), g = 8 * Math.sin(S * 1.4);
   kantKam(S); stupPlatta();
