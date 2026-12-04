@@ -27,16 +27,16 @@ const gomBubblor = (S0) => { const x = gom(S0), y = MY - 235, ut = [], S = tA(S0
 // Fisken: gömd, stjärten upp på andra "bubblor" (vickar extra på "vad är där?"), ner i den tysta takten, hopp upp över korallen på "fisk",
 // sedan varvet runt ubåten utan att vändas (simmar alltid åt vänster): över tornet, ner förbi stjärten ("turkos" 1), bakom skrovet
 // tillbaka (dold), upp bakom tornet ("turkos" 2) och ut till vänster. Banan i ubåtens egna koordinater (ubSak), tider i sångtid.
-const VARV = [[37.15, 250, -430], [37.95, -260, -440], [38.6, -610, -70], [39.05, -250, 50], [39.4, 230, 10], [39.75, 400, -360], [40.35, 0, -520], [40.95, -1250, -320]];   // ute ur bild före klippet 41,11 (poppade ut i klippet)
+const VARV = [[38.0, -260, -440], [38.6, -610, -70], [39.05, -250, 50], [39.4, 230, 10], [39.75, 400, -360], [40.35, 0, -520], [40.95, -1250, -320]];   // ute ur bild före klippet 41,11 (poppade ut i klippet)
 const BAK = [38.78, 39.64];   // bakom skrovet (ritas i platsens lager, under ubåten)
-const HOPP = FISK_T + 0.35;
+const HOPP = FISK_T + 0.35, HALT = HOPP + 0.55;   // fisken stannar en stund där den landar efter hoppet och simmar sedan lugnare iväg över tornet (Sanna 4/12 0:48; förut direkt ut till höger och tillbaka)
 const crRom = (p0, p1, p2, p3, t) => p1.map((_, k) => 0.5 * (2 * p1[k] + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t * t + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t * t * t));
 const PEEK = S => del(33.75, 34.15, S) * (1 - del(35.1, 35.45, S));
 function fiskLage(S) {   // [x, y, rot] eller null (gömd)
   const hx = gom(S);
   if (S < FISK_T - 0.12) { const k = PEEK(S); return k > 0 ? [hx + 70, MY - 85 - 80 * k, -55 + 10 * Math.sin(S * 8) * bula(S, VAD1[1], 0.6)] : null; }
   if (S < HOPP) { const k = del(FISK_T - 0.12, HOPP, S); return [mix(hx + 60, hx - 60, k), mix(MY - 200, MY - 440, k) - 60 * Math.sin(Math.PI * k), mix(-25, 0, k)]; }
-  const u = U(S), pts = [[HOPP, gom(HOPP) - 60, MY - 440], ...VARV.map(([t, x, y]) => [t, ...ubSak(u, [x, y])])];
+  const u = U(S), pts = [[HOPP, gom(HOPP) - 60, MY - 440], [HALT, gom(HALT) - 62, MY - 446], ...VARV.map(([t, x, y]) => [t, ...ubSak(u, [x, y])])];
   let i = 0; while (i < pts.length - 2 && S > pts[i + 1][0]) i++;
   const q = klm((S - pts[i][0]) / (pts[i + 1][0] - pts[i][0]), 0, 1), P = k => pts[Math.max(0, Math.min(pts.length - 1, k))].slice(1);
   const [x, y] = crRom(P(i - 1), P(i), P(i + 1), P(i + 2), q);
@@ -44,7 +44,8 @@ function fiskLage(S) {   // [x, y, rot] eller null (gömd)
 // Simningen i varvet: fisken vänder mot farten (mjuk vändning genom kanten), nosen följer banan upp och ner, och stjärten slår
 // större när den simmar fort. Gömd och i hoppet tittar den åt vänster mot ubåten.
 function simning(S, l) {
-  if (S < HOPP) return { rot: l[2], svans: 9 };
+  if (S < FISK_T - 0.12) return { rot: l[2], svans: 9 };
+  if (S < HALT) return { sx: 1, rot: S < HOPP ? -l[2] : 0, svans: 9 };   // hoppet och stunden efter: vänd mot ubåten (åt vänster) hela tiden, ingen vändning när den stannar (blev tunn som ett papper)
   const [x0, y0] = fiskLage(S - 0.04), [x1, y1] = fiskLage(S + 0.04), vx = (x1 - x0) / 0.08, vy = (y1 - y0) / 0.08, v = Math.hypot(vx, vy);
   const sx = Math.tanh(-vx / 90), a = klm(Math.atan2(vy, Math.abs(vx) + 1) * 180 / Math.PI * .55, -28, 28);
   return { sx: Math.sign(sx || 1) * Math.max(.06, Math.abs(sx)), rot: -sx * a, svans: 8 + klm(v / 90, 0, 10) };

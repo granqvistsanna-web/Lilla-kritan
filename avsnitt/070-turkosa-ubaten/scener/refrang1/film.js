@@ -7,7 +7,7 @@ const NER1 = [19.06, 19.73, 20.83];                   // ett steg ner och ett pl
 // (förut andra, 21,32), och i revet glider den ner hela tiden fram till "djupt".
 const VATT = 19.73, BYT = 20.05;                      // första "havet": nosen tippar och ubåten dyker; bubbelväggen täcker och platsen byts vid BYT
 const DJUPT = [21.96, 22.47, 23.05];                  // ett tydligt steg djupare per "djupt" (helbilden), bubbelspår ur propellern
-const BLUBB = [23.38, 23.91, 24.49];                  // närbild C: o-mun och en bubbla förbi glaset per "blubb"
+const BLUBB = [23.38, 23.91];   // v6 sjunger två blubb (Sanna 4/12 0:37), förut tre                  // närbild C: o-mun och en bubbla förbi glaset per "blubb"
 const NER2 = [24.66, 25.24, 26.26, 26.83];            // utsnitt B: ett steg djupare per ord (ner, havet, ner, havet), revet stiger
 const B9 = 27.62, TURK = [28.88, 29.64], UBAT = 28.95; // "ubåten": fiskarna bildar bågen; första "turkos": genom bågen + glitter; andra "turkos": glitter igen
 // Från stranden: 3-2-1 (v4 17,25 · 17,85 · 18,5), ubåten tre steg à 24 px ner, propellern igång från "redo" (v4 16,22)
@@ -40,9 +40,9 @@ function b07(S) {
   ra(R(), 'blubb', DJUPT.map(t0 => { const [px, py] = ubSak(u7(t0 + 0.1), UF.prop);
     return puff(S, t0, px - 40, py - 10, 4, 13, { liv: 0.9, upp: 150, sv: -110, sprid: 3 }); }).join(''));
 }
-// 08: närbild C på apan. "blubb" ×3: o-mun och en bubbla förbi glaset per blubb (reaktionen nära).
+// 08: närbild C på apan. "blubb" ×2: o-mun och en bubbla förbi glaset per blubb (reaktionen nära).
 function b08(S) {
-  const u = resaLage(S), o = Math.max(...BLUBB.map(t0 => bula(S, t0 - 0.05, 0.4)));
+  const u = resaLage(S), o = Math.max(...BLUBB.map(t0 => bula(S, t0 - 0.02, 0.32) ** 0.7));   // munnen öppnas snabbt på ordet och sluts på "-bb" (Sanna 4/12 0:37)
   resa(S, { u, z: NARA_Z, alma: { f: oMun(mim(FON, S, [[0, 'glad']]), o), p: {} }, nalle: { ...NALLE(S), mun: .5 * o } });
   const [fx, fy] = fonsterMitt(u);
   ra(R(), 'blubb', BLUBB.map((t0, i) => puff(S, t0 - 0.1, fx - 20 + 30 * hash(i + 2), fy + 95, 3, 15, { liv: 0.9, upp: 230, sv: -90, sprid: 3 })).join(''));

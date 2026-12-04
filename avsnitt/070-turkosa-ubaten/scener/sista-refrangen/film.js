@@ -133,7 +133,9 @@ const SKATT = (S, pan) => [1180 - (pan - panX(LAND + 3)), 1000];   // snäckans 
 function b33(S) {
   const yy = S < LAND ? steg(S, NER33, 560, VILA_Y + 20, 0.25) : VILA_Y, k = S < LAND ? 1 - del(NER33[2], LAND, S) : 0;
   const v = ubVila(S), u = { ...v, y: S < LAND ? Math.min(VILA_Y, yy + 8 * Math.sin(S * 1.3) * k) : VILA_Y, rot: mix(-0.5, -2 + 1.2 * Math.sin(S * 1.3 + 1), k) };
-  const [fx, fy] = fonsterMitt(u), pan = panX(S); kam(RESA_Z, fx + 150, Math.min(fy + 70, 855));
+  const [fx, fy] = fonsterMitt(u), pan = panX(S), q = ease(del(116.7, LAND + 0.2, S));
+  // börjar i helbild och glider in till utsnitt B när ubåten landar (Sanna 4/12 2:25: "a bit harsh cut here": klippet från närbilden 31 gick till nästan samma utsnitt)
+  kam(mix(1, RESA_Z, q), mix(960, fx + 150, q), mix(540, Math.min(fy + 70, 855), q));
   const [sx] = SKATT(S, pan), bot = ubSak(u, [0, 370]);
   rev(S, u, { pan, stjarna: false, botten: bottenFram(S), alma: ALMA(S, [[0, 'glad'], [LAND, 'jatteglad']]), saker: () => { sjostjarna(F(), S, sx + 300, 1000, 110); snacka(F(), sx, 990, 80, S, { rot: -4 }); } });
   ra(R(), 'puff', sandpuff(S, LAND - 0.04, bot[0], 962));

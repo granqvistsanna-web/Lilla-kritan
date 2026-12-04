@@ -38,6 +38,9 @@ const HOPP1 = [[9.5, 0.45], [10.5, 0.45]], HOPP2 = [[17.4, 0.45]], HOPP3 = [[23.
 // så hoppet i v4-slag drogs ut ca 5 gånger (ett långsamt svävande hopp). Det hoppet räknas nu i v6:s egna slag (PULS): högst upp på "upp",
 // halvslag 34,5 (v6 112,89; whisper-cli: "Hop" ca 112,0–112,75, "upp" 113,24, ca 0,5 s sent som "Nu" 114,0 mot raderna 113,5), lika snabbt som de andra.
 // POPP2 = samma ögonblick i v4-slag (bubblorna poppar när de är högst upp).
+// Sista "Hoppa upp!" ×2 (Sanna 4/12 2:15: "more normal jump up"): samma sak som HOPP2, v4-slagen drogs ut ca 3,4 gånger i v6 (de svävade ca 2 s).
+// Nu i v6:s slag (PULS), högst upp där v4-hoppen hamnade i v6 (121,73 och 123,52), lika snabbt som de andra; sista landar vid scenens slut.
+const HOPP3_P = [[48.7, 0.45], [51.57, 0.3]];
 const HOPP2_P = 34.5, POPP1 = 10.5, POPP2 = 17.61, POPP3 = 23.5;
 // Klappen: händerna möts på "Klappa" (orden + 0,1 s, a-et), riggens klapp (ROR.klappa: möts vid T 1, 1,5, 2) med tiden omräknad
 const KLAPP = [115.46, 115.87, 116.38];
@@ -120,13 +123,13 @@ function dansare(n, S) {
   p = plus(vagt(p, 1 - 0.5 * simVikt(x, SIM2)), R.simma(x, SIM2, n));
   p = plus(p, hopp(PULS(S), HOPP2_P, 130, 0.45));
   if (!harSaker(n, S)) p = klappa(n, S, p);   // elefanten håller bubblorna och klappar inte: inga klappstreck (gnistan) för den (Sanna 2026-12-03 kväll)
-  p = plus(p, hoppen(x, HOPP3, 120));
+  p = plus(p, hoppen(PULS(S), HOPP3_P, 120));
   // tittar upp på bubblan (apan, bild 26) och på de tre bubblorna (omgång 2 och 3)
   const titt = (n === 'alfons' ? 0.6 * del(9.0, 9.4, x) * (1 - del(10.6, 11, x)) : 0)
     + 0.8 * Math.max(del(16.1, 16.6, x) * (1 - del(17.5, 17.9, x)), del(22.2, 22.7, x) * (1 - del(23.6, 24, x)));
   p = { ...p, upp: (p.upp || 0) + 0.8 * titt };
   // ansiktet: glad; jätteglad på "dansa", på hoppen och i klappen
-  if (x > 1.9 && x < 3.5 || iLuften(PULS(S), [[HOPP2_P, 0.45]]) || iLuften(x, HOPP3) || klappT(S) > 0.3) f = ans(n, 'glad', 'jatteglad', 1);
+  if (x > 1.9 && x < 3.5 || iLuften(PULS(S), [[HOPP2_P, 0.45]]) || iLuften(PULS(S), HOPP3_P) || klappT(S) > 0.3) f = ans(n, 'glad', 'jatteglad', 1);
   if (n === 'alfons' && iLuften(x, HOPP1)) f = ans(n, 'glad', 'jatteglad', 1);
   // munnen öppen bara på slaget och liten (fargsang-v2: 0,72)
   const ner = (1 + Math.cos(2 * Math.PI * PULS(S))) / 2;
@@ -141,7 +144,7 @@ function dansare(n, S) {
   // (alpackans tassar stannade vid sidorna med neutrala 8°: Sanna 2026-12-03 kväll "polish lama claps")
   const KT = klappT(S); if (KT >= 0 && !harSaker(n, S)) { const ka = L[n].ROR.klappa(Math.min(2.999, KT))[0].armar, nu = L[n].NEUTRAL.armar, k = L[n].ROR.klappa(Math.min(2.999, KT))[1].fram[0];
     f = { ...f, armar: nu.map((v, j) => mix(v, ka[j], k)) }; }
-  if (harSaker(n, S)) p = { ...p, fram: [1, 1], klapp: 0, hand: 0, armar: [0, 0] };   // håller flaskan och pinnen framför magen
+  if (harSaker(n, S)) p = { ...p, fram: [1, 1], klapp: 0, hand: 0, armar: [0, 50 * blasK(x)] };   // högra armen lyfts 50° när den blåser, så att tassen med pinnen kommer upp bredvid ansiktet (Sanna 4/12 1:52: "polish elephant arm position"; förut pekade armen ner och ut)   // håller flaskan och pinnen framför magen
   return { f: blink(f, tid45('discot', S), F0.fas), p, x: F0.x, y: GOLV, s: F0.s };
 }
 
@@ -194,7 +197,7 @@ function saker(n, S) {
   // Förut gled högra armen i ett stycke över magen till munnen och pinnen stod i flaskan: armen såg lös ut (Sanna 2026-12-03).
   // Nu stannar högra handen där armen sitter (bara en liten lyftning), och pinnen vrids från rakt upp i handen till snett in mot snabelns spets.
   const k = lyftPinne(n, takt(S));
-  if (k > 0) arm('r').forEach(a => a.setAttribute('transform', `translate(${f1(-12 * k)} ${f1(-26 * k)}) ${a.getAttribute('transform')}`));
+  // armen lyfts nu med posen (R.blasa), ingen extra förskjutning
   const hr = hand('r'), hl = hand('l'), drag = inre.querySelector('.drag') || inre;
   const M = new DOMPoint(...RINGMAL).matrixTransform(inre.getCTM().inverse().multiply(drag.getCTM()));
   const v1 = Math.atan2(M.x - hr.x, hr.y - M.y) * 180 / Math.PI, L1 = Math.hypot(M.x - hr.x, M.y - hr.y);

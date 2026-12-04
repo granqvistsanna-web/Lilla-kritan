@@ -54,14 +54,14 @@ function b03b(S) {
   vatten(S, e, u); strandFram(S); const [hx, hy] = ubSak(u, [10, 95]);
   ra(R(), 'glitter', glans(S, TURK[1], hx, hy, 330, 150, 10, 1.3));
 }
-// 04: halvnära, glider in mot fönstren. "Den kan åka" 13,0: apan vinkar åt barnet. "under vattnet" 13,84: ubåten doppar nosen och kommer upp igen.
+// 04: halvnära, glider in mot fönstren. "Den kan åka" 13,0: apan vinkar åt barnet (armen framför kroppen, fram, aldrig bakom: Sanna 4/12). "under vattnet" 13,84: ubåten doppar nosen och kommer upp igen.
 // "Ner, ner, ner": tre små nickar ner, en per ord. "redo" 16,22: propellern snurrar igång, apan tar tag i fönsterringen, leoparden kikar upp.
 function b04(S) {
   kam(...glid(S, 12.9, 4.0, [1.3, UB.x, UB.y - 30], [1.55, UB.x + 60, UB.y - 10])); strandBak(S); const sv = klm((S - REDO) / 0.8);
   const dopp = bula(S, UNDER, 1.1), nick = NER.reduce((a, t0) => a + bula(S, t0 - 0.05, 0.4), 0), u0 = ubL(S, 16 * dopp + 7 * nick), u = { ...u0, rot: u0.rot + 4 * dopp + 2 * nick };
   const w = del(DEN - 0.15, DEN + 0.1, S) * (1 - del(13.75, 14.1, S)), va = w * (74 + 20 * svingV(Math.max(0, S - DEN - 0.1))), tag = del(REDO - 0.1, REDO + 0.25, S), kik = del(REDO - 0.05, REDO + 0.3, S);
   const titt = del(UNDER, UNDER + 0.3, S) * (1 - del(REDO - 0.2, REDO, S));
-  const e = strandUb(S, u, { prop: propL(S), surr: sv, alma: ALMA(S, [[0, 'glad'], [DEN - 0.15, 'jatteglad'], [UNDER, { ...L[FON].param('nyfiken'), titt: [0, 12] }], [REDO, 'ivrig']], { armar: [62 * tag, Math.max(va, 62 * tag)], strack: 0.02 * tag }),
+  const e = strandUb(S, u, { prop: propL(S), surr: sv, alma: ALMA(S, [[0, 'glad'], [DEN - 0.15, 'jatteglad'], [UNDER, { ...L[FON].param('nyfiken'), titt: [0, 12] }], [REDO, 'ivrig']], { armar: [62 * tag, Math.max(va, 62 * tag)], fram: [0, w], klapp: 1, strack: 0.02 * tag }),
     nalle: { blink: NALLE(S).blink, titt: [0, 20 * (1 - kik) * (1 - titt) + 12 * titt], mun: 0.35 * bula(S, REDO + 0.1, 0.6) } });
   vatten(S, e, u); strandFram(S); ra(R(), 'skum', skum(S, u, sv) + NER.map(t0 => stank(S, t0 + 0.15, u.x + 260, YTA)).join(''));
 }

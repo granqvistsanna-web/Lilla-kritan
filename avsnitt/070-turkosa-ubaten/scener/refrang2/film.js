@@ -49,7 +49,7 @@ const bageFram = x => `<g filter="url(#vaxi)">${bageStil(`M${f1(x)} 262 C${f1(x 
 // more 2d"): tunneln är större (TS 1,4, hela tunneln i bild) och ubåten har samma storlek hela vägen. Den kör in i vänstra mynningen, är gömd
 // bakom stenen mellan mynningarna och kör ut ur den högra på andra "ner" (UT16, glitter). Stenen mellan mynningarna (tunnel-fram, med hål där
 // mynningarna är, klippt till x 168–1238) ritas framför ubåten; i mynningarna syns den mot mörkret, lite mörkare, med lyktan tänd. "blubb" ×3 ur periskopet innan.
-const TS = 1.4, TB = 1376, TH = 768, TMUN = [[288, 512], [1123, 512]], TFOT = 650, TY = 1012, MITT = [0, 1238];   // från 0: tunnelns vänstra sida också framför, så att tornet inte ligger över kanten när ubåten kör in (Sanna 2026-12-03 kväll, 1:12: "tiny overlap of edge"; förut 168)   // skala, bildens mått, mynningarnas mitt, foten, från vänstra mynningens ytterkant till högras (bildens px, uppmätt ur alfa): mynningarnas hål visar ubåten, stenen emellan täcker den
+const TS = 1.4, TB = 1376, TH = 768, TMUN = [[288, 512], [1123, 512]], TFOT = 650, TY = 1012, MITT = [365, 1030];   // bara stenen mellan mynningarna (hålen 175–380 och 1015–1230, uppmätta ur alfa) framför ubåten; mynningarnas yttre kanter bakom den (Sanna 4/12 1:10 och 1:12: "wall edge goes over submarine, should be behind it"; förut 0–1238)   // från 0: tunnelns vänstra sida också framför, så att tornet inte ligger över kanten när ubåten kör in (Sanna 2026-12-03 kväll, 1:12: "tiny overlap of edge"; förut 168)   // skala, bildens mått, mynningarnas mitt, foten, från vänstra mynningens ytterkant till högras (bildens px, uppmätt ur alfa): mynningarnas hål visar ubåten, stenen emellan täcker den
 const tunnelX = S => stod(960, S);   // tunnelns mitt i bild, glider med sanden
 const tvx = (S, px) => tunnelX(S) + (px - TB / 2) * TS;   // bildens x → världens x
 const munX = (S, i) => tvx(S, TMUN[i][0]), MUN_Y = TY - (TFOT - TMUN[0][1]) * TS;
@@ -70,7 +70,7 @@ function b16(S) {
   kam(1, 960, 560); const pan = panS(S), d = DJUP(S); revLangBak(S, pan, { djup: d, stjarna: false });
   const r = relX(S), inne = del(REL16[1][1] - 200, REL16[1][1], r) * (1 - del(REL16[2][1], REL16[2][1] + 200, r));   // 0–1: i tunneln
   const u0 = resaLage(S), u = { ...u0, x: tunnelX(S) + r, y: UY16 + 6 * Math.sin(t4(S) * 1.1), k: UK16, rot: -1 + .6 * Math.sin(t4(S) * 1.1) };
-  ra(F(), 'tunnelbak', tunnelBild(S, 'bak'));
+  ra(F(), 'tunnelbak', tunnelBild(S, 'bak') + tunnelBild(S, 'fram'));   // hela tunneln bakom ubåten, stenen mellan mynningarna igen framför (tunnelMitt)
   const e = ubRita(S, u, { alma: ALMA(S, [[0, 'glad'], [IN16 - 0.5, 'nyfiken'], [UT16 - 0.1, 'jatteglad']]) });
   e.g.setAttribute('opacity', '1'); e.g.style.filter = inne > 0.001 ? `brightness(${(1 - .25 * inne).toFixed(3)})` : '';
   ra(F(), 'tunnelfram', tunnelMitt(S));   // stenen mellan mynningarna framför ubåten

@@ -39,9 +39,9 @@ function b37(S) {
   const k = del(BYT37, UPP37, S), u = { ...ubL(S, mix(260, 0, k) - 24 * bula(S, UPP37 - 0.05, 0.35)), rot: mix(-10, -2, k) };
   // Sanna 2026-12-03, 2:46 "more zoom to monkey": efter fiskhoppet glider kameran in mot apan i fönstret (z 1 → 1,7) och stannar där till klippet.
   const [mx, my] = fonsterMitt(u), zi = ease(del(Math.max(HOPP_IN + 0.15, 134.0), 135.1, S)); kam(mix(1, 1.7, zi), mix(960, mx - 90, zi), mix(540, my - 15, zi)); strandBak(S);
-  const w = del(DA - 0.3, DA + 0.1, S) * (1 - del(135.6, 136.0, S)), va = w * (50 + 18 * svingV(Math.max(0, S - DA - 0.1)));   // apan vinkar med armen i fönstret
+  const w = del(DA - 0.3, DA + 0.1, S) * (1 - del(135.6, 136.0, S)), va = w * (50 + 18 * svingV(Math.max(0, S - DA - 0.1)));   // apan vinkar med armen i fönstret, framför kroppen (fram), aldrig bakom (Sanna 4/12: "monkey arms never behind body on wave")
   const o = Math.max(...BL37.map(t0 => bula(S, t0 - 0.05, 0.4)));
-  const e = strandUb(S, u, { alma: { f: oMun(mim(FON, S, [[0, 'jatteglad'], [134.2, 'glad']]), o), p: { armar: [0, va] } }, nalle: { ...NALLE(S), mun: .5 * o } }); vatten(S, e, u);
+  const e = strandUb(S, u, { alma: { f: oMun(mim(FON, S, [[0, 'jatteglad'], [134.2, 'glad']]), o), p: { armar: [0, va], fram: [0, w], klapp: 1 } }, nalle: { ...NALLE(S), mun: .5 * o } }); vatten(S, e, u);
   const hf = hoppFisk(S);
   if (hf) { const kl = nod(P(), 'fiskklipp', g => g.setAttribute('clip-path', 'url(#ovanyta)')); fisk(kl.g, hf.x, hf.y, 140, S, { rot: hf.rot, svans: 14, glad: S > HOPP_TOPP + 0.15 ? 1 : 0, b: Math.abs(S - HOPP_TOPP) < 0.05 ? .1 : undefined }); }
   const ft = hf || { x: 1400, y: 400 }, fv = del(HOPP_UT - 0.1, HOPP_UT + 0.15, S) * (1 - del(HOPP_IN + 0.2, HOPP_IN + 0.5, S)), titt = n => [fv * klm((ft.x - n) / 90, -14, 14), fv * klm((ft.y - 800) / 40, -12, 6)];
