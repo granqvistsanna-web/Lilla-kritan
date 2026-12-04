@@ -1,0 +1,43 @@
+01-kritan-ritar  [warm] Here comes the crayon…
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+03-en-blabarsbuske  [happy] Oh! A blueberry bush!
+04-hej-raven  [happy] Hi there, little fox!
+05-vad-ska-du-gora  [curious] What are you doing in the woods today?
+06-plocka-blabar  [happy] Picking blueberries? Oh, fun!
+07-sa-manga-blabar  [happy] Look at all the blueberries on the bush!
+08-plockar-med-tassarna  [cheerful] Pick, pick, pick… right into your paws!
+09-tassarna-ar-fulla  [surprised] Whoa! Full paws! Uh-oh… there goes a blueberry!
+10-ett-till-rullar  [chuckles] Oops! There goes another one.
+11-far-inte-plats  [warm] Your paws can't hold them all, huh?
+12-for-manga  [warm] Nope… too many blueberries.
+13-var-ska-raven-lagga  [curious] Hmm… where can we put them all?
+14-kritan-ritar-nagot  [happy] Look! The crayon is drawing something!
+15-en-korg  [happy] A basket! Here you go, little fox.
+17-tack  [happy] Thank you, crayon!
+18-lagger-i-korgen  [cheerful] Into the basket they go. Plop, plop!
+19-ska-du-smaka  [curious] Want to taste a blueberry?
+20-mums  [playful] Yum!
+21-vad-gott  [happy sigh] Mmm… so sweet and juicy!
+22-bla-tunga  [laughs] Ha-ha! A blue tongue!
+23-plocka-fler  [cheerful] Want to pick more blueberries for the basket?
+24-ja-bra-ide  [happy] Yes! Good idea!
+25-lilla-busken  [cheerful] First, the little bush. Pick, pick… into the basket!
+26-sitter-hogt  [surprised] Oh! Way up high on the big bush!
+27-nar-du-inte  [curious] Can't reach them, little fox?
+28-for-hogt  [warm] Nope… too high.
+29-kritan-ritar-igen  [happy] Look! The crayon is drawing again!
+30-en-pall  [happy] A step stool! Here you go, little fox.
+31-tack-kritan  [happy] Thank you, crayon!
+32-upp-pa-pallen  [cheerful] Up we go! One step… two steps!
+33-stora-busken  [cheerful] And now the big bush. Pick, pick… into the basket!
+34-sa-manga-i-korgen  [happy] Wow! So many blueberries in the basket!
+35-finns-det-fler  [curious] Any more blueberries, little fox? Hmm… where could they be?
+36-ser-du-fler-blabar  [warm] Can you help the fox? Can you see more blueberries?
+37-ja-dar  [happy] There! Behind the stump!
+38-sista-busken  [cheerful] And one more bush! Pick, pick… into the basket!
+39-korgen-ar-full  [happy] Ta-da! A basket full of blueberries!
+40-smakar-pa-blabaren  [playful] A little taste? Yum, yum!
+41-bla-nos  [laughs] Ha-ha! A blue nose… and a blue tongue!
+42-borsta-tanderna  [chuckles] Blue teeth, too! Toothbrush time soon, little fox.
+43-hej-da-raven  [happy] Bye-bye, little fox! Bye-bye, basket!
+44-vi-ses-snart  [warm] See you soon!
