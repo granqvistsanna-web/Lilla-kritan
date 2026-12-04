@@ -6179,7 +6179,7 @@
  },
  "024-en": {
   "name": "Lammet klär på sig (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -6322,7 +6322,11 @@
     "[warm] Have fun outside! See you soon!"
    ]
   ],
-  "manusAt": "2026-12-04 21:56"
+  "manusAt": "2026-12-04 21:56",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/024-en-1205-0026.mp4",
+  "duration": 193.5,
+  "rendered": "2026-12-05 00:26 (förhandsvisning, Shanny, 0,6 s paus + reaktionsslag)",
+  "file": "avsnitt/024-lammet-klar-pa-sig/film/avsnitt-024-en.mp4"
  },
  "061-en": {
   "name": "061 Tvättbjörnen bygger i sanden (engelska)",
