@@ -6908,8 +6908,8 @@
   "file": "avsnitt/058-pandan-leker-ute/film/avsnitt-058-en.mp4"
  },
  "026-en": {
-  "name": "Zebran går och lägger sig (engelska)",
-  "status": "plan",
+  "name": "026 Zebra Goes to Bed (EN, preview)",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -7102,7 +7102,11 @@
     "[curious] Where's the teddy? Can you see it?"
    ]
   ],
-  "manusAt": "2026-12-04 22:07"
+  "manusAt": "2026-12-04 22:07",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/026-en-1205-0011.mp4",
+  "duration": 287.6,
+  "rendered": "2026-12-05 00:11",
+  "file": "avsnitt/026-zebran-gar-och-lagger-sig/film/avsnitt-026-en.mp4"
  },
  "027-en": {
   "name": "Zebran plockar undan (engelska)",
