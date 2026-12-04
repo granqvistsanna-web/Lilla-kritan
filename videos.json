@@ -3505,7 +3505,7 @@
    [
     "10-tassar-pa-golvet",
     "Titta, röda och gula tassar på golvet!",
-    "[chuckles] Look! Red and yellow paw prints all over the floor!"
+    "[chuckles] Look! Red and yellow paw prints on the floor!"
    ],
    [
     "11-ska-vi-tvatta",
@@ -3520,17 +3520,17 @@
    [
     "13-bara-vatten",
     "Nu tvättar du tassarna med vatten. Plask, plask …",
-    "[warm] The paws go under the water. Splash, splash…"
+    "[warm] Paws in the water. Splash!"
    ],
    [
     "14-fargen-sitter-kvar",
     "Hm. Färgen sitter kvar på tassarna.",
-    "[curious] Hmm. The paint is still on the paws."
+    "[curious] Hmm. Still red and yellow!"
    ],
    [
     "15-sitter-fast",
     "Oj då. Färgen sitter visst fast.",
-    "[chuckles] Uh-oh. The paint just won't come off!"
+    "[chuckles] Uh-oh. It won't come off!"
    ],
    [
     "16-inte-roligt",
@@ -3545,7 +3545,7 @@
    [
     "18-kritan-ritar-nagot",
     "Titta! Kritan ritar något på handfatet.",
-    "[happy] Look! The crayon is drawing something on the sink."
+    "[happy] Look! The crayon is drawing something!"
    ],
    [
     "19-en-tval",
@@ -3565,12 +3565,12 @@
    [
     "22-tack",
     "Tack!",
-    "[cheerful] Time to wash!"
+    "[cheerful] Let's wash!"
    ],
    [
     "23-mycket-skum",
     "Du tvättar tassarna med tvål. Oj! Mycket skum!",
-    "[happy] The kitty washes with soap. Whoa! So many bubbles!"
+    "[happy] Soap! Whoa, so many bubbles!"
    ],
    [
     "24-skumskagg",
@@ -3605,7 +3605,7 @@
    [
     "30-lite-blatt-kvar",
     "Men lite blått är kvar. Katten vet inte var.",
-    "[curious] Hmm… there's still a little blue somewhere. The kitty has no clue!"
+    "[curious] Hmm… there's still a little blue somewhere. Where is it, kitty?"
    ],
    [
     "31-kan-du-hjalpa",
@@ -3650,7 +3650,7 @@
    [
     "39-kritan-ritar-igen",
     "Titta! Kritan ritar din målning på väggen.",
-    "[happy] Look! The crayon is drawing the kitty's painting on the wall."
+    "[happy] Look! The crayon is drawing it on the wall!"
    ],
    [
     "40-tassar-rod-gul-bla",
@@ -3683,6 +3683,6 @@
     "[warm] See you soon! [chuckles]"
    ]
   ],
-  "manusAt": "2026-12-04 14:31"
+  "manusAt": "2026-12-04 14:36"
  }
 }
