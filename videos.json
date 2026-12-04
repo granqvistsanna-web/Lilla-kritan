@@ -3253,12 +3253,12 @@
    [
     "10-kla-pa-kroken-strumporna",
     "Då ska vi klä på oss. Kläderna hänger på kroken. Ja, vad ska vi ta på först? Ja, strumporna, bra idé! Först strumporna.",
-    "[cheerful] Let's get dressed! The clothes are on the hook. Hmm… what goes on first? Yes, socks! Good idea! Socks first."
+    "[cheerful] Let's get dressed! Clothes on the hook. Hmm… what goes on first? Socks? Good idea! Socks first."
    ],
    [
     "11-bla-strumpan-pa",
     "Den blå strumpan … på foten!",
-    "[happy] The blue sock… on it goes!"
+    "[happy] Blue sock… on it goes!"
    ],
    [
     "12-var-andra-strumpan",
@@ -3268,7 +3268,7 @@
    [
     "13-under-pallen",
     "Är strumpan under pallen?",
-    "[curious] Is the sock under the stool?"
+    "[curious] Is it under the stool?"
    ],
    [
     "14-nej",
@@ -3278,7 +3278,7 @@
    [
     "15-i-korgen",
     "Är strumpan i korgen?",
-    "[curious] Is the sock in the basket?"
+    "[curious] Is it in the basket?"
    ],
    [
     "16-nej",
@@ -3288,7 +3288,7 @@
    [
     "17-lite-ledsen",
     "Åh. Zebran blir lite ledsen.",
-    "[warm] Aww. The zebra feels a little sad."
+    "[warm] Aww. A little sad?"
    ],
    [
     "18-jag-forstar-letar",
@@ -3298,12 +3298,12 @@
    [
     "19-vad-gor",
     "Hm … vad ska zebran ha på huvudet?",
-    "[curious] Hmm… what can keep the zebra's head warm?"
+    "[curious] Hmm… what about your head?"
    ],
    [
     "20-titta-kritan-ritar",
     "Titta! Kritan ritar något till zebran.",
-    "[happy] Look! The crayon is drawing something for the zebra."
+    "[curious] Ooh, look! What's the crayon drawing?"
    ],
    [
     "21-en-mossa",
@@ -3313,17 +3313,17 @@
    [
     "22-for-liten",
     "Oj! Mössan är för liten!",
-    "[chuckles] Oops! The hat is too small!"
+    "[chuckles] Oops! Too small!"
    ],
    [
     "23-en-gang-till",
     "Kritan ritar en gång till …",
-    "[playful] The crayon tries again…"
+    "[playful] Let's try again…"
    ],
    [
     "24-for-stor",
     "Oj, oj! Mössan är för stor!",
-    "[laughs] Whoa! Now the hat is too big!"
+    "[laughs] Whoa! Too big!"
    ],
    [
     "25-ar-du-dar-inne",
@@ -3333,12 +3333,12 @@
    [
     "26-en-gang-till",
     "Kritan ritar en gång till …",
-    "[playful] The crayon tries one more time…"
+    "[playful] One more time…"
    ],
    [
     "27-lagom-varsagod",
     "Mössan är lagom! Varsågod, zebran.",
-    "[happy] This hat is just right! Here you go, little zebra."
+    "[happy] Just right! Here you go, little zebra."
    ],
    [
     "28-tack-kritan",
@@ -3348,7 +3348,7 @@
    [
     "30-gula-mossan-pa",
     "Den gula mössan … på huvudet!",
-    "[happy] The yellow hat… right on top!"
+    "[happy] Yellow hat… right on top!"
    ],
    [
     "31-tycker-du-om",
@@ -3363,7 +3363,7 @@
    [
     "33-roda-halsduken-pa",
     "Den röda halsduken … runt halsen!",
-    "[happy] The red scarf… snug around the neck!"
+    "[happy] Red scarf… snug around the neck!"
    ],
    [
     "34-varm-och-mjuk",
@@ -3383,7 +3383,7 @@
    [
     "39-bla-strumpan-pa",
     "Den blå strumpan … på foten!",
-    "[happy] The blue sock… on the other foot!"
+    "[happy] Blue sock… on the other foot!"
    ],
    [
     "40-vad-skont",
@@ -3403,7 +3403,7 @@
    [
     "44-ga-ut-i-snon",
     "Nu kan zebran gå ut i snön!",
-    "[happy] Now the zebra is ready for the snow!"
+    "[happy] Ready for the snow!"
    ],
    [
     "45-hej-da-zebran",
@@ -3428,12 +3428,12 @@
    [
     "49-grona-jackan-pa",
     "Den gröna jackan … på!",
-    "[happy] The green jacket… on it goes!"
+    "[happy] Green jacket… on it goes!"
    ],
    [
     "50-pa-fotterna",
     "Vad ska zebran ha på fötterna?",
-    "[curious] What goes on the zebra's feet?"
+    "[curious] And what about your feet?"
    ],
    [
     "51-ja-stovlarna",
@@ -3443,7 +3443,7 @@
    [
     "52-gula-stovlarna-pa",
     "De gula stövlarna … på fötterna!",
-    "[happy] The yellow boots… on they go!"
+    "[happy] Yellow boots… on they go!"
    ],
    [
     "53-alla-kladerna",
@@ -3451,7 +3451,7 @@
     "[happy] Socks, hat, scarf, jacket… and boots!"
    ]
   ],
-  "manusAt": "2026-12-04 14:31"
+  "manusAt": "2026-12-04 14:36"
  },
  "057-en": {
   "name": "Katten tvättar händerna (engelska)",
