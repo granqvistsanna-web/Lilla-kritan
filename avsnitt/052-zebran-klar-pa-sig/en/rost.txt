@@ -7,43 +7,43 @@
 07-titta-snoar  [happy] Look! It's snowing!
 08-vad-fint  [happy] Ooh, the snow is so pretty!
 09-ga-ut-snon-leka  [cheerful] Do you want to go out and play in the snow? Yay! Snow time!
-10-kla-pa-kroken-strumporna  [cheerful] Let's get dressed! The clothes are on the hook. Hmm… what goes on first? Yes, socks! Good idea! Socks first.
-11-bla-strumpan-pa  [happy] The blue sock… on it goes!
+10-kla-pa-kroken-strumporna  [cheerful] Let's get dressed! Clothes on the hook. Hmm… what goes on first? Socks? Good idea! Socks first.
+11-bla-strumpan-pa  [happy] Blue sock… on it goes!
 12-var-andra-strumpan  [surprised] Uh-oh! Where's the other sock?
-13-under-pallen  [curious] Is the sock under the stool?
+13-under-pallen  [curious] Is it under the stool?
 14-nej  [playful] No!
-15-i-korgen  [curious] Is the sock in the basket?
+15-i-korgen  [curious] Is it in the basket?
 16-nej  [playful] Nope!
-17-lite-ledsen  [warm] Aww. The zebra feels a little sad.
+17-lite-ledsen  [warm] Aww. A little sad?
 18-jag-forstar-letar  [warm] Mm. I know. Let's look together.
-19-vad-gor  [curious] Hmm… what can keep the zebra's head warm?
-20-titta-kritan-ritar  [happy] Look! The crayon is drawing something for the zebra.
+19-vad-gor  [curious] Hmm… what about your head?
+20-titta-kritan-ritar  [curious] Ooh, look! What's the crayon drawing?
 21-en-mossa  [happy] A hat!
-22-for-liten  [chuckles] Oops! The hat is too small!
-23-en-gang-till  [playful] The crayon tries again…
-24-for-stor  [laughs] Whoa! Now the hat is too big!
+22-for-liten  [chuckles] Oops! Too small!
+23-en-gang-till  [playful] Let's try again…
+24-for-stor  [laughs] Whoa! Too big!
 25-ar-du-dar-inne  [playful] Hello? Are you in there?
-26-en-gang-till  [playful] The crayon tries one more time…
-27-lagom-varsagod  [happy] This hat is just right! Here you go, little zebra.
+26-en-gang-till  [playful] One more time…
+27-lagom-varsagod  [happy] Just right! Here you go, little zebra.
 28-tack-kritan  [happy] Thank you, crayon!
-30-gula-mossan-pa  [happy] The yellow hat… right on top!
+30-gula-mossan-pa  [happy] Yellow hat… right on top!
 31-tycker-du-om  [happy] Oh, you love that hat!
 32-dar-ar-halsduken  [happy] And there's the scarf!
-33-roda-halsduken-pa  [happy] The red scarf… snug around the neck!
+33-roda-halsduken-pa  [happy] Red scarf… snug around the neck!
 34-varm-och-mjuk  [happy sigh] Mmm… so soft and warm.
 37-hjalpa-zebran-se  [warm] Can you help the zebra? Can you find the blue sock?
 38-i-stoveln  [happy] Yes, there it is! In the boot!
-39-bla-strumpan-pa  [happy] The blue sock… on the other foot!
+39-bla-strumpan-pa  [happy] Blue sock… on the other foot!
 40-vad-skont  [happy sigh] Ahh, that's better!
 42-sa-fin  [happy] Wow! You look so nice!
 43-ar-du-fardig  [cheerful] Are you all dressed now?
-44-ga-ut-i-snon  [happy] Now the zebra is ready for the snow!
+44-ga-ut-i-snon  [happy] Ready for the snow!
 45-hej-da-zebran  [warm] Bye-bye, little zebra! Bye-bye, yellow hat!
 46-roligt-i-snon  [warm] Have fun in the snow!
 47-hej-da-ses-snart  [warm] See you soon!
 48-dar-ar-jackan  [happy] And there's the jacket!
-49-grona-jackan-pa  [happy] The green jacket… on it goes!
-50-pa-fotterna  [curious] What goes on the zebra's feet?
+49-grona-jackan-pa  [happy] Green jacket… on it goes!
+50-pa-fotterna  [curious] And what about your feet?
 51-ja-stovlarna  [happy] Yes, boots! Of course!
-52-gula-stovlarna-pa  [happy] The yellow boots… on they go!
+52-gula-stovlarna-pa  [happy] Yellow boots… on they go!
 53-alla-kladerna  [happy] Socks, hat, scarf, jacket… and boots!
