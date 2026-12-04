@@ -16,12 +16,14 @@ Egna uppladdningar på **Tiny Crayon TV**. YouTubes flerspråkiga ljudspår (eng
 | **003 The Bus Goes Visiting** | klar (3:19) | `miniatyr-strimma-en.png` | klar 4 dec | ✅ 4 dec, https://youtu.be/Rzbb1gUDE0Q |
 | **004 Let's Go Swimming!** | klar (4:16) | `miniatyr-strimma-en.png` | klar 4 dec | ✅ 4 dec, https://youtu.be/kCz-ICmDOek |
 | **006 The Orange Song** | klar (3:33) | `miniatyr-strimma-en.png` | klar 4 dec | ✅ 4 dec, https://youtu.be/AUjWBcFvvvA |
-| 054 Lammet badar | förhandsvisning, väntar på nya introt och slutrendering | saknas (`-en`) | saknas | |
-| 055 Räven borstar tänderna | som 054 | saknas | saknas | |
-| 060 Kaninen går på pottan | som 054 | saknas | saknas | |
-| 052 Zebran klär på sig | som 054 | saknas | saknas | |
-| 057 Katten tvättar händerna | som 054 | saknas | saknas | |
+| 054 Lammet badar | förhandsvisning, väntar på nya introt och slutrendering | `miniatyr-strimma-en.png` (4 dec) | saknas | |
+| 055 Räven borstar tänderna | som 054 | `miniatyr-strimma-en.png` (4 dec) | saknas | |
+| 060 Kaninen går på pottan | som 054 | `miniatyr-strimma-en.png` (4 dec) | saknas | |
+| 052 Zebran klär på sig | som 054 | `miniatyr-strimma-en.png` (4 dec) | saknas | |
+| 057 Katten tvättar händerna | som 054 | `miniatyr-strimma-en.png` (4 dec) | saknas | |
 | 046, 053, 056, 059 (omgång 2) | pågår | saknas | saknas | |
+
+Bilderböckernas engelska miniatyrer (titlarna Bath Time!, Brushing Teeth, Potty Time!, Getting Dressed, Washing Paws; YouTube-titlarna i `verktyg/miniatyr.html`, *… with the Lamb | Little Animal Stories – … | Tiny Crayon TV*) har längden ur förhandsvisningen + 1,5 s längre intro; ändras slutfilmen till en annan hel minut, ändra `tid` och rendera om.
 
 Bilderböckernas kapitel mäts med whisper på den slutrenderade filmen (introt *Little Animal Stories!* flyttar alla tider), så `en/youtube.md` skrivs klart först efter slutrenderingen. Titel, beskrivning och taggar kan skrivas före.
 
