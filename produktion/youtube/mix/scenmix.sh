@@ -30,7 +30,7 @@ i=0; for d in "${DELAR[@]}"; do
   case $typ in
     intro) ffmpeg -loglevel error -y -i $INTROMAPP/jingel.m4a -i $INTROMAPP/intro-effekter.wav -filter_complex \
         "[0:a]$F,atrim=0:9,afade=t=out:st=8.6:d=0.4,apad[j];[1:a]$F,atrim=0:9,afade=t=out:st=8.6:d=0.4,volume=6dB[ie];[j][ie]amix=inputs=2:duration=longest:normalize=0,atrim=0:$INTRO[a]" -map "[a]" $AU $T/$n.wav ;;
-    kort) ffmpeg -loglevel error -y -i "$B" -af "$F" $AU $T/$n.wav ;;   # kortets eget ljud, orört som i Mix 5
+    kort) ffmpeg -loglevel error -y "${ss[@]}" -i "$B" -af "$F" $AU $T/$n.wav ;;   # kortets eget ljud, orört som i Mix 5
     *)
       K="$B"; [ $typ = djur ] && case $f in *mottagningen) ;; *) K=$f-effekter.wav ;; esac   # 049: bädden ligger bara i filmens ljud
       if [ $typ = bok ]; then   # bokens intromusik (musik.sh), men inte slutmusiken: den läggs 60 s efter scenens slut och klipps bort
