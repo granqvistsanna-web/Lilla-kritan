@@ -1,0 +1,28 @@
+01-kritan-ritar  [warm] Here comes the crayon.
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+03-lamm  [happy] Oh! A lamb!
+04-hej-lammet-hej  [happy] Hi there, little lamb!
+05-ga-ut-leka  [curious] Do you want to go outside and play?
+06-val-kla-dig  [cheerful] Let's get dressed first!
+07-lammet-vill-visst  [chuckles] Uh-oh. Not today, little lamb?
+08-vad-gor  [curious] Hmm… what should we do?
+09-titta-kritan-ritar  [happy] Look! The crayon is drawing something!
+10-mossa-varsagod-lammet  [happy] A hat! Here you go, little lamb.
+11-saga-tack  [happy] Thank you, crayon!
+12-tack  [curious] Do you like it?
+13-mossan  [happy] On goes the hat!
+14-var-ar-lammet  [playful] Oh! Where's the lamb?
+15-tittut  [playful] Peekaboo!
+16-var-ar-lammet  [playful] Where's the lamb?
+17-tittut  [laughs] Peekaboo!
+18-kla-dig  [cheerful] Ready to get dressed now?
+19-forst-ena-strumpan  [happy] First, one sock. Pull, pull… and on!
+20-andra-strumpan-dra  [happy] Now the other sock. Pull, pull… and on!
+21-stovlarna-lammet-vet  [curious] Uh-oh! And the boots? Where did they go?
+22-hjalpa-lammet-se  [warm] Can you help the lamb? Can you find the boots?
+23-dar-bakom-pallen  [happy] There they are! Behind the stool!
+24-dra-dra  [happy] Pull, pull… and on!
+25-ar-fardig-stampa  [cheerful] All dressed, little lamb! Ready to stomp in your boots?
+26-stamp-stamp-stamp  [playful] Stomp, stomp, stomp!
+27-hej-lammet-hej  [happy] Bye-bye, little lamb! Bye-bye, red hat!
+28-hej-ses-snart  [warm] Have fun outside! See you soon!
