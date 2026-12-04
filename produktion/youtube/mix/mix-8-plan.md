@@ -12,8 +12,8 @@ Sångerna klipps aldrig (Sanna 1/12): varje sång börjar när kritan börjar ri
 |---|---|---|---|---|
 | Turkos | 070 Turkosa ubåten | `turkosa-sangen-v6e-forhandsvisning.mp4` | 2:48 | **inte klar:** förhandsvisning v6e 4/12, feedback pågår, slutrendering saknas |
 | Silver | 071 Silverraketen | `avsnitt-071-grovklipp.mp4` | 2:54 | **inte klar:** grovklipp 3/12, Malins ritintro-repliker saknas, slutrendering saknas |
-| Orange | 006 Orangea båten **v2** | `v2/film/avsnitt-006-v2.mp4` (28/11) | 3:39 | klar. **v2 i mixen (Sanna 4/12).** Om v2 ersätter den publicerade v1 är en egen fråga (`attgora-006-1`) |
-| Grön | 014 Gröna traktorn **v2** | `film/avsnitt-014-v2-grovklipp.mp4` (27/11) | 3:31 | klar. **v2 i mixen (Sanna 4/12).** "Grovklippet" är byggt av scenerna i full kvalitet (1080p30, molnrenderade 27/11 för J13), så ingen ny rendering behövs. Introt är det korta, 7,3 s: sången och ritandet börjar vid 7,3, inte 9,0. Om v2 ersätter v1 på YouTube: `attgora-014-1` |
+| Orange | 006 Orangea båten **v2** | `v2/film/avsnitt-006-v2.mp4` (28/11) | 3:39 | klar. **v2 i mixen (Sanna 4/12).** v2 laddas inte upp som egen video, bara i mixar (Sanna 4/12) |
+| Grön | 014 Gröna traktorn **v2** | `film/avsnitt-014-v2-grovklipp.mp4` (27/11) | 3:31 | klar. **v2 i mixen (Sanna 4/12).** "Grovklippet" är byggt av scenerna i full kvalitet (1080p30, molnrenderade 27/11 för J13), så ingen ny rendering behövs. Introt är det korta, 7,3 s: sången och ritandet börjar vid 7,3, inte 9,0. v2 laddas inte upp som egen video, bara i mixar (Sanna 4/12) |
 | Blå | 012 Blå mopeden v3 | `mix-6/bla-sangen.mp4` (återanvänds) | 2:57 | klar (1/12), med i Mix 6 |
 | Lila | 008 Lila cykeln v2 | `film/avsnitt-008-final.mp4` | 3:45 | klar (1/12), med i Mix 6 |
 
