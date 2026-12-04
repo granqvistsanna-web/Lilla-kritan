@@ -2743,5 +2743,13 @@
   "file": "produktion/youtube/mix/mix-8/mix-8.mp4",
   "status": "granska",
   "name": "Mix 8 Färgsånger 2 (utkast)"
+ },
+ "054-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/054-en-1204-1254.mp4",
+  "duration": 259.9,
+  "rendered": "2026-12-04 12:55 (Engelska piloten: Shanny (eleven_v4), en fil per replik, intro The Animals Get Busy!, --snabb)",
+  "file": "avsnitt/054-lammet-badar/film/avsnitt-054-en.mp4",
+  "status": "granska",
+  "name": "054 The Lamb Takes a Bath (engelska)"
  }
 }
