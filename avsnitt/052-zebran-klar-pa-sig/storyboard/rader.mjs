@@ -17,7 +17,11 @@ const langd = (namn, text) => existsSync(ROSTER + namn + '.m4a')
   ? +(+execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', ROSTER + namn + '.m4a'])).toFixed(2)
   : (UPPSKATTAD.push(namn), gissa(text));
 export const EN = globalThis.process?.env.EN === '1';
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : rader.map(([namn, text]) => [namn, text, langd(namn, text)]);
+// Engelska: Shanny är snabbare (Sanna 4/12 "Shanny is overall a bit too fast"): rösten rörs inte (minnet malin-taltempo), i stället räknas
+// varje replik PAUS längre, så att allt efter den (zebrans svar, nästa replik, scenens reaktioner via rader-en.json) kommer 0,6 s senare.
+export const PAUS = EN ? 0.6 : 0;
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST.map(([n, t, l]) => [n, t, l ? +(l + PAUS).toFixed(2) : 0])
+  : rader.map(([namn, text]) => [namn, text, langd(namn, text)]);
 const L = n => ROST[n - 1][2];
 const PA_MATT = { 11: 1.99, 30: 1.86, 33: 1.97, 39: 1.99, 49: 1.55, 52: 1.43 };   // 49, 52: tagning 4 (2026-11-26)
 // nya repliker (49, 52) innan de mätts: uppskattat ur texten fram till "…"
@@ -114,6 +118,11 @@ export const RADER = [
 // Reaktionsslagen (Sanna 2026-11-25, "strong reactions and expressions"): rad 5, 6, 17 och 24 har en närbild på zebrans känsla efter händelsen.
 export const GLES = 0.3;
 for (const r of RADER) if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLES;
+// Engelska: reaktionsslag (s) i slutet av raden efter frågor och händelser, så att zebrans svar, öronen, skuttet eller leendet hinner
+// synas innan nästa replik (Sanna 4/12 "time for reactions", som SLAG i 066). Rader som redan har lång svans (5, S1) får inget, inte heller 4 och 22a (tystnaden blev över 3 s, QA).
+export const SLAG = EN ? { 1: 0.4, 2: 0.6, 3: 0.6, 6: 1.0, 7: 0.6, 8: 0.6, 9: 0.8, 23: 0.6, 24: 0.3, 10: 0.6, 11: 0.4,
+  12: 1.0, 13: 0.6, 14: 0.6, 15: 0.4, 17: 0.6, 19: 0.6, 20: 0.4, J2: 0.4, S2: 0.4, S3: 0.3, 25: 0.6, 26: 0.6, 27: 0.6, 28: 0.4 } : {};
+if (EN) for (const r of RADER) r.d += SLAG[r.id] || 0;
 for (const r of RADER) r.d = +r.d.toFixed(2);
 // engelska: zebrans hej/hej då ur <familj>-en/ (samma filnamn) där en engelsk tagning finns (plan-alla-avsnitt.md, receptändring 4)
 const EF = new URL('../../../assets/ljud/effekter/', import.meta.url).pathname;
