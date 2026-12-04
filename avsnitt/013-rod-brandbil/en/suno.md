@@ -5,8 +5,10 @@ Från tagning 7 (`../rader.txt`), rad för rad, så att scenerna kan tajmas om. 
 
 **Anpassat, inte översatt:**
 - *"Röd, röd brandbil!"* blir *"Red, red fire truck!"*: lika kort att ropa, och *red* är en stavelse som *röd*.
-- *"Kom, vi åker med!"* blir *"Come on, hop aboard!"* (rimmar nästan på *road*).
-- *"Tuta med oss!"* blir *"Toot along with us!"*, och slutet *"Toot, toot, toot!"*.
+- *"Den kör på vår väg!"* blir *"Driving down the road!"*: *the road* är det naturliga, *our road* lät översatt.
+- *"Kom, vi åker med!"* blir *"Let's go for a ride!"*: fem stavelser som det svenska, så säger amerikanska barn (förut *"Come on, hop aboard!"*, där *aboard* har betoningen fel och låter stelt).
+- *"Den är röd!"* blir *"It's so red!"*: tre stavelser med tyngden på *red* (förut *"It is red!"*, som lät som en lärobok).
+- *"Tuta med oss!"* blir *"Toot, toot with us!"*: fyra stavelser som *Tu-ta med oss*, lätt att ropa och samma *toot* som slutet *"Toot, toot, toot!"* (förut *"Toot along with us!"*, för långt och styltigt).
 - *"Vifta, vifta!"* blir *"Wave, wave!"*, det naturliga ordet för armarna i luften.
 
 ```
@@ -20,12 +22,12 @@ Lyrics:
 [Verse]
 Here comes a fire truck!
 A big red fire truck!
-Driving down our road!
-Come on, hop aboard!
+Driving down the road!
+Let's go for a ride!
 
 [Chorus]
-Red, red fire truck! It is red! Red fire truck!
-Toot along with us!
+Red, red fire truck! It's so red! Red fire truck!
+Toot, toot with us!
 Up the hill! Vroom, vroom!
 Down the hill!
 Red, red fire truck! The fire truck is red!
@@ -40,7 +42,7 @@ A flower! (Red flower!)
 
 [Chorus]
 Red, red fire truck! The fire truck is red! Red, red fire truck!
-Toot along with us!
+Toot, toot with us!
 Up the hill! Vroom, vroom!
 Down the hill!
 Red, red fire truck! The fire truck is red!
