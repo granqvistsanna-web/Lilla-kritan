@@ -9,7 +9,9 @@ import { existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, extname } from 'node:path';
 import { homedir, tmpdir } from 'node:os';
-import { RADER, ROST } from './rader.mjs';
+import { RADER, ROST, EN } from './rader.mjs';
+// EN=1: scenen läser rader.mjs direkt med ?en, så det finns inget att bygga (och storyboarden är svensk)
+if (EN) { console.log('EN=1: inget att bygga, scenen läser rader.mjs med ?en'); process.exit(0); }
 const { chromium } = await import(join(homedir(), '.claude/skills/launch-video/scripts/node_modules/playwright/index.mjs'));
 
 const HÄR = new URL('./', import.meta.url).pathname, ROT = new URL('../../../', import.meta.url).pathname;

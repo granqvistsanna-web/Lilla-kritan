@@ -4,7 +4,9 @@
 // sekunder in i raden, volym (valfri)]]; null som fil = ljudet saknas än ([null, s, 'namn'], står i texten med ⚠, tyst i animatiken).
 // ROST = [filnamn i assets/ljud/roster/kaninen-ater-frukost/, uppmätt längd i s, text]. Längderna ur ../rost-langder.txt
 // (normaliserade till −3 dBFS, 2026-11-11), texterna ur ../rost.txt. Byts en tagning: mät om och klistra in här.
-export const ROST = [
+// EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : [
   ['01-kritan-ritar', 1.95, 'Kritan ritar …'],
   ['02-vad-blir-det', 1.91, 'Hm … vad blir det nu?'],
   ['03-kanin', 1.77, 'Oj! En kanin!'],
@@ -41,7 +43,11 @@ export const L = n => ROST[n - 1][1];
 // var "tugga" och "mums!" ligger i replikerna (s in i repliken; silencedetect −35 dB, tagningen 2026-11-11). Tuggan (nom) på
 // "tugga", biten är borta på "mums!". Mät om om tagningen byts.
 // 24 (runda 4): "klunk" och "mums!" i 18-och-mjolken.
-export const ORD = { 19: { tugga: 2.3, mums: 3.35 }, 20: { tugga: 2.2, mums: 3.27 }, 24: { tugga: 1.45, mums: 2.25 } };
+// hej: skuttet i rad 1 på "Hej, hej!" / "Good morning!" (s in i replik 4).
+// Engelska (Shanny 2026-12-04, silencedetect −35 dB): "Chomp"/"Gulp" och "yum" i 19, 20 och 18-och-mjolken, "Good morning" i 04.
+export const ORD = EN
+  ? { hej: 1.6, 19: { tugga: 1.8, mums: 2.56 }, 20: { tugga: 1.5, mums: 2.28 }, 24: { tugga: 1.54, mums: 2.28 } }
+  : { hej: 1.1, 19: { tugga: 2.3, mums: 3.35 }, 20: { tugga: 2.2, mums: 3.27 }, 24: { tugga: 1.45, mums: 2.25 } };
 
 export const RADER = [
   // runda 4: introt är det gemensamma bilderbok-introt (produktion/youtube/bilderbok-intro), det sätts före i film/satt-ihop.sh.
@@ -122,3 +128,12 @@ export const RADER = [
 // QA 2026-11-11: fniss-1…3, lysmask, tindra och slurp är tysta filer i biblioteket och kluck är en höna: utbytta mot riktiga tagningar
 export const GLES = 0.7;   // 020 runda 5: "malin narration a bit more spaced out, slower pace in video"
 for (const r of RADER) if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLES;
+
+// Engelska (Sanna 4/12: "Shanny is overall a bit too fast. In between lines need pauses and time for reactions."): rösten saktas
+// aldrig ner (minnet malin-taltempo). I stället PAUS_EN efter varje rad med en replik och ett reaktionsslag SLAG_EN (s) efter frågor och
+// händelser, där kaninens svar, öronen, skuttet eller leendet hinner synas före nästa replik. Läggs sist i raden, så att allt inne i
+// raden (ljuden, ORD, rörelserna) står kvar på sina tider. Inte i ritintrot och inte i 16a (letpausen fortsätter i 16b). Bara EN.
+export const PAUS_EN = 0.6;
+export const SLAG_EN = { '1': 0.5, '2': 0.6, '3': 0.6, '4c': 0.4, '5': 0.4, '6': 0.4, '7b': 0.4, '8b': 0.4, '9': 0.4, '11': 0.6, '12': 0.6,
+  '13': 0.6, '14': 0.6, '15': 0.6, '17': 0.8, '18': 0.6, '19': 0.6, '20': 1.0, '21': 0.4, '22': 0.4 };
+if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '01c', '16a'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);

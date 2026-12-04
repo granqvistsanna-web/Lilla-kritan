@@ -11,7 +11,9 @@
      bilderbok-introt (produktion/youtube/bilderbok-intro, sätts före i film/satt-ihop.sh); scenen börjar på rent papper.
      Kaninen står bakom bordet som grisen i badkaret (ikar): allt under bordskanten döljs av bordet, sjunka = flytta rakt ner.
      Den äter som ett djur: lutar sig ner mot maten, ingen hand till munnen; en bit försvinner på "tugga" och resten på "mums!"
-     (ORD i rader.mjs, mätt med whisper och tystnaden före ordet). -->
+     (ORD i rader.mjs, mätt med whisper och tystnaden före ordet).
+     ?en: engelska versionen (rader.mjs läser Shannys repliker ur rostdata-en.mjs och lägger pauser och reaktionsslag; röstfilerna i
+     roster/kaninen-ater-frukost-en/, kaninens hej och hej då ur kanin-gullig-en/), 2026-12-04. Rendera med render.mjs --en. -->
 <svg viewBox="0 0 1920 1080">
   <defs>
     <filter id="boil" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="5000">
@@ -78,7 +80,7 @@
 <script src="/verktyg/kant.js"></script>
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module">
-import { RADER, ROST, L as LANGD, ORD } from '/avsnitt/022-kaninen-ater-frukost/storyboard/rader.mjs';
+import { RADER, ROST, L as LANGD, ORD, EN } from '/avsnitt/022-kaninen-ater-frukost/storyboard/rader.mjs';
 const $ = id => document.getElementById(id);
 const A = '/assets/';
 const PLATTA = A + 'bakgrunder/koket/koket-v1.jpeg';   // 1376 × 768, golvlinjen ca y 816 i scenen
@@ -382,7 +384,7 @@ const S = {
     const hopPose = POS({ rikt, strack: -0.08 * huk + (luft ? 0.05 : 0) - 0.06 * land, bred: 0.05 * huk + 0.04 * land, armar: [luft ? 26 : 0, luft ? 26 : 0], benY: [luft ? -26 : 0, luft ? -26 : 0] });
     const p = tl < 2.0 ? K.blandaPose({ ...pw, x: 0, rikt: 0.7 }, hopPose, stopp) : tl < 5.6 ? hopPose : POS({ armar: [0, vinkArm(tl - h0, v, v)], luta: -2 * v, oron: [-3 * v, 4 * v] });
     const f = tl < 2.0 ? K.blanda({ ...fw, titt: [8, 0] }, ANS('glad'), stopp) : ANS(luft ? 'jatteglad' : 'glad');
-    return skutt(KOK({ pos, vitIn: 1 - del(0, 0.4, tl), skugga: luft ? 0 : 1, f, p }), tl, 6.4 + 1.1, 55); },   // runda 6: skutt på "Hej, hej!"
+    return skutt(KOK({ pos, vitIn: 1 - del(0, 0.4, tl), skugga: luft ? 0 : 1, f, p }), tl, 6.4 + ORD.hej, 55); },   // runda 6: skutt på "Hej, hej!" (engelska: "Good morning!")
   // magen kurrar: kroppen breddas två gånger, kaninen tittar ner på magen
   '2': tl => { const kurr = bump(0.2, 0.55, tl) + bump(0.6, 0.95, tl);
     return KOK({ kam: K_HALV, f: L2(ANS('neutral', { titt: [0, 4] }), ANS('forvanad', { titt: [0, 12] }), del(0.9, 1.3, tl)), p: POS({ bred: 0.04 * kurr, strack: -0.015 * kurr, upp: -0.6 * del(0.9, 1.4, tl), oron: [4, 4] }) }); },
@@ -553,16 +555,20 @@ const ERSATT = {
   'frågande babbel': ['kanin-gullig/kanin-gullig-7', 1.45],
   'mysig suck': ['mmm/mmm-2', 1.2],                     // ⚠ suck saknas
 };
-const LANG = { mums: 1.3, slurp: 1.6, smasteg: 2.0 };   // långa tagningar kortas med uttoning
+const LANG = { mums: 1.3, slurp: 1.6, smasteg: 2.0 };
+// ?en: kaninens hej och hej då på engelska ("Hi!", "Bye-bye!", effekter/kanin-gullig-en/), som 060
+const EN_LJUD = { 'kanin-gullig/kanin-hej-4': 'kanin-gullig-en/kanin-hej-4', 'kanin-gullig/kanin-hejda-2': 'kanin-gullig-en/kanin-hejda-2' };
+const ROSTMAPP = 'assets/ljud/roster/kaninen-ater-frukost', X = EN ? '-en' : '';   // + X; skriven så att qa-scen.py hittar mappen   // långa tagningar kortas med uttoning
 function ljud() {
   const ut = [];
   for (const r of RAD) {
-    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/kaninen-ater-frukost/${ROST[n - 1][0]}.m4a`, vol: 2.5, ...(ROST[n - 1][3] ? { langd: ROST[n - 1][3], fade: 0.1 } : {}) });   // 4:e värdet: ersättare som klipps
+    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: ROSTMAPP + X + `/${ROST[n - 1][0]}.m4a`, vol: 2.5, ...(ROST[n - 1][3] ? { langd: ROST[n - 1][3], fade: 0.1 } : {}) });   // 4:e värdet: ersättare som klipps
     for (let [f, o, v] of r.ljud || []) {
       if (f && /^(krita-ritar|skogsljud)/.test(f)) continue;   // läggs nedan, på de riktiga ritdragen
       let vol = typeof v === 'number' ? v * 2.2 : 1.6, langd;
       if (!f) { const e = ERSATT[v]; if (!e) continue; [f, vol, langd] = e; }
       langd ??= LANG[f.split('/')[0]];
+      if (EN && EN_LJUD[f]) f = EN_LJUD[f];
       ut.push({ t: r.s + o, fil: E + f + '.m4a', vol, ...(langd ? { langd, fade: 0.3 } : {}) });
     }
   }

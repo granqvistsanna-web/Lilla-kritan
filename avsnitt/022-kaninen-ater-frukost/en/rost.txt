@@ -9,7 +9,7 @@
 09-banan-varsagod-kaninen  [happy] A banana! Here you go, little bunny.
 10-saga-tack  [curious] Ooh! Is that for you?
 11-tack  [happy] Yay! Thank you, crayon!
-12-kritan-ritar-mer  [curious] And the crayon is drawing more…
+12-kritan-ritar-mer  [curious] And the crayon is drawing more.
 13-smorgas  [happy] A sandwich!
 14-glas-mjolk  [happy] And a glass of milk!
 gamla/15-sa-mycket-gott  [happy] Wow! So much yummy food!
@@ -22,7 +22,7 @@ gamla/18-ata-frukost  [warm] Ready for breakfast?
 16-kan-du-hitta-glaset  [warm] Can you help the bunny? Can you find the milk?
 17-dar-ar-glaset  [happy] There it is! Right there!
 18-och-mjolken  [cheerful] And now the milk. Gulp… yum!
-25-dricker-kaninen-mjolk  [happy] More milk? Glug, glug, glug…
+25-dricker-kaninen-mjolk  [happy] More milk? Glug, glug, glug.
 26-mjolkmustasch  [laughs] Ha-ha! A milk mustache!
 27-mmm-matt-magen  [happy sigh] Mmm… a nice, full tummy.
 28-hej-kaninen  [happy] Bye-bye, little bunny!
