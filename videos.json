@@ -8874,5 +8874,247 @@
    ]
   ],
   "manusAt": "2026-12-05 14:52"
+ },
+ "051-en": {
+  "name": "051-en",
+  "status": "plan",
+  "manus": [
+   [
+    "01-kritan-ritar",
+    "Kritan ritar …",
+    "[warm] Here comes the crayon."
+   ],
+   [
+    "02-vad-blir-det",
+    "Hm … vad blir det nu?",
+    "[curious] Hmm… what's it going to be?"
+   ],
+   [
+    "46-en-strumpa",
+    "En strumpa!",
+    "[happy] Oh! A sock!"
+   ],
+   [
+    "04-god-morgon",
+    "God morgon! Titta, det snöar.",
+    "[warm] Good morning! Look, it's snowing!"
+   ],
+   [
+    "05-idag-julafton",
+    "I dag är det julafton!",
+    "[happy] It's Christmas Eve!"
+   ],
+   [
+    "06-vakna",
+    "Vakna, leoparden! Vakna!",
+    "[cheerful] Wake up, little leopard! Wake up!"
+   ],
+   [
+    "07-sova-lite-till",
+    "Oj då. Leoparden vill visst sova lite till.",
+    "[chuckles] Oh! Not ready to get up yet?"
+   ],
+   [
+    "08-vad-gor-vi",
+    "Hm … vad gör vi nu?",
+    "[curious] Hmm… what can we do?"
+   ],
+   [
+    "09-kritan-ritar-nagot",
+    "Titta! Kritan ritar något.",
+    "[happy] Look! The crayon is drawing something!"
+   ],
+   [
+    "10-en-vackarklocka",
+    "En väckarklocka!",
+    "[happy] An alarm clock!"
+   ],
+   [
+    "11-ring-ring",
+    "Ring, ring!",
+    "[playful] Ring, ring!"
+   ],
+   [
+    "12-nu-vaknar",
+    "Nu vaknar leoparden!",
+    "[laughs] Ha-ha! Up you get!"
+   ],
+   [
+    "13-hej-leoparden",
+    "Hej, leoparden! Hej, hej! God morgon!",
+    "[happy] Hi there, little leopard! Good morning!"
+   ],
+   [
+    "14-tack-for-hjalpen",
+    "Tack för hjälpen, kritan!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "15-gaspning",
+    "Oj, vilken gäspning! Kan du också gäspa?",
+    "[laughs] Whoa, what a big yawn!"
+   ],
+   [
+    "16-vet-du-julafton",
+    "Vet du, leoparden? I dag är det julafton! Hurra!",
+    "[happy] Guess what? It's Christmas Eve! Hooray!"
+   ],
+   [
+    "48-vill-du-leka",
+    "Vill du leka, leoparden?",
+    "[playful] Want to play, little leopard?"
+   ],
+   [
+    "47-vill-leka",
+    "Oj, haha! Leoparden vill leka.",
+    "[laughs] Whoa! Ha-ha! Playtime!"
+   ],
+   [
+    "49-leoparden-ar-borta",
+    "Leoparden är borta! Var är leoparden?",
+    "[curious] Oh! The leopard is gone! Where's the leopard?"
+   ],
+   [
+    "18-tittut",
+    "Tittut! Där är du!",
+    "[laughs] Peekaboo! There you are!"
+   ],
+   [
+    "19-bli-fin",
+    "Nu ska leoparden bli fin för julafton.",
+    "[cheerful] Time to get dressed up for Christmas Eve!"
+   ],
+   [
+    "20-kladerna-pa-vaggen",
+    "Kläderna hänger på väggen. Vad bra!",
+    "[happy] There are the clothes! All ready on the hooks."
+   ],
+   [
+    "21-forst-strumporna",
+    "Först strumporna.",
+    "[cheerful] First, the socks."
+   ],
+   [
+    "51-dra-pa-strumpa-1",
+    "Dra, dra … på!",
+    "[happy] Pull, pull… and on!"
+   ],
+   [
+    "52-dra-pa-strumpa-2",
+    "Dra, dra … på!",
+    "[happy] Pull, pull… and on!"
+   ],
+   [
+    "50-roda-strumpor",
+    "Röda strumpor!",
+    "[happy] Ooh, red socks!"
+   ],
+   [
+    "24-och-halsduken",
+    "Och halsduken.",
+    "[cheerful] Now the scarf."
+   ],
+   [
+    "25-dra-pa-halsduk",
+    "Dra, dra … på!",
+    "[happy] Wrap, wrap… there!"
+   ],
+   [
+    "26-mjuk-och-varm",
+    "Så mjuk och varm!",
+    "[happy sigh] So soft and warm!"
+   ],
+   [
+    "27-var-ar-luvan",
+    "Och nu luvan … Oj! Var är luvan?",
+    "[surprised] And now the hat… uh-oh! Where's the hat?"
+   ],
+   [
+    "28-vet-inte-var",
+    "Leoparden vet inte var luvan är.",
+    "[curious] Hmm… where did it go?"
+   ],
+   [
+    "29-kan-du-hjalpa",
+    "Kan du hjälpa leoparden? Kan du se var luvan är?",
+    "[warm] Can you help the leopard? Can you see the hat?"
+   ],
+   [
+    "30-bakom-krukan",
+    "Ja, där! Bakom krukan!",
+    "[happy] There it is! Behind the flowerpot!"
+   ],
+   [
+    "31-dra-pa-luva",
+    "Dra, dra … på!",
+    "[happy] Pull, pull… and on!"
+   ],
+   [
+    "32-nu-ar-du-fin",
+    "Nu är du fin, leoparden! Strumpor, halsduk och luva.",
+    "[happy] Don't you look nice, little leopard! Socks, scarf, and hat!"
+   ],
+   [
+    "33-kritan-ritar-igen",
+    "Titta! Kritan ritar igen.",
+    "[happy] Look! The crayon is drawing again!"
+   ],
+   [
+    "34-ett-paket",
+    "Ett paket!",
+    "[happy] A present!"
+   ],
+   [
+    "35-vem-ar-det-till",
+    "Vem är det till?",
+    "[curious] Who's it for?"
+   ],
+   [
+    "36-till-dig",
+    "Till dig!",
+    "[warm] It's for you!"
+   ],
+   [
+    "37-en-elefant",
+    "Leoparden öppnar … En elefant!",
+    "[curious] Let's open it… [happy] oh! An elephant!"
+   ],
+   [
+    "38-krama-elefanten",
+    "Åh! Krama elefanten.",
+    "[warm] Aww! A great big hug!"
+   ],
+   [
+    "39-god-jul",
+    "God jul!",
+    "[happy] Merry Christmas!"
+   ],
+   [
+    "40-mysigt-julafton",
+    "Vad mysigt på julafton!",
+    "[happy sigh] What a cozy Christmas Eve!"
+   ],
+   [
+    "41-hej-da-leoparden",
+    "Hej då, leoparden! God jul!",
+    "[happy] Bye-bye, little leopard!"
+   ],
+   [
+    "43-tack-for-julkalendern",
+    "Tack för att du tittade på julkalendern!",
+    "[warm] Thanks for watching!"
+   ],
+   [
+    "44-lilla-kritan-djuren",
+    "Med Lilla Kritan och alla djuren.",
+    "[warm] From the crayon and all the animals."
+   ],
+   [
+    "45-riktigt-god-jul",
+    "En riktigt god jul!",
+    "[warm] Have a very merry Christmas!"
+   ]
+  ],
+  "manusAt": "2026-12-05 14:52"
  }
 }
