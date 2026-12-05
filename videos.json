@@ -8141,7 +8141,7 @@
  },
  "040-en": {
   "name": "040-en",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-kritan-ritar",
@@ -8385,9 +8385,9 @@
    ]
   ],
   "manusAt": "2026-12-05 14:51",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/040-en-1205-1517.mp4",
-  "duration": 270.1,
-  "rendered": "2026-12-05 15:17 (förhandsvisning (--snabb), Shanny, Little Animal Stories!-intro + prenumerera)",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/040-en-1205-1600.mp4",
+  "duration": 270.0,
+  "rendered": "2026-12-05 16:00 (slutrenderad i molnet 5/12, QA ren, miniatyr och en/youtube.md klara)",
   "file": "avsnitt/040-leoparden-gar-och-lagger-sig/film/avsnitt-040-en.mp4"
  },
  "049-en": {
