@@ -1,6 +1,6 @@
 # Kritans ABC L – recept 3: Lammet leker tittut
 
-Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och tabellen *K, L och M* i `plan-recept-3.md` (godkänd av Sanna 2026-12-05). **Status: manus, repliker och Flow-prompterna godkända av Sanna 2026-12-05 ("Approved"). Bilderna valda samma dag (lådan nr 1, lövhögen nr 2), urklippta med kontur.** Malin och Olivia inspelade och delade samma dag. Sanna godkände rösterna samma dag ("Sounds good"). Nästa grind: bygget (med befintlig disco tills `hej-l` finns) och danssången. Inga bilder, röster eller scen än.
+Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och tabellen *K, L och M* i `plan-recept-3.md` (godkänd av Sanna 2026-12-05). **Status: manus, repliker och Flow-prompterna godkända av Sanna 2026-12-05 ("Approved"). Bilderna valda samma dag (lådan nr 1, lövhögen nr 2), urklippta med kontur.** Malin och Olivia inspelade och delade samma dag. Sanna godkände rösterna samma dag ("Sounds good"). Scenen `index.html` byggd samma dag (Sannas "Yes, build it") ur J:s scen, med discot på instrumentalen `disco-funkig.m4a` och J:s sångtider omräknade tills `hej-l` finns; förhandsvisning (`--snabb`) på feedbacksidan som ABC-l3. Nästa grind: Sannas feedback och danssången.
 
 **Meningen:** Lammet vill leka tittut och behöver ett gömställe på L. Kritan ritar fel (en ko, som inte vill leka tittut, hej då!). Kritan ritar en låda: lammet kryper bakom den och tittar fram, tittut! Sedan vill lammet gömma sig någon annanstans. Kritan ritar en hög med löv, lammet hoppar i, bara öronen syns, och när lammet hoppar upp yr löven.
 
@@ -68,3 +68,10 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 ## Grindar
 
 1. Sanna godkänner berättelsen och replikerna. 2. Bilderna av lådan och lövhögen (Flow, Nano Banana, 0 krediter). 3. Malins och Olivias tagningar (fråga före krediter). 4. Sången. 5. Bygget.
+
+## Bygget (2026-12-05)
+
+- **Läget:** lammet står till vänster (`KOMPIS` 560). Lådan glider längst till höger (1600); lammet går bakom den längre bort och mindre (skala 0,72, fötterna 918), så att armarna inte sticker ut bakom lådans kropp (framsidan 363 px bred i bild). Tittut 1: lammet lutar sig ut till vänster om lådan (−20° kring fötterna). Tittut 2: lammet sträcker sig upp över flikarna. Lövhögen ritas mitt i bild och läggs på golvet vid 1020; lammet hoppar i en båge in bakom den (skala 0,85) och hukar med armarna intill kroppen: bara öronen och ullen upptill syns. Löven (063:s `lov-*.png`) flyger upp när lammet landar och när det hoppar upp på "Tittut!", singlar ner och lägger sig på golvet.
+- **Gömleken:** `START = [lamm, lov, lada]`, bytena `[0,1], [1,2], [0,1]`: lammets kloss slutar till höger (K slutar till vänster). Muren med `UDDA = 3`: kon uppe till höger.
+- **Discot:** ingen sång än, så märket hoppar i takt men sjunger inte. När `hej-l` finns: mät den och skriv in tiderna som i J, och ta bort omräkningen (`SK`, `su`).
+- **Kontroll:** `krock.mjs` utan krockar; täta bilder (6/s) runt hoppet in i och ur lövhögen och när lammet går fram bakom lådan: inget går genom något.
