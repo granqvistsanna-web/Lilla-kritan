@@ -17154,9 +17154,10 @@
   "sec": 4,
   "tags": [],
   "note": "add intro and outro",
-  "fixed": false,
+  "fixed": true,
   "at": 1796054058737,
-  "render": "2026-11-28 23:32"
+  "render": "2026-11-28 23:32",
+  "fixedAt": 1796476572284
  },
  "ty85rf9bf2mx3jko3v": {
   "ep": "ABC-h3",
