@@ -1,0 +1,38 @@
+p-bokstaven-d  [warm] The letter D.
+n-hej-d  [happy] Hi, D!
+n-ska-vi-leka  [curious] Do you want to play, D?
+p-dino  [happy] A dinosaur!
+p-d-d-dino  [playful] D, d, dinosaur!
+p-dino-d  [happy] Yes! Dinosaur starts with D!
+n-hej-dinon  [happy] Hello, little dino!
+n-vill-halsa  [warm] Aww. Do you want to visit a friend?
+n-ingen-dorr  [warm] But there's no door to knock on.
+n-rita-knacka  [cheerful] Crayon! Can you draw something to knock on?
+n-vad-sa-du  [curious] What's that, little dino?
+n-maste-d  [curious] Oh! It has to start with D?
+p-gris  [curious] A pig?
+p-en-gris  [surprised] It's a pig!
+p-gris-inte  [playful] Pig doesn't start with D.
+p-hej-da-grisen  [warm] Bye, pig!
+n-nagot-pa-d  [playful] Something to knock on that starts with D, please!
+p-dorr  [happy] A door!
+p-d-d-dorr  [playful] D, d, door!
+p-ocksa-dorr  [happy] Door starts with D, too!
+n-knacka-pa  [cheerful] Go on, dino! Knock on the door!
+n-knack-knack  [playful] Knock, knock!
+n-nagon-hemma  [curious] Is anybody home?
+n-knackar-igen  [curious] No answer? Knock again!
+n-knack-knack-knack  [playful] Knock, knock, knock!
+n-vill-veta  [curious] I wonder who lives in there.
+n-rita-vem  [playful] Crayon, draw who lives behind the door!
+p-docka  [happy] A doll!
+p-en-docka  [happy] A little doll!
+p-ocksa-docka  [happy] Doll starts with D, too!
+n-dockan-tittar  [surprised] Oh! The doll is peeking out!
+n-hej-dockan  [happy] Hello, doll!
+n-ny-kompis  [cheerful] Now the dino has a friend!
+n-var-ar-dinon  [curious] Where's the dino?
+p-inte-d  [curious] Which one doesn't start with D?
+n-tre-pa-d  [warm] Dinosaur, door, doll.
+p-alla-d  [warm] They all start with D!
+n-dinon-dansar  [cheerful] Dance, dino, dance!

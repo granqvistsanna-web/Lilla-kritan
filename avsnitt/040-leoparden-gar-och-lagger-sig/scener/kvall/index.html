@@ -395,7 +395,8 @@ const huvudB = (dx = 0, y = 250) => iFig(VID, [512 + dx, y]), huvudS = (dx = 0, 
 const kl = (k, a = 0, b = 1) => Math.max(a, Math.min(b, k)), lerp = (a, b, k) => a + (b - a) * k;
 const mjuk = k => (k = kl(k), k * k * (3 - 2 * k)), del = (a, b, t) => mjuk((t - a) / (b - a));
 const bump = (a, b, t) => (t <= a || t >= b) ? 0 : Math.sin(Math.PI * (t - a) / (b - a));
-let TT = 0, CUR = null, RAD_L = [], RR = {}, ROSTER = [], DURATION = 0, BLINKA;
+let TT = 0, CUR = null, RAD_L = [], RR = {}, ROSTER = [], DURATION = 0, BLINKA, ORD = {};
+const EN = new URLSearchParams(location.search).has('en');   // engelska versionen (render.mjs --en): rader-en.json, Shannys filer i …-en/ (2026-12-05)
 const SVART = 0.6;
 // mjuka övergångar (J03 26/11): blandO blandar två ansikten eller poser (tal och listor; annat tas från B), ga två [ansikte, pose]
 const BLEND = 0.4; let FANGA = false, FORE = null;
@@ -595,7 +596,7 @@ const S = {
     SVEP = 0.5 * del(d - SVEP_IN, d, tl); },
 
   // --- Julsovrummet (rosa sovrummet v2) ---
-  '25': (tl, d) => { const k = del(0, 0.5, tl), klipp = mo(0) + LN(30) * 0.55;
+  '25': (tl, d) => { const k = del(0, 0.5, tl), klipp = mo(0) + (ORD.nalle ?? LN(30) * 0.55);
     if (tl < klipp) { julrum(); HEL_S(); GS = SS; const x = lerp(-120, 500, 1 - Math.pow(1 - kl(tl / 1.5), 1.7));
       const [f, p] = ga(gaPose(kl(tl / 1.5) * 1.9), [F('glad'), P({})], del(1.45, 1.9, tl)); lova([x, GOLV_S], { ...F('glad'), titt: f.titt }, p, { s: SS }); }
     else { const u = tl - klipp, bl = (u % 3.2) > 1.6 && (u % 3.2) < 1.75 ? 1 : 0;   // nallen gungar lite och blinkar (QA: bilden får aldrig stå helt still)
@@ -684,7 +685,7 @@ function ljud() {
   const ut = [];
   for (const r of RAD_L) {
     // tredje värdet (J03): { ss, langd, vol (gånger standard), fade } för en del av en replik eller en kortare, lägre effekt
-    for (const [n, o, x = {}] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/leoparden-gar-och-lagger-sig/${ROSTER[n - 1][0]}.m4a`, ...x, vol: x.vol ?? 1.0 });
+    for (const [n, o, x = {}] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/leoparden-gar-och-lagger-sig${EN ? '-en' : ''}/${ROSTER[n - 1][0]}.m4a`, ...x, vol: x.vol ?? 1.0 });
     for (const [f, o, x = {}] of r.ljud || []) if (f) ut.push({ t: r.s + o, fil: E + f + '.m4a', ...x, vol: VOL(f) * (x.vol ?? 1) });
   }
   // kritsvepet till sovrummet (J03 "better transition"): ett kort skrrrrt per kritdrag
@@ -715,8 +716,8 @@ function rita(t) {
 window.seek = t => { window.stilla = true; rita(t); };
 window.ready = (async () => {
   LF_STJ = await linjeFargAv(STJ.fil);
-  const { RADER, ROST } = await (await fetch('/avsnitt/040-leoparden-gar-och-lagger-sig/scener/kvall/rader.json')).json();
-  ROSTER = ROST; let acc = 0;
+  const { RADER, ROST, ORD: O = {} } = await (await fetch(`/avsnitt/040-leoparden-gar-och-lagger-sig/scener/kvall/rader${EN ? '-en' : ''}.json`)).json();
+  ROSTER = ROST; ORD = O; let acc = 0;
   RAD_L = RADER.map(r => { const s = acc; acc += r.d; return { ...r, s }; }); RR = Object.fromEntries(RAD_L.map(r => [r.id, r]));
   DURATION = acc + SVART; window.DURATION = DURATION;
   window.kit = { el: (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); parent?.appendChild(e); return e; },

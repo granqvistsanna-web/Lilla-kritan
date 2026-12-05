@@ -18,13 +18,24 @@ const langd = (namn, text) => {
   try { return [+(+execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', ROSTER + namn + '.m4a'])).toFixed(2), 'ffprobe']; }
   catch { return [Math.max(0.9, +(text.length * 0.075).toFixed(2)), 'uppskattad']; }
 };
-export const ROST = rader.map(([namn, text]) => [namn, text, ...langd(namn, text)]);   // [namn, text, längd, källa]
+// EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-05
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : rader.map(([namn, text]) => [namn, text, ...langd(namn, text)]);   // [namn, text, längd, källa]
 export const L = n => ROST[n - 1][2];
 export const R39 = 2.2;   // rad 39: där räkningen börjar (kaninen sitter på pulkan högst upp; QA 26/11: klipp direkt till krönet, ingen uppvandring)
 // Ordtider i "Dra, dra … på!" (silencedetect −35 dB, tagningarna 2026-11-17): plagget glider en bit på för varje dra och sitter på "på!".
 // 15: "En stövel" slutar, "två stövlar" slutar. Mät om om en tagning byts.
-export const ORD = { 10: { dra: [2.34, 3.35], pa: 4.51 }, 11: { dra: [1.86, 2.85], pa: 4.10 }, 13: { dra: [0.05, 1.13], pa: 2.52 },
-  31: { dra: [2.91, 3.91], pa: 5.25 }, 36: { dra: [0.05, 0.96], pa: 2.05 }, 15: { en: 0.85, tva: 2.75 } };
+// 18: andra "Plopp!" (örat ploppar ut). 41: "En pulka!" slutar (ritintrot lånar den). 44: "Ett", "två", "tre" (kaninen gungar).
+// 46: "En gång till!" slutar (till), räkningen börjar (fran), "ett/två/tre" räknat från fran. tackP: pausen före "Tack!" (rad 21).
+// Samma ord på engelska (EN, whisper på Shannys filer 2026-12-05). Scenen läser bara ORD.
+const ORD_SV = { 10: { dra: [2.34, 3.35], pa: 4.51 }, 11: { dra: [1.86, 2.85], pa: 4.10 }, 13: { dra: [0.05, 1.13], pa: 2.52 },
+  31: { dra: [2.91, 3.91], pa: 5.25 }, 36: { dra: [0.05, 0.96], pa: 2.05 }, 15: { en: 0.85, tva: 2.75 },
+  18: { plopp2: 0.65 * L(18) }, 41: { slut: 1.05 }, 44: { tal: [0.22, 1.43, 2.97] }, 46: { till: 1.2, fran: 1.8, tal: [0.14, 1.41, 2.88] }, tackP: 2.5 };
+// silencedetect −35 dB + whisper på Shannys filer (2026-12-05). tackP 1,0 s: "Thank you, crayon!" sägs direkt (ingen tack-fråga, 26 utelämnad).
+const ORD_EN = { 10: { dra: [1.19, 1.71], pa: 2.85 }, 11: { dra: [1.70, 2.20], pa: 3.25 }, 13: { dra: [0.10, 0.67], pa: 1.75 },
+  31: { dra: [2.01, 2.51], pa: 3.45 }, 36: { dra: [0.07, 0.67], pa: 1.80 }, 15: { en: 0.81, tva: 1.98 },
+  18: { plopp2: 0.83 }, 41: { slut: 1.0 }, 44: { tal: [0.07, 1.09, 1.89] }, 46: { till: 1.3, fran: 1.6, tal: [0.07, 0.96, 1.74] }, tackP: 1.0 };
+export const ORD = EN ? ORD_EN : ORD_SV;
 
 // Kaninens röst (kanin-gullig, 022): 2 förtjust, 3 fniss, 4 mysig suck, 5 nyfiken, 6 trumpen, 7 frågande. b = andra tagningen,
 // så att samma pip aldrig kommer två gånger i rad.
@@ -38,7 +49,7 @@ export const RADER = [
     bild: 'Kritan ritar pulkans kontur och fyra detaljstreck (meden, stolparna, sitsen) i lugna drag (Sanna 2026-11-18: ritintrot ritar pulkan; QA 26/11: detaljer)', ljudtext: 'kritan ritar', ansikte: '–' },
   { id: '01b', d: L(2) + 4.0, plats: 'Papperet, helbild', malin: [[2, 0.0]],
     bild: 'Konturen klar, kritan väntar bredvid och svajar (ingen knackning): barnet gissar', ljudtext: 'kritan ritar klart, sedan tyst', ansikte: '–' },
-  { id: '01c', d: 0.6 + 1.05 + 0.8, plats: 'Papperet → zoom in', malin: [[41, 0.6, 0, 1.05]],   // "En pulka!" ur replik 41
+  { id: '01c', d: 0.6 + ORD[41].slut + 0.8, plats: 'Papperet → zoom in', malin: [[41, 0.6, 0, ORD[41].slut]],   // "En pulka!" ur replik 41
     bild: 'Pulkan fylls i inifrån. Sista 0,8 s: zoom in i teckningen, vitt, sedan julhallen', ljudtext: '`glitter`', ansikte: '–' },
 
   // --- Julhallen ---
@@ -72,7 +83,7 @@ export const RADER = [
     bild: 'Stövlarna glider fram från dörren och upp på fötterna, en i taget', ljudtext: '`duns` ×2', ansikte: 'glad' },
   { id: '14', d: 0.4 + L(16) + 1.0 + L(17) + 1.2, plats: 'Halvbild', malin: [[16, 0.4], [17, 0.4 + L(16) + 1.0]], ljud: [['prassel-tyg/prassel-tyg-1', 0.2], [K(7), 0.6 + L(16) + 1.0 + L(17)]],
     bild: 'Pannbandet glider från kroken ner över öronen, som trycks ihop. Paus 1 s mellan replikerna', ljudtext: '`prassel-tyg`, frågande pip (7)', ansikte: 'förvånad' },
-  { id: '15', d: 0.3 + L(18) + 1.6, plats: 'Närbild, huvudet', malin: [[18, 0.3]], ljud: [['plopp/plopp-1', 0.35], ['plopp/plopp-1', 0.3 + 0.65 * L(18)], [K(3), 0.5 + L(18)]],
+  { id: '15', d: 0.3 + L(18) + 1.6, plats: 'Närbild, huvudet', malin: [[18, 0.3]], ljud: [['plopp/plopp-1', 0.35], ['plopp/plopp-1', 0.3 + ORD[18].plopp2], [K(3), 0.5 + L(18)]],
     bild: 'Bandet sitter, öronen ploppar ut ett i taget på *"Plopp!"*', ljudtext: '`plopp` ×2, fniss (3)', ansikte: 'fnissig' },
   { id: '16', d: 0.4 + L(19) + 1.8, plats: 'Samma', malin: [[19, 0.4]], ljud: [[K(4), 0.6 + L(19)]],
     bild: 'Öronen vickar växelvis', ljudtext: 'mysig suck (4)', ansikte: 'nöjd' },
@@ -87,7 +98,7 @@ export const RADER = [
     bild: 'Tumvantarna fylls i med rosa inifrån och glimtar', ljudtext: '`glitter`', ansikte: 'förvånad' },
   { id: '20', d: 0.6 + L(25) + 1.2, plats: 'Närbild', malin: [[25, 0.6]], ljud: [[K(2), 0.3]],
     bild: 'Kawaii-ögon, öronen reser sig, ett lugnt skutt', ljudtext: 'förtjust pip (2)', ansikte: 'jätteglad (glitter i ögonen)' },
-  { id: '21', d: 0.3 + L(26) + 2.5 + L(27) + 1.4, plats: 'Samma', malin: [[26, 0.3], [27, 0.3 + L(26) + 2.5]], ljud: [[K(5), 0.6 + L(26)], [K(2, 'b'), 0.4 + L(26) + 2.5 + L(27)]],
+  { id: '21', d: 0.3 + L(26) + ORD.tackP + L(27) + 1.4, plats: 'Samma', malin: [[26, 0.3], [27, 0.3 + L(26) + ORD.tackP]], ljud: [[K(5), 0.6 + L(26)], [K(2, 'b'), 0.4 + L(26) + ORD.tackP + L(27)]],
     bild: 'Paus 2,5 s: barnet säger tack. **Nickar** direkt på *"Tack!"*', ljudtext: 'nyfiket pip (5), förtjust pip (2b)', ansikte: 'glad' },
   { id: '22', d: 0.4 + L(28) + 1.6, plats: 'Julhallen, helbild', malin: [[28, 0.4]], ljud: [[K(2), 0.7 + L(28)]],
     bild: 'Kaninen sträcker ut armen mot vantarna. **Nickar**', ljudtext: 'förtjust pip (2)', ansikte: 'jätteglad' },
@@ -131,7 +142,7 @@ export const RADER = [
     bild: 'Pulkan glider nedför backen i en bana (2,2 s), snöpuffar bakom medarna', ljudtext: '`wiii`, `swoosh`, fniss (3)', ansikte: 'jätteglad' },
   // 39 (Sanna 2026-11-18 "kaninen pull up sleigh"): "En gång till!" (repliken 0–1,2 s), kaninen drar pulkan uppför backen och sätter sig,
   // sedan "Ett … två … tre … wiii!" (repliken från 1,8 s) på R39 s in i raden. malin [nr, s in i raden, från s i filen, till s i filen].
-  { id: '39', d: R39 + L(46) - 1.8 - 0.8 + 2.4, plats: 'Pulkabacken, helbild', malin: [[46, 0.3, 0, 1.2], [46, R39, 1.8]], ljud: [['swoosh/swoosh-3', R39 + L(46) - 1.8 - 0.8], ['pulka-glid/pulka-glid-2', R39 + 0.05 + L(46) - 1.8 - 0.8]],
+  { id: '39', d: R39 + L(46) - ORD[46].fran - 0.8 + 2.4, plats: 'Pulkabacken, helbild', malin: [[46, 0.3, 0, ORD[46].till], [46, R39, ORD[46].fran]], ljud: [['swoosh/swoosh-3', R39 + L(46) - ORD[46].fran - 0.8], ['pulka-glid/pulka-glid-2', R39 + 0.05 + L(46) - ORD[46].fran - 0.8]],
     bild: '"En gång till!" på pulkan vid drivan, klipp till krönet, räkningen och en tur till', ljudtext: '`swoosh`', ansikte: 'jätteglad' },
   { id: '40', d: 0.4 + L(47) + 1.6, plats: 'Halvbild', malin: [[47, 0.4]], ljud: [[HEJDA, 0.6 + L(47)]],
     bild: 'Kaninen på pulkan vinkar (armen bakom kroppen), vanten följer med', ljudtext: '`kanin-hejda`', ansikte: 'jätteglad' },
@@ -143,3 +154,11 @@ export const RADER = [
 // Receptets luft: 0,7 s extra på varje rad med en replik (inte under ritintrots kontur och gisspaus).
 export const GLES = 0.7;
 for (const r of RADER) if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLES;
+
+// Engelska pauser (Sanna 4/12): Shanny är snabbare än Malin och rösten saktas aldrig ner (minnet malin-taltempo). I stället PAUS_EN
+// efter varje rad med en replik och ett reaktionsslag SLAG_EN (s) efter frågor och händelser, i slutet av raden, så att kaninens svar
+// hinner synas; allt i raden står kvar på sina tider. Inte i ritintrot och inte i 19a (kritan ritar vidare i 19b). Bara EN (2026-12-05).
+export const PAUS_EN = 0.6;
+export const SLAG_EN = { '2': 0.6, '3': 0.6, '4': 0.4, '6': 0.6, '14': 0.6, '17': 0.6, '18': 0.6, '20': 0.4, '22': 0.6, '24': 0.6, '26': 0.6,
+  '27': 0.6, '28a': 0.4, '29': 0.4, '31': 0.4, '33': 0.6, '35': 0.4, '36': 0.4, '40': 0.4 };
+if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '01c', '19a'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);

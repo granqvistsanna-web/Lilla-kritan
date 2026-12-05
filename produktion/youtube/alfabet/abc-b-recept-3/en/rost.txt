@@ -1,0 +1,38 @@
+p-bokstaven-b  [warm] The letter B.
+n-hej-b  [happy] Hi, B!
+n-ska-vi-leka  [curious] Do you want to play, B?
+p-bjorn  [happy] A bear!
+p-b-b-bjorn  [playful] B, b, bear!
+p-bjorn-b  [happy] Yes! Bear starts with B!
+n-hej-bjornen  [happy] Hello, little bear!
+n-vill-leka  [warm] Aww. Do you want to play?
+n-inget-att-leka  [warm] But there's nothing to play with.
+n-rita-nagot  [cheerful] Crayon! Can you draw something to play with?
+n-vad-sa-du  [curious] What's that, little bear?
+n-maste-b  [curious] Oh! It has to start with B?
+p-ko  [curious] A cow?
+p-en-ko  [surprised] It's a cow!
+p-ko-inte  [playful] Cow doesn't start with B.
+p-hej-da-kon  [warm] Bye, cow!
+n-nagot-pa-b  [playful] Something to play with that starts with B, please!
+p-boll  [happy] A ball!
+p-b-b-boll  [playful] B, b, ball!
+p-ocksa-boll  [happy] Ball starts with B, too!
+n-hej-bollen  [happy] Hi, ball!
+n-vill-du-leka  [curious] Do you want to play with the bear?
+n-bollen-studsar  [playful] Bounce, bounce!
+n-bjornen-hoppar  [cheerful] The bear jumps, too!
+n-hopp-hopp  [cheerful] Jump, jump, jump!
+n-vill-mer  [warm] The bear wants to play some more.
+n-rita-flyger  [playful] Crayon, draw something that flies!
+p-ballong  [happy] A balloon!
+p-en-ballong  [happy] A big red balloon!
+p-ocksa-ballong  [happy] Balloon starts with B, too!
+n-ballongen-flyger  [surprised] Whoa! Look at the balloon fly!
+n-upp-upp  [playful] Up, up, up!
+n-ner-igen  [happy] And back down again. That was fun!
+n-var-ar-bjornen  [curious] Where's the bear?
+p-inte-b  [curious] Which one doesn't start with B?
+n-tre-pa-b  [warm] Bear, ball, balloon.
+p-alla-b  [warm] They all start with B!
+n-bjornen-dansar  [cheerful] Dance, bear, dance!

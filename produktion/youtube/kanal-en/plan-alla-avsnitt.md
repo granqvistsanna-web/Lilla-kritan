@@ -247,7 +247,7 @@ Mixen (motsvarar *Djuren hittar på!*, namnet följer det nya introt: *Little An
 - 023 Bear Washes His Hands, 054 Lamb Takes a Bath, 055 Fox Brushes Teeth, 046 Bunny Goes to the Doctor, 020 Pig Takes a Bath, 052, 056, 057, 059, 060 → mix motsvarande *Djuren hittar på!*.
 - Ordet "bunny", "lamb" osv., aldrig namnen (regeln gäller engelska också).
 
-**Våg 3 – ABC**
+**Våg 3 – ABC** (planen i `abc-en.md`, 5/12)
 - A, B, D, E på engelska; C görs om (ny bokstav-berättelse).
 
 **Våg 4 – resten**

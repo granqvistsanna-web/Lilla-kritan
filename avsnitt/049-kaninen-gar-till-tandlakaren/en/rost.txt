@@ -3,7 +3,7 @@
 03-en-tandborste  [happy] Oh! A toothbrush!
 04-hej-kaninen-hej-hej  [happy] Hi there, little bunny!
 05-titta-dar-ar-tandlakaren  [cheerful] Look, there's the dentist! Hello, dentist!
-06-idag-ar-kaninen-hos  [warm] Dentist day today, bunny? Time to check those teeth!
+06-idag-ar-kaninen-hos  [warm] Dentist day today, bunny?
 07-oj-det-ar-en  [surprised] Whoa. That's a really big chair.
 08-kaninen-ar-visst-lite  [warm] Aww. A little bit shy?
 09-hm-vad-gor-vi  [curious] Hmm… what can we do?
@@ -46,4 +46,4 @@
 48-hej-da-tandlakaren  [happy] Bye-bye, dentist!
 49-hej-da-kaninen-hej  [happy] Bye-bye, little bunny! Bye-bye, elephant!
 50-hej-da-vi-ses  [warm] See you soon! [chuckles]
-51-du-ska-fa-sitta  [warm] This chair is just for you, bunny! Then the dentist can look at your teeth.
+51-du-ska-fa-sitta  [warm] This seat is just for you, bunny! Then the dentist can look at your teeth.

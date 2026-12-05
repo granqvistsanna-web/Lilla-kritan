@@ -1,0 +1,47 @@
+01-kritan-ritar  [warm] Here comes the crayon.
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+46-en-strumpa  [happy] Oh! A sock!
+04-god-morgon  [warm] Good morning! Look, it's snowing!
+05-idag-julafton  [happy] It's Christmas Eve!
+06-vakna  [cheerful] Wake up, little leopard! Wake up!
+07-sova-lite-till  [chuckles] Oh! Not ready to get up yet?
+08-vad-gor-vi  [curious] Hmm… what can we do?
+09-kritan-ritar-nagot  [happy] Look! The crayon is drawing something!
+10-en-vackarklocka  [happy] An alarm clock!
+11-ring-ring  [playful] Ring, ring!
+12-nu-vaknar  [laughs] Ha-ha! Up you get!
+13-hej-leoparden  [happy] Hi there, little leopard! Good morning!
+14-tack-for-hjalpen  [happy] Thank you, crayon!
+15-gaspning  [laughs] Whoa, what a big yawn!
+16-vet-du-julafton  [happy] Guess what? It's Christmas Eve! Hooray!
+48-vill-du-leka  [playful] Want to play, little leopard?
+47-vill-leka  [laughs] Whoa! Ha-ha! Playtime!
+49-leoparden-ar-borta  [curious] Oh! The leopard is gone! Where's the leopard?
+18-tittut  [laughs] Peekaboo! There you are!
+19-bli-fin  [cheerful] Time to get dressed up for Christmas Eve!
+20-kladerna-pa-vaggen  [happy] There are the clothes! All ready on the hooks.
+21-forst-strumporna  [cheerful] First, the socks.
+51-dra-pa-strumpa-1  [happy] Pull, pull… and on!
+52-dra-pa-strumpa-2  [happy] Pull, pull… and on!
+50-roda-strumpor  [happy] Ooh, red socks!
+24-och-halsduken  [cheerful] Now the scarf.
+25-dra-pa-halsduk  [happy] Wrap, wrap… there!
+26-mjuk-och-varm  [happy sigh] So soft and warm!
+27-var-ar-luvan  [surprised] And now the hat… uh-oh! Where's the hat?
+28-vet-inte-var  [curious] Hmm… where did it go?
+29-kan-du-hjalpa  [warm] Can you help the leopard? Can you see the hat?
+30-bakom-krukan  [happy] There it is! Behind the flowerpot!
+31-dra-pa-luva  [happy] Pull, pull… and on!
+32-nu-ar-du-fin  [happy] Don't you look nice, little leopard! Socks, scarf, and hat!
+33-kritan-ritar-igen  [happy] Look! The crayon is drawing again!
+34-ett-paket  [happy] A present!
+35-vem-ar-det-till  [curious] Who's it for?
+36-till-dig  [warm] It's for you!
+37-en-elefant  [curious] Let's open it… [happy] oh! An elephant!
+38-krama-elefanten  [warm] Aww! A great big hug!
+39-god-jul  [happy] Merry Christmas!
+40-mysigt-julafton  [happy sigh] What a cozy Christmas Eve!
+41-hej-da-leoparden  [happy] Bye-bye, little leopard!
+43-tack-for-julkalendern  [warm] Thanks for watching!
+44-lilla-kritan-djuren  [warm] From the crayon and all the animals.
+45-riktigt-god-jul  [warm] Have a very merry Christmas!

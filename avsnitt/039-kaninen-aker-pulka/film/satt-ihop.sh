@@ -8,16 +8,37 @@
 # Behövs introt igen (fristående YouTube-film): se versionen före 2026-11-17 i git.
 set -e
 cd "$(dirname "$0")/.."
-UT=film/avsnitt-039.mp4
+# --en (2026-12-05): engelska versionen är en fristående film, inte en lucka: Little Animal Stories!-introt med kaninen, scenen
+# (pulka-en, rader-en.json), prenumerera-en sist → film/avsnitt-039-en.mp4. Julkarolen ligger som på svenska, flyttad med introts längd.
+X=""; [ "$1" = --en ] && X=-en
+UT=film/avsnitt-039$X.mp4
+INTRO=../../produktion/youtube/bilderbok-intro/intro-en-kaninen-kanel PREN=../../produktion/youtube/prenumerera/prenumerera-en
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
 T=film/.tmp; mkdir -p $T
-ffmpeg -loglevel error -y -i scener/pulka/pulka.mp4 -vf scale=1920:1080 -c:v libx264 -pix_fmt yuv420p -r 30 -an $T/bild.mp4
+V="-vf scale=1920:1080:out_range=tv -c:v libx264 -pix_fmt yuv420p -r 30 -an"
+if [ -n "$X" ]; then
+  ffmpeg -loglevel error -y -i $INTRO.mp4 $V $T/00.mp4
+  ffmpeg -loglevel error -y -i scener/pulka/pulka-en.mp4 $V $T/01.mp4
+  ffmpeg -loglevel error -y -i $PREN.mp4 $V $T/02.mp4
+  printf "file '00.mp4'\nfile '01.mp4'\nfile '02.mp4'\n" > $T/lista.txt
+  ffmpeg -loglevel error -y -f concat -safe 0 -i $T/lista.txt -c copy $T/bild.mp4
+  IN=$(langd $T/00.mp4); SC=$(langd $T/01.mp4)
+  IMS=$(awk "BEGIN{printf \"%d\", $IN*1000}"); PMS=$(awk "BEGIN{printf \"%d\", ($IN+$SC)*1000}")
+  # introts och kortets ljud ihop med scenens effekter (scenen flyttad med introts längd), som 054
+  ffmpeg -loglevel error -y -i $INTRO-effekter.wav -i scener/pulka/pulka-en-effekter.wav -i $PREN-effekter.wav -filter_complex \
+    "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,apad[i];[1:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay=$IMS|$IMS[e];[2:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay=$PMS|$PMS[p];[i][e][p]amix=inputs=3:duration=longest:normalize=0[a]" \
+    -map "[a]" -c:a pcm_s24le $T/eff.wav
+  EFF=$T/eff.wav
+else
+  ffmpeg -loglevel error -y -i scener/pulka/pulka.mp4 -vf scale=1920:1080 -c:v libx264 -pix_fmt yuv420p -r 30 -an $T/bild.mp4
+  IN=0; EFF=scener/pulka/pulka-effekter.wav
+fi
 TOT=$(langd $T/bild.mp4)
 # tider ur rader.json (rad 00 är inte med i scenen): H0 = rad 01b börjar (kritan ritar), H1 = rad 33 (backen) börjar
-read H0 H1 < <(node -e 'const j=require("./scener/pulka/rader.json");let s=0,h0,h1;for(const r of j.RADER){if(r.id==="00")continue;if(r.id==="01b")h0=s;if(r.id==="33")h1=s;s+=r.d}console.log(h0,h1)')
+read H0 H1 < <(node -e 'const j=require("./scener/pulka/rader'$X'.json");let s='$IN',h0,h1;for(const r of j.RADER){if(r.id==="00")continue;if(r.id==="01b")h0=s;if(r.id==="33")h1=s;s+=r.d}console.log(h0,h1)')
 HL=$(awk "BEGIN{print $H1-$H0+1.0}"); MS=$(awk "BEGIN{printf \"%d\", $H0*1000}")
 MU=../../assets/ljud/musik/jul
-ffmpeg -loglevel error -y -i scener/pulka/pulka-effekter.wav -stream_loop -1 -i $MU/karol-forsta-jul.mp3 -filter_complex \
+ffmpeg -loglevel error -y -i $EFF -stream_loop -1 -i $MU/karol-forsta-jul.mp3 -filter_complex \
   "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,apad,atrim=0:$TOT[e];\
 [1:a]aformat=sample_rates=48000:channel_layouts=stereo,loudnorm=I=-32:TP=-8,aresample=48000,atrim=0:$HL,afade=t=in:d=3,afade=t=out:st=$(awk "BEGIN{print $HL-1.6}"):d=1.6,adelay=$MS|$MS,apad,asetpts=N/SR/TB,atrim=0:$TOT[mu];\
 [mu][e]amix=inputs=2:duration=longest:normalize=0,atrim=0:$TOT[a]" \

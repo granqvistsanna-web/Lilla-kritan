@@ -20,7 +20,7 @@ const server = createServer(async (req, res) => {
 }).listen(0);
 const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
 p.on('pageerror', e => console.error('sidfel:', e.message));
-await p.goto(`http://localhost:${server.address().port}/${relative(ROT, dir)}/index.html?render`, { waitUntil: 'networkidle' });
+await p.goto(`http://localhost:${server.address().port}/${relative(ROT, dir)}/index.html?render${process.env.EN ? "&en" : ""}`, { waitUntil: 'networkidle' });
 await p.waitForFunction(() => window.ready);
 const rader = await p.evaluate(steg => { const ut = []; for (let t = 0; t < window.DURATION; t += steg) ut.push([t, window.__k(t)]); return ut; }, STEG);
 await b.close(); server.close();

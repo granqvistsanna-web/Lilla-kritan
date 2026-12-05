@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { homedir, tmpdir } from 'node:os';
-import { RADER, ROST } from './rader.mjs';
+import { RADER, ROST, ORD, EN } from './rader.mjs';
 import { createRequire } from 'node:module';
 // Playwright: skillens kopia på Sannas dator, annars den installerade (molnet)
 const PW = join(homedir(), '.claude/skills/launch-video/scripts/node_modules/playwright/index.mjs');
@@ -20,7 +20,9 @@ const EFF = ROT + 'assets/ljud/effekter/', RÖST = ROT + 'assets/ljud/roster/kan
 let t = 0; for (const r of RADER) { r.t = t; t += r.d; }
 // raderna till kodscenen (grind 6): scener/mottagningen/index.html läser rader.json (tiderna, Malin och effekterna), som 040
 await mkdir(HÄR + '../scener/mottagningen', { recursive: true });
-await writeFile(HÄR + '../scener/mottagningen/rader.json', JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST: ROST.map(r => [r[0], r[2]]) }));
+// EN=1 node …/bygg.mjs: bara rader-en.json (engelska, Shannys repliker och ORD), inga stillbilder (2026-12-05, som 046)
+await writeFile(HÄR + `../scener/mottagningen/rader${EN ? '-en' : ''}.json`, JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST: ROST.map(r => [r[0], r[2]]), ...(EN ? { ORD } : {}) }));
+if (EN) process.exit(0);
 const LANGD = t, tid = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
 
 // --- stillbilderna ---------------------------------------------------------------------------------------------------------

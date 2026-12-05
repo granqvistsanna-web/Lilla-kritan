@@ -1,0 +1,46 @@
+01-kritan-ritar  [warm] Here comes the crayon.
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+04-hej-kaninen  [happy] Hello, little bunny!
+05-ga-ut  [curious] Do you want to go outside?
+06-aka-pulka  [happy] To go sledding? Oh, fun!
+07-varma-klader  [shivers] Brrrr… it's cold out there! [warm] You need warm clothes.
+08-har-hanger  [warm] Look, here are your clothes.
+09-borja-strumpor  [curious] Socks first?
+10-ena-strumpan  [happy] One sock. Pull, pull… and on!
+11-andra-strumpan  [happy] Now the other sock. Pull, pull… and on!
+12-nu-overallen  [warm] Now the snowsuit.
+13-overall-pa  [happy] Pull, pull… and on!
+14-stovlarna  [warm] The boots are by the door.
+15-tva-stovlar  [happy] One boot… two boots!
+16-pannbandet  [happy] Headband on!
+17-oj-oronen  [surprised] Oh! Your ears!
+18-plopp  [playful] Pop! … Pop!
+19-varmt-skont  [happy sigh] Mmm… nice and warm!
+20-och-vantarna  [curious] And the mittens?
+21-vill-inte-vantar  [chuckles] Oh dear. You don't want those mittens?
+22-vad-gor-vi  [curious] Hmm… what can we do?
+23-kritan-ritar-nagot  [warm] Look. The crayon is drawing something.
+24-tumvantar  [happy] Mittens!
+25-rosa-varsagod  [happy] Pink! Your favorite color! Here you go, little bunny.
+27-tack  [happy] Thank you, crayon!
+28-vantarna-nu  [curious] Ready for your mittens now?
+29-tar-vanten  [warm] Here comes the mitten.
+30-inte-pa-orat  [laughs] Whoops! Not on your ear!
+31-vanten-pa-tassen  [playful] Mittens go on paws. Pull, pull… and on!
+32-vanten-ivag  [surprised] Uh-oh! There goes the other mitten!
+33-vet-inte-var  [curious] Where did it go?
+34-kan-du-hjalpa  [warm] Can you help the bunny? Can you see the mitten?
+35-bakom-korgen  [happy] Yes, there! Behind the basket!
+36-dra-pa-sista  [happy] Pull, pull… and on!
+37-fardig  [happy] All ready! Nice and cozy.
+38-nu-gar-vi-ut  [happy] Let's go outside!
+39-ingen-pulka  [surprised] Whoa, so much snow! Hmm… no sled?
+40-kritan-ritar-igen  [curious] Oh, look! The crayon is drawing again.
+41-pulka-varsagod  [happy] A sled! Here you go, little bunny.
+42-tack-kritan  [happy] Thank you, crayon!
+43-rakna-till-tre  [warm] Can you count to three?
+44-ett-tva-tre  [playful] One… two… three!
+45-wiii  [playful] Wheee!
+46-en-gang-till  [happy] One more time! One… two… three… wheee!
+47-hej-da  [happy] Bye-bye, little bunny! Bye, little sled!
+48-god-jul  [warm] Merry Christmas! See you soon!

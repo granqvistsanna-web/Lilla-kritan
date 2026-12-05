@@ -632,7 +632,7 @@ const S = {
       pa: { band: tl < b ? null : 150 * (1 - del(b, n, tl)) }, hang: { band: 0 },
       mer: () => { if (tl < b) { const el = G.querySelector('.pl-band'); el.setAttribute('transform', 'translate(0 -150)'); bildM('saker', KL + 'pannband.png', 1024, 1024, glidM(BANDH(), rigM(el), (tl - a) / (b - a), 40)); } } }); },
   // öronen ploppar ut ett i taget på "Plopp!"
-  '15': tl => { const p1 = 0.35, p2 = 0.3 + 0.65 * LN(18); return HALL('15', { dorr: false, kam: K_ORON, f: FF(tl < p2 + 0.2 ? 'forvanad' : 'fnissig'), p: P({ oron: [orePlopp(tl, p1), orePlopp(tl, p2)] }) }); },
+  '15': tl => { const p1 = 0.35, p2 = 0.3 + ORD[18].plopp2; return HALL('15', { dorr: false, kam: K_ORON, f: FF(tl < p2 + 0.2 ? 'forvanad' : 'fnissig'), p: P({ oron: [orePlopp(tl, p1), orePlopp(tl, p2)] }) }); },
   '16': tl => { const w = 8 * Math.sin(2 * Math.PI * 1.1 * tl) * del(0.2, 0.8, tl); return HALL('16', { dorr: false, kam: K_HUVUD, f: FF('glad', { lock: [0.5 * del(0.4, 1.0, tl), 0.5 * del(0.4, 1.0, tl)] }), p: P({ oron: [w, -w] }) }); },
   // en grå vante glider mot kaninen, kaninen skakar på huvudet, vanten glider tillbaka
   '17': (tl, d) => { const a = 0.6 + LN(20), ut = del(0.3, 1.1, tl) - del(d - 1.3, d - 0.5, tl), [x0, y0] = [KROK[3][0], KROK[3][1] - 2], [x1, y1] = [STA[0] + 330, GOLV - 330];
@@ -645,7 +645,7 @@ const S = {
   '19c': (tl, d) => HALL('19c', { dorr: false, kam: K_LUFT, f: FF(tl < 0.5 ? 'nyfiken' : 'forvanad', { titt: [-14, -4] }), p: P({ rikt: -0.4, upp: 0.3 }), luft: { k: 1, fyll: del(0, 0.8, tl) },
     efter: () => lagg('fram', gnistor(LUFT[0] - 50, LUFT[1], 160, tl)), krita: tl < 1.4 ? glid(kritaVanta([LUFT[0] + 210, LUFT[1] - 150], TT), [[-200, -150], 140], (tl - 0.3) / 1.1) : null }),
   '20': tl => HALL('20', { dorr: false, kam: K_VANT, f: FF('kawaii', { titt: [-14, -4] }), p: skutt(P({ rikt: -0.4, oron: [-10 * del(0, 0.4, tl), -10 * del(0, 0.4, tl)] }), tl, 0.5, 25), luft: { k: 1, fyll: 1, gung: tl } }),
-  '21': (tl, d) => { const t0 = 0.3 + LN(26) + 2.5; const [f, p] = nick(FF(tl < t0 ? 'kawaii' : 'jatteglad', { titt: tl < 0.3 + LN(26) ? [-14, -4] : [0, 0] }), P({ rikt: -0.4 * (1 - del(0.3 + LN(26), 0.8 + LN(26), tl)), oron: [-10, -10] }), tl - t0);
+  '21': (tl, d) => { const t0 = 0.3 + LN(26) + ORD.tackP; const [f, p] = nick(FF(tl < t0 ? 'kawaii' : 'jatteglad', { titt: tl < 0.3 + LN(26) ? [-14, -4] : [0, 0] }), P({ rikt: -0.4 * (1 - del(0.3 + LN(26), 0.8 + LN(26), tl)), oron: [-10, -10] }), tl - t0);
     return HALL('21', { dorr: false, kam: K_VANT, f, p, luft: { k: 1, fyll: 1, gung: tl + 9 } }); },
   '22': (tl, d) => { const t0 = 0.7 + LN(28); const [f, p] = nick(FF('jatteglad', { titt: [-12, 0] }), P({ rikt: -0.3, armar: [40 * del(0.3, 0.9, tl), 0] }), tl - t0);
     // vanten glider i en kurva (Bezier) högt ovanför öronen (öronspetsarna ca y 400) till kroken; den vänds upp och ner först på slutet
@@ -699,7 +699,7 @@ const S = {
   '36': (tl, d) => { const c0 = 0.3 + LN(43) + 0.4, g = [0, 1, 2].reduce((s, i) => s + bump(c0 + i * 1.1, c0 + i * 1.1 + 0.5, tl), 0);
     return { plats: 'backe', pk: { u: KRON, f: FF('glad', { titt: [10, 6] }), p: { luta: 3 }, gung: 5 * g }, pkKam: [1.3, 260, -160] }; },
   // "Ett … två … tre …" (Sanna 2026-11-18 "animate better 123"): en stor siffra poppar upp på varje ord, pulkan gungar och kaninen lutar sig
-  '37': (tl, d) => { const T = [0.22, 1.43, 2.97], g = T.reduce((s, q) => s + bump(q - 0.05, q + 0.45, tl), 0);
+  '37': (tl, d) => { const T = ORD[44].tal, g = T.reduce((s, q) => s + bump(q - 0.05, q + 0.45, tl), 0);
     return { plats: 'backe', pk: { u: KRON, f: FF(tl < 0.2 ? 'jatteglad' : 'skrattar', { titt: [10, 6] }), p: { luta: 3 + 5 * g, oron: [-12 * g, -12 * g] }, gung: 7 * g }, pkKam: [1.3, 260, -160], siffror: [T, tl] }; },
   // åket (Sanna 2026-11-18 "gör pulkaåket till höjdpunkten"): kameran följer pulkan, snön sprutar, pulkan stannar mjukt i drivan med en puff
   '38': tl => { const uAt = t => lerp(KRON, 0.05, del(0.1, 2.4, t)), u = uAt(tl), uf = uAt(tl - 0.15);
@@ -708,7 +708,7 @@ const S = {
   // "En gång till!" (Sanna 2026-11-18 "can we make kaninen pull up sleigh"; QA 26/11: pulkan följde med uppför backen utan att dras):
   // kaninen sitter kvar på pulkan nere vid drivan medan Malin säger "En gång till!", sedan klipp till krönet (samma bild som rad 35–38),
   // "Ett … två … tre …" med siffrorna och en tur till där kameran följer pulkan som i rad 38. Repliken är delad i rader.mjs.
-  '39': (tl, d) => { const R = RR['39'].malin[1][1], s0 = R + LN(46) - 1.8 - 0.8, T = [R + 0.14, R + 1.41, R + 2.88], KLIPP = R - 0.6;
+  '39': (tl, d) => { const R = RR['39'].malin[1][1], s0 = R + LN(46) - ORD[46].fran - 0.8, T = ORD[46].tal.map(q => R + q), KLIPP = R - 0.6;
     if (tl < KLIPP) return { plats: 'backe', kam: K_HEL, pk: { u: 0.05, f: FF('jatteglad'), p: {} } };
     const uAt = t => lerp(KRON, 0.12, del(s0, s0 + 2.3, t)), u = uAt(tl), ks = del(s0 + 1.6, s0 + 2.5, tl), g = T.reduce((s, q) => s + bump(q - 0.05, q + 0.45, tl), 0);
     return { plats: 'backe', pkKam: [1.3, lerp(260, 60, ks), lerp(-160, -200, ks)], sprut: tl > s0 ? [uAt, tl] : null, pk: { u, f: FF(tl < s0 ? 'jatteglad' : 'skrattar', { titt: tl < s0 ? [10, 6] : [0, 0] }), p: { luta: 3 + 5 * g, oron: [-12 * bump(s0, s0 + 2.5, tl) - 12 * g, -12 * bump(s0, s0 + 2.5, tl) - 12 * g] }, gung: 7 * g },
@@ -870,14 +870,18 @@ function ritaBacke(st, t) {
 
 // --- Ljud: Malin och effekterna ur raderna; kritan ritar på de riktiga dragen; skogsljud under ritintrot, rummens mattor --------
 const E = 'assets/ljud/effekter/';
+// ?en: engelska versionen (Shannys repliker i roster/kaninen-aker-pulka-en/, rader-en.json, kaninens hej och hej då på engelska
+// ur kanin-gullig-en/ som 022 och 060), 2026-12-05. Rendera med render.mjs --en.
+const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';
+const EN_LJUD = { 'kanin-gullig/kanin-hej-4': 'kanin-gullig-en/kanin-hej-4', 'kanin-gullig/kanin-hejda-2': 'kanin-gullig-en/kanin-hejda-2' };
 const VOL = f => /^kanin-gullig\/kanin-hejda/.test(f) ? 0.5 : /^kanin-gullig\/kanin-hej/.test(f) ? 1.2 : /^kanin-gullig/.test(f) ? 0.75 :
   /^(glitter|tindra)/.test(f) ? 0.85 : /^plopp/.test(f) ? 1.0 : /^(hopp-mjuk|steg|duns)/.test(f) ? 0.7 : /^(swoosh|wiii)/.test(f) ? 0.9 : /^pulka-glid/.test(f) ? 0.8 : /^knarr/.test(f) ? 1.0 : 1.0;
 function ljud() {
   const ut = [];
   for (const r of RAD) {
-    for (const [n, o, fr, ti] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/kaninen-aker-pulka/${ROSTER[n - 1][0]}.m4a`, vol: 2.5,
+    for (const [n, o, fr, ti] of r.malin || []) if (ROSTER[n - 1][1]) ut.push({ t: r.s + o, fil: `assets/ljud/roster/kaninen-aker-pulka${X}/${ROSTER[n - 1][0]}.m4a`, vol: 2.5,
       ...(fr ? { ss: fr } : {}), ...(ti != null ? { langd: ti - (fr || 0), fade: 0.15 } : {}) });   // [nr, s, från, till]: en del av repliken
-    for (const [f, o] of r.ljud || []) if (f && !f.startsWith('krita-ritar')) ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: VOL(f) });
+    for (const [f, o] of r.ljud || []) if (f && !f.startsWith('krita-ritar')) ut.push({ t: r.s + o, fil: E + (EN && EN_LJUD[f] || f) + '.m4a', vol: VOL(f) });
   }
   // en pling när plagget sitter, på "på!" (som 024)
   [['7', 10], ['8', 11], ['10', 13], ['25', 31], ['30', 36]].forEach(([id, n], i) => ut.push({ t: RR[id].s + RR[id].malin[0][1] + ORD[n].pa + 0.02, fil: E + `pling/pling-${[2, 3, 2, 3, 2][i]}.m4a`, vol: 0.8 }));
@@ -903,7 +907,7 @@ window.kit = { el: (tag, attrs = {}, parent) => { const e = document.createEleme
 window.seek = t => { window.stilla = true; rita(t); };
 window.ready = (async () => {
   LF_PULKA = await linjeFargAv(PULKA.fil);
-  const { RADER, ROST, ORD: ord } = await (await fetch('/avsnitt/039-kaninen-aker-pulka/scener/pulka/rader.json')).json();
+  const { RADER, ROST, ORD: ord } = await (await fetch(`/avsnitt/039-kaninen-aker-pulka/scener/pulka/rader${X}.json`)).json();
   ROSTER = ROST; ORD = ord; let acc = 0;
   RAD = RADER.filter(r => r.id !== '00').map(r => { const s = acc; acc += r.d; return { ...r, s }; });
   RR = Object.fromEntries(RAD.map(r => [r.id, r])); IDX = Object.fromEntries(RAD.map((r, i) => [r.id, i]));

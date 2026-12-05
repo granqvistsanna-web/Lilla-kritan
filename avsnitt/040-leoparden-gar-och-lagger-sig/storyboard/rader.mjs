@@ -7,12 +7,20 @@ import { readFileSync } from 'node:fs';
 const HAR = new URL('./', import.meta.url).pathname;
 const rader = readFileSync(HAR + '../rost.txt', 'utf8').trim().split('\n').map(l => l.match(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+?)(?:\s*\[[^\]]*\])?$/).slice(1));
 const matt = Object.fromEntries(readFileSync(HAR + '../rost-langder.txt', 'utf8').trim().split('\n').map(l => l.split(' ')).map(([n, s]) => [n, +s]));
-export const ROST = rader.map(([namn, text]) => [namn, text, matt[namn]]);   // [namn, text, längd]
+// EN=1 (node) eller ?en (webbläsaren): engelska versionen (Tiny Crayon TV, 2026-12-05), Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs).
+// PAUS och SLAG (receptet, för när Shanny är snabbare än Malin) är 0 här: i 040 är Shannys repliker längre än Malins (122 s mot 93 s),
+// och raderna har redan GLES 0,7 s luft. Höj dem om förhandsvisningen känns för snabb.
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+const PAUS = 0;
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST.map(([n, t, l]) => [n, t, l ? +(l + PAUS).toFixed(2) : 0])
+  : rader.map(([namn, text]) => [namn, text, matt[namn]]);   // [namn, text, längd]
 export const L = n => ROST[n - 1][2];
-export const ORD = {};
+// Tider inne i repliker (whisper på de engelska filerna). nalle: klippet till närbilden på luvan (svenska: 0,55 av rad 30);
+// ss44: var rad 44 börjar spelas (svenska hoppar över "God natt, lampan", den engelska repliken har ingen lampa).
+export const ORD = EN ? { nalle: 2.2, ss44: 0 } : { ss44: 1.22 };
 
 // Leopardens röst (spinn-gullig, Sanna 2026-11-18 "Nr 1 överallt"): 1c hej, 2 förtjust, 3 fniss, 4 mysig suck, 5 nyfiken, 6 trumpen, 8c hej då
-const S = n => `spinn-gullig/spinn-gullig-${n}`, HEJ = S('1c'), HEJDA = S('8c');
+const S = n => `spinn-gullig/spinn-gullig-${n}`, HEJ = EN ? 'spinn-gullig-en/spinn-gullig-1c' : S('1c'), HEJDA = EN ? 'spinn-gullig-en/spinn-gullig-8c' : S('8c');   // engelska: "Hi!"/"Bye-bye!" (som 028, 029, 053)
 
 export const RADER = [
   // Inget eget intro: filmen är julkalenderns lucka 3, och kalenderramen är introt (Sanna 2026-11-18, som 039 i lucka 20).
@@ -104,7 +112,7 @@ export const RADER = [
     bild: 'Leoparden **nickar** mot stjärnan', ljudtext: 'förtjust (2)', ansikte: 'glad' },
   { id: '37', d: 0.3 + L(43) + 2.0, plats: 'Närbild, ljusstaken och leoparden', malin: [[43, 0.3]], ljud: [1, 2, 3, 4].map(i => ['puff/puff-' + (i % 3 + 1), 0.3 + L(43) - 0.3 + 0.45 * i]),
     bild: 'Leoparden lutar sig mot ljusstaken och blåser: lågorna slocknar en i taget med en liten rökpuff', ljudtext: '`puff` ×4', ansikte: 'blåser' },
-  { id: '38', d: 0.3 + L(44) - 1.22 + 1.2, plats: 'Halvbild', malin: [[44, 0.3, { ss: 1.22 }]], ljud: [],   // J03: ingen lampa, inget klick   // J03: utan "God natt, lampan" (repliken börjar på "God natt, nallen")
+  { id: '38', d: 0.3 + L(44) - ORD.ss44 + 1.2, plats: 'Halvbild', malin: [[44, 0.3, ORD.ss44 ? { ss: ORD.ss44 } : {}]], ljud: [],   // J03: ingen lampa, inget klick   // J03: utan "God natt, lampan" (repliken börjar på "God natt, nallen")
     bild: 'Lampan släcks på *"lampan"*, nallen blundar på *"nallen"*, snön faller lugnt. Rummet blir varmt blått', ljudtext: '`lampa-klick`', ansikte: 'sömnig' },
   { id: '39', d: 0.6 + L(45) + 1.4, plats: 'Halvbild, mörkt rum', malin: [[45, 0.6]], ljud: [['tindra/tindra-4', 0.3]],
     bild: 'Bara stjärnan lyser, skenet dämpas och växer', ljudtext: '`tindra`', ansikte: 'sömnig' },
@@ -117,6 +125,30 @@ export const RADER = [
   { id: '43', d: 2.5, plats: 'Kritirisen', bild: 'Kritirisen drar ihop sig runt leoparden och stjärnan', ljudtext: 'mattan klingar ut', ansikte: 'sover' },
 ];
 
+// Engelska: den svenska rader.json rättades för hand efter rader.mjs (J03-feedbacken 26–27/11), så rader.mjs ligger efter.
+// Ändringarna förs in här som formler på replikernas längd, bara för EN (den svenska rader.json rörs inte). Diffad 2026-12-05.
+if (EN) {
+  const R = Object.fromEntries(RADER.map(r => [r.id, r])), loop = l => ({ loop: true, langd: l, fade: 0.4, vol: 1.4 });
+  R['01a'].d = 5.2; R['01a'].ljud = [['krita-ritar/krita-ritar-1', 0.6, loop(4.3)]];
+  R['01b'].d = L(2) + 4.5;
+  R['1'].ljud[3][0] = S(2);                                    // inget "hej"-ljud: förtjust spinn
+  R['2'].ljud.push(['hopp-mjuk/hopp-mjuk-2', 0.4 + L(6) + 1.0]);
+  R['7'].ljud.push(['spinn-fniss/spinn-fniss-3', 2.6 + L(12) + 1.25]);
+  R['13'].d = 0.6 + L(18) + 2.04; R['13'].ljud = [['glimt/glimt-1', 0.6 + L(18) * 0.6], ['glimt/glimt-2', 0.6 + L(18) + 0.74], ['glimt/glimt-2', 0.05, { vol: 0.5 }]];
+  R['16'].d = 0.3 + L(21) + 0.76;
+  R['21'].ljud.push(['glimt/glimt-2', 0.05, { vol: 0.5 }]);
+  R['33a'].ljud = [['krita-ritar/krita-ritar-2', 0.8, loop(4.1)]];
+  R['40'].d = 0.3 + L(46) + 1.19; R['40'].malin = [[46, 0.3]]; R['40'].ljud = [['hopp-mjuk/hopp-mjuk-3', 0.3 + L(46) + 0.29]];
+  R['41'].d = 2.3 + L(47) - 0.36; R['41'].malin = [[47, 2.3]]; R['41'].ljud = [['gaspning/gaspning-1', 0.2]];   // inget "hej då"-ljud
+  R['42'].d = 6.6 + L(48) + 1.28; R['42'].malin = [[48, 6.6]];
+  R['42'].ljud = [['spinn-gullig/spinn-gullig-4', 0.8], ['snark-katt/snark-katt-1', 5.6, { vol: 0.8 }], ['godnatt-pling/godnatt-pling-1', 6.6 + L(48) + 0.08]];
+}
+
 // Receptets luft: 0,7 s extra på varje rad med en replik (inte under ritintrots kontur och gisspaus).
 export const GLES = 0.7;
 for (const r of RADER) if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLES;
+
+// Engelska: reaktionsslag i slutet av raden efter frågor och händelser, så att leopardens svar hinner synas (Sanna 4/12, malin-taltempo).
+const SLAG = { '1': 0.6, '2': 0.4, '7': 0.4, '8': 0.4, '10': 0.4, '12': 0.4, '14': 0.6, '17': 0.6, '18': 0.4, '20': 0.4, '22': 0.4,   // rad-id, inte replik-nr
+  '23': 0.6, '25': 0.6, '26': 0.4, '28': 0.4, '30': 0.6, '32': 0.6, '35': 0.6, '36': 0.6, '39': 0.4, '41': 0.4 };
+if (EN && false) for (const r of RADER) r.d = +(r.d + (SLAG[r.id] || 0)).toFixed(3);

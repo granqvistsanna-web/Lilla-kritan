@@ -1,12 +1,10 @@
 # YouTube (engelska) – Avsnitt 028 Sandcastles with the Leopard
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/forhands-028-en.mp4` (4:25, förhandsvisning). Miniatyr: `thumbnail/miniatyr-strimma-en.png`.
-
-**Utkast 5 dec 2026, före slutrenderingen.** Filmen är än så länge en förhandsvisning (`--snabb`). Titel, beskrivning och taggar är klara; kapitlen är mätta på förhandsvisningen, mät om på slutfilmen.
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-028-en.mp4` (4:25, slutrenderad i molnet 5 dec). Miniatyr: `thumbnail/miniatyr-strimma-en.png`.
 
 En bilderbok utan sång (Little Animal Stories): Shanny berättar och leoparden svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).
 
-Kapitlen är uppmätta med whisper (ordtider), avrundat nedåt, minst 10 s per kapitel (introt *Little Animal Stories!* ingår i första kapitlet; rösten börjar vid ca 6 s). Korta repliker ligger ihop med kapitlet före eller efter.
+Kapitlen är uppmätta med whisper på den slutrenderade engelska filmen, 5 dec 2026 (samma tider som förhandsvisningen), avrundat nedåt, minst 10 s per kapitel (introt *Little Animal Stories!* ingår i första kapitlet; rösten börjar vid ca 6 s). Korta repliker ligger ihop med kapitlet före eller efter.
 
 Inga CC BY-krediter behövs (som den svenska 028): alla ljud är CC0, ElevenLabs eller egna.
 

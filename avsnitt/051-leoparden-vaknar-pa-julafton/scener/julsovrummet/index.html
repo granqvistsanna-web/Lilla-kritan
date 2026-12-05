@@ -437,6 +437,8 @@ const mjuk = k => (k = kl(k), k * k * (3 - 2 * k)), del = (a, b, t) => mjuk((t -
 const bump = (a, b, t) => (t <= a || t >= b) ? 0 : Math.sin(Math.PI * (t - a) / (b - a));
 const lerp2 = (A, B, k) => [lerp(A[0], B[0], k), lerp(A[1], B[1], k)];
 let RAD_L = [], ROSTER = [], DURATION = 0, CUR = null, BL;
+const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';   // ?en: engelska (rader-en.json, Shannys röst, leopardens engelska hej/hej då), 2026-12-05
+let ORD = {};   // tiderna inne i replikerna, svenska och engelska (storyboard/ord.mjs), sätts i ready
 const SVART = 0.6;
 const MT = (i = 0) => (CUR.malin || [])[i]?.[1] ?? 0;
 const LT = f => (CUR.ljud || []).filter(x => x[0].startsWith(f)).map(x => x[1]);
@@ -596,7 +598,7 @@ const RADT = {
   '16': (tl) => { rum({ klocka: true, luvaBakom: true }); sangFram(); kamera(2.0, HANG[0] + 120, 650); bjornT(STA, F('nyfiken', { titt: [-14, -6] }), P({ rikt: -0.5 * del(0, 0.5, tl) })); },
   '17': (tl) => { rum({ klocka: true, luvaBakom: true }); kamera(3.0, (SOCK1[0] + SOCK2[0]) / 2, SOCK1[1] - 40); lagg('fram', skimra((SOCK1[0] + SOCK2[0]) / 2, SOCK1[1] - 40, 55, tl, del(0.1, 0.5, tl))); },
   // J24 1:50 "a bit slower pace": repliken delad i två, en strumpa per "Dra, dra … på!", den landar på "på!" och leoparden hinner reagera
-  '18': (tl, d) => { const p1 = MT(0) + 1.65, p2 = MT(1) + 1.75, a = [MT(0) + 0.4, p1], b = [MT(1) + 0.45, p2], u1 = del(...a, tl), u2 = del(...b, tl);
+  '18': (tl, d) => { const p1 = MT(0) + ORD.pa[51], p2 = MT(1) + ORD.pa[52], a = [MT(0) + 0.4, p1], b = [MT(1) + 0.45, p2], u1 = del(...a, tl), u2 = del(...b, tl);
     rum({ klocka: true, luvaBakom: true, hangare: ['halsduk', ...(u1 > 0 ? [] : ['strumpa1']), ...(u2 > 0 ? [] : ['strumpa2'])] }); sangFram();
     // QA 27/11: detalj på fötterna under "Dra, dra … på!" (som 052), tillbaka till halvbild efter andra strumpan så att glädjen syns
     const det = del(MT(0) - 0.1, MT(0) + 0.6, tl) * (1 - del(p2 + 0.4, p2 + 1.1, tl));
@@ -629,7 +631,7 @@ const RADT = {
   '24': (tl, d) => { rum({ klocka: true, luvaBakom: true, hangare: [] }); sangFram(); HALV(); const v = del(0.3, 0.9, tl) - 2 * del(1.6, 2.4, tl) + del(d - 0.8, d - 0.2, tl);
     bjornT(STA, F('nyfiken', { titt: [-16 * v, 4] }), P({ rikt: -0.4 * v }), { strumpor: 2, halsduk: true }); },
   // QA 27/11: på "Kan du se var luvan är?" glider kameran till sängens fotände och krukan, så att luvan bakom krukan syns under hela pausen
-  '25': (tl, d) => { rum({ klocka: true, luvaBakom: true, hangare: [] }); sangFram(); const w = d - 2.2, k = del(MT() + 1.2, MT() + 2.4, tl);
+  '25': (tl, d) => { rum({ klocka: true, luvaBakom: true, hangare: [] }); sangFram(); const w = d - 2.2, k = del(MT() + ORD.kanse, MT() + ORD.kanse + 1.2, tl);
     kamera(lerp(1, 1.9, k), lerp(960, 1530, k), lerp(540, 800, k));
     bjornT(STA, F('nyfiken', { titt: [12, 6] }), P({ rikt: 0.4 }), { strumpor: 2, halsduk: true });
     lagg('fram', skimra(KRUKA[0] - 50, KRUKA[1] - KRUKA[2] - 10, 32, tl, 0.6 * del(w, w + 0.6, tl))); },
@@ -657,8 +659,8 @@ const RADT = {
   // leoparden lyfter locket (armarna fram mot paketet), locket med rosetten åker av åt sidan, elefanten stiger upp
   // J24 2:55 "match animation to VO better": tassarna fram på "Leoparden öppnar …", locket lyfts av i pausen, elefanten
   // stiger upp precis på "En elefant!" (2,63 s in i repliken). Popp-ljudet ligger där elefanten kommer upp.
-  '32': (tl) => { rum({ hangare: [] }); sangFram(); HALV(); const m = MT(), pop = LT('pop')[0] ?? m + 2.3, u = del(pop, pop + 0.7, tl), lyft = del(m + 0.9, m + 2.1, tl);
-    const nar = del(m - 0.2, m + 0.5, tl) * (1 - del(m + 2.0, m + 2.5, tl));
+  '32': (tl) => { rum({ hangare: [] }); sangFram(); HALV(); const m = MT(), pop = LT('pop')[0] ?? m + 2.3, u = del(pop, pop + 0.7, tl), lyft = del(m + ORD.lyft, m + ORD.lyft + 1.2, tl);
+    const nar = del(m - 0.2, m + 0.5, tl) * (1 - del(m + ORD.lyft + 1.1, m + ORD.lyft + 1.6, tl));
     bjornT(STA, L.blanda(F('nyfiken'), F('forvanad'), del(pop, pop + 0.2, tl)), P({ armar: [-50 * nar, -50 * nar], fram: [nar, nar], rikt: 0.3 * nar }), fin);
     const [x, y] = NALLE_START; skugga(x, y, 70, 'saker');
     if (u > 0) { lagg('fram', `<clipPath id="ovanPaket"><rect x="${x - 300}" y="${y - 900}" width="600" height="${900 - PAKET[2] * 0.6}"/></clipPath>`);
@@ -674,7 +676,7 @@ const RADT = {
     bjornT(ST(hs.reduce((a, h) => a + hoppY(tl, h, 18), 0)), F('jatteglad'), P({ luta: 6 * Math.sin(tl * 2.2) }), { ...fin, nalle: true }); },
   // J24 3:26 "a more intentional animation and goodbye": varje replik får sin rörelse. Ett litet skutt efter "Hej då, leoparden!".
   // Sanna 27/11: kalenderns sista avsked kort, "Vi ses snart!" (rad 37) bort, "God jul" klipps i pausen i rad 36
-  '36': (tl, d) => { rum({ hangare: [], slinga: 13 }); sangFram(); HALV(); const gj = MT() + 1.34;
+  '36': (tl, d) => { rum({ hangare: [], slinga: 13 }); sangFram(); HALV(); const gj = MT() + ORD.gj;
     bjornT(ST(hoppY(tl, gj, 22, 0.5)), F('jatteglad'), vinka(P(), tl, del(0, 0.4, tl) * (1 - bump(gj - 0.1, gj + 0.6, tl))), { ...fin, nalle: true }); },
 
   // Kalenderns avsked (J24 3:26 "the star feels random, maybe the bg should turn solid so focus on leo and tack"): ingen stjärna.
@@ -697,7 +699,7 @@ const RITLANGD = { '01a': 7.4, '6a': 2.6, '29a': 2.4 };
 function ljud() {
   const ut = [];
   for (const r of RAD_L) {
-    for (const [n, o, ss, l] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/leoparden-vaknar-pa-julafton/${ROSTER[n - 1][0]}.m4a`, vol: 1.0,
+    for (const [n, o, ss, l] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/leoparden-vaknar-pa-julafton${X}/${ROSTER[n - 1][0]}.m4a`, vol: 1.0,
       ...(ss ? { ss } : {}), ...(l ? { langd: l, fade: 0.1 } : {}) });   // [n, tid, ss, längd]: en del av repliken (J24 1:15: bara "Oj, vilken gäspning!")
     for (const [f, o] of r.ljud || []) if (f) ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: VOL(f),
       ...(/^krita-ritar/.test(f) ? { loop: true, langd: RITLANGD[r.id] ?? 2, fade: 0.4 } : /^smasteg/.test(f) ? { langd: 1.4, fade: 0.4 } : /^snark-katt/.test(f) ? { langd: 3.9, fade: 0.8 } : /^bjallror/.test(f) ? { langd: 2.6, fade: 0.9 } : {}) });   // bjällrorna är 16 s långa: bara en kort ringning (J24 2:32)
@@ -729,7 +731,8 @@ window.ready = (async () => {
   KONTUR.paket = { d: 'M170 205 L860 205 Q902 210 905 260 L908 770 Q905 816 860 818 L170 820 Q124 816 125 770 L130 260 Q134 208 170 205Z' };
   window.kant?.lagg(G); window.kant?.lagg($('saker'), { andel: 0.01 });
   await Promise.all([RUM, KRITAN.BILD, R + 'paketlock/cut/paketlock.png', ...Object.values(SAK).map(s => s[0])].map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; })));
-  const { RADER, ROST } = await (await fetch('/avsnitt/051-leoparden-vaknar-pa-julafton/scener/rader.json')).json();
+  const { RADER, ROST } = await (await fetch(`/avsnitt/051-leoparden-vaknar-pa-julafton/scener/rader${X}.json`)).json();
+  ORD = (await import('/avsnitt/051-leoparden-vaknar-pa-julafton/storyboard/ord.mjs')).ORD[EN ? 'en' : 'sv'];
   ROSTER = ROST; let acc = 0;
   RAD_L = RADER.map(r => { const s = acc; acc += r.d; return { ...r, s }; });
   DURATION = acc + SVART; window.DURATION = DURATION;

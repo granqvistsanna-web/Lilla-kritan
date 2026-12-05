@@ -10,7 +10,7 @@ media: releasen `forhandsvisningar`. Kräver gh (inloggad) och ffmpeg.
   python3 verktyg/feedback.py status STATUS EP [EP ...]   sätt status (plan/pagar/granska/klar/schemalagd/live/arkiv) på videodokument
   python3 verktyg/feedback.py bilder EP FIL [FIL ...] [--etikett "0:29" ...] [--namn N] [--rader]
                                                      stillbilder i stället för film (bakgrunder, luckor)
-  python3 verktyg/feedback.py manus EP [--torr]      engelskt manus (avsnitt/NNN-*/en/rost.txt) bredvid det svenska till Engelska-fliken; EP t.ex. 055-en
+  python3 verktyg/feedback.py manus EP [--torr]      engelskt manus (avsnitt/NNN-*/en/rost.txt) bredvid det svenska till Engelska-fliken; EP t.ex. 055-en, eller ABC-b3-en (abc-en-fast + abc-b-recept-3/en/rost.txt)
 """
 import time, glob
 import argparse, base64, datetime, json, os, re, subprocess, sys, tempfile
@@ -141,8 +141,26 @@ def rost(path, tag):
     return out
 
 
+def manus_abc(nr):
+    """ABC-b3 → de delade raderna (abc-en-fast) + bokstavens en/rost.txt, i TAL:s ordning, svenskan ur scenens TAL."""
+    alf = os.path.join(REPO_DIR, "produktion", "youtube", "alfabet")
+    mapp = os.path.join(alf, f"abc-{nr[4].lower()}-recept-{nr[5:]}")
+    en = {**rost(os.path.join(alf, "abc-en-fast", "rost.txt"), True), **rost(os.path.join(mapp, "en", "rost.txt"), True)}
+    if not os.path.exists(os.path.join(mapp, "en", "rost.txt")):
+        raise SystemExit(f"{mapp}/en/rost.txt saknas")
+    html = open(os.path.join(mapp, "index.html"), encoding="utf-8").read()
+    tal = re.search(r"const TAL = \{(.*?)\n\};", html, re.S)
+    sv = dict(re.findall(r"'([a-z0-9-]+)':\s*'([^']*)'", tal[1]))
+    ordning = list(sv)   # TAL står i berättelsens ordning (senare tillägg sist)
+    pos = lambda n: ordning.index(n) if n in ordning else len(ordning)
+    return [[n, sv.get(n, ""), en[n]] for n in sorted(en, key=pos)]
+
+
 def cmd_manus(a):
     nr = a.ep.removesuffix("-en")
+    if nr.startswith("ABC-"):
+        manus = manus_abc(nr)
+        return spara_manus(a, nr, manus)
     dirs = [d for d in glob.glob(os.path.join(REPO_DIR, "avsnitt", nr + "-*")) if os.path.isdir(d)]
     if not dirs:
         raise SystemExit(f"hittar ingen avsnitt/{nr}-*/")
@@ -151,7 +169,10 @@ def cmd_manus(a):
         raise SystemExit("en/rost.txt saknas eller är tom")
     sv = rost(os.path.join(dirs[0], "rost.txt"), False)
     manus = [[n, sv.get(n, ""), t] for n, t in en.items()]
+    spara_manus(a, nr, manus)
 
+
+def spara_manus(a, nr, manus):
     def fn(d):
         v = d.get(a.ep)
         if v is None:

@@ -2,6 +2,8 @@
 
 
 **Uppladdad och satt till Offentlig 2026-12-02 kväll: https://youtu.be/Re004J19RsI** (publiceras när bearbetningen är klar; miniatyren bytt samma kväll till B-bilden `thumbnail/miniatyr-strimma-b.png` (en figur, "Mix" stort med årstiden under, Sanna 2026-12-02; uppladdad igen 23-tiden); titel, beskrivning, taggar, miniatyr, gjord för barn och spellistorna enligt nedan).
+**Ombyggd 2026-12-05 (39:01), inte uppladdad till YouTube:** Gissa blomman säger "En gul blomma!", 065 med ny replik och musens hopp (klipp 284,36), 057 där svansen glider ner bakom handfatet. Kapitlen ovan är uppdaterade. Väntar på Sannas OK för att byta på YouTube.
+
 Kanal: **lilla kritan**. Fil: `mix-7.mp4` (38:59), byggd 2026-12-02 med `bash produktion/youtube/mix/scenmix.sh mix-7`. Miniatyr: `thumbnail/miniatyr-strimma.png` (turkos strimma, "Mix vår & sommar", "39 min", godkänd av Sanna 2026-11-30).
 Kapitlen kommer ur `kapitel.txt`, med samma ändringar som i mix 6: introt ingår i första kapitlet och prenumerera-kortet i det sista (minst 10 s per kapitel). Två Gissa efter varandra är ett kapitel, och svaret står inte i kapitlet. **Byggs mixen om: gör om kapitlen.**
 **Ljudkrediterna (CC BY) måste stå i beskrivningen:** `rull-2` (060), `blubb` (057, 061), `puff` (057), `stol-vvv` och `borsta` (049).
@@ -21,20 +23,20 @@ Tecknade bilderböcker i vaxkrita för de minsta, ungefär 1–4 år. Berättare
 
 0:00 Räven plockar blåbär
 3:10 Gissa teckningen
-3:56 Våren i boken
-8:37 Gissa teckningen
-9:20 Kaninen går på pottan
-13:05 Lägg pussel
-14:59 Gissa teckningen
-15:22 Tvättbjörnen bygger i sanden
-18:49 Gissa teckningen
-19:33 Katten tvättar händerna
-23:15 Gissa teckningen
-23:59 Sommaren i boken
-28:18 Gissa teckningen
-28:59 Kaninen går till tandläkaren
-33:13 Gissa teckningen
-33:59 Pandan leker ute
+3:55 Våren i boken
+8:40 Gissa teckningen
+9:22 Kaninen går på pottan
+13:07 Lägg pussel
+15:01 Gissa teckningen
+15:24 Tvättbjörnen bygger i sanden
+18:51 Gissa teckningen
+19:35 Katten tvättar händerna
+23:17 Gissa teckningen
+24:01 Sommaren i boken
+28:20 Gissa teckningen
+29:01 Kaninen går till tandläkaren
+33:15 Gissa teckningen
+34:01 Pandan leker ute
 
 Ljud: Plastic ball rolling 2 by giddster (freesound.org), CC BY. Underwater Blub by Department64 (freesound.org), CC BY 4.0. Cotton Thud by rainial.co (freesound.org), CC BY 4.0. Dentist Chair Hydraulics by JasonElrod (freesound.org), CC BY 4.0. Toothbrush by DjDust (freesound.org), CC BY 4.0.
 

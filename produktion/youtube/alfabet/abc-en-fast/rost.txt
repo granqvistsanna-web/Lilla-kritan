@@ -1,0 +1,18 @@
+p-hej-hej  [warm] Hi there!
+p-kritan-ritar  [warm] Look! The crayon is drawing a letter.
+n-ja-vad-kul  [happy] Yay! This will be fun!
+n-vad-ritar-nu  [curious] What's the crayon drawing now?
+p-hmm  [curious] Hmm.
+p-vem  [curious] Who is it?
+p-vad-blir  [curious] What is it?
+n-kan-du-kritan  [curious] Can you do it, crayon?
+n-nu-ritar  [warm] Here comes the crayon.
+n-busiga  [laughs] Ha-ha! Silly crayon!
+p-engang  [cheerful] Let's try again!
+p-nuleker  [cheerful] Come on, let's play a game!
+n-titta-noga-1  [curious] Watch carefully.
+n-dar-ar-den  [happy] Found you!
+p-entill  [surprised] Oh! Another one!
+p-vilken  [curious] Which one doesn't belong?
+p-nu-dansar  [cheerful] Let's dance!
+p-hej-da-slut  [warm] Bye-bye! See you soon!

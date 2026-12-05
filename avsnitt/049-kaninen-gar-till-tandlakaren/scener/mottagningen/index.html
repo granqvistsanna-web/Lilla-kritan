@@ -85,7 +85,9 @@ const kl = (k, a = 0, b = 1) => Math.max(a, Math.min(b, k)), lerp = (a, b, k) =>
 const mjuk = k => (k = kl(k), k * k * (3 - 2 * k)), del = (a, b, t) => mjuk((t - a) / (b - a));
 const bump = (a, b, t) => (t <= a || t >= b) ? 0 : Math.sin(Math.PI * (t - a) / (b - a));
 const lerp2 = (A, B, k) => [lerp(A[0], B[0], k), lerp(A[1], B[1], k)];
-let TT = 0, RAD_L = [], RR = {}, ROSTER = [], DURATION = 0, CUR = null;
+let TT = 0, RAD_L = [], RR = {}, ROSTER = [], DURATION = 0, CUR = null, ORD = {};
+// ?en: engelska versionen (rader-en.json med ORD, Shannys röst i roster/kaninen-gar-till-tandlakaren-en/, hej, hej då och bra ur effekter/*-en/), 2026-12-05 som 046
+const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';
 const SVART = 0.6;
 const ML = n => ROSTER[n - 1][1];
 const MT = (i = 0) => (CUR.malin || [])[i]?.[1] ?? 0;
@@ -338,9 +340,9 @@ function S(id, tl, d) {
       return { kam: 'kaninNar', k: { ...stol, f: KL.blanda(KL.blanda(glad, { ...KF('glad'), lock: [0.6, 0.6] }, del(c, c + 0.2, tl) * (1 - del(c + 0.6, c + 0.9, tl))), KF('fnissig'), del(f - 0.1, f + 0.25, tl)) }, e: 'famn', ljus: 'kanin', lj: tl - c, d: { p: DP('neutral', { rikt: -0.8 }), f: 'glad', titt: [-14, 3] } }; }
     case '16a': { const rit = 3.0; return { kam: 'dokKanin', k: { ...stol, f: KF('nyfiken', 1, { titt: [14, -4] }) }, e: 'famn', d: { f: 'nyfiken' }, spegel: 'kontur', sk: kl((tl - 0.4) / rit), krita: 'spegel', ritSlut: 0.4 + rit, tl }; }
     case '16b': return { sak: 'spegel', gnista: MT() + 0.5 };
-    case '18': { const f = LT('doktor-fniss')[0] ?? 99; return { kam: 'ele', k: { ...stol, f: KL.blanda(glad, KF('fnissig'), del(MT() + 1.6, MT() + 2.0, tl)) }, e: 'famn', verktyg: 'eleSpegel', d: { p: DARM(del(0, 0.8, tl), ARM.ele), f: 'nyfiken' } }; }
-    case '19': { const a = MT(1); return { kam: 'kanin', k: { ...stol, f: KL.blanda(KL.blanda(glad, KF('gapar'), del(MT() + 0.6, MT() + 1.0, tl) * (1 - del(a - 0.8, a - 0.4, tl))), KF('gapar'), del(a, a + 0.25, tl)) }, e: 'famn' }; }
-    case '20': { const t0 = MT() + ML(24) * 0.45, lys = [del(t0, t0 + 0.2, tl), del(t0 + 0.5, t0 + 0.7, tl)];   // "En, två, tre": tänderna lyser upp en i taget
+    case '18': { const f = LT('doktor-fniss')[0] ?? 99; return { kam: 'ele', k: { ...stol, f: KL.blanda(glad, KF('fnissig'), del(MT() + (ORD.oj21 ?? 1.6), MT() + (ORD.oj21 ?? 1.6) + 0.4, tl)) }, e: 'famn', verktyg: 'eleSpegel', d: { p: DARM(del(0, 0.8, tl), ARM.ele), f: 'nyfiken' } }; }
+    case '19': { const a = MT(1); return { kam: 'kanin', k: { ...stol, f: KL.blanda(KL.blanda(glad, KF('gapar'), del(MT() + (ORD.gapa22 ?? 0.6), MT() + (ORD.gapa22 ?? 0.6) + 0.4, tl) * (1 - del(a - 0.8, a - 0.4, tl))), KF('gapar'), del(a, a + 0.25, tl)) }, e: 'famn' }; }
+    case '20': { const t0 = MT() + (ORD.ett24 ?? ML(24) * 0.45), t1 = MT() + (ORD.tva24 ?? ML(24) * 0.45 + 0.5), lys = [del(t0, t0 + 0.2, tl), del(t1, t1 + 0.2, tl)];   // "En, två, tre": tänderna lyser upp en i taget
       return { kam: 'mun', k: { ...stol, f: { ...KF('gapar'), titt: [0, -4] }, p: SITT({ upp: 0.25 }) }, e: 'famn', lys, verktyg: 'spegel', d: { p: DARM(del(0, 0.8, tl), ARM.mun), f: 'nyfiken' } }; }
     case '21': return { kam: 'mun', k: { ...stol, f: KL.blanda({ ...KF('gapar'), titt: [0, -4] }, KF('jatteglad'), del(MT() + ML(25) + 0.2, MT() + ML(25) + 0.6, tl)), p: SITT({ upp: 0.25 * (1 - del(MT() + ML(25) + 0.2, MT() + ML(25) + 0.6, tl)) }) }, e: 'famn', lys: [1, 1], glitter: MT() + 0.3, verktyg: 'spegel', d: { p: DARM(1 - del(MT() + ML(25), MT() + ML(25) + 0.8, tl), ARM.mun) } };
     case '22': return { kam: 'kanin', k: { ...stol, f: KL.blanda(glad, KF('stolt'), del(0, 0.5, tl)), p: SITT({ strack: 0.03 * del(0, 0.5, tl) }) }, e: 'famn', nick: LT('kanin-ny/kanin-ny-ja')[0] };
@@ -548,15 +550,22 @@ function papper(s, tl, d) {
 // --- Ljud: Malin och effekterna ur raderna, kanalens slinga lågt under (0,05, feedback 26/11: lägre än 046:s 0,075) --------------------------------------------------
 const E = 'assets/ljud/effekter/';
 const VOL = f => /^doktor-/.test(f) ? 0.8 : /^kanin-/.test(f) ? 0.85 : /^(glitter|tindra)/.test(f) ? 0.7 : /^krita-ritar/.test(f) ? 0.9 : /^(smasteg|hopp)/.test(f) ? 0.6 : /^(stol-vvv|borsta)/.test(f) ? 0.7 : 0.75;
+// ?en: hej, hej då och bra på engelska (doktor-bra-2/3 säger "Bra!": alla tre → doktor-bra-en/doktor-bra-1). kanin-hejda-1 säger "Hej då!": kanin-hejda-3 som 046.
+// Namnen i rader-en.json är de svenska, så att tandläkarens mun (doktor-hej/…) följer ljuden som förut.
+const EN_LJUD = { 'kanin-gullig/kanin-hej-1': 'kanin-gullig-en/kanin-hej-1', 'kanin-gullig/kanin-hejda-1': 'kanin-gullig-en/kanin-hejda-3',
+  'doktor-hej/doktor-hej-2': 'doktor-hej-en/doktor-hej-2', 'doktor-hejda/doktor-hejda-1': 'doktor-hejda-en/doktor-hejda-1',
+  'doktor-bra/doktor-bra-1': 'doktor-bra-en/doktor-bra-1', 'doktor-bra/doktor-bra-2': 'doktor-bra-en/doktor-bra-1', 'doktor-bra/doktor-bra-3': 'doktor-bra-en/doktor-bra-1' };
+const ROSTMAPP = 'assets/ljud/roster/kaninen-gar-till-tandlakaren';   // + X; skriven så att qa-scen.py hittar mappen
 const RITLANGD = { '01a': 2.8, '6a': 4.6, '16a': 3.0, '31a': 2.0 };
 function ljud() {
   const ut = [];
   for (const r of RAD_L) {
-    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/kaninen-gar-till-tandlakaren/${ROSTER[n - 1][0]}.m4a`, vol: 1.0 });
-    for (const [f, o] of r.ljud || []) if (f) ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: VOL(f),
+    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: ROSTMAPP + X + `/${ROSTER[n - 1][0]}.m4a`, vol: 1.0 });
+    for (const [f, o] of r.ljud || []) if (f) ut.push({ t: r.s + o, fil: E + (EN && EN_LJUD[f] || f) + '.m4a', vol: VOL(f),
       ...(/^krita-ritar/.test(f) ? { loop: true, langd: RITLANGD[r.id] ?? 3, fade: 0.4 } : /^smasteg/.test(f) ? { loop: true, langd: 2.8, fade: 0.4 } : {}) });
   }
-  ut.push({ t: 0.2, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: 0.05, langd: DURATION - 0.2, loop: true, fadeIn: 1.5, fade: 3.0 });
+  // ?en: ingen slinga, som de andra engelska bilderböckerna (Sanna 5/12, 046: "remove music")
+  if (!EN) ut.push({ t: 0.2, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: 0.05, langd: DURATION - 0.2, loop: true, fadeIn: 1.5, fade: 3.0 });
   return ut.filter(c => c.t < DURATION);
 }
 
@@ -585,8 +594,8 @@ window.ready = (async () => {
     <clipPath id="stolKlippFot" clipPathUnits="userSpaceOnUse"><path d="M${sx(0)} ${sy(K)} H${sx(KX)} V${sy(745)} H${sx(797)} V${sy(849)} H${sx(0)} Z"/></clipPath>
     <clipPath id="stolKlippLampa" clipPathUnits="userSpaceOnUse"><path d="M${sx(196)} ${sy(0)} H${sx(350)} V${sy(160)} H${sx(214)} V${sy(225)} H${sx(152)} V${sy(50)} H${sx(196)} Z"/></clipPath>
     <clipPath id="stolKlippKolv" clipPathUnits="userSpaceOnUse"><rect id="kolvRect" x="${sx(290)}" width="${f1(160 * STOL.s)}" y="${sy(K)}" height="4"/></clipPath>`);
-  const { RADER, ROST } = await (await fetch('/avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen/rader.json')).json();
-  ROSTER = ROST; let acc = 0;
+  const { RADER, ROST, ORD: O } = await (await fetch(`/avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen/rader${X}.json`)).json();
+  ROSTER = ROST; ORD = O || {}; let acc = 0;
   RAD_L = RADER.filter(r => r.id !== '00').map(r => { const s = acc; acc += r.d; return { ...r, s }; }); RR = Object.fromEntries(RAD_L.map(r => [r.id, r]));
   DURATION = acc + SVART; window.DURATION = DURATION;
   DL = await v2rigg('doktorn-b'); KL = await v2rigg('kaninen-kanel');

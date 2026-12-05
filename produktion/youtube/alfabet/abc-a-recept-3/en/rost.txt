@@ -1,0 +1,38 @@
+p-bokstaven-a  [warm] The letter A.
+n-hej-a  [happy] Hi, A!
+n-ska-vi-leka  [curious] Do you want to play, A?
+p-apa  [happy] An alligator!
+p-a-a-apa  [playful] A, a, alligator!
+p-apa-a  [happy] Yes! Alligator starts with A!
+n-hej-apan  [happy] Hello, little alligator!
+n-vad-later  [surprised] Oh! Is that your tummy rumbling?
+n-hungrig  [warm] Aww. The alligator is hungry!
+n-rita-gott  [cheerful] Crayon! Can you draw something yummy?
+n-vad-sa-du  [curious] What's that, little alligator?
+n-maste-a  [curious] Oh! It has to start with A?
+p-bil  [curious] A car?
+p-en-bil  [surprised] It's a car!
+n-inte-ata-bil  [playful] You can't eat a car!
+p-bil-inte  [playful] Car doesn't start with A.
+p-hej-da-bilen  [warm] Bye, car!
+n-gott-pa-a  [playful] Something yummy that starts with A, please!
+p-apelsin  [happy] An apple!
+p-a-a-apelsin  [playful] A, a, apple!
+p-ocksa-apelsin  [happy] Apple starts with A, too!
+n-apelsinen-rullar  [playful] Here it comes. Roll, roll, roll!
+n-varsagod  [warm] Here you go, little alligator!
+n-mums  [happy] Chomp! Yum!
+n-mer  [curious] Oh! Still hungry?
+n-rita-mer  [playful] Crayon, can you draw one more?
+p-ananas  [happy] An avocado!
+p-en-ananas  [happy] A big green avocado!
+p-ocksa-ananas  [happy] Avocado starts with A, too!
+n-avokado-glider  [playful] Here comes the avocado!
+n-chomp  [playful] Chomp, chomp, chomp!
+n-mmm  [happy] Yum, yum, yummy!
+n-matt  [warm] All full! What a happy alligator!
+n-var-ar-apan  [curious] Where's the alligator?
+p-inte-a  [curious] Which one doesn't start with A?
+n-tre-pa-a  [warm] Alligator, apple, avocado.
+p-alla-a  [warm] They all start with A!
+n-apan-dansar  [cheerful] Dance, alligator, dance!
