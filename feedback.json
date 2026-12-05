@@ -17479,9 +17479,10 @@
   "sec": 109,
   "tags": [],
   "note": "improve animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1796471289901,
-  "render": "2026-12-05 12:30"
+  "render": "2026-12-05 12:30",
+  "fixedAt": 1796476499070
  },
  "1ahh0qokvamxacn3su": {
   "ep": "073",
@@ -17489,9 +17490,10 @@
   "sec": 134,
   "tags": [],
   "note": "make hål i trädet always be there",
-  "fixed": false,
+  "fixed": true,
   "at": 1796471322366,
-  "render": "2026-12-05 12:30"
+  "render": "2026-12-05 12:30",
+  "fixedAt": 1796476499070
  },
  "i26p0r370fmxacnv6l": {
   "ep": "073",
@@ -17499,9 +17501,10 @@
   "sec": 141,
   "tags": [],
   "note": "longer yawn",
-  "fixed": false,
+  "fixed": true,
   "at": 1796471357853,
-  "render": "2026-12-05 12:30"
+  "render": "2026-12-05 12:30",
+  "fixedAt": 1796476499070
  },
  "3uuvsalp71mxacodff": {
   "ep": "073",
@@ -17509,9 +17512,10 @@
   "sec": 155,
   "tags": [],
   "note": "but fågelbo should be up in tree",
-  "fixed": false,
+  "fixed": true,
   "at": 1796471381499,
-  "render": "2026-12-05 12:30"
+  "render": "2026-12-05 12:30",
+  "fixedAt": 1796476499070
  },
  "pcojdtzvrcmxacoptt": {
   "ep": "073",
@@ -17519,9 +17523,10 @@
   "sec": 159,
   "tags": [],
   "note": "imporve ekorre so you see face in ree",
-  "fixed": false,
+  "fixed": true,
   "at": 1796471397569,
-  "render": "2026-12-05 12:30"
+  "render": "2026-12-05 12:30",
+  "fixedAt": 1796476499070
  },
  "k4qys1hfrsmxacp6n6": {
   "ep": "073",
@@ -17529,9 +17534,10 @@
   "sec": 174,
   "tags": [],
   "note": "improve bunny expression",
-  "fixed": false,
+  "fixed": true,
   "at": 1796471419362,
-  "render": "2026-12-05 12:30"
+  "render": "2026-12-05 12:30",
+  "fixedAt": 1796476499070
  },
  "9sqn8xz9sgmxacpkvj": {
   "ep": "073",
@@ -17539,9 +17545,10 @@
   "sec": 187,
   "tags": [],
   "note": "should be 2 starts bc one fell",
-  "fixed": false,
+  "fixed": true,
   "at": 1796471437807,
-  "render": "2026-12-05 12:30"
+  "render": "2026-12-05 12:30",
+  "fixedAt": 1796476499070
  },
  "qlbyx6m039mxacq2ja": {
   "ep": "073",
@@ -17549,9 +17556,10 @@
   "sec": 208,
   "tags": [],
   "note": "animals should be sleepling in their sleeping spots not stand around",
-  "fixed": false,
+  "fixed": true,
   "at": 1796471460694,
-  "render": "2026-12-05 12:30"
+  "render": "2026-12-05 12:30",
+  "fixedAt": 1796476499070
  },
  "s8yyj92t3qmxacqh0t": {
   "ep": "006-en",
