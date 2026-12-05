@@ -1,23 +1,27 @@
 1
-00:00:00,300 --> 00:00:01,324
-Guess the drawing!
+00:00:00,300 --> 00:00:01,828
+Hello, little friend!
 
 2
-00:00:06,000 --> 00:00:07,515
-Mmm… I wonder…
+00:00:02,228 --> 00:00:03,588
+Guess the drawing!
 
 3
-00:00:09,175 --> 00:00:10,054
-What can it be?
+00:00:07,588 --> 00:00:09,806
+Mmm. I wonder.
 
 4
-00:00:14,965 --> 00:00:15,925
-A tractor!
+00:00:10,763 --> 00:00:12,259
+What do you think it is?
 
 5
-00:00:16,425 --> 00:00:18,134
-The tractor goes chug chug.
+00:00:16,559 --> 00:00:17,739
+A tractor!
 
 6
-00:00:23,334 --> 00:00:24,768
-Bye-bye! See you soon.
+00:00:18,239 --> 00:00:20,526
+The tractor goes chug, chug.
+
+7
+00:00:25,726 --> 00:00:27,766
+Bye-bye! See you soon!

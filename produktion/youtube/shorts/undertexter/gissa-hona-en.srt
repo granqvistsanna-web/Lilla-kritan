@@ -1,23 +1,27 @@
 1
-00:00:00,300 --> 00:00:02,441
-Hello, hello! Guess the drawing!
+00:00:00,300 --> 00:00:01,471
+Hi, friends!
 
 2
-00:00:06,111 --> 00:00:06,929
-Oh! Look…
+00:00:01,871 --> 00:00:03,231
+Guess the drawing!
 
 3
-00:00:07,329 --> 00:00:09,604
-Hmm, what is the crayon drawing now?
+00:00:06,901 --> 00:00:09,488
+Hmm. Drawing, drawing.
 
 4
-00:00:14,701 --> 00:00:15,475
-A hen!
+00:00:09,888 --> 00:00:11,551
+What did the crayon draw?
 
 5
-00:00:15,975 --> 00:00:17,489
-The hen says cluck cluck.
+00:00:15,851 --> 00:00:16,696
+A hen!
 
 6
-00:00:22,389 --> 00:00:24,252
-Thank you for guessing! Bye-bye!
+00:00:17,196 --> 00:00:19,116
+The hen says cluck, cluck.
+
+7
+00:00:24,016 --> 00:00:26,736
+Thanks for guessing! Bye-bye!

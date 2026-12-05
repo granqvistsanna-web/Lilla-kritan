@@ -25,6 +25,7 @@ const LIGGER = U.kort(LIGG_S, TACKEH, ...PLATS.ligg), UNDER = U.kort(TACK_S, TAC
 for (const k of [LIGGER, UNDER, TACKET]) { k.m.material.transparent = true; k.m.children[0].material.transparent = true; }
 // som riggens kort (figurKort: emissive 0,3): täcket och de liggande bilderna lika ljusa som kaninen, och täcket hoppar inte i ljus när fyllningen tar slut
 for (const k of [LIGGER, UNDER, TACKET]) { Object.assign(k.m.material, { emissive: new THREE.Color(0.3, 0.3, 0.3), emissiveMap: k.m.material.map }); k.m.material.needsUpdate = true; }
+const [MANE_OJ, MANE_GLAD] = await Promise.all(['-oj', '-glad'].map(x => lad(MANE + x + '.png'))), MANE_N = MANEN.material.map;   // månens reaktion (kod/ansikten.py)
 const tona = (k, o) => { k.m.material.opacity = o; k.m.children[0].material.opacity = o; k.m.visible = o > 0.01; if (k.flik) k.flik.visible = o > 0.5; };
 
 // ---- ljuset: kallt och svagt före månen, månsken efter ----
@@ -47,7 +48,7 @@ const HOPP = [];   // [toppen, höjd]: två små på "hopp, hopp", det stora på
 const FALLA = [S('18') + ANSATS + 0.2, S('18') + ANSATS + 0.2 + FALLTID]; HOPP.push([S('18') + ANSATS + 0.15, 0.06]);   // ett hopp till: stjärnan lossnar
 const SATS = ['16', '17', '18'].map(id => S(id) + 0.45);                // ansatsen: tittar upp (0–0,45), hukar och gungar (0,45–1,25)
 HOPP.push([S('29') + 0.18, 0.025]);                                     // skuttar tillbaka till stubben (knarr 0,3)
-const GASP = [S('29') + 1.2, S('29') + 2.1], LAGG = [S('29') + 2.15, S('29') + 2.75];   // gäspar, lägger sig (riggen hukar, bilden tar över)
+const GASP = [S('29') + 1.2, S('29') + 2.05], HUK = [S('29') + 2.05, S('29') + 2.45], LAGG = [S('29') + 2.45, S('29') + 2.8];   // gäspar, hukar, tippar över på sidan: liggande bilden tar över i landningen (Sanna 2026-12-05 "improve transition to laying down")
 const BRR = SV('29'), MYS = SV('29c') - 0.1;
 const GLID_T = [S('29c') + 0.3, S('29c') + 1.3];                        // täcket glider i en båge över kaninen (prassel 0,9)
 const FAGEL_UT = [S('23') + 0.2, S('23') + 0.75], EKORRE_UT = [S('25') + 0.25, S('25') + 0.85];
@@ -71,10 +72,12 @@ const SVEP = (() => { const c = duk(256, 4), x = c.getContext('2d'), g = x.creat
 const MANMARK = U.platt(MARK[1], MW, 0, 0, MD, SIDA + 0.0006);
 Object.assign(MANMARK.material, { alphaMap: SVEP, transparent: true, alphaTest: 0.01, depthWrite: false }); MANMARK.material.needsUpdate = true; MANMARK.renderOrder = 0;
 // stjärnfallets svans: en ljus strimma bakom stjärnan längs banan
-const [[FX0, FY0], [FX1, FY1]] = FALLBANA, FDX = FX1 - FX0, FDY = FY1 - FY0, FL = Math.hypot(FDX, FDY), SVW = 0.3;
-const SVANS = (() => { const c = duk(512, 64), q = c.getContext('2d'), g = q.createLinearGradient(0, 0, 512, 0);
-  g.addColorStop(0, 'rgba(255,240,190,0)'); g.addColorStop(1, 'rgba(255,244,205,0.95)'); q.fillStyle = g; q.beginPath(); q.moveTo(0, 32); q.lineTo(512, 18); q.lineTo(512, 46); q.fill();
-  const m = U.pa(tex(c), 0.035, FX0, FY0, 0.017, SVW); m.rotation.y = Math.atan2(-FDY, FDX); m.material.transparent = true; m.castShadow = false; return m; })();
+const [[FX0, FY0], [FX1, FY1]] = FALLBANA, FDX = FX1 - FX0, FDY = FY1 - FY0, FL = Math.hypot(FDX, FDY), SVW = 0.42;   // svansens längsta längd
+const SVANS = (() => { const c = duk(1024, 96), q = c.getContext('2d'), g = q.createLinearGradient(0, 0, 1024, 0);
+  g.addColorStop(0, 'rgba(255,236,170,0)'); g.addColorStop(0.55, 'rgba(255,240,190,0.45)'); g.addColorStop(1, 'rgba(255,248,215,1)');
+  q.filter = 'blur(5px)'; q.fillStyle = g; q.beginPath(); q.moveTo(0, 48); q.quadraticCurveTo(700, 30, 1010, 22); q.arc(1010, 48, 26, -Math.PI / 2, Math.PI / 2); q.quadraticCurveTo(700, 66, 0, 48); q.fill();
+  const m = U.pa(tex(c), 0.05, FX0, FY0, 0.017, SVW); m.rotation.y = Math.atan2(-FDY, FDX); m.material.transparent = true; m.material.depthWrite = false; m.castShadow = false;
+  Object.assign(m.material, { emissive: new THREE.Color(0.9, 0.85, 0.65), emissiveMap: m.material.map }); m.material.needsUpdate = true; return m; })();
 FALLSTJ.castShadow = false;
 // månen och stjärnorna lyser själva (annars blev månen mörkbrun i kvällsljuset före månskenet)
 for (const m of [MANEN, ...STJARNOR, FALLSTJ]) { Object.assign(m.material, { emissive: new THREE.Color(0.62, 0.6, 0.52), emissiveMap: m.material.map }); m.material.needsUpdate = true; }
@@ -131,7 +134,7 @@ function kaninen(t) {
     case '27': { const k = bump(S('27') + 0.3, S('27') + 1.5, t, 0.3); blick(4, 14); p = L.blandaPose(p, 'stampar', 0.7 * k); f = L.blanda(f, 'fnissig', mjuk((t - M('27')) / 0.3)); break; }
     case '28': blick(0, 12); break;
     case '29': { f = L.blanda(B('glad'), { ...B('somnig'), mun: B('forvanad').mun }, bump(GASP[0], GASP[1], t, 0.3)); p.strack = 0.025 * bump(GASP[0], GASP[1], t, 0.3);
-      p = L.blandaPose(p, 'huka', mjuk((t - LAGG[0]) / (LAGG[1] - LAGG[0]))); f = L.blanda(f, 'somnig', mjuk((t - LAGG[0]) / 0.3)); break; }
+      p = L.blandaPose(p, 'huka', 0.85 * bump(HUK[0], LAGG[1] + 0.1, t, 0.2)); f = L.blanda(f, 'somnig', mjuk((t - HUK[0]) / 0.3)); break; }
   }
   // hoppen: hukar före, sträcker i luften, landar mjukt
   for (const [top] of HOPP) { p = L.blandaPose(p, 'huka', 0.6 * bump(top - 0.45, top - 0.23, t, 0.1) + 0.4 * bump(top + 0.22, top + 0.42, t, 0.1)); p.strack = (p.strack || 0) + 0.02 * bump(top - 0.2, top + 0.2, t, 0.1); }
@@ -150,12 +153,12 @@ function oppnaOgon(t) {
   return t < BLUNDA;                                    // tackar, tittar på oss, vinkar hej då med blicken, blundar
 }
 function ligg(t) {
-  const lagd = mjuk((t - LAGG[1] + 0.2) / 0.25), under = mjuk((t - GLID_T[1] + 0.05) / 0.15);
+  const lagd = t >= LAGG[1] ? 1 : 0, under = mjuk((t - GLID_T[1] + 0.05) / 0.15);
   const vaken = oppnaOgon(t) && !(t % 3.3 > 3.15);   // blinkar
   LIGGER.m.material.map = LIGGER.m.material.emissiveMap = vaken ? LIGG_V : LIGG_S; UNDER.m.material.map = UNDER.m.material.emissiveMap = vaken ? TACK_V : TACK_S;
   const nyck = [SV('29d', '14') - 0.15, SV('31') - 0.1].reduce((m, a) => m + 0.035 * Math.sin(Math.PI * 2 * k01((t - a) / 0.9)) * (t > a && t < a + 0.9), 0);   // nickar (huvudet till vänster)
   const brr = bump(BRR - 0.1, BRR + 0.9, t, 0.15) * 0.02 * Math.sin(t * 42);
-  const satt = 1 - 0.06 * Math.exp(-Math.max(0, t - LAGG[1] + 0.2) * 7) * (t > LAGG[1] - 0.2);   // landar mjukt i snön
+  const dl = t - LAGG[1], satt = dl > 0 ? 1 - 0.12 * Math.exp(-dl * 7) * Math.cos(dl * 13) : 1;   // landar i snön: trycks ihop och studsar mjukt tillbaka
   const andas = 1 + 0.008 * Math.sin(t * 1.9);
   for (const [k, o] of [[LIGGER, lagd], [UNDER, under]]) {
     vik(k, FALL.e(k, t, 1)); k.m.rotation.z = nyck + brr; if (t < STANG) k.m.scale.set(1, satt * andas, 1);
@@ -190,18 +193,26 @@ function statister(t) {
 // ---- stjärnorna, månen, stjärnfallet ----
 const TANDS = [STJ_KLAR, BLINK[0], BLINK[1]];
 function himlen(t) {
-  MANEN.visible = t >= MANE_KLAR - 0.05; MANEN.scale.setScalar(1 + 0.05 * bump(MANE_KLAR - 0.05, MANE_KLAR + 0.4, t, 0.12) + 0.05 * bump(M('34') + 0.15, M('34') + 0.7, t, 0.15));
-  STJARNOR.forEach((m, i) => { const a = TANDS[i]; m.visible = t >= a - 0.02; if (!m.visible) return;
+  // månen reagerar på stjärnfallet: stora ögon och rund mun när stjärnan lossnar, sedan ett stort leende och en liten gungning (rad 18b–19)
+  const OJ = FALLA[0] + 0.3, GLAD = S('18b') + 1.0, oj = t >= OJ && t < GLAD, glad = t >= GLAD && t < slut('19');
+  MANEN.material.map = MANEN.material.emissiveMap = oj ? MANE_OJ : glad ? MANE_GLAD : MANE_N;
+  MANEN.visible = t >= MANE_KLAR - 0.05; MANEN.scale.setScalar(1 + 0.05 * bump(MANE_KLAR - 0.05, MANE_KLAR + 0.4, t, 0.12) + 0.05 * bump(M('34') + 0.15, M('34') + 0.7, t, 0.15)
+    + 0.06 * bump(OJ, OJ + 0.45, t, 0.12) + 0.05 * bump(GLAD, GLAD + 0.45, t, 0.12));
+  MANEN.rotation.y = 0.1 * bump(GLAD, GLAD + 1.6, t, 0.3) * Math.sin((t - GLAD) * 6);
+  STJARNOR.forEach((m, i) => { const a = TANDS[i]; m.visible = t >= a - 0.02 && !(i === 2 && t >= FALLA[0]); if (!m.visible) return;   // den tredje är den som faller
     const hej = bump(M('35') + 0.1 + 0.4 * i, M('35') + 0.55 + 0.4 * i, t, 0.12);
     m.scale.setScalar(Math.max(0.01, (i ? reser((t - a) / 0.3) : 1) * (1 + 0.04 * Math.sin(t * 2.1 + i * 2)) * (1 + 0.12 * hej)));
     m.rotation.y = 0.06 * Math.sin(t * 1.3 + i); });
   SMA.forEach((m, i) => { const a = FALLA[0] + 0.3 + 2.6 * i / SMA.length, u = (t - a) / 0.35; m.visible = u > 0; if (!m.visible) return;
     m.scale.setScalar(Math.max(0.01, reser(u) * (0.75 + 0.25 * Math.sin(t * m.userData.fart + m.userData.fas)))); });
-  const u = k01((t - FALLA[0]) / FALLTID), e = u * u * (3 - 2 * u) * 0.3 + u * 0.7, syns = t >= FALLA[0] && u < 1;
-  FALLSTJ.visible = SVANS.visible = syns;
-  if (syns) { const x = FX0 + FDX * e, y = FY0 + FDY * e, k = 1 - mjuk((u - 0.75) / 0.25);
-    FALLSTJ.position.set(x, -0.016, y); FALLSTJ.scale.setScalar(Math.max(0.01, k * reser(u * 5)));
-    SVANS.position.set(x - FDX / FL * SVW / 2, -0.017, y - FDY / FL * SVW / 2); SVANS.scale.set(Math.max(0.01, mjuk(u * 3)), 1, 1); SVANS.material.opacity = k; }
+  const u = k01((t - FALLA[0]) / FALLTID), e = u * u * (3 - 2 * u) * 0.3 + u * 0.7, k = 1 - mjuk((u - 0.75) / 0.25);
+  FALLSTJ.visible = t >= FALLA[0] && u < 1;
+  if (FALLSTJ.visible) { FALLSTJ.position.set(FX0 + FDX * e, -0.016, FY0 + FDY * e); FALLSTJ.scale.setScalar(Math.max(0.01, k)); FALLSTJ.rotation.y = -1.2 * e; }
+  // svansen: från stjärnan bakåt längs banan, högst SVW lång; när stjärnan är borta drar svansen ihop sig mot slutet och tonar (0,7 s)
+  const hu = e * FL, ef = mjuk((t - FALLA[1]) / 0.7), sv = Math.max(0, hu - SVW), sva = lerp(sv, hu, ef), len = hu - sva;
+  SVANS.visible = t >= FALLA[0] && len > 0.004 && ef < 1;
+  if (SVANS.visible) { const mx = FX0 + FDX / FL * (sva + len / 2), my = FY0 + FDY / FL * (sva + len / 2);
+    SVANS.position.set(mx, -0.017, my); SVANS.scale.set(len / SVW, 1, 1); SVANS.material.opacity = 0.9 * (1 - ef); }
 }
 
 // ---- månskenet och spåren ----
@@ -242,14 +253,15 @@ async function bildruta(t) {
   // stående kaninen: kortet syns från öronen (rad 07) tills den har lagt sig
   const [x, y, z] = kaninPos(t), lagd = ligg(t);
   kanin.position.set(x, FIG.y, z); vik(FIG, FALL.e(FIG, t, 1)); kanin.position.y += y - (t < S('08') + 1 ? sank(t) : 0);
-  kanin.visible = t >= ORON[0] && lagd < 0.99;
-  if (kanin.visible) { const [f, p] = kaninen(t); L.rita(G, f, p); kanin.scale.set(1, 1 - 0.12 * mjuk((t - LAGG[0]) / (LAGG[1] - LAGG[0])), 1); await FIG.textur(t); }
+  kanin.visible = t >= ORON[0] && lagd < 0.5;
+  const tipp = k01((t - LAGG[0]) / (LAGG[1] - LAGG[0]));   // tippar över mot huvudets sida (vänster) i en liten båge
+  kanin.rotation.z = 0.55 * tipp * tipp; kanin.position.y += 0.025 * Math.sin(Math.PI * tipp);
+  if (kanin.visible) { const [f, p] = kaninen(t); L.rita(G, f, p); await FIG.textur(t); }
   kanin.material.transparent = true; kanin.material.opacity = 1 - lagd;
   tacket(t);
   DOF.fokus(KAM.aktiv(t)); scen.updateMatrixWorld(true);
   let ov = KR.rita(t) + siffror(t);
   for (const [t0, p, r] of GLIMTAR) ov += glimt(t, t0, p(), r);
-  if (t >= FALLA[0] && t < FALLA[1]) for (let i = 0; i < 4; i++) ov += glimt(t, FALLA[0] + 0.3 * i, FALLSTJ.getWorldPosition(v3()), 55, 3);
   $('ov').innerHTML = ov;
   DOF.komp.render();
 }

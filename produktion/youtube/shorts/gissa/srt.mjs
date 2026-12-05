@@ -16,8 +16,10 @@ const md = await readFile(join(ROT, G, 'ljud-att-gora.md'), 'utf8');
 const ren = s => s.replace(/\[[a-z ]+\]\s*/g, '').trim();
 const SV = {}, EN = {};
 for (const m of md.matchAll(/\| `assets\/ljud\/roster\/([a-z0-9-]+)\.m4a` \| `([^`]+)` \|/g)) SV[m[1]] ??= ren(m[2]);
-for (const m of md.matchAll(/^\| ([1-5]) \| `([^`]+)` \| `([^`]+)` \| `([^`]+)` \| `([^`]+)` \|$/gm))
+for (const m of md.matchAll(/^\| ([1-5]) \| `([^`]+)`[^|]* \| `([^`]+)`[^|]* \| `([^`]+)`[^|]* \| `([^`]+)`[^|]* \|$/gm))   // [^|]*: gamla texten inom parentes
   ['intro', 'hmm', 'vad-kan-det-vara', 'hej-da'].forEach((k, i) => EN[`${k}-${m[1]}`] = ren(m[i + 2]));
+const hello = (md.split('### Hello')[1] ?? '').split('\n## ')[0];   // bara Hello-listan
+for (const m of hello.matchAll(/^([1-5])\. `([^`]+)`/gm)) EN[`hello-${m[1]}`] = ren(m[2]);
 const SAML = { sv: { 'var-ar-kon': 'Var är kon?', 'dar-ar-kon': 'Där är kon!' }, en: { 'var-ar-kon': 'Where is the cow?', 'dar-ar-kon': "There's the cow!" } };
 
 const server = createServer(async (req, res) => {

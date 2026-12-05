@@ -183,27 +183,30 @@ async function kor(g) {
   // engelska: "Hello!" (roster/en/hello-N) före introt; intro-2 och intro-5 hälsar redan, så de blir intro-1 när hello finns
   const HELLO = EN && !MIX && await langd(`${R}/hello-${nr}.m4a`, 0) ? `${R}/hello-${nr}.m4a` : null;
   if (HELLO && (nr === 2 || nr === 5)) KOMBO[0] = 'intro-1';
-  const dHello = HELLO ? await langd(HELLO, 0) + 0.4 : 0, T0 = 0.3 + dHello;   // T0: när introt börjar
+  const PE = EN ? 0.2 : 0;   // Shanny (engelska) pratar fortare än Malin: längre andning mellan replikerna, aldrig långsammare röst (2026-12-05)
+  const dHello = HELLO ? await langd(HELLO, 0) + 0.4 + PE : 0, T0 = 0.3 + dHello;   // T0: när introt börjar
   const variant = async (namn, reserv) => await langd(`${R}/${namn}.m4a`, 0) ? `${R}/${namn}.m4a` : reserv;
   // svenska frågan är alltid vad-blir-det-1 (Sanna 2026-11-08: "Vad kan det vara?" låter stelt, används aldrig); engelskan behåller sina
   if (!EN) KOMBO[2] = 'vad-blir-det-1';
+  // engelska röst 5 (2026-12-05): hmm-5 är "Hmm. Drawing, drawing.", ingen fråga, så den blir hmm och vad-kan-det-vara-5 frågan
+  if (EN && nr === 5) KOMBO[1] = 'hmm-5', KOMBO[2] = 'vad-kan-det-vara-5';
   const [INTROFIL, HMM, FRAGA, HEJDA] = await Promise.all([`${R}/gissa-teckningen.m4a`, null, `${R}/${EN ? 'vad-kan-det-vara' : 'vad-blir-det-1'}.m4a`, null]
     .map((reserv, i) => variant(KOMBO[i], reserv)));
   // replikerna följer varandra efter sina riktiga längder, med en lugn andning (0,5 s) emellan
   const [dIntro, dHmm, dFraga, dSvar, dSaga, dHejda] = await Promise.all([[INTROFIL, 1.3], [HMM, 0], [FRAGA, 1.5],
     [`${rmapp}svar.m4a`, 1.1], [`${rmapp}saga.m4a`, 1.6], [HEJDA, 0]].map(a => langd(...a)));
   const T = {}, KAL = N ? await lucka.bygg(document.querySelector('svg'), N) : null;   // julkalendern ligger överst i bilden
-  let t = KAL ? KAL.oppen + 0.2 : MIX ? MIX_RITA : Math.max(INTRO, T0 + dIntro + 0.4);   // ritandet börjar när introt är sagt (mix: direkt; kalendern: när luckan är öppen)
+  let t = KAL ? KAL.oppen + 0.2 : MIX ? MIX_RITA : Math.max(INTRO, T0 + dIntro + 0.4 + PE);   // ritandet börjar när introt är sagt (mix: direkt; kalendern: när luckan är öppen)
   // g.mjuk (frukt och grönsaker): glidningen mellan strecken tar tid efter avståndet, så att kritan aldrig rycker till nästa streck
   const andar = g.mjuk && S.map(s => { const q = document.createElementNS(NS, 'path'); q.setAttribute('d', s[1]); return [0, q.getTotalLength()].map(l => q.getPointAtLength(l)); });
   const lyft = i => !g.mjuk ? PAUS_MELLAN : i + 1 < S.length ? clamp(0.18 + Math.hypot(andar[i + 1][0].x - andar[i][1].x, andar[i + 1][0].y - andar[i][1].y) / 1500, 0.22, 0.5) : 0.2;
   for (const [i, s] of S.entries()) { T[s[0]] = [t, t + s[4] * TEMPO]; t += s[4] * TEMPO + lyft(i); }
   T.hmm = T[S[Math.floor(S.length / 3)][0]][0];   // en tredjedel in i ritandet "tänker" berättaren
-  T.fraga = Math.max(T[g.fragaFore][0] - 0.2, T.hmm + dHmm + 0.4);   // aldrig ovanpå hmm:et
+  T.fraga = Math.max(T[g.fragaFore][0] - 0.2, T.hmm + dHmm + 0.4 + PE);   // aldrig ovanpå hmm:et
   T.klar = T[sist][1];
   T.tyst = Math.max(T.klar, T.fraga + dFraga) + 0.3;   // pausen börjar när både teckningen och frågan är klara
   T.svar = T.tyst + PAUS;
-  T.saga = T.svar + Math.max(1.0, dSvar + 0.5);   // "Kon säger muu." medan saken står still, sedan det riktiga lätet (namnet sägs inte en gång till)
+  T.saga = T.svar + Math.max(1.0, dSvar + 0.5 + PE);   // "Kon säger muu." medan saken står still, sedan det riktiga lätet (namnet sägs inte en gång till)
   // bokstav: { tecken: 'A', ljud }: efter sagoraden slås bokstaven upp som klistermärke i hörnet (verktyg/klistermarke.js, kräver
   // kritan-ritar.js) och säger sin bokstav med ABC:s bokstavsröst; sedan lätet. Text i bild: medvetet undantag (format/shorts.md)
   const dBok = g.bokstav ? await langd(g.bokstav.ljud, 0.7) : 0, efterSaga = (g.saga ? T.saga + dSaga : T.saga) + 0.5;

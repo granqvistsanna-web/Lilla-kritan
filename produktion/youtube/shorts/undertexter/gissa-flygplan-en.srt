@@ -1,23 +1,27 @@
 1
-00:00:00,300 --> 00:00:02,441
-Hello, hello! Guess the drawing!
+00:00:00,300 --> 00:00:01,471
+Hi, friends!
 
 2
-00:00:06,651 --> 00:00:07,469
-Oh! Look…
+00:00:01,871 --> 00:00:03,231
+Guess the drawing!
 
 3
-00:00:07,869 --> 00:00:10,144
-Hmm, what is the crayon drawing now?
+00:00:07,441 --> 00:00:10,028
+Hmm. Drawing, drawing.
 
 4
-00:00:15,856 --> 00:00:17,006
-An airplane!
+00:00:10,428 --> 00:00:12,091
+What did the crayon draw?
 
 5
-00:00:17,506 --> 00:00:18,871
-The airplane flies.
+00:00:16,646 --> 00:00:17,959
+An airplane!
 
 6
-00:00:22,671 --> 00:00:24,534
-Thank you for guessing! Bye-bye!
+00:00:18,459 --> 00:00:20,894
+The airplane flies up high.
+
+7
+00:00:24,694 --> 00:00:27,414
+Thanks for guessing! Bye-bye!

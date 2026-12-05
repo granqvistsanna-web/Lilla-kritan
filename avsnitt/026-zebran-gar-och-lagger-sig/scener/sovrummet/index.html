@@ -353,7 +353,7 @@ async function ljud() {
   ut.push({ t: 0, fil: E + 'skogsljud/skogsljud-1.m4a', vol: 0.8, langd: Rd['1'].s + 1.2, fadeIn: 1.0, fade: 1.5 });              // mjukt skogsljud under ritintrot
   const b0 = Rd['1'].s, b1 = Rd['21'].s + Rd['21'].d, n0 = Rd['12'].s;
   // platsmattan (klockan som tickar): mycket lägre, och den tystnar när lampan släcks (Sanna 2026-11-13 "turn down tick tack")
-  ut.push({ t: b0, fil: E + 'hemmaljud/hemmaljud-1.m4a', vol: 0.18, langd: n0 + 6 - b0, loop: true, fade: 2.5, fadeIn: 1.0 });
+  ut.push({ t: b0, fil: E + 'hemmaljud/hemmaljud-1.m4a', vol: 0.08, langd: n0 + 6 - b0, loop: true, fade: 2.5, fadeIn: 1.0 });   // tickandet lägre (Sanna 2026-12-05: "too loud ticking noise")
   // vaggvisan när zebran somnar (Sanna 2026-11-13 "maybe play lullaby to make zebra fall asleep"): den befintliga instrumentala
   // vaggvisan (godnatt-vaggvisa, 20 s, ingen ny musik) från vinkningen till kritirisen, lågt under Malin
   ut.push({ t: Rd['19'].s + 0.4, fil: 'assets/ljud/musik/godnatt-vaggvisa/Instrumental Lullaby For Toddlers At Bedtime, 60 Bpm, 3_4 Waltz Feel But No D... (1).m4a', vol: 0.55, langd: b1 + 0.6 - Rd['19'].s - 0.4, fadeIn: 2.0, fade: 2.0 });

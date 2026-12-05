@@ -1,23 +1,27 @@
 1
-00:00:00,300 --> 00:00:02,441
-Hello, hello! Guess the drawing!
+00:00:00,300 --> 00:00:01,471
+Hi, friends!
 
 2
-00:00:06,501 --> 00:00:07,319
-Oh! Look…
+00:00:01,871 --> 00:00:03,231
+Guess the drawing!
 
 3
-00:00:07,719 --> 00:00:09,994
-Hmm, what is the crayon drawing now?
+00:00:07,291 --> 00:00:09,878
+Hmm. Drawing, drawing.
 
 4
-00:00:14,294 --> 00:00:15,120
-A shovel!
+00:00:10,278 --> 00:00:11,941
+What did the crayon draw?
 
 5
-00:00:15,620 --> 00:00:16,782
-The shovel digs.
+00:00:16,241 --> 00:00:17,304
+A shovel!
 
 6
-00:00:19,982 --> 00:00:21,846
-Thank you for guessing! Bye-bye!
+00:00:17,804 --> 00:00:20,116
+Dig, dig, dig with the shovel!
+
+7
+00:00:23,316 --> 00:00:26,036
+Thanks for guessing! Bye-bye!

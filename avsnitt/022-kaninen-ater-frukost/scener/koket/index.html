@@ -579,7 +579,7 @@ function ljud() {
   rit(R['8a'].s, R['8a'].d - 0.2, 4);                                // glaset
   ut.push({ t: R['01a'].s, fil: E + 'skogsljud/skogsljud-1.m4a', vol: 0.8, langd: R['1'].s - R['01a'].s + 1.2, fadeIn: 1.0, fade: 1.5 });   // ritintro: mjukt skogsljud under
   const b0 = R['1'].s, b1 = R['24'].s + R['24'].d;
-  ut.push({ t: b0, fil: E + 'hemmaljud/hemmaljud-1.m4a', vol: 0.6, langd: b1 - b0, loop: true, fadeIn: 1.0, fade: 1.5 });   // köket: klockan tickar lugnt
+  ut.push({ t: b0, fil: E + 'hemmaljud/hemmaljud-1.m4a', vol: 0.15, langd: b1 - b0, loop: true, fadeIn: 1.0, fade: 1.5 });   // köket: klockan tickar lugnt   // tickandet lägre (Sanna 2026-12-05: "too loud ticking noise")
   return ut.filter(c => c.t < DURATION);
 }
 

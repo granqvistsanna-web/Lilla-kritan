@@ -918,10 +918,10 @@ async function seek(t) {
 const RB = 'assets/ljud/roster/';
 // ?prov: ljud på kontakterna (tiderna mätta ur riggen, i sekunder från delens start), bara ljud som redan finns i effekter/, lågt.
 // Steg: smyg (valptassar på trägolv), hopp: hopp-mjuk upp och landa-mjuk ner, sätta sig: lagga-sig, resa sig: prassel-tyg,
-// dans: tass, klapp: klapp på riggens klapp, och rummets klocka (hemmaljud) lågt under allt (Tick lågt: högst 0,3).
+// dans: tass, klapp: klapp på riggens klapp, och rummets klocka (hemmaljud) lågt under allt (Tick lågt: högst 0,15, Sanna 2026-12-05).
 const E = 'assets/ljud/effekter/', DT = i => DELAR[i].t0;
 const PROV_LJUD = () => [   // effekterna × 2,5 (första mixen låg 13–20 dB under ?ricks, för tyst i en telefon)
-  { t: 0, fil: E + 'hemmaljud/hemmaljud-1.m4a', vol: 0.3 },
+  { t: 0, fil: E + 'hemmaljud/hemmaljud-1.m4a', vol: 0.12 },
   { t: LANDAR - 0.02, fil: E + 'duns/duns-1.m4a', vol: 1.25 }, { t: LANDAR + 0.4, fil: E + 'duns/duns-1.m4a', vol: 0.55 },   // bollen i lådan och studsen
   ...[2, 6].flatMap(i => [1.17, 1.8, 2.47, 3.2].map((k, j) => ({ t: DT(i) + k, fil: E + `smyg/smyg-${6 + j % 2}.m4a`, vol: 1.25 }))),
   ...[0.33, 2.77].map((k, j) => ({ t: DT(4) + k - 0.05, fil: E + `hopp-mjuk/hopp-mjuk-${1 + j}.m4a`, vol: 0.875 })),

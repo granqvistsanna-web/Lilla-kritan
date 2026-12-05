@@ -44,7 +44,7 @@
   // avsnitten: hjälten ur thumbnail/hjalte-klipp.png, hojd i px (fötterna vid botten 665), x = hjältens mitt, y = egen botten.
   // Flera avsnitt per årstid skiljs åt av hjälten, posen och avsnittets sak (sak: bild, h höjd, x mitt, y nederkant, vrid, fram = framför hjälten) bredvid hjälten.
   const BOK = [
-    { id: '062', arstid: 'sommar', ut: 'avsnitt/062-sommaren-i-boken/thumbnail', hojd: 560, x: 970,
+    { id: '062', arstid: 'sommar', ut: 'avsnitt/062-sommaren-i-boken/thumbnail', hojd: 560, x: 970, en: {},   // engelska 5/12
       sak: { bild: '/assets/rekvisita/glass-rosa/cut/glass-rosa.png', h: 210, x: 775, y: 500, vrid: -12, fram: 1 } },
     { id: '063', arstid: 'host',   ut: 'avsnitt/063-hosten-i-boken/thumbnail',   hojd: 620, x: 985, y: 700, en: {},   // lövhögen och ekollonet ur avsnittet (Sanna 2/12)
       sak: [{ bild: '/assets/rekvisita/lov/cut/lov-rott.png', h: 96, x: 700, y: 700, vrid: 30, fram: 1 }, { bild: '/assets/rekvisita/lov/cut/lov-gult.png', h: 88, x: 790, y: 708, vrid: -20, fram: 1 }, { bild: '/assets/rekvisita/ekollon/cut/ekollon.png', h: 104, x: 615, y: 706, vrid: -8, fram: 1 }] },
@@ -57,6 +57,11 @@
     { id: '066', arstid: 'vinter', ut: 'avsnitt/066-kaninen-och-vanten-i-boken/thumbnail', hojd: 620, x: 955, y: 700,
       lar: 'Lär dig om vintern', ord: 'Vanten', marke: '/assets/rekvisita/tumvantar-rosa/cut/tumvante-rosa-1.png', vrid: 14,
       en: { lar: 'Learn About Winter', ord: 'Mitten' } },   // engelska 5/12
+    // 068: samma mus och årstid som 065, så titeln och märket är moroten (som 066) och musen står bredvid den stora moroten (engelska 5/12).
+    { id: '068', arstid: 'var', ut: 'avsnitt/068-musen-och-moroten-i-boken/thumbnail', hjalte: '/avsnitt/065-varen-i-boken/thumbnail/hjalte-klipp.png', hojd: 610, x: 1010, y: 692,
+      lar: 'Lär dig om våren', ord: 'Moroten', marke: '/assets/rekvisita/morot/cut/morot.png', vrid: -20,
+      sak: { bild: '/assets/rekvisita/morot/cut/morot-staende-1.png', h: 360, x: 720, y: 705, vrid: -6, fram: 1 },
+      en: { lar: 'Learn About Spring', ord: 'Carrot' } },
   ];
   // ?exempel: påhittade sommaravsnitt bredvid 062, bara för att visa hur serien ser ut (renderas inte)
   const SKISS = '/avsnitt/062-sommaren-i-boken/thumbnail/skiss/exempel';

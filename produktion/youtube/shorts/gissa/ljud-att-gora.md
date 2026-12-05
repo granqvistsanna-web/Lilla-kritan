@@ -166,11 +166,11 @@ Samma inställningar och ljudtaggar som de svenska raderna, men en varm engelsk 
 
 | # | intro | hmm | vad-kan-det-vara (frågan) | hej-da |
 |---|---|---|---|---|
-| 1 | `[happy] Guess the drawing!` | `[curious] Hmm…` | `[curious] What do you think it is?` (What can it be?) | `[warm] Bye-bye!` |
-| 2 | `[happy] Hi! Let's guess the drawing!` | `[curious] Hmm… what's it going to be?` | `[curious] Hmm… what is it?` (Hmm… what can it be?) | `[warm] Bye-bye! See you soon!` |
-| 3 | `[happy] Let's guess what the crayon draws!` (Guess the drawing! The crayon is drawing.) | `[surprised] Ooh! Look…` | `[curious] Can you guess?` (What do you think it is?) | `[warm] Thanks for guessing! Bye-bye!` |
-| 4 | `[curious] Look! The crayon's drawing something. Can you guess what?` | `[curious] Mmm… I wonder…` | `[curious] Do you know what it is?` | `[warm] Bye-bye! Next time, the crayon will draw something new!` |
-| 5 | `[happy] Hi there! Let's play Guess the Drawing!` (Hello, hello! Guess the drawing!) | `[curious] Hmm… what's the crayon drawing now?` | `[curious] What did the crayon draw?` (What could the crayon have drawn?) | `[warm] Bye-bye! Let's draw again soon!` |
+| 1 | `[happy] Guess the drawing!` | `[curious] Hmm.` (Hmm…) | `[curious] What do you think it is?` (What can it be?) | `[warm] Bye-bye!` |
+| 2 | `[happy] Hi! Let's guess the drawing!` | `[curious] Hmm… what's it going to be?` | `[curious] What do you think?` (Hmm… what can it be?) | `[warm] Bye-bye! See you soon!` |
+| 3 | `[happy] Let's guess what the crayon is drawing!` (Guess the drawing! The crayon is drawing.) | `[surprised] Ooh! Look!` (Ooh! Look…) | `[curious] Can you guess?` (What do you think it is?) | `[warm] Thanks for guessing! Bye-bye!` |
+| 4 | `[curious] Look! The crayon's drawing something. Can you guess what?` | `[curious] Mmm. I wonder.` (Mmm… I wonder…) | `[curious] Do you know what it is?` | `[warm] Bye-bye! Next time, the crayon will draw something new!` |
+| 5 | `[happy] Hi there! Let's play Guess the Drawing!` (Hello, hello! Guess the drawing!) | `[curious] Hmm. Drawing, drawing.` (Hmm… what's the crayon drawing now?) | `[curious] What did the crayon draw?` (What could the crayon have drawn?) | `[warm] Bye-bye! Let's draw again soon!` |
 
 | Mapp | svar | namn | saga |
 |---|---|---|---|
@@ -189,7 +189,7 @@ Samma inställningar och ljudtaggar som de svenska raderna, men en varm engelsk 
 | `fordon/tag/` | `A train!` | `It's a train!` | `The train goes choo-choo.` |
 | `fordon/bat/` | `A boat!` | `It's a boat!` | `The boat bobs on the water.` (The boat bobs.) |
 | `fordon/flygplan/` | `An airplane!` | `It's an airplane!` | `The airplane flies up high.` (The airplane flies.) |
-| `fordon/cykel/` | `A bike!` | `It's a bike!` | `The bike goes ring, ring.` |
+| `fordon/cykel/` | `A bike!` | `It's a bike!` | `Ding, ding goes the bike bell!` (The bike goes ring, ring.) |
 | `lekplatsen/boll/` | `A ball!` | `It's a ball!` | `Bounce, bounce goes the ball!` (The ball bounces.) |
 | `lekplatsen/gunga/` | `A swing!` | `It's a swing!` | `Wheee! Back and forth on the swing!` (The swing swings.) |
 | `lekplatsen/gungbrada/` | `A seesaw!` | `It's a seesaw!` | `The seesaw goes up and down.` |

@@ -15,7 +15,7 @@ export const BOK = 1.3;
 export const MANE = RQ + 'manen/cut/manen-ansikte', STJARNA = RQ + 'stjarna-gul/cut/stjarna-gul', TACKE = RQ + 'tacket/cut/tacket';
 export const MAN = { x: -0.46, upp: 0.96, h: 0.34 };                                   // månen på himlen, högt upp till vänster
 export const STJ = [[-0.04, 1.1], [0.26, 0.97], [0.52, 1.12]], STJH = 0.13;             // stjärnorna (den första ritar kritan)
-export const FALLBANA = [[0.74, 1.16], [1.08, 0.7]];                                    // stjärnfallet: snett ner till höger, bakom kullen
+export const FALLBANA = [[0.52, 1.12], [1.0, 0.68]];                                     // stjärnfallet: den tredje stjärnan lossnar och faller snett ner till höger, bakom kullen (Sanna 2026-12-05 "make it one of the three")
 export const STUBBE = [0.0, 0.0, 0.15], STEN = [-0.56, -0.02, 0.11], TRAD = [0.62, -0.2, 0.74];   // [x, z, höjd]
 export const TACKPOS = [-0.1, 0.34], TACKH = 0.1;   // grind 6: mindre, fri från fågeln (förut 0,13 bred som fågelns plats)                                     // täcket: ritas stående bredvid kaninen, glider sedan över den
 export const KANTACKE = '/assets/karaktarer/kaninen-kanel/tacke/kanin-tacke.png', KANLIGG = '/assets/karaktarer/kaninen-kanel/tacke/kanin-ligger.png', TACKEH = 0.2;
@@ -85,7 +85,7 @@ export async function byggUppslaget(scen) {
   pa(tex(bredareC(kvallHimmel(HIMMEL_I), 1.5)), 2.03, 0, 0.07 + 2.03 / 2, 0.004, 2.3 * BOK);
   const MANEN = pa(tex(trim(MANE_I)), MAN.h, MAN.x, MAN.upp, 0.012), MANE_R = ruta(MANE_I);
   const STJT = tex(trim(STJ_I)), STJARNOR = STJ.map(([x, y], i) => pa(STJT, STJH, x, y, 0.014 + 0.002 * i)), STJ_R = ruta(STJ_I);
-  const FALLSTJ = pa(STJT, STJH * 0.8, ...FALLBANA[0], 0.016);   // stjärnan som faller (scenen flyttar den)
+  const FALLSTJ = pa(STJT, STJH, ...FALLBANA[0], 0.016);   // stjärnan som faller (scenen flyttar den)
   // marken: snö i månljus (ljus 0: blå kväll, 1: månsken). Scenen tonar mellan dem
   const MARK = [mark('#9FB2D4', '#B4C4E0', '#8799C0'), mark('#E4ECF8', '#F7FAFF', '#C6D4EC')].map(tex);
   const MARKEN = platt(MARK[0], MW, 0, 0.0, MD, SIDA + 0.0004);

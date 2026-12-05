@@ -185,11 +185,11 @@ export async function figurKort(scen, cam, L, G, { fot, topp, hojd, blink = 62, 
       kortCtx.clearRect(0, 0, VB.w, VB.h); kortCtx.drawImage(stillBild, 0, 0, VB.w, VB.h); kortTex.needsUpdate = true;
     } };
 }
-// vinkar: armen bakom kroppen, snett upp och ut förbi kanten; stor = hej då, högre och tydligare (063, 064)
+// vinkar: armen framför kroppen (Sanna 2026-12-05, 063 en: "arm goes behind body"), snett upp och ut förbi kanten; stor = hej då, högre och tydligare (063, 064)
 export function vink(f, p, tl, d, stor = false) {
   if (tl < 0 || tl > d) return [f, p];
   const upp = mjuk(Math.min(tl / 0.4, (d - tl) / 0.4)), s = Math.sin(2 * Math.PI * (stor ? 1.5 : 1.3) * tl), [a, b] = stor ? [80, 24] : [55, 14];
-  return [f, { ...p, armar: [p.armar[0] + upp * (a + b * s), p.armar[1]], fram: [0, p.fram?.[1] || 0], luta: (p.luta || 0) + upp * (1.5 + 1.2 * s) }];
+  return [f, { ...p, armar: [p.armar[0] + upp * (a + b * s), p.armar[1]], fram: [1, p.fram?.[1] || 0], luta: (p.luta || 0) + upp * (1.5 + 1.2 * s) }];
 }
 // går i riktningsposen (speglas aldrig): GA = [[start, slut, från [x, z], till [x, z]], …] → rikt −1…1, 0 när figuren står
 export const gaRikt = (GA, t, styrka = 1) => { for (const [a, b, f, g] of GA) if (Math.abs(g[0] - f[0]) > 0.1 && t > a - 0.3 && t < b + 0.3) return Math.sign(g[0] - f[0]) * styrka * bump(a - 0.3, b + 0.3, t, 0.3); return 0; };

@@ -569,7 +569,7 @@ function ljud() {
   ut.push({ t: TID.s13 + 0.8, fil: E + 'krita-ritar/krita-ritar-1.m4a', vol: 1.0, langd: 1.7, loop: true, fade: 0.4 });   // suddet
   ut.push({ t: 0.2, fil: E + 'skogsljud/skogsljud-1.m4a', vol: 0.4, langd: RR['1'].s + 1.2, loop: true, fadeIn: 1.0, fade: 1.2 });
   const b0 = RR['1'].s, n0 = TID.klick6;
-  ut.push({ t: b0, fil: E + 'hemmaljud/hemmaljud-1.m4a', vol: 0.18, langd: n0 + 3 - b0, loop: true, fadeIn: 1.0, fade: 2.5 });
+  ut.push({ t: b0, fil: E + 'hemmaljud/hemmaljud-1.m4a', vol: 0.08, langd: n0 + 3 - b0, loop: true, fadeIn: 1.0, fade: 2.5 });   // tickandet lägre (Sanna 2026-12-05: "too loud ticking noise")
   ut.push({ t: b0, fil: E + 'regn/regn-1.m4a', vol: 0.9, langd: DURATION - SVART - b0, loop: true, fadeIn: 2.0, fade: 2.0 });   // lugnt regn utanför fönstret, lågt (regn-1 är svagt, ca −47 dB)
   return ut.filter(c => c.t < DURATION);
 }
