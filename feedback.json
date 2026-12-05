@@ -17278,9 +17278,10 @@
   "sec": 110,
   "tags": [],
   "note": "update vo till \"den blå strumpan\" needs new vo",
-  "fixed": false,
+  "fixed": true,
   "at": 1796214052709,
-  "render": "2026-12-02 09:42"
+  "render": "2026-12-02 09:42",
+  "fixedAt": 1796479880488
  },
  "4hc647n2mtmx63h94j": {
   "ep": "mix-6",
@@ -17288,9 +17289,10 @@
   "sec": 18,
   "tags": [],
   "note": "improve drawing please",
-  "fixed": false,
+  "fixed": true,
   "at": 1796214068083,
-  "render": "2026-12-02 09:42"
+  "render": "2026-12-02 09:42",
+  "fixedAt": 1796479880488
  },
  "f8qwhmflfsmx63jbvx": {
   "ep": "mix-7",
@@ -17298,9 +17300,10 @@
   "sec": 215,
   "tags": [],
   "note": "remove blomman dansar i vinden and comment on color instead",
-  "fixed": false,
+  "fixed": true,
   "at": 1796214164973,
-  "render": "2026-12-02 09:58"
+  "render": "2026-12-02 09:58",
+  "fixedAt": 1796479880488
  },
  "wt4afcx992mx63kevt": {
   "ep": "mix-7",
@@ -17308,9 +17311,10 @@
   "sec": 1231,
   "tags": [],
   "note": "tails snapps out of frame",
-  "fixed": false,
+  "fixed": true,
   "at": 1796214215513,
-  "render": "2026-12-02 09:58"
+  "render": "2026-12-02 09:58",
+  "fixedAt": 1796479880488
  },
  "afxdcj2dsmmx6j6hbi": {
   "ep": "gissa-kanelbulle",
