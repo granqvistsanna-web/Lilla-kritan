@@ -9690,5 +9690,292 @@
    ]
   ],
   "manusAt": "2026-12-05 15:01"
+ },
+ "ABC-a3-en": {
+  "name": "Kritans ABC: A (apan är hungrig) (engelska)",
+  "status": "plan",
+  "manus": [
+   [
+    "p-hej-hej",
+    "Hej hej!",
+    "[warm] Hi there!"
+   ],
+   [
+    "p-kritan-ritar",
+    "Titta, kritan ritar en bokstav.",
+    "[warm] Look! The crayon is drawing a letter."
+   ],
+   [
+    "p-bokstaven-a",
+    "Bokstaven A.",
+    "[warm] The letter A."
+   ],
+   [
+    "p-hmm",
+    "Hmm …",
+    "[curious] Hmm."
+   ],
+   [
+    "p-vem",
+    "Vem är det?",
+    "[curious] Who is it?"
+   ],
+   [
+    "p-apa",
+    "Apa!",
+    "[happy] An alligator!"
+   ],
+   [
+    "p-a-a-apa",
+    "A, a, apa!",
+    "[playful] A, a, alligator!"
+   ],
+   [
+    "p-apa-a",
+    "Ja! Apa börjar på bokstaven A.",
+    "[happy] Yes! Alligator starts with A!"
+   ],
+   [
+    "n-hej-apan",
+    "Hej, apan!",
+    "[happy] Hello, little alligator!"
+   ],
+   [
+    "n-vad-later",
+    "Oj. Vad var det som lät?",
+    "[surprised] Oh! What was that sound?"
+   ],
+   [
+    "n-hungrig",
+    "Apan är hungrig.",
+    "[warm] Aww. Somebody's hungry!"
+   ],
+   [
+    "n-rita-gott",
+    "Kritan! Kan du rita något gott?",
+    "[cheerful] Crayon! Can you draw something yummy?"
+   ],
+   [
+    "n-vad-sa-du",
+    "Vad sa du, apan?",
+    "[curious] What's that, little alligator?"
+   ],
+   [
+    "n-maste-a",
+    "Måste det börja på bokstaven A?",
+    "[curious] Oh! It has to start with A?"
+   ],
+   [
+    "n-kan-du-kritan",
+    "Kan du det, kritan?",
+    "[curious] Can you do it, crayon?"
+   ],
+   [
+    "n-nu-ritar",
+    "Titta, nu ritar kritan.",
+    "[warm] Here comes the crayon."
+   ],
+   [
+    "p-vad-blir",
+    "Vad blir det?",
+    "[curious] What is it?"
+   ],
+   [
+    "p-bil",
+    "Bil?",
+    "[curious] A car?"
+   ],
+   [
+    "p-en-bil",
+    "En bil!",
+    "[surprised] It's a car!"
+   ],
+   [
+    "n-busiga",
+    "Ha ha! Busiga kritan!",
+    "[laughs] Ha-ha! Silly crayon!"
+   ],
+   [
+    "n-inte-ata-bil",
+    "En bil kan man inte äta!",
+    "[playful] You can't eat a car!"
+   ],
+   [
+    "p-bil-inte",
+    "Bil börjar inte på A.",
+    "[playful] Car doesn't start with A."
+   ],
+   [
+    "p-hej-da-bilen",
+    "Hej då, bilen!",
+    "[warm] Bye, car!"
+   ],
+   [
+    "p-engang",
+    "Vi provar en gång till!",
+    "[cheerful] Let's try again!"
+   ],
+   [
+    "n-gott-pa-a",
+    "Något gott på bokstaven A, tack!",
+    "[playful] Something yummy that starts with A, please!"
+   ],
+   [
+    "p-apelsin",
+    "Apelsin!",
+    "[happy] An apple!"
+   ],
+   [
+    "p-a-a-apelsin",
+    "A, a, apelsin!",
+    "[playful] A, a, apple!"
+   ],
+   [
+    "p-ocksa-apelsin",
+    "Apelsin börjar också på A!",
+    "[happy] Apple starts with A, too!"
+   ],
+   [
+    "n-apelsinen-rullar",
+    "Apelsinen rullar!",
+    "[playful] Here it comes. Roll, roll, roll!"
+   ],
+   [
+    "n-varsagod",
+    "Varsågod, apan!",
+    "[warm] Here you go, little alligator!"
+   ],
+   [
+    "n-mums",
+    "Mums!",
+    "[happy] Chomp! Yum!"
+   ],
+   [
+    "n-mer",
+    "Oj. Apan vill ha mer.",
+    "[curious] Oh! Still hungry?"
+   ],
+   [
+    "n-rita-mer",
+    "Kritan, rita något mer!",
+    "[playful] Crayon, can you draw one more?"
+   ],
+   [
+    "p-ananas",
+    "Ananas!",
+    "[happy] An avocado!"
+   ],
+   [
+    "p-en-ananas",
+    "En ananas!",
+    "[happy] A big green avocado!"
+   ],
+   [
+    "p-ocksa-ananas",
+    "Ananas börjar också på A!",
+    "[happy] Avocado starts with A, too!"
+   ],
+   [
+    "n-matt",
+    "Nu är apan mätt och glad.",
+    "[warm] All full! What a happy alligator!"
+   ],
+   [
+    "p-nuleker",
+    "Nu leker vi!",
+    "[cheerful] Come on, let's play a game!"
+   ],
+   [
+    "n-titta-noga-1",
+    "Titta noga.",
+    "[curious] Watch carefully."
+   ],
+   [
+    "n-var-ar-apan",
+    "Var är apan?",
+    "[curious] Where's the alligator?"
+   ],
+   [
+    "n-dar-ar-den",
+    "Där är den!",
+    "[happy] Found you!"
+   ],
+   [
+    "p-entill",
+    "Oj! Där kom en till.",
+    "[surprised] Oh! Another one!"
+   ],
+   [
+    "p-vilken",
+    "Vilken ska bort?",
+    "[curious] Which one doesn't belong?"
+   ],
+   [
+    "p-inte-a",
+    "Vilken börjar inte på A?",
+    "[curious] Which one doesn't start with A?"
+   ],
+   [
+    "n-tre-pa-a",
+    "Apa, apelsin, ananas.",
+    "[warm] Alligator, apple, avocado."
+   ],
+   [
+    "p-alla-a",
+    "Alla börjar på bokstaven A.",
+    "[warm] They all start with A!"
+   ],
+   [
+    "p-nu-dansar",
+    "Och nu dansar vi!",
+    "[cheerful] Let's dance!"
+   ],
+   [
+    "n-apan-dansar",
+    "Apan dansar!",
+    "[cheerful] Dance, alligator, dance!"
+   ],
+   [
+    "p-hej-da-slut",
+    "Hej då! Vi ses snart!",
+    "[warm] Bye-bye! See you soon!"
+   ],
+   [
+    "n-hej-a",
+    "Hej, A!",
+    "[happy] Hi, A!"
+   ],
+   [
+    "n-ska-vi-leka",
+    "Ska vi leka, A?",
+    "[curious] Do you want to play, A?"
+   ],
+   [
+    "n-ja-vad-kul",
+    "Ja! Vad kul!",
+    "[happy] Yay! This will be fun!"
+   ],
+   [
+    "n-vad-ritar-nu",
+    "Vad ritar kritan nu?",
+    "[curious] What's the crayon drawing now?"
+   ],
+   [
+    "n-avokado-glider",
+    "",
+    "[playful] Here comes the avocado!"
+   ],
+   [
+    "n-chomp",
+    "",
+    "[playful] Chomp, chomp, chomp!"
+   ],
+   [
+    "n-mmm",
+    "",
+    "[happy] Mmm, yummy!"
+   ]
+  ],
+  "manusAt": "2026-12-05 15:07"
  }
 }
