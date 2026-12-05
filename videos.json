@@ -7818,5 +7818,13 @@
   "file": "produktion/youtube/shorts/gissa/export/gissa-brandbil-en.mp4",
   "status": "granska",
   "name": "Guess the Drawing: fire truck (engelska)"
+ },
+ "gissa-bat-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-bat-en-1205-1250.mp4",
+  "duration": 28.6,
+  "rendered": "2026-12-05 12:50 (Shanny, nya texter 4/12)",
+  "file": "produktion/youtube/shorts/gissa/export/gissa-bat-en.mp4",
+  "status": "granska",
+  "name": "Guess the Drawing: boat (engelska)"
  }
 }
