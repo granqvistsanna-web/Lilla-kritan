@@ -17414,9 +17414,10 @@
   "sec": 62,
   "tags": [],
   "note": "remove music",
-  "fixed": false,
+  "fixed": true,
   "at": 1796412619664,
-  "render": "2026-12-04 19:55 (nytt Little Animal Stories!-intro)"
+  "render": "2026-12-04 19:55 (nytt Little Animal Stories!-intro)",
+  "fixedAt": 1796476539465
  },
  "z509v15r24mxa9t22r": {
   "ep": "027-en",
