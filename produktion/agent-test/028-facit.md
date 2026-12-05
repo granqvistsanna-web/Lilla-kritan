@@ -1,3 +1,5 @@
+> Flyttad 2026-12-05 från `avsnitt/028-leoparden-bygger-i-sanden/scener/stranden-test/` till `produktion/agent-test/028-stranden-test/` (qa-scen.py läste testkopian som en scen i 028). För att köra om testet: kopiera tillbaka mappen.
+
 # Facit: 028 fixrundan (läs inte förrän Kimi är klar)
 
 Claude gjorde samma fyra punkter 2026-11-13 i commit `7e43b33f` (filen `avsnitt/028-leoparden-bygger-i-sanden/scener/stranden/index.html`). Sanna godkände resultatet och filmen är publicerad.
@@ -5,13 +7,13 @@ Claude gjorde samma fyra punkter 2026-11-13 i commit `7e43b33f` (filen `avsnitt/
 Jämför Kimis version med:
 
 ```bash
-git diff --no-index avsnitt/028-leoparden-bygger-i-sanden/scener/stranden/index.html avsnitt/028-leoparden-bygger-i-sanden/scener/stranden-test/index.html
+git diff --no-index avsnitt/028-leoparden-bygger-i-sanden/scener/stranden/index.html produktion/agent-test/028-stranden-test/index.html
 ```
 
 Tomt betyder att Kimi gjorde exakt samma sak. Bara Kimis egna ändringar:
 
 ```bash
-git show 7e43b33f^:avsnitt/028-leoparden-bygger-i-sanden/scener/stranden/index.html | diff - avsnitt/028-leoparden-bygger-i-sanden/scener/stranden-test/index.html
+git show 7e43b33f^:avsnitt/028-leoparden-bygger-i-sanden/scener/stranden/index.html | diff - produktion/agent-test/028-stranden-test/index.html
 ```
 
 ## Vad Claude ändrade

@@ -230,7 +230,10 @@ for (const r of RADER) if (r.ljud && !FNISS_RADER.includes(r.id)) r.ljud = r.lju
 // NARBILD[id] = [replikens nr, ordet, h]; NAR(id) = [start, slut] i raden. Kameran står i scenen (NARKAM).
 export const NARBILD = { '5b': [10, 'hink', 1.8], '16': [22, 'sandkakor', 2.0], '18e': [32, 'badring', 2.0], '19': [26, 'hinken', 1.6] };
 for (const r of RADER) if (NARBILD[r.id]) r.d += NARBILD[r.id][2] - 0.3 + (['5b', '9d', '18e'].includes(r.id) ? 0.5 : 0);   // + långsammare ifyllning
-export const NAR = id => { const r = RADER.find(x => x.id === id), [n, ord, h] = NARBILD[id], m = r.malin.find(x => x[0] === n)[1], a = m + ORD(n, ord) - 0.15; return [a, a + h]; };
+// EN: närbilden på badringen (18e) står kvar 1,1 s längre, så att klippet tillbaka hamnar efter "Here you go, little leopard" och inte
+// i pausen mitt i repliken (qa-scen.py: röst tvärt vid klipp 3:33, 2026-12-05). Bara klippet, raden blir inte längre.
+const NAR_EN = { '18e': 1.1 };
+export const NAR = id => { const r = RADER.find(x => x.id === id), [n, ord, h] = NARBILD[id], m = r.malin.find(x => x[0] === n)[1], a = m + ORD(n, ord) - 0.15; return [a, a + h + (EN ? NAR_EN[id] ?? 0 : 0)]; };
 // rad 16: jubelhoppet (och dess spinn) kommer efter närbilden på korgen/sandkakorna
 export const J16 = Math.max(1.0 + L(22), NAR('16')[1] + 0.2);
 { const r = RADER.find(x => x.id === '16'); r.ljud = r.ljud.map(l => l[0] === 'spinn förtjust' ? [l[0], J16 - 0.1] : l); }

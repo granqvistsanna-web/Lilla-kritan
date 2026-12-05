@@ -12,7 +12,7 @@
 //                                 i strecket i:s slut (vikt som i vikt), t.ex. mellan konturen och detaljerna.
 //                                 Ger { html, spets, start, slut }. Ett drag (en kontur) = ett streck. Lägg kontur + detaljer i SAMMA anrop.
 //                                 rund: mindre hörnradie (t.ex. 0.012) när en stor kontur har små delar som annars rundas bort (012: skorstenen, hjulen).
-//   kritaFas(t, T, spets, slut)   var kritan är under hela förloppet: in, ritar, glider till väntplatsen, svajar, flyger ut.
+//   kritaFas(t, T, {…, fran})     var kritan är under hela förloppet: in, ritar, glider till väntplatsen, svajar, flyger ut.
 //                                 Ger { x, y, v } eller null (kritan är borta).
 //   ritfart(k)                    jämn fart med mjuk start (0,6 linjär + 0,4 mjuk)
 //   fyllMask(id, cx, cy, R, f)    cirkeln som fyller den riktiga bilden inifrån (f 0–1)
@@ -116,11 +116,11 @@ function ritBana(drag, k, { vikt = null, vila = null, attr = '', farg = null, t 
 // Kritans hela förlopp. T = { in: [t0, t1], rit: [t0, t1], vanta: [t0, t1], ut: [t0, t1] } i sekunder (ut kan vara samma tid som svaret).
 // start: där första strecket börjar. spets: ritBana(...).spets just nu. slut: ritBana(...).slut. vanta: väntplatsen [x, y].
 // in: kritan kommer uppifrån höger. Den går aldrig över ett ansikte – lägg väntplatsen och ut-banan på fri yta.
-function kritaFas(t, T, { start, spets, slut, vanta, s = KRITAN.SKALA_PAPPER }) {
+function kritaFas(t, T, { start, spets, slut, vanta, s = KRITAN.SKALA_PAPPER, fran = [2100, 60] }) {   // fran: var kritan kommer in (standard uppe till höger); ett annat hörn när en figur står i vägen, så att kritan aldrig går över den (028, 2026-12-05)
   const SV = KRITAN.SVAJ, sv = [vanta[0] + SV.ax * Math.sin(t * SV.fx), vanta[1] + SV.ay * Math.sin(t * SV.fy)], vs = KRITAN.VINKEL_VANTAR + SV.av * Math.sin(t * SV.fv);
   const bit = (x, y, v) => ({ x, y, v, s });
   if (t < T.in[0]) return null;
-  if (t < T.rit[0]) { const m = _mjuk((t - T.in[0]) / (T.in[1] - T.in[0])); return bit(_lerp(2100, start[0], m), _lerp(60, start[1], m), KRITAN.VINKEL_RITAR); }
+  if (t < T.rit[0]) { const m = _mjuk((t - T.in[0]) / (T.in[1] - T.in[0])); return bit(_lerp(fran[0], start[0], m), _lerp(fran[1], start[1], m), KRITAN.VINKEL_RITAR); }
   if (t < T.vanta[0]) return bit(spets[0], spets[1], KRITAN.VINKEL_RITAR);             // ritar, eller står kvar i sista spetsen (inget flimmer)
   if (t < T.ut[0]) { const m = _mjuk((t - T.vanta[0]) / (T.vanta[1] - T.vanta[0]));       // glider i en båge till väntplatsen och svajar
     return bit(_lerp(slut[0], sv[0], m), _lerp(slut[1], sv[1], m) - 60 * Math.sin(Math.PI * m), _lerp(KRITAN.VINKEL_RITAR, vs, m)); }

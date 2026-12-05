@@ -7,7 +7,7 @@ set -e
 cd "$(dirname "$0")/.."
 # --en: engelska versionen (som 024): introt "Little Animal Stories!" med leoparden (intro-en-leoparden-lova), appeltradet-en och sist
 # prenumerera-kortet på engelska (prenumerera-en; den svenska filmen har inget kort och är orörd) → film/avsnitt-029-en.mp4 (2026-12-05)
-X=""; IN0=intro; [ "$1" = --en ] && X=-en && IN0=intro-en-leoparden-lova && shift
+X=""; IN0=intro; R=""; [ "$1" = --en ] && X=-en && IN0=intro-en-leoparden-lova && R=:out_range=tv && shift   # R: allt i tv-omfång som 027 (introt och kortet är pc, qa: färgomfång blandat, 2026-12-05)
 LIM=0.75; [ -n "$X" ] && LIM=0.66   # EN: limitern som 054/058 (−2,5 dBTP); svenska orörd
 UT=${UT:-film/avsnitt-029$X.mp4}   # förhandsvisning: UT=film/forhands-029.mp4
 INTRO=../../produktion/youtube/bilderbok-intro
@@ -15,10 +15,10 @@ PREN=../../produktion/youtube/prenumerera
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
 T=film/.tmp; mkdir -p $T
 V="-c:v libx264 -pix_fmt yuv420p -r 30 -an"
-ffmpeg -loglevel error -y -i $INTRO/$IN0.mp4 -vf scale=1920:1080 $V $T/00.mp4
-ffmpeg -loglevel error -y -i scener/appeltradet/appeltradet$X.mp4 -vf scale=1920:1080 $V $T/01.mp4
+ffmpeg -loglevel error -y -i $INTRO/$IN0.mp4 -vf scale=1920:1080$R $V $T/00.mp4
+ffmpeg -loglevel error -y -i scener/appeltradet/appeltradet$X.mp4 -vf scale=1920:1080$R $V $T/01.mp4
 if [ -n "$X" ]; then
-  ffmpeg -loglevel error -y -i $PREN/prenumerera$X.mp4 -vf scale=1920:1080 $V $T/02.mp4
+  ffmpeg -loglevel error -y -i $PREN/prenumerera$X.mp4 -vf scale=1920:1080$R $V $T/02.mp4
   printf "file '00.mp4'\nfile '01.mp4'\nfile '02.mp4'\n" > $T/bild.txt
 else
   printf "file '00.mp4'\nfile '01.mp4'\n" > $T/bild.txt

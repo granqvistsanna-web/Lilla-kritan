@@ -8,6 +8,8 @@
 // då räknas den som 0,075 s per tecken (UPPSKATTAD). Mät med ffprobe och skriv in sekunderna.
 export const TITEL = 'Zebran plockar undan', ROSTMAPP = 'zebran-plockar-undan';
 // EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
+// EN: närbilderna i rad 2 och 5b står kvar längre (2,6 och 3,4 s), så att klippet tillbaka hamnar i tystnad och inte där zebrans
+// nyfikna läte eller Shannys "for you, | little zebra" tar slut (qa-scen.py: röst tvärt vid klipp 0:36 och 0:54, 2026-12-05)
 export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
 export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : [
   ['01-kritan-ritar', 1.75, 'Kritan ritar …'],
@@ -84,11 +86,11 @@ export const RADER = [
     bild: 'Den riktiga zebran fylls i inifrån. Sista 0,8 s: zoom in i teckningen', ljudtext: '–', ansikte: 'glad' },
   { id: '1', d: 1.6 + L(4) + 1.5, plats: 'Sovrummet på dagen, helbild', malin: [[4, 1.6]], ljud: [['trav/trav-1', 0.2], GN('hej', 1.9 + L(4))],
     bild: 'Zebran går in från höger bakom sängen (riggens gång), stannar mitt bakom sängen och vinkar. Leksakerna ligger på golvet. **Hej med vinkning**', ljudtext: '`trav`, glatt gnägg', ansikte: 'jätteglad' },
-  { id: '2', nara: [[5, 'leksaker', 'LEKSAKER', 2.0]], still: 0.9, d: 1.8 + L(5) + 1.5, plats: 'Golvet, helbild', malin: [[5, 1.8]], ljud: [['badanka-pip/badanka-pip-1', 0.75], GN('nyfiken', 2.0 + L(5))],
+  { id: '2', nara: [[5, 'leksaker', 'LEKSAKER', EN ? 2.6 : 2.0]], still: 0.9, d: 1.8 + L(5) + 1.5, plats: 'Golvet, helbild', malin: [[5, 1.8]], ljud: [['badanka-pip/badanka-pip-1', 0.75], GN('nyfiken', 2.0 + L(5))],
     bild: 'Zebran leker först: lutar sig ner och knuffar ankan, som piper och vaggar (granskningen 2026-11-12). Sedan: nallen, bilen, ankan, båten och hinken ligger huller om buller framför sängen', ljudtext: 'nyfiket gnägg', ansikte: 'fnissig' },
   { id: '5a', still: 6.5, d: 1.0 + 4.0 + 4.0, plats: 'Halvbild → närbild golvet bredvid sängen', malin: [[9, 1.4]], ljud: [['skrrrrt-kort/skrrrrt-kort-1', 1.0]],
     bild: 'Kritan kommer in och ritar korgens kontur på golvet till vänster om sängen (4 s), väntar sedan bredvid och vajar: gisspaus 3 s', ljudtext: 'kritan ritar', ansikte: 'nyfiken' },
-  { id: '5b', nara: [[10, 'korg', 'KORG', 2.0]], still: 0.5, d: 1.3 + L(10) + 0.5, plats: 'Samma → golvet och korgen', malin: [[10, 1.3]], ljud: [['glitter/glitter-1', 0.0]],
+  { id: '5b', nara: [[10, 'korg', 'KORG', EN ? 3.4 : 2.0]], still: 0.5, d: 1.3 + L(10) + 0.5, plats: 'Samma → golvet och korgen', malin: [[10, 1.3]], ljud: [['glitter/glitter-1', 0.0]],
     bild: 'Den riktiga korgen fylls i inifrån. *Varsågod*', ljudtext: 'glitter', ansikte: 'förvånad' },
   { id: '6', d: 0.2 + L(11) + ORD.paus6 + L(12) + 1.2, plats: 'Golvet och korgen', malin: [[11, 0.2], [12, 0.2 + L(11) + ORD.paus6]], ljud: [GN('nyfiken', 0.4 + L(11)), GN('förtjust', 0.3 + L(11) + ORD.paus6 + L(12))],
     bild: 'Zebran tittar på korgen, öronen reser sig. Paus 4 s: barnet säger tack. Efter *Tack!* nickar zebran', ljudtext: 'nyfiket gnägg, sedan förtjust gnägg', ansikte: 'nyfiken → jätteglad' },

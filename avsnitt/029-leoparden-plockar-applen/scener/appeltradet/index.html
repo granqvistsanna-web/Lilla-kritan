@@ -77,6 +77,7 @@
 </svg>
 <script src="/verktyg/blinka.js"></script>
 <script src="/verktyg/kant.js"></script>
+<script src="/verktyg/kritan-ritar.js"></script>
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module">
 import { EN, TACK_P, RADER, ROST, L as LANGD, ORD, VIPS, KANSLA, SPINN, UPPSKATTAD, PUST, SAKNAS, TR, PU, PN, GA15, SLAPP, T8, T9F, T10, T11, T15, T17, STRACK, RITP, NARBILD, NAR, J16 } from '/avsnitt/029-leoparden-plockar-applen/storyboard/rader.mjs';
@@ -88,7 +89,6 @@ const A = '/assets/';
 const PLATTA = A + 'bakgrunder/appeltradet/appeltradet-v2.jpeg';
 const TRAD = [A + 'bakgrunder/appeltradet-saker/cut/appeltrad-bred-tunn.png', 819, 1055, 410, 1035, 408, 365, 397, 355];
 const KORG = A + 'rekvisita/korg/cut/korg-v3-tunn.png', APPLE = A + 'rekvisita/applet-rott/cut/applet-rott-v3-tunn.png';
-const KRITA = A + 'rekvisita/krita-rod/cut/krita-rod-tunn.png', KRITA_SPETS = [742, 132];
 // pallen (trappsteg: lågt steg till vänster, högt till höger) och dekoren: tunna kopior, kanten 1 % (Sanna 2026-11-11: "more assets")
 const PALL = [A + 'rekvisita/pall/cut/pall-tunn.png', 781, 551, 390, 521];   // fil, bredd, höjd, botten mitt x y
 const BUSKE = [A + 'stiltest-premium/cut/egen/buske-tunn.png', 819, 545], GRAS = [A + 'stiltest-premium/cut/egen/gras-tunn.png', 669, 597];
@@ -97,6 +97,7 @@ const lagg = (id, h) => $(id).insertAdjacentHTML('beforeend', h);
 const kl = (k, a = 0, b = 1) => Math.max(a, Math.min(b, k)), lerp = (a, b, k) => a + (b - a) * k;
 const mjuk = k => (k = kl(k), k * k * (3 - 2 * k)), del = (a, b, t) => mjuk((t - a) / (b - a));
 const bump = (a, b, t) => (t <= a || t >= b) ? 0 : Math.sin(Math.PI * (t - a) / (b - a));
+const P2 = p => f1(p[0]) + ' ' + f1(p[1]);
 const f1 = v => v.toFixed(1), lerp2 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
 const bage = (a, b, u, h) => { const p = lerp2(a, b, mjuk(u)); return [p[0], p[1] - h * Math.sin(Math.PI * kl(u))]; };
 
@@ -173,17 +174,24 @@ function vind(k) {
 const apple = (lager, [x, y], v = 0, s = 1) => lagg(lager, `<image href="${APPLE}" width="729" height="836" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(v)}) scale(${(AH * s / 764).toFixed(5)}) translate(-364 -411)"/>`);
 let KORG_KONTUR = null;
 const KORG_YTTRE = [[-11,-793],[-67,-783],[-121,-766],[-171,-742],[-217,-706],[-258,-665],[-288,-617],[-314,-567],[-331,-514],[-344,-458],[-361,-405],[-352,-352],[-348,-294],[-340,-237],[-326,-182],[-308,-129],[-280,-80],[-238,-39],[-186,-19],[-130,-9],[-72,-4],[-13,0],[45,-1],[103,-5],[159,-15],[214,-27],[262,-55],[298,-100],[321,-151],[338,-205],[348,-261],[354,-318],[354,-376],[358,-428],[344,-482],[328,-536],[307,-588],[281,-637],[246,-683],[202,-724],[154,-753],[102,-775],[47,-788]];   // uppmätt ur korg-v3-tunn.png (bildens px från botten mitt)
-function korg({ ritad = 1, fyll = 1 } = {}) {
-  let spets = null;
-  if (ritad < 1 || fyll < 1) { const b = bana(KORG_KONTUR), rt = ritTakt(ritad), p = banPunkt(b, rt);
-    lagg('korgkontur', `<g filter="url(#vax)" opacity="${(1 - del(0, 0.5, fyll)).toFixed(3)}"><g transform="translate(${KX} ${KFOT}) scale(${KS.toFixed(4)})"><path d="${b.d}" pathLength="1" fill="none" stroke="#B98A3A" stroke-width="${f1(6 / KS)}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${rt.toFixed(4)} 2"/></g></g>`);
-    spets = [KX + p[0] * KS, KFOT + p[1] * KS]; }
-  if (fyll <= 0) return spets;
+// korgens kontur: ritBana (kritan-ritar.js) i korgbildens px från botten mitt, i samma drag som förut
+let KORG_D;
+const kritaRita = kr => { if (kr) lagg('krita', kritaBild(kr.x, kr.y, kr)); };
+const linjeAttr = (w, op) => `fill="none" stroke="${KRITAN.LINJE}" stroke-width="${f1(w)}" stroke-linecap="round" stroke-linejoin="round" opacity="${op.toFixed(3)}"`;
+function korgLinje({ ritad = 1, fyll = 1 }) {
+  KORG_D ??= 'M' + KORG_KONTUR.map(P2).join('L');
+  const Rb = ritBana([KORG_D], ritfart(kl(ritad)), { farg: LF.korg, t: TT, attr: linjeAttr(KRITAN.BRED / KS / Math.sqrt(KAM[0]), linjeOpacitet(fyll)) });
+  if (Rb.html && (ritad < 1 || fyll < 1)) lagg('korgkontur', `<g transform="translate(${KX} ${KFOT}) scale(${KS.toFixed(4)})">${Rb.html}</g>`);
+  const T = (a => ({ in: [R['5a'].s + 0.2, a - 0.1], rit: [a, a + 4.0], vanta: [a + 4.0, a + 4.8], ut: [R['5b'].s + 1.3, R['5b'].s + 2.5] }))(R['5a'].s + 0.6 + LANGD(9));
+  const iS = p => [KX + p[0] * KS, KFOT + p[1] * KS];
+  return kritaFas(TT, T, { start: iS(Rb.start), spets: iS(Rb.spets), slut: iS(Rb.slut), vanta: [KX - 20, 430], fran: [KX - 1000, 560], s: kritaSkala(KAM[0]) });   // in uppifrån vänster: leoparden står till höger om korgen, så kritan går inte över henne (2026-12-05)
+}
+function korg({ fyll = 1 } = {}) {
+  if (fyll <= 0) return;
   const ci = $('cirkel-korg'); ci.setAttribute('cx', KX); ci.setAttribute('cy', KFOT - 130); ci.setAttribute('r', fyll >= 1 ? 3000 : 170 * fyll);
   const bild = klipp => `<image href="${KORG}" width="1024" height="1024"${klipp} transform="translate(${KX} ${KFOT}) scale(${KS.toFixed(5)}) translate(-509 -906)"/>`;
   lagg('korgbak', `<ellipse cx="${KX}" cy="${KFOT}" rx="130" ry="10" fill="#000" opacity="0.08"/><g clip-path="url(#fyll-korg)">${bild('')}</g>`);
   if (fyll >= 1) { lagg('korg', bild(' clip-path="url(#korgfram)"')); lagg('korghandtag', bild(' clip-path="url(#korghandtag-k)"')); }   // framsidan över äpplena (samma pixlar, ingen egen kant)
-  return spets;
 }
 
 // Pallen i kod, i pall-tunn.png:s stil och färger (ljus ovansida, orange framsida, mörkare fot, kritkorn), två steg i riggens mått.
@@ -207,20 +215,14 @@ function pallSvg() {
 // (det är kanterna som gör att den läses som en trappstegspall). Tider inom ritningen (0–1).
 // täta punkter längs kanterna: mjukD rundar annars av hörnen till en klump
 const tat = pts => pts.flatMap((p, i) => { if (!i) return [p]; const n = Math.ceil(Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) / 12); return Array.from({ length: n }, (_, k) => lerp2(pts[i - 1], p, (k + 1) / n)); });
-const PALL_DRAG = [
-  { t: [0, 0.64], pts: tat(PALL_YTTRE) },
-  { t: [0.69, 0.83], pts: [[TX0, Y1 + BAND], [(TX0 + TX1) / 2, Y1 + BAND + 1], [TX1, Y1 + BAND]] },
-  { t: [0.86, 1.0], pts: [[TX1, Y2 + BAND], [(TX1 + TX2) / 2, Y2 + BAND + 1], [TX2, Y2 + BAND]] }];
-const iPall = p => p;
+// konturen i ett drag, sedan de två stegens framkanter (det är kanterna som gör att den läses som en trappstegspall), allt i ett ritBana-anrop
+const PALL_DRAG = [tat(PALL_YTTRE), [[TX0, Y1 + BAND], [(TX0 + TX1) / 2, Y1 + BAND + 1], [TX1, Y1 + BAND]], [[TX1, Y2 + BAND], [(TX1 + TX2) / 2, Y2 + BAND + 1], [TX2, Y2 + BAND]]]
+  .map(pts => 'M' + pts.map(P2).join('L'));
 function pallKontur(ritad, fyll) {
-  let h = '', spets = null;
-  PALL_DRAG.forEach(d => { const f = kl((ritad - d.t[0]) / (d.t[1] - d.t[0])); if (f <= 0) return; const b = bana(d.pts), rt = ritTakt(f);
-    h += `<path d="${b.d}" pathLength="1" fill="none" stroke="#C8452F" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${rt.toFixed(4)} 2"/>`;   // kritans röda: syns mot stammen
-    if (f < 1) spets = iPall(banPunkt(b, rt)); });
-  if (!spets && ritad > 0 && ritad < 1) { const i = PALL_DRAG.findIndex(d => d.t[0] >= ritad), fo = PALL_DRAG[i - 1], nx = PALL_DRAG[i];
-    spets = lerp2(iPall(banPunkt(bana(fo.pts), 1)), iPall(banPunkt(bana(nx.pts), 0)), mjuk((ritad - fo.t[1]) / (nx.t[0] - fo.t[1]))); }
-  if (h) lagg('pallkontur', `<g filter="url(#vax)" opacity="${(1 - del(0, 0.5, fyll)).toFixed(3)}">${h}</g>`);
-  return spets;
+  const Rb = ritBana(PALL_DRAG, ritfart(kl(ritad)), { farg: LF.pall, t: TT, attr: linjeAttr(KRITAN.BRED / Math.sqrt(KAM[0]), linjeOpacitet(fyll)) });
+  if (Rb.html && (ritad < 1 || fyll < 1)) lagg('pallkontur', Rb.html);
+  const T = (a => ({ in: [R['9c'].s + 0.2, a - 0.1], rit: [a, a + RITP], vanta: [a + RITP, a + RITP + 0.8], ut: [R['9d'].s + 1.3, R['9d'].s + 2.5] }))(R['9c'].s + 0.6 + LANGD(32));
+  return kritaFas(TT, T, { start: Rb.start, spets: Rb.spets, slut: Rb.slut, vanta: [PX + 170, PFOT - 330], s: kritaSkala(KAM[0]) });
 }
 
 // --- Skimmer, kritlinjer, kritan, kritirisen (ur 028) ------------------------------------------------------------------------
@@ -231,33 +233,6 @@ const stjarna = (x, y, r, o = 1) => { const tf = `translate(${f1(x)} ${f1(y)}) s
     <g filter="url(#smakrita)"><path transform="${tf}" d="${STJ_D}" fill="#F7DA74"/><path transform="${tf2}" d="${STJ_D}" fill="#FFF7D6"/></g></g>`; };
 const skimmer = (x, y, k, t, R = 46) => k > 0.01 && lagg('fram', [[-1, -0.7, 1, 0], [1.1, -0.4, 0.8, 1.7], [0.2, 1.1, 0.7, 3.1], [-1.2, 0.8, 0.6, 4.4]]
   .map(([dx, dy, s, f]) => stjarna(x + dx * R, y + dy * R * 0.87, R * 0.3 * s * k * (0.8 + 0.25 * Math.sin(t * 5 + f)), Math.min(1, 0.3 + k))).join(''));
-const mitt2 = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], P2 = p => f1(p[0]) + ' ' + f1(p[1]);
-function mjukD(pts) {
-  const n = pts.length, sluten = Math.hypot(pts[0][0] - pts[n - 1][0], pts[0][1] - pts[n - 1][1]) < 2;
-  if (sluten) { const Q = pts.slice(0, -1), m = Q.length; return `M${P2(mitt2(Q[m - 1], Q[0]))}` + Q.map((p, i) => `Q${P2(p)} ${P2(mitt2(p, Q[(i + 1) % m]))}`).join(''); }
-  return `M${P2(pts[0])}L${P2(mitt2(pts[0], pts[1]))}` + pts.slice(1, -1).map((p, i) => `Q${P2(p)} ${P2(mitt2(p, pts[i + 2]))}`).join('') + `L${P2(pts[n - 1])}`;
-}
-const BANOR = new Map();
-function bana(pts) {
-  if (!BANOR.has(pts)) { const d = mjukD(pts), el = document.createElementNS('http://www.w3.org/2000/svg', 'path'); el.setAttribute('d', d); $('gomda').appendChild(el); BANOR.set(pts, { d, el, L: el.getTotalLength() }); }
-  return BANOR.get(pts);
-}
-const banPunkt = (b, f) => { const q = b.el.getPointAtLength(kl(f) * b.L); return [q.x, q.y]; };
-const ritTakt = f => 0.5 * kl(f) + 0.5 * mjuk(f);
-const kritaVanta = ([x, y], tw, v0 = 125) => [[x + 3 * Math.sin(tw * 1.1), y + 5 * Math.sin(tw * 1.6)], v0 + 4 * Math.sin(tw * 1.3)];
-const slump = x => { const v = Math.sin(x * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
-function ritKrita(p, v = 125, redan = false) {
-  if (!redan) krita(p, v);
-  const z = KAM[0], e = 1 / Math.sqrt(z); let h = '';
-  for (let j = 0; j < 8; j++) { const b = Math.floor(TT * 14) - j, age = TT - b / 14, r = slump(b * 7.13), r2 = slump(b * 3.31 + 1.7), op = Math.max(0, 0.7 - age * 1.4);
-    if (op > 0) h += `<circle cx="${f1(p[0] + (r - 0.5) * 26 * e)}" cy="${f1(p[1] + (6 + age * 55 + r2 * 8) * e)}" r="${f1((2 + 2.5 * r2) * e)}" fill="#D9503F" opacity="${op.toFixed(2)}"/>`; }
-  for (let j = 0; j < 3; j++) { const b = Math.floor(TT * 3) - j, age = TT - b / 3, r = slump(b * 5.7 + 2), r2 = slump(b * 9.1 + 4), k = bump(0, 0.9, age);
-    if (k <= 0) continue; const x = p[0] + (r - 0.5) * 70 * e, y = p[1] - (14 + 26 * r2 + 18 * age) * e, R = (7 + 4 * r2) * e * k;
-    h += `<path d="M${f1(x)} ${f1(y - R)} Q${f1(x)} ${f1(y)} ${f1(x + R)} ${f1(y)} Q${f1(x)} ${f1(y)} ${f1(x)} ${f1(y + R)} Q${f1(x)} ${f1(y)} ${f1(x - R)} ${f1(y)} Q${f1(x)} ${f1(y)} ${f1(x)} ${f1(y - R)}Z" fill="#FFF3B8" stroke="#fff" stroke-width="${f1(2.2 * e)}" paint-order="stroke" opacity="${(0.9 * k).toFixed(2)}"/>`; }
-  lagg('krita', h);
-}
-const krita = ([x, y], v = 125, s = 0.33 * Math.min(1, 1.2 / KAM[0])) =>
-  lagg('krita', `<image href="${KRITA}" width="755" height="265" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(v)}) scale(${s}) translate(${-KRITA_SPETS[0]} ${-KRITA_SPETS[1]})"/>`);
 function kritiris(r, [cx, cy], t) {
   if (r >= 1400) return;
   const ring = 'M' + Array.from({ length: 145 }, (_, j) => { const a = j / 144 * 2 * Math.PI, rr = r * (1 + 0.07 * Math.sin(9 * a + t * 0.8));
@@ -313,7 +288,9 @@ const KROPP = [[511, 189], [457, 195], [407, 214], [364, 244], [327, 284], [296,
 const ARM_L0 = [[225, 564], [196, 582], [167, 599], [145, 624], [148, 657], [176, 676], [208, 668], [235, 646]];
 const ARM_R0 = [[794, 560], [824, 578], [853, 596], [876, 621], [871, 655], [843, 673], [811, 664], [783, 641]];
 const vrid = (pts, [cx, cy], g) => { const v = g * Math.PI / 180, c = Math.cos(v), s = Math.sin(v); return pts.map(([x, y]) => [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]); };
-let RITDELAR;
+let RITDELAR, INTRO_DRAG;
+const LF = {};   // linjefärger ur bilderna (linjeFargAv)
+const KRIT_PAPPER = () => ({ in: [R['01a'].s, R['01a'].s + 1.6], rit: [INN, INN + 7], vanta: [INN + 7, INN + 7.8], ut: [R['01c'].s, R['01c'].s + 0.8] });
 const FLACKAR = [[442, 229, 40, 30], [573, 226, 32, 26], [504, 274, 22, 18], [288, 405, 28, 48], [735, 412, 28, 46], [297, 552, 34, 36], [712, 564, 34, 36], [352, 634, 20, 26], [280, 671, 30, 44], [734, 672, 26, 40]];   // alla tio fläckarna, uppmätta ur cut-tunn/lova-body-tom.png (Sanna 2026-11-12: ska se ut som en leopard)
 const ritdelar = armV => [
   { t: [0, 2.2], pts: KROPP },
@@ -407,15 +384,13 @@ const S = {
         upp: tl < c ? 0.5 * del(0.2, 0.6, tl) : -0.4 * del(c + 0.8, c + 1.4, tl), oron: [14 * del(nara, nara + 0.8, tl), 14 * del(nara, nara + 0.8, tl)] }) }); },
   // "Titta! Kritan ritar något.": kritan ritar korgens kontur i gräset framför leoparden (4 s, nära bild), gisspaus 3 s
   // kritan ritar i nära bild, sedan halvbild medan barnet gissar (Sanna 021–024)
-  '5a': tl => { const a = 0.6 + LANGD(9), RIT = 4.0, start = [KX + KORG_KONTUR[0][0] * KS, KFOT + KORG_KONTUR[0][1] * KS], vant = [KX - 60, KFOT - 380], ut = [KX - 500, KFOT - 900];   // polish: kritan väntar ovanför korgen, inte framför ansiktet
+  '5a': tl => { const a = 0.6 + LANGD(9), RIT = 4.0;
     const g = gissa(tl, a + RIT);
     return AT({ kam: tl < a ? K_HEL : tl < a + RIT ? K_KORG : K_HALV, f: g.f(ANS('nyfiken', { titt: [0, 10] })), p: POS({ upp: -0.5 * del(0.4, 1.2, tl), luta: g.luta, oron: [6 + g.oron[0], 6 + g.oron[1]] }),
-      korgRit: { ritad: (tl - a) / RIT, fyll: 0, krita: tl >= a && tl < a + RIT },
-      krita: tl < a ? [lerp2(ut, start, mjuk((tl - 0.2) / (a - 0.3))), 125] : tl >= a + RIT ? kritaVanta(vant, tl - a - RIT) : null }); },
-  '5b': tl => { const vant = [KX - 60, KFOT - 380], w = kritaVanta(vant, 3 + tl)[0], u = mjuk((tl - 1.3) / 1.2);
+      korgRit: { ritad: (tl - a) / RIT, fyll: 0 } }); },   // kritan: korgLinje (kritan-ritar.js)
+  '5b': tl => {
     return AT({ kam: K_HALV, korgRit: { fyll: del(0, 1.3, tl) }, glitter: 0.8 * bump(0, 2.1, tl),
-      f: L.blanda(ANS('forvanad', { titt: [0, 10] }), ANS('kawaii', { titt: [0, 8] }), del(NAR('5b')[1] - 0.1, NAR('5b')[1] + 0.3, tl))   /* kawaii-ögon när hon ser gåvan (bilderbok 9) */, p: POS({ upp: -0.4, oron: [oronVipp(tl, NAR('5b')[1]) - 6, -oronVipp(tl, NAR('5b')[1]) - 6] }),
-      krita: tl < 2.5 ? [lerp2(w, [KX - 500, KFOT - 900], u), 125] : null }); },   // polish: kritan flyger iväg åt vänster, inte över ansiktet
+      f: L.blanda(ANS('forvanad', { titt: [0, 10] }), ANS('kawaii', { titt: [0, 8] }), del(NAR('5b')[1] - 0.1, NAR('5b')[1] + 0.3, tl))   /* kawaii-ögon när hon ser gåvan (bilderbok 9) */, p: POS({ upp: -0.4, oron: [oronVipp(tl, NAR('5b')[1]) - 6, -oronVipp(tl, NAR('5b')[1]) - 6] }) }); },
   '6': tl => { const e = 0.3 + LANGD(11) + TACK_P;   // när "Tack!" börjar: glad och nickar på ordet (Sanna 2026-11-11: tack-scenen snabbare)
     return KO({ kam: K_HALV, f: L.blanda(ANS('nyfiken', { titt: [0, 8] }), ANS('ivrig'), del(e - 0.2, e + 0.2, tl)),
       p: POS({ upp: -0.3 * (1 - del(e, e + 0.4, tl)) + nick(tl, e + 0.1), luta: 5 * bump(e - 2.1, e - 0.3, tl), oron: [-6 * del(0.3, 1.0, tl) + oronVipp(tl, e + 0.2) + oronVipp(tl, e - 1.5), -6 * del(0.3, 1.0, tl) - oronVipp(tl, e + 0.2) - oronVipp(tl, e - 1.5)] }) }); },
@@ -436,14 +411,12 @@ const S = {
     return KO({ kam: K_HALV, pos: [LX, LFOT - y], f: L.blanda(ANS('glad', { titt: [8, -12] }), ANS('ledsen', { titt: [6, 4], oron: [12, 12] }), ner),
       p: L.blandaPose(POS({ upp: 0.7 * (1 - ner) - 0.3 * ner, rikt: 0.4 * (1 - ner) }), POS({ ...L.POSER.strack, upp: 0.8, rikt: 0.4 }), kl(k)) }); },
   // "Titta! Kritan ritar igen.": kritan ritar pallen bredvid stammen (nära bild), sedan halvbild medan barnet gissar
-  '9c': tl => { const a = 0.6 + LANGD(32), start = iPall(PALL_DRAG[0].pts[0]), vant = [PX + 170, PFOT - 330], ut = [PX + 760, PFOT - 900];
-    return KO({ kam: tl < a ? K_HALV : tl < a + RITP ? K_PALL : K_HALV, pallRit: { ritad: (tl - a) / RITP, fyll: 0, krita: tl >= a && tl < a + RITP },
-      ...(g => ({ f: g.f(ANS('nyfiken', { titt: [14, 8] })), p: POS({ rikt: 0.5 * del(0.3, 0.9, tl), upp: -0.3 * del(0.4, 1.2, tl), luta: -g.luta, oron: [4 + g.oron[0], 4 + g.oron[1]] }) }))(gissa(tl, a + RITP)),
-      krita: tl < a ? [lerp2(ut, start, mjuk((tl - 0.2) / (a - 0.3))), 125] : tl >= a + RITP ? kritaVanta(vant, tl - a - RITP) : null }); },
-  '9d': tl => { const vant = [PX + 170, PFOT - 330], w = kritaVanta(vant, 3 + tl)[0], u = mjuk((tl - 1.3) / 1.2);
+  '9c': tl => { const a = 0.6 + LANGD(32);
+    return KO({ kam: tl < a ? K_HALV : tl < a + RITP ? K_PALL : K_HALV, pallRit: { ritad: (tl - a) / RITP, fyll: 0 },
+      ...(g => ({ f: g.f(ANS('nyfiken', { titt: [14, 8] })), p: POS({ rikt: 0.5 * del(0.3, 0.9, tl), upp: -0.3 * del(0.4, 1.2, tl), luta: -g.luta, oron: [4 + g.oron[0], 4 + g.oron[1]] }) }))(gissa(tl, a + RITP)) }); },
+  '9d': tl => {
     return KO({ kam: K_HALV, pallRit: { ritad: 1, fyll: del(0, 1.3, tl) }, glitter: [PX, PFOT - 80, 0.8 * bump(0, 2.1, tl)],
-      f: L.blanda(ANS('forvanad', { titt: [14, 8] }), ANS('kawaii', { titt: [14, 6] }), del(NAR('9d')[1] - 0.1, NAR('9d')[1] + 0.3, tl)), p: POS({ rikt: 0.5, upp: -0.3, oron: [oronVipp(tl, NAR('9d')[1]) - 6, -oronVipp(tl, NAR('9d')[1]) - 6] }),
-      krita: tl < 2.5 ? [lerp2(w, [PX + 760, PFOT - 900], u), 125] : null }); },   // kritan flyger iväg åt höger, bort från ansiktet
+      f: L.blanda(ANS('forvanad', { titt: [14, 8] }), ANS('kawaii', { titt: [14, 6] }), del(NAR('9d')[1] - 0.1, NAR('9d')[1] + 0.3, tl)), p: POS({ rikt: 0.5, upp: -0.3, oron: [oronVipp(tl, NAR('9d')[1]) - 6, -oronVipp(tl, NAR('9d')[1]) - 6] }) }); },
   // "Tack, kritan!": nicken kommer på ordet
   '9e': tl => KO({ kam: K_HALV, f: L.blanda(ANS('kawaii', { titt: [14, 6] }), ANS('ivrig'), del(0.2, 0.5, tl)), p: POS({ rikt: 0.5 * (1 - del(0.2, 0.8, tl)) + 0.0, upp: nick(tl, 0.4) }) }),
   // går uppför pallens två steg med riggens trappa, sedan tittar hon upp mot äpplena
@@ -557,28 +530,15 @@ function rita(t) {
 }
 function ritaPapper(st, t) {
   papper(); kamera(st.kam); $('tradgrupp').removeAttribute('transform');
-  const s = 0.8, X = 960, FOT = 960, sek = 7 * kl(st.kontur);
-  let spets = null, h = '';
-  RITDELAR.forEach(d => { const f = kl((sek - d.t[0]) / (d.t[1] - d.t[0])); if (f <= 0) return;
-    if (d.prick) { const [rx, ry] = d.r || [13, 13]; h += `<ellipse cx="${d.prick[0]}" cy="${d.prick[1]}" rx="${f1(rx * mjuk(f))}" ry="${f1(ry * mjuk(f))}" fill="#7a4a32"/>`; if (f < 1) spets = d.prick; return; }
-    const b = bana(d.pts), r = ritTakt(f);
-    h += `<path d="${b.d}" pathLength="1" fill="none" stroke="#7a4a32" stroke-width="15" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${r.toFixed(4)} 2"/>`;
-    if (f < 1) spets = banPunkt(b, r); });
-  if (!spets && sek > 0 && sek < 7) {
-    const i = RITDELAR.findIndex(d => d.t[0] >= sek), fo = RITDELAR[Math.max(0, i - 1)], nx = RITDELAR[i] || fo, a = fo.prick || banPunkt(bana(fo.pts), 1), b = nx.prick || banPunkt(bana(nx.pts), 0), u = mjuk((sek - fo.t[1]) / Math.max(0.01, nx.t[0] - fo.t[1]));
-    spets = lerp2(a, b, u); }
-  if (h) lagg('kontur', `<g filter="url(#vax)" opacity="${(1 - del(0.5, 1, st.fyll)).toFixed(3)}"><g transform="translate(${X} ${FOT}) scale(${s}) translate(-512 ${-L.FOTTER})">${h}</g></g>`);
+  const s = 0.8, X = 960, FOT = 960, T = KRIT_PAPPER();
+  // leopardens kontur: ett ritBana-anrop (kritan-ritar.js) i leopardens egna px; bredden 15 × 0,8 = 12 px i bild
+  const Rb = ritBana(INTRO_DRAG, ritfart(kl((t - T.rit[0]) / (T.rit[1] - T.rit[0]))), { farg: LF.leo, t, attr: linjeAttr(KRITAN.BRED / s, linjeOpacitet(st.fyll)) });
+  if (Rb.html && st.fyll < 1) lagg('kontur', `<g transform="translate(${X} ${FOT}) scale(${s}) translate(-512 ${-L.FOTTER})">${Rb.html}</g>`);
   lova([X, FOT], BLINKA(st.f || ANS('glad'), t), st.p || POS(), { s, skugga: false });
   $('fyllcirkel').setAttribute('cx', 512); $('fyllcirkel').setAttribute('cy', 540); $('fyllcirkel').setAttribute('r', st.fyll >= 1 ? 2000 : 640 * st.fyll);
   G.setAttribute('clip-path', 'url(#fyllklipp)');
-  const KS2 = 0.45;
-  if (st.inn != null && sek <= 0) {
-    const start = iFig([X, FOT], banPunkt(bana(KROPP), 0), s), vant = [start[0] + 140, start[1] + 10];
-    const u = mjuk(st.inn / 1.6), w = kritaVanta(vant, st.inn), sist = mjuk((st.inn - 2.1) / 0.4);
-    krita(st.inn < 1.6 ? [lerp(2200, vant[0], u), lerp(-80, vant[1], u)] : lerp2(w[0], start, sist), lerp(150, 125, u), KS2);
-  } else if (spets) { const p = iFig([X, FOT], spets, s); krita(p, 125, KS2); ritKrita(p, 125, true); }
-  else if (st.vanta >= 0) { const [p, v] = kritaVanta([X + 262, FOT - 340], st.vanta); krita(p, v, KS2); }
-  else if (sek >= 7 && st.fyll < 1) { const u = del(0, 0.8, st.fyll); krita([lerp(X + 230, X + 900, u), lerp(FOT - 520, FOT - 900, u)], 135, KS2); }
+  kritaRita(kritaFas(t, T, { start: iFig([X, FOT], Rb.start, s), spets: iFig([X, FOT], Rb.spets, s), slut: iFig([X, FOT], Rb.slut, s), vanta: [X + 262, FOT - 340], s: KRITAN.SKALA_PAPPER }));
+  if (t >= T.ut[0]) lagg('krita', gnistor(X, FOT - 340, 420, t - T.ut[0]));
   if (st.vit) lagg('ram', `<rect x="-50" y="-50" width="2020" height="1180" fill="#FFFFFF" opacity="${st.vit.toFixed(3)}"/>`);
 }
 function ritaTrad(st, t) {
@@ -601,8 +561,8 @@ function ritaTrad(st, t) {
   // korgen: baksidan, äpplena i öppningen (landar med en liten sättning), framsidan över dem
   if (st.korg) { LANDAR.forEach((tl, j) => { const s = t - tl; if (s < 0) return;
     apple('korgapplen', I_KORG[j], ROTK[j], AS); }); korg(); }
-  if (st.pallRit) { const sp = pallKontur(st.pallRit.ritad ?? 1, st.pallRit.fyll); if (st.pallRit.krita && sp) ritKrita(sp, 55); }
-  if (st.korgRit) { const sp = korg(st.korgRit); if (st.korgRit.krita && sp) ritKrita(sp, 55); }
+  if (st.pallRit) kritaRita(pallKontur(st.pallRit.ritad ?? 1, st.pallRit.fyll));
+  if (st.korgRit) { kritaRita(korgLinje(st.korgRit)); korg(st.korgRit); }
   if (st.rull) apple('flyg', ...st.rull);
   if (st.flyg) apple(st.flyg.lager || 'flyg', st.flyg.pos, st.flyg.v, st.flyg.s || 1);
   if (st.huvudApple !== undefined) {   // äpplet på huvudet: faller från kronan, landar mjukt, studsar sedan ner i korgen
@@ -610,7 +570,6 @@ function ritaTrad(st, t) {
     if (k <= 0) apple('flyg', u < 1 ? [lerp(pa[0], pb[0], mjuk(u)), lerp(pa[1], pb[1], u * u)] : pb, 10 * u);
     else if (k < 1) apple(k > 0.5 ? 'korgapplen' : 'flyg', bage(pb, I_KORG[0], k, 70), lerp(10, ROTK[0], k), lerp(1, AS, k));
   }
-  if (st.krita) (st.krita[2] ? ritKrita : krita)(st.krita[0], st.krita[1]);
   if (Array.isArray(st.glitter)) { if (st.glitter[2] > 0.01) skimmer(st.glitter[0], st.glitter[1], st.glitter[2], t, 70); }
   else if (st.glitter > 0.01) skimmer(KX, KFOT - 120, st.glitter, t, 80);
   if (st.korgSkimmer > 0.01) skimmer(KX, K_KANT - 10, st.korgSkimmer, t, 70);
@@ -661,9 +620,16 @@ window.ready = (async () => {
   G.riktArm = 0;   // armarna på var sin sida även i riktningsposen (Sanna 2026-11-11: inte båda armarna åt ett håll)
   BLINKA = skapaBlinka(29);
   RITDELAR = ritdelar(L.blanda('neutral', 'glad', 1).armar[0]);
+  // delarna som banor: fläckarna och ögonen ritas som en liten spiral inifrån och ut (fylld prick), resten längs sina punkter
+  const prick = ([cx, cy], [rx, ry]) => { const a = Math.max(3, rx - 7), b = Math.max(3, ry - 7), v = Math.max(1, Math.round((Math.min(rx, ry) - 4) / 10)) * 2 * Math.PI;
+    const n = 25 * Math.round(v / 6.28);
+    return 'M' + Array.from({ length: n + 1 }, (_, i) => { const u = i / n, r = 1 - 0.9 * u, w = -Math.PI / 2 + v * u; return P2([cx + a * r * Math.cos(w), cy + b * r * Math.sin(w)]); }).join('L'); };
+  INTRO_DRAG = RITDELAR.map(d => d.prick ? prick(d.prick, d.r || [13, 13]) : 'M' + d.pts.map(P2).join('L'));
+  LF.korg = await linjeFargAv(KORG); LF.pall = '#A8321F';   // mörkt kritrött, som förut: den mörka tonen av pallens egen orange försvinner mot den bruna stammen
+  LF.leo = await linjeFargAv(A + 'karaktarer/leoparden-lova/premium/cut-tunn/lova-body-tom.png');
   KORG_KONTUR = [...KORG_YTTRE, KORG_YTTRE[0]];
   window.kant?.lagg(G.querySelector('.figuren')); window.kant?.lagg($('korgbak')); window.kant?.lagg($('korgapplen')); window.kant?.lagg($('kronapplen')); window.kant?.lagg($('flyg')); window.kant?.lagg($('bak')); window.kant?.lagg($('trad')); window.kant?.lagg($('pall')); window.kant?.lagg($('framgras'));
-  await Promise.all([TRAD[0], KORG, APPLE, KRITA, BUSKE[0], GRAS[0], BLOMMOR[0], PLATTA].map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; })));
+  await Promise.all([TRAD[0], KORG, APPLE, KRITAN.BILD, BUSKE[0], GRAS[0], BLOMMOR[0], PLATTA].map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; })));
   window.LJUD = ljud();
   window.RAD = RAD; window.L = L; window.G = G; window.lage = lage; window.huvudTopp = huvudTopp;   // för sond.mjs
   rita(Number(new URLSearchParams(location.search).get('t') || 0));

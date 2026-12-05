@@ -7,7 +7,7 @@ Läs `AGENTS.md` i repots rot först, särskilt avsnitt 2, 4, 8, 9 och 10. Läs 
 Sanna har granskat avsnitt 028 och lämnat fyra feedbackpunkter. Fixa dem i scenen.
 
 **Arbeta bara i den här filen:**
-`avsnitt/028-leoparden-bygger-i-sanden/scener/stranden-test/index.html`
+`produktion/agent-test/028-stranden-test/index.html`
 
 Det är en kopia av scenen `stranden/` som den såg ut när feedbacken gavs. Rör inga andra filer: inte `stranden/`, inte rekvisita, riggar eller `verktyg/`. Behöver du ändra något annat för att lösa en punkt, skriv det i rapporten i stället.
 
@@ -36,7 +36,7 @@ Titta på bilderna själv innan du säger att något är klart. Kontrollera sär
 
 ## Rapport
 
-Skriv en kort rapport till `avsnitt/028-leoparden-bygger-i-sanden/scener/stranden-test/RAPPORT.md`:
+Skriv en kort rapport till `produktion/agent-test/028-stranden-test/RAPPORT.md`:
 
 - per punkt: vad orsaken var, vad du ändrade (konstanter, rader) och varför
 - vilka stillbilder du kontrollerade (tider) och vad du såg
