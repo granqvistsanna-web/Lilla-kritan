@@ -7866,5 +7866,13 @@
   "file": "produktion/youtube/shorts/gissa/export/gissa-hast-en.mp4",
   "status": "granska",
   "name": "Guess the Drawing: horse (engelska)"
+ },
+ "gissa-anka-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-anka-en-1205-1252.mp4",
+  "duration": 25.9,
+  "rendered": "2026-12-05 12:53 (Shanny, nya texter 4/12)",
+  "file": "produktion/youtube/shorts/gissa/export/gissa-anka-en.mp4",
+  "status": "granska",
+  "name": "Guess the Drawing: duck (engelska)"
  }
 }
