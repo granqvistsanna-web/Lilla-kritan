@@ -89,7 +89,7 @@
 <script src="/verktyg/kant.js"></script>
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module">
-import { BAD_PLASK, RADER, ROST, L as LANGD, ORD, KLAPP, KANSLA, SPINN, UPPSKATTAD, H8, RAS0, SAKNAS, PLASKEN, BAD_TAKT, BAD_FLYT, RITR, NARBILD, NAR, J16, OJ_HALL, HATT_M } from '/avsnitt/028-leoparden-bygger-i-sanden/storyboard/rader.mjs';
+import { EN, TACK_P, HOPP_P, BAD_PLASK, RADER, ROST, L as LANGD, ORD, KLAPP, KANSLA, SPINN, UPPSKATTAD, H8, RAS0, SAKNAS, PLASKEN, BAD_TAKT, BAD_FLYT, RITR, NARBILD, NAR, J16, OJ_HALL, HATT_M } from '/avsnitt/028-leoparden-bygger-i-sanden/storyboard/rader.mjs';
 const $ = id => document.getElementById(id);
 const A = '/assets/';
 const PLATTA = A + 'bakgrunder/stranden/stranden-v2.png';
@@ -138,7 +138,7 @@ function kamera([z, cx, cy]) {
   $('kamera').setAttribute('transform', `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${z.toFixed(4)})`);
   // förgrundsgräset står på samma två ställen i hörnen och i samma storlek i varje bild (Sanna 2026-11-12: förgrunden konsekvent), följer inte kameran
   $('framgras').setAttribute('opacity', z >= 1.9 ? 0 : 1);   // i närbilder skymmer förgrundsgräset det man ska titta på
-  $('brus').nextElementSibling.setAttribute('scale', (5 / z).toFixed(2));
+  $('brus').nextElementSibling.setAttribute('scale', ((EN ? 2.5 : 5) / z).toFixed(2));   // EN: 2,5 px i bild (husregeln, Sanna 2026-11-21); den svenska filmen orörd
 }
 const skarm = ([x, y]) => [KAM[1] + x * KAM[0], KAM[2] + y * KAM[0]];
 const iFig = ([x, fot], [px, py], s = GS) => [x + (px - 512) * s, fot + (py - L.FOTTER) * s];
@@ -459,7 +459,7 @@ const S = {
       p: POS({ rikt: 0.6, oron: [oronVipp(tl, NAR('5b')[1]) - 6, -oronVipp(tl, NAR('5b')[1]) - 6] }), hink: { pos: hUpp(H0), fyll: del(0, 1.3, tl) }, glitter: 0.8 * bump(0, 2.1, tl),
       krita: tl < 2.5 ? [lerp2(w, [H0[0] + 700, H0[1] - 700], u), 125] : null }); },
   // "Ska vi säga tack?" … paus 2,5 s … "Tack!": öronen reser sig, nickar på tacket
-  '6': tl => { const e = 0.3 + LANGD(11) + 2.5;   // när "Tack!" börjar: glad och nickar på ordet (Sanna 2026-11-11: tack-scenen snabbare)
+  '6': tl => { const e = 0.3 + LANGD(11) + TACK_P;   // när "Tack!" börjar: glad och nickar på ordet (Sanna 2026-11-11: tack-scenen snabbare)
     return STR({ kam: tl < 0.3 + LANGD(11) + 0.3 ? K_HALV : K_NARA, ras: 1, hink: { pos: hUpp(H0) }, f: L.blanda(ANS('nyfiken', { titt: [12, 0] }), ANS('ivrig', { titt: [8, 0] }), del(e - 0.2, e + 0.2, tl)),
       p: POS({ rikt: 0.6 - 0.3 * del(e, e + 0.5, tl), upp: nick(tl, e + 0.1), oron: [-6 * del(0.3, 1.0, tl) + oronVipp(tl, e + 0.2), -6 * del(0.3, 1.0, tl) - oronVipp(tl, e + 0.2)] }) }); },
   // går fram till hinken (Sanna 2026-11-12: inte stå still)
@@ -497,7 +497,7 @@ const S = {
     return STR({ pos: w.pos, kam: K_HEL, hink: { pos: hUpp(HEND) }, spade: [SP_FRAM, 4], f: w.f, p: w.p }); },
   // en liten våg glider upp; på "Hopp!" ett lugnt skutt, vågen glider tillbaka under leoparden
   '17b': tl => vagHopp(tl, 1.0 + ORD(23, 'hopp'), 0, 3.2),
-  '18': tl => vagHopp(tl, 0.3 + LANGD(24) + 4.0 + ORD(25, 'hopp'), 0.3 + LANGD(24)),
+  '18': tl => vagHopp(tl, 0.3 + LANGD(24) + HOPP_P + ORD(25, 'hopp'), 0.3 + LANGD(24)),
   // badet (Sanna 2026-11-11): vadar ut till magen, plaskar med båda armarna samtidigt (symmetriskt), droppar stänker
   // kritan ritar igen (bilderbok 9): en våg kommer, hon doppar en tass och drar tillbaka den; öronen sjunker, hon tittar ut över havet
   '18c': tl => { const v2 = 1.9 + LANGD(29) + 0.3, k = del(0.2, 1.0, tl) * (1 - del(1.7, 2.8, tl)) + 0.8 * del(v2, v2 + 0.9, tl) * (1 - del(v2 + 1.6, v2 + 2.8, tl)), bak = bump(v2 + 0.7, v2 + 1.9, tl), dopp = del(0.5, 1.0, tl) * (1 - del(1.2, 1.5, tl)), ut = del(1.9 + LANGD(29) + 0.4, 1.9 + LANGD(29) + 0.9, tl);
@@ -659,14 +659,17 @@ function ritaStrand(st, t) {
 const E = 'assets/ljud/effekter/';
 // Sanna 2026-11-11: inget "hello" och inget "sweet baby": hej = svenska tagningarna 1c–1f (växlar), hej då = 8c.
 let nh = 0;
+const ROSTMAPP = 'assets/ljud/roster/leoparden-bygger-i-sanden';   // + -en med ?en; skriven så att qa-scen.py hittar mappen
 const SPINNFIL = n => n === 1 ? `spinn-gullig-1${'cdef'[nh++ % 4]}` : n === 8 ? 'spinn-gullig-8c' : `spinn-gullig-${n}`;
+// engelska: hej (1) och hej då (8) ur spinn-gullig-en ("Hi!", "Bye-bye!", samma filnamn, gjorda för 053), resten samma spinn
+const SPINNMAPP = n => EN && (n === 1 || n === 8) ? 'spinn-gullig-en' : 'spinn-gullig';
 function ljud() {
   const ut = [];
   for (const r of RAD) {
-    if (!UPPSKATTAD) for (const [n, o] of r.malin || []) if (!SAKNAS.has(ROST[n - 1][0])) ut.push({ t: r.s + o, fil: `assets/ljud/roster/leoparden-bygger-i-sanden/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
+    if (!UPPSKATTAD) for (const [n, o] of r.malin || []) if (!SAKNAS.has(ROST[n - 1][0])) ut.push({ t: r.s + o, fil: ROSTMAPP + (EN ? '-en' : '') + `/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
     for (const [f, o, v] of r.ljud || []) {
       if (f.startsWith('spinn ')) { const n = KANSLA[f.slice(6)];
-        ut.push(SPINN ? { t: r.s + o, fil: E + `spinn-gullig/${SPINNFIL(n)}.m4a`, vol: 1.0 } : { t: r.s + o, fil: E + `spinn-fniss/spinn-fniss-${(n % 6) + 1}.m4a`, vol: 1.0, langd: 0.8, fade: 0.3 });
+        ut.push(SPINN ? { t: r.s + o, fil: E + `${SPINNMAPP(n)}/${SPINNFIL(n)}.m4a`, vol: 1.0 } : { t: r.s + o, fil: E + `spinn-fniss/spinn-fniss-${(n % 6) + 1}.m4a`, vol: 1.0, langd: 0.8, fade: 0.3 });
         continue; }
       ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: v ?? 1.2 });
     }

@@ -47,7 +47,9 @@ const LANGDER = Object.fromEntries([
 ['35-upp-pa-pallen-hopp', 2.01],
 ]);
 const g = t => +(0.35 + 0.072 * t.length).toFixed(2);
-export const ROST = [
+// EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-05
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : [
   ['01-kritan-ritar', 'Kritan ritar …'],
   ['02-vad-blir-det', 'Hm … vad blir det nu?'],
   ['03-leopard', 'Oj! En leopard!'],
@@ -88,8 +90,12 @@ export const ROST = [
 export const L = n => ROST[n - 1][1];
 export const SAKNAS = new Set(ROST.filter(r => !(r[0] in LANGDER)).map(r => r[0]));   // repliker utan tagning (stand-in-längd): hoppas över i ljudet
 // var ett ord börjar i en replik (s). Uppmätt (silencedetect) står i MATT; annars gissat ur var ordet står i texten.
-const MATT = { '14 korgen 0': 0.63, '16 vips 0': 1.80, '16 korgen 0': 2.62, '17 vips 0': 1.43, '17 korgen 0': 2.29, '21 vips 0': 0.05, '21 korgen 0': 0.88 };   // tagning a, whisper + silencedetect
+// MATT_EN: samma nycklar (de svenska orden i koden), tider på Shannys engelska ord (whisper -ml 1 + ljudnivån): vips = "Into",
+// korgen = "plop" i 16, 17, 21 (där äpplet landar) och "basket" annars, äpplen = "apples", korg = "basket", pall = "step stool"
+const MATT_EN = {};   // MATT_EN_029
+const MATT = EN ? MATT_EN : { '14 korgen 0': 0.63, '16 vips 0': 1.80, '16 korgen 0': 2.62, '17 vips 0': 1.43, '17 korgen 0': 2.29, '21 vips 0': 0.05, '21 korgen 0': 0.88 };   // tagning a, whisper + silencedetect
 export const ORD = (n, ord, nr = 0) => { const k = `${n} ${ord} ${nr}`; if (k in MATT) return MATT[k];
+  if (EN) throw new Error(`ORD saknas i MATT_EN: ${k}`);   // engelska: alla ordtider är uppmätta, ingen gissning ur svensk text
   const t = ROST[n - 1][2].toLowerCase(); let i = -1; for (let j = 0; j <= nr; j++) i = t.indexOf(ord, i + 1);
   return +(0.15 + (L(n) - 0.3) * i / t.length).toFixed(2); };
 
@@ -99,6 +105,8 @@ let nf = 0;   // fnisset: spinn-fniss 1 och 2 växlar ("hee hee"; 6 lät som "No
 const FNISS = o => [`spinn-fniss/spinn-fniss-${(nf++ % 2) + 1}`, o, 1.1];
 const VIND = o => ['vind-hatt/vind-hatt-3', o, 0.9];   // vindpusten som skakar loss äpplena (Sanna: äpplen faller av en anledning)
 // vindpustarna (s in i raden): [start, när äpplet lossnar, när det landar]
+// pausen efter 11: barnet säger tack på svenska; på engelska säger Shanny "Thank you, crayon!" själv (scenen läser samma tal)
+export const TACK_P = EN ? 1.0 : 2.5;
 export const PUST = { '3': [0.0, 0.7, 1.4], '4': [0.0, 0.6, 1.3], '7': [0.0, 0.6, 1.4], '12': [0.0, 0.6, 1.5] };
 // Riggens trappa och plocka (Sanna 2026-11-12: "no rigs to use for stairs and picking up stuff?"): pallen har två steg i riggens
 // steghöjd, leoparden går upp och ner med L.trappa (1,2 s per steg) och plockar, bär och lägger i äpplena med L.plockaDel.
@@ -144,8 +152,8 @@ export const RADER = [
     bild: 'Kritan kommer in och ritar korgens kontur i gräset framför leoparden (4 s, nära bild), sedan halvbild medan kritan väntar: gisspaus 3 s', ljudtext: 'kritan ritar', ansikte: 'nyfiken' },
   { id: '5b', d: 0.5 + L(10) + 0.5, plats: 'Samma → halvbild', malin: [[10, 0.5]], ljud: [['glitter/glitter-1', 0.0, 0.9]],   // korgen fylls i först
     bild: 'Den riktiga korgen fylls i inifrån, kritan flyger iväg. *Varsågod*', ljudtext: 'glitter', ansikte: 'förvånad' },
-  { id: '6', d: 0.3 + L(11) + 2.5 + L(12) + 1.2, plats: 'Halvbild', malin: [[11, 0.3], [12, 0.3 + L(11) + 2.5]],
-    ljud: [SP('nyfiken', 0.6 + L(11)), SP('förtjust', 0.4 + L(11) + 2.5 + L(12))],
+  { id: '6', d: 0.3 + L(11) + TACK_P + L(12) + 1.2, plats: 'Halvbild', malin: [[11, 0.3], [12, 0.3 + L(11) + TACK_P]],
+    ljud: [SP('nyfiken', 0.6 + L(11)), SP('förtjust', 0.4 + L(11) + TACK_P + L(12))],
     bild: 'Leoparden tittar på korgen, öronen reser sig. Paus 2,5 s: barnet säger tack. På *Tack!* nickar leoparden', ljudtext: 'nyfiket spinn, sedan förtjust spinn', ansikte: 'nyfiken → jätteglad' },
   { id: '7', d: 3.1 + L(13) + 0.8, plats: 'Halvbild', malin: [[13, 3.1]], ljud: [VIND(0.0), ['apple-studs/apple-studs-3', 1.4, 1.0], FNISS(2.0)],   // berättelsegranskningen: förvånad blink, fniss, kort paus, sedan Malin
     bild: 'En liten vindpust, ett äpple lossnar och landar mjukt på huvudet. Leoparden blundar och fnissar. **Leken (äpplet på huvudet)**', ljudtext: '`apple-studs`, fniss', ansikte: 'förvånad → fnissig (blundar)' },
@@ -196,6 +204,13 @@ export const RADER = [
 
 export const GLES = 1.2;   // extra luft på varje rad med en replik: 0,7 (020) → 1,2 s (Sanna 2026-11-12: längre klipp, 0,3–0,5 s kvar efter varje handling)
 for (const r of RADER) if (r.malin && !['01a', '01b', '5b', '9d'].includes(r.id)) r.d += GLES;
+
+// Engelska (Sanna 4/12: "Shanny is overall a bit too fast. In between lines need pauses and time for reactions."): rösten saktas
+// aldrig ner (minnet malin-taltempo). I stället PAUS_EN efter varje rad med en replik och ett reaktionsslag SLAG_EN (s) efter frågor och
+// händelser. Läggs sist i raden, så att allt inne i raden står kvar på sina tider. Inte i ritintrot (01a–01c). Bara EN (som 023, 024).
+export const PAUS_EN = 0.6;
+export const SLAG_EN = { '1': 0.5, '2': 0.6, '3': 0.6, '4': 0.8, '6': 0.4, '7': 0.6, '8': 0.4, '9': 0.6, '9b': 0.6, '9e': 0.4, '12': 0.6, '16': 0.6, '17': 0.4, '22': 0.4 };
+if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);
 // fniss högst fyra gånger per film och aldrig två rader i rad (Sanna 2026-11-11: zebran skrattade alldeles för mycket).
 // De andra fnissen blir ett förtjust spinn (litet glatt hopp), eller den känsla som står här; null = inget ljud (raden har redan ett spinn).
 // Berättelsegranskningen 2026-11-12: högst två fniss, skämtet med äpplet på huvudet (rad 7: förvånad blink, fniss, paus, Malin) och tittut (19).
