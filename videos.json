@@ -7794,5 +7794,13 @@
   "file": "produktion/youtube/shorts/gissa/export/gissa-traktor-en.mp4",
   "status": "granska",
   "name": "Guess the Drawing: tractor (engelska)"
+ },
+ "gissa-samling-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-samling-en-1205-1249.mp4",
+  "duration": 13.0,
+  "rendered": "2026-12-05 12:49 (Shanny, nya texter 4/12)",
+  "file": "produktion/youtube/shorts/gissa/export/gissa-bondgarden-samling-en.mp4",
+  "status": "granska",
+  "name": "Guess the Drawing: Where is the cow? (engelska)"
  }
 }
