@@ -7539,7 +7539,7 @@
  },
  "029-en": {
   "name": "Leoparden plockar äpplen (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -7717,6 +7717,10 @@
     "[cheerful] Up the step stool we go! Hop, hop!"
    ]
   ],
-  "manusAt": "2026-12-05 10:12"
+  "manusAt": "2026-12-05 10:12",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/029-en-1205-1145.mp4",
+  "duration": 281.1,
+  "rendered": "2026-12-05 11:47 (engelsk förhandsvisning (--snabb), Shanny, 0,6 s pauser + reaktionsslag)",
+  "file": "avsnitt/029-leoparden-plockar-applen/film/forhands-029-en.mp4"
  }
 }
