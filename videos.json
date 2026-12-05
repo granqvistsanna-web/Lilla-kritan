@@ -11189,5 +11189,12 @@
   "file": "produktion/youtube/shorts/rakna/01-snogubbens-knappar/scen/scen.mp4",
   "status": "granska",
   "name": "Räkna 01: Snögubbens knappar"
+ },
+ "036-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/036-en-1205-2313.mp4",
+  "duration": 272.1,
+  "rendered": "2026-12-05 23:13 (Engelska, --snabb: Shanny, längre pauser, hundens hej/hej då på engelska)",
+  "file": "avsnitt/036-hunden-ater-julmat/film/avsnitt-036-en.mp4",
+  "status": "granska"
  }
 }
