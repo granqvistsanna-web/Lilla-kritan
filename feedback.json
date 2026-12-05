@@ -17597,9 +17597,10 @@
   "sec": 18,
   "tags": [],
   "note": "no need for ring in this drawing",
-  "fixed": false,
+  "fixed": true,
   "at": 1796476807623,
-  "render": "2026-12-05 14:14 (Fix 3)"
+  "render": "2026-12-05 14:14 (Fix 3)",
+  "fixedAt": 1796496639540
  },
  "q7c7j2caf6mxafxzfl": {
   "ep": "073",
@@ -17607,9 +17608,10 @@
   "sec": 59,
   "tags": [],
   "note": "just kritan ritar något inte spetsigt",
-  "fixed": false,
+  "fixed": true,
   "at": 1796476868769,
-  "render": "2026-12-05 14:14 (Fix 3)"
+  "render": "2026-12-05 14:14 (Fix 3)",
+  "fixedAt": 1796496639540
  },
  "sgep4gxphimxafyg5l": {
   "ep": "073",
@@ -17617,9 +17619,10 @@
   "sec": 70,
   "tags": [],
   "note": "doesnt make sense bunny jump and more stars appear make it more clear",
-  "fixed": false,
+  "fixed": true,
   "at": 1796476890441,
-  "render": "2026-12-05 14:14 (Fix 3)"
+  "render": "2026-12-05 14:14 (Fix 3)",
+  "fixedAt": 1796496639540
  },
  "0qyuny4pcvmxafymqa": {
   "ep": "073",
@@ -17627,9 +17630,10 @@
   "sec": 76,
   "tags": [],
   "note": "reduce glitter",
-  "fixed": false,
+  "fixed": true,
   "at": 1796476898962,
-  "render": "2026-12-05 14:14 (Fix 3)"
+  "render": "2026-12-05 14:14 (Fix 3)",
+  "fixedAt": 1796496639540
  },
  "oyq0ngvw2vmxafzgjo": {
   "ep": "073",
@@ -17637,9 +17641,10 @@
   "sec": 106,
   "tags": [],
   "note": "maybe highlight more what spår look like",
-  "fixed": false,
+  "fixed": true,
   "at": 1796476937604,
-  "render": "2026-12-05 14:14 (Fix 3)"
+  "render": "2026-12-05 14:14 (Fix 3)",
+  "fixedAt": 1796496639540
  },
  "yhphin2hj4mxafzs0v": {
   "ep": "073",
@@ -17647,9 +17652,10 @@
   "sec": 107,
   "tags": [],
   "note": "focus more on guessing, who can make these spår",
-  "fixed": false,
+  "fixed": true,
   "at": 1796476952479,
-  "render": "2026-12-05 14:14 (Fix 3)"
+  "render": "2026-12-05 14:14 (Fix 3)",
+  "fixedAt": 1796496639540
  },
  "bwhj7ufu8lmxag0g29": {
   "ep": "073",
@@ -17657,9 +17663,10 @@
   "sec": 110,
   "tags": [],
   "note": "imporve animation of bird showing coming out ffrom behind roxk",
-  "fixed": false,
+  "fixed": true,
   "at": 1796476983633,
-  "render": "2026-12-05 14:14 (Fix 3)"
+  "render": "2026-12-05 14:14 (Fix 3)",
+  "fixedAt": 1796496639540
  },
  "rgbv3qmt8dmxag0tww": {
   "ep": "073",
@@ -17667,9 +17674,10 @@
   "sec": 137,
   "tags": [],
   "note": "polish ekorre rig",
-  "fixed": false,
+  "fixed": true,
   "at": 1796477001584,
-  "render": "2026-12-05 14:14 (Fix 3)"
+  "render": "2026-12-05 14:14 (Fix 3)",
+  "fixedAt": 1796496639540
  },
  "3rztk8ux9gmxae4cvs": {
   "ep": "012-en",
