@@ -346,7 +346,7 @@ async function bildruta(t) {
   // stående kaninen: kortet syns från öronen (rad 07) tills den har lagt sig
   const [x, y, z] = kaninPos(t), lagd = ligg(t);
   kanin.position.set(x, FIG.y, z); vik(FIG, FALL.e(FIG, t, 1)); kanin.position.y += y - (t < S('08') + 1 ? sank(t) : 0);
-  kanin.visible = t >= ORON[0] && lagd < 0.5;
+  kanin.visible = t >= ORON[0] && lagd < 0.5 && !(t >= S('22') && t < S('26'));   // polish: spårens, stenens och trädets bilder utan kaninens tass i kanten (rad 26 börjar med klipp)
   const tipp = k01((t - LAGG[0]) / (LAGG[1] - LAGG[0]));   // tippar över mot huvudets sida (vänster) i en liten båge
   kanin.rotation.z = 0.55 * tipp * tipp; kanin.position.y += 0.025 * Math.sin(Math.PI * tipp);
   if (kanin.visible) { const [f, p] = kaninen(t); L.rita(G, f, p); await FIG.textur(t); }
