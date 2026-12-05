@@ -6170,10 +6170,10 @@
   "file": "avsnitt/067-grodan-och-badbollen-i-boken/film/avsnitt-067-en.mp4"
  },
  "073": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-1205-1148.mp4",
-  "duration": 199.5,
-  "rendered": "2026-12-05 11:49 (Fix 1 (2026-12-05): stjärnfallet är den tredje stjärnan, med svans och utan gnistor (1:29), månen reagerar i en egen närbild (1:31), kaninen tippar över med klipp i landningen (2:22). Bara de bitarna är nyrenderade.)",
-  "file": "../../../../private/tmp/claude-501/s/455900832759/scratchpad/forhandsvisning-073-fix1.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-1205-1229.mp4",
+  "duration": 222.5,
+  "rendered": "2026-12-05 12:30 (Fix 2 (2026-12-05): god natt-biten 2:19–2:51 är ny: Malin frågar om kaninen ska sova, kritan ritar fågelboet (Flow tagning 4) och fågeln somnar i det, ekorren kryper in i ett hål i trädet, kaninen tippar över med klipp i landningen. Rad 31 är nu 'Är det skönt under täcket, kaninen?' (3:10). Sedan förut: stjärnfallet med svans (1:29), månen reagerar (1:31). Bara de bitarna är nyrenderade.)",
+  "file": "../../../../private/tmp/claude-501/s/455900832759/scratchpad/forhandsvisning-073-fix2.mp4",
   "status": "granska",
   "name": "073 Kaninen och stjärnorna i boken"
  },
