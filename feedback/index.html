@@ -32,6 +32,10 @@ button { font: inherit; color: inherit; }
   transition: background var(--t-color), color var(--t-color), box-shadow var(--t-color), transform var(--t-press) var(--spring); }
 .tab:hover { color: var(--ink); }
 .tab:active { transform: scale(var(--press-chip)); }
+.tabmenu summary { list-style: none; } .tabmenu summary::-webkit-details-marker { display: none; }
+.tabmenu .menu { position: fixed; z-index: 50; min-width: 200px; background: var(--thumb); border-radius: 16px; box-shadow: var(--shadow-1), 0 12px 32px rgba(0,0,0,.25); padding: var(--s-2); display: flex; flex-direction: column; }
+.tabmenu .menu button { border: 0; background: none; color: var(--ink); text-align: left; font: 500 14px var(--font-ui); padding: var(--s-4) var(--s-5); border-radius: 10px; cursor: pointer; display: flex; justify-content: space-between; gap: var(--s-5); }
+.tabmenu .menu button:hover, .tabmenu .menu button[aria-current="true"] { background: var(--wash); }
 .tab[aria-current="true"] { background: var(--thumb); color: var(--ink); box-shadow: var(--shadow-1); }
 .right { display: flex; gap: var(--s-6); align-items: center; justify-content: flex-end; }
 .updated { font-size: 12px; color: var(--ink-4); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -131,7 +135,7 @@ h2.sec:first-of-type { margin-top: 0; }
 
 /* Julkalendern */
 .jrow { grid-template-columns: 22px minmax(0, 1fr) 170px 40px; }
-.manus { margin-bottom: var(--s-7); } .manus table { width: 100%; border-collapse: collapse; font-size: 14px; } .manus td, .manus th { text-align: left; vertical-align: top; padding: var(--s-3) var(--s-4); border-top: 1px solid var(--hairline); }
+.manus { margin-bottom: var(--s-7); } .manus summary { list-style: none; cursor: pointer; margin: 0; } .manus summary::-webkit-details-marker { display: none; } .manus summary h2::before { content: "▸ "; color: var(--ink-4); } .manus[open] summary h2::before { content: "▾ "; } .manus[open] summary { margin-bottom: var(--s-4); } .manus table { width: 100%; border-collapse: collapse; font-size: 14px; } .manus td, .manus th { text-align: left; vertical-align: top; padding: var(--s-3) var(--s-4); border-top: 1px solid var(--hairline); }
 .manus th { font-weight: 500; color: var(--ink-4); border-top: 0; } .manus .nm { color: var(--ink-5); font: 12px var(--font-code); white-space: nowrap; } .manus .tg { color: var(--ink-4); font: 12px var(--font-code); }
 .jrow[disabled] { cursor: default; } .jrow[disabled]:hover { background: none; } .jrow[disabled] .name { color: var(--ink-5); }
 .jrow.done .name { color: var(--ink-3); }
@@ -225,8 +229,12 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
       <button class="tab" type="button" data-tab="granska">Att granska <span class="cnt" id="nGranska"></span></button>
       <button class="tab" type="button" data-tab="todo">Att göra <span class="cnt" id="nTodo"></span></button>
       <button class="tab" type="button" data-tab="publicera">Publicera <span class="cnt" id="nPub"></span></button>
-      <button class="tab" type="button" data-tab="jul">Jul <span class="cnt" id="nJul"></span></button>
-      <button class="tab" type="button" data-tab="engelska">Engelska <span class="cnt" id="nEng"></span></button>
+      <details class="tabmenu" id="tabmenu"><summary class="tab" id="tabmenuBtn"><span id="tabmenuLbl">Jul och engelska</span> <span class="cnt" id="nMenu"></span> ▾</summary>
+        <div class="menu">
+          <button type="button" data-tab="jul">Julkalendern <span class="cnt" id="nJul"></span></button>
+          <button type="button" data-tab="engelska">Engelska <span class="cnt" id="nEng"></span></button>
+        </div>
+      </details>
       <button class="tab" type="button" data-tab="shorts">Shorts <span class="cnt" id="nShorts"></span></button>
       <button class="tab" type="button" data-tab="alla">Alla videor</button>
       <button class="tab" type="button" data-tab="assets">Assets</button>
@@ -421,7 +429,12 @@ function route() {
   render();
 }
 window.addEventListener("hashchange", route);
-document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => go(b.dataset.tab)));
+document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { $("#tabmenu").open = false; go(b.dataset.tab); }));
+// the tab bar scrolls sideways on phones, so the menu is placed on the page, under its tab
+$("#tabmenu").addEventListener("toggle", () => { if (!$("#tabmenu").open) return; const r = $("#tabmenuBtn").getBoundingClientRect(), m = $("#tabmenu .menu");
+  m.style.top = r.bottom + 6 + "px"; m.style.left = Math.max(8, Math.min(r.left, innerWidth - 216)) + "px"; });
+document.addEventListener("click", e => { if (!e.target.closest("#tabmenu")) $("#tabmenu").open = false; });
+addEventListener("scroll", () => { $("#tabmenu").open = false; }, { passive: true });
 
 function render() {
   const isList = LISTS.includes(view);
@@ -432,7 +445,11 @@ function render() {
   $("#nJul").textContent = julDone() + "/24";
   $("#nEng").textContent = engWaiting() || "";
   $("#nShorts").textContent = shortsWaiting() || "";
-  document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-current", String(b.dataset.tab === (isList ? view : from))));
+  const cur = isList ? view : from, inMenu = ["jul", "engelska"].includes(cur);
+  document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-current", String(b.dataset.tab === cur)));
+  $("#tabmenuBtn").setAttribute("aria-current", String(inMenu));
+  $("#tabmenuLbl").textContent = cur === "jul" ? "Julkalendern" : cur === "engelska" ? "Engelska" : "Jul och engelska";
+  $("#nMenu").textContent = engWaiting() || "";
   for (const v of [...LISTS, "video"]) $("#v-" + v).hidden = v !== (isList ? view : "video");
   updated();
   if (view === "granska") renderGranska();
@@ -521,7 +538,7 @@ function renderEng() {
   put($("#engRows"), ENG.map(id => { const en = id + "-en", has = engHas(id), ok = julIsDone(en), c = openItems().filter(i => i.ep === en).length, v = V(en), hot = engManus(id);
     const step = !has ? "Inte påbörjad" : hot ? "Manus att godkänna" : v.manus && v.manusOk && !hasMedia(en) ? "Manus godkänt" : statusText(en);
     return `<button class="vrow jrow${ok ? " done" : ""}" type="button" ${has ? `data-go="${en}"` : "disabled"}><span class="tick${ok ? " on" : ""}" aria-label="${ok ? "Klar" : "Inte klar"}"></span>
-      <span class="name"><span class="num">${id}</span>&nbsp; ${esc(nameOf(id))}</span>
+      <span class="name"><span class="num">${id}</span>&nbsp; ${esc(nameOf(id) !== id ? nameOf(id) : nameOf(en).replace(/\s*\(engelska\)$/, ""))}</span>
       <span class="st">${has ? `<span class="dot ${hot ? "granska" : statusOf(en)}"></span>${esc(step)}` : esc(step)}</span>
       <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join(""));
 }
@@ -585,7 +602,9 @@ $("#afilters").addEventListener("click", e => { const b = e.target.closest("[dat
 $("#afilters").addEventListener("input", e => { if (e.target.id === "aq") renderAssets(); });
 
 /* ---------- one video ---------- */
-const nextOf = id => { const q = [...fresh(), ...waiting()].map(e => e.id).filter(x => x !== id); return q[0]; };
+const queueOf = () => { const q = [...new Set([...(document.querySelector(`#v-${from} .vcard, #v-${from} .vrow`) ? document.querySelectorAll(`#v-${from} .vcard[data-go], #v-${from} .vrow[data-go]`) : document.querySelectorAll(`#v-${from} [data-go]`))].map(b => b.dataset.go))].filter(x => ALL.find(e => e.id === x));
+  return q.length ? q : [...fresh(), ...waiting()].map(e => e.id); };
+const nextOf = id => { const q = queueOf(), i = q.indexOf(id); return i >= 0 ? q[i + 1] : q.find(x => x !== id); };
 function picked(id) { return items.filter(i => i.ep === id && i.pick).sort((a, b) => (b.at || 0) - (a.at || 0))[0]; }
 function renderVideo() {
   const id = view, v = V(id);
@@ -606,9 +625,9 @@ function renderVideo() {
   $("#file").textContent = v.file ? "Fil: " + v.file : "";
   $("#ytLink").hidden = !v.youtube; if (v.youtube) $("#ytLink").href = v.youtube;
   const m = v.manus;
-  put($("#manus"), m ? `<div class="panel manus"><div class="vhead"><h2 class="sec" style="margin:0">Manus</h2>${v.manusOk ? `<span class="pill ink">Godkänt ${esc(when(new Date(v.manusOk)))}</span><button class="btn ghost small" type="button" data-manus="0">Ångra</button>` : `<button class="btn small" type="button" data-manus="1"${db ? "" : " disabled"}>Godkänn manus</button>`}</div>
+  put($("#manus"), m ? `<details class="panel manus"${v.manusOk || hasMedia(id) ? "" : " open"}><summary class="vhead"><h2 class="sec" style="margin:0">Manus <span class="cnt">${m.length} repliker</span></h2>${v.manusOk ? `<span class="pill ink">Godkänt ${esc(when(new Date(v.manusOk)))}</span><button class="btn ghost small" type="button" data-manus="0">Ångra</button>` : `<button class="btn small" type="button" data-manus="1"${db ? "" : " disabled"}>Godkänn manus</button>`}</summary>
     <table><tr><th></th><th>Svenska</th><th>Engelska</th></tr>${m.map(([n, sv, en]) => { const t = /^(\[[^\]]*\])\s*(.*)$/.exec(en) || ["", "", en];
-      return `<tr><td class="nm">${esc(n)}</td><td>${esc(sv)}</td><td>${t[1] ? `<span class="tg">${esc(t[1])}</span> ` : ""}${esc(t[2])}</td></tr>`; }).join("")}</table></div>` : "");
+      return `<tr><td class="nm">${esc(n)}</td><td>${esc(sv)}</td><td>${t[1] ? `<span class="tg">${esc(t[1])}</span> ` : ""}${esc(t[2])}</td></tr>`; }).join("")}</table></details>` : "");
   const nx = nextOf(id); $("#nextBtn").textContent = nx ? "Klar, nästa →" : "Klar ✓";
   const key = id + "|" + (v.video || "") + "|" + (v.stills || []).map(s => s.src).join() + "|" + loaded;
   if (key !== shownVideo) {
@@ -710,7 +729,7 @@ document.addEventListener("click", async e => {
   if (btn.dataset.armed !== "1") { btn.dataset.armed = "1"; btn.textContent = "Ta bort?"; setTimeout(() => { if (btn.isConnected) { btn.dataset.armed = ""; btn.textContent = "×"; } }, 2500); return; }
   try { await db.doc("feedback/" + btn.dataset.del).delete(); } catch (err) { toast("Kunde inte ta bort"); }
 });
-$("#nextBtn").addEventListener("click", () => { markSeen(view); const n = nextOf(view); go(n || "granska"); });
+$("#nextBtn").addEventListener("click", () => { markSeen(view); const n = nextOf(view); go(n || from); });
 $("#backBtn").addEventListener("click", () => go(from));
 $("#approveBtn").addEventListener("click", async () => {
   if (!db) return;
@@ -721,7 +740,7 @@ $("#approveBtn").addEventListener("click", async () => {
   renderVideo();
 });
 document.addEventListener("click", async e => {   // Godkänn manus / Ångra: manusOk sparas som vilken videoändring som helst (GitHub, annars webbläsaren → lk-lokal)
-  const b = e.target.closest("[data-manus]"); if (!b || !db) return; b.disabled = true;
+  const b = e.target.closest("[data-manus]"); if (!b || !db) return; e.preventDefault(); b.disabled = true;
   try { await db.doc("videos/" + view).update({ manusOk: b.dataset.manus === "1" ? Date.now() : null }); toast(b.dataset.manus === "1" ? "Manus godkänt" : "Godkännandet borttaget"); }
   catch (err) { toast("Kunde inte spara: " + (err.message || err)); }
   renderVideo();
