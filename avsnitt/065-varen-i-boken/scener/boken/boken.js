@@ -380,7 +380,9 @@ const VATTNA = { rod: [S('14') + 0.1, UPP.rod], gul: [S('15') + 1.0, UPP.gul], l
 // musens platser och promenader (storyboardens MUSPOS): till vänster om blomman den vattnar, kannan i höger hand
 const GA = [[S('13') + 3.0, S('14') - 0.05, 'start', 'rod'], [S('15') - 0.7, S('15') + 0.9, 'rod', 'gul'], [S('19') - 0.7, S('19') + 0.9, 'gul', 'lila'],
   [S('20b') + 1.0, S('20b') + 2.4, 'lila', 'blommor'], ...(INSEKTER === 'tulpan' ? [] : [[S('26b') + 1.5, S('26b') + 3.0, 'blommor', 'start']])];   // tulpan: musen stannar till höger om den lila (hemma skymde den djuren)   // 21: kameran följer med, pausen stilla; 26b: hem efter "Hej då, blommorna!"
-const SKUTT = [{ t0: S('12b') + 0.15, d: 0.38, h: 0.03 }, { t0: S('12b') + 0.6, d: 0.34, h: 0.022 }];   // två små glädjeskutt
+const SVAR25 = MAL('25', 57) + LN(57) + 0.3;   // Sanna 5/12 4:11: musen svarar på "Eller hur?" med två glada skutt och svansen
+const SKUTT = [{ t0: S('12b') + 0.15, d: 0.38, h: 0.03 }, { t0: S('12b') + 0.6, d: 0.34, h: 0.022 },   // två små glädjeskutt
+  { t0: SVAR25, d: 0.38, h: 0.03 }, { t0: SVAR25 + 0.45, d: 0.34, h: 0.022 }];
 function musPos(t) {
   let [x, z] = t < IN.t1 ? [lerp(IN.fran[0], IN.till[0], gaM(IN, t)), lerp(IN.fran[1], IN.till[1], gaM(IN, t))] : MUSPOS.start, y = 0;
   for (const [a, b, f, g] of GA) { if (t >= b) [x, z] = MUSPOS[g]; else if (t >= a) { const u = (t - a) / (b - a), m = 0.12 * u + 0.88 * mjuk(u);
@@ -431,12 +433,12 @@ function siffror(t) {
 // ---- musens rörelser per rad ----
 const BU = n => L.blanda('neutral', n, 1);
 const OPPEN = { ...L.param('jatteglad'), glad: [0, 0] };   // glad med öppna ögon och munnen synlig (Sannas regel)
-// vinkar: armen bakom kroppen, snett upp och ut förbi kanten (som 034:s mus, 86° ± 12°); hej då lite högre och tydligare
+// vinkar: armen framför kroppen (Sanna 2026-12-05, som uppslag.js vink(), 063 en: "arm goes behind body"), snett upp och ut förbi kanten; hej då lite högre och tydligare
 function vink(f, p, tl, d, i, stor) {   // armens hela vinkel (uttrycket + posen) blir 70° ± 14°: snett upp och ut förbi kroppens kant
   if (tl < 0 || tl > d) return [f, p];
   const upp = mjuk(Math.min(tl / 0.4, (d - tl) / 0.4)), s = Math.sin(2 * Math.PI * 1.2 * tl), [a, b] = stor ? [76, 16] : [70, 14];
   const f2 = L.blanda(f, OPPEN, upp * 0.8); f2.armar = f.armar.map(v => lerp(v, 8, upp));   // den andra armen vilar
-  const armar = [...p.armar], fram = [...(p.fram || [0, 0])]; armar[i] = lerp(armar[i], a + b * s - f2.armar[i], upp); armar[1 - i] *= 1 - upp; fram[i] = 0;
+  const armar = [...p.armar], fram = [...(p.fram || [0, 0])]; armar[i] = lerp(armar[i], a + b * s - f2.armar[i], upp); armar[1 - i] *= 1 - upp; fram[i] = 1;
   return [f2, { ...p, armar, fram, luta: (p.luta || 0) + (i ? -1 : 1) * upp * (1.5 + 1.0 * s) }];
 }
 // reaktionsslaget i radens slut: aldrig samma uttryck som raden före (Sanna 28/11, alla bokavsnitten: "lots of expressions")
@@ -496,7 +498,8 @@ function musen(t) {
     case '24b': case '24c': case '24d': f = L.blanda(BU('glad'), 'kawaii', id === '24d' ? 0.4 : 0.9); f.titt = [-12, -10]; p.rikt = -0.5; break;
     case '24f3': f = BU('nyfiken'); f.titt = [lerp(-6, -13, mjuk(tl / 0.9)), -12]; p.rikt = lerp(-0.15, -0.5, mjuk(tl / 0.9)); p.upp = 0.25; break;   // ser efter mamman: upp åt vänster, dit hon flög
     case '24f': { const k = mjuk((tl - 0.7) / 0.45); f = L.blanda(BU('forvanad'), 'kawaii', k); f.titt = [-11, -11]; p.rikt = -0.45; p.upp = 0.25; break; }   // ser ungarna
-    case '25': { const k = mjuk((tl - 0.1) / 0.7); f = { ...f, titt: [-9 * (1 - k), -10 * (1 - k)] }; p.rikt = -0.35 * (1 - k); break; }   // från boet till oss; säger något i slutet (reaktionen OPPEN)
+    case '25': { const k = mjuk((tl - 0.1) / 0.7), g = bump(SVAR25 - 0.2, SVAR25 + 1.7, t, 0.3); f = { ...f, titt: [-9 * (1 - k), -10 * (1 - k)] }; p.rikt = -0.35 * (1 - k);   // från boet till oss
+      f = L.blanda(f, OPPEN, g); p.svans = 16 * g * Math.sin(2 * Math.PI * 2.2 * (t - SVAR25)); break; }   // svarar glad med skutt (SKUTT), svansen viftar
     case '25b': { const sv = SVAR('25b', 58) - r.s; [f, p] = nick(f, p, tl - sv); f = L.blanda(f, OPPEN, bump(sv, sv + 1.4, tl)); break; }
   }
   for (const [a, b, i, stor] of HEJ) [f, p] = vink(f, p, t - a, b - a, i, stor);
@@ -657,13 +660,11 @@ async function bildruta(t) {
   // kannan: ligger platt där kritan ritade den, reser sig, glider till handen; ställs tillbaka i gräset (rad 20)
   const K = KANNA_K, ke = fallE(K);
   K.m.scale.setScalar(1); K.m.position.set(K.x, K.y, K.z); K.m.material.emissive.setScalar(0); K.m.visible = t >= KANNA_KLAR - 0.05 && (t < GLIDA[1] || t >= SLAPP);
-  // Sanna 30/11 1:13 "no fold up effect": teckningen står numera upp, så kortet som låg platt och reste sig under övertoningen såg bara ut som en
-  // övertoning. Nu tar kortet över stående, fälls bakåt (0,26 s) och slår upp med en tydlig efterstudsning
-  if (t < GLIDA[1]) { const u = Math.max(0, t - KANNA_UPP), ligg = mjuk((t - KANNA_UPP + 0.36) / 0.26) * (u > 0 ? Math.exp(-8 * u) * Math.cos(12 * u) : 1);
-    K.m.rotation.x = -1.4 * ligg; K.m.position.y = SIDA + 0.0025 * k01(ligg); }
+  // Sanna 5/12 1:13 "kannan fälls fortfarande upp, ta bort det": kortet tar över stående efter teckningen och står bara kvar, ingen fällning
+  if (t < GLIDA[1]) { K.m.rotation.x = 0; K.m.position.y = SIDA; }
   else { if (KNED) { K.m.position.set(KNED.x, K.y, KNED.z); K.m.scale.setScalar(KHAND); K.m.material.emissive.setScalar(KLJUS * (1 - mjuk((t - SLAPP - NER_D - 0.5) / 1.5))); }   // nedställd: samma storlek som i handen, ljuset tonas sakta tillbaka
     vik(K, t >= K.ner ? 1 - mjuk((t - K.ner) / 0.35) : 1); }   // fälls som de andra korten (fallE ger 0 utan upp)
-  K.flik.visible = K.m.visible && (t > KANNA_UPP + 0.1 && t < GLIDA[0] || t >= SLAPP + NER_D * 0.7) && t < K.ner + 0.1;
+  K.flik.visible = K.m.visible && (t > KANNA_KLAR && t < GLIDA[0] || t >= SLAPP + NER_D * 0.7) && t < K.ner + 0.1;
   if (KNED && t >= SLAPP) { K.flik.position.set(KNED.x + FLIK_DX * KHAND, K.flik.position.y, KNED.z + 0.004); K.flik.scale.setScalar(KHAND); }
   else { K.flik.position.set(K.x + FLIK_DX, K.flik.position.y, K.z + 0.004); K.flik.scale.setScalar(1); }
   // boet i lövträdets grenklyka, fälls med trädet; glimtar på "fågelbo" och "Hej då, fågelboet!"

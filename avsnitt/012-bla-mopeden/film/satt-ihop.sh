@@ -5,13 +5,13 @@
 set -e
 cd "$(dirname "$0")/.."
 # Engelska (The Blue Song, 2026-12-05): film/satt-ihop.sh en [ut] [bredd], efter render.mjs intro --en och render.mjs scener/<scen> --en [--snabb] för alla fem.
-# en/sang.m4a oklippt från 19,3 s, den engelska jingeln, -en-filerna och prenumerera-en. Scenlängderna följer KARTA_EN i scener/varld.js. Sången (2:16) tar slut
-# 3,4 s före slutet-scenen, så kortet och outrot går bara med sina effekter. Utan en är allt som förut.
+# en/sang.m4a oklippt från 19,3 s, den engelska jingeln, -en-filerna och prenumerera-en. Scenlängderna följer KARTA_EN i scener/varld.js. Sången (2:50) tar slut
+# under prenumerera-kortet; outrot går bara med sina effekter. Utan en är allt som förut.
 X=; JINGEL=intro/jingel.m4a; SANG=sang.m4a; IL=8.7; [ "$1" = en ] && { X=-en; JINGEL=../../format/jingel-en.m4a; SANG=en/sang.m4a; IL=7.733; shift; }   # IL: introts längd (det engelska är 7,73 s)
 UT=${1:-film/avsnitt-012$X-forhandsvisning.mp4}; BREDD=${2:-1280}; HOJD=$((BREDD*9/16))
 PREN=../../produktion/youtube/prenumerera; SD=$(python3 -c "print(round(($IL+10.6)*1000))")   # sången börjar efter introt och kritan-ritar
 DELAR=(intro/intro:8.7 scener/kritan-ritar/kritan-ritar:10.6 scener/ralsen/ralsen:88.9 scener/discot/discot:28.5 scener/slutet/slutet:35.8 $PREN/prenumerera:6.7 scener/outro/outro:6.9)
-[ -n "$X" ] && DELAR=(intro/intro-en:$IL scener/kritan-ritar/kritan-ritar-en:10.6 scener/ralsen/ralsen-en:71.8 scener/discot/discot-en:32.856 scener/slutet/slutet-en:33.844 $PREN/prenumerera-en:6.7 scener/outro/outro-en:6.9)
+[ -n "$X" ] && DELAR=(intro/intro-en:$IL scener/kritan-ritar/kritan-ritar-en:10.6 scener/ralsen/ralsen-en:93.9 scener/discot/discot-en:37.797 scener/slutet/slutet-en:37.103 $PREN/prenumerera-en:6.7 scener/outro/outro-en:6.9)
 T=film/.tmp; rm -rf $T; mkdir -p $T; ST="aformat=sample_rates=48000:channel_layouts=stereo"
 vin=(); vf=""; vl=""; ain=(); fx=""; al=""; n=0; t=0
 for d in "${DELAR[@]}"; do f=${d%%:*}; l=${d##*:}; ms=$(python3 -c "print(round($t*1000))")

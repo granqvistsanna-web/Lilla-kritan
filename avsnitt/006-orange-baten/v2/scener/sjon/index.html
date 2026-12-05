@@ -399,6 +399,7 @@ window.ready = (async () => {
   rita(q ? +q - E0 : 0);
   return true;
 })();
+enScen({ svepIn: true });   // ?en: den engelska tagningen (kit.js); kritan-ritar faller bort, så sjön öppnar med svepet
 const start = performance.now();
 (function loop() { if (!window.stilla && B) rita(((performance.now() - start) / 1000) % DURATION); requestAnimationFrame(loop); })();
 </script>

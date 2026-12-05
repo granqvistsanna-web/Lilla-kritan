@@ -837,6 +837,7 @@ function kritiris(t) {
   const ring = 'M' + Array.from({ length: 145 }, (_, j) => { const a = j / 144 * 2 * Math.PI, rr = r * (1 + 0.07 * Math.sin(9 * a + t * 0.8)); return `${(cx + rr * Math.cos(a)).toFixed(1)} ${(cy + rr * Math.sin(a)).toFixed(1)}`; }).join('L') + 'Z';
   fdUt.innerHTML = `<path d="M-50 -50H1970V1130H-50Z ${r > 1 ? ring : ''}" fill="#101010" fill-rule="evenodd"/>` + (r > 1 ? `<path d="${ring}" fill="none" stroke="#fff8e0" stroke-width="${Math.min(14, r / 4)}" stroke-linejoin="round"/>` : '');
 }
+const FD_STEG = [[1, 0, 0, 0], [0.5, 1, 0, 0], [1, 0, 1, 0], [0.8, 0, 0, 1]];   // per takt: [gung, steg åt sidan (två slag), hopp, böj]
 function fdans(t) {
   const u = t - MUSIK_DISCO, n = FDANS.findIndex(([a, b]) => u >= a && u < b), s = FDANS[n];
   fdSvg.style.display = s ? '' : 'none'; if (!s) return; kritiris(t);
@@ -850,20 +851,26 @@ function fdans(t) {
     e.setAttribute('transform', `translate(${x} ${y}) rotate(${(12 * Math.sin(k * 3)).toFixed(1)}) scale(${(sk * p).toFixed(3)})`); }
   vannerRita(n ? u : -1, t);
   const o = A.mun.reduce((m, [x, e]) => Math.max(m, Math.sin(Math.PI * clamp((t - x + 0.04) / (e - x + 0.08)))), 0);   // sjunger svaren, som märket
-  fdFig.forEach((F, i) => { let [x, y, sk, fran, x2 = x] = fig[i] ?? [0, 0, 0, 1e9]; const [hx, hy, R] = F.typ.huvud, fot = F.typ.fot, kom = n === 0 && i === 0;
+  fdFig.forEach((F, i) => { let [x0, y, sk, fran, x2 = x0] = fig[i] ?? [0, 0, 0, 1e9]; const [hx, hy, R] = F.typ.huvud, fot = F.typ.fot, kom = n === 0 && i === 0;
     if (n && u > VAN_T) { const h = vanHem(u), s1 = VAN_S1S[i], xx = VAN_X[2 * i] - s1 * (fot[0] + fot[1]) / 2;   // in över sin kloss, som sedan lyfter upp den
-      x = lerp(i ? x : x2, xx, h); x2 = x; sk = lerp(sk, s1, h); y = Math.min(y, VAN_TOPP + vanDy(u)); }
+      x0 = lerp(i ? x0 : x2, xx, h); x2 = x0; sk = lerp(sk, s1, h); y = Math.min(y, VAN_TOPP + vanDy(u)); }
     const p = kom ? 1 : fran <= a ? 1 : fdPop(u - fran), syns = u >= fran && p > 0.02;
     F.g.style.display = F.sk.style.display = syns ? '' : 'none'; if (!syns) return;
-    // tyngden ner på slaget, gunget på två slag, och lutningen (skeva) hänger efter. Gemenen är spegelvänd och lite efter.
-    const d = u / SLAG - i * 0.1, sp = i === 1 ? -1 : 1, tyngd = Math.cos(2 * Math.PI * d), gung = sp * Math.sin(Math.PI * d), efter = sp * Math.sin(Math.PI * (d - 0.24));
+    // Dansen i takt (lk-figur 3c; Sanna 2026-12-05: "better dance moves, more fluid motion", "improve dancing"): tyngden landar på slaget (längst ut och
+    // lägst), lutningen följer 0,22 slag efter och skevningen 0,4 slag efter, i fas, utan fjäder. Ett nytt steg varje takt som glider in över ett halvt slag
+    // (FD_STEG). Gemenen gör samma sak åt samma håll, 0,12 slag efter.
+    const x = u / SLAG - i * 0.12, sid = k => Math.sin(Math.PI / 2 * Math.cos(Math.PI * k)), ner = (1 + Math.cos(2 * Math.PI * x)) / 2;
+    const tk = Math.floor(x / 4), glid = inUt(clamp((x / 4 - tk - 0.875) / 0.125)), [wg, ws, wh, wb] = FD_STEG[tk & 3].map((v, j) => lerp(v, FD_STEG[(tk + 1) & 3][j], glid));
     const H = hopp.map(h => fdHopp(u - h - i * 0.03)); let hj = 70 * sk * Math.max(...H.map(v => v[0])), str = H.reduce((v, w) => v + w[1], 0), dx = 0;
     if (kom) { const k = u - fran, m = clamp(k / 0.74);   // två mjuka skutt in från vänster på "Nu kommer"
       dx = -1250 * (1 - m) ** 1.5; hj += 110 * Math.abs(Math.sin(2 * Math.PI * m)); str -= 0.06 * bage((k - 0.31) / 0.16) + 0.06 * bage((k - 0.72) / 0.26); }
-    const px = lerp(x, x2, inUt(clamp((u - hopp[0] + 0.12) / 0.46))) + dx + 26 * sk * gung, luft = clamp(1 - hj / 60);
-    const sy = sk * p * (1 - 0.035 * tyngd * luft + str), sx = sk * p * (1 + 0.025 * tyngd * luft - 0.5 * str);
-    F.g.setAttribute('transform', `translate(${px.toFixed(1)} ${(y - hj).toFixed(1)}) rotate(${(5 * gung).toFixed(2)}) skewX(${(-4 * efter).toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(0 ${-FD_FOT})`);
-    for (const [k, v] of Object.entries({ cx: px + sk * p * (fot[0] + fot[1]) / 2, cy: y + 4, rx: sk * p * (170 + (fot[1] - fot[0]) / 2) * (1 - hj / 400), ry: 50 * sk * p, opacity: clamp(1 - hj / 260) })) F.sk.setAttribute(k, v.toFixed(3));
+    const ds = (n && u > VAN_T ? 1 - 0.7 * vanHem(u) : 1) * (kom ? inUt(clamp((u - fran - 0.74) / 0.6)) : 1) * clamp(1 - hj / 30);   // lugnare på klossarna, efter skuttet in och i sångens egna hopp
+    const sida = ds * (wg * 30 * sid(x) + ws * 46 * sid(x / 2)), rot = ds * (wg * 4 * sid(x - 0.22) + ws * 2.5 * sid(x / 2 - 0.22)), skev = -ds * ((3 + 2 * wb) * sid(x - 0.4) + ws * 2 * sid(x / 2 - 0.4));
+    const lyft = ds * sk * (10 * (1 - ner) + wh * 38 * bage(((x % 2 + 2) % 2 - 1.4) / 0.6)), luft = clamp(1 - (hj + lyft) / 60), djup = (0.03 + 0.02 * wb) * ds * ner * luft;   // hoppet: ett per två slag, landar på slaget
+    const px = lerp(x0, x2, inUt(clamp((u - hopp[0] + 0.12) / 0.46))) + dx + sk * sida, hh = hj + lyft;
+    const sy = sk * p * (1 - djup + str), sx = sk * p * (1 + 0.75 * djup - 0.5 * str);
+    F.g.setAttribute('transform', `translate(${px.toFixed(1)} ${(y - hh).toFixed(1)}) rotate(${rot.toFixed(2)}) skewX(${skev.toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(0 ${-FD_FOT})`);
+    for (const [k, v] of Object.entries({ cx: px + sk * p * (fot[0] + fot[1]) / 2, cy: y + 4, rx: sk * p * (170 + (fot[1] - fot[0]) / 2) * (1 - hh / 400), ry: 50 * sk * p, opacity: clamp(1 - hh / 260) })) F.sk.setAttribute(k, v.toFixed(3));
     const blundar = (u + 1 + i * 0.4) % 2.6 > 2.44;
     for (const [oga, glimt] of F.ogon) { oga.setAttribute('cy', hy); oga.setAttribute('ry', R); oga.style.display = glimt.style.display = blundar ? 'none' : ''; }
     for (const e of F.lock) e.style.display = blundar ? '' : 'none';

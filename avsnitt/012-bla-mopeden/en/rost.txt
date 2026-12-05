@@ -1,0 +1,3 @@
+01-look  [curious] Look!
+02-a-blue-train  [happy] A blue train!
+03-lets-go  [happy] Let's go!

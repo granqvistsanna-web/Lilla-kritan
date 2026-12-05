@@ -88,7 +88,7 @@ Utsnitt: **H** helbild, **HB** halvbild, **N** närbild på ansiktet, **D** deta
 | 5 | **H** (kritan kommer in), sedan **D** på marken framför pandan: kritan ritar bollens kontur, gisspaus 3 s | Titta! Kritan ritar något på marken. | `krita-ritar` |
 | 6 | **D:** bollen fylls i och guppar en gång. Sedan **N:** kawaii-ögon, öronen reser sig. Kritan flyger ut | En boll! Varsågod, pandan. | `glitter`, förtjust ljud |
 | 6c | **HB.** Pandan tittar på bollen och nickar direkt | Tack, kritan! | glatt ljud |
-| 6d | **D** på bollen. I pausen på 3 s **HB:** pandan kastar upp bollen, den studsar två gånger på huvudet och faller ner på marken (Sanna 2026-11-28). **D:** bollen guppar på "Röd!" | Vilken färg har bollen? *(paus 3 s)* Röd! En röd boll med gula ränder. | `tass`, `swoosh`, `boing`, fniss |
+| 6d | **D** på bollen. I pausen på 3 s **HB:** pandan kastar upp bollen, den studsar två gånger på huvudet och faller ner på marken (Sanna 2026-11-28). **D:** bollen guppar på "Röd!" | Vilken färg har bollen? *(paus 3 s)* Röd! En röd boll. | `tass`, `swoosh`, `boing`, fniss |
 | 7 | **D** på tassen som puffar bollen, sedan **H:** bollen far upp i en liten båge, landar och studsar två gånger. **N:** fnissig, öronen vippar | *(när bollen landat)* Oj! Du puffar på bollen med tassen! | `tass`, `boing`, fniss |
 | 8 | **HB.** Utbytet: pandan säger ett ljud, bollen guppar, pandan igen, bollen igen | – *(tyst, Malin säger inget)* | pandan – `boing` – pandan – `boing` |
 | 9 | **H.** Pandan puffar en gång till, bollen landar i gungandens sadel och gungar med. **N:** förvånad, sedan fnissig. Bollen rullar ner och tillbaka till pandan | *(när den gungar)* Oj! Bollen gungar på gunganden! Gung, gung, bollen! | `tass`, `gung-knarr`, förvånat ljud |

@@ -9,14 +9,15 @@
 # `node scener/render.mjs intro --en`) → film/avsnitt-006-en.mp4, med en/sang.m4a (oklippt, bara slutet tonas ut som i den svenska)
 # och scenernas -en-filer. Storyboardens tider görs om till den engelska tagningen med samma karta som kit.js (paren i en/rader.txt);
 # bilder i ett hopp i kartan (15e, klappet, som den engelska tagningen saknar) faller bort. Utan `en` är allt som förut.
-# Funkversionen: `film/satt-ihop.sh en-funk [--snabb]` efter `render.mjs … --en=funk` → film/avsnitt-006-en-funk.mp4, med
-# en/sang-funk.m4a och en/rader-funk.txt och scenernas -en-funk-filer (introt är det engelska). Reggaeversionen rörs inte.
+# Sedan 2026-12-05 är den engelska tagningen funkversionen (en/sang.m4a, en/rader.txt). Den gamla reggaen (publicerad 4 dec):
+# `film/satt-ihop.sh en-reggae [--snabb]` efter `render.mjs … --en=reggae` → film/avsnitt-006-en-reggae.mp4, med
+# en/sang-reggae.m4a, en/rader-reggae.txt och scenernas -en-reggae-filer (introt är det engelska).
 set -e
 cd "$(dirname "$0")/.."
 X=; SANG=sang-klippt.m4a; UT=film/avsnitt-006-grovklipp.mp4
 RADER=en/rader.txt; ENSANG=en/sang.m4a; IX=-en
 [ "$1" = en ] && { X=-en; UT=film/avsnitt-006-en.mp4; shift; }
-[ "$1" = en-funk ] && { X=-en-funk; UT=film/avsnitt-006-en-funk.mp4; RADER=en/rader-funk.txt; ENSANG=en/sang-funk.m4a; shift; }
+[ "$1" = en-reggae ] && { X=-en-reggae; UT=film/avsnitt-006-en-reggae.mp4; RADER=en/rader-reggae.txt; ENSANG=en/sang-reggae.m4a; shift; }
 T=film/.tmp$X; rm -rf $T; mkdir -p $T
 V="-c:v libx264 -pix_fmt yuv420p -r 30"; S=1920:1080
 # --snabb: förhandsvisning i 960 × 540 med snabb kodning (scenerna gärna renderade med render.mjs --snabb)

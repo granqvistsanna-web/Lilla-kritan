@@ -377,8 +377,16 @@ async function kor(g) {
       return { dx: r * lerp(b.dx0, b.dx, inUt(del([b.t0, b.t1], tt))), dy: 12 * Math.sin(tt * 3.4) * s, vrid: 2.5 * Math.sin(tt * 3.4 - 1) * s, ben: 0 };
     }
     if (L.typ === 'flyga') {
-      const dx = 1500 * BRED * k * k, upp = Math.max(0, dx - 250);
-      return { dx: r * dx, dy: -0.5 * upp, vrid: -12 * r * clamp(upp / 250), ben: 0 };
+      const dx = 1500 * BRED * k * k, upp = Math.max(0, dx - 250), tt = t - T.liv[0];
+      // flax: bildens sving (vingen) slår 4 gånger i sekunden, uppslaget långsammare än nedslaget (som 043:s fåglar)
+      const f = (tt * 4) % 1, slag = f < 0.6 ? f / 0.6 : 1 - (f - 0.6) / 0.4;
+      return { dx: r * dx, dy: -0.5 * upp, vrid: -12 * r * clamp(upp / 250), ben: 0, sving: L.flax ? L.flax * inUt(slag) * clamp(tt / 0.3) : 0 };
+    }
+    // drake: dansar i vinden (lutar fram och tillbaka kring snörets fäste nedtill), stiger och seglar ut uppe till höger
+    if (L.typ === 'drake') {
+      const tt = t - T.liv[0], ut = inUt(clamp((k - 0.3) / 0.7));
+      return { dx: r * (60 * Math.sin(tt * 1.6) + 1300 * BRED * ut), dy: -90 * inUt(clamp(tt / 1.2)) - 25 * Math.sin(tt * 2.6) - 1000 * ut,
+        vrid: 10 * Math.sin(tt * 2.3) * clamp(tt / 0.6), ben: 0 };
     }
     // yra: saken står kvar; lite sand yr upp ur den vid liv.puffar (sekunder) från punkterna i liv.sand och lägger sig igen
     if (L.typ === 'yra') {
@@ -523,7 +531,7 @@ async function kor(g) {
     ...(FL ? [{ t: T.flagga[0], fil: effekt('pop'), vol: 0.6 }, { t: T.flagga[0] + 0.2, fil: effekt('sus'), vol: 0.8, fade: 0.6, langd: 2.8 }] : []),
     ...(g.liv?.typ === 'skuttaut' ? Array.from({ length: (g.liv.hopp ?? 5) - 1 }, (_, i) => ({   // varje skutt, svagare ju längre bort
       t: T.liv[0] + (i + 0.32) * (T.liv[1] - T.liv[0]) / (g.liv.hopp ?? 5), fil: effekt('hopp-mjuk'), vol: 0.9 - 0.12 * i })) : []),
-    ...(g.liv?.ljud ? [{ t: T.liv[0] + (g.liv.pick ?? 0) * 0.6, fil: effekt(g.liv.ljud), loop: true, langd: T.liv[1] - T.liv[0] - (g.liv.pick ?? 0) * 0.6, vol: 1.5, fade: 0.6 }] : []),
+    ...[g.liv?.ljud ?? []].flat().map(l => ({ t: T.liv[0] + (g.liv.pick ?? 0) * 0.6, fil: effekt(l), loop: true, langd: T.liv[1] - T.liv[0] - (g.liv.pick ?? 0) * 0.6, vol: 1.5, fade: 0.6 })),   // ljud: en effekt eller flera samtidigt
     ...Array.from({ length: g.liv?.pick ?? 0 }, (_, i) => ({ t: T.liv[0] + i * 0.6 + 0.3, fil: effekt('pick'), vol: 1.5 })),   // näbben i marken
     ...BANA.filter(b => b.ljud).map(b => ({   // studsa: ljudet när skuttet landar; kor: i början, eller mitt på guppet; hall: när sanden börjar rinna
       t: T.liv[0] + (g.liv.typ === 'studsa' ? b.t1 : b.hopp === 'hall' ? b.t0 + 0.3 * (b.t1 - b.t0) : b.hopp ? (b.t0 + b.t1) / 2 : b.t0), fil: effekt(b.ljud), vol: 1.5 })),

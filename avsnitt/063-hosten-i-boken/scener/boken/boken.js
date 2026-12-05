@@ -303,6 +303,11 @@ const LOV_AV_ALLA = [LOV_AV - 0.25, LOV_AV, LOV_AV + 0.25];   // alla tre faller
 const GASPA = MAL('23b', 65) + LN(65) + 0.3, VINKA = MAL('25', 72) + 0.3, LIGG0 = MAL('25', 72) + LN(72) + VINK_EFTER;
 const HEJUPP = t => bump(VINKA - 0.5, LIGG0 + 0.6, t, 0.45);   // reser sig upp ur högen medan den vinkar, så att armen syns över löven
 const VINK = (id, n, d = 1.8) => [MAL(id, n) + 0.3, d];
+// rad 07 (Sanna 5/12, 0:38 "polish wave"): vinkar högt med armen framför kroppen, tassen uppe bredvid huvudet (riggens vink(), 55°, blev en stump
+// vid magen). Armen glider fram framför kroppen medan den lyfts (fram följer lyftet, inget hopp i lagren) och svänger 100° ± 24°.
+const vinkHog = (f, p, tl, d) => { if (tl < 0 || tl > d) return [f, p];
+  const upp = mjuk(Math.min(tl / 0.45, (d - tl) / 0.45)), s = Math.sin(2 * Math.PI * 1.4 * tl);
+  return [f, { ...p, armar: [p.armar[0] + upp * (100 + 24 * s), p.armar[1]], fram: [mjuk(upp / 0.12), p.fram?.[1] || 0], luta: (p.luta || 0) + upp * (2 + 1.5 * s) }]; };
 const ORD_LOV = [30, 31, 32].map(n => MAL('19b', n) + 0.25);   // färgorden: lövet studsar och glimtar, räven tittar på det
 // reaktionsslaget i slutet av varje rad: ett annat uttryck än raden före (Sanna 28/11: fler uttryck, samma i alla bokavsnitt)
 const REAKTION = { '07': 'jatteglad', '07b': 'kawaii', '08': 'forvanad', '09': 'tanker', '09b': 'nyfiken', '10': 'tanker', '11': 'kawaii', '12': 'jatteglad', '13': 'stolt', '13b': 'kawaii',
@@ -322,12 +327,12 @@ function raven(t) {
       // går in (gang nedan), stannar med en liten sättning, tittar sig omkring (åt höger och vänster), sedan jätteglad på oss; Malins hej 0,55 s efter stoppet
       f = L.blanda(L.blanda(B('glad'), { ...B('nyfiken'), titt: [12 * s, -2] }, kring), 'jatteglad', mjuk((t - stopp - 0.6) / 0.35));
       p.rikt = 0.22 * s * kring; p = L.blandaPose(p, 'huka', 0.35 * bump(stopp - 0.05, stopp + 0.3, t, 0.12));
-      [f, p] = vink(f, p, t - a, d); p.svans = 14 * Math.sin(t * 6) * bump(a, a + 3.2, t); break; }
+      [f, p] = vinkHog(f, p, t - a, d); p.svans = 14 * Math.sin(t * 6) * bump(a, a + 3.2, t); break; }
     case '07b': { const m = FALLER[3], dx = m.position.x - rav.position.x, dy = m.position.y - (rav.position.y + 0.17);   // blicken följer det bruna lövet dit det faktiskt är (QA 29/11, fynd 5: förut åt fel håll)
       const tt = m.visible ? [Math.max(-14, Math.min(14, 14 * dx / 0.1)), Math.max(-14, Math.min(14, -14 * dy / 0.12))] : [10, 12];
       f = { ...f, titt: tt }; p.rikt = Math.max(-0.3, Math.min(0.3, 0.3 * dx / 0.1)); f = L.blanda(f, 'kawaii', bump(SVAR('07b', 11) - r.s, r.d, tl)); break; }
     case '08': { const k = bump(MAL('08', 12) + 0.5, r.e ?? r.s + r.d + 0.3, t, 0.4);   // vinden: blundar, öronen fladdrar, lutar sig undan
-      f = L.blanda(f, { ...B('glad'), sov: 1 }, k); p.oron = [k * (-10 + 6 * Math.sin(t * 13)), k * (-10 + 6 * Math.sin(t * 11 + 1))]; p.luta = (p.luta || 0) + 4 * k; break; }
+      f = L.blanda(f, { ...B('glad'), sov: 1 }, k); p.oron = [k * (-4 + 3 * Math.sin(t * 13)), k * (-4 + 3 * Math.sin(t * 11 + 1))];   // små öron fladdrar lite (−7…−1°): vid −16° gled rötterna ut bredvid huvudet (Sanna 5/12, 0:49) p.luta = (p.luta || 0) + 4 * k; break; }
     case '09': case '09b': { f = L.blanda({ ...f, kind: 1.2 }, 'ledsen', 0.35); if (id === '09b') f = L.blanda(f, { ...B('nyfiken'), titt: [0, 0] }, 0.6);
       p = L.blandaPose(p, 'magen', 0.8); break; }
     case '10': f = L.blanda(B('nyfiken'), 'glad', 0.3); f.titt = [-12, 8]; p.rikt = -0.35; break;

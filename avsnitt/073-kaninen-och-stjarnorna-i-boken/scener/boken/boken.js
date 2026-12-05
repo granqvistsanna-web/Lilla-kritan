@@ -8,13 +8,13 @@ import * as THREE from 'three';
 import { SIDA, duk, tex } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, lad, kontur, vik, stall, PARM, SLUTET, fallning, figurKort, renaOgon, vink, kritan,
   ljuset, djupskarpa, kamera, starta } from '/produktion/three-rum/popupbok/uppslag.js';
-import { STJ as STJ_P, MANE, STJARNA, TACKE, KANTACKE, KANLIGG, TACKEH, TACKPOS, TACKH, FALLBANA, FH, PLATS, FAGEL, EKORRE, SPAR, MW, MD, byggUppslaget } from '../../storyboard/uppslaget.js';
+import { STJ as STJ_P, MANE, STJARNA, TACKE, KANTACKE, KANLIGG, TACKEH, TACKPOS, TACKH, FALLBANA, FH, PLATS, FAGEL, EKORRE, SPAR, MW, MD, BO, BOPOS, HAL, TRAD, byggUppslaget } from '../../storyboard/uppslaget.js';
 
 const RM = await import('../../storyboard/rader.mjs');
 const RD = rader(RM), { RAD, RR, S, MAL, LN, DURATION, rad, GLES, MATTA, ROSTMAPP, ANSATS, ORD } = RD, N = RM.N, FALLTID = RM.FALL;
 const M = (id, rid = id) => MAL(id, N(rid)), SV = (id, rid = id) => M(id, rid) + LN(N(rid)) + 0.2, slut = id => S(id) + RR[id].d;   // Malins replik i raden; djurets svar 0,2 s efter
 const SC = scenen(), { scen, cam } = SC, U = await byggUppslaget(scen);
-const { MANEN, MANE_R, STJARNOR, STJ_R, FALLSTJ, MARK, MARKEN, SPAREN, TRADET, STENEN, STUBBEN, FAGELN, EKORREN, TACKET, TACKE_R } = U;
+const { MANEN, MANE_R, STJARNOR, STJ_R, FALLSTJ, MARK, MARKEN, SPAREN, TRADET, STENEN, STUBBEN, FAGELN, EKORREN, TACKET, TACKE_R, BOET, BOFRAM, BO_R, HALET, HALT } = U;
 
 // ---- kaninen: riggen på ett kort, och de två liggande bilderna (sover = slutna ögon, vaken = ögonen i kod) ----
 const L = await v2rigg('kaninen-kanel'), FOT = L.FOTTER || 947, TOPP = 31, G = L.figur(512, FOT, 1, $('figurer'));
@@ -26,6 +26,7 @@ for (const k of [LIGGER, UNDER, TACKET]) { k.m.material.transparent = true; k.m.
 // som riggens kort (figurKort: emissive 0,3): täcket och de liggande bilderna lika ljusa som kaninen, och täcket hoppar inte i ljus när fyllningen tar slut
 for (const k of [LIGGER, UNDER, TACKET]) { Object.assign(k.m.material, { emissive: new THREE.Color(0.3, 0.3, 0.3), emissiveMap: k.m.material.map }); k.m.material.needsUpdate = true; }
 const [MANE_OJ, MANE_GLAD] = await Promise.all(['-oj', '-glad'].map(x => lad(MANE + x + '.png'))), MANE_N = MANEN.material.map;   // månens reaktion (kod/ansikten.py)
+const FAGEL_SOVER = await lad('/assets/rekvisita/smafaglar/cut/fagel-rod-hel-sover.png'), FAGEL_VAKEN = FAGELN.m.material.map;   // kod/ansikten.py
 const tona = (k, o) => { k.m.material.opacity = o; k.m.children[0].material.opacity = o; k.m.visible = o > 0.01; if (k.flik) k.flik.visible = o > 0.5; };
 
 // ---- ljuset: kallt och svagt före månen, månsken efter ----
@@ -35,7 +36,7 @@ const DOF = djupskarpa(SC), KR = kritan(cam), { glimt, skarm } = KR;
 // ---- boken och korten ----
 const OPPNA = S('02'), STANG = S('38'), FALL = fallning(U.satt, OPPNA, STANG, { ner: SLUTET.ner, parm: SLUTET.parm, slag: true });
 const ORDNING = FALL.upp([...U.BAK, TRADET, STENEN, STUBBEN, FAGELN, EKORREN]);
-FALL.ner([...ORDNING, FIG, LIGGER, UNDER, TACKET]);   // framifrån: kaninen först
+FALL.ner([...ORDNING, FIG, LIGGER, UNDER, TACKET, BOET, BOFRAM]);   // framifrån: kaninen först
 
 // ---- tiderna ----
 const MANE_KLAR = S('06') + 0.5, STJ_KLAR = S('13') + 0.35, TACK_KLAR = slut('29b') - 0.5;
@@ -52,6 +53,9 @@ const GASP = [S('29') + 1.2, S('29') + 2.05], HUK = [S('29') + 2.05, S('29') + 2
 const BRR = SV('29'), MYS = SV('29c') - 0.1;
 const GLID_T = [S('29c') + 0.3, S('29c') + 1.3];                        // täcket glider i en båge över kaninen (prassel 0,9)
 const FAGEL_UT = [S('23') + 0.2, S('23') + 0.75], EKORRE_UT = [S('25') + 0.25, S('25') + 0.85];
+// god natt (rad 28b–28e, Sanna 2026-12-05): kritan ritar boet, fågeln skuttar in och somnar, ekorren skuttar upp i hålet i trädet
+const BO_KLAR = S('28d') + 0.35, FAGEL_BO = [S('28d') + 0.55, S('28d') + 1.25], FAGEL_SOV = M('28d') + 1.3;
+const EKORRE_HAL = [S('28e') + 0.1, S('28e') + 1.3];
 const HEJ_FAGEL = M('36') + ORD.fageln, HEJ_EKORRE = M('36') + ORD.ekorren, BLUNDA = M('37') + LN(N('37')) + 0.7;
 
 // ---- kritan: månen (rad 04–05), stjärnan (rad 12), täcket (rad 29b) ----
@@ -63,7 +67,10 @@ const HEJ_FAGEL = M('36') + ORD.fageln, HEJ_EKORRE = M('36') + ORD.ekorren, BLUN
     { in: [s12 + 0.05, s12 + 0.45], rit: [s12 + 0.5, q], vanta: [q + 0.1, e12 - 0.1], ut: [e12 + 0.05, e12 + 0.8] }, [e12 - 0.1, STJ_KLAR], [280, 40]);
   const s29 = S('29b'), q2 = M('29b') + 1.65, e29 = slut('29b');
   KR.teckning('tacke', TACKE + '.png', await kontur(TACKE + '-kontur.json'), TACKE_R, TACKET.m,
-    { in: [s29 + 0.05, s29 + 0.45], rit: [s29 + 0.5, q2], vanta: [q2 + 0.1, e29 - 0.95], ut: [e29 - 0.85, e29 - 0.1] }, [e29 - 0.95, TACK_KLAR], [-320, -120]); }   // täcket fyllt och kritan ute före klippet (aldrig över kaninens ansikte); linjen: kritans vanliga mörka ton av sakens färg (Sanna 2026-12-04 "use lilla kritan krita")
+    { in: [s29 + 0.05, s29 + 0.45], rit: [s29 + 0.5, q2], vanta: [q2 + 0.1, e29 - 0.95], ut: [e29 - 0.85, e29 - 0.1] }, [e29 - 0.95, TACK_KLAR], [-320, -120]);
+  const sb = S('28c'), qb = M('28c') + LN(N('28c')) - 0.2, eb = slut('28c');   // fågelboet: ritar under repliken, fylls i när boet nämns (rad 28d)
+  KR.teckning('bo', BO + '.png', await kontur(BO + '-kontur.json'), BO_R, BOET.m,
+    { in: [sb + 0.05, sb + 0.45], rit: [sb + 0.5, qb], vanta: [qb + 0.1, eb - 0.1], ut: [eb + 0.05, eb + 0.8] }, [eb - 0.1, BO_KLAR], [300, 40]); }   // täcket fyllt och kritan ute före klippet (aldrig över kaninens ansikte); linjen: kritans vanliga mörka ton av sakens färg (Sanna 2026-12-04 "use lilla kritan krita")
 
 // ---- månskenet på snön: den ljusa marken sveper in från vänster (alphaMap som skjuts) ----
 const SVEP = (() => { const c = duk(256, 4), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 256, 0);
@@ -114,6 +121,8 @@ function kaninen(t) {
     case '08': { f = L.blanda(B('glad'), 'jatteglad', mjuk((t - FRAM[1]) / 0.3)); [f, p] = vink(f, p, t - M('08') - 0.9, 2.2); break; }
     case '09': { const g = bump(S('09') + 0.05, S('09') + 1.0, t, 0.25); f = L.blanda(B('glad'), { ...B('somnig'), mun: B('forvanad').mun }, g); p.strack = 0.02 * g;   // gäspar först
       [f, p] = nick(f, p, t - SV('09')); break; }
+    case '28b': { const g = bump(S('28b') + 0.05, S('28b') + 0.9, t, 0.25); f = L.blanda(B('glad'), { ...B('somnig'), mun: B('forvanad').mun }, g); p.strack = 0.02 * g;   // gäspar först
+      [f, p] = nick(f, p, t - SV('28b')); break; }
     case '10': blick(-12, -13); p.rikt = -0.25; p.upp = 0.3; break;
     case '11': { const k = mjuk((tl - 0.2) / 1.4), m = mjuk((t - M('11') - LN(N('11'))) / 0.4); blick(lerp(lerp(-12, 12, k), 0, m), lerp(-13, 0, m)); p.upp = 0.3 * (1 - m); if (m > 0) f = L.blanda(f, 'nyfiken', m); break; }
     case '12': blick(10, -14); p.upp = 0.35; f = L.blanda(f, 'nyfiken', 0.7); break;
@@ -184,9 +193,21 @@ function statister(t) {
   const fu = mjuk((t - FAGEL_UT[0]) / (FAGEL_UT[1] - FAGEL_UT[0])), eu = mjuk((t - EKORRE_UT[0]) / (EKORRE_UT[1] - EKORRE_UT[0]));
   const skutt = (a, h = 0.018) => { const u = (t - a) / 0.3; return u > 0 && u < 1 ? h * Math.sin(Math.PI * u) : 0; };
   const fy = skutt(S('23') + 0.45) + skutt(S('23') + 0.75) + skutt(HEJ_FAGEL - 0.1) + skutt(HEJ_FAGEL + 0.25, 0.012);
-  FAGELN.m.position.set(lerp(FAGEL.gomd[0], FAGEL.fram[0], fu), FAGELN.y + fy, lerp(FAGEL.gomd[1], FAGEL.fram[1], fu));
-  FAGELN.m.rotation.z = 0.06 * Math.sin(t * 2.3) * fu;
+  // fågeln skuttar in i boet: två skutt, landar lite högre bakom boets framkant (kroppen döljs av boet, huvudet syns)
+  const bu = k01((t - FAGEL_BO[0]) / (FAGEL_BO[1] - FAGEL_BO[0])), bx = lerp(FAGEL.fram[0], BOPOS[0], mjuk(bu)), bz = lerp(FAGEL.fram[1], BOPOS[1] - 0.012, mjuk(bu));
+  const iBo = t >= FAGEL_BO[0], byy = 0.022 * mjuk((bu - 0.5) / 0.5) + (iBo ? skutt(FAGEL_BO[0], 0.03) + skutt(FAGEL_BO[0] + 0.35, 0.045) : fy);
+  FAGELN.m.position.set(iBo ? bx : lerp(FAGEL.gomd[0], FAGEL.fram[0], fu), FAGELN.y + byy, iBo ? bz : lerp(FAGEL.gomd[1], FAGEL.fram[1], fu));
+  FAGELN.m.rotation.z = iBo && bu >= 1 ? 0.07 * bump(HEJ_FAGEL - 0.1, HEJ_FAGEL + 0.8, t, 0.15) * Math.sin(t * 8) + 0.015 * Math.sin(t * 1.6) : 0.06 * Math.sin(t * 2.3) * fu;   // sover: andas, vickar på "Hej då, fågeln"
+  FAGELN.m.material.map = t >= FAGEL_SOV ? FAGEL_SOVER : FAGEL_VAKEN;
   EKORREN.m.position.set(lerp(EKORRE.gomd[0], EKORRE.fram[0], eu), EKORREN.y + skutt(S('25') + 0.4, 0.02), lerp(EKORRE.gomd[1], EKORRE.fram[1], eu));
+  // ekorren skuttar två gånger mot stammen och upp i hålet, krymper in i det; sedan hänger svansspetsen ut ur hålet
+  const hu = k01((t - EKORRE_HAL[0]) / (EKORRE_HAL[1] - EKORRE_HAL[0])), hx = TRAD[0] + HAL.dx, hz = TRAD[1] + 0.006, hy = HAL.upp;
+  if (t >= EKORRE_HAL[0]) { const fot = mjuk((hu - 0.6) / 0.4), ks = 1 - mjuk((hu - 0.78) / 0.22), s1 = Math.max(0.001, ks);
+    const x = lerp(EKORRE.fram[0], lerp(hx - 0.06, hx, fot), mjuk(hu / 0.6)), z = lerp(EKORRE.fram[1], hz, mjuk(hu / 0.6));
+    const y = skutt(EKORRE_HAL[0], 0.025) + skutt(EKORRE_HAL[0] + 0.35, 0.03) + lerp(0, hy - 0.065 * s1, fot) + 0.04 * Math.sin(Math.PI * fot);
+    EKORREN.m.position.set(x, EKORREN.y + y, z); EKORREN.m.scale.setScalar(s1); EKORREN.m.visible = ks > 0.01; }
+  HALET.material.map = t >= EKORRE_HAL[1] ? HALT[1] : HALT[0];
+  HALET.scale.setScalar(1 + 0.06 * bump(HEJ_EKORRE - 0.1, HEJ_EKORRE + 0.7, t, 0.15) * Math.sin((t - HEJ_EKORRE) * 12));   // svansen vickar på "Hej då, ekorren"
   EKORREN.m.rotation.z = (0.09 * bump(EKORRE_UT[1], EKORRE_UT[1] + 1.4, t, 0.2) + 0.09 * bump(HEJ_EKORRE - 0.1, HEJ_EKORRE + 0.9, t, 0.15)) * Math.sin(t * 9);   // viftar
 }
 
@@ -259,6 +280,7 @@ async function bildruta(t) {
   if (kanin.visible) { const [f, p] = kaninen(t); L.rita(G, f, p); await FIG.textur(t); }
   kanin.material.transparent = true; kanin.material.opacity = 1 - lagd;
   tacket(t);
+  for (const k of [BOET, BOFRAM]) { k.m.visible = t >= BO_KLAR - 0.05; if (k.flik) k.flik.visible = k.m.visible; if (k.m.visible) vik(k, FALL.e(k, t, 1)); }
   DOF.fokus(KAM.aktiv(t)); scen.updateMatrixWorld(true);
   let ov = KR.rita(t) + siffror(t);
   for (const [t0, p, r] of GLIMTAR) ov += glimt(t, t0, p(), r);

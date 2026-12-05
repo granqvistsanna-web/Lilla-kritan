@@ -335,7 +335,7 @@ async function manus() {
 // Scenerna räknar som vanligt i den svenska tagningens tider. Med ?en i adressen (render.mjs --en) gör kor() om scenen till den
 // engelska tagningen: en styckvis linjär karta svensk sångtid → engelsk sångtid ur paren i ../en/rader.txt ("M:SS.s … [sv M:SS.s]").
 // Två par med samma engelska tid är ett hopp (bilden klipper, effekterna emellan tas bort). Utan ?en är allt som förut.
-// ?en=funk läser en annan tagning: ../en/rader-funk.txt (render.mjs --en=funk); kit.X är filernas tillägg (-en, -en-funk).
+// ?en=reggae läser den gamla tagningen: ../en/rader-reggae.txt (render.mjs --en=reggae); kit.X är filernas tillägg (-en, -en-reggae).
 const EN = new URLSearchParams(location.search).has('en'), EN_VAR = new URLSearchParams(location.search).get('en') || '';
 const X = EN ? `-en${EN_VAR ? '-' + EN_VAR : ''}` : '';
 let KARTA = null;   // [[sv, en], …] i filens ordning: en stigande; två par med samma en är ett hopp (framåt) eller en repris (bakåt)
@@ -345,7 +345,7 @@ async function laddaKarta() {
   KARTA = [...txt.matchAll(/^(\d+:\d+(?:\.\d+)?)≈?\s.*\[sv (\d+:\d+(?:\.\d+)?)\]\s*$/gm)].map(m => [tid(m[2]), tid(m[1])]);
   KARTA.forEach((p, i) => { const q = KARTA[i - 1]; if (i && (p[1] < q[1] || (p[1] > q[1] && p[0] <= q[0]))) throw new Error(`en/rader.txt: tiderna stiger inte vid ${p}`); });
 }
-// Repris (funktagningen sjunger danspausen och sista refrängen två gånger): ett par med samma engelska tid som paret före men
+// Repris (funktagningen, en/rader.txt, sjunger danspausen och sista refrängen två gånger): ett par med samma engelska tid som paret före men
 // tidigare svensk tid. Då spelas samma svenska bit en gång till; en svensk tid kan alltså ha flera engelska (forekomster).
 // Utan repris är allt som förut. Lutning 1 före första och efter sista paret.
 const forekomster = s => {

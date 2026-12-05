@@ -13,7 +13,7 @@ const ORANGE = '#F28C28', ORANGE_M = '#B85A14';
 // feDisplacementMap 2,5 / zoom, ny brusbild 6 gånger/s.
 function kamera(cx, cy, z, t) {
   $('kamera').setAttribute('transform', `translate(${kl(960 - cx * z, 1920 - 1920 * z, 0).toFixed(1)} ${kl(540 - cy * z, 1080 - 1080 * z, 0).toFixed(1)}) scale(${z.toFixed(4)})`);
-  $('flytt').setAttribute('scale', (2.5 / z).toFixed(3)); $('brus').setAttribute('seed', Math.floor(t * 6) % 50 + 1);
+  $('flytt').setAttribute('scale', (2.5 / z).toFixed(3)); $('brus').setAttribute('seed', Math.floor((window.BOIL_T ?? t) * 6) % 50 + 1);   // BOIL_T: engelsk tid (enScen)
 }
 const kamMix = (a, b, k) => a.map((v, i) => lerp(v, b[i], mjuk(k)));
 // Bilderna (QA 2026-11-28): bananen i korgen blev en trasig bild i en av bryggans fyra bitar, för att förladdningen löste sig
@@ -185,4 +185,49 @@ const punkt = (g, el, x, y) => new DOMPoint(x, y).matrixTransform(g.getCTM().inv
 function skott(S, E) {
   let i = 0; while (i + 1 < S.length && E >= S[i + 1][0]) i++;
   return { i, s: S[i], tl: E - S[i][0], d: (S[i + 1]?.[0] ?? Infinity) - S[i][0] };
+}
+
+// ---------- engelska versionen (?en, render.mjs --en), som v1:s kit.js ----------
+// Scenerna räknar i den svenska tagningens tider. Med ?en gör enScen() om scenen till den engelska tagningen (../../en/sang.m4a, funken):
+// en styckvis linjär karta svensk sångtid → engelsk sångtid ur paren i ../../en/rader.txt ("M:SS.s … [sv M:SS.s]"), samma karta som
+// v1 (sångtiden är densamma, sang-klippt.m4a är bara kortad i slutet). Två par med samma engelska tid är ett hopp (svensk tid framåt:
+// bilden klipper, ljuden emellan tas bort; introts rader saknas, så kritan-ritar faller bort) eller en repris (svensk tid bakåt: samma
+// bit en gång till, funkens andra danspaus). Scenen anropar enScen() sist, efter window.ready. Utan ?en händer inget.
+const EN = new URLSearchParams(location.search).has('en');
+let KARTA = null;   // [[sv, en], …] i sångtid
+async function laddaKarta() {
+  const txt = await fetch('/avsnitt/006-orange-baten/en/rader.txt').then(r => r.text());
+  const tid = s => s.split(':').reduce((a, b) => a * 60 + +b, 0);
+  KARTA = [...txt.matchAll(/^(\d+:\d+(?:\.\d+)?)≈?\s.*\[sv (\d+:\d+(?:\.\d+)?)\]\s*$/gm)].map(m => [tid(m[2]), tid(m[1])]);
+  KARTA.forEach((p, i) => { const q = KARTA[i - 1]; if (i && (p[1] < q[1] || (p[1] > q[1] && p[0] <= q[0]))) throw new Error(`en/rader.txt: tiderna stiger inte vid ${p}`); });
+}
+const forekomster = s => {   // alla engelska tider för svensk tid s (flera i en repris, inga i ett hopp)
+  const K = KARTA, ut = [];
+  if (s < K[0][0]) ut.push(s - K[0][0] + K[0][1]);
+  for (let i = 0; i + 1 < K.length; i++) { const [p, q] = [K[i], K[i + 1]]; if (q[1] > p[1] && s >= p[0] && s < q[0]) ut.push(p[1] + (s - p[0]) * (q[1] - p[1]) / (q[0] - p[0])); }
+  if (s >= K.at(-1)[0]) ut.push(s - K.at(-1)[0] + K.at(-1)[1]);
+  return ut;
+};
+const iHoppet = s => KARTA.find(p => p[0] > s)[1];
+const svTillEn = s => forekomster(s)[0] ?? iHoppet(s), svTillEnSist = s => forekomster(s).at(-1) ?? iHoppet(s);
+const enTillSv = e => {
+  const K = KARTA; let i = -1;
+  K.forEach((p, j) => { if (p[1] <= e) i = j; });
+  if (i < 0) return e - K[0][1] + K[0][0];
+  if (i === K.length - 1) return e - K[i][1] + K[i][0];
+  const [p, q] = [K[i], K[i + 1]];
+  return p[0] + (e - p[1]) * (q[0] - p[0]) / (q[1] - p[1]);
+};
+function enScen({ svepIn = false } = {}) {   // svepIn: scenen öppnar med det orange svepet som glider undan (introt slutar helt orange)
+  if (!EN) return;
+  const klar = window.ready, rita = window.render, D = window.DURATION, [s0, s1] = window.SANG;
+  window.ready = (async () => {
+    await klar; await laddaKarta();
+    const e0 = svTillEn(s0);
+    window.DURATION = Math.max(0, svTillEnSist(s0 + D) - e0);
+    window.SANG = [e0, svTillEnSist(s1)];
+    window.LJUD = window.LJUD.flatMap(c => forekomster(s0 + c.t).map(e => ({ ...c, t: +(e - e0).toFixed(3) })));
+    window.render = window.seek = t => { window.BOIL_T = t; rita(enTillSv(e0 + t) - s0); if (svepIn && t < 0.8) orangesvep(0.5 + t / 1.6); };
+    return true;
+  })();
 }

@@ -127,7 +127,7 @@ Bye-bye, bye-bye – toot, toot!
 
 ## Version 2 – funk (2026-12-05)
 
-Sanna 2026-12-05: "not reggae, more funky happy, still 90 bpm". Samma text, men glad funk i 90 bpm i stället för reggae. Introt säger "what will it be?" (aldrig "what can it be?"). Tagningen sparas som `en/sang-funk.m4a` tills den är godkänd.
+Sanna 2026-12-05: "not reggae, more funky happy, still 90 bpm". Samma text, men glad funk i 90 bpm i stället för reggae. Introt säger "what will it be?" (aldrig "what can it be?"). Tagningen är sedan 2026-12-05 den engelska `en/sang.m4a` (tider i `en/rader.txt`); reggaen ligger i `en/sang-reggae.m4a` och `en/rader-reggae.txt`.
 
 ```
 Title: The Orange Song

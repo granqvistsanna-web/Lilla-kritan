@@ -20,7 +20,7 @@ Plan 2026-11-06, inget byggt än. Gäller alla Shorts som finns på svenska i da
 
 | Grupp | Antal | Källa | Engelska versionen väntar på |
 |---|---|---|---|
-| Gissa teckningen | 23 + Bondgårdens samling = 24 | kod + röstrader + Suno-slinga (instrumental) | engelska röstrader (Sanna) + språkflagga i `gissa.js`. **Kan börja nu.** |
+| Gissa teckningen | 23 + Bondgårdens samling = 24 | kod + röstrader + Suno-slinga (instrumental) | **Omgjorda med Shanny 2026-12-05:** alla 24 renderade och exporterade med de omskrivna texterna, på feedbacksidan (`gissa-<ord>-en`), väntar på Sannas granskning. |
 | Godnattsagan, Lejonet Lage | 1 | kod + inläsning per sida + instrumental vaggvisa | engelsk inläsning (Sanna) + engelsk text i bild. **Kan börja nu.** |
 | 006 Orangea sången | 4 | utsnitt ur avsnittsfilmen | engelska 006-filmen + `en/rader.txt` (sessionen *orange-en-film*) |
 | 007 Bruna sången | 4 | utsnitt ur avsnittsfilmen | engelska 007-filmen + `en/rader.txt` (sessionen *brown-en-film*) |
@@ -43,6 +43,7 @@ Inte med här: Shorts som bara är planerade på svenska (004 #4–6, 003 #7, 8,
 1. **Kod (klar 2026-11-06):** `gissa.js` läser `?en` i adressen (som `?staende`). Då hämtas delade repliker ur `assets/ljud/roster/en/` och Shortens egna ur `<short>/en/`, och talsyntesen i förhandsvisningen läser engelska (`svar`, `namn`, `saga` och `latText` behöver ett `en`-fält i varje `index.html`). `render.mjs` får skicka vidare `?en` och skriva `<ord>-staende-en.mp4`. Exporten blir `export/gissa-<ord>-en.mp4`, undertexten `undertexter/gissa-<ord>-en.srt`. Samma för `bondgarden/samling/`.
 2. **Röst (Sanna):** alla rader står redan i [`shorts/gissa/ljud-att-gora.md`](shorts/gissa/ljud-att-gora.md), avsnittet *Engelsk version*: 20 delade (intro, hmm, frågan och hej då i fem varianter) och 3 per Short (69). Samlingen behöver 2 till, se nedan.
 3. **Rendera**, granska stillbilder, ladda upp.
+4. **Shanny (2026-12-05):** de 65 raderna inspelade med Shanny (eleven_v4, `verktyg/eleven-repliker.py`, en fil per rad, kollade med whisper), de gamla i `aldre/` bredvid tills de nya är godkända. `gissa.js`: på engelska 0,2 s längre andning mellan replikerna (`PE`), och röst 5 tar hmm-5 ("Hmm. Drawing, drawing.") som hmm och vad-kan-det-vara-5 som fråga. Alla 24 renderade om, exporterade, nya `-en.srt`, på feedbacksidan med status granska.
 
 Den engelska frågan i rösten varierar per röst 1–5 (`ljud-att-gora.md`). "What can it be?" används aldrig i titlar eller beskrivningar (Sanna 5/12), bara där det sjungs i de engelska sångerna.
 

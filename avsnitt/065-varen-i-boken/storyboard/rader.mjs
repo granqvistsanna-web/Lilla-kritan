@@ -210,8 +210,10 @@ export const RADER = [
   // --- Hej då (Sanna 2026-12-02, samma i alla böcker: format/kritans-bok.md) ---
   // 25 dagen och uppslaget, musen säger något; 25b Malin frågar, musen svarar (mysig suck) och nickar, Malin reagerar; 26 bryggan;
   // 26b–26d en bild per sak, saken studsar och glimtar på sitt ord; 27 musen vinkar först, Malin efter (Malin efter handlingen)
-  { id: '25', d: 0.5 + L(57) + 0.6, plats: 'Uppslaget, helbild', malin: [[57, 0.5]], ljud: [M('mus-pratar-3', 0.5 + L(57) + 0.3)],
-    bild: 'Tillbaka från boet: hela uppslaget med musen vid blommorna. Musen tittar från trädet till oss och säger något', ljudtext: 'mus-pratar', s: { vy: 'uppslag' } },
+  // Sanna 5/12 4:11: Malin frågar musen ("… musen! Eller hur?"), musen svarar med två glada skutt och viftar på svansen (boken.js SKUTT)
+  { id: '25', d: 0.5 + L(57) + 0.3 + 1.9, plats: 'Uppslaget, helbild', malin: [[57, 0.5]],
+    ljud: [M('mus-fortjust-2', 0.5 + L(57) + 0.3), M('hopp-mjuk-1', 0.5 + L(57) + 0.3), M('hopp-mjuk-2', 0.5 + L(57) + 0.75)],
+    bild: 'Tillbaka från boet: hela uppslaget med musen vid blommorna. Musen tittar från trädet till oss; på Malins fråga skuttar den glatt två gånger och viftar på svansen', ljudtext: 'mus-fortjust, hopp-mjuk ×2', s: { vy: 'uppslag' } },
   { id: '25b', d: 0.2 + L(58) + SVAR + L(59) + 0.8, plats: 'Musen, närbild', malin: [[58, 0.2], [59, 0.2 + L(58) + SVAR]], ljud: [M('mus-suck-1', 0.2 + L(58) + 0.2)],
     bild: 'Musen tittar på oss. Pausen: mysig suck, nick', ljudtext: 'mus-suck (mysig)', s: { vy: 'nara' } },
   { id: '26', d: 0.4 + L(60) + 0.5, plats: 'Musen, halvbild', malin: [[60, 0.4]],

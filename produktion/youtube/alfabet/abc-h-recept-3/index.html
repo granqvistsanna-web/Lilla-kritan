@@ -187,7 +187,9 @@ for(const [a,b] of [[[-170,-255],[-170,255]],[[170,-255],[170,255]],[[-170,0],[1
 // Gemenen i bokstavens mått (ryggen och bågen), och var ansiktet sitter: [x, y, ögonradie, halvt ögonavstånd]. HUVUD_D är versalens ansikte när den dansar.
 const GEMEN = (() => { const b = Array.from({ length: 13 }, (_, i) => { const a = Math.PI * (1 + i / 12); return [10 + 125 * Math.cos(a), 15 + 125 * Math.sin(a)]; });
   const p = [...b, [135, 260]]; return [[[-120, -260], [-120, 260]], ...p.slice(1).map((q, i) => [p[i], q])]; })();
-const HUVUD_M = [-170, -185, 30, 33], HUVUD_D = [-138, -24, 36, 45], HUVUD_G = [-85, -75, 36, 46];
+// Större och mitt på strecket i övre hörnet (Sanna 2026-12-05: 0:16 "bigger face more in the middle", 4:06 "a bit bigger and middle of letter h in the upper corner").
+// Var [-170, -185, 30, 33], [-138, -24, 36, 45] (i hörnet vid tvärstrecket) och [-85, -75, 36, 46]. Strecket är ca 160 brett, ansiktet ryms med kinderna.
+const HUVUD_M = [-170, -120, 36, 39], HUVUD_D = [-170, -150, 40, 40], HUVUD_G = [-120, -165, 40, 40];
 const BILDKLOSS = ['hund', 'hatt', 'humla', 'gris'];
 const K = await bokstavsklossar(document.getElementById('klossar'), [{ fram: 'H', farg: A_ROD, drag: A_DRAG, rund: 0.12, platta: A_ROD, skala: A_SKALA, klister: true, bubbla: true, djup: 0.02 },
   ...BILDKLOSS.map(n => ({ platta: SAKER[n].platta[0], bakgrund: SAKER[n].platta[4], rund: 0.12, tra: 'mer' }))]);

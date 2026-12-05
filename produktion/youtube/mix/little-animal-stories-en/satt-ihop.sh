@@ -31,3 +31,6 @@ DELAR=(
 )
 printf '%s\n' "${DELAR[@]}"
 source "$(dirname "$0")/../kategori-mix.sh"
+# AAC-översvängen i omkodningen gav +2,3 dBTP (QA 5/12): toppar fångas vid 0,54 (−5,4 dBFS) och ljudet kodas om,
+# vilket ger ca −1,7 dBTP och −15,5 LUFS. Filmen kopieras orörd.
+ffmpeg -loglevel error -y -i $UT -map 0:v -map 0:a -c:v copy -af "alimiter=limit=0.54:level=false:attack=2:release=40" -c:a aac -b:a 256k -movflags +faststart ny.mp4 && mv ny.mp4 $UT

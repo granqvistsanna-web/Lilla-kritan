@@ -245,7 +245,26 @@ let HD_KONT, MS_KONT;
 const flytta = (d, f) => d.replace(/(-?\d+(?:\.\d+)?)[ ,](-?\d+(?:\.\d+)?)/g, (_, x, y) => { const [X, Y] = f(+x, +y); return `${f1(X)} ${f1(Y)}`; });
 const linje = (pts, f) => 'M' + pts.map(([x, y]) => f(x, y).map(f1).join(' ')).join(' L');
 // halsduken (halsduk-ny-1-hal.png): konturen, halsöppningen, knuten, en räffla i varje ände och fransarna, så att den går att gissa
-const HD_DRAG_BILD = [[[297,188],[327,187],[357,190],[387,196],[417,206],[398,235],[368,256],[338,255],[308,256],[278,261],[248,264],[218,249],[194,219],[206,202],[236,194],[266,192],[297,188]],[[256,280],[262,330],[276,372],[294,416]],[[356,280],[356,330],[351,372],[346,408]],[[228,432],[190,560],[152,728]],[[404,432],[430,530],[462,620]],[[46,740],[45,800],[47,836]],[[102,740],[101,800],[104,840]],[[160,740],[158,800],[163,842]],[[215,738],[216,800],[218,836]],[[406,656],[409,704],[413,734]],[[457,638],[462,688],[466,720]],[[505,619],[510,668],[516,700]],[[552,601],[557,648],[562,680]]];   // halsöppningen, knutens sidor, en räffla per ände och de åtta tofsarna, mätta ur bilden (2026-12-03; konturen utan tofsar)
+// Sanna 2026-12-05 (mix 6 0:18 "improve drawing"): knuten som en sluten knut med ett veck, halsöppningen mjukare, och tofsarna som
+// små öglor i ett drag per ände (förut åtta raka pinnar). Ordning: öppningen, knuten, vecket, vänster kant, räffla och tofsar, höger kant, räffla och tofsar.
+const tofsar = (lista, hw) => { const P = [], h = Math.abs(hw);   // lista: [[topp, botten]] per tofs; varje tofs en ögla med rund botten; hw < 0 ritar höger sida först
+  for (const [[tx, ty], [bx, by]] of lista) { const dx = bx - tx, dy = by - ty, l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, nx = -uy, ny = ux;
+    const cx = bx - ux * h, cy = by - uy * h;   // bottenbågens mitt
+    P.push([tx + nx * hw, ty + ny * hw], [cx + nx * hw, cy + ny * hw]);
+    for (let i = 1; i < 8; i++) { const a = Math.PI * i / 8, c = Math.cos(a), si = Math.sin(a); P.push([cx + hw * nx * c + h * ux * si, cy + hw * ny * c + h * uy * si]); }
+    P.push([cx - nx * hw, cy - ny * hw], [tx - nx * hw, ty - ny * hw]); }
+  return P.map(([x, y]) => [Math.round(x), Math.round(y)]); };
+const HD_DRAG_BILD = [
+  [[300,187],[350,189],[392,195],[428,204],[410,228],[392,250],[350,259],[300,260],[250,261],[222,250],[198,226],[177,207],[210,197],[255,190],[300,187]],   // halsöppningen
+  [[258,292],[285,280],[320,276],[355,282],[372,295],[368,340],[356,385],[340,410],[318,415],[300,412],[287,395],[272,350],[258,292]],   // knuten
+  [[318,300],[328,330],[332,365]],   // vecket i knuten
+  [[258,322],[215,352],[168,388]],   // vänstra änden går in under knuten (kanten mot öglan)
+  [[228,432],[205,500],[188,570],[170,650],[155,728]],   // räffla, vänster ände
+  tofsar([[[45,744],[45,818]], [[100,744],[98,828]], [[157,744],[155,836]], [[215,744],[212,836]]].reverse(), -17),   // tofsarna, vänster (inifrån och ut)
+  [[372,318],[415,346],[456,380]],   // högra änden går in under knuten
+  [[404,432],[418,490],[432,545],[448,590],[462,620]],   // räffla, höger ände
+  tofsar([[[410,652],[410,728]], [[460,636],[462,712]], [[512,618],[516,695]], [[556,600],[568,670]]], 16)];   // tofsarna, höger (snett, som bilden)
+const HD_VIKT = [3, 0.7, 0.6, 0.25, 0.3, 0.4, 0.7, 0.3, 0.4, 0.7];   // konturen först, sedan detaljerna
 const hdDrag = ([X, Y], k) => { const f = (x, y) => [X + (x - HALSDUK.mitt[0]) * k, Y + (y - HALSDUK.mitt[1]) * k]; return [flytta(HD_KONT, f), ...HD_DRAG_BILD.map(p => linje(p, f))]; };
 // mössan (mossa-gul.png): konturen med tofsen, brättets linje och fyra räfflor
 const MS_DRAG_BILD = [[[65, 628], [445, 608], [850, 625]], [[190, 610], [240, 420], [350, 255]], [[360, 605], [395, 285]], [[545, 605], [500, 285]], [[725, 610], [690, 420], [560, 250]]];
@@ -473,7 +492,7 @@ function ritaPapper(st, t) {
   const kryp = 1 + 0.12 * (st.kryp || 0), z = (st.zoom || 1) * kryp;
   R.kamera([z, PA_X, PA_Y]); boil(z);
   const f = st.fyll || 0, k = ritfart((t - T_RIT.rit[0]) / (T_RIT.rit[1] - T_RIT.rit[0]));
-  const Rb = ritBana(hdDrag([PA_X, PA_Y], PA_K), k, { farg: LF.hals, t, vikt: [3, 0.8, 0.4, 0.4, 0.5, 0.5, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15], attr: `fill="none" stroke="${KRITAN.LINJE}" stroke-width="${f1(KRITAN.BRED / z)}" stroke-linecap="round" stroke-linejoin="round" opacity="${linjeOpacitet(f).toFixed(2)}"` });
+  const Rb = ritBana(hdDrag([PA_X, PA_Y], PA_K), k, { farg: LF.hals, t, vikt: HD_VIKT, attr: `fill="none" stroke="${KRITAN.LINJE}" stroke-width="${f1(KRITAN.BRED / z)}" stroke-linecap="round" stroke-linejoin="round" opacity="${linjeOpacitet(f).toFixed(2)}"` });
   if (f > 0) { const g = st.gung ?? 0, bob = 6 * Math.sin(g * 2.0) * del(0.5, 1.2, g);   // halsduken andas lite, bilden står aldrig stilla
     lagg('fram', fyllMask('fyH', PA_X, PA_Y, 760, f) + halsdukSvg([PA_X, PA_Y + bob], PA_W, f < 1 ? 'clip-path="url(#fyH)"' : '')); }
   if (k > 0 && f < 1) lagg('kontur', Rb.html);

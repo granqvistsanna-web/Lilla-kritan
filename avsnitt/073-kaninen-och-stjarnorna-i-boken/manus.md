@@ -11,7 +11,7 @@ Den fjärde vinterboken i **Kritans bok** ([`format/kritans-bok.md`](../../forma
 | 3 · Röst | ✅ godkänd av Sanna 2026-12-04 (*"yes approved"*). Malins tagning 1 gjord 2026-12-04 (Eleven **v4**, en tagning, 90,6 s), delad i 39 filer med `dela-tagning.py`, toppnormaliserad −3 dBFS, kontrollerad med whisper. Original, inspelningsskript och odelade i `produktion/ljud-original/roster/073/`. | `assets/ljud/roster/kaninen-och-stjarnorna-i-boken/` |
 | 4 · Ljud | ✅ godkänd av Sanna 2026-12-04 (*"Ja, stjärnfall 2"*). Ett nytt ljud, `stjarnfall` 1–3 (CC0, Openverse 2026-12-04), resten finns (064:s kaninljud, `maansken`, `tindra`, `glimt`, `knarr-sno`). Matta `skog-lugn-1-sus` | [`ljud-effekter.md`](ljud-effekter.md), [`ljud/provlyssna-073.m4a`](ljud/provlyssna-073.m4a) |
 | 5 · Animatik | ✅ godkänd av Sanna 2026-12-04 ("Ja, grind 6"). 41 bilder i three.js-boken, 3:10 (räknat ur röstlängderna, `GLES` 1,1, gisspauser 3 s). Sanna 2026-12-04 *"sleeping position looks odd … custom flow image with bunny + duvet"*: kaninen under täcket är en Flow-bild (tagning 1 av 4, ögonen i kod när den är vaken), liggande i snön samma Flow-bild utan täcket (`kanin-ligger.png`, samma läge före och efter täcket) | [`storyboard/`](storyboard/storyboard.md), `storyboard/animatik.mp4`, feedbacksidan #073 |
-| 6 · Förhandsvisning | pågår (Sanna 2026-12-04 "Ja, grind 6"). Sanna 2026-12-04 *"match bunny laying down before and after cover, same position"*: liggande utan täcket är nu samma Flow-bild med täcket borttaget (tagning 3) ; djuren och månen fick ögon, fler små stjärnor, kritans vanliga linjefärg. Snabb förhandsvisning `film/forhandsvisning-073.mp4` (197 s) uppe på feedbacksidan 2026-12-04. Feedback 2026-12-05: stjärnfallet är nu den tredje stjärnan med svans och utan gnistor, månen reagerar (ny rad 18b, 2,4 s), kaninen tippar över med klipp i landningen; nya bitarna inklistrade i förhandsvisningen (fix 1). Öppet: Malins nya replik, fågeln och ekorren går och lägger sig (bo och hål i trädet) | `scener/boken/`, feedbacksidan #073 |
+| 6 · Förhandsvisning | pågår (Sanna 2026-12-04 "Ja, grind 6"). Sanna 2026-12-04 *"match bunny laying down before and after cover, same position"*: liggande utan täcket är nu samma Flow-bild med täcket borttaget (tagning 3) ; djuren och månen fick ögon, fler små stjärnor, kritans vanliga linjefärg. Snabb förhandsvisning `film/forhandsvisning-073.mp4` (197 s) uppe på feedbacksidan 2026-12-04. Feedback 2026-12-05: stjärnfallet är nu den tredje stjärnan med svans och utan gnistor, månen reagerar (ny rad 18b, 2,4 s), kaninen tippar över med klipp i landningen; nya bitarna inklistrade i förhandsvisningen (fix 1). Sedan (Sanna 2026-12-05 *"use flow, create lines"*, *"Tagning 4"*): Malins tagning 2 (fem repliker, v4) och fågelboet (Flow, tagning 4) är inlagda: rad 28b–28e, ny rad 31. Kritans fyra teckningar är ett avsteg från receptets tre | `scener/boken/`, feedbacksidan #073 |
 
 ## Kort
 
@@ -98,17 +98,21 @@ Lugnast av vinterböckerna: kvällsljud, få rörelser, mjukt blinkande.
 | 26 | Närbild på de sista spåren, de går rakt till stubben. Kaninen tittar ner, ser förvånad ut | Och de här spåren går till stubben. | `kanin-ny-fragande-2` |
 | 27 | Kaninen tittar på sina fötter och lyfter ena foten. **Paus 1 s**, sedan Malin | Ha ha! Det är kaninens egna spår! | `kanin-ny-fniss-1` |
 | 28 | Närbild på spåren: de två långa glimtar, sedan de två små | Två långa och två små. | `glimt` × 2 |
+| 28b | Halvbild: kaninen gäspar **först**. *Pausen:* nick, ett litet pip | Ska du lägga dig och sova nu, kaninen? *(tagning 2)* | `gaspning-2`, `kanin-ny-ja-1` |
+| 28c | Fågeln vid stenen. Kritan ritar ett litet bo av kvistar på snön bredvid den (kritans teckning 4, [`fagelbo`](../../rekvisita/fagelbo.md), ingen gisspaus) | Fågeln ska också sova. Kritan ritar ett litet bo av kvistar. | `krita-ritar` |
+| 28d | Boet fylls i. Fågeln skuttar två gånger in i boet, sätter sig och blundar på *"God natt"* | Ett fågelbo! God natt, fågeln. | `glitter`, `hopp-mjuk` × 2, `fagel-pip-1` |
+| 28e | Trädet: ekorren skuttar mot stammen och upp i hålet (i kod), kryper in. Svansspetsen hänger ut | Och ekorren sover i ett hål i trädet. God natt, ekorren. | `hopp-mjuk` × 3 |
 | 29 | Halvbild: kaninen skuttar tillbaka till stubben, gäspar, hukar och tippar över på sidan. **Klipp** till liggande i landningen (Sanna 2026-12-05 *"improve transition to laying down"*). Sedan hackar den till: brr | Oj, snön är kall att sova i. | `knarr-sno-1`, `knarr-sno-2` i landningen, `kanin-ny-brr-1` |
 | 29b | Kritan ritar något stort och fyrkantigt på snön bredvid kaninen. **Gisspaus 3 s** | Kritan ritar något mjukt. Vad blir det? | `krita-ritar` |
 | 29c | Täcket fylls i och glider över kaninen. Kaninen myser, öronen sjunker | Ett täcke! Varsågod, kaninen. | `glitter`, `prassel-tyg`, `kanin-ny-mmm-1` |
 | 29d | Närbild, kaninen nickar under täcket | Tack, kritan! *(rad 14:s tagning)* | `kanin-tack-1` |
 | 30 | Helbild: månen, de tre stjärnorna, fågeln och ekorren, allt blinkar lugnt | Åh, vilken mysig vinterkväll! | – |
-| 31 ✱ | Halvbild: kaninen under täcket gäspar. *Pausen:* pip och nick | Vad sa du, kaninen? Ska du sova nu? | `kanin-ny-mmm-1` |
+| 31 ✱ | Halvbild: kaninen under täcket myser. *Pausen:* mmm och nick | Är det skönt under täcket, kaninen? *(tagning 2, ersätter "Ska du sova nu?")* | `kanin-ny-mmm-1` |
 | 32 | Samma | Ja, vad skönt! | – |
 | 33 | Kameran glider ut lite | Då säger vi hej då. | – |
 | 34 | Månen, glimt | Hej då, månen! | `glimt` |
 | 35 | Stjärnorna, var sin glimt | Hej då, stjärnorna! | `glimt` × 3 |
-| 36 | Fågeln skuttar, ekorren viftar | Hej då, fågeln! Hej då, ekorren! | `fagel-pip-2` |
+| 36 | Fågeln vickar i boet, ekorrens svans vickar i hålet | Hej då, fågeln! Hej då, ekorren! | `fagel-pip-2` |
 | 37 | Halvbild, kaninen vinkar liggande under täcket, sedan blundar den | Och hej då, kaninen! Vi ses! | `kanin-hejda-2` |
 | 38 | Kameran glider ut, korten fälls ner, kaninen först, pärmen slås igen (`SLUTET`, 3,05 s) | – | `prassel-tyg`, `landa-mjuk`, musik E |
 
@@ -163,6 +167,16 @@ Malin – Professional Swedish Narration, **Eleven v4** (`eleven_v4`, språk sv)
 [warmly] Hej då, stjärnorna!
 [warmly] Hej då, fågeln! Hej då, ekorren!
 [happy] Och hej då, kaninen! Vi ses!
+```
+
+**Tagning 2 (2026-12-05, Eleven v4, en tagning, 16,4 s, `produktion/ljud-original/roster/073/malin-tagning-2.mp3`):**
+
+```
+[curious] Ska du lägga dig och sova nu, kaninen?
+[warmly] Fågeln ska också sova. Kritan ritar ett litet bo av kvistar.
+[happy] Ett fågelbo! God natt, fågeln.
+[warmly] Och ekorren sover i ett hål i trädet. God natt, ekorren.
+[curious] Är det skönt under täcket, kaninen?
 ```
 
 **Lyssna extra på:** *"spetsigt"*, *"stubben"* och *"blink"*. Ord att mäta: *"blink"* (16, 17) och *"långa"*, *"små"* (28).

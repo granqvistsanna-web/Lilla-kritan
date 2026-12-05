@@ -5,8 +5,8 @@
 //   node render.mjs <scenmapp> --bara-ljud            -> bara <scen>-effekter.wav (skrivs också efter varje hel rendering)
 //   --en (var som helst): engelska versionen, tajmad till ../en/sang.m4a via ../en/rader.txt (kit.js ?en, introt index.html?en);
 //        filerna får -en: <scen>-en.mp4, <scen>-en-effekter.wav, <scen>-en-slutbild.jpg, stills-en/. Utan --en är allt som förut.
-//   --en=funk: en annan engelsk tagning, ../en/sang-funk.m4a via ../en/rader-funk.txt (kit.js ?en=funk); filerna får -en-funk.
-//        Reggaeversionen (--en) rörs inte.
+//   --en=reggae: den gamla engelska tagningen, ../en/sang-reggae.m4a via ../en/rader-reggae.txt (kit.js ?en=reggae); filerna
+//        får -en-reggae. --en är funktagningen sedan 2026-12-05.
 //   node render.mjs <scenmapp> --snabb                -> förhandsvisning: 960×540, 15 fps, snabbare kodning (ca 4–8× fortare).
 //                                                       Samma filnamn, så grovklippet tar den; slutrenderingen körs utan --snabb.
 // Sidan hämtas via en liten lokal server från repots rot, så att kit.js kan läsa riggarnas json.
@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 const { chromium } = await import(process.env.PLAYWRIGHT_MJS ?? join(homedir(), '.claude/skills/launch-video/scripts/node_modules/playwright/index.mjs'));
 const HAR = dirname(fileURLToPath(import.meta.url)), ROT = resolve(HAR, '../../..'), SANG = join(HAR, '../sang-klippt.m4a');
 const args = process.argv.slice(2), enI = args.findIndex(a => /^--en(=\w+)?$/.test(a));
-const VAR = enI < 0 ? null : args.splice(enI, 1)[0].slice(5), EN = VAR != null, dir = resolve(args.shift());   // VAR: '' (reggae) eller 'funk'
+const VAR = enI < 0 ? null : args.splice(enI, 1)[0].slice(5), EN = VAR != null, dir = resolve(args.shift());   // VAR: '' (funk) eller 'reggae'
 const SANG_FIL = EN ? join(HAR, `../en/sang${VAR ? '-' + VAR : ''}.m4a`) : SANG, X = EN ? `-en${VAR ? '-' + VAR : ''}` : '', STILLS = join(dir, `stills${X}`);
 const flagga = n => { const i = args.indexOf(n); return i < 0 ? undefined : +args.splice(i, 2)[1]; };
 const baraLjud = args.includes('--bara-ljud') && !!args.splice(args.indexOf('--bara-ljud'), 1);

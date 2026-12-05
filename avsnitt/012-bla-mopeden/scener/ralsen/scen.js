@@ -163,11 +163,14 @@ const SPEL = {
   '04d': (s) => { rav(s, R('glad', 'glad', 0), {}); const u = (s - 29.7) / 1.7; if (u > 0 && u < 1) $('rokbakom').innerHTML = puff(1010 + 40 * u, 250 - 140 * sm(u), 40 + 14 * u, 1 - sm((u - 0.6) / 0.4)); kamera(0.975, 1000, 558); },
   '04e': (s) => { tittut(s, 31.88, 32.55, 32.92); kamera(2.3, 1985, 705); },
   '04f': (s, x) => { skratt(s); kamera(1.15, 1800 + 0.72 * (x - 1723), 575); },
-  '05a': (s, x) => { const f = puls(36.1, 36.5, 38.3, 38.6, s), g = del(38.7, 39, s), k = del(37.6, 38.8, s);   // helbild direkt efter klippet, kameran följer fågeln den in och landar på den och räven
+  // engelska gissningspauser: räven blir nyfiken på frågan och tittar sig omkring i takt (ett halvt varv per 4 slag) tills svaret (KIKA: [frågan, svaret/slutet])
+  '05a': (s, x) => { if (EN && ENU < KIKA.a[1]) { const [a, l] = kika(KIKA.a); rav(s, R('glad', 'nyfiken', a), { upp: 0.9 * a, rikt: -0.5 * a + 0.45 * l }); kamera(1.25, x - 150, 590); return; }
+    const f = puls(36.1, 36.5, 38.3, 38.6, s), g = del(38.7, 39, s), k = del(37.6, 38.8, s);   // helbild direkt efter klippet, kameran följer fågeln den in och landar på den och räven
     rav(s, g > 0 ? R('nyfiken', 'jatteglad', g) : R('glad', 'nyfiken', f), { upp: 0.9 * f, rikt: -0.5 * f - 0.6 * g }); kamera(lerp(1.25, 1.85, k), x + lerp(-150, 40, k), lerp(590, 615, k)); },
   '05c': (s, x) => { const l = del(39.95, 40.3, s); rav(s, R('glad', 'nyfiken', l), { rikt: -0.9 * l, upp: 0.3 * l }); const k = del(39.9, 40.8, s); kamera(lerp(1.85, 1.35, k), x + lerp(40, -240, k), lerp(615, 600, k)); },
   '05d': (s, x) => { rav(s, R('glad', 'jatteglad', 1), { rikt: -0.6 }); const k = del(41.4, 42.0, s); kamera(lerp(1.35, 1.75, k), x + lerp(-240, 2 * VX + 330, k), lerp(600, 622, k)); },
-  '05f': (s, x) => { rav(s, R('glad', 'jatteglad', 1), { rikt: -0.6 }); const k = del(49.8, 51.6, NU); kamera(lerp(1.05, 1.3, k), lerp(780, 800, k), lerp(585, 625, k)); },
+  '05f': (s, x) => { if (EN && ENU < KIKA.f[1] + 0.4) { const [a, l] = kika(KIKA.f), g = del(KIKA.f[1], KIKA.f[1] + 0.4, ENU);
+      rav(s, g > 0 ? R('nyfiken', 'jatteglad', g) : R('glad', 'nyfiken', a), { upp: 0.6 * a * (1 - g), rikt: -0.6 * g + (1 - g) * (-0.3 * a + 0.45 * l) }); } else rav(s, R('glad', 'jatteglad', 1), { rikt: -0.6 }); const k = del(49.8, 51.6, NU); kamera(lerp(1.05, 1.3, k), lerp(780, 800, k), lerp(585, 625, k)); },
   '06b': (s, x) => { rav(s, R('jatteglad', 'glad', del(55, 56, s)), { rikt: 0.4 }); const k = del(57.4, 59.2, s);
     for (const [t0, dx] of [[57.6, 0], [58.3, -50]]) { const u = (s - t0) / 1.6; if (u > 0 && u < 1) $('rok').innerHTML += puff(130 + dx - 60 * u, 560 - 220 * sm(u), 24 + 30 * u, 1 - sm((u - 0.5) / 0.5)); }
     kamera(lerp(1.05, 1.22, k), lerp(-70, 170, k), lerp(575, 600, k)); },
@@ -212,16 +215,22 @@ const vink = (a, b, f = 0) => puls(a + f, a + f + 0.35, b, b + 0.35, NU) * (84 +
 const iris = t => t < 150.6 ? '' : kritiris(t < 152.35 ? lerp(1400, 300, del(150.8, 152.0, t)) : lerp(300, 0, del(152.35, 152.9, t)), 948, 530, t);
 function jubel(s, x, t0, z, dx = 330) { const k = Math.max(bump(t0 + 0.65, t0 + 1.2, s), bump(t0 + 1.65, t0 + 2.2, s)), h = puls(t0 + 0.4, t0 + 0.7, t0 + 2.3, t0 + 2.7, s);
   rav(s, R('glad', 'jatteglad', h), { armar: [8 + 92 * h, 8 + 92 * h], lyft: -34 * k, strack: 0.02 * k }); kamera(z, x + dx - 20, 668); }
+const KIKA = { a: [31.6, 35.8], f: [49.7, 56.9] };   // engelsk sångtid
+const kika = ([a, b]) => [del(a + 0.1, a + 0.5, ENU), Math.sin(Math.PI * (ENU - a - 0.6) / (4 * BEAT_EN)) * del(a + 0.6, a + 1.2, ENU) * (1 - del(b - 1.4, b - 0.6, ENU))];
 function tittut(s, a, b, c) { const upp = Math.max(puls(a, a + 0.24, b, b + 0.25, s), del(c, c + 0.24, s)), v = Math.max(puls(a + 0.1, a + 0.3, b - 0.15, b + 0.05, s), del(c + 0.1, c + 0.3, s));
   rav(s, R('fnissig', 'jatteglad', upp * 1.5), { armar: [8 + 92 * v, 8 + 92 * v], strack: 0.05 * bump(a + 0.05, a + 0.5, s) + 0.05 * bump(c + 0.05, c + 0.5, s) }, liv(s, 0.4), 1 - upp); }
 function skratt(s) { const a = 100 - 4 * Math.cos(2 * Math.PI * NU); rav(s, R('jatteglad', 'skrattar', 1), { armar: [a, a] }); }
 
 window.seek = t => {
-  sattNu(t, T0, T1 - 0.01); const s = tillS(NU), nr = ID.findLastIndex(k => k[1] <= NU), id = ID[nr][0], b = BILDER.find(q => q.id === id), x = b.x(s), T = b.tunnel;
+  sattNu(t, T0, T1 - 0.01); const s = tillS(NU), nr = ID.findLastIndex(k => k[1] <= NU), id = ID[nr][0], b = BILDER.find(q => q.id === id), T = b.tunnel;
+  // engelska: gissningspauserna är 6–7 s (2 s på svenska). Tåget rullar i verklig tid i stället för att nästan stå still (Sanna 2026-12-05 "too slow, improve flow"):
+  // 05a fortsätter v2-banan bakåt i tiden, 05f glider in till busken på 2,5 s efter klippet på "What is blue?"
+  const sx = EN && id === '05a' && ENU < KIKA.a[1] ? tillS(enTillSv(KIKA.a[1])) - KIKA.a[1] + ENU : s,
+    x = b.x(sx) - (EN && id === '05f' ? 900 * (1 - sm((ENU - KIKA.f[0]) / 2.5)) ** 2 : 0);
   document.querySelectorAll('.tunnel').forEach(e => { e.style.display = T ? '' : 'none'; }); $('tuva').style.display = T ? '' : 'none'; $('rokbakom').innerHTML = '';
   $('lina').style.display = LINID.includes(b.id) ? '' : 'none'; $('buske').style.display = b.id === '05f' ? '' : 'none';
   const skarv = i => b.id.startsWith('02') && i === 0 ? ombordGung() : STENID(b.id) ? stenLyft(i, x) : b.id === '07e' ? 8 * bump(80.35, 80.65, s) : b.id === '03c' ? 2.5 * Math.pow(Math.abs(Math.cos(Math.PI * s / BEAT)), 12) : 0;
-  $('sten').style.display = STENID(b.id) ? '' : 'none'; stallTag(tag, x, s, fart(b, s), b.n, skarv); rok(s, b); TROG = troghet(b, ID[nr][1], (ID[nr + 1] || [0, T1])[1] - 0.02);
+  $('sten').style.display = STENID(b.id) ? '' : 'none'; stallTag(tag, x, sx, fart(b, sx) + (EN && id === '05f' ? 0.9 * (1 - kl((ENU - KIKA.f[0]) / 2.5)) : 0), b.n, skarv); rok(s, b); TROG = troghet(b, ID[nr][1], (ID[nr + 1] || [0, T1])[1] - 0.02);
   F.ravUte.vis(false); F.rav.vis(true); if (!SLUT && s < 7.1) ombord();
   saker(s, b, x); passagerare(s, b, x); SPEL[b.id](s, x);
   if (b.id === '02b' && s > 6.2) $('rok').innerHTML += [0, 1].map(i => puff(x + 751 * LS, TY + 110 - 110 * sm((s - 6.3 - 0.3 * i) / 1.2), 12 + 22 * kl((s - 6.3 - 0.3 * i)), s > 6.3 + 0.3 * i ? 1 - sm((s - 6.7 - 0.3 * i) / 0.6) : 0)).join('');

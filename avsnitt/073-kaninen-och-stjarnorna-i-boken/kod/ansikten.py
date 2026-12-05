@@ -51,3 +51,21 @@ for cx in (330, 505):
         import math; x, y = cx + 30 * math.cos(math.radians(a)), 405 + 33 * math.sin(math.radians(a)); d.ellipse([x - 9, y - 9, x + 9, y + 9], fill=OGA)
 d.chord([360, 440, 476, 530], 0, 180, fill=MUN); d.chord([388, 488, 448, 528], 0, 180, fill=(214, 110, 110, 255))   # stort öppet leende
 spara(im, RQ + 'manen/cut/manen-ansikte-glad.png')
+# fågeln sover i boet (Sanna 2026-12-05 "fågeln ska sova i sitt fågelbo"): ett slutet öga, en båge nedåt
+im = Image.open(RQ + 'smafaglar/cut/fagel-rod-hel.png').convert('RGBA')
+im = kind(im, 620, 205, 30, 18); d = ImageDraw.Draw(im)
+d.arc([652 - 18, 142 - 16, 652 + 18, 142 + 14], 20, 160, fill=OGA, width=7)
+spara(im, RQ + 'smafaglar/cut/fagel-rod-hel-sover.png')
+# ekorrens huvud i hålet i trädet (Sanna 2026-12-05 "imporve ekorre so you see face in tree"): huvudet ur ekorre-orange-oga.png,
+# vaken och sovande (ögat täcks med päls, ett slutet öga som en båge nedåt). uppslaget.js ritar det i hålet.
+from PIL import ImageFilter
+im = Image.open(RQ + 'ekorre-orange/cut/ekorre-orange-oga.png').convert('RGBA').crop((630, 225, 915, 560))
+spara(im, RQ + 'ekorre-orange/cut/ekorre-orange-huvud.png')
+a = np.asarray(im).astype(float); cx, cy = 815 - 630, 398 - 225
+m = Image.new('L', im.size, 0); ImageDraw.Draw(m).ellipse([cx - 24, cy - 29, cx + 24, cy + 29], fill=255)
+m = np.asarray(m.filter(ImageFilter.GaussianBlur(4))).astype(float)[..., None] / 255
+brus = np.random.default_rng(3).normal(0, 6, a.shape[:2] + (1,)).clip(-14, 14)
+a[..., :3] = a[..., :3] * (1 - m) + (np.array([236, 150, 72]) + brus) * m
+im = Image.fromarray(a.clip(0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+d.arc([cx - 19, cy - 14, cx + 19, cy + 16], 20, 160, fill=OGA, width=7)
+spara(im, RQ + 'ekorre-orange/cut/ekorre-orange-huvud-sover.png')
