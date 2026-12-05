@@ -20,14 +20,14 @@ The Carrot in the Book 🥕🐭 | Little Animal Stories – grow, little seeds |
 ```
 Look, a book! It's spring in the book, and the garden box is empty. What's going to grow here? The crayon draws a packet of carrot seeds. Hello, little mouse! Dig, dig: one hole, two holes, three holes. One seed … plop! Pat, pat, the seeds are tucked in. But nothing's growing yet, the seeds are thirsty! So the crayon draws a cloud, and pitter-patter, here comes the rain. Oops, a wet nose! Night, then morning, and look, green carrot tops! Pull, pull … up! Uh-oh, one carrot is stuck. Who's digging down there? A little mole! The mouse pulls, the mole pushes … whoa, a great big carrot!
 
-A crayon picture book in a pop-up book for little kids, about 1–3 years old, about how a carrot grows. The storyteller talks with the little mouse, and the mouse answers with happy little squeaks. Count the seeds, find the biggest carrot, say "pull, pull … up!" along, and say thank you to the crayon.
+A crayon picture book in a pop-up book for little kids, about 1–3 years old, about how a carrot grows. The storyteller talks with the little mouse, and the mouse answers with happy little squeaks. Count the holes, find the biggest carrot, say "pull, pull … up!" along, and say thank you to the crayon.
 
 0:00 A book! It's spring – what will grow here?
 0:22 Hmm, what's it going to be? A carrot!
 0:35 Hello, little mouse! Seeds for you – thank you, crayon!
 0:53 A shovel! Dig, dig – one hole, two holes, three
 1:22 One seed … plop! Three little seeds
-1:38 The seeds are thirsty
+1:43 The seeds are thirsty
 1:49 The crayon draws a cloud
 2:02 Pitter-patter, rain for the seeds – oops, a wet nose!
 2:15 Peek under the ground – a little root grows
