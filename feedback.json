@@ -17003,8 +17003,9 @@
   "sec": 140,
   "tags": [],
   "note": "imporve transition to laying down, and maybe malin says something skadu lägga dig och sova nu. kritan kan kanske måla ett litet bo av kvistar. fågeln och ekorren har hoppat iväg. fågeln ska sova i sitt fågelbo och ekorren i ett hål i trädet",
-  "fixed": false,
+  "fixed": true,
   "at": 1796465591356,
-  "render": "2026-12-04 23:49 (Grind 6, snabb förhandsvisning (3 min 17 s, med musik E och prenumerera). Nytt: djuren och månen har ögon och ansikte, fler små stjärnor när stjärnan faller, kritans vanliga linjefärg, kaninen ligger i samma läge före och efter täcket. Kaninen kan inte vinka liggande i rad 37: den tittar på oss och blundar.)"
+  "render": "2026-12-04 23:49 (Grind 6, snabb förhandsvisning (3 min 17 s, med musik E och prenumerera). Nytt: djuren och månen har ögon och ansikte, fler små stjärnor när stjärnan faller, kritans vanliga linjefärg, kaninen ligger i samma läge före och efter täcket. Kaninen kan inte vinka liggande i rad 37: den tittar på oss och blundar.)",
+  "fixedAt": 1796470234159
  }
 }
