@@ -8391,7 +8391,7 @@
   "file": "avsnitt/040-leoparden-gar-och-lagger-sig/film/avsnitt-040-en.mp4"
  },
  "049-en": {
-  "name": "049 The Bunny Goes to the Dentist (EN, preview)",
+  "name": "049 Dentist Visit (EN)",
   "status": "granska",
   "manus": [
    [
@@ -8641,10 +8641,10 @@
    ]
   ],
   "manusAt": "2026-12-05 14:52",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/049-en-1205-1518.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/049-en-1205-1555.mp4",
   "duration": 333.4,
-  "rendered": "2026-12-05 15:18 (Engelsk förhandsvisning (--snabb): Shanny, pauser 0,6 s + reaktionsslag, ingen slinga som 046)",
-  "file": "avsnitt/049-kaninen-gar-till-tandlakaren/film/avsnitt-049-en-snabb.mp4"
+  "rendered": "2026-12-05 15:55 (Slutrendering (molnet), miniatyr och en/youtube.md klara)",
+  "file": "avsnitt/049-kaninen-gar-till-tandlakaren/film/avsnitt-049-en.mp4"
  },
  "039-en": {
   "name": "Kaninen åker pulka (engelska)",
