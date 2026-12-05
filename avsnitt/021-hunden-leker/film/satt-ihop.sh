@@ -32,11 +32,11 @@ ffmpeg -loglevel error -y -i $I/$IN_FIL-effekter.wav -i scener/lekplatsen/lekpla
   "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,apad[i];[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,adelay=$MS|$MS[e];[2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,adelay=$PS|$PS[p];[i][e][p]amix=inputs=3:duration=longest:normalize=0,apad[m];[m]atrim=0:$TOT,alimiter=limit=0.7:attack=5:release=50:level=false[a]" \
   -map "[a]" -c:a pcm_s24le $T/mix.wav
 fi
-# Mastring: −14 LUFS, true peak ≤ −1,0 dBTP. Limitern i mixen först (annars höll toppgränsen nere den på −14,6, 2026-11-11). Loudnorm i två pass: mät först, sedan linjär normalisering med de mätta värdena. Sista alimiter 0.8 efter loudnorm tar AAC-översvängen: −0,9 → −1,6 dBTP (2026-11-11).
+# Mastring: −14 LUFS, true peak ≤ −1,0 dBTP. Limitern i mixen först (annars höll toppgränsen nere den på −14,6, 2026-11-11). Loudnorm i två pass: mät först, sedan linjär normalisering med de mätta värdena. Sista alimiter 0.8 efter loudnorm tar AAC-översvängen: −0,9 → −1,6 dBTP (2026-11-11). EN 2026-12-05: +1,5 dB och limitern på 192 kHz (fångar toppar mellan samplen), −14,3 LUFS / −1,9 dBTP.
 M=$(ffmpeg -hide_banner -i $T/mix.wav -af loudnorm=I=-14:TP=-1.0:LRA=11:print_format=json -f null - 2>&1 | awk '/^\{/,/^\}/')
 v() { echo "$M" | sed -n "s/.*\"$1\" : \"\(.*\)\".*/\1/p"; }
 ffmpeg -loglevel error -y -i $T/bild.mp4 -i $T/mix.wav -filter_complex \
-  "[1:a]loudnorm=I=-14:TP=-1.0:LRA=11:measured_I=$(v input_i):measured_TP=$(v input_tp):measured_LRA=$(v input_lra):measured_thresh=$(v input_thresh):offset=$(v target_offset):linear=true,aresample=48000,alimiter=limit=0.8:attack=5:release=50:level=false[a]" \
+  "[1:a]loudnorm=I=-14:TP=-1.0:LRA=11:measured_I=$(v input_i):measured_TP=$(v input_tp):measured_LRA=$(v input_lra):measured_thresh=$(v input_thresh):offset=$(v target_offset):linear=true,aresample=48000,volume=1.5dB,aresample=192000,alimiter=limit=0.76:attack=5:release=50:level=false,aresample=48000[a]" \
   -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k $UT
 rm -rf $T
 langd $UT

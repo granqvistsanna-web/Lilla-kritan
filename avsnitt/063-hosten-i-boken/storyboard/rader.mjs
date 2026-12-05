@@ -106,6 +106,7 @@ const R = (v, o) => ['rav-gullig/rav-gullig-' + v, o];
 export const PRAT = 1.0, GASP = 0.3 + 1.7 + 1.0, HOG_HOPP = [2.8, 3.5], HOG_IN = 4.0, VINK_EFTER = 0.5, LAGG = 3.4;
 const SVAR = 1.6;   // rävens svar i pausen mellan Malins fråga och hennes reaktion (som 062)
 const GISS = 3.0;   // gisspausen och tittpausen (manus: alltid 3 s)
+const P5 = EN ? 0.6 : 0.3, P19 = EN ? 0.6 : 0.5, P22 = EN ? 0.6 : 0.4;   // EN: minst 0,6 s mellan Shannys repliker i samma rad (QA 5/12: 0,3/0,5/0,4 s var för tätt)
 // QA 29/11 (visa, vänta, säg; som 062:s UPP15): ansatsen före hoppen i högen (16) och pölen (r8) är egen tid i raden, droppen på nosen
 // landar DR1 s in i rad r1 och Malin väntar 0,95 s (chock och paus). Kritans teckningar är klara 0,5 s före namnet (FYLLD).
 export const UPP16 = 1.3, UPPR8 = 1.3, DR1 = 1.15, FYLLD = 1.1;
@@ -130,7 +131,7 @@ export const RADER = [
     bild: 'Kritan ritar det orange lövets kontur på en gren, sedan skaftet och nerverna. Gisspaus 3 s, kritan svajar', ljudtext: 'kritan ritar', s: { vy: 'gren', lov: 'kontur', kritan: true } },
   { id: '04', d: 1.0 + L(6) + 0.8, plats: 'Ekens gren, närbild', malin: [[6, 1.0]], ljud: [['glitter/glitter-1', 0.1]],
     bild: 'Lövet fylls i inifrån och glimtar. Barnet hinner se det (0,4 s) före *"Oj! Ett löv!"*. Kronan börjar färgas runt lövet i slutet', ljudtext: 'glitter', s: { lov: 'ja', kritan: false } },
-  { id: '05', d: 0.4 + L(7) + 0.3 + L(8) + 0.6, plats: 'Eken, kameran glider ut till halvbild', malin: [[7, 0.4], [8, 0.4 + L(7) + 0.3]], ljud: [['tindra/tindra-2', 0.4 + ORD.lov]],
+  { id: '05', d: 0.4 + L(7) + P5 + L(8) + 0.6, plats: 'Eken, kameran glider ut till halvbild', malin: [[7, 0.4], [8, 0.4 + L(7) + P5]], ljud: [['tindra/tindra-2', 0.4 + ORD.lov]],
     bild: 'På *"Så många löv"* växer kronan ut från det ritade lövet: eken fylls av orange, röda och gula löv', ljudtext: 'tindra mjukt på "löv"', s: { vy: 'ek', ek: 'host' } },
   { id: '06', d: 0.3 + L(9) + 0.8, plats: 'Eken, halvbild', malin: [[9, 0.3]], ljud: [['prassel-lov/prassel-lov-1', 0.4, 0.4]],
     bild: 'Ett löv lossnar ur kronan och singlar sakta ner till marken, sedan ett till', ljudtext: 'prassel-lov svagt', s: { falla: 2 } },
@@ -176,7 +177,7 @@ export const RADER = [
     bild: 'Räven tittar runt. Vid stubben syns svampens röda hatt lite över gräset', ljudtext: 'rav-gullig-5b', s: { vy: 'halv', svamp: 'halv' } },
   { id: '19', d: 0.3 + L(29) + GISS, plats: 'Hela uppslaget', malin: [[29, 0.3]],
     bild: 'Hela uppslaget. Barnet tittar (3 s): tre löv ligger på marken, ett vid eken, ett mitt fram, ett vid stubben', ljudtext: 'tyst', s: { vy: 'uppslag' } },
-  { id: '19b', d: 0.4 + L(30) + 0.5 + L(31) + 0.5 + L(32) + 0.6 + 0.5, plats: 'Hela uppslaget', malin: [[30, 0.4], [31, 0.4 + L(30) + 0.5], [32, 0.4 + L(30) + 0.5 + L(31) + 0.5]],
+  { id: '19b', d: 0.4 + L(30) + P19 + L(31) + P19 + L(32) + 0.6 + 0.5, plats: 'Hela uppslaget', malin: [[30, 0.4], [31, 0.4 + L(30) + P19], [32, 0.4 + L(30) + P19 + L(31) + P19]],
     ljud: [['glimt/glimt-1', 0.4], ['glimt/glimt-2', 0.4 + L(30) + 0.5], ['glimt/glimt-1', 0.4 + L(30) + 0.5 + L(31) + 0.5 + 0.3]],
     bild: 'Varje löv studsar lugnt och glimtar på sitt färgord: det röda, det gula, det bruna', ljudtext: 'glimt per löv', s: { glimt: 'lov' } },
   { id: '20', d: 0.3 + L(33) + GISS, plats: 'Under eken, halvbild', malin: [[33, 0.3]],
@@ -197,7 +198,7 @@ export const RADER = [
     bild: 'Halvbild mot svampen (mitt i bild). Svampens röda hatt syns lite över gräset. Barnet gissar (3 s)', ljudtext: 'tyst', s: { vy: 'stubbe' } },
   { id: '22b', d: 0.4 + L(40) + 0.8, plats: 'Stubben, halvbild', malin: [[40, 0.4]], ljud: [['glimt/glimt-2', 0.4 + ORD.svamp + 0.05]],
     bild: 'Svampens kort fälls upp helt på *"svamp"* och studsar lite. Räven går lugnt dit och kameran följer med till räven och svampen', ljudtext: 'pop på "svamp"', s: { svamp: 'uppe', plats: 'svamp' } },
-  { id: '22c', d: 0.4 + L(41) + 0.4 + L(42) + 0.4, plats: 'Räven och svampen, halvbild', malin: [[41, 0.4], [42, 0.4 + L(41) + 0.4]], ljud: [R('7b', 0.4 + L(41) + 0.4 + L(42) + 0.2)],
+  { id: '22c', d: 0.4 + L(41) + P22 + L(42) + 0.4, plats: 'Räven och svampen, halvbild', malin: [[41, 0.4], [42, 0.4 + L(41) + P22]], ljud: [R('7b', 0.4 + L(41) + P22 + L(42) + 0.2)],
     bild: 'Räven skakar lugnt på huvudet, sedan lutar den sig fram och tittar på svampen med stora ögon. Ingen rädd min', ljudtext: 'rav-gullig-7b', s: { vy: 'rav-svamp' } },
 
   // --- Regnet, stövlarna och vattenpölen ---
