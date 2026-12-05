@@ -9116,5 +9116,292 @@
    ]
   ],
   "manusAt": "2026-12-05 14:52"
+ },
+ "ABC-b3-en": {
+  "name": "Kritans ABC: B (björnen vill leka) (engelska)",
+  "status": "plan",
+  "manus": [
+   [
+    "p-hej-hej",
+    "Hej hej!",
+    "[warm] Hi there!"
+   ],
+   [
+    "p-kritan-ritar",
+    "Titta, kritan ritar en bokstav.",
+    "[warm] Look! The crayon is drawing a letter."
+   ],
+   [
+    "p-bokstaven-b",
+    "Bokstaven B.",
+    "[warm] The letter B."
+   ],
+   [
+    "p-hmm",
+    "Hmm …",
+    "[curious] Hmm."
+   ],
+   [
+    "p-vem",
+    "Vem är det?",
+    "[curious] Who is it?"
+   ],
+   [
+    "p-bjorn",
+    "Björn!",
+    "[happy] A bear!"
+   ],
+   [
+    "p-b-b-bjorn",
+    "B, b, björn!",
+    "[playful] B, b, bear!"
+   ],
+   [
+    "p-bjorn-b",
+    "Ja! Björn börjar på bokstaven B.",
+    "[happy] Yes! Bear starts with B!"
+   ],
+   [
+    "n-hej-bjornen",
+    "Hej, björnen!",
+    "[happy] Hello, little bear!"
+   ],
+   [
+    "n-vill-leka",
+    "Björnen vill leka.",
+    "[warm] Aww. Do you want to play?"
+   ],
+   [
+    "n-inget-att-leka",
+    "Men björnen har inget att leka med.",
+    "[warm] But there's nothing to play with."
+   ],
+   [
+    "n-rita-nagot",
+    "Kritan! Kan du rita något att leka med?",
+    "[cheerful] Crayon! Can you draw something to play with?"
+   ],
+   [
+    "n-vad-sa-du",
+    "Vad sa du, björnen?",
+    "[curious] What's that, little bear?"
+   ],
+   [
+    "n-maste-b",
+    "Måste det börja på bokstaven B?",
+    "[curious] Oh! It has to start with B?"
+   ],
+   [
+    "n-kan-du-kritan",
+    "Klarar du det, kritan?",
+    "[curious] Can you do it, crayon?"
+   ],
+   [
+    "n-nu-ritar",
+    "Nu ritar kritan.",
+    "[warm] Here comes the crayon."
+   ],
+   [
+    "p-ko",
+    "Ko?",
+    "[curious] A cow?"
+   ],
+   [
+    "p-en-ko",
+    "En ko!",
+    "[surprised] It's a cow!"
+   ],
+   [
+    "n-busiga",
+    "Ha ha! Busiga kritan!",
+    "[laughs] Ha-ha! Silly crayon!"
+   ],
+   [
+    "p-ko-inte",
+    "Ko börjar inte på B.",
+    "[playful] Cow doesn't start with B."
+   ],
+   [
+    "p-hej-da-kon",
+    "Hej då, kon!",
+    "[warm] Bye, cow!"
+   ],
+   [
+    "p-engang",
+    "En gång till!",
+    "[cheerful] Let's try again!"
+   ],
+   [
+    "n-nagot-pa-b",
+    "Något att leka med på bokstaven B, tack!",
+    "[playful] Something to play with that starts with B, please!"
+   ],
+   [
+    "p-vad-blir",
+    "Vad blir det?",
+    "[curious] What is it?"
+   ],
+   [
+    "p-boll",
+    "Boll!",
+    "[happy] A ball!"
+   ],
+   [
+    "p-b-b-boll",
+    "B, b, boll!",
+    "[playful] B, b, ball!"
+   ],
+   [
+    "p-ocksa-boll",
+    "Boll börjar också på B!",
+    "[happy] Ball starts with B, too!"
+   ],
+   [
+    "n-hej-bollen",
+    "Hej, bollen!",
+    "[happy] Hi, ball!"
+   ],
+   [
+    "n-vill-du-leka",
+    "Vill du leka med björnen?",
+    "[curious] Do you want to play with the bear?"
+   ],
+   [
+    "n-bollen-studsar",
+    "Bollen studsar!",
+    "[playful] Bounce, bounce!"
+   ],
+   [
+    "n-bjornen-hoppar",
+    "Björnen hoppar!",
+    "[cheerful] The bear jumps, too!"
+   ],
+   [
+    "n-hopp-hopp",
+    "Hopp, hopp, hopp!",
+    "[cheerful] Jump, jump, jump!"
+   ],
+   [
+    "n-vill-mer",
+    "Björnen vill leka mer.",
+    "[warm] The bear wants to play some more."
+   ],
+   [
+    "n-rita-flyger",
+    "Kritan, rita något som flyger!",
+    "[playful] Crayon, draw something that flies!"
+   ],
+   [
+    "p-ballong",
+    "Ballong!",
+    "[happy] A balloon!"
+   ],
+   [
+    "p-en-ballong",
+    "En ballong!",
+    "[happy] A big red balloon!"
+   ],
+   [
+    "p-ocksa-ballong",
+    "Ballong börjar också på B!",
+    "[happy] Balloon starts with B, too!"
+   ],
+   [
+    "n-ballongen-flyger",
+    "Titta! Ballongen flyger!",
+    "[surprised] Whoa! Look at the balloon fly!"
+   ],
+   [
+    "n-upp-upp",
+    "Upp, upp, upp!",
+    "[playful] Up, up, up!"
+   ],
+   [
+    "n-ner-igen",
+    "Och ner igen. Vad roligt!",
+    "[happy] And back down again. That was fun!"
+   ],
+   [
+    "p-nuleker",
+    "Kom, nu leker vi!",
+    "[cheerful] Come on, let's play a game!"
+   ],
+   [
+    "n-titta-noga-1",
+    "Titta noga.",
+    "[curious] Watch carefully."
+   ],
+   [
+    "n-var-ar-bjornen",
+    "Var är björnen?",
+    "[curious] Where's the bear?"
+   ],
+   [
+    "n-dar-ar-den",
+    "Där är den ju!",
+    "[happy] Found you!"
+   ],
+   [
+    "p-entill",
+    "Titta! En till.",
+    "[surprised] Oh! Another one!"
+   ],
+   [
+    "p-vilken",
+    "Vilken ska bort?",
+    "[curious] Which one doesn't belong?"
+   ],
+   [
+    "p-inte-b",
+    "Vilken börjar inte på B?",
+    "[curious] Which one doesn't start with B?"
+   ],
+   [
+    "n-tre-pa-b",
+    "Björn, boll, ballong.",
+    "[warm] Bear, ball, balloon."
+   ],
+   [
+    "p-alla-b",
+    "Alla börjar på bokstaven B.",
+    "[warm] They all start with B!"
+   ],
+   [
+    "p-nu-dansar",
+    "Nu dansar vi!",
+    "[cheerful] Let's dance!"
+   ],
+   [
+    "n-bjornen-dansar",
+    "Björnen dansar!",
+    "[cheerful] Dance, bear, dance!"
+   ],
+   [
+    "p-hej-da-slut",
+    "Hej då! Vi ses!",
+    "[warm] Bye-bye! See you soon!"
+   ],
+   [
+    "n-hej-b",
+    "Hej, B!",
+    "[happy] Hi, B!"
+   ],
+   [
+    "n-ska-vi-leka",
+    "Ska vi leka, B?",
+    "[curious] Do you want to play, B?"
+   ],
+   [
+    "n-ja-vad-kul",
+    "Ja! Vad kul!",
+    "[happy] Yay! This will be fun!"
+   ],
+   [
+    "n-vad-ritar-nu",
+    "Vad ritar kritan nu?",
+    "[curious] What's the crayon drawing now?"
+   ]
+  ],
+  "manusAt": "2026-12-05 15:01"
  }
 }
