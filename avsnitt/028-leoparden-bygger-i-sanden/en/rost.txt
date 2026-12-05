@@ -13,7 +13,7 @@
 13-hinken-pa-huvudet  [surprised] Whoa! A bucket on your head!
 14-en-hinkhatt  [laughs] Ha-ha! A bucket hat!
 15-bygga-nu  [curious] Ready to build now?
-16-forst-en-sandkaka  [happy] First, one sandcastle. Pat, pat… ta-da!
+16-forst-en-sandkaka  [happy] First, a sandcastle. Pat, pat… ta-da!
 17-och-en-till  [happy] And another one. Pat, pat… ta-da!
 18-spaden-leoparden-vet  [curious] Uh-oh! Where's the shovel? Where did it go?
 19-hjalpa-leoparden-se  [warm] Can you help the leopard? Can you see the shovel?
@@ -26,8 +26,8 @@
 26-hej-da-leoparden-hinken  [happy] Bye-bye, little leopard! Bye-bye, bucket!
 27-hej-ses-snart  [warm] Have fun at the beach! See you soon!
 28-plask-plask-badar  [laughs] Splash, splash! Swimming time!
-29-vattnet-sa-stort  [surprised] Oh! That's a lot of water.
-30-vill-bada-vagar-inte  [warm] Aww. Want to swim, but a little scared?
+29-vattnet-sa-stort  [surprised] Whoa! So much water!
+30-vill-bada-vagar-inte  [warm] Aww. Not so sure?
 31-kritan-ritar-igen  [happy] Look! The crayon is drawing again!
 32-badring-varsagod  [happy] A floatie! Here you go, little leopard.
 33-tack-kritan  [happy] Thank you, crayon!
