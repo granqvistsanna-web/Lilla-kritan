@@ -6,7 +6,9 @@ En stor, vänlig fullmåne: en rund skiva i varm smörgul krita (`#F6D976`), lit
 
 **Urklippet:** `cut/manen.png` (822 × 822), kant 8 px (ca 1 % av höjden). **Kontur för kritan:** `cut/manen-kontur.json` (`kontur.py --krymp 9 --mitt`, mitt 411, 409, radie 376). Detaljstreck: de två stora kratrarna.
 
-Används i: 073 Kaninen och stjärnorna i boken.
+**I Kritans ABC: M (recept 3):** ord 2. Kritan ritar konturen och två kratrar, månen glider upp i hörnet och lyser som en nattlampa.
+
+Används i: 073 Kaninen och stjärnorna i boken, Kritans ABC: M (recept 3).
 
 **Bild (2026-12-04, Google Flow, Nano Banana Pro, 0 krediter, 1:1, bild 1 = `produktion/three-rum/popupbok/bilder/sol-bok.png`, bild 2 = `stjarna-gul/cut/stjarna-gul.png`):** fyra tagningar i `original/scene-03-v1…4.jpeg`, sida vid sida i `original/jamforelse.jpg`. **Vald: tagning 4** (Sanna 2026-12-04, *"Ja, 4 och 4"*). Urklippt med `verktyg/egen_kant.py`, kanten med `tunn_kant.py 8`.
 

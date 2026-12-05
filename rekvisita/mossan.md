@@ -6,7 +6,9 @@ En stickad vintermössa sedd rakt framifrån: en rund kupol i varm klarröd (`#E
 
 **Storlek i bild:** lika bred som lammets huvud eller lite bredare. Skalan sätts i scenen.
 
-Används i: 024 Lammet klär på sig.
+**I Kritans ABC: M (recept 3):** ord 3. Musen fryser om öronen, mössan landar på huvudet och dras ner över öronen; musen sover med den på. Kontur: `cut/mossan-kontur.json` (`kontur-bild.py`).
+
+Används i: 024 Lammet klär på sig, Kritans ABC: M (recept 3).
 
 **Bilder (2026-11-11, Google Flow, Nano Banana 2.1, 0 krediter, stilreferens pallen och badbåten):** fyra tagningar i `assets/rekvisita/mossan/original/mossan-1…4.jpeg`, sida vid sida i `original/jamforelse.jpg`. Vald nr 1 (Sanna). Kopierad till `assets/rekvisita/mossan/mossan.jpeg` och utklippt med `verktyg/egen_kant.py` till `cut/mossan.png` (811×799). **Kanten tunnad (2026-11-11, Sanna: för tjock):** `cut/mossan.png` har nu en vit kant på ca 1 % av höjden (ca 8 px, regeln i skillen `vita-kanter`); det tjocka klippet ligger kvar i `original/mossan-cut-tjock-kant.png`.
 

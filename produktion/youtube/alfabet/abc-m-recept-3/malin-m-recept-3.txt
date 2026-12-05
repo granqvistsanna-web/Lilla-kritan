@@ -1,0 +1,54 @@
+p-hej-hej-kort  [warm] Hej hej!
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-m  [happy] Bokstaven Emm!
+n-hej-m  [warm] Hej på dig, Emm!
+n-ska-vi-leka  [curious] Ska vi leka tillsammans, Emm?
+n-ja-vad-kul  [happy] Ja! Då börjar vi!
+n-vad-ritar-nu  [curious] Vad ritar kritan nu?
+p-hmm  [curious] Hmm …
+p-vem  [curious] Vem är det?
+p-mus  [happy] En mus!
+p-mus-m  [warm] Mus börjar på Emm!
+n-hej-musen  [warm] Hej hej, musen!
+n-gaspar  [warm] Oj, musen gäspar.
+n-somnig  [warm] Musen är sömnig. Musen vill sova.
+n-for-morkt  [curious] Men det är så mörkt här.
+n-rita-ljus  [playful] Kritan, kan du rita något som lyser?
+n-vad-sa-du  [curious] Vad säger du, musen?
+n-maste-m  [curious] Ska det börja på Emm?
+n-kan-du-kritan  [playful] Hörde du det, kritan?
+p-katt  [curious] Katt?
+p-en-katt  [surprised] Oj, en katt!
+n-busiga  [laughs] Ha ha! Busiga kritan!
+n-katt-leka  [playful] Katten vill ju leka, inte sova!
+p-katt-inte  [warm] Katt börjar inte på Emm.
+p-hej-da-katten  [warm] Hej då, katten!
+p-engang  [happy] Vi provar igen!
+n-ljus-pa-m  [playful] Något som lyser, på Emm, tack!
+p-vad-blir  [curious] Vad blir det?
+p-mane  [happy] Månen!
+p-ocksa-mane  [warm] Måne börjar också på Emm!
+n-manen-lyser  [warm] Månen lyser så fint.
+n-tack  [happy] Tack, kritan!
+n-brr  [curious] Brr! Musen fryser om öronen.
+n-rita-varmt  [playful] Kritan, rita något varmt!
+p-mossa  [happy] En mössa!
+p-ocksa-mossa  [warm] Mössa börjar också på Emm!
+n-mossan-pa  [playful] Mössan landar på huvudet.
+n-over-oronen  [warm] Musen drar ner mössan över öronen.
+n-varmt-skont  [warm] Varmt och skönt!
+n-lagger-sig  [warm] Musen lägger sig.
+n-sov-gott  [warm] Sov gott, musen.
+n-god-morgon  [happy] God morgon, musen!
+p-nuleker  [happy] Nu leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på musen.
+n-var-ar-musen  [curious] Var är musen nu?
+n-dar-ar-den  [happy] Där är musen!
+p-entill  [curious] Här kommer en kloss till!
+p-vilken  [curious] Vilken kloss ska bort?
+p-inte-m  [curious] Vilken börjar inte på Emm?
+n-tre-pa-m  [warm] Mus, måne, mössa.
+p-alla-m  [happy] Alla tre börjar på Emm!
+p-nu-dansar  [happy] Nu blir det disco!
+n-musen-dansar  [happy] Titta, musen dansar!
+p-hej-da-slut  [warm] Hej då! Vi ses!

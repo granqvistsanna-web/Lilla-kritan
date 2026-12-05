@@ -1,0 +1,9 @@
+x-glad  [happy] Emm!
+x-halsar  [warm] Emm-emm!
+x-ja  [happy] Emm! Emm!
+x-nej  [gently] Emm-emm.
+x-undrar  [curious] Emm?
+x-hejda  [cheerful] Emm! Emm!
+p-m-m-mus  [playful] M, m, mus!
+p-m-m-mane  [playful] M, m, måne!
+p-m-m-mossa  [playful] M, m, mössa!
