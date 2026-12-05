@@ -7842,5 +7842,13 @@
   "file": "produktion/youtube/shorts/gissa/export/gissa-gunga-en.mp4",
   "status": "granska",
   "name": "Guess the Drawing: swing (engelska)"
+ },
+ "gissa-hink-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-hink-en-1205-1251.mp4",
+  "duration": 26.4,
+  "rendered": "2026-12-05 12:51 (Shanny, nya texter 4/12)",
+  "file": "produktion/youtube/shorts/gissa/export/gissa-hink-en.mp4",
+  "status": "granska",
+  "name": "Guess the Drawing: bucket (engelska)"
  }
 }
