@@ -10429,7 +10429,7 @@
    [
     "n-oj-hjul",
     "Oj! Cykeln har bara ett hjul.",
-    "[surprised] Uh-oh! The car tipped over."
+    "[surprised] Uh-oh! The car has only one wheel."
    ],
    [
     "n-vad-fattas",
@@ -10439,7 +10439,7 @@
    [
     "n-ett-hjul-till",
     "Ett hjul till!",
-    "[warm] A wheel!"
+    "[warm] One more wheel!"
    ],
    [
     "n-rita-runt",
@@ -10464,7 +10464,7 @@
    [
     "n-cirkeln-rullar",
     "Titta! Cirkeln rullar dit.",
-    "[surprised] Look! The cookie is rolling."
+    "[surprised] Look! The cookie rolls over to the car."
    ],
    [
     "n-blir-hjul",
@@ -10567,6 +10567,6 @@
     "[curious] What's the crayon drawing now?"
    ]
   ],
-  "manusAt": "2026-12-05 15:16"
+  "manusAt": "2026-12-05 15:22"
  }
 }
