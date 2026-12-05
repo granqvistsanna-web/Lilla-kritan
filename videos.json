@@ -6170,10 +6170,10 @@
   "file": "avsnitt/067-grodan-och-badbollen-i-boken/film/avsnitt-067-en.mp4"
  },
  "073": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-1204-2348.mp4",
-  "duration": 197.1,
-  "rendered": "2026-12-04 23:49 (Grind 6, snabb förhandsvisning (3 min 17 s, med musik E och prenumerera). Nytt: djuren och månen har ögon och ansikte, fler små stjärnor när stjärnan faller, kritans vanliga linjefärg, kaninen ligger i samma läge före och efter täcket. Kaninen kan inte vinka liggande i rad 37: den tittar på oss och blundar.)",
-  "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/forhandsvisning-073.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-1205-1148.mp4",
+  "duration": 199.5,
+  "rendered": "2026-12-05 11:49 (Fix 1 (2026-12-05): stjärnfallet är den tredje stjärnan, med svans och utan gnistor (1:29), månen reagerar i en egen närbild (1:31), kaninen tippar över med klipp i landningen (2:22). Bara de bitarna är nyrenderade.)",
+  "file": "../../../../private/tmp/claude-501/s/455900832759/scratchpad/forhandsvisning-073-fix1.mp4",
   "status": "granska",
   "name": "073 Kaninen och stjärnorna i boken"
  },
