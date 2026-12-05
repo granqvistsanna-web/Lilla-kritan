@@ -736,9 +736,13 @@ const slag = k => sang(k * SLAG), DISCO = [slag(0), slag(SLAG_N)];
   fx(IN[0] - 0.1, 'nalle-hopp', 0.6, { langd: 1.4, fade: 0.4 }); fx(IN[1], 'klistra', 0.8); apa.hopp.push(IN[1]); c1.hopp.push(IN[1]);   // klossen ovanpå hoppar med
  
   // pyramiden: ett slag per kloss, översta först ur tornen, björnens kloss (med björnen i) sist och överst
-  [[lb, pp(0.5, 0), 110], [c1, pp(1.5, 0), 220], [apa, pp(1, 1), 190]].forEach(([s, mal, bg], j) => {
-    const t0 = sang(SANG.hopp[2]) - 0.9 - (2 - j) * SLAG - (j < 2 ? 0.15 : 0);   // den översta landar på "hopp"
-    flyttaK(s, t0, mal, PS, 0.9, bg); s.landa.push(t0 + 0.9); fx(t0, 'swoosh', 0.3); fx(t0 + 0.88, 'duns', 0.4); });
+  [[lb, pp(0.5, 0), 110], [c1, pp(1.5, 0), 220], [apa, pp(1, 1), 0]].forEach(([s, mal, bg], j) => {
+    const t0 = sang(SANG.hopp[2]) - 0.9 - (2 - j) * 2 * SLAG - (j < 2 ? 0.15 : 0);   // två slag mellan klossarna, så att mittklossen har landat innan den översta hoppar upp (som i J, K och L, 2026-12-05)   // den översta landar på "hopp"
+    if (s === apa) {   // rakt upp, över, ner: en båge låg antingen för lågt (skrapade klossen under) eller för högt (gick över discokulan, underkant ca y 220)
+      const [x0, , z0] = torn(RX0, 0), UPP = 400;
+      flyttaK(s, t0, [x0, UPP, z0], PS, 0.3); flyttaK(s, t0 + 0.3, [mal[0], UPP, mal[2]], PS, 0.35); flyttaK(s, t0 + 0.65, mal, PS, 0.25);
+    } else flyttaK(s, t0, mal, PS, 0.9, bg);
+    s.landa.push(t0 + 0.9); fx(t0, 'swoosh', 0.3); fx(t0 + 0.88, 'duns', 0.4); });
   fx(sang(SANG.hopp[2]) - 0.8, 'nalle-hopp', 0.5, { langd: 1.4, fade: 0.4 });
   { const [x, y] = pp(1, 1); GN.push([sang(SANG.hopp[2]) + 0.1, x, y, 200, 150]); fx(sang(SANG.hopp[2]) + 0.1, 'pling', 0.4); }
   for (const x of [SANG.hopp[2] + 2 * SLAG]) apa.hopp.push(sang(x) - 0.2);   // och den översta hoppar på svaret
