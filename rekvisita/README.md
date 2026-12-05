@@ -277,3 +277,5 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Nyckeln (ABC) | [nyckel.md](nyckel.md) | Kritans ABC: N (recept 3) |
 | Osten (ABC) | [ost.md](ost.md) | Kritans ABC: O (recept 3) |
 | Oxen (ABC) | [oxe.md](oxe.md) | Kritans ABC: O (recept 3) |
+| Paraplyet (ABC) | [paraply.md](paraply.md) | Kritans ABC: P (recept 3) |
+| Pingvinen (ABC) | [pingvin.md](pingvin.md) | Kritans ABC: P (recept 3) |

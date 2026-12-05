@@ -65,7 +65,7 @@ De nya bokstäverna börjar efter A–E, en i taget i alfabetisk ordning, samma 
 | M | musen `musen-mille` ✅ | | |
 | N | nyckelpigan `nyckelpigan-nicke` ✅ | | Orden godkända av Sanna 5/12: **nyckelpiga, nyckel, nalle**. Nyckelpigan vill öppna en låst låda (ny kista), bilen ritas fel, nyckeln öppnar, nallen tittar upp. Rosa, `UDDA` 1. Utkast i `abc-n-recept-3/manus.md`, väntar på godkännande |
 | O | ormen `ormen-olle` ✅ | | Orden godkända av Sanna 5/12 ("Ja, skriv O"): **orm, ost, oxe**, ormen bjuder på fika, katten ritas fel. Olivgrön, `UDDA` 3. Byggd i `abc-o-recept-3/`, godkänd av Sanna 5/12 ("Godkänt, committa ABC O") |
-| P | pandan `pandan-pim` ✅ | | |
+| P | pandan `pandan-pim` ✅ | | Förslag 5/12: **panda, paraply, pingvin**, det regnar på pandan, grisen ritas fel. `UDDA` 2, gömleken slutar i mitten. Godkänt 5/12, manus i `abc-p-recept-3/` |
 | R | räven `raven-rut` ✅ | | |
 | S | – | förslag: sälen eller snigeln | |
 | T | traktorn `traktorn-tuff` (ingen v2) | förslag: tigern, eller traktorn i v2 | samma fråga som cykeln: ett fordon behöver ansikte |
@@ -136,6 +136,30 @@ O-ord som små barn känner och som börjar med samma o-ljud (som i *orm*) är f
 - **Kompisen = oxen** och ormen som ord 3: oxen bjuder, ormen kommer på besök. Samma bilder, men en stor oxe som kompis i 430 px gör ormen mycket liten.
 
 **Frågor:** 1) Orm, ost, oxe och fika: ja, eller byt? 2) Ormen är en ny figur: Flow-bild först, Sanna väljer innan den riggas. 3) Olivgrön eller ockra?
+
+## P (förslag 2026-12-05, godkänt samma dag: "Ja, skriv P")
+
+P-ord som små barn känner: **panda**, **paraply**, **pingvin**, papegoja, päron, pumpa, paket, pussel, potatis, penna, pöl, pall, pulka. Pandan (`pandan-pim`, v2, referensark klart) är kompisen, så ingen ny rigg behövs.
+
+| | Kompisen | Viljan | Ritas fel | Ord 2 | Ord 3 | Mur | Nya bilder |
+|---|---|---|---|---|---|---|---|
+| **P** | **pandan** `pandan-pim` | **vill inte bli blöt**: ett litet regnmoln glider in över pandan och det börjar regna | **grisen** (den älskar regn och pölar, *"Grisen tycker om regnet!"*, och tassar glad ut) | **paraplyet** landar i pandans tass och fälls upp: torrt! | **pingvinen**: näbben och fötterna tittar in vid kanten (gissningen, ritas inte), sedan vaggar den in, blöt. *"Plats för två!"* Den får komma under paraplyet | panda, paraply, pingvin | paraplyet och pingvinen (Flow, 0 krediter; pingvinen ett vanligt djur från sidan som oxen, **vänd åt vänster**, ögat och munnen i kod) |
+
+**Handlingen** är *Regn* (skydda sig), som ingen bokstav har haft (A hungrig, B och E leka, C cykla, D knacka, F flyga, G hoppa, H skugga, I och L gömma sig, J frysa, K kalas, M somna, N öppna, O bjuda).
+
+**Ramarna:** `UDDA` 2, uppe till vänster (M 2, N 1, O 3). Gömleken slutar **i mitten** (N vänster, O höger). Färg, förslag: **indigo** `#5B5FC7` (ingen bokstav har haft den; B var klarblå, C lila). Befintlig disco tills `hej-p` finns. Max tre figurer: pandan, grisen (en stund) och pingvinen. Två platser behövs inte: allt händer i samma rum.
+
+**Finns redan:** molnet (`rekvisita/moln`), grisen från sidan (D, H, K), regnljuden (`regn`, `regn-droppar`, `droppar`, `plask`, `plask-stor`). Regndropparna ritas i kod: korta streck som faller under molnet och bara där.
+
+**Kort berättelse:** Kritan ritar pandan, som tassar till vänster och vinkar. Ett litet grått moln glider in och stannar över pandan: dropp, dropp, det regnar! *"Oj! Pandan blir blöt."* Pandan huttrar. *"Kritan, kan du rita något, så att pandan inte blir blöt?"* Pandan viskar: det ska börja på P. Kritan ritar fel, en gris. Grisen tittar upp i regnet och hoppar glad (*"Grisen tycker om regnet!"*), men gris börjar inte på P, hej då. Kritan ritar ett paraply, som svävar ner till pandan och fälls upp: dropparna studsar på det. *"Nu är pandan torr!"* Sedan plask, plask utanför bild: en orange näbb och två fötter tittar in vid kanten. Vem är det? En pingvin, och den är blöt! *"Plats för två!"* Pingvinen vaggar in under paraplyet. Molnet glider bort, regnet slutar, och pingvinen hoppar i pölen som blev kvar: plask!
+
+**Att lösa i bygget:** paraplyet i pandans tass (armen uppe bakom kroppen, tassen på handtaget, enligt *Gripping* i `lk-figur`). Går det inte snyggt svävar paraplyet ovanför pandan som ett tak. Regnet faller aldrig genom paraplyet: dropparna stannar på duken och rinner av vid kanten. Pölen är en platt blå form i kod som växer under regnet.
+
+**Andra val:**
+- **Utan nya bilder: pandan vill ge en present** (panda, paket, pepparkaksgubbe). Paketet och locket finns (`rekvisita/paket`, `paketlock`), och pepparkaksgubben tittar upp ur paketet. Men det liknar N:s kista mycket (en låda med något i).
+- **Ord 3 = papegojan** i stället för pingvinen: den flyger in och landar under paraplyet. Också en ny bild, och flygande är svårare att göra lugnt.
+
+**Frågor:** 1) Panda, paraply, pingvin och regnet: ja, eller byt? 2) Paraplyet och pingvinen görs i Flow, Sanna väljer. 3) Indigo, eller en annan färg?
 
 ## Slutet och ljudkartan (samma i varje bokstav, 2026-11-22)
 
