@@ -29,6 +29,7 @@ Egna uppladdningar på **Tiny Crayon TV**. YouTubes flerspråkiga ljudspår (eng
 | 023 Björnen tvättar händerna (Clean Paws!) | klar utan badrumsljudet (3:46) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen), väntar på Sannas granskning | |
 | 054 Lammet badar (Bath Time!) | klar utan badrumsljudet (5:04) | `miniatyr-strimma-en.png` (slutlängd), nu 5 min | ✅ klar 5 dec (kapitel ur slutfilmen), väntar på Sannas granskning | |
 | 056 Räven lägger sig (Good Night!) | klar med stjärnorna (4:10) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen), väntar på Sannas granskning | |
+| 062 Sommaren i boken (Summer) | förhandsvisning `--snabb` (5:20), QA 5 dec: alla repliker, prenumerera-kortet, peak −1,4 (slutmixen gör om), väntar på Sannas granskning före slutrendering i molnet | `miniatyr-bok-en.png` görs efter slutrenderingen | ✅ 5 dec (kapitel ur förhandsvisningen, mät om på slutfilmen) | |
 | 065 Våren i boken (Spring) | klar (5:26) | `miniatyr-bok-en.png` (Kritans bok, ingen längd) | ✅ klar 5 dec (första kapitlet "A book! It's spring", boken är introt) | |
 
 Bilderböckernas engelska miniatyrer har titeln och YouTube-titeln i `verktyg/miniatyr.html` (*… with the Lamb | Little Animal Stories – … | Tiny Crayon TV*) och längden ur slutfilmen (4 dec kväll); ändras filmen till en annan hel minut, ändra `tid` och rendera om. Kapitlen börjar med kritan vid 0:00 (introt ingår, YouTube kräver minst 10 s per kapitel).
