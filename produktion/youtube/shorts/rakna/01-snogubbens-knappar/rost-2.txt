@@ -1,0 +1,8 @@
+16-hej-kaninen  [warm] Hej kaninen!
+17-gjort-snogubbe  [curious] Har du gjort en snögubbe?
+18-vad-fin  [happy] Vad fin!
+19-vad-sa-du  [curious] Vad sa du?
+20-satta-pa-knappar  [curious] Ska du sätta på knappar nu?
+21-bra-ide  [happy] Ja, bra idé!
+22-titta-faglar  [happy] Titta! Fåglar!
+23-fem-faglar  [happy] Fem fåglar!
