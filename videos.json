@@ -7754,5 +7754,13 @@
   "file": "avsnitt/031-borsta-borsta-bondgarden/film/avsnitt-031-en-grovklipp.mp4",
   "status": "granska",
   "name": "031 Brush Your Teeth on the Farm (EN, förhandsvisning)"
+ },
+ "gissa-gris-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-gris-en-1205-1248.mp4",
+  "duration": 26.4,
+  "rendered": "2026-12-05 12:48 (Shanny, nya texter 4/12)",
+  "file": "produktion/youtube/shorts/gissa/export/gissa-gris-en.mp4",
+  "status": "granska",
+  "name": "Guess the Drawing: pig (engelska)"
  }
 }
