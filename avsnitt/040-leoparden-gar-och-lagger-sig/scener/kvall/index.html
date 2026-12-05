@@ -694,7 +694,8 @@ function ljud() {
     (window.kritsvep?.LJUD || []).forEach((k, i) => ut.push({ t: sv + (k / 0.5) * SVEP_IN, fil: E + `skrrrrt-kort/skrrrrt-kort-${i % 4 + 1}.m4a`, vol: 0.45 })); }
   // J03 runda 5 "remove ticking sound": hemmaljud-1 (en klocka som tickar) är borta ur badrummet; julmusiken bär rummet
   const s0 = RR['25'].s;
-  ut.push({ t: s0, fil: 'produktion/rum/rosa-sovrummet/rosa-sovrummet-effekter.wav', vol: 0.35, langd: DURATION - s0, loop: true, fadeIn: 0.6, fade: 2.0 });
+  // engelska: utan rumsljudet. Filen är 6 s tystnad (−91 dB) och *-effekter.wav är gitignorerad, så molnrenderingen stoppade på den (5/12)
+  if (!EN) ut.push({ t: s0, fil: 'produktion/rum/rosa-sovrummet/rosa-sovrummet-effekter.wav', vol: 0.35, langd: DURATION - s0, loop: true, fadeIn: 0.6, fade: 2.0 });
   // julmusiken under hela filmen, mjuk (runda 2: "julmusik soft soundtrack"): kalenderns kvällsbädd (celesta och speldosa), ca −31 LUFS
   ut.push({ t: 0, fil: 'assets/ljud/musik/jul/jul-kvall.m4a', vol: 0.07, langd: DURATION, loop: true, fadeIn: 2.0, fade: 3.0 });   // runda 5 "lower music a bit": 0,12 → 0,09 (−2,5 dB); runda 6: 0,09 → 0,07 (−2,2 dB)
   return ut.filter(c => c.t < DURATION);
