@@ -7906,5 +7906,13 @@
   "file": "produktion/youtube/shorts/gissa/export/gissa-flygplan-en.mp4",
   "status": "granska",
   "name": "Guess the Drawing: airplane (engelska)"
+ },
+ "gissa-boll-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-boll-en-1205-1254.mp4",
+  "duration": 25.2,
+  "rendered": "2026-12-05 12:54 (Shanny, nya texter 4/12)",
+  "file": "produktion/youtube/shorts/gissa/export/gissa-boll-en.mp4",
+  "status": "granska",
+  "name": "Guess the Drawing: ball (engelska)"
  }
 }
