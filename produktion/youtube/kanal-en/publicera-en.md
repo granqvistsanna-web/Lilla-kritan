@@ -25,7 +25,7 @@ Egna uppladdningar på **Tiny Crayon TV**. YouTubes flerspråkiga ljudspår (eng
 | 059 Räven plockar blåbär (Blueberry Picking) | klar (4:23) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | |
 | 060 Kaninen går på pottan (Potty Time!) | klar (4:47) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | |
 | 024 Lammet klär på sig (Boots On!) | klar (3:14), slutrenderad i molnet 5 dec, QA ren | `miniatyr-strimma-en.png` (slutlängd, "Boots On!") | ✅ klar 5 dec (kapitel ur slutfilmen) | |
-| 052 Zebran klär på sig | omrenderas (feedback 4/12 kväll), fix-052-en | `miniatyr-strimma-en.png` (fix-052-en uppdaterar tid) | saknas | |
+| 052 Zebran klär på sig | omrenderas (feedback 4/12 kväll), fix-052-en | `miniatyr-strimma-en.png` (fix-052-en uppdaterar tid) | ✅ klar (kolla att filmen är den fixade före uppladdning) | |
 | 020 Grisen badar (Muddy Bath) | klar utan badrumsljudet (4:38) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen), väntar på Sannas granskning | |
 | 023 Björnen tvättar händerna (Clean Paws!) | klar utan badrumsljudet (3:46) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen), väntar på Sannas granskning | |
 | 054 Lammet badar (Bath Time!) | klar utan badrumsljudet (5:05), QA-fix 5 dec: engelska Hi!, lätena och båttutet före Shanny | `miniatyr-strimma-en.png` (slutlängd), nu 5 min | ✅ klar 5 dec (kapitel mätta om, `film/qa-en-rapport.md` klar att ladda upp), väntar på Sannas granskning | |
@@ -36,8 +36,14 @@ Egna uppladdningar på **Tiny Crayon TV**. YouTubes flerspråkiga ljudspår (eng
 | 065 Våren i boken (Spring) | klar (5:26) | `miniatyr-bok-en.png` (Kritans bok, ingen längd) | ✅ klar 5 dec (första kapitlet "A book! It's spring", boken är introt) | |
 | 064 Vintern i boken (Winter) | `--snabb`-förhandsvisning (6:08), QA ren 5 dec (topp fixad: −1,6 dBTP), väntar på Sannas ja till slutrendering i molnet | `miniatyr-bok-en.png` (Kritans bok, ingen längd) | ✅ klar 5 dec (kapitel mätta mot röstfilerna; stickprova efter slutrenderingen), fågelkrediten med | |
 | 066 Kaninen och vanten i boken (The Mitten) | förhandsvisning `--snabb` (5:35), QA ren 5 dec, väntar på Sannas granskning före slutrendering i molnet | `miniatyr-bok-en.png` (Kritans bok, "Learn About Winter", "Mitten") | ✅ 5 dec (kapitel ur förhandsvisningen, tiderna är kodstyrda: kolla på slutfilmen) | |
-| 028 Leoparden bygger i sanden (Sandcastles) | förhandsvisning `--snabb` (4:26) i Engelska-fliken 5 dec, QA 5 dec; slutrendering i molnet på Sannas ja | saknas | saknas | |
-| 029 Leoparden plockar äpplen (Apple Picking) | förhandsvisning `--snabb` (4:41) i Engelska-fliken 5 dec, QA 5 dec; slutrendering i molnet på Sannas ja | saknas | saknas | |
+| 028 Leoparden bygger i sanden (Sandcastles) | förhandsvisning `--snabb` (4:25) i Engelska-fliken 5 dec, QA 5 dec; slutrendering i molnet på Sannas ja | `miniatyr-strimma-en.png` | utkast 5 dec (kapitel ur förhandsvisningen, mät om på slutfilmen) | |
+| 029 Leoparden plockar äpplen (Apple Picking) | förhandsvisning `--snabb` (4:41) i Engelska-fliken 5 dec, QA 5 dec; slutrendering i molnet på Sannas ja | `miniatyr-strimma-en.png` | utkast 5 dec (kapitel ur förhandsvisningen, mät om på slutfilmen; kolla källan för `apple-studs`) | |
+| 026 Zebran går och lägger sig (Bedtime) | klar (4:47) | `miniatyr-strimma-en.png` ("Bed Time!", 5 min) | ✅ klar 5 dec (kapitel ur filmen) | |
+| 027 Zebran plockar undan (Tidy Up) | klar (4:43), ombyggd 5 dec (förra `satt-ihop.sh` avbröts), QA: röst tvärt vid klipp 0:36 och 0:54 (kolla) | `miniatyr-strimma-en.png` ("Clean Up!", 5 min) | ✅ klar 5 dec (kapitel ur samma bygge, 4:43) | |
+| 061 Tvättbjörnen bygger i sanden (Beach Day) | klar (4:36) | `miniatyr-strimma-en.png` ("Beach Day!", 5 min) | ✅ klar 5 dec (kapitel ur filmen) | |
+| 067 Grodan och badbollen i boken (The Beach Ball) | klar (4:49) | `miniatyr-bok-en.png` ("Learn About Summer", "Beach Ball") | ✅ klar 5 dec (kapitel ur filmen) | |
+| 068 Musen och moroten i boken (The Carrot) | klar (5:28) | `miniatyr-bok-en.png` ("Learn About Spring", "Carrot") | ✅ klar 5 dec (kapitel ur filmen) | |
+| 069 Räven och äpplena i boken (The Apples) | klar (4:32) | `miniatyr-bok-en.png` ("Learn About Fall", "Apples") | ✅ klar 5 dec (kapitel ur filmen) | |
 
 Bilderböckernas engelska miniatyrer har titeln och YouTube-titeln i `verktyg/miniatyr.html` (*… with the Lamb | Little Animal Stories – … | Tiny Crayon TV*) och längden ur slutfilmen (4 dec kväll); ändras filmen till en annan hel minut, ändra `tid` och rendera om. Kapitlen börjar med kritan vid 0:00 (introt ingår, YouTube kräver minst 10 s per kapitel).
 

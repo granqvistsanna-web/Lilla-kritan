@@ -17,5 +17,5 @@
 2091.566 Pussel: vattenkannan, glassen, vanten
 2200.766 Kaninen och vanten i boken
 2469.766 Gissa teckningen: kanelbullen
-2490.233 Räven går och lägger sig
-2682.066 Prenumerera
+2492.366 Räven går och lägger sig
+2684.200 Prenumerera

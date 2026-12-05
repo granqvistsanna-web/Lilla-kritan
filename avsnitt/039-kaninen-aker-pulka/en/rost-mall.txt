@@ -1,0 +1,48 @@
+01-kritan-ritar  Kritan ritar …
+02-vad-blir-det  Hm … vad blir det nu?
+03-vantar  Oj! Vantar!
+04-hej-kaninen  Hej, kaninen! Hej, hej!
+05-ga-ut  Vill du gå ut?
+06-aka-pulka  Ska du åka pulka?
+07-varma-klader  Då behöver du varma kläder. Det är kallt ute!
+08-har-hanger  Titta, här hänger kläderna.
+09-borja-strumpor  Ska vi börja med strumporna?
+10-ena-strumpan  Först ena strumpan. Dra, dra … på!
+11-andra-strumpan  Och andra strumpan. Dra, dra … på!
+12-nu-overallen  Nu overallen.
+13-overall-pa  Dra, dra … på!
+14-stovlarna  Stövlarna står vid dörren.
+15-tva-stovlar  En stövel … två stövlar!
+16-pannbandet  Pannbandet på!
+17-oj-oronen  Oj! Öronen!
+18-plopp  Plopp! … Plopp!
+19-varmt-skont  Varmt och skönt!
+20-och-vantarna  Och vantarna?
+21-vill-inte-vantar  Oj då. Kaninen vill visst inte ha vantar.
+22-vad-gor-vi  Hm … vad gör vi nu?
+23-kritan-ritar-nagot  Titta! Kritan ritar något.
+24-tumvantar  Tumvantar!
+25-rosa-varsagod  Rosa! Din favoritfärg! Varsågod, kaninen.
+26-saga-tack  Ska vi säga tack?
+27-tack  Tack!
+28-vantarna-nu  Vill du ha vantarna nu?
+29-tar-vanten  Då tar vi vanten …
+30-inte-pa-orat  Oj! Inte på örat!
+31-vanten-pa-tassen  Vanten ska sitta på tassen. Dra, dra … på!
+32-vanten-ivag  Oj, oj! Andra vanten åkte iväg!
+33-vet-inte-var  Kaninen vet inte var.
+34-kan-du-hjalpa  Kan du hjälpa kaninen? Kan du se var vanten är?
+35-bakom-korgen  Ja, där! Ja, bakom korgen!
+36-dra-pa-sista  Dra, dra … på!
+37-fardig  Nu är du färdig! Varm och go.
+38-nu-gar-vi-ut  Nu går vi ut!
+39-ingen-pulka  Oj, vad mycket snö! Men … ingen pulka?
+40-kritan-ritar-igen  Titta! Kritan ritar igen.
+41-pulka-varsagod  En pulka! Varsågod, kaninen.
+42-tack-kritan  Tack, kritan!
+43-rakna-till-tre  Kan du räkna till tre?
+44-ett-tva-tre  Ett … två … tre …
+45-wiii  Wiii!
+46-en-gang-till  En gång till! Ett … två … tre … wiii!
+47-hej-da  Hej då, kaninen! Hej då, pulkan!
+48-god-jul  God jul! Vi ses snart!

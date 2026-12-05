@@ -1,0 +1,48 @@
+01-kritan-ritar  Kritan ritar …
+02-vad-blir-det  Hm … vad blir det nu?
+03-en-adventsstjarna  Oj! En adventsstjärna!
+04-hej-leoparden  Hej, leoparden! Hej, hej!
+05-sager-hej  Leoparden säger hej!
+06-kvall-jul  Det är kväll nu. Och snart är det jul!
+07-kul-det-ska-bli  Åh, vad kul det ska bli!
+08-gor-i-ordning  Nu gör vi oss i ordning för att sova.
+09-tvattar-tassarna  Först tvättar vi tassarna. Plask, plask!
+10-rena-tassar  Rena tassar!
+11-pa-pyjamasen  Nu tar vi på pyjamasen.
+12-var-ar-leoparden  Oj! Var är leoparden?
+13-tittut  Tittut!
+14-ena-armen  Ena armen … och andra armen!
+15-fin-pyjamas  Vilken fin pyjamas!
+16-stjarnor-en-tva-tre  Titta, stjärnor! En, två, tre!
+17-tycker-du-om-stjarnor  Tycker du om stjärnor?
+18-borstar-tander  Nu borstar vi tänderna.
+19-visa-tanderna  Kan du visa tänderna?
+20-borsta-rent  Borsta, borsta … rent!
+21-borsta-2  Borsta, borsta …
+22-redan-klar  Är du redan klar?
+23-lite-till  Nej, lite till. Du har inte borstat där nere.
+24-sadar-ja  Sådär, ja! Vad bra!
+25-rena-tander  Vilka rena tänder!
+26-lite-vatten  Och sist lite vatten.
+27-mmm-gott  Mmm … gott!
+28-ar-du-trott  Är du trött nu?
+29-lagga-oss  Då går vi och lägger oss!
+30-nallen  Titta, nallen! Nallen har en tomteluva. Vad fint!
+31-det-snoar  Åh, det snöar ute. Så mycket snö!
+32-upp-i-sangen  Upp i sängen!
+33-kramar-nallen  Leoparden kramar nallen. Mysigt!
+34-slacker-ljusen  Nu släcker vi ljusen.
+35-vill-inte-slacka  Oj då. Leoparden vill inte släcka julljusen.
+36-julljusen-fina  Julljusen är så fina.
+37-vad-gor-vi  Hm … vad gör vi nu?
+38-kritan-ritar-nagot  Titta! Kritan ritar något.
+39-en-stjarna-lysa  En stjärna! Den får lysa hela natten.
+40-blir-glad  Leoparden blir så glad!
+41-varsagod  Varsågod, leoparden.
+42-tack-kritan  Tack, kritan!
+43-blasa-ut-ljusen  Nu kan leoparden blåsa ut ljusen. Fff …
+44-god-natt  God natt, lampan. God natt, nallen. God natt, snön.
+45-stjarnan-lyser  Stjärnan lyser så fint.
+46-sa-trott  Leoparden är så trött.
+47-god-natt-leoparden  God natt, leoparden. God natt, nallen.
+48-hej-da-vi-ses  Hej då! Vi ses snart!

@@ -1,0 +1,52 @@
+01-kritan-ritar  Kritan ritar …
+02-vad-blir-det  Hm … vad blir det nu?
+03-en-bjorn  En björn! Som sover.
+04-god-morgon  God morgon! Titta, det snöar.
+05-idag-julafton  I dag är det julafton!
+06-vakna  Vakna, leoparden! Vakna!
+07-sova-lite-till  Oj då. Leoparden vill visst sova lite till.
+08-vad-gor-vi  Hm … vad gör vi nu?
+09-kritan-ritar-nagot  Titta! Kritan ritar något.
+10-en-vackarklocka  En väckarklocka!
+11-ring-ring  Ring, ring!
+12-nu-vaknar  Nu vaknar leoparden!
+13-hej-leoparden  Hej, leoparden! Hej, hej! God morgon!
+14-tack-for-hjalpen  Tack för hjälpen, kritan!
+15-gaspning  Oj, vilken gäspning! Kan du också gäspa?
+16-vet-du-julafton  Vet du, leoparden? I dag är det julafton! Hurra!
+17-var-ar-leoparden  Oj! Var är leoparden?
+18-tittut  Tittut! Där är du!
+19-bli-fin  Nu ska leoparden bli fin för julafton.
+20-kladerna-pa-vaggen  Kläderna hänger på väggen. Vad bra!
+21-forst-strumporna  Först strumporna.
+22-dra-pa-strumpor  Dra, dra … på! Dra, dra … på!
+23-bla-strumpor  Blå strumpor!
+24-och-halsduken  Och halsduken.
+25-dra-pa-halsduk  Dra, dra … på!
+26-mjuk-och-varm  Så mjuk och varm!
+27-var-ar-luvan  Och nu luvan … Oj! Var är luvan?
+28-vet-inte-var  Leoparden vet inte var luvan är.
+29-kan-du-hjalpa  Kan du hjälpa leoparden? Kan du se var luvan är?
+30-bakom-krukan  Ja, där! Bakom krukan!
+31-dra-pa-luva  Dra, dra … på!
+32-nu-ar-du-fin  Nu är du fin, leoparden! Strumpor, halsduk och luva.
+33-kritan-ritar-igen  Titta! Kritan ritar igen.
+34-ett-paket  Ett paket!
+35-vem-ar-det-till  Vem är det till?
+36-till-dig  Till dig!
+37-en-elefant  Leoparden öppnar … En elefant!
+38-krama-elefanten  Åh! Krama elefanten.
+39-god-jul  God jul!
+40-mysigt-julafton  Vad mysigt på julafton!
+41-hej-da-leoparden  Hej då, leoparden! God jul!
+42-vi-ses-snart  Hej då! Vi ses snart!
+43-tack-for-julkalendern  Tack för att du tittade på julkalendern!
+44-lilla-kritan-djuren  Med Lilla Kritan och alla djuren.
+45-riktigt-god-jul  En riktigt god jul!
+46-en-strumpa  En strumpa!
+47-vill-leka  Oj, haha! Leoparden vill leka.
+48-vill-du-leka  Vill du leka, leoparden?
+49-leoparden-ar-borta  Leoparden är borta! Var är leoparden?
+50-roda-strumpor  Röda strumpor!
+51-dra-pa-strumpa-1  Dra, dra … på!
+52-dra-pa-strumpa-2  Dra, dra … på!

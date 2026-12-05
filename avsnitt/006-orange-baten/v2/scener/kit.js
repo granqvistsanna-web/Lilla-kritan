@@ -223,9 +223,9 @@ function enScen({ svepIn = false } = {}) {   // svepIn: scenen öppnar med det o
   const klar = window.ready, rita = window.render, D = window.DURATION, [s0, s1] = window.SANG;
   window.ready = (async () => {
     await klar; await laddaKarta();
-    const e0 = svTillEn(s0);
-    window.DURATION = Math.max(0, svTillEnSist(s0 + D) - e0);
-    window.SANG = [e0, svTillEnSist(s1)];
+    const r3 = x => Math.round(x * 1000) / 1000, e0 = r3(svTillEn(s0));   // r3: annars blir 2e-15 till "-ss 2.09e-15", som ffmpeg inte läser
+    window.DURATION = Math.max(0, r3(svTillEnSist(s0 + D) - e0));
+    window.SANG = [e0, r3(svTillEnSist(s1))];
     window.LJUD = window.LJUD.flatMap(c => forekomster(s0 + c.t).map(e => ({ ...c, t: +(e - e0).toFixed(3) })));
     window.render = window.seek = t => { window.BOIL_T = t; rita(enTillSv(e0 + t) - s0); if (svepIn && t < 0.8) orangesvep(0.5 + t / 1.6); };
     return true;

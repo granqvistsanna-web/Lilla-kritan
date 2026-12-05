@@ -1,6 +1,6 @@
 # Plan: engelska versioner av alla filmer (Tiny Crayon TV)
 
-Skriven 4 dec 2026. Bygger på `oversattning.md` (arbetsgången per sångavsnitt, beslut: svenska figurnamn, amerikansk engelska). Julkalendern (luckorna och 034–036, 038–045, 047, 048, 050, 051) tas inte med (Sanna 4/12).
+Skriven 4 dec 2026. Bygger på `oversattning.md` (arbetsgången per sångavsnitt, beslut: svenska figurnamn, amerikansk engelska). Julkalendern (luckorna och 034–036, 038–045, 047, 048, 050, 051) togs inte med 4/12; **sedan 5/12 översätts julavsnitten också** (Sanna), bara godkända.
 
 ## Läget
 
@@ -37,6 +37,10 @@ Mönster: mixarna drar mest, sedan sångerna (tandborstning och färger). ABC oc
 3. **ABC** – orden måste börja på bokstaven på engelska. A Ape, B Bear, D Dino, E Elephant fungerar; C Citronen fungerar inte (Cat/Car behöver en ny teckning och ny berättelse).
 
 Mixarna kostar nästan inget när avsnitten finns: samma mixbygge med de engelska filmerna.
+
+## Beslut 5 dec: bara godkända avsnitt
+
+Engelska versioner görs bara av avsnitt som är godkända på svenska: status live, schemalagd eller klar, eller godkänd i `videos.json` på grenen `data` (Sanna 5/12). 072 och 073 (granska) stoppades. Julkalendern är med (alla 24 luckor schemalagda = godkända).
 
 ## Beslut 4 dec: bilderböckerna först
 

@@ -1,0 +1,49 @@
+01-kritan-ritar  [warm] Here comes the crayon…
+02-hm-vad-blir-det  [curious] Hmm… what's it going to be?
+03-en-tandborste  [happy] Oh! A toothbrush!
+04-hej-kaninen-hej-hej  [happy] Hi there, little bunny!
+05-titta-dar-ar-tandlakaren  [cheerful] Look, there's the dentist! Hello, dentist!
+06-idag-ar-kaninen-hos  [warm] Dentist day today, bunny? Time to check those teeth!
+07-oj-det-ar-en  [surprised] Whoa. That's a really big chair.
+08-kaninen-ar-visst-lite  [warm] Aww. A little bit shy?
+09-hm-vad-gor-vi  [curious] Hmm… what can we do?
+10-titta-kritan-ritar-nagot  [happy] Look! The crayon is drawing something!
+11-en-elefant-varsagod-kaninen  [happy] A cuddly elephant! Here you go, little bunny.
+12-tack-kritan  [happy] Thank you, crayon!
+13-elefanten-ar-med-da  [happy sigh] The elephant is here too. All better!
+14-upp-i-stolen-hopp  [cheerful] Up into the chair! Hop… and hop!
+15-stolen-aker-upp-upp  [playful] Up we go… up… up! Stop!
+16-oj-vad-hogt  [happy] Whoa, so high!
+17-titta-en-lampa-klick  [curious] Look, a little light! Click… on!
+18-forst-elefanten-klick-ljus  [happy] First the elephant. Click… on!
+19-nu-kaninen-klick-ljus  [happy] Now the bunny. Click… on! [laughs] Ha-ha! Blink, blink!
+20-en-liten-spegel-med  [happy] A little mirror! For looking at teeth!
+21-forst-elefanten-gapa-oj  [chuckles] First the elephant. Open wide… oh! That's a trunk!
+22-kan-du-ocksa-gapa  [playful] Look how wide the bunny can open!
+23-aaa  [playful] Aaah!
+24-nu-kaninen-gapa-aaa  [happy] Now the bunny. Open wide… aaah! One, two, three!
+25-vilka-stora-tander-fina  [happy] Wow, what big teeth! Beautiful!
+28-nu-ska-tandlakaren-borsta  [surprised] Time for a little brushing. Hmm… where's the toothbrush?
+29-tandlakaren-hittar-inte-tandborsten  [curious] Uh-oh. The dentist can't find it!
+30-kan-du-hjalpa-tandlakaren  [warm] Can you help the dentist? Can you see the toothbrush?
+31-ja-dar-i-fickan  [happy] There it is! In the pocket!
+32-forst-elefanten-borsta-borsta  [happy] First the elephant. Brush, brush, brush.
+33-nu-kaninen-borsta-borsta  [happy] Now the bunny. Brush, brush… so shiny!
+34-tandlakaren-undrar-ater-kaninen  [curious] Hmm… do you eat candy, bunny?
+35-bara-ibland-det-ar  [warm] Just sometimes? That's good!
+36-och-borstar-kaninen-tanderna  [curious] And do you brush your teeth?
+37-ja-varje-morgon-och  [happy] Yes! Every morning and every night!
+38-borstar-du-ocksa-tanderna  [warm] Do you brush your teeth too?
+39-bra  [happy] Great!
+40-stolen-aker-ner-hopp  [playful] Down we go… and hop!
+41-titta-kritan-ritar-igen  [happy] Look! The crayon is drawing again.
+42-en-glad-tand-ett  [happy] A happy tooth! A sticker!
+43-till-kaninen  [happy] One for the bunny.
+44-elefanten-far-ocksa-en  [laughs] And one for the elephant!
+45-bra-kaninen-nu-ar  [warm] Great job, bunny! All done!
+46-ska-vi-saga-tack  [warm] Thank you, dentist!
+47-tack-tandlakaren  [chuckles] Nod, nod!
+48-hej-da-tandlakaren  [happy] Bye-bye, dentist!
+49-hej-da-kaninen-hej  [happy] Bye-bye, little bunny! Bye-bye, elephant!
+50-hej-da-vi-ses  [warm] See you soon! [chuckles]
+51-du-ska-fa-sitta  [warm] This chair is just for you, bunny! Then the dentist can look at your teeth.

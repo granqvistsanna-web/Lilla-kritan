@@ -2,6 +2,8 @@
 
 
 **Ny version uppladdad 2026-12-03: https://youtu.be/K-5VlE5LoKI** (ny 052: blå i rad 39, öronen, uttrycken, halsduksteckningen; Offentlig vald i uppladdningen, publiceras när bearbetningen är klar; miniatyr `thumbnail/miniatyr-strimma-b.png`, titel, beskrivning med kapitel (34:28), taggar, gjord för barn och spellistorna enligt nedan). Den gamla bvUTqKDKgHY (uppladdad 2026-12-02) är satt till Privat.
+**Ombyggd 2026-12-05 (44:51), inte uppladdad till YouTube:** ny halsduksteckning i 052:s ritintro, ny Gissa kanelbulle ("Mums, vad gott!", 2 s längre) och 063 med ny vinkning och rävöron. Väntar på Sannas OK för att byta på YouTube.
+
 Kanal: **lilla kritan**. Fil: `mix-6.mp4` (44:48), byggd 2026-12-02 med Lila och Blå sången med `bash produktion/youtube/mix/scenmix.sh mix-6`. Miniatyr: `thumbnail/miniatyr-strimma.png` (röd strimma, "Mix höst & vinter", "45 min"; bilden godkänd av Sanna 2026-11-30, bara minuterna ändrade).
 Kapitlen kommer ur `kapitel.txt`, med ändringar för YouTube: introt (9 s) ingår i första kapitlet och prenumerera-kortet (7 s) i det sista, eftersom kapitel måste vara minst 10 s. Svaret står inte i kapitlet. **Byggs mixen om: gör om kapitlen.**
 **Ljudkrediterna (CC BY) måste stå i beskrivningen:** `klonk` (053, 012), `puff` (054, 056), `blubb` (054), `borsta` (054, 055), `fagel-pip-5` (064, 066).
@@ -38,7 +40,7 @@ Tecknade bilderböcker i vaxkrita för de minsta, ungefär 1–4 år. Berättare
 34:51 Lägg pussel
 36:40 Kaninen och vanten i boken
 41:09 Gissa teckningen
-41:30 Räven går och lägger sig
+41:32 Räven går och lägger sig
 
 Ljud: Soft hit wooden block by jorickhoofd (freesound.org), CC BY 4.0. Underwater Blub by Department64 (freesound.org), CC BY 4.0. Cotton Thud by rainial.co (freesound.org), CC BY 4.0. Toothbrush by DjDust (freesound.org), CC BY 4.0. Happy chirp, friendly bird by kevinmead (freesound.org), CC BY 4.0.
 

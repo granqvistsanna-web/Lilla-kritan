@@ -1,0 +1,48 @@
+01-kritan-ritar  [warm] Here comes the crayon…
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+03-en-adventsstjarna  [happy] Oh! A Christmas star!
+04-hej-leoparden  [happy] Hi there, little leopard!
+05-sager-hej  [happy] The leopard says hi!
+06-kvall-jul  [warm] It's nighttime now. And Christmas is coming soon!
+07-kul-det-ska-bli  [happy] Ooh, I can't wait!
+08-gor-i-ordning  [cheerful] Let's get ready for bed.
+09-tvattar-tassarna  [cheerful] First, paws in the water. Splash, splash!
+10-rena-tassar  [happy] All clean!
+11-pa-pyjamasen  [warm] And now… pajamas!
+12-var-ar-leoparden  [playful] Uh-oh! Where's the leopard?
+13-tittut  [laughs] Peekaboo! There you are!
+14-ena-armen  [cheerful] One arm… and the other arm!
+15-fin-pyjamas  [happy] Ooh, such cozy pajamas!
+16-stjarnor-en-tva-tre  [happy] Look, stars! One, two, three!
+17-tycker-du-om-stjarnor  [curious] Do you like stars?
+18-borstar-tander  [cheerful] Time to brush those teeth!
+19-visa-tanderna  [playful] Big smile, little leopard! Let's see those teeth.
+20-borsta-rent  [playful] Brush, brush… shiny!
+21-borsta-2  [playful] Brush, brush, brush.
+22-redan-klar  [surprised] All done already?
+23-lite-till  [playful] Not yet! A little more. Don't forget the bottom teeth!
+24-sadar-ja  [happy] There we go! Good job!
+25-rena-tander  [laughs] Such sparkly teeth!
+26-lite-vatten  [warm] And now, a little water.
+27-mmm-gott  [happy sigh] Mmm… yummy!
+28-ar-du-trott  [warm] Are you sleepy now?
+29-lagga-oss  [cheerful] Okay, off to bed we go!
+30-nallen  [warm] Look, the teddy bear! The teddy has a Santa hat. So cute!
+31-det-snoar  [curious] Ooh, it's snowing outside. So much snow!
+32-upp-i-sangen  [cheerful] Up into bed!
+33-kramar-nallen  [happy sigh] A big hug for the teddy. So cozy!
+34-slacker-ljusen  [warm] Time to turn out the lights.
+35-vill-inte-slacka  [chuckles] Uh-oh. Not the Christmas candles?
+36-julljusen-fina  [warm] The candles are so pretty.
+37-vad-gor-vi  [curious] Hmm… what can we do?
+38-kritan-ritar-nagot  [happy] Look! The crayon is drawing something!
+39-en-stjarna-lysa  [happy] A star! It can shine all night long.
+40-blir-glad  [happy] Oh, what a happy leopard!
+41-varsagod  [warm] Here you go, little leopard.
+42-tack-kritan  [happy] Thank you, crayon!
+43-blasa-ut-ljusen  [playful] Now, blow out the candles. Whoo!
+44-god-natt  [warm] Night-night, teddy. Night-night, snow.
+45-stjarnan-lyser  [warm] And the star shines so bright.
+46-sa-trott  [warm] So sleepy, little leopard.
+47-god-natt-leoparden  [warm] Night-night, little leopard! Night-night, teddy bear!
+48-hej-da-vi-ses  [warm] Sweet dreams! See you soon!

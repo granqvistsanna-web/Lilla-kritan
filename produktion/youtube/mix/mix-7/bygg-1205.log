@@ -1,14 +1,9 @@
 klar 00 Intro 9.000000s
 klar 02 Gissa teckningen: blomman 20.233333s
 klar 01 Räven plockar blåbär 181.600000s
-[mov,mp4,m4a,3gp,3g2,mj2 @ 0x8d7400000] moov atom not found
-../../../../avsnitt/065-varen-i-boken/scener/boken/boken.mp4: Invalid data found when processing input
 klar 05 Gissa teckningen: jordgubben 21.833333s
 klar 03 Gissa teckningen: päronet 24.833333s
-[in#0 @ 0xc1b024000] moov atom not found
-[in#0 @ 0xc1ac1c280] Error opening input: Invalid data found when processing input
-Error opening input file ../../../../avsnitt/065-varen-i-boken/scener/boken/boken.mp4.
-Error opening input files: Invalid data found when processing input
+klar 04 Våren i boken 284.366667s
 klar 06 Gissa teckningen: bananen 20.400000s
 klar 08 Pussel: badankan, paraplyet, tandborsten 114.200000s
 klar 07 Kaninen går på pottan 225.166667s
@@ -18,14 +13,11 @@ klar 10 Tvättbjörnen bygger i sanden 206.500000s
 klar 12 Gissa teckningen: paprikan 21.566667s
 klar 14 Gissa teckningen: hallonet 22.766667s
 klar 13 Katten tvättar händerna 222.600000s
-klar 15 Gissa teckningen: gurkan 20.900000s
 klar 17 Gissa teckningen: glassen 19.633333s
+klar 15 Gissa teckningen: gurkan 20.900000s
 klar 16 Sommaren i boken 259.100000s
 klar 18 Gissa teckningen: ärtskidan 20.866667s
 klar 20 Gissa teckningen: tomaten 20.233333s
 klar 19 Kaninen går till tandläkaren 254.200000s
 klar 23 Prenumerera 6.700000s
 klar 21 Gissa teckningen: broccolin 25.633333s
-klar 22 Pandan leker ute 293.533333s
-någon del misslyckades
-exit 1
