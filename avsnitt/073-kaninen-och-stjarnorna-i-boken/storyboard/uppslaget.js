@@ -197,7 +197,8 @@ export async function byggUppslaget(scen) {
     'halv-himmel': g => [g.clone().add(v3(-0.06, 0.2, 1.15)), v3(0.06, 0.5, -0.5), 30],
     stjarna: () => { const s = pv(STJARNOR[0]); return [v3(s.x + 0.04, s.y - 0.1, s.z + 0.95), s, 30]; },
     nara: g => [g.clone().add(v3(0.04, 0.27, 0.62)), g.clone().add(v3(0.02, 0.22, 0)), 30],   // grind 6: hela huvudet och öronen med
-    hopp: g => [g.clone().add(v3(-0.06, 0.22, 1.2)), v3(0.08, 0.52, -0.5), 32],        // kaninen nere, stjärnorna uppe
+    hopp: g => [g.clone().add(v3(-0.04, 0.3, 1.6)), v3(0.08, 0.56, -0.5), 32],        // kaninen nere med fötterna, stjärnorna uppe med luft över (Sanna 2026-12-05 "stjärnor behöver synas och inte clipped")
+    rakna: () => { const s = pv(STJARNOR[1]); return [v3(-0.06, s.y - 0.1, s.z + 1.45), v3(-0.06, s.y + 0.02, s.z), 30]; },   // månen och de tre stjärnorna (rad 17b, räkna igen)
     sno: () => [v3(0.02, 0.62, 1.4), v3(0.02, 0.06, 0.15), 32],
     spar: () => [v3(0.02, 0.55, 1.2), v3(0.02, 0.04, 0.25), 32],
     'spar-fagel': () => [v3(-0.37, 0.36, 0.72), v3(-0.41, 0.03, 0.28), 30],   // grind 6: kaninens fot utanför bild

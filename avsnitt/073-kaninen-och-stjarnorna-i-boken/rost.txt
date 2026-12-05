@@ -13,8 +13,10 @@
 13-en-stjarna  [happy] En stjärna! Varsågod, kaninen.
 14-tack-kritan  [happy] Tack, kritan!
 15-en-stjarna-1  [warmly] En stjärna.
+15b-om-du-hoppar  [curious] Kaninen, om du hoppar, kanske det kommer en stjärna till?   (tagning 3, Fix 5)
 16-blink-tva  [playfully] Hopp, hopp … blink! Två stjärnor.
 17-blink-tre  [playfully] Hopp, hopp … blink! Tre stjärnor!
+17b-vi-raknar  [happy] Vi räknar! En, två, tre. Tre stjärnor!   (tagning 3, Fix 5)
 18-stjarnfall  [surprised] Oj! En stjärna som faller!
 19-vad-fint  [warmly] Vad fint!
 20-i-snon  [curious] Titta, i snön.

@@ -25,8 +25,10 @@ export const ROST = [
   ['13-en-stjarna', 2.43, 'En stjärna! Varsågod, kaninen.'],
   ['14-tack-kritan', 0.99, 'Tack, kritan!'],
   ['15-en-stjarna-1', 1.11, 'En stjärna.'],
+  ['15b-om-du-hoppar', 3.64, 'Kaninen, om du hoppar, kanske det kommer en stjärna till?'],   // tagning 3 (2026-12-05, Sanna "lägg till kanske")
   ['16-blink-tva', 2.64, 'Hopp, hopp … blink! Två stjärnor.'],
   ['17-blink-tre', 2.61, 'Hopp, hopp … blink! Tre stjärnor!'],
+  ['17b-vi-raknar', 4.62, 'Vi räknar! En, två, tre. Tre stjärnor!'],   // tagning 3 (Sanna 2026-12-05 "räkna igen för repetition")
   ['18-stjarnfall', 2.29, 'Oj! En stjärna som faller!'],
   ['19-vad-fint', 1.22, 'Vad fint!'],
   ['20-i-snon', 1.41, 'Titta, i snön.'],
@@ -63,7 +65,7 @@ export const GISS_SPAR = 3.6;   // spårens gisspaus (Fix 4 "focus more on guess
 export const ANSATS = 1.3;  // kaninen tittar upp, hukar och gungar före varje hopp (format/kritans-bok.md, Visa, vänta, säg)
 export const FALL = 1.5;    // stjärnfallet över himlen
 // orden i replikerna, s in i röstfilen (whisper-cli ord för ord + tystnaderna, 2026-12-04): stjärnan tänds på "blink", spåren glimtar på "långa"/"små"
-export const ORD = { blink16: 0.99, blink17: 0.90, hopp16: [0.13, 0.44], hopp17: [0.06, 0.43], langa: 0.24, sma: 1.15, fageln: 0.39, ekorren: 1.38 };
+export const ORD = { blink16: 0.99, blink17: 0.90, hopp16: [0.13, 0.44], hopp17: [0.06, 0.43], langa: 0.24, sma: 1.15, fageln: 0.39, ekorren: 1.38, rakna: [1.24, 1.88, 2.66] };   // rakna: "En", "två", "tre" i 17b (silencedetect)
 const M = (id, s) => [N(id), s];
 const K = (n, s, v) => ['kanin-ny/kanin-ny-' + n, s, v];
 
@@ -104,12 +106,16 @@ export const RADER = [
     bild: 'Kaninen nickar', ljudtext: 'kanin-tack-1', s: { vy: 'nara' } },
   { id: '15', d: 0.3 + L('15') + GLES, plats: 'Himlen, helbild', malin: [M('15', 0.3)], ljud: [['glimt/glimt-1', 0.3]],
     bild: 'Stjärnan blinkar lugnt. Klistermärket **1**', ljudtext: 'glimt', s: { vy: 'himmel' } },
+  { id: '15b', d: 0.6 + L('15b') + 1.4 + GLES, plats: 'Kaninen och himlen', malin: [M('15b', 0.6)], ljud: [K('ja-1', 0.6 + L('15b') + 0.3)],
+    bild: 'Kaninen tittar upp mot stjärnan, sedan på oss. *Pausen:* nick och ett litet pip (Sanna 2026-12-05 "lägg till kanske")', ljudtext: 'kanin-ny-ja-1', s: { vy: 'hopp' } },
   { id: '16', d: ANSATS + L('16') + GLES, plats: 'Kaninen och himlen', malin: [M('16', ANSATS)], ljud: [['tindra/tindra-3', ANSATS + 0.99, 0.4], ['knarr-sno/knarr-sno-1', ANSATS + 0.8, 0.5]],
     bild: '**Ansats:** kaninen tittar upp, hukar, gungar. Ett litet hopp på "hopp", ett stort med armarna upp på andra "hopp": ett litet ljus flyger från öronen upp till himlen och blir stjärna 2 **på "blink"** (Fix 4). Klistermärket **2**', ljudtext: 'tindra-3, knarr-sno', s: { vy: 'hopp', stjarnor: 2 } },
   { id: '17', d: ANSATS + L('17') + 0.8 + GLES, plats: 'Kaninen och himlen', malin: [M('17', ANSATS)], ljud: [['tindra/tindra-4', ANSATS + 0.9, 0.4], ['knarr-sno/knarr-sno-2', ANSATS + 0.78, 0.5], K('jippi-1', ANSATS + L('17') + 0.1)],
     bild: 'Samma: stjärna 3 tänds **på "blink"**. Klistermärket **3**', ljudtext: 'tindra-4, knarr-sno, kanin-ny-jippi-1', s: { stjarnor: 3 } },
+  { id: '17b', d: 0.4 + L('17b') + GLES, plats: 'Stjärnorna', malin: [M('17b', 0.4)], ljud: ORD.rakna.map(x => ['glimt/glimt-1', 0.4 + x, 0.6]),
+    bild: 'Månen och de tre stjärnorna. Vi räknar: klistermärkena 1, 2, 3 poppar fram igen, var och en på sitt tal, och stjärnan glimtar (Sanna 2026-12-05 "räkna igen för repetition")', ljudtext: 'glimt × 3', s: { vy: 'rakna' } },
   { id: '18', d: ANSATS + FALL + 1.0 + L('18') + GLES, plats: 'Kaninen och himlen', malin: [M('18', ANSATS + FALL + 1.0)], ljud: [['knarr-sno/knarr-sno-1', ANSATS + 0.5, 0.5], ['stjarnfall/stjarnfall-2', ANSATS + 0.2, 0.6]],
-    bild: 'Kaninen hoppar en gång till: den tredje stjärnan lossnar och glider snett ner över himlen bakom kullen, med en lång ljus svans, inga gnistor. Månen gör stora ögon. Kaninen följer den med blicken. **Paus 1 s**', ljudtext: 'stjarnfall-2 svagt', s: { fall: true } },
+    bild: 'Kaninen hoppar en gång till: den tredje stjärnan lossnar och glider snett ner över himlen bakom kullen, med en lång ljus svans, inga gnistor. Månen gör stora ögon. Kaninen följer den med blicken. **Paus 1 s**', ljudtext: 'stjarnfall-2 svagt', s: { vy: 'hopp', fall: true } },
   { id: '18b', d: 2.4, plats: 'Månen, närbild', ljud: [['glimt/glimt-1', 1.0, 0.5]],
     bild: 'Månen tittar efter stjärnan med stora ögon och rund mun, sedan ler den stort och gungar lite (Sanna 2026-12-05 "add reaction from moon")', ljudtext: 'glimt svagt', s: { vy: 'mane', fall: false } },
   { id: '19', d: 0.3 + L('19') + 0.8 + GLES, plats: 'Kaninen, närbild', malin: [M('19', 0.3)], ljud: [K('fortjust-2', 0.3 + L('19') + 0.1)],

@@ -138,7 +138,7 @@ function kaninen(t) {
   const blick = (x, y) => { f = { ...f, titt: [x, y] }; };
   switch (id) {
     case '07': { const v = bump(VICK[0], VICK[1], t, 0.12); p.oron = [12 * v * Math.sin((t - VICK[0]) * 14), -12 * v * Math.sin((t - VICK[0]) * 14)]; f = B('nyfiken'); break; }
-    case '08': { f = L.blanda(B('glad'), 'jatteglad', mjuk((t - FRAM[1]) / 0.3)); [f, p] = vink(f, p, t - M('08') - 0.9, 2.2); break; }
+    case '08': { f = L.blanda(B('glad'), 'jatteglad', mjuk((t - FRAM[1]) / 0.3)); const w = bump(M('08') + 0.9, M('08') + 3.1, t, 0.4); f = { ...f, armar: [lerp(f.armar[0], 0, w), f.armar[1]] }; [f, p] = vink(f, p, t - M('08') - 0.9, 2.2, true); break; }   // jätteglad lyfter armen 40° till: tas bort under vinkningen, så att armen hamnar på 97–133° och tassen syns   // stor vinkning: armen bakom kroppen men högt (Sanna 2026-12-05 "better wave")
     case '09': { const g = bump(S('09') + 0.05, S('09') + 1.0, t, 0.25); f = L.blanda(B('glad'), { ...B('somnig'), mun: B('forvanad').mun }, g); p.strack = 0.02 * g;   // gäspar först
       [f, p] = nick(f, p, t - SV('09')); break; }
     case '28b': { const g = bump(GASP28[0], GASP28[1], t, 0.45), h = bump(GASP28[0] + 0.35, GASP28[1] - 0.3, t, 0.2);   // gäspar länge först: munnen upp, sträcker sig, öronen bakåt, blundar
@@ -150,6 +150,8 @@ function kaninen(t) {
     case '12': blick(10, -14); p.upp = 0.35; f = L.blanda(f, 'nyfiken', 0.7); break;
     case '13': { f = L.blanda({ ...B('nyfiken'), titt: [6, -14] }, { ...B('jatteglad'), titt: [6, -14] }, mjuk((t - STJ_KLAR + 0.1) / 0.3)); p.upp = 0.35; break; }
     case '14': [f, p] = nick({ ...f, titt: [0, 0] }, p, t - SV('14')); break;
+    case '15b': { const k = mjuk((t - SV('15b') + 0.6) / 0.4); blick(lerp(4, 0, k), lerp(-14, 0, k)); p.upp = 0.35 * (1 - k); f = L.blanda(f, 'nyfiken', 0.6 * (1 - k));   // tittar på stjärnan, sedan på oss och nickar
+      [f, p] = nick(f, p, t - SV('15b')); break; }
     case '16': case '17': case '18': {
       const s0 = S(id), sats = SATS[['16', '17', '18'].indexOf(id)], gung = bump(sats, sats + 0.8, t, 0.2);
       blick(id === '18' ? lerp(4, 14, mjuk((t - FALLA[0]) / FALLTID)) : 4, id === '18' ? lerp(-14, 6, mjuk((t - FALLA[0]) / FALLTID)) : -14 * mjuk(tl / 0.4));
@@ -326,15 +328,17 @@ const SPARPUNKT = (n, u) => { const [[x0, z0], [x1, z1]] = SPAR[n]; return v3(le
 const GLIMTAR = [
   ...[-0.85, -0.55, -0.25, 0.05, 0.35, 0.65, 0.9].map((x, i) => [MANSKEN[0] + 0.15 * i + 0.1, () => v3(x, SIDA + 0.02, 0.15 + 0.18 * Math.sin(i * 2.1)), 70]),
   ...TANDS.map((a, i) => [a, () => STJARNOR[i].getWorldPosition(v3()), 45]),   // Fix 4 "reduce glitter": mindre glimt
+  ...ORD.rakna.map((x, i) => [M('17b') + x, () => STJARNOR[i].getWorldPosition(v3()), 40]),   // varje stjärna glimtar på sitt tal (17b)
   // spåren glimtar inte längre (Fix 4): de lyser upp steg för steg i snon()
   [M('34') + 0.2, () => MANEN.getWorldPosition(v3()), 120],
 ];
 // klistermärkena 1, 2, 3 vid stjärnorna (rad 15–17)
 function siffror(t) {
-  let h = ''; const t1 = slut('17') - 0.2;
-  TANDS.forEach((_, i) => { const t0 = i ? TANDS[i] + 0.05 : S('15') + 0.3; if (t < t0 - 0.4 || t > t1 + 0.4) return;
+  let h = ''; const R = M('17b');
+  TANDS.forEach((_, i) => [[i ? TANDS[i] + 0.05 : S('15') + 0.3, slut('17') - 0.2], [R + ORD.rakna[i], slut('17b') - 0.2]].forEach(([t0, t1]) => {   // igen i 17b, på "en", "två", "tre"
+    if (t < t0 - 0.4 || t > t1 + 0.4) return;
     const p = STJARNOR[i].getWorldPosition(v3()), [x, y] = skarm(p.clone().add(v3(0, -0.14, 0))), [y1, y2] = [skarm(p.clone().add(v3(0, -0.09, 0)))[1], skarm(p.clone().add(v3(0, -0.19, 0)))[1]];
-    h += klistermarke(t, { x, y, d: Math.max(84, Math.abs(y1 - y2)), t0, t1, siffra: String(i + 1), tilt: [-5, 4, -3][i] }); });
+    h += klistermarke(t, { x, y, d: Math.max(84, Math.abs(y1 - y2)), t0, t1, siffra: String(i + 1), tilt: [-5, 4, -3][i] }); }));
   return h;
 }
 
@@ -364,7 +368,7 @@ async function bildruta(t) {
 // ---- kameran: radernas vyer, glid mellan närliggande vyer, klipp när platsen byts ----
 U.satt(PARM[1]); scen.updateMatrixWorld(true);
 const KAM = kamera(cam, U.VY, { fovGlid: true, blur: n => /nara|stubbe/.test(n) ? 0.008 : /spar-/.test(n) ? 0.002 : /halv|ligg|tacke|hejda|spar-|sten|trad/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
-const GLID = { '23': [0, 0.9], '25': [0, 0.9], '03': [0, 1.6], '06': [0.3, 1.3], '10': [0, 1.0], '11': [0, 1.0], '20': [0, 1.2], '33': [0, 1.2], '16': [0, 1.0] };
+const GLID = { '23': [0, 0.9], '25': [0, 0.9], '03': [0, 1.6], '06': [0.3, 1.3], '10': [0, 1.0], '11': [0, 1.0], '20': [0, 1.2], '33': [0, 1.2], '15b': [0, 1.0] };
 let forra = '';
 for (const r of RAD) {
   const namn = r.st.vy, pl = PLATS[r.st.plats] || PLATS.stubbe, g = v3(pl[0], SIDA, pl[1]), key = namn + (KAM.VY[namn].length ? r.st.plats : '');
