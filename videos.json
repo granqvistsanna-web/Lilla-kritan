@@ -11383,5 +11383,192 @@
    ]
   ],
   "manusAt": "2026-12-05 23:13"
+ },
+ "035-en": {
+  "name": "Katten hittar julklappar (engelska)",
+  "status": "plan",
+  "manus": [
+   [
+    "01-kritan-ritar",
+    "Kritan ritar …",
+    "[warm] Here comes the crayon."
+   ],
+   [
+    "02-vad-blir-det",
+    "Hm … vad blir det nu?",
+    "[curious] Hmm… what's it going to be?"
+   ],
+   [
+    "03b-ett-paket",
+    "(klipp ur 25-grav-grav från 2,52 s, ingen ny tagning) … ett paket!",
+    "[happy] A present!"
+   ],
+   [
+    "04-hej-katten",
+    "Hej, katten! Hej, hej!",
+    "[happy] Hi there, little kitty!"
+   ],
+   [
+    "05-mycket-sno",
+    "Oj, vad mycket snö!",
+    "[surprised] Whoa, so much snow!"
+   ],
+   [
+    "06-tassar-i-snon",
+    "Titta, tassar i snön!",
+    "[happy] Look! Paw prints in the snow!"
+   ],
+   [
+    "07-fryser",
+    "Brr! Katten fryser visst.",
+    "[shivers] Brrrr! [curious] A little chilly?"
+   ],
+   [
+    "08-leka-i-snon",
+    "Ska vi leka i snön?",
+    "[cheerful] Want to play in the snow?"
+   ],
+   [
+    "09-vill-ga-in",
+    "Oj då. Katten vill visst gå in.",
+    "[chuckles] Uh-oh. Too cold to play?"
+   ],
+   [
+    "10-vad-gor-vi",
+    "Hm … vad gör vi nu?",
+    "[curious] Hmm… what can we do?"
+   ],
+   [
+    "11-kritan-ritar-nagot",
+    "Titta! Kritan ritar något.",
+    "[happy] Look! The crayon is drawing something!"
+   ],
+   [
+    "12-en-tomteluva",
+    "En tomteluva! Varsågod, katten.",
+    "[happy] A Santa hat! Here you go, little kitty."
+   ],
+   [
+    "14-tack",
+    "Tack!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "15-varmt-och-skont",
+    "Mmm … varmt och skönt.",
+    "[happy sigh] Mmm… nice and warm."
+   ],
+   [
+    "16-fangar-snoflingor",
+    "Oj! Katten fångar snöflingor!",
+    "[surprised] Oh! Catching snowflakes!"
+   ],
+   [
+    "17-sno-pa-nosen",
+    "Ha ha! Snö på nosen!",
+    "[laughs] Ha-ha! Snow on your nose!"
+   ],
+   [
+    "18-nagot-rott",
+    "Titta! Något rött i snön.",
+    "[curious] Hey, what's that? Something red in the snow!"
+   ],
+   [
+    "19-grava-fram",
+    "Ska du gräva fram det?",
+    "[cheerful] Want to dig it out?"
+   ],
+   [
+    "20-forst-har",
+    "Först här. Gräv, gräv … ett paket!",
+    "[happy] First, over here. Dig… dig… a present!"
+   ],
+   [
+    "21-och-har",
+    "Och här. Gräv, gräv … ett paket!",
+    "[happy] And over here. Dig… dig… a present!"
+   ],
+   [
+    "22-ett-ar-kvar",
+    "Oj, ett paket är kvar. Katten vet inte var.",
+    "[curious] Hmm… one more present is hiding. Where can it be?"
+   ],
+   [
+    "23-kan-du-hjalpa",
+    "Kan du hjälpa katten? Kan du se var paketet är?",
+    "[warm] Can you help the kitty? Can you see the present?"
+   ],
+   [
+    "24-ja-dar",
+    "Ja, där! Ja, bakom katten!",
+    "[happy] There it is! Behind the kitty!"
+   ],
+   [
+    "25-grav-grav",
+    "Gräv, gräv … ett paket!",
+    "[happy] Dig… dig… a present!"
+   ],
+   [
+    "26-sa-manga",
+    "Oj, så många paket!",
+    "[surprised] Oh my, so many presents!"
+   ],
+   [
+    "27-kritan-ritar-igen",
+    "Titta! Kritan ritar igen.",
+    "[happy] Look! The crayon is drawing again!"
+   ],
+   [
+    "28-en-pulka",
+    "En pulka! Varsågod, katten.",
+    "[happy] A sled! Here you go, little kitty."
+   ],
+   [
+    "29-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "31-dra-hem",
+    "Nu kan katten dra hem paketen.",
+    "[cheerful] Time to pull the presents home!"
+   ],
+   [
+    "32b-saga-god-jul",
+    "",
+    "[warm] Can you say \"Merry Christmas\"?"
+   ],
+   [
+    "33-god-jul",
+    "God jul!",
+    "[happy] Merry Christmas!"
+   ],
+   [
+    "34-hej-da-katten",
+    "Hej då, katten! Hej då, paketen!",
+    "[happy] Bye-bye, little kitty! Bye, presents!"
+   ],
+   [
+    "35-vi-ses-snart",
+    "Hej då! Vi ses snart! [giggles]",
+    "[warm] See you soon!"
+   ],
+   [
+    "30a-ett-paket",
+    "",
+    "[happy] One present."
+   ],
+   [
+    "30b-tva-paket",
+    "",
+    "[happy] Two presents."
+   ],
+   [
+    "30c-tre-paket",
+    "",
+    "[happy] Three presents!"
+   ]
+  ],
+  "manusAt": "2026-12-05 23:56"
  }
 }
