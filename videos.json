@@ -7946,5 +7946,197 @@
   "file": "avsnitt/074-a-till-o/scener/bokstaver/bokstaver.mp4",
   "status": "granska",
   "name": "074 A till Ö"
+ },
+ "072-en": {
+  "name": "072 Kaninen och isen i boken (engelska)",
+  "status": "plan",
+  "manus": [
+   [
+    "01-titta-en-bok",
+    "Titta! En bok.",
+    "[warm] Look! A book."
+   ],
+   [
+    "02-vinter-i-boken",
+    "Oj! Det är vinter i boken!",
+    "[happy] Oh! It's winter in the book!"
+   ],
+   [
+    "03-en-damm",
+    "Titta, en damm. Den är alldeles blank.",
+    "[warm] Look, a pond. So smooth and shiny."
+   ],
+   [
+    "04-hej-kaninen",
+    "Hej, kaninen! Hej, hej!",
+    "[happy] Hello, little bunny!"
+   ],
+   [
+    "05-leka-pa-dammen",
+    "Vill du leka på dammen, kaninen?",
+    "[curious] Want to play on the pond, little bunny?"
+   ],
+   [
+    "06-kaninen-halkade",
+    "Oj! Kaninen halkade!",
+    "[surprised] Whoops! Did you slip?"
+   ],
+   [
+    "07-dammen-har-frusit",
+    "Dammen har frusit. Det är is.",
+    "[warm] The pond is frozen. It's ice!"
+   ],
+   [
+    "08-isen-ar-hard",
+    "Knack, knack. Isen är hård.",
+    "[playful] Knock, knock. The ice is hard."
+   ],
+   [
+    "09-kall-och-hal",
+    "Och den är kall och hal.",
+    "[warm] And cold, and slippery!"
+   ],
+   [
+    "10-hur-ska-kaninen-leka",
+    "Hm … hur ska kaninen leka på isen?",
+    "[curious] Hmm… how can we play on the ice?"
+   ],
+   [
+    "11-kritan-ritar-langt",
+    "Titta, kritan ritar något långt och rakt.",
+    "[warm] Look, the crayon is drawing something long and straight."
+   ],
+   [
+    "12-tva-vad-blir-det",
+    "Två … Vad blir det nu?",
+    "[curious] Two of them. Hmm… what's it going to be?"
+   ],
+   [
+    "13-skridskor",
+    "Skridskor! Varsågod, kaninen.",
+    "[happy] Ice skates! Here you go, little bunny."
+   ],
+   [
+    "14-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "15-tar-pa-skridskorna",
+    "Kaninen tar på sig skridskorna.",
+    "[warm] On go the skates."
+   ],
+   [
+    "16-aker-skridskor",
+    "Titta! Kaninen åker skridskor!",
+    "[happy] Look at you skate, little bunny!"
+   ],
+   [
+    "17-det-gar-fort",
+    "Oj, oj, det går fort!",
+    "[surprised] Whoa, so fast!"
+   ],
+   [
+    "18-rakt-in-i-snon",
+    "Oj! Rakt in i snön!",
+    "[surprised] Uh-oh! Right into the snow!"
+   ],
+   [
+    "19-sno-pa-oronen",
+    "Ha ha! Kaninen har snö på öronen.",
+    "[laughs] Ha-ha! Snow on your ears!"
+   ],
+   [
+    "25-glid-stopp-1",
+    "Glid, glid … stopp!",
+    "[playful] Glide, glide… stop!"
+   ],
+   [
+    "26-vem-piper",
+    "Pip, pip. Vem är det som piper?",
+    "[curious] Peep, peep! Who's that?"
+   ],
+   [
+    "27-ankungen-halkar",
+    "En ankunge! Den halkar också!",
+    "[surprised] A little duckling! Whoops, it slipped too!"
+   ],
+   [
+    "28-hej-ankungen",
+    "Hej, ankungen! En liten gul ankunge.",
+    "[happy] Hi, little duckling! So small and yellow."
+   ],
+   [
+    "29-vill-ocksa-aka",
+    "Ankungen vill också åka skridskor.",
+    "[curious] Do you want to skate too, little duckling?"
+   ],
+   [
+    "29b-nagot-litet",
+    "Kritan ritar något litet, litet. Vad blir det?",
+    "[curious] The crayon is drawing something teeny-tiny. What's it going to be?"
+   ],
+   [
+    "29c-sma-skridskor",
+    "Små skridskor! Varsågod, ankungen.",
+    "[happy] Tiny skates! Here you go, little duckling."
+   ],
+   [
+    "30-glid-stopp-2",
+    "Glid, glid … stopp!",
+    "[playful] Glide, glide… stop!"
+   ],
+   [
+    "31-aker-ocksa-skridskor",
+    "Ankungen åker också skridskor!",
+    "[happy] Look, the duckling is skating too!"
+   ],
+   [
+    "32-glid-stopp-3",
+    "Glid, glid … stopp!",
+    "[playful] Glide, glide… stop!"
+   ],
+   [
+    "33-en-stor-ring",
+    "Titta! Kaninen har ritat en stor ring i isen.",
+    "[happy] Look! The bunny drew a big circle in the ice!"
+   ],
+   [
+    "35-harlig-vinterdag",
+    "Åh, vilken härlig vinterdag!",
+    "[happy] Oh, what a lovely winter day!"
+   ],
+   [
+    "36-varma-tassarna",
+    "Vad sa du, kaninen? Ska du gå hem och värma tassarna?",
+    "[curious] What's that, little bunny? Time to go home and warm your paws?"
+   ],
+   [
+    "37-ja-gor-det",
+    "Ja, gör det!",
+    "[warm] Okay! Off you go!"
+   ],
+   [
+    "38-da-sager-vi-hej-da",
+    "Då säger vi hej då.",
+    "[warm] Let's say goodbye."
+   ],
+   [
+    "39-hej-da-ankungen",
+    "Hej då, ankungen!",
+    "[happy] Bye-bye, little duckling!"
+   ],
+   [
+    "41-hej-da-dammen",
+    "Hej då, dammen!",
+    "[playful] Bye, pond!"
+   ],
+   [
+    "42-hej-da-kaninen",
+    "Och hej då, kaninen! Vi ses!",
+    "[warm] And bye-bye, little bunny! See you soon!"
+   ]
+  ],
+  "manusAt": "2026-12-05 14:47"
  }
 }
