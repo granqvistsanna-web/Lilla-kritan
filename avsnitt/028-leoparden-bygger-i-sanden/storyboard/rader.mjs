@@ -90,7 +90,9 @@ export const SAKNAS = new Set(ROST.filter(r => !(r[0] in LANGDER)).map(r => r[0]
 // var ett ord börjar i en replik (s). Uppmätt (silencedetect) står i MATT; annars gissat ur var ordet står i texten.
 // MATT_EN: samma nycklar (de svenska orden i koden), tider på Shannys engelska ord (whisper -ml 1 + ljudnivån): rasar = "falling",
 // klapp = "pat", sandkaka = "ta-da", där = "There", hopp = "Jump", hink(en) = "bucket", sandkakor = "sandcastles", badring = "floatie"
-const MATT_EN = {};   // MATT_EN_028
+const MATT_EN = { '6 rasar 0': 1.65, '16 klapp 0': 2.23, '16 klapp 1': 2.59, '16 sandkaka 1': 3.27, '17 klapp 0': 1.45, '17 klapp 1': 1.79,
+  '17 sandkaka 1': 2.43, '21 klapp 0': 0.05, '21 klapp 1': 0.40, '21 sandkaka 0': 1.21, '20 där 0': 0.15, '23 hopp 0': 2.06, '25 hopp 0': 0.12,
+  '10 hink 0': 0.06, '22 sandkakor 0': 1.23, '32 badring 0': 0.33, '26 hinken 0': 1.81 };   // Shanny 2026-12-05, whisper -ml 1 + silencedetect −35 dB
 const MATT = EN ? MATT_EN : { '6 rasar 0': 1.55, '16 klapp 0': 1.98, '16 klapp 1': 2.26, '16 sandkaka 1': 2.96, '17 klapp 0': 1.51, '17 klapp 1': 1.80,
   '17 sandkaka 1': 2.52, '21 klapp 0': 0.05, '21 klapp 1': 0.39, '21 sandkaka 0': 1.18, '20 där 0': 0.37, '23 hopp 0': 2.58, '25 hopp 0': 0.08 };   // tagning a, whisper + silencedetect
 export const ORD = (n, ord, nr = 0) => { const k = `${n} ${ord} ${nr}`; if (k in MATT) return MATT[k];

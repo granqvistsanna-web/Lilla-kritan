@@ -92,7 +92,8 @@ export const SAKNAS = new Set(ROST.filter(r => !(r[0] in LANGDER)).map(r => r[0]
 // var ett ord börjar i en replik (s). Uppmätt (silencedetect) står i MATT; annars gissat ur var ordet står i texten.
 // MATT_EN: samma nycklar (de svenska orden i koden), tider på Shannys engelska ord (whisper -ml 1 + ljudnivån): vips = "Into",
 // korgen = "plop" i 16, 17, 21 (där äpplet landar) och "basket" annars, äpplen = "apples", korg = "basket", pall = "step stool"
-const MATT_EN = {};   // MATT_EN_029
+const MATT_EN = { '14 korgen 0': 1.24, '16 vips 0': 1.93, '16 korgen 0': 3.29, '17 vips 0': 1.45, '17 korgen 0': 2.79, '21 vips 0': 0.04, '21 korgen 0': 1.58,
+  '5 äpplen 0': 1.88, '10 korg 0': 0.13, '33 pall 0': 0.13, '22 korgen 0': 0.94, '28 korgen 0': 1.93 };   // Shanny 2026-12-05, whisper -ml 1 + silencedetect −35 dB
 const MATT = EN ? MATT_EN : { '14 korgen 0': 0.63, '16 vips 0': 1.80, '16 korgen 0': 2.62, '17 vips 0': 1.43, '17 korgen 0': 2.29, '21 vips 0': 0.05, '21 korgen 0': 0.88 };   // tagning a, whisper + silencedetect
 export const ORD = (n, ord, nr = 0) => { const k = `${n} ${ord} ${nr}`; if (k in MATT) return MATT[k];
   if (EN) throw new Error(`ORD saknas i MATT_EN: ${k}`);   // engelska: alla ordtider är uppmätta, ingen gissning ur svensk text
