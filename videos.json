@@ -7930,5 +7930,13 @@
   "file": "produktion/youtube/shorts/gissa/export/gissa-rutschkana-en.mp4",
   "status": "granska",
   "name": "Guess the Drawing: slide (engelska)"
+ },
+ "gissa-spade-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-spade-en-1205-1254.mp4",
+  "duration": 27.2,
+  "rendered": "2026-12-05 12:54 (Shanny, nya texter 4/12)",
+  "file": "produktion/youtube/shorts/gissa/export/gissa-spade-en.mp4",
+  "status": "granska",
+  "name": "Guess the Drawing: shovel (engelska)"
  }
 }
