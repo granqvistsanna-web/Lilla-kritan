@@ -32,4 +32,9 @@ ffmpeg -loglevel error -y -i $T/bild.mp4 -i intro/intro-med-jingel$X.mp4 -i $SAN
   "[1:a]apad[j];[2:a]afade=t=out:st=$SLUTT:d=$TONA:curve=qsin,adelay=$MSS|$MSS[s];[3:a]volume=6dB,afade=t=out:st=$(awk "BEGIN{print $FORSPEL+$SLUTT}"):d=$TONA:curve=qsin,adelay=$MS|$MS[e];[4:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:$KV,afade=t=in:d=1,afade=t=out:st=$(awk "BEGIN{print $KV-1.6}"):d=1.6,volume=0.4,adelay=9000|9000[k];[j][s][e][k]amix=inputs=4:duration=longest:normalize=0,volume=1.3dB,alimiter=limit=0.95[m];[m]atrim=0:$TOT[a]" \
   -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k $UT
 rm -rf $T
+# prenumerera-kortet sist (regeln 2026-11-25): filmen slutar i svart, kortet öppnar sig ur svart
+PREN=../../produktion/youtube/prenumerera/prenumerera$X.mp4
+ffmpeg -loglevel error -y -i $UT -i $PREN -filter_complex "[0:v]setsar=1[v0];[1:v]setsar=1[v1];[v0][0:a][v1][1:a]concat=n=2:v=1:a=1[v][a]" \
+  -map "[v]" -map "[a]" -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k ${UT%.mp4}-kort.mp4
+mv ${UT%.mp4}-kort.mp4 $UT
 langd $UT

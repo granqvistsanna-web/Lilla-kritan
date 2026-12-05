@@ -28,4 +28,9 @@ ffmpeg -loglevel error -y -i $T/bild.mp4 -i $SANG "${in[@]}" -i $SKOG -filter_co
   "${fx}[1:a]volume=0.9,adelay=23400|23400[s];[$((n + 2)):a]atrim=0:18.2,afade=t=in:d=1.2,afade=t=out:st=15.8:d=2.4,volume=0.4,adelay=7600|7600[skog];[s][skog]${fl}amix=inputs=$((2 + n)):normalize=0:duration=longest,volume=2.4dB,alimiter=limit=0.78:level=false,apad[a]" \
   -map 0:v -map "[a]" -shortest -c:v copy -c:a aac -b:a 192k $UT
 rm -rf $T
+# prenumerera-kortet sist (regeln 2026-11-25): filmen slutar i svart, kortet öppnar sig ur svart
+PREN=../../produktion/youtube/prenumerera/prenumerera$X.mp4
+ffmpeg -loglevel error -y -i $UT -i $PREN -filter_complex "[0:v]setsar=1[v0];[1:v]setsar=1[v1];[v0][0:a][v1][1:a]concat=n=2:v=1:a=1[v][a]" \
+  -map "[v]" -map "[a]" -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k ${UT%.mp4}-kort.mp4
+mv ${UT%.mp4}-kort.mp4 $UT
 ffprobe -v error -show_entries format=duration -of csv=p=0 $UT
