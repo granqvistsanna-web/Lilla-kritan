@@ -17025,9 +17025,10 @@
   "sec": 16,
   "tags": [],
   "note": "bigger face more in the middle",
-  "fixed": false,
+  "fixed": true,
   "at": 1796043437126,
-  "render": "2026-11-30 13:48 (ny Malin-replik 2:08: Kritan, rita något mer på H!)"
+  "render": "2026-11-30 13:48 (ny Malin-replik 2:08: Kritan, rita något mer på H!)",
+  "fixedAt": 1796479119931
  },
  "3ebfij6ltumx3g246a": {
   "ep": "058",
@@ -17167,9 +17168,10 @@
   "sec": 246,
   "tags": [],
   "note": "place face better a bit bigger and middle of letter h IN THE Upper corner",
-  "fixed": false,
+  "fixed": true,
   "at": 1796059702795,
-  "render": "2026-11-30 18:01"
+  "render": "2026-11-30 18:01",
+  "fixedAt": 1796479119931
  },
  "3q4eln5342mx3jkviv": {
   "ep": "ABC-h3",
@@ -17177,9 +17179,10 @@
   "sec": 262,
   "tags": [],
   "note": "add outro",
-  "fixed": false,
+  "fixed": true,
   "at": 1796059712407,
-  "render": "2026-11-30 18:01"
+  "render": "2026-11-30 18:01",
+  "fixedAt": 1796479119931
  },
  "gu86kepevtmx3jmlji": {
   "ep": "ABC-a3",
@@ -17187,9 +17190,10 @@
   "sec": -1,
   "tags": [],
   "note": "add outro",
-  "fixed": false,
+  "fixed": true,
   "at": 1796059792782,
-  "render": "2026-11-30 17:57"
+  "render": "2026-11-30 17:57",
+  "fixedAt": 1796479119930
  },
  "2k7dkf86ukmx3jmzce": {
   "ep": "ABC-a3",
@@ -17197,9 +17201,10 @@
   "sec": 229,
   "tags": [],
   "note": "better dancemoved more fluid motion",
-  "fixed": false,
+  "fixed": true,
   "at": 1796059810670,
-  "render": "2026-11-30 17:57"
+  "render": "2026-11-30 17:57",
+  "fixedAt": 1796479119931
  },
  "b79l58qopbmx3jthbo": {
   "ep": "063",
@@ -17251,9 +17256,10 @@
   "sec": 249,
   "tags": [],
   "note": "make gement e a bit less fat",
-  "fixed": false,
+  "fixed": true,
   "at": 1796063217981,
-  "render": "2026-11-30 19:21"
+  "render": "2026-11-30 19:21",
+  "fixedAt": 1796479119931
  },
  "8n61q92tkbmx3lo8jb": {
   "ep": "ABC-e3",
@@ -17261,9 +17267,10 @@
   "sec": 224,
   "tags": [],
   "note": "improve danicing",
-  "fixed": false,
+  "fixed": true,
   "at": 1796063228471,
-  "render": "2026-11-30 19:21"
+  "render": "2026-11-30 19:21",
+  "fixedAt": 1796479119931
  },
  "f3elo159ulmx63gx9h": {
   "ep": "mix-6",
