@@ -8648,7 +8648,7 @@
  },
  "039-en": {
   "name": "Kaninen åker pulka (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -8881,7 +8881,11 @@
     "[warm] Merry Christmas! See you soon!"
    ]
   ],
-  "manusAt": "2026-12-05 14:52"
+  "manusAt": "2026-12-05 14:52",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/039-en-1205-1552.mp4",
+  "duration": 297.0,
+  "rendered": "2026-12-05 15:52 (engelsk förhandsvisning (--snabb), Shanny, Little Animal Stories-intro, prenumerera-en)",
+  "file": "avsnitt/039-kaninen-aker-pulka/film/avsnitt-039-en.mp4"
  },
  "051-en": {
   "name": "051-en",
