@@ -9131,7 +9131,7 @@
  },
  "ABC-b3-en": {
   "name": "Kritans ABC: B (björnen vill leka) (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "p-hej-hej",
@@ -9414,7 +9414,11 @@
     "[curious] What's the crayon drawing now?"
    ]
   ],
-  "manusAt": "2026-12-05 15:01"
+  "manusAt": "2026-12-05 15:01",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-b3-en-1205-1527.mp4",
+  "duration": 279.2,
+  "rendered": "2026-12-05 15:28 (engelska förhandsvisning (--snabb): Shanny, Clara som B, disco på instrumentalen)",
+  "file": "produktion/youtube/alfabet/abc-b-recept-3/abc-b-recept-3-en.mp4"
  },
  "ABC-d3-en": {
   "name": "Kritans ABC: D (engelska)",
