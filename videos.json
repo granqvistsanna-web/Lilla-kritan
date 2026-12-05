@@ -10711,5 +10711,13 @@
   "file": "produktion/youtube/alfabet/abc-n-recept-3/abc-n-recept-3.mp4",
   "status": "granska",
   "name": "Kritans ABC – N, recept 3"
+ },
+ "ABC-o3": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-o3-1205-2026.mp4",
+  "duration": 247.1,
+  "rendered": "2026-12-05 20:26 (Förhandsvisning (--snabb). Katten ritas mellan ormen och tallriken och hoppar över den. Discot på instrumentalen tills hej-o finns.)",
+  "file": "produktion/youtube/alfabet/abc-o-recept-3/abc-o-recept-3.mp4",
+  "status": "granska",
+  "name": "Kritans ABC O (recept 3): Ormen bjuder på fika"
  }
 }
