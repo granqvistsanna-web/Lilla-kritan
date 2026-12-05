@@ -196,7 +196,7 @@ export const RADER = [
     bild: 'En fågel piper svagt i trädet', ljudtext: 'fågel-pip svagt, mus-pratar (mysigt)', s: {} },
 
   // Sanna 28/11 3:24 "eggs hatch and small bird babies pop out", 3:32 "mother bird might feed baby birds worm"
-  { id: '24e', d: 13.2 + L(54) + 0.7, plats: 'Boet, nära', malin: [[49, 0.9], [50, 3.35], [54, 13.2]], ljud: [['glimt/glimt-1', 13.2, 0.4], ['glimt/glimt-2', 14.25, 0.4], ['glimt/glimt-1', 15.3, 0.4]],
+  { id: '24e', d: 13.2 + L(54) + 0.7, plats: 'Boet, nära', malin: [[49, 0.9], [50, EN ? 3.55 : 3.35], [54, 13.2]], ljud: [['glimt/glimt-1', 13.2, 0.4], ['glimt/glimt-2', 14.25, 0.4], ['glimt/glimt-1', 15.3, 0.4]],
     bild: 'Alla tre äggen vickar på "rör sig". Det vänstra spricker på "Knack, knack" och öppnar sig på "ett litet hål", sedan mitten och höger. Ungarna är rosa, i lite olika nyanser, och kommer upp med den övre skalhalvan som hatt: skalet spricker, ungen kikar ut och dyker ner, ägget darrar, och sedan kommer den upp. Mamman sitter vänd mot äggen och lutar sig närmare. Malin räknar, en siffra under varje unge (Sanna 30/11)', ljudtext: 'knack lågt, knaster, pop, ungarnas pip', s: { vy: 'bo-ungar' } },
   { id: '24f', d: 1.5, plats: 'Musen, närbild', ljud: [M('mus-fortjust-2', 0.5)],
     bild: 'Musen tittar upp mot boet, överraskad och sedan kawaii', ljudtext: 'mus-fortjust', s: { vy: 'nara' } },
