@@ -8141,7 +8141,7 @@
  },
  "040-en": {
   "name": "040-en",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -8384,7 +8384,11 @@
     "[warm] Sweet dreams! See you soon!"
    ]
   ],
-  "manusAt": "2026-12-05 14:51"
+  "manusAt": "2026-12-05 14:51",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/040-en-1205-1517.mp4",
+  "duration": 270.1,
+  "rendered": "2026-12-05 15:17 (förhandsvisning (--snabb), Shanny, Little Animal Stories!-intro + prenumerera)",
+  "file": "avsnitt/040-leoparden-gar-och-lagger-sig/film/avsnitt-040-en.mp4"
  },
  "049-en": {
   "name": "Kaninen går till tandläkaren (engelska)",
