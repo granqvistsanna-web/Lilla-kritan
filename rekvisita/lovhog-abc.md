@@ -1,0 +1,17 @@
+# Lövhögen (ABC)
+
+En låg, rund hög med höstlöv, bredare än hög, som en mjuk kulle. Löven ligger tätt i varma höstfärger: orange (`#F28C28`), rött (`#D2402F`), gult (`#F5C23A`) och brunt (`#9A6235`), samma fyra sorter och samma stil som 063:s löv (`rekvisita/lov`). Överst ligger några hela löv med mittnerv och korta skaft, så att det syns att det är löv; längre ner är de mindre och tätare. Ingen mörk kontur, vit klistermärkeskant runt hela högen. Inget ansikte, ingen jord, inga grenar.
+
+**I Kritans ABC: L (recept 3):** ord 3, lammets nya gömställe ([`produktion/youtube/alfabet/abc-l-recept-3/`](../produktion/youtube/alfabet/abc-l-recept-3/manus.md)). Lammet hoppar över högen och landar bakom den, så att bara huvudets topp och öronen syns. Högen ska vara ca 0,6 gånger lammets höjd och bredare än lammet. När lammet hoppar upp yr små kopior av 063:s fyra löv (`assets/rekvisita/lov/cut/`); högen själv är en bild och rör sig bara som helhet (fjädrar lite).
+
+**Kritans teckning:** konturen spåras med `kontur-bild.py`; några av de översta löven och deras nerver ritas som egna drag (`fragaVid` på det översta lövet).
+
+**Bild (2026-12-05, Google Flow, Nano Banana 2.1, 0 krediter, gjord av Claude):** två tagningar i `assets/rekvisita/lovhog-abc/original/lovhog-abc-1.jpeg` och `-2.jpeg`, sida vid sida i `original/jamforelse.jpg`. Flows bildformat gick inte att välja den dagen, så de blev 1024 × 1024. **Sanna valde nr 2** (lägre, platt nederkant, stora tydliga löv).
+
+**Urklippet:** `assets/rekvisita/lovhog-abc/cut/lovhog-abc.png` (890 × 539). Flows grå bakgrund gjordes vit, sedan `verktyg/egen_kant.py` och en ny kant med `tunn_kant.py 6`, ca 1 % av höjden. Kontrollerad mot mörk bakgrund. **Mått (px, ungefär):** högen x 10–880, y 11–529, platt nederkant y ca 520; högsta punkten nära mitten (x ca 500). De stora löven överst: orange överst till vänster (ca 320, 150), gult till höger (ca 590, 170); stora orange nere till vänster (ca 230, 350) och rödorange till höger (ca 640, 370), mätta på ögat i kontrollbilden. **Kontur:** `cut/lovhog-abc-kontur.json` (`kontur-bild.py`, 180 punkter, avvikelse medel 1,1 px), kontrollbild `original/kontur-kontroll.jpg`.
+
+```prompt
+Image 1 shows the leaf style these leaves must match exactly (shape, colours, crayon texture and simplicity). Image 2 is a STYLE reference only: copy its drawing technique exactly (simple soft toddler picture-book look, flat even wax-crayon and oil-pastel fill with fine speckled paper grain and soft mottled crayon strokes, only a faint slightly darker crayon edge, no dark outline, no smooth digital shading, no highlights, no shine, no 3D, a thin clean even white sticker border all around the whole silhouette), not its subject. Draw ONE low, round pile of autumn leaves seen from the front, like a soft little hill, about twice as wide as it is tall, with a flat bottom edge. The pile is made of many overlapping simple leaves in warm orange (#F28C28), red (#D2402F), sunny yellow (#F5C23A) and brown (#9A6235), mixed evenly. On top lie four or five whole, clearly readable leaves with short brown stalks and slightly darker crayon midribs, like Image 1; lower down the leaves are smaller and packed closer. A few leaf tips stick out along the outline so the edge is softly bumpy, never spiky. No face, no animals, no branches, no grass, no soil, no rake, no falling leaves, no text, no shadow, no ground line. Centered, the whole pile visible with space all around, on a plain light grey background.
+```
+
+Används i: Kritans ABC: L (recept 3).

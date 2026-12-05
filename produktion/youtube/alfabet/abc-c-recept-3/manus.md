@@ -190,3 +190,12 @@ Den lilla viljan i del 6 är att cykeln saknar ett hjul: *"Vad fattas?"* (barnen
 - **Cirkeln i leken:** när klossarna poppar fram hoppar cirkeln ur cykelns hjul till sin kloss, och cykeln behåller sitt gröna hjul (två cirklar en stund).
 
 **Kritan svarar utan ord (Sanna 2026-11-26):** när Malin frågar eller säger något till kritan svarar den med kroppen och ett kort krit-ljud (`kSvar(t, typ)`, `KSVAR`): ett litet hopp på *"Kritan! Kan du rita …?"*, två nickar på *"Klarar du det, kritan?"* och på *"Kritan, rita något runt!"*, och på *"Busiga kritan!"* tittar den in en kort stund och vickar blygt.
+
+## Engelska (Tiny Crayon TV, 2026-12-05)
+
+**Orden (Sanna 5/12): cow, ball (fel), car, cookie**, alla med hårt k-ljud. Kon (riggen `kon-kajsa`) vill åka, kritan ritar fel (bollen), sedan bilen (`rekvisita/bil-abc`, röda bilen utan hjul, bakhjulet är `bil-rod`s urklipp), som saknar framhjulet och tippar. *"Crayon, draw something round!"*: kakan (`rekvisita/kaka-abc`) rullar dit och blir framhjulet. Bilen kör, kon hoppar med. Udda i muren: bollen. Bilderna är Flow-bilder som Sanna valde (0 krediter).
+
+- **Manus:** `en/rost.txt` (38 rader, svenska filnamn behållna) plus de 18 delade i `../abc-en-fast/rost.txt`; godkänt av Sanna 5/12 med tre ändrade rader (*"The car has only one wheel."*, *"One more wheel!"*, *"The cookie rolls over to the car."*). Engelska-fliken `ABC-c3-en`.
+- **Röster:** Shanny (eleven_v4, en fil per replik, whisper ok) och Claras toner (`produktion/ljud-original/roster/abc-c-en-2026-12-05/clara-c.mp3`, *"Cee! … Cee-cee! … Cee! Cee! … Cee? … Cee-cee."*, `klipp-toner.py`) i `assets/ljud/roster/alfabet/abc-c-recept-3-en/`. Munnen i hej då: `[0.13, 0.65]`, `[0.77, 1.33]`.
+- **Scenen:** `index.html?en` (som B): `CYKEL`, `HJUL2` och `CIRKEL` byts, och `SAKER.citron/cykel/cirkel` blir kon, bilen och kakan (koden heter som förut). Kon råmar (`mu`) där citronen fnissade, bilen tutar (`tuta-tut`) i stället för ringklockan. `tipp` och `hjulR` är nya, valfria egenskaper (bilens tippunkt och hjulradie); utan dem som förut. Discot på `disco-funkig.m4a`. Svenska utdata identiska (LJUD och DURATION jämförda före/efter), `EN=1 krock.mjs`: inga krockar.
+- **Förhandsvisning:** `bash verktyg/rendera-plats.sh node avsnitt/020-grisen-badar/scener/render.mjs produktion/youtube/alfabet/abc-c-recept-3 --snabb --en` → `abc-c-recept-3-en.mp4`.

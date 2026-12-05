@@ -192,3 +192,10 @@ Idag tar elefanten ca 13 s att rita: konturen 6,5 × `TEMPO` 0,8 = 5,2 s, sedan 
 **Feedback 2026-12-05:**
 - **3:44, "improve dancing":** elefantens dans följer nu 006:s godkända disco (lk-figur 3c): ett steg åt sidan per slag, tyngden på slaget, riggens armar, svans och öron på slagen, och var åttonde slag ett hopp som landar på slaget. Bokstävernas dans har samma grund och ett nytt steg varje takt (`FD_STEG`), som i A.
 - **4:09, "make gemen e a bit less fat":** gemenens streck är 15 % smalare (`bokstavBild({ tunn: 0.85 })`, ny valfri inställning i `abc-e/klossar.js`, standard 1 så att de andra bokstäverna är orörda), med samma vita kant. Ansiktet sitter lite högre (`HUVUD_G` [0, −142, 30, 45]) och foten följer det smalare strecket (`fotY`). Filmen omrenderad från 3:37.
+
+## Engelska versionen (2026-12-05, förhandsvisning)
+`index.html?en` (`render.mjs … --en` → `abc-e-recept-3-en.mp4`), svenska filmen orörd. Manus i `en/rost.txt` (Shanny, eleven_v4, en fil per replik i `assets/ljud/roster/alfabet/abc-e-recept-3-en/`, de delade raderna ur `abc-en-fast/`). Bokstavens toner (`x-*`) är Clara som säger "E!" (originalen i `produktion/ljud-original/roster/abc-ae-en-2026-12-05/`).
+- **Orden (Sanna):** elephant, cat (fel teckning), eagle, egg. Ekorren blir en örn (`rekvisita/orn-abc`, spegelvänd mot elefanten, vingen en egen del framför kroppen) och ekollonet ett ägg (`rekvisita/agg-abc`).
+- **Leken:** örnen flaxar (`flaxa`: vingen upp till ca 30°, tre slag), elefanten flaxar med öronen (riggens `oron` i posen, två gånger), sedan båda.
+- **Del 6:** örnen vill ha något att värma, kritan ritar ägget, ägget krymper (0,42) och glider ner på golvet, örnen flaxar upp och ruvar på det (fötterna på äggets övre del, örnen ritas framför ägget).
+- **Discot:** instrumentalen `disco-funkig.m4a` i stället för danssången (som B), märket hoppar men sjunger inte; hej då-munnen mätt i Claras `x-hejda`.

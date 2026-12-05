@@ -215,11 +215,18 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Glassen (ABC) | [glass-abc.md](glass-abc.md) | Kritans ABC: G (recept 3) |
 | Jackan (ABC) | [jacka-abc.md](jacka-abc.md) | Kritans ABC: J (recept 3) |
 | Juicen (ABC) | [juice-abc.md](juice-abc.md) | Kritans ABC: J (recept 3) |
+| Lådan (ABC) | [lada-abc.md](lada-abc.md) | Kritans ABC: L (recept 3) |
+| Lövhögen (ABC) | [lovhog-abc.md](lovhog-abc.md) | Kritans ABC: L (recept 3) |
 | Lilla Kritans flagga | [flagga-kritan.md](flagga-kritan.md) | Gissa teckningen: avslutningen (A–E, Årstiderna) |
 | Enhörningen | [enhorning.md](enhorning.md) | Kritans ABC: E |
 | Eken | [ek.md](ek.md) | Kritans ABC: E |
 | Emun | [emu.md](emu.md) | Kritans ABC: E |
+| Alligatorn | [alligator.md](alligator.md) | Kritans ABC: A (engelska) |
+| Örnen (ABC) | [orn-abc.md](orn-abc.md) | Kritans ABC: E (engelska) |
+| Ägget (ABC) | [agg-abc.md](agg-abc.md) | Kritans ABC: E (engelska) |
 | Avokadon | [avokado.md](avokado.md) | Ljudjakten A |
+| Kakan (ABC) | [kaka-abc.md](kaka-abc.md) | Kritans ABC: C på engelska |
+| Röda bilen utan hjul (ABC) | [bil-abc.md](bil-abc.md) | Kritans ABC: C på engelska |
 | Ambulansen | [ambulans.md](ambulans.md) | Ljudjakten A |
 | Klädhängaren | [kladhangare.md](kladhangare.md) | 039 |
 | Overallen | [overall.md](overall.md) | 039 |
@@ -260,6 +267,8 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Skottkärran | [skottkarra.md](skottkarra.md) | 069 |
 | Krattan | [kratta.md](kratta.md) | 069 |
 | Humlan (ABC) | [humla-abc.md](humla-abc.md) | ABC H |
+| Kalaskakan (ABC) | [kalaskaka-abc.md](kalaskaka-abc.md) | ABC K |
+| Kronan (ABC) | [krona-abc.md](krona-abc.md) | ABC K |
 | Lila cykeln | [cykel-lila.md](cykel-lila.md) | 008 |
 | Lila cykelhjälmen | [hjalm-lila.md](hjalm-lila.md) | 008 |
 | Lila tulpanen | [tulpan-lila.md](tulpan-lila.md) | 008 |

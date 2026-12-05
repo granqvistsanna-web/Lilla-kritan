@@ -20,13 +20,14 @@ if [ -n "$X" ]; then
   ffmpeg -loglevel error -y -i $INTRO.mp4 $V $T/00.mp4
   ffmpeg -loglevel error -y -i scener/pulka/pulka-en.mp4 $V $T/01.mp4
   ffmpeg -loglevel error -y -i $PREN.mp4 $V $T/02.mp4
-  printf "file '00.mp4'\nfile '01.mp4'\nfile '02.mp4'\n" > $T/lista.txt
-  ffmpeg -loglevel error -y -f concat -safe 0 -i $T/lista.txt -c copy $T/bild.mp4
+  # concat-filtret, inte concat -c copy: med copy hamnade introts bildrutor inte först (5/12: scenen först, 5 s svart sist)
+  ffmpeg -loglevel error -y -i $T/00.mp4 -i $T/01.mp4 -i $T/02.mp4 -filter_complex "[0:v]setsar=1[a];[1:v]setsar=1[b];[2:v]setsar=1[c];[a][b][c]concat=n=3:v=1:a=0[v]" \
+    -map "[v]" -c:v libx264 -pix_fmt yuv420p -r 30 $T/bild.mp4
   IN=$(langd $T/00.mp4); SC=$(langd $T/01.mp4)
   IMS=$(awk "BEGIN{printf \"%d\", $IN*1000}"); PMS=$(awk "BEGIN{printf \"%d\", ($IN+$SC)*1000}")
   # introts och kortets ljud ihop med scenens effekter (scenen flyttad med introts längd), som 054
   ffmpeg -loglevel error -y -i $INTRO-effekter.wav -i scener/pulka/pulka-en-effekter.wav -i $PREN-effekter.wav -filter_complex \
-    "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,apad[i];[1:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay=$IMS|$IMS[e];[2:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay=$PMS|$PMS[p];[i][e][p]amix=inputs=3:duration=longest:normalize=0[a]" \
+    "[0:a]aformat=sample_rates=48000:channel_layouts=stereo[i];[1:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay=$IMS|$IMS[e];[2:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay=$PMS|$PMS[p];[i][e][p]amix=inputs=3:duration=longest:normalize=0,atrim=0:$(langd $T/bild.mp4)[a]" \
     -map "[a]" -c:a pcm_s24le $T/eff.wav
   EFF=$T/eff.wav
 else

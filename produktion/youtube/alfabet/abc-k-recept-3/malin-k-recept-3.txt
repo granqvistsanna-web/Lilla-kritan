@@ -1,0 +1,55 @@
+p-hej-hej-kort  [warm] Hej hej!
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-k  [happy] Bokstaven Kå!
+n-hej-k  [warm] Hej på dig, Kå!
+n-ska-vi-leka  [curious] Ska vi leka tillsammans, Kå?
+n-ja-vad-kul  [happy] Ja! Då börjar vi!
+n-vad-ritar-nu  [curious] Vad ritar kritan nu?
+p-hmm  [curious] Hmm …
+p-vem  [curious] Vem är det?
+p-kanin  [happy] En kanin!
+p-kanin-k  [warm] Kanin börjar på Kå!
+n-hej-kaninen  [warm] Hej hej, kaninen!
+n-glad  [happy] Titta, kaninen är så glad!
+n-kalas  [happy] I dag har kaninen kalas!
+n-vill-ha-gott  [warm] Kaninen vill ha något gott på kalaset.
+n-rita-gott  [playful] Kritan, kan du rita något gott?
+n-vad-sa-du  [curious] Vad säger du, kaninen?
+n-maste-k  [curious] Ska det börja på Kå?
+n-kan-du-kritan  [playful] Kan du ordna det, kritan?
+p-gris  [curious] Gris?
+p-en-gris  [surprised] Men titta! En gris!
+n-busiga  [laughs] Ha ha! Busiga kritan!
+n-gris-kalas  [playful] Grisen vill visst också gå på kalas!
+p-gris-inte  [warm] Gris börjar inte på Kå.
+p-hej-da-grisen  [warm] Hej då, grisen!
+p-engang  [happy] Vi provar igen!
+n-nagot-pa-k  [playful] Något gott på Kå, tack!
+p-vad-blir  [curious] Vad blir det?
+p-kaka  [happy] En kaka!
+p-ocksa-kaka  [warm] Kaka börjar också på Kå!
+n-varsagod  [warm] Varsågod, kaninen!
+n-ljus  [curious] Titta, ett ljus på kakan!
+n-blaser  [playful] Kaninen blåser ut ljuset.
+n-slocknade  [happy] Puff! Nu är ljuset släckt.
+n-tack  [happy] Tack, kritan!
+n-vill-vara-fin  [warm] Kaninen vill vara fin på sitt kalas.
+n-rita-fint  [playful] Kritan, rita något fint på Kå!
+p-krona  [happy] En krona!
+p-ocksa-krona  [warm] Krona börjar också på Kå!
+n-upp-pa-huvudet  [playful] Upp på huvudet!
+n-kronan-pa  [happy] Nu har kaninen en krona på huvudet.
+n-vad-fin  [warm] Åh, vad fin kaninen är!
+n-glad-kalas  [happy] Kaninen har ett så roligt kalas.
+p-nuleker  [happy] Nu leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på kaninen.
+n-var-ar-kaninen  [curious] Var är kaninen nu?
+n-dar-ar-den  [happy] Där är kaninen!
+p-entill  [curious] Här kommer en kloss till!
+p-vilken  [curious] Vilken kloss ska bort?
+p-inte-k  [curious] Vilken börjar inte på Kå?
+n-tre-pa-k  [warm] Kanin, kaka, krona.
+p-alla-k  [happy] Alla tre börjar på Kå!
+p-nu-dansar  [happy] Nu blir det disco!
+n-kaninen-dansar  [happy] Titta, kaninen dansar!
+p-hej-da-slut  [warm] Hej då! Vi ses!

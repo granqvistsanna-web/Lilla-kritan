@@ -1,0 +1,38 @@
+p-bokstaven-c  [warm] The letter C.
+n-hej-c  [happy] Hi, C!
+n-ska-vi-leka  [curious] Do you want to play, C?
+p-citron  [happy] A cow!
+p-c-c-citron  [playful] C, c, cow!
+p-citron-c  [happy] Yes! Cow starts with C!
+n-hej-citronen  [happy] Hello, little cow!
+n-vill-cykla  [warm] The cow wants to go for a ride.
+n-inget-att-aka  [warm] But there's nothing to ride.
+n-rita-aka  [cheerful] Crayon! Can you draw something to ride?
+n-vad-sa-du  [curious] What's that, little cow?
+n-maste-c  [curious] Oh! It has to start with C?
+p-boll  [curious] A ball?
+p-en-boll  [surprised] It's a ball!
+p-boll-inte  [playful] Ball doesn't start with C.
+p-hej-da-bollen  [warm] Bye, ball!
+n-nagot-pa-c  [playful] Something to ride that starts with C, please!
+p-cykel  [happy] A car!
+p-c-c-cykel  [playful] C, c, car!
+p-ocksa-cykel  [happy] Car starts with C, too!
+n-hej-cykeln  [happy] Hi, car!
+n-oj-hjul  [surprised] Uh-oh! The car has only one wheel.
+n-vad-fattas  [curious] What's missing?
+n-ett-hjul-till  [warm] One more wheel!
+n-rita-runt  [playful] Crayon, draw something round!
+p-cirkel  [happy] A cookie!
+p-en-cirkel  [happy] A big round cookie!
+p-ocksa-cirkel  [happy] Cookie starts with C, too!
+n-cirkeln-rullar  [surprised] Look! The cookie rolls over to the car.
+n-blir-hjul  [playful] Now the cookie is a wheel!
+n-cykeln-rullar  [cheerful] Vroom! Here goes the car!
+n-citronen-hoppar  [cheerful] The cow hops, too!
+n-hopp-hopp  [cheerful] Hop, hop, hop!
+n-var-ar-citronen  [curious] Where's the cow?
+p-inte-c  [curious] Which one doesn't start with C?
+n-tre-pa-c  [warm] Cow, car, cookie.
+p-alla-c  [warm] They all start with C!
+n-citronen-dansar  [cheerful] Dance, cow, dance!

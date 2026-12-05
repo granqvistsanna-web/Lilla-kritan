@@ -1,0 +1,14 @@
+{
+  "storlek": 1024,
+  "kropp": "cut/orn-abc-body.png",
+  "delar": {
+    "vinge": {
+      "fil": "cut/orn-abc-vinge.png",
+      "vridpunkt": [
+        404,
+        390
+      ],
+      "fram": true
+    }
+  }
+}

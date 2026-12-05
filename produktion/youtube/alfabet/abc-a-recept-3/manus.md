@@ -119,3 +119,11 @@ Efter receptets *E:s riktning* (`format/abc-recept-3-kompisen-vill.md`), på sam
 **Feedback 2026-12-05:**
 - **Outro:** fanns redan sedan 30/11 kväll (kritiris runt A:s ansikte och prenumerera-kortet); Sannas kommentar gällde 17.57-renderingen.
 - **3:49, "better dance moves, more fluid motion":** apans dans i discot följer nu 006:s godkända disco (lk-figur 3c): ett steg åt sidan per slag, tyngden landar på slaget (mjuka knän, andra foten lyfts), riggens armar, svans och öron satta på slagen, och var åttonde slag ett hopp som landar på slaget. Inga armar upp (apans rigg har ingen `vink`). Bokstävernas dans (`fdans`) har samma grund: tyngden på slaget, lutningen 0,22 och skevningen 0,4 slag efter, och ett nytt steg varje takt (`FD_STEG`: gung, steg åt sidan, gung med hopp, gung och böj). Gemenen gör samma sak åt samma håll, 0,12 slag efter. Inga hopp när de står på klossarna. Filmen omrenderad från 3:39.
+
+## Engelska versionen (2026-12-05, förhandsvisning)
+`index.html?en` (`render.mjs … --en` → `abc-a-recept-3-en.mp4`), svenska filmen orörd. Manus i `en/rost.txt` (Shanny, eleven_v4, en fil per replik i `assets/ljud/roster/alfabet/abc-a-recept-3-en/`, de delade raderna ur `abc-en-fast/`). Bokstavens toner (`a-*`) är Clara som säger "A!" (originalen i `produktion/ljud-original/roster/abc-ae-en-2026-12-05/`).
+- **Orden (Sanna):** alligator, car (fel teckning), apple, avocado. Ingen nysning.
+- **Alligatorn** (`rekvisita/alligator`) ersätter apriggen: ett urklipp från sidan, 420 högt, benen egna delar som kattens. Riggens handlingar blir urklippets: glad → hoppar, äter → hugger två gånger (`chomp`), vinkar → trampar, nickar → doppar nosen, dansar → små hopp på slaget. Alligatorn brummar (`brum-glad`) i stället för apans babbel.
+- **Äpplet** är `applet-rott` v3, **avokadon** `rekvisita/avokado`; konturerna i `en/*-kontur.json`. Fruktplatserna ligger längre till höger så att inget går in i nosen.
+- **Del 6:** avokadon glider fram ("Here comes the avocado!"), alligatorn äter: "Chomp, chomp, chomp!", "Yum, yum, yummy!".
+- **Discot:** instrumentalen `disco-funkig.m4a` (som B), alligatorn mindre och till vänster (0,85) så att nosen går fri från tornet; slutet visar alligatorn som kopia av sin bild.

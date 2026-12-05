@@ -1,0 +1,58 @@
+p-hej-hej-kort  [warm] Hej hej!
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-l  [happy] Bokstaven Ell!
+n-hej-l  [warm] Hej på dig, Ell!
+n-ska-vi-leka  [curious] Ska vi leka tillsammans, Ell?
+n-ja-vad-kul  [happy] Ja! Då börjar vi!
+n-vad-ritar-nu  [curious] Vad ritar kritan nu?
+p-hmm  [curious] Hmm …
+p-vem  [curious] Vem är det?
+p-lamm  [happy] Ett lamm!
+p-lamm-l  [warm] Lamm börjar på Ell!
+n-hej-lammet  [warm] Hej hej, lammet!
+n-vill-tittut  [happy] Lammet vill leka tittut.
+n-gomstalle  [warm] Då behöver lammet ett gömställe.
+n-rita-gomma  [playful] Kritan, kan du rita något att gömma sig bakom?
+n-vad-sa-du  [curious] Vad säger du, lammet?
+n-maste-l  [curious] Ska det börja på Ell?
+n-kan-du-kritan  [playful] Hörde du det, kritan?
+p-ko  [curious] Ko?
+p-en-ko  [surprised] Oj, en ko!
+n-busiga  [laughs] Ha ha! Busiga kritan!
+n-ko-gomma  [playful] Kon vill ju inte leka tittut!
+p-ko-inte  [warm] Ko börjar inte på Ell.
+p-hej-da-kon  [warm] Hej då, kon!
+p-engang  [happy] Vi provar igen!
+n-gomstalle-pa-l  [playful] Ett gömställe på Ell, tack!
+p-vad-blir  [curious] Vad blir det?
+p-lada  [happy] En låda!
+p-ocksa-lada  [warm] Låda börjar också på Ell!
+n-kryper-bakom  [playful] Lammet kryper bakom lådan.
+n-var-ar-lammet-1  [curious] Var är lammet?
+n-tittut-1  [happy] Tittut! Där är lammet!
+n-en-gang-till  [playful] En gång till!
+n-tittut-2  [happy] Tittut!
+n-tack  [happy] Tack, kritan!
+n-nytt-stalle  [curious] Nu vill lammet gömma sig någon annanstans.
+n-rita-nytt  [playful] Kritan, rita ett nytt gömställe!
+p-lov  [happy] Löv!
+p-hog-lov  [happy] En stor hög med löv!
+p-ocksa-lov  [warm] Löv börjar också på Ell!
+n-hoppar-i  [playful] Lammet hoppar i lövhögen.
+n-var-ar-lammet-2  [curious] Var är lammet nu?
+n-tva-oron  [playful] Jag ser två öron!
+n-tittut-3  [happy] Tittut!
+n-loven-flyger  [happy] Titta, löven flyger!
+n-glad  [warm] Vad roligt det var att leka tittut!
+p-nuleker  [happy] Nu leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på lammet.
+n-var-ar-lammet-3  [curious] Var är lammet nu?
+n-dar-ar-den  [happy] Där är lammet!
+p-entill  [curious] Här kommer en kloss till!
+p-vilken  [curious] Vilken kloss ska bort?
+p-inte-l  [curious] Vilken börjar inte på Ell?
+n-tre-pa-l  [warm] Lamm, låda, löv.
+p-alla-l  [happy] Alla tre börjar på Ell!
+p-nu-dansar  [happy] Nu blir det disco!
+n-lammet-dansar  [happy] Titta, lammet dansar!
+p-hej-da-slut  [warm] Hej då! Vi ses!

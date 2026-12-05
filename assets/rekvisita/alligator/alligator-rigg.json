@@ -1,0 +1,34 @@
+{
+  "storlek": 1024,
+  "kropp": "cut/alligator-body.png",
+  "delar": {
+    "bak-r": {
+      "fil": "cut/alligator-bak-r.png",
+      "vridpunkt": [
+        394,
+        731
+      ]
+    },
+    "fram-r": {
+      "fil": "cut/alligator-fram-r.png",
+      "vridpunkt": [
+        663,
+        686
+      ]
+    },
+    "bak-l": {
+      "fil": "cut/alligator-bak-l.png",
+      "vridpunkt": [
+        291,
+        711
+      ]
+    },
+    "fram-l": {
+      "fil": "cut/alligator-fram-l.png",
+      "vridpunkt": [
+        563,
+        724
+      ]
+    }
+  }
+}

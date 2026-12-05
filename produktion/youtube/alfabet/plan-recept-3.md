@@ -85,6 +85,40 @@ De nya bokstäverna börjar efter A–E, en i taget i alfabetisk ordning, samma 
 | **G** | grisen `grisen-greta` ✅ | vill hoppa, roligast med en kompis (29/11; förut *vill leka, har ingen kompis*, som i E). Manus: `abc-g-recept-3/manus.md`, förhandsvisning 29/11 på feedbacksidan (ABC-g3) | katten | grodan, de hoppar tillsammans | glassen, de är varma efter leken | gris, groda, glass | grodan från sidan, glassen |
 | **H** | hunden `hunden-hugo` (befintligt v2-utseende godkänt för H 29/11) | hunden är varm och vill ha skugga på huvudet | grisen | hatten landar på hundens huvud | humlan surrar in och landar på hattens blomma | hund, hatt, humla | förslag att återanvända valda `solhatt-gul` från 011; humlebilden godkänd 30/11 och delad i kropp/vingpar. Manus och 65 repliker i `abc-h-recept-3/` godkända 29/11 (Sanna: ”bra”), liksom hundens visade utseende. Hattprov i `granskning/hunden-med-hatt-0.png`; humleprompt i `bildunderlag.md`. Malins tagning mottagen, 65 klipp delade och nivåjusterade (29/11); 62 Malin-repliker används vidare; de tre H-ljudningsraderna ska ersättas senare med annan röst enligt Sanna. H-förhandsvisningen klar (4:20) 30/11, för feedbacksidan som `ABC-h3`. H-märkets toner återstår. |
 
+## K, L och M (godkänt 2026-12-05: "Yes, start K and L")
+
+Läget: A–J ligger alla på feedbacksidan som `granska` (ABC-a3 … ABC-j3). Nästa tre är K, L, M. Varje film kopierar G (eller J) och tar F:s fyra delar, enligt receptet.
+
+**Ramar som redan är givna:**
+- **Den uddas plats** (`UDDA`): K = 1 (nere till höger), L = 3 (uppe till höger), M = 2 (uppe till vänster).
+- **Den som ritas fel** är ett djur som redan finns, och den får inte börja på bokstaven: K kan inte ta kon eller katten.
+- **K bara med hårt k** (ka, ko, ku, kå, kr): inga ord som *kyckling*, *kex* eller *kjol*, där K låter tj. Samma regel som C:s s-ljud.
+- **Inga upprepade viljor:** leka (B, E), hungrig (A), cykla (C), knacka (D), flyga ikapp (F), hoppa (G), skugga (H), fryser (J) är tagna.
+- **Leoparden aldrig** (`angen-leopard-aldrig-i-mix`): ABC-filmerna kan hamna i en mix, så L tar inte leoparden.
+- **Färger** (A–J: röd, blå, lila, orange, grön, turkos, solgul, rosa, korall, limegrön): förslag K plommon, L himmelsblå, M persika.
+- **Danssången** per bokstav är Sannas egen tagning, som `hej-j` (ingen Suno).
+
+| | Kompisen | Viljan (förslag) | Ritas fel | Ord 2 | Ord 3 | Mur | Nya bilder |
+|---|---|---|---|---|---|---|---|
+| **K** | kaninen `kaninen-kanel` ✅ | **har kalas** och vill ha något gott | grisen | kakan (med ett ljus, kaninen blåser) | kronan landar på kaninens huvud (som H:s hatt, men på kalas) | kanin, kaka, krona | kakan, kronan |
+| **L** | lammet `lammet-ludde` ✅ | **vill leka tittut**, gömma sig | kon | lådan: lammet kryper bakom, tittar fram, tittut! | löven: en lövhög, lammet hoppar i, bara öronen syns, löven yr upp | lamm, låda, löv | lådan, löven Manus, 58 Malin-repliker, Olivias 9 klipp och Flow-prompterna (`rekvisita/lada-abc.md`, `lovhog-abc.md`) godkända 2026-12-05, se `abc-l-recept-3/manus.md`. Bilderna gjorda och urklippta, Malin och Olivia inspelade och delade 5/12. Gömleken slutar till höger (K vänster). |
+| **M** | musen `musen-mille` ✅ | **är sömnig** men kan inte somna | katten | månen går upp och lyser mjukt, som en nattlampa | mössan, musen drar den över öronen och somnar (liggande, *sova-liggande*) | mus, måne, mössa | månen, mössan |
+
+**Andra val om Sanna vill byta:**
+- K: kaninen är törstig → koppen, kakan (men J har juicen). Kon som kompis går, men den har varit udda i B och F.
+- L: lejonet `lejonet-lage` ✅ vill åka → lastbilen rullar, lejonet springer bredvid (sitter aldrig i), lampan tänds.
+- M: musen vill ha mellanmål → moroten (krunch), melonen rullar in (men A har hunger).
+
+**Sanna godkände tabellen 2026-12-05. K och L startas, M när en är klar.** Färgerna enligt förslaget och befintlig disco tills danssången finns (som I), om Sanna inte säger annat. Frågorna nedan är öppna:
+
+**Frågor före manus:**
+1. Kompis, vilja och de tre orden per bokstav: ja, eller byt?
+2. Färgerna K plommon, L himmelsblå, M persika?
+3. Danssångerna `hej-k`, `hej-l`, `hej-m`: spelar Sanna in dem nu, eller byggs filmen först med befintlig disco som I?
+4. Malin och Olivia: Sannas egna tagningar som i J, eller ElevenLabs (krediter)?
+
+**Ordning när det är godkänt:** en session per bokstav (K och L samtidigt, M när en är klar; högst två tunga jobb, `rendera-plats.sh`). Steg 3 nedan, från manus till förhandsvisning med `--snabb`, slutrendering i molnet.
+
 ## Slutet och ljudkartan (samma i varje bokstav, 2026-11-22)
 
 > **Uppdaterat 2026-11-30 (F):** slutet nedan är historik. Filmen slutar på danssången: efter sista tonen säger Malin bara *"Hej då! Vi ses!"* och versalen och gemenen hoppar. De tre orden upprepas inte, ingen outromusik. Se *Danssången* i `format/abc-recept-3-kompisen-vill.md`.
