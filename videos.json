@@ -6236,10 +6236,10 @@
   "publish": "2026-12-08 09:00"
  },
  "073": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-1205-2120.mp4",
-  "duration": 225.6,
-  "rendered": "2026-12-05 21:20 (Putsning: kaninens tass sticker inte längre in i kanten i spårbilderna (rad 22–25))",
-  "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/forhandsvisning-073-polish.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-1205-2231.mp4",
+  "duration": 238.4,
+  "rendered": "2026-12-05 22:31 (Fix 5: högre vinkning med tassen synlig, ny rad 'om du hoppar, kanske…', stjärnorna inte avklippta, räkna 1-2-3 igen)",
+  "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/forhandsvisning-073-fix5.mp4",
   "status": "granska",
   "name": "073 Kaninen och stjärnorna i boken"
  },
