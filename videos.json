@@ -11386,7 +11386,7 @@
  },
  "035-en": {
   "name": "Katten hittar julklappar (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -11569,6 +11569,10 @@
     "[happy] Three presents!"
    ]
   ],
-  "manusAt": "2026-12-05 23:56"
+  "manusAt": "2026-12-05 23:56",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/035-en-1205-2356.mp4",
+  "duration": 277.6,
+  "rendered": "2026-12-05 23:56 (engelska, Shanny, --snabb (4:38))",
+  "file": "avsnitt/035-katten-hittar-julklappar/film/avsnitt-035-en.mp4"
  }
 }
