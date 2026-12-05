@@ -8637,5 +8637,242 @@
    ]
   ],
   "manusAt": "2026-12-05 14:52"
+ },
+ "039-en": {
+  "name": "Kaninen åker pulka (engelska)",
+  "status": "plan",
+  "manus": [
+   [
+    "01-kritan-ritar",
+    "Kritan ritar …",
+    "[warm] Here comes the crayon."
+   ],
+   [
+    "02-vad-blir-det",
+    "Hm … vad blir det nu?",
+    "[curious] Hmm… what's it going to be?"
+   ],
+   [
+    "04-hej-kaninen",
+    "Hej, kaninen! Hej, hej!",
+    "[happy] Hello, little bunny!"
+   ],
+   [
+    "05-ga-ut",
+    "Vill du gå ut?",
+    "[curious] Do you want to go outside?"
+   ],
+   [
+    "06-aka-pulka",
+    "Ska du åka pulka?",
+    "[happy] To go sledding? Oh, fun!"
+   ],
+   [
+    "07-varma-klader",
+    "Då behöver du varma kläder. Det är kallt ute!",
+    "[shivers] Brrrr… it's cold out there! [warm] You need warm clothes."
+   ],
+   [
+    "08-har-hanger",
+    "Titta, här hänger kläderna.",
+    "[warm] Look, here are your clothes."
+   ],
+   [
+    "09-borja-strumpor",
+    "Ska vi börja med strumporna?",
+    "[curious] Socks first?"
+   ],
+   [
+    "10-ena-strumpan",
+    "Först ena strumpan. Dra, dra … på!",
+    "[happy] One sock. Pull, pull… and on!"
+   ],
+   [
+    "11-andra-strumpan",
+    "Och andra strumpan. Dra, dra … på!",
+    "[happy] Now the other sock. Pull, pull… and on!"
+   ],
+   [
+    "12-nu-overallen",
+    "Nu overallen.",
+    "[warm] Now the snowsuit."
+   ],
+   [
+    "13-overall-pa",
+    "Dra, dra … på!",
+    "[happy] Pull, pull… and on!"
+   ],
+   [
+    "14-stovlarna",
+    "Stövlarna står vid dörren.",
+    "[warm] The boots are by the door."
+   ],
+   [
+    "15-tva-stovlar",
+    "En stövel … två stövlar!",
+    "[happy] One boot… two boots!"
+   ],
+   [
+    "16-pannbandet",
+    "Pannbandet på!",
+    "[happy] Headband on!"
+   ],
+   [
+    "17-oj-oronen",
+    "Oj! Öronen!",
+    "[surprised] Oh! Your ears!"
+   ],
+   [
+    "18-plopp",
+    "Plopp! … Plopp!",
+    "[playful] Pop! … Pop!"
+   ],
+   [
+    "19-varmt-skont",
+    "Varmt och skönt!",
+    "[happy sigh] Mmm… nice and warm!"
+   ],
+   [
+    "20-och-vantarna",
+    "Och vantarna?",
+    "[curious] And the mittens?"
+   ],
+   [
+    "21-vill-inte-vantar",
+    "Oj då. Kaninen vill visst inte ha vantar.",
+    "[chuckles] Oh dear. You don't want those mittens?"
+   ],
+   [
+    "22-vad-gor-vi",
+    "Hm … vad gör vi nu?",
+    "[curious] Hmm… what can we do?"
+   ],
+   [
+    "23-kritan-ritar-nagot",
+    "Titta! Kritan ritar något.",
+    "[warm] Look. The crayon is drawing something."
+   ],
+   [
+    "24-tumvantar",
+    "Tumvantar!",
+    "[happy] Mittens!"
+   ],
+   [
+    "25-rosa-varsagod",
+    "Rosa! Din favoritfärg! Varsågod, kaninen.",
+    "[happy] Pink! Your favorite color! Here you go, little bunny."
+   ],
+   [
+    "27-tack",
+    "Tack!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "28-vantarna-nu",
+    "Vill du ha vantarna nu?",
+    "[curious] Ready for your mittens now?"
+   ],
+   [
+    "29-tar-vanten",
+    "Då tar vi vanten …",
+    "[warm] Here comes the mitten."
+   ],
+   [
+    "30-inte-pa-orat",
+    "Oj! Inte på örat!",
+    "[laughs] Whoops! Not on your ear!"
+   ],
+   [
+    "31-vanten-pa-tassen",
+    "Vanten ska sitta på tassen. Dra, dra … på!",
+    "[playful] Mittens go on paws. Pull, pull… and on!"
+   ],
+   [
+    "32-vanten-ivag",
+    "Oj, oj! Andra vanten åkte iväg!",
+    "[surprised] Uh-oh! There goes the other mitten!"
+   ],
+   [
+    "33-vet-inte-var",
+    "Kaninen vet inte var.",
+    "[curious] Where did it go?"
+   ],
+   [
+    "34-kan-du-hjalpa",
+    "Kan du hjälpa kaninen? Kan du se var vanten är?",
+    "[warm] Can you help the bunny? Can you see the mitten?"
+   ],
+   [
+    "35-bakom-korgen",
+    "Ja, där! Ja, bakom korgen!",
+    "[happy] Yes, there! Behind the basket!"
+   ],
+   [
+    "36-dra-pa-sista",
+    "Dra, dra … på!",
+    "[happy] Pull, pull… and on!"
+   ],
+   [
+    "37-fardig",
+    "Nu är du färdig! Varm och go.",
+    "[happy] All ready! Nice and cozy."
+   ],
+   [
+    "38-nu-gar-vi-ut",
+    "Nu går vi ut!",
+    "[happy] Let's go outside!"
+   ],
+   [
+    "39-ingen-pulka",
+    "Oj, vad mycket snö! Men … ingen pulka?",
+    "[surprised] Whoa, so much snow! Hmm… no sled?"
+   ],
+   [
+    "40-kritan-ritar-igen",
+    "Titta! Kritan ritar igen.",
+    "[curious] Oh, look! The crayon is drawing again."
+   ],
+   [
+    "41-pulka-varsagod",
+    "En pulka! Varsågod, kaninen.",
+    "[happy] A sled! Here you go, little bunny."
+   ],
+   [
+    "42-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "43-rakna-till-tre",
+    "Kan du räkna till tre?",
+    "[warm] Can you count to three?"
+   ],
+   [
+    "44-ett-tva-tre",
+    "Ett … två … tre …",
+    "[playful] One… two… three!"
+   ],
+   [
+    "45-wiii",
+    "Wiii!",
+    "[playful] Wheee!"
+   ],
+   [
+    "46-en-gang-till",
+    "En gång till! Ett … två … tre … wiii!",
+    "[happy] One more time! One… two… three… wheee!"
+   ],
+   [
+    "47-hej-da",
+    "Hej då, kaninen! Hej då, pulkan!",
+    "[happy] Bye-bye, little bunny! Bye, little sled!"
+   ],
+   [
+    "48-god-jul",
+    "God jul! Vi ses snart!",
+    "[warm] Merry Christmas! See you soon!"
+   ]
+  ],
+  "manusAt": "2026-12-05 14:52"
  }
 }
