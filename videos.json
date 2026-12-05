@@ -10592,5 +10592,13 @@
   "duration": 264.4,
   "rendered": "2026-12-05 15:51 (Engelska C: cow, car, cookie (förhandsvisning --snabb))",
   "file": "produktion/youtube/alfabet/abc-c-recept-3/abc-c-recept-3-en.mp4"
+ },
+ "ABC-l3": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-l3-1205-1630.mp4",
+  "duration": 283.4,
+  "rendered": "2026-12-05 16:30 (Förhandsvisning (--snabb). Discot går på instrumentalen tills hej-l finns.)",
+  "file": "produktion/youtube/alfabet/abc-l-recept-3/abc-l-recept-3.mp4",
+  "status": "granska",
+  "name": "Kritans ABC L – Lammet leker tittut"
  }
 }
