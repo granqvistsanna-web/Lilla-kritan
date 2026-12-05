@@ -64,7 +64,7 @@ De nya bokstäverna börjar efter A–E, en i taget i alfabetisk ordning, samma 
 | L | lammet ✅, lejonet ✅, leoparden ✅ | | |
 | M | musen `musen-mille` ✅ | | |
 | N | nyckelpigan `nyckelpigan-nicke` ✅ | | Orden godkända av Sanna 5/12: **nyckelpiga, nyckel, nalle**. Nyckelpigan vill öppna en låst låda (ny kista), bilen ritas fel, nyckeln öppnar, nallen tittar upp. Rosa, `UDDA` 1. Utkast i `abc-n-recept-3/manus.md`, väntar på godkännande |
-| O | – | förslag: ormen (snäll, rund) | |
+| O | ormen `ormen-olle` ✅ | | Orden godkända av Sanna 5/12 ("Ja, skriv O"): **orm, ost, oxe**, ormen bjuder på fika, katten ritas fel. Olivgrön, `UDDA` 3. Byggd i `abc-o-recept-3/`, godkänd av Sanna 5/12 ("Godkänt, committa ABC O") |
 | P | pandan `pandan-pim` ✅ | | |
 | R | räven `raven-rut` ✅ | | |
 | S | – | förslag: sälen eller snigeln | |
@@ -118,6 +118,24 @@ Läget: A–J ligger alla på feedbacksidan som `granska` (ABC-a3 … ABC-j3). N
 4. Malin och Olivia: Sannas egna tagningar som i J, eller ElevenLabs (krediter)?
 
 **Ordning när det är godkänt:** en session per bokstav (K och L samtidigt, M när en är klar; högst två tunga jobb, `rendera-plats.sh`). Steg 3 nedan, från manus till förhandsvisning med `--snabb`, slutrendering i molnet.
+
+## O (förslag 2026-12-05, godkänt samma dag: "Ja, skriv O")
+
+O-ord som små barn känner och som börjar med samma o-ljud (som i *orm*) är få: **orm, ost, oxe** (de klassiska), och *oliv*, *orange*, *orangutang*. *Ollon*, *overall* och *omelett* låter å och tas inte med (samma regel som K:s hårda k och C:s s).
+
+| | Kompisen | Viljan | Ritas fel | Ord 2 | Ord 3 | Mur | Nya bilder |
+|---|---|---|---|---|---|---|---|
+| **O** | **ormen**, ny figur i v2: en snäll, rund orm som står i en ring med huvudet uppe, inga armar (riggas som citronen: kroppen, huvudet som nickar och lutar, svansspetsen som viftar, ansiktet i kod) | **vill bjuda på fika**: en duk är framlagd med en tom tallrik, någon ska komma på besök | katten (inte kon: kon och oxen är för lika, barnet ser inte varför den ena är fel) | **osten**, en gul ost med hål, landar på tallriken | **oxen**: nosen och hornen tittar in vid kanten (gissningen), sedan kliver den in. Det var gästen! De äter ost tillsammans | orm, ost, oxe | ormen (Flow, sedan `lk-figur`), osten, oxen (vanligt djur från sidan som emun, munnen i kod) |
+
+**Ramarna:** `UDDA` 3 (K 1, L 3, M 2, N 1), gömleken slutar till höger (N vänster), färg förslag **olivgrön** (O som i oliv; ligger nära E:s grön och J:s limegrön, annars **ockra**). Befintlig disco tills `hej-o` finns. Max tre figurer: ormen, katten (en stund) och oxen.
+
+**Kort berättelse:** Kritan ritar ormen, som slingrar till vänster. En duk och en tom tallrik. *"Ormen väntar på besök. Men det finns inget att bjuda på!"* Ormen viskar: det ska börja på O. Kritan ritar fel, en katt (mjau, hej då!). Kritan ritar osten, som hoppar upp på tallriken. Det knackar … oxen kliver in, nosar, *mmm*. Gissningen sker på oxens nos och horn som tittar in vid kanten, som nallens öron i N. Ormen och oxen äter ost, *mums*.
+
+**Andra val:**
+- **Ord 3 = oliven** i stället för oxen: ingen ny djurbild, men små barn känner oliver sämre och slutet blir svagare (ingen gäst).
+- **Kompisen = oxen** och ormen som ord 3: oxen bjuder, ormen kommer på besök. Samma bilder, men en stor oxe som kompis i 430 px gör ormen mycket liten.
+
+**Frågor:** 1) Orm, ost, oxe och fika: ja, eller byt? 2) Ormen är en ny figur: Flow-bild först, Sanna väljer innan den riggas. 3) Olivgrön eller ockra?
 
 ## Slutet och ljudkartan (samma i varje bokstav, 2026-11-22)
 

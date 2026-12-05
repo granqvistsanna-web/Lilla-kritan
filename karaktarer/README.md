@@ -58,6 +58,7 @@ För gamla visor som handlar om barn. Sången får säga deras namn, eftersom de
 |---|---|
 | Clownen Kalle | [clownen-kalle.md](clownen-kalle.md) (mjuk tygclown, Kritans ABC C; heter "clownen") |
 | Citronen Cilla | [citronen-cilla.md](citronen-cilla.md) (stående citron utan armar, Kritans ABC C sedan 2026-11-25; heter "citronen") |
+| Ormen Olle | [ormen-olle.md](ormen-olle.md) (riggen godkänd 2026-12-05, Kritans ABC O; heter "ormen") |
 | Jordgubben Jossan | [jordgubben-jossan.md](jordgubben-jossan.md) (stående jordgubbe utan armar, Kritans ABC J; heter "jordgubben") |
 
 ## Fordon

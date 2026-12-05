@@ -275,3 +275,5 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Rampen | [ramp.md](ramp.md) | 008 |
 | Kistan (ABC) | [kista.md](kista.md) | Kritans ABC: N (recept 3) |
 | Nyckeln (ABC) | [nyckel.md](nyckel.md) | Kritans ABC: N (recept 3) |
+| Osten (ABC) | [ost.md](ost.md) | Kritans ABC: O (recept 3) |
+| Oxen (ABC) | [oxe.md](oxe.md) | Kritans ABC: O (recept 3) |

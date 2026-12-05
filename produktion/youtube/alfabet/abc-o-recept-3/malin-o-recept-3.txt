@@ -1,0 +1,51 @@
+p-hej-hej-kort  [warm] Hej hej!
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-o  [happy] Bokstaven O!
+n-hej-o  [warm] Hej på dig, O!
+n-ska-vi-leka  [curious] Ska vi leka tillsammans, O?
+n-ja-vad-kul  [happy] Ja! Då börjar vi!
+n-vad-ritar-nu  [curious] Vad ritar kritan nu?
+p-hmm  [curious] Hmm …
+p-vem  [curious] Vem är det?
+p-orm  [happy] En orm!
+p-orm-o  [warm] Orm börjar på O!
+n-hej-ormen  [warm] Hej hej, ormen!
+n-en-tallrik  [curious] Titta, en tallrik!
+n-besok  [happy] Ormen ska få besök.
+n-tom  [surprised] Oj! Tallriken är tom.
+n-rita-gott  [playful] Kritan, kan du rita något gott?
+n-vad-sa-du  [curious] Vad säger du, ormen?
+n-maste-o  [curious] Ska det börja på O?
+n-kan-du-kritan  [playful] Hörde du det, kritan?
+p-vad-blir  [curious] Vad blir det?
+p-katt  [curious] Katt?
+p-en-katt  [surprised] Oj, en katt!
+n-busiga  [laughs] Ha ha! Busiga kritan!
+n-katt-vill  [playful] Katten vill också ha något gott!
+p-katt-inte  [warm] Katt börjar inte på O.
+p-hej-da-katten  [warm] Hej då, katten!
+p-engang  [happy] Vi provar igen!
+n-gott-pa-o  [playful] Något gott, på O, tack!
+p-ost  [happy] En ost!
+p-ocksa-ost  [warm] Ost börjar också på O!
+n-pa-tallriken  [happy] Osten hoppar upp på tallriken!
+n-tack  [happy] Tack, kritan!
+n-nagon-kommer  [curious] Oj! Någon kommer.
+p-oxe  [happy] En oxe!
+p-ocksa-oxe  [warm] Oxe börjar också på O!
+n-hej-oxen  [warm] Hej, oxen!
+n-valkommen  [warm] Välkommen på fika!
+n-ater-ost  [warm] Ormen och oxen äter ost.
+n-mums  [happy] Mums, vad gott!
+p-nuleker  [happy] Nu leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på ormen.
+n-var-ar-ormen  [curious] Var är ormen nu?
+n-dar-ar-den  [happy] Där är ormen!
+p-entill  [curious] Här kommer en kloss till!
+p-vilken  [curious] Vilken kloss ska bort?
+p-inte-o  [curious] Vilken börjar inte på O?
+n-tre-pa-o  [warm] Orm, ost, oxe.
+p-alla-o  [happy] Alla tre börjar på O!
+p-nu-dansar  [happy] Nu blir det disco!
+n-ormen-dansar  [happy] Titta, ormen dansar!
+p-hej-da-slut  [warm] Hej då! Vi ses!
