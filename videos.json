@@ -9977,5 +9977,297 @@
    ]
   ],
   "manusAt": "2026-12-05 15:07"
+ },
+ "ABC-e3-en": {
+  "name": "Kritans ABC: E (kompisen vill leka) (engelska)",
+  "status": "plan",
+  "manus": [
+   [
+    "p-hej-hej",
+    "Hej hej!",
+    "[warm] Hi there!"
+   ],
+   [
+    "p-kritan-ritar",
+    "Titta, kritan ritar en bokstav.",
+    "[warm] Look! The crayon is drawing a letter."
+   ],
+   [
+    "p-bokstaven-e",
+    "Bokstaven E.",
+    "[warm] The letter E."
+   ],
+   [
+    "p-hmm",
+    "Hmm …",
+    "[curious] Hmm."
+   ],
+   [
+    "p-vem",
+    "Vem är det?",
+    "[curious] Who is it?"
+   ],
+   [
+    "p-elefant",
+    "Elefant!",
+    "[happy] An elephant!"
+   ],
+   [
+    "p-e-e-elefant",
+    "E, e, elefant!",
+    "[playful] E, e, elephant!"
+   ],
+   [
+    "p-elefant-e",
+    "Ja! Elefant börjar på bokstaven E.",
+    "[happy] Yes! Elephant starts with E!"
+   ],
+   [
+    "n-hej-elefanten",
+    "Hej, elefanten!",
+    "[happy] Hello, little elephant!"
+   ],
+   [
+    "n-vill-leka",
+    "Elefanten vill leka.",
+    "[warm] Aww. Do you want to play?"
+   ],
+   [
+    "n-ingen-kompis",
+    "Men elefanten har ingen kompis.",
+    "[warm] But there's nobody to play with."
+   ],
+   [
+    "n-rita-kompis",
+    "Kritan! Kan du rita en kompis?",
+    "[cheerful] Crayon! Can you draw a friend?"
+   ],
+   [
+    "n-vad-sa-du",
+    "Vad sa du, elefanten?",
+    "[curious] What's that, little elephant?"
+   ],
+   [
+    "n-maste-e",
+    "Måste kompisen börja på bokstaven E?",
+    "[curious] Oh! The friend has to start with E?"
+   ],
+   [
+    "n-kan-du-kritan",
+    "Kan du det, kritan?",
+    "[curious] Can you do it, crayon?"
+   ],
+   [
+    "n-nu-ritar",
+    "Nu ritar kritan.",
+    "[warm] Here comes the crayon."
+   ],
+   [
+    "p-katt",
+    "Katt?",
+    "[curious] A cat?"
+   ],
+   [
+    "p-en-katt",
+    "En katt!",
+    "[surprised] It's a cat!"
+   ],
+   [
+    "n-busiga",
+    "Ha ha! Busiga kritan!",
+    "[laughs] Ha-ha! Silly crayon!"
+   ],
+   [
+    "p-katt-inte",
+    "Katt börjar inte på E.",
+    "[playful] Cat doesn't start with E."
+   ],
+   [
+    "p-hej-da-katten",
+    "Hej då, katten!",
+    "[warm] Bye, cat!"
+   ],
+   [
+    "p-engang",
+    "En gång till!",
+    "[cheerful] Let's try again!"
+   ],
+   [
+    "n-kompis-pa-e",
+    "En kompis på bokstaven E, tack!",
+    "[playful] A friend that starts with E, please!"
+   ],
+   [
+    "p-ekorre",
+    "Ekorre!",
+    "[happy] An eagle!"
+   ],
+   [
+    "p-e-e-ekorre",
+    "E, e, ekorre!",
+    "[playful] E, e, eagle!"
+   ],
+   [
+    "p-ocksa-ekorre",
+    "Ekorre börjar också på E!",
+    "[happy] Eagle starts with E, too!"
+   ],
+   [
+    "n-hej-ekorren",
+    "Hej, ekorren!",
+    "[happy] Hi, eagle!"
+   ],
+   [
+    "n-vill-du-leka",
+    "Vill du leka med elefanten?",
+    "[curious] Do you want to play with the elephant?"
+   ],
+   [
+    "p-vad-blir",
+    "Vad blir det?",
+    "[curious] What is it?"
+   ],
+   [
+    "p-ekollon",
+    "Ekollon!",
+    "[happy] An egg!"
+   ],
+   [
+    "p-ett-ekollon",
+    "Ett ekollon!",
+    "[happy] A big white egg!"
+   ],
+   [
+    "p-ocksa-ekollon",
+    "Ekollon börjar också på E!",
+    "[happy] Egg starts with E, too!"
+   ],
+   [
+    "n-varsagod",
+    "Varsågod, ekorren!",
+    "[warm] Here you go, eagle!"
+   ],
+   [
+    "n-matt",
+    "Nu är ekorren mätt och glad.",
+    "[warm] What a happy eagle!"
+   ],
+   [
+    "p-nuleker",
+    "Nu leker vi!",
+    "[cheerful] Come on, let's play a game!"
+   ],
+   [
+    "n-titta-noga-1",
+    "Titta noga.",
+    "[curious] Watch carefully."
+   ],
+   [
+    "n-var-ar-elefanten",
+    "Var är elefanten?",
+    "[curious] Where's the elephant?"
+   ],
+   [
+    "n-dar-ar-den",
+    "Där är den!",
+    "[happy] Found you!"
+   ],
+   [
+    "p-entill",
+    "Titta! En till.",
+    "[surprised] Oh! Another one!"
+   ],
+   [
+    "p-vilken",
+    "Vilken ska bort?",
+    "[curious] Which one doesn't belong?"
+   ],
+   [
+    "p-inte-e",
+    "Vilken börjar inte på E?",
+    "[curious] Which one doesn't start with E?"
+   ],
+   [
+    "n-tre-pa-e",
+    "Elefant, ekorre, ekollon.",
+    "[warm] Elephant, eagle, egg."
+   ],
+   [
+    "p-alla-e",
+    "Alla börjar på bokstaven E.",
+    "[warm] They all start with E!"
+   ],
+   [
+    "p-nu-dansar",
+    "Nu dansar vi!",
+    "[cheerful] Let's dance!"
+   ],
+   [
+    "n-elefanten-dansar",
+    "Elefanten dansar!",
+    "[cheerful] Dance, elephant, dance!"
+   ],
+   [
+    "p-hej-da-slut",
+    "Hej då!",
+    "[warm] Bye-bye! See you soon!"
+   ],
+   [
+    "n-hej-e",
+    "Hej, E!",
+    "[happy] Hi, E!"
+   ],
+   [
+    "n-ska-vi-leka",
+    "Ska vi leka, E?",
+    "[curious] Do you want to play, E?"
+   ],
+   [
+    "n-ja-vad-kul",
+    "Ja! Vad kul!",
+    "[happy] Yay! This will be fun!"
+   ],
+   [
+    "n-vad-ritar-nu",
+    "Vad ritar kritan nu?",
+    "[curious] What's the crayon drawing now?"
+   ],
+   [
+    "n-orn-flaxar",
+    "",
+    "[playful] Flap, flap!"
+   ],
+   [
+    "n-elefanten-flaxar",
+    "",
+    "[laughs] Look! The elephant flaps its big ears!"
+   ],
+   [
+    "n-flax-flax",
+    "",
+    "[cheerful] Flap, flap, flap!"
+   ],
+   [
+    "n-orn-vill",
+    "",
+    "[curious] Hmm. The eagle wants something to sit on."
+   ],
+   [
+    "n-rita-at-orn",
+    "",
+    "[playful] Crayon, draw something for the eagle!"
+   ],
+   [
+    "n-upp-pa-agget",
+    "",
+    "[warm] Up on the egg we go."
+   ],
+   [
+    "n-mysigt",
+    "",
+    "[happy] So warm and cozy!"
+   ]
+  ],
+  "manusAt": "2026-12-05 15:07"
  }
 }
