@@ -7898,5 +7898,13 @@
   "file": "produktion/youtube/shorts/gissa/export/gissa-tag-en.mp4",
   "status": "granska",
   "name": "Guess the Drawing: train (engelska)"
+ },
+ "gissa-flygplan-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-flygplan-en-1205-1253.mp4",
+  "duration": 28.4,
+  "rendered": "2026-12-05 12:54 (Shanny, nya texter 4/12)",
+  "file": "produktion/youtube/shorts/gissa/export/gissa-flygplan-en.mp4",
+  "status": "granska",
+  "name": "Guess the Drawing: airplane (engelska)"
  }
 }
