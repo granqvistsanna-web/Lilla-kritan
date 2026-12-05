@@ -17590,5 +17590,85 @@
   "at": 1796471479469,
   "render": "2026-12-05 12:44 (funktagningen, nu en/sang.m4a, --snabb)",
   "fixedAt": 1796478938840
+ },
+ "w7p3esg991mxafwo93": {
+  "ep": "073",
+  "time": "0:18",
+  "sec": 18,
+  "tags": [],
+  "note": "no need for ring in this drawing",
+  "fixed": false,
+  "at": 1796476807623,
+  "render": "2026-12-05 14:14 (Fix 3)"
+ },
+ "q7c7j2caf6mxafxzfl": {
+  "ep": "073",
+  "time": "0:59",
+  "sec": 59,
+  "tags": [],
+  "note": "just kritan ritar något inte spetsigt",
+  "fixed": false,
+  "at": 1796476868769,
+  "render": "2026-12-05 14:14 (Fix 3)"
+ },
+ "sgep4gxphimxafyg5l": {
+  "ep": "073",
+  "time": "1:10",
+  "sec": 70,
+  "tags": [],
+  "note": "doesnt make sense bunny jump and more stars appear make it more clear",
+  "fixed": false,
+  "at": 1796476890441,
+  "render": "2026-12-05 14:14 (Fix 3)"
+ },
+ "0qyuny4pcvmxafymqa": {
+  "ep": "073",
+  "time": "1:16",
+  "sec": 76,
+  "tags": [],
+  "note": "reduce glitter",
+  "fixed": false,
+  "at": 1796476898962,
+  "render": "2026-12-05 14:14 (Fix 3)"
+ },
+ "oyq0ngvw2vmxafzgjo": {
+  "ep": "073",
+  "time": "1:46",
+  "sec": 106,
+  "tags": [],
+  "note": "maybe highlight more what spår look like",
+  "fixed": false,
+  "at": 1796476937604,
+  "render": "2026-12-05 14:14 (Fix 3)"
+ },
+ "yhphin2hj4mxafzs0v": {
+  "ep": "073",
+  "time": "1:47",
+  "sec": 107,
+  "tags": [],
+  "note": "focus more on guessing, who can make these spår",
+  "fixed": false,
+  "at": 1796476952479,
+  "render": "2026-12-05 14:14 (Fix 3)"
+ },
+ "bwhj7ufu8lmxag0g29": {
+  "ep": "073",
+  "time": "1:50",
+  "sec": 110,
+  "tags": [],
+  "note": "imporve animation of bird showing coming out ffrom behind roxk",
+  "fixed": false,
+  "at": 1796476983633,
+  "render": "2026-12-05 14:14 (Fix 3)"
+ },
+ "rgbv3qmt8dmxag0tww": {
+  "ep": "073",
+  "time": "2:17",
+  "sec": 137,
+  "tags": [],
+  "note": "polish ekorre rig",
+  "fixed": false,
+  "at": 1796477001584,
+  "render": "2026-12-05 14:14 (Fix 3)"
  }
 }
