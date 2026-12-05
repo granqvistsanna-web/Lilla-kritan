@@ -12937,9 +12937,10 @@
   "sec": -1,
   "tags": [],
   "note": "GÖRA (Claude): skriv YouTube-text (finns bara för Vanliga), sedan ladda upp. Filmen är klar sedan 18/11, inte på YouTube.",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1796471832578
  },
  "attgora-014-1": {
   "ep": "014",
