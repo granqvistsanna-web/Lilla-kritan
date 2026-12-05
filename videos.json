@@ -1783,7 +1783,7 @@
   "duration": 262.4,
   "rendered": "2026-12-02 09:15 (hej då i en tagning (3:47–4:22))",
   "file": "avsnitt/062-sommaren-i-boken/film/avsnitt-062.mp4",
-  "status": "granska",
+  "status": "schemalagd",
   "name": "062 Sommaren i boken",
   "stills": [
    {
@@ -1892,7 +1892,7 @@
   "duration": 309.3,
   "rendered": "2026-12-05 14:13 (Nytt gemensamt bilderboksoutro efter prenumerera-kortet (5:09): lilla kritan + pandan vinkar. Inte bytt på YouTube än (schemalagd 9/12).)",
   "file": "avsnitt/058-pandan-leker-ute/film/avsnitt-058-med-outro.mp4",
-  "status": "granska",
+  "status": "schemalagd",
   "name": "Pandan leker ute",
   "publish": "2026-12-09 12:00",
   "youtube": "https://youtu.be/5rRZAtm72b0"
@@ -1911,7 +1911,7 @@
   "duration": 328.0,
   "rendered": "2026-12-05 14:40 (Fix 5/12: vinkningen 0:36–0:39 (tassen högt upp vid kinden, armen framför kroppen) och rävens öron i vinden 0:46–0:50 (fladdrar mindre, rötterna syns inte). Resten oförändrat.)",
   "file": "avsnitt/063-hosten-i-boken/film/avsnitt-063.mp4",
-  "status": "granska",
+  "status": "schemalagd",
   "name": "063 Hösten i boken",
   "publish": "2026-12-06 12:00",
   "youtube": "https://youtu.be/KNArjpTz-5I"
@@ -1932,7 +1932,7 @@
   "duration": 294.2,
   "rendered": "2026-12-05 14:54 (1:13 kannan står kvar, ingen fällning. 4:08 ny replik: Åh, vilken fin vårdag, musen! Eller hur? – musen skuttar glatt och viftar på svansen)",
   "file": "avsnitt/065-varen-i-boken/film/avsnitt-065.mp4",
-  "status": "granska",
+  "status": "schemalagd",
   "name": "065 Våren i boken",
   "approved": 1796071056488,
   "publish": "2026-12-07 12:00",
