@@ -10296,7 +10296,7 @@
  },
  "ABC-c3-en": {
   "name": "Kritans ABC: C (citronen vill cykla) (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "p-hej-hej",
@@ -10579,6 +10579,10 @@
     "[curious] What's the crayon drawing now?"
    ]
   ],
-  "manusAt": "2026-12-05 15:22"
+  "manusAt": "2026-12-05 15:22",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-c3-en-1205-1550.mp4",
+  "duration": 264.4,
+  "rendered": "2026-12-05 15:51 (Engelska C: cow, car, cookie (förhandsvisning --snabb))",
+  "file": "produktion/youtube/alfabet/abc-c-recept-3/abc-c-recept-3-en.mp4"
  }
 }
