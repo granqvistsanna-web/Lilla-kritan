@@ -1,6 +1,6 @@
 # Räkna-short 01 – Snögubbens knappar (prov)
 
-Första provet av den nya räkneformen (Sanna 2026-12-05: *"current räkna is too boring, we need to rethink it"*): räkningen händer **inne i en liten berättelse** i stället för på en tom scen. Byggd på **Kritans bok** ([`format/kritans-bok.md`](../../../../../format/kritans-bok.md)): vinterboken, kaninen (vinter = kaninen) och snögubben av tre bollar från [064](../../../../../avsnitt/064-vintern-i-boken/manus.md). Stående 9:16, ca 50 s, går runt. [`format/rakna.md`](../../../../../format/rakna.md) skrivs om först när provet är godkänt.
+Första provet av den nya räkneformen (Sanna 2026-12-05: *"current räkna is too boring, we need to rethink it"*): räkningen händer **inne i en liten berättelse** i stället för på en tom scen. Byggd på **Kritans bok** ([`format/kritans-bok.md`](../../../../../format/kritans-bok.md)): vinterboken, kaninen (vinter = kaninen) och snögubben av tre bollar från [064](../../../../../avsnitt/064-vintern-i-boken/manus.md). Liggande 16:9 (1920 × 1080, Sanna 5/12: *"should not be short standing up format"*), ca 110 s, sista bilden = första. Det som är godkänt står i [`format/rakna.md`](../../../../../format/rakna.md) under *Räkna i en berättelse*.
 
 ## Status
 
@@ -8,12 +8,24 @@ Första provet av den nya räkneformen (Sanna 2026-12-05: *"current räkna is to
 |---|---|---|
 | 1 · Manus | ⏳ väntar på Sanna | den här filen |
 | 2 · Rekvisita | – inga nya bilder: knapparna ritas i kod, allt annat finns (064) | |
-| 3 · Röst | 15 repliker i tagning 1; tagning 2 (5/12, Sanna ja): 8 nya, intro och fåglarna, v4, delad vid pauserna (18, 22, 23 klippta för hand). Räkneorden för fåglarna är 02–06 igen. Omgång 3 (5/12 kväll): 24 "Hur många knappar ska snögubben få?" och 25 "Hej då, kaninen! Hej då, fåglarna!" (snöflingornas två repliker spelades in men togs bort med snöflingorna), en fil per replik med `eleven-repliker.py`, whisper rätt på alla fyra | [`rost.txt`](rost.txt), [`rost-2.txt`](rost-2.txt), [`rost-3.txt`](rost-3.txt), `produktion/ljud-original/roster/rakna-snogubbens-knappar/malin-tagning-2.mp3` |
+| 3 · Röst | Omgång 4 (5/12 natt, Sanna ja till replikerna): 26 *"Hur många fåglar?"* och 27 *"Och en till …"*, en fil per replik med `eleven-repliker.py` (v4, Malin), whisper hör *"Hur många fåglar?"* och *"Och en till."* ([`rost-4.txt`](rost-4.txt)). 15 repliker i tagning 1; tagning 2 (5/12, Sanna ja): 8 nya, intro och fåglarna, v4, delad vid pauserna (18, 22, 23 klippta för hand). Räkneorden för fåglarna är 02–06 igen. Omgång 3 (5/12 kväll): 24 "Hur många knappar ska snögubben få?" och 25 "Hej då, kaninen! Hej då, fåglarna!" (snöflingornas två repliker spelades in men togs bort med snöflingorna), en fil per replik med `eleven-repliker.py`, whisper rätt på alla fyra | [`rost.txt`](rost.txt), [`rost-2.txt`](rost-2.txt), [`rost-3.txt`](rost-3.txt), `produktion/ljud-original/roster/rakna-snogubbens-knappar/malin-tagning-2.mp3` |
 | 4 · Ljud | – bara befintliga (kaninens familj, `pop`, `glimt`, `krita-ritar`, `vinterljud-2`) | |
-| 6a · Stillbilder | ⏳ väntar på Sanna (omgång 3, 5/12 kväll): fåglarna landar och räknas i trädet (närbild), hej då med kaninen och fåglarna i bild, "Hur många knappar ska snögubben få?" före ritandet, närbilder i introt, snöhögen med knappen längre bort, lätt snöfall, fyra granar till. Snöflingorna att räkna provades och togs bort ("not very clear"). Omgång 2 (16:9, intro, räknaren, fåglarna) var godkänd | `scen/` |
-| 6b · Förhandsvisning | ⏳ väntar på Sanna: 16:9 `--snabb`, ca 100 s, kaninens ljud ett i taget (aldrig ovanpå varandra eller under Malin). Omgång 2 (85,4 s) var godkänd | `scen/scen.mp4`, `scen/scen-qa.jpg` |
+| 6a · Stillbilder | omgång 4 kollade av Claude (se nedan). Omgång 3 (5/12 kväll): fåglarna landar och räknas i trädet (närbild), hej då med kaninen och fåglarna i bild, "Hur många knappar ska snögubben få?" före ritandet, närbilder i introt, snöhögen med knappen längre bort, lätt snöfall, fyra granar till. Snöflingorna att räkna provades och togs bort ("not very clear"). Omgång 2 (16:9, intro, räknaren, fåglarna) var godkänd | `scen/` |
+| 6b · Förhandsvisning | ⏳ väntar på Sanna: omgång 4, 16:9 `--snabb`, 110,3 s, första räkningen (rad `rita`) börjar 29,1 s. Förra versionen i `scen/aldre/scen-fore-ideer.mp4`. Omgång 3: ca 100 s, kaninens ljud ett i taget (aldrig ovanpå varandra eller under Malin). Omgång 2 (85,4 s) var godkänd | `scen/scen.mp4`, `scen/scen-qa.jpg` |
 
 **Sannas ändringar 5/12 kväll (omgång 3):** *"lots of overlapping bunny sound effects"* → ett kaninljud i taget, efter Malin; *"zoom in more on birds … birds sitting in tree and not fly in spot"* → fåglarna landar på grenarna och räknas i en närbild på trädet; *"hej då bunny and birds too"* → Malin säger *"Hej då, kaninen! Hej då, fåglarna!"*, alla i bild, fåglarna viftar med vingarna; *"ask bunny how many knappar ska snögubben få?"* → ny rad före kritan; *"another counting element?"* → fem snöflingor på granen, sedan bort igen (*"snowflakes are not very clear, lets skip it"*); *"place stone further away for better composition"* → snöhögen med knappen längre till höger, kaninen går dit; *"add light falling snow"* → 70 flingor över hela uppslaget; *"more green trees to bg"* → fyra granar till, två vid varje sida. Kontaktarket en bild per rad (`kontaktark-rader.jpg`) är från omgång 2.
+
+**Omgång 4 (5/12 natt), Sannas val *"1–6 and 8"*** av huvudsessionens åtta idéer efter förhandsvisningen (7, handen med fingrar, valdes bort):
+
+1. **Knapparna i närbild:** ny vy `mage`, knappraden fyller ca 60 % av bildhöjden, flyttad åt vänster så att ingen kanin syns i kanten. Kameran glider in från `nara` när kritan kommer (rad `rita`) och stannar under *"Fem knappar!"*; klipp till `mage` på *"Hur många knappar nu?"* (ingen glidning under frågan). Gnistorna mäts mot knappens storlek i bild, och 064:s krympta gnistor (0,55) är borta. Den tredje räkningen (*"Fem! Fem knappar!"*) stannar i `nara`, med större studs och gnistor på den femte knappen.
+2. **Långsam omräkning:** *"Ett." "Två." "Tre." "Fyra."* ett ord i sekunden (filerna 02–05, som fåglarna), sedan *"Fyra knappar!"*. Fil 10 används inte längre.
+3. **Gissa fåglarna:** klipp till trädet (glidningen skar kaninens huvud), *"Titta! Fåglar!"*, *"Hur många fåglar?"*, gisspaus 4 s utan räknare (den blå piper en gång), sedan räkningen.
+4. **"Och en till …":** när kaninen är tillbaka vid snögubben slår räknaren upp 4, Malin säger *"Och en till …"* medan kaninen sträcker fram knappen, och knappen flyger dit när repliken är slut. Sedan 5 på *"Fem!"*.
+5. **Ploppet i närbild, snögubben reagerar:** kaninen skuttar i `nara`, knappen vickar lite på första landningen; på den andra klipp till `mage`: knappen vickar mer, ploppar av (växer lite när den lossnar) och faller ut ur bild; klipp tillbaka (vyn `oj`, lite högre än `nara` så att knappen på marken syns): snögubben med stora ögon, höjda bryn, liten o-mun och armarna uppe, kaninen följer knappen som rullar förbi framför den. Armarna sjunker lugnt under *"Hoppsan!"*.
+6. **Knappen håller:** ny rad `igen` (3,3 s) efter *"Fem fåglar!"*: kaninen gör samma två skutt, klipp till `mage`, knappen vickar … saktar in … och sitter kvar, snögubbens armar åker upp lite och ner igen. Hej då börjar med att kaninen fnissar och snögubben blinkar; *"Hej då, snögubben!"* 1,6 s in.
+8. **Kortare intro:** raderna *prat* och *knappar* blev en: kaninen pratar en gång och pekar på magen, *"Vad sa du?"*, 0,6 s, *"Ska du sätta på knappar nu?"*. Kaninens *mmm* efter *"Hur många knappar ska snögubben få?"* hörs medan kritan kommer in. Första räkningen börjar 29,1 s (förut 31,35 s).
+
+Kaninen står hemma igen (ingen gång) när kameran är i trädet, så att skutten i `igen` och hej då sker bredvid snögubben. I närbilden på knapparna finns ingen kanin: en kanin som tittar in vore en halv figur i kanten.
 
 Grind 5 (animatiken) hoppas över: filmen är så kort att stillbilderna i 6a visar samma sak.
 
@@ -31,26 +43,44 @@ Grind 5 (animatiken) hoppas över: filmen är så kort att stillbilderna i 6a vi
 
 Borta jämfört med `rakna.md` och provet med sju äpplen: den tomma scenen, femramen med prickar, samma räkning tre gånger och *"Och så här ser sju ut"*.
 
-## Så går det till (ca 50 s)
+## Så går det till (omgång 4, 110,3 s)
 
-Malin säger talet **efter** att knappen är ritad (0,4 s in). Tiderna för räkneorden mäts med whisper ur tagningen, och bilden följer rösten.
+Raderna och tiderna står i `scen/rader.mjs` (längderna ur röstfilerna). Tiderna nedan är från den.
 
-| # | Tid | Bild (9:16) | Malin | Ljud |
-|---|---|---|---|---|
-| 1 | 0–2,5 | Den stängda blå boken (snöflingan på pärmen). Pärmen slås upp direkt, korten reser sig, kameran glider in mot snögubben. Snögubben står mitt i bild med ögon, morot och halsduk men **utan knappar**. Kaninen står till höger och tittar på snögubbens mage | – | `prassel-tyg`, `pop`, `vinterljud-2` lågt under allt |
-| 2 | 2,5–5,5 | Halvbild: snögubben och kaninen. Kaninen pekar med en arm på magen och ser bekymrad ut | Oj! Snögubben har inga knappar. | frågande pip |
-| 3 | 5,5–13 | Närmare snögubben. Kritan kommer in och ritar **en röd knapp i taget**, uppifrån och ner: ring, två hål, fylls i. Varje knapp studsar till och glimtar **på sitt ord**. Kaninen följer kritan med blicken | Ett … två … tre … fyra … fem. | `krita-ritar`, `glimt` per knapp |
-| 4 | 13–15 | Kritan lyfter ut uppe till höger. Alla fem knapparna glimtar tillsammans | Fem knappar! | `tindra` |
-| 5 | 15–19 | Kaninen laddar (huka, armarna bak) och gör två glada skutt. På det andra skuttet **ploppar den nedersta knappen av**, rullar i en båge i snön och blir liggande synlig framför en liten snödriva till vänster. Stora ögon på kaninen. **Paus utan ord 1 s** | – | förtjust pip, `landa-mjuk` ×2, `pop` (plopp), förvånat pip |
-| 6 | 19–22 | Samma bild. Kaninen tittar på tomrummet på magen | Hoppsan! En knapp ramlade av. | |
-| 7 | 22–28 | Närmare snögubben, bara knapparna och tomrummet. **Gisspaus 4 s**: knapparna gungar svagt, snön faller glest | Hur många knappar nu? *(4 s)* | |
-| 8 | 28–33,5 | Samma. Varje knapp studsar på sitt ord, sedan alla fyra | Ett, två, tre, fyra. Fyra knappar! | `glimt` per knapp |
-| 9 | 33,5–37 | Halvbild med snödrivan. Knappen i snön skimrar efter 1,5 s. Kaninen ser sig om | Var är knappen? *(2,5 s)* | `glimt` |
-| 10 | 37–43 | Kaninen går dit med små steg, böjer sig, tar knappen i tassen, går tillbaka och **sätter den på plats** | Där är den! | glatt pip, `knarr-sno` per steg, `pop` när knappen sitter |
-| 11 | 43–47 | Närmare. Den femte knappen studsar på *"Fem!"*, och **klistermärket 5** slås upp snett ovanför snögubben på samma ord. Snögubben blinkar. Kaninen klappar | Fem! Fem knappar! | `tindra`, `klapp`, fniss |
-| 12 | 47–50,5 | Kaninen vinkar (armen framför kroppen, som i boken sedan 5/12). Klistermärket släcks, korten fälls ner, pärmen slår igen. Sista bilden = första bilden, så Shorten går runt | Hej då, snögubben! | `prassel-tyg`, `landa-mjuk` |
+| Rad | Tid | Bild (16:9) | Malin |
+|---|---|---|---|
+| oppna | 0–2,6 | Boken öppnas, korten reser sig, kameran glider in | – |
+| hej | 2,6–5,7 | Halvbild, kaninen vinkar och svarar hej | Hej kaninen! |
+| gjort | 5,7–9,7 | Kaninen visar snögubben, stolt skutt | Har du gjort en snögubbe? |
+| fin | 9,7–12,5 | Snögubben (`nara`), kaninen fnissar, snögubben blinkar | Vad fin! |
+| inga | 12,5–16,5 | Kaninen pekar på magen | Oj! Snögubben har inga knappar. |
+| prat | 16,5–21,8 | Närbild på kaninen: pratar och pekar på magen | Vad sa du? … Ska du sätta på knappar nu? |
+| bra | 21,8–25,5 | Ja! Två glada skutt | Ja, bra idé! |
+| hurmanga | 25,5–29,1 | `nara`, kaninen funderar (mmm), kritan kommer in | Hur många knappar ska snögubben få? |
+| rita | 29,1–36,6 | Glider in till `mage`. Kritan ritar fem knappar, räknaren 1–5 | Ett. Två. Tre. Fyra. Fem. |
+| fem | 36,6–39,1 | Alla fem studsar och glimtar | Fem knappar! |
+| hopp | 39,1–45,0 | `nara`: två skutt. `mage`: knappen vickar, ploppar av. `oj`: snögubben och kaninen förvånade, knappen rullar till snöhögen. 1 s utan ord | – |
+| hoppsan | 45,0–48,5 | Samma, armarna sjunker | Hoppsan! En knapp ramlade av. |
+| gissa | 48,5–54,2 | Klipp till `mage`, gisspaus 4 s | Hur många knappar nu? |
+| fyra | 54,2–60,5 | Ett ord i sekunden, räknaren 1–4 | Ett. Två. Tre. Fyra. Fyra knappar! |
+| var | 60,5–64,4 | Snöhögen, knappen skimrar | Var är knappen? |
+| dar | 64,4–75,0 | Kaninen hämtar knappen, räknaren 4, sätter dit den | Där är den! … Och en till … |
+| fem2 | 75,0–78,9 | `nara`: femte knappen studsar, räknaren 5, kaninen klappar | Fem! Fem knappar! |
+| faglar | 78,9–96,0 | Klipp till trädet, fyra fåglar landar, gisspaus 4 s, räkning | Titta! Fåglar! Hur många fåglar? … Ett … Fem. Fem fåglar! |
+| igen | 96,0–99,3 | `nara`: samma skutt, `mage`: knappen vickar men sitter kvar | – |
+| hejda | 99,3–107,5 | Alla i bild, kaninen fnissar, vinkar | Hej då, snögubben! Hej då, kaninen! Hej då, fåglarna! |
+| stang | 107,5–110,3 | Korten ner, pärmen igen, samma bild som den första | – |
 
-## Malins repliker (`rost.txt`, ElevenLabs v4, en tagning, delas vid pauserna)
+## Malins repliker
+
+Omgång 4 ([`rost-4.txt`](rost-4.txt), en fil per replik, v4):
+
+```
+26-hur-manga-faglar  [curious] Hur många fåglar?
+27-och-en-till  [curious] Och en till …
+```
+
+Tagning 1 (`rost.txt`, numreringen i filen är från grind 1; filerna heter 01–15 i `assets/ljud/roster/rakna-snogubbens-knappar/`):
 
 ```
 01-inga-knappar  [surprised] Oj! Snögubben har inga knappar.

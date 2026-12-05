@@ -74,6 +74,7 @@ De nya bokstäverna börjar efter A–E, en i taget i alfabetisk ordning, samma 
 | Z | zebran `zebran-zebbe` ✅ | | |
 | Å, Ä, Ö | – | förslag: älgen (Ä), örnen (Ö); Å svårt | |
 | Q, W, X, Y | – | – | få ord som små barn känner. Förslag: korta filmer eller en gemensam film, inte recept 3. Sanna bestämmer när det är dags |
+| Q | – (ny: quokkan) | | Förslag 5/12: **quokka, quilt, quetzal**, quokkan vill sitta mjukt, kon ritas fel (*ko* låter som *Q*). `UDDA` 1, gömleken slutar till vänster. Godkänt 5/12 ("Ja, skriv Q"), utkast i `abc-q-recept-3/manus.md` |
 
 ✅ = referensark klart. Utan ✅ finns riggen men den är inte godkänd, så Sanna godkänner den innan den blir kompis.
 
@@ -160,6 +161,33 @@ P-ord som små barn känner: **panda**, **paraply**, **pingvin**, papegoja, pär
 - **Ord 3 = papegojan** i stället för pingvinen: den flyger in och landar under paraplyet. Också en ny bild, och flygande är svårare att göra lugnt.
 
 **Frågor:** 1) Panda, paraply, pingvin och regnet: ja, eller byt? 2) Paraplyet och pingvinen görs i Flow, Sanna väljer. 3) Indigo, eller en annan färg?
+
+## Q (förslag 2026-12-05, godkänt samma dag: "Ja, skriv Q")
+
+Q har nästan inga ord som små barn känner. Förslaget är ändå recept 3, men med det som Q faktiskt lär ut: **Q låter som K** (*"Ku!"*). Därför ritar kritan fel med **kon**: *"Ko låter nästan som Q, men ko börjar på K."* De tre Q-orden är nya för barnet, så bilden får bära dem: ett djur som ler, ett färgglatt täcke och en grön fågel med lång stjärt. Malin säger orden tydligt och upprepar dem, som alltid.
+
+| | Kompisen | Viljan | Ritas fel | Ord 2 | Ord 3 | Mur | Nya bilder |
+|---|---|---|---|---|---|---|---|
+| **Q** | **quokkan** (ny figur, ett litet brunt djur som alltid ler) | **vill sitta mjukt**: golvet är hårt, quokkan sätter sig, *aj*, och reser sig igen | **kon** (`ko-abc` ur B, *"Ku? Ko?"*): den lägger sig gärna, men ko börjar på K. *"Ko låter nästan som Q!"* | **quilten**: ett lapptäcke i många färger som fladdrar ner och lägger sig på golvet. Mjukt! | **quetzalen**: en grön tofs och näbben tittar in vid kanten (gissningen, ritas inte), sedan kliver den in med sin långa gröna stjärt och sätter sig på quilten också | quokka, quilt, quetzal | quokkan (Flow + rigg med `lk-figur`, som ormen), quilten och quetzalen (Flow, 0 krediter; quetzalen ett vanligt djur från sidan, **vänd åt vänster**, ögat i kod) |
+
+**Handlingen** är *Sitta mjukt* (vila), som ingen bokstav har haft (A hungrig, B och E leka, C cykla, D knacka, F flyga, G hoppa, H skugga, I och L gömma sig, J frysa, K kalas, M somna, N öppna, O bjuda, P regn).
+
+**Ramarna:** `UDDA` 1, nere till höger (N 1, O 3, P 2). Gömleken slutar **till vänster** (O höger, P mitten). Färg, förslag: **petrolblå** `#1F5F7A` (inga andra bokstäver har den; B klarblå, P indigo, och teal `#1C9C9A` finns redan). Befintlig disco tills `hej-q` finns. Max tre figurer: quokkan, kon (en stund) och quetzalen. Ett rum.
+
+**Bokstaven:** Q ritas som ett O och sedan en liten svans snett ut nere till höger, och Malin säger det: *"Q ser ut som ett O med en liten svans!"* Gemenen q: en ring och en stapel ner på höger sida.
+
+**Finns redan:** kon från sidan (`rekvisita/ko-abc`, B), `mu`, fågelljud (`fagel-pip`, `fagelkvitter`). Quokkan låter med små fniss eller brum (ny ljudfil behövs inte).
+
+**Kort berättelse:** Kritan ritar quokkan, som tassar till vänster och vinkar. Den sätter sig på golvet, *duns*, och reser sig: *"Oj, golvet är hårt."* *"Kritan, kan du rita något mjukt?"* Quokkan viskar: det ska börja på Q. Kritan ritar fel, en ko. *"Ku? Ko?"* Kon lägger sig och myser (*"Kon vill också vila!"*), men *"Ko låter nästan som Q, men ko börjar på K."* Hej då, kon. Kritan ritar en quilt, ett lapptäcke i många färger, som fladdrar ner och lägger sig på golvet. Quokkan sätter sig: *"Mjukt!"* Sedan tittar en grön tofs in vid kanten. Vem är det? En quetzal! Den kliver in och sätter sig bredvid. *"Plats för två på quilten."*
+
+**Att tänka på:** quokkan är en ny rigg (Flow-bilder, sedan `lk-figur` och Sannas godkännande, som ormen i O), så Q tar längre tid än P. Inget går genom något: kon ligger bredvid quilten, inte på den. Quetzalen flyger inte, den kliver.
+
+**Andra val:**
+- **Utan ny rigg: en kort Q-film** (ca 1,5 min, inte recept 3): Q-klossen säger *"Ku!"*, kritan ritar en ko, Q skakar på sig, och Malin visar att Q är ett O med en svans. Snabb, men inga Q-ord.
+- **Ord 3 = quiche** i stället för quetzalen: en paj, lätt att rita, men ingen gissning vid kanten och ett ord som är ännu ovanligare för små barn.
+- **Hoppa över Q** (och W, X, Y) i serien, eller samla dem i en gemensam film senare.
+
+**Frågor:** 1) Q i recept 3 med quokka, quilt och quetzal, eller den korta Q-filmen? 2) Quokkan blir en ny figur med rigg: okej? 3) Petrolblå, eller en annan färg?
 
 ## Slutet och ljudkartan (samma i varje bokstav, 2026-11-22)
 

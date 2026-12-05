@@ -2,6 +2,7 @@
 02-vinter-i-boken  [happy] Oj! Det är vinter i boken!
 03-en-damm  [warmly] Titta, en damm. Den är alldeles blank.
 04-hej-kaninen  [happy] Hej, kaninen! Hej, hej!
+04b-tva-vantar  [happy] Titta, kaninen har vantar! En vante … två vantar!
 05-leka-pa-dammen  [curious] Vill du leka på dammen, kaninen?
 06-kaninen-halkade  [surprised] Oj! Kaninen halkade!
 07-dammen-har-frusit  [warmly] Dammen har frusit. Det är is.
@@ -13,6 +14,7 @@
 13-skridskor  [happy] Skridskor! Varsågod, kaninen.
 14-tack-kritan  [happy] Tack, kritan!
 15-tar-pa-skridskorna  [warmly] Kaninen tar på sig skridskorna.
+15b-tva-skridskor  [playfully] En skridsko … två skridskor!
 16-aker-skridskor  [happy] Titta! Kaninen åker skridskor!
 17-det-gar-fort  [surprised] Oj, oj, det går fort!
 18-rakt-in-i-snon  [surprised] Oj! Rakt in i snön!
@@ -29,8 +31,10 @@
 29-vill-ocksa-aka  [warmly] Ankungen vill också åka skridskor.
 29b-nagot-litet  [curious] Kritan ritar något litet, litet. Vad blir det?
 29c-sma-skridskor  [happy] Små skridskor! Varsågod, ankungen.
+29e-tva-sma-skridskor  [happy] En, två! Två små skridskor.
 30-glid-stopp-2  [playfully] Glid, glid … stopp!
 31-aker-ocksa-skridskor  [happy] Ankungen åker också skridskor!
+31b-tva-som-aker  [happy] Kaninen … och fågeln! Två som åker skridskor!
 32-glid-stopp-3  [playfully] Glid, glid … stopp!
 33-en-stor-ring  [happy] Titta! Kaninen har ritat en stor ring i isen.
 35-harlig-vinterdag  [warmly] Åh, vilken härlig vinterdag!

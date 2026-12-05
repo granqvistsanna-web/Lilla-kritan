@@ -1,6 +1,6 @@
 # YouTube (engelska) – Avsnitt 011 The Yellow Song
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-011-en.mp4` (4:09, 5 dec 2026, med prenumerera-kortet sist). Miniatyr: inte gjord än (färgstrimman, engelsk, skillen `miniatyrer`).
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-011-en.mp4` (4:09, 5 dec 2026, med prenumerera-kortet sist). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman).
 
 Kapitlen är engelska sångtiden i `en/rader.txt` + 23,4 s (introt och kritans ritande, `film/satt-ihop.sh`), avrundat nedåt, minst 10 s per kapitel. "Hello, yellow!" och "Are you feeling sad?" ligger för tätt för två kapitel och delar ett, likaså helikoptern och "up, up, up". Kolla mot filmen innan uppladdning.
 

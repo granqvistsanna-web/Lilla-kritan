@@ -1,6 +1,6 @@
 # YouTube (engelska) – Avsnitt 019 Pink Is My Favorite Color
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-019-en.mp4` (3:27, 5 dec 2026, med prenumerera-kortet sist). Miniatyr: inte gjord än (färgstrimman, engelsk, skillen `miniatyrer`).
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-019-en.mp4` (3:27, 5 dec 2026, med prenumerera-kortet sist). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman).
 
 Titeln är **Pink Is My Favorite Color**, inte "The Pink Song": det heter redan 005 på Tiny Crayon TV (Sanna 2026-12-05).
 

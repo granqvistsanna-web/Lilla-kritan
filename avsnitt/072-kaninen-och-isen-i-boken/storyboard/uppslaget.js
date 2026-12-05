@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { duk, kritYta, tex, trim, skrivbord, skapaBok, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { v3, bild, ruta, bredare, mark, kortmotor, mat, PARM } from '/produktion/three-rum/popupbok/uppslag.js';
 import { kaltTrad } from '/avsnitt/064-vintern-i-boken/prov/trad/trad.js';
-import { kulleSno, frost } from '/avsnitt/064-vintern-i-boken/kod/vinter.js';
+import { kulleSno, frost, granSno } from '/avsnitt/064-vintern-i-boken/kod/vinter.js';
 
 export const P = '/produktion/three-rum/popupbok/bilder/', RQ = '/assets/rekvisita/';
 export const BOK = 1.7;   // som 066
@@ -23,7 +23,7 @@ export const PLATS = {
 // riktningspose. Kaninens tre glidturer (fram, vänstra änden, bortre kanten) och den första mot drivan blir tillsammans ringen. Ankungen gömmer sig bakom den lilla drivan vid dammens vänstra bakkant.
 export const ANKPLATS = { gomd: [-1.13, -0.13], is: [-0.80, -0.04], vid2: [-0.30, -0.20], vid2b: [0.15, -0.22], vid3: [0.50, -0.05] };
 export const SKRPOS = [-1.10, 0.48], SKRH = 0.075;            // skridskorna ritas på snön till vänster om kaninen
-export const ANKH = 0.15, ANKSKRPOS = [-0.64, 0.02], ANKSKRH = 0.04;
+export const ANKH = 0.15, ANKSKRPOS = [-0.64, 0.02], ANKSKRH = 0.03;   // lika stora som skridskorna på fågelns fötter (teckningen som bilden)
 export const DRIVA = { x: 1.00, z: 0.12, h: 0.22 };            // bakre halvan; den främre står 0,09 närmare
 export const DRIVA2 = { x: -1.10, z: -0.10, h: 0.17 };         // den lilla drivan där ankungen gömmer sig
 
@@ -46,6 +46,8 @@ export async function byggUppslaget(scen) {
   const [SKR_I, himmel, moln1, moln2, bakI, framI, solI, ekI, drivaI, stenI] = await Promise.all([
     SKRIDSKOR + 'l.png', P + 'himmel.png', P + 'moln-stor.png', P + 'moln-liten.png', P + 'kulle-bak.png', P + 'kulle-fram.png', P + 'sol-bok.png',
     P + 'ek-kal.png', '/assets/bakgrunder/julskogen-saker/snodriva.png', '/assets/bakgrunder/skogen-gron-saker/sten.png'].map(bild));
+  const [granI, buskarI, stockI, barI] = await Promise.all(['/assets/bakgrunder/skogen-gron-saker/gran.png', '/assets/bakgrunder/julskogen-saker/snobuskar.png',
+    '/assets/bakgrunder/skogen-gron-saker/stock.png', '/assets/bakgrunder/skogen-gron-saker/barbuske.png'].map(bild));
   skrivbord(scen);
   const SKR_R = await bild(SKRIDSKOR + 'r.png'), skrC = duk(1024, 1024); skrC.getContext('2d').drawImage(SKR_I, 0, 0); skrC.getContext('2d').drawImage(SKR_R, 0, 0);
   const SKR_PAR = trim(skrC);
@@ -70,6 +72,15 @@ export async function byggUppslaget(scen) {
   const snowStone = duk(stenI.width, stenI.height), st = snowStone.getContext('2d'); st.drawImage(stenI, 0, 0); st.globalCompositeOperation = 'source-atop';
   st.fillStyle = '#F0F6FC'; st.beginPath(); st.ellipse(stenI.width * 0.5, stenI.height * 0.15, stenI.width * 0.4, stenI.height * 0.22, -0.05, 0, 7); st.fill();
   const STEN = kort(tex(trim(snowStone)), 0.12, -1.40, 0.10);
+  // granarna bakom dammen, gröna med lite snö som 064 (Sanna 2026-12-05: "maybe a green pine in bg")
+  const GRAN_T = tex(trim(granSno(granI, 1, 0.48)));
+  const GRANAR = [[-0.66, -0.47, 0.58], [0.62, -0.40, 0.42]].map(([x, z, h]) => { const k = kort(GRAN_T, h, x, z); k.m.receiveShadow = false; return k; });
+  // fler saker (Sanna 2026-12-05 "add a bit more assets"): snöbuskar längst ut till höger och vänster, en snöig stock bakom dammen,
+  // en frostad bärbuske vid eken och en sten till vid trädet. Utanför dammen och kamerornas väg till kaninen.
+  const SNOSTEN2 = kort(tex(trim(snowStone)), 0.09, 1.52, 0.02);
+  const SAKER = [kort(tex(trim(buskarI)), 0.15, 1.42, 0.48), kort(tex(trim(buskarI)), 0.12, -1.55, -0.02), kort(tex(trim(frost(stockI))), 0.09, 0.02, -0.50),
+    kort(tex(trim(frost(barI))), 0.17, -1.12, -0.42), SNOSTEN2];
+  SAKER.forEach(k => { k.m.receiveShadow = false; });
   // dammen, frusen: isen platt på sidan och en upphöjd kant som 062 (vit ovansida ur isens egen bild, blågrå sida)
   const isC = isen(), IS_T = tex(isC);
   const ISEN = platt(IS_T, 2 * DAMM.rx, DAMM.x, DAMM.z, 2 * DAMM.rz);
@@ -104,5 +115,5 @@ export async function byggUppslaget(scen) {
     ring: () => [v3(-0.05, 1.45, 1.30), v3(-0.05, 0.05, 0.06), 34],
     ankhej: () => { const g = p3(ANKPLATS.vid3); return [g.clone().add(v3(0.0, 0.22, 0.75)), g.clone().add(v3(0, 0.08, 0)), 30]; },
   };
-  return { ...motor, insida, satt, BAK, MOLNEN, SOLEN, TRAD, EK, STEN, ISEN, DRIVA_BAK, DRIVA_FRAM, DRIVA_LITEN, SKRKORT, ANKSKRKORT, VY, SKR_PAR };
+  return { ...motor, insida, satt, BAK, MOLNEN, SOLEN, TRAD, EK, STEN, GRANAR, SAKER, ISEN, DRIVA_BAK, DRIVA_FRAM, DRIVA_LITEN, SKRKORT, ANKSKRKORT, VY, SKR_PAR };
 }

@@ -7,7 +7,7 @@
 set -e
 X=""; [ "$1" = --en ] && X=-en
 cd "$(dirname "$0")/.."
-UT=film/avsnitt-072$X.mp4
+UT=${UT:-film/avsnitt-072$X.mp4}
 PREN=../../produktion/youtube/prenumerera
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
 T=film/.tmp$X; mkdir -p $T

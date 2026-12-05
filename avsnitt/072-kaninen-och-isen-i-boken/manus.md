@@ -13,6 +13,39 @@ Den tredje vinterboken i **Kritans bok** ([`format/kritans-bok.md`](../../format
 | 5 · Animatik | ✅ godkänd av Sanna 2026-12-04 (*"Ja, bygg scenen"*). **Kälken struken** (Sanna 2026-12-04, under grind 5: *"remove the släde and bunny will åka skidskor on ice"*): raderna 20–24 och 40 stryks, kaninen åker skridskor hela andra halvan, *"Glid, glid … stopp!"* tre gånger på skridskorna. Ingen ny rösttagning. 40 bilder, 2:50 | `storyboard/animatik.mp4`, `storyboard/index.html`, `storyboard/kontaktark.jpg` |
 | 6 · Scenen | ⏳ 6a klar 2026-12-04: en stillbild per rad ur den riktiga scenen, genomgången mot Bokkollen (bordet syntes på rad 04–05 och siffran 2 klipptes på rad 30, båda rättade). Kaninen glider längs en ellips, så spåren blir ringen. Ankungen vänder sig med ett skutt (Sanna 2026-12-04: *"duck must be able to turn"*), mot kaninen på rad 33. 6a godkänd (*"Ja, rendera 6b"*). 6b klar 2026-12-04: `--snabb` i 4 bitar, ihopsatt med bokens musik och prenumerera-kortet (176,7 s, −14,3 LUFS), `qa-film.sh` utan anmärkningar, täta bilder kollade vid fallet, skridskorna, drivan och vändningen. På feedbacksidan (#072), väntar på Sannas ja före slutrenderingen | `film/avsnitt-072-snabb.mp4`, `scener/boken/stills/kontaktark-6a.jpg` |
 
+## Feedback 2026-12-05 (6b)
+
+Sannas anmärkningar på förhandsvisningen och vad som gjordes:
+
+- **0:44 fågel i trädet i introt** → 064:s lilla röda fågel (043:s `fagel.js`) flyger in när boken öppnas och sätter sig i det kala trädet (rad 02).
+- **1:43 ingen ankunge på vintern** → Sanna valde **den lilla röda fågeln**. Det är samma fågel: den piper i trädet på rad 26, lyfter i gisspausen, flyger en båge över dammen, landar och halkar (rad 27). Små skridskor i kod på fötterna. Malins tagning 2 (v4, sex repliker: *"En fågel! Den halkar också!"*, *"Hej, fågeln! En liten röd fågel."*, *"Fågeln vill också åka skridskor."*, *"Små skridskor! Varsågod, fågeln."*, *"Fågeln åker också skridskor!"*, *"Hej då, fågeln!"*; rad 29 omgjord, tagning 3, första sa "skliskor"). Original i `produktion/ljud-original/roster/072/`. Ankungens filer ligger kvar.
+- **1:23 grön gran** → två granar med lite snö bakom dammen (064:s `granSno`). Avsteg från "inga granar som fyllnad" (28/11), på Sannas begäran.
+- **1:28, 1:41 skridskorna** → riktiga skär: varannan fot trycker snett ut och lyfts tillbaka, kroppen lutar över glidfoten, armen mitt emot svingar, farten kommer ur skären (två skär på *"glid, glid"*), sista foten uppe bakom i glidningen, plogar och isflisor vid stoppen.
+- **1:15 fallet i snön** → bromsar förgäves (fötterna isär, armarna snurrar, isflisor), lyfter över kanten och dyker med öronen före, drivan gungar mer, större puff och klumpar som faller tillbaka, öronen vickar i drivan.
+- **2:23 hopp och fall** → rad 34 (nu 4,8 s): kaninen hoppar glatt, landar, fötterna glider, armarna snurrar, dimper ner på rumpan, stora ögon, fniss, reser sig försiktigt.
+- **1:41 fler närbilder och zoomar** → push in på dunsen (06), närbild på rad 10, ansatsen nära och ut (16), kameran följer med (17), drivan nära, närbild på snön på öronen, följer glidningen (25), närbild när kaninen lyssnar (26), fågeln nära, kaninen och fågeln tillsammans, följer fågeln (31), push in på stopp 3 och på fallet (34).
+
+**Putsning 2026-12-05 (Sanna: "polish and improve"):** fågeln större (0,11), skridskorna på fötterna 1,7× och kritans teckning av de små skridskorna lika stor som dem; tydligare skär (benet längre ut och upp); kameran ser landningen från en mellanbild utan kaninen i kanten; närbilden på fallet på rad 34 visar skenorna. Snabb förhandsvisning 178,5 s, `qa-film.sh` utan anmärkningar.
+
+## Tvåan 2026-12-05 (Sanna: "make counting more clear, theme 2")
+
+Avsnittet räknar till **två**, alltid *"en … två"*, med klistermärkena 1 och 2 på orden, vid det som räknas. Klistermärkena 1-2-3 på stoppen är borttagna, så att bara tvåan räknas. *"Glid, glid … stopp!"* står kvar tre gånger.
+
+- **04b** kaninen har 066:s rosa vantar på tassarna hela avsnittet och visar dem: ena tassen upp på *"En vante"*, den andra på *"två vantar"*.
+- **15b** skridskorna poppar på en fot i taget på *"En skridsko … två skridskor!"* (rad 15 är nu bara repliken).
+- **29e** fågelns små skridskor poppar på på *"En, två!"* (29c är nu bara namnet).
+- **31b** helbild med båda: 1 över kaninen på *"Kaninen"*, 2 över fågeln på *"fågeln"*: *"Två som åker skridskor!"*
+- Malins tagning 5 (v4, en tagning, fyra repliker), toppnormaliserad −3 dBFS. Original och `rost-5.txt` i `produktion/ljud-original/roster/072/`. Ordens tider (whisper) i `rader.mjs` `ORD`.
+
+```
+[happy] Titta, kaninen har vantar! En vante … två vantar!
+[playfully] En skridsko … två skridskor!
+[happy] En, två! Två små skridskor.
+[happy] Kaninen … och fågeln! Två som åker skridskor!
+```
+
+**Fler saker och snö:** snöbuskar längst ut till höger och vänster, en snöig stock bakom dammen, en frostad bärbuske vid eken, en sten till vid trädet. Lätt snöfall: 90 flingor i olika storlek singlar ner över hela uppslaget från att boken öppnats.
+
 ## Ändring 2026-12-04: ingen kälke
 
 Sanna strök kälken under grind 5. Efter drivan (19) reser sig kaninen, kliver försiktigt ut på isen igen, tar sats och glider lugnt: *"Glid, glid … stopp!"* (25, 30, 32). Raderna 20–24 (*"Det går för fort …"*, kälken ritas, tack, sitter) och 40 (*"Hej då, kälken!"*) används inte; tagningarna ligger kvar. Kritan ritar nu två saker: skridskorna och de små skridskorna. Gisspauserna blir tre (skridskorna, vem som piper, de små skridskorna). Ankungen är vänd åt höger och speglas aldrig, så den gömmer sig bakom en **liten driva vid dammens vänstra bakkant** och glider åt höger längs bortre kanten. Kaninens glidturer (fram, vänstra änden, bortre kanten) och den första mot drivan bildar ringen. Tabellerna nedan är grind 1-versionen.

@@ -1,0 +1,9 @@
+x-glad  [happy] Ku!
+x-halsar  [warm] Kuu!
+x-ja  [happy] Ku! Ku!
+x-nej  [gently] Ku-u.
+x-undrar  [curious] Ku?
+x-hejda  [cheerful] Ku! Ku!
+p-q-q-quokka  [playful] Ku, ku, quokka!
+p-q-q-quilt  [playful] Ku, ku, quilt!
+p-q-q-quetzal  [playful] Ku, ku, quetzal!

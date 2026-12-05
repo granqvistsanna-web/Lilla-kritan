@@ -1,6 +1,6 @@
 # ABC-mixen A–J – text till YouTube
 
-Kanal: **lilla kritan**. Fil: `mix-abc-a-j.mp4` (42:51, 1920×1080), byggd 2026-11-30 med `python3 satt-ihop.py`. Miniatyr: `thumbnail/miniatyr-strimma.png` (blå strimma, "43 min", tre klossar, godkänd av Sanna 2026-11-30). **Inte uppladdad.** Väntar på Sannas godkännande av mixen.
+Kanal: **lilla kritan**. Fil: `mix-abc-a-j.mp4` (42:51, 1920×1080), byggd 2026-11-30, ombyggd 2026-12-05 med nya A, E, G och H (`python3 satt-ihop.py`). Miniatyr: `thumbnail/miniatyr-strimma.png` (blå strimma, "43 min", tre klossar, godkänd av Sanna 2026-11-30). **Inte uppladdad.** Väntar på Sannas godkännande av mixen.
 
 Kapitlen kommer ur `kapitel.txt` (var för sig minst 4 min). Prenumerera-kortet ingår i J. **Byggs mixen om: gör om kapitlen.**
 

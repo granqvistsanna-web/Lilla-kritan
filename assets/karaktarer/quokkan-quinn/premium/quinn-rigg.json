@@ -1,0 +1,55 @@
+{
+  "storlek": 1024,
+  "kropp": "cut/quinn-body.png",
+  "delar": {
+    "arm-l": {
+      "fil": "cut/quinn-arm-l.png",
+      "vridpunkt": [
+        203,
+        575
+      ]
+    },
+    "ear-l": {
+      "fil": "cut/quinn-ear-l.png",
+      "vridpunkt": [
+        360,
+        220
+      ]
+    },
+    "leg-l": {
+      "fil": "cut/quinn-leg-l.png",
+      "vridpunkt": [
+        432,
+        838
+      ]
+    },
+    "ear-r": {
+      "fil": "cut/quinn-ear-r.png",
+      "vridpunkt": [
+        656,
+        221
+      ]
+    },
+    "leg-r": {
+      "fil": "cut/quinn-leg-r.png",
+      "vridpunkt": [
+        600,
+        838
+      ]
+    },
+    "arm-r": {
+      "fil": "cut/quinn-arm-r.png",
+      "vridpunkt": [
+        812,
+        574
+      ]
+    },
+    "tail": {
+      "fil": "cut/quinn-tail.png",
+      "vridpunkt": [
+        680,
+        760
+      ]
+    }
+  }
+}

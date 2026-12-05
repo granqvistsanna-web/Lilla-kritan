@@ -1,0 +1,53 @@
+p-hej-hej-kort  [warm] Hej hej!
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-q  [happy] Bokstaven Ku!
+n-svans  [curious] Den ser ut som ett O med en liten svans!
+n-hej-q  [warm] Hej på dig, Ku!
+n-ska-vi-leka  [curious] Ska vi leka tillsammans, Ku?
+n-ja-vad-kul  [happy] Ja! Då börjar vi!
+n-vad-ritar-nu  [curious] Vad ritar kritan nu?
+p-hmm  [curious] Hmm …
+p-vem  [curious] Vem är det?
+p-quokka  [happy] En quokka!
+p-quokka-q  [warm] Quokka börjar på Ku!
+n-hej-quokkan  [warm] Hej hej, quokkan!
+n-hart  [surprised] Oj! Golvet är hårt.
+n-vill-sitta  [warm] Quokkan vill sitta mjukt.
+n-rita-mjukt  [playful] Kritan, kan du rita något mjukt?
+n-vad-sa-du  [curious] Vad säger du, quokkan?
+n-maste-q  [curious] Ska det börja på Ku?
+n-kan-du-kritan  [playful] Hörde du det, kritan?
+p-vad-blir  [curious] Vad blir det?
+p-ko  [curious] Ko?
+p-en-ko  [surprised] Oj, en ko!
+n-busiga  [laughs] Ha ha! Busiga kritan!
+n-ko-vilar  [warm] Kon vill också vila!
+n-ko-later  [curious] Ko låter nästan som Ku!
+p-ko-inte  [warm] Men ko börjar på Kå.
+p-hej-da-kon  [warm] Hej då, kon!
+p-engang  [happy] Vi provar igen!
+n-mjukt-q  [playful] Något mjukt, på Ku, tack!
+p-quilt  [happy] En quilt!
+p-ocksa-quilt  [warm] Quilt börjar också på Ku!
+n-lapptacke  [warm] Ett lapptäcke i många färger.
+n-mjukt  [happy] Mjukt! Nu sitter quokkan mjukt.
+n-tack  [happy] Tack, kritan!
+n-nagon-kommer  [curious] Titta! Någon kommer.
+p-quetzal  [happy] En quetzal!
+p-ocksa-quetzal  [warm] Quetzal börjar också på Ku!
+n-hej-quetzalen  [warm] Hej, quetzalen!
+n-plats-for-tva  [warm] Kom hit! Det finns plats för två.
+n-pa-quilten  [warm] Quokkan och quetzalen på quilten.
+n-kittlar  [laughs] Ha ha! Stjärten kittlar!
+p-nuleker  [happy] Nu leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på quokkan.
+n-var-ar-quokkan  [curious] Var är quokkan nu?
+n-dar-ar-den  [happy] Där är quokkan!
+p-entill  [curious] Här kommer en kloss till!
+p-vilken  [curious] Vilken kloss ska bort?
+p-inte-q  [curious] Vilken börjar inte på Ku?
+n-tre-pa-q  [warm] Quokka, quilt, quetzal.
+p-alla-q  [happy] Alla tre börjar på Ku!
+p-nu-dansar  [happy] Nu blir det disco!
+n-quokkan-dansar  [happy] Titta, quokkan dansar!
+p-hej-da-slut  [warm] Hej då! Vi ses!
