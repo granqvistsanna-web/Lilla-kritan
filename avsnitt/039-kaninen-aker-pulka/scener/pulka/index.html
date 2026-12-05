@@ -770,6 +770,13 @@ function rita(t) {
   window.kritsvep(st.svep || 0, '#3FA2DC');
   $('brus').setAttribute('seed', (Math.floor(t * 6 + 1e-6) % 50) + 1);   // ny brusbild 6 gånger/s
   window.kant?.uppdatera();
+  // Sakernas kantfilter får en fast ruta över hela världen (1920 × 1080 i kameran). kant.js låter rutan växa bara när bboxens storlek
+  // ändras, inte när en sak flyttas eller byts mot en lika stor, så i en sammanhängande rendering klipptes de gråa vantarna
+  // (EN-QA 5/12: 1:16, 1:34 och 1:52–1:58 i filmen; stillbilder såg rätt ut). Fast ruta = fast pixelrutnät, så kanten darrar inte.
+  for (const id of ['sakerbak', 'saker', 'korgL', 'saker2']) {
+    const f = document.getElementById(($(id).getAttribute('filter') || '').slice(5, -1));
+    if (f) { f.setAttribute('filterUnits', 'userSpaceOnUse'); f.setAttribute('x', -100); f.setAttribute('y', -100); f.setAttribute('width', 2120); f.setAttribute('height', 1280); }
+  }
 }
 // Ritintrot ritar pulkan (Sanna 2026-11-18 "draw sled"): målet syns från första sekunden, och kritan ritar samma pulka i backen sedan.
 // Pulkans bild (1024 × 572, motivet x 93–960, y 173–491) mitt på papperet, skala 1,15.
