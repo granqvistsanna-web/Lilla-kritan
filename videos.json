@@ -7358,7 +7358,7 @@
  },
  "028-en": {
   "name": "Leoparden bygger i sanden (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -7531,7 +7531,11 @@
     "[happy] Look at you float!"
    ]
   ],
-  "manusAt": "2026-12-05 10:29"
+  "manusAt": "2026-12-05 10:29",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/028-en-1205-1142.mp4",
+  "duration": 265.9,
+  "rendered": "2026-12-05 11:45 (engelsk förhandsvisning (--snabb), Shanny, 0,6 s pauser + reaktionsslag)",
+  "file": "avsnitt/028-leoparden-bygger-i-sanden/film/forhands-028-en.mp4"
  },
  "029-en": {
   "name": "Leoparden plockar äpplen (engelska)",
