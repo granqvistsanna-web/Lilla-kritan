@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 008 Lila sången
 
-**Uppladdad 2026-12-01, schemalagd 5 dec 2026 12:00:** https://youtu.be/lHBu9WxLZvM
+**Uppladdad om 5 dec 2026 (ny slutfil ersatte den gamla), offentlig:** https://youtu.be/PlUAWZUFsPg. Den gamla versionen (https://youtu.be/lHBu9WxLZvM) är satt till Privat.
 
 Kanal: **lilla kritan**. Fil: `film/avsnitt-008-final.mp4` (4:00, 1080p-slutfilmen ur `film/satt-ihop.sh`). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman, lila, "4 min"; utan text `thumbnail/miniatyr-utan-text.png`, hjälten i `thumbnail/hjalte/`). Ställ in **Ja, det är gjort för barn**.
 

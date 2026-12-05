@@ -1,4 +1,5 @@
 # YouTube (engelska) – Avsnitt 027 Tidy Up with the Zebra
+Uppladdad 5 dec 2026, schemalagd 11 dec 2026 09:00: https://youtu.be/fQl83r8NTOg
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-027-en.mp4` (4:43). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Clean Up!", "5 min").
 

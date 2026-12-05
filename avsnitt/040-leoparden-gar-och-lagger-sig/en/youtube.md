@@ -1,4 +1,5 @@
 # YouTube (engelska) – Avsnitt 040 Christmas Bedtime with the Leopard
+Uppladdad 5 dec 2026, schemalagd 7 dec 2026 09:00: https://youtu.be/fZjfybrk-eo
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-040-en.mp4` (4:30, slutrenderad i molnet 5 dec). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Christmas Bedtime!", "5 min").
 
@@ -59,4 +60,4 @@ stories for kids, toddler stories, picture book, read aloud, bedtime, bedtime st
 - Målgrupp: Yes, it's made for kids
 - Språk: English (US)
 - Synlighet: Public
-- Spellistor: All episodes, Little Animal Stories
+- Spellistor: All episodes, Little Animal Stories, Christmas Stories, Bedtime Stories

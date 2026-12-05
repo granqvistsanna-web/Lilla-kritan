@@ -1,4 +1,5 @@
 # YouTube (engelska) – Avsnitt 039 Christmas Sledding with the Bunny
+Uppladdad och offentlig 5 dec 2026: https://youtu.be/iR0lUdXrpgs
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-039-en.mp4` (4:57, slutrenderad i molnet 5 dec). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Christmas Sledding!", "5 min").
 
@@ -58,4 +59,4 @@ stories for kids, toddler stories, picture book, read aloud, christmas, christma
 - Målgrupp: Yes, it's made for kids
 - Språk: English (US)
 - Synlighet: Public
-- Spellistor: All episodes, Little Animal Stories
+- Spellistor: All episodes, Little Animal Stories, Christmas Stories

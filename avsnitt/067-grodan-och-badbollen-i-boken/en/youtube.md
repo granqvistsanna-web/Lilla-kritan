@@ -1,4 +1,5 @@
 # YouTube (engelska) – Avsnitt 067 The Beach Ball in the Book
+Uppladdad 5 dec 2026, schemalagd 8 dec 2026 09:00: https://youtu.be/USQIumbWVlk
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-067-en.mp4` (4:49). Miniatyr: `thumbnail/miniatyr-bok-en.png` (Kritans bok, "Learn About Summer", "Beach Ball", ingen längd).
 
@@ -57,4 +58,4 @@ stories for kids, toddler stories, picture book, pop-up book, read aloud, summer
 - Målgrupp: Yes, it's made for kids
 - Språk: English (US)
 - Synlighet: Public
-- Spellistor: All episodes, Little Animal Stories
+- Spellistor: All episodes, Little Animal Stories, Seasons in the Book

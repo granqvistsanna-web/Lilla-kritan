@@ -1,4 +1,5 @@
 # YouTube (engelska) – Avsnitt 028 Sandcastles with the Leopard
+Uppladdad 5 dec 2026, schemalagd 13 dec 2026 17:00: https://youtu.be/OOo5K9QkOvQ
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-028-en.mp4` (4:25, slutrenderad i molnet 5 dec). Miniatyr: `thumbnail/miniatyr-strimma-en.png`.
 

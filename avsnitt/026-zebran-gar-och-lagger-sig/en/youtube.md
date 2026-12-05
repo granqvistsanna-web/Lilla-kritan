@@ -1,4 +1,5 @@
 # YouTube (engelska) – Avsnitt 026 Bedtime with the Zebra
+Uppladdad 5 dec 2026, schemalagd 9 dec 2026 09:00: https://youtu.be/ipRRDBWUlA8
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-026-en.mp4` (4:47). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Bed Time!", "5 min").
 
@@ -56,4 +57,4 @@ stories for kids, toddler stories, picture book, read aloud, bedtime story, bedt
 - Målgrupp: Yes, it's made for kids
 - Språk: English (US)
 - Synlighet: Public
-- Spellistor: All episodes, Little Animal Stories
+- Spellistor: All episodes, Little Animal Stories, Bedtime Stories

@@ -14,22 +14,22 @@ Systerkanal till lilla kritan, samma värld och stil, men på engelska.
 - Satt 6 nov: banner, profilbild, vattenstämpel, beskrivningen nedan, land Sverige, sökord, **kanalen avsedd för barn**.
 - **Anpassade miniatyrer:** telefonen verifierades 7 nov (Funktioner på mellannivå aktiverade). Studio tar inte emot miniatyrer som läggs in via webbläsarautomation, så dra `miniatyr-en.png` från Finder till "Ladda upp fil". Gjort för 005 och 007 den 7 nov.
 - **Spellistor (skapade 7 nov, offentliga, engelska (USA), sorterade på publiceringsdatum):** All episodes, Kids songs, Color songs, Cars, buses and boats. Alla fyra har 005 och 007. Nya avsnitt läggs i All episodes och Kids songs, färgsångerna också i Color songs, fordonsavsnitten i Cars, buses and boats.
+- **Nya spellistor 5 dec 2026 (offentliga, engelska (USA), sorterade på publiceringsdatum):** Little Animal Stories (alla 22 bilderböcker, `list=PLVVs0kZ3VNxE`), Short clips (engelska shorts, `list=PLAjIFWqWfxf8`), Christmas Stories (039, 040, 051, `list=PLA6bFvAOSKG0`), Bedtime Stories (026, 040, `list=PLTI8C5ExsbJM`), Seasons in the Book (065, 067, 068, 069, `list=PLFYryNyZISIU`). Id:na är de som Studio visar i adressen.
+- **Fliken Hem 5 dec:** Little Animal Stories ligger som "En spellista" direkt under All episodes. Christmas Stories, Bedtime Stories och Seasons in the Book är inte tillagda: Hem tillåter högst 12 avsnitt och alla 12 platser är upptagna (För dig, Videor, Shorts-videor, Tidigare livestreamar, Skapade spellistor, Inlägg, Samarbeten + fem spellistor). Plats finns bara om de tomma standardraderna Tidigare livestreamar, Inlägg och Samarbeten tas bort.
 - Väntar på Shortsen: Short clips och Guess the Drawing – Farm / Vehicles / Playground.
 - **Fliken Hem** påslagen 7 nov. Under YouTubes standardrader (För dig, Videor, Shorts, Skapade spellistor, Inlägg, Samarbeten) ligger fyra rader "En spellista": All episodes, Kids songs, Color songs, Cars, buses and boats.
 - Inte gjort än: standardinställningar för uppladdning.
 
-## Beskrivning (publicerad)
+## Beskrivning (ny, kortare 5 dec 2026, med Little Animal Stories)
 
 ```
-Welcome to Tiny Crayon TV! Here, crayon drawings turn into songs and stories for the littlest ones, about 1–4 years old.
+Crayon cartoons for little kids, about 1–4 years old.
 
-A crayon draws, and the world comes to life. The little red bus picks up its friends, Lil Quack plays with a ball, and a frog, a duck, a mouse and lots of other friends join in.
+A crayon draws, and the picture comes to life. There are songs about colors and vehicles, and Little Animal Stories about everyday things like breakfast, bath time and bedtime.
 
-In every episode, one thing happens at a time. There is lots of repetition, and pauses where your child can sing along, count, toot, wave and say the words. Nothing is scary, and when something gets tricky, friends help out.
+One thing happens at a time, with lots of repetition and pauses to sing along, count, wave and say the words. Nothing is scary.
 
-All the songs are our own, with simple words that are easy to learn.
-
-New episodes with songs about colors, vehicles, animals and letters are on the way.
+All songs and stories are our own. New episodes are added regularly.
 ```
 
 Amerikansk stavning (colors), ändrat på YouTube 6 nov.
@@ -38,7 +38,7 @@ Sökord: kids songs, toddler songs, songs for toddlers, sing along, learn colors
 
 ## Kanalbilder
 
-- Banner: `kanalbanner.png` (2560×1440), samma nya design som lilla kritans (himmel, gräs, Fia, kritan), ordet "TINY CRAYON" utan tv (Sanna 2026-12-04). Renderas med `node verktyg/youtube-kanal.mjs produktion/youtube/kanal-en en`. Inte uppladdad på YouTube än.
+- Banner: `kanalbanner.png` (2560×1440), samma nya design som lilla kritans (himmel, gräs, Fia, kritan), ordet "TINY CRAYON" utan tv (Sanna 2026-12-04). Renderas med `node verktyg/youtube-kanal.mjs produktion/youtube/kanal-en en`. Uppladdad på YouTube 5 dec 2026.
   (Den gamla lila bannern "tiny crayon tv" kom från `../kanal/render.mjs` / `kanal.js#en`; kör inte den, den skriver över den nya.)
 - Profilbild och vattenstämpel: samma som lilla kritan, `../kanal/profilbild.png` och `../kanal/vattenstampel.png` (kritan, ingen text).
 

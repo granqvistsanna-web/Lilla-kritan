@@ -1,4 +1,5 @@
 # YouTube (engelska) – Avsnitt 051 Christmas Eve with the Leopard
+Uppladdad 5 dec 2026, schemalagd 13 dec 2026 09:00: https://youtu.be/wMek55yax2I
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-051-en.mp4` (4:19, slutrenderad i molnet 5 dec). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (hjältebilden från julkalenderns lucka 24, utan kalenderns ram).
 
@@ -57,4 +58,4 @@ christmas stories for kids, christmas eve, christmas for toddlers, toddler stori
 - Målgrupp: Yes, it's made for kids
 - Språk: English (US)
 - Synlighet: Public
-- Spellistor: All episodes, Little Animal Stories
+- Spellistor: All episodes, Little Animal Stories, Christmas Stories

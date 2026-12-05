@@ -1,4 +1,5 @@
 # YouTube (engelska) – Avsnitt 068 The Carrot in the Book
+Uppladdad 5 dec 2026, schemalagd 10 dec 2026 09:00: https://youtu.be/KR0m8wkqMRg
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-068-en.mp4` (5:28). Miniatyr: `thumbnail/miniatyr-bok-en.png` (Kritans bok, "Learn About Spring", "Carrot", ingen längd, musen med en morot på blå himmel).
 
@@ -57,4 +58,4 @@ stories for kids, toddler stories, picture book, pop-up book, read aloud, spring
 - Målgrupp: Yes, it's made for kids
 - Språk: English (US)
 - Synlighet: Public
-- Spellistor: All episodes, Little Animal Stories
+- Spellistor: All episodes, Little Animal Stories, Seasons in the Book

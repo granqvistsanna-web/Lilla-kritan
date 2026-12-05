@@ -1,6 +1,6 @@
 # Kaninen går till doktorn (046) – tre Shorts
 
-**Uppladdade 2026-11-22 som privata** (spellistan Korta klipp, gjort för barn, svenska undertexter): Doktorn 1 https://youtube.com/shorts/evsPQCPKalE · Doktorn 2 https://youtube.com/shorts/9bUd22OjbYE · Doktorn 3 https://youtube.com/shorts/ZDhWr-d-MA0. Hela avsnittet (privat): https://youtu.be/kihH0sYVS30
+**Uppladdade 2026-11-22 som privata, 2026-12-05 schemalagda** (Doktorn 1 12 dec 2026 12:00, Doktorn 2 12 dec 19:00, Doktorn 3 13 dec 12:00; spellistan Korta klipp, gjort för barn, svenska undertexter): Doktorn 1 https://youtube.com/shorts/evsPQCPKalE · Doktorn 2 https://youtube.com/shorts/9bUd22OjbYE · Doktorn 3 https://youtube.com/shorts/ZDhWr-d-MA0. Hela avsnittet (privat): https://youtu.be/kihH0sYVS30
 
 Klippta ur `avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen/mottagningen.mp4` med `klipp.sh`. De är stående 1080×1920 över hela skärmen, renderade ur avsnittets egen kodscen med figuren i mitten (`staende.sh`, `verktyg/render-staende.mjs`). Ljudet är oförändrat ur filmen, med 0,3 s toning. Klippen börjar och slutar på radskarvar, mellan Malins repliker. Undertexter: `.srt` bredvid varje film.
 

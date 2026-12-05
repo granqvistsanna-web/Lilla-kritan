@@ -1,4 +1,5 @@
 # YouTube (engelska) – Avsnitt 055 Brushing Teeth
+Uppladdad 5 dec 2026, schemalagd 8 dec 2026 17:00: https://youtu.be/0UNggw9j9vM
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-055-en.mp4` (4:17). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Brushing Teeth", "4 min").
 

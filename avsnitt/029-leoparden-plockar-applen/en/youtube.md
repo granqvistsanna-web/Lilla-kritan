@@ -1,4 +1,5 @@
 # YouTube (engelska) – Avsnitt 029 Apple Picking with the Leopard
+Uppladdad 5 dec 2026, schemalagd 14 dec 2026 17:00: https://youtu.be/gOFqlqZFuAc
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-029-en.mp4` (4:41, slutrenderad i molnet 5 dec). Miniatyr: `thumbnail/miniatyr-strimma-en.png`.
 

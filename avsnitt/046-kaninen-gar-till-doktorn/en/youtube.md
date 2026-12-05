@@ -1,4 +1,5 @@
 # YouTube (engelska) – Avsnitt 046 Doctor Visit
+Uppladdad 5 dec 2026, schemalagd 6 dec 2026 17:00: https://youtu.be/2t_pGhvv33g
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-046-en.mp4` (5:52). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Doctor Visit", "6 min").
 

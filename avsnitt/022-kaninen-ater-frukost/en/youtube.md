@@ -1,4 +1,5 @@
 # YouTube (engelska) – Avsnitt 022 Breakfast Time
+Uppladdad och offentlig 5 dec 2026: https://youtu.be/YrDqpV1DOPs
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-022-en.mp4` (3:30). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Breakfast Time!", "4 min").
 

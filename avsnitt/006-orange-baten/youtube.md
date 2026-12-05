@@ -51,6 +51,8 @@ barnsång, barnsånger, barnvisor, sånger för barn, svenska barnsånger, färg
 
 Kvadratiska (1080×1080, en 4:3-bild ur avsnittet med en suddig kant ovanför och under; YouTube räknar kvadratiskt som Shorts), i `shorts/` (mp4 utanför git, SRT i git), med undertexter som SRT bredvid. Titel och beskrivning efter `produktion/youtube/shorts-plan.md`; avsnittet ligger på https://youtu.be/EMhD7juFARg.
 
+**Uppladdade 5 dec 2026 (schemalagda, Korta klipp och Färgsånger, gjort för barn, svenska undertexter publicerade):** Vem kan hjälpa? 14 dec 2026 12:00: https://youtube.com/shorts/P5EcpbmH3UE · Danspaus! 14 dec 2026 19:00: https://youtube.com/shorts/McIaYLJOQQE. Nummer 1 (Vad kan det vara?) och de äldre är inte med i den här omgången.
+
 | # | Short | Klipp ur avsnittet | Serie |
 |---|---|---|---|
 | 1 | Vad kan det vara? ⛵ | 0:11.0–0:36.0 | Vad kan det vara? |

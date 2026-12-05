@@ -1,4 +1,5 @@
 # YouTube (engelska) – Avsnitt 049 Dentist Visit
+Uppladdad 5 dec 2026, schemalagd 14 dec 2026 09:00: https://youtu.be/Vns8n_6VFkM
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-049-en.mp4` (5:33). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman i stolens röda, "Dentist Visit", "6 min").
 

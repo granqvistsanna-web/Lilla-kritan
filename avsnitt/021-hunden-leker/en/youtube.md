@@ -1,4 +1,5 @@
 # YouTube (engelska) – Avsnitt 021 Play Time
+Uppladdad och offentlig 5 dec 2026: https://youtu.be/v_jkmKM5HFw
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-021-en.mp4` (4:02). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Play Time!", "4 min").
 

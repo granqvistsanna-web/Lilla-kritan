@@ -1,4 +1,5 @@
 # YouTube (engelska) – Avsnitt 060 Potty Time
+Uppladdad 5 dec 2026, schemalagd 11 dec 2026 17:00: https://youtu.be/5ktW2zuB7Ls
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-060-en.mp4` (4:47). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Potty Time!", "5 min").
 

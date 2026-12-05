@@ -1,4 +1,5 @@
 # YouTube (engelska) – Avsnitt 057 Washing Paws
+Uppladdad 5 dec 2026, schemalagd 9 dec 2026 17:00: https://youtu.be/Pd5hpCq-zsg
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-057-en.mp4` (4:51). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Washing Paws", "5 min").
 

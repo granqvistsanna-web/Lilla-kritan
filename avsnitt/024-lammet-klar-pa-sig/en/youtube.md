@@ -1,4 +1,5 @@
 # YouTube (engelska) – Avsnitt 024 Boots On!
+Uppladdad 5 dec 2026, schemalagd 12 dec 2026 17:00: https://youtu.be/FW_QX6O9yO8
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-024-en.mp4` (3:14). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Boots On!", "3 min"; inte "Getting Dressed", som redan är zebran i 052).
 

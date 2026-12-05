@@ -1,4 +1,5 @@
 # YouTube (engelska) – Avsnitt 069 The Apples in the Book
+Uppladdad 5 dec 2026, schemalagd 12 dec 2026 09:00: https://youtu.be/AaqrZoQ-3vc
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-069-en.mp4` (4:32). Miniatyr: `thumbnail/miniatyr-bok-en.png` (Kritans bok, "Learn About Fall", "Apples", ingen längd).
 
@@ -57,4 +58,4 @@ stories for kids, toddler stories, picture book, pop-up book, read aloud, fall, 
 - Målgrupp: Yes, it's made for kids
 - Språk: English (US)
 - Synlighet: Public
-- Spellistor: All episodes, Little Animal Stories
+- Spellistor: All episodes, Little Animal Stories, Seasons in the Book

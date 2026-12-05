@@ -1,4 +1,5 @@
 # YouTube (engelska) – Avsnitt 059 Blueberry Picking
+Uppladdad 5 dec 2026, schemalagd 10 dec 2026 17:00: https://youtu.be/BCVqmf8YYNw
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-059-en.mp4` (4:23). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Blueberry Picking", "4 min").
 

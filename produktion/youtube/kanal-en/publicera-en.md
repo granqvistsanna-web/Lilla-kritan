@@ -16,15 +16,15 @@ Egna uppladdningar på **Tiny Crayon TV**. YouTubes flerspråkiga ljudspår (eng
 | **003 The Bus Goes Visiting** | klar (3:19) | `miniatyr-strimma-en.png` | klar 4 dec | ✅ 4 dec, https://youtu.be/Rzbb1gUDE0Q |
 | **004 Let's Go Swimming!** | klar (4:16) | `miniatyr-strimma-en.png` | klar 4 dec | ✅ 4 dec, https://youtu.be/kCz-ICmDOek |
 | **006 The Orange Song** | klar (3:33) | `miniatyr-strimma-en.png` | klar 4 dec | ✅ 4 dec, https://youtu.be/AUjWBcFvvvA |
-| 021 Hunden leker (Play Time!) | klar (4:02) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | |
-| 022 Kaninen äter frukost (Breakfast Time!) | klar (3:30) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | |
-| 046 Kaninen går till doktorn (Doctor Visit) | klar (5:52) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | |
-| 053 Leoparden städar (Tidy Up!) | klar (4:18) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | |
-| 055 Räven borstar tänderna (Brushing Teeth) | klar (4:17) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | |
-| 057 Katten tvättar händerna (Washing Paws) | klar (4:51) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | |
-| 059 Räven plockar blåbär (Blueberry Picking) | klar (4:23) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | |
-| 060 Kaninen går på pottan (Potty Time!) | klar (4:47) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | |
-| 024 Lammet klär på sig (Boots On!) | klar (3:14), slutrenderad i molnet 5 dec, QA ren | `miniatyr-strimma-en.png` (slutlängd, "Boots On!") | ✅ klar 5 dec (kapitel ur slutfilmen) | |
+| 021 Hunden leker (Play Time!) | klar (4:02) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | ✅ 5 dec, https://youtu.be/v_jkmKM5HFw |
+| 022 Kaninen äter frukost (Breakfast Time!) | klar (3:30) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | ✅ 5 dec, https://youtu.be/YrDqpV1DOPs |
+| 046 Kaninen går till doktorn (Doctor Visit) | klar (5:52) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | 📅 6 dec 17:00, https://youtu.be/2t_pGhvv33g |
+| 053 Leoparden städar (Tidy Up!) | klar (4:18) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | 📅 7 dec 17:00, https://youtu.be/F8rCyimMsyY |
+| 055 Räven borstar tänderna (Brushing Teeth) | klar (4:17) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | 📅 8 dec 17:00, https://youtu.be/0UNggw9j9vM |
+| 057 Katten tvättar händerna (Washing Paws) | klar (4:51) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | 📅 9 dec 17:00, https://youtu.be/Pd5hpCq-zsg |
+| 059 Räven plockar blåbär (Blueberry Picking) | klar (4:23) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | 📅 10 dec 17:00, https://youtu.be/BCVqmf8YYNw |
+| 060 Kaninen går på pottan (Potty Time!) | klar (4:47) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | 📅 11 dec 17:00, https://youtu.be/5ktW2zuB7Ls |
+| 024 Lammet klär på sig (Boots On!) | klar (3:14), slutrenderad i molnet 5 dec, QA ren | `miniatyr-strimma-en.png` (slutlängd, "Boots On!") | ✅ klar 5 dec (kapitel ur slutfilmen) | 📅 12 dec 17:00, https://youtu.be/FW_QX6O9yO8 |
 | 052 Zebran klär på sig | omrenderas (feedback 4/12 kväll), fix-052-en | `miniatyr-strimma-en.png` (fix-052-en uppdaterar tid) | ✅ klar (kolla att filmen är den fixade före uppladdning) | |
 | 020 Grisen badar (Muddy Bath) | klar utan badrumsljudet (4:38) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen), väntar på Sannas granskning | |
 | 023 Björnen tvättar händerna (Clean Paws!) | klar utan badrumsljudet (3:46) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen), väntar på Sannas granskning | |
@@ -33,21 +33,21 @@ Egna uppladdningar på **Tiny Crayon TV**. YouTubes flerspråkiga ljudspår (eng
 | 062 Sommaren i boken (Summer) | förhandsvisning `--snabb` (5:20), QA 5 dec: alla repliker, prenumerera-kortet, peak −1,4 (slutmixen gör om), väntar på Sannas granskning före slutrendering i molnet | `miniatyr-bok-en.png` görs efter slutrenderingen | ✅ 5 dec (kapitel ur förhandsvisningen, mät om på slutfilmen) | |
 | 058 Pandan leker ute (Play Outside) | förhandsvisning (6:30) i Engelska-fliken, QA ren 5 dec; slutrendering i molnet på Sannas ja | `miniatyr-strimma-en.png` (6 min) | utkast 5 dec (kapitel ur förhandsvisningen, mät om på slutfilmen) | |
 | 063 Hösten i boken (Fall) | förhandsvisning `--snabb` (6:13), slutrendering i molnet väntar på Sannas ja | `miniatyr-bok-en.png` (Kritans bok, ingen längd) | klar 5 dec (kapitel ur radtiderna, kolla med whisper efter slutrenderingen) | |
-| 065 Våren i boken (Spring) | klar (5:26) | `miniatyr-bok-en.png` (Kritans bok, ingen längd) | ✅ klar 5 dec (första kapitlet "A book! It's spring", boken är introt) | |
+| 065 Våren i boken (Spring) | klar (5:26) | `miniatyr-bok-en.png` (Kritans bok, ingen längd) | ✅ klar 5 dec (första kapitlet "A book! It's spring", boken är introt) | 📅 6 dec 09:00, https://youtu.be/LRHVVpH7jqs |
 | 064 Vintern i boken (Winter) | `--snabb`-förhandsvisning (6:08), QA ren 5 dec (topp fixad: −1,6 dBTP), väntar på Sannas ja till slutrendering i molnet | `miniatyr-bok-en.png` (Kritans bok, ingen längd) | ✅ klar 5 dec (kapitel mätta mot röstfilerna; stickprova efter slutrenderingen), fågelkrediten med | |
 | 066 Kaninen och vanten i boken (The Mitten) | förhandsvisning `--snabb` (5:35), QA ren 5 dec, väntar på Sannas granskning före slutrendering i molnet | `miniatyr-bok-en.png` (Kritans bok, "Learn About Winter", "Mitten") | ✅ 5 dec (kapitel ur förhandsvisningen, tiderna är kodstyrda: kolla på slutfilmen) | |
-| 028 Leoparden bygger i sanden (Sandcastles) | klar (4:25), slutrenderad i molnet 5 dec igen: kritan genom kritan-ritar.js, klippen flyttade från tvära ljud, tv-omfång; QA ren | `miniatyr-strimma-en.png` (5 min) | ✅ klar 5 dec (kapitel mätta på slutfilmen, samma tider efter omrenderingen) | |
-| 029 Leoparden plockar äpplen (Apple Picking) | klar (4:41), slutrenderad i molnet 5 dec igen: kritan genom kritan-ritar.js, tv-omfång; QA ren | `miniatyr-strimma-en.png` (5 min) | ✅ klar 5 dec (kapitel mätta på slutfilmen, samma tider efter omrenderingen; kolla källan för `apple-studs`) | |
-| 039 Kaninen åker pulka (Christmas Sledding) | klar (4:57), slutrenderad i molnet 5 dec, QA ren; fristående (inte lucka 1): *Little Animal Stories!*-intro + prenumerera | `miniatyr-strimma-en.png` ("Christmas Sledding!", 5 min) | ✅ klar 5 dec (kapitel mätta på slutfilmen), ingen CC BY-kredit | |
-| 040 Leoparden går och lägger sig (Christmas Bedtime) | klar (4:30), slutrenderad i molnet 5 dec, QA ren; fristående (inte lucka 3): *Little Animal Stories!*-intro + prenumerera | `miniatyr-strimma-en.png` ("Christmas Bedtime!", 5 min) | ✅ klar 5 dec (kapitel mätta på slutfilmen), `puff`-krediten med | |
-| 026 Zebran går och lägger sig (Bedtime) | klar (4:47) | `miniatyr-strimma-en.png` ("Bed Time!", 5 min) | ✅ klar 5 dec (kapitel ur filmen) | |
-| 027 Zebran plockar undan (Tidy Up) | klar (4:43), ombyggd 5 dec, QA ren (närbilderna i rad 2 och 5b längre, så att klippen inte hamnar på tvära ljud) | `miniatyr-strimma-en.png` ("Clean Up!", 5 min) | ✅ klar 5 dec (kapitel ur samma bygge, 4:43) | |
-| 061 Tvättbjörnen bygger i sanden (Beach Day) | klar (4:36) | `miniatyr-strimma-en.png` ("Beach Day!", 5 min) | ✅ klar 5 dec (kapitel ur filmen) | |
-| 067 Grodan och badbollen i boken (The Beach Ball) | klar (4:49) | `miniatyr-bok-en.png` ("Learn About Summer", "Beach Ball") | ✅ klar 5 dec (kapitel ur filmen) | |
-| 068 Musen och moroten i boken (The Carrot) | klar (5:28) | `miniatyr-bok-en.png` ("Learn About Spring", "Carrot") | ✅ klar 5 dec (kapitel ur filmen) | |
-| 069 Räven och äpplena i boken (The Apples) | klar (4:32) | `miniatyr-bok-en.png` ("Learn About Fall", "Apples") | ✅ klar 5 dec (kapitel ur filmen) | |
-| 051 Leoparden vaknar på julafton (Christmas Eve) | klar (4:19), slutrenderad i molnet 5 dec, eget avsnitt (inte lucka 24): intro med leoparden + prenumerera-kortet; QA: tyst 0:53 och musikslingans hål 3:01 finns i svenska också | `miniatyr-strimma-en.png` ("Christmas Eve!", 4 min) | ✅ klar 5 dec (kapitel mätta på slutfilmen, CC BY för vinterljudet), ladda upp före jul | |
-| 049 Kaninen går till tandläkaren (Dentist Visit) | klar (5:33), slutrenderad i molnet 5 dec, QA ren (bara den gamla krit-kod-flaggan) | `miniatyr-strimma-en.png` ("Dentist Visit", 6 min) | ✅ klar 5 dec (kapitel mätta på slutfilmen, CC BY för stolen och tandborsten) | |
+| 028 Leoparden bygger i sanden (Sandcastles) | klar (4:25), slutrenderad i molnet 5 dec igen: kritan genom kritan-ritar.js, klippen flyttade från tvära ljud, tv-omfång; QA ren | `miniatyr-strimma-en.png` (5 min) | ✅ klar 5 dec (kapitel mätta på slutfilmen, samma tider efter omrenderingen) | 📅 13 dec 17:00, https://youtu.be/OOo5K9QkOvQ |
+| 029 Leoparden plockar äpplen (Apple Picking) | klar (4:41), slutrenderad i molnet 5 dec igen: kritan genom kritan-ritar.js, tv-omfång; QA ren | `miniatyr-strimma-en.png` (5 min) | ✅ klar 5 dec (kapitel mätta på slutfilmen, samma tider efter omrenderingen; kolla källan för `apple-studs`) | 📅 14 dec 17:00, https://youtu.be/gOFqlqZFuAc |
+| 039 Kaninen åker pulka (Christmas Sledding) | klar (4:57), slutrenderad i molnet 5 dec, QA ren; fristående (inte lucka 1): *Little Animal Stories!*-intro + prenumerera | `miniatyr-strimma-en.png` ("Christmas Sledding!", 5 min) | ✅ klar 5 dec (kapitel mätta på slutfilmen), ingen CC BY-kredit | ✅ 5 dec, https://youtu.be/iR0lUdXrpgs |
+| 040 Leoparden går och lägger sig (Christmas Bedtime) | klar (4:30), slutrenderad i molnet 5 dec, QA ren; fristående (inte lucka 3): *Little Animal Stories!*-intro + prenumerera | `miniatyr-strimma-en.png` ("Christmas Bedtime!", 5 min) | ✅ klar 5 dec (kapitel mätta på slutfilmen), `puff`-krediten med | 📅 7 dec 09:00, https://youtu.be/fZjfybrk-eo |
+| 026 Zebran går och lägger sig (Bedtime) | klar (4:47) | `miniatyr-strimma-en.png` ("Bed Time!", 5 min) | ✅ klar 5 dec (kapitel ur filmen) | 📅 9 dec 09:00, https://youtu.be/ipRRDBWUlA8 |
+| 027 Zebran plockar undan (Tidy Up) | klar (4:43), ombyggd 5 dec, QA ren (närbilderna i rad 2 och 5b längre, så att klippen inte hamnar på tvära ljud) | `miniatyr-strimma-en.png` ("Clean Up!", 5 min) | ✅ klar 5 dec (kapitel ur samma bygge, 4:43) | 📅 11 dec 09:00, https://youtu.be/fQl83r8NTOg |
+| 061 Tvättbjörnen bygger i sanden (Beach Day) | klar (4:36) | `miniatyr-strimma-en.png` ("Beach Day!", 5 min) | ✅ klar 5 dec (kapitel ur filmen) | 📅 15 dec 09:00, https://youtu.be/Q4kKSU9-77o |
+| 067 Grodan och badbollen i boken (The Beach Ball) | klar (4:49) | `miniatyr-bok-en.png` ("Learn About Summer", "Beach Ball") | ✅ klar 5 dec (kapitel ur filmen) | 📅 8 dec 09:00, https://youtu.be/USQIumbWVlk |
+| 068 Musen och moroten i boken (The Carrot) | klar (5:28) | `miniatyr-bok-en.png` ("Learn About Spring", "Carrot") | ✅ klar 5 dec (kapitel ur filmen) | 📅 10 dec 09:00, https://youtu.be/KR0m8wkqMRg |
+| 069 Räven och äpplena i boken (The Apples) | klar (4:32) | `miniatyr-bok-en.png` ("Learn About Fall", "Apples") | ✅ klar 5 dec (kapitel ur filmen) | 📅 12 dec 09:00, https://youtu.be/AaqrZoQ-3vc |
+| 051 Leoparden vaknar på julafton (Christmas Eve) | klar (4:19), slutrenderad i molnet 5 dec, eget avsnitt (inte lucka 24): intro med leoparden + prenumerera-kortet; QA: tyst 0:53 och musikslingans hål 3:01 finns i svenska också | `miniatyr-strimma-en.png` ("Christmas Eve!", 4 min) | ✅ klar 5 dec (kapitel mätta på slutfilmen, CC BY för vinterljudet), ladda upp före jul | 📅 13 dec 09:00, https://youtu.be/wMek55yax2I |
+| 049 Kaninen går till tandläkaren (Dentist Visit) | klar (5:33), slutrenderad i molnet 5 dec, QA ren (bara den gamla krit-kod-flaggan) | `miniatyr-strimma-en.png` ("Dentist Visit", 6 min) | ✅ klar 5 dec (kapitel mätta på slutfilmen, CC BY för stolen och tandborsten) | 📅 14 dec 09:00, https://youtu.be/Vns8n_6VFkM |
 
 Bilderböckernas engelska miniatyrer har titeln och YouTube-titeln i `verktyg/miniatyr.html` (*… with the Lamb | Little Animal Stories – … | Tiny Crayon TV*) och längden ur slutfilmen (4 dec kväll); ändras filmen till en annan hel minut, ändra `tid` och rendera om. Kapitlen börjar med kritan vid 0:00 (introt ingår, YouTube kräver minst 10 s per kapitel).
 
@@ -56,7 +56,7 @@ Bilderböckernas kapitel mäts med whisper på den slutrenderade filmen (introt 
 ## Kanalen före bilderböckerna
 
 - Ny spellista **Little Animal Stories** (offentlig, engelska (USA), sorterad på publiceringsdatum), på fliken Hem under All episodes. Bilderböckerna läggs i All episodes och Little Animal Stories, inte i Kids songs.
-- Beskrivningen nämner bara sånger i sista stycket ("New episodes with songs about colors, vehicles, animals and letters"). Lägg till de små berättelserna när den första bilderboken är uppe.
+- Beskrivningen har ett stycke om Little Animal Stories sedan 5 dec (`kanal.md`).
 - Standardinställningar för uppladdning (gjort för barn, engelska (USA), taggar) är inte satta än (`kanal.md`): sätt dem före nästa omgång, så slipper varje uppladdning det.
 
 ## Uppladdning, steg för steg
