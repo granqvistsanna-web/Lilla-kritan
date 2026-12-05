@@ -212,18 +212,18 @@ Shanny (`qlnUbSLa6XkXV9pK52QP`, eleven_v4), anpassat efter `engelska-manus.md`. 
 | `arstider/fagel/` | `[happy] A bird!` | `[playful] The bird says tweet, tweet.` |
 | `arstider/sol/` | `[happy] The sun!` | `[warm] The sun is shining bright!` |
 | `arstider/glass/` | `[happy] An ice cream cone!` | `[playful] Yum, yum, yum!` |
-| `arstider/apple/` | `[happy] An apple!` | `[warm] Roll, roll goes the apple!` |
+| `arstider/apple/` | `[happy] An apple!` | `[playful] Bounce, bounce goes the apple!` |
 | `arstider/lov/` | `[happy] A leaf!` | `[warm] The leaf floats down, down, down.` |
 
 **Frukost**
 
 | Mapp | svar | saga |
 |---|---|---|
-| `frukost/smorgas/` | `[happy] Bread and butter!` | `[playful] Hop, hop, off to breakfast!` |
+| `frukost/smorgas/` | `[happy] Bread and butter!` | `[playful] With butter on top. Yum!` |
 | `frukost/mjolk/` | `[happy] A glass of milk!` | `[warm] Nice cold milk!` |
 | `frukost/grot/` | `[happy] Porridge!` | `[warm] Warm and yummy!` |
 | `frukost/kanelbulle/` | `[happy] A cinnamon roll!` | `[playful] Look at the swirl!` |
-| `frukost/agg/` | `[happy] An egg!` | `[playful] Wibble, wobble goes the egg!` |
+| `frukost/agg/` | `[happy] An egg!` | `[playful] Wobble, wobble goes the egg!` |
 
 **Frukt och grönsaker**
 
@@ -255,7 +255,7 @@ Shanny (`qlnUbSLa6XkXV9pK52QP`, eleven_v4), anpassat efter `engelska-manus.md`. 
 |---|---|---|
 | `skogen/groda/` | `[happy] A frog!` | `[playful] The frog says ribbit.` |
 | `skogen/mus/` | `[happy] A mouse!` | `[playful] The mouse says squeak.` |
-| `skogen/uggla/` | `[happy] An owl!` | `[playful] The owl says hoo-hoo.` |
+| `skogen/uggla/` | `[happy] An owl!` | `[playful] The owl says hoot, hoot.` |
 | `skogen/bi/` | `[happy] A bee!` | `[playful] Buzz, buzz goes the bee!` |
 | `skogen/igelkott/` | `[happy] A hedgehog!` | `[playful] The hedgehog goes sniff, sniff.` |
 | `skogen/ekorre/` | `[happy] A squirrel!` | `[playful] Hop, hop goes the squirrel!` |

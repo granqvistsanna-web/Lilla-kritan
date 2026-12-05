@@ -13,7 +13,7 @@ const vicka = (B, ids, [px, py], grad) => ({ bild: { x: bild.x, y: bild.y, skala
 const v = vicka(bilder.agg, ['kopp', 'gul', 'agg', 'ljus'], [512, 874], 6);
 await visa({
   rost: 5, svar: 'Ett ägg!', saga: 'Ägget är vitt.',
-  en: { svar: 'An egg!', saga: 'Wibble, wobble goes the egg!', latText: 'Wobble' },   // ?en: engelska repliker i en/ (Shanny, 2026-12-05)
+  en: { svar: 'An egg!', saga: 'Wobble, wobble goes the egg!', latText: 'Wobble' },   // ?en: engelska repliker i en/ (Shanny, 2026-12-05)
   lat: 'hopp-mjuk', latText: 'Vick', fragaFore: 'agg', mjuk: true, ...v,
   streck: [
     kontur('kopp', 2.0),
