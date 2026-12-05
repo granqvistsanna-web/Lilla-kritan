@@ -7914,5 +7914,13 @@
   "file": "produktion/youtube/shorts/gissa/export/gissa-boll-en.mp4",
   "status": "granska",
   "name": "Guess the Drawing: ball (engelska)"
+ },
+ "gissa-gungbrada-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-gungbrada-en-1205-1254.mp4",
+  "duration": 26.6,
+  "rendered": "2026-12-05 12:54 (Shanny, nya texter 4/12)",
+  "file": "produktion/youtube/shorts/gissa/export/gissa-gungbrada-en.mp4",
+  "status": "granska",
+  "name": "Guess the Drawing: seesaw (engelska)"
  }
 }
