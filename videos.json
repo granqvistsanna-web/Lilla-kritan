@@ -7355,5 +7355,182 @@
   "rendered": "2026-12-05 09:17 (QA 5/12: toppen fixad (−1,6 dBTP), annars oförändrad; --snabb, slutrendering i molnet på ditt ja)",
   "file": "avsnitt/064-vintern-i-boken/film/avsnitt-064-en.mp4",
   "status": "granska"
+ },
+ "028-en": {
+  "name": "Leoparden bygger i sanden (engelska)",
+  "status": "plan",
+  "manus": [
+   [
+    "01-kritan-ritar",
+    "Kritan ritar …",
+    "[warm] Here comes the crayon."
+   ],
+   [
+    "02-vad-blir-det",
+    "Hm … vad blir det nu?",
+    "[curious] Hmm… what's it going to be?"
+   ],
+   [
+    "03-leopard",
+    "Oj! En leopard!",
+    "[happy] Oh! A leopard!"
+   ],
+   [
+    "04-hej-leoparden-hej",
+    "Hej, leoparden! Hej, hej!",
+    "[happy] Hi there, little leopard!"
+   ],
+   [
+    "05-bygga-i-sanden",
+    "Ska du bygga i sanden?",
+    "[curious] Want to build in the sand?"
+   ],
+   [
+    "06-sanden-rasar",
+    "Oj då. Sanden rasar!",
+    "[surprised] Uh-oh! The sand is falling down!"
+   ],
+   [
+    "07-sanden-vill-visst",
+    "Sanden vill visst inte stå.",
+    "[warm] Aww. The sand won't stay up."
+   ],
+   [
+    "08-vad-gor",
+    "Hm … vad gör vi nu?",
+    "[curious] Hmm… what can we do?"
+   ],
+   [
+    "09-titta-kritan-ritar",
+    "Titta! Kritan ritar något.",
+    "[happy] Look! The crayon is drawing something!"
+   ],
+   [
+    "10-hink-varsagod-leoparden",
+    "En hink! Varsågod, leoparden.",
+    "[happy] A bucket! Here you go, little leopard."
+   ],
+   [
+    "11-saga-tack",
+    "Ska vi säga tack?",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "12-tack",
+    "Tack!",
+    "[cheerful] Yay!"
+   ],
+   [
+    "13-hinken-pa-huvudet",
+    "Oj! Hinken på huvudet!",
+    "[surprised] Whoa! A bucket on your head!"
+   ],
+   [
+    "14-en-hinkhatt",
+    "Ha ha! En hinkhatt!",
+    "[laughs] Ha-ha! A bucket hat!"
+   ],
+   [
+    "15-bygga-nu",
+    "Ska vi bygga nu?",
+    "[curious] Ready to build now?"
+   ],
+   [
+    "16-forst-en-sandkaka",
+    "Först en sandkaka. Klapp, klapp … sandkaka!",
+    "[happy] First, one sandcastle. Pat, pat… ta-da!"
+   ],
+   [
+    "17-och-en-till",
+    "Och en till. Klapp, klapp … sandkaka!",
+    "[happy] And another one. Pat, pat… ta-da!"
+   ],
+   [
+    "18-spaden-leoparden-vet",
+    "Oj, spaden då? Leoparden vet inte var.",
+    "[curious] Uh-oh! Where's the shovel? Where did it go?"
+   ],
+   [
+    "19-hjalpa-leoparden-se",
+    "Kan du hjälpa leoparden? Kan du se var spaden är?",
+    "[warm] Can you help the leopard? Can you see the shovel?"
+   ],
+   [
+    "20-dar-bakom-hinken",
+    "Ja, där! Ja, bakom hinken!",
+    "[happy] There it is! Behind the bucket!"
+   ],
+   [
+    "21-klapp-sandkaka",
+    "Klapp, klapp … sandkaka!",
+    "[happy] Pat, pat… ta-da!"
+   ],
+   [
+    "22-tre-sandkakor",
+    "Oj! Tre sandkakor!",
+    "[surprised] Wow! Three sandcastles!"
+   ],
+   [
+    "23-sma-vagor-hopp",
+    "Titta, små vågor! Hopp!",
+    "[happy] Look, little waves! Jump!"
+   ],
+   [
+    "24-kan-du-hoppa",
+    "Kan du också hoppa?",
+    "[playful] Ooh, here comes another wave… ready?"
+   ],
+   [
+    "25-hopp",
+    "Hopp!",
+    "[cheerful] Jump!"
+   ],
+   [
+    "26-hej-da-leoparden-hinken",
+    "Hej då, leoparden! Hej då, hinken!",
+    "[happy] Bye-bye, little leopard! Bye-bye, bucket!"
+   ],
+   [
+    "27-hej-ses-snart",
+    "Hej då! Vi ses snart!",
+    "[warm] Have fun at the beach! See you soon!"
+   ],
+   [
+    "28-plask-plask-badar",
+    "Plask, plask! Leoparden badar!",
+    "[laughs] Splash, splash! Swimming time!"
+   ],
+   [
+    "29-vattnet-sa-stort",
+    "",
+    "[surprised] Oh! That's a lot of water."
+   ],
+   [
+    "30-vill-bada-vagar-inte",
+    "",
+    "[warm] Aww. Want to swim, but a little scared?"
+   ],
+   [
+    "31-kritan-ritar-igen",
+    "",
+    "[happy] Look! The crayon is drawing again!"
+   ],
+   [
+    "32-badring-varsagod",
+    "",
+    "[happy] A floatie! Here you go, little leopard."
+   ],
+   [
+    "33-tack-kritan",
+    "",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "34-nu-flyter",
+    "",
+    "[happy] Look at you float!"
+   ]
+  ],
+  "manusAt": "2026-12-05 10:12"
  }
 }
