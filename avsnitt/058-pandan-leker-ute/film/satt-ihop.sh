@@ -4,7 +4,7 @@
 # effekter (Malins repliker, ljudeffekterna och lekplatsljudet ligger i scener/lekplatsen/lekplatsen-effekter.wav).
 # Sist prenumerera-kortet (produktion/youtube/prenumerera, svart in och svart ut efter kritirisen). Bilderboken har inget outro än
 # (format/bilderbok.md, Öppet), så kortet är det sista.
-# Mixen som 020: introts ljud och effekterna +6 dB, scenens förskjutna med introts längd (läses ur filen); mastras till −14 LUFS / −1,5 dBTP (loudnorm i två pass).
+# Mixen som 020: introts ljud och effekterna +6 dB, scenens förskjutna med introts längd (läses ur filen); mastras till −14 LUFS / −1,5 dBTP (loudnorm i två pass). Limitern 0,66 (som 054, EN 2026-12-05: 0,76 gav −1,3 dBTP).
 set -e
 cd "$(dirname "$0")/.."
 # --en: engelska versionen (Little Animal Stories!-introt med pandan i fönstret, lekplatsen-en, prenumerera-en) → film/avsnitt-058-en.mp4 (2026-12-04, som 059)
@@ -28,7 +28,7 @@ ffmpeg -loglevel error -y -i $INTRO/intro$IX-effekter.wav -i scener/lekplatsen/l
 M=$(ffmpeg -hide_banner -i $T/mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | awk '/^\{/,/^\}/')
 v() { echo "$M" | sed -n "s/.*\"$1\" : \"\(.*\)\".*/\1/p"; }
 ffmpeg -loglevel error -y -i $T/bild.mp4 -i $T/mix.wav -filter_complex \
-  "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(v input_i):measured_TP=$(v input_tp):measured_LRA=$(v input_lra):measured_thresh=$(v input_thresh):offset=$(v target_offset):linear=true,aresample=48000,alimiter=limit=0.76:level=false[a]" \
+  "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(v input_i):measured_TP=$(v input_tp):measured_LRA=$(v input_lra):measured_thresh=$(v input_thresh):offset=$(v target_offset):linear=true,aresample=48000,alimiter=limit=0.66:level=false[a]" \
   -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k $UT
 rm -rf $T
 langd $UT
