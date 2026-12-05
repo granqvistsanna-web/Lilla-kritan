@@ -23,6 +23,7 @@ Status: **byggd 2026-11-13.** Filmen ligger i `produktion/youtube/tittut/julskog
   - Snödrivan i förgrunden flyttades längre ut i hörnet (x −150), så att den inte täcker björnen vid granens vänstra sida.
   - Musiken (`baddVol`) 0,3 → 0,42.
   - Den förra filmen ligger i `aldre/bjornen-bulle-fore-overlapp.mp4`.
+- 2026-12-05, Sannas feedback (JP-tittut-bjornen) på luckan 28/11: v3-tagningarna var dåliga, och de äldre från 13/11 används nu (`bjorn-julskog-v3/` är kopior). Den första *borta* är nu `gris-jul/borta-1` (*Bakom pepparkakshuset. Borta!*, +2 dB), eftersom *Bakom pepparkakshuset nu…* saknade "borta". Scenfilmen blev 1 s längre, så luckans `till` är nu 96.6. Den förra luckan ligger i `06-tittut-bjornen/aldre/06-tittut-bjornen-1128.mp4`.
 - 2026-11-13: Kimi granskade replikerna (Sanna: "kimi review innan malin"). Inget behövde ändras, se Granskning.
 
 ## Idé

@@ -1,1 +1,0 @@
-06-tittut-bjornen.mp4: -17.73 LUFS, topp -2.99 dBTP  ->  -16.12 LUFS, topp -2.91 dBTP
