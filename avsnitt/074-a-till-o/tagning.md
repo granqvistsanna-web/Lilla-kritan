@@ -18,3 +18,13 @@ Delarna ungefär (sångtid):
 | Slut | till 149,6 |
 
 Whisper hör "Å, ä, ö" som "o, r, ö" och "O-Ä-Ö"; det är samma ord.
+
+## Takten (librosa, 2026-12-05)
+
+107,7 bpm, ett slag var 0,557 s, första slaget 0,49 (alla slag: kör `beat_track` på `sang.m4a`). Varje bokstav sjungs vartannat slag (1,11 s); några hålls ett slag längre (G, I, R, U, Y, Å, Ä), och M–P går på varje slag (0,56 s).
+
+Första varvet, bokstäverna på slagen (`scener/takt.js`, `VARV1`): A 1,60 · B 2,74 · C 3,85 · D 4,97 · E 6,06 · F 7,17 · G 8,29 · H 9,94 · I 11,05 · J 12,72 · K 13,86 · L 14,95 · M 16,04 · N 16,60 · O 17,16 · P 17,72 · Q 18,85 · R 19,95 · S 21,62 · T 22,73 · U 23,87 · V 25,52 · W 26,63 · X 27,75 · Y 28,84 · Z 30,51 · Å 31,63 · Ä 33,27 · Ö 34,95. Whispers tider flyttade till närmaste slag, A satt två slag före B. **Inte lyssnade**: rätta i `takt.js` om något märke landar fel.
+
+## Provet
+
+`scener/bokstaver/` (2026-12-05): första varvet A–Ö, 0–37 s. Varje bokstav landar stor mitt i bild (380 px) på sitt slag och flyger i en båge till sin plats i tre rader (A–J, K–T, U–Ö, 160 px) innan nästa faller in; snabba bokstäver ritas på 0,22 s. När Ö har landat glider raderna ner till mitten. Bokstäverna F–Ö finns nu i `verktyg/klistermarke.js` (prov, inte godkända). Förhandsvisning: `bokstaver.mp4` (--snabb) och feedbacksidan (074).

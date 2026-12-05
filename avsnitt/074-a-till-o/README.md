@@ -7,4 +7,4 @@ Alfabetssång: hela alfabetet A–Ö sjungs två gånger med refräng, och varje
 - [tagning.md](tagning.md) – tagningen och sångens delar med tider
 - [bildlista.md](bildlista.md)
 
-Nästa steg: mät slagen i `sang.m4a`, bestäm layouten för 29 märken, gör F–Ö-märkena.
+Nästa steg: Sanna granskar provet `scener/bokstaver/` (feedbacksidan, 074), sedan refräng 1 och andra varvet.

@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8">
+<!-- 074 A till Ö, prov: första varvet A–Ö (sångtid 0–37). Varje bokstav landar stor mitt i bild på sitt ord (klistermarken,
+     lista med saker som 005/013) och flyger i en båge till sin plats i raderna överst när nästa kommer. -->
+<style>html,body{margin:0;background:#FBF5E6;overflow:hidden}svg{display:block;width:100vw;height:100vh}</style>
+<svg id="s" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <rect width="1920" height="1080" fill="#FBF5E6"/>
+  <image href="/verktyg/papper-textur.png" x="0" y="-420" width="1920" height="1920" opacity="0.1" style="mix-blend-mode:multiply"/>
+  <g id="ov"></g>
+</svg>
+<script src="/verktyg/kritan-ritar.js"></script><script src="/verktyg/klistermarke.js"></script><script src="../takt.js"></script>
+<script>
+const STOR = { x: 960, y: 800, d: 380 }, LITEN = 160, FLYG = 0.26, SLUT = 37, SAMLA = 35.9;   // SAMLA: raderna glider ner till mitten när Ö har landat
+const TILT = [-5, 4, -4, 5];
+// rader: A–J, K–T, U–Ö (10, 10, 9), mitt i bild
+const PLATS = ALFABET.map((_, i) => { const r = Math.floor(i / 10), c = i % 10, n = r < 2 ? 10 : 9;
+  return { x: 960 + (c - (n - 1) / 2) * 176, y: 130 + r * 176 }; });
+const lerp = (a, b, k) => a + (b - a) * k, ease = k => k * k * (3 - 2 * k), kl = k => Math.max(0, Math.min(1, k));
+function rita(t) {
+  let h = '';
+  ALFABET.forEach((b, i) => {
+    const t0 = VARV1[i], gap = (VARV1[i + 1] ?? SAMLA) - t0, ut = t0 + gap - 0.28, k = ease(kl((t - ut) / FLYG)), P = PLATS[i];
+    const ner = 270 * ease(kl((t - SAMLA) / 0.9)), x = lerp(STOR.x, P.x, k), y = lerp(STOR.y, P.y + ner, k) - 70 * Math.sin(Math.PI * k), d = lerp(STOR.d, LITEN, k);
+    h += klistermarke(t, { x, y, d, t0, t1: SLUT + 5, bokstav: b, tilt: TILT[i % 4], ritSek: Math.min(0.4, gap * 0.4) });   // snabba bokstäver (L–P, 0,56 s) ritas på 0,22 s så att de hinner synas hela
+  });
+  document.getElementById('ov').innerHTML = h;
+}
+window.seek = rita; window.DURATION = SLUT; window.SANG = [0, SLUT]; window.ready = true;
+const q = new URLSearchParams(location.search).get('t');
+if (q) rita(+q); else if (!navigator.webdriver) { const s = performance.now(); (function f() { rita((performance.now() - s) / 1000 % SLUT); requestAnimationFrame(f); })(); }
+</script>
