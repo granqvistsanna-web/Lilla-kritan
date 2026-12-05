@@ -34,7 +34,7 @@
 34-tycker-du  [chuckles] Oh, you like the shadows? Me too!
 35-var-ar-nallen  [surprised] Uh-oh, where's the teddy bear? Where did it go?
 36-ser-du-nallen  [warm] Can you help the fox? Can you see the teddy bear?
-37-ja-dar-under-sangen  [happy] Yes, there! Under the blanket!
+37-ja-dar-under-sangen  [happy] Yes, there! Under the bed!
 38-dar-ar-nallen-igen  [happy] Peekaboo, teddy bear!
 39-lilla-lampan  [warm] And the little lamp… that's for the teddy bear!
 40-lysa-hela-natten  [warm] The lights can stay on all night long.

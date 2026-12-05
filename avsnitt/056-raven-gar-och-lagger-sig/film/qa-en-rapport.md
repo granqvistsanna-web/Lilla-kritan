@@ -2,12 +2,12 @@
 
 Granskad 2026-12-05 (bara granskning, inget ändrat). Filmen: 4:10,8 (250,8 s), 1920×1080, 30 fps, 48 kHz stereo.
 
-**Klar att ladda upp: nej** – två saker måste fixas först (rad 1 och 2).
+**Klar att ladda upp: ja (fixad 2026-12-05 09:44)** – båda sakerna under "Måste fixas" är lagade, se "Fixat 5/12" sist. Väntar på Sannas granskning (feedbacksidan, 056-en-1205-0944).
 
 | Tid | Vad | Allvarlighet |
 |---|---|---|
-| 3:13 (193,5 s) | **Repliken stämmer inte med bilden.** Shanny säger *"Yes, there! Under the blanket!"* men nallen sitter på golvet **under sängen** (kameran tittar under sängkanten 3:04–3:18). Den svenska filmen säger rätt: *"Ja, där! Ja, under sängen!"* (`37-ja-dar-under-sangen`). Förslag: *"Yes, there! Under the bed!"*, ny tagning av bara rad 37 (filnamnet kan ligga kvar). | måste fixas |
-| 3:18,2–3:19,2 (198,2–199,2 s) | **Nallen går in i täcket och försvinner.** När nallen hoppar upp från golvet klipps den mitt på täckets framsida (3:18,4: bara benen syns, överkroppen avskuren av en rak linje), sedan är den borta i ca 0,7 s och dyker upp bredvid räven 3:19,2. I den svenska filmen (2:36,2) hoppar nallen hela vägen upp framför täcket utan avbrott, så felet är nytt i den engelska renderingen. Koden: rad 23 i `index.html` (l. 312–317, `nklipp`/`nalleSyns` och hoppet `s23 … s23 + 0.7`). Rendera om bara den biten och titta på bilderna 10/s. | måste fixas |
+| 3:13 (193,5 s) | **Repliken stämmer inte med bilden.** Shanny säger *"Yes, there! Under the blanket!"* men nallen sitter på golvet **under sängen** (kameran tittar under sängkanten 3:04–3:18). Den svenska filmen säger rätt: *"Ja, där! Ja, under sängen!"* (`37-ja-dar-under-sangen`). Förslag: *"Yes, there! Under the bed!"*, ny tagning av bara rad 37 (filnamnet kan ligga kvar). | ✅ fixad 5/12 |
+| 3:18,2–3:19,2 (198,2–199,2 s) | **Nallen går in i täcket och försvinner.** När nallen hoppar upp från golvet klipps den mitt på täckets framsida (3:18,4: bara benen syns, överkroppen avskuren av en rak linje), sedan är den borta i ca 0,7 s och dyker upp bredvid räven 3:19,2. I den svenska filmen (2:36,2) hoppar nallen hela vägen upp framför täcket utan avbrott, så felet är nytt i den engelska renderingen. Koden: rad 23 i `index.html` (l. 312–317, `nklipp`/`nalleSyns` och hoppet `s23 … s23 + 0.7`). Rendera om bara den biten och titta på bilderna 10/s. | ✅ fixad 5/12 |
 | 0:00–0:05 | Introt *Little Animal Stories!* med räven i fönstret, Shanny säger titeln, boken slår upp till krämsidan. Rätt. | notering |
 | 0:18,5–0:19,5 | Övergången från nallen på papperet till sovrummet går via en helvit bild (ca 0,2 s) innan rummet tonar fram. Som i den svenska. | notering |
 | 0:33–0:36 | Stjärnorna: fönstret har månen bakom ett moln, sju–åtta stjärnor och lugnt regn samtidigt; tapeten har små stjärnor. Ser rätt ut och syns på *"Ooh, stars! It's nighttime."* Regn och stjärnor på en gång kan kännas motsägelsefullt för en vuxen, men det är samma himmel som i svenska. | notering |
@@ -72,3 +72,10 @@ Pausen mellan Shannys repliker (mätt ur `rader-en.json` och filernas längd): *
 1. Ny Shanny-tagning av rad 37: *"Yes, there! Under the bed!"*, byt texten i `en/rost.txt` och `rader-en.json` (Sanna godkänner ordet: ett ändrat ord nollställer manusgodkännandet).
 2. Laga nallens hopp på rad 23 så att den hoppar hela vägen upp framför täcket som i svenska.
 3. Rendera om bara rad 22–23 (ca 3:13–3:20), sätt ihop med `film/satt-ihop.sh --en` och kör `qa-film.sh` igen.
+
+## Fixat 5/12
+
+1. **Rad 37:** ny Shanny-tagning *"[happy] Yes, there! Under the bed!"* (eleven-repliker.py, eleven_v4, stability 0,5, similarity 0,75, samma som resten), 2,67 s (förut 2,82). Texten ändrad i `en/rost.txt`, `rader-en.json` och `storyboard/rostdata-en.mjs` (längden 2,82 står kvar där, så att tiderna inte flyttas). Kapitlet 3:14 i `en/youtube.md` heter nu *There! Under the bed*. Gamla filen och den andra tagningen i `produktion/ljud-original/roster/raven-gar-och-lagger-sig/aldre-en-1205/`. Whisper i filmen: *"Yes, there, under the bed."* Den svenska filmen säger rätt (*"Ja, där! Ja, under sängen!"*), men `manus.md` (rad 22) och `rost.txt` har kvar den gamla texten *"Ja, där! Under täcket!"* (inte ändrat).
+2. **Nallens hopp:** felet låg inte i hoppet utan i `verktyg/kant.js`. Där räknas kantfiltrets ruta bara om när bboxens storlek ändras. Molnbiten som började mitt i rad 22 fick rutan satt kring nallen på golvet, och när nallen hoppade upp (samma storlek, ny plats) klipptes allt ovanför fötterna bort tills nästa bit började (194,4 s). Fix i scenen: en osynlig ruta över nallens hela väg i lagret `patacke` (`index.html`, efter `nalle(np, …)`). Delade `kant.js` är inte ändrad.
+3. Bara scenbiten 192,0–195,0 s renderades om (full upplösning, 90 bildrutor) och skarvades in i `sovrummet-en.mp4` (7166 bildrutor som förut), effekterna gjordes om med `--bara-ljud --en`, sedan `film/satt-ihop.sh --en`. Gamla filerna ligger i `scener/sovrummet/aldre/*-fore-1205.*` och `film/aldre/avsnitt-056-en-fore-1205.mp4`.
+4. `qa-film.sh`: 4:10,8, −14,4 LUFS, peak −1,4 dBFS, svart bara runt prenumerera-kortet, inget fryst eller tyst, färgomfånget rent, boil- och krit-raderna tomma, samma falsklarm 50,59 s (hoppljudet). Täta bilder 6/s 3:10–3:25: nallen sitter hel på golvet, hoppar upp framför täcket och landar bredvid räven. Inget går igenom något och inget försvinner.

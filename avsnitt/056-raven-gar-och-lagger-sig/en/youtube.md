@@ -33,7 +33,7 @@ A crayon picture book for little kids, about 1–3 years old, about going to bed
 2:12 Click – just right!
 2:33 A shadow on the wall
 2:56 Where's the teddy bear?
-3:14 There! Under the blanket
+3:14 There! Under the bed
 3:29 A little lamp for the teddy bear
 3:46 Night-night, little fox!
 

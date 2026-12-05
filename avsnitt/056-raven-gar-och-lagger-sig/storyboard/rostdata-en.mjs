@@ -36,7 +36,7 @@ export const ROST = [
   ["34-tycker-du",3.84,"Oh, you like the shadows? Me too!"],
   ["35-var-ar-nallen",3.84,"Uh-oh, where's the teddy bear? Where did it go?"],
   ["36-ser-du-nallen",3.48,"Can you help the fox? Can you see the teddy bear?"],
-  ["37-ja-dar-under-sangen",2.82,"Yes, there! Under the blanket!"],
+  ["37-ja-dar-under-sangen",2.82,"Yes, there! Under the bed!"],   // ny tagning 5/12 (QA: nallen är under sängen) är 2,67 s; 2,82 står kvar så att tiderna inte flyttas
   ["38-dar-ar-nallen-igen",1.91,"Peekaboo, teddy bear!"],
   ["39-lilla-lampan",3.44,"And the little lamp… that's for the teddy bear!"],
   ["40-lysa-hela-natten",2.7,"The lights can stay on all night long."],

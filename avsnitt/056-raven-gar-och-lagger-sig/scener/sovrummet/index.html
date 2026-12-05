@@ -498,6 +498,9 @@ function ritaRum(st, t) {
   if (sov) sovbild(sovO);   // sovbilden ovanpå sängen, nallen i bilden tar över efter nallen i kod
   const np = sov ? lerp2(z.np, NALLE_SOV, del(0, 0.6, st.nalleGlid ?? 1)) : z.np;
   if (z.nalleSyns && sovO < 1) nalle(np, { lager: 'patacke', klipp: z.nklipp, o: 1 - sovO });   // sitter ovanpå det bäddade täcket
+  // osynlig ruta över nallens hela väg (golvet → täcket): kant.js räknar bara om filterrutan när bboxens storlek ändras, så en bit som
+  // började med nallen på golvet klippte bort allt ovanför fötterna när den hoppade upp (EN 3:18, QA 2026-12-05)
+  lagg('patacke', '<rect x="980" y="480" width="380" height="640" fill="none"/>');
   if (z.under) nalleUnder({ ...z.under, v: z.under.luta + (st.vick || 0) });
   // räven
   if (st.f && sovO < 1) {
