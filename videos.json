@@ -9717,7 +9717,7 @@
  },
  "ABC-a3-en": {
   "name": "Kritans ABC: A (apan är hungrig) (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "p-hej-hej",
@@ -10000,7 +10000,11 @@
     "[happy] Yum, yum, yummy!"
    ]
   ],
-  "manusAt": "2026-12-05 15:48"
+  "manusAt": "2026-12-05 15:48",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-a3-en-1205-1554.mp4",
+  "duration": 273.2,
+  "rendered": "2026-12-05 15:54 (förhandsvisning (--snabb): alligator, car, apple, avocado; discot på instrumentalen; prenumerera-kortet)",
+  "file": "produktion/youtube/alfabet/abc-a-recept-3/abc-a-recept-3-en.mp4"
  },
  "ABC-e3-en": {
   "name": "Kritans ABC: E (kompisen vill leka) (engelska)",
