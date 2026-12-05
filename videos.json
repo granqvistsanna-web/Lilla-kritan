@@ -7938,5 +7938,13 @@
   "file": "produktion/youtube/shorts/gissa/export/gissa-spade-en.mp4",
   "status": "granska",
   "name": "Guess the Drawing: shovel (engelska)"
+ },
+ "074": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/074-1205-1348.mp4",
+  "duration": 37.0,
+  "rendered": "2026-12-05 13:49 (prov: första varvet A–Ö (0–37 s), bokstäverna på slagen, lyssna om de landar rätt)",
+  "file": "avsnitt/074-a-till-o/scener/bokstaver/bokstaver.mp4",
+  "status": "granska",
+  "name": "074 A till Ö"
  }
 }
