@@ -10608,5 +10608,13 @@
   "file": "produktion/youtube/alfabet/abc-k-recept-3/abc-k-recept-3.mp4",
   "status": "granska",
   "name": "Kritans ABC K – Kaninen har kalas"
+ },
+ "ABC-m3": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-m3-1205-1723.mp4",
+  "duration": 269.8,
+  "rendered": "2026-12-05 17:23 (förhandsvisning, befintlig disco tills hej-m finns)",
+  "file": "produktion/youtube/alfabet/abc-m-recept-3/abc-m-recept-3.mp4",
+  "status": "granska",
+  "name": "Kritans ABC M (recept 3): Musen vill sova"
  }
 }
