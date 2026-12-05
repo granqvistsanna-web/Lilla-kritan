@@ -550,11 +550,14 @@ function fagelNu() {
 
 // --- Ljud: Malin och effekterna ur raderna, fågelkvittret under björkdungen ------------------------------------------------------
 const E = 'assets/ljud/effekter/';
+// ?en: engelska versionen (Shannys repliker i roster/katten-gor-en-snogubbe-en/, rader-en.json; kattens hej och hej då ur
+// mjau-gullig-en/ står redan i rader-en.json), 2026-12-05. Rendera med render.mjs --en.
+const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';
 const VOL = f => /^mjau/.test(f) ? 0.85 : /^klapp/.test(f) ? 0.8 : /^fagel-pip/.test(f) ? 0.7 : /^glimt/.test(f) ? 1.4 : /^(glitter|tindra)/.test(f) ? 0.7 : /^(vingflax|fro-prassel|knarr-sno|swoosh|sno-duns)/.test(f) ? 0.6 : 0.75;
 function ljud() {
   const ut = [];
   for (const r of RAD_L) {
-    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/katten-gor-en-snogubbe/${ROSTER[n - 1][0]}.m4a`, vol: 1.0 });
+    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/katten-gor-en-snogubbe${X}/${ROSTER[n - 1][0]}.m4a`, vol: 1.0 });
     for (const [f, o] of r.ljud || []) if (f) ut.push({ t: r.s + (/^fro-prassel/.test(f) ? 2.0 : o), fil: E + f + '.m4a', vol: VOL(f) });
   }
   const g0 = RR['01c'].s + RR['01c'].d - 1.2;
@@ -577,7 +580,7 @@ function rita(t) {
 }
 window.seek = t => { window.stilla = true; rita(t); };
 window.ready = (async () => {
-  const { RADER, ROST } = await (await fetch('/avsnitt/044-katten-gor-en-snogubbe/scener/bjorkdungen/rader.json')).json();
+  const { RADER, ROST } = await (await fetch(`/avsnitt/044-katten-gor-en-snogubbe/scener/bjorkdungen/rader${X}.json`)).json();
   ROSTER = ROST; let acc = 0;
   RAD_L = RADER.filter(r => r.id !== '00').map(r => { const s = acc; acc += r.d; return { ...r, s }; }); RR = Object.fromEntries(RAD_L.map(r => [r.id, r]));
   DURATION = acc + SVART; window.DURATION = DURATION;

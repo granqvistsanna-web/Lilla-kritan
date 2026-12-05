@@ -8,7 +8,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { join, extname } from 'node:path';
 import { homedir, tmpdir } from 'node:os';
-import { RADER, ROST, ORD } from './rader.mjs';
+import { RADER, ROST, ORD, EN } from './rader.mjs';
 const { chromium } = await import(join(homedir(), '.claude/skills/launch-video/scripts/node_modules/playwright/index.mjs'));
 
 const HÄR = new URL('./', import.meta.url).pathname, ROT = new URL('../../../', import.meta.url).pathname;
@@ -16,7 +16,9 @@ const EFF = ROT + 'assets/ljud/effekter/', RÖST = ROT + 'assets/ljud/roster/kat
 let t = 0; for (const r of RADER) { r.t = t; t += r.d; }
 // raderna till kodscenen (grind 6): scener/bjorkdungen/index.html läser rader.json (tiderna, Malin och effekterna), som 040
 await mkdir(HÄR + '../scener/bjorkdungen', { recursive: true });
-await writeFile(HÄR + '../scener/bjorkdungen/rader.json', JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST: ROST.map(r => [r[0], r[2]]) }));
+// EN=1: bara rader-en.json (Shannys repliker, engelska pauser), inga stillbilder, 2026-12-05
+await writeFile(HÄR + `../scener/bjorkdungen/rader${EN ? '-en' : ''}.json`, JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST: ROST.map(r => [r[0], r[2]]) }));
+if (EN) process.exit(0);
 const LANGD = t, tid = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
 
 // --- stillbilderna ---------------------------------------------------------------------------------------------------------

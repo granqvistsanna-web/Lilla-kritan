@@ -7,12 +7,21 @@ import { readFileSync } from 'node:fs';
 const HAR = new URL('./', import.meta.url).pathname;
 const rader = readFileSync(HAR + '../rost.txt', 'utf8').trim().split('\n').map(l => l.match(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+?)(?:\s*\[[^\]]*\])?$/).slice(1));
 const matt = Object.fromEntries(readFileSync(HAR + '../rost-langder.txt', 'utf8').trim().split('\n').map(l => l.split(' ')).map(([n, s]) => [n, +s]));
-export const ROST = rader.map(([namn, text]) => [namn, text, matt[namn]]);   // [namn, text, längd]
+// EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-05
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : rader.map(([namn, text]) => [namn, text, matt[namn]]);   // [namn, text, längd]
 export const L = n => ROST[n - 1][2];
-export const ORD = {};
+// Ordtider inne i replikerna (s från replikens start): 16 "öga"/"ögon" (pop), 18 "en/två/tre" (pop), 39 "pick ×3" (s in i rad 35, Malin börjar 1,2).
+// Svenska som förut (whisper 19/11, 18 som andelar av L(18)); engelska ur whisper + silencedetect på Shannys filer (2026-12-05).
+const ORD_SV = { 16: [0.65, 1.5], 18: [0.5, 0.7, 0.88].map(k => k * L(18)), 39: [1.25, 1.55, 1.75] };
+const ORD_EN = { 16: [0.55, 1.7], 18: [1.35, 2.17, 2.78], 39: [1.27, 1.58, 1.87] };
+export const ORD = EN ? ORD_EN : ORD_SV;
 
 // Kattens röst (mjau-gullig från 035): 1 hej, 2 förtjust, 3 fniss, 4 mysig suck med spinn, 5 nyfiken, 6 trumpen, 7 pratar, 8 hej då.
 const M = n => `mjau-gullig/mjau-gullig-${n}`;
+// Engelska: hej (1) och hej då (8) ur mjau-gullig-en ("Hi!", "Bye-bye!", som 057); svaret på "Can you say tweet?" (rad 38) är ett
+// rent mjau (6), eftersom 1 säger "Hej, mjau!".
+const HEJ = EN ? 'mjau-gullig-en/mjau-gullig-1' : M(1), HEJDA = EN ? 'mjau-gullig-en/mjau-gullig-8' : M(8), MJAU38 = EN ? M(6) : M(1);
 // Nya kattljud (ElevenLabs SFX, Sanna 2026-11-19): "ooo" när katten blir förtjust, förvånat mjau. Malin väntar 0,7 s så att ljudet hörs först.
 const OOO = n => `mjau-ooo/mjau-ooo-${n}`;
 const OJ = n => `mjau-oj/mjau-oj-${n}`;
@@ -43,7 +52,7 @@ export const RADER = [
     bild: 'Snögubben fylls i inifrån (med näsa och halsduk: idén). Zoom in i papperet, in i den tomma björkdungen', ljudtext: '`glitter`', ansikte: '–' },
 
   // --- Björkdungen: bygga ---
-  { id: '1', d: 4.0 + L(4) + 1.4, plats: 'Björkdungen, helbild → närbild', malin: [[4, 4.0]], ljud: [[STEG(1), 0.5], [STEG(2), 1.4], [STEG(3), 2.3], [STEG(4), 3.2], [M(1), 4.3 + L(4)]],   // feedback 19/11: lugnare intåg (3,6 s)
+  { id: '1', d: 4.0 + L(4) + 1.4, plats: 'Björkdungen, helbild → närbild', malin: [[4, 4.0]], ljud: [[STEG(1), 0.5], [STEG(2), 1.4], [STEG(3), 2.3], [STEG(4), 3.2], [HEJ, 4.3 + L(4)]],   // feedback 19/11: lugnare intåg (3,6 s)
     bild: 'Snön faller. Katten med tomteluvan trippar in från vänster och vinkar (armen bakom kroppen). Fotspår i snön', ljudtext: '`knarr-sno`, mjau hej (1)', ansikte: 'jätteglad' },
   { id: '2', d: 0.3 + L(5) + 2.0, plats: 'Halvbild', malin: [[5, 0.3]], ljud: [[M(7), 0.6 + L(5)]],
     bild: 'Katten står still och tittar på oss. Svarar med tre mjau, svansen vippar', ljudtext: 'mjau pratar (7)', ansikte: 'nyfiken → glad' },
@@ -69,11 +78,11 @@ export const RADER = [
     bild: 'Tio små gråa stenar i snön vid kattens fötter glimmar till', ljudtext: '`glimt`', ansikte: 'förvånad' },
   { id: '12', d: 1.0 + L(15) + 1.0, plats: 'Halvbild, katten och stenarna', malin: [[15, 1.0]], ljud: [[OOO(2), 0.05], [M(2), 1.2 + L(15)]],
     bild: 'Katten tittar ner på stenarna', ljudtext: 'förtjust (2)', ansikte: 'glad' },
-  { id: '13', d: 0.5 + L(16) + 1.0, plats: 'Närbild, huvudbollen', malin: [[16, 0.5]], ljud: [[POP, 0.5 + 0.65], [POP, 0.5 + 1.5]],   // QA 19/11: på "öga" och "ögon" (whisper 0,5–1,16 / 1,4–1,98 s)
+  { id: '13', d: 0.5 + L(16) + 1.0, plats: 'Närbild, huvudbollen', malin: [[16, 0.5]], ljud: ORD[16].map(o => [POP, 0.5 + o]),   // QA 19/11: på "öga" och "ögon" (whisper 0,5–1,16 / 1,4–1,98 s)
     bild: 'En sten i taget lyfter från snön och sätter sig: *"ett öga … två ögon"*', ljudtext: '`pop` ×2', ansikte: '–' },
   { id: '14', d: 0.3 + L(17) + 1.0, plats: 'Närbild, huvudbollen', malin: [[17, 0.3]], ljud: [[POP, 0.3 + L(17) - 0.3]],
     bild: 'Fem små stenar lyfter tillsammans och lägger sig i en rak rad under ögonen', ljudtext: '`pop`', ansikte: '–' },
-  { id: '15', d: 0.4 + L(18) + 1.0, plats: 'Närbild, mellanbollen', malin: [[18, 0.4]], ljud: [[POP, 0.4 + L(18) * 0.5], [POP, 0.4 + L(18) * 0.7], [POP, 0.4 + L(18) * 0.88], [M(2), 0.6 + L(18)]],
+  { id: '15', d: 0.4 + L(18) + 1.0, plats: 'Närbild, mellanbollen', malin: [[18, 0.4]], ljud: [...ORD[18].map(o => [POP, 0.4 + o]), [M(2), 0.6 + L(18)]],
     bild: 'Tre stenar lyfter en i taget och sätter sig i en rad: *"en … två … tre"*', ljudtext: '`pop` ×3, förtjust (2)', ansikte: '–' },
   { id: '16', d: 0.3 + L(19) + 1.2, plats: 'Närbild, huvudbollen och katten', malin: [[19, 0.3]], ljud: [[M(5), 0.5 + L(19)]],
     bild: 'Snögubben har ögon och mun men ingen näsa. Katten lutar huvudet', ljudtext: 'nyfiken (5)', ansikte: 'nyfiken' },
@@ -128,18 +137,18 @@ export const RADER = [
   { id: '34', d: 0.8 + L(38) + 1.0, plats: 'Halvbild', malin: [[38, 0.8]], ljud: [[PRASSEL, 0.2], [M(2), 1.0 + L(38)]],
     bild: 'Katten håller påsen, tippar den, fröna faller i en båge på snön', ljudtext: 'prassel, förtjust (2)', ansikte: 'glad' },
   // QA 19/11: fågeln hoppar ner redan 0,6 s före klippet (flaxet med den) och landar före Malin; picken på orden (whisper: 0,04/0,35/0,53 s)
-  { id: '35', d: 1.2 + L(39) + 4.2, plats: 'Halvbild, fågeln vid fröna', malin: [[39, 1.2]], ljud: [[FLAX, -0.6], [PICK, 1.25], [PICK, 1.55], [PICK, 1.75], [KLAPP, 1.2 + L(39) + 1.4], [KLAPP, 1.2 + L(39) + 1.9], [KLAPP, 1.2 + L(39) + 2.4], [TRILL(1), 1.2 + L(39) + 2.9]],
+  { id: '35', d: 1.2 + L(39) + 4.2, plats: 'Halvbild, fågeln vid fröna', malin: [[39, 1.2]], ljud: [[FLAX, -0.6], ...ORD[39].map(o => [PICK, o]), [KLAPP, 1.2 + L(39) + 1.4], [KLAPP, 1.2 + L(39) + 1.9], [KLAPP, 1.2 + L(39) + 2.4], [TRILL(1), 1.2 + L(39) + 2.9]],
     bild: 'Fågeln hoppar ner och pickar på *"pick, pick, pick"*', ljudtext: 'flax, `pick` ×3', ansikte: 'glad' },
   { id: '36', d: 0.6 + L(40) + 1.0, plats: 'Halvbild, snögubben och katten', malin: [[40, 0.6]], ljud: [[FLAX, 0.0], [PIP_GLAD, 0.8 + L(40)]],
     bild: 'Fågeln flyger tillbaka upp på snögubbens huvud', ljudtext: 'flax, glatt pip', ansikte: 'glad' },
   { id: '37', d: 0.3 + L(41) + 2.5,   // utan GLES: pip-pausen ca 2,5 s (QA 19/11)
     plats: 'Halvbild', malin: [[41, 0.3]],
     bild: 'Katten tittar på oss. Paus 4 s: barnet piper', ljudtext: 'tyst', ansikte: 'nyfiken' },
-  { id: '38', d: 1.1 + L(42) + 1.0, plats: 'Halvbild', malin: [[42, 1.1]], ljud: [[M(1), 0.0], [PIP, 1.3 + L(42)]],
+  { id: '38', d: 1.1 + L(42) + 1.0, plats: 'Halvbild', malin: [[42, 1.1]], ljud: [[MJAU38, 0.0], [PIP, 1.3 + L(42)]],
     bild: 'Katten svarar med ett mjau, fågeln piper efter', ljudtext: 'mjau (1), pip', ansikte: 'stolt' },
   { id: '39', d: 0.4 + L(43) + 1.4, plats: 'Björkdungen, helbild', malin: [[43, 0.4]], ljud: [[SPINN(2), 0.6 + L(43)]],
     bild: 'Katten, snögubben och fågeln', ljudtext: 'mysig suck (4)', ansikte: 'nöjd' },
-  { id: '40', d: 0.5 + L(44) + 1.2, plats: 'Björkdungen, helbild', malin: [[44, 0.5]], ljud: [[M(8), 0.7 + L(44)], [PIP, 1.0 + L(44)]],
+  { id: '40', d: 0.5 + L(44) + 1.2, plats: 'Björkdungen, helbild', malin: [[44, 0.5]], ljud: [[HEJDA, 0.7 + L(44)], [PIP, 1.0 + L(44)]],
     bild: 'Katten vinkar (armen bakom kroppen), fågeln piper, kvistarmarna vickar', ljudtext: 'hej då (8), pip', ansikte: 'jätteglad' },
   { id: '41', d: 0.3 + L(45) + 1.4, plats: 'Björkdungen, helbild', malin: [[45, 0.3]], ljud: [[PIP_GLAD, 0.5 + L(45)]],
     bild: 'Katten vinkar klart', ljudtext: 'glatt pip', ansikte: 'glad' },
@@ -149,3 +158,11 @@ export const RADER = [
 // Receptets luft: 0,7 s extra på varje rad med en replik (inte under ritintrots kontur och gisspaus).
 export const GLES = 1.1;   // 0,7 → 1,1: lite lugnare takt (Sanna 2026-11-19)
 for (const r of RADER) if (r.malin && !['01a', '01b', '37'].includes(r.id)) r.d += GLES;
+
+// Engelska pauser (Sanna 4/12): Shanny är snabbare än Malin och rösten saktas aldrig ner (minnet malin-taltempo). I stället PAUS_EN
+// efter varje rad med en replik och ett reaktionsslag SLAG_EN (s) efter frågor och händelser, i slutet av raden, så att kattens svar
+// hinner synas; allt i raden står kvar på sina tider. PAUS_EN 0,4 (039 har 0,6) eftersom 044:s GLES redan är 1,1. Bara EN (2026-12-05).
+export const PAUS_EN = 0.4;
+export const SLAG_EN = { '2': 0.6, '4': 0.4, '9': 0.4, '16': 0.4, '17': 0.6, '19': 0.4, '20': 0.4, '22': 0.6, '23': 0.6, '25': 0.6,
+  '29': 0.6, '30': 0.4, '31': 0.4, '32': 0.6, '36': 0.4, '38': 0.6, '39': 0.4, '40': 0.4 };
+if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);

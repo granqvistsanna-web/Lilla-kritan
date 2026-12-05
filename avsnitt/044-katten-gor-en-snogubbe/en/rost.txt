@@ -1,0 +1,45 @@
+01-kritan-ritar  [warm] Here comes the crayon.
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+03-oj-en-snogubbe  [happy] Oh! A snowman!
+04-hej-katten  [happy] Hi there, little kitty!
+05-vad-vill-du-hitta-pa  [curious] What do you want to do today, kitty?
+06-ja-vad-kul  [happy] Build a snowman? Oh, fun!
+07-hur-gor-man  [curious] Hmm… how do we make one?
+08-forst-en-stor-snoboll  [warm] First, a big snowball.
+09-en-stor-boll  [cheerful] Roll, roll… a big ball!
+10-en-boll-till  [cheerful] Roll, roll… another ball!
+11-en-liten-boll  [happy] Roll, roll… a little ball!
+12-en-riktig-snogubbe  [happy] Whoa! A real snowman!
+13-vad-for-ogon  [curious] What can we use for eyes?
+14-ja-stenar  [happy] Yes! Little rocks!
+15-dar-ar-stenar  [warm] Here are some rocks, right by the kitty.
+16-tva-ogon  [warm] One eye… two eyes!
+17-en-mun  [happy] And a mouth!
+18-knappar  [happy] And buttons! One… two… three!
+19-ingen-nasa  [surprised] Uh-oh! The snowman has no nose!
+20-vad-gor-vi-nu  [curious] Hmm… what can we do?
+21-kritan-ritar-nagot  [happy] Look! The crayon is drawing something!
+22-en-morot  [happy] A carrot! Here you go, kitty.
+23-tack-for-moroten  [happy] Thank you, crayon!
+24-inte-pa-magen  [laughs] Oops! Not on the tummy!
+25-upp-pa-nasan  [playful] Hop! Up on the nose.
+26-en-nasa  [warm] There! A nose! What a happy snowman!
+27-inga-armar  [curious] Hmm… no arms! Should we find some sticks?
+28-leta-en-kvist  [cheerful] Dig, dig… a stick!
+29-var-ar-kvisten  [curious] One arm! Hmm… where's the other stick? The kitty can't find it.
+30-kan-du-hjalpa  [warm] Can you help the kitty? Can you see the stick?
+31-ja-dar  [happy] There it is! By the birdhouse!
+32-leta-en-kvist-2  [happy] Dig, dig… a stick!
+33-tva-armar  [laughs] Ha-ha! Two arms! The snowman is waving!
+34-oj-en-fagel  [surprised] Oh! A little bird!
+35-pa-huvudet  [happy] Right on the snowman's head!
+36-letar-mat  [curious] Hmm… are you hungry, little bird?
+37-kritan-ritar-igen  [happy] The crayon is drawing again! A bag of seeds.
+38-varsagod-fageln  [warm] Here you go, little bird!
+39-pick-pick  [happy] Peck, peck, peck. Yum!
+40-sager-tack  [warm] Tweet! That means thank you!
+41-kan-du-saga-pip  [playful] Can you say tweet?
+42-blev-ett-mjau  [laughs] Ha-ha! That was a meow!
+43-vilken-fin-snogubbe  [happy] What a wonderful snowman!
+44-hej-da-katten  [happy] Bye-bye, kitty! Bye-bye, snowman! Merry Christmas!
+45-vi-ses-snart  [warm] See you soon! [chuckles]
