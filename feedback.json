@@ -17677,8 +17677,9 @@
   "sec": 70,
   "tags": [],
   "note": "maybe panda picking berries passing to racoon loading up train",
-  "fixed": false,
+  "fixed": true,
   "at": 1796473806903,
-  "render": "2026-12-05 13:07 (förhandsvisning (--snabb): Shanny i ritintrot, 0:53 rullar tåget in under gissningen, busken kommer på 'What is blue?' (1:08))"
+  "render": "2026-12-05 13:07 (förhandsvisning (--snabb): Shanny i ritintrot, 0:53 rullar tåget in under gissningen, busken kommer på 'What is blue?' (1:08))",
+  "fixedAt": 1796495133140
  }
 }
