@@ -2,7 +2,45 @@
 
 Gemensamma regler för allt där något räknas: serien **Kritans siffror** (en siffra per film, 1–10), shortsen **Hur många?**, nedräkningar och räknestunder i bilderböcker och Kritans bok. Vi räknar upp till 10 (Sanna 2026-12-05). Målet är att räkningen ser ut och låter likadant i varje film, så att barnet känner igen den och kan räkna med.
 
-Utkast: inget prov är gjort än. Talen nedan är startvärden som justeras efter första provet.
+Första provet är gjort: räkna-shorten **Snögubbens knappar** (`produktion/youtube/shorts/rakna/01-snogubbens-knappar/`, 5/12). Det Sanna bestämde under provet står i avsnittet *Räkna i en berättelse* nedan och gäller före resten av filen där de krockar. Delarna om femramen, prickarna och fingrarna är fortfarande oprovade startvärden.
+
+## Räkna i en berättelse (Snögubbens knappar, 2026-12-05)
+
+Sanna: *"current räkna is too boring, we need to rethink it"*. Räkningen händer **inne i en liten berättelse** i Kritans bok (`format/kritans-bok.md`), med en figur som vill något, i stället för på en tom scen. Mallen är scenen i `produktion/youtube/shorts/rakna/01-snogubbens-knappar/scen/` (`rader.mjs` + `scen.js`, bokmotorn i `produktion/three-rum/popupbok/uppslag.js`).
+
+**Formen**
+
+- **Liggande 16:9**, inte en stående Short (*"should not be short standing up format"*). Ca 100 s.
+- **Ett tal som tema**, som kommer igen flera gånger (*"a theme of a number, such as 5, and then 5 can repeat"*). I provet räknades fem tre gånger: knapparna som kritan ritar, knappen som sätts tillbaka, och fem fåglar.
+- **Räkningarna är olika händelser**, aldrig samma räkning tre gånger: 1. saker **kommer** (kritan ritar dem en i taget); 2. något **händer** (en knapp ploppar av), Malin frågar *"Hur många knappar nu?"*, gisspaus 4 s, och vi räknar om; 3. saken **hämtas** och sätts tillbaka (*"Fem! Fem knappar!"*); 4. **en annan sak** med samma tal (*"Titta! Fåglar!"* … *"Fem fåglar!"*).
+
+**Introt: prata med djuret först** (Sanna: *"hej kaninen, har du gjort en snögubbe. vad fin. vad sa du ska du sätta på knappar nu. ja bra idé"*):
+*"Hej kaninen!"* (djuret vinkar och svarar) → *"Har du gjort en snögubbe?"* (visar, ett stolt skutt) → *"Vad fin!"* → problemet (*"Oj! Snögubben har inga knappar."*) → djuret pratar, *"Vad sa du?"* → *"Ska du sätta på knappar nu?"* → *"Ja, bra idé!"* → **fråga djuret om antalet före räkningen**: *"Hur många knappar ska snögubben få?"* (djuret funderar: mmm), och räkningen blir svaret.
+
+**Räknaren i hörnet** (*"bigger number stickers, maybe one number changing on counting locked in top corner"*): **ett** stort klistermärke uppe till vänster, i 1920 × 1080 mitt i (185, 170), 230 px. Siffran byts på varje räkneord och slås upp igen på svaret (*"Fem knappar!"*). Inget märke mellan räkningarna och inget i gisspausen. Den ersätter små märken vid varje sak. Koden: `RAKNARE`, `serie()` och `marke()` i `scen.js`, `verktyg/klistermarke.js` (siffrorna 1–5 och 7 finns, 4 och 5 syns i den godkända räknaren).
+
+**Sakerna som räknas**
+
+- **Tydliga mot bakgrunden.** Svarta knappar mot den vita snögubben (*"stones should be black"*). Fem vita snöflingor på en snöig gran provades och togs bort: *"snowflakes are not very clear, lets skip it"*. Välj saker med stark kontrast mot det de ligger på.
+- **Sitter still när de räknas.** Fåglarna landar på trädets grenar och räknas där de sitter, de svävar inte i luften (*"maybe birds sitting in tree and not fly in spot"*). Var och en hoppar och piper på sitt ord.
+- **Närbild när de räknas** (*"zoom in more on birds"*): kameran går in på saken som räknas, ut igen efteråt.
+- **En i taget.** Nästa sak syns inte förrän den förra är räknad. Tre flingor i luften när Malin säger *"Ett"* går inte att räkna med.
+- **Inget flyger genom något annat.** Saker som kommer in gör det från sin egen sida och i olika höjd, så att de inte korsar varandra, en stam eller en annan sak. En 2D-sak vänder sig aldrig: den sitter åt det håll den kom ifrån.
+- **Det som letas efter ligger en bit bort** från figuren (*"place stone further away for better composition"*): figuren till vänster, saken till höger, och figuren går dit.
+
+**Bild och ljud**
+
+- **Närbilder i introt**: klipp mellan helbild, snögubben och kaninen. 25 s i samma helbild blev stillastående.
+- **Uppslaget lever**: lätt snöfall över hela bilden (*"add light falling snow"*) och fler träd i bakgrunden (*"more green trees to bg"*), ute vid sidorna, aldrig bakom figurerna.
+- **Djurets ljud ett i taget** (*"lots of overlapping bunny sound effects"*): aldrig två ovanpå varandra och aldrig under Malin. Kaninens filer (`kanin-ny`) låter ca 1,3 s, så nästa ljud eller replik kommer tidigast 1,4 s efter.
+- **Hej då till alla som är med** (*"hej då bunny and birds too"*): *"Hej då, snögubben!"*, *"Hej då, kaninen! Hej då, fåglarna!"*, alla i samma bild, djuret svarar hej.
+- **Nya repliker en fil i taget** med `verktyg/eleven-repliker.py` (v4, grannarnas text som sammanhang). När en tagning delades med `dela-tagning.py` klipptes tre av åtta repliker fel och fick göras för hand.
+
+**Kontroll**: `qa-film.sh`, whisper på hela filmen (alla repliker i ordning), täta bilder (6/s) där saker landar, flyger in eller tas upp, och en lista över djurets ljud mot Malins repliker (inga överlapp).
+
+## Kritans siffror och *Hur många?* (utkast, inte provat)
+
+Resten av filen är det första utkastet för serien med en siffra per film. Talen är startvärden som justeras efter ett prov.
 
 ## Vad barnet ska lära sig
 
@@ -105,9 +143,9 @@ YouTube-beskrivningen för räknefilmer får en rad före prenumerera-raden: *"R
 
 ## Det som saknas innan första filmen
 
-- `verktyg/klistermarke.js` har bara siffrorna 1–3 (`MARKE_SIFFROR`). Siffrorna 4–10 behöver ritas som banor i samma 100 × 140-ruta, och 10 behöver ett bredare märke.
+- `verktyg/klistermarke.js` har siffrorna 1–5 och 7 (`MARKE_SIFFROR`). 6, 8, 9 och 10 behöver ritas som banor i samma 100 × 140-ruta, och 10 behöver ett bredare märke.
 - Femramen finns inte i kod än. Den ska bli delad kod i `verktyg/`, så att den ser likadan ut överallt.
-- Inget prov av tempot är gjort. Gör ett kort prov med 7 och lyssna innan serien spelas in.
+- Tempot är provat i Snögubbens knappar (räkneorden 1,0–1,2 s isär, gisspaus 4 s). Sak – prickar – siffra är inte provat.
 
 ## Checklista
 
@@ -119,3 +157,7 @@ YouTube-beskrivningen för räknefilmer får en rad före prenumerera-raden: *"R
 - [ ] Malins repliker kommer ur tabellen, med taggar, hela tagningar och inga utdragna ord.
 - [ ] Varje tal räknas tre gånger.
 - [ ] Inget går genom något: saker som läggs i rad krockar inte (`qa-film.sh`).
+- [ ] Berättelse: 16:9, ett tal som tema, olika händelser, introt pratar med djuret och frågar om antalet.
+- [ ] En räknare i hörnet, siffran byts på varje ord.
+- [ ] Sakerna syns tydligt, sitter still, kommer en i taget och räknas i närbild.
+- [ ] Djurets ljud ett i taget, aldrig under Malin. Hej då till alla som är med.
