@@ -19,18 +19,6 @@
  },
  {
   "typ": "karaktarer",
-  "name": "bilen-brum",
-  "thumb": "assets/karaktarer/bilen-brum.png",
-  "src": "../assets/karaktarer/bilen-brum/bilen-brum.png"
- },
- {
-  "typ": "karaktarer",
-  "name": "bussen-bettan",
-  "thumb": "assets/karaktarer/bussen-bettan.png",
-  "src": "../assets/karaktarer/bussen-bettan/bussen-bettan.png"
- },
- {
-  "typ": "karaktarer",
   "name": "citronen-cilla",
   "thumb": "assets/karaktarer/citronen-cilla.png",
   "src": "../assets/karaktarer/citronen-cilla/premium/original/citron-kompis-fotter.jpg"
@@ -1816,12 +1804,6 @@
   "name": "koket",
   "thumb": "assets/bakgrunder/koket.jpg",
   "src": "../assets/bakgrunder/koket/koket-v1.jpeg"
- },
- {
-  "typ": "bakgrunder",
-  "name": "lammets-rum",
-  "thumb": "assets/bakgrunder/lammets-rum.jpg",
-  "src": "../assets/bakgrunder/lammets-rum/lammets-rum.png"
  },
  {
   "typ": "bakgrunder",
