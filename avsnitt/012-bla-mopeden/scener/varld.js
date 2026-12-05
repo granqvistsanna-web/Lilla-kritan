@@ -9,6 +9,32 @@ const mjukmin = (a, b, w) => { const k = kl(0.5 + (b - a) / (2 * w)); return ler
 const mjukmax = (a, b, w) => -mjukmin(-a, -b, w);
 const grupp = (p, h = '', id) => { const g = document.createElementNS(NS, 'g'); if (id) g.id = id; g.innerHTML = h; p.appendChild(g); return g; };
 const BEAT = 0.5619, TAKT0 = 0.12; let NU = 0;   // NU = sångtiden nu: det som går i takt följer den, också när scenens egen tid s är omräknad
+// Engelska versionen (index.html?en, render.mjs --en, 2026-12-05): The Blue Song, ../en/sang.m4a, orden i ../en/rader.txt. Scenerna är skrivna i den svenska
+// sångtiden; KARTA_EN gör om engelsk sångtid E till svensk sångtid (styckvis linjärt, [E, svensk tid]). Samma E två gånger = klipp: bilden emellan hoppas över.
+// Mellanspelet är 8,5 s på engelska (27 s på svenska), så bärhistorien 07a–07e hoppas över: 06e klipper till 07f (tåget kör iväg) och molnet till discot.
+// ENU = engelska sångtiden nu; takten (FAS) följer den, så att gunget går i den engelska tagningens takt. Utan ?en är allt som förut.
+const EN = new URLSearchParams(location.search).has('en'), BEAT_EN = 0.5575, TAKT0_EN = 0.40; let ENU = 0;
+const KARTA_EN = [[0, 0], [6.0, 7.0], [6.0, 13.8], [7.7, 16.1], [9.5, 18.7], [10.4, 19.6], [11.8, 21.0], [14.3, 23.2], [16.0, 25.6], [17.5, 27.2], [21.2, 28.4], [22.0, 29.55], [22.9, 30.4],
+  [26.2, 32.3], [28.0, 34.3], [28.0, 36.7], [30.9, 39.5], [32.1, 41.2], [33.6, 41.8], [35.8, 43.7], [36.9, 45.3], [39.6, 46.2], [40.25, 46.6], [49.7, 52.8], [52.2, 54.5], [53.9, 57.5],
+  [57.6, 59.7], [59.0, 60.1], [59.9, 61.2], [60.8, 62.1], [64.1, 63.5], [66.3, 65.3], [66.3, 84.0], [71.1, 88.2], [71.8, 88.9],
+  // discot: rörelserna på orden (klapp, stamp, tittut, hopp, vinka, samlingens märken, tungan)
+  [74.8, 92.1], [75.4, 92.66], [76.05, 93.25], [76.53, 93.55], [77.22, 94.1], [77.77, 94.9], [78.26, 95.5], [78.75, 95.8], [79.36, 96.25], [80.71, 98.0], [81.88, 100.5], [82.81, 101.4],
+  [83.98, 101.95], [84.49, 102.4], [86.14, 102.8], [87.19, 104.5], [87.71, 104.85], [88.36, 105.3], [89.69, 107.0], [90.86, 109.5], [91.75, 110.4], [92.92, 110.95], [93.29, 111.45],
+  [94.8, 112.2], [96.95, 113.3], [98.92, 114.3], [101.47, 115.6], [103.06, 116.45],
+  // slutet: sista refrängen, hej då, tåget kör hem (13f hoppas över), irisen; slutet går 3,4 s förbi sångens slut (2:15,1)
+  [106.0, 118.2], [107.4, 120.3], [109.9, 122.2], [111.6, 124.7], [113.1, 126.0], [115.9, 126.95], [116.8, 127.3], [117.66, 128.45], [118.7, 129.3], [122.68, 131.0], [124.6, 133.6],
+  [124.6, 136.6], [125.0, 137.4], [126.5, 138.7], [129.3, 141.7], [131.5, 143.9], [134.7, 147.1], [134.7, 149.4], [138.5, 153.2]];
+const enTillSv = e => { const K = KARTA_EN, i = K.findLastIndex(p => p[0] <= e); if (i < 0) return e - K[0][0] + K[0][1]; if (i === K.length - 1) return e - K[i][0] + K[i][1];
+  const [a, A] = K[i], [b, B] = K[i + 1]; return A + (B - A) * (e - a) / (b - a); };
+const svTillEn = (t, klipp = false) => { const K = KARTA_EN; if (t <= K[0][1]) return t - K[0][1] + K[0][0];
+  for (let i = 0; i < K.length - 1; i++) { const [a, A] = K[i], [b, B] = K[i + 1]; if (t >= A && t <= B) return b === a ? (klipp ? null : a) : a + (b - a) * (t - A) / (B - A); }
+  return t - K.at(-1)[1] + K.at(-1)[0]; };
+const FAS = (s = NU) => EN ? (ENU + s - NU - TAKT0_EN) / BEAT_EN : (s - TAKT0) / BEAT;   // slag nr (s = en tid nära NU, t.ex. NU minus en eftersläpning)
+// scenens längd och sångbit: sv [T0, T1] i svensk sångtid; på engelska samma bild i engelsk sångtid. Effekternas t (sekunder in i scenen) görs om; de i ett klipp faller bort.
+function scenTid(T0, T1, ljud = []) { if (!EN) { window.DURATION = T1 - T0; window.SANG = [T0, T1]; window.LJUD = ljud; return; }
+  const e0 = svTillEn(T0), e1 = svTillEn(T1); window.DURATION = e1 - e0; window.SANG = [e0, e1];
+  window.LJUD = ljud.map(c => ({ ...c, t: svTillEn(T0 + c.t, true) })).filter(c => c.t != null).map(c => ({ ...c, t: c.t - e0 })); }
+const sattNu = (t, T0, T1) => { if (EN) { ENU = svTillEn(T0) + t; NU = enTillSv(ENU); } else NU = T0 + t; return NU = Math.min(NU, T1); };
 const RALS = 897, LS = 0.6, FS = 0.476, TY = RALS - 845 * LS;     // TY: vagnsrutans överkant i världen
 const TG = A + 'rekvisita/taget-blatt/cut/', HJ = { lok: [[286.9, 743.9], [522.5, 744.2], [761.6, 744]], vagn: [[286.9, 744], [761.7, 744.1]] }, HR = 102;
 const VX = (103.5 - 933.5 + 34) * LS;
@@ -24,12 +50,12 @@ function byggTag(p, n) {
   t.v[0] = { g, inne: g.querySelector('.inne'), dx: 0, fas: 0 };
   return t;
 }
-const gupp = (s, fas = 0) => 1.6 * Math.pow(Math.abs(Math.sin(Math.PI * ((NU - TAKT0) / BEAT + fas))), 4);
+const gupp = (s, fas = 0) => 1.6 * Math.pow(Math.abs(Math.sin(Math.PI * (FAS() + fas))), 4);
 function stallTag(t, x, s, rull, antal = t.v.length - 1, extra = () => 0) {   // rull 0–1, extra(i) = hopp över en skarv (px)
   t.v.forEach((d, i) => { d.g.style.display = i > antal ? 'none' : '';
     if (i > antal) return;
     const e = extra(i), [a, b] = Array.isArray(e) ? e : [e, e];   // lyft vid bakre och främre hjulet: vagnen lutar mellan dem
-    const pu = rull * Math.sin(2 * Math.PI * ((NU - TAKT0) / BEAT - d.fas));   // pulsen: ett andetag per slag, vagnarna följer efter loket en i taget
+    const pu = rull * Math.sin(2 * Math.PI * (FAS() - d.fas));   // pulsen: ett andetag per slag, vagnarna följer efter loket en i taget
     d.g.setAttribute('transform', `translate(${f1(x + d.dx)} ${f1(TY - rull * gupp(s, d.fas) - (a + b) / 2)}) scale(${LS}) rotate(${f1(Math.atan((a - b) / (475 * LS)) * 57.2958)} 524 744) translate(524 845) scale(${(1 - 0.004 * pu).toFixed(4)} ${(1 + 0.008 * pu).toFixed(4)}) translate(-524 -845)`);
     for (const h of d.g.querySelectorAll('.hjul')) h.setAttribute('transform', `rotate(${f1((x + 9000) / (HR * LS) * 57.2958 % 360)} ${h.dataset.x} ${h.dataset.y})`); });
   t.skugga.setAttribute('rx', 270 - antal * VX / 2); t.skugga.setAttribute('cx', f1(x + 310 + antal * VX / 2)); t.skugga.setAttribute('cy', RALS + 6);
@@ -54,13 +80,13 @@ function ny(namn, p) {           // en figur: .stall(x, y, skala) och .rita(s, f
 const ans = (L, a, b, k) => { k = kl(k); const f = L.blanda(a, b, k), o = L.blanda(a, b, sm((k - 0.4) / 0.2)); const q = [a, b].includes('jatteglad') && ![a, b].includes('skrattar') && ![a, b].includes('fnissig') ? blundar(L) : 1;
   return { ...f, glad: o.glad.map(g => g * q), lock: o.lock, armar: [0, 0] }; };
 // jätteglad blundar bara en kort stund per åtta slag, annars öppna ögon och stor mun (Sanna 2026-12-01: "less closed eyes"); figurerna blundar inte samtidigt
-const blundar = L => { const c = ((((NU - TAKT0) / BEAT + 3 * Object.values(RIGG).indexOf(L)) % 8) + 8) % 8; return del(5.2, 5.5, c) * (1 - del(6.9, 7.2, c)); };
+const blundar = L => { const c = (((FAS() + 3 * Object.values(RIGG).indexOf(L)) % 8) + 8) % 8; return del(5.2, 5.5, c) * (1 - del(6.9, 7.2, c)); };
 const TUNGA = k => k <= 0.02 ? {} : { mun: [20, 14 * k, 1, 456], streck: 0, tungan: [1.35 * k, 0, 0] };
 // sittande liv i takt (lk-figur 3c, dämpat): tyngden på slaget, huvud och svans senare
-function liv(s, k = 1) { const x = (NU - TAKT0) / BEAT / 2, g = Math.sin(Math.PI / 2 * Math.cos(Math.PI * x)), e = Math.cos(Math.PI * (x - 0.22)), ee = Math.cos(Math.PI * (x - 0.4)), n = (1 + Math.cos(2 * Math.PI * x)) / 2;
+function liv(s, k = 1) { const x = FAS() / 2, g = Math.sin(Math.PI / 2 * Math.cos(Math.PI * x)), e = Math.cos(Math.PI * (x - 0.22)), ee = Math.cos(Math.PI * (x - 0.4)), n = (1 + Math.cos(2 * Math.PI * x)) / 2;
   return { x: 8 * g * k, luta: 1.1 * g * k, boj: 2.8 * g * k, strack: (0.012 - 0.03 * n) * k, bred: 0.015 * n * k, rikt: 0.1 * e * k, upp: 0.1 * (0.5 - n) * k, svans: 7 * ee * k, oron: [5 * ee * k, -5 * ee * k], arm: 5 * ee * k }; }
 // stående dans (lk-figur 3c: 36 px, 4°, sjunker på slaget)
-function dans(s, k = 1) { const x = (NU - TAKT0) / BEAT / 2, g = Math.sin(Math.PI / 2 * Math.cos(Math.PI * x)), e = Math.cos(Math.PI * (x - 0.22)), ee = Math.cos(Math.PI * (x - 0.4)), n = (1 + Math.cos(4 * Math.PI * x)) / 2;
+function dans(s, k = 1) { const x = FAS() / 2, g = Math.sin(Math.PI / 2 * Math.cos(Math.PI * x)), e = Math.cos(Math.PI * (x - 0.22)), ee = Math.cos(Math.PI * (x - 0.4)), n = (1 + Math.cos(4 * Math.PI * x)) / 2;
   return { x: 32 * g * k, luta: 1.6 * g * k, boj: 3 * g * k, strack: -0.026 * n * k, bred: 0.017 * n * k, rikt: 0.1 * e * k, svans: 7 * ee * k, upp: 0.12 * (0.5 - n) * k, oron: [5 * ee * k, -5 * ee * k], arm: 6 * ee * k }; }
 // skottets pose o + gunget l. Bara lediga armar (nära vilan) svajar med, mjukt avtagande upp till 22°: en arm som vinkar eller jublar rörs inte
 const pos = (L, o, l) => { const r = { armar: [8, 8], ...o }, { arm = 0, ...g } = l;

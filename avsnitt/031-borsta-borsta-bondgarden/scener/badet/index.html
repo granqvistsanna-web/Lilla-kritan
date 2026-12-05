@@ -235,11 +235,23 @@ const TIDER = [['00', 0], ...[10.7, 40.0, 68.1].flatMap((v, i) => RADID.slice(0,
   ['60', 79.6], ...RADID.slice(3).map((id, j) => [`3${id}`, 108.3 + REF[j]]),
   ['50', 127.4], ['51', 129.9], ['52', 131.5], ['53', 133.8], ['61', 135.3], ['41', 136.4],
   ['42a', 140.9], ['42b', 141.7], ['42c', 142.35], ['43', 143.0], ['44', 146.375], ['45', 156.2]];
-const DURATION = 158.23;                              // sångens längd
+const DURATION_SV = 158.23;                           // sångens längd
+// Engelska versionen (?en, render.mjs --en): ../../en/sang.m4a, tider ur ../../en/rader.txt (2:22.4, 106,4 bpm). Samma rader och bilder;
+// skillnaderna: kortare luckor efter verserna (ca 3 s), dansen delad i två (4 takter efter lammets vers, '60', och 3 takter efter sista
+// refrängen, '62'), pausen efter frågan ca 2 s, "Bye-bye" fyra gånger och dansslutet 5 takter. Den svenska tajmningen är orörd.
+const EN = new URLSearchParams(location.search).has('en');
+const TIDER_EN = [['00', 0],
+  ['10', 10.4], ['11', 13.2 - 0.15], ['12', 15.2], ['13', 18.4], ['14', 22.2], ['15', 23.7], ['1e', 25.6], ['13b', 28.05], ['14b', 31.28], ['15b', 32.08], ['16', 34.54],
+  ['20', 37.54], ['21', 40.32 - 0.15], ['22', 42.35], ['23', 45.52], ['24', 49.34], ['25', 50.84], ['2e', 52.7], ['23b', 54.94], ['24b', 58.42], ['25b', 59.92], ['26', 61.68],
+  ['30', 64.66], ['31', 67.48 - 0.15], ['32', 69.49], ['60', 72.7], ['33', 81.7], ['34', 85.53], ['35', 87.01], ['3e', 88.84], ['33b', 91.06], ['34b', 94.49], ['35b', 96.05], ['36', 97.88],
+  ['50', 100.9], ['51', 103.52], ['52', 105.03], ['53', 106.84], ['62', 109.27], ['61', 115.98], ['41', 117.06],
+  ['42a', 122.1], ['42b', 123.0], ['42c', 123.9], ['43', 124.9], ['44', 130.45], ['45', 141.72]];
+if (EN) TIDER.splice(0, TIDER.length, ...TIDER_EN);
+const DURATION = EN ? 142.36 : DURATION_SV;
 const RAD = TIDER.map(([id, s], i) => ({ id, s, d: (TIDER[i + 1]?.[1] ?? DURATION) - s })), T = Object.fromEntries(RAD.map(r => [r.id, r]));
-const TAKT = 0.6;                                  // ett slag (100 bpm, en takt är 2,4 s)
-const HEJ = [2.2, 1.5, 2.0];   // vinkningen en bit in i första raden: grisen, kon, lammet                         // ekot "Hej, …!" in i raden a0: 0:19.0, 0:51.0, 1:22.7 (där vinkar figuren)
-const GLANS = [1.3, 1.0, 1.0, 1.3];                  // "Hurra!" in i raden "Rena tänder!": 0:47.2, 1:19.7, 1:51.6 och sista refrängen 2:01.5
+const TAKT = EN ? 0.5637 : 0.6;                                  // ett slag (100 bpm, en takt är 2,4 s)
+const HEJ = EN ? [1.7, 1.7, 1.9] : [2.2, 1.5, 2.0];   // vinkningen en bit in i första raden: grisen, kon, lammet                         // ekot "Hej, …!" in i raden a0: 0:19.0, 0:51.0, 1:22.7 (där vinkar figuren)
+const GLANS = EN ? [1.15, 1.5, 1.05, 1.0] : [1.3, 1.0, 1.0, 1.3];                  // "Hurra!" in i raden "Rena tänder!": 0:47.2, 1:19.7, 1:51.6 och sista refrängen 2:01.5
 const LJUD_IN = 0.7;                                 // djurets ljud in i mellanspelet (rad 12, 22, 32)
 const GANGFART = 255, STEGTAKT = 0.6;                // lugn promenad (runda 4: hälften så fort): px per sekund i scenen, och stegens takt mot riggens gång
 
@@ -445,7 +457,11 @@ const dansbild = (tl, RADER, mer = {}) => { const [, ror, solo] = radVid(tl, RAD
 // dansar fyra rader tillsammans; kulans ljuskäglor sveper svagt över väggen.
 // tolv rader dans (28,8 s); ett solo var (Sanna 2026-11-15: 29 s gruppdans kändes långt), grisen, kon, lammet, med gruppen emellan
 const MELLAN = [['stampa', null], ['vifta', null], ['hoppa', 0], ['klappa', null], ['stampa', null], ['vifta', 1], ['hoppa', null], ['klappa', null], ['stampa', null], ['hoppa', 2], ['vifta', null], ['klappa', null]];
-S['60'] = (tl, d) => { const ut = del(0.1, 0.8, tl), k = 1 - del(0.1, 0.35, tl), in_ = del(0.3, 1.0, tl), st = dansbild(tl, MELLAN);
+// engelska: dansen är delad i två korta (4 + 3 rader), ett solo var i den första
+const MELLAN_EN = [['stampa', null], ['hoppa', 0], ['vifta', 1], ['hoppa', 2]], MELLAN2 = [['vifta', null], ['hoppa', null], ['klappa', null]];
+if (EN) MELLAN.splice(0, MELLAN.length, ...MELLAN_EN);
+S['62'] = (tl, d) => S['60'](tl, d, MELLAN2);   // engelska: andra dansen, efter sista refrängen
+S['60'] = (tl, d, RADER = MELLAN) => { const ut = del(0.1, 0.8, tl), k = 1 - del(0.1, 0.35, tl), in_ = del(0.3, 1.0, tl), st = dansbild(tl, RADER);
   st.figs.forEach(fg => { const ha = HALLARM(fg.n, 1); fg.p = { ...fg.p, armar: [0, 1].map(i => lerp(ha[i], fg.p.armar[i], in_)), lyft: (fg.p.lyft || 0) * in_ }; });
   return { ...st, hall: k > 0 ? HALL(k) : null, disco: { s: tl, k: 0, kula: 0, kaglor: 0.55 * del(0.4, 1.4, tl) * (1 - del(d - 1.0, d - 0.2, tl)) },
     dansare: ut > 0 ? st.dansare.map((s, i) => ({ ...s, fran: [[1, 0], [0, 0], [1, 1], [2, 1]][i], ut })) : null }; };
@@ -468,9 +484,10 @@ S['43'] = (tl, d) => ({ kam: K_HEL, tub: null, dansare: dansare(tl, 'vila'),
 // 100 bpm (2026-11-15): slagen ligger på 0,375 + 0,6·k s, dansslutet är de fyra sista takterna 146,375–155,975 och musiken tystnar vid 156,0.
 // Fyra rader: tre djursolon, sedan alla klappar medan irisen sluter sig (under hela sista raden, så att inget klipp kommer mitt i irisen).
 const SLUT = [['hoppa', 0], ['vifta', 1], ['hoppa', 2], ['klappa', null]];
+if (EN) SLUT.unshift(['vifta', null]);   // engelska: dansslutet är 5 takter
 const ANSY = MARK + FRAM - SK * 455;
-S['44'] = (tl, d) => { const sista = tl >= 3 * TAKT4, st = dansbild(tl, SLUT);
-  return { ...st, disco: { s: tl + T['43'].d, k: 1, slag: tl }, iris: tl - 3 * TAKT4, irisVid: [RAD3[1], ANSY], regn: st.regn || (sista && st.figs.length ? [0, 1, 2] : null) }; };
+S['44'] = (tl, d) => { const sista = tl >= (SLUT.length - 1) * TAKT4, st = dansbild(tl, SLUT);
+  return { ...st, disco: { s: tl + T['43'].d, k: 1, slag: tl }, iris: tl - (SLUT.length - 1) * TAKT4, irisVid: [RAD3[1], ANSY], regn: st.regn || (sista && st.figs.length ? [0, 1, 2] : null) }; };
 S['45'] = () => ({ kam: K_HEL, tub: null, figs: [], svart: true });
 
 // Handens plats i scenen för figuren fg (i = 0 vänster, 1 höger; andel = hur långt ut på armen, 1 = tassens spets), ur riggen:
@@ -586,10 +603,10 @@ function ljud() {
   // gnistor: öppningens hopp, dansmellanspelet, "Hej då!", och lågt på slaget i discot (armarna upp, och de tre solona)
   [T['60'].s + 1.2, T['43'].s + 0.4].forEach(t => ut.push({ t, fil: E + 'tindra/tindra-4.m4a', vol: 0.9 }));
   ut.push({ t: T['43'].s + 1.9, fil: E + 'tindra/tindra-3.m4a', vol: 0.7 });                                                       // discokulan är nere
-  [0, 1, 2].forEach(rad => ut.push({ t: T['44'].s + rad * 4 * TAKT, fil: E + 'tindra/tindra-4.m4a', vol: 0.5 }));
-  MELLAN.forEach(([, solo], k) => { if (typeof solo === 'number') ut.push({ t: T['60'].s + k * 4 * TAKT, fil: E + 'tindra/tindra-4.m4a', vol: 0.5 }); });   // och i dansmellanspelets solon                                // lågt, när ett solo börjar
+  SLUT.forEach(([, solo], rad) => typeof solo === 'number' && ut.push({ t: T['44'].s + rad * 4 * TAKT, fil: E + 'tindra/tindra-4.m4a', vol: 0.5 }));
+  [['60', MELLAN], ['62', MELLAN2]].forEach(([id, RADER]) => T[id] && RADER.forEach(([, solo], k) => { if (typeof solo === 'number') ut.push({ t: T[id].s + k * 4 * TAKT, fil: E + 'tindra/tindra-4.m4a', vol: 0.5 }); }));   // och i dansmellanspelets solon                                // lågt, när ett solo börjar
   // klapparna (slag 2–4 i varje klapprad): ett mjukt klapp lågt under sången, så att klappen hörs där händerna möts
-  [[T['60'].s, MELLAN], [T['44'].s, SLUT]].forEach(([t0, RADER]) => RADER.forEach(([ror, solo], k) => { if (ror === 'klappa' && solo == null) [1, 2, 3].forEach(sl => ut.push({ t: t0 + k * 4 * TAKT + sl * TAKT, fil: E + `klapp/klapp-${1 + (sl % 2)}.m4a`, vol: 0.55 })); }));
+  [[T['60'].s, MELLAN], [T['62']?.s, MELLAN2], [T['44'].s, SLUT]].filter(([t0]) => t0 != null).forEach(([t0, RADER]) => RADER.forEach(([ror, solo], k) => { if (ror === 'klappa' && solo == null) [1, 2, 3].forEach(sl => ut.push({ t: t0 + k * 4 * TAKT + sl * TAKT, fil: E + `klapp/klapp-${1 + (sl % 2)}.m4a`, vol: 0.55 })); }));
   return ut;
 }
 

@@ -335,24 +335,39 @@ async function manus() {
 // Scenerna räknar som vanligt i den svenska tagningens tider. Med ?en i adressen (render.mjs --en) gör kor() om scenen till den
 // engelska tagningen: en styckvis linjär karta svensk sångtid → engelsk sångtid ur paren i ../en/rader.txt ("M:SS.s … [sv M:SS.s]").
 // Två par med samma engelska tid är ett hopp (bilden klipper, effekterna emellan tas bort). Utan ?en är allt som förut.
-const EN = new URLSearchParams(location.search).has('en');
-let KARTA = null;   // [[sv, en], …], sv stigande, en stigande eller lika (hopp)
+// ?en=funk läser en annan tagning: ../en/rader-funk.txt (render.mjs --en=funk); kit.X är filernas tillägg (-en, -en-funk).
+const EN = new URLSearchParams(location.search).has('en'), EN_VAR = new URLSearchParams(location.search).get('en') || '';
+const X = EN ? `-en${EN_VAR ? '-' + EN_VAR : ''}` : '';
+let KARTA = null;   // [[sv, en], …] i filens ordning: en stigande; två par med samma en är ett hopp (framåt) eller en repris (bakåt)
 async function laddaKarta() {
-  const txt = await fetch(AVSNITT + 'en/rader.txt').then(r => r.text());
+  const txt = await fetch(AVSNITT + `en/rader${EN_VAR ? '-' + EN_VAR : ''}.txt`).then(r => r.text());
   const tid = s => s.split(':').reduce((a, b) => a * 60 + +b, 0);
   KARTA = [...txt.matchAll(/^(\d+:\d+(?:\.\d+)?)≈?\s.*\[sv (\d+:\d+(?:\.\d+)?)\]\s*$/gm)].map(m => [tid(m[2]), tid(m[1])]);
-  KARTA.forEach((p, i) => { if (i && (p[0] <= KARTA[i - 1][0] || p[1] < KARTA[i - 1][1])) throw new Error(`en/rader.txt: tiderna stiger inte vid ${p}`); });
+  KARTA.forEach((p, i) => { const q = KARTA[i - 1]; if (i && (p[1] < q[1] || (p[1] > q[1] && p[0] <= q[0]))) throw new Error(`en/rader.txt: tiderna stiger inte vid ${p}`); });
 }
-// styckvis linjärt från kolumn a till kolumn b; lutning 1 utanför
-const kartlagd = (a, b) => s => {
-  const K = KARTA, i = K.findIndex(p => p[a] > s);
-  if (i === 0) return s - K[0][a] + K[0][b];
-  if (i < 0) return s - K.at(-1)[a] + K.at(-1)[b];
-  const [p, q] = [K[i - 1], K[i]];
-  return p[b] + (s - p[a]) * (q[b] - p[b]) / (q[a] - p[a]);
+// Repris (funktagningen sjunger danspausen och sista refrängen två gånger): ett par med samma engelska tid som paret före men
+// tidigare svensk tid. Då spelas samma svenska bit en gång till; en svensk tid kan alltså ha flera engelska (forekomster).
+// Utan repris är allt som förut. Lutning 1 före första och efter sista paret.
+const forekomster = s => {
+  const K = KARTA, ut = [];
+  if (s < K[0][0]) ut.push(s - K[0][0] + K[0][1]);
+  for (let i = 0; i + 1 < K.length; i++) {
+    const [p, q] = [K[i], K[i + 1]];
+    if (q[1] > p[1] && s >= p[0] && s < q[0]) ut.push(p[1] + (s - p[0]) * (q[1] - p[1]) / (q[0] - p[0]));
+  }
+  if (s >= K.at(-1)[0]) ut.push(s - K.at(-1)[0] + K.at(-1)[1]);
+  return ut;
 };
-const svTillEn = s => kartlagd(0, 1)(s), enTillSv = s => kartlagd(1, 0)(s);
-const iHopp = s => KARTA.some((p, i) => i && p[1] === KARTA[i - 1][1] && s > KARTA[i - 1][0] && s < p[0]);   // svensk tid som hoppas över
+const iHoppet = s => KARTA.find(p => p[0] > s)[1];   // svensk tid i ett hopp: tiden där bilden klipper
+const svTillEn = s => forekomster(s)[0] ?? iHoppet(s), svTillEnSist = s => forekomster(s).at(-1) ?? iHoppet(s);
+const enTillSv = e => {
+  const K = KARTA; let i = -1;
+  K.forEach((p, j) => { if (p[1] <= e) i = j; });   // sista paret före e (efter ett hopp eller en repris: paret efter skarven)
+  if (i < 0) return e - K[0][1] + K[0][0];
+  if (i === K.length - 1) return e - K[i][1] + K[i][0];
+  const [p, q] = [K[i], K[i + 1]];
+  return p[0] + (e - p[1]) * (q[0] - p[0]) / (q[1] - p[1]);
+};
 // Beat-rutnätet i sang-klippt.m4a (klipptid = avsnittstid − 11 s), uppmätt med librosa: ca 102 bpm. Klippen är hela takter,
 // så samma rutnät håller över skarvarna (±0,06 s).
 const BEAT = 0.5758, BEAT0 = 0.22;   // tagning 2 (2026-11-05), uppmätt i sang-klippt.m4a, klipptid
@@ -446,12 +461,10 @@ function kor(render, DURATION, opt = {}) {
     if (!KARTA || !opt.sang) throw new Error('?en: scenen måste läsa kit.manus() och ange { sang } i kor()');
     const s0 = opt.sang[0], e0 = svTillEn(s0);
     tSv = t => enTillSv(e0 + t) - s0;
-    for (let i = ljudLista.length - 1; i >= 0; i--) {
-      const c = ljudLista[i];
-      if (iHopp(s0 + c.t)) ljudLista.splice(i, 1); else c.t = +(svTillEn(s0 + c.t) - e0).toFixed(3);
-    }
-    DURATION = svTillEn(s0 + DURATION) - e0;
-    opt = { ...opt, sang: [e0, svTillEn(opt.sang[1])] };
+    // ljuden flyttas med; de i ett hopp tas bort, de i en repris spelas en gång per gång
+    ljudLista.splice(0, Infinity, ...ljudLista.flatMap(c => forekomster(s0 + c.t).map(e => ({ ...c, t: +(e - e0).toFixed(3) }))));
+    DURATION = svTillEnSist(s0 + DURATION) - e0;
+    opt = { ...opt, sang: [e0, svTillEnSist(opt.sang[1])] };
   }
   const ram = t => {
     nu = tSv(t);
@@ -506,6 +519,6 @@ function motKamera(t, [t0, t1], { x0 = 960, x1 = x0, y0, y1, k0, k1, paus = 0 })
 }
 
 window.kit = { mjukaKlipp, ROT, W, H, FIGURER, MUS_AXEL, MUS_VILA, musArm, mot, musHand, clamp, lerp, mjuk, inUt, ut, over, del, el, bild, duk, kamera, figur, dorr, iFonster,
-  hopp, vagga, snurr, blink, prat, vinka, fastArm, benHopp, vagsak, manus, BEAT, BEAT0, takt, kor, EN, svTillEn, enTillSv,
+  hopp, vagga, snurr, blink, prat, vinka, fastArm, benHopp, vagsak, manus, BEAT, BEAT0, takt, kor, EN, X, svTillEn, enTillSv,
   backar, motKamera, ljud, LJUDFILER, BOIL, BUSS_RORELSE, bussGung, bussTut, bussStopp, bussStart, bussMotor, get lager() { return lager; }, get nu() { return nu; } };
 })();

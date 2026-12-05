@@ -43,7 +43,8 @@ window.ready = (async () => {
     $('ram').innerHTML = h; svepUt(0.5 + t / 1.6);
   };
   // Malin: filer som inte är inspelade än hoppas över (../../rost.txt)
-  const rost = []; for (const [n, t] of [['titta-4', 0.35], ['ett-blatt-tag-1', SVAR + 0.05], ['nu-aker-vi-1', NU]]) if ((await fetch(`${ROST}${n}.m4a`, { method: 'HEAD' })).ok) rost.push({ fil: `${ROST.slice(1)}${n}.m4a`, t, vol: 2.5 });
+  // engelska (?en): rösterna finns bara på svenska, så bara skogsljudet
+  const rost = []; if (!location.search.includes('en')) for (const [n, t] of [['titta-4', 0.35], ['ett-blatt-tag-1', SVAR + 0.05], ['nu-aker-vi-1', NU]]) if ((await fetch(`${ROST}${n}.m4a`, { method: 'HEAD' })).ok) rost.push({ fil: `${ROST.slice(1)}${n}.m4a`, t, vol: 2.5 });
   window.LJUD = [{ t: 0, fil: E + 'skogsljud/skogsljud-1.m4a', vol: 1.8, langd: 10.6, fade: 0.1, fadeIn: 0.8, loop: true },
     { t: T.rit[0], fil: E + 'krita-ritar/krita-ritar-1.m4a', vol: 0.6, langd: 2.4, fade: 0.5 }, { t: T.rit[0] + 1.9, fil: E + 'krita-ritar/krita-ritar-2.m4a', vol: 0.6, langd: T.rit[1] - T.rit[0] - 1.9, fadeIn: 0.5, fade: 0.4 },
     { t: SVAR + 0.1, fil: E + 'pling/pling-1.m4a', vol: 0.6, langd: 1.5, fade: 0.4 }, ...rost];

@@ -138,7 +138,7 @@ function kamera([z, cx, cy]) {
   $('kamera').setAttribute('transform', `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${z.toFixed(4)})`);
   // förgrundsgräset står på samma två ställen i hörnen och i samma storlek i varje bild (Sanna 2026-11-12: förgrunden konsekvent), följer inte kameran
   $('framgras').setAttribute('opacity', z >= 1.9 ? 0 : 1);   // i närbilder skymmer förgrundsgräset det man ska titta på
-  $('brus').nextElementSibling.setAttribute('scale', ((EN ? 2.5 : 5) / z).toFixed(2));   // EN: 2,5 px i bild (husregeln, Sanna 2026-11-21); den svenska filmen orörd
+  $('brus').nextElementSibling.setAttribute('scale', (2.5 / z).toFixed(2));   // 2,5 px i bild (CLAUDE.md, Sanna 2026-11-21; var 5, som 024). Svenska filmen ej omrenderad
 }
 const skarm = ([x, y]) => [KAM[1] + x * KAM[0], KAM[2] + y * KAM[0]];
 const iFig = ([x, fot], [px, py], s = GS) => [x + (px - 512) * s, fot + (py - L.FOTTER) * s];

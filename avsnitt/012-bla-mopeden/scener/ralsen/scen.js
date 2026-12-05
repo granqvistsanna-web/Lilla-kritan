@@ -13,10 +13,10 @@ const tillS = t => { const i = Math.max(0, Math.min(TID.length - 2, TID.findLast
   return ya + (yb - ya) * (u * u * (3 - 2 * u)) + h * u * (1 - u) * (LUTN[i] * (1 - u) - LUTN[i + 1] * u); };
 const tillT = s => { let a = T0, b = T1; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (tillS(m) < s) a = m; else b = m; } return (a + b) / 2; };
 const HOPP = [6.25];   // sångtid: räven poppar upp i hytten
-window.DURATION = T1 - T0; window.SANG = [T0, T1]; // få och låga effekter, där sången har plats
-window.LJUD = (SLUT ? [['rav-fniss', 128.5, .35], ['tuta-tut', 137.4, .3], ['tuta-tut', 137.95, .3]].map(([n, t, v]) => [n, t - T0, v]) : [['rav-gullig-2', tillS(3.95), 1.1], ['rav-gullig-3', tillS(4.5), 1.1], ['hopp-mjuk', 1.2, .3], ['hopp-mjuk', tillS(HOPP[0]), .5], ['landa-mjuk', tillS(HOPP[0] + 0.4), .4], ['tuta-tut', 6.3, .35], ['rav-fniss', 31.2, .4], ['vingflax', 37.2, .3], ['fagel-pip', 38.7, .3], ['strumpa', 42.2, .4], ['strumpa', 42.45, .35], ['plupp', 46.8, .25], ['plupp', 47.3, .25], ['hopp-mjuk', tillS(49.0), .35], ['landa-mjuk', tillS(49.8), .35], ['hopp-mjuk', tillS(50.0), .35], ['landa-mjuk', tillS(50.8), .35], 
+// få och låga effekter, där sången har plats (scenTid i ../varld.js: längd, sångbit, effekter; på engelska omräknade)
+scenTid(T0, T1, (SLUT ? [['rav-fniss', 128.5, .35], ['tuta-tut', 137.4, .3], ['tuta-tut', 137.95, .3]].map(([n, t, v]) => [n, t - T0, v]) : [['rav-gullig-2', tillS(3.95), 1.1], ['rav-gullig-3', tillS(4.5), 1.1], ['hopp-mjuk', 1.2, .3], ['hopp-mjuk', tillS(HOPP[0]), .5], ['landa-mjuk', tillS(HOPP[0] + 0.4), .4], ['tuta-tut', 6.3, .35], ['rav-fniss', 31.2, .4], ['vingflax', 37.2, .3], ['fagel-pip', 38.7, .3], ['strumpa', 42.2, .4], ['strumpa', 42.45, .35], ['plupp', 46.8, .25], ['plupp', 47.3, .25], ['hopp-mjuk', tillS(49.0), .35], ['landa-mjuk', tillS(49.8), .35], ['hopp-mjuk', tillS(50.0), .35], ['landa-mjuk', tillS(50.8), .35], 
   ['klonk', 63.3, .12], ['klonk', 66.9, .35], ['plupp', 67.7, .4], ['plupp', 68.0, .4], ['plupp', 68.3, .4], ['vingflax', 73.0, .4], ['fagel-pip', 73.8, .4], ['pick', 74.05, .5], ['plupp', 74.9, .4], ['pick', 75.05, .5], ['plupp', 75.9, .4], ['pick', 76.05, .5], ['plupp', 76.9, .4], ['mums', 78.5, .4], ['mums', 81.1, .35], ['moln-puff', tillS(88.2), .3]].map(([n, s, v]) => [n, tillT(s), v]))
-  .map(([n, t, vol]) => ({ fil: n.startsWith('rav-gullig') ? `assets/ljud/effekter/rav-gullig/${n}.m4a` : `assets/ljud/effekter/${n}/${n}-1.m4a`, t, vol, langd: 1.6 }));
+  .map(([n, t, vol]) => ({ fil: n.startsWith('rav-gullig') ? `assets/ljud/effekter/rav-gullig/${n}.m4a` : `assets/ljud/effekter/${n}/${n}-1.m4a`, t, vol, langd: 1.6 })));
 const PL = A + 'bakgrunder/ralsen/ralsen-ljusbla.jpg', TN = A + 'rekvisita/tunnelkulle/cut/tunnel-', SVEP = [], SVEPFARG = '#4FAE45';
 // plattan i två lager med rak skarv i horisonten (y 742): himlen och kullarna (#fjarran, glider långsammare, se kamera i ../varld.js) och marken som spåret ligger på
 const plattor = [-3, -2, -1, 0, 1, 2, 3].map(i => `<image href="${PL}" x="-1" width="2002" height="1116.5" preserveAspectRatio="none" transform="${i % 2 ? `translate(${(i + 1) * 2000} 0) scale(-1 1)` : `translate(${i * 2000} 0)`}"/>`).join('');
@@ -217,7 +217,7 @@ function tittut(s, a, b, c) { const upp = Math.max(puls(a, a + 0.24, b, b + 0.25
 function skratt(s) { const a = 100 - 4 * Math.cos(2 * Math.PI * NU); rav(s, R('jatteglad', 'skrattar', 1), { armar: [a, a] }); }
 
 window.seek = t => {
-  NU = Math.min(T0 + t, T1 - 0.01); const s = tillS(NU), nr = ID.findLastIndex(k => k[1] <= NU), id = ID[nr][0], b = BILDER.find(q => q.id === id), x = b.x(s), T = b.tunnel;
+  sattNu(t, T0, T1 - 0.01); const s = tillS(NU), nr = ID.findLastIndex(k => k[1] <= NU), id = ID[nr][0], b = BILDER.find(q => q.id === id), x = b.x(s), T = b.tunnel;
   document.querySelectorAll('.tunnel').forEach(e => { e.style.display = T ? '' : 'none'; }); $('tuva').style.display = T ? '' : 'none'; $('rokbakom').innerHTML = '';
   $('lina').style.display = LINID.includes(b.id) ? '' : 'none'; $('buske').style.display = b.id === '05f' ? '' : 'none';
   const skarv = i => b.id.startsWith('02') && i === 0 ? ombordGung() : STENID(b.id) ? stenLyft(i, x) : b.id === '07e' ? 8 * bump(80.35, 80.65, s) : b.id === '03c' ? 2.5 * Math.pow(Math.abs(Math.cos(Math.PI * s / BEAT)), 12) : 0;

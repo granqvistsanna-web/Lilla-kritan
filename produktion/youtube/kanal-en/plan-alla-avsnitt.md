@@ -186,7 +186,7 @@ Lyssnas först (Sanna, ca 5 min, listan i whisper-filen): `vov-ja`, `gnagg-nej`,
 | 2 | 059, 056, 046, 053 | B1, ljuden redan gjorda |
 | 3 | 023, 021, 022, 020 | B2; 020 sist i omgången (eget intro, L) |
 | 4 | 024, 058, 061, 026+027 (en session, delar `rum.js`) | 058 är L |
-| 5 | 028+029 (en session, delar leoparden), 062, 063, 064 | Kritans bok efter fas 0:s gemensamma kod |
+| 5 | 028+029 (en session, delar leoparden), 062, 063, 064 | Kritans bok efter fas 0:s gemensamma kod. **028 + 029 (5/12):** manus godkända, Shanny inspelad, `--snabb`-förhandsvisningar (4:26, 4:41) i Engelska-fliken; hej/hej då ur `spinn-gullig-en` (053), tack-pausen 1,0 s (`TACK_P`), 028:s hopp-paus 2,2 s (`HOPP_P`) |
 | 6 | 065, 066, 068, sedan 067 och 069 när de svenska är godkända | |
 
 Mixen (motsvarar *Djuren hittar på!*, namnet följer det nya introt: *Little Animal Stories!*) byggs när omgång 1–3 är klara.

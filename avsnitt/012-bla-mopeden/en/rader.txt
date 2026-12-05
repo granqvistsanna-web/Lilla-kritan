@@ -1,0 +1,39 @@
+# The Blue Song – engelska tagningen (Sanna 2026-12-05), en/sang.m4a, 2:16.0. Texten: en/suno.md.
+# Orden: whisper-cli large-v3-turbo (q5_0) med ordtider på hela mixen + korta fönster + spektrogram, ca ±0,2 s. Inte kontrollerad i örat.
+# ~ = räknat från takten (whisper slog ihop orden där). 107,6 bpm (librosa), slaget 0,5575 s, första slaget ~0,40.
+# Refrängerna sjungs likadant: refräng 2 = refräng 1 + 37,9 s, sista refrängen = refräng 1 + 95,6 s (det stämmer med orden whisper hittade).
+# Skillnader mot texten: inga gissningspauser alls (svaret kommer direkt efter ekot), refräng 2 börjar med ett långt "Bluuue!" och
+# "Blue, blue, blue" utdraget (3 slag per ord), dansdelen har ett extra "jump up high" i första hoppet, sista refrängen sjunger
+# "There's the blue, blue, blue, blue!" före "There's the blue train!", och mellanspelet är 8,5 s (inte 12 takter).
+0:00.1  Chug, 0:01.2 chug!  0:01.9 Choo-choo!
+0:03.3  Here comes the train!  0:05.1 (The blue train!)
+0:06.0  Rolling down the track,
+0:07.7  all aboard, let's go!  0:09.6 (Yeah!)
+0:10.4  REFRÄNG Blue, blue, blue!
+0:11.8  The train is coming through!
+0:14.3  Chug, chug, chug,  0:16.0 into the tunnel!
+0:17.5  Where is the train?  0:19.15 (Where?)  (tyst 0:19.6–0:21.0, 1,4 s, i stället för en takt)
+0:21.2  Peekaboo!  0:22.0 (Peekaboo!)
+0:22.9  There's the blue train!  0:26.2 Blue, blue, blue! (hålls till 0:28.4)
+0:28.5  What is blue?  0:29.7 (What is blue?)  0:30.9 A bluebird!  0:32.1 (Tweet, tweet!)  (paus 0:32.8–0:33.6, 0,8 s)
+0:33.6  What is blue?  0:34.7 (What is blue?)  0:35.8 A blue sock!  0:36.9 (Blue, blue!)  (paus 0:37.5–0:37.7)
+0:38.0  What is blue?  0:39.1 (What is blue?)  0:40.25 Blueberries!  0:41.5 (Yum, yum!)  (paus 0:41.85–0:42.85, 1 s)
+0:42.9  REFRÄNG Bluuue! (hålls)  0:44.2 Blue, 0:45.9 blue, 0:47.6 blue!
+~0:49.7 The train is coming through!  ~0:52.2 Chug, chug, chug,  ~0:53.9 into the tunnel!
+~0:55.4 Where is the train?  ~0:57.05 (Where?)  (tyst 0:57.6–0:59.0, 1,4 s)
+0:59.0  Peekaboo!  0:59.9 (Peekaboo!)  ~1:00.8 There's the blue train!  1:04.1 Blue, blue, blue! (hålls till ~1:06.3)
+1:06.3  (mellanspel, 8,5 s)
+1:14.8  Clap your hands!  1:16.05 (Clap, 1:16.5 clap!)
+1:17.2  Stomp your feet!  1:18.25 (Stomp, 1:18.75 stomp!)
+1:19.35 Cover your eyes!  1:20.7 Where are you?  1:21.9 Peekaboo!  1:22.8 Jump up high!  1:24.0 (Jump, 1:24.5 jump, 1:25.0 jump up high!)
+1:26.15 Wave hello!  1:27.2 (Hi, 1:27.7 hi!)
+1:28.35 Cover your eyes!  1:29.7 Where are you?  1:30.85 Peekaboo!  1:31.75 Jump up high!  1:32.9 (Jump, 1:33.3 jump!)
+1:34.8  Bluebirds!  1:35.7 (Tweet, tweet!)  1:36.95 Blue socks!  1:37.8 (Blue, blue!)
+1:38.9  Blueberries in my tummy,  1:40.95 and my tongue is blue!  1:43.05 (Wow!)  1:43.9 (Wow!)
+1:46.0  REFRÄNG Blue, blue, blue!  ~1:47.4 The train is coming through!  1:49.9 Chug, chug, chug,  1:51.5 into the tunnel!
+~1:53.1 Where is the train?  ~1:54.75 (Where?)  (tyst 1:55.8–1:56.8, 1 s)
+1:56.8  Peekaboo!  1:57.65 (Peekaboo!)
+1:58.7  There's the blue, blue, blue, blue!  2:01.1 There's the blue train!  2:02.7 Blue, blue, blue! (hålls till ~2:04.4)
+~2:05.0 Choo-choo!  2:06.5 Bye-bye, train!  2:09.3 See you again soon! (hålls till ~2:12.5)
+2:12.5  (instrumentalt slut, 2,6 s, tonas ut)
+2:15.1  slut (tyst från 2:15.3)

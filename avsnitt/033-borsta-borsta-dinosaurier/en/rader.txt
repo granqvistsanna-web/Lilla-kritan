@@ -1,0 +1,77 @@
+# Sångens rader med tider, engelska tagningen (en/sang.m4a, 2:16.0, Suno id fb2f826e, 2026-12-05; text i en/suno.md)
+
+Tagningen gjordes först som 030:s (kattens) men sjunger dinotexten, så den hör hemma här (flyttad 2026-12-05). en/sang-tagning1.m4a
+(e6c91955) är en äldre tagning och bara referens. Samma form som den svenska: varje refräng två gånger med "One more time!" emellan,
+sista refräng där alla borstar, dansmellanspel, frågan, paus, "There they are!", "Bye-bye!" och dansslut.
+
+Sångtid ur Whisper large-v3-turbo med ordtider via DTW (whisper-cli -mc 0 -nfa -dtw large.v3.turbo -ojf, i bitar om 40 s), minus
+0,2 s (DTW ligger ca 0,2 s efter insatsen, kontrollerat mot röstens energi i mitten av stereobilden), ca ±0,2 s. Den vanliga
+-ml 1 -sow-läsningen avrundar ordtiderna till hela sekunder i den här tagningen, därför DTW. Sången klipps aldrig.
+Tempo 144 bpm (librosa: ett slag 0,416 s, en takt 1,66 s; jämnt hela låten). Varje rad och eko tar ungefär en halv takt.
+Scenen dansar på halva tempot (slaget 0,832 s), lugnare än 144 i hela slag.
+Tider med ~ är räknade ur takten och ur samma ställe i de andra varven (DTW tappar en del ekon). Lyssna och rätta dem.
+Avsnittstid = sångtid + introts längd − 0,4 (som den svenska).
+
+~0:01.9 It's time to brush our teeth! (Brush our teeth! 0:04.3)
+0:05.2  It's time to brush our teeth! (Brush our teeth! 0:07.5)
+
+# The purple dino
+0:08.6  Here comes the purple dino! (Hi, purple dino! 0:10.9)
+0:12.6  Open wide! (Open wide! 0:14.2)
+0:15.6  (mellanspel, bara ca 2,6 s: lila dinons ljud läggs här)
+0:18.2  Brush, brush, brush your teeth! (Brush, brush! 0:20.2)
+0:20.8  Brush the top! (Brush the top! 0:21.8)
+~0:22.5 Brush the bottom! (Brush the bottom! 0:23.4)
+0:24.1  One more time! (One more time! 0:25.4)
+0:27.9  Brush, brush, brush your teeth! (Brush your teeth! 0:28.8, Brush, brush! 0:30.0)
+0:30.6  Brush the top! (Brush the top! 0:31.6)
+0:32.3  Brush the bottom! (Brush the bottom! 0:33.2)
+0:33.9  Nice clean teeth! (Hooray! 0:35.7)
+
+# The red dino
+0:38.0  Here comes the red dino! (Hi, red dino! 0:40.2)
+0:42.0  Open wide! (Open wide! 0:43.6)
+0:45.2  (mellanspel, ca 4,0 s: röda dinons ljud, den roliga scenen)
+0:49.2  Brush, brush, brush your teeth! (Brush, brush! 0:51.2)
+0:51.8  Brush the top! (Brush the top! 0:52.8)
+0:53.5  Brush the bottom! (Brush the bottom! 0:54.4)
+0:55.1  One more time! (One more time! 0:56.5)
+0:59.0  Brush, brush, brush your teeth! (Brush, brush! 1:01.0)
+1:01.7  Brush the top! (Brush the top! 1:02.6)
+1:03.3  Brush the bottom! (Brush the bottom! 1:04.2)
+1:04.9  Nice clean teeth! (Hooray! 1:06.6)
+
+# The blue dino
+1:09.0  Here comes the blue dino! (Hi, blue dino! 1:11.2)
+1:13.0  Open wide! (Open wide! 1:14.5)
+1:16.2  (mellanspel, ca 4,0 s: blå dinons ljud)
+1:20.2  Brush, brush, brush your teeth! (Brush, brush! 1:22.2)
+1:22.7  Brush the top! (Brush the top! 1:23.7)
+1:24.4  Brush the bottom! (Brush the bottom! ~1:25.3)
+1:26.0  One more time! (One more time! ~1:27.4)
+1:29.8  Brush, brush, brush your teeth! (Brush, brush! 1:31.9)
+~1:32.6 Brush the top! (Brush the top! ~1:33.5)
+1:34.2  Brush the bottom! (Brush the bottom! 1:35.0)
+1:35.7  Nice clean teeth! (Hooray! 1:37.4)
+
+# All three (kommer direkt efter "Hooray!", utan lucka)
+1:38.8  Everybody brush your teeth! (Brush, brush! 1:39.9)
+1:40.6  Brush the top! (Brush the top! 1:41.4)
+1:42.2  Brush the bottom! (Brush the bottom! 1:43.1)
+1:43.8  Nice clean teeth! ("teeth" hålls ut, Hooray! 1:47.2)
+
+1:48.45 (dansmellanspel, ca 5 s, fullt gung, ingen sång)
+1:53.4  Where are those teeth?   (slutar ca 1:54.8)
+1:54.8  (paus, ca 1,8 s, inte 4 s)
+1:56.6  There they are!   (inget eko hörs, slutar ca 1:57.4)
+1:59.2  Bye-bye!   (inget eko hörs)
+~2:01.4 (dansslut, fullt gung i ca 12 s, ingen sång)
+2:13.8  (musiken slutar, filen är 2:16.0)
+
+## Avvikelser från texten och från den svenska tagningen
+- Pausen efter "Where are those teeth?" är ca 1,8 s (från frågans slut till svaret), inte 4 s. Bilden följer sången.
+- Mellanspelet efter första versen är bara ca 2,6 s (vers 2 och 3: ca 4 s). Där hinner lila dinons ljud och borsten nästan gå i varandra.
+- Ekona till "There they are!" och "Bye-bye!" hörs inte (eller mycket svagt); "Bye-bye!" sjungs en gång.
+- I andra varvet av första refrängen sjungs ett extra "Brush your teeth!" (0:28.8) före "Brush, brush!".
+- Dansslutet är ca 12 s (svenska 033: ca 7 s, 030: 22 s) och dansmellanspelet ca 5 s (svenska: ca 4 s).
+- Alla tre färgerna hörs rätt: purple dino, red dino, blue dino.

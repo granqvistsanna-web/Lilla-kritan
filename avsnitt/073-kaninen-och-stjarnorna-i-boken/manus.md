@@ -11,7 +11,7 @@ Den fjärde vinterboken i **Kritans bok** ([`format/kritans-bok.md`](../../forma
 | 3 · Röst | ✅ godkänd av Sanna 2026-12-04 (*"yes approved"*). Malins tagning 1 gjord 2026-12-04 (Eleven **v4**, en tagning, 90,6 s), delad i 39 filer med `dela-tagning.py`, toppnormaliserad −3 dBFS, kontrollerad med whisper. Original, inspelningsskript och odelade i `produktion/ljud-original/roster/073/`. | `assets/ljud/roster/kaninen-och-stjarnorna-i-boken/` |
 | 4 · Ljud | ✅ godkänd av Sanna 2026-12-04 (*"Ja, stjärnfall 2"*). Ett nytt ljud, `stjarnfall` 1–3 (CC0, Openverse 2026-12-04), resten finns (064:s kaninljud, `maansken`, `tindra`, `glimt`, `knarr-sno`). Matta `skog-lugn-1-sus` | [`ljud-effekter.md`](ljud-effekter.md), [`ljud/provlyssna-073.m4a`](ljud/provlyssna-073.m4a) |
 | 5 · Animatik | ✅ godkänd av Sanna 2026-12-04 ("Ja, grind 6"). 41 bilder i three.js-boken, 3:10 (räknat ur röstlängderna, `GLES` 1,1, gisspauser 3 s). Sanna 2026-12-04 *"sleeping position looks odd … custom flow image with bunny + duvet"*: kaninen under täcket är en Flow-bild (tagning 1 av 4, ögonen i kod när den är vaken), liggande i snön samma Flow-bild utan täcket (`kanin-ligger.png`, samma läge före och efter täcket) | [`storyboard/`](storyboard/storyboard.md), `storyboard/animatik.mp4`, feedbacksidan #073 |
-| 6 · Förhandsvisning | pågår (Sanna 2026-12-04 "Ja, grind 6"). Sanna 2026-12-04 *"match bunny laying down before and after cover, same position"*: liggande utan täcket är nu samma Flow-bild med täcket borttaget (tagning 3) ; djuren och månen fick ögon, fler små stjärnor, kritans vanliga linjefärg. Snabb förhandsvisning `film/forhandsvisning-073.mp4` (197 s) uppe på feedbacksidan 2026-12-04, väntar på Sannas svar | `scener/boken/`, feedbacksidan #073 |
+| 6 · Förhandsvisning | pågår (Sanna 2026-12-04 "Ja, grind 6"). Sanna 2026-12-04 *"match bunny laying down before and after cover, same position"*: liggande utan täcket är nu samma Flow-bild med täcket borttaget (tagning 3) ; djuren och månen fick ögon, fler små stjärnor, kritans vanliga linjefärg. Snabb förhandsvisning `film/forhandsvisning-073.mp4` (197 s) uppe på feedbacksidan 2026-12-04. Feedback 2026-12-05: stjärnfallet är nu den tredje stjärnan med svans och utan gnistor, månen reagerar (ny rad 18b, 2,4 s), kaninen tippar över med klipp i landningen; nya bitarna inklistrade i förhandsvisningen (fix 1). Öppet: Malins nya replik, fågeln och ekorren går och lägger sig (bo och hål i trädet) | `scener/boken/`, feedbacksidan #073 |
 
 ## Kort
 
@@ -86,7 +86,8 @@ Lugnast av vinterböckerna: kvällsljud, få rörelser, mjukt blinkande.
 | 15 | Helbild på himlen, stjärnan blinkar. Klistermärket 1 | En stjärna. | `glimt` |
 | 16 | Ansats, kaninen hoppar, en ny stjärna tänds **på "blink"**. Klistermärket 2 | Hopp, hopp … blink! Två stjärnor. | `knarr-sno-1`, `glimt` |
 | 17 | Samma, en tredje stjärna **på "blink"**. Klistermärket 3 | Hopp, hopp … blink! Tre stjärnor! | `knarr-sno-2`, `glimt`, `kanin-ny-jippi-1` |
-| 18 | Kaninen hoppar en gång till, men nu lossnar en stjärna och faller över himlen. Kaninen följer den med blicken. **Paus 1 s** | Oj! En stjärna som faller! | `glitter` långt och svagt |
+| 18 | Kaninen hoppar en gång till: **den tredje stjärnan** lossnar och glider snett ner över himlen bakom kullen, med en lång ljus svans, inga gnistor. Månen gör stora ögon. Kaninen följer den med blicken. **Paus 1 s** | Oj! En stjärna som faller! | `stjarnfall-2` svagt |
+| 18b | Närbild på månen: stora ögon och rund mun, sedan ett stort leende och en liten gungning (Sanna 2026-12-05 *"add reaction from moon"*) | – | `glimt` svagt |
 | 19 | Närbild, kaninen blinkar förtjust, öronen vippar | Vad fint! | `kanin-ny-fortjust-2` |
 | 20 | Kameran glider ner till snön, månskenet över den | Titta, i snön. | – |
 | 21 | Halvbild: de tre spåren syns tydligt i månljuset, alla på en gång | Spår! Någon har gått här. | `glimt` |
@@ -97,7 +98,7 @@ Lugnast av vinterböckerna: kvällsljud, få rörelser, mjukt blinkande.
 | 26 | Närbild på de sista spåren, de går rakt till stubben. Kaninen tittar ner, ser förvånad ut | Och de här spåren går till stubben. | `kanin-ny-fragande-2` |
 | 27 | Kaninen tittar på sina fötter och lyfter ena foten. **Paus 1 s**, sedan Malin | Ha ha! Det är kaninens egna spår! | `kanin-ny-fniss-1` |
 | 28 | Närbild på spåren: de två långa glimtar, sedan de två små | Två långa och två små. | `glimt` × 2 |
-| 29 | Kaninen skuttar tillbaka till stubben, gäspar och lägger sig på sidan i snön. Sedan hackar den till: brr | Oj, snön är kall att sova i. | `knarr-sno-1`, `kanin-ny-brr-1` |
+| 29 | Halvbild: kaninen skuttar tillbaka till stubben, gäspar, hukar och tippar över på sidan. **Klipp** till liggande i landningen (Sanna 2026-12-05 *"improve transition to laying down"*). Sedan hackar den till: brr | Oj, snön är kall att sova i. | `knarr-sno-1`, `knarr-sno-2` i landningen, `kanin-ny-brr-1` |
 | 29b | Kritan ritar något stort och fyrkantigt på snön bredvid kaninen. **Gisspaus 3 s** | Kritan ritar något mjukt. Vad blir det? | `krita-ritar` |
 | 29c | Täcket fylls i och glider över kaninen. Kaninen myser, öronen sjunker | Ett täcke! Varsågod, kaninen. | `glitter`, `prassel-tyg`, `kanin-ny-mmm-1` |
 | 29d | Närbild, kaninen nickar under täcket | Tack, kritan! *(rad 14:s tagning)* | `kanin-tack-1` |

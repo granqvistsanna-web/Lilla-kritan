@@ -135,7 +135,7 @@ function kamera([z, cx, cy]) {
   // förgrundsgräset: lätt parallax, flyttar sig 12 % mer än scenen och är lite större i nära bild
   $('framgras').setAttribute('transform', `translate(${(1.12 * tx - 0.06 * 960 * (z - 1)).toFixed(2)} ${(1.12 * ty - 0.06 * 1080 * (z - 1)).toFixed(2)}) scale(${(z * 1.06 - 0.06).toFixed(4)})`);
   $('framgras').setAttribute('opacity', z >= 1.9 ? 0 : 1);   // i närbilder skymmer förgrundsgräset det man ska titta på
-  $('brus').nextElementSibling.setAttribute('scale', ((EN ? 2.5 : 5) / z).toFixed(2));   // EN: 2,5 px i bild (husregeln, Sanna 2026-11-21); den svenska filmen orörd
+  $('brus').nextElementSibling.setAttribute('scale', (2.5 / z).toFixed(2));   // 2,5 px i bild (CLAUDE.md, Sanna 2026-11-21; var 5, som 024). Svenska filmen ej omrenderad
 }
 const skarm = ([x, y]) => [KAM[1] + x * KAM[0], KAM[2] + y * KAM[0]];
 const iFig = ([x, fot], [px, py], s = GS) => [x + (px - 512) * s, fot + (py - L.FOTTER) * s];

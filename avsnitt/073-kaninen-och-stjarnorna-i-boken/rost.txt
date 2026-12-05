@@ -37,3 +37,8 @@
 35-hej-da-stjarnorna  [warmly] Hej då, stjärnorna!
 36-hej-da-fageln-ekorren  [warmly] Hej då, fågeln! Hej då, ekorren!
 37-hej-da-kaninen  [happy] Och hej då, kaninen! Vi ses!
+28b-lagga-dig-och-sova  [curious] Ska du lägga dig och sova nu, kaninen?
+28c-ett-litet-bo  [warmly] Fågeln ska också sova. Kritan ritar ett litet bo av kvistar.
+28d-ett-fagelbo  [happy] Ett fågelbo! God natt, fågeln.
+28e-hal-i-tradet  [warmly] Och ekorren sover i ett hål i trädet. God natt, ekorren.
+31-skont-under-tacket  [curious] Är det skönt under täcket, kaninen?

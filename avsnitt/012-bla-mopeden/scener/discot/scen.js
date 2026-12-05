@@ -1,6 +1,6 @@
 // 012 Blå sången, scen discot (09a–11b, sångtid 88,9–117,4, nya sången 2026-12-01). Orden: ../../rader.txt.
 const S0 = 88.9, SLUT = 117.4, D = '../../storyboard-v2/lager/', DX = { tilda: 400, rav: 960, pim: 1520 }, GOLV = 985;
-window.DURATION = SLUT - S0; window.SANG = [S0, SLUT]; window.LJUD = [[112.2], [113.3], [114.3], [115.6]].map(([t]) => ({ fil: 'assets/ljud/effekter/plupp/plupp-2.m4a', t: t - S0, vol: 0.3, langd: 1 }));
+scenTid(S0, SLUT, [[112.2], [113.3], [114.3], [115.6]].map(([t]) => ({ fil: 'assets/ljud/effekter/plupp/plupp-2.m4a', t: t - S0, vol: 0.3, langd: 1 })));
 document.querySelector('defs').insertAdjacentHTML('beforeend', `<linearGradient id="kagla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="flack"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`);
 $('platta').innerHTML = `<image href="${D}disco-bla.png" width="1920" height="1080"/>`;
 $('ljus').innerHTML = `<g id="kaglor"></g><path d="M960 -40V60" stroke="#fff" stroke-width="5"/><image href="${D}discokula-bla.png" x="875" y="-8" width="170" height="222"/><g id="glimt"></g>`;
@@ -50,7 +50,7 @@ const nara = (n, s, upp, x, k, dy, ner, ki) => { const kik = puls(ki[0], ki[0] +
 
 // Dansen (Sanna 2026-12-01 "more fluid character dances", receptet i lk-figur 3c som i 006): alla tre i en enda helbild hela tiden. Tyngden landar på slaget,
 // andra foten lyfts, armar, huvud och svans kommer lite efter (riggens dansa). Klapp, stampa, hoppa och vinka läggs ovanpå gunget och glider in över 0,4 s.
-const SLAGNR = s => (s - TAKT0) / BEAT, FORS = { tilda: -0.05, rav: 0, pim: 0.05 };
+const SLAGNR = s => FAS(s), FORS = { tilda: -0.05, rav: 0, pim: 0.05 };
 function steg(L, s, amp = 1, hurra = 0) {
   const x = SLAGNR(s), g = Math.sin(Math.PI / 2 * Math.cos(Math.PI * x)), ner = (1 + Math.cos(2 * Math.PI * x)) / 2, p = L.ROR.dansa(1 + (((x / 2 + 0.25) % 1) + 1) % 1)[1];
   const e = Math.cos(Math.PI * (x - 0.22)), ee = Math.cos(Math.PI * (x - 0.4));
@@ -96,7 +96,7 @@ const SPEL = {
   '10e': s => { const t = puls(116.45, 116.7, 117.3, 117.6, s); for (const n of AL) fig(n, s, { ...U(n, 'glad', 'jatteglad', 1), ...TUNGA(t) }, {}, lerp(960, DX[n], 0.95), 1215, 0.82, dans(s, 0.3)); kamera(1.1, 960, 590); },
 };
 window.seek = t => {
-  const s = NU = Math.min(S0 + t, SLUT), i = KL.findLastIndex(k => k <= s), id = ID[Math.max(0, i)];
+  const s = sattNu(t, S0, SLUT), i = KL.findLastIndex(k => k <= s), id = ID[Math.max(0, i)];
   $('over').innerHTML = ''; for (const f of Object.values(F)) f.vis(false); $('tagbild').style.display = 'none';
   ljus(s); SPEL[id](s);
   // danstecknet: slås upp på sin rad

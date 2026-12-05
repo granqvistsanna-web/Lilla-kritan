@@ -35,6 +35,8 @@ Egna uppladdningar på **Tiny Crayon TV**. YouTubes flerspråkiga ljudspår (eng
 | 065 Våren i boken (Spring) | klar (5:26) | `miniatyr-bok-en.png` (Kritans bok, ingen längd) | ✅ klar 5 dec (första kapitlet "A book! It's spring", boken är introt) | |
 | 064 Vintern i boken (Winter) | `--snabb`-förhandsvisning (6:08), QA ren 5 dec (topp fixad: −1,6 dBTP), väntar på Sannas ja till slutrendering i molnet | `miniatyr-bok-en.png` (Kritans bok, ingen längd) | ✅ klar 5 dec (kapitel mätta mot röstfilerna; stickprova efter slutrenderingen), fågelkrediten med | |
 | 066 Kaninen och vanten i boken (The Mitten) | förhandsvisning `--snabb` (5:35), QA ren 5 dec, väntar på Sannas granskning före slutrendering i molnet | `miniatyr-bok-en.png` (Kritans bok, "Learn About Winter", "Mitten") | ✅ 5 dec (kapitel ur förhandsvisningen, tiderna är kodstyrda: kolla på slutfilmen) | |
+| 028 Leoparden bygger i sanden (Sandcastles) | förhandsvisning `--snabb` (4:26) i Engelska-fliken 5 dec, QA 5 dec; slutrendering i molnet på Sannas ja | saknas | saknas | |
+| 029 Leoparden plockar äpplen (Apple Picking) | förhandsvisning `--snabb` (4:41) i Engelska-fliken 5 dec, QA 5 dec; slutrendering i molnet på Sannas ja | saknas | saknas | |
 
 Bilderböckernas engelska miniatyrer har titeln och YouTube-titeln i `verktyg/miniatyr.html` (*… with the Lamb | Little Animal Stories – … | Tiny Crayon TV*) och längden ur slutfilmen (4 dec kväll); ändras filmen till en annan hel minut, ändra `tid` och rendera om. Kapitlen börjar med kritan vid 0:00 (introt ingår, YouTube kräver minst 10 s per kapitel).
 

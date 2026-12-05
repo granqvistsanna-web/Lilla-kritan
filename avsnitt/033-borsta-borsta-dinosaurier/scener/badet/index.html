@@ -217,17 +217,28 @@ const KAWAII = (n, k) => ({ ...ANS(n, 'glad'), kawaii: k });
 // Versen för figur a (1 katten, 2 kaninen, 3 pandan): a0 kommer in · a1 gapa · a2 mellanspel · a3–a5 första varvet (skrubba, uppe, nere)
 // · ae "En gång till!" · a3b–a5b andra varvet · a6 "Rena tänder!". 50–53 alla tre borstar · 60 dansmellanspel · 61 lugnar sig, stängda
 // munnar · 41 frågan · 42a–c tre ansikten · 43 "Hej då!" · 44 dansslutet · 45 svart efter musikens sista slag.
-const TIDER = [['00', 0],
+const TIDER_SV = [['00', 0],
   ['10', 10.6], ['11', 16.2], ['12', 18.7], ['13', 23.4], ['14', 26.4], ['15', 28.9], ['1e', 31.3], ['13b', 33.5], ['14b', 36.2], ['15b', 38.9], ['16', 41.3],
   ['20', 44.6], ['21', 48.6], ['22', 51.0], ['23', 55.6], ['24', 59.0], ['25', 61.2], ['2e', 63.6], ['23b', 65.7], ['24b', 68.7], ['25b', 71.1], ['26', 73.5],
   ['30', 77.0], ['31', 81.0], ['32', 83.2], ['33', 87.9], ['34', 90.8], ['35', 93.4], ['3e', 95.9], ['33b', 97.8], ['34b', 100.8], ['35b', 103.3], ['36', 105.7],
   ['50', 107.7], ['51', 110.8], ['52', 113.3], ['53', 115.5], ['60', 118.0], ['61', 120.8], ['41', 122.0], ['42a', 126.2], ['42b', 126.9], ['42c', 127.6],
   ['43', 128.9], ['44', 133.0], ['45', 139.5]];
-const DURATION = 139.96;                              // sångens längd
+const DURATION_SV = 139.96;                              // sångens längd
+// Engelska (?en, render.mjs --en): tiderna ur ../../en/rader.txt (en/sang.m4a, 2:16.0, 144 bpm). Samma rader och samma bilder, bara
+// tiderna, takten (dansen på halva tempot, ett slag 0,832 s), ekona (HEJ, GLANS) och dansslutets rader är andra. Sången klipps aldrig.
+// Kopiera blocket till de andra borstsångerna (031): byt bara tiderna. Utan ?en är allt som förut.
+const EN = new URLSearchParams(location.search).has('en');
+const TIDER_EN = [['00', 0],
+  ['10', 8.6], ['11', 12.6], ['12', 15.6], ['13', 18.2], ['14', 20.8], ['15', 22.5], ['1e', 24.1], ['13b', 27.9], ['14b', 30.6], ['15b', 32.3], ['16', 33.9],
+  ['20', 38.0], ['21', 42.0], ['22', 45.2], ['23', 49.2], ['24', 51.8], ['25', 53.5], ['2e', 55.1], ['23b', 59.0], ['24b', 61.7], ['25b', 63.3], ['26', 64.9],
+  ['30', 69.0], ['31', 73.0], ['32', 76.2], ['33', 80.2], ['34', 82.7], ['35', 84.4], ['3e', 86.0], ['33b', 89.8], ['34b', 92.6], ['35b', 94.2], ['36', 95.7],
+  ['50', 98.8], ['51', 100.6], ['52', 102.2], ['53', 103.8], ['60', 108.45], ['61', 112.2], ['41', 113.4], ['42a', 116.6], ['42b', 117.4], ['42c', 118.2],
+  ['43', 119.0], ['44', 121.44], ['45', 133.8]];
+const TIDER = EN ? TIDER_EN : TIDER_SV, DURATION = EN ? 136.0 : DURATION_SV;
 const RAD = TIDER.map(([id, s], i) => ({ id, s, d: (TIDER[i + 1]?.[1] ?? DURATION) - s })), T = Object.fromEntries(RAD.map(r => [r.id, r]));
-const TAKT = 2.45 / 4;                               // ett slag (en takt är 2,45 s)
-const HEJ = [4.1, 2.4, 2.9];                         // ekot "Hej, …!" in i raden a0: 0:19.0, 0:51.0, 1:22.7 (där vinkar figuren)
-const GLANS = [1.1, 1.1, 1.1, 1.3];                  // "Hurra!" in i raden "Rena tänder!": 0:47.2, 1:19.7, 1:51.6 och sista refrängen 2:01.5
+const TAKT = EN ? 2 * 0.416 : 2.45 / 4;                              // ett slag (en takt är 2,45 s)
+const HEJ = EN ? [2.3, 2.2, 2.2] : [4.1, 2.4, 2.9];                        // ekot "Hej, …!" in i raden a0: 0:19.0, 0:51.0, 1:22.7 (där vinkar figuren)
+const GLANS = EN ? [1.8, 1.7, 1.7, 3.4] : [1.1, 1.1, 1.1, 1.3];                 // "Hurra!" in i raden "Rena tänder!": 0:47.2, 1:19.7, 1:51.6 och sista refrängen 2:01.5
 const LJUD_IN = 0.7;                                 // djurets ljud in i mellanspelet (rad 12, 22, 32)
 const GANGFART = 255, STEGTAKT = 0.6;                // lugn promenad (runda 4: hälften så fort): px per sekund i scenen, och stegens takt mot riggens gång
 
@@ -450,7 +461,7 @@ S['43'] = (tl, d) => ({ kam: K_HEL, tub: null, dansare: dansare(tl, 'vila'),
   figs: rad3(n => LER(n), n => POS(n, vink(tl - 0.1 - 1.05 * n, n, 1.85, n === 2 ? 1 : 0))) });
 // Dansslutet i discot (013:s discoplatta och kula omfärgade till turkost i kod): nio rader om fyra slag, grupprader och ett solo var.
 // Kritirisen sluter sig runt kaninen de sista 3 s (under sista raden), stängd på musikens sista slag.
-const SLUT = [['vifta', null], ['hoppa', null], ['armar', null]];   // dansslutet är bara ca 7 s här (030: 22 s): tre rader, inga solon
+const SLUT = EN ? [['vifta', null], ['hoppa', null], ['vifta', null], ['armar', null]] : [['vifta', null], ['hoppa', null], ['armar', null]];   // dansslutet är bara ca 7 s här (030: 22 s): tre rader, inga solon
 const IRIS = 2.9, ANSY = MARK + FRAM - SK * 455;
 S['44'] = (tl, d) => { const sista = tl > d - IRIS - 0.3, st = dansbild(tl, SLUT);
   // QA 2026-11-12 ("visually engaging and not too slow"): dansslutet stod i samma helbild hela vägen; kameran går nu lugnt in mot de tre

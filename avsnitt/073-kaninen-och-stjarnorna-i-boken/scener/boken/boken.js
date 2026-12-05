@@ -76,7 +76,7 @@ const [[FX0, FY0], [FX1, FY1]] = FALLBANA, FDX = FX1 - FX0, FDY = FY1 - FY0, FL 
 const SVANS = (() => { const c = duk(1024, 96), q = c.getContext('2d'), g = q.createLinearGradient(0, 0, 1024, 0);
   g.addColorStop(0, 'rgba(255,236,170,0)'); g.addColorStop(0.55, 'rgba(255,240,190,0.45)'); g.addColorStop(1, 'rgba(255,248,215,1)');
   q.filter = 'blur(5px)'; q.fillStyle = g; q.beginPath(); q.moveTo(0, 48); q.quadraticCurveTo(700, 30, 1010, 22); q.arc(1010, 48, 26, -Math.PI / 2, Math.PI / 2); q.quadraticCurveTo(700, 66, 0, 48); q.fill();
-  const m = U.pa(tex(c), 0.05, FX0, FY0, 0.017, SVW); m.rotation.y = Math.atan2(-FDY, FDX); m.material.transparent = true; m.material.depthWrite = false; m.castShadow = false;
+  const m = U.pa(tex(c), 0.05, FX0, FY0, 0.017, SVW); m.rotation.z = Math.atan2(FDY, FDX); Object.assign(m.material, { transparent: true, depthWrite: false, alphaTest: 0.01, alphaToCoverage: false });   // pa: kortet ligger med rotation.x, så det vrids i planet med rotation.z (förut .y: svansen stod snett ut och syntes inte) m.castShadow = false;
   Object.assign(m.material, { emissive: new THREE.Color(0.9, 0.85, 0.65), emissiveMap: m.material.map }); m.material.needsUpdate = true; return m; })();
 FALLSTJ.castShadow = false;
 // månen och stjärnorna lyser själva (annars blev månen mörkbrun i kvällsljuset före månskenet)
@@ -198,7 +198,7 @@ function himlen(t) {
   MANEN.material.map = MANEN.material.emissiveMap = oj ? MANE_OJ : glad ? MANE_GLAD : MANE_N;
   MANEN.visible = t >= MANE_KLAR - 0.05; MANEN.scale.setScalar(1 + 0.05 * bump(MANE_KLAR - 0.05, MANE_KLAR + 0.4, t, 0.12) + 0.05 * bump(M('34') + 0.15, M('34') + 0.7, t, 0.15)
     + 0.06 * bump(OJ, OJ + 0.45, t, 0.12) + 0.05 * bump(GLAD, GLAD + 0.45, t, 0.12));
-  MANEN.rotation.y = 0.1 * bump(GLAD, GLAD + 1.6, t, 0.3) * Math.sin((t - GLAD) * 6);
+  MANEN.rotation.z = 0.1 * bump(GLAD, GLAD + 1.6, t, 0.3) * Math.sin((t - GLAD) * 6);
   STJARNOR.forEach((m, i) => { const a = TANDS[i]; m.visible = t >= a - 0.02 && !(i === 2 && t >= FALLA[0]); if (!m.visible) return;   // den tredje är den som faller
     const hej = bump(M('35') + 0.1 + 0.4 * i, M('35') + 0.55 + 0.4 * i, t, 0.12);
     m.scale.setScalar(Math.max(0.01, (i ? reser((t - a) / 0.3) : 1) * (1 + 0.04 * Math.sin(t * 2.1 + i * 2)) * (1 + 0.12 * hej)));
@@ -207,7 +207,7 @@ function himlen(t) {
     m.scale.setScalar(Math.max(0.01, reser(u) * (0.75 + 0.25 * Math.sin(t * m.userData.fart + m.userData.fas)))); });
   const u = k01((t - FALLA[0]) / FALLTID), e = u * u * (3 - 2 * u) * 0.3 + u * 0.7, k = 1 - mjuk((u - 0.75) / 0.25);
   FALLSTJ.visible = t >= FALLA[0] && u < 1;
-  if (FALLSTJ.visible) { FALLSTJ.position.set(FX0 + FDX * e, -0.016, FY0 + FDY * e); FALLSTJ.scale.setScalar(Math.max(0.01, k)); FALLSTJ.rotation.y = -1.2 * e; }
+  if (FALLSTJ.visible) { FALLSTJ.position.set(FX0 + FDX * e, -0.016, FY0 + FDY * e); FALLSTJ.scale.setScalar(Math.max(0.01, k)); FALLSTJ.rotation.z = -1.2 * e; }
   // svansen: från stjärnan bakåt längs banan, högst SVW lång; när stjärnan är borta drar svansen ihop sig mot slutet och tonar (0,7 s)
   const hu = e * FL, ef = mjuk((t - FALLA[1]) / 0.7), sv = Math.max(0, hu - SVW), sva = lerp(sv, hu, ef), len = hu - sva;
   SVANS.visible = t >= FALLA[0] && len > 0.004 && ef < 1;
@@ -277,6 +277,7 @@ for (const r of RAD) {
   if (r.id === '02') continue;
   if (r.id === '38') { KAM.slutet(r.s, U.insida); continue; }
   if (r.id === '08') { glid(FRAM[1] - 0.1, 1.1, 'halv', g); forra = 'halv' + r.st.plats; continue; }   // följer kaninen när den skuttat fram (stubbens vy från rad 07)
+  if (r.id === '29') { vy(r.s, 'halv', v3(PLATS.stubbe[0], SIDA, PLATS.stubbe[1])); vy(LAGG[1], namn, g); forra = key; continue; }   // klipp i landningen (Sanna 2026-12-05 "improve transition to laying down")
   if (key === forra) continue; forra = key;
   if (GLID[r.id]) glid(r.s + GLID[r.id][0], GLID[r.id][1], namn, g); else vy(r.s, namn, g);
 }

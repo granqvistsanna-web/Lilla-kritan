@@ -9,10 +9,14 @@
 # `node scener/render.mjs intro --en`) → film/avsnitt-006-en.mp4, med en/sang.m4a (oklippt, bara slutet tonas ut som i den svenska)
 # och scenernas -en-filer. Storyboardens tider görs om till den engelska tagningen med samma karta som kit.js (paren i en/rader.txt);
 # bilder i ett hopp i kartan (15e, klappet, som den engelska tagningen saknar) faller bort. Utan `en` är allt som förut.
+# Funkversionen: `film/satt-ihop.sh en-funk [--snabb]` efter `render.mjs … --en=funk` → film/avsnitt-006-en-funk.mp4, med
+# en/sang-funk.m4a och en/rader-funk.txt och scenernas -en-funk-filer (introt är det engelska). Reggaeversionen rörs inte.
 set -e
 cd "$(dirname "$0")/.."
 X=; SANG=sang-klippt.m4a; UT=film/avsnitt-006-grovklipp.mp4
+RADER=en/rader.txt; ENSANG=en/sang.m4a; IX=-en
 [ "$1" = en ] && { X=-en; UT=film/avsnitt-006-en.mp4; shift; }
+[ "$1" = en-funk ] && { X=-en-funk; UT=film/avsnitt-006-en-funk.mp4; RADER=en/rader-funk.txt; ENSANG=en/sang-funk.m4a; shift; }
 T=film/.tmp$X; rm -rf $T; mkdir -p $T
 V="-c:v libx264 -pix_fmt yuv420p -r 30"; S=1920:1080
 # --snabb: förhandsvisning i 960 × 540 med snabb kodning (scenerna gärna renderade med render.mjs --snabb)
@@ -29,22 +33,9 @@ fi
 SCENER=("intro/intro-med-jingel.mp4 01" "scener/kritan-ritar/kritan-ritar.mp4 02" "scener/sjon-1/sjon-1.mp4 03" "scener/sjon-2/sjon-2.mp4 06" "scener/bryggan/bryggan.mp4 10" "scener/discot/discot.mp4 15a" "scener/slutet/slutet.mp4 17")
 
 # bildlistan ur SHOTS: ("02", "0:11.0–0:16.5", ...) → file + duration
-python3 -I - storyboard/bygg.py "$X" $T > $T/bilder.txt <<'PY'
+python3 -I - storyboard/bygg.py "$X" $T $RADER > $T/bilder.txt <<'PY'
 import re, sys
 s0 = lambda t: (lambda m, x: int(m) * 60 + float(x))(*t.split(":"))
-s = s0
-if sys.argv[2]:   # engelska: avsnittstid → engelsk avsnittstid, som kit.js svTillEn (introt, de första 11 s, är oförändrat)
-    K = [(s0(sv), s0(en)) for en, sv in re.findall(r"^(\d+:\d+(?:\.\d+)?)≈?\s.*\[sv (\d+:\d+(?:\.\d+)?)\]\s*$", open("en/rader.txt").read(), re.M)]
-    def s(t):
-        a = s0(t)
-        if a < 11: return a
-        x = a - 11; i = next((i for i, p in enumerate(K) if p[0] > x), None)
-        if i == 0: return 11 + x - K[0][0] + K[0][1]
-        if i is None: return 11 + x - K[-1][0] + K[-1][1]
-        p, q = K[i - 1], K[i]
-        return 11 + p[1] + (x - p[0]) * (q[1] - p[1]) / (q[0] - p[0])
-_s, SKIFT = s, 11 - 9   # introt kortat 11 → 9 s (2026-11-09): storyboardens tider från 0:11 flyttas 2 s tidigare
-s = lambda t: (lambda a: a - SKIFT if a >= 11 - 1e-9 else a)(_s(t))
 src = open(sys.argv[1]).read()
 shots = re.findall(r'\("(\w+)", "(\d+:\d+(?:\.\d+)?)–(\d+:\d+(?:\.\d+)?)"', src)
 # refrängerna (*refräng("05")) står som tidslistor i REFRÄNG_TID och bokstäver i REFRÄNG_ID
@@ -52,19 +43,44 @@ ids = re.findall(r'"(\w+)"', re.search(r'REFRÄNG_ID = \[(.*?)\]', src)[1])
 for n, lista in re.findall(r'"(\d+)": \[([^\]]*)\]', re.search(r'REFRÄNG_TID = \{(.*?)\}', src, re.S)[1]):
     t = re.findall(r'"([\d:.]+)"', lista)
     shots += [(n + k, t[i], t[i + 1]) for i, k in enumerate(ids)]
-shots.sort(key=lambda r: s(r[1]))
-open(sys.argv[3] + "/start.txt", "w").write("".join(f"{n} {s(a):.3f}\n" for n, a, b in shots))
-shots = [r for r in shots if s(r[2]) - s(r[1]) > 0.001]   # bilder i ett hopp (engelska 15e) faller bort
-for n, a, b in shots:
-    print(f"file '../../storyboard/frames/{n}.jpg'\nduration {s(b) - s(a):.3f}")
-print(f"file '../../storyboard/frames/{n}.jpg'\n# slut {s(b) - s(shots[0][1]):.3f}")   # concat behöver sista bilden två gånger; -t kapar
+shots = sorted((n, s0(a), s0(b)) for n, a, b in shots)
+shots.sort(key=lambda r: r[1])
+# Bitarna (svensk avsnittstid → engelsk avsnittstid) i engelsk ordning, som kit.js: paren i rader-filen ("M:SS.s … [sv M:SS.s]"),
+# sångtid + 11 s; introt (de första 11 s) är oförändrat. Två par med samma engelska tid: hopp (bilderna emellan faller bort,
+# engelska 15e) eller repris (svensk tid bakåt: samma bilder en gång till, funkens andra danspaus). Svenska: en bit, lutning 1.
+INF = 1e9
+if sys.argv[2]:
+    K = [(s0(sv) + 11, s0(en) + 11) for en, sv in re.findall(r"^(\d+:\d+(?:\.\d+)?)≈?\s.*\[sv (\d+:\d+(?:\.\d+)?)\]\s*$", open(sys.argv[4]).read(), re.M)]
+    bitar = [(-INF, 11, -INF, 11), (11, K[0][0], 11, K[0][1])]
+    bitar += [(p[0], q[0], p[1], q[1]) for p, q in zip(K, K[1:]) if q[1] > p[1]]
+    bitar += [(K[-1][0], INF, K[-1][1], INF)]
+else: bitar = [(-INF, INF, -INF, INF)]
+SKIFT = 11 - 9   # introt kortat 11 → 9 s (2026-11-09): storyboardens tider från 0:11 flyttas 2 s tidigare
+ut = lambda x: x - SKIFT if x >= 11 - 1e-9 else x
+def till_en(x, b):
+    sa, sb, ea, eb = b
+    if sa == -INF or sb == INF: return x - (sb if sa == -INF else sa) + (eb if sa == -INF else ea)
+    return ea + (x - sa) * (eb - ea) / (sb - sa)
+lista, start = [], {}
+for b in bitar:
+    for n, a, e in shots:
+        a2, e2 = max(a, b[0]), min(e, b[1])
+        if e2 - a2 > 0.001:
+            ra, re_ = ut(till_en(a2, b)), ut(till_en(e2, b))
+            if re_ - ra > 0.001: lista.append((n, ra, re_))
+        if b[0] <= a < b[1]: start.setdefault(n, ut(till_en(a, b)))   # scenerna läggs där deras första bild börjar första gången
+for n, a, e in shots: start.setdefault(n, lista[-1][2])
+open(sys.argv[3] + "/start.txt", "w").write("".join(f"{n} {t:.3f}\n" for n, t in start.items()))
+for n, a, e in lista:
+    print(f"file '../../storyboard/frames/{n}.jpg'\nduration {e - a:.3f}")
+print(f"file '../../storyboard/frames/{lista[-1][0]}.jpg'\n# slut {lista[-1][2] - lista[0][1]:.3f}")   # concat behöver sista bilden två gånger; -t kapar
 PY
 ffmpeg -loglevel error -y -f concat -safe 0 -i $T/bilder.txt -vf "scale=$S,fps=30" -t $(sed -n 's/^# slut //p' $T/bilder.txt) $V $T/animatic.mp4
 
 # kodscenerna läggs över animaticen där deras första bild börjar
 in=(); fk=""; prev="[0:v]"; n=0; fx=(); fxs=()
 for rad in "${SCENER[@]}"; do
-  set -- $rad; f=$1; [ $2 = 01 ] || f=${f%.mp4}$X.mp4; [ $2 = 01 ] && f=intro/intro-med-jingel$X.mp4; [ -f $f ] || continue
+  set -- $rad; f=$1; [ $2 = 01 ] || f=${f%.mp4}$X.mp4; [ $2 = 01 ] && f=intro/intro-med-jingel${X:+$IX}.mp4; [ -f $f ] || continue
   start=$(awk -v id=$2 '$1 == id {print $2}' $T/start.txt)
   n=$((n+1)); in+=(-itsoffset $start -i $f)
   w=${f%.mp4}-effekter.wav; [ -f $w ] && fx+=(-i $w) && fxs+=($start)
@@ -77,7 +93,7 @@ done
 TOT=$(sed -n 's/^# slut //p' $T/bilder.txt)
 if [ -n "$X" ]; then   # den engelska tagningen oklippt, bara slutet tonas ut de sista 2 s där bilden slutar (som sang-klippt.m4a)
   L=$(awk "BEGIN{print $TOT - 9}"); SANG=$T/sang-en.m4a
-  ffmpeg -loglevel error -y -i en/sang.m4a -af "atrim=0:$L,afade=t=out:st=$(awk "BEGIN{print $L - 2}"):d=2" -c:a aac -b:a 192k $SANG
+  ffmpeg -loglevel error -y -i $ENSANG -af "atrim=0:$L,afade=t=out:st=$(awk "BEGIN{print $L - 2}"):d=2" -c:a aac -b:a 192k $SANG
 else [ -f sang-klippt.m4a ] || film/klipp-sang.sh; fi
 k=$((n + 1)); [ $n -gt 0 ] || prev=0:v
 fa=""; fl=""; for i in "${!fxs[@]}"; do d=$(python3 -c "print(round(${fxs[$i]}*1000))"); fa="$fa[$((k + 1 + i)):a]adelay=$d|$d[e$i];"; fl="$fl[e$i]"; done
