@@ -21,7 +21,7 @@ export const ROST = [
   ['09-vaken-sa-sent', 2.00, 'Är du vaken så sent, kaninen?'],
   ['10-manen-och-stjarnorna', 2.94, 'På kvällen lyser månen. Och stjärnorna.'],
   ['11-var-ar-stjarnorna', 3.28, 'Men titta, himlen är tom. Var är stjärnorna?'],
-  ['12-nagot-spetsigt', 2.85, 'Kritan ritar något spetsigt. Vad blir det?'],
+  ['12-nagot', 2.44, 'Kritan ritar något. Vad blir det?'],   // Fix 4 (Sanna 2026-12-05 "just kritan ritar något inte spetsigt"): ordet klippt ur tagning 1, originalet i produktion/ljud-original/roster/073/
   ['13-en-stjarna', 2.43, 'En stjärna! Varsågod, kaninen.'],
   ['14-tack-kritan', 0.99, 'Tack, kritan!'],
   ['15-en-stjarna-1', 1.11, 'En stjärna.'],
@@ -59,6 +59,7 @@ export const N = id => ROST.findIndex(r => r[0].startsWith(id + '-')) + 1;   // 
 export const L = id => ROST[N(id) - 1][1];
 export const GLES = 1.1;    // luft i varje rads slut (reaktionsslaget), lugnast av vinterböckerna
 export const GISS = 3.0;    // gisspausen
+export const GISS_SPAR = 3.6;   // spårens gisspaus (Fix 4 "focus more on guessing"): spåren lyser steg för steg mot gömstället, sedan kikar djuret fram och gömmer sig igen
 export const ANSATS = 1.3;  // kaninen tittar upp, hukar och gungar före varje hopp (format/kritans-bok.md, Visa, vänta, säg)
 export const FALL = 1.5;    // stjärnfallet över himlen
 // orden i replikerna, s in i röstfilen (whisper-cli ord för ord + tystnaderna, 2026-12-04): stjärnan tänds på "blink", spåren glimtar på "långa"/"små"
@@ -103,9 +104,9 @@ export const RADER = [
     bild: 'Kaninen nickar', ljudtext: 'kanin-tack-1', s: { vy: 'nara' } },
   { id: '15', d: 0.3 + L('15') + GLES, plats: 'Himlen, helbild', malin: [M('15', 0.3)], ljud: [['glimt/glimt-1', 0.3]],
     bild: 'Stjärnan blinkar lugnt. Klistermärket **1**', ljudtext: 'glimt', s: { vy: 'himmel' } },
-  { id: '16', d: ANSATS + L('16') + GLES, plats: 'Kaninen och himlen', malin: [M('16', ANSATS)], ljud: [['tindra/tindra-3', ANSATS + 0.99], ['knarr-sno/knarr-sno-1', ANSATS + 0.99 + 0.3, 0.5]],
-    bild: '**Ansats:** kaninen tittar upp, hukar, gungar. Ett lugnt hopp, och i toppen tänds stjärna 2 **på "blink"**. Klistermärket **2**', ljudtext: 'tindra-3, knarr-sno', s: { vy: 'hopp', stjarnor: 2 } },
-  { id: '17', d: ANSATS + L('17') + 0.8 + GLES, plats: 'Kaninen och himlen', malin: [M('17', ANSATS)], ljud: [['tindra/tindra-4', ANSATS + 0.9], ['knarr-sno/knarr-sno-2', ANSATS + 0.9 + 0.3, 0.5], K('jippi-1', ANSATS + L('17') + 0.1)],
+  { id: '16', d: ANSATS + L('16') + GLES, plats: 'Kaninen och himlen', malin: [M('16', ANSATS)], ljud: [['tindra/tindra-3', ANSATS + 0.99, 0.4], ['knarr-sno/knarr-sno-1', ANSATS + 0.8, 0.5]],
+    bild: '**Ansats:** kaninen tittar upp, hukar, gungar. Ett litet hopp på "hopp", ett stort med armarna upp på andra "hopp": ett litet ljus flyger från öronen upp till himlen och blir stjärna 2 **på "blink"** (Fix 4). Klistermärket **2**', ljudtext: 'tindra-3, knarr-sno', s: { vy: 'hopp', stjarnor: 2 } },
+  { id: '17', d: ANSATS + L('17') + 0.8 + GLES, plats: 'Kaninen och himlen', malin: [M('17', ANSATS)], ljud: [['tindra/tindra-4', ANSATS + 0.9, 0.4], ['knarr-sno/knarr-sno-2', ANSATS + 0.78, 0.5], K('jippi-1', ANSATS + L('17') + 0.1)],
     bild: 'Samma: stjärna 3 tänds **på "blink"**. Klistermärket **3**', ljudtext: 'tindra-4, knarr-sno, kanin-ny-jippi-1', s: { stjarnor: 3 } },
   { id: '18', d: ANSATS + FALL + 1.0 + L('18') + GLES, plats: 'Kaninen och himlen', malin: [M('18', ANSATS + FALL + 1.0)], ljud: [['knarr-sno/knarr-sno-1', ANSATS + 0.5, 0.5], ['stjarnfall/stjarnfall-2', ANSATS + 0.2, 0.6]],
     bild: 'Kaninen hoppar en gång till: den tredje stjärnan lossnar och glider snett ner över himlen bakom kullen, med en lång ljus svans, inga gnistor. Månen gör stora ögon. Kaninen följer den med blicken. **Paus 1 s**', ljudtext: 'stjarnfall-2 svagt', s: { fall: true } },
@@ -117,14 +118,14 @@ export const RADER = [
     bild: 'Kameran glider ner till snön, månskenet över den', ljudtext: '–', s: { vy: 'sno' } },
   { id: '21', d: 0.6 + L('21') + GLES, plats: 'Spåren, halvbild', malin: [M('21', 0.6)], ljud: [['glimt/glimt-2', 0.2]],
     bild: 'De tre spåren syns tydligt i månljuset (de har legat där hela tiden)', ljudtext: 'glimt', s: { vy: 'spar', spar: true } },
-  { id: '22', d: 0.3 + L('22') + GISS, plats: 'Fågelns spår, närbild', malin: [M('22', 0.3)],
+  { id: '22', d: 0.3 + L('22') + GISS_SPAR, plats: 'Fågelns spår, närbild', malin: [M('22', 0.3)],
     bild: 'De små pilarna går till stenen. **Gisspaus 3 s**', ljudtext: '–', s: { vy: 'spar-fagel', glimt: 'fagel' } },
-  { id: '23', d: 1.2 + L('23') + GLES, plats: 'Stenen', malin: [M('23', 1.2)], ljud: [['fagel-pip/fagel-pip-1', 0.3], ['hopp-mjuk/hopp-mjuk-1', 0.9, 0.3], ['hopp-mjuk/hopp-mjuk-2', 1.2, 0.3]],
-    bild: 'Den röda fågeln kikar fram bakom stenen och lutar sig, två skutt ut med ansats och mjuk landning, lutar huvudet nyfiket (Fix 2)', ljudtext: 'fagel-pip-1', s: { vy: 'sten', fagel: 'fram', glimt: '' } },
-  { id: '24', d: 0.3 + L('24') + GISS, plats: 'Ekorrens spår, närbild', malin: [M('24', 0.3)],
+  { id: '23', d: 1.9 + L('23') + GLES, plats: 'Stenen', malin: [M('23', 1.9)], ljud: [['fagel-pip/fagel-pip-1', 0.75], ['hopp-mjuk/hopp-mjuk-1', 1.15, 0.3], ['hopp-mjuk/hopp-mjuk-2', 1.5, 0.3]],
+    bild: 'Den röda fågeln är gömd bakom stenen. Huvudet kikar sakta fram, piper, sedan två skutt ut med ansats och mjuk landning, lutar huvudet nyfiket. Malin efter landningen (Fix 4)', ljudtext: 'fagel-pip-1', s: { vy: 'sten', fagel: 'fram', glimt: '' } },
+  { id: '24', d: 0.3 + L('24') + GISS_SPAR, plats: 'Ekorrens spår, närbild', malin: [M('24', 0.3)],
     bild: 'Hopp-paren går till trädet. **Gisspaus 3 s**', ljudtext: '–', s: { vy: 'spar-ekorre', glimt: 'ekorre' } },
-  { id: '25', d: 1.2 + L('25') + 0.8 + GLES, plats: 'Trädet', malin: [M('25', 1.2)], ljud: [['hopp-mjuk/hopp-mjuk-3', 0.4, 0.3], K('hej-2', 1.2 + L('25') + 0.1)],
-    bild: 'Ekorren kikar fram bakom stammen, svansen viftar', ljudtext: 'hopp-mjuk, kanin-ny-hej-2', s: { vy: 'trad', ekorre: 'fram', glimt: '' } },
+  { id: '25', d: 1.5 + L('25') + 0.8 + GLES, plats: 'Trädet', malin: [M('25', 1.5)], ljud: [['hopp-mjuk/hopp-mjuk-3', 0.85, 0.3], ['hopp-mjuk/hopp-mjuk-1', 1.15, 0.3], K('hej-2', 1.5 + L('25') + 0.1)],
+    bild: 'Svansen sticker fram bakom stammen och viftar, sedan två skutt ut (Fix 4)', ljudtext: 'hopp-mjuk, kanin-ny-hej-2', s: { vy: 'trad', ekorre: 'fram', glimt: '' } },
   { id: '26', d: 0.6 + L('26') + 1.0 + GLES, plats: 'Kaninens spår och kaninen', malin: [M('26', 0.6)], ljud: [K('fragande-2', 0.6 + L('26') + 0.2)],
     bild: 'De sista spåren går rakt till stubben. Kaninen tittar ner, förvånad', ljudtext: 'kanin-ny-fragande-2', s: { vy: 'spar-kanin', glimt: 'kanin' } },
   { id: '27', d: 1.6 + L('27') + 1.2 + GLES, plats: 'Kaninen, halvbild', malin: [M('27', 1.6)], ljud: [K('fniss-1', 1.6 + L('27') + 0.1)],
