@@ -1,0 +1,36 @@
+01-kritan-ritar  [warm] Here comes the crayon…
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+03-hund  [happy] Oh! A puppy!
+04-hej-hunden-god-jul  [happy] Hi there, little puppy! Merry Christmas!
+05-ljusen-lyser  [warm] Look, the candles are glowing. It's Christmas!
+06-kurrar-i-magen  [surprised] Oh! A rumbly tummy!
+07-julbordet-tomt  [chuckles] Uh-oh. The Christmas table is empty.
+08-vad-gor  [curious] Hmm… what should we do?
+09-titta-kritan-ritar  [happy] Look! The crayon is drawing something!
+10-julskinka-varsagod  [happy] A Christmas ham! Here you go, little puppy.
+12-tack  [happy] Thank you, crayon!
+13-sniff-sniff  [playful] Sniff, sniff! Mmm, it smells so good!
+14-kritan-ritar-igen  [curious] Ooh, the crayon is drawing again.
+15-en-pepparkaka  [happy] A gingerbread cookie!
+16-glas-mjolk  [happy] And a glass of milk!
+17-sa-mycket-julmat  [laughs] Whoa! So much Christmas food!
+18-ska-du-ata  [cheerful] Ready to eat?
+19-skinkan-mums  [happy] First, the ham. One bite… yum!
+20-pepparkakan-mums  [happy] Now the cookie. One bite… yum!
+21-smulor-pa-nosen  [surprised] Oh! Crumbs on that little nose!
+22-slick-slick-borta  [playful] Lick, lick… all gone!
+23-mjolken-vet-inte-var  [curious] Hmm… where's the milk? The puppy can't find it.
+24-kan-du-hjalpa  [warm] Can you help the puppy? Can you see the milk?
+25-ja-dar-bakom-ljusen  [happy] There it is!
+26-vick-oj-oj  [surprised] Whoa! Whoa, whoa… uh-oh!
+27-mjolken-skvatte  [surprised] Splash! Spilled milk.
+28-gor-ingenting  [warm] That's okay. Accidents happen.
+29-kritan-ritar-handduk  [happy] Look! The crayon is drawing a big towel!
+30-torka-torka-borta  [playful] Wipe, wipe… all clean!
+31-mjolken-mums  [happy] And now the milk. One sip… yum!
+32-mjolkmustasch  [laughs] Ha-ha! A milk mustache!
+33-matt-i-magen  [happy sigh] Mmmm. Such a full tummy.
+34-saga-god-jul  [warm] Can you say "Merry Christmas" to the puppy?
+35-god-jul  [happy] Merry Christmas!
+36-hej-da-hunden  [happy] Bye-bye, little puppy!
+37-vi-ses-snart  [warm] See you soon!

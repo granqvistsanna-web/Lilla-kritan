@@ -5,7 +5,10 @@
 // Inga BYT-/GLADARE-lager: de riktiga ljuden står här direkt.
 // ROST = [filnamn i assets/ljud/roster/hunden-ater-julmat/, uppmätt längd i s, text]. Längderna ur ../rost-langder.txt (tagning b,
 // −3 dBFS, 2026-11-14), texterna ur ../rost.txt. Byts en tagning: mät om och klistra in här.
-export const ROST = [
+// EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-05.
+// Rad 11 ("Ska vi säga tack?") finns inte på engelska (längd 0): Malin säger direkt "Thank you, crayon!" (som 021).
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : [
   ['01-kritan-ritar', 1.91, 'Kritan ritar …'],
   ['02-vad-blir-det', 1.86, 'Hm … vad blir det nu?'],
   ['03-hund', 1.98, 'Oj! En hund!'],
@@ -49,7 +52,15 @@ export const L = n => ROST[n - 1][1];
 // −35 dB på tagning b. tugga/mums: biten på "tugga", resten borta på "mums!" (31: "klunk"). borta: fläcken/smulorna borta på ordet.
 // 13: whisper hör bara "Mmm, vad gott det luktar!"; början (0,05–0,35 s) är två svaga nosljud i stället för orden "Sniff, sniff!"
 // (står i ljud-effekter.md). Nosryckningarna läggs där: sniff [0,1, 0,3].
-export const ORD = {
+// EN: whisper -ml 1 på Shannys filer (sniff, bite/sip, yum, lick, gone, wipe, clean), 2026-12-05.
+export const ORD = EN ? {
+  13: { sniff: [0.05, 0.43] },             // "Sniff, sniff!"
+  19: { tugga: 2.13, mums: 3.21 },         // "One bite… yum!"
+  20: { tugga: 1.57, mums: 2.38 },
+  22: { slick: [0.05, 0.6], borta: 1.45 }, // "Lick, lick… all gone!" (borta på "gone")
+  30: { torka: [0.05, 0.64], borta: 1.62 },// "Wipe, wipe… all clean!" (borta på "clean")
+  31: { tugga: 1.47, mums: 2.54 },         // "One sip… yum!"
+} : {
   13: { sniff: [0.1, 0.3] },
   19: { tugga: 1.9, mums: 3.09 },
   20: { tugga: 2.35, mums: 3.63 },
@@ -78,6 +89,7 @@ export const RADER = [
   { id: '5a', d: 2.3, plats: 'Köket, helbild', bild: 'Kritan kommer in uppifrån höger, ner mot tallriken' },
   { id: '5b', d: 7.5, plats: 'Köket, närbild tallriken', malin: [[9, 0.9]], bild: 'Kritan ritar skinkans kontur på tallriken (4 s), väntar och svajar: gisspaus' },
   { id: '5c', d: 0.6 + L(10) + 0.9, plats: 'Samma', malin: [[10, 0.6]], ljud: [['glitter/glitter-1', 0.0]], bild: 'Skinkan fylls i inifrån, kritan flyger ut' },
+  EN ? { id: '6', d: 1.8, plats: 'Köket, halvbild', ljud: [['vov-gullig/vov-gullig-5', 0.2]], bild: 'Hunden tittar på skinkan, öronen upp, glittriga ögon (ingen tack-fråga på engelska)' } :
   { id: '6', d: 1.1 + L(11) + 1.8, plats: 'Köket, halvbild', malin: [[11, 1.1]], ljud: [['vov-gullig/vov-gullig-5', 0.2]],
     bild: 'Hunden tittar på skinkan, öronen upp, glittriga ögon. Paus 2,5 s: barnet säger tack' },
   { id: '7', d: 0.4 + L(12) + 1.3, plats: 'Samma', malin: [[12, 0.4]], ljud: [['vov-ja/vov-ja-2', 0.5 + L(12)]], bild: 'Hunden nickar direkt på "Tack!"' },
@@ -128,3 +140,12 @@ export const RADER = [
 
 export const GLES = 0.7;   // 0,7 s extra luft på varje rad med en replik (som 022), inte i ritintrots 01a/01b
 for (const r of RADER) if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLES;
+
+// Engelska (Sanna 4/12: "Shanny is overall a bit too fast. In between lines need pauses and time for reactions."): rösten saktas
+// aldrig ner (minnet malin-taltempo). I stället PAUS_EN efter varje rad med en replik och ett reaktionsslag SLAG_EN (s) efter frågor och
+// händelser, där hundens svar, öronen eller leendet hinner synas före nästa replik. Läggs sist i raden, så att allt inne i raden
+// (ljuden, ORD, rörelserna) står kvar på sina tider. Inte i ritintrot. Bara EN (som 021).
+export const PAUS_EN = 0.6;
+export const SLAG_EN = { '1': 0.4, '2': 0.4, '3': 0.6, '4': 0.6, '5c': 0.4, '7': 0.6, '8': 0.6, '11': 0.6, '12': 0.4, '13': 0.6, '14': 0.6,
+  '15': 0.6, '16': 0.4, '17': 0.6, '19': 0.6, '19b': 0.8, '19c': 0.6, '19e': 0.6, '20': 0.6, '21': 0.8, '22': 0.6, '24': 0.4, '25': 0.4 };
+if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);

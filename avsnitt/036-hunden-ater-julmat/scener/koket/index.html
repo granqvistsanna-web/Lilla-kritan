@@ -70,7 +70,8 @@
 <script src="/verktyg/kant.js"></script>
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module">
-import { RADER, ROST, L as LANGD, ORD } from '/avsnitt/036-hunden-ater-julmat/storyboard/rader.mjs';
+import { RADER, ROST, L as LANGD, ORD } from '/avsnitt/036-hunden-ater-julmat/storyboard/rader.mjs';   // ?en: rader.mjs läser sidans ?en själv (Shannys ROST, ORD, pauserna)
+const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';   // ?en: engelska versionen, 2026-12-05
 const $ = id => document.getElementById(id);
 const A = '/assets/', B = '/avsnitt/036-hunden-ater-julmat/scener/_bilder/';
 const PLATTA = B + 'koket-gron.jpeg';   // väggen grön (matfärgsförändrad kopia av koket-v1, Sannas feedback 2026-11-14)
@@ -694,15 +695,19 @@ function handduk({ ritad = 1, fyll = 1, dx = 0, rot = 0 } = {}) {
 const E = 'assets/ljud/effekter/';
 // Volymerna (× 0,4 i render.mjs): mätta med volumedetect 2026-11-14. Hundens röst ca 8 dB under Malin (Malin 2,5 ger ca −10 dB medel,
 // hunden ca −18). vov-ja / vov-hejda / vov-gullig är mastrade hetare (medel −12…−15) och sänks; nos, flåset och fnisset är svaga (−26…−31).
-const VOL = f => /^vov-hejda/.test(f) ? 0.5 : /^vov-ja/.test(f) ? 0.7 : /^vov-gullig\/vov-gullig-5/.test(f) ? 1.1 : /^vov-gullig/.test(f) ? 0.75 : /^vov-hej\//.test(f) ? 1.2 :
+const VOL = f => /^vov-hejda|^vov-hej-en/.test(f) ? 0.5 : /^vov-ja/.test(f) ? 0.7 : /^vov-gullig\/vov-gullig-5/.test(f) ? 1.1 : /^vov-gullig/.test(f) ? 0.75 : /^vov-hej\//.test(f) ? 1.2 :
   /^vov-fniss/.test(f) ? 2.2 : /^vov-pip/.test(f) ? 1.6 : /^(nos|flamt)/.test(f) ? 2.2 : /^knaster/.test(f) ? 2.0 : /^slick/.test(f) ? 2.6 : /^kurr/.test(f) ? 1.4 :
   /^nom/.test(f) ? 3.0 : /^mums/.test(f) ? 0.7 : /^slurp/.test(f) ? 0.8 : /^(glitter|tindra)/.test(f) ? 0.85 : /^glimt/.test(f) ? 3.0 : /^vick/.test(f) ? 1.4 :
   /^glas-klirr/.test(f) ? 0.55 : /^plask/.test(f) ? 0.35 : /^skrubb/.test(f) ? 0.7 : /^tass/.test(f) ? 0.5 : /^landa-mjuk/.test(f) ? 0.66 : 1.2;
+// ?en: hundens hej och hej då på engelska ("Hi!", "Bye-bye!", effekter/vov-hej-en/, vov-hejda-en/ från 021); efter "Merry Christmas!" (rad 24) ett glatt vov-ja ("Yeah!") i stället för "Hi!"
+const EN_LJUD = { 'vov-hej/vov-hej-1': 'vov-hej-en/vov-hej-3', 'vov-hej/vov-hej-2': 'vov-ja/vov-ja-2', 'vov-hejda/vov-hejda-1': 'vov-hejda-en/vov-hejda-1' };
+const ROSTMAPP = 'assets/ljud/roster/hunden-ater-julmat';   // + X; skriven så att qa-scen.py hittar mappen
 function ljud() {
   const ut = [];
   for (const r of RAD) {
-    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/hunden-ater-julmat/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
-    for (const [f, o, v, langd] of r.ljud || []) ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: v ?? VOL(f), ...(langd ? { langd, fade: 0.3 } : {}) });
+    for (const [n, o] of r.malin || []) if (ROST[n - 1][1] > 0) ut.push({ t: r.s + o, fil: ROSTMAPP + X + `/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
+    for (let [f, o, v, langd] of r.ljud || []) { if (EN && EN_LJUD[f]) f = EN_LJUD[f];
+      ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: v ?? VOL(f), ...(langd ? { langd, fade: 0.3 } : {}) }); }
   }
   const rit = (t, langd, n) => ut.push({ t, fil: E + `krita-ritar/krita-ritar-${n}.m4a`, vol: 1.0, langd, loop: true, fade: 0.3 });
   ut.push({ t: R['01a'].s + K0, fil: E + 'krita-ritar/krita-ritar-1.m4a', vol: 1.1, langd: KON, loop: true, fade: 0.4 });   // hundens delar
