@@ -17207,9 +17207,10 @@
   "sec": 38,
   "tags": [],
   "note": "polsih wave",
-  "fixed": false,
+  "fixed": true,
   "at": 1796060113908,
-  "render": "2026-11-30 17:41"
+  "render": "2026-11-30 17:41",
+  "fixedAt": 1796478048555
  },
  "mabuysq8xcmx3jtx2i": {
   "ep": "063",
@@ -17217,9 +17218,10 @@
   "sec": 49,
   "tags": [],
   "note": "polish räv ears so roots dont show",
-  "fixed": false,
+  "fixed": true,
   "at": 1796060134314,
-  "render": "2026-11-30 17:41"
+  "render": "2026-11-30 17:41",
+  "fixedAt": 1796478048555
  },
  "nuns72dwkemx3jw8wk": {
   "ep": "065",
