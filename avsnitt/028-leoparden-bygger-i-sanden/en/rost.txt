@@ -1,0 +1,34 @@
+01-kritan-ritar  [warm] Here comes the crayon.
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+03-leopard  [happy] Oh! A leopard!
+04-hej-leoparden-hej  [happy] Hi there, little leopard!
+05-bygga-i-sanden  [curious] Want to build in the sand?
+06-sanden-rasar  [surprised] Uh-oh! The sand is falling down!
+07-sanden-vill-visst  [warm] Aww. The sand won't stay up.
+08-vad-gor  [curious] Hmm… what can we do?
+09-titta-kritan-ritar  [happy] Look! The crayon is drawing something!
+10-hink-varsagod-leoparden  [happy] A bucket! Here you go, little leopard.
+11-saga-tack  [happy] Thank you, crayon!
+12-tack  [cheerful] Yay!
+13-hinken-pa-huvudet  [surprised] Whoa! A bucket on your head!
+14-en-hinkhatt  [laughs] Ha-ha! A bucket hat!
+15-bygga-nu  [curious] Ready to build now?
+16-forst-en-sandkaka  [happy] First, one sandcastle. Pat, pat… ta-da!
+17-och-en-till  [happy] And another one. Pat, pat… ta-da!
+18-spaden-leoparden-vet  [curious] Uh-oh! Where's the shovel? Where did it go?
+19-hjalpa-leoparden-se  [warm] Can you help the leopard? Can you see the shovel?
+20-dar-bakom-hinken  [happy] There it is! Behind the bucket!
+21-klapp-sandkaka  [happy] Pat, pat… ta-da!
+22-tre-sandkakor  [surprised] Wow! Three sandcastles!
+23-sma-vagor-hopp  [happy] Look, little waves! Jump!
+24-kan-du-hoppa  [playful] Ooh, here comes another wave… ready?
+25-hopp  [cheerful] Jump!
+26-hej-da-leoparden-hinken  [happy] Bye-bye, little leopard! Bye-bye, bucket!
+27-hej-ses-snart  [warm] Have fun at the beach! See you soon!
+28-plask-plask-badar  [laughs] Splash, splash! Swimming time!
+29-vattnet-sa-stort  [surprised] Oh! That's a lot of water.
+30-vill-bada-vagar-inte  [warm] Aww. Want to swim, but a little scared?
+31-kritan-ritar-igen  [happy] Look! The crayon is drawing again!
+32-badring-varsagod  [happy] A floatie! Here you go, little leopard.
+33-tack-kritan  [happy] Thank you, crayon!
+34-nu-flyter  [happy] Look at you float!

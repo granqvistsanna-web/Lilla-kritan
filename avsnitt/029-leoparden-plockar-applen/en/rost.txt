@@ -1,0 +1,35 @@
+01-kritan-ritar  [warm] Here comes the crayon.
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+03-leopard  [happy] Oh! A leopard!
+04-hej-leoparden-hej  [happy] Hi there, little leopard!
+05-sa-manga-applen  [surprised] Wow! Look at all the apples!
+06-applet-rullar  [surprised] Uh-oh! The apple is rolling away!
+07-applena-rullar-visst  [chuckles] Oh dear. There goes another one!
+08-vad-gor  [curious] Hmm… what can we do?
+09-titta-kritan-ritar  [happy] Look! The crayon is drawing something!
+10-korg-varsagod-leoparden  [happy] A basket! Here you go, little leopard.
+11-saga-tack  [happy] Thank you, crayon!
+12-tack  [cheerful] Hooray!
+13-apple-pa-huvudet  [surprised] Oops! An apple on your head!
+14-och-i-korgen  [laughs] And into the basket! Ha-ha!
+15-plocka-applen-nu  [curious] Ready to pick apples now?
+16-forst-ett-apple  [happy] First, one apple. Into the basket… plop!
+17-och-ett-till  [happy] And one more. Into the basket… plop!
+18-apple-kvar-vet  [curious] Uh-oh! One more apple. Where did it go?
+19-hjalpa-leoparden-se  [warm] Can you help the leopard? Can you see the apple?
+20-dar-bakom-tradet  [happy] There it is! Behind the tree!
+21-vips-i-korgen  [happy] Into the basket… plop!
+22-korgen-full  [happy] Yay! The basket is full!
+23-klattrar-upp  [surprised] Whoa! Up into the tree!
+24-var-ar-leoparden  [playful] Where's the leopard?
+25-tittut  [laughs] Peekaboo!
+26-var-ar-leoparden  [playful] Where's the leopard?
+27-tittut  [happy] Peekaboo! There you are!
+28-hej-da-leoparden-korgen  [happy] Bye-bye, little leopard! Bye-bye, basket!
+29-hej-ses-snart  [warm] Enjoy your apples! See you soon!
+30-applena-hogt-upp  [curious] Oh! The apples are way up high.
+31-nar-inte  [warm] Aww. Too high to reach?
+32-kritan-ritar-igen  [happy] Look! The crayon is drawing again!
+33-pall-varsagod  [happy] A step stool! Here you go, little leopard.
+34-tack-kritan  [happy] Thank you, crayon!
+35-upp-pa-pallen-hopp  [cheerful] Up the step stool we go! Hop, hop!
