@@ -10952,7 +10952,7 @@
  },
  "044-en": {
   "name": "044-en",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -11180,7 +11180,11 @@
     "[warm] See you soon! [chuckles]"
    ]
   ],
-  "manusAt": "2026-12-05 22:50"
+  "manusAt": "2026-12-05 22:50",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/044-en-1205-2326.mp4",
+  "duration": 321.7,
+  "rendered": "2026-12-05 23:27 (engelska, --snabb: Shanny, PAUS_EN 0,4 + reaktionsslag (044 har GLES 1,1), mjau-gullig-en hej/hej då)",
+  "file": "avsnitt/044-katten-gor-en-snogubbe/film/avsnitt-044-en.mp4"
  },
  "rakna-01": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/rakna-01-1205-2257.mp4",
