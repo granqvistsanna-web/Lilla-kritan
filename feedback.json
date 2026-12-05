@@ -17025,9 +17025,10 @@
   "sec": 42,
   "tags": [],
   "note": "make malin ask vad säger du pandan after grumpy face. have panda look around and then grumpy face",
-  "fixed": false,
+  "fixed": true,
   "at": 1796053798306,
-  "render": "2026-11-28 23:32"
+  "render": "2026-11-28 23:32",
+  "fixedAt": 1796472204319
  },
  "6w013zmywfmx3g2gu8": {
   "ep": "058",
@@ -17035,9 +17036,10 @@
   "sec": 26,
   "tags": [],
   "note": "more slow walk, overall more fluid motion",
-  "fixed": false,
+  "fixed": true,
   "at": 1796053814720,
-  "render": "2026-11-28 23:32"
+  "render": "2026-11-28 23:32",
+  "fixedAt": 1796472204319
  },
  "lv4jywh8ojmx3g2qdf": {
   "ep": "058",
@@ -17045,9 +17047,10 @@
   "sec": 29,
   "tags": [],
   "note": "zoom in on panda",
-  "fixed": false,
+  "fixed": true,
   "at": 1796053827075,
-  "render": "2026-11-28 23:32"
+  "render": "2026-11-28 23:32",
+  "fixedAt": 1796472204319
  },
  "fsaqdmj5igmx3g38qq": {
   "ep": "058",
@@ -17055,9 +17058,10 @@
   "sec": 76,
   "tags": [],
   "note": "remove the line gula ränder",
-  "fixed": false,
+  "fixed": true,
   "at": 1796053850882,
-  "render": "2026-11-28 23:32"
+  "render": "2026-11-28 23:32",
+  "fixedAt": 1796472204319
  },
  "xnh7hrr0fmmx3g475h": {
   "ep": "058",
@@ -17065,9 +17069,10 @@
   "sec": 99,
   "tags": [],
   "note": "make pandas hand rouch ball, polish animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1796053895477,
-  "render": "2026-11-28 23:32"
+  "render": "2026-11-28 23:32",
+  "fixedAt": 1796472204319
  },
  "13yfhp2e6zmx3g4h7r": {
   "ep": "058",
@@ -17075,9 +17080,10 @@
   "sec": 104,
   "tags": [],
   "note": "a bit closer crop",
-  "fixed": false,
+  "fixed": true,
   "at": 1796053908519,
-  "render": "2026-11-28 23:32"
+  "render": "2026-11-28 23:32",
+  "fixedAt": 1796472204319
  },
  "xi7ei36qcumx3g58o5": {
   "ep": "058",
@@ -17085,9 +17091,10 @@
   "sec": 145,
   "tags": [],
   "note": "have ball be on other side of tree",
-  "fixed": false,
+  "fixed": true,
   "at": 1796053944101,
-  "render": "2026-11-28 23:32"
+  "render": "2026-11-28 23:32",
+  "fixedAt": 1796472204319
  },
  "cdyfskvnpwmx3g5jbb": {
   "ep": "058",
@@ -17095,9 +17102,10 @@
   "sec": 184,
   "tags": [],
   "note": "a bit more drama",
-  "fixed": false,
+  "fixed": true,
   "at": 1796053957895,
-  "render": "2026-11-28 23:32"
+  "render": "2026-11-28 23:32",
+  "fixedAt": 1796472204319
  },
  "djpiep2eg7mx3g5zdc": {
   "ep": "058",
@@ -17105,9 +17113,10 @@
   "sec": 203,
   "tags": [],
   "note": "odd white noise here",
-  "fixed": false,
+  "fixed": true,
   "at": 1796053978704,
-  "render": "2026-11-28 23:32"
+  "render": "2026-11-28 23:32",
+  "fixedAt": 1796472204319
  },
  "5coyk23u38mx3g6ce2": {
   "ep": "058",
@@ -17115,9 +17124,10 @@
   "sec": 211,
   "tags": [],
   "note": "white noise here remove it",
-  "fixed": false,
+  "fixed": true,
   "at": 1796053995578,
-  "render": "2026-11-28 23:32"
+  "render": "2026-11-28 23:32",
+  "fixedAt": 1796472204319
  },
  "7bprrurpo1mx3g6th4": {
   "ep": "058",
@@ -17125,9 +17135,10 @@
   "sec": 246,
   "tags": [],
   "note": "mix up panda sounds a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1796054017720,
-  "render": "2026-11-28 23:32"
+  "render": "2026-11-28 23:32",
+  "fixedAt": 1796472204319
  },
  "let4zyomldmx3g7p4h": {
   "ep": "058",
