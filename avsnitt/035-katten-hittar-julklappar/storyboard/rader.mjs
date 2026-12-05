@@ -1,7 +1,9 @@
 // Storyboardens rader för 035 Katten hittar julklappar: ett uppslag per rad (manus.md). Som 024:s rader.mjs.
 // d = radens längd i s. malin = [[replikens nr i ROST, sekunder in i raden]]. ljud = [[fil under assets/ljud/effekter/ utan .m4a, sekunder in i raden]].
 // Malins repliker: assets/ljud/roster/katten-hittar-julklappar/<namn>.m4a (../rost.txt), längderna ur ../rost-langder.txt (2026-11-13).
-export const ROST = [
+// EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-05
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+const ROST_SV = [
   ['01-kritan-ritar', 'Kritan ritar …', 2.09],
   ['02-vad-blir-det', 'Hm … vad blir det nu?', 1.91],
   ['03b-ett-paket', '… ett paket!', 1.19],   // 2026-11-22 (J06 "draw julklapp istället för katt"): slutet av 25-grav-grav, 2,52 s →
@@ -42,12 +44,16 @@ export const ROST = [
   ['30a-ett-paket', 'Ett paket …', 1.30],
   ['30b-tva-paket', 'två paket …', 1.60],
   ['30c-tre-paket', 'tre paket!', 1.56]];
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
 
 const r2 = x => Math.round(x * 100) / 100;
 export const L = n => ROST[n - 1][2];
 // Ordtider inne i replikerna (silencedetect −35 dB, 2026-11-13): de två "gräv" och "ett paket", och "paket" ×3 i replik 30.
-export const GRAV = { 20: [1.42, 2.57], 21: [1.24, 2.57], 25: [0.0, 1.24] };
-export const PAKET = { 20: 3.85, 21: 3.92, 25: 2.57 };
+// EN (Shannys filer, silencedetect och RMS 2026-12-05): "Dig… dig… a present!", PAKET = där "a present" börjar. START = där talet
+// börjar i 30a/30b/30c. Scenen läser bara de här.
+export const GRAV = EN ? { 20: [1.94, 2.66], 21: [1.40, 2.20], 25: [0.12, 0.72] } : { 20: [1.42, 2.57], 21: [1.24, 2.57], 25: [0.0, 1.24] };
+export const PAKET = EN ? { 20: 3.47, 21: 2.86, 25: 1.38 } : { 20: 3.85, 21: 3.92, 25: 2.57 };
+const START = EN ? [0.05, 0.05, 0.15] : [0, 0.19, 0.23];
 export const TRE = [0.5, 2.2, 4.0];
 // Rad 25 (J06 QA 26/11): katten lastar paketen själv. LANDAR = när paket 1, 2, 3 vilar på pulkan (sekunder in i raden), ur
 // scenens LAST (index.html räknar dem ur avstånden och varnar om de inte stämmer). TAL = när Malin säger talet (0,3 s efter).
@@ -99,7 +105,7 @@ export const RADER = [
   { id: '23b', d: 7.0, plats: 'Närbild snön', bild: 'Kritan ritar pulkan (4 s), gisspaus 3 s', ljudtext: 'kritan ritar' },
   { id: '23c', d: 0.6 + L(28) + 0.6, plats: 'Närbild snön', malin: [[28, 0.6]], ljud: [['glitter/glitter-2', 0.0]], bild: 'Pulkan fylls i', ljudtext: 'glitter' },
   { id: '24', d: 0.3 + L(29) + 1.6, plats: 'Halvbild', malin: [[29, 0.3]], ljud: [['mjau-aah/mjau-aah-1', 0.6 + L(29)]], bild: 'Katten nickar, kritan flyger ut', ljudtext: 'förtjust mjau' },
-  { id: '25', d: TAL[2] - 0.23 + L(38) + 0.9, plats: 'Vid bild', malin: [[36, TAL[0]], [37, TAL[1] - 0.19], [38, TAL[2] - 0.23]], ljud: LANDAR.map((t, i) => ['duns/duns-' + (i + 1), t - 0.03]),
+  { id: '25', d: TAL[2] - START[2] + L(38) + 0.9, plats: 'Vid bild', malin: [[36, TAL[0] - START[0]], [37, TAL[1] - START[1]], [38, TAL[2] - START[2]]], ljud: LANDAR.map((t, i) => ['duns/duns-' + (i + 1), t - 0.03]),
     bild: 'Katten bär paketen till pulkan, ett i taget, och lägger dem på sitsen; Malin räknar när varje paket landat', ljudtext: 'tass, duns ×3' },
   { id: '26', d: DRAR.dra + 0.4 + L(31) + 0.65, plats: 'Vid bild', malin: [[31, DRAR.dra + 0.4]], ljud: [['mjau-puttar/mjau-puttar-1', DRAR.dra + 0.55 + L(31)], ['fagel-pip/fagel-pip-2', DRAR.dra + 1.6]],
     bild: 'Katten tar snöret och drar pulkan några lugna steg åt höger, fågeln flyger ner på paketen', ljudtext: 'tass, förtjust mjau' },
@@ -113,3 +119,15 @@ export const RADER = [
 export const GLES = 0.7;
 for (const r of RADER) if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLES;
 for (const r of RADER) r.d = r2(r.d);
+
+// Engelska pauser (Sanna 4/12): Shanny är snabbare än Malin och rösten saktas aldrig ner (minnet malin-taltempo). I stället PAUS_EN
+// efter varje rad med en replik och ett reaktionsslag SLAG_EN (s) efter frågor och händelser, i slutet av raden, så att kattens svar
+// hinner synas; allt i raden står kvar på sina tider. Inte i ritintrot, 7a och 23a (kritan ritar vidare). Rad 9 har ingen replik på
+// engelska (ingen tack-fråga, "Thank you, crayon!" sägs direkt i rad 10): bara kattens frågande mjau. Bara EN (2026-12-05).
+export const PAUS_EN = 0.6;
+export const SLAG_EN = { '1': 0.4, '2': 0.4, '3': 0.6, '4': 0.6, '5': 0.6, '6': 0.6, '12': 0.6, '13': 0.6, '14': 0.6, '15': 0.6, '16': 0.4,
+  '17': 0.4, '18': 0.6, '20': 0.4, '21': 0.4, '22': 0.6, '24': 0.4, '26': 0.4, '28': 0.4 };
+if (EN) for (const r of RADER) {
+  if (r.id === '9') { r.malin = []; r.d = 1.8; continue; }
+  if (r.malin && !['01a', '01b', '01c', '7a', '23a'].includes(r.id)) r.d = r2(r.d + PAUS_EN + (SLAG_EN[r.id] || 0));
+}

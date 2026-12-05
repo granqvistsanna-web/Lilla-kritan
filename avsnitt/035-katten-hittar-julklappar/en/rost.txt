@@ -1,0 +1,36 @@
+01-kritan-ritar  [warm] Here comes the crayon.
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+03b-ett-paket  [happy] A present!
+04-hej-katten  [happy] Hi there, little kitty!
+05-mycket-sno  [surprised] Whoa, so much snow!
+06-tassar-i-snon  [happy] Look! Paw prints in the snow!
+07-fryser  [shivers] Brrrr! [curious] A little chilly?
+08-leka-i-snon  [cheerful] Want to play in the snow?
+09-vill-ga-in  [chuckles] Uh-oh. Too cold to play?
+10-vad-gor-vi  [curious] Hmm… what can we do?
+11-kritan-ritar-nagot  [happy] Look! The crayon is drawing something!
+12-en-tomteluva  [happy] A Santa hat! Here you go, little kitty.
+14-tack  [happy] Thank you, crayon!
+15-varmt-och-skont  [happy sigh] Mmm… nice and warm.
+16-fangar-snoflingor  [surprised] Oh! Catching snowflakes!
+17-sno-pa-nosen  [laughs] Ha-ha! Snow on your nose!
+18-nagot-rott  [curious] Hey, what's that? Something red in the snow!
+19-grava-fram  [cheerful] Want to dig it out?
+20-forst-har  [happy] First, over here. Dig… dig… a present!
+21-och-har  [happy] And over here. Dig… dig… a present!
+22-ett-ar-kvar  [curious] Hmm… one more present is hiding. Where can it be?
+23-kan-du-hjalpa  [warm] Can you help the kitty? Can you see the present?
+24-ja-dar  [happy] There it is! Behind the kitty!
+25-grav-grav  [happy] Dig… dig… a present!
+26-sa-manga  [surprised] Oh my, so many presents!
+27-kritan-ritar-igen  [happy] Look! The crayon is drawing again!
+28-en-pulka  [happy] A sled! Here you go, little kitty.
+29-tack-kritan  [happy] Thank you, crayon!
+31-dra-hem  [cheerful] Time to pull the presents home!
+32b-saga-god-jul  [warm] Can you say "Merry Christmas"?
+33-god-jul  [happy] Merry Christmas!
+34-hej-da-katten  [happy] Bye-bye, little kitty! Bye, presents!
+35-vi-ses-snart  [warm] See you soon!
+30a-ett-paket  [happy] One present.
+30b-tva-paket  [happy] Two presents.
+30c-tre-paket  [happy] Three presents!

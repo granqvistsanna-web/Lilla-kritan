@@ -742,11 +742,15 @@ const E = 'assets/ljud/effekter/';
 // ?lucka (render.mjs --lucka): julkalenderns lucka 6 har bara ett avsked, kalenderns "Vi ses imorgon!", så Malins "Hej då! Vi ses snart!"
 // (replik 35) är borta ur ljudet där (J06 QA 26/11). Bilden är densamma; satt-ihop.sh gör avsnitt-035-lucka.mp4 med det ljudet.
 const LUCKA = new URLSearchParams(location.search).has('lucka');
+// ?en (render.mjs --en): engelska versionen, Shannys repliker i roster/katten-hittar-julklappar-en/ (rader.mjs läser rostdata-en.mjs),
+// kattens hej och hej då på engelska ur mjau-gullig-en/ som 057, 2026-12-05. Repliker utan engelsk fil (längd 0) hoppas över.
+const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';
+const EN_LJUD = { 'mjau-glad/mjau-glad-3': 'mjau-gullig-en/mjau-gullig-1', 'mjau-gullig/mjau-gullig-8': 'mjau-gullig-en/mjau-gullig-8' };
 function ljud() {
   const ut = [];
   for (const r of RAD) {
-    for (const [n, o] of r.malin || []) if (!(LUCKA && n === 35)) ut.push({ t: r.s + o, fil: `assets/ljud/roster/katten-hittar-julklappar/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
-    for (const [f, o] of r.ljud || []) ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: /^mjau/.test(f) ? 0.85 : /^glimt/.test(f) ? 2.0 : /^huttra/.test(f) ? 0.7 : 1.0 });
+    for (const [n, o] of r.malin || []) if (!(LUCKA && n === 35) && ROST[n - 1][2]) ut.push({ t: r.s + o, fil: `assets/ljud/roster/katten-hittar-julklappar${X}/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
+    for (const [f, o] of r.ljud || []) ut.push({ t: r.s + o, fil: E + (EN && EN_LJUD[f] || f) + '.m4a', vol: /^mjau/.test(f) ? 0.85 : /^glimt/.test(f) ? 2.0 : /^huttra/.test(f) ? 0.7 : 1.0 });
   }
   ut.push({ t: M0('01a') + 2.5, fil: E + 'krita-ritar/krita-ritar-1.m4a', vol: 1.1, langd: 7, loop: true, fade: 0.4 });
   ut.push({ t: M0('7b'), fil: E + 'krita-ritar/krita-ritar-2.m4a', vol: 1.0, langd: 3.5, loop: true, fade: 0.3 });
