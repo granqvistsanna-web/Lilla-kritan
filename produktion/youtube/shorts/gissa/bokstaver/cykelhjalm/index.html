@@ -6,25 +6,27 @@
 <script src="/verktyg/kritan-ritar.js"></script>
 <script src="/verktyg/klistermarke.js"></script>
 <script>
-// Bokstäverna, C: en blå cykelhjälm från sidan, skärmen åt höger. Först en blå halvcirkel (en skål? en boll?) och ränderna,
-// och frågan kommer före remmarna och spännet. Efter sagoraden slås C upp som klistermärke och säger "C!".
-// Sist skuttar hjälmen ut åt höger.
-const { sick, FARG: F } = gissa;
+// Bokstäverna, C: en blå cykelhjälm från sidan, skärmen åt höger. Ritad i bildens px (gissa.ruta), så att teckningen har
+// samma form som bilden: rund bakdel, urtaget för örat, två vita ränder (en skål? en boll?). Frågan kommer före den mörka
+// skärmen, remmarna och spännet (Sanna 2026-12-05: teckningen gick inte att gissa). Efter sagoraden slås C upp som
+// klistermärke och säger "C!". Sist skuttar hjälmen ut åt höger.
+const { sick, ruta, FARG: F } = gissa;
+const R = ruta(1024, 1024, [302, 306, 743, 724], 560), MORK = '#2E4058';
 gissa.kor({
-  rost: 3, svar: 'En cykelhjälm!', saga: 'Hjälmen sitter på huvudet.', lat: 'lampa-klick', latText: 'Klick', fragaFore: 'rem1',
+  rost: 3, svar: 'En cykelhjälm!', saga: 'Hjälmen sitter på huvudet.', lat: 'lampa-klick', latText: 'Klick', fragaFore: 'skarm',
   bokstav: { tecken: 'C', ljud: 'assets/ljud/roster/alfabet/abc-c-recept-3/x-glad.m4a' },
-  // bilden är spårad från teckningen (samma form), utan öga: ögat ritas i kod och blinkar, och benen är egna bilder som går
-  bild: { fil: 'assets/rekvisita/cykelhjalm-bla/cut/cykelhjalm-bla.png', x: -191, y: 138, skala: 1.478 },
+  bild: { fil: 'assets/rekvisita/cykelhjalm-bla/cut/cykelhjalm-bla.png', x: R.x, y: R.y, skala: R.skala },
   liv: { typ: 'ga', ben: [], studs: 30, takt: 1.8, vagga: 3, sek: 3.6 },
   streck: [
-    ['skal', 'M290 1090 C280 860 440 720 610 715 C790 712 920 840 935 1000 C945 1050 930 1075 900 1090 Z', F.svart, 16, 1.5],
-    ['bla', sick(270, 950, 700, 1100, 16), F.bla, 30, 1.1, 'skal'],
-    ['rand1', 'M400 900 C440 830 510 790 580 780', '#FFFFFF', 22, 0.4],
-    ['rand2', 'M650 780 C730 790 800 840 840 900', '#FFFFFF', 22, 0.4],
-    ['skarm', 'M905 1010 L990 1028 L984 1058 L915 1066', F.svart, 12, 0.4],
-    ['rem1', 'M400 1092 C420 1140 480 1170 548 1176', F.svart, 10, 0.35],
-    ['rem2', 'M800 1092 C780 1140 700 1170 592 1176', F.svart, 10, 0.35],
-    ['spanne', 'M548 1162 L592 1162 L592 1192 L548 1192 Z', F.svart, 10, 0.3],
+    ['skal', R.pa('M330 570 C305 520 305 420 360 370 C410 322 470 315 510 318 C590 322 650 370 672 450 L548 507 C500 507 455 515 428 545 C405 566 380 572 330 570 Z'), F.svart, 16, 1.5],
+    ['bla', R.pa(sick(300, 680, 310, 580, R.steg)), F.bla, 30, 1.1, 'skal'],
+    ['rand1', R.pa('M330 445 C352 390 420 345 500 345 C570 345 625 395 642 458'), '#FFFFFF', 18, 0.5],
+    ['rand2', R.pa('M500 327 C570 327 630 362 660 425'), '#FFFFFF', 12, 0.4],
+    ['skarm', R.pa('M548 507 L672 450 C700 460 728 475 732 492 C700 500 620 502 548 507 Z'), F.svart, 12, 0.45],
+    ['skarmfarg', R.pa(sick(545, 735, 448, 510, R.steg / 2)), MORK, 22, 0.3, 'skarm'],
+    ['rem1', R.pa('M412 568 C440 620 470 655 500 682'), MORK, 12, 0.35],
+    ['rem2', R.pa('M542 512 C538 580 530 640 518 682'), MORK, 12, 0.35],
+    ['spanne', R.pa('M498 682 L522 682 L524 708 L500 710 Z'), MORK, 10, 0.3],
   ],
 });
 </script>

@@ -24,6 +24,7 @@ Egna uppladdningar på **Tiny Crayon TV**. YouTubes flerspråkiga ljudspår (eng
 | 057 Katten tvättar händerna (Washing Paws) | klar (4:51) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | |
 | 059 Räven plockar blåbär (Blueberry Picking) | klar (4:23) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | |
 | 060 Kaninen går på pottan (Potty Time!) | klar (4:47) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | |
+| 024 Lammet klär på sig (Boots On!) | klar (3:14), slutrenderad i molnet 5 dec, QA ren | `miniatyr-strimma-en.png` (slutlängd, "Boots On!") | ✅ klar 5 dec (kapitel ur slutfilmen) | |
 | 052 Zebran klär på sig | omrenderas (feedback 4/12 kväll), fix-052-en | `miniatyr-strimma-en.png` (fix-052-en uppdaterar tid) | saknas | |
 | 020 Grisen badar (Muddy Bath) | klar utan badrumsljudet (4:38) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen), väntar på Sannas granskning | |
 | 023 Björnen tvättar händerna (Clean Paws!) | klar utan badrumsljudet (3:46) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen), väntar på Sannas granskning | |

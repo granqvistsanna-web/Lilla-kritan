@@ -5,7 +5,7 @@
 // Spåren i snön ritas i kod på tre egna ark ovanpå marken.
 import * as THREE from 'three';
 import { duk, kritYta, tex, trim, skrivbord, skapaBok, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
-import { v3, bild, lad, ruta, bredareC, mark, kortmotor, PARM } from '/produktion/three-rum/popupbok/uppslag.js';
+import { v3, bild, lad, ruta, bredareC, mark, kortmotor, PARM, urklipp } from '/produktion/three-rum/popupbok/uppslag.js';
 import { kaltTrad } from '/avsnitt/064-vintern-i-boken/prov/trad/trad.js';
 import { kulleSno } from '/avsnitt/064-vintern-i-boken/kod/vinter.js';
 
@@ -14,12 +14,15 @@ export const BOK = 1.3;
 // kritans tre teckningar: urklipp (.png) med kontur (-kontur.json)
 // månen med ansikte (Sanna 2026-12-04 "moon have face too", kod/ansikten.py)
 export const MANE = RQ + 'manen/cut/manen-ansikte', STJARNA = RQ + 'stjarna-gul/cut/stjarna-gul', TACKE = RQ + 'tacket/cut/tacket';
-// kritans teckning 4 (Sanna 2026-12-05): fågelboet på snön bredvid stenen, och hålet i trädet där ekorren sover
-export const BO = RQ + 'fagelbo/cut/fagelbo', BOPOS = [-0.33, 0.1], BOH = 0.07, HAL = { dx: 0.0, upp: 0.15, w: 0.085, h: 0.105 };
+// kritans teckning 4 (Sanna 2026-12-05): fågelboet uppe i trädet på den högra grenen ("fågelbo should be up in tree", Fix 2), och hålet i
+// stammen där ekorren sover (syns hela tiden, ekorrens ansikte tittar ut när den kröp in). BOTRAD: boets fot i trädkortets ram (x, y), på
+// snön ovanpå grenen vid u 0,6 (064:s trad.js sittplats(1, 1): px 588, 428 i 800 × 1000 → kortet 0,592 × 0,74). BOPOS: [x, z] i världen.
+export const BO = RQ + 'fagelbo/cut/fagelbo', BOH = 0.07, BOTRAD = [0.139, 0.415], HAL = { dx: 0.0, upp: 0.15, w: 0.085, h: 0.105 };
 export const MAN = { x: -0.46, upp: 0.96, h: 0.34 };                                   // månen på himlen, högt upp till vänster
 export const STJ = [[-0.04, 1.1], [0.26, 0.97], [0.52, 1.12]], STJH = 0.13;             // stjärnorna (den första ritar kritan)
 export const FALLBANA = [[0.52, 1.12], [1.0, 0.68]];                                     // stjärnfallet: den tredje stjärnan lossnar och faller snett ner till höger, bakom kullen (Sanna 2026-12-05 "make it one of the three")
 export const STUBBE = [0.0, 0.0, 0.15], STEN = [-0.56, -0.02, 0.11], TRAD = [0.62, -0.2, 0.74];   // [x, z, höjd]
+export const BOPOS = [TRAD[0] + BOTRAD[0], TRAD[1]], BOUPP = BOTRAD[1];   // boet i världen: [x, z] och höjden över sidan
 export const TACKPOS = [-0.1, 0.34], TACKH = 0.1;   // grind 6: mindre, fri från fågeln (förut 0,13 bred som fågelns plats)                                     // täcket: ritas stående bredvid kaninen, glider sedan över den
 export const KANTACKE = '/assets/karaktarer/kaninen-kanel/tacke/kanin-tacke.png', KANLIGG = '/assets/karaktarer/kaninen-kanel/tacke/kanin-ligger.png', TACKEH = 0.2;
 // Sanna 2026-12-04 "match bunny laying down before and after cover, same position": kanin-ligger.png är samma Flow-bild utan täcket,
@@ -78,8 +81,9 @@ export function sparDuk(typ) {
 export async function byggUppslaget(scen) {
   const [HIMMEL_I, KBAK_I, KFRAM_I, STEN_I, STUBBE_I] = await Promise.all([P + 'himmel.png', P + 'kulle-bak.png', P + 'kulle-fram.png',
     B + 'skogen-saker/sten.png', RQ + 'stubbe/cut/stubbe.png'].map(bild));
-  const [MANE_I, STJ_I, TACKE_I, FAGEL_I, EKORRE_I] = await Promise.all([MANE + '.png', STJARNA + '.png', TACKE + '.png',
-    RQ + 'smafaglar/cut/fagel-rod-hel-oga.png', RQ + 'ekorre-orange/cut/ekorre-orange-oga.png'].map(bild));   // med ögon (Sanna 2026-12-04 "animals need eyes")
+  const [MANE_I, STJ_I, TACKE_I, FAGEL_I, EKORRE_I, HUVUD_V, HUVUD_S] = await Promise.all([MANE + '.png', STJARNA + '.png', TACKE + '.png',
+    RQ + 'smafaglar/cut/fagel-rod-hel-oga.png', RQ + 'ekorre-orange/cut/ekorre-orange-oga.png',
+    RQ + 'ekorre-orange/cut/ekorre-orange-huvud.png', RQ + 'ekorre-orange/cut/ekorre-orange-huvud-sover.png'].map(bild));   // huvudet i hålet: kod/ansikten.py   // med ögon (Sanna 2026-12-04 "animals need eyes")
   // skrivbordet och boken: mörkblå kvällspärm med månen i siluett
   skrivbord(scen);
   const { insida, satt } = await skapaBok(scen, { farg: '#2E4A86', figur: MANE_I, doodles: true, oppna: PARM, storlek: BOK });
@@ -103,17 +107,21 @@ export async function byggUppslaget(scen) {
   const FAGELN = kort(tex(trim(FAGEL_I)), 0.075, ...FAGEL.gomd, { flik: false });
   const EKORREN = kort(tex(trim(EKORRE_I)), 0.13, ...EKORRE.gomd, { flik: false });
   const TACKET = kort(tex(trim(TACKE_I)), TACKH, ...TACKPOS, { flik: false }), TACKE_R = ruta(TACKE_I);
-  // boet i två kort: hela boet bakom fågeln, framkanten (fagelbo-fram.png, samma ruta) framför, så att fågeln sitter I boet
+  // boet i två plan på trädkortet (följer det när det fälls upp och ner): hela boet bakom fågeln, framkanten (fagelbo-fram.png, samma ruta)
+  // framför, så att fågeln sitter I boet. Fågeln (ett eget kort) läggs mellan dem, 0,0045 framför trädet
   const [BO_I, BOF_I] = await Promise.all([BO + '.png', BO + '-fram.png'].map(bild)), BO_R = ruta(BO_I);
-  const BOET = kort(tex(trim(BO_I)), BOH, BOPOS[0], BOPOS[1] - 0.025), BOFRAM = kort(tex(trimSom(BOF_I, BO_I)), BOH, BOPOS[0], BOPOS[1], { flik: false });
-  // hålet i stammen: ett mörkt ovalt hål med ljusare kant, på trädkortet (följer det när det fälls upp och ner). hal(true): svansspetsen hänger ut
-  const halDuk = svans => { const c = duk(128, 160), q = c.getContext('2d');
+  const paTrad = (T, h, z) => { const w = h * T.image.width / T.image.height, g = new THREE.PlaneGeometry(w, h); g.translate(0, h / 2, 0);
+    const m = new THREE.Mesh(g, urklipp(T)); m.position.set(BOTRAD[0], BOTRAD[1], z); TRADET.m.add(m); return m; };
+  const BOET = paTrad(tex(trim(BO_I)), BOH, 0.003), BOFRAM = paTrad(tex(trimSom(BOF_I, BO_I)), BOH, 0.006);
+  // hålet i stammen: ett mörkt ovalt hål med ljusare kant, på trädkortet. huvud: ekorrens huvud tittar upp över hålets nederkant, två tassar på kanten
+  const halDuk = huvud => { const c = duk(128, 160), q = c.getContext('2d');
     q.fillStyle = '#6B4A2E'; q.beginPath(); q.ellipse(64, 70, 54, 66, 0, 0, 7); q.fill();
     q.fillStyle = '#2B1D14'; q.beginPath(); q.ellipse(64, 72, 44, 56, 0, 0, 7); q.fill();
-    if (svans) { q.fillStyle = '#D9822E'; q.beginPath(); q.moveTo(42, 92); q.quadraticCurveTo(22, 150, 62, 158); q.quadraticCurveTo(100, 156, 92, 112); q.quadraticCurveTo(84, 88, 60, 86); q.fill();
-      q.fillStyle = '#F0B062'; q.beginPath(); q.ellipse(64, 140, 14, 10, 0.3, 0, 7); q.fill(); }
+    if (huvud) { const s = 86 / huvud.width; q.save(); q.beginPath(); q.ellipse(64, 72, 44, 56, 0, 0, 7); q.clip();
+      q.drawImage(huvud, 64 - 47, 30, huvud.width * s, huvud.height * s); q.restore();
+      for (const x of [46, 82]) { q.fillStyle = '#FFFFFF'; q.beginPath(); q.ellipse(x, 126, 13, 9, 0, 0, 7); q.fill(); q.fillStyle = '#E3913F'; q.beginPath(); q.ellipse(x, 126, 10, 6.5, 0, 0, 7); q.fill(); } }
     return tex(c); };
-  const HALT = [halDuk(false), halDuk(true)];
+  const HALT = [halDuk(), halDuk(HUVUD_V), halDuk(HUVUD_S)];   // tomt, vaken, sover
   const HALET = new THREE.Mesh(new THREE.PlaneGeometry(HAL.w, HAL.h), new THREE.MeshLambertMaterial({ map: HALT[0], transparent: true, alphaTest: 0.05 }));
   HALET.position.set(HAL.dx, HAL.upp, 0.002); TRADET.m.add(HALET);
 
@@ -135,7 +143,7 @@ export async function byggUppslaget(scen) {
     spar: () => [v3(0.02, 0.55, 1.2), v3(0.02, 0.04, 0.25), 32],
     'spar-fagel': () => [v3(-0.37, 0.36, 0.72), v3(-0.41, 0.03, 0.28), 30],   // grind 6: kaninens fot utanför bild
     sten: () => [v3(-0.46, 0.2, 0.62), v3(-0.5, 0.07, 0.0), 30],
-    bo: () => [v3(-0.39, 0.14, 0.56), v3(-0.39, 0.115, 0.02), 30],   // fågeln och boet
+    bo: () => [v3(BOPOS[0] - 0.05, SIDA + BOUPP + 0.06, BOPOS[1] + 0.62), v3(BOPOS[0] - 0.03, SIDA + BOUPP + 0.035, BOPOS[1]), 30],   // boet på grenen, fågeln flyger in från vänster
     'spar-ekorre': () => [v3(0.57, 0.36, 0.72), v3(0.53, 0.03, 0.25), 30],   // grind 6: kaninens fötter utanför bild
     trad: () => [v3(0.58, 0.24, 0.66), v3(0.62, 0.12, -0.12), 30],
     'spar-kanin': g => [v3(0.14, 0.4, 1.05), v3(0.14, 0.13, 0.2), 30],
@@ -145,7 +153,7 @@ export async function byggUppslaget(scen) {
     'nara-ligg': g => [g.clone().add(v3(0.0, 0.14, 0.42)), g.clone().add(v3(0.0, 0.07, 0)), 30],
     uppslag: () => [v3(0.02, 0.72, 1.62), v3(0.02, 0.56, -0.3), 34],
     'mane-hej': () => { const s = pv(MANEN); return [v3(s.x + 0.1, s.y - 0.2, s.z + 1.5), s, 30]; },
-    statister: () => [v3(0.02, 0.36, 1.45), v3(0.02, 0.1, -0.05), 34],
+    statister: () => [v3(0.66, SIDA + 0.33, TRAD[1] + 0.98), v3(0.69, SIDA + 0.32, TRAD[1]), 30],   // trädet: ekorren i hålet och fågeln i boet (Fix 2: de sover där)
     hejda: g => [g.clone().add(v3(-0.04, 0.2, 0.66)), g.clone().add(v3(0, 0.08, -0.05)), 32],
   };
   return { insida, satt, kort, platt, pa, BAK, MANEN, MANE_R, MANE_I, STJARNOR, STJ_R, STJ_I, FALLSTJ, MARK, MARKEN, SPAREN, TRADET, STENEN, STUBBEN,

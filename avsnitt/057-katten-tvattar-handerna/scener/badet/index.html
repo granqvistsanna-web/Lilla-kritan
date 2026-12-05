@@ -243,7 +243,7 @@ function spar(t, glans = -1) {
 
 // --- Katten ----------------------------------------------------------------------------------------------------------------
 const SMUTSIG = { l: 1, r: 1, ora: 1 }, ORA = { l: 0, r: 0, ora: 1 }, REN = { l: 0, r: 0, ora: 0 };
-function katt([x, fot], f, p, { farg = SMUTSIG, bakom = false, armR = null, lyft = 0 } = {}) {
+function katt([x, fot], f, p, { farg = SMUTSIG, bakom = false, armR = null, lyft = 0, svansNer = null } = {}) {
   $('figurer').appendChild(G);
   G.setAttribute('transform', `translate(${f1(x)} ${f1(fot - lyft)}) scale(${GS}) translate(-512 ${-L.FOTTER})`);
   L.rita(G, f, p);
@@ -253,8 +253,13 @@ function katt([x, fot], f, p, { farg = SMUTSIG, bakom = false, armR = null, lyft
   ['l', 'r'].forEach(n => { const syns = [...G.querySelectorAll('.arm-' + n)].find(e => e.getAttribute('opacity') === '1'), h = G.querySelector('.farg-' + n);
     h.setAttribute('transform', syns ? syns.getAttribute('transform') || '' : ''); h.setAttribute('opacity', syns ? (0.95 * (farg[n] || 0)).toFixed(3) : 0); });
   G.querySelector('.farg-ora').setAttribute('opacity', (0.95 * (farg.ora || 0)).toFixed(3));
-  if (bakom) G.querySelectorAll('.leg-l,.leg-r,.skugga,.tail').forEach(e => e.setAttribute('opacity', 0));
+  if (bakom) G.querySelectorAll('.leg-l,.leg-r,.skugga').forEach(e => e.setAttribute('opacity', 0));
+  // svansNer 0–1: svansen glider ner bakom handfatet i stället för att försvinna på en bildruta (Sanna 2026-12-05, mix 7 20:31 "tail snaps out of frame")
+  const ner = svansNer ?? (bakom ? 1 : 0);
+  if (ner >= 1) G.querySelectorAll('.tail').forEach(e => e.setAttribute('opacity', 0));
+  else if (ner > 0) G.querySelectorAll('.tail').forEach(e => e.setAttribute('transform', `translate(0 ${f1(SVANS_NER * mjuk(ner))}) ` + (e.getAttribute('transform') || '')));
 }
+const SVANS_NER = 420;   // riggens px: så långt att hela svansen är under handfatets kant
 const iScen = sel => { const inv = $('kamera').getScreenCTM().inverse(), r = G.querySelector(sel).getBoundingClientRect();
   const q = new DOMPoint(r.x + r.width / 2, r.y + r.height / 2).matrixTransform(inv); return [q.x, q.y]; };
 const tassMitt = () => { const a = iScen('.farg-l'), b = iScen('.farg-r'); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
@@ -359,8 +364,8 @@ const S = {
     if (tl >= t1) pos = hoppVag(tl, t1, 0.45, STA, STEG1, 70);
     if (tl >= t2) pos = hoppVag(tl, t2, 0.45, STEG1, VID, 60);
     p = skutt(skutt(p, tl, t1), tl, t2);
-    const uppe = tl > t2 + 0.45;
-    return RUM({ pos, bakom: uppe, f: F('glad', { titt: [10, -2] }), p: { ...p, rikt: 0.5 * (1 - del(t2 + 0.45, t2 + 0.9, tl)) }, kran: del(kr, kr + 0.5, tl) }); },
+    const uppe = tl > t2 + 0.45, ner = del(t2 + 0.3, t2 + 0.8, tl);   // svansen sjunker ner bakom handfatet medan katten landar
+    return RUM({ pos, bakom: uppe, svansNer: ner, f: F('glad', { titt: [10, -2] }), p: { ...p, rikt: 0.5 * (1 - del(t2 + 0.45, t2 + 0.9, tl)) }, kran: del(kr, kr + 0.5, tl) }); },
   // tassen under strålen (strålen slutar på tassen), droppar stänker
   // vattnet rinner först ner i handfatet, sedan kommer tassen upp ur handfatet in under strålen
   '6': (tl, d) => BAD({ kam: K_STRALE, f: F('nyfiken', { titt: [10, 10] }), p: A20({ armar: [20, lerp(-48, -20, del(0.7, 1.3, tl))] }), armR: [0, 22 * del(0.7, 1.3, tl)], kran: 1, tassStrale: true }),
@@ -512,7 +517,7 @@ function ritaBad(st, t) {
   const pos = st.pos;
   const f = { ...st.f, glad: st.f.glad.map(g => g > 0.5 ? 1 : 0) };   // glada slutna ögon ↔ öppna byts direkt, aldrig halvslutna
   const fb = st.tl < 0.45 ? f : BLINKA(f, t), sl = fb.lock.some(l => l > 0.5), ff = { ...fb, lock: fb.lock.map(l => l < 0.15 ? l : 0), glad: sl ? [1, 1] : fb.glad };   // blinkningen: öppet → slutna bågar direkt (halva locket ser surt ut, helt lock tar bort ögonen)
-  katt(pos, ff, liv(st.p, t), { farg: st.farg, bakom: st.bakom, armR: st.armR, lyft: st.lyft || 0 });   // ingen blinkning medan uttrycket blandas in
+  katt(pos, ff, liv(st.p, t), { farg: st.farg, bakom: st.bakom, armR: st.armR, lyft: st.lyft || 0, svansNer: st.svansNer });   // ingen blinkning medan uttrycket blandas in
   // tvålen: kritan ritar konturen (9–10), på läppen, i tassarna (13–14), tillbaka (14b)
   if (st.tvalRit) {
     const k = ritfart((t - T_TV.rit[0]) / (T_TV.rit[1] - T_TV.rit[0])), f = st.tvalFyll || 0;

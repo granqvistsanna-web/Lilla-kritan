@@ -332,7 +332,7 @@ function raven(t) {
       const tt = m.visible ? [Math.max(-14, Math.min(14, 14 * dx / 0.1)), Math.max(-14, Math.min(14, -14 * dy / 0.12))] : [10, 12];
       f = { ...f, titt: tt }; p.rikt = Math.max(-0.3, Math.min(0.3, 0.3 * dx / 0.1)); f = L.blanda(f, 'kawaii', bump(SVAR('07b', 11) - r.s, r.d, tl)); break; }
     case '08': { const k = bump(MAL('08', 12) + 0.5, r.e ?? r.s + r.d + 0.3, t, 0.4);   // vinden: blundar, öronen fladdrar, lutar sig undan
-      f = L.blanda(f, { ...B('glad'), sov: 1 }, k); p.oron = [k * (-4 + 3 * Math.sin(t * 13)), k * (-4 + 3 * Math.sin(t * 11 + 1))];   // små öron fladdrar lite (−7…−1°): vid −16° gled rötterna ut bredvid huvudet (Sanna 5/12, 0:49) p.luta = (p.luta || 0) + 4 * k; break; }
+      f = L.blanda(f, { ...B('glad'), sov: 1 }, k); p.oron = [k * (-4 + 3 * Math.sin(t * 13)), k * (-4 + 3 * Math.sin(t * 11 + 1))]; p.luta = (p.luta || 0) + 4 * k; break; }   // små öron fladdrar lite (−7…−1°): vid −16° gled rötterna ut bredvid huvudet (Sanna 5/12, 0:49)
     case '09': case '09b': { f = L.blanda({ ...f, kind: 1.2 }, 'ledsen', 0.35); if (id === '09b') f = L.blanda(f, { ...B('nyfiken'), titt: [0, 0] }, 0.6);
       p = L.blandaPose(p, 'magen', 0.8); break; }
     case '10': f = L.blanda(B('nyfiken'), 'glad', 0.3); f.titt = [-12, 8]; p.rikt = -0.35; break;

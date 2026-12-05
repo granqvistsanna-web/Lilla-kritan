@@ -3,27 +3,24 @@
 <title>Gissa teckningen D – drake</title>
 <script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
 <script src="/verktyg/kant.js"></script>
-<script src="/verktyg/kritan-ritar.js"></script>
-<script src="/verktyg/klistermarke.js"></script>
 <script>
 // Bokstäverna, D: en röd pappersdrake. Först en röd romb med ett kors (ett fönster? en ruta?), och frågan kommer före svansen
-// med de två blå rosetterna. Efter sagoraden slås D upp som klistermärke och säger "D!". Sist lyfter draken i vinden och
-// flyger ut uppe till höger.
-const { sick, FARG: F } = gissa;
+// med de två blå rosetterna. Ritad i bildens px (gissa.ruta), så att teckningen har samma form som bilden. Sist dansar draken
+// i vinden och seglar upp och ut uppe till höger (Sanna 2026-12-05: en flygande drake, inget D-märke).
+const { sick, ruta, FARG: F } = gissa;
+const R = ruta(1024, 1024, [392, 269, 632, 757], 600);
 gissa.kor({
   rost: 4, svar: 'En drake!', saga: 'Draken flyger.', lat: 'sus', latText: 'Sus', fragaFore: 'svans',
-  bokstav: { tecken: 'D', ljud: 'assets/ljud/roster/alfabet/abc-d-recept-3/x-glad.m4a' },
-  // bilden är spårad från teckningen (samma form), utan öga: ögat ritas i kod och blinkar, och benen är egna bilder som går
-  bild: { fil: 'assets/rekvisita/drake-rod/cut/drake-rod.png', x: -354, y: -129, skala: 1.832 },
-  liv: { typ: 'flyga', ljud: 'sus', sek: 3.6 },
+  bild: { fil: 'assets/rekvisita/drake-rod/cut/drake-rod.png', x: R.x, y: R.y, skala: R.skala },
+  liv: { typ: 'drake', ljud: 'sus', sek: 4.2 },
   streck: [
-    ['romb', 'M620 540 L850 790 L620 1040 L390 790 Z', F.svart, 16, 1.4],
-    ['rod', sick(380, 860, 530, 1050, 16), F.rod, 30, 1.0, 'romb'],
-    ['kors1', 'M620 540 L620 1040', F.gul, 12, 0.35],
-    ['kors2', 'M390 790 L850 790', F.gul, 12, 0.35],
-    ['svans', 'M620 1040 C570 1080 680 1110 615 1150 C560 1185 650 1215 590 1240', F.svart, 10, 0.8],
-    ['rosett1', 'M605 1080 L655 1115 L655 1080 L605 1115 Z', F.bla, 14, 0.3],
-    ['rosett2', 'M580 1165 L630 1200 L630 1165 L580 1200 Z', F.bla, 14, 0.3],
+    ['romb', R.pa('M511 282 L618 399 L512 568 L405 399 Z'), F.svart, 16, 1.4],
+    ['rod', R.pa(sick(400, 625, 278, 572, R.steg)), F.rod, 30, 1.0, 'romb'],
+    ['kors1', R.pa('M511 288 L512 562'), F.gul, 12, 0.35],
+    ['kors2', R.pa('M411 399 L612 399'), F.gul, 12, 0.35],
+    ['svans', R.pa('M512 568 C505 590 512 605 507 625 C500 650 528 662 526 685 C524 710 518 728 512 742'), '#7A5236', 10, 0.8],
+    ['rosett1', R.pa('M482 591 L505 605 L482 620 Z M528 591 L505 605 L528 621 Z'), F.bla, 14, 0.3],
+    ['rosett2', R.pa('M506 676 L527 690 L507 705 Z M549 675 L527 690 L548 704 Z'), F.bla, 14, 0.3],
   ],
 });
 </script>

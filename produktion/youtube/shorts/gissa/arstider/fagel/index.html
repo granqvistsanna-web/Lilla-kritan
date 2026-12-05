@@ -6,15 +6,17 @@
 <script type="module">
 // Årstiderna, vår: en liten röd fågel från sidan (småfåglarnas röda, 043). Först en rund röd boll med en stjärt och två
 // tunna ben, och frågan kommer före näbben, vingen och ögat. Ritat i bildens px (fagel-rod-hel, utan öga: ögat ritas i kod
-// och blinkar). Sist skuttar fågeln fram, lyfter och flyger ut uppe till höger.
+// och blinkar). Sist skuttar fågeln fram, lyfter och flyger ut uppe till höger: vingen (egen bild ovanpå kroppen utan vinge)
+// flaxar, och fågelsång och vingflax hörs (Sanna 2026-12-05: ögat högre upp, flygrigg, fågelkvitter).
 const { sick, spiral, ruta, FARG: F } = gissa;
-const REK = 'assets/rekvisita/smafaglar/cut/fagel-rod-hel';
+const REK = 'assets/rekvisita/smafaglar/cut/fagel-', OGA = [630, 172];
 const R = ruta(801, 689, [2, 2, 798, 686], 560);
 gissa.kor({ flagga: true,
   rost: 1, svar: 'En fågel!', saga: 'Fågeln säger pip.', lat: 'fagel-pip', latText: 'Pip pip', fragaFore: 'nabb',
   en: { svar: 'A bird!', saga: 'The bird says tweet, tweet.', latText: 'Tweet tweet' },   // ?en: engelska repliker i en/ (Shanny, 2026-12-05)
-  bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala, oga: [...R.i1024(632, 237), 26] },
-  liv: { typ: 'flyga', ljud: 'vingflax', sek: 3.6 },
+  bild: { fil: REK + 'kropp-rod.png', x: R.x, y: R.y, skala: R.skala, oga: [...R.i1024(...OGA), 26],
+    sving: [REK + 'vinge-rod-pa-kropp.png', R.i1024(467, 264)] },   // vingens rot, i kroppens px
+  liv: { typ: 'flyga', ljud: ['vingflax', 'fagelsang'], flax: 70, sek: 3.6 },
   streck: [
     ['kropp', R.pa('M210 330 C200 150 350 22 510 20 C660 18 742 120 742 280 C742 430 640 535 470 538 C320 540 215 470 210 330 Z'), F.svart, 16, 1.4],
     ['rod', R.pa(sick(200, 750, 15, 545, R.steg)), '#D9483B', 30, 1.0, 'kropp'],
@@ -26,7 +28,7 @@ gissa.kor({ flagga: true,
     ['nabbfarg', R.pa(sick(735, 785, 155, 200, R.steg / 3)), F.gra, 14, 0.2, 'nabb'],
     ['vinge', R.pa('M255 360 C270 280 420 230 495 245 C505 320 470 390 380 410 C320 415 250 400 255 360 Z'), F.svart, 12, 0.8],
     ['vingfarg', R.pa(sick(245, 505, 230, 420, R.steg)), '#9E3A30', 26, 0.5, 'vinge'],
-    ['oga', R.pa(spiral(632, 237, 18)), F.svart, 10, 0.15],
+    ['oga', R.pa(spiral(...OGA, 18)), F.svart, 10, 0.15],
   ],
 });
 </script>

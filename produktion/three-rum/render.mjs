@@ -25,6 +25,7 @@ const FRAGA = args.includes('--fraga') ? args.splice(args.indexOf('--fraga'), 2)
 const fran = flagga('--fran') ?? 0, tillArg = flagga('--till'), ts = args;
 const FPS = snabb ? 15 : 30, VY = /\bshort\b/.test(FRAGA) ? { width: 1080, height: 1920 } : snabb ? { width: 960, height: 540 } : { width: 1920, height: 1080 };   // ?short: stående (julkalender-intro)
 const KOD = snabb ? ['-preset', 'veryfast', '-crf', '23'] : ['-preset', 'medium', '-crf', '18'];
+const VIDEO = process.platform === 'darwin' ? ['-c:v', 'h264_videotoolbox', '-b:v', snabb ? '4M' : '14M'] : ['-c:v', 'libx264', ...KOD];   // Macens hårdvarukodare, ca 2× fortare (prov på 006, 2026-12-05); molnet (Linux) kör x264
 
 const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg' };
 const server = createServer(async (req, res) => {
@@ -89,7 +90,7 @@ else if (baraLjud) { console.log(await effektWav());
   const ljudIn = UT ? ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo'] : ['-ss', fran, '-i', await effektWav()];   // bitarna (--ut) är stumma: render-delat lägger på wav:en
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', FPS, '-i', '-',
     ...ljudIn, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '128k', '-t', till - fran,
-    '-c:v', 'libx264', ...KOD, '-pix_fmt', 'yuv420p', '-movflags', '+faststart', ut].map(String), { stdio: ['pipe', 'inherit', 'inherit'] });
+    ...VIDEO, '-pix_fmt', 'yuv420p', '-movflags', '+faststart', ut].map(String), { stdio: ['pipe', 'inherit', 'inherit'] });
   const n0 = Math.round(fran * FPS), n1 = Math.round(till * FPS), t0 = Date.now();
   await seek(n0 / FPS); await p.waitForTimeout(300);   // uppvärmning: texturer och shaders klara före första rutan
   for (let f = n0; f < n1; f++) {

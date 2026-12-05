@@ -403,7 +403,7 @@ Fråga: **byter vi värld, plats eller bara utsnitt?**
 
 ### Slutet
 
-**Kritirisen** runt figurens huvud och saken: radien går från 1400 till 300 på 1,5 s, står 0,4 s och går till 0 på 0,6 s, svart utanför och en krämvit vinglig ring. Sedan **0,6 s svart** (`SVART`). Outrot ska komma efter (se Öppet).
+**Kritirisen** runt figurens huvud och saken: radien går från 1400 till 300 på 1,5 s, står 0,4 s och går till 0 på 0,6 s, svart utanför och en krämvit vinglig ring. Sedan **0,6 s svart** (`SVART`), prenumerera-kortet och outrot.
 
 ---
 
@@ -673,7 +673,7 @@ Fyra avsnitt byggdes, putsades och publicerades samma dag (021 Hunden leker, 022
 Saker som inte är klara i 020 och som påverkar receptet:
 
 1. **Ingen musikmatta.** Suno-prompten finns i `suno.md` men ingen tagning är gjord, och `satt-ihop.sh` har ingen plats för den än. När den görs: lägg den låg under scenen och sänk den (inte klipp) i pauserna efter frågorna.
-2. **Inget outro.** Filmen slutar med kritirisen och 0,6 s svart. Rad `21` i `rader.mjs` är en platshållare, och `satt-ihop.sh` lägger inte till outrojingeln.
+2. ~~**Inget outro.**~~ Löst 2026-12-05 (058, Sanna *"add intro and outro"*): det gemensamma outrot `produktion/youtube/bilderbok-outro/` (5,7 s). Irisen öppnas ur prenumerera-kortets svart till introts papper, *"lilla kritan"* poppar in med introts kritbokstäver på Tittut-jingeln, avsnittets djur vinkar under (introts vinkrutor), och kritirisen stänger runt djuret. Rendera per djur: `./render.sh pandan-pim` → `outro-pandan-pim.mp4` + `-effekter.wav`. Läggs efter prenumerera-kortet i `satt-ihop.sh` (se 058). Bara svenska än.
 3. **Kritans knackning är borttagen** i runda 5, så 020 och `ritintro.md` säger samma sak nu.
 4. **`overgangar-och-maner.md` är gammal:** där står fortfarande "ingen berättarröst" och att sången börjar med *"Vad kan det vara?"*. Kritan som ritar inne i scenen (manus Öppet 1) står inte där heller.
 5. **`noff-gullig`-ordningen** är nedladdningsordningen. Sanna har inte lyssnat igenom vilken tagning som är vilken känsla.

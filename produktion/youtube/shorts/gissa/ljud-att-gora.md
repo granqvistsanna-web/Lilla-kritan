@@ -298,7 +298,7 @@ Ljudeffekter som redan finns och används: `swoosh` (in i och ut ur luckan), `di
 |---|---|---|---|
 | `arstider/snogubbe` | `[happy] En snögubbe!` | `[playful] Snögubben hoppar i snön.` | `sno-duns` / `hoppa` med snö |
 | `arstider/pulka` | `[happy] En pulka!` | `[warm] Pulkan åker i snön.` | `pulka-glid` / `kor` |
-| `arstider/blomma` | `[happy] En blomma!` | `[warm] Blomman dansar i vinden.` | `sus` / `gunga` kring foten |
+| `arstider/blomma` | `[happy] En blomma!` | `[happy] En gul blomma!` (062:s `42-en-gul-blomma`, Sanna 2026-12-05: färgen i stället för "Blomman dansar i vinden.") | `sus` / `gunga` kring foten |
 | `arstider/fagel` | `[happy] En fågel!` | `[playful] Fågeln säger pip.` | `fagel-pip` / `flyga`, `vingflax` |
 | `arstider/sol` | `[happy] En sol!` | `[warm] Solen lyser.` | `tindra` / `blinka`, `glimt` |
 | `arstider/glass` | `[happy] En glass!` | `[playful] Glassen är god.` | `mums` / skuttar ut (`ga`) |
@@ -311,11 +311,11 @@ Fem Shorts i `bokstaver/`, toppvalet per bokstav ur `plan-abc-a-e.md`. Efter sag
 
 | Short | `svar.m4a` | `saga.m4a` | Lätet / livet |
 |---|---|---|---|
-| `bokstaver/ankunge` (A) | `En ankunge!` | `[playful] Ankungen säger pip.` | `pip` / `ga`, `smasteg` |
-| `bokstaver/badanka` (B) | `[happy] En badanka!` | `[playful] Badankan piper.` | `badanka-pip` / `flyta` åt vänster |
+| `bokstaver/ankunge` (A) | `[happy] En ank-unge!` (v4, 2026-12-05; stavat med bindestreck, annars hörs "ankunga") | `[playful] Ankungen säger pip.` | `pip` / `ga`, `smasteg` |
+| `bokstaver/badanka` (B) | `[happy] En badanka!` (ny tagning v4, 2026-12-05) | `[playful] Badankan piper.` | `badanka-pip` / `flyta` åt vänster |
 | `bokstaver/cykelhjalm` (C) | `[happy] En cykelhjälm!` | `[warm] Hjälmen sitter på huvudet.` | `lampa-klick` / skuttar ut (`ga`) |
-| `bokstaver/drake` (D) | `[happy] En drake!` | `[warm] Draken flyger.` | `sus` / `flyga` |
-| `bokstaver/eka` (E) | `[happy] En eka!` | `[warm] Ekan guppar på vattnet.` | `plask` / `flyta`, `vagor` |
+| `bokstaver/drake` (D) | `[happy] En drake!` | `[warm] Draken flyger.` | `sus` / `drake` (dansar i vinden och seglar ut; inget D-märke sedan 2026-12-05) |
+| `bokstaver/eka` (E) | `[happy] En eka!` | `[warm] Ekan guppar på vattnet.` | `plask` / `flyta`, `vagor` (inget E-märke sedan 2026-12-05) |
 
 ## Frukt och grönsaker (2026-11-28)
 

@@ -91,3 +91,9 @@ Filmen slutar med sången *Hej H* (26 s, hel och oklippt) i stället för `disco
 **Gömleken (Sanna 2026-11-30):** kompisens kloss slutar till höger, inte i mitten som i A–E. Tiderna är oförändrade.
 
 **Muren och dansen (Sanna 2026-11-30, kväll):** den udda (grisen) landar nere till höger (`UDDA = 1`). Humlan väntar på golvet och hoppar upp på grisens kloss; när grisen glider ut hoppar humlan till och landar på golvet. Kameran är hel medan humlan hoppar. Från muren är allt ca 1,4 s senare, efter svaret ca 1,8 s. Hunden hoppar ur klossen på sångens första slag (`UR = [slag(0), slag(1)]`) och dansar ca 3,8 s före de stora bokstäverna i stället för 2,2. `krock.mjs`: inga krockar. Filmen är renderad om från muren (I: från discot) 2026-11-30 och ligger på feedbacksidan.
+
+**Feedback 2026-12-05:**
+- **0:16, "bigger face more in the middle":** H:s ansikte (klossen, märket i hörnet) är större och sitter längre ner på vänstra benet, mitt på strecket (`HUVUD_M` [−170, −125, 40, 42], var [−170, −185, 30, 33]).
+- **4:06, "a bit bigger and middle of letter h in the upper corner":** i dansen sitter ansiktena större och mitt på strecket i övre vänstra hörnet: versalen `HUVUD_D` [−170, −150, 40, 40] (var vid tvärstrecket), gemenen `HUVUD_G` [−120, −165, 40, 40] (var vid bågen).
+- **4:22, outro:** fanns redan sedan 30/11 kväll (kritiris och prenumerera-kortet); kommentaren gällde 18.01-renderingen.
+- Omrenderat bara där ansiktet syns (8–19, 36–40, 70–74, 102–106, 144–148, 211–215 s och från 3:56 till slutet).

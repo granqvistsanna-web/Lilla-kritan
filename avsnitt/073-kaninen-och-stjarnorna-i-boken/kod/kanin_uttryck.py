@@ -22,6 +22,7 @@ for namn in ['kanin-ligger', 'kanin-tacke']:
     im = Image.open(D + namn + '.png').convert('RGBA'); a = np.asarray(im).astype(float); b = a[..., :3].copy()
     for cx, cy in OGON: b = tack(b, a, (cx, cy, 84, 60), (cx, cy - 90, 14))        # päls över de slutna bågarna (färgen ovanför ögat)
     utan_mun = tack(b, a, (MUN[0], MUN[1] + 6, 80, 31), (MUN[0], MUN[1] + 52, 10))  # nosens krämvita yta över munbågen (bara titt)
+    for hx in (254, 378): utan_mun = tack(utan_mun, a, (hx, 984, 16, 16), (MUN[0], MUN[1] + 52, 10))   # bågens uppåtböjda ändar
     bas = {}
     for k, bb in (('titt', utan_mun), ('glad', b)): bas[k] = np.asarray(im).copy(); bas[k][..., :3] = bb.clip(0, 255).astype(np.uint8)
     for uttryck in ['titt', 'glad']:

@@ -115,3 +115,7 @@ Efter receptets *E:s riktning* (`format/abc-recept-3-kompisen-vill.md`), på sam
 - Apan håller inte i maten (receptet: aldrig hålla i något). Apelsinen och ananasen läggs framför tassarna, som ekollonet i E.
 
 **Kritan svarar utan ord (Sanna 2026-11-26):** när Malin frågar eller säger något till kritan svarar den med kroppen och ett kort krit-ljud (`kSvar(t, typ)`, `KSVAR`): ett litet hopp på *"Kritan! Kan du rita …?"*, två nickar på *"Kan du det, kritan?"* och på bönen i del 6, och på *"Busiga kritan!"* tittar den in en kort stund (`KVISA` med [från, till]) och vickar blygt (A fnissar i stället, `KFNISS`).
+
+**Feedback 2026-12-05:**
+- **Outro:** fanns redan sedan 30/11 kväll (kritiris runt A:s ansikte och prenumerera-kortet); Sannas kommentar gällde 17.57-renderingen.
+- **3:49, "better dance moves, more fluid motion":** apans dans i discot följer nu 006:s godkända disco (lk-figur 3c): ett steg åt sidan per slag, tyngden landar på slaget (mjuka knän, andra foten lyfts), riggens armar, svans och öron satta på slagen, och var åttonde slag ett hopp som landar på slaget. Inga armar upp (apans rigg har ingen `vink`). Bokstävernas dans (`fdans`) har samma grund: tyngden på slaget, lutningen 0,22 och skevningen 0,4 slag efter, och ett nytt steg varje takt (`FD_STEG`: gung, steg åt sidan, gung med hopp, gung och böj). Gemenen gör samma sak åt samma håll, 0,12 slag efter. Inga hopp när de står på klossarna. Filmen omrenderad från 3:39.

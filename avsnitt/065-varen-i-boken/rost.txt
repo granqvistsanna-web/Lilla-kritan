@@ -54,7 +54,7 @@
 54-en-tva-tre-faglar  [warmly] En fågel … två fåglar … tre fåglar!
 55-lilla-fageln-ocksa  [warmly] Nu får den lilla fågeln också. Mums!
 56-dags-att-saga-hej-da  [warmly] Det är dags att säga hej då.
-57-vilken-fin-vardag  [happy] Åh, vilken fin vårdag!
+57-vilken-fin-vardag  [happy] Åh, vilken fin vårdag, musen! Eller hur?
 58-ska-du-vila  [curious] Vad sa du, musen? Ska du vila nu?
 59-bra-ide  [warm] Ja, bra idé!
 60-da-sager-vi-hej-da  [warmly] Då säger vi hej då.

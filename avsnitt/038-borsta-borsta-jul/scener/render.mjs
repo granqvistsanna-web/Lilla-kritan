@@ -27,6 +27,7 @@ const LAGER = args.includes('--lager') ? args.splice(args.indexOf('--lager'), 2)
 const fran = flagga('--fran') ?? 0, tillArg = flagga('--till'), ts = args;
 const FPS = snabb ? 15 : 30, VY = snabb ? { width: 960, height: 540 } : { width: 1920, height: 1080 };
 const KOD = snabb ? ['-preset', 'veryfast', '-crf', '23'] : ['-preset', 'medium', '-crf', '18'];
+const VIDEO = process.platform === 'darwin' ? ['-c:v', 'h264_videotoolbox', '-b:v', snabb ? '4M' : '14M'] : ['-c:v', 'libx264', ...KOD];   // Macens hårdvarukodare, ca 2× fortare (prov på 006, 2026-12-05); molnet (Linux) kör x264
 
 const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const server = createServer(async (req, res) => {
@@ -99,7 +100,7 @@ if (ts.length) {
     console.log(mapp); await b.close(); server.close(); process.exit(0); }
   if (baraLjud) { effektWav(); await b.close(); server.close(); process.exit(0); }
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', FPS, '-i', '-', ...ljudArg,
-    '-c:v', 'libx264', ...KOD, '-pix_fmt', 'yuv420p', '-movflags', '+faststart', ut].map(String), { stdio: ['pipe', 'inherit', 'inherit'] });
+    ...VIDEO, '-pix_fmt', 'yuv420p', '-movflags', '+faststart', ut].map(String), { stdio: ['pipe', 'inherit', 'inherit'] });
   const n0 = Math.round(fran * FPS), n1 = Math.round(till * FPS);
   for (let f = n0; f < n1; f++) { await seek(f / FPS); ff.stdin.write(await p.screenshot({ type: 'jpeg', quality: snabb ? 85 : 92 })); }
   ff.stdin.end(); await new Promise(r => ff.on('close', r));

@@ -72,7 +72,7 @@ const ROST_SV = [
   // befintlig Malin-replik ur 066, återanvänd efter Sannas feedback 29/11 4:07
   ['56-dags-att-saga-hej-da', 1.5713, 'Det är dags att säga hej då.'],
   // hej då efter det gemensamma receptet (format/kritans-bok.md, Sanna 2026-12-02): v4, original i produktion/ljud-original/roster/slut-1202/65-slut-1…8
-  ['57-vilken-fin-vardag', 2.49, 'Åh, vilken fin vårdag!'],
+  ['57-vilken-fin-vardag', 3.75, 'Åh, vilken fin vårdag, musen! Eller hur?'],   // ny v4-tagning (Sanna 5/12 4:11), förra i aldre/
   ['58-ska-du-vila', 2.69, 'Vad sa du, musen? Ska du vila nu?'],
   ['59-bra-ide', 1.66, 'Ja, bra idé!'],
   ['60-da-sager-vi-hej-da', 1.77, 'Då säger vi hej då.'],

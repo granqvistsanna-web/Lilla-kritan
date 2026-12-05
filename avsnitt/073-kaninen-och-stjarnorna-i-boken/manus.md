@@ -98,10 +98,10 @@ Lugnast av vinterböckerna: kvällsljud, få rörelser, mjukt blinkande.
 | 26 | Närbild på de sista spåren, de går rakt till stubben. Kaninen tittar ner, ser förvånad ut | Och de här spåren går till stubben. | `kanin-ny-fragande-2` |
 | 27 | Kaninen tittar på sina fötter och lyfter ena foten. **Paus 1 s**, sedan Malin | Ha ha! Det är kaninens egna spår! | `kanin-ny-fniss-1` |
 | 28 | Närbild på spåren: de två långa glimtar, sedan de två små | Två långa och två små. | `glimt` × 2 |
-| 28b | Halvbild: kaninen gäspar **först**. *Pausen:* nick, ett litet pip | Ska du lägga dig och sova nu, kaninen? *(tagning 2)* | `gaspning-2`, `kanin-ny-ja-1` |
-| 28c | Fågeln vid stenen. Kritan ritar ett litet bo av kvistar på snön bredvid den (kritans teckning 4, [`fagelbo`](../../rekvisita/fagelbo.md), ingen gisspaus) | Fågeln ska också sova. Kritan ritar ett litet bo av kvistar. | `krita-ritar` |
-| 28d | Boet fylls i. Fågeln skuttar två gånger in i boet, sätter sig och blundar på *"God natt"* | Ett fågelbo! God natt, fågeln. | `glitter`, `hopp-mjuk` × 2, `fagel-pip-1` |
-| 28e | Trädet: ekorren skuttar mot stammen och upp i hålet (i kod), kryper in. Svansspetsen hänger ut | Och ekorren sover i ett hål i trädet. God natt, ekorren. | `hopp-mjuk` × 3 |
+| 28b | Halvbild: kaninen gäspar länge **först** (1,65 s, sträcker sig; Fix 2). *Pausen:* nick, ett litet pip | Ska du lägga dig och sova nu, kaninen? *(tagning 2)* | `gaspning-2`, `kanin-ny-ja-1` |
+| 28c | Trädet. Kritan ritar ett litet bo av kvistar uppe på den högra grenen (Fix 2 *"fågelbo should be up in tree"* (kritans teckning 4, [`fagelbo`](../../rekvisita/fagelbo.md), ingen gisspaus) | Fågeln ska också sova. Kritan ritar ett litet bo av kvistar. | `krita-ritar` |
+| 28d | Boet fylls i. Fågeln flyger in från vänster, landar i boet, sätter sig och blundar på *"God natt"* | Ett fågelbo! God natt, fågeln. | `glitter`, `vingflax-1`, `hopp-mjuk`, `fagel-pip-1` |
+| 28e | Trädet: ekorren skuttar mot stammen och upp i hålet (i kod), kryper in. Huvudet tittar ut över hålets kant och blundar på *"God natt"* (Fix 2). Hålet syns hela avsnittet | Och ekorren sover i ett hål i trädet. God natt, ekorren. | `hopp-mjuk` × 3 |
 | 29 | Halvbild: kaninen skuttar tillbaka till stubben, gäspar, hukar och tippar över på sidan. **Klipp** till liggande i landningen (Sanna 2026-12-05 *"improve transition to laying down"*). Sedan hackar den till: brr | Oj, snön är kall att sova i. | `knarr-sno-1`, `knarr-sno-2` i landningen, `kanin-ny-brr-1` |
 | 29b | Kritan ritar något stort och fyrkantigt på snön bredvid kaninen. **Gisspaus 3 s** | Kritan ritar något mjukt. Vad blir det? | `krita-ritar` |
 | 29c | Täcket fylls i och glider över kaninen. Kaninen myser, öronen sjunker | Ett täcke! Varsågod, kaninen. | `glitter`, `prassel-tyg`, `kanin-ny-mmm-1` |
@@ -112,7 +112,7 @@ Lugnast av vinterböckerna: kvällsljud, få rörelser, mjukt blinkande.
 | 33 | Kameran glider ut lite | Då säger vi hej då. | – |
 | 34 | Månen, glimt | Hej då, månen! | `glimt` |
 | 35 | Stjärnorna, var sin glimt | Hej då, stjärnorna! | `glimt` × 3 |
-| 36 | Fågeln vickar i boet, ekorrens svans vickar i hålet | Hej då, fågeln! Hej då, ekorren! | `fagel-pip-2` |
+| 36 | Trädet: fågeln sover i boet, ekorren sover i hålet, var sin liten vickning | Hej då, fågeln! Hej då, ekorren! | `fagel-pip-2` |
 | 37 | Halvbild, kaninen vinkar liggande under täcket, sedan blundar den | Och hej då, kaninen! Vi ses! | `kanin-hejda-2` |
 | 38 | Kameran glider ut, korten fälls ner, kaninen först, pärmen slås igen (`SLUTET`, 3,05 s) | – | `prassel-tyg`, `landa-mjuk`, musik E |
 

@@ -188,3 +188,7 @@ Idag tar elefanten ca 13 s att rita: konturen 6,5 × `TEMPO` 0,8 = 5,2 s, sedan 
 - **2:37, gömleken lättare att gissa:** klossarna vänder ryggen till på 0,9 s (var 0,5), varje byte tar 1,6 s (var 0,8) med 0,7 s vila emellan, och båda klossarna i ett byte snurrar ett varv medan de flyttar, så bilden syns en stund mitt i bytet och man ser vart elefanten går (`VANDSEK`, `BYTSEK`). Filmen är 4:14.
 
 **Kritan svarar utan ord (Sanna 2026-11-26):** när Malin frågar eller säger något till kritan svarar den med kroppen och ett kort krit-ljud (`kSvar(t, typ)`, `KSVAR`): ett litet hopp på *"Kritan! Kan du rita …?"*, två nickar på *"Kan du det, kritan?"* och på bönen i del 6, och på *"Busiga kritan!"* tittar den in en kort stund (`KVISA` med [från, till]) och vickar blygt (A fnissar i stället, `KFNISS`).
+
+**Feedback 2026-12-05:**
+- **3:44, "improve dancing":** elefantens dans följer nu 006:s godkända disco (lk-figur 3c): ett steg åt sidan per slag, tyngden på slaget, riggens armar, svans och öron på slagen, och var åttonde slag ett hopp som landar på slaget. Bokstävernas dans har samma grund och ett nytt steg varje takt (`FD_STEG`), som i A.
+- **4:09, "make gemen e a bit less fat":** gemenens streck är 15 % smalare (`bokstavBild({ tunn: 0.85 })`, ny valfri inställning i `abc-e/klossar.js`, standard 1 så att de andra bokstäverna är orörda), med samma vita kant. Ansiktet sitter lite högre (`HUVUD_G` [0, −142, 30, 45]) och foten följer det smalare strecket (`fotY`). Filmen omrenderad från 3:37.
