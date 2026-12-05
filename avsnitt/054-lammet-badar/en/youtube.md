@@ -1,10 +1,10 @@
 # YouTube (engelska) – Avsnitt 054 Bath Time
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-054-en.mp4` (5:04). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Bath Time!", "5 min").
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-054-en.mp4` (5:05). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Bath Time!", "5 min").
 
 En bilderbok utan sång (Little Animal Stories): Shanny berättar och lammet svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).
 
-Kapitlen är uppmätta med whisper (ordtider) på den färdiga engelska filmen, 4 dec 2026, avrundat nedåt, minst 10 s per kapitel (introt *Little Animal Stories!* ingår i första kapitlet, eftersom YouTube kräver minst 10 s per kapitel; rösten börjar vid ca 3 s). Mät om om filmen ändras.
+Kapitlen är uppmätta med whisper (ordtider) på den färdiga engelska filmen, 4 dec 2026, avrundat nedåt, minst 10 s per kapitel (introt *Little Animal Stories!* ingår i första kapitlet, eftersom YouTube kräver minst 10 s per kapitel; rösten börjar vid ca 3 s). Mät om om filmen ändras. 5 dec: QA-fixen gav båtraden 0,5 s till, så allt efter 1:54 ligger 0,5 s senare (2:22→2:23, 2:54→2:55, 4:36→4:37, räknat ur rader-en.json).
 
 **Krediterna för `blubb`, `puff` och `borsta` (CC BY 4.0) måste stå i beskrivningen** (som den svenska 054, se `assets/ljud/effekter/README.md`). De står före subscribe-raden nedan. Badrumsljudet är CC0, rösten och de andra effekterna är ElevenLabs eller CC0.
 
@@ -29,13 +29,13 @@ A crayon picture book for little kids, about 1–3 years old, about taking a bat
 1:25 The crayon draws a little boat – toot, toot!
 1:49 Time to hop out of the tub!
 2:01 Uh-oh! The wool is soaking wet
-2:22 How can we get the wool dry?
+2:23 How can we get the wool dry?
 2:38 A great big towel – thank you, crayon!
-2:54 Rub, rub, rub – ears, tummy, the whole lamb
+2:55 Rub, rub, rub – ears, tummy, the whole lamb
 3:19 Dry and fluffy, like a little cloud!
 3:37 Where's the brush? Can you help the lamb?
 4:01 There's the brush! Brush, brush – so nice!
-4:36 Did you have a fun bath? Bye-bye, little lamb!
+4:37 Did you have a fun bath? Bye-bye, little lamb!
 
 Tiny Crayon TV is crayon cartoon songs and little stories for little kids: one thing at a time and lots of repetition.
 

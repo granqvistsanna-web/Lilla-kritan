@@ -1,5 +1,23 @@
 # QA: 054 Lammet badar, engelska slutfilmen (5 dec 2026)
 
+## Fixat 5 dec 2026 (ny film 305,4 s, förra i `film/aldre/avsnitt-054-en-fore-qa-fix.mp4`)
+
+Bara engelska: `storyboard/rader.mjs` `ORD.svar`/`ORD.bat` och `SLAG` b4 bakom `EN`, scenen läser dem (svenska `rader.json` och svenska tider oförändrade, jämförda mot HEAD). Bara rad 4, b4, 10 och 21 renderades om (full upplösning, skarvade in i bildspåret); b4 fick 0,5 s mer, så allt efter 1:54 ligger 0,5 s senare (kapitlen i `en/youtube.md` mätta om).
+
+| Tid (ny film) | Fix | Kontroll |
+|---|---|---|
+| 0:24.4 | Lammets hej är engelska `ba-gullig-en/ba-gullig-1` (som 024), volym 1,0 som det svenska | whisper: *"Hi!"* ✔ |
+| 0:51.2–0:53.1 | `ba-gullig-4` 0,3 s tidigare (0,4 s efter frågan), *"Mmm… nice and warm."* 0,75 s senare, 0,5 s efter lätet | glappet −180 dB ✔, ögonen blundar med lätet |
+| 1:43.6–1:50.9 | b4: tutet 0,15 s in, *"Toot-toot! The boat sails over to the duck."* 0,45 s efter tutet, bonk/pip/fniss efter *"…duck"*, *"Time to hop out of the tub!"* 0,45 s efter fnisset, nicken hinner klart | whisper hör ett *"Toot toot!"*; glappen −180 / −50 dB ✔; täta bilder: båten glider till ankan, inget går igenom något |
+| 2:16.1–2:17.7 | `ba-gullig-6` 0,3 s tidigare, *"Aww, poor little lamb."* 0,5 s senare (nicken följer lätet) | glappet −180 dB ✔ |
+| 3:31.3–3:33.1 | `ba-gullig-4b` 0,3 s tidigare, *"Mmm, so warm and cozy!"* 0,75 s senare | glappet −180 dB ✔ |
+| skarvarna | rutorna två före och två efter varje skarv | inga hopp; skarvarna ligger på radbyten eller mitt i samma tagning med samma pose ✔ |
+| qa-film.sh | I −14,0 LUFS, peak −2,7 dBFS; fryst, färgomfång, boil kod/film (1,2 px/s), krita kod, röst rader/filer, röst tvärt vid klipp: alla tomma. Tystnaderna 1:07, 2:20, 3:55, 4:56 som förut (noteringar) | ✔ |
+
+**Klar att ladda upp: ja** (efter Sannas granskning).
+
+## Första QA:n (film 304,9 s)
+
 Granskad fil: `film/avsnitt-054-en.mp4` från 4/12 kl. 23:28 (304,9 s, 1920×1080, 30 fps). Den ligger nu i `film/aldre/avsnitt-054-en-fore-toppar.mp4`, för medan granskningen pågick satte en annan session ihop filmen igen med hårdare limiter (`alimiter` 0,76 → 0,66 i `satt-ihop.sh`). Den nya filmen (08:57) har byte för byte samma bildspår och samma mix (bara limitern ändrad), så allt nedan gäller den också. Peak är mätt om på den nya, se första raden.
 
 Tider = tid i filmen (introt är 5,2 s, scenen 5,2–298,2, prenumerera-kortet 298,2–304,9).
@@ -21,4 +39,4 @@ Tider = tid i filmen (introt är 5,2 s, scenen 5,2–298,2, prenumerera-kortet 2
 | bild | Täta bilder (6/s) runt in i badet, skumhatten, båten och bonken, ut ur badet, handduken, torkningen, borsten bakom pallen, borstningen och slutet: inget går genom något, ingen figur snurrar, ingen frys eller svart utom kritirisen. Lammets hopp in och ut går över karets skumkant, inte genom den. Borsten syns bakom pallen | ok |
 | qa-film.sh / qa-scen.py | fryst >3 s, färgomfång, boil kod, krita kod, röst rader, röst filer (sv och `lammet-badar-en` med `SPRAK=en`), röst tvärt vid klipp: alla tomma. Boil i filmen median 1,2 px/s (gräns 4,0), inga spann ✔ | ok |
 
-**Klar att ladda upp: nej.** Lammets hej ska vara engelska "Hi!" som i 024 (beslut 4/12). Peaken är löst i den nya filmen. Överlappen vid 0:52, 2:16, 3:31 och båttutet är snabba tidsflyttar i `rader-en.json` (bara rad 4, 10, 21 och b4) och kräver en ny rendering av bara de bitarna.
+**Klar att ladda upp (första QA:n): nej.** Lammets hej ska vara engelska "Hi!" som i 024 (beslut 4/12). Peaken är löst i den nya filmen. Överlappen vid 0:52, 2:16, 3:31 och båttutet är snabba tidsflyttar i `rader-en.json` (bara rad 4, 10, 21 och b4) och kräver en ny rendering av bara de bitarna.

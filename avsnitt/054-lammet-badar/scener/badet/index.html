@@ -101,6 +101,7 @@ let ORD = {};
 // ponytail: på engelska ligger "Brush, brush" 0,26 s isär, så andra draget släpar ca 0,7 s efter ordet; spela in med längre paus om det syns
 const drag2 = (start, n) => start + Math.max(ORD.borsta[n][1], ORD.borsta[n][0] + 0.95);
 const M = (id, n) => RR[id].malin.find(x => x[0] === n)[1];        // när repliken n börjar i raden
+const SV = id => ORD.svar?.[id] || [0, 0];   // engelska: [lätet flyttat, nästa replik flyttad] i rad 4, 10, 21 (rader.mjs, QA 5/12)
 const fran = (id, n) => IDX[id] >= IDX[n];
 const iFig = ([x, fot], [px, py], s = GS) => [x + (px - 512) * s, fot + (py - FOT) * s];
 const IKAR = (sjunk = 0) => [KX - 60, KANT + (FOT - BADKANT) * GS + sjunk * GS];
@@ -337,7 +338,7 @@ const S = {
     bo[0][1] -= 6 * bump(gl, gl + 0.2, tl);
     return RUM({ pos, ikar: tl > t3 + d3 - 0.05, framfor: !OVER_KANT(pos[0]), skugga: SKUGGA_KANT(pos[0]), f: F('jatteglad', { titt: [10 * bl, -4 * Math.abs(bl)] }), p: { ...p0, rikt: 0.35 * bl }, anka: ANKA_VID, plask: [IKAR()[0], w[2] - 0.05], bo }); },
   // bara huvudet ovanför kanten, blundar i pausen
-  '4': (tl, d) => { const a = 0.5 + LN(9) + 0.3, b = a + SVAR + 0.6;
+  '4': (tl, d) => { const a = 0.5 + LN(9) + 0.3 + SV('4')[0], b = 0.5 + LN(9) + 0.3 + SVAR + 0.6 + SV('4')[1];
     return BAD({ kam: [2.1, IKAR()[0] - 40, KANT - 110], f: F('glad', tl > a && tl < b ? { lock: [1, 1] } : {}), p: P({ oron: [6, 6] }), anka: ANKA_VID }); },
   // ankan glider fram, de pratar i tur och ordning, lammet tittar på Malin efter sista pipet
   '5': (tl, d) => { const m12 = M('5', 12), pip2 = m12 + LN(12) + 0.4 - 0.2, prat = bump(0.3, 0.9, tl) + bump(2.0, 2.6, tl);   // omgång 3: lugnare, luft mellan pratet (Sanna 26/11)
@@ -364,7 +365,7 @@ const S = {
       f: F(g ? 'jatteglad' : 'forvanad', { titt: [-14, 4], ...(g ? { ogonS: [1.1, 1.1] } : { ogonS: [1.15, 1.15] }) }), p: P({ rikt: -0.3, oron: [-12 * del(c, c + 0.4, tl), -12 * del(c, c + 0.4, tl)] }), anka: ANKA3 }); },
   // lammet knuffar båten med nosen (två små knuffar på "tut, tut"), båten glider till ankan: bonk, ankan gungar och piper.
   // Vågen får borsten på kanten att glida ner i skummet, plopp
-  'b4': (tl, d) => { const kn = bump(0.25, 0.75, tl) + bump(0.95, 1.45, tl), bonk = 3.9, gl = mjuk((tl - 0.55) / (bonk - 0.55));
+  'b4': (tl, d) => { const { tut: tu, bonk } = ORD.bat || { tut: 0.3, bonk: 3.9 }, kn = bump(tu - 0.05, tu + 0.45, tl) + bump(tu + 0.65, tu + 1.15, tl), gl = mjuk((tl - tu - 0.25) / (bonk - tu - 0.25));   // tut/bonk ur rader.mjs ORD.bat (sv 0,3/3,9)
     const bx = BATP[0] - 30 * gl + 8 * del(bonk, bonk + 0.7, tl);
     const ryck = bump(bonk, bonk + 0.6, tl);
     const [fb, pb] = nick(F(ryck > 0.3 ? 'forvanad' : 'glad', { titt: [-14 + 20 * ryck, 2] }), P({ rikt: -0.3 + 0.3 * ryck, luta: -3 * kn + 3 * ryck, oron: [-10 * ryck, -10 * ryck] }), tl - (M('b4', 52) + LN(52) + 0.1));   // nickar: badet är slut
@@ -381,7 +382,7 @@ const S = {
   '9': (tl, d) => { const ner = del(0.3, 0.8, tl) * (1 - del(d - 1.0, d - 0.4, tl)), h = del(0.1, 0.6, tl);
     return RUM({ kam: K_NARA(), pol: lerp(0.3, 0.6, del(0, d, tl)), blot: 1, f: F('forvanad', { titt: [0, 14 * ner], ogonS: [1.15, 1.15] }), p: P({ oron: [16 * h, 16 * h] }) }); },
   // huttrar, nickar i pausen, pölen växer
-  '10': (tl, d) => { const h = huttra(tl, 0.4 + LN(18) + 0.2), [f, p] = nick(F('ledsen'), P({ oron: [16, 16], luta: -3 }), tl - (0.5 + LN(18) + 1.0 + LN(19) + 0.1));
+  '10': (tl, d) => { const h = huttra(tl, 0.4 + LN(18) + 0.2), [f, p] = nick(F('ledsen'), P({ oron: [16, 16], luta: -3 }), tl - (0.5 + LN(18) + 1.0 + LN(19) + 0.1 + SV('10')[0]));
     return RUM({ kam: K_NARA(), pos: [STA[0] + h, GOLV], pol: lerp(0.6, 1, del(0, d, tl)), blot: 1, f, p }); },
   // tittar åt vänster, klipp till den tomma kroken, tillbaka
   '11': (tl, d) => { const v = del(0.2, 0.7, tl);
@@ -416,7 +417,7 @@ const S = {
     return RUM({ kam: [1.8, STA[0], GOLV - 230], pol: 0.8 * (1 - del(0, 1, tl)), hdKrok: 1, oron: 1, mage: 1, moln: kl((tl - 0.1) / 1.06),
       f: F(g ? 'jatteglad' : 'forvanad', g ? { ogonS: [1.1, 1.1] } : {}), p: P({ oron: [-10 * del(0.9, 1.2, tl), -10 * del(0.9, 1.2, tl)], bred: L.POSE0.bred + 0.025 * [0.1, 0.46, 0.82].reduce((a, t0) => a + bump(t0, t0 + 0.32, tl), 0) }) }); },
   // ett lugnt glatt skutt, mysig suck i pausen
-  '21': (tl, d) => { const p0 = skutt(P({}), tl, 0.35, 22, 0.5), mys = tl > 1.2 + LN(31) && tl < 1.2 + LN(31) + SVAR + 0.4;
+  '21': (tl, d) => { const p0 = skutt(P({}), tl, 0.35, 22, 0.5), mys = tl > 1.2 + LN(31) + SV('21')[0] && tl < 1.2 + LN(31) + SVAR + 0.4 + SV('21')[1];
     return RUM({ kam: [1.8, STA[0], GOLV - 230], pos: [STA[0], GOLV], hdKrok: 1, oron: 1, mage: 1, moln: 1, f: F('glad', mys ? { lock: [0.55, 0.55] } : {}), p: p0 }); },
 
   // jättefluffigt, ullen står åt alla håll; fnissar
@@ -610,7 +611,7 @@ function rita(t) {
 
 // --- Ljudet -----------------------------------------------------------------------------------------------------------------------
 const E = 'assets/ljud/effekter/';
-const VOL = f => /^ba-gullig\/ba-gullig-8/.test(f) ? 0.6 : /^ba-gullig\/ba-gullig-1/.test(f) ? 1.0 : /^(ba-gullig|ba-fniss)/.test(f) ? 0.8 : /^badanka-pip/.test(f) ? 0.8 :
+const VOL = f => /^ba-gullig\/ba-gullig-8/.test(f) ? 0.6 : /^ba-gullig(-en)?\/ba-gullig-1/.test(f) ? 1.0 : /^(ba-gullig|ba-fniss)/.test(f) ? 0.8 : /^badanka-pip/.test(f) ? 0.8 :
   /^(glitter|tindra|glimt)/.test(f) ? 0.85 : /^(tass|plask|blubb)/.test(f) ? 0.7 : /^droppar/.test(f) ? 0.8 : /^handduk-gnugg/.test(f) ? 1.3 : /^prassel-tyg/.test(f) ? 0.8 : /^borsta/.test(f) ? 0.6 : /^vagor/.test(f) ? 0.5 : /^(plopp|bat-tut)/.test(f) ? 0.8 : /^hopp-mjuk/.test(f) ? 0.25 : /^(stank|glid|swoosh)/.test(f) ? 0.45 : /^moln-puff/.test(f) ? 0.6 : 1.0;
 function ljud() {
   const ut = [];

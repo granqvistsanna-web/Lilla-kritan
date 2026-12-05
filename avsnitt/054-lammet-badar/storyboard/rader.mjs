@@ -27,13 +27,21 @@ const B = (n, b = '') => `ba-gullig/ba-gullig-${n}${b}`, FNISS = n => `ba-fniss/
 // Svenska 2026-11-25 (omgång 3), engelska 2026-12-04.
 export const ORD = EN
   ? { torrt: { 27: 4.23, 28: 3.92, 29: 4.66 }, skutt: { 8: [2.04, 2.89, 3.95], 16: [0.30, 1.09, 2.00] }, gnugg: { 27: 2.30, 28: 1.56, 29: 3.05 },
-      borsta: { 49: [1.90, 2.47], 50: [1.52, 2.17], 51: [2.70, 3.28] } }   // Shanny, en fil per replik (eleven-repliker.py)
+      borsta: { 49: [1.90, 2.47], 50: [1.52, 2.17], 51: [2.70, 3.28] },   // Shanny, en fil per replik (eleven-repliker.py)
+      // QA 5/12: lammets svar låg över Shanny. svar = [lätet flyttas (s), nästa replik flyttas (s)] i rad 4, 10 och 21: lätet 0,4 s efter
+      // frågan, Shanny 0,5 s efter att lätet tystnat. bat (rad b4): tutet först, "Toot-toot!" när tutet tystnat, bonken efter "…to the duck".
+      svar: { 4: [-0.3, 0.75], 10: [-0.3, 0.5], 21: [-0.3, 0.75] }, bat: { tut: 0.15, bonk: null } }
   : { torrt: { 27: 5.96, 28: 6.15, 29: 5.58 }, skutt: { 8: [1.55, 2.53, 3.29], 16: [0.30, 1.25, 1.92] }, gnugg: { 27: 2.8, 28: 2.7, 29: 2.3 },
-      borsta: { 49: [1.87, 3.03], 50: [2.09, 3.31], 51: [3.01, 4.31] } };
+      borsta: { 49: [1.87, 3.03], 50: [2.09, 3.31], 51: [3.01, 4.31] }, svar: {}, bat: { tut: 0.3, bonk: 3.9 } };
 export const BORTA_T = ORD.torrt;
 const TORRT = n => BORTA_T[n];
 const SKUTT = ORD.skutt;
 const SVAR = 0.9;   // pausen där lammet svarar innan Malin reagerar
+const SV = id => ORD.svar[id] || [0, 0];
+// rad b4: svenska Malin 1,2 s in, engelska Shanny 0,45 s efter tutet (1,46 s); bonken 0,1 s efter repliken; "Time to hop out" 0,45 s efter fnisset
+const R44 = EN ? ORD.bat.tut + 1.46 + 0.45 : 1.2;
+if (EN) ORD.bat.bonk = +(R44 + L(44) - PAUS + 0.1).toFixed(2);
+const R52 = EN ? ORD.bat.bonk + 0.3 + 1.15 + 0.45 : 1.2 + L(44) + 1.6;
 
 export const RADER = [
   { id: '00', d: 1.0, plats: 'Intro (fast)', bild: 'Lilla Kritan-logotypen, 1 s. Platshållare i storyboarden', ljudtext: '–', ansikte: '–' },
@@ -48,7 +56,7 @@ export const RADER = [
 
   // --- Badrummet: hej, badet ---
   { id: '1', d: 2.1 + L(4) + 0.9, plats: 'Badrummet, helbild', malin: [[4, 2.1]],
-    ljud: [['tass/tass-1', 0.45], ['tass/tass-2', 0.9], ['tass/tass-3', 1.3], ['tass/tass-4', 1.7], [B(1), 2.2 + L(4)]],
+    ljud: [['tass/tass-1', 0.45], ['tass/tass-2', 0.9], ['tass/tass-3', 1.3], ['tass/tass-4', 1.7], [EN ? 'ba-gullig-en/ba-gullig-1' : B(1), 2.2 + L(4)]],
     bild: 'Ankan guppar i karet, borsten ligger på skumhögen vid kranen. Lammet går in från vänster (gångcykel, kameran följer), stannar och vinkar', ljudtext: '`tass`, hej (1)', ansikte: 'glad' },
   { id: '1b', d: 0.3 + L(5) + SVAR + L(6) + 0.6, plats: 'Halvnära lammet', malin: [[5, 0.3], [6, 0.3 + L(5) + SVAR]], ljud: [[B(2), 0.4 + L(5)]],
     bild: 'Lammet tittar mot karet och tillbaka, nickar i pausen, öronen vippar', ljudtext: 'förtjust (2) i pausen', ansikte: 'nyfiken → jätteglad' },
@@ -57,7 +65,7 @@ export const RADER = [
   { id: '3', d: 0.4 + L(8) + 0.8, plats: 'Badrummet, helbild', malin: [[8, 0.4]],
     ljud: [['tass/tass-4', 0.4 + SKUTT[8][0] + 0.2], ['glid/glid-1', 0.4 + SKUTT[8][0] + 0.3], ['tass/tass-5', 0.4 + SKUTT[8][1] + 0.2], ['plask/plask-1', 0.4 + SKUTT[8][2] + 0.2], ['stank/stank-1', 0.4 + SKUTT[8][2] + 0.25]],
     bild: 'Ett skutt upp på pallens nedre steg ("skutt"), ett på det övre ("två skutt"), ett tydligt hopp ner i karet med huk och skumstänk ("plask"). När lammet landar på nedre steget glider borsten på golvet in bakom pallen, bara skaftet sticker fram', ljudtext: '`tass`, `glid`, `tass`, `plask`', ansikte: 'jätteglad' },
-  { id: '4', d: 0.5 + L(9) + SVAR + L(10) + 1.2, plats: 'Badet', malin: [[9, 0.5], [10, 0.5 + L(9) + SVAR]], ljud: [[B(4), 0.6 + L(9)]],
+  { id: '4', d: 0.5 + L(9) + SVAR + L(10) + 1.2, plats: 'Badet', malin: [[9, 0.5], [10, 0.5 + L(9) + SVAR + SV(4)[1]]], ljud: [[B(4), 0.6 + L(9) + SV(4)[0]]],
     bild: 'Bara huvudet ovanför kanten, skummet runt om. I pausen blundar lammet en stund', ljudtext: 'mysig suck (4) i pausen', ansikte: 'blundar' },
   // omgång 3 (Sanna 26/11 "0:45 a bit too stressed"): ankan glider lugnare, lammet och ankan pratar med luft emellan, Malin väntar in dem
   // 27/11: replik 11 ("Lammet och ankan pratar med varandra") struken, utbytet är tyst (bilderbok-regeln)
@@ -80,8 +88,8 @@ export const RADER = [
   { id: 'b3', d: 1.0 + L(43) + 0.8, plats: 'Badet → närbild lammet', malin: [[43, 1.0]], ljud: [['glitter/glitter-3', 0.1], [B(2), 1.1 + L(43)]],
     bild: 'Båten fylls i inifrån och guppar. Kritan flyger ut. Närbild: lammet förvånat, sedan stora glada ögon', ljudtext: '`glitter`, förtjust (2)', ansikte: 'förvånad → jätteglad' },
   // omgång 3 (Sanna 26/11 "have malin say bath is over after boat play"): andra halvan av tagning 15 (52) efter båtleken
-  { id: 'b4', d: 1.2 + L(44) + 1.6 + L(52) + 0.9, plats: 'Badet', malin: [[44, 1.2], [52, 1.2 + L(44) + 1.6]],
-    ljud: [['bat-tut/bat-tut-1', 0.3], [PIP(1), 3.9], [FNISS(3), 4.2], ['vagor/vagor-2', 4.1]],
+  { id: 'b4', d: 1.2 + L(44) + 1.6 + L(52) + 0.9, plats: 'Badet', malin: [[44, R44], [52, R52]],
+    ljud: [['bat-tut/bat-tut-1', ORD.bat.tut], [PIP(1), ORD.bat.bonk], [FNISS(3), ORD.bat.bonk + 0.3], ['vagor/vagor-2', ORD.bat.bonk + 0.2]],
     bild: 'Lammet knuffar båten med nosen, båten glider till ankan och tillbaka', ljudtext: '`bat-tut`, `badanka-pip`', ansikte: 'glad' },
   { id: '8', d: 1.0 + L(16) + 1.1, plats: 'Badrummet, helbild', malin: [[16, 1.0]],
     ljud: [['plask/plask-1', 0.3], ['tass/tass-6', 1.0 + SKUTT[16][0] + 0.2], ['tass/tass-1', 1.0 + SKUTT[16][1] + 0.2], ['tass/tass-2', 1.0 + SKUTT[16][2] + 0.2], ['droppar/droppar-1', 1.4 + L(16)]],
@@ -92,8 +100,8 @@ export const RADER = [
     ljud: [['droppar/droppar-1', 0.4], ['droppar/droppar-1', 1.1], ['droppar/droppar-1', 1.7 + L(17)], [B(5), 1.5 + L(17)]],
     bild: 'Ullen är platt och blöt (mörkare, slät), öronen hänger, droppar faller från öronen och magen. Lammet tittar ner på sig själv', ljudtext: '`droppar`, förvånad (5)', ansikte: 'förvånad' },
   { id: '10', d: 0.4 + L(18) + 0.7 + L(19) + SVAR + L(20) + 0.8, plats: 'Närbild lammet',
-    malin: [[18, 0.4], [19, 0.4 + L(18) + 0.7], [20, 0.4 + L(18) + 0.7 + L(19) + SVAR]],
-    ljud: [['huttra/huttra-1', 0.4 + L(18) + 0.2], [B(6), 0.5 + L(18) + 0.7 + L(19)], ['droppar/droppar-1', 1.0]],
+    malin: [[18, 0.4], [19, 0.4 + L(18) + 0.7], [20, 0.4 + L(18) + 0.7 + L(19) + SVAR + SV(10)[1]]],
+    ljud: [['huttra/huttra-1', 0.4 + L(18) + 0.2], [B(6), 0.5 + L(18) + 0.7 + L(19) + SV(10)[0]], ['droppar/droppar-1', 1.0]],
     bild: 'Lammet huttrar (små skak i sidled), nickar i pausen. En liten pöl växer under fötterna', ljudtext: '`huttra`, trumpen (6) i pausen', ansikte: 'lite ledsen' },
   { id: '11', d: 1.8 + L(21) + 1.0, plats: 'Närbild kroken (1,6 s) → lammet', malin: [[21, 1.8]], ljud: [[B(7), 2.0 + L(21)]],
     bild: 'Lammet tittar åt vänster mot väggen. Klipp till kroken: den är tom. Tillbaka till lammet', ljudtext: 'frågande (7)', ansikte: 'nyfiken' },
@@ -124,7 +132,7 @@ export const RADER = [
   { id: '20', d: 1.25 + L(30) + 1.3, plats: 'Halvnära', malin: [[30, 1.25]],
     ljud: [['puff/puff-1', 0.1], ['puff/puff-3', 0.45], ['puff/puff-2', 0.8], [FNISS(2), 1.45 + L(30)]],
     bild: 'Lammet är ett runt fluffigt ullmoln, ansiktet mitt i. Det blinkar förvånat (0,3 s stilla), sedan stora glada ögon', ljudtext: '`puff` × 3, fniss 2 (`ba-fniss`)', ansikte: 'förvånad → jätteglad' },
-  { id: '21', d: 1.2 + L(31) + SVAR + L(32) + 0.8, plats: 'Halvnära', malin: [[31, 1.2], [32, 1.2 + L(31) + SVAR]], ljud: [['hopp-mjuk/hopp-mjuk-2', 0.3], ['puff/puff-3', 0.6], [B(4, 'b'), 1.3 + L(31)]],
+  { id: '21', d: 1.2 + L(31) + SVAR + L(32) + 0.8, plats: 'Halvnära', malin: [[31, 1.2], [32, 1.2 + L(31) + SVAR + SV(21)[1]]], ljud: [['hopp-mjuk/hopp-mjuk-2', 0.3], ['puff/puff-3', 0.6], [B(4, 'b'), 1.3 + L(31) + SV(21)[0]]],
     bild: 'Lammet gör ett lugnt glatt skutt, ullen gungar mjukt efter. Mysig suck i pausen', ljudtext: '`puff`, mysig suck (4b)', ansikte: 'mysig' },
 
   // --- Borsten är borta (omgång 2) ---
@@ -163,7 +171,7 @@ export const RADER = [
 export const GLES = 0.15;
 for (const r of RADER) if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLES;
 // Engelska reaktionsslag (s) efter frågor och händelser: lammets svar, öronen, skuttet, plasket eller leendet hinner synas före nästa replik.
-const SLAG = { '1': 0.4, '1b': 0.5, '2': 0.6, '3': 0.8, '4': 0.5, '5': 0.6, '6b': 0.8, '7': 0.4, 'b3': 0.6, 'b4': 0.5, '8': 0.6, '9': 0.6,
+const SLAG = { '1': 0.4, '1b': 0.5, '2': 0.6, '3': 0.8, '4': 0.5, '5': 0.6, '6b': 0.8, '7': 0.4, 'b3': 0.6, 'b4': 1.0, '8': 0.6, '9': 0.6,
   '10': 0.6, '11': 0.8, '13': 0.6, '15': 0.4, '16': 0.4, '18': 0.4, '19': 0.4, '20': 0.6, '21': 0.5, '22': 0.6, '23a': 0.6, '23b': 0.8,
   '24': 0.6, '26c': 0.4, '26d': 0.5, '27': 0.4 };
 if (EN) for (const r of RADER) r.d = +(r.d + (SLAG[r.id] || 0)).toFixed(3);
