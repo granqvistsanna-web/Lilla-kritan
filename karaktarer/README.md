@@ -32,6 +32,7 @@ Alla figurer följer stilguiden: mjuka runda former framifrån, prickögon i vit
 | Kon Kajsa | [kon-kajsa.md](kon-kajsa.md) (v2-rigg i `assets/karaktarer/kon-kajsa/premium/`) |
 | Apan Alfons | [apan-alfons.md](apan-alfons.md) (v2-rigg i `assets/karaktarer/apan-alfons/premium/`) |
 | Elefanten Elsa | [elefanten-elsa.md](elefanten-elsa.md) (v2-rigg i `assets/karaktarer/elefanten-elsa/premium/`) |
+| Alligatorn Allie | [alligatorn-allie.md](alligatorn-allie.md) (v2-rigg i `assets/karaktarer/alligatorn-allie/premium/`, engelska ABC A) |
 | Ugglan Ulla | [ugglan-ulla.md](ugglan-ulla.md) (v2-rigg i `assets/karaktarer/ugglan-ulla/premium/`) |
 | Räven Rut | [raven-rut.md](raven-rut.md) (v2-rigg i `assets/karaktarer/raven-rut/premium/`) |
 | Grisen Greta | [grisen-greta.md](grisen-greta.md) (v2-rigg i `assets/karaktarer/grisen-greta/premium/`) |
