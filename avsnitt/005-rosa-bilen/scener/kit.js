@@ -351,8 +351,8 @@ async function manus() {
 // Bilden går fortare eller långsammare mellan raderna, ljudeffekterna flyttas med. Utan ?en är allt som förut.
 const EN = new URLSearchParams(location.search).has('en');
 let KARTA = null;   // [[sv, en], …] stigande
-async function laddaKarta() {
-  const txt = await fetch(AVSNITT + 'en/rader.txt').then(r => r.text());
+async function laddaKarta(bas = AVSNITT) {   // bas: ett annat avsnitts mapp när scenen lånar 005:s kit (019)
+  const txt = await fetch(bas + 'en/rader.txt').then(r => r.text());
   const tid = s => s.split(':').reduce((a, b) => a * 60 + +b, 0);
   KARTA = [...txt.matchAll(/^(\d+:\d+(?:\.\d+)?)\s.*\[sv (\d+:\d+(?:\.\d+)?)\]\s*$/gm)].map(m => [tid(m[2]), tid(m[1])]);
   KARTA.forEach((p, i) => { if (i && (p[0] <= KARTA[i - 1][0] || p[1] <= KARTA[i - 1][1])) throw new Error(`en/rader.txt: tiderna stiger inte vid ${p}`); });
@@ -499,6 +499,6 @@ function motKamera(t, [t0, t1], { x0 = 960, x1 = x0, y0, y1, k0, k1, paus = 0 })
 }
 
 window.kit = { ROT, W, H, FIGURER, MUS_AXEL, MUS_VILA, musArm, mot, musHand, clamp, lerp, mjuk, inUt, del, el, bild, duk, kamera, figur, dorr, iFonster,
-  hopp, vagga, snurr, blink, prat, vinka, fastArm, benHopp, vagsak, vagstreck, manus, BEAT, BEAT0, takt, kor, EN, svTillEn, enTillSv,
+  hopp, vagga, snurr, blink, prat, vinka, fastArm, benHopp, vagsak, vagstreck, manus, BEAT, BEAT0, takt, kor, EN, laddaKarta, svTillEn, enTillSv,
   backar, motKamera, ljud, LJUDFILER, BOIL, BUSS_RORELSE, bussGung, bussTut, bussStopp, bussStart, bussMotor, get lager() { return lager; } };
 })();

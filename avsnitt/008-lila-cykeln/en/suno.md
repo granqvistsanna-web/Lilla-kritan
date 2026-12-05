@@ -20,12 +20,14 @@ Style: cheerful bouncy toddler sing-along, 4/4, steady 112 bpm, no long intro, t
 Exclude: high squeaky voice, male vocals, sound effects, electronic beats, rock, heavy drums, loud drops, screaming, autotune, rap, frantic tempo, tempo changes, rushed vocals, swedish, opera, lullaby, long outro, extra verses, skipped lines, singing in the instrumental break
 
 Lyrics:
-[Intro - soft and careful]
+[Instrumental Intro]
+
+[Intro]
 Purple, purple, pedal! Come on, let's go!
 Here comes a bike,
 a little purple bike!
 Helmet on,
-come on, let's ride!
+and away we ride!
 
 [Chorus]
 Purple, purple, pedal! Round and round!
@@ -38,7 +40,7 @@ Purple, purple, what a pretty color! Hooray!
 What is purple? Look and see!
 A little purple flower, pretty as can be!
 What is purple? Look right here!
-A purple butterfly flutters near!
+A purple butterfly, flying near!
 
 [Chorus]
 Purple, purple, pedal! Round and round!
@@ -54,11 +56,11 @@ that bounces up and down!
 Bounce up high! Bounce down low!
 Boing, boing, boing!
 
-[Instrumental Break - 12 bars, strong, then quiet and curious, no singing]
+[Instrumental Break]
 
-[Verse - soft]
+[Verse]
 What's on your head? A little purple helmet!
-Buckle your helmet, now let's ride again!
+Click! Helmet on, let's ride again!
 
 [Chorus]
 Purple, purple, pedal! Round and round!
@@ -69,16 +71,16 @@ Purple, purple, what a pretty color! Hooray!
 Come on, let's dance!
 Pedal with your feet! Sway from side to side!
 Clap your hands, and do a little hop! Hop!
-[Instrumental Break - 4 bars]
+[Instrumental Break]
 One more time!
 Pedal with your feet! Sway from side to side!
 Clap your hands, and do a big, big hop! HOP!
 
-[Final List - unhurried]
+[Verse]
 Purple flower!
 Purple butterfly!
 Purple ball!
-And purple helmet!
+And a purple helmet!
 
 [Final Chorus]
 Purple, purple, pedal! Round and round!
@@ -88,7 +90,7 @@ Purple, purple, what a pretty color!
 My favorite color! Hooray!
 
 [Outro]
-Purple, purple, pedal! Now let's ride back home!
+Purple, purple, pedal! Let's ride on home!
 Ring-a-ling!
 Bye-bye, see you soon!
 [End]

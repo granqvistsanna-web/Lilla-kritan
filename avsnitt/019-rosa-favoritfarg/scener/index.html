@@ -908,9 +908,12 @@ function render(t) {
 // ---------- ljud (scentid = sångtid + FORSPEL) ----------
 const LJ = (namn, s, o) => kit.ljud(namn, s + FORSPEL, o);
 const rost = async (namn, s, vol = 1) => { const fil = `assets/ljud/roster/${namn}.m4a`; if ((await fetch(ROT + fil)).ok) LJ(fil, s, { vol, fade: 0.05 }); };
-await rost('nu-ska-vi-se-vad-kritan-ritar-1', -11.3); await rost('hmm-7', -6.2);   // runda 7 (Sanna 2026-11-09, ny tagning med Malin: "use this"): "Nu ska vi se vad kritan ritar." … "Hmm." … "En blomma!"
+// engelska (?en): Shannys repliker i rosa-favoritfarg-en/ (tysta tills filerna finns)
+const R = kit.EN ? { nu: 'rosa-favoritfarg-en/01-lets-see', hmm: 'rosa-favoritfarg-en/02-hmm', svar: 'rosa-favoritfarg-en/03-a-flower' }
+                 : { nu: 'nu-ska-vi-se-vad-kritan-ritar-1', hmm: 'hmm-7', svar: 'en-blomma-1' };
+await rost(R.nu, -11.3); await rost(R.hmm, -6.2);   // runda 7 (Sanna 2026-11-09, ny tagning med Malin: "use this"): "Nu ska vi se vad kritan ritar." … "Hmm." … "En blomma!"
    // "Titta!" i stället för "Vad ritar kritan?" som 013 (0f1ff22, Sanna 2026-11-09)  // som 007:s ritintro: hmm 4,6 s före svaret
-await rost('en-blomma-1', -1.6);   // Malins nya repliker: tysta tills filerna finns
+await rost(R.svar, -1.6);   // Malins nya repliker: tysta tills filerna finns
 LJ('boing', -1.6, { vol: 0.3 }); LJ('pling', -1.4, { vol: 0.4 });
 SVEP.forEach(a => LJ('swoosh', a - 0.7, { vol: 0.45 }));
 BLOM.slice(3).filter((_, i) => i % 3 === 0).forEach(([t]) => LJ('pop', t, { vol: 0.22 }));   // blommorna poppar upp
@@ -957,6 +960,7 @@ LJ('glitter', 186.3, { vol: 0.3 }); LJ('swoosh', 184.0, { vol: 0.3 }); LJ('pling
 LJ('swoosh', IRIS[0], { vol: 0.35 });
 
 window.SKOTT_ID = SKOTT.map(([id]) => id); window.SKOTT_START = START.map(a => a + FORSPEL);
+if (kit.EN) await kit.laddaKarta(`${ROT}avsnitt/019-rosa-favoritfarg/`);   // 005:s kit läser annars 005:s en/rader.txt
 kit.kor(render, SLUT + FORSPEL, { sang: [-FORSPEL, SLUT] });
 })();
 </script>

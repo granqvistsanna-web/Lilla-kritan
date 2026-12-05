@@ -17,57 +17,64 @@ Från tagning 6 (`../rader.txt`), rad för rad, så att scenerna kan tajmas om. 
 ```
 Title: The Pink Song
 
-Style: sweet bouncy toddler pop, steady 105 bpm, unhurried, bright ukulele, glockenspiel, soft piano, warm bass, light brushed drums, hand claps, warm childlike female lead, a small happy kids choir echoes the words in parentheses, the chorus "Pink, pink, my favorite color" has the same melody every time, clear American English diction, "pink" sung bright and clear, short soft intro of about 4 bars, a short instrumental break after the first chorus, a longer instrumental break before the dance, short soft goodbye. Sing only the lyrics given, word for word, in order, same tempo throughout
+Style: sweet bouncy toddler pop, steady 105 bpm, unhurried, bright ukulele, glockenspiel, soft piano, warm bass, light brushed drums, hand claps, warm childlike female lead, a small happy kids choir echoes the words in parentheses, the chorus "Pink, pink, my favorite color" has the same melody every time, clear American English diction, "pink" sung bright and clear, a 6-bar instrumental intro with no singing, then a slow, gentle sung intro with one short line every two bars and room for each echo, only a short 4-bar instrumental break after the first chorus and after the second chorus, then a long 10-bar instrumental break with no singing right after "Uh-oh, it's wobbly", playful and a little wobbly, before the dance starts, short soft goodbye. Sing only the lyrics given, word for word, in order, same tempo throughout, about 3:10
 
 Exclude: rock, heavy drums, loud drops, screaming, autotune, rap, tempo changes, fast tempo, long solo, long intro, swedish, sound effects, ballad
 
 Lyrics:
-[Intro - soft]
+[Instrumental Intro]
+
+[Intro]
 Pink, pink, pink,
 what a pretty color (so pretty!)
+
 Look right here (look!)
 What do you see?
+
 A pink flower (ooh, ooh!)
 And one more (one more!)
+
 Pink flowers everywhere,
 hooray! (Hooray!)
 
 [Chorus]
 Pink, pink, my favorite color,
-pink, pink, a pink ice cream mountain,
+pink, pink, yummy pink ice cream,
 oh, so sweet, everything is pink!
 
-[Instrumental Break - 4 bars]
+[Short Instrumental Break]
 
 [Verse]
-Look over there! (What?)
+Look over there! (Where?)
 A pink balloon (ooh!)
 It floats up high,
 up, up, up, up!
-What's way up there? (What?)
+What's way up there? (Up there!)
 A pink cloud (wow!)
 Soft and fluffy (so soft!)
 Bye-bye, balloon! (Bye-bye!)
 
 [Chorus]
 Pink, pink, my favorite color,
-pink, pink, a pink ice cream mountain,
+pink, pink, yummy pink ice cream,
 up in the clouds,
 everything is pink!
 
-[Instrumental Break - 2 bars]
+[Short Instrumental Break]
 
 [Verse]
-What's that coming? (What?)
+What's that coming? (Look!)
 A pink car (beep, beep!)
 Vroom, vroom, vroom,
 here we go (yeah!)
 Where are we going? (Where?)
 Let's get ice cream (ice cream!)
-A pink ice cream (yum!)
+A pink ice cream cone (yum!)
 Uh-oh, it's wobbly (uh-oh!)
 
-[Instrumental Break - 10 bars, no singing]
+[Long Instrumental Break]
+
+[Instrumental Break]
 
 [Dance Break]
 Now let's dance!
@@ -82,7 +89,7 @@ Hooray! (Hooray!)
 
 [Final Chorus]
 Pink, pink, my favorite color,
-pink, pink, a pink ice cream mountain,
+pink, pink, yummy pink ice cream,
 pink flowers (so pretty!)
 Pink balloon (ooh!)
 Pink car (beep, beep!)

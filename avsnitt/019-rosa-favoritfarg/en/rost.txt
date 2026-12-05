@@ -1,0 +1,3 @@
+01-lets-see  [curious] Let's see what the crayon is drawing.
+02-hmm  [curious] Hmm...
+03-a-flower  [happy] A flower!

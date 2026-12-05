@@ -22,7 +22,7 @@ Style: cheerful toddler space adventure song, steady 108 bpm, unhurried, bright 
 Exclude: rock, heavy drums, loud drops, electronic, space synth, dark, scary, lullaby, slow, screaming, autotune, rap, tempo changes, fast tempo, rushed vocals, swedish, crying, extra verses, singing in the instrumental break, skipping the instrumental break, sound effects, long fade out
 
 Lyrics:
-[Intro - 6 bars, glockenspiel and playful bass, no vocals]
+[Instrumental Intro]
 
 [Verse]
 Look, a rocket!
@@ -37,7 +37,7 @@ Up, up, up to the moon! (The moon!)
 Zoom past the moon, hi, hi, hi!
 To a silver planet! (Silver planet!)
 
-[Verse - question and answer]
+[Verse]
 Now let's look for silver! (Silver!)
 Can you find some silver?
 Look, a necklace! (Super-shiny silver necklace!)
@@ -52,7 +52,7 @@ Up, up, up to the moon! (The moon!)
 Zoom past the moon, hi, hi, hi!
 To a silver planet! (Silver planet!)
 
-[Instrumental Break - 4 bars, no singing]
+[Instrumental Break]
 
 [Dance Break]
 Dance break! (Dance break!)
@@ -60,13 +60,13 @@ Clap your hands, clap, clap, clap!
 Wave to your friends, hi, hi, hi!
 Clap your hands, clap, clap, clap!
 Wave one more time!
-[Instrumental Break - 2 bars, claps and bass]
+[Instrumental Break]
 Clap your hands, clap, clap, clap!
 Wave to your friends, hi, hi, hi!
 Clap your hands, clap, clap, clap!
 Wave one more time!
 
-[Instrumental Break - 2 bars]
+[Instrumental Break]
 
 [Final Chorus]
 Super-speedy silver rocket! (Silver rocket!)
@@ -78,7 +78,7 @@ Silver necklace! (Necklace!)
 Silver aliens! (Aliens!)
 Super-speedy silver rocket! (Silver rocket!)
 
-[Outro - soft, short]
+[Outro]
 Bye-bye, silver planet!
 Bye-bye!
 Now we're flying home!

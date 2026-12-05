@@ -32,7 +32,7 @@ Up the hill! Vroom, vroom!
 Down the hill!
 Red, red fire truck! The fire truck is red!
 
-[Verse - question and answer]
+[Verse]
 What is red? What is red?
 A balloon!
 What is red? What is red?
@@ -47,7 +47,7 @@ Up the hill! Vroom, vroom!
 Down the hill!
 Red, red fire truck! The fire truck is red!
 
-[Instrumental Break - 12 seconds, no singing]
+[Instrumental Break]
 
 [Dance Break]
 Dance break!
