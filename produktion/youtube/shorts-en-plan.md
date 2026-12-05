@@ -44,7 +44,7 @@ Inte med här: Shorts som bara är planerade på svenska (004 #4–6, 003 #7, 8,
 2. **Röst (Sanna):** alla rader står redan i [`shorts/gissa/ljud-att-gora.md`](shorts/gissa/ljud-att-gora.md), avsnittet *Engelsk version*: 20 delade (intro, hmm, frågan och hej då i fem varianter) och 3 per Short (69). Samlingen behöver 2 till, se nedan.
 3. **Rendera**, granska stillbilder, ladda upp.
 
-Den engelska frågan är "What can it be?", samma ord som i de engelska avsnittens sånger, så serierna hänger ihop.
+Den engelska frågan i rösten varierar per röst 1–5 (`ljud-att-gora.md`). "What can it be?" används aldrig i titlar eller beskrivningar (Sanna 5/12), bara där det sjungs i de engelska sångerna.
 
 ### Samlingen: Bondgården, slutet (`bondgarden/samling/`)
 
@@ -56,7 +56,7 @@ Den engelska frågan är "What can it be?", samma ord som i de engelska avsnitte
 
 ### Titlar och beskrivningar
 
-Titel: `What can it be? <emoji> | Guess the Drawing | Tiny Crayon TV`. Spellista: `Guess the Drawing – Farm / Vehicles / Playground`. Beskrivningen slutar med en tom rad och `#shorts #kidssongs #tinycrayontv` (ingen avsnittslänk; de hör inte till något avsnitt).
+Titel: `Can you guess? <emoji> | Guess the Drawing | Tiny Crayon TV`. Spellista: `Guess the Drawing – Farm / Vehicles / Playground`. Beskrivningen slutar med en tom rad och `#shorts #kidssongs #tinycrayontv` (ingen avsnittslänk; de hör inte till något avsnitt).
 
 Alla titlar och beskrivningar, svenska och engelska bredvid varandra: [`shorts/gissa/youtube-text.md`](shorts/gissa/youtube-text.md). Undertexterna: `shorts/undertexter/gissa-<ord>-en.srt`.
 
@@ -103,7 +103,7 @@ Hänger på: [orange-en-film](#local_e10a27ee-9b18-4c4f-8c01-3cb412e51415). Den 
 
 | # | Fil | Utsnitt (engelska raderna) | Titel | Beskrivning |
 |---|---|---|---|---|
-| 1 | `01-vad-kan-det-vara-bat-en` | "The crayon draws …" → "A boat! An orange boat! Toot-toot, off we go!" | `What can it be? ⛵ \| The Orange Song \| Tiny Crayon TV` | `The crayon is drawing something … what can it be? Guess before the answer comes!` |
+| 1 | `01-vad-kan-det-vara-bat-en` | "The crayon draws …" → "A boat! An orange boat! Toot-toot, off we go!" | `Can you guess? ⛵ \| The Orange Song \| Tiny Crayon TV` | `The crayon is drawing something … what can it be? Guess before the answer comes!` |
 | 2 | `02-vad-ar-orange-en` | refrängen "Orange! (Orange!)" → "The fish is orange – splash, splash, splash!" | `What's orange? 🐟 \| The Orange Song \| Tiny Crayon TV` | `Orange! Orange! Shout along with the echo and look – the fish is orange, splash, splash, splash!` |
 | 3 | `03-vem-kan-hjalpa-en` | "Uh-oh, splash!" → "Yum, yum, yum – hooray, hooray!" | `Who can help? 🦆🍊 \| The Orange Song \| Tiny Crayon TV` | `Splash! The orange floats away and the dino is sad. The duck jumps in and swims after it – half for each of them!` |
 | 4 | `04-danspaus-en` | "Dance break!" → "Everybody's dancing – orange dance! (Orange dance!)" | `Dance break! 🧡 \| The Orange Song \| Tiny Crayon TV` | `Dance break! Hop, hop, hop, spin around and clap, clap, clap – everybody's dancing the orange dance.` |
@@ -122,7 +122,7 @@ Hänger på: [brown-en-film](#local_62264b7b-ad34-4222-8456-b0e5e2204d04).
 
 | # | Fil | Utsnitt (engelska raderna) | Titel | Beskrivning |
 |---|---|---|---|---|
-| 1 | `01-vad-kan-det-vara-lastbil-en` | "The crayon draws …" → "A truck! A brown truck! Toot-toot, here we go!" | `What can it be? 🚚 \| The Brown Song \| Tiny Crayon TV` | `The crayon is drawing something … what can it be? Guess before the answer comes!` |
+| 1 | `01-vad-kan-det-vara-lastbil-en` | "The crayon draws …" → "A truck! A brown truck! Toot-toot, here we go!" | `Can you guess? 🚚 \| The Brown Song \| Tiny Crayon TV` | `The crayon is drawing something … what can it be? Guess before the answer comes!` |
 | 2 | `02-rutscha-ner-i-kolasas-en` | "The bear dreams … what if, what if …" (förrefräng 1) → "What is brown? Peek-a-boo!" (refräng 1) | `Slide down in caramel! 🤎 \| The Brown Song \| Tiny Crayon TV` | `The bear dreams … what if? A slide right down into caramel – wheee, splash, splash, splash! Sing along: brown, brown!` |
 | 3 | `03-vem-kan-hjalpa-en` | "Uh-oh! The bun is rolling!" → "Yum, yum – hooray!" | `Who can help? 🦔 \| The Brown Song \| Tiny Crayon TV` | `Uh-oh! The bun rolls down the hill and the bear is sad. The hedgehog curls up tight and stops it – a piece each for all three!` |
 | 4 | `04-danspaus-en` | "Let's dance, let's go!" → "Brown is the yummiest color! (Mmm!)" (två första raderna i sista refrängen) | `Dance break! 🤎 \| The Brown Song \| Tiny Crayon TV` | `Let's dance! Hop, hop, roll around and clap, clap – cone, teddy and bun, all brown!` |
@@ -140,7 +140,7 @@ Den engelska förrefrängen 1 har en rad mer än den svenska ("Palm trees and su
 
 | # | Fil | Utsnitt (engelska utkastet) | Titel | Beskrivning |
 |---|---|---|---|---|
-| 01 | `01-vad-kan-det-vara-sol-en` | "The crayon draws, round and yellow …" → "A sun! A sun that shines so warm, now we're off to swim!" | `What can it be? ☀️ The crayon draws \| Tiny Crayon TV #shorts` | `The crayon draws something round and yellow … what can it be? Guess together before the answer comes!` |
+| 01 | `01-vad-kan-det-vara-sol-en` | "The crayon draws, round and yellow …" → "A sun! A sun that shines so warm, now we're off to swim!" | `Can you guess? ☀️ The crayon draws \| Tiny Crayon TV #shorts` | `The crayon draws something round and yellow … what can it be? Guess together before the answer comes!` |
 | 02 | `02-vi-ska-bada-en` | vers 1 + refrängen + körvers 1, slutar på "stop!" | `Let's go swimming! 🚌💦 Toot-toot, sing along \| Tiny Crayon TV #shorts` | `The sun is shining and it's warm – let's go for a swim! The little bus drives off to pick up all its friends. Toot along, and shout stop when the bus stops!` |
 | 03 | `03-grodan-vill-bada-en` | "Toot-toot, we stop – stop!" → vers 2 ("Hey, hey, little frog, hop on board! … One, two, three – hop, hop, hop!") + refrängen + körvers 2 till "Who is waiting for us there?" | `The frog wants to swim! 🐸 Ribbit-ribbit and hop, hop, hop \| Tiny Crayon TV #shorts` | `Stop! The frog is waiting by the road and wants to swim too. Ribbit-ribbit! One, two, three – hop, hop, hop, into the bus. Shout stop, ribbit and hop along!` |
 

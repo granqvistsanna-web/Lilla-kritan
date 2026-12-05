@@ -39,7 +39,7 @@ Kritan ritar, streck för streck, och du får gissa vad det blir! Nio teckningar
 
 ### Title
 ```
-Guess the Drawing: Farm 🐄🚜 What can it be? | Tiny Crayon TV
+Guess the Drawing: Farm 🐄🚜 Can you guess? | Tiny Crayon TV
 ```
 
 ### Description

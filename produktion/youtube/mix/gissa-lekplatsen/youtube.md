@@ -36,7 +36,7 @@ Kritan ritar, streck för streck, och du får gissa vad det blir! Sju teckningar
 
 ### Title
 ```
-Guess the Drawing: Playground ⚽🛝 What can it be? | Tiny Crayon TV
+Guess the Drawing: Playground ⚽🛝 Can you guess? | Tiny Crayon TV
 ```
 
 ### Description
