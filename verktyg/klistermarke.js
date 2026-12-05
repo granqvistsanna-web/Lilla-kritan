@@ -33,6 +33,7 @@ const MARKE_SIFFROR = {   // samma banor som 063 och 065, i en 100 × 140-ruta; 
   1: { drag: ['M30 38 L56 14 L56 128'], mitt: 43 },
   2: { drag: ['M20 46 C20 6 88 4 86 46 C84 78 40 96 18 128 L90 128'], mitt: 54 },
   3: { drag: ['M22 26 C44 4 90 12 82 44 C77 64 52 68 44 68 C62 68 92 76 86 102 C80 136 30 136 16 112'], mitt: 53 },
+  7: { drag: ['M18 18 L84 16 C66 48 52 88 42 128'], mitt: 51 },   // format/rakna.md, prov 2026-12-05 (inte godkänd än)
 };
 
 const MARKE_BOKSTAVER = {   // versaler i samma 100 × 140-ruta, raka kritdrag (Gissa teckningen A–E, 2026-11-28)

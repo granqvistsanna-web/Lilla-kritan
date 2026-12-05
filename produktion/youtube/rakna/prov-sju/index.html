@@ -1,0 +1,110 @@
+<!doctype html><meta charset="utf-8">
+<!-- Prov: talet sju enligt format/rakna.md (sak – prickar – siffra, femrader, tempot). Tyst: Malins repliker visas som text längst ner,
+     tiderna är tempotabellens (inte whisper). När rösten finns: byt ORD och REPLIKER mot tiderna ur tagningen.
+     Stillbilder: node avsnitt/004-bussen-badar/scener/render.mjs produktion/youtube/rakna/prov-sju 3 8 12.5 …
+     Film:        node avsnitt/020-grisen-badar/scener/render.mjs produktion/youtube/rakna/prov-sju --snabb   ?t=12 visar en tid. -->
+<style>html,body{margin:0;background:#CFE6F2}svg{display:block;width:100vw;height:auto}</style>
+<svg id="s" viewBox="0 0 1920 1080">
+  <defs>
+    <filter id="hand" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+    <filter id="mjuk" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+    <radialGradient id="sken"><stop offset="0" stop-color="#FFF2B0" stop-opacity=".95"/><stop offset="1" stop-color="#FFF2B0" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="#CFE6F2"/>
+  <path d="M0 700 C500 670 1300 690 1920 660 L1920 1080 L0 1080Z" fill="#A9D18E" filter="url(#hand)"/>
+  <g id="v"></g>
+  <text id="txt" x="960" y="1050" text-anchor="middle" font-family="Fredoka, Arial Rounded MT Bold, sans-serif" font-size="40" fill="#3a2c28"></text>
+</svg>
+<script src="/verktyg/kritan-ritar.js"></script><script src="/verktyg/klistermarke.js"></script>
+<script>
+const APPLE = '/assets/rekvisita/applet-rott/cut/applet-rott-v3-tunn.png', HB = 836 / 729;
+const N = 7, f = v => (+v).toFixed(1), kl = x => Math.max(0, Math.min(1, x)), mj = x => (x = kl(x), x * x * (3 - 2 * x));
+
+// Femrader: fem uppe, resten nere från vänster. Äpplena och femramens rutor står i samma kolumner (prick i hör ihop med äpple i).
+const KOL = i => 240 + (i % 5) * 190, RAD_A = i => i < 5 ? 330 : 540, RAD_P = i => i < 5 ? 790 : 920, D_A = 160, RUTA = 120;
+const SIFFRA = { x: 1560, y: 500, d: 420 };
+
+// Tempot ur format/rakna.md: 1,0 s mellan orden första gången, 0,8 s sedan, +0,3 s efter fem, 0,4 s före antalet, 0,6 s mellan replikerna.
+const rakna = (t0, steg) => Array.from({ length: N }, (_, i) => t0 + i * steg + (i >= 5 ? 0.3 : 0));
+const IN = Array.from({ length: N }, (_, i) => 2.1 + i * 0.45);            // äpplena kommer in ett i taget
+const R1 = rakna(5.6, 1.0);                                                // sakerna: "Ett, två … sju."
+const PR = [16.1, 16.9, 17.7, 18.5, 19.3, 20.3, 20.7];                      // prickarna: "Ett … fem … och två till."
+const R3 = rakna(27.9, 0.8);                                               // slutbilden: "Räkna med! Ett … sju."
+const FRAM_A = 14.5, FRAM_B = 19.6, MARKE_T = 23.6, RIT = [0.15, 1.2], SJU = 25.2;
+const REPLIKER = [   // [start, slut, text] – platshållare för Malins tagning
+  [0.5, 1.5, 'Nu räknar vi!'], [R1[0] - 0.1, R1[6] + 0.5, 'Ett, två, tre, fyra, fem … sex, sju.'],
+  [12.8, 13.9, 'Sju äpplen!'], [14.5, 15.5, 'Och prickarna?'], [16.0, 20.0, 'Ett, två, tre, fyra, fem …'],
+  [19.9, 21.9, '… och två till. Sju!'], [22.4, 23.8, 'Och så här ser sju ut.'], [SJU, 25.9, 'Sju!'],
+  [26.4, 27.3, 'Räkna med!'], [R3[0] - 0.1, R3[6] + 0.5, 'Ett, två, tre, fyra, fem … sex, sju.'], [33.9, 35.0, 'Sju äpplen!'],
+];
+const ALLA = [12.8, 33.9];   // "Sju äpplen!": alla äpplen hoppar
+window.DURATION = 37;
+window.LJUD = [
+  ...IN.map(t => ({ t, fil: 'assets/ljud/effekter/plopp/plopp-1.m4a', vol: 0.7 })),
+  ...[...R1, ...R3].map(t => ({ t: t - 0.05, fil: 'assets/ljud/effekter/tick/tick-1.m4a', vol: 0.25 })),   // platshållare för räkneorden
+  ...PR.map(t => ({ t, fil: 'assets/ljud/effekter/pop/pop-1.m4a', vol: 0.6 })),
+  { t: MARKE_T, fil: 'assets/ljud/effekter/klistra/klistra-1.m4a', vol: 0.8 },
+  { t: MARKE_T + RIT[0], fil: 'assets/ljud/effekter/krita-ritar/krita-ritar-1.m4a', vol: 0.6, langd: RIT[1] },
+  { t: SJU, fil: 'assets/ljud/effekter/pling/pling-1.m4a', vol: 0.6 },
+];
+
+// Hopp med toppen på ordet (start 0,15 s före), sken som tonar ut på 0,5 s.
+const hopp = (t, w, h = 22) => { const q = t - w + 0.15; return q > 0 && q < 0.4 ? -h * Math.sin(Math.PI * q / 0.4) : 0; };
+const sken = (t, w) => { const q = t - w; return q > -0.1 && q < 0.5 ? (q < 0 ? 1 + q / 0.1 : 1 - q / 0.5) : 0; };
+const ord = (t, lista, i) => lista[i] != null ? [hopp(t, lista[i]), sken(t, lista[i])] : [0, 0];
+const max2 = (...p) => p.reduce((a, b) => [Math.min(a[0], b[0]), Math.max(a[1], b[1])], [0, 0]);
+
+function apple(t, i) {
+  const q = t - IN[i]; if (q < -0.3) return '';
+  const fall = q < 0 ? -60 * (q / -0.3) ** 2 : 0, op = kl((q + 0.3) / 0.15);
+  const tryck = q >= 0 && q < 0.35 ? Math.exp(-q * 10) * Math.cos(q * 30) : 0;   // landar mjukt och trycks lite ihop
+  const [dy, s] = max2(ord(t, R1, i), ord(t, PR, i), ord(t, R3, i), ...ALLA.map(w => [hopp(t, w, 16), 0]));
+  const x = KOL(i), y = RAD_A(i), b = D_A, h = b * HB;
+  return `<ellipse cx="${x}" cy="${y + h / 2 - 6}" rx="${f(b * 0.38)}" ry="12" fill="rgba(40,60,20,.18)" filter="url(#mjuk)" opacity="${op}"/>`
+    + (s ? `<circle cx="${x}" cy="${y}" r="${b * 0.85}" fill="url(#sken)" opacity="${f(s)}"/>` : '')
+    + `<g opacity="${f(op)}" transform="translate(${x} ${f(y + fall + dy)}) translate(0 ${h / 2}) scale(${f(1 + 0.08 * tryck)} ${f(1 - 0.1 * tryck)}) translate(0 ${-h / 2})">`
+    + `<image href="${APPLE}" x="${-b / 2}" y="${f(-h / 2)}" width="${b}" height="${f(h)}"/></g>`;
+}
+
+function femram(t) {
+  let h = '';
+  [[FRAM_A, 0], [FRAM_B, 5]].forEach(([t0, i0]) => {
+    const k = mj((t - t0) / 0.5); if (!k) return;
+    for (let j = i0; j < i0 + 5; j++) {
+      const x = KOL(j), y = RAD_P(j) + (1 - k) * 40;
+      h += `<rect x="${x - RUTA / 2}" y="${f(y - RUTA / 2)}" width="${RUTA}" height="${RUTA}" rx="26" fill="#FFF6DF" stroke="#fff" stroke-width="9" opacity="${f(k)}" filter="url(#hand)"/>`;
+    }
+  });
+  PR.forEach((w, i) => {
+    const q = t - w; if (q < 0) return;
+    const s = q < 0.12 ? 1.2 * q / 0.12 : 1 + 0.2 * Math.exp(-(q - 0.12) * 12) * Math.cos((q - 0.12) * 30);   // poppar fram
+    const [dy] = max2(ord(t, R3, i));
+    h += `<circle cx="${KOL(i)}" cy="${f(RAD_P(i) + dy)}" r="${f(40 * s)}" fill="#D9443A" filter="url(#hand)"/>`;
+  });
+  return h;
+}
+
+function siffran(t) {
+  const ut = {}, stud = hopp(t, SJU, 26) + Math.min(0, ...R3.slice(6).map(w => hopp(t, w, 16)));
+  let h = klistermarke(t, { ...SIFFRA, y: SIFFRA.y + stud, t0: MARKE_T, siffra: '7', ritFran: RIT[0], ritSek: RIT[1], tilt: 4, ut });
+  const q = t - MARKE_T - RIT[0];   // kritan står i linjens ände medan den ritar, kommer in före och flyger ut uppe till höger efteråt
+  if (ut.spets && q > -0.35 && q < RIT[1] + 0.6) {
+    const inn = mj((q + 0.35) / 0.35), ut2 = mj((q - RIT[1]) / 0.6);
+    const x = ut.spets[0] + (1 - inn) * 160 + ut2 * 600, y = ut.spets[1] - (1 - inn) * 200 - ut2 * 500;
+    h += kritaBild(x, y, { s: KRITAN.SKALA_SCEN });
+  }
+  return h;
+}
+
+function rita(t) {
+  let h = '';
+  for (let i = 0; i < N; i++) h += apple(t, i);
+  document.getElementById('v').innerHTML = h + femram(t) + siffran(t);
+  const r = REPLIKER.find(([a, b]) => t >= a && t <= b);
+  document.getElementById('txt').textContent = r ? r[2] : '';
+}
+window.seek = rita;
+window.ready = Promise.all([APPLE, KRITAN.BILD].map(u => new Promise(ok => { const im = new Image(); im.onload = im.onerror = ok; im.src = u; }))).then(() => true);
+const qt = new URLSearchParams(location.search).get('t');
+window.ready.then(() => { if (qt) rita(+qt); else if (!navigator.webdriver) { /* ingen uppspelning när render.mjs styr tiden */ const s0 = performance.now(); (function g() { rita(((performance.now() - s0) / 1000) % window.DURATION); requestAnimationFrame(g); })(); } });
+</script>
