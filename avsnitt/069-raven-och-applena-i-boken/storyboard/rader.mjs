@@ -79,6 +79,7 @@ const ENG = { siffra: null, glimt: null, zz: null, skaka: null };   // gäller b
 const EN_VOL = { 'rav-gullig/rav-gullig-1': 0.47, 'rav-gullig/rav-gullig-1b': 0.35, 'rav-gullig/rav-gullig-8': 0.27, 'rav-gullig/rav-gullig-8b': 0.38 };
 // EN: ljudens tider flyttas med Shannys längd (före repliken orörda, inne i den i proportion, efter den med skillnaden); fast = tiderna redan rätt.
 // enPaus 0,6 s bara där Shannys replik är kortare än Malins (som 068), annars 0
+// EN-QA 2026-12-05: rad 07 väntar ut rävens hela ljud (rav-gullig-5 har en tyst andra del som hamnade under "Hmm…"), EN ? 2.5 : 1.6.
 function R(id, plats, rep, svans, bild, s = {}, ljud = [], fast = false) {
   let t = 0, ts = 0; const karta = [];
   const malin = rep.map(([n, fore]) => { t += fore; ts += fore; const m = [n, +t.toFixed(2)]; karta.push([ts, ts + LSV(n), t, t + L(n)]); t += L(n); ts += LSV(n); return m; });
@@ -96,7 +97,7 @@ export const RADER = [
   R('04', 'Entrén, helbild', [[4, 2.6]], 1.6, 'Räven går in från höger, stannar, vinkar. Malin efter stoppet', { vy: 'entre', fig: F(HEM, 'jatteglad', { armar: [62, 0] }) }, [['tass/tass-1', 0.3, 0.2], ['tass/tass-2', 0.9, 0.2], ['tass/tass-3', 1.5, 0.2], [rav('1'), 4.3, 0.7]]),
   R('05', 'Halvbild', [[5, 1.0]], 2.4, 'Tittar upp mot äpplena, sedan på oss. Nick, svansen viftar', { vy: 'halv', fig: F(HEM, 'nyfiken', { upp: 0.6 }) }, [[rav('2'), 3.1, 0.7]]),
   R('06', 'Kronorna, närbild', [[6, 0.8]], GLES, 'Grönt, gult, rött: kameran glider längs kronorna', { vy: 'kronor', fig: null }, [['glimt/glimt-1', 0.6, 0.35], ['glimt/glimt-2', 1.6, 0.35]]),
-  R('07', 'Halvbild', [[7, 1.6]], GLES, 'Räven letar åt vänster och höger, marken är tom', { vy: 'halv', fig: F(HEM, 'tanker', { rikt: -0.6 }) }, [[rav('5'), 0.2, 0.6]]),
+  R('07', 'Halvbild', [[7, EN ? 2.5 : 1.6]], GLES, 'Räven letar åt vänster och höger, marken är tom', { vy: 'halv', fig: F(HEM, 'tanker', { rikt: -0.6 }) }, [[rav('5'), 0.2, 0.6]]),
   R('08', 'Fri mark, räven bredvid', [[8, 0.6]], 1.2, 'Kritan ritar ett hjul', { vy: 'ritak', fig: F(RITK, 'nyfiken', { rikt: -0.5 }), kontur: 'karra', delar: 1 }, [['krita-ritar/krita-ritar-1', 0.2, 0.5]]),
   R('09', 'Fri mark, räven bredvid', [[9, 2.4]], GISS, 'Gissa 1: baljan, skaften, benet. Kritan svajar', { delar: 0, fig: F(RITK, 'tanker', { rikt: -0.5 }) }, [['krita-ritar/krita-ritar-2', 0.1, 0.5], [rav('5b'), 5.8, 0.6]]),
   R('10', 'Fri mark, räven bredvid', [[10, 0.9]], GLES, 'Skottkärran fylls och står klar före namnet', { kontur: null, karra: { p: KARRA }, fig: F(RITK, 'jatteglad', { rikt: -0.4 }) }, [['glitter/glitter-1', 0.1, 0.5], ['pop/pop-1', 0.5, 0.4], [rav('2b'), 3.6, 0.7]]),
