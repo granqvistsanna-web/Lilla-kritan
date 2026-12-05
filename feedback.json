@@ -17415,9 +17415,10 @@
   "sec": 140,
   "tags": [],
   "note": "improve look of zebra rig",
-  "fixed": false,
+  "fixed": true,
   "at": 1796466561218,
-  "render": "2026-12-05 00:12"
+  "render": "2026-12-05 00:12",
+  "fixedAt": 1796473838016
  },
  "j92ofwr4lmmxabdm5m": {
   "ep": "033-en",
