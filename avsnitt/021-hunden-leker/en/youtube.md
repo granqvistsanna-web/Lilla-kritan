@@ -28,7 +28,7 @@ A crayon picture book for little kids, about 1–3 years old. The storyteller ta
 0:43 The crayon draws a ball
 1:07 A nose boop! Woof, boing!
 1:25 Into the bucket – ready to roll?
-1:47 Uh-oh! Where did the ball go?
+1:52 Uh-oh! Where did the ball go?
 2:10 There it is! Behind the slide!
 2:35 Up on the roof!
 2:51 The crayon draws a ladder
