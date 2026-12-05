@@ -1,14 +1,12 @@
 # YouTube (engelska) – Avsnitt 029 Apple Picking with the Leopard
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/forhands-029-en.mp4` (4:41, förhandsvisning). Miniatyr: `thumbnail/miniatyr-strimma-en.png`.
-
-**Utkast 5 dec 2026, före slutrenderingen.** Filmen är än så länge en förhandsvisning (`--snabb`). Titel, beskrivning och taggar är klara; kapitlen är mätta på förhandsvisningen, mät om på slutfilmen.
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-029-en.mp4` (4:41, slutrenderad i molnet 5 dec). Miniatyr: `thumbnail/miniatyr-strimma-en.png`.
 
 En bilderbok utan sång (Little Animal Stories): Shanny berättar och leoparden svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).
 
-Kapitlen är uppmätta med whisper (ordtider), avrundat nedåt, minst 10 s per kapitel (introt *Little Animal Stories!* ingår i första kapitlet; rösten börjar vid ca 6 s). Whisper gav grova tider i den här filmen (många hela sekunder), så mät om extra noga. Pallen (kritan ritar en pall) kommer i filmen före de två första äpplena; kapitlen följer filmens ordning.
+Kapitlen är uppmätta med whisper på den slutrenderade engelska filmen, 5 dec 2026 (samma tider som förhandsvisningen), avrundat nedåt, minst 10 s per kapitel (introt *Little Animal Stories!* ingår i första kapitlet; rösten börjar vid ca 6 s). Pallen (kritan ritar en pall) kommer i filmen före de två första äpplena; kapitlen följer filmens ordning.
 
-Inga CC BY-krediter behövs (som den svenska 029): ljuden är CC0, ElevenLabs eller egna. `apple-studs` saknar källa i `assets/ljud/effekter/README.md`; kolla det innan uppladdning.
+Inga CC BY-krediter behövs (som den svenska 029): ljuden är CC0, ElevenLabs eller egna. `apple-studs` (tillagd 8 nov, troligen ElevenLabs) saknar källa i `assets/ljud/effekter/README.md`; Sanna kollar före uppladdning.
 
 ## Titel
 
