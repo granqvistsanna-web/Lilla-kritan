@@ -39,7 +39,7 @@ const tvatt = s => TVATT.map(([dx, f, w, h, st, v, fa, kl2], i) => { const x = L
 const PAR = [[-84, 41.75, 430, -9], [44, 42.0, 590, 12]];
 const klammor = PAR.flatMap(([dx]) => [dx - 22, dx + 14]).map(a => `<rect x="${LINA + a}" y="${f1(linaY(LINA + a) - 11)}" width="8" height="26" rx="4" fill="#C99A6B" stroke="#fff" stroke-width="2"/>`).join('');
 const tag = byggTag($('tag'), 4), sak = [1, 2, 3].map(i => grupp(tag.v[i].inne));
-grupp($('fore'), `<g transform="translate(${XB} 985) scale(${400 / 1018}) translate(-509 -700)"><image href="${A}rekvisita/blabarsbuske/cut/blabarsbuske.png" width="1018" height="713"/>${[[300, 330], [420, 220], [560, 400], [680, 260], [780, 400], [240, 470], [500, 520]].map(([a, b]) => bar(a, b, 34)).join('')}</g>`, 'buske');
+grupp($('fore'), `<g transform="translate(${XB} 985) scale(${400 / 1018}) translate(-509 -700)"><image href="${A}rekvisita/blabarsbuske/cut/blabarsbuske.png" width="1018" height="713"/>${[[300, 330], [420, 220], [560, 400], [680, 260], [780, 400], [240, 470], [500, 520]].map(([a, b], i) => `<g id="bb${i}">${bar(a, b, 34)}</g>`).join('')}</g>`, 'buske');
 grupp($('bakom'), '', 'bakomrav'); document.querySelector('defs').insertAdjacentHTML('beforeend', '<clipPath id="bakomlok"><rect x="-500" y="0" width="3000" height="838"/></clipPath>');   // bakom loket: fötterna göms av hjulen
 const fore = grupp($('fore'));   // lösa saker framför tåget (bär, fågeln på marken), ovanpå figurerna
 
@@ -97,9 +97,10 @@ function passagerare(s, b, x) {
     const fig = F[n + 'In'], L = fig.L, wx = x + i * VX + xx * LS;
     // kliver på som räven: böjer knäna, en lugn båge, byter lager när fötterna är på väg ner över vagnskanten, fjädrar och jublar
     if (b.id === '05f') { const t = NU, ute = F[n], u = kl((t - t0) / 0.85), [bx, by] = bage(u, n === 'tilda' ? 1020 : 690, 985, wx, TY + 520 * LS, 108), inne = u > 0.5 && by > TY + 400 * LS, luft = Math.sin(Math.PI * u), k = lerp(0.36, FS * LS, sm(u));
-      const huk = puls(t0 - 0.42, t0 - 0.12, t0 - 0.06, t0 + 0.06, t), ned = bump(t0 + 0.8, t0 + 1.12, t), fj = bump(t0 + 1.08, t0 + 1.4, t), hurra = n === 'tilda' ? puls(49.95, 50.2, 51.9, 52.3, t) : puls(50.9, 51.1, 52.0, 52.4, t), kasta = n === 'tilda' ? Math.max(...[46.65, 47.1, 47.6, 48.1].map(q => bump(q - 0.12, q + 0.38, t))) : 0;
+      const huk = puls(t0 - 0.42, t0 - 0.12, t0 - 0.06, t0 + 0.06, t), ned = bump(t0 + 0.8, t0 + 1.12, t), fj = bump(t0 + 1.08, t0 + 1.4, t), hurra = n === 'tilda' ? puls(49.95, 50.2, 51.9, 52.3, t) : puls(50.9, 51.1, 52.0, 52.4, t), kasta = n === 'tilda' && !EN ? Math.max(...[46.65, 47.1, 47.6, 48.1].map(q => bump(q - 0.12, q + 0.38, t))) : 0;
       const arm = 8 + 90 * Math.max(Math.sin(Math.PI * kl(u / 0.6)), hurra), f = ans(L, 'glad', 'jatteglad', Math.max(n === 'tilda' ? puls(46.5, 46.8, 48.2, 48.5, t) : 0, puls(t0 - 0.1, t0 + 0.15, t0 + 0.9, t0 + 1.1, t), hurra));
-      const p = pos(L, { armar: [Math.max(arm, 8 + 84 * kasta), arm], strack: 0.035 * luft - 0.13 * puls(6.55, 6.85, 7.0, 7.3, t) - 0.085 * huk - 0.06 * ned + 0.025 * fj, bred: -0.02 * luft + 0.06 * huk + 0.045 * ned - 0.015 * fj, rikt: -0.5 * (n === 'tilda' ? puls(46.5, 46.7, 48.2, 48.5, t) : 0), upp: 0.6 * puls(t0 - 0.9, t0 - 0.6, t0 - 0.45, t0 - 0.3, t), svans: 8 * luft, lyft: -14 * (bump(51.0, 51.4, t) + bump(51.55, 51.95, t)) * (u >= 1) }, trog(liv(s, u > 0 && u < 1 ? 0 : 0.8 * (1 - huk))));
+      const p = pos(L, { armar: [Math.max(arm, 8 + 84 * kasta), arm], strack: 0.035 * luft - 0.13 * puls(6.55, 6.85, 7.0, 7.3, t) - 0.085 * huk - 0.06 * ned + 0.025 * fj, bred: -0.02 * luft + 0.06 * huk + 0.045 * ned - 0.015 * fj, rikt: -0.5 * (n === 'tilda' && !EN ? puls(46.5, 46.7, 48.2, 48.5, t) : 0), upp: 0.6 * puls(t0 - 0.9, t0 - 0.6, t0 - 0.45, t0 - 0.3, t), svans: 8 * luft, lyft: -14 * (bump(51.0, 51.4, t) + bump(51.55, 51.95, t)) * (u >= 1) }, trog(liv(s, u > 0 && u < 1 ? 0 : 0.8 * (1 - huk))));
+      const kp = kedjaPose(n); if (kp) Object.assign(p, kp);
       ute.vis(!inne); fig.vis(inne);
       if (!inne) { ute.stall(bx, by, k); ute.rita(s, f, p, true, u <= 0); } else { fig.stall((bx - x - i * VX) / LS, (by - TY) / LS, k / LS); fig.rita(s, f, p, u < 1, false); }
       continue; }
@@ -126,7 +127,7 @@ function saker(s, b, x) {
   $('strumpalina').innerHTML = LINID.includes(b.id) ? PAR.map(([dx, t0], i) => s >= t0 ? '' : `<g transform="rotate(${f1(3 * Math.sin(s * 2.4 + 0.8 * i))} ${LINA + dx} ${f1(linaY(LINA + dx))})">${strumpa(LINA + dx, linaY(LINA + dx) + 76, 170, 0, i)}</g>`).join('') : '';
   // bären: sju kastas över kanten i vagn 3 (46,0–47,6)
   let inne = '', ute = '';
-  BARPL.forEach(([a, c], i) => { const t0 = 46.3 + 0.22 * i, u = (s - t0) / 0.7; if (s < t0) return;
+  BARPL.forEach(([a, c], i) => { const t0 = 46.3 + 0.22 * i, u = EN ? 1 : (s - t0) / 0.7; if (EN ? ENU < LAND[i] : s < t0) return;
     const j = FALLER.indexOf(i), borta = !SLUT && s >= 67 && j >= 0;                              // de tre första hoppar ur i mellanspelet
     if (borta) { const tb = PICK[j] + 0.15, v = (s - tb) / 0.75; if (v < 0) { const q = BAR0[j], w = (s - q.t0) / 0.75; if (w >= 1 || w < 0) { if (w >= 1) { const r = kl((s - q.t0 - 0.75) / 0.5); ute += bar(q.x1, q.y1 - 10 * bump(0, 0.6, r), 21); } else inne += bar(a, c, 36); } else { const [bx, by] = bage(w, q.x0, TY + c * LS, q.x1, q.y1, 46); ute += bar(bx, by, 21); } }
       else if (v < 1) { const q = BAR0[j], [bx, by] = bage(v, q.x1, q.y1, x + 3 * VX + a * LS, TY + c * LS, 70); if (v < 0.7) ute += bar(bx, by, 21); else inne += bar((bx - x - 3 * VX) / LS, (by - TY) / LS, 36); } else inne += bar(a, c, 36); return; }
@@ -215,6 +216,40 @@ const vink = (a, b, f = 0) => puls(a + f, a + f + 0.35, b, b + 0.35, NU) * (84 +
 const iris = t => t < 150.6 ? '' : kritiris(t < 152.35 ? lerp(1400, 300, del(150.8, 152.0, t)) : lerp(300, 0, del(152.35, 152.9, t)), 948, 530, t);
 function jubel(s, x, t0, z, dx = 330) { const k = Math.max(bump(t0 + 0.65, t0 + 1.2, s), bump(t0 + 1.65, t0 + 2.2, s)), h = puls(t0 + 0.4, t0 + 0.7, t0 + 2.3, t0 + 2.7, s);
   rav(s, R('glad', 'jatteglad', h), { armar: [8 + 92 * h, 8 + 92 * h], lyft: -34 * k, strack: 0.02 * k }); kamera(z, x + dx - 20, 668); }
+// Engelska gissningspausen före "Blueberries!" (Sanna 2026-12-05: "panda picking berries passing to raccoon loading up train"): när tåget har stannat
+// plockar pandan ett bär ur busken med vänstra tassen, flyttar det till den högra och räcker det till tvättbjörnen, som tar emot och slänger upp det
+// i vagn 3. Fyra varv, två slag var, det sista landar på "Blueberries!". Tassarna mäts i bilden (armens yttersta del åt det håll den pekar).
+const KEDJA = [52.0, 53.11, 54.23, 55.34], KBAR = [[0], [1, 2], [3, 4], [5, 6]], KBUSK = [4, 3, 2, 6], KLAND = 1.8;
+const LAND = BARPL.map((_, i) => KEDJA[KBAR.findIndex(q => q.includes(i))] + KLAND);
+const BUSKBAR = [[300, 330], [420, 220], [560, 400], [680, 260], [780, 400], [240, 470], [500, 520]].map(([a, b]) => [XB + (a - 509) * 400 / 1018, 985 + (b - 700) * 400 / 1018]);
+const kAktiv = () => EN && ENU > KEDJA[0] - 0.1 && ENU < KEDJA.at(-1) + KLAND + 0.1;
+function kedjaPose(n) { if (!kAktiv()) return null; let a = 0, b = 0, c = 0;
+  for (const k of KEDJA) { const r = ENU - k;
+    if (n === 'pim') { a = Math.max(a, puls(0, 0.3, 0.45, 0.65, r)); b = Math.max(b, puls(0.55, 0.75, 0.95, 1.15, r)); }
+    else { a = Math.max(a, puls(0.6, 0.85, 1.0, 1.2, r)); c = Math.max(c, puls(1.0, 1.2, 1.3, 1.55, r)); } }
+  return n === 'pim' ? { armar: [8 + 82 * a, 8 + 70 * b], rikt: -0.6 * a + 0.5 * b, luta: -4 * a + 2 * b }
+    : { armar: [8 + 72 * a + 60 * c, 8], rikt: -0.55 * a * (1 - c), upp: 0.5 * c }; }
+// tassen i världen: tassens spets i armbilden (1024-rutan, armen ur pim-arm-l.png, likadan hos tvättbjörnen) genom armens egen transform
+const TASS = { l: [172, 662], r: [844, 662] };
+function tass(fig, n) { const e = [...fig.g.querySelectorAll('.arm-' + n)].find(q => q.getAttribute('opacity') !== '0');
+  const p = new DOMPoint(...TASS[n]).matrixTransform(fore.getScreenCTM().inverse().multiply(e.getScreenCTM())); return [p.x, p.y]; }
+function kedja(b, x) {
+  BUSKBAR.forEach((_, i) => { const k = KBUSK.indexOf(i), e = $('bb' + i); if (e) e.style.display = EN && k >= 0 && ENU > KEDJA[k] + 0.3 ? 'none' : ''; });
+  if (b.id !== '05f' || !kAktiv()) return;
+  const P = kedjaPose('pim'), T = kedjaPose('tilda'), pl = tass(F.pim, 'l'), pr = tass(F.pim, 'r'), tl = tass(F.tilda, 'l');
+  let ute = '', inne = '';
+  KEDJA.forEach((k, j) => { const r = ENU - k; if (r < 0.3 || r >= KLAND) return;
+    KBAR[j].forEach((i, m) => { const d = [14 * m, -8 * m], [a, c] = BARPL[i], vw = [x + 3 * VX + a * LS, TY + c * LS]; let pt;
+      if (r < 0.45) pt = bage((r - 0.3) / 0.15, ...BUSKBAR[KBUSK[j]], pl[0] + d[0], pl[1] + d[1], 20);
+      else if (r < 0.62) pt = [pl[0] + d[0], pl[1] + d[1]];
+      else if (r < 0.75) { const u = sm((r - 0.62) / 0.13); pt = [lerp(pl[0], pr[0], u) + d[0], lerp(pl[1], pr[1], u) + d[1] + 16 * Math.sin(Math.PI * u)]; }
+      else if (r < 0.82) pt = [pr[0] + d[0], pr[1] + d[1]];
+      else if (r < 1.02) pt = bage((r - 0.82) / 0.2, pr[0] + d[0], pr[1] + d[1], tl[0] + d[0], tl[1] + d[1], 45);
+      else if (r < 1.22) pt = [tl[0] + d[0], tl[1] + d[1]];
+      else { const v = (r - 1.22) / (KLAND - 1.22), [bx, by] = bage(v, tl[0] + d[0], tl[1] + d[1], ...vw, 70); if (v >= 0.75) { inne += bar((bx - x - 3 * VX) / LS, (by - TY) / LS, 36); return; } pt = [bx, by]; }
+      ute += bar(pt[0], pt[1], 21); }); });
+  fore.insertAdjacentHTML('beforeend', ute); sak[2].insertAdjacentHTML('beforeend', inne);
+}
 const KIKA = { a: [31.6, 35.8], f: [49.7, 56.9] };   // engelsk sångtid
 const kika = ([a, b]) => [del(a + 0.1, a + 0.5, ENU), Math.sin(Math.PI * (ENU - a - 0.6) / (4 * BEAT_EN)) * del(a + 0.6, a + 1.2, ENU) * (1 - del(b - 1.4, b - 0.6, ENU))];
 function tittut(s, a, b, c) { const upp = Math.max(puls(a, a + 0.24, b, b + 0.25, s), del(c, c + 0.24, s)), v = Math.max(puls(a + 0.1, a + 0.3, b - 0.15, b + 0.05, s), del(c + 0.1, c + 0.3, s));
@@ -232,7 +267,7 @@ window.seek = t => {
   const skarv = i => b.id.startsWith('02') && i === 0 ? ombordGung() : STENID(b.id) ? stenLyft(i, x) : b.id === '07e' ? 8 * bump(80.35, 80.65, s) : b.id === '03c' ? 2.5 * Math.pow(Math.abs(Math.cos(Math.PI * s / BEAT)), 12) : 0;
   $('sten').style.display = STENID(b.id) ? '' : 'none'; stallTag(tag, x, sx, fart(b, sx) + (EN && id === '05f' ? 0.9 * (1 - kl((ENU - KIKA.f[0]) / 2.5)) : 0), b.n, skarv); rok(s, b); TROG = troghet(b, ID[nr][1], (ID[nr + 1] || [0, T1])[1] - 0.02);
   F.ravUte.vis(false); F.rav.vis(true); if (!SLUT && s < 7.1) ombord();
-  saker(s, b, x); passagerare(s, b, x); SPEL[b.id](s, x);
+  saker(s, b, x); passagerare(s, b, x); kedja(b, x); SPEL[b.id](s, x);
   if (b.id === '02b' && s > 6.2) $('rok').innerHTML += [0, 1].map(i => puff(x + 751 * LS, TY + 110 - 110 * sm((s - 6.3 - 0.3 * i) / 1.2), 12 + 22 * kl((s - 6.3 - 0.3 * i)), s > 6.3 + 0.3 * i ? 1 - sm((s - 6.7 - 0.3 * i) / 0.6) : 0)).join('');
   if (b.id === '03b') fore.innerHTML += [[11.4, -330, 700], [11.5, 420, 640], [11.6, 480, 800], [13.2, -240, 800], [13.3, 500, 560], [13.4, 60, 520]].map(([t0, a, c]) => stjarna(x + a, c, 20 * bump(t0, t0 + 0.9, s))).join('');
   const vaj = 7 * Math.sin(s * 2.6);
