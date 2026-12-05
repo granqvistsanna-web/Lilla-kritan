@@ -1,98 +1,104 @@
 # Suno – 011 The Yellow Song (English)
 
-**Status:** engelskt utkast 2026-12-04 (Claude), granskat rad för rad samma dag, inte godkänt av Sanna. Ingen tagning gjord.
-Från tagning 2 (`../rader.txt`), rad för rad, så att scenerna kan tajmas om. Sången klipps inte. Samma stycken, ordning och mellanspel som tagningen: inget förspel, ingen paus efter *"Can you see?"*, inget eko på *"Hooray!"*.
+**Status:** engelskt utkast 2026-12-05 (Claude) från **v5** (`../suno-v5-utkast.md`, `../rader-v5.txt`, `../sang-v5.m4a`), som är sången i filmen. Inte godkänt av Sanna.
+Det förra engelska utkastet (2026-12-04) byggde på tagning 2 (`../sang.m4a`) och saknade berättelsen (lejonet är ledset, ängen, smörblomman, frågeleken). Tagningen av det, 2026-12-05, ligger i `sang-tagning1.m4a` och används inte.
+Rad för rad som v5, så att scenerna kan tajmas om med en/rader.txt. Sången klipps inte. Bara enkla taggar: Suno läser inte anvisningar i taggen, de står i stilen.
 
 **Anpassat, inte översatt:**
-- *"Gul-la-la!"* blir *"Hello, yellow!"*: ett rim som bara finns på engelska och som barn redan säger. Kören ekar det, och *"Bye-bye, yellow!"* sist knyter ihop det.
-- Kroken blir *"Yellow is the happiest color! (Ha-ha!)"*, samma melodi varje gång.
-- *"Snurra, snurra – vi flyger!"* blir *"Spin, spin – we're flying!"* (rotorn snurrar, inte figuren).
-- *"Vad är gult? Titta där!"* blir *"What's yellow? Look right there!"*, samma fråga som *"What's orange?"* i 006, så att serien låter likadant.
-- *"Svansen är gul – vifta"* blir *"The tail is yellow – wiggle, wiggle, wiggle!"*, fortfarande en överraskning direkt efter *"Can you see?"*.
-- *"Hej, hej, hej"* vid hatten blir *"hi, hi, hi"*, så att det inte krockar med *hello, yellow*.
-- *"Gunga kroppen"* blir *"Sway side to side"*, en rörelse som små barn hör i engelska sånger.
+- *"Gul-li-gul-li-gul!"* blir *"Hello, yellow!"*: ett rim som bara finns på engelska och som barn redan säger.
+- *"Vet du vad vi gör? (Vadå?)"* blir *"Do you know what we'll do? (Tell me!)"*: "What?" som eko låter kort och oartigt på engelska.
+- *"Solen bjuder på en banan"* blir *"The sun has a banana for you"*, nio stavelser som på svenska.
+- *"Håll den under hakan – (hakan blir gul!)"* blir *"Hold it under your chin – (your chin is yellow!)"*: smörblommeleken finns också på engelska.
+- *"Titta närmare"* blir *"Look closely"*, *"Kittla magen"* blir *"Tickle your tummy"*, *"Gunga kroppen"* blir *"Sway side to side"*.
 
 ```
 Title: The Yellow Song
 
-Style: playful electronic toddler pop, preschool TV sound, steady 112 bpm, cute bleepy square-wave synth melody, warm round synth bass, soft bouncy beat, bubbly blips and boings between lines, toy piano and glockenspiel, light handclaps, very simple repetitive nursery melody, same melody every chorus, one warm gentle adult female singer, friendly like a preschool teacher, soft and clear, she sings the echoes in parentheses herself as a soft harmony, hook "Hello, yellow!" like a happy greeting, the hook "Yellow is the happiest color!" same melody every time, warm laugh on "Ha-ha!", clear American English diction, no intro, she starts singing right away, two short 4-bar instrumental breaks: the first thin and a little worried with only bass and soft synth and a whooshing wind, the second full band, happy and bouncy, same tempo throughout, about 2:30
-
-Exclude: kids choir, children's voices, childlike vocals, child singer, high squeaky voice, male vocals, sultry, breathy, rock, heavy drums, loud drops, screaming, autotune, rap, reggae, country, funk, tempo changes, long solo, long instrumental, spoken intro, swedish, ballad
+Style: warm sunny toddler pop, steady 100 bpm, unhurried and flowing, lots of space between lines, smooth legato melody, soft ukulele, gentle piano, glockenspiel, round warm bass, light brushed drums, soft hand claps. One warm gentle adult female singer, like a preschool teacher, soft and clear, she sings the echoes in parentheses herself as a soft answer. No instrumental intro: the very first sound is her voice singing the playful chant "Hello, yellow!". The first verse starts small and tender and brightens on "Hello, sun!". One soft rising slide whistle into each chorus. Same smooth chorus melody every time, happy lift on "Now you're happy!", warm laugh on "Ha-ha!". A real 2-bar pause after "Can you see?". One 8-bar instrumental break with no singing after "Wiggle, wiggle!", calm ukulele first, then happy full band, do not skip it. Dance in two rounds with the same melody. Calm question and answer list, short soft goodbye with no repeats. Clear American English diction. Sing only the lyrics given, word for word, in order, same tempo throughout, about 3:20
 
 Lyrics:
+[Intro]
+Hello, yellow! (Hello, yellow!)
+
 [Verse]
-Yellow is the happiest color! (Ha-ha!)
-Yellow is the happiest color! (Ha-ha!)
-Yellow helicopter – (spin, spin!)
-We're flying high! (High, high!)
+Are you feeling sad? (A little sad…)
+Do you know what we'll do? (Tell me!)
+We'll take the yellow helicopter – (spin, spin!)
+fly up to the sun
+and say hello! (Hello, sun!)
+
+[Pre-Chorus]
+The helicopter's spinning… (Spinning!)
+Up, up, up! (Up!)
+Now we're flying!
 
 [Chorus]
 Hello, yellow! (Hello, yellow!)
-Spin, spin – we're flying!
-Hello, yellow! (Hello, yellow!)
-Up, up, up to the sun!
+Helicopter, helicopter – (spin, spin!)
+Up to the sun – (hi, hi!)
+The sun has a banana for you – (yum, yum!)
+Now you're happy! (So happy!)
 Yellow is the happiest color! (Ha-ha!)
 
-[Hook]
+[Verse]
+We land in the meadow! (The meadow!)
 What's yellow? (What's yellow?)
 Look right there! (Look right there!)
-The bee is yellow –
-buzz, buzz, buzz!
+A yellow bee – (buzz, buzz!)
+What's yellow? (What's yellow?)
+Look right there! (Look right there!)
+A buttercup – (so yellow!)
+Hold it under your chin – (your chin is yellow!)
 
-[Hook]
-What's yellow? (What's yellow?)
-Look right there! (Look right there!)
-The banana's yellow –
-yum, yum, yum!
+[Bridge]
+Up again, up again… (Higher up!)
+Hold on tight – now we're flying!
+
+[Chorus]
+Hello, yellow! (Hello, yellow!)
+Helicopter, helicopter – (spin, spin!)
+Up to the sun – (hi, hi!)
+The sun has a banana for you – (yum, yum!)
+Now you're happy! (So happy!)
+Yellow is the happiest color! (Ha-ha!)
 
 [Verse]
 What else is yellow?
 Can you see?
-The tail is yellow –
-wiggle, wiggle, wiggle!
 
-[Chorus]
-Hello, yellow! (Hello, yellow!)
-Spin, spin – we're flying!
-Hello, yellow! (Hello, yellow!)
-Up, up, up to the sun!
-Yellow is the happiest color! (Ha-ha!)
+[Break]
 
-[Hook]
-What's yellow? (What's yellow?)
-Look right there! (Look right there!)
-The hat is yellow –
-hi, hi, hi!
+Look closely – a yellow tail! (A tail!)
+The lion is yellow! (Wiggle, wiggle!)
 
 [Instrumental Break]
-
-[Instrumental Break]
-
-[Chorus]
-Hello, yellow! (Hello, yellow!)
-Spin, spin – we're flying!
-Hello, yellow! (Hello, yellow!)
-Up, up, up to the sun!
-Yellow is the happiest color! (Ha-ha!)
 
 [Dance Break]
-Let's dance! (Dance!)
-Clap your hands – (clap, clap!)
-Sway side to side – (sway, sway!)
-Jump up high – (jump, jump!)
+Now let's dance! (Dance!)
+Hello, yellow! (Hello, yellow!)
+Clap your hands! (Clap, clap!)
+Sway side to side! (Sway, sway!)
+Tickle your tummy! (Ha-ha!)
 One more time! (One more time!)
-Clap your hands – (clap, clap!)
-Sway side to side – (sway, sway!)
-Jump up high – (jump, jump!)
-Hooray!
 
-[Final Chorus]
-Yellow banana – (yum!)
-Yellow bee – (buzz, buzz!)
-Yellow hat – (hi, hi!)
+[Dance Break]
+Hello, yellow! (Hello, yellow!)
+Clap your hands! (Clap, clap!)
+Sway side to side! (Sway, sway!)
+Tickle your tummy! (Ha-ha!)
+Hooray! (Hooray!)
+
+[Verse]
+What is yellow? (The helicopter!)
+What is yellow? (The sun!)
+What is yellow? (The banana!)
+What is yellow? (The bee!)
+What is yellow? (The buttercup!)
+What is yellow? (The lion!)
 Yellow is the happiest color! (Ha-ha!)
-Bye-bye, yellow! (Bye-bye!)
 
 [Outro]
+Hello, yellow! (Hello, yellow!)
+Bye-bye, sun! (Bye-bye!)
 [End]
 ```

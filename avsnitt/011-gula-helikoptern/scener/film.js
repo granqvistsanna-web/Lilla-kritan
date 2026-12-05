@@ -1123,22 +1123,35 @@ const finns = async fil => fil.startsWith('../') || (await fetch('/' + fil, { me
 const effektFil = n => n.startsWith('../') ? n : `assets/ljud/effekter/${n.replace(/-\d+$/, '')}/${n}.m4a`;
 
 const FORLADDA = `<g opacity="0.002">${[HIMMEL, ANGEN, JATTESOL, DISCO, BANAN, BLOMMA, ...Object.values(MOLN)].map(f => `<image href="${f}" width="64" height="64"/>`).join('')}</g>`;
+// Engelska (?en, render.mjs --en): allt räknas som förut i den svenska avsnittstiden; E() gör om den till den engelska tagningen
+// med paren i ../en/rader.txt (engelsk sångtid … [sv svensk sångtid]), styckvis linjärt, lutning 1 utanför (som 005:s kit.js).
+let E = t => t, Einv = t => t;
+async function engelskKarta() {
+  const tid = s => s.split(':').reduce((a, b) => a * 60 + +b, 0), txt = await (await fetch(new URL('../../en/rader.txt', location.href))).text();
+  const K = [...txt.matchAll(/^(\d+:\d+(?:\.\d+)?)\S*\s.*\[sv (\d+:\d+(?:\.\d+)?)\]\s*$/gm)].map(m => [tid(m[2]), tid(m[1])]);
+  const karta = (a, b) => s => { const i = K.findIndex(p => p[a] > s);
+    if (i === 0) return s - K[0][a] + K[0][b]; if (i < 0) return s - K.at(-1)[a] + K.at(-1)[b];
+    const [p, q] = [K[i - 1], K[i]]; return p[b] + (s - p[a]) * (q[b] - p[b]) / (q[a] - p[a]); };
+  const svEn = karta(0, 1), enSv = karta(1, 0);
+  E = t => SANG0 + svEn(t - SANG0); Einv = t => SANG0 + enSv(t - SANG0);
+}
 window.ready = (async () => {
   await laddaFigurer(window.FIGURER || ['lage', 'kanel', 'hugo', 'humle', 'humle2']);
-  const T = ANIM.TIDER = await tider(), [forsta, sista] = window.SCEN, A0 = T[forsta][0], A1 = T[sista][1];
+  if (new URLSearchParams(location.search).has('en')) await engelskKarta();
+  const T = ANIM.TIDER = await tider(), [forsta, sista] = window.SCEN, A0 = T[forsta][0], A1 = T[sista][1], A0e = E(A0), A1e = E(A1);
   EKO = Object.keys(EKO_RAD).filter(id => T[id]).flatMap(id => eko(id));
-  window.DURATION = A1 - A0;
-  if (A0 >= SANG0) window.SANG = [A0 - SANG0, A1 - SANG0];
+  window.DURATION = A1e - A0e;
+  if (A0 >= SANG0) window.SANG = [A0e - SANG0, A1e - SANG0];
   const ljud = [];
-  for (const [fil, t] of window.ROSTER || []) if (t >= A0 && t < A1 && await finns(fil)) ljud.push({ fil, t: t - A0, vol: 2.5, langd: 4 });
+  for (const [fil, t] of window.ROSTER || []) if (t >= A0 && t < A1 && await finns(fil)) ljud.push({ fil, t: E(t) - A0e, vol: 2.5, langd: 4 });
   for (const [namn, t, vol, o = {}] of EFFEKTER_FILM()) {
     if (t < A0 || t >= A1) continue;
-    for (const n of namn) { const fil = effektFil(n); if (await finns(fil)) { ljud.push({ fil, t: t - A0, vol, ...o, langd: Math.min(o.langd ?? 99, A1 - t) }); break; } }
+    for (const n of namn) { const fil = effektFil(n); if (await finns(fil)) { ljud.push({ fil, t: E(t) - A0e, vol, ...o, langd: Math.min(o.langd ?? 99, A1e - E(t)) }); break; } }
   }
   window.LJUD = ljud;
   const ids = Object.keys(T).filter(id => T[id][0] >= A0 && T[id][0] < A1);
   window.seek = t => {
-    TID = A0 + t;
+    TID = Einv(A0e + t);
     const id = ids.findLast(i => T[i][0] <= TID) || ids[0], [a, b] = T[id];
     for (const l of ['bakom', 'framfor', 'pynt', 'ram', 'platta']) $(l).innerHTML = '';
     gom(); kamera(1);

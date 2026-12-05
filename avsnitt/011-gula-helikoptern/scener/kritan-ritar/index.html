@@ -8,7 +8,10 @@
 window.SCEN = ['01a', '01c'];
 // Berättaren (Malin). en-banan är 3,7 s lång (tal 0,4–3,5 s) och börjar 18,7. "Nu flyger vi!" (22,2) är borttagen (Sanna 2026-11-11).
 window.ROSTER = [['assets/ljud/roster/titta-4.m4a', 9.2], ['assets/ljud/roster/nagot-langt-1.m4a', 13.5],
-  ['assets/ljud/roster/en-banan-en-gul-banan-1.m4a', 18.7]];</script>
+  ['assets/ljud/roster/en-banan-en-gul-banan-1.m4a', 18.7]];
+// engelska (?en): Shanny, ../../en/rost.txt; banan-repliken börjar talet direkt, därför 0,35 s senare än Malins fil
+if (new URLSearchParams(location.search).has('en')) window.ROSTER = [['assets/ljud/roster/gula-helikoptern-en/01-look.m4a', 9.2],
+  ['assets/ljud/roster/gula-helikoptern-en/02-something-long.m4a', 13.5], ['assets/ljud/roster/gula-helikoptern-en/03-a-banana.m4a', 19.05]];</script>
 <script src="/verktyg/blinka.js"></script><script src="/verktyg/kant.js"></script>
 <script src="../../storyboard-v2/scen-kit.js"></script><script src="../film.js"></script><script src="scen.js"></script>
 </body>

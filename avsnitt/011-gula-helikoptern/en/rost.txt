@@ -1,0 +1,3 @@
+01-look  [curious] Look!
+02-something-long  [curious] Something long...
+03-a-banana  [happy] A banana! A yellow banana!
