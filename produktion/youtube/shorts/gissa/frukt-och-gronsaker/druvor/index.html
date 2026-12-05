@@ -12,7 +12,7 @@ const { R, F, bild, kontur, fyll } = forbered('druvor', 640, bilder);
 const ring = ([x, y, r]) => { const k = r * 0.5523; return `M${x + r} ${y} C${x + r} ${y + k} ${x + k} ${y + r} ${x} ${y + r} C${x - k} ${y + r} ${x - r} ${y + k} ${x - r} ${y} C${x - r} ${y - k} ${x - k} ${y - r} ${x} ${y - r} C${x + k} ${y - r} ${x + r} ${y - k} ${x + r} ${y}`; };
 await visa({
   rost: 3, svar: 'Vindruvor!', saga: 'Vindruvorna sitter ihop.',
-  en: { svar: 'Grapes!', saga: 'The grapes stay together.', latText: 'Hop' },
+  en: { svar: 'Grapes!', saga: 'Lots of little grapes!', latText: 'Hop' },   // ?en: engelska repliker i en/ (Shanny, 2026-12-05)
   lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'bar', bild, mjuk: true,
   liv: { typ: 'skuttaut', hopp: 5, studs: 55, sek: 3.2 },
   streck: [

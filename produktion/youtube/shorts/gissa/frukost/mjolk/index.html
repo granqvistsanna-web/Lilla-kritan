@@ -13,7 +13,7 @@ const vicka = (B, ids, [px, py], grad) => ({ bild: { x: bild.x, y: bild.y, skala
 const v = vicka(bilder.mjolk, ['glas', 'blatt', 'mjolk', 'vit'], [333, 887], 4);
 await visa({
   rost: 2, svar: 'Ett glas mjölk!', saga: 'Mjölken är vit.',
-  en: { svar: 'A glass of milk!', saga: 'The milk is white.', latText: 'Clink' },
+  en: { svar: 'A glass of milk!', saga: 'Nice cold milk!', latText: 'Clink' },   // ?en: engelska repliker i en/ (Shanny, 2026-12-05)
   lat: 'glas-klirr', latText: 'Klirr', fragaFore: 'mjolk', mjuk: true, ...v,
   streck: [
     kontur('glas', 2.2, '#4F7FA8', 14),

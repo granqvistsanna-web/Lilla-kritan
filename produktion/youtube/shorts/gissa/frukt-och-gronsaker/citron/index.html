@@ -12,7 +12,7 @@ const { R, F, bild, kontur, fyll } = forbered('citron', 470, bilder);
 const prick = (x, y) => `M${x - 5} ${y} Q${x} ${y - 6} ${x + 5} ${y}`;
 await visa({
   rost: 2, svar: 'En citron!', saga: 'Citronen är sur.',
-  en: { svar: 'A lemon!', saga: 'The lemon is sour.', latText: 'Hop' },
+  en: { svar: 'A lemon!', saga: 'Whoa, so sour!', latText: 'Hop' },   // ?en: engelska repliker i en/ (Shanny, 2026-12-05)
   lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'stjalk', bild, mjuk: true,
   liv: { typ: 'skuttaut', hopp: 5, studs: 55, sek: 3.2 },
   streck: [

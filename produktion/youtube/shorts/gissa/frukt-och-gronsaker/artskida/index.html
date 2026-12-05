@@ -12,7 +12,7 @@ const { R, F, bild, kontur, fyll } = forbered('artskida', 360, bilder);
 const ring = ([x, y, r]) => { const k = r * 0.5523; return `M${x + r} ${y} C${x + r} ${y + k} ${x + k} ${y + r} ${x} ${y + r} C${x - k} ${y + r} ${x - r} ${y + k} ${x - r} ${y} C${x - r} ${y - k} ${x - k} ${y - r} ${x} ${y - r} C${x + k} ${y - r} ${x + r} ${y - k} ${x + r} ${y}`; };
 await visa({
   rost: 4, svar: 'En ärtskida!', saga: 'Ärtorna ligger i rad.',
-  en: { svar: 'A pea pod!', saga: 'The peas sit in a row.', latText: 'Hop' },
+  en: { svar: 'Peas in a pod!', saga: 'Little green peas, all in a row.', latText: 'Hop' },   // ?en: engelska repliker i en/ (Shanny, 2026-12-05)
   lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'artor', bild, mjuk: true,
   liv: { typ: 'skuttaut', hopp: 5, studs: 55, sek: 3.2 },
   streck: [

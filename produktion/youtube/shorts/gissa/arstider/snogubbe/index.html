@@ -15,7 +15,7 @@ const ell = (cx, cy, rx, ry) => `M${cx - rx} ${cy} C${cx - rx} ${cy - 0.55 * ry}
 const prick = (id, x, y) => [id, R.pa(spiral(x, y, 17)), F.svart, 10, 0.15];
 gissa.kor({ flagga: true,
   rost: 3, svar: 'En snögubbe!', saga: 'Snögubben hoppar i snön.', lat: 'sno-duns', latText: 'Duns', fragaFore: 'huvud',
-  en: { svar: 'A snowman!', saga: 'The snowman jumps in the snow.', latText: 'Thump' },
+  en: { svar: 'A snowman!', saga: 'Jump, jump in the snow!', latText: 'Thump' },   // ?en: engelska repliker i en/ (Shanny, 2026-12-05)
   bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala },
   liv: { typ: 'hoppa', farg: '#A9C6E8', sand: R.P(512, 1270), horn: R.P(860, 1280), bana: [
     [0.6, 0], [0.6, 0, 'sno-duns'], [0.6, 0, 'sno-duns'],   // två hopp på stället, snön yr

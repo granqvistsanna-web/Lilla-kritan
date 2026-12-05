@@ -12,7 +12,7 @@ const { R, F, bild, kontur, fyll } = forbered('apelsin', 600, bilder);
 const prick = (x, y) => `M${x - 6} ${y} Q${x} ${y - 7} ${x + 6} ${y}`;
 await visa({
   rost: 5, svar: 'En apelsin!', saga: 'Apelsinen är rund.',
-  en: { svar: 'An orange!', saga: 'The orange is round.', latText: 'Roll' },
+  en: { svar: 'An orange!', saga: 'Round and round it rolls!', latText: 'Roll' },   // ?en: engelska repliker i en/ (Shanny, 2026-12-05)
   lat: 'rull', latText: 'Rull', fragaFore: 'stjalk', bild, mjuk: true,
   liv: { typ: 'studsa', mitt: R.P(363, 433), radie: 312 * R.f, ljud: 'rull', bana: [[0.7, 0, 'apple-studs', 60], [2.6, 1100, null, 0]] },
   streck: [

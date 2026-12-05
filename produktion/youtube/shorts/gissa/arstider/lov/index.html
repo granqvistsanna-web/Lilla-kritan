@@ -13,7 +13,7 @@ const K = await (await fetch('/' + REK + '-kontur.json')).json();
 const R = ruta(730, 809, [18, 18, 710, 789]);
 gissa.kor({ flagga: true,
   rost: 2, svar: 'Ett löv!', saga: 'Lövet faller.', lat: 'prassel-lov', latText: 'Prassel', fragaFore: 'kontur',
-  en: { svar: 'A leaf!', saga: 'The leaf is falling.', latText: 'Rustle' },
+  en: { svar: 'A leaf!', saga: 'The leaf floats down, down, down.', latText: 'Rustle' },   // ?en: engelska repliker i en/ (Shanny, 2026-12-05)
   bild: { fil: REK + '.png', x: R.x, y: R.y, skala: R.skala },
   liv: { typ: 'falla', sek: 4.2 },
   streck: [

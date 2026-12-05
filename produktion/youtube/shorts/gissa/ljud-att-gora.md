@@ -198,6 +198,68 @@ Samma inställningar och ljudtaggar som de svenska raderna, men en varm engelsk 
 | `lekplatsen/sandlada/` | `A sandbox!` | `It's a sandbox!` | `Let's play in the sand!` (The sand flies up.) |
 | `lekplatsen/spade/` | `A shovel!` | `It's a shovel!` | `Dig, dig, dig with the shovel!` (The shovel digs.) |
 
+### Årstider, frukost, frukt och grönsaker, skogen (2026-12-05)
+
+Shanny (`qlnUbSLa6XkXV9pK52QP`, eleven_v4), anpassat efter `engelska-manus.md`. En fil per rad: `<short>/en/svar.m4a` och `<short>/en/saga.m4a`. Svaret taggas `[happy]`. Sagoraden följer lätet och rörelsen som redan finns i Shorten. Ersätter de raka översättningarna som stod i `en:` (t.ex. *The pear is yummy.*). `bokstaver/` får ingen engelsk version: orden valdes efter svenska begynnelsebokstäver.
+
+**Årstider**
+
+| Mapp | svar | saga |
+|---|---|---|
+| `arstider/snogubbe/` | `[happy] A snowman!` | `[playful] Jump, jump in the snow!` |
+| `arstider/pulka/` | `[happy] A sled!` | `[playful] Wheee! Sliding in the snow!` |
+| `arstider/blomma/` | `[happy] A flower!` | `[warm] The flower dances in the breeze.` |
+| `arstider/fagel/` | `[happy] A bird!` | `[playful] The bird says tweet, tweet.` |
+| `arstider/sol/` | `[happy] The sun!` | `[warm] The sun is shining bright!` |
+| `arstider/glass/` | `[happy] An ice cream cone!` | `[playful] Yum, yum, yum!` |
+| `arstider/apple/` | `[happy] An apple!` | `[warm] Roll, roll goes the apple!` |
+| `arstider/lov/` | `[happy] A leaf!` | `[warm] The leaf floats down, down, down.` |
+
+**Frukost**
+
+| Mapp | svar | saga |
+|---|---|---|
+| `frukost/smorgas/` | `[happy] Bread and butter!` | `[playful] Hop, hop, off to breakfast!` |
+| `frukost/mjolk/` | `[happy] A glass of milk!` | `[warm] Nice cold milk!` |
+| `frukost/grot/` | `[happy] Porridge!` | `[warm] Warm and yummy!` |
+| `frukost/kanelbulle/` | `[happy] A cinnamon roll!` | `[playful] Look at the swirl!` |
+| `frukost/agg/` | `[happy] An egg!` | `[playful] Wibble, wobble goes the egg!` |
+
+**Frukt och grönsaker**
+
+| Mapp | svar | saga |
+|---|---|---|
+| `frukt-och-gronsaker/paron/` | `[happy] A pear!` | `[warm] Mmm, a yummy pear!` |
+| `frukt-och-gronsaker/paprika/` | `[happy] A bell pepper!` | `[warm] A bright red pepper!` |
+| `frukt-och-gronsaker/broccoli/` | `[happy] Broccoli!` | `[playful] It looks like a little tree!` |
+| `frukt-och-gronsaker/majs/` | `[happy] Corn on the cob!` | `[playful] Hop, hop goes the corn!` |
+| `frukt-och-gronsaker/ananas/` | `[happy] A pineapple!` | `[warm] Mmm, sweet pineapple!` |
+| `frukt-och-gronsaker/apelsin/` | `[happy] An orange!` | `[playful] Round and round it rolls!` |
+| `frukt-och-gronsaker/artskida/` | `[happy] Peas in a pod!` | `[warm] Little green peas, all in a row.` |
+| `frukt-och-gronsaker/banan/` | `[happy] A banana!` | `[warm] Yellow and yummy!` |
+| `frukt-och-gronsaker/citron/` | `[happy] A lemon!` | `[playful] Whoa, so sour!` |
+| `frukt-och-gronsaker/druvor/` | `[happy] Grapes!` | `[warm] Lots of little grapes!` |
+| `frukt-och-gronsaker/gurka/` | `[happy] A cucumber!` | `[warm] Long and green!` |
+| `frukt-och-gronsaker/hallon/` | `[happy] A raspberry!` | `[playful] A tiny red berry!` |
+| `frukt-och-gronsaker/jordgubbe/` | `[happy] A strawberry!` | `[warm] Sweet and red!` |
+| `frukt-och-gronsaker/kiwi/` | `[happy] A kiwi!` | `[warm] So green inside!` |
+| `frukt-och-gronsaker/melon/` | `[happy] A watermelon!` | `[warm] A big, juicy slice!` |
+| `frukt-och-gronsaker/morot/` | `[happy] A carrot!` | `[playful] Crunchy and orange!` |
+| `frukt-och-gronsaker/potatis/` | `[happy] A potato!` | `[warm] Potatoes grow in the ground.` |
+| `frukt-och-gronsaker/svamp/` | `[happy] A mushroom!` | `[warm] Mushrooms grow in the forest.` |
+| `frukt-och-gronsaker/tomat/` | `[happy] A tomato!` | `[warm] Round and red!` |
+
+**Skogen**
+
+| Mapp | svar | saga |
+|---|---|---|
+| `skogen/groda/` | `[happy] A frog!` | `[playful] The frog says ribbit.` |
+| `skogen/mus/` | `[happy] A mouse!` | `[playful] The mouse says squeak.` |
+| `skogen/uggla/` | `[happy] An owl!` | `[playful] The owl says hoo-hoo.` |
+| `skogen/bi/` | `[happy] A bee!` | `[playful] Buzz, buzz goes the bee!` |
+| `skogen/igelkott/` | `[happy] A hedgehog!` | `[playful] The hedgehog goes sniff, sniff.` |
+| `skogen/ekorre/` | `[happy] A squirrel!` | `[playful] Hop, hop goes the squirrel!` |
+
 ## Engelska repliker, varmare röst (2026-11-07)
 
 Allt engelskt tal i Gissa görs om med en varmare röst. Ett manus i ett svep (Eleven v3), raderna i den här ordningen; de delas sedan vid pauserna och sätts på plats med whisper:
