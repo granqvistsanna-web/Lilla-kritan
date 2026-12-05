@@ -5,7 +5,7 @@ Filmerna ligger i `export/gissa-<ord>.mp4` och `export/gissa-<ord>-en.mp4`, unde
 **Samma för alla:** Gjort för barn: **Ja**. Ingen text i bild. Undertexter: Undertexter → Ladda upp fil → Med tidskoder (avstängda som standard).
 
 - **Svenska (lilla kritan):** språk svenska. Titel `Vad ritar kritan? <emoji> | Gissa teckningen | lilla kritan` (som på kanalen). Beskrivningen slutar med en tom rad och `#shorts #barnsång #lillakritan`. Spellista `Gissa teckningen – Bondgården / Fordon / Lekplatsen / Skogen`.
-- **Engelska (Tiny Crayon TV):** språk engelska. Titel `Can you guess? <emoji> | Guess the Drawing | Tiny Crayon TV`. Beskrivningen slutar med en tom rad och `#shorts #kidssongs #tinycrayontv`. Spellista `Guess the Drawing – Farm / Vehicles / Playground / Forest`.
+- **Engelska (Tiny Crayon TV):** språk engelska. Titel `Can you guess? <emoji> | Guess the Drawing | Tiny Crayon TV`. Beskrivningen slutar med en tom rad och `#shorts #kidssongs #tinycrayontv`. Spellista `Guess the Drawing – Farm / Vehicles / Playground / Forest / Fruit and Vegetables / Breakfast / Seasons`.
 
 Beskrivningarna nämner bara det som ritas **före** frågan, så att de inte avslöjar svaret i förhandsvisningen.
 
@@ -50,42 +50,42 @@ Beskrivningarna nämner bara det som ritas **före** frågan, så att de inte av
 
 ## Skogen · Forest
 
-Filmerna ligger i `export/9x12/gissa-<ord>.mp4` (1080×1440). Bara svenska än: de engelska filmerna är inte gjorda, texterna står här tills de finns. Spellistan `Gissa teckningen – Skogen` skapades 11 nov 2026. Svenska texten nedan är den som laddades upp.
+Filmerna ligger i `export/9x12/gissa-<ord>.mp4` och `export/9x12/gissa-<ord>-en.mp4` (1080×1440). Engelska texterna omskrivna 2026-12-05 (Shanny-versionerna): de nämner inte svaret eller dess läte. Spellistan `Gissa teckningen – Skogen` skapades 11 nov 2026. Svenska texten nedan är den som laddades upp.
 
 | Short | Emoji | Svenska | English |
 |---|---|---|---|
-| groda | 🐸 | `Kritan ritar en grön kropp med ett vikt ben … vad blir det? Gissa i pausen, säg kvack med grodan och se den skutta iväg!` | `The crayon draws a green lump with a folded leg and two little feet … what do you think it is? Guess in the pause, say ribbit with the frog and watch it hop away!` |
-| mus | 🐭 | `Kritan ritar en grå kropp på smala ben och en lång svans … vad blir det? Gissa i pausen, säg pip med musen och se den trippa iväg!` | `The crayon draws a little grey body on thin legs and a long tail … what do you think it is? Guess in the pause, say squeak with the mouse and watch it scurry away!` |
-| uggla | 🦉 | `Kritan ritar ett brunt ägg på små fötter och fjädrar på magen … vad blir det? Gissa i pausen, säg hoho med ugglan och se den flyga iväg!` | `The crayon draws a brown body on two feet, two wings and feathers on the tummy … what do you think it is? Guess in the pause, say hoo hoo with the owl and watch it fly away!` |
-| bi | 🐝 | `Kritan ritar en gul kropp med svarta ränder … vad blir det? Gissa i pausen, surra med biet och se det flyga iväg!` | `The crayon draws a yellow body with black stripes and a little head … what do you think it is? Guess in the pause, buzz with the bee and watch it fly away!` |
-| igelkott | 🦔 | `Kritan ritar en brun kulle med en spetsig nos och korta ben … vad blir det? Gissa i pausen och se igelkotten nosa och tulta iväg!` | `The crayon draws a brown hill with a pointy nose and four short legs … what do you think it is? Guess in the pause, sniff with the hedgehog and watch it toddle away!` |
-| ekorre | 🐿️ | `Kritan ritar en orange kropp och ett runt huvud med små öron … vad blir det? Gissa i pausen och se ekorren skutta iväg!` | `The crayon draws an orange body, a round head and two little ears … what do you think it is? Guess in the pause and watch the squirrel skip away!` |
+| groda | 🐸 | `Kritan ritar en grön kropp med ett vikt ben … vad blir det? Gissa i pausen, säg kvack med grodan och se den skutta iväg!` | Titel `Can you guess? 🐸 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a green lump with a folded leg … what do you think it is? Guess in the pause, then watch it hop away!` |
+| mus | 🐭 | `Kritan ritar en grå kropp på smala ben och en lång svans … vad blir det? Gissa i pausen, säg pip med musen och se den trippa iväg!` | Titel `Can you guess? 🐭 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a little gray body on thin legs, then a long tail … what do you think it is? Guess in the pause, then watch it scurry away!` |
+| uggla | 🦉 | `Kritan ritar ett brunt ägg på små fötter och fjädrar på magen … vad blir det? Gissa i pausen, säg hoho med ugglan och se den flyga iväg!` | Titel `Can you guess? 🦉 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a brown egg on little feet, with feathers on the tummy … what do you think it is? Guess in the pause, then watch it fly away!` |
+| bi | 🐝 | `Kritan ritar en gul kropp med svarta ränder … vad blir det? Gissa i pausen, surra med biet och se det flyga iväg!` | Titel `Can you guess? 🐝 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a yellow body with black stripes … what do you think it is? Guess in the pause, then watch it zoom away!` |
+| igelkott | 🦔 | `Kritan ritar en brun kulle med en spetsig nos och korta ben … vad blir det? Gissa i pausen och se igelkotten nosa och tulta iväg!` | Titel `Can you guess? 🦔 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a brown hill with a pointy nose and short legs … what do you think it is? Guess in the pause, then watch it sniff around and toddle away!` |
+| ekorre | 🐿️ | `Kritan ritar en orange kropp och ett runt huvud med små öron … vad blir det? Gissa i pausen och se ekorren skutta iväg!` | Titel `Can you guess? 🐿️ \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws an orange body and a round head with little ears … what do you think it is? Guess in the pause, then watch it hop away!` |
 
 ## Frukt och grönsaker · Fruit and Vegetables
 
-Filmerna ligger i `frukt-och-gronsaker/<ord>/<ord>-liggande.mp4` (1920×1080, liggande enligt Sanna 2026-11-28 — inga stående versioner av det här temat). Bara svenska än. Spellista `Gissa teckningen – Frukt och grönsaker` (engelska `Guess the Drawing – Fruit and Vegetables`). Lite svårare gissningar: det som ritas före frågan pekar åt fel håll.
+Filmerna ligger i `frukt-och-gronsaker/<ord>/<ord>-liggande.mp4` (1920×1080, liggande enligt Sanna 2026-11-28 — inga stående versioner av det här temat). Engelska: `<ord>-liggande-en.mp4`, texterna nedan (2026-12-05). Spellista `Gissa teckningen – Frukt och grönsaker` (engelska `Guess the Drawing – Fruit and Vegetables`). Lite svårare gissningar: det som ritas före frågan pekar åt fel håll.
 
 | Short | Emoji | Svenska | English |
 |---|---|---|---|
-| paron | 🍐 | `Kritan ritar en rund grön kula … vad blir det? Gissa i pausen, och se den lilla frukten skutta iväg!` | `The crayon draws a round green ball … what do you think it is? Guess in the pause, and watch the little fruit hop away!` |
-| paprika | 🫑 | `Kritan ritar en rund röd kropp med skåror … vad blir det? Gissa i pausen, och hoppa med när den hoppar iväg!` | `The crayon draws a round red body with grooves … what do you think it is? Guess in the pause, and hop along as it hops away!` |
-| broccoli | 🥦 | `Kritan ritar en stam och ett grönt moln … vad blir det? Gissa i pausen, och se det lilla trädet hoppa iväg!` | `The crayon draws a trunk and a green cloud … what do you think it is? Guess in the pause, and watch the little tree hop away!` |
-| majs | 🌽 | `Kritan ritar två gröna blad och något gult emellan … vad blir det? Gissa i pausen, och se den gula hoppa iväg!` | `The crayon draws two green leaves and something yellow in between … what do you think it is? Guess in the pause, and watch it hop away!` |
-| ananas | 🍍 | `Kritan ritar en gul oval med bruna rutor … vad blir det? Gissa i pausen, och se den hoppa iväg!` | `The crayon draws a yellow oval with brown squares … what do you think it is? Guess in the pause, and watch it hop away!` |
-| hallon | — | `Kritan ritar två små röda rundningar … vad blir det? Gissa i pausen, och se det lilla bäret skutta iväg!` | `The crayon draws two little red bumps … what do you think it is? Guess in the pause, and watch the little berry hop away!` |
-| kiwi | 🥝 | `Kritan ritar en brun oval och fyller den grön … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a brown oval and fills it green … what do you think it is? Guess in the pause, and watch it hop away!` |
-| morot | 🥕 | `Kritan ritar en lång orange spets … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a long orange point … what do you think it is? Guess in the pause, and watch it hop away!` |
-| gurka | 🥒 | `Kritan ritar en lång grön form … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a long green shape … what do you think it is? Guess in the pause, and watch it hop away!` |
-| apelsin | 🍊 | `Kritan ritar en rund orange boll … vad blir det? Gissa i pausen, och se den rulla iväg!` | `The crayon draws a round orange ball … what do you think it is? Guess in the pause, and watch it roll away!` |
-| banan | 🍌 | `Kritan ritar en lång gul båge … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a long yellow curve … what do you think it is? Guess in the pause, and watch it hop away!` |
-| citron | 🍋 | `Kritan ritar en gul oval … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a yellow oval … what do you think it is? Guess in the pause, and watch it hop away!` |
-| druvor | 🍇 | `Kritan ritar ett lila moln … vad blir det? Gissa i pausen, och se det skutta iväg!` | `The crayon draws a purple cloud … what do you think it is? Guess in the pause, and watch it hop away!` |
-| artskida | 🫛 | `Kritan ritar en lång grön båt … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a long green boat … what do you think it is? Guess in the pause, and watch it hop away!` |
-| tomat | 🍅 | `Kritan ritar en röd boll … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a red ball … what do you think it is? Guess in the pause, and watch it hop away!` |
-| potatis | 🥔 | `Kritan ritar en brun knölig oval … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a lumpy brown oval … what do you think it is? Guess in the pause, and watch it hop away!` |
-| jordgubbe | 🍓 | `Kritan ritar ett rött hjärta … vad blir det? Gissa i pausen, och se det skutta iväg!` | `The crayon draws a red heart … what do you think it is? Guess in the pause, and watch it hop away!` |
-| melon | 🍉 | `Kritan ritar en grön halvcirkel … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a green half circle … what do you think it is? Guess in the pause, and watch it hop away!` |
-| svamp | 🍄 | `Kritan ritar en ljus liten fot … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a little pale stem … what do you think it is? Guess in the pause, and watch it hop away!` |
+| paron | 🍐 | `Kritan ritar en rund grön kula … vad blir det? Gissa i pausen, och se den lilla frukten skutta iväg!` | Titel `Can you guess? 🍐 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a round green ball … what do you think it is? Guess in the pause, then watch it hop away!` |
+| paprika | 🫑 | `Kritan ritar en rund röd kropp med skåror … vad blir det? Gissa i pausen, och hoppa med när den hoppar iväg!` | Titel `Can you guess? 🫑 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a round red shape with bumpy sides … what do you think it is? Guess in the pause, then hop along with it!` |
+| broccoli | 🥦 | `Kritan ritar en stam och ett grönt moln … vad blir det? Gissa i pausen, och se det lilla trädet hoppa iväg!` | Titel `Can you guess? 🥦 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a little trunk and a green cloud … what do you think it is? Guess in the pause, then watch it bounce away!` |
+| majs | 🌽 | `Kritan ritar två gröna blad och något gult emellan … vad blir det? Gissa i pausen, och se den gula hoppa iväg!` | Titel `Can you guess? 🌽 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws two green leaves with something yellow in between … what do you think it is? Guess in the pause, then watch it hop away!` |
+| ananas | 🍍 | `Kritan ritar en gul oval med bruna rutor … vad blir det? Gissa i pausen, och se den hoppa iväg!` | Titel `Can you guess? 🍍 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a yellow oval with a crisscross pattern … what do you think it is? Guess in the pause, then watch it bounce away!` |
+| hallon | — | `Kritan ritar två små röda rundningar … vad blir det? Gissa i pausen, och se det lilla bäret skutta iväg!` | Titel `Can you guess? \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws two little red bumps … what do you think it is? Guess in the pause, then watch it skip away!` |
+| kiwi | 🥝 | `Kritan ritar en brun oval och fyller den grön … vad blir det? Gissa i pausen, och se den skutta iväg!` | Titel `Can you guess? 🥝 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a brown oval and fills it with green … what do you think it is? Guess in the pause, then watch it hop away!` |
+| morot | 🥕 | `Kritan ritar en lång orange spets … vad blir det? Gissa i pausen, och se den skutta iväg!` | Titel `Can you guess? 🥕 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a long orange point … what do you think it is? Guess in the pause, then watch it bounce away!` |
+| gurka | 🥒 | `Kritan ritar en lång grön form … vad blir det? Gissa i pausen, och se den skutta iväg!` | Titel `Can you guess? 🥒 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a long green shape … what do you think it is? Guess in the pause, then watch it skip away!` |
+| apelsin | 🍊 | `Kritan ritar en rund orange boll … vad blir det? Gissa i pausen, och se den rulla iväg!` | Titel `Can you guess? 🍊 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a round orange ball … what do you think it is? Guess in the pause, then watch it roll away!` |
+| banan | 🍌 | `Kritan ritar en lång gul båge … vad blir det? Gissa i pausen, och se den skutta iväg!` | Titel `Can you guess? 🍌 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a long yellow curve … what do you think it is? Guess in the pause, then watch it hop away!` |
+| citron | 🍋 | `Kritan ritar en gul oval … vad blir det? Gissa i pausen, och se den skutta iväg!` | Titel `Can you guess? 🍋 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a yellow oval … what do you think it is? Guess in the pause, then watch it bounce away!` |
+| druvor | 🍇 | `Kritan ritar ett lila moln … vad blir det? Gissa i pausen, och se det skutta iväg!` | Titel `Can you guess? 🍇 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a bumpy purple cloud … what do you think it is? Guess in the pause, then watch it hop away!` |
+| artskida | 🫛 | `Kritan ritar en lång grön båt … vad blir det? Gissa i pausen, och se den skutta iväg!` | Titel `Can you guess? 🫛 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a long green boat shape … what do you think it is? Guess in the pause, then watch it skip away!` |
+| tomat | 🍅 | `Kritan ritar en röd boll … vad blir det? Gissa i pausen, och se den skutta iväg!` | Titel `Can you guess? 🍅 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a big red ball … what do you think it is? Guess in the pause, then watch it hop away!` |
+| potatis | 🥔 | `Kritan ritar en brun knölig oval … vad blir det? Gissa i pausen, och se den skutta iväg!` | Titel `Can you guess? 🥔 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a lumpy brown oval … what do you think it is? Guess in the pause, then watch it bounce away!` |
+| jordgubbe | 🍓 | `Kritan ritar ett rött hjärta … vad blir det? Gissa i pausen, och se det skutta iväg!` | Titel `Can you guess? 🍓 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a red heart … what do you think it is? Guess in the pause, then watch it hop away!` |
+| melon | 🍉 | `Kritan ritar en grön halvcirkel … vad blir det? Gissa i pausen, och se den skutta iväg!` | Titel `Can you guess? 🍉 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a green half circle with a red inside … what do you think it is? Guess in the pause, then watch it skip away!` |
+| svamp | 🍄 | `Kritan ritar en ljus liten fot … vad blir det? Gissa i pausen, och se den skutta iväg!` | Titel `Can you guess? 🍄 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a little pale stem … what do you think it is? Guess in the pause, then watch it hop away!` |
 
 ## Frukosten · Breakfast
 
@@ -93,11 +93,26 @@ Filmerna ligger i `frukost/<ord>/<ord>-liggande.mp4` (1920×1080, liggande som F
 
 | Short | Emoji | Svenska | English |
 |---|---|---|---|
-| smorgas | 🍞 | `Kritan ritar en ljus fyrkant med rundad topp … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a pale square with a rounded top … what do you think it is? Guess in the pause, and watch it hop away!` |
-| mjolk | 🥛 | `Kritan ritar ett tomt glas … vad blir det? Gissa i pausen, och se vad som fylls i!` | `The crayon draws an empty glass … what do you think it is? Guess in the pause, and see what fills it!` |
-| grot | 🥣 | `Kritan ritar en blå skål … vad blir det? Gissa i pausen, och se vad som finns i den!` | `The crayon draws a blue bowl … what do you think it is? Guess in the pause, and see what is inside!` |
-| kanelbulle | — | `Kritan ritar en rund brun boll … vad blir det? Gissa i pausen, och se den skutta iväg!` | `The crayon draws a round brown ball … what do you think it is? Guess in the pause, and watch it hop away!` |
-| agg | 🥚 | `Kritan ritar en gul kopp på en fot … vad blir det? Gissa i pausen, och se vad som sticker upp!` | `The crayon draws a yellow cup on a little foot … what do you think it is? Guess in the pause, and see what pops up!` |
+| smorgas | 🍞 | `Kritan ritar en ljus fyrkant med rundad topp … vad blir det? Gissa i pausen, och se den skutta iväg!` | Titel `Can you guess? 🍞 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a pale square with a rounded top … what do you think it is? Guess in the pause, then watch it hop away!` |
+| mjolk | 🥛 | `Kritan ritar ett tomt glas … vad blir det? Gissa i pausen, och se vad som fylls i!` | Titel `Can you guess? 🥛 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws an empty glass … what do you think goes in it? Guess in the pause and find out!` |
+| grot | 🥣 | `Kritan ritar en blå skål … vad blir det? Gissa i pausen, och se vad som finns i den!` | Titel `Can you guess? 🥣 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a blue bowl … what do you think is inside? Guess in the pause and find out!` |
+| kanelbulle | — | `Kritan ritar en rund brun boll … vad blir det? Gissa i pausen, och se den skutta iväg!` | Titel `Can you guess? \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a round brown ball … what do you think it is? Guess in the pause, then watch it hop away!` |
+| agg | 🥚 | `Kritan ritar en gul kopp på en fot … vad blir det? Gissa i pausen, och se vad som sticker upp!` | Titel `Can you guess? 🥚 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a yellow cup on a little foot … what do you think goes in it? Guess in the pause, then watch it wobble!` |
+
+## Årstiderna · Seasons
+
+Stående Shorts (`arstider/<ord>/<ord>-staende.mp4`, engelska `-staende-en.mp4`), inga 16:9-miniatyrer (Sanna 2026-12-05: bara Shorts). Engelska spellista `Guess the Drawing – Seasons`. Svenska texter saknas än.
+
+| Short | Emoji | Svenska | English |
+|---|---|---|---|
+| snogubbe | ⛄ | — | Titel `Can you guess? ⛄ \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a big round ball, then a smaller one with three buttons … what do you think it is? Guess in the pause, then watch it jump in the snow!` |
+| pulka | 🛷 | — | Titel `Can you guess? 🛷 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a red seat on two short legs … what do you think it is? Guess in the pause, then wheee, off it slides through the snow!` |
+| blomma | 🌷 | — | Titel `Can you guess? 🌷 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a green stem and two leaves … what do you think it is? Guess in the pause, then watch it dance in the breeze!` |
+| fagel | 🐦 | — | Titel `Can you guess? 🐦 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a round red ball with a tail and two thin legs … what do you think it is? Guess in the pause, then watch it hop and fly away!` |
+| sol | ☀️ | — | Titel `Can you guess? ☀️ \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a round ring and colors it yellow … what do you think it is? Guess in the pause, then watch it twinkle!` |
+| glass | 🍦 | — | Titel `Can you guess? 🍦 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a pointy shape with a crisscross pattern … what do you think it is? Guess in the pause, then watch it hop away!` |
+| apple | 🍎 | — | Titel `Can you guess? 🍎 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a round shape with a dip at the top and colors it red … what do you think it is? Guess in the pause, then watch it bounce away!` |
+| lov | 🍂 | — | Titel `Can you guess? 🍂 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a little stick with lines branching out … what do you think it is? Guess in the pause, then watch it float down, down, down!` |
 
 ## Uppladdade
 
