@@ -9422,7 +9422,7 @@
  },
  "ABC-d3-en": {
   "name": "Kritans ABC: D (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "p-hej-hej",
@@ -9705,7 +9705,11 @@
     "[curious] What's the crayon drawing now?"
    ]
   ],
-  "manusAt": "2026-12-05 15:01"
+  "manusAt": "2026-12-05 15:01",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-d3-en-1205-1528.mp4",
+  "duration": 276.7,
+  "rendered": "2026-12-05 15:28 (engelska förhandsvisning (--snabb): Shanny, Clara som D, disco på instrumentalen; lyssna 0:33)",
+  "file": "produktion/youtube/alfabet/abc-d-recept-3/abc-d-recept-3-en.mp4"
  },
  "ABC-a3-en": {
   "name": "Kritans ABC: A (apan är hungrig) (engelska)",
