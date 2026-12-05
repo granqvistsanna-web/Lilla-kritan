@@ -221,7 +221,7 @@ Shanny (`qlnUbSLa6XkXV9pK52QP`, eleven_v4), anpassat efter `engelska-manus.md`. 
 |---|---|---|
 | `frukost/smorgas/` | `[happy] Bread and butter!` | `[playful] With butter on top. Yum!` |
 | `frukost/mjolk/` | `[happy] A glass of milk!` | `[warm] Nice cold milk!` |
-| `frukost/grot/` | `[happy] Porridge!` | `[warm] Warm and yummy!` |
+| `frukost/grot/` | `[happy] A bowl of porridge!` | `[warm] Warm and yummy!` |
 | `frukost/kanelbulle/` | `[happy] A cinnamon roll!` | `[playful] Look at the swirl!` |
 | `frukost/agg/` | `[happy] An egg!` | `[playful] Wobble, wobble goes the egg!` |
 
