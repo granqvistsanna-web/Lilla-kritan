@@ -17689,5 +17689,45 @@
   "at": 1796473806903,
   "render": "2026-12-05 13:07 (förhandsvisning (--snabb): Shanny i ritintrot, 0:53 rullar tåget in under gissningen, busken kommer på 'What is blue?' (1:08))",
   "fixedAt": 1796495133140
+ },
+ "x8wyhix37imxaw9vnv": {
+  "ep": "073",
+  "time": "0:37",
+  "sec": 37,
+  "tags": [],
+  "note": "better wave, arm behind body improve look of wave",
+  "fixed": false,
+  "at": 1796504297611,
+  "render": "2026-12-05 21:20 (Putsning: kaninens tass sticker inte längre in i kanten i spårbilderna (rad 22–25))"
+ },
+ "4jkjorumf4mxawcaf1": {
+  "ep": "073",
+  "time": "1:15",
+  "sec": 75,
+  "tags": [],
+  "note": "lägg till kanske, om du hoppar kritan kanske det kommer en till stjärna",
+  "fixed": false,
+  "at": 1796504410045,
+  "render": "2026-12-05 21:20 (Putsning: kaninens tass sticker inte längre in i kanten i spårbilderna (rad 22–25))"
+ },
+ "uiu6vux38imxawcicg": {
+  "ep": "073",
+  "time": "1:15",
+  "sec": 75,
+  "tags": [],
+  "note": "ch stjäner behöver synas och inte clipped",
+  "fixed": false,
+  "at": 1796504420320,
+  "render": "2026-12-05 21:20 (Putsning: kaninens tass sticker inte längre in i kanten i spårbilderna (rad 22–25))"
+ },
+ "p5rfi1v62imxawct4v": {
+  "ep": "073",
+  "time": "1:20",
+  "sec": 80,
+  "tags": [],
+  "note": "räkna igen för repitition",
+  "fixed": false,
+  "at": 1796504434303,
+  "render": "2026-12-05 21:20 (Putsning: kaninens tass sticker inte längre in i kanten i spårbilderna (rad 22–25))"
  }
 }
