@@ -14229,9 +14229,10 @@
   "sec": 15,
   "tags": [],
   "note": "place eye higher up. inclde flying rig and fågelkvitetr sound effekt",
-  "fixed": false,
+  "fixed": true,
   "at": 1795889562640,
-  "render": "2026-11-28 18:34"
+  "render": "2026-11-28 18:34",
+  "fixedAt": 1796476264169
  },
  "dz8vwxf63mmx0qad8t": {
   "ep": "G-ankunge",
@@ -14239,9 +14240,10 @@
   "sec": 13,
   "tags": [],
   "note": "needs new VO för en ankunge",
-  "fixed": false,
+  "fixed": true,
   "at": 1795889580941,
-  "render": "2026-11-28 19:01"
+  "render": "2026-11-28 19:01",
+  "fixedAt": 1796476264169
  },
  "qxr7c8kmfsmx0qas38": {
   "ep": "G-cykelhjalm",
@@ -14249,9 +14251,10 @@
   "sec": 11,
   "tags": [],
   "note": "drawing is to bad cant guess",
-  "fixed": false,
+  "fixed": true,
   "at": 1795889600180,
-  "render": "2026-11-28 19:01"
+  "render": "2026-11-28 19:01",
+  "fixedAt": 1796476264169
  },
  "tzvognyaqgmx0qb4ju": {
   "ep": "G-drake",
@@ -14259,9 +14262,10 @@
   "sec": 8,
   "tags": [],
   "note": "lägg till en flygande drake",
-  "fixed": false,
+  "fixed": true,
   "at": 1795889616330,
-  "render": "2026-11-28 19:01"
+  "render": "2026-11-28 19:01",
+  "fixedAt": 1796476264169
  },
  "hux62s93ncmx0qbwpe": {
   "ep": "G-drake",
@@ -14269,9 +14273,10 @@
   "sec": 22,
   "tags": [],
   "note": "lets skip the D element",
-  "fixed": false,
+  "fixed": true,
   "at": 1795889652818,
-  "render": "2026-11-28 19:01"
+  "render": "2026-11-28 19:01",
+  "fixedAt": 1796476264169
  },
  "sezxgvttc8mx0qc6x9": {
   "ep": "G-eka",
@@ -14279,9 +14284,10 @@
   "sec": 18,
   "tags": [],
   "note": "lets skip the letter element",
-  "fixed": false,
+  "fixed": true,
   "at": 1795889666061,
-  "render": "2026-11-28 19:01"
+  "render": "2026-11-28 19:01",
+  "fixedAt": 1796476264169
  },
  "szq8jwnd4zmx0qcigi": {
   "ep": "G-eka",
@@ -14289,9 +14295,10 @@
   "sec": 12,
   "tags": [],
   "note": "match drawing closer",
-  "fixed": false,
+  "fixed": true,
   "at": 1795889681010,
-  "render": "2026-11-28 19:01"
+  "render": "2026-11-28 19:01",
+  "fixedAt": 1796476264169
  },
  "vu0h663vnnmx0qefdr": {
   "ep": "064",
@@ -14420,9 +14427,10 @@
   "sec": 9,
   "tags": [],
   "note": "needs new VO, badanka soudns wrong",
-  "fixed": false,
+  "fixed": true,
   "at": 1795890070627,
-  "render": "2026-11-28 19:01"
+  "render": "2026-11-28 19:01",
+  "fixedAt": 1796476264169
  },
  "k44jb8yjz1mx1karac": {
   "ep": "063",
@@ -17296,9 +17304,10 @@
   "sec": 18,
   "tags": [],
   "note": "remove bullen är snurrig and maybe mums vad gott. improve the sketch",
-  "fixed": false,
+  "fixed": true,
   "at": 1796240439342,
-  "render": "2026-12-02 16:03"
+  "render": "2026-12-02 16:03",
+  "fixedAt": 1796476264169
  },
  "isdwchhfoxmx8roufh": {
   "ep": "070",
