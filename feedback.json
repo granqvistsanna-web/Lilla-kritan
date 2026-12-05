@@ -17426,9 +17426,10 @@
   "sec": 10,
   "tags": [],
   "note": "improve wave normal wave up and down gently, not back behind body",
-  "fixed": false,
+  "fixed": true,
   "at": 1796469199978,
-  "render": "2026-12-05 12:05"
+  "render": "2026-12-05 12:05",
+  "fixedAt": 1796474747281
  },
  "ll19n4tt1mmxaciejo": {
   "ep": "012-en",
