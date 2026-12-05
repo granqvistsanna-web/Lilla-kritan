@@ -326,10 +326,13 @@ const stjarna = (x, y, r, o = 1) => `<path transform="translate(${f1(x)} ${f1(y)
 function skimmer(x, y, k, vidd = 1) { if (k <= 0.01) return;
   lagg('glans', [[-1, -0.7, 1], [1.1, -0.4, 0.8], [0.2, 1.1, 0.7], [-1.2, 0.8, 0.6]].map(([dx, dy, s], i) => stjarna(x + dx * 40 * vidd, y + dy * 34 * vidd, 16 * s * k * vidd * (0.75 + 0.25 * Math.sin(TT * 3 + i * 1.7)), 0.4 + k)).join('')); }
 // en sak som kritan ritar i scenen: rit(k, f) ritar konturen/fyllningen och ger kritans punkter
-function sakRit(t, T, f, rit, vanta, mitt, R) {
+// hörn = [x, y]: kritan kommer in från och flyger ut till det hörnet i stället för uppe till höger, när räven står i vägen (korgen, QA EN 2026-12-05)
+function sakRit(t, T, f, rit, vanta, mitt, R, horn) {
   if (t < T.in[0]) return;
   const b = rit(kl(ritfart((t - T.rit[0]) / (T.rit[1] - T.rit[0]))), f);
-  if (b) kritaRita(kritaFas(t, T, { start: b.start, spets: b.spets, slut: b.slut, vanta, s: kritaSkala(ZOOM) * (ZOOM > 2 ? 0.7 : 1) }));
+  if (b) { const kr = kritaFas(t, T, { start: b.start, spets: b.spets, slut: b.slut, vanta, s: kritaSkala(ZOOM) * (ZOOM > 2 ? 0.7 : 1), ...(horn && { fran: horn }) });
+    if (kr && horn && t >= T.ut[0]) { const m = _mjuk((t - T.ut[0]) / (T.ut[1] - T.ut[0])); kr.x = _lerp(vanta[0], horn[0], m); kr.y = _lerp(vanta[1], horn[1], m); }
+    kritaRita(kr); }
   if (f > 0) lagg('krita', gnistor(mitt[0], mitt[1], R, t - T.ut[0]));
 }
 
@@ -513,7 +516,7 @@ function ritaSkog(st, t) {
   // korgen: kritan ritar den på rad 6a–6c, sedan bär räven den
   const s6c = RR['6c'].s, fK = del(s6c + 0.1, s6c + 0.8, t);
   if (t >= T_K.in[0]) { const kp = korgPos(t), opt = { inne: inneHtml(t), skugga: !(t > RR['12a'].s + 0.5 && t < RR['12a'].s + STALL + 0.1) };
-    if (t < T_K.ut[1]) sakRit(t, T_K, fK, (k, f) => korg(kp, 0, { k, f, ...opt }), [KORG_LILLA[0] + 150, KORG_LILLA[1] - 190], iKorg(kp)([512, 560]), 110); else korg(kp, b.korgN, opt); }
+    if (t < T_K.ut[1]) sakRit(t, T_K, fK, (k, f) => korg(kp, 0, { k, f, ...opt }), [KORG_LILLA[0] - 210, KORG_LILLA[1] - 200], iKorg(kp)([512, 560]), 110, [-300, 880]); else korg(kp, b.korgN, opt); }   // korgen: kritan kommer in och ut till vänster och väntar över busken, inte framför rävens mage
   lagg('glans', markBar(t));   // framför grästuvorna
   ritaFlyg(t, b.hand);
   (st.skim || []).forEach(([x, y, k, v]) => skimmer(x, y, k, v));

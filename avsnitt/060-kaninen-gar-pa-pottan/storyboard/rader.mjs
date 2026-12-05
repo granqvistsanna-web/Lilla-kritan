@@ -86,7 +86,7 @@ const PLINK = o => ['droppar/droppar-1', o, 0.8];                  // plink = dr
 const KLICK = o => ['lampa-klick/lampa-klick-4', o, 0.6];          // klick = lampa-klick-4
 const SPOL = o => ['kran/kran-1', o, 0.45, 2.5];                   // spol = kran-1 2,5 s (lågpass i scenen), porl-1 ovanpå
 const BADRUM = ['badrumsljud/badrumsljud-2', 0, 0.25, 160];
-const SVAR = 1.6;       // kaninens svar i pausen mellan Malins fråga och reaktion (som 059)
+const SVAR = EN ? 2.2 : 1.6;       // kaninens svar i pausen mellan Malins fråga och reaktion (som 059); EN 2,2: kaninens mm-hmm/jippi (hörs 1,3–1,4 s) slutar 0,4 s före Shannys nästa replik (QA EN 2026-12-05)
 const R = 0.8;          // reaktionsslaget i närbild
 
 export const RADER = [
@@ -114,7 +114,8 @@ export const RADER = [
     bild: 'Toarullen rullar lugnt över golvet, studsar mjukt mot badkaret och stannar bakom det: bara fliken sticker fram. Ingen replik', ljudtext: '`rull` 1,6 s', ansikte: '–' },
   { id: '4', d: 0.4 + L(9) + 1.4, plats: 'Närbild', malin: [[9, 0.4]], ljud: [TASS(1, 0.1, 0.3), TASS(2, 0.35, 0.3), TASS(3, 0.6, 0.3), TASS(4, 0.85, 0.3), NY('fragande-1', 0.6 + L(9))],
     bild: 'Kaninen vickar igen, snabbare, och tittar upp på oss med stora ögon. Fliken syns svagt bakom badkaret', ljudtext: '`tass` per vick, `kanin-ny-fragande-1`', ansikte: 'stora ögon' },
-  { id: '4b', d: 0.8 + L(10) + 0.6, plats: 'Halvnära', malin: [[10, 0.8]], ljud: [NY('ja-1', 0.1)],
+  { id: '4b', d: (EN ? 1.9 : 0.8) + L(10) + 0.6, plats: 'Halvnära', malin: [[10, EN ? 1.9 : 0.8]],   // EN: Shanny efter kaninens mm-hmm (hörs till 1,44 s)
+    ljud: [NY('ja-1', 0.1)],
     bild: 'Kaninen nickar snabbt, öronen vippar, tittar mot pottan och skuttar runt bollen till dess högra sida (inte genom den)', ljudtext: '`kanin-ny-ja-1`', ansikte: 'glad' },
   { id: '5', d: 1.6 + L(11) + 1.2, plats: 'Halvbild → närbild bollen vid pottan', malin: [[11, 1.6]], ljud: [RULL(0.3, 1.1), GU('gullig-5', 1.8 + L(11))],
     bild: 'Kaninen puffar bollen med foten, den rullar och stannar tätt intill pottan. Närbild på bollen vid pottan', ljudtext: '`rull` kort, `kanin-gullig-5`', ansikte: 'nyfiken' },
