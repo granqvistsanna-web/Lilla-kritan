@@ -6236,10 +6236,10 @@
   "publish": "2026-12-08 09:00"
  },
  "073": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-1205-1950.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-1205-2120.mp4",
   "duration": 225.6,
-  "rendered": "2026-12-05 19:50 (Fix 4 (2026-12-05): månen utan ring (0:18), 'Kritan ritar något' (0:57), ett ljus flyger från kaninen upp och blir stjärnan (1:13, 1:18), mindre glitter, spåren lyser steg för steg och kameran följer dem till gömstället med längre gisspaus och ledtråd (1:43–2:00), fågeln kikar sakta fram bakom stenen (1:50), den riggade ekorren från sidan (2:00, 2:39). Snabb.)",
-  "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/forhandsvisning-073-fix4.mp4",
+  "rendered": "2026-12-05 21:20 (Putsning: kaninens tass sticker inte längre in i kanten i spårbilderna (rad 22–25))",
+  "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/forhandsvisning-073-polish.mp4",
   "status": "granska",
   "name": "073 Kaninen och stjärnorna i boken"
  },
