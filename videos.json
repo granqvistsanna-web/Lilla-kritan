@@ -7730,5 +7730,13 @@
   "file": "avsnitt/033-borsta-borsta-dinosaurier/scener/badet/badet-en.mp4",
   "status": "granska",
   "name": "033 Brush Your Teeth with Dinosaurs (EN)"
+ },
+ "012-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/012-en-1205-1225.mp4",
+  "duration": 170.5,
+  "rendered": "2026-12-05 12:26 (Förhandsvisning (--snabb), ny engelsk tagning 5/12. Inga gissningspauser i tagningen; mellanspelet 8,5 s, så bärhistorien (sten, ledsen räv, fågeln) är överhoppad.)",
+  "file": "avsnitt/012-bla-mopeden/film/avsnitt-012-en-forhandsvisning.mp4",
+  "status": "granska",
+  "name": "012 The Blue Song (EN)"
  }
 }
