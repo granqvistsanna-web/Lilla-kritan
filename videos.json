@@ -7740,10 +7740,10 @@
   "name": "012 The Blue Song (EN)"
  },
  "006-en": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/006-en-1205-1242.mp4",
-  "duration": 266.4,
-  "rendered": "2026-12-05 12:44 (funktagningen, nu en/sang.m4a, --snabb)",
-  "file": "avsnitt/006-orange-baten/film/avsnitt-006-en.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/006-en-1205-1455.mp4",
+  "duration": 266.2,
+  "rendered": "2026-12-05 14:55 (v2-animationen i hela engelska funkversionen (förhandsvisning --snabb))",
+  "file": "avsnitt/006-orange-baten/v2/film/avsnitt-006-v2-en.mp4",
   "status": "granska",
   "name": "006 The Orange Song – funk (EN, preview)"
  },
