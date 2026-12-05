@@ -9403,5 +9403,292 @@
    ]
   ],
   "manusAt": "2026-12-05 15:01"
+ },
+ "ABC-d3-en": {
+  "name": "Kritans ABC: D (engelska)",
+  "status": "plan",
+  "manus": [
+   [
+    "p-hej-hej",
+    "Hej hej!",
+    "[warm] Hi there!"
+   ],
+   [
+    "p-kritan-ritar",
+    "Titta, kritan ritar en bokstav.",
+    "[warm] Look! The crayon is drawing a letter."
+   ],
+   [
+    "p-bokstaven-d",
+    "Bokstaven D.",
+    "[warm] The letter D."
+   ],
+   [
+    "p-hmm",
+    "Hmm …",
+    "[curious] Hmm."
+   ],
+   [
+    "p-vem",
+    "Vem är det?",
+    "[curious] Who is it?"
+   ],
+   [
+    "p-dino",
+    "Dinosaurie!",
+    "[happy] A dinosaur!"
+   ],
+   [
+    "p-d-d-dino",
+    "D, d, dinosaurie!",
+    "[playful] D, d, dinosaur!"
+   ],
+   [
+    "p-dino-d",
+    "Ja! Dinosaurie börjar på bokstaven D.",
+    "[happy] Yes! Dinosaur starts with D!"
+   ],
+   [
+    "n-hej-dinon",
+    "Hej, dinon!",
+    "[happy] Hello, little dino!"
+   ],
+   [
+    "n-vill-halsa",
+    "Dinon vill hälsa på någon.",
+    "[warm] Aww. Do you want to visit a friend?"
+   ],
+   [
+    "n-ingen-dorr",
+    "Men dinon har ingen dörr att knacka på.",
+    "[warm] But there's no door to knock on."
+   ],
+   [
+    "n-rita-knacka",
+    "Kritan! Kan du rita något att knacka på?",
+    "[cheerful] Crayon! Can you draw something to knock on?"
+   ],
+   [
+    "n-vad-sa-du",
+    "Vad sa du, dinon?",
+    "[curious] What's that, little dino?"
+   ],
+   [
+    "n-maste-d",
+    "Måste det börja på bokstaven D?",
+    "[curious] Oh! It has to start with D?"
+   ],
+   [
+    "n-kan-du-kritan",
+    "Kan du det, kritan?",
+    "[curious] Can you do it, crayon?"
+   ],
+   [
+    "n-nu-ritar",
+    "Nu ritar kritan.",
+    "[warm] Here comes the crayon."
+   ],
+   [
+    "p-gris",
+    "Gris?",
+    "[curious] A pig?"
+   ],
+   [
+    "p-en-gris",
+    "En gris!",
+    "[surprised] It's a pig!"
+   ],
+   [
+    "n-busiga",
+    "Ha ha! Busiga kritan!",
+    "[laughs] Ha-ha! Silly crayon!"
+   ],
+   [
+    "p-gris-inte",
+    "Gris börjar inte på D.",
+    "[playful] Pig doesn't start with D."
+   ],
+   [
+    "p-hej-da-grisen",
+    "Hej då, grisen!",
+    "[warm] Bye, pig!"
+   ],
+   [
+    "p-engang",
+    "En gång till!",
+    "[cheerful] Let's try again!"
+   ],
+   [
+    "n-nagot-pa-d",
+    "Något på bokstaven D att knacka på, tack!",
+    "[playful] Something to knock on that starts with D, please!"
+   ],
+   [
+    "p-vad-blir",
+    "Vad blir det?",
+    "[curious] What is it?"
+   ],
+   [
+    "p-dorr",
+    "Dörr!",
+    "[happy] A door!"
+   ],
+   [
+    "p-d-d-dorr",
+    "D, d, dörr!",
+    "[playful] D, d, door!"
+   ],
+   [
+    "p-ocksa-dorr",
+    "Dörr börjar också på D!",
+    "[happy] Door starts with D, too!"
+   ],
+   [
+    "n-knacka-pa",
+    "Kom, dinon! Knacka på!",
+    "[cheerful] Go on, dino! Knock on the door!"
+   ],
+   [
+    "n-knack-knack",
+    "Knack, knack!",
+    "[playful] Knock, knock!"
+   ],
+   [
+    "n-nagon-hemma",
+    "Är det någon hemma?",
+    "[curious] Is anybody home?"
+   ],
+   [
+    "n-knackar-igen",
+    "Dinon knackar igen.",
+    "[curious] No answer? Knock again!"
+   ],
+   [
+    "n-knack-knack-knack",
+    "Knack, knack, knack!",
+    "[playful] Knock, knock, knock!"
+   ],
+   [
+    "n-vill-veta",
+    "Dinon vill veta vem som bor där.",
+    "[curious] I wonder who lives in there."
+   ],
+   [
+    "n-rita-vem",
+    "Kritan, rita vem som bor bakom dörren!",
+    "[playful] Crayon, draw who lives behind the door!"
+   ],
+   [
+    "p-docka",
+    "Docka!",
+    "[happy] A doll!"
+   ],
+   [
+    "p-en-docka",
+    "En docka!",
+    "[happy] A little doll!"
+   ],
+   [
+    "p-ocksa-docka",
+    "Docka börjar också på D!",
+    "[happy] Doll starts with D, too!"
+   ],
+   [
+    "n-dockan-tittar",
+    "Titta! Dockan tittar fram!",
+    "[surprised] Oh! The doll is peeking out!"
+   ],
+   [
+    "n-hej-dockan",
+    "Hej, dockan!",
+    "[happy] Hello, doll!"
+   ],
+   [
+    "n-ny-kompis",
+    "Nu har dinon en kompis!",
+    "[cheerful] Now the dino has a friend!"
+   ],
+   [
+    "p-nuleker",
+    "Nu leker vi!",
+    "[cheerful] Come on, let's play a game!"
+   ],
+   [
+    "n-titta-noga-1",
+    "Titta noga.",
+    "[curious] Watch carefully."
+   ],
+   [
+    "n-var-ar-dinon",
+    "Var är dinon?",
+    "[curious] Where's the dino?"
+   ],
+   [
+    "n-dar-ar-den",
+    "Där är den!",
+    "[happy] Found you!"
+   ],
+   [
+    "p-entill",
+    "Titta! En till.",
+    "[surprised] Oh! Another one!"
+   ],
+   [
+    "p-vilken",
+    "Vilken ska bort?",
+    "[curious] Which one doesn't belong?"
+   ],
+   [
+    "p-inte-d",
+    "Vilken börjar inte på D?",
+    "[curious] Which one doesn't start with D?"
+   ],
+   [
+    "n-tre-pa-d",
+    "Dinosaurie, dörr, docka.",
+    "[warm] Dinosaur, door, doll."
+   ],
+   [
+    "p-alla-d",
+    "Alla börjar på bokstaven D.",
+    "[warm] They all start with D!"
+   ],
+   [
+    "p-nu-dansar",
+    "Nu dansar vi!",
+    "[cheerful] Let's dance!"
+   ],
+   [
+    "n-dinon-dansar",
+    "Dinon dansar!",
+    "[cheerful] Dance, dino, dance!"
+   ],
+   [
+    "p-hej-da-slut",
+    "Hej då!",
+    "[warm] Bye-bye! See you soon!"
+   ],
+   [
+    "n-hej-d",
+    "Hej, D!",
+    "[happy] Hi, D!"
+   ],
+   [
+    "n-ska-vi-leka",
+    "Ska vi leka, D?",
+    "[curious] Do you want to play, D?"
+   ],
+   [
+    "n-ja-vad-kul",
+    "Ja! Vad kul!",
+    "[happy] Yay! This will be fun!"
+   ],
+   [
+    "n-vad-ritar-nu",
+    "Vad ritar kritan nu?",
+    "[curious] What's the crayon drawing now?"
+   ]
+  ],
+  "manusAt": "2026-12-05 15:01"
  }
 }
