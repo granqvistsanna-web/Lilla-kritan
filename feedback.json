@@ -14209,9 +14209,10 @@
   "sec": 34,
   "tags": [],
   "note": "another borta, the one right now is bad, delete it",
-  "fixed": false,
+  "fixed": true,
   "at": 1795865299388,
-  "render": "2026-11-28 12:06 (Tittut v3 i luckan (parkerad, lucka 6 i ramen), utan tittut-slutkortet som J12, 1:46, -16,0 LUFS)"
+  "render": "2026-11-28 12:06 (Tittut v3 i luckan (parkerad, lucka 6 i ramen), utan tittut-slutkortet som J12, 1:46, -16,0 LUFS)",
+  "fixedAt": 1796476715881
  },
  "ryf65i0n7lmx0buljy": {
   "ep": "JP-tittut-bjornen",
@@ -14219,9 +14220,10 @@
   "sec": 51,
   "tags": [],
   "note": "use exisiting sounds , this batch of VO is bad",
-  "fixed": false,
+  "fixed": true,
   "at": 1795865330590,
-  "render": "2026-11-28 12:06 (Tittut v3 i luckan (parkerad, lucka 6 i ramen), utan tittut-slutkortet som J12, 1:46, -16,0 LUFS)"
+  "render": "2026-11-28 12:06 (Tittut v3 i luckan (parkerad, lucka 6 i ramen), utan tittut-slutkortet som J12, 1:46, -16,0 LUFS)",
+  "fixedAt": 1796476715881
  },
  "qri16zoz4rmx0q9z4g": {
   "ep": "GA-fagel-16x9",
