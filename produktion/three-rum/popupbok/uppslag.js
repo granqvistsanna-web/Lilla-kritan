@@ -18,6 +18,8 @@ export const mjuk = k => (k = k01(k), k * k * (3 - 2 * k));
 export const bump = (a, b, t, r = 0.3) => mjuk((t - a) / r) * mjuk((b - t) / r);   // 0 → 1 → 0
 export const reser = k => { k = k01(k); const s = 0.9; return 1 + (s + 1) * (k - 1) ** 3 + s * (k - 1) ** 2; };   // fälls upp med en liten efterstudsning
 export const v3 = (...a) => new THREE.Vector3(...a);
+// ?short: stående bild 1080 × 1920 (Shorts i boken, räkna-shorten 2026-12-05). Utan den är bilden 1920 × 1080 som förut.
+export const SHORT = typeof location !== 'undefined' && /[?&]short\b/.test(location.search), BW = SHORT ? 1080 : 1920, BH = SHORT ? 1920 : 1080;
 
 // ---- raderna: rader.mjs → tider. Scenens t = 0 är första raden efter loggan (rad 00 läggs på i sammansättningen) ----
 // EN (?en): Shanny är snabbare än Malin, så varje rad med en replik får PAUS_EN s extra i slutet (r.enPaus byter den), Sanna 2026-12-04
@@ -33,7 +35,7 @@ export function rader({ RADER, ROST, EN = false, ...ovrigt }) {
 
 // ---- renderaren, scenen och kameran ----
 export function scenen() {
-  const SNABB = location.search.includes('snabb'), W = SNABB ? 960 : 1920, H = SNABB ? 540 : 1080, PR = SNABB ? 1 : 1.5;
+  const SNABB = location.search.includes('snabb'), W = SHORT ? BW : SNABB ? 960 : 1920, H = SHORT ? BH : SNABB ? 540 : 1080, PR = SNABB ? 1 : 1.5;
   const R = new THREE.WebGLRenderer({ canvas: $('bild'), antialias: true, preserveDrawingBuffer: true });
   R.setPixelRatio(PR); R.setSize(W, H, false);
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -174,7 +176,7 @@ export async function figurKort(scen, cam, L, G, { fot, topp, hojd, blink = 62, 
     // #kort → kortets textur. Boil 2,5 px och vit kant 3 px i bild, räknat mot kamerans avstånd; ny brusbild 6 gånger/s
     async textur(t) {
       const d = m.position.clone().add(v3(0, mitt, 0)).sub(cam.position).dot(cam.getWorldDirection(v3())) || 3;
-      const s = 540 / (d * Math.tan(cam.fov * Math.PI / 360)) * ENHET;
+      const s = BH / 2 / (d * Math.tan(cam.fov * Math.PI / 360)) * ENHET;
       $('brus').setAttribute('seed', Math.floor(t * 6) % 50 + 1); $('boilStyrka').setAttribute('scale', (2.5 / s).toFixed(2));
       const ru = 3 / s;
       kantF.querySelector('feMorphology[result="d"]')?.setAttribute('radius', ru.toFixed(3));
@@ -196,7 +198,7 @@ export const gaRikt = (GA, t, styrka = 1) => { for (const [a, b, f, g] of GA) if
 
 // ---- kritan ritar på en 3D-yta (verktyg/kritan-ritar.js): konturen läggs på ytan med en affin avbildning ur kamerans projektion ----
 export function kritan(cam) {
-  const skarm = p => { const q = p.clone().project(cam); return [(q.x + 1) * 960, (1 - q.y) * 540]; };   // världen → #ov (1920 × 1080)
+  const skarm = p => { const q = p.clone().project(cam); return [(q.x + 1) * BW / 2, (1 - q.y) * BH / 2]; };   // världen → #ov (1920 × 1080, ?short 1080 × 1920)
   function affin(mesh, r) {   // bildens px (hela png:n) → skärmen
     mesh.updateMatrixWorld(true); const g = mesh.geometry; g.computeBoundingBox(); const b = g.boundingBox;
     const varld = (ix, iy) => mesh.localToWorld(v3(lerp(b.min.x, b.max.x, (ix - r.ox) / r.w), lerp(b.max.y, b.min.y, (iy - r.oy) / r.h), 0));
@@ -207,7 +209,8 @@ export function kritan(cam) {
   const RIT = [], KS = KRITAN.SKALA_SCEN * 1.25;   // kritan i närbild
   // drag: konturen ur kontur(); r: ruta(bilden); mesh: ytan (eller t => ytan); T: { in, rit, vanta, ut }; fyll: [start, slut]; vanta: [dx, dy] i bild
   // o.tona: hur länge den ifyllda bilden tonas över i 3D-ytan (s, standard 0,2; 062:s glass 0,6, så att ljusets färgskillnad inte hoppar)
-  const teckning = (namn, href, drag, r, mesh, T, fyll, vanta, o = {}) => RIT.push({ namn, href, drag, r, mesh, T, fyll, vanta, tona: o.tona ?? 0.2 });
+  // o.fran: var kritan kommer ifrån ([x, y] i bild, eller () => [x, y]), t.ex. förra teckningens sista spets när kritan ritar flera små saker i rad
+  const teckning = (namn, href, drag, r, mesh, T, fyll, vanta, o = {}) => RIT.push({ namn, href, drag, r, mesh, T, fyll, vanta, tona: o.tona ?? 0.2, fran: o.fran });
   if (typeof window !== 'undefined') window.KRITA_RIT = RIT;   // render.mjs --krita läser tiderna (stillbilder av kritan före en omrendering)
   // Kritan ritar alltid på ett stående plan mot kameran (Sanna 2026-11-28: saker som ritades liggande i boken fick en konstig vinkel):
   // teckningen står på sakens fotpunkt i sakens storlek (bildens bredd på ytan), utan lutning, och ingen tagning ritar på en liggande yta.
@@ -229,7 +232,8 @@ export function kritan(cam) {
       const cx = r.W / 2, cy = r.H / 2, op = 1 - k01((t - f1) / D.tona), M = `matrix(${A.m.map(x => x.toFixed(4)).join(' ')})`;
       if (f > 0 && op > 0) h += `<g transform="${M}">` + fyllMask('fy' + D.namn, cx, cy, Math.hypot(r.W, r.H) / 2, f) + `<image href="${D.href}" width="${r.W}" height="${r.H}" opacity="${op.toFixed(3)}" ${f < 1 ? `clip-path="url(#fy${D.namn})"` : ''}/></g>`;
       if (k > 0 && f < 1) h += `<g opacity="${linjeOpacitet(f).toFixed(2)}"><g transform="${M}">${Rb.html}</g></g>`;   // vaxkornet lägger ritBana själv
-      const [sx, sy] = A.p([cx, cy]), kr = kritaFas(t, T, { start: A.p(Rb.start), spets: A.p(Rb.spets), slut: A.p(Rb.slut), vanta: [sx + D.vanta[0], sy + D.vanta[1]], s: KS });
+      const [sx, sy] = A.p([cx, cy]), kr = kritaFas(t, T, { start: A.p(Rb.start), spets: A.p(Rb.spets), slut: A.p(Rb.slut), vanta: [sx + D.vanta[0], sy + D.vanta[1]], s: KS, ...(D.fran && { fran: typeof D.fran === 'function' ? D.fran() : D.fran }) });
+      D.spets = A.p(Rb.slut);   // sista spetsen i bild (till nästa teckning: o.fran)
       if (kr) h += kritaBild(kr.x, kr.y, kr);
       if (f > 0) h += gnistor(sx, sy, A.s * (r.w + r.h) / 4 * 1.1, t - f0);
     }

@@ -1,0 +1,15 @@
+01-inga-knappar  [surprised] Oj! Snögubben har inga knappar.
+02-ett  [warmly] Ett.
+03-tva  [warmly] Två.
+04-tre  [warmly] Tre.
+05-fyra  [warmly] Fyra.
+06-fem  [warmly] Fem.
+07-fem-knappar  [happy] Fem knappar!
+08-ramlade-av  [playfully] Hoppsan! En knapp ramlade av.
+09-hur-manga-nu  [curious] Hur många knappar nu?
+10-ett-till-fyra  [warmly] Ett, två, tre, fyra.
+11-fyra-knappar  [happy] Fyra knappar!
+12-var-ar-knappen  [curious] Var är knappen?
+13-dar-ar-den  [happy] Där är den!
+14-fem-fem-knappar  [happy] Fem! Fem knappar!
+15-hej-da-snogubben  [warmly] Hej då, snögubben!
