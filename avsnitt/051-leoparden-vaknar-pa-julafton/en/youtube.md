@@ -7,7 +7,9 @@ Ett eget avsnitt, inte julkalenderns lucka 24: introt *Little Animal Stories!* m
 
 Kapitlen är räknade ur `scener/rader-en.json` plus introt (5,2 s) och kollade med whisper på slutfilmen, avrundat nedåt, minst 10 s per kapitel (introt ingår i första kapitlet).
 
-CC BY: `vinterljud-1` under ritintrot (klankbeeld) ska krediteras, raden står sist i beskrivningen. Övriga ljud är CC0, ElevenLabs eller egna; julmusiken är egen (Suno, `produktion/youtube/julkalender-suno.md`).
+CC BY: `vinterljud-1` under ritintrot (klankbeeld) ska krediteras, raden står före prenumerera-raden. Övriga ljud är CC0, ElevenLabs eller egna; julmusiken är egen (Suno, `produktion/youtube/julkalender-suno.md`).
+
+EN-QA 6 dec 2026 (`film/qa-en-rapport.md`): filmen fixad efter uppladdningen, samma längd; kapitlen kollade igen och oförändrade. Byt videofilen i Studio.
 
 ## Titel
 
@@ -40,9 +42,9 @@ A cozy Christmas picture book for little kids, about 1–3 years old, from the L
 
 Tiny Crayon TV is crayon cartoon songs and little stories for little kids: one thing at a time and lots of repetition.
 
-Subscribe to tiny crayon tv to find new songs and little stories for the youngest ones.
-
 Sound: pineforest winter NL by klankbeeld (freesound.org), CC BY 4.0
+
+Subscribe to tiny crayon tv to find new songs and little stories for the youngest ones.
 
 #christmasforkids #toddlers #tinycrayontv
 ```

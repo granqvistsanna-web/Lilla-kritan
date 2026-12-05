@@ -9,6 +9,8 @@ Kapitlen är uppmätta med whisper på den slutrenderade engelska filmen, 5 dec 
 
 Ingen CC BY-kredit behövs (som den svenska lucka 1, `produktion/youtube/julkalender-youtube.md`): rösten, effekterna och julmusiken är ElevenLabs, CC0 eller egna.
 
+EN-QA 6 dec 2026 (`film/qa-en-rapport.md`): filmen fixad efter uppladdningen, samma längd; kapitlen kollade igen och oförändrade. Byt videofilen i Studio.
+
 ## Titel
 
 ```

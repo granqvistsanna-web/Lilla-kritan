@@ -9,6 +9,8 @@ Kapitlen är uppmätta med whisper på den slutrenderade engelska filmen, 5 dec 
 
 **Krediten för `puff` (CC BY 4.0) måste stå i beskrivningen** (som den svenska lucka 3, `produktion/youtube/julkalender-youtube.md`, och `assets/ljud/effekter/README.md`). Den står före subscribe-raden nedan. Rösten, de andra effekterna och julmusiken är ElevenLabs, CC0 eller egna.
 
+EN-QA 6 dec 2026 (`film/qa-en-rapport.md`): filmen fixad efter uppladdningen, samma längd; kapitlen kollade igen och oförändrade. Byt videofilen i Studio.
+
 ## Titel
 
 ```

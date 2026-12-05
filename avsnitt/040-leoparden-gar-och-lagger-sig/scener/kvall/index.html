@@ -533,7 +533,8 @@ const S = {
     [[a, 150], [b, 874]].forEach(([t, x]) => { const g = bump(t, t + 0.7, tl); if (g > 0.02) skimmer(...iFig(VID, [x, 560]), 0.4 * g, 0.4); }); },
   '10': tl => { badrum({ skjortaPaKrok: false }); HALV_B(); B(F('glad'), { luta: 2 * Math.sin(tl * 1.6) }); },
   '11': tl => { badrum({ skjortaPaKrok: false }); kamera(2.6, BX, VID[1] - (L.FOTTER - 600) * GS); B(F('glad', { titt: [0, 10] }), { upp: -0.4 });
-    [[400, 640], [560, 700], [690, 620]].forEach(([x, y], i) => { const g = bump(lo(i) - 0.05, lo(i) + 0.9, tl); if (g > 0.02) skimmer(...iFig(VID, [x, y]), 0.5 * g, 0.5); }); },
+    // gnistorna runt de tre stjärnorna på pyjamasen, en per räkneord (EN-QA 5/12: förut små och bredvid stjärnorna)
+    [[354, 592], [518, 703], [699, 601]].forEach(([x, y], i) => { const g = bump(lo(i) - 0.05, lo(i) + 0.9, tl); if (g > 0.02) skimmer(...iFig(VID, [x, y]), 1.2 * g, 0.7); }); },
   '12': tl => { badrum({ skjortaPaKrok: false }); ANS_B(); const ut = del(mo(0) + 0.1, mo(0) + 0.6, tl);
     const [f, p] = nick(F('glad', { titt: [0, 10 * (1 - ut)] }), P({ upp: -0.4 * (1 - ut) }), tl - (lo(0) - 0.35), 1.4); B(f, p); },   // svarar: nickar med fnisset
   // borsten lyfter ur muggen på handfatet och flyger med glitter in i tassen (som 038). J03 27/11 "fix all": tandkrämen är redan

@@ -5,7 +5,7 @@
 set -e
 cd "$(dirname "$0")/.."
 UT=film/avsnitt-019.mp4; X=; SANG=sang.m4a; JINGEL=intro/jingel.m4a
-# Engelska versionen (The Pink Song): `film/satt-ihop.sh en` efter `node ../../verktyg/render-delat.mjs scener --en` och
+# Engelska versionen (Pink Is My Favorite Color): `film/satt-ihop.sh en` efter `node ../../verktyg/render-delat.mjs scener --en` och
 # `node ../005-rosa-bilen/scener/render.mjs intro --en` → film/avsnitt-019-en.mp4, med en/sang.m4a (oförändrad) tajmad via en/rader.txt.
 [ "$1" = en ] && { X=-en; SANG=en/sang.m4a; JINGEL=../../format/jingel-en.m4a; UT=film/avsnitt-019-en.mp4; }
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
