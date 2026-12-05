@@ -1005,11 +1005,11 @@ function levande(s, t) {
       }
       if (typ === 'dansa' && t >= t0 && t < t1 + 0.4) {   // dansen i takt, som 006:s disco (lk-figur 3c; Sanna 2026-12-05: "better dance moves, more fluid motion", "improve dancing"):
         // ett steg åt sidan per slag, alla åt samma håll, tyngden landar på slaget (mjuka knän, andra foten lyfts). Armar, svans och öron är riggens dansa satt på slagen.
-        // Var åttonde slag ett hopp som landar på slaget (riggens hopp, 0,7 högt). Inga armar upp: riggarna har ingen vink, och armar runt 100° lossnar.
+        // Åt höger bara 6 px och 2° (klossarna står där; svansen nådde klossen i närbilden, 3:58). Var åttonde slag ett hopp som landar på slaget (riggens hopp, 0,7 högt). Inga armar upp: riggarna har ingen vink, och armar runt 100° lossnar.
         const k = inUt(clamp((t - t0) / 0.4)) * inUt(clamp((t1 + 0.4 - t) / 0.4)), x = (t - MUSIK_DISCO) / SLAG, c = ((x % 8) + 8) % 8;
         const sd = Math.sin(Math.PI / 2 * Math.cos(Math.PI * x)), ner = (1 + Math.cos(2 * Math.PI * x)) / 2, hk = c >= 6 ? inUt(clamp((c - 6) / 0.36)) : 1 - inUt(clamp(c / 0.3));
         const [fd, pd] = R.ROR.dansa(1 + (((x / 2 + 0.25) % 1) + 1) % 1), ph = R.ROR.hoppa((((x / 2) % 1 + 1) % 1 * 1.65 + 1.35) % 1.65)[1];
-        const pdd = { ...pd, x: 30 * sd, luta: 4 * sd, lyft: -16 * (1 - ner), strack: -0.028 * ner, bred: 0.018 * ner, benY: [-30 * Math.max(0, sd), -30 * Math.max(0, -sd)] };
+        const pdd = { ...pd, x: sd > 0 ? 6 * sd : 30 * sd, luta: sd > 0 ? 2 * sd : 4 * sd, lyft: -16 * (1 - ner), strack: -0.028 * ner, bred: 0.018 * ner, benY: [-30 * Math.max(0, sd), -30 * Math.max(0, -sd)] };
         p = R.blandaPose(p, R.blandaPose(pdd, { ...ph, lyft: 0.7 * ph.lyft }, hk), k); f = R.blanda(f, fd, k);
       }
       if (typ === 'vinka' && t >= t0 && t < t1 + 0.35) {
