@@ -14,6 +14,10 @@ import { ORD } from './ord.mjs';
 
 const HÄR = new URL('./', import.meta.url).pathname, EFF = HÄR + '../../../assets/ljud/effekter/';
 const SV = JSON.parse(readFileSync(HÄR + '../scener/sovrummet/rader.json', 'utf8'));
+// Bara svenska: rad 31 väntar ut mjau-spinn (0,67 s under "Hej då, leoparden!" i sv, EN-QA 2026-12-06). I EN slutar mjauet redan 0,07 s
+// in i repliken, så EN räknas från de gamla värdena och rader-en.json blir oförändrad.
+const SV_BARA = { '31': { d: 4.36, malin: [[45, 0.4]], ljud: [['spinn-gullig/spinn-gullig-8c', 3.51, null]] } };
+SV.RADER = SV.RADER.map(r => SV_BARA[r.id] ? { ...r, ...SV_BARA[r.id] } : r);
 const PAUS = 0.6, r3 = x => +x.toFixed(3);
 const ROST = EN_ROST.map(([n, l, t]) => [n, l ? r3(l + PAUS) : 0, t]);
 const SLAG = { '1': 0.6, '1b': 0.5, '2': 0.6, '4': 0.6, '5c': 0.6, '6': 0.4, '8': 0.6, '9': 0.6, '10c': 0.6, '11': 0.6, '11b': 0.6, '13': 0.4,
