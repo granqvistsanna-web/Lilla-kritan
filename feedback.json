@@ -17696,9 +17696,10 @@
   "sec": 37,
   "tags": [],
   "note": "better wave, arm behind body improve look of wave",
-  "fixed": false,
+  "fixed": true,
   "at": 1796504297611,
-  "render": "2026-12-05 21:20 (Putsning: kaninens tass sticker inte längre in i kanten i spårbilderna (rad 22–25))"
+  "render": "2026-12-05 21:20 (Putsning: kaninens tass sticker inte längre in i kanten i spårbilderna (rad 22–25))",
+  "fixedAt": 1796506302847
  },
  "4jkjorumf4mxawcaf1": {
   "ep": "073",
@@ -17706,9 +17707,10 @@
   "sec": 75,
   "tags": [],
   "note": "lägg till kanske, om du hoppar kritan kanske det kommer en till stjärna",
-  "fixed": false,
+  "fixed": true,
   "at": 1796504410045,
-  "render": "2026-12-05 21:20 (Putsning: kaninens tass sticker inte längre in i kanten i spårbilderna (rad 22–25))"
+  "render": "2026-12-05 21:20 (Putsning: kaninens tass sticker inte längre in i kanten i spårbilderna (rad 22–25))",
+  "fixedAt": 1796506302848
  },
  "uiu6vux38imxawcicg": {
   "ep": "073",
@@ -17716,9 +17718,10 @@
   "sec": 75,
   "tags": [],
   "note": "ch stjäner behöver synas och inte clipped",
-  "fixed": false,
+  "fixed": true,
   "at": 1796504420320,
-  "render": "2026-12-05 21:20 (Putsning: kaninens tass sticker inte längre in i kanten i spårbilderna (rad 22–25))"
+  "render": "2026-12-05 21:20 (Putsning: kaninens tass sticker inte längre in i kanten i spårbilderna (rad 22–25))",
+  "fixedAt": 1796506302848
  },
  "p5rfi1v62imxawct4v": {
   "ep": "073",
@@ -17726,8 +17729,9 @@
   "sec": 80,
   "tags": [],
   "note": "räkna igen för repitition",
-  "fixed": false,
+  "fixed": true,
   "at": 1796504434303,
-  "render": "2026-12-05 21:20 (Putsning: kaninens tass sticker inte längre in i kanten i spårbilderna (rad 22–25))"
+  "render": "2026-12-05 21:20 (Putsning: kaninens tass sticker inte längre in i kanten i spårbilderna (rad 22–25))",
+  "fixedAt": 1796506302848
  }
 }
