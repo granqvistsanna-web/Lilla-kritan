@@ -32,7 +32,7 @@ const render = navigator.webdriver;
 const ROST = 'assets/ljud/roster/alfabet/abc-a-recept-3';   // Malins tagning 1 (ElevenLabs v4, 2026-11-21, produktion/ljud-original/roster/abc-a-recept-3/tagning-1.mp3), delad med verktyg/dela-tagning.py
 // Engelska versionen (Tiny Crayon TV, 2026-12-05): index.html?en (render.mjs --en → abc-a-recept-3-en.mp4), som B. Shannys repliker (eleven_v4, en fil per replik):
 // de som är lika i alla bokstäver ur abc-en-fast/, resten och bokstavens engelska toner (a-*, Clara) ur abc-a-recept-3-en/. Orden byts (Sanna 5/12):
-// apan blir en alligator (alligator, rekvisita/alligator: en vanlig alligator från sidan, benen rör sig som kattens), apelsinen ett rött äpple (apple,
+// apan blir en alligator (alligator, riggen alligatorn-allie: framifrån i samma stil som apan, full rigg, Sanna 5/12), apelsinen ett rött äpple (apple,
 // applet-rott v3) och ananasen en avokado (avocado, rekvisita/avokado). Ingen nysning: avokadon glider fram och alligatorn äter. Discot går på
 // instrumentalen disco-funkig.m4a i stället för danssången. Utan ?en är allt som förut.
 const EN = new URLSearchParams(location.search).has('en');
@@ -118,14 +118,19 @@ const SAKER = {
 };
 if (EN) {   // engelska: alligatorn, äpplet och avokadon, samma platser i berättelsen och samma klossar
   const enKontur = async (n, ...matt) => iTeckning((await (await fetch(`/produktion/youtube/alfabet/abc-a-recept-3/en/${n}-kontur.json`)).json()).d, ...matt);
-  // Alligatorn: 1024-rutan, det synliga x 35–989, y 249–803, 420 högt i teckningens mått (ca 720 långt). Benen är egna delar bakom kroppen,
-  // diagonalt parvis som kattens (benA: höger fram och vänster bak, benB: höger bak och vänster fram). Ögat i bildens (722, 352).
-  const ALLI = passa('alligator/cut/alligator-body', 1024, 1024, 249, 803, 420), q = ALLI[3] / 1024, ay = y => ALLI[4] - ALLI[3] + y * q;
-  delete SAKER.apa.rigg;
-  Object.assign(SAKER.apa, { bild: ALLI, delar: [['bak-l', 291, 711, 'benA'], ['fram-l', 563, 724, 'benB'], ['bak-r', 394, 731, 'benB'], ['fram-r', 663, 686, 'benA']],
-    ogon: [[(722 - 512) * q, ay(352), 12]], fragaVid: 'oga',
-    streck: [['kontur', await kontur('rekvisita/alligator/cut/alligator-faceless', ...ALLI.slice(1)), '#3E6B2E', 15, 7],
-      ['oga', iTeckning(ifyllt(722, 352, 16, 1.1), ...ALLI.slice(1)), '#3B3431', 12, 0.6]] });
+  // Alligatorn är riggen alligatorn-allie (Sanna 2026-12-05: full rigg i samma stil som de andra, framifrån som apan), i samma mått
+  // som apan: fötterna (FOTTER 919) i y 252 och skala 0,66. Kritan ritar konturen, nosen, magen, näsborrarna, leendet och ögonen
+  // (mätta i riggens uttryck.html; nosen och magen spårade ur allie-body.png).
+  const ALLIE = [1024, 1024, 675.84, 675.84 + 252 - 0.66 * 919], AL = 'karaktarer/alligatorn-allie/premium/allie';
+  Object.assign(SAKER.apa, { rigg: 'alligatorn-allie', platta: ['#F2A541', 15, 440, -0.06], fragaVid: 'oga-l',
+    streck: [['kontur', await kontur(AL + '-faceless', ...ALLIE), '#3E6B2E', 15, 6.5],
+      ['nos', await kontur(AL + '-nos', ...ALLIE), '#6E9E4C', 13, 1.8],
+      ['mage', await kontur(AL + '-mage', ...ALLIE), '#A9B45E', 13, 1.3],
+      ['nasa-l', iTeckning(ifyllt(444, 396, 7, 1.2), ...ALLIE), '#4A6236', 10, 0.3],
+      ['nasa-r', iTeckning(ifyllt(573, 396, 7, 1.2), ...ALLIE), '#4A6236', 10, 0.3],
+      ['mun', iTeckning('M322 395 C380 505 640 505 702 398', ...ALLIE), '#4A6236', 9, 0.8],
+      ['oga-l', iTeckning(ifyllt(404, 266, 12, 1.5), ...ALLIE), '#3B3431', 12, 0.6],
+      ['oga-r', iTeckning(ifyllt(612, 266, 12, 1.5), ...ALLIE), '#3B3431', 12, 0.6]] });
   const APPLE = passa('applet-rott/cut/applet-rott-v3', 729, 836, 0, 836, 410);   // som apelsinen: 410 högt
   Object.assign(SAKER.apelsin, { bild: APPLE, fragaVid: 'skaft',
     streck: [['kontur', await enKontur('applet-rott-v3', ...APPLE.slice(1)), '#8E2620', 15, 6],
@@ -493,9 +498,9 @@ t = sag(t + 0.3, 'n-gott-pa-a') - 0.2;
 kanner(t + 0.8, t + 6, 'nyfiken', 'lutaH');
 gissning(apelsin, 'rulla', 'gunga', 2.3); fx(apelsin.svar + 0.4, 'rull', 0.6);
 kanner(apelsin.svar + 0.3, apelsin.svar + 2.4, 'jatteglad', 'hurra'); fxf(apelsin.svar + 0.6, APAL(2), 0.8, { langd: 1.6, fade: 0.3 });
-const VID_FOTTERNA = EN ? [850, 857, 0.4] : [610, 862, 0.4];   // engelska: till höger om alligatorns nos (nosen slutar vid x ca 745)
+const VID_FOTTERNA = [610, 862, 0.4];
 //   // framför apans högra fot (nederkanten 862 + 238 · 0,4 = 957)
-const MUNNEN = EN ? [643, 698, 0.001] : [KOMPIS[0], 668, 0.001];   // engelska: alligatorns käft (bildens x 850, y 470)
+const MUNNEN = [KOMPIS[0], 668, 0.001];
 //   // apans mun (riggens y ca 470, i teckningens mått −33)
 { const t0 = t + 0.3; t = flytta(apelsin, t0, ...VID_FOTTERNA, 1.6); apelsin.levande.push([t0, 'rullar', t]); fxf(t0, 'rull/rull-1', 0.7, { langd: 1.6, fade: 0.4 }); }
 kanner(t - 0.3, t + 0.4 + D['n-apelsinen-rullar'] + 0.3, 'forvanad'); apa.hopp.push(t + 0.05); apelsin.hopp.push(t + 0.05);   // reaktionsslaget
@@ -513,7 +518,7 @@ KVISA.push(t + 0.4); t = sag(t + 0.4, 'n-rita-mer') - 0.3; kSvar(t - 0.2, 'ja');
 kanner(t + 0.8, t + 6, 'nyfiken', 'lutaH');
 gissning(ananas, 'hoppa', 'gunga', 1.2); fx(ananas.svar + 0.4, 'hopp-mjuk', 0.8); fx(ananas.svar + 0.95, 'hopp-mjuk', 0.6); fx(ananas.svar + 0.5, 'prassel-lov', 0.35);
 kanner(ananas.svar + 0.3, ananas.svar + 2.4, 'jatteglad', 'hurra'); fxf(ananas.svar + 0.6, APAL(2), 0.8, { langd: 1.6, fade: 0.3 });
-const BREDVID = EN ? [930, 780, 0.7] : [680, 780, 0.7];   // engelska: avokadon framför nosen, inte i den
+const BREDVID = [680, 780, 0.7];
 //   // bredvid apan, kronan i höjd med ansiktet (nederkanten 780 + 250 · 0,7 = 955)
 t = flytta(ananas, t + 0.3, ...BREDVID, 1.0); fx(t - 1.0, 'swoosh', 0.3);
 if (EN) {   // engelska: ingen nysning. Avokadon glider fram, och alligatorn äter: chomp, chomp, chomp!
@@ -711,7 +716,7 @@ const slag = k => sang(k * SLAG), DISCO = [slag(0), slag(SLAG_N)];
   for (const s of RADEN) s.slutAv = [slag(1), slag(1) + 0.9, 1e9, 1e9 + 1];   // rak i tornen och pyramiden, annars går de in i varandra (ABC-b3)
   RADEN.forEach(s => flyttaK(s, slag(1), torn(START.get(s), 0), PS, 0.9, s === apa && Math.abs(START.get(s) - 960) > 400 ? 330 : 0)); fx(slag(1), 'swoosh', 0.5);   // kompisens kloss hoppar över den andra (klosskrockar 2026-11-22)
   const UR = [slag(0), slag(1)], IN = [sang(SANG.hopp[1]) - 0.6, sang(SANG.hopp[1])];   // hoppet ut i introt, och in på andra "hopp"
-  apa.av = [...UR, ...IN]; apa.kf.push([UR[0] - 0.01, ...KOMPIS], [UR[0], ...(EN ? [860, 768, 0.85] : [960, 694, 1.15])]);   // engelska: alligatorn är lång, så lite mindre och till vänster (nosen går fri från tornet vid 1400, fötterna kvar vid 981)
+  apa.av = [...UR, ...IN]; apa.kf.push([UR[0] - 0.01, ...KOMPIS], [UR[0], 960, 694, 1.15]);
   //   // står kvar på sin plats tills leken (annars glider den dit hela filmen)   // stor mitt på golvet framför klossarna, fötterna ca 985
   fx(UR[0] - 0.1, 'nalle-hopp', 0.7, { langd: 1.4, fade: 0.4 }); fxf(UR[0], APAL(2), 0.9, { langd: 0.7, fade: 0.25 });   // jublar i hoppet, före Malins replik
   apa.levande.push([UR[1], 'dansa', IN[0] - 0.2]); kamTill(slag(3), 960, 620, 1.15, 2.4); kamTill(sang(SANG.intro), 960, 540, 1, 0.5);   // lugn inåkning i det långa introt
@@ -848,11 +853,11 @@ const vanG = el('g', {}), vanSk = VAN.map(() => el('ellipse', { fill: 'url(#saks
 fdG.insertBefore(vanG, fdG.firstChild);
 const vanPlats = VAN.map(() => el('g', {}, vanLyft));   // var sak på sin platta
 // i mitten riggen; sakerna på sidorna är kopior av sina egna bilder (ansiktet och delarna följer med)
-const vanFig = EN ? null : apa.R.figur(0, 0, 1, el('g', { transform: `translate(0 252) scale(${RIGG_SKALA})` }, vanPlats[1]));
-vanFig?.querySelector('.skugga').style.setProperty('display', 'none');
+const vanFig = apa.R.figur(0, 0, 1, el('g', { transform: `translate(0 252) scale(${RIGG_SKALA})` }, vanPlats[1]));
+vanFig.querySelector('.skugga').style.setProperty('display', 'none');
 const vanKopia = n => { const s = VAN[n], k = vanPlats[n].appendChild(s.liv.cloneNode(true)), fran = [...s.liv.querySelectorAll('*')], till = k.querySelectorAll('*'), m = e => till[fran.indexOf(e)];
   return { k, delar: (s.delEl ?? []).map(([, e, x, y]) => [m(e), x, y]), ogon: (s.blink ?? []).map(([o, g, r]) => [m(o), m(g), r]) }; };
-const vanSidor = (EN ? [0, 2, 1] : [0, 2]).map(vanKopia);   // engelska: alligatorn i mitten är också en kopia (vanSidor[2])
+const vanSidor = [0, 2].map(vanKopia);
 const slat = k => k * k * k * (k * (6 * k - 15) + 10);   // mjuk start och slut
 const vanIn = u => slat(clamp((u - VAN_T) / 1.3)), vanDy = u => 480 * (1 - vanIn(u)), vanHem = u => slat(clamp((u - VAN_T) / 0.8));
 function vanStart() {   // en gång: klossarna renderas på sina platser, och plattornas avbildning läses av
@@ -866,8 +871,7 @@ function vannerRita(u, t) {
   const k = u - VAN_T; vanG.style.display = k > 0 ? '' : 'none'; if (k <= 0) return;
   const R = apa.R, sv = Math.sin(2 * Math.PI * k / (2 * TAKT)), vk = inUt(clamp((k - 1.2) / 0.4));
   vanLyft.setAttribute('transform', `translate(0 ${vanDy(u).toFixed(1)})`);
-  if (EN) vanSidor[2].k.setAttribute('transform', `rotate(${(2.5 * sv).toFixed(2)} 0 250)`);   // alligatorn gungar glatt i takt
-  else { const P = apa.P; R.rita(vanFig, R.blinka(R.param('jatteglad'), t), R.blandaPose(P(), P('hurra', { armar: [0, 70 + 6 * Math.sin(k * 2 * Math.PI * 1.3)], luta: -(1.5 + 1.2 * Math.sin(k * 2 * Math.PI * 1.3)) }), vk)); }   // vinkar som i 'vinka'
+  { const P = apa.P; R.rita(vanFig, R.blinka(R.param('jatteglad'), t), R.blandaPose(P(), P('hurra', { armar: [0, 70 + 6 * Math.sin(k * 2 * Math.PI * 1.3)], luta: -(1.5 + 1.2 * Math.sin(k * 2 * Math.PI * 1.3)) }), vk)); }   // vinkar som i 'vinka'
   // grodan trycker ihop sig mjukt på slaget, glassen gungar lite kring strutens spets och kulan guppar
   vanSidor[0].k.setAttribute('transform', `translate(0 250) scale(${(1 + 0.02 * sv).toFixed(4)} ${(1 - 0.035 * sv).toFixed(4)}) translate(0 -250)`);
   vanSidor[1].k.setAttribute('transform', `rotate(${(3 * sv).toFixed(2)} 0 260)`);
@@ -1081,10 +1085,6 @@ function levande(s, t) {
     s.kronaEl.setAttribute('transform', `rotate(${v.toFixed(2)} ${s.krona[1]} ${s.krona[2]})`);
   }
   let bit = s.levande.filter(([t0]) => t0 <= t).at(-1);
-  if (EN && s === apa && bit) {   // engelska: alligatorn är ett urklipp. Glad: hoppar, äter: hugger två gånger, vinkar: trampar med benen, nickar: doppar nosen, annars gungar den
-    const [t0, typ, t1, ansikte] = bit;
-    bit = [t0, typ === 'reagera' ? (ansikte === 'mums' ? 'chomp' : ansikte === 'jatteglad' ? 'hoppa' : 'gunga') : typ === 'vinka' ? 'ga' : typ === 'titta' ? 'gunga' : typ, t1];
-  }
   if (s.delEl?.length) ledder(s, t, bit);
   if (!bit) return s.liv.setAttribute('transform', '');
   const [t0, typ, t1] = bit, d = t - t0, inom = t1 === undefined ? 1 : inUt(clamp(d / 0.4)) * inUt(clamp((t1 - t) / 0.4));
@@ -1104,15 +1104,6 @@ function levande(s, t) {
   } else if (typ === 'svava') {   // lyfter lugnt en bit och sjunker tillbaka, svajar lite
     const h = 60 * inUt(clamp(d / 0.9)) * (1 - inUt(clamp((d - 1.1) / 0.9))), v = 4 * Math.sin(d * 2 * Math.PI / 1.2) * (1 - clamp(d / 2.2)); s.lyft = h;
     s.liv.setAttribute('transform', `translate(0 ${(-h).toFixed(1)}) rotate(${v.toFixed(2)} 0 250)`);
-  } else if (typ === 'chomp') {   // engelska A: alligatorn hugger fram två gånger med nosen
-    const k = bage(d / 0.32) + bage((d - 0.55) / 0.32);
-    s.liv.setAttribute('transform', `translate(${(16 * k).toFixed(1)} 0) rotate(${(2.5 * k).toFixed(2)} 0 250)`);
-  } else if (typ === 'nicka') {   // engelska A: doppar nosen två gånger (ja)
-    const v = 4 * bage(d / 0.45) + 4 * bage((d - 0.55) / 0.45);
-    s.liv.setAttribute('transform', `rotate(${v.toFixed(2)} 0 250)`);
-  } else if (typ === 'dansa') {   // engelska A: små hopp på slaget och gung, benen trampar (ledder)
-    const x = (t - MUSIK_DISCO - TAKT0) / TAKT, h = 16 * Math.abs(Math.sin(Math.PI * x)) * inom; s.lyft = h;
-    s.liv.setAttribute('transform', `translate(0 ${(-h).toFixed(1)}) rotate(${(3 * Math.sin(Math.PI * x) * inom).toFixed(2)} 0 250)`);
   } else if (typ === 'vicka') {   // vickar kring botten, lugnar sig
     const v = 7 * Math.sin(d * 2 * Math.PI / 0.6) * (1 - clamp(d / 1.8));
     s.liv.setAttribute('transform', `rotate(${v.toFixed(2)} 0 250)`);
@@ -1128,8 +1119,7 @@ function ledder(s, t, bit) {
   let h = s.hopp.reduce((v, h0) => v + bage((t - h0) / 0.45), 0);   // 0 … 1 i luften
   if (typ === 'hoppa') h += bage(d / 0.5) + 0.7 * bage((d - 0.55) / 0.45);
   const vila = typ === 'vicka' || typ === 'gunga' ? (t1 === undefined ? 1 - clamp(d / 1.8) : inUt(clamp(d / 0.4)) * inUt(clamp((t1 - t) / 0.4))) : 0;
-  const ga = typ === 'ga' ? (t1 === undefined ? 1 : inUt(clamp(d / 0.4)) * inUt(clamp((t1 - t) / 0.4))) * Math.sin(d * 2 * Math.PI / 0.6)
-    : typ === 'dansa' ? 1.4 * Math.sin(Math.PI * (t - MUSIK_DISCO - TAKT0) / TAKT) : 0;   // benen i takt med gungningen (alligatorn i engelska discot: i takt med slaget)
+  const ga = typ === 'ga' ? (t1 === undefined ? 1 : inUt(clamp(d / 0.4)) * inUt(clamp((t1 - t) / 0.4))) * Math.sin(d * 2 * Math.PI / 0.6) : 0;
   const v = { svans: 3 * Math.sin(t * 2 * Math.PI / 2.4) + 9 * h + 2.5 * ga, tass: -14 * h + 7 * vila * Math.sin(d * 2 * Math.PI / 0.7), fot: -12 * h,
     benA: 7 * ga - 6 * h, benB: -7 * ga + 6 * h };   // katten: bakbenen och frambenen i otakt, och isär i luften
   for (const [n, im, px, py] of s.delEl) im.setAttribute('transform', `rotate(${v[n].toFixed(2)} ${px} ${py})`);

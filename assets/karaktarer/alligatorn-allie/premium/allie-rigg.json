@@ -1,0 +1,41 @@
+{
+  "storlek": 1024,
+  "kropp": "cut/allie-body.png",
+  "delar": {
+    "arm-r": {
+      "fil": "cut/allie-arm-r.png",
+      "vridpunkt": [
+        796,
+        560
+      ]
+    },
+    "arm-l": {
+      "fil": "cut/allie-arm-l.png",
+      "vridpunkt": [
+        219,
+        560
+      ]
+    },
+    "tail": {
+      "fil": "cut/allie-tail.png",
+      "vridpunkt": [
+        712,
+        726
+      ]
+    },
+    "leg-r": {
+      "fil": "cut/allie-leg-r.png",
+      "vridpunkt": [
+        634,
+        818
+      ]
+    },
+    "leg-l": {
+      "fil": "cut/allie-leg-l.png",
+      "vridpunkt": [
+        401,
+        821
+      ]
+    }
+  }
+}
