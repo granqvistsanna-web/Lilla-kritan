@@ -17295,9 +17295,10 @@
   "sec": 69,
   "tags": [],
   "note": "Connect edge of sand and wall to the right no gap",
-  "fixed": false,
+  "fixed": true,
   "at": 1796375665420,
-  "render": "2026-12-03 23:24"
+  "render": "2026-12-03 23:24",
+  "fixedAt": 1796471962706
  },
  "eojqfubg6vmx8rpb5z": {
   "ep": "070",
@@ -17305,9 +17306,10 @@
   "sec": 70,
   "tags": [],
   "note": "some overlap of the wall edge goes over supmarine and should be behind it",
-  "fixed": false,
+  "fixed": true,
   "at": 1796375687111,
-  "render": "2026-12-03 23:24"
+  "render": "2026-12-03 23:24",
+  "fixedAt": 1796471962706
  },
  "6c1di67chamx8rpubl": {
   "ep": "070",
@@ -17315,9 +17317,10 @@
   "sec": 72,
   "tags": [],
   "note": "some slight overlap of the wall of tunnel that should be behind submarine",
-  "fixed": false,
+  "fixed": true,
   "at": 1796375711937,
-  "render": "2026-12-03 23:24"
+  "render": "2026-12-03 23:24",
+  "fixedAt": 1796471962706
  },
  "hxgqzk5mywmx8rrair": {
   "ep": "070",
@@ -17325,9 +17328,10 @@
   "sec": 48,
   "tags": [],
   "note": "make fish stop a moment on appear and then swim away a bit more slow",
-  "fixed": false,
+  "fixed": true,
   "at": 1796375779587,
-  "render": "2026-12-03 23:24"
+  "render": "2026-12-03 23:24",
+  "fixedAt": 1796471962706
  },
  "g47pwa7li7mx8rs9li": {
   "ep": "070",
@@ -17335,9 +17339,10 @@
   "sec": 112,
   "tags": [],
   "note": "polish elephant arm position",
-  "fixed": false,
+  "fixed": true,
   "at": 1796375825046,
-  "render": "2026-12-03 23:24"
+  "render": "2026-12-03 23:24",
+  "fixedAt": 1796471962706
  },
  "jyzyh43dztmx8rt6je": {
   "ep": "070",
@@ -17345,9 +17350,10 @@
   "sec": 37,
   "tags": [],
   "note": "match monkey mouth better to blubb blubb lyrics",
-  "fixed": false,
+  "fixed": true,
   "at": 1796375867738,
-  "render": "2026-12-03 23:24"
+  "render": "2026-12-03 23:24",
+  "fixedAt": 1796471962706
  },
  "6qlstl58llmx8rtfjx": {
   "ep": "070",
@@ -17355,9 +17361,10 @@
   "sec": -1,
   "tags": [],
   "note": "polish monkey arms so they never go behind body on wave",
-  "fixed": false,
+  "fixed": true,
   "at": 1796375879421,
-  "render": "2026-12-03 23:24"
+  "render": "2026-12-03 23:24",
+  "fixedAt": 1796471962706
  },
  "1amexvze2gmx8rts3k": {
   "ep": "070",
@@ -17365,9 +17372,10 @@
   "sec": 135,
   "tags": [],
   "note": "more noraml jump up",
-  "fixed": false,
+  "fixed": true,
   "at": 1796375895679,
-  "render": "2026-12-03 23:24"
+  "render": "2026-12-03 23:24",
+  "fixedAt": 1796471962706
  },
  "u9haigrp2jmx8ru6p9": {
   "ep": "070",
@@ -17375,9 +17383,10 @@
   "sec": 145,
   "tags": [],
   "note": "a bit harsh cut here",
-  "fixed": false,
+  "fixed": true,
   "at": 1796375914605,
-  "render": "2026-12-03 23:24"
+  "render": "2026-12-03 23:24",
+  "fixedAt": 1796471962706
  },
  "tyh80r2dtumx9dowi8": {
   "ep": "046-en",
