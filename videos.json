@@ -10000,7 +10000,7 @@
  },
  "ABC-e3-en": {
   "name": "Kritans ABC: E (kompisen vill leka) (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "p-hej-hej",
@@ -10288,7 +10288,11 @@
     "[happy] Nice and warm!"
    ]
   ],
-  "manusAt": "2026-12-05 15:25"
+  "manusAt": "2026-12-05 15:25",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-e3-en-1205-1546.mp4",
+  "duration": 266.5,
+  "rendered": "2026-12-05 15:47 (förhandsvisning (--snabb): eagle flaxar, elefanten flaxar med öronen, örnen sätter sig på ägget; discot på instrumentalen)",
+  "file": "produktion/youtube/alfabet/abc-e-recept-3/abc-e-recept-3-en.mp4"
  },
  "ABC-c3-en": {
   "name": "Kritans ABC: C (citronen vill cykla) (engelska)",
