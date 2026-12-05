@@ -6,6 +6,8 @@
 # --en: engelska versionen (boken-en, prenumerera-en) → film/avsnitt-064-en.mp4 (2026-12-04)
 set -e
 X=""; [ "$1" = --en ] && X=-en
+# Limitern: 0,76 (−2,4 dB). Engelska 0,70: AAC slog över till −0,77 dBFS på Shannys "Time to go in" (5:28, QA 2026-12-05)
+LIM=0.76; [ -n "$X" ] && LIM=0.70
 cd "$(dirname "$0")/.."
 UT=film/avsnitt-064$X.mp4
 PREN=../../produktion/youtube/prenumerera
@@ -25,7 +27,7 @@ bash ../../produktion/three-rum/popupbok/musik.sh $T/utan-musik.wav $SC $T/mix.w
 M=$(ffmpeg -hide_banner -i $T/mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | awk '/^\{/,/^\}/')
 v() { echo "$M" | sed -n "s/.*\"$1\" : \"\(.*\)\".*/\1/p"; }
 ffmpeg -loglevel error -y -i $T/bild.mp4 -i $T/mix.wav -filter_complex \
-  "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(v input_i):measured_TP=$(v input_tp):measured_LRA=$(v input_lra):measured_thresh=$(v input_thresh):offset=$(v target_offset):linear=true,aresample=48000,alimiter=limit=0.76:level=false[a]" \
+  "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(v input_i):measured_TP=$(v input_tp):measured_LRA=$(v input_lra):measured_thresh=$(v input_thresh):offset=$(v target_offset):linear=true,aresample=48000,alimiter=limit=$LIM:level=false[a]" \
   -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k $UT
 rm -rf $T
 langd $UT
