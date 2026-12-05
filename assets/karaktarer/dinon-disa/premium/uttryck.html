@@ -206,7 +206,7 @@ function rita(fig, f, p = POSE0) {
     const vk = (p.vink || 0) * bak, gom = (1 - vk) * bak * sm((A - GOM.fran) / GOM.ramp) * sm((GOM.till - A) / GOM.ramp), ut = (1 - vk) * bak * sm((A - UT.fran) / (UT.till - UT.fran));
     const ra = A * Math.PI / 180;
     let y0 = lyft(RIGG['arm-' + n][1]) + 20 * p.fram[i] + p.armY - UT.upp * ut - VINK * vk * Math.sin(ra);
-    let dx = s * (p.klapp || 70 * p.fram[i]) + s * GOM.in * gom - s * UT.ut * ut - s * VINK * vk * Math.cos(ra);
+    let dx = s * (p.klapp || 70 * p.fram[i]) + s * GOM.in * gom - s * UT.ut * ut - s * VINK * vk * Math.cos(ra) - s * (p.vinkUt || 0) * vk * sm((A - 60) / 30);   // vinkUt: px rakt ut åt sidan, bara en lyft arm (över 60°) (Sanna 2026-12-05: bakom kroppen men tassen syns)
     if (!i && p.borste) [dx, y0] = borstArm(p, grepp, BORSTARM, vinkel, RIGG['arm-l'], sx, dx, y0);   // borstarmen följer borsten    // framför kroppen: händerna in på magen (eller ihop, klapp)
     if (p.gang > 0) {     // gången (som förebilden): bakre armen framför kroppen ut över kanten, främre armen tittar fram, de pendlar i otakt
       const sd = sida || 1, bak = (n === 'l') === (sd > 0), g = p.gang;

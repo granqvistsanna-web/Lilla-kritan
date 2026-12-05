@@ -194,6 +194,7 @@ Börja från en kopia av **065:s eller 064:s** `scener/` och `storyboard/` (de n
 - **Glädjehopp** på stället är två små skutt, inte ett stort.
 - **Äta:** tungan slickar på kulan, en bit är borta på *"Mums"*, och det sista äts upp med tre slick innan struten släpps. Glassen hoppar aldrig ur handen (runda 4 och 5).
 - **Vinka hej då** med armen högre och tydligare vift, på den sida som inte skyms av ett kort, i en närmare vy (runda 3).
+- **Armen bakom kroppen, men högt (Sanna 2026-12-05):** vinkande arm ligger alltid bakom kroppen, aldrig framför, och lyfts över gömzonen (ca 86–133°, `vink()` 100° ± 14°, hej då 115° ± 18°) så att underarmen och tassen syns utanför kanten. Under 80° göms den och blir en stump.
 - **Reaktionsslaget:** varje rad har `GLES` s luft i slutet (062: 0,9 s) där figuren byter uttryck och lutar huvudet lite. Öppningen och stängningen får ingen extra luft.
 
 ### Vatten, väder och andra effekter

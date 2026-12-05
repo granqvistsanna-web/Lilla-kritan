@@ -303,11 +303,11 @@ const LOV_AV_ALLA = [LOV_AV - 0.25, LOV_AV, LOV_AV + 0.25];   // alla tre faller
 const GASPA = MAL('23b', 65) + LN(65) + 0.3, VINKA = MAL('25', 72) + 0.3, LIGG0 = MAL('25', 72) + LN(72) + VINK_EFTER;
 const HEJUPP = t => bump(VINKA - 0.5, LIGG0 + 0.6, t, 0.45);   // reser sig upp ur högen medan den vinkar, så att armen syns över löven
 const VINK = (id, n, d = 1.8) => [MAL(id, n) + 0.3, d];
-// rad 07 (Sanna 5/12, 0:38 "polish wave"): vinkar högt med armen framför kroppen, tassen uppe bredvid huvudet (riggens vink(), 55°, blev en stump
-// vid magen). Armen glider fram framför kroppen medan den lyfts (fram följer lyftet, inget hopp i lagren) och svänger 100° ± 24°.
+// rad 07 (Sanna 5/12, 0:38 "polish wave"): vinkar högt, tassen uppe bredvid huvudet (riggens gamla vink(), 55°, blev en stump vid magen).
+// Armen bakom kroppen men över gömzonen, 105° ± 18°, så att tassen och underarmen syns utanför kanten (Sanna 5/12: inte framför kroppen).
 const vinkHog = (f, p, tl, d) => { if (tl < 0 || tl > d) return [f, p];
   const upp = mjuk(Math.min(tl / 0.45, (d - tl) / 0.45)), s = Math.sin(2 * Math.PI * 1.4 * tl);
-  return [f, { ...p, armar: [p.armar[0] + upp * (100 + 24 * s), p.armar[1]], fram: [mjuk(upp / 0.12), p.fram?.[1] || 0], luta: (p.luta || 0) + upp * (2 + 1.5 * s) }]; };
+  return [f, { ...p, armar: [p.armar[0] + upp * (105 + 18 * s), p.armar[1]], fram: [0, p.fram?.[1] || 0], luta: (p.luta || 0) + upp * (2 + 1.5 * s) }]; };
 const ORD_LOV = [30, 31, 32].map(n => MAL('19b', n) + 0.25);   // färgorden: lövet studsar och glimtar, räven tittar på det
 // reaktionsslaget i slutet av varje rad: ett annat uttryck än raden före (Sanna 28/11: fler uttryck, samma i alla bokavsnitt)
 const REAKTION = { '07': 'jatteglad', '07b': 'kawaii', '08': 'forvanad', '09': 'tanker', '09b': 'nyfiken', '10': 'tanker', '11': 'kawaii', '12': 'jatteglad', '13': 'stolt', '13b': 'kawaii',
