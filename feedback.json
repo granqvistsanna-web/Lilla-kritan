@@ -17575,8 +17575,9 @@
   "sec": 31,
   "tags": [],
   "note": "use v2 animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1796471479469,
-  "render": "2026-12-05 12:44 (funktagningen, nu en/sang.m4a, --snabb)"
+  "render": "2026-12-05 12:44 (funktagningen, nu en/sang.m4a, --snabb)",
+  "fixedAt": 1796478938840
  }
 }
