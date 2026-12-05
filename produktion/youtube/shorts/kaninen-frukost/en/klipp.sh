@@ -6,6 +6,6 @@
 F=avsnitt/022-kaninen-ater-frukost/film/avsnitt-022-en.mp4; O=produktion/youtube/shorts/kaninen-frukost/en; SIDA=?en
 SCENER=("avsnitt/022-kaninen-ater-frukost/scener/koket 5.266")
 source produktion/youtube/shorts/staende.sh <<L
-kaninen-frukost-1-en-banan-en|53.40|79.57
+kaninen-frukost-1-en-banan-en|53.40|79.57|48.13-62.26:900
 kaninen-frukost-2-mjolkmustasch-en|161.45|190.66
 L

@@ -6,6 +6,6 @@
 F=avsnitt/023-bjornen-tvattar-handerna/film/avsnitt-023-en.mp4; O=produktion/youtube/shorts/bjornen-hander/en; SIDA=?en
 SCENER=("avsnitt/023-bjornen-tvattar-handerna/scener/badet 5.233")
 source produktion/youtube/shorts/staende.sh <<L
-bjornen-hander-1-hal-tval-en|60.74|101.87
+bjornen-hander-1-hal-tval-en|60.74|101.87|58.37-67.77:620
 bjornen-hander-2-var-ar-honungen-en|121.92|159.76
 L

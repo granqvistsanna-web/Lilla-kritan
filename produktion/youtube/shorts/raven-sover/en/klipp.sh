@@ -5,6 +5,6 @@
 F=avsnitt/056-raven-gar-och-lagger-sig/film/avsnitt-056-en.mp4; O=produktion/youtube/shorts/raven-sover/en; SIDA=?en
 SCENER=("avsnitt/056-raven-gar-och-lagger-sig/scener/sovrummet 5.233")
 source produktion/youtube/shorts/staende.sh <<L
-raven-sover-1-for-liten-for-stor-lampa-en|101.40|144.96
-raven-sover-2-skuggravar-en|153.24|176.57
+raven-sover-1-for-liten-for-stor-lampa-en|101.40|144.96|106.77-116.00:450,117.40-119.57:450,123.00-126.90:800,126.90-128.97:520
+raven-sover-2-skuggravar-en|153.24|176.57|148.0-163.87:1150
 L
