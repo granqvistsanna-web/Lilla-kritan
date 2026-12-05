@@ -19,7 +19,8 @@ const ROST = EN_ROST.map(([n, l, t]) => [n, l ? r3(l + PAUS) : 0, t]);
 const SLAG = { '1': 0.6, '1b': 0.5, '2': 0.6, '4': 0.6, '5c': 0.6, '6': 0.4, '8': 0.6, '9': 0.6, '10c': 0.6, '11': 0.6, '11b': 0.6, '13': 0.4,
   '14': 0.4, '15': 0.6, '16': 0.4, '17': 0.6, '19': 0.6, '20': 0.4, '20b': 0.4, '22': 0.6, '23': 0.6, '24': 0.4, '26': 0.6, '27c': 0.4,
   '28': 0.6, '29': 0.4, '30': 0.6, '30b': 0.6, '31': 0.4, '32': 0.4 };
-const FAST = { '21': true };   // kastet (S0 + 2,0 i scenen), tassen och dunsen när fyrkanten landar räknas från radens start
+const FAST = { '21': true };
+const FASTD = { '10b': 1.7 };   // gisspausen: tystnaden under 3 s (EN-QA 2026-12-05; med 2,8 s blev den 4,1 s)   // kastet (S0 + 2,0 i scenen), tassen och dunsen när fyrkanten landar räknas från radens start
 const ORD_RAD = { '20': 31, '22': 34, '27b': 39 };   // ploppet: plopp, klonk −0,04, glitter +0,05 följer ordet
 const plopp = (ord, n, L) => L(n) - ord.plopp[n];   // s in i repliken
 const enLjud = f => f && existsSync(EFF + f.replace('/', '-en/') + '.m4a') ? f.replace('/', '-en/') : f;
@@ -43,7 +44,7 @@ const RADER = SV.RADER.map(r => {
   let d = r.d + flytt(Infinity) - over.reduce((s, l) => s + l.dl, 0);
   if (FAST[r.id]) d = Math.max(r.d, d);
   bar = over.reduce((s, l) => s + l.dl, 0);
-  d = r3(d + (SLAG[r.id] || 0));
+  d = r3(FASTD[r.id] ?? d + (SLAG[r.id] || 0));
   return { id: r.id, d, ...(malin ? { malin } : {}), ...(ljud ? { ljud } : {}) };
 });
 writeFileSync(HÄR + '../scener/sovrummet/rader-en.json', JSON.stringify({ RADER, ROST }));
