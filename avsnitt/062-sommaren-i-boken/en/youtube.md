@@ -1,10 +1,10 @@
 # YouTube (engelska) – Avsnitt 062 Summer in the Book
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-062-en.mp4` (5:20). Miniatyr: `thumbnail/miniatyr-bok-en.png` (Kritans bok, "Learn the Seasons", "Summer", ingen längd; görs efter slutrenderingen).
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-062-en.mp4` (5:20). Miniatyr: `thumbnail/miniatyr-bok-en.png` (Kritans bok, "Learn the Seasons", "Summer", grodan med glassen, ingen längd).
 
 En bilderbok utan sång (Little Animal Stories, Kritans bok, den uppfällbara boken som 063–065): Shanny berättar och grodan svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).
 
-**Kapitlen är preliminära (5 dec 2026):** mätta med whisper på `--snabb`-förhandsvisningen från 4 dec, avrundat nedåt, minst 10 s per kapitel. Slutrenderingen har samma tider (samma rader, bara större bild), men mät om på den färdiga filmen innan uppladdning. Boken är introt (inget *Little Animal Stories!*-intro, rösten börjar vid 0:00), så första kapitlet heter *A book! It's summer*. Prenumerera-kortet ligger efter boken (5:13–5:20).
+**Kapitlen är mätta på slutfilmen (QA 5 dec 2026):** scenens replikstarter (`window.LJUD`), kontrollerade mot whisper på filmen, avrundat nedåt, minst 10 s per kapitel. Boken är introt (inget *Little Animal Stories!*-intro, rösten börjar vid 0:00), så första kapitlet heter *A book! It's summer*. Prenumerera-kortet ligger efter boken (5:13–5:20).
 
 Inga ljud kräver kredit (CC0, ElevenLabs eller egna enligt `assets/ljud/effekter/README.md`). Ingen ljudkredit behövs.
 
@@ -30,11 +30,11 @@ A crayon picture book in a pop-up book for little kids, about 1–3 years old. T
 1:04 The crayon draws something cool
 1:12 An ice cream cone! Yum!
 1:38 Whoa! Ice cream on your nose!
-2:01 Want to cool off in the pond? Hop, splash!
-2:21 Swimming in the pond
+2:00 Want to cool off in the pond? Hop, splash!
+2:20 Swimming in the pond
 2:38 What else do we see in summer? Flowers!
 2:55 A red flower, a yellow flower …
-3:17 Which one is your favorite?
+3:16 Which one is your favorite?
 3:31 And sand! A bucket and a shovel
 3:42 Are you going to build a sandcastle?
 3:57 Flip the bucket – a tower!

@@ -785,7 +785,7 @@ const plan = KAM.plan(DURATION);
 const RAV_LUFS = { 'rav-gullig-1b': -23.8, 'rav-gullig-2': -19.9, 'rav-gullig-2b': -20.0, 'rav-gullig-2c': -19.9, 'rav-gullig-2d': -20.0, 'rav-gullig-4': -19.9,
   'rav-gullig-4b': -20.0, 'rav-gullig-4c': -22.0, 'rav-gullig-5': -22.7, 'rav-gullig-5b': -22.4, 'rav-gullig-6': -24.7, 'rav-gullig-7': -24.6, 'rav-gullig-7b': -30.3,
   'rav-gullig-8': -25.6, 'rav-gullig-8b': -23.6, 'rav-fniss-1': -26.4, 'rav-gullig-3b': -25.8, 'rav-gullig-7d': -24.4, 'rav-gullig-6c': -22.5, 'rav-gullig-7c': -27.7, 'rav-gullig-4d': -19.9,
-  'rav-fniss-2': -26.0, 'rav-fniss-3': -26.3, 'rav-gullig-8c': -24.0 };
+  'rav-fniss-2': -26.0, 'rav-fniss-3': -26.3, 'rav-gullig-8c': -24.0, 'rav-fniss-4': -26.0 };
 if (EN) Object.assign(RAV_LUFS, { 'rav-gullig-1': -14.6, 'rav-gullig-1b': -14.7, 'rav-gullig-8c': -14.0 });   // engelska tagningarna (rav-gullig-en/, ebur128 2026-12-04)
 const ravVol = f => Math.min(5, 10 ** ((-9.6 - 3 - (RAV_LUFS[f.split('/').pop()] ?? -20)) / 20));
 const VOL = f => /rav-/.test(f) ? ravVol(f) : /(glitter|tindra|glimt)/.test(f) ? 0.85 : /prassel/.test(f) ? 0.9 : /(pop|swoosh|hopp-mjuk|landa-mjuk)/.test(f) ? 0.7 : 1.0;

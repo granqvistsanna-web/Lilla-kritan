@@ -4,7 +4,7 @@ Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-063-en.mp4` (6:1
 
 En bilderbok utan sång (Little Animal Stories, Kritans bok, den uppfällbara boken som 062, 064 och 065): Shanny berättar och räven svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).
 
-**Kapitlen är mätta på förhandsvisningen 5 dec 2026** (`--snabb`, samma tider som slutrenderingen ger, eftersom tiderna kommer ur `rader.mjs`): scenens radtider (Shannys repliker), kontrollerade mot whisper på filmen (inom ca 0,3 s), avrundat nedåt, minst 10 s per kapitel. Boken är introt (inget *Little Animal Stories!*-intro, rösten börjar vid 0:00), så första kapitlet heter *A book! It's fall*. Kolla dem med whisper igen efter slutrenderingen.
+Kapitlen är mätta på slutfilmen (QA 5 dec 2026): scenens replikstarter (`window.LJUD`), kontrollerade mot whisper på den slutrenderade filmen. Alla 15 kapitel börjar på eller strax före sin replik, avrundat nedåt, minst 10 s per kapitel. Boken är introt (inget *Little Animal Stories!*-intro, rösten börjar vid 0:00), så första kapitlet heter *A book! It's fall*.
 
 Ingen ljudkredit behövs (som den svenska: inga ljud i filmen är märkta CC BY i `assets/ljud/effekter/README.md`; rävens engelska ljud är gjorda i ElevenLabs).
 

@@ -2,7 +2,7 @@
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-058-en.mp4` (6:29,7). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Play Outside!", "6 min").
 
-**Utkast 5 dec 2026, före slutrenderingen.** Filmen är än så länge en förhandsvisning (`--snabb`) i Engelska-fliken. Titel, beskrivning och taggar är klara; kapitlen är mätta med whisper på förhandsvisningen (samma tider som slutfilmen får, eftersom `rader-en.json`, introt och prenumerera-kortet inte ändras), men **mät om dem på slutfilmen** innan uppladdning.
+**Klar 5 dec 2026, mätt på slutfilmen.** Titel, beskrivning och taggar är klara. Kapitlen är mätta på den slutrenderade filmen (QA 5 dec): scenens replikstarter (`window.LJUD` + 5,2 s intro), kontrollerade med whisper på korta klipp. Fyra kapitel flyttades från förhandsvisningens tider: 0:59 (pandans ledsna ljud, förut 0:56), 3:18 (bollen rullar iväg, förut 3:16), 4:51 (repliken börjar 4:51,98, förut 4:52) och 5:59 (förut 5:55).
 
 En bilderbok utan sång (Little Animal Stories): Shanny berättar och pandan svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`). Lägg inte 021 Play Time! och 058 efter varandra i en spellista (som på svenska).
 
@@ -27,19 +27,19 @@ A crayon picture book for little kids, about 1–3 years old. The storyteller ta
 0:11 The crayon draws – what is it?
 0:22 A yellow rocking duck
 0:37 Hi there, little panda!
-0:56 Nothing to play with?
+0:59 Nothing to play with?
 1:40 The crayon draws a ball – thank you!
 1:58 A red ball
 2:21 The ball rides the rocking duck
 2:48 Roll, roll – into the sandbox!
 3:04 Behind the rocking duck
-3:16 The ball is gone! Can you find it?
+3:18 The ball is gone! Can you find it?
 3:53 Way up high – stuck in the tree
 4:18 An apple fell down! A red apple
-4:52 The crayon draws a bucket
+4:51 The crayon draws a bucket
 5:25 Yum, the apple!
 5:38 The panda's turn to rock
-5:55 Bye-bye, little panda!
+5:59 Bye-bye, little panda!
 
 Tiny Crayon TV is crayon cartoon songs and little stories for little kids: one thing at a time and lots of repetition.
 

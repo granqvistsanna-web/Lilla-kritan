@@ -99,6 +99,7 @@ export const ORD = EN
   : { lov: 0.9, sadar: 2.37, hopp: [1.25, 1.85], rakna: [3.08, 4.01, 4.94], hejEkorre: 3.0, vink: 2.0, svamp: 0.45, stovel: [0.72, 2.25],
       plask63: [0.07, 0.64], plask59: [1.28, 1.88], sol: [0.7, 2.1, 2.2], hogIn: 4.0 };
 
+// EN (QA 5/12): rav-fniss-2 och -3 hörs som "bye-bye"/"hej hej" i whisper, så engelska tar 4 och 1 i r8 och r8c.
 // Rävens röst (grind 4): familjen rav-gullig 1–8 med b–d-varianter och rav-fniss, valen i manus.md (aldrig samma två gånger i rad)
 const R = (v, o) => ['rav-gullig/rav-gullig-' + v, o];
 // hej då (2/12): räven pratar PRAT s före Malins fråga, gäspar och nickar (GASP); går till högen och hoppar i (23c: steg 1,0–2,2, en kort
@@ -222,11 +223,11 @@ export const RADER = [
     bild: 'En vattenpöl växer på marken bredvid räven, dropparna ritar ringar i den. I slutet tar räven ett litet steg fram till kanten och doppar foten i pölen två gånger, det ringar (före frågan)', ljudtext: 'droppar, glimt, plupp ×2', s: { vy: 'pol' } },
   { id: 'r7b', d: 0.3 + L(58) + SVAR + L(24) + 0.6, plats: 'Pölen framför räven', malin: [[58, 0.3], [24, 0.3 + L(58) + SVAR]], ljud: [R('2', 0.3 + L(58) + 0.2)],
     bild: 'Räven tittar på oss. Pausen: förtjust, nick', ljudtext: 'rav-gullig-2', s: { vy: 'pol' } },
-  { id: 'r8', d: UPPR8 + L(63) + 1.0, plats: 'Pölen framför räven', malin: [[63, UPPR8]], ljud: [['hopp-mjuk/hopp-mjuk-1', 0.25, 0.3], ['hopp-mjuk/hopp-mjuk-1', 0.7, 0.4], ['hopp-mjuk/hopp-mjuk-2', UPPR8 + 0.05], ['plask/plask-3', UPPR8 + ORD.plask63[1] - 0.02, 0.8], ['plask-stor/plask-stor-3', UPPR8 + ORD.plask63[1] - 0.02, 0.25], ['rav-fniss/rav-fniss-2', UPPR8 + L(63) + 0.3]],
+  { id: 'r8', d: UPPR8 + L(63) + 1.0, plats: 'Pölen framför räven', malin: [[63, UPPR8]], ljud: [['hopp-mjuk/hopp-mjuk-1', 0.25, 0.3], ['hopp-mjuk/hopp-mjuk-1', 0.7, 0.4], ['hopp-mjuk/hopp-mjuk-2', UPPR8 + 0.05], ['plask/plask-3', UPPR8 + ORD.plask63[1] - 0.02, 0.8], ['plask-stor/plask-stor-3', UPPR8 + ORD.plask63[1] - 0.02, 0.25], [EN ? 'rav-fniss/rav-fniss-4' : 'rav-fniss/rav-fniss-2', UPPR8 + L(63) + 0.3]],
     bild: 'Ansatsen (UPPR8): räven tittar ner i pölen, gungar två gånger i knäna med armarna bakåt och hukar, kameran står still. Sedan hoppar den lugnt i pölen och kameran glider ut lite. På *"plask"* skvätter det runda droppar åt sidorna och ringar växer ut', ljudtext: 'hopp-mjuk, plask, rav-fniss', s: {} },
   { id: 'r8b', d: 0.5 + L(59) + 0.6, plats: 'Pölen framför räven', malin: [[59, 0.5]], ljud: [['hopp-mjuk/hopp-mjuk-3', 0.5 + ORD.plask59[0] - 0.02], ['plask/plask-1', 0.5 + ORD.plask59[1] - 0.01, 1.0], ['plask-stor/plask-stor-3', 0.5 + ORD.plask59[1] - 0.01, 0.25]],
     bild: 'En gång till: en kort ansats på *"En gång till"*, sedan rakt upp och ner i pölen, lite högre', ljudtext: 'hopp-mjuk, plask', s: {} },
-  { id: 'r8c', d: 0.4 + L(60) + 1.0, plats: 'Räven i pölen, närbild', malin: [[60, 0.4]], ljud: [['rav-fniss/rav-fniss-3', 0.4 + L(60) + 0.1]],
+  { id: 'r8c', d: 0.4 + L(60) + 1.0, plats: 'Räven i pölen, närbild', malin: [[60, 0.4]], ljud: [[EN ? 'rav-fniss/rav-fniss-1' : 'rav-fniss/rav-fniss-3', 0.4 + L(60) + 0.1]],
     bild: 'Räven skrattar', ljudtext: 'rav-fniss', s: { vy: 'nara', plats: 'pol' } },
   { id: 'r9', d: 0.8 + L(61) + 1.6, plats: 'Uppslaget med himlen', malin: [[61, 0.8]], ljud: [['glitter/glitter-2', 0.8 + ORD.sol[2], 0.6], R('4d', 0.8 + L(61) + 0.4)],
     bild: 'Regnet tunnas ut och slutar, himlen ljusnar. På *"där kommer solen"* går solen upp på himlen och ljuset blir varmt. Räven tittar upp', ljudtext: 'regnet tonar ut, glitter, rav-gullig-4d', s: { vy: 'sol', regn: false } },
