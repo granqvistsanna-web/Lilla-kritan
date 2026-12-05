@@ -72,7 +72,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 
 ## Bygget (2026-12-05)
 
-- **Läget:** musen står till vänster (`KOMPIS` 560, skala `MUSS` 0,58). Katten, månen och mössan ritas till höger (`RITA`, månen och mössan lite högre upp). Månen glider upp till (1650, 300) och tänds; den står kvar där tills leken. Mössan ritas till höger och flyger i en båge till huvudet (i manuset stod "ovanför musen").
+- **Läget:** musen står till vänster (`KOMPIS` 560, skala `MUSS` 0,68; först 0,58, men Sanna tyckte musen var för liten, 2026-12-05). Katten, månen och mössan ritas till höger (`RITA`, månen och mössan lite högre upp). Månen glider upp till (1650, 300) och tänds; den står kvar där tills leken. Mössan ritas till höger och flyger i en båge till huvudet (i manuset stod "ovanför musen").
 - **Natten:** en mörk platta (`#2A2440`, högst 40 %) över väggen och golvet på *"Men det är så mörkt här"*, och ett mjukt gult sken från månen när den tänds. Figurerna och klossarna mörknar inte. Det ljusnar på *"God morgon, musen!"*; månen glider inte ut utan hoppar in på sin kloss i leken.
 - **Mössan:** när den landar tar en mössa i riggens kropp över (framför öronen, riggens y 340, skala 0,82), och när musen drar ner den (38 px) tonas öronen bort under den. I leken lyfter den av huvudet och hoppar in på sin kloss först, sedan musen.
 - **Sömnen:** som musens testfilm: huk, ett litet hopp, sovbilden (`mille-sover.png`, på sidan) byts in i toppen med mössan på huvudet, andas, tre z, och ett hopp upp igen där riggen tar över. Syrsor lågt (0,08) under sömnen.

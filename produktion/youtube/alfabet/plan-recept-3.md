@@ -63,7 +63,7 @@ De nya bokstäverna börjar efter A–E, en i taget i alfabetisk ordning, samma 
 | K | kaninen ✅, kon ✅, katten, kycklingen | | välj en; kon är redan udda i B |
 | L | lammet ✅, lejonet ✅, leoparden ✅ | | |
 | M | musen `musen-mille` ✅ | | |
-| N | nyckelpigan `nyckelpigan-nicke` ✅ | | |
+| N | nyckelpigan `nyckelpigan-nicke` ✅ | | Orden godkända av Sanna 5/12: **nyckelpiga, nyckel, nalle**. Nyckelpigan vill öppna en låst låda (ny kista), bilen ritas fel, nyckeln öppnar, nallen tittar upp. Rosa, `UDDA` 1. Utkast i `abc-n-recept-3/manus.md`, väntar på godkännande |
 | O | – | förslag: ormen (snäll, rund) | |
 | P | pandan `pandan-pim` ✅ | | |
 | R | räven `raven-rut` ✅ | | |

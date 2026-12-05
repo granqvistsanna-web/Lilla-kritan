@@ -55,7 +55,7 @@ const iTeckning = (d, w, h, H, botten) => { const q = H / h; let i = 0;
   return d.replace(/-?\d+(\.\d+)?/g, v => (i++ % 2 ? botten - H + v * q : (v - w / 2) * q).toFixed(1)); };
 const kontur = async (f, ...matt) => iTeckning((await (await fetch(`/assets/${f}-kontur.json`)).json()).d, ...matt);
 // Musen: riggen musen-mille (FOTTER 924), i skalan MUSS. Strecken i riggens 1024-ruta (uttryck.html: ögon, nos, kinder, mun).
-const MUSS = 0.58, MILLE = [1024, 1024, 1024 * MUSS, 252 + (1024 - 924) * MUSS];
+const MUSS = 0.68, MILLE = [1024, 1024, 1024 * MUSS, 252 + (1024 - 924) * MUSS];
 // Katten ur E (katt-abc, från sidan, benen och svansen är egna delar). Månen ur 073 (rekvisita/manen), mössan ur 024 (rekvisita/mossan):
 // mössans teckning har samma skala per bildpixel som mössan på musens huvud (0,82 i riggen), så att den passar när den landar.
 const KATT = ['katt-abc/cut/katt-body', 1024, 1024, 1024 * 420 / 722, 250 + 1024 * 420 / 722 - 866 * 420 / 722];
@@ -72,7 +72,7 @@ const SAKER = {
       ['oga', iTeckning(ell(800, 392, 14, 16), ...KATT.slice(1)), '#3B3431', 12, 0.6],
       ['nos', iTeckning(ifyllt(882, 426, 11, 0.8), ...KATT.slice(1)), '#E98AA0', 10, 0.4],
       ['morrhar', iTeckning('M846 436 L772 425 M848 447 L774 458 M846 458 L790 488', ...KATT.slice(1)), '#3B3431', 7, 0.7]] },
-  mus: { rigg: 'musen-mille', riggSkala: MUSS, platta: ['#F39A70', -10, 540, -0.08], fragaVid: 'oron', fraga: 'p-vem', lang: 'p-mus', kort: 'p-m-m-mus', berom: 'p-mus-m',
+  mus: { rigg: 'musen-mille', riggSkala: MUSS, platta: ['#F39A70', -23, 600, -0.08], fragaVid: 'oron', fraga: 'p-vem', lang: 'p-mus', kort: 'p-m-m-mus', berom: 'p-mus-m',
     streck: [['kontur', await kontur('karaktarer/musen-mille/premium/cut/mille-faceless', ...MILLE), '#7E7468', 15, 6.0],
       ['oron', mi(ell(296, 258, 62, 70) + ' ' + ell(728, 254, 62, 70)), '#E890A6', 12, 1.0],
       ['nosflack', mi(ell(510, 452, 74, 52)), '#CFC6BA', 11, 0.8],

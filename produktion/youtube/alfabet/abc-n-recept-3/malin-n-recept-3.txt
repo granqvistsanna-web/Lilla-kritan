@@ -1,0 +1,51 @@
+p-hej-hej-kort  [warm] Hej hej!
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-n  [happy] Bokstaven Enn!
+n-hej-n  [warm] Hej på dig, Enn!
+n-ska-vi-leka  [curious] Ska vi leka tillsammans, Enn?
+n-ja-vad-kul  [happy] Ja! Då börjar vi!
+n-vad-ritar-nu  [curious] Vad ritar kritan nu?
+p-hmm  [curious] Hmm …
+p-vem  [curious] Vem är det?
+p-nyckelpiga  [happy] En nyckelpiga!
+p-nyckelpiga-n  [warm] Nyckelpiga börjar på Enn!
+n-hej-nyckelpigan  [warm] Hej hej, nyckelpigan!
+n-en-lada  [curious] Titta, en låda!
+n-vad-i-ladan  [curious] Vad finns i lådan?
+n-last  [surprised] Oj! Lådan är låst.
+n-rita-oppna  [playful] Kritan, kan du rita något som öppnar lådan?
+n-vad-sa-du  [curious] Vad säger du, nyckelpigan?
+n-maste-n  [curious] Ska det börja på Enn?
+n-kan-du-kritan  [playful] Hörde du det, kritan?
+p-vad-blir  [curious] Vad blir det?
+p-bil  [curious] Bil?
+p-en-bil  [surprised] Oj, en bil!
+n-busiga  [laughs] Ha ha! Busiga kritan!
+n-bil-kan-inte  [playful] Bilen kan inte öppna lådan!
+p-bil-inte  [warm] Bil börjar inte på Enn.
+p-hej-da-bilen  [warm] Hej då, bilen!
+p-engang  [happy] Vi provar igen!
+n-oppna-pa-n  [playful] Något som öppnar, på Enn, tack!
+p-nyckel  [happy] En nyckel!
+p-ocksa-nyckel  [warm] Nyckel börjar också på Enn!
+n-som-nyckelpiga  [playful] Nyckel … som i nyckelpiga!
+n-klick  [happy] Klick! Lådan är öppen!
+n-tack  [happy] Tack, kritan!
+n-nagon-dar  [curious] Oj! Det är någon i lådan.
+p-nalle  [happy] En nalle!
+p-ocksa-nalle  [warm] Nalle börjar också på Enn!
+n-hej-nallen  [warm] Hej, nallen!
+n-kramar  [warm] Nyckelpigan kramar nallen.
+n-mjuk-nalle  [happy] Vilken mjuk nalle!
+p-nuleker  [happy] Nu leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på nyckelpigan.
+n-var-ar-nyckelpigan  [curious] Var är nyckelpigan nu?
+n-dar-ar-den  [happy] Där är nyckelpigan!
+p-entill  [curious] Här kommer en kloss till!
+p-vilken  [curious] Vilken kloss ska bort?
+p-inte-n  [curious] Vilken börjar inte på Enn?
+n-tre-pa-n  [warm] Nyckelpiga, nyckel, nalle.
+p-alla-n  [happy] Alla tre börjar på Enn!
+p-nu-dansar  [happy] Nu blir det disco!
+n-nyckelpigan-dansar  [happy] Titta, nyckelpigan dansar!
+p-hej-da-slut  [warm] Hej då! Vi ses!

@@ -6,7 +6,7 @@ Sittande, sedd från sidan åt höger: en rund mage, ett runt huvud med två run
 
 **Vald bild (Sanna, 2026-11-05):** v10, `assets/rekvisita/nalle/cut/nalle-v10.png` (minimal krita som gosekaninen, grön rosett i bilden, tjockare vit kant, 18 px). v1–v4 var för lika Bulle, v5–v8 för detaljerade. Nosen finns i bilden; ögonen ritas i kod.
 
-Används i: 007 Bruna sången (på flaket, svaret på frågan, med i sista refrängen "Kotten, nallen, bullen – bruna!").
+Används i: 007 Bruna sången (på flaket, svaret på frågan, med i sista refrängen "Kotten, nallen, bullen – bruna!"). Kritans ABC: N (recept 3), ord 3, framifrån (`cut/nalle-framifran-v1.png`): nallen sitter i kistan och tittar upp över kanten.
 
 ```prompt
 A tiny wonky soft toy teddy bear drawn by a toddler with wax crayons: one lopsided wobbly round blob for the sitting body with a smaller lopsided round blob for the head on top, two small round ears, two tiny stubby nub feet sticking forward, a small round lighter tan blob for the snout and a lighter tan oval patch on the tummy, a small simple green crayon bow at the neck made of two little loops, nothing else. Dark chocolate brown mottled wax crayon, a little uneven and off-balance, extremely minimal and simple shapes, no paws, no stitching, no fur lines, no face, no eyes, no nose, no outline, only a thin chalky white rim around the edge. Seen from the side facing right. Plain pure white background.

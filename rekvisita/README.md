@@ -273,3 +273,5 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Lila cykelhjälmen | [hjalm-lila.md](hjalm-lila.md) | 008 |
 | Lila tulpanen | [tulpan-lila.md](tulpan-lila.md) | 008 |
 | Rampen | [ramp.md](ramp.md) | 008 |
+| Kistan (ABC) | [kista.md](kista.md) | Kritans ABC: N (recept 3) |
+| Nyckeln (ABC) | [nyckel.md](nyckel.md) | Kritans ABC: N (recept 3) |
