@@ -452,7 +452,10 @@ dino.levande.push([t + 0.1, 'vinka', t + 0.5 + D['n-hej-dinon'] + 0.4]); t = sag
 // 3. Viljan: dinon vill hälsa på någon men har ingen dörr att knacka på. Närbild: dinon ser sig om (nyfiken), sedan blir den
 //    lite ledsen. Sedan frågan som kritan svarar på.
 { const t0 = t + 0.3; kamTill(t0, KOMPIS[0] + 60, KOMPIS[1] - 40, 1.7, 0.8);
-  dino.levande.push([t0 + 0.3, 'titta', t0 + 1.0 + D['n-vill-halsa'], 'nyfiken', { rikt: 1, bada: 1 }]);   // tittar åt sidan: var bor någon?
+  if (EN) { const a = t0 + 1.0;   // engelska (6/12): ingen fryst bild på "Aww. Do you want to visit a friend?" (3 s, qa 45,6 s): tittar åt sidan på "Aww.",
+    dino.levande.push([t0 + 0.3, 'titta', a + 1.0, 'nyfiken', { rikt: 1, bada: 1 }]);   // sedan lyser den upp, hoppar till och brummar på "visit a friend?": ja!
+    kanner(a + 1.1, a + D['n-vill-halsa'] + 0.2, 'jatteglad', 'hurra'); dino.hopp.push(a + 1.75); fxf(a + 1.8, BRUM(2), 0.8, { langd: 1.2, fade: 0.3 }); }
+  else dino.levande.push([t0 + 0.3, 'titta', t0 + 1.0 + D['n-vill-halsa'], 'nyfiken', { rikt: 1, bada: 1 }]);   // tittar åt sidan: var bor någon?
   t = sag(t0 + 1.0, 'n-vill-halsa') + 0.4;
   kanner(t - 0.1, t + D['n-ingen-dorr'] + 0.6, 'ledsen', 'blyg');
   t = sag(t, 'n-ingen-dorr') + 0.6;
