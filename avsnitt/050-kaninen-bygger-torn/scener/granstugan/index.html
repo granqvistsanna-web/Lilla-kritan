@@ -69,6 +69,12 @@ const bump = (a, b, t) => (t <= a || t >= b) ? 0 : Math.sin(Math.PI * (t - a) / 
 const lerp2 = (P, Q, k) => [lerp(P[0], Q[0], k), lerp(P[1], Q[1], k)];
 let TT = 0, RAD_L = [], RR = {}, ROSTER = [], DURATION = 0, CUR = null, KZ = 1, BOILZ = null;
 const SVART = 0.6;
+// ?en: engelska versionen (Shannys repliker i roster/kaninen-bygger-torn-en/, rader-en.json, kaninens hej och hej då ur kanin-gullig-en/
+// som 041), 2026-12-06. Rendera med render.mjs --en. ORD (ordtider inne i replikerna) ur rader-en.json; den svenska rader.json saknar
+// ORD och får de svenska tiderna nedan (bråkdelarna av Malins repliker som förut).
+const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';
+const EN_LJUD = { 'kanin-gullig/kanin-hej-1': 'kanin-gullig-en/kanin-hej-1', 'kanin-gullig/kanin-hejda-1': 'kanin-gullig-en/kanin-hejda-2' };
+let ORD = null;
 const ML = n => ROSTER[n - 1][1];
 const MT = (i = 0) => (CUR.malin || [])[i]?.[1] ?? 0;
 const LT = f => (CUR.ljud || []).filter(x => x[0].startsWith(f)).map(x => x[1]);
@@ -293,7 +299,7 @@ function papper(s) {
 // prickar (snö på nosen, 0–1 kvar), drom (0–1), skim: [[x, y, k, R]], iris
 function S(id, tl, d) {
   const glad = F('glad');
-  const fkv = (n) => { const r = MT(), l = ML(n); return { p: r, k: r + l * 0.4, v: r + l * 0.85 }; };
+  const fkv = (n) => { const r = MT(), l = ML(n), o = ORD?.fkv[n] ?? [0, l * 0.4, l * 0.85]; return { p: r + o[0], k: r + o[1], v: r + o[2] }; };
   // fyll … klappa … vänd: hinken från A till tornplatsen B (fot), båge h; ger { hink, klapp, landat }
   const bygg = (A_, B_, h, t) => { const pu = t.p, kp = t.k, vd = t.v, full = del(pu, pu + 0.5, tl);
     const u = del(kp + 0.55, vd, tl), x = lerp(A_[0], B_[0], u), fot = lerp(A_[1], B_[1], u) - h * Math.sin(Math.PI * u), rot = 180 * u;
@@ -314,7 +320,7 @@ function S(id, tl, d) {
       return { kam: 'fonster', hog: 0, k: { pos: STA, f: FB(FB(glad, F('kawaii', { titt: [14, -6] }), tit), 'jatteglad', del(fj - 0.3, fj, tl)), p: PN({ rikt: 0.5 * tit }, nicka(tl, fj - 0.1, 2)) } }; }
     case '4': {   // nickar ordentligt på "ja" och igen på "Det är så kul" (feedback 22/11)
       const ja = LT('kanin-ny/kanin-ny-ja')[0] ?? 0.1;
-      return { kam: 'nara', hog: 0, k: { pos: STA, f: F('jatteglad'), p: PN({ oron: [-6 * Math.sin(tl * 7) * bump(2.2, 3.6, tl), 6 * Math.sin(tl * 7) * bump(2.2, 3.6, tl)] }, nicka(tl, ja - 0.05, 3), nicka(tl, 2.35, 2)) } }; }
+      return { kam: 'nara', hog: 0, k: { pos: STA, f: F('jatteglad'), p: PN({ oron: [-6 * Math.sin(tl * 7) * bump(2.2, 3.6, tl), 6 * Math.sin(tl * 7) * bump(2.2, 3.6, tl)] }, nicka(tl, ja - 0.05, 3), nicka(tl, MT() + (ORD?.kul ?? 2.05), 2)) } }; }
     case '5': { const l = del(MSLUT() - 0.2, MSLUT() + 0.4, tl); return { kam: 'kaninHalv', hog: 0, k: { pos: STA, f: FB(glad, F('nyfiken'), del(0, 0.5, tl)), p: P({ luta: 4 * l, oron: [10 * l, -6 * l] }) } }; }
 
     case '6': { const upp = del(0, 0.8, tl); return { kam: 'hel', hog: 0, k: { pos: STA, f: FB(glad, F('glad', { titt: [0, -14] }), upp), p: P({ upp: 0.3 * upp }) } }; }
@@ -393,7 +399,7 @@ function S(id, tl, d) {
       const [x, fot, rot] = tl < re ? [lerp(T3[0], 1060, lyft), lerp(T3[1], 120, lyft), 180 - 90 * lyft] : [HINK[0], lerp(220, MARK, ner), 90 * (1 - ner)];
       return { kam: tl < re ? 'tornH' : 'nara', hog: 1, n: 3, tv: [0, 0, bump(0.3, 1.8, tl)], hink: [[x, fot, 200], rot, 0, tl < re ? T3[1] : MARK], spade: 'tass',
         k: { pos: VID, f: FB(FB(glad, F('forvanad', { titt: [14, -6] }), del(0.1, 0.4, tl)), 'jatteglad', del(fj - 0.2, fj + 0.1, tl)), p: PN({ rikt: 0.4 * (1 - del(re, re + 0.3, tl)) }, nicka(tl, fj, 2)) } }; }
-    case '25b': { const j = MT() + 1.8, inn = del(j, j + 0.5, tl), ut = del(d - 1.3, d - 0.2, tl), dr = inn * (1 - ut);   // tonar över på "julgran" (QA 27/11), står kvar, tonar tillbaka
+    case '25b': { const j = MT() + (ORD?.gran ?? 1.8), inn = del(j, j + 0.5, tl), ut = del(d - 1.3, d - 0.2, tl), dr = inn * (1 - ut);   // tonar över på "julgran" (QA 27/11), står kvar, tonar tillbaka
       return { kam: 'hel', hog: 1, n: 3, tornO: 1 - dr, drom: dr, spade: 'tass', k: { pos: VID, f: FB(glad, F('kawaii', { titt: [14, -10] }), del(j - 0.1, j + 0.4, tl)), p: P({ rikt: 0.4, luta: 3 * dr }) } }; }
     // kritan ritar ljuset (RIT[3]) 0,4 s in i rad 26, väntar bredvid lyktan och flyger ut i rad 30; ljuset fylls i rad 28
     case '26': return { kam: 'halv', hog: 1, n: 3, spade: 'tass', k: { pos: VID, f: F('nyfiken', { titt: [14, 6] }), p: P({ rikt: 0.4 }) } };
@@ -516,8 +522,8 @@ const MUSIK = 'assets/ljud/musik/jul/karol-up-on-the-housetop-slinga.m4a';   // 
 function ljud() {
   const ut = [];
   for (const r of RAD_L) {
-    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/kaninen-bygger-torn/${ROSTER[n - 1][0]}.m4a`, vol: 1.0 });
-    for (const [f, o] of r.ljud || []) if (f) ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: VOL(f), ...(/^krita-ritar/.test(f) ? { loop: true, langd: RITLANGD[r.id] ?? 2, fade: 0.4 } : /^bjallror/.test(f) ? { langd: 2.6, fade: 1.4 } : /^knarr/.test(f) && r.id === '1' ? { langd: 0.45, fade: 0.2 } : {}) });
+    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/kaninen-bygger-torn${X}/${ROSTER[n - 1][0]}.m4a`, vol: 1.0 });
+    for (const [f, o] of r.ljud || []) if (f) ut.push({ t: r.s + o, fil: E + (EN && EN_LJUD[f] || f) + '.m4a', vol: VOL(f), ...(/^krita-ritar/.test(f) ? { loop: true, langd: RITLANGD[r.id] ?? 2, fade: 0.4 } : /^bjallror/.test(f) ? { langd: 2.6, fade: 1.4 } : /^knarr/.test(f) && r.id === '1' ? { langd: 0.45, fade: 0.2 } : {}) });
   }
   ut.push({ t: 0.2, fil: MUSIK, vol: 0.16, langd: DURATION - 0.2, loop: true, fadeIn: 1.5, fade: 3.0 });
   return ut.filter(c => c.t < DURATION);
@@ -546,8 +552,8 @@ window.ready = (async () => {
     KONTUR[n] = await (await fetch(R + f)).json();
   window.kant?.lagg(G); window.kant?.lagg($('saker'), { andel: 0.01 }); window.kant?.lagg($('sakerBak'), { andel: 0.01 });
   BL = skapaBlinka(50);
-  const { RADER, ROST } = await (await fetch('/avsnitt/050-kaninen-bygger-torn/scener/rader.json')).json();
-  ROSTER = ROST; let acc = 0;
+  const { RADER, ROST, ORD: ord } = await (await fetch(`/avsnitt/050-kaninen-bygger-torn/scener/rader${X}.json`)).json();
+  ROSTER = ROST; if (ord) ORD = ord; let acc = 0;
   RAD_L = RADER.map(r => { const s = acc; acc += r.d; return { ...r, s }; }); RR = Object.fromEntries(RAD_L.map(r => [r.id, r]));
   DURATION = acc + SVART; window.DURATION = DURATION;
   // kritans ritningar (absoluta tider ur raderna): spaden på papperet, hinken och spaden i snön, ljuset i glipan

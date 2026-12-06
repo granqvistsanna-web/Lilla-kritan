@@ -1,0 +1,40 @@
+01-kritan-ritar  [warm] Here comes the crayon.
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+03-en-spade  [surprised] Oh! A shovel!
+04-hej-kaninen  [happy] Hello, little bunny!
+05-vad-glad  [laughs] Look how happy you are!
+06-julafton-i-morgon  [curious] Is it because tomorrow is Christmas Eve?
+07-ja-saklart  [happy] Of course! It's so much fun.
+08-vad-gora-i-dag  [curious] So what should we do today?
+09-sa-mycket-sno  [happy] Whoa, look at all the snow!
+10-graver-du  [curious] Are you digging with your paws?
+11-sno-pa-nosen  [surprised] Whoops! Snow on your nose! [laughs]
+12-med-tassar  [chuckles] Hmm. Paws aren't so good for digging.
+13-vad-gor-vi-nu  [curious] Hmm… what can we do?
+14-kritan-ritar-nagot  [warm] Look. The crayon is drawing something.
+15-en-hink-varsagod  [happy] A bucket! And a shovel! Here you go, little bunny.
+16-tack-kritan  [happy] Thank you, crayon!
+17-kaninen-tackar  [warm] The bunny says thank you, too.
+18-nu-bygger-vi  [cheerful] Let's build a tower!
+19-fyll-klappa-vand-1  [happy] Fill… pat… flip!
+20-ett-torn-1  [happy] Ta-da! A tower!
+21-och-igen  [cheerful] One more!
+22-fyll-klappa  [happy] Fill… pat.
+23-sag-vand  [warm] Can you say "flip"?
+24-vand-torn-till  [happy] Flip! Another tower!
+25-var-ar-kaninen  [laughs] Oh! Where's the bunny?
+26-tittut  [happy] Peekaboo! There you are!
+27-hogst-upp  [curious] Two towers. And one more… way up on top?
+28-fyll-klappa-vand-3  [happy] Fill… pat… flip!
+29-torn-pa-tornen  [surprised] Whoa! A tower on top of the towers!
+30-som-en-julgran  [warm] Oh… it looks just like a Christmas tree!
+31-kritan-ritar-igen  [curious] Oh, look! The crayon is drawing again.
+32-titta-noga  [curious] Look closely. Can you guess?
+33-ett-ljus  [happy] A candle! And it's glowing!
+34-en-snolykta  [warm] A snow lantern!
+35-tack-kritan-2  [happy] Thank you, crayon!
+36-rakna-tornen  [cheerful] Let's count the towers! One… two… three!
+37-snart-jul  [warm] Christmas is almost here!
+38-hoppar-runt-lyktan  [laughs] Hopping all around the lantern! Hop! … Hop!
+39-hej-da-kaninen  [happy] Bye-bye, little bunny!
+40-vi-ses-snart  [warm] Merry Christmas! See you soon!
