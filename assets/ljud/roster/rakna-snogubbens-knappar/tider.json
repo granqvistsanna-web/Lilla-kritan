@@ -153,5 +153,44 @@
  },
  "41-inte-ensam": {
   "d": 2.257
+ },
+ "42-rod-halsduk": {
+  "d": 2.661
+ },
+ "43-tva-armar": {
+  "d": 1.44
+ },
+ "44-morot-nasa": {
+  "d": 1.821
+ },
+ "45-tva-ogon": {
+  "d": 1.613
+ },
+ "46-vad-saknas": {
+  "d": 1.28
+ },
+ "47-knappar-av-stenar": {
+  "d": 2.64
+ },
+ "48-sen-ar-den-klar": {
+  "d": 1.975
+ },
+ "49-fem-ja-fem": {
+  "d": 2.8
+ },
+ "50-ensam-kompisar": {
+  "d": 3.839
+ },
+ "51-kan-inte-pipa": {
+  "d": 2.96
+ },
+ "52-ont-i-halsen": {
+  "d": 1.847
+ },
+ "53-lata-som-fagel": {
+  "d": 2.398
+ },
+ "54-dar-kommer-kompisarna": {
+  "d": 1.525
  }
 }

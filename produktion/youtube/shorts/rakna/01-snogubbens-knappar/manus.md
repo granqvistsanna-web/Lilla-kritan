@@ -13,6 +13,63 @@ Första provet av den nya räkneformen (Sanna 2026-12-05: *"current räkna is to
 | 6a · Stillbilder | omgång 4 kollade av Claude (se nedan). Omgång 3 (5/12 kväll): fåglarna landar och räknas i trädet (närbild), hej då med kaninen och fåglarna i bild, "Hur många knappar ska snögubben få?" före ritandet, närbilder i introt, snöhögen med knappen längre bort, lätt snöfall, fyra granar till. Snöflingorna att räkna provades och togs bort ("not very clear"). Omgång 2 (16:9, intro, räknaren, fåglarna) var godkänd | `scen/` |
 | 6b · Förhandsvisning | ⏳ väntar på Sanna: omgång 4, 16:9 `--snabb`, 110,3 s, första räkningen (rad `rita`) börjar 29,1 s. Förra versionen i `scen/aldre/scen-fore-ideer.mp4`. Omgång 3: ca 100 s, kaninens ljud ett i taget (aldrig ovanpå varandra eller under Malin). Omgång 2 (85,4 s) var godkänd | `scen/scen.mp4`, `scen/scen-qa.jpg` |
 
+## Omgång 6 (förslag 6/12): kaninen kommer på knapparna, fåglarna räknas
+
+**Inspelad 6/12 (Sanna: "Ja, spela in"):** 13 repliker i [`rost-6.txt`](rost-6.txt), v4, Malin (`--rost zyfJspwEDo0sxPeFmtsn --sprak sv`), whisper rätt på alla, `qa-scen.py --rost` utan fel, längderna i `tider.json`. [`provlyssna-6.m4a`](provlyssna-6.m4a) har alla repliker i filmens ordning med 0,6 s mellan (93,5 s). Scenen är inte ombyggd än.
+
+Sanna 6/12 (feedback på omgång 5): *"first malin should not suggest knappar, bunny should say it. maybe first note what snögubbe has, a red halsduk, arms, nose carrot eyes. whats missing. right, knappar av stenar sen är den klar. hur många knappar ska den ha då? kaninen föreslår fem … gör det mer tydligt att fågeln inte kan göra läten. och att kaninen försöker låta som en fågel och räkna fåglarna istället för en till en till flera gånger. och kalla fågelns familj kompisar istället."*
+
+**Vad som ändras**
+
+- **Snögubben gås igenom först.** Efter *"Vad fin!"* pekar Malin ut det snögubben har, en sak i taget med en kort glimt på saken när den sägs (bilden på orden): halsduken, armarna, moroten, ögonen. Sedan *"Vad saknas?"* och kaninen pratar och pekar på magen. Malin föreslår aldrig knappar (01 och 20 används inte längre).
+- **Kaninen föreslår fem.** *"Hur många knappar ska snögubben få?"*, kaninen svarar med fem små ljud (eller sträcker upp tassen), Malin: *"Fem? Ja, fem knappar!"*. Sedan räkningen som förut.
+- **Fågeln kan inte pipa, tydligare.** Fågeln försöker två gånger: ett hest *krr*, sedan ett ännu mindre. *"Oj! Fågeln kan inte pipa."* · *"Den har ont i halsen."*
+- **Kaninen försöker låta som en fågel.** Malin frågar, kaninen sätter tassarna vid munnen och blåser, det blir kaninens eget ljud. *"Det låter som en kanin!"* (34, som förut).
+- **Kompisar, inte familj.** 31 spelas in igen med *"kompisar"*. *"Hela familjen!"* (40) och *"Där kommer en fågel!"* / *"En till!"* (38, 39) används inte.
+- **Fåglarna räknas.** Fyra fåglar landar i trädet en i taget (var och en piper, inga ord), den lilla fågeln flyger dit, *"Där kommer kompisarna!"* kommer när den första landar, och när alla fem sitter: *"Ett. Två. Tre. Fyra. Fem."* (02–06) med räknaren i hörnet, *"Fem fåglar!"* (23).
+
+**Så går det till**
+
+| Rad | Bild | Malin |
+|---|---|---|
+| oppna, hej, gjort, fin | Som omgång 5 | Hej kaninen! · Har du gjort en snögubbe? · Vad fin! |
+| har | `nara`, glimt på varje sak när den sägs | Snögubben har en röd halsduk. · Och två armar. · En morot till näsa. · Och två ögon. |
+| saknas | Kaninen tittar, funderar, pratar och pekar på magen | Vad saknas? · Vad sa du? · Just det! Knappar av stenar. · Sen är snögubben klar. |
+| hurmanga | Kaninen funderar, svarar med fem små ljud, kritan kommer in | Hur många knappar ska snögubben få? · Fem? Ja, fem knappar! |
+| rita, fem | Som omgång 5 | Ett … Fem. · Fem knappar! |
+| fagel | Som omgång 5 | Oj, vem är det? · Hej, fågeln! |
+| ledsen | Som omgång 5 | Är fågeln ledsen? · Fågeln är ensam. Den vill ha sina kompisar. |
+| ropa | Fågeln öppnar näbben: *krr*. Försöker igen: ännu mindre *krr* | Ska du ropa på dem? · Oj! Fågeln kan inte pipa. · Den har ont i halsen. |
+| kanin | Kaninen tittar upp, tassarna vid munnen, blåser: kaninljud. Fågeln tittar förvånat | Kan kaninen låta som en fågel? · Det låter som en kanin! |
+| pipa, blasa, svar | Som omgång 5 | Kritan ritar en pipa! · Pip-pip! Den låter som en fågel! · Oj! Någon svarar! |
+| kompisar | Klipp till trädet. Fyra fåglar landar en i taget och piper, den lilla flyger dit. Räknaren 1–5 | Där kommer kompisarna! · Ett … Fem. · Fem fåglar! |
+| fira, hejda, stang | Som omgång 5 | Nu är fågeln inte ensam. · Hej då, snögubben! · Hej då, kaninen! Hej då, fåglarna! |
+
+**Malins nya repliker (v4, en fil per replik, [`rost-6.txt`](rost-6.txt))**
+
+```
+42-rod-halsduk  [happy] Snögubben har en röd halsduk.
+43-tva-armar  [happy] Och två armar.
+44-morot-nasa  [happy] En morot till näsa.
+45-tva-ogon  [happy] Och två ögon.
+46-vad-saknas  [curious] Vad saknas?
+47-knappar-av-stenar  [happy] Just det! Knappar av stenar.
+48-sen-ar-den-klar  [warm] Sen är snögubben klar.
+49-fem-ja-fem  [curious] Fem? [happy] Ja, fem knappar!
+50-ensam-kompisar  [warm] Fågeln är ensam. Den vill ha sina kompisar.
+51-kan-inte-pipa  [surprised] Oj! Fågeln kan inte pipa.
+52-ont-i-halsen  [warm] Den har ont i halsen.
+53-lata-som-fagel  [curious] Kan kaninen låta som en fågel?
+54-dar-kommer-kompisarna  [happy] Där kommer kompisarna!
+```
+
+Återanvänds: 02–07, 15–19, 23, 24, 25, 28, 29, 30, 32, 34–37, 41. Används inte längre: 01, 20, 21, 31, 33, 38, 39, 40.
+
+**Öppet (Sannas val)**
+
+1. **Knappar av stenar:** ska kritan rita grå stenar (som 064:s stenar) i stället för de röda knapparna? Röda syns bättre i mobilen; grå stämmer med repliken.
+2. Kaninens svar på *"Hur många?"*: fem små ljud, eller tassen upp med ett ljud?
+
 ## Omgång 5 (förslag 6/12): mindre räkning, mer berättelse
 
 **Byggd 6/12 (Sanna: "Yes, record and build").** Rösten: 14 nya repliker i [`rost-5.txt`](rost-5.txt), v4, Malin, whisper rätt på alla (38 ändrad till *"Där kommer en fågel!"*: *"Där kommer en!"* hördes som *"Där kommer den!"*). Fågelns hesa krr är `fagel-hes/fagel-hes-1` (ur `fagel-pip-4`, sänkt, tremolo, filtrerad). Scenen: raderna `hurmanga`, `hopp`, `hoppsan`, `gissa`, `fyra`, `var`, `dar`, `fem2`, `faglar`, `igen` och snöhögen är borta; nya rader `fagel`, `ledsen`, `ropa`, `kanin`, `pipa`, `blasa`, `svar`, `familj`, `fira`. 110,8 s. Förra filmen i `scen/aldre/scen-omgang4.mp4`, koden i git.

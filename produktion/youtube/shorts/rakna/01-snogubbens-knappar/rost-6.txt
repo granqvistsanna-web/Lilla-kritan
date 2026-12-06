@@ -1,0 +1,13 @@
+42-rod-halsduk  [happy] Snögubben har en röd halsduk.
+43-tva-armar  [happy] Och två armar.
+44-morot-nasa  [happy] En morot till näsa.
+45-tva-ogon  [happy] Och två ögon.
+46-vad-saknas  [curious] Vad saknas?
+47-knappar-av-stenar  [happy] Just det! Knappar av stenar.
+48-sen-ar-den-klar  [warm] Sen är snögubben klar.
+49-fem-ja-fem  [curious] Fem? [happy] Ja, fem knappar!
+50-ensam-kompisar  [warm] Fågeln är ensam. Den vill ha sina kompisar.
+51-kan-inte-pipa  [surprised] Oj! Fågeln kan inte pipa.
+52-ont-i-halsen  [warm] Den har ont i halsen.
+53-lata-som-fagel  [curious] Kan kaninen låta som en fågel?
+54-dar-kommer-kompisarna  [happy] Där kommer kompisarna!
