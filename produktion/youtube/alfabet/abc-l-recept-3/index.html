@@ -73,7 +73,7 @@ const SAKER = {
       ['mule', iTeckning(ell(796, 293, 82, 56), ...KO.slice(1)), '#D9788A', 13, 0.8],
       ['oga-l', iTeckning(ifyllt(770, 187, 8, 1.1), ...KO.slice(1)), '#3B3431', 11, 0.4],
       ['oga-r', iTeckning(ifyllt(838, 177, 8, 1.1), ...KO.slice(1)), '#3B3431', 11, 0.4]] },
-  lamm: { rigg: 'lammet-ludde', riggSkala: LS, platta: ['#7FC3E8', -20, 560, -0.08], fragaVid: 'nos', fraga: 'p-vem', lang: 'p-lamm', kort: 'p-l-l-lamm', berom: 'p-lamm-l',
+  lamm: { rigg: 'lammet-ludde', riggSkala: LS, platta: ['#7FC3E8', -20, 560, -0.08, '#B5D9EE'], fragaVid: 'nos', fraga: 'p-vem', lang: 'p-lamm', kort: 'p-l-l-lamm', berom: 'p-lamm-l',
     streck: [['kontur', await kontur('karaktarer/lammet-ludde/premium/ludde-faceless', ...LUDDE), '#A8806A', 15, 6.0],
       ['ora-l', await kontur('karaktarer/lammet-ludde/premium/ludde-ear-l', ...LUDDE), '#D98F8A', 12, 0.8],
       ['ora-r', await kontur('karaktarer/lammet-ludde/premium/ludde-ear-r', ...LUDDE), '#D98F8A', 12, 0.8],
@@ -881,9 +881,9 @@ function fdans(t) {
     const H = hopp.map(h => fdHopp(u - h - i * 0.03)); let hj = 70 * sk * Math.max(...H.map(v => v[0])), str = H.reduce((v, w) => v + w[1], 0), dx = 0;
     if (kom) { const k = u - fran, m = clamp(k / 0.74);   // två mjuka skutt in från vänster på "Nu kommer"
       dx = -1250 * (1 - m) ** 1.5; hj += 110 * Math.abs(Math.sin(2 * Math.PI * m)); str -= 0.06 * bage((k - 0.31) / 0.16) + 0.06 * bage((k - 0.72) / 0.26); }
-    const px = lerp(x, x2, inUt(clamp((u - hopp[0] + 0.12) / 0.46))) + dx + 26 * sk * gung, luft = clamp(1 - hj / 60);
+    const px = lerp(x, x2, inUt(clamp((u - hopp[0] + 0.12) / 0.46))) + dx + 13 * sk * gung, luft = clamp(1 - hj / 60);
     const sy = sk * p * (1 - 0.035 * tyngd * luft + str), sx = sk * p * (1 + 0.025 * tyngd * luft - 0.5 * str);
-    F.g.setAttribute('transform', `translate(${px.toFixed(1)} ${(y - hj).toFixed(1)}) rotate(${(5 * gung).toFixed(2)}) skewX(${(-4 * efter).toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(0 ${-FD_FOT})`);
+    F.g.setAttribute('transform', `translate(${px.toFixed(1)} ${(y - hj).toFixed(1)}) rotate(${(2.5 * gung).toFixed(2)}) skewX(${(-2 * efter).toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(0 ${-FD_FOT})`);
     for (const [k, v] of Object.entries({ cx: px + sk * p * (fot[0] + fot[1]) / 2, cy: y + 4, rx: sk * p * (170 + (fot[1] - fot[0]) / 2) * (1 - hj / 400), ry: 50 * sk * p, opacity: clamp(1 - hj / 260) })) F.sk.setAttribute(k, v.toFixed(3));
     const blundar = (u + 1 + i * 0.4) % 2.6 > 2.44;
     for (const [oga, glimt] of F.ogon) { oga.setAttribute('cy', hy); oga.setAttribute('ry', R); oga.style.display = glimt.style.display = blundar ? 'none' : ''; }
@@ -917,8 +917,8 @@ function kulaSnurr(t) {
     e.setAttribute('d', `M${X(r0, f0).toFixed(1)} ${y0.toFixed(1)}L${X(r0, f1).toFixed(1)} ${y0.toFixed(1)}L${X(m, f1).toFixed(1)} ${ym.toFixed(1)}L${X(r1, f1).toFixed(1)} ${y1.toFixed(1)}L${X(r1, f0).toFixed(1)} ${y1.toFixed(1)}L${X(m, f0).toFixed(1)} ${ym.toFixed(1)}Z`);
   }
 }
-function disco(t, ut) {
-  const inn = inUt(del([DISCO[0] - 0.3, DISCO[0] + 0.9], t)) * (1 - inUt(del([DISCO[1] - 0.4, DISCO[1] + 0.8], t)));
+function disco(t, ut) {   // discot slås på rakt på första slaget, ingen toning (ABC-l3 4:13, Sanna 2026-12-06); bokstäverna i lila gungar hälften så mycket ("wiggle too aggressive")
+  const inn = (t >= DISCO[0] ? 1 : 0) * (1 - inUt(del([DISCO[1] - 0.4, DISCO[1] + 0.8], t)));
   const d = t - MUSIK_DISCO + 32 * SLAG, takt = Math.floor(d / (4 * SLAG)), kb = clamp((d - takt * 4 * SLAG) / 0.6);
   rutG.style.display = kaglaG.style.display = inn > 0 ? '' : 'none';
   const tk = d / (4 * SLAG) - takt, bg = Math.sin(Math.PI * clamp(tk)) ** 2;   // tändningen: en mjuk båge över takten
