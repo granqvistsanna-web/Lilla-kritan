@@ -2,7 +2,7 @@
 
 Förslag, inte godkänt.
 
-**Läge 2026-12-06 (sparat till senare):** de fyra testtitlarna (020, 021, 028, 058) står i respektive `youtube.md` men är **inte bytta på YouTube**. Claude in Chrome var inte anslutet. Nästa steg: byt dem i YouTube Studio (video-id: 020 3x3jkDgNNTs, 021 b526lG6ptUA, 028 Frmw_b7umAg, 058 5rRZAtm72b0) och skriv datumet under Test nedan. De övriga 24 väntar på testet.
+**Läge 2026-12-06:** de fyra testtitlarna (020 3x3jkDgNNTs, 021 b526lG6ptUA, 028 Frmw_b7umAg, 058 5rRZAtm72b0) är **bytta på YouTube 2026-12-06** (kontrollerat i Studio). De övriga 24 väntar på testet.
 
 ## Mönster
 
@@ -78,7 +78,7 @@ Förslag, inte godkänt.
 
 - "Julkalender för barn på svenska" ersätter "Lilla Kritans julkalender", och kanalnamnet står sist som överallt annars.
 - Lucka 1–6 är redan ute. Lucka 7–24 är schemalagda (N dec kl. 05:00) och kan bytas innan de går ut, så att de har rätt titel från start.
-- **Införda i `julkalender-youtube.md` 2026-12-06** (bara titelraderna, beskrivningarna har kvar "Lilla Kritans julkalender"). Inte bytta på YouTube än.
+- **Införda i `julkalender-youtube.md` 2026-12-06** (bara titelraderna, beskrivningarna har kvar "Lilla Kritans julkalender"). **Lucka 7–24 bytta på YouTube 2026-12-06.** Lucka 1–6 (redan ute) har kvar de gamla titlarna.
 - Inte del av A/B-testet: julkalendern är säsong, och "julkalender för barn" är det ord folk söker på i december.
 
 | Lucka | Nu | Förslag | Tecken |
@@ -110,7 +110,7 @@ Förslag, inte godkänt.
 
 ## Test
 
-1. Byt först 4 titlar: 020 och 028 (barnprogram), 021 och 058 (tecknat). Införda i `youtube.md` 2026-12-06; skriv här vilket datum de byts på YouTube: ____
+1. Byt först 4 titlar: 020 och 028 (barnprogram), 021 och 058 (tecknat). Införda i `youtube.md` 2026-12-06; bytta på YouTube 2026-12-06
 2. Vänta 2–3 veckor.
 3. Jämför visningar från YouTube-sökning (Studio → Analys → Räckvidd) mot tiden före bytet och mot de andra bilderböckerna.
 4. Byt resten med det ord som vann. Ämnesorden (pottträning, godnattsaga, borsta tänderna …) behålls oavsett.
