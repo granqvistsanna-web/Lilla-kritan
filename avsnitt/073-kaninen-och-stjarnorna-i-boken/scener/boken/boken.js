@@ -6,15 +6,17 @@
 // (ogon_vaken.py, ögonen i kod). Sovande figurer ligger alltid ner, aldrig stående.
 import * as THREE from 'three';
 import { SIDA, duk, tex } from '/produktion/three-rum/popupbok/bok-parm.js';
-import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, lad, kontur, vik, stall, PARM, SLUTET, fallning, figurKort, renaOgon, vink, kritan,
+import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, lad, bild, ruta, kontur, vik, stall, PARM, SLUTET, fallning, figurKort, renaOgon, vink, kritan,
   ljuset, djupskarpa, kamera, starta } from '/produktion/three-rum/popupbok/uppslag.js';
-import { STJ as STJ_P, MANE, STJARNA, TACKE, KANTACKE, KANLIGG, TACKEH, TACKPOS, TACKH, FALLBANA, FH, PLATS, FAGEL, EKORRE, SPAR, MW, MD, BO, BOPOS, BOUPP, BOTRAD, HAL, TRAD, byggUppslaget } from '../../storyboard/uppslaget.js';
+import { NY, MAN, STJ as STJ_P, MANE, STJARNA, TACKE, KANTACKE, KANLIGG, TACKEH, TACKPOS, TACKH, FALLBANA, FH, PLATS, FAGEL, EKORRE, SPAR, MW, MD, BO, BOPOS, BOUPP, BOTRAD, HAL, TRAD, byggUppslaget } from '../../storyboard/uppslaget.js';
 
 const RM = await import('../../storyboard/rader.mjs');
 const RD = rader(RM), { RAD, RR, S, MAL, LN, DURATION, rad, GLES, MATTA, ROSTMAPP, ANSATS, ORD } = RD, N = RM.N, FALLTID = RM.FALL;
 const M = (id, rid = id) => MAL(id, N(rid)), SV = (id, rid = id) => M(id, rid) + LN(N(rid)) + 0.2, slut = id => S(id) + RR[id].d;   // Malins replik i raden; djurets svar 0,2 s efter
 const SC = scenen(), { scen, cam } = SC, U = await byggUppslaget(scen);
-const { MANEN, MANE_R, STJARNOR, STJ_R, FALLSTJ, MARK, MARKEN, SPAREN, SPARLJUS, TRADET, STENEN, STUBBEN, FAGELN, EKORREN, TACKET, TACKE_R, BOET, BOFRAM, BO_R, HALET, HALT } = U;
+const { MANEN, MANE_R, STJARNOR, STJ_R, FALLSTJ, MARK, MARKEN, SPAREN, SPARLJUS, TRADET, STENEN, STUBBEN, FAGELN, EKORREN, TACKET, TACKE_R, BOET, BOFRAM, BO_R, HALET, HALT, HALO } = U;
+// Fix 6, stillbildsprov (inte standard): ?prov=armar ger kaninen en vilopose med armarna 30° snett nedåt, lyfta bara i gesterna. Sanna väljer
+const ARMPROV = new URLSearchParams(location.search).get('prov') === 'armar', VILA = -30;
 
 // ---- kaninen: riggen på ett kort, och de två liggande bilderna (sover = slutna ögon, vaken = ögonen i kod) ----
 const L = await v2rigg('kaninen-kanel'), FOT = L.FOTTER || 947, TOPP = 31, G = L.figur(512, FOT, 1, $('figurer'));
@@ -28,6 +30,51 @@ for (const k of [LIGGER, UNDER, TACKET]) { k.m.material.transparent = true; k.m.
 for (const k of [LIGGER, UNDER, TACKET]) { Object.assign(k.m.material, { emissive: new THREE.Color(0.3, 0.3, 0.3), emissiveMap: k.m.material.map }); k.m.material.needsUpdate = true; }
 const [MANE_OJ, MANE_GLAD] = await Promise.all(['-oj', '-glad'].map(x => lad(MANE + x + '.png'))), MANE_N = MANEN.material.map;   // månens reaktion (kod/ansikten.py)
 const FAGEL_SOVER = await lad('/assets/rekvisita/smafaglar/cut/fagel-rod-hel-sover.png'), FAGEL_VAKEN = FAGELN.m.material.map;   // kod/ansikten.py
+// ---- Fix 7 (Sanna 2026-12-06 3:17 "polish bunny in sleeping position, make mouth animated and breathing animation and rig ears too") ----
+// De liggande bilderna riggas utan nya bilder. Varje bildruta ritas uttrycksbilden på en duk, munnen täcks med nosens lapp
+// (kod/ligg_mun.py) och ritas i kod: öppnas på kaninens ljud (brr, tack, hej då), bred på mmm, en liten andning när den sover.
+// Öronen och andningen görs i materialet: bildens px förskjuts mjukt. Öronen vrids runt sin rot (roten står still, spetsen rör sig mest,
+// huvudet, kroppen och täcket följer aldrig med) och kroppen/täcket höjs och sänks bakom huvudet. Mått i originalbildens px (1846 × 1333,
+// samma i båda bilderna), provade i Python innan. Öronen vrids mest bakåt (medurs): uppåt klipps spetsen av bildens kant
+const [RAW_L, RAW_T, LAPP_L, LAPP_T] = await Promise.all([KANLIGG, KANTACKE, KT + 'rigg/kanin-ligger-munlapp.png', KT + 'rigg/kanin-tacke-munlapp.png'].map(bild));
+const LIGG_GLSL = (R, W, H) => `
+uniform vec2 uOra; uniform float uAndas;
+vec2 liggUv(vec2 uv) {
+  vec2 p = vec2(uv.x * ${W}.0, (1.0 - uv.y) * ${H}.0) + vec2(${R.ox}.0, ${R.oy}.0);   // originalbildens px, y nedåt
+  float fri = smoothstep(0.97, 1.05, length((p - vec2(385.0, 790.0)) / vec2(350.0, 352.0)));   // huvudet står still
+  vec2 rA = vec2(310.0, 490.0), dA = normalize(vec2(330.0, -430.0)), rB = vec2(640.0, 500.0), dB = normalize(vec2(400.0, -320.0));
+  vec2 qA = p - rA, qB = p - rB;
+  float cA = qA.x * dA.y - qA.y * dA.x, cB = qB.x * dB.y - qB.y * dB.x;   // avståndet från örats axel (negativt: kroppens sida)
+  float wA = smoothstep(0.05, 0.6, dot(qA, dA) / 542.0) * (1.0 - smoothstep(170.0, 260.0, abs(cA)));
+  float wB = smoothstep(0.05, 0.6, dot(qB, dB) / 512.0) * (1.0 - smoothstep(170.0, 260.0, cB)) * smoothstep(-150.0, -115.0, cB);
+  float val = smoothstep(-40.0, 40.0, abs(cB) - abs(cA)); wA *= val * fri; wB *= (1.0 - val) * fri;
+  float vA = -uOra.x * wA, vB = -uOra.y * wB;
+  vec2 s = p + (mat2(cos(vA), sin(vA), -sin(vA), cos(vA)) * qA - qA) + (mat2(cos(vB), sin(vB), -sin(vB), cos(vB)) * qB - qB);
+  s.y += uAndas * smoothstep(650.0, 1050.0, p.x) * smoothstep(380.0, 480.0, p.y) * max(0.0, 1325.0 - p.y);   // kroppen andas
+  return vec2((s.x - ${R.ox}.0) / ${W}.0, 1.0 - (s.y - ${R.oy}.0) / ${H}.0);
+}`;
+function ritaMun(q, R, { o = 0, w = 1, lyft = 0 }) {   // munnen i kod: stjälken från nosen, de två bågarna (ω) och en öppning under
+  q.save(); q.translate(310 - R.ox, 1008 - R.oy); q.strokeStyle = q.fillStyle = '#2C1816'; q.lineWidth = 10; q.lineCap = q.lineJoin = 'round';
+  if (o > 0.005) { const rx = 13 + 9 * o, ry = 2 + 20 * o, cy = 3 + ry; q.beginPath(); q.ellipse(2, cy, rx, ry, 0, 0, 7); q.fill();
+    if (o > 0.15) { q.save(); q.clip(); q.fillStyle = '#E27882'; q.beginPath(); q.ellipse(2, cy + ry * 0.8, rx * 0.7, ry * 0.55, 0, 0, 7); q.fill(); q.restore(); } }
+  const d = 1 - 0.4 * k01(o / 0.5);   // bågarna planare när munnen är öppen
+  q.beginPath(); q.moveTo(0, -36); q.lineTo(0, 0); q.moveTo(-63 * w, -23 - lyft); q.quadraticCurveTo(-25 * w, 36 * d - lyft * 0.3, 0, 0);
+  q.quadraticCurveTo(33.5 * w, 35.5 * d - lyft * 0.3, 73 * w, -3 - lyft); q.stroke(); q.restore();
+}
+function liggRigg(K, raw, lapp) {
+  const R = ruta(raw), { width: W, height: H } = K.m.material.map.image, c = duk(W, H), q = c.getContext('2d'), T = tex(c);
+  const u = { uOra: { value: new THREE.Vector2() }, uAndas: { value: 0 } }, mtl = K.m.material;
+  mtl.map = mtl.emissiveMap = T;
+  mtl.onBeforeCompile = sh => { Object.assign(sh.uniforms, u);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + LIGG_GLSL(R, W, H))
+      .replace('#include <map_fragment>', 'diffuseColor *= texture2D( map, liggUv( vMapUv ) );')
+      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance *= texture2D( emissiveMap, liggUv( vEmissiveMapUv ) ).rgb;'); };
+  mtl.customProgramCacheKey = () => 'ligg' + W + 'x' + H; mtl.needsUpdate = true;
+  let forra = '';
+  return { u, rita(bildT, mun) { const k = bildT.uuid + [mun.o, mun.w, mun.lyft].map(x => (x || 0).toFixed(2)).join();
+    if (k === forra) return; forra = k; q.clearRect(0, 0, W, H); q.drawImage(bildT.image, 0, 0); q.drawImage(lapp, 200 - R.ox, 950 - R.oy); ritaMun(q, R, mun); T.needsUpdate = true; } };
+}
+const RIGG_L = liggRigg(LIGGER, RAW_L, LAPP_L), RIGG_T = liggRigg(UNDER, RAW_T, LAPP_T);
 const tona = (k, o) => { k.m.material.opacity = o; k.m.children[0].material.opacity = o; k.m.visible = o > 0.01; if (k.flik) k.flik.visible = o > 0.5; };
 
 // ---- ljuset: kallt och svagt före månen, månsken efter ----
@@ -42,7 +89,9 @@ FALL.ner([...ORDNING, FIG, LIGGER, UNDER, TACKET]);   // framifrån: kaninen fö
 // ---- tiderna ----
 const MANE_KLAR = S('06') + 0.5, STJ_KLAR = S('13') + 0.35, TACK_KLAR = slut('29b') - 0.5;
 const MANSKEN = [S('06') + 0.4, S('06') + 1.6];                         // månskenet sveper över snön från vänster, klart före "Nu lyser snön" (1,8 s in)
-const ORON = [S('07') - 0.1, S('07') + 0.5], VICK = [S('07') + 0.3, S('07') + 0.8];   // öronen upp bakom stubben, vickar en gång före repliken
+// Fix 6 (förväntan, inget gömt): öronspetsarna reser sig bakom stubben med stubbens kort när boken öppnas (rad 02), vickar en gång när månskenet
+// sveper över stubben (rad 06), och vickar igen i rad 07 före repliken
+const ORON = [STUBBEN.upp + 0.25, STUBBEN.upp + 0.85], VICK = [S('07') + 0.3, S('07') + 0.8], VICK06 = [S('06') + 0.95, S('06') + 1.45];
 const FRAM = [S('08') + 0.15, S('08') + 0.8];                           // skuttar fram bredvid stubben (pop 0,2, knarr 0,5)
 const BLINK = [ANSATS + ORD.blink16 + S('16'), ANSATS + ORD.blink17 + S('17')];   // stjärna 2 och 3 tänds i hoppets topp, på "blink"
 const HOPP = [], FLYG = [];   // [toppen, höjd]. Fix 4 (Sanna 2026-12-05 "doesnt make sense bunny jump and more stars appear"): ett litet hopp på första "hopp",
@@ -53,7 +102,7 @@ const FALLA = [S('18') + ANSATS + 0.2, S('18') + ANSATS + 0.2 + FALLTID]; HOPP.p
 const SATS = ['16', '17', '18'].map(id => S(id) + 0.45);                // ansatsen: tittar upp (0–0,45), hukar och gungar (0,45–1,25)
 HOPP.push([S('29') + 0.18, 0.025]);                                     // skuttar tillbaka till stubben (knarr 0,3)
 const GASP = [S('29') + 1.2, S('29') + 2.05], HUK = [S('29') + 2.05, S('29') + 2.45], LAGG = [S('29') + 2.45, S('29') + 2.8];   // gäspar, hukar, tippar över på sidan: liggande bilden tar över i landningen (Sanna 2026-12-05 "improve transition to laying down")
-const BRR = SV('29'), MYS = SV('29c') - 0.1;
+const BRR = S('29') + RM.BRR29 + 0.1, MYS = SV('29c') - 0.1;   // Fix 6: brr hörs 0,4 s efter landningen, före Malins replik (visa, vänta, säg)
 const GLID_T = [S('29c') + 0.3, S('29c') + 1.3];                        // täcket glider i en båge över kaninen (prassel 0,9)
 const FAGEL_UT = [S('23') + 0.15, S('23') + 1.6], EKORRE_UT = [S('25') + 0.1, S('25') + 1.15];
 const GISS22 = slut('22') - RM.GISS_SPAR, GISS24 = slut('24') - RM.GISS_SPAR;   // gisspausernas start (spåren, Fix 4)
@@ -65,12 +114,17 @@ const GASP28 = [S('28b') + 0.1, S('28b') + 1.75];   // gäspningen i 28b, lång 
 const HEJ_FAGEL = M('36') + ORD.fageln, HEJ_EKORRE = M('36') + ORD.ekorren, BLUNDA = M('37') + LN(N('37')) + 0.7;
 
 // ---- kritan: månen (rad 04–05), stjärnan (rad 12), täcket (rad 29b) ----
+// Fix 7 (Sanna 2026-12-06 1:02 "make sparkles smaller"): gnistorna vid stjärnorna hälften så stora (22 px i stället för 44), stjärnan är liten
+const GNISTA = 22;
+// Fix 6: på kvällshimlen syntes den mörka kritlinjen knappt (kontrast ca 1,5:1). Samma linjefärg (Sannas beslut), men 1,25 × bredare och med ett
+// mjukt krämvitt underlag bakom (kritan-ritar.js under), som klistermärkenas vita kant
+const HIMMELKRITA = NY ? { under: { farg: '#FFF2D2', k: 2.5, op: 0.6, blur: 0.4 }, bred: 1.25 } : {};
 { const a = S('04'), c = S('05'), e = slut('05');
   KR.teckning('mane', MANE + '.png', await kontur(MANE + '-kontur.json'), MANE_R, MANEN,
-    { in: [a + 0.1, a + 0.5], rit: [a + 0.6, c + 0.15], vanta: [c + 0.25, e - 0.05], ut: [e + 0.05, e + 0.8] }, [e, MANE_KLAR], [330, 60]);
+    { in: [a + 0.1, a + 0.5], rit: [a + 0.6, c + 0.15], vanta: [c + 0.25, e - 0.05], ut: [e + 0.05, e + 0.8] }, [e, MANE_KLAR], [330, 60], HIMMELKRITA);
   const s12 = S('12'), q = M('12') + 1.55, e12 = slut('12');   // ritar klart före "Vad blir det?"
   KR.teckning('stjarna', STJARNA + '.png', await kontur(STJARNA + '-kontur.json'), STJ_R, STJARNOR[0],
-    { in: [s12 + 0.05, s12 + 0.45], rit: [s12 + 0.5, q], vanta: [q + 0.1, e12 - 0.1], ut: [e12 + 0.05, e12 + 0.8] }, [e12 - 0.1, STJ_KLAR], [280, 40]);
+    { in: [s12 + 0.05, s12 + 0.45], rit: [s12 + 0.5, q], vanta: [q + 0.1, e12 - 0.1], ut: [e12 + 0.05, e12 + 0.8] }, [e12 - 0.1, STJ_KLAR], [280, 40], { ...HIMMELKRITA, gnista: GNISTA });
   const s29 = S('29b'), q2 = M('29b') + 1.65, e29 = slut('29b');
   KR.teckning('tacke', TACKE + '.png', await kontur(TACKE + '-kontur.json'), TACKE_R, TACKET.m,
     { in: [s29 + 0.05, s29 + 0.45], rit: [s29 + 0.5, q2], vanta: [q2 + 0.1, e29 - 0.95], ut: [e29 - 0.85, e29 - 0.1] }, [e29 - 0.95, TACK_KLAR], [-320, -120]);
@@ -98,7 +152,7 @@ for (const m of [MANEN, ...STJARNOR, FALLSTJ]) { Object.assign(m.material, { emi
 const SMA = (() => { const c = duk(64, 64), q = c.getContext('2d'); q.fillStyle = '#FFF3C4'; q.beginPath();
   for (let i = 0; i < 8; i++) { const a = i / 8 * 2 * Math.PI - Math.PI / 2, r = i % 2 ? 9 : 30; q[i ? 'lineTo' : 'moveTo'](32 + r * Math.cos(a), 32 + r * Math.sin(a)); } q.closePath(); q.fill();
   const T = tex(c); let fro = 7; const sl = () => (fro = (fro * 9301 + 49297) % 233280) / 233280, ut = [];
-  const fritt = (x, y) => Math.hypot(x - (-0.46), y - 0.96) > 0.24 && !STJ_P.some(([a, b]) => Math.hypot(x - a, y - b) < 0.1) && Math.hypot(x - FX0, y - FY0) > 0.08;
+  const fritt = (x, y) => Math.hypot(x - MAN.x, y - MAN.upp) > MAN.h * 0.72 && !STJ_P.some(([a, b]) => Math.hypot(x - a, y - b) < 0.1) && Math.hypot(x - FX0, y - FY0) > 0.08;
   while (ut.length < 46) { const x = -1.25 + 2.5 * sl(), y = 0.8 + 0.6 * sl(); if (!fritt(x, y)) continue;
     const m = U.pa(T, 0.016 + 0.018 * sl(), x, y, 0.013); m.castShadow = false; Object.assign(m.material, { emissive: new THREE.Color(0.8, 0.78, 0.6), emissiveMap: T }); m.material.needsUpdate = true;
     m.userData = { fas: sl() * 6, fart: 1.2 + 1.5 * sl() }; ut.push(m); }
@@ -137,6 +191,7 @@ function kaninen(t) {
   [f, p] = L.vila(f, p, t); p = { ...p, armar: p.armar || [0, 0], fram: p.fram || [0, 0] };
   const blick = (x, y) => { f = { ...f, titt: [x, y] }; };
   switch (id) {
+    case '06': { const v = bump(VICK06[0], VICK06[1], t, 0.12); p.oron = [12 * v * Math.sin((t - VICK06[0]) * 14), -12 * v * Math.sin((t - VICK06[0]) * 14)]; break; }
     case '07': { const v = bump(VICK[0], VICK[1], t, 0.12); p.oron = [12 * v * Math.sin((t - VICK[0]) * 14), -12 * v * Math.sin((t - VICK[0]) * 14)]; f = B('nyfiken'); break; }
     case '08': { f = L.blanda(B('glad'), 'jatteglad', mjuk((t - FRAM[1]) / 0.3)); const w = bump(M('08') + 0.9, M('08') + 3.1, t, 0.4); f = { ...f, armar: [lerp(f.armar[0], 0, w), f.armar[1]] }; [f, p] = vink(f, p, t - M('08') - 0.9, 2.2, true); break; }   // jätteglad lyfter armen 40° till: tas bort under vinkningen, så att armen hamnar på 97–133° och tassen syns   // stor vinkning: armen bakom kroppen men högt (Sanna 2026-12-05 "better wave")
     case '09': { const g = bump(S('09') + 0.05, S('09') + 1.0, t, 0.25); f = L.blanda(B('glad'), { ...B('somnig'), mun: B('forvanad').mun }, g); p.strack = 0.02 * g;   // gäspar först
@@ -175,31 +230,57 @@ function kaninen(t) {
   p = L.blandaPose(p, 'huka', 0.5 * bump(FRAM[0] - 0.25, FRAM[0] + 0.05, t, 0.1));
   const RE = REAKTION[id]; if (RE) { const k = bump(r.d - GLES - 0.15, r.d + 0.35, tl, 0.3); f = L.blanda(f, RE, 0.85 * k); p.luta = (p.luta || 0) + (RAD.indexOf(r) % 2 ? 2.5 : -2.5) * k; }
   p.strack = (p.strack || 0) + 0.006 * Math.sin(t * 2.4);
+  if (ARMPROV) for (const i of [0, 1]) { const a = (f.armar?.[i] || 0) + p.armar[i]; p.armar[i] += VILA * (1 - k01(Math.abs(a) / 25)); }   // vila snett nedåt, gesterna tar över
   return [renaOgon(BL, f, t), p];
 }
 
 // ---- de liggande bilderna: vaken eller sover, en lugn nick, huttrar på brr, blinkar ----
 function oppnaOgon(t) {
   if (t < LAGG[1]) return true;
-  if (t < BRR - 0.35) return false;                     // försöker sova i snön
+  if (t < BRR - 0.15) return false;                     // försöker sova i snön
   if (t < MYS) return true;                             // brr: vaken och kall, ser täcket komma
   if (t < S('29d') + 0.1) return false;                 // myser under täcket
   return t < BLUNDA;                                    // tackar, tittar på oss, vinkar hej då med blicken, blundar
+}
+// kaninens ljud när den ligger (rad 29 brr, 29c och 31 mmm, 29d tack, 37 hej då): munnen följer dem
+const LIGG_LJUD = RM.RADER.flatMap(r => (r.ljud || []).filter(([f]) => /kanin/.test(f)).map(([f, a]) => [S(r.id) + a, f])).filter(([a]) => a >= LAGG[1]);
+const ANDAS = 3.2, andfas = t => 2 * Math.PI * t / ANDAS;
+const sover = t => [0, 1, 2, 3, 4, 5, 6, 7].reduce((m, k) => m + (oppnaOgon(t - 0.1 * k) ? 0 : 1 / 8), 0);   // 0 vaken, 1 sover, mjukt över 0,8 s
+function liggMun(t, vaken, titt, glad) {
+  const sov = sover(t); let o = titt ? 0.35 : 0.09 * sov * (0.5 + 0.5 * Math.sin(andfas(t) + Math.PI)), w = glad ? 1.1 : 1, lyft = glad ? 6 : 0;   // sover: öppnar lite på utandningen
+  for (const [a, f] of LIGG_LJUD) { const d = t - a;
+    if (/brr/.test(f) && d > 0.1 && d < 1.33) o = 0.18 + 0.14 * Math.abs(Math.sin(d * 26));   // hackar tänder
+    else if (/mmm/.test(f) && d > 0 && d < 1.5) { w = Math.max(w, 1 + 0.14 * Math.sin(Math.PI * d / 1.5)); lyft = Math.max(lyft, 7 * Math.sin(Math.PI * d / 1.5)); }   // nöjd: bredare leende
+    else if (/tack/.test(f) && d > 0.03 && d < 0.73) o = 0.55 * Math.sin(Math.PI * (d - 0.03) / 0.7);
+    else if (/hejda/.test(f) && d > 0.03 && d < 1.03) o = 0.5 * Math.abs(Math.sin(2 * Math.PI * (d - 0.03) / 1.0)); }   // hej – då
+  return { o, w, lyft };
+}
+const liggRot = t => [SV('29d', '14') - 0.15, SV('31') - 0.1].reduce((m, a) => m + 0.035 * Math.sin(Math.PI * 2 * k01((t - a) / 0.9)) * (t > a && t < a + 0.9), 0)   // nickar (huvudet till vänster)
+  + bump(BRR - 0.1, BRR + 1.2, t, 0.15) * 0.02 * Math.sin(t * 42)
+  + 0.05 * bump(S('29b') + 0.3, TACK_KLAR, t, 0.5) + 0.03 * bump(TACK_KLAR, MYS, t, 0.25) * Math.sin((t - TACK_KLAR) * 5);   // huttrar, lutar huvudet mot teckningen, gungar glatt
+// öronen i grader, medurs = bakåt mot ryggen. Svajar lugnt, släpar efter huvudets nick, vickar på brr, sjunker under täcket och när den sover,
+// rycker till ibland i sömnen, reser sig lite när den pratar och vinkar hej då (rad 37)
+function liggOron(t, under) {
+  const sov = sover(t), slapp = (liggRot(t) - liggRot(t - 0.15)) * 180 / Math.PI * 1.6;
+  const sjunk = 7 * mjuk((t - GLID_T[1]) / 0.8) * under + 3 * sov, prat = LIGG_LJUD.reduce((m, [a, f]) => /brr/.test(f) ? m : Math.max(m, bump(a - 0.1, a + 1.2, t, 0.25)), 0);
+  const brr = bump(BRR, BRR + 1.3, t, 0.12), hej = bump(M('37') + 0.2, BLUNDA, t, 0.3);
+  const ryck = sov * bump(0, 0.5, ((t + 1.7) % 5.3), 0.12) * Math.sin(((t + 1.7) % 5.3) * 25);   // ett litet ryck var 5,3 s i sömnen (det främre örat)
+  return [0, 1].map(i => Math.max(-2, 1.5 + 1.5 * Math.sin(t * (1.3 - 0.2 * i) + 1.1 * i) + slapp * (1 + 0.3 * i) + sjunk * (1 - 0.6 * prat) - 2 * prat
+    + brr * (3 + 4 * Math.sin(t * 30 + 1.5 * i)) + hej * (2 + 5 * Math.sin((t - M('37')) * 2 * Math.PI * 2.2 + 0.8 * i)) + (i ? 0 : 5 * ryck)) * Math.PI / 180);
 }
 function ligg(t) {
   const lagd = t >= LAGG[1] ? 1 : 0, under = mjuk((t - GLID_T[1] + 0.05) / 0.15);
   const vaken = oppnaOgon(t) && !(t % 3.3 > 3.15);   // blinkar
   // uttrycket (Fix 2): nyfiken mot kritans teckning medan den ritas (rad 29b), glad när täcket fylls i och glider över (29c, tills den myser)
   const titt = t >= S('29b') + 0.3 && t < TACK_KLAR, glad = t >= TACK_KLAR && t < MYS;
-  LIGGER.m.material.map = LIGGER.m.material.emissiveMap = glad ? LIGG_G : !vaken ? LIGG_S : titt ? LIGG_T : LIGG_V;
-  UNDER.m.material.map = UNDER.m.material.emissiveMap = glad ? TACK_G : vaken ? TACK_V : TACK_S;
-  const nyck = [SV('29d', '14') - 0.15, SV('31') - 0.1].reduce((m, a) => m + 0.035 * Math.sin(Math.PI * 2 * k01((t - a) / 0.9)) * (t > a && t < a + 0.9), 0);   // nickar (huvudet till vänster)
-  const brr = bump(BRR - 0.1, BRR + 0.9, t, 0.15) * 0.02 * Math.sin(t * 42)
-    + 0.05 * bump(S('29b') + 0.3, TACK_KLAR, t, 0.5) + 0.03 * bump(TACK_KLAR, MYS, t, 0.25) * Math.sin((t - TACK_KLAR) * 5);   // lutar huvudet mot teckningen, gungar glatt
+  const mun = liggMun(t, vaken, titt, glad);
+  if (lagd) RIGG_L.rita(glad ? LIGG_G : !vaken ? LIGG_S : titt ? LIGG_T : LIGG_V, mun);
+  if (under > 0) RIGG_T.rita(glad ? TACK_G : vaken ? TACK_V : TACK_S, mun);
+  const rot = liggRot(t), [oA, oB] = liggOron(t, under), andas = (0.012 + 0.012 * sover(t)) * (0.5 + 0.5 * Math.sin(andfas(t)));   // djupare när den sover
+  for (const R of [RIGG_L, RIGG_T]) { R.u.uOra.value.set(oA, oB); R.u.uAndas.value = andas; }
   const dl = t - LAGG[1], satt = dl > 0 ? 1 - 0.12 * Math.exp(-dl * 7) * Math.cos(dl * 13) : 1;   // landar i snön: trycks ihop och studsar mjukt tillbaka
-  const andas = 1 + 0.008 * Math.sin(t * 1.9);
   for (const [k, o] of [[LIGGER, lagd], [UNDER, under]]) {
-    vik(k, FALL.e(k, t, 1)); k.m.rotation.z = nyck + brr; if (t < STANG) k.m.scale.set(1, satt * andas, 1);
+    vik(k, FALL.e(k, t, 1)); k.m.rotation.z = rot; if (t < STANG) k.m.scale.set(1, satt, 1);
     if (o < 1 && o > 0) k.m.scale.y *= lerp(0.9, 1, o); }
   tona(LIGGER, lagd); tona(UNDER, under);
   return lagd;
@@ -244,11 +325,27 @@ function fagelFlyg(t) {
   y -= 0.004 * mjuk((t - f1) / 0.4);   // sätter sig ner i boet
   return { x, y, sq, rot, flyger: k < 1 };
 }
+// ekorren ut bakom stammen (rad 25). Fix 4: svansen sticker fram och viftar (en gång som ledtråd i gisspausen), sedan två skutt ut.
+// Fix 7 (Sanna 2026-12-06 2:13 "polish animation jump out from behind tree"): förut gled den ut i sidled och skuttade platt. Nu kikar den fram
+// och stannar ett ögonblick, tar sats (hukar och lutar sig bakåt), två skutt i en båge med sträckning i luften och lutning framåt, trycks ihop
+// i landningarna (hopp-mjuk 0,85 och 1,15 s in) och fjädrar tillbaka med en liten översväng; svansen följer efter. EHOPP: [start, landar, från, till, höjd]
+const a25 = S('25'), EHOPP = [[a25 + 0.55, a25 + 0.85, 0.3, 0.66, 0.034], [a25 + 0.9, a25 + 1.15, 0.66, 1, 0.024]];
+function ekorreUt(t) {
+  const hint = bump(a25 - 1.7, a25 - 0.45, t, 0.3);
+  if (t < a25) return { u: 0.35 * hint, y: 0, sq: 0, rot: 0, luft: 0, vift: hint };
+  let u = 0.3 * (1 - (1 - k01((t - a25 - 0.05) / 0.3)) ** 2), y = 0, luft = 0;
+  let sq = 0.13 * bump(a25 + 0.38, a25 + 0.57, t, 0.08), rot = 0.07 * bump(a25 + 0.05, a25 + 0.36, t, 0.1) - 0.06 * bump(a25 + 0.38, a25 + 0.57, t, 0.08);   // kikar fram (lutar sig fram), sats (hukar, lutar sig bakåt)
+  EHOPP.forEach(([h0, h1, u0, u1, hy], i) => {
+    const k = k01((t - h0) / (h1 - h0)); if (t >= h0) u = lerp(u0, u1, k * k * (3 - 2 * k) * 0.6 + k * 0.4);
+    if (k > 0 && k < 1) { const s = Math.sin(Math.PI * k); y = hy * s; luft = 1; sq -= 0.1 * s; rot += 0.14 * Math.sin(Math.PI * Math.min(1, k * 1.3)) * (1 - 0.6 * k); }
+    const d = t - h1, nasta = EHOPP[i + 1]?.[0] ?? Infinity;
+    if (d > 0 && t < nasta) sq += 0.17 * Math.exp(-d * 8) * Math.cos(d * 15);   // landar: trycks ihop och fjädrar tillbaka (första landningen är sats till nästa skutt)
+  });
+  return { u, y, sq, rot, luft, vift: bump(a25 + 0.05, a25 + 0.45, t, 0.1) };
+}
 function statister(t) {
-  // ekorren (Fix 4): svansen sticker fram bakom stammen och viftar (en gång som ledtråd i gisspausen), sedan två skutt ut
-  const a25 = S('25'), hint = bump(a25 - 1.7, a25 - 0.45, t, 0.3), EH = [[a25 + 0.55, a25 + 0.85, 0.35, 0.65], [a25 + 0.85, a25 + 1.15, 0.65, 1]];
-  let eu = t < a25 ? 0.35 * hint : 0.35 * mjuk((t - a25 - 0.1) / 0.4), ey = 0;
-  for (const [h0, h1, u0, u1] of EH) { const k = k01((t - h0) / (h1 - h0)); if (t >= h0) eu = lerp(u0, u1, mjuk(k)); if (k > 0 && k < 1) ey = 0.022 * Math.sin(Math.PI * k); }
+  const E = ekorreUt(t), hint = t < a25 ? E.vift : 0;
+  let eu = E.u, ey = E.y;
   const skutt = (a, h = 0.018) => { const u = (t - a) / 0.3; return u > 0 && u < 1 ? h * Math.sin(Math.PI * u) : 0; };
   const F = FAGELN.m, iBo = t >= FAGEL_BO[0];
   if (!iBo) { const o = fagelUt(t);
@@ -274,21 +371,31 @@ function statister(t) {
   HALET.scale.set(1 + pop, 1 + pop + 0.05 * bump(HEJ_EKORRE - 0.1, HEJ_EKORRE + 0.7, t, 0.15) * Math.sin((t - HEJ_EKORRE) * 12), 1);   // vickar lite på "Hej då, ekorren"
   HALET.position.y = HAL.upp - 0.006 * (t >= EKORRE_SOV ? mjuk((t - EKORRE_SOV) / 0.5) : 0) * titt;   // sjunker lite när den somnar
   // riggen (Fix 4 "polish ekorre rig"): svansen svajar lugnt och viftar när den kikar fram, tassar och fötter dras upp i hoppen, blinkar
-  const luft = t >= EKORRE_HAL[0] ? (hu > 0 && hu < 1 ? 0.8 : 0) : ey / 0.022, vift = hint + bump(a25 + 0.1, a25 + 0.55, t, 0.1) + bump(EKORRE_UT[1], EKORRE_UT[1] + 1.2, t, 0.2);
-  U.EKRIG.rita({ svans: 3 * Math.sin(t * 2 * Math.PI / 2.4) + 9 * luft + 9 * vift * Math.sin(t * 9), tass: -14 * luft + 5 * vift * Math.sin(t * 7), fot: -12 * luft,
+  const ute = t < EKORRE_HAL[0], luft = ute ? E.luft : (hu > 0 && hu < 1 ? 0.8 : 0), vift = hint + (ute && t >= a25 ? E.vift : 0) + bump(EKORRE_UT[1], EKORRE_UT[1] + 1.2, t, 0.2);
+  if (ute) EKORREN.m.scale.set(1 + 0.6 * E.sq, 1 - E.sq, 1);   // fötterna står kvar: kortets fot är pivot
+  U.EKRIG.rita({ svans: 3 * Math.sin(t * 2 * Math.PI / 2.4) + 9 * luft + 9 * vift * Math.sin(t * 9) + (ute ? 40 * E.sq : 0), tass: -14 * luft + 5 * vift * Math.sin(t * 7), fot: -12 * luft,
     blink: t % 3.4 > 3.27, glad: bump(EKORRE_UT[1], EKORRE_UT[1] + 2.2, t, 0.3) });
-  EKORREN.m.rotation.z = 0.02 * Math.sin(t * 2 * Math.PI / 2.4) * (1 - luft);
+  EKORREN.m.rotation.z = 0.02 * Math.sin(t * 2 * Math.PI / 2.4) * (1 - luft) + (ute ? E.rot : 0);   // lutar sig framåt (åt vänster) i skutten
 }
 
 // ---- stjärnorna, månen, stjärnfallet ----
 const TANDS = [STJ_KLAR, BLINK[0], BLINK[1]];
+const RAKNA = ORD.rakna.map(x => M('17b') + x), DANS = [RAKNA[2] + 0.35, slut('17b') - 0.15];   // månen räknar och dansar (Fix 7)
 function himlen(t) {
   // månen reagerar på stjärnfallet: stora ögon och rund mun när stjärnan lossnar, sedan ett stort leende och en liten gungning (rad 18b–19)
-  const OJ = FALLA[0] + 0.3, GLAD = S('18b') + 1.0, oj = t >= OJ && t < GLAD, glad = t >= GLAD && t < slut('19');
+  const OJ = FALLA[0] + 0.3, GLAD = S('18b') + 1.0, oj = t >= OJ && t < GLAD, glad = (t >= GLAD && t < slut('19')) || (t >= RAKNA[0] - 0.25 && t < slut('17b'));
   MANEN.material.map = MANEN.material.emissiveMap = oj ? MANE_OJ : glad ? MANE_GLAD : MANE_N;
   MANEN.visible = t >= MANE_KLAR - 0.05; MANEN.scale.setScalar(1 + 0.05 * bump(MANE_KLAR - 0.05, MANE_KLAR + 0.4, t, 0.12) + 0.05 * bump(M('34') + 0.15, M('34') + 0.7, t, 0.15)
     + 0.06 * bump(OJ, OJ + 0.45, t, 0.12) + 0.05 * bump(GLAD, GLAD + 0.45, t, 0.12));
   MANEN.rotation.z = 0.1 * bump(GLAD, GLAD + 1.6, t, 0.3) * Math.sin((t - GLAD) * 6);
+  // Fix 7 (Sanna 2026-12-06 1:34 "maybe moon react and dance a bit"): i 17b räknar månen med, glad, en studs och en lutning mot stjärnan på
+  // varje tal, och på "Tre stjärnor!" gungar den lugnt i takt (lutar och fjädrar, inga snurrar)
+  let hopp = 0, lut = 0; RAKNA.forEach((x, i) => { const b = bump(x - 0.04, x + 0.42, t, 0.1); hopp += b; lut += [-1, 1, -1][i] * b; });
+  const dans = bump(DANS[0], DANS[1], t, 0.3), slag = (t - DANS[0]) * 2 * Math.PI / 1.1;
+  const sy = 1 + 0.07 * hopp + 0.04 * dans * Math.abs(Math.sin(slag)), sx = 1 - 0.035 * hopp;
+  MANEN.rotation.z += 0.07 * lut + 0.11 * dans * Math.sin(slag);
+  MANEN.scale.set(MANEN.scale.x * sx, MANEN.scale.y * sy, 1);
+  if (HALO) { HALO.visible = MANEN.visible; HALO.material.opacity = mjuk((t - MANE_KLAR + 0.05) / 0.8); }   // Fix 6: det varma skenet tänds med månen
   STJARNOR.forEach((m, i) => { const a = TANDS[i]; m.visible = t >= a - 0.02 && !(i === 2 && t >= FALLA[0]); if (!m.visible) return;   // den tredje är den som faller
     const hej = bump(M('35') + 0.1 + 0.4 * i, M('35') + 0.55 + 0.4 * i, t, 0.12);
     m.scale.setScalar(Math.max(0.01, (i ? reser((t - a) / 0.3) : 1) * (1 + 0.04 * Math.sin(t * 2.1 + i * 2)) * (1 + 0.12 * hej)));
@@ -310,9 +417,9 @@ function snon(t) {
   const k = mjuk((t - MANSKEN[0]) / (MANSKEN[1] - MANSKEN[0]));
   MANMARK.visible = k > 0 && t < STANG + 0.5; SVEP.offset.x = 0.56 - 0.62 * k;
   hemi.intensity = lerp(0.9, 1.6, k); ljus.intensity = lerp(0.35, 1.3, k);
-  const r = rad(t), aktiv = { '22': 'fagel', '24': 'ekorre', '26': 'kanin', '28': 'kanin' }[r.id] || '', tydlig = t >= S('21') ? 1 : 0;
+  const r = rad(t), aktiv = { '22': 'fagel', '24': 'ekorre', '26': 'kanin', '28': 'kanin' }[r.id] || '';
   for (const [n, m] of Object.entries(SPAREN)) { m.visible = t > OPPNA + 0.8 && t < STANG + 0.3;
-    m.material.opacity = lerp(0.45, aktiv && aktiv !== n ? 0.6 : 1, mjuk((t - S('21')) / 0.5)) * tydlig + 0.45 * (1 - tydlig);
+    m.material.opacity = aktiv && aktiv !== n ? 0.6 : 1;   // Fix 7 (Sanna 2026-12-06 0:44 "have spår i snön show from the start"): tydliga från början, förut 0,45 före rad 21
     m.material.color.set(aktiv === n ? '#FFF6D8' : '#FFFFFF'); }
   // spåren lyser upp steg för steg i gåriktningen (Fix 4, Sanna 2026-12-05 "highlight more what spår look like", "focus more on guessing")
   const STEG = { fagel: 0.1, ekorre: 0.28, kanin: 0.18 }, VAG = [['fagel', M('21') + 0.1], ['ekorre', M('21') + 0.1], ['kanin', M('21') + 0.1],
@@ -327,8 +434,8 @@ function snon(t) {
 const SPARPUNKT = (n, u) => { const [[x0, z0], [x1, z1]] = SPAR[n]; return v3(lerp(x0, x1, u), SIDA + 0.01, lerp(z0, z1, u)); };
 const GLIMTAR = [
   ...[-0.85, -0.55, -0.25, 0.05, 0.35, 0.65, 0.9].map((x, i) => [MANSKEN[0] + 0.15 * i + 0.1, () => v3(x, SIDA + 0.02, 0.15 + 0.18 * Math.sin(i * 2.1)), 70]),
-  ...TANDS.map((a, i) => [a, () => STJARNOR[i].getWorldPosition(v3()), 45]),   // Fix 4 "reduce glitter": mindre glimt
-  ...ORD.rakna.map((x, i) => [M('17b') + x, () => STJARNOR[i].getWorldPosition(v3()), 40]),   // varje stjärna glimtar på sitt tal (17b)
+  ...TANDS.map((a, i) => [a, () => STJARNOR[i].getWorldPosition(v3()), 40, 4, GNISTA]),   // Fix 4 "reduce glitter": mindre glimt; Fix 7: mindre gnistor
+  ...ORD.rakna.map((x, i) => [M('17b') + x, () => STJARNOR[i].getWorldPosition(v3()), 36, 4, GNISTA]),   // varje stjärna glimtar på sitt tal (17b)
   // spåren glimtar inte längre (Fix 4): de lyser upp steg för steg i snon()
   [M('34') + 0.2, () => MANEN.getWorldPosition(v3()), 120],
 ];
@@ -360,14 +467,14 @@ async function bildruta(t) {
   for (const m of [BOET, BOFRAM]) m.visible = t >= BO_KLAR - 0.05;
   DOF.fokus(KAM.aktiv(t)); scen.updateMatrixWorld(true);
   let ov = KR.rita(t) + siffror(t);
-  for (const [t0, p, r] of GLIMTAR) ov += glimt(t, t0, p(), r);
+  for (const [t0, p, r, n, st] of GLIMTAR) ov += glimt(t, t0, p(), r, n, st);
   $('ov').innerHTML = ov;
   DOF.komp.render();
 }
 
 // ---- kameran: radernas vyer, glid mellan närliggande vyer, klipp när platsen byts ----
 U.satt(PARM[1]); scen.updateMatrixWorld(true);
-const KAM = kamera(cam, U.VY, { fovGlid: true, blur: n => /nara|stubbe/.test(n) ? 0.008 : /spar-/.test(n) ? 0.002 : /halv|ligg|tacke|hejda|spar-|sten|trad/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
+const KAM = kamera(cam, U.VY, { fovGlid: true, blur: n => /spar-/.test(n) ? 0.001 : /nara|stubbe/.test(n) ? 0.008 : /halv|ansats|ligg|tacke|hejda|sten|trad/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
 const GLID = { '23': [0, 0.9], '25': [0, 0.9], '03': [0, 1.6], '06': [0.3, 1.3], '10': [0, 1.0], '11': [0, 1.0], '20': [0, 1.2], '33': [0, 1.2], '15b': [0, 1.0] };
 let forra = '';
 for (const r of RAD) {
@@ -377,6 +484,14 @@ for (const r of RAD) {
   if (r.id === '38') { KAM.slutet(r.s, U.insida); continue; }
   if (r.id === '08') { glid(FRAM[1] - 0.1, 1.1, 'halv', g); forra = 'halv' + r.st.plats; continue; }   // följer kaninen när den skuttat fram (stubbens vy från rad 07)
   if (r.id === '22' || r.id === '24') { vy(r.s, namn, g); glid(M(r.id) + LN(N(r.id)) + 0.1, 1.4, namn + '-gom', g); forra = namn + '-gom'; continue; }   // Fix 4: närbild på spåren, sedan följer kameran dem till gömstället
+  // Fix 6 (Visa, vänta, säg: "kameran står still i halvbild under laddningen och glider ut med hoppet"): ansatsen i halvbild, ut till 'hopp'
+  // med hoppet, så att stjärnan tänds på "blink" med luft över; efter rad 16 glider kameran in igen, och in till jublet efter stjärna 3
+  if (['16', '17', '18'].includes(r.id)) { const A = 'ansats' + r.st.plats;
+    if (forra !== A) vy(r.s, 'ansats', g);
+    glid(r.s + ANSATS - 0.1, 0.9, 'hopp', g); forra = 'hopp' + r.st.plats;
+    if (r.id === '16') { glid(slut('16') - 1.0, 1.0, 'ansats', g); forra = A; }
+    if (r.id === '17') { glid(r.s + ANSATS + LN(N('17')) - 0.2, 0.8, 'ansats', g); forra = A; }
+    continue; }
   if (r.id === '29') { vy(r.s, 'halv', v3(PLATS.stubbe[0], SIDA, PLATS.stubbe[1])); vy(LAGG[1], namn, g); forra = key; continue; }   // klipp i landningen (Sanna 2026-12-05 "improve transition to laying down")
   if (key === forra) continue; forra = key;
   if (GLID[r.id]) glid(r.s + GLID[r.id][0], GLID[r.id][1], namn, g); else vy(r.s, namn, g);

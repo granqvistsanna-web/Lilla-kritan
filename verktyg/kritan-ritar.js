@@ -12,12 +12,14 @@
 //                                 i strecket i:s slut (vikt som i vikt), t.ex. mellan konturen och detaljerna.
 //                                 Ger { html, spets, start, slut }. Ett drag (en kontur) = ett streck. Lägg kontur + detaljer i SAMMA anrop.
 //                                 rund: mindre hörnradie (t.ex. 0.012) när en stor kontur har små delar som annars rundas bort (012: skorstenen, hjulen).
+//                                 under: { farg, k, op, blur } ett mjukt ljust underlag bakom linjen (k × linjens bredd, oskärpa blur × bredden),
+//                                 när teckningen ritas på mörk botten (073: månen och stjärnan på kvällshimlen). Utan under ser linjen ut som förut.
 //   kritaFas(t, T, {…, fran})     var kritan är under hela förloppet: in, ritar, glider till väntplatsen, svajar, flyger ut.
 //                                 Ger { x, y, v } eller null (kritan är borta).
 //   ritfart(k)                    jämn fart med mjuk start (0,6 linjär + 0,4 mjuk)
 //   fyllMask(id, cx, cy, R, f)    cirkeln som fyller den riktiga bilden inifrån (f 0–1)
 //   linjeOpacitet(f)              linjen tonas bort medan bilden fylls
-//   gnistor(cx, cy, R, t, n)      krit-gnistorna på svaret
+//   gnistor(cx, cy, R, t, n, stor) krit-gnistorna på svaret (stor: gnistans radie, standard 44 px)
 //   kritKorn(id, t, w, ruta)      vaxfiltret som ritBana lägger på själv (ojämn kant, korn och luckor); w = linjens bredd i samma enheter som ruta
 //   linjeFarg(bild)               linjens färg: en mörk ton av sakens egen färg (bild = img/canvas med saken), så att teckningen är lättare att gissa
 //   linjeFargAv(url)              samma ur en bildfil (async, anropa före window.ready): const FARG = await linjeFargAv('/assets/…/cut/sak.png')
@@ -87,7 +89,7 @@ function _mat(drag, rund = KRITAN.MJUK.rund) {
   _matt.set(key, m); return m;
 }
 
-function ritBana(drag, k, { vikt = null, vila = null, attr = '', farg = null, t = 0, rund } = {}) {
+function ritBana(drag, k, { vikt = null, vila = null, attr = '', farg = null, t = 0, rund, under = null } = {}) {
   const M = _mat(drag, rund), steg = [], R = KRITAN.RESA;
   let st = attr || `fill="none" stroke="${KRITAN.LINJE}" stroke-width="${KRITAN.BRED}" stroke-linecap="round" stroke-linejoin="round"`;
   if (farg) st = st.replace(/stroke="[^"]*"/, `stroke="${farg}"`);
@@ -96,10 +98,11 @@ function ritBana(drag, k, { vikt = null, vila = null, attr = '', farg = null, t 
     steg.push({ rita: i, w: vikt ? vikt[i] : M[i].L / 300 });
     if (vila && vila[i] > 0) steg.push({ vila: i, w: vila[i] });
   });
-  const sum = steg.reduce((a, x) => a + x.w, 0); let acc = 0, html = '', spets = M.at(-1).b;
+  const sum = steg.reduce((a, x) => a + x.w, 0); let acc = 0, html = '', uhtml = '', spets = M.at(-1).b;
   for (const s of steg) {
     const a = acc / sum, b = (acc += s.w) / sum, u = s.rita != null ? _ramp((k - a) / (b - a), Math.min(0.45, Math.max(KRITAN.RAMP, KRITAN.RAMP_MIN / s.w))) : _kl((k - a) / (b - a));
     if (s.rita != null && u > 0) html += `<path d="${M[s.rita].d}" pathLength="1" ${st} stroke-dasharray="1 1" stroke-dashoffset="${(1 - u).toFixed(4)}"/>`;
+    if (under && s.rita != null && u > 0) uhtml += `<path d="${M[s.rita].d}" pathLength="1" fill="none" stroke="${under.farg}" stroke-width="{UW}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 1" stroke-dashoffset="${(1 - u).toFixed(4)}"/>`;
     if (k >= a && k < b) {
       if (s.rita != null) { const q = M[s.rita].e.getPointAtLength(M[s.rita].L * u); spets = [q.x, q.y]; }
       else if (s.vila != null) spets = M[s.vila].b;
@@ -108,7 +111,11 @@ function ritBana(drag, k, { vikt = null, vila = null, attr = '', farg = null, t 
   }
   if (html) {   // vaxkritan: filtret i linjens egna enheter, ytan runt hela teckningen (Sanna 2026-11-28: samma krita överallt)
     const w = +(st.match(/stroke-width="([\d.]+)"/)?.[1] || KRITAN.BRED), p = 2 * w, [x0, y0, x1, y1] = M.ruta, id = `${M.id}-${Math.floor(t * 6) % 97}`;
-    html = `<defs>${kritKorn(id, t, w, [x0 - p, y0 - p, x1 - x0 + 2 * p, y1 - y0 + 2 * p])}</defs><g filter="url(#${id})">${html}</g>`;
+    let u = '';
+    if (under) { const uw = w * (under.k ?? 2.4), up = uw + 3 * w * (under.blur ?? 0.4);   // underlaget: samma streck, bredare, mjukt, under vaxlinjen
+      u = `<filter id="${id}u" filterUnits="userSpaceOnUse" x="${_f1(x0 - up)}" y="${_f1(y0 - up)}" width="${_f1(x1 - x0 + 2 * up)}" height="${_f1(y1 - y0 + 2 * up)}"><feGaussianBlur stdDeviation="${_f1(w * (under.blur ?? 0.4))}"/></filter>`;
+      uhtml = `<g filter="url(#${id}u)" opacity="${under.op ?? 0.6}">${uhtml.replaceAll('{UW}', _f1(uw))}</g>`; }
+    html = `<defs>${kritKorn(id, t, w, [x0 - p, y0 - p, x1 - x0 + 2 * p, y1 - y0 + 2 * p])}${u}</defs>${under ? uhtml : ''}<g filter="url(#${id})">${html}</g>`;
   }
   return { html, spets, start: M[0].a, slut: M.at(-1).b };
 }
@@ -132,10 +139,10 @@ const fyllMask = (id, cx, cy, R, f) => `<clipPath id="${id}"><circle cx="${_f1(c
 const linjeOpacitet = f => 1 - _kl((f - 0.15) / 0.75);
 
 const _gnistaD = (x, y, r) => `M${_f1(x)} ${_f1(y - r)} Q${_f1(x + r * 0.18)} ${_f1(y - r * 0.18)} ${_f1(x + r)} ${_f1(y)} Q${_f1(x + r * 0.18)} ${_f1(y + r * 0.18)} ${_f1(x)} ${_f1(y + r)} Q${_f1(x - r * 0.18)} ${_f1(y + r * 0.18)} ${_f1(x - r)} ${_f1(y)} Q${_f1(x - r * 0.18)} ${_f1(y - r * 0.18)} ${_f1(x)} ${_f1(y - r)}Z`;
-function gnistor(cx, cy, R, t, n = 5) {
+function gnistor(cx, cy, R, t, n = 5, stor = 44) {   // stor: gnistans radie i px (073 Fix 7: mindre vid små saker som stjärnorna)
   return Array.from({ length: n }, (_, i) => { const u = (t - 0.25 * i) / 1.4; if (u < 0 || u > 1) return '';
-    const a = -Math.PI / 2 + i * 2 * Math.PI / n + 0.4, x = cx + R * Math.cos(a), y = cy + R * 0.8 * Math.sin(a), r = 44 * Math.sin(Math.PI * Math.min(1, u * 1.6)) * (1 - 0.3 * u);
-    return r > 0.5 ? `<path d="${_gnistaD(x, y, r)}" fill="#ffd23f" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke" transform="rotate(${_f1(20 * u)} ${_f1(x)} ${_f1(y)})"/>` : ''; }).join('');
+    const a = -Math.PI / 2 + i * 2 * Math.PI / n + 0.4, x = cx + R * Math.cos(a), y = cy + R * 0.8 * Math.sin(a), r = stor * Math.sin(Math.PI * Math.min(1, u * 1.6)) * (1 - 0.3 * u);
+    return r > 0.5 ? `<path d="${_gnistaD(x, y, r)}" fill="#ffd23f" stroke="#fff" stroke-width="${_f1(Math.max(3, 6 * stor / 44))}" stroke-linejoin="round" paint-order="stroke" transform="rotate(${_f1(20 * u)} ${_f1(x)} ${_f1(y)})"/>` : ''; }).join('');
 }
 
 // Vaxkritans linje (Sanna 2026-11-28: "no crayon texture"): kanten knaggas lite (displacement 2,5 px, samma som line boil) och kornet ger

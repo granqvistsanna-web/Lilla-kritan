@@ -211,7 +211,9 @@ export function kritan(cam) {
   // drag: konturen ur kontur(); r: ruta(bilden); mesh: ytan (eller t => ytan); T: { in, rit, vanta, ut }; fyll: [start, slut]; vanta: [dx, dy] i bild
   // o.tona: hur länge den ifyllda bilden tonas över i 3D-ytan (s, standard 0,2; 062:s glass 0,6, så att ljusets färgskillnad inte hoppar)
   // o.fran: var kritan kommer ifrån ([x, y] i bild, eller () => [x, y]), t.ex. förra teckningens sista spets när kritan ritar flera små saker i rad
-  const teckning = (namn, href, drag, r, mesh, T, fyll, vanta, o = {}) => RIT.push({ namn, href, drag, r, mesh, T, fyll, vanta, tona: o.tona ?? 0.2, fran: o.fran });
+  // o.under: ljust underlag bakom linjen på mörk botten (ritBana under, 073 Fix 6), o.bred: linjens bredd × BRED_BOK (standard 1)
+  // o.gnista: krit-gnistornas radie i px när fyllningen kommer (standard 44; 073 Fix 7: mindre vid stjärnan)
+  const teckning = (namn, href, drag, r, mesh, T, fyll, vanta, o = {}) => RIT.push({ namn, href, drag, r, mesh, T, fyll, vanta, tona: o.tona ?? 0.2, fran: o.fran, under: o.under, bred: o.bred ?? 1, gnista: o.gnista ?? 44 });
   if (typeof window !== 'undefined') window.KRITA_RIT = RIT;   // render.mjs --krita läser tiderna (stillbilder av kritan före en omrendering)
   // Kritan ritar alltid på ett stående plan mot kameran (Sanna 2026-11-28: saker som ritades liggande i boken fick en konstig vinkel):
   // teckningen står på sakens fotpunkt i sakens storlek (bildens bredd på ytan), utan lutning, och ingen tagning ritar på en liggande yta.
@@ -229,19 +231,19 @@ export function kritan(cam) {
       D.farg ??= linjeFarg(mesh.material?.map?.image ?? mesh.children?.find(c => c.material?.map)?.material.map.image);
       const A = staende(mesh, r), f = k01((t - f0) / (f1 - f0)), k = ritfart((t - T.rit[0]) / (T.rit[1] - T.rit[0]));
       // linjens bredd i bildens px (inte non-scaling-stroke: då räknas strecket i skärmens px och linjen springer före kritan)
-      const Rb = ritBana(D.drag, k, { t, farg: D.farg, attr: `fill="none" stroke="${D.farg}" stroke-width="${(KRITAN.BRED_BOK / A.s).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"` });
+      const Rb = ritBana(D.drag, k, { t, farg: D.farg, under: D.under, attr: `fill="none" stroke="${D.farg}" stroke-width="${(KRITAN.BRED_BOK * D.bred / A.s).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"` });
       const cx = r.W / 2, cy = r.H / 2, op = 1 - k01((t - f1) / D.tona), M = `matrix(${A.m.map(x => x.toFixed(4)).join(' ')})`;
       if (f > 0 && op > 0) h += `<g transform="${M}">` + fyllMask('fy' + D.namn, cx, cy, Math.hypot(r.W, r.H) / 2, f) + `<image href="${D.href}" width="${r.W}" height="${r.H}" opacity="${op.toFixed(3)}" ${f < 1 ? `clip-path="url(#fy${D.namn})"` : ''}/></g>`;
       if (k > 0 && f < 1) h += `<g opacity="${linjeOpacitet(f).toFixed(2)}"><g transform="${M}">${Rb.html}</g></g>`;   // vaxkornet lägger ritBana själv
       const [sx, sy] = A.p([cx, cy]), kr = kritaFas(t, T, { start: A.p(Rb.start), spets: A.p(Rb.spets), slut: A.p(Rb.slut), vanta: [sx + D.vanta[0], sy + D.vanta[1]], s: KS, ...(D.fran && { fran: typeof D.fran === 'function' ? D.fran() : D.fran }) });
       D.spets = A.p(Rb.slut);   // sista spetsen i bild (till nästa teckning: o.fran)
       if (kr) h += kritaBild(kr.x, kr.y, kr);
-      if (f > 0) h += gnistor(sx, sy, A.s * (r.w + r.h) / 4 * 1.1, t - f0);
+      if (f > 0) h += gnistor(sx, sy, A.s * (r.w + r.h) / 4 * 1.1, t - f0, 5, D.gnista);
     }
     return h;
   }
   // krit-gnistor vid en punkt i världen, 1,2 s från t0 (saker som studsar och glimtar på sitt ord)
-  const glimt = (t, t0, p, r = 90, n = 4) => { if (t < t0 || t > t0 + 1.2) return ''; const [x, y] = skarm(p); return gnistor(x, y, r, t - t0, n); };
+  const glimt = (t, t0, p, r = 90, n = 4, stor = 44) => { if (t < t0 || t > t0 + 1.2) return ''; const [x, y] = skarm(p); return gnistor(x, y, r, t - t0, n, stor); };
   return { skarm, affin, teckning, rita, glimt, RIT };
 }
 

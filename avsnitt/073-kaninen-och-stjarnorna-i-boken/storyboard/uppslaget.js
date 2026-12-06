@@ -5,12 +5,17 @@
 // Spåren i snön ritas i kod på tre egna ark ovanpå marken.
 import * as THREE from 'three';
 import { duk, kritYta, tex, trim, skrivbord, skapaBok, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
-import { v3, bild, lad, ruta, bredareC, mark, kortmotor, PARM, urklipp } from '/produktion/three-rum/popupbok/uppslag.js';
+import { v3, bild, lad, ruta, bredareC, mark, kortmotor, PARM, urklipp, djup } from '/produktion/three-rum/popupbok/uppslag.js';
 import { kaltTrad } from '/avsnitt/064-vintern-i-boken/prov/trad/trad.js';
 import { kulleSno } from '/avsnitt/064-vintern-i-boken/kod/vinter.js';
 
 export const P = '/produktion/three-rum/popupbok/bilder/', B = '/assets/bakgrunder/', RQ = '/assets/rekvisita/';
 export const BOK = 1.3;
+// Fix 6 (2026-12-05): kvällen mysig och mättad, inte platt grå: himlen ljusare mot horisonten, ett varmt sken runt månen, månljusa kanter på
+// kullarna, en månljuspöl på snön, blåare kullar och snö med synliga kritstreck, blå kontaktskuggor, månen 1,3 × större. Det gamla utseendet
+// ligger bakom ?prov=gammal (format/kritans-bok.md). ?parm=guld: månen som gul siluett på pärmen i stället för färgbilden (prov).
+const Q = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
+export const NY = (Q.get('prov') || '') !== 'gammal', PARM_GULD = Q.get('parm') === 'guld';
 // kritans tre teckningar: urklipp (.png) med kontur (-kontur.json)
 // månen med ansikte (Sanna 2026-12-04 "moon have face too", kod/ansikten.py)
 export const MANE = RQ + 'manen/cut/manen-ansikte', STJARNA = RQ + 'stjarna-gul/cut/stjarna-gul', TACKE = RQ + 'tacket/cut/tacket';
@@ -18,12 +23,14 @@ export const MANE = RQ + 'manen/cut/manen-ansikte', STJARNA = RQ + 'stjarna-gul/
 // stammen där ekorren sover (syns hela tiden, ekorrens ansikte tittar ut när den kröp in). BOTRAD: boets fot i trädkortets ram (x, y), på
 // snön ovanpå grenen vid u 0,6 (064:s trad.js sittplats(1, 1): px 588, 428 i 800 × 1000 → kortet 0,592 × 0,74). BOPOS: [x, z] i världen.
 export const BO = RQ + 'fagelbo/cut/fagelbo', BOH = 0.07, BOTRAD = [0.139, 0.415], HAL = { dx: 0.0, upp: 0.15, w: 0.085, h: 0.105 };
-export const MAN = { x: -0.46, upp: 0.96, h: 0.34 };                                   // månen på himlen, högt upp till vänster
+export const MAN = { x: -0.46, upp: 0.96, h: NY ? 0.44 : 0.34 };                      // månen på himlen, högt upp till vänster (Fix 6: 1,3 × större)
 export const STJ = [[-0.04, 1.1], [0.26, 0.97], [0.52, 1.12]], STJH = 0.13;             // stjärnorna (den första ritar kritan)
 export const FALLBANA = [[0.52, 1.12], [1.0, 0.68]];                                     // stjärnfallet: den tredje stjärnan lossnar och faller snett ner till höger, bakom kullen (Sanna 2026-12-05 "make it one of the three")
 export const STUBBE = [0.0, 0.0, 0.15], STEN = [-0.56, -0.02, 0.11], TRAD = [0.62, -0.2, 0.74];   // [x, z, höjd]
 export const BOPOS = [TRAD[0] + BOTRAD[0], TRAD[1]], BOUPP = BOTRAD[1];   // boet i världen: [x, z] och höjden över sidan
-export const TACKPOS = [-0.1, 0.34], TACKH = 0.1;   // grind 6: mindre, fri från fågeln (förut 0,13 bred som fågelns plats)                                     // täcket: ritas stående bredvid kaninen, glider sedan över den
+// täcket: ritas stående bredvid kaninen, glider sedan över den. Fix 6: längre fram på fri snö mellan fågelns och kaninens spår, och vyn
+// 'tacke' högre, så att stubben står ovanför konturen i bild (regel 8: förut gick konturen över stubben)
+export const TACKPOS = [-0.095, 0.42], TACKH = 0.1;
 export const KANTACKE = '/assets/karaktarer/kaninen-kanel/tacke/kanin-tacke.png', KANLIGG = '/assets/karaktarer/kaninen-kanel/tacke/kanin-ligger.png', TACKEH = 0.2;
 // Sanna 2026-12-04 "match bunny laying down before and after cover, same position": kanin-ligger.png är samma Flow-bild utan täcket,
 // urklippt i samma ruta, så att bilderna byts utan hopp (samma höjd TACKEH, samma plats PLATS.ligg)   // liggande kaninen, och under täcket (Flow, Sanna 2026-12-04)
@@ -38,27 +45,39 @@ function trimSom(i, som) { const r = ruta(som), c = duk(r.w, r.h); c.getContext(
 // kvällshimlen: Flow-himlen färgad mörkblå uppifrån och ljusare mot horisonten (mysig, inte läskig)
 function kvallHimmel(i) {
   const c = duk(i.width, i.height), x = c.getContext('2d'); x.drawImage(i, 0, 0);
-  const g = x.createLinearGradient(0, 0, 0, i.height); g.addColorStop(0, '#24386E'); g.addColorStop(0.6, '#3A5795'); g.addColorStop(1, '#6A84BC');
+  const g = x.createLinearGradient(0, 0, 0, i.height);
+  if (NY) { g.addColorStop(0, '#1C2E6E'); g.addColorStop(0.35, '#26408A'); g.addColorStop(0.58, '#3A5FB0'); g.addColorStop(0.76, '#6E90D4'); g.addColorStop(1, '#9DB6E6'); }   // Fix 6: mättad blå, ljusare mot horisonten
+  else { g.addColorStop(0, '#24386E'); g.addColorStop(0.6, '#3A5795'); g.addColorStop(1, '#6A84BC'); }
   x.globalCompositeOperation = 'color'; x.fillStyle = g; x.fillRect(0, 0, c.width, c.height);
-  x.globalCompositeOperation = 'multiply'; x.globalAlpha = 0.55; x.fillRect(0, 0, c.width, c.height);
+  x.globalCompositeOperation = 'multiply'; x.globalAlpha = NY ? 0.75 : 0.55; x.fillRect(0, 0, c.width, c.height);
   x.globalCompositeOperation = 'destination-in'; x.globalAlpha = 1; x.drawImage(i, 0, 0);   // inom bildens alfa (Bokkollen 8)
   return c;
 }
 // kvällston på ett urklipp: blåare och mörkare (k 0 dag, 1 kväll), alltid klippt till urklippets alfa
-export function kvall(i, k = 1, farg = '#5D73A8') {
+export function kvall(i, k = 1, farg = NY ? '#4D6BC6' : '#5D73A8') {   // Fix 6: mättad blå i stället för gråviolett
   const c = duk(i.width, i.height), x = c.getContext('2d'); x.drawImage(i, 0, 0);
   x.globalCompositeOperation = 'multiply'; x.globalAlpha = 0.5 * k; x.fillStyle = farg; x.fillRect(0, 0, c.width, c.height);
   x.globalCompositeOperation = 'destination-in'; x.globalAlpha = 1; x.drawImage(i, 0, 0);
   return c;
 }
+// Fix 6: månljus kant på kullarna: ett ljust band längs bildens överkant (alfan minus samma alfa flyttad d px ner), mjukt, inom urklippets alfa
+function maneKant(i, d = 26, farg = '#E4EDFF', a = 0.85) {
+  const c = duk(i.width, i.height), x = c.getContext('2d'), b = duk(i.width, i.height), y = b.getContext('2d');
+  y.drawImage(i, 0, 0); y.globalCompositeOperation = 'destination-out'; y.drawImage(i, 0, d);
+  y.globalCompositeOperation = 'source-in'; y.fillStyle = farg; y.fillRect(0, 0, b.width, b.height);
+  x.drawImage(i, 0, 0); x.globalAlpha = a; x.filter = `blur(${Math.round(d / 3)}px)`; x.globalCompositeOperation = 'screen'; x.drawImage(b, 0, d * 0.25);
+  x.filter = 'none'; x.globalAlpha = 1; x.globalCompositeOperation = 'destination-in'; x.drawImage(i, 0, 0);   // inom bildens alfa (Bokkollen 8)
+  return c;
+}
 // spåren: ett ark lika stort som marken per spår, fotavtrycken i snön (ljusblå med vit vall, som 064:s fotspår)
 const PX = 900 / MW;   // px per världsenhet
+const SK = 3;   // Fix 6 (A1): spårens dukar ritas 3× tätare och avtryckens kant är skarp (vallen runt är kvar mjuk), så att de syns tydligt i närbilderna (koordinaterna är kvar i PX)
 const tillPx = ([x, z]) => [(x + MW / 2) * PX, (z + MD / 2) * PX];
-function avtryck(q, cx, cy, rx, ry, rot) {
+function avtryck(q, cx, cy, rx, ry, rot, vall = true) {   // vall: bara den vita vallen (ritas först för alla avtryck, så att grannens vall inte täcker tårna, Fix 6)
   q.save(); q.translate(cx, cy); q.rotate(rot);
-  q.filter = 'blur(1.5px)'; q.fillStyle = 'rgba(255,255,255,0.9)'; q.beginPath(); q.ellipse(0, 0, rx + 2.2, ry + 2.2, 0, 0, 7); q.fill();
-  q.filter = 'blur(0.6px)'; q.fillStyle = '#6E8CC4'; q.beginPath(); q.ellipse(0, 0, rx, ry, 0, 0, 7); q.fill();
-  q.filter = 'blur(1px)'; q.fillStyle = '#A7BEE2'; q.beginPath(); q.ellipse(0.6, 0.6, rx * 0.6, ry * 0.6, 0, 0, 7); q.fill(); q.restore();
+  if (vall) { q.filter = `blur(${1.5 * SK}px)`; q.fillStyle = 'rgba(255,255,255,0.9)'; q.beginPath(); q.ellipse(0, 0, rx + 2.2, ry + 2.2, 0, 0, 7); q.fill(); q.restore(); return; }
+  q.filter = 'blur(0.8px)'; q.fillStyle = '#6E8CC4'; q.beginPath(); q.ellipse(0, 0, rx, ry, 0, 0, 7); q.fill();
+  q.filter = `blur(${0.5 * SK}px)`; q.fillStyle = '#A7BEE2'; q.beginPath(); q.ellipse(0.6, 0.6, rx * 0.6, ry * 0.6, 0, 0, 7); q.fill(); q.restore();
 }
 // spårens avtryck i px på markarket: grupper (ett steg/ett hopp) med [cx, cy, rx, ry, rot] per avtryck, lang: kaninens bakfötter
 export function sparTryck(typ) {
@@ -79,25 +98,25 @@ export function sparTryck(typ) {
   return G;
 }
 export function sparDuk(typ) {
-  const c = duk(Math.round(MW * PX), Math.round(MD * PX)), q = c.getContext('2d');
-  for (const g of sparTryck(typ)) for (const a of g.p) avtryck(q, ...a);
+  const c = duk(Math.round(MW * PX * SK), Math.round(MD * PX * SK)), q = c.getContext('2d'); q.scale(SK, SK);
+  const G = sparTryck(typ); for (const v of [true, false]) for (const g of G) for (const a of g.p) avtryck(q, ...a, v);
   return c;
 }
 // spårens ljus (Fix 4, Sanna 2026-12-05 "highlight more what spår look like"): ett ark ovanpå spåren där avtrycken lyser upp ett steg i taget.
 // rita(styrka per spår och grupp): varm gloria runt steget och avtrycket i en mörkare blå, så att formen syns
 export function sparLjus() {
-  const c = duk(Math.round(MW * PX), Math.round(MD * PX)), q = c.getContext('2d'), T = tex(c), G = Object.fromEntries(Object.keys(SPAR).map(n => [n, sparTryck(n)]));
+  const c = duk(Math.round(MW * PX * SK), Math.round(MD * PX * SK)), q = c.getContext('2d'), T = tex(c), G = Object.fromEntries(Object.keys(SPAR).map(n => [n, sparTryck(n)]));
   let forra = '';
   function rita(f) {   // f(typ, i, grupp) → 0..1
     const v = []; for (const [n, gs] of Object.entries(G)) gs.forEach((g, i) => { const k = Math.round(20 * f(n, i, g)) / 20; if (k > 0) v.push([g, k]); });
     const nyckel = v.map(([g, k]) => g.p[0][0].toFixed(0) + k).join(); if (nyckel === forra) return; forra = nyckel;
-    q.clearRect(0, 0, c.width, c.height);
+    q.setTransform(SK, 0, 0, SK, 0, 0); q.clearRect(0, 0, c.width, c.height);
     for (const [g, k] of v) {
       const xs = g.p.map(p => p[0]), ys = g.p.map(p => p[1]), cx = xs.reduce((a, b) => a + b) / xs.length, cy = ys.reduce((a, b) => a + b) / ys.length;
       const r = 6 + Math.max(...g.p.map(p => Math.hypot(p[0] - cx, p[1] - cy) + p[3])), h = q.createRadialGradient(cx, cy, 0, cx, cy, r * 1.5);
       h.addColorStop(0, `rgba(255,232,160,${0.75 * k})`); h.addColorStop(0.6, `rgba(255,232,160,${0.35 * k})`); h.addColorStop(1, 'rgba(255,232,160,0)');
       q.fillStyle = h; q.beginPath(); q.arc(cx, cy, r * 1.5, 0, 7); q.fill();
-      q.globalAlpha = k; for (const [x, y, rx, ry, rot] of g.p) { q.save(); q.translate(x, y); q.rotate(rot); q.filter = 'blur(0.5px)'; q.fillStyle = '#4F6FAE';
+      q.globalAlpha = k; for (const [x, y, rx, ry, rot] of g.p) { q.save(); q.translate(x, y); q.rotate(rot); q.filter = 'blur(0.8px)'; q.fillStyle = '#4F6FAE';
         q.beginPath(); q.ellipse(0, 0, rx, ry, 0, 0, 7); q.fill(); q.restore(); } q.globalAlpha = 1;
     }
     T.needsUpdate = true;
@@ -142,17 +161,31 @@ export async function byggUppslaget(scen) {
   const EKRIG = await ekorreRigg(), HUVUD_V = EKRIG.huvud(false), HUVUD_S = EKRIG.huvud(true);   // huvudet i hålet: kod/ansikten.py   // med ögon (Sanna 2026-12-04 "animals need eyes")
   // skrivbordet och boken: mörkblå kvällspärm med månen i siluett
   skrivbord(scen);
-  const { insida, satt } = await skapaBok(scen, { farg: '#2E4A86', figur: MANE_I, doodles: true, oppna: PARM, storlek: BOK });
-  const { kort, platt, pa } = kortmotor(scen, insida, { kskugga: ['30,40,70', 0.36, 0.14], mjuk: true });
+  // Fix 6: månen i färg på pärmen (klistermärke), förut en mörkblå siluett som såg ut som ett svart hål i medaljongen; ?parm=guld: gul siluett
+  const PARMBILD = !NY ? MANE_I : PARM_GULD ? (() => { const t = trim(MANE_I), c = duk(t.width, t.height), q = c.getContext('2d');
+    kritYta(q, c.width, c.height, '#F0C24A', '#F9DC80', '#D8A535', 0.6); q.globalCompositeOperation = 'destination-in'; q.drawImage(t, 0, 0); return c; })() : MANE_I;
+  const { insida, satt } = await skapaBok(scen, { farg: '#2E4A86', figur: PARMBILD, fargbild: NY, doodles: true, oppna: PARM, storlek: BOK });
+  const { kort, platt, pa } = kortmotor(scen, insida, { kskugga: NY ? ['40,64,140', 0.42, 0.18] : ['30,40,70', 0.36, 0.14], mjuk: true });   // Fix 6: blå kontaktskuggor
   // längst bak: de snöiga kullarna i kvällston. På pärmens insida: kvällshimlen, månen och stjärnorna
-  const BAK = [kort(tex(kvall(bredareC(kulleSno(KBAK_I, 1), 5.2 * BOK), 0.9)), 2.15 / 5.2, 0, -0.6), kort(tex(kvall(bredareC(kulleSno(KFRAM_I, 1), 6.2 * BOK), 0.7)), 1.95 / 6.2, 0.05, -0.47)];
+  const kulle = (i, k) => { const c = kvall(i, k); return NY ? maneKant(c) : c; };   // Fix 6: månljusa kanter
+  const BAK = [kort(tex(kulle(bredareC(kulleSno(KBAK_I, 1), 5.2 * BOK), 0.9)), 2.15 / 5.2, 0, -0.6), kort(tex(kulle(bredareC(kulleSno(KFRAM_I, 1), 6.2 * BOK), 0.7)), 1.95 / 6.2, 0.05, -0.47)];
   BAK.forEach(k => k.m.receiveShadow = false);
   pa(tex(bredareC(kvallHimmel(HIMMEL_I), 1.5)), 2.03, 0, 0.07 + 2.03 / 2, 0.004, 2.3 * BOK);
   const MANEN = pa(tex(trim(MANE_I)), MAN.h, MAN.x, MAN.upp, 0.012), MANE_R = ruta(MANE_I);
+  // Fix 6: ett mjukt varmt sken runt månen (scenen tänder det med månen). Ingen djupyta (alfan under 0,5), så skärpedjupet ritar ingen ruta
+  const HALO = NY ? (() => { const c = duk(256, 256), q = c.getContext('2d'), g = q.createRadialGradient(128, 128, 0, 128, 128, 128);
+    g.addColorStop(0, 'rgba(255,226,150,0.5)'); g.addColorStop(0.3, 'rgba(255,220,140,0.32)'); g.addColorStop(0.6, 'rgba(240,210,150,0.12)'); g.addColorStop(1, 'rgba(230,210,160,0)');
+    q.fillStyle = g; q.fillRect(0, 0, 256, 256); const T = tex(c), m = new THREE.Mesh(new THREE.PlaneGeometry(MAN.h * 2.7, MAN.h * 2.7),
+      new THREE.MeshBasicMaterial({ map: T, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    m.customDepthMaterial = djup(T); m.rotation.x = Math.PI / 2; m.position.set(MAN.x, -0.008, MAN.upp); insida.add(m); return m; })() : null;
   const STJT = tex(trim(STJ_I)), STJARNOR = STJ.map(([x, y], i) => pa(STJT, STJH, x, y, 0.014 + 0.002 * i)), STJ_R = ruta(STJ_I);
   const FALLSTJ = pa(STJT, STJH, ...FALLBANA[0], 0.016);   // stjärnan som faller (scenen flyttar den)
   // marken: snö i månljus (ljus 0: blå kväll, 1: månsken). Scenen tonar mellan dem
-  const MARK = [mark('#9FB2D4', '#B4C4E0', '#8799C0'), mark('#E4ECF8', '#F7FAFF', '#C6D4EC')].map(tex);
+  // Fix 6: blåare snö med synliga kritstreck, och i månskenet en ljus pöl runt stubben och kaninen
+  const pol = (x, Wc, D) => { const cx = (0.05 + MW / 2) / MW * Wc, cy = (0.12 + MD / 2) / MD * D; x.save(); x.translate(cx, cy); x.scale(1.7, 1);
+    const g = x.createRadialGradient(0, 0, 0, 0, 0, 300); g.addColorStop(0, 'rgba(255,250,232,0.55)'); g.addColorStop(0.55, 'rgba(250,248,236,0.25)'); g.addColorStop(1, 'rgba(245,245,240,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(0, 0, 300, 0, 7); x.fill(); x.restore(); };
+  const MARK = (NY ? [mark('#8EA7DC', '#A8BEEB', '#7089C8'), mark('#CBDAF5', '#EEF4FE', '#9DB4E3', pol)] : [mark('#9FB2D4', '#B4C4E0', '#8799C0'), mark('#E4ECF8', '#F7FAFF', '#C6D4EC')]).map(tex);
   const MARKEN = platt(MARK[0], MW, 0, 0.0, MD, SIDA + 0.0004);
   const SPAREN = Object.fromEntries(Object.keys(SPAR).map(n => [n, platt(tex(sparDuk(n)), MW, 0, 0.0, MD, SIDA + 0.0008)]));
   Object.values(SPAREN).forEach(m => { m.material.transparent = true; m.material.alphaTest = 0.02; m.material.depthWrite = false; m.renderOrder = 1; });
@@ -173,12 +206,26 @@ export async function byggUppslaget(scen) {
     const m = new THREE.Mesh(g, urklipp(T)); m.position.set(BOTRAD[0], BOTRAD[1], z); TRADET.m.add(m); return m; };
   const BOET = paTrad(tex(trim(BO_I)), BOH, 0.003), BOFRAM = paTrad(tex(trimSom(BOF_I, BO_I)), BOH, 0.006);
   // hålet i stammen: ett mörkt ovalt hål med ljusare kant, på trädkortet. huvud: ekorrens huvud tittar upp över hålets nederkant, två tassar på kanten
-  const halDuk = huvud => { const c = duk(128, 160), q = c.getContext('2d');
-    q.fillStyle = '#6B4A2E'; q.beginPath(); q.ellipse(64, 70, 54, 66, 0, 0, 7); q.fill();
-    q.fillStyle = '#2B1D14'; q.beginPath(); q.ellipse(64, 72, 44, 56, 0, 0, 7); q.fill();
-    if (huvud) { const s = 86 / huvud.width; q.save(); q.beginPath(); q.ellipse(64, 72, 44, 56, 0, 0, 7); q.clip();
-      q.drawImage(huvud, 64 - 47, 30, huvud.width * s, huvud.height * s); q.restore();
-      for (const x of [46, 82]) { q.fillStyle = '#FFFFFF'; q.beginPath(); q.ellipse(x, 126, 13, 9, 0, 0, 7); q.fill(); q.fillStyle = '#E3913F'; q.beginPath(); q.ellipse(x, 126, 10, 6.5, 0, 0, 7); q.fill(); } }
+  // Fix 6: ekorren sitter I hålet: huvudet klipps till hålets öppning, hålets mörker faller över öronen, hålets nedre kant (läppen) ligger
+  // framför halsen och de två tassarna vilar på läppen. Ansiktet (öga, nos, mun) ovanför läppen (förut satt den framför stammen)
+  // huvudet utan den vita klistermärkeskanten (Fix 6): ljusa pixlar inom 30 px (källbildens skala) från det genomskinliga tas bort, så att kanten inte syns
+  // som en vit båge inne i det mörka hålet (ögats glans ligger längre in och blir kvar)
+  const utanKant = h => { const c = duk(h.width, h.height), q = c.getContext('2d'); q.drawImage(h, 0, 0); const W = c.width, H = c.height, d = q.getImageData(0, 0, W, H), a = d.data;
+    let m = new Uint8Array(W * H); for (let i = 0; i < W * H; i++) m[i] = a[i * 4 + 3] < 40 ? 1 : 0;
+    for (let k = 0; k < 30; k++) { const n = m.slice(); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (m[i]) continue;
+      if ((x && m[i - 1]) || (x < W - 1 && m[i + 1]) || (y && m[i - W]) || (y < H - 1 && m[i + W])) n[i] = 2; } m = n; }
+    for (let i = 0; i < W * H; i++) if (m[i] === 2) { const r = a[i * 4], g = a[i * 4 + 1], b = a[i * 4 + 2], lo = Math.min(r, g, b); if (lo > 190 && Math.max(r, g, b) - lo < 22) a[i * 4 + 3] = 0; }   // bara neutral vit/grå (kanten), inte den krämfärgade nosen
+    q.putImageData(d, 0, 0); return c; };
+  const halDuk = huvud => { const c = duk(128, 160), q = c.getContext('2d'), E = (x, y, rx, ry) => { q.beginPath(); q.ellipse(x, y, rx, ry, 0, 0, 7); };
+    q.fillStyle = '#6B4A2E'; E(64, 70, 54, 66); q.fill();
+    q.fillStyle = '#2B1D14'; E(64, 72, 44, 56); q.fill();
+    if (huvud) { const s = 0.3; q.save(); E(64, 72, 44, 56); q.clip();
+      q.drawImage(utanKant(huvud), 33, 6, huvud.width * s, huvud.height * s);   // ögat på (78, 70), nosen på (44, 94) ovanför läppen
+      const g = q.createLinearGradient(0, 14, 0, 62); g.addColorStop(0, 'rgba(24,14,8,0.8)'); g.addColorStop(1, 'rgba(24,14,8,0)'); q.fillStyle = g; q.fillRect(0, 0, 128, 160);
+      q.restore();
+      q.save(); E(64, 70, 54, 66); q.clip(); q.beginPath(); q.ellipse(64, 70, 54, 66, 0, 0, 7); q.ellipse(64, 62, 44, 54, 0, 0, 7); q.fillStyle = '#6B4A2E'; q.fill('evenodd');
+      q.strokeStyle = 'rgba(40,26,16,0.6)'; q.lineWidth = 2.5; q.beginPath(); q.ellipse(64, 62, 44, 54, 0, 0.15 * Math.PI, 0.85 * Math.PI); q.stroke(); q.restore();
+      for (const x of [49, 77]) { q.fillStyle = '#FFFFFF'; E(x, 111, 10.5, 7.5); q.fill(); q.fillStyle = '#E3913F'; E(x, 111, 8, 5.5); q.fill(); } }   // tassarna på hålets kant (läppen 113), under hakan
     return tex(c); };
   const HALT = [halDuk(), halDuk(HUVUD_V), halDuk(HUVUD_S)];   // tomt, vaken, sover
   const HALET = new THREE.Mesh(new THREE.PlaneGeometry(HAL.w, HAL.h), new THREE.MeshLambertMaterial({ map: HALT[0], transparent: true, alphaTest: 0.05 }));
@@ -188,36 +235,37 @@ export async function byggUppslaget(scen) {
   const pv = m => { scen.updateMatrixWorld(true); return m.getWorldPosition(v3()); };
   const VY = {
     in: () => [v3(0, 0.62, 1.75), v3(0, 0.3, -0.2), 32],
-    himmel: () => [v3(0.06, 0.6, 1.3), v3(0.06, 0.74, -0.6), 30],              // hela kvällshimlen, kullarna nedtill
+    himmel: () => [v3(0.06, 0.85, 1.3), v3(0.06, 0.8, -0.6), 30],              // hela kvällshimlen, kullarna nedtill (Fix 6: kameran högre, så att kaninens öron är helt under bilden, månen har kvar luften över)
     mane: () => { const s = pv(MANEN); return [v3(s.x + 0.05, s.y - 0.12, s.z + 1.25), s, 30]; },
-    kvall: () => [v3(-0.02, 0.68, 1.5), v3(-0.02, 0.6, -0.4), 32],           // månen och snön
+    kvall: () => [v3(-0.02, 0.7, 1.58), v3(-0.02, 0.63, -0.4), 32],           // månen och snön (Fix 6: luft över den större månen)
     stubbe: () => [v3(0.04, 0.24, 0.86), v3(0.02, 0.13, -0.02), 30],
     halv: g => [g.clone().add(v3(0.06, 0.26, 0.86)), g.clone().add(v3(0, 0.15, 0)), 30],
-    'halv-mane': g => [g.clone().add(v3(0.0, 0.2, 1.1)), v3(-0.04, 0.46, -0.5), 30],   // kaninen nere till höger, månen uppe till vänster
-    'halv-himmel': g => [g.clone().add(v3(-0.06, 0.2, 1.15)), v3(0.06, 0.5, -0.5), 30],
-    stjarna: () => { const s = pv(STJARNOR[0]); return [v3(s.x + 0.04, s.y - 0.1, s.z + 0.95), s, 30]; },
+    'halv-mane': g => [g.clone().add(v3(-0.2, 0.2, 1.4)), v3(0.0, 0.5, -0.5), 32],   // kaninen nere till höger, hela månen uppe till vänster (Fix 6: månen klipptes av överkanten)
+    'halv-himmel': g => [g.clone().add(v3(-0.2, 0.2, 1.4)), v3(0.0, 0.5, -0.5), 32],   // Fix 6: månen, första stjärnan och kaninen med fötterna hela
+    stjarna: () => { const s = pv(STJARNOR[0]), m = pv(MANEN), x = (m.x + s.x) / 2; return [v3(x, s.y - 0.1, s.z + 1.1), v3(x, m.y, m.z), 30]; },   // Fix 6: hela den större månen till vänster, stjärnan till höger
     nara: g => [g.clone().add(v3(0.04, 0.27, 0.62)), g.clone().add(v3(0.02, 0.22, 0)), 30],   // grind 6: hela huvudet och öronen med
-    hopp: g => [g.clone().add(v3(-0.04, 0.3, 1.6)), v3(0.08, 0.56, -0.5), 32],        // kaninen nere med fötterna, stjärnorna uppe med luft över (Sanna 2026-12-05 "stjärnor behöver synas och inte clipped")
-    rakna: () => { const s = pv(STJARNOR[1]); return [v3(-0.06, s.y - 0.1, s.z + 1.45), v3(-0.06, s.y + 0.02, s.z), 30]; },   // månen och de tre stjärnorna (rad 17b, räkna igen)
+    ansats: g => [g.clone().add(v3(-0.02, 0.18, 1.05)), g.clone().add(v3(-0.04, 0.13, 0)), 30],   // Fix 6: månens kant och klistermärkena precis ovanför bilden   // Fix 6: halvbild under laddningen före hoppen, kaninen tittar upp
+    hopp: g => [g.clone().add(v3(-0.2, 0.2, 1.6)), v3(0.0, 0.5, -0.5), 30],   // Fix 6: smalare (fov 30) och lite åt vänster, så att pärmens kant inte syns till höger        // kaninen nere med fötterna, stjärnorna uppe med luft över (Sanna 2026-12-05 "stjärnor behöver synas och inte clipped")
+    rakna: () => { const s = pv(STJARNOR[1]); return [v3(-0.06, s.y - 0.1, s.z + 1.7), v3(-0.06, s.y + 0.02, s.z), 30]; },   // månen och de tre stjärnorna (rad 17b, räkna igen)
     sno: () => [v3(0.02, 0.62, 1.4), v3(0.02, 0.06, 0.15), 32],
-    spar: () => [v3(0.02, 0.55, 1.2), v3(0.02, 0.04, 0.25), 32],
+    spar: () => [v3(0.03, 0.64, 1.34), v3(0.03, 0.1, 0.2), 32],   // Fix 6: hela kaninens huvud i bild (förut avklippt vid ögonen)
     'spar-fagel': () => [v3(-0.37, 0.36, 0.72), v3(-0.41, 0.03, 0.28), 30],   // grind 6: kaninens fot utanför bild
     sten: () => [v3(-0.46, 0.2, 0.62), v3(-0.5, 0.07, 0.0), 30],
     'spar-fagel-gom': () => [v3(-0.36, 0.3, 0.82), v3(-0.5, 0.05, 0.1), 30],   // Fix 4: spåren leder till stenen, gissningen med stenen i bild
     'spar-ekorre-gom': () => [v3(0.52, 0.3, 0.8), v3(0.6, 0.07, -0.05), 30],  // spåren leder till trädet
-    bo: () => [v3(BOPOS[0] - 0.05, SIDA + BOUPP + 0.06, BOPOS[1] + 0.62), v3(BOPOS[0] - 0.03, SIDA + BOUPP + 0.035, BOPOS[1]), 30],   // boet på grenen, fågeln flyger in från vänster
+    bo: () => [v3(BOPOS[0] - 0.09, SIDA + BOUPP + 0.06, BOPOS[1] + 0.62), v3(BOPOS[0] - 0.07, SIDA + BOUPP + 0.035, BOPOS[1]), 30],   // boet på grenen, fågeln flyger in från vänster
     'spar-ekorre': () => [v3(0.57, 0.36, 0.72), v3(0.53, 0.03, 0.25), 30],   // grind 6: kaninens fötter utanför bild
-    trad: () => [v3(0.58, 0.24, 0.66), v3(0.62, 0.12, -0.12), 30],
+    trad: () => [v3(0.6, 0.24, 0.66), v3(0.64, 0.12, -0.12), 27],   // Fix 6: smalare (fov 27), så att varken pärmens kant (höger) eller kaninens tass (vänster) syns
     'spar-kanin': g => [v3(0.14, 0.4, 1.05), v3(0.14, 0.13, 0.2), 30],
-    'spar-kanin-nara': () => [v3(0.09, 0.3, 0.68), v3(0.09, 0.01, 0.34), 28],
+    'spar-kanin-nara': () => [v3(0.09, 0.4, 0.88), v3(0.09, 0.0, 0.42), 28],   // Fix 6: lite längre bort, så att avtrycken är skarpa (snön och spåren tål inte närmare)
     ligg: g => [g.clone().add(v3(-0.04, 0.2, 0.62)), g.clone().add(v3(0, 0.07, 0)), 30],
-    tacke: g => [v3((TACKPOS[0] + g.x) / 2, 0.28, 1.12), v3((TACKPOS[0] + g.x) / 2, 0.09, 0.1), 30],   // teckningen på fri snö till vänster om stubben, kaninen till höger
+    tacke: g => [v3((TACKPOS[0] + g.x) / 2, 0.44, 1.2), v3((TACKPOS[0] + g.x) / 2, 0.08, 0.16), 30],   // Fix 6: högre, så att stubben står ovanför teckningen   // teckningen på fri snö till vänster om stubben, kaninen till höger
     'nara-ligg': g => [g.clone().add(v3(0.0, 0.14, 0.42)), g.clone().add(v3(0.0, 0.07, 0)), 30],
-    uppslag: () => [v3(0.02, 0.72, 1.62), v3(0.02, 0.56, -0.3), 34],
-    'mane-hej': () => { const s = pv(MANEN); return [v3(s.x + 0.1, s.y - 0.2, s.z + 1.5), s, 30]; },
-    statister: () => [v3(0.66, SIDA + 0.33, TRAD[1] + 0.98), v3(0.69, SIDA + 0.32, TRAD[1]), 30],   // trädet: ekorren i hålet och fågeln i boet (Fix 2: de sover där)
+    uppslag: () => [v3(0.02, 0.6, 2.4), v3(0.02, 0.55, -0.3), 26],   // Fix 6: kaninen under täcket hel i bild, månen hel
+    'mane-hej': () => { const s = pv(MANEN), x = s.x + 0.16; return [v3(x, s.y - 0.2, s.z + 1.5), v3(x, s.y, s.z), 30]; },   // Fix 6: månen och de två stjärnorna hela (stjärna 2 klipptes av högerkanten)
+    statister: () => [v3(0.7, SIDA + 0.65, TRAD[1] + 1.3), v3(0.66, SIDA + 0.275, TRAD[1]), 23],   // Fix 6: högre och mer nedåt, så att bildens högra kant landar på sidan och inte bortom pärmen (ingen kant, inget bord)   // trädet: ekorren i hålet och fågeln i boet (Fix 2: de sover där)
     hejda: g => [g.clone().add(v3(-0.04, 0.2, 0.66)), g.clone().add(v3(0, 0.08, -0.05)), 32],
   };
   return { insida, satt, kort, platt, pa, BAK, MANEN, MANE_R, MANE_I, STJARNOR, STJ_R, STJ_I, FALLSTJ, MARK, MARKEN, SPAREN, TRADET, STENEN, STUBBEN,
-    FAGELN, EKORREN, EKRIG, TACKET, TACKE_R, TACKE_I, SPARLJUS, BOET, BOFRAM, BO_R, HALET, HALT, VY };
+    FAGELN, EKORREN, EKRIG, TACKET, TACKE_R, TACKE_I, SPARLJUS, BOET, BOFRAM, BO_R, HALET, HALT, HALO, VY };
 }
