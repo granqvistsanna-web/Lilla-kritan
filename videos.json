@@ -12854,5 +12854,12 @@
   "rendered": "2026-12-06 21:03 (grind 6b: första förhandsvisningen (--snabb), kon sänkt, väg i marken; nya kon kommer i nästa rendering)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/forhandsvisning-075.mp4",
   "status": "granska"
+ },
+ "ABC-l3-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-l3-en-1206-2150.mp4",
+  "duration": 295.9,
+  "rendered": "2026-12-06 21:50 (English pilot for F–P (Shanny narrates, Clara is L). Words: lamb, LOG (new Flow picture, EN only, the box doesn't start with L), leaves. Wall round in English; disco on the instrumental, same as the Swedish.)",
+  "file": "produktion/youtube/alfabet/abc-l-recept-3/abc-l-recept-3-en.mp4",
+  "status": "granska"
  }
 }
