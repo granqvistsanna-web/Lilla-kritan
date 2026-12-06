@@ -18026,9 +18026,10 @@
   "sec": 107,
   "tags": [],
   "note": "improve bunny rig overall a bit more fluid and also show compassion for bird",
-  "fixed": false,
+  "fixed": true,
   "at": 1796582415413,
-  "render": "2026-12-06 19:34 (Omgång 8 (--snabb): liten tår från fågelns öga, nytt slut: Vilken kul dag!, kaninen huttrar, Ska du gå in och värma tassarna?, Ja, bra idé!, hej då)"
+  "render": "2026-12-06 19:34 (Omgång 8 (--snabb): liten tår från fågelns öga, nytt slut: Vilken kul dag!, kaninen huttrar, Ska du gå in och värma tassarna?, Ja, bra idé!, hej då)",
+  "fixedAt": 1796593004802
  },
  "39s6v2hcn1mxbt63zy": {
   "ep": "073",
