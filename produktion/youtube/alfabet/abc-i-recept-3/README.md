@@ -43,3 +43,5 @@ python3 produktion/youtube/alfabet/abc-i-recept-3/kod/slutmix.py
 Spara alltid den färdiga filmen före en ny hel rendering. En ny hel rendering innehåller kamerarättningen direkt; delrenderingen 144–154 s behöver då inte fogas in igen.
 
 Förhandsvisningen uppladdad och metadata verifierad på feedbacksidan 2026-11-30 som `ABC-i3`: https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#ABC-i3
+
+**Sanna 2026-12-06: "igelkotten needs polish".** Skissen ritar nu också igelkottens stora ljusa framsida (`skiva`, konturen kortad så att tiderna efter teckningen är oförändrade), och igelkottens kloss har ljusgrön platta `#CFE6BC` (den beige igelkotten syntes dåligt mot krämvitt). Bara 10–32 s och 218–230 s renderade med `--snabb` (`abc-i-recept-3-10-32.mp4`, `-218-230.mp4`); hela filmen är inte omrenderad. Väntar på Sannas svar om armarna och taggarnas färg.

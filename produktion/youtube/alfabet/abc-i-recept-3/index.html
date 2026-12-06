@@ -58,8 +58,9 @@ const POTTA=['potta/cut/potta-v3',737,522,360,250];
 const IS_FORM=await(await fetch('/assets/rekvisita/is-abc/original/is-kontur.json')).json();
 const IGLOO_FORM=await(await fetch('/assets/rekvisita/igloo-abc/original/igloo-kontur.json')).json();
 const SAKER={
- igelkott:{rigg:'igelkotten-igge',platta:['#E9AF73',15,560,-0.05],fraga:'p-vem',lang:'p-igelkott',kort:'p-i-i-igelkott',berom:'p-igelkott-i',
-  streck:[['kontur',await kontur('karaktarer/igelkotten-igge/premium/igge',...IGGE),'#807267',13,7],
+ igelkott:{rigg:'igelkotten-igge',platta:['#E9AF73',15,560,-0.05,'#CFE6BC'],fraga:'p-vem',lang:'p-igelkott',kort:'p-i-i-igelkott',berom:'p-igelkott-i',
+  streck:[['kontur',await kontur('karaktarer/igelkotten-igge/premium/igge',...IGGE),'#807267',13,6-0.12/0.34],   // 7 s förut; skivan nedan tar 1 s + MELLAN, så tiderna efter teckningen är oförändrade
+   ['skiva',iTeckning(ell(508,552,262,274),...IGGE),'#C9A882',12,1.0],   // den stora ljusa framsidan, så att teckningen blir bilden (Sanna 2026-12-06: igelkotten needs polish)
    ['mage',iTeckning(ell(512,660,142,125),...IGGE),'#D7BA98',12,1.2],
    ['nosflack',iTeckning(ell(510,445,64,46),...IGGE),'#C3A282',11,0.7],
    ['nos',iTeckning(ifyllt(511,434,14,0.85),...IGGE),'#3A2921',11,0.5],

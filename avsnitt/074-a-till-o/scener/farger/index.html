@@ -145,13 +145,16 @@ const RAD = { y: 1012, steg: 62, r: 25, k: 0.27 };
 const radX = i => 960 + (i - (ALFABET.length - 1) / 2) * RAD.steg;
 const CHIP = ALFABET.map(b => `<circle r="${RAD.r}" fill="${KRAM}"/><g transform="scale(${RAD.k})">${bokstav(b, { korn: false, kant: false })}</g>`);
 
+// Tider: takt.js VARV1 (mätt mot rösten 2026-12-06). Bilden kommer FORE s före rösten, så att bokstaven syns när den hörs.
+const FORE = 0.07, TID = VARV1.map(v => v - FORE);
+
 function rita(t) {
-  const a = ALFABET.findLastIndex((_, i) => VARV1[i] <= t), v = a < 0 ? 'start' : scen(a);
+  const a = ALFABET.findLastIndex((_, i) => TID[i] <= t), v = a < 0 ? 'start' : scen(a);
   for (const w of [...VARLDAR, 'start']) $('v-' + w).style.display = w === v ? '' : 'none';
   $('brus').setAttribute('seed', 1 + Math.floor(t * 6) % 24); $('brus').nextElementSibling.setAttribute('scale', (2.5 / 1).toFixed(2));   // line boil 2,5 px i bild, 6 brusbilder/s (kameran zoomar inte)
-  const visa = v === 'MNOP' ? GRUPP.filter(b => VARV1[ALFABET.indexOf(b)] <= t) : a < 0 ? [] : [v];
+  const visa = v === 'MNOP' ? GRUPP.filter(b => TID[ALFABET.indexOf(b)] <= t) : a < 0 ? [] : [v];
   for (const b of visa) {
-    const i = ALFABET.indexOf(b), t0 = VARV1[i], q = t - t0, grupp = v === 'MNOP';
+    const i = ALFABET.indexOf(b), t0 = TID[i], q = t - t0, grupp = v === 'MNOP';
     const s = (grupp ? LITEN : STOR) * lerp(0.86, 1, studs(kl(q / 0.24)));
     const rot = 1.1 * Math.sin(q * Math.PI / (2 * SLAG));          // vaggar lugnt i takt, fyra slag fram och tillbaka
     const x = grupp ? PLATS4(GRUPP.indexOf(b)) : SKIVA.x, y = (grupp ? PILLER.y : SKIVA.y) + 6;

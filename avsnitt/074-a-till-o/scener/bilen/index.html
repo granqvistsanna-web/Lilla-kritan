@@ -3,12 +3,12 @@
      Varv 1 (0–36): bokstäverna står på den vita kanten som tunna vita kritstreck. På sitt slag fylls bokstaven med färg, hoppar till och får ögon.
      Refrängen (36–53, 98–115): en egen plats, mintkullarna. Alla 29 står i en regnbåge i två bågar över bilen (A–P ytterst, Q–Ö innerst).
        "A till Ö": A och Ö hoppar. "Kom och sjung med mig": kaninen vinkar. "En bokstav i taget": en våg A→Ö. "Hela alfabetet": alla hoppar.
-     Varv 2 (63–98): bokstavståget. Bokstaven sjungs framför bilen som i varv 1, bilen kör förbi den, och fyra slag senare hoppar den ner i en
-       vagn bakom bilen. Tåget läses A B C från vänster, med den nyaste närmast bilen: de andra vagnarna backar ett steg och en ny vagn kommer.
+     Varv 2 (63–98): bokstavståget. Bokstaven kommer fram bakom bilen och hoppar ner i vagnen närmast bilen när den sjungs (Sanna
+       2026-12-06: "hop when sung"; förut sjöngs den framför bilen och hoppade fyra slag senare). Tåget läses A B C från vänster, med den nyaste närmast bilen: de andra vagnarna backar ett steg och en ny vagn kommer.
      Slutet: "Å, ä, ö" i närbild i regnbågen, "Nu har vi sjungit från A till Ö": kameran åker längs hela tåget från A till Ö och fram till
        kaninen, "Bra jobbat!": hon vinkar, och tåget kör ut åt höger.
      Jämnt avstånd mellan bokstäverna: farten följer sången (fortare genom M–P, lugnare vid de långa tonerna).
-     Bilen är röda veteranbilen (assets/rekvisita/bil-rod-veteran/, utan ratt): allt om bilen står i BIL. Vagnarna är ritade i kod. -->
+     Bilen är röda veteranbilen (assets/rekvisita/bil-rod-veteran/, utan ratt): allt om bilen står i BIL. Vagnarna är bokstavsvagnen (assets/rekvisita/bokstavsvagn/): allt om vagnen står i VAGN. -->
 <style>html,body{margin:0;background:#249B7D;overflow:hidden}svg{display:block;width:100vw;height:100vh}</style>
 <svg id="s" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
   <defs>
@@ -44,8 +44,12 @@ const SLUT = 149.6, N = ALFABET.length, BEAT = 0.557;
 const T1 = [...VARV1, 36.6], T2 = [...VARV2, 98.65];   // T[N]: dit räcker Ö
 // växlingarna mellan vägen och kullarna (0,4 s toning runt tiden), och delarna i slutet
 const R1 = 36.3, V2 = 53.6, R2 = 98.5, SL = 124.9, TON = 0.4;
-const NARA = [115.7, 1.8, 1387, 780];                  // "Å, ä, ö": kameran går in på de tre (start, zoom, mitt x, y)
-const AK = [125.2, 132.6], UT = 136.2;                 // kameran åker längs tåget; tåget kör ut
+// "Å, ä, ö": de tre hoppar ner ur bågen till en rad på marken framför den, mellan bilen och P (RAD: x, mark, skala), och blir störst i
+// bild; N, O och P kliver åt sidan (RAD_SIDA px åt höger) och ger dem plats. Kameran går in lite (start, zoom, mitt x, y), så att bilen
+// med kaninen är hel i bild. Förut zoom 1,8 på bågen: bilen klipptes av och N, O, P blev lika stora som de tre.
+const NARA = [115.7, 1.3, 1182, 665], RAD = [[1320, 1480, 1640], 1050, 1.4], RAD_UT = 0.8, RAD_SIDA = 60;
+const AK = [125.2, 132.6], UT = 136.2, UT_FART = 550;  // kameran åker längs tåget; tåget kör ut (mjuk start i 2 s, sedan 550 px/s:
+                                                       // sista vagnen, A, lämnar bilden ca 148,9 s, strax före slutet 149,6)
 
 // ---------- vägen: jämnt avstånd, farten följer sången ----------
 // Bokstav i står GAP · i in i världen och är framme vid sin sjungplats på sitt slag. Mellan slagen går marken rakt, och medelvärdet över
@@ -107,24 +111,33 @@ function bokstaver1(t, m) {
 }
 
 // ---------- varv 2: bokstavståget ----------
-// Bokstaven sjungs vid SJUNGS2, framför bilen. Marken tar den bakom bilen (bokstäverna står på kanten bakom vägen), och när den tittar
-// fram bakom bilen (HOPPX, 2 · GAP = fyra slag efter sitt slag) hoppar den ner i vagnen närmast bilen. Strax före backar de andra
-// vagnarna ett steg och en ny tom vagn växer fram, så tåget läses A B C från vänster. Vagnarna står i bild i förhållande till bilen.
-const SJUNGS2 = 1500, BILX2 = 900, HOPPX = 560, VAGN0 = 462, VAGN_B = 175, VAGN_Y = 912, BS_T = 1.5, BACKA = 0.3, NER = 0.4;
-const JOIN = ALFABET.map((_, i) => { let a = T2[i], b = T2[i] + 6; const mal = SJUNGS2 + GAP * i - HOPPX;   // när bokstaven är framme vid HOPPX
-  for (let n = 0; n < 40; n++) { const c = (a + b) / 2; mark2(c) < mal ? a = c : b = c; } return a; });
+// Marken tar bokstaven bakom bilen (bokstäverna står på kanten bakom vägen). Den tittar fram bakom bilens bakända strax före sitt slag och
+// står vid SJUNGS2, just bakom bilen, när den sjungs: då hoppar den ner i vagnen närmast bilen och växer till lite på ordet (Sanna
+// 2026-12-06: "hop when sung"). Strax före backar de andra vagnarna ett steg och en ny tom vagn växer fram, så tåget läses A B C från
+// vänster. Vagnarna står i bild i förhållande till bilen.
+const SJUNGS2 = 470, BILX2 = 900, VAGN0 = 480, VAGN_B = 175, VAGN_Y = 925, BS_T = 1.5, BACKA = 0.3, NER = 0.4;
+// I vagnen: ingen bokstav bredare än BRED_T px i bild (vagnens låda är 157), så att M och W inte når grannarna; mätt en gång (strecket inräknat)
+const BRED_T = 148;
+VB.forEach(o => { const bb = o.hel.getBBox(); o.vagnK = Math.min(BS_T, BRED_T / (bb.width + TJOCK)); });
+const JOIN = T2.slice(0, N);   // hoppet börjar på ordet
 const VAGN_IN = JOIN.map((j, i) => i ? j - BACKA : 57.2);   // första vagnen kommer redan i mellanspelet
+// Bokstavsvagnen (rekvisita/bokstavsvagn.md): krit-vagnen ur Flow som bilen, klippt i lager av assets/rekvisita/bokstavsvagn/klipp.py.
+// Måtten ur cut/matt.json: mitt = den röda lådans mitt, mark = däckens nederkant. Ingen frampanel: bokstaven står bakom hela vagnen.
+// Skala 0,095: lådan blir 157 px bred (en plats, VAGN_B), och kanten 40 px · 0,095 + kant.js 1 px ≈ bilens 4,8 px.
+// Dragstången är förlängd i bilden, så att den första vagnens stång når bilens bakre stänkskärm (bilens reservhjul sticker ut över
+// den, och vagnen står så långt bak (VAGN0) att bokstaven i den går fri från reservhjulet). Stångens ände ligger bakom bilens bakhjul, och
+// mellan vagnarna ligger resten av stången bakom nästa vagn (den ritas efter).
+const VAGN = { bas: '/assets/rekvisita/bokstavsvagn/cut/', w: 3109, h: 935, mitt: 860.5, mark: 891.5, hjul: [[1369.5, 686.5], [430.5, 688.5]], hjulR: 202, skala: 0.095 };
 const VAGNAR = ALFABET.map(() => { const g = document.createElementNS(NS, 'g');
-  g.innerHTML = `<rect x="74" y="-66" width="34" height="9" rx="4" fill="#8C8980"/>
-    <path d="M-80 -92 h160 v44 a16 16 0 0 1 -16 16 h-128 a16 16 0 0 1 -16 -16 z" fill="#DD4424"/><rect x="-80" y="-74" width="160" height="11" fill="#F6EBD6"/>
-    ${[-44, 44].map(x => `<g class="hjul" data-x="${x}"><circle cx="${x}" cy="-21" r="21" fill="#211C1B"/><circle cx="${x}" cy="-21" r="9" fill="#BDB9B0"/><circle cx="${x + 5}" cy="-21" r="2.2" fill="#8C8980"/></g>`).join('')}`;
-  $('vagnar').appendChild(g); kant.lagg(g, { andel: 0.01 }); return g; });
+  g.innerHTML = `<g transform="scale(${VAGN.skala}) translate(${-VAGN.mitt} ${-VAGN.mark})"><image href="${VAGN.bas}vagn.png" width="${VAGN.w}" height="${VAGN.h}"/>
+    ${['fram', 'bak'].map(n => `<g class="hjul"><image href="${VAGN.bas}hjul-${n}.png" width="${VAGN.w}" height="${VAGN.h}"/></g>`).join('')}</g>`;
+  $('vagnar').appendChild(g); kant.lagg(g, { bas: 1 }); return g; });   // kanten är redan inbakad: bara 1 px ovanpå, som bilens
 const vagnPlats = (i, t) => { let s = 0; for (let k = i + 1; k < N; k++) s += mjukt(kl((t - VAGN_IN[k]) / BACKA)); return s; };   // hur många steg vagn i har backat
 function taget(t, m, dx, rull) {
   VAGNAR.forEach((g, i) => { const x = VAGN0 - VAGN_B * vagnPlats(i, t) + dx, k = mjukt(kl((t - VAGN_IN[i]) / BACKA));
     if (k <= 0 || x < -200 || x > 2120) { visa(g, 0); return; }
     visa(g, 1); g.setAttribute('transform', `translate(${(x + 60 * (1 - k)).toFixed(1)} ${(990 + 2 * Math.sin(t * 9 + i)).toFixed(1)}) scale(${k.toFixed(3)})`);
-    g.querySelectorAll('.hjul').forEach(h => h.setAttribute('transform', `rotate(${(rull / 21 * 180 / Math.PI).toFixed(1)} ${h.dataset.x} -21)`));
+    g.querySelectorAll('.hjul').forEach((h, n) => h.setAttribute('transform', `rotate(${(rull / (VAGN.hjulR * VAGN.skala) * 180 / Math.PI).toFixed(1)} ${VAGN.hjul[n][0]} ${VAGN.hjul[n][1]})`));
   });
 }
 function bokstaver2(t, m, dx, vag) {   // vag(x, i): en liten våg när kameran åker längs tåget
@@ -135,7 +148,7 @@ function bokstaver2(t, m, dx, vag) {   // vag(x, i): en liten våg när kameran 
     }
     const u = kl((t - JOIN[i]) / NER), e = mjukt(u), x = VAGN0 - VAGN_B * vagnPlats(i, t) + dx;   // ner i vagnen i en liten båge, sedan åker den med
     const gung = 5 * hopp(t - JOIN[i] - NER, 0.3);   // en liten studs när den har landat
-    stall(o, lerp(xv, x, e), lerp(KANTEN, VAGN_Y, e) - 70 * Math.sin(Math.PI * u) - gung - (vag ? vag(x, i) : 0) + 2 * Math.sin(t * 9 + i), lerp(BS_K, BS_T, e), u < 1 ? 0 : 1.5 * Math.sin(t * Math.PI / BEAT / 2 + i));
+    stall(o, lerp(xv, x, e), lerp(KANTEN, VAGN_Y, e) - 70 * Math.sin(Math.PI * u) - gung - (vag ? vag(x, i) : 0) + 2 * Math.sin(t * 9 + i), lerp(BS_K, o.vagnK, e) * (1 + 0.16 * Math.sin(Math.PI * u)), u < 1 ? 0 : 1.5 * Math.sin(t * Math.PI / BEAT / 2 + i));
   });
 }
 
@@ -175,7 +188,7 @@ function vagen(t) {
   const tva = t >= V2 - TON, T = tva ? T2 : T1, mark = tva ? mark2 : mark1, m = mark(t);
   // slutet: kameran åker längs tåget från A till bilen (ak 0 → 1), sedan kör tåget ut åt höger (fram)
   const langd = VAGN_B * (N - 1) - VAGN0 + 520, ak = t >= SL - TON ? mjukt(kl((t - AK[0]) / (AK[1] - AK[0]))) : 1;
-  const tu = Math.max(0, t - UT), fram = 760 * (tu < 2 ? tu * tu / 4 : tu - 1), dx = langd * (1 - ak) + fram, bx = (tva ? BILX2 : BILX1) + dx;
+  const tu = Math.max(0, t - UT), fram = UT_FART * (tu < 2 ? tu * tu / 4 : tu - 1), dx = langd * (1 - ak) + fram, bx = (tva ? BILX2 : BILX1) + dx;
   const mm = m + (t >= SL - TON ? langd * ak : 0);   // marken i bild
   $('streck').innerHTML = Array.from({ length: 16 }, (_, n) => `<rect x="${(varv(n * 133 - mm, 2128) - 133).toFixed(1)}" y="940" width="70" height="11" rx="5.5"/>`).join('');
   $('gras').innerHTML = [0, 1].map(n => `<image href="/assets/stiltest-premium/cut/egen/gras.png" x="${(varv(n * 1300 + 900 - mm * 1.2, 2600) - 300).toFixed(1)}" y="925" width="170" height="170"/>`).join('');
@@ -203,11 +216,14 @@ function kullarna(t) {
   // hoppen: [bokstav, tid, höjd, växer]
   const vagTid = i => R.enBokstav + (R.hela - R.enBokstav - 0.7) * i / (N - 1);   // "En bokstav i taget": vågen går A → Ö
   const S = SLUTET, sjungna = [[0, R.a1], [N - 1, R.o1], [0, R.a2], [N - 1, R.o2], [26, S.a1], [27, S.ae1], [28, S.oe1], [26, S.a2], [27, S.ae2], [28, S.oe2]];
-  KB.forEach((o, i) => { const [x, y] = PLATS[i];
+  const ut = nara > 0 ? mjukt(kl(nara / RAD_UT)) : 0, utHopp = nara > 0 ? 60 * Math.sin(Math.PI * kl(nara / RAD_UT)) : 0;
+  KB.forEach((o, i) => { let [x, y] = PLATS[i], k = BS_R; const r = i - (N - 3);
+    if (r >= 0 && ut > 0) { x = lerp(x, RAD[0][r], ut); y = lerp(y, RAD[1], ut) - utHopp; k = lerp(BS_R, RAD[2], ut); }   // Å, Ä, Ö kliver fram
+    if (i >= 13 && i <= 15) x += RAD_SIDA * ut;   // N, O, P ger plats
     let upp = 26 * hopp(t - vagTid(i), 0.42) + 34 * hopp(t - R.hela, 0.45) + 26 * hopp(t - R.alfabetet, 0.42), stor = 0;
     for (const [n, tid] of sjungna) if (n === i) { upp += 40 * hopp(t - tid, 0.45); stor += 0.28 * (mjukt(kl((t - tid) / 0.15)) - mjukt(kl((t - tid - 0.75) / 0.3))); }
     const fas = Math.PI * (t - R.a1) / (2 * BEAT) - i * 0.22;   // flytande: tyngden på slaget, bågen följer efter i fas
-    stall(o, x, y - upp - 4 * Math.abs(Math.sin(fas)), BS_R * (1 + stor), 2.4 * Math.sin(fas));
+    stall(o, x, y - upp - 4 * Math.abs(Math.sin(fas)), k * (1 + stor), 2.4 * Math.sin(fas));
   });
   const [cx, cy] = BAGE;
   bil(BIL2, t, cx, cy, BIL_R, { fart: 0, vink: [t - R.kom + 0.15, 3.1], titt: [0, -2] });

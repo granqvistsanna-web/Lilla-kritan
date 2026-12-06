@@ -6,9 +6,14 @@ Sanna 2026-12-06, efter grind 4: *"i want the animals to be animals on all fours
 
 ## Djuren
 
-Vanliga gårdsdjur från sidan, vända åt höger, i samma stil som ABC-kon (`rekvisita/ko-abc.md`): knubbiga, platt kritfyllning, svag kritkant, tunn vit kant, ögat i kod. Bara leoparden står på två ben. Tagningarna i [`grind2/djur-fyra-ben-flow.jpg`](grind2/djur-fyra-ben-flow.jpg).
+Vanliga gårdsdjur i trekvartsvy (se nedan), i samma stil som ABC-kon (`rekvisita/ko-abc.md`): knubbiga, platt kritfyllning, svag kritkant, tunn vit kant, ögat i kod. Bara leoparden står på två ben. Tagningarna i [`grind2/djur-fyra-ben-flow.jpg`](grind2/djur-fyra-ben-flow.jpg).
 
-**Riggen per djur** (efter att Sanna valt tagning): en andra Flow-bild med delarna isär (kropp utan huvud, ben och svans; huvud med hals; öron; fyra ben; svans) med den valda bilden som referens, klipps med `verktyg/delar.py`, långa rötter (`langre_rot.py`), vridpunkter i `<djur>-rigg.json`. Rörelser: huvudet nickar och sänks mot maten på halsens vridpunkt (tugga, picka), öronen släpar efter, svansen viftar, benen går (diagonala par), ansiktet (öga, blink, mun som tuggar) i kod som de andra v2-figurerna.
+**Riggarna är godkända** (Sanna 2026-12-06: *"Yes, approved"*, efter riggprovet [`rigg-prov/rigg-prov.mp4`](rigg-prov/rigg-prov.mp4)). Så gjordes de, efter två avvisade försök (klippa isär en hel bild: taggigt; dockark i sidovy: fel proportioner, *"stills of pig look crazy"*):
+
+- **Trekvartsvy** (Sanna: *"maybe more this angle but lilla kritan style"*): huvudet till vänster vänt mot oss, kroppen snett bakåt till höger. Huvudet ligger framför kroppen och täcker halsen. Tagningarna: `assets/rekvisita/<djur>-fyra/<djur>-tre.jpeg` (ko 1, gris, lamm 2, höna 4).
+- **Dockark** i Flow med tagningen som referens: kroppen UTAN ben, svans och öron (sluten mage), huvudet utan öron, ögon och mun, och ben, svans och öron för sig med lång rot (Sanna: *"en kropp utan ben"*, *"samma sak med svans och öron"*, *"och ansikte"*). Ben och svans ligger bakom kroppen, öronen bakom huvudet, så lederna syns aldrig.
+- **Ihopsättning** med `verktyg/docka_fyra.py` och `<djur>-fyra/docka-spec.json`; `prov.jpg` visar tagningens kontur i rött över vilan, och delarna passas tills vilan följer den.
+- **Rörelser** (`rigg-prov/index.html`): benen lyfts i diagonala par (svänger inte), huvudet sänks mot maten och lutar högst 5–8°, öron och svans viftar, ögon (två) och mun i kod.
 
 ## Uppslagen: boken vänds en sida per djur
 

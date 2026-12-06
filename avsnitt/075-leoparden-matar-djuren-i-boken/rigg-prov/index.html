@@ -1,8 +1,11 @@
 <!doctype html>
 <html lang="sv"><head><meta charset="utf-8">
 <title>075 – riggprov, djuren på fyra ben</title>
-<!-- Riggprov för kon, grisen, lammet och hönan (verktyg/docka_fyra.py). 12 s slinga: 0–3 står och andas, 3–6 går,
-     6–9 äter (huvudet ner, munnen tuggar), 9–12 nickar glatt, öronen viftar. window.render(t) ritar en bildruta.
+<!-- Riggprov för kon, grisen, lammet och hönan (verktyg/docka_fyra.py), med mjuka rörelser (easing). 15 s slinga:
+     0–2 står och andas, 2–5,5 går in åt vänster (benen följer sträckan, så de saktar in och stannar med farten),
+     5,5–10 äter (förväntan uppåt, huvudet sänks, tuggar tre gånger, kommer upp med en liten översväng; hönan pickar),
+     10–13,5 glad (sätter sig lite, litet hopp, landar mjukt, viftar på svansen, öronen flickar, ögonen glada),
+     13,5–15 står. Positionen hoppar tillbaka när slingan börjar om. window.render(t) ritar en bildruta.
      Serveras från repots rot: /avsnitt/075-leoparden-matar-djuren-i-boken/rigg-prov/ -->
 <style>html,body{margin:0;background:#CFE8A8}svg{display:block;width:1920px;height:1080px}</style>
 </head><body>
@@ -19,65 +22,105 @@ const DJUR = [
 ];
 const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
 const svg = document.getElementById('s');
-const mjuk = k => (k = Math.min(1, Math.max(0, k)), k * k * (3 - 2 * k));
+// easing: alla rörelser startar och slutar mjukt
+const kl = k => Math.min(1, Math.max(0, k));
+const mjuk = k => (k = kl(k), k * k * (3 - 2 * k));
+const inOut = k => (k = kl(k), -(Math.cos(Math.PI * k) - 1) / 2);
+const inOut3 = k => (k = kl(k), k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
+const ut3 = k => 1 - (1 - kl(k)) ** 3;
+const in2 = k => kl(k) ** 2;
+const utBack = k => (k = kl(k), 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2);   // landar med en liten översväng
 const bump = (a, b, t, r = 0.4) => mjuk((t - a) / r) * mjuk((b - t) / r);
-let klara = 0;
+const dampa = (t, f, d) => t < 0 ? 0 : Math.exp(-d * t) * Math.sin(2 * Math.PI * f * t);   // svänger ut och lägger sig
+const T = 15;
+// var bilden slutar nedåt (fötterna) och var kroppen ligger i sidled, ur bildernas alfa
+async function ruta(url) {
+  const im = new Image(); im.src = url; await im.decode();
+  const c = new OffscreenCanvas(1024, 1024), x = c.getContext('2d'); x.drawImage(im, 0, 0, 1024, 1024);
+  const a = x.getImageData(0, 0, 1024, 1024).data; let y1 = 0, x0 = 1024, x1 = 0;
+  for (let y = 0; y < 1024; y++) for (let i = 0; i < 1024; i++) if (a[(y * 1024 + i) * 4 + 3] > 40) { y1 = y; if (i < x0) x0 = i; if (i > x1) x1 = i; }
+  return { y1, x0, x1 };
+}
 async function bygg(D) {
   D.r = await (await fetch(`${R}${D.id}-fyra/${D.id}-rigg.json`)).json(); D.oga = D.r.oga; D.mun = D.r.mun;
-  const g = el('g', { transform: `translate(${D.x} ${D.y + 10}) scale(0.5)` }, svg);
-  el('ellipse', { cx: 470, cy: 905, rx: 330, ry: 26, fill: '#000', opacity: 0.10 }, g);   // kontaktskugga
-  D.fig = el('g', { filter: 'url(#boil)' }, g);
+  const url = k => `${R}${D.id}-fyra/` + (k === 'body' ? D.r.kropp : D.r.delar[k].fil);
+  const ben = Object.keys(D.r.delar).filter(k => k.startsWith('ben'));
+  const rb = await ruta(url('body')), fot = Math.max(...(await Promise.all(ben.map(k => ruta(url(k))))).map(r => r.y1));
+  D.fot = [(rb.x0 + rb.x1) / 2, fot - 8]; D.bredd = rb.x1 - rb.x0;
+  D.g = el('g', {}, svg);
+  D.skugga = el('ellipse', { cx: D.fot[0], cy: fot - 4, rx: D.bredd * 0.46, ry: 22, fill: '#000', opacity: 0.10 }, D.g);   // kontaktskugga
+  D.fig = el('g', { filter: 'url(#boil)' }, D.g);
   D.kropp = el('g', {}, D.fig);
   D.del = {};
-  const bild = (k, p) => el('image', { href: `${R}${D.id}-fyra/` + (k === 'body' ? D.r.kropp : D.r.delar[k].fil), width: 1024, height: 1024 }, p);
+  const bild = (k, p) => el('image', { href: url(k), width: 1024, height: 1024 }, p);
   for (const k of D.r.lager) {
     if (k.startsWith('ora') || k === 'huvud') continue;
     D.del[k] = k === 'body' ? bild(k, D.kropp) : el('g', {}, D.kropp);
     if (k !== 'body') bild(k, D.del[k]);
   }
-  // huvudet: öronen bakom, huvudet, ansiktet, i en grupp som vrids kring halsen
+  // huvudet: öronen bakom, huvudet, ansiktet, i en grupp som sänks och lutar kring halsen
   D.hg = el('g', {}, D.kropp);
   for (const k of D.r.lager.filter(k => k.startsWith('ora'))) { D.del[k] = el('g', {}, D.hg); bild(k, D.del[k]); }
   bild('huvud', D.hg);
   D.ogon = (Array.isArray(D.oga[0]) ? D.oga : [D.oga]).map(([ox, oy, or]) => {   // ett öga eller två
     const e = el('ellipse', { cx: ox, cy: oy, rx: or, ry: or * 1.12, fill: '#2B2523' }, D.hg);
-    el('circle', { cx: ox + or * 0.35, cy: oy - or * 0.4, r: or * 0.3, fill: '#fff', opacity: 0.85 }, D.hg); return [e, or]; });
-  if (D.mun) { const [mx, my, w] = D.mun; D.munnen = el('path', { d: '', fill: '#5A2E14', stroke: '#5A2E14', 'stroke-width': 5, 'stroke-linecap': 'round' }, D.hg); D.mxy = [mx, my, w]; }
-  klara++;
+    const h = el('circle', { cx: ox + or * 0.35, cy: oy - or * 0.4, r: or * 0.3, fill: '#fff', opacity: 0.85 }, D.hg); return [e, or, h]; });
+  if (D.mun) { const [mx, my, w] = D.mun; D.munnen = el('path', { d: '', fill: '#5A2E14', stroke: '#5A2E14', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, D.hg); D.mxy = [mx, my, w]; }
 }
 const vrid = (e, g, [x, y]) => e.setAttribute('transform', `rotate(${g} ${x} ${y})`);
 window.render = t => {
-  t = ((t % 12) + 12) % 12;
+  t = ((t % T) + T) % T;
   document.getElementById('brus').setAttribute('seed', 1 + Math.floor(t * 6));
   for (const D of DJUR) {
-    const P = D.r.delar, hona = D.id === 'hona';
-    const gang = bump(3, 6, t, 0.35), at = bump(6, 9, t, 0.5), nick = bump(9, 12, t, 0.4);
-    const fas = (t - 3) * 2 * Math.PI * 1.6;   // 1,6 steg per sekund
-    // benen trampar (trekvart): diagonala par lyfts i takt, de svänger inte; toppen ligger kvar bakom magen
+    const P = D.r.delar, hona = D.id === 'hona', [fx, fy] = D.fot;
+    // GÅ 2–5,5: sträckan följer en mjuk kurva; benen räknas ur sträckan, så stegen saktar in och stannar med farten
+    const SL = 220, STEG = SL / 4;   // fyra halvsteg, slutar med alla fötter i marken
+    const kg = (t - 2) / 3.5, s = SL * inOut(kg), fart = kg > 0 && kg < 1 ? Math.sin(Math.PI * kg) : 0;
+    const fas = Math.PI * s / STEG, A = Math.max(0, Math.sin(fas)) ** 2, B = Math.max(0, -Math.sin(fas)) ** 2;
     for (const k of Object.keys(P).filter(k => k.startsWith('ben'))) {
       const n = +k.slice(4), par = hona ? n % 2 : (n === 1 || n === 4) ? 1 : 0;
-      D.del[k].setAttribute('transform', `translate(0 ${-gang * 28 * Math.max(0, Math.sin(fas + par * Math.PI))})`);
+      D.del[k].setAttribute('transform', `translate(0 ${-26 * (par ? A : B)})`);
     }
-    // kroppen guppar i steget och andas annars
-    const gupp = gang * 7 * Math.abs(Math.sin(fas)) + (1 - gang) * 3 * Math.sin(t * 2 * Math.PI / 3);
-    D.kropp.setAttribute('transform', `translate(0 ${-gupp})`);
-    // huvudet: ner mot maten och tugga (hönan pickar tre gånger), nicka glatt på slutet, lite följe i gången
-    const tugg = at * Math.max(0, Math.sin((t - 6.6) * 2 * Math.PI * 1.8));
-    let hg = hona ? at * 30 * Math.max(0, Math.sin((t - 6.2) * Math.PI * 2)) : at * 18 + tugg * 2.5;
-    hg += nick * 9 * Math.max(0, Math.sin((t - 9.3) * Math.PI * 2.2)) + gang * 2.5 * Math.sin(fas * 2);
-    vrid(D.hg, hg, P.huvud.vridpunkt);
-    // öronen släpar efter huvudet och viftar i nicken; svansen viftar hela tiden, mest när den är glad
-    for (const k of Object.keys(P).filter(k => k.startsWith('ora')))
-      vrid(D.del[k], -hg * 0.35 + 6 * nick * Math.sin(t * 2 * Math.PI * 2.5) + 2 * Math.sin(t * 2 * Math.PI * 0.7), P[k].vridpunkt);
-    if (D.del.svans) vrid(D.del.svans, (5 + 9 * nick + 4 * at) * Math.sin(t * 2 * Math.PI * (1 + nick)), P.svans.vridpunkt);
-    if (D.del.vinge) vrid(D.del.vinge, -4 * nick * Math.abs(Math.sin(t * 2 * Math.PI * 3)) - 2 * gang * Math.sin(fas), P.vinge.vridpunkt);
-    // ögat blinkar (1,4 s och 4,9 s och 10,6 s), munnen tuggar och ler
-    const bl = [1.4, 4.9, 10.6].some(b => t > b && t < b + 0.14) ? 0.1 : 1;
+    // ÄTA 5,5–10: förväntan uppåt, sänks, tuggar tre gånger, upp med en liten översväng
+    const ner = inOut3((t - 5.75) / 0.6), upp = utBack((t - 9.1) / 0.7);
+    const fore = 5 * Math.sin(Math.PI * kl((t - 5.5) / 0.3));
+    const tk = kl((t - 6.5) / 2.2), tugg = ner * (1 - kl((t - 8.9) / 0.15)) * Math.max(0, Math.sin(tk * 3 * 2 * Math.PI)) ** 2 * (tk > 0 && tk < 1);
+    let ned = (ner - upp * (ner > 0 ? 1 : 0)) * 55 - fore + tugg * 9;
+    if (hona) {   // tre pick: snabbt ner, mjukt upp
+      ned = -fore;
+      for (const p0 of [6.2, 7.2, 8.2]) { const k = t - p0; ned += k < 0 ? 0 : k < 0.18 ? 62 * in2(k / 0.18) : 62 * (1 - ut3((k - 0.18) / 0.5)); }
+    }
+    // GLAD 10–13,5: sätter sig lite (förväntan), litet hopp, landar mjukt och studsar ut; svans, öron och ögon
+    const glad = bump(10, 13.5, t, 0.3);
+    const sats = Math.sin(Math.PI * kl((t - 10) / 0.25)), luft = Math.sin(Math.PI * kl((t - 10.25) / 0.5));
+    const landa = dampa(t - 10.75, 2.2, 5);
+    const hopp = 34 * luft, sq = -0.05 * sats - 0.06 * landa + 0.035 * luft;   // squash and stretch kring fötterna
+    // kroppen: andas i vila, guppar i steget, lutar framåt med farten
+    const andas = 0.012 * Math.sin(t * 2 * Math.PI / 3) * (1 - fart);
+    const gupp = 6 * (A + B) + hopp, luta = -2 * fart;
+    D.g.setAttribute('transform', `translate(${(D.x + 110 - s * 0.5).toFixed(1)} ${D.y + 10}) scale(0.5)`);
+    D.skugga.setAttribute('rx', D.bredd * 0.46 * (1 - hopp / 140));
+    D.skugga.setAttribute('opacity', 0.1 * (1 - hopp / 80));
+    D.kropp.setAttribute('transform', `translate(0 ${-gupp}) translate(${fx} ${fy}) rotate(${luta}) scale(${1 - sq * 0.6} ${1 + sq + andas}) translate(${-fx} ${-fy})`);
+    // huvudet: följer steget lite efter, sänks för maten, vickar glatt och lägger sig
+    let hg = (hona ? 0 : ner * 4 * (1 - upp)) + 2.5 * Math.sin(fas + 0.6) * fart + 7 * dampa(t - 10.8, 1.4, 1.6) * glad;
+    const [vx, vy] = P.huvud.vridpunkt;
+    D.hg.setAttribute('transform', `translate(0 ${ned + 3 * Math.sin(fas - 0.8) * fart}) rotate(${hg} ${vx} ${vy})`);
+    // öronen släpar efter huvudet och flickar när den är glad; svansen viftar mjukt, snabbare när den är glad
+    for (const k of Object.keys(P).filter(k => k.startsWith('ora'))) {
+      const sida = k === 'ora-1' ? 1 : -1;
+      vrid(D.del[k], -hg * 0.5 + sida * (8 * dampa(t - 10.3, 3, 3) + 6 * dampa(t - 11.6, 3, 3) + 3 * dampa(t - 9.2, 2, 3)) + 2 * Math.sin(t * 2 * Math.PI * 0.7), P[k].vridpunkt);
+    }
+    if (D.del.svans) vrid(D.del.svans, (4 + 12 * glad) * Math.sin(t * 2 * Math.PI * (0.8 + 1.6 * glad)) + 6 * fart * Math.sin(fas), P.svans.vridpunkt);
+    if (D.del.vinge) vrid(D.del.vinge, -10 * luft - 6 * glad * Math.max(0, Math.sin(t * 2 * Math.PI * 2.5)) ** 2 - 2 * fart * Math.sin(fas), P.vinge.vridpunkt);
+    // ögonen: blinkar mjukt (1,4 s, 4,9 s) och är öppna när den är glad (kisande ögon såg sömniga ut); munnen tuggar och ler stort
+    const bl = [1.4, 4.9].reduce((m, b) => Math.min(m, 1 - 0.9 * Math.sin(Math.PI * kl((t - b) / 0.16))), 1);
+    const gl = mjuk((t - 10.6) / 0.25) * mjuk((13.2 - t) / 0.3);
     for (const [e, or] of D.ogon) e.setAttribute('ry', or * 1.12 * bl);
     if (D.munnen) {
-      const [mx, my, w] = D.mxy, oppen = tugg * 10;
+      const [mx, my, w] = D.mxy, oppen = tugg * 12, le = 6 + gl * 10;
       D.munnen.setAttribute('d', oppen > 1 ? `M${mx - w / 2} ${my} Q${mx} ${my + oppen * 1.6} ${mx + w / 2} ${my} Z`
-        : `M${mx - w / 2} ${my - 3} Q${mx} ${my + 8 + nick * 4} ${mx + w / 2} ${my - 3}`);
+        : `M${mx - w / 2 * (1 + gl * 0.2)} ${my - 3} Q${mx} ${my + le} ${mx + w / 2 * (1 + gl * 0.2)} ${my - 3}`);
       D.munnen.setAttribute('fill', oppen > 1 ? '#5A2E14' : 'none');
     }
   }

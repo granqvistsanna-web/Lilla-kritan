@@ -5,7 +5,7 @@
 | **Titelkort** | Avsnitt 74 · A till Ö |
 | **Figurer (max 3)** | kaninen (kör bilen, `kaninen-kanel`, v2-riggen) |
 | **Platser (max 2)** | A: vägen (013:s teal platta, `assets/stiltest-premium/vagen-teal.png`) · B: mintkullarna (`assets/stiltest-premium/vaggar/mint-kullar.png`) |
-| **Nya saker (max 2)** | röda veteranbilen (`rekvisita/bil-rod-veteran.md`, utan ratt) · bokstavsvagnarna (ritade i kod) |
+| **Nya saker (max 2)** | röda veteranbilen (`rekvisita/bil-rod-veteran.md`, utan ratt) · bokstavsvagnen (`rekvisita/bokstavsvagn.md`, krit-vagn ur Flow som bilen, 29 likadana i tåget) |
 | **Nya poser (max 1/figur)** | – |
 | **Favoriter i bakgrunden** | – |
 | **Kärna (en mening)** | Kaninen kör förbi hela alfabetet: bokstäverna vaknar när de sjungs, samlas i en regnbåge i refrängen och åker med i ett bokstavståg andra varvet. |
@@ -40,10 +40,10 @@ Bokstäverna står i färg längs vägen. Bokstaven hoppar och växer när den s
 Som refräng 1, med krit-gnistor på "Hela alfabetet!".
 
 ## SLUT (116–150)
-- "Å, ä, ö" två gånger (116–125): kameran går in på Å, Ä och Ö i regnbågen, och var och en hoppar och växer på sitt ord.
+- "Å, ä, ö" två gånger (116–125): Å, Ä och Ö hoppar ner ur regnbågen till en rad på marken bredvid bilen och blir störst i bild, N, O och P kliver åt sidan, och kameran går in lite (bilen med kaninen syns hel). Var och en hoppar och växer på sitt ord.
 - "Nu har vi sjungit från A till Ö!" (125–133): vägen igen. Kameran åker längs hela tåget från A till Ö och fram till kaninen; bokstäverna lyfter lite när de passerar mitten. Ö hoppar på "Ö".
 - "Bra jobbat!" (i sången): kaninen vinkar och bokstäverna närmast hoppar.
-- Slutmusiken: tåget kör ut åt höger, vagn för vagn, med A sist.
+- Slutmusiken: tåget kör lugnt ut åt höger, vagn för vagn, med A sist; A lämnar bilden strax före slutet (ca 148,9 s).
 
 ## PRENUMERERA-KORT
 `produktion/youtube/prenumerera/` före outrot.
@@ -54,6 +54,6 @@ Som refräng 1, med krit-gnistor på "Hela alfabetet!".
 ---
 
 **Öppet:**
-- Vagnarna är ritade i kod; vagnar i samma kritstil som bilen kan göras i Flow.
+- Bokstavsvagnen är ny (2026-12-06): titta på att bokstäverna landar i vagnarna och att den första vagnens dragstång når bilen.
 - Lyssna av tiderna i `scener/takt.js`: särskilt första "A" i refrängen, "kom", "hela", "alfabetet" och "från A till Ö".
 - Ritintrot (kritan ritar en sak ur filmen, t.ex. bilen) och mintplattan i 2K (den är 1376×768 i dag).

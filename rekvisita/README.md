@@ -67,6 +67,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Trafikljuset v2 | [trafikljus-v2.md](trafikljus-v2.md) | 014 v2 |
 | Röda brandbilen | [brandbil-rod.md](brandbil-rod.md) | 013 |
 | Röda veteranbilen | [bil-rod-veteran.md](bil-rod-veteran.md) | 074 |
+| Bokstavsvagnen | [bokstavsvagn.md](bokstavsvagn.md) | 074 |
 | Röda ballongen | [ballong-rod.md](ballong-rod.md) | 013 |
 | Gula helikoptern | [helikopter-gul.md](helikopter-gul.md) | 011 |
 | Gula solhatten | [solhatt-gul.md](solhatt-gul.md) | 011 |
@@ -294,3 +295,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Zucchinin (ABC) | [zucchini.md](zucchini.md) | Kritans ABC: Z (recept 3) |
 | Ladugården | [ladugard.md](ladugard.md) | 075 |
 | Hötussen | [hotuss.md](hotuss.md) | 075 |
+| Kon (fyra ben, trekvart) | [ko-fyra.md](ko-fyra.md) | 075 |
+| Grisen (fyra ben, trekvart) | [gris-fyra.md](gris-fyra.md) | 075 |
+| Lammet (fyra ben, trekvart) | [lamm-fyra.md](lamm-fyra.md) | 075 |
+| Hönan (trekvart) | [hona-fyra.md](hona-fyra.md) | 075 |

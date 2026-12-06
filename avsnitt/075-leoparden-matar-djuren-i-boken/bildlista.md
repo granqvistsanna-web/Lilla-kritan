@@ -16,6 +16,10 @@ Alla i Flow 2026-12-06 (Nano Banana, 0 krediter), 4 tagningar var i `grind2/orig
 | 8 | Äpplet, moroten | finns: `applet-rott`, `morot` | ✅ |
 | 10 | **Hönan, tvåbent v2** (ny statist i stället för `hona-brun`, Sanna 2026-12-06 *"Yes, new hen"*). Flow, stilförlagor grisens och kons ansiktslösa bilder, 4 tagningar i `grind2/original/hona-v1…4.jpeg`, bredvid kon, grisen och lammet i `grind2/hona-jamforelse.jpg` | `assets/karaktarer/honan-hedda/`, [`karaktarer/honan-hedda.md`](../../karaktarer/honan-hedda.md) | ✅ tagning 2 (Sanna 2026-12-06, *"Take 2"*). `premium/hedda-faceless.png`, kant 10 px |
 | 9 | Kornen, ägget, ljudkrumelurerna, siffrorna | kod | ⏳ |
+| 10b | **Djuren på fyra ben i trekvart, riggade** (ersätter tvåbenta `honan-hedda` och de tidigare djuren, Sanna 2026-12-06 *"i want the animals to be animals on all fours"*, riggarna *"Yes, approved"*) | [`rekvisita/ko-fyra.md`](../../rekvisita/ko-fyra.md), [`gris-fyra.md`](../../rekvisita/gris-fyra.md), [`lamm-fyra.md`](../../rekvisita/lamm-fyra.md), [`hona-fyra.md`](../../rekvisita/hona-fyra.md); riggprov [`rigg-prov/`](rigg-prov/) | ✅ |
+| 11 | **Lerpölen** (uppslag 3, grisen) – ny för ett uppslag per djur ([`omtag-uppslag.md`](omtag-uppslag.md)) | `produktion/three-rum/popupbok/bilder/lerpol.png` | ⏳ 4 tagningar i Flow, Sanna väljer |
+| 12 | **Hönshuset** (uppslag 5, hönan) | `produktion/three-rum/popupbok/bilder/honshus.png` | ⏳ 4 tagningar i Flow, Sanna väljer |
+| 13 | Äppelträdet (uppslag 3), blommorna och kullen (uppslag 4) | finns: `trad-var-1…3.png` + `applet-rott`, `blommor.png`, `kulle-fram.png`/`kulle-bak.png` | ✅ |
 
 Alla ark i en bild: [`grind2/alla-grind2.jpg`](grind2/alla-grind2.jpg). Flow tog inte formaten 1:1 och 16:9 den 6/12, så tagningarna har Flows standardformat (kvadratiska). Prompterna för ladugården och hötussen står i `rekvisita/ladugard.md` och `rekvisita/hotuss.md`, de andra i Flow-jobben (`flow-mcp-out/lk-075-bondgard-c`). Originalen till bokens kort ligger i `popupbok/bilder/original/staket-1…4`, `hostack-1…4`, `trag-1…4`.
 
