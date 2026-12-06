@@ -7,9 +7,13 @@ import { readFileSync } from 'node:fs';
 const HAR = new URL('./', import.meta.url).pathname;
 const rader = readFileSync(HAR + '../rost.txt', 'utf8').trim().split('\n').map(l => l.match(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+?)(?:\s*\[[^\]]*\])?$/).slice(1));
 const matt = Object.fromEntries(readFileSync(HAR + '../rost-langder.txt', 'utf8').trim().split('\n').map(l => l.split(' ')).map(([n, s]) => [n, +s]));
-export const ROST = rader.map(([namn, text]) => [namn, text, matt[namn]]);   // [namn, text, längd]
+// EN=1 (node): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-06 (som 042).
+export const EN = globalThis.process?.env.EN === '1';
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : rader.map(([namn, text]) => [namn, text, matt[namn]]);   // [namn, text, längd]
 export const L = n => ROST[n - 1][2];
-export const ORD = {};
+// Ordtider inne i replikerna (s från replikens start), bara engelska (ord-en.mjs, whisper på Shannys filer): svenskan räknar med
+// andelar av repliken som förut. 9: "Peck, peck, peck", 19/42: "one… two… three", 30/31/35: "peck!", 41: "Tweet, tweet, tweet".
+export const ORD = EN ? (await import('./ord-en.mjs')).ORD : {};
 
 // Grisens röst (noff-gullig från 020): 1 hej, 2 förtjust, 4 mysig suck, 5 nyfiken, 6 trumpen, 7 pratar, 8 hej då; fniss = noff-fniss.
 const N = n => `noff-gullig/noff-gullig-${n}`, FNISS = n => `noff-fniss/noff-fniss-${n}`;
@@ -21,7 +25,7 @@ const PIP = 'fagel-pip/fagel-pip-1', PIP_GLAD = 'fagel-pip/fagel-pip-5', PIP_FRA
 const FLAX = 'vingflax/vingflax-3', PRASSEL = 'fro-prassel/fro-prassel-1', PICK = 'pick/pick-1';
 const STEG = n => `knarr-sno/knarr-sno-${n}`, DUNS = 'sno-duns/sno-duns-1';
 // "… pick!" sist i repliken: picket läggs 0,35 s före replikens slut (mäts om med whisper i grind 6, som BORTA i 020)
-const PICKORD = n => L(n) - 0.35;
+const PICKORD = n => EN ? ORD[n].peck : L(n) - 0.35;
 
 export const RADER = [
   { id: '00', d: 1.0, plats: 'Logotypen', bild: 'Lilla Kritans logotyp i 1 s, sedan papperet', ljudtext: '–', ansikte: '–' },
@@ -49,7 +53,7 @@ export const RADER = [
   { id: '5', d: 1.3 + L(8) + 1.0 + 3.0, plats: 'Närbild, holkens tak → halvbild', malin: [[8, 1.3]], ljud: [[PIP, 0.4], [FLAX, 1.3 + L(8) + 1.0 - 0.1], [PIP, 1.3 + L(8) + 1.0 + 2.2]],
     bild: 'Närbild: den gula fågeln på taket pipar. Den lyfter, klipp: den landar bredvid den röda', ljudtext: 'pip, flax, pip', ansikte: 'glad' },
   // Sanna 2026-11-20: fler pick och fröna försvinner långsammare: sex pick till efter "Mums!", ett frö per pick
-  { id: '6', d: 0.4 + L(9) + 3.8, plats: 'Halvbild, fåglarna och grisen', malin: [[9, 0.4]], ljud: [[PICK, 0.4], [PICK, 0.4 + L(9) * 0.35], [PICK, 0.4 + L(9) * 0.6],
+  { id: '6', d: 0.4 + L(9) + 3.8, plats: 'Halvbild, fåglarna och grisen', malin: [[9, 0.4]], ljud: [...(EN ? ORD[9].map(o => [PICK, 0.4 + o]) : [[PICK, 0.4], [PICK, 0.4 + L(9) * 0.35], [PICK, 0.4 + L(9) * 0.6]]),
     ...[0.45, 0.85, 1.25, 1.65, 2.05, 2.45].map(t => [PICK, 0.4 + L(9) + t]), [N(4), 0.4 + L(9) + 2.9]],
     bild: 'Fåglarna pickar på *"pick, pick, pick"*, grisen tittar på', ljudtext: '`pick` ×3, mysig suck (4)', ansikte: 'nöjd' },
   { id: '7', d: 1.0 + L(10) + 1.2, plats: 'Närbild, påsen', malin: [[10, 1.0]], ljud: [[PRASSEL, 0.2], [N(5), 1.2 + L(10)]],
@@ -72,7 +76,7 @@ export const RADER = [
     bild: 'Grisen tittar på kärven, öronen reser sig. Paus 2,5 s', ljudtext: 'nyfiken (5)', ansikte: 'kawaii' },
   { id: '14', d: 0.2 + L(18) + 1.2, plats: 'Halvbild', malin: [[18, 0.2]], ljud: [[AAH(2), 0.4 + L(18)]],
     bild: 'Grisen **nickar** direkt på *"Tack!"*', ljudtext: 'förtjust (2)', ansikte: 'glad' },
-  { id: '15', d: 0.6 + L(19) + 1.0, plats: 'Snögården, helbild', malin: [[19, 0.6]], ljud: [[FLAX, 0.6], [PIP, 0.9], [FLAX, 0.6 + L(19) * 0.4], [PIP, 0.9 + L(19) * 0.4], [FLAX, 0.6 + L(19) * 0.75], [PIP, 0.9 + L(19) * 0.75]],
+  { id: '15', d: 0.6 + L(19) + 1.0, plats: 'Snögården, helbild', malin: [[19, 0.6]], ljud: EN ? ORD[19].flatMap(o => [[FLAX, 0.6 + o], [PIP, 0.9 + o]]) : [[FLAX, 0.6], [PIP, 0.9], [FLAX, 0.6 + L(19) * 0.4], [PIP, 0.9 + L(19) * 0.4], [FLAX, 0.6 + L(19) * 0.75], [PIP, 0.9 + L(19) * 0.75]],
     bild: 'Fåglarna flyger upp till kärven, en i taget på *"en … två … tre"*', ljudtext: 'flax, pip ×3', ansikte: 'glad' },
   { id: '16', d: 0.4 + L(20) + 1.2, plats: 'Närbild, kärven', malin: [[20, 0.4]], ljud: [[PICK, 0.3], [AAH(1), 0.6 + L(20)]],
     bild: 'Den lilla fågeln pickar i kärven', ljudtext: '`pick`, förtjust (2)', ansikte: '–' },
@@ -123,9 +127,9 @@ export const RADER = [
     bild: 'Taket fylls i. Snön lägger sig på taket i stället', ljudtext: '`glitter`', ansikte: '–' },
   { id: '35', d: 0.2 + L(40) + 1.2, plats: 'Halvbild', malin: [[40, 0.2]], ljud: [[AAH(2), 0.4 + L(40)]],
     bild: 'Grisen **nickar**', ljudtext: 'förtjust (2)', ansikte: 'glad' },
-  { id: '36', d: 0.4 + L(41) + 1.2, plats: 'Halvbild, fåglarna framför grisen', malin: [[41, 0.4]], ljud: [[PIP, 0.4 + L(41) * 0.55], [PIP_GLAD, 0.4 + L(41) * 0.72], [PIP, 0.4 + L(41) * 0.88], [N(2), 0.6 + L(41)]],
+  { id: '36', d: 0.4 + L(41) + 1.2, plats: 'Halvbild, fåglarna framför grisen', malin: [[41, 0.4]], ljud: [...(EN ? ORD[41].map((o, i) => [i === 1 ? PIP_GLAD : PIP, 0.4 + o]) : [[PIP, 0.4 + L(41) * 0.55], [PIP_GLAD, 0.4 + L(41) * 0.72], [PIP, 0.4 + L(41) * 0.88]]), [N(2), 0.6 + L(41)]],
     bild: 'Fåglarna hoppar fram till grisen och pipar, en i taget på *"pip, pip, pip"*', ljudtext: 'pip ×3, förtjust (2)', ansikte: 'kawaii' },
-  { id: '37', d: 0.4 + L(42) + 1.6, plats: 'Halvbild', malin: [[42, 0.4]], ljud: [[FLAX, 0.4], [PIP, 0.7], [FLAX, 0.4 + L(42) * 0.25], [PIP, 0.7 + L(42) * 0.25], [FLAX, 0.4 + L(42) * 0.45], [PIP, 0.7 + L(42) * 0.45], [FNISS(3), 0.6 + L(42)]],
+  { id: '37', d: 0.4 + L(42) + 1.6, plats: 'Halvbild', malin: [[42, 0.4]], ljud: [...(EN ? ORD[42].flatMap(o => [[FLAX, 0.4 + o], [PIP, 0.7 + o]]) : [[FLAX, 0.4], [PIP, 0.7], [FLAX, 0.4 + L(42) * 0.25], [PIP, 0.7 + L(42) * 0.25], [FLAX, 0.4 + L(42) * 0.45], [PIP, 0.7 + L(42) * 0.45]]), [FNISS(3), 0.6 + L(42)]],
     bild: 'Fåglarna flyger upp och sätter sig på grisens rygg, en i taget på *"en … två … tre"*', ljudtext: 'flax, pip ×3, fniss', ansikte: 'jätteglad' },
   { id: '38', d: 2.4 + L(43) + 1.0, plats: 'Ansiktsbild', malin: [[43, 2.4]], ljud: [[OOO(1), 1.1]],
     bild: 'En snöflinga glider ner och lägger sig på trynet. Grisen tittar på den', ljudtext: 'förvånad (5)', ansikte: 'förvånad' },
@@ -141,3 +145,12 @@ export const RADER = [
 // Receptets luft: 0,7 s extra på varje rad med en replik (inte under ritintrots kontur och gisspaus).
 export const GLES = 0.7;
 for (const r of RADER) if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLES;
+
+// Engelska pauser (Sanna 4/12: "Shanny is overall a bit too fast. In between lines need pauses and time for reactions."): rösten
+// saktas aldrig ner. I stället PAUS_EN efter varje rad med en replik och ett reaktionsslag SLAG_EN (s) efter frågor och händelser,
+// där grisens svar, öronen eller fåglarna hinner synas. Läggs sist i raden, så att allt inne i raden står kvar på sina tider.
+// Inte i ritintrot. Bara EN (som 042 och 044), 2026-12-06.
+export const PAUS_EN = 0.6;
+export const SLAG_EN = { '1': 0.4, '2': 0.6, '3': 0.4, '6': 0.4, '7': 0.6, '9': 0.6, '10': 0.6, '13': 0.6, '14': 0.4, '17': 0.6, '19': 0.6,
+  '20': 0.6, '21': 0.6, '24': 0.4, '25': 0.6, '28': 0.6, '29a': 0.4, '30': 0.4, '31': 0.4, '33': 0.4, '35': 0.4, '36': 0.6, '37': 0.6, '38': 0.4, '40': 0.4 };
+if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);

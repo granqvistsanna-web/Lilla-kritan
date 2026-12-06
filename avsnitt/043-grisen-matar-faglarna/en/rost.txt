@@ -1,0 +1,47 @@
+01-kritan-ritar  [warm] Here comes the crayon…
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+03-oj-en-fagel  [happy] Oh! A little bird!
+04-hej-grisen  [happy] Hi there, little piggy!
+05-vad-har-du-i-pasen  [curious] What's in your bag?
+06-fron-till-faglarna  [happy] Seeds! For the birds.
+07-en-rod-fagel  [happy] Ooh! A red bird.
+08-en-gul-fagel  [happy] And a yellow bird!
+09-pick-pick-pick  [happy] Peck, peck, peck. Yum!
+10-pasen-ar-tom  [surprised] Uh-oh! The bag is empty.
+11-den-lilla-bla-fageln  [warm] And here comes the little blue bird.
+12-fick-ingenting  [warm] Aww. The little bird didn't get any.
+13-vad-gor-vi-nu  [curious] Hmm… what can we do?
+14-kritan-ritar-nagot  [happy] Look! The crayon is drawing something!
+15-en-julkarve  [happy] A Christmas treat for the birds! Here you go!
+16-hela-vintern  [warm] So much grain! The birds can eat it all winter long.
+17-ska-vi-saga-tack  [curious] Ooh… do you like it, piggy?
+18-tack  [happy] Thank you, crayon!
+19-en-tva-tre-faglar  [warm] One bird… two birds… three birds!
+20-lilla-fageln-ocksa  [warm] And now the little one gets some too. Yum!
+21-faglarnas-mat  [playful] No, no, little piggy! That's for the birds.
+22-pratar-med-varandra  [chuckles] Oink… tweet! Oink… tweet!
+23-saga-pip  [curious] Can you say tweet, piggy?
+24-blev-ett-noff  [laughs] Ha-ha! That was an oink!
+25-fagel-pa-huvudet  [surprised] Whoa! A bird on your hat!
+26-hopp-tillbaka  [playful] Hop! Back to the grain.
+27-det-snoar  [surprised] Oh! It's snowing.
+28-inga-korn  [curious] Oh no. The grain is all covered up.
+29-skaka-bort-snon  [cheerful] Can you shake off the snow, piggy?
+30-skaka-pick-1  [happy] Shake, shake… peck!
+31-skaka-pick-2  [happy] Shake, shake… peck!
+32-kommer-inte  [curious] Hmm… the little bird isn't coming. Where can it be?
+33-kan-du-hjalpa  [warm] Can you help the piggy? Where's the little bird?
+34-i-fagelholken  [happy] There it is, the little blue bird! In the birdhouse, where the birds live.
+35-skaka-pick-3  [happy] Shake, shake… peck!
+36-alla-ater  [warm] Now all the birds can eat. Yum!
+37-mer-sno  [surprised] Whoa! More snow!
+38-kritan-ritar-igen  [curious] Ooh, the crayon is drawing again.
+39-ett-tak  [happy] A roof! No more snow on the grain.
+40-tack-kritan  [warm] Thank you, crayon!
+41-faglarna-tackar  [happy] The birds say thank you too. Tweet, tweet, tweet!
+42-tre-faglar-pa-grisen  [laughs] One… two… three! Three birds on the piggy!
+43-snoflinga  [surprised] Oh! A snowflake on that little snout!
+44-kan-du-blasa  [playful] Can you blow it away?
+45-fff  [playful] Ffffff!
+46-hej-da-god-jul  [happy] Bye-bye, little piggy! Bye-bye, birdies! Merry Christmas!
+47-vi-ses-snart  [warm] See you soon!

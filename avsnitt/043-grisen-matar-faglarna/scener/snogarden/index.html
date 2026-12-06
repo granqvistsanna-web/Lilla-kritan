@@ -43,6 +43,9 @@
 <script>
 const $ = id => document.getElementById(id);
 const A = '/assets/', R = A + 'rekvisita/';
+// ?en: engelska versionen (rader-en.json: Shannys repliker, engelska pauser; ordtiderna står redan i raderna som ljudens tider).
+// Rendera med render.mjs --en. Grisens och fåglarnas ljud är ordlösa och står kvar. 2026-12-06
+const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';
 const lagg = (id, h) => $(id).insertAdjacentHTML('beforeend', h);
 const bild = (href, w, h, t, extra = '') => `<image href="${href}" width="${w}" height="${h}" transform="${t}" ${extra}/>`;
 const KARVE = R + 'julkarve/cut/julkarve.png', PASE = R + 'fropase/cut/fropase.png', PASE_TOM = R + 'fropase/cut/fropase-tom.png', LUVA = R + 'tomteluva/cut/tomteluva.png';
@@ -468,7 +471,7 @@ const VOL = f => /^noff/.test(f) ? 0.9 : /^fagel-pip/.test(f) ? 0.7 : /^(glimt|g
 function ljud() {
   const ut = [];
   for (const r of RAD_L) {
-    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/grisen-matar-faglarna/${ROSTER[n - 1][0]}.m4a`, vol: 1.0 });
+    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/grisen-matar-faglarna${X}/${ROSTER[n - 1][0]}.m4a`, vol: 1.0 });
     for (const [f, o] of r.ljud || []) if (f) ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: VOL(f) });
   }
   const g0 = RR['01c'].s + RR['01c'].d - 1.2;
@@ -493,7 +496,7 @@ function rita(t) {
 window.seek = t => { window.stilla = true; rita(t); };
 window.ready = (async () => {
   LF = Object.fromEntries(await Promise.all(Object.entries({ fagel: `${R}smafaglar/cut/fagel-kropp-bla-kod.png`, karve: KARVE, tak: TAKB }).map(async ([n, u]) => [n, await linjeFargAv(u)])));
-  const { RADER, ROST } = await (await fetch('/avsnitt/043-grisen-matar-faglarna/scener/snogarden/rader.json')).json();
+  const { RADER, ROST } = await (await fetch(`/avsnitt/043-grisen-matar-faglarna/scener/snogarden/rader${X}.json`)).json();
   ROSTER = ROST; let acc = 0;
   RAD_L = RADER.filter(r => r.id !== '00').map(r => { const s = acc; acc += r.d; return { ...r, s }; }); RR = Object.fromEntries(RAD_L.map(r => [r.id, r]));
   DURATION = acc + SVART; window.DURATION = DURATION;
