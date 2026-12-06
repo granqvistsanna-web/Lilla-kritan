@@ -12,7 +12,7 @@ Idé: Sanna 2026-12-06 (*"Bondgården i boken … but bunny is always for winter
 | 2 · Rekvisita | ✅ **godkänd av Sanna 2026-12-06** (*"Yes, suggestions"*): ladugården 2, kläderna 2, staketet 1, höstacken 1, tråget 3, hötussen 3, urklippta och inlagda | [`bildlista.md`](bildlista.md), [`grind2/landskapskort.jpg`](grind2/landskapskort.jpg) |
 | 3 · Röst | ✅ 2026-12-06 *"Yes, gate 4"* | Tagning 1 (Eleven v4, Malin, 78,1 s, `produktion/ljud-original/roster/075/`), delad i 38 filer i `assets/ljud/roster/leoparden-matar-djuren-i-boken/`, topp −3 dB. 12 och 13 delade om för hand (12 slutade mitt i "hungrig"). Lyssna på 32 (whisper hörde "Oj, kon!"). Längder i `langder.txt` |
 | 4 · Ljud | ✅ 2026-12-06 *"Yes, gate 5"* | Inga nya ljud, förslag och val i [`ljud-effekter.md`](ljud-effekter.md), provlyssna `ljud/provlyssna-075.m4a` |
-| 5 · Animatik | – | |
+| 5 · Animatik | ✅ 2026-12-06 *"Yes, gate 6"* | 49 stillbilder i sex uppslag med fem sidvändningar, 3:21.6, [`storyboard/animatik.mp4`](storyboard/animatik.mp4), [`storyboard/kontaktark.jpg`](storyboard/kontaktark.jpg). Kvar till grind 6: sidvändningen i rörelse, bokens kant syns i helbilderna på uppslag 6 (35, 36) och bordet till höger i 37, 38, 43 |
 | 6 · Förhandsvisning | – | |
 
 ## Kort
@@ -36,6 +36,8 @@ Idé: Sanna 2026-12-06 (*"Bondgården i boken … but bunny is always for winter
 
 ## Uppslaget – korten
 
+**Omtag 2026-12-06:** boken vänds en sida per djur, sex uppslag. Vilket kort som står på vilket uppslag står i [`omtag-uppslag.md`](omtag-uppslag.md); tabellen nedan är alla kort i boken.
+
 Bakifrån och fram.
 
 | Kort | Bild | Finns? |
@@ -49,6 +51,8 @@ Bakifrån och fram.
 | Träden, ute vid kanterna | `trad-var-1..3.png` | finns |
 | **Djurens kort** i gräset, utspridda i en båge | kon (vänster), grisen, lammet, hönan (höger), alla **liggande platt** när boken öppnas. Vart och ett fälls upp på sitt ord | finns |
 | **Skottkärran** (teckning 2) | 069:s blå skottkärra med kontur (`assets/rekvisita/skottkarra`), fylld med hötussar, röda äpplen och morötter som egna urklipp ovanpå | finns + **hötussen ny** |
+| **Lerpölen** (uppslag 3) | `lerpol.png` | ✅ ny |
+| **Hönshuset** (uppslag 5) | `honshus.png` | ✅ ny |
 | Kornen, ägget | kod | kod |
 | Leoparden | v2-riggen, sist upp av de stående, mitt fram | finns |
 

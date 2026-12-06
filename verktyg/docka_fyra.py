@@ -83,7 +83,7 @@ for d, v in S['delar'].items():
     rgb, al = tunn_kant.ny_alfa(a, N)
     lb, n = ndimage.label(al > 0.08)   # tunn_kant kan ge kant runt kritkorn utanför delen
     if n > 1: al = al * (lb == np.bincount(lb[lb > 0]).argmax())
-    if d in ('huvud', 'vinge') and 'body' in bilder:   # huvudets och vingens vita kant syns inte där det ligger över kroppen (ingen kantlinje över halsen)
+    if d in ('huvud', 'vinge') and 'body' in bilder and not v.get('kant_runt'):   # huvudets och vingens vita kant syns inte där det ligger över kroppen (ingen kantlinje över halsen); "kant_runt": true behåller kanten hela vägen runt (grisen: rosa huvud mot rosa kropp, Sanna 2026-12-06)
         al = np.where(~tunn_kant.fyllning(a) & (bilder['body'][..., 3] > 128), 0, al)
     bilder[d] = np.dstack([rgb, (al * 255).astype(np.uint8)])
     Image.fromarray(bilder[d]).save(mapp / 'cut' / f'{namn}-{d}.png', optimize=True)

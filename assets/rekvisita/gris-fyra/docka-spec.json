@@ -30,7 +30,8 @@
     347,
     500
    ],
-   "skala": 1.28
+   "skala": 1.28,
+   "kant_runt": true
   },
   "ora-1": {
    "bit": 1,

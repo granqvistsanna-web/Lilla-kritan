@@ -1,0 +1,149 @@
+// 075 Leoparden matar djuren i boken: boken och de sex uppslagen (omtag-uppslag.md, ett uppslag per djur). Storyboarden (scen.js)
+// och senare scenen läser samma kort, koordinater och vyer här. Motorn ligger i produktion/three-rum/popupbok/uppslag.js.
+// Sommarboken från 062/065: himlen, solen, molnen och kullarna på pärmen är gemensamma för alla uppslag; korten på sidan byts när
+// sidan vänds (UPP[n] = korten på uppslag n). Djuren är de godkända trekvartsriggarna (<djur>-fyra/<djur>-rigg.json) i vila, lagda
+// lager för lager, med ögonen och munnen ur riggen. Leoparden är v2 i bondgårdskläderna (klader/lova-klader.png) med ansiktet i kod.
+// Korten fälls upp bara när boken öppnas (Sanna 2026-12-06 "only first time when bok open"): djuren och leoparden kliver in, och
+// när sidan vänds står det nya uppslaget redan.
+import * as THREE from 'three';
+import { duk, tex, trim, skrivbord, skapaBok, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
+import { v3, bild, lad, bredare, mark, kortmotor, kontur, PARM } from '/produktion/three-rum/popupbok/uppslag.js';
+
+export const P = '/produktion/three-rum/popupbok/bilder/', RQ = '/assets/rekvisita/';
+export const BOK = 1.3, MW = 2.26 * BOK, MD = 1.5 * BOK;
+// djuren: höjd i världen (kon störst, hönan minst) och platsen på sitt uppslag. Huvudet sitter till vänster (trekvart), så leoparden
+// står till vänster om djuret och kärran till vänster om henne med handtagen mot henne. GOMD: där djuret är gömt under gissningen,
+// bakom en sak till höger (höstacken, äppelträdet, blommorna, i hönshuset); det kliver fram åt vänster på svaret
+export const DJUR = { ko: { h: 0.3, upp: 2 }, gris: { h: 0.25, upp: 3 }, lamm: { h: 0.25, upp: 4 }, hona: { h: 0.2, upp: 5 } };
+export const DJURPOS = [0.24, 0.06], LEOPOS = [-0.2, 0.14], KARRPOS = [-0.55, 0.2], GOMD = [0.74, -0.16], LEOH = 0.34, KARRH = 0.17;
+export const LEO1 = [0.08, 0.2], KARR1 = [-0.3, 0.24];                     // uppslag 1: leoparden framför ladugården, kärran ritas bredvid
+export const LAD = [0.02, -0.3, 0.6];                                      // ladugården [x, z, höjd]
+export const ALLA = { ko: [-0.8, 0.02], gris: [-0.44, 0.14], lamm: [0.3, 0.14], hona: [0.6, 0.04] }, LEO6 = [1.08, 0.2], KARR6 = [0.8, 0.34];   // uppslag 6
+export const LERPOL = [0.26, 0.16, 0.8];                                   // [x, z, bredd]
+// kycklingarna (Sanna 2026-12-06 "hen has many little chicks too"): fem små efter hönan, [dx, dz] från hönan; på uppslag 6 runt hönan
+export const KYCKH = 0.075, KYCK = [[0.16, 0.1], [0.25, 0.0], [0.31, 0.13], [0.41, 0.05], [0.1, 0.2]];
+// djuren som vänds (Sanna 2026-12-06 "make sure some animals can turn so they dont face same way"): kortet speglas (scale.x −1), ingen
+// snurr (figurer-snurrar-inte); i scenen byter djuret håll i toppen av ett litet hopp. VAND6: djuren som tittar åt höger på uppslag 6
+export const VAND6 = ['ko', 'gris'];
+export const VAND_Z = -MD / 2;                                             // sidvändningen: bladet vrids kring sidans bakkant
+
+// djurets vila: riggens delar i lagerordning (alla i samma 1024-ruta), ögonen (två) och munnen ur riggen
+async function djurBild(n) {
+  const rig = await fetch(`${RQ}${n}-fyra/${n}-rigg.json`).then(r => r.json());
+  const lager = await Promise.all(rig.lager.map(d => bild(`${RQ}${n}-fyra/${d === 'body' ? rig.kropp : rig.delar[d].fil}`)));
+  const c = duk(rig.storlek, rig.storlek), q = c.getContext('2d'), s = 1; for (const i of lager) q.drawImage(i, 0, 0);
+  for (const [x, y, r] of rig.oga) { q.fillStyle = '#2a1d1a'; q.beginPath(); q.ellipse(x * s, y * s, r * s, r * 1.15 * s, 0, 0, 7); q.fill();
+    q.fillStyle = '#fff'; q.beginPath(); q.arc((x - r * 0.35) * s, (y - r * 0.4) * s, r * 0.35 * s, 0, 7); q.fill(); }
+  if (rig.mun) { const [x, y, w] = rig.mun; q.strokeStyle = '#4A2A1E'; q.lineWidth = 6 * s; q.lineCap = 'round';
+    q.beginPath(); q.moveTo((x - w / 2) * s, y * s); q.quadraticCurveTo(x * s, (y + w * 0.35) * s, (x + w / 2) * s, y * s); q.stroke(); }
+  return tex(trim(c));
+}
+// leoparden v2 i kläderna med ansiktet: ögonen och kinderna ur uttryck.html (OGON, KINDER i faceless-rutan) flyttade till
+// klädbilden (−165, −103: nosen ligger på samma ställe), och munnen under nosen (Sanna 2026-12-06 "polish leo mouth placement")
+async function leoBild() {
+  const i = await bild('/assets/karaktarer/leoparden-lova/klader/lova-klader.png'), c = duk(i.width, i.height), q = c.getContext('2d'); q.drawImage(i, 0, 0);
+  q.fillStyle = 'rgba(246,128,160,0.62)'; for (const [x, y] of [[218, 349], [472, 349]]) { q.beginPath(); q.ellipse(x, y, 30, 15, 0, 0, 7); q.fill(); }
+  for (const [x, y] of [[255, 299], [436, 298]]) { q.fillStyle = '#2a1d1a'; q.beginPath(); q.ellipse(x, y, 17, 21, 0, 0, 7); q.fill();
+    q.fillStyle = '#fff'; q.beginPath(); q.arc(x - 6, y - 10, 5.5, 0, 7); q.fill(); }
+  q.strokeStyle = '#4A2A1E'; q.lineWidth = 6; q.lineCap = 'round';
+  // munnen under nosen (nosen 310–378 × 335–366 px, mitt x 344): en kort stjälk ner från nosen och två små bågar (ω)
+  q.beginPath(); q.moveTo(344, 364); q.lineTo(344, 377); q.stroke();
+  for (const x of [332, 356]) { q.beginPath(); q.arc(x, 377, 12, 0.05 * Math.PI, 0.95 * Math.PI); q.stroke(); }
+  return tex(trim(c));
+}
+// solens glada ansikte (kopia av 065 storyboard/uppslaget.js solAnsikte; skivan i sol-bok.png kring (512, 512), k 1,37)
+function solAnsikte(i, cx, cy, k, { glad = 0 } = {}) {
+  const c = duk(i.width, i.height), x = c.getContext('2d'); x.drawImage(i, 0, 0);
+  x.translate(cx, cy); x.scale(k, k); x.translate(-433, -434); cx = 433; cy = 434; x.lineCap = x.lineJoin = 'round';
+  x.fillStyle = `rgba(236,92,96,${0.5 + 0.2 * glad})`; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * 128, cy + 50 - 8 * glad, 42 + 6 * glad, 28 + 4 * glad, 0, 0, 7); x.fill(); }
+  for (const s of [-1, 1]) { const ex = cx + s * 78, ey = cy - 30; x.fillStyle = '#3A2414'; x.beginPath(); x.ellipse(ex, ey, 24 + 3 * glad, 32 + 3 * glad, 0, 0, 7); x.fill();
+    x.fillStyle = '#FFF'; x.beginPath(); x.arc(ex + 8, ey - 12, 9 + 2 * glad, 0, 7); x.fill(); }
+  const mr = 62 + 16 * glad, v0 = 0.22 - 0.07 * glad; x.strokeStyle = '#3A2414'; x.lineWidth = 16; x.beginPath(); x.arc(cx, cy + 22, mr, v0 * Math.PI, (1 - v0) * Math.PI); x.stroke();
+  return c;
+}
+// kycklingen: Flow-tagning 3 (Sanna 2026-12-06 "Chick 3", rekvisita/kyckling-tre.md) med ögonen i kod
+async function kycklingBild() {
+  const i = await bild(RQ + 'kyckling-tre/cut/kyckling-tre.png'), c = duk(i.width, i.height), q = c.getContext('2d'); q.drawImage(i, 0, 0);
+  for (const [x, y] of [[92, 176], [176, 170]]) { q.fillStyle = '#2a1d1a'; q.beginPath(); q.ellipse(x, y, 12, 14, 0, 0, 7); q.fill();
+    q.fillStyle = '#fff'; q.beginPath(); q.arc(x - 4, y - 6, 4, 0, 7); q.fill(); }
+  return tex(trim(c));
+}
+// kritans teckning: konturen och detaljstrecken ur kontur.json, i bildens egna mått
+export async function teckning(fil, farg = '#3a2a20') {
+  const drag = await kontur(fil + '-kontur.json'), i = await bild(fil + '.png'), c = duk(i.width, i.height), q = c.getContext('2d');
+  q.strokeStyle = farg; q.lineWidth = i.height / 70; q.lineCap = q.lineJoin = 'round';
+  for (const d of drag) q.stroke(new Path2D(d));
+  return tex(trim(c));
+}
+
+export async function byggUppslaget(scen) {
+  const [HIMMEL, KBAK, KFRAM, MOLN1, MOLN2, MOLN3, , TV1, TV2, TV3, STAKET, HOSTACK, TRAG, BLOMMOR, LERPOL_B, HONSHUS, LAD_B, KARRA_B, HO_B, APPLE_B, MOROT_B] =
+    await Promise.all([...['himmel', 'kulle-bak', 'kulle-fram', 'moln-stor', 'moln-mellan', 'moln-liten', 'sol-bok', 'trad-var-1', 'trad-var-2', 'trad-var-3',
+      'staket', 'hostack', 'trag', 'blommor', 'lerpol', 'honshus'].map(n => P + n + '.png'),
+      RQ + 'ladugard/cut/ladugard.png', RQ + 'skottkarra/cut/skottkarra.png', RQ + 'hotuss/cut/hotuss.png', RQ + 'applet-rott/cut/applet-rott-v3.png', RQ + 'morot/cut/morot.png'].map(lad));
+  const LEO_B = await leoBild(), SOL_I = await bild(P + 'sol-bok.png');
+  const DB = Object.fromEntries(await Promise.all(Object.keys(DJUR).map(async n => [n, await djurBild(n)])));
+  skrivbord(scen, [['#E2563F', 2.15, 0.75, 0.5], ['#F2C23A', 2.35, 0.98, 0.35], ['#3F8FD2', -2.25, 1.15, -0.25]]);
+  const { insida, satt } = await skapaBok(scen, { farg: '#5DA34E', figur: LAD_B.image, doodles: true, oppna: PARM, storlek: BOK });
+  const { kort, platt, pa } = kortmotor(scen, insida, { kskugga: ['28,52,18', 0.55, 0.26], paSkuggsida: true, mjuk: true });
+  // pärmen: himlen, solen, molnen; kullarna längst bak (gemensamma)
+  const BAK = [kort(bredare(KBAK, 5.2 * BOK), 2.15 / 5.2, 0, -0.6), kort(bredare(KFRAM, 6.2 * BOK), 1.95 / 6.2, 0.05, -0.47)];
+  for (const k of BAK) k.m.receiveShadow = false;
+  pa(bredare(HIMMEL, 1.5), 2.03, 0, 0.07 + 2.03 / 2, 0.004, 2.3 * BOK);
+  pa(tex(trim(solAnsikte(SOL_I, 512, 512, 1.37, { glad: 1 }))), 0.5, 0.62, 1.05);   // glad sol (Sanna 2026-12-06 "happy face to sun")
+  [[MOLN1, 0.22, -0.7, 1.0], [MOLN2, 0.16, -0.3, 1.22], [MOLN3, 0.13, 0.15, 1.12]].forEach(([m, h, x, y], i) => pa(m, h, x, y, 0.016 + 0.006 * i));
+  platt(tex(mark('#7CCB4E', '#A2DE72', '#5DB040')), MW, 0, 0, MD, SIDA + 0.0004);
+
+  // korten per uppslag: [bild, höjd, x, z, o]. Staketet på var sida om ladugården. Varje stående kort sänks med sin vita nederkant
+  // (mätt: ca 1 % av höjden), så att foten, inte kanten, står på sidan (Sanna 2026-12-06 "lower some trees and house so they dont float");
+  // blommorna har en vit fotplatta (4,8 %). o.sank ändrar, o.y går före
+  const K = (m, h, x, z, o = {}) => kort(m, h, x, z, { y: SIDA - (o.sank ?? 0.012) * h, ...o });
+  const LADUGARD = K(LAD_B, LAD[2], LAD[0], LAD[1]), LADKONTUR = K(await teckning(RQ + 'ladugard/cut/ladugard'), LAD[2], LAD[0], LAD[1], { flik: false });
+  const gard = () => [K(STAKET, 0.13, -0.62, -0.32), K(STAKET, 0.13, 0.68, -0.32), K(TV1, 0.6, -1.25, -0.42), K(TV3, 0.5, 1.28, -0.38)];
+  const UPP = {
+    1: [LADUGARD, ...gard()],
+    2: [K(STAKET, 0.13, -0.5, -0.36), K(STAKET, 0.13, 0.2, -0.36), K(HOSTACK, 0.34, GOMD[0], GOMD[1]), K(TRAG, 0.1, -0.05, -0.2), K(TV2, 0.62, -1.2, -0.42)],
+    3: [K(TV1, 0.72, GOMD[0] + 0.05, GOMD[1] - 0.1), ...[[-0.08, 0.44], [0.05, 0.52], [0.15, 0.42]].map(([x, y]) => K(APPLE_B, 0.06, GOMD[0] + 0.05 + x, GOMD[1] - 0.09, { y: SIDA + y, flik: false })), K(TV3, 0.5, -1.25, -0.38)],
+    4: [K(BLOMMOR, 0.26, GOMD[0], GOMD[1], { sank: 0.045 }), ...[[-0.75, -0.1, 0.12], [-0.45, 0.36, 0.1], [0.62, 0.34, 0.11], [1.0, 0.0, 0.12], [-1.0, 0.2, 0.1]].map(([x, z, h]) => K(BLOMMOR, h, x, z, { sank: 0.045 })), K(TV1, 0.6, -1.25, -0.42), K(TV2, 0.62, 1.2, -0.42)],
+    5: [K(HONSHUS, 0.46, GOMD[0], GOMD[1] - 0.04, { sank: 0.02 }), K(STAKET, 0.13, -0.4, -0.34), K(TV3, 0.5, -1.25, -0.38)],
+    6: [K(LAD_B, LAD[2], LAD[0], LAD[1]), ...gard()],
+  };
+  const LERPOLEN = platt(LERPOL_B, LERPOL[2], LERPOL[0], LERPOL[1], undefined, SIDA + 0.0012); UPP[3].plattor = [LERPOLEN];
+  // djuren: ett kort på sitt uppslag och ett på uppslag 6 (alla fyra)
+  const DJUREN = Object.fromEntries(Object.entries(DJUR).map(([n, { h }]) => [n, K(DB[n], h, ...DJURPOS)]));
+  const ALLADJUR = Object.fromEntries(Object.entries(DJUR).map(([n, { h }]) => [n, K(DB[n], h, ...ALLA[n])]));
+  for (const n of VAND6) ALLADJUR[n].m.scale.x = -1;
+  const KB = await kycklingBild(), KYCKLINGAR = KYCK.map(([dx, dz]) => K(KB, KYCKH, DJURPOS[0] + dx, DJURPOS[1] + dz)),
+    KYCK6 = KYCK.map(([dx, dz]) => K(KB, KYCKH, ALLA.hona[0] + dx * 0.8 - 0.1, ALLA.hona[1] + dz + 0.06));
+  for (const [i, k] of [...KYCKLINGAR, ...KYCK6].entries()) if (i % 5 === 1 || i % 5 === 3) k.m.scale.x = -1;   // några kycklingar åt andra hållet
+  const LEO = K(LEO_B, LEOH, ...LEOPOS), KARRA = K(KARRA_B, KARRH, ...KARRPOS), KARRKONTUR = K(await teckning(RQ + 'skottkarra/cut/skottkarra'), KARRH, ...KARRPOS, { flik: false });
+  // maten I kärran (Sanna 2026-12-06 "make sure food sit INSIDE wheel barrel"): urklippen står strax bakom kärrans kort, med foten under
+  // lådans kant, så att lådans framsida skymmer underdelen och bara toppen sticker upp. Lådan i skottkarra.png (beskuren 939 × 408):
+  // x 125–610 px, kanten y 20–60 px → i kortet x −0,14…+0,06 från mitten, kanten 0,145–0,16 över foten (KARRH 0,17).
+  // [bild, höjd, dx, foten över sidan]: höet i mitten, morötterna och äpplena runt
+  const MAT = { ho: HO_B, apple: APPLE_B, morot: MOROT_B };
+  const ILADAN = [[HO_B, 0.07, -0.05, 0.128], [MOROT_B, 0.03, -0.085, 0.142], [MOROT_B, 0.03, 0.0, 0.14], [APPLE_B, 0.045, -0.105, 0.138], [APPLE_B, 0.045, 0.02, 0.137]].map(([m, h, dx, dy]) => ({ k: K(m, h, 0, 0, { flik: false }), dx, dy, m }));
+
+  // ---- vyerna: [kamerans plats, målet, fov]. d = djurets plats, l = leopardens ----
+  const VY = {
+    in: () => [v3(0, 0.66, 1.85), v3(0, 0.3, -0.2), 32],
+    uppslag: () => [v3(0.12, 0.62, 2.45), v3(0.12, 0.35, -0.3), 30],
+    vand: () => [v3(0, 0.95, 2.4), v3(0, 0.45, -0.4), 34],
+    tom: () => [v3(LAD[0], 0.36, 1.2), v3(LAD[0], 0.24, LAD[1]), 32],                  // den tomma platsen mellan staketen
+    lad: () => [v3(LAD[0], 0.4, 1.35), v3(LAD[0], 0.3, LAD[1]), 32],
+    gard: () => [v3(0.02, 0.42, 1.45), v3(0.02, 0.26, -0.1), 32],                      // ladugården och leoparden
+    halv1: () => [v3(LEO1[0], 0.3, LEO1[1] + 0.85), v3(LEO1[0], 0.22, LEO1[1]), 30],
+    karra1: () => [v3((LEO1[0] + KARR1[0]) / 2, 0.3, 0.95), v3((LEO1[0] + KARR1[0]) / 2, 0.16, KARR1[1]), 32],
+    nara1: () => [v3(LEO1[0], 0.33, LEO1[1] + 0.55), v3(LEO1[0], 0.29, LEO1[1]), 28],
+    gom: () => [v3((DJURPOS[0] + GOMD[0]) / 2, 0.32, 1.05), v3((DJURPOS[0] + GOMD[0]) / 2, 0.16, GOMD[1] + 0.05), 30],   // gömstället och den tomma platsen där djuret kliver fram
+    djur: () => [v3(DJURPOS[0], 0.3, DJURPOS[1] + 0.85), v3(DJURPOS[0], 0.2, DJURPOS[1]), 30],
+    halv: () => [v3(-0.12, 0.36, 1.35), v3(-0.12, 0.2, 0.08), 30],                       // leoparden, kärran och djuret
+    mata: () => [v3(0.03, 0.3, 1.0), v3(0.03, 0.2, 0.08), 30],                          // leoparden och djuret, maten mellan dem
+    nara: () => [v3(DJURPOS[0] - 0.04, 0.27, DJURPOS[1] + 0.6), v3(DJURPOS[0] - 0.04, 0.2, DJURPOS[1]), 28],
+    alla: () => [v3(0.2, 0.52, 2.3), v3(0.2, 0.25, -0.05), 30],
+    'leo6': () => [v3(LEO6[0] - 0.12, 0.32, LEO6[1] + 0.8), v3(LEO6[0] - 0.12, 0.22, LEO6[1]), 30],
+    'hej-ko-gris': () => [v3(-0.62, 0.32, 0.95), v3(-0.62, 0.18, 0.08), 30],
+    'hej-lamm-hona': () => [v3(0.45, 0.32, 0.95), v3(0.45, 0.16, 0.08), 30],
+  };
+  return { insida, satt, kort, platt, pa, BAK, UPP, LADUGARD, LADKONTUR, LERPOLEN, DJUREN, ALLADJUR, LEO, KARRA, KARRKONTUR, ILADAN, MAT, KYCKLINGAR, KYCK6, VY };
+}

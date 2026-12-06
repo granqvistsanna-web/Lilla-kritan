@@ -652,15 +652,23 @@ t = sag(t + 0.3, 'p-nu-dansar') + 0.1;
 // Sången (ElevenLabs Music, Sanna 2026-11-30, "Gh dansar nu", 26 s), hela och oklippt: 108 BPM, första slaget 0,0 s. Tiderna är sångens egna, mätta ur
 // den (sången skild från musiken): "hopp" i refrängen, de tre "hej" på slutet, raden med gungar hit och dit, ett mellanslag där en kloss snurrar,
 // och när svarsrösten sjunger bokstaven. Introt (0–4,4 s) är utan sång: ljusen tänds på första slaget, kompisen hoppar ut och Malin får sin replik.
-const SANG = { fil: 'assets/ljud/musik/abc-sang/hej-b-2.m4a', langd: 28, slut: 27.1, vol: 0.95, hopp: [13.89, 16.11, 18.33], heja: [22.85, 23.35, 23.92], sist: 25.85, gunga: [9.1, 11.3],
+const SANG_HOPP = { fil: 'assets/ljud/musik/abc-sang/hej-b-2.m4a', langd: 28, slut: 27.1, vol: 0.95, hopp: [13.89, 16.11, 18.33], heja: [22.85, 23.35, 23.92], sist: 25.85, gunga: [9.1, 11.3],
   paus: 12.5, eko: [8.04, 8.58, 12.5, 13.05, 21.65, 22.1, 24.2], gult: [10, 9.15, 7.22, 8.04, 8.58], lila: 36, bokstav: 20.95, intro: 4.9 };   // "Hej Hopp Be" (Sanna 2026-11-30), mätt ur tagningen (demucs): introt är 8,0 s utan sång, sedan "Be! Be!", gungar, tre hej hopp, "Bokstaven Be", "hej hej hej Be!" och "Be! Be!" sist. gult: [slag, slut, hoppen], lila: slaget där "Bokstaven" börjar
-const SLAG = 60 / 108, MUSIK_DISCO = t + 0.25, SLAG_N = Math.ceil((SANG.heja[2] + 1) / SLAG);
+// "B säger be" (Sanna 2026-12-06, aa.m4a, prov): 110,6 BPM, första slaget 0,19 s, block om 16 slag. Sång 1,2–18,6 s: "B säger be, B säger be,
+// björnen, bollen och ballongen" två gånger, sedan instrumental som tonar ut 35,7–37,2 s. Mätt ur tagningen (demucs + whisper). Sakerna hoppar på
+// sina ord i första rundan, pyramiden byggs i andra (björnen hoppar in på "björnen", toppen landar på "ballongen"), bokstäverna tar över i
+// instrumentalen (slag 48) och klossarna kommer upp på slag 64. Ingen gul bild mitt i (receptet 6/12), inget "Björnen dansar!" (låg på sången).
+const SANG_SAGER = { fil: 'assets/ljud/musik/abc-sang/hej-b-3.m4a', langd: 39.89, slut: 37.4, vol: 0.95, forsta: 0.186, ord: [5.52, 6.68, 8.05],
+  hopp: [12.95, 13.99, 16.75], heja: [32.74, 33.28, 33.82], sist: 34.91, gunga: [9.95, 12.9], paus: 9.4, eko: [1.27, 2.07, 3.44, 4.48, 9.95, 10.75, 11.9, 12.76],
+  lila: 48, bokstav: 27.31, gemen: 27.31, intro: 5.0, vid: 24.0, tystaHej: true, utanDansRepl: true };
+const SANG = EN ? SANG_HOPP : SANG_SAGER;   // engelska: instrumentalen med den gamla sångens tider (nedan)
+const SLAG = EN ? 60 / 108 : SANG.forsta ? 60 / 110.6 : 60 / 108, MUSIK_DISCO = t + 0.25, SLAG_N = Math.ceil((SANG.heja[2] + 1) / SLAG);
 // Engelska: ingen sång, instrumentalen disco-funkig.m4a (98,35 BPM, första slaget 0,10 s, 20,76 s, slutar tvärt). Dansen följer sångens tider (i sångens
 // sekunder), flyttade till instrumentalen: två av instrumentalens slag på tre av sångens (sångens 27 s blir 20 s), så att dansen ryms och var tredje slag
 // i sången hamnar på instrumentalens slag. TAKT är instrumentalens riktiga slag (kompisens dans, ljusen, kulan, bokstävernas gung).
-const EN_K = (2 / 3) * 108 / 98.35, su = x => EN ? 0.1 + x * EN_K : x, TAKT = EN ? 60 / 98.35 : SLAG, TAKT0 = EN ? 0.1 : 0;
+const EN_K = (2 / 3) * 108 / 98.35, su = x => EN ? 0.1 + x * EN_K : x, TAKT = EN ? 60 / 98.35 : SLAG, TAKT0 = EN ? 0.1 : SANG.forsta ?? 0;
 const sang = x => MUSIK_DISCO + su(x);
-const slag = k => sang(k * SLAG), DISCO = [slag(0), slag(SLAG_N)];
+const slag = k => sang((SANG.forsta ?? 0) + k * SLAG), DISCO = [slag(0), slag(SLAG_N)];
 // Torndansen (Sanna 2026-11-18 kväll: "building a tower, rotating spinning, one at a time"): raden glider isär åt sidorna,
 // klossarna hoppar en i taget till mitten och snurrar ett varv i luften, och bygger en pyramid (tre, två, en) med kompisen överst.
 // Apan hoppar och snurrar en gång till på toppen. Sedan hoppar de ner en i taget, översta först, och ställer sig i raden igen.
@@ -682,7 +690,8 @@ const slag = k => sang(k * SLAG), DISCO = [slag(0), slag(SLAG_N)];
   bjorn.av = [...UR, ...IN]; bjorn.kf.push([UR[0] - 0.01, ...KOMPIS], [UR[0], 960, 694, 1.15]);   // står kvar på sin plats tills leken (annars glider den dit hela filmen)   // stor mitt på golvet framför klossarna, fötterna ca 985
   fx(UR[0] - 0.1, 'nalle-hopp', 0.7, { langd: 1.4, fade: 0.4 }); fxf(UR[0], BRUM(2), 0.9, { langd: 0.7, fade: 0.25 });   // jublar i hoppet, före Malins replik
   bjorn.levande.push([UR[1], 'dansa', IN[0] - 0.2]); kamTill(slag(3), 960, 620, 1.15, 2.4); kamTill(sang(SANG.intro), 960, 540, 1, 0.5);   // lugn inåkning i det långa introt
-  sag(UR[1] + 0.1, 'n-bjornen-dansar');   // i introt, före sången
+  SANG.utanDansRepl || sag(UR[1] + 0.1, 'n-bjornen-dansar');   // i introt, före sången
+  if (SANG.ord) { [bjorn, lb, c1].forEach((s, i) => s.hopp.push(sang(SANG.ord[i]) - 0.1)); c1.hopp.push(sang(SANG.ord[0]) - 0.1); }   // "björnen, bollen och ballongen": var och en hoppar på sitt ord; ballongens kloss står på björnens och hoppar med (krock 224,7 s)
   // tornen: en i taget, vartannat slag; basen hoppar på stället, de andra hoppar upp på den. Ett varv i luften, sitt eget ljud.
   // sötare (Sanna 2026-11-22): större ögon lite isär, två glansprickar, rosa kinder under och utanför ögonen
   const OG = [[c1, torn(RX0, 1)]].forEach(([s, mal]) => {   // flaggans kloss hoppar upp innan bokstaven tar över bilden
@@ -707,14 +716,15 @@ const slag = k => sang(k * SLAG), DISCO = [slag(0), slag(SLAG_N)];
   fx(sang(SANG.hopp[2]) - 0.8, 'nalle-hopp', 0.5, { langd: 1.4, fade: 0.4 });
   { const [x, y] = pp(1, 1); GN.push([sang(SANG.hopp[2]) + 0.1, x, y, 200, 150]); fx(sang(SANG.hopp[2]) + 0.1, 'pling', 0.4); }
   for (const x of [SANG.hopp[2] + 2 * SLAG]) bjorn.hopp.push(sang(x) - 0.2);   // och den översta hoppar på svaret
-  kamTill(sang(SANG.hopp[2]) + 0.4, 960, 640, 1.18, 3.2); kamTill(sang(24.5), 960, 540, 1, 1.2);   // lugn inåkning mot pyramiden
+  kamTill(sang(SANG.hopp[2]) + 0.4, 960, 640, 1.18, 3.2); kamTill(sang(SANG.vid ?? 24.5), 960, 540, 1, 1.2);   // lugn inåkning mot pyramiden
   for (const k of [0, 8, 24, 38]) GN.push([slag(k), 960, 150, 210, 110]);   // gnistor runt kulan
   // Märket sjunger svaren (bara sin bokstav): det växer i hörnet, har ögon och mun och hoppar på varje svar
   { const E0 = sang(SANG.eko[0]) - 0.7, E1 = sang(SANG.heja[2]) + 0.9;
     flyttaK(A, E0, [AHORN[0] + 45, AHORN[1] + 40, 0], AHS * 1.45, 0.45); A.ansikten.push([E0 + 0.25, E1]); flyttaK(A, E1, AHORN, AHS, 0.5);
     SANG.eko.forEach((x, i) => { EN || A.mun.push([sang(x), sang(x) + 0.26]); if (!i || x - SANG.eko[i - 1] > 0.45) A.hopp.push(sang(x) - 0.1); });   // engelska: ingen sång, märket hoppar men sjunger inte
-    for (const x of SANG.heja) { A.hopp.push(sang(x) - 0.1); EN || A.mun.push([sang(x), sang(x) + 0.25]); }
-    EN || A.mun.push([sang(SANG.sist), sang(SANG.sist) + 0.5]); }
+    const sjunger = !EN && !SANG.tystaHej;   // "B säger be" har inga hej på slutet: märket hoppar men sjunger inte där
+    for (const x of SANG.heja) { A.hopp.push(sang(x) - 0.1); sjunger && A.mun.push([sang(x), sang(x) + 0.25]); }
+    sjunger && A.mun.push([sang(SANG.sist), sang(SANG.sist) + 0.5]); }
 }
 for (const s of [boll, ballong]) s.levande.push([DISCO[0], 'gunga', DISCO[1]]);
 DISCO[1] = KULA.upp = 1e9;   // discot är på tills bokstäverna tar över bilden
@@ -790,8 +800,9 @@ await ladda(KULA_F);
 // klipps inte i korta bitar ("too many short cuts gets to flashy"). Ingen snurrar, inget blinkar.
 // [från, till (sångens tid), färg, [versalen, gemenen] som [x, y (foten), skala, när den kommer, x efter första hoppet], hopp, poppar]
 const FDANS = [
-  [slag(SANG.gult[0]) - MUSIK_DISCO, su(SANG.gult[1]), '#FFD468', [[960, 900, 1.0, slag(SANG.gult[0]) - MUSIK_DISCO - 0.08, 640], [1330, 900, 0.95, su(SANG.eko[0])]], SANG.gult.slice(2).map(su), [su(SANG.eko[0])]],
-  [slag(SANG.lila) - MUSIK_DISCO, 1e9, '#C9B2F4', [[960, 900, 1.0, 0, 640], [1330, 900, 0.95, su(SANG.eko[4])]], [...[SANG.bokstav, SANG.heja[0], SANG.sist].map(su), ...HEJDA_HOPP], [su(SANG.eko[4])]]];   // från "Bokstaven …" till slutet, utan klipp
+  SANG.gult ? [slag(SANG.gult[0]) - MUSIK_DISCO, su(SANG.gult[1]), '#FFD468', [[960, 900, 1.0, slag(SANG.gult[0]) - MUSIK_DISCO - 0.08, 640], [1330, 900, 0.95, su(SANG.eko[0])]], SANG.gult.slice(2).map(su), [su(SANG.eko[0])]]
+    : [-1e9, -1e9, '#FFD468', [[960, 900, 1.0, -1e9, 640], [1330, 900, 0.95, -1e9]], [], []],   // ingen gul bild (receptet 6/12); lila är fortfarande FDANS[1]
+  [slag(SANG.lila) - MUSIK_DISCO, 1e9, '#C9B2F4', [[960, 900, 1.0, 0, 640], [1330, 900, 0.95, su(SANG.gemen ?? SANG.eko[4])]], [...[SANG.bokstav, SANG.heja[0], SANG.sist].map(su), ...HEJDA_HOPP], [su(SANG.gemen ?? SANG.eko[4])]]];   // från "Bokstaven …" till slutet, utan klipp
 for (const x of FDANS.flatMap(v => v[5])) fx(MUSIK_DISCO + x, 'pop', 0.35);
 const fdSvg = el('svg', { viewBox: '0 0 1920 1080', style: 'display:none' }, document.getElementById('scen'));
 fdSvg.innerHTML = `<defs><radialGradient id="fd-g"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>

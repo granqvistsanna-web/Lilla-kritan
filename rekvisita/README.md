@@ -299,3 +299,4 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Grisen (fyra ben, trekvart) | [gris-fyra.md](gris-fyra.md) | 075 |
 | Lammet (fyra ben, trekvart) | [lamm-fyra.md](lamm-fyra.md) | 075 |
 | Hönan (trekvart) | [hona-fyra.md](hona-fyra.md) | 075 |
+| Kycklingen (trekvart) | [kyckling-tre.md](kyckling-tre.md) | 075 |
