@@ -15,7 +15,7 @@ Lägg inte 021 Hunden leker och 058 efter varandra i en mix eller spellista.
 ## Titel
 
 ```
-Pandan leker ute 🐼⚽ | Bilderbok för de minsta – hitta bollen | Lilla Kritan
+Pandan leker ute 🐼⚽ | Tecknat för barn på svenska – hitta bollen | Lilla Kritan
 ```
 
 ## Beskrivning

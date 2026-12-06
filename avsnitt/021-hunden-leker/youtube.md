@@ -13,7 +13,7 @@ Kapitlen är Malins repliker i den färdiga filmen (whisper på `film/avsnitt-02
 ## Titel
 
 ```
-Hunden leker 🐶⚽ | Djuren hittar på! – hjälp hunden att hitta bollen | Lilla Kritan
+Hunden leker 🐶⚽ | Tecknat för barn på svenska – hitta bollen | Lilla Kritan
 ```
 
 ## Beskrivning

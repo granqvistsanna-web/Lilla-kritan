@@ -11,7 +11,7 @@ Kapitlen är Malins repliker i den färdiga filmen (whisper på `film/avsnitt-02
 ## Titel
 
 ```
-Leoparden bygger i sanden 🐆🏖️ | Djuren hittar på! – hjälp leoparden att hitta spaden | Lilla Kritan
+Leoparden bygger i sanden 🐆🏖️ | Barnprogram på svenska – hitta spaden | Lilla Kritan
 ```
 
 ## Beskrivning

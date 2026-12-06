@@ -11,7 +11,7 @@ Kapitlen är Malins repliker i den färdiga filmen (whisper på `film/avsnitt-02
 ## Titel
 
 ```
-Grisen badar 🐷🛁 | Bilderbok för de minsta – hjälp grisen att tvätta bort leran | Lilla Kritan
+Grisen badar 🐷🛁 | Barnprogram på svenska – hjälp grisen tvätta bort leran | Lilla Kritan
 ```
 
 ## Beskrivning
