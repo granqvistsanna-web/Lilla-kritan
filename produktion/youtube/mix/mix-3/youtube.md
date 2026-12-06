@@ -8,7 +8,7 @@ Filen: `mix-3.mp4` (46:42, byggd 12 nov 08:15, utan Gissa teckningen från Skoge
 
 ## Titel
 ```
-Stor mix: sjung, lek och gissa! 🎨 Över 45 minuter barnsånger, Tittut och bilderböcker | lilla kritan
+Barnprogram på svenska 🎨 Över 45 minuter barnsånger, tittut och sagor | Lilla Kritan
 ```
 
 ## Beskrivning

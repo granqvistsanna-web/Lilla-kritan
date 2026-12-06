@@ -54,6 +54,7 @@ Förslag, inte godkänt.
 - "Bilderböcker" blir "sagor", "Djuren hittar på!" tas bort ur titeln.
 - **Gissa teckningen:** "Vad kan det vara?" byts ut, samma replik som vi slutat använda i manus.
 - "lilla kritan" med litet l blir "Lilla Kritan" som i övriga titlar. Ändra tillbaka om det lilla l:et är avsiktligt.
+- **Införda i mixarnas `youtube.md` 2026-12-06.** Inte bytta på YouTube än.
 - Mix 8 är schemalagd 13/12 och kan bytas utan att störa något.
 
 | Mix | Nu | Förslag | Tecken |

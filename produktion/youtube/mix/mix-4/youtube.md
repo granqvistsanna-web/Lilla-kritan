@@ -8,7 +8,7 @@ Filen: `mix-4.mp4` (byggs med `satt-ihop.sh`). Introt: `intro/` (Mix 3:s intro i
 
 ## Titel
 ```
-Färgsånger 1! 🎨 Rosa, röda, bruna och gula sången + fler barnsånger | Lilla Kritan
+Färgsånger 1 🎨 Lär dig färger på svenska – rosa, röda, bruna och gula sången | Lilla Kritan
 ```
 
 ## Beskrivning

@@ -12,7 +12,7 @@ Kapitlen kommer ur `kapitel.txt`, med ändringar för YouTube: introt (9 s) ing�
 
 ## Titel
 ```
-Mix: höst och vinter! 🍁 Över 40 minuter sagor, sånger, pussel och gissa teckningen | lilla kritan
+Höst och vinter för barn 🍁 Över 40 minuter sagor och sånger på svenska | Lilla Kritan
 ```
 
 ## Beskrivning

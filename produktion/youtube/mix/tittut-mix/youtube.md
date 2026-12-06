@@ -8,7 +8,7 @@ Sex Tittut. Feedback 2026-11-22: lammet i skogen-2 och kaninen i skogen togs bor
 
 ## Titel
 ```
-Tittut med alla djuren! 🐰🐶🐑🐷🐆 13 minuter tittut för små barn | lilla kritan
+Tittut för små barn 🐰🐶🐑🐷🐆 13 minuter tittut med djuren på svenska | Lilla Kritan
 ```
 
 ## Beskrivning

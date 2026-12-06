@@ -12,7 +12,7 @@ Kapitlen kommer ur `kapitel.txt`, med samma ändringar som i mix 6: introt ingå
 
 ## Titel
 ```
-Mix: vår och sommar! 🌷 Över en halvtimme sagor, pussel och gissa teckningen | lilla kritan
+Vår och sommar för barn 🌷 Över en halvtimme sagor och pussel på svenska | Lilla Kritan
 ```
 
 ## Beskrivning

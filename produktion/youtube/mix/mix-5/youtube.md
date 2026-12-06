@@ -6,7 +6,7 @@
 
 ## Titel
 ```
-Stor mix: sjung, pussla och gissa! 🧩 En timme barnsånger, pussel och bilderböcker | lilla kritan
+Barnprogram på svenska 🧩 En timme barnsånger, pussel och sagor | Lilla Kritan
 ```
 
 ## Beskrivning

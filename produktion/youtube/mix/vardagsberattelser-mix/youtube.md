@@ -10,7 +10,7 @@ Tio bilderböcker utan jul (julkalenderns avsnitt kommer i julmixen). Bara 021:s
 
 ## Titel
 ```
-Djuren hittar på! 📖 Tio sagor för barn om vardagen – bada, äta, klä på sig och sova | lilla kritan
+Sagor för barn på svenska 📖 Tio vardagssagor – bada, äta, klä på sig och sova | Lilla Kritan
 ```
 
 ## Beskrivning

@@ -6,7 +6,7 @@ Filen: `mix-1.mp4` (byggs med `satt-ihop.sh`). Miniatyr: `thumbnail/miniatyr-str
 
 ## Titel
 ```
-Sjung och gissa! 🚌🎨 Barnsånger och Gissa teckningen i 16 minuter | lilla kritan
+Barnsånger på svenska 🚌🎨 Sjung och gissa teckningen i 16 minuter | Lilla Kritan
 ```
 
 ## Beskrivning

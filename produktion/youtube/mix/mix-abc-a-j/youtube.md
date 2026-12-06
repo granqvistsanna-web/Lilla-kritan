@@ -6,7 +6,7 @@ Kapitlen kommer ur `kapitel.txt` (var för sig minst 4 min). Prenumerera-kortet 
 
 ## Titel
 ```
-Kritans ABC: A till J 🔤 Tio bokstäver, sånger och lekar i över 40 minuter | Lilla Kritan
+Kritans ABC: A till J 🔤 Lär dig bokstäverna på svenska i över 40 minuter | Lilla Kritan
 ```
 
 ## Beskrivning

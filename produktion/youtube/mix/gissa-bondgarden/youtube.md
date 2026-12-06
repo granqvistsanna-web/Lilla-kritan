@@ -14,7 +14,7 @@ Kapitlen säger bara vad kritan ritar före frågan, så att de inte avslöjar s
 
 ### Titel
 ```
-Gissa teckningen: Bondgården 🐄🚜 Vad kan det vara? | lilla kritan
+Gissa teckningen: Bondgården 🐄🚜 Rita och gissa för barn på svenska | Lilla Kritan
 ```
 
 ### Beskrivning

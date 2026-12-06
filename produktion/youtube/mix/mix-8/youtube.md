@@ -11,7 +11,7 @@ Kapitlen kommer ur `kapitel.txt` (utkastet), med ändringar för YouTube: introt
 
 ## Titel
 ```
-Färgsånger 2! 🎨 Lila, gröna, orangea, blå, silver- och turkosa sången | Lilla Kritan
+Färgsånger 2 🎨 Lär dig färger på svenska – lila, gröna, orangea och blå sången | Lilla Kritan
 ```
 
 ## Beskrivning

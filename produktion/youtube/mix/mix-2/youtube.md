@@ -6,7 +6,7 @@ Filen: `mix-2.mp4` (byggs med `satt-ihop.sh`). Miniatyr: `thumbnail/miniatyr.png
 
 ## Titel
 ```
-Alla sångerna! 🚌🎨 Sex barnsånger, Tittut och Gissa teckningen i 29 minuter | lilla kritan
+Barnsånger på svenska 🚌🎨 Sex sånger, tittut och gissa teckningen i 29 minuter | Lilla Kritan
 ```
 
 ## Beskrivning
