@@ -10748,8 +10748,8 @@
   "name": "Kritans ABC P (recept 3): Pandan i regnet"
  },
  "041-en": {
-  "name": "041-en",
-  "status": "plan",
+  "name": "041 EN: Bunny's Warm Bath",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -10967,7 +10967,11 @@
     "[happy] Thank you, crayon!"
    ]
   ],
-  "manusAt": "2026-12-05 22:43"
+  "manusAt": "2026-12-05 22:43",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/041-en-1206-0928.mp4",
+  "duration": 282.7,
+  "rendered": "2026-12-06 09:29 (förhandsvisning (--snabb), Shanny)",
+  "file": "avsnitt/041-kaninen-badar-varmt/film/avsnitt-041-en.mp4"
  },
  "044-en": {
   "name": "044-en",
