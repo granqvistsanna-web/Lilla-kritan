@@ -1,6 +1,7 @@
 // Räkna-short 01 Snögubbens knappar (manus.md): en kort film i Kritans bok, liggande 1920 × 1080 (Sanna 5/12: "should not be short standing up format").
 // Vinteruppslaget som 072 (snö på kullarna, frostad himmel, solen med ansikte), snögubben ur rekvisitan utan sina kolknappar,
-// fem svarta knappar (stenar) i kod som kritan ritar, armar av kvisten, en gran och ett träd med en fågel, kaninen (v2-riggen med 039:s pannband) som hoppar, tappar en knapp och sätter tillbaka den.
+// fem svarta knappar (stenar) i kod som kritan ritar, armar av kvisten, en gran och ett träd, kaninen (v2-riggen med 039:s pannband).
+// Omgång 5 (Sanna 6/12): knapparna räknas en gång, sedan fågeln som är ensam, har ont i halsen, kritan ritar en pipa och familjen kommer.
 // Ingen kritiris, inget prenumerera-kort: sista bilden är samma som den första, så att Shorten går runt.
 //   bash verktyg/rendera-plats.sh node produktion/three-rum/render.mjs produktion/youtube/shorts/rakna/01-snogubbens-knappar/scen [--snabb | tider …]
 import * as THREE from 'three';
@@ -10,7 +11,7 @@ import { $, kl, k01, lerp, mjuk, bump, v3, rader, scenen, bild, ruta, bredare, m
 import { kulleSno, frost, granSno } from '/avsnitt/064-vintern-i-boken/kod/vinter.js';
 import { kaltTrad, GRENAR, punkt, W as TW, H as TH } from '/avsnitt/064-vintern-i-boken/prov/trad/trad.js';
 
-const RD = rader(await import('./rader.mjs')), { RAD, S, LN, MAL, DURATION, rad, ROSTMAPP, MATTA, ORD, RITA, HOPP: HO, IGEN: IG, SOK, DAR, KLAPP, FT, HEJ2 } = RD;
+const RD = rader(await import('./rader.mjs')), { RAD, S, LN, MAL, DURATION, rad, ROSTMAPP, MATTA, RITA, FAG, LED, ROP, KRP, PIP, BLA, SVR, FLYG, FAM, FIR, HEJ2 } = RD;
 const SC = scenen(), { scen, cam } = SC;
 cam.near = 0.1; cam.updateProjectionMatrix();
 
@@ -47,7 +48,7 @@ const GRANAR = [[0.46, -0.80, -0.46, -1], [0.34, -0.98, -0.40, 1], [0.50, 0.94, 
   .map(([h, x, z, sp]) => { const k = kort(GRAN_T, h, x, z); k.m.scale.x = sp; return k; });
 const TR = { x: 0.60, z: -0.36, h: 0.62 }, TRADET = kort(tex(kaltTrad({ sno: 1 })), TR.h, TR.x, TR.z, { vaj: 1 }), TS = TR.h / TH;   // otrimmat, så att grenarnas punkter stämmer
 const tradLokal = p => v3((p.x - TW / 2) * TS, (TH - p.y) * TS, 0.004);
-// en liten blå fågel (043:s fagel.js) på trädets låga gren (Sanna 5/12 "maybe a little bird"): blinkar, piper ibland, studsar när knapparna firas
+// småfåglarna (043:s fagel.js), näbben åt höger i bilden: skala +1 tittar åt höger
 const FB = { x: -150, y: -330, w: 1100, h: 1050 }, FARGER = ['bla', 'rod', 'gul'];
 const FAGEL_URL = Object.fromEntries(await Promise.all(FARGER.map(async f => [f, await dataUrl(`${RQ}smafaglar/cut/fagel-kropp-${f}-kod.png`)])));
 function nyFagel(f, hojd, far) { const FE = hojd / 689, c = duk(440, 420), T = tex(c), g = new THREE.PlaneGeometry(FB.w * FE, FB.h * FE);
@@ -61,12 +62,11 @@ async function ritaFagel(F, o) {   // ritar om bara när läget ändras
   const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); F.img.src = url; await F.img.decode(); URL.revokeObjectURL(url);
   const x = F.c.getContext('2d'); x.clearRect(0, 0, 440, 420); x.drawImage(F.img, 0, 0, 440, 420); F.T.needsUpdate = true;
 }
+// den lilla blå fågeln (plats 1 i trädet) kommer till snögubbens arm i raden fagel och flyger till familjen i trädet; de fyra andra landar en i taget i raden familj
 const FAGEL = nyFagel('bla', 0.06, TRADET.m); FAGEL.m.castShadow = true;
-// Fem fåglar som räknas (Sanna 5/12 "and then count 5 birds", "maybe birds sitting in tree and not fly in spot"): fyra flyger in från höger och landar
-// på trädets grenar bredvid den blå, som sitter kvar (plats 1). De räknas där de sitter, vänster till höger, och viftar med vingarna på "Hej då, fåglarna!".
 const FLOCK = ['rod', null, 'gul', 'rod', 'gul'].map(f => f && nyFagel(f, 0.06, TRADET.m));
 const SITT = [[0, 0.95], [0, 0.5], [2, 0.65], [1, 0.35], [1, 0.85]].map(([g, u]) => { const p = punkt(GRENAR[g], u), pk = Math.sin(Math.PI * (u - 0.12) / 0.84);
-  return tradLokal({ x: p.x, y: p.y - p.r - ((10 + 22 * pk) * 0.65 + 4) }); });   // som sittplats(), längs grenen: [gren, u], så att ingen fågel går in i en annan
+  return tradLokal({ x: p.x, y: p.y - p.r - ((10 + 22 * pk) * 0.65 + 4) }); });   // längs grenen: [gren, u], så att ingen fågel går in i en annan
 
 // ---- snögubben: ett kort ur rekvisitans bild, kolknapparna bortmålade på en kopia (rekvisitan ändras inte) ----
 // laga: klonar en snöfläck (dx, dy) bort över (cx, cy) med mjuk rund kant
@@ -113,7 +113,6 @@ const KVIST_T = tex(trim(KVIST_I)), ARM_L = 0.12, ARM_H = ARM_L * KVIST_T.image.
 const ARM_GEO = new THREE.PlaneGeometry(ARM_L, ARM_H); ARM_GEO.translate(ARM_L * (0.5 - 0.03), ARM_H * (0.55 - 0.5), 0);   // origo i roten (064: ox 0,03, oy 0,55)
 const ARMAR = [[388, 712, -0.38, -1], [636, 712, 0.38, 1]].map(([px, py, rz, sx]) => { const m = new THREE.Mesh(ARM_GEO, mat(KVIST_T, { alphaTest: 0.5, side: THREE.DoubleSide }));
   m.customDepthMaterial = djup(KVIST_T); m.castShadow = true; m.position.copy(gubbLokal(px, py)).setZ(-0.004); m.rotation.z = rz; m.scale.x = sx; GUBBE.m.add(m); return m; });
-const LOS = new THREE.Mesh(KN_GEO, knappMat()); LOS.customDepthMaterial = djup(KN_TEX); LOS.castShadow = true; LOS.visible = false; scen.add(LOS);   // den som ploppar av
 
 // ---- kaninen: v2-riggen på ett kort, med 039:s pannband (som 072) ----
 const FH = 0.34, L = await v2rigg('kaninen-kanel'), FOT = L.FOTTER || 947, TOPP = 31, G = L.figur(512, FOT, 1, $('figurer'));
@@ -127,91 +126,97 @@ const DOF = djupskarpa(SC);
 const OPPNA = S('oppna') + 0.4, STANG = S('stang');
 const RIT = [0, 1, 2, 3, 4].map(i => { const b = S('rita') + RITA.b0 + i * RITA.per, f0 = b + RITA.glid + RITA.ring; return { b, f0, f1: f0 + RITA.fyll, ord: MAL('rita', 2 + i) }; });
 const ALLA5 = S('fem') + 0.3;
-const SKUTT = [...HO.skutt.map(s => S('hopp') + s), ...HO.skutt.map(s => S('igen') + s)];   // [0, 1] knappen ploppar av, [2, 3] knappen sitter kvar
-const PLOPP = S('hopp') + HO.plopp, LAND = S('hopp') + HO.land, RULL = S('hopp') + HO.rull, UPP = S('hopp') + HO.upp, MAGE_IN = S('hopp') + HO.in, MAGE_UT = S('hopp') + HO.ut;
-const IGEN_IN = S('igen') + IG.in, IGEN_STILL = S('igen') + IG.still;
-const RAKNA4 = [2, 3, 4, 5].map(n => MAL('fyra', n)), ALLA4 = MAL('fyra', 11) + 0.3;
-const SKIMMER = MAL('var', 12) + LN(12) + SOK.skimmer;
-const d0 = S('dar'), GA1 = DAR.ga1.map(x => d0 + x), PLOCK = DAR.plock[1], PLOCK_A = d0 + DAR.plock[0], KONTAKT = PLOCK_A + 0.46 * PLOCK;
-const GA2 = DAR.ga2.map(x => d0 + x), [SATT0, FLYG0, SITTER] = DAR.satt.map(x => d0 + x);
-const FYRA_IGEN = S('dar') + DAR.fyra, FEM = MAL('fem2', 14) + ORD.fem, KLAPP0 = S('fem2') + KLAPP, BLINK = [FEM + 1.25, FEM + 2.45];
-const FAGEL_ORD = [2, 3, 4, 5, 6].map(n => MAL('faglar', n)), FEMF = MAL('faglar', 23), FL_IN = S('faglar'), VINK = MAL('hejda', 15) - 0.1;
-const VIFTA = S('hejda') + HEJ2 + 0.5 * LN(25);   // fåglarna viftar på "Hej då, fåglarna!"
-const SMAHOPP = [MAL('gjort', 17) + LN(17) + 0.15, S('bra') + 0.2, S('bra') + 0.6, FEMF + 0.15];   // små glada skutt i introt och på "Fem fåglar!"
-BLINK.push(S('fin') + 0.35, S('hejda') + 0.35);
-const OJ = [PLOPP, S('hoppsan') + 0.5];   // snögubbens oj-ansikte
-const FLYG_IN = [[-0.62, 0.20, 0.55], [0, 0, 0], [-0.50, 0.30, 0.25], [0.55, 0.26, 0.05], [0.62, 0.14, 0.40]];   // [x, ovanför platsen, start]: de vänstra från vänster, de högra från höger
-const flygStart = k => FL_IN + 0.05 + FLYG_IN[k][2], FLYG = 1.3;   // alla har landat före "Titta!"
-function fagelLokal(k, t) {   // fågel k (vänster till höger) i trädets koordinater: var, hur mycket den hoppar, om den flyger
-  const sl = SITT[k], ord = FAGEL_ORD[k], hopp = bump(ord - 0.05, ord + 0.45, t, 0.12) + 0.7 * bump(FEMF, FEMF + 0.6, t, 0.15);
-  let p = sl.clone(), flyg = false;
-  if (k !== 1) { const u = k01((t - flygStart(k)) / FLYG), e = 1 - (1 - u) ** 2;   // flyger in uppifrån höger och landar mjukt på grenen
-    if (u < 1) { flyg = true; p = v3(FLYG_IN[k][0], sl.y + FLYG_IN[k][1], 0.03).lerp(sl, e); p.y += 0.05 * Math.sin(Math.PI * e); p.z = lerp(0.03, sl.z, mjuk(u)); } }
-  const vifta = bump(VIFTA - 0.1, VIFTA + 1.3, t, 0.2);
-  p.y += 0.025 * hopp + 0.012 * vifta * Math.abs(Math.sin(t * 9 + k));
-  return { p, hopp, flyg, vifta };
-}
-const fagelVarld = (k, t) => TRADET.m.localToWorld(fagelLokal(k, t).p.clone());
-
-// ---- kaninens platser och gång ----
-const HEM = [0.17, 0.10], PLOCKPLATS = [0.70, 0.24], PLACERA = [0.04, 0.12];   // hemma: vänstra tassen nästan mot den stora bollen; snöhögen en bit bort till höger (Sanna 5/12 "place stone further away")
-const GA = [[GA1[0], GA1[1], HEM, PLOCKPLATS], [GA2[0], GA2[1], PLOCKPLATS, PLACERA]];
-// stegen följer vägen (064): fasen ur hur långt kaninen har gått, jämnt antal steg
-const gaM = (a, b, t) => { const u = k01((t - a) / (b - a)); return 0.15 * u + 0.85 * mjuk(u); };
-const gaN = (f, g) => 2 * Math.max(2, Math.round(Math.hypot(g[0] - f[0], g[1] - f[1]) / 0.16));
-function kaninPos(t) {
-  let [x, z] = HEM, y = 0;
-  for (const [a, b, f, g] of GA) { if (t >= b) [x, z] = g; else if (t >= a) { const m = gaM(a, b, t); x = lerp(f[0], g[0], m); z = lerp(f[1], g[1], m); } }
-  for (const s of SKUTT) if (t > s && t < s + 0.4) y = 0.06 * Math.sin(Math.PI * (t - s) / 0.4);
-  for (const s of SMAHOPP) if (t > s && t < s + 0.35) y = 0.035 * Math.sin(Math.PI * (t - s) / 0.35);
-  if (t >= S('faglar')) [x, z] = HEM;   // tillbaka hemma medan kameran är i trädet (kaninen syns inte där): ingen gång
-  return [x, y, z];
-}
-const STEGTID = GA.flatMap(([a, b, f, g]) => { const n = gaN(f, g), ut = [];
-  for (let k = 1, tt = a; k <= n; k++) { while (tt < b && n * gaM(a, b, tt) < k - 0.02) tt += 1 / 240; ut.push(tt); } return ut; });
-function gang(f, p, t, [a, b, fr, ti]) {   // 064:s gång: stegklockan ur vägen, riktningsposen tonas in och ut, speglas aldrig
-  const d = b - a, tl = t - a, kant = Math.min(tl, d - tl), rs = Math.abs(ti[0] - fr[0]) > 0.1 ? Math.sign(ti[0] - fr[0]) : 0;
-  const [, gp] = L.steg(gaN(fr, ti) * gaM(a, b, t) / 2.4, mjuk((kant - 0.2) / 0.3), 0.8 * rs * mjuk((kant - 0.1) / 0.5));
-  return [{ ...f, titt: [9 * rs * mjuk((kant + 0.2) / 0.3), 2] }, L.blandaPose(p, gp, mjuk((kant + 0.2) / 0.3))];
+const f0_ = S('fagel'), LANDA = f0_ + FAG.land, BLA_IN = [f0_ + FAG.in, LANDA];
+const LEDSEN = S('ledsen') + 0.15, KRR = S('ropa') + ROP.krr, ROP_KANIN = S('kanin') + KRP.rop, HOPPTILL = ROP_KANIN + 1.35;
+const PIPA_T = { b: S('pipa') + PIP.b, f0: S('pipa') + PIP.f0, f1: S('pipa') + PIP.f1, ta: S('pipa') + PIP.ta };
+const BLAS = S('blasa'), BLAS_PIP = BLA.pip.map(x => BLAS + x), PIGGNA = BLAS + BLA.piggna, BLAS_NER = BLAS + BLA.ner;
+const SVAR_PIP = S('svar') + SVR.pip;
+const FM = S('familj'), ORDN = [4, 0, 3, 2];   // landningsordningen: höger, vänster, höger, vänster
+const LANDAR = {}; ORDN.forEach((k, j) => { LANDAR[k] = FM + FAM.land[j]; });
+const BLA_UT = [FM + FAM.bla0, FM + FAM.blaLand], FEMF = FM + FAM.fem;
+const FIRA = S('fira'), KLAPP0 = FIRA + FIR.klapp, VINK = MAL('hejda', 15) - 0.1;
+const VIFTA = [[FIRA + 0.1, FIRA + 1.9], [S('hejda') + HEJ2 + 0.5 * LN(25) - 0.1, S('hejda') + HEJ2 + 0.5 * LN(25) + 1.3]];
+const SMAHOPP = [MAL('gjort', 17) + LN(17) + 0.15, S('bra') + 0.2, S('bra') + 0.6, FIRA + 0.2, FIRA + 0.6];
+const BLINK = [S('fin') + 0.35, S('hejda') + 0.35, FIRA + 1.1, S('svar') + 0.4];
+const FLYG_IN = [[-0.62, 0.20], [0, 0], [-0.50, 0.30], [0.55, 0.26], [0.62, 0.14]];   // [x, ovanför platsen]: de vänstra från vänster, de högra från höger
+const viftar = t => VIFTA.reduce((m, [a, b]) => Math.max(m, bump(a, b, t, 0.2)), 0);
+function fagelLokal(k, t) {   // fåglarna i familjen (inte den blå) i trädets koordinater
+  const sl = SITT[k], hopp = 0.8 * bump(FEMF - 0.1, FEMF + 0.5, t, 0.15) + 0.5 * bump(BLA_UT[1], BLA_UT[1] + 0.5, t, 0.15);
+  let p = sl.clone(), flyg = false; const u = k01((t - (LANDAR[k] - FLYG)) / FLYG), e = 1 - (1 - u) ** 2;
+  if (u < 1) { flyg = true; p = v3(FLYG_IN[k][0], sl.y + FLYG_IN[k][1], 0.03).lerp(sl, e); p.y += 0.05 * Math.sin(Math.PI * e); p.z = lerp(0.03, sl.z, mjuk(u)); }
+  const v = viftar(t), landHopp = bump(LANDAR[k], LANDAR[k] + 0.35, t, 0.1);
+  p.y += 0.025 * (hopp + 0.6 * landHopp) + 0.012 * v * Math.abs(Math.sin(t * 9 + k));
+  return { p, hopp: hopp + landHopp, flyg, vifta: v, synlig: t >= LANDAR[k] - FLYG };
 }
 
-// ---- knappens väg: ploppar av, rullar framför kaninen, hoppar upp på snöhögen, tas, bärs och sätts tillbaka ----
+// ---- den blå fågeln: världens koordinater (snögubbens arm), omräknade till trädets i varje bildruta ----
 GUBBE.m.updateMatrixWorld(true);
-const SLOT = GUBBE.m.localToWorld(KNAPPAR[4].userData.p.clone());   // den nedersta knappens plats (snögubben står still efter öppningen)
-const KTOPP = GUBBE.m.localToWorld(KNAPPAR[0].userData.p.clone()), MAGE = { d: 0.56, dx: 0.135 };   // vyn mage: knappraden ca 60 % av bildens höjd, flyttad åt vänster så att kaninen inte syns
-let LIGG = null, HOG = null;   // LIGG: knappen på snöhögen, där vänstra tassen når i upplockningen (räknas en gång ur riggen); HOG: snöhögens kort
+const ARM = ARMAR[0], ARMP = ARM.localToWorld(v3(ARM_L * 0.7, ARM_H * 0.32, 0)).add(v3(0, 0, 0.016));   // fötterna på kvisten, framför den
+const BLA_FRAN = v3(-0.80, ARMP.y + 0.20, ARMP.z + 0.02);
+// sorg: 0 glad … 1 hopkrupen. Sjunker ihop när kaninen hälsat, sträcker på sig i ropet och sjunker ännu mer, piggnar till av pipan, glad på svaret
+const sorg = t => mjuk((t - (f0_ + FAG.svar + 0.4)) / 0.8) * (1 - 0.5 * mjuk((t - PIGGNA) / 0.4)) * (1 - mjuk((t - SVAR_PIP) / 0.3)) + 0.35 * bump(KRR + 0.5, S('kanin') + 0.5, t, 0.4);
+const strack = t => bump(KRR - 0.45, KRR + 0.9, t, 0.3);   // sträcker på sig för att ropa
+function blaVarld(t) {   // { p (världen), flyg, hopp, oppen }
+  let p = ARMP.clone(), flyg = false;
+  if (t < BLA_IN[1]) { const u = k01((t - BLA_IN[0]) / (BLA_IN[1] - BLA_IN[0])), e = 1 - (1 - u) ** 2; flyg = u < 1; p = BLA_FRAN.clone().lerp(ARMP, e); p.y += 0.06 * Math.sin(Math.PI * e); }
+  else if (t >= BLA_UT[0]) { TRADET.m.updateMatrixWorld(true); const mal = TRADET.m.localToWorld(SITT[1].clone()), u = k01((t - BLA_UT[0]) / (BLA_UT[1] - BLA_UT[0])), e = mjuk(u);
+    flyg = u < 1; p = ARMP.clone().lerp(mal, e); p.y += 0.10 * Math.sin(Math.PI * u); if (!flyg) p = mal; }
+  const hopp = bump(HOPPTILL, HOPPTILL + 0.35, t, 0.1) + bump(PIGGNA, PIGGNA + 0.4, t, 0.1) + 0.8 * bump(SVAR_PIP + 0.3, SVAR_PIP + 0.7, t, 0.1)
+    + 0.8 * bump(FEMF - 0.1, FEMF + 0.5, t, 0.15) + bump(BLA_UT[1], BLA_UT[1] + 0.45, t, 0.12);
+  if (!flyg) p.y += 0.02 * hopp + (t >= BLA_UT[1] ? 0.012 * viftar(t) * Math.abs(Math.sin(t * 9 + 1)) : 0);
+  const oppen = Math.max(0.55 * bump(KRR, KRR + 0.9, t, 0.15), 0.6 * bump(f0_ + FAG.pip, f0_ + FAG.pip + 0.3, t, 0.08), 0.6 * bump(BLA_UT[1], BLA_UT[1] + 0.4, t, 0.08));
+  return { p, flyg, hopp, oppen };
+}
+
+// ---- kaninens plats (står hemma hela tiden) ----
+const HEM = [0.17, 0.10];
+function kaninPos(t) { let y = 0;
+  for (const s of SMAHOPP) if (t > s && t < s + 0.35) y = 0.035 * Math.sin(Math.PI * (t - s) / 0.35);
+  return [HEM[0], y, HEM[1]]; }
 const handFig = n => { const armar = [...G.querySelectorAll(':scope > g > .arm-' + n)], arm = armar.find(e => e.getAttribute('opacity') !== '0') || armar[0];
   const M = DOMMatrix.fromMatrix($('kort').getScreenCTM()).inverse().multiply(DOMMatrix.fromMatrix(arm.getScreenCTM())), q = M.transformPoint(new DOMPoint(...L.HAND[n])); return [q.x, q.y]; };
 const handV = n => fig2varld(handFig(n), kanin.position).add(v3(0, 0, 0.006));
-const varv = r => r - 2 * Math.PI * Math.round(r / (2 * Math.PI));
-function knappen(t) {   // { p, rz } eller null
-  if (t < PLOPP || t >= SITTER || t >= STANG) return null;
-  const S0 = SLOT, X1 = GX + 0.06, ZR = LIGG.z, YG = SIDA + RR * 0.97, X2 = LIGG.x - 0.065;
-  const rull = x => -(x - X1) / RR;
-  if (t < LAND) { const u = (t - PLOPP) / (LAND - PLOPP);
-    return { p: v3(lerp(S0.x, X1, u), lerp(S0.y, YG, u * u) + 0.05 * Math.sin(Math.PI * u) * (1 - u), lerp(S0.z, ZR, mjuk(u))), rz: -1.2 * u }; }
-  if (t < RULL) { const u = (t - LAND) / (RULL - LAND), x = lerp(X1, X2, u * (1.6 - 0.6 * u));
-    return { p: v3(x, YG + 0.012 * Math.sin(Math.PI * k01((t - LAND) / 0.22)), ZR), rz: -1.2 + rull(x) }; }
-  const rEnd = -1.2 + rull(X2) - (LIGG.x - X2) / RR;
-  if (t < UPP) { const u = (t - RULL) / (UPP - RULL);
-    return { p: v3(lerp(X2, LIGG.x, u), lerp(YG, LIGG.y, mjuk(u)) + 0.035 * Math.sin(Math.PI * u), ZR), rz: -1.2 + rull(X2) - u * (LIGG.x - X2) / RR }; }
-  const vila = rEnd + 0.18 * Math.exp(-(t - UPP) * 5) * Math.sin((t - UPP) * 18);   // gungar till ro på högen
-  if (t < KONTAKT) return { p: LIGG.clone(), rz: vila };
-  const hand = handV('l').add(v3(0, 0, 0.006)), rz = lerp(vila, rEnd - varv(rEnd), mjuk((t - KONTAKT) / 0.5));   // hålen rätas upp i tassen
-  if (t < FLYG0) return { p: LIGG.clone().lerp(hand, mjuk((t - KONTAKT) / 0.25)), rz };
-  const u = (t - FLYG0) / (SITTER - FLYG0), e = mjuk(u);   // från tassen till sin plats, i en låg båge framför allt
-  return { p: hand.lerp(SLOT, e).add(v3(0, 0.015 * Math.sin(Math.PI * u), 0.03 * Math.sin(Math.PI * u))), rz: lerp(rz, 0, e) };
+function stallKanin(t) { const [x, y, z] = kaninPos(t); FIG.y = Y0 + y; kanin.position.set(x, FIG.y, z); }
+
+// ---- pipan: en liten röd visselpipa (munstycke + rund kropp med ett fönster), ritad i kod, vit kant. Origo i munstyckets spets ----
+const PP = { W: 340, H: 210, d: 'M32 85 L150.4 85 A72 72 0 1 1 150.4 125 L32 125 Q22 125 22 115 L22 95 Q22 85 32 85 Z', ring: [218, 105, 22] };
+const PIPA_C = (() => { const c = duk(PP.W, PP.H), x = c.getContext('2d'), P = new Path2D(PP.d);
+  x.strokeStyle = '#FFFFFF'; x.lineWidth = 18; x.lineJoin = 'round'; x.stroke(P); x.fillStyle = '#FFFFFF'; x.fill(P);   // vit kant
+  const k = duk(PP.W, PP.H); kritYta(k.getContext('2d'), PP.W, PP.H, '#D9382E', '#EE6A55', '#A9261F', 3);
+  x.save(); x.clip(P); x.drawImage(k, 0, 0);
+  const [rx, ry, rr] = PP.ring; x.fillStyle = '#7E1A15'; x.beginPath(); x.arc(rx, ry, rr, 0, 7); x.fill();   // fönstret
+  x.fillStyle = 'rgba(255,235,225,0.55)'; x.beginPath(); x.ellipse(rx - 22, ry - 40, 24, 10, -0.35, 0, 7); x.fill();   // glans
+  x.restore(); return c; })();
+const PIPA_R = ruta(PIPA_C), PIPA_TEX = tex(trim(PIPA_C)), PIPA_L = 0.085, PIPA_E = PIPA_L / PIPA_R.w;
+const PIPA_GEO = new THREE.PlaneGeometry(PIPA_R.w * PIPA_E, PIPA_R.h * PIPA_E); PIPA_GEO.translate(PIPA_R.w * PIPA_E / 2, 0, 0);   // origo i munstyckets spets (rutans vänstra kant)
+const PIPA = new THREE.Mesh(PIPA_GEO, new THREE.MeshBasicMaterial({ map: PIPA_TEX, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide }));
+PIPA.customDepthMaterial = djup(PIPA_TEX); PIPA.castShadow = true; PIPA.visible = false; scen.add(PIPA);
+stallKanin(S('pipa')); scen.updateMatrixWorld(true);
+const PIPA0 = fig2varld([790, 600], kanin.position).setZ(HEM[1] + 0.03);   // där kritan ritar den: till höger om kaninen, i brösthöjd
+const MARK = v3(HEM[0] + 0.10, SIDA + PIPA_R.h * PIPA_E / 2 - 0.002, HEM[1] + 0.035);   // där den ligger när kaninen lagt ner den (medan kameran är i trädet)
+const MUN = [512, 478], BLAS_MAL = [690, 470];   // munnen i riggen; armen pekar mot BLAS_MAL och pipan går från munnen till tassen
+function pipan(t) {   // sätter PIPA (efter kaninen, samma bildruta)
+  PIPA.visible = t >= PIPA_T.f1 - 0.05 && t < STANG + 0.4; PIPA.rotation.z = 0;
+  if (t < PIPA_T.ta) { PIPA.position.copy(PIPA0); return; }   // också osynlig: kritan ritar på pipans plats
+  if (!PIPA.visible) return;
+  if (t >= FM) { PIPA.position.copy(MARK); return; }
+  const hand = handV('r'), hall = hand.clone().add(v3(-0.62 * PIPA_L, 0, 0.006)), ta = mjuk((t - PIPA_T.ta) / 0.35);
+  let p = PIPA0.clone().lerp(hall, ta), rz = 0;
+  const b = bump(BLAS, BLAS_NER, t, 0.45);
+  if (b > 0) { const mun = fig2varld(MUN, kanin.position).add(v3(0, 0, 0.02)); p = p.lerp(mun, b); rz = b * Math.atan2(hand.y - mun.y, hand.x - mun.x); }
+  PIPA.position.copy(p); PIPA.rotation.z = rz;
 }
 
 // ---- kaninens rörelser per rad ----
 const FORVANAD = (B, titt) => ({ ...B('forvanad'), ogonS: [1.38, 1.32], brynY: [-16, -16], mun: [12, 16, 0, 466], titt });
+const TRAD_V = v3(TR.x, SIDA + 0.4, TR.z);
 function kaninen(t) {
   const r = rad(t), tl = t - r.s, id = r.id, B = n => L.blanda('neutral', n, 1), kp = kaninPos(t);
   const rigg = w => [512 + (w.x - kp[0]) / E, FOT - (w.y - SIDA - kp[1]) / E];   // en punkt i världen → riggens px
   const blick = w => { const [x, y] = rigg(w); return [kl(-12, 12, (x - 512) / 25), kl(-6, 12, (y - 430) / 25)]; };
   let f = B('glad'), p = { ...L.POSE0, armar: [0, 0], fram: [0, 0] };
   [f, p] = L.vila(f, p, t); p = { ...p, armar: p.armar || [0, 0], fram: p.fram || [0, 0] };
-  const mage = v3(GX, SIDA + 0.15, GZ);
+  const mage = v3(GX, SIDA + 0.15, GZ), BW = blaVarld(t).p;
   switch (id) {
     case 'hej': [f, p] = vink(B('jatteglad'), p, tl - 0.1, r.d - 0.4, true); break;   // vinkar till oss, Malin hälsar 0,5 s in
     case 'gjort': { const k = bump(0.2, 0.4 + LN(17), tl, 0.3); f = L.blanda({ ...B('glad'), titt: blick(mage) }, 'jatteglad', mjuk((tl - 0.3 - LN(17)) / 0.3));
@@ -222,73 +227,45 @@ function kaninen(t) {
       const k = bump(0.4, r.d, tl, 0.3); f = { ...f, titt: blick(mage) }; p.rikt = -0.3 * k; if (k > 0) [f, p] = L.ARMROR.peka(f, p, rigg(mage), k);
       break; }
     case 'bra': f = B('jatteglad'); break;
-    case 'hurmanga': { const k = mjuk((tl - 0.2 - LN(24)) / 0.4);   // funderar: lutar huvudet och tittar på magen
-      f = L.blanda(B('glad'), { ...B('nyfiken'), titt: blick(mage) }, k); p.rikt = -0.25 * k; p.luta = 7 * k * (1 + 0.15 * Math.sin(tl * 3)); break; }
-    case 'faglar': { const i = t < FAGEL_ORD[0] - 0.3 ? 4 : kl(0, 4, Math.floor((t - FAGEL_ORD[0] + 0.3) / FT.per)), w = fagelVarld(i, t);
-      f = L.blanda({ ...B('nyfiken'), titt: blick(w) }, 'jatteglad', mjuk((t - FEMF) / 0.3)); f.titt = blick(w);
-      const k = bump(MAL('faglar', 22) - 0.2, FAGEL_ORD[0] - 0.3, t, 0.3); if (k > 0) [f, p] = L.ARMROR.peka(f, p, rigg(fagelVarld(2, t)), k); break; }   // pekar upp på "Titta!"
     case 'inga': { f = L.blanda({ ...B('nyfiken'), titt: blick(mage) }, 'ledsen', 0.3 * mjuk((tl - 0.3) / 0.4)); p.rikt = -0.3 * mjuk(tl / 0.35);
       const k = bump(0.25, r.d - 0.2, tl, 0.35); if (k > 0) [f, p] = L.ARMROR.peka(f, p, rigg(mage), k); break; }   // pekar med vänster arm (aldrig båda)
-    case 'rita': { const i = kl(0, 4, Math.floor((t - RIT[0].b) / RITA.per)), w = SLOT.clone(); w.y = GUBBE.m.localToWorld(KNAPPAR[i].userData.p.clone()).y;
+    case 'rita': { const i = kl(0, 4, Math.floor((t - RIT[0].b) / RITA.per)), w = GUBBE.m.localToWorld(KNAPPAR[i].userData.p.clone());
       f = { ...B('nyfiken'), titt: blick(w) }; p.rikt = -0.3; f = L.blanda(f, 'kawaii', 0.5 * bump(RIT[i].ord, RIT[i].ord + 0.8, t, 0.2)); break; }
     case 'fem': f = L.blanda({ ...B('nyfiken'), titt: blick(mage) }, 'jatteglad', mjuk((t - ALLA5) / 0.3)); p.rikt = -0.2; break;
-    case 'hopp': { f = B('jatteglad'); f.titt = [0, 0];
-      const ld = bump(SKUTT[0] - 0.42, SKUTT[0] + 0.02, t, 0.15); p = L.blandaPose(p, 'huka', 0.75 * ld); p.armar = [p.armar[0] - 16 * ld, p.armar[1] - 16 * ld];   // laddar: knäna, armarna bakåt
-      const ov = mjuk((t - PLOPP - 0.05) / 0.25), K = knappen(t) || { p: LIGG };
-      if (ov > 0) { f = L.blanda(f, FORVANAD(B, blick(K.p)), ov); p.oron = [-10 * ov, 14 * ov]; p.upp = 0.3 * ov * (1 - mjuk((t - UPP - 0.4) / 0.6)); p.luta = 2 * ov; }
-      break; }
-    case 'igen': { f = L.blanda(B('jatteglad'), 'skrattar', mjuk((tl - 1.7) / 0.3)); f.titt = [0, 0];   // samma skutt igen; knappen sitter kvar
-      const ld = bump(SKUTT[2] - 0.42, SKUTT[2] + 0.02, t, 0.15); p = L.blandaPose(p, 'huka', 0.75 * ld); p.armar = [p.armar[0] - 16 * ld, p.armar[1] - 16 * ld]; break; }
-    case 'hoppsan': { const k = mjuk((tl - 0.1) / 0.5); f = L.blanda(FORVANAD(B, blick(LIGG)), { ...B('nyfiken'), titt: blick(SLOT) }, k); p.rikt = -0.3 * k; p.luta = 3 * k; break; }
-    case 'gissa': case 'fyra': f = { ...B('nyfiken'), titt: blick(mage) }; p.rikt = -0.3; if (id === 'fyra') f = L.blanda(f, 'jatteglad', mjuk((t - ALLA4) / 0.3)); break;
-    case 'var': { const s = SKIMMER, tx = -12 * Math.cos(Math.PI * k01((tl - 0.3) / 1.6)), fynd = mjuk((t - s - 0.1) / 0.3);   // ser sig om: vänster, höger … där!
-      f = { ...B('nyfiken'), titt: [tx, 2] }; p.rikt = 0.25 * tx / 12;
-      if (fynd > 0) { f = L.blanda(f, FORVANAD(B, blick(LIGG)), fynd); p.rikt = lerp(p.rikt, 0.3, fynd); p.upp = 0.3 * fynd; } break; }
-    case 'dar': { f = L.blanda(FORVANAD(B, blick(LIGG)), { ...B('jatteglad'), titt: blick(LIGG) }, mjuk(tl / 0.3)); p.rikt = 0.3 * (1 - mjuk((tl - 1.0) / 0.4));
-      if (t > KONTAKT) f = { ...f, titt: blick(SLOT) };
-      // sträcker sig mot snögubben med vänstra tassen och knappen (som 064:s SATT), lite upp: knappen går bara en tass lång bit
-      const k = bump(SATT0, SITTER + 0.25, t, 0.3); if (k > 0) { p.rikt = lerp(p.rikt || 0, -0.7, k); p.bada = Math.max(p.bada || 0, k); p.armar = [p.armar[0] + 12 * k, p.armar[1]]; p.luta = (p.luta || 0) - 1.5 * k; f = { ...f, titt: blick(SLOT) }; }
-      break; }
-    case 'fem2': { f = L.blanda({ ...B('jatteglad'), titt: blick(SLOT) }, 'skrattar', mjuk((t - KLAPP0 - 2.3) / 0.3));
-      if (t > KLAPP0 && t < KLAPP0 + 3) p = L.blandaPose(p, L.ROR.klappa(t - KLAPP0)[1], 1); break; }   // riggens klapp: händerna möts 1,0, 1,5 och 2,0 s in
+    case 'fagel': { f = L.blanda({ ...B('nyfiken'), titt: blick(BW) }, { ...B('glad'), titt: blick(BW) }, mjuk((t - LANDA - 0.3) / 0.4)); p.rikt = -0.35 * mjuk((tl - 0.3) / 0.5);
+      if (tl > FAG.svar - 0.3) [f, p] = vink(f, p, tl - FAG.svar + 0.2, 1.6, true); break; }   // vinkar hej till fågeln
+    case 'ledsen': case 'ropa': f = L.blanda({ ...B('nyfiken'), titt: blick(BW) }, 'ledsen', (id === 'ledsen' ? 0.5 * mjuk((tl - 0.6) / 0.5) : 0.5) - 0.3 * bump(KRR - 0.4, KRR + 0.8, t, 0.2)); p.rikt = -0.35; break;
+    case 'kanin': { const ld = bump(KRP.rop - 0.45, KRP.rop + 0.02, tl, 0.15), rop = bump(KRP.rop, KRP.rop + 1.3, tl, 0.15);   // laddar, sträcker på sig och ropar
+      f = L.blanda({ ...B('nyfiken'), titt: blick(BW) }, 'jatteglad', rop); if (rop > 0.1) f = { ...f, titt: [0, -4] };
+      p = L.blandaPose(p, 'huka', 0.7 * ld); p.upp = 0.35 * rop; p.luta = 2 * rop * Math.sin(tl * 8); p.rikt = -0.35 * (1 - rop);
+      const fn = mjuk((tl - KRP.fniss + 0.1) / 0.3); if (fn > 0) { f = L.blanda(f, 'skrattar', fn); p.luta = 3 * Math.sin(tl * 6) * fn; } break; }
+    case 'pipa': { const fylld = mjuk((t - PIPA_T.f1) / 0.3), pw = PIPA0.clone();
+      f = L.blanda({ ...B('nyfiken'), titt: blick(pw) }, { ...B('jatteglad'), titt: blick(pw) }, fylld); p.rikt = 0.3 * mjuk(tl / 0.4);
+      const k = bump(PIPA_T.ta - 0.45, r.s + r.d + 0.6, t, 0.35); if (k > 0) [f, p] = L.ARMROR.peka(f, p, rigg(pw), k, { hand: 1 }); break; }   // sträcker fram högra tassen och tar pipan
+    case 'blasa': { const b = bump(BLA.upp - 0.45, BLA.ner, tl, 0.35), puff = BLAS_PIP.reduce((m, a) => Math.max(m, bump(a - 0.05, a + 0.45, t, 0.08)), 0);
+      f = L.blanda({ ...B('glad'), titt: [0, 2] }, { ...B('jatteglad'), titt: blick(BW) }, mjuk((tl - BLA.ner) / 0.3)); p.upp = 0.12 * puff;
+      if (b > 0) [f, p] = L.ARMROR.peka(f, p, BLAS_MAL, b, { hand: 1 }); break; }   // tassen med pipan upp till munnen
+    case 'svar': { const hor = mjuk((t - SVAR_PIP - 0.1) / 0.3);
+      f = L.blanda({ ...B('glad'), titt: blick(BW) }, FORVANAD(B, blick(TRAD_V)), hor); p.rikt = 0.35 * hor; p.oron = [-8 * hor, 12 * hor]; p.upp = 0.2 * hor;
+      f = L.blanda(f, { ...B('jatteglad'), titt: blick(TRAD_V) }, mjuk((tl - SVR.m - 0.3) / 0.4)); break; }
+    case 'familj': f = { ...B('jatteglad'), titt: blick(TRAD_V) }; p.rikt = 0.3; break;
+    case 'fira': f = L.blanda(B('jatteglad'), 'skrattar', mjuk((t - KLAPP0 - 2.2) / 0.3));
+      if (t > KLAPP0 && t < KLAPP0 + 3) p = L.blandaPose(p, L.ROR.klappa(t - KLAPP0)[1], 1); break;   // riggens klapp: händerna möts 1,0, 1,5 och 2,0 s in
     case 'hejda': f = L.blanda(B('skrattar'), 'jatteglad', mjuk((tl - 1.2) / 0.3));   // fnissar först
       [f, p] = vink(f, p, t - VINK, r.d - (VINK - r.s) - 0.2, true); break;   // vinkar (vink() gör inget före VINK)
   }
-  // plockar upp knappen från snöhögen med vänstra tassen (riggens plockaUpp, böjposen HAND.golv)
-  { const w = bump(PLOCK_A, PLOCK_A + PLOCK, t, 0.25); if (w > 0) { const [f1, p1] = L.ARMROR.plockaUpp(k01((t - PLOCK_A) / PLOCK) * PLOCK, PLOCK, { fri: [180, FOT, 0], hand: 0, boj: L.HAND.golv });
-    f = L.blanda(f, f1, w); p = L.blandaPose(p, p1, w); } }
-  { const w = GA.find(([a, b]) => t > a - 0.2 && t < b + 0.2); if (w) [f, p] = gang(f, p, t, w); }   // riktiga steg
   for (const s of SMAHOPP) p = L.blandaPose(p, 'huka', 0.5 * bump(s - 0.2, s + 0.02, t, 0.1) + 0.4 * bump(s + 0.33, s + 0.5, t, 0.08));
-  for (const s of SKUTT) p = L.blandaPose(p, 'huka', bump(s - 0.25, s + 0.02, t, 0.12) + 0.6 * bump(s + 0.38, s + 0.6, t, 0.1));   // hukar före och efter varje skutt
   p.strack = (p.strack || 0) + 0.006 * Math.sin(t * 2.4);   // andas
   return [renaOgon(BL, f, t), p];
 }
-// räcka (064): i upplockningen glider armen i ett stycke tills tassen ligger på knappen, högst 25 px från axeln
-const rackK = tl => { const d = PLOCK, e = (a, b) => mjuk(k01((tl - a) / (b - a))); return e(0.26 * d, 0.46 * d) * (1 - e(0.58 * d, 0.9 * d)); };
-function racka(t) { if (!LIGG) return; const r = rackK(t - PLOCK_A); if (r <= 0 || t > PLOCK_A + PLOCK) return;
-  const mal = [512 + (LIGG.x - kanin.position.x) / E, FOT - (LIGG.y - kanin.position.y) / E], h = handFig('l'), lang = Math.hypot(mal[0] - h[0], mal[1] - h[1]);
-  const k = Math.min(1, 25 / Math.max(lang, 1e-6)), dx = (mal[0] - h[0]) * r * k, dy = (mal[1] - h[1]) * r * k;
-  G.querySelectorAll(':scope > g > .arm-l').forEach(e => e.setAttribute('transform', `translate(${dx.toFixed(1)} ${dy.toFixed(1)}) ${e.getAttribute('transform') || ''}`)); }
-function stallKanin(t) { const [x, y, z] = kaninPos(t); FIG.y = Y0 + y; kanin.position.set(x, FIG.y, z); }
-
-// ---- knappen på snöhögen: där vänstra tassen når när kaninen står på PLOCKPLATS och plockar (som 064:s stenar på drivan) ----
-// Snöhögen är snödrivan, spegelvänd: den låga puckeln till vänster, där knappen landar. Högen ställs så att puckelns topp är under knappen.
-{ LIGG = v3(PLOCKPLATS[0] - 0.15, SIDA + 0.08, PLOCKPLATS[1]);   // bara för blicken medan tassen mäts
-  stallKanin(KONTAKT); const [f, p] = kaninen(KONTAKT); L.rita(G, f, p); scen.updateMatrixWorld(true);
-  const h = handV('l'); LIGG = v3(h.x, h.y - 20 * E, PLOCKPLATS[1] + 0.024); }
-{ const c = trim(DRIVA_I), x = c.getContext('2d'), a = x.getImageData(0, 0, c.width, c.height).data, kol = Math.round(c.width * 0.63);   // puckelns krön i bilden (före spegling)
-  let topp = 0; while (topp < c.height && a[(topp * c.width + kol) * 4 + 3] < 128) topp++;
-  const yta = (c.height - topp - 26) / c.height;   // färgytans topp (under den vita kanten), andel av höjden
-  const hH = (LIGG.y - RR * 0.8 - SIDA) / yta, w = hH * c.width / c.height;
-  HOG = kort(DRIVA_T, hH, LIGG.x + (0.63 - 0.5) * w, PLOCKPLATS[1] + 0.01); HOG.m.scale.x = -1; }
 
 // ---- korten: upp när boken öppnas, ner när den stängs (det främsta först) ----
 const FALL = fallning(satt, OPPNA, STANG, { ner: [0.3, 0.45], parm: [0.8, 1.3], slag: true });
 FIG.z = HEM[1];
-const ORDNING = FALL.upp([...BAK, ...GRANAR, GRANEN, TRADET, ...DRIVOR, GUBBE, HOG, FIG]);
-FALL.ner(ORDNING);   // kaninen är hemma igen i slutet
+const ORDNING = FALL.upp([...BAK, ...GRANAR, GRANEN, TRADET, ...DRIVOR, GUBBE, FIG]);
+FALL.ner(ORDNING);
 
-// ---- kritan ritar knapparna, en i taget uppifrån och ner. Kritan går från knapp till knapp (o.fran = förra spetsen) ----
+// ---- kritan ritar knapparna, en i taget uppifrån och ner (o.fran = förra spetsen), och sedan pipan ----
 const KR = kritan(cam), KNAPP_URL = KNAPP_C.toDataURL('image/png'), m0 = KN.n / 2, R0 = KN.r;
 const RINGEN = [`M${m0} ${m0 - R0} A${R0} ${R0} 0 1 1 ${m0} ${m0 + R0} A${R0} ${R0} 0 1 1 ${m0} ${m0 - R0}`];   // bara ringen, inga små hål
 const ruta30 = t => (Math.ceil(t * 30) + 0.5) / 30;   // mitt mellan två bildrutor (30 och 15 bilder/s): kritans byte syns aldrig i en ruta
@@ -297,63 +274,53 @@ RIT.forEach((R, i) => { const sista = i === 4, nasta = sista ? null : ruta30(RIT
   const in0 = R.in0 ?? R.b - 0.2;
   const T = { in: [in0, R.b + RITA.glid], rit: [R.b + RITA.glid, R.f0], vanta: sista ? [R.f0 + 0.1, R.f0 + 0.7] : [nasta - 0.004, nasta - 0.003], ut: sista ? [S('fem') + 0.05, S('fem') + 0.75] : [nasta - 0.003, nasta - 0.002] };
   KR.teckning('knapp' + (i + 1), KNAPP_URL, RINGEN, KN_R, KNAPPAR[i], T, [R.f0, R.f1], [150, -40], { tona: 0.1, fran: i ? () => KR.RIT[i - 1].spets : [1760, 180] }); });
+{ const [rx, ry, rr] = PP.ring, F = PIPA_T;   // pipan: konturen i ett drag, sedan fönstret
+  const T = { in: [F.b - 0.3, F.b + PIP.glid], rit: [F.b + PIP.glid, F.f0], vanta: [F.f0 + 0.1, F.f1 + 0.4], ut: [F.f1 + 0.4, F.f1 + 1.1] };
+  KR.teckning('pipa', PIPA_C.toDataURL('image/png'), [PP.d, `M${rx} ${ry - rr} A${rr} ${rr} 0 1 1 ${rx} ${ry + rr} A${rr} ${rr} 0 1 1 ${rx} ${ry - rr}`], PIPA_R, PIPA, T, [F.f0, F.f1], [160, -60], { tona: 0.1, fran: [1760, 180] }); }
 
 // ---- snöflingor, glesa (som 072) ----
 // lätt snöfall (Sanna 5/12 "add light falling snow"): fler och lite större flingor över hela uppslaget, olika storlek, faller långsamt och vajar
 const FLAKES = Array.from({ length: 70 }, (_, i) => { const r = 0.0032 + 0.0026 * ((i * 0.618) % 1), f = new THREE.Mesh(new THREE.SphereGeometry(r, 6, 4), new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 0.85 }));
   scen.add(f); return { f, x: -1.1 + (i * 0.317) % 2.3, z: -0.5 + (i * 0.179) % 1.0, fas: (i * 0.931) % 12 }; });
 
-// ---- klistermärket 5 på "Fem!", snett ovanför snögubben ----
-// siffrorna (Sanna 5/12 "include stickers with numbers too", "a theme of a number, such as 5 … repeat one other time"):
-// ett litet märke 1–5 bredvid varje knapp på sitt räkneord (också 1–4 när Malin räknar om), och temats stora 5:a två gånger,
-// på "Fem knappar!" (bredvid knapparna i närbilden) och på "Fem! Fem knappar!" (ovanför snögubben). Fyran får inget stort märke: femman är temat.
-// Räknaren (Sanna 5/12 "bigger number stickers, one number changing on counting locked in top corner"): ett stort klistermärke uppe till vänster,
-// siffran byts på varje räkneord och slås upp igen på svaret ("Fem knappar!", "Fyra knappar!", "Fem! Fem knappar!", "Fem fåglar!").
-// Inget märke mellan räkningarna, och inget i gisspausen. Femman, temat, kommer tre gånger.
+// ---- räknaren uppe till vänster (format/rakna.md): bara under knapparnas räkning, siffran byts på varje räkneord och slås upp igen på "Fem knappar!" ----
 const RAKNARE = [];
-const serie = (ord, svar, n, slut) => { ord.forEach((w, i) => RAKNARE.push([i + 1, w, i < ord.length - 1 ? ord[i + 1] : svar])); RAKNARE.push([n, svar, slut]); };
-serie(RIT.map(R => R.ord), MAL('fem', 7), 5, S('hopp') - 0.1);
-serie(RAKNA4, MAL('fyra', 11), 4, S('var') - 0.1);
-RAKNARE.push([4, FYRA_IGEN, FEM], [5, FEM, S('faglar') - 0.1]);   // 4 när kaninen är tillbaka, "Och en till …", 5 på "Fem!"
-serie(FAGEL_ORD, FEMF, 5, S('igen') - 0.1);   // borta före skutten igen
+RIT.forEach((R, i) => RAKNARE.push([i + 1, R.ord, i < 4 ? RIT[i + 1].ord : MAL('fem', 7)]));
+RAKNARE.push([5, MAL('fem', 7), S('fagel') - 0.1]);
 const RK = { x: 185, y: 170, d: 230 };   // (x, y) är märkets mitt
 function marke(t) { return RAKNARE.filter(([, a, b]) => t > a - 0.4 && t < b).map(([n, a, b]) => klistermarke(t, { ...RK, t0: a, t1: b, siffra: String(n), tilt: n % 2 ? -5 : 5, ritFran: -0.12 })).join(''); }
 
 // ---- en bildruta ----
 const hopp = (t, a, s = 0.2) => 1 + s * bump(a, a + 0.5, t, 0.2);
-// den nedersta knappen vickar när kaninen landar: [start, slut, styrka, form]. En rund knapps vridning syns inte, så den skjuts i sidled och pulserar lite.
-// Fasen räknas bakåt från slutet, så att knappen är på sin plats när den ploppar av (ingen hoppa i första rutan)
-const VICK = [[SKUTT[0] + 0.4, SKUTT[0] + 0.8, 0.35], [MAGE_IN, PLOPP, 1, 'okar'], [SKUTT[2] + 0.4, SKUTT[2] + 0.8, 0.35], [IGEN_IN, IGEN_STILL, 1, 'avtar']];
-const vick = t => VICK.reduce((s, [a, b, A, form]) => { if (t <= a || t >= b) return s; const u = (t - a) / (b - a);
-  return s + A * (form === 'okar' ? 0.55 + 0.45 * u : form === 'avtar' ? (1 - u) ** 1.5 : Math.sin(Math.PI * u)) * Math.sin((b - t) * 2 * Math.PI * (form === 'avtar' ? 4 + 2 * (1 - u) : 6)); }, 0);
-// snögubbens armar: upp när knappen ploppar av, lugnt ner i "Hoppsan!"; lite upp, oroligt, när den vickar igen och ner när den sitter kvar
-const armUpp = t => 0.5 * mjuk((t - PLOPP) / 0.2) * (1 - mjuk((t - S('hoppsan') - 0.3) / 1.6)) + 0.22 * bump(IGEN_IN, IGEN_STILL + 0.2, t, 0.3);
 const skR = p => KR.skarm(p.clone().add(v3(RR, 0, 0)))[0] - KR.skarm(p)[0];   // knappens radie i bild (px)
 async function bildruta(t) {
   FALL.parm(t);
   for (const k of ORDNING) if (k !== FIG) stall(k, FALL.e(k, t));
   MOLNEN.forEach(o => { o.m.position.x = o.x + 0.05 * Math.sin(t * 0.06 * (1 + 0.3 * o.i) + 2 * o.i); });
-  // fåglarna i trädet: den blå sitter där hela tiden (piper ibland, studsar när knapparna firas), de fyra andra flyger in och landar på grenarna.
-  // De sitter med sidan mot snögubben, hoppar och piper på sitt räkneord, viftar med vingarna på "Hej då, fåglarna!"
-  const fest = [ALLA5, FEM].reduce((m, a) => Math.max(m, bump(a, a + 0.5, t, 0.12)), 0), pip = [S('hej') + 0.6, S('gissa') + 1.2, S('var') + 1.4, ALLA5 + 0.1, FEM + 0.1, S('faglar') + FT.pip].reduce((m, a) => Math.max(m, bump(a, a + 0.3, t, 0.08)), 0);
-  for (const [k, F0] of FLOCK.entries()) { const F = F0 || FAGEL, bla = k === 1;
-    F.m.visible = bla || t >= flygStart(k); if (!F.m.visible) continue;
-    const { p, hopp: h, flyg, vifta } = fagelLokal(k, t), fe = bla ? fest : 0;
-    F.m.position.copy(p).add(v3(0, flyg ? 0 : -0.006 + 0.02 * fe, 0)); F.m.castShadow = !flyg;
-    const sk = 1 + 0.3 * h + 0.15 * fe; F.m.scale.set(FLYG_IN[k][0] < 0 ? sk : -sk, sk, 1); F.m.rotation.z = flyg ? 0.05 * Math.sin(t * 4 + k) : 0;   // tittar åt det håll den kom flygande, vänder sig aldrig
-    await ritaFagel(F, { t: t + 0.13 * k, flax: flyg || vifta > 0.3 ? 1 : 0.55 * fe, oppen: Math.max(0.7 * h, bla ? pip : 0, 0.6 * vifta * (Math.sin(t * 6 + k) > 0.3 ? 1 : 0)), blink: (t + 0.7 * k) % 3.1 < 0.12 ? 1 : 0 }); }
+  TRADET.m.updateMatrixWorld(true);
+  // familjen: landar en i taget på grenarna, tittar åt det håll den kom ifrån (vänder sig aldrig)
+  for (const [k, F] of FLOCK.entries()) { if (!F) continue;
+    const { p, hopp: h, flyg, vifta, synlig } = fagelLokal(k, t); F.m.visible = synlig && t < STANG + 0.6; if (!F.m.visible) continue;
+    F.m.position.copy(p).add(v3(0, flyg ? 0 : -0.006, 0)); F.m.castShadow = !flyg;
+    const sk = 1 + 0.3 * h; F.m.scale.set(FLYG_IN[k][0] < 0 ? sk : -sk, sk, 1); F.m.rotation.z = flyg ? 0.05 * Math.sin(t * 4 + k) : 0;
+    const land = bump(LANDAR[k] - 0.02, LANDAR[k] + 0.3, t, 0.08);
+    await ritaFagel(F, { t: t + 0.13 * k, flax: flyg || vifta > 0.3 ? 1 : 0, oppen: Math.max(0.7 * h, 0.6 * land, 0.6 * vifta * (Math.sin(t * 6 + k) > 0.3 ? 1 : 0)), blink: (t + 0.7 * k) % 3.1 < 0.12 ? 1 : 0 }); }
+  // den blå: på snögubbens arm, sedan till familjen (alltid näbben åt höger)
+  { const B = blaVarld(t), sg = sorg(t), st = strack(t), v = t >= BLA_UT[1] ? viftar(t) : 0;
+    FAGEL.m.visible = t >= BLA_IN[0] && t < STANG + 0.6;
+    if (FAGEL.m.visible) { FAGEL.m.position.copy(TRADET.m.worldToLocal(B.p.clone())).add(v3(0, B.flyg ? 0 : -0.004 - 0.004 * sg, 0)); FAGEL.m.castShadow = !B.flyg;
+      const sk = 1 + 0.3 * B.hopp; FAGEL.m.scale.set(sk * (1 + 0.07 * sg - 0.04 * st), sk * (1 - 0.1 * sg + 0.14 * st), 1);
+      FAGEL.m.rotation.z = B.flyg ? 0.05 * Math.sin(t * 4) : -0.16 * sg + 0.08 * st;   // näbben ner när den är ledsen, upp när den ropar
+      const bl = (t + 0.4) % 3.4 < 0.12 ? 1 : 0.4 * sg;
+      await ritaFagel(FAGEL, { t, flax: B.flyg || v > 0.3 ? 1 : 0, oppen: Math.max(B.oppen, 0.6 * v * (Math.sin(t * 6 + 1) > 0.3 ? 1 : 0)), blink: bl }); } }
   // snögubben blinkar
-  GUBBE.m.material.map = t > OJ[0] && t < OJ[1] ? G_TEX_OJ : BLINK.some(b => t > b && t < b + 0.18) ? G_TEX_BL : G_TEX;
-  ARMAR[0].rotation.z = -0.38 - armUpp(t); ARMAR[1].rotation.z = 0.38 + armUpp(t);
-  // knapparna: syns när kritan har fyllt i dem, studsar på sina ord, gungar svagt i gisspausen; den nedersta är borta medan den är lös
-  KNAPPAR.forEach((m, i) => { m.visible = t >= RIT[i].f1 - 0.05 && !(i === 4 && t >= PLOPP && t < SITTER);
-    let s = hopp(t, RIT[i].ord) * hopp(t, ALLA5 + 0.09 * i, 0.16);
-    if (i < 4) s *= hopp(t, RAKNA4[i]) * hopp(t, ALLA4 + 0.08 * i, 0.16); else { const v = vick(t); s *= hopp(t, FEM, 0.45) * hopp(t, SITTER - 0.05, 0.15) * (1 + 0.05 * Math.abs(v)); m.position.x = m.userData.p.x + 0.006 * v; }
-    m.scale.setScalar(s); m.rotation.z = 0.07 * Math.sin(t * 2.1 + i * 1.3) * bump(S('gissa'), S('fyra'), t, 0.5); });
+  GUBBE.m.material.map = BLINK.some(b => t > b && t < b + 0.18) ? G_TEX_BL : G_TEX;
+  // knapparna: syns när kritan har fyllt i dem, studsar på sina ord
+  KNAPPAR.forEach((m, i) => { m.visible = t >= RIT[i].f1 - 0.05; m.scale.setScalar(hopp(t, RIT[i].ord) * hopp(t, ALLA5 + 0.09 * i, 0.16)); });
   // kaninen
   stallKanin(t); vik(FIG, FALL.e(FIG, t)); kanin.visible = t >= FIG.upp;
-  { const [f, p] = kaninen(t); L.rita(G, f, p); racka(t); }
-  { const K = knappen(t); LOS.visible = !!K; if (K) { LOS.position.copy(K.p); LOS.rotation.z = K.rz; LOS.scale.setScalar(hopp(t, SKIMMER, 0.18) * (1 + 0.3 * bump(PLOPP, PLOPP + 0.3, t, 0.12))); } }   // efter kaninen: knappen följer tassen i samma bildruta
+  { const [f, p] = kaninen(t); L.rita(G, f, p); }
+  pipan(t);   // efter kaninen: pipan följer tassen i samma bildruta
   await FIG.textur(t);
   FLAKES.forEach(({ f: fl, x, z, fas }) => { const u = ((t + fas) % 12) / 12; fl.visible = t > OPPNA + 1.4 && t < STANG + 0.4; fl.position.set(x + 0.025 * Math.sin(t * 0.7 + fas * 2), SIDA + (1 - u) * 1.0, z); fl.material.opacity = 0.8 * Math.min(1, u * 12, (1 - u) * 12); });
   DOF.fokus(KAM.aktiv(t)); scen.updateMatrixWorld(true);
@@ -361,47 +328,43 @@ async function bildruta(t) {
   const kp = i => GUBBE.m.localToWorld(KNAPPAR[i].userData.p.clone()).add(v3(0, 0, 0.01));
   let ov = KR.rita(t);
   for (let i = 0; i < 5; i++) ov += KR.glimt(t, ALLA5 + 0.09 * i, kp(i), 1.6 * skR(kp(i)), 3);   // gnistorna runt knappen, i knappens storlek i bild
-  for (let i = 0; i < 4; i++) ov += KR.glimt(t, ALLA4 + 0.08 * i, kp(i), 1.6 * skR(kp(i)), 3);
-  ov += KR.glimt(t, SKIMMER, LIGG.clone().add(v3(0, 0, 0.01)), 50, 4) + KR.glimt(t, FEM, kp(4), Math.max(70, 2.4 * skR(kp(4))), 5) + FAGEL_ORD.map((w, k) => KR.glimt(t, w, fagelVarld(k, t), 45, 3)).join('') + marke(t);
+  ov += [0, 1, 2, 3, 4].map(k => KR.glimt(t, FEMF + 0.06 * k, k === 1 ? blaVarld(t).p : TRADET.m.localToWorld(fagelLokal(k, t).p.clone()), 45, 3)).join('') + marke(t);
   $('ov').innerHTML = ov;
   DOF.komp.render();
 }
 
 // ---- kameran: liggande vyer (16:9), samma fov ----
+const KTOPP = GUBBE.m.localToWorld(KNAPPAR[0].userData.p.clone()), KBOT = GUBBE.m.localToWorld(KNAPPAR[4].userData.p.clone()), MAGE = { d: 0.56, dx: 0.135 };   // vyn mage: knappraden ca 60 % av bildens höjd
 const VY = {
   bord: () => [v3(0, 4.62, 1.28), v3(0, 0.15, 0.06), 32],                                      // den stängda pärmen uppifrån (första och sista bilden)
-  halv: () => [v3(0.12, SIDA + 0.52, 1.62), v3(0.12, SIDA + 0.21, 0.06), 32],                     // snögubben, kaninen, snöhögen och träden
-  nara: () => [v3(GX + 0.04, SIDA + 0.36, GZ + 0.92), v3(GX + 0.04, SIDA + 0.23, GZ), 32],         // hela snögubben, kaninen bredvid
-  oj: () => [v3(GX + 0.10, SIDA + 0.44, GZ + 1.12), v3(GX + 0.10, SIDA + 0.20, GZ), 32],          // som nara men högre och lite längre bort: knappen som rullar på marken framför kaninen syns
-  mage: () => { const y = (KTOPP.y + SLOT.y) / 2, x = SLOT.x - MAGE.dx; return [v3(x, y + 0.05, GZ + MAGE.d), v3(x, y, GZ), 32]; },   // närbild på knapparna, ingen kanin i bild
-  bred: () => [v3(0.12, SIDA + 0.52, 1.62), v3(0.12, SIDA + 0.21, 0.06), 32],                     // som halv: knappen rullar inom bilden
-  hamta: () => [v3(0.40, SIDA + 0.42, 1.24), v3(0.40, SIDA + 0.20, 0.16), 32],                     // kaninen, snöhögen och trädet med fågeln
-  kanin: () => [v3(0.13, SIDA + 0.27, 0.86), v3(0.16, SIDA + 0.19, 0.10), 32],                       // närbild på kaninen (introt: pratar, svarar, skuttar)
-  trad: () => [v3(0.56, SIDA + 0.40, 0.42), v3(0.575, SIDA + 0.34, -0.36), 32],                     // närbild på trädet: fåglarna landar och räknas (Sanna 5/12 "zoom in more on birds")
-  hejda: () => [v3(0.25, SIDA + 0.45, 1.30), v3(0.25, SIDA + 0.26, -0.02), 32],                      // hej då: snögubben, kaninen och fåglarna i trädet
+  halv: () => [v3(0.12, SIDA + 0.52, 1.62), v3(0.12, SIDA + 0.21, 0.06), 32],                     // snögubben, kaninen och träden
+  nara: () => [v3(GX + 0.04, SIDA + 0.36, GZ + 0.92), v3(GX + 0.04, SIDA + 0.23, GZ), 32],         // hela snögubben, fågeln på armen och kaninen bredvid
+  mage: () => { const y = (KTOPP.y + KBOT.y) / 2, x = KBOT.x - MAGE.dx; return [v3(x, y + 0.05, GZ + MAGE.d), v3(x, y, GZ), 32]; },   // närbild på knapparna, ingen kanin i bild
+  fagel: () => [v3(ARMP.x + 0.035, ARMP.y + 0.05, ARMP.z + 0.34), v3(ARMP.x + 0.035, ARMP.y + 0.025, ARMP.z), 32],   // närbild på den blå fågeln på armen, plats åt höger dit den tittar
+  kanin: () => [v3(0.16, SIDA + 0.27, 0.86), v3(0.19, SIDA + 0.19, 0.10), 32],                       // närbild på kaninen (pratar, kritan ritar pipan)
+  trad: () => [v3(0.56, SIDA + 0.40, 0.42), v3(0.575, SIDA + 0.34, -0.36), 32],                     // närbild på trädet: fåglarna landar
+  hejda: () => [v3(0.20, SIDA + 0.45, 1.36), v3(0.20, SIDA + 0.26, -0.02), 32],                      // alla: snögubben, kaninen, pipan och fåglarna i trädet
 };
 satt(PARM[1]); scen.updateMatrixWorld(true);
-const KAM = kamera(cam, VY, { blur: n => n === 'nara' || n === 'mage' ? 0.006 : n === 'bord' ? 0.002 : 0.0045 }), { vy, glid } = KAM;
+const KAM = kamera(cam, VY, { blur: n => n === 'nara' || n === 'mage' || n === 'fagel' ? 0.006 : n === 'bord' ? 0.002 : 0.0045 }), { vy, glid } = KAM;
 const stilla = () => { const v = KAM.VYER.at(-1); v.till = v.fran; };
 vy(0, 'bord'); stilla();
 glid(S('oppna') + 0.6, 2.0, 'halv');
-vy(S('fin'), 'nara');                           // "Vad fin!": snögubben (introt var 25 s i samma bild)
+vy(S('fin'), 'nara');                           // "Vad fin!": snögubben
 vy(S('prat'), 'kanin');                         // kaninen pratar, svarar och skuttar
-vy(S('hurmanga'), 'nara');                      // "Hur många knappar …?": magen
-glid(S('rita'), 0.7, 'mage');                   // in till knapparna medan kritan kommer
-vy(S('hopp'), 'nara');                          // kaninen skuttar
-vy(MAGE_IN, 'mage');                            // på andra landningen: knappen vickar och ploppar av
-vy(MAGE_UT, 'oj'); glid(MAGE_UT + 0.2, RULL + 0.5 - MAGE_UT - 0.2, 'bred');   // oj! och följer knappen som rullar
-vy(S('gissa'), 'mage');                         // "Hur många knappar nu?" i närbild (klipp, ingen glidning under frågan)
-vy(S('var'), 'hamta');                           // ny plats: klipp
-glid(GA2[0], GA2[1] - GA2[0] + 0.3, 'nara');    // följer kaninen tillbaka in till knapparna: den femte sätts dit, "Fem! Fem knappar!"
-vy(S('faglar'), 'trad');                        // klipp till fåglarna i trädet
-vy(S('igen'), 'nara'); vy(IGEN_IN, 'mage');     // samma skutt igen: knappen vickar men sitter kvar
-vy(S('hejda'), 'hejda');                        // klipp ut: alla säger hej då (en glidning från trädet visar mest himmel)
+vy(S('rita'), 'nara'); glid(S('rita') + 0.05, 0.7, 'mage');   // klipp till snögubben och in till knapparna medan kritan kommer
+vy(S('fagel'), 'nara');                         // fågeln flyger in och landar på armen
+vy(S('ledsen'), 'fagel');                       // närbild: fågeln är ledsen
+vy(S('ledsen') + LED.trad, 'trad');             // det tomma trädet: "Fågeln är ensam …"
+vy(S('ropa'), 'fagel');                         // ropar: bara ett hest krr
+vy(S('kanin'), 'nara');                         // kaninen ropar, fågeln hoppar till
+vy(S('pipa'), 'kanin');                         // kritan ritar pipan
+vy(S('blasa'), 'nara');                         // pip-pip, fågeln piggnar till; svaret i samma bild
+vy(S('familj'), 'trad');                        // familjen landar i trädet, den blå kommer sist
+vy(S('fira'), 'hejda');                         // alla firar och säger hej då
 glid(STANG, 2.3, 'bord'); stilla();             // upp till pärmen: samma läge som första bilden
 
-// ---- ljudet: Malin och effekterna ur raderna, kritans ritljud, mattan, ett knarr per steg ----
-const VOL = f => /kanin/.test(f) ? 1.2 : /(glimt|tindra)/.test(f) ? 0.7 : /prassel/.test(f) ? 0.9 : /(klapp|rull)/.test(f) ? 0.8 : 0.7;
-const KNARR = STEGTID.map((t, i) => ({ t, fil: `assets/ljud/effekter/knarr-sno/knarr-sno-${i % 4 + 1}.m4a`, vol: 0.45 }));
-window.PROV = { RIT, MAGE_IN, MAGE_UT, IGEN_IN, IGEN_STILL, FYRA_IGEN, PLOPP, LAND, RULL, UPP, KONTAKT, FLYG0, SITTER, FEM, SKIMMER, GA, LIGG: LIGG.toArray(), SLOT: SLOT.toArray(), HOG: [HOG.m.position.x, HOG.h, HOG.z], DURATION };
-starta(RD, KAM.plan(DURATION), bildruta, { rost: ROSTMAPP, vol: VOL, matta: MATTA, RIT: KR.RIT, extra: KNARR });
+// ---- ljudet: Malin och effekterna ur raderna, kritans ritljud, mattan ----
+const VOL = f => /kanin/.test(f) ? 1.2 : /(glimt|tindra)/.test(f) ? 0.7 : /prassel/.test(f) ? 0.9 : /klapp/.test(f) ? 0.8 : 0.7;
+window.PROV = { RIT, LANDA, KRR, PIPA_T, BLAS_PIP, SVAR_PIP, LANDAR, BLA_UT, FEMF, ARMP: ARMP.toArray(), PIPA0: PIPA0.toArray(), DURATION, rader: RAD.map(r => [r.id, +r.s.toFixed(2), +r.d.toFixed(2)]) };
+starta(RD, KAM.plan(DURATION), bildruta, { rost: ROSTMAPP, vol: VOL, matta: MATTA, RIT: KR.RIT });

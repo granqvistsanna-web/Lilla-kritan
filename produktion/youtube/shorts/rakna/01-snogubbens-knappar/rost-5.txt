@@ -1,0 +1,14 @@
+28-vem-ar-det  [curious] Oj, vem är det?
+29-hej-fageln  [warm] Hej, fågeln!
+30-ar-fageln-ledsen  [curious] Är fågeln ledsen?
+31-fageln-ar-ensam  [warm] Fågeln är ensam. Den vill ha sin familj.
+32-ska-du-ropa  [curious] Ska du ropa på dem?
+33-ont-i-halsen  [surprised] Oj! Fågeln har ont i halsen.
+34-later-som-en-kanin  [happy] Det låter som en kanin!
+35-kritan-ritar-pipa  [happy] Kritan ritar en pipa!
+36-later-som-en-fagel  [happy] Pip-pip! Den låter som en fågel!
+37-nagon-svarar  [surprised] Oj! Någon svarar!
+38-dar-kommer-en  [happy] Där kommer en fågel!
+39-en-till  [happy] En till!
+40-hela-familjen  [happy] Hela familjen!
+41-inte-ensam  [warm] Nu är fågeln inte ensam.
