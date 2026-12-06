@@ -11806,7 +11806,7 @@
  },
  "042-en": {
   "name": "042-en",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-kritan-ritar",
@@ -12070,9 +12070,9 @@
    ]
   ],
   "manusAt": "2026-12-06 10:00",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/042-en-1206-1001.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/042-en-1206-1256.mp4",
   "duration": 308.3,
-  "rendered": "2026-12-06 10:01 (Engelska, --snabb: Shanny, längre pauser, hundens hej/hej då på engelska)",
+  "rendered": "2026-12-06 12:56 (slutrender (molnet), 1080p, godkänd 6/12)",
   "file": "avsnitt/042-hunden-gar-pa-pottan/film/avsnitt-042-en.mp4"
  },
  "050-en": {
