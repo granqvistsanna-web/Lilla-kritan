@@ -11599,8 +11599,8 @@
   "file": "avsnitt/035-katten-hittar-julklappar/film/avsnitt-035-en.mp4"
  },
  "034-en": {
-  "name": "034-en",
-  "status": "plan",
+  "name": "034-en Christmas Tree (Musen pyntar granen, EN)",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -11798,6 +11798,10 @@
     "[happy] Yay! Let's do it!"
    ]
   ],
-  "manusAt": "2026-12-06 09:59"
+  "manusAt": "2026-12-06 09:59",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/034-en-1206-0959.mp4",
+  "duration": 297.5,
+  "rendered": "2026-12-06 09:59 (--snabb-förhandsvisning: Shanny, Little Animal Stories-intro med musen, längre pauser, ingen tack-fråga)",
+  "file": "avsnitt/034-musen-pyntar-granen/film/avsnitt-034-en.mp4"
  }
 }
