@@ -12549,7 +12549,7 @@
  },
  "043-en": {
   "name": "043-en",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -12787,6 +12787,10 @@
     "[warm] See you soon!"
    ]
   ],
-  "manusAt": "2026-12-06 12:20"
+  "manusAt": "2026-12-06 12:20",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/043-en-1206-1237.mp4",
+  "duration": 337.2,
+  "rendered": "2026-12-06 12:37 (förhandsvisning (--snabb), Shanny, längre pauser)",
+  "file": "avsnitt/043-grisen-matar-faglarna/film/avsnitt-043-en.mp4"
  }
 }
