@@ -1,0 +1,55 @@
+{
+  "storlek": 1024,
+  "kropp": "cut/wille-body.png",
+  "delar": {
+    "arm-l": {
+      "fil": "cut/wille-arm-l.png",
+      "vridpunkt": [
+        250,
+        578
+      ]
+    },
+    "ear-l": {
+      "fil": "cut/wille-ear-l.png",
+      "vridpunkt": [
+        312,
+        290
+      ]
+    },
+    "leg-l": {
+      "fil": "cut/wille-leg-l.png",
+      "vridpunkt": [
+        428,
+        836
+      ]
+    },
+    "leg-r": {
+      "fil": "cut/wille-leg-r.png",
+      "vridpunkt": [
+        610,
+        831
+      ]
+    },
+    "tail": {
+      "fil": "cut/wille-tail.png",
+      "vridpunkt": [
+        742,
+        740
+      ]
+    },
+    "ear-r": {
+      "fil": "cut/wille-ear-r.png",
+      "vridpunkt": [
+        708,
+        291
+      ]
+    },
+    "arm-r": {
+      "fil": "cut/wille-arm-r.png",
+      "vridpunkt": [
+        763,
+        571
+      ]
+    }
+  }
+}

@@ -48,8 +48,7 @@ p-nuleker  [happy] Nu leker vi med klossarna!
 n-titta-noga-1  [curious] Titta noga på lammet.
 n-var-ar-lammet-3  [curious] Var är lammet nu?
 n-dar-ar-den  [happy] Där är lammet!
-p-entill  [curious] Här kommer en kloss till!
-p-vilken  [curious] Vilken kloss ska bort?
+n-vad-gor-kritan  [curious] Oj! Vad gör kritan?
 p-inte-l  [curious] Vilken börjar inte på Ell?
 n-tre-pa-l  [warm] Lamm, låda, löv.
 p-alla-l  [happy] Alla tre börjar på Ell!

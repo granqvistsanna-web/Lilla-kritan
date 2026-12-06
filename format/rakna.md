@@ -2,7 +2,19 @@
 
 Gemensamma regler för allt där något räknas: serien **Kritans siffror** (en siffra per film, 1–10), shortsen **Hur många?**, nedräkningar och räknestunder i bilderböcker och Kritans bok. Vi räknar upp till 10 (Sanna 2026-12-05). Målet är att räkningen ser ut och låter likadant i varje film, så att barnet känner igen den och kan räkna med.
 
-Första provet är gjort: räkna-shorten **Snögubbens knappar** (`produktion/youtube/shorts/rakna/01-snogubbens-knappar/`, 5/12). Det Sanna bestämde under provet står i avsnittet *Räkna i en berättelse* nedan och gäller före resten av filen där de krockar. Delarna om femramen, prickarna och fingrarna är fortfarande oprovade startvärden.
+Första provet är gjort: räknefilmen **Snögubbens knappar** (`produktion/youtube/shorts/rakna/01-snogubbens-knappar/`, 5/12, talet fem). Det Sanna bestämde under provet står i avsnittet *Räkna i en berättelse* nedan och gäller före resten av filen där de krockar. Delarna om femramen, prickarna och fingrarna är fortfarande oprovade startvärden.
+
+Talen ett till fyra är planerade i samma form (`produktion/youtube/shorts/rakna/plan-tal-1-4.md`, förslag 5/12), se *Serien* nedan.
+
+## Berättelsen först (Sanna 2026-12-06)
+
+Sanna: *"videos with too much focus on counting my child loose interest, i think the counting need to be woven in with the kritans bok"*. Det här gäller före allt annat i filen:
+
+- **Räkningen vävs in i en riktig berättelse**, med ett problem som inte handlar om att räkna (en fågel som är ensam och har ont i halsen). Räkningen är en del av handlingen, inte handlingen.
+- **En räkning ord för ord per film**, högst två. Andra gånger talet kommer sägs det i förbifarten: saker kommer en i taget (*"En till!"*) och antalet sägs en gång (*"Fem fåglar!"*). Inga gisspauser och omräkningar i rad.
+- Räknaren i hörnet bara under räkningen ord för ord.
+- Vill vi räkna mer kan det bli en **egen ramsa**, eller en befintlig sång med räkning (ingen ny musik): en egen text, aldrig en känd ramsa med nya ord.
+- Stommen och serien nedan (omgång 4 och planen för 02–05) är för räknetunga och görs om efter omgång 5 av Snögubbens knappar (manus.md).
 
 ## Räkna i en berättelse (Snögubbens knappar, 2026-12-05)
 
@@ -36,7 +48,66 @@ Sanna: *"current räkna is too boring, we need to rethink it"*. Räkningen händ
 - **Hej då till alla som är med** (*"hej då bunny and birds too"*): *"Hej då, snögubben!"*, *"Hej då, kaninen! Hej då, fåglarna!"*, alla i samma bild, djuret svarar hej.
 - **Nya repliker en fil i taget** med `verktyg/eleven-repliker.py` (v4, grannarnas text som sammanhang). När en tagning delades med `dela-tagning.py` klipptes tre av åtta repliker fel och fick göras för hand.
 
+**Omgång 4 (5/12 natt)**: Sanna valde sju av åtta idéer efter förhandsvisningen (*"1–6 and 8"*; handen med fingrar valdes bort). Förhandsvisningen med dem väntar på hennes ja.
+
+- **Sakerna i närbild när de kommer.** Kameran glider in när kritan kommer, och raden med saker fyller ca 60 % av bildens höjd. Ingen figur i den bilden: en figur som tittar in blir en halv figur i kanten. Gnistorna mäts mot sakens storlek i bild.
+- **Långsam omräkning.** Efter gisspausen räknas det ett ord i sekunden, med ett räkneord per fil (*"Ett." "Två." "Tre." "Fyra."*), sedan antalet och saken. En ramsa i en enda tagning gick för fort.
+- **Klipp till närbilden på frågan.** *"Hur många knappar nu?"* kommer efter ett klipp, kameran glider inte under frågan.
+- **Den andra saken gissas också.** *"Titta! Fåglar!"*, *"Hur många fåglar?"*, gisspaus 4 s utan räknare, sedan räkningen. Klipp dit i stället för att glida (glidningen skar figurens huvud).
+- ***"Och en till …"*** När figuren är tillbaka med saken slår räknaren upp talet före (4). Malin säger *"Och en till …"* medan figuren sträcker fram saken, och den sätts dit när repliken är slut. Sedan talet (5) på *"Fem!"*.
+- **Händelsen i närbild, och alla reagerar.** Saken vickar först lite. Klipp till närbilden när det händer. Klipp tillbaka till en bild där både figuren och den andra (snögubben) reagerar, med 1 s utan ord före *"Hoppsan!"*.
+- **Ekot.** Före hej då händer samma sak en gång till, men nu håller det: knappen vickar … och sitter kvar.
+- **Kortare intro.** Djuret pratar en gång. Första räkningen börjar ca 29 s in.
+
 **Kontroll**: `qa-film.sh`, whisper på hela filmen (alla repliker i ordning), täta bilder (6/s) där saker landar, flyger in eller tas upp, och en lista över djurets ljud mot Malins repliker (inga överlapp).
+
+### Stommen
+
+Raderna i 01 (`scen/rader.mjs`) är stommen för nästa film. Det som byts är talet, sakerna, problemet och händelsen.
+
+| Del | Rader i 01 | Vad som händer | Tid i 01 |
+|---|---|---|---|
+| Boken öppnas | `oppna` | pärmen slås upp, korten reser sig, kameran glider in | 2,6 s |
+| Prata med djuret | `hej`, `gjort`, `fin`, `inga`, `prat`, `bra` | hej → vad djuret gör → problemet → *"Vad sa du?"* → *"Ja, bra idé!"*, med närbilder | 23 s |
+| Fråga om antalet | `hurmanga` | *"Hur många … ska … få?"*, djuret funderar, kritan kommer in | 3,6 s |
+| Räkning 1: sakerna kommer | `rita`, `fem` | närbild, en sak i taget, räknaren, sedan antalet och saken | 10 s |
+| Händelsen | `hopp`, `hoppsan` | något händer med **en** av sakerna, i närbild. Reaktion, 1 s utan ord, sedan säger Malin vad som hände | 9,4 s |
+| Räkning 2: hur många nu? | `gissa`, `fyra` | klipp till närbilden, frågan, gisspaus 4 s, ett ord i sekunden | 12 s |
+| Räkning 3: tillbaka till talet | `var`, `dar`, `fem2` | saken syns en bit bort, figuren hämtar den, *"Och en till …"*, talet, klapp | 18,4 s |
+| Räkning 4: en annan sak | `faglar` | klipp, *"Titta! …"*, *"Hur många …?"*, gisspaus 4 s, räkning i närbild | 17,1 s |
+| Ekot | `igen` | händelsen en gång till, men nu håller det | 3,3 s |
+| Hej då | `hejda`, `stang` | alla i bild, hej då till var och en, boken stängs | 11 s |
+
+### Talet styr (förslag 5/12, inte provat)
+
+- **Längden följer talet.** Ett räkneord tar ca 1 s och varje film har tre–fyra räkningar. Räkna med ca 75 s för ett, 90 s för två, 100 s för tre, 105 s för fyra och 110 s för fem. Den riktiga längden räknas ur raderna.
+- **Låga tal räknas fler gånger.** I ett och två är varje räkning kort, så filmen får en räkning till (två blad, två hopp, två ankungar) i stället för längre pauser.
+- **Också det som inte är saker kan räknas**: hopp, pip, plask. Ett hopp per räkneord.
+- **Talet ett:** när den enda saken försvinner blir svaret *"Inget. Inget löv."*, och räknaren visar ingenting. Välj **ett-ord** (ett löv, ett ägg, ett äpple, ett ekollon), så att räkneordet och antalet är samma ord: *"Ett. Ett löv!"*
+- ***"Och en till …"*** följer saken: *"Och ett till …"* för ett blad.
+- **Händelsen är en ny sort i varje film**, som problemen i bilderböckerna (minnet *Leta, inte göra*): ploppar av (01), blåser bort, flyter iväg, kläcks, ges bort. Räkning 3 kan då vara att saken hämtas, att kritan ritar en ny eller att sakerna blir något annat med samma tal (tre ägg blir tre fåglar).
+- **Den andra saken visar själv vilka som är räknade** när det går: fåglarna hoppar, granarna skakar av sig snön och blir gröna.
+- **Varje årstid sitt djur** (minnet *Vinter = kaninen*): räven på hösten, grodan på sommaren, musen på våren, kaninen på vintern. Uppslaget lånas från årstidens bokavsnitt (062–065), som 01 lånar 064.
+
+### Rösterna
+
+- **Räkneorden är samma filer i alla filmer**: `02-ett` … `06-fem` i `assets/ljud/roster/rakna-snogubbens-knappar/`. Nya räkneord (sex till tio) spelas in en fil per ord, när de behövs.
+- Också *"Vad sa du?"* (19), *"Ja, bra idé!"* (21), *"Där är den!"* (13), *"Och en till …"* (27), *"Titta! Fåglar!"* (22) och *"Hur många fåglar?"* (26) kan användas igen. Peka på filerna där de ligger, flytta dem inte.
+- Det som är nytt per film är ca 12–16 repliker: hej, problemet, frågorna om antalet, antalet och saken (*"Fyra morötter!"*), händelsen och hej då.
+
+### Serien
+
+| Nr | Tal | Film | Årstid, figur | Status |
+|---|---|---|---|---|
+| 01 | fem | Snögubbens knappar | vinter, kaninen | omgång 5 (berättelsen först) byggd 6/12 |
+| 02 | fyra | Fyra morötter | vinter, kaninen | manus i formen *berättelsen först* (6/12), väntar på Sanna: `produktion/youtube/shorts/rakna/02-fyra-morotter/manus.md` |
+| – | ett | Ett löv | höst, räven | plan i den gamla, räknetunga formen (5/12). Görs om |
+| – | två | Två blad | sommar, grodan | plan i den gamla formen (5/12). Görs om |
+| – | tre | Tre ägg | vår, musen | plan i den gamla formen (5/12). Görs om |
+
+Filmerna numreras i den ordning de görs.
+
+Sex till tio är inte planerade. De behöver siffrorna 6, 8, 9 och 10 som klistermärken och nya räkneord.
 
 ## Kritans siffror och *Hur många?* (utkast, inte provat)
 
@@ -143,7 +214,7 @@ YouTube-beskrivningen för räknefilmer får en rad före prenumerera-raden: *"R
 
 ## Det som saknas innan första filmen
 
-- `verktyg/klistermarke.js` har siffrorna 1–5 och 7 (`MARKE_SIFFROR`). 6, 8, 9 och 10 behöver ritas som banor i samma 100 × 140-ruta, och 10 behöver ett bredare märke.
+- `verktyg/klistermarke.js` har siffrorna 1–5 och 7 (`MARKE_SIFFROR`). 4, 5 och 7 står som inte godkända än i koden. 6, 8, 9 och 10 behöver ritas som banor i samma 100 × 140-ruta, och 10 behöver ett bredare märke.
 - Femramen finns inte i kod än. Den ska bli delad kod i `verktyg/`, så att den ser likadan ut överallt.
 - Tempot är provat i Snögubbens knappar (räkneorden 1,0–1,2 s isär, gisspaus 4 s). Sak – prickar – siffra är inte provat.
 
@@ -161,3 +232,8 @@ YouTube-beskrivningen för räknefilmer får en rad före prenumerera-raden: *"R
 - [ ] En räknare i hörnet, siffran byts på varje ord.
 - [ ] Sakerna syns tydligt, sitter still, kommer en i taget och räknas i närbild.
 - [ ] Djurets ljud ett i taget, aldrig under Malin. Hej då till alla som är med.
+- [ ] Händelsen är en annan sort än i de förra filmerna, sker i närbild och får en reaktion.
+- [ ] Omräkningen går ett ord i sekunden, med samma räkneordsfiler som i 01.
+- [ ] Båda gisspauserna är 4 s, utan räknare, efter ett klipp.
+- [ ] Ekot före hej då: samma sak händer igen, men nu håller det.
+- [ ] Talet ett (förslag): ett-ord, och *"Inget …"* när saken är borta.

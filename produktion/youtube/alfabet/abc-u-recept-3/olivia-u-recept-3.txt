@@ -1,0 +1,9 @@
+x-glad  [happy] U!
+x-halsar  [warm] U-u!
+x-ja  [happy] U! U!
+x-nej  [gently] U-u.
+x-undrar  [curious] U?
+x-hejda  [cheerful] U! U!
+p-u-u-uggla  [playful] U, u, uggla!
+p-u-u-ugn  [playful] U, u, ugn!
+p-u-u-utter  [playful] U, u, utter!

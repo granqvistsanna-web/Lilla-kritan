@@ -1,0 +1,51 @@
+p-hej-hej-kort  [warm] Hej hej!
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-v  [happy] Bokstaven Ve!
+n-hej-v  [warm] Hej på dig, Ve!
+n-ska-vi-leka  [curious] Ska vi leka tillsammans, Ve?
+n-ja-vad-kul  [happy] Ja! Då börjar vi!
+n-vad-ritar-nu  [curious] Vad ritar kritan nu?
+p-hmm  [curious] Hmm …
+p-vem  [curious] Vem är det?
+p-val  [happy] En val!
+p-val-v  [warm] Val börjar på Ve!
+n-hej-valen  [warm] Hej hej, valen!
+n-grodd  [curious] Titta, en liten grodd!
+n-satt-fro  [warm] Valen har satt ett frö.
+n-torstig  [surprised] Oj! Grodden är törstig.
+n-bara-luft  [laughs] Valen sprutar … Pff! Bara luft.
+n-rita-vatten  [playful] Kritan, kan du rita något med vatten?
+n-vad-sa-du  [curious] Vad säger du, valen?
+n-maste-v  [curious] Ska det börja på Ve?
+n-kan-du-kritan  [playful] Hörde du det, kritan?
+p-vad-blir  [curious] Vad blir det?
+p-badanka  [curious] Badanka?
+p-en-badanka  [surprised] Oj, en badanka!
+n-busiga  [laughs] Ha ha! Busiga kritan!
+n-badanka-bada  [warm] Badankan vill också bada!
+p-badanka-inte  [warm] Badanka börjar inte på Ve.
+p-hej-da-badankan  [warm] Hej då, badankan!
+p-engang  [happy] Vi provar igen!
+n-vatten-v  [playful] Något med vatten, på Ve, tack!
+p-vattenkanna  [happy] En vattenkanna!
+p-ocksa-vattenkanna  [warm] Vattenkanna börjar också på Ve!
+n-stril  [happy] Stril, stril! Nu får grodden vatten.
+n-vaxer  [happy] Titta! Grodden växer!
+n-tack  [happy] Tack, kritan!
+n-rankan  [curious] Rankan växer och växer!
+p-vattenmelon  [happy] En vattenmelon!
+p-ocksa-vattenmelon  [warm] Vattenmelon börjar också på Ve!
+n-sa-stor  [surprised] Så stor!
+n-odlat  [happy] Valen har odlat en vattenmelon!
+p-nuleker  [happy] Nu leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på valen.
+n-var-ar-valen  [curious] Var är valen nu?
+n-dar-ar-den  [happy] Där är valen!
+p-entill  [curious] Här kommer en kloss till!
+p-vilken  [curious] Vilken kloss ska bort?
+p-inte-v  [curious] Vilken börjar inte på Ve?
+n-tre-pa-v  [warm] Val, vattenkanna, vattenmelon.
+p-alla-v  [happy] Alla tre börjar på Ve!
+p-nu-dansar  [happy] Nu blir det disco!
+n-valen-dansar  [happy] Titta, valen dansar!
+p-hej-da-slut  [warm] Hej då! Vi ses!

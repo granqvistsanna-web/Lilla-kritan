@@ -1,0 +1,20 @@
+{
+  "storlek": 1024,
+  "kropp": "cut/vilma-body.png",
+  "delar": {
+    "arm-l": {
+      "fil": "cut/vilma-arm-l.png",
+      "vridpunkt": [
+        245,
+        574
+      ]
+    },
+    "arm-r": {
+      "fil": "cut/vilma-arm-r.png",
+      "vridpunkt": [
+        779,
+        576
+      ]
+    }
+  }
+}

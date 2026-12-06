@@ -1,0 +1,27 @@
+{
+  "storlek": 1024,
+  "kropp": "cut/yllenystanet-body.png",
+  "delar": {
+    "fot-l": {
+      "fil": "cut/yllenystanet-fot-l.png",
+      "vridpunkt": [
+        421,
+        843
+      ]
+    },
+    "fot-r": {
+      "fil": "cut/yllenystanet-fot-r.png",
+      "vridpunkt": [
+        602,
+        843
+      ]
+    },
+    "trad": {
+      "fil": "cut/yllenystanet-trad.png",
+      "vridpunkt": [
+        730,
+        777
+      ]
+    }
+  }
+}

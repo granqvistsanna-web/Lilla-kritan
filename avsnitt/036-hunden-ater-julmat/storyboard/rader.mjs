@@ -83,7 +83,7 @@ export const RADER = [
     bild: 'Närbild på ljusstaken, lågorna fladdrar och lyser upp lite' },
   { id: '3', d: 1.2 + L(6) + 1.2, plats: 'Köket, halvbild', malin: [[6, 1.2]], ljud: [['kurr/kurr-1', 0.1, null, 1.3], ['vov-pip/vov-pip-1', 1.5 + L(6)]],
     bild: 'Magen kurrar: kroppen breddas två gånger, hunden tittar ner. Kurret före repliken' },
-  { id: '4', d: 0.6 + L(7) + 1.3 + L(8) + 1.3, plats: 'Köket, närbild bordet', malin: [[7, 0.6], [8, 0.6 + L(7) + 1.3]], ljud: [['vov-gullig/vov-gullig-6', 0.8 + L(7)]],
+  { id: '4', d: 0.6 + L(7) + 1.3 + L(8) + 1.3, plats: 'Köket, närbild bordet', malin: [[7, 0.6], [8, 0.6 + L(7) + (EN ? 1.6 : 1.3)]], ljud: [['vov-gullig/vov-gullig-6', 0.8 + L(7)]],
     bild: 'Bordet är tomt (ljusstaken står på bakbordet). Öronen faller. Ett ledset vov i pausen' },
 
   { id: '5a', d: 2.3, plats: 'Köket, helbild', bild: 'Kritan kommer in uppifrån höger, ner mot tallriken' },
@@ -99,7 +99,7 @@ export const RADER = [
   { id: '9b', d: 0.6 + L(15) + 0.8, plats: 'Samma', malin: [[15, 0.6]], ljud: [['glitter/glitter-2', 0.0]], bild: 'Pepparkakan fylls i' },
   { id: '10a', d: 3.0, plats: 'Köket, närbild glaset på matbordet', bild: 'Kritan ritar glasets kontur på bakbordet, vid ljusstaken' },
   { id: '10b', d: 0.6 + L(16) + 1.0, plats: 'Samma', malin: [[16, 0.6]], ljud: [['glitter/glitter-3', 0.0]], bild: 'Glaset fylls i, kritan flyger ut uppåt höger' },
-  { id: '11', d: 1.0 + L(17) + 1.8, plats: 'Köket, halvbild', malin: [[17, 1.0]], ljud: [['vov-ja/vov-ja-3', 0.2], ['vov-fniss/vov-fniss-6', 1.3 + L(17)]],
+  { id: '11', d: 1.0 + L(17) + 1.8, plats: 'Köket, halvbild', malin: [[17, EN ? 1.3 : 1.0]], ljud: [['vov-ja/vov-ja-3', 0.2], ['vov-fniss/vov-fniss-6', (EN ? 1.6 : 1.3) + L(17)]],
     bild: 'Hunden ser all mat, öronen vippar' },
   { id: '12', d: 0.3 + L(18) + 1.8, plats: 'Köket, halvbild', malin: [[18, 0.3]], ljud: [['vov-ja/vov-ja-4', 0.7 + L(18)]], bild: 'Hunden framför maten, nickar. Shorten börjar här' },
   { id: '13', d: 0.3 + L(19) + 2.2, plats: 'Köket, närbild skinkan', malin: [[19, 0.3]],
@@ -145,6 +145,8 @@ for (const r of RADER) if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLE
 // aldrig ner (minnet malin-taltempo). I stället PAUS_EN efter varje rad med en replik och ett reaktionsslag SLAG_EN (s) efter frågor och
 // händelser, där hundens svar, öronen eller leendet hinner synas före nästa replik. Läggs sist i raden, så att allt inne i raden
 // (ljuden, ORD, rörelserna) står kvar på sina tider. Inte i ritintrot. Bara EN (som 021).
+// QA 2026-12-06: två hundljud slutade bara 0,1 s före nästa replik. Rad 4 ("Hmm… what should we do?") och rad 11 ("Whoa! So much
+// Christmas food!" med fnisset efter) börjar 0,3 s senare på engelska, inne i raden (radlängden och bilden är oförändrade).
 export const PAUS_EN = 0.6;
 export const SLAG_EN = { '1': 0.4, '2': 0.4, '3': 0.6, '4': 0.6, '5c': 0.4, '7': 0.6, '8': 0.6, '11': 0.6, '12': 0.4, '13': 0.6, '14': 0.6,
   '15': 0.6, '16': 0.4, '17': 0.6, '19': 0.6, '19b': 0.8, '19c': 0.6, '19e': 0.6, '20': 0.6, '21': 0.8, '22': 0.6, '24': 0.4, '25': 0.4 };

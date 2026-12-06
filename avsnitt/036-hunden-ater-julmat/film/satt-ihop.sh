@@ -10,7 +10,7 @@ cd "$(dirname "$0")/.."
 X=""; [ "$1" = --en ] && X=-en
 UT=film/avsnitt-036$X.mp4
 I=../../produktion/youtube/bilderbok-intro
-IN_FIL=intro; [ -n "$X" ] && IN_FIL=intro-en-hunden-hugo
+IN_FIL=intro; [ -n "$X" ] && IN_FIL=intro-en-jul-hunden-hugo   # julversionen av Little Animal Stories! (2026-12-06)
 PREN=../../produktion/youtube/prenumerera/prenumerera-en
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
 test -f $I/$IN_FIL.mp4 && test -f $I/$IN_FIL-effekter.wav || { echo "bilderboksintrot saknas i $I" >&2; exit 1; }

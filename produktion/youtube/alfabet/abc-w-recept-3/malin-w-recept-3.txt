@@ -1,0 +1,58 @@
+p-hej-hej-kort  [warm] Hej hej!
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-w  [happy] Bokstaven Dubbel-ve!
+n-tva-v  [curious] Den ser ut som två V bredvid varandra!
+n-hej-w  [warm] Hej på dig, Dubbel-ve!
+n-ska-vi-leka  [curious] Ska vi leka tillsammans, Dubbel-ve?
+n-ja-vad-kul  [happy] Ja! Då börjar vi!
+n-vad-ritar-nu  [curious] Vad ritar kritan nu?
+p-hmm  [curious] Hmm …
+p-vem  [curious] Vem är det?
+p-wapiti  [happy] En wapiti!
+p-wapiti-w  [warm] Wapiti börjar på Dubbel-ve!
+n-hjort  [warm] En wapiti är en stor hjort.
+n-hej-wapitin  [warm] Hej hej, wapitin!
+n-tre-morotter  [warm] Wapitin har tre morötter.
+n-vill-laga  [warm] Wapitin vill laga soppa.
+n-ingen-panna  [curious] Men den har ingen panna.
+n-rita-soppa  [playful] Kritan, kan du rita något att laga soppa i?
+n-vad-sa-du  [curious] Vad säger du, wapitin?
+n-maste-w  [curious] Ska det börja på Dubbel-ve?
+n-kan-du-kritan  [playful] Hörde du det, kritan?
+p-vad-blir  [curious] Vad blir det?
+p-vante  [curious] Vante?
+p-en-vante  [surprised] Oj, en vante!
+n-busiga  [laughs] Ha ha! Busiga kritan!
+n-vante-soppa  [laughs] Man kan inte laga soppa i en vante!
+n-vante-v  [warm] Vante börjar på Ve, inte på Dubbel-ve.
+p-hej-da-vanten  [warm] Hej då, vanten!
+p-engang  [happy] Vi provar igen!
+n-soppa-w  [playful] Något att laga soppa i, på Dubbel-ve, tack!
+p-wok  [happy] En wok!
+p-ocksa-wok  [warm] Wok börjar också på Dubbel-ve!
+n-stekpanna  [warm] En wok är en stor stekpanna.
+n-en-tva-tre  [happy] En, två, tre morötter!
+n-rora  [playful] Röra, röra, röra!
+n-doftar  [warm] Åh, det doftar gott!
+n-tack  [happy] Tack, kritan!
+n-nagon-doft  [curious] Titta! Någon känner doften.
+p-wallaby  [happy] En wallaby!
+p-ocksa-wallaby  [warm] Wallaby börjar också på Dubbel-ve!
+n-kanguru  [warm] Den är som en liten känguru.
+n-hej-wallabyn  [warm] Hej, wallabyn!
+n-ocksa-med  [happy] Wallabyn vill också vara med.
+n-rora-hopp  [playful] Röra, hopp! Röra, hopp!
+n-lagar-bada  [happy] Wapitin och wallabyn lagar soppa!
+p-nuleker  [happy] Nu leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på wapitin.
+n-var-ar-wapitin  [curious] Var är wapitin nu?
+n-dar-ar-den  [happy] Där är wapitin!
+p-entill  [curious] Här kommer en kloss till!
+p-vilken  [curious] Vilken kloss ska bort?
+p-inte-w  [curious] Vilken börjar inte på Dubbel-ve?
+p-vante-ve  [warm] Vante börjar på Ve.
+n-tre-pa-w  [warm] Wapiti, wok, wallaby.
+p-alla-w  [happy] Alla tre börjar på Dubbel-ve!
+p-nu-dansar  [happy] Nu blir det disco!
+n-wapitin-dansar  [happy] Titta, wapitin dansar!
+p-hej-da-slut  [warm] Hej då! Vi ses!

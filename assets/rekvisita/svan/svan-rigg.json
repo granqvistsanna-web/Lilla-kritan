@@ -1,0 +1,35 @@
+{
+  "storlek": 1024,
+  "kropp": "cut/svan-body.png",
+  "delar": {
+    "hals": {
+      "fil": "cut/svan-hals.png",
+      "vridpunkt": [
+        381,
+        370
+      ]
+    },
+    "ben-a": {
+      "fil": "cut/svan-ben-a.png",
+      "vridpunkt": [
+        469,
+        812
+      ]
+    },
+    "ben-b": {
+      "fil": "cut/svan-ben-b.png",
+      "vridpunkt": [
+        543,
+        812
+      ]
+    },
+    "vinge": {
+      "fil": "cut/svan-vinge.png",
+      "vridpunkt": [
+        444,
+        571
+      ],
+      "fram": true
+    }
+  }
+}

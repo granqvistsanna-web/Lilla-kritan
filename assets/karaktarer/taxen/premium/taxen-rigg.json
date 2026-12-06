@@ -1,0 +1,49 @@
+{
+  "storlek": 1024,
+  "kropp": "cut/taxen-body.png",
+  "delar": {
+    "tail": {
+      "fil": "cut/taxen-tail.png",
+      "vridpunkt": [
+        117,
+        478
+      ]
+    },
+    "bak-l": {
+      "fil": "cut/taxen-bak-l.png",
+      "vridpunkt": [
+        166,
+        724
+      ]
+    },
+    "bak-r": {
+      "fil": "cut/taxen-bak-r.png",
+      "vridpunkt": [
+        273,
+        717
+      ]
+    },
+    "fram-l": {
+      "fil": "cut/taxen-fram-l.png",
+      "vridpunkt": [
+        621,
+        736
+      ]
+    },
+    "fram-r": {
+      "fil": "cut/taxen-fram-r.png",
+      "vridpunkt": [
+        713,
+        709
+      ]
+    },
+    "ear": {
+      "fil": "cut/taxen-ear.png",
+      "vridpunkt": [
+        668,
+        289
+      ],
+      "fram": true
+    }
+  }
+}

@@ -35,6 +35,7 @@ export const ROST = [
   ['22-en-kalke', 2.34, 'En kälke! Varsågod, kaninen.'],
   ['23-tack-for-kalken', 1.54, 'Tack för kälken, kritan!'],
   ['24-sitter-pa-kalken', 1.92, 'Nu sitter kaninen på kälken.'],
+  ['24b-for-fort', 3.63, 'Det gick för fort. Sakta, sakta, kaninen.'],   // putsning 2 (2026-12-05): drivans problem får sin lösning, Malins tagning 6
   ['25-glid-stopp-1', 2.03, 'Glid, glid … stopp!'],
   ['26-vem-piper', 2.30, 'Pip, pip. Vem är det som piper?'],
   ['27-en-fagel-halkar', 2.49, 'En fågel! Den halkar också!'],   // fågeln i stället för ankungen (Sanna 2026-12-05), Malins tagning 2
@@ -48,6 +49,7 @@ export const ROST = [
   ['31b-tva-som-aker', 3.67, 'Kaninen … och fågeln! Två som åker skridskor!'],
   ['32-glid-stopp-3', 1.95, 'Glid, glid … stopp!'],
   ['33-en-stor-ring', 3.29, 'Titta! Kaninen har ritat en stor ring i isen.'],
+  ['34b-halkade-igen', 3.00, 'Oj! Kaninen halkade igen!'],   // putsning 2: efter hoppet och fallet, Malins tagning 6
   ['35-harlig-vinterdag', 2.22, 'Åh, vilken härlig vinterdag!'],
   ['36-varma-tassarna', 2.87, 'Vad sa du, kaninen? Ska du gå hem och värma tassarna?'],
   ['37-ja-gor-det', 1.19, 'Ja, gör det!'],
@@ -62,7 +64,9 @@ export const N = k => NR[k], L = k => ROST[NR[k] - 1][1];
 // Ord inne i replikerna (s in i röstfilen, whisper-cli -ml 1, 2026-12-04): kälken stannar på "stopp", ringen glittrar på "ring".
 export const ORD = { stopp25: 1.42, stopp30: 1.00, stopp32: 1.38, ring: 2.47,
   // tvåan: klistermärkena 1 och 2 på "en" och "två" (whisper 2026-12-05)
-  en04b: 2.00, tva04b: 2.99, en15b: 0.08, tva15b: 1.20, en29e: 0.05, tva29e: 0.63, kan31b: 0.08, fag31b: 1.22 };
+  en04b: 2.00, tva04b: 2.99, en15b: 0.08, tva15b: 1.20, en29e: 0.05, tva29e: 0.63, kan31b: 0.08, fag31b: 1.22,
+  // putsning 2 (whisper 2026-12-05): "Sakta" i 24b, "Oj" i 34b
+  sakta24b: 1.43, oj34b: 0.11 };
 export const GLES = 1.0, GISS = 3.0, PAUS = 1.4;   // reaktionsslaget, gisspausen, svarspausen efter en fråga till kaninen
 
 // R(id, plats, [nyckel, fore], efter, bild, s, ljud): d = fore + replik + efter. ljud-tider kan använda E (0,2 s efter repliken).
@@ -92,35 +96,36 @@ R('14', 'Kaninen, närbild', ['14', 0.3], GLES + 0.6, 'Kaninen nickar', { vy: 'n
 R('15', 'Kaninen, halvbild', ['15', 0.3], 0.3, 'Kaninen tittar ner på fötterna', { vy: 'halv' });
 R('15b', 'Kaninen, halvbild', ['15b', 0.3], GLES, 'Kaninen lyfter ena foten, skridskon poppar på på "En skridsko", den andra på "två skridskor". Klistermärkena 1 och 2 vid fötterna', { skr: 'fot' }, (E, f) => [['pop/pop-2', f + ORD.en15b - 0.05], ['pop/pop-3', f + ORD.tva15b - 0.05]]);
 R('16', 'Dammen', ['16', 1.8], 0.6, 'Ansats: huka, gunga en gång. Sedan glider kaninen ut på isen, spåret syns efter', { vy: 'is', p: 'fart1' }, [['is-glid/is-glid-1', 1.3]]);
-R('17', 'Dammen', ['17', 0.4], 0.3, 'Det går fortare, kaninen vickar, fortare …', { p: 'fart2' }, (E) => [['is-glid/is-glid-1', 0], ['kanin-ny/kanin-ny-ja-2', E - 0.1]]);
+R('17', 'Kaninen, kameran följer', ['17', 1.0], 0.7, 'Det går fortare och fortare: öronen fladdrar bakåt, stora ögon, isflisor och fartstreck bakom skenorna, kameran följer med', { p: 'fart2' }, (E) => [['is-glid/is-glid-1', 0], ['is-glid/is-glid-3', 0.6], ['kanin-ny/kanin-ny-ja-2', E - 0.1]]);
 R('18', 'Drivan', ['18', 1.8], GLES, 'Kaninen glider åt höger rakt in i snödrivan, puff, bara öronspetsarna syns. Paus 1 s', { vy: 'drivan', p: 'drivan', dold: 1 }, [['sno-duns/sno-duns-1', 0.4], ['puff/puff-1', 0.45]]);
 R('19', 'Drivan', ['19', 1.0], GLES, 'Kaninen kommer upp med snö på huvudet och skakar av den', { p: 'framdriva', dold: 0, sno: 1 }, (E) => [['knarr-sno/knarr-sno-4', 0.5], ['kanin-ny/kanin-ny-fniss-1', E]]);
-R('25', 'Dammen', ['25', 1.8], GLES, 'Kaninen kliver ut på isen igen, försiktigt. Ansats: huka, gunga en gång, sedan glider den lugnt åt vänster, saktar in och stannar på "stopp"', { vy: 'is', p: 'stopp1', sno: 0 }, [['is-glid/is-glid-1', 1.6]]);
-R('26', 'Kaninen, närbild', ['26', 0.6], GISS, 'Det piper i trädet, kaninen lyssnar och tittar dit. Gisspaus 3 s, efter 2 s lyfter den lilla röda fågeln ur trädet', { vy: 'nara', anka: 'gomd' }, [['fagel-pip/fagel-pip-1', 0.2], ['fagel-pip/fagel-pip-2', 3.5], ['vingflax/vingflax-1', 3.9]]);
-R('27', 'Dammen', ['27', 2.2], GLES, 'Fågeln flyger en båge över dammen, landar på isen, glider och sätter sig på stjärten. Paus 1 s', { vy: 'is', anka: 'is' }, (E) => [['fagel-pip/fagel-pip-3', 0.4], ['is-glid/is-glid-2', 0.7], ['landa-mjuk/landa-mjuk-1', 1.15], ['kanin-ny/kanin-ny-fniss-2', E]]);
+R('24b', 'Kaninen, halvbild', ['24b', 1.9], GLES, 'Kaninen kliver försiktigt ut på isen, två små steg, vinglar en gång med armarna ute. Sedan Malin: det gick för fort. Kaninen nickar', { vy: 'halv', p: 'is24b', sno: 0 }, (E) => [['knarr-sno/knarr-sno-1', 0.15], ['knarr-sno/knarr-sno-2', 0.55], ['is-glid/is-glid-2', 1.05], ['kanin-ny/kanin-ny-ja-1', E + 0.1]]);
+R('25', 'Kaninen, kameran följer', ['25', 1.4], GLES, 'Ansats: huka, gunga en gång. Sedan glider kaninen sakta och lugnt åt vänster, saktar in och stannar på "stopp" (svaret på "sakta, sakta")', { vy: 'hel', p: 'stopp1' }, [['is-glid/is-glid-1', 1.2]]);
+R('26', 'Kaninen och trädet', ['26', 0.6], GISS, 'Det piper i trädet: kaninen lyssnar och tittar upp åt höger. I gisspausen glider kameran upp till grenen: den lilla röda fågeln guppar på varje pip. Sedan lyfter den', { vy: 'halv', anka: 'gomd' }, [['fagel-pip/fagel-pip-1', 0.2], ['fagel-pip/fagel-pip-5', 3.45], ['fagel-pip/fagel-pip-2', 4.0], ['vingflax/vingflax-1', 4.7]]);
+R('27', 'Dammen', ['27', 2.2], GLES, 'Fågeln flyger ner från trädet, landar på isen till höger om kaninen, glider och sätter sig på stjärten. Paus 1 s', { vy: 'tva', anka: 'is' }, (E) => [['fagel-pip/fagel-pip-3', 0.4], ['is-glid/is-glid-2', 0.7], ['landa-mjuk/landa-mjuk-1', 1.15], ['kanin-ny/kanin-ny-fniss-2', E]]);
 R('28', 'Kaninen och fågeln', ['28', 0.6], GLES, 'Kaninen vinkar, fågeln skakar på sig', { vy: 'tva' }, (E) => [['kanin-ny/kanin-ny-hej-2', E], ['fagel-pip/fagel-pip-4', E + 0.8]]);
 R('29', 'Fågeln, närbild', ['29', 1.0], GLES, 'Fågeln försöker resa sig, fötterna glider först, vingarna flaxar. Kaninen tittar', { vy: 'fagel' }, (E) => [['is-glid/is-glid-2', 0.3], ['vingflax/vingflax-1', 0.5], ['fagel-pip/fagel-pip-5', E]]);
 R('29b', 'Fågeln, närbild', ['29b', 0.4], 1.0 + GISS, 'Kritan ritar två små, små skenor bredvid fågeln. Gisspaus 3 s', { ankskr: 'kontur', kritan: 'ankskr' }, [['krita-ritar/krita-ritar-1', 0.3]]);
 R('29c', 'Fågeln, närbild', ['29c', 0.6], GLES, 'De små skridskorna fylls i, fågeln tittar på dem', { ankskr: 'ja', kritan: null }, (E) => [['glitter/glitter-3', 0.1], ['fagel-pip/fagel-pip-6', E]]);
 R('29e', 'Fågeln, närbild', ['29e', 0.3], GLES, 'De små skridskorna poppar på fågelns fötter på "En" och "två". Klistermärkena 1 och 2', { ankskr: 'fot' }, (E, f) => [['pop/pop-1', f + ORD.en29e - 0.05], ['pop/pop-2', f + ORD.tva29e - 0.05], ['fagel-pip/fagel-pip-5', E]]);
 R('29d', 'Fågeln och kaninen', ['14', 0.5], GLES + 0.4, 'Fågeln skuttar glatt två gånger, kaninen nickar. (Rad 14:s tagning)', { vy: 'tva' }, (E) => [['kanin-ny/kanin-ny-ja-1', E]]);
-R('30', 'Dammen', ['30', 0.4], GLES, 'Kaninen glider till dammens vänstra ände, fågeln åt höger längs bortre kanten. Stopp', { p: 'stopp2', anka: 'vid2' }, [['is-glid/is-glid-1', 0.2], ['is-glid/is-glid-3', 0.4]]);
-R('31', 'Fågeln, närbild som följer med', ['31', 1.2], GLES, 'Fågeln glider vidare längs bortre kanten och stannar', { vy: 'fglid', anka: 'vid2b' }, (E) => [['is-glid/is-glid-3', 0.1], ['fagel-pip/fagel-pip-4', E]]);
-R('31b', 'Dammen, båda', ['31b', 0.3], GLES, 'Kaninen och fågeln i bild. Klistermärket 1 över kaninen på "Kaninen", 2 över fågeln på "fågeln"', { vy: 'is2' }, (E, f) => [['pop/pop-1', f + ORD.kan31b], ['pop/pop-2', f + ORD.fag31b], ['fagel-pip/fagel-pip-4', E], ['kanin-ny/kanin-ny-fortjust-1', E + 0.4]]);
-R('32', 'Dammen', ['32', 0.4], GLES + 0.5, 'Kaninen glider runt den vänstra änden och längs bortre kanten. Stopp', { p: 'stopp3', anka: 'vid3' }, (E) => [['is-glid/is-glid-1', 0.2], ['kanin-ny/kanin-ny-fortjust-1', E]]);
-R('33', 'Helbild över dammen', ['33', 1.2], GLES, 'Kameran glider upp: kaninens spår (och fågelns) bildar en ring som glittrar ett varv på "ring"', { vy: 'ring', ring: 1 }, (E, f) => [['glitter/glitter-4', f + ORD.ring]]);
-R('34', 'Kaninen, halvbild', null, 4.8, 'Kaninen hoppar glatt på skridskorna, landar, fötterna glider och den dimper ner på rumpan. Stora ögon, sedan fniss, och den reser sig försiktigt (Sanna 2026-12-05: "bunny do a hop and fall for some drama")', { vy: 'halv' }, [['kanin-ny/kanin-ny-fortjust-1', 0.3], ['is-glid/is-glid-2', 0.85], ['duns/duns-1', 1.4], ['kanin-ny/kanin-ny-fniss-1', 2.5], ['is-glid/is-glid-3', 3.5]]);
-R('35', 'Hela uppslaget', ['35', 0.5], GLES, 'Helbild, allt lugnt, glansen glider', { vy: 'uppslag' });
-R('36', 'Kaninen, halvbild', ['36', 0.3], PAUS + GLES, 'Kaninen gäspar lite. Pausen: pip och nick', { vy: 'halv' }, (E) => [['kanin-ny/kanin-ny-ja-1', E + 0.2]]);
+R('30', 'Dammen', ['30', 0.4], GLES, 'Kaninen glider åt vänster längs främre kanten. Fågeln tittar på. Stopp', { vy: 'hel', p: 'stopp2', anka: 'vid2' }, [['is-glid/is-glid-1', 0.2], ['is-glid/is-glid-3', 0.4]]);
+R('31', 'Fågeln, närbild som följer med', ['31', 1.2], GLES, 'Fågeln glider efter kaninen längs främre kanten och stannar en bit ifrån den', { vy: 'fglid', anka: 'vid2b' }, (E) => [['is-glid/is-glid-3', 0.1], ['fagel-pip/fagel-pip-4', E]]);
+R('31b', 'Dammen, båda', ['31b', 0.3], GLES, 'Kaninen och fågeln i bild, var sin tredjedel. Klistermärket 1 över kaninen på "Kaninen", 2 över fågeln på "fågeln"', { vy: 'tva2' }, (E, f) => [['pop/pop-1', f + ORD.kan31b], ['pop/pop-2', f + ORD.fag31b], ['fagel-pip/fagel-pip-4', E], ['kanin-ny/kanin-ny-fortjust-1', E + 0.4]]);
+R('32', 'Dammen', ['32', 0.4], GLES + 0.5, 'Kaninen glider runt den vänstra änden. Fågeln tittar på. Stopp', { vy: 'hel', p: 'stopp3', anka: 'vid3' }, (E) => [['is-glid/is-glid-1', 0.2], ['kanin-ny/kanin-ny-fortjust-1', E]]);
+R('33', 'Helbild över dammen', ['33', 1.2], GLES, 'Kameran glider upp: kaninens spår (och fågelns) bildar en ring. På "ring" springer ett glitter ett varv och spåret lyser upp bakom det', { vy: 'ring', ring: 1 }, (E, f) => [['glitter/glitter-4', f + ORD.ring]]);
+R('34', 'Kaninen, halvbild', ['34b', 1.9], 1.7, 'Kaninen hoppar glatt på skridskorna, landar, fötterna glider och den dimper ner på rumpan (Sanna 2026-12-05: "bunny do a hop and fall for some drama"). Malin 0,5 s efter dunsen. Fågeln glider fram till kaninen och piper, kaninen fnissar och reser sig försiktigt. Sedan står de bredvid varandra', { vy: 'halv' }, [['kanin-ny/kanin-ny-fortjust-1', 0.3], ['is-glid/is-glid-2', 0.85], ['duns/duns-1', 1.4], ['is-glid/is-glid-3', 2.4], ['fagel-pip/fagel-pip-4', 4.0], ['kanin-ny/kanin-ny-fniss-1', 4.4], ['is-glid/is-glid-2', 5.2]]);
+R('35', 'Hela uppslaget', ['35', 0.5], GLES, 'Helbild, allt lugnt, glansen glider. Kaninen och fågeln står bredvid varandra', { vy: 'uppslag' });
+R('36', 'Kaninen, halvbild', ['36', 0.3], PAUS + GLES, 'Kaninen och fågeln. Kaninen huttrar lite och gnuggar vantarna, gäspar. Pausen: pip och nick', { vy: 'tva3' }, (E) => [['kanin-ny/kanin-ny-ja-1', E + 0.2]]);
 R('37', 'Kaninen, halvbild', ['37', 0.2], GLES);
-R('38', 'Dammen', ['38', 0.3], 0.6, 'Kameran glider ut lite', { vy: 'is' });
-R('39', 'Fågeln', ['39', 0.3], GLES, 'Fågeln på sina små skridskor, piper och flaxar', { vy: 'fhej', anka: 'vid3' }, (E) => [['fagel-pip/fagel-pip-2', E]]);
+R('38', 'Dammen', ['38', 0.3], 0.6, 'Kameran glider ut lite: kaninen och fågeln tillsammans', { vy: 'tva3' });
+R('39', 'Fågeln', ['39', 0.3], GLES, 'Fågeln bredvid kaninen på sina små skridskor, piper och flaxar', { vy: 'fhej', anka: 'vid3' }, (E) => [['fagel-pip/fagel-pip-2', E]]);
 R('41', 'Dammen', ['41', 0.3], GLES, 'Glansen glider över isen', { vy: 'damm' }, (E, f) => [['glimt/glimt-2', f + 0.55]]);
-R('42', 'Kaninen, halvbild', ['42', 0.6], 1.2, 'Kaninen vinkar, armen bakom kroppen snett ut förbi kanten', { vy: 'hejda' }, (E) => [['kanin-gullig/kanin-hejda-2', E]]);
+R('42', 'Kaninen, halvbild', ['42', 0.6], 1.2, 'Kaninen vinkar (armen bakom kroppen, högt) och fågeln flaxar med vingen bredvid', { vy: 'tva3' }, (E) => [['kanin-gullig/kanin-hejda-2', E]]);
 R('slut', 'Skrivbordet', null, 3.05, 'Kameran glider ut, korten fälls ner (kaninen först), pärmen slås igen', { vy: 'bord', parm: 0, kort: 0 }, [['prassel-tyg/prassel-tyg-1', 0.8], ['landa-mjuk/landa-mjuk-1', 1.3]]);
 
 // rad 37 har bara text i bildkolumnen
-RADER_.find(r => r.id === '37').bild = 'Samma, kaninen nickar';
+RADER_.find(r => r.id === '37').bild = 'Samma, kaninen nickar på "Ja, gör det!"';
 RADER_.find(r => r.id === '37').s = {};
 export const RADER = RADER_;
 // läget ärvs från raden före

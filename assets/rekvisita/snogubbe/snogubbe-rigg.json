@@ -1,0 +1,25 @@
+{
+ "storlek": [
+  1024,
+  1371
+ ],
+ "kropp": "cut/snogubbe.png",
+ "delar": {
+  "arm-v": {
+   "fil": "cut/snogubbe-arm-v.png",
+   "led": [
+    225,
+    628
+   ],
+   "bakom": true
+  },
+  "arm-h": {
+   "fil": "cut/snogubbe-arm-h.png",
+   "led": [
+    799,
+    629
+   ],
+   "bakom": true
+  }
+ }
+}

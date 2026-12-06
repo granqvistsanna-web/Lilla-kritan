@@ -97,6 +97,7 @@ Quokkan får en ansiktslös bild direkt (som ormen), och `lk-figur` delar den i 
 
 - **Malin:** `malin-q-recept-3.txt` (53 repliker), en tagning via API som i N–P: röst `zyfJspwEDo0sxPeFmtsn`, Eleven v4, `language_code sv`. Ko-replikerna är nya (*Ku*, *Kå*).
 - **Olivia:** `olivia-q-recept-3.txt` (9 klipp), röst `cLAH1kXlkAivJHxCW601`, v4, `language_code sv`. Tonerna är *Ku* (inte *Ku-ku*, som låter som *kuku*).
+- **Gjort 2026-12-06:** tagningarna i `produktion/ljud-original/roster/abc-q-recept-3/` (`malin-1.mp3`, 90,9 s; `olivia-1.mp3`, 11,4 s), 62 klipp i `assets/ljud/roster/alfabet/abc-q-recept-3/` (och `malin-1/`, `olivia-1/`). Malin delad med `dela-tagning.py`, men whisper tappar det korta *"Ku!"* i radslutet, så nio gränser flyttades till pausen efter det (`n-svans`, `n-ska-vi-leka`, `n-ja-vad-kul`, `n-hej-quokkan`, `n-kan-du-kritan`, `p-ko-inte`, `n-lapptacke`, `n-hej-quetzalen`, `p-nu-dansar`). Olivia delad för hand vid pauserna (s): x-glad 0–0,72, x-halsar 0,72–1,78, x-ja 1,78–3,31, x-nej 3,31–4,35, x-undrar 4,35–5,25, x-hejda 5,25–6,77, p-q-q-quokka 6,77–8,28, p-q-q-quilt 8,28–9,75, p-q-q-quetzal 9,75–11,44. **Sanna lyssnar på:** *quetzal* (whisper hör *kwetsal*, inte *ketsal*), `p-inte-q` (QA: slutar tvärt) och början av `n-tre-pa-q` (whisper hör *"Ja, quilt, quetzal"*: kort ljud före *quokka*).
 
 ## Grindar
 

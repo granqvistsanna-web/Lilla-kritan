@@ -10,7 +10,7 @@ X=""; [ "$1" = --en ] && X=-en && shift
 UT=${1:-film/avsnitt-051$X.mp4}   # annan utfil för förhandsvisningen
 INTRO=../../produktion/youtube/bilderbok-intro
 PREN=../../produktion/youtube/prenumerera
-I=$INTRO/intro$X; [ -n "$X" ] && [ -f $INTRO/intro-en-leoparden-lova.mp4 ] && I=$INTRO/intro-en-leoparden-lova
+I=$INTRO/intro$X; [ -n "$X" ] && [ -f $INTRO/intro-en-jul-leoparden-lova.mp4 ] && I=$INTRO/intro-en-jul-leoparden-lova
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
 T=film/.tmp; mkdir -p $T
 V="-c:v libx264 -pix_fmt yuv420p -r 30 -an"

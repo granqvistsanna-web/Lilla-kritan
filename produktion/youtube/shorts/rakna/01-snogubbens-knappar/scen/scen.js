@@ -65,8 +65,8 @@ async function ritaFagel(F, o) {   // ritar om bara när läget ändras
 // den lilla blå fågeln (plats 1 i trädet) kommer till snögubbens arm i raden fagel och flyger till familjen i trädet; de fyra andra landar en i taget i raden familj
 const FAGEL = nyFagel('bla', 0.06, TRADET.m); FAGEL.m.castShadow = true;
 const FLOCK = ['rod', null, 'gul', 'rod', 'gul'].map(f => f && nyFagel(f, 0.06, TRADET.m));
-const SITT = [[0, 0.95], [0, 0.5], [2, 0.65], [1, 0.35], [1, 0.85]].map(([g, u]) => { const p = punkt(GRENAR[g], u), pk = Math.sin(Math.PI * (u - 0.12) / 0.84);
-  return tradLokal({ x: p.x, y: p.y - p.r - ((10 + 22 * pk) * 0.65 + 4) }); });   // längs grenen: [gren, u], så att ingen fågel går in i en annan
+const SITT = [[0, 0.5], [0, 0.95], [2, 0.65], [1, 0.35], [1, 0.85]].map(([g, u]) => { const p = punkt(GRENAR[g], u), pk = Math.sin(Math.PI * (u - 0.12) / 0.84);
+  return tradLokal({ x: p.x, y: p.y - p.r - ((10 + 22 * pk) * 0.65 + 4) }); });   // längs grenen: [gren, u], så att ingen fågel går in i en annan. Den blå (1) får spetsen längst ut: den kommer från vänster och flyger inte genom den röda
 
 // ---- snögubben: ett kort ur rekvisitans bild, kolknapparna bortmålade på en kopia (rekvisitan ändras inte) ----
 // laga: klonar en snöfläck (dx, dy) bort över (cx, cy) med mjuk rund kant

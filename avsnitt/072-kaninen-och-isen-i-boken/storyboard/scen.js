@@ -56,7 +56,7 @@ window.rad = s => {
   const vid = { skr: SKRPOS, ankskr: ANKSKRPOS }[s.kritan], hk = { skr: SKRH, ankskr: ANKSKRH }[s.kritan];
   if (vid) kritan.position.set(vid[0] + hk * 1.1, SIDA + hk * 0.9 + 0.06, vid[1] + 0.02);
   // kameran: vyns plats, utan rörelse
-  const [pos, mal, fov] = VY[s.vy](v3(fx, SIDA, fz));
+  const [pos, mal, fov] = (VY[s.vy] || VY.hel)(v3(fx, SIDA, fz));   // tvåbilderna (tva, tva2, tva3) finns bara i scenen: helbild här
   cam.position.copy(pos); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(mal);
   scen.updateMatrixWorld(true); DOF.fokus({ mal, blur: 0.003 }); DOF.komp.render();
 };

@@ -9,7 +9,9 @@
      in i krämsidan och sista rutan är samma papper som avsnittet börjar på (med avsnittens 'ram'). Mjuka skuggor, gnistor, kameran andas.
      Djuret: djur.json ({ "djur": "raven-rut", "farg": "turkos" | "rod" }), skrivs av ./render.sh.
      Färgprov: "omslag", "rygg", "cirkel", "titel" och "vagg" (hex) i djur.json byter bokens, titelns och väggens färger;
-     "rander": "lod" | "tunn" | "vag" | "sned" | "inga" väljer ränder ton i ton på omslaget (tunn är standard). -->
+     "rander": "lod" | "tunn" | "vag" | "sned" | "inga" väljer ränder ton i ton på omslaget (tunn är standard).
+     Jul ("farg": "jul", ./render.sh <djur> jul, 2026-12-06): rött omslag med vit titel, en järnekskvist på cirkeln, snö som faller i
+     cirkeln och i rummet, ett paket på bordet, guldgnistor och bjällror under jingeln. Till julavsnitten (034, 035, 036, 051 …). -->
 <style>
   html, body { margin: 0; background: #FBF7EE; overflow: hidden; }
   canvas#bild { display: block; width: 100vw; height: 100vh; }
@@ -43,7 +45,8 @@ const val = await fetch('djur.json').then(r => r.json()).catch(() => ({}));
 const DJUR = val.djur || 'raven-rut';
 // 023 (björnen) och 053 (leoparden) börjar på rent papper och tonar in sin egen ram, så deras intro slutar utan ram
 if (['bjornen-bulle', 'leoparden-lova'].includes(DJUR)) document.getElementById('ramlager').remove();
-const FARGER = { turkos: { f: '#2FB5A8', s: '#1f5a4a' }, rod: { f: '#df4a3c', s: '#6e1f18' } };   // turkos = standardintrots #2FB5A8
+const JUL = val.farg === 'jul';
+const FARGER = { jul: { f: '#FFFFFF', s: '#7a1c16' }, turkos: { f: '#2FB5A8', s: '#1f5a4a' }, rod: { f: '#df4a3c', s: '#6e1f18' } };   // turkos = standardintrots #2FB5A8
 const F = val.titel ? { f: val.titel, s: ton(val.titel, -0.3) } : FARGER[val.farg] || FARGER.turkos;
 
 // --- tider (s): jingelns sju slag som det svenska introt, sedan omslaget och kameran --------------------------------------
@@ -88,7 +91,7 @@ sol.shadow.mapSize.set(4096, 4096); sol.shadow.bias = -0.0004; sol.shadow.normal
 
 // --- boken: rundade pärmar i tyg med väv, en rundad rygg, bladbunt med sidlinjer, omslagets tryck ritat varje bildruta ------------
 const BW = 1.74, BH = 1.8, PT = 0.034, BUNT = 0.13, TJOCK = BUNT + 2 * PT;   // 1 enhet ≈ 10 cm
-const OMSLAG = val.omslag || '#F7D774', RYGG = val.rygg || ton(OMSLAG, -0.14, 0.05), CIRKEL = val.cirkel || '#7CC6EA', PAPPER = '#FBF7EE';   // OMSLAG: det tryckta papperet på pärmarna
+const OMSLAG = val.omslag || (JUL ? '#D8433A' : '#F7D774'), RYGG = val.rygg || ton(OMSLAG, -0.14, 0.05), CIRKEL = val.cirkel || '#7CC6EA', PAPPER = '#FBF7EE';   // OMSLAG: det tryckta papperet på pärmarna
 function rundRekt(w, h, r, rak = false) {   // rak: raka hörn mot ryggen (vänster), så att ryggen möter pärmarna utan hack
   const s = new THREE.Shape(); s.moveTo(rak ? -w / 2 : -w / 2 + r, -h / 2); s.lineTo(w / 2 - r, -h / 2); s.absarc(w / 2 - r, -h / 2 + r, r, -Math.PI / 2, 0);
   s.lineTo(w / 2, h / 2 - r); s.absarc(w / 2 - r, h / 2 - r, r, 0, Math.PI / 2);
@@ -111,6 +114,19 @@ function parm(fram, bak) {
 }
 // omslagets tryck (CW × CH px): tryckt papper ända ut i kanterna och en tygrygg; titeln och cirkeln med djuret ritas på det varje bildruta
 const CW = 1400, CH = Math.round(CW * BH / BW), S = CW / 840;
+// järnekskvist (jul): två taggiga blad och tre bär, med vit klistermärkeskant som kanalens saker
+function jarnek(x, cx, cy, s) {
+  const blad = (v, farg, kant) => { x.save(); x.translate(cx, cy); x.rotate(v); x.beginPath(); x.moveTo(0, 0);
+    for (let i = 1; i <= 4; i++) x.quadraticCurveTo(i * 22 * s - 11 * s, -10 * s, i * 22 * s, -(i % 2 ? 22 : 15) * s * Math.sin(Math.PI * i / 5) - 4 * s);
+    x.quadraticCurveTo(100 * s, 0, 96 * s, 2 * s);
+    for (let i = 4; i >= 1; i--) x.quadraticCurveTo(i * 22 * s + 11 * s, 10 * s, (i - 1) * 22 * s, (i > 1 ? (i % 2 ? 15 : 22) * s * Math.sin(Math.PI * (i - 1) / 5) + 4 * s : 0));
+    x.closePath(); if (kant) { x.lineWidth = kant; x.strokeStyle = '#fff'; x.lineJoin = 'round'; x.stroke(); x.fillStyle = '#fff'; x.fill(); }
+    else { x.fillStyle = farg; x.fill(); x.strokeStyle = 'rgba(255,255,255,0.35)'; x.lineWidth = 3 * s; x.beginPath(); x.moveTo(8 * s, 0); x.lineTo(88 * s, 1 * s); x.stroke(); } x.restore(); };
+  const BAR = [[-6, -8], [12, -16], [6, 6]], bar = (r, farg) => BAR.forEach(([u, v]) => { x.beginPath(); x.arc(cx + u * s, cy + v * s, r * s, 0, Math.PI * 2); x.fillStyle = farg; x.fill(); });
+  x.save(); x.shadowColor = 'rgba(70,10,0,0.3)'; x.shadowOffsetY = 6 * s; x.shadowBlur = 8 * s; blad(-2.5, 0, 16 * s); blad(-0.4, 0, 16 * s); bar(20, '#fff'); x.restore();
+  blad(-2.5, '#2E8A4C'); blad(-0.4, '#3A9A57'); bar(12, '#C8262B');
+  BAR.forEach(([u, v]) => { x.beginPath(); x.arc(cx + (u - 4) * s, cy + (v - 4) * s, 3.5 * s, 0, Math.PI * 2); x.fillStyle = 'rgba(255,255,255,0.7)'; x.fill(); });
+}
 const RANDER = { lod: [62, 124, 0], tunn: [22, 62, 0], vag: [62, 124, 90], sned: [58, 116, 45] }[val.rander || 'tunn'];   // [bredd, period, vinkel] i omslagets enheter; "rander": "inga" ger slätt omslag
 const BAS = (() => { const c = kritDuk(CW, CH, OMSLAG, 0.3, 0.04), x = c.getContext('2d');
   if (RANDER) { const [b, p, v] = RANDER, ljus = kritDuk(CW, CH, ton(OMSLAG, 0.05), 0.3, 0.04), L = CW + CH;   // ränder ton i ton: samma färg, lite ljusare
@@ -126,10 +142,12 @@ const BAS = (() => { const c = kritDuk(CW, CH, OMSLAG, 0.3, 0.04), x = c.getCont
   // fogen där pärmen viks: en mjuk ränna i papperet
   const fog = x.createLinearGradient(RB + 12 * S, 0, RB + 30 * S, 0); fog.addColorStop(0, 'rgba(70,30,0,0)'); fog.addColorStop(0.45, 'rgba(70,30,0,0.20)'); fog.addColorStop(0.6, 'rgba(255,250,235,0.30)'); fog.addColorStop(1, 'rgba(255,250,235,0)');
   x.fillStyle = fog; x.fillRect(RB + 12 * S, 0, 18 * S, CH);
+  if (JUL) jarnek(x, 150 * S, 800 * S, S * 1.15);   // nere till vänster om cirkeln, där djuret aldrig skymmer
   return c; })();
 // cirkeln bakom djuret: platt blå (det vita lammet och den svarta katten syns båda), tryckt på omslaget
 const FON = { x: 255 * S, y: 390 * S, w: 430 * S, h: 430 * S };
 const fonster = x => { x.beginPath(); x.arc(FON.x + FON.w / 2, FON.y + FON.h / 2, FON.w / 2, 0, Math.PI * 2); };
+const SNO_C = Array.from({ length: 26 }, () => [slump(), slump(), 4 + slump() * 5, 0.12 + slump() * 0.1]);
 const HIMMEL = kritDuk(Math.round(FON.w), Math.round(FON.h), CIRKEL, 0.3, 0.03);
 
 // titeln: kanalbannerns bokstäver, en färg, jämnt kritkorn, vit kant; varje bokstav förritad i en egen duk
@@ -178,7 +196,11 @@ const FORM = VR.w / VR.h, DH = Math.min(520, 505 / Math.sqrt(FORM)) * S, DW = DH
 const TRYCK = duk(CW, CH), TX2 = TRYCK.getContext('2d'), TRYCK_T = tex(TRYCK);
 function trycket(t) {
   const x = TX2; x.drawImage(BAS, 0, 0);
-  x.save(); fonster(x); x.clip(); x.drawImage(HIMMEL, FON.x, FON.y); x.restore();
+  x.save(); fonster(x); x.clip(); x.drawImage(HIMMEL, FON.x, FON.y);
+  if (JUL) { x.fillStyle = 'rgba(255,255,255,0.9)';   // snö som faller i cirkeln, bakom djuret
+    for (const [u, v, r, f] of SNO_C) { const y = FON.y + ((v + t * f) % 1.1 - 0.05) * FON.h, xx = FON.x + (u + 0.03 * Math.sin(t * 2 + v * 9)) * FON.w;
+      x.beginPath(); x.arc(xx, y, r * S, 0, Math.PI * 2); x.fill(); } }
+  x.restore();
   // djuret står framför cirkeln från första rutan (cirkeln är aldrig tom) och lever: det sjunker ihop lite när boken landar och på varje slag
   // (tyngden på slaget) medan bokstäverna poppar, och vinkar från utropstecknet. Cirkelns nederkant klipper fötterna, annars ligger djuret
   // som ett klistermärke framför cirkeln, så att armar och öron får sticka ut över kanten
@@ -226,7 +248,23 @@ const STJ = (() => { const c = duk(128, 128), x = c.getContext('2d'); x.translat
   x.beginPath(); for (let i = 0; i < 4; i++) { const v = i * Math.PI / 2; x.lineTo(Math.cos(v) * 60, Math.sin(v) * 60); x.quadraticCurveTo(Math.cos(v + Math.PI / 4) * 9, Math.sin(v + Math.PI / 4) * 9, Math.cos(v + Math.PI / 2) * 60, Math.sin(v + Math.PI / 2) * 60); }
   x.fill(); return tex(c); })();
 const GNISTA = [[-0.62, 1.62, 0, 0.11], [0.78, 1.58, 0.08, 0.13], [0.86, 0.95, 0.16, 0.09], [-0.7, 0.78, 0.05, 0.08], [0.2, 1.9, 0.12, 0.07]].map(([x, y, d, r]) => {
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: STJ, color: '#FFFBEA', transparent: true, depthWrite: false })); s.position.set(x, y, TJOCK + 0.08); INNE.add(s); return { s, d, r }; });
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: STJ, color: JUL ? '#FFE08A' : '#FFFBEA', transparent: true, depthWrite: false })); s.position.set(x, y, TJOCK + 0.08); INNE.add(s); return { s, d, r }; });
+
+// --- jul: ett paket på bordet till vänster om boken och snö som singlar ner framför väggen ------------------------------------------
+const SNO = [];
+if (JUL) {
+  const P = new THREE.Group(); P.position.set(-1.4, 0, 0.5); P.rotation.y = 0.35; scen.add(P);
+  const gron = mat(tex(kritDuk(256, 256, '#3A9A57', 0.5, 0.05))), rod = mat(tex(kritDuk(256, 256, '#E8C341', 0.4, 0.05)));
+  const L = 0.36, H2 = 0.28, box = skugga(new THREE.Mesh(new THREE.BoxGeometry(L, H2, L), gron)); box.position.y = H2 / 2; P.add(box);
+  for (const [w, d] of [[L + 0.004, 0.05], [0.05, L + 0.004]]) { const b = skugga(new THREE.Mesh(new THREE.BoxGeometry(w, H2 + 0.004, d), rod)); b.position.y = H2 / 2; P.add(b); }
+  for (const k of [1, -1]) { const o = skugga(new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.017, 10, 24), rod)); o.scale.set(1.25, 0.75, 1); o.position.set(k * 0.06, H2 + 0.03, 0); o.rotation.z = k * 0.45; P.add(o); }   // rosetten: två öglor som spretar åt sidorna
+  const FL = (() => { const c = duk(64, 64), x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 30);
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.55, 'rgba(255,255,255,0.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return tex(c); })();
+  for (let i = 0; i < 70; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: FL, transparent: true, depthWrite: false, opacity: 0.85 }));
+    s.scale.setScalar(0.022 + slump() * 0.03); scen.add(s);
+    SNO.push({ s, x: -2.6 + slump() * 5.4, y: slump() * 3.2, z: VAGG_Z + 0.15 + slump() * 2.4, v: 0.18 + slump() * 0.14, f: slump() * 6 }); }
+}
+const snon = t => { for (const f of SNO) f.s.position.set(f.x + 0.06 * Math.sin(t * 1.3 + f.f), 0.02 + ((f.y - f.v * t) % 3.2 + 3.2) % 3.2, f.z); };
 
 // --- kritan: en riktig krita i titelns färg med pappersomslag, ligger bredvid boken -----------------------------------------
 const KR = 0.052, KL = 0.6;
@@ -288,7 +326,7 @@ function render(t) {
   }
   // omslaget slår upp runt ryggen och stannar nästan platt åt vänster
   GANG.rotation.y = -0.94 * Math.PI * inUt(del(T.oppna[0], T.oppna[1], t));
-  kritan(t); kameran(t);
+  kritan(t); kameran(t); snon(t);
   PAPP.style.opacity = mjuk(del(DURATION - 0.3, DURATION - 0.04, t)).toFixed(3);   // samma papper som avsnittet börjar på
   R.render(scen, cam);
 }
@@ -305,6 +343,7 @@ const LJUD = [
   { t: T.oppna[0] - 0.05, fil: E + 'prassel-tyg/prassel-tyg-1.m4a', vol: 0.5, langd: 0.8, fade: 0.3 },
   { t: T.oppna[0] + 0.25, fil: E + 'swoosh/swoosh-2.m4a', vol: 0.45 },
 ];
+if (JUL) LJUD.push({ t: 0, fil: E + 'bjallror/bjallror-1.m4a', vol: 0.3, langd: DURATION, fade: 1.2 }, { t: LANDAR + 0.05, fil: E + 'tindra/tindra-2.m4a', vol: 0.35 });
 if (await finns(ROST)) LJUD.push({ t: ROST_T, fil: ROST, vol: 2.5 });
 
 window.LJUD = LJUD; window.DURATION = DURATION;

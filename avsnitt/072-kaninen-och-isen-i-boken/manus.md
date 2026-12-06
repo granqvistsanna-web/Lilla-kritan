@@ -11,7 +11,7 @@ Den tredje vinterboken i **Kritans bok** ([`format/kritans-bok.md`](../../format
 | 3 · Röst | ✅ godkänd av Sanna 2026-12-04 (*"yes approved"*). Malins tagning 1 gjord 2026-12-04 (Eleven **v4**, en tagning, 99,6 s), delad i 43 filer med `dela-tagning.py`, toppnormaliserad −3 dBFS, kontrollerad med whisper. Original, inspelningsskript och odelade i `produktion/ljud-original/roster/072/`. | `assets/ljud/roster/kaninen-och-isen-i-boken/` |
 | 4 · Ljud | ✅ godkänd av Sanna 2026-12-04 (*"Kör på förslagen"*): `is-glid` 1–3 och `knack-is` 1–2 nya ur Openverse (CC0), resten finns | [`ljud-effekter.md`](ljud-effekter.md), `ljud/provlyssna-072.m4a` |
 | 5 · Animatik | ✅ godkänd av Sanna 2026-12-04 (*"Ja, bygg scenen"*). **Kälken struken** (Sanna 2026-12-04, under grind 5: *"remove the släde and bunny will åka skidskor on ice"*): raderna 20–24 och 40 stryks, kaninen åker skridskor hela andra halvan, *"Glid, glid … stopp!"* tre gånger på skridskorna. Ingen ny rösttagning. 40 bilder, 2:50 | `storyboard/animatik.mp4`, `storyboard/index.html`, `storyboard/kontaktark.jpg` |
-| 6 · Scenen | ⏳ 6a klar 2026-12-04: en stillbild per rad ur den riktiga scenen, genomgången mot Bokkollen (bordet syntes på rad 04–05 och siffran 2 klipptes på rad 30, båda rättade). Kaninen glider längs en ellips, så spåren blir ringen. Ankungen vänder sig med ett skutt (Sanna 2026-12-04: *"duck must be able to turn"*), mot kaninen på rad 33. 6a godkänd (*"Ja, rendera 6b"*). 6b klar 2026-12-04: `--snabb` i 4 bitar, ihopsatt med bokens musik och prenumerera-kortet (176,7 s, −14,3 LUFS), `qa-film.sh` utan anmärkningar, täta bilder kollade vid fallet, skridskorna, drivan och vändningen. På feedbacksidan (#072), väntar på Sannas ja före slutrenderingen | `film/avsnitt-072-snabb.mp4`, `scener/boken/stills/kontaktark-6a.jpg` |
+| 6 · Scenen | ⏳ 6a klar 2026-12-04: en stillbild per rad ur den riktiga scenen, genomgången mot Bokkollen (bordet syntes på rad 04–05 och siffran 2 klipptes på rad 30, båda rättade). Kaninen glider längs en ellips, så spåren blir ringen. Ankungen vänder sig med ett skutt (Sanna 2026-12-04: *"duck must be able to turn"*), mot kaninen på rad 33. 6a godkänd (*"Ja, rendera 6b"*). 6b klar 2026-12-04: `--snabb` i 4 bitar, ihopsatt med bokens musik och prenumerera-kortet (176,7 s, −14,3 LUFS), `qa-film.sh` utan anmärkningar, täta bilder kollade vid fallet, skridskorna, drivan och vändningen. Putsning 2 (2026-12-05/06, se nedan): ny förhandsvisning 3:24 på feedbacksidan (#072), väntar på Sannas ja före slutrenderingen | `film/avsnitt-072-snabb.mp4`, `scener/boken/stills/kontaktark-6a.jpg` |
 
 ## Feedback 2026-12-05 (6b)
 
@@ -26,6 +26,33 @@ Sannas anmärkningar på förhandsvisningen och vad som gjordes:
 - **1:41 fler närbilder och zoomar** → push in på dunsen (06), närbild på rad 10, ansatsen nära och ut (16), kameran följer med (17), drivan nära, närbild på snön på öronen, följer glidningen (25), närbild när kaninen lyssnar (26), fågeln nära, kaninen och fågeln tillsammans, följer fågeln (31), push in på stopp 3 och på fallet (34).
 
 **Putsning 2026-12-05 (Sanna: "polish and improve"):** fågeln större (0,11), skridskorna på fötterna 1,7× och kritans teckning av de små skridskorna lika stor som dem; tydligare skär (benet längre ut och upp); kameran ser landningen från en mellanbild utan kaninen i kanten; närbilden på fallet på rad 34 visar skenorna. Snabb förhandsvisning 178,5 s, `qa-film.sh` utan anmärkningar.
+
+## Putsning 2 (2026-12-05)
+
+Berättelsen är den i `storyboard/rader.mjs` (tabellerna längre ner är grind 1). Malins tagning 6 (v4, två repliker, `produktion/ljud-original/roster/072/rost-6.txt`):
+
+```
+24b-for-fort  [warmly] Det gick för fort. Sakta, sakta, kaninen.
+34b-halkade-igen  [chuckles] Oj! Kaninen halkade igen!
+```
+
+- **Ny rad 24b** efter snön på öronen: kaninen kliver försiktigt ut på isen (två små steg, åt vänster framför drivan, inte genom den), vinglar en gång, Malin: *"Det gick för fort. Sakta, sakta, kaninen."* Rad 25 är helbild och en lugn, långsam glidning som stannar på "stopp".
+- **Rad 17** 1 s längre: öronen bakåt, stora ögon, fartstreck bakom kaninen och isflisor, kameran följer med.
+- **Rad 34**: efter dunsen *"Oj! Kaninen halkade igen!"* 0,4–0,8 s efter, fågeln glider fram och piper, kaninen fnissar och reser sig. De står bredvid varandra rad 35–42; på 39 står fågeln bredvid kaninen, på 42 flaxar fågeln med vingen medan kaninen vinkar (armen bakom kroppen, högt).
+- **Rad 26**: kaninen lyssnar (halvbild) under frågan; i gisspausen glider kameran upp till grenen och fågeln guppar på varje pip (två pip i närbild); den lyfter i slutet av pausen och kameran följer ner till landningen.
+- **Rad 36–37**: kaninen huttrar, gnuggar vantarna, gäspar och nickar på *"Ja, gör det!"*.
+- **Fågeln** landar till höger om kaninen långt in på isen och står alltid vänd mot kaninen (vänder sig bara med ett skutt i trädet). Större (ungefär en tredjedel av kaninens kropp) och närmare kaninen i bilderna med båda, på tredjedelarna.
+- **Helbilderna** omräknade (kroppen ca 40 %, fötterna ca 84 %), ingen bords- eller bokkant i bild. Närbilden: ögonen ca 36 %, huvudet klipps aldrig.
+- **Ringen**: vit linje med tunn mörkare blå kant; på "ring" går ett glitter ett varv och linjen ljusnar bakom det. Spåren följer kaninens glidturer.
+- **Dammens kant**: den svarta linjen borta (kantens textur hade svart utanför ellipsen), kanten är ljust blågrå.
+- **Stocken** vid horisonten borttagen.
+- **Klistermärken**: 04b bredvid varje vante, 29e vid fågelns fötter bredvid skridskorna, 31b:s "1" bredvid huvudet (klipptes förut).
+- **Snöflingor** tonas bort framför figurernas ansikten.
+- **Kontakt**: fallen helt på isen, mjuk blå kontaktskugga under kaninen och fågeln.
+- **Skridskornas teckning** fick tre detaljstreck per skridsko (sula, snörning, pälskant) i `assets/rekvisita/skridskor/cut/skridsko-*-kontur.json`.
+- **Spåret mörkblått i låga bilder (2026-12-06, Sanna: "Ja, fixa spåret")**: ringens vita linje och blå kant hade samma ritordning, så kanten ritades ibland över linjen. Nu ritas den vita linjen alltid överst, kanten är smalare (0,0025 per sida) och ljusare (#8DB2D6), och vågkanten är lugn. Bara 75 s–slutet omrenderat (`--snabb`) och inskarvat.
+
+Snabb förhandsvisning 2026-12-06: scenen 196,7 s, hela filmen 203,5 s (3:24), −14,3 LUFS, `qa-film.sh` utan anmärkningar (svart bara sista sekunden, prenumerera-kortet). Täta bilder (6/s) kollade vid fallet, drivan, 24b, landningen, skridskorna och fallet på 34. På feedbacksidan (#072), väntar på Sannas ja före slutrenderingen.
 
 ## Tvåan 2026-12-05 (Sanna: "make counting more clear, theme 2")
 

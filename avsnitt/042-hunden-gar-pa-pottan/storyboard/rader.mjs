@@ -23,6 +23,7 @@ const HEJDA = n => EN ? `vov-hejda-en/vov-hejda-${n}` : `vov-hejda/vov-hejda-${n
 const RITA = n => `krita-ritar/krita-ritar-${n}`, GLITTER = 'glitter/glitter-1', TINDRA = 'tindra/tindra-3', TASS = n => `tass/tass-${n}`, SVEP = 'swoosh/swoosh-1';
 const KLUNK = n => `klunk/klunk-${n}`, BOING = n => `boing/boing-${n}`, BJALL = 'bjallror/bjallror-1', HOPP = n => `hopp-mjuk/hopp-mjuk-${n}`;
 const PORL = 'porl/porl-1', RULL = 'rull/rull-1', RITSCH = 'ritsch/ritsch-1', DUNS = 'duns/duns-1', KRAN = 'kran/kran-1', PLASK = n => `plask/plask-${n}`, KLAPP = n => `klapp/klapp-${n}`;
+const E12 = EN ? 0.1 : 0, E37 = EN ? 0.8 : 0;   // QA EN 6/12 (rad 12 och 37), svenskan orörd
 const G = 0.9;   // glest tempo: extra luft på varje rad med en replik (receptets GLES, som 045)
 const klunk2 = (r, n) => [[KLUNK(1), r + L(n) * 0.12], [KLUNK(2), r + L(n) * 0.38]];   // "Klunk, klunk …" i början av repliken
 const klunkEN = (r, n) => ORD[n].map((o, i) => [KLUNK(i + 1), r + o]);   // engelska: på "Gulp, gulp" (r = replikens start)
@@ -68,8 +69,9 @@ export const RADER = [
     bild: 'Hunden tittar på oss och nickar', ljudtext: 'vov ja', ansikte: 'glad' },
   { id: '11', d: 0.3 + L(15) + G + 0.6, plats: 'Närbild: glaset', malin: [[15, 0.3]], ljud: [[RITA(3), 1.5], [GLITTER, 2.75]],
     bild: 'Kritan fyller på en tredje gång', ljudtext: 'kritan ritar, `glitter`', ansikte: '–' },
-  { id: '12', d: 0.4 + L(16) + 0.5 + L(17) + G + 0.8, plats: 'Halvbild', malin: [[16, 0.4], [17, 0.9 + L(16)]],
-    ljud: [...(EN ? klunkEN(0.4, 16) : klunk2(0.4, 16)), [FNISS(3), 1.1 + L(16) + L(17)]],
+  // QA EN 6/12: 0,5 s mellan "Gulp, gulp… all gone!" och "Whoa! So much water!" → 0,6 s (E12 = 0,1 s senare, bara engelska)
+  { id: '12', d: 0.4 + L(16) + 0.5 + E12 + L(17) + G + 0.8, plats: 'Halvbild', malin: [[16, 0.4], [17, 0.9 + E12 + L(16)]],
+    ljud: [...(EN ? klunkEN(0.4, 16) : klunk2(0.4, 16)), [FNISS(3), 1.1 + E12 + L(16) + L(17)]],
     bild: 'Hunden dricker, magen rund. Sedan tittar den på magen', ljudtext: '`klunk` × 2, fniss', ansikte: 'glad → fnissig' },
 
   // --- Behöver du kissa? ---
@@ -131,7 +133,8 @@ export const RADER = [
     bild: 'Ena tassen under strålen och tvålen, skummet växer', ljudtext: '`plask`, fniss', ansikte: 'glad' },
   { id: '36', d: 0.6 + L(44) + G, plats: 'Närbild: tassarna', malin: [[44, 0.6]], ljud: [[PLASK(2), 0.3]],
     bild: 'Andra tassen, skummet växer', ljudtext: '`plask`', ansikte: 'glad' },
-  { id: '37', d: 0.6 + L(45) + G + 0.8, plats: 'Närbild: ansiktet', malin: [[45, 0.6]], ljud: [[FNISS(1), 0.3], [PLASK(3), 0.6 + (EN ? ORD[45].plask : L(45) * 0.6)]],
+  // QA EN 6/12: hundens fniss (0,3–0,98 s) låg över Shannys "Ha-ha!" – repliken och plasket 0,8 s senare (E37, bara engelska)
+  { id: '37', d: 0.6 + E37 + L(45) + G + 0.8, plats: 'Närbild: ansiktet', malin: [[45, 0.6 + E37]], ljud: [[FNISS(1), 0.3], [PLASK(3), 0.6 + E37 + (EN ? ORD[45].plask : L(45) * 0.6)]],
     bild: 'En skumklick på nosen, hunden blinkar. Gnuggar bort den', ljudtext: 'fniss, `plask`', ansikte: 'fnissig' },
   { id: '38', d: 0.4 + L(46) + G + 0.4, plats: 'Halvbild', malin: [[46, 0.4]],
     bild: 'Hunden trycker tassarna mot julhandduken till vänster (mot pottan), en gång per tass', ljudtext: '–', ansikte: 'glad' },

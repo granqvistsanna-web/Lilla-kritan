@@ -45,8 +45,8 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 | | Öronen vickar en gång (ledtråd) | Jag ser två öron! | |
 | | Lammet hoppar rakt upp ur högen, 8–10 lösa löv yr upp runt det och singlar ner på golvet (063:s fyra löv, små) | Tittut! · Titta, löven flyger! | |
 | | Närbild: lammet jublar (`jatteglad`), ett löv har landat på huvudet och glider av | Vad roligt det var att leka tittut! | |
-| 7 Leken | Gömleken: lammets kloss slutar **till höger** (`START = [lamm, löv, låda]`, byten `[0, 1], [1, 2], [0, 1]`). Muren: `UDDA` 3, kons kloss uppe till höger (som A–F och I) | Nu leker vi med klossarna! · Titta noga på lammet. · Var är lammet nu? · Där är lammet! · Här kommer en kloss till! · Vilken kloss ska bort? · Vilken börjar inte på Ell? *(paus)* · Ko? · Oj, en ko! · Ko börjar inte på Ell. · Hej då, kon! | `x-nej` |
-| 8 Disco och slut | Klossarna hoppar på sina ord. Danssången, slutet som F–J | Lamm, låda, löv. · Alla tre börjar på Ell! · Nu blir det disco! · Titta, lammet dansar! · Hej då! Vi ses! | `x-hejda` |
+| 7 Leken | Gömleken: lammets kloss slutar **till höger** (`START = [lamm, löv, låda]`, byten `[0, 1], [1, 2], [0, 1]`). Muren (2026-12-06, *Muren, replik för replik*): klossarna hoppar på sina ord, kritan glider in bredvid den tomma platsen, kons kloss faller (`UDDA` 3, uppe till höger) | Nu leker vi med klossarna! · Titta noga på lammet. · Var är lammet nu? · Där är lammet! · Lamm, låda, löv. · Oj! Vad gör kritan? · Ha ha! Busiga kritan! · Ett lamm! · En låda! · Löv! · Ko? · Vilken börjar inte på Ell? *(paus)* · *(Ell-ell.)* · Ko börjar inte på Ell. · Hej då, kon! | `x-nej` |
+| 8 Disco och slut | Klossarna hoppar på sina ord. Discot på instrumentalen i en bild, lammet dansar gung, huk, klapp, upp; bokstäverna först i lila på slutet | Lamm, låda, löv. · Alla tre börjar på Ell! · Nu blir det disco! · Titta, lammet dansar! · Hej då! Vi ses! | `x-hejda` |
 
 ## Att tänka på i bygget
 
@@ -73,5 +73,5 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 
 - **Läget:** lammet står till vänster (`KOMPIS` 560). Lådan glider längst till höger (1600); lammet går bakom den längre bort och mindre (skala 0,72, fötterna 918), så att armarna inte sticker ut bakom lådans kropp (framsidan 363 px bred i bild). Tittut 1: lammet lutar sig ut till vänster om lådan (−20° kring fötterna). Tittut 2: lammet sträcker sig upp över flikarna. Lövhögen ritas mitt i bild och läggs på golvet vid 1020; lammet hoppar i en båge in bakom den (skala 0,85) och hukar med armarna intill kroppen: bara öronen och ullen upptill syns. Löven (063:s `lov-*.png`) flyger upp när lammet landar och när det hoppar upp på "Tittut!", singlar ner och lägger sig på golvet.
 - **Gömleken:** `START = [lamm, lov, lada]`, bytena `[0,1], [1,2], [0,1]`: lammets kloss slutar till höger (K slutar till vänster). Muren med `UDDA = 3`: kon uppe till höger.
-- **Discot:** ingen sång än, så märket hoppar i takt men sjunger inte. När `hej-l` finns: mät den och skriv in tiderna som i J, och ta bort omräkningen (`SK`, `su`).
+- **Discot (2026-12-06):** instrumentalen `disco-funkig.m4a` med sina egna tider (`SANG` = `DISCO_TAKT` i receptet), ingen sång. Den gula bilden är borta, lammet dansar ett steg per fras (`DANS_STEG`).
 - **Kontroll:** `krock.mjs` utan krockar; täta bilder (6/s) runt hoppet in i och ur lövhögen och när lammet går fram bakom lådan: inget går genom något.

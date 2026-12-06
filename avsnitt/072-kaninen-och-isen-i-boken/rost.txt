@@ -24,6 +24,7 @@
 22-en-kalke  [happy] En kälke! Varsågod, kaninen.
 23-tack-for-kalken  [happy] Tack för kälken, kritan!
 24-sitter-pa-kalken  [warmly] Nu sitter kaninen på kälken.
+24b-for-fort  [warmly] Det gick för fort. Sakta, sakta, kaninen.
 25-glid-stopp-1  [playfully] Glid, glid … stopp!
 26-vem-piper  [curious] Pip, pip. Vem är det som piper?
 27-ankungen-halkar  [surprised] En ankunge! Den halkar också!
@@ -37,6 +38,7 @@
 31b-tva-som-aker  [happy] Kaninen … och fågeln! Två som åker skridskor!
 32-glid-stopp-3  [playfully] Glid, glid … stopp!
 33-en-stor-ring  [happy] Titta! Kaninen har ritat en stor ring i isen.
+34b-halkade-igen  [chuckles] Oj! Kaninen halkade igen!
 35-harlig-vinterdag  [warmly] Åh, vilken härlig vinterdag!
 36-varma-tassarna  [curious] Vad sa du, kaninen? Ska du gå hem och värma tassarna?
 37-ja-gor-det  [cheerfully] Ja, gör det!

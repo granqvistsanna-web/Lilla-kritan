@@ -38,6 +38,8 @@ Alla figurer följer stilguiden: mjuka runda former framifrån, prickögon i vit
 | Grisen Greta | [grisen-greta.md](grisen-greta.md) (v2-rigg i `assets/karaktarer/grisen-greta/premium/`) |
 | Pandan Pim | [pandan-pim.md](pandan-pim.md) (v2-rigg i `assets/karaktarer/pandan-pim/premium/`) |
 | Tvättbjörnen Tilda | [tvattbjornen-tilda.md](tvattbjornen-tilda.md) (v2-rigg i `assets/karaktarer/tvattbjornen-tilda/premium/`) |
+| Valen Vilma | [valen-vilma.md](valen-vilma.md) (v2-rigg i `assets/karaktarer/valen-vilma/premium/`, Kritans ABC V; heter "valen") |
+| Wapitin Wille | [wapitin-wille.md](wapitin-wille.md) (v2-rigg i `assets/karaktarer/wapitin-wille/premium/`, Kritans ABC W; heter "wapitin") |
 | Blå dinon | [dinon-bla.md](dinon-bla.md) (v2-rigg i `assets/karaktarer/dinon-bla/premium/`; inget eget namn, heter "blå dinon") |
 | Röda dinon | [dinon-rod.md](dinon-rod.md) (v2-rigg i `assets/karaktarer/dinon-rod/premium/`; inget eget namn, heter "röda dinon") |
 
@@ -59,6 +61,9 @@ För gamla visor som handlar om barn. Sången får säga deras namn, eftersom de
 | Clownen Kalle | [clownen-kalle.md](clownen-kalle.md) (mjuk tygclown, Kritans ABC C; heter "clownen") |
 | Citronen Cilla | [citronen-cilla.md](citronen-cilla.md) (stående citron utan armar, Kritans ABC C sedan 2026-11-25; heter "citronen") |
 | Ormen Olle | [ormen-olle.md](ormen-olle.md) (riggen godkänd 2026-12-05, Kritans ABC O; heter "ormen") |
+| Åsnan Åke | [asnan-ake.md](asnan-ake.md) (Flow-bilden vald 2026-12-06, Kritans ABC Å; heter "åsnan") |
+| Älgen Ella | [algen-ella.md](algen-ella.md) (Flow-bilden vald 2026-12-06, Kritans ABC Ä; heter "älgen") |
+| Ödlan Örjan | [odlan-orjan.md](odlan-orjan.md) (Flow-bilden vald 2026-12-06, Kritans ABC Ö; heter "ödlan") |
 | Jordgubben Jossan | [jordgubben-jossan.md](jordgubben-jossan.md) (stående jordgubbe utan armar, Kritans ABC J; heter "jordgubben") |
 
 ## Fordon

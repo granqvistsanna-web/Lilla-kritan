@@ -1,0 +1,55 @@
+p-hej-hej-kort  [warm] Hej hej!
+p-kritan-ritar  [warm] Titta! Kritan ritar en bokstav.
+p-bokstaven-u  [happy] Bokstaven U!
+n-hej-u  [warm] Hej på dig, U!
+n-ska-vi-leka  [curious] Ska vi leka tillsammans, U?
+n-ja-vad-kul  [happy] Ja! Då börjar vi!
+n-vad-ritar-nu  [curious] Vad ritar kritan nu?
+p-hmm  [curious] Hmm …
+p-vem  [curious] Vem är det?
+p-uggla  [happy] En uggla!
+p-uggla-u  [warm] Uggla börjar på U!
+n-hej-ugglan  [warm] Hej hej, ugglan!
+n-bullar  [curious] Titta, bullar!
+n-vill-baka  [warm] Ugglan vill baka.
+n-maste-varma  [curious] Men bullarna måste bli varma.
+n-rita-varmt  [playful] Kritan, kan du rita något varmt?
+n-vad-sa-du  [curious] Vad säger du, ugglan?
+n-maste-u  [curious] Ska det börja på U?
+n-kan-du-kritan  [playful] Hörde du det, kritan?
+p-vad-blir  [curious] Vad blir det?
+p-sol  [curious] Sol?
+p-en-sol  [surprised] Oj, en sol!
+n-busiga  [laughs] Ha ha! Busiga kritan!
+n-sol-baka  [warm] Solen är varm, men den kan inte baka!
+p-sol-inte  [warm] Sol börjar inte på U.
+p-hej-da-solen  [warm] Hej då, solen!
+p-engang  [happy] Vi provar igen!
+n-varmt-u  [playful] Något varmt, på U, tack!
+p-ugn  [happy] En ugn!
+p-ocksa-ugn  [warm] Ugn börjar också på U!
+n-in-i-ugnen  [happy] In i ugnen!
+n-vaxer  [curious] Bullarna växer!
+n-pling  [happy] Pling! Nu är de klara.
+n-doftar  [warm] Mmm, vad det doftar!
+n-tack  [happy] Tack, kritan!
+n-nagon-kommer  [curious] Titta! Någon kommer.
+p-utter  [happy] En utter!
+p-ocksa-utter  [warm] Utter börjar också på U!
+n-hej-uttern  [warm] Hej, uttern!
+n-doftade  [warm] Uttern kände att det doftade gott.
+n-varsagod  [warm] Varsågod, uttern!
+n-mums  [happy] Mums!
+n-ater-bullar  [warm] Ugglan och uttern äter bullar.
+p-nuleker  [happy] Nu leker vi med klossarna!
+n-titta-noga-1  [curious] Titta noga på ugglan.
+n-var-ar-ugglan  [curious] Var är ugglan nu?
+n-dar-ar-den  [happy] Där är ugglan!
+p-entill  [curious] Här kommer en kloss till!
+p-vilken  [curious] Vilken kloss ska bort?
+p-inte-u  [curious] Vilken börjar inte på U?
+n-tre-pa-u  [warm] Uggla, ugn, utter.
+p-alla-u  [happy] Alla tre börjar på U!
+p-nu-dansar  [happy] Nu blir det disco!
+n-ugglan-dansar  [happy] Titta, ugglan dansar!
+p-hej-da-slut  [warm] Hej då! Vi ses!

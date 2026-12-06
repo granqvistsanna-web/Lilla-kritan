@@ -23,7 +23,7 @@
 24-ja-dar  [happy] There it is! Behind the kitty!
 25-grav-grav  [happy] Dig… dig… a present!
 26-sa-manga  [surprised] Oh my, so many presents!
-27-kritan-ritar-igen  [happy] Look! The crayon is drawing again!
+27-kritan-ritar-igen  [happy] Look! The crayon is drawing again.
 28-en-pulka  [happy] A sled! Here you go, little kitty.
 29-tack-kritan  [happy] Thank you, crayon!
 31-dra-hem  [cheerful] Time to pull the presents home!

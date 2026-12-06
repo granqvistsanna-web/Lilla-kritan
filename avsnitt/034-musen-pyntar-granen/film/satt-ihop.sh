@@ -12,7 +12,7 @@ cd "$(dirname "$0")/.."
 X=""; [ "$1" = --en ] && X=-en
 UT=${UT:-film/avsnitt-034$X.mp4}   # UT=film/avsnitt-034-forhand.mp4 för en förhandsvisning
 INTRO=../../produktion/youtube/bilderbok-intro-jul   # julintrot "Djuren hittar på!" som 035 och 040 (Sanna 2026-11-21: "add julkal intro")
-IN_FIL=$INTRO/intro; [ -n "$X" ] && IN_FIL=../../produktion/youtube/bilderbok-intro/intro-en-musen-mille
+IN_FIL=$INTRO/intro; [ -n "$X" ] && IN_FIL=../../produktion/youtube/bilderbok-intro/intro-en-jul-musen-mille   # julversionen av Little Animal Stories! (2026-12-06)
 PREN=../../produktion/youtube/prenumerera/prenumerera-en
 test -f $IN_FIL.mp4 && test -f $IN_FIL-effekter.wav || { echo "introt saknas: $IN_FIL" >&2; exit 1; }
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }

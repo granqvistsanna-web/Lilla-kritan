@@ -1,0 +1,9 @@
+x-glad  [happy] Ve!
+x-halsar  [warm] Ve-e!
+x-ja  [happy] Ve! Ve!
+x-nej  [gently] Ve-e.
+x-undrar  [curious] Ve?
+x-hejda  [cheerful] Ve! Ve!
+p-v-v-val  [playful] V, v, val!
+p-v-v-vattenkanna  [playful] V, v, vattenkanna!
+p-v-v-vattenmelon  [playful] V, v, vattenmelon!

@@ -127,6 +127,13 @@ for (const r of RADER) r.d = r2(r.d);
 export const PAUS_EN = 0.6;
 export const SLAG_EN = { '1': 0.4, '2': 0.4, '3': 0.6, '4': 0.6, '5': 0.6, '6': 0.6, '12': 0.6, '13': 0.6, '14': 0.6, '15': 0.6, '16': 0.4,
   '17': 0.4, '18': 0.6, '20': 0.4, '21': 0.4, '22': 0.6, '24': 0.4, '26': 0.4, '28': 0.4 };
+// EN-QA 2026-12-06 (film/qa-en-rapport.md): bara ljudtider, bilden är densamma. Rad 4: huttrandet först, Shannys "Brrrr! A little chilly?"
+// 1,6 s in (förut 0,8, över huttra) och kattens oj-mjau efter frågan (förut mitt i "Brrrr"). Rad 6: "Uh-oh…" 1,6 s in, efter brr (förut 0,9,
+// över brr-svansen), "Hmm… what can we do?" 0,2 s senare så att pausen mellan dem är kvar. Rad 22: "Hmm… what can we do?" 0,4 s senare, så att kattens frågande mjau får luft (0,2 → 0,6 s). Rad 26: fågelns
+// pip när den lutar huvudet på paketen (DRAR.dra + 3,7), inte över Shannys "…home!".
+if (EN) { const R = Object.fromEntries(RADER.map(r => [r.id, r]));
+  R['4'].malin = [[7, 1.6]]; R['4'].ljud = [['huttra/huttra-1', 0.2], ['mjau-oj/mjau-oj-2', 5.3]];
+  R['6'].malin = [[9, 1.6], [10, r2(2.1 + L(9))]]; R['22'].malin[1][1] = r2(1.7 + L(26)); R['26'].ljud[1][1] = r2(DRAR.dra + 3.7); }
 if (EN) for (const r of RADER) {
   if (r.id === '9') { r.malin = []; r.d = 1.8; continue; }
   if (r.malin && !['01a', '01b', '01c', '7a', '23a'].includes(r.id)) r.d = r2(r.d + PAUS_EN + (SLAG_EN[r.id] || 0));

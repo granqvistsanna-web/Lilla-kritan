@@ -13,6 +13,75 @@ Första provet av den nya räkneformen (Sanna 2026-12-05: *"current räkna is to
 | 6a · Stillbilder | omgång 4 kollade av Claude (se nedan). Omgång 3 (5/12 kväll): fåglarna landar och räknas i trädet (närbild), hej då med kaninen och fåglarna i bild, "Hur många knappar ska snögubben få?" före ritandet, närbilder i introt, snöhögen med knappen längre bort, lätt snöfall, fyra granar till. Snöflingorna att räkna provades och togs bort ("not very clear"). Omgång 2 (16:9, intro, räknaren, fåglarna) var godkänd | `scen/` |
 | 6b · Förhandsvisning | ⏳ väntar på Sanna: omgång 4, 16:9 `--snabb`, 110,3 s, första räkningen (rad `rita`) börjar 29,1 s. Förra versionen i `scen/aldre/scen-fore-ideer.mp4`. Omgång 3: ca 100 s, kaninens ljud ett i taget (aldrig ovanpå varandra eller under Malin). Omgång 2 (85,4 s) var godkänd | `scen/scen.mp4`, `scen/scen-qa.jpg` |
 
+## Omgång 5 (förslag 6/12): mindre räkning, mer berättelse
+
+**Byggd 6/12 (Sanna: "Yes, record and build").** Rösten: 14 nya repliker i [`rost-5.txt`](rost-5.txt), v4, Malin, whisper rätt på alla (38 ändrad till *"Där kommer en fågel!"*: *"Där kommer en!"* hördes som *"Där kommer den!"*). Fågelns hesa krr är `fagel-hes/fagel-hes-1` (ur `fagel-pip-4`, sänkt, tremolo, filtrerad). Scenen: raderna `hurmanga`, `hopp`, `hoppsan`, `gissa`, `fyra`, `var`, `dar`, `fem2`, `faglar`, `igen` och snöhögen är borta; nya rader `fagel`, `ledsen`, `ropa`, `kanin`, `pipa`, `blasa`, `svar`, `familj`, `fira`. 110,8 s. Förra filmen i `scen/aldre/scen-omgang4.mp4`, koden i git.
+
+Valt utan att fråga (ändras om Sanna vill): **pipan** är en vanlig röd visselpipa (munstycke, rund kropp, mörkt fönster) i halsdukens röda, ritad i kod; **titeln** är kvar; **ploppet och ekot** är borta helt.
+
+Sanna 6/12: *"videos with too much focus on counting my child loose interest … tone down counting and add more plot lines. maybe bird feels lonely and need to call family but has a sore throat so kritan draws something that makes bird noise so 4 more birds come and bunny celebrate"*.
+
+**Vad som ändras.** Knapparna räknas **en gång** (kritan ritar dem, räknaren i hörnet). Ploppet, gisspausen, omräkningen till fyra och hämtningen av knappen (raderna `hurmanga`, `hopp`, `hoppsan`, `gissa`, `fyra`, `var`, `dar`, `fem2`, ca 50 s) tas bort. I stället kommer **fågelns berättelse**: en liten fågel är ensam, vill ropa på sin familj men har ont i halsen, kritan ritar en pipa som låter som en fågel, fyra fåglar kommer och alla firar. Fåglarna räknas inte ord för ord: de kommer en i taget (*"En till!"*) och talet sägs en gång på slutet (*"Fem fåglar!"*). Räknaren i hörnet syns bara för knapparna.
+
+**Kärnan**
+
+| | |
+|---|---|
+| **Figurer** | kaninen, den lilla blå fågeln (2 figurer), snögubben (sak), fyra fåglar till (flocken, som i omgång 4) |
+| **Problem 1 (litet)** | snögubben har inga knappar → kritan ritar fem, vi räknar en gång |
+| **Problem 2 (berättelsen)** | fågeln är ensam och kan inte ropa, den har ont i halsen |
+| **Kritan hjälper** | ritar en liten pipa, kaninen blåser, det låter som en fågel |
+| **Det roliga** | kaninen försöker ropa själv men låter som en kanin; fågelns hesa lilla pip |
+| **Talet** | fem, men som en del av berättelsen: fem knappar, fem fåglar |
+
+**Så går det till (ca 100 s, tiderna räknas ur raderna)**
+
+| Rad | Bild | Malin |
+|---|---|---|
+| oppna | Boken öppnas | – |
+| hej, gjort, fin | Som omgång 4 | Hej kaninen! · Har du gjort en snögubbe? · Vad fin! |
+| inga, prat, bra | Som omgång 4 | Oj! Snögubben har inga knappar. · Vad sa du? … Ska du sätta på knappar nu? · Ja, bra idé! |
+| rita, fem | Kritan kommer direkt (ingen fråga om antalet), ritar fem knappar, räknaren 1–5 | Ett. Två. Tre. Fyra. Fem. · Fem knappar! |
+| fagel | Den lilla blå fågeln landar på snögubbens pinnarm. Kaninen och snögubben tittar | **Oj, vem är det?** · **Hej, fågeln!** |
+| ledsen | Närbild: fågeln sitter hopkrupen och tittar mot det tomma trädet | **Är fågeln ledsen?** … **Fågeln är ensam. Den vill ha sin familj.** |
+| ropa | Fågeln öppnar näbben: bara ett litet hest *krr* | **Ska du ropa på dem?** … (krr) … **Oj! Fågeln har ont i halsen.** |
+| kanin | Kaninen sträcker på sig och ropar: ett kaninljud. Fågeln tittar förvånat | **Det låter som en kanin!** |
+| pipa | Kaninen tittar upp, kritan kommer och ritar en liten pipa (kritan-ritar.js), kaninen tar den | **Kritan ritar en pipa!** |
+| blasa | Kaninen blåser: *pip-pip!* Fågeln piggnar till | **Pip-pip! Den låter som en fågel!** |
+| svar | Tyst en stund … ett pip långt borta. Alla tittar mot trädet | **Oj! Någon svarar!** |
+| familj | Klipp till trädet. Fyra fåglar landar en i taget, var och en piper, den lilla fågeln hoppar gladare för varje | **Där kommer en!** · **En till!** · **En till!** · **En till!** · **Hela familjen!** · Fem fåglar! |
+| fira | Den lilla fågeln flyger till de andra. Kaninen skuttar och klappar, fåglarna kvittrar och viftar, snögubben blinkar. Knappen vickar men sitter kvar (ekot) | **Nu är fågeln inte ensam.** |
+| hejda, stang | Alla i bild | Hej då, snögubben! · Hej då, kaninen! Hej då, fåglarna! |
+
+**Malins nya repliker (v4, en fil per replik med `eleven-repliker.py`)**
+
+```
+28-vem-ar-det  [curious] Oj, vem är det?
+29-hej-fageln  [warm] Hej, fågeln!
+30-ar-fageln-ledsen  [curious] Är fågeln ledsen?
+31-fageln-ar-ensam  [warm] Fågeln är ensam. Den vill ha sin familj.
+32-ska-du-ropa  [curious] Ska du ropa på dem?
+33-ont-i-halsen  [surprised] Oj! Fågeln har ont i halsen.
+34-later-som-en-kanin  [happy] Det låter som en kanin!
+35-kritan-ritar-pipa  [happy] Kritan ritar en pipa!
+36-later-som-en-fagel  [happy] Pip-pip! Den låter som en fågel!
+37-nagon-svarar  [surprised] Oj! Någon svarar!
+38-dar-kommer-en  [happy] Där kommer en!
+39-en-till  [happy] En till!
+40-hela-familjen  [happy] Hela familjen!
+41-inte-ensam  [warm] Nu är fågeln inte ensam.
+```
+
+Återanvänds: 01, 02–07, 15–21, 23, 25. Används inte längre: 08–14, 22, 24, 26, 27 (filerna ligger kvar).
+
+**Ljud:** fågelns hesa *krr* (`fagelunge-pip` sänkt och dämpat, annars en ny effekt), pipan (`pip`), svaret långt borta (`fagel-pip` lågt), flocken (`fagel-pip`, `fagelkvitter`), kaninens rop ur kaninens egna ljud. Ett ljud i taget, aldrig under Malin.
+
+**Öppet (Sannas val)**
+
+1. **Pipan** är ny rekvisita: en liten visselpipa som kritan ritar i kod. Vanlig visselpipa, eller formad som en liten fågel?
+2. **Titel**: behålla *Snögubbens knappar*, eller *Fågeln som var ensam* / *Snögubben och fåglarna*, nu när fåglarna är berättelsen?
+3. Ska ploppet (knappen som ramlar av) bort helt, eller vara kvar som ett kort skämt utan omräkning?
+
 **Sannas ändringar 5/12 kväll (omgång 3):** *"lots of overlapping bunny sound effects"* → ett kaninljud i taget, efter Malin; *"zoom in more on birds … birds sitting in tree and not fly in spot"* → fåglarna landar på grenarna och räknas i en närbild på trädet; *"hej då bunny and birds too"* → Malin säger *"Hej då, kaninen! Hej då, fåglarna!"*, alla i bild, fåglarna viftar med vingarna; *"ask bunny how many knappar ska snögubben få?"* → ny rad före kritan; *"another counting element?"* → fem snöflingor på granen, sedan bort igen (*"snowflakes are not very clear, lets skip it"*); *"place stone further away for better composition"* → snöhögen med knappen längre till höger, kaninen går dit; *"add light falling snow"* → 70 flingor över hela uppslaget; *"more green trees to bg"* → fyra granar till, två vid varje sida. Kontaktarket en bild per rad (`kontaktark-rader.jpg`) är från omgång 2.
 
 **Omgång 4 (5/12 natt), Sannas val *"1–6 and 8"*** av huvudsessionens åtta idéer efter förhandsvisningen (7, handen med fingrar, valdes bort):

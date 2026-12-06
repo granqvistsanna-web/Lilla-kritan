@@ -188,7 +188,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Spaden | [spade.md](spade.md) | Julkalendern 2026 (lucka 7) |
 | Paketlocket | [paketlock.md](paketlock.md) | Julkalendern 2026 (lucka 24) |
 | Säcken med paket | [sack-paket.md](sack-paket.md) | Julkalendern 2026 (lucka 5) |
-| Snögubben | [snogubbe.md](snogubbe.md) | Julkalendern 2026 (lucka 8) |
+| Snögubben | [snogubbe.md](snogubbe.md) | Julkalendern 2026 (lucka 8), Kritans ABC: Y (med pinnarmar) |
 | Snöbollen | [snoboll.md](snoboll.md) | Julkalendern 2026 (lucka 8) |
 | Moroten | [morot.md](morot.md) | Julkalendern 2026 (lucka 8), 068 |
 | Fröpåsen med morot | [fropase-morot.md](fropase-morot.md) | 068 |
@@ -281,3 +281,13 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Pingvinen (ABC) | [pingvin.md](pingvin.md) | Kritans ABC: P (recept 3) |
 | Quilten (ABC) | [quilt.md](quilt.md) | Kritans ABC: Q (recept 3) |
 | Quetzalen (ABC) | [quetzal.md](quetzal.md) | Kritans ABC: Q (recept 3) |
+| Åran (ABC) | [ara.md](ara.md) | Kritans ABC: Å (recept 3) |
+| Ålen (ABC) | [al-abc.md](al-abc.md) | Kritans ABC: Å (recept 3) |
+| Äppelkakan (ABC) | [appelkaka.md](appelkaka.md) | Kritans ABC: Ä (recept 3) |
+| Ön (ABC) | [o-abc.md](o-abc.md) | Kritans ABC: Ö (recept 3) |
+| Vaxkritan (ABC) | [vaxkrita.md](vaxkrita.md) | Kritans ABC: X (recept 3) |
+| Kexet (ABC) | [kex.md](kex.md) | Kritans ABC: X (recept 3) |
+| Yllemössan (ABC) | [yllemossa.md](yllemossa.md) | Kritans ABC: Y (recept 3) |
+| Yllevantarna (ABC) | [yllevante.md](yllevante.md) | Kritans ABC: Y (recept 3) |
+| Zeppelinaren (ABC) | [zeppelinare.md](zeppelinare.md) | Kritans ABC: Z (recept 3) |
+| Zucchinin (ABC) | [zucchini.md](zucchini.md) | Kritans ABC: Z (recept 3) |

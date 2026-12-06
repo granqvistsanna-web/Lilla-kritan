@@ -43,9 +43,10 @@ const RIGG = { 'arm-l': [420, 700], 'arm-r': [620, 700], 'leg-l': [442, 960], 'l
 // Den öppna munnen sitter under näsan (MY 20).
 // Ormen: huvudet x 335–695, y 148–433 (nosen åt vänster), halsen ner till ringarna, ringarna y 600–973. Ansiktet på huvudet.
 // Ormen (1024-rutan, bilden 674 × 871 lagd i (175, 123)): huvudet x 335–695, y 148–433, nosen åt vänster; ringarna till y 973.
-const OGON = [[468, 292], [582, 288]], KINDER = [[430, 342], [620, 338]], FOTTER = 973, MY = 78, MUNX = 0.9, MUN = [522, -178];   // MUN: munnens x och hur mycket högre än citronens den sitter
+const PROV = new URLSearchParams(location.search).get('prov');   // prov: ormansikte, ögonen högt, långt flin längs käken, näsborrar
+const OGON = PROV ? [[452, 252], [568, 246]] : [[468, 292], [582, 288]], KINDER = PROV ? [[414, 326], [608, 342]] : [[430, 342], [620, 338]], FOTTER = 973, MY = 78, MUNX = 0.9, MUN = [522, -178];   // MUN: munnens x och hur mycket högre än citronens den sitter
 // kawaii (som mors): ögonen 1,4 × 1,5, lite isär och lägre; kinderna lägre och längre ut.
-const KAWAII = { ogon: [[462, 300], [590, 296]], skala: [1.35, 1.45], kinder: [[424, 350], [628, 346]] };
+const KAWAII = PROV ? { ogon: [[448, 258], [574, 252]], skala: [1.35, 1.45], kinder: [[410, 332], [612, 348]] } : { ogon: [[462, 300], [590, 296]], skala: [1.35, 1.45], kinder: [[424, 350], [628, 346]] };
 const LINJE = '#2a1d1a', MUNLINJE = '#2a1d1a', MUNFARG = '#7a2a1c', KIND = '#ec8f96', NASA = '#df5d55';
 
 // Alla uttryck har samma parametrar, så att de går att blanda. Det som inte anges är neutralt.
@@ -146,15 +147,17 @@ function figur(x, y, skala) {                 // clownen med fötterna i (x, y)
     ${del('arm-l2', 'arm-l')}${del('arm-r2', 'arm-r')}${del('arm-l')}${del('arm-r')}
     <g class="kropp"><image href="cut/ormen-body.png" width="1024" height="1024"/>
     <g class="drag">
-    ${KINDER.map(([x, y]) => `<ellipse class="kind" cx="${x}" cy="${y}" rx="33" ry="28" fill="${KIND}"/>`).join('')}
+    ${KINDER.map(([x, y]) => `<ellipse class="kind" cx="${x}" cy="${y}" rx="${PROV ? 25 : 33}" ry="${PROV ? 20 : 28}" fill="${KIND}"/>`).join('')}
     ${OGON.map((_, i) => { const o = i ? 1 : -1; return `<g class="oga">
       <clipPath id="lock-${id}-${i}"><path class="lockklipp" d="M-40 -25 H40 V60 H-40Z"/></clipPath>
-      <g clip-path="url(#lock-${id}-${i})"><ellipse rx="17" ry="25" fill="${LINJE}"/><circle class="glans" cx="-6" cy="-10" r="6" fill="#fff"/>
+      <g clip-path="url(#lock-${id}-${i})"><ellipse rx="${PROV ? 20 : 17}" ry="${PROV ? 28 : 25}" fill="${LINJE}"/><circle class="glans" cx="-6" cy="-10" r="6" fill="#fff"/>
         <g class="glans-k" opacity="0"><circle cx="-5.3" cy="-9.9" r="7" fill="#fff"/><circle cx="5.6" cy="9.4" r="2.5" fill="#fff"/></g></g>
       <path class="lock" fill="none" stroke="${LINJE}" stroke-width="6" stroke-linecap="round"/></g>
       <path class="glad" d="M-20 6 Q0 -18 20 6" fill="none" stroke="${LINJE}" stroke-width="7" stroke-linecap="round"/>
       <path class="sov" d="M-19 -2 Q0 14 19 -2" fill="none" stroke="${LINJE}" stroke-width="6" stroke-linecap="round"/>
       <path class="bryn" d="M-16 3 Q0 -6 16 3" fill="none" stroke="${LINJE}" stroke-width="6" stroke-linecap="round"/>`; }).join('')}
+    ${PROV ? '<g fill="#2a1d1a" opacity="0.8"><ellipse cx="358" cy="314" rx="4.5" ry="7" transform="rotate(-18 358 314)"/><ellipse cx="380" cy="308" rx="4.5" ry="7" transform="rotate(-12 380 308)"/></g>' : ''}
+    ${PROV ? '<path class="ormtunga" d="M354 352 Q338 356 322 354 L308 344 M322 354 L308 364" fill="none" stroke="#e0607a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>' : ''}
     <g class="munnen"><path class="mun" fill="${MUNFARG}"/>
     <g fill="none" stroke="${MUNLINJE}" stroke-width="5" stroke-linecap="round"><path class="le"/></g></g>
     </g></g>${del('leg-l')}${del('leg-r')}${del('arm-l', 'arm-l-fram')}${del('arm-r', 'arm-r-fram')}${del('arm-l', 'arm-l-klapp')}${del('arm-r', 'arm-r-klapp')}
@@ -251,15 +254,22 @@ function rita(fig, f, p = POSE0) {
     bryn[i].setAttribute('transform', `translate(${x + f.titt[0]} ${y + dy + 0.5 * f.titt[1] - 52 - 30 * (oy - 1) + f.brynY[i]}) rotate(${s * f.brynV})`);
     bryn[i].setAttribute('opacity', f.bryn);
   });
-  alla('.kind').forEach(c => c.setAttribute('opacity', f.kind));
+  alla('.kind').forEach(c => c.setAttribute('opacity', PROV ? 0 : f.kind));
+  if (PROV) q('.ormtunga').setAttribute('opacity', f.streck > 0.5 && !f.mun[0] && f.le > 0.5 ? 1 : 0);
 
   // Ormens mun: ett litet leende under ögonen, MUN[1] px högre än citronens.
-  const cx = MUN[0] + f.leX, b = f.leBred, le = f.le, ey = 542 + MUN[1] - 10 * le;
+  const cx = (PROV ? 438 : MUN[0]) + f.leX, b = f.leBred, le = f.le, ey = 542 + MUN[1] - 10 * le;
   q('.le').setAttribute('d', `M${cx - 24 * b} ${ey} Q${cx} ${532 + MUN[1] + 28 * le} ${cx + 24 * b} ${ey}`);
+  if (PROV) {   // flinet: från nosens framkant, kort, med en uppåtböjd ände
+    const k = f.le, bb = f.leBred, ax = 350 + f.leX, ay = 350, bx = 512 + f.leX + 40 * (bb - 1), by = 364;
+    q('.le').setAttribute('d', `M${ax} ${ay} C${ax + 50} ${ay + 34 * k} ${bx - 36} ${by + 18 * k} ${bx} ${by} q6 ${-4 * k} ${8 * Math.sign(k || 1)} ${-12 * k}`); }
   q('.le').setAttribute('opacity', f.streck);
-  const [rx0, ry, d, my0] = f.mun, rx = rx0 * MUNX, my = my0 + MY + MUN[1], h = ry * 4 / 3, topp = h * (1 - d);
+  const [rx0, ry, d, my0] = f.mun, rx = rx0 * MUNX * (PROV ? 1.5 : 1), my = PROV ? my0 - 462 + 372 : my0 + MY + MUN[1], h = ry * 4 / 3, topp = h * (1 - d);
   q('.mun').setAttribute('d', `M${cx - rx} ${my} C${cx - rx} ${my - topp} ${cx + rx} ${my - topp} ${cx + rx} ${my}
     C${cx + rx} ${my + h} ${cx - rx} ${my + h} ${cx - rx} ${my}Z`);
+  if (PROV && rx0 > 0 && d >= 0.5) {   // öppet flin: överkanten följer flinet, underkanten buktar ner
+    const w = 28 + rx0 * 1.5, ty = 362, dj = Math.min(28, ry * 1.15);
+    q('.mun').setAttribute('d', `M${cx - w} ${ty - 8} Q${cx} ${ty + 16} ${cx + w} ${ty - 6} Q${cx + w * 0.4} ${ty + 16 + dj} ${cx} ${ty + 14 + dj} Q${cx - w * 0.5} ${ty + 14 + dj} ${cx - w} ${ty - 8}Z`); }
   kansloRita(fig, f);   // tungan och tårarna (Känslor i verktyg/rigg-motor.js)
   huvud(fig, p);   // skakar på huvudet / nickar: skak och nick i posen (verktyg/rigg-motor.js)
 }

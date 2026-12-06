@@ -8,6 +8,8 @@
 
 **F:s tillägg (2026-11-30), i alla nya bokstäver:** danssången, frågan sent i teckningen, närbild på viskningen, märket som tittar på klossarna i muren, discokulan som snurrar och slutet där versalen och gemenen står på klossarna. Vad som redan finns i G och vad som tas ur F står i *Kopiera ur F*.
 
+**Sannas ändringar 2026-12-06, i alla nya bokstäver (förlaga: L):** muren har en tydligare väg in för den udda (se *Muren, replik för replik*), och discot går på instrumentalen utan sång, i en enda bild med bokstäverna först i slutet, och kompisen dansar ett nytt steg per fras (se *Discot på instrumentalen*). A–J behåller sina sånger.
+
 **Sannas ändringar 2026-11-30 (kväll), i alla nya bokstäver:** den udda klossen landar inte alltid uppe till höger i muren (se *Den uddas plats byts*), och kompisen hoppar ur sin kloss på sångens första slag, så att den dansar ca 1,7 s längre innan bokstäverna tar över (se *Discot i sången*). Koden finns i G, H och I (`UDDA` och `UR`).
 
 **Sannas ändringar 2026-11-20, med i alla:** kritan ritar bara konturen och bilden fylls i inifrån, introt är ca 4 s kortare, introts kloss har rundare kanter, och katten och ekorren är nya bilder ur Flow: vanliga små djur från sidan, inte figurer på två ben.
@@ -46,8 +48,8 @@ Varje bokstav fylls i med en mening:
 | 4 | Kritan ritar fel | Kritan ritar den udda saken med samma slag (hmm, frågan, pausen, svaret, *"Katt? En katt!"*). Kompisen blir förvånad i närbild. *"Ha ha! Busiga kritan! Katt börjar inte på E."* Den udda går ut, kompisen vinkar: *"Hej då, katten!"* |
 | 5 | Ord 2 | *"En gång till!"* *"En kompis på bokstaven E, tack!"* Kritan ritar ord 2 till höger om kompisen (`RITA`). Kompisen tittar nyfiket medan kritan ritar och jublar på svaret (*"E, e, ekorre!"*). Kompisen vinkar, *"Hej, ekorren! Vill du leka med elefanten?"*, och ord 2 svarar genom att hoppa. Sedan gör de **en sak tillsammans** (se menyn), en i taget och sedan båda: *"Hopp, hopp, hopp!"* |
 | 6 | Ord 3 | En liten ny vilja (*"Oj. Ekorren är hungrig."*), Malin ber kritan igen (*"Kritan, rita något gott!"*), kritan ritar ord 3 mitt emellan dem, och saken går dit den behövs (*"Varsågod, ekorren!"*, *"Mums!"*, *"Nu är ekorren mätt och glad."*). Kompisen jublar i närbild. |
-| 7 | Vilken ska bort? | *"Nu leker vi!"* Tre bildklossar poppar fram mitt på golvet och var och en hoppar in på sin platta. Blandningen följs som en lek (*"Titta noga. Var är elefanten?"* och *"Där är den!"* när kompisens kloss hoppar; kompisens kloss slutar inte alltid i mitten, platsen byts mellan bokstäverna; den udda landar inte heller alltid på samma plats i muren, `UDDA`), sedan muren och **en** runda, som i recept 1. **Liv i muren** (Sanna 2026-11-20): kompisen på sin kloss vänder sig mot klossen Malin säger (`tittaMot()`: åt sidan, neråt eller snett) och jublar på sitt eget ord. Medan Malin frågar och barnet tänker ser kompisen sig om, en kloss i taget, klossen den tittar på nickar fram, och kameran kryper sakta närmare (1,3 till 1,42). |
-| 8 | Disco och hej då | Som i recept 1, med tre klossar: kompisen hoppar ur sin kloss och dansar stor, de två andra snurrar en i taget, och Malin säger vem som dansar och snurrar efter varje snurr. **Sedan F (2026-11-30): danssången i discot, bokstaven dansar och filmen slutar på sången, se *Danssången* nedan.** Före *"Alla börjar på bokstaven E."* hoppar klossarna på sina ord: *"Elefant, ekorre, ekollon."* Klossarna är ca 30 % större än i recept 1 (rad 240, mur 300, slutrad 290, disco 230; muren högst 300, annars klipps toppen i zoomen). Golvet är ett riktigt dansgolv: nästan täta pastellrutor över mörka fogar, och de tända lyser upp mot vitt. Discokulan är silver (`filter: url(#silver)` på 005:s rosa kula). Pyramid med kompisen överst, sedan slutet i *Danssången*. |
+| 7 | Vilken ska bort? | *"Nu leker vi med klossarna!"* Tre bildklossar poppar fram och blandas som en gömlek (*"Titta noga på …"*, *"Var är … nu?"*, *"Där är …!"*), se *Gömleken i blandningen*. Sedan muren och **en** runda där kritan smyger in det den ritade fel: se *Muren, replik för replik*. Kompisen lever i muren: den tittar mot klossen Malin säger (`tittaMot()`) och ser sig om, en kloss i taget, medan barnet tänker. |
+| 8 | Disco och hej då | Klossarna hoppar på sina ord (*"Elefant, ekorre, ekollon."*, *"Alla tre börjar på E!"*), *"Nu blir det disco!"*, och discot går på instrumentalen i **en** bild: kompisen hoppar ur sin kloss och dansar ett nytt steg per fras, klossarna snurrar och bygger pyramiden. Bokstäverna kommer först i slutet, i lila. Se *Discot på instrumentalen*. Golvet är ett riktigt dansgolv (nästan täta pastellrutor), discokulan är silver och snurrar som ett klot. |
 
 Slagen per ord är desamma som i recept 1. Skillnaden är vad som händer mellan dem.
 
@@ -146,7 +148,7 @@ Allt här finns i B och har förts in i A, D och E. Den som kopierar B får det 
 
 **Det felritade djuret syns mot väggen.** En vit ko försvann mot den vita väggen. Välj en bild med kontrast (B: en beige ko med stora svarta fläckar, `rekvisita/ko-abc`, gjord i Flow) och låt kritan rita det som känns igen efter konturen: fläckarna, mulen och ögonen (Sanna, B 1:11: *"consider the contrast"*). Har det inga lösa ben går det ut vaggande.
 
-**Den udda i leken är det kritan ritade fel (Sanna 2026-11-26, efter C 2026-11-22: "det kan inte vara hund i varje video").** Dess kloss dunsar ner i muren och den går ut med sina egna repliker ur del 4, så det behövs inga nya bilder eller röster. Ingen hund i leken. I `runda` gäller `s.svar ??= 0`, `s.pa = [u - 0.46, u - 0.45]` och `s.syns ??=`, eftersom saken redan har synts.
+**Den udda i leken är det kritan ritade fel (Sanna 2026-11-26, efter C 2026-11-22: "det kan inte vara hund i varje video").** Dess kloss dunsar ner i muren och återanvänder sin bild, sitt ord (*"Katt?"*), sitt *"Katt börjar inte på E."* och sitt *"Hej då, katten!"* ur del 4, men **inte** överraskningsrepliken (*"Oj, en katt!"*): i muren är den ingen överraskning (2026-12-06). Ingen hund i leken. I `runda` gäller `s.svar ??= 0`, `s.pa = [u - 0.46, u - 0.45]` och `s.syns ??=`, eftersom saken redan har synts.
 
 **Den uddas plats byts (Sanna 2026-11-30: *"lands in different spots so it's not always the same"*).** I A–F landar klossen som ska bort alltid uppe till höger; G, H och I har de nya platserna i scenen. Nya bokstäver växlar mellan tre platser med `UDDA`, aldrig samma som bokstaven före:
 
@@ -268,7 +270,57 @@ Barnet hör ett glatt *E! E!* för rätt och ett mjukt *E-e.* för fel. I muren 
 
 **Bokstäver med två ljud (Sanna 2026-11-25):** bokstaven visar inte det andra ljudet. Orden väljs så att bokstaven bara har ett ljud i filmen: C har citron, cykel och cirkel (s-ljudet), och clownen gick bort. Gör likadant för G och K i liknande fall.
 
-## Danssången (Sanna 2026-11-30, förlaga: `abc-f-recept-3/`)
+## Muren, replik för replik (2026-12-06, förlaga: L)
+
+Förut kom den udda klossen från ingenstans, Malin sa *"Här kommer en kloss till!"* först när den redan landat, frågade två gånger (*"Vilken kloss ska bort? Vilken börjar inte på E?"*) och svarade *"Oj, en katt!"* om något alla redan sett. Nu är det kritan som busar igen, som i del 4:
+
+| Bild | Vem | Replik |
+|---|---|---|
+| Muren byggs; varje kloss hoppar på sitt ord (0,05 / 0,75 / 1,35 s in i repliken) | Malin | [warm] Elefant, ekorre, ekollon. *(samma fil som före discot, `n-tre-pa-<b>`)* |
+| Kritan glider in bredvid den tomma platsen i muren (`KVISA` med plats `[x3 + 280, y3 − 40]`) | Malin | [curious] Oj! Vad gör kritan? *(**ny**, `n-vad-gor-kritan`)* |
+| Kritan hoppar till (`kSvar 'hopp'`), klossen faller och dunsar ner, sakens läte, kompisen förvånad i närbild | | |
+| Kritan tittar in igen och vickar blygt (`kSvar 'busig'`) | Malin | [laughs] Ha ha! Busiga kritan! *(`n-busiga` ur del 4)* |
+| Klossarna nickar fram en i taget, kompisen tittar med | Malin | Elefant! · Ekorre! · Ekollon! · Katt? *(orden ur leken)* |
+| Kameran kryper närmare, kompisen ser sig om | Malin | [curious] Vilken börjar inte på E? *(bara den frågan)* |
+| Paus (`PAUS`) | | |
+| Den udda hoppar fram, pling | Bokstaven | `x-nej` *(svaret, först efter pausen)* |
+| | Malin | [warm] Katt börjar inte på E. |
+| Läte, den udda åker ut, kompisen vinkar | Malin | [warm] Hej då, katten! |
+
+- `p-entill`, `p-vilken` och `p-en-<udda>` i muren går bort (`p-en-<udda>` finns kvar i del 4). En ny Malin-fil per bokstav: `n-vad-gor-kritan` (samma text i alla).
+- Kritan ska synas efter sista strecket: `syns` i `rita()` gäller också `KVISA`-besök med sluttid. Ett besök kan ha egen plats (`[t0, t1, [x, y]]`). Kolla i en stillbild att kritan står bredvid den tomma platsen, inte vid bildkanten (kameran står på muren med zoom 1,3).
+- Koden: `runda()` i L (`forst`-grenen) och raden efter muren (`n-tre-pa-<b>`).
+
+## Discot på instrumentalen (2026-12-06, förlaga: L)
+
+**Ingen danssång i nya bokstäver.** Discot går på `assets/ljud/musik/disco-funkig.m4a` (98,35 BPM, 20,76 s), samma i alla bokstäver. Ingen ElevenLabs Music, inga `hej-<b>.m4a`. Bokstaven sjunger inte: märket i hörnet hoppar bara på fraserna.
+
+**`DISCO_TAKT`, instrumentalens egna sekunder** (mätt 2026-12-06; slag k = 0,10 + k · 0,610 s; fraser om 8 slag på 0,10 / 4,98 / 9,86 / 14,74 s, sista slaget 20,13 s). Skrivs in som `SANG` i scenen, utan omräkning:
+
+```js
+const B = 60 / 98.35, b = k => +(0.1 + k * B).toFixed(3);
+const SANG = { fil: 'assets/ljud/musik/disco-funkig.m4a', langd: 20.76, vol: 0.75,
+  intro: b(7), gunga: [b(8), b(13)], paus: b(15), hopp: [b(17), b(18), b(22)],
+  eko: [b(8), b(16)], lila: 48, bokstav: b(25), gemen: b(26), heja: [b(28), b(30), b(32)], sist: 20.13, slut: 20.76 };
+const SLAG = B / 2;   // scenens "slag" är ett halvt av instrumentalens
+```
+
+**En bild, inga korta klipp** (Sanna 2026-12-06: *"only show the letters at end scene or it will get too short cuts"*). Discot är en enda bild där bara kameran rör sig. Den gula bilden mitt i discot är borta (L: tom plats `[-2, -1, …]` i `FDANS`, så att lila fortfarande är `FDANS[1]`). Ett enda byte, till lila, på fjärde frasen.
+
+| Instrumentalen | Bild | Kompisen dansar |
+|---|---|---|
+| fras 1 (0,1–5,0 s) | hoppar ur sin kloss på första slaget, *"Titta, …n dansar!"*, lugn inåkning | **gung**: sidled 36 px, lutning 4°, tyngden ner på slaget |
+| fras 2, början (5,0–8,0 s) | närbild (`gunga`), stjärnregn | **huk**: sjunker ner på slaget, lutar åt andra hållet |
+| fras 2, slutet (8,0–9,3 s) | helbild igen | **klapp**: händerna möts på slaget |
+| 9,3–10,5 s | klossarna snurrar en i taget (`paus`) | **upp**: båda armarna upp, 56–62°, bakom kroppen |
+| fras 3 (10,5–14,7 s) | klossarna hoppar (`hopp[0]`), kompisen hoppar in i sin kloss (`hopp[1]`), pyramiden står på `hopp[2]` | |
+| fras 4 till slutet (14,7 s →) | lila: versalen hoppar på `bokstav`, gemenen poppar upp, båda hoppar på `heja`; på sista slaget (20,13 s, `VAN_T`) åker klossarna upp och slutet är som förut | |
+
+**Dansen** är 3c i lk-figur (006 v2) med ett nytt steg per fras: `DANS_STEG = [[0, 'gung'], [gunga[0], 'huk'], [gunga[1], 'klapp'], [paus, 'upp']]`, och stegen glider i varandra på 0,4 s. Koden står i `levande`-grenen `'dansa'` i L. Ingen snurrar, hoppen är lugna, armarna i en bit.
+
+## Danssången (A–J, Sanna 2026-11-30, förlaga: `abc-f-recept-3/`)
+
+*Gäller bara A–J, som redan har sina sånger. Nya bokstäver: se Discot på instrumentalen.*
 
 Discot har en kort sång om bokstaven, samma mall i alla bokstäver, och filmen slutar på den.
 
@@ -340,8 +392,8 @@ Replikerna `n-allt-for-idag`, `n-vad-kul` och snurr-replikerna behövs inte.
 ## Ny bokstav
 
 1. Fyll i meningen och välj handling ur tabellen.
-2. Kopiera `abc-g-recept-3/` (den har C:s, E:s och danssångens kod). Byt bokstavens drag och färg, bokstavens ansikte (`HUVUD`, mätt på den nya bokstaven), Olivias fem toner för den nya bokstaven, `SAKER` (kompisen, ord 2, ord 3, den som ritas fel, den udda i leken) och replikerna i `TAL`. **Byt gömlekens slutplats** (`START` och bytena, se *Gömleken i blandningen*): samma slutplats som bokstaven före är fel. G slutar till vänster, F och H till höger, A–E i mitten. **Byt också den uddas plats** (`UDDA`, se *Den uddas plats byts*), inte samma som i bokstaven före. Gör en kontur per bild med `kontur-bild.py`, och mät ögats plats i bilden. **Namnen `KS` och `KULA_F` är discokulans** (rad ca 785): ge kompisens skala ett eget namn (K: `KANS`). Med två `const KS` laddas sidan inte, och renderingen och `krock.mjs` stannar på *"Identifier 'KS' has already been declared"* (K, 2026-12-05).
-3. Skriv delarna 3–6 med `kanner`, `narbild`, `gissning` och `flytta`. Delarna 1, 2 och 7 är som de är. Del 8 (danssången, `SANG`, `FDANS`) följer med ur G; byt sångfil, tider, gemenens drag och ansiktets plats, och behåll `UR = [slag(0), slag(1)]`. Lägg till det som bara finns i F. **Finns inte danssången än** går discot på `disco-funkig.m4a` (som I, K och L). L räknar om J:s sångtider till instrumentalen (`su`, ett instrumentalslag på två sångslag) och är den bästa förlagan. Raden *"saknas: …/hej-x.m4a"* i renderingen betyder bara att sången inte finns än.
+2. Kopiera `abc-l-recept-3/` (sedan 2026-12-06: den nya muren och discot på instrumentalen; G har danssångens kod för A–J). Byt bokstavens drag och färg, bokstavens ansikte (`HUVUD`, mätt på den nya bokstaven), Olivias fem toner för den nya bokstaven, `SAKER` (kompisen, ord 2, ord 3, den som ritas fel, den udda i leken) och replikerna i `TAL`. **Byt gömlekens slutplats** (`START` och bytena, se *Gömleken i blandningen*): samma slutplats som bokstaven före är fel. G slutar till vänster, F och H till höger, A–E i mitten. **Byt också den uddas plats** (`UDDA`, se *Den uddas plats byts*), inte samma som i bokstaven före. Gör en kontur per bild med `kontur-bild.py`, och mät ögats plats i bilden. **Namnen `KS` och `KULA_F` är discokulans** (rad ca 785): ge kompisens skala ett eget namn (K: `KANS`). Med två `const KS` laddas sidan inte, och renderingen och `krock.mjs` stannar på *"Identifier 'KS' has already been declared"* (K, 2026-12-05).
+3. Skriv delarna 3–6 med `kanner`, `narbild`, `gissning` och `flytta`. Delarna 1, 2 och 7 är som de är. Del 8 (`SANG` = `DISCO_TAKT`, `DANS_STEG`, `FDANS`) följer med ur L oförändrad; byt bara gemenens drag och ansiktets plats, och behåll `UR = [slag(0), slag(1)]`. Ingen sång att göra, se *Discot på instrumentalen*. Byt orden i muren (`n-tre-pa-<b>`) och spela in `n-vad-gor-kritan` med Malins tagning.
 4. Stillbilder: introts kloss, kompisens skiss med ansiktet, kritan som väntar i bild, viljan, det felritade, varje ord bredvid kompisen, saken som går dit den behövs, klossarna som poppar, muren, discot, bokstaven som dansar. Leta efter saker som täcker varandra, figurer som inte står på golvet och skuggor som inte ligger på golvet när något hoppar. Kör `krock.mjs` på scenen: inga krockar.
 5. Malins tagning (en tagning, alla rader; dela med `verktyg/dela-tagning.py` och läs utskriften: korta ord som *"Ekorre!"* och *"Det är ju E!"* hamnar lätt i grannens fil och får klippas om för hand). Sedan förhandsvisning med `--snabb`.
 
@@ -368,6 +420,6 @@ Den färdiga filmens ljud lyfts till −15 LUFS med topp under −1,5 dB efter s
 - Tredje rundan (Sanna 2026-11-18, *"lite svårare"*) och andra rundan är borta ur den långa filmen. De kan bli Shorts, ca 25 s var.
 - Elefanten och dinon låter fortfarande som björnen (`brum-glad`). Sök egna läten på Openverse.
 - A, C och D har inte *E:s riktning* (introsamtalet, tonerna, de snabbare teckningarna, den lugnare gömleken). B har den sedan 2026-11-25.
-- Muren står still ca 12 s medan Malin säger orden i A–E, G, H och I. Märkets blick (`A.blick`) finns bara i F. F har den udda uppe till höger och det gamla, senare hoppet i dansen.
+- Muren står still ca 12 s medan Malin säger orden i A–E, G, H och I (L har den nya muren sedan 2026-12-06, med orden medan muren byggs). Märkets blick (`A.blick`) finns bara i F. F har den udda uppe till höger och det gamla, senare hoppet i dansen.
 - Ingen har lyssnat på E:s blandning. Båda rösterna sa *ekorre* med kort e (nästan "äckorre").
 - Flow-verktyget fastnade 2026-11-20 på en knapp det inte hittade. Det är rättat (C, 2026-11-21), men kolla först att knappen finns om Flow ändras igen.

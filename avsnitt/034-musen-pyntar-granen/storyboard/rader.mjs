@@ -78,7 +78,9 @@ const MUS = (kansla, o) => [null, o, kansla];
 
 // Introt: det gemensamma bilderbok-introt (produktion/youtube/bilderbok-intro/intro.mp4, 3,31 s) före scenen
 // rad 3:s tider (s in i raden): 40, 41, nicken, 42, radens längd
-const R3 = (() => { const a = 0.3 + L(6) + 1.4, b = a + L(40) + 0.5, nick = b + L(41) + 0.5, c = nick + 1.3; return { a, b, nick, c, slut: c + L(42) + 1.4 }; })();
+// EN (QA 2026-12-06): "Look, little mouse!" 0,2 s senare (musens trumpna pip hann inte tystna) och "Yay!" 0,5 s senare efter mm-hm-nicken
+// (mus-suck-2 är 1,3 s och gick in i repliken); svansen 0,7 i stället för 1,4, så att radens längd är densamma.
+const R3 = (() => { const a = 0.3 + L(6) + 1.4 + (EN ? 0.2 : 0), b = a + L(40) + 0.5, nick = b + L(41) + 0.5, c = nick + (EN ? 1.8 : 1.3); return { a, b, nick, c, slut: c + L(42) + (EN ? 0.7 : 1.4) }; })();
 export { R3 };
 export const RADER = [
   { id: '00', d: 3.31, plats: 'Intro', bild: 'Julintrot Djuren hittar på! (bilderbok-intro-jul)', ljudtext: 'introts jingel', ansikte: '–' },
@@ -101,7 +103,7 @@ export const RADER = [
     bild: 'Kritan kommer in och ritar den röda kulans kontur på golvet (3,4 s), väntar och vajar: gisspaus', ljudtext: 'kritan ritar', ansikte: 'nyfiken' },
   { id: '4b', d: 1.3 + L(9) + 0.6, plats: 'Samma', malin: [[9, 1.3]], ljud: [['glitter/glitter-1', 0.0, 0.9]],
     bild: 'Den riktiga röda kulan fylls i inifrån och skimrar. *Varsågod*', ljudtext: 'glitter', ansikte: 'förvånad' },
-  EN ? { id: '5', d: 0.8 + L(11) + 1.2, plats: 'Närbild musen', malin: [[11, 0.8]], ljud: [MUS('nyfiken', 0.1), MUS('förtjust', 0.9 + L(11))],
+  EN ? { id: '5', d: 1.1 + L(11) + 0.9, plats: 'Närbild musen', malin: [[11, 1.1]], ljud: [MUS('nyfiken', 0.1), MUS('förtjust', 1.2 + L(11))],   // QA EN: tack 0,3 s senare, luft efter nyfiket pip; samma längd
     bild: 'Musen tittar på kulan med kawaii-ögon, nickar på *Thank you, crayon!* (ingen tack-fråga på engelska)', ljudtext: 'nyfiket pip, förtjust pip', ansikte: 'kawaii → jätteglad' } :
   { id: '5', d: 0.2 + L(10) + 2.5 + L(11) + 1.2, plats: 'Närbild musen', malin: [[10, 0.2], [11, 0.2 + L(10) + 2.5]], ljud: [MUS('nyfiken', 0.4 + L(10)), MUS('förtjust', 0.5 + L(10) + 2.5 + L(11))],
     bild: 'Musen tittar på kulan med kawaii-ögon. Paus 2,5 s: barnet säger tack. Nickar på *Tack!*', ljudtext: 'nyfiket pip, förtjust pip', ansikte: 'kawaii → jätteglad' },
@@ -123,9 +125,9 @@ export const RADER = [
   // mellan musen och lådan, "En pall! Varsågod, musen." Musen kliver upp på pallen på "Upp, upp" och hänger kulorna högre.
   { id: '13b', d: 2.0 + 3.0 + 0.6 + 1.3 + L(39) + 1.0, plats: 'Halvbild', malin: [[8, 0.3], [39, 2.0 + 3.0 + 0.6 + 1.3]], ljud: [['glitter/glitter-2', 5.6, 0.9], MUS('förtjust', 2.0 + 3.0 + 0.6 + 1.5 + L(39))],
     bild: 'Musen backar två små steg. Kritan ritar pallen bredvid musen (3 s), väntar, pallen fylls i och skimrar. *Varsågod*', ljudtext: 'kritan ritar, glitter, förtjust pip', ansikte: 'nyfiken → glad' },
-  { id: '14', d: 0.3 + L(19) + 1.8, plats: 'Halvbild', malin: [[19, 0.3]], ljud: [['ding/ding-1', 0.3 + ord(19, 'pling'), 0.6], ['glimt/glimt-1', 0.4 + ord(19, 'pling'), 0.6], MUS('mhm', 1.45), MUS('jippi', 0.75 + ord(19, 'pling'))],
+  { id: '14', d: 0.3 + L(19) + 1.8, plats: 'Halvbild', malin: [[19, 0.3]], ljud: [['ding/ding-1', 0.3 + ord(19, 'pling'), 0.6], ['glimt/glimt-1', 0.4 + ord(19, 'pling'), 0.6], EN ? MUS('pip', 1.8) : MUS('mhm', 1.45), MUS('jippi', (EN ? 0.95 : 0.75) + ord(19, 'pling'))],   // QA EN: mm-hm (1,3 s) gick in i "First, the red one" och "Up": kort pip i pausen som rad 15; jubel efter "ding!"
     bild: 'Musen tar den röda kulan ur lådan, kliver upp på pallen på *"Upp, upp"* (lågt steg, högt steg) och hänger kulan högt i granen på *"pling!"*, kliver ner', ljudtext: 'ding, glimt', ansikte: 'glad' },
-  { id: '15', d: 0.3 + L(20) + 1.8, plats: 'Halvbild', malin: [[20, 0.3]], ljud: [['ding/ding-2', 0.3 + ord(20, 'pling'), 0.6], MUS('pip', 1.55), MUS('jippi2', 0.75 + ord(20, 'pling'))],
+  { id: '15', d: 0.3 + L(20) + 1.8, plats: 'Halvbild', malin: [[20, 0.3]], ljud: [['ding/ding-2', 0.3 + ord(20, 'pling'), 0.6], MUS('pip', 1.55), MUS('jippi2', (EN ? 0.95 : 0.75) + ord(20, 'pling'))],
     bild: 'Samma med den gula, högre upp', ljudtext: 'ding, förtjust pip', ansikte: 'glad' },
   { id: '16', d: 0.4 + L(21) + 1.8, plats: 'Halvbild', malin: [[21, 0.4]], ljud: [MUS('nyfiken', 0.6 + L(21))],
     bild: 'Musen tittar ner, åt vänster, åt höger: den blå kulan är borta', ljudtext: 'frågande pip', ansikte: 'nyfiken' },
@@ -133,9 +135,9 @@ export const RADER = [
     bild: 'Frågan; sedan närbild på julgransfoten där en bit av den blå kulan tittar fram. Paus 5 s, skimrar efter 3 s', ljudtext: 'tyst', ansikte: 'nyfiken' },
   { id: '18', d: 0.3 + L(23) + 2.0, plats: 'Närbild foten → halvbild', malin: [[23, 0.3]], ljud: [['tindra/tindra-4', 0.1, 0.8], MUS('förtjust', 0.5 + L(23)), MUS('mhm', 0.3 + 3.9)],
     bild: 'Kulan skimrar tydligt och rullar fram till musen, som blir jätteglad', ljudtext: 'tindra, förtjust pip', ansikte: 'jätteglad' },
-  { id: '19', d: 0.3 + L(24) + 1.8, plats: 'Halvbild', malin: [[24, 0.3]], ljud: [['ding/ding-3', 0.3 + ord(24, 'pling'), 0.6], ['glimt/glimt-2', 0.4 + ord(24, 'pling'), 0.6], MUS('jippi', 0.75 + ord(24, 'pling'))],
+  { id: '19', d: 0.3 + L(24) + 1.8, plats: 'Halvbild', malin: [[24, 0.3]], ljud: [['ding/ding-3', 0.3 + ord(24, 'pling'), 0.6], ['glimt/glimt-2', 0.4 + ord(24, 'pling'), 0.6], MUS('jippi', (EN ? 0.95 : 0.75) + ord(24, 'pling'))],
     bild: 'Den blå kulan upp i granen på *"pling!"*', ljudtext: 'ding, glimt', ansikte: 'glad' },
-  { id: '20', d: 0.4 + L(25) + 1.0 + L(26) + 1.6, plats: 'Helbild → granen', malin: [[25, 0.4], [26, 1.4 + L(25)]], ljud: [MUS('förtjust', 0.6 + L(25)), MUS('nyfiken', 1.6 + L(25) + L(26))],
+  { id: '20', d: 0.4 + L(25) + 1.0 + L(26) + 1.6, plats: 'Helbild → granen', malin: [[25, 0.4], [26, 1.4 + L(25)]], ljud: [MUS('förtjust', (EN ? 0.3 : 0.6) + L(25)), MUS('nyfiken', 1.6 + L(25) + L(26))],   // QA EN: pipet 0,3 s tidigare, luft före "Hmm… the top is empty"
     bild: 'Den pyntade granen med tre kulor; klipp till granen: toppen är tom', ljudtext: 'förtjust pip, frågande pip', ansikte: 'glad → nyfiken' },
   { id: '21a', d: 1.4 + L(27) + 3.4, plats: 'Golvet', malin: [[27, 0.3]], ljud: [['krita-ritar/krita-ritar-5', 0.8, 1.0]],
     bild: 'Kritan ritar en stjärna på golvet framför musen, väntar och vajar: gisspaus', ljudtext: 'kritan ritar', ansikte: 'nyfiken' },
@@ -144,7 +146,7 @@ export const RADER = [
   { id: '23', d: 4.8 + L(30) + 1.4, plats: 'Helbild', malin: [[30, 4.8]], ljud: [['tass/tass-1', 1.3, 0.35], ['tass/tass-2', 1.8, 0.35], MUS('pratar', 2.25), ['hopp-mjuk/hopp-mjuk-1', 4.1, 0.3], MUS('trumpen', 5.0 + L(30))],
     bild: 'Stjärnan glider upp i musens hand, musen går till pallen och kliver upp på låga och höga steget (feedback 2026-11-22 3:35), sträcker sig mot toppen och gör ett litet skutt: når ändå inte. Öronen faller', ljudtext: 'trumpet pip', ansikte: 'nyfiken → lite ledsen' },
   { id: '24', d: 0.3 + L(31) + 3.5 + L(32) + 0.4, plats: 'Närbild musen', malin: [[31, 0.3], [32, 0.3 + L(31) + 3.5]],   /* QA 2026-11-27: "Upp!" i närbilden, klippet 0,4 s efter */ bild: 'Musen med stjärnan tittar på barnet. Paus 4,4 s med GLES (QA 2026-11-15): barnet säger upp', ljudtext: 'tyst', ansikte: 'hoppfull' },
-  { id: '25', d: L(32) + 2.0 + L(33) + 1.4, plats: 'Helbild', malin: [[33, L(32) + 2.0]], ljud: [['swoosh/swoosh-1', 0.3, 0.5], ['tindra/tindra-3', 1.7, 0.9], MUS('förtjust', 1.75)],
+  { id: '25', d: L(32) + (EN ? 2.3 : 2.0) + L(33) + (EN ? 1.1 : 1.4), plats: 'Helbild', malin: [[33, L(32) + (EN ? 2.3 : 2.0)]],   /* QA EN: "There! The star…" 0,3 s senare, efter musens pip; samma längd */ ljud: [['swoosh/swoosh-1', 0.3, 0.5], ['tindra/tindra-3', 1.7, 0.9], MUS('förtjust', 1.75)],
     bild: 'Stjärnan glider i en mjuk båge från handen upp till toppen (1,4 s) och sätter sig; kulorna glimtar', ljudtext: 'swoosh, tindra, förtjust pip', ansikte: 'jätteglad' },
   // Sanna 2026-11-21 kväll (3:26): "och sen släng upp det sista så kommer lamporna"
   { id: '25b', d: 6.4, plats: 'Helbild', ljud: [['swoosh/swoosh-1', 2.3, 0.6], ['glitter/glitter-3', 3.1, 0.8], ['tindra/tindra-3', 3.9, 0.9], MUS('förtjust', 4.5)],

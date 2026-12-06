@@ -15,15 +15,17 @@ export const FH = 0.34;   // kaninens höjd i världen, som 066
 // Dammen: mitt, halva bredden och djupet (isen innanför den vita kanten är ca 4 % mindre)
 export const DAMM = { x: -0.05, z: 0.10, rx: 0.90, rz: 0.42 };
 // Kaninens platser [x, z]. Dammen går x −0,95…0,85, z −0,32…0,52. Drivan står precis utanför högra kanten.
+// Putsning 2 (2026-12-05): kaninen halkar vid dammens vänstra ände, glider fort runt bortre kanten in i drivan, kliver ut vid högra änden
+// och glider sakta längs främre kanten. Fågeln landar till höger om kaninen (vänd mot den) och glider efter den åt vänster.
 export const PLATS = {
-  start: [-1.32, 0.44], kant: [-1.02, 0.38], is: [-0.72, 0.30], fart1: [-0.10, 0.30], fart2: [0.45, 0.30],
-  drivan: [0.99, 0.15], framdriva: [0.84, 0.40], stopp1: [0.05, 0.38], stopp2: [-0.78, 0.12], stopp3: [-0.05, -0.08],
+  start: [-1.32, 0.44], kant: [-1.02, 0.38], is: [-0.75, 0.12], fart1: [-0.40, -0.13], fart2: [0.45, -0.10],
+  drivan: [0.99, 0.15], framdriva: [0.88, 0.32], is24b: [0.65, 0.12], stopp1: [0.30, 0.38], stopp2: [-0.66, 0.27], stopp3: [-0.68, -0.01],
 };
 // Ankungen är vänd åt höger och speglas aldrig, så den glider bara åt höger (längs bortre kanten). Kaninen vänder sig med riggens
 // riktningspose. Kaninens tre glidturer (fram, vänstra änden, bortre kanten) och den första mot drivan blir tillsammans ringen. Ankungen gömmer sig bakom den lilla drivan vid dammens vänstra bakkant.
-export const ANKPLATS = { gomd: [-1.13, -0.13], is: [-0.80, -0.04], vid2: [-0.30, -0.20], vid2b: [0.15, -0.22], vid3: [0.50, -0.05] };
-export const SKRPOS = [-1.10, 0.48], SKRH = 0.075;            // skridskorna ritas på snön till vänster om kaninen
-export const ANKH = 0.15, ANKSKRPOS = [-0.64, 0.02], ANKSKRH = 0.03;   // lika stora som skridskorna på fågelns fötter (teckningen som bilden)
+export const ANKPLATS = { gomd: [1.30, -0.26], is: [0.62, 0.17], vid2: [0.62, 0.17], vid2b: [-0.29, 0.40], vid3: [-0.36, 0.06] };
+export const SKRPOS = [-1.08, 0.28], SKRH = 0.075;            // skridskorna ritas på snön till vänster om kaninen
+export const ANKH = 0.15, ANKSKRPOS = [0.49, 0.25], ANKSKRH = 0.034;   // lika stora som skridskorna på fågelns fötter (teckningen som bilden)
 export const DRIVA = { x: 1.00, z: 0.12, h: 0.22 };            // bakre halvan; den främre står 0,09 närmare
 export const DRIVA2 = { x: -1.10, z: -0.10, h: 0.17 };         // den lilla drivan där ankungen gömmer sig
 
@@ -78,7 +80,8 @@ export async function byggUppslaget(scen) {
   // fler saker (Sanna 2026-12-05 "add a bit more assets"): snöbuskar längst ut till höger och vänster, en snöig stock bakom dammen,
   // en frostad bärbuske vid eken och en sten till vid trädet. Utanför dammen och kamerornas väg till kaninen.
   const SNOSTEN2 = kort(tex(trim(snowStone)), 0.09, 1.52, 0.02);
-  const SAKER = [kort(tex(trim(buskarI)), 0.15, 1.42, 0.48), kort(tex(trim(buskarI)), 0.12, -1.55, -0.02), kort(tex(trim(frost(stockI))), 0.09, 0.02, -0.50),
+  // putsning 2: stocken bakom dammen borttagen, den syntes som ett mörkt streck vid horisonten i de låga bilderna
+  const SAKER = [kort(tex(trim(buskarI)), 0.15, 1.42, 0.48), kort(tex(trim(buskarI)), 0.12, -1.55, -0.02),
     kort(tex(trim(frost(barI))), 0.17, -1.12, -0.42), SNOSTEN2];
   SAKER.forEach(k => { k.m.receiveShadow = false; });
   // dammen, frusen: isen platt på sidan och en upphöjd kant som 062 (vit ovansida ur isens egen bild, blågrå sida)
@@ -88,8 +91,9 @@ export async function byggUppslaget(scen) {
     const yta = new THREE.Shape(); yta.absellipse(0, 0, rx, rz, 0, Math.PI * 2);
     const hal = new THREE.Path(); hal.absellipse(0, 0, kx, kz, 0, Math.PI * 2, true); yta.holes.push(hal);
     const geo = new THREE.ExtrudeGeometry(yta, { depth: H, curveSegments: 96, bevelEnabled: true, bevelThickness: 0.003, bevelSize: 0.003, bevelSegments: 2 });
-    const map = IS_T.clone(); map.repeat.set(1 / (2 * rx), 1 / (2 * rz)); map.offset.set(0.5, 0.5); map.needsUpdate = true;
-    const kant = new THREE.Mesh(geo, [mat(map), mat(null, { color: '#C9D6E4' })]);
+    const vit = duk(isC.width, isC.height), vx = vit.getContext('2d'); vx.fillStyle = '#FFFFFF'; vx.fillRect(0, 0, vit.width, vit.height); vx.drawImage(isC, 0, 0);   // putsning 2: den svarta linjen längs kanten var bildens genomskinliga ytterkant
+    const map = tex(vit); map.repeat.set(1 / (2 * rx), 1 / (2 * rz)); map.offset.set(0.5, 0.5); map.needsUpdate = true;
+    const kant = new THREE.Mesh(geo, [mat(map), mat(null, { color: '#C9D6E4', emissive: '#A9BCD0' })]);   // sidan ljust blågrå även i skugga (putsning 2: en svart linje längs kanten)
     kant.rotation.x = -Math.PI / 2; kant.position.set(DAMM.x, SIDA + 0.0005, DAMM.z); kant.castShadow = kant.receiveShadow = true; scen.add(kant); }
   // snödrivan i två halvor: kaninen glider in mellan dem. Den främre är drivans nedre 55 %, så att öronspetsarna syns över den
   const DRIVA_T = tex(trim(drivaI)), dc = trim(drivaI), fram = duk(dc.width, Math.round(dc.height * 0.55));
@@ -107,7 +111,9 @@ export async function byggUppslaget(scen) {
     damm: () => [v3(-0.05, 0.78, 1.85), v3(-0.05, 0.08, 0.10), 32],
     uppslag: () => [v3(0.0, 0.92, 2.30), v3(0.0, 0.30, -0.10), 34],
     halv, hejda: g => halv(g, 0.16),
-    nara: g => [g.clone().add(v3(0.04, 0.27, 0.62)), g.clone().add(v3(0, 0.17, 0)), 30],
+    // helbild (format/bildutsnitt.md): kroppen ca 40 % av bildhöjden, fötterna ca 84 % ner (putsning 2)
+    hel: g => [g.clone().add(v3(0.04, 0.34, 1.10)), g.clone().add(v3(0, 0.21, 0)), 30],
+    nara: g => [g.clone().add(v3(0.04, 0.257, 0.62)), g.clone().add(v3(0, 0.157, 0)), 30],   // ögonen ca 36 % ner (putsning 2)
     skr: () => { const g = p3([(SKRPOS[0] + PLATS.is[0]) / 2, (SKRPOS[1] + PLATS.is[1]) / 2]); return [g.clone().add(v3(0.02, 0.30, 0.95)), g.clone().add(v3(0, 0.12, 0)), 30]; },
     drivan: () => [v3(0.80, 0.50, 1.40), v3(0.80, 0.16, 0.20), 30],
     is: () => [v3(-0.10, 0.82, 2.10), v3(-0.10, 0.10, 0.08), 32],
