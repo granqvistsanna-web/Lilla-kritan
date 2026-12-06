@@ -18316,8 +18316,9 @@
   "sec": 80,
   "tags": [],
   "note": "improve sad sound, create new sad bunny sound",
-  "fixed": false,
+  "fixed": true,
   "at": 1796596303095,
-  "render": "2026-12-06 23:19 (Omgång 10 (--snabb, 181,2 s): ledset ljud när kaninen är ledsen med fågeln, chockad kanin på 'Kan du pipa?', pipan i tassen framför kroppen och blåsmun med runda kinder, tydligare pip långt bort)"
+  "render": "2026-12-06 23:19 (Omgång 10 (--snabb, 181,2 s): ledset ljud när kaninen är ledsen med fågeln, chockad kanin på 'Kan du pipa?', pipan i tassen framför kroppen och blåsmun med runda kinder, tydligare pip långt bort)",
+  "fixedAt": 1796597783191
  }
 }
