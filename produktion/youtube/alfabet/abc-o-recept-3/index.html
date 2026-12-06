@@ -389,7 +389,7 @@ function gissning(s, levande, vanta, livSek, rit = RITA, nara = [rit[0], 640, 1.
   let u = ritaOchGissa(s, rit); if (s.lang2) u = sag(u + 0.25, s.lang2); A.hopp.push(s.svar + 0.2);
   s.levande.push([s.svar + 0.4, levande]);
   u = flytta(s, Math.max(u, s.svar + 0.4 + livSek) + 0.2, ...nara, 0.35);   // kliver fram när den har gjort sitt
-  u = sag(u + 0.2, s.kort);
+  // "X, x, ord!" (s.kort) sägs inte längre: lät konstigt (Sanna 2026-12-06)
   s.levande.push([u + 0.2, vanta, u + 1.5]);
   s === kompis ? fxf(u + 0.4, BRUM(1), 0.9, { langd: 1.4, fade: 0.3 }) : latFx(s, u + 0.4, 1.1);   // och låter
   u = eTon(u + 1.6, 'x-ja') + 0.1;   // C: ja! sedan jublar saken och Malin säger att ordet börjar på C

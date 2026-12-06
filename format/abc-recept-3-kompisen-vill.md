@@ -43,10 +43,10 @@ Varje bokstav fylls i med en mening:
 | # | Del | Vad händer |
 |---|---|---|
 | 1 | Vinjetten | **Nu som samtalet i *E:s riktning*.** Förut: som i recept 1, men kortare (ca 17 s i stället för 21): klossen snurrar in, kritan ritar bokstaven, *"Hej hej!"* (Sannas manus 2026-11-20, i stället för *"Kritans ABC!"*), *"Kritan ritar. Det är ju E! Bokstaven E."* tätt efter varandra, ingen säg-paus, och *"Kritan ritar något på bokstaven E."* börjar medan märket flyger till hörnet. Ordet i introt är kompisen. Klossen har rundade kanter som bildklossarna (`rund: 0.12`). På *"Bokstaven E."* snurrar klossen ett varv (`A.spinn`) i stället för att vicka två gånger, och vicket efter hoppen är litet (Sanna 2026-11-21: *"jiggle a bit too repetitive"*). |
-| 2 | Kompisen (ord 1) | Kritan ritar konturen i ett drag, *"Hmm …"*, *"Vem är det?"*, paus 3,3 s, svaret, närbilden med *"E, e, elefant!"* (ordet med bokstaven sägs på svaret, inte i introt), bokstaven `x-ja`, *"Ja! Elefant börjar på bokstaven E."* Sedan går kompisen åt sidan med två små skutt, vinkar och står kvar där: *"Hej, elefanten!"* (`KOMPIS`, x 400, skala 0,95). Ingen kloss. |
+| 2 | Kompisen (ord 1) | Kritan ritar konturen i ett drag, *"Hmm …"*, *"Vem är det?"*, paus 3,3 s, svaret, närbilden (kompisen låter), bokstaven `x-ja`, *"Ja! Elefant börjar på bokstaven E."* Sedan går kompisen åt sidan med två små skutt, vinkar och står kvar där: *"Hej, elefanten!"* (`KOMPIS`, x 400, skala 0,95). Ingen kloss. |
 | 3 | Viljan | Närbild på kompisen: ett uttryck och en pose, sedan Malin: *"Elefanten vill leka. Men elefanten har ingen kompis."* Kameran ut, och Malin ber kritan: *"Kritan! Kan du rita en kompis?"* Kompisen lutar sig fram och "viskar": *"Vad sa du, elefanten? Måste kompisen börja på bokstaven E?"* Kompisen hoppar till (ja!), *"Kan du det, kritan? Nu ritar kritan."* |
 | 4 | Kritan ritar fel | Kritan ritar den udda saken med samma slag (hmm, frågan, pausen, svaret, *"Katt? En katt!"*). Kompisen blir förvånad i närbild. *"Ha ha! Busiga kritan! Katt börjar inte på E."* Den udda går ut, kompisen vinkar: *"Hej då, katten!"* |
-| 5 | Ord 2 | *"En gång till!"* *"En kompis på bokstaven E, tack!"* Kritan ritar ord 2 till höger om kompisen (`RITA`). Kompisen tittar nyfiket medan kritan ritar och jublar på svaret (*"E, e, ekorre!"*). Kompisen vinkar, *"Hej, ekorren! Vill du leka med elefanten?"*, och ord 2 svarar genom att hoppa. Sedan gör de **en sak tillsammans** (se menyn), en i taget och sedan båda: *"Hopp, hopp, hopp!"* |
+| 5 | Ord 2 | *"En gång till!"* *"En kompis på bokstaven E, tack!"* Kritan ritar ord 2 till höger om kompisen (`RITA`). Kompisen tittar nyfiket medan kritan ritar och jublar på svaret. Kompisen vinkar, *"Hej, ekorren! Vill du leka med elefanten?"*, och ord 2 svarar genom att hoppa. Sedan gör de **en sak tillsammans** (se menyn), en i taget och sedan båda: *"Hopp, hopp, hopp!"* |
 | 6 | Ord 3 | En liten ny vilja (*"Oj. Ekorren är hungrig."*), Malin ber kritan igen (*"Kritan, rita något gott!"*), kritan ritar ord 3 mitt emellan dem, och saken går dit den behövs (*"Varsågod, ekorren!"*, *"Mums!"*, *"Nu är ekorren mätt och glad."*). Kompisen jublar i närbild. |
 | 7 | Vilken ska bort? | *"Nu leker vi med klossarna!"* Tre bildklossar poppar fram och blandas som en gömlek (*"Titta noga på …"*, *"Var är … nu?"*, *"Där är …!"*), se *Gömleken i blandningen*. Sedan muren och **en** runda där kritan smyger in det den ritade fel: se *Muren, replik för replik*. Kompisen lever i muren: den tittar mot klossen Malin säger (`tittaMot()`) och ser sig om, en kloss i taget, medan barnet tänker. |
 | 8 | Disco och hej då | Klossarna hoppar på sina ord (*"Elefant, ekorre, ekollon."*, *"Alla tre börjar på E!"*), *"Nu blir det disco!"*, och discot går på instrumentalen i **en** bild: kompisen hoppar ur sin kloss och dansar ett nytt steg per fras, klossarna snurrar och bygger pyramiden. Bokstäverna kommer först i slutet, i lila. Se *Discot på instrumentalen*. Golvet är ett riktigt dansgolv (nästan täta pastellrutor), discokulan är silver och snurrar som ett klot. |
@@ -105,7 +105,7 @@ En sak som "hålls" läggs bara framför tassen och hoppar samtidigt som figuren
 
 Fasta i varje film (byt bara bokstaven och orden): introsamtalet (*"Titta, kritan ritar en bokstav."*, *"Bokstaven E!"*, *"Hej, E!"*, *"Ska vi leka, E?"*, *"Ja! Vad kul!"*, *"Vad ritar kritan nu?"*; se *E:s riktning*), *"Hmm …"*, *"Vem är det?"* / *"Vad blir det?"*, *"… börjar (också) på E"*, *"Ha ha! Busiga kritan!"*, *"Kritan! Kan du rita en kompis?"*, *"Kan du det, kritan? Nu ritar kritan."*, *"En gång till!"*, *"En kompis på bokstaven E, tack!"*, *"Nu leker vi!"*, *"Titta noga. Var är …?"*, *"Där är den!"*, rundans repliker, *"Alla börjar på bokstaven E."*, *"Nu dansar vi!"*, *"Det var allt för i dag."*, *"Vad kul det var att leka!"*, *"Hej då!"*
 
-Nya per bokstav, ca 20 korta: *"E, e, [ord]!"* för ord 1 och 2, viljan och *"har ingen kompis"*, viskningen, hälsningarna (*"Hej, …!"*), frågan till ord 2, leken (tre repliker), den lilla viljan och *"rita något gott"*, *"Varsågod"*, *"Mums!"*, *"… mätt och glad"*, de tre orden på rad och de tre dansreplikerna.
+Nya per bokstav, ca 20 korta: viljan och *"har ingen kompis"*, viskningen, hälsningarna (*"Hej, …!"*), frågan till ord 2, leken (tre repliker), den lilla viljan och *"rita något gott"*, *"Varsågod"*, *"Mums!"*, *"… mätt och glad"*, de tre orden på rad och de tre dansreplikerna.
 
 Reglerna från recept 1 gäller: inga utdragna ord, ingen *"Lyssna!"*, inget *"Säg du"*, *"Vem är det?"* för djur och *"Vad blir det?"* för saker, aldrig *"Vad kan det vara?"*, inga djurnamn, en v3-tagg per rad, *"Kritans ABC!"* är `[warm]`, och hela filmen ur **en** tagning.
 
@@ -226,6 +226,8 @@ Förlagan är `produktion/youtube/alfabet/abc-e-recept-3/` (se *Förslag 2026-11
 
 **Bokstaven säger bara sin bokstav, i olika toner** (Sanna: *"det är så bokstäver kommunicerar"*). Aldrig *"Hej!"*, *"Ja!"* eller ord som *"e, e, elefant!"*. Malin förstår och säger det högt, så barnet hör vad bokstaven menar. Tonerna är korta, inget utdraget.
 
+**Inga *"J, j, juice!"*, *"I, i, is!"* eller *"P, p, paraply!"* (Sanna 2026-12-06: låter konstigt och förstör).** Ingen säger bokstaven två gånger och sedan ordet, varken Olivia eller Malin. `kort` (`p-<b>-<b>-<ord>`) spelas inte längre i scenerna; spela inte in nya. Olivias toner (*"I! I-i!"*) är kvar, de gillar Sanna.
+
 | Fil | Låter | Betyder | Märket gör |
 |---|---|---|---|
 | `x-glad` | *E!* (uppåt) | hej, titta, jag! | studsar |
@@ -256,9 +258,9 @@ Bokstavens röst är **Olivia** (*Bright, Youthful and Engaging*, ElevenLabs v4;
 
 | Stund | Bokstaven | Malin |
 |---|---|---|
-| Ord 1 fylls i, efter *"E, e, elefant!"* | `x-ja` | *"Ja! Elefant börjar på bokstaven E."* |
+| Ord 1 fylls i, efter svaret | `x-ja` | *"Ja! Elefant börjar på bokstaven E."* |
 | Det felritade, efter *"En katt!"* | `x-undrar`, sedan `x-nej` | närbilden, *"Ha ha! Busiga kritan!"*, *"Katt börjar inte på E."* |
-| Ord 2, efter *"E, e, ekorre!"* | `x-ja` | *"Ekorre börjar också på E!"* |
+| Ord 2, efter svaret | `x-ja` | *"Ekorre börjar också på E!"* |
 | Ord 3 | `x-ja` | *"Ekollon börjar också på E!"* |
 | Gömleken | tyst | (kompisens kloss har ledtrådarna) |
 | Muren, efter pausen och den udda | `x-nej` | *"Katt börjar inte på E."* |
