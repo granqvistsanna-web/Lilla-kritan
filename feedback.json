@@ -17733,5 +17733,55 @@
   "at": 1796504434303,
   "render": "2026-12-05 21:20 (Putsning: kaninens tass sticker inte längre in i kanten i spårbilderna (rad 22–25))",
   "fixedAt": 1796506302848
+ },
+ "nti18q9ukemxbrbcpw": {
+  "ep": "073",
+  "time": "0:44",
+  "sec": 44,
+  "tags": [],
+  "note": "have spår i snönn show from the start",
+  "fixed": false,
+  "at": 1796556434467,
+  "render": "2026-12-06 01:39 (Fix 6)"
+ },
+ "jvpjmro4s1mxbrbsi6": {
+  "ep": "073",
+  "time": "1:34",
+  "sec": 94,
+  "tags": [],
+  "note": "maybe moon react and dance a bit",
+  "fixed": false,
+  "at": 1796556454926,
+  "render": "2026-12-06 01:39 (Fix 6)"
+ },
+ "x43sljb5xumxbrcaax": {
+  "ep": "073",
+  "time": "1:02",
+  "sec": 62,
+  "tags": [],
+  "note": "make sparkles smaller",
+  "fixed": false,
+  "at": 1796556477993,
+  "render": "2026-12-06 01:39 (Fix 6)"
+ },
+ "wwuz2yw1x8mxbrclim": {
+  "ep": "073",
+  "time": "2:13",
+  "sec": 133,
+  "tags": [],
+  "note": "polish animation jump out from behind tree",
+  "fixed": false,
+  "at": 1796556492526,
+  "render": "2026-12-06 01:39 (Fix 6)"
+ },
+ "kc5z4c12vpmxbrdcn0": {
+  "ep": "073",
+  "time": "3:17",
+  "sec": 197,
+  "tags": [],
+  "note": "polish bunny in sleeping position, make mouth animated and breathing animationand rig ears too",
+  "fixed": false,
+  "at": 1796556527676,
+  "render": "2026-12-06 01:39 (Fix 6)"
  }
 }
