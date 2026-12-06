@@ -16,7 +16,6 @@ const M = (id, rid = id) => MAL(id, N(rid)), SV = (id, rid = id) => M(id, rid) +
 const SC = scenen(), { scen, cam } = SC, U = await byggUppslaget(scen);
 const { MANEN, MANE_R, STJARNOR, STJ_R, FALLSTJ, MARK, MARKEN, SPAREN, SPARLJUS, TRADET, STENEN, STUBBEN, FAGELN, EKORREN, TACKET, TACKE_R, BOET, BOFRAM, BO_R, HALET, HALT, HALO } = U;
 // Fix 6, stillbildsprov (inte standard): ?prov=armar ger kaninen en vilopose med armarna 30° snett nedåt, lyfta bara i gesterna. Sanna väljer
-const DBG = new URLSearchParams(location.search).get('dbg');   // felsökning av strecket vid örat (Fix 8)
 const ARMPROV = new URLSearchParams(location.search).get('prov') === 'armar', VILA = -30;
 
 // ---- kaninen: riggen på ett kort, och de två liggande bilderna (sover = slutna ögon, vaken = ögonen i kod) ----
@@ -68,7 +67,7 @@ function liggRigg(K, raw, lapp) {
   mtl.map = mtl.emissiveMap = T;
   mtl.onBeforeCompile = sh => { Object.assign(sh.uniforms, u);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + LIGG_GLSL(R, W, H))
-      .replace('#include <map_fragment>', 'diffuseColor *= texture2D( map, liggUv( vMapUv ) );')
+      .replace('#include <map_fragment>', 'vec2 lu = liggUv( vMapUv ); vec4 lc = texture2D( map, lu ); if (lu.x < 0.0 || lu.x > 1.0 || lu.y < 0.0 || lu.y > 1.0) lc.a = 0.0; diffuseColor *= lc;')   // Fix 8 (Sanna 2026-12-06 3:16 "odd white line sticking out from ear"): utanför bilden genomskinligt; förut upprepade kanten bildens översta rad (örats vita kontur) som ett streck
       .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance *= texture2D( emissiveMap, liggUv( vEmissiveMapUv ) ).rgb;'); };
   mtl.customProgramCacheKey = () => 'ligg' + W + 'x' + H; mtl.needsUpdate = true;
   let forra = '';
@@ -289,9 +288,6 @@ function ligg(t) {
     vik(k, FALL.e(k, t, 1)); k.m.rotation.z = rot; if (t < STANG) k.m.scale.set(1, satt, 1);
     if (o < 1 && o > 0) k.m.scale.y *= lerp(0.9, 1, o); }
   tona(LIGGER, lagd); tona(UNDER, under);
-  if (DBG === 'bak') for (const k of [LIGGER, UNDER]) k.m.children[0].visible = false;
-  if (DBG === 'ligger' && under > 0.5) LIGGER.m.visible = false;
-  if (DBG === 'skugga') for (const k of [LIGGER, UNDER]) k.m.castShadow = false;
   return lagd;
 }
 
