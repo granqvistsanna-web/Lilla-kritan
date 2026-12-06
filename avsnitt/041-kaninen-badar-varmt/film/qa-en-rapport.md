@@ -2,7 +2,7 @@
 
 Granskat 2026-12-06, `--snabb`-förhandsvisningen från 6 dec 09:17 (4:43). Fixarna är gjorda och filmen är ihopsatt igen 2026-12-06 (den förra ligger i `film/aldre/avsnitt-041-en-fore-qa.mp4`). Alla fixar är tider i `scener/badet/rader-en.json` och påverkar bara ljudet (ingen av de flyttade replikerna eller ljuden styr bilden), så bara effektspåret byggdes om (`render.mjs badet --en --bara-ljud`); scenens bild är orörd. Den svenska versionen är orörd.
 
-**Klar för slutrenderingen i molnet: ja.** Allt som bör fixas är fixat. Resten är noteringar och tre språkförslag som Sanna avgör.
+**Klar för slutrenderingen i molnet: ja, när Sanna har tagit ställning till två saker i scenkoden** (line boil 5/zoom i stället för 2,5, och egen krit-kod i stället för `kritan-ritar.js`, se avsnitt 1). Allt i ljudet som bör fixas är fixat. Resten är noteringar och tre språkförslag.
 
 ## Fynd
 
@@ -20,7 +20,15 @@ Granskat 2026-12-06, `--snabb`-förhandsvisningen från 6 dec 09:17 (4:43). Fixa
 
 ## 1. qa-film.sh
 
-QA_FILM
+Körd på den nya filmen (efter fixarna).
+
+- Längd 282,7 s (4:43), I −14,6 LUFS, true peak −1,5 dBFS.
+- svart: 4:34,7–4:36,1 (kritirisen + svart före prenumerera-kortet) och 4:41,9–4:42,6 (slutet). Båda avsiktliga.
+- fryst >3s, tyst >3s, färgomfång, röst filer, röst tvärt vid klipp (15 klipp): tomma.
+- **boil kod: `5/zoom > 2.5`.** Scenkoden (`scener/badet/index.html`, delad med den svenska luckan 9) har line boil 5 delat med zoom, dubbelt så starkt som regeln från 21/11 (2,5). Scenen gjordes 18/11, före regeln. Inte ändrad här: det är en ändring i bilden och i koden som den svenska versionen också använder. **Förslag:** byt `5 / zoom` till `2.5 / zoom` i `kamera()` innan slutrenderingen i molnet (påverkar bara nya renderingar, den svenska filmen är redan klar).
+- **krita kod: egen krita.** Avsnittet är äldre än 052 och ritar med egen kritkod, inte `verktyg/kritan-ritar.js`. Enligt regeln rättas äldre avsnitt när de renderas om, och slutrenderingen är en omrendering. Det är ett större ingrepp (tre ritningar: snöflingan, båten, fläkten) och ändrar hur kritan ser ut; **förslag** att Sanna avgör om det görs före slutrenderingen eller om 041-en får gå som den är.
+- röst rader: gäller den svenska `rader.json` (qa-scen läser bara den): Malins "Först öronen" går in i "Och nosen" och "Hej då, kaninen" 0,1 s in i "Hej då! Vi ses snart!". Inte den engelska versionen; för engelskan har jag mätt varje replik mot `rader-en.json` och röstfilerna (avsnitt 3), där ingen replik överlappar en annan.
+- boil film: median 0,0 px/s, eftersom det är `--snabb` (960×540, 15 fps). Mäts på riktigt först i slutrenderingen.
 
 ## 2. Röst (whisper large-v3-turbo, `-l en`)
 
