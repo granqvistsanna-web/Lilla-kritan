@@ -45,8 +45,8 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 | | Pandan lutar paraplyet åt pingvinen och vinkar. Pingvinen vaggar in under paraplyet | Kom hit! Det finns plats för två. | |
 | | Pandan och pingvinen står tätt under paraplyet, dropparna rinner av kanten på båda sidor | Pandan och pingvinen under paraplyet. | |
 | | Molnet glider ut åt vänster, regnet slutar. Pingvinen hoppar i pölen, *plask-stor*, pandan skrattar | Titta! Regnet slutar. · Plask! Pingvinen hoppar i pölen! | |
-| 7 Leken | Pölen torkar bort. Paraplyet och pingvinen hoppar in på sina klossar där de står (ingen vänder sig). Gömleken: pandans kloss slutar **i mitten**. Muren: `UDDA` 2, grisens kloss uppe till vänster | Nu leker vi med klossarna! · Titta noga på pandan. · Var är pandan nu? · Där är pandan! · Här kommer en kloss till! · Vilken kloss ska bort? · Vilken börjar inte på Pe? *(paus)* · Gris? · Oj, en gris! · Gris börjar inte på Pe. · Hej då, grisen! | `x-nej` |
-| 8 Disco och slut | Klossarna hoppar på sina ord. Danssången, slutet som F–O | Panda, paraply, pingvin. · Alla tre börjar på Pe! · Nu blir det disco! · Titta, pandan dansar! · Hej då! Vi ses! | `x-hejda` |
+| 7 Leken | Pölen torkar bort. Paraplyet och pingvinen hoppar in på sina klossar där de står (ingen vänder sig). Gömleken: pandans kloss slutar **i mitten**. Muren: `UDDA` 2, grisens kloss uppe till vänster. Muren replik för replik som i L (receptet 2026-12-06) | Nu leker vi med klossarna! · Titta noga på pandan. · Var är pandan nu? · Där är pandan! · *(muren byggs)* Panda, paraply, pingvin. · Oj! Vad gör kritan? *(kritan till höger om muren hoppar till, grisens kloss dunsar ner i luckan)* · Ha ha! Busiga kritan! · En panda! · Ett paraply! · En pingvin! · Gris? · Vilken börjar inte på Pe? *(paus, sedan `x-nej`)* · Gris börjar inte på Pe. · Hej då, grisen! | `x-nej` |
+| 8 Disco och slut | Klossarna hoppar på sina ord. Discot på instrumentalen `disco-funkig.m4a` i en bild: pandan dansar ett nytt steg per fras (`DANS_STEG`: gung, huk, klapp, upp), klossarna bygger pyramiden, bokstäverna först i slutet i lila. Slutet som L (receptet 2026-12-06) | Panda, paraply, pingvin. · Alla tre börjar på Pe! · Nu blir det disco! · Titta, pandan dansar! · Hej då! Vi ses! | `x-hejda` |
 
 ## Att tänka på i bygget
 
@@ -59,7 +59,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 - **Läten:** `regn-droppar` och `droppar` under regnet (lågt, under Malin), `plask` när grisen hoppar, `plask` utanför bild för pingvinen, `plask-stor` i pölen till sist. Grisen nöff från K. Inga ljud ovanpå Malin.
 - **Gömlekens slutplats:** K vänster, L höger, M mitten, N vänster, O höger, P mitten: `START = [pandan, paraplyet, pingvinen]`, bytena `[0,1], [1,2], [1,2]`.
 - **Uttal:** *Pe* i Malins manus är bokstavsnamnet. Olivia får `language_code sv` från början (O:s första tagning blev engelsk).
-- **Danssången** `hej-p.m4a` är Sannas egen tagning när den finns; tills dess befintlig disco som i I och L–O.
+- **Ingen danssång** (receptet 2026-12-06): discot går på `assets/ljud/musik/disco-funkig.m4a` med `SANG` = `DISCO_TAKT` och `DANS_STEG` ur L, oförändrade.
 
 ## Nya bilder (Flow, 0 krediter)
 
@@ -95,6 +95,15 @@ Sanna sa "Ja, bygg P" 2026-12-05. Scenen `index.html` är byggd ur O:s scen (byg
 - **Bokstaven:** indigo `#5B5FC7`, stapeln uppifrån och sedan bågen; ansiktet uppe på bågen (som D), gemenens ansikte överst på bågen.
 - **Ljud:** pandans `brum-glad`, `regn-1` under regnet, `droppar`, `plask` och `plask-stor` i pölen, `noff-glad` för grisen, `fagel-pip` för pingvinen. Ljudnivåerna mätta mot medianen −20,7 (`LYFT_DB`). Discot går på instrumentalen tills sången `hej-p` finns.
 - **Kontroll:** `krock.mjs` utan krockar (först krockade paraplyet och pingvinen på väg in i muren, eftersom de bytte sida; nu börjar pingvinen i mitten). Täta bilder (6/s) runt paraplyet i tassen, grisens och pingvinens hopp i pölen och pingvinen bredvid pandan.
+
+## Muren och discot som L (2026-12-06)
+
+Byggt ur L:s scen (Sanna godkände L 2026-12-06), receptets *Muren, replik för replik* och *Discot på instrumentalen*.
+
+- **Muren:** när muren står säger Malin `n-tre-pa-p`, och klossarna hoppar på sina ord (0,05 / 0,75 / 1,35 s). I `forst`-grenen i `runda()` kommer kritan in bredvid muren (`KVISA` med plats `KRIT_MUR`), Malin säger `n-vad-gor-kritan`, kritan hoppar till (`kSvar 'hopp'`), grisens kloss dunsar ner i luckan, pandan blir förvånad i närbild, och kritan vickar blygt på `n-busiga`. Sedan bara `p-inte-p`, pausen och `x-nej` först. `p-entill`, `p-vilken` och `p-en-gris` sägs inte längre i muren (filerna ligger kvar).
+- **Kritans plats:** `UDDA` 2, luckan uppe till vänster och P-märket i vänstra hörnet. Till vänster om luckan stod kritan i märket och över grisens kloss i närbilden, så den står **till höger om muren** (`MUR[3]` + 290 px, 40 px upp), bort från märket. Kollad i stillbilder: i bild, fri från klossarna.
+- **Discot:** `SANG` = `DISCO_TAKT`, `SLAG = B / 2`, `DANS_STEG` och `'dansa'`-grenen ur L; den gula bilden är en tom plats i `FDANS`, lila är `FDANS[1]`, kameran går till helbild på `SANG.lila * SLAG`. Paraplyet sitter inte i tassen i discot (det lämnar tassen inför leken), så dansen kan inte föra det genom något. Armen kommer som närmast ca 35 px från den tomma klossen i första frasen.
+- **Kontroll:** `krock.mjs` utan krockar; täta bilder (6/s) runt grisens fall och pyramiden.
 
 ## Röster
 

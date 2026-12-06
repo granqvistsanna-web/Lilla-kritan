@@ -41,8 +41,7 @@ p-nuleker  [happy] Nu leker vi med klossarna!
 n-titta-noga-1  [curious] Titta noga på valen.
 n-var-ar-valen  [curious] Var är valen nu?
 n-dar-ar-den  [happy] Där är valen!
-p-entill  [curious] Här kommer en kloss till!
-p-vilken  [curious] Vilken kloss ska bort?
+n-vad-gor-kritan  [curious] Oj! Vad gör kritan?
 p-inte-v  [curious] Vilken börjar inte på Ve?
 n-tre-pa-v  [warm] Val, vattenkanna, vattenmelon.
 p-alla-v  [happy] Alla tre börjar på Ve!

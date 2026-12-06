@@ -43,8 +43,8 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 | | Nallen glider upp ur kistan, gör ett litet hopp över framkanten och landar bredvid nyckelpigan | En nalle! · Nalle börjar också på Enn! | `p-n-n-nalle`, `x-ja` |
 | | Nyckelpigan vinkar till nallen, nallen blinkar | Hej, nallen! | |
 | | Nyckelpigan går fram och lutar sig mot nallen, en kram (inte genom: hon står bredvid och lutar huvudet mot nallens sida), små hjärtgnistor | Nyckelpigan kramar nallen. · Vilken mjuk nalle! | |
-| 7 Leken | Kistan glider ut. Nyckeln och nallen hoppar in på sina klossar. Gömleken: nyckelpigans kloss slutar **till vänster** (`START = [nyckelpiga, nyckel, nalle]`, byten `[0, 2], [1, 2], [0, 1]`). Muren: `UDDA` 1, bilens kloss nere till höger | Nu leker vi med klossarna! · Titta noga på nyckelpigan. · Var är nyckelpigan nu? · Där är nyckelpigan! · Här kommer en kloss till! · Vilken kloss ska bort? · Vilken börjar inte på Enn? *(paus)* · Bil? · Oj, en bil! · Bil börjar inte på Enn. · Hej då, bilen! | `x-nej` |
-| 8 Disco och slut | Klossarna hoppar på sina ord. Danssången, slutet som F–M | Nyckelpiga, nyckel, nalle. · Alla tre börjar på Enn! · Nu blir det disco! · Titta, nyckelpigan dansar! · Hej då! Vi ses! | `x-hejda` |
+| 7 Leken | Kistan glider ut. Nyckeln och nallen hoppar in på sina klossar. Gömleken: nyckelpigans kloss slutar **till vänster** (`START = [nyckelpiga, nyckel, nalle]`, byten `[0, 2], [1, 2], [0, 1]`). Muren (2026-12-06, *Muren, replik för replik*): klossarna hoppar på sina ord, kritan glider in till höger om nallen som väntar på golvet, bilens kloss faller (`UDDA` 1, nere till höger) och nallen hoppar upp på den | Nu leker vi med klossarna! · Titta noga på nyckelpigan. · Var är nyckelpigan nu? · Där är nyckelpigan! · Nyckelpiga, nyckel, nalle. · Oj! Vad gör kritan? · Ha ha! Busiga kritan! · En nyckelpiga! · En nyckel! · En nalle! · Bil? · Vilken börjar inte på Enn? *(paus)* · *(Enn-enn.)* · Bil börjar inte på Enn. · Hej då, bilen! | `x-nej` |
+| 8 Disco och slut | Klossarna hoppar på sina ord. Discot på instrumentalen i en bild, nyckelpigan dansar gung, huk, klapp, upp; bokstäverna först i lila på slutet | Nyckelpiga, nyckel, nalle. · Alla tre börjar på Enn! · Nu blir det disco! · Titta, nyckelpigan dansar! · Hej då! Vi ses! | `x-hejda` |
 
 ## Att tänka på i bygget
 
@@ -55,7 +55,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 - **Läten:** surr när nyckelpigan hoppar långt, pling när den landar (ur figurens fil), knack på locket, bilens brum (från A), ett tydligt *klick* när nyckeln vrids, ett mjukt *knarr* när locket öppnas (Openverse först). Inga ljud ovanpå Malin.
 - **Gömlekens slutplats:** K till vänster, L till höger, M i mitten, N till vänster.
 - **Uttal:** *Enn* i Malins manus är bokstavsnamnet. I Olivias ljudning (*"N, n, nyckelpiga!"*) är det andra *n* bara ljudet, kort (*nnn*).
-- **Danssången** `hej-n.m4a` är Sannas egen tagning när den finns; tills dess befintlig disco som i I, L och M.
+- **Discot (2026-12-06, som L):** instrumentalen `disco-funkig.m4a` med sina egna tider (`SANG` = `DISCO_TAKT` i receptet), ingen sång, en bild utan klipp. Den gula bilden är borta, nyckelpigan dansar ett steg per fras (`DANS_STEG`).
 
 ## Nya bilder (Flow, 0 krediter, gjorda 2026-12-05, Sanna valde nr 2 av båda)
 
@@ -83,8 +83,8 @@ Kistans lock klipps som egen del längs skarven (vridpunkt i lockets bakre neder
 - **Nyckeln:** ritas till höger, speglas medan den flyger (ringen åt höger), och skaftet går in i nyckelhålet; delen till vänster om hålet klipps bort. Den vrids (smalnar) på *klick*, och locket öppnas. Före leken vrids den tillbaka, dras ut och flyger in på sin kloss.
 - **Nallen:** ritas inte. Bilden ligger i kistan, klippt vid kanten: först syns bara öronen (*"Vem kan det vara?"*), sedan reser den sig upp ur kistan, hoppar ner bredvid och får sin kram. Ögonen ritas i kod.
 - **Kameran:** närbilderna vid nyckelhålet och det öppna locket har nyckelpigan med i bilden (zoom 1,4 och 1,3).
-- **Gömleken:** `START = [nalle, nyckel, nyckelpiga]`, bytena `[1,2], [0,1], [1,2]`: bara grannar byter plats, och nyckelpigans kloss slutar till vänster. Muren med `UDDA = 1`: bilen åker ut.
-- **Ljud:** nyckelpigans fniss (`fniss-1…8`) och surr, `knack` på kistan, `tra-knarr` när locket öppnas, `lampa-klick` när nyckeln vrids, `brandbil-motor` och `tuta-tut` för bilen, `brum-gullig` för nallen. Discot går på instrumentalen tills sången `hej-n` finns.
+- **Gömleken:** `START = [nalle, nyckel, nyckelpiga]`, bytena `[1,2], [0,1], [1,2]`: bara grannar byter plats, och nyckelpigans kloss slutar till vänster. Muren med `UDDA = 1`: bilen åker ut. Kritan står vid muren på `KVID` (till höger om nallen som väntar på golvet, utanför nallens hopp upp åt vänster) från "Oj! Vad gör kritan?" till efter "Busiga kritan!".
+- **Ljud:** nyckelpigans fniss (`fniss-1…8`) och surr, `knack` på kistan, `tra-knarr` när locket öppnas, `lampa-klick` när nyckeln vrids, `brandbil-motor` och `tuta-tut` för bilen, `brum-gullig` för nallen. Discot går på instrumentalen.
 - **Kontroll:** `krock.mjs` utan krockar (de första bytena `[0,2]` gled genom mittklossen och är borta).
 - **Kontur:** `assets/rekvisita/kista/cut/kista-kontur.json`, `assets/rekvisita/nyckel/cut/nyckel-kontur.json` och `assets/karaktarer/nyckelpigan-nicke/premium/cut/nicke-faceless-kontur.json`.
 

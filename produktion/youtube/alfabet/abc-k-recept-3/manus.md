@@ -1,6 +1,6 @@
 # Kritans ABC K – recept 3: Kaninen har kalas
 
-Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och K-raden i `plan-recept-3.md` (godkänd av Sanna 2026-12-05). **Status: manus, repliker och Flow-prompterna godkända av Sanna 2026-12-05 ("Approved").** Bilderna gjorda i Flow (0 krediter) och urklippta 2026-12-05: kalaskakan (tänd, släckt, lågan för sig) och kronan 1 (Sannas val). Kronan provad på kaninen i `granskning/`. Rösterna inspelade och godkända 2026-12-05. Danssången och scenen återstår.
+Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och K-raden i `plan-recept-3.md` (godkänd av Sanna 2026-12-05). **Status: manus, repliker och Flow-prompterna godkända av Sanna 2026-12-05 ("Approved").** Bilderna gjorda i Flow (0 krediter) och urklippta 2026-12-05: kalaskakan (tänd, släckt, lågan för sig) och kronan 1 (Sannas val). Kronan provad på kaninen i `granskning/`. Rösterna inspelade och godkända 2026-12-05. Scenen byggd 2026-12-05. **2026-12-06:** ny mur och discot på instrumentalen, som L (se *Att tänka på i bygget*).
 
 **Meningen:** I dag har kaninen kalas och vill ha något gott. Malin ber kritan, och det måste börja på Kå. Kritan ritar fel (en gris, hej då!). Kritan ritar en kaka med ett ljus, och kaninen blåser ut ljuset. Sedan vill kaninen vara fin på sitt kalas. Kritan ritar en krona, och den landar på kaninens huvud.
 
@@ -41,8 +41,8 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 | | Kritan ritar kronan ovanför kakan, spetsarna sist (frågan på mittspetsen) | Hmm … · Vad blir det? · En krona! · Krona börjar också på Kå! | `p-k-k-krona`, `x-ja` |
 | | Kronan lyfter, svävar i en mjuk båge och landar mellan öronen (`plopp`), vickar en gång och sitter. Öronen syns hela | Upp på huvudet! · Nu har kaninen en krona på huvudet. | |
 | | Närbild: `stolt`, sedan `jatteglad`, tre små hopp, kronan följer med | Åh, vad fin kaninen är! · Kaninen har ett så roligt kalas. | |
-| 7 Leken | Kronan lyfter av och hoppar in på sin kloss, kakan in på sin. Gömleken: kaninens kloss slutar till vänster. Muren: `UDDA` 1, grisens kloss nere till höger. Märket tittar på klossen Malin säger (`A.blick`) | Nu leker vi med klossarna! · Titta noga på kaninen. · Var är kaninen nu? · Där är kaninen! · Här kommer en kloss till! · Vilken kloss ska bort? · Vilken börjar inte på Kå? *(paus)* · Gris? · Men titta! En gris! · Gris börjar inte på Kå. · Hej då, grisen! | `x-nej` |
-| 8 Disco och slut | Klossarna hoppar på sina ord. Danssången (`hej-k`, eller befintlig disco tills den finns, som I), slutet som F–J: klossarna åker upp, versalen och gemenen hälsar hej då | Kanin, kaka, krona. · Alla tre börjar på Kå! · Nu blir det disco! · Titta, kaninen dansar! · Hej då! Vi ses! | `x-hejda` |
+| 7 Leken | Kronan lyfter av och hoppar in på sin kloss, kakan in på sin. Gömleken: kaninens kloss slutar till vänster. Muren: `UDDA` 1, varje kloss hoppar på sitt ord. Kritan glider in snett ovanför den tomma platsen och hoppar till, grisens kloss faller ner nere till höger, kompisen förvånad i närbild (kritan går undan), kakans kloss hoppar upp på grisens, kritan kommer tillbaka och vickar blygt. Bara en fråga; bokstaven svarar först. Märket tittar på klossen Malin säger (`A.blick`) | Nu leker vi med klossarna! · Titta noga på kaninen. · Var är kaninen nu? · Där är kaninen! · Kanin, kaka, krona. · Oj! Vad gör kritan? · Ha ha! Busiga kritan! · Kanin! · Kaka! · Krona! · Gris? · Vilken börjar inte på Kå? *(paus)* · Gris börjar inte på Kå. · Hej då, grisen! | `x-nej` (efter pausen) |
+| 8 Disco och slut | Klossarna hoppar på sina ord. Discot på instrumentalen `disco-funkig.m4a` i en enda bild (som L, 2026-12-06): kaninen dansar gung, huk, klapp, upp; klossarna bygger pyramiden; bokstäverna först i slutet, i lila; märket hoppar men sjunger inte. Slutet som F–J: klossarna åker upp, versalen och gemenen hälsar hej då | Kanin, kaka, krona. · Alla tre börjar på Kå! · Nu blir det disco! · Titta, kaninen dansar! · Hej då! Vi ses! | `x-hejda` |
 
 ## Att tänka på i bygget
 
@@ -53,6 +53,8 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 - **Kronan av** före leken: den lyfter, svävar och hoppar in på sin kloss. På klossen är kaninen utan krona, eftersom kronan har en egen kloss.
 - Uttal: *Kå* i Malins manus är bokstavsnamnet (ElevenLabs läser ett ensamt *K* osäkert).
 - Grisen vinkar inte (inga armar), den vickar glatt och går ut.
+- **Muren (2026-12-06, som L):** `n-tre-pa-k` när muren står (klossarna hoppar 0,05 / 0,75 / 1,35 s in). `p-entill` och `p-vilken` borta, svaret `p-en-gris` sägs inte i muren. Kritans plats `KRITAN_MUR` = `[MUR[1][0] + 250, MUR[1][1] − 320]`, snett ovanför den tomma platsen. Eftersom `UDDA` är 1 hoppar kakans kloss upp på grisens genom kritans plats: kritan har därför **två** `KVISA`-besök, ett från *"Oj! Vad gör kritan?"* tills grisens kloss landat (den går undan under kompisens närbild) och ett från när kakan landat till efter *"Busiga kritan!"*. Kameran står i helbild tills kritan gått, sedan nära muren. En plats längre till höger skar kritan i bildkanten, och högre upp gick kakans båge genom den.
+- **Discot (2026-12-06, som L):** `SANG` = `DISCO_TAKT`, `SLAG = B / 2`, `DANS_STEG`, ingen gul bild (tom plats i `FDANS`), inåkningen mot pyramiden slutar på lila (`SANG.lila * SLAG`). Ingen `hej-k`.
 
 ## Röster
 
@@ -61,4 +63,4 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 
 ## Grindar
 
-1. Sanna godkänner berättelsen och replikerna. 2. Bilderna av kakan och kronan. 3. Malins och Olivias tagningar. 4. Danssången `hej-k`. 5. Bygget.
+1. Sanna godkänner berättelsen och replikerna. 2. Bilderna av kakan och kronan. 3. Malins och Olivias tagningar. 4. ~~Danssången `hej-k`~~ (ingen sång: instrumentalen, 2026-12-06). 5. Bygget.

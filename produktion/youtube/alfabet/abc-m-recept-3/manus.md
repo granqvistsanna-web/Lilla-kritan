@@ -46,8 +46,8 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 | | Musen gäspar igen, gör ett litet hopp (70 px) och i toppen byts riggen mot sovbilden, med mössan på huvudet; landar med en mjuk studs. Kameran glider långsamt in | Musen lägger sig. · Sov gott, musen. | |
 | | Musen andas (ett andetag per 4 s), tre små z flyter upp mot månen. Paus ca 3 s, bara skogsljudet/nattljudet lågt | | |
 | | Månen glider ner och ut, ljuset kommer tillbaka. Musen hoppar upp ur sovbilden, riggen tar över i toppen, sträcker på sig, mössan sitter kvar | God morgon, musen! | |
-| 7 Leken | Mössan lyfter av och hoppar in på sin kloss, månen in på sin. Gömleken: musens kloss slutar **i mitten** (`START = [måne, mus, mössa]`, byten `[1, 2], [0, 2], [0, 1]`). Muren: `UDDA` 2, kattens kloss uppe till vänster | Nu leker vi med klossarna! · Titta noga på musen. · Var är musen nu? · Där är musen! · Här kommer en kloss till! · Vilken kloss ska bort? · Vilken börjar inte på Emm? *(paus)* · Katt? · Oj, en katt! · Katt börjar inte på Emm. · Hej då, katten! | `x-nej` |
-| 8 Disco och slut | Klossarna hoppar på sina ord. Danssången, slutet som F–L | Mus, måne, mössa. · Alla tre börjar på Emm! · Nu blir det disco! · Titta, musen dansar! · Hej då! Vi ses! | `x-hejda` |
+| 7 Leken | Mössan lyfter av och hoppar in på sin kloss, månen in på sin. Gömleken: musens kloss slutar **i mitten** (`START = [måne, mus, mössa]`, byten `[1, 2], [0, 2], [0, 1]`). Muren (2026-12-06, *Muren, replik för replik*): klossarna hoppar på sina ord, kritan glider in till vänster om den tomma platsen, kattens kloss faller (`UDDA` 2, uppe till vänster) | Nu leker vi med klossarna! · Titta noga på musen. · Var är musen nu? · Där är musen! · Mus, måne, mössa. · Oj! Vad gör kritan? · Ha ha! Busiga kritan! · En mus! · Månen! · En mössa! · Katt? · Vilken börjar inte på Emm? *(paus)* · *(Emm-emm.)* · Katt börjar inte på Emm. · Hej då, katten! | `x-nej` |
+| 8 Disco och slut | Klossarna hoppar på sina ord. Discot på instrumentalen i en bild, musen dansar gung, huk, klapp, upp; bokstäverna först i lila på slutet | Mus, måne, mössa. · Alla tre börjar på Emm! · Nu blir det disco! · Titta, musen dansar! · Hej då! Vi ses! | `x-hejda` |
 
 ## Att tänka på i bygget
 
@@ -59,7 +59,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 - **Läten:** musens pip vid hej (`pip` finns i Milles röst? annars Openverse), en gäspning (`gasp`), `mjau` glatt för katten, ett mjukt *pling* när månen tänds. Inga ljud ovanpå Malin. Nattljud (syrsor) lågt under sömnen, högst 0,08 som sovrummets rumsljud (*tick-lagt*).
 - **Gömlekens slutplats:** J i mitten, K till vänster, L till höger, M i mitten igen men med andra byten.
 - **Uttal:** *Emm* i Malins manus är bokstavsnamnet. I Olivias ljudning (*"M, m, mus!"*) är det andra *m* bara ljudet, kort (*mmm*).
-- **Danssången** `hej-m.m4a` är Sannas egen tagning när den finns; tills dess befintlig disco som i I och L.
+- **Discot (2026-12-06):** instrumentalen `disco-funkig.m4a` med sina egna tider (`SANG` = `DISCO_TAKT` i receptet), ingen sång, en bild utan klipp. Den gula bilden är borta (tom plats i `FDANS`), musen dansar ett steg per fras (`DANS_STEG`).
 
 ## Röster
 
@@ -76,7 +76,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 - **Natten:** en mörk platta (`#2A2440`, högst 40 %) över väggen och golvet på *"Men det är så mörkt här"*, och ett mjukt gult sken från månen när den tänds. Figurerna och klossarna mörknar inte. Det ljusnar på *"God morgon, musen!"*; månen glider inte ut utan hoppar in på sin kloss i leken.
 - **Mössan:** när den landar tar en mössa i riggens kropp över (framför öronen, riggens y 340, skala 0,82), och när musen drar ner den (38 px) tonas öronen bort under den. I leken lyfter den av huvudet och hoppar in på sin kloss först, sedan musen.
 - **Sömnen:** som musens testfilm: huk, ett litet hopp, sovbilden (`mille-sover.png`, på sidan) byts in i toppen med mössan på huvudet, andas, tre z, och ett hopp upp igen där riggen tar över. Syrsor lågt (0,08) under sömnen.
-- **Gömleken:** `START = [mus, mane, mossa]`, bytena `[0,1], [1,2], [1,2]`: musens kloss slutar i mitten. Muren med `UDDA = 2`: katten uppe till vänster, och den åker ut åt vänster.
+- **Gömleken:** `START = [mus, mane, mossa]`, bytena `[0,1], [1,2], [1,2]`: musens kloss slutar i mitten. Muren med `UDDA = 2`: katten uppe till vänster, och den åker ut åt vänster. Kritans besök i muren står till vänster om den tomma platsen (`KVPLATS = [x3 − 470, y3 + 150]`, spegling av L:s `x3 + 280`), så att den syns bredvid platsen och går fri från M-märket; i musens närbild glider den ut ur bild.
 - **Ljud:** musens pip, fniss och hej (`mus-*`), gäspningen (`gaspning`), `brr` och `huttra`, kattens `mjau-glad` och `mjau-trill`, `godnatt-pling` när månen tänds, `landa-mjuk` när mössan landar, `klad-sus` när den dras ner.
 - **Kontroll:** `krock.mjs` utan krockar; täta bilder runt mössans landning, hoppet ner i sovbilden och upp igen: inget går genom något.
 - **Kontur:** `assets/rekvisita/mossan/cut/mossan-kontur.json` och `assets/karaktarer/musen-mille/premium/cut/mille-faceless-kontur.json` (`kontur-bild.py`).

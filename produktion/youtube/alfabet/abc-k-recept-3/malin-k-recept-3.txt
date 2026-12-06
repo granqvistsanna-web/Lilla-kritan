@@ -45,8 +45,7 @@ p-nuleker  [happy] Nu leker vi med klossarna!
 n-titta-noga-1  [curious] Titta noga på kaninen.
 n-var-ar-kaninen  [curious] Var är kaninen nu?
 n-dar-ar-den  [happy] Där är kaninen!
-p-entill  [curious] Här kommer en kloss till!
-p-vilken  [curious] Vilken kloss ska bort?
+n-vad-gor-kritan  [curious] Oj! Vad gör kritan?
 p-inte-k  [curious] Vilken börjar inte på Kå?
 n-tre-pa-k  [warm] Kanin, kaka, krona.
 p-alla-k  [happy] Alla tre börjar på Kå!

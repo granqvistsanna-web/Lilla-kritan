@@ -42,8 +42,7 @@ p-nuleker  [happy] Nu leker vi med klossarna!
 n-titta-noga-1  [curious] Titta noga på pandan.
 n-var-ar-pandan  [curious] Var är pandan nu?
 n-dar-ar-den  [happy] Där är pandan!
-p-entill  [curious] Här kommer en kloss till!
-p-vilken  [curious] Vilken kloss ska bort?
+n-vad-gor-kritan  [curious] Oj! Vad gör kritan?
 p-inte-p  [curious] Vilken börjar inte på Pe?
 n-tre-pa-p  [warm] Panda, paraply, pingvin.
 p-alla-p  [happy] Alla tre börjar på Pe!

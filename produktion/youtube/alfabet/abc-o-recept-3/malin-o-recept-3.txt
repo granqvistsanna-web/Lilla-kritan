@@ -41,8 +41,7 @@ p-nuleker  [happy] Nu leker vi med klossarna!
 n-titta-noga-1  [curious] Titta noga på ormen.
 n-var-ar-ormen  [curious] Var är ormen nu?
 n-dar-ar-den  [happy] Där är ormen!
-p-entill  [curious] Här kommer en kloss till!
-p-vilken  [curious] Vilken kloss ska bort?
+n-vad-gor-kritan  [curious] Oj! Vad gör kritan?
 p-inte-o  [curious] Vilken börjar inte på O?
 n-tre-pa-o  [warm] Orm, ost, oxe.
 p-alla-o  [happy] Alla tre börjar på O!

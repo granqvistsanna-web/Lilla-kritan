@@ -1,6 +1,6 @@
 # Kritans ABC O – recept 3: Ormen bjuder på fika
 
-Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och O-förslaget i `plan-recept-3.md`, som Sanna godkände 2026-12-05 ("Ja, skriv O"). Förlagan är N (`abc-n-recept-3/`). **Status: berättelsen, replikerna och Flow-prompterna godkända av Sanna 2026-12-05 ("Godkänt, gör bilderna"). Ormen, osten och oxen gjorda i Flow samma dag; Sanna valde orm B2, ost 2 och oxe 2. Urklippta, kanterna jämnade och konturerna gjorda (`karaktarer/ormen-olle.md`, `rekvisita/ost.md`, `rekvisita/oxe.md`). Malin och Olivia inspelade och ormen riggad samma dag (en bit, halsen böjer sig, ingen svansvift). Sanna godkände riggen samma dag, och scenen är byggd ur N:s (se *Bygget*). Sanna godkände förhandsvisningen samma dag ("Godkänt, committa ABC O"). Slutrenderingen och danssången `hej-o` återstår.**
+Utkast 2026-12-05 efter `format/abc-recept-3-kompisen-vill.md` och O-förslaget i `plan-recept-3.md`, som Sanna godkände 2026-12-05 ("Ja, skriv O"). Förlagan är N (`abc-n-recept-3/`). **Status: berättelsen, replikerna och Flow-prompterna godkända av Sanna 2026-12-05 ("Godkänt, gör bilderna"). Ormen, osten och oxen gjorda i Flow samma dag; Sanna valde orm B2, ost 2 och oxe 2. Urklippta, kanterna jämnade och konturerna gjorda (`karaktarer/ormen-olle.md`, `rekvisita/ost.md`, `rekvisita/oxe.md`). Malin och Olivia inspelade och ormen riggad samma dag (en bit, halsen böjer sig, ingen svansvift). Sanna godkände riggen samma dag, och scenen är byggd ur N:s (se *Bygget*). Sanna godkände förhandsvisningen samma dag ("Godkänt, committa ABC O"). 2026-12-06: ny mur (kritan smyger in katten) och discot på instrumentalen, som L; förhandsvisningen på feedbacksidan.**
 
 **Meningen:** Ormen ska få besök, men tallriken är tom. Malin ber kritan rita något gott, på O. Kritan ritar fel (en katt, som också vill ha något gott, hej då!). Kritan ritar en ost, som hoppar upp på tallriken. Någon kommer: en nos och två korta horn tittar in vid kanten. Det är oxen, gästen! Ormen och oxen äter ost.
 
@@ -42,8 +42,8 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 | | Oxen kliver in från höger och stannar på andra sidan duken, *mmuu* (mjukt) | En oxe! · Oxe börjar också på O! | `p-o-o-oxe`, `x-ja` |
 | | Ormen viftar med svansen, oxen nickar | Hej, oxen! · Välkommen på fika! | |
 | | Ormen och oxen böjer sig över tallriken. Osten blir mindre i två tuggor (smulor, *mums*), ormen och oxen ser nöjda ut | Ormen och oxen äter ost. · Mums, vad gott! | |
-| 7 Leken | Duken och tallriken glider ut. Osten och oxen hoppar in på sina klossar där de står (ingen vänder sig). Gömleken: ormens kloss slutar **till höger**, bara grannar byter plats. Muren: `UDDA` 3, kattens kloss uppe till höger | Nu leker vi med klossarna! · Titta noga på ormen. · Var är ormen nu? · Där är ormen! · Här kommer en kloss till! · Vilken kloss ska bort? · Vilken börjar inte på O? *(paus)* · Katt? · Oj, en katt! · Katt börjar inte på O. · Hej då, katten! | `x-nej` |
-| 8 Disco och slut | Klossarna hoppar på sina ord. Danssången, slutet som F–N | Orm, ost, oxe. · Alla tre börjar på O! · Nu blir det disco! · Titta, ormen dansar! · Hej då! Vi ses! | `x-hejda` |
+| 7 Leken | Duken och tallriken glider ut. Osten och oxen hoppar in på sina klossar där de står (ingen vänder sig). Gömleken: ormens kloss slutar **till höger**, bara grannar byter plats. Muren (2026-12-06, *Muren, replik för replik*, som L): klossarna hoppar på sina ord, kritan glider in bredvid den tomma platsen, kattens kloss faller (`UDDA` 3, uppe till höger) | Nu leker vi med klossarna! · Titta noga på ormen. · Var är ormen nu? · Där är ormen! · Orm, ost, oxe. · Oj! Vad gör kritan? · Ha ha! Busiga kritan! · En orm! · En ost! · En oxe! · Katt? · Vilken börjar inte på O? *(paus)* · *(O-o.)* · Katt börjar inte på O. · Hej då, katten! | `x-nej` |
+| 8 Disco och slut | Klossarna hoppar på sina ord. Discot på instrumentalen i en bild, ormen dansar gung, huk, vick, sträck (inga armar); bokstäverna först i lila på slutet | Orm, ost, oxe. · Alla tre börjar på O! · Nu blir det disco! · Titta, ormen dansar! · Hej då! Vi ses! | `x-hejda` |
 
 ## Att tänka på i bygget
 
@@ -55,7 +55,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 - **Läten:** ett mjukt väs-fniss för ormen (Openverse först, inget läskigt väsande), `klirr` när tallriken landar, kattens `mjau-glad`, *duns duns* (steg) och ett mjukt *mmuu* för oxen, `mums` och smulor när de äter. Inga ljud ovanpå Malin.
 - **Gömlekens slutplats:** K till vänster, L till höger, M i mitten, N till vänster, O till höger.
 - **Uttal:** *O* i Malins manus är bokstavsnamnet (långt o). Olivia har ingen språkkod: lyssna så att *"O!"* inte blir engelskt *oh*. Blir det så, skriv om till *"Oo!"* eller ge tagningen `language_code sv`.
-- **Danssången** `hej-o.m4a` är Sannas egen tagning när den finns; tills dess befintlig disco som i I och L–N.
+- **Discot** (2026-12-06, som L): instrumentalen `disco-funkig.m4a`, ingen danssång.
 
 ## Nya bilder (Flow, 0 krediter)
 
@@ -99,7 +99,7 @@ Sanna godkände ormens rigg 2026-12-05 ("Godkänt, bygg O"). Scenen `index.html`
 - **Inför leken:** osten hoppar ner på golvet framför tallriken, tallriken åker ut i en båge åt höger (bakom oxen) och duken rullas ihop.
 - **Gömleken:** `START = [ormen, osten, oxen]`, bytena `[0,1], [1,2], [0,1]` som L: ormens kloss slutar till höger. Muren med `UDDA = 3`: katten uppe till höger. Slutraden är oxen, ormen, osten (som L, så att osten och oxen inte korsar varandra).
 - **Bokstaven:** olivgrön `#8C9B3E`, O:et i ett drag uppifrån och moturs; ansiktet högt upp till vänster på ringen (som G), gemenens ansikte överst på ringen.
-- **Ljud:** ormens fniss (`fniss-1…8`), `prassel-tyg` för duken, `glas-klirr` för tallriken, `mjau-glad` och `mjau-fraga` för katten, `steg-1…4` och `mu-1…3` för oxen, `mums` när de äter. Ljudnivåerna mätta mot medianen −20,3 (`LYFT_DB`). Discot går på instrumentalen tills sången `hej-o` finns.
+- **Ljud:** ormens fniss (`fniss-1…8`), `prassel-tyg` för duken, `glas-klirr` för tallriken, `mjau-glad` och `mjau-fraga` för katten, `steg-1…4` och `mu-1…3` för oxen, `mums` när de äter. Ljudnivåerna mätta mot medianen −20,3 (`LYFT_DB`). Discot går på instrumentalen `disco-funkig.m4a` med sina egna tider (`SANG` = `DISCO_TAKT` i receptet). Den gula bilden är borta; ormen dansar ett steg per fras (`DANS_STEG`: gung, huk, vick, sträck; ormen har inga armar, så vick och sträck i stället för klapp och armarna upp).
 - **Kontroll:** `krock.mjs` utan krockar (slutraden krockade först: osten och oxen bytte plats genom varandra, nu som L).
 
 ## Röster

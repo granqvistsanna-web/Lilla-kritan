@@ -45,8 +45,7 @@ p-nuleker  [happy] Nu leker vi med klossarna!
 n-titta-noga-1  [curious] Titta noga på ugglan.
 n-var-ar-ugglan  [curious] Var är ugglan nu?
 n-dar-ar-den  [happy] Där är ugglan!
-p-entill  [curious] Här kommer en kloss till!
-p-vilken  [curious] Vilken kloss ska bort?
+n-vad-gor-kritan  [curious] Oj! Vad gör kritan?
 p-inte-u  [curious] Vilken börjar inte på U?
 n-tre-pa-u  [warm] Uggla, ugn, utter.
 p-alla-u  [happy] Alla tre börjar på U!
