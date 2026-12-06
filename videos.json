@@ -12792,5 +12792,12 @@
   "duration": 337.2,
   "rendered": "2026-12-06 12:37 (förhandsvisning (--snabb), Shanny, längre pauser)",
   "file": "avsnitt/043-grisen-matar-faglarna/film/avsnitt-043-en.mp4"
+ },
+ "047-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/047-en-1206-1254.mp4",
+  "duration": 344.8,
+  "rendered": "2026-12-06 12:54 (--snabb: engelska (Shanny), Little Animal Stories-intro, 5:45)",
+  "file": "avsnitt/047-katten-aker-buss/film/avsnitt-047-en.mp4",
+  "status": "granska"
  }
 }
