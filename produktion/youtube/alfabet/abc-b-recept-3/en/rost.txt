@@ -32,6 +32,7 @@ n-ballongen-flyger  [surprised] Whoa! Look at the balloon fly!
 n-upp-upp  [playful] Up, up, up!
 n-ner-igen  [happy] And back down again. That was fun!
 n-var-ar-bjornen  [curious] Where's the bear?
+n-kritan-kon  [laughs] Ha-ha! The crayon dropped in the cow!
 p-inte-b  [curious] Which one doesn't start with B?
 n-tre-pa-b  [warm] Bear, ball, balloon.
 p-alla-b  [warm] They all start with B!
