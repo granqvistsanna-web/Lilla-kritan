@@ -18113,9 +18113,10 @@
   "sec": 101,
   "tags": [],
   "note": "improve skating animation.",
-  "fixed": false,
+  "fixed": true,
   "at": 1796494773357,
-  "render": "2026-12-04 23:45 (grind 6b, snabb förhandsvisning)"
+  "render": "2026-12-04 23:45 (grind 6b, snabb förhandsvisning)",
+  "fixedAt": 1796585186746
  },
  "wnhuhbt3plmxaqlyc9": {
   "ep": "072",
@@ -18123,9 +18124,10 @@
   "sec": 101,
   "tags": [],
   "note": "more closecrops and camera zooms overall",
-  "fixed": false,
+  "fixed": true,
   "at": 1796494783257,
-  "render": "2026-12-04 23:45 (grind 6b, snabb förhandsvisning)"
+  "render": "2026-12-04 23:45 (grind 6b, snabb förhandsvisning)",
+  "fixedAt": 1796585186746
  },
  "ryocei685hmxaqm9xi": {
   "ep": "072",
@@ -18133,9 +18135,10 @@
   "sec": 75,
   "tags": [],
   "note": "improve falling in snow",
-  "fixed": false,
+  "fixed": true,
   "at": 1796494798278,
-  "render": "2026-12-04 23:45 (grind 6b, snabb förhandsvisning)"
+  "render": "2026-12-04 23:45 (grind 6b, snabb förhandsvisning)",
+  "fixedAt": 1796585186746
  },
  "r8ovcld03ymxaqmkwv": {
   "ep": "072",
@@ -18143,9 +18146,10 @@
   "sec": 88,
   "tags": [],
   "note": "impprove skating animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1796494812511,
-  "render": "2026-12-04 23:45 (grind 6b, snabb förhandsvisning)"
+  "render": "2026-12-04 23:45 (grind 6b, snabb förhandsvisning)",
+  "fixedAt": 1796585186746
  },
  "eiccpzyckfmxaqo2x8": {
   "ep": "072",
@@ -18153,9 +18157,10 @@
   "sec": 44,
   "tags": [],
   "note": "maybe a little bird sitting in tree and flying in intro",
-  "fixed": false,
+  "fixed": true,
   "at": 1796494882507,
-  "render": "2026-12-04 23:45 (grind 6b, snabb förhandsvisning)"
+  "render": "2026-12-04 23:45 (grind 6b, snabb förhandsvisning)",
+  "fixedAt": 1796585186746
  },
  "dlw4yiwt1jmxaqofmi": {
   "ep": "072",
@@ -18163,9 +18168,10 @@
   "sec": 83,
   "tags": [],
   "note": "maybe a green pine in bg",
-  "fixed": false,
+  "fixed": true,
   "at": 1796494898970,
-  "render": "2026-12-04 23:45 (grind 6b, snabb förhandsvisning)"
+  "render": "2026-12-04 23:45 (grind 6b, snabb förhandsvisning)",
+  "fixedAt": 1796585186746
  },
  "zd3x8w8re1mxaqp2g6": {
   "ep": "072",
@@ -18173,9 +18179,10 @@
   "sec": 103,
   "tags": [],
   "note": "duckling arent in snow in windter iis there a winter animal to use?",
-  "fixed": false,
+  "fixed": true,
   "at": 1796494928550,
-  "render": "2026-12-04 23:45 (grind 6b, snabb förhandsvisning)"
+  "render": "2026-12-04 23:45 (grind 6b, snabb förhandsvisning)",
+  "fixedAt": 1796585186746
  },
  "6ydnbkbua9mxaqq3ql": {
   "ep": "072",
@@ -18183,8 +18190,9 @@
   "sec": 143,
   "tags": [],
   "note": "maybe bunny do a hop and fall for some drama",
-  "fixed": false,
+  "fixed": true,
   "at": 1796494976877,
-  "render": "2026-12-04 23:45 (grind 6b, snabb förhandsvisning)"
+  "render": "2026-12-04 23:45 (grind 6b, snabb förhandsvisning)",
+  "fixedAt": 1796585186746
  }
 }
