@@ -18195,5 +18195,45 @@
   "at": 1796494976877,
   "render": "2026-12-04 23:45 (grind 6b, snabb förhandsvisning)",
   "fixedAt": 1796585186746
+ },
+ "5sztgpoo9pmxcd65ew": {
+  "ep": "rakna-01",
+  "time": "1:20",
+  "sec": 80,
+  "tags": [],
+  "note": "add sad sound effect for bunny",
+  "fixed": false,
+  "at": 1796593143272,
+  "render": "2026-12-06 22:36 (Omgång 9)"
+ },
+ "sn3z2vo42pmxcd6nh5": {
+  "ep": "rakna-01",
+  "time": "1:42",
+  "sec": 102,
+  "tags": [],
+  "note": "bunny look shocked",
+  "fixed": false,
+  "at": 1796593166681,
+  "render": "2026-12-06 22:36 (Omgång 9)"
+ },
+ "91dkcraq76mxcd78xl": {
+  "ep": "rakna-01",
+  "time": "1:56",
+  "sec": 116,
+  "tags": [],
+  "note": "imporve holding pipa and blow mouth",
+  "fixed": false,
+  "at": 1796593194489,
+  "render": "2026-12-06 22:36 (Omgång 9)"
+ },
+ "klf7as0jf5mxcd7kss": {
+  "ep": "rakna-01",
+  "time": "2:03",
+  "sec": 123,
+  "tags": [],
+  "note": "moe clear bird sound",
+  "fixed": false,
+  "at": 1796593209868,
+  "render": "2026-12-06 22:36 (Omgång 9)"
  }
 }
