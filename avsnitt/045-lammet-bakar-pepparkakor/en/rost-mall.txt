@@ -1,0 +1,56 @@
+01-kritan-ritar  Kritan ritar …
+02-vad-blir-det  Hm … vad blir det nu?
+03-oj-en-pepparkaka  Oj! En pepparkaka!
+04-hej-lammet  Hej, lammet! Hej, hej!
+05-vad-ska-du-gora  Vad ska du göra, lammet?
+06-jaha-baka  Jaha! Baka pepparkakor!
+07-gillar-du  Gillar du pepparkakor?
+08-ja-det-ar-gott  Ja, det är gott!
+09-deg-har-du  Deg har du. Ska du forma degen?
+10-lite-deg-en-form  Lite deg, en form … och så tryck!
+11-men-med-tassen  Men lammet trycker med tassen …
+12-oj-det-kladdar  Oj! Det kladdar!
+13-vilken-form  Vilken form ska du börja med?
+14-stjarnan-ja  Stjärnan? Ja, vad fint!
+15-tryck-en-stjarna  Tryck, tryck … en stjärna!
+16-och-pa-platen  Så. Och på plåten!
+17-en-till-och-en-till  Och en till … och en till. Fint!
+18-tryck-ett-hjarta  Tryck, tryck … ett hjärta!
+19-oj-vad-fin  Oj, vad fin!
+20-ar-du-klar  Är du klar nu?
+21-hurra  Hurra!
+22-in-i-ugnen  Ska de in i ugnen? Sådär!
+23-hur-lange  Hur länge ska de vara inne?
+24-vet-du-inte  Vet du inte?
+25-du-behover-en-klocka  Du behöver en klocka. Har du ingen?
+26-vad-gor-vi-nu  Hm … vad gör vi nu?
+27-kritan-ritar-nagot  Titta! Kritan ritar något.
+28-en-ringklocka  En ringklocka! Perfekt! Varsågod, lammet.
+29-ska-vi-saga-tack  Ska vi säga tack?
+30-tack  Tack!
+31-nu-vantar-vi  Nu väntar vi.
+32-det-doftar-gott  Mmm … det doftar gott!
+33-nu-ringer-klockan  Oj, redan! Nu ringer klockan!
+34-kakorna-ar-klara  Kakorna är klara!
+35-oj-grytlapparna  Oj, grytlapparna! Lammet vet inte var.
+36-kan-du-hjalpa  Kan du hjälpa lammet? Kan du se var grytlapparna är?
+37-ja-dar-bakom-klockan  Ja, där! Bakom klockan!
+38-grytlappar-pa  Grytlappar på!
+39-ta-ut-kakorna  Ta ut kakorna … sådär!
+40-de-ar-varma  Oj, oj, de är varma!
+41-kan-du-blasa  Kan du blåsa på kakorna?
+42-nu-ar-de-lagom  Fff … nu är de lagom!
+43-en-tugga-mums  En tugga … mums!
+44-smulor-pa-nosen  Oj! Smulor på nosen!
+45-pepparkakor-till-jul  Mmm … pepparkakor till jul.
+46-hej-da-lammet  Hej då, lammet!
+47-vi-ses-snart  Hej då! Vi ses snart!
+48-har-du-allt  Har du allt du behöver?
+49-pepparkaksdeg  Pepparkaksdeg … ja!
+50-formar  Formar … en stjärna och ett hjärta!
+51-en-plat  Och en plåt … ja!
+52-perfekt-borja  Perfekt! Då kan vi börja!
+53-oj-grytvantarna  Oj, grytvantarna! Lammet vet inte var.
+54-kan-du-se-grytvantarna  Kan du hjälpa lammet? Kan du se var grytvantarna är?
+55-ja-dar-pa-vaggen  Ja, där! På väggen!
+56-grytvantar-pa  Grytvantar på!

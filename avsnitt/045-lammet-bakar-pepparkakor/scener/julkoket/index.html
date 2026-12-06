@@ -437,7 +437,7 @@ const S = {
     lamm(mellan(ANS('nyfiken', { titt: [-8, 16] }), ANS('jatteglad', { titt: [-6, 14] }), del(lo(0) + rl(49) - 0.2, lo(0) + rl(49) + 0.2, tl)),
       { luta: 4 * f, fram: [f, 0], hand: HEL_ARM, klapp: 78, armar: [-124 * f, 0], armY: (28 - 40 + 46 * k) * f });
     degArm(f); skimmer(DEG_X, TY - 40, 0.8 * bump(0.6, 2.2, tl), 1); },
-  '3e': tl => { kok(); FORMN(); lamm(ANS('glad', { titt: [-12, 16] })); const s1 = lo(0) + rl(50) * 0.45, s2 = lo(0) + rl(50) * 0.85;
+  '3e': tl => { kok(); FORMN(); lamm(ANS('glad', { titt: [-12, 16] })); const s1 = EN ? lo(0) : lo(0) + rl(50) * 0.45, s2 = EN ? lo(1) : lo(0) + rl(50) * 0.85;   // engelska: glimten på orden (pling)
     lagg('fram', glans(FORM_X[0] + 38, TY - 88, 16 * bump(s1 - 0.1, s1 + 0.6, tl), 1) + glans(FORM_X[1] + 36, TY - 84, 16 * bump(s2 - 0.1, s2 + 0.6, tl), 1)); },
   '3f': (tl, d) => { kok(); kamera(1.9, PLAT_X - 40, 481);
     const f = del(0.05, 0.3, tl) * (1 - del(d - 0.9, d - 0.3, tl)), k = bump(0.3, 0.75, tl);
@@ -448,7 +448,7 @@ const S = {
     lamm(mellan(ANS('glad'), ANS('jatteglad'), g), { upp: 0.6 * g, oron: [-10 * g, -10 * g] }, { lyft: skutt(tl, lo(0) + 0.2, lo(0) + 0.85, 20) }); },
   '4': tl => { kok(); HALV(); const u = del(mo(0) + 0.4, mo(0) + 1.0, tl); lamm(ANS('glad', { titt: [0, 16 * u] }), { luta: 3 * u }); },
   '4b': tl => { kok(); FORMN(); lamm(ANS('glad', { titt: [-10, 16] }));
-    const f = mo(0) + rl(10) * 0.4; lagg('fram', glans(FORM_X[0] + 38, TY - 88, 16 * bump(f - 0.1, f + 0.6, tl), 1)); },
+    const f = EN ? lo(0) : mo(0) + rl(10) * 0.4; lagg('fram', glans(FORM_X[0] + 38, TY - 88, 16 * bump(f - 0.1, f + 0.6, tl), 1)); },
   '5': (tl, d5) => { HALV(); const tr = bump(lo(0) - 0.25, lo(0) + 0.35, tl), fram = del(0.1, lo(0), tl);
     // Sanna 19/11 (1:04): tassen fram över degen och trycker ner i den (vänster tass, degen ligger till vänster)
     const tryckY = window.TRYCK_Y ?? -40, sjunk = del(lo(0) - 0.3, lo(0) + 0.1, tl) * (1 - del(d5 - 0.6, d5 - 0.1, tl));
@@ -573,6 +573,9 @@ const S = {
 
 // --- Ljud: Malin och effekterna ur raderna, julmusiken lågt under köket ------------------------------------------------------------
 const E = 'assets/ljud/effekter/';
+// ?en: engelska versionen (Shannys repliker i roster/lammet-bakar-pepparkakor-en/, rader-en.json; lammets "Hi!" ur ba-gullig-en/ står
+// redan i rader-en.json), 2026-12-06. Rendera med render.mjs --en.
+const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';
 // Sanna 25/11 (1:19, "more sound effects for lamm, current ones are a bit annoying"): lammet har nu en egen tagning per rad
 // (ba-gullig, ba, ba-fniss och lamm-* från 07 julkulan; inga höga pip ba-gullig-2/2b/7 längre) och varje ljud jämnas till
 // -21 LUFS, strax under Malin (-20,5). Förut låg ba-gullig på ca -13 LUFS i mixen, 7 dB över Malin.
@@ -582,7 +585,7 @@ const VOL = f => LAMM.test(f) ? lammVol(f) : /^(glitter|tindra)/.test(f) ? 0.7 :
 function ljud() {
   const ut = [];
   for (const r of RAD_L) {
-    for (const [n, o, ss, l] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/lammet-bakar-pepparkakor/${ROSTER[n - 1][0]}.m4a`, vol: 1.0,
+    for (const [n, o, ss, l] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/lammet-bakar-pepparkakor${X}/${ROSTER[n - 1][0]}.m4a`, vol: 1.0,
       ...(ss ? { ss } : {}), ...(l ? { langd: l, fade: 0.08 } : {}) });   // [n, tid, ss, längd]: en del av repliken (rad 16 och 29)
     for (const [f, o] of r.ljud || []) if (f) ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: VOL(f), ...(/^krita-ritar/.test(f) ? { loop: true, langd: f.endsWith('-1') ? 5.0 : 4.0, fade: 0.4 } : {}) });
   }
@@ -616,7 +619,7 @@ function rita(t) {
 window.seek = t => { window.stilla = true; rita(t); return Promise.all([...document.querySelectorAll("image")].map(i => i.decode?.().catch(() => {}))); };
 window.ready = (async () => {
   LF = Object.fromEntries(await Promise.all(Object.entries({ gubbe: GB, klocka: KLOCKA }).map(async ([n, u]) => [n, await linjeFargAv(u)])));
-  const { RADER, ROST } = await (await fetch('/avsnitt/045-lammet-bakar-pepparkakor/scener/julkoket/rader.json')).json();
+  const { RADER, ROST } = await (await fetch(`/avsnitt/045-lammet-bakar-pepparkakor/scener/julkoket/rader${X}.json`)).json();
   ROSTER = ROST; let acc = 0;
   RAD_L = RADER.filter(r => r.id !== '00').map(r => { const s = acc; acc += r.d; return { ...r, s }; }); RR = Object.fromEntries(RAD_L.map(r => [r.id, r]));
   DURATION = acc + SVART; window.DURATION = DURATION;

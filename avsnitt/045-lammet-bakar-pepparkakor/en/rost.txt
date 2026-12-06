@@ -1,0 +1,50 @@
+01-kritan-ritar  [warm] Here comes the crayon…
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+03-oj-en-pepparkaka  [happy] Oh! A gingerbread man!
+04-hej-lammet  [happy] Hi there, little lamb!
+05-vad-ska-du-gora  [cheerful] What are you making today, little lamb?
+06-jaha-baka  [happy] Oh, I know! Gingerbread cookies!
+07-gillar-du  [curious] Do you like gingerbread cookies?
+08-ja-det-ar-gott  [happy] Yes! They're so yummy!
+10-lite-deg-en-form  [warm] A little dough, a cookie cutter… and press!
+11-men-med-tassen  [curious] Hmm… with a paw?
+12-oj-det-kladdar  [surprised] Uh-oh! So sticky!
+13-vilken-form  [curious] Which cookie cutter do you want first?
+14-stjarnan-ja  [happy] The star? Yay, I love stars!
+15-tryck-en-stjarna  [playful] Press, press… a star!
+16-och-pa-platen  [cheerful] There! Onto the cookie sheet!
+17-en-till-och-en-till  [warm] And another one… and another one. Nice!
+18-tryck-ett-hjarta  [playful] Press, press… a heart!
+19-oj-vad-fin  [laughs] Ooh, so pretty!
+20-ar-du-klar  [curious] All done?
+21-hurra  [happy] Hooray!
+22-in-i-ugnen  [cheerful] Into the oven? There we go!
+23-hur-lange  [curious] How long do they need to bake?
+24-vet-du-inte  [curious] You don't know?
+25-du-behover-en-klocka  [warm] You need a timer. Don't you have one?
+26-vad-gor-vi-nu  [curious] Hmm… what should we do?
+27-kritan-ritar-nagot  [happy] Look! The crayon is drawing something.
+28-en-ringklocka  [happy] A timer! Perfect! Here you go, little lamb.
+29-ska-vi-saga-tack  [happy] Thank you, crayon!
+31-nu-vantar-vi  [warm] Now we wait.
+32-det-doftar-gott  [happy sigh] Mmm… that smells so good!
+33-nu-ringer-klockan  [surprised] Oh! Already? There goes the timer!
+34-kakorna-ar-klara  [happy] The cookies are ready!
+39-ta-ut-kakorna  [playful] Out come the cookies… there!
+40-de-ar-varma  [surprised] Ooh! They're hot!
+41-kan-du-blasa  [warm] Too hot! Let's blow on them.
+42-nu-ar-de-lagom  [playful] Whoo… now they're just right!
+43-en-tugga-mums  [happy] One bite… yum!
+44-smulor-pa-nosen  [laughs] Oh! Crumbs on your nose!
+45-pepparkakor-till-jul  [happy sigh] Mmm… gingerbread cookies for Christmas.
+46-hej-da-lammet  [happy] Bye-bye, little lamb! Merry Christmas!
+47-vi-ses-snart  [warm] See you soon!
+48-har-du-allt  [curious] Do you have everything you need?
+49-pepparkaksdeg  [cheerful] Gingerbread dough… check!
+50-formar  [cheerful] Cookie cutters… a star and a heart!
+51-en-plat  [cheerful] And a cookie sheet… check!
+52-perfekt-borja  [happy] Perfect! Let's start baking!
+53-oj-grytvantarna  [curious] Uh-oh! The oven mitts! Where did they go?
+54-kan-du-se-grytvantarna  [warm] Can you help the lamb? Can you find the oven mitts?
+55-ja-dar-pa-vaggen  [happy] There they are! On the wall!
+56-grytvantar-pa  [cheerful] Oven mitts on!
