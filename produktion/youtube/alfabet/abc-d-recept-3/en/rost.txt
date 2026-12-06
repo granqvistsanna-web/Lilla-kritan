@@ -32,6 +32,7 @@ n-dockan-tittar  [surprised] Oh! The doll is peeking out!
 n-hej-dockan  [happy] Hello, doll!
 n-ny-kompis  [cheerful] Now the dino has a friend!
 n-var-ar-dinon  [curious] Where's the dino?
+n-kritan-grisen  [laughs] Ha-ha! The crayon dropped in the pig!
 p-inte-d  [curious] Which one doesn't start with D?
 n-tre-pa-d  [warm] Dinosaur, door, doll.
 p-alla-d  [warm] They all start with D!
