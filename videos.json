@@ -12799,5 +12799,13 @@
   "rendered": "2026-12-06 12:54 (--snabb: engelska (Shanny), Little Animal Stories-intro, 5:45)",
   "file": "avsnitt/047-katten-aker-buss/film/avsnitt-047-en.mp4",
   "status": "granska"
+ },
+ "074-farger": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/074-farger-1206-1626.mp4",
+  "duration": 37.0,
+  "rendered": "2026-12-06 16:26 (Koncept 1: färgvärld per bokstav utan figur, första varvet 0–37 s.)",
+  "file": "avsnitt/074-a-till-o/scener/farger/farger.mp4",
+  "status": "granska",
+  "name": "074 A till Ö (färg, bara bokstaven)"
  }
 }
