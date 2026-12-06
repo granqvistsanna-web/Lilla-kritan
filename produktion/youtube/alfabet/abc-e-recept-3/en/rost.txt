@@ -37,3 +37,4 @@ p-inte-e  [curious] Which one doesn't start with E?
 n-tre-pa-e  [warm] Elephant, eagle, egg.
 p-alla-e  [warm] They all start with E!
 n-elefanten-dansar  [cheerful] Dance, elephant, dance!
+n-kritan-katten  [laughs] Ha ha ha! The crayon dropped in the cat!
