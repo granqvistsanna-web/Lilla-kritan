@@ -17788,5 +17788,35 @@
   "at": 1796556527676,
   "render": "2026-12-06 01:39 (Fix 6)",
   "fixedAt": 1796559329092
+ },
+ "bnt67uzsk1mxbvqtzo": {
+  "ep": "ABC-l3",
+  "time": "3:29",
+  "sec": 209,
+  "tags": [],
+  "note": "lamm sounds worng, create new line",
+  "fixed": false,
+  "at": 1796563875156,
+  "render": "2026-12-06 13:19 (ny mur: kritan smyger in kon (3:28), disco på instrumentalen i en bild, lammet dansar gung/huk/klapp/upp, bokstäverna först i lila (4:10))"
+ },
+ "8aec8v1sbjmxbvrh2p": {
+  "ep": "ABC-l3",
+  "time": "3:35",
+  "sec": 215,
+  "tags": [],
+  "note": "kritan ritade ju inte något så fattar inte riktigt varför busiga kritan kommentaren",
+  "fixed": false,
+  "at": 1796563905073,
+  "render": "2026-12-06 13:19 (ny mur: kritan smyger in kon (3:28), disco på instrumentalen i en bild, lammet dansar gung/huk/klapp/upp, bokstäverna först i lila (4:10))"
+ },
+ "04dt7c8zc7mxbvrwkk": {
+  "ep": "ABC-l3",
+  "time": "3:53",
+  "sec": 233,
+  "tags": [],
+  "note": "l l sounds a bit sad should be more suprised playful",
+  "fixed": false,
+  "at": 1796563925156,
+  "render": "2026-12-06 13:19 (ny mur: kritan smyger in kon (3:28), disco på instrumentalen i en bild, lammet dansar gung/huk/klapp/upp, bokstäverna först i lila (4:10))"
  }
 }
