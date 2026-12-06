@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.."
 # scenen (snogarden-en, render.mjs --en), prenumerera-en sist → film/avsnitt-035-en.mp4. Karolerna som på svenska, sänkta under rösten.
 if [ "$1" = --en ]; then
   UT=film/avsnitt-035-en.mp4
-  INTRO=../../produktion/youtube/bilderbok-intro/intro-en-katten-kaj PREN=../../produktion/youtube/prenumerera/prenumerera-en
+  INTRO=../../produktion/youtube/bilderbok-intro/intro-en-jul-katten-kaj PREN=../../produktion/youtube/prenumerera/prenumerera-en
   langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
   T=film/.tmp-en; mkdir -p $T
   V="-vf scale=1920:1080:out_range=tv -c:v libx264 -pix_fmt yuv420p -r 30 -an"
@@ -31,7 +31,7 @@ if [ "$1" = --en ]; then
   M=$(ffmpeg -hide_banner -i $T/mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | awk '/^\{/,/^\}/')
   v() { echo "$M" | sed -n "s/.*\"$1\" : \"\(.*\)\".*/\1/p"; }
   ffmpeg -loglevel error -y -i $T/bild.mp4 -i $T/mix.wav -filter_complex \
-    "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(v input_i):measured_TP=$(v input_tp):measured_LRA=$(v input_lra):measured_thresh=$(v input_thresh):offset=$(v target_offset):linear=true,aresample=48000,alimiter=limit=0.8:level=false[a]" \
+    "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(v input_i):measured_TP=$(v input_tp):measured_LRA=$(v input_lra):measured_thresh=$(v input_thresh):offset=$(v target_offset):linear=true,aresample=48000,alimiter=limit=0.75:level=false[a]" \
     -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k $UT
   rm -rf $T
   langd $UT
