@@ -330,8 +330,8 @@ function kaninen(t) {
   const r = rad(t), i = RAD.indexOf(r);
   KIND_PUFF = 0;
   let [f, p, fri] = kaninRad(t, r), lk = livK(r.id); const kp = KIND_PUFF, SAK = ['hall', 'sakGrepp', 'sakMun', 'sakV'].reduce((o, n) => (p[n] !== undefined && (o[n] = p[n]), o), {});
-  if (i > 0 && t - r.s < BYTE && r.id !== 'blasa') {   // blasa börjar med ett klipp till närbild const [f0, p0, fri0] = kaninRad(t, RAD[i - 1]), k = mjuk((t - r.s) / BYTE);
-    f = L.blanda(f0, f, k); p = L.blandaPose(p0, p, k); fri = lerp(fri0, fri, k); lk = lerp(livK(RAD[i - 1].id), lk, k); }
+  if (i > 0 && t - r.s < BYTE && r.id !== 'blasa') { const [f0, p0, fri0] = kaninRad(t, RAD[i - 1]), k = mjuk((t - r.s) / BYTE);
+    f = L.blanda(f0, f, k); p = L.blandaPose(p0, p, k); fri = lerp(fri0, fri, k); lk = lerp(livK(RAD[i - 1].id), lk, k); }   // blasa börjar med ett klipp till närbild: ingen glidning
   { const T = 2.9, v = u => Math.sin(2 * Math.PI * (t / T - u)), s = v(0) * lk, e = v(0.22) * lk, ee = v(0.4) * lk;
     p = { ...p, boj: (p.boj || 0) + 2.2 * s, luta: (p.luta || 0) + 0.6 * s, skak: [(p.skak?.[0] || 0) + 0.12 * e, (p.skak?.[1] || 0) + 0.18 * ee],
       oron: [(p.oron?.[0] || 0) + 4 * ee, (p.oron?.[1] || 0) - 4 * ee], armar: [p.armar[0] + 5 * ee * fri, p.armar[1] - 5 * ee * fri] }; }
