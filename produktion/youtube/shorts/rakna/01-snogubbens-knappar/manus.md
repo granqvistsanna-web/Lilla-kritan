@@ -34,6 +34,8 @@ Sanna 6/12 (feedback på omgång 6): gnistorna på snögubben är för mycket, k
 
 **Inspelad 6/12 (Sanna: "Ja, spela in"):** 6 repliker i [`rost-7.txt`](rost-7.txt), v4, Malin, whisper rätt på 56–60, `qa-scen.py --rost` utan fel, längderna i `tider.json`. *"En."* ensamt hörs som *"N"*/*"M"* av whisper (en bokstav), så fyra tagningar prövades före *"två, tre"*: tagning C hörs som *"En, två, tre"* och ligger i filmen, den första som *"1, 2, 3"* (`alt/55-en-tagning-a.m4a`). [`provlyssna-7.m4a`](provlyssna-7.m4a) har de nya replikerna med grannarna i filmens ordning, 0,9 s mellan (68,4 s). Scenen är inte ombyggd än.
 
+**Byggd 6/12 (Sanna: "Ja, bygg"), `--snabb`, 162,9 s.** Ny rad `vind` (pusten, vindstreck, snön yr, knappen vickar, lossnar och flyger ut till vänster, snögubben med o-mun tills knappen sitter igen). I `fagel` kommer fågeln med knappen under fötterna, trycker dit den (glimt) och hoppar upp på armen. *"Hej, fågeln!"* (29) används inte längre: kaninen vinkar och säger hej efter *"Tack, fågeln!"*. Den ledsna fågeln: huvudet mer ner, mer hopsjunken, halvslutna ögon och ledsna bryn, nickar två gånger och svarar med `fagel-ledsen-1`. Försöken att ropa är `fagel-sprucket-1` (ett pip som spricker till krr). Ljudbågar från pipan och från trädet i bildens kant. Fåglarna landar utan studs (grenen sätter sig lite) och hoppar mindre. Räknaren visar 5 tills knappen blåser bort. Förra filmen i `scen/aldre/scen-omgang6.mp4`, koden i git.
+
 **Malins nya repliker (v4, en fil per replik, `rost-7.txt`)**
 
 ```
