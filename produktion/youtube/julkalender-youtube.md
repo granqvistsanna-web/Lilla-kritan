@@ -20,7 +20,7 @@ Fil: `20-kaninen-aker-pulka/20-kaninen-aker-pulka.mp4` (4:33). Miniatyr: `20-kan
 YouTube: https://youtu.be/DCJFVL8bZiA – schemalagd 1 dec 2026 kl. 05:00
 
 ```
-Lucka 1 🛷 Kaninen åker pulka | Lilla Kritans julkalender
+Lucka 1 🛷 Kaninen åker pulka | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -41,7 +41,7 @@ Fil: `07-lammet-julkula/07-lammet-julkula.mp4` (2:45). Miniatyr: `07-lammet-julk
 YouTube: https://youtu.be/PDS61AbBal8 – schemalagd 2 dec 2026 kl. 05:00
 
 ```
-Lucka 2 🎄 Lammet och julkulan | Lilla Kritans julkalender
+Lucka 2 🎄 Lammet och julkulan | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -64,7 +64,7 @@ Fil: `21-leoparden-gar-och-lagger-sig/21-leoparden-gar-och-lagger-sig.mp4` (4:00
 YouTube: https://youtu.be/m-0m5dIefeI – schemalagd 3 dec 2026 kl. 05:00
 
 ```
-Lucka 3 🌙 Leoparden går och lägger sig | Lilla Kritans julkalender
+Lucka 3 🌙 Leoparden går och lägger sig | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -87,7 +87,7 @@ Fil: `05-grisen-pulka/05-grisen-pulka.mp4` (3:06). Miniatyr: `05-grisen-pulka/th
 YouTube: https://youtu.be/_198_mDERu8 – schemalagd 4 dec 2026 kl. 05:00
 
 ```
-Lucka 4 🛷 Grisen åker pulka | Lilla Kritans julkalender
+Lucka 4 🛷 Grisen åker pulka | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -108,7 +108,7 @@ Fil: `13-tre-pussel/13-tre-pussel.mp4` (2:09). Miniatyr: `13-tre-pussel/thumbnai
 YouTube: https://youtu.be/V9ORbmcpfgU – schemalagd 5 dec 2026 kl. 05:00
 
 ```
-Lucka 5 🧩 Tre julpussel | Lilla Kritans julkalender
+Lucka 5 🧩 Tre julpussel | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -129,7 +129,7 @@ Fil: `06-katten-hittar-julklappar/06-katten-hittar-julklappar.mp4` (4:15). Minia
 YouTube: https://youtu.be/3xo2oE-Uvkw – schemalagd 6 dec 2026 kl. 05:00
 
 ```
-Lucka 6 🎁 Katten hittar julklappar | Lilla Kritans julkalender
+Lucka 6 🎁 Katten hittar julklappar | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -152,7 +152,7 @@ Fil: `07-hunden-ater-julmat/07-hunden-ater-julmat.mp4` (3:55). Miniatyr: `07-hun
 YouTube: https://youtu.be/iG7q7gqFrlk – schemalagd 7 dec 2026 kl. 05:00
 
 ```
-Lucka 7 🍖 Hunden äter julmat | Lilla Kritans julkalender
+Lucka 7 🍖 Hunden äter julmat | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -175,7 +175,7 @@ Fil: `08-katten-snogubbe/08-katten-snogubbe.mp4` (4:34). Miniatyr: `08-katten-sn
 YouTube: https://youtu.be/9QsAWlncXcQ – schemalagd 8 dec 2026 kl. 05:00
 
 ```
-Lucka 8 ⛄ Katten gör en snögubbe | Lilla Kritans julkalender
+Lucka 8 ⛄ Katten gör en snögubbe | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -198,7 +198,7 @@ Fil: `09-kaninen-badar-varmt/09-kaninen-badar-varmt.mp4` (3:55). Miniatyr: `09-k
 YouTube: https://youtu.be/_w1nz4iETU8 – schemalagd 9 dec 2026 kl. 05:00
 
 ```
-Lucka 9 🛁 Kaninen badar varmt | Lilla Kritans julkalender
+Lucka 9 🛁 Kaninen badar varmt | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -219,7 +219,7 @@ Fil: `10-tre-pussel-till/10-tre-pussel-till.mp4` (2:07). Miniatyr: `10-tre-pusse
 YouTube: https://youtu.be/70KpMAQVZXU – schemalagd 10 dec 2026 kl. 05:00
 
 ```
-Lucka 10 🧩 Tre julpussel till | Lilla Kritans julkalender
+Lucka 10 🧩 Tre julpussel till | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -240,7 +240,7 @@ Fil: `21-blinka-lilla-stjarna/21-blinka-lilla-stjarna.mp4` (2:37). Miniatyr: `21
 YouTube: https://youtu.be/onKvKdOnAEc – schemalagd 11 dec 2026 kl. 05:00
 
 ```
-Lucka 11 ⭐ Blinka lilla stjärna | Lilla Kritans julkalender
+Lucka 11 ⭐ Blinka lilla stjärna | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -263,7 +263,7 @@ Fil: `12-tittut-grisen/12-tittut-grisen.mp4` (1:44). Miniatyr: `12-tittut-grisen
 YouTube: https://youtu.be/L4kWxeWetlA – schemalagd 12 dec 2026 kl. 05:00
 
 ```
-Lucka 12 🐷 Tittut i julskogen | Lilla Kritans julkalender
+Lucka 12 🐷 Tittut i julskogen | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -284,7 +284,7 @@ Fil: `13-grona-sangen/13-grona-sangen.mp4` (3:38). Miniatyr: `13-grona-sangen/th
 YouTube: https://youtu.be/wYJ_7jiIYXI – schemalagd 13 dec 2026 kl. 05:00
 
 ```
-Lucka 13 💚 Gröna sången | Lilla Kritans julkalender
+Lucka 13 💚 Gröna sången | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -307,7 +307,7 @@ Fil: `11-roda-sangen/11-roda-sangen.mp4` (2:41). Miniatyr: `11-roda-sangen/thumb
 YouTube: https://youtu.be/URkmk2Hkdgo – schemalagd 14 dec 2026 kl. 05:00
 
 ```
-Lucka 14 ❤️ Röda sången | Lilla Kritans julkalender
+Lucka 14 ❤️ Röda sången | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -330,7 +330,7 @@ Fil: `15-lammet-bakar-pepparkakor/15-lammet-bakar-pepparkakor.mp4` (4:04). Minia
 YouTube: https://youtu.be/LBNEKn0oUSk – schemalagd 15 dec 2026 kl. 05:00
 
 ```
-Lucka 15 🍪 Lammet bakar pepparkakor | Lilla Kritans julkalender
+Lucka 15 🍪 Lammet bakar pepparkakor | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -351,7 +351,7 @@ Fil: `16-grisen-matar-faglarna/16-grisen-matar-faglarna.mp4` (4:31). Miniatyr: `
 YouTube: https://youtu.be/0Q97GT8Ype0 – schemalagd 16 dec 2026 kl. 05:00
 
 ```
-Lucka 16 🐦 Grisen matar fåglarna | Lilla Kritans julkalender
+Lucka 16 🐦 Grisen matar fåglarna | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -374,7 +374,7 @@ Fil: `17-hunden-gar-pa-pottan/17-hunden-gar-pa-pottan.mp4` (4:00). Miniatyr: `17
 YouTube: https://youtu.be/DCWq-BQ9_EA – schemalagd 17 dec 2026 kl. 05:00
 
 ```
-Lucka 17 🐶 Hunden går på pottan | Lilla Kritans julkalender
+Lucka 17 🐶 Hunden går på pottan | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -395,7 +395,7 @@ Fil: `14-bruna-sangen/14-bruna-sangen.mp4` (3:52). Miniatyr: `14-bruna-sangen/th
 YouTube: https://youtu.be/g-mQmDT9b1k – schemalagd 18 dec 2026 kl. 05:00
 
 ```
-Lucka 18 🤎 Bruna sången | Lilla Kritans julkalender
+Lucka 18 🤎 Bruna sången | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -418,7 +418,7 @@ Fil: `19-katten-aker-buss/19-katten-aker-buss.mp4` (5:16). Miniatyr: `19-katten-
 YouTube: https://youtu.be/GvR6pmhHoZU – schemalagd 19 dec 2026 kl. 05:00
 
 ```
-Lucka 19 🚌 Katten åker buss | Lilla Kritans julkalender
+Lucka 19 🚌 Katten åker buss | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -441,7 +441,7 @@ Fil: `17-borsta-borsta-jul/17-borsta-borsta-jul.mp4` (3:00). Miniatyr: `17-borst
 YouTube: https://youtu.be/7pFNFLrypvY – schemalagd 20 dec 2026 kl. 05:00 (rättad film, uppladdad 2026-11-28: kattens munnärbild utan ljus ram). Gamla versionen syIyaqX8UeQ är raderad.
 
 ```
-Lucka 20 🪥 Borsta, borsta jul | Lilla Kritans julkalender
+Lucka 20 🪥 Borsta, borsta jul | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -462,7 +462,7 @@ Fil: `18-rosa-sangen/18-rosa-sangen.mp4` (3:36). Miniatyr: `18-rosa-sangen/thumb
 YouTube: https://youtu.be/McA6p__W26U – schemalagd 21 dec 2026 kl. 05:00
 
 ```
-Lucka 21 💗 Rosa sången | Lilla Kritans julkalender
+Lucka 21 💗 Rosa sången | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -487,7 +487,7 @@ Fil: `22-musen-pyntar-granen/22-musen-pyntar-granen.mp4` (4:29). Miniatyr: `22-m
 YouTube: https://youtu.be/OX1ma_y3Qt8 – schemalagd 22 dec 2026 kl. 05:00
 
 ```
-Lucka 22 🎄 Musen pyntar granen | Lilla Kritans julkalender
+Lucka 22 🎄 Musen pyntar granen | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -508,7 +508,7 @@ Fil: `23-kaninen-bygger-torn/23-kaninen-bygger-torn.mp4` (3:12). Miniatyr: `23-k
 YouTube: https://youtu.be/e1LlQmoK09k – schemalagd 23 dec 2026 kl. 05:00
 
 ```
-Lucka 23 ❄️ Kaninen bygger torn | Lilla Kritans julkalender
+Lucka 23 ❄️ Kaninen bygger torn | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```
@@ -531,7 +531,7 @@ Fil: `24-bjornen-vaknar-pa-julafton/24-bjornen-vaknar-pa-julafton.mp4` (4:05). M
 YouTube: https://youtu.be/FhvnLbnOOAI – schemalagd 24 dec 2026 kl. 05:00
 
 ```
-Lucka 24 🎁 Leoparden vaknar på julafton | Lilla Kritans julkalender
+Lucka 24 🎁 Leoparden vaknar på julafton | Julkalender för barn på svenska | Lilla Kritan
 ```
 
 ```

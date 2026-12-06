@@ -77,6 +77,7 @@ Förslag, inte godkänt.
 
 - "Julkalender för barn på svenska" ersätter "Lilla Kritans julkalender", och kanalnamnet står sist som överallt annars.
 - Lucka 1–6 är redan ute. Lucka 7–24 är schemalagda (N dec kl. 05:00) och kan bytas innan de går ut, så att de har rätt titel från start.
+- **Införda i `julkalender-youtube.md` 2026-12-06** (bara titelraderna, beskrivningarna har kvar "Lilla Kritans julkalender"). Inte bytta på YouTube än.
 - Inte del av A/B-testet: julkalendern är säsong, och "julkalender för barn" är det ord folk söker på i december.
 
 | Lucka | Nu | Förslag | Tecken |
