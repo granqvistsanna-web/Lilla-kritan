@@ -1041,7 +1041,8 @@ function kritan(t) {
   const fram = KVISA.reduce((m, v) => { const [t0, t1, plats] = [].concat(v);   // in i bild från t0 tills nästa streck, eller till t1
     const k = !fore || fore[3] < t0 ? inUt(clamp((t - t0) / 1.0)) * (t1 ? inUt(clamp((t1 - t) / 0.9)) : 1) : 0;
     if (plats && k > 0) kf = plats; return Math.max(m, k); }, 0);
-  const vila = [lerp(VILA[0], kf[0], fram), lerp(VILA[1], kf[1], fram) + Math.sin(t * 3.7) * 8 + kSvarY(t)];
+  const bagY = kf === KFRAM ? 0 : 420 * Math.sqrt(Math.sin(Math.PI * fram));   // till en egen plats går kritan i en båge över muren, inte genom klossarna (A: den tomma platsen är till vänster)
+  const vila = [lerp(VILA[0], kf[0], fram), lerp(VILA[1], kf[1], fram) - bagY + Math.sin(t * 3.7) * 8 + kSvarY(t)];
   if (fore && efter && efter[2] - fore[3] < 1) {   // lyfter till nästa streck
     const q = pa(fore, 1), r = pa(efter, 0), k = inUt(del([fore[3], efter[2]], t));
     return [lerp(q[0], r[0], k), lerp(q[1], r[1], k) - 50 * Math.sin(Math.PI * k), efter[4]];
