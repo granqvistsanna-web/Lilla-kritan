@@ -36,3 +36,4 @@ p-inte-c  [curious] Which one doesn't start with C?
 n-tre-pa-c  [warm] Cow, car, cookie.
 p-alla-c  [warm] They all start with C!
 n-citronen-dansar  [cheerful] Dance, cow, dance!
+n-kritan-bollen  [laughs] Ha-ha! The crayon dropped in the ball!

@@ -34,7 +34,7 @@ const ROST = 'assets/ljud/roster/alfabet/abc-c-recept-3';   // Malins tagning 2 
 // Discot går på instrumentalen disco-funkig.m4a i stället för danssången. Utan ?en är allt som förut.
 const EN = new URLSearchParams(location.search).has('en');
 const EN_FAST = new Set(['p-hej-hej', 'p-kritan-ritar', 'n-ja-vad-kul', 'n-vad-ritar-nu', 'p-hmm', 'p-vem', 'p-vad-blir', 'n-kan-du-kritan', 'n-nu-ritar', 'n-busiga',
-  'p-engang', 'p-nuleker', 'n-titta-noga-1', 'n-dar-ar-den', 'p-entill', 'p-vilken', 'p-nu-dansar', 'p-hej-da-slut']);   // = produktion/youtube/alfabet/abc-en-fast/rost.txt
+  'p-engang', 'p-nuleker', 'n-titta-noga-1', 'n-dar-ar-den', 'p-entill', 'p-vilken', 'p-nu-dansar', 'p-hej-da-slut', 'n-vad-gor-kritan']);   // = produktion/youtube/alfabet/abc-en-fast/rost.txt
 const fil = n => EN ? `assets/ljud/roster/alfabet/${EN_FAST.has(n) ? 'abc-en-fast' : 'abc-c-recept-3-en'}/${n}.m4a` : `${ROST}/${n}.m4a`;
 const effekt = n => `assets/ljud/effekter/${n}/${n}-${n === 'jippi' ? 4 : 1}.m4a`;   // jippi-1 börjar mitt i ordet (hördes avklippt, Sanna 2026-11-30), jippi-4 är hel
 const langd = async (f, reserv) => {   // m4a-längden ur mvhd, som i gissa.js
@@ -310,6 +310,7 @@ const TAL = {
   'p-entill': 'Titta! En till.',
   'p-vilken': 'Vilken ska bort?',
   'p-inte-c': 'Vilken börjar inte på C?',
+  ...(EN && { 'n-vad-gor-kritan': 'Oj! Vad gör kritan?', 'n-kritan-bollen': 'Ha ha! Kritan släppte ner bollen!' }),   // bara engelska än (muren 2026-12-06)
   'n-tre-pa-c': 'Citron, cykel, cirkel.',
   'p-alla-c': 'Alla börjar på bokstaven C.',
   'p-nu-dansar': 'Nu dansar vi!',
@@ -590,7 +591,10 @@ const VANTAR = [MUR[1][0] + 440, golvY(MS), MUR[1][2]];   // UDDA 1: ord 3 vänt
   flyttaK(s, t0, plats === VANTAR ? VANTAR : MUR[plats], MS, sek, bage); fx(t0, 'swoosh', 0.4); fx(t0 + sek - 0.05, 'duns', 0.35); });
 citron.toppT.push([u + 1.6, 1e9]);   // toppT: när klossen står ovanpå en annan (då lyfter den lite när den hoppar)
 const avTopp = (s, t0) => { if (s.toppT.length) s.toppT.at(-1)[1] = t0; };
-u = klar + 0.4 + 2 * 0.7 + 0.8 + 0.5;
+// Engelska (recept 3, 2026-12-06, som L): Malin säger de tre orden när muren står, varje kloss hoppar på sitt ord (samma tider som före discot)
+const TRE_ORD = EN ? [0.05, 0.86, 1.65] : [0.05, 1.03, 1.76];   // när varje ord börjar i n-tre-pa-c (engelska "Cow, car, cookie." mätt med silencedetect 2026-12-06)
+if (EN) { const t0 = u + 1.9; [citron, cykel, cirkel].forEach((s, i) => s.hopp.push(t0 + TRE_ORD[i])); u = sag(t0, 'n-tre-pa-c') + 0.5; }
+else u = klar + 0.4 + 2 * 0.7 + 0.8 + 0.5;
 // En runda: den udda dunsar ner överst till höger (sitt ljud), Malin säger alla orden, frågan i två led, pausen, svaret, och så
 // åker den ut. Första rundan säger Malin "Titta! En till."; andra rundan kan barnet leken. Tredje rundan (redan) står den udda
 // redan i muren, nere under en annan kloss, och vägen ut är en egen (vag).
@@ -613,15 +617,18 @@ function tittaMot(a, t0, t1, ansikte = 'nyfiken') {
 const blickMot = (a, t0, t1) => { const [x, y] = klossLage(a.kk, t0), dx = x - (960 + (AHORN[0] - 960) / 1.3), dy = y - (600 + (AHORN[1] - 540) / 1.3), l = Math.hypot(dx, dy); A.blick.push([t0, t1, dx / l, dy / l]); };
 const blickAt = t => A.blick.reduce(([x, y], [a, b, dx, dy]) => { const k = inUt(clamp((t - a) / 0.3)) * inUt(clamp((b - t) / 0.3)); return [x + k * dx, y + k * dy]; }, [0, 0]);
 function runda(s, { lat, ord, svar, inte, forst, ut, ordning = [citron, cykel, cirkel, s], redan = false, vag }) {
-  const [x3, y3, z3] = MUR[UDDA], ord3 = ordning[2];
+  const [x3, y3, z3] = MUR[UDDA], ord3 = ordning[2], kritanMur = EN && forst; let kv0;   // engelska: kritan smyger in den udda (recept 3, 2026-12-06, som L)
   s.svar ??= 0; s.pa = [u - 0.46, u - 0.45];   // katten har redan svarat och synts i del 4: den hoppar in på sin platta först nu (som C)
   if (!redan) {
+    if (kritanMur) {   // kritan glider in vid muren, Malin undrar, kritan hoppar till och klossen faller
+      kv0 = u - 0.9; u = sag(u - 0.2, 'n-vad-gor-kritan') + 0.5; kSvar(u - 0.5, 'hopp'); s.pa = [u - 0.46, u - 0.45]; }
     if (UDDA !== 1) s.toppT.push([u, 1e9]); s.ksyns = u - 0.45; s.syns ??= u - 0.45;
     s.kk.push([0, x3, -300, z3, MS], [u - 0.45, x3, -300, z3, MS], [u, x3, y3, z3, MS, 0, 1]); s.landa.push(u);
     fx(u, 'duns', 1.0); fx(u + 0.35, lat, 1.0);
     u = reaktion(u + 0.7, { ansikte: 'forvanad', ljud: 5, mot: MUR[UDDA], zoom: UDDA === 2 ? 1.65 : 1.9, tillbaka: UDDA === 1 ? [960, 540, 1] : [MURX, 600, 1.3] });   // björnen ser den nya: oj, vem är det?
     if (UDDA === 1) { flyttaK(ord3, u, MUR[3], MS, 1.2, 220); fx(u, 'swoosh', 0.4); fx(u + 1.15, 'duns', 0.4); ord3.landa.push(u + 1.2); ord3.toppT.push([u + 1.2, 1e9]); kamTill(u + 1.2, MURX, 600, 1.3, 1.0); u += 1.4; }   // ord 3 hoppar upp på den udda
-    u = forst ? sag(u + 0.1, 'p-entill') + 0.7 : u + 0.4;
+    if (kritanMur) { KVISA.push([kv0, u + D['n-kritan-bollen'] + 1.2, [x3 + 280, y3 - 40]]); kSvar(u + D['n-kritan-bollen'] - 0.3, 'busig'); u = sag(u + 0.1, 'n-kritan-bollen') + 0.7; }   // ett besök: kritan står kvar medan klossen faller och vickar blygt
+    else u = forst ? sag(u + 0.1, 'p-entill') + 0.7 : u + 0.4;
   } else kamTill(u - 1.2, MURX, 600, 1.3, 1.2);   // nära muren under leken
   // alla ord sägs först i varje runda, så att barnet hör hur de låter innan det gissar (Sanna 2026-11-18); efter ordet låter saken och hoppar till
   const blick0 = u - 0.5; flyttaK(A, blick0, [AHORN[0] + 45, AHORN[1] + 40, 0], AHS * 1.45, 0.5);
@@ -629,7 +636,7 @@ function runda(s, { lat, ord, svar, inte, forst, ut, ordning = [citron, cykel, c
     a.fram.push([u - 0.2, u + D[n] + (a === s ? 0.5 : 0.3)]); a.hopp.push(u); if (a !== s) A.hopp.push(u + 0.15);
     a === citron ? citron.levande.push([u - 0.1, 'reagera', u + D[n] + 0.4, 'jatteglad', 'hurra']) : tittaMot(a, u - 0.2, u + D[n] + 0.6, a === s ? 'forvanad' : 'nyfiken');
     u = sag(u, n); latFx(a, u + 0.05); a.hopp.push(u + 0.1); u += 0.9; }
-  { const t0 = u; u = sag(sag(u, 'p-vilken') + 0.3, 'p-inte-c') + PAUS;   // gissningspausen
+  { const t0 = u; u = sag(EN ? u : sag(u, 'p-vilken') + 0.3, 'p-inte-c') + PAUS;   // gissningspausen (engelska: bara "Which one doesn't start with C?")
     // medan Malin frågar och barnet tänker ser kompisen sig om, en kloss i taget, och kameran kryper sakta närmare
     const andra = ordning.filter(a => a !== citron), steg = (u - 0.5 - t0) / andra.length;   // en lugn blick per kloss (ABC-c3 3:23: för ryckigt)
     for (let i = 0; i < andra.length; i++) { const a = andra[i % andra.length], ta = t0 + i * steg;   // klossen den tittar på nickar fram: är det du?
@@ -637,8 +644,8 @@ function runda(s, { lat, ord, svar, inte, forst, ut, ordning = [citron, cykel, c
     kamTill(u - PAUS, MURX, 590, 1.42, PAUS - 0.3); }
   A.ansikten.push([blick0 + 0.2, u - 0.5]); flyttaK(A, u - 0.5, AHORN, AHS, 0.5);
   fx(u, 'pling', 0.6); s.fram.push([u - 0.1, u + 2.0]); s.hopp.push(u + 0.05);
-  u = sag(u, svar) + 0.2;
-  u = eTon(u, 'x-nej') + 0.1;   // C-c.: den börjar inte på C
+  if (EN) u = eTon(u + 0.3, 'x-nej') + 0.1;   // engelska: bokstaven svarar först, glad och förvånad ("See-see!"), inget "It's a ball!"
+  else { u = sag(u, svar) + 0.2; u = eTon(u, 'x-nej') + 0.1; }   // C-c.: den börjar inte på C
   u = sag(u, inte) + 0.3;
   fx(u, lat, 1.2); s.hopp.push(u); kamTill(u - 0.2, 960, 540, 1, 1.0);   // ut innan den udda åker
   const ut0 = u + 0.9;
@@ -678,7 +685,7 @@ fx(t + 0.8, 'swoosh', 0.5); fx(t + 1.68, 'duns', 0.4); t += 1.9;
 // "Alla börjar på bokstaven A.", sedan "Nu dansar vi!" och ett kort disco med 005:s discokula, mjuka ljusfläckar och klossar
 // som hoppar i takt, varannan på varannat slag. Inget blinkar, ingen kloss snurrar.
 kamTill(t, 960, 600, 1.12, 1.6);   // lite närmare
-[citron, cykel, cirkel].forEach((s, i) => s.hopp.push(t + [0.05, 1.03, 1.76][i])); t = sag(t, 'n-tre-pa-c') + 0.3;   // varje kloss hoppar på sitt ord (orden i klippet: 0, 1,03, 1,76 s; ABC-c3 3:38)
+[citron, cykel, cirkel].forEach((s, i) => s.hopp.push(t + TRE_ORD[i])); t = sag(t, 'n-tre-pa-c') + 0.3;   // varje kloss hoppar på sitt ord (orden i klippet: 0, 1,03, 1,76 s; ABC-c3 3:38)
 A.hopp.push(t + 0.2, t + D['p-alla-c'] - 1.0);
 t = sag(t, 'p-alla-c') + 0.4;
 for (const s of RADEN) s.hopp.push(t);
@@ -690,14 +697,28 @@ t = sag(t + 0.3, 'p-nu-dansar') + 0.1;
 // Sången (ElevenLabs Music, Sanna 2026-11-30, "Gh dansar nu", 26 s), hela och oklippt: 108 BPM, första slaget 0,0 s. Tiderna är sångens egna, mätta ur
 // den (sången skild från musiken): "hopp" i refrängen, de tre "hej" på slutet, raden med gungar hit och dit, ett mellanslag där en kloss snurrar,
 // och när svarsrösten sjunger bokstaven. Introt (0–4,4 s) är utan sång: ljusen tänds på första slaget, kompisen hoppar ut och Malin får sin replik.
-const SANG = { fil: 'assets/ljud/musik/abc-sang/hej-c.m4a', langd: 28, slut: 27.5, vol: 0.95, hopp: [14.99, 17.21, 19.45], heja: [25.51, 25.83, 26.08], sist: 26.69, gunga: [11.1, 12.5],
-  paus: 13.6, eko: [9.72, 13.61, 16.38, 18.59, 23.04, 23.58, 24.14], gult: [14, 11.0, 8.85, 10.0, 10.55], lila: 39, bokstav: 22.3, intro: 7.3 };   // mätt ur tagningen (demucs, 30/11): introt är 8,0 s utan sång. gult: [slag, slut, hoppen], lila: slaget där "Bokstaven C" börjar
-const SLAG = 60 / 108, MUSIK_DISCO = t + 0.25, SLAG_N = Math.ceil((SANG.heja[2] + 1) / SLAG);
+const SANG_HOPP = { fil: 'assets/ljud/musik/abc-sang/hej-c.m4a', langd: 28, slut: 27.5, vol: 0.95, hopp: [14.99, 17.21, 19.45], heja: [25.51, 25.83, 26.08], sist: 26.69, gunga: [11.1, 12.5],
+  paus: 13.6, eko: [9.72, 13.61, 16.38, 18.59, 23.04, 23.58, 24.14], gult: [14, 11.0, 8.85, 10.0, 10.55], lila: 39, bokstav: 22.3, intro: 7.3 };
+// "C säger sss" (Sanna 2026-12-06, cc.m4a): 109,45 BPM, första slaget 0,16 s, block om 16 slag. Sång 1,1–18,5 s: "C säger sss, C säger sss,
+// cykeln, citronen och cirkeln" två gånger. Mätt ur tagningen (demucs + whisper). Sakerna hoppar på sina ord i första rundan; i andra hoppar citronen
+// in i sin kloss på "citronen" och pyramiden står klar på slag 32. Bokstäverna tar över när sången slutar (slag 34), klossarna kommer upp på slag 42,
+// och tagningen tonas ut 24,2–25,7 s (Sanna: "can be shorter", "song can fade out"). Ingen gul bild mitt i (receptet 6/12), inget "Citronen dansar!" (låg på sången).
+const SANG_SAGER = { fil: 'assets/ljud/musik/abc-sang/hej-c-2.m4a', langd: 25.7, fade: 1.5, slut: 25.7, vol: 0.95, forsta: 0.163, ord: [5.46, 6.69, 7.77],
+  hopp: [13.4, 15.2, 17.70], heja: [20.99, 21.54, 22.09], sist: 23.19, gunga: [9.9, 13.2], paus: 9.4, eko: [1.08, 1.9, 3.09, 3.95, 9.9, 10.75, 11.89, 12.8],
+  lila: 34, bokstav: 19.35, gemen: 19.9, intro: 5.0, vid: 18.4, tystaHej: true, utanDansRepl: true, utanHejda: true };
+// Engelska (recept 3, 2026-12-06, som L): discot går på instrumentalen disco-funkig.m4a i en bild, tiderna i instrumentalens egna sekunder (DISCO_TAKT),
+// slag k = 0,10 + k · 0,610 s, fraser om 8 slag; bokstäverna först i slutet, i lila. SANG_HOPP (den gamla sångens tider) används inte längre.
+const DT = 60 / 98.35, db = k => +(0.1 + k * DT).toFixed(3);
+const DISCO_TAKT = { fil: 'assets/ljud/musik/disco-funkig.m4a', langd: 20.76, vol: 0.75, forsta: 0.1, vid: 24 * DT,
+  intro: db(7), gunga: [db(8), db(13)], paus: db(15), hopp: [db(17), db(18), db(22)], eko: [db(8), db(16)], lila: 48, bokstav: db(25), gemen: db(26), heja: [db(28), db(30), db(32)], sist: 20.13, slut: 20.76 };
+const SANG = EN ? DISCO_TAKT : SANG_SAGER;   // engelska: instrumentalen med den gamla sångens tider (nedan)   // mätt ur tagningen (demucs, 30/11): introt är 8,0 s utan sång. gult: [slag, slut, hoppen], lila: slaget där "Bokstaven C" börjar
+const SLAG = EN ? DT / 2 : SANG.forsta ? 60 / 109.45 : 60 / 108, MUSIK_DISCO = t + 0.25, SLAG_N = Math.ceil((SANG.heja[2] + 1) / SLAG);
 // Engelska (som B): ingen sång, instrumentalen disco-funkig.m4a (98,35 BPM, första slaget 0,10 s, 20,76 s). Dansen följer sångens tider, flyttade till
 // instrumentalen: två av instrumentalens slag på tre av sångens. TAKT är instrumentalens riktiga slag.
-const EN_K = (2 / 3) * 108 / 98.35, su = x => EN ? 0.1 + x * EN_K : x, TAKT = EN ? 60 / 98.35 : SLAG, TAKT0 = EN ? 0.1 : 0;
+const su = x => x, TAKT = EN ? DT : SLAG, TAKT0 = EN ? 0.1 : SANG.forsta ?? 0;
 const sang = x => MUSIK_DISCO + su(x);
-const slag = k => sang(k * SLAG), DISCO = [slag(0), slag(SLAG_N)];
+const slag = k => sang((SANG.forsta ?? 0) + k * SLAG), DISCO = [slag(0), slag(SLAG_N)];
+const DANS_STEG = [[0, 'gung'], [SANG.gunga[0], 'huk'], [SANG.gunga[1], 'klapp'], [SANG.paus, 'upp']];   // engelska: [instrumentalens sekund, steg], ett nytt steg per fras (som L)
 // Torndansen (Sanna 2026-11-18 kväll: "building a tower, rotating spinning, one at a time"): raden glider isär åt sidorna,
 // klossarna hoppar en i taget till mitten och snurrar ett varv i luften, och bygger en pyramid (tre, två, en) med kompisen överst.
 // Apan hoppar och snurrar en gång till på toppen. Sedan hoppar de ner en i taget, översta först, och ställer sig i raden igen.
@@ -719,7 +740,8 @@ const slag = k => sang(k * SLAG), DISCO = [slag(0), slag(SLAG_N)];
   citron.av = [...UR, ...IN]; citron.kf.push([UR[0] - 0.01, ...KOMPIS], [UR[0], 960, 694, 1.15]);   // står kvar på sin plats tills leken (annars glider den dit hela filmen)   // stor mitt på golvet framför klossarna, fötterna ca 985
   fx(UR[0] - 0.1, 'nalle-hopp', 0.7, { langd: 1.4, fade: 0.4 }); fxf(UR[0], BRUM(2), 0.9, { langd: 0.7, fade: 0.25 });   // jublar i hoppet, före Malins replik
   citron.levande.push([UR[1], 'dansa', IN[0] - 0.2]); kamTill(slag(4), 960, 620, 1.15, 2.4); kamTill(sang(SANG.intro), 960, 540, 1, 0.5);   // lugn inåkning i det långa introt
-  sag(UR[1] + 0.1, 'n-citronen-dansar');   // i introt, före sången
+  SANG.utanDansRepl || sag(UR[1] + 0.1, 'n-citronen-dansar');   // i introt, före sången
+  if (SANG.ord) { [lb, citron, c1].forEach((s, i) => s.hopp.push(sang(SANG.ord[i]) - 0.1)); c1.hopp.push(sang(SANG.ord[1]) - 0.1); }   // "cykeln, citronen och cirkeln": var och en hoppar på sitt ord; cirkelns kloss står på citronens och hoppar med (som i B)
   // tornen: en i taget, vartannat slag; basen hoppar på stället, de andra hoppar upp på den. Ett varv i luften, sitt eget ljud.
   // sötare (Sanna 2026-11-22): större ögon lite isär, två glansprickar, rosa kinder under och utanför ögonen
   const OG = [[c1, torn(RX0, 1)]].forEach(([s, mal]) => {   // flaggans kloss hoppar upp innan bokstaven tar över bilden
@@ -727,7 +749,7 @@ const slag = k => sang(k * SLAG), DISCO = [slag(0), slag(SLAG_N)];
     flyttaK(s, t0, mal, PS, 0.9, s === c1 ? 240 : 130);   // upp på en kloss: högt nog att gå fri när den snurrar
     s.spinn.push([t0, t0 + 0.9]); s.landa.push(t0 + 0.9);
     latFx(s, t0 + 0.15); fx(t0 + 0.9, 'duns', 0.35); });
-  { const [a, e] = SANG.gunga.map(sang); kamTill(a, 960, 690, 1.5, 1.1); kamTill(e - 0.3, 960, 540, 1, 1.0);   // närbild på den som dansar: "vi gungar hit, vi gungar dit"
+  { const [a, e] = SANG.gunga.map(sang); kamTill(a, 960, 690, 1.5, EN ? 0.8 : 1.1); kamTill(e - 0.3, 960, 540, 1, EN ? 0.8 : 1.0);   // närbild på den som dansar: "vi gungar hit, vi gungar dit"
     GN.push([a + 1.2, 960, 640, 300, 250], [e - 0.9, 960, 640, 300, 250]); }   // stjärnregn runt den som dansar
   [[lb, torn(LX, 0), sang(SANG.paus) - 1.0], [c1, torn(RX0, 1), sang(SANG.paus)]].forEach(([s, mal, t0]) => {   // klossarna snurrar en i taget mellan vers och refräng
     flyttaK(s, t0, mal, PS, 0.9, s === c1 ? 240 : 130); s.spinn.push([t0, t0 + 0.9]); s.landa.push(t0 + 0.9); });
@@ -745,14 +767,15 @@ const slag = k => sang(k * SLAG), DISCO = [slag(0), slag(SLAG_N)];
   fx(sang(SANG.hopp[2]) - 0.8, 'nalle-hopp', 0.5, { langd: 1.4, fade: 0.4 });
   { const [x, y] = pp(1, 1); GN.push([sang(SANG.hopp[2]) + 0.1, x, y, 200, 150]); fx(sang(SANG.hopp[2]) + 0.1, 'pling', 0.4); }
   for (const x of [SANG.hopp[2] + 2 * SLAG]) citron.hopp.push(sang(x) - 0.2);   // och den översta hoppar på svaret
-  kamTill(sang(SANG.hopp[2]) + 0.4, 960, 640, 1.18, 3.2); kamTill(sang(24.5), 960, 540, 1, 1.2);   // lugn inåkning mot pyramiden
+  kamTill(sang(SANG.hopp[2]) + 0.4, 960, 640, 1.18, EN ? 2.2 : 3.2); kamTill(sang(SANG.vid ?? 24.5), 960, 540, 1, EN ? 0.6 : 1.2);   // lugn inåkning mot pyramiden
   for (const k of [0, 8, 24, 38]) GN.push([slag(k), 960, 150, 210, 110]);   // gnistor runt kulan
   // Märket sjunger svaren (bara sin bokstav): det växer i hörnet, har ögon och mun och hoppar på varje svar
   { const E0 = sang(SANG.eko[0]) - 0.7, E1 = sang(SANG.heja[2]) + 0.9;
     flyttaK(A, E0, [AHORN[0] + 45, AHORN[1] + 40, 0], AHS * 1.45, 0.45); A.ansikten.push([E0 + 0.25, E1]); flyttaK(A, E1, AHORN, AHS, 0.5);
     SANG.eko.forEach((x, i) => { EN || A.mun.push([sang(x), sang(x) + 0.26]); if (!i || x - SANG.eko[i - 1] > 0.45) A.hopp.push(sang(x) - 0.1); });
-    for (const x of SANG.heja) { A.hopp.push(sang(x) - 0.1); EN || A.mun.push([sang(x), sang(x) + 0.25]); }
-    EN || A.mun.push([sang(SANG.sist), sang(SANG.sist) + 0.5]); }
+    const sjunger = !EN && !SANG.tystaHej;   // "C säger sss" har inga hej på slutet: märket hoppar men sjunger inte där
+    for (const x of SANG.heja) { A.hopp.push(sang(x) - 0.1); sjunger && A.mun.push([sang(x), sang(x) + 0.25]); }
+    sjunger && A.mun.push([sang(SANG.sist), sang(SANG.sist) + 0.5]); }
 }
 for (const s of [cykel, cirkel]) s.levande.push([DISCO[0], 'gunga', DISCO[1]]);
 DISCO[1] = KULA.upp = 1e9;   // discot är på tills bokstäverna tar över bilden
@@ -761,7 +784,7 @@ DISCO[1] = KULA.upp = 1e9;   // discot är på tills bokstäverna tar över bild
 // "Hej då! Vi ses!", G svarar jätteglatt (x-hejda, Sanna 2026-11-30: "a more happy F sound"), båda hoppar på varje G, och bokstäverna står kvar medan bilden tonar ut. Ingen musik efter sången.
 t = sang(SANG.slut) + 0.1;
 const HEJDA_HOPP = [];
-{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3, [m1, m2] = EN ? [[0.13, 0.65], [0.77, 1.33]] : [[0.2, 0.6], [0.94, 1.39]];   // engelska: Claras "Cee! Cee!" (x-hejda), mätt i filen
+{ const a = SANG.utanHejda ? t : sag(t, 'p-hej-da-slut'), u   /* ingen Malin-hej då efter bokstavssången (Sanna 2026-12-06: "no malin hejdå"), bokstavens eget hej då är kvar */ = sag(a + 0.1, 'x-hejda') + 0.3, [m1, m2] = EN ? [[0.13, 0.65], [0.77, 1.33]] : [[0.2, 0.6], [0.94, 1.39]];   // engelska: Claras "Cee! Cee!" (x-hejda), mätt i filen
   A.mun.push([a + m1[0], a + m1[1]], [a + m2[0], a + m2[1]]); HEJDA_HOPP.push(a + m1[0] + 0.02 - MUSIK_DISCO, a + m2[0] + 0.02 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
 const IRIS = [t, t + 1.1, t + 1.45, t + 1.95], UT = [t + 1.95, t + 2.35], DURATION = UT[1];   // kritirisen runt bokstavens ansikte och svart, sedan prenumerera-kortet (Sanna 2026-11-30)
 // Musiken i tre delar (Sanna 2026-11-18 kväll: den korta slingan hördes gå om): Gissa teckningens bädd medan kritan ritar,
@@ -771,7 +794,7 @@ const LEKMUSIK = Math.max(NULEKER, LEKSLUT - 64);   // slingan är 64 s och går
 LJUD.unshift({ t: 0, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: 0.38, loop: true, langd: LEKMUSIK, fade: 1.2 },   // 0.5 → 0.38 (Sanna 2026-11-25, 0:33: sänk musiken lite)
   { t: LEKMUSIK, fil: 'assets/ljud/musik/stada-radion-slinga.m4a', vol: 0.42, langd: LEKSLUT - LEKMUSIK, fade: 1.8, fadeIn: 1.0 },
   EN ? { t: MUSIK_DISCO, fil: 'assets/ljud/musik/disco-funkig.m4a', vol: 0.75, langd: 20.76, fade: 0.6, fadeIn: 0.12 }   // engelska: instrumentalen, tonas mjukt i sitt tvära slut
-    : { t: MUSIK_DISCO, fil: SANG.fil, vol: SANG.vol, langd: SANG.langd, fadeIn: 0.12 });   // sången klipps och tonas aldrig
+    : { t: MUSIK_DISCO, fil: SANG.fil, vol: SANG.vol, langd: SANG.langd, fade: SANG.fade, fadeIn: 0.12 });   // sången klipps inte ("C säger sss" tonas ut efter sista raden, Sanna 2026-12-06)
 const STRECK = [];   // alla streck i tidsordning, för kritan
 for (const s of Object.values(SAKER)) for (const x of s.streck) STRECK.push([s, x[0], ...s.T[x[0]], x[2]]);
 STRECK.sort((a, b) => a[2] - b[2]);
@@ -828,8 +851,9 @@ await ladda(KULA_F);
 // klipps inte i korta bitar ("too many short cuts gets to flashy"). Ingen snurrar, inget blinkar.
 // [från, till (sångens tid), färg, [versalen, gemenen] som [x, y (foten), skala, när den kommer, x efter första hoppet], hopp, poppar]
 const FDANS = [
-  [slag(SANG.gult[0]) - MUSIK_DISCO, su(SANG.gult[1]), '#FFD468', [[960, 900, 1.0, slag(SANG.gult[0]) - MUSIK_DISCO - 0.08, 640], [1330, 900, 0.95, su(SANG.eko[0])]], SANG.gult.slice(2).map(su), [su(SANG.eko[0])]],
-  [slag(SANG.lila) - MUSIK_DISCO, 1e9, '#C9B2F4', [[960, 900, 1.0, 0, 640], [1330, 900, 0.95, su(SANG.eko[4])]], [...[SANG.bokstav, SANG.heja[0], SANG.sist].map(su), ...HEJDA_HOPP], [su(SANG.eko[4])]]];   // från "Bokstaven …" till slutet, utan klipp
+  SANG.gult ? [slag(SANG.gult[0]) - MUSIK_DISCO, su(SANG.gult[1]), '#FFD468', [[960, 900, 1.0, slag(SANG.gult[0]) - MUSIK_DISCO - 0.08, 640], [1330, 900, 0.95, su(SANG.eko[0])]], SANG.gult.slice(2).map(su), [su(SANG.eko[0])]]
+    : [-1e9, -1e9, '#FFD468', [[960, 900, 1.0, -1e9, 640], [1330, 900, 0.95, -1e9]], [], []],
+  [slag(SANG.lila) - MUSIK_DISCO, 1e9, '#C9B2F4', [[960, 900, 1.0, 0, 640], [1330, 900, 0.95, su(SANG.gemen ?? SANG.eko[4])]], [...[SANG.bokstav, SANG.heja[0], SANG.sist].map(su), ...HEJDA_HOPP], [su(SANG.gemen ?? SANG.eko[4])]]];   // från "Bokstaven …" till slutet, utan klipp
 for (const x of FDANS.flatMap(v => v[5])) fx(MUSIK_DISCO + x, 'pop', 0.35);
 const fdSvg = el('svg', { viewBox: '0 0 1920 1080', style: 'display:none' }, document.getElementById('scen'));
 fdSvg.innerHTML = `<defs><radialGradient id="fd-g"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
@@ -915,9 +939,9 @@ function fdans(t) {
     const H = hopp.map(h => fdHopp(u - h - i * 0.03)); let hj = 70 * sk * Math.max(...H.map(v => v[0])), str = H.reduce((v, w) => v + w[1], 0), dx = 0;
     if (kom) { const k = u - fran, m = clamp(k / 0.74);   // två mjuka skutt in från vänster på "Nu kommer"
       dx = -1250 * (1 - m) ** 1.5; hj += 110 * Math.abs(Math.sin(2 * Math.PI * m)); str -= 0.06 * bage((k - 0.31) / 0.16) + 0.06 * bage((k - 0.72) / 0.26); }
-    const px = lerp(x, x2, inUt(clamp((u - hopp[0] + 0.12) / 0.46))) + dx + 26 * sk * gung, luft = clamp(1 - hj / 60);
+    const px = lerp(x, x2, inUt(clamp((u - hopp[0] + 0.12) / 0.46))) + dx + (EN ? 13 : 26) * sk * gung, luft = clamp(1 - hj / 60);
     const sy = sk * p * (1 - 0.035 * tyngd * luft + str), sx = sk * p * (1 + 0.025 * tyngd * luft - 0.5 * str);
-    F.g.setAttribute('transform', `translate(${px.toFixed(1)} ${(y - hj).toFixed(1)}) rotate(${(5 * gung).toFixed(2)}) skewX(${(-4 * efter).toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(0 ${-FD_FOT})`);
+    F.g.setAttribute('transform', `translate(${px.toFixed(1)} ${(y - hj).toFixed(1)}) rotate(${((EN ? 2.5 : 5) * gung).toFixed(2)}) skewX(${((EN ? -2 : -4) * efter).toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(0 ${-FD_FOT})`);
     for (const [k, v] of Object.entries({ cx: px + sk * p * (fot[0] + fot[1]) / 2, cy: y + 4, rx: sk * p * (170 + (fot[1] - fot[0]) / 2) * (1 - hj / 400), ry: 50 * sk * p, opacity: clamp(1 - hj / 260) })) F.sk.setAttribute(k, v.toFixed(3));
     const blundar = (u + 1 + i * 0.4) % 2.6 > 2.44;
     for (const [oga, glimt] of F.ogon) { oga.setAttribute('cy', hy); oga.setAttribute('ry', R); oga.style.display = glimt.style.display = blundar ? 'none' : ''; }
@@ -952,7 +976,8 @@ function kulaSnurr(t) {
   }
 }
 function disco(t, ut) {
-  const inn = inUt(del([DISCO[0] - 0.3, DISCO[0] + 0.9], t)) * (1 - inUt(del([DISCO[1] - 0.4, DISCO[1] + 0.8], t)));
+  const inn = (EN ? (t >= DISCO[0] ? 1 : 0) : inUt(del([DISCO[0] - 0.3, DISCO[0] + 0.9], t))) * (1 - inUt(   // engelska som L: rakt på första slaget, och bokstäverna gungar hälften så mycket (2026-12-06)
+    del([DISCO[1] - 0.4, DISCO[1] + 0.8], t)));
   const d = t - MUSIK_DISCO - TAKT0 + 32 * TAKT, takt = Math.floor(d / (4 * TAKT)), kb = clamp((d - takt * 4 * TAKT) / 0.6);
   rutG.style.display = kaglaG.style.display = inn > 0 ? '' : 'none';
   const tk = d / (4 * TAKT) - takt, bg = Math.sin(Math.PI * clamp(tk)) ** 2;   // tändningen: en mjuk båge över takten
@@ -1013,9 +1038,11 @@ function kritan(t) {
     return [x + sk * rs * (lx + rx), y + sk * rs * (ly + ry)]; };
   if (nu) { const p = pa(nu, inUt(del([nu[2], nu[3]], t))); return [p[0], p[1] + Math.sin(t * 107) * 1.2, nu[4]]; }
   const fore = STRECK.filter(x => x[3] <= t).at(-1), efter = STRECK.find(x => x[2] > t);
-  const fram = KVISA.reduce((m, v) => { const [t0, t1] = [].concat(v);   // in i bild från t0 tills nästa streck, eller till t1
-    return !fore || fore[3] < t0 ? Math.max(m, inUt(clamp((t - t0) / 1.0)) * (t1 ? inUt(clamp((t1 - t) / 0.9)) : 1)) : m; }, 0);
-  const vila = [lerp(VILA[0], KFRAM[0], fram), lerp(VILA[1], KFRAM[1], fram) + Math.sin(t * 3.7) * 8 + kSvarY(t)];
+  let mal = KFRAM;   // ett besök kan ha en egen plats: [t0, t1, [x, y]] (kritan vid muren, engelska)
+  const fram = KVISA.reduce((m, v) => { const [t0, t1, plats] = [].concat(v);   // in i bild från t0 tills nästa streck, eller till t1
+    const k = !fore || fore[3] < t0 ? inUt(clamp((t - t0) / 1.0)) * (t1 ? inUt(clamp((t1 - t) / 0.9)) : 1) : 0;
+    if (k > m) mal = plats ?? KFRAM; return Math.max(m, k); }, 0);
+  const vila = [lerp(VILA[0], mal[0], fram), lerp(VILA[1], mal[1], fram) + Math.sin(t * 3.7) * 8 + kSvarY(t)];
   if (fore && efter && efter[2] - fore[3] < 1) {   // lyfter till nästa streck
     const q = pa(fore, 1), r = pa(efter, 0), k = inUt(del([fore[3], efter[2]], t));
     return [lerp(q[0], r[0], k), lerp(q[1], r[1], k) - 50 * Math.sin(Math.PI * k), efter[4]];
@@ -1050,7 +1077,18 @@ function levande(s, t) {
         const k = inUt(clamp((t - t0) / 0.3)) * inUt(clamp((t1 + 0.3 - t) / 0.3));
         p = R.blandaPose(p, P('neutral', pose), k); f = R.blanda(f, R.param(ansikte), k);
       }
-      if (typ === 'dansa' && t >= t0 && t < t1 + 0.4) {   // riggens dans, ett gung på två slag; 0,5 … 3,5 i slingan, så att den aldrig stannar
+      if (EN && typ === 'dansa' && t >= t0 && t < t1 + 0.4) {   // engelska: flytande dans i takt (lk-figur 3c, som L): tyngden på slaget, ett nytt steg per fras (DANS_STEG)
+        const k = inUt(clamp((t - t0) / 0.4)) * inUt(clamp((t1 + 0.4 - t) / 0.4)), u = t - MUSIK_DISCO, x = (u - TAKT0) / TAKT;   // x: instrumentalens slag
+        const sv = Math.sin(Math.PI / 2 * Math.cos(Math.PI * x)), ner = (1 + Math.cos(2 * Math.PI * x)) / 2;   // sv ±1 och ner 1 på slaget
+        const [fd, pd] = R.ROR.dansa(1 + (((x / 2 + 0.25) % 1) + 1) % 1);
+        const bas = { ...pd, x: 36 * sv, luta: 4 * sv, lyft: -16 * (1 - ner), strack: -0.028 * ner, bred: 0.018 * ner, benY: [-30 * Math.max(0, sv), -30 * Math.max(0, -sv)] };
+        const steg = { gung: bas,
+          huk: { ...bas, x: 14 * sv, luta: -6 * sv, lyft: 14 * ner - 4, strack: -0.07 * ner, bred: 0.04 * ner },   // sjunker ner på slaget, lutar åt andra hållet
+          klapp: { ...R.ROR.klappa(1 + ((((x + 0.5) % 3) + 3) % 3 - 0.5) * 0.5)[1], x: 20 * sv, luta: 3 * sv, lyft: -10 * (1 - ner), strack: -0.02 * ner },   // händerna möts på slaget
+          upp: { ...bas, armar: [56 + 6 * sv, 56 - 6 * sv], vink: 1 } };   // båda armarna upp (56–62°, bakom kroppen)
+        let pp = steg.gung; for (const [a, n] of DANS_STEG) if (u >= a) pp = R.blandaPose(pp, steg[n], inUt(clamp((u - a) / 0.4)));   // byten glider över 0,4 s
+        p = R.blandaPose(p, pp, k); f = R.blanda(f, fd, k);
+      } else if (typ === 'dansa' && t >= t0 && t < t1 + 0.4) {   // riggens dans, ett gung på två slag; 0,5 … 3,5 i slingan, så att den aldrig stannar
         const k = inUt(clamp((t - t0) / 0.4)) * inUt(clamp((t1 + 0.4 - t) / 0.4)), [fd, pd] = R.ROR.dansa(0.5 + ((t - t0) / (2 * TAKT)) % 3);
         p = R.blandaPose(p, pd, k); f = R.blanda(f, fd, k);
       }
@@ -1251,7 +1289,7 @@ function rita(t) {
   ansikte(t, ut);
   fdans(t);
   bakRita(t);
-  const [kx, ky, kf] = kritan(t), syns = t > A.rita[1] + 0.6 && t < STRECK.at(-1)[3] + 1.2;   // kritan går när allt är ritat
+  const [kx, ky, kf] = kritan(t), syns = t > A.rita[1] + 0.6 && (t < STRECK.at(-1)[3] + 1.2 || EN && KVISA.some(v => v[1] && t >= v[0] && t < v[1] + 1));   // kritan går när allt är ritat
   kritaG.style.display = syns ? '' : 'none';
   smulor(t, kx, ky, syns && STRECK.some(([, , a, b]) => t >= a && t < b) && (kf === F.svart ? '#3B3431' : kf));
   kritaG.innerHTML = kritaBild(kx, ky, { s: kritaSkala(z) * clamp((t - A.rita[1] - 0.6) / 0.4), v: kritVinkel(t) + kSvarV(t) });
