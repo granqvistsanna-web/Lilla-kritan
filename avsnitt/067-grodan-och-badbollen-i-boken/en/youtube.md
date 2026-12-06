@@ -1,7 +1,7 @@
 # YouTube (engelska) – Avsnitt 067 The Beach Ball in the Book
 Uppladdad 5 dec 2026, schemalagd 8 dec 2026 09:00: https://youtu.be/USQIumbWVlk
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-067-en.mp4` (4:49). Miniatyr: `thumbnail/miniatyr-bok-en.png` (Kritans bok, "Learn About Summer", "Beach Ball", ingen längd).
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-067-en.mp4` (4:50). Miniatyr: `thumbnail/miniatyr-bok-en.png` (Kritans bok, "Learn About Summer", "Beach Ball", ingen längd).
 
 En bilderbok utan sång (Little Animal Stories, Kritans bok, den uppfällbara boken som 062–066): Shanny berättar och grodan svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).
 
@@ -34,7 +34,7 @@ A crayon picture book in a pop-up book for little kids, about 1–3 years old. T
 2:54 Something red – wild strawberries!
 3:12 Oopsie! They all rolled away
 3:26 A long piece of grass – thank you, crayon! One strawberry, two, three … plop!
-3:46 One for the duckling, one for the frog – yum!
+3:47 One for the duckling, one for the frog – yum!
 4:05 What a lovely summer day!
 4:20 Bye, duckling! Bye, beach ball! See you soon
 
