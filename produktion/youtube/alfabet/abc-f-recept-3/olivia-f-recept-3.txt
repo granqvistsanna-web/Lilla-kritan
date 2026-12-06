@@ -1,0 +1,6 @@
+x-glad  [happy] Eff!
+x-halsar  [warm] Eff-eff!
+x-ja  [happy] Eff! Eff!
+x-nej  [surprised] Eff-eff!
+x-undrar  [curious] Eff?
+x-hejda  [cheerful] Eff! Eff!

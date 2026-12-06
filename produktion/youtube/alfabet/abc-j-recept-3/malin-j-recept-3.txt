@@ -45,8 +45,8 @@ p-nuleker  [happy] Nu leker vi med klossarna!
 n-titta-noga-1  [curious] Titta noga på jordgubben.
 n-var-ar-jordgubben  [curious] Var är jordgubben nu?
 n-dar-ar-den  [happy] Där är jordgubben!
-p-entill  [curious] Här kommer en kloss till!
-p-vilken  [curious] Vilken kloss ska bort?
+n-vad-gor-kritan  [curious] Oj! Vad gör kritan?
+n-kritan-glassen  [laughs] Ha ha! Kritan släppte ner glassen!
 p-inte-j  [curious] Vilken börjar inte på Ji?
 n-tre-pa-j  [warm] Jordgubbe, jacka, juice.
 p-alla-j  [happy] Alla tre börjar på Ji!

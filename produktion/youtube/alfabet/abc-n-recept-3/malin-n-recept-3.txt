@@ -42,6 +42,7 @@ n-titta-noga-1  [curious] Titta noga på nyckelpigan.
 n-var-ar-nyckelpigan  [curious] Var är nyckelpigan nu?
 n-dar-ar-den  [happy] Där är nyckelpigan!
 n-vad-gor-kritan  [curious] Oj! Vad gör kritan?
+n-kritan-bilen  [laughs] Ha ha! Kritan släppte ner bilen!
 p-inte-n  [curious] Vilken börjar inte på Enn?
 n-tre-pa-n  [warm] Nyckelpiga, nyckel, nalle.
 p-alla-n  [happy] Alla tre börjar på Enn!

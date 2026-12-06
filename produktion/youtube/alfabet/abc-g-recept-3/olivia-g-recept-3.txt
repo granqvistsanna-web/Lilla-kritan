@@ -1,0 +1,6 @@
+x-glad  [happy] Ghe!
+x-halsar  [warm] Ghe-ghe!
+x-ja  [happy] Ghe! Ghe!
+x-nej  [surprised] Ghé-ghé!
+x-undrar  [curious] Ghe?
+x-hejda  [happy] Ghe! Ghe!

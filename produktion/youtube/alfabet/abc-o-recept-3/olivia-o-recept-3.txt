@@ -1,7 +1,7 @@
 x-glad  [happy] O!
 x-halsar  [warm] O-o!
 x-ja  [happy] O! O!
-x-nej  [gently] O-o.
+x-nej  [surprised] O-o!
 x-undrar  [curious] O?
 x-hejda  [cheerful] O! O!
 p-o-o-orm  [playful] O, o, orm!

@@ -279,15 +279,15 @@ Förut kom den udda klossen från ingenstans, Malin sa *"Här kommer en kloss ti
 | Muren byggs; varje kloss hoppar på sitt ord (0,05 / 0,75 / 1,35 s in i repliken) | Malin | [warm] Elefant, ekorre, ekollon. *(samma fil som före discot, `n-tre-pa-<b>`)* |
 | Kritan glider in bredvid den tomma platsen i muren (`KVISA` med plats `[x3 + 280, y3 − 40]`) | Malin | [curious] Oj! Vad gör kritan? *(**ny**, `n-vad-gor-kritan`)* |
 | Kritan hoppar till (`kSvar 'hopp'`), klossen faller och dunsar ner, sakens läte, kompisen förvånad i närbild | | |
-| Kritan tittar in igen och vickar blygt (`kSvar 'busig'`) | Malin | [laughs] Ha ha! Busiga kritan! *(`n-busiga` ur del 4)* |
+| Kritan tittar in igen och vickar blygt (`kSvar 'busig'`) | Malin | [laughs] Ha ha! Kritan släppte ner katten! *(**ny per bokstav**, `n-kritan-<udda>`; Sanna 2026-12-06, ABC-l3: kritan ritade inget här, så inte "Busiga kritan!", som del 4 behåller)* |
 | Klossarna nickar fram en i taget, kompisen tittar med | Malin | Elefant! · Ekorre! · Ekollon! · Katt? *(orden ur leken)* |
 | Kameran kryper närmare, kompisen ser sig om | Malin | [curious] Vilken börjar inte på E? *(bara den frågan)* |
 | Paus (`PAUS`) | | |
-| Den udda hoppar fram, pling | Bokstaven | `x-nej` *(svaret, först efter pausen)* |
+| Den udda hoppar fram, pling | Bokstaven | `x-nej` *(svaret, först efter pausen; glad och förvånad, `[surprised] E-e!`, inte ledsen, Sanna 2026-12-06)* |
 | | Malin | [warm] Katt börjar inte på E. |
 | Läte, den udda åker ut, kompisen vinkar | Malin | [warm] Hej då, katten! |
 
-- `p-entill`, `p-vilken` och `p-en-<udda>` i muren går bort (`p-en-<udda>` finns kvar i del 4). En ny Malin-fil per bokstav: `n-vad-gor-kritan` (samma text i alla).
+- `p-entill`, `p-vilken` och `p-en-<udda>` i muren går bort (`p-en-<udda>` finns kvar i del 4). Nya filer per bokstav: `n-vad-gor-kritan` (samma text i alla, kopiera L:s), `n-kritan-<udda>` (Malin, v4, `[laughs] Ha ha! Kritan släppte ner <udda i bestämd form>!`) och Olivias `x-nej` omgjord som `[surprised] <B>-<b>!` (den gamla till röstmappens `aldre/`). Den nya `x-nej` används också i del 4.
 - Kritan ska synas efter sista strecket: `syns` i `rita()` gäller också `KVISA`-besök med sluttid. Ett besök kan ha egen plats (`[t0, t1, [x, y]]`). Kolla i en stillbild att kritan står bredvid den tomma platsen, inte vid bildkanten (kameran står på muren med zoom 1,3).
 - Koden: `runda()` i L (`forst`-grenen) och raden efter muren (`n-tre-pa-<b>`).
 
@@ -305,7 +305,7 @@ const SANG = { fil: 'assets/ljud/musik/disco-funkig.m4a', langd: 20.76, vol: 0.7
 const SLAG = B / 2;   // scenens "slag" är ett halvt av instrumentalens
 ```
 
-**En bild, inga korta klipp** (Sanna 2026-12-06: *"only show the letters at end scene or it will get too short cuts"*). Discot är en enda bild där bara kameran rör sig. Den gula bilden mitt i discot är borta (L: tom plats `[-2, -1, …]` i `FDANS`, så att lila fortfarande är `FDANS[1]`). Ett enda byte, till lila, på fjärde frasen.
+**En bild, inga korta klipp** (Sanna 2026-12-06: *"only show the letters at end scene or it will get too short cuts"*). Discot är en enda bild där bara kameran rör sig. Den gula bilden mitt i discot är borta (tom plats `[-1e9, -1e9, …]` i `FDANS`, så att lila fortfarande är `FDANS[1]`; tiderna räknas från discots start, så `[-2, -1]` gav en gul blixt sekunden före discot, 2026-12-06). Ett enda byte, till lila, på fjärde frasen.
 
 | Instrumentalen | Bild | Kompisen dansar |
 |---|---|---|

@@ -1,7 +1,7 @@
 x-glad  [happy] Pe!
 x-halsar  [warm] Pe-pe!
 x-ja  [happy] Pe! Pe!
-x-nej  [gently] Pe-pe.
+x-nej  [surprised] Pe-pe!
 x-undrar  [curious] Pe?
 x-hejda  [cheerful] Pe! Pe!
 p-p-p-panda  [playful] P, p, panda!

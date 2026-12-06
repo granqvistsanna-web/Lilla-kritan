@@ -795,7 +795,7 @@ await ladda(KULA_F);
 // klipps inte i korta bitar ("too many short cuts gets to flashy"). Ingen snurrar, inget blinkar.
 // [från, till (sångens tid), färg, [versalen, gemenen] som [x, y (foten), skala, när den kommer, x efter första hoppet], hopp, poppar]
 const FDANS = [
-  [-2, -1, '#FFD468', [], [], []],   // ponytail: den gula bilden mitt i discot är borta (2026-12-06); tom plats kvar så att lila är FDANS[1], som fdans räknar med
+  [-1e9, -1e9, '#FFD468', [], [], []],   // ponytail: den gula bilden mitt i discot är borta (2026-12-06); tom plats kvar så att lila är FDANS[1], som fdans räknar med
   [slag(SANG.lila) - MUSIK_DISCO, 1e9, '#C9B2F4', [[960, 900, 1.0, 0, 640], [1330, 900, 0.95, SANG.gemen]], [SANG.bokstav, SANG.heja[0], SANG.sist, ...HEJDA_HOPP], [SANG.gemen]]];   // från "Bokstaven …" till slutet, utan klipp
 for (const x of FDANS.flatMap(v => v[5])) fx(sang(x), 'pop', 0.35);
 const fdSvg = el('svg', { viewBox: '0 0 1920 1080', style: 'display:none' }, document.getElementById('scen'));

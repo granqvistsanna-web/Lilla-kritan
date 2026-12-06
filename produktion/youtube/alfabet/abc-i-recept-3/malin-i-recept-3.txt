@@ -19,6 +19,8 @@ n-kan-du-kritan  [playful] Kan du ordna det, kritan?
 p-potta  [curious] Potta?
 p-en-potta  [surprised] Men titta! En potta!
 n-busiga  [laughs] Ha ha! Busiga kritan!
+n-vad-gor-kritan  [curious] Oj! Vad gör kritan?
+n-kritan-pottan  [laughs] Ha ha! Kritan släppte ner pottan!
 n-ingen-koja  [playful] Pottan är ju ingen koja!
 p-potta-inte  [warm] Potta börjar inte på I.
 p-hej-da-pottan  [warm] Hej då, pottan!
@@ -43,8 +45,6 @@ p-nuleker  [happy] Nu leker vi med klossarna!
 n-titta-noga-1  [curious] Titta noga på igelkotten.
 n-var-ar-igelkotten  [curious] Var är igelkotten nu?
 n-dar-ar-den  [happy] Där är igelkotten!
-p-entill  [curious] Här kommer en kloss till!
-p-vilken  [curious] Vilken kloss ska bort?
 p-inte-i  [curious] Vilken börjar inte på I?
 n-tre-pa-i  [warm] Igelkott, is, igloo.
 p-alla-i  [happy] Alla tre börjar på I!

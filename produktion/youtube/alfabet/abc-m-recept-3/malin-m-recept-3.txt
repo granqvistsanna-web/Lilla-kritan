@@ -45,6 +45,7 @@ n-titta-noga-1  [curious] Titta noga på musen.
 n-var-ar-musen  [curious] Var är musen nu?
 n-dar-ar-den  [happy] Där är musen!
 n-vad-gor-kritan  [curious] Oj! Vad gör kritan?
+n-kritan-katten  [laughs] Ha ha! Kritan släppte ner katten!
 p-inte-m  [curious] Vilken börjar inte på Emm?
 n-tre-pa-m  [warm] Mus, måne, mössa.
 p-alla-m  [happy] Alla tre börjar på Emm!

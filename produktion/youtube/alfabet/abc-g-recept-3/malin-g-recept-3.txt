@@ -46,8 +46,8 @@ p-nuleker  [happy] Kom, så leker vi med klossarna!
 n-titta-noga-1  [curious] Titta noga på grisen.
 n-var-ar-grisen  [curious] Var är grisen nu?
 n-dar-ar-den  [happy] Där är grisen!
-p-entill  [curious] Titta, en kloss till!
-p-vilken  [curious] Vilken kloss ska bort?   (F:s klipp)
+n-vad-gor-kritan  [curious] Oj! Vad gör kritan?
+n-kritan-katten  [laughs] Ha ha! Kritan släppte ner katten!
 p-inte-g  [curious] Vilken börjar inte på G?
 n-tre-pa-g  [warm] Gris, groda, glass.
 p-alla-g  [warm] Alla tre börjar på G!

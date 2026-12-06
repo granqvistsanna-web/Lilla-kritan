@@ -1,7 +1,7 @@
 x-glad  [happy] Emm!
 x-halsar  [warm] Emm-emm!
 x-ja  [happy] Emm! Emm!
-x-nej  [gently] Emm-emm.
+x-nej  [surprised] Emm-emm!
 x-undrar  [curious] Emm?
 x-hejda  [cheerful] Emm! Emm!
 p-m-m-mus  [playful] M, m, mus!

@@ -1,7 +1,7 @@
 x-glad  [happy] Enn!
 x-halsar  [warm] Enn-enn!
 x-ja  [happy] Enn! Enn!
-x-nej  [gently] Enn-enn.
+x-nej  [surprised] Enn-enn!
 x-undrar  [curious] Enn?
 x-hejda  [cheerful] Enn! Enn!
 p-n-n-nyckelpiga  [playful] N, n, nyckelpiga!

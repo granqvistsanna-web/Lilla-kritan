@@ -43,6 +43,7 @@ n-titta-noga-1  [curious] Titta noga på pandan.
 n-var-ar-pandan  [curious] Var är pandan nu?
 n-dar-ar-den  [happy] Där är pandan!
 n-vad-gor-kritan  [curious] Oj! Vad gör kritan?
+n-kritan-grisen  [laughs] Ha ha! Kritan släppte ner grisen!
 p-inte-p  [curious] Vilken börjar inte på Pe?
 n-tre-pa-p  [warm] Panda, paraply, pingvin.
 p-alla-p  [happy] Alla tre börjar på Pe!

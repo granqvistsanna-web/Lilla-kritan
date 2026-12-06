@@ -243,6 +243,7 @@ const TAL = {
   'p-katt': 'Katt?',
   'p-en-katt': 'Oj, en katt!',
   'n-busiga': 'Ha ha! Busiga kritan!',
+  'n-kritan-katten': 'Ha ha! Kritan släppte ner katten!',
   'n-katt-vill': 'Katten vill också ha något gott!',
   'p-katt-inte': 'Katt börjar inte på O.',
   'p-hej-da-katten': 'Hej då, katten!',
@@ -273,7 +274,7 @@ const TAL = {
   'x-glad': 'O!',
   'x-halsar': 'O-o!',
   'x-ja': 'O! O!',
-  'x-nej': 'O-o.',
+  'x-nej': 'O-o!',
   'x-undrar': 'O?',
   'x-hejda': 'O! O!',
   'p-o-o-orm': 'O, o, orm!',
@@ -604,7 +605,7 @@ function runda(s, { lat, ord, svar, inte, forst, ut, ordning = [kompis, ost, oxe
     fx(u, 'duns', 1.0); fx(u + 0.35, lat, 1.0);
     u = reaktion(u + 0.7, { ansikte: 'forvanad', ljud: 5, mot: MUR[UDDA], zoom: UDDA === 2 ? 1.65 : 1.9, tillbaka: UDDA === 1 ? [960, 540, 1] : [MURX, 600, 1.3] });   // björnen ser den nya: oj, vem är det?
     if (UDDA === 1) { flyttaK(ord3, u, MUR[3], MS, 1.2, 220); fx(u, 'swoosh', 0.4); fx(u + 1.15, 'duns', 0.4); ord3.landa.push(u + 1.2); ord3.toppT.push([u + 1.2, 1e9]); kamTill(u + 1.2, MURX, 600, 1.3, 1.0); u += 1.4; }   // ord 3 hoppar upp på den udda
-    if (forst) { KVISA.push([kv0, u + D['n-busiga'] + 1.2, [x3 + 280, y3 - 40]]); kSvar(u + D['n-busiga'] - 0.3, 'busig'); u = sag(u + 0.1, 'n-busiga') + 0.7; }   // ett besök från "Oj! Vad gör kritan?": kritan står kvar medan klossen faller och vickar blygt på "Busiga kritan!"
+    if (forst) { KVISA.push([kv0, u + D['n-kritan-katten'] + 1.2, [x3 + 280, y3 - 40]]); kSvar(u + D['n-kritan-katten'] - 0.3, 'busig'); u = sag(u + 0.1, 'n-kritan-katten') + 0.7; }   // ett besök från "Oj! Vad gör kritan?": kritan står kvar medan klossen faller och vickar blygt. Malin säger vad kritan gjorde, inte "Busiga kritan!" (som L, Sanna 2026-12-06)
     else u += 0.4;
   } else kamTill(u - 1.2, MURX, 600, 1.3, 1.2);   // nära muren under leken
   // alla ord sägs först i varje runda, så att barnet hör hur de låter innan det gissar (Sanna 2026-11-18); efter ordet låter saken och hoppar till
@@ -804,7 +805,7 @@ await ladda(KULA_F);
 // klipps inte i korta bitar ("too many short cuts gets to flashy"). Ingen snurrar, inget blinkar.
 // [från, till (sångens tid), färg, [versalen, gemenen] som [x, y (foten), skala, när den kommer, x efter första hoppet], hopp, poppar]
 const FDANS = [
-  [-2, -1, '#FFD468', [], [], []],   // den gula bilden mitt i discot är borta (2026-12-06, som L); tom plats kvar så att lila är FDANS[1], som fdans räknar med
+  [-1e9, -1e9, '#FFD468', [], [], []],   // den gula bilden mitt i discot är borta (2026-12-06, som L); tom plats kvar så att lila är FDANS[1], som fdans räknar med
   [slag(SANG.lila) - MUSIK_DISCO, 1e9, '#C9B2F4', [[960, 900, 1.0, 0, 640], [1330, 900, 0.95, SANG.gemen]], [SANG.bokstav, SANG.heja[0], SANG.sist, ...HEJDA_HOPP], [SANG.gemen]]];   // från "Bokstaven …" till slutet, utan klipp
 for (const x of FDANS.flatMap(v => v[5])) fx(sang(x), 'pop', 0.35);
 const fdSvg = el('svg', { viewBox: '0 0 1920 1080', style: 'display:none' }, document.getElementById('scen'));

@@ -41,8 +41,8 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 | | Kritan ritar glaset, juicen, sugröret sist (frågan på sugröret) | Hmm … · Vad blir det? · Juice! · Juice börjar också på Ji! | `p-j-j-juice`, `x-ja` |
 | | Glaset glider fram, sugrörets spets stannar vid munnen. Juicen sjunker i två steg (`slurp`) | Jordgubben dricker juice. | |
 | | Närbild: ler, sedan sista klunken, glaset är tomt | Mums! Vad gott! · Titta, juicen är slut! · Nu är jordgubben varm och glad. | |
-| 7 Leken | Gömleken: jordgubbens kloss slutar i mitten. Muren: `UDDA` 2, glassens kloss uppe till vänster | Nu leker vi med klossarna! · Titta noga på jordgubben. · Var är jordgubben nu? · Där är jordgubben! · Här kommer en kloss till! · Vilken kloss ska bort? · Vilken börjar inte på Ji? *(paus)* · Glass? · Men titta! En glass! · Glass börjar inte på Ji. · Hej då, glassen! | `x-nej` |
-| 8 Disco och slut | Klossarna hoppar på sina ord. Danssången, slutet som F | Jordgubbe, jacka, juice. · Alla tre börjar på Ji! · Nu blir det disco! · Titta, jordgubben dansar! · Hej då! Vi ses! | `x-hejda` |
+| 7 Leken | Gömleken: jordgubbens kloss slutar i mitten. Muren (2026-12-06, *Muren, replik för replik*): klossarna hoppar på sina ord, kritan glider in till vänster om den tomma platsen, glassens kloss faller (`UDDA` 2, uppe till vänster) | Nu leker vi med klossarna! · Titta noga på jordgubben. · Var är jordgubben nu? · Där är jordgubben! · Jordgubbe, jacka, juice. · Oj! Vad gör kritan? · Ha ha! Kritan släppte ner glassen! · En jordgubbe! · En jacka! · Juice! · Glass? · Vilken börjar inte på Ji? *(paus)* · *(Ji-ji!)* · Glass börjar inte på Ji. · Hej då, glassen! | `x-nej` |
+| 8 Disco och slut | Klossarna hoppar på sina ord. Discot på instrumentalen i en bild, jordgubben dansar gung, huk, vick, sträck (inga armar); bokstäverna först i lila på slutet | Jordgubbe, jacka, juice. · Alla tre börjar på Ji! · Nu blir det disco! · Titta, jordgubben dansar! · Hej då! Vi ses! | `x-hejda` |
 
 ## Att tänka på i bygget
 
@@ -50,7 +50,8 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 - **Sugröret** stannar vid munnen, aldrig i ansiktet. Täta bilder, 6 per sekund, runt jackan och båda klunkarna.
 - **Huttrandet** är litet och långsamt (2–3 vick), inte en darrning över hela bilden. Inget läskigt, ingen snö.
 - Uttal: *Ji* i Malins manus är bokstavsnamnet. *Juice* uttalas som vanligt på svenska.
-- **Danssången** `hej-j.m4a` (Sanna 2026-11-30, "Ji dansar med oss", 140 BPM) ligger i discot, hel och oklippt. Tiderna i `SANG` är mätta ur den. Raden *"Bokstaven Ji!"* sjungs inte i tagningen; bokstäverna tar över efter *"nu dansar vi!"*.
+- **Discot (2026-12-06, som L):** instrumentalen `disco-funkig.m4a` med sina egna tider (`SANG` = `DISCO_TAKT` i receptet), ingen sång, en bild utan klipp. Danssången `hej-j.m4a` (Sanna 2026-11-30) används inte längre. Den gula bilden är borta (tom plats i `FDANS`, `[-1e9, -1e9, …]` så att ingen gul sol blinkar före discot), jordgubben dansar ett steg per fras (`DANS_STEG`: gung, huk, vick, sträck, som O eftersom den saknar armar). Märket hoppar bara.
+- **Muren efter L-feedbacken (2026-12-06):** Malin säger *"Jordgubbe, jacka, juice."* när muren står, sedan *"Oj! Vad gör kritan?"* (`n-vad-gor-kritan`) när kritan glider in till vänster om den tomma platsen (`KVPLATS = [x3 − 410, y3 + 200]`, som G), glassen faller och Malin säger *"Ha ha! Kritan släppte ner glassen!"* (`n-kritan-glassen`). Bara en fråga (`p-inte-j`); efter pausen svarar Olivia först med `x-nej`, omgjord glad och förvånad: `[surprised] Ji-ji!`. Gamla `x-nej.m4a` i röstmappens `aldre/`.
 - **Jackan av** före leken: den öppnar sig, svävar upp och hoppar in på sin kloss. Glaset är fullt igen på klossen.
 
 ## Röster

@@ -45,8 +45,8 @@ p-nuleker  [happy] Nu leker vi med klossarna!
 n-titta-noga-1  [curious] Titta noga på hunden.
 n-var-ar-hunden  [curious] Var är hunden nu?
 n-dar-ar-den  [happy] Där är hunden!
-p-entill  [curious] Här kommer en kloss till!
-p-vilken  [curious] Vilken kloss ska bort?
+n-vad-gor-kritan  [curious] Oj! Vad gör kritan?
+n-kritan-grisen  [laughs] Ha ha! Kritan släppte ner grisen!
 p-inte-h  [curious] Vilken börjar inte på H?
 n-tre-pa-h  [warm] Hund, hatt, humla.
 p-alla-h  [happy] Alla tre börjar på H!

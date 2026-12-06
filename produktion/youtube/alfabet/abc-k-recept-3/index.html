@@ -228,6 +228,7 @@ const TAL = {   // Malin, sedan Olivia (K pratar bara med sin bokstav, och ljuda
   'p-gris': 'Gris?',
   'p-en-gris': 'Men titta! En gris!',
   'n-busiga': 'Ha ha! Busiga kritan!',
+  'n-kritan-grisen': 'Ha ha! Kritan släppte ner grisen!',
   'n-gris-kalas': 'Grisen vill visst också gå på kalas!',
   'p-gris-inte': 'Gris börjar inte på Kå.',
   'p-hej-da-grisen': 'Hej då, grisen!',
@@ -263,7 +264,7 @@ const TAL = {   // Malin, sedan Olivia (K pratar bara med sin bokstav, och ljuda
   'x-glad': 'Kå!',
   'x-halsar': 'Kå-kå!',
   'x-ja': 'Kå! Kå!',
-  'x-nej': 'Kå-kå.',
+  'x-nej': 'Kå-kå!',
   'x-undrar': 'Kå?',
   'x-hejda': 'Kå! Kå!',
   'p-k-k-kanin': 'Kå, kå, kanin!',
@@ -593,8 +594,8 @@ function runda(s, { lat, ord, svar, inte, forst, ut, ordning = [kanin, kaka, kro
     fx(u, 'duns', 1.0); fx(u + 0.35, lat, 1.0); const fall = u;
     u = reaktion(u + 0.7, { ansikte: 'forvanad', ljud: 5, mot: MUR[UDDA], zoom: UDDA === 2 ? 1.65 : 1.9, tillbaka: UDDA === 1 ? [960, 540, 1] : [MURX, 600, 1.3] });   // björnen ser den nya: oj, vem är det?
     if (UDDA === 1) { flyttaK(ord3, u, MUR[3], MS, 1.2, 220); fx(u, 'swoosh', 0.4); fx(u + 1.15, 'duns', 0.4); ord3.landa.push(u + 1.2); ord3.toppT.push([u + 1.2, 1e9]); if (!forst) kamTill(u + 1.2, MURX, 600, 1.3, 1.0); u += 1.4; }   // ord 3 hoppar upp på den udda
-    if (forst) { KVISA.push([kv0, fall + 1.6, KRITAN_MUR], [u - 0.2, u + 0.4 + D['n-busiga'] + 1.2, KRITAN_MUR]);   // kritan går undan medan kakans kloss hoppar upp (den går genom kritans plats) och kommer tillbaka när den landat
-      kSvar(u + 0.4 + D['n-busiga'] - 0.3, 'busig'); u = sag(u + 0.5, 'n-busiga') + 0.7;   // kritan är tillbaka och vickar blygt på "Busiga kritan!"
+    if (forst) { KVISA.push([kv0, fall + 1.6, KRITAN_MUR], [u - 0.2, u + 0.4 + D['n-kritan-grisen'] + 1.2, KRITAN_MUR]);   // kritan går undan medan kakans kloss hoppar upp (den går genom kritans plats) och kommer tillbaka när den landat
+      kSvar(u + 0.4 + D['n-kritan-grisen'] - 0.3, 'busig'); u = sag(u + 0.5, 'n-kritan-grisen') + 0.7;   // kritan är tillbaka och vickar blygt. Malin säger vad kritan gjorde, inte "Busiga kritan!" (som L, Sanna 2026-12-06)
       kamTill(u - 0.3, MURX, 600, 1.3, 1.0); }   // helbild medan kritan är kvar, sedan nära muren när den gått
     else u += 0.4;
   } else kamTill(u - 1.2, MURX, 600, 1.3, 1.2);   // nära muren under leken
@@ -799,7 +800,7 @@ await ladda(KULA_F);
 // klipps inte i korta bitar ("too many short cuts gets to flashy"). Ingen snurrar, inget blinkar.
 // [från, till (sångens tid), färg, [versalen, gemenen] som [x, y (foten), skala, när den kommer, x efter första hoppet], hopp, poppar]
 const FDANS = [
-  [-2, -1, '#FFD468', [], [], []],   // den gula bilden mitt i discot är borta (2026-12-06); tom plats kvar så att lila är FDANS[1], som fdans räknar med
+  [-1e9, -1e9, '#FFD468', [], [], []],   // den gula bilden mitt i discot är borta (2026-12-06); tom plats kvar så att lila är FDANS[1], som fdans räknar med
   [slag(SANG.lila) - MUSIK_DISCO, 1e9, '#C9B2F4', [[960, 900, 1.0, 0, 640], [1330, 900, 0.95, SANG.gemen]], [SANG.bokstav, SANG.heja[0], SANG.sist, ...HEJDA_HOPP], [SANG.gemen]]];   // från "Bokstaven …" till slutet, utan klipp
 for (const x of FDANS.flatMap(v => v[5])) fx(sang(x), 'pop', 0.35);
 const fdSvg = el('svg', { viewBox: '0 0 1920 1080', style: 'display:none' }, document.getElementById('scen'));

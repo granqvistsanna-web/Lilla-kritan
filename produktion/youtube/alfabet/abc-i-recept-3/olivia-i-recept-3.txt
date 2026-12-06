@@ -1,7 +1,7 @@
 x-glad  [happy] I!
 x-halsar  [warm] I-i!
 x-ja  [happy] I! I!
-x-nej  [gently] I-i.
+x-nej  [surprised] I-i!
 x-undrar  [curious] I?
 p-i-i-igelkott  [playful] I, i, igelkott!
 p-i-i-is  [playful] I, i, is!

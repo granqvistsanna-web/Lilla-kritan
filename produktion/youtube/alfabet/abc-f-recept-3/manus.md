@@ -42,7 +42,7 @@ Som i E. Rörelsen först, Malin efteråt. Märkets toner (`x-glad`, `x-halsar`,
 | | Kritan ritar flaggan längst till höger, ståendes på golvet | Hmm … · Vad blir det? · Flagga! · En flagga! · Flagga börjar också på F! | `x-ja` |
 | | Fjärilen och fågeln flyger sida vid sida till flaggan, flaggan fladdrar | Flyg till flaggan! · Båda är framme! | |
 | | Närbild: fjärilen jublar | – | |
-| 7 Leken | Som E: tre bildklossar, gömleken, muren med kon som den udda | Nu leker vi! · Titta noga. · Var är fjärilen? · Där är den! · Titta! En till. · Fjäril! · Fågel! · Flagga! · Ko? · Vilken ska bort? · Vilken börjar inte på F? *(paus)* · En ko! · Ko börjar inte på F. · Hej då, kon! | `x-nej` |
+| 7 Leken | Som E: tre bildklossar, gömleken, muren; kritan smyger in kon (recept 3, 2026-12-06, som L) | Nu leker vi! · Titta noga. · Var är fjärilen? · Där är den! · Fjäril, fågel, flagga. · Oj! Vad gör kritan? · Ha ha! Kritan släppte ner kon! · Fjäril! · Fågel! · Flagga! · Ko? · Vilken börjar inte på F? *(paus)* · `x-nej` · Ko börjar inte på F. · Ha det bra, kon! | `x-nej` |
 | 8 Disco och slut | Som E | Fjäril, fågel, flagga. · Alla börjar på bokstaven F. · Nu dansar vi! · Fjärilen dansar! · Fågeln snurrar! · Flaggan snurrar! · Det var allt för i dag. · Fjäril! · Fågel! · Flagga! · Vad kul det var att leka! · Hej då! | `x-ja`, `x-halsar` |
 
 ## Scenen (byggd 2026-11-28)
@@ -130,3 +130,11 @@ Ersätter det som står ovan om skimret och flaggans ljud.
 - **Ljud gjorda till filmen:** `disco-skimmer-1` före discot och `flagg-fladder-1` som flaggans läte (ElevenLabs, 84 krediter med två tagningar av varje). Ännu ej lyssnade.
 
 **Slutrendering 2026-11-30:** 1920 × 1080, 30 fps, 7977 bildrutor, 265,9 s, med ljudet lyft till −15 LUFS. `qa-film.sh` utan anmärkning. Den förra (förhandsvisningen 13:35) ligger i `aldre/abc-f-recept-3-202611301429.mp4`.
+
+## Ny mur och disco på instrumentalen 2026-12-06 (som L)
+
+Receptets *Muren, replik för replik* och *Discot på instrumentalen* (förlaga L, godkänd av Sanna 2026-12-06).
+
+- **Muren:** Malin säger *"Fjäril, fågel, flagga."* när muren står (klossarna hoppar på sina ord). Kritan glider in bredvid den tomma platsen uppe till höger (`KVISA` med plats), *"Oj! Vad gör kritan?"*, kritan hoppar till och kons kloss faller, fjärilen blir förvånad, och *"Ha ha! Kritan släppte ner kon!"* (`n-kritan-kon`, ny, Malin v4) medan kritan vickar blygt. `p-entill` och `p-vilken` är borta: bara *"Vilken börjar inte på F?"*, pausen, och F svarar först med ett glatt och förvånat `x-nej` (ny, Olivia v4, `[surprised] Eff-eff!`, den gamla i röstmappens `aldre/`). *"En ko!"* sägs inte längre i muren. Den nya `x-nej` hörs också i del 4.
+- **Discot:** `disco-funkig.m4a` i stället för danssången `hej-f-2.m4a` (som ligger kvar), en bild utan klipp, inget gult mellanstycke. Fjärilen hoppar ur sin kloss på första slaget och dansar ett nytt steg per fras (`DANS_STEG`): gung, huk, klapp (vingarna slår ihop på slaget i stället för händer) och upp (båda vingarna högt). Märket hoppar men sjunger inte. Bokstäverna kommer i lila från fjärde frasen och klossarna åker upp på sista slaget (`VAN_T = SANG.sist`). Discot slås på rakt på första slaget och bokstäverna gungar hälften så mycket, som i L.
+- **Tom plats i `FDANS`:** `[-1e9, -1e9, …]` i stället för L:s `[-2, -1, …]`, som visade en gul cirkel i ca 1 s medan Malin säger *"Nu blir det disco!"*.

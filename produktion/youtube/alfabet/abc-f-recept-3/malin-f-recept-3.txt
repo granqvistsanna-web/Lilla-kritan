@@ -46,10 +46,10 @@ p-nuleker  [happy] Nu ska vi leka en lek!
 n-titta-noga-1  [curious] Titta riktigt noga.
 n-var-ar-fjarilen  [curious] Var gömmer sig fjärilen?
 n-dar-ar-den  [happy] Där! Där är fjärilen!
-p-entill  [curious] Oj, vem kom där?
-p-vilken  [curious] Vilken kloss ska bort?
 p-inte-f  [curious] Vilken börjar inte på F?
 n-tre-pa-f  [warm] Fjäril, fågel, flagga.
+n-vad-gor-kritan  [curious] Oj! Vad gör kritan?
+n-kritan-kon  [laughs] Ha ha! Kritan släppte ner kon!
 p-alla-f  [warm] Alla tre börjar på F!
 p-nu-dansar  [happy] Nu blir det disco!
 n-fjarilen-dansar  [happy] Titta, fjärilen dansar!

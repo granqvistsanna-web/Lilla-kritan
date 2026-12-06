@@ -1,7 +1,7 @@
 x-glad  [happy] Kå!
 x-halsar  [warm] Kå-kå!
 x-ja  [happy] Kå! Kå!
-x-nej  [gently] Kå-kå.
+x-nej  [surprised] Kå-kå!
 x-undrar  [curious] Kå?
 x-hejda  [cheerful] Kå! Kå!
 p-k-k-kanin  [playful] Kå, kå, kanin!
