@@ -13227,5 +13227,12 @@
   "rendered": "2026-12-06 23:40 (ABC I engelska (Tiny Crayon TV), förhandsvisning --snabb: iguana, ice, igloo, pottan udda. Leguanen är ny (Flow, tagning 2, Sanna 6/12), ett urklipp från sidan: hoppar, nosar på isen, gömmer sig bakom igloon och tittar fram vid högra kanten. Shanny + Clara (Eye!), discot på instrumentalen.)",
   "file": "produktion/youtube/alfabet/abc-i-recept-3/abc-i-recept-3-en.mp4",
   "status": "granska"
+ },
+ "ABC-m3-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-m3-en-1207-0016.mp4",
+  "duration": 287.5,
+  "rendered": "2026-12-07 00:17 (Engelska M (förhandsvisning --snabb): mouse, moon, milk. Mössan blev ett glas mjölk (Sannas val), musen dricker, 'Mmm!', och somnar utan mössa. Shanny berättar, Clara säger 'Em!'. Svenska filmen orörd.)",
+  "file": "produktion/youtube/alfabet/abc-m-recept-3/abc-m-recept-3-en.mp4",
+  "status": "granska"
  }
 }
