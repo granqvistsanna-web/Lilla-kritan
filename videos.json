@@ -6237,8 +6237,8 @@
  },
  "073": {
   "duration": 239.9,
-  "rendered": "2026-12-06 01:39 (Fix 6: skarpa spår, inga pärmkanter, hela månen och kaninen, ekorren i hålet (tassarna på kanten, ingen vit kant), brr före Malin, ansats i halvbild, mysigare kväll, rad 15 utan avklippta öron. Armprovet (armarna snett nedåt) ligger bakom ?prov=armar i bilderna nedanför: Sanna väljer)",
-  "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/forhandsvisning-073-fix6.mp4",
+  "rendered": "2026-12-06 13:15 (Fix 7: spåren syns tydligt från början, mindre gnistor vid stjärnorna, månen räknar med och dansar i 17b, ekorren tar sats och skuttar ut bakom trädet, liggande kaninen riggad (munnen rör sig på brr/tack/hej då, andas, öronen vickar och hänger under täcket). Snabb förhandsvisning)",
+  "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/forhandsvisning-073-fix7.mp4",
   "status": "granska",
   "name": "073 Kaninen och stjärnorna i boken",
   "stills": [
@@ -6260,7 +6260,7 @@
    }
   ],
   "layout": "rader",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-1206-0139.mp4"
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-1206-1314.mp4"
  },
  "024-en": {
   "name": "Lammet klär på sig (engelska)",
