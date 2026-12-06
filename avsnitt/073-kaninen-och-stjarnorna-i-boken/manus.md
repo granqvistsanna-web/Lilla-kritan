@@ -90,6 +90,7 @@ Lugnast av vinterböckerna: kvällsljud, få rörelser, mjukt blinkande.
 | 17b | Månen och de tre stjärnorna. Vi räknar: klistermärkena 1, 2, 3 poppar fram igen, ett på varje tal, och stjärnan glimtar (Fix 5, *"räkna igen för repetition"*) | Vi räknar! En, två, tre. Tre stjärnor! *(tagning 3)* | `glimt` × 3 |
 | 18 | Ansats i halvbild, ut med hoppet (Fix 6). Kaninen hoppar en gång till: **den tredje stjärnan** lossnar och glider snett ner över himlen bakom kullen, med en lång ljus svans, inga gnistor. Månen gör stora ögon. Kaninen följer den med blicken. **Paus 1 s** | Oj! En stjärna som faller! | `stjarnfall-2` svagt |
 | 18b | Närbild på månen: stora ögon och rund mun, sedan ett stort leende och en liten gungning (Sanna 2026-12-05 *"add reaction from moon"*) | – | `glimt` svagt |
+| 18c | Närbild: kaninen blundar med tassarna mot magen och önskar sig något (mmm), öppnar ögonen jätteglad, en glimt (Fix 8, Sanna 2026-12-06) | Då får du önska dig något, kaninen. | `kanin-ny-mmm-1`, `glimt` |
 | 19 | Närbild, kaninen blinkar förtjust, öronen vippar | Vad fint! | `kanin-ny-fortjust-2` |
 | 20 | Kameran glider ner till snön, månskenet över den | Titta, i snön. | – |
 | 21 | Halvbild: de tre spåren syns tydligt i månljuset, alla på en gång. Kaninens hela huvud i bild, hon tittar ner på spåren (Fix 6) | Spår! Någon har gått här. | `glimt` |
@@ -148,6 +149,7 @@ Malin – Professional Swedish Narration, **Eleven v4** (`eleven_v4`, språk sv)
 [playfully] Hopp, hopp … blink! Två stjärnor.
 [playfully] Hopp, hopp … blink! Tre stjärnor!
 [surprised] Oj! En stjärna som faller!
+[warmly] Då får du önska dig något, kaninen.
 [warmly] Vad fint!
 [curious] Titta, i snön.
 [happy] Spår! Någon har gått här.

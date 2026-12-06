@@ -9,7 +9,7 @@
 09-vaken-sa-sent  [curious] Är du vaken så sent, kaninen?
 10-manen-och-stjarnorna  [warmly] På kvällen lyser månen. Och stjärnorna.
 11-var-ar-stjarnorna  [curious] Men titta, himlen är tom. Var är stjärnorna?
-12-nagot  [curious] Kritan ritar något. Vad blir det?   (Fix 4: "spetsigt" klippt ur tagningen)
+12-nagot  [curious] Kritan ritar något. Vad blir det?   (Fix 8: ny tagning)
 13-en-stjarna  [happy] En stjärna! Varsågod, kaninen.
 14-tack-kritan  [happy] Tack, kritan!
 15-en-stjarna-1  [warmly] En stjärna.
@@ -18,6 +18,7 @@
 17-blink-tre  [playfully] Hopp, hopp … blink! Tre stjärnor!
 17b-vi-raknar  [happy] Vi räknar! En, två, tre. Tre stjärnor!   (tagning 3, Fix 5)
 18-stjarnfall  [surprised] Oj! En stjärna som faller!
+18c-onska  [warmly] Då får du önska dig något, kaninen.   (Fix 8)
 19-vad-fint  [warmly] Vad fint!
 20-i-snon  [curious] Titta, i snön.
 21-spar  [happy] Spår! Någon har gått här.

@@ -21,7 +21,7 @@ export const ROST = [
   ['09-vaken-sa-sent', 2.00, 'Är du vaken så sent, kaninen?'],
   ['10-manen-och-stjarnorna', 2.94, 'På kvällen lyser månen. Och stjärnorna.'],
   ['11-var-ar-stjarnorna', 3.28, 'Men titta, himlen är tom. Var är stjärnorna?'],
-  ['12-nagot', 2.44, 'Kritan ritar något. Vad blir det?'],   // Fix 4 (Sanna 2026-12-05 "just kritan ritar något inte spetsigt"): ordet klippt ur tagning 1, originalet i produktion/ljud-original/roster/073/
+  ['12-nagot', 2.96, 'Kritan ritar något. Vad blir det?'],   // Fix 8 (Sanna 2026-12-06 0:57 "new line, just kritan ritar något"): ny tagning (v4), "Vad blir det?" 2,2 s in; den klippta från Fix 4 i produktion/ljud-original/roster/073/12-nagot-klippt-fix4.m4a
   ['13-en-stjarna', 2.43, 'En stjärna! Varsågod, kaninen.'],
   ['14-tack-kritan', 0.99, 'Tack, kritan!'],
   ['15-en-stjarna-1', 1.11, 'En stjärna.'],
@@ -30,6 +30,7 @@ export const ROST = [
   ['17-blink-tre', 2.61, 'Hopp, hopp … blink! Tre stjärnor!'],
   ['17b-vi-raknar', 4.62, 'Vi räknar! En, två, tre. Tre stjärnor!'],   // tagning 3 (Sanna 2026-12-05 "räkna igen för repetition")
   ['18-stjarnfall', 2.29, 'Oj! En stjärna som faller!'],
+  ['18c-onska', 2.64, 'Då får du önska dig något, kaninen.'],   // Fix 8 (Sanna 2026-12-06 1:38 "då får du önska dig något", "och kaninen som önskar något"): ny tagning (v4)
   ['19-vad-fint', 1.22, 'Vad fint!'],
   ['20-i-snon', 1.41, 'Titta, i snön.'],
   ['21-spar', 2.02, 'Spår! Någon har gått här.'],
@@ -63,6 +64,7 @@ export const GLES = 1.1;    // luft i varje rads slut (reaktionsslaget), lugnast
 export const GISS = 3.0;    // gisspausen
 export const GISS_SPAR = 3.6;   // spårens gisspaus (Fix 4 "focus more on guessing"): spåren lyser steg för steg mot gömstället, sedan kikar djuret fram och gömmer sig igen
 export const ANSATS = 1.3;  // kaninen tittar upp, hukar och gungar före varje hopp (format/kritans-bok.md, Visa, vänta, säg)
+export const ONSKA = 2.6;  // rad 18c: kaninen önskar (blundar 0,2 s efter repliken, öppnar ögonen 2,1 s efter)
 export const FALL = 1.5;    // stjärnfallet över himlen
 export const BRR29 = 3.1;   // rad 29 (Fix 6, visa, vänta, säg): kaninen landar 2,8 s in, huttrar och säger brr 0,4 s efter (ljudet hörs 0,1–1,33 s in i filen), paus 0,8 s, sedan Malin
 export const M29 = BRR29 + 1.33 + 0.8;
@@ -120,6 +122,9 @@ export const RADER = [
     bild: 'Ansatsen i halvbild, kameran glider ut med hoppet (Fix 6). Kaninen hoppar en gång till: den tredje stjärnan lossnar och glider snett ner över himlen bakom kullen, med en lång ljus svans, inga gnistor. Månen gör stora ögon. Kaninen följer den med blicken. **Paus 1 s**', ljudtext: 'stjarnfall-2 svagt', s: { vy: 'hopp', fall: true } },
   { id: '18b', d: 2.4, plats: 'Månen, närbild', ljud: [['glimt/glimt-1', 1.0, 0.5]],
     bild: 'Månen tittar efter stjärnan med stora ögon och rund mun, sedan ler den stort och gungar lite (Sanna 2026-12-05 "add reaction from moon")', ljudtext: 'glimt svagt', s: { vy: 'mane', fall: false } },
+  // Fix 8: Malin säger att man får önska sig något, kaninen blundar med tassarna mot magen och önskar (mmm), öppnar ögonen jätteglad (glimt)
+  { id: '18c', d: 0.3 + L('18c') + ONSKA + GLES, plats: 'Kaninen, närbild', malin: [M('18c', 0.3)], ljud: [K('mmm-1', 0.3 + L('18c') + 0.7), ['glimt/glimt-2', 0.3 + L('18c') + ONSKA - 0.3, 0.6]],
+    bild: 'Kaninen blundar, tassarna mot magen, önskar sig något med ett litet mmm, öppnar ögonen jätteglad (Sanna 2026-12-06 "och kaninen som önskar något")', ljudtext: 'kanin-ny-mmm-1, glimt', s: { vy: 'nara' } },
   { id: '19', d: 0.3 + L('19') + 0.8 + GLES, plats: 'Kaninen, närbild', malin: [M('19', 0.3)], ljud: [K('fortjust-2', 0.3 + L('19') + 0.1)],
     bild: 'Kaninen blinkar förtjust, öronen vippar', ljudtext: 'kanin-ny-fortjust-2', s: { vy: 'nara' } },
   { id: '20', d: 1.2 + L('20') + GLES, plats: 'Snön, helbild', malin: [M('20', 1.2)],

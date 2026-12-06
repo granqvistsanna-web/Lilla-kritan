@@ -26,7 +26,7 @@ export const BO = RQ + 'fagelbo/cut/fagelbo', BOH = 0.07, BOTRAD = [0.139, 0.415
 export const MAN = { x: -0.46, upp: 0.96, h: NY ? 0.44 : 0.34 };                      // månen på himlen, högt upp till vänster (Fix 6: 1,3 × större)
 export const STJ = [[-0.04, 1.1], [0.26, 0.97], [0.52, 1.12]], STJH = 0.13;             // stjärnorna (den första ritar kritan)
 export const FALLBANA = [[0.52, 1.12], [1.0, 0.68]];                                     // stjärnfallet: den tredje stjärnan lossnar och faller snett ner till höger, bakom kullen (Sanna 2026-12-05 "make it one of the three")
-export const STUBBE = [0.0, 0.0, 0.15], STEN = [-0.56, -0.02, 0.11], TRAD = [0.62, -0.2, 0.74];   // [x, z, höjd]
+export const STUBBE = [0.0, 0.0, 0.2], STEN = [-0.56, -0.02, 0.11], TRAD = [0.62, -0.2, 0.74];   // [x, z, höjd]. Stubben 0,15 → 0,2 (Fix 8, Sanna 2026-12-06 "make stubbe larger")
 export const BOPOS = [TRAD[0] + BOTRAD[0], TRAD[1]], BOUPP = BOTRAD[1];   // boet i världen: [x, z] och höjden över sidan
 // täcket: ritas stående bredvid kaninen, glider sedan över den. Fix 6: längre fram på fri snö mellan fågelns och kaninens spår, och vyn
 // 'tacke' högre, så att stubben står ovanför konturen i bild (regel 8: förut gick konturen över stubben)

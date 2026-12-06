@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import { SIDA, duk, tex } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, lad, bild, ruta, kontur, vik, stall, PARM, SLUTET, fallning, figurKort, renaOgon, vink, kritan,
   ljuset, djupskarpa, kamera, starta } from '/produktion/three-rum/popupbok/uppslag.js';
-import { NY, MAN, STJ as STJ_P, MANE, STJARNA, TACKE, KANTACKE, KANLIGG, TACKEH, TACKPOS, TACKH, FALLBANA, FH, PLATS, FAGEL, EKORRE, SPAR, MW, MD, BO, BOPOS, BOUPP, BOTRAD, HAL, TRAD, byggUppslaget } from '../../storyboard/uppslaget.js';
+import { NY, MAN, STJ as STJ_P, MANE, STJARNA, TACKE, KANTACKE, KANLIGG, TACKEH, TACKPOS, TACKH, FALLBANA, FH, PLATS, FAGEL, EKORRE, SPAR, MW, MD, BO, BOPOS, BOUPP, BOTRAD, HAL, TRAD, STUBBE, byggUppslaget } from '../../storyboard/uppslaget.js';
 
 const RM = await import('../../storyboard/rader.mjs');
 const RD = rader(RM), { RAD, RR, S, MAL, LN, DURATION, rad, GLES, MATTA, ROSTMAPP, ANSATS, ORD } = RD, N = RM.N, FALLTID = RM.FALL;
@@ -16,6 +16,7 @@ const M = (id, rid = id) => MAL(id, N(rid)), SV = (id, rid = id) => M(id, rid) +
 const SC = scenen(), { scen, cam } = SC, U = await byggUppslaget(scen);
 const { MANEN, MANE_R, STJARNOR, STJ_R, FALLSTJ, MARK, MARKEN, SPAREN, SPARLJUS, TRADET, STENEN, STUBBEN, FAGELN, EKORREN, TACKET, TACKE_R, BOET, BOFRAM, BO_R, HALET, HALT, HALO } = U;
 // Fix 6, stillbildsprov (inte standard): ?prov=armar ger kaninen en vilopose med armarna 30° snett nedåt, lyfta bara i gesterna. Sanna väljer
+const DBG = new URLSearchParams(location.search).get('dbg');   // felsökning av strecket vid örat (Fix 8)
 const ARMPROV = new URLSearchParams(location.search).get('prov') === 'armar', VILA = -30;
 
 // ---- kaninen: riggen på ett kort, och de två liggande bilderna (sover = slutna ögon, vaken = ögonen i kod) ----
@@ -122,7 +123,7 @@ const HIMMELKRITA = NY ? { under: { farg: '#FFF2D2', k: 2.5, op: 0.6, blur: 0.4 
 { const a = S('04'), c = S('05'), e = slut('05');
   KR.teckning('mane', MANE + '.png', await kontur(MANE + '-kontur.json'), MANE_R, MANEN,
     { in: [a + 0.1, a + 0.5], rit: [a + 0.6, c + 0.15], vanta: [c + 0.25, e - 0.05], ut: [e + 0.05, e + 0.8] }, [e, MANE_KLAR], [330, 60], HIMMELKRITA);
-  const s12 = S('12'), q = M('12') + 1.55, e12 = slut('12');   // ritar klart före "Vad blir det?"
+  const s12 = S('12'), q = M('12') + 2.1, e12 = slut('12');   // ritar klart före "Vad blir det?" (Fix 8: nya tagningen, frågan 2,2 s in)
   KR.teckning('stjarna', STJARNA + '.png', await kontur(STJARNA + '-kontur.json'), STJ_R, STJARNOR[0],
     { in: [s12 + 0.05, s12 + 0.45], rit: [s12 + 0.5, q], vanta: [q + 0.1, e12 - 0.1], ut: [e12 + 0.05, e12 + 0.8] }, [e12 - 0.1, STJ_KLAR], [280, 40], { ...HIMMELKRITA, gnista: GNISTA });
   const s29 = S('29b'), q2 = M('29b') + 1.65, e29 = slut('29b');
@@ -145,7 +146,7 @@ const SVANS = (() => { const c = duk(1024, 96), q = c.getContext('2d'), g = q.cr
   q.filter = 'blur(5px)'; q.fillStyle = g; q.beginPath(); q.moveTo(0, 48); q.quadraticCurveTo(700, 30, 1010, 22); q.arc(1010, 48, 26, -Math.PI / 2, Math.PI / 2); q.quadraticCurveTo(700, 66, 0, 48); q.fill();
   const m = U.pa(tex(c), 0.05, FX0, FY0, 0.017, SVW); m.rotation.z = Math.atan2(FDY, FDX); Object.assign(m.material, { transparent: true, depthWrite: false, alphaTest: 0.01, alphaToCoverage: false });   // pa: kortet ligger med rotation.x, så det vrids i planet med rotation.z (förut .y: svansen stod snett ut och syntes inte) m.castShadow = false;
   Object.assign(m.material, { emissive: new THREE.Color(0.9, 0.85, 0.65), emissiveMap: m.material.map }); m.material.needsUpdate = true; return m; })();
-FALLSTJ.castShadow = false;
+FALLSTJ.castShadow = false; Object.assign(FALLSTJ.material, { transparent: true, alphaTest: 0.01, alphaToCoverage: false, depthWrite: false });   // tonas bort (Fix 8)
 // månen och stjärnorna lyser själva (annars blev månen mörkbrun i kvällsljuset före månskenet)
 for (const m of [MANEN, ...STJARNOR, FALLSTJ]) { Object.assign(m.material, { emissive: new THREE.Color(0.62, 0.6, 0.52), emissiveMap: m.material.map }); m.material.needsUpdate = true; }
 // små stjärnor (Sanna 2026-12-04 "more small stars too in night sky"): tänds en och en när stjärnan faller, så att himlen är tom i rad 11
@@ -181,10 +182,11 @@ function kaninPos(t) {
   for (const [top, h] of HOPP) { const u = (t - top + 0.25) / 0.5; if (u > 0 && u < 1) y = Math.max(y, h * Math.sin(Math.PI * u)); }
   return [x, y, z];
 }
-const sank = t => t < FRAM[0] ? lerp(0.33, 0.14, mjuk((t - ORON[0]) / (ORON[1] - ORON[0]))) : 0.14 * (1 - mjuk((t - FRAM[0]) / 0.35));   // under sidan bakom stubben: bara öronspetsarna syns
+const SANK = 0.14 - (STUBBE[2] - 0.15);   // Fix 8: stubben 0,05 högre, kaninen sjunker lika mycket mindre så att öronspetsarna syns lika mycket
+const sank = t => t < FRAM[0] ? lerp(SANK + 0.19, SANK, mjuk((t - ORON[0]) / (ORON[1] - ORON[0]))) : SANK * (1 - mjuk((t - FRAM[0]) / 0.35));   // under sidan bakom stubben: bara öronspetsarna syns
 
 // ---- kaninen per rad (stående riggen) ----
-const REAKTION = { '08': 'jatteglad', '09': 'glad', '10': 'kawaii', '13': 'jatteglad', '14': 'kawaii', '16': 'jatteglad', '17': 'jatteglad', '19': 'jatteglad', '25': 'glad', '27': 'skrattar' };
+const REAKTION = { '08': 'jatteglad', '09': 'glad', '10': 'kawaii', '13': 'jatteglad', '14': 'kawaii', '16': 'jatteglad', '17': 'jatteglad', '18c': 'jatteglad', '19': 'jatteglad', '25': 'glad', '27': 'skrattar' };
 function kaninen(t) {
   const r = rad(t), tl = t - r.s, id = r.id, B = n => L.blanda('neutral', n, 1);
   let f = B('glad'), p = { ...L.POSE0, armar: [0, 0], fram: [0, 0] };
@@ -214,6 +216,10 @@ function kaninen(t) {
       if (id === '18') { f = L.blanda(f, 'forvanad', bump(FALLA[0] + 0.2, FALLA[1] + 0.6, t, 0.3)); p.rikt = 0.3 * mjuk((t - FALLA[0]) / 0.6); }
       else f = L.blanda(f, 'jatteglad', bump(BLINK[+(id === '17')], BLINK[+(id === '17')] + 1.6, t, 0.2));
       break; }
+    case '18c': {   // Fix 8 (Sanna 2026-12-06 "och kaninen som önskar något"): blundar med tassarna mot magen, önskar (mmm), öppnar ögonen jätteglad
+      const w0 = SV('18c'), w1 = w0 + RM.ONSKA - 0.5, k = bump(w0, w1, t, 0.35);
+      f = L.blanda(L.blanda(f, 'jatteglad', mjuk((t - w1 + 0.1) / 0.3)), { ...B('sover'), le: 1.2, leBred: 1.05, oron: [0, 0], armar: [0, 0], strack: 1 }, k);
+      p = L.blandaPose(p, 'magen', 0.9 * k); p.luta = (p.luta || 0) + 2 * k * Math.sin((t - w0) * 1.6); p.upp = 0.25 * k; break; }
     case '19': { f = L.blanda(B('jatteglad'), 'kawaii', 0.5); const v = bump(S('19') + 0.2, S('19') + 1.0, t, 0.15); p.oron = [10 * v * Math.sin(tl * 16), -10 * v * Math.sin(tl * 16)]; break; }
     case '20': case '21': blick(0, 10); break;
     case '22': case '23': blick(-13, 5); p.rikt = -0.35; break;
@@ -283,6 +289,9 @@ function ligg(t) {
     vik(k, FALL.e(k, t, 1)); k.m.rotation.z = rot; if (t < STANG) k.m.scale.set(1, satt, 1);
     if (o < 1 && o > 0) k.m.scale.y *= lerp(0.9, 1, o); }
   tona(LIGGER, lagd); tona(UNDER, under);
+  if (DBG === 'bak') for (const k of [LIGGER, UNDER]) k.m.children[0].visible = false;
+  if (DBG === 'ligger' && under > 0.5) LIGGER.m.visible = false;
+  if (DBG === 'skugga') for (const k of [LIGGER, UNDER]) k.m.castShadow = false;
   return lagd;
 }
 
@@ -359,6 +368,7 @@ function statister(t) {
     F.rotation.z = o.flyger ? o.rot : o.rot + hej + 0.015 * Math.sin(t * 1.6);
     const andas = t >= FAGEL_SOV ? 0.02 * Math.sin(t * 1.9) : 0; F.scale.set(1 + 0.08 * o.sq, 1 - 0.1 * o.sq + andas, 1); }
   F.material.map = t >= FAGEL_SOV ? FAGEL_SOVER : FAGEL_VAKEN;
+  if (t < EKORRE_HAL[0]) EKORREN.m.visible = t >= S('24');   // Fix 8 (Sanna 2026-12-06 1:08 "hide ekorre better behind tree"): syns inte bakom stammen förrän ledtråden i rad 24
   EKORREN.m.position.set(lerp(EKORRE.gomd[0], EKORRE.fram[0], eu), EKORREN.y + ey, lerp(EKORRE.gomd[1], EKORRE.fram[1], k01((eu - 0.4) / 0.6)));
   // ekorren skuttar två gånger mot stammen och upp i hålet, krymper in i det; sedan tittar huvudet upp över hålets kant och somnar där
   const hu = k01((t - EKORRE_HAL[0]) / (EKORRE_HAL[1] - EKORRE_HAL[0])), hx = TRAD[0] + HAL.dx, hz = TRAD[1] + 0.006, hy = HAL.upp;
@@ -402,11 +412,12 @@ function himlen(t) {
     m.rotation.y = 0.06 * Math.sin(t * 1.3 + i); });
   SMA.forEach((m, i) => { const a = FALLA[0] + 0.3 + 2.6 * i / SMA.length, u = (t - a) / 0.35; m.visible = u > 0; if (!m.visible) return;
     m.scale.setScalar(Math.max(0.01, reser(u) * (0.75 + 0.25 * Math.sin(t * m.userData.fart + m.userData.fas)))); });
-  const u = k01((t - FALLA[0]) / FALLTID), e = u * u * (3 - 2 * u) * 0.3 + u * 0.7, k = 1 - mjuk((u - 0.75) / 0.25);
+  // Fix 8 (Sanna 2026-12-06 1:38 "fade out falling star better"): stjärnan tonas mjukt bort under banans andra halva (förut krympte den på 0,4 s),
+  // och svansen tonas med den och drar ihop sig 0,9 s efter
+  const u = k01((t - FALLA[0]) / FALLTID), e = u * u * (3 - 2 * u) * 0.3 + u * 0.7, k = 1 - mjuk((u - 0.45) / 0.55);
   FALLSTJ.visible = t >= FALLA[0] && u < 1;
-  if (FALLSTJ.visible) { FALLSTJ.position.set(FX0 + FDX * e, -0.016, FY0 + FDY * e); FALLSTJ.scale.setScalar(Math.max(0.01, k)); FALLSTJ.rotation.z = -1.2 * e; }
-  // svansen: från stjärnan bakåt längs banan, högst SVW lång; när stjärnan är borta drar svansen ihop sig mot slutet och tonar (0,7 s)
-  const hu = e * FL, ef = mjuk((t - FALLA[1]) / 0.7), sv = Math.max(0, hu - SVW), sva = lerp(sv, hu, ef), len = hu - sva;
+  if (FALLSTJ.visible) { FALLSTJ.position.set(FX0 + FDX * e, -0.016, FY0 + FDY * e); FALLSTJ.scale.setScalar(0.55 + 0.45 * k); FALLSTJ.material.opacity = k; FALLSTJ.rotation.z = -1.2 * e; }
+  const hu = e * FL, ef = mjuk((t - FALLA[0] - 0.55 * FALLTID) / (0.45 * FALLTID + 0.9)), sv = Math.max(0, hu - SVW), sva = lerp(sv, hu, ef), len = hu - sva;
   SVANS.visible = t >= FALLA[0] && len > 0.004 && ef < 1;
   if (SVANS.visible) { const mx = FX0 + FDX / FL * (sva + len / 2), my = FY0 + FDY / FL * (sva + len / 2);
     SVANS.position.set(mx, -0.017, my); SVANS.scale.set(len / SVW, 1, 1); SVANS.material.opacity = 0.9 * (1 - ef); }
