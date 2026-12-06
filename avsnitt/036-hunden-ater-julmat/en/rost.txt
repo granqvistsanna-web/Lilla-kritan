@@ -25,7 +25,7 @@
 26-vick-oj-oj  [surprised] Whoa! Whoa, whoa… uh-oh!
 27-mjolken-skvatte  [surprised] Splash! Spilled milk.
 28-gor-ingenting  [warm] That's okay. Accidents happen.
-29-kritan-ritar-handduk  [happy] Look! The crayon is drawing a big towel!
+29-kritan-ritar-handduk  [happy] Look! The crayon is drawing a towel!
 30-torka-torka-borta  [playful] Wipe, wipe… all clean!
 31-mjolken-mums  [happy] And now the milk. One sip… yum!
 32-mjolkmustasch  [laughs] Ha-ha! A milk mustache!

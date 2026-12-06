@@ -28,7 +28,7 @@ export const ROST = [
   ["26-vick-oj-oj",3.49,"Whoa! Whoa, whoa… uh-oh!"],
   ["27-mjolken-skvatte",2.63,"Splash! Spilled milk."],
   ["28-gor-ingenting",2.45,"That's okay. Accidents happen."],
-  ["29-kritan-ritar-handduk",3.36,"Look! The crayon is drawing a big towel!"],
+  ["29-kritan-ritar-handduk",2.76,"Look! The crayon is drawing a towel!"],
   ["30-torka-torka-borta",2.46,"Wipe, wipe… all clean!"],
   ["31-mjolken-mums",3.58,"And now the milk. One sip… yum!"],
   ["32-mjolkmustasch",2.72,"Ha-ha! A milk mustache!"],
