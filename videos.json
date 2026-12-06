@@ -12847,5 +12847,12 @@
   "file": "produktion/youtube/pussel/pussel-mix-6b-en.mp4",
   "status": "granska",
   "name": "Pussel Mix 6b (engelska)"
+ },
+ "075": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/075-1206-2103.mp4",
+  "duration": 208.3,
+  "rendered": "2026-12-06 21:03 (grind 6b: första förhandsvisningen (--snabb), kon sänkt, väg i marken; nya kon kommer i nästa rendering)",
+  "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/forhandsvisning-075.mp4",
+  "status": "granska"
  }
 }
