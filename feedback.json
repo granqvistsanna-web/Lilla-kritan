@@ -18202,9 +18202,10 @@
   "sec": 80,
   "tags": [],
   "note": "add sad sound effect for bunny",
-  "fixed": false,
+  "fixed": true,
   "at": 1796593143272,
-  "render": "2026-12-06 22:36 (Omgång 9)"
+  "render": "2026-12-06 22:36 (Omgång 9)",
+  "fixedAt": 1796595564609
  },
  "sn3z2vo42pmxcd6nh5": {
   "ep": "rakna-01",
@@ -18212,9 +18213,10 @@
   "sec": 102,
   "tags": [],
   "note": "bunny look shocked",
-  "fixed": false,
+  "fixed": true,
   "at": 1796593166681,
-  "render": "2026-12-06 22:36 (Omgång 9)"
+  "render": "2026-12-06 22:36 (Omgång 9)",
+  "fixedAt": 1796595564609
  },
  "91dkcraq76mxcd78xl": {
   "ep": "rakna-01",
@@ -18222,9 +18224,10 @@
   "sec": 116,
   "tags": [],
   "note": "imporve holding pipa and blow mouth",
-  "fixed": false,
+  "fixed": true,
   "at": 1796593194489,
-  "render": "2026-12-06 22:36 (Omgång 9)"
+  "render": "2026-12-06 22:36 (Omgång 9)",
+  "fixedAt": 1796595564609
  },
  "klf7as0jf5mxcd7kss": {
   "ep": "rakna-01",
@@ -18232,8 +18235,9 @@
   "sec": 123,
   "tags": [],
   "note": "moe clear bird sound",
-  "fixed": false,
+  "fixed": true,
   "at": 1796593209868,
-  "render": "2026-12-06 22:36 (Omgång 9)"
+  "render": "2026-12-06 22:36 (Omgång 9)",
+  "fixedAt": 1796595564609
  }
 }
