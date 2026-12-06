@@ -47,6 +47,65 @@ Förslag, inte godkänt.
 | 065 | Lär dig årstiderna: vår 🌷🐭 \| Kritans bok för de minsta | Lär dig årstiderna: vår 🌷🐭 \| Barnprogram på svenska \| Lilla Kritan |
 | 066 | Kaninen och vanten i boken 🧤🐰 \| Bilderbok för de minsta – kritan ritar en pulka | Kaninen och vanten i boken 🧤🐰 \| Vintersaga för barn på svenska – pulkan \| Lilla Kritan |
 
+
+## Mixar
+
+- **Sökordet först:** "Barnsånger på svenska", "Barnprogram på svenska", "Lär dig färger", "Tittut för små barn" i stället för "Stor mix:", "Mix:" och "Alla sångerna!".
+- "Bilderböcker" blir "sagor", "Djuren hittar på!" tas bort ur titeln.
+- **Gissa teckningen:** "Vad kan det vara?" byts ut, samma replik som vi slutat använda i manus.
+- "lilla kritan" med litet l blir "Lilla Kritan" som i övriga titlar. Ändra tillbaka om det lilla l:et är avsiktligt.
+- Mix 8 är schemalagd 13/12 och kan bytas utan att störa något.
+
+| Mix | Nu | Förslag | Tecken |
+|---|---|---|---|
+| mix-1 | Sjung och gissa! 🚌🎨 Barnsånger och Gissa teckningen i 16 minuter \| lilla kritan | Barnsånger på svenska 🚌🎨 Sjung och gissa teckningen i 16 minuter \| Lilla Kritan | 79 |
+| mix-2 | Alla sångerna! 🚌🎨 Sex barnsånger, Tittut och Gissa teckningen i 29 minuter \| lilla kritan | Barnsånger på svenska 🚌🎨 Sex sånger, tittut och gissa teckningen i 29 minuter \| Lilla Kritan | 92 |
+| mix-3 | Stor mix: sjung, lek och gissa! 🎨 Över 45 minuter barnsånger, Tittut och bilderböcker \| lilla kritan | Barnprogram på svenska 🎨 Över 45 minuter barnsånger, tittut och sagor \| Lilla Kritan | 84 |
+| mix-4 | Färgsånger 1! 🎨 Rosa, röda, bruna och gula sången + fler barnsånger \| Lilla Kritan | Färgsånger 1 🎨 Lär dig färger på svenska – rosa, röda, bruna och gula sången \| Lilla Kritan | 91 |
+| mix-5 | Stor mix: sjung, pussla och gissa! 🧩 En timme barnsånger, pussel och bilderböcker \| lilla kritan | Barnprogram på svenska 🧩 En timme barnsånger, pussel och sagor \| Lilla Kritan | 77 |
+| mix-6 | Mix: höst och vinter! 🍁 Över 40 minuter sagor, sånger, pussel och gissa teckningen \| lilla kritan | Höst och vinter för barn 🍁 Över 40 minuter sagor och sånger på svenska \| Lilla Kritan | 85 |
+| mix-7 | Mix: vår och sommar! 🌷 Över en halvtimme sagor, pussel och gissa teckningen \| lilla kritan | Vår och sommar för barn 🌷 Över en halvtimme sagor och pussel på svenska \| Lilla Kritan | 86 |
+| mix-8 | Färgsånger 2! 🎨 Lila, gröna, orangea, blå, silver- och turkosa sången \| Lilla Kritan | Färgsånger 2 🎨 Lär dig färger på svenska – lila, gröna, orangea och blå sången \| Lilla Kritan | 93 |
+| mix-abc-a-j | Kritans ABC: A till J 🔤 Tio bokstäver, sånger och lekar i över 40 minuter \| Lilla Kritan | Kritans ABC: A till J 🔤 Lär dig bokstäverna på svenska i över 40 minuter \| Lilla Kritan | 87 |
+| tittut-mix | Tittut med alla djuren! 🐰🐶🐑🐷🐆 13 minuter tittut för små barn \| lilla kritan | Tittut för små barn 🐰🐶🐑🐷🐆 13 minuter tittut med djuren på svenska \| Lilla Kritan | 80 |
+| vardagsberattelser-mix | Djuren hittar på! 📖 Tio sagor för barn om vardagen – bada, äta, klä på sig och sova \| lilla kritan | Sagor för barn på svenska 📖 Tio vardagssagor – bada, äta, klä på sig och sova \| Lilla Kritan | 92 |
+| gissa-fordon | Gissa teckningen: Fordon 🚗🚂 Vad kan det vara? \| lilla kritan | Gissa teckningen: Fordon 🚗🚂 Rita och gissa för barn på svenska \| Lilla Kritan | 77 |
+| gissa-lekplatsen | Gissa teckningen: Lekplatsen ⚽🛝 Vad kan det vara? \| lilla kritan | Gissa teckningen: Lekplatsen ⚽🛝 Rita och gissa för barn på svenska \| Lilla Kritan | 81 |
+| gissa-bondgarden | Gissa teckningen: Bondgården 🐄🚜 Vad kan det vara? \| lilla kritan | Gissa teckningen: Bondgården 🐄🚜 Rita och gissa för barn på svenska \| Lilla Kritan | 81 |
+
+## Julkalendern
+
+- "Julkalender för barn på svenska" ersätter "Lilla Kritans julkalender", och kanalnamnet står sist som överallt annars.
+- Lucka 1–6 är redan ute. Lucka 7–24 är schemalagda (N dec kl. 05:00) och kan bytas innan de går ut, så att de har rätt titel från start.
+- Inte del av A/B-testet: julkalendern är säsong, och "julkalender för barn" är det ord folk söker på i december.
+
+| Lucka | Nu | Förslag | Tecken |
+|---|---|---|---|
+| 1 | Lucka 1 🛷 Kaninen åker pulka \| Lilla Kritans julkalender | Lucka 1 🛷 Kaninen åker pulka \| Julkalender för barn på svenska \| Lilla Kritan | 77 |
+| 2 | Lucka 2 🎄 Lammet och julkulan \| Lilla Kritans julkalender | Lucka 2 🎄 Lammet och julkulan \| Julkalender för barn på svenska \| Lilla Kritan | 78 |
+| 3 | Lucka 3 🌙 Leoparden går och lägger sig \| Lilla Kritans julkalender | Lucka 3 🌙 Leoparden går och lägger sig \| Julkalender för barn på svenska \| Lilla Kritan | 87 |
+| 4 | Lucka 4 🛷 Grisen åker pulka \| Lilla Kritans julkalender | Lucka 4 🛷 Grisen åker pulka \| Julkalender för barn på svenska \| Lilla Kritan | 76 |
+| 5 | Lucka 5 🧩 Tre julpussel \| Lilla Kritans julkalender | Lucka 5 🧩 Tre julpussel \| Julkalender för barn på svenska \| Lilla Kritan | 72 |
+| 6 | Lucka 6 🎁 Katten hittar julklappar \| Lilla Kritans julkalender | Lucka 6 🎁 Katten hittar julklappar \| Julkalender för barn på svenska \| Lilla Kritan | 83 |
+| 7 | Lucka 7 🍖 Hunden äter julmat \| Lilla Kritans julkalender | Lucka 7 🍖 Hunden äter julmat \| Julkalender för barn på svenska \| Lilla Kritan | 77 |
+| 8 | Lucka 8 ⛄ Katten gör en snögubbe \| Lilla Kritans julkalender | Lucka 8 ⛄ Katten gör en snögubbe \| Julkalender för barn på svenska \| Lilla Kritan | 81 |
+| 9 | Lucka 9 🛁 Kaninen badar varmt \| Lilla Kritans julkalender | Lucka 9 🛁 Kaninen badar varmt \| Julkalender för barn på svenska \| Lilla Kritan | 78 |
+| 10 | Lucka 10 🧩 Tre julpussel till \| Lilla Kritans julkalender | Lucka 10 🧩 Tre julpussel till \| Julkalender för barn på svenska \| Lilla Kritan | 78 |
+| 11 | Lucka 11 ⭐ Blinka lilla stjärna \| Lilla Kritans julkalender | Lucka 11 ⭐ Blinka lilla stjärna \| Julkalender för barn på svenska \| Lilla Kritan | 80 |
+| 12 | Lucka 12 🐷 Tittut i julskogen \| Lilla Kritans julkalender | Lucka 12 🐷 Tittut i julskogen \| Julkalender för barn på svenska \| Lilla Kritan | 78 |
+| 13 | Lucka 13 💚 Gröna sången \| Lilla Kritans julkalender | Lucka 13 💚 Gröna sången \| Julkalender för barn på svenska \| Lilla Kritan | 72 |
+| 14 | Lucka 14 ❤️ Röda sången \| Lilla Kritans julkalender | Lucka 14 ❤️ Röda sången \| Julkalender för barn på svenska \| Lilla Kritan | 72 |
+| 15 | Lucka 15 🍪 Lammet bakar pepparkakor \| Lilla Kritans julkalender | Lucka 15 🍪 Lammet bakar pepparkakor \| Julkalender för barn på svenska \| Lilla Kritan | 84 |
+| 16 | Lucka 16 🐦 Grisen matar fåglarna \| Lilla Kritans julkalender | Lucka 16 🐦 Grisen matar fåglarna \| Julkalender för barn på svenska \| Lilla Kritan | 81 |
+| 17 | Lucka 17 🐶 Hunden går på pottan \| Lilla Kritans julkalender | Lucka 17 🐶 Hunden går på pottan \| Julkalender för barn på svenska \| Lilla Kritan | 80 |
+| 18 | Lucka 18 🤎 Bruna sången \| Lilla Kritans julkalender | Lucka 18 🤎 Bruna sången \| Julkalender för barn på svenska \| Lilla Kritan | 72 |
+| 19 | Lucka 19 🚌 Katten åker buss \| Lilla Kritans julkalender | Lucka 19 🚌 Katten åker buss \| Julkalender för barn på svenska \| Lilla Kritan | 76 |
+| 20 | Lucka 20 🪥 Borsta, borsta jul \| Lilla Kritans julkalender | Lucka 20 🪥 Borsta, borsta jul \| Julkalender för barn på svenska \| Lilla Kritan | 78 |
+| 21 | Lucka 21 💗 Rosa sången \| Lilla Kritans julkalender | Lucka 21 💗 Rosa sången \| Julkalender för barn på svenska \| Lilla Kritan | 71 |
+| 22 | Lucka 22 🎄 Musen pyntar granen \| Lilla Kritans julkalender | Lucka 22 🎄 Musen pyntar granen \| Julkalender för barn på svenska \| Lilla Kritan | 79 |
+| 23 | Lucka 23 ❄️ Kaninen bygger torn \| Lilla Kritans julkalender | Lucka 23 ❄️ Kaninen bygger torn \| Julkalender för barn på svenska \| Lilla Kritan | 80 |
+| 24 | Lucka 24 🎁 Leoparden vaknar på julafton \| Lilla Kritans julkalender | Lucka 24 🎁 Leoparden vaknar på julafton \| Julkalender för barn på svenska \| Lilla Kritan | 88 |
+
 ## Test
 
 1. Byt först 4 titlar: 020 och 028 (barnprogram), 021 och 058 (tecknat). Införda i `youtube.md` 2026-12-06; skriv här vilket datum de byts på YouTube: ____
