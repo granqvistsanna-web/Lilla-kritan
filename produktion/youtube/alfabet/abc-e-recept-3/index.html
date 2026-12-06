@@ -633,8 +633,12 @@ function runda(s, { lat, ord, svar, inte, forst, ut, ordning = [elefant, ekorre,
     s.kk.push([0, x3, -300, z3, MS], [u - 0.45, x3, -300, z3, MS], [u, x3, y3, z3, MS, 0, 1]); s.landa.push(u);
     fx(u, 'duns', 1.0); fx(u + 0.35, lat, 1.0);
     u = reaktion(u + 0.7, { ansikte: 'forvanad', ljud: 5, mot: MUR[UDDA], zoom: UDDA === 2 ? 1.65 : 1.9, tillbaka: UDDA === 1 ? [960, 540, 1] : [MURX, 600, 1.3] });   // björnen ser den nya: oj, vem är det?
+    // engelska: kritan står kvar vid muren och vickar blygt. E:s plats är nere till höger (UDDA 1), där ägget väntar på golvet bredvid: kritan väntar
+    // högre upp mellan platsen och ägget, och flyger ut innan ägget hoppar upp på katten (annars går ägget genom kritan, 2026-12-06)
+    const kritanRad = (plats, efter) => { KVISA.push([kv0, u + D['n-kritan-katten'] + efter, plats]); kSvar(u + D['n-kritan-katten'] - 0.3, 'busig'); u = sag(u + 0.1, 'n-kritan-katten') + 0.7; };
+    if (nyMur && UDDA === 1) kritanRad([x3 + 200, y3 - 330], 0.9);
     if (UDDA === 1) { flyttaK(ord3, u, MUR[3], MS, 1.2, 220); fx(u, 'swoosh', 0.4); fx(u + 1.15, 'duns', 0.4); ord3.landa.push(u + 1.2); ord3.toppT.push([u + 1.2, 1e9]); kamTill(u + 1.2, MURX, 600, 1.3, 1.0); u += 1.4; }   // ord 3 hoppar upp på den udda
-    if (nyMur) { KVISA.push([kv0, u + D['n-kritan-katten'] + 1.2, [x3 + 280, y3 - 40]]); kSvar(u + D['n-kritan-katten'] - 0.3, 'busig'); u = sag(u + 0.1, 'n-kritan-katten') + 0.7; }   // kritan står kvar vid muren och vickar blygt
+    if (nyMur) { if (UDDA !== 1) kritanRad([x3 + 280, y3 - 40], 1.2); }   // som L
     else u = forst ? sag(u + 0.1, 'p-entill') + 0.7 : u + 0.4;
   } else kamTill(u - 1.2, MURX, 600, 1.3, 1.2);   // nära muren under leken
   // alla ord sägs först i varje runda, så att barnet hör hur de låter innan det gissar (Sanna 2026-11-18); efter ordet låter saken och hoppar till
