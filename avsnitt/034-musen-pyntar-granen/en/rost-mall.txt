@@ -1,0 +1,42 @@
+01-kritan-ritar  Kritan ritar …
+02-vad-blir-det  Hm … vad blir det nu?
+03-mus  Oj! En mus!
+04-hej-musen-hej  Hej, musen! Hej, hej!
+05-en-julgran  Titta! En julgran!
+06-granen-ar-tom  Oj då. Granen är visst alldeles tom.
+07-vad-gor  Hm … vad gör vi nu?
+08-titta-kritan-ritar  Titta! Kritan ritar något.
+09-julkula-varsagod-musen  En julkula! Varsågod, musen.
+10-saga-tack  Ska vi säga tack?
+11-tack  Tack!
+12-kritan-ritar-mer  Kritan ritar mer …
+13-en-gul-kula  En gul kula!
+14-och-en-bla  Och en blå!
+15-rod-gul-bla  Röd, gul och blå. Oj, så fint!
+16-musen-i-kulan  Oj! Musen är i kulan!
+17-tittut  Tittut!
+18-ska-vi-pynta  Ska vi pynta granen nu?
+19-forst-den-roda  Först den röda. Upp, upp … pling!
+20-och-den-gula  Och den gula. Upp, upp … pling!
+21-var-tog-bla  Oj, den blå kulan! Var tog den vägen?
+22-kan-du-hjalpa-musen  Kan du hjälpa musen? Kan du se var den blå kulan är?
+23-ja-dar-under-granen  Ja, där! Under granen!
+24-upp-upp-pling  Upp, upp … pling!
+25-oj-vad-fint  Oj, vad fint!
+26-toppen-ar-tom  Hm … toppen är tom.
+27-kritan-ritar-igen  Titta! Kritan ritar igen.
+28-stjarna-varsagod-musen  En stjärna! Varsågod, musen.
+29-tack-kritan  Tack, kritan!
+30-nar-inte-upp  Oj! Musen når inte upp.
+31-sag-upp  Ska vi hjälpa till? Säg: upp!
+32-upp  Upp!
+33-stjarnan-i-toppen  Stjärnan sitter i toppen!
+34-nu-ar-det-jul  Mmm … nu är det jul.
+35-hej-da-musen-granen  Hej då, musen! Hej då, granen!
+36-hej-da-god-jul  Hej då! God jul! Vi ses snart!
+37-en-julkula  En julkula!
+38-vi-ska-dekorera  Vi ska dekorera granen med julpyntet i lådan. Hurra, vad kul!
+39-en-pall  En pall! Varsågod, musen.
+40-titta-en-lada  Titta, musen! En låda med julpynt.
+41-vill-du-dekorera  Vill du dekorera granen tillsammans?
+42-ja-vad-kul  Ja! Vad kul!

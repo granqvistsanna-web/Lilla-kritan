@@ -6,7 +6,10 @@
 // Malins tagning: A (malin-tagning-1a), utom 11, 15, 18 och 19 som är B (Claude 2026-11-13 efter whisper: B säger "Röd" och "Upp"
 // tydligt och är stramare; A-filerna ligger kvar i produktion/ljud-original/roster/musen-pyntar-granen/tagning-1a/). Längderna uppmätta.
 export const TITEL = 'Musen pyntar granen', ROSTMAPP = 'musen-pyntar-granen';
-export const ROST = [
+// EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-06 som 036.
+// Rad 10 ("Ska vi säga tack?") finns inte på engelska (längd 0): Shanny säger direkt "Thank you, crayon!". 07 och 38 används inte.
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : [
   ['01-kritan-ritar', 2.05, 'Kritan ritar …'],
   ['02-vad-blir-det', 2.23, 'Hm … vad blir det nu?'],
   ['03-mus', 1.84, 'Oj! En mus!'],
@@ -56,14 +59,21 @@ export const L = n => ROST[n - 1][1];
 // var ordet börjar i repliken (s), uppmätt med whisper-cli 2026-11-13 (pling: där kulan sätter sig)
 // QA 2026-11-21: pling uppmätt om ur ljudets energi (whisper gav början på pausen före ordet, ca 0,6 s för tidigt); Upp i 20 likaså
 // upp2 = andra "upp" (musen kliver upp på pallens höga steg), uppmätt ur ljudets energi 2026-11-21 kväll
-export const ORD = { 19: { Upp: 2.10, upp2: 2.95, pling: 4.10 }, 20: { Upp: 2.90, upp2: 4.07, pling: 5.28 }, 24: { Upp: 0.0, upp2: 1.10, pling: 2.30 }, 38: { Hurra: 3.55 } };
+// EN: mätt i Shannys filer (whisper + ljudets energi), 2026-12-06. "pling" = "ding!", lada = "a box" i 40 (klipp till lådan).
+// Shanny sa "Up, up" på 0,24 s (ett kliv tar 0,55 s): i 19, 20 och 24 är tystnaden mellan orden förlängd (0,25–0,7 s, rösten orörd,
+// tagningarna i produktion/ljud-original/034/en/), så att musen hinner kliva upp på låga och höga steget som på svenska.
+export const ORD = EN ? { 19: { Upp: 2.35, upp2: 3.15, pling: 4.25 }, 20: { Upp: 2.15, upp2: 2.95, pling: 4.00 }, 24: { Upp: 0.03, upp2: 1.00, pling: 2.00 }, 40: { lada: 1.70 } } :
+  { 40: { lada: 1.25 }, 19: { Upp: 2.10, upp2: 2.95, pling: 4.10 }, 20: { Upp: 2.90, upp2: 4.07, pling: 5.28 }, 24: { Upp: 0.0, upp2: 1.10, pling: 2.30 }, 38: { Hurra: 3.55 } };
 export const ord = (n, w) => ORD[n]?.[w] ?? L(n) * ROST[n - 1][2].indexOf(w) / ROST[n - 1][2].length;
 
 // Musens röst (Claude 2026-11-13, se ../ljud-effekter.md): känsla → fil under assets/ljud/effekter/
-export const MUS_FIL = { hej: 'mus-hej/mus-hej-1', 'förtjust': 'mus-fortjust/mus-fortjust-3', fniss: 'mus-fniss-kort/mus-fniss-kort-1', 'mysig suck': 'mus-suck/mus-suck-1',
+const MUS_SV = { hej: 'mus-hej/mus-hej-1', 'förtjust': 'mus-fortjust/mus-fortjust-3', fniss: 'mus-fniss-kort/mus-fniss-kort-1', 'mysig suck': 'mus-suck/mus-suck-1',
   nyfiken: 'mus-nyfiken/mus-nyfiken-3', trumpen: 'mus-trumpen/mus-trumpen-1', pratar: 'mus-pratar/mus-pratar-3', 'hej då': 'mus-hejda/mus-hejda-1', 'långt fniss': 'mus-fniss/mus-fniss-4',
   // feedback 2026-11-22 (2:23 "more mouse sound effects … jippi, hej, mhmm"): fler befintliga tagningar, så att det inte låter likadant varje gång
   jippi: 'mus-hej/mus-hej-3', mhm: 'mus-suck/mus-suck-2', jippi2: 'mus-hej/mus-hej-2', pip: 'mus-fortjust/mus-fortjust-2' };
+// ?en: musens hej och hej då på engelska ("Hi!", "Bye-bye!", effekter/mus-hej-en/, mus-hejda-en/ från 065/068). jippi/jippi2 var svenska
+// "Hej!"-tagningar som jubel: på engelska ett ordlöst "Woohoo!" (mus-fortjust-4) och "Ooh!" (mus-fortjust-1) i stället för "Hi!".
+export const MUS_FIL = EN ? { ...MUS_SV, hej: 'mus-hej-en/mus-hej-1', 'hej då': 'mus-hejda-en/mus-hejda-1', jippi: 'mus-fortjust/mus-fortjust-4', jippi2: 'mus-fortjust/mus-fortjust-1' } : MUS_SV;
 const MUS = (kansla, o) => [null, o, kansla];
 
 // Introt: det gemensamma bilderbok-introt (produktion/youtube/bilderbok-intro/intro.mp4, 3,31 s) före scenen
@@ -91,6 +101,8 @@ export const RADER = [
     bild: 'Kritan kommer in och ritar den röda kulans kontur på golvet (3,4 s), väntar och vajar: gisspaus', ljudtext: 'kritan ritar', ansikte: 'nyfiken' },
   { id: '4b', d: 1.3 + L(9) + 0.6, plats: 'Samma', malin: [[9, 1.3]], ljud: [['glitter/glitter-1', 0.0, 0.9]],
     bild: 'Den riktiga röda kulan fylls i inifrån och skimrar. *Varsågod*', ljudtext: 'glitter', ansikte: 'förvånad' },
+  EN ? { id: '5', d: 0.8 + L(11) + 1.2, plats: 'Närbild musen', malin: [[11, 0.8]], ljud: [MUS('nyfiken', 0.1), MUS('förtjust', 0.9 + L(11))],
+    bild: 'Musen tittar på kulan med kawaii-ögon, nickar på *Thank you, crayon!* (ingen tack-fråga på engelska)', ljudtext: 'nyfiket pip, förtjust pip', ansikte: 'kawaii → jätteglad' } :
   { id: '5', d: 0.2 + L(10) + 2.5 + L(11) + 1.2, plats: 'Närbild musen', malin: [[10, 0.2], [11, 0.2 + L(10) + 2.5]], ljud: [MUS('nyfiken', 0.4 + L(10)), MUS('förtjust', 0.5 + L(10) + 2.5 + L(11))],
     bild: 'Musen tittar på kulan med kawaii-ögon. Paus 2,5 s: barnet säger tack. Nickar på *Tack!*', ljudtext: 'nyfiket pip, förtjust pip', ansikte: 'kawaii → jätteglad' },
   { id: '7a', d: 1.4 + L(12) + 2.4, plats: 'Golvet', malin: [[12, 0.3]], ljud: [['krita-ritar/krita-ritar-3', 0.8, 1.0]],
@@ -146,3 +158,11 @@ export const RADER = [
 
 export const GLES = 0.9;   // extra luft på varje rad med en replik (som 026)
 for (const r of RADER) if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLES;
+
+// Engelska (Sanna 4/12: Shanny går för fort; rösten saktas aldrig ner, minnet malin-taltempo): PAUS_EN efter varje rad med en replik och
+// ett reaktionsslag SLAG_EN (s) efter frågor och händelser, så att musens svar hinner synas. Läggs sist i raden, så att allt inne i raden
+// står kvar på sina tider. Inte i ritintrot. Bara EN (som 036).
+export const PAUS_EN = 0.6;
+export const SLAG_EN = { '1': 0.6, '2': 0.6, '3': 0.6, '4b': 0.4, '5': 0.6, '7b': 0.4, '8b': 0.4, '9': 0.6, '10': 0.6, '11': 0.6, '13': 0.6, '13b': 0.6,
+  '14': 0.4, '15': 0.4, '16': 0.8, '18': 0.6, '19': 0.4, '20': 0.6, '21b': 0.4, '22': 0.6, '23': 0.6, '25': 0.6, '26': 0.6, '27': 0.4 };
+if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);

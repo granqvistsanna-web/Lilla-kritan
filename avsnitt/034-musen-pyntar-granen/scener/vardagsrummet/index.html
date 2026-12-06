@@ -18,7 +18,7 @@
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script src="/verktyg/kritan-ritar.js"></script>   <!-- kritan som i alla avsnitt (QA 2026-11-27) -->
 <script type="module">
-import { RADER, ROST, L as LANGD, ord, MUS_FIL, R3 } from '/avsnitt/034-musen-pyntar-granen/storyboard/rader.mjs';
+import { RADER, ROST, L as LANGD, ord, MUS_FIL, R3, EN } from '/avsnitt/034-musen-pyntar-granen/storyboard/rader.mjs';   // ?en: rader.mjs läser sidans ?en själv (Shannys ROST, ORD, musens engelska hej/hej då, pauserna), 2026-12-06
 const PROV = JSON.parse(new URLSearchParams(location.search).get('prov') || '{}');
 
 // --- Hjälpare (ur 026 rum.js) ------------------------------------------------------------------------------------------
@@ -453,7 +453,7 @@ const S = {
     return RUM('2', { kam: K.STA, f: L.blanda(ANS('forvanad', { titt: [16 * r, -12 * r] }), ANS('glad', { titt: [16, -12] }), del(1.0, 1.6, tl)), p: POS({ rikt: 0.4 * r, upp: 0.4 * r, oron: [oronVipp(tl, 0.5) - 6 * r, -oronVipp(tl, 0.5) - 6 * r] }) }); },
   // Feedback 2026-11-22 (0:53): "Titta, musen! En låda med julpynt." musen tittar ner, klipp till lådan; "Vill du dekorera granen
   // tillsammans?" klipp tillbaka, musen tittar på Malin och nickar två gånger (mhm); "Ja! Vad kul!" jätteglad, öronvipp, skutt (förtjust)
-  '3': (tl, d) => { const c = M(6, '3') + LANGD(6) + 0.3, led = del(c, c + 0.7, tl), a = M(40, '3'), en = a + 1.25, b = M(41, '3'), nk = R3.nick, cc = M(42, '3');
+  '3': (tl, d) => { const c = M(6, '3') + LANGD(6) + 0.3, led = del(c, c + 0.7, tl), a = M(40, '3'), en = a + ord(40, 'lada'), b = M(41, '3'), nk = R3.nick, cc = M(42, '3');
     if (tl < c) return RUM('3', { kam: K.GRAN, f: ANS('nyfiken', { titt: [14, -10] }), p: POS() });
     const ner = del(a + 0.2, a + 0.7, tl) * (1 - del(b - 0.1, b + 0.4, tl)), glad = del(nk - 0.05, nk + 0.3, tl), jg = del(cc - 0.1, cc + 0.3, tl);
     const o = 12 * led * (1 - del(a + 0.2, a + 0.8, tl)) - 4 * glad - 4 * jg, vi = oronVipp(tl, cc + 0.05);
@@ -708,13 +708,15 @@ function ritaRum(st, t) {
 
 // --- Ljud ----------------------------------------------------------------------------------------------------------------
 const E = 'assets/ljud/effekter/';
+const ROSTMAPP = 'assets/ljud/roster/musen-pyntar-granen' + (EN ? '-en' : '');
 const finns = u => fetch(u, { method: 'HEAD' }).then(r => r.ok).catch(() => false);
 async function ljud() {
   const ut = [];
   for (const r of RAD) {
-    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/musen-pyntar-granen/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
+    for (const [n, o] of r.malin || []) if (ROST[n - 1][1] > 0) ut.push({ t: r.s + o, fil: `${ROSTMAPP}/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
     for (const [f, o, v] of r.ljud || []) {
-      if (f === null) ut.push({ t: r.s + o, fil: E + MUS_FIL[v] + '.m4a', vol: /fniss/.test(v) ? 1.2 : 1.4 });
+      // de engelska hej/hej då (mus-hej-en, mus-hejda-en) är ca 3 dB hetare än de svenska (volumedetect 2026-12-06): 1,0 i stället för 1,4
+      if (f === null) ut.push({ t: r.s + o, fil: E + MUS_FIL[v] + '.m4a', vol: /fniss/.test(v) ? 1.2 : /-en\//.test(MUS_FIL[v]) ? 1.0 : 1.4 });
       else if (!f.startsWith('krita-ritar')) ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: typeof v === 'number' ? v : 1.0 });
     }
   }
