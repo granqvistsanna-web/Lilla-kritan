@@ -21,7 +21,7 @@ Heter alltid bara **"ormen"** i det som sägs och sjungs. *Olle* är bara filnam
 Riggad som citronen (armlös) med `lk-figur`, `premium/uttryck.html` (uttryck, `?ark=poser`, `?film=1`):
 - **En bit:** `cut/ormen-body.png` är hela den ansiktslösa ormen (674 × 871 lagd i 1024-rutan vid (175, 123), 10 px kant). Arm- och benfilerna pekar på `cut/ormen-tom.png`, så samma API och scenkod fungerar.
 - **Rörelse:** halsen och huvudet böjer sig med `boj` (skevning från marken, ringarna står kvar), nickar och skakar med `huvud()` runt (515, 300).
-- **Ansiktet i kod:** ögon (468, 292) och (582, 288), kinder (430, 342) och (620, 338), munnen vid x 522, 178 px högre än citronens. `FOTTER` 973, `SKALA` 0,52 (430 px hög i plattan).
+- **Ansiktet i kod (ormansiktet, Sanna 2026-12-06):** ögonen högt på huvudet (452, 252) och (568, 246), lite större (rx 20, ry 28). Två näsborrar på nosen (358, 314) och (380, 308), rakt ovanför flinets början. Flinet går från nosens framkant (350, 350) till (512, 364) med en uppåtböjd ände. En kort kluven rosa tunga sticker ut vid flinets början när munnen är stängd och glad. Öppna munnar sitter på flinet vid x 438, runda munnar likaså. Inga kinder. Förut satt ett björnansikte mitt på huvudet, som såg ut som en glödlampa; jämförelsen ligger i `premium/ansikte-prov.jpg`. `FOTTER` 973, `SKALA` 0,52 (430 px hög i plattan).
 - **Ingen svansvift:** en egen svansdel gav en rak kant och en vit skarv mot ringen. Svansspetsen sitter kvar i kroppsbilden; görs om ringen ritas om.
 
 ```delar
