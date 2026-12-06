@@ -12838,5 +12838,13 @@
   "file": "avsnitt/019-rosa-favoritfarg/film/avsnitt-019-en.mp4",
   "status": "granska",
   "name": "019 Pink Is My Favorite Color (EN)"
+ },
+ "PUSSEL-mix-6-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/PUSSEL-mix-6-en-1206-1927.mp4",
+  "duration": 115.7,
+  "rendered": "2026-12-06 19:27 (Little Animal Stories! (engelska mixen): pussel-prov.py --en (Shannys 81 pusselrepliker i roster/pussel-en, en/rost.txt))",
+  "file": "produktion/youtube/pussel/pussel-mix-6-en.mp4",
+  "status": "granska",
+  "name": "Pussel Mix 6 (engelska)"
  }
 }
