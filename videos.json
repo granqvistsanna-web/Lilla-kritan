@@ -12885,5 +12885,12 @@
   "rendered": "2026-12-06 23:24 (English H (Tiny Crayon TV): horse, hat, honeybee; the pig is the odd one. The dog is the horse Hulda (existing v2 figure, rig ported from the dog). Shanny narrates, Clara says Aitch. Quick preview (--snabb).)",
   "file": "produktion/youtube/alfabet/abc-h-recept-3/abc-h-recept-3-en.mp4",
   "status": "granska"
+ },
+ "ABC-g3-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-g3-en-1206-2325.mp4",
+  "duration": 288.5,
+  "rendered": "2026-12-06 23:25 (English G: the pig isn't a G word in English, so the frog is now a grasshopper (new Flow picture), the ice cream is now grapes (they munch), and the pig hides in a gift (pig's block). Wall: Gift, grasshopper, grapes. Shanny narrates, Clara says Gee.)",
+  "file": "produktion/youtube/alfabet/abc-g-recept-3/abc-g-recept-3-en.mp4",
+  "status": "granska"
  }
 }
