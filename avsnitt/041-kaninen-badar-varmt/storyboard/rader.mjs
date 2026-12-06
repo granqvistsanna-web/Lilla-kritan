@@ -10,14 +10,23 @@ import { execFileSync } from 'node:child_process';
 const HAR = new URL('./', import.meta.url).pathname, ROSTER = new URL('../../../assets/ljud/roster/kaninen-badar-varmt/', import.meta.url).pathname;
 const rader = readFileSync(HAR + '../rost.txt', 'utf8').trim().split('\n').map(l => l.match(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/).slice(1));
 const langd = namn => +(+execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', ROSTER + namn + '.m4a'])).toFixed(2);
-export const ROST = rader.map(([namn, text]) => [namn, text, langd(namn)]);   // [namn, text, längd]
+// EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-05
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : rader.map(([namn, text]) => [namn, text, langd(namn)]);   // [namn, text, längd]
 const NR = Object.fromEntries(ROST.map((r, i) => [+r[0].slice(0, 2), i]));
 export const R = n => ROST[NR[n]];   // repliken med nummer n
 export const L = n => R(n)[2];
 
 // Kaninens röst (kanin-gullig, 022): 2 förtjust, 3 fniss, 4 mysig suck, 5 nyfiken, 6 trumpen, 7 frågande. b = andra tagningen.
 const K = (n, b = '') => `kanin-gullig/kanin-gullig-${n}${b}`, HEJDA = 'kanin-gullig/kanin-hejda-2';
-export const BORTA_T = { 16: 3.22, 17: 2.29, 21: 1.70 };   // där "borta!" börjar i repliken (whisper, ordtider, 2026-11-18)
+// Ordtider inne i replikerna (scenen läser bara ORD). borta: där "borta!"/"all gone!" börjar, smalt: där "smälter"/"melt" börjar
+// (snön börjar krympa), skutt: "skutt", "två skutt", "plask" (kaninen landar). Svenska: whisper 2026-11-18. Engelska: whisper på Shannys filer.
+const ORD_SV = { borta: { 16: 3.22, 17: 2.29, 21: 1.70 }, smalt: { 16: 1.0, 17: 0.93, 21: 0.15 }, skutt: [0.28, 0.99, 1.58] };
+// whisper (ord) + silencedetect −35 dB på Shannys filer 2026-12-06: "melt" och "all gone" där ljudet börjar efter pausen,
+// skutt: "hop", "hops", "splash".
+const ORD_EN = { borta: { 16: 3.46, 17: 2.87, 21: 1.65 }, smalt: { 16: 1.71, 17: 1.31, 21: 0.08 }, skutt: [0.30, 1.20, 2.03] };
+export const ORD = EN ? ORD_EN : ORD_SV;
+export const BORTA_T = ORD.borta;
 const BORTA = n => BORTA_T[n];
 
 export const RADER = [
@@ -52,7 +61,7 @@ export const RADER = [
     ljud: [[K(2, 'b'), 1.2 + L(11) + 1.0 + L(12)]],
     bild: 'Kaninen sträcker på sig igen. Skummet står högt, ångan ringlar. Kranen stängs', ljudtext: 'förtjust (2b)', ansikte: 'jätteglad' },
   { id: '8', d: 0.4 + L(13) + 1.2, plats: 'Badrummet, helbild', malin: [[13, 0.4]],
-    ljud: [['tass/tass-4', 0.66], ['tass/tass-5', 1.36], ['plask/plask-1', 1.96]],   // landningarna på orden (whisper: skutt 0,28, två skutt 0,99, plask 1,58 s in i repliken)
+    ljud: [['tass/tass-4', 0.38 + ORD.skutt[0]], ['tass/tass-5', 0.38 + ORD.skutt[1]], ['plask/plask-1', 0.38 + ORD.skutt[2]]],   // landningarna på orden (ORD.skutt)
     bild: 'Ett skutt upp på pallens nedre steg ("skutt"), ett på det övre ("två skutt"), ett ner i karet ("plask")', ljudtext: '`tass`, `tass`, `plask`', ansikte: 'jätteglad' },
   { id: '9', d: 0.6 + L(14) + 1.8, plats: 'Badet', malin: [[14, 0.6]], ljud: [[K(4), 0.8 + L(14)]],
     bild: 'Bara huvudet ovanför kanten, ångan ringlar, kaninen blundar', ljudtext: 'mysig suck (4)', ansikte: 'sömnig, blundar' },
@@ -139,3 +148,11 @@ export const RADER = [
 // Receptets luft: 0,7 s extra på varje rad med en replik (inte under ritintrots kontur och gisspaus).
 export const GLES = 0.7;
 for (const r of RADER) if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLES;
+
+// Engelska pauser (Sanna 4/12): Shanny är snabbare än Malin och rösten saktas aldrig ner (minnet malin-taltempo). I stället PAUS_EN
+// efter varje rad med en replik och ett reaktionsslag SLAG_EN (s) efter frågor och händelser, i slutet av raden, så att kaninens svar
+// hinner synas. Inte i ritintrot och inte när kritan kommer in och ritar vidare (16a, 24a). Bara EN (2026-12-05, som 039).
+export const PAUS_EN = 0.6;
+export const SLAG_EN = { '1': 0.4, '2': 0.6, '3': 0.6, '5': 0.6, '7': 0.4, '9': 0.4, '12': 0.6, '15': 0.6, '17': 0.4, '20b': 0.6,
+  '22': 0.6, '23': 0.4, '25': 0.4, '27': 0.4, '28': 0.6, '31': 0.4, '32': 0.6 };
+if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '01c', '16a', '24a'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);

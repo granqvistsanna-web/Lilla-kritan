@@ -1,0 +1,43 @@
+01-kritan-ritar  [warm] Here comes the crayon.
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+03-en-snoflinga  [surprised] Oh! A snowflake!
+04-hej-kaninen  [happy] Hello, little bunny!
+05-alldeles-kall  [surprised] Oh my! You're so cold!
+06-lekt-i-snon  [warm] Were you playing in the snow?
+07-satter-pa-vattnet  [cheerful] Let's turn on the water.
+08-ar-det-fullt-1  [curious] Is it full yet?
+09-inte-an  [warm] Not yet. Let's wait a little.
+11-ar-det-fullt-2  [curious] Is it full now?
+12-nu-ar-det-fullt  [happy] Yes! Now it's full!
+13-ett-skutt  [cheerful] One hop… two hops… splash!
+14-varmt-och-skont  [happy sigh] Mmm… nice and warm.
+15-snon-smalter  [surprised] Look, the snow is melting!
+16-forst-oronen  [happy] First, the ears. Melt, melt… all gone!
+17-och-nosen  [happy] And the nose. Melt, melt… all gone!
+18-sno-kvar  [curious] Oh! There's still a little snow. Where is it?
+19-kan-du-hjalpa  [warm] Can you help the bunny? Can you see the snow?
+20-ja-dar  [happy] Yes, there! Right on top of the head!
+21-smalter-borta  [happy] Melt, melt… all gone!
+22-nu-ar-du-varm  [happy] All warm now!
+23-vad-ska-vi-leka  [curious] Hmm… what should we play?
+24-kritan-ritar-nagot  [warm] Look. The crayon is drawing something.
+25-en-bat  [happy] A boat! Here you go, little bunny.
+28-baten-aker  [playful] There goes the boat. Toot-toot!
+29-dar-ar-baten  [laughs] Oh! There's the boat!
+30-ga-upp  [cheerful] Ready to get out now?
+31-vill-inte  [chuckles] Oh dear. You don't want to get out?
+32-vad-gor-vi-nu  [curious] Hmm… what can we do?
+33-kritan-ritar-igen  [curious] Oh, look! The crayon is drawing again.
+34-en-flakt  [happy] A fan!
+35-tack-kritan  [happy] Thank you, crayon!
+36-flakten-blaser  [playful] Whoosh! The fan is blowing.
+38-vad-luktar  [curious] Ooh, what's that smell?
+39-sniff  [playful] Sniff, sniff.
+40-pepparkakor  [happy] Gingerbread cookies! From the kitchen!
+41-vill-ga-upp  [laughs] Now you want to get out!
+42-brr  [shivers] A little chilly.
+43-handduken  [happy] The towel! So warm and soft.
+44-ata-pepparkakor  [cheerful] Time for gingerbread cookies. Yum!
+45-hej-da-kaninen  [happy] Bye-bye, little bunny! Bye, little boat!
+46-vi-ses-snart  [warm] Merry Christmas! See you soon!
+48-tack-kritan-bat  [happy] Thank you, crayon!

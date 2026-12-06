@@ -96,6 +96,12 @@ const FL_MITT = [FL[0], FL[1] - (FLAKT_H - FLAKT_C[1]) * FL_S];
 const BAT = () => [KX - 280, KANT + 4], BAT_H = 160;   // x 1140: båten ryms mellan karets vänstra kant och kaninen
 
 let L, G, BLINKA, TT = 0, KAM = [1, 960, 540], RAD = [], RR = {}, IDX = {}, ROSTER = [], BORTA = {}, DURATION = 0;
+// ?en: engelska versionen (Shannys repliker i roster/kaninen-badar-varmt-en/, rader-en.json, kaninens hej och hej då ur kanin-gullig-en/
+// som 039), 2026-12-05. Rendera med render.mjs --en. ORD (ordtider inne i replikerna) ur rader-en.json; den svenska rader.json saknar
+// ORD och får de svenska tiderna nedan.
+const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';
+const EN_LJUD = { 'kanin-gullig/kanin-hej-4': 'kanin-gullig-en/kanin-hej-4', 'kanin-gullig/kanin-hejda-2': 'kanin-gullig-en/kanin-hejda-2' };
+let ORD = { smalt: { 16: 1.0, 17: 0.93, 21: 0.15 }, skutt: [0.28, 0.99, 1.58] };
 const SVART = 0.6;
 const LN = n => ROSTER.find(r => +r[0].slice(0, 2) === n)[1];
 const fran = (id, n) => IDX[id] >= IDX[n], efter = (id, n) => IDX[id] > IDX[n];
@@ -249,9 +255,9 @@ const IKAR = (sjunk = 0, dx = 0) => [IKAR0()[0] + dx, IKAR0()[1] + sjunk * GS];
 const huvud = (pos, [px, py] = [512, 330]) => iFig(pos, [px, py]);
 
 // snön på kaninen: 1 = hel, 0 = borta. Smälter från "smälter" till "borta!" (BORTA, uppmätt), sedan droppar som rinner
-const SMALT = { orl: ['10', 16, 1.0], orr: ['10', 16, 1.0], nos: ['11', 17, 0.93], huvud: ['14', 21, 0.15] };
+const SMALT = { orl: ['10', 16], orr: ['10', 16], nos: ['11', 17], huvud: ['14', 21] };   // [rad, replik]; var smältningen börjar: ORD.smalt
 function snoK(n, t) {
-  const [id, nr, sm] = SMALT[n], r = RR[id], m = r.malin.find(x => x[0] === nr), t0 = r.s + m[1];
+  const [id, nr] = SMALT[n], sm = ORD.smalt[nr], r = RR[id], m = r.malin.find(x => x[0] === nr), t0 = r.s + m[1];
   const a = t0 + sm, b = t0 + BORTA[nr];
   if (t < a) return 1; if (t >= b) return 0;
   return 1 - 0.65 * mjuk((t - a) / (b - a - 0.12)) - 0.35 * kl((t - (b - 0.12)) / 0.12);
@@ -262,7 +268,7 @@ function snoRita(t) {
 }
 function dropparRita(t) {   // 3 droppar per tuss rinner ner från "smälter" till en stund efter "borta!"
   for (const n of Object.keys(SNO_C)) {
-    const [id, nr, sm] = SMALT[n], r = RR[id], m = r.malin.find(x => x[0] === nr), a = r.s + m[1] + sm, b = r.s + m[1] + BORTA[nr] + 0.8;
+    const [id, nr] = SMALT[n], sm = ORD.smalt[nr], r = RR[id], m = r.malin.find(x => x[0] === nr), a = r.s + m[1] + sm, b = r.s + m[1] + BORTA[nr] + 0.8;
     if (t < a || t > b) continue;
     const el = G.querySelector('.sno-' + n), M = DOMMatrix.fromMatrix($('kamera').getCTM()).inverse().multiply(el.getCTM());
     for (let i = 0; i < 3; i++) { const t0 = a + i * (b - a - 0.8) / 3, age = t - t0; if (age < 0 || age > 1.1) continue;
@@ -330,8 +336,8 @@ const S = {
       f: FF(tl > 1.0 + LN(11) + 1.0 ? 'jatteglad' : 'nyfiken', { titt: [12 * str, -8 * str] }), p: P({ strack: 0.05 * str, rikt: 0.5 * str, upp: 0.4 * str, oron: [-8, -8] }) }); },
   // ett skutt upp på pallen, ett skutt ner i karet
   // Sanna 18/11 "improve bunny stepping on stairs": ett skutt per steg, landar på orden (skutt 0,68, två skutt 1,39, plask 1,98)
-  '8': (tl, d) => { const t3 = 1.45;
-    const [pos, p0, bl] = skuttar(tl, VID_KAR, [[0.25, 0.43, STEG1, 34], [0.96, 0.43, STEG2, 30], [t3, 0.53, IKAR(), 70]], P({}));
+  '8': (tl, d) => { const [s1, s2, s3] = ORD.skutt, t3 = 0.4 + s3 - 0.53;   // landar på orden (replik 13 börjar 0,4 s in)
+    const [pos, p0, bl] = skuttar(tl, VID_KAR, [[0.4 + s1 - 0.43, 0.43, STEG1, 34], [0.4 + s2 - 0.43, 0.43, STEG2, 30], [t3, 0.53, IKAR(), 70]], P({}));
     const p = { ...p0, rikt: 0.35 * bl };
     const i = tl > t3 + 0.42;
     return RUM({ pos, ikar: i, skum: 1, anga: 1, f: FF('jatteglad', { titt: [10 * bl, -4 * Math.abs(bl)] }), p, framfor: tl < t3 + 0.26 }); },
@@ -518,8 +524,8 @@ const VOL = f => /^kanin-gullig\/kanin-hejda/.test(f) ? 0.5 : /^kanin-gullig\/ka
 function ljud() {
   const ut = [];
   for (const r of RAD) {
-    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/kaninen-badar-varmt/${ROSTER.find(x => +x[0].slice(0, 2) === n)[0]}.m4a`, vol: 2.5 });
-    for (const [f, o] of r.ljud || []) if (f && !/^(krita-ritar|kran|flakt)\//.test(f)) ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: VOL(f) });
+    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/kaninen-badar-varmt${X}/${ROSTER.find(x => +x[0].slice(0, 2) === n)[0]}.m4a`, vol: 2.5 });
+    for (const [f, o] of r.ljud || []) if (f && !/^(krita-ritar|kran|flakt)\//.test(f)) ut.push({ t: r.s + o, fil: E + (EN && EN_LJUD[f] || f) + '.m4a', vol: VOL(f) });
   }
   const rit = (t, langd, n) => ut.push({ t, fil: E + `krita-ritar/krita-ritar-${n}.m4a`, vol: 1.0, langd, loop: true, fade: 0.3 });
   rit(RR['01a'].s + 0.8, 7.0, 1);
@@ -539,8 +545,8 @@ function ljud() {
 
 window.seek = t => { window.stilla = true; rita(t); };
 window.ready = (async () => {
-  const { RADER, ROST, BORTA_T } = await (await fetch('/avsnitt/041-kaninen-badar-varmt/scener/badet/rader.json')).json();
-  ROSTER = ROST; BORTA = BORTA_T; let acc = 0;
+  const { RADER, ROST, BORTA_T, ORD: ord } = await (await fetch(`/avsnitt/041-kaninen-badar-varmt/scener/badet/rader${X}.json`)).json();
+  ROSTER = ROST; BORTA = BORTA_T; if (ord) ORD = ord; let acc = 0;
   RAD = RADER.filter(r => r.id !== '00').map(r => { const s = acc; acc += r.d; return { ...r, s }; });
   RR = Object.fromEntries(RAD.map(r => [r.id, r])); IDX = Object.fromEntries(RAD.map((r, i) => [r.id, i]));
   DURATION = acc + SVART; window.DURATION = DURATION;
