@@ -12077,7 +12077,7 @@
  },
  "050-en": {
   "name": "050-en",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-kritan-ritar",
@@ -12280,7 +12280,11 @@
     "[warm] Merry Christmas! See you soon!"
    ]
   ],
-  "manusAt": "2026-12-06 12:17"
+  "manusAt": "2026-12-06 12:17",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/050-en-1206-1237.mp4",
+  "duration": 230.0,
+  "rendered": "2026-12-06 12:37 (--snabb, engelska: Shanny, pauser, ordtider ur whisper)",
+  "file": "avsnitt/050-kaninen-bygger-torn/film/avsnitt-050-en.mp4"
  },
  "045-en": {
   "name": "045-en",
