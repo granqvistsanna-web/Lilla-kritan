@@ -6236,12 +6236,30 @@
   "publish": "2026-12-08 09:00"
  },
  "073": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-1205-2231.mp4",
   "duration": 238.4,
-  "rendered": "2026-12-05 22:31 (Fix 5: högre vinkning med tassen synlig, ny rad 'om du hoppar, kanske…', stjärnorna inte avklippta, räkna 1-2-3 igen)",
+  "rendered": "2026-12-06 01:21",
   "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/forhandsvisning-073-fix5.mp4",
   "status": "granska",
-  "name": "073 Kaninen och stjärnorna i boken"
+  "name": "073 Kaninen och stjärnorna i boken",
+  "stills": [
+   {
+    "label": "Fix 6: utseendet före/efter (?prov=gammal)",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-1206-0121-1.jpg"
+   },
+   {
+    "label": "Fix 6: kritans linje mot himlen före/efter",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-1206-0121-2.jpg"
+   },
+   {
+    "label": "Fix 6: pärmen, färgbild (vald) mot gul siluett",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-1206-0121-3.jpg"
+   },
+   {
+    "label": "Fix 6: armprov ?prov=armar, Sanna väljer",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-1206-0121-4.jpg"
+   }
+  ],
+  "layout": "rader"
  },
  "024-en": {
   "name": "Lammet klär på sig (engelska)",
