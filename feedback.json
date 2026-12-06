@@ -17828,9 +17828,10 @@
   "sec": 77,
   "tags": [],
   "note": "a little tear from eye",
-  "fixed": false,
+  "fixed": true,
   "at": 1796580092236,
-  "render": "2026-12-06 16:04 (Omgång 7 (--snabb): lugnare tempo, kameran glider till sakerna, vinden tar en knapp och fågeln kommer med den, ledsen fågel som svarar piip, Kan du pipa kaninen?, pipan i närbild med ljudbågar, En–Fem, fem fåglar och fem knappar)"
+  "render": "2026-12-06 16:04 (Omgång 7 (--snabb): lugnare tempo, kameran glider till sakerna, vinden tar en knapp och fågeln kommer med den, ledsen fågel som svarar piip, Kan du pipa kaninen?, pipan i närbild med ljudbågar, En–Fem, fem fåglar och fem knappar)",
+  "fixedAt": 1796582082433
  },
  "5i1swnlydfmxc5fb2v": {
   "ep": "rakna-01",
@@ -17838,9 +17839,10 @@
   "sec": 146,
   "tags": [],
   "note": "better outro malin set up good bye maybe like vilken kul dag avd sa du kanienn ska d gå in och värma tassarna bra ode osv",
-  "fixed": false,
+  "fixed": true,
   "at": 1796580133591,
-  "render": "2026-12-06 16:04 (Omgång 7 (--snabb): lugnare tempo, kameran glider till sakerna, vinden tar en knapp och fågeln kommer med den, ledsen fågel som svarar piip, Kan du pipa kaninen?, pipan i närbild med ljudbågar, En–Fem, fem fåglar och fem knappar)"
+  "render": "2026-12-06 16:04 (Omgång 7 (--snabb): lugnare tempo, kameran glider till sakerna, vinden tar en knapp och fågeln kommer med den, ledsen fågel som svarar piip, Kan du pipa kaninen?, pipan i närbild med ljudbågar, En–Fem, fem fåglar och fem knappar)",
+  "fixedAt": 1796582082433
  },
  "y5sl124j5lmxbvl2qb": {
   "ep": "rakna-01",
