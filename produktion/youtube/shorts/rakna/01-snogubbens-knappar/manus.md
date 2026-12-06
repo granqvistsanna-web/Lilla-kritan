@@ -13,6 +13,23 @@ Första provet av den nya räkneformen (Sanna 2026-12-05: *"current räkna is to
 | 6a · Stillbilder | omgång 4 kollade av Claude (se nedan). Omgång 3 (5/12 kväll): fåglarna landar och räknas i trädet (närbild), hej då med kaninen och fåglarna i bild, "Hur många knappar ska snögubben få?" före ritandet, närbilder i introt, snöhögen med knappen längre bort, lätt snöfall, fyra granar till. Snöflingorna att räkna provades och togs bort ("not very clear"). Omgång 2 (16:9, intro, räknaren, fåglarna) var godkänd | `scen/` |
 | 6b · Förhandsvisning | ⏳ väntar på Sanna: omgång 6, `--snabb`, 135,7 s (se *Omgång 6*). Tidigare: omgång 4, 16:9 `--snabb`, 110,3 s, första räkningen (rad `rita`) börjar 29,1 s. Förra versionen i `scen/aldre/scen-fore-ideer.mp4`. Omgång 3: ca 100 s, kaninens ljud ett i taget (aldrig ovanpå varandra eller under Malin). Omgång 2 (85,4 s) var godkänd | `scen/scen.mp4`, `scen/scen-qa.jpg` |
 
+## Omgång 8 (6/12): en tår och ett nytt slut
+
+Sanna 6/12 (feedback på omgång 7): en liten tår från ögat (1:17); bättre outro där Malin bygger upp hej då, t.ex. *"Vilken kul dag!"*, *"Vad sa du, kaninen? Ska du gå in och värma tassarna?"*, *"Bra idé!"* (2:26). Sanna: "fixa resten". Noterna från omgång 6 bockades av, omgång 7 hade redan fixat dem.
+
+- **Tåren:** i närbilden på den ledsna fågeln, direkt efter nicken, växer en liten ljusblå droppe med vit kant fram under ögat, rinner ner över kinden och tonas bort (1,6 s), före klippet till det tomma trädet.
+- **Ny rad `kul` före `hejda`:** alla i bild, *"Vilken kul dag!"*, kaninen fnissar. Klipp till närbild: kaninen huttrar, *brr* (`kanin-ny-brr-1`), och gnider tassarna framför magen. *"Vad sa du, kaninen?"* *"Ska du gå in och värma tassarna?"* Kaninen svarar ja och skuttar. *"Ja, bra idé!"* (21). Sedan klipp ut till alla: *"Hej då, snögubben!"* direkt (fnisset i början av `hejda` borta), *"Hej då, kaninen! Hej då, fåglarna!"*.
+
+**Malins nya repliker (v4, en fil per replik, [`rost-8.txt`](rost-8.txt)), whisper rätt på alla tre**
+
+```
+61-vilken-kul-dag  [happy] Vilken kul dag!
+62-vad-sa-du-kaninen  [curious] Vad sa du, kaninen?
+63-varma-tassarna  [warm] Ska du gå in och värma tassarna?
+```
+
+Förra filmen i `scen/aldre/scen-omgang7.mp4`.
+
 ## Omgång 7 (förslag 6/12): lugnare tempo, vinden tar en knapp, fågeln hittar den
 
 Sanna 6/12 (feedback på omgång 6): gnistorna på snögubben är för mycket, kameran ska röra sig lite och långsammare (0:13); putsa manuset (0:15); *"Sen är snögubben klar"* låter fortfarande konstigt (0:33); vinden kan blåsa bort sista knappen (0:50); fågeln tydligare ledsen (1:02) och svara *piip* (1:08); tydligare manus (1:26); bättre animation när kaninen håller och blåser i pipan, närmare bild, och ljudet syns från pipan (1:32–1:33); tempot för snabbt, mer tid för reaktioner (1:36); tydligare att någon svarar (1:42); ingen stor studs när fåglarna landar (1:44); räkna *"en"*, inte *"ett"* (1:53); upprepa fem fåglar och fem knappar (2:01); *"Nu är fågeln med sina kompisar"* (2:04).

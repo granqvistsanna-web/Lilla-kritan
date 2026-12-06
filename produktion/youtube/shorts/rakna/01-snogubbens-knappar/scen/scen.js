@@ -14,7 +14,7 @@ import { $, kl, k01, lerp, mjuk, bump, v3, rader, scenen, bild, ruta, bredare, m
 import { kulleSno, frost, granSno } from '/avsnitt/064-vintern-i-boken/kod/vinter.js';
 import { kaltTrad, GRENAR, punkt, W as TW, H as TH } from '/avsnitt/064-vintern-i-boken/prov/trad/trad.js';
 
-const RD = rader(await import('./rader.mjs')), { RAD, S, LN, MAL, DURATION, rad, ROSTMAPP, MATTA, RITA, RAKNA, HAR, SAK, HUR, VIN, FAG, LED, ROP, KRP, PIP, BLA, SVR, FLYG, FAM, FIR, HEJ2 } = RD;
+const RD = rader(await import('./rader.mjs')), { RAD, S, LN, MAL, DURATION, rad, ROSTMAPP, MATTA, RITA, RAKNA, HAR, SAK, HUR, VIN, FAG, LED, ROP, KRP, PIP, BLA, SVR, FLYG, FAM, FIR, KUL, HEJ2 } = RD;
 const SC = scenen(), { scen, cam } = SC;
 cam.near = 0.1; cam.updateProjectionMatrix();
 
@@ -60,10 +60,14 @@ function nyFagel(f, hojd, far) { const FE = hojd / 689, c = duk(440, 420), T = t
   far.add(m); return { f, c, T, m, nyckel: '', img: new Image() }; }
 // ledsna bryn ovanför ögat (fagel.js: ögat i 624, 168): inre änden (mot näbben) uppe, den yttre nere
 const BRYN = l => ['#fdfdfb', '#2B2321'].map((c, i) => `<path d="M592 152 L656 98" stroke="${c}" stroke-width="${i ? 12 : 26}" stroke-linecap="round" opacity="${kl(0, 1, 1.4 * l).toFixed(2)}"/>`).join('');
+// en liten tår (Sanna 6/12 "a little tear from eye"): växer fram under ögat, rinner ner över kinden och tonas bort. u 0 … 1
+const TAR = u => { const y = 198 + 70 * mjuk(k01((u - 0.2) / 0.6)), s = 1.9 * mjuk(k01(u / 0.2)), o = 1 - k01((u - 0.8) / 0.2);
+  return `<g transform="translate(${626 + 6 * k01((u - 0.2) / 0.6)} ${y.toFixed(1)}) scale(${s.toFixed(2)})" opacity="${o.toFixed(2)}">
+    <path d="M0 -15 C5 -5 10 1 10 7 A10 10 0 1 1 -10 7 C-10 1 -5 -5 0 -15Z" fill="#8FCBF2" stroke="#fdfdfb" stroke-width="4"/><circle cx="-3.5" cy="5" r="2.6" fill="#fff" opacity="0.9"/></g>`; };
 async function ritaFagel(F, o) {   // ritar om bara när läget ändras
-  const q = { flax: +o.flax.toFixed(2), oppen: +o.oppen.toFixed(2), blink: +o.blink.toFixed(1), ledsen: +(o.ledsen || 0).toFixed(2), t: o.flax > 0.9 ? +o.t.toFixed(3) : 0 }, n = JSON.stringify(q);
+  const q = { flax: +o.flax.toFixed(2), oppen: +o.oppen.toFixed(2), blink: +o.blink.toFixed(1), ledsen: +(o.ledsen || 0).toFixed(2), tar: +(o.tar || 0).toFixed(2), t: o.flax > 0.9 ? +o.t.toFixed(3) : 0 }, n = JSON.stringify(q);
   if (n === F.nyckel) return; F.nyckel = n;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${FB.x} ${FB.y} ${FB.w} ${FB.h}" width="440" height="420">${window.fagelSvg(F.f, { ...q, href: FAGEL_URL[F.f] })}${q.ledsen > 0.05 ? BRYN(q.ledsen) : ''}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${FB.x} ${FB.y} ${FB.w} ${FB.h}" width="440" height="420">${window.fagelSvg(F.f, { ...q, href: FAGEL_URL[F.f] })}${q.ledsen > 0.05 ? BRYN(q.ledsen) : ''}${q.tar > 0 && q.tar < 1 ? TAR(q.tar) : ''}</svg>`;
   const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); F.img.src = url; await F.img.decode(); URL.revokeObjectURL(url);
   const x = F.c.getContext('2d'); x.clearRect(0, 0, 440, 420); x.drawImage(F.img, 0, 0, 440, 420); F.T.needsUpdate = true;
 }
@@ -144,9 +148,9 @@ const RAKN = [0, 1, 2, 3, 4].sort((a, b) => SITT[a].x - SITT[b].x), FORD = {};  
 RAKN.forEach((k, i) => { FORD[k] = FM + FAM.ord[i]; });
 const FIRA = S('fira'), FIRHOPP = FIRA + FIR.m1 + 0.2, F59K = FIRA + FIR.knappar, KLAPP0 = FIRA + FIR.klapp, VINK = MAL('hejda', 15) - 0.1;
 const VIFTA = [[FIRA + 0.1, FIRA + 1.9], [S('hejda') + HEJ2 + 0.5 * LN(25) - 0.1, S('hejda') + HEJ2 + 0.5 * LN(25) + 1.3]];
-const SMAHOPP = [MAL('gjort', 17) + LN(17) + 0.15, S('saknas') + SAK.ja + 0.2, S('saknas') + SAK.ja + 0.6, FIRA + 0.2, FIRA + 0.6];
+const SMAHOPP = [S('kul') + KUL.ja + 0.2, MAL('gjort', 17) + LN(17) + 0.15, S('saknas') + SAK.ja + 0.2, S('saknas') + SAK.ja + 0.6, FIRA + 0.2, FIRA + 0.6];
 const HAR_T = HAR.m.map(m => S('har') + m);   // halsduken, armarna, moroten, ögonen
-const BLINK = [SATT + 0.6, S('fin') + 0.35, HAR_T[3] + 0.45, HAR_T[3] + 0.9, S('hejda') + 0.35, FIRA + 1.1, S('svar') + 0.4];
+const BLINK = [SATT + 0.6, S('fin') + 0.35, HAR_T[3] + 0.45, HAR_T[3] + 0.9, S('hejda') + 0.35, S('kul') + 0.6, FIRA + 1.1, S('svar') + 0.4];
 const FLYG_IN = [[-0.62, 0.20], [0, 0], [-0.50, 0.30], [0.55, 0.26], [0.62, 0.14]];   // [x, ovanför platsen]: de vänstra från vänster, de högra från höger
 const viftar = t => VIFTA.reduce((m, [a, b]) => Math.max(m, bump(a, b, t, 0.2)), 0);
 function fagelLokal(k, t) {   // fåglarna i familjen (inte den blå) i trädets koordinater
@@ -164,6 +168,7 @@ const ARM = ARMAR[0], ARMP = ARM.localToWorld(v3(ARM_L * 0.7, ARM_H * 0.32, 0)).
 const BLA_FRAN = v3(-0.80, ARMP.y + 0.20, ARMP.z + 0.02);
 // sorg: 0 glad … 1 hopkrupen. Sjunker ihop när kaninen hälsat, sträcker på sig i ropet och sjunker ännu mer, piggnar till av pipan, glad på svaret
 const sorg = t => kl(0, 1, mjuk((t - (f0_ + FAG.svar + 0.4)) / 0.8) * (1 - 0.5 * mjuk((t - PIGGNA) / 0.4)) * (1 - mjuk((t - SVAR_PIP) / 0.3)) + 0.35 * bump(KRR + 0.5, S('kanin') + 0.5, t, 0.4));
+const TAR0 = NICK + 0.15, tar = t => t > TAR0 && t < TAR0 + 1.6 ? (t - TAR0) / 1.6 : 0;   // tåren efter nicken, före klippet till trädet
 const nick = t => t > NICK && t < NICK + 0.9 ? Math.max(0, Math.sin(2 * Math.PI * (t - NICK) / 0.45)) : 0;   // nickar två gånger på "Är fågeln ledsen?"
 const KN5 = () => GUBBE.m.localToWorld(KNAPPAR[4].userData.p.clone()), BAR = RR * 0.95;   // knappen hänger under fågelns fötter
 const strack = t => Math.max(bump(KRR - 0.45, KRR + 0.9, t, 0.3), 0.6 * bump(KRR2 - 0.4, KRR2 + 0.8, t, 0.3));   // andra försöket mindre   // sträcker på sig för att ropa
@@ -283,7 +288,12 @@ function kaninen(t) {
     case 'familj': f = { ...B('jatteglad'), titt: blick(TRAD_V) }; p.rikt = 0.3; break;
     case 'fira': f = L.blanda(B('jatteglad'), 'skrattar', mjuk((t - KLAPP0 - 2.2) / 0.3));
       if (t > KLAPP0 && t < KLAPP0 + 3) p = L.blandaPose(p, L.ROR.klappa(t - KLAPP0)[1], 1); break;   // riggens klapp: händerna möts 1,0, 1,5 och 2,0 s in
-    case 'hejda': f = L.blanda(B('skrattar'), 'jatteglad', mjuk((tl - 1.2) / 0.3));   // fnissar först
+    case 'kul': { const brr = bump(KUL.brr - 0.1, KUL.m2 + 0.3, tl, 0.2);   // fnissar på "Vilken kul dag!", huttrar och gnider tassarna, lyssnar, svarar ja
+      f = L.blanda(B('jatteglad'), 'skrattar', bump(KUL.m1 + LN(61) - 0.1, KUL.brr - 0.3, tl, 0.2)); f = L.blanda(f, { ...B('nyfiken'), titt: [0, 3] }, brr);
+      f = L.blanda(f, { ...B('nyfiken'), titt: [0, 0] }, bump(KUL.m2 + 0.3, KUL.ja, tl, 0.2)); f = L.blanda(f, B('jatteglad'), mjuk((tl - KUL.ja) / 0.3));
+      if (brr > 0) { p = L.blandaPose(p, 'huka', 0.35 * brr); p = L.blandaPose(p, L.ROR.klappa(0.85 + 0.1 * Math.sin(tl * 16))[1], brr); p.luta = 2.5 * Math.sin(tl * 45) * brr; }   // huttrar och gnider tassarna framför magen
+      break; }
+    case 'hejda': f = L.blanda(B('glad'), 'jatteglad', mjuk((tl - 0.2) / 0.3));
       [f, p] = vink(f, p, t - VINK, r.d - (VINK - r.s) - 0.2, true); break;   // vinkar (vink() gör inget före VINK)
   }
   for (const s of SMAHOPP) p = L.blandaPose(p, 'huka', 0.5 * bump(s - 0.2, s + 0.02, t, 0.1) + 0.4 * bump(s + 0.33, s + 0.5, t, 0.08));
@@ -355,7 +365,7 @@ async function bildruta(t) {
       const sk = 1 + 0.15 * B.hopp; FAGEL.m.scale.set(sk * (1 + 0.1 * sg - 0.04 * st), sk * (1 - 0.16 * sg + 0.14 * st), 1);
       FAGEL.m.rotation.z = B.flyg ? 0.05 * Math.sin(t * 4) : -0.3 * sg + 0.08 * st - 0.16 * nick(t);   // näbben ner när den är ledsen (tydligt, Sanna 6/12), upp när den ropar
       const bl = (t + 0.4) % 3.4 < 0.12 ? 1 : 0.3 * sg;
-      await ritaFagel(FAGEL, { t, flax: B.flyg || v > 0.3 ? 1 : 0, oppen: Math.max(B.oppen, 0.6 * v * (Math.sin(t * 6 + 1) > 0.3 ? 1 : 0)), blink: bl, ledsen: sg }); } }
+      await ritaFagel(FAGEL, { t, flax: B.flyg || v > 0.3 ? 1 : 0, oppen: Math.max(B.oppen, 0.6 * v * (Math.sin(t * 6 + 1) > 0.3 ? 1 : 0)), blink: bl, ledsen: sg, tar: tar(t) }); } }
   // armarna vickar på "Och två armar."
   ARMAR.forEach((m, i) => { m.rotation.z = m.userData.rz + 0.14 * Math.sin(t * 13 + i * 2) * bump(HAR_T[1] + 0.1, HAR_T[1] + 1.2, t, 0.2); });
   // snögubben blinkar
@@ -417,7 +427,9 @@ vy(S('pipa'), 'kanin');                         // kritan ritar pipan
 vy(S('blasa'), 'pipa');                         // närbild: kaninen blåser i pipan
 vy(S('blasa') + BLA.ut, 'nara');                // fågeln piggnar till; svaret i samma bild
 vy(S('familj'), 'trad');                        // familjen landar i trädet, den blå kommer sist
-vy(S('fira'), 'hejda');                         // alla firar och säger hej då
+vy(S('fira'), 'hejda');                         // alla firar
+vy(S('kul') + KUL.brr - 0.4, 'kanin');          // närbild: kaninen huttrar, "Ska du gå in och värma tassarna?"
+vy(S('hejda'), 'hejda');                        // alla säger hej då
 glid(STANG, 2.3, 'bord'); stilla();             // upp till pärmen: samma läge som första bilden
 
 // ---- ljudet: Malin och effekterna ur raderna, kritans ritljud, mattan ----

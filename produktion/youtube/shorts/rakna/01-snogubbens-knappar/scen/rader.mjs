@@ -33,6 +33,8 @@ export const ROST = [
   // rost-7.txt (Sanna 6/12: räkna "en", vinden tar en knapp och fågeln hittar den, "Kan du pipa, kaninen?", fem fåglar och fem knappar)
   ['55-en', 'En.'], ['56-knappen-blaste-bort', 'Oj! Knappen blåste bort!'], ['57-fageln-hittade-knappen', 'Fågeln hittade knappen! Tack, fågeln!'],
   ['58-kan-du-pipa', 'Kan du pipa, kaninen?'], ['59-fem-faglar-fem-knappar', 'Fem fåglar och fem knappar!'], ['60-med-sina-kompisar', 'Nu är fågeln med sina kompisar.'],
+  // rost-8.txt (Sanna 6/12: "better outro … vilken kul dag, vad sa du kaninen, ska du gå in och värma tassarna, bra idé")
+  ['61-vilken-kul-dag', 'Vilken kul dag!'], ['62-vad-sa-du-kaninen', 'Vad sa du, kaninen?'], ['63-varma-tassarna', 'Ska du gå in och värma tassarna?'],
 ].map(([f, text]) => [f, TJ[f].d, text]);
 const L = n => ROST[n - 1][1], LUFT = 0.9;
 export const RAKNA = [55, 3, 4, 5, 6];   // "En. Två. Tre. Fyra. Fem." (Sanna 6/12: "dont count ett instead en": en knapp, en fågel)
@@ -75,7 +77,9 @@ FAM.m = FAM.land[0] + 0.55; FAM.bla0 = FAM.land[3] + 0.8; FAM.blaFlyg = 1.7; FAM
 FAM.ord = [0, 1, 2, 3, 4].map(i => FAM.blaLand + 1.1 + 1.3 * i); FAM.fem = FAM.ord[4] + L(6) + 0.8;
 // fira: alla firar: kaninen skuttar och klappar, fåglarna viftar, snögubben blinkar, "Fem fåglar och fem knappar!", "Nu är fågeln med sina kompisar."
 export const FIR = { klapp: 0.6 }; FIR.m1 = FIR.klapp + 2.6; FIR.knappar = FIR.m1 + 0.55 * L(59); FIR.m2 = FIR.m1 + L(59) + LUFT;   // riggens klapp: händerna möts 1,0, 1,5 och 2,0 s efter FIR.klapp
-const HEJ = 1.6, HEJ2 = HEJ + L(15) + 0.7;   // kaninen fnissar först (0,15), "Hej då, snögubben!" 1,6 s in, "Hej då, kaninen! Hej då, fåglarna!" efter
+// kul (Sanna 6/12, omgång 8): "Vilken kul dag!", kaninen huttrar (brr) i närbild, "Vad sa du, kaninen?" "Ska du gå in och värma tassarna?", kaninen ja och skutt, "Ja, bra idé!"
+export const KUL = { m1: 0.4 }; KUL.brr = KUL.m1 + L(61) + 0.9; KUL.m2 = KUL.brr + 1.4; KUL.m3 = KUL.m2 + L(62) + 0.6; KUL.ja = KUL.m3 + L(63) + 0.5; KUL.m4 = KUL.ja + 1.0; KUL.d = KUL.m4 + L(21) + LUFT;
+const HEJ = 0.5, HEJ2 = HEJ + L(15) + 0.7;   // "Hej då, snögubben!" direkt, "Hej då, kaninen! Hej då, fåglarna!" efter
 export { HEJ2 };
 const FPIP = j => `fagel-pip/fagel-pip-${[1, 2, 3, 6][j]}`;
 
@@ -124,9 +128,12 @@ export const RADER = [
   { id: 'fira', d: FIR.m2 + L(60) + LUFT, malin: [[59, FIR.m1], [60, FIR.m2]],
     ljud: [['kanin-ny/kanin-ny-jippi-2', 0.1], ['vingflax/vingflax-4', 0.15, 0.3], ...[1.0, 1.5, 2.0].map((k, i) => [`klapp/klapp-${i % 2 + 1}`, FIR.klapp + k, 0.6]), ['tindra/tindra-1', FIR.knappar, 0.6]],
     bild: 'Hela bilden: snögubben, kaninen och fåglarna i trädet. Kaninen skuttar och klappar, fåglarna viftar. "Fem fåglar och fem knappar!" (fåglarna hoppar, knapparna glimtar). "Nu är fågeln med sina kompisar."' },
+  { id: 'kul', d: KUL.d, malin: [[61, KUL.m1], [62, KUL.m2], [63, KUL.m3], [21, KUL.m4]],
+    ljud: [['kanin-ny/kanin-ny-fniss-3', KUL.m1 + L(61) + 0.1], ['kanin-ny/kanin-ny-brr-1', KUL.brr], ['kanin-ny/kanin-ny-ja-2', KUL.ja], ['landa-mjuk/landa-mjuk-2', KUL.ja + 0.45, 0.35]],
+    bild: 'Samma bild. "Vilken kul dag!" Kaninen fnissar. Klipp till närbild: kaninen huttrar, brr, och gnider tassarna. "Vad sa du, kaninen?" "Ska du gå in och värma tassarna?" Kaninen svarar ja och skuttar. "Ja, bra idé!"' },
   { id: 'hejda', d: HEJ2 + L(25) + 1.8, malin: [[15, HEJ], [25, HEJ2]],
-    ljud: [['kanin-ny/kanin-ny-fniss-3', 0.15], ['vingflax/vingflax-3', HEJ2 + 0.55 * L(25), 0.35], ['fagel-pip/fagel-pip-2', HEJ2 + 0.75 * L(25), 0.3], ['kanin-ny/kanin-ny-hej-2', HEJ2 + L(25) + 0.2]],
-    bild: 'Samma bild. Kaninen fnissar, snögubben blinkar. Kaninen vinkar hej då, fåglarna viftar med vingarna och kaninen svarar hej då' },
+    ljud: [['vingflax/vingflax-3', HEJ2 + 0.55 * L(25), 0.35], ['fagel-pip/fagel-pip-2', HEJ2 + 0.75 * L(25), 0.3], ['kanin-ny/kanin-ny-hej-2', HEJ2 + L(25) + 0.2]],
+    bild: 'Klipp ut till alla. Snögubben blinkar. Kaninen vinkar hej då, fåglarna viftar med vingarna och kaninen svarar hej då' },
   { id: 'stang', d: 2.8, ljud: [['prassel-tyg/prassel-tyg-1', 0.8], ['landa-mjuk/landa-mjuk-3', 1.3]],
     bild: 'Korten fälls ner, pärmen slår igen, kameran åker upp till den stängda boken uppifrån: samma bild som den första' },
 ].map(r => ({ malin: [], ljud: [], s: {}, ...r }));

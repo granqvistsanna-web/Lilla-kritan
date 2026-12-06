@@ -1,0 +1,3 @@
+61-vilken-kul-dag  [happy] Vilken kul dag!
+62-vad-sa-du-kaninen  [curious] Vad sa du, kaninen?
+63-varma-tassarna  [warm] Ska du gå in och värma tassarna?
