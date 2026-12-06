@@ -18019,5 +18019,15 @@
   "at": 1796566756790,
   "render": "2026-12-06 14:59 (Omgång 6 (--snabb): kaninen kommer på knapparna och föreslår fem, fågeln kan inte pipa, kaninen försöker låta som en fågel, kompisarna räknas)",
   "fixedAt": 1796580224198
+ },
+ "92x1yspq3wmxc6s7qt": {
+  "ep": "rakna-01",
+  "time": "1:47",
+  "sec": 107,
+  "tags": [],
+  "note": "improve bunny rig overall a bit more fluid and also show compassion for bird",
+  "fixed": false,
+  "at": 1796582415413,
+  "render": "2026-12-06 19:34 (Omgång 8 (--snabb): liten tår från fågelns öga, nytt slut: Vilken kul dag!, kaninen huttrar, Ska du gå in och värma tassarna?, Ja, bra idé!, hej då)"
  }
 }
