@@ -18309,5 +18309,15 @@
   "fixed": false,
   "at": 1796596543673,
   "render": "2026-12-06 23:17 (Fix 2: hatten hel, lugnare entré, Malin säger att leoparden ska mata djuren och vad som finns på varje uppslag, ny sidvändning, bett och smulor, tydligare mums och fler mu, inga kycklingar under räkningen, trädet och grisen utan flimmer, kärran utan flimmer)"
+ },
+ "q9b7ul4x8umxcf1vjs": {
+  "ep": "rakna-01",
+  "time": "1:20",
+  "sec": 80,
+  "tags": [],
+  "note": "improve sad sound, create new sad bunny sound",
+  "fixed": false,
+  "at": 1796596303095,
+  "render": "2026-12-06 23:19 (Omgång 10 (--snabb, 181,2 s): ledset ljud när kaninen är ledsen med fågeln, chockad kanin på 'Kan du pipa?', pipan i tassen framför kroppen och blåsmun med runda kinder, tydligare pip långt bort)"
  }
 }
