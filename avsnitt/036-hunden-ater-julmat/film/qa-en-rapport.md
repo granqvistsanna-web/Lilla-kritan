@@ -15,11 +15,18 @@ Granskat 2026-12-06, `--snabb`-förhandsvisningen som byggdes 6 dec. Fixarna är
 | 3:21,2 | "Look! The crayon is drawing a **big** towel!": handduken är liten (ungefär en halv tallrik) och svenskan säger bara "en handduk". **Förslag:** ny tagning "[happy] Look! The crayon is drawing a towel!" (3,4 s ryms i rad 19d utan tidsändring). | förslag (Sanna) |
 | 3:00,7–3:06,6 | "Whoa! Whoa, whoa… uh-oh!" är 3,5 s (svenska "Oj! Oj, oj, oj!" 2,1 s). Glaset börjar vicka 0,5 s före repliken och vickningen har nästan dött ut (ca 1°) när "uh-oh!" kommer; sedan står det still 1,3 s innan det skvätter. Läser ändå som vick → skvätt. **Förslag:** låt vickningen avta långsammare på engelska (`'19a'` i `index.html`, `exp(-(tl - 2.2) * 0.6)` → ca 0.35 med `?en`) och rendera om rad 19a. | notering |
 | 1:49,5 | "And a glass of milk!": glaset ritas bakom ljusstaken och syns bara som en vit kant mellan ljusen. Avsiktligt (det ska letas fram i 2:44), samma som på svenska. | notering |
+| hela | `qa-scen.py` flaggar "egen krita" i `scener/koket/index.html`: 036 är gjort före kritan-ritar-regeln (från 052). Rättas när avsnittet renderas om på riktigt, inte i den här QA:n. | notering |
 | 0:43,8 | Magkurret tonar ut under början av "Oh! A rumbly tummy!" (0,2 s, 7 dB under Shanny). Avsiktligt: kurret först, repliken efter. | notering |
 
 ## 1. qa-film.sh
 
-QA1
+Kört på den nya filmen efter fixarna.
+
+- Längd 272,1 s (4:32), I −14,9 LUFS, true peak −1,6 dBFS.
+- svart: 4:24,5–4:25,5 (kritirisen stängs, svart före prenumerera-kortet) och 4:31,3–4:32,0 (slutet). Båda avsiktliga.
+- krita kod: "egen krita" i `scener/koket/index.html`. 036 är gjort före regeln (gäller från 052; äldre rättas när de renderas om). Kritan ser ut och rör sig som i de andra filmerna, så det är en notering, inte något för den här QA:n.
+- boil film: median 0,0 px/s. Förhandsvisningen är `--snabb` (960×540, 15 fps), så måttet säger inget här; boil kod är tom (line boil rätt i koden).
+- fryst >3s, tyst >3s, färgomfång, boil kod, röst tvärt vid klipp (5 klipp): tomma. (Röst rader/filer skrivs inte ut: scenen har ingen `rader.json`, tiderna står i `storyboard/rader.mjs`, se 2 och 3.)
 
 ## 2. Röst (whisper large-v3-turbo, `-l en`)
 
