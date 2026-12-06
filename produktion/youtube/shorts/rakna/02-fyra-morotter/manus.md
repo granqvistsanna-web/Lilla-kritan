@@ -8,9 +8,9 @@ Gårdagens kärna i [`plan-tal-1-4.md`](../plan-tal-1-4.md) (fyra räkningar, tv
 
 | Grind | Status | Underlag |
 |---|---|---|
-| 1 · Manus | ⏳ väntar på Sanna | den här filen |
+| 1 · Manus | ✅ Sanna 6/12: *"Ja, spela in"*. De tre frågorna under *Öppet* fick inget svar, så förslagen gäller tills vidare: ekorren, fågeln och ankungen, *"Fyra kompisar!"*, inget extra skämt | den här filen |
 | 2 · Rekvisita | – inga nya bilder: morötterna, ekorren, fågeln och ankungen finns | |
-| 3 · Röst | – 16 nya repliker (14 om *"Tack, kritan!"* och *"Mums!"* lånas), 9 filer finns (se nedan). Fråga före krediter | |
+| 3 · Röst | ⏳ inspelad 6/12, väntar på Sannas lyssning. 16 nya repliker, en fil per replik med `eleven-repliker.py` (v4, Malin, `--sprak sv`). Whisper hör rätt text i alla. `qa-scen.py --rost` flaggade 11 (*"slutar tvärt"*), ny tagning av den klarar kollen. 9 filer kopierade från `rakna-snogubbens-knappar` (17–25). Längderna i `tider.json`, tal i filmen 40,3 s | [`rost.txt`](rost.txt), [`provlyssna.m4a`](provlyssna.m4a) (filmens ordning, 0,6 s mellan), `assets/ljud/roster/rakna-fyra-morotter/` |
 | 4 · Ljud | – bara befintliga | |
 | 6a · Stillbilder | – | |
 | 6b · Förhandsvisning | – | |
@@ -61,42 +61,44 @@ Kaninen håller **sin** morot hela tiden och står kvar på sin plats. Kompisarn
 
 ## Malins repliker
 
-Nya (v4, Malin, en fil per replik med `verktyg/eleven-repliker.py`, grannarnas text som sammanhang):
+Nya ([`rost.txt`](rost.txt), v4, Malin, en fil per replik med `verktyg/eleven-repliker.py`, grannarnas text som sammanhang). Filerna ligger i `assets/ljud/roster/rakna-fyra-morotter/`:
 
 ```
-[curious] Letar du efter mat?
-[surprised] Oj! Det finns ingen mat i snön.
-[curious] Ska kritan rita morötter?
-[happy] Fyra morötter!
-[warm] Tack, kritan!
-[warm] Hej, ekorren!
-[curious] Är ekorren också hungrig?
-[warm] Varsågod, ekorren!
-[warm] Varsågod, fågeln!
-[warm] Varsågod, ankungen!
-[happy] Och en morot till kaninen!
-[warm] Mums!
-[happy] Alla fick en morot.
-[happy] Fyra kompisar!
-[warm] Hej då, kaninen!
-[warm] Hej då, ekorren! Hej då, fågeln! Hej då, ankungen!
+01-letar-du-efter-mat  [curious] Letar du efter mat?
+02-ingen-mat-i-snon  [surprised] Oj! Det finns ingen mat i snön.
+03-ska-kritan-rita  [curious] Ska kritan rita morötter?
+04-fyra-morotter  [happy] Fyra morötter!
+05-tack-kritan  [warm] Tack, kritan!
+06-hej-ekorren  [warm] Hej, ekorren!
+07-ar-ekorren-hungrig  [curious] Är ekorren också hungrig?
+08-varsagod-ekorren  [warm] Varsågod, ekorren!
+09-varsagod-fageln  [warm] Varsågod, fågeln!
+10-varsagod-ankungen  [warm] Varsågod, ankungen!
+11-en-morot-till-kaninen  [happy] Och en morot till kaninen!
+12-mums  [warm] Mums!
+13-alla-fick-en-morot  [happy] Alla fick en morot.
+14-fyra-kompisar  [happy] Fyra kompisar!
+15-hej-da-kaninen  [warm] Hej då, kaninen!
+16-hej-da-alla  [warm] Hej då, ekorren! Hej då, fågeln! Hej då, ankungen!
 ```
 
-Finns redan i `assets/ljud/roster/rakna-snogubbens-knappar/` och används igen:
+Kopierade från `assets/ljud/roster/rakna-snogubbens-knappar/` (originalen ligger kvar), så att scenen har allt i en mapp:
 
 ```
-16-hej-kaninen   Hej kaninen!
-19-vad-sa-du     Vad sa du?
-21-bra-ide       Ja, bra idé!
-02-ett           Ett.
-03-tva           Två.
-04-tre           Tre.
-05-fyra          Fyra.
-28-vem-ar-det    Oj, vem är det?
-39-en-till       En till!   (två gånger)
+17-hej-kaninen   Hej kaninen!        (16-hej-kaninen)
+18-vad-sa-du     Vad sa du?          (19-vad-sa-du)
+19-bra-ide       Ja, bra idé!        (21-bra-ide)
+20-ett           Ett.                (02-ett)
+21-tva           Två.                (03-tva)
+22-tre           Tre.                (04-tre)
+23-fyra          Fyra.               (05-fyra)
+24-vem-ar-det    Oj, vem är det?     (28-vem-ar-det)
+25-en-till       En till!            (39-en-till, används två gånger)
 ```
 
-*"Tack, kritan!"* och *"Mums!"* finns i flera bilderböckers röstmappar. Passar tonen kan de användas i stället för nya filer, det avgörs vid provlyssningen i grind 3. Då blir det 14 nya repliker i stället för 16.
+*"Tack, kritan!"* och *"Mums!"* spelades in på nytt i stället för att lånas ur en bilderbok, så att alla repliker kommer ur samma v4-omgång.
+
+`16-hej-da-alla` är en fil med tre hej då. Tiderna för *ekorren*, *fågeln* och *ankungen* tas med whisper när scenen byggs (`ORD`), så att var och en vinkar på sitt ord.
 
 ## Sakerna (inga nya bilder)
 

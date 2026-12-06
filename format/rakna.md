@@ -100,7 +100,7 @@ Raderna i 01 (`scen/rader.mjs`) är stommen för nästa film. Det som byts är t
 | Nr | Tal | Film | Årstid, figur | Status |
 |---|---|---|---|---|
 | 01 | fem | Snögubbens knappar | vinter, kaninen | omgång 5 (berättelsen först) byggd 6/12 |
-| 02 | fyra | Fyra morötter | vinter, kaninen | manus i formen *berättelsen först* (6/12), väntar på Sanna: `produktion/youtube/shorts/rakna/02-fyra-morotter/manus.md` |
+| 02 | fyra | Fyra morötter | vinter, kaninen | manus i formen *berättelsen först* godkänt 6/12, rösten inspelad (väntar på lyssning): `produktion/youtube/shorts/rakna/02-fyra-morotter/manus.md` |
 | – | ett | Ett löv | höst, räven | plan i den gamla, räknetunga formen (5/12). Görs om |
 | – | två | Två blad | sommar, grodan | plan i den gamla formen (5/12). Görs om |
 | – | tre | Tre ägg | vår, musen | plan i den gamla formen (5/12). Görs om |

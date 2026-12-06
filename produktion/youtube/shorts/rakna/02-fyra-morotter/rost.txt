@@ -1,0 +1,16 @@
+01-letar-du-efter-mat  [curious] Letar du efter mat?
+02-ingen-mat-i-snon  [surprised] Oj! Det finns ingen mat i snön.
+03-ska-kritan-rita  [curious] Ska kritan rita morötter?
+04-fyra-morotter  [happy] Fyra morötter!
+05-tack-kritan  [warm] Tack, kritan!
+06-hej-ekorren  [warm] Hej, ekorren!
+07-ar-ekorren-hungrig  [curious] Är ekorren också hungrig?
+08-varsagod-ekorren  [warm] Varsågod, ekorren!
+09-varsagod-fageln  [warm] Varsågod, fågeln!
+10-varsagod-ankungen  [warm] Varsågod, ankungen!
+11-en-morot-till-kaninen  [happy] Och en morot till kaninen!
+12-mums  [warm] Mums!
+13-alla-fick-en-morot  [happy] Alla fick en morot.
+14-fyra-kompisar  [happy] Fyra kompisar!
+15-hej-da-kaninen  [warm] Hej då, kaninen!
+16-hej-da-alla  [warm] Hej då, ekorren! Hej då, fågeln! Hej då, ankungen!
