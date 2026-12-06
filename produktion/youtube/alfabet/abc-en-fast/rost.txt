@@ -16,3 +16,4 @@ p-entill  [surprised] Oh! Another one!
 p-vilken  [curious] Which one doesn't belong?
 p-nu-dansar  [cheerful] Let's dance!
 p-hej-da-slut  [warm] Bye-bye! See you soon!
+n-vad-gor-kritan  [curious] Oh! What is the crayon doing?

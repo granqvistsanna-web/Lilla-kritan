@@ -219,6 +219,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Juicen (ABC) | [juice-abc.md](juice-abc.md) | Kritans ABC: J (recept 3) |
 | Lådan (ABC) | [lada-abc.md](lada-abc.md) | Kritans ABC: L (recept 3) |
 | Lövhögen (ABC) | [lovhog-abc.md](lovhog-abc.md) | Kritans ABC: L (recept 3) |
+| Stocken (ABC) | [stock-abc.md](stock-abc.md) | Kritans ABC: L (recept 3), engelska |
 | Lilla Kritans flagga | [flagga-kritan.md](flagga-kritan.md) | Gissa teckningen: avslutningen (A–E, Årstiderna) |
 | Enhörningen | [enhorning.md](enhorning.md) | Kritans ABC: E |
 | Eken | [ek.md](ek.md) | Kritans ABC: E |

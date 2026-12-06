@@ -27,7 +27,13 @@ const ell = (cx, cy, rx, ry) => `M${cx} ${cy - ry} C${cx + rx * .55} ${cy - ry} 
 const render = navigator.webdriver;
 // Datorrösten ligger kvar i platshallare/.
 const ROST = 'assets/ljud/roster/alfabet/abc-l-recept-3';
-const fil = n => `${ROST}/${n}.m4a`;
+// Engelska versionen (Tiny Crayon TV, 2026-12-06, förlaga för F–P): index.html?en (render.mjs --en → abc-l-recept-3-en.mp4), som E. Shanny (eleven_v4,
+// en fil per replik, en/rost.txt) i abc-l-recept-3-en/, de delade raderna ur abc-en-fast/ (EN_FAST), bokstavens toner (x-*) Clara. Utan ?en är allt som förut.
+const EN = new URLSearchParams(location.search).has('en');
+const EN_FAST = new Set(['p-hej-hej', 'p-kritan-ritar', 'n-ja-vad-kul', 'n-vad-ritar-nu', 'p-hmm', 'p-vem', 'p-vad-blir', 'n-kan-du-kritan', 'n-nu-ritar', 'n-busiga',
+  'p-engang', 'p-nuleker', 'n-titta-noga-1', 'n-dar-ar-den', 'p-entill', 'p-vilken', 'p-nu-dansar', 'p-hej-da-slut']);   // = abc-en-fast/rost.txt
+const EN_SOM = { 'p-hej-hej-kort': 'p-hej-hej' };   // L:s namn → abc-en-fast
+const fil = n => { if (!EN) return `${ROST}/${n}.m4a`; const f = EN_SOM[n] ?? n; return `assets/ljud/roster/alfabet/${EN_FAST.has(f) ? 'abc-en-fast' : 'abc-l-recept-3-en'}/${f}.m4a`; };
 const effekt = n => `assets/ljud/effekter/${n}/${n}-${n === 'jippi' ? 4 : 1}.m4a`;   // jippi-1 börjar mitt i ordet (hördes avklippt, Sanna 2026-11-30), jippi-4 är hel
 const langd = async (f, reserv) => {   // m4a-längden ur mvhd, som i gissa.js
   const r = await fetch('/' + f).catch(() => null); if (!r?.ok) return reserv;
@@ -97,6 +103,15 @@ const SAKER = {
       ['blad-3', iTeckning(lonn(230, 350, 85), ...LOV.slice(1)), '#E0761C', 11, 0.9],
       ['blad-4', iTeckning(lonn(640, 370, 90), ...LOV.slice(1)), '#C2401F', 11, 0.9]] },
 };
+if (EN) {   // engelska: lådan blir en stock (log, Sanna 2026-12-06): rekvisita/stock-abc, samma plats i berättelsen och samma kloss
+  // Urklippet 871 × 484, färgytan x 5–865, y 5–478, 460 högt i teckningens mått. Ändytan till höger: sömmen x ca 727–760, ringen kring (794, 246).
+  const STOCK = ['stock-abc/cut/stock-abc', 871, 484, 484 * 460 / 473, 250 + 6 * 460 / 473];
+  Object.assign(SAKER.lada, { bild: STOCK, platta: ['#E8A04A', 80, 760, 0.08], skuggaB: 380, fragaVid: 'ande',
+    streck: [['kontur', await kontur('rekvisita/stock-abc/cut/stock-abc', ...STOCK.slice(1)), '#7A4A22', 15, 5.0],
+      ['bark', iTeckning('M140 160 Q420 150 700 156 M90 362 Q390 356 690 350', ...STOCK.slice(1)), '#83532E', 11, 1.0],
+      ['ande', iTeckning('M762 18 Q716 242 762 468', ...STOCK.slice(1)), '#B07A45', 12, 0.7],
+      ['ring', iTeckning(ell(794, 246, 18, 98), ...STOCK.slice(1)), '#CFA06A', 10, 0.6]] });
+}
 const RIGG_SKALA = LS;
 
 // ---------- scenen ----------
@@ -262,9 +277,13 @@ const TAL = {
   // Olivia (L pratar bara med sin bokstav, och ljudar orden)
   'x-glad': 'Ell!', 'x-halsar': 'Ell-ell!', 'x-ja': 'Ell! Ell!', 'x-nej': 'Ell-ell!', 'x-undrar': 'Ell?', 'x-hejda': 'Ell! Ell!', 'p-l-l-lamm': 'L, l, lamm!', 'p-l-l-lada': 'L, l, låda!', 'p-l-l-lov': 'L, l, löv!',
 };
+if (EN) for (const f of ['abc-en-fast/rost.txt', 'abc-l-recept-3/en/rost.txt'])   // engelska texterna (rader.json, QA) ur rost-filerna
+  for (const [, n, x] of (await (await fetch(`/produktion/youtube/alfabet/${f}`)).text()).matchAll(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/gm))
+    for (const k of [n, ...Object.keys(EN_SOM).filter(k => EN_SOM[k] === n)]) if (k in TAL) TAL[k] = x;
 const D = Object.fromEntries(await Promise.all(Object.keys(TAL).map(async n => [n, await langd(fil(n), 1.5)])));
 // Talnivåns avvikelse från medianen (dB, mätt 2026-11-30): tysta repliker lyfts och starka sänks. Filerna är orörda; render.mjs har toppbegränsare.
-const LYFT_DB = { 'p-ko': 9.1, 'p-hmm': 7.0, 'p-vad-blir': 6.7, 'n-var-ar-lammet-1': 5.5, 'n-tre-pa-l': 1.5, 'n-vad-ritar-nu': 4.2, 'n-vad-sa-du': 4.1, 'n-var-ar-lammet-3': 4.1, 'p-inte-l': 3.6, 'n-var-ar-lammet-2': 3.1, 'p-hej-hej-kort': -4.4 };   // mätt 2026-12-05
+const TRE_EN = [0.05, 1.0, 2.04];   // "Lamb, log, leaves." (Shanny), orden mätta med silencedetect
+const LYFT_DB = EN ? {} : { 'p-ko': 9.1, 'p-hmm': 7.0, 'p-vad-blir': 6.7, 'n-var-ar-lammet-1': 5.5, 'n-tre-pa-l': 1.5, 'n-vad-ritar-nu': 4.2, 'n-vad-sa-du': 4.1, 'n-var-ar-lammet-3': 4.1, 'p-inte-l': 3.6, 'n-var-ar-lammet-2': 3.1, 'p-hej-hej-kort': -4.4 };   // mätt 2026-12-05
 const LJUD = [], sag = (t, n) => (LJUD.push({ t, fil: fil(n), vol: 2.5 * 10 ** ((LYFT_DB[n] ?? 0) / 20), tal: TAL[n] }), t + D[n]);
 const sagE = (u, n, paus = 0.3) => { A.mun.push([u, u + D[n]]); sag(u, n); return u + D[n] + paus; };   // C-märket säger något: munnen rör sig
 const fx = (t, n, vol = 0.8, mer = {}) => LJUD.push({ t, fil: effekt(n), vol, ...mer });
@@ -447,7 +466,8 @@ kanner(t + 0.8, t + 5, 'nyfiken', 'lyssnar');
 gissning(lada, 'vicka', 'gunga', 1.4, [1240, 560, 1.0], [1240, 600, 1.12]); fxf(lada.svar + 0.5, 'duns/duns-2', 0.6);
 kanner(lada.svar + 0.3, lada.svar + 2.4, 'jatteglad', 'hurra'); fxf(lada.svar + 0.6, BRUM(2), 0.8, { langd: 1.6, fade: 0.3 });
 const GOMD = [];   // [från, till]: lammet gömmer sig (hukar med armarna intill kroppen, så att inga klövar sticker ut)
-const LADA_P = [1600, 955 - 250 * 0.95, 0.95], GOM = [1600, 918 - 252 * 0.72, 0.72];   // lådan längst till höger; lammet bakom den, längre bort (mindre), så att armarna inte sticker ut
+const LADA_P = [EN ? 1500 : 1600, 955 - 250 * 0.95, 0.95], GOM = [EN ? 1320 : 1600, 918 - 252 * 0.72, 0.72];   // engelska: stocken är bredare, lammet gömmer sig nära dess vänstra ände
+const TITTA_UT = EN ? 160 : 150;   // tittut 1: så långt åt vänster att huvudet kommer fram vid kanten   // lådan längst till höger; lammet bakom den, längre bort (mindre), så att armarna inte sticker ut
 t = flytta(lada, t + 0.2, ...LADA_P, 1.2); fx(t - 1.2, 'swoosh', 0.4); lada.levande.push([t - 1.2, 'still']);
 { const a = t + 0.2, g1 = flytta(lamm, a, ...GOM, 3.0); lamm.levande.push([a, 'ga', g1 - 0.3]);
   sag(a + 0.4, 'n-kryper-bakom'); fxf(g1 - 0.2, 'lamm-hihi/lamm-hihi-2', 0.55, { langd: 1.2, fade: 0.3 });
@@ -456,13 +476,13 @@ kamTill(t - 0.2, 1240, 610, 1.3, 1.0);
 t = sag(t + 0.6, 'n-var-ar-lammet-1');
 lada.hopp.push(t + 0.5); fxf(t + 0.5, 'lamm-hihi/lamm-hihi-3', 0.5, { langd: 1.0, fade: 0.3 });   // ledtråd: lådan vickar, det fnissar bakom den
 t += 2.4;   // barnet letar
-{ const ut = [GOM[0] - 150, GOM[1], GOM[2]], sek = 0.45 + D['n-tittut-1'] + 0.9;
+{ const ut = [GOM[0] - TITTA_UT, GOM[1], GOM[2]], sek = 0.45 + D['n-tittut-1'] + 0.9;
   GOMD.at(-1)[1] = t + 0.1; flytta(lamm, t, ...ut, 0.45); lamm.luta.push([t, t + sek, -20]); kanner(t, t + sek, 'jatteglad');
   fx(t + 0.3, 'pling', 0.4); fxf(t + 0.35, BRUM(3), 0.8, { langd: 1.2, fade: 0.3 });
   t = sag(t + 0.45, 'n-tittut-1') + 0.5;
   t = flytta(lamm, t, ...GOM, 0.45) + 0.3; GOMD.push([t - 0.4, 0]); }
 t = sag(t, 'n-en-gang-till') + 1.4;
-{ const upp = [GOM[0], GOM[1] - 330, GOM[2]], sek = 0.4 + D['n-tittut-2'] + 1.1;
+{ const upp = [GOM[0], GOM[1] - (EN ? 190 : 330), GOM[2]], sek = 0.4 + D['n-tittut-2'] + 1.1;   // engelska: stocken är lägre än lådans flikar, bara huvudet och armarna kommer upp
   GOMD.at(-1)[1] = t + 0.05; flytta(lamm, t, ...upp, 0.4); kanner(t, t + sek, 'skrattar', 'hurra');
   fx(t + 0.3, 'pling', 0.4); fxf(t + 0.35, 'lamm-jippi/lamm-jippi-1', 0.7);
   t = sag(t + 0.45, 'n-tittut-2') + 0.7;
@@ -480,6 +500,7 @@ t = sag(t + 0.9, 'n-tack') + 0.2; kSvar(t, 'ja'); t += 1.2;
 lamm.levande.push([t, 'titta', t + 0.3 + D['n-nytt-stalle'] + 0.4, 'nyfiken', { rikt: 1, bada: 1 }]);
 t = sag(t + 0.3, 'n-nytt-stalle') + 0.4;
 KVISA.push(t); t = sag(t + 0.4, 'n-rita-nytt') + 0.4; kSvar(t - 0.2, 'ja'); t += 0.4;
+if (EN) { flytta(lada, t - 0.6, 1740, LADA_P[1], LADA_P[2], 1.0); fx(t - 0.6, 'swoosh', 0.3); }   // engelska: stocken glider åt höger, så att lövhögen får plats
 kanner(t + 0.8, t + 4.5, 'nyfiken', 'lyssnar');
 gissning(lov, 'vicka', 'gunga', 1.4, [1020, 600, 1.0], [1020, 600, 1.1]); fxf(lov.svar + 0.5, 'prassel-lov/prassel-lov-1', 0.8, { langd: 1.4, fade: 0.4 });
 kanner(lov.svar + 0.3, lov.svar + 2.4, 'jatteglad', 'hurra');
@@ -558,7 +579,8 @@ const VANTAR = [MUR[1][0] + 440, golvY(MS), MUR[1][2]];   // UDDA 1: ord 3 vänt
 lamm.toppT.push([u + 1.6, 1e9]);   // toppT: när klossen står ovanpå en annan (då lyfter den lite när den hoppar)
 const avTopp = (s, t0) => { if (s.toppT.length) s.toppT.at(-1)[1] = t0; };
 // Muren (recept 3, 2026-12-06): Malin säger de tre orden när muren står, varje kloss hoppar på sitt ord (samma tider som före discot)
-{ const t0 = u + 1.9; [lamm, lada, lov].forEach((s, i) => s.hopp.push(t0 + [0.05, 0.75, 1.35][i])); u = sag(t0, 'n-tre-pa-l') + 0.5; }
+const TRE_ORD = EN ? TRE_EN : [0.05, 0.75, 1.35];   // när varje ord börjar i n-tre-pa-l (engelska mätt 2026-12-06)
+{ const t0 = u + 1.9; [lamm, lada, lov].forEach((s, i) => s.hopp.push(t0 + TRE_ORD[i])); u = sag(t0, 'n-tre-pa-l') + 0.5; }
 // En runda: den udda dunsar ner överst till höger (sitt ljud), Malin säger alla orden, frågan i två led, pausen, svaret, och så
 // åker den ut. Första rundan säger Malin "Titta! En till."; andra rundan kan barnet leken. Tredje rundan (redan) står den udda
 // redan i muren, nere under en annan kloss, och vägen ut är en egen (vag).
@@ -647,7 +669,7 @@ fx(t + 0.8, 'swoosh', 0.5); fx(t + 1.68, 'duns', 0.4); t += 1.9;
 // "Alla börjar på bokstaven A.", sedan "Nu dansar vi!" och ett kort disco med 005:s discokula, mjuka ljusfläckar och klossar
 // som hoppar i takt, varannan på varannat slag. Inget blinkar, ingen kloss snurrar.
 kamTill(t, 960, 600, 1.12, 1.6);   // lite närmare
-[lamm, lada, lov].forEach((s, i) => s.hopp.push(t + [0.05, 0.75, 1.35][i])); t = sag(t, 'n-tre-pa-l') + 0.3;
+[lamm, lada, lov].forEach((s, i) => s.hopp.push(t + TRE_ORD[i])); t = sag(t, 'n-tre-pa-l') + 0.3;
 A.hopp.push(t + 0.2, t + D['p-alla-l'] - 1.0);
 t = sag(t, 'p-alla-l') + 0.4;
 for (const s of RADEN) s.hopp.push(t);
@@ -730,7 +752,8 @@ DISCO[1] = KULA.upp = 1e9;   // discot är på tills bokstäverna tar över bild
 // "Hej då! Vi ses!", G svarar jätteglatt (x-hejda, Sanna 2026-11-30: "a more happy F sound"), båda hoppar på varje G, och bokstäverna står kvar medan bilden tonar ut. Ingen musik efter sången.
 t = sang(SANG.slut) + 0.1;
 const HEJDA_HOPP = [];
-{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; A.mun.push([a + 0.15, a + 0.6], [a + 0.8, a + 1.3]); HEJDA_HOPP.push(a + 0.19 - MUSIK_DISCO, a + 0.84 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
+{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; const [m1, m2] = EN ? [[0.13, 0.57], [0.75, 1.23]] : [[0.15, 0.6], [0.8, 1.3]];   // engelska: Claras "Ell! Ell!", mätt i x-hejda
+  A.mun.push([a + m1[0], a + m1[1]], [a + m2[0], a + m2[1]]); HEJDA_HOPP.push(a + m1[0] + 0.04 - MUSIK_DISCO, a + m2[0] + 0.04 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
 const IRIS = [t, t + 1.1, t + 1.45, t + 1.95], UT = [t + 1.95, t + 2.35], DURATION = UT[1];   // kritirisen runt bokstavens ansikte och svart, sedan prenumerera-kortet (Sanna 2026-11-30)
 // Musiken i tre delar (Sanna 2026-11-18 kväll: den korta slingan hördes gå om): Gissa teckningens bädd medan kritan ritar,
 // Städa-radions sömlösa slinga (64 s) under leken och den funkiga tagningen (disco-funkig.m4a) i discot och till slutet.

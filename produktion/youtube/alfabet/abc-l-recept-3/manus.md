@@ -77,3 +77,11 @@ Rörelsen först, Malin 0,4–0,8 s efter. Frågor före. Märkets toner på sam
 - **Kontroll:** `krock.mjs` utan krockar; täta bilder (6/s) runt hoppet in i och ur lövhögen och när lammet går fram bakom lådan: inget går genom något.
 - **Feedback ABC-l3 (2026-12-06):** *"Lamm, låda, löv."* (`n-tre-pa-l`) hördes som "Löm" och är omgjord (v4, Malin, ny lyft 1,5 dB). I muren säger Malin *"Ha ha! Kritan släppte ner kon!"* (`n-kritan-kon`) i stället för "Busiga kritan!", eftersom kritan inte ritade något där (del 4 behåller "Busiga kritan!"). Olivias `x-nej` är omgjord glad och förvånad: `[surprised] Ell-ell!` (den gamla lät ledsen). Gamla filerna i röstmappens `aldre/`.
 - **Feedback 2, samma dag:** lammet syntes dåligt på den krämvita plattan och har nu en ljusblå (`#B5D9EE`, som kons gröna). Discot slås på rakt på första slaget utan toning (4:13: inget gult dis). L och l i lila gungar hälften så mycket.
+
+## Engelska (Tiny Crayon TV, 2026-12-06, förlaga för F–P)
+
+`index.html?en` (`render.mjs … --snabb --en` → `abc-l-recept-3-en.mp4`), svenska filmen orörd. Manus i `en/rost.txt` (Shanny, eleven_v4, en fil per replik i `assets/ljud/roster/alfabet/abc-l-recept-3-en/`), de delade raderna ur `abc-en-fast/` (`p-hej-hej-kort` spelar `p-hej-hej`). Bokstavens toner (`x-*`) är Clara som säger "Ell!" (originalet `produktion/ljud-original/roster/abc-l-en-2026-12-06/clara-l.mp3`).
+
+- **Orden:** lamb, **log**, leaves. Lådan (*box*) börjar inte på L, så på engelska ritar kritan en stock (Sanna 2026-12-06): `rekvisita/stock-abc`, ny Flow-bild, bara i `if (EN)`. Stocken står vid 1500, lammet gömmer sig bakom den vid 1320 och tittar fram vid vänstra änden (160 åt vänster) och sedan upp över stocken (190 upp, bara huvudet och armarna). Stocken glider till 1740 innan lövhögen ritas. Täta bilder runt gömningen och båda tittut: inget går genom något.
+- **Muren:** "Lamb, log, leaves." (klossarna hoppar på 0,05 / 1,0 / 2,04 s), "Uh-oh! What's the crayon doing?", "Ha-ha! The crayon dropped the cow!", "Which one doesn't start with L?", Claras `x-nej`, "Cow doesn't start with L.", "Bye, cow!".
+- **Discot:** instrumentalen som på svenska, samma tider. Hej då-munnen mätt i Claras `x-hejda`.

@@ -8,6 +8,8 @@
 
 **F:s tillägg (2026-11-30), i alla nya bokstäver:** danssången, frågan sent i teckningen, närbild på viskningen, märket som tittar på klossarna i muren, discokulan som snurrar och slutet där versalen och gemenen står på klossarna. Vad som redan finns i G och vad som tas ur F står i *Kopiera ur F*.
 
+**Sannas ändring 2026-12-06 kväll: bokstavssången "X säger …" (förlaga: B och C).** Discot kan gå på en kort sång med bokstavens ljud och de tre orden, *"B säger be, B säger be, björnen, bollen och ballongen"*, som tonas ut när bokstäverna står på klossarna. Den ersätter instrumentalen när det finns en sång för bokstaven. Se *Bokstavssången "X säger …"*.
+
 **Sannas ändringar 2026-12-06, i alla nya bokstäver (förlaga: L):** muren har en tydligare väg in för den udda (se *Muren, replik för replik*), och discot går på instrumentalen utan sång, i en enda bild med bokstäverna först i slutet, och kompisen dansar ett nytt steg per fras (se *Discot på instrumentalen*). A–J behåller sina sånger.
 
 **Sannas ändringar 2026-11-30 (kväll), i alla nya bokstäver:** den udda klossen landar inte alltid uppe till höger i muren (se *Den uddas plats byts*), och kompisen hoppar ur sin kloss på sångens första slag, så att den dansar ca 1,7 s längre innan bokstäverna tar över (se *Discot i sången*). Koden finns i G, H och I (`UDDA` och `UR`).
@@ -293,6 +295,58 @@ Förut kom den udda klossen från ingenstans, Malin sa *"Här kommer en kloss ti
 - Kritan ska synas efter sista strecket: `syns` i `rita()` gäller också `KVISA`-besök med sluttid. Ett besök kan ha egen plats (`[t0, t1, [x, y]]`). Kolla i en stillbild att kritan står bredvid den tomma platsen, inte vid bildkanten (kameran står på muren med zoom 1,3).
 - Koden: `runda()` i L (`forst`-grenen) och raden efter muren (`n-tre-pa-<b>`).
 
+## Bokstavssången "X säger …" (Sanna 2026-12-06, förlaga: `abc-b-recept-3/`, `abc-c-recept-3/`)
+
+**Sången.** Sanna gör den. Texten är samma mall i varje bokstav, med bokstavens ljud och de tre orden i den ordning Malin säger dem i muren:
+
+```
+(Instrumental intro)
+B säger be
+B säger be
+Björnen, Bollen och Ballongen
+B säger be
+B säger be
+Björnen, Bollen och Ballongen
+Hej då, B! Hej då, be!
+(Instrumental outro)
+```
+
+**Hej då i sången** (Sanna 2026-12-06: *"add goodbye too"*). Nya sånger slutar med en hej då-rad efter andra rundan. Klossarna kommer upp och alla vinkar på den (`sist` = första "Hej då"), märket sjunger med på "B" och "be" (lägg dem i `eko`), och toningen börjar efter raden. **Ingen Malin-hej då** efter sången (Sanna 2026-12-06: *"no malin hejdå"*, `utanHejda`): sångens hej då och bokstavens eget (`x-hejda`) räcker. B:s och C:s tagningar (6/12) har ingen hej då-rad; där vinkar de på slag 42 som förut.
+
+Filen läggs som `assets/ljud/musik/abc-sang/hej-<b>-<n>.m4a` (B: `hej-b-3.m4a`, C: `hej-c-2.m4a`). Tagningarna är ca 110 BPM med block om 16 slag, sången börjar redan efter ca 1 s (introt är nästan inget) och slutar efter två rundor, ca 18,5 s. Resten (ca 20 s) är instrumental.
+
+**Kortare och tonas ut** (Sanna 2026-12-06: *"can be shorter"*, *"song can fade out"*). Här, och bara här, klipps tagningen: den spelas till `langd` (ca 25,5 s) och tonas ut på 1,5 s (`fade`). Bokstäverna tar över när sången slutar, klossarna kommer upp fyra slag senare, och efter toningen säger bara bokstaven hej då (`x-hejda`), inte Malin.
+
+**Mät varje tagning.** Skilj sången från musiken med demucs (`uvx --python 3.11 --with "torch<2.6" --with "torchaudio<2.6" --with soundfile --from demucs demucs -d cpu --two-stems=vocals`; utan `-d cpu` stoppar MPS) och leta pauserna i rösten med `silencedetect` (−38 dB, 0,25 s). Whispers ordtider är opålitliga på sång: de hamnar 0,2–0,5 s fel, och efter sången hittar den på text. Använd whisper bara för att se vilket ord som är vilket. Tempo och första slaget mäts ur instrumentaldelen.
+
+**`SANG_SAGER`**, sångens egna sekunder. Svenska använder den; engelska behåller `SANG_HOPP` (den gamla sångens tider, utslagna på instrumentalen):
+
+```js
+const SANG_SAGER = { fil: 'assets/ljud/musik/abc-sang/hej-b-3.m4a', langd: 25.5, fade: 1.5, slut: 25.5, vol: 0.95, forsta: 0.186, ord: [5.52, 6.68, 8.05],
+  hopp: [12.95, 13.99, 16.75], heja: [20.80, 21.35, 21.89], sist: 22.97, gunga: [9.95, 12.9], paus: 9.4, eko: [1.27, 2.07, 3.44, 4.48, 9.95, 10.75, 11.9, 12.76],
+  lila: 34, bokstav: 19.17, gemen: 19.72, intro: 5.0, vid: 18.2, tystaHej: true, utanDansRepl: true, utanHejda: true };
+const SANG = EN ? SANG_HOPP : SANG_SAGER;
+const SLAG = EN ? 60 / 108 : SANG.forsta ? 60 / 110.6 : 60 / 108;   // tagningens tempo
+// TAKT0 = SANG.forsta, och slag(k) = sang(SANG.forsta + k * SLAG), så att dansen ligger på tagningens slag
+```
+
+| Sången | Bild | Fält |
+|---|---|---|
+| "B säger be" × 2 (ca 1,2–5 s) | kompisen dansar, lugn inåkning; märket i hörnet sjunger på varje "B" och "be" | `eko`, `intro` |
+| "björnen, bollen och ballongen" (runda 1) | **bilden på orden**: var och en hoppar på sitt ord. Kompisens tomma kloss har den andra klossen ovanpå, så den hoppar med (annars krock) | `ord` |
+| mellan rundorna | klossarna snurrar en i taget | `paus` |
+| "B säger be" × 2 (runda 2) | närbild på den som dansar | `gunga` |
+| "björnen, bollen och ballongen" (runda 2) | klossarna hoppar, kompisen hoppar in i sin kloss (helst på sitt eget ord), pyramiden står på sista ordet eller nästa block | `hopp` |
+| när sången slutar (slag 34) | lila, versalen hoppar, gemenen poppar upp | `lila`, `bokstav`, `gemen`, `vid` |
+| slag 38–40, 42 | bokstäverna hoppar; klossarna kommer upp (`VAN_T`) | `heja`, `sist` |
+| ca 24–25,5 s | sången tonas ut, sedan bokstavens hej då (ingen Malin) | `langd`, `fade`, `slut`, `utanHejda` |
+
+- **Ingen gul bild** mitt i (tom plats i `FDANS` när `SANG.gult` saknas), som i *Discot på instrumentalen*.
+- **Märket sjunger bara där bokstaven sjungs** (`eko`). Sången har inga "hej" på slutet, så `tystaHej` stänger av munnen på `heja` och `sist`; märket hoppar bara.
+- **Ingen Malin-replik under sången.** *"…n dansar!"* låg på första "B säger be" och är borta (`utanDansRepl`).
+- **Kontroll:** `krock.mjs` (B:s första prov krockade på "björnen", 224,7 s), täta bilder runt pyramiden, och lyssna på toningen.
+- **Rena hoppet ur muren:** `hopp[2]` minus de två slagen mellan klossarna måste ligga efter `hopp[1]`, så att klossen ovanpå kompisens kloss står kvar när kompisen hoppar in (C: `hopp: [13.4, 15.2, 17.70]`).
+
 ## Discot på instrumentalen (2026-12-06, förlaga: L)
 
 **Ingen danssång i nya bokstäver.** Discot går på `assets/ljud/musik/disco-funkig.m4a` (98,35 BPM, 20,76 s), samma i alla bokstäver. Ingen ElevenLabs Music, inga `hej-<b>.m4a`. Bokstaven sjunger inte: märket i hörnet hoppar bara på fraserna.
@@ -390,6 +444,40 @@ Hej, hej, hej Ghé!
 **Jublet på slutet är `jippi-4`** (Sanna 2026-11-30: *"the yay on end sounds a bit clipped"*): `jippi-1` börjar mitt i ordet. `effekt()` i scenen väljer `jippi-4` överallt. Lyssna på hela jublet i QA: det ska ha en ansats, klinga ut av sig självt och vara slut före svart.
 
 Replikerna `n-allt-for-idag`, `n-vad-kul` och snurr-replikerna behövs inte.
+
+## Engelska F–P (förlaga: L)
+
+Engelska versionen (Tiny Crayon TV) görs i samma scen: `index.html?en`, `abc-<b>-recept-3-en.mp4`, svenska filmen och dess filer orörda. L gjordes först (2026-12-06) och de andra kopierar den. Bara bokstäver som är godkända på svenska (`engelska-bara-godkanda`).
+
+**Röster.** Shanny berättar (eleven_v4, standardrösten i `verktyg/eleven-repliker.py`, en fil per replik), Clara är bokstaven. Manus i `<scen>/en/rost.txt` med bara de repliker som inte finns i `abc-en-fast/rost.txt`; filerna i `assets/ljud/roster/alfabet/abc-<b>-recept-3-en/`. Kör `python3 verktyg/eleven-repliker.py <scen>/en/rost.txt <röstmapp> --sprak en` (`--bara` filtrerar på prefix, `n-`/`p-`, inte på rad: vill du göra om en replik, lägg den i en egen fil). Bokstavens toner: en Clara-tagning (`2OEeJcYw2f3bWMzzjVMU`) `[happy] Ell! ... [warm] Ell-ell! ... [happy] Ell! Ell! ... [curious] Ell? ... [surprised] Ell-ell!` (nej glad och förvånad, som på svenska), originalet i `produktion/ljud-original/roster/abc-<b>-en-<datum>/`, klippt med `abc-en-fast/klipp-toner.py`. L: 46 repliker och 6 toner, whisper hörde alla rätt (bokstaven hörs som "L"/"Elle").
+
+**Engelska repliker** (naturlig amerikansk engelska, korta utrop till djuret, aldrig rak översättning, inga djurnamn). L:s rader går att kopiera med bokstav och ord bytta:
+
+| Svenska | Engelska (L) |
+|---|---|
+| Bokstaven Ell! · Hej på dig, Ell! · Ska vi leka tillsammans, Ell? | The letter L. · Hi, L! · Do you want to play, L? |
+| Ett lamm! · Lamm börjar på Ell! · Hej hej, lammet! | A lamb! · Yes! Lamb starts with L! · Hello, little lamb! |
+| Vad säger du, lammet? · Ska det börja på Ell? | What's that, little lamb? · Oh! It has to start with L? |
+| Ko? · Oj, en ko! · Ko börjar inte på Ell. · Hej då, kon! | A cow? · It's a cow! · Cow doesn't start with L. · Bye, cow! |
+| Ett gömställe på Ell, tack! | A hiding place that starts with L, please! |
+| Låda/Löv börjar också på Ell! | Log/Leaves start(s) with L, too! |
+| Muren: Lamm, låda, löv. · Oj! Vad gör kritan? · Ha ha! Kritan släppte ner kon! · Vilken börjar inte på Ell? | Lamb, log, leaves. · Uh-oh! What's the crayon doing? · Ha-ha! The crayon dropped the cow! · Which one doesn't start with L? |
+| Alla tre börjar på Ell! · Titta, lammet dansar! | They all start with L! · Dance, lamb, dance! |
+
+`n-vad-gor-kritan` är samma text i alla bokstäver: kopiera L:s fil. *"Hej hej!"*, *"Titta! Kritan ritar en bokstav."*, *"Hmm."*, *"Vem är det?"*, *"Vad blir det?"*, *"Busiga kritan!"*, *"Vi provar igen!"*, *"Nu leker vi …"*, *"Titta noga …"*, *"Där är …!"*, *"Nu blir det disco!"* och *"Hej då! Vi ses!"* är `abc-en-fast`.
+
+**Orden.** Välj engelska ord på bokstaven som passar berättelsen och bilderna. Börjar en bild inte på bokstaven på engelska: fråga Sanna. I L blev lådan (*box*) en stock (*log*), en ny Flow-bild (`rekvisita/stock-abc`, 0 krediter) som bara används på engelska (Sanna 2026-12-06). Behövs en ny bild: visa Sanna den innan den går in i scenen.
+
+**Koden** (L, sök på `EN`):
+- Överst: `EN`, `EN_FAST` (= `abc-en-fast/rost.txt`), `EN_SOM` (scenens namn → `abc-en-fast`, L: `p-hej-hej-kort` → `p-hej-hej`) och `fil()`, som väljer `abc-en-fast/` eller `abc-<b>-recept-3-en/`.
+- `TAL` får de engelska texterna ur båda rost-filerna (en `fetch` före `D`), så att `rader.json` och QA har engelskan.
+- `LYFT_DB = EN ? {} : {…}`: Shannys filer är redan jämna (toppen −3 dBFS var).
+- `TRE_ORD`: när varje ord börjar i `n-tre-pa-<b>`, mätt med `silencedetect` (L: 0,05 / 1,0 / 2,04 s; svenska 0,05 / 0,75 / 1,35). Klossarna hoppar på sina ord i muren och före discot.
+- Hej då-munnen mätt i Claras `x-hejda` (L: 0,13–0,57 och 0,75–1,23 s efter `p-hej-da-slut`).
+- En ny bild går in med `Object.assign(SAKER.<namn>, { bild, platta, skuggaB, fragaVid, streck })` i `if (EN)` direkt efter `SAKER`, och platserna som beror på bildens storlek får `EN ?`-värden (L: stocken vid 1500, lammet bakom vid 1320, tittut 2 bara 190 upp, stocken glider till 1740 innan lövhögen ritas).
+- **Discot** går redan på instrumentalen utan sång: samma tider, ingen ändring.
+
+**Rendering och kontroll.** `bash verktyg/rendera-plats.sh node avsnitt/020-grisen-badar/scener/render.mjs <scen> --snabb --en` (alfabetets `render.mjs` har ingen `--snabb`, så `render-delat.mjs --snabb` går inte), sedan `bash satt-ihop.sh abc-<b>-recept-3 --en` (prenumerera-kortet på engelska), `bash verktyg/qa-film.sh` och whisper `-l en` på muren. Stillbilder ur scenen med Playwright: `seek(0)` först, annars kan kritans A-drag kasta fel vid ett hopp mitt in. Uppladdning: `python3 verktyg/feedback.py video ABC-<b>3-en <film> --status granska`.
 
 ## Ny bokstav
 

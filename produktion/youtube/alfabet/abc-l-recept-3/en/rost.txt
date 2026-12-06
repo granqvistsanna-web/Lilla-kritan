@@ -1,0 +1,46 @@
+p-bokstaven-l  [warm] The letter L.
+n-hej-l  [happy] Hi, L!
+n-ska-vi-leka  [curious] Do you want to play, L?
+p-lamm  [happy] A lamb!
+p-l-l-lamm  [playful] L, l, lamb!
+p-lamm-l  [happy] Yes! Lamb starts with L!
+n-hej-lammet  [happy] Hello, little lamb!
+n-vill-tittut  [happy] The lamb wants to play peekaboo!
+n-gomstalle  [warm] It needs a hiding place.
+n-rita-gomma  [playful] Crayon, can you draw something to hide behind?
+n-vad-sa-du  [curious] What's that, little lamb?
+n-maste-l  [curious] Oh! It has to start with L?
+p-ko  [curious] A cow?
+p-en-ko  [surprised] It's a cow!
+n-ko-gomma  [playful] The cow doesn't want to play peekaboo!
+p-ko-inte  [playful] Cow doesn't start with L.
+p-hej-da-kon  [warm] Bye, cow!
+n-gomstalle-pa-l  [playful] A hiding place that starts with L, please!
+p-lada  [happy] A log!
+p-l-l-lada  [playful] L, l, log!
+p-ocksa-lada  [happy] Log starts with L, too!
+n-kryper-bakom  [playful] Quick, little lamb! Hide!
+n-var-ar-lammet-1  [curious] Where's the lamb?
+n-tittut-1  [happy] Peekaboo! There you are!
+n-en-gang-till  [playful] Again!
+n-tittut-2  [happy] Peekaboo!
+n-tack  [happy] Thank you, crayon!
+n-nytt-stalle  [curious] Now the lamb wants a new hiding place.
+n-rita-nytt  [playful] Crayon, draw a new hiding place!
+p-lov  [happy] Leaves!
+p-l-l-lov  [playful] L, l, leaves!
+p-hog-lov  [happy] A big pile of leaves!
+p-ocksa-lov  [happy] Leaves start with L, too!
+n-hoppar-i  [playful] Wheee! Into the leaves!
+n-var-ar-lammet-2  [curious] Where's the lamb now?
+n-tva-oron  [playful] I see two ears!
+n-tittut-3  [happy] Peekaboo!
+n-loven-flyger  [happy] Look! The leaves are flying!
+n-glad  [warm] Peekaboo is so much fun!
+n-var-ar-lammet-3  [curious] Where's the lamb now?
+n-vad-gor-kritan  [curious] Uh-oh! What's the crayon doing?
+n-kritan-kon  [laughs] Ha-ha! The crayon dropped the cow!
+p-inte-l  [curious] Which one doesn't start with L?
+n-tre-pa-l  [warm] Lamb, log, leaves.
+p-alla-l  [happy] They all start with L!
+n-lammet-dansar  [cheerful] Dance, lamb, dance!
