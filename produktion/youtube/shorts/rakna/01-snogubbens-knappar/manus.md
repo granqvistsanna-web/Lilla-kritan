@@ -11,7 +11,26 @@ Första provet av den nya räkneformen (Sanna 2026-12-05: *"current räkna is to
 | 3 · Röst | Omgång 4 (5/12 natt, Sanna ja till replikerna): 26 *"Hur många fåglar?"* och 27 *"Och en till …"*, en fil per replik med `eleven-repliker.py` (v4, Malin), whisper hör *"Hur många fåglar?"* och *"Och en till."* ([`rost-4.txt`](rost-4.txt)). 15 repliker i tagning 1; tagning 2 (5/12, Sanna ja): 8 nya, intro och fåglarna, v4, delad vid pauserna (18, 22, 23 klippta för hand). Räkneorden för fåglarna är 02–06 igen. Omgång 3 (5/12 kväll): 24 "Hur många knappar ska snögubben få?" och 25 "Hej då, kaninen! Hej då, fåglarna!" (snöflingornas två repliker spelades in men togs bort med snöflingorna), en fil per replik med `eleven-repliker.py`, whisper rätt på alla fyra | [`rost.txt`](rost.txt), [`rost-2.txt`](rost-2.txt), [`rost-3.txt`](rost-3.txt), `produktion/ljud-original/roster/rakna-snogubbens-knappar/malin-tagning-2.mp3` |
 | 4 · Ljud | – bara befintliga (kaninens familj, `pop`, `glimt`, `krita-ritar`, `vinterljud-2`) | |
 | 6a · Stillbilder | omgång 4 kollade av Claude (se nedan). Omgång 3 (5/12 kväll): fåglarna landar och räknas i trädet (närbild), hej då med kaninen och fåglarna i bild, "Hur många knappar ska snögubben få?" före ritandet, närbilder i introt, snöhögen med knappen längre bort, lätt snöfall, fyra granar till. Snöflingorna att räkna provades och togs bort ("not very clear"). Omgång 2 (16:9, intro, räknaren, fåglarna) var godkänd | `scen/` |
-| 6b · Förhandsvisning | ⏳ väntar på Sanna: omgång 6, `--snabb`, 135,7 s (se *Omgång 6*). Tidigare: omgång 4, 16:9 `--snabb`, 110,3 s, första räkningen (rad `rita`) börjar 29,1 s. Förra versionen i `scen/aldre/scen-fore-ideer.mp4`. Omgång 3: ca 100 s, kaninens ljud ett i taget (aldrig ovanpå varandra eller under Malin). Omgång 2 (85,4 s) var godkänd | `scen/scen.mp4`, `scen/scen-qa.jpg` |
+| 6b · Förhandsvisning | ⏳ väntar på Sanna: omgång 11, `--snabb` (se *Omgång 11*). Tidigare: omgång 4, 16:9 `--snabb`, 110,3 s, första räkningen (rad `rita`) börjar 29,1 s. Förra versionen i `scen/aldre/scen-fore-ideer.mp4`. Omgång 3: ca 100 s, kaninens ljud ett i taget (aldrig ovanpå varandra eller under Malin). Omgång 2 (85,4 s) var godkänd | `scen/scen.mp4`, `scen/scen-qa.jpg` |
+
+## Omgång 11 (6/12): nytt ledset kaninljud, putsning efter djup QA
+
+Sanna 6/12 (feedback på omgång 10, 1:20): *"improve sad sound, create new sad bunny sound"*, och djup QA med putsning.
+
+- **Nytt ledset ljud:** `kanin-ledsen-1` är nu genererat i ElevenLabs (4 tagningar, prompt i `assets/ljud/effekter/README.md`): ett mjukt "aww" i kaninens röst som sjunker, 0,8 s, i stället för det sänkta *mmm*. Det kommer när kaninen nickar (0,25 s senare än förut), volym 0,55.
+- **Öronen hänger** när kaninen är ledsen med fågeln (manuset sa hängande öron, men de stod upp).
+- **Pipan försvann en kort stund** i början av närbilden där kaninen blåser: tassen gömde sig bakom kroppen när den bytte till framsidan (riggens byte), vilket syntes i närbilden. Nu börjar närbilden med tassen redan framför kroppen och för pipan till munnen, och ingen glidning från förra raden över klippet.
+- QA: `qa-film.sh` och `qa-scen.py` utan anmärkningar på omgång 10 (inget svart, fruset, tyst, ingen avklippt röst).
+
+## Omgång 10 (6/12): ledset ljud, chockad kanin, pipan i tassen, tydligare pip
+
+Sanna 6/12 (feedback på omgång 9): ledset ljud för kaninen (1:20), kaninen ser chockad ut (1:42), bättre grepp om pipan och blåsmun (1:56), tydligare fågelljud (2:03).
+
+- **Ledset ljud:** när kaninen blir ledsen med fågeln hörs ett litet ledset *mmm* (`kanin-ledsen/kanin-ledsen-1`, gjort ur `kanin-ny-mmm-2`: sänkt och fallande, lite vibrato; inget genererat).
+- **Chockad:** på *"Kan du pipa, kaninen?"* blir kaninen chockad (jag?!) i 1,4 s: stora ögon, höjda bryn, o-mun, öronen upp, ett litet ryck och tassarna mot magen, med kaninens frågande ljud (`kanin-ny-fragande-2`). Sedan försöket som förut.
+- **Pipan i tassen:** när kaninen tagit pipan sitter den i tassen som riggens sak (som muggen i 022): tassen kommer fram framför kroppen och håller pipan underifrån, så att den röda kroppen syns, och förs till munnen. Blåsmun: liten rund mun, kniptade ögon och kinderna blåses upp på varje pip. Efteråt håller kaninen pipan framför magen.
+- **Pipen långt bort:** klara `fagel-pip-1` och `-2`, starkare, i stället för det svaga `fagel-pip-4`.
+- Filmen blir 1,4 s längre.
 
 ## Omgång 9 (6/12): kaninen bryr sig om fågeln, mjukare rörelser
 

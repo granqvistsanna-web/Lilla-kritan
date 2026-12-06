@@ -64,11 +64,13 @@ export const LED = { m1: 1.0 }; LED.nick = LED.m1 + L(30) + 0.4; LED.pip = LED.n
 export const ROP = { m1: 0.3 }; ROP.krr = ROP.m1 + L(32) + 0.8; ROP.krr2 = ROP.krr + 0.9 + 0.8; ROP.m2 = ROP.krr2 + 0.9 + 0.8; ROP.m3 = ROP.m2 + L(51) + 0.8;
 // kanin: "Kan du pipa, kaninen?", kaninen tassen vid munnen, laddar och försöker: ett kaninljud, fågeln hoppar till, "Det låter som en kanin!", kaninen fnissar
 // omgång 9: först tröstar kaninen fågeln (lutar sig mot den och sträcker fram tassen, fågeln lyfter huvudet lite), sedan frågan
-export const KRP = { trost: 0.3 }; KRP.m0 = KRP.trost + 2.4; KRP.rop = KRP.m0 + L(58) + 1.0; KRP.m = KRP.rop + 1.7; KRP.fniss = KRP.m + L(34) + 0.2;
+// omgång 10 (Sanna 6/12 "bunny look shocked"): på frågan blir kaninen chockad (jag?!), stora ögon och öronen upp, en stund, sedan försöket
+export const KRP = { trost: 0.3 }; KRP.m0 = KRP.trost + 2.4; KRP.chock = KRP.m0 + L(58) + 0.1; KRP.rop = KRP.chock + 1.9; KRP.m = KRP.rop + 1.7; KRP.fniss = KRP.m + L(34) + 0.2;
 // pipa: kritan kommer och ritar en liten röd pipa bredvid kaninen, "Kritan ritar en pipa!" medan den ritas, kaninen tar den
 export const PIP = { b: 0.5, glid: 0.25, rit: 1.3, fyll: 0.3 }; PIP.f0 = PIP.b + PIP.glid + PIP.rit; PIP.f1 = PIP.f0 + PIP.fyll; PIP.m = PIP.b + PIP.glid + 0.5; PIP.ta = PIP.f1 + 0.6;
 // blasa: närbild, kaninen tar pipan till munnen och blåser pip-pip (pipan skakar, ljudbågar), klipp ut: fågeln piggnar till, "Pip-pip! Den låter som en fågel!"
-export const BLA = { upp: 0.6, pip: [1.1, 1.75], ut: 2.6 }; BLA.piggna = BLA.ut + 0.3; BLA.ner = BLA.ut + 0.6; BLA.m = BLA.ut + 0.9;
+// omgång 10: tassen fram med pipan (0–0,8 s), till munnen (0,6–1,05), blåser
+export const BLA = { mun: 0.6, pip: [1.5, 2.15], ut: 3.0 }; BLA.piggna = BLA.ut + 0.3; BLA.ner = BLA.ut + 0.6; BLA.m = BLA.ut + 0.9;
 // svar: tyst en stund, två pip långt borta med små ljudbågar från trädet, kaninen spetsar öronen, fågeln tittar dit, "Oj! Någon svarar!"
 export const SVR = { pip: 1.4, pip2: 2.5 }; SVR.m = SVR.pip2 + 0.67 + 0.7;
 // familj: klipp till trädet. Fyra fåglar landar mjukt en i taget (var och en piper när den landar), "Där kommer kompisarna!" efter den första;
@@ -111,17 +113,17 @@ export const RADER = [
   { id: 'fagel', d: FAG.svar + 1.7, malin: [[28, FAG.m1], [57, FAG.m2]],
     ljud: [['vingflax/vingflax-1', FAG.in, 0.35], ['glimt/glimt-1', FAG.satt, 0.45], ['vingflax/vingflax-2', FAG.hopp, 0.25], [FPIP(3), FAG.pip, 0.3], ['kanin-ny/kanin-ny-hej-2', FAG.svar]],
     bild: 'Samma bild. En liten blå fågel flyger in från vänster med knappen i fötterna. "Oj, vem är det?" Den trycker dit knappen (glimt), hoppar upp på snögubbens vänstra pinnarm och piper. "Fågeln hittade knappen! Tack, fågeln!" Kaninen vinkar och säger hej' },
-  { id: 'ledsen', d: LED.m2 + L(50) + LUFT, malin: [[30, LED.m1], [50, LED.m2]], ljud: [['fagel-ledsen/fagel-ledsen-1', LED.pip, 0.4]],
+  { id: 'ledsen', d: LED.m2 + L(50) + LUFT, malin: [[30, LED.m1], [50, LED.m2]], ljud: [['fagel-ledsen/fagel-ledsen-1', LED.pip, 0.4], ['kanin-ledsen/kanin-ledsen-1', LED.kan + 0.75, 0.55]],   // omgång 11 (Sanna 6/12 "create new sad bunny sound"): nytt ElevenLabs-ljud, ett mjukt fallande "aww" i kaninens röst (förut ur kanin-ny-mmm-2, sänkt)
     bild: 'Närbild på fågeln: den kryper ihop, huvudet ner, ledsna bryn, halvslutna ögon. "Är fågeln ledsen?" Den nickar och svarar med ett litet ledset piip, en tår. Klipp ut till kaninen och fågeln: kaninen blir ledsen med fågeln, lutar sig mot den med tassarna mot magen och nickar sakta. Klipp till det tomma trädet: "Fågeln är ensam. Den vill ha sina kompisar."' },
   { id: 'ropa', d: ROP.m3 + L(52) + LUFT, malin: [[32, ROP.m1], [51, ROP.m2], [52, ROP.m3]], ljud: [['fagel-sprucket/fagel-sprucket-1', ROP.krr, 0.55], ['fagel-sprucket/fagel-sprucket-1', ROP.krr2, 0.32]],
     bild: 'Närbild på fågeln. "Ska du ropa på dem?" Fågeln sträcker på sig och försöker pipa: det spricker till ett hest krr. Försöker igen: ännu mindre. Den sjunker ihop. "Oj! Fågeln kan inte pipa." "Den har ont i halsen."' },
-  { id: 'kanin', d: KRP.fniss + 1.6, malin: [[58, KRP.m0], [34, KRP.m]], ljud: [['kanin-ny/kanin-ny-hej-3', KRP.rop], ['kanin-ny/kanin-ny-fniss-4', KRP.fniss]],
+  { id: 'kanin', d: KRP.fniss + 1.6, malin: [[58, KRP.m0], [34, KRP.m]], ljud: [['kanin-ny/kanin-ny-fragande-2', KRP.chock + 0.25], ['kanin-ny/kanin-ny-hej-3', KRP.rop], ['kanin-ny/kanin-ny-fniss-4', KRP.fniss]],
     bild: 'Snögubben, fågeln och kaninen. Kaninen tröstar fågeln: lutar sig mot den och sträcker fram tassen, fågeln lyfter huvudet lite. "Kan du pipa, kaninen?" Kaninen sätter tassen vid munnen, laddar, sträcker på sig och försöker: ett kaninljud. Fågeln hoppar till. "Det låter som en kanin!" Kaninen fnissar' },
   { id: 'pipa', d: Math.max(PIP.m + L(35), PIP.ta + 0.5) + 0.6, malin: [[35, PIP.m]], ljud: [['glimt/glimt-1', PIP.f0 + 0.05, 0.45]],
     bild: 'Närbild på kaninen. Kaninen tittar upp, kritan kommer och ritar en liten röd pipa bredvid den. "Kritan ritar en pipa!" Kaninen tar pipan' },
   { id: 'blasa', d: BLA.m + L(36) + LUFT, malin: [[36, BLA.m]], ljud: [['pip/pip-1', BLA.pip[0], 0.9], ['pip/pip-1', BLA.pip[1], 0.9]],
     bild: 'Närbild på kaninen och pipan: pipan till munnen, kaninen blåser pip-pip, pipan skakar och små ljudbågar går ut. Klipp ut (nara): fågeln piggnar till och tittar upp. "Pip-pip! Den låter som en fågel!"' },
-  { id: 'svar', d: SVR.m + L(37) + LUFT, malin: [[37, SVR.m]], ljud: [['fagel-pip/fagel-pip-4', SVR.pip, 0.3], ['fagel-pip/fagel-pip-4', SVR.pip2, 0.38]],
+  { id: 'svar', d: SVR.m + L(37) + LUFT, malin: [[37, SVR.m]], ljud: [['fagel-pip/fagel-pip-1', SVR.pip, 0.6], ['fagel-pip/fagel-pip-2', SVR.pip2, 0.7]],   // omgång 10 (Sanna 6/12 "more clear bird sound"): klara pip, inte det svaga fagel-pip-4
     bild: 'Samma. Tyst en stund … två pip långt borta, små ljudbågar från trädet i bildens kant. Kaninen spetsar öronen, fågeln sträcker på sig mot ljudet. "Oj! Någon svarar!"' },
   { id: 'familj', d: FAM.fem + L(23) + LUFT, malin: [[54, FAM.m], ...FAM.ord.map((o, i) => [RAKNA[i], o]), [23, FAM.fem]],
     ljud: [['vingflax/vingflax-2', 0.15, 0.3], ...FAM.land.map((l, j) => [FPIP(j), l, 0.32]), ['vingflax/vingflax-3', FAM.bla0, 0.3], ['fagel-pip/fagel-pip-5', FAM.blaLand, 0.3],
