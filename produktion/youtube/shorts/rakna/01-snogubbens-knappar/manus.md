@@ -13,6 +13,42 @@ Första provet av den nya räkneformen (Sanna 2026-12-05: *"current räkna is to
 | 6a · Stillbilder | omgång 4 kollade av Claude (se nedan). Omgång 3 (5/12 kväll): fåglarna landar och räknas i trädet (närbild), hej då med kaninen och fåglarna i bild, "Hur många knappar ska snögubben få?" före ritandet, närbilder i introt, snöhögen med knappen längre bort, lätt snöfall, fyra granar till. Snöflingorna att räkna provades och togs bort ("not very clear"). Omgång 2 (16:9, intro, räknaren, fåglarna) var godkänd | `scen/` |
 | 6b · Förhandsvisning | ⏳ väntar på Sanna: omgång 6, `--snabb`, 135,7 s (se *Omgång 6*). Tidigare: omgång 4, 16:9 `--snabb`, 110,3 s, första räkningen (rad `rita`) börjar 29,1 s. Förra versionen i `scen/aldre/scen-fore-ideer.mp4`. Omgång 3: ca 100 s, kaninens ljud ett i taget (aldrig ovanpå varandra eller under Malin). Omgång 2 (85,4 s) var godkänd | `scen/scen.mp4`, `scen/scen-qa.jpg` |
 
+## Omgång 7 (förslag 6/12): lugnare tempo, vinden tar en knapp, fågeln hittar den
+
+Sanna 6/12 (feedback på omgång 6): gnistorna på snögubben är för mycket, kameran ska röra sig lite och långsammare (0:13); putsa manuset (0:15); *"Sen är snögubben klar"* låter fortfarande konstigt (0:33); vinden kan blåsa bort sista knappen (0:50); fågeln tydligare ledsen (1:02) och svara *piip* (1:08); tydligare manus (1:26); bättre animation när kaninen håller och blåser i pipan, närmare bild, och ljudet syns från pipan (1:32–1:33); tempot för snabbt, mer tid för reaktioner (1:36); tydligare att någon svarar (1:42); ingen stor studs när fåglarna landar (1:44); räkna *"en"*, inte *"ett"* (1:53); upprepa fem fåglar och fem knappar (2:01); *"Nu är fågeln med sina kompisar"* (2:04).
+
+**Vad som ändras**
+
+- **Inga glimtar på snögubben.** Kameran glider långsamt till varje sak när den sägs (halsduken, armarna, moroten, ögonen) och stannar en stund. Armarna vickar och ögonen blinkar som förut.
+- **"Sen är snögubben klar" bort.** *"Just det! Knappar av stenar."* och sedan direkt *"Hur många knappar ska snögubben få?"*.
+- **Räkningen med "en":** *"En. Två. Tre. Fyra. Fem."* både för knapparna och fåglarna (en knapp, en fågel). Ny fil för *"En."*.
+- **Vinden tar den femte knappen, fågeln kommer med den.** Efter *"Fem knappar!"* blåser en vindpust (snö yr), den femte knappen lossnar och rullar bort ut ur bild, snögubben ser förvånad ut. *"Oj! Knappen blåste bort!"* Paus. Fågeln flyger in med knappen i näbben, *"Oj, vem är det?"*, sätter dit den och landar på armen. *"Fågeln hittade knappen! Tack, fågeln!"* Kaninen klappar. Då har fågeln ett skäl att vara där, och knapparna räknas inte om.
+- **Fågeln tydligt ledsen:** huvudet ner, vingarna hänger, ögonen halvslutna med ledsna bryn, den sjunker ihop längre och sitter stilla. På *"Är fågeln ledsen?"* nickar den och svarar med ett litet ledset *piip*.
+- **Fågeln kan inte pipa, tydligare:** på *"Ska du ropa på dem?"* försöker den pipa men det spricker till ett hest *krr*, två gånger.
+- **Kaninen försöker pipa:** *"Kan du pipa, kaninen?"* (i stället för *"Kan kaninen låta som en fågel?"*). Kaninen tar tassarna till munnen och försöker, det blir kaninens eget ljud.
+- **Pipan i närbild:** kaninen håller pipan med båda tassarna, kinderna blåses upp, pipan skakar lite på varje pip och små kritstreck (ljudbågar) går ut från pipan.
+- **Någon svarar, tydligare:** tyst, sedan två pip långt bort med små ljudbågar från trädet i kanten av bilden. Kaninen spetsar öronen, fågeln vänder sig mot ljudet, sedan *"Oj! Någon svarar!"*.
+- **Mjuk landning:** fåglarna landar utan stor studs, en liten sättning i grenen.
+- **Slutet:** när alla firar visas hela bilden: *"Fem fåglar och fem knappar!"* (fåglarna hoppar, knapparna glimtar), sedan *"Nu är fågeln med sina kompisar."* (i stället för *"inte ensam"*).
+- **Tempot:** 0,9 s luft mellan replikerna i stället för 0,6, och ett reaktionsslag (1–1,5 s) efter varje händelse: vindpusten, fågeln som kommer, krr, kaninens försök, pipan, svaret. Filmen blir ca 150–160 s.
+
+**Inspelad 6/12 (Sanna: "Ja, spela in"):** 6 repliker i [`rost-7.txt`](rost-7.txt), v4, Malin, whisper rätt på 56–60, `qa-scen.py --rost` utan fel, längderna i `tider.json`. *"En."* ensamt hörs som *"N"*/*"M"* av whisper (en bokstav), så fyra tagningar prövades före *"två, tre"*: tagning C hörs som *"En, två, tre"* och ligger i filmen, den första som *"1, 2, 3"* (`alt/55-en-tagning-a.m4a`). [`provlyssna-7.m4a`](provlyssna-7.m4a) har de nya replikerna med grannarna i filmens ordning, 0,9 s mellan (68,4 s). Scenen är inte ombyggd än.
+
+**Malins nya repliker (v4, en fil per replik, `rost-7.txt`)**
+
+```
+55-en  [warm] En.
+56-knappen-blaste-bort  [surprised] Oj! Knappen blåste bort!
+57-fageln-hittade-knappen  [happy] Fågeln hittade knappen! [warm] Tack, fågeln!
+58-kan-du-pipa  [curious] Kan du pipa, kaninen?
+59-fem-faglar-fem-knappar  [happy] Fem fåglar och fem knappar!
+60-med-sina-kompisar  [warm] Nu är fågeln med sina kompisar.
+```
+
+Används inte längre: 02 (*"Ett."*), 41, 48, 53.
+
+**Nya ljud (ur befintliga, inget genererat):** vindpust (Openverse CC0 eller `vind` om det finns), fågelns ledsna *piip* (`fagel-pip` sänkt och långsammare), det spruckna pipet (ett kort pip som går över i `fagel-hes-1`).
+
 ## Omgång 6 (förslag 6/12): kaninen kommer på knapparna, fåglarna räknas
 
 **Inspelad 6/12 (Sanna: "Ja, spela in"):** 13 repliker i [`rost-6.txt`](rost-6.txt), v4, Malin (`--rost zyfJspwEDo0sxPeFmtsn --sprak sv`), whisper rätt på alla, `qa-scen.py --rost` utan fel, längderna i `tider.json`. [`provlyssna-6.m4a`](provlyssna-6.m4a) har alla repliker i filmens ordning med 0,6 s mellan (93,5 s). Scenen är inte ombyggd än.

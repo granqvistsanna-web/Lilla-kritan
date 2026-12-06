@@ -1,0 +1,6 @@
+55-en  [warm] En.
+56-knappen-blaste-bort  [surprised] Oj! Knappen blåste bort!
+57-fageln-hittade-knappen  [happy] Fågeln hittade knappen! [warm] Tack, fågeln!
+58-kan-du-pipa  [curious] Kan du pipa, kaninen?
+59-fem-faglar-fem-knappar  [happy] Fem fåglar och fem knappar!
+60-med-sina-kompisar  [warm] Nu är fågeln med sina kompisar.
