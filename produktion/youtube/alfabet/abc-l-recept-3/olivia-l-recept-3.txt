@@ -1,7 +1,7 @@
 x-glad  [happy] Ell!
 x-halsar  [warm] Ell-ell!
 x-ja  [happy] Ell! Ell!
-x-nej  [gently] Ell-ell.
+x-nej  [surprised] Ell-ell!
 x-undrar  [curious] Ell?
 x-hejda  [cheerful] Ell! Ell!
 p-l-l-lamm  [playful] L, l, lamm!

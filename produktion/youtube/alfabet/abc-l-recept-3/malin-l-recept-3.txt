@@ -51,6 +51,7 @@ n-dar-ar-den  [happy] Där är lammet!
 n-vad-gor-kritan  [curious] Oj! Vad gör kritan?
 p-inte-l  [curious] Vilken börjar inte på Ell?
 n-tre-pa-l  [warm] Lamm, låda, löv.
+n-kritan-kon  [laughs] Ha ha! Kritan släppte ner kon!
 p-alla-l  [happy] Alla tre börjar på Ell!
 p-nu-dansar  [happy] Nu blir det disco!
 n-lammet-dansar  [happy] Titta, lammet dansar!

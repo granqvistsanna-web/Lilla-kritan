@@ -222,6 +222,7 @@ const TAL = {
   'p-ko': 'Ko?',
   'p-en-ko': 'Oj, en ko!',
   'n-busiga': 'Ha ha! Busiga kritan!',
+  'n-kritan-kon': 'Ha ha! Kritan släppte ner kon!',
   'n-ko-gomma': 'Kon vill ju inte leka tittut!',
   'p-ko-inte': 'Ko börjar inte på Ell.',
   'p-hej-da-kon': 'Hej då, kon!',
@@ -259,11 +260,11 @@ const TAL = {
   'n-lammet-dansar': 'Titta, lammet dansar!',
   'p-hej-da-slut': 'Hej då! Vi ses!',
   // Olivia (L pratar bara med sin bokstav, och ljudar orden)
-  'x-glad': 'Ell!', 'x-halsar': 'Ell-ell!', 'x-ja': 'Ell! Ell!', 'x-nej': 'Ell-ell.', 'x-undrar': 'Ell?', 'x-hejda': 'Ell! Ell!', 'p-l-l-lamm': 'L, l, lamm!', 'p-l-l-lada': 'L, l, låda!', 'p-l-l-lov': 'L, l, löv!',
+  'x-glad': 'Ell!', 'x-halsar': 'Ell-ell!', 'x-ja': 'Ell! Ell!', 'x-nej': 'Ell-ell!', 'x-undrar': 'Ell?', 'x-hejda': 'Ell! Ell!', 'p-l-l-lamm': 'L, l, lamm!', 'p-l-l-lada': 'L, l, låda!', 'p-l-l-lov': 'L, l, löv!',
 };
 const D = Object.fromEntries(await Promise.all(Object.keys(TAL).map(async n => [n, await langd(fil(n), 1.5)])));
 // Talnivåns avvikelse från medianen (dB, mätt 2026-11-30): tysta repliker lyfts och starka sänks. Filerna är orörda; render.mjs har toppbegränsare.
-const LYFT_DB = { 'p-ko': 9.1, 'p-hmm': 7.0, 'p-vad-blir': 6.7, 'n-var-ar-lammet-1': 5.5, 'n-tre-pa-l': 4.8, 'n-vad-ritar-nu': 4.2, 'n-vad-sa-du': 4.1, 'n-var-ar-lammet-3': 4.1, 'p-inte-l': 3.6, 'n-var-ar-lammet-2': 3.1, 'p-hej-hej-kort': -4.4 };   // mätt 2026-12-05
+const LYFT_DB = { 'p-ko': 9.1, 'p-hmm': 7.0, 'p-vad-blir': 6.7, 'n-var-ar-lammet-1': 5.5, 'n-tre-pa-l': 1.5, 'n-vad-ritar-nu': 4.2, 'n-vad-sa-du': 4.1, 'n-var-ar-lammet-3': 4.1, 'p-inte-l': 3.6, 'n-var-ar-lammet-2': 3.1, 'p-hej-hej-kort': -4.4 };   // mätt 2026-12-05
 const LJUD = [], sag = (t, n) => (LJUD.push({ t, fil: fil(n), vol: 2.5 * 10 ** ((LYFT_DB[n] ?? 0) / 20), tal: TAL[n] }), t + D[n]);
 const sagE = (u, n, paus = 0.3) => { A.mun.push([u, u + D[n]]); sag(u, n); return u + D[n] + paus; };   // C-märket säger något: munnen rör sig
 const fx = (t, n, vol = 0.8, mer = {}) => LJUD.push({ t, fil: effekt(n), vol, ...mer });
@@ -590,7 +591,7 @@ function runda(s, { lat, ord, svar, inte, forst, ut, ordning = [lamm, lada, lov,
     fx(u, 'duns', 1.0); fx(u + 0.35, lat, 1.0);
     u = reaktion(u + 0.7, { ansikte: 'forvanad', ljud: 5, mot: MUR[UDDA], zoom: UDDA === 2 ? 1.65 : 1.9, tillbaka: UDDA === 1 ? [960, 540, 1] : [MURX, 600, 1.3] });   // björnen ser den nya: oj, vem är det?
     if (UDDA === 1) { flyttaK(ord3, u, MUR[3], MS, 1.2, 220); fx(u, 'swoosh', 0.4); fx(u + 1.15, 'duns', 0.4); ord3.landa.push(u + 1.2); ord3.toppT.push([u + 1.2, 1e9]); kamTill(u + 1.2, MURX, 600, 1.3, 1.0); u += 1.4; }   // ord 3 hoppar upp på den udda
-    if (forst) { KVISA.push([kv0, u + D['n-busiga'] + 1.2, [x3 + 280, y3 - 40]]); kSvar(u + D['n-busiga'] - 0.3, 'busig'); u = sag(u + 0.1, 'n-busiga') + 0.7; }   // ett besök från "Oj! Vad gör kritan?": kritan står kvar medan klossen faller och vickar blygt på "Busiga kritan!"
+    if (forst) { KVISA.push([kv0, u + D['n-kritan-kon'] + 1.2, [x3 + 280, y3 - 40]]); kSvar(u + D['n-kritan-kon'] - 0.3, 'busig'); u = sag(u + 0.1, 'n-kritan-kon') + 0.7; }   // ett besök från "Oj! Vad gör kritan?": kritan står kvar medan klossen faller och vickar blygt. Malin säger vad kritan gjorde, inte "Busiga kritan!" (den ritade inget här, ABC-l3 3:35, Sanna 2026-12-06)
     else u += 0.4;
   } else kamTill(u - 1.2, MURX, 600, 1.3, 1.2);   // nära muren under leken
   // alla ord sägs först i varje runda, så att barnet hör hur de låter innan det gissar (Sanna 2026-11-18); efter ordet låter saken och hoppar till
