@@ -12891,6 +12891,319 @@
   "duration": 288.5,
   "rendered": "2026-12-06 23:25 (English G: the pig isn't a G word in English, so the frog is now a grasshopper (new Flow picture), the ice cream is now grapes (they munch), and the pig hides in a gift (pig's block). Wall: Gift, grasshopper, grapes. Shanny narrates, Clara says Gee.)",
   "file": "produktion/youtube/alfabet/abc-g-recept-3/abc-g-recept-3-en.mp4",
-  "status": "granska"
+  "status": "granska",
+  "manus": [
+   [
+    "p-hej-hej",
+    "Hej! Vad kul att du är här.",
+    "[warm] Hi there!"
+   ],
+   [
+    "p-kritan-ritar",
+    "Titta! Kritan ritar en bokstav.",
+    "[warm] Look! The crayon is drawing a letter."
+   ],
+   [
+    "p-bokstaven-g",
+    "Bokstaven G!",
+    "[warm] The letter G."
+   ],
+   [
+    "n-hej-g",
+    "Hej, G!",
+    "[happy] Hi, G!"
+   ],
+   [
+    "n-ska-vi-leka",
+    "Vill du vara med och leka, G?",
+    "[curious] Do you want to play, G?"
+   ],
+   [
+    "n-ja-vad-kul",
+    "Ja! Nu leker vi!",
+    "[happy] Yay! This will be fun!"
+   ],
+   [
+    "n-vad-ritar-nu",
+    "Nu ritar kritan igen.",
+    "[curious] What's the crayon drawing now?"
+   ],
+   [
+    "p-hmm",
+    "Hmm …",
+    "[curious] Hmm."
+   ],
+   [
+    "p-vem",
+    "Vem är det?",
+    "[curious] Who is it?"
+   ],
+   [
+    "p-gris",
+    "En gris!",
+    "[happy] A pig!"
+   ],
+   [
+    "p-g-g-gris",
+    "G, g, gris!",
+    "[playful] Oink, oink!"
+   ],
+   [
+    "p-gris-g",
+    "Gris börjar på G!",
+    "[happy] The pig wants to play, too!"
+   ],
+   [
+    "n-hej-grisen",
+    "Hej på dig, grisen!",
+    "[happy] Hello, little pig!"
+   ],
+   [
+    "n-vill-hoppa",
+    "Grisen vill hoppa.",
+    "[happy] The pig wants to jump!"
+   ],
+   [
+    "n-med-kompis",
+    "Det är roligast med en kompis.",
+    "[warm] Jumping is more fun with a friend."
+   ],
+   [
+    "n-rita-kompis",
+    "Kritan, kan du rita en kompis till grisen?",
+    "[playful] Crayon, can you draw a friend for the pig?"
+   ],
+   [
+    "n-vad-sa-du",
+    "Vad säger du, grisen?",
+    "[curious] What's that, little pig?"
+   ],
+   [
+    "n-maste-g",
+    "En kompis på bokstaven G?",
+    "[curious] Oh! A friend that starts with G?"
+   ],
+   [
+    "n-kan-du-kritan",
+    "Hörde du det, kritan?",
+    "[curious] Did you hear that, crayon?"
+   ],
+   [
+    "p-katt",
+    "Katt?",
+    "[curious] A cat?"
+   ],
+   [
+    "p-en-katt",
+    "Det är ju en katt!",
+    "[surprised] It's a cat!"
+   ],
+   [
+    "n-busiga",
+    "Ha ha! Kritan busade!",
+    "[laughs] Ha-ha! Silly crayon!"
+   ],
+   [
+    "p-katt-inte",
+    "Katt börjar inte på G.",
+    "[playful] Cat doesn't start with G."
+   ],
+   [
+    "p-hej-da-katten",
+    "Hej då, katten!",
+    "[warm] Bye, cat!"
+   ],
+   [
+    "p-engang",
+    "Prova igen, kritan!",
+    "[cheerful] Let's try again!"
+   ],
+   [
+    "n-kompis-pa-g",
+    "En kompis på G, är du snäll!",
+    "[playful] A friend that starts with G, please!"
+   ],
+   [
+    "p-groda",
+    "En groda.",
+    "[happy] A grasshopper!"
+   ],
+   [
+    "p-g-g-groda",
+    "G, g, groda!",
+    "[playful] G, g, grasshopper!"
+   ],
+   [
+    "p-ocksa-groda",
+    "Groda börjar på G, precis som gris!",
+    "[happy] Grasshopper starts with G!"
+   ],
+   [
+    "n-hej-grodan",
+    "Hej hej, grodan!",
+    "[happy] Hello, little grasshopper!"
+   ],
+   [
+    "n-vill-du-hoppa",
+    "Vill du hoppa med grisen?",
+    "[curious] Do you want to jump with the pig?"
+   ],
+   [
+    "n-grodan-sa-ja",
+    "Ja, det vill grodan!",
+    "[happy] Yes! The grasshopper wants to jump!"
+   ],
+   [
+    "n-grodan-hoppar",
+    "Grodan hoppar.",
+    "[playful] Boing! The grasshopper jumps!"
+   ],
+   [
+    "n-grisen-hoppar",
+    "Grisen hoppar likadant.",
+    "[happy] The pig jumps, too!"
+   ],
+   [
+    "n-hopp",
+    "Hopp, hopp, hopp!",
+    "[cheerful] Jump, jump, jump!"
+   ],
+   [
+    "n-varma",
+    "Puh! Nu blev de varma.",
+    "[warm] Phew! Now they're all hot."
+   ],
+   [
+    "n-rita-kallt",
+    "Kritan, rita något kallt och gott!",
+    "[playful] Crayon, draw something juicy and yummy!"
+   ],
+   [
+    "p-vad-blir",
+    "Vad blir det?",
+    "[curious] What is it?"
+   ],
+   [
+    "p-glass",
+    "En glass!",
+    "[happy] Grapes!"
+   ],
+   [
+    "p-g-g-glass",
+    "G, g, glass!",
+    "[playful] G, g, grapes!"
+   ],
+   [
+    "p-ocksa-glass",
+    "Glass börjar också på G!",
+    "[happy] Grapes start with G, too!"
+   ],
+   [
+    "n-grisen-smakar",
+    "Grisen smakar på glassen.",
+    "[happy] Munch, munch! The pig takes a bite."
+   ],
+   [
+    "n-grodan-smakar",
+    "Grodan får också smaka.",
+    "[happy] Now the grasshopper takes a bite!"
+   ],
+   [
+    "n-mums",
+    "Mums! De delar på glassen.",
+    "[happy] Yum! They share the grapes."
+   ],
+   [
+    "p-nuleker",
+    "Kom, så leker vi med klossarna!",
+    "[cheerful] Come on, let's play a game!"
+   ],
+   [
+    "n-titta-noga-1",
+    "Titta noga på grisen.",
+    "[curious] Watch carefully."
+   ],
+   [
+    "n-var-ar-grisen",
+    "Var är grisen nu?",
+    "[curious] Where's the pig now?"
+   ],
+   [
+    "n-dar-ar-den",
+    "Där är grisen!",
+    "[happy] Found you!"
+   ],
+   [
+    "n-vad-gor-kritan",
+    "Oj! Vad gör kritan?",
+    "[curious] Oh! What is the crayon doing?"
+   ],
+   [
+    "n-kritan-katten",
+    "Ha ha! Kritan släppte ner katten!",
+    "[laughs] Ha-ha! The crayon dropped the cat!"
+   ],
+   [
+    "p-inte-g",
+    "Vilken börjar inte på G?",
+    "[curious] Which one doesn't start with G?"
+   ],
+   [
+    "n-tre-pa-g",
+    "Gris, groda, glass.",
+    "[warm] Gift, grasshopper, grapes."
+   ],
+   [
+    "p-alla-g",
+    "Alla tre börjar på G!",
+    "[happy] They all start with G!"
+   ],
+   [
+    "p-nu-dansar",
+    "Nu ska vi dansa!",
+    "[cheerful] Let's dance!"
+   ],
+   [
+    "n-grisen-dansar",
+    "Titta, grisen dansar!",
+    "[cheerful] Dance, pig, dance!"
+   ],
+   [
+    "p-hej-da-slut",
+    "Hej då! Vi ses snart!",
+    "[warm] Bye-bye! See you soon!"
+   ],
+   [
+    "n-nu-ritar",
+    "",
+    "[warm] Here comes the crayon."
+   ],
+   [
+    "p-entill",
+    "",
+    "[surprised] Oh! Another one!"
+   ],
+   [
+    "p-vilken",
+    "",
+    "[curious] Which one doesn't belong?"
+   ],
+   [
+    "n-gava",
+    "",
+    "[playful] Look! The pig is hiding in a gift!"
+   ],
+   [
+    "p-ocksa-gava",
+    "",
+    "[happy] Gift starts with G, too!"
+   ],
+   [
+    "p-gava",
+    "",
+    "[happy] A gift!"
+   ]
+  ],
+  "manusAt": "2026-12-06 23:25"
  }
 }
