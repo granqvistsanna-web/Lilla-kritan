@@ -58,7 +58,7 @@ const KATT = ['katt-abc/cut/katt-body', 1024, 1024, 1024 * 420 / 722, 250 + 1024
 const KATT_DELAR = [['tail', 240, 492, 'svans'], ['bak-r', 411, 785, 'benB'], ['fram-r', 696, 740, 'benA'],   // de bortre benen först
   ['bak-l', 316, 757, 'benA'], ['fram-l', 618, 769, 'benB']];   // diagonalt par i takt, som en katt går
 const OST = passa('ost/cut/ost', 886, 675, 4, 670, 300);    // rekvisita/ost (Sanna valde nr 2)
-const OXE = passa('oxe/cut/oxe', 976, 815, 8, 806, 400);    // rekvisita/oxe (Sanna valde nr 2), vänd åt vänster, ögat och munnen i kod
+const OXE = passa('oxe/cut/oxe', 976, 815, 8, 806, 400);    // rekvisita/oxe (Sanna valde nr 2), vänd åt vänster, två ögon och munnen i kod (Sanna 2026-12-06: "oxe needs two eyes")
 const ifyllt = (cx, cy, r, sy) => spiral(cx, cy, r, 3).replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => `${x} ${(cy + (y - cy) * sy).toFixed(1)}`);   // en fylld oval fläck
 const oi = d => iTeckning(d, ...ORM), ka = d => iTeckning(d, ...KATT.slice(1)), os = d => iTeckning(d, ...OST.slice(1)), oxp = (x, y) => [(x - OXE[1] / 2) * OXE[3] / OXE[2], OXE[4] - OXE[3] + y * OXE[3] / OXE[2]];
 const SAKER = {
@@ -85,7 +85,7 @@ const SAKER = {
       ['hal', os([[500, 103, 44, 26], [462, 240, 56, 37], [690, 330, 58, 57], [240, 398, 56, 55], [415, 430, 26, 25], [605, 515, 37, 37], [138, 570, 27, 26]].map(([x, y, rx, ry]) => ell(x, y, rx, ry)).join(' ')), '#C98A12', 10, 1.2]] },
   // oxen ritas inte: den tittar in vid högra kanten och gissas på nosen och hornen (streck: [])
   oxe: { platta: ['#9ED6B8', 46, 560, -0.06], fraga: 'p-vem', lang: 'p-oxe', kort: 'p-o-o-oxe', berom: 'p-ocksa-oxe', bild: OXE, skuggaB: 230,
-    ogon: [[...oxp(205, 252), 8]], prickar: [[120, 372, 7], [194, 374, 7]], smil: ['M122 428 Q160 448 200 428', '#8A3E2E', 7], streck: [] },
+    ogon: [[...oxp(122, 250), 8], [...oxp(207, 252), 8]], prickar: [[120, 372, 7], [194, 374, 7]], smil: ['M122 428 Q160 448 200 428', '#8A3E2E', 7], streck: [] },
 };
 const RIGG_SKALA = OQ;
 

@@ -223,8 +223,10 @@ function rita(fig, f, p = POSE0) {
   del('leg-r', -p.ben[1], 0, sank + p.benY[1], [1, 1 + p.benS[1]]);
 
   // Hela ansiktet (bollnäsan, kinder, ögon, mun) glider med riktningen och blicken. Håret och hatten sitter kvar på kroppen.
-  const fx = 36 * r, fy = 4 * a - 10 * u;
-  q('.drag').setAttribute('transform', `translate(${fx} ${fy}) rotate(${5 * r} 515 300) translate(515 300) scale(${1 - 0.08 * a} 1) translate(-515 -300)`);
+  // Ormen: nosen pekar åt vänster, så ansiktet glider mest dit (24 px) och bara lite mot huvudets bakkant (10 px), annars hamnar
+  // kinden utanför huvudet när ormen vänder sig mot tallriken (feedback ABC O 2026-12-06 "face for orm looks odd").
+  const fx = (r < 0 ? 24 : 10) * r, fy = 4 * a - 10 * u;
+  q('.drag').setAttribute('transform', `translate(${fx} ${fy}) rotate(${3 * r} 515 300) translate(515 300) scale(${1 - 0.08 * a} 1) translate(-515 -300)`);
   const K = Math.max(0, Math.min(1, f.kawaii)), OG = mix(OGON, KAWAII.ogon, K), OS = mix([1, 1], KAWAII.skala, K);
   const ogon = alla('.oga'), lock = alla('.lock'), klipp = alla('.lockklipp'), glad = alla('.glad'), sov = alla('.sov'), bryn = alla('.bryn');
   alla('.glans').forEach(e => e.setAttribute('opacity', 1 - K)); alla('.glans-k').forEach(e => e.setAttribute('opacity', K));

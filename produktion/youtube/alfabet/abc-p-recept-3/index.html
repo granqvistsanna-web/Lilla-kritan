@@ -168,6 +168,7 @@ for (const [namn, s] of Object.entries(SAKER)) {
 for (const s of Object.values(SAKER)) if (s.rigg) {   // riggarna (elefanten, katten, hunden): fötterna på teckningens mark
   s.R = await v2rigg(s.rigg); s.fig = s.R.figur(0, 0, 1, el('g', { transform: `translate(0 252) scale(${s.riggSkala ?? RIGG_SKALA})` }, s.liv));
   s.fig.querySelector('.skugga').style.display = 'none';   // scenens markskugga i stället (den åker inte med när scenen lyfter figuren)
+  if (s.rigg === 'pandan-pim') s.fig.querySelectorAll('.tail').forEach(e => e.style.display = 'none');   // svansen stack ut nere till höger som en tredje arm (Sanna 2026-12-06 "improve rigs"); bara i P, riggen orörd
   s.P = (bas = 'neutral', extra = {}) => ({ ...s.R.blandaPose('neutral', bas, 1), ...extra });
 }
 // Vädret: molnet (rekvisita/moln, gråtonat) och dropparna ligger i #topp bakom sakerna, pölen i #botten under dem, plasken framför.
@@ -1117,6 +1118,9 @@ function levande(s, t) {
   } else if (typ === 'vicka') {   // vickar kring botten, lugnar sig
     const v = 7 * Math.sin(d * 2 * Math.PI / 0.6) * (1 - clamp(d / 1.8));
     s.liv.setAttribute('transform', `rotate(${v.toFixed(2)} 0 250)`);
+  } else if (typ === 'ga' && s === pingvin) {   // pingvinen vaggar: väger över från fot till fot (vridpunkten på foten som står), lyfter lite i varje steg (Sanna 2026-12-06 "improve rigs")
+    const f = Math.sin(d * 2 * Math.PI / 0.56), v = 6 * f * inom, lyft = 5 * Math.abs(f) * inom, px = f > 0 ? 38 : -58;   // fötterna: bakre ca −58, främre ca +38 (teckningens px)
+    s.liv.setAttribute('transform', `translate(0 ${(-lyft).toFixed(1)}) rotate(${v.toFixed(2)} ${px} 250)`);
   } else if (typ === 'gunga' || typ === 'ga') {   // gungar lugnt medan den väntar på barnet / vaggar när den går
     const v = (typ === 'ga' ? 3 : 2.5) * Math.sin(d * 2 * Math.PI / (typ === 'ga' ? 0.6 : 1.4)) * inom;
     s.liv.setAttribute('transform', `rotate(${v.toFixed(2)} 0 250)`);
