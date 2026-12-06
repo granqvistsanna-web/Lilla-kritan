@@ -10,7 +10,8 @@ Delarna ungefär (sångtid):
 |---|---|
 | Vers 1–2, A–Ö | 0–36 |
 | Refräng 1 | 36–53 |
-| Vers 3, A–Ö | 54–98 |
+| Mellanspel (16 slag) | 53–63 |
+| Vers 3, A–Ö | 63,6–98 |
 | Refräng 2 | 98–115,5 |
 | "Å, ä, ö" ×2 | 116–124 |
 | "Nu har vi sjungit från A till Ö!" | 125–134 |
@@ -28,3 +29,7 @@ Första varvet, bokstäverna på slagen (`scener/takt.js`, `VARV1`): A 1,60 · B
 ## Provet
 
 `scener/bokstaver/` (2026-12-05): första varvet A–Ö, 0–37 s. Varje bokstav landar stor mitt i bild (380 px) på sitt slag och flyger i en båge till sin plats i tre rader (A–J, K–T, U–Ö, 160 px) innan nästa faller in; snabba bokstäver ritas på 0,22 s. När Ö har landat glider raderna ner till mitten. Bokstäverna F–Ö finns nu i `verktyg/klistermarke.js` (prov, inte godkända). Förhandsvisning: `bokstaver.mp4` (--snabb) och feedbacksidan (074).
+
+## Resten av sången (2026-12-06)
+
+`scener/takt.js` har också `VARV2`, `REFRANG1`, `REFRANG2` och `SLUTET`. Andra varvet är första varvet + 62,05 s (korskorrelation över hela varvet; efter refräng 1 kommer ett mellanspel på 16 slag, så A sjungs igen först vid 63,65). Refräng 2 är refräng 1 + 61,98 s. **Inte lyssnade.** Osäkrast: första "A" i refrängen (37,66, kan vara 36,0), "kom", "hela", "alfabetet" och "från A till Ö" i slutet.

@@ -62,6 +62,7 @@ För gamla visor som handlar om barn. Sången får säga deras namn, eftersom de
 | Citronen Cilla | [citronen-cilla.md](citronen-cilla.md) (stående citron utan armar, Kritans ABC C sedan 2026-11-25; heter "citronen") |
 | Ormen Olle | [ormen-olle.md](ormen-olle.md) (riggen godkänd 2026-12-05, Kritans ABC O; heter "ormen") |
 | Åsnan Åke | [asnan-ake.md](asnan-ake.md) (Flow-bilden vald 2026-12-06, Kritans ABC Å; heter "åsnan") |
+| Hönan Hedda | [honan-hedda.md](honan-hedda.md) (Flow-bilden vald 2026-12-06, statist i 075; heter "hönan") |
 | Älgen Ella | [algen-ella.md](algen-ella.md) (Flow-bilden vald 2026-12-06, Kritans ABC Ä; heter "älgen") |
 | Ödlan Örjan | [odlan-orjan.md](odlan-orjan.md) (Flow-bilden vald 2026-12-06, Kritans ABC Ö; heter "ödlan") |
 | Jordgubben Jossan | [jordgubben-jossan.md](jordgubben-jossan.md) (stående jordgubbe utan armar, Kritans ABC J; heter "jordgubben") |

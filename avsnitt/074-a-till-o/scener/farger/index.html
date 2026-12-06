@@ -1,0 +1,175 @@
+<!doctype html><meta charset="utf-8">
+<!-- 074 A till Ö, utseendet "Färg, bara bokstaven" (Sanna 2026-12-06, skissen omgång 2 utseende 1): första varvet A–Ö, sångtid 0–37.
+     På bokstavens slag klipper hela bilden till bokstavens färg. Bakom ligger bokstavens sak som vita silhuetter ton i ton (ca 14 %),
+     mitt i bild en krämvit skiva med bokstaven i sin färg och ett litet ansikte, nederst en rad med bokstäverna som sjungits.
+     Ingen figur, inga djur. Bokstaven är hel på slaget (ritas inte fram), poppar lugnt och vaggar lite i takt.
+     M, N, O och P kommer på varje slag (0,56 s): en gemensam bild för de fyra (M:s färg, de fyras saker i mönstret), en bred
+     skiva där de fyra bokstäverna kommer fram en i taget på sina slag, så att bilden inte blinkar fyra gånger.
+     Bokstävernas form: MARKE_BOKSTAVER i verktyg/klistermarke.js (den enda källan med alla 29), tecknade som ABC-filmernas
+     bokstäver (klossar.js: tjockt runt kritdrag, vit kant, tunn mörk kant, ljusare mitt, kritkorn, pärlögon, kinder, mun).
+     Färgerna: A_ROD i abc-x-recept-3 (A–P, V), plan-recept-3.md och abc-q-recept-3/manus.md (Q–Ö). -->
+<style>html,body{margin:0;background:#FBF5E6;overflow:hidden}svg{display:block;width:100vw;height:100vh}</style>
+<svg id="s" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="vit"><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter>
+    <filter id="skugga-skiva" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#2A1A0C" flood-opacity="0.2"/></filter>
+    <filter id="skugga" filterUnits="userSpaceOnUse" x="-100" y="-110" width="200" height="220"><feDropShadow dx="4" dy="7" stdDeviation="4" flood-color="#46301A" flood-opacity="0.22"/></filter>
+    <!-- kritkorn bara på färgen: ljusa och mörka prickar (som klossar.js tjock()) -->
+    <filter id="korn" filterUnits="userSpaceOnUse" x="-30" y="-30" width="170" height="210">
+      <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="5" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 0.95  0 0 0 0 0.88  0 0 0 3.5 -2.17" result="ljus"/>
+      <feColorMatrix in="n" values="0 0 0 0 0.3  0 0 0 0 0.1  0 0 0 0 0.05  0 0 0 -1.8 0.68" result="mork"/>
+      <feComposite in="ljus" in2="SourceAlpha" operator="in" result="l"/><feComposite in="mork" in2="SourceAlpha" operator="in" result="m"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="l"/><feMergeNode in="m"/></feMerge>
+    </filter>
+    <!-- line boil, svag: 2,5 px i bild (ingen kamerazoom här), ny brusbild 6 gånger/s -->
+    <filter id="boil" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><feTurbulence id="brus" type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+  </defs>
+  <g id="varld"></g>
+  <image href="/verktyg/papper-textur.png" x="0" y="-420" width="1920" height="1920" opacity="0.1" style="mix-blend-mode:multiply"/>
+  <g id="rad"></g>
+</svg>
+<script src="/verktyg/klistermarke.js"></script><script src="../takt.js"></script>
+<script>
+const SLUT = 37, NS = 'http://www.w3.org/2000/svg', KRAM = '#FFF6E0', MORK = '#231A16';
+const $ = id => document.getElementById(id), f = v => (+v).toFixed(2);
+const kl = k => Math.max(0, Math.min(1, k)), lerp = (a, b, k) => a + (b - a) * k;
+const studs = k => k >= 1 ? 1 : 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2;   // landar med en liten, lugn överslängning (skissen)
+const blanda = (hex, mot, k) => '#' + [1, 3, 5].map(i => Math.round(lerp(parseInt(hex.substr(i, 2), 16), mot, k)).toString(16).padStart(2, '0')).join('');
+const SLAG = 0.557;
+
+// Färg och sak per bokstav. sak: [bild under assets/rekvisita, bredd, höjd]. Bara saker, inga djur.
+const R = '/assets/rekvisita/';
+const BOKSTAV = {
+  A: ['#E5302A', ['apelsin/cut/apelsin', 726, 771]],
+  B: ['#2E78D2', ['boll-rod/cut/boll-rod', 1024, 1024]],
+  C: ['#8E5BD0', ['cykel-v2/cut/cykel-v2', 1024, 1024]],
+  D: ['#E0803A', ['docka/cut/docka-tunn', 681, 890]],
+  E: ['#3E9E4F', ['ekollon/cut/ekollon', 681, 874]],
+  F: ['#1C9C9A', ['flagga-abc/cut/flagga-abc', 569, 896]],
+  G: ['#E9B021', ['glass-abc/cut/glass-abc', 456, 886]],
+  H: ['#D8719C', ['solhatt-gul/cut/solhatt-gul', 1024, 1024]],   // hatten i ABC H
+  I: ['#DE8878', ['igloo-abc/original/igloo', 1536, 1024]],
+  J: ['#86B52C', ['juice-abc/cut/juice-full', 1024, 1024]],
+  K: ['#8B4A7E', ['krona-abc/cut/krona-abc', 1024, 1024]],
+  L: ['#4FB3E6', ['lov/cut/lov-orange', 730, 809]],
+  M: ['#F39A70', ['manen/cut/manen', 822, 822]],
+  N: ['#E86AA0', ['nyckel/cut/nyckel', 956, 462]],
+  O: ['#8C9B3E', ['ost/cut/ost', 886, 675]],
+  P: ['#5B5FC7', ['paraply/cut/paraply', 954, 956]],
+  Q: ['#1F5F7A', ['quilt/cut/quilt', 998, 389]],
+  R: ['#B5532E', ['rockring/cut/rockring', 980, 980]],
+  S: ['#1E9E6A', ['sol-gul/cut/sol-gul', 866, 869]],
+  T: ['#8A5A3C', ['trumma/cut/trumma', 918, 867]],
+  U: ['#2F4BB8', ['ugn/cut/ugn', 766, 899]],
+  V: ['#9E2F4F', ['vattenkanna/cut/vattenkanna', 388, 339]],
+  W: ['#5F7A8C', ['wok/cut/wok', 988, 507]],
+  X: ['#C7308A', ['vaxkrita/cut/vaxkrita', 934, 280]],
+  Y: ['#4FBF9F', ['yllemossa/cut/yllemossa', 988, 973]],
+  Z: ['#A58BD6', ['zeppelinare/cut/zeppelinare', 920, 706]],
+  'Å': ['#24467A', ['ara/cut/ara', 915, 919]],
+  'Ä': ['#6BBF3A', ['applet-rott/cut/applet-rott-v3', 729, 836]],
+  'Ö': ['#C9872B', ['o-abc/cut/o-abc', 882, 680]],
+};
+// Ansiktets plats i MARKE_BOKSTAVER:s ruta (100 × 140, y nedåt): ögonlinjens mitt. Ögonen på ett drag, munnen under (som ABC:s E: ögonen i hörnet, munnen mellan armarna).
+const ANSIKTE = { A: [50, 50], B: [44, 14], C: [50, 13], D: [42, 14], E: [46, 12], F: [46, 12], G: [50, 13], H: [50, 70], I: [50, 12], J: [72, 18],
+  K: [28, 62], L: [26, 22], M: [50, 60], N: [50, 64], O: [50, 13], P: [44, 14], Q: [50, 13], R: [44, 14], S: [52, 11], T: [50, 12], U: [50, 120],
+  V: [50, 92], W: [50, 58], X: [50, 62], Y: [50, 54], Z: [50, 66], 'Å': [50, 76], 'Ä': [50, 68], 'Ö': [50, 40] };
+const DRAG = 22, RING = 13, PRICK = 18;   // dragets bredd i rutans enheter (ca 16 % av höjden, ABC:s tjocka bokstav är 20 %); Å:s ring och Ä/Ö:s prickar tunnare
+const OGA = 6.5, OGA_H = 9;                // ögonradie och halvt ögonavstånd i rutans enheter (ABC: radie ca 7 % av höjden, avstånd 1,35 radier)
+
+// M–P: en bild för alla fyra (M:s färg); de fyras saker turas om i mönstret
+const GRUPP = ['M', 'N', 'O', 'P'], G0 = ALFABET.indexOf('M');
+const scen = i => i >= G0 && i < G0 + 4 ? 'MNOP' : ALFABET[i];
+
+// ---------- bokstaven som SVG i rutans enheter, origo mitt i rutan ----------
+const ymax = d => Math.max(...(d.match(/-?[\d.]+/g) ?? []).map(Number).filter((_, i) => i % 2));
+function bokstav(b, { korn = true, kant = true, mun = 0 } = {}) {
+  const [farg] = BOKSTAV[b], { drag, mitt } = MARKE_BOKSTAVER[b];
+  const bas = drag.filter(d => ymax(d) > 32), dia = drag.filter(d => ymax(d) <= 32);   // Å:s ring, Ä/Ö:s prickar: lite högre och tunnare, så att de inte flyter ihop med bokstaven
+  const diaB = b === 'Å' ? RING : PRICK;
+  const lag = (farg, extra, attr = '') => bas.map(d => `<path d="${d}" stroke="${farg}" stroke-width="${DRAG + extra}" ${attr}/>`).join('')
+    + dia.map(d => `<path d="${d}" transform="translate(0 ${b === 'Å' ? -9 : -4})" stroke="${farg}" stroke-width="${diaB + extra}" ${attr}/>`).join('');
+  let h = `<g transform="translate(${-mitt} -70)" fill="none" stroke-linecap="round" stroke-linejoin="round">`;
+  if (kant) h += lag('#fff', 4.5);                                                      // vit klistermärkeskant (vita-kanter: 3 px + 1 % av höjden)
+  h += lag(blanda(farg, 30, 0.5), 1.4);                                                 // tunn mörk kant, som ABC:s bokstav
+  h += `<g${korn ? ' filter="url(#korn)"' : ''}>${lag(farg, 0)}</g>`;
+  h += `<g opacity="0.22" transform="translate(-1.6 -2)">${lag(blanda(farg, 255, 0.55), -DRAG * 0.62)}</g>`;   // ljusare mitt (bubblan)
+  const [fx, fy] = ANSIKTE[b];
+  h += ansikte(fx, fy, mun) + '</g>';
+  return h;
+}
+// ABC:s ansikte (eAnsikte): pärlögon med ljuspunkt, rosa kinder, leende eller öppen mun med tunga
+function ansikte(x, y, o) {
+  const r = OGA, H = OGA_H, my = y + 2.1 * r, w = 0.95 * r;
+  let h = '';
+  for (const s of [-1, 1]) {
+    h += `<ellipse cx="${f(x + s * H)}" cy="${f(y)}" rx="${f(r)}" ry="${f(r * 1.08)}" fill="${MORK}" stroke="#fff" stroke-width="1.6" paint-order="stroke"/>`
+      + `<circle cx="${f(x + s * H - 0.32 * r)}" cy="${f(y - 0.35 * r)}" r="${f(0.4 * r)}" fill="#fff"/>`
+      + `<ellipse cx="${f(x + s * (H + 0.45 * r))}" cy="${f(y + 1.25 * r)}" rx="${f(0.55 * r)}" ry="${f(0.32 * r)}" fill="#FF8FA3" opacity="0.8"/>`;
+  }
+  if (o > 0.05) {
+    const top = my - 0.3 * r, hj = (0.35 + 1.25 * o) * r;
+    h += `<path d="M${f(x - 1.15 * r)} ${f(top)} Q${f(x)} ${f(top + 0.15 * r)} ${f(x + 1.15 * r)} ${f(top)} Q${f(x + r)} ${f(top + hj)} ${f(x)} ${f(top + hj)} Q${f(x - r)} ${f(top + hj)} ${f(x - 1.15 * r)} ${f(top)}Z" fill="${MORK}" stroke="#fff" stroke-width="1.4" paint-order="stroke"/>`
+      + `<ellipse cx="${f(x)}" cy="${f(top + 0.72 * hj)}" rx="${f(0.55 * r)}" ry="${f(0.3 * r)}" fill="#FF7E8E"/>`;
+  } else h += `<path d="M${f(x - w)} ${f(my - 0.18 * r)} Q${f(x)} ${f(my + 0.82 * r)} ${f(x + w)} ${f(my - 0.18 * r)}" fill="none" stroke="${MORK}" stroke-width="${f(0.36 * r)}" stroke-linecap="round"/>`;
+  return h;
+}
+
+// ---------- världarna: en per bokstav (och en för M–P), visas bara när den är på ----------
+const SKIVA = { x: 960, y: 500, r: 385 }, STOR = 3.7;              // bokstaven ca 445 px hög
+const PILLER = { x: 960, y: 500, w: 1480, h: 520 }, LITEN = 2.55;  // M–P: bred skiva, fyra bokstäver ca 305 px höga
+const PLATS4 = i => PILLER.x + (i - 1.5) * 345;
+// mönstret: saken i ett förskjutet rutnät (300 × 280, varannan rad flyttad 150, ±9°), som vita silhuetter ton i ton
+function monster(id, saker) {
+  const sak = ([n, w, h], x, y, v) => { const s = 165 / Math.sqrt(w * h), bw = w * s, bh = h * s;
+    return `<image href="${R}${n}.png" x="${f(x - bw / 2)}" y="${f(y - bh / 2)}" width="${f(bw)}" height="${f(bh)}" transform="rotate(${v} ${x} ${y})"/>`; };
+  const pos = [[150, 140, -9], [450, 140, -9], [300, 420, 9], [600, 420, 9]];
+  return `<pattern id="${id}" patternUnits="userSpaceOnUse" width="600" height="560" patternTransform="translate(-90 -20)">`
+    + pos.map(([x, y, v], j) => sak(saker[j % saker.length], x, y, v) + (x === 600 ? sak(saker[j % saker.length], 0, y, v) : '')).join('') + '</pattern>';
+}
+const VARLDAR = [...ALFABET.filter(b => !GRUPP.includes(b)), 'MNOP'];
+$('varld').innerHTML = VARLDAR.map(v => {
+  const grupp = v === 'MNOP', farg = BOKSTAV[grupp ? 'M' : v][0], saker = grupp ? GRUPP.map(b => BOKSTAV[b][1]) : [BOKSTAV[v][1]];
+  const skiva = grupp ? `<rect x="${PILLER.x - PILLER.w / 2}" y="${PILLER.y - PILLER.h / 2}" width="${PILLER.w}" height="${PILLER.h}" rx="${PILLER.h / 2}" fill="${KRAM}" filter="url(#skugga-skiva)"/>`
+    : `<circle cx="${SKIVA.x}" cy="${SKIVA.y}" r="${SKIVA.r}" fill="${KRAM}" filter="url(#skugga-skiva)"/>`;
+  const bokst = (grupp ? GRUPP : [v]).map(b => `<g filter="url(#boil)"><g class="b" data-b="${b}" filter="url(#skugga)"></g></g>`).join('');
+  return `<g id="v-${v}" style="display:none"><defs>${monster('m-' + v, saker)}</defs><rect width="1920" height="1080" fill="${farg}"/>
+    <rect width="1920" height="1080" fill="url(#m-${v})" filter="url(#vit)" opacity="0.14"/>${skiva}${bokst}</g>`;
+}).join('') + `<g id="v-start"><rect width="1920" height="1080" fill="#FBF5E6"/></g>`;
+const BEL = {}; document.querySelectorAll('.b').forEach(g => BEL[g.dataset.b] = g);
+const MUN_INNE = {};   // senaste ansiktet per bokstav (ritas bara om munnen ändras)
+
+// raden nederst: varje bokstav har sin fasta plats (29 platser), så att raden fylls från vänster utan att flytta sig
+const RAD = { y: 1012, steg: 62, r: 25, k: 0.27 };
+const radX = i => 960 + (i - (ALFABET.length - 1) / 2) * RAD.steg;
+const CHIP = ALFABET.map(b => `<circle r="${RAD.r}" fill="${KRAM}"/><g transform="scale(${RAD.k})">${bokstav(b, { korn: false, kant: false })}</g>`);
+
+function rita(t) {
+  const a = ALFABET.findLastIndex((_, i) => VARV1[i] <= t), v = a < 0 ? 'start' : scen(a);
+  for (const w of [...VARLDAR, 'start']) $('v-' + w).style.display = w === v ? '' : 'none';
+  $('brus').setAttribute('seed', 1 + Math.floor(t * 6) % 24); $('brus').nextElementSibling.setAttribute('scale', (2.5 / 1).toFixed(2));   // line boil 2,5 px i bild, 6 brusbilder/s (kameran zoomar inte)
+  const visa = v === 'MNOP' ? GRUPP.filter(b => VARV1[ALFABET.indexOf(b)] <= t) : a < 0 ? [] : [v];
+  for (const b of visa) {
+    const i = ALFABET.indexOf(b), t0 = VARV1[i], q = t - t0, grupp = v === 'MNOP';
+    const s = (grupp ? LITEN : STOR) * lerp(0.86, 1, studs(kl(q / 0.24)));
+    const rot = 1.1 * Math.sin(q * Math.PI / (2 * SLAG));          // vaggar lugnt i takt, fyra slag fram och tillbaka
+    const x = grupp ? PLATS4(GRUPP.indexOf(b)) : SKIVA.x, y = (grupp ? PILLER.y : SKIVA.y) + 6;
+    const mun = Math.round(10 * Math.sin(Math.PI * kl(q / 0.42))) / 10;   // sjunger sin bokstav: munnen öppen en kort stund på slaget
+    const g = BEL[b];
+    if (MUN_INNE[b] !== mun) { g.innerHTML = bokstav(b, { mun }); MUN_INNE[b] = mun; }
+    g.setAttribute('transform', `translate(${x} ${y}) rotate(${f(rot)}) scale(${f(s)})`);
+  }
+  $('rad').innerHTML = ALFABET.map((b, i) => i > a ? '' :
+    `<g transform="translate(${radX(i)} ${RAD.y}) scale(${i === a ? 1.3 : 1})">${CHIP[i]}</g>`).join('');
+}
+
+window.seek = rita; window.DURATION = SLUT; window.SANG = [0, SLUT];
+const bilder = [...new Set(Object.values(BOKSTAV).map(([, [n]]) => R + n + '.png'))];
+Promise.all(bilder.map(src => { const im = new Image(); im.src = src; return im.decode().catch(() => console.error('saknas:', src)); })).then(() => {
+  window.ready = true;
+  const q = new URLSearchParams(location.search).get('t');
+  if (q) rita(+q); else if (!navigator.webdriver) { const s = performance.now(); (function g() { rita((performance.now() - s) / 1000 % SLUT); requestAnimationFrame(g); })(); }
+  else rita(0);
+});
+</script>

@@ -9,9 +9,9 @@ Idé: Sanna 2026-12-06 (*"Bondgården i boken … but bunny is always for winter
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ **godkänd av Sanna 2026-12-06** (*"Yes, gate 2"*), fyra djur | den här filen |
-| 2 · Rekvisita | pågår 2026-12-06: ladugården, skottkärran, staketet i Flow | [`bildlista.md`](bildlista.md) |
-| 3 · Röst | – | |
-| 4 · Ljud | – | |
+| 2 · Rekvisita | ✅ **godkänd av Sanna 2026-12-06** (*"Yes, suggestions"*): ladugården 2, kläderna 2, staketet 1, höstacken 1, tråget 3, hötussen 3, urklippta och inlagda | [`bildlista.md`](bildlista.md), [`grind2/landskapskort.jpg`](grind2/landskapskort.jpg) |
+| 3 · Röst | ✅ 2026-12-06 *"Yes, gate 4"* | Tagning 1 (Eleven v4, Malin, 78,1 s, `produktion/ljud-original/roster/075/`), delad i 38 filer i `assets/ljud/roster/leoparden-matar-djuren-i-boken/`, topp −3 dB. 12 och 13 delade om för hand (12 slutade mitt i "hungrig"). Lyssna på 32 (whisper hörde "Oj, kon!"). Längder i `langder.txt` |
+| 4 · Ljud | ✅ 2026-12-06 *"Yes, gate 5"* | Inga nya ljud, förslag och val i [`ljud-effekter.md`](ljud-effekter.md), provlyssna `ljud/provlyssna-075.m4a` |
 | 5 · Animatik | – | |
 | 6 · Förhandsvisning | – | |
 
@@ -22,7 +22,7 @@ Idé: Sanna 2026-12-06 (*"Bondgården i boken … but bunny is always for winter
 | **Titel** | Leoparden matar djuren i boken (avsnitt 75) |
 | **Pärm och siluett** | **grön** pärm (förslag `#5DA34E`), siluetten är **ladugården** |
 | **Figurer (1)** | **Leoparden** ([`leoparden-lova`](../../karaktarer/leoparden-lova.md), ✅ referensark klart, rörs inte), v2-riggen, **i bondgårdskläder** (Sanna 2026-12-06: *"maybe leo should have some form clothes"*): hängselbyxor och en liten halmhatt, urklipp lagda ovanpå riggen i kod, figuren själv ändras inte. Ljuden: hennes `spinn-gullig`-familj ur 053 |
-| **Statister (4, alla finns)** | **kon** ([`kon-kajsa`](../../karaktarer/kon-kajsa.md)), **grisen** ([`grisen-greta`](../../karaktarer/grisen-greta.md)), **lammet** ([`lammet-ludde`](../../karaktarer/lammet-ludde.md)), alla tre ✅ och v2, som platta kort med ansiktet i kod, och **hönan** ([`hona-brun`](../../rekvisita/hona-brun.md), riggad med gående ben). Ett ljud och en rörelse var (låter och nickar, äter). Befintliga statister får vara med fritt (`format/regler.md`) |
+| **Statister (4, en ny)** | **kon** ([`kon-kajsa`](../../karaktarer/kon-kajsa.md)), **grisen** ([`grisen-greta`](../../karaktarer/grisen-greta.md)), **lammet** ([`lammet-ludde`](../../karaktarer/lammet-ludde.md)), alla tre ✅ och v2, som platta kort med ansiktet i kod, och **hönan** ([`honan-hedda`](../../karaktarer/honan-hedda.md), ny tvåbent v2-höna, Sanna 2026-12-06), som platta kort med ansiktet i kod. Ett ljud och en rörelse var (låter och nickar, äter). Befintliga statister får vara med fritt, hönan är den enda nya (`format/regler.md`) |
 | **Plats (1)** | **sommar i Kritans bok** (Sanna 2026-12-06: *"use kritans bok"*, *"lets set this in spring or summer time"*, *"dont use farm bg"*): 062:s och 065:s luftiga sommaruppslag med himlen, kullarna, solen, molnen och två–tre träd ute vid kanterna, plus nya bondgårdskort: **ladugården** i mitten bak, **staket** längs kullen, en **höstack** och ett **tråg**. Inte bakgrunden `bakgrunder/bondgarden`. Inget platsbyte |
 | **Kritans två teckningar** | 1) **ladugården** (det som saknas, pärmens siluett) · 2) **skottkärran full med mat** (hö, äpplen, morötter), när leoparden vill ge djuren mat men inte har någon |
 | **Nya saker** | ladugården, staketet, höstacken, tråget, hötussen och leopardens kläder (Flow i grind 2, [`bildlista.md`](bildlista.md)). Skottkärran (069), äpplet (`applet-rott`) och moroten (`morot`) finns |
@@ -177,7 +177,7 @@ Malin – Professional Swedish Narration, **Eleven v4** (`eleven_v4`, språk sv)
 ## Regelkoll
 
 - [x] En riggad figur (låst, bara riggens poser), en plats
-- [x] Statisterna finns alla redan (kon, grisen, lammet, hönan), ingen ny statist
+- [x] Kon, grisen och lammet finns, hönan är en ny statist (högst två nya)
 - [x] Två kritteckningar, båda saker som löser något, aldrig en figur. Ladugården är både det som saknas och siluetten
 - [x] Inga djurnamn i repliker eller filnamn: kon, grisen, lammet, hönan, leoparden
 - [x] Alla 38 repliker har v4-tagg, ingen `[excited]`, `[softly]` eller `[gently]`
@@ -188,13 +188,12 @@ Malin – Professional Swedish Narration, **Eleven v4** (`eleven_v4`, språk sv)
 - [x] Hej då i receptets ordning (2026-12-02)
 - [x] Raka armar i ett stycke, ingen spegling, ingen snurr
 - [ ] **Avsteg: fyra statister** på en gång (`format/regler.md` begränsar bara nya statister, men det är fler djur i bild än i någon bok hittills)
-- [ ] **Avsteg: hönan** är ett djur från sidan (ABC-stil), de andra tre är tvåbenta v2-figurer framifrån. Se Öppet 2
 - [ ] **Avsteg: problemet** är djurens (de är hungriga), inte leopardens. Leoparden hjälper till, som kaninen i 073
 
 ## Öppet (förslag i parentes)
 
 1. **Tre eller fyra djur?** Fyra gör avsnittet ca 25 s längre. (Fyra: hönan och ägget blir överraskningen i slutet, och räkningen till fyra.)
-2. **Hönan:** `hona-brun` är från sidan och ser annorlunda ut än kon, grisen och lammet. (Prova den i en stillbild i grind 6a. Ser den fel ut, gör en tvåbent höna i v2-stil i grind 2 som ny statist, med samma Flow-mall som åsnan.)
+2. **Hönan:** ✅ beslutat 2026-12-06 (*"Yes, new hen"*): en ny tvåbent höna i v2-stil, framifrån som kon, grisen och lammet, i stället för `hona-brun`. Ny statist (en av högst två). Tagningarna i `grind2/hona-jamforelse.jpg`.
 3. **Vad lammet äter:** morot (finns) eller gräs. (Morot: den är tydligare i bild och skiljer sig från höet.)
 4. **Leopardens hej:** hon fälls upp utan gissning. En gissning till (*"en svans med prickar bakom staketet"*) går att lägga till, men det blir sju gisspauser. (Ingen gissning.)
 5. **Ägget:** i kod eller som ett urklipp. (Kod: litet, vitt, enkelt.)

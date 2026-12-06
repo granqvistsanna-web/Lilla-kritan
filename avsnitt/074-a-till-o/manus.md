@@ -3,53 +3,57 @@
 | | |
 |---|---|
 | **Titelkort** | Avsnitt 74 · A till Ö |
-| **Figurer (max 3)** | inga i berättelsen; bokstäverna är klistermärken (`klistermarken`) |
-| **Platser (max 2)** | A: papperet |
-| **Nya saker (max 2)** | alla 29 bokstavsklistermärken A–Ö (A–E finns från Kritans ABC) |
+| **Figurer (max 3)** | kaninen (kör bilen, `kaninen-kanel`, v2-riggen) |
+| **Platser (max 2)** | A: vägen (013:s teal platta, `assets/stiltest-premium/vagen-teal.png`) · B: mintkullarna (`assets/stiltest-premium/vaggar/mint-kullar.png`) |
+| **Nya saker (max 2)** | röda veteranbilen (`rekvisita/bil-rod-veteran.md`, utan ratt) · bokstavsvagnarna (ritade i kod) |
 | **Nya poser (max 1/figur)** | – |
 | **Favoriter i bakgrunden** | – |
-| **Kärna (en mening)** | Hela alfabetet sjungs två gånger, och varje bokstav poppar fram precis när den sjungs. |
+| **Kärna (en mening)** | Kaninen kör förbi hela alfabetet: bokstäverna vaknar när de sjungs, samlas i en regnbåge i refrängen och åker med i ett bokstavståg andra varvet. |
 | **Barnet övar på** | bokstävernas namn och ordning, sjunga med |
 
-**Avsteg från `format/regler.md`:** ingen berättelse och bara en plats, som Gissa teckningen och Pusslet. Sannas egen tagning (`sang.m4a`), ingen ny sång.
+**Avsteg från `format/regler.md`:** ingen berättelse, som färgsångerna. Sannas egen tagning (`sang.m4a`), ingen ny sång och inget klipps i den.
 
-Status 2026-12-05: idé, text och sång klara (`sang.m4a`, tider i `rader.txt`, delarna i `tagning.md`).
+Status 2026-12-06: Sanna valde bilen (*"a bunny riding car … new red car and use red song bg teal"*) och de tre idéerna bokstäverna vaknar, refrängen är en plats och bokstavståget (*"Yes, those three"*). Hela sången är byggd som en scen, `scener/bilen/` (förhandsvisning `bilen.mp4`, --snabb). Tiderna står i `scener/takt.js` och är **inte lyssnade**. Ensamma bokstäver på färg (Sannas andra spår) byggs i `scener/farger/`.
 
 ---
 
 ## INTRO *(fast, ~8 s)*
 Logotypen ritas → kritsvep → titelkort "A till Ö". Sångintrot (8,7 s, hela).
 
-## KRITAN RITAR (~8 s) – papperet
-Kritan ritar ett stort A (kontur, sedan fylls klistermärket i), via `kritan-ritar`. Sången börjar direkt med A, så ritintrot ligger före sången.
+## VARV 1 – A till Ö (0–36) – vägen
+Kaninen kör åt höger i den röda bilen. Bokstäverna står längs vägen som tunna vita kritstreck. **På sitt slag** fylls bokstaven med färg, hoppar till och slår upp ögonen (bilden på orden). Bokstaven som sjungs står alltid framför bilen. Jämnt avstånd mellan bokstäverna, så bilen kör fortare genom M–P och lugnare vid de långa tonerna. Kaninen nickar till på varje bokstav.
 
-## VERS 1 – A till P
-Varje bokstav poppar fram som klistermärke **på sitt slag** (bilden på orden) och lägger sig i en rad. Raden fylls på papperet, rad för rad som i en bok: A–G, H–K, L–P. Den bokstav som sjungs är störst och studsar lugnt en gång; de andra står still.
+## REFRÄNG 1 (36–53) – mintkullarna
+**→ mjuk toning** (0,4 s, det finns inget mellanspel för ett kritsvep). Bilen står på kullen och alla 29 bokstäver står i en regnbåge över den, i två bågar: A–P ytterst, Q–Ö innerst. Bågen gungar lugnt i takten.
+- "A till Ö, A till Ö": A och Ö hoppar och växer på sina ord.
+- "Kom och sjung med mig!": kaninen vänder sig mot oss och vinkar.
+- "En bokstav i taget": en våg går genom bågen från A till Ö.
+- "Hela alfabetet!": alla hoppar tillsammans.
 
-## VERS 2 – Q till Ö
-Samma sak, Q–Ö. Å, Ä och Ö får varsitt eget lilla hopp och en krit-gnista (de svenska bokstäverna).
+## MELLANSPEL (53–63) – vägen
+**→ mjuk toning.** Kaninen kör igen. En tom vagn kopplas på bakom bilen.
 
-## REFRÄNG 1
-"A till Ö" – A och Ö lyser i var sin ände av raden och hela raden gungar i takt (flytande dans, lugnt). "En bokstav i taget" – en våg genom raden från A till Ö. "Hela alfabetet!" – alla hoppar en gång tillsammans.
+## VARV 2 – bokstavståget (63–98) – vägen
+Bokstäverna står i färg längs vägen. Bokstaven hoppar och växer när den sjungs, bilen kör förbi den, och fyra slag senare hoppar den ner i vagnen närmast bilen. De andra vagnarna backar ett steg och en ny tom vagn kommer fram, så tåget läses A B C från vänster med den nyaste närmast bilen.
 
-## ÖVERGÅNG (53–54, kort, inget mellanspel i tagningen)
-**→ Kritsvep** (1,6 s, utan sak), eller ett hårt klipp om det inte hinns. Papperet töms; klistermärkena står i en rad över papperets nederkant.
+## REFRÄNG 2 (98–115) – mintkullarna
+Som refräng 1, med krit-gnistor på "Hela alfabetet!".
 
-## VERS 3 – karaoke
-Hela raden syns. Bokstaven som sjungs lyfts fram mitt i bild och stort (närbild), sedan tillbaka till raden, så att barnet kan sjunga med och se vilken det är.
-
-## REFRÄNG 2
-Som refräng 1, med glitter på "Hela alfabetet!".
-
-## SLUT
-"Å, ä, ö" två gånger: de tre hoppar fram mitt i bild. "Nu har vi sjungit från A till Ö!": kameran zoomar ut och visar hela raden. "Bra jobbat!" (i sången) – alla bokstäver hoppar och krit-gnistor.
+## SLUT (116–150)
+- "Å, ä, ö" två gånger (116–125): kameran går in på Å, Ä och Ö i regnbågen, och var och en hoppar och växer på sitt ord.
+- "Nu har vi sjungit från A till Ö!" (125–133): vägen igen. Kameran åker längs hela tåget från A till Ö och fram till kaninen; bokstäverna lyfter lite när de passerar mitten. Ö hoppar på "Ö".
+- "Bra jobbat!" (i sången): kaninen vinkar och bokstäverna närmast hoppar.
+- Slutmusiken: tåget kör ut åt höger, vagn för vagn, med A sist.
 
 ## PRENUMERERA-KORT
 `produktion/youtube/prenumerera/` före outrot.
 
 ## OUTRO *(fast, ~10 s)*
-Papperet med A:et från ritintrot. **→ Outrojingeln**
+**→ Outrojingeln**
 
 ---
 
-**Öppet:** exakt layout för 29 märken (tre rader eller en lång rad som kameran följer) bestäms när takten är mätt.
+**Öppet:**
+- Vagnarna är ritade i kod; vagnar i samma kritstil som bilen kan göras i Flow.
+- Lyssna av tiderna i `scener/takt.js`: särskilt första "A" i refrängen, "kom", "hela", "alfabetet" och "från A till Ö".
+- Ritintrot (kritan ritar en sak ur filmen, t.ex. bilen) och mintplattan i 2K (den är 1376×768 i dag).

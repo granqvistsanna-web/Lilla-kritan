@@ -6,14 +6,17 @@ Alla i Flow 2026-12-06 (Nano Banana, 0 krediter), 4 tagningar var i `grind2/orig
 
 | # | Vad | Hamnar i | Status |
 |---|---|---|---|
-| 1 | **Ladugården** (kritans teckning 1, pärmens siluett) | `assets/rekvisita/ladugard/`, `rekvisita/ladugard.md`, kontur med `verktyg/kontur.py` | väntar på Sannas val. Förslag: tagning 2 (mest kritkorn, tydlig vit kant) |
-| 2 | **Staketet** | `produktion/three-rum/popupbok/bilder/staket.png` | väntar på Sannas val. Förslag: tagning 1 (mjukast och mest ojämn, som en barnteckning) |
-| 3 | **Hötussen** (i kärran, till kon) | `assets/rekvisita/hotuss/` | väntar på Sannas val. Förslag: tagning 3 (samma familj som höstack 1) |
-| 4 | **Höstacken** | `produktion/three-rum/popupbok/bilder/hostack.png` | väntar på Sannas val. Förslag: tagning 1 |
-| 5 | **Tråget** | `produktion/three-rum/popupbok/bilder/trag.png` | väntar på Sannas val. Förslag: tagning 3 (rakt framifrån, passar bokens platta kort). Alla fyra är slätare än resten, kan behöva en ny omgång |
-| 6 | **Leoparden i bondgårdskläder** (hängselbyxor och halmhatt). Bilden är bara förlagan: kläderna klipps ut som egna urklipp ovanpå riggen (som pannbandet i 064), Lova själv ändras inte | `assets/karaktarer/leoparden-lova/klader/` | väntar på Sannas val. Förslag: tagning 2 (hatten mitt mellan öronen, byxorna täcker magfläcken helt) |
+| 1 | **Ladugården** (kritans teckning 1, pärmens siluett) | `assets/rekvisita/ladugard/`, `rekvisita/ladugard.md`, kontur med `verktyg/kontur.py` | ✅ tagning 2 (Sanna 2026-12-06, *"Yes, suggestions"*). `cut/ladugard.png`, kant 9 px, kontur med 6 detaljstreck (`grind2/ladugard-kontur.jpg`) |
+| 2 | **Staketet** | `produktion/three-rum/popupbok/bilder/staket.png` | ✅ tagning 1. `staket.png` (928 × 524), luckorna genomskinliga, jämn vit kant 5 px runt träet (ritad i kod, `tunn_kant.py` fyllde luckorna) |
+| 3 | **Hötussen** (i kärran, till kon) | `assets/rekvisita/hotuss/` | ✅ tagning 3. `cut/hotuss.png`, kant 6 px |
+| 4 | **Höstacken** | `produktion/three-rum/popupbok/bilder/hostack.png` | ✅ tagning 1. `hostack.png`, kant 7 px |
+| 5 | **Tråget** | `produktion/three-rum/popupbok/bilder/trag.png` | ✅ tagning 3. `trag.png`, kant 4 px |
+| 6 | **Leoparden i bondgårdskläder** (hängselbyxor och halmhatt). Bilden är bara förlagan: kläderna klipps ut som egna urklipp ovanpå riggen (som pannbandet i 064), Lova själv ändras inte | `assets/karaktarer/leoparden-lova/klader/` | ✅ tagning 2. `klader/lova-klader.png` (förlagan), kläderna klipps ut i grind 6 |
 | 7 | Skottkärran (teckning 2) | finns: `assets/rekvisita/skottkarra` med kontur | ✅ |
 | 8 | Äpplet, moroten | finns: `applet-rott`, `morot` | ✅ |
+| 10 | **Hönan, tvåbent v2** (ny statist i stället för `hona-brun`, Sanna 2026-12-06 *"Yes, new hen"*). Flow, stilförlagor grisens och kons ansiktslösa bilder, 4 tagningar i `grind2/original/hona-v1…4.jpeg`, bredvid kon, grisen och lammet i `grind2/hona-jamforelse.jpg` | `assets/karaktarer/honan-hedda/`, [`karaktarer/honan-hedda.md`](../../karaktarer/honan-hedda.md) | ✅ tagning 2 (Sanna 2026-12-06, *"Take 2"*). `premium/hedda-faceless.png`, kant 10 px |
 | 9 | Kornen, ägget, ljudkrumelurerna, siffrorna | kod | ⏳ |
 
-Alla ark i en bild: [`grind2/alla-grind2.jpg`](grind2/alla-grind2.jpg). Flow tog inte formaten 1:1 och 16:9 den 6/12, så tagningarna har Flows standardformat (kvadratiska). Prompterna läggs in här när tagningarna är valda.
+Alla ark i en bild: [`grind2/alla-grind2.jpg`](grind2/alla-grind2.jpg). Flow tog inte formaten 1:1 och 16:9 den 6/12, så tagningarna har Flows standardformat (kvadratiska). Prompterna för ladugården och hötussen står i `rekvisita/ladugard.md` och `rekvisita/hotuss.md`, de andra i Flow-jobben (`flow-mcp-out/lk-075-bondgard-c`). Originalen till bokens kort ligger i `popupbok/bilder/original/staket-1…4`, `hostack-1…4`, `trag-1…4`.
+
+**Alla kort ihop:** [`grind2/landskapskort.jpg`](grind2/landskapskort.jpg), en platt skiss av uppslaget med djuren och leoparden i kläder. Hönan är den nya tvåbenta (`honan-hedda`), inte `hona-brun`.

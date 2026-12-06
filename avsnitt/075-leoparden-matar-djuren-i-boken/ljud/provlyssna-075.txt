@@ -1,0 +1,47 @@
+   0.0 s  sommarmatta          skog-lugn-1
+   6.8 s  sommarmatta          skog-lugn-3
+  13.6 s  sommarmatta          fagelkvitter-1
+  20.4 s  kon (gissa)          mu-1
+  22.6 s  kon                  mu-2
+  24.9 s  kon                  mu-3
+  27.1 s  kon                  mu-4
+  29.3 s  grisen (gissa)       noff-1
+  31.9 s  grisen               noff-2
+  33.8 s  grisen               noff-3
+  35.7 s  grisen               noff-4
+  37.9 s  grisen               noff-5
+  39.8 s  grisen glad          noff-glad-1
+  42.3 s  grisen äter          noff-mums-1
+  44.5 s  grisen fniss         noff-fniss-1
+  48.1 s  lammet (gissa)       ba-gullig-1
+  49.7 s  lammet               ba-gullig-1b
+  51.4 s  lammet               ba-5
+  53.1 s  lammet               ba-6
+  55.0 s  lammet               ba-7
+  56.7 s  lammet               ba-8
+  58.5 s  lammet               ba-9
+  60.3 s  lammet äter          ba-gullig-2
+  62.0 s  lammet ja            lamm-ja-1
+  64.3 s  lammet fniss         lamm-hihi-1
+  66.4 s  hönan (gissa)        kluck-1
+  69.1 s  leoparden glad       spinn-gullig-2
+  71.1 s  leoparden glad       spinn-gullig-2b
+  73.2 s  leoparden tom tass   spinn-gullig-3
+  75.4 s  leoparden skakar     spinn-gullig-4
+  77.3 s  leoparden nick       spinn-gullig-5b
+  79.4 s  leoparden vinkar     spinn-gullig-7
+  82.4 s  leoparden äter       spinn-fniss-1
+  84.8 s  äter                 mums-5
+  86.7 s  äter                 mums-6
+  88.7 s  tuggar               nom-1
+  90.5 s  tuggar               nom-2
+  92.3 s  kornen ur kärran     fro-prassel-1
+  94.7 s  kornen               fro-prassel-2
+  97.0 s  ägget                plopp-1
+  98.3 s  kort fälls upp       pop-1
+  99.6 s  fylls i              glitter-1
+ 101.1 s  glimt, räkning       glimt-1
+ 104.1 s  kritan ritar         krita-ritar-1
+ 107.9 s  skottkärran          skottkarra-2
+ 110.3 s  boken                prassel-tyg-1
+ 112.7 s  boken stängs         landa-mjuk-1

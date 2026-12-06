@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8">
+<title>075 – riggprov, djuren på fyra ben</title>
+<!-- Riggprov för kon, grisen, lammet och hönan (verktyg/docka_fyra.py). 12 s slinga: 0–3 står och andas, 3–6 går,
+     6–9 äter (huvudet ner, munnen tuggar), 9–12 nickar glatt, öronen viftar. window.render(t) ritar en bildruta.
+     Serveras från repots rot: /avsnitt/075-leoparden-matar-djuren-i-boken/rigg-prov/ -->
+<style>html,body{margin:0;background:#CFE8A8}svg{display:block;width:1920px;height:1080px}</style>
+</head><body>
+<svg id="s" viewBox="0 0 1920 1080">
+  <defs><filter id="boil"><feTurbulence id="brus" type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="1"/>
+    <feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+</svg>
+<script>
+const NS = 'http://www.w3.org/2000/svg', R = '/assets/rekvisita/';
+// ögat [x, y, r] och munnen [x, y, bredd] kommer ur <djur>-rigg.json (verktyg/docka_fyra.py)
+const DJUR = [
+  { id: 'ko', x: 20, y: 0 }, { id: 'gris', x: 980, y: 0 },
+  { id: 'lamm', x: 20, y: 540 }, { id: 'hona', x: 980, y: 540 },
+];
+const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
+const svg = document.getElementById('s');
+const mjuk = k => (k = Math.min(1, Math.max(0, k)), k * k * (3 - 2 * k));
+const bump = (a, b, t, r = 0.4) => mjuk((t - a) / r) * mjuk((b - t) / r);
+let klara = 0;
+async function bygg(D) {
+  D.r = await (await fetch(`${R}${D.id}-fyra/${D.id}-rigg.json`)).json(); D.oga = D.r.oga; D.mun = D.r.mun;
+  const g = el('g', { transform: `translate(${D.x} ${D.y + 10}) scale(0.5)` }, svg);
+  el('ellipse', { cx: 470, cy: 905, rx: 330, ry: 26, fill: '#000', opacity: 0.10 }, g);   // kontaktskugga
+  D.fig = el('g', { filter: 'url(#boil)' }, g);
+  D.kropp = el('g', {}, D.fig);
+  D.del = {};
+  const bild = (k, p) => el('image', { href: `${R}${D.id}-fyra/` + (k === 'body' ? D.r.kropp : D.r.delar[k].fil), width: 1024, height: 1024 }, p);
+  for (const k of D.r.lager) {
+    if (k.startsWith('ora') || k === 'huvud') continue;
+    D.del[k] = k === 'body' ? bild(k, D.kropp) : el('g', {}, D.kropp);
+    if (k !== 'body') bild(k, D.del[k]);
+  }
+  // huvudet: öronen bakom, huvudet, ansiktet, i en grupp som vrids kring halsen
+  D.hg = el('g', {}, D.kropp);
+  for (const k of D.r.lager.filter(k => k.startsWith('ora'))) { D.del[k] = el('g', {}, D.hg); bild(k, D.del[k]); }
+  bild('huvud', D.hg);
+  D.ogon = (Array.isArray(D.oga[0]) ? D.oga : [D.oga]).map(([ox, oy, or]) => {   // ett öga eller två
+    const e = el('ellipse', { cx: ox, cy: oy, rx: or, ry: or * 1.12, fill: '#2B2523' }, D.hg);
+    el('circle', { cx: ox + or * 0.35, cy: oy - or * 0.4, r: or * 0.3, fill: '#fff', opacity: 0.85 }, D.hg); return [e, or]; });
+  if (D.mun) { const [mx, my, w] = D.mun; D.munnen = el('path', { d: '', fill: '#5A2E14', stroke: '#5A2E14', 'stroke-width': 5, 'stroke-linecap': 'round' }, D.hg); D.mxy = [mx, my, w]; }
+  klara++;
+}
+const vrid = (e, g, [x, y]) => e.setAttribute('transform', `rotate(${g} ${x} ${y})`);
+window.render = t => {
+  t = ((t % 12) + 12) % 12;
+  document.getElementById('brus').setAttribute('seed', 1 + Math.floor(t * 6));
+  for (const D of DJUR) {
+    const P = D.r.delar, hona = D.id === 'hona';
+    const gang = bump(3, 6, t, 0.35), at = bump(6, 9, t, 0.5), nick = bump(9, 12, t, 0.4);
+    const fas = (t - 3) * 2 * Math.PI * 1.6;   // 1,6 steg per sekund
+    // benen trampar (trekvart): diagonala par lyfts i takt, de svänger inte; toppen ligger kvar bakom magen
+    for (const k of Object.keys(P).filter(k => k.startsWith('ben'))) {
+      const n = +k.slice(4), par = hona ? n % 2 : (n === 1 || n === 4) ? 1 : 0;
+      D.del[k].setAttribute('transform', `translate(0 ${-gang * 28 * Math.max(0, Math.sin(fas + par * Math.PI))})`);
+    }
+    // kroppen guppar i steget och andas annars
+    const gupp = gang * 7 * Math.abs(Math.sin(fas)) + (1 - gang) * 3 * Math.sin(t * 2 * Math.PI / 3);
+    D.kropp.setAttribute('transform', `translate(0 ${-gupp})`);
+    // huvudet: ner mot maten och tugga (hönan pickar tre gånger), nicka glatt på slutet, lite följe i gången
+    const tugg = at * Math.max(0, Math.sin((t - 6.6) * 2 * Math.PI * 1.8));
+    let hg = hona ? at * 30 * Math.max(0, Math.sin((t - 6.2) * Math.PI * 2)) : at * 18 + tugg * 2.5;
+    hg += nick * 9 * Math.max(0, Math.sin((t - 9.3) * Math.PI * 2.2)) + gang * 2.5 * Math.sin(fas * 2);
+    vrid(D.hg, hg, P.huvud.vridpunkt);
+    // öronen släpar efter huvudet och viftar i nicken; svansen viftar hela tiden, mest när den är glad
+    for (const k of Object.keys(P).filter(k => k.startsWith('ora')))
+      vrid(D.del[k], -hg * 0.35 + 6 * nick * Math.sin(t * 2 * Math.PI * 2.5) + 2 * Math.sin(t * 2 * Math.PI * 0.7), P[k].vridpunkt);
+    if (D.del.svans) vrid(D.del.svans, (5 + 9 * nick + 4 * at) * Math.sin(t * 2 * Math.PI * (1 + nick)), P.svans.vridpunkt);
+    if (D.del.vinge) vrid(D.del.vinge, -4 * nick * Math.abs(Math.sin(t * 2 * Math.PI * 3)) - 2 * gang * Math.sin(fas), P.vinge.vridpunkt);
+    // ögat blinkar (1,4 s och 4,9 s och 10,6 s), munnen tuggar och ler
+    const bl = [1.4, 4.9, 10.6].some(b => t > b && t < b + 0.14) ? 0.1 : 1;
+    for (const [e, or] of D.ogon) e.setAttribute('ry', or * 1.12 * bl);
+    if (D.munnen) {
+      const [mx, my, w] = D.mxy, oppen = tugg * 10;
+      D.munnen.setAttribute('d', oppen > 1 ? `M${mx - w / 2} ${my} Q${mx} ${my + oppen * 1.6} ${mx + w / 2} ${my} Z`
+        : `M${mx - w / 2} ${my - 3} Q${mx} ${my + 8 + nick * 4} ${mx + w / 2} ${my - 3}`);
+      D.munnen.setAttribute('fill', oppen > 1 ? '#5A2E14' : 'none');
+    }
+  }
+};
+Promise.all(DJUR.map(bygg)).then(() => { window.render(0); window.klar = true; });
+</script></body></html>

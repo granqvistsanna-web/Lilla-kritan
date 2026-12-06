@@ -13,7 +13,7 @@ En enkel morot som ligger vågrätt och pekar åt höger: en knubbig, avsmalnand
 
 **Konturen:** `assets/rekvisita/morot/cut/morot-kontur.json`, `{ "d": "M… Z", "bbox": [69, 132, 886, 309] }`. En sluten bana i urklippets egna pixlar, 60 stödpunkter som mjuka kurvor (kubiska Bezier-bitar), medurs, med start och slut överst vid (377, 138). Den följer färgytans ytterkant (alfat krympt 6 px, alltså innanför den vita kanten). Bladen är med i konturen.
 
-Används i: julkalendern 2026, lucka 8.
+Används i: julkalendern 2026, lucka 8, 075 Leoparden matar djuren i boken (lammet äter en).
 
 **Bild (2026-11-12, OpenArt, Nano Banana 2, bild-till-bild, 1K, 20 krediter per tagning, godkänd av Sanna 2026-11-12):** bild 1 = `assets/rekvisita/stjarna-gul/original/stjarna-gul-2.jpeg`, bild 2 = `assets/rekvisita/julgran/original/julgran-1.jpeg`, båda som stilreferens. Google Flow låg nere, därför OpenArt (Sanna sa ja till kostnaden). En tagning, `assets/rekvisita/morot/original/morot-1.png` (1376 × 768, 16:9, skalad till 1024 × 572). Urklippt med en vit kant på 6 px (ca 1 % av höjden, skillen `vita-kanter`) och skalad till 1024 px bredd; kontrollerad på mörkblå och krämvit bakgrund.
 

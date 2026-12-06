@@ -1,0 +1,38 @@
+01-titta-en-bok  [warmly] Titta! En bok.
+02-bondgard-i-boken  [happy] Oj! Det är bondgård i boken.
+03-var-ar-ladugarden  [curious] Men var är ladugården?
+04-kritan-ritar-stort  [warmly] Titta, kritan ritar något stort.
+05-vad-blir-det  [curious] Vad blir det nu?
+06-rod-ladugard  [happy] En röd ladugård!
+07-hej-leoparden  [happy] Titta, där är leoparden! Hej, leoparden! Hej, hej!
+08-hjalpa-till  [curious] Ska du hjälpa till på bondgården, leoparden?
+09-hor-du  [curious] Hör du?
+10-vem-sager-mu  [curious] Vem säger mu?
+11-en-ko  [happy] En ko! Hej, kon!
+12-kon-ar-hungrig  [warmly] Kon är hungrig.
+13-ingen-mat  [curious] Men leoparden har ingen mat.
+14-ritar-med-hjul  [curious] Kritan ritar något med ett hjul. Vad blir det?
+15-skottkarra  [happy] En skottkärra full med mat! Varsågod, leoparden.
+16-tack-kritan  [happy] Tack, kritan!
+17-mumsa-mumsa  [playfully] Mumsa, mumsa …
+18-kon-ater-ho  [warmly] Kon äter hö.
+20-vem-sager-noff  [curious] Vem säger nöff?
+21-en-gris  [happy] En gris! Hej, grisen!
+23-grisen-ater-apple  [warmly] Grisen äter ett äpple.
+25-vem-sager-ba  [curious] Vem säger bä?
+26-ett-lamm  [happy] Ett lamm! Hej, lammet!
+28-lammet-ater-morot  [warmly] Lammet äter en morot.
+30-vem-sager-kluck  [curious] Vem säger kluck-kluck?
+31-en-hona  [happy] En höna! Hej, hönan!
+32-oj-korn  [surprised] Oj! Korn!
+33-honan-ater-korn  [warmly] Hönan äter korn.
+34-oj-ett-agg  [surprised] Oj! Ett ägg!
+35-vi-raknar  [happy] Vi räknar djuren! En, två, tre, fyra. Fyra djur!
+36-fin-dag  [warmly] Åh, vilken fin dag på bondgården!
+37-ocksa-ata  [curious] Vad sa du, leoparden? Ska du också äta nu?
+38-smaklig-maltid  [cheerfully] Ja, smaklig måltid!
+39-da-sager-vi-hej-da  [warmly] Då säger vi hej då.
+40-hej-da-ladugarden  [warmly] Hej då, ladugården!
+41-hej-da-kon-grisen  [warmly] Hej då, kon! Hej då, grisen!
+42-hej-da-lammet-honan  [warmly] Hej då, lammet! Hej då, hönan!
+43-hej-da-leoparden  [happy] Och hej då, leoparden! Vi ses!

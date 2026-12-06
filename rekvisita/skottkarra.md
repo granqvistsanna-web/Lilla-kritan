@@ -2,7 +2,7 @@
 
 En skottkärra från sidan, hjulet till vänster och två skaft till höger: himmelsblå balja (#3B9BE8), gult hjul med brunt däck och fyra ekrar, bruna skaft och ett ben. Inget ansikte, ingen mörk kontur.
 
-Används i: 069 Räven och äpplena i boken (kritan ritar den, hjulet först).
+Används i: 069 Räven och äpplena i boken (kritan ritar den, hjulet först), 075 Leoparden matar djuren i boken (kritans teckning 2, full med hö, äpplen och morötter).
 
 **Filer (2026-11-30):** Sannas Flow-bild `assets/rekvisita/skottkarra/original/skottkarra-1.jpg`. Urklipp med kant 4 px (1 %): `cut/skottkarra.png` (hela, till kritans fyllning), `cut/skottkarra-utan-hjul.png` och `cut/skottkarra-hjul.png` (mitten mitt i bilden). Hjulets mitt i kärrans bild: (156,5, 286), radie 134,5. Luckorna mellan ekrarna är genomskinliga. **Nedre skaftet är förlängt 1,72 gånger och vridet upp 4,5°**, så att det når rävens nedre tass. Äpplena ligger bakom kortet och sticker upp över kanten. Kontur: `cut/skottkarra-kontur.json`, hjulet först.
 

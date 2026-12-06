@@ -54,7 +54,7 @@ Förslag, inte godkänt.
 - "Bilderböcker" blir "sagor", "Djuren hittar på!" tas bort ur titeln.
 - **Gissa teckningen:** "Vad kan det vara?" byts ut, samma replik som vi slutat använda i manus.
 - "lilla kritan" med litet l blir "Lilla Kritan" som i övriga titlar. Ändra tillbaka om det lilla l:et är avsiktligt.
-- **Införda i mixarnas `youtube.md` 2026-12-06.** Inte bytta på YouTube än.
+- **Införda i mixarnas `youtube.md` 2026-12-06. Bytta på YouTube 2026-12-06:** mix-3 (smbXBW6XljQ), mix-4 (rvq6PHpKOK0), mix-5 (0YJDld_yzwY), mix-6 (K-5VlE5LoKI), mix-7 (Re004J19RsI), mix-8 (-ic74SNzVmw), tittut-mix (oKsr3Q-7RDo), vardagsberattelser-mix (m8vnWgYNNVU). Mix 1, Mix 2, ABC A–J och de tre Gissa-mixarna finns inte på kanalen (varken bland videor eller Shorts) och får de nya titlarna när de laddas upp. Äldre privata/olistade versioner har kvar sina titlar.
 - Mix 8 är schemalagd 13/12 och kan bytas utan att störa något.
 
 | Mix | Nu | Förslag | Tecken |

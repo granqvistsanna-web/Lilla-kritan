@@ -66,6 +66,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Trafikljuset | [trafikljus.md](trafikljus.md) | 014 |
 | Trafikljuset v2 | [trafikljus-v2.md](trafikljus-v2.md) | 014 v2 |
 | Röda brandbilen | [brandbil-rod.md](brandbil-rod.md) | 013 |
+| Röda veteranbilen | [bil-rod-veteran.md](bil-rod-veteran.md) | 074 |
 | Röda ballongen | [ballong-rod.md](ballong-rod.md) | 013 |
 | Gula helikoptern | [helikopter-gul.md](helikopter-gul.md) | 011 |
 | Gula solhatten | [solhatt-gul.md](solhatt-gul.md) | 011 |
@@ -291,3 +292,5 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Yllevantarna (ABC) | [yllevante.md](yllevante.md) | Kritans ABC: Y (recept 3) |
 | Zeppelinaren (ABC) | [zeppelinare.md](zeppelinare.md) | Kritans ABC: Z (recept 3) |
 | Zucchinin (ABC) | [zucchini.md](zucchini.md) | Kritans ABC: Z (recept 3) |
+| Ladugården | [ladugard.md](ladugard.md) | 075 |
+| Hötussen | [hotuss.md](hotuss.md) | 075 |

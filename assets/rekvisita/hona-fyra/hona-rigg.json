@@ -1,0 +1,62 @@
+{
+  "storlek": 1024,
+  "kropp": "cut/hona-body.png",
+  "lager": [
+    "svans",
+    "ben-1",
+    "ben-2",
+    "body",
+    "vinge",
+    "huvud"
+  ],
+  "delar": {
+    "huvud": {
+      "fil": "cut/hona-huvud.png",
+      "vridpunkt": [
+        310,
+        360
+      ]
+    },
+    "vinge": {
+      "fil": "cut/hona-vinge.png",
+      "vridpunkt": [
+        529,
+        495
+      ]
+    },
+    "svans": {
+      "fil": "cut/hona-svans.png",
+      "vridpunkt": [
+        765,
+        462
+      ]
+    },
+    "ben-1": {
+      "fil": "cut/hona-ben-1.png",
+      "vridpunkt": [
+        580,
+        885
+      ]
+    },
+    "ben-2": {
+      "fil": "cut/hona-ben-2.png",
+      "vridpunkt": [
+        468,
+        885
+      ]
+    }
+  },
+  "oga": [
+    [
+      228,
+      300,
+      15
+    ],
+    [
+      362,
+      300,
+      15
+    ]
+  ],
+  "mun": null
+}
