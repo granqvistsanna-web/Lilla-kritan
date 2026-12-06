@@ -68,6 +68,9 @@ let KONTUR = {};
 const kl = (k, a = 0, b = 1) => Math.max(a, Math.min(b, k)), lerp = (a, b, k) => a + (b - a) * k;
 const mjuk = k => (k = kl(k), k * k * (3 - 2 * k)), del = (a, b, t) => mjuk((t - a) / (b - a));
 const bump = (a, b, t) => (t <= a || t >= b) ? 0 : Math.sin(Math.PI * (t - a) / (b - a));
+const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';
+// ordtider inne i replikerna (storyboard/rader.mjs ORD): bara rader-en.json har ORD, annars de svenska tiderna som förut
+let ORD = {}; const O = (k, sv) => ORD[k] ?? sv;
 let TT = 0, CUR = null, RAD_L = [], RR = {}, ROSTER = [], DURATION = 0;
 const SVART = 0.6;
 const mo = (i = 0) => CUR.malin[i][1], lo = (i = 0) => CUR.ljud[i][1];
@@ -690,7 +693,8 @@ const S = {
   // QA 27/11: katten stod framför bussen och var plötsligt i dörren, utan synligt kliv. Nu: stannar framför dörren, tar sats, ett tydligt
   // hopp i en båge (0,7 s, 120 px högt) upp på trappsteget och landar på hopp-mjuk (rader.json 3,15) när Malin säger "hopp!". Dörrkarmen
   // klipper katten först när fötterna är över trappsteget, så att underkroppen aldrig försvinner bakom golvkanten.
-  '8': tl => { hall(); PASTIG(); const h = 2.45, h1 = 3.15, inn = del(h1 + 0.15, h1 + 1.0, tl), stang = del(h1 + 1.1, h1 + 1.8, tl);
+  // EN: landar på hopp-ljudet ("hop!"), svenska som förut 3,15 s
+  '8': tl => { hall(); PASTIG(); const h1 = EN ? lj('8', 0) : 3.15, h = h1 - 0.7, inn = del(h1 + 0.15, h1 + 1.0, tl), stang = del(h1 + 1.1, h1 + 1.8, tl);
     buss(BUSS_X0, { oppen: 1 - stang });
     if (tl < h) { knappSteg(tl, 0.45, 1.0, h); }
     else if (inn < 1) { const u = del(h, h1, tl), b = kl((tl - h) / (h1 - h)), landat = del(h1 - 0.05, h1 + 0.15, tl);
@@ -718,11 +722,11 @@ const S = {
     skimmer(lx + 40, ly + 55, 0.7 * bump(p, p + 1.2, tl), 0.6); },
   // 10 "Titta, så ser det ut i bussen": katten framifrån i gången bland sätena och stängerna (Sanna: ingen katt bakifrån här).
   // Den sätter sig först i rad 13, så här står den kvar med ryggsäcken på; blicken mot sätena och sedan mot stången på "stänger"
-  '10': tl => { inne(); kamera(1.25, 1080, 600); const v = del(mo(0) + 0.3, mo(0) + 1.0, tl), w = del(mo(0) + 1.6, mo(0) + 2.4, tl);
+  '10': tl => { inne(); kamera(1.25, 1080, 600); const v = del(mo(0) + 0.3, mo(0) + 1.0, tl), w = del(mo(0) + O('stanger', 1.6), mo(0) + O('stanger', 1.6) + 0.8, tl);
     katt(ANS(w > 0.5 ? 'glad' : 'nyfiken', { titt: [-14 * v * (1 - w) + 14 * w, 2] }), { ...ENHAND, rikt: -0.35 * v * (1 - w) + 0.35 * w }, { x: 1180, fot: 912 }); },
   '11': tl => { inne(); KNAPPN(); knappGlod(); skimmer(KNAPP[0], KNAPP[1], 0.55 + 0.1 * Math.sin(tl * 4), 0.35); },
   // 12: tittar upp mot knappen, sträcker sig med den fria tassen, "Inte än" → tassen ner, tänker en stund och nickar
-  '12': tl => { inne(); kamera(1.6, 1400, 640); knappGlod(); const titta = del(0.3, 0.9, tl), upp = del(0.9, 1.9, tl) * (1 - del(3.0, 3.8, tl)), tank = del(3.2, 3.6, tl) * (1 - del(4.6, 5.0, tl));
+  '12': tl0 => { const tl = tl0 - (O('inte15', 1.9) - 1.9); inne(); kamera(1.6, 1400, 640); knappGlod(); const titta = del(0.3, 0.9, tl), upp = del(0.9, 1.9, tl) * (1 - del(3.0, 3.8, tl)), tank = del(3.2, 3.6, tl) * (1 - del(4.6, 5.0, tl));
     const f = tank > 0.5 ? ANS('tanker') : tl > 4.6 ? ANS('glad', { titt: [0, -6] }) : ANS('nyfiken', { titt: [14 * titta, -14 * titta] });
     let [f2, p2] = [f, { ...ENHAND, armar: [-124, 105 * mjuk(upp)], luta: 3 * upp, upp: 0.5 * titta * (1 - del(3.0, 3.8, tl)), strack: 0.03 * upp }];
     [f2, p2] = nick(f2, p2, tl - 4.8, 1.2);
@@ -746,7 +750,7 @@ const S = {
   // 18: närmare bild på fönstret när katten tittar ut (Sanna 2026-11-20 "2:07"): utsikten och kattens ansikte fyller mer av bilden
   // QA 27/11: på "Det är kaninen!" (2,98 s in i repliken) ett hårt klipp till kaninen i halvnära i fönstret; kameran följer pulkan
   '18': tl => { gungBuss(); const U = inne(); kamera(1.85, 900, 400); const [kx, ky] = kaninPulka(U, kaninU(), del(CUR.d - 2.0, CUR.d - 1.2, tl));
-    if (tl > mo(0) + 2.85) { kamera(3.4, Math.min(kx + 10, 1300), ky - 45); return; }
+    if (tl > mo(0) + O('kaninen', 2.85)) { kamera(3.4, Math.min(kx + 10, 1300), ky - 45); return; }
     bakhuvud(HUVA, { hoj: del(mo(0) + 1.4, mo(0) + 1.8, tl), vrid: 0.5 }); },
   // 19: katten vinkar till kaninen (Sanna 2026-11-21) med den korta armen som i rad 22, från "Vinka till kaninen!" till strax före klippet
   '19': (tl, d) => { gungBuss(); const U = inne(); BILD_A(); kaninPulka(U, 1, 1); const m = mo(0), o0 = { lyft: 6, tx: TV.x }, r = trekPunkt('oss', ARM_ROT, o0), w = Math.sin(tl * 7);
@@ -766,7 +770,7 @@ const S = {
   // på knappen och sträcker sig på "Är det dags nu?", tassen ner på "Inte än.", tänker och nickar
   // Sanna 2026-11-21 "make more clear dags att trycka på knappen nu?": knappen lyser och pulserar tydligt och glittrar runt om medan
   // "Är det dags nu?" sägs (bilden på orden), lugnar sig på "Inte än."
-  '25': tl => { gungBuss(); inne(); kamera(1.3, 1180, 560); const m = mo(0), inte = m + 1.6, titta = del(0.2, 0.8, tl),
+  '25': tl => { gungBuss(); inne(); kamera(1.3, 1180, 560); const m = mo(0), inte = m + O('inte41b', 1.6), titta = del(0.2, 0.8, tl),
       vill = mjuk(del(m + 0.2, m + 1.1, tl)) * (1 - mjuk(del(inte + 0.1, inte + 0.7, tl))),
       fraga = del(m - 0.3, m + 0.2, tl) * (1 - del(inte + 0.2, inte + 0.9, tl)), puls = (1 - Math.cos(2 * Math.PI * tl / 0.9)) / 2;
     knappGlod(fraga * (0.7 + 0.5 * puls)); skimmer(KNAPP[0], KNAPP[1], Math.max(0.9 * fraga, 0.5 * vill), 1.5);
@@ -886,18 +890,20 @@ function reaktion(typ, u) {
 
 // --- Ljud: Malin och radernas effekter, vinterljudet ute och brummet (slinga med 1 s övertoning) under resan -------------------------
 const E = 'assets/ljud/effekter/';
+// ?en: engelska versionen (Shannys repliker i roster/katten-aker-buss-en/, rader-en.json med ORD; kattens hej och hej då ur mjau-gullig-en/
+// och kaninens hej ur kanin-gullig-en/ står redan i rader-en.json), 2026-12-06. Rendera med render.mjs --en. EN och X står överst.
 const VOL = f => /^mjau/.test(f) ? 0.85 : /snoplog/.test(f) ? 0.45 : /^buss\/(buss-broms|buss-dorr|stoppknapp|kortlasare)/.test(f) ? 0.9 : /^buss\//.test(f) ? 0.8 : /^knack/.test(f) ? 0.9
   : /^(glitter|tindra)/.test(f) ? 0.7 : /^(knarr-sno|hopp-mjuk)/.test(f) ? 0.6 : /^kanin/.test(f) ? 0.6 : /^fagel/.test(f) ? 0.6 : 0.75;
 // tagningar som börjar med en bit av ett annat ord eller ett klick (Sanna 2026-11-20 "2:33 the voice is cut off": 25 började med "Den."):
 // spelas från ss, på samma tid som förut, så att orden landar där de gjorde
 // [ss, var i raden: + så många s efter replikens plats]. 25 läggs 1,0 s tidigare än förut (Sanna 2026-11-20: pausen efter "Vad ser katten?"
 // som de andra frågorna, ca 5,7 s)
-const TRIM = { '25-en-snogubbe': [1.25, 0.25], '29-nu-aker-bussen-genom': [1.15, 1.15] };
+const TRIM = EN ? {} : { '25-en-snogubbe': [1.25, 0.25], '29-nu-aker-bussen-genom': [1.15, 1.15] };
 function ljud() {
   const ut = [];
   for (const r of RAD_L) {
     for (const [n, o] of r.malin || []) { const namn = ROSTER[n - 1][0], [ss, dt] = TRIM[namn] || [0, 0];
-      ut.push({ t: r.s + o + dt, ss, fil: `assets/ljud/roster/katten-aker-buss/${namn}.m4a`, vol: 1.0 }); }
+      ut.push({ t: r.s + o + dt, ss, fil: `assets/ljud/roster/katten-aker-buss${X}/${namn}.m4a`, vol: 1.0 }); }
     for (const [f, o] of r.ljud || []) if (f) ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: VOL(f) });
   }
   ut.push({ t: at('4') + 4.45, fil: E + 'fagel-pip/fagel-pip-1.m4a', vol: 0.3 });   // fågeln på skylten piper lågt när Malin tystnat
@@ -946,8 +952,8 @@ function rita(t) {
 window.seek = t => { window.stilla = true; rita(t); };
 window.ready = (async () => {
   LF_BUSS = await linjeFargAv(BUSS_INTRO);
-  const { RADER, ROST } = await (await fetch(HAR + 'rader.json')).json();
-  ROSTER = ROST; let acc = 0;
+  const { RADER, ROST, ORD: ord } = await (await fetch(HAR + `rader${X}.json`)).json();
+  ROSTER = ROST; ORD = ord || {}; let acc = 0;
   RAD_L = RADER.filter(r => r.id !== '00').map(r => { const s = acc; acc += r.d; return { ...r, s }; }); RR = Object.fromEntries(RAD_L.map(r => [r.id, r]));
   DURATION = acc + SVART; window.DURATION = DURATION;
   // bussens fart: står vid hållplatsen, kör från rad 14, bromsar in vid snögubben, plogen, granen och farmors hus

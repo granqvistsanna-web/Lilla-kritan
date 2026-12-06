@@ -11,19 +11,27 @@ const matt = Object.fromEntries([...readFileSync(HAR + '../rost-langder.txt', 'u
 // Repliknumren (malin, L) följer rost.txt utan tilläggen med bokstav (06b …): de läggs sist, så att de gamla numren står kvar.
 // RN('06b') ger ett tilläggs nummer.
 const ordning = [...rader.filter(([n]) => !/^\d+[a-z]-/.test(n)), ...rader.filter(([n]) => /^\d+[a-z]-/.test(n))];
-export const ROST = ordning.map(([namn, text]) => [namn, text, matt[namn]]);   // [namn, text, längd]
+// EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-06
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ordning.map(([namn, text]) => [namn, text, matt[namn]]);   // [namn, text, längd]
 export const RN = k => ROST.findIndex(([n]) => n.startsWith(k + '-')) + 1;
 export const L = n => ROST[n - 1][2];
-export const ORD = {};
+// Ordtider inne i replikerna (s från replikens start), som scenen också läser (rader-en.json): stanger = "stänger"/"poles" (rad 10,
+// blicken mot stången), inte15 = "Inte än"/"Not yet" i replik 15 (rad 12, trumpen och tassen ner), kaninen = "Det är kaninen!"/"It's the
+// bunny!" (rad 18, klippet till pulkan), inte41b = "Inte än"/"Not yet" i 41b (rad 25). Svenska = de tider scenen hade (whisper 20–27/11),
+// engelska ur whisper på Shannys filer (2026-12-06).
+const ORD_SV = { stanger: 1.6, inte15: 1.9, kaninen: 2.85, inte41b: 1.6 };
+const ORD_EN = { stanger: 3.1, inte15: 1.55, kaninen: 2.42, inte41b: 1.0 };
+export const ORD = EN ? ORD_EN : ORD_SV;
 
 // Kattens röst (mjau-gullig från 035/044): 1 hej, 2 förtjust, 3 fniss, 4 mysig, 5 nyfiken, 6 trumpen, 7 pratar, 8 hej då. Trill = jippi.
-const M = n => `mjau-gullig/mjau-gullig-${n}`, OOO = 'mjau-ooo/mjau-ooo-1', TRILL = 'mjau-trill/mjau-trill-1', SPINN = 'mjau-spinn/mjau-spinn-1';
+const M = n => `mjau-gullig/mjau-gullig-${n}`, HEJ = EN ? 'mjau-gullig-en/mjau-gullig-1' : M(1), HEJDA = EN ? 'mjau-gullig-en/mjau-gullig-8' : M(8), OOO = 'mjau-ooo/mjau-ooo-1', TRILL = 'mjau-trill/mjau-trill-1', SPINN = 'mjau-spinn/mjau-spinn-1';
 // Bussen (godkänd, grind 4): brum som matta (loopas med 1 s övertoning i bygg.mjs) i bygg.mjs, broms, dörren, kortläsaren, blinkers, plogen, stoppknappen, bron.
 const BROMS = 'buss/buss-broms', DORR = 'buss/buss-dorr-pschhh', PIP = 'buss/kortlasare-pip', BLINK = 'buss/blinkers-tick',
   SKRAP = 'buss/snoplog-skrap', PLING = 'buss/stoppknapp-pling', BRO = 'buss/bro-dunk';
 const STEG = n => `knarr-sno/knarr-sno-${n}`, HOPP = 'hopp-mjuk/hopp-mjuk-1', POP = 'pop/pop-1', TINDRA = 'tindra/tindra-3',
   GLITTER = 'glitter/glitter-1', RITAR = 'krita-ritar/krita-ritar-1', KNACK = 'knack/knack-1', KVITTER = 'fagelkvitter/fagelkvitter-2',
-  FAGEL = 'fagel-pip/fagel-pip-1', KANIN = 'kanin-gullig/kanin-hej-1', DORRHUS = 'buss-dorr/buss-dorr-1';
+  FAGEL = 'fagel-pip/fagel-pip-1', KANIN = EN ? 'kanin-gullig-en/kanin-hej-1' : 'kanin-gullig/kanin-hej-1', DORRHUS = 'buss-dorr/buss-dorr-1';
 
 const FRAGA = 4.0;
 // stoppfrågorna: nästa rad börjar med sakens reaktionsslag (REAK) före svaret, så själva frågeraden kortas lika mycket (pausen blir ca 5 s)
@@ -41,7 +49,7 @@ export const RADER = [
     bild: 'Bussen fylls i inifrån. Zoom in i teckningen, in på hållplatsen i snön', ljudtext: '`glitter`', ansikte: '–' },
 
   // --- Busshållplatsen ---
-  { id: '1', d: 0.6 + L(4) + 1.4, plats: 'Hållplatsen, helbild', malin: [[4, 0.6]], ljud: [[M(1), 0.8 + L(4)]],
+  { id: '1', d: 0.6 + L(4) + 1.4, plats: 'Hållplatsen, helbild', malin: [[4, 0.6]], ljud: [[HEJ, 0.8 + L(4)]],
     bild: 'Katten står vid skylten i snön med nallen i famnen och vinkar (armen bakom kroppen)', ljudtext: 'mjau hej (1)', ansikte: 'jätteglad' },
   { id: '2', d: 0.3 + L(5) + 1.2, plats: 'Halvbild', malin: [[5, 0.3]], ljud: [[M(2), 0.5 + L(5)]],
     bild: 'Katten tittar bort längs vägen, öronen upp', ljudtext: 'förtjust (2)', ansikte: 'glad' },
@@ -66,7 +74,7 @@ export const RADER = [
     bild: 'Kattens huvud och öron bakifrån nere till vänster. Öronen vrids mot bänken och sedan mot stången', ljudtext: 'nyfiken (5)', ansikte: 'bakifrån' },
   { id: '11', d: 0.3 + L(14) + 1.2, plats: 'Närbild på knappen', malin: [[14, 0.3]], ljud: [[TINDRA, 0.0], [M(2), 0.5 + L(14)]],
     bild: 'Den röda knappen på stången skimrar', ljudtext: '`tindra`, förtjust (2)', ansikte: '–' },
-  { id: '12', d: 0.3 + L(15) + 1.2, plats: 'Bild B, vid stången', malin: [[15, 0.3]], ljud: [[M(6), 2.2], [M(7), 0.5 + L(15)]],
+  { id: '12', d: 0.3 + L(15) + 1.2, plats: 'Bild B, vid stången', malin: [[15, 0.3]], ljud: [[M(6), 0.3 + ORD.inte15], [M(7), 0.5 + L(15)]],
     bild: 'Katten sträcker tassen mot knappen. Vantehanden håller lugnt tassen: *"Inte än"*', ljudtext: 'trumpen (6), sedan ja (7)', ansikte: 'nyfiken → trumpen → glad' },
   { id: '13', d: 1.4 + L(16) + 1.0, plats: 'Bild B, sätet', malin: [[16, 1.4]], ljud: [[HOPP, 0.4], [M(2), 0.4 + L(16) + 1.4]],
     bild: 'Katten skuttar upp på sätet vid fönstret och sätter sig med nallen. Malin när den sitter', ljudtext: '`hopp-mjuk`, glad (2)', ansikte: 'glad' },
@@ -86,7 +94,7 @@ export const RADER = [
     bild: 'Landskapet saktar in och stannar. En snögubbe mitt i fönstret. Öronen reser sig. Paus 4 s', ljudtext: 'broms (mjukt), tyst', ansikte: 'bakifrån' },
   { id: '21', reak: 'fniss', d: 0.8 + L(25) + 1.2, plats: 'Bild A', malin: [[25, 0.8]], ljud: [[POP, 0.3], [M(2), 1.0 + L(25)]],
     bild: 'Snögubben poppar till', ljudtext: '`pop`, förtjust (2)', ansikte: 'bakifrån' },
-  { id: '22', d: 0.3 + L(26) + 1.2, plats: 'Bild B', malin: [[26, 0.3]], ljud: [[M(1), 0.5 + L(26)]],
+  { id: '22', d: 0.3 + L(26) + 1.2, plats: 'Bild B', malin: [[26, 0.3]], ljud: [[HEJ, 0.5 + L(26)]],
     bild: 'Katten vinkar mot fönstret (armen bakom kroppen)', ljudtext: 'hej (1)', ansikte: 'jätteglad' },
   { id: '23', reak: 'fniss', d: 1.2 + L(27) + 1.4, plats: 'Bild A', malin: [[27, 1.2]], ljud: [[FAGEL, 0.4], [KVITTER, 0.9], [M(3), 1.4 + L(27)]],
     bild: 'En liten blå fågel flyger in och landar på snögubbens hatt. Malin när den landat', ljudtext: 'pip, kvitter, fniss (3)', ansikte: 'bakifrån' },
@@ -139,7 +147,7 @@ export const RADER = [
     bild: 'Dörren öppnas. Farmor står i dörren och ler. Malin när dörren är öppen', ljudtext: 'dörr (mjuk), jippi (trill)', ansikte: 'jätteglad' },
   { id: '44', d: 1.0 + L(51) + 1.4, plats: 'Farmors dörr, halvbild', malin: [[51, 1.0]], ljud: [[SPINN, 0.4]],
     bild: 'Farmor lutar sig lugnt mot katten, kram', ljudtext: 'mysig (spinn)', ansikte: 'mysig, ögonen öppna' },
-  { id: '45', d: 0.3 + L(52) + 1.4, plats: 'Halvbild', malin: [[52, 0.3]], ljud: [[M(8), 0.5 + L(52)]],
+  { id: '45', d: 0.3 + L(52) + 1.4, plats: 'Halvbild', malin: [[52, 0.3]], ljud: [[HEJDA, 0.5 + L(52)]],
     bild: 'Katten vinkar mot tittaren med nallen i andra tassen, farmor vinkar bakom', ljudtext: 'hej då (8)', ansikte: 'jätteglad' },
   { id: '46', d: 2.5, plats: 'Kritirisen', bild: 'Kritirisen drar ihop sig runt katten och farmor', ljudtext: 'vinterljudet klingar ut', ansikte: 'glad' },
 ];
@@ -164,3 +172,11 @@ export const MATTOR = [
   ['buss/buss-brum', '14', '41', 0.22],
   ['vinterljud/vinterljud-2', '41', null, 0.25],
 ];
+
+// Engelska pauser (Sanna 4/12): Shanny är snabbare än Malin och rösten saktas aldrig ner (minnet malin-taltempo). I stället PAUS_EN
+// efter varje rad med en replik och ett reaktionsslag SLAG_EN (s) efter frågor och händelser, i slutet av raden, så att kattens svar
+// hinner synas; allt i raden står kvar på sina tider. Som 035/042 (GLES 0,7). Stoppfrågorna (20, 26, 33, 39) har redan sin paus. Bara EN.
+export const PAUS_EN = 0.6;
+export const SLAG_EN = { '1': 0.4, '2': 0.4, '5': 0.6, '6': 0.4, '8': 0.4, '11': 0.4, '12': 0.6, '13': 0.4, '16': 0.4, '17': 0.6, '18': 0.6,
+  '21': 0.6, '22': 0.4, '23': 0.6, '27': 0.6, '29': 0.6, '30': 0.6, '34': 0.6, '36': 0.6, '40': 0.6, '43': 0.6, '44': 0.4, '45': 0.4 };
+if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);
