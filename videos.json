@@ -11803,5 +11803,272 @@
   "duration": 297.5,
   "rendered": "2026-12-06 09:59 (--snabb-förhandsvisning: Shanny, Little Animal Stories-intro med musen, längre pauser, ingen tack-fråga)",
   "file": "avsnitt/034-musen-pyntar-granen/film/avsnitt-034-en.mp4"
+ },
+ "042-en": {
+  "name": "042-en",
+  "status": "plan",
+  "manus": [
+   [
+    "01-kritan-ritar",
+    "Kritan ritar …",
+    "[warm] Here comes the crayon…"
+   ],
+   [
+    "02-vad-blir-det",
+    "Hm … vad blir det nu?",
+    "[curious] Hmm… what's it going to be?"
+   ],
+   [
+    "03-en-potta",
+    "En potta!",
+    "[happy] Oh! A potty!"
+   ],
+   [
+    "04-hej-hunden",
+    "Hej, hunden! Hej, hej!",
+    "[happy] Hi there, little puppy!"
+   ],
+   [
+    "05-fin-tomteluva",
+    "Oj, vilken fin tomteluva du har!",
+    "[happy] Ooh, what a cozy Santa hat!"
+   ],
+   [
+    "06-vad-du-leker",
+    "Oj, vad du leker!",
+    "[laughs] Look at you play!"
+   ],
+   [
+    "07-under-pallen",
+    "Ha ha! Bollen hamnade under pallen.",
+    "[chuckles] Uh-oh! The ball rolled under the stool."
+   ],
+   [
+    "08-ar-du-torstig",
+    "Puh! Är du törstig, hunden?",
+    "[warm] Phew! Are you thirsty, little puppy?"
+   ],
+   [
+    "09-glas-vatten",
+    "Här är ett glas vatten. Klunk, klunk … slut!",
+    "[cheerful] Here's a glass of water. Gulp, gulp… all gone!"
+   ],
+   [
+    "10-mer-vatten",
+    "Vill du ha mer vatten?",
+    "[warm] Want some more water?"
+   ],
+   [
+    "11-vad-ritar-kritan",
+    "Vad ritar kritan nu?",
+    "[curious] What's the crayon drawing now?"
+   ],
+   [
+    "12-mer-vatten-svar",
+    "Mer vatten!",
+    "[happy] More water!"
+   ],
+   [
+    "13-klunk-2",
+    "Klunk, klunk … slut!",
+    "[happy] Gulp, gulp… all gone!"
+   ],
+   [
+    "14-annu-mer",
+    "Vill du ha ännu mer?",
+    "[playful] Still thirsty?"
+   ],
+   [
+    "15-kritan-ritar-vatten",
+    "Kritan ritar mer vatten!",
+    "[happy] The crayon is drawing more water!"
+   ],
+   [
+    "16-klunk-3",
+    "Klunk, klunk … slut!",
+    "[happy] Gulp, gulp… all gone!"
+   ],
+   [
+    "17-sa-mycket-vatten",
+    "Oj, så mycket vatten!",
+    "[laughs] Whoa! So much water!"
+   ],
+   [
+    "18-vad-gor-du",
+    "Oj! Vad gör du, hunden?",
+    "[surprised] Oh! What's going on, little puppy?"
+   ],
+   [
+    "19-behover-du-kissa",
+    "Ojdå. Behöver du kissa?",
+    "[warm] Uh-oh. Do you need to pee?"
+   ],
+   [
+    "20-till-badrummet",
+    "Kom, vi går till badrummet!",
+    "[cheerful] Come on, let's go to the bathroom!"
+   ],
+   [
+    "21-var-ar-pottan",
+    "Hm … var är pottan? Ingen potta!",
+    "[curious] Hmm… where's the potty? There's no potty!"
+   ],
+   [
+    "22-kritan-ritar-nagot",
+    "Titta! Kritan ritar något.",
+    "[happy] Look! The crayon is drawing something!"
+   ],
+   [
+    "23-en-potta",
+    "En potta! Varsågod, hunden.",
+    "[happy] A potty! Here you go, little puppy."
+   ],
+   [
+    "24-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "25-snabbt-snabbt",
+    "Snabbt, snabbt! Upp på pottan.",
+    "[cheerful] Quick, quick! Up on the potty!"
+   ],
+   [
+    "26-ahh",
+    "Ahh.",
+    "[happy sigh] Ahhh."
+   ],
+   [
+    "27-vad-bra-pottan",
+    "Ja! Vad bra att du går på pottan!",
+    "[happy] Yay! Pee in the potty!"
+   ],
+   [
+    "28-bra-hunden",
+    "Bra, hunden!",
+    "[warm] Great job, little puppy!"
+   ],
+   [
+    "29-inget-papper",
+    "Nu ska du torka dig. Oj! Inget papper!",
+    "[curious] Time to wipe. Oh! No toilet paper!"
+   ],
+   [
+    "30-kritan-ritar-igen",
+    "Kritan ritar igen.",
+    "[curious] Ooh, the crayon is drawing again."
+   ],
+   [
+    "31-en-toarulle",
+    "En toarulle! Varsågod.",
+    "[happy] A roll of toilet paper! Here you go."
+   ],
+   [
+    "32-tack-kritan-2",
+    "Tack, kritan!",
+    "[warm] Thank you, crayon!"
+   ],
+   [
+    "33-rullen-rullar",
+    "Oj! Rullen rullar iväg!",
+    "[surprised] Whoa! The roll is rolling away!"
+   ],
+   [
+    "34-var-ar-rullen",
+    "Var är rullen nu?",
+    "[curious] Hmm… where did it go?"
+   ],
+   [
+    "35-kan-du-hjalpa",
+    "Kan du hjälpa hunden? Kan du se var rullen är?",
+    "[warm] Can you help the puppy? Where's the toilet paper?"
+   ],
+   [
+    "36-ja-dar",
+    "Ja, där!",
+    "[happy] There it is!"
+   ],
+   [
+    "37-ett-papper",
+    "Ett papper.",
+    "[cheerful] A piece of paper."
+   ],
+   [
+    "38-torka-torka",
+    "Torka, torka … klart!",
+    "[happy] Wipe, wipe… all done!"
+   ],
+   [
+    "39-plopp",
+    "Och papperet i pottan. Plopp!",
+    "[playful] And into the potty… plop!"
+   ],
+   [
+    "40-vet-du-vad",
+    "Vet du vad vi gör nu?",
+    "[warm] Do you know what's next?"
+   ],
+   [
+    "41-tvatta-handerna",
+    "Vi tvättar händerna!",
+    "[happy] Time to wash paws!"
+   ],
+   [
+    "42-upp-pa-pallen",
+    "Upp på pallen. Vatten på!",
+    "[cheerful] Up on the step stool. Water on!"
+   ],
+   [
+    "43-gnugga-1",
+    "Gnugga, gnugga … ren!",
+    "[happy] Scrub, scrub… all clean!"
+   ],
+   [
+    "44-gnugga-2",
+    "Gnugga, gnugga … ren!",
+    "[happy] Scrub, scrub… all clean!"
+   ],
+   [
+    "45-skum-pa-nosen",
+    "Oj! Skum på nosen! Gnugga, gnugga … ren!",
+    "[laughs] Ha-ha! Bubbles on that little nose! Scrub, scrub… all clean!"
+   ],
+   [
+    "46-torka-handduken",
+    "Och torka på handduken.",
+    "[warm] And now, dry with the towel."
+   ],
+   [
+    "47-klappa-handerna",
+    "Bra, hunden! Ska vi klappa händerna?",
+    "[happy] Clean paws! Let's give the puppy a clap!"
+   ],
+   [
+    "48-leka-igen",
+    "Kom! Nu kan vi leka igen!",
+    "[cheerful] Come on! Let's play again!"
+   ],
+   [
+    "49-dar-ar-bollen",
+    "Där är bollen!",
+    "[happy] There's the ball!"
+   ],
+   [
+    "50-hopp",
+    "Hopp!",
+    "[playful] Bounce!"
+   ],
+   [
+    "53-hej-da-god-jul",
+    "Hej då, hunden! God jul!",
+    "[happy] Bye-bye, little puppy! Merry Christmas!"
+   ],
+   [
+    "54-vi-ses-snart",
+    "Hej då! Vi ses snart! [giggles]",
+    "[warm] See you soon!"
+   ]
+  ],
+  "manusAt": "2026-12-06 10:00"
  }
 }
