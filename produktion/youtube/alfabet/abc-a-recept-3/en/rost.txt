@@ -36,3 +36,4 @@ p-inte-a  [curious] Which one doesn't start with A?
 n-tre-pa-a  [warm] Alligator, apple, avocado.
 p-alla-a  [warm] They all start with A!
 n-apan-dansar  [cheerful] Dance, alligator, dance!
+n-kritan-bilen  [laughs] Ha ha ha! The crayon dropped in the car!
