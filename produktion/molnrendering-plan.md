@@ -149,6 +149,10 @@ Pilot med 062 Sommaren i boken (214 s, 6 410 bildrutor) med `render-delat.mjs --
 
 Slutsats: three.js ritas i mjukvara utan GPU, så det är antalet kärnor som avgör, och Actions ger flest gratis. Hetzner är bara värt det med en GPU-server (GEX, månadspris). Inga servrar eller snapshots finns kvar; SSH-nyckeln `lilla-kritan` och hcloud-kontexten `lilla-kritan` finns kvar. Kostnad ca €0,30.
 
+## Hetzner som extra renderplatser (2026-12-06)
+
+Sanna hade $24 i Hetzner-kredit. Servern `lk-render` (cpx62, 16 delade kärnor, hel1, €0,22/h, ca 90 h för krediten) är två renderplatser till bredvid Macens två, för förhandsvisningar (`--snabb`) och fixbitar, inte slutrenderingar (Actions är snabbare, se ovan). `verktyg/hetzner.sh` skickar filer som ändrats mot serverns commit (rsync), kör kommandot genom `rendera-plats.sh` med `KRITA_GL=swiftshader` och hämtar hem nya filer i mapparna som kommandot nämner. Provat: 3 s av 062 med `--snabb` tog 44 s inklusive överföringen. Node 22, ffmpeg och Playwright 1.49.1 (`/opt/pw`) är installerade, repot i `/root/lk`. `hetzner.sh status` / `stopp`.
+
 ## Tre delbitar per maskin (2026-11-28)
 
 `render.yml` har `samtidigt` (standard 3): varje maskin kör tre delbitar samtidigt, en Chromium var, och sätter ihop dem till sin bit. En Chromium ritar bildrutorna en i taget. Mätt på 004 korscen-1 med 4 bitar: långsammaste biten 296 → 188 s, snittet 208 → 153 s (25–35 % snabbare). Varje delbit startar en egen Chromium (15–20 s), så vinsten är mindre för korta bitar. `samtidigt=1` ger det gamla beteendet.
