@@ -69,11 +69,11 @@ if (ts.length) {
   const effekter = ljud.filter(c => c.fil && c.t < till && c.t + (c.langd ?? 30) > fran);
   const effektKedja = (ingang, kedja, namn, forst) => {
     for (const c of effekter) {
-      const i = namn.length + forst, borja = Math.max(0, fran - c.t), fade = c.fade ?? 0.3;
+      const i = namn.length + forst, borja = +Math.max(0, fran - c.t).toFixed(3), fade = c.fade ?? 0.3;   // avrundat: 1e-14 kan ffmpeg inte läsa (ABC C bit 7, 2026-12-06)
       if (c.loop) ingang.push('-stream_loop', -1);
       ingang.push('-ss', borja + (c.ss ?? 0), '-i', join(ROT, c.fil));   // ss: var i filen ljudet börjar (Gissa teckningen)
       let f = `[${i}:a]aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=${c.fadeIn ?? 0.02}`;
-      if (c.langd != null) { const l = Math.max(0.05, c.langd - borja); f += `,atrim=0:${l},afade=t=out:st=${Math.max(0, l - fade)}:d=${fade}`; }
+      if (c.langd != null) { const l = +Math.max(0.05, c.langd - borja).toFixed(3); f += `,atrim=0:${l},afade=t=out:st=${Math.max(0, l - fade).toFixed(3)}:d=${fade}`; }
       f += `,volume=${(c.vol * 0.4).toFixed(3)},adelay=${Math.round(Math.max(0, c.t - fran) * 1000)}:all=1[e${i}]`;
       kedja.push(f); namn.push(`[e${i}]`);
     }
