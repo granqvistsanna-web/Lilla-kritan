@@ -1,0 +1,52 @@
+01-kritan-ritar  [warm] Here comes the crayon…
+02-vad-blir-det  [curious] Hmm… what's it going to be?
+03-en-potta  [happy] Oh! A potty!
+04-hej-hunden  [happy] Hi there, little puppy!
+05-fin-tomteluva  [happy] Ooh, what a cozy Santa hat!
+06-vad-du-leker  [laughs] Look at you play!
+07-under-pallen  [chuckles] Uh-oh! The ball rolled under the stool.
+08-ar-du-torstig  [warm] Phew! Are you thirsty, little puppy?
+09-glas-vatten  [cheerful] Here's a glass of water. Gulp, gulp… all gone!
+10-mer-vatten  [warm] Want some more water?
+11-vad-ritar-kritan  [curious] What's the crayon drawing now?
+12-mer-vatten-svar  [happy] More water!
+13-klunk-2  [happy] Gulp, gulp… all gone!
+14-annu-mer  [playful] Still thirsty?
+15-kritan-ritar-vatten  [happy] The crayon is drawing more water!
+16-klunk-3  [happy] Gulp, gulp… all gone!
+17-sa-mycket-vatten  [laughs] Whoa! So much water!
+18-vad-gor-du  [surprised] Oh! What's going on, little puppy?
+19-behover-du-kissa  [warm] Uh-oh. Do you need to pee?
+20-till-badrummet  [cheerful] Come on, let's go to the bathroom!
+21-var-ar-pottan  [curious] Hmm… where's the potty? There's no potty!
+22-kritan-ritar-nagot  [happy] Look! The crayon is drawing something!
+23-en-potta  [happy] A potty! Here you go, little puppy.
+24-tack-kritan  [happy] Thank you, crayon!
+25-snabbt-snabbt  [cheerful] Quick, quick! Up on the potty!
+26-ahh  [happy sigh] Ahhh.
+27-vad-bra-pottan  [happy] Yay! Pee in the potty!
+28-bra-hunden  [warm] Great job, little puppy!
+29-inget-papper  [curious] Time to wipe. Oh! No toilet paper!
+30-kritan-ritar-igen  [curious] Ooh, the crayon is drawing again.
+31-en-toarulle  [happy] A roll of toilet paper! Here you go.
+32-tack-kritan-2  [warm] Thank you, crayon!
+33-rullen-rullar  [surprised] Whoa! The roll is rolling away!
+34-var-ar-rullen  [curious] Hmm… where did it go?
+35-kan-du-hjalpa  [warm] Can you help the puppy? Where's the toilet paper?
+36-ja-dar  [happy] There it is!
+37-ett-papper  [cheerful] A piece of paper.
+38-torka-torka  [happy] Wipe, wipe… all done!
+39-plopp  [playful] And into the potty… plop!
+40-vet-du-vad  [warm] Do you know what's next?
+41-tvatta-handerna  [happy] Time to wash paws!
+42-upp-pa-pallen  [cheerful] Up on the step stool. Water on!
+43-gnugga-1  [happy] Scrub, scrub… all clean!
+44-gnugga-2  [happy] Scrub, scrub… all clean!
+45-skum-pa-nosen  [laughs] Ha-ha! Bubbles on that little nose! Scrub, scrub… all clean!
+46-torka-handduken  [warm] And now, dry with the towel.
+47-klappa-handerna  [happy] Clean paws! Let's give the puppy a clap!
+48-leka-igen  [cheerful] Come on! Let's play again!
+49-dar-ar-bollen  [happy] There's the ball!
+50-hopp  [playful] Bounce!
+53-hej-da-god-jul  [happy] Bye-bye, little puppy! Merry Christmas!
+54-vi-ses-snart  [warm] See you soon!

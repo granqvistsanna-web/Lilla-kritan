@@ -59,6 +59,11 @@
 const NS = 'http://www.w3.org/2000/svg';
 const $ = id => document.getElementById(id);
 const A = '/assets/', R = A + 'rekvisita/', HAR = '/avsnitt/042-hunden-gar-pa-pottan/scener/';
+// ?en: engelska versionen (rader-en.json: Shannys repliker, engelska pauser, ORD; hundens hej/hej då ur vov-hej-en/vov-hejda-en står
+// redan i raderna). Rendera med render.mjs --en. ORD = ordtider inne i replikerna; svenska saknar dem och använder andelarna som förut. 2026-12-06
+const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';
+let ORD = {};
+const ord = (n, k, sv) => ORD[n]?.[k] ?? sv;
 const lagg = (id, h) => $(id).insertAdjacentHTML('beforeend', h);
 const f1 = x => (+x).toFixed(1);
 const bild = (href, w, h, t, extra = '') => `<image href="${href}" width="${w}" height="${h}" transform="${t}" ${extra}/>`;
@@ -245,8 +250,9 @@ function slingaNu() {
 let RULLE_START = [700, B_GOLV + 2];
 // vattnet ur kranen (rad 34–37), en lugn stråle som slingrar sig lite
 function kranNu() {
-  if (TT < at('34', ml('34') + rl(42) * 0.6) || TT >= at('38')) return;
-  const [x, y] = KRAN, w = 3 * Math.sin(TT * 9), u = del(at('34', ml('34') + rl(42) * 0.6), at('34', ml('34') + rl(42) * 0.6 + 0.3), TT);
+  const k0 = ml('34') + ord(42, 'kran', rl(42) * 0.6);   // strålen på "Vatten på!" / "Water on!"
+  if (TT < at('34', k0) || TT >= at('38')) return;
+  const [x, y] = KRAN, w = 3 * Math.sin(TT * 9), u = del(at('34', k0), at('34', k0 + 0.3), TT);
   const yb = lerp(y + 8, RIM + 4, u);
   lagg('fram', `<path d="M${x - 8} ${y + 8} Q${f1(x - 10 + w)} ${f1((y + yb) / 2)} ${x - 7} ${f1(yb)} L${x + 7} ${f1(yb)} Q${f1(x + 10 + w)} ${f1((y + yb) / 2)} ${x + 8} ${y + 8}Z" fill="#a9dcf0" opacity="0.9"/>
     <path d="M${x - 2} ${y + 14} L${x - 2} ${f1(yb - 6)}" stroke="#fff" stroke-width="3" opacity=".7"/>`);
@@ -511,7 +517,7 @@ const S = {
   // --- Badrummet: pottan ---
   '16': (tl, d) => { badrum(); HEL(960, B_GOLV); SVEP = tl < SVEP_UT ? 0.5 + 0.3 * del(0, SVEP_UT, tl) : 0; SVEP_F = BAD_FARG;
     const g = gang(tl, 0.1, 2.0, -120, B_STA[0]), o = tl > 2.0 ? omkring(tl - 2.1, 1.6) : { titt: [8, 0], rikt: 0, luta: 0 }, v = Math.sin((tl - 2.0) * 3.4) * del(2.0, 2.6, tl);
-    const oj = mo(0) + rl(21) * 0.62, f = del(oj - 0.15, oj + 0.2, tl), ryck = bump(oj - 0.1, oj + 0.5, tl);   // Sanna 2026-11-22 (J17 1:44): "more suprised face" på "Ingen potta!"
+    const oj = mo(0) + ord(21, 'oj', rl(21) * 0.62), f = del(oj - 0.15, oj + 0.2, tl), ryck = bump(oj - 0.1, oj + 0.5, tl);   // Sanna 2026-11-22 (J17 1:44): "more suprised face" på "Ingen potta!"
     if (tl > oj - 0.3) kameraMix(UT('hel', [960, B_GOLV]), UT('nara', B_STA), del(oj - 0.3, oj + 0.5, tl));
     hund([g.x + 6 * v * (1 - f), B_GOLV], mellan(mellan(ANS('glad', { titt: o.titt }), ANS('nyfiken', { titt: o.titt, oron: [-10, -10] }), del(1.9, 2.3, tl)), OJ(), f),
       plus({ rikt: o.rikt * (1 - f), luta: (o.luta + 3 * v) * (1 - f), strack: 0.05 * ryck, bred: -0.02 * ryck }, g.p), { lyft: 4 * Math.abs(v) * (1 - f) + 14 * ryck }); },
@@ -575,7 +581,7 @@ const S = {
   '31': (tl, d) => { badrum(); pottaKam(); const ner = bump(0.1, 0.55, tl);
     hund(B_POTTA, ANS('glad', { titt: [0, 8] }), { ...SITTER, hall: [0, 1], armar: [6, 6 - 70 * ner] }, { sak: ner > 0.6 ? null : 'lapp', armVila: [1, 0] }); },
   '32': (tl, d) => { badrum(); kameraMix(UT('halv', [POTTA[0], B_GOLV], 1 / 3), UT('halv', [B_BREDVID[0] - 100, B_GOLV]), del(0.15, 0.9, tl));   // kameran följer hoppet ner, så att hunden inte hamnar halvt utanför bild
-    const plopp = Math.max(1.0, mo(0) + rl(39) * 0.3), upp = del(0.15, 0.7, tl), fn = del(lo(1) - 0.2, lo(1) + 0.2, tl);
+    const plopp = Math.max(1.0, mo(0) + ord(39, 'plopp', rl(39) * 0.3)), upp = del(0.15, 0.7, tl), fn = del(lo(1) - 0.2, lo(1) + 0.2, tl);
     // hoppar ner bredvid pottan med lappen, släpper den i pottan på "Plopp!" (Sanna 2026-11-20: hunden sitter PÅ pottan)
     const x = lerp(B_POTTA[0], B_BREDVID[0] - 100, upp), y = lerp(B_POTTA[1], B_GOLV, upp);
     hund([x, y], mellan(ANS('glad', { titt: [6, 10] }), ANS('fnissig'), fn), { ...mellan(P(SITTER), P({ rikt: 0.35 }), upp), hall: [0, tl < plopp ? 1 : 0] },
@@ -642,13 +648,14 @@ let FYLL_R = 0; const fyllR = k => FYLL_R = k;
 const E = 'assets/ljud/effekter/';
 // Sanna 2026-11-21 (J17): "polish soundtrack", "less bjällror". Nivå per fil, uppmätt (ffmpeg ebur128, högsta M; korta ljud efter topp):
 // vov-ljuden 3 dB under Malin, kroppsljuden 6 dB under, glitter/tindra och kritan 11 dB under. Bjällrorna i rad 2 är borttagna.
-const NIVA = {"boing/boing-1":1.15,"boing/boing-2":1.29,"boing/boing-3":1.29,"duns/duns-1":1.51,"flamt-valp/flamt-valp-1":1.41,"glitter/glitter-1":0.23,"hopp-mjuk/hopp-mjuk-1":0.5,"hopp-mjuk/hopp-mjuk-2":0.5,"klapp/klapp-1":0.54,"klapp/klapp-2":0.55,"klunk/klunk-1":0.65,"klunk/klunk-2":0.65,"kran/kran-1":0.55,"krita-ritar/krita-ritar-1":0.9,"krita-ritar/krita-ritar-2":1.27,"krita-ritar/krita-ritar-3":1.15,"krita-ritar/krita-ritar-4":1.27,"krita-ritar/krita-ritar-5":1.26,"nos/nos-1":1.57,"nos/nos-2":1.01,"nos/nos-3":1.11,"plask/plask-1":0.89,"plask/plask-2":0.76,"plask/plask-3":0.67,"porl/porl-1":1.6,"ritsch/ritsch-1":1.6,"rull/rull-1":1.11,"svansvift/svansvift-1":0.71,"tass/tass-1":0.5,"tass/tass-2":0.51,"tass/tass-3":0.5,"tass/tass-4":0.5,"tass/tass-5":0.51,"tass/tass-6":0.48,"tindra/tindra-3":0.27,"vov-fniss/vov-fniss-1":1.6,"vov-fniss/vov-fniss-2":1.6,"vov-fniss/vov-fniss-3":1.4,"vov-fniss/vov-fniss-4":1.35,"vov-fniss/vov-fniss-5":1.6,"vov-fniss/vov-fniss-6":1.22,"vov-hej/vov-hej-1":0.53,"vov-hejda/vov-hejda-1":0.21,"vov-hejda/vov-hejda-2":0.21,"vov-ja/vov-ja-1":0.33,"vov-ja/vov-ja-2":0.25,"vov-ja/vov-ja-3":0.33,"vov-ja/vov-ja-4":0.28,"vov-pip/vov-pip-1":1.22,"vov-pip/vov-pip-2":0.9,"vov-pip/vov-pip-3":1.6,"vov-suck/vov-suck-1":0.56};
+const NIVA = {"boing/boing-1":1.15,"boing/boing-2":1.29,"boing/boing-3":1.29,"duns/duns-1":1.51,"flamt-valp/flamt-valp-1":1.41,"glitter/glitter-1":0.23,"hopp-mjuk/hopp-mjuk-1":0.5,"hopp-mjuk/hopp-mjuk-2":0.5,"klapp/klapp-1":0.54,"klapp/klapp-2":0.55,"klunk/klunk-1":0.65,"klunk/klunk-2":0.65,"kran/kran-1":0.55,"krita-ritar/krita-ritar-1":0.9,"krita-ritar/krita-ritar-2":1.27,"krita-ritar/krita-ritar-3":1.15,"krita-ritar/krita-ritar-4":1.27,"krita-ritar/krita-ritar-5":1.26,"nos/nos-1":1.57,"nos/nos-2":1.01,"nos/nos-3":1.11,"plask/plask-1":0.89,"plask/plask-2":0.76,"plask/plask-3":0.67,"porl/porl-1":1.6,"ritsch/ritsch-1":1.6,"rull/rull-1":1.11,"svansvift/svansvift-1":0.71,"tass/tass-1":0.5,"tass/tass-2":0.51,"tass/tass-3":0.5,"tass/tass-4":0.5,"tass/tass-5":0.51,"tass/tass-6":0.48,"tindra/tindra-3":0.27,"vov-fniss/vov-fniss-1":1.6,"vov-fniss/vov-fniss-2":1.6,"vov-fniss/vov-fniss-3":1.4,"vov-fniss/vov-fniss-4":1.35,"vov-fniss/vov-fniss-5":1.6,"vov-fniss/vov-fniss-6":1.22,"vov-hej/vov-hej-1":0.53,"vov-hejda/vov-hejda-1":0.21,"vov-hejda/vov-hejda-2":0.21,"vov-ja/vov-ja-1":0.33,"vov-ja/vov-ja-2":0.25,"vov-ja/vov-ja-3":0.33,"vov-ja/vov-ja-4":0.28,"vov-pip/vov-pip-1":1.22,"vov-pip/vov-pip-2":0.9,"vov-pip/vov-pip-3":1.6,"vov-suck/vov-suck-1":0.56,
+  "vov-hej-en/vov-hej-3":0.21,"vov-hejda-en/vov-hejda-1":0.21,"vov-hejda-en/vov-hejda-2":0.21};   // de engelska är mastrade som vov-hejda (021: samma nivå)
 const VOL = f => NIVA[f] ?? 0.75;
 const RITLANGD = { '01a': () => RR['01a'].d - 0.6, '6': () => 1.8, '8a': () => 1.6, '11': () => 1.2, '17a': () => 1.8, '24a': () => 1.5 };
 function ljud() {
   const ut = [];
   for (const r of RAD_L) {
-    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/hunden-gar-pa-pottan/${ROSTER[n - 1][0]}.m4a`, vol: 1.0 });
+    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: `assets/ljud/roster/hunden-gar-pa-pottan${X}/${ROSTER[n - 1][0]}.m4a`, vol: 1.0 });
     for (const [f, o] of r.ljud || []) if (f && !/^(swoosh|bjallror)/.test(f)) ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: VOL(f), ...(/^krita-ritar/.test(f) ? { loop: true, langd: RITLANGD[r.id]?.() ?? 1.5, fade: 0.4 } : {}),
       ...(/^kran/.test(f) ? { langd: at('38') + 0.3 - (r.s + o), fade: 0.8 } : {}) });   // Sanna 2026-11-22 (J17): "lower water sound of sink" – kranen 1,48 → 0,55 och tystnar när strålen slutar (rad 38)
   }
@@ -679,8 +686,8 @@ function rita(t) {
 let KANT_F = null, KANT_BAS = 0, KANT_SKREV = null; const KANT_EXTRA = 3;
 window.seek = t => { window.stilla = true; rita(t); };
 window.ready = (async () => {
-  const { RADER, ROST } = await (await fetch(HAR + 'rader.json')).json();
-  ROSTER = ROST; let acc = 0;
+  const { RADER, ROST, ORD: O } = await (await fetch(HAR + `rader${X}.json`)).json();
+  ROSTER = ROST; ORD = O || {}; let acc = 0;
   RAD_L = RADER.filter(r => r.id !== '00').map(r => { const s = acc; acc += r.d; return { ...r, s }; }); RR = Object.fromEntries(RAD_L.map(r => [r.id, r]));
   DURATION = acc + SVART; window.DURATION = DURATION;
   window.kit = { el: (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); parent?.appendChild(e); return e; },

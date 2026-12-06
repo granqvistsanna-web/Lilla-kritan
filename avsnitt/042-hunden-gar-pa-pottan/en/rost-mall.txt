@@ -1,0 +1,54 @@
+01-kritan-ritar  Kritan ritar …
+02-vad-blir-det  Hm … vad blir det nu?
+03-en-potta  En potta!
+04-hej-hunden  Hej, hunden! Hej, hej!
+05-fin-tomteluva  Oj, vilken fin tomteluva du har!
+06-vad-du-leker  Oj, vad du leker!
+07-under-pallen  Ha ha! Bollen hamnade under pallen.
+08-ar-du-torstig  Puh! Är du törstig, hunden?
+09-glas-vatten  Här är ett glas vatten. Klunk, klunk … slut!
+10-mer-vatten  Vill du ha mer vatten?
+11-vad-ritar-kritan  Vad ritar kritan nu?
+12-mer-vatten-svar  Mer vatten!
+13-klunk-2  Klunk, klunk … slut!
+14-annu-mer  Vill du ha ännu mer?
+15-kritan-ritar-vatten  Kritan ritar mer vatten!
+16-klunk-3  Klunk, klunk … slut!
+17-sa-mycket-vatten  Oj, så mycket vatten!
+18-vad-gor-du  Oj! Vad gör du, hunden?
+19-behover-du-kissa  Ojdå. Behöver du kissa?
+20-till-badrummet  Kom, vi går till badrummet!
+21-var-ar-pottan  Hm … var är pottan? Ingen potta!
+22-kritan-ritar-nagot  Titta! Kritan ritar något.
+23-en-potta  En potta! Varsågod, hunden.
+24-tack-kritan  Tack, kritan!
+25-snabbt-snabbt  Snabbt, snabbt! Upp på pottan.
+26-ahh  Ahh.
+27-vad-bra-pottan  Ja! Vad bra att du går på pottan!
+28-bra-hunden  Bra, hunden!
+29-inget-papper  Nu ska du torka dig. Oj! Inget papper!
+30-kritan-ritar-igen  Kritan ritar igen.
+31-en-toarulle  En toarulle! Varsågod.
+32-tack-kritan-2  Tack, kritan!
+33-rullen-rullar  Oj! Rullen rullar iväg!
+34-var-ar-rullen  Var är rullen nu?
+35-kan-du-hjalpa  Kan du hjälpa hunden? Kan du se var rullen är?
+36-ja-dar  Ja, där!
+37-ett-papper  Ett papper.
+38-torka-torka  Torka, torka … klart!
+39-plopp  Och papperet i pottan. Plopp!
+40-vet-du-vad  Vet du vad vi gör nu?
+41-tvatta-handerna  Vi tvättar händerna!
+42-upp-pa-pallen  Upp på pallen. Vatten på!
+43-gnugga-1  Gnugga, gnugga … ren!
+44-gnugga-2  Gnugga, gnugga … ren!
+45-skum-pa-nosen  Oj! Skum på nosen! Gnugga, gnugga … ren!
+46-torka-handduken  Och torka på handduken.
+47-klappa-handerna  Bra, hunden! Ska vi klappa händerna?
+48-leka-igen  Kom! Nu kan vi leka igen!
+49-dar-ar-bollen  Där är bollen!
+50-hopp  Hopp!
+51-det-snoar  Titta! Det snöar!
+52-dansar  Nu dansar hunden!
+53-hej-da-god-jul  Hej då, hunden! God jul!
+54-vi-ses-snart  Hej då! Vi ses snart!
