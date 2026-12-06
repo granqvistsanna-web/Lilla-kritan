@@ -1,9 +1,9 @@
 01-titta-en-bok  [warmly] Titta! En bok.
 02-bondgard-i-boken  [happy] Oj! Det är bondgård i boken.
-03-var-ar-ladugarden  [curious] Men var är ladugården?
+03-var-ar-ladan  [curious] Men var är ladan?
 04-kritan-ritar-stort  [warmly] Titta, kritan ritar något stort.
 05-vad-blir-det  [curious] Vad blir det nu?
-06-rod-ladugard  [happy] En röd ladugård!
+06-rod-lada  [happy] En röd lada!
 07-hej-leoparden  [happy] Titta, där är leoparden! Hej, leoparden! Hej, hej!
 08-hjalpa-till  [curious] Ska du hjälpa till på bondgården, leoparden?
 09-hor-du  [curious] Hör du?
@@ -32,7 +32,7 @@
 37-ocksa-ata  [curious] Vad sa du, leoparden? Ska du också äta nu?
 38-smaklig-maltid  [cheerfully] Ja, smaklig måltid!
 39-da-sager-vi-hej-da  [warmly] Då säger vi hej då.
-40-hej-da-ladugarden  [warmly] Hej då, ladugården!
+40-hej-da-ladan  [warmly] Hej då, ladan!
 41-hej-da-kon-grisen  [warmly] Hej då, kon! Hej då, grisen!
 42-hej-da-lammet-honan  [warmly] Hej då, lammet! Hej då, hönan!
 43-hej-da-leoparden  [happy] Och hej då, leoparden! Vi ses!

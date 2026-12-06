@@ -10,7 +10,7 @@
 <script>
 // Kritans ABC J efter recept 3 (2026-11-30), kopierad ur abc-c-recept-3/ (kompisen utan armar): jordgubben fryser. Kritan ritar fel (glassen är kall),
 // sedan jackan (jordgubben får den på sig) och juicen (jordgubben dricker upp den). Den udda i muren är glassen igen.
-// Manus: manus.md, repliker: malin-j-recept-3.txt och olivia-j-recept-3.txt. Discot går på instrumentalen disco-funkig.m4a (recept 3, 2026-12-06, som L), inte på hej-j.
+// Manus: manus.md, repliker: malin-j-recept-3.txt och olivia-j-recept-3.txt. Discot går på sager-j.m4a (2026-12-06 kväll; förut instrumentalen disco-funkig.m4a), inte på hej-j.
 // Förhandsvisning som film: node avsnitt/020-grisen-badar/scener/render.mjs produktion/youtube/alfabet/abc-j-recept-3 --snabb
 (async () => {
 if (document.readyState === 'loading') await new Promise(r => addEventListener('DOMContentLoaded', r));
@@ -635,18 +635,19 @@ const KULA = { ner: t + 0.2 };
 const LEKSLUT = t + 0.3;   // lekmusiken har tonat ut när Malin säger "Nu ska vi dansa!", ett skimmer sväller medan kulan kommer ner, och sången börjar rent
 fxf(t + 1.0, 'disco-skimmer/disco-skimmer-1', 0.7);   // ur F (2026-11-30)
 t = sag(t + 0.3, 'p-nu-dansar') + 0.1;
-// Discot går på instrumentalen, utan sång (recept 3, 2026-12-06, som L): disco-funkig.m4a, 98,35 BPM, första slaget 0,10 s, 20,76 s,
-// fraser om 8 slag på 0,10 / 4,98 / 9,86 / 14,74 s och sista slaget 20,13 s. Tiderna står i instrumentalens egna sekunder (DISCO_TAKT i receptet).
-// Discot är EN bild utan klipp (bara kameran rör sig); bokstäverna kommer först i slutet, i lila, från fjärde frasen. Danssången hej-j används inte.
-const B = 60 / 98.35, b = k => +(0.1 + k * B).toFixed(3);   // instrumentalens slag k → sekunder
-const SANG = { fil: 'assets/ljud/musik/disco-funkig.m4a', langd: 20.76, vol: 0.75,
-  intro: b(7), gunga: [b(8), b(13)], paus: b(15), hopp: [b(17), b(18), b(22)],   // närbild med huk-dansen, klossarna snurrar, hoppar, kompisen in, pyramiden
-  eko: [b(8), b(16)], lila: 48, bokstav: b(25), gemen: b(26), heja: [b(28), b(30), b(32)], sist: 20.13, slut: 20.76 };   // märket hoppar på fraserna; lila i halvslag (= b(24))
+// Discot går på den nya sången (Sanna 2026-12-06, "J säger j"), hel och oklippt: sager-j.m4a, 110,34 BPM, första slaget 0,183 s,
+// sång 1,1–18,3 s, sedan instrumentalt till 36,13 s. Tiderna står i sångens egna sekunder, mätta ur tagningen (demucs + whisper + librosa):
+// närbild på första ordraden, klossarna snurrar och hoppar på andra "J säger", kompisen hoppar in och pyramiden står klar på sista ordet
+// ("juicen"), lila från slag 35 (när sången är slut) till slutet. Ett slag är sångens slag. Instrumentalen disco-funkig används inte längre här.
+const B = 60 / 110.34, B0 = 0.183;   // sångens slag och första slag
+const SANG = { fil: 'assets/ljud/musik/abc-sang/sager-j.m4a', langd: 36.81, vol: 0.9,
+  intro: 4.88, gunga: [5.48, 9.25], paus: 10.35, hopp: [11.85, 14.56, 16.76],   // närbild med huk-dansen, klossarna snurrar, hoppar, kompisen in, pyramiden
+  eko: [1.12, 3.3, 9.85, 11.85], lila: 35, bokstav: 19.76, gemen: 20.3, heja: [32.81, 33.9, 34.98], sist: 35.53, slut: 36.13 };   // eko: där bokstaven sjungs; heja: märket hoppar före sista slaget
 const SANG_FINNS = true;
-const SLAG = B / 2, MUSIK_DISCO = t + 0.25, SLAG_N = Math.ceil((SANG.heja[2] + 1) / SLAG);   // ett "slag" är ett halvt av instrumentalens slag
+const SLAG = B, MUSIK_DISCO = t + 0.25, SLAG_N = Math.ceil((SANG.heja[2] + 1) / SLAG);
 const sang = x => MUSIK_DISCO + x;
 const DANS_STEG = [[0, 'gung'], [SANG.gunga[0], 'huk'], [SANG.gunga[1], 'vick'], [SANG.paus, 'strack']];   // [instrumentalens sekund, steg]: ett nytt steg per fras (2026-12-06); jordgubben har inga armar, så vick och sträck (som O)
-const slag = k => MUSIK_DISCO + 0.1 + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
+const slag = k => MUSIK_DISCO + B0 + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
 // Torndansen (Sanna 2026-11-18 kväll: "building a tower, rotating spinning, one at a time"): raden glider isär åt sidorna,
 // klossarna hoppar en i taget till mitten och snurrar ett varv i luften, och bygger en pyramid (tre, två, en) med kompisen överst.
 // Apan hoppar och snurrar en gång till på toppen. Sedan hoppar de ner en i taget, översta först, och ställer sig i raden igen.
@@ -668,7 +669,7 @@ const slag = k => MUSIK_DISCO + 0.1 + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
   jordgubbe.av = [...UR, ...IN]; jordgubbe.kf.push([UR[0] - 0.01, ...KOMPIS], [UR[0], 960, 694, 1.15]);   // står kvar på sin plats tills leken (annars glider den dit hela filmen)   // stor mitt på golvet framför klossarna, fötterna ca 985
   fx(UR[0] - 0.1, 'nalle-hopp', 0.7, { langd: 1.4, fade: 0.4 }); fxf(UR[0], BRUM(2), 0.9, { langd: 0.7, fade: 0.25 });   // jublar i hoppet, före Malins replik
   jordgubbe.levande.push([UR[1], 'dansa', IN[0] - 0.2]); kamTill(slag(4), 960, 620, 1.15, 2.4); kamTill(sang(SANG.intro), 960, 540, 1, 0.5);   // lugn inåkning i det långa introt
-  sag(UR[1] + 0.1, 'n-jordgubben-dansar');   // i introt, före sången
+  // Malins "n-jordgubben-dansar" ligger inte här längre: sången börjar sjunga efter 1,1 s (2026-12-06)
   // tornen: en i taget, vartannat slag; basen hoppar på stället, de andra hoppar upp på den. Ett varv i luften, sitt eget ljud.
   // sötare (Sanna 2026-11-22): större ögon lite isär, två glansprickar, rosa kinder under och utanför ögonen
   const OG = [[c1, torn(RX0, 1)]].forEach(([s, mal]) => {   // flaggans kloss hoppar upp innan bokstaven tar över bilden

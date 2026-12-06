@@ -11,10 +11,10 @@ export const UPPSKATTAD = false;
 export const ROST = [
   ['01-titta-en-bok', 1.76, 'Titta! En bok.'],
   ['02-bondgard-i-boken', 2.45, 'Oj! Det är bondgård i boken.'],
-  ['03-var-ar-ladugarden', 1.82, 'Men var är ladugården?'],
+  ['03-var-ar-ladan', 1.68, 'Men var är ladan?'],
   ['04-kritan-ritar-stort', 2.57, 'Titta, kritan ritar något stort.'],
   ['05-vad-blir-det', 1.05, 'Vad blir det nu?'],
-  ['06-rod-ladugard', 1.56, 'En röd ladugård!'],
+  ['06-rod-lada', 1.55, 'En röd lada!'],
   ['07-hej-leoparden', 3.70, 'Titta, där är leoparden! Hej, leoparden! Hej, hej!'],
   ['08-hjalpa-till', 2.38, 'Ska du hjälpa till på bondgården, leoparden?'],
   ['09-hor-du', 0.65, 'Hör du?'],
@@ -43,23 +43,24 @@ export const ROST = [
   ['37-ocksa-ata', 2.57, 'Vad sa du, leoparden? Ska du också äta nu?'],
   ['38-smaklig-maltid', 1.62, 'Ja, smaklig måltid!'],
   ['39-da-sager-vi-hej-da', 1.16, 'Då säger vi hej då.'],
-  ['40-hej-da-ladugarden', 1.26, 'Hej då, ladugården!'],
+  ['40-hej-da-ladan', 1.28, 'Hej då, ladan!'],
   ['41-hej-da-kon-grisen', 2.14, 'Hej då, kon! Hej då, grisen!'],
   ['42-hej-da-lammet-honan', 2.10, 'Hej då, lammet! Hej då, hönan!'],
   ['43-hej-da-leoparden', 2.28, 'Och hej då, leoparden! Vi ses!'],
 ];
 export const N = id => ROST.findIndex(r => r[0].startsWith(id + '-')) + 1;
 export const L = id => ROST[N(id) - 1][1];
-const GLES = 1.1, GISS = 3.0, VAND = 2.5;   // luft i radens slut, gisspausen, sidvändningen
+const GLES = 1.5, GISS = 3.0, VAND = 2.9;   // 7/12: lugnare takt, fler reaktioner (Sanna "more slow pacing with more ractions")
+//   // luft i radens slut, gisspausen, sidvändningen
 const M = (id, s) => [N(id), s];
 // "Hör du?": 0,6 s tyst, gissljudet två gånger med 0,8 s mellan (ljudet ca 1,4 s)
-const HOR = 0.3 + L('09') + 0.6, LJ = 1.4, HORD = HOR + LJ + 0.8 + LJ + 0.5;
-const hor = (id, upp, ljud, namn, gom) => ({ id, d: HORD, plats: `Uppslag ${upp}, gräset, halvbild`, malin: [M('09', 0.3)], ljud: [[ljud, HOR], [ljud, HOR + LJ + 0.8]],
+const HOR = 0.3 + L('09') + 0.9, LJ = 1.4, HORD = HOR + LJ + 1.1 + LJ + 0.8;
+const hor = (id, upp, ljud, namn, gom) => ({ id, d: HORD, plats: `Uppslag ${upp}, gräset, halvbild`, malin: [M('09', 0.3)], ljud: [[ljud, HOR], [ljud, HOR + LJ + 1.1]],
   bild: `Djuret är gömt ${gom}, och inget rör sig. *"Hör du?"*, 0,6 s tyst, sedan *${namn}* två gånger; små ljudkrumelurer i krita stiger upp bakom gömstället på varje ljud`,
   ljudtext: `${ljud.split('/')[1]} × 2`, s: { vy: 'gom', djur: 'gomd' } });
 const vand = (id, till, text) => ({ id, d: VAND, plats: `Sidan vänds till uppslag ${till}`, ljud: [['prassel-tyg/prassel-tyg-1', 0.2]],
   bild: text, ljudtext: 'prassel-tyg', s: { vy: 'vand', upp: till, vand: true, djur: '', mat: '' } });
-const mata = (id, upp, mat, ljud, glad, plats) => ({ id, d: 0.6 + 2.2 + L('17') + 1.4, plats, malin: [M('17', 0.6 + 2.2)],
+const mata = (id, upp, mat, ljud, glad, plats) => ({ id, d: 0.6 + 2.2 + L('17') + 2.4, plats, malin: [M('17', 0.6 + 2.2)],
   ljud: [[ljud, 1.4], [ljud, 2.0], [glad, 0.6 + 2.2 + L('17') + 0.2]],
   bild: `Leoparden tar ${mat} ur kärran, går fram och håller fram det. Djuret tuggar två gånger, maten blir mindre på varje tugg`, ljudtext: `${ljud.split('/')[1]} × 2, ${glad.split('/')[1]}`,
   s: { vy: 'mata', mat: { 'en tuss hö': 'ho', 'ett äpple': 'apple', 'en morot': 'morot' }[mat] } });

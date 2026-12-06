@@ -33,3 +33,11 @@ Första varvet, bokstäverna på slagen (`scener/takt.js`, `VARV1`): A 1,60 · B
 ## Resten av sången (2026-12-06)
 
 `scener/takt.js` har också `VARV2`, `REFRANG1`, `REFRANG2` och `SLUTET`. Andra varvet är första varvet + 62,05 s (korskorrelation över hela varvet; efter refräng 1 kommer ett mellanspel på 16 slag, så A sjungs igen först vid 63,65). Refräng 2 är refräng 1 + 61,98 s. **Inte lyssnade.** Osäkrast: första "A" i refrängen (37,66, kan vara 36,0), "kom", "hela", "alfabetet" och "från A till Ö" i slutet.
+
+## Bokstäverna mätta i rösten (2026-12-06 kväll)
+
+Sanna: "bokstäverna kommer före sången". Slagen räckte inte: Sanna sjunger fritt, och 18 bokstäver satt på fel slag (I, R, Y ca 0,4 s för tidigt; H, Q, V, Ä, Ö 0,5–1,2 s för sent). Rösten skildes från musiken med Demucs (`htdemucs --two-stems vocals`, modellen finns i ~/.cache), och varje bokstavs början lästes av i spektrogrammet mot texten. Nya tider i `scener/takt.js` (VARV1, VARV2); bilden kommer nu på bokstaven (FORE 0). "Vé" och "Å" sjungs på två toner, tiden är den första. A hörs knappt i rösten och är kvar som gissning.
+
+## A–Q en bokstav för tidigt (2026-12-06 natt)
+
+Sanna: "när H sjungs lyser I". Rösten börjar först 2,69 s; A på 1,6 var en gissning, så A–Q satt ett steg för tidigt i båda varven (R–Ö var rätt). Nya tider ur Demucs-rösten (ljudstyrkans början): varv 1 A 2,69 … P 18,15, Q 18,8; varv 2 A 64,79 … P 80,23, Q 80,9 (Q hörs svagt). Efter G kommer en paus på ca 1,7 s innan H (11,47).

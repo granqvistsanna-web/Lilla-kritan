@@ -16,74 +16,74 @@
     "huvud": {
       "fil": "cut/ko-huvud.png",
       "vridpunkt": [
-        304,
-        390
+        308,
+        393
       ]
     },
     "ora-1": {
       "fil": "cut/ko-ora-1.png",
       "vridpunkt": [
-        210,
-        250
+        180,
+        270
       ]
     },
     "ora-2": {
       "fil": "cut/ko-ora-2.png",
       "vridpunkt": [
-        409,
-        250
+        440,
+        264
       ]
     },
     "ben-1": {
       "fil": "cut/ko-ben-1.png",
       "vridpunkt": [
         700,
-        875
+        915
       ]
     },
     "ben-2": {
       "fil": "cut/ko-ben-2.png",
       "vridpunkt": [
         805,
-        890
+        930
       ]
     },
     "ben-3": {
       "fil": "cut/ko-ben-3.png",
       "vridpunkt": [
-        345,
-        885
+        330,
+        910
       ]
     },
     "ben-4": {
       "fil": "cut/ko-ben-4.png",
       "vridpunkt": [
-        445,
-        905
+        440,
+        935
       ]
     },
     "svans": {
       "fil": "cut/ko-svans.png",
       "vridpunkt": [
-        850,
-        380
+        915,
+        470
       ]
     }
   },
   "oga": [
     [
-      240,
-      292,
+      250,
+      300,
       16
     ],
     [
-      372,
-      292,
+      352,
+      300,
       16
     ]
   ],
   "mun": [
-    306,
+    294,
     540,
     60
   ]

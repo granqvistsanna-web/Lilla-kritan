@@ -22,6 +22,15 @@ git fetch -q origin "$GREN"
 # three-rum bara för scener som använder det (bilderböckerna gör inte det, och ett annat avsnitts ocommittade bok-kod ska inte stoppa dem, 2026-12-04)
 TRE=(); grep -rqE 'three-rum|popupbok' "$SCEN" "$R" 2>/dev/null && TRE=(produktion/three-rum/popupbok produktion/three-rum/render.mjs)
 ANDRAT=$(git diff --name-only "origin/$GREN" -- "$AVSNITT/scener" "$AVSNITT/storyboard/*.mjs" "$AVSNITT/storyboard/*.js" verktyg assets "${TRE[@]+"${TRE[@]}"}" | grep -E '^avsnitt/|\.(png|jpe?g|json|m?js)$' || true)
+# assets/<typ>/<namn>/… räknas bara om <namn> står i scenens kod (scenmappen, render.mjs, grannarnas .js/.mjs och verktyg/*.js), så att
+# ett annat avsnitts ocommittade rekvisita inte stoppar scenen (ABC A stoppades av 075:s ko-fyra, Sanna 2026-12-06: "narrow the check").
+KOD=("$SCEN" "$R" $(ls "$(dirname "$SCEN")"/*.js "$(dirname "$SCEN")"/*.mjs verktyg/*.js 2>/dev/null))
+namn() { case $1 in (assets/*/*/*) cut -d/ -f3 <<<"$1";; (assets/*) basename "${1%.*}";; (*) echo "$1";; esac; }
+ANVANDS=" "; for n in $(while read -r f; do [ -n "$f" ] && namn "$f"; done <<<"$ANDRAT" | sort -u); do
+  case $n in (*/*) ANVANDS+="$n "; continue;; esac   # avsnitt/… och verktyg/… räknas alltid
+  if grep -rqF --include='*.html' --include='*.js' --include='*.mjs' --include='*.json' --exclude-dir=aldre --exclude-dir='stills*' -- "$n" "${KOD[@]}" 2>/dev/null; then ANVANDS+="$n "; fi
+done
+ANDRAT=$(while read -r f; do if [ -n "$f" ] && [[ "$ANVANDS" == *" $(namn "$f") "* ]]; then echo "$f"; fi; done <<<"$ANDRAT")
 if [ -n "$ANDRAT" ]; then echo "Molnet skulle rendera en annan version. Committa och pusha först:"; echo "$ANDRAT" | head -20; exit 1; fi
 
 STD=$(node "$R" "$SCEN" "${FLAGGOR[@]+"${FLAGGOR[@]}"}" --langd 2>/dev/null | tail -1 | node -pe 'JSON.parse(require("fs").readFileSync(0)).ut')
