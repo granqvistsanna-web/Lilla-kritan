@@ -2316,12 +2316,12 @@
   "name": "Kritans ABC H – Hunden får en hatt"
  },
  "ABC-i3": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-i3-1206-1903.mp4",
-  "duration": 34.0,
-  "rendered": "2026-12-06 19:03 (Igelkotten putsad: skissen har nu den stora ljusa framsidan (som bilden), klossen ljusgrön platta för kontrast. Bara de två bitarna 0:10–0:32 och 3:38–3:50, --snabb.)",
-  "file": "../../../../private/tmp/claude-501/s/863255632906/scratchpad/abc-i3-igelkott-polish.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-i3-1206-1908.mp4",
+  "duration": 56.0,
+  "rendered": "2026-12-06 19:08 (Igelkotten putsad, omgång 2: armarna hänger avslappnat vid sidan i stället för att stå rakt ut, tassarna framför magen (klappen, gången) är varmt beige i stället för grå. Skissen med framsidan och den ljusgröna klossplattan från förra omgången finns kvar. Bitarna 0:10–0:42 och 3:38–4:02, --snabb.)",
+  "file": "../../../../private/tmp/claude-501/s/863255632906/scratchpad/abc-i3-igelkott-armar.mp4",
   "status": "granska",
-  "name": "igelkott-polish"
+  "name": "igelkott-armar"
  },
  "ABC-j3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-j3-1206-1616.mp4",
