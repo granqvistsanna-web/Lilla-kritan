@@ -13,6 +13,15 @@ Första provet av den nya räkneformen (Sanna 2026-12-05: *"current räkna is to
 | 6a · Stillbilder | omgång 4 kollade av Claude (se nedan). Omgång 3 (5/12 kväll): fåglarna landar och räknas i trädet (närbild), hej då med kaninen och fåglarna i bild, "Hur många knappar ska snögubben få?" före ritandet, närbilder i introt, snöhögen med knappen längre bort, lätt snöfall, fyra granar till. Snöflingorna att räkna provades och togs bort ("not very clear"). Omgång 2 (16:9, intro, räknaren, fåglarna) var godkänd | `scen/` |
 | 6b · Förhandsvisning | ⏳ väntar på Sanna: omgång 6, `--snabb`, 135,7 s (se *Omgång 6*). Tidigare: omgång 4, 16:9 `--snabb`, 110,3 s, första räkningen (rad `rita`) börjar 29,1 s. Förra versionen i `scen/aldre/scen-fore-ideer.mp4`. Omgång 3: ca 100 s, kaninens ljud ett i taget (aldrig ovanpå varandra eller under Malin). Omgång 2 (85,4 s) var godkänd | `scen/scen.mp4`, `scen/scen-qa.jpg` |
 
+## Omgång 9 (6/12): kaninen bryr sig om fågeln, mjukare rörelser
+
+Sanna 6/12 (feedback på omgång 8, 1:47): *"improve bunny rig overall a bit more fluid and also show compassion for bird"*.
+
+- **Kaninen blir ledsen med fågeln:** efter tåren klipp ut (`nara`) till kaninen och fågeln, 2,8 s: kaninen får ledsna bryn och hängande öron, tittar på fågeln, lutar sig mot den med tassarna mot magen och nickar sakta. Sedan det tomma trädet som förut.
+- **Kaninen tröstar fågeln:** i början av raden `kanin`, före *"Kan du pipa, kaninen?"* (2,4 s): kaninen lutar sig mot fågeln, sträcker fram tassen mot den och ler varmt; fågeln lyfter huvudet lite. Sedan försöker kaninen pipa, så hjälpen kommer ur omtanken.
+- **Mjukare kanin i hela filmen:** byten mellan raderna glider över 0,45 s i stället för att hoppa, och ett lugnt liv ligger ovanpå allt: kroppen gungar från fötterna, huvudet följer efter, öronen och lediga armar sist (receptet i lk-figur 3c, i fas, ingen fjäder). Svagare när kaninen är ledsen eller blåser i pipan, inget armgung när en arm pekar, vinkar eller klappar.
+- Inga nya repliker eller ljud. Filmen blir 5,2 s längre.
+
 ## Omgång 8 (6/12): en tår och ett nytt slut
 
 Sanna 6/12 (feedback på omgång 7): en liten tår från ögat (1:17); bättre outro där Malin bygger upp hej då, t.ex. *"Vilken kul dag!"*, *"Vad sa du, kaninen? Ska du gå in och värma tassarna?"*, *"Bra idé!"* (2:26). Sanna: "fixa resten". Noterna från omgång 6 bockades av, omgång 7 hade redan fixat dem.

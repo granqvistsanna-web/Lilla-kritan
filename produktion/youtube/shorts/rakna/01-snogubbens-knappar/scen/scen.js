@@ -167,7 +167,7 @@ GUBBE.m.updateMatrixWorld(true);
 const ARM = ARMAR[0], ARMP = ARM.localToWorld(v3(ARM_L * 0.7, ARM_H * 0.32, 0)).add(v3(0, 0, 0.016));   // fötterna på kvisten, framför den
 const BLA_FRAN = v3(-0.80, ARMP.y + 0.20, ARMP.z + 0.02);
 // sorg: 0 glad … 1 hopkrupen. Sjunker ihop när kaninen hälsat, sträcker på sig i ropet och sjunker ännu mer, piggnar till av pipan, glad på svaret
-const sorg = t => kl(0, 1, mjuk((t - (f0_ + FAG.svar + 0.4)) / 0.8) * (1 - 0.5 * mjuk((t - PIGGNA) / 0.4)) * (1 - mjuk((t - SVAR_PIP) / 0.3)) + 0.35 * bump(KRR + 0.5, S('kanin') + 0.5, t, 0.4));
+const sorg = t => kl(0, 1, mjuk((t - (f0_ + FAG.svar + 0.4)) / 0.8) * (1 - 0.5 * mjuk((t - PIGGNA) / 0.4)) * (1 - mjuk((t - SVAR_PIP) / 0.3)) + 0.35 * bump(KRR + 0.5, S('kanin') + 0.5, t, 0.4) - 0.3 * bump(S('kanin') + KRP.trost + 1.0, S('kanin') + KRP.m0 + 0.8, t, 0.5));   // lyfter huvudet lite när kaninen tröstar
 const TAR0 = NICK + 0.15, tar = t => t > TAR0 && t < TAR0 + 1.6 ? (t - TAR0) / 1.6 : 0;   // tåren efter nicken, före klippet till trädet
 const nick = t => t > NICK && t < NICK + 0.9 ? Math.max(0, Math.sin(2 * Math.PI * (t - NICK) / 0.45)) : 0;   // nickar två gånger på "Är fågeln ledsen?"
 const KN5 = () => GUBBE.m.localToWorld(KNAPPAR[4].userData.p.clone()), BAR = RR * 0.95;   // knappen hänger under fågelns fötter
@@ -242,60 +242,83 @@ function pipan(t) {   // sätter PIPA (efter kaninen, samma bildruta)
 // ---- kaninens rörelser per rad ----
 const FORVANAD = (B, titt) => ({ ...B('forvanad'), ogonS: [1.38, 1.32], brynY: [-16, -16], mun: [12, 16, 0, 466], titt });
 const TRAD_V = v3(TR.x, SIDA + 0.4, TR.z);
-function kaninen(t) {
-  const r = rad(t), tl = t - r.s, id = r.id, B = n => L.blanda('neutral', n, 1), kp = kaninPos(t);
+function kaninRad(t, r) {   // kaninen i raden r vid tiden t: [ansikte, pose, fri] (fri 0 … 1: armarna lediga för livet)
+  const tl = t - r.s, id = r.id, B = n => L.blanda('neutral', n, 1), kp = kaninPos(t);
+  let fri = 1;
   const rigg = w => [512 + (w.x - kp[0]) / E, FOT - (w.y - SIDA - kp[1]) / E];   // en punkt i världen → riggens px
   const blick = w => { const [x, y] = rigg(w); return [kl(-12, 12, (x - 512) / 25), kl(-6, 12, (y - 430) / 25)]; };
   let f = B('glad'), p = { ...L.POSE0, armar: [0, 0], fram: [0, 0] };
   [f, p] = L.vila(f, p, t); p = { ...p, armar: p.armar || [0, 0], fram: p.fram || [0, 0] };
+  const arm = k => { fri = Math.min(fri, 1 - k); };   // en arm används: inget gung i armarna
   const mage = v3(GX, SIDA + 0.15, GZ), BW = blaVarld(t).p;
   switch (id) {
-    case 'hej': [f, p] = vink(B('jatteglad'), p, tl - 0.1, r.d - 0.4, true); break;   // vinkar till oss, Malin hälsar 0,5 s in
+    case 'hej': [f, p] = vink(B('jatteglad'), p, tl - 0.1, r.d - 0.4, true); fri = 0; break;   // vinkar till oss, Malin hälsar 0,5 s in
     case 'gjort': { const k = bump(0.2, 0.4 + LN(17), tl, 0.3); f = L.blanda({ ...B('glad'), titt: blick(mage) }, 'jatteglad', mjuk((tl - 0.3 - LN(17)) / 0.3));
-      p.rikt = -0.25 * k; if (k > 0) [f, p] = L.ARMROR.peka(f, p, rigg(mage), k); break; }   // visar snögubben med en arm, sedan stolt skutt
+      p.rikt = -0.25 * k; if (k > 0) [f, p] = L.ARMROR.peka(f, p, rigg(mage), k); arm(k); break; }   // visar snögubben med en arm, sedan stolt skutt
     case 'fin': f = L.blanda(B('jatteglad'), 'kawaii', mjuk((tl - 0.2 - LN(18)) / 0.3)); p.luta = 3 * Math.sin(tl * 5) * bump(0.2 + LN(18), r.d, tl, 0.2); break;
     case 'har': { const i = kl(0, 3, HAR_T.filter(h => t >= h - 0.15).length - 1);   // tittar på saken Malin säger
       f = L.blanda({ ...B('nyfiken'), titt: blick(DELAR()[i]) }, 'jatteglad', 0.4 * bump(HAR_T[i] + 0.3, HAR_T[i] + 1.1, t, 0.25)); p.rikt = -0.3 * mjuk(tl / 0.4); break; }
     case 'saknas': { const prat = bump(SAK.prat, SAK.prat + 1.4, tl, 0.15), q = tl * 9, fund = bump(SAK.m1 + 0.4, SAK.prat, tl, 0.3);   // funderar, pratar och pekar på magen
       f = L.blanda({ ...B('nyfiken'), titt: [6 * fund, -6 * fund] }, 'jatteglad', (0.5 + 0.5 * Math.sin(q)) * prat); p.luta = 6 * fund + 4 * Math.sin(q * 0.5) * prat; p.upp = 0.15 * Math.abs(Math.sin(q * 0.5)) * prat;
-      const k = bump(SAK.prat + 0.4, SAK.ja, tl, 0.3); if (k > 0) { f = { ...f, titt: blick(mage) }; p.rikt = -0.3 * k; [f, p] = L.ARMROR.peka(f, p, rigg(mage), k); }
+      const k = bump(SAK.prat + 0.4, SAK.ja, tl, 0.3); arm(k); if (k > 0) { f = { ...f, titt: blick(mage) }; p.rikt = -0.3 * k; [f, p] = L.ARMROR.peka(f, p, rigg(mage), k); }
       f = L.blanda(f, 'jatteglad', mjuk((tl - SAK.ja) / 0.3)); break; }
     case 'hurmanga': { const fund = bump(HUR.mmm - 0.1, HUR.tass + 0.2, tl, 0.3), k = bump(HUR.tass, HUR.d + 0.6, tl, 0.3);   // funderar (mmm), räcker upp tassen
       f = L.blanda({ ...B('nyfiken'), titt: [8 * fund, -8 * fund] }, 'jatteglad', mjuk((tl - HUR.tass) / 0.3)); p.luta = 6 * fund;
-      if (k > 0) [f, p] = L.ARMROR.peka(f, p, [780, 140], k, { hand: 1 }); break; }
+      arm(k); if (k > 0) [f, p] = L.ARMROR.peka(f, p, [780, 140], k, { hand: 1 }); break; }
     case 'rita': { const i = kl(0, 4, Math.floor((t - RIT[0].b) / RITA.per)), w = GUBBE.m.localToWorld(KNAPPAR[i].userData.p.clone());
       f = { ...B('nyfiken'), titt: blick(w) }; p.rikt = -0.3; f = L.blanda(f, 'kawaii', 0.5 * bump(RIT[i].ord, RIT[i].ord + 0.8, t, 0.2)); break; }
     case 'fem': f = L.blanda({ ...B('nyfiken'), titt: blick(mage) }, 'jatteglad', mjuk((t - ALLA5) / 0.3)); p.rikt = -0.2; break;
     case 'vind': { const oj = mjuk((t - LOSS - 0.05) / 0.25), kw = GUBBE.m.localToWorld(KNAPPAR[4].position.clone());
       f = L.blanda({ ...B('glad'), titt: blick(mage) }, FORVANAD(B, blick(kw)), oj); p.rikt = -0.3; p.upp = 0.15 * bump(LOSS, LOSS + 0.5, t, 0.15); break; }
     case 'fagel': { f = L.blanda({ ...B('nyfiken'), titt: blick(BW) }, { ...B('glad'), titt: blick(BW) }, mjuk((t - LANDA - 0.3) / 0.4)); p.rikt = -0.35 * mjuk((tl - 0.3) / 0.5);
-      if (tl > FAG.svar - 0.3) [f, p] = vink(f, p, tl - FAG.svar + 0.2, 1.6, true); break; }   // vinkar hej till fågeln
-    case 'ledsen': case 'ropa': f = L.blanda({ ...B('nyfiken'), titt: blick(BW) }, 'ledsen', (id === 'ledsen' ? 0.5 * mjuk((tl - 0.6) / 0.5) : 0.5) - 0.3 * bump(KRR - 0.4, KRR + 0.8, t, 0.2)); p.rikt = -0.35; break;
+      if (tl > FAG.svar - 0.3) { [f, p] = vink(f, p, tl - FAG.svar + 0.2, 1.6, true); arm(bump(FAG.svar - 0.3, FAG.svar + 1.6, tl, 0.3)); } break; }   // vinkar hej till fågeln
+    case 'ledsen': case 'ropa': f = L.blanda({ ...B('nyfiken'), titt: blick(BW) }, 'ledsen', (id === 'ledsen' ? 0.5 * mjuk((tl - 0.6) / 0.5) : 0.5) - 0.3 * bump(KRR - 0.4, KRR + 0.8, t, 0.2)); p.rikt = -0.35;
+      if (id === 'ledsen') { const k = bump(LED.kan - 0.4, LED.trad + 0.6, tl, 0.6), nk = Math.max(0, Math.sin(Math.PI * k01((tl - LED.kan - 0.9) / 1.2)));   // medkänsla: ledsen med fågeln, lutar sig mot den, tassarna mot magen, nickar sakta
+        if (k > 0) { f = L.blanda(f, { ...B('ledsen'), titt: blick(BW) }, k); p = L.blandaPose(p, 'lutaV', k); p = L.blandaPose(p, 'magen', 0.7 * k); p.nick = [0.7 * nk, 0.8 * nk]; arm(k); } }
+      break;
     case 'kanin': { const ld = bump(KRP.rop - 0.45, KRP.rop + 0.02, tl, 0.15), rop = bump(KRP.rop, KRP.rop + 1.3, tl, 0.15);   // laddar, sträcker på sig och ropar
       f = L.blanda({ ...B('nyfiken'), titt: blick(BW) }, 'jatteglad', rop); if (rop > 0.1) f = { ...f, titt: [0, -4] };
       p = L.blandaPose(p, 'huka', 0.7 * ld); p.upp = 0.35 * rop; p.luta = 2 * rop * Math.sin(tl * 8); p.rikt = -0.35 * (1 - rop);
       const tass = bump(KRP.rop - 0.7, KRP.rop + 1.3, tl, 0.3); if (tass > 0) [f, p] = L.ARMROR.peka(f, p, BLAS_MAL, tass, { hand: 1 });   // tassen vid munnen, som när den blåser
-      const fn = mjuk((tl - KRP.fniss + 0.1) / 0.3); if (fn > 0) { f = L.blanda(f, 'skrattar', fn); p.luta = 3 * Math.sin(tl * 6) * fn; } break; }
+      const fn = mjuk((tl - KRP.fniss + 0.1) / 0.3); if (fn > 0) { f = L.blanda(f, 'skrattar', fn); p.luta = 3 * Math.sin(tl * 6) * fn; }
+      const tr = bump(KRP.trost - 0.2, KRP.m0 + 0.2, tl, 0.5), ut = Math.sin(Math.PI * k01((tl - KRP.trost - 0.2) / 2.1));   // tröstar: lutar sig mot fågeln, tassen fram och tillbaka, ett varmt litet leende
+      if (tr > 0) { const fv = L.blanda(L.blanda('neutral', 'ledsen', 0.45), 'glad', 0.7 * mjuk((tl - KRP.trost - 0.9) / 0.6));
+        f = L.blanda(f, { ...fv, titt: blick(BW) }, tr); p = L.blandaPose(p, 'lutaV', tr); p.upp = (p.upp || 0) + 0.15 * tr;
+        if (ut > 0) [f, p] = L.ARMROR.peka(f, p, rigg(BW), 0.85 * ut); arm(Math.max(ut, tass)); } else arm(tass);
+      break; }
     case 'pipa': { const fylld = mjuk((t - PIPA_T.f1) / 0.3), pw = PIPA0.clone();
       f = L.blanda({ ...B('nyfiken'), titt: blick(pw) }, { ...B('jatteglad'), titt: blick(pw) }, fylld); p.rikt = 0.3 * mjuk(tl / 0.4);
-      const k = bump(PIPA_T.ta - 0.45, r.s + r.d + 0.6, t, 0.35); if (k > 0) [f, p] = L.ARMROR.peka(f, p, rigg(pw), k, { hand: 1 }); break; }   // sträcker fram högra tassen och tar pipan
+      const k = bump(PIPA_T.ta - 0.45, r.s + r.d + 0.6, t, 0.35); arm(k); if (k > 0) [f, p] = L.ARMROR.peka(f, p, rigg(pw), k, { hand: 1 }); break; }   // sträcker fram högra tassen och tar pipan
     case 'blasa': { const b = bump(BLA.upp - 0.45, BLA.ner, tl, 0.35), puff = BLAS_PIP.reduce((m, a) => Math.max(m, bump(a - 0.05, a + 0.45, t, 0.08)), 0);
       f = L.blanda({ ...B('glad'), titt: [0, 2] }, { ...B('jatteglad'), titt: blick(BW) }, mjuk((tl - BLA.ner) / 0.3)); p.upp = 0.12 * puff;
-      if (b > 0) [f, p] = L.ARMROR.peka(f, p, BLAS_MAL, b, { hand: 1 }); break; }   // tassen med pipan upp till munnen
+      arm(b); if (b > 0) [f, p] = L.ARMROR.peka(f, p, BLAS_MAL, b, { hand: 1 }); break; }   // tassen med pipan upp till munnen
     case 'svar': { const hor = mjuk((t - SVAR_PIP - 0.1) / 0.3);
       f = L.blanda({ ...B('glad'), titt: blick(BW) }, FORVANAD(B, blick(TRAD_V)), hor); p.rikt = 0.35 * hor; p.oron = [-8 * hor, 12 * hor]; p.upp = 0.2 * hor;
       f = L.blanda(f, { ...B('jatteglad'), titt: blick(TRAD_V) }, mjuk((tl - SVR.m - 0.3) / 0.4)); break; }
     case 'familj': f = { ...B('jatteglad'), titt: blick(TRAD_V) }; p.rikt = 0.3; break;
     case 'fira': f = L.blanda(B('jatteglad'), 'skrattar', mjuk((t - KLAPP0 - 2.2) / 0.3));
-      if (t > KLAPP0 && t < KLAPP0 + 3) p = L.blandaPose(p, L.ROR.klappa(t - KLAPP0)[1], 1); break;   // riggens klapp: händerna möts 1,0, 1,5 och 2,0 s in
+      if (t > KLAPP0 && t < KLAPP0 + 3) { p = L.blandaPose(p, L.ROR.klappa(t - KLAPP0)[1], 1); fri = 0; } break;   // riggens klapp: händerna möts 1,0, 1,5 och 2,0 s in
     case 'kul': { const brr = bump(KUL.brr - 0.1, KUL.m2 + 0.3, tl, 0.2);   // fnissar på "Vilken kul dag!", huttrar och gnider tassarna, lyssnar, svarar ja
       f = L.blanda(B('jatteglad'), 'skrattar', bump(KUL.m1 + LN(61) - 0.1, KUL.brr - 0.3, tl, 0.2)); f = L.blanda(f, { ...B('nyfiken'), titt: [0, 3] }, brr);
       f = L.blanda(f, { ...B('nyfiken'), titt: [0, 0] }, bump(KUL.m2 + 0.3, KUL.ja, tl, 0.2)); f = L.blanda(f, B('jatteglad'), mjuk((tl - KUL.ja) / 0.3));
-      if (brr > 0) { p = L.blandaPose(p, 'huka', 0.35 * brr); p = L.blandaPose(p, L.ROR.klappa(0.85 + 0.1 * Math.sin(tl * 16))[1], brr); p.luta = 2.5 * Math.sin(tl * 45) * brr; }   // huttrar och gnider tassarna framför magen
+      arm(brr); if (brr > 0) { p = L.blandaPose(p, 'huka', 0.35 * brr); p = L.blandaPose(p, L.ROR.klappa(0.85 + 0.1 * Math.sin(tl * 16))[1], brr); p.luta = 2.5 * Math.sin(tl * 45) * brr; }   // huttrar och gnider tassarna framför magen
       break; }
     case 'hejda': f = L.blanda(B('glad'), 'jatteglad', mjuk((tl - 0.2) / 0.3));
-      [f, p] = vink(f, p, t - VINK, r.d - (VINK - r.s) - 0.2, true); break;   // vinkar (vink() gör inget före VINK)
+      [f, p] = vink(f, p, t - VINK, r.d - (VINK - r.s) - 0.2, true); if (t > VINK) fri = 0; break;   // vinkar (vink() gör inget före VINK)
   }
+  return [f, p, fri];
+}
+// Omgång 9 (Sanna 6/12 "improve bunny rig overall a bit more fluid"): byten mellan raderna glider över 0,45 s (lageMjuk, 006),
+// och ett lugnt liv ovanpå: kroppen gungar från fötterna (boj), huvudet följer 0,22 varv efter, öronen och lediga armar 0,4 varv efter (lk-figur 3c, i fas, ingen fjäder)
+const BYTE = 0.45, LIV = { ledsen: 0.3, ropa: 0.3, kanin: 0.5, pipa: 0.5, blasa: 0.25, kul: 0.4, fira: 0.3, rita: 0.6, fem: 0.6 }, livK = id => LIV[id] ?? 0.8;
+function kaninen(t) {
+  const r = rad(t), i = RAD.indexOf(r);
+  let [f, p, fri] = kaninRad(t, r), lk = livK(r.id);
+  if (i > 0 && t - r.s < BYTE) { const [f0, p0, fri0] = kaninRad(t, RAD[i - 1]), k = mjuk((t - r.s) / BYTE);
+    f = L.blanda(f0, f, k); p = L.blandaPose(p0, p, k); fri = lerp(fri0, fri, k); lk = lerp(livK(RAD[i - 1].id), lk, k); }
+  { const T = 2.9, v = u => Math.sin(2 * Math.PI * (t / T - u)), s = v(0) * lk, e = v(0.22) * lk, ee = v(0.4) * lk;
+    p = { ...p, boj: (p.boj || 0) + 2.2 * s, luta: (p.luta || 0) + 0.6 * s, skak: [(p.skak?.[0] || 0) + 0.12 * e, (p.skak?.[1] || 0) + 0.18 * ee],
+      oron: [(p.oron?.[0] || 0) + 4 * ee, (p.oron?.[1] || 0) - 4 * ee], armar: [p.armar[0] + 5 * ee * fri, p.armar[1] - 5 * ee * fri] }; }
   for (const s of SMAHOPP) p = L.blandaPose(p, 'huka', 0.5 * bump(s - 0.2, s + 0.02, t, 0.1) + 0.4 * bump(s + 0.33, s + 0.5, t, 0.08));
   p.strack = (p.strack || 0) + 0.006 * Math.sin(t * 2.4);   // andas
   return [renaOgon(BL, f, t), p];
@@ -420,6 +443,7 @@ vy(S('saknas'), 'kanin');                       // "Vad saknas?": kaninen pratar
 vy(S('rita'), 'nara'); glid(S('rita') + 0.05, 0.7, 'mage');   // klipp till snögubben och in till knapparna medan kritan kommer
 vy(S('vind'), 'nara');                          // vinden tar knappen; fågeln kommer med den och landar på armen (samma bild)
 vy(S('ledsen'), 'fagel');                       // närbild: fågeln är ledsen
+vy(S('ledsen') + LED.kan, 'nara');              // kaninen och fågeln: kaninen blir ledsen med fågeln (omgång 9)
 vy(S('ledsen') + LED.trad, 'trad');             // det tomma trädet: "Fågeln är ensam …"
 vy(S('ropa'), 'fagel');                         // ropar: bara ett hest krr
 vy(S('kanin'), 'nara');                         // kaninen ropar, fågeln hoppar till
