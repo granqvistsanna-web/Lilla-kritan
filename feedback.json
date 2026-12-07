@@ -18774,9 +18774,10 @@
   "sec": 27,
   "tags": [],
   "note": "remove faces from letters. polish bunny in car",
-  "fixed": false,
+  "fixed": true,
   "at": 1796678702045,
-  "render": "2026-12-07 22:00 (Kaninen längre bak i bilen, hopp och klappar i refrängens dans, bilen och tåget längre åt höger i varv 2 (--snabb))"
+  "render": "2026-12-07 22:00 (Kaninen längre bak i bilen, hopp och klappar i refrängens dans, bilen och tåget längre åt höger i varv 2 (--snabb))",
+  "fixedAt": 1796679220591
  },
  "idtyzewf9omxds49lb": {
   "ep": "074",
@@ -18784,8 +18785,9 @@
   "sec": 41,
   "tags": [],
   "note": "add fia butterfly",
-  "fixed": false,
+  "fixed": true,
   "at": 1796678715791,
-  "render": "2026-12-07 22:00 (Kaninen längre bak i bilen, hopp och klappar i refrängens dans, bilen och tåget längre åt höger i varv 2 (--snabb))"
+  "render": "2026-12-07 22:00 (Kaninen längre bak i bilen, hopp och klappar i refrängens dans, bilen och tåget längre åt höger i varv 2 (--snabb))",
+  "fixedAt": 1796679220591
  }
 }
