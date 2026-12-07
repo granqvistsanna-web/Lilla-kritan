@@ -58,7 +58,7 @@ if (ts.length) {
 } else {
   const { DURATION, SANG: sang, LJUD: ljud = [] } = await p.evaluate(() => ({ DURATION: window.DURATION, SANG: window.SANG, LJUD: window.LJUD }));
   const till = tillArg ?? DURATION, ut = UT ?? join(dir, `${basename(dir)}${X}${fran || tillArg ? `-${fran}-${till}` : ''}.mp4`);
-  if (LANGD) { console.log(JSON.stringify({ langd: till - fran, fps: FPS, ut })); process.exit(0); }
+  if (LANGD) { console.log(JSON.stringify({ langd: till - fran, fps: FPS, ut, sang, sangFil: SANG_FIL })); process.exit(0); }   // sang, sangFil: för render-delat.mjs --med-sang
   // Ljud: sångbiten (scenens t = 0 är sångens sang[0], tonas ut vid sang[1], sedan tystnad) + effekterna ur kit.ljud,
   // var och en fördröjd till sin tid, −8 dB × vol, loopar kortade med uttoning. Tysta (saknade) effekter hoppas över.
   const effekter = ljud.filter(c => c.fil && c.t < till && c.t + (c.langd ?? 30) > fran);
