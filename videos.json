@@ -2347,9 +2347,11 @@
   "duration": 304.0,
   "rendered": "2026-12-01 02:41 (slutfilm 30 fps med prenumerera-kortet)",
   "file": "avsnitt/068-musen-och-moroten-i-boken/film/avsnitt-068.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Musen och moroten i boken",
-  "approved": 1796078439275
+  "approved": 1796078439275,
+  "publish": "2026-12-14 12:00",
+  "youtube": "https://youtu.be/4Qpr9mZekNE"
  },
  "mix-6": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/mix-6-1205-1453.mp4",
