@@ -10796,9 +10796,11 @@
   "duration": 254.7,
   "rendered": "2026-12-06 20:18 (Omrenderad från dagens kod: utan J, j, juice, ny mur och disco på instrumentalen, ingen gul blixt före discot (den förra uppladdningen hade trasig bild))",
   "file": "produktion/youtube/alfabet/abc-o-recept-3/abc-o-recept-3.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Kritans ABC O (recept 3): Ormen bjuder på fika",
-  "approved": 1796674682618
+  "approved": 1796674682618,
+  "publish": "2026-12-15 12:00",
+  "youtube": "https://youtu.be/t_jZx2JOFJQ"
  },
  "ABC-p3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-p3-1206-2018.mp4",
