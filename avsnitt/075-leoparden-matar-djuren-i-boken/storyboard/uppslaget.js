@@ -122,7 +122,7 @@ const GRAS = [1, 2, 3].map(grasTuva);
 
 export async function byggUppslaget(scen) {
   const [HIMMEL, KBAK, KFRAM, MOLN1, MOLN2, MOLN3, , TV1, TV2, TV3, STAKET, HOSTACK, TRAG, BLOMMOR, LERPOL_B, HONSHUS, LAD_B, KARRA_B, HO_B, APPLE_B, MOROT_B] =
-    await Promise.all([...['himmel', 'kulle-bak', 'kulle-fram', 'moln-stor', 'moln-mellan', 'moln-liten', 'sol-bok', 'trad-var-1', 'trad-var-2', 'trad-var-3',
+    await Promise.all([...['himmel', 'kulle-bak-075', 'kulle-fram-075', 'moln-stor', 'moln-mellan', 'moln-liten', 'sol-bok', 'trad-var-1', 'trad-var-2', 'trad-var-3',
       'staket', 'hostack', 'trag', 'blommor', 'lerpol', 'honshus'].map(n => P + n + '.png'),
       RQ + 'ladugard/cut/ladugard.png', RQ + 'skottkarra/cut/skottkarra.png', RQ + 'hotuss/cut/hotuss.png', RQ + 'applet-rott/cut/applet-rott-v3.png', RQ + 'morot/cut/morot.png'].map(lad));
   // fler kort ur förrådet (7/12 "work more on each scene"): buskar bakom, en hink, halmbalar, hagen med grind,
@@ -144,7 +144,7 @@ export async function byggUppslaget(scen) {
   for (const k of BAK) k.m.receiveShadow = false;
   pa(bredare(HIMMEL, 1.5), 2.03, 0, 0.07 + 2.03 / 2, 0.004, 2.3 * BOK);
   pa(tex(trim(solAnsikte(SOL_I, 512, 512, 1.37, { glad: 1 }))), 0.5, 0.62, 1.05);   // glad sol (Sanna 2026-12-06 "happy face to sun")
-  [[MOLN1, 0.22, -0.7, 1.0], [MOLN2, 0.16, -0.3, 1.22], [MOLN3, 0.13, 0.15, 1.12]].forEach(([m, h, x, y], i) => pa(m, h, x, y, 0.016 + 0.006 * i));
+  [[MOLN1, 0.22, -0.7, 1.0], [MOLN2, 0.16, -0.3, 1.22], [MOLN3, 0.13, 0.15, 1.12]].forEach(([m, h, x, y], i) => pa(m, h, x, y, 0.024 + 0.001 * i));
   platt(tex(mark('#7CCB4E', '#A2DE72', '#5DB040', vagen)), MW, 0, 0, MD, SIDA + 0.0004);
 
   // korten per uppslag ur uppslag-layout.json (Sanna 7/12, granska/): det första kortet är ladugården (1, 6) eller saken djuret gömmer
