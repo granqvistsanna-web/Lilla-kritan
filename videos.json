@@ -11015,7 +11015,7 @@
  },
  "044-en": {
   "name": "044-en",
-  "status": "klar",
+  "status": "schemalagd",
   "manus": [
    [
     "01-kritan-ritar",
@@ -11248,7 +11248,9 @@
   "duration": 321.7,
   "rendered": "2026-12-06 19:18 (044-en Christmas Snowman: Shannys repliker (en/rost.txt), EN-växel i rader.mjs/bygg.mjs/scenen, ORD och engelska pauser)",
   "file": "avsnitt/044-katten-gor-en-snogubbe/film/avsnitt-044-en.mp4",
-  "approved": 1796674682618
+  "approved": 1796674682618,
+  "publish": "2026-12-20 09:00",
+  "youtube": "https://youtu.be/jKu2j8TiPOY"
  },
  "rakna-01": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/rakna-01-1207-0839.mp4",
