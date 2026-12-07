@@ -18492,5 +18492,228 @@
   "at": 1796627337860,
   "render": "2026-12-06 23:56 (Omgång 11 (--snabb, 181,2 s): nytt ledset kaninljud (mjukt fallande aww), hängande öron när kaninen är ledsen, pipan syns hela tiden i blås-närbilden)",
   "fixedAt": 1796628640386
+ },
+ "xu6zedn1qhmxdiam6y": {
+  "ep": "075",
+  "time": "0:06",
+  "sec": 6,
+  "tags": [],
+  "note": "improve intro, something like en bok. titta en bondgård!",
+  "fixed": true,
+  "at": 1796662215898,
+  "render": "2026-12-07 09:35 (Runda kon och grisen med kinder (grisen mindre än kon), plus fix 4: ny sidvändning, slutet utanför boken, 'Titta, en stor hage!', mjölkkanna och solrosor)",
+  "fixedAt": 1796671884072
+ },
+ "068qadgn7jmxdj189o": {
+  "ep": "075",
+  "time": "2:28",
+  "sec": 148,
+  "tags": [],
+  "note": "maybe make an extended fun scene where pig want lots of apples",
+  "fixed": true,
+  "at": 1796663457564,
+  "render": "2026-12-07 09:35 (Runda kon och grisen med kinder (grisen mindre än kon), plus fix 4: ny sidvändning, slutet utanför boken, 'Titta, en stor hage!', mjölkkanna och solrosor)",
+  "fixedAt": 1796671889789
+ },
+ "gkhmjo6ipxmxdj1lad": {
+  "ep": "075",
+  "time": "3:04",
+  "sec": 184,
+  "tags": [],
+  "note": "polish sheet ears please",
+  "fixed": true,
+  "at": 1796663474437,
+  "render": "2026-12-07 09:35 (Runda kon och grisen med kinder (grisen mindre än kon), plus fix 4: ny sidvändning, slutet utanför boken, 'Titta, en stor hage!', mjölkkanna och solrosor)",
+  "fixedAt": 1796671889064
+ },
+ "rhs2q05okrmxdj2oft": {
+  "ep": "075",
+  "time": "3:47",
+  "sec": 227,
+  "tags": [],
+  "note": "maybe longer scene with counting eggs that hen lay make it something like tree eggs, and then bigger anticipation when chicks show up",
+  "fixed": false,
+  "at": 1796663525177,
+  "render": "2026-12-07 09:35 (Runda kon och grisen med kinder (grisen mindre än kon), plus fix 4: ny sidvändning, slutet utanför boken, 'Titta, en stor hage!', mjölkkanna och solrosor)"
+ },
+ "z64k2bdih5mxdo57qu": {
+  "ep": "075",
+  "time": "0:49",
+  "sec": 49,
+  "tags": [],
+  "note": "make it more visable filles, and zoom in",
+  "fixed": false,
+  "at": 1796672041590,
+  "render": "2026-12-07 20:09 (Fix 5: En bok! / Titta, en bondgård!, grisen vill ha fler äpplen (trädet vickar, äpplena faller och rullar till grisen, regn av äpplen), hönan lägger tre ägg och tre kycklingar kläcks med skalet som hatt)"
+ },
+ "q49xcqjwrhmxdo5mdp": {
+  "ep": "075",
+  "time": "0:25",
+  "sec": 25,
+  "tags": [],
+  "note": "slower walk in",
+  "fixed": false,
+  "at": 1796672060557,
+  "render": "2026-12-07 20:09 (Fix 5: En bok! / Titta, en bondgård!, grisen vill ha fler äpplen (trädet vickar, äpplena faller och rullar till grisen, regn av äpplen), hönan lägger tre ägg och tre kycklingar kläcks med skalet som hatt)"
+ },
+ "j37giynhvamxdo67ss": {
+  "ep": "075",
+  "time": "1:19",
+  "sec": 79,
+  "tags": [],
+  "note": "polish animation coming out from behind hö",
+  "fixed": false,
+  "at": 1796672088316,
+  "render": "2026-12-07 20:09 (Fix 5: En bok! / Titta, en bondgård!, grisen vill ha fler äpplen (trädet vickar, äpplena faller och rullar till grisen, regn av äpplen), hönan lägger tre ägg och tre kycklingar kläcks med skalet som hatt)"
+ },
+ "6a00kamojsmxdo6ocd": {
+  "ep": "075",
+  "time": "1:21",
+  "sec": 81,
+  "tags": [],
+  "note": "place cow mouth more in center and higher up. animate moo on moo sound effect",
+  "fixed": false,
+  "at": 1796672109757,
+  "render": "2026-12-07 20:09 (Fix 5: En bok! / Titta, en bondgård!, grisen vill ha fler äpplen (trädet vickar, äpplena faller och rullar till grisen, regn av äpplen), hönan lägger tre ägg och tre kycklingar kläcks med skalet som hatt)"
+ },
+ "oz3wz4lssvmxdo7cjx": {
+  "ep": "075",
+  "time": "1:40",
+  "sec": 100,
+  "tags": [],
+  "note": "position better in frame, zoom out a bit",
+  "fixed": false,
+  "at": 1796672141133,
+  "render": "2026-12-07 20:09 (Fix 5: En bok! / Titta, en bondgård!, grisen vill ha fler äpplen (trädet vickar, äpplena faller och rullar till grisen, regn av äpplen), hönan lägger tre ägg och tre kycklingar kläcks med skalet som hatt)"
+ },
+ "ky2runbm9gmxdo7lai": {
+  "ep": "075",
+  "time": "1:43",
+  "sec": 103,
+  "tags": [],
+  "note": "slower walk out",
+  "fixed": false,
+  "at": 1796672152458,
+  "render": "2026-12-07 20:09 (Fix 5: En bok! / Titta, en bondgård!, grisen vill ha fler äpplen (trädet vickar, äpplena faller och rullar till grisen, regn av äpplen), hönan lägger tre ägg och tre kycklingar kläcks med skalet som hatt)"
+ },
+ "apvia9wzqdmxdo7v47": {
+  "ep": "075",
+  "time": "1:47",
+  "sec": 107,
+  "tags": [],
+  "note": "polish transition page turning",
+  "fixed": false,
+  "at": 1796672165191,
+  "render": "2026-12-07 20:09 (Fix 5: En bok! / Titta, en bondgård!, grisen vill ha fler äpplen (trädet vickar, äpplena faller och rullar till grisen, regn av äpplen), hönan lägger tre ägg och tre kycklingar kläcks med skalet som hatt)"
+ },
+ "o9h33fr1nnmxdo8972": {
+  "ep": "075",
+  "time": "1:51",
+  "sec": 111,
+  "tags": [],
+  "note": "imrpoev animation of pulling skottkärra and slower walk",
+  "fixed": false,
+  "at": 1796672183437,
+  "render": "2026-12-07 20:09 (Fix 5: En bok! / Titta, en bondgård!, grisen vill ha fler äpplen (trädet vickar, äpplena faller och rullar till grisen, regn av äpplen), hönan lägger tre ägg och tre kycklingar kläcks med skalet som hatt)"
+ },
+ "o8r1i7vu96mxdo8g5z": {
+  "ep": "075",
+  "time": "2:06",
+  "sec": 126,
+  "tags": [],
+  "note": "splash mud",
+  "fixed": false,
+  "at": 1796672192471,
+  "render": "2026-12-07 20:09 (Fix 5: En bok! / Titta, en bondgård!, grisen vill ha fler äpplen (trädet vickar, äpplena faller och rullar till grisen, regn av äpplen), hönan lägger tre ägg och tre kycklingar kläcks med skalet som hatt)"
+ },
+ "t9wsdc3cs3mxdo8qux": {
+  "ep": "075",
+  "time": "2:44",
+  "sec": 164,
+  "tags": [],
+  "note": "more close zooms",
+  "fixed": false,
+  "at": 1796672206329,
+  "render": "2026-12-07 20:09 (Fix 5: En bok! / Titta, en bondgård!, grisen vill ha fler äpplen (trädet vickar, äpplena faller och rullar till grisen, regn av äpplen), hönan lägger tre ägg och tre kycklingar kläcks med skalet som hatt)"
+ },
+ "zgzgrrait8mxdo92pk": {
+  "ep": "075",
+  "time": "2:49",
+  "sec": 169,
+  "tags": [],
+  "note": "make sure apples showfrom the start",
+  "fixed": false,
+  "at": 1796672221688,
+  "render": "2026-12-07 20:09 (Fix 5: En bok! / Titta, en bondgård!, grisen vill ha fler äpplen (trädet vickar, äpplena faller och rullar till grisen, regn av äpplen), hönan lägger tre ägg och tre kycklingar kläcks med skalet som hatt)"
+ },
+ "z6dt2ctu0wmxdo9b2h": {
+  "ep": "075",
+  "time": "2:47",
+  "sec": 167,
+  "tags": [],
+  "note": "more aggressive longer wiggle of tree",
+  "fixed": false,
+  "at": 1796672232521,
+  "render": "2026-12-07 20:33 (Fix 5 + djup QA: leoparden tar kärrans handtag på uppslag 1, äpplet når grisens mun, kornen syns, kycklingarnas ansikten syns under hattarna. Förbättringsförslag i manus.md)"
+ },
+ "4vv5310y6jmxdo9od7": {
+  "ep": "075",
+  "time": "3:13",
+  "sec": 193,
+  "tags": [],
+  "note": "improve bäää",
+  "fixed": false,
+  "at": 1796672249755,
+  "render": "2026-12-07 20:33 (Fix 5 + djup QA: leoparden tar kärrans handtag på uppslag 1, äpplet når grisens mun, kornen syns, kycklingarnas ansikten syns under hattarna. Förbättringsförslag i manus.md)"
+ },
+ "xmmfnqb959mxdob0wo": {
+  "ep": "075",
+  "time": "4:13",
+  "sec": 253,
+  "tags": [],
+  "note": "more varied hen sounds",
+  "fixed": false,
+  "at": 1796672312664,
+  "render": "2026-12-07 20:33 (Fix 5 + djup QA: leoparden tar kärrans handtag på uppslag 1, äpplet når grisens mun, kornen syns, kycklingarnas ansikten syns under hattarna. Förbättringsförslag i manus.md)"
+ },
+ "l5842uylo9mxdobnul": {
+  "ep": "075",
+  "time": "4:24",
+  "sec": 264,
+  "tags": [],
+  "note": "improve korn animation spread out, maybe a sack leo turns upside down",
+  "fixed": false,
+  "at": 1796672342397,
+  "render": "2026-12-07 20:33 (Fix 5 + djup QA: leoparden tar kärrans handtag på uppslag 1, äpplet når grisens mun, kornen syns, kycklingarnas ansikten syns under hattarna. Förbättringsförslag i manus.md)"
+ },
+ "xqix9glqtkmxdobzbo": {
+  "ep": "075",
+  "time": "4:27",
+  "sec": 267,
+  "tags": [],
+  "note": "improve anticipation and animation of egg",
+  "fixed": false,
+  "at": 1796672357268,
+  "render": "2026-12-07 20:33 (Fix 5 + djup QA: leoparden tar kärrans handtag på uppslag 1, äpplet når grisens mun, kornen syns, kycklingarnas ansikten syns under hattarna. Förbättringsförslag i manus.md)"
+ },
+ "h56z6cdiycmxdocykw": {
+  "ep": "075",
+  "time": "5:12",
+  "sec": 312,
+  "tags": [],
+  "note": "more coutig with stickers",
+  "fixed": false,
+  "at": 1796672402960,
+  "render": "2026-12-07 20:33 (Fix 5 + djup QA: leoparden tar kärrans handtag på uppslag 1, äpplet når grisens mun, kornen syns, kycklingarnas ansikten syns under hattarna. Förbättringsförslag i manus.md)"
+ },
+ "tjnpfxwlfqmxdoe423": {
+  "ep": "075",
+  "time": "6:03",
+  "sec": 363,
+  "tags": [],
+  "note": "improve leo rig more fluid and make leo bugger",
+  "fixed": false,
+  "at": 1796672456715,
+  "render": "2026-12-07 20:33 (Fix 5 + djup QA: leoparden tar kärrans handtag på uppslag 1, äpplet når grisens mun, kornen syns, kycklingarnas ansikten syns under hattarna. Förbättringsförslag i manus.md)"
  }
 }
