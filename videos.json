@@ -9241,7 +9241,7 @@
  },
  "ABC-b3-en": {
   "name": "Kritans ABC: B (björnen vill leka) (engelska)",
-  "status": "granska",
+  "status": "schemalagd",
   "manus": [
    [
     "p-hej-hej",
@@ -9528,7 +9528,9 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-b3-en-1206-2322.mp4",
   "duration": 276.6,
   "rendered": "2026-12-06 23:23 (recept 3: kritan släpper ner kon i muren, bara en fråga + Bee-bee, discot på instrumentalen i en bild, nya danssteg)",
-  "file": "produktion/youtube/alfabet/abc-b-recept-3/abc-b-recept-3-en.mp4"
+  "file": "produktion/youtube/alfabet/abc-b-recept-3/abc-b-recept-3-en.mp4",
+  "publish": "2026-12-16 09:00",
+  "youtube": "https://youtu.be/YKaT2i2_inc"
  },
  "ABC-d3-en": {
   "name": "Kritans ABC: D (engelska)",
