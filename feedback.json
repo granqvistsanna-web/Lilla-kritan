@@ -18741,9 +18741,10 @@
   "sec": 53,
   "tags": [],
   "note": "vaied dance moves",
-  "fixed": false,
+  "fixed": true,
   "at": 1796628338959,
-  "render": "2026-12-07 08:18 (Kaninen dansar utan bil i refrängen, skjuter fram vagnen, knyter repet och hoppar in i mellanspelet; bokstäverna väntar över vagnen; slutet i regnbågen och en stor backe; sömlös vägg (--snabb))"
+  "render": "2026-12-07 08:18 (Kaninen dansar utan bil i refrängen, skjuter fram vagnen, knyter repet och hoppar in i mellanspelet; bokstäverna väntar över vagnen; slutet i regnbågen och en stor backe; sömlös vägg (--snabb))",
+  "fixedAt": 1796677234756
  },
  "oj7on0k6trmxcy4qqm": {
   "ep": "074",
@@ -18751,9 +18752,10 @@
   "sec": 20,
   "tags": [],
   "note": "inside car mve bunny to left",
-  "fixed": false,
+  "fixed": true,
   "at": 1796628349534,
-  "render": "2026-12-07 08:18 (Kaninen dansar utan bil i refrängen, skjuter fram vagnen, knyter repet och hoppar in i mellanspelet; bokstäverna väntar över vagnen; slutet i regnbågen och en stor backe; sömlös vägg (--snabb))"
+  "render": "2026-12-07 08:18 (Kaninen dansar utan bil i refrängen, skjuter fram vagnen, knyter repet och hoppar in i mellanspelet; bokstäverna väntar över vagnen; slutet i regnbågen och en stor backe; sömlös vägg (--snabb))",
+  "fixedAt": 1796677234756
  },
  "dibl7fy8i3mxcy5mwh": {
   "ep": "074",
@@ -18761,8 +18763,9 @@
   "sec": 82,
   "tags": [],
   "note": "move car more to right to create more space",
-  "fixed": false,
+  "fixed": true,
   "at": 1796628391217,
-  "render": "2026-12-07 08:18 (Kaninen dansar utan bil i refrängen, skjuter fram vagnen, knyter repet och hoppar in i mellanspelet; bokstäverna väntar över vagnen; slutet i regnbågen och en stor backe; sömlös vägg (--snabb))"
+  "render": "2026-12-07 08:18 (Kaninen dansar utan bil i refrängen, skjuter fram vagnen, knyter repet och hoppar in i mellanspelet; bokstäverna väntar över vagnen; slutet i regnbågen och en stor backe; sömlös vägg (--snabb))",
+  "fixedAt": 1796677234756
  }
 }
