@@ -2800,9 +2800,11 @@
   "duration": 305.4,
   "rendered": "2026-12-05 09:42 (QA-fix 5/12: lammets engelska Hi!, lätena före Shanny (0:52, 2:16, 3:31), båttutet före Toot-toot)",
   "file": "avsnitt/054-lammet-badar/film/avsnitt-054-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "054 The Lamb Takes a Bath (engelska)",
-  "approved": 1796674682618
+  "approved": 1796674682618,
+  "publish": "2026-12-24 09:00",
+  "youtube": "https://youtu.be/T1L-EES9ZzI"
  },
  "060-en": {
   "name": "Kaninen går på pottan (engelska)",
