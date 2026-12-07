@@ -12370,7 +12370,7 @@
  },
  "045-en": {
   "name": "045-en",
-  "status": "klar",
+  "status": "schemalagd",
   "manus": [
    [
     "01-kritan-ritar",
@@ -12628,7 +12628,9 @@
   "duration": 305.7,
   "rendered": "2026-12-06 12:36 (--snabb-förhandsvisning, Shanny, Little Animal Stories-intro)",
   "file": "avsnitt/045-lammet-bakar-pepparkakor/film/avsnitt-045-en.mp4",
-  "approved": 1796674682618
+  "approved": 1796674682618,
+  "publish": "2026-12-20 17:00",
+  "youtube": "https://youtu.be/UiUQxcTAO_4"
  },
  "043-en": {
   "name": "043-en",
