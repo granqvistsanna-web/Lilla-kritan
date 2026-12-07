@@ -11676,7 +11676,7 @@
  },
  "034-en": {
   "name": "034-en Christmas Tree (Musen pyntar granen, EN)",
-  "status": "klar",
+  "status": "schemalagd",
   "manus": [
    [
     "01-kritan-ritar",
@@ -11879,7 +11879,9 @@
   "duration": 297.5,
   "rendered": "2026-12-06 19:17 (Samlad commit: nya figurer och rekvisita (ABC Q–Z m.fl.), röster, 072-fixar, EN-rader och YouTube-filer)",
   "file": "avsnitt/034-musen-pyntar-granen/film/avsnitt-034-en.mp4",
-  "approved": 1796674682618
+  "approved": 1796674682618,
+  "publish": "2026-12-17 17:00",
+  "youtube": "https://youtu.be/Lodo65jMeDw"
  },
  "042-en": {
   "name": "042-en",
