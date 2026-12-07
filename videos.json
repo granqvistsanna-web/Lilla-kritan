@@ -7456,8 +7456,10 @@
   "duration": 373.9,
   "rendered": "2026-12-06 19:18 (EN-QA 062, 063, 064, 066, 058, 028: nya Shanny-tagningar för avklippta repliker (11 st), klick tystade (12 st), 063 eng)",
   "file": "avsnitt/063-hosten-i-boken/film/avsnitt-063-en.mp4",
-  "status": "klar",
-  "approved": 1796674682618
+  "status": "schemalagd",
+  "approved": 1796674682618,
+  "publish": "2026-12-22 17:00",
+  "youtube": "https://youtu.be/EhFFp-c2qgE"
  },
  "064-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/064-en-1206-1923.mp4",
