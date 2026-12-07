@@ -4239,7 +4239,7 @@
  },
  "056-en": {
   "name": "Räven går och lägger sig (engelska)",
-  "status": "klar",
+  "status": "schemalagd",
   "manus": [
    [
     "01-kritan-ritar",
@@ -4468,7 +4468,9 @@
   "duration": 250.8,
   "rendered": "2026-12-06 19:23 (056 engelska: QA-fix – rad 37 \"Yes, there! Under the bed!\" (ny Shanny-tagning), nallens hopp 3:18 (kant.js-rutan klipp)",
   "file": "avsnitt/056-raven-gar-och-lagger-sig/film/avsnitt-056-en.mp4",
-  "approved": 1796674682618
+  "approved": 1796674682618,
+  "publish": "2026-12-24 17:00",
+  "youtube": "https://youtu.be/g4KRWSyxbbM"
  },
  "046-en": {
   "name": "Kaninen går till doktorn (engelska)",
