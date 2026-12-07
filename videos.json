@@ -7466,8 +7466,10 @@
   "duration": 368.1,
   "rendered": "2026-12-06 19:24 (EN-QA 062, 063, 064, 066, 058, 028: nya Shanny-tagningar för avklippta repliker (11 st), klick tystade (12 st), 063 eng)",
   "file": "avsnitt/064-vintern-i-boken/film/avsnitt-064-en.mp4",
-  "status": "klar",
-  "approved": 1796674682618
+  "status": "schemalagd",
+  "approved": 1796674682618,
+  "publish": "2026-12-23 09:00",
+  "youtube": "https://youtu.be/o01k6M3g4Dw"
  },
  "028-en": {
   "name": "Leoparden bygger i sanden (engelska)",
