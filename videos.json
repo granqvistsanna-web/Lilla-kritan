@@ -9868,7 +9868,7 @@
  },
  "ABC-a3-en": {
   "name": "Kritans ABC: A (apan är hungrig) (engelska)",
-  "status": "klar",
+  "status": "schemalagd",
   "manus": [
    [
     "p-hej-hej",
@@ -10166,7 +10166,9 @@
   "duration": 273.0,
   "rendered": "2026-12-06 23:20 (recept 3: kritan släpper ner bilen i muren (Which one doesn't start with A? + paus + Ay-ay!), discot på instrumentalen i en bild, nya danssteg)",
   "file": "produktion/youtube/alfabet/abc-a-recept-3/abc-a-recept-3-en.mp4",
-  "approved": 1796674682618
+  "approved": 1796674682618,
+  "publish": "2026-12-26 09:00",
+  "youtube": "https://youtu.be/Yu_LRGg9QeE"
  },
  "ABC-e3-en": {
   "name": "Kritans ABC: E (kompisen vill leka) (engelska)",
