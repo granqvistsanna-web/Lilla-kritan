@@ -12154,7 +12154,7 @@
  },
  "050-en": {
   "name": "050-en",
-  "status": "klar",
+  "status": "schemalagd",
   "manus": [
    [
     "01-kritan-ritar",
@@ -12362,7 +12362,9 @@
   "duration": 230.0,
   "rendered": "2026-12-06 12:37 (--snabb, engelska: Shanny, pauser, ordtider ur whisper)",
   "file": "avsnitt/050-kaninen-bygger-torn/film/avsnitt-050-en.mp4",
-  "approved": 1796674682618
+  "approved": 1796674682618,
+  "publish": "2026-12-21 17:00",
+  "youtube": "https://youtu.be/dHqzXlNMKkA"
  },
  "045-en": {
   "name": "045-en",
