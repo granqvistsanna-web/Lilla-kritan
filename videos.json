@@ -7878,9 +7878,11 @@
   "duration": 200.8,
   "rendered": "2026-12-05 21:45 (Final render (1920): berry chain panda → raccoon → train in the cloud, all scenes rendered in full)",
   "file": "avsnitt/012-bla-mopeden/film/avsnitt-012-en-final.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "012 The Blue Song (EN)",
-  "approved": 1796674682618
+  "approved": 1796674682618,
+  "publish": "2026-12-27 17:00",
+  "youtube": "https://youtu.be/hTargYWOQLs"
  },
  "006-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/006-en-1205-1455.mp4",
