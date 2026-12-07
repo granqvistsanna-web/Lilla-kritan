@@ -2384,9 +2384,10 @@
   "duration": 2341.4,
   "rendered": "2026-12-05 15:11 (Gissa blomman: En gul blomma! (3:28), 065 ny replik och musens hopp, 057 svansen glider ner bakom handfatet (20:33))",
   "file": "produktion/youtube/mix/mix-7/mix-7.mp4",
-  "status": "klar",
+  "status": "live",
   "name": "Mix 7: vår och sommar",
-  "approved": 1796674682618
+  "approved": 1796674682618,
+  "youtube": "https://youtu.be/avJ4rz8Lpqw"
  },
  "012": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/012-1204-1339.mp4",
