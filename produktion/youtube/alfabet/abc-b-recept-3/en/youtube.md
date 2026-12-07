@@ -1,7 +1,7 @@
 # YouTube (engelska) – Crayon's ABC: The Letter B
-Uppladdad 7 dec 2026, schemalagd 16 dec 2026 09:00: https://youtu.be/YKaT2i2_inc
+Uppladdad 7 dec 2026, schemalagd 16 dec 2026 09:00: https://youtu.be/GEaQQVSG_uk (omladdad 7 dec efter fixen av de stilla bilderna; den första uppladdningen https://youtu.be/YKaT2i2_inc är privat)
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `abc-b-recept-3-en.mp4` (4:37, 1920×1080, renderad i molnet 6 dec, godkänd av Sanna 7 dec). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, bokstavsklossen, "Crayon's ABC", "5 min"; samma hjälte som den svenska).
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `abc-b-recept-3-en.mp4` (4:37, 1920×1080, renderad i molnet 6 dec, godkänd av Sanna 7 dec; de två stilla bilderna (0:45, 1:31) fixade 7 dec på Sannas ja, bara de bitarna renderade om och inskarvade, den gamla filmen i `aldre/abc-b-recept-3-en-fore-stillfix.mp4`). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, bokstavsklossen, "Crayon's ABC", "5 min"; samma hjälte som den svenska).
 
 Shanny berättar, Clara säger bokstaven, discot går på instrumentalen (ingen engelsk sång, `kanal-en/abc-en.md`). Kapitlen är mätta med whisper (large-v3-turbo) på filmen 7 dec 2026, alla minst 10 s.
 

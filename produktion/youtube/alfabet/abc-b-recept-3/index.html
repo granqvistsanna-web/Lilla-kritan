@@ -438,8 +438,12 @@ bjorn.levande.push([t + 0.1, 'vinka', t + 0.5 + D['n-hej-bjornen'] + 0.4]); t = 
 
 // 3. Viljan: björnen vill leka men har inget att leka med. Närbild, uttrycket först och sedan Malin. Sedan frågan som kritan svarar på.
 { const t0 = t + 0.3; kamTill(t0, KOMPIS[0] + 60, KOMPIS[1] - 40, 1.7, 0.8);
-  kanner(t0 + 0.3, t0 + 1.0 + D['n-vill-leka'] + 0.6, 'ledsen', 'blyg');
+  if (EN) { const a = t0 + 1.0;   // engelska (7/12, som D): ingen stilla bild på "Aww. Do you want to play?" (3,2 s, qa 45,6 s): tittar åt sidan på "Aww.",
+    bjorn.levande.push([t0 + 0.3, 'titta', a + 1.0, 'nyfiken', { rikt: 1, bada: 1 }]);   // sedan lyser den upp, hoppar till och brummar på "play?": ja!
+    kanner(a + 1.1, a + D['n-vill-leka'] + 0.2, 'jatteglad', 'hurra'); bjorn.hopp.push(a + 1.75); fxf(a + 1.8, BRUM(2), 0.8, { langd: 1.2, fade: 0.3 }); }
+  else kanner(t0 + 0.3, t0 + 1.0 + D['n-vill-leka'] + 0.6, 'ledsen', 'blyg');
   t = sag(t0 + 1.0, 'n-vill-leka') + 0.4;
+  if (EN) kanner(t - 0.1, t + D['n-inget-att-leka'] + 0.6, 'ledsen', 'blyg');   // "But there's nothing to play with.": ledsen igen
   t = sag(t, 'n-inget-att-leka') + 0.6;   // samma närbild, björnen är fortfarande blyg
   kamTill(t, 960, 540, 1, 1.0);
   KVISA.push(t + 0.2);   // Sanna 2026-11-21 (0:49): kritan kommer fram när Malin pratar med den och står kvar tills den ritar
@@ -472,7 +476,9 @@ bjorn.levande.push([t + 0.1, 'vinka', t + 0.5 + D['n-hej-bjornen'] + 0.4]); t = 
   sag(u + 0.7, 'p-hej-da-kon'); t = ut1 + 0.2; }
 
 // 5. Ord 2: bollen. Björnen tittar nyfiket medan kritan ritar och blir jätteglad på svaret.
-t = sag(t + 0.2, 'p-engang');
+if (EN) { const e = t + 0.2; bjorn.levande.push([e + 0.2, 'nicka']); fxf(e + 0.35, BRUM(4), 0.7, { langd: 1.2, fade: 0.3 }); }   // engelska (7/12): ingen stilla bild
+t = sag(t + 0.2, 'p-engang');   // på "Let's try again! Something to play with …" (3,5 s, qa 91,2 s): björnen nickar och brummar, sedan lutar den sig nyfiket fram
+if (EN) kanner(t + 0.4, t + 0.3 + D['n-nagot-pa-b'] + 0.6, 'nyfiken', 'lutaH');
 t = sag(t + 0.3, 'n-nagot-pa-b') - 0.2;
 kanner(t + 0.8, t + 5, 'nyfiken', 'lutaH');
 gissning(boll, 'studsa', 'gunga', 1.6); fx(boll.svar + 0.4, 'studs', 0.6); fx(boll.svar + 0.9, 'studs', 0.4);
