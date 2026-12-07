@@ -2257,7 +2257,7 @@
   "duration": 116.4,
   "rendered": "2026-12-02 07:29 (ny badanka-replik (v4), inget Där!/Den passar!, raskare (137→116 s))",
   "file": "produktion/youtube/pussel/pussel-mix-6.mp4",
-  "status": "klar",
+  "status": "live",
   "name": "Pussel Mix 6: prov på glassen",
   "stills": [
    {
@@ -2293,7 +2293,7 @@
   "duration": 112.1,
   "rendered": "2026-12-02 07:29 (inget Där!/Den passar!, raskare (133→112 s))",
   "file": "produktion/youtube/pussel/pussel-mix-6b.mp4",
-  "status": "klar",
+  "status": "live",
   "name": "Pussel Mix 6b: vattenkannan, glassen, vanten",
   "approved": 1795898296714
  },
