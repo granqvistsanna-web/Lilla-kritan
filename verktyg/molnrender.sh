@@ -24,7 +24,7 @@ TRE=(); grep -rqE 'three-rum|popupbok' "$SCEN" "$R" 2>/dev/null && TRE=(produkti
 ANDRAT=$(git diff --name-only "origin/$GREN" -- "$AVSNITT/scener" "$AVSNITT/storyboard/*.mjs" "$AVSNITT/storyboard/*.js" verktyg assets "${TRE[@]+"${TRE[@]}"}" | grep -E '^avsnitt/|\.(png|jpe?g|json|m?js)$' || true)
 # assets/<typ>/<namn>/… räknas bara om <namn> står i scenens kod (scenmappen, render.mjs, grannarnas .js/.mjs och verktyg/*.js), så att
 # ett annat avsnitts ocommittade rekvisita inte stoppar scenen (ABC A stoppades av 075:s ko-fyra, Sanna 2026-12-06: "narrow the check").
-KOD=("$SCEN" "$R" $(ls "$(dirname "$SCEN")"/*.js "$(dirname "$SCEN")"/*.mjs verktyg/*.js 2>/dev/null))
+KOD=("$SCEN" "$R" $(ls "$(dirname "$SCEN")"/*.js "$(dirname "$SCEN")"/*.mjs verktyg/*.js 2>/dev/null || true))
 namn() { case $1 in (assets/*/*/*) cut -d/ -f3 <<<"$1";; (assets/*) basename "${1%.*}";; (*) echo "$1";; esac; }
 ANVANDS=" "; for n in $(while read -r f; do [ -n "$f" ] && namn "$f"; done <<<"$ANDRAT" | sort -u); do
   case $n in (*/*) ANVANDS+="$n "; continue;; esac   # avsnitt/… och verktyg/… räknas alltid
