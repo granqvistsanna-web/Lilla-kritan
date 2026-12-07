@@ -1,4 +1,5 @@
 # YouTube (engelska) – Avsnitt 019 Pink Is My Favorite Color
+Uploaded 7 Dec 2026, scheduled 26 Dec 2026 17:00: https://youtu.be/7CSA7Usg9Q8
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-019-en.mp4` (3:27, 5 dec 2026, med prenumerera-kortet sist). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman).
 

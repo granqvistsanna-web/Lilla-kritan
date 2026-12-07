@@ -456,6 +456,7 @@ apa.levande.push([t + 0.1, 'vinka', t + 0.5 + D['n-hej-apan'] + 0.4]); t = sag(t
 { const t0 = t + 0.3; kamTill(t0, KOMPIS[0] + 60, KOMPIS[1] - 40, 1.7, 0.8);
   fx(t0 + 0.6, 'kurr', 1.0);
   kanner(t0 + 0.8, t0 + 1.4 + D['n-vad-later'] + 0.3, 'forvanad', 'magen'); apa.hopp.push(t0 + 0.85);
+  if (EN) { const m = t0 + 1.4 + D['n-vad-later'] * 0.6; apa.hopp.push(m); fx(m - 0.1, 'kurr', 0.4); }   // engelska (7/12): ingen stilla bild på "Is that your tummy rumbling?" (qa 45,7 s): magen kurrar en gång till
   t = sag(t0 + 1.4, 'n-vad-later') + 0.3;
   kanner(t, t + 0.3 + D['n-hungrig'] + 0.6, 'ledsen', 'magen'); fx(t + 0.1, 'kurr', 0.6);
   t = sag(t + 0.3, 'n-hungrig') + 0.6;
@@ -466,6 +467,7 @@ apa.levande.push([t + 0.1, 'vinka', t + 0.5 + D['n-hej-apan'] + 0.4]); t = sag(t
   kanner(t, t + 1.5 + D['n-vad-sa-du'] + 0.5, 'nyfiken', 'lutaH');
   kamTill(t - 0.2, KOMPIS[0] + 140, KOMPIS[1] - 40, 1.5, 0.9);   // närmare medan apan viskar och nickar (F)
   fxf(t + 0.35, APAL(1), 0.7, { langd: 1.0, fade: 0.3 }); apa.hopp.push(t + 0.4);   // apan "viskar" först, sedan frågar Malin (Sanna 2026-11-22, 0:50)
+  if (EN) { const m = t + 1.5 + D['n-vad-sa-du'] * 0.55; apa.hopp.push(m); fxf(m + 0.05, APAL(1), 0.5, { langd: 1.0, fade: 0.3 }); }   // engelska (7/12, qa 57,4 s): alligatorn viskar igen
   t = sag(t + 1.5, 'n-vad-sa-du') + 0.4;
   t = sag(t, 'n-maste-a'); apa.levande.push([t, 'nicka']); fxf(t + 0.15, APAL(4), 0.8, { langd: 1.2, fade: 0.3 });
   t += 0.9; kamTill(t - 0.1, 960, 540, 1, 0.9);   // ut igen till kritan
@@ -504,9 +506,17 @@ const VID_FOTTERNA = [610, 862, 0.4];
 //   // framför apans högra fot (nederkanten 862 + 238 · 0,4 = 957)
 const MUNNEN = [KOMPIS[0], 668, 0.001];
 //   // apans mun (riggens y ca 470, i teckningens mått −33)
+if (EN) {   // engelska (7/12, qa 116,9 s): äpplet rullar PÅ "Here it comes. Roll, roll, roll!", inte före (då stod bilden still under repliken). Samma tider som förut.
+  const t0 = t + 0.3, s = t0 + 2.0, L = D['n-apelsinen-rullar'];
+  apelsin.levande.push([t0 + 0.4, 'vicka']); apa.hopp.push(t0 + 1.0); fxf(t0 + 1.05, APAL(2), 0.6, { langd: 1.2, fade: 0.3 });   // äpplet vickar, alligatorn hoppar till: mums!
+  const t1 = flytta(apelsin, s + 0.8, ...VID_FOTTERNA, Math.max(1.4, L - 0.6)); apelsin.levande.push([s + 0.8, 'rullar', t1]); fxf(s + 0.8, 'rull/rull-1', 0.7, { langd: Math.max(1.4, L - 0.6), fade: 0.4 });
+  kanner(t1 - 0.3, t1 + 0.9, 'forvanad'); apa.hopp.push(t1 + 0.05); apelsin.hopp.push(t1 + 0.05);   // reaktionsslaget när det är framme
+  t = sag(s, 'n-apelsinen-rullar') + 0.2;
+} else {
 { const t0 = t + 0.3; t = flytta(apelsin, t0, ...VID_FOTTERNA, 1.6); apelsin.levande.push([t0, 'rullar', t]); fxf(t0, 'rull/rull-1', 0.7, { langd: 1.6, fade: 0.4 }); }
 kanner(t - 0.3, t + 0.4 + D['n-apelsinen-rullar'] + 0.3, 'forvanad'); apa.hopp.push(t + 0.05); apelsin.hopp.push(t + 0.05);   // reaktionsslaget
 t = sag(t + 0.4, 'n-apelsinen-rullar') + 0.2;
+}
 t = sag(t, 'n-varsagod') + 0.3;
 t = flytta(apelsin, t, ...MUNNEN, 0.6); fx(t - 0.5, 'swoosh', 0.3);
 kanner(t - 0.2, t + 1.8, 'mums'); fxf(t, 'mums/mums-1', 0.9, { langd: 1.6, fade: 0.3 }); apa.hopp.push(t + 0.1, t + 0.7);
@@ -546,6 +556,7 @@ t = flytta(ananas, t, ...MUNNEN, 0.6); fx(t - 0.5, 'swoosh', 0.3);
 kanner(t - 0.2, t + 1.8, 'mums'); fxf(t, 'mums/mums-2', 0.9, { langd: 1.6, fade: 0.3 }); apa.hopp.push(t + 0.1, t + 0.7);
 t = sag(t + 0.5, 'n-mums') + 0.4;
 }
+if (EN) { const m = t + 0.4 + D['n-matt'] * 0.55; apa.hopp.push(m); fxf(m + 0.05, APAL(2), 0.6, { langd: 1.2, fade: 0.3 }); }   // engelska (7/12, qa 156,7 s): ett glatt skutt på "What a happy alligator!"
 apa.levande.push([t + 0.1, 'reagera', t + 0.4 + D['n-matt'] + 0.3, 'glad', 'magen']); t = sag(t + 0.4, 'n-matt');
 t = narbild(t + 0.3, { ansikte: 'jatteglad', pose: 'hurra', ljud: 2 });
 // 7. "Nu leker vi!" Tre bildklossar poppar fram mitt på golvet, och var och en hoppar in på sin platta. Sedan som förut:

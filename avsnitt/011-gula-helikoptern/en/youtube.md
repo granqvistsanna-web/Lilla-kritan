@@ -1,4 +1,5 @@
 # YouTube (engelska) – Avsnitt 011 The Yellow Song
+Uploaded 7 Dec 2026, scheduled 25 Dec 2026 17:00: https://youtu.be/73jhTv_wBY4
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-011-en.mp4` (4:09, 5 dec 2026, med prenumerera-kortet sist). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman).
 
