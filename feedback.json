@@ -18620,9 +18620,10 @@
   "sec": 111,
   "tags": [],
   "note": "imrpoev animation of pulling skottkärra and slower walk",
-  "fixed": false,
+  "fixed": true,
   "at": 1796672183437,
-  "render": "2026-12-07 20:09 (Fix 5: En bok! / Titta, en bondgård!, grisen vill ha fler äpplen (trädet vickar, äpplena faller och rullar till grisen, regn av äpplen), hönan lägger tre ägg och tre kycklingar kläcks med skalet som hatt)"
+  "render": "2026-12-07 20:09 (Fix 5: En bok! / Titta, en bondgård!, grisen vill ha fler äpplen (trädet vickar, äpplena faller och rullar till grisen, regn av äpplen), hönan lägger tre ägg och tre kycklingar kläcks med skalet som hatt)",
+  "fixedAt": 1796677185848
  },
  "o8r1i7vu96mxdo8g5z": {
   "ep": "075",
