@@ -1,0 +1,16 @@
+01-hej-musen  [happy] Hej musen!
+02-ett-agg  [surprised] Oj! Ett ägg!
+03-var-kommer-agget-ifran  [curious] Var kommer ägget ifrån?
+04-dar-ar-boet  [happy] Där är boet!
+05-rullat-ur-boet  [warm] Ägget har rullat ur boet.
+06-musen-nar-inte-upp  [warm] Musen når inte upp.
+07-ska-kritan-rita-stege  [curious] Ska kritan rita en stege?
+08-forsiktigt-kliv  [warm] Försiktigt … kliv … kliv … kliv!
+09-tillbaka-i-boet  [happy] Där! Ägget är tillbaka i boet.
+10-hur-manga-agg  [curious] Hur många ägg ligger i boet?
+11-tre-agg  [happy] Tre ägg!
+12-en-liten-fagel  [surprised] Oj! En liten fågel!
+13-en-mossa  [happy] Ha ha! Den lilla fågeln har en mössa!
+14-tre-sma-faglar  [happy] Tre små fåglar!
+15-dar-kommer-fagelmamman  [warm] Där kommer fågelmamman!
+16-hej-da-faglarna  [happy] Hej då, fåglarna!

@@ -3,6 +3,8 @@
 
   python3 verktyg/eleven-repliker.py <rost.txt> <utmapp> [--rost VOICE_ID] [--sprak en] [--bara 19,22]
 
+Rösten följer språket om --rost saknas: --sprak sv ger Malin, annars Shanny (standardspråket är en, för de engelska avsnitten).
+
 rost.txt: "filnamn  [tagg] Text" per rad (som rost*.txt). Grannarnas text skickas med som previous_text/next_text,
 så att tonen hänger ihop som i en hel tagning. eleven_v4, stability 0,5, similarity 0,75 (som Malin).
 Varje fil: tystnad < −60 dB bort (0,05 s kvar före, 0,15 s efter), toppen −3 dBFS, m4a. Befintliga filer skrivs över.
@@ -15,7 +17,9 @@ MODELL = os.path.expanduser('~/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin')
 a = sys.argv[1:]
 opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
 rost_txt, ut = a[0], a[1]
-ROST, SPRAK, BARA = opt('--rost', 'qlnUbSLa6XkXV9pK52QP'), opt('--sprak', 'en'), opt('--bara')
+SPRAK, BARA = opt('--sprak', 'en'), opt('--bara')
+ROST = opt('--rost', 'zyfJspwEDo0sxPeFmtsn' if SPRAK == 'sv' else 'qlnUbSLa6XkXV9pK52QP')   # sv = Malin, annars Shanny (7/12: sv spelades in med Shanny)
+print(f'röst {ROST}, språk {SPRAK}', flush=True)
 nyckel = os.environ.get('ELEVENLABS_API_KEY') or re.findall(r"^export ELEVENLABS_API_KEY=['\"]?([^'\"\n]+)", open(os.path.expanduser('~/.zshrc')).read(), re.M)[-1]
 rader = [re.match(r'(\S+)\s+(.+)', l.strip()).groups() for l in open(rost_txt) if l.strip()]
 ren = lambda t: re.sub(r'\[[^\]]*\]\s*', '', t)   # grannarnas text utan taggar

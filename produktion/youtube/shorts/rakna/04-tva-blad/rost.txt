@@ -1,0 +1,12 @@
+01-hej-grodan  [happy] Hej grodan!
+02-titta-ankungen  [happy] Titta! Ankungen!
+03-vill-du-hoppa  [curious] Vill du hoppa till ankungen?
+04-for-langt  [surprised] Oj! Det är för långt att hoppa.
+05-ska-kritan-rita-blad  [curious] Ska kritan rita näckrosblad?
+06-tva-nackrosblad  [happy] Två näckrosblad!
+07-hopp  [happy] Hopp!
+08-bladet-flyter  [surprised] Oj! Bladet flyter iväg!
+09-ankungen-puttar  [happy] Ankungen puttar tillbaka bladet!
+10-tack-ankungen  [warm] Tack, ankungen!
+11-tva-blad-tva-kompisar  [happy] Två näckrosblad och två kompisar!
+12-hej-da-alla  [warm] Hej då, ankungen! Hej då, grodan!

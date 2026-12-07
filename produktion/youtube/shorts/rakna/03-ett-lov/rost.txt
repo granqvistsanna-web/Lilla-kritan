@@ -1,0 +1,25 @@
+01-hej-raven  [happy] Hej räven!
+14-droppe-pa-nosen  [surprised] Oj! En droppe på nosen!
+15-nu-regnar-det  [warm] Nu regnar det. Dropp, dropp, dropp.
+02-raven-blir-blot  [warm] Räven blir blöt.
+03-for-litet  [happy] Ha ha! Det lövet är för litet.
+16-vad-sa-du  [curious] Vad sa du?
+04-ett-stort-lov-fraga  [curious] Ett stort löv?
+17-bra-ide  [happy] Ja, bra idé!
+18-ett  [warm] Ett.
+05-ett-stort-lov  [happy] Ett stort löv!
+19-tack-kritan  [warm] Tack, kritan!
+06-lov-som-paraply  [happy] Ett löv som paraply!
+07-lovet-blaste-bort  [surprised] Oj! Lövet blåste bort!
+08-var-ar-lovet  [curious] Var är lövet?
+09-ser-du-lovet  [curious] Ser du lövet?
+10-dar-ar-det-i-svansen  [happy] Där är det! I svansen!
+20-vem-ar-det  [surprised] Oj, vem är det?
+21-hej-ekorren  [warm] Hej, ekorren!
+11-ekorren-ocksa-blot  [warm] Ekorren är också blöt.
+22-varsagod-ekorren  [warm] Varsågod, ekorren!
+12-bada-torra  [happy] Nu är båda torra.
+13-ett-ekollon  [happy] Ett ekollon!
+23-nu-slutar-regnet  [warm] Nu slutar regnet. Titta, där kommer solen.
+24-hejda-ekorren  [happy] Hej då, ekorren!
+25-och-hejda-raven  [warm] Och hej då, räven! Vi ses!
