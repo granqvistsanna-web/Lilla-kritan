@@ -51,6 +51,11 @@ Egna uppladdningar på **Tiny Crayon TV**. YouTubes flerspråkiga ljudspår (eng
 | 042 Hunden går på pottan (Christmas Potty) | klar (5:08), slutrenderad i molnet 6 dec, godkänd 6 dec, QA ren | `miniatyr-strimma-en.png` ("Christmas Potty!", 5 min) | ✅ klar 7 dec (kapitel mätta på slutfilmen) | 📅 15 dec 17:00, https://youtu.be/XiKEpjekE1I |
 | ABC B (Crayon's ABC: The Letter B) | klar (4:37), molnet 6 dec, godkänd 7 dec; de två stilla bilderna (0:45, 1:31) fixade 7 dec, QA ren | `alfabet/abc-b-recept-3/thumbnail/miniatyr-strimma-en.png` | ✅ `abc-b-recept-3/en/youtube.md` 7 dec | 📅 16 dec 09:00, https://youtu.be/GEaQQVSG_uk (första uppladdningen YKaT2i2_inc privat) |
 | ABC D (Crayon's ABC: The Letter D) | klar (4:34), molnet 6 dec, godkänd 7 dec, QA ren | `alfabet/abc-d-recept-3/thumbnail/miniatyr-strimma-en.png` | ✅ `abc-d-recept-3/en/youtube.md` 7 dec | 📅 16 dec 17:00, https://youtu.be/7ZwqjMQoI3A |
+| 033 Borsta tänderna med dinosaurier (Brush Your Teeth with Dinosaurs) | klar, QA genomgången | se `en/youtube.md` | ✅ 7–8 dec (sessionen en-jul-a) | 📅 17 dec 09:00, https://youtu.be/a72-ZAC9Fpg |
+| 034 (Christmas Tree) | klar, QA genomgången | se `en/youtube.md` | ✅ 7–8 dec (sessionen en-jul-a) | 📅 17 dec 17:00, https://youtu.be/Lodo65jMeDw |
+| 035 (Christmas Presents) | klar, QA genomgången | se `en/youtube.md` | ✅ 7–8 dec (sessionen en-jul-a) | 📅 18 dec 09:00, https://youtu.be/x1M992JqGRc |
+| 036 (Christmas Dinner) | klar, QA genomgången | se `en/youtube.md` | ✅ 7–8 dec (sessionen en-jul-a) | 📅 18 dec 17:00, https://youtu.be/pUV1dDQnZ5A |
+| 041 (Warm Bath) | klar, QA genomgången | se `en/youtube.md` | ✅ 7–8 dec (sessionen en-jul-a) | 📅 19 dec 09:00, https://youtu.be/oXKGuNs_C7o |
 | 043 Grisen matar fåglarna (Feed the Birds) | klar, slutrenderad i molnet, QA ren | se `en/youtube.md` | ✅ 7–8 dec (sessionen en-jul-b) | 📅 19 dec 17:00, https://youtu.be/3qc0XOCnQQw |
 | 044 Katten gör en snögubbe (Christmas Snowman) | klar, slutrenderad i molnet, QA ren | se `en/youtube.md` | ✅ 7–8 dec (sessionen en-jul-b) | 📅 20 dec 09:00, https://youtu.be/jKu2j8TiPOY |
 | 045 Lammet bakar pepparkakor (Christmas Cookies) | klar, slutrenderad i molnet, QA ren | se `en/youtube.md` | ✅ 7–8 dec (sessionen en-jul-b) | 📅 20 dec 17:00, https://youtu.be/UiUQxcTAO_4 |
