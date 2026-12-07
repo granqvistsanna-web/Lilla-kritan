@@ -6,7 +6,7 @@ Ett litet runt fågelbo av bruna kvistar i krita (`#8A5A3A` med ljusare `#B07A4E
 
 **Urklippet:** `cut/fagelbo.png` (888 × 599), kant 7 px (ca 1 % av höjden). **Kontur för kritan:** `cut/fagelbo-kontur.json` (`kontur.py --krymp 9`). Detaljstreck: kanten, gropen och två kvistar framtill.
 
-Används i: 073 Kaninen och stjärnorna i boken.
+Används i: 073 Kaninen och stjärnorna i boken. Kritans ABC: N (recept 3), engelska: nyckelpigan gömmer sig i boet på sin kloss (*nest*).
 
 **Bild (2026-12-05, Google Flow, Nano Banana, 0 krediter, 1:1, bild 1 = `produktion/three-rum/popupbok/bilder/sol-bok.png`, bild 2 = `stjarna-gul/cut/stjarna-gul.png`):** fyra tagningar i `original/fagelbo-v1…4.jpeg`, sida vid sida i `original/jamforelse.jpg`. **Vald: tagning 4** (Sanna 2026-12-05, *"Tagning 4"*). Urklippt med `verktyg/egen_kant.py`, kanten med `tunn_kant.py 7`.
 

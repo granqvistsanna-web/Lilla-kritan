@@ -27,7 +27,15 @@ const ell = (cx, cy, rx, ry) => `M${cx} ${cy - ry} C${cx + rx * .55} ${cy - ry} 
 const render = navigator.webdriver;
 // Datorrösten ligger kvar i platshallare/.
 const ROST = 'assets/ljud/roster/alfabet/abc-n-recept-3';
-const fil = n => `${ROST}/${n}.m4a`;
+// Engelska versionen (Tiny Crayon TV, 2026-12-07, efter L): index.html?en (render.mjs --en → abc-n-recept-3-en.mp4). Shanny (eleven_v4, en fil per replik,
+// en/rost.txt) i abc-n-recept-3-en/, de delade raderna ur abc-en-fast/ (EN_FAST), bokstavens toner (x-*) Clara. Inget av orden börjar på N på engelska, så
+// (Sanna 2026-12-07) nyckelpigan och nyckeln är kvar men räknas inte, nallen blir ett halsband (necklace, rekvisita/halsband-abc), en nöt (nut, E:s ekollon)
+// kommer också upp ur kistan och tar nyckelns kloss, och nyckelpigan gömmer sig i ett fågelbo (nest) på sin kloss i leken (som G:s paket). Utan ?en är allt som förut.
+const EN = new URLSearchParams(location.search).has('en');
+const EN_FAST = new Set(['p-hej-hej', 'p-kritan-ritar', 'n-ja-vad-kul', 'n-vad-ritar-nu', 'p-hmm', 'p-vem', 'p-vad-blir', 'n-nu-ritar', 'n-busiga',
+  'p-engang', 'p-nuleker', 'n-titta-noga-1', 'n-dar-ar-den', 'p-entill', 'p-vilken', 'p-nu-dansar', 'p-hej-da-slut']);   // = abc-en-fast/rost.txt (n-kan-du-kritan är N:s egen, som G)
+const EN_SOM = { 'p-hej-hej-kort': 'p-hej-hej' };   // N:s namn → abc-en-fast
+const fil = n => { if (!EN) return `${ROST}/${n}.m4a`; const f = EN_SOM[n] ?? n; return `assets/ljud/roster/alfabet/${EN_FAST.has(f) ? 'abc-en-fast' : 'abc-n-recept-3-en'}/${f}.m4a`; };
 const effekt = n => `assets/ljud/effekter/${n}/${n}-${n === 'jippi' ? 4 : 1}.m4a`;   // jippi-1 börjar mitt i ordet (hördes avklippt, Sanna 2026-11-30), jippi-4 är hel
 const langd = async (f, reserv) => {   // m4a-längden ur mvhd, som i gissa.js
   const r = await fetch('/' + f).catch(() => null); if (!r?.ok) return reserv;
@@ -80,6 +88,10 @@ const SAKER = {
       ['hal', ny(ell(228, 230, 89, 94)), '#B07A12', 12, 0.6],
       ['tander', ny('M760 296 L760 372 M868 296 L868 376'), '#B07A12', 12, 0.5]] },
 };
+if (EN) {   // engelska: nallen blir halsbandet (rekvisita/halsband-abc, 747 × 917, hålet genomskinligt) och nöten (ekollonet ur E) kommer upp efter det; ingen av dem ritas
+  Object.assign(SAKER.nalle, { bild: passa('halsband-abc/cut/halsband-abc', 747, 917, 0, 917, 300), ogon: [], platta: ['#B9A3DB', 100, 380, -0.06] });
+  SAKER.not = { platta: ['#8FC9E8', 155, 250, 0.08], fraga: 'p-vad-blir', lang: 'p-not', berom: 'p-ocksa-not', bild: passa('ekollon/cut/ekollon', 681, 874, 0, 874, 190), skuggaB: 80, streck: [] };
+}
 const RIGG_SKALA = NQ;
 
 // ---------- scenen ----------
@@ -177,12 +189,20 @@ const klippGrupp = (s, id) => { const w = el('g', {}); s.o.before(w); w.appendCh
   s.klipp = el('rect', { x: -2000, y: -2000, width: 6000, height: 6000 }, el('clipPath', { id, clipPathUnits: 'userSpaceOnUse' }, defs)); s.klippId = id; };
 klippGrupp(nalle, 'k-nalle'); klippGrupp(nyckel, 'k-nyckel');
 nalle.wrap.before(kistaBak); nalle.wrap.after(kistaFram);
+const not = SAKER.not;   // bara engelska: nöten ligger också i kistan, klippt vid kanten tills den hoppar ut (NOT_UPP)
+if (EN) { klippGrupp(not, 'k-not'); kistaFram.before(not.wrap); }
+const ORD2 = EN ? not : nyckel;   // ord 2 i leken, muren och discot
 const kistaLock = el('g', {}, kistaBak);
 await bildEl('kista/cut/kista-lock', 732, 600, `translate(${KX0} ${KY0}) scale(${KQ})`, kistaLock);
 const kistaInne = el('rect', { x: KX0 + 24 * KQ, width: (717 - 34) * KQ, rx: 6, fill: '#24496B' }, kistaBak);
 await bildEl('kista/cut/kista-kropp', 732, 600, `translate(${KX0} ${KY0}) scale(${KQ})`, kistaFram);
 const kistaKant = el('line', { x1: KX0 + 18 * KQ, x2: KX0 + 713 * KQ, y1: KANT - 1, y2: KANT - 1, stroke: '#fff', 'stroke-width': 7, 'stroke-linecap': 'round' }, kistaFram);
-const kistaSkugga = el('ellipse', { fill: 'url(#sakskugga-g)', rx: 300, ry: 46, cy: GOLVF0 - 4 }, document.getElementById('sakskuggor'));
+// Engelska: fågelboet (rekvisita/fagelbo, färgytan x 21–868, y 20–580) poppar fram på nyckelpigans platta framför hennes nedre halva, så att huvudet
+// syns över kanten (som G:s paket, men nyckelpigan syns). I plattans mått: 470 brett, nederkanten 290 (fötterna står på 250).
+let REDE_T = 1e9;
+const rede = el('g', { style: 'display:none' }, sakerG);
+if (EN) await bildEl('fagelbo/cut/fagelbo', 888, 599, `translate(-235 ${290 - 560 * 470 / 847}) scale(${470 / 847}) translate(-21 -20)`, el('g', { filter: 'url(#boil)' }, rede));
+const kistaSkugga = el('ellipse',{ fill: 'url(#sakskugga-g)', rx: 300, ry: 46, cy: GOLVF0 - 4 }, document.getElementById('sakskuggor'));
 // lägen (scenens px; nallens och nyckelns y är teckningens ankare, nederkanten 250 · skalan under)
 const KOMPIS = [520, 700, 0.95], LYFT_P = [578, 700, 0.95], BAKAT_P = [380, 700, 0.95], KRAM_P = [440, 700, 0.95];   // nyckelpigans fötter på 939
 const NALLE_Y = { inne: KANT + 145, oron: KANT + 82, uppe: KANT - 252 }, NALLE_P = [720, GOLVF0 - 250, 1];   // inne: helt under kanten; oron: öronen över den
@@ -201,7 +221,7 @@ const A_DRAG = [...bit([-175, 255], [-175, -255], 9), ...bit([-175, -255], [175,
 const bage2 = (cx, cy, r) => { const p = Array.from({ length: 13 }, (_, i) => { const a = Math.PI * (1 + i / 12); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }); return p.slice(1).map((q, i) => [p[i], q]); };
 const GEMEN = [...bit([-95, -65], [-95, 255], 6), ...bage2(0, 10, 95), ...bit([95, 10], [95, 255], 5)];
 const HUVUD_M = [-175, -150, 38, 40], HUVUD_G = [-95, 20, 28, 32];
-const BILDKLOSS = ['nyckelpiga', 'nyckel', 'nalle', 'bil'];
+const BILDKLOSS = ['nyckelpiga', EN ? 'not' : 'nyckel', 'nalle', 'bil'];
 const K = await bokstavsklossar(document.getElementById('klossar'), [{ fram: 'N', farg: A_ROD, drag: A_DRAG, rund: 0.12, platta: A_ROD, skala: A_SKALA, klister: true, bubbla: true, djup: 0.02 },
   ...BILDKLOSS.map(n => ({ platta: SAKER[n].platta[0], bakgrund: SAKER[n].platta[4], rund: 0.12, tra: 'mer' }))]);
 BILDKLOSS.forEach((n, i) => { SAKER[n].ki = i + 1; SAKER[n].snett = SAKER[n].platta[3]; });
@@ -271,9 +291,16 @@ const TAL = {
   'p-n-n-nyckel': 'N, n, nyckel!',
   'p-n-n-nalle': 'N, n, nalle!',
 };
+if (EN) {   // engelska texterna (rader.json, QA) ur rost-filerna; nöten, fågelboet och "Something else!" finns bara på engelska
+  Object.assign(TAL, { 'n-en-till': '', 'p-not': '', 'p-ocksa-not': '', 'n-rede': '', 'p-ocksa-rede': '', 'p-rede': '' });
+  for (const f of ['abc-en-fast/rost.txt', 'abc-n-recept-3/en/rost.txt'])
+    for (const [, n, x] of (await (await fetch(`/produktion/youtube/alfabet/${f}`)).text()).matchAll(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/gm))
+      for (const k of [n, ...Object.keys(EN_SOM).filter(k => EN_SOM[k] === n)]) if (k in TAL) TAL[k] = x;
+  Object.assign(TAL, { 'x-glad': 'En!', 'x-halsar': 'En-en!', 'x-ja': 'En! En!', 'x-nej': 'En-en!', 'x-undrar': 'En?', 'x-hejda': 'En! En!' });   // Clara
+}
 const D = Object.fromEntries(await Promise.all(Object.keys(TAL).map(async n => [n, await langd(fil(n), 1.5)])));
 // Talnivåns avvikelse från medianen (dB, mätt 2026-11-30): tysta repliker lyfts och starka sänks. Filerna är orörda; render.mjs har toppbegränsare.
-const LYFT_DB = { 'p-hmm': 6.0, 'p-vad-blir': 6.0, 'p-bil': 5.1, 'n-vad-i-ladan': 4.6, 'n-vad-sa-du': 4.6, 'n-maste-n': 4.2, 'n-kramar': 3.7, 'n-var-ar-nyckelpigan': 3.7,
+const LYFT_DB = EN ? {} : { 'p-hmm': 6.0, 'p-vad-blir': 6.0, 'p-bil': 5.1, 'n-vad-i-ladan': 4.6, 'n-vad-sa-du': 4.6, 'n-maste-n': 4.2, 'n-kramar': 3.7, 'n-var-ar-nyckelpigan': 3.7,
   'n-tre-pa-n': 3.6, 'n-vad-ritar-nu': 3.4, 'p-bil-inte': 3.4, 'n-mjuk-nalle': 3.3, 'n-nagon-dar': 3.1, 'p-vem': 3.1, 'n-ja-vad-kul': -3.9 };   // mätt 2026-12-05 mot medianen −19,9 (p-hmm: kort, taket 6)
 const LJUD = [], sag = (t, n) => (LJUD.push({ t, fil: fil(n), vol: 2.5 * 10 ** ((LYFT_DB[n] ?? 0) / 20), tal: TAL[n] }), t + D[n]);
 const sagE = (u, n, paus = 0.3) => { A.mun.push([u, u + D[n]]); sag(u, n); return u + D[n] + paus; };   // C-märket säger något: munnen rör sig
@@ -281,7 +308,7 @@ const fx = (t, n, vol = 0.8, mer = {}) => LJUD.push({ t, fil: effekt(n), vol, ..
 // sakernas egna ljud (Sanna 2026-11-19: "more sound effects from the things"): efter ordet, när klossen snurrar i dansen, björnens brum i närbilderna
 const fxf = (t, p, vol = 0.8, mer = {}) => LJUD.push({ t, fil: `assets/ljud/effekter/${p}.m4a`, vol, ...mer });
 const BRUM = k => `fniss/fniss-${(k - 1) % 8 + 1}`;   // nyckelpigans fniss (1–8; namnet BRUM är kvar från B)
-const LAT = { nyckelpiga: ['surr/surr-1', 0.5], bil: ['tuta-tut/tuta-tut-1', 0.6], nyckel: ['lampa-klick/lampa-klick-1', 0.7], nalle: ['brum-gullig/brum-gullig-1', 0.7] };
+const LAT = { nyckelpiga: ['surr/surr-1', 0.5], bil: ['tuta-tut/tuta-tut-1', 0.6], nyckel: ['lampa-klick/lampa-klick-1', 0.7], nalle: EN ? ['glitter/glitter-2', 0.6] : ['brum-gullig/brum-gullig-1', 0.7], not: ['klonk/klonk-1', 0.6] };   // engelska: halsbandet glittrar, nöten klonkar
 const latFx = (s, t, langd = 0.85) => { const [p, v] = LAT[s.namn]; fxf(t, p, v, { langd, fade: 0.25 }); };
 const TEMPO = 0.8, MELLAN = 0.12, PAUS = 3.3, FYLL = 0.7;   // PAUS 4 → 3,3 (som E, Sanna 2026-11-25: snabbare tempo)
 const MITT = [960, 590, 1.2], NARA = [960, 640, 1.35];   // där teckningen ritas: mitt i bild (Sanna 2026-11-18), och "närbilden": saken kliver fram på "En mus!"
@@ -419,11 +446,16 @@ const KISTA_IN = [t + 0.3, t + 1.7], SKAK = [], LOCK = [1e9, 1e9, 1e9, 1e9], KIS
 // Nyckeln: NYCKEL.spegel = vänds (tänderna åt vänster) på väg till kistan, in = klippt vid nyckelhålet, vrid = kvarts varv (klick),
 // tillbaka = vrids tillbaka och dras ut i leken. NALLE_UPP = nallen är uppe ur kistan (ingen klippning, framför kistan).
 const NYCKEL = { spegel: [1e9, 1e9], in: [1e9, 1e9], vrid: [1e9, 1e9], tillbaka: [1e9, 1e9] };
-let NALLE_UPP = 1e9;
+let NALLE_UPP = 1e9, NOT_UPP = 1e9;
+// engelska: halsbandet är 300 högt (nallen 370) och nöten 190; samma regel: inne = helt under kanten, oron = toppen ca 40 px över den, uppe = nederkanten på kanten
+if (EN) Object.assign(NALLE_Y, { inne: KANT + 70, oron: KANT + 12, uppe: KANT - 252 });
+if (EN) NALLE_P[0] = 760;   // halsbandet står fritt från nyckelpigan (på 520)
+const NOT_Y = { inne: KANT + 130, uppe: KANT - 252 }, NOT_P = [970, GOLVF0 + 18 - 250, 1];   // nöten landar framför kistans vänstra del (lite närmare kameran)
 
 // 3. Viljan: kistan glider in. Nyckelpigan vill veta vad som finns i den, men locket sitter fast. Närbild på nyckelhålet.
 { fx(KISTA_IN[0], 'swoosh', 0.5); fx(KISTA_IN[1] - 0.05, 'duns', 0.6);
   nalle.syns = KISTA_IN[0]; nalle.svar = KISTA_IN[0] - 0.02; nalle.kf.push([0, KX, NALLE_Y.inne, 1]);   // nallen ligger gömd i kistan hela tiden
+  if (EN) { not.syns = KISTA_IN[0]; not.svar = KISTA_IN[0] - 0.02; not.kf.push([0, KX + 90, NOT_Y.inne, 1]); }
   kompis.levande.push([KISTA_IN[0] + 0.4, 'titta', KISTA_IN[1] + 0.6 + D['n-en-lada'] + D['n-vad-i-ladan'] + 0.8, 'nyfiken', { rikt: 1, bada: 1 }]);
   kompis.hopp.push(KISTA_IN[1] + 0.3); fx(KISTA_IN[1] + 0.3, 'hopp-mjuk', 0.35);   // ett litet förvånat hopp när kistan stannar
   kamTill(KISTA_IN[1] + 0.6, 800, 610, 1.15, 3.2);   // och kameran glider lugnt närmare under replikerna (QA: fryst bild 45,6–49,1 s)
@@ -464,7 +496,7 @@ let NALLE_UPP = 1e9;
   flytta(bil, b + 0.1, BUMP_X + 60, RITA_BIL[1], RITA_BIL[2], 0.6);
   kanner(b + 0.3, b + 0.6 + D['n-bil-kan-inte'] + 0.3, 'ledsen');
   u = sag(b + 0.6, 'n-bil-kan-inte') + 0.4;
-  u = sag(u, 'p-bil-inte') + 0.3;
+  if (!EN) u = sag(u, 'p-bil-inte') + 0.3;   // engelska: nyckeln börjar inte heller på N, så "Car doesn't start with N" sägs bara i muren
   const ut1 = u + 2.4;
   flytta(bil, u, 2350, RITA_BIL[1], RITA_BIL[2], 2.4); bil.levande.push([u, 'ga', ut1]); fxf(u + 0.1, 'tuta-tut/tuta-tut-1', 0.5);
   kompis.levande.push([u + 0.2, 'vinka', ut1 + 0.2]);
@@ -478,7 +510,7 @@ gissning(nyckel, 'svava', 'gunga', 1.6, RITA_NYC, [RITA_NYC[0], RITA_NYC[1] + 20
 kanner(nyckel.svar + 0.3, nyckel.svar + 2.4, 'jatteglad', 'hurra'); fxf(nyckel.svar + 0.6, BRUM(3), 0.8, { langd: 1.4, fade: 0.3 });
 // "Nyckel … som i nyckelpiga!": nyckelpigan hoppar till och N-märket fnissar
 kompis.levande.push([t + 0.1, 'hoppa']); hoppLjud(t + 0.1);
-t = sag(t + 0.5, 'n-som-nyckelpiga') + 0.2;
+t = EN ? t + 1.0 : sag(t + 0.5, 'n-som-nyckelpiga') + 0.2;   // engelska: ingen ordlek (key/ladybug), bara hoppet och N-märkets fniss
 t = eTon(t, 'x-glad') + 0.3;
 { const a = t; nyckel.levande.push([a, 'still']);
   NYCKEL.spegel = [a, a + 0.5];   // vänder sig i luften medan den lyfter
@@ -500,7 +532,7 @@ t = sag(t + 1.1, 'n-tack') + 0.2; kSvar(t, 'ja'); t += 1.2;
   kompis.levande.push([a + 0.4, 'reagera', a + 2.4, 'forvanad', 'blyg']);
   const b = flytta(kompis, a + 0.6, ...BAKAT_P, 0.8); kompis.hopp.push(a + 0.6); fx(a + 0.7, 'dunk', 0.3);   // tar ett litet steg bakåt: oj!
   t = sag(a + 0.9, 'n-nagon-dar') + 0.2;
-  flytta(nalle, t, KX, NALLE_Y.inne - 40, 1, 0.5); t = sag(t + 0.3, 'p-vem') + 0.3;
+  flytta(nalle, t, KX, NALLE_Y.inne - 40, 1, 0.5); t = sag(t + 0.3, EN ? 'p-vad-blir' : 'p-vem') + 0.3;   // engelska: "What is it?" (en sak, inte någon)
   flytta(nalle, t + 0.6, KX, NALLE_Y.oron, 1, 0.5); fxf(t + 0.7, BRUM(5), 0.5, { langd: 0.9, fade: 0.3 });   // ledtråd: öronen igen
   t += PAUS;
   // svaret: nallen glider upp, och sedan hoppar den över framkanten ner på golvet
@@ -510,16 +542,28 @@ t = sag(t + 1.1, 'n-tack') + 0.2; kSvar(t, 'ja'); t += 1.2;
   const ner = flytta(nalle, upp + 0.2, ...NALLE_P, 1.1); nalle.bagar.push([upp + 0.2, ner, 120]); fx(upp + 0.3, 'nalle-hopp', 0.6, { langd: 1.4, fade: 0.4 }); fx(ner - 0.05, 'duns', 0.5);
   nalle.skuggaFran = upp + 0.5; nalle.levande.push([ner, 'vicka']);
   kamTill(ner + 0.3, NALLE_P[0] - 80, 640, 1.4, 0.8);
-  let u = sag(ner + 0.5, 'p-n-n-nalle'); fxf(u + 0.2, 'brum-gullig/brum-gullig-1', 0.7, { langd: 1.4, fade: 0.3 });
+  let u = EN ? ner + 0.5 : sag(ner + 0.5, 'p-n-n-nalle'); fxf(u + 0.2, ...LAT.nalle, { langd: 1.4, fade: 0.3 });   // engelska: "N, n, …" sägs inte, halsbandet glittrar
   u = eTon(u + 1.2, 'x-ja') + 0.1; fx(u + 0.1, 'jippi', 0.5); nalle.hopp.push(u + 0.1); kompis.levande.push([u + 0.1, 'hoppa']);
   t = sag(u + 0.6, 'p-ocksa-nalle') + 0.4; kamTill(t - 0.3, 960, 540, 1, 0.9); }
-kompis.levande.push([t, 'vinka', t + 0.3 + D['n-hej-nallen'] + 0.6]); fxf(t + 0.1, BRUM(6), 0.6, { langd: 1.0, fade: 0.3 });
-t = sag(t + 0.3, 'n-hej-nallen') + 0.3; nalle.levande.push([t - 0.2, 'vicka']);
+if (!EN) { kompis.levande.push([t, 'vinka', t + 0.3 + D['n-hej-nallen'] + 0.6]); fxf(t + 0.1, BRUM(6), 0.6, { langd: 1.0, fade: 0.3 });
+  t = sag(t + 0.3, 'n-hej-nallen') + 0.3; nalle.levande.push([t - 0.2, 'vicka']); }
+else {   // engelska: nöten kommer upp ur kistan (inget att gissa), sätter sig på kanten och hoppar ner framför kistan
+  const a = t; kamTill(a + 0.6, 880, 620, 1.3, 0.8);   // efter förra kamerans väg tillbaka (t − 0,3 + 0,9)
+  const upp = flytta(not, a + 0.2, KX + 90, NOT_Y.uppe, 1, 0.8); NOT_UPP = upp; fx(a + 0.2, 'pop', 0.5); GN.push([upp, KX + 90, KANT - 120, 160, 120]);
+  kompis.levande.push([a + 0.3, 'reagera', a + 2.6, 'forvanad', 'blyg']); kompis.hopp.push(a + 0.4); fxf(a + 0.5, BRUM(5), 0.55, { langd: 0.9, fade: 0.3 });
+  t = sag(a + 0.5, 'n-en-till') + 0.2;
+  const ner = flytta(not, Math.max(t, upp + 0.3), ...NOT_P, 0.9); not.bagar.push([ner - 0.9, ner, 110]); not.skuggaFran = ner - 0.5;
+  fx(ner - 0.85, 'hopp-mjuk', 0.5); fx(ner - 0.05, 'duns', 0.45); not.levande.push([ner, 'vicka']);
+  fx(ner + 0.2, 'pling', 0.5); A.hopp.push(ner + 0.3);
+  let u = sag(ner + 0.3, 'p-not') + 0.2; latFx(not, u, 0.9);
+  u = eTon(u + 0.9, 'x-ja') + 0.1; fx(u + 0.1, 'jippi', 0.5); not.hopp.push(u + 0.1); kompis.levande.push([u + 0.1, 'hoppa']);
+  t = sag(u + 0.6, 'p-ocksa-not') + 0.4; kamTill(t - 0.3, 960, 540, 1, 0.9); }
 { const a = t + 0.2, b = flytta(kompis, a, ...KRAM_P, 0.9); kompis.levande.push([a, 'ga', b - 0.1]);
   kompis.levande.push([b, 'reagera', b + 0.4 + D['n-kramar'] + D['n-mjuk-nalle'] + 1.2, 'kawaii', 'lutaH']); fxf(b + 0.2, BRUM(7), 0.7, { langd: 1.2, fade: 0.3 });
   GN.push([b + 0.3, (KRAM_P[0] + NALLE_P[0]) / 2, 560, 260, 160]);
   kamTill(b - 0.3, (KRAM_P[0] + NALLE_P[0]) / 2, 620, 1.35, 1.0);
   t = sag(b + 0.4, 'n-kramar') + 0.3;
+  if (EN) { nalle.levande.push([t + 0.1, 'vicka']); nalle.hopp.push(t + 0.2); fxf(t + 0.2, ...LAT.nalle, { langd: 1.2, fade: 0.3 }); GN.push([t + 0.3, NALLE_P[0], 600, 200, 160]); kompis.hopp.push(t + 1.3); kamTill(t, (KRAM_P[0] + NALLE_P[0]) / 2, 640, 1.5, 1.0); }   // engelska: ingen fryst bild på "So pretty!" (qa 156 s): halsbandet vickar och glittrar, nyckelpigan hoppar till, kameran glider närmare
   t = sag(t, 'n-mjuk-nalle') + 0.8; kamTill(t - 0.4, 960, 540, 1, 1.0);
   flytta(kompis, t, ...KOMPIS, 0.8); }   // tillbaka till sin plats inför leken
 
@@ -527,7 +571,7 @@ t = sag(t + 0.3, 'n-hej-nallen') + 0.3; nalle.levande.push([t - 0.2, 'vicka']);
 //    blandningen (tre byten mellan grannar), muren och EN runda "Vilken ska bort?".
 // Inför leken: nyckeln vrids tillbaka och dras ut, locket stängs och kistan glider ut åt höger.
 NYCKEL.tillbaka = [t, t + 0.35]; flytta(nyckel, t + 0.4, ...NYCKEL_P.fore, NYCKEL_S, 0.5); NYCKEL.in[1] = t + 0.95; fxf(t, 'lampa-klick/lampa-klick-3', 0.6);
-flytta(nyckel, t + 1.0, 1250, 520, 0.8, 0.8);
+flytta(nyckel, t + 1.0, EN ? 2300 : 1250, 520, 0.8, EN ? 1.4 : 0.8);   // engelska: nyckeln åker ut åt höger före kistan (nöten tar dess kloss)
 LOCK[2] = t + 0.9; LOCK[3] = t + 1.4; fx(t + 1.4, 'duns', 0.4);
 KISTA_UT[0] = t + 1.6; KISTA_UT[1] = t + 3.0; fx(t + 1.6, 'swoosh', 0.5); t += 3.0;
 const NULEKER = t + 0.3;   // här byts musiken till lekens (Städa-radions slinga)
@@ -535,16 +579,22 @@ let u = sag(NULEKER, 'p-nuleker');
 const VANDSEK = 0.9, BYTSEK = 1.6;   // gömleken långsammare (Sanna 2026-11-25, 2:37): vändningen 0,5 → 0,9 s, varje byte 0,8 → 1,6 s
 // Jackan tas av: öppnar sig, svävar upp, byts mot hela bilden och hoppar in på sin egen kloss när det blir dess tur
 u = Math.max(u, NULEKER + 0.6);
-const START = [nalle, nyckel, kompis], TUR = [nyckel, nalle, kompis];   // klossarna från vänster i gömleken; bara grannar byter plats (inget glider genom en annan kloss) och det slutar [kompis, nyckel, nalle], kompisen till vänsterns kloss slutar till vänster (N; K vänster, L höger, M mitten)
+const START = [nalle, ORD2, kompis], TUR = [ORD2, nalle, kompis];   // klossarna från vänster i gömleken; bara grannar byter plats (inget glider genom en annan kloss) och det slutar [kompis, nyckel, nalle], kompisen till vänsterns kloss slutar till vänster (N; K vänster, L höger, M mitten)
 START.forEach((s, i) => { const t0 = u + 0.2 + TUR.indexOf(s) * 0.8;
   s.kk.push([0, ...RC[i], 0, RS]); s.kpop = s.ksyns = t0; fx(t0, 'duns', 0.45);
   s.pa = [t0 + 0.3, t0 + 1.1]; fx(t0 + 1.0, 'klistra', 0.8); });
 u += 0.2 + 2 * 0.8 + 1.5;
+// Engelska: nyckelpigan gömmer sig i ett fågelbo (nest, Sanna 2026-12-07, som G:s paket). Boet poppar fram på hennes platta när hon har hoppat in,
+// framför hennes nedre halva, och är med i gömleken, muren och discot (hon hoppar ut ur boet och tillbaka i discot).
+if (EN) { REDE_T = u - 0.1; fx(REDE_T, 'pop', 0.7); fxf(REDE_T + 0.05, 'prassel-gras/prassel-gras-1', 0.6, { langd: 0.8, fade: 0.3 }); fxf(REDE_T + 0.5, BRUM(1), 0.6, { langd: 1.0, fade: 0.3 });
+  { const [x, y] = klossLage(kompis.kk, REDE_T); GN.push([REDE_T + 0.1, x, y - 20, 150, 130]); }
+  kompis.lang = 'p-rede';   // i muren: "A nest!"
+  u = sag(REDE_T + 0.6, 'n-rede') + 0.3; A.hopp.push(u + 0.2); kompis.hopp.push(u + 0.1); u = sag(u, 'p-ocksa-rede') + 0.6; }
 kamTill(u - 1.0, 960, 655, 1.35, 1.0);   // nära klossarna medan de blandas (lite högre och lite längre bort: klossen som lyfts syns hela och går fri från bokstavsmärket)
 // Gömleken (ABC-c3 2:59): "Titta noga." medan jordgubben hoppar, klossarna vänder ryggen till (bilden syns inte), blandas
 // lugnt, "Var är jordgubben nu?" och en paus för barnet. Sedan vänder jordgubbens kloss sig först: "Där är den ju!", och de andra efter.
 kompis.hopp.push(u - 0.4); u = sag(u - 0.3, 'n-titta-noga-1') + 0.4;
-for (const s of [kompis, nyckel, nalle]) s.vand = [u]; fx(u, 'swoosh', 0.4); u += VANDSEK + 0.6;   // lugnare vändning (Sanna 2026-11-25, 2:37)
+for (const s of [kompis, ORD2, nalle]) s.vand = [u]; fx(u, 'swoosh', 0.4); u += VANDSEK + 0.6;   // lugnare vändning (Sanna 2026-11-25, 2:37)
 { const at = Object.fromEntries(START.map((s, i) => [s.namn, i])), vem = p => START.find(s => at[s.namn] === p);
   let ts = u;
   for (const [p, q] of [[1, 2], [0, 1], [1, 2]]) {
@@ -563,20 +613,21 @@ u = sag(u + 0.2, 'n-var-ar-nyckelpigan');
 u += 2.8;   // paus: barnet gissar (var 3,2; som E 2026-11-25)
 kompis.vand.push(u); fx(u, 'swoosh', 0.4); u += VANDSEK + 0.05;
 kompis.hopp.push(u); fx(u, 'pling', 0.4); fxf(u + 0.1, BRUM(3), 0.8, { langd: 1.2, fade: 0.3 }); u = sag(u + 0.1, 'n-dar-ar-den') + 0.2;   // jordgubbens kloss: där!
-for (const s of [nyckel, nalle]) s.vand.push(u - 0.6); fx(u - 0.6, 'swoosh', 0.3);
+for (const s of [ORD2, nalle]) s.vand.push(u - 0.6); fx(u - 0.6, 'swoosh', 0.3);
 kamTill(u - 0.2, ...(UDDA === 1 ? [960, 540, 1] : [MURX, 600, 1.3]), 1.2);   // till muren
 let klar = u + 1.4;
 const MURTID = [u, 0];   // i muren nickar klossarna fram mot kameran i stället för att hoppa (de har klossar ovanpå sig)
 // Efter blandningen: ord 2 till vänster om ord 3, kompisen ytterst till vänster. Kompisen hoppar upp först (hög båge,
 // landar sist), och de andra glider in under den när den redan är uppe, så att ingen går in i en annan kloss.
 const VANTAR = [MUR[1][0] + 440, golvY(MS), MUR[1][2]];   // UDDA 1: ord 3 väntar på golvet till höger tills den udda har landat
+const TRE_ORD = EN ? [0.05, 1.05, 2.09] : [0.05, 0.75, 1.35];   // när varje ord börjar i n-tre-pa-n (engelska "Nest, nut, necklace." mätt med silencedetect 2026-12-07)
 const KVID = [1420, 540];   // kritan vid muren (recept 3): mellan den tomma platsen och ord 3 som väntar; i bild också i 1,3-zoomen (x < 1698)
-[[kompis, UDDA === 2 ? 3 : 2, 300, 0, 1.3], [nalle, UDDA === 1 ? VANTAR : 1, 40, 0.4, 0.8], [nyckel, 0, 40, 0.4, 0.8]].forEach(([s, plats, bage, dt, sek]) => { const t0 = u + 0.3 + dt;
+[[kompis, UDDA === 2 ? 3 : 2, 300, 0, 1.3], [nalle, UDDA === 1 ? VANTAR : 1, 40, 0.4, 0.8], [ORD2, 0, 40, 0.4, 0.8]].forEach(([s, plats, bage, dt, sek]) => { const t0 = u + 0.3 + dt;
   flyttaK(s, t0, plats === VANTAR ? VANTAR : MUR[plats], MS, sek, bage); fx(t0, 'swoosh', 0.4); fx(t0 + sek - 0.05, 'duns', 0.35); });
 kompis.toppT.push([u + 1.6, 1e9]);   // toppT: när klossen står ovanpå en annan (då lyfter den lite när den hoppar)
 const avTopp = (s, t0) => { if (s.toppT.length) s.toppT.at(-1)[1] = t0; };
 // Muren (recept 3, 2026-12-06): Malin säger de tre orden när muren står, varje kloss hoppar på sitt ord (samma tider som före discot)
-{ const t0 = u + 1.9; [kompis, nyckel, nalle].forEach((s, i) => s.hopp.push(t0 + [0.05, 0.75, 1.35][i])); u = sag(t0, 'n-tre-pa-n') + 0.5; }
+{ const t0 = u + 1.9; [kompis, ORD2, nalle].forEach((s, i) => s.hopp.push(t0 + TRE_ORD[i])); u = sag(t0, 'n-tre-pa-n') + 0.5; }
 // En runda: den udda dunsar ner överst till höger (sitt ljud), Malin säger alla orden, frågan i två led, pausen, svaret, och så
 // åker den ut. Första rundan säger Malin "Titta! En till."; andra rundan kan barnet leken. Tredje rundan (redan) står den udda
 // redan i muren, nere under en annan kloss, och vägen ut är en egen (vag).
@@ -598,7 +649,7 @@ function tittaMot(a, t0, t1, ansikte = 'nyfiken') {
 // A-märket tittar på klossen som Malin säger, också i tänkpausen (F, Sanna 2026-11-30)
 const blickMot = (a, t0, t1) => { const [x, y] = klossLage(a.kk, t0), dx = x - (960 + (AHORN[0] - 960) / 1.3), dy = y - (600 + (AHORN[1] - 540) / 1.3), l = Math.hypot(dx, dy); A.blick.push([t0, t1, dx / l, dy / l]); };
 const blickAt = t => A.blick.reduce(([x, y], [a, b, dx, dy]) => { const k = inUt(clamp((t - a) / 0.3)) * inUt(clamp((b - t) / 0.3)); return [x + k * dx, y + k * dy]; }, [0, 0]);
-function runda(s, { lat, ord, svar, inte, forst, ut, ordning = [kompis, nyckel, nalle, s], redan = false, vag }) {
+function runda(s, { lat, ord, svar, inte, forst, ut, ordning = [kompis, ORD2, nalle, s], redan = false, vag }) {
   const [x3, y3, z3] = MUR[UDDA], ord3 = ordning[2]; let kv0, kd;
   s.svar ??= 0; s.pa = [u - 0.46, u - 0.45];   // katten har redan svarat och synts i del 4: den hoppar in på sin platta först nu (som C)
   if (!redan) {
@@ -656,16 +707,16 @@ t = u;
 // 6. Alla tillsammans: alla sex bildklossarna i en rad på golvet, A-märket i hörnet.
 MURTID[1] = t;
 // i slutraden vrids klossarna mer, varannan åt andra hållet (så att vänstra sidan syns)
-kompis.slutVrid = 0.3; nyckel.slutVrid = -0.16; nalle.slutVrid = 0.38;
-const SS = 290, SX = [585, 960, 1335], RADEN = [nyckel, kompis, nalle];   // lite glipa mellan de vridna klossarna, också när de trycks ihop när de landar (som B)
-flyttaK(nyckel, t, [SX[0], golvY(SS), 0], SS, 0.8); flyttaK(nalle, t, [SX[2], golvY(SS), 0], SS, 0.8); fx(t, 'swoosh', 0.6);
+kompis.slutVrid = 0.3; ORD2.slutVrid = -0.16; nalle.slutVrid = 0.38;
+const SS = 290, SX = [585, 960, 1335], RADEN = [ORD2, kompis, nalle];   // lite glipa mellan de vridna klossarna, också när de trycks ihop när de landar (som B)
+flyttaK(ORD2, t, [SX[0], golvY(SS), 0], SS, 0.8); flyttaK(nalle, t, [SX[2], golvY(SS), 0], SS, 0.8); fx(t, 'swoosh', 0.6);
 flyttaK(kompis, t + 0.8, [SX[1], golvY(SS), 0], SS, 0.9, 230); avTopp(kompis, t + 0.8); kompis.landa.push(t + 1.7);   // när de andra har flyttat undan (som B)
 fx(t + 0.8, 'swoosh', 0.5); fx(t + 1.68, 'duns', 0.4); t += 1.9;
 // Inte alla orden i slutet (Sanna 2026-11-18 kväll: "just a tune and a dance like nu dansar vi and short disco"):
 // "Alla börjar på bokstaven A.", sedan "Nu dansar vi!" och ett kort disco med 005:s discokula, mjuka ljusfläckar och klossar
 // som hoppar i takt, varannan på varannat slag. Inget blinkar, ingen kloss snurrar.
 kamTill(t, 960, 600, 1.12, 1.6);   // lite närmare
-[kompis, nyckel, nalle].forEach((s, i) => s.hopp.push(t + [0.05, 0.75, 1.35][i])); t = sag(t, 'n-tre-pa-n') + 0.3;
+[kompis, ORD2, nalle].forEach((s, i) => s.hopp.push(t + TRE_ORD[i])); t = sag(t, 'n-tre-pa-n') + 0.3;
 A.hopp.push(t + 0.2, t + D['p-alla-n'] - 1.0);
 t = sag(t, 'p-alla-n') + 0.4;
 for (const s of RADEN) s.hopp.push(t);
@@ -699,7 +750,7 @@ const slag = k => MUSIK_DISCO + 0.1 + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
 { const PS = 230, g = PS * 1.3, h = [g * Math.cos(RY), -g * Math.sin(RY) * Math.sin(RX), -g * Math.sin(RY) * Math.cos(RX)], o = [0, -PS * Math.cos(RX), PS * Math.sin(RX)];
   const torn = (x, k) => [x + k * o[0], golvY(PS) + k * o[1], k * o[2]];   // k klossar upp
   const B = [960 - h[0], golvY(PS), 0], pp = (a, b) => [0, 1, 2].map(j => B[j] + a * h[j] + b * o[j]);   // pyramiden: a åt höger, b upp
-  const lb = nyckel, c1 = nalle, LX = 330, RX0 = 1400;   // fjarilens tomma kloss vid 1320 och flaggaet längst ut, så att ingen går igenom en annan (feedback 2026-11-21 3:24)
+  const lb = ORD2, c1 = nalle, LX = 330, RX0 = 1400;   // fjarilens tomma kloss vid 1320 och flaggaet längst ut, så att ingen går igenom en annan (feedback 2026-11-21 3:24)
   const START = new Map([[lb, LX], [kompis, RX0], [c1, 1700]]);
   for (const s of RADEN) s.slutAv = [slag(1), slag(1) + 0.9, 1e9, 1e9 + 1];   // rak i tornen och pyramiden, annars går de in i varandra (ABC-b3)
   RADEN.forEach(s => flyttaK(s, slag(1), torn(START.get(s), 0), PS, 0.9, s === kompis && Math.abs(START.get(s) - 960) > 400 ? 330 : 0)); fx(slag(1), 'swoosh', 0.5);   // kompisens kloss hoppar över den andra (klosskrockar 2026-11-22)
@@ -741,14 +792,15 @@ const slag = k => MUSIK_DISCO + 0.1 + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
     SANG.eko.forEach((x, i) => { if (!i || x - SANG.eko[i - 1] > 0.45) A.hopp.push(sang(x) - 0.1); });   // ingen sång än: märket hoppar i takt men sjunger inte
     for (const x of SANG.heja) A.hopp.push(sang(x) - 0.1); }
 }
-for (const s of [nyckel, nalle]) s.levande.push([DISCO[0], 'gunga', DISCO[1]]);
+for (const s of [ORD2, nalle]) s.levande.push([DISCO[0], 'gunga', DISCO[1]]);
 DISCO[1] = KULA.upp = 1e9;   // discot är på tills bokstäverna tar över bilden
 // SLUTET, samma i varje bokstav (Sanna 2026-11-30: "no need to repeat all in the end one more time", "maybe we dont need outro song,
 // maybe we can end on the song"): sången är slutet. G och g dansar till sista tonen. Malin säger bara
 // "Hej då! Vi ses!", G svarar jätteglatt (x-hejda, Sanna 2026-11-30: "a more happy F sound"), båda hoppar på varje G, och bokstäverna står kvar medan bilden tonar ut. Ingen musik efter sången.
 t = sang(SANG.slut) + 0.1;
 const HEJDA_HOPP = [];
-{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; A.mun.push([a + 0.15, a + 0.6], [a + 0.8, a + 1.3]); HEJDA_HOPP.push(a + 0.19 - MUSIK_DISCO, a + 0.84 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
+{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; const [m1, m2] = EN ? [[0.13, 0.58], [0.67, 1.13]] : [[0.15, 0.6], [0.8, 1.3]];   // engelska: Claras "En! En!", mätt i x-hejda
+  A.mun.push([a + m1[0], a + m1[1]], [a + m2[0], a + m2[1]]); HEJDA_HOPP.push(a + m1[0] + 0.04 - MUSIK_DISCO, a + m2[0] + 0.04 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
 const IRIS = [t, t + 1.1, t + 1.45, t + 1.95], UT = [t + 1.95, t + 2.35], DURATION = UT[1];   // kritirisen runt bokstavens ansikte och svart, sedan prenumerera-kortet (Sanna 2026-11-30)
 // Musiken i tre delar (Sanna 2026-11-18 kväll: den korta slingan hördes gå om): Gissa teckningens bädd medan kritan ritar,
 // Städa-radions sömlösa slinga (64 s) under leken och den funkiga tagningen (disco-funkig.m4a) i discot och till slutet.
@@ -836,7 +888,7 @@ const fdFig = [0, 1].map(n => { const typ = fdTyp[n], sk = el('ellipse', { fill:
 // Slutet: de tre g-klossarna åker upp underifrån som en scen på sista tonen, G och g står på dem och alla säger hej då
 // (Sanna 2026-11-30: "in the final purple maybe use blocks so they are easier to see", "composition dont look great"). Klossarna är de riktiga, tagna som en bild ur K en gång.
 const VAN_S1S = [0.8, 0.64], VAN_S1 = VAN_S1S[0];   // versalens och gemenens storlek på klossarna
-const VAN_T = SANG.sist, VAN_S = 290, VAN_X = [654, 960, 1266], VAN_Y = 852, VAN_TOPP = VAN_Y - 0.48 * VAN_S, VAN_BILD = [0.66, 0.5, 0.78], VAN = [nyckel, kompis, nalle];
+const VAN_T = SANG.sist, VAN_S = 290, VAN_X = [654, 960, 1266], VAN_Y = 852, VAN_TOPP = VAN_Y - 0.48 * VAN_S, VAN_BILD = [0.66, 0.5, 0.78], VAN = [ORD2, kompis, nalle];
 const vanG = el('g', {}), vanSk = VAN.map(() => el('ellipse', { fill: 'url(#sakskugga-g)' }, vanG)), vanLyft = el('g', {}, vanG), vanBild = el('image', { width: 1920, height: 1080 }, vanLyft);
 fdG.insertBefore(vanG, fdG.firstChild);
 const vanPlats = VAN.map(() => el('g', {}, vanLyft));   // var sak på sin platta
@@ -988,6 +1040,8 @@ function klippRita(t) {   // nallen syns bara ovanför kistans kant tills den ä
   const inne = t < NALLE_UPP; nalle.wrap.setAttribute('clip-path', inne ? `url(#${nalle.klippId})` : '');
   nalle.klipp.setAttribute('height', KANT + 2000);
   if (inne ? nalle.wrap.nextSibling !== kistaFram : kistaFram.nextSibling !== nalle.wrap) inne ? kistaFram.before(nalle.wrap) : kistaFram.after(nalle.wrap);
+  if (EN) { const ni = t < NOT_UPP; not.wrap.setAttribute('clip-path', ni ? `url(#${not.klippId})` : ''); not.klipp.setAttribute('height', KANT + 2000);
+    if (ni ? not.wrap.nextSibling !== kistaFram : kistaFram.nextSibling !== not.wrap) ni ? kistaFram.before(not.wrap) : kistaFram.after(not.wrap); }
   const i = t >= NYCKEL.in[0] && t < NYCKEL.in[1]; nyckel.wrap.setAttribute('clip-path', i ? `url(#${nyckel.klippId})` : '');
   nyckel.klipp.setAttribute('x', NYCKELHAL[0]);
 }
@@ -1231,6 +1285,13 @@ function rita(t) {
     if (s.av) M[5] -= 220 * (bage(del(s.av.slice(0, 2), t)) + bage(del(s.av.slice(2), t)));   // hoppets båge
     s.o.setAttribute('transform', `matrix(${M.map(v => v.toFixed(4)).join(' ')})`);
     s.o.style.display = t >= s.syns && !(w > 0 && (!L[s.ki].syns || s.bak)) && !(s.gomd && t >= s.gomd[0] && t < s.gomd[1]) ? '' : 'none';   // jackan sitter på jordgubben
+    if (s === kompis && EN) {   // fågelboet: alltid på plattan (också när nyckelpigan hoppar ut i discot), framför hennes nedre halva
+      let rv = t >= REDE_T && L[s.ki].syns;
+      if (rv) { const [a, b, c, d, e, f] = framsida(s.ki), [, cy, h] = s.platta, q = BILDHOJD / h, k = inUt(clamp((t - REDE_T) / 0.25)) * (1 + 0.12 * bage(clamp((t - REDE_T) / 0.45)));
+        rv = a * d - b * c >= 0;
+        rede.setAttribute('transform', `matrix(${[a * q, b * q, c * q, d * q, e - c * q * cy, f - d * q * cy].map(v => v.toFixed(4)).join(' ')}) translate(0 250) scale(${k.toFixed(4)}) translate(0 -250)`); }
+      rede.style.display = rv ? '' : 'none';
+    }
     s.bak = false;
     // På svaret fylls den riktiga bilden i inifrån (en rund mask som växer, ritintrots sätt), och konturen tonar bort.
     const b = s.svar === undefined ? 0 : del([s.svar, s.svar + FYLL], t);

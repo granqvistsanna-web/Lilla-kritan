@@ -1,0 +1,41 @@
+p-bokstaven-n  [warm] The letter N.
+n-hej-n  [happy] Hi, N!
+n-ska-vi-leka  [curious] Do you want to play, N?
+p-nyckelpiga  [happy] A ladybug!
+p-nyckelpiga-n  [happy] The ladybug wants to play, too!
+n-hej-nyckelpigan  [happy] Hello, little ladybug!
+n-en-lada  [curious] Look, a box!
+n-vad-i-ladan  [curious] What's inside?
+n-last  [surprised] Oh! It's locked.
+n-rita-oppna  [playful] Crayon, can you draw something to open the box?
+n-vad-sa-du  [curious] What's that, little ladybug?
+n-maste-n  [curious] Oh! A key?
+n-kan-du-kritan  [curious] Did you hear that, crayon?
+p-bil  [curious] A car?
+p-en-bil  [surprised] It's a car!
+n-bil-kan-inte  [playful] A car can't open the box!
+p-hej-da-bilen  [warm] Bye, car!
+n-oppna-pa-n  [playful] A key, please!
+p-nyckel  [happy] A key!
+p-ocksa-nyckel  [happy] Keys open boxes!
+n-klick  [happy] Click! The box is open!
+n-tack  [happy] Thank you, crayon!
+n-nagon-dar  [surprised] Oh! There's something in the box.
+p-nalle  [happy] A necklace!
+p-ocksa-nalle  [happy] Necklace starts with N!
+n-en-till  [surprised] Ooh! Something else!
+p-not  [happy] A nut!
+p-ocksa-not  [happy] Nut starts with N, too!
+n-kramar  [warm] The ladybug loves the necklace.
+n-mjuk-nalle  [happy] So pretty!
+n-rede  [playful] Look! The ladybug is hiding in a nest!
+p-ocksa-rede  [happy] Nest starts with N, too!
+p-rede  [happy] A nest!
+n-var-ar-nyckelpigan  [curious] Where's the ladybug now?
+n-kritan-bilen  [laughs] Ha-ha! The crayon dropped the car!
+p-bil-inte  [playful] Car doesn't start with N.
+p-inte-n  [curious] Which one doesn't start with N?
+n-tre-pa-n  [warm] Nest, nut, necklace.
+p-alla-n  [happy] They all start with N!
+n-nyckelpigan-dansar  [cheerful] Dance, ladybug, dance!
+n-vad-gor-kritan  [curious] Uh-oh! What's the crayon doing?

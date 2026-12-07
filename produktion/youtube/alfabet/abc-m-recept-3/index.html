@@ -27,7 +27,14 @@ const ell = (cx, cy, rx, ry) => `M${cx} ${cy - ry} C${cx + rx * .55} ${cy - ry} 
 const render = navigator.webdriver;
 // Datorrösten ligger kvar i platshallare/.
 const ROST = 'assets/ljud/roster/alfabet/abc-m-recept-3';
-const fil = n => `${ROST}/${n}.m4a`;
+// Engelska versionen (Tiny Crayon TV, 2026-12-06, som L): index.html?en (render.mjs --en → abc-m-recept-3-en.mp4). Shanny (eleven_v4, en fil per replik,
+// en/rost.txt) i abc-m-recept-3-en/, de delade raderna ur abc-en-fast/ (EN_FAST), bokstavens toner (x-*) Clara. Mössan blir ett glas mjölk (milk, Sanna
+// 2026-12-06): rekvisita/mjolkglas v2, musen dricker och somnar utan mössa. Utan ?en är allt som förut.
+const EN = new URLSearchParams(location.search).has('en');
+const EN_FAST = new Set(['p-hej-hej', 'p-kritan-ritar', 'n-ja-vad-kul', 'n-vad-ritar-nu', 'p-hmm', 'p-vem', 'p-vad-blir', 'n-kan-du-kritan', 'n-nu-ritar', 'n-busiga',
+  'p-engang', 'p-nuleker', 'n-titta-noga-1', 'n-dar-ar-den', 'p-entill', 'p-vilken', 'p-nu-dansar', 'p-hej-da-slut']);   // = abc-en-fast/rost.txt
+const EN_SOM = { 'p-hej-hej-kort': 'p-hej-hej' };   // M:s namn → abc-en-fast
+const fil = n => { if (!EN) return `${ROST}/${n}.m4a`; const f = EN_SOM[n] ?? n; return `assets/ljud/roster/alfabet/${EN_FAST.has(f) ? 'abc-en-fast' : 'abc-m-recept-3-en'}/${f}.m4a`; };
 const effekt = n => `assets/ljud/effekter/${n}/${n}-${n === 'jippi' ? 4 : 1}.m4a`;   // jippi-1 börjar mitt i ordet (hördes avklippt, Sanna 2026-11-30), jippi-4 är hel
 const langd = async (f, reserv) => {   // m4a-längden ur mvhd, som i gissa.js
   const r = await fetch('/' + f).catch(() => null); if (!r?.ok) return reserv;
@@ -92,6 +99,15 @@ const SAKER = {
       ['ribbor', mo('M330 285 Q300 420 325 555 M470 285 Q500 420 490 555 M100 640 L110 720 M300 630 L300 720 M510 630 L510 720 M700 640 L695 720'), '#B83A26', 10, 0.9],
       ['tofs', mo(ell(405, 150, 118, 112)), '#D9C9A8', 12, 0.7]] },
 };
+if (EN) {   // engelska: mössan blir ett glas mjölk (milk, Sanna 2026-12-06), samma plats i berättelsen och samma kloss (namnet mossa är kvar i koden)
+  // Glaset v2 665 × 901 (rekvisita/mjolkglas): det tomma glaset är bilden, det fulla ligger ovanpå klippt vid ytan (MJOLK), som J:s juice.
+  // Färgytan y 6–896, mjölkytan y 244, botten inuti y 853. 430 högt i teckningens mått.
+  const GLAS = ['mjolkglas/cut/mjolkglas-v2-tomt', 665, 901, 901 * 430 / 890, 250 + 5 * 430 / 890], gl = d => iTeckning(d, ...GLAS.slice(1));
+  Object.assign(SAKER.mossa, { bild: GLAS, mjolk: true, platta: ['#8FC9E8', 30, 470, -0.06], skuggaB: 150, fragaVid: 'mjolk', lang: 'p-mjolk', berom: 'p-ocksa-mjolk', kort: undefined,
+    streck: [['kontur', await kontur('rekvisita/mjolkglas/cut/mjolkglas-v2-tomt', ...GLAS.slice(1)), '#7F98A6', 15, 4.5],
+      ['kant', gl('M40 40 Q332 30 625 40'), '#9FB4C0', 11, 0.6],
+      ['mjolk', gl('M70 250 Q332 238 600 250'), '#C9BFA8', 12, 0.7]] });
+}
 const RIGG_SKALA = MUSS;
 
 // ---------- scenen ----------
@@ -149,7 +165,11 @@ for (const [namn, s] of Object.entries(SAKER)) {
     const delEl = async ([d, px, py, typ]) => s.delEl.push([typ, await bildEl(/body$/.test(f) ? f.replace(/body$/, d) : f.replace(/[^/]+$/, d), w, h, '', el('g', { transform: tr }, s.liv)), px, py]);
     for (const x of (s.delar ?? []).filter(x => !x[4])) await delEl(x);
     await bildEl(f, w, h, tr, s.liv);
-    if (s.niva) {   // juicen: det fulla glaset ovanpå det tomma, klippt vid ytan, som sjunker när jordgubben dricker; ytans kant i två bitar på var sin sida om sugröret
+    if (s.mjolk) {   // engelska: det fulla mjölkglaset ovanpå det tomma, klippt vid ytan, som sjunker när musen dricker
+      const g = el('g', { transform: tr }, s.liv);
+      s.nivaKlipp = el('rect', { x: 0, width: 665, y: 0, height: 901 }, el('clipPath', { id: 'k-mjolk' }, defs));
+      await bildEl('mjolkglas/cut/mjolkglas-v2', w, h, '', el('g', { 'clip-path': 'url(#k-mjolk)' }, g)); s.niva = []; }
+    else if (s.niva) {   // juicen: det fulla glaset ovanpå det tomma, klippt vid ytan, som sjunker när jordgubben dricker; ytans kant i två bitar på var sin sida om sugröret
       const g = el('g', { transform: tr }, s.liv);
       s.nivaKlipp = el('rect', { x: 340, width: 380, y: 430, height: 500 }, el('clipPath', { id: 'k-niva' }, defs));
       await bildEl('mossa-abc/cut/mossa-full', w, h, '', el('g', { 'clip-path': 'url(#k-niva)' }, g));
@@ -188,7 +208,7 @@ for (const s of Object.values(SAKER)) if (s.rigg) {   // riggarna (elefanten, ka
   s.sovI = el('g', {}, s.sovG);
   const sb = el('g', { transform: 'translate(504 924) scale(0.86) translate(-504 -924) translate(0 110)' }, s.sovI);
   el('image', { href: SB, width: 1024, height: 1024 }, sb);
-  el('image', { href: MH, width: 811, height: 799, transform: 'translate(318 500) rotate(-12) scale(0.62) translate(-405 -760)' }, sb);
+  if (!EN) el('image', { href: MH, width: 811, height: 799, transform: 'translate(318 500) rotate(-12) scale(0.62) translate(-405 -760)' }, sb);   // engelska: ingen mössa
   s.zzz = [0, 1, 2].map(() => el('path', { d: 'M-22 -22 H22 L-22 22 H22', fill: 'none', stroke: '#5A4A7A', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0 }, yt)); }
 await ladda(KRITAN.BILD.slice(1));   // den delade kritan (verktyg/kritan-ritar.js, skillen kritan-ritar), Sanna 2026-11-25
 // Klossarna (klossar.js): A-klossen med målad platta och ett tjockt A i tre drag (bara trä på sidorna, Sanna: inget B),
@@ -274,9 +294,17 @@ const TAL = {
   'p-m-m-mane': 'M, m, måne!',
   'p-m-m-mossa': 'M, m, mössa!',
 };
-const D = Object.fromEntries(await Promise.all(Object.keys(TAL).map(async n => [n, await langd(fil(n), 1.5)])));
+if (EN) {   // engelska: mjölkens repliker, texterna (rader.json, QA) ur rost-filerna och Claras toner
+  for (const n of ['p-mjolk', 'p-ocksa-mjolk', 'n-varsagod', 'n-dricker', 'n-mums']) TAL[n] = '';
+  for (const n of ['p-mossa', 'p-ocksa-mossa', 'n-mossan-pa', 'n-over-oronen', 'n-varmt-skont', 'p-m-m-mus', 'p-m-m-mane', 'p-m-m-mossa']) delete TAL[n];
+  Object.assign(TAL, { 'x-glad': 'Em!', 'x-halsar': 'Em-em!', 'x-ja': 'Em! Em!', 'x-nej': 'Em-em!', 'x-undrar': 'Em?', 'x-hejda': 'Em! Em!' });
+  for (const f of ['abc-en-fast/rost.txt', 'abc-m-recept-3/en/rost.txt'])
+    for (const [, n, x] of (await (await fetch(`/produktion/youtube/alfabet/${f}`)).text()).matchAll(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+?)(?:\s{3}\(.*\))?$/gm))
+      for (const k of [n, ...Object.keys(EN_SOM).filter(k => EN_SOM[k] === n)]) if (k in TAL) TAL[k] = x;
+}
+const D =Object.fromEntries(await Promise.all(Object.keys(TAL).map(async n => [n, await langd(fil(n), 1.5)])));
 // Talnivåns avvikelse från medianen (dB, mätt 2026-11-30): tysta repliker lyfts och starka sänks. Filerna är orörda; render.mjs har toppbegränsare.
-const LYFT_DB = { 'n-gaspar': 6.1, 'p-katt': 5.3, 'p-vad-blir': 5.2, 'n-sov-gott': 5.1, 'n-manen-lyser': 4.5, 'p-hmm': 4.5, 'n-varmt-skont': 4.3, 'n-vad-ritar-nu': 4.2, 'n-tack': 4.1, 'n-for-morkt': 3.4, 'n-brr': 3.1, 'n-lagger-sig': 3.0,
+const LYFT_DB = EN ? {} : { 'n-gaspar': 6.1, 'p-katt': 5.3, 'p-vad-blir': 5.2, 'n-sov-gott': 5.1, 'n-manen-lyser': 4.5, 'p-hmm': 4.5, 'n-varmt-skont': 4.3, 'n-vad-ritar-nu': 4.2, 'n-tack': 4.1, 'n-for-morkt': 3.4, 'n-brr': 3.1, 'n-lagger-sig': 3.0,
   'n-musen-dansar': -3.1, 'p-hej-hej-kort': -3.2, 'p-mane': -3.2, 'n-ja-vad-kul': -3.7, 'p-engang': -3.7, 'n-god-morgon': -3.8, 'p-en-katt': -3.8, 'p-mossa': -4.5, 'p-mus': -4.6 };   // mätt 2026-12-05
 const LJUD = [], sag = (t, n) => (LJUD.push({ t, fil: fil(n), vol: 2.5 * 10 ** ((LYFT_DB[n] ?? 0) / 20), tal: TAL[n] }), t + D[n]);
 const sagE = (u, n, paus = 0.3) => { A.mun.push([u, u + D[n]]); sag(u, n); return u + D[n] + paus; };   // C-märket säger något: munnen rör sig
@@ -284,13 +312,13 @@ const fx = (t, n, vol = 0.8, mer = {}) => LJUD.push({ t, fil: effekt(n), vol, ..
 // sakernas egna ljud (Sanna 2026-11-19: "more sound effects from the things"): efter ordet, när klossen snurrar i dansen, björnens brum i närbilderna
 const fxf = (t, p, vol = 0.8, mer = {}) => LJUD.push({ t, fil: `assets/ljud/effekter/${p}.m4a`, vol, ...mer });
 const BRUM = k => `mus-fniss/mus-fniss-${(k - 1) % 4 + 1}`;   // musens fniss (1–4; namnet BRUM är kvar från B)
-const LAT = { mus: ['mus-pip/mus-pip-1', 0.8], katt: ['mjau-glad/mjau-glad-1', 0.8], mane: ['godnatt-pling/godnatt-pling-1', 0.6], mossa: ['landa-mjuk/landa-mjuk-1', 0.7] };
+const LAT = { mus: ['mus-pip/mus-pip-1', 0.8], katt: ['mjau-glad/mjau-glad-1', 0.8], mane: ['godnatt-pling/godnatt-pling-1', 0.6], mossa: EN ? ['slurp/slurp-1', 0.7] : ['landa-mjuk/landa-mjuk-1', 0.7] };   // engelska: mjölken låter som en klunk
 const latFx = (s, t, langd = 0.85) => { const [p, v] = LAT[s.namn]; fxf(t, p, v, { langd, fade: 0.25 }); };
 const TEMPO = 0.8, MELLAN = 0.12, PAUS = 3.3, FYLL = 0.7;   // PAUS 4 → 3,3 (som E, Sanna 2026-11-25: snabbare tempo)
 const MITT = [960, 590, 1.2], NARA = [960, 640, 1.35];   // där teckningen ritas: mitt i bild (Sanna 2026-11-18), och "närbilden": saken kliver fram på "En mus!"
 const { mus, katt, mane, mossa } = SAKER;
 mus.tempo = 0.4; katt.tempo = 0.42; mane.tempo = mossa.tempo = 0.5;
-for (const s of Object.values(SAKER)) { s.bagar = []; s.luta = []; }   // bagar: [från, till, px] hopp i en båge; luta: [från, till, grader] riggen lutar kring fötterna
+for (const s of Object.values(SAKER)) { s.bagar = []; s.luta = []; s.tilt = []; }   // tilt: [från, till, grader från, grader till] (mjölkglaset lutar mot munnen)   // bagar: [från, till, px] hopp i en båge; luta: [från, till, grader] riggen lutar kring fötterna
 // Klossarnas lägen: kk = [t, x, y, z, sidan, båge, fall] (mitten i px, z mot kameran; båge = lyft på vägen dit, fall = faller dit)
 const GB = 875, golvY = sd => GB - sd / 2;   // klossarnas nederkant på golvet
 const RX = 0.2, RY = -0.22;   // alla klossar lutar lika, så att toppen och högra sidan syns och muren går ihop
@@ -369,7 +397,9 @@ const kSvarY = t => KSVAR.reduce((n, [t0, typ]) => n + (typ === 'ja' ? 26 * (bag
   : typ === 'hopp' ? -35 * bage(clamp((t - t0) / 0.5)) : typ === 'busig' ? 10 * bage(clamp((t - t0) / 1.2)) : 0), 0);
 const kSvarV = t => KSVAR.reduce((v, [t0, typ]) => v + (typ === 'busig' ? 8 * Math.sin((t - t0) * Math.PI * 5) * bage(clamp((t - t0) / 1.2))
   : typ === 'hopp' ? -6 * bage(clamp((t - t0) / 0.5)) : 0), 0);
-const KOMPIS = [560, 700, 0.95];   // musen står till vänster med fötterna på golvet (y + 252 · skalan = 939); månen och mössan ritas till höger
+const TRE_ORD = EN ? [0.05, 0.93, 1.75] : [0.05, 0.75, 1.35];   // när varje ord börjar i n-tre-pa-m (engelska "Mouse, moon, milk.", silencedetect 2026-12-06)
+const KOMPIS = [560, 700, 0.95];
+const MJ_VINKEL = -35, MJ_LUTA = 3, EN_DRICK = [750, 656];   // engelska: mjölkglaset vid munnen (mätt i stillbilder)   // musen står till vänster med fötterna på golvet (y + 252 · skalan = 939); månen och mössan ritas till höger
 const hoppLjud = t0 => { fx(t0 + 0.35, 'hopp-mjuk', 0.8); fx(t0 + 1.33, 'dunk', 0.5); };   // grisens hopp: tar sats 0,35 s, landar 1,35 s
 function ritaOchGissa(s, rit) {   // kritan ritar, "Hmm …", frågan, pausen och svaret: teckningen blir bilden
   const start = t + 0.6, klar = ritaSak(s, start, rit), hmm = sag(start + 0.8, 'p-hmm');
@@ -485,16 +515,38 @@ gissning(mossa, 'vicka', 'gunga', 1.4, [1240, 470, 1.0], [1240, 500, 1.1]);
 kanner(mossa.svar + 0.3, mossa.svar + 2.4, 'jatteglad', 'hurra'); fxf(mossa.svar + 0.6, 'mus-fortjust/mus-fortjust-2', 0.8, { langd: 1.6, fade: 0.3 });
 // där mössan sitter på huvudet: brättets underkant (bildens y 760) på riggens y 340, och 38 px lägre när den är neddragen
 const HATT_P = [KOMPIS[0], KOMPIS[1] + KOMPIS[2] * (2 - 584 * MUSS + 23 * MQ), KOMPIS[2]], HATT_NER = [HATT_P[0], HATT_P[1] + KOMPIS[2] * 38 * MUSS, HATT_P[2]];
+if (EN) {   // engelska: glaset glider fram till musens mun och lutar sig, musen dricker (mjölken sjunker), "Mmm!", och glaset ställs ner på golvet till höger
+  // DRICK: glasets ankare (botten mitt) så att den vänstra kanten når munnens högra sida när glaset lutar MJ_VINKEL; GOLV_P: på golvet, fritt från sovbilden
+  const GQ = 0.42, DRICK = [EN_DRICK[0], EN_DRICK[1], GQ], GOLV_P = [930, 939 - 250 * GQ, GQ];
+  const klunk = (t0, fran, till, n, sek = 1.0) => { mossa.niva.push([t0, t0 + sek, fran, till]); fxf(t0, `slurp/slurp-${n}`, 0.8); };
+  mossa.levande.push([t + 0.1, 'still']);
+  { const a = t + 0.2, b = flytta(mossa, a, ...DRICK, 1.4); mossa.bagar.push([a, b, 120]); fx(a, 'swoosh', 0.4);
+    mus.levande.push([a, 'titta', b + 0.3, 'nyfiken', { rikt: 0.6 }]);
+    t = Math.max(b, sag(a + 0.3, 'n-varsagod')) + 0.2; }
+  kamTill(t - 0.8, KOMPIS[0] + 110, KOMPIS[1] - 30, 1.5, 1.0);
+  const S0 = t; mossa.tilt.push([S0, S0 + 0.5, 0, MJ_VINKEL]);
+  klunk(S0 + 0.5, 1, 0.66, 3); klunk(S0 + 1.9, 0.66, 0.33, 4);
+  t = Math.max(sag(S0 + 0.8, 'n-dricker'), S0 + 3.0); mus.levande.push([S0 + 0.3, 'dricker', t]);
+  mossa.tilt.push([t, t + 0.4, MJ_VINKEL, -12]);   // lutar tillbaka lite medan musen njuter
+  kanner(t + 0.1, t + 0.6 + D['n-mums'] + 0.3, 'jatteglad'); fxf(t + 0.2, 'mus-fortjust/mus-fortjust-3', 0.7, { langd: 1.4, fade: 0.3 });
+  mus.levande.push([t + 0.7, 'nicka']);   // nickar nöjt på "Mmm!" (qa: bilden stod still 3 s)
+  t = sag(t + 0.6, 'n-mums') + 0.4;
+  mossa.tilt.push([t, t + 0.4, -12, MJ_VINKEL]); klunk(t + 0.4, 0.33, 0, 5, 1.2); mus.levande.push([t + 0.1, 'dricker', t + 1.8]); t += 2.0;
+  mossa.tilt.push([t, t + 0.5, MJ_VINKEL, 0]); kamTill(t + 0.2, 960, 540, 1, 1.0);
+  flytta(mossa, t + 0.4, ...GOLV_P, 1.1); fx(t + 0.4, 'glid', 0.5); fx(t + 1.5, 'dunk', 0.3);
+  kanner(t + 0.3, t + 1.6, 'kawaii'); t += 1.8;
+} else {
 { const a = t + 0.2, b = flytta(mossa, a, ...HATT_P, 1.4); mossa.bagar.push([a, b, 180]); mossa.levande.push([a, 'still']); fx(a, 'swoosh', 0.4);
-  kanner(a, b + 0.2, 'nyfiken', { upp: 1 }); mus.levande.push([a, 'titta', b, 'nyfiken', { upp: 1 }]);
-  HATT[0] = b; mossa.gomd = [b, 1e9]; mus.hopp.push(b - 0.05); fxf(b - 0.05, 'landa-mjuk/landa-mjuk-1', 0.7);
-  t = b + 0.2; }
-kanner(t, t + 0.3 + D['n-mossan-pa'] + 0.4, 'forvanad');
-t = sag(t + 0.3, 'n-mossan-pa') + 0.3;
-mus.levande.push([t, 'reagera', t + 1.5, 'glad', 'hurra']); HATT[1] = t + 0.3; fxf(t + 0.3, 'klad-sus/klad-sus-1', 0.6, { fade: 0.3 });   // tassarna upp: drar ner mössan
-t = sag(t + 0.5, 'n-over-oronen') + 0.3;
-kanner(t, t + 0.2 + D['n-varmt-skont'] + 0.6, 'kawaii'); fxf(t + 0.1, 'mus-fortjust/mus-fortjust-3', 0.7, { langd: 1.4, fade: 0.3 });
-t = sag(t + 0.2, 'n-varmt-skont') + 0.5;
+    kanner(a, b + 0.2, 'nyfiken', { upp: 1 }); mus.levande.push([a, 'titta', b, 'nyfiken', { upp: 1 }]);
+    HATT[0] = b; mossa.gomd = [b, 1e9]; mus.hopp.push(b - 0.05); fxf(b - 0.05, 'landa-mjuk/landa-mjuk-1', 0.7);
+    t = b + 0.2; }
+  kanner(t, t + 0.3 + D['n-mossan-pa'] + 0.4, 'forvanad');
+  t = sag(t + 0.3, 'n-mossan-pa') + 0.3;
+  mus.levande.push([t, 'reagera', t + 1.5, 'glad', 'hurra']); HATT[1] = t + 0.3; fxf(t + 0.3, 'klad-sus/klad-sus-1', 0.6, { fade: 0.3 });   // tassarna upp: drar ner mössan
+  t = sag(t + 0.5, 'n-over-oronen') + 0.3;
+  kanner(t, t + 0.2 + D['n-varmt-skont'] + 0.6, 'kawaii'); fxf(t + 0.1, 'mus-fortjust/mus-fortjust-3', 0.7, { langd: 1.4, fade: 0.3 });
+  t = sag(t + 0.2, 'n-varmt-skont') + 0.5;
+}
 kanner(t, t + 1.3, 'somnig', 'strack'); fxf(t + 0.1, 'gaspning/gaspning-2', 0.7, { langd: 1.6, fade: 0.4 }); t += 1.4;
 kamTill(t, 880, 560, 1.12, 2.0);   // lite närmare, månen syns kvar
 SOV[0] = t; mus.levande.push([t, 'reagera', t + 0.3, 'somnig', 'huka']);   // hukar 0,3 s, hoppar 0,3–1,2 s, sovbilden byts in i toppen
@@ -519,7 +571,7 @@ const START = [mus, mane, mossa], TUR = [mossa, mus, mane];   // klossarna från
 START.forEach((s, i) => { const t0 = u + 0.2 + TUR.indexOf(s) * 0.8;
   s.kk.push([0, ...RC[i], 0, RS]); s.kpop = s.ksyns = t0; fx(t0, 'duns', 0.45);
   s.pa = [t0 + 0.3, t0 + 1.1]; fx(t0 + 1.0, 'klistra', 0.8); });
-HATT[2] = mossa.pa[0]; mossa.gomd[1] = mossa.pa[0]; mossa.kf.push([mossa.pa[0] - 0.01, ...HATT_NER]);   // (mossa = mössan, döps om nedan)
+if (!EN) { HATT[2] = mossa.pa[0]; mossa.gomd[1] = mossa.pa[0]; mossa.kf.push([mossa.pa[0] - 0.01, ...HATT_NER]); }   // (mossa = mössan, döps om nedan)
 u += 0.2 + 2 * 0.8 + 1.5;
 kamTill(u - 1.0, 960, 655, 1.35, 1.0);   // nära klossarna medan de blandas (lite högre och lite längre bort: klossen som lyfts syns hela och går fri från bokstavsmärket)
 // Gömleken (ABC-c3 2:59): "Titta noga." medan jordgubben hoppar, klossarna vänder ryggen till (bilden syns inte), blandas
@@ -556,7 +608,7 @@ const VANTAR = [MUR[1][0] + 440, golvY(MS), MUR[1][2]];   // UDDA 1: ord 3 vänt
 mus.toppT.push([u + 1.6, 1e9]);   // toppT: när klossen står ovanpå en annan (då lyfter den lite när den hoppar)
 const avTopp = (s, t0) => { if (s.toppT.length) s.toppT.at(-1)[1] = t0; };
 // Muren (recept 3, 2026-12-06): Malin säger de tre orden när muren står, varje kloss hoppar på sitt ord (samma tider som före discot)
-{ const t0 = u + 1.9; [mus, mane, mossa].forEach((s, i) => s.hopp.push(t0 + [0.05, 0.75, 1.35][i])); u = sag(t0, 'n-tre-pa-m') + 0.5; }
+{ const t0 = u + 1.9; [mus, mane, mossa].forEach((s, i) => s.hopp.push(t0 + TRE_ORD[i])); u = sag(t0, 'n-tre-pa-m') + 0.5; }
 // En runda: den udda dunsar ner överst till höger (sitt ljud), Malin säger alla orden, frågan i två led, pausen, svaret, och så
 // åker den ut. Första rundan säger Malin "Titta! En till."; andra rundan kan barnet leken. Tredje rundan (redan) står den udda
 // redan i muren, nere under en annan kloss, och vägen ut är en egen (vag).
@@ -646,7 +698,7 @@ fx(t + 0.8, 'swoosh', 0.5); fx(t + 1.68, 'duns', 0.4); t += 1.9;
 // "Alla börjar på bokstaven A.", sedan "Nu dansar vi!" och ett kort disco med 005:s discokula, mjuka ljusfläckar och klossar
 // som hoppar i takt, varannan på varannat slag. Inget blinkar, ingen kloss snurrar.
 kamTill(t, 960, 600, 1.12, 1.6);   // lite närmare
-[mus, mane, mossa].forEach((s, i) => s.hopp.push(t + [0.05, 0.75, 1.35][i])); t = sag(t, 'n-tre-pa-m') + 0.3;
+[mus, mane, mossa].forEach((s, i) => s.hopp.push(t + TRE_ORD[i])); t = sag(t, 'n-tre-pa-m') + 0.3;
 A.hopp.push(t + 0.2, t + D['p-alla-m'] - 1.0);
 t = sag(t, 'p-alla-m') + 0.4;
 for (const s of RADEN) s.hopp.push(t);
@@ -725,7 +777,8 @@ DISCO[1] = KULA.upp = 1e9;   // discot är på tills bokstäverna tar över bild
 // "Hej då! Vi ses!", G svarar jätteglatt (x-hejda, Sanna 2026-11-30: "a more happy F sound"), båda hoppar på varje G, och bokstäverna står kvar medan bilden tonar ut. Ingen musik efter sången.
 t = sang(SANG.slut) + 0.1;
 const HEJDA_HOPP = [];
-{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; A.mun.push([a + 0.15, a + 0.6], [a + 0.8, a + 1.3]); HEJDA_HOPP.push(a + 0.19 - MUSIK_DISCO, a + 0.84 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
+{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; const [m1, m2] = EN ? [[0.13, 0.61], [0.7, 1.18]] : [[0.15, 0.6], [0.8, 1.3]];   // engelska: Claras "Em! Em!", mätt i x-hejda
+  A.mun.push([a + m1[0], a + m1[1]], [a + m2[0], a + m2[1]]); HEJDA_HOPP.push(a + m1[0] + 0.04 - MUSIK_DISCO, a + m2[0] + 0.04 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
 const IRIS = [t, t + 1.1, t + 1.45, t + 1.95], UT = [t + 1.95, t + 2.35], DURATION = UT[1];   // kritirisen runt bokstavens ansikte och svart, sedan prenumerera-kortet (Sanna 2026-11-30)
 // Musiken i tre delar (Sanna 2026-11-18 kväll: den korta slingan hördes gå om): Gissa teckningens bädd medan kritan ritar,
 // Städa-radions sömlösa slinga (64 s) under leken och den funkiga tagningen (disco-funkig.m4a) i discot och till slutet.
@@ -1020,6 +1073,9 @@ function levande(s, t) {
       if (typ === 'oron' && t >= t0 && t < t1 + 0.3) {   // öronen vickar i lövhögen (ledtråd)
         const k = inUt(clamp((t - t0) / 0.3)) * inUt(clamp((t1 + 0.3 - t) / 0.3)), v = 16 * Math.sin((t - t0) * 2 * Math.PI * 1.4) * k;
         f = { ...(typeof f === 'string' ? R.param(f) : f) }; f.oron = [(f.oron?.[0] ?? 0) + v, (f.oron?.[1] ?? 0) - v]; }
+      if (typ === 'dricker' && t >= t0 && t < t1 + 0.25) {   // engelska: dricker ur glaset, liten rund mun, nöjda ögon, lutar sig mot glaset (som J:s suger)
+        const k = inUt(clamp((t - t0) / 0.25)) * inUt(clamp((t1 + 0.25 - t) / 0.25));
+        f = R.blanda(f, { ...R.param('glad'), glad: [1, 1], streck: 0, mun: [8, 8, 0, 466] }, k); p = R.blandaPose(p, P('neutral', { luta: MJ_LUTA }), k); }
       if (typ === 'reagera' && t >= t0 && t < t1 + 0.35) {   // närbilden: ett uttryck och en pose en stund
         const k = inUt(clamp((t - t0) / 0.3)) * inUt(clamp((t1 + 0.35 - t) / 0.35));
         p = R.blandaPose(p, P(pose), k); f = R.blanda(f, R.param(ansikte), k);
@@ -1230,6 +1286,11 @@ function rita(t) {
     for (const [oga, glimt, r] of s.blink ?? []) { const blundar = (t + 10 + s.ki * 0.9) % 3 < 0.15;   // var tredje sekund, var sin fas
       oga.setAttribute('ry', r * 1.12 * (blundar ? 0.1 : 1)); glimt.setAttribute('opacity', blundar ? 0 : 1); }
   }
+  if (mossa.mjolk && mossa.svar !== undefined && t > mossa.svar) {   // engelska: glaset lutar, mjölkens yta ligger vågrät i bilden och sjunker
+    const tl = mossa.tilt.findLast(([a]) => t >= a), v = tl ? lerp(tl[2], tl[3], inUt(del(tl, t))) : 0;
+    if (v) mossa.liv.setAttribute('transform', `rotate(${v.toFixed(2)} 0 250)`);
+    const n = mossa.niva.findLast(([a]) => t >= a), k = n ? lerp(n[2], n[3], inUt(del(n, t))) : 1, y = lerp(853, 244, k);
+    for (const [a, b] of Object.entries({ x: -600, y: k >= 1 ? -400 : y, width: 1900, height: k <= 0 ? 0 : 1600, transform: `rotate(${(-v).toFixed(2)} 332 ${y.toFixed(1)})` })) mossa.nivaKlipp.setAttribute(a, b); }
   nattRita(t, ut);
   sakerG.style.opacity = ut; document.getElementById('sakskuggor').style.opacity = ut;
   disco(t, ut);

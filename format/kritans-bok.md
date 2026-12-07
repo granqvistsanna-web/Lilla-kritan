@@ -299,6 +299,22 @@ En svensk barnsång på YouTube (2:50, en tandborstningssång) berättas i en po
 - **Flytande rörelse.** Figurerna står aldrig helt still (andas och gungar lite hela tiden), och kameran accelererar och bromsar mjukt. Vi har redan andning och `glid()`, men titta efter stillastående bildrutor mellan rörelserna.
 - **Ett uppslag per vers.** Varje plats ger ett nytt djur och en ny rad om tänderna, och vändningen markerar att något nytt kommer. För oss betyder det högst två platser (regler.md), alltså **en** vändning per avsnitt, och ingen ny figur per uppslag (högst 3 figurer).
 
+#### Provat i `produktion/three-rum/popupbok/vand-prov/` (2026-12-06–07, förhandsvisning, inte godkänt än)
+
+Dammen med spegling, bladvändningen och kaninen som går in och vinkar, utan röst (12,5 s). Slutet utanför boken provades i 062 med `?slut=ut`. Det här fungerade, i fyra omgångar med Sannas feedback:
+
+- **Bladet böjer sig från främre högra hörnet** (Sanna: *"not a stiff page"*). Varje kolumn av bladet är en båge: vinkeln växer med avståndet från ryggen, högst rakt upp (så bladet aldrig går bakom pärmen), med en ledning i sidled (höger först, `LEDA` 0,5) och en krökning som är störst mitt i vändningen (`KROK` 1,2). Marken, dammen och nästa himmel böjs i samma form, med 24 steg ut från ryggen.
+- **Korten på bladet böjs med.** Stela kort stack igenom det böjda bladet. Under vändningen syns i stället böjbara kopior av de nedfällda korten: ett delat plan, i den platta posen, med fler steg i sidled för breda kullar (ett per 0,08).
+- **Alla kort ligger platta innan bladet lyfter.** Korten ner 0,3 s, bladet 0,8 s senare (1,15 s långt), nästa uppslags kort upp 0,25 s efter att bladet står, bakifrån och fram på 0,6 s. Raden med vändningen behöver ca 3 s.
+- **Tryckta baksidor** (Sannas idé): ett nedfällt kort visar sin bild svagt, som ett tryck på papperet (papperets färg där bilden finns, bilden ovanpå med 50 % täckning), i stället för vitt. Tre saker gjorde det rätt:
+  - **Trycket ligger som kortet, inte vänt för tittaren** (Sanna 2026-12-07: *"prints look upside down before fold up"*). Korten fälls framåt, så bildens topp ligger mot oss och reser sig först. Vänds trycket så att det ser rättvänt ut ovanifrån, så vänder bilden sig när kortet reser sig.
+  - **Egen höjd per kort**, annars flimrar de (Sanna: *"flickery"*): det främsta fälls först och ligger underst, det bakersta överst (0,002 + 0,0012 per kort, som `FALL.upp`). Bladet med korten ligger 1 mm högre än nästa uppslags tryck, så de ligger under det tills bladet lyfter.
+  - **Figurens tryck fryses** när den ligger ner. Riggens boil ritade om trycket varje bildruta och flimrade.
+- **Kameran glider in medan korten fälls upp** (2,9 s, från hela uppslaget till halvbild), inget stopp emellan.
+- **Figuren fälls upp med korten och går sedan inom bild** (Sanna: *"walk in frame not be cut in"*). Hon ligger tryckt på nästa uppslag, reser sig sist av korten och går ca halva bildens bredd med riggens steg (`L.steg`, fasen ur vägen som 064:s `gaM`/`gaN`, jämnt antal steg, vänder sig åt det håll hon går). Kameran siktar mitt på vägen och följer henne till mitten när hon stannar. Tre skutt in från bildkanten (första omgången) avvisades: *"walk in better rig"*.
+- **Vinka utan armens rot** (Sanna: *"not see the root of arm"*, *"still see edge of bottom arm"*). Kanels arm är kort, så dess runda rotände syns bredvid kroppen vid alla höga vinklar. Det räckte inte att sänka vinkeln. Det som fungerade: 91 ± 5° och axeln 36 px in bakom kroppen medan hon vinkar (`gom` 0,18, tonat med vinkningen), så att tassen och underarmen syns men inte rotänden. Den delade `vink()` i `uppslag.js` (115 ± 18 med `stor`) är oförändrad, så kontrollera grodans vinkning i 062:s slut på samma sätt.
+- **Dammen** är en spegel (three.js `Reflector`) med egen shader: vågor i sidled, mörkare strandkant, ljusare mitt och glimtar. Den döljs när bladet lyfter.
+
 ## 4. Ljudet
 
 Som bilderboken: figurens ljudfamilj (8 känslor), `pop` när kort fälls upp, `prassel-tyg` när pärmen slås upp och igen, `landa-mjuk` när den stängs, `krita-ritar` som slinga medan kritan ritar, `glitter` och `tindra` när teckningen fylls i, `glimt` per sak som barnet hittar. **En matta under hela scenen** som hör till temat (062: `skogsljud` 0,3), Openverse först.

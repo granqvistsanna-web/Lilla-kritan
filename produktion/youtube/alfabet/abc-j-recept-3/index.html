@@ -27,7 +27,14 @@ const ell = (cx, cy, rx, ry) => `M${cx} ${cy - ry} C${cx + rx * .55} ${cy - ry} 
 const render = navigator.webdriver;
 // Datorrösten ligger kvar i platshallare/.
 const ROST = 'assets/ljud/roster/alfabet/abc-j-recept-3';
-const fil = n => `${ROST}/${n}.m4a`;
+// Engelska versionen (Tiny Crayon TV, 2026-12-06, efter L): index.html?en (render.mjs --en → abc-j-recept-3-en.mp4). Shanny (eleven_v4, en fil per replik,
+// en/rost.txt) i abc-j-recept-3-en/, de delade raderna ur abc-en-fast/ (EN_FAST), bokstavens toner (x-*) Clara. Jordgubben blir en geléböna (jelly bean,
+// Sanna 2026-12-06), discot går på instrumentalen som i L (sager-j är svensk sång). Utan ?en är allt som förut.
+const EN = new URLSearchParams(location.search).has('en');
+const EN_FAST = new Set(['p-hej-hej', 'p-kritan-ritar', 'n-ja-vad-kul', 'n-vad-ritar-nu', 'p-hmm', 'p-vem', 'p-vad-blir', 'n-kan-du-kritan', 'n-nu-ritar', 'n-busiga',
+  'p-engang', 'p-nuleker', 'n-titta-noga-1', 'n-dar-ar-den', 'p-entill', 'p-vilken', 'p-nu-dansar', 'p-hej-da-slut']);   // = abc-en-fast/rost.txt
+const EN_SOM = { 'p-hej-hej-kort': 'p-hej-hej' };   // J:s namn → abc-en-fast
+const fil = n => { if (!EN) return `${ROST}/${n}.m4a`; const f = EN_SOM[n] ?? n; return `assets/ljud/roster/alfabet/${EN_FAST.has(f) ? 'abc-en-fast' : 'abc-j-recept-3-en'}/${f}.m4a`; };
 const effekt = n => `assets/ljud/effekter/${n}/${n}-${n === 'jippi' ? 4 : 1}.m4a`;   // jippi-1 börjar mitt i ordet (hördes avklippt, Sanna 2026-11-30), jippi-4 är hel
 const langd = async (f, reserv) => {   // m4a-längden ur mvhd, som i gissa.js
   const r = await fetch('/' + f).catch(() => null); if (!r?.ok) return reserv;
@@ -92,6 +99,14 @@ const SAKER = {
       ['sugror', iTeckning('M300 130 L430 165 Q455 178 470 230 L606 815', ...JUICE.slice(1)), '#3F9F94', 13, 0.9],
       ['rand', iTeckning('M352 124 L340 152 M410 138 L396 168 M452 250 L500 262 M478 360 L526 372 M506 478 L554 490 M534 596 L582 608 M560 712 L608 724', ...JUICE.slice(1)), '#3F9F94', 9, 0.9]] },
 };
+if (EN) {   // engelska: jordgubben blir en geléböna (jelly bean, Sanna 2026-12-06): rekvisita/gelebona-abc, samma 1024-ruta och samma fötter som jordgubben,
+  // så att riggen, ansiktet och jackan passar (jackan sitter lite rymligt). Riggens kropp byts mot bönan nedan (s.fig), teckningen här.
+  const kurva = 'M690 330 Q640 450 688 572';   // bönans insvängda sida, en inre linje (frågan, ritas sent)
+  Object.assign(SAKER.jordgubbe, { fragaVid: 'kurva',
+    streck: [['kontur', await kontur('rekvisita/gelebona-abc/cut/gelebona-faceless', ...JOSSAN), '#A3261E', 15, 6.0],
+      ['kurva', iTeckning(kurva, ...JOSSAN), '#B93A34', 12, 0.8],
+      ...SAKER.jordgubbe.streck.filter(([n]) => /^(oga|mun|kind)/.test(n))] });
+}
 const RIGG_SKALA = JS;
 
 // ---------- scenen ----------
@@ -172,9 +187,12 @@ for (const [namn, s] of Object.entries(SAKER)) {
   s.kf = []; s.hopp = []; s.T = {}; s.levande = []; s.fram = []; s.kk = []; s.toppT = []; s.landa = []; s.spinn = []; s.vick = [];
 }
 // kompisen blir riggen: fötterna på teckningens mark
+const bona = fig => { if (EN) for (const im of fig.querySelectorAll('image'))   // engelska: gelébönans kropp i jordgubbens rigg (benen är jordgubbens, samma plats)
+  if ((im.getAttribute('href') ?? '').endsWith('cut/jossan-body.png')) im.setAttribute('href', '/assets/rekvisita/gelebona-abc/cut/gelebona-body.png'); return fig; };
 for (const s of Object.values(SAKER)) if (s.rigg) {   // riggarna (elefanten, katten, hunden): fötterna på teckningens mark
   s.R = await v2rigg(s.rigg); s.fig = s.R.figur(0, 0, 1, el('g', { transform: `translate(0 252) scale(${s.riggSkala ?? RIGG_SKALA})` }, s.liv));
-  s.fig.querySelector('.skugga').style.display = 'none';   // scenens markskugga i stället (den åker inte med när scenen lyfter figuren)
+  s.fig.querySelector('.skugga').style.display = 'none';
+  if (s.rigg === 'jordgubben-jossan') bona(s.fig);   // scenens markskugga i stället (den åker inte med när scenen lyfter figuren)
   s.P = (bas = 'neutral', extra = {}) => ({ ...s.R.blandaPose('neutral', bas, 1), ...extra });
 }
 await ladda(KRITAN.BILD.slice(1));   // den delade kritan (verktyg/kritan-ritar.js, skillen kritan-ritar), Sanna 2026-11-25
@@ -255,9 +273,15 @@ const TAL = {
   // Olivia (J pratar bara med sin bokstav, och ljudar orden)
   'x-glad': 'J!', 'x-halsar': 'J-j!', 'x-ja': 'J! J!', 'x-nej': 'Ji-ji!', 'x-undrar': 'J?', 'x-hejda': 'J-j!', 'p-j-j-jordgubbe': 'J, j, jordgubbe!', 'p-j-j-jacka': 'J, j, jacka!', 'p-j-j-juice': 'J, j, juice!',
 };
+if (EN) for (const f of ['abc-en-fast/rost.txt', 'abc-j-recept-3/en/rost.txt'])   // engelska texterna (rader.json, QA) ur rost-filerna
+  for (const [, n, x] of (await (await fetch(`/produktion/youtube/alfabet/${f}`)).text()).matchAll(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/gm))
+    for (const k of [n, ...Object.keys(EN_SOM).filter(k => EN_SOM[k] === n)]) if (k in TAL) TAL[k] = x;
+if (EN) { for (const k of ['p-j-j-jordgubbe', 'p-j-j-jacka', 'p-j-j-juice']) delete TAL[k];   // sägs inte längre, inga engelska filer
+  Object.assign(TAL, { 'x-glad': 'Jay!', 'x-halsar': 'Jay-jay!', 'x-ja': 'Jay! Jay!', 'x-nej': 'Jay-jay!', 'x-undrar': 'Jay?', 'x-hejda': 'Jay! Jay!' }); }   // Claras toner
 const D = Object.fromEntries(await Promise.all(Object.keys(TAL).map(async n => [n, await langd(fil(n), 1.5)])));
 // Talnivåns avvikelse från medianen (dB, mätt 2026-11-30): tysta repliker lyfts och starka sänks. Filerna är orörda; render.mjs har toppbegränsare.
-const LYFT_DB = { 'p-glass-inte': 8.8, 'n-tack': 8.4, 'n-varsagod': 5.7, 'n-tre-pa-j': 4.7, 'n-busiga': 4.4, 'p-alla-j': 4.3, 'p-hmm': -6, 'p-vem': -4.7, 'n-var-ar-jordgubben': -4.4 };
+const TRE_ORD = EN ? [0.05, 1.34, 2.24] : [0.05, 0.75, 1.35];   // när varje ord börjar i n-tre-pa-j (engelska "Jelly bean, jacket, juice.", silencedetect 2026-12-06)
+const LYFT_DB = EN ? {} : { 'p-glass-inte': 8.8, 'n-tack': 8.4, 'n-varsagod': 5.7, 'n-tre-pa-j': 4.7, 'n-busiga': 4.4, 'p-alla-j': 4.3, 'p-hmm': -6, 'p-vem': -4.7, 'n-var-ar-jordgubben': -4.4 };
 const LJUD = [], sag = (t, n) => (LJUD.push({ t, fil: fil(n), vol: 2.5 * 10 ** ((LYFT_DB[n] ?? 0) / 20), tal: TAL[n] }), t + D[n]);
 const sagE = (u, n, paus = 0.3) => { A.mun.push([u, u + D[n]]); sag(u, n); return u + D[n] + paus; };   // C-märket säger något: munnen rör sig
 const fx = (t, n, vol = 0.8, mer = {}) => LJUD.push({ t, fil: effekt(n), vol, ...mer });
@@ -536,7 +560,7 @@ const VANTAR = [MUR[1][0] + 440, golvY(MS), MUR[1][2]];   // UDDA 1: ord 3 vänt
 jordgubbe.toppT.push([u + 1.6, 1e9]);   // toppT: när klossen står ovanpå en annan (då lyfter den lite när den hoppar)
 const avTopp = (s, t0) => { if (s.toppT.length) s.toppT.at(-1)[1] = t0; };
 // Muren (recept 3, 2026-12-06): Malin säger de tre orden när muren står, varje kloss hoppar på sitt ord (samma tider som före discot)
-{ const t0 = u + 1.9; [jordgubbe, jacka, juice].forEach((s, i) => s.hopp.push(t0 + [0.05, 0.75, 1.35][i])); u = sag(t0, 'n-tre-pa-j') + 0.5; }
+{ const t0 = u + 1.9; [jordgubbe, jacka, juice].forEach((s, i) => s.hopp.push(t0 + TRE_ORD[i])); u = sag(t0, 'n-tre-pa-j') + 0.5; }
 // En runda: den udda dunsar ner överst till höger (sitt ljud), Malin säger alla orden, frågan i två led, pausen, svaret, och så
 // åker den ut. Första rundan säger Malin "Titta! En till."; andra rundan kan barnet leken. Tredje rundan (redan) står den udda
 // redan i muren, nere under en annan kloss, och vägen ut är en egen (vag).
@@ -626,7 +650,7 @@ fx(t + 0.8, 'swoosh', 0.5); fx(t + 1.68, 'duns', 0.4); t += 1.9;
 // "Alla börjar på bokstaven A.", sedan "Nu dansar vi!" och ett kort disco med 005:s discokula, mjuka ljusfläckar och klossar
 // som hoppar i takt, varannan på varannat slag. Inget blinkar, ingen kloss snurrar.
 kamTill(t, 960, 600, 1.12, 1.6);   // lite närmare
-[jordgubbe, jacka, juice].forEach((s, i) => s.hopp.push(t + [0.05, 0.75, 1.35][i])); t = sag(t, 'n-tre-pa-j') + 0.3;
+[jordgubbe, jacka, juice].forEach((s, i) => s.hopp.push(t + TRE_ORD[i])); t = sag(t, 'n-tre-pa-j') + 0.3;
 A.hopp.push(t + 0.2, t + D['p-alla-j'] - 1.0);
 t = sag(t, 'p-alla-j') + 0.4;
 for (const s of RADEN) s.hopp.push(t);
@@ -639,12 +663,15 @@ t = sag(t + 0.3, 'p-nu-dansar') + 0.1;
 // sång 1,1–18,3 s, sedan instrumentalt till 36,13 s. Tiderna står i sångens egna sekunder, mätta ur tagningen (demucs + whisper + librosa):
 // närbild på första ordraden, klossarna snurrar och hoppar på andra "J säger", kompisen hoppar in och pyramiden står klar på sista ordet
 // ("juicen"), lila från slag 35 (när sången är slut) till slutet. Ett slag är sångens slag. Instrumentalen disco-funkig används inte längre här.
-const B = 60 / 110.34, B0 = 0.183;   // sångens slag och första slag
-const SANG = { fil: 'assets/ljud/musik/abc-sang/sager-j.m4a', langd: 36.81, vol: 0.9,
+const B = EN ? 60 / 98.35 : 60 / 110.34, B0 = EN ? 0.1 : 0.183;   // sångens slag och första slag (engelska: instrumentalen, som L)
+const b = k => +(0.1 + k * 60 / 98.35).toFixed(3);   // instrumentalens slag k → sekunder (engelska)
+const SANG = EN ? { fil: 'assets/ljud/musik/disco-funkig.m4a', langd: 20.76, vol: 0.75,   // engelska: L:s instrumental och tider (DISCO_TAKT)
+  intro: b(7), gunga: [b(8), b(13)], paus: b(15), hopp: [b(17), b(18), b(22)],
+  eko: [b(8), b(16)], lila: 48, bokstav: b(25), gemen: b(26), heja: [b(28), b(30), b(32)], sist: 20.13, slut: 20.76 } : { fil: 'assets/ljud/musik/abc-sang/sager-j.m4a', langd: 36.81, vol: 0.9,
   intro: 4.88, gunga: [5.48, 9.25], paus: 10.35, hopp: [11.85, 14.56, 16.76],   // närbild med huk-dansen, klossarna snurrar, hoppar, kompisen in, pyramiden
   eko: [1.12, 3.3, 9.85, 11.85], lila: 35, bokstav: 19.76, gemen: 20.3, heja: [32.81, 33.9, 34.98], sist: 35.53, slut: 36.13 };   // eko: där bokstaven sjungs; heja: märket hoppar före sista slaget
 const SANG_FINNS = true;
-const SLAG = B, MUSIK_DISCO = t + 0.25, SLAG_N = Math.ceil((SANG.heja[2] + 1) / SLAG);
+const SLAG = EN ? B / 2 : B, MUSIK_DISCO = t + 0.25, SLAG_N = Math.ceil((SANG.heja[2] + 1) / SLAG);
 const sang = x => MUSIK_DISCO + x;
 const DANS_STEG = [[0, 'gung'], [SANG.gunga[0], 'huk'], [SANG.gunga[1], 'vick'], [SANG.paus, 'strack']];   // [instrumentalens sekund, steg]: ett nytt steg per fras (2026-12-06); jordgubben har inga armar, så vick och sträck (som O)
 const slag = k => MUSIK_DISCO + B0 + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
@@ -710,7 +737,8 @@ DISCO[1] = KULA.upp = 1e9;   // discot är på tills bokstäverna tar över bild
 // "Hej då! Vi ses!", G svarar jätteglatt (x-hejda, Sanna 2026-11-30: "a more happy F sound"), båda hoppar på varje G, och bokstäverna står kvar medan bilden tonar ut. Ingen musik efter sången.
 t = sang(SANG.slut) + 0.1;
 const HEJDA_HOPP = [];
-{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; A.mun.push([a + 0.1, a + 0.4], [a + 0.6, a + 0.95]); HEJDA_HOPP.push(a + 0.14 - MUSIK_DISCO, a + 0.7 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
+{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; const [m1, m2] = EN ? [[0.13, 0.68], [0.8, 1.33]] : [[0.1, 0.4], [0.6, 0.95]];   // engelska: Claras "Jay! Jay!", mätt i x-hejda
+  A.mun.push([a + m1[0], a + m1[1]], [a + m2[0], a + m2[1]]); HEJDA_HOPP.push(...(EN ? [m1[0] + 0.01, m2[0]] : [0.14, 0.7]).map(x => a + x - MUSIK_DISCO)); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
 const IRIS = [t, t + 1.1, t + 1.45, t + 1.95], UT = [t + 1.95, t + 2.35], DURATION = UT[1];   // kritirisen runt bokstavens ansikte och svart, sedan prenumerera-kortet (Sanna 2026-11-30)
 // Musiken i tre delar (Sanna 2026-11-18 kväll: den korta slingan hördes gå om): Gissa teckningens bädd medan kritan ritar,
 // Städa-radions sömlösa slinga (64 s) under leken och den funkiga tagningen (disco-funkig.m4a) i discot och till slutet.
@@ -718,7 +746,7 @@ const LEKMUSIK = Math.max(NULEKER, LEKSLUT - 64);   // slingan är 64 s och går
 // Två musiker ligger aldrig över varandra (Sanna 2026-11-30 "some music overlapping"): den ena har tonat ut när nästa börjar.
 LJUD.unshift({ t: 0, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: 0.38, loop: true, langd: LEKMUSIK, fade: 1.2 },   // 0.5 → 0.38 (Sanna 2026-11-25, 0:33: sänk musiken lite)
   { t: LEKMUSIK, fil: 'assets/ljud/musik/stada-radion-slinga.m4a', vol: 0.42, langd: LEKSLUT - LEKMUSIK, fade: 1.8, fadeIn: 1.0 },
-  { t: MUSIK_DISCO, fil: SANG.fil, vol: SANG.vol, langd: SANG.langd, fadeIn: 0.12 });   // sången klipps och tonas aldrig
+  { t: MUSIK_DISCO, fil: SANG.fil, vol: SANG.vol, langd: SANG.langd, fadeIn: 0.12, ...(EN ? { fade: 0.6 } : {}) });   // sången klipps och tonas aldrig (engelska: instrumentalen tonas i sitt tvära slut, som L)
 const STRECK = [];   // alla streck i tidsordning, för kritan
 for (const s of Object.values(SAKER)) for (const x of s.streck) STRECK.push([s, x[0], ...s.T[x[0]], x[2]]);
 STRECK.sort((a, b) => a[2] - b[2]);
@@ -803,7 +831,7 @@ const vanG = el('g', {}), vanSk = VAN.map(() => el('ellipse', { fill: 'url(#saks
 fdG.insertBefore(vanG, fdG.firstChild);
 const vanPlats = VAN.map(() => el('g', {}, vanLyft));   // var sak på sin platta
 // i mitten riggen; sakerna på sidorna är kopior av sina egna bilder (ansiktet och delarna följer med)
-const vanFig = jordgubbe.R.figur(0, 0, 1, el('g', { transform: `translate(0 252) scale(${RIGG_SKALA})` }, vanPlats[1]));
+const vanFig = bona(jordgubbe.R.figur(0, 0, 1, el('g', { transform: `translate(0 252) scale(${RIGG_SKALA})` }, vanPlats[1])));
 vanFig.querySelector('.skugga').style.display = 'none';
 const vanKopia = n => { const s = VAN[n], k = vanPlats[n].appendChild(s.liv.cloneNode(true)), fran = [...s.liv.querySelectorAll('*')], till = k.querySelectorAll('*'), m = e => till[fran.indexOf(e)];
   return { k, delar: (s.delEl ?? []).map(([, e, x, y]) => [m(e), x, y]), ogon: (s.blink ?? []).map(([o, g, r]) => [m(o), m(g), r]) }; };

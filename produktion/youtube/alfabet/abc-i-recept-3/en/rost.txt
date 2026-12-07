@@ -1,0 +1,35 @@
+p-bokstaven-i  [warm] The letter I.
+n-hej-i  [happy] Hi, I!
+n-ska-vi-leka  [curious] Do you want to play, I?
+p-igelkott  [happy] An iguana!
+p-igelkott-i  [happy] Yes! Iguana starts with I!
+n-hej-igelkotten  [happy] Hello, little iguana!
+n-vill-bygga  [warm] The iguana wants to build a little house.
+n-gomma-sig  [warm] A little house to hide behind.
+n-rita-koja  [playful] Crayon, can you help the iguana?
+n-vad-sa-du  [curious] What's that, little iguana?
+n-maste-i  [curious] Oh! It has to start with I?
+p-potta  [curious] A potty?
+p-en-potta  [surprised] It's a potty!
+n-ingen-koja  [playful] A potty isn't a house!
+p-potta-inte  [playful] Potty doesn't start with I.
+p-hej-da-pottan  [warm] Bye, potty!
+n-nagot-pa-i  [playful] Something to build with that starts with I, please!
+p-is  [happy] Ice!
+p-ocksa-is  [happy] Ice starts with I, too!
+n-isen-kall  [curious] Ooh! The ice is cold!
+n-bygga-av-is  [curious] Can you build a house out of ice?
+n-rita-av-is  [playful] Crayon, draw a house made of ice!
+p-igloo  [happy] An igloo!
+p-ocksa-igloo  [happy] Igloo starts with I, too!
+n-hus-av-is  [happy] A little house made of ice!
+n-varsagod  [warm] Here you go, little iguana!
+n-tack  [happy] Thank you, crayon!
+n-gommer-sig  [playful] Quick, little iguana! Hide!
+n-var-ar-bakom  [curious] Where's the iguana?
+n-tittut  [happy] Peekaboo! There you are!
+n-var-ar-igelkotten  [curious] Where's the iguana now?
+n-kritan-pottan  [laughs] Ha-ha! The crayon dropped the potty!
+p-inte-i  [curious] Which one doesn't start with I?
+n-tre-pa-i  [warm] Iguana, ice, igloo.
+p-alla-i  [happy] They all start with I!

@@ -1,0 +1,11 @@
+51-har-kommer-maten  [happy] Här kommer leoparden med maten!
+52-hungrig-grisen  [curious] Är du också hungrig, grisen?
+53-hungrig-lammet  [curious] Är du också hungrig, lammet?
+54-du-var-hungrig  [happy] Oj, du var hungrig!
+55-grisen-ar-glad  [happy] Titta, grisen är glad!
+56-lammet-ar-matt  [warmly] Nu är lammet mätt.
+57-nasta-djur  [happy] Kom, vi går till nästa djur!
+58-vem-far-mat-nu  [curious] Vem ska få mat nu?
+59-vidare  [happy] Vidare till nästa djur!
+60-alla-fatt-mat  [happy] Nu har alla djuren fått mat!
+61-hungrig-honan  [curious] Är du hungrig, hönan?

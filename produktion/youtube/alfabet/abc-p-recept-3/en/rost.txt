@@ -1,0 +1,38 @@
+p-bokstaven-p  [warm] The letter P.
+n-hej-p  [happy] Hi, P!
+n-ska-vi-leka  [curious] Do you want to play, P?
+p-panda  [happy] A panda!
+p-panda-p  [happy] Yes! Panda starts with P!
+n-hej-pandan  [happy] Hello, little panda!
+n-ett-moln  [curious] Look, a cloud!
+n-det-regnar  [playful] Drip, drop! It's raining!
+n-blot  [surprised] Oh no! The panda is getting wet.
+n-rita-mot-regnet  [curious] Crayon, can you draw something to keep the panda dry?
+n-vad-sa-du  [curious] What's that, little panda?
+n-maste-p  [curious] Oh! It has to start with P?
+n-kan-du-kritan  [curious] Did you hear that, crayon?
+p-gris  [curious] A duck?
+p-en-gris  [surprised] It's a duck!
+n-gris-regnet  [happy] The duck loves the rain!
+p-gris-inte  [playful] Duck doesn't start with P.
+p-hej-da-grisen  [warm] Bye, duck!
+n-mot-regnet-p  [playful] Something for the rain that starts with P, please!
+p-paraply  [happy] A palm leaf!
+p-ocksa-paraply  [happy] Palm leaf starts with P, too!
+n-torr  [happy] Now the panda is nice and dry!
+n-tack  [happy] Thank you, crayon!
+n-nagon-kommer  [curious] Splash, splash! Someone's coming.
+p-pingvin  [happy] A penguin!
+p-ocksa-pingvin  [happy] Penguin starts with P, too!
+n-pingvin-blot  [surprised] Oh! The penguin is all wet.
+n-plats-for-tva  [warm] Come here! There's room for two.
+n-under-paraplyet  [warm] Snug and dry, together!
+n-regnet-slutar  [happy] Look! The rain stopped.
+n-polen  [laughs] Splash! The penguin jumps in the puddle!
+n-var-ar-pandan  [curious] Where's the panda now?
+n-vad-gor-kritan  [curious] Uh-oh! What's the crayon doing?
+n-kritan-grisen  [laughs] Ha-ha! The crayon dropped the duck!
+p-inte-p  [curious] Which one doesn't start with P?
+n-tre-pa-p  [warm] Panda, palm leaf, penguin.
+p-alla-p  [happy] They all start with P!
+n-pandan-dansar  [cheerful] Dance, panda, dance!

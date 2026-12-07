@@ -1,0 +1,37 @@
+p-bokstaven-o  [warm] The letter O.
+n-hej-o  [happy] Hi, O!
+n-ska-vi-leka  [curious] Do you want to play, O?
+p-orm  [happy] An owl!
+p-orm-o  [happy] Yes! Owl starts with O!
+n-hej-ormen  [happy] Hello, little owl!
+n-en-tallrik  [curious] Look, a plate!
+n-besok  [happy] The owl is having a friend over.
+n-tom  [surprised] Oh! The plate is empty.
+n-rita-gott  [playful] Crayon, can you draw something yummy?
+n-vad-sa-du  [curious] What's that, little owl?
+n-maste-o  [curious] Oh! It has to start with O?
+n-kan-du-kritan  [curious] Did you hear that, crayon?
+p-katt  [curious] A cat?
+p-en-katt  [surprised] It's a cat!
+n-katt-vill  [playful] The cat wants something yummy, too!
+p-katt-inte  [playful] Cat doesn't start with O.
+p-hej-da-katten  [warm] Bye, cat!
+n-gott-pa-o  [playful] Something yummy that starts with O, please!
+p-ost  [happy] An orange!
+p-ocksa-ost  [happy] Orange starts with O, too!
+n-pa-tallriken  [happy] Hop! Onto the plate!
+n-tack  [happy] Thank you, crayon!
+n-nagon-kommer  [curious] Oh! Someone's coming.
+p-oxe  [happy] An ox!
+p-ocksa-oxe  [happy] Ox starts with O, too!
+n-hej-oxen  [happy] Hi, ox!
+n-valkommen  [warm] Come on in! It's snack time!
+n-ater-ost  [warm] The owl and the ox share the orange.
+n-mums  [happy] Yum! So good!
+n-var-ar-ormen  [curious] Where's the owl?
+n-vad-gor-kritan  [curious] Uh-oh! What's the crayon doing?
+n-kritan-katten  [laughs] Ha-ha! The crayon dropped the cat!
+p-inte-o  [curious] Which one doesn't start with O?
+n-tre-pa-o  [warm] Owl, orange, ox.
+p-alla-o  [happy] They all start with O!
+n-ormen-dansar  [cheerful] Dance, owl, dance!

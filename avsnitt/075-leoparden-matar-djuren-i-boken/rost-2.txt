@@ -2,6 +2,6 @@
 45-nu-ska-leoparden-mata  [happy] Nu ska leoparden mata djuren. Kom!
 46-en-hostack  [warmly] Titta, en stor höstack!
 47-en-lerpol  [happy] Oj, en lerpöl!
-48-fina-blommor  [warmly] Vilka fina blommor!
+48-en-stor-hage  [warmly] Titta, en stor hage!
 49-ett-litet-hus  [curious] Titta, ett litet hus!
 50-tillbaka-pa-garden  [happy] Nu är vi tillbaka på gården!

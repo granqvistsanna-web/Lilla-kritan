@@ -13,6 +13,9 @@
 // (gissas på näbben, kritan ritar den inte). Pandan och pingvinen under paraplyet, regnet slutar. Manus: manus.md,
 // repliker: malin-p-recept-3.txt och olivia-p-recept-3.txt. Danssången hej-p finns inte än: discot går på instrumentalen (se SANG).
 // Förhandsvisning som film: node avsnitt/020-grisen-badar/scener/render.mjs produktion/youtube/alfabet/abc-p-recept-3 --snabb
+// Engelska (?en, Tiny Crayon TV, 2026-12-07, efter L): Shanny berättar (eleven_v4, en fil per replik, en/rost.txt) i abc-p-recept-3-en/, de delade
+// raderna ur abc-en-fast/ (EN_FAST), bokstavens toner (x-*) Clara. Paraplyet blir ett palmblad (palm leaf, rekvisita/palmblad-abc) och grisen
+// (pig börjar på P) en ankunge (duck, rekvisita/ankunge-gul), Sanna 2026-12-07. Utan ?en är allt som förut.
 (async () => {
 if (document.readyState === 'loading') await new Promise(r => addEventListener('DOMContentLoaded', r));
 const { spiral, sick, FARG: F, streck, DEFS } = gissa;
@@ -28,7 +31,11 @@ const ell = (cx, cy, rx, ry) => `M${cx} ${cy - ry} C${cx + rx * .55} ${cy - ry} 
 const render = navigator.webdriver;
 // Datorrösten ligger kvar i platshallare/.
 const ROST = 'assets/ljud/roster/alfabet/abc-p-recept-3';
-const fil = n => `${ROST}/${n}.m4a`;
+const EN = new URLSearchParams(location.search).has('en');
+const EN_FAST = new Set(['p-hej-hej', 'p-kritan-ritar', 'n-ja-vad-kul', 'n-vad-ritar-nu', 'p-hmm', 'p-vem', 'p-vad-blir', 'n-nu-ritar', 'n-busiga',
+  'p-engang', 'p-nuleker', 'n-titta-noga-1', 'n-dar-ar-den', 'p-entill', 'p-vilken', 'p-nu-dansar', 'p-hej-da-slut']);   // = abc-en-fast/rost.txt (utom n-kan-du-kritan: "Did you hear that, crayon?" som N)
+const EN_SOM = { 'p-hej-hej-kort': 'p-hej-hej' };   // P:s namn → abc-en-fast
+const fil = n => { if (!EN) return `${ROST}/${n}.m4a`; const f = EN_SOM[n] ?? n; return `assets/ljud/roster/alfabet/${EN_FAST.has(f) ? 'abc-en-fast' : 'abc-p-recept-3-en'}/${f}.m4a`; };
 const effekt = n => `assets/ljud/effekter/${n}/${n}-${n === 'jippi' ? 4 : 1}.m4a`;   // jippi-1 börjar mitt i ordet (hördes avklippt, Sanna 2026-11-30), jippi-4 är hel
 const langd = async (f, reserv) => {   // m4a-längden ur mvhd, som i gissa.js
   const r = await fetch('/' + f).catch(() => null); if (!r?.ok) return reserv;
@@ -83,6 +90,19 @@ const SAKER = {
   pingvin: { platta: ['#9ED6B8', 60, 470, -0.06], fraga: 'p-vem', lang: 'p-pingvin', kort: 'p-p-p-pingvin', berom: 'p-ocksa-pingvin', bild: PINGVIN, skuggaB: 150,
     ogon: [[...pgp(178, 205), 9]], streck: [] },
 };
+if (EN) {   // engelska: grisen blir ankungen (ankunge-gul-abc, vänd åt höger som grisen, ögat i kod) och paraplyet palmbladet (palmblad-abc, Sanna valde nr 2)
+  const AQ = 360 / 431, ANKA = ['ankunge-gul/cut/ankunge-gul-abc', 1024, 1024, 1024 * AQ, 250 + (1024 - 727) * AQ], an = d => iTeckning(d, ...ANKA.slice(1));
+  Object.assign(SAKER.gris, { bild: ANKA, platta: ['#E9806A', 70, 430, 0.09, '#CFE6BC'], fragaVid: 'nabb', ogon: [[(592 - 512) * AQ, 250 + (345 - 727) * AQ, 9.5]],   // gul anka: färgad ram, inte gul
+    streck: [['kontur', await kontur('rekvisita/ankunge-gul/cut/ankunge-gul-abc', ...ANKA.slice(1)), '#C98A1E', 15, 5],
+      ['vinge', an('M395 512 Q470 492 548 522 Q522 562 472 576 Q430 570 405 548'), '#C98A1E', 12, 0.8],
+      ['nabb', an(ell(668, 398, 40, 17)), '#E0701E', 12, 0.6],
+      ['oga', an(ifyllt(592, 345, 9, 1.2)), '#3B3431', 11, 0.4]] });
+  const BLAD = passa('palmblad-abc/cut/palmblad-abc', 990, 922, 3, 919, 610), bl = d => iTeckning(d, ...BLAD.slice(1));
+  Object.assign(SAKER.paraply, { bild: BLAD, fragaVid: 'stjalk',
+    streck: [['kontur', await kontur('rekvisita/palmblad-abc/cut/palmblad-abc', ...BLAD.slice(1)), '#3F7F2C', 15, 4.5],
+      ['veck', bl('M494 30 Q300 160 175 470 M494 30 Q400 220 380 490 M494 30 Q590 220 610 490 M494 30 Q690 160 815 470'), '#3F7F2C', 11, 1.0],
+      ['stjalk', bl('M494 505 L494 890'), '#5E7429', 12, 0.6]] });
+}
 const RIGG_SKALA = PQ;
 
 // ---------- scenen ----------
@@ -191,7 +211,7 @@ const RITA_PARAPLY = [1450, 540, 0.85];              // paraplyet ritas till hö
 const PING_Y = GOLVF0 - 250, PING_TITT = 1890, PING_GOMD = 2260, PING_REGN = 1060, PING_P = 830, PING_POL = 1020;   // titt: näbben och ögat syns vid högra kanten
 const POL_X = 960, POL_Y = 960, POL_R = 230;
 const HALL = [1e9, 1e9];   // paraplyet svävar över till pandans tass: [från, i tassen]
-const HALLARM = 75, HALL_SK = 0.95, GREPP = [477, 835], TASS = [845, 650];   // armens vinkel när den håller, greppet (paraplyets px), tassens spets (riggens px)
+const HALLARM = 75, HALL_SK = 0.95, GREPP = EN ? [494, 862] : [477, 835], TASS = [845, 650];   // armens vinkel när den håller, greppet (paraplyets px), tassens spets (riggens px)
 const STANK = [];   // plask i pölen: [t, x]
 const REGNLJUD = { fil: 'assets/ljud/effekter/regn/regn-1.m4a', vol: 0.3, loop: true, langd: 30, fade: 1 };
 const hallK = t => inUt(del([HALL[1] - 0.5, HALL[1]], t)) * (1 - inUt(del(paraply.pa ?? [1e9, 1e9 + 1], t)));   // armen håller paraplyet
@@ -287,9 +307,16 @@ const TAL = {
   'p-p-p-paraply': 'P, p, paraply!',
   'p-p-p-pingvin': 'P, p, pingvin!',
 };
+if (EN) {   // engelska texterna (rader.json, QA) ur rost-filerna; "P, p, …" sägs inte på engelska
+  for (const n of ['p-p-p-panda', 'p-p-p-paraply', 'p-p-p-pingvin']) delete TAL[n];
+  for (const f of ['abc-en-fast/rost.txt', 'abc-p-recept-3/en/rost.txt'])
+    for (const [, n, x] of (await (await fetch(`/produktion/youtube/alfabet/${f}`)).text()).matchAll(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/gm))
+      for (const k of [n, ...Object.keys(EN_SOM).filter(k => EN_SOM[k] === n)]) if (k in TAL) TAL[k] = x;
+  Object.assign(TAL, { 'x-glad': 'Pee!', 'x-halsar': 'Pee-pee!', 'x-ja': 'Pee! Pee!', 'x-nej': 'Pee-pee!', 'x-undrar': 'Pee?', 'x-hejda': 'Pee! Pee!' });   // Clara
+}
 const D = Object.fromEntries(await Promise.all(Object.keys(TAL).map(async n => [n, await langd(fil(n), 1.5)])));
 // Talnivåns avvikelse från medianen (dB, mätt 2026-11-30): tysta repliker lyfts och starka sänks. Filerna är orörda; render.mjs har toppbegränsare.
-const LYFT_DB = { 'p-gris': 6.0, 'p-vad-blir': 5.6, 'n-var-ar-pandan': 4.8, 'n-vad-ritar-nu': 4.6, 'n-maste-p': 3.9, 'n-tre-pa-p': 3.2, 'p-inte-p': 3.1,
+const LYFT_DB = EN ? {} : { 'p-gris': 6.0, 'p-vad-blir': 5.6, 'n-var-ar-pandan': 4.8, 'n-vad-ritar-nu': 4.6, 'n-maste-p': 3.9, 'n-tre-pa-p': 3.2, 'p-inte-p': 3.1,
   'p-hej-hej-kort': -3.0, 'n-ja-vad-kul': -3.8 };   // mätt 2026-12-05 mot medianen −20,7 (p-gris: taket 6)
 const LJUD = [], sag = (t, n) => (LJUD.push({ t, fil: fil(n), vol: 2.5 * 10 ** ((LYFT_DB[n] ?? 0) / 20), tal: TAL[n] }), t + D[n]);
 const sagE = (u, n, paus = 0.3) => { A.mun.push([u, u + D[n]]); sag(u, n); return u + D[n] + paus; };   // C-märket säger något: munnen rör sig
@@ -297,7 +324,7 @@ const fx = (t, n, vol = 0.8, mer = {}) => LJUD.push({ t, fil: effekt(n), vol, ..
 // sakernas egna ljud (Sanna 2026-11-19: "more sound effects from the things"): efter ordet, när klossen snurrar i dansen, björnens brum i närbilderna
 const fxf = (t, p, vol = 0.8, mer = {}) => LJUD.push({ t, fil: `assets/ljud/effekter/${p}.m4a`, vol, ...mer });
 const BRUM = k => `brum-glad/brum-glad-${(k - 1) % 6 + 1}`;   // pandans glada brum (1–6)
-const LAT = { panda: ['brum-glad/brum-glad-1', 0.6], gris: ['noff-glad/noff-glad-1', 0.7], paraply: ['droppar/droppar-1', 0.7], pingvin: ['fagel-pip/fagel-pip-1', 0.5] };
+const LAT = { panda: ['brum-glad/brum-glad-1', 0.6], gris: EN ? ['kvack-glad/kvack-glad-1', 0.7] : ['noff-glad/noff-glad-1', 0.7], paraply: ['droppar/droppar-1', 0.7], pingvin: ['fagel-pip/fagel-pip-1', 0.5] };
 const latFx = (s, t, langd = 0.85) => { const [p, v] = LAT[s.namn]; fxf(t, p, v, { langd, fade: 0.25 }); };
 const TEMPO = 0.8, MELLAN = 0.12, PAUS = 3.3, FYLL = 0.7;   // PAUS 4 → 3,3 (som E, Sanna 2026-11-25: snabbare tempo)
 const MITT = [960, 590, 1.2], NARA = [960, 640, 1.35];   // där teckningen ritas: mitt i bild (Sanna 2026-11-18), och "närbilden": saken kliver fram på "En mus!"
@@ -457,7 +484,7 @@ const MOLN_IN = [t + 0.3, t + 2.5], MOLN_UT = [1e9, 1e9], REGN = [1e9, 1e9], POL
 // 4. Kritan ritar fel: en gris, till höger om pandan i regnet. Den tittar upp i regnet och hoppar glad i pölen (plask).
 //    Pandan skakar på huvudet. Grisen tassar ut åt höger (den är vänd åt höger och vänds aldrig).
 { let u = ritaOchGissa(gris, RITA_GRIS);
-  gris.levande.push([gris.svar + 0.4, 'vicka']); fxf(gris.svar + 1.0, 'noff-glad/noff-glad-1', 0.7, { langd: 1.6, fade: 0.3 });
+  gris.levande.push([gris.svar + 0.4, 'vicka']); fxf(gris.svar + 1.0, EN ? 'kvack-glad/kvack-glad-1' : 'noff-glad/noff-glad-1', 0.7, { langd: 1.6, fade: 0.3 });
   u = sag(Math.max(u + 0.3, gris.svar + 2.4), 'p-en-gris');
   u = eTon(u + 0.2, 'x-undrar', 'x-nej');
   u = narbild(u + 0.2, { ansikte: 'forvanad', ljud: 2 });
@@ -466,7 +493,7 @@ const MOLN_IN = [t + 0.3, t + 2.5], MOLN_UT = [1e9, 1e9], REGN = [1e9, 1e9], POL
   u = sag(u, 'n-busiga') + 0.4;
   kamTill(u, RITA_GRIS[0] - 60, 760, 1.4, 0.7);
   for (const h of [u + 0.2, u + 0.85]) { gris.hopp.push(h); fxf(h + 0.4, 'plask/plask-' + (h > u + 0.5 ? 2 : 1), 0.6); STANK.push([h + 0.42, RITA_GRIS[0]]); }   // hoppar i pölen, plask!
-  fxf(u + 1.5, 'noff-glad/noff-glad-2', 0.6, { langd: 1.4, fade: 0.3 });
+  fxf(u + 1.5, EN ? 'kvack-glad/kvack-glad-2' : 'noff-glad/noff-glad-2', 0.6, { langd: 1.4, fade: 0.3 });
   u = sag(u + 1.3, 'n-gris-regnet') + 0.3; kamTill(u - 0.3, 960, 540, 1, 0.8);
   kompis.levande.push([u - 0.2, 'skaka']); fxf(u, BRUM(5), 0.5, { langd: 0.9, fade: 0.3 });   // pandan skakar på huvudet: nej, det börjar inte på P
   u = sag(u + 0.3, 'p-gris-inte') + 0.4;
@@ -510,7 +537,7 @@ t = sag(t + 0.7, 'n-tack') + 0.2; kSvar(t, 'ja'); t += 1.2;
   sag(t + 0.3, 'p-pingvin');
   pingvin.levande.push([inne + 0.1, 'vicka']); fxf(inne + 0.2, 'fagel-pip/fagel-pip-1', 0.5, { langd: 1.2, fade: 0.3 });
   kamTill(inne + 0.3, PING_REGN - 100, 640, 1.4, 0.8);
-  let u = sag(inne + 1.4, 'p-p-p-pingvin');
+  let u = EN ? inne + 1.6 : sag(inne + 1.4, 'p-p-p-pingvin');   // engelska: "P, p, …" sägs inte
   u = eTon(u + 0.6, 'x-ja') + 0.1; fx(u + 0.1, 'jippi', 0.5); pingvin.hopp.push(u + 0.1); kompis.hopp.push(u + 0.1);
   t = sag(u + 0.6, 'p-ocksa-pingvin') + 0.4; kamTill(t - 0.3, 960, 540, 1, 0.9); }
 pingvin.levande.push([t, 'luta', t + 1.6, -3]); fxf(t + 0.2, 'fagel-pip/fagel-pip-3', 0.4, { langd: 1.0, fade: 0.3 });   // står i regnet och huttrar lite
@@ -581,7 +608,8 @@ const VANTAR = [MUR[1][0] + 440, golvY(MS), MUR[1][2]];   // UDDA 1: ord 3 vänt
 kompis.toppT.push([u + 1.6, 1e9]);   // toppT: när klossen står ovanpå en annan (då lyfter den lite när den hoppar)
 const avTopp = (s, t0) => { if (s.toppT.length) s.toppT.at(-1)[1] = t0; };
 // Muren (recept 3, 2026-12-06): Malin säger de tre orden när muren står, varje kloss hoppar på sitt ord (samma tider som före discot)
-{ const t0 = u + 1.9; [kompis, paraply, pingvin].forEach((s, i) => s.hopp.push(t0 + [0.05, 0.75, 1.35][i])); u = sag(t0, 'n-tre-pa-p') + 0.5; }
+const TRE_ORD = EN ? [0.05, 1.02, 2.06] : [0.05, 0.75, 1.35];   // när varje ord börjar i n-tre-pa-p (engelska "Panda, palm leaf, penguin." mätt med silencedetect 2026-12-07)
+{ const t0 = u + 1.9; [kompis, paraply, pingvin].forEach((s, i) => s.hopp.push(t0 + TRE_ORD[i])); u = sag(t0, 'n-tre-pa-p') + 0.5; }
 // En runda: den udda dunsar ner överst till höger (sitt ljud), Malin säger alla orden, frågan i två led, pausen, svaret, och så
 // åker den ut. Första rundan säger Malin "Titta! En till."; andra rundan kan barnet leken. Tredje rundan (redan) står den udda
 // redan i muren, nere under en annan kloss, och vägen ut är en egen (vag).
@@ -655,7 +683,7 @@ function runda(s, { lat, ord, svar, inte, forst, ut, ordning = [kompis, paraply,
   u = reaktion(u + 1.2, { ansikte: 'jatteglad', pose: 'hurra', ljud: 2, tillbaka: [960, 540, 1] }) + 0.1;   // björnen i närbild: så glad!
 }
 // Den udda är grisen igen: kritans felritade gris dunsar ner på muren. Samma repliker som i del 4.
-runda(gris, { lat: 'noff', ord: 'p-gris', svar: 'p-en-gris', inte: 'p-gris-inte', forst: true,
+runda(gris, { lat: EN ? 'kvack' : 'noff', ord: 'p-gris', svar: 'p-en-gris', inte: 'p-gris-inte', forst: true,
   ut: (a, b) => (kompis.levande.push([a + 0.9, 'vinka', b + 0.3]), kompis.fram.push([a + 0.8, b + 0.3]), sag(a + 1.5, 'p-hej-da-grisen')) });
 t = u;
 
@@ -671,7 +699,7 @@ fx(t + 0.8, 'swoosh', 0.5); fx(t + 1.68, 'duns', 0.4); t += 1.9;
 // "Alla börjar på bokstaven A.", sedan "Nu dansar vi!" och ett kort disco med 005:s discokula, mjuka ljusfläckar och klossar
 // som hoppar i takt, varannan på varannat slag. Inget blinkar, ingen kloss snurrar.
 kamTill(t, 960, 600, 1.12, 1.6);   // lite närmare
-[kompis, paraply, pingvin].forEach((s, i) => s.hopp.push(t + [0.05, 0.75, 1.35][i])); t = sag(t, 'n-tre-pa-p') + 0.3;
+[kompis, paraply, pingvin].forEach((s, i) => s.hopp.push(t + TRE_ORD[i])); t = sag(t, 'n-tre-pa-p') + 0.3;
 A.hopp.push(t + 0.2, t + D['p-alla-p'] - 1.0);
 t = sag(t, 'p-alla-p') + 0.4;
 for (const s of RADEN) s.hopp.push(t);
@@ -750,7 +778,8 @@ DISCO[1] = KULA.upp = 1e9;   // discot är på tills bokstäverna tar över bild
 // "Hej då! Vi ses!", G svarar jätteglatt (x-hejda, Sanna 2026-11-30: "a more happy F sound"), båda hoppar på varje G, och bokstäverna står kvar medan bilden tonar ut. Ingen musik efter sången.
 t = sang(SANG.slut) + 0.1;
 const HEJDA_HOPP = [];
-{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; A.mun.push([a + 0.15, a + 0.6], [a + 0.8, a + 1.3]); HEJDA_HOPP.push(a + 0.19 - MUSIK_DISCO, a + 0.84 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
+{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; const [m1, m2] = EN ? [[0.13, 0.6], [0.74, 1.25]] : [[0.15, 0.6], [0.8, 1.3]];   // engelska: Claras "Pee! Pee!", mätt i x-hejda
+  A.mun.push([a + m1[0], a + m1[1]], [a + m2[0], a + m2[1]]); HEJDA_HOPP.push(a + m1[0] + 0.04 - MUSIK_DISCO, a + m2[0] + 0.04 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
 const IRIS = [t, t + 1.1, t + 1.45, t + 1.95], UT = [t + 1.95, t + 2.35], DURATION = UT[1];   // kritirisen runt bokstavens ansikte och svart, sedan prenumerera-kortet (Sanna 2026-11-30)
 // Musiken i tre delar (Sanna 2026-11-18 kväll: den korta slingan hördes gå om): Gissa teckningens bädd medan kritan ritar,
 // Städa-radions sömlösa slinga (64 s) under leken och den funkiga tagningen (disco-funkig.m4a) i discot och till slutet.
@@ -982,7 +1011,7 @@ function vaderRita(t, ut) {
   molnG.style.opacity = ut;
   // paraplyets duk (när det sitter i tassen): en halv ellips, i scenens px
   const tak = hallK(t) > 0.98 ? (([x, y, S]) => { const q = PARAPLY[3] / PARAPLY[2], Y = v => y + S * (PARAPLY[4] - PARAPLY[3] + v * q);
-    return { cx: x, w: S * 452 * q, yB: Y(500), yT: Y(90) }; })(paraply.hallTill) : null;
+    return EN ? { cx: x, w: S * 470 * q, yB: Y(470), yT: Y(20) } : { cx: x, w: S * 452 * q, yB: Y(500), yT: Y(90) }; })(paraply.hallTill) : null;   // engelska: palmbladets kupol
   let d = '';
   if (t > REGN[0] && t < REGN[1] + 1.2) {
     const y0 = MOLN.botten - 30, w = 677 * MOLN.sk - 160;

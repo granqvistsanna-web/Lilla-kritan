@@ -1,0 +1,39 @@
+p-bokstaven-m  [warm] The letter M.
+n-hej-m  [happy] Hi, M!
+n-ska-vi-leka  [curious] Do you want to play, M?
+p-mus  [happy] A mouse!
+p-mus-m  [happy] Yes! Mouse starts with M!
+n-hej-musen  [happy] Hello, little mouse!
+n-gaspar  [warm] Oh! The mouse is yawning.
+n-somnig  [warm] The mouse is sleepy. Time for bed.
+n-for-morkt  [curious] But it's so dark in here.
+n-rita-ljus  [playful] Crayon, can you draw something that shines?
+n-vad-sa-du  [curious] What's that, little mouse?
+n-maste-m  [curious] Oh! It has to start with M?
+p-katt  [curious] A cat?
+p-en-katt  [surprised] It's a cat!
+n-katt-leka  [playful] The cat wants to play, not sleep!
+p-katt-inte  [playful] Cat doesn't start with M.
+p-hej-da-katten  [warm] Bye, cat!
+n-ljus-pa-m  [playful] Something that shines and starts with M, please!
+p-mane  [happy] The moon!
+p-ocksa-mane  [happy] Moon starts with M, too!
+n-manen-lyser  [warm] Look! The moon is glowing.
+n-tack  [happy] Thank you, crayon!
+n-brr  [curious] Brrr! The mouse is chilly.
+n-rita-varmt  [playful] Crayon, can you draw something warm to drink?
+p-mjolk  [happy] Milk!
+p-ocksa-mjolk  [happy] Milk starts with M, too!
+n-varsagod  [warm] Here you go, little mouse!
+n-dricker  [happy] Sip, sip, sip!
+n-mums  [warm] Mmm! Nice and warm!
+n-lagger-sig  [warm] Now the mouse lies down.
+n-sov-gott  [warm] Sleep tight, little mouse.
+n-god-morgon  [happy] Good morning, little mouse!
+n-var-ar-musen  [curious] Where's the mouse?
+n-vad-gor-kritan  [curious] Uh-oh! What's the crayon doing?   (kopierad ur L, inte inspelad här)
+n-kritan-katten  [laughs] Ha-ha! The crayon dropped the cat!
+p-inte-m  [curious] Which one doesn't start with M?
+n-tre-pa-m  [warm] Mouse, moon, milk.
+p-alla-m  [happy] They all start with M!
+n-musen-dansar  [cheerful] Dance, mouse, dance!

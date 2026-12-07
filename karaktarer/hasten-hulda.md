@@ -8,7 +8,7 @@
 >
 > **Delningen:** svansen hänger lågt och räknades först som ett tredje ben (skrev över `leg-r`); `verktyg/delar.py` tar nu den yttersta av fler än två ben som svans. Öronen rensade från manens gula och blommans rosa pixlar (bara största biten kvar) och ligger **bakom** huvudet men inne i `#kropp`, så att de trycks ihop med kroppen i hoppet. Armarna ritade med `rita-lemmar.py … 280,600,376,696 --bara arm --armlangd 0.55` och spetsen (t > 0,86) i hovfärg (originalen i `cut/v1/`, de gav en flik under armen när hon vinkade).
 >
-> **Ansiktet i kod:** ögon (417, 403) och (602, 401) rx 19 ry 27, kinder (383, 455) och (641, 454), mun `M486 538 Q514 557 542 538` under nosfläckens näsborrar (bakade i konsten), öppen mun vid (514, 548). FOTTER 920. Uttryck- och posesida finns inte än.
+> **Ansiktet i kod:** ögon (417, 403) och (602, 401) rx 19 ry 27, kinder (383, 455) och (641, 454), mun `M486 538 Q514 557 542 538` under nosfläckens näsborrar (bakade i konsten), öppen mun vid (514, 548). FOTTER 920. Uttryck- och posesida: [`premium/uttryck.html`](../assets/karaktarer/hasten-hulda/premium/uttryck.html), Hugos rigg porterad för ABC H på engelska (horse, 2026-12-06), se ABC H:s manus.
 
 ## Utseende
 - Form: lång oval kropp med ett avlångt huvud som sitter lite framåt, fyra smala stumpben.

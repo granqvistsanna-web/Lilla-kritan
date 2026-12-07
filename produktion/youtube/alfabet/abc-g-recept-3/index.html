@@ -26,7 +26,14 @@ const ell = (cx, cy, rx, ry) => `M${cx} ${cy - ry} C${cx + rx * .55} ${cy - ry} 
 const render = navigator.webdriver;
 // Alla repliker är Malins B-tagning (ElevenLabs v3, en tagning), delad med verktyg/dela-tagning.py till assets/ljud/roster/alfabet/abc-b/.
 const ROST = 'assets/ljud/roster/alfabet/abc-g-recept-3';   // Malin och G-märket (Olivia), ElevenLabs v4, se manus.md
-const fil = n => `${ROST}/${n}.m4a`;
+// Engelska versionen (Tiny Crayon TV, 2026-12-06, som L): index.html?en (render.mjs --en → abc-g-recept-3-en.mp4). Shanny (eleven_v4, en fil per replik,
+// en/rost.txt) i abc-g-recept-3-en/, de delade raderna ur abc-en-fast/ (EN_FAST), bokstavens toner (x-*) Clara. Grisen börjar inte på G på engelska
+// (Sanna 2026-12-06): grodan blir en gräshoppa (grasshopper, ny bild), glassen druvor (grapes, D:s bild, de tuggar i stället för att slicka),
+// och grisens kloss blir ett paket (gift) som grisen gömmer sig i. Utan ?en är allt som förut.
+const EN = new URLSearchParams(location.search).has('en');
+const EN_FAST = new Set(['p-hej-hej', 'p-kritan-ritar', 'n-ja-vad-kul', 'n-vad-ritar-nu', 'p-hmm', 'p-vem', 'p-vad-blir', 'n-nu-ritar', 'n-busiga',
+  'p-engang', 'p-nuleker', 'n-titta-noga-1', 'n-dar-ar-den', 'p-entill', 'p-vilken', 'p-nu-dansar', 'p-hej-da-slut']);   // = abc-en-fast/rost.txt utom n-kan-du-kritan (G: "Did you hear that, crayon?")
+const fil = n => !EN ? `${ROST}/${n}.m4a` : `assets/ljud/roster/alfabet/${EN_FAST.has(n) ? 'abc-en-fast' : 'abc-g-recept-3-en'}/${n}.m4a`;
 const effekt = n => `assets/ljud/effekter/${n}/${n}-${n === 'jippi' ? 4 : 1}.m4a`;   // jippi-1 börjar mitt i ordet (hördes avklippt, Sanna 2026-11-30), jippi-4 är hel
 const langd = async (f, reserv) => {   // m4a-längden ur mvhd, som i gissa.js
   const r = await fetch('/' + f).catch(() => null); if (!r?.ok) return reserv;
@@ -112,6 +119,23 @@ const SAKER = {
       ['nos', iTeckning(ifyllt(882, 426, 11, 0.8), ...KATT.slice(1)), '#E98AA0', 10, 0.4],
       ['morrhar', iTeckning('M846 436 L772 425 M848 447 L774 458 M846 458 L790 488', ...KATT.slice(1)), '#3B3431', 7, 0.7]] },
 };
+if (EN) {   // engelska (Sanna 2026-12-06): grodan blir en gräshoppa (grasshopper), glassen druvor (grapes); samma platser i berättelsen och samma klossar
+  // Gräshoppan: rekvisita/grashoppa-abc (ny Flow-bild, bara engelska), 775 × 697, vänd åt vänster, hel bild (inga delar: den hoppar som en bit).
+  // Huvudet kring (155, 370), ögat (95, 335), munnen (35, 430) i bildens pixlar.
+  const GH = ['grashoppa-abc/cut/grashoppa-abc', 775, 697, 440, 250];
+  Object.assign(SAKER.groda, { bild: GH, delar: [], ogon: [[(95 - 387.5) * 440 / 697, 250 - 440 + 335 * 440 / 697, 15]], smil: ['M30 428 Q52 452 88 446', '#3E6B2E', 8],
+    streck: [['kontur', await kontur('rekvisita/grashoppa-abc/cut/grashoppa-abc', ...GH.slice(1)), '#4E7A35', 15, 7.5],
+      ['ben', iTeckning('M470 540 C520 420 610 300 665 300 C700 320 700 480 705 660', ...GH.slice(1)), '#4E7A35', 13, 1.4],
+      ['rander', iTeckning('M345 330 Q362 360 366 395 M425 318 Q442 350 446 385 M505 318 Q518 345 522 372', ...GH.slice(1)), '#4E7A35', 11, 1.0],
+      ['oga', iTeckning(ell(95, 335, 22, 26), ...GH.slice(1)), '#3B3431', 12, 0.6]] });
+  // Druvorna: D:s bild med tunnare kant (druvor-tunn, 12 px som grodan), 752 × 900. De krymper lite när de tuggas (som glassens kula).
+  const DR = ['druvor/cut/druvor-tunn', 752, 900, 470, 250];
+  Object.assign(SAKER.glass, { bild: DR, delar: [],
+    streck: [['kontur', await kontur('rekvisita/druvor/cut/druvor-tunn', ...DR.slice(1)), '#4A2A6E', 15, 5.5],
+      ['druva-1', iTeckning(ell(300, 295, 92, 92), ...DR.slice(1)), '#4A2A6E', 11, 0.7],
+      ['druva-2', iTeckning(ell(385, 465, 92, 92), ...DR.slice(1)), '#4A2A6E', 11, 0.7],
+      ['stjalk', iTeckning('M352 80 Q372 150 386 232', ...DR.slice(1)), '#6E4A22', 11, 0.5]] });
+}
 const RIGG_SKALA = 0.66;   // grisen-greta i teckningens mått: samma 0,66 som teckningen är mätt i (stillbild 2026-11-19)
 
 // ---------- scenen ----------
@@ -194,6 +218,10 @@ for (const s of Object.values(SAKER)) if (s.rigg) {   // riggarna (elefanten, ka
   s.P = (bas = 'neutral', extra = {}) => ({ ...s.R.blandaPose('neutral', bas, 1), ...extra });
 }
 const RA = SAKER.gris.R, P = SAKER.gris.P;
+let GAVA_T = 1e9;   // när paketet kommer (bara engelska)
+const gava = el('g', { style: 'display:none' }, sakerG);   // paketet på grisens platta, i plattans mått (440 brett, mitten på plattans mitt)
+if (EN) await bildEl('paket/cut/paket-abc', 1024, 1024, `scale(${470 / 809}) translate(-511.5 -512.5)`, el('g', { filter: 'url(#boil)' }, gava));
+if (EN) { const g = SAKER.glass, k = el('g', {}); while (g.liv.firstChild) k.appendChild(g.liv.firstChild); g.liv.appendChild(k); g.krymp = k; }   // druvorna krymper i en egen grupp (liv får hoppens transform)
 RA.POSER.hurra.armar = [64, 64];   // C:s riktning (lägre armar): + jätteglad 20 = 84°, bara i den här scenen (riggen har 80)
 await ladda(KRITAN.BILD.slice(1));   // den delade kritan (verktyg/kritan-ritar.js, skillen kritan-ritar), Sanna 2026-11-25
 // Klossarna (klossar.js): A-klossen med målad platta och ett tjockt A i tre drag (bara trä på sidorna, Sanna: inget B),
@@ -287,21 +315,32 @@ const TAL = {
   'x-nej': 'G-g!',
   'x-undrar': 'G?',
 };
+if (EN) {   // engelska texterna (rader.json, QA) ur rost-filerna; paketet finns bara på engelska
+  Object.assign(TAL, { 'n-gava': '', 'p-ocksa-gava': '', 'p-gava': '' });
+  for (const n of ['n-grodan-snurrar', 'n-glassen-snurrar', 'n-allt-for-idag', 'n-vad-kul']) delete TAL[n];   // sägs inte längre (sången är borta), finns inte på engelska
+  for (const f of ['abc-en-fast/rost.txt', 'abc-g-recept-3/en/rost.txt'])
+    for (const [, n, x] of (await (await fetch(`/produktion/youtube/alfabet/${f}`)).text()).matchAll(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/gm)) if (n in TAL) TAL[n] = x;
+  TAL['n-vad-gor-kritan'] = "Uh-oh! What's the crayon doing?";   // L:s fil säger så (abc-en-fast/rost.txt har den äldre texten)
+  Object.assign(TAL, { 'x-glad': 'Gee!', 'x-halsar': 'Gee-gee!', 'x-ja': 'Gee! Gee!', 'x-hejda': 'Gee! Gee!', 'x-nej': 'Gee-gee!', 'x-undrar': 'Gee?' });
+}
 const D = Object.fromEntries(await Promise.all(Object.keys(TAL).map(async n => [n, await langd(fil(n), 1.5)])));
 // Ljudningen är Olivia (Sanna 2026-11-30). Tiderna från Malins klipp behålls så att bilden är densamma; gris klingar ut 0,4 s in i pausen före nöffet.
-Object.assign(D, { 'p-g-g-gris': 1.472, 'p-g-g-groda': 1.97, 'p-g-g-glass': 1.622 });
+if (!EN) Object.assign(D, { 'p-g-g-gris': 1.472, 'p-g-g-groda': 1.97, 'p-g-g-glass': 1.622 });
 // Märket säger G med hårt g (Sanna 2026-12-02, ABC-g3 0:10 och 4:25: "needs hard G"), Olivia v4 "Ghe" med svensk språkkod. De mjuka klippen ligger i mjukt-g/.
 // Tiderna är de gamla klippens, så att bilden är densamma; bara ljudet är nytt.
 // x-nej gjord om glad och förvånad (2026-12-06, som L: [surprised] Ghé-ghé!, 1,0 s ljud); den gamla i röstmappens aldre/.
-Object.assign(D, { 'x-glad': 0.82, 'x-halsar': 0.75, 'x-ja': 1.34, 'x-nej': 1.0, 'x-undrar': 0.52, 'x-hejda': 1.22 });
+if (!EN) Object.assign(D, { 'x-glad': 0.82, 'x-halsar': 0.75, 'x-ja': 1.34, 'x-nej': 1.0, 'x-undrar': 0.52, 'x-hejda': 1.22 });
 const LJUD = [], sag = (t, n) => (LJUD.push({ t, fil: fil(n), vol: 2.5, tal: TAL[n] }), t + D[n]);
 const sagE = (u, n, paus = 0.3) => { A.mun.push([u, u + D[n]]); sag(u, n); return u + D[n] + paus; };   // E-märket säger något: munnen rör sig
 const fx = (t, n, vol = 0.8, mer = {}) => LJUD.push({ t, fil: effekt(n), vol, ...mer });
 // sakernas egna ljud (Sanna 2026-11-19: "more sound effects from the things"): efter ordet, när klossen snurrar i dansen, björnens brum i närbilderna
-const fxf = (t, p, vol = 0.8, mer = {}) => LJUD.push({ t, fil: `assets/ljud/effekter/${p}.m4a`, vol, ...mer });
+// engelska: gräshoppan kvittrar i stället för att kväka, och druvorna tuggas (nom) i stället för att slickas
+const EN_LJUD = EN ? { 'kvack-glad/kvack-glad-1': 'syrsa-kort/syrsa-kort-1', 'kvack-glad/kvack-glad-2': 'syrsa-kort/syrsa-kort-2', 'kvack-glad/kvack-glad-3': 'syrsa-kort/syrsa-kort-1',
+  'kvack/kvack-4': 'syrsa-kort/syrsa-kort-2', 'groda-hej/groda-hej-1': 'syrsa-kort/syrsa-kort-1', 'slick/slick-1': 'nom/nom-2' } : {};
+const fxf = (t, p, vol = 0.8, mer = {}) => LJUD.push({ t, fil: `assets/ljud/effekter/${EN_LJUD[p] ?? p}.m4a`, vol, ...mer });
 const BRUM = k => ({ 1: 'noff-glad/noff-glad-1', 2: 'noff-mums/noff-mums-1', 3: 'noff-glad/noff-glad-2', 5: 'noff-ooo/noff-ooo-1', 6: 'noff/noff-2' })[k];   // grisens läten
 const TRUT = 'noff-glad/noff-glad-1';   // grisens ja
-const LAT = { gris: [TRUT, 1.1], groda: ['kvack-glad/kvack-glad-2', 0.6], glass: ['plopp/plopp-1', 0.7], katt: ['mjau/mjau-1', 0.8] };
+const LAT = { gris: [TRUT, 1.1], groda: [EN ? 'syrsa-kort/syrsa-kort-2' : 'kvack-glad/kvack-glad-2', 0.6], glass: ['plopp/plopp-1', 0.7], katt: ['mjau/mjau-1', 0.8] };
 const latFx = (s, t, langd = 0.85) => { const [p, v] = LAT[s.namn]; fxf(t, p, v, { langd, fade: 0.25 }); };
 const TEMPO = 0.8, MELLAN = 0.12, PAUS = 3.3, FYLL = 0.7;   // PAUS 4 → 3,3 (Sanna 2026-11-22: "a bit faster pace overall")
 const MITT = [960, 590, 1.2], NARA = [960, 640, 1.35];   // där teckningen ritas: mitt i bild (Sanna 2026-11-18), och "närbilden": saken kliver fram på "En gris!"
@@ -501,7 +540,7 @@ KVISA.push(t + 0.4); t = sag(t + 0.4, 'n-rita-kallt') - 0.3; kSvar(t - 0.2, 'ja'
 gissning(glass, 'vicka', 'gunga', 1.8, [900, 610, 0.9], [900, 735, 1.05]); fx(glass.svar + 0.4, 'plopp', 0.8);
 kanner(glass.svar + 0.3, glass.svar + 2.4, 'jatteglad', 'hurra');
 const GS = 0.55, KULTOPP = 250 * GS;   // den svävande glassen: skalan och avståndet från mitten upp till kulans topp
-const SLICK = [], GLASSY = 690 + KULTOPP;   // grisens mun i bild: (400, 691), kulans topp strax under
+const SLICK = [], GLASSY = 690 + (EN ? 210 * GS : KULTOPP);   // engelska: bladets topp strax under munnen   // grisens mun i bild: (400, 691), kulans topp strax under
 glass.flyg = [t + 0.4, 1e9, 998]; kanner(t + 0.4, t + 2.4, 'nyfiken');
 kamTill(t + 0.4, 520, 700, 1.55, 1.4);
 t = flytta(glass, t + 0.4, 790, GLASSY, GS, 0.9); fx(t - 0.9, 'swoosh', 0.4);   // först ner bredvid grisen, sedan in från sidan under trynet (aldrig över ansiktet)
@@ -509,10 +548,11 @@ t = flytta(glass, t, KOMPIS[0], GLASSY, GS, 0.9);
 kanner(t - 0.1, t + 1.0, 'skrattar'); SLICK.push(t + 0.35); fxf(t + 0.3, 'slick/slick-1', 1.4, { langd: 0.9, fade: 0.3 });
 kanner(t + 1.1, t + 1.1 + D['n-grisen-smakar'] + 0.5, 'jatteglad'); fxf(t + 1.2, 'noff-mums/noff-mums-1', 0.8);
 t = sag(t + 1.1, 'n-grisen-smakar') + 0.3;
-const GM = [GRODA_STAR[0] + GRODA_STAR[2] * (20 - 392.5) * 430 / 682, GRODA_STAR[1] + GRODA_STAR[2] * (250 - 430 + 200 * 430 / 682)];   // grodans mun i bild
+const GM = EN ? [GRODA_STAR[0] + GRODA_STAR[2] * (35 - 387.5) * 440 / 697, GRODA_STAR[1] + GRODA_STAR[2] * (250 - 440 + 430 * 440 / 697)]   // gräshoppans mun i bild
+  : [GRODA_STAR[0] + GRODA_STAR[2] * (20 - 392.5) * 430 / 682, GRODA_STAR[1] + GRODA_STAR[2] * (250 - 430 + 200 * 430 / 682)];   // grodans mun i bild
 kamTill(t + 0.1, 1270, 740, 1.55, 1.5);
 t = flytta(glass, t, 790, GLASSY, GS, 0.8); fx(t - 0.8, 'swoosh', 0.4);
-t = flytta(glass, t, GM[0] - 90, GM[1] + 50, GS, 0.9);
+t = flytta(glass, t, ...(EN ? [GM[0] - 70, GM[1] + 210 * GS + 4] : [GM[0] - 90, GM[1] + 50]), GS, 0.9);   // engelska: druvorna till vänster om huvudet, bladets topp vid munnen (ingen tunga)
 SLICK.push(t + 0.45); fxf(t + 0.3, 'slick/slick-1', 1.4, { langd: 0.9, fade: 0.3 }); groda.hopp.push(t + 1.2); fxf(t + 1.2, 'kvack-glad/kvack-glad-2', 0.5);
 t = sag(t + 1.3, 'n-grodan-smakar') + 0.3;
 kamTill(t, 960, 540, 1, 0.9);
@@ -530,6 +570,12 @@ START.forEach((s, i) => { const t0 = u + 0.2 + i * 0.8;
   s.kk.push([0, ...RC[i], 0, RS]); s.kpop = s.ksyns = t0; fx(t0, 'duns', 0.45);
   s.pa = [t0 + 0.3, t0 + 1.1]; fx(t0 + 1.0, 'klistra', 0.8); });
 u += 0.2 + 2 * 0.8 + 1.5;
+// Engelska: grisen gömmer sig i ett paket (gift, Sanna 2026-12-06). Paketet poppar fram på grisens platta när grisen har hoppat in,
+// och grisens kloss är paketet i gömleken, muren och discot (grisen hoppar ut ur paketet och tillbaka).
+if (EN) { GAVA_T = u - 0.1; fx(GAVA_T, 'pop', 0.7); fx(GAVA_T + 0.05, 'klistra', 0.8); fxf(GAVA_T + 0.5, BRUM(1), 0.6, { langd: 1.0, fade: 0.3 });
+  { const [x, y] = klossLage(gris.kk, GAVA_T); GN.push([GAVA_T + 0.1, x, y - 20, 150, 130]); }
+  gris.lang = 'p-gava';   // i muren: "A gift!"
+  u = sag(GAVA_T + 0.6, 'n-gava') + 0.3; A.hopp.push(u + 0.2); gris.hopp.push(u + 0.1); u = sag(u, 'p-ocksa-gava') + 0.6; }
 kamTill(u - 1.0, 960, 655, 1.35, 1.0);   // nära klossarna medan de blandas (lite högre och lite längre bort: klossen som lyfts syns hela och går fri från bokstavsmärket)
 // Gömleken (C:s riktning, ABC-c3 2:59 och 3:05): "Titta noga." medan elefanten hoppar, klossarna vänder ryggen till (bilden syns inte),
 // blandas lugnt, "Var är elefanten?" och en paus med ledtrådar: elefanten brummar inifrån sin kloss och klossen vickar till, två gånger,
@@ -564,7 +610,8 @@ const VANTAR = [MUR[1][0] + 440, golvY(MS), MUR[1][2]];   // UDDA 1: ord 3 vänt
 gris.toppT.push([u + 1.6, 1e9]);   // toppT: när klossen står ovanpå en annan (då lyfter den lite när den hoppar)
 const avTopp = (s, t0) => { if (s.toppT.length) s.toppT.at(-1)[1] = t0; };
 // Muren (recept 3, 2026-12-06): Malin säger de tre orden när muren står, varje kloss hoppar på sitt ord (samma tider som före discot)
-{ const t0 = u + 1.9; [gris, groda, glass].forEach((s, i) => s.hopp.push(t0 + [0.05, 0.75, 1.35][i])); u = sag(t0, 'n-tre-pa-g') + 0.5; }
+const TRE_ORD = EN ? [0.05, 1.09, 2.28] : [0.05, 0.75, 1.35];   // när varje ord börjar i n-tre-pa-g (engelska "Gift, grasshopper, grapes." mätt med silencedetect 2026-12-06)
+{ const t0 = u + 1.9; [gris, groda, glass].forEach((s, i) => s.hopp.push(t0 + TRE_ORD[i])); u = sag(t0, 'n-tre-pa-g') + 0.5; }
 // En runda: den udda dunsar ner överst till höger (sitt ljud), Malin säger alla orden, frågan i två led, pausen, svaret, och så
 // åker den ut. Första rundan säger Malin "Titta! En till."; andra rundan kan barnet leken. Tredje rundan (redan) står den udda
 // redan i muren, nere under en annan kloss, och vägen ut är en egen (vag).
@@ -650,7 +697,7 @@ fx(t + 0.5, 'swoosh', 0.5); fx(t + 1.45, 'duns', 0.4); t += 1.9;
 // "Alla börjar på bokstaven A.", sedan "Nu dansar vi!" och ett kort disco med 005:s discokula, mjuka ljusfläckar och klossar
 // som hoppar i takt, varannan på varannat slag. Inget blinkar, ingen kloss snurrar.
 kamTill(t, 960, 600, 1.12, 1.6);   // lite närmare
-[gris, groda, glass].forEach((s, i) => s.hopp.push(t + [0.12, 0.75, 1.52][i])); t = sag(t, 'n-tre-pa-g') + 0.3;   // varje kloss hoppar på sitt ord, i den ordning Malin säger dem (inte radens; Sanna 2026-11-30)
+[gris, groda, glass].forEach((s, i) => s.hopp.push(t + (EN ? [0.12, 1.16, 2.35] : [0.12, 0.75, 1.52])[i])); t = sag(t, 'n-tre-pa-g') + 0.3;   // varje kloss hoppar på sitt ord, i den ordning Malin säger dem (inte radens; Sanna 2026-11-30)
 A.hopp.push(t + 0.2, t + D['p-alla-g'] - 1.0);
 t = sag(t, 'p-alla-g') + 0.4;
 for (const s of RADEN) s.hopp.push(t);
@@ -733,7 +780,7 @@ DISCO[1] = KULA.upp = 1e9;   // discot är på tills bokstäverna tar över bild
 // "Hej då! Vi ses!", G svarar jätteglatt (x-hejda, Sanna 2026-11-30: "a more happy F sound"), båda hoppar på varje G, och bokstäverna står kvar medan bilden tonar ut. Ingen musik efter sången.
 t = sang(SANG.slut) + 0.1;
 const HEJDA_HOPP = [];
-{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; A.mun.push([a + 0.1, a + 0.4], [a + 0.6, a + 0.95]); HEJDA_HOPP.push(a + 0.14 - MUSIK_DISCO, a + 0.7 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
+{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; A.mun.push(...(EN ? [[a + 0.13, a + 0.65], [a + 0.79, a + 1.33]] : [[a + 0.1, a + 0.4], [a + 0.6, a + 0.95]])); HEJDA_HOPP.push(a + 0.14 - MUSIK_DISCO, a + (EN ? 0.8 : 0.7) - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }   // engelska: munnen efter Claras "Gee! Gee!", mätt i x-hejda
 const IRIS = [t, t + 1.1, t + 1.45, t + 1.95], UT = [t + 1.95, t + 2.35], DURATION = UT[1];   // kritirisen runt bokstavens ansikte och svart, sedan prenumerera-kortet (Sanna 2026-11-30)
 // Musiken i tre delar (Sanna 2026-11-18 kväll: den korta slingan hördes gå om): Gissa teckningens bädd medan kritan ritar,
 // Städa-radions sömlösa slinga (64 s) under leken och den funkiga tagningen (disco-funkig.m4a) i discot och till slutet.
@@ -1055,8 +1102,10 @@ function levande(s, t) {
     const v = hoppen.reduce((v, h0) => t < h0 ? v : v + 7 * Math.sin(2 * Math.PI * (t - h0) / 0.55) * Math.exp(-(t - h0) / 0.7), 0);
     s.kronaEl.setAttribute('transform', `rotate(${v.toFixed(2)} ${s.krona[1]} ${s.krona[2]})`);
   }
-  if (s === groda) { const k = bage(clamp((t - SLICK[1] + 0.35) / 1.0)), q = 430 / 682, x = (24 - 392.5) * q, y = 250 - 430 + 202 * q;   // tungan ut till kulans kant
+  if (s === groda && !EN) { const k = bage(clamp((t - SLICK[1] + 0.35) / 1.0)), q = 430 / 682, x = (24 - 392.5) * q, y = 250 - 430 + 202 * q;   // tungan ut till kulans kant
     tunga.style.display = k > 0.02 ? '' : 'none'; tunga.setAttribute('d', `M${x + 6} ${y} Q${(x - 16 * k).toFixed(1)} ${y + 2} ${(x - 46 * k).toFixed(1)} ${(y + 8 * k).toFixed(1)}`); }
+  if (s.krymp) { const k = SLICK.reduce((k, a) => k + inUt(del([a, a + 0.4], t)), 0) * (1 - inUt(del(s.pa ?? [1e9, 2e9], t)));   // en tugga: druvorna lite mindre, hela igen på klossen
+    s.krymp.setAttribute('transform', `translate(0 250) scale(${(1 - 0.05 * k).toFixed(4)} ${(1 - 0.09 * k).toFixed(4)}) translate(0 -250)`); }
   const bit = s.levande.filter(([t0]) => t0 <= t).at(-1);
   if (s === groda) { const g = grodHopp(s, t); grodBen(s, g);
     if (g) return s.liv.setAttribute('transform', g.liv); }
@@ -1225,6 +1274,14 @@ function rita(t) {
     if (s.av) M[5] -= 220 * (bage(del(s.av.slice(0, 2), t)) + bage(del(s.av.slice(2), t)));   // hoppets båge
     s.o.setAttribute('transform', `matrix(${M.map(v => v.toFixed(4)).join(' ')})`);
     s.o.style.display = t >= s.syns && !(w > 0 && (!L[s.ki].syns || s.bak)) ? '' : 'none';
+    if (s === gris && EN) {   // paketet: alltid på plattan (också när grisen hoppar ut i discot); grisen syns inte när den är inne i paketet
+      let gv = t >= GAVA_T && L[s.ki].syns;
+      if (gv) { const [a, b, c, d, e, f] = framsida(s.ki), [, cy, h] = s.platta, q = BILDHOJD / h, k = inUt(clamp((t - GAVA_T) / 0.25)) * (1 + 0.12 * bage(clamp((t - GAVA_T) / 0.45)));
+        gv = a * d - b * c >= 0;
+        gava.setAttribute('transform', `matrix(${[a * q, b * q, c * q, d * q, e - c * q * cy, f - d * q * cy].map(v => v.toFixed(4)).join(' ')}) translate(0 ${cy}) scale(${k.toFixed(4)})`); }
+      gava.style.display = gv ? '' : 'none';
+      if (t >= GAVA_T + 0.12 && w > 0.97) s.o.style.display = 'none';
+    }
     s.bak = false;
     // På svaret fylls den riktiga bilden i inifrån (en rund mask som växer, ritintrots sätt), och konturen tonar bort.
     const b = s.svar === undefined ? 0 : del([s.svar, s.svar + FYLL], t);

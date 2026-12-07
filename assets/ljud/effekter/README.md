@@ -103,6 +103,7 @@ Djurrösterna kommer från piloten Lilla Kvack (`produktion/sfx/new/`). Inga ord
 | `kluck` | 1 | 1,9 s | **en höna, inte vätska** (vätskan är `klunk`): en riktig höna kacklar (hönan), Gissa teckningen, ElevenLabs SFX |
 | `gnagg` | 1 | 1,8 s | en riktig häst gnäggar (hästen), Gissa teckningen, ElevenLabs SFX |
 | `mjau` | 1 | 1,4 s | en kattunge säger mjau (katten), Gissa teckningen, ElevenLabs SFX |
+| `kazoo` | 2 | 2,7 / 1,6 s | en leksakskazoo tutar (ABC K engelska). 1: [Two Kazoo Fanfare](https://freesound.org/people/pel2na/sounds/321937/), pel2na, CC0; 2: [kazoo tin](https://freesound.org/people/Saltbearer/sounds/506307/), Saltbearer, CC0 (Openverse 2026-12-06); originalen i `produktion/ljud-original/effekter/kazoo/` |
 | `noff` | 5 | 1,0–1,8 s | en riktig gris grymtar (grisen). 1: Gissa teckningen, ElevenLabs SFX. 2–5: vanliga svar i 020, ur [Pig - Grunt 1–4](https://freesound.org/people/JarredGibb/sounds/233169), JarredGibb, CC0 (Openverse 2026-11-10) |
 | `noff-djup` | 1 | 1,9 s | ett djupt, belåtet grymt: grisen är nöjd i badet (020). Ur [Pig - Grunt 5 (deep)](https://freesound.org/people/JarredGibb/sounds/233173), JarredGibb, CC0 (Openverse 2026-11-10) |
 | `noff-glad` | 2 | 0,9–1,8 s | ett grymt med ett litet glatt pip: grisen blir glad eller fnissar (020). Ur [Pig - Grunt and Squeal 3 och 4](https://freesound.org/people/JarredGibb/sounds/233176), JarredGibb, CC0 (Openverse 2026-11-10) |
@@ -170,7 +171,7 @@ Djurrösterna kommer från piloten Lilla Kvack (`produktion/sfx/new/`). Inga ord
 | `tass` | 6 | 0,18 s | små mjuka tassteg i gräs och mossa (v2-Kanel skuttar, Tittut), vol ca 0,2. Ur [6 footsteps grass](https://freesound.org/people/whothefuckisjojo/sounds/673305), whothefuckisjojo, CC0, en aning ljusare och mjukare i diskanten (Openverse 2026-11-07) |
 | `hopp-mjuk` | 6 | 0,08–0,1 s | ett kort, mjukt "fwupp" när någon liten tar sats (v2-Kanel, Tittut), vol ca 0,25; inte en röst som `hupp`. Kuddslag ur [Cushion Impacts](https://freesound.org/people/mincedbeats/sounds/593948), mincedbeats, CC0, baklänges och högre (Openverse 2026-11-07) |
 | `landa-mjuk` | 8 | 0,26 s | en liten mjuk duns när någon liten landar i gräset (v2-Kanel, Tittut), vol ca 0,35; kortare och mjukare än `duns`. 1–7 ur [Cushion Impacts](https://freesound.org/people/mincedbeats/sounds/593948), mincedbeats, CC0, 8 ur [Medium Pillow Hit](https://freesound.org/people/saturdaysoundguy/sounds/388031), saturdaysoundguy, CC0 (Openverse 2026-11-07) |
-| `nom` | 2 | 1 s | tuggande, någon äter (Bulle tuggar chokladen och karamellen i 007), ur `nom-2` och `nom-3` (första sekunden) |
+| `nom` | 2 | 1 s | tuggande, någon äter (Bulle tuggar chokladen och karamellen i 007), ur `nom-2` och `nom-3` (första sekunden). **`nom-1` är nästan tyst** (topp −25 dB, medel −53 dB): använd `nom-2` (075, 2026-12-06) |
 | `snyft` | 3 | 0,8–1,1 s | en snyftning (Disa i 006), de tre första snyftningarna ur pilotens `sad-1.mp3` (`produktion/sfx/new/`) |
 
 ## Kiosken
@@ -186,6 +187,7 @@ Natt-ljuden på kullen. `syrsor` och `sus` ur Openverse (CC0), resten ElevenLabs
 | Ljud | Tagningar | Längd | Används när |
 |---|---|---|---|
 | `syrsor` | 1 | 30 s (loop) | syrsor en lugn sommarnatt, under nattkullen i 016. Ur [Crickets Night 2](https://freesound.org/s/245834/), PhilllChabbb, CC0 (Openverse 2026-11-09), högpass 250 Hz, −24 LUFS |
+| `syrsa-kort` | 2 | 0,8–0,9 s | gräshoppan kvittrar (ABC G engelska, grasshopper, 2026-12-06): två bitar ur `syrsor-1` (0,7–1,6 s och 11,5–12,3 s), toppen −6 dBFS, tonade in och ut. Ingen nedladdning, samma källa och licens som `syrsor` |
 | `sus` | 1 | 8 s | ett mjukt vindsus, molnet glider förbi i 016. Ur [a gentle breeze, wind 2](https://freesound.org/s/181251/), mario1298, CC0 (Openverse 2026-11-09) |
 | `uggla` | 3 | 2,5–3,5 s | en uggla hoar två gånger långt borta, mycket lågt under natten (*A gentle owl hooting twice, far away in a calm summer night, soft and distant with light reverb.*) |
 | `lysmask` | 2 | 2 s | **platshållare, använd inte** (syntetiska blipp, 2 KB). Var tänkt som: svaga magiska klingel som svävar, lysmaskar (*Very faint, soft magical tinkles drifting slowly through the air, like fireflies glowing on a summer night, sparse, quiet and dreamy.*) |

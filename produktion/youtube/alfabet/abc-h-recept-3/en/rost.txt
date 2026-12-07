@@ -1,0 +1,42 @@
+p-bokstaven-h  [warm] The letter H.
+n-hej-h  [happy] Hi, H!
+n-ska-vi-leka  [curious] Do you want to play, H?
+n-varmt  [warm] Phew! It's so hot!
+n-rita-skugga  [playful] Crayon, can you draw some shade?
+n-maste-h  [curious] Oh! It has to start with H?
+p-gris  [curious] A pig?
+p-en-gris  [surprised] It's a pig!
+n-ingen-hatt  [playful] A pig isn't a hat!
+p-gris-inte  [playful] Pig doesn't start with H.
+p-hej-da-grisen  [warm] Bye, pig!
+n-nagot-pa-h  [playful] Something for the head that starts with H, please!
+p-hatt  [happy] A hat!
+p-h-h-hatt  [playful] H, h, hat!
+p-ocksa-hatt  [happy] Hat starts with H, too!
+n-hatten-pa  [happy] Now the hat is on!
+n-skugga  [warm] Ahh, nice and shady!
+n-saga-tack  [warm] Let's say thank you!
+n-tack  [happy] Thank you, crayon!
+n-blomma  [curious] Look, a flower on the hat!
+n-rita-mer-h  [playful] Crayon, draw something else with H!
+n-hatten-vickar  [playful] Oops! The hat is wobbling!
+n-kritan-grisen  [laughs] Ha-ha! The crayon dropped the pig!
+p-inte-h  [curious] Which one doesn't start with H?
+p-alla-h  [happy] They all start with H!
+p-hund  [happy] A horse!
+p-h-h-hund  [playful] H, h, horse!
+p-hund-h  [happy] Yes! Horse starts with H!
+n-hej-hunden  [happy] Hello, little horse!
+n-vill-skugga  [warm] The horse wants shade on its head.
+n-vad-sa-du  [curious] What's that, little horse?
+n-varsagod  [warm] Here you go, little horse!
+p-humla  [happy] A honeybee!
+p-h-h-humla  [playful] H, h, honeybee!
+p-ocksa-humla  [happy] Honeybee starts with H, too!
+n-hej-humlan  [happy] Hello, little honeybee!
+n-humlan-flyger  [playful] Buzz, buzz! Off to the hat!
+n-humlan-landar  [happy] Look! It landed on the flower!
+n-hunden-fnissar  [playful] Are you giggling, little horse?
+n-var-ar-hunden  [curious] Where's the horse?
+n-tre-pa-h  [warm] Horse, hat, honeybee.
+n-vad-gor-kritan  [curious] Uh-oh! What's the crayon doing?

@@ -220,6 +220,13 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Lådan (ABC) | [lada-abc.md](lada-abc.md) | Kritans ABC: L (recept 3) |
 | Lövhögen (ABC) | [lovhog-abc.md](lovhog-abc.md) | Kritans ABC: L (recept 3) |
 | Stocken (ABC) | [stock-abc.md](stock-abc.md) | Kritans ABC: L (recept 3), engelska |
+| Palmbladet (ABC) | [palmblad-abc.md](palmblad-abc.md) | Kritans ABC: P (recept 3), engelska |
+| Gräshoppan (ABC) | [grashoppa-abc.md](grashoppa-abc.md) | Kritans ABC: G (recept 3), engelska |
+| Kazoon (ABC) | [kazoo-abc.md](kazoo-abc.md) | Kritans ABC: K (recept 3), engelska |
+| Leguanen (ABC) | [iguana-abc.md](iguana-abc.md) | Kritans ABC: I (recept 3), engelska |
+| Gelébönan (ABC) | [gelebona-abc.md](gelebona-abc.md) | Kritans ABC: J (recept 3), engelska |
+| Eldflugan (ABC) | [eldfluga-abc.md](eldfluga-abc.md) | Kritans ABC: F (recept 3), engelska |
+| Halsbandet (ABC) | [halsband-abc.md](halsband-abc.md) | Kritans ABC: N (recept 3), engelska |
 | Lilla Kritans flagga | [flagga-kritan.md](flagga-kritan.md) | Gissa teckningen: avslutningen (A–E, Årstiderna) |
 | Enhörningen | [enhorning.md](enhorning.md) | Kritans ABC: E |
 | Eken | [ek.md](ek.md) | Kritans ABC: E |
@@ -296,6 +303,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Zucchinin (ABC) | [zucchini.md](zucchini.md) | Kritans ABC: Z (recept 3) |
 | Ladugården | [ladugard.md](ladugard.md) | 075 |
 | Hötussen | [hotuss.md](hotuss.md) | 075 |
+| Äppelskrutten | [appelskrutt.md](appelskrutt.md) | 075 |
 | Kon (fyra ben, trekvart) | [ko-fyra.md](ko-fyra.md) | 075 |
 | Grisen (fyra ben, trekvart) | [gris-fyra.md](gris-fyra.md) | 075 |
 | Lammet (fyra ben, trekvart) | [lamm-fyra.md](lamm-fyra.md) | 075 |

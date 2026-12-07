@@ -30,7 +30,13 @@ const bage = k => k <= 0 || k >= 1 ? 0 : Math.sin(Math.PI * k);
 const ell = (cx, cy, rx, ry) => `M${cx} ${cy - ry} C${cx + rx * .55} ${cy - ry} ${cx + rx} ${cy - ry * .55} ${cx + rx} ${cy} C${cx + rx} ${cy + ry * .55} ${cx + rx * .55} ${cy + ry} ${cx} ${cy + ry} C${cx - rx * .55} ${cy + ry} ${cx - rx} ${cy + ry * .55} ${cx - rx} ${cy} C${cx - rx} ${cy - ry * .55} ${cx - rx * .55} ${cy - ry} ${cx + 4} ${cy - ry - 2}`;
 const render = navigator.webdriver;
 const ROST = 'assets/ljud/roster/alfabet/abc-f-recept-3';   // Malin (Eleven v4, 2026-11-28, tagning 2 + fyra rader ur tagning 1) och F:s toner (Olivia, v3), se manus.md
-const fil = n => `${ROST}/${n}.m4a`;
+// Engelska versionen (Tiny Crayon TV, 2026-12-06, som L): index.html?en (render.mjs --en → abc-f-recept-3-en.mp4). Shanny (eleven_v4, en fil per replik,
+// en/rost.txt) i abc-f-recept-3-en/, de delade raderna ur abc-en-fast/ (EN_FAST), bokstavens toner (x-*) Clara. Fjärilen blir en eldfluga (firefly,
+// Sanna 2026-12-06), fågeln en fink (finch, samma bild). Utan ?en är allt som förut.
+const EN = new URLSearchParams(location.search).has('en');
+const EN_FAST = new Set(['p-hej-hej', 'p-kritan-ritar', 'n-ja-vad-kul', 'n-vad-ritar-nu', 'p-hmm', 'p-vem', 'p-vad-blir', 'n-kan-du-kritan', 'n-nu-ritar', 'n-busiga',
+  'p-engang', 'p-nuleker', 'n-titta-noga-1', 'n-dar-ar-den', 'p-entill', 'p-vilken', 'p-nu-dansar', 'p-hej-da-slut']);   // = abc-en-fast/rost.txt
+const fil = n => EN ? `assets/ljud/roster/alfabet/${EN_FAST.has(n) ? 'abc-en-fast' : 'abc-f-recept-3-en'}/${n}.m4a` : `${ROST}/${n}.m4a`;
 const effekt = n => `assets/ljud/effekter/${n}/${n}-${n === 'jippi' ? 4 : 1}.m4a`;   // jippi-1 börjar mitt i ordet (hördes avklippt, Sanna 2026-11-30), jippi-4 är hel
 const langd = async (f, reserv) => {   // m4a-längden ur mvhd, som i gissa.js
   const r = await fetch('/' + f).catch(() => null); if (!r?.ok) return reserv;
@@ -115,6 +121,26 @@ const SAKER = {
       ['oga-l', iTeckning(ifyllt(770, 187, 8, 1.1), ...KO.slice(1)), '#3B3431', 11, 0.4],
       ['oga-r', iTeckning(ifyllt(838, 177, 8, 1.1), ...KO.slice(1)), '#3B3431', 11, 0.4]] }
 };
+if (EN) {   // engelska: fjärilen blir en eldfluga (firefly, Sanna 2026-12-06): rekvisita/eldfluga-abc, Fias rigg och ansikte med eldflugans delar (delar.py)
+  // Flow-bilden ligger pixel för pixel som fia-faceless.png. Ingen prick på vingarna; i stället den gula lyktans ljusa mitt (512, 642).
+  const EF = 'rekvisita/eldfluga-abc/cut/', s = SAKER.fjaril, st = Object.fromEntries(s.streck.map(x => [x[0], x]));
+  Object.assign(s, { platta: ['#6FA8D6', 50, 470, -0.06], fragaVid: 'lykta',
+    streck: [['kontur', await kontur(EF + 'eldfluga-faceless', ...FIA), '#4D7FAE', 15, 8.5],
+      ['kropp', await kontur(EF + 'eldfluga-kropp', ...FIA), '#4A3228', 13, 5.5],
+      ['lykta', iTeckning(ell(512, 642, 62, 80), ...FIA), '#D99A12', 12, 1.2],
+      st['oga-l'], st['oga-r'], st['mun'], st['kind-l'], st['kind-r']] });
+}
+const FIA_DELAR = h => EN ? h.replace('karaktarer/fjarilen-fia/premium/cut/', 'rekvisita/eldfluga-abc/cut/') : h.replace('/cut/', '/cut-slat/');   // släta kanter på svenska, eldflugan på engelska
+// Eldflugans sken (Sanna 2026-12-06, "add glow to firefly"): ett mjukt gult sken kring lyktan, under kroppen och över vingarna, och en ljus mitt
+// i lyktan, båda i kroppens grupp (följer guppet). Skenet andas lugnt (0,5 gånger/s) i rita(t), inget blinkar.
+const GLOD = [];
+const glod = fig => { if (!EN) return; const k = fig.querySelector('.kropp'), kb = k.querySelector('image');
+  k.insertAdjacentHTML('afterbegin', `<defs><radialGradient id="eld-sken"><stop offset="0" stop-color="#FFE14A" stop-opacity=".95"/><stop offset=".4" stop-color="#FFE45C" stop-opacity=".5"/><stop offset="1" stop-color="#FFE45C" stop-opacity="0"/></radialGradient>
+    <radialGradient id="eld-mitt"><stop offset="0" stop-color="#FFFFF0" stop-opacity="1"/><stop offset="1" stop-color="#FFF3A0" stop-opacity="0"/></radialGradient></defs>`);
+  const halo = el('ellipse', { cx: 512, cy: 640, rx: 470, ry: 420, fill: 'url(#eld-sken)' }), sken = el('ellipse', { cx: 512, cy: 650, rx: 260, ry: 240, fill: 'url(#eld-sken)' }),
+    mitt = el('ellipse', { cx: 512, cy: 645, rx: 85, ry: 105, fill: 'url(#eld-mitt)' });
+  const fg = fig.querySelector('.figuren'); fg.insertBefore(halo, fg.firstChild);   // stora skenet bakom vingarna, på väggen
+  k.insertBefore(sken, kb); kb.after(mitt); GLOD.push([halo, sken, mitt]); };
 const RIGG_SKALA = 0.66;   // riggen i teckningens mått: samma 0,66 som FIA
 
 // ---------- scenen ----------
@@ -194,8 +220,8 @@ for (const [namn, s] of Object.entries(SAKER)) {
 // apan blir riggen: fötterna på teckningens mark
 for (const s of Object.values(SAKER)) if (s.rigg) {   // riggen (fjärilen): vingarnas underkant på teckningens mark
   s.R = await v2rigg(s.rigg); s.fig = s.R.figur(0, 0, 1, el('g', { transform: `translate(0 252) scale(${RIGG_SKALA})` }, s.liv));
-  for (const im of s.fig.querySelectorAll('image')) { const h = im.getAttribute('href').replace('/cut/', '/cut-slat/'); await ladda(h.slice(1)); im.setAttribute('href', h); }   // släta kanter (Sanna 2026-11-30, 0:39 "a bit jagged"), slata-kanter.py
-  s.fig.querySelector('.skugga').style.display = 'none';   // scenens markskugga i stället (den åker inte med när scenen lyfter figuren)
+  for (const im of s.fig.querySelectorAll('image')) { const h = FIA_DELAR(im.getAttribute('href')); await ladda(h.slice(1)); im.setAttribute('href', h); }   // släta kanter (Sanna 2026-11-30, 0:39 "a bit jagged"), slata-kanter.py
+  s.fig.querySelector('.skugga').style.display = 'none'; glod(s.fig);   // scenens markskugga i stället (den åker inte med när scenen lyfter figuren)
   s.P = (bas = 'neutral', extra = {}) => ({ ...s.R.blandaPose('neutral', bas, 1), ...extra });
 }
 const RA = SAKER.fjaril.R, P = SAKER.fjaril.P;
@@ -290,9 +316,11 @@ const TAL = {
   // F-märket pratar bara med sitt bokstavsnamn i toner (Olivia – Bright, Youthful and Engaging, v3, produktion/ljud-original/roster/abc-f-recept-3/olivia-2.mp3)
   'x-glad': 'F!', 'x-halsar': 'F-f!', 'x-hejda': 'F! F!', 'x-ja': 'F! F!', 'x-nej': 'F-f!', 'x-undrar': 'F?',
 };
+if (EN) for (const f of ['abc-en-fast/rost.txt', 'abc-f-recept-3/en/rost.txt'])   // engelska texterna (rader.json, QA) ur rost-filerna
+  for (const [, n, x] of (await (await fetch(`/produktion/youtube/alfabet/${f}`)).text()).matchAll(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/gm)) if (n in TAL) TAL[n] = x;
 const D = Object.fromEntries(await Promise.all(Object.keys(TAL).map(async n => [n, await langd(fil(n), 1.5)])));
 // Tysta repliker lyfts (dB) så att alla hörs lika: talnivån skilde 13 dB mellan filerna (mätt 2026-11-30). Filerna är orörda.
-const LYFT_DB = { 'n-nu-ritar': 6, 'p-ko': 6, 'p-vad-blir': 6, 'p-hmm': 4, 'n-vad-sa-du': 4, 'n-titta-noga-1': 4, 'n-tre-pa-f': 4, 'n-vart': 3, 'n-var-ar-fjarilen': 3,
+const LYFT_DB = EN ? {} : { 'n-nu-ritar': 6, 'p-ko': 6, 'p-vad-blir': 6, 'p-hmm': 4, 'n-vad-sa-du': 4, 'n-titta-noga-1': 4, 'n-tre-pa-f': 4, 'n-vart': 3, 'n-var-ar-fjarilen': 3,
   'p-vem': 3, 'n-ingen-att-flyga': 2, 'n-vill-du-flyga': 2, 'x-undrar': 2, 'n-fjarilen-dansar': 3 };
 const LJUD = [], sag = (t, n) => (LJUD.push({ t, fil: fil(n), vol: 2.5 * 10 ** ((LYFT_DB[n] ?? 0) / 20), tal: TAL[n] }), t + D[n]);
 const sagE = (u, n, paus = 0.3) => { A.mun.push([u, u + D[n]]); sag(u, n); return u + D[n] + paus; };   // E-märket säger något: munnen rör sig
@@ -560,7 +588,7 @@ const MURTID = [u, 0];   // i muren nickar klossarna fram mot kameran i stället
 fjaril.toppT.push([u + 1.6, 1e9]);   // toppT: när klossen står ovanpå en annan (då lyfter den lite när den hoppar)
 const avTopp = (s, t0) => { if (s.toppT.length) s.toppT.at(-1)[1] = t0; };
 // Muren (recept 3, 2026-12-06, som L): Malin säger de tre orden när muren står, varje kloss hoppar på sitt ord (samma tider som före discot)
-{ const t0 = u + 1.9; [fjaril, fagel, flagga].forEach((s, i) => s.hopp.push(t0 + [0.05, 0.75, 1.35][i])); u = sag(t0, 'n-tre-pa-f') + 0.5; }
+{ const t0 = u + 1.9; [fjaril, fagel, flagga].forEach((s, i) => s.hopp.push(t0 + (EN ? [0.05, 1.31, 2.29] : [0.05, 0.75, 1.35])[i])); u = sag(t0, 'n-tre-pa-f') + 0.5; }
 // En runda: den udda dunsar ner överst till höger (sitt ljud), Malin säger alla orden, frågan i två led, pausen, svaret, och så
 // åker den ut. Första rundan säger Malin "Titta! En till."; andra rundan kan barnet leken. Tredje rundan (redan) står den udda
 // redan i muren, nere under en annan kloss, och vägen ut är en egen (vag).
@@ -643,7 +671,7 @@ fx(t + 0.5, 'swoosh', 0.5); fx(t + 1.45, 'duns', 0.4); t += 1.9;
 // "Alla börjar på bokstaven A.", sedan "Nu dansar vi!" och ett kort disco med 005:s discokula, mjuka ljusfläckar och klossar
 // som hoppar i takt, varannan på varannat slag. Inget blinkar, ingen kloss snurrar.
 kamTill(t, 960, 600, 1.12, 1.6);   // lite närmare
-[fjaril, fagel, flagga].forEach((s, i) => s.hopp.push(t + [0.12, 0.96, 1.64][i])); t = sag(t, 'n-tre-pa-f') + 0.3;   // varje kloss hoppar på sitt ord, i den ordning Malin säger dem (inte radens; Sanna 2026-11-30)
+[fjaril, fagel, flagga].forEach((s, i) => s.hopp.push(t + (EN ? [0.12, 1.4, 2.4] : [0.12, 0.96, 1.64])[i])); t = sag(t, 'n-tre-pa-f') + 0.3;   // varje kloss hoppar på sitt ord, i den ordning Malin säger dem (inte radens; Sanna 2026-11-30)
 A.hopp.push(t + 0.2, t + D['p-alla-f'] - 1.0);
 t = sag(t, 'p-alla-f') + 0.4;
 for (const s of RADEN) s.hopp.push(t);
@@ -725,7 +753,8 @@ DISCO[1] = KULA.upp = 1e9;   // discot är på tills bokstäverna tar över bild
 // "Hej då! Vi ses!", F svarar jätteglatt (x-hejda, Sanna 2026-11-30: "a more happy F sound"), båda hoppar på varje F, och bokstäverna står kvar medan bilden tonar ut. Ingen musik efter sången.
 t = sang(SANG.slut) + 0.1;
 const HEJDA_HOPP = [];
-{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; A.mun.push([a + 0.1, a + 0.4], [a + 0.6, a + 0.95]); HEJDA_HOPP.push(a + 0.14 - MUSIK_DISCO, a + 0.7 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
+{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; if (EN) { A.mun.push([a + 0.13, a + 0.48], [a + 0.67, a + 1.1]); HEJDA_HOPP.push(a + 0.14 - MUSIK_DISCO, a + 0.68 - MUSIK_DISCO); }   // Claras "Eff! Eff!", mätt i x-hejda
+  else { A.mun.push([a + 0.1, a + 0.4], [a + 0.6, a + 0.95]); HEJDA_HOPP.push(a + 0.14 - MUSIK_DISCO, a + 0.7 - MUSIK_DISCO); } fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
 const IRIS = [t, t + 1.1, t + 1.45, t + 1.95], UT = [t + 1.95, t + 2.35], DURATION = UT[1];   // kritirisen runt bokstavens ansikte och svart, sedan prenumerera-kortet (Sanna 2026-11-30)
 // Musiken i tre delar (Sanna 2026-11-18 kväll: den korta slingan hördes gå om): Gissa teckningens bädd medan kritan ritar,
 // Städa-radions sömlösa slinga (64 s) under leken och den funkiga tagningen (disco-funkig.m4a) i discot och till slutet.
@@ -818,8 +847,8 @@ const vanG = el('g', {}), vanSk = VAN.map(() => el('ellipse', { fill: 'url(#saks
 fdG.insertBefore(vanG, fdG.firstChild);
 const vanPlats = VAN.map(() => el('g', {}, vanLyft));   // var sak på sin platta
 const vanFa = vanPlats[0], vanFl = vanPlats[2], vanFjFig = fjaril.R.figur(0, 0, 1, el('g', { transform: `translate(0 252) scale(${RIGG_SKALA})` }, vanPlats[1]));
-for (const im of vanFjFig.querySelectorAll('image')) im.setAttribute('href', im.getAttribute('href').replace('/cut/', '/cut-slat/'));
-vanFjFig.querySelector('.skugga').style.display = 'none';
+for (const im of vanFjFig.querySelectorAll('image')) im.setAttribute('href', FIA_DELAR(im.getAttribute('href')));
+vanFjFig.querySelector('.skugga').style.display = 'none'; glod(vanFjFig);
 const vanDuk = (([f, w, h, H, botten]) => { const q = H / h, g = el('g', { transform: `translate(${-w * q / 2} ${botten - H}) scale(${q})` }, vanFl);
   return [f.replace(/body$/, 'duk'), f].map(n => el('image', { href: `/assets/rekvisita/${n}.png`, width: w, height: h }, g))[0]; })(FLAGGA);
 const vanIn = u => slat(clamp((u - VAN_T) / 1.3)), vanDy = u => 480 * (1 - vanIn(u)), vanHem = u => slat(clamp((u - VAN_T) / 0.8));
@@ -1170,6 +1199,7 @@ const framsida = i => { const [ox, oy] = skarmV(i, 0, 0), [ux, uy] = skarmV(i, 0
   return [2 * (ux - ox), 2 * (uy - oy), 2 * (vx - ox), 2 * (vy - oy), ox, oy]; };
 const BILDHOJD = 0.6;   // saken på plattan: ca 60 % av klossens sida (kon och bilen lite mer, de är låga och breda)
 function rita(t) {
+  for (const [halo, sken, mitt] of GLOD) { const a = 0.5 + 0.5 * Math.sin(2 * Math.PI * 0.5 * t); halo.setAttribute('opacity', (0.7 + 0.3 * a).toFixed(3)); sken.setAttribute('opacity', (0.75 + 0.25 * a).toFixed(3)); mitt.setAttribute('opacity', (0.6 + 0.4 * a).toFixed(3)); }
   // klossarna först, så att sakerna kan läggas på plattorna
   KN = kamLage(t); const [cx, cy, z] = KN;
   const ut = 1 - del(UT, t), L = KLOSSAR.map(X => klossO(X, t));

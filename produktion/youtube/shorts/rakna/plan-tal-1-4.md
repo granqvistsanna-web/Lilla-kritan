@@ -1,6 +1,6 @@
 # Räknefilmerna 02–05 – talen ett till fyra (plan, förslag)
 
-> **Inaktuell form (2026-12-06).** Sanna: räkningen ska vävas in i en riktig berättelse, med en räkning ord för ord per film (`format/rakna.md`, *Berättelsen först*). Kärnorna nedan har tre–fem räkningar och gisspauser och gäller inte som de står. **Fyra morötter** är omskriven i den nya formen: [`02-fyra-morotter/manus.md`](02-fyra-morotter/manus.md). Ett löv, Två blad och Tre ägg ska göras om på samma sätt. Sakerna, årstiderna och listorna över vad som finns går att använda.
+> **Inaktuell form (2026-12-06).** Sanna: räkningen ska vävas in i en riktig berättelse, med en räkning ord för ord per film (`format/rakna.md`, *Berättelsen först*). Kärnorna nedan har tre–fem räkningar och gisspauser och gäller inte som de står. **Fyra morötter** är omskriven i den nya formen: [`02-fyra-morotter/manus.md`](02-fyra-morotter/manus.md). Ett löv, Två blad och Tre ägg är omskrivna 6/12 (förslag): [`03-ett-lov/`](03-ett-lov/manus.md), [`04-tva-blad/`](04-tva-blad/manus.md), [`05-tre-agg/`](05-tre-agg/manus.md). Sakerna, årstiderna och listorna över vad som finns går att använda.
 
 Fyra filmer till i samma form som [01 Snögubbens knappar](01-snogubbens-knappar/manus.md) (talet fem), enligt [`format/rakna.md`](../../../../format/rakna.md), *Räkna i en berättelse*. Skrivet 2026-12-05. **Inget här är godkänt än**: det är underlaget till grind 1 för varje film. Varje film får sin egen session och sin egen mapp (`02-ett-lov/` osv.) när Sanna har sagt ja till kärnan.
 

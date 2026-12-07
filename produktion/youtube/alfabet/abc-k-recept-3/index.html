@@ -27,7 +27,14 @@ const ell = (cx, cy, rx, ry) => `M${cx} ${cy - ry} C${cx + rx * .55} ${cy - ry} 
 const render = navigator.webdriver;
 // Datorrösten ligger kvar i platshallare/.
 const ROST = 'assets/ljud/roster/alfabet/abc-k-recept-3';
-const fil = n => `${ROST}/${n}.m4a`;
+// Engelska versionen (Tiny Crayon TV, 2026-12-06, efter L): index.html?en (render.mjs --en → abc-k-recept-3-en.mp4). Shanny (eleven_v4, en fil per replik,
+// en/rost.txt) i abc-k-recept-3-en/, de delade raderna ur abc-en-fast/ (EN_FAST), bokstavens toner (x-*) Clara. Kaninen blir katten (kitty, Katten Kaj),
+// kakan en kazoo (rekvisita/kazoo-abc) och kronan en drake (kite, rekvisita/drake-rod), Sanna 2026-12-06. Utan ?en är allt som förut.
+const EN = new URLSearchParams(location.search).has('en');
+const EN_FAST = new Set(['p-hej-hej', 'p-kritan-ritar', 'n-ja-vad-kul', 'n-vad-ritar-nu', 'p-hmm', 'p-vem', 'p-vad-blir', 'n-kan-du-kritan', 'n-nu-ritar', 'n-busiga',
+  'p-engang', 'p-nuleker', 'n-titta-noga-1', 'n-dar-ar-den', 'p-entill', 'p-vilken', 'p-nu-dansar', 'p-hej-da-slut']);   // = abc-en-fast/rost.txt
+const EN_SOM = { 'p-hej-hej-kort': 'p-hej-hej' };   // K:s namn → abc-en-fast
+const fil = n => { if (!EN) return `${ROST}/${n}.m4a`; const f = EN_SOM[n] ?? n; return `assets/ljud/roster/alfabet/${EN_FAST.has(f) ? 'abc-en-fast' : 'abc-k-recept-3-en'}/${f}.m4a`; };
 const effekt = n => `assets/ljud/effekter/${n}/${n}-${n === 'jippi' ? 4 : 1}.m4a`;   // jippi-1 börjar mitt i ordet (hördes avklippt, Sanna 2026-11-30), jippi-4 är hel
 const langd = async (f, reserv) => {   // m4a-längden ur mvhd, som i gissa.js
   const r = await fetch('/' + f).catch(() => null); if (!r?.ok) return reserv;
@@ -96,6 +103,34 @@ const SAKER = {
       ['kula-m', kr(ifyllt(515, 328, 24, 1)), '#D99A1F', 11, 0.4]] },
 };
 const RIGG_SKALA = KANS;
+if (EN) {   // engelska (Sanna 2026-12-06): kaninen blir katten (kitty, Katten Kaj, v2-riggen), kakan en kazoo, kronan en drake (kite)
+  const KAJ = [1024, 1024, 1024 * KANS, 252 + (1024 - 923) * KANS], kj = d => iTeckning(d, ...KAJ);
+  Object.assign(SAKER.kanin, { rigg: 'katten-kaj',
+    streck: [['kontur', await kontur('karaktarer/katten-kaj/premium/kaj-faceless', ...KAJ), '#3B3431', 15, 6.0],
+      ['oron', kj('M318 300 Q324 258 332 230 Q356 248 376 268 M704 298 Q698 258 690 232 Q666 248 644 268'), '#D9737F', 12, 1.2],
+      ['nos', kj(ifyllt(511, 444, 14, 0.75)), '#D9467A', 11, 0.4],
+      ['oga-l', kj(ifyllt(411, 399, 13, 1.4)), '#3B3431', 11, 0.45],
+      ['oga-r', kj(ifyllt(610, 399, 13, 1.4)), '#3B3431', 11, 0.45],
+      ['mun', kj('M511 452 L511 468 M490 472 Q511 488 532 472'), '#3B3431', 9, 0.5],
+      ['tassar', kj(ifyllt(205, 588, 20, 0.7) + ' ' + ifyllt(817, 584, 20, 0.7) + ' ' + ifyllt(418, 892, 26, 0.6) + ' ' + ifyllt(616, 890, 26, 0.6)), '#C9B58E', 11, 0.9],
+      ['svans', kj(ifyllt(935, 420, 28, 1.2)), '#C9B58E', 11, 0.5],
+      ['kind-l', kj(ifyllt(383, 455, 16, 0.8)), '#EE8C8C', 12, 0.3],
+      ['kind-r', kj(ifyllt(639, 454, 16, 0.8)), '#EE8C8C', 12, 0.3]] });
+  // kazoon (rekvisita/kazoo-abc, ny Flow-bild): munstycket till vänster, den gula kapsylen sist (frågan)
+  const ZQ = 0.62, KAZOO = ['kazoo-abc/cut/kazoo-abc', 822, 325, 325 * ZQ, 250 + (325 - 307) * ZQ], kz = d => iTeckning(d, ...KAZOO.slice(1));
+  Object.assign(SAKER.kaka, { bild: KAZOO, skuggaB: 230, fragaVid: 'kapsyl',
+    streck: [['kontur', await kontur('rekvisita/kazoo-abc/cut/kazoo-abc', ...KAZOO.slice(1)), '#2F6FB0', 15, 4.0],
+      ['munstycke', kz('M172 150 Q184 200 172 252'), '#2F6FB0', 11, 0.6],
+      ['oppning', kz(ell(782, 187, 16, 100)), '#2F6FB0', 11, 0.8],
+      ['kapsyl', kz('M392 132 Q392 22 460 18 Q528 22 528 132'), '#D99A1F', 12, 0.8]] });
+  // draken (rekvisita/drake-rod, ny urklipp drake-abc.png med jämn kant): korset, rosetterna sist (frågan)
+  const DQ = 0.5, DRAKE = ['drake-rod/cut/drake-abc', 489, 985, 985 * DQ, 250 + (985 - 955) * DQ], dk = d => iTeckning(d, ...DRAKE.slice(1));
+  Object.assign(SAKER.krona, { bild: DRAKE, fragaVid: 'rosett-2',
+    streck: [['kontur', await kontur('rekvisita/drake-rod/cut/drake-abc', ...DRAKE.slice(1)), '#B8402F', 15, 5.0],
+      ['kors', dk('M240 42 L243 596 M40 268 L454 265'), '#E0A021', 12, 1.0],
+      ['rosett-1', dk(ifyllt(232, 668, 30, 0.6)), '#3F7FC4', 11, 0.45],
+      ['rosett-2', dk(ifyllt(272, 852, 30, 0.6)), '#3F7FC4', 11, 0.45]] });
+}
 
 // ---------- scenen ----------
 document.head.insertAdjacentHTML('beforeend', `<style>
@@ -271,14 +306,23 @@ const TAL = {   // Malin, sedan Olivia (K pratar bara med sin bokstav, och ljuda
   'p-k-k-kaka': 'Kå, kå, kaka!',
   'p-k-k-krona': 'Kå, kå, krona!',
 };
+if (EN) for (const f of ['abc-en-fast/rost.txt', 'abc-k-recept-3/en/rost.txt'])   // engelska texterna (rader.json, QA) ur rost-filerna
+  for (const [, n, x] of (await (await fetch(`/produktion/youtube/alfabet/${f}`)).text()).matchAll(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/gm))
+    for (const k of [n, ...Object.keys(EN_SOM).filter(k => EN_SOM[k] === n)]) if (k in TAL) TAL[k] = x;
+if (EN) Object.assign(TAL, { 'x-glad': 'Kay!', 'x-halsar': 'Kay-kay!', 'x-ja': 'Kay! Kay!', 'x-nej': 'Kay-kay!', 'x-undrar': 'Kay?', 'x-hejda': 'Kay! Kay!' });   // Clara
 const D = Object.fromEntries(await Promise.all(Object.keys(TAL).map(async n => [n, await langd(fil(n), 1.5)])));
 // Talnivåns avvikelse från medianen (dB, mätt 2026-12-05 med volumedetect, högst 6): tysta repliker lyfts och starka sänks. "Hmm" bara lite.
-const LYFT_DB = { 'p-gris': 6, 'p-vad-blir': 5.1, 'n-ljus': 5, 'n-vad-sa-du': 4, 'p-hmm': 2, 'n-ja-vad-kul': -4.6, 'n-vill-ha-gott': -4.8, 'p-kanin': -5.6 };
+const TRE_EN = [0.05, 0.75, 1.64];   // "Kitty, kazoo, kite." (Shanny), orden mätta med silencedetect
+const LYFT_DB = EN ? {} : { 'p-gris': 6, 'p-vad-blir': 5.1, 'n-ljus': 5, 'n-vad-sa-du': 4, 'p-hmm': 2, 'n-ja-vad-kul': -4.6, 'n-vill-ha-gott': -4.8, 'p-kanin': -5.6 };
 const LJUD = [], sag = (t, n) => (LJUD.push({ t, fil: fil(n), vol: 2.5 * 10 ** ((LYFT_DB[n] ?? 0) / 20), tal: TAL[n] }), t + D[n]);
 const sagE = (u, n, paus = 0.3) => { A.mun.push([u, u + D[n]]); sag(u, n); return u + D[n] + paus; };   // C-märket säger något: munnen rör sig
 const fx = (t, n, vol = 0.8, mer = {}) => LJUD.push({ t, fil: effekt(n), vol, ...mer });
 // sakernas egna ljud (Sanna 2026-11-19: "more sound effects from the things"): efter ordet, när klossen snurrar i dansen, björnens brum i närbilderna
-const fxf = (t, p, vol = 0.8, mer = {}) => LJUD.push({ t, fil: `assets/ljud/effekter/${p}.m4a`, vol, ...mer });
+// engelska: kattens ljud i stället för kaninens, kazoons tut i stället för kakans tindra, vind i stället för kronans glitter
+const FX_EN = { 'kanin-ny/kanin-ny-fniss-1': 'mjau-trill/mjau-trill-1', 'kanin-ny/kanin-ny-jippi-1': 'mjau-glad/mjau-glad-1', 'kanin-ny/kanin-ny-fniss-2': 'mjau-trill/mjau-trill-2',
+  'kanin-ny/kanin-ny-ja-1': 'mjau-gullig/mjau-gullig-1', 'kanin-ny/kanin-ny-fragande-1': 'mjau-fraga/mjau-fraga-1', 'kanin-ny/kanin-ny-fortjust-1': 'mjau-aah/mjau-aah-1',
+  'kanin-gullig/kanin-hej-4': 'mjau-gullig-en/mjau-gullig-8', 'kanin-tack/kanin-tack-1': 'mjau-glad/mjau-glad-2', 'tindra/tindra-1': 'kazoo/kazoo-2', 'glitter/glitter-1': 'vind-hatt/vind-hatt-1' };
+const fxf = (t, p, vol = 0.8, mer = {}) => LJUD.push({ t, fil: `assets/ljud/effekter/${EN ? FX_EN[p] ?? p : p}.m4a`, vol, ...mer });
 const KANIN = { 1: 'fniss-1', 2: 'jippi-1', 3: 'fniss-2', 4: 'ja-1', 5: 'fragande-1', 6: 'fortjust-1' };
 const BRUM = k => `kanin-ny/kanin-ny-${KANIN[k]}`;   // kaninens ljud (kanin-ny, 041); namnet BRUM är kvar från B
 const LAT = { kanin: [BRUM(3), 0.8], gris: ['noff-glad/noff-glad-1', 0.7], kaka: ['tindra/tindra-1', 0.6], krona: ['glitter/glitter-1', 0.6] };
@@ -459,20 +503,37 @@ kanner(t + 0.8, t + 5, 'nyfiken', 'lyssnar');
 gissning(kaka, 'vicka', 'gunga', 1.4); fxf(kaka.svar + 0.5, 'tindra/tindra-1', 0.6);
 kanner(kaka.svar + 0.3, kaka.svar + 2.4, 'jatteglad', 'strack'); fxf(kaka.svar + 0.6, BRUM(2), 0.8, { langd: 1.6, fade: 0.3 });
 const KG = 0.7, KX = 990, KY = 945 - 250 * KG, LAGAN = { pa: 1e9, blas: 1e9, ut: 1e9 };   // lågans mitt i bilden: (KX, KY - 124 · KG)
-kaka.levande.push([t + 0.2, 'still']);
-t = flytta(kaka, t + 0.3, 1240, KY, KG, 1.0); t = flytta(kaka, t, KX, KY, KG, 1.2); fx(t - 1.2, 'glid', 0.5);   // först ner på golvet, sedan fram till kaninen
-kanin.levande.push([t - 1.6, 'titta', t + 1.0, 'nyfiken', { rikt: 0.6 }]);
-t = sag(t + 0.3, 'n-varsagod') + 0.3;
-LAGAN.pa = t; fxf(t, 'tindra/tindra-2', 0.5); GN.push([t + 0.05, KX, KY - 124 * KG, 60, 50]);   // lågan tänds med en liten gnista
-kanner(t + 0.3, t + 0.9 + D['n-ljus'] + 0.4, 'forvanad'); fxf(t + 0.4, BRUM(5), 0.6, { langd: 1.2, fade: 0.3 });
-t = sag(t + 0.9, 'n-ljus') + 0.5;
-{ kamTill(t - 0.4, (KOMPIS[0] + KX) / 2 + 20, 650, 1.55, 0.9);
-  const b = t + 0.2; kanin.levande.push([b, 'blasa', b + 1.7]);   // lutar sig fram, liten rund mun och runda kinder
-  LAGAN.blas = b + 0.55; LAGAN.ut = b + 1.5;
-  fxf(b + 0.45, 'puff/puff-1', 0.6, { langd: 1.2, fade: 0.4 });   // blåset: platshållare tills ett mjukt blås från Openverse finns
-  t = sag(b + 0.9, 'n-blaser') + 0.3;
-  t = Math.max(t, LAGAN.ut + 0.5);
-  t = sag(t, 'n-slocknade') + 0.4; }
+if (EN) {   // engelska: kazoon glider fram på golvet, svävar upp till kattens mun, katten blåser (tut-tut!), kazoon vickar och svävar ner igen
+  kaka.levande.push([t + 0.2, 'still']);
+  t = flytta(kaka, t + 0.3, 1240, KY, KG, 1.0); t = flytta(kaka, t, KX, KY, KG, 1.2); fx(t - 1.2, 'glid', 0.5);
+  kanin.levande.push([t - 1.6, 'titta', t + 1.0, 'nyfiken', { rikt: 0.6 }]);
+  t = sag(t + 0.3, 'n-varsagod') + 0.3;
+  kanner(t, t + 0.6 + D['n-ljus'] + 0.4, 'nyfiken'); fxf(t + 0.2, BRUM(5), 0.6, { langd: 1.2, fade: 0.3 });
+  t = sag(t + 0.6, 'n-ljus') + 0.4;
+  kamTill(t - 0.2, KOMPIS[0] + 110, 650, 1.55, 0.9);
+  const MUN = [752, 618, 0.42];   // munstycket vid kattens mun (riggens 512, 462, katten lutar sig 5°)
+  kaka.flyg = [t, 1e9, KY + 250 * KG]; t = flytta(kaka, t, ...MUN, 0.8); fx(t - 0.8, 'swoosh', 0.35);
+  t = sag(t + 0.1, 'n-blaser') + 0.1;
+  const b = t; kanin.levande.push([b, 'blasa', b + 2.3]);
+  fxf(b + 0.35, 'kazoo/kazoo-1', 0.7, { langd: 2.5, fade: 0.3 }); kaka.levande.push([b + 0.35, 'vicka']);
+  kaka.flyg[1] = flytta(kaka, b + 2.75, KX, KY, KG, 0.8); fx(b + 2.75, 'swoosh', 0.3);
+  t = sag(b + 2.85, 'n-slocknade') + 0.4;
+} else {
+  kaka.levande.push([t + 0.2, 'still']);
+  t = flytta(kaka, t + 0.3, 1240, KY, KG, 1.0); t = flytta(kaka, t, KX, KY, KG, 1.2); fx(t - 1.2, 'glid', 0.5);   // först ner på golvet, sedan fram till kaninen
+  kanin.levande.push([t - 1.6, 'titta', t + 1.0, 'nyfiken', { rikt: 0.6 }]);
+  t = sag(t + 0.3, 'n-varsagod') + 0.3;
+  LAGAN.pa = t; fxf(t, 'tindra/tindra-2', 0.5); GN.push([t + 0.05, KX, KY - 124 * KG, 60, 50]);   // lågan tänds med en liten gnista
+  kanner(t + 0.3, t + 0.9 + D['n-ljus'] + 0.4, 'forvanad'); fxf(t + 0.4, BRUM(5), 0.6, { langd: 1.2, fade: 0.3 });
+  t = sag(t + 0.9, 'n-ljus') + 0.5;
+  { kamTill(t - 0.4, (KOMPIS[0] + KX) / 2 + 20, 650, 1.55, 0.9);
+    const b = t + 0.2; kanin.levande.push([b, 'blasa', b + 1.7]);   // lutar sig fram, liten rund mun och runda kinder
+    LAGAN.blas = b + 0.55; LAGAN.ut = b + 1.5;
+    fxf(b + 0.45, 'puff/puff-1', 0.6, { langd: 1.2, fade: 0.4 });   // blåset: platshållare tills ett mjukt blås från Openverse finns
+    t = sag(b + 0.9, 'n-blaser') + 0.3;
+    t = Math.max(t, LAGAN.ut + 0.5);
+    t = sag(t, 'n-slocknade') + 0.4; }
+}
 // närbild: kaninen jublar, kritan svarar på tacket
 { kanner(t, t + 2.2, 'jatteglad', 'hurra'); fxf(t + 0.2, BRUM(2), 0.8, { langd: 1.4, fade: 0.3 }); fx(t + 0.3, 'jippi', 0.4); kanin.hopp.push(t + 0.3);
   t += 1.6; kamTill(t, 960, 540, 1, 0.9);
@@ -483,8 +544,8 @@ t = sag(t + 0.9, 'n-ljus') + 0.5;
 //    och landar mellan öronen. Där sitter den (i riggen, så att den följer huvudet) tills leken.
 let KRONA_PA = 1e9, KRONA_AV = 1e9;
 const KRONA_S = KANS * KOMPIS[2] * KRONA_Q / CQ;   // kronans skala i bilden när den sitter på huvudet
-const KRONA_MAL = [KOMPIS[0], KOMPIS[1] + (252 + (233 - 947) * KANS) * KOMPIS[2] - 250 * KRONA_S, KRONA_S];
-kanin.levande.push([t, 'titta', t + 1.6, 'nyfiken', { upp: -1 }]);   // ner på sig själv
+const KRONA_MAL = EN ? [KOMPIS[0] + 330, 340, 0.8] : [KOMPIS[0], KOMPIS[1] + (252 + (233 - 947) * KANS) * KOMPIS[2] - 250 * KRONA_S, KRONA_S];   // engelska: där draken svävar
+kanin.levande.push([t, 'titta', t + 1.6, 'nyfiken', EN ? { rikt: 0.4, upp: 1 } : { upp: -1 }]);   // ner på sig själv (engelska: upp mot himlen)
 t = sag(t + 0.6, 'n-vill-vara-fin') + 0.4;
 kanin.levande.push([t, 'titta', t + 0.6 + D['n-rita-fint'] + 0.4, 'nyfiken', { rikt: 0.7, upp: 0.6 }]);
 KVISA.push(t); t = sag(t + 0.6, 'n-rita-fint') + 0.4; kSvar(t - 0.2, 'ja'); t += 0.4;
@@ -492,7 +553,15 @@ kanner(t + 0.8, t + 4.5, 'nyfiken', 'lyssnar');
 const KRONA_RIT = [1150, 330, 1.0], KRONA_NARA = [1200, 360, 1.15];   // ovanför kakan och till höger om öronen, så att inget går in i något
 gissning(krona, 'svava', 'gunga', 1.4, KRONA_RIT, KRONA_NARA); fxf(krona.svar + 0.4, 'glitter/glitter-1', 0.6);
 kanner(krona.svar + 0.3, krona.svar + 2.4, 'jatteglad', 'strack');
-{ const t0 = t + 0.3; krona.flyg = [t0, 1e9, 940]; krona.levande.push([t0, 'still']);
+if (EN) { const t0 = t + 0.3; krona.flyg = [t0, 1e9, 940]; krona.levande.push([t0, 'still']);   // engelska: draken lyfter, flyger en båge över katten och svävar till höger om den
+  let u1 = flytta(krona, t0, KRONA_NARA[0] - 150, 240, 0.85, 1.0);
+  u1 = flytta(krona, u1, KOMPIS[0] - 60, 240, 0.85, 1.2);
+  u1 = flytta(krona, u1, ...KRONA_MAL, 1.2); krona.levande.push([u1, 'gunga']);
+  fx(t0, 'swoosh', 0.45); fxf(t0 + 0.2, 'vind-hatt/vind-hatt-2', 0.5, { langd: 3.2, fade: 0.8 });
+  kanin.levande.push([t0 + 0.1, 'titta', u1, 'forvanad', { rikt: 0.5, upp: 1 }]);
+  sag(t0 + 0.5, 'n-upp-pa-huvudet');
+  t = sag(Math.max(u1 + 0.2, t0 + 0.5 + D['n-upp-pa-huvudet'] + 0.3), 'n-kronan-pa') + 0.3;
+} else { const t0 = t + 0.3; krona.flyg = [t0, 1e9, 940]; krona.levande.push([t0, 'still']);
   flytta(krona, t0, KOMPIS[0] + 150, 300, lerp(KRONA_NARA[2], KRONA_S, 0.6), 1.1);   // lyfter och svävar i en båge mot kaninen
   const t1 = flytta(krona, t0 + 1.1, KRONA_MAL[0], KRONA_MAL[1] - 100, KRONA_S, 0.7);   // rakt ovanför huvudet
   KRONA_PA = flytta(krona, t1, ...KRONA_MAL, 0.55);   // och ner mellan öronen
@@ -501,8 +570,8 @@ kanner(krona.svar + 0.3, krona.svar + 2.4, 'jatteglad', 'strack');
   fx(KRONA_PA, 'plopp', 0.7); fx(KRONA_PA + 0.1, 'pling', 0.4); GN.push([KRONA_PA + 0.05, KOMPIS[0], KRONA_MAL[1] + 10, 190, 110]);
   t = sag(Math.max(KRONA_PA + 0.7, t0 + 0.5 + D['n-upp-pa-huvudet'] + 0.3), 'n-kronan-pa') + 0.3; }
 // närbild: stolt, sedan jätteglad och tre små hopp (kronan följer med)
-{ kamTill(t, KOMPIS[0] + 40, KOMPIS[1] - 90, 1.6, 0.8);
-  kanner(t + 0.3, t + 0.9 + D['n-vad-fin'] + 0.3, 'stolt', 'stolt'); fxf(t + 0.4, BRUM(6), 0.7, { langd: 1.4, fade: 0.3 });
+{ if (EN) kamTill(t, KOMPIS[0] + 170, KOMPIS[1] - 160, 1.35, 0.8); else kamTill(t, KOMPIS[0] + 40, KOMPIS[1] - 90, 1.6, 0.8);   // engelska: draken syns i närbilden
+  kanner(t + 0.3, t + 0.9 + D['n-vad-fin'] + 0.3, EN ? 'glad' : 'stolt', 'stolt'); fxf(t + 0.4, BRUM(6), 0.7, { langd: 1.4, fade: 0.3 });   // engelska: glad, kattens stolta ansikte ser surt ut
   t = sag(t + 0.9, 'n-vad-fin') + 0.4;
   const a = t; kanner(a, a + 3.0, 'jatteglad', 'hurra');
   for (const k of [0, 1, 2]) { kanin.hopp.push(a + 0.3 + 0.65 * k); fx(a + 0.55 + 0.65 * k, 'dunk', 0.3); }
@@ -561,7 +630,7 @@ const KRITAN_MUR = [MUR[1][0] + 250, MUR[1][1] - 320];   // kritan vid muren: sn
 kanin.toppT.push([u + 1.6, 1e9]);   // toppT: när klossen står ovanpå en annan (då lyfter den lite när den hoppar)
 const avTopp = (s, t0) => { if (s.toppT.length) s.toppT.at(-1)[1] = t0; };
 // Muren (recept 3, 2026-12-06): Malin säger de tre orden när muren står, varje kloss hoppar på sitt ord (samma tider som före discot)
-{ const t0 = u + 1.9; [kanin, kaka, krona].forEach((s, i) => s.hopp.push(t0 + [0.05, 0.75, 1.35][i])); u = sag(t0, 'n-tre-pa-k') + 0.5; }
+{ const t0 = u + 1.9; [kanin, kaka, krona].forEach((s, i) => s.hopp.push(t0 + (EN ? TRE_EN : [0.05, 0.75, 1.35])[i])); u = sag(t0, 'n-tre-pa-k') + 0.5; }
 // En runda: den udda dunsar ner överst till höger (sitt ljud), Malin säger alla orden, frågan i två led, pausen, svaret, och så
 // åker den ut. Första rundan säger Malin "Titta! En till."; andra rundan kan barnet leken. Tredje rundan (redan) står den udda
 // redan i muren, nere under en annan kloss, och vägen ut är en egen (vag).
@@ -652,7 +721,7 @@ fx(t + 0.8, 'swoosh', 0.5); fx(t + 1.68, 'duns', 0.4); t += 1.9;
 // "Alla börjar på bokstaven A.", sedan "Nu dansar vi!" och ett kort disco med 005:s discokula, mjuka ljusfläckar och klossar
 // som hoppar i takt, varannan på varannat slag. Inget blinkar, ingen kloss snurrar.
 kamTill(t, 960, 600, 1.12, 1.6);   // lite närmare
-[kanin, kaka, krona].forEach((s, i) => s.hopp.push(t + [0.05, 0.75, 1.35][i])); t = sag(t, 'n-tre-pa-k') + 0.3;
+[kanin, kaka, krona].forEach((s, i) => s.hopp.push(t + (EN ? TRE_EN : [0.05, 0.75, 1.35])[i])); t = sag(t, 'n-tre-pa-k') + 0.3;
 A.hopp.push(t + 0.2, t + D['p-alla-k'] - 1.0);
 t = sag(t, 'p-alla-k') + 0.4;
 for (const s of RADEN) s.hopp.push(t);
@@ -735,7 +804,8 @@ DISCO[1] = KULA.upp = 1e9;   // discot är på tills bokstäverna tar över bild
 // "Hej då! Vi ses!", G svarar jätteglatt (x-hejda, Sanna 2026-11-30: "a more happy F sound"), båda hoppar på varje G, och bokstäverna står kvar medan bilden tonar ut. Ingen musik efter sången.
 t = sang(SANG.slut) + 0.1;
 const HEJDA_HOPP = [];
-{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; A.mun.push([a + 0.1, a + 0.4], [a + 0.6, a + 0.95]); HEJDA_HOPP.push(a + 0.14 - MUSIK_DISCO, a + 0.7 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
+{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; const [m1, m2] = EN ? [[0.15, 0.63], [0.79, 1.3]] : [[0.1, 0.4], [0.6, 0.95]];   // engelska: Claras "Kay! Kay!", mätt i x-hejda
+  A.mun.push([a + m1[0], a + m1[1]], [a + m2[0], a + m2[1]]); HEJDA_HOPP.push(a + m1[0] + 0.04 - MUSIK_DISCO, a + m2[0] + 0.1 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
 const IRIS = [t, t + 1.1, t + 1.45, t + 1.95], UT = [t + 1.95, t + 2.35], DURATION = UT[1];   // kritirisen runt bokstavens ansikte och svart, sedan prenumerera-kortet (Sanna 2026-11-30)
 // Musiken i tre delar (Sanna 2026-11-18 kväll: den korta slingan hördes gå om): Gissa teckningens bädd medan kritan ritar,
 // Städa-radions sömlösa slinga (64 s) under leken och den funkiga tagningen (disco-funkig.m4a) i discot och till slutet.
@@ -1017,7 +1087,7 @@ function levande(s, t) {
       if (typ === 'nicka' && t >= t0 && t < t0 + 2.4) [f, p] = R.nicka(R.param('glad'), p, t - t0);   // två dippar: ja
       if (typ === 'blasa' && t >= t0 && t < t1 + 0.3) {   // blåser ut ljuset: lutar sig fram mot kakan, liten rund mun och runda kinder, ögonen lite smala
         const k = inUt(clamp((t - t0) / 0.3)) * inUt(clamp((t1 + 0.3 - t) / 0.3)), pust = bage(clamp((t - t0 - 0.3) / 1.2));
-        f = R.blanda(f, { ...R.param('neutral'), lock: [0.3, 0.3], kind: 1 + 0.4 * pust, streck: 0, mun: [6 + 2 * pust, 7 + 2 * pust, 0, 470] }, k);
+        f = R.blanda(f, { ...R.param('neutral'), lock: EN ? [0, 0] : [0.3, 0.3], kind: 1 + 0.4 * pust, streck: 0, mun: [6 + 2 * pust, 7 + 2 * pust, 0, EN ? 462 : 470], ...(EN ? { puff: pust } : {}) }, k);
         p = R.blandaPose(p, P('neutral', { luta: 5 }), k); }
       if (typ === 'reagera' && t >= t0 && t < t1 + 0.35) {   // närbilden: ett uttryck och en pose en stund
         const k = inUt(clamp((t - t0) / 0.3)) * inUt(clamp((t1 + 0.35 - t) / 0.35));

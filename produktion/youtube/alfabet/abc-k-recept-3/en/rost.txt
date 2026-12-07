@@ -1,0 +1,39 @@
+p-bokstaven-k  [warm] The letter K.
+n-hej-k  [happy] Hi, K!
+n-ska-vi-leka  [curious] Do you want to play, K?
+p-kanin  [happy] A kitty!
+p-kanin-k  [happy] Yes! Kitty starts with K!
+n-hej-kaninen  [happy] Hello, little kitty!
+n-glad  [happy] Look! The kitty is so happy!
+n-kalas  [happy] Today the kitty is having a party!
+n-vill-ha-gott  [warm] The kitty wants something fun for the party.
+n-rita-gott  [playful] Crayon, can you draw something fun?
+n-vad-sa-du  [curious] What's that, little kitty?
+n-maste-k  [curious] Oh! It has to start with K?
+p-gris  [curious] A pig?
+p-en-gris  [surprised] It's a pig!
+n-gris-kalas  [playful] The pig wants to come to the party, too!
+p-gris-inte  [playful] Pig doesn't start with K.
+p-hej-da-grisen  [warm] Bye, pig!
+n-nagot-pa-k  [playful] Something fun that starts with K, please!
+p-kaka  [happy] A kazoo!
+p-ocksa-kaka  [happy] Kazoo starts with K, too!
+n-varsagod  [warm] Here you go, little kitty!
+n-ljus  [curious] Can you make music with it?
+n-blaser  [playful] Blow, little kitty!
+n-slocknade  [laughs] Toot-toot! What a funny sound!
+n-tack  [happy] Thank you, crayon!
+n-vill-vara-fin  [curious] Now the kitty wants something that can fly.
+n-rita-fint  [playful] Crayon, draw something that flies! With K!
+p-krona  [happy] A kite!
+p-ocksa-krona  [happy] Kite starts with K, too!
+n-upp-pa-huvudet  [happy] Up, up, up!
+n-kronan-pa  [happy] Look! The kite is flying!
+n-vad-fin  [happy] Wow! The kitty loves the kite!
+n-glad-kalas  [warm] What a fun party!
+n-var-ar-kaninen  [curious] Where's the kitty?
+n-kritan-grisen  [laughs] Ha-ha! The crayon dropped the pig!
+p-inte-k  [curious] Which one doesn't start with K?
+n-tre-pa-k  [warm] Kitty, kazoo, kite.
+p-alla-k  [happy] They all start with K!
+n-kaninen-dansar  [cheerful] Dance, kitty, dance!

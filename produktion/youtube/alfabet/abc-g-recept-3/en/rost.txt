@@ -1,0 +1,44 @@
+p-bokstaven-g  [warm] The letter G.
+n-hej-g  [happy] Hi, G!
+n-ska-vi-leka  [curious] Do you want to play, G?
+p-gris  [happy] A pig!
+p-g-g-gris  [playful] Oink, oink!
+p-gris-g  [happy] The pig wants to play, too!
+n-hej-grisen  [happy] Hello, little pig!
+n-vill-hoppa  [happy] The pig wants to jump!
+n-med-kompis  [warm] Jumping is more fun with a friend.
+n-rita-kompis  [playful] Crayon, can you draw a friend for the pig?
+n-vad-sa-du  [curious] What's that, little pig?
+n-maste-g  [curious] Oh! A friend that starts with G?
+n-kan-du-kritan  [curious] Did you hear that, crayon?
+p-katt  [curious] A cat?
+p-en-katt  [surprised] It's a cat!
+p-katt-inte  [playful] Cat doesn't start with G.
+p-hej-da-katten  [warm] Bye, cat!
+n-kompis-pa-g  [playful] A friend that starts with G, please!
+p-groda  [happy] A grasshopper!
+p-g-g-groda  [playful] G, g, grasshopper!
+p-ocksa-groda  [happy] Grasshopper starts with G!
+n-hej-grodan  [happy] Hello, little grasshopper!
+n-vill-du-hoppa  [curious] Do you want to jump with the pig?
+n-grodan-sa-ja  [happy] Yes! The grasshopper wants to jump!
+n-grodan-hoppar  [playful] Boing! The grasshopper jumps!
+n-grisen-hoppar  [happy] The pig jumps, too!
+n-hopp  [cheerful] Jump, jump, jump!
+n-varma  [warm] Phew! Now they're all hot.
+n-rita-kallt  [playful] Crayon, draw something juicy and yummy!
+p-glass  [happy] Grapes!
+p-g-g-glass  [playful] G, g, grapes!
+p-ocksa-glass  [happy] Grapes start with G, too!
+n-grisen-smakar  [happy] Munch, munch! The pig takes a bite.
+n-grodan-smakar  [happy] Now the grasshopper takes a bite!
+n-mums  [happy] Yum! They share the grapes.
+n-gava  [playful] Look! The pig is hiding in a gift!
+p-ocksa-gava  [happy] Gift starts with G, too!
+p-gava  [happy] A gift!
+n-var-ar-grisen  [curious] Where's the pig now?
+n-kritan-katten  [laughs] Ha-ha! The crayon dropped the cat!
+p-inte-g  [curious] Which one doesn't start with G?
+n-tre-pa-g  [warm] Gift, grasshopper, grapes.
+p-alla-g  [happy] They all start with G!
+n-grisen-dansar  [cheerful] Dance, pig, dance!

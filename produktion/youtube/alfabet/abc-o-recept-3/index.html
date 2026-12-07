@@ -28,7 +28,14 @@ const ell = (cx, cy, rx, ry) => `M${cx} ${cy - ry} C${cx + rx * .55} ${cy - ry} 
 const render = navigator.webdriver;
 // Datorrösten ligger kvar i platshallare/.
 const ROST = 'assets/ljud/roster/alfabet/abc-o-recept-3';
-const fil = n => `${ROST}/${n}.m4a`;
+// Engelska versionen (Tiny Crayon TV, 2026-12-07, efter L): index.html?en (render.mjs --en → abc-o-recept-3-en.mp4). Shanny (eleven_v4, en fil per replik,
+// en/rost.txt) i abc-o-recept-3-en/, de delade raderna ur abc-en-fast/ (EN_FAST), bokstavens toner (x-*) Clara ("Oh!"). Ormen blir ugglan (owl, Ugglan Ulla,
+// v2-riggen), osten en apelsin (orange, apelsin-v2), oxen är kvar (ox). Sanna valde 2026-12-07. Utan ?en är allt som förut.
+const EN = new URLSearchParams(location.search).has('en');
+const EN_FAST = new Set(['p-hej-hej', 'p-kritan-ritar', 'n-ja-vad-kul', 'n-vad-ritar-nu', 'p-hmm', 'p-vem', 'p-vad-blir', 'n-nu-ritar', 'n-busiga',
+  'p-engang', 'p-nuleker', 'n-titta-noga-1', 'n-dar-ar-den', 'p-entill', 'p-vilken', 'p-nu-dansar', 'p-hej-da-slut']);   // abc-en-fast/rost.txt utom n-kan-du-kritan (O: "Did you hear that, crayon?") och n-vad-gor-kritan (L:s fil)
+const EN_SOM = { 'p-hej-hej-kort': 'p-hej-hej' };   // O:s namn → abc-en-fast
+const fil = n => { if (!EN) return `${ROST}/${n}.m4a`; const f = EN_SOM[n] ?? n; return `assets/ljud/roster/alfabet/${EN_FAST.has(f) ? 'abc-en-fast' : 'abc-o-recept-3-en'}/${f}.m4a`; };
 const effekt = n => `assets/ljud/effekter/${n}/${n}-${n === 'jippi' ? 4 : 1}.m4a`;   // jippi-1 börjar mitt i ordet (hördes avklippt, Sanna 2026-11-30), jippi-4 är hel
 const langd = async (f, reserv) => {   // m4a-längden ur mvhd, som i gissa.js
   const r = await fetch('/' + f).catch(() => null); if (!r?.ok) return reserv;
@@ -87,7 +94,29 @@ const SAKER = {
   oxe: { platta: ['#9ED6B8', 46, 560, -0.06], fraga: 'p-vem', lang: 'p-oxe', kort: 'p-o-o-oxe', berom: 'p-ocksa-oxe', bild: OXE, skuggaB: 230,
     ogon: [[...oxp(122, 250), 8], [...oxp(207, 252), 8]], prickar: [[120, 372, 7], [194, 374, 7]], smil: ['M122 428 Q160 448 200 428', '#8A3E2E', 7], streck: [] },
 };
-const RIGG_SKALA = OQ;
+if (EN) {   // engelska: ormen blir ugglan (owl, Ugglan Ulla, v2-riggen, lika hög som ormen) och osten en apelsin (orange, apelsin-v2)
+  const UQ = 0.68, UL = [1024, 1024, 1024 * UQ, 252 + (1024 - 940) * UQ], ui = d => iTeckning(d, ...UL);
+  Object.assign(SAKER.orm, { rigg: 'ugglan-ulla', riggSkala: UQ, utanArmar: false, fragaVid: 'skivor',
+    streck: [['kontur', await kontur('karaktarer/ugglan-ulla/premium/cut/ulla-faceless', ...UL), '#9A5A2A', 15, 5.5],
+      ['vingar', ui('M292 520 Q205 555 185 612 Q240 602 292 592 M732 520 Q819 555 839 612 Q784 602 732 592'), '#9A5A2A', 12, 0.8],
+      ['fotter', ui('M402 882 L378 906 M421 884 L421 912 M440 882 L464 906 M584 882 L560 906 M603 884 L603 912 M622 882 L646 906'), '#E87B3A', 10, 0.6],
+      ['mage', await kontur('karaktarer/ugglan-ulla/premium/cut/ulla-mage', ...UL), '#D9A86E', 12, 1.0],
+      ['fjadrar', ui('M410 638 L421 654 L433 638 M500 640 L511 656 L523 640 M590 638 L601 654 L613 638 M455 700 L466 716 L478 700 M545 700 L556 716 L568 700 M500 758 L511 774 L523 758'), '#B86F45', 8, 0.6],
+      ['skivor', ui(ell(405, 392, 95, 85) + ' ' + ell(612, 392, 98, 86)), '#D9A86E', 12, 1.0],
+      ['tofsar', ui('M332 262 L342 180 L394 226 M692 262 L682 180 L630 226'), '#9A5A2A', 12, 0.6],
+      ['oga-l', ui(ifyllt(418, 402, 14, 1.4)), '#2B2523', 11, 0.45],
+      ['oga-r', ui(ifyllt(601, 401, 14, 1.4)), '#2B2523', 11, 0.45],
+      ['nabb', ui('M485 418 Q511 404 537 418 Q526 448 511 470 Q496 448 485 418'), '#E09A2E', 10, 0.4],
+      ['kind-l', ui(ifyllt(381, 448, 20, 0.7)), '#F6ABB0', 12, 0.3],
+      ['kind-r', ui(ifyllt(638, 446, 20, 0.7)), '#F6ABB0', 12, 0.3]] });
+  const AP = passa('apelsin-v2/cut/apelsin-v2', 781, 713, 27, 687, 280), ap = d => iTeckning(d, ...AP.slice(1));
+  Object.assign(SAKER.ost, { bild: AP, fragaVid: 'blad', skuggaB: 150,
+    streck: [['kontur', await kontur('rekvisita/apelsin-v2/cut/apelsin-v2', ...AP.slice(1)), '#D9731A', 15, 4.5],
+      ['prickar', ap([[240, 120], [290, 115], [222, 165], [88, 345], [102, 388], [432, 520], [470, 552], [446, 582], [520, 515]].map(([x, y]) => ifyllt(x, y, 7, 0.8)).join(' ')), '#D2691A', 9, 0.6],
+      ['stjalk', ap('M512 150 Q530 95 568 48'), '#7A4A2A', 12, 0.4],
+      ['blad', ap('M545 148 Q620 78 755 160 Q650 202 545 148'), '#3E8E3E', 10, 0.6]] });
+}
+const RIGG_SKALA = SAKER.orm.riggSkala;
 
 // ---------- scenen ----------
 document.head.insertAdjacentHTML('beforeend', `<style>
@@ -196,7 +225,7 @@ const KOMPIS = [400, 700, 0.95], ORM_BORD = [715, 700, 0.95];   // ormen till v�
 const RITA_KATT = [760, GOLVF0 - 250 * 0.8, 0.8];                // katten ritas mellan ormen och tallriken, vänd mot tallriken
 const RITA_OST = [BORD, 520, 1.0], OST_SK = 0.33, OST_BOTTEN = TALLRIK_MITT[1] + 8, OST_P = [BORD, TALLRIK_MITT[1] + 8 - 250 * 0.33, 0.33];   // osten ligger på tallrikens mitt
 const OXE_P = [1400, GOLVF0 - 250, 1.0], OXE_TITT = 2075, OXE_GOMD = 2320;   // titt: nosen och hornen syns vid högra kanten
-const LUTA_FRAM = { luta: 5, boj: 13 };   // ormen böjer sig fram över tallriken
+const LUTA_FRAM = EN ? { luta: 3, boj: 6 } : { luta: 5, boj: 13 };   // engelska: ugglan är bredare än ormen och lutar mindre, så att den inte hamnar över tallriken   // ormen böjer sig fram över tallriken
 const SMUL = [];   // ostsmulor: [t, x, y]
 
 await ladda(KRITAN.BILD.slice(1));   // den delade kritan (verktyg/kritan-ritar.js, skillen kritan-ritar), Sanna 2026-11-25
@@ -281,9 +310,15 @@ const TAL = {
   'p-o-o-ost': 'O, o, ost!',
   'p-o-o-oxe': 'O, o, oxe!',
 };
+if (EN) { for (const k of ['p-o-o-orm', 'p-o-o-ost', 'p-o-o-oxe']) delete TAL[k];   // sägs inte (recept 3)
+  for (const f of ['abc-en-fast/rost.txt', 'abc-o-recept-3/en/rost.txt'])   // engelska texterna (rader.json, QA) ur rost-filerna
+    for (const [, n, x] of (await (await fetch(`/produktion/youtube/alfabet/${f}`)).text()).matchAll(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/gm))
+      for (const k of [n, ...Object.keys(EN_SOM).filter(k => EN_SOM[k] === n)]) if (k in TAL) TAL[k] = x;
+  Object.assign(TAL, { 'x-glad': 'Oh!', 'x-halsar': 'Oh-oh!', 'x-ja': 'Oh! Oh!', 'x-nej': 'Oh-oh!', 'x-undrar': 'Oh?', 'x-hejda': 'Oh! Oh!' }); }   // Clara
 const D = Object.fromEntries(await Promise.all(Object.keys(TAL).map(async n => [n, await langd(fil(n), 1.5)])));
 // Talnivåns avvikelse från medianen (dB, mätt 2026-11-30): tysta repliker lyfts och starka sänks. Filerna är orörda; render.mjs har toppbegränsare.
-const LYFT_DB = { 'p-hmm': 6.0, 'p-vad-blir': 5.6, 'n-tre-pa-o': 5.5, 'p-katt-inte': 3.9, 'n-tom': 3.7, 'n-vad-ritar-nu': 3.7, 'n-titta-noga-1': 3.5,
+const TRE_ORD = EN ? [0.05, 0.99, 1.99] : [0.05, 0.75, 1.35];   // när varje ord börjar i n-tre-pa-o ("Owl, orange, ox.", Shanny, mätt med silencedetect 2026-12-07)
+const LYFT_DB = EN ? {} : { 'p-hmm': 6.0, 'p-vad-blir': 5.6, 'n-tre-pa-o': 5.5, 'p-katt-inte': 3.9, 'n-tom': 3.7, 'n-vad-ritar-nu': 3.7, 'n-titta-noga-1': 3.5,
   'n-maste-o': 3.2, 'p-katt': 3.2, 'n-ormen-dansar': -3.0, 'n-pa-tallriken': -3.0, 'n-mums': -3.7, 'p-hej-hej-kort': -3.7 };   // mätt 2026-12-05 mot medianen −20,3 (p-hmm: kort, taket 6)
 const LJUD = [], sag = (t, n) => (LJUD.push({ t, fil: fil(n), vol: 2.5 * 10 ** ((LYFT_DB[n] ?? 0) / 20), tal: TAL[n] }), t + D[n]);
 const sagE = (u, n, paus = 0.3) => { A.mun.push([u, u + D[n]]); sag(u, n); return u + D[n] + paus; };   // C-märket säger något: munnen rör sig
@@ -291,7 +326,7 @@ const fx = (t, n, vol = 0.8, mer = {}) => LJUD.push({ t, fil: effekt(n), vol, ..
 // sakernas egna ljud (Sanna 2026-11-19: "more sound effects from the things"): efter ordet, när klossen snurrar i dansen, björnens brum i närbilderna
 const fxf = (t, p, vol = 0.8, mer = {}) => LJUD.push({ t, fil: `assets/ljud/effekter/${p}.m4a`, vol, ...mer });
 const BRUM = k => `fniss/fniss-${(k - 1) % 8 + 1}`;   // ormens fniss (1–8; namnet BRUM är kvar från B)
-const LAT = { orm: ['fniss/fniss-2', 0.5], katt: ['mjau-glad/mjau-glad-1', 0.8], ost: ['mums/mums-2', 0.6], oxe: ['mu/mu-1', 0.55] };
+const LAT = { orm: EN ? ['uggla/uggla-1', 0.5] : ['fniss/fniss-2', 0.5], katt: ['mjau-glad/mjau-glad-1', 0.8], ost: ['mums/mums-2', 0.6], oxe: ['mu/mu-1', 0.55] };
 const latFx = (s, t, langd = 0.85) => { const [p, v] = LAT[s.namn]; fxf(t, p, v, { langd, fade: 0.25 }); };
 const TEMPO = 0.8, MELLAN = 0.12, PAUS = 3.3, FYLL = 0.7;   // PAUS 4 → 3,3 (som E, Sanna 2026-11-25: snabbare tempo)
 const MITT = [960, 590, 1.2], NARA = [960, 640, 1.35];   // där teckningen ritas: mitt i bild (Sanna 2026-11-18), och "närbilden": saken kliver fram på "En mus!"
@@ -505,7 +540,7 @@ t = sag(t + 1.1, 'n-tack') + 0.2; kSvar(t, 'ja'); t += 1.2;
   sag(t + 0.3, 'p-oxe');
   oxe.levande.push([inne + 0.1, 'vicka']); fxf(inne + 0.2, 'mu/mu-1', 0.5, { langd: 1.4, fade: 0.4 });
   kamTill(inne + 0.3, OXE_P[0] - 100, 640, 1.4, 0.8);
-  let u = sag(inne + 1.4, 'p-o-o-oxe');
+  let u = EN ? inne + 1.0 : sag(inne + 1.4, 'p-o-o-oxe');   // engelska: "O, o, oxe!" sägs inte, Clara svarar direkt
   u = eTon(u + 0.6, 'x-ja') + 0.1; fx(u + 0.1, 'jippi', 0.5); oxe.hopp.push(u + 0.1); kompis.levande.push([u + 0.1, 'hoppa']);
   t = sag(u + 0.6, 'p-ocksa-oxe') + 0.4; kamTill(t - 0.3, 960, 540, 1, 0.9); }
 kompis.levande.push([t, 'vinka', t + 0.3 + D['n-hej-oxen'] + 0.6]); fxf(t + 0.1, BRUM(6), 0.6, { langd: 1.0, fade: 0.3 });
@@ -572,7 +607,7 @@ const VANTAR = [MUR[1][0] + 440, golvY(MS), MUR[1][2]];   // UDDA 1: ord 3 vänt
 kompis.toppT.push([u + 1.6, 1e9]);   // toppT: när klossen står ovanpå en annan (då lyfter den lite när den hoppar)
 const avTopp = (s, t0) => { if (s.toppT.length) s.toppT.at(-1)[1] = t0; };
 // Muren (recept 3, 2026-12-06): Malin säger de tre orden när muren står, varje kloss hoppar på sitt ord (samma tider som före discot)
-{ const t0 = u + 1.9; [kompis, ost, oxe].forEach((s, i) => s.hopp.push(t0 + [0.05, 0.75, 1.35][i])); u = sag(t0, 'n-tre-pa-o') + 0.5; }
+{ const t0 = u + 1.9; [kompis, ost, oxe].forEach((s, i) => s.hopp.push(t0 + TRE_ORD[i])); u = sag(t0, 'n-tre-pa-o') + 0.5; }
 // En runda: den udda dunsar ner överst till höger (sitt ljud), Malin säger alla orden, frågan i två led, pausen, svaret, och så
 // åker den ut. Första rundan säger Malin "Titta! En till."; andra rundan kan barnet leken. Tredje rundan (redan) står den udda
 // redan i muren, nere under en annan kloss, och vägen ut är en egen (vag).
@@ -661,7 +696,7 @@ fx(t + 0.8, 'swoosh', 0.5); fx(t + 1.68, 'duns', 0.4); t += 1.9;
 // "Alla börjar på bokstaven A.", sedan "Nu dansar vi!" och ett kort disco med 005:s discokula, mjuka ljusfläckar och klossar
 // som hoppar i takt, varannan på varannat slag. Inget blinkar, ingen kloss snurrar.
 kamTill(t, 960, 600, 1.12, 1.6);   // lite närmare
-[kompis, ost, oxe].forEach((s, i) => s.hopp.push(t + [0.05, 0.75, 1.35][i])); t = sag(t, 'n-tre-pa-o') + 0.3;
+[kompis, ost, oxe].forEach((s, i) => s.hopp.push(t + TRE_ORD[i])); t = sag(t, 'n-tre-pa-o') + 0.3;
 A.hopp.push(t + 0.2, t + D['p-alla-o'] - 1.0);
 t = sag(t, 'p-alla-o') + 0.4;
 for (const s of RADEN) s.hopp.push(t);
@@ -740,7 +775,8 @@ DISCO[1] = KULA.upp = 1e9;   // discot är på tills bokstäverna tar över bild
 // "Hej då! Vi ses!", G svarar jätteglatt (x-hejda, Sanna 2026-11-30: "a more happy F sound"), båda hoppar på varje G, och bokstäverna står kvar medan bilden tonar ut. Ingen musik efter sången.
 t = sang(SANG.slut) + 0.1;
 const HEJDA_HOPP = [];
-{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; A.mun.push([a + 0.15, a + 0.6], [a + 0.8, a + 1.3]); HEJDA_HOPP.push(a + 0.19 - MUSIK_DISCO, a + 0.84 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
+{ const a = sag(t, 'p-hej-da-slut'), u = sag(a + 0.1, 'x-hejda') + 0.3; const [m1, m2] = EN ? [[0.13, 0.54], [0.7, 1.18]] : [[0.15, 0.6], [0.8, 1.3]];   // engelska: Claras "Oh! Oh!", mätt i x-hejda
+  A.mun.push([a + m1[0], a + m1[1]], [a + m2[0], a + m2[1]]); HEJDA_HOPP.push(a + m1[0] + 0.04 - MUSIK_DISCO, a + m2[0] + 0.04 - MUSIK_DISCO); fx(u + 0.1, 'jippi', 0.4); t = u + 1.0; }
 const IRIS = [t, t + 1.1, t + 1.45, t + 1.95], UT = [t + 1.95, t + 2.35], DURATION = UT[1];   // kritirisen runt bokstavens ansikte och svart, sedan prenumerera-kortet (Sanna 2026-11-30)
 // Musiken i tre delar (Sanna 2026-11-18 kväll: den korta slingan hördes gå om): Gissa teckningens bädd medan kritan ritar,
 // Städa-radions sömlösa slinga (64 s) under leken och den funkiga tagningen (disco-funkig.m4a) i discot och till slutet.
@@ -974,7 +1010,7 @@ function bordRita(t, ut) {
     tallrikG.setAttribute('transform', `translate(${(1300 * (1 - inUt(k)) + 1300 * inUt(u)).toFixed(1)} ${(-50 * bage(k) - 170 * bage(u)).toFixed(1)})`);
   }
   ostSmulG.innerHTML = SMUL.map(([t0, x, y]) => { const d = t - t0; if (d < 0 || d > 0.9) return '';
-    return [[-1, 0.8], [-0.5, 1.2], [0.2, 1], [0.7, 1.3], [1, 0.7], [-0.2, 0.6]].map(([v, h], i) => `<circle cx="${(x + v * 70 * d).toFixed(1)}" cy="${(y - 60 * h * d + 260 * d * d).toFixed(1)}" r="${(4 + (i % 3) * 1.5).toFixed(1)}" fill="#F2C14E" opacity="${(1 - d / 0.9).toFixed(2)}"/>`).join(''); }).join('');
+    return [[-1, 0.8], [-0.5, 1.2], [0.2, 1], [0.7, 1.3], [1, 0.7], [-0.2, 0.6]].map(([v, h], i) => `<circle cx="${(x + v * 70 * d).toFixed(1)}" cy="${(y - 60 * h * d + 260 * d * d).toFixed(1)}" r="${(4 + (i % 3) * 1.5).toFixed(1)}" fill="${EN ? '#F5922A' : '#F2C14E'}" opacity="${(1 - d / 0.9).toFixed(2)}"/>`).join(''); }).join('');
 }
 
 // ---------- en bildruta ----------

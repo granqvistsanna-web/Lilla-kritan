@@ -1,0 +1,40 @@
+p-bokstaven-f  [warm] The letter F.
+n-hej-f  [happy] Hi, F!
+n-ska-vi-leka  [curious] Do you want to play, F?
+p-fjaril  [happy] A firefly!
+p-f-f-fjaril  [playful] F, f, firefly!
+p-fjaril-f  [happy] Yes! Firefly starts with F!
+n-hej-fjarilen  [happy] Hello, little firefly!
+n-vill-flyga  [warm] The firefly wants to have a race.
+n-ingen-att-flyga  [warm] But the firefly is all alone.
+n-rita-kompis  [playful] Crayon, can you draw a friend for the firefly?
+n-vad-sa-du  [curious] What's that, little firefly?
+n-maste-f  [curious] Oh! The friend has to start with F?
+p-ko  [curious] A cow?
+p-en-ko  [surprised] It's a cow!
+n-ko-flyga  [playful] The cow can't fly!
+p-ko-inte  [playful] Cow doesn't start with F.
+p-hej-da-kon  [warm] Bye, cow!
+n-kompis-pa-f  [playful] A friend that starts with F, please!
+p-fagel  [happy] A finch!
+p-f-f-fagel  [playful] F, f, finch!
+p-ocksa-fagel  [happy] Finch starts with F, too! Just like firefly!
+n-hej-fageln  [happy] Hello, little finch!
+n-vill-du-flyga  [curious] Do you want to race the firefly?
+n-fageln-flyger  [playful] First the finch!
+n-fjarilen-flyger  [happy] Now the firefly!
+n-flaxa  [playful] Flap, flap, flap!
+n-vart  [curious] But where should they fly?
+n-rita-flyga-till  [playful] Crayon, draw something to fly to!
+p-flagga  [happy] A flag!
+p-f-f-flagga  [playful] F, f, flag!
+p-ocksa-flagga  [happy] Flag starts with F, too!
+n-flyg-till  [happy] One, two, three... fly!
+n-bada-framme  [happy] They both made it!
+n-var-ar-fjarilen  [curious] Where's the firefly?
+n-vad-gor-kritan  [curious] Uh-oh! What's the crayon doing?
+n-kritan-kon  [laughs] Ha-ha! The crayon dropped the cow!
+p-inte-f  [curious] Which one doesn't start with F?
+n-tre-pa-f  [warm] Firefly, finch, flag.
+p-alla-f  [happy] They all start with F!
+n-fjarilen-dansar  [cheerful] Dance, firefly, dance!

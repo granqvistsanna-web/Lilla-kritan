@@ -1,0 +1,40 @@
+p-bokstaven-j  [warm] The letter J.
+n-hej-j  [happy] Hi, J!
+n-ska-vi-leka  [curious] Do you want to play, J?
+p-jordgubbe  [happy] A jelly bean!
+p-jordgubbe-j  [happy] Yes! Jelly bean starts with J!
+n-hej-jordgubben  [happy] Hello, little jelly bean!
+n-fryser  [warm] Oh! Brrr! So cold!
+n-vill-ha-varmt  [warm] The jelly bean needs something warm to wear.
+n-rita-varmt  [playful] Crayon, can you draw something warm?
+n-vad-sa-du  [curious] What's that, little jelly bean?
+n-maste-j  [curious] Oh! It has to start with J?
+p-glass  [curious] Ice cream?
+p-en-glass  [surprised] It's ice cream!
+n-glass-kall  [playful] Ice cream is cold!
+p-glass-inte  [playful] Ice cream doesn't start with J.
+p-hej-da-glassen  [warm] Bye, ice cream!
+n-nagot-pa-j  [playful] Something warm that starts with J, please!
+p-jacka  [happy] A jacket!
+p-ocksa-jacka  [happy] Jacket starts with J, too!
+n-varsagod  [warm] Here you go, little jelly bean!
+n-jackan-pa  [happy] Jacket on!
+n-varm  [warm] Ahh, nice and warm!
+n-tack  [happy] Thank you, crayon!
+n-hoppar  [playful] Look! A jumping jelly bean!
+n-hopp  [playful] Hop, hop, hop!
+n-torstig  [warm] Oh! Now the jelly bean is thirsty.
+n-rita-dricka  [playful] Crayon, draw something yummy to drink!
+p-juice  [happy] Juice!
+p-ocksa-juice  [happy] Juice starts with J, too!
+n-dricker  [happy] Sip, sip, sip!
+n-mums  [warm] Mmm! Yummy!
+n-slut-juice  [playful] Look! All gone!
+n-glad  [happy] Now the jelly bean is warm and happy!
+n-var-ar-jordgubben  [curious] Where's the jelly bean?
+n-vad-gor-kritan  [curious] Uh-oh! What's the crayon doing?   (kopierad ur L, inte inspelad här)
+n-kritan-glassen  [laughs] Ha-ha! The crayon dropped the ice cream!
+p-inte-j  [curious] Which one doesn't start with J?
+n-tre-pa-j  [warm] Jelly bean, jacket, juice.
+p-alla-j  [happy] They all start with J!
+n-jordgubben-dansar  [cheerful] Dance, jelly bean, dance!
