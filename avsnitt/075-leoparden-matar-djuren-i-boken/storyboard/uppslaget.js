@@ -14,7 +14,7 @@ export const BOK = 1.3, MW = 2.26 * BOK, MD = 1.5 * BOK;
 // djuren: höjd i världen (kon störst, hönan minst) och platsen på sitt uppslag. Huvudet sitter till vänster (trekvart), så leoparden
 // står till vänster om djuret och kärran till vänster om henne med handtagen mot henne. GOMD: där djuret är gömt under gissningen,
 // bakom en sak till höger (höstacken, äppelträdet, blommorna, i hönshuset); det kliver fram åt vänster på svaret
-export const DJUR = { ko: { h: 0.3, upp: 2 }, gris: { h: 0.25, upp: 3 }, lamm: { h: 0.25, upp: 4 }, hona: { h: 0.2, upp: 5 } };
+export const DJUR = { ko: { h: 0.3, upp: 2 }, gris: { h: 0.21, upp: 3 }, lamm: { h: 0.25, upp: 4 }, hona: { h: 0.2, upp: 5 } };
 export const DJURPOS = [0.24, 0.06], LEOPOS = [-0.2, 0.14], KARRPOS = [-0.55, 0.2], GOMD = [0.74, -0.16], LEOH = 0.34, KARRH = 0.17;
 export const LEO1 = [0.08, 0.2], KARR1 = [-0.456, 0.184];   // kärran: Sannas läge i granska/ (7/12)                     // uppslag 1: leoparden framför ladugården, kärran ritas bredvid
 export const LAD = [0.1, -0.42, 1.0];                                     // ladugården [x, z, höjd]: mycket större (Sanna 7/12 "lada can be much bigger")                                      // ladugården [x, z, höjd]

@@ -11,6 +11,9 @@
      Feedback 2026-12-06 kväll: väggen går med i halva markens fart (rutor som tonas in, #vagg), ekrar och krit-streck på hjulen, kullarna
        i tealtoner (kullar-teal.py), dragstänger i kod med krok under bilen, bilen längre åt höger och större vagnar i tåget, tåget står
        still medan kameran åker längs det, och en mjuk backe i vägen som bilen och vagnarna kör över efter "Ö".
+     Feedback 2026-12-07: väggen i markens fart och sömlös (vagg-somlos.py), en eker och en gul prick på hjulen, kaninen dansar utan bil i
+       refrängerna, mellanspelet där kaninen skjuter fram vagnen, knyter repet och hoppar in, bokstäverna väntar i luften över vagnen i varv 2,
+       och slutet i regnbågen i stället för kameraåkningen längs tåget (se tagning.md).
      Bilen är röda veteranbilen (assets/rekvisita/bil-rod-veteran/, utan ratt): allt om bilen står i BIL. Vagnarna är bokstavsvagnen (assets/rekvisita/bokstavsvagn/): allt om vagnen står i VAGN. -->
 <style>html,body{margin:0;background:#249B7D;overflow:hidden}svg{display:block;width:100vw;height:100vh}</style>
 <svg id="s" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
@@ -20,9 +23,7 @@
       <feDisplacementMap id="flytt" in="SourceGraphic" scale="2.5"/>
     </filter>
     <clipPath id="orrot"><rect width="1024" height="308"/></clipPath>
-    <!-- väggen i rutor som tonas in över varandra (inga speglingar: kritstrecken lutar åt samma håll), klippt strax under den ojämna kanten -->
-    <linearGradient id="tonaG" x2="1"><stop offset="0" stop-color="#000"/><stop offset="0.1" stop-color="#fff"/></linearGradient>
-    <mask id="tona" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#tonaG)"/></mask>
+    <!-- väggen i sömlösa rutor (vagg-somlos.png), klippt strax under den ojämna kanten -->
     <clipPath id="vaggKlipp"><rect x="-10" y="-10" width="1960" height="836"/></clipPath>
     <clipPath id="bandKlipp"><rect x="-10" y="824" width="1960" height="300"/></clipPath>
     <clipPath id="lada"><rect width="1700" height="935"/></clipPath>
@@ -37,7 +38,9 @@
   <g id="vag">
     <rect x="-20" y="-20" width="1960" height="900" fill="rgb(40,146,119)"/><g id="vagg"></g>
     <g id="marklager"></g>
-    <g id="vkrita"></g><g filter="url(#boil)"><g id="vfarg"></g></g><g filter="url(#boil)"><g id="stanger"></g><g id="vagnar"></g></g>
+    <g id="vkrita"></g><g filter="url(#boil)"><g id="vfarg"></g></g>
+    <ellipse id="skugga3" rx="120" ry="12" fill="#000" opacity="0.14"/><g filter="url(#boil)"><g id="gaende"></g></g>   <!-- kaninen till fots går bakom vagnen och bilen -->
+    <g filter="url(#boil)"><g id="stanger"></g><g id="vagnar"></g></g>
     <ellipse id="skugga1" cy="994" rx="330" ry="15" fill="#000" opacity="0.14"/>
     <g filter="url(#boil)"><g id="bil1"></g></g>
     <g id="gras"></g>
@@ -45,7 +48,7 @@
   <g id="kulle">
     <image href="kullar-teal.png" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/>
     <g id="kkrita"></g><g filter="url(#boil)"><g id="kfarg"></g></g>
-    <ellipse id="skugga2" cx="960" cy="989" rx="250" ry="12" fill="#000" opacity="0.14"/>
+    <ellipse id="skugga2" cx="960" cy="989" rx="140" ry="12" fill="#000" opacity="0.14"/>
     <g filter="url(#boil)"><g id="bil2"></g></g>
     <g id="gnistor"></g>
   </g>
@@ -64,8 +67,12 @@ const R1 = 36.3, V2 = 53.6, R2 = 98.5, SL = 124.9, TON = 0.4;
 // bild; N, O och P kliver åt sidan (RAD_SIDA px åt höger) och ger dem plats. Kameran går in lite (start, zoom, mitt x, y), så att bilen
 // med kaninen är hel i bild. Förut zoom 1,8 på bågen: bilen klipptes av och N, O, P blev lika stora som de tre.
 const NARA = [115.7, 1.3, 1182, 665], RAD = [[1320, 1480, 1640], 1050, 1.4], RAD_UT = 0.8, RAD_SIDA = 60;
-const AK = [125.2, 133.2], UT = 136.2, UT_FART = 550;  // kameran åker längs tåget; tåget kör ut (mjuk start i 2 s, sedan 550 px/s:
-                                                       // sista vagnen, A, lämnar bilden ca 148,9 s, strax före slutet 149,6)
+// Slutet (Sanna 2026-12-07, 2:08 "a bit overwhelming"): kameran åker inte längre längs hela tåget. "Nu har vi sjungit från A till Ö" stannar
+// i regnbågen: kameran går ut igen (TILLBAKA), Å, Ä, Ö går tillbaka till sina platser och en lugn våg går genom bokstäverna från A till Ö
+// (VAG_SL). Vägen kommer tillbaka på "Bra jobbat!" (VAG_IN) med kaninen vid bilen och de sista vagnarna; tåget rullar i gång (START_UT),
+// bilen kör upp för en stor backe (2:13 "bunny drive on hill", KRON) och tåget kör ut åt höger (UT, mjuk start i 2 s, sedan UT_FART px/s).
+const TILLBAKA = SLUTET.nu - 0.3, VAG_SL = [SLUTET.nu + 0.4, SLUTET.o - 0.5], VAG_IN = SLUTET.braJobbat - 0.5;
+const START_UT = 134.6, UT = 137.6, UT_FART = 900;   // sista vagnen, A, lämnar bilden ca 148,9 s
 
 // ---------- vägen: jämnt avstånd, farten följer sången ----------
 // Bokstav i står GAP · i in i världen och är framme vid sin sjungplats på sitt slag. Mellan slagen går marken rakt, och medelvärdet över
@@ -122,8 +129,10 @@ function bokstaver1(t, m) {
   VB.forEach((o, i) => { const sedan = t - T1[i];
     const sjungs = mjukt(kl(sedan / 0.18)) - mjukt(kl((t - (T1[i + 1] - 0.12)) / 0.2));
     const vagga = sedan > 0 ? 1.6 * Math.sin(sedan * Math.PI / BEAT / 2) * Math.exp(-sedan / 3) : 0;
-    const x = SJUNGS1 + GAP * i - m;
-    stall(o, x, KANTEN - backe(x) - 30 * hopp(sedan), BS_K * (1 + 0.12 * sjungs), vagga, kl(sedan / 0.2), mjukt(kl((sedan - 0.12) / 0.14)));
+    // Sanna 2026-12-07 (1:06, "avoid overlap of letters"): bokstaven krymper ihop på kanten när bilen kör ikapp, så att den aldrig glider förbi bakom kaninen
+    const x = SJUNGS1 + GAP * i - m, kvar = mjukt(kl((x - BILX1 - 300) / 260));
+    if (kvar <= 0.02) return stall(o, -9999, 0, 1);
+    stall(o, x, KANTEN - backe(x) - 30 * hopp(sedan), BS_K * (1 + 0.12 * sjungs) * kvar, vagga, kl(sedan / 0.2), mjukt(kl((sedan - 0.12) / 0.14)));
   });
 }
 
@@ -133,29 +142,42 @@ function bokstaver1(t, m) {
 // 2026-12-06: "hop when sung"). Strax före backar de andra vagnarna ett steg och en ny tom vagn växer fram, så tåget läses A B C från
 // vänster. Vagnarna står i bild i förhållande till bilen.
 // Sanna 2026-12-06 kväll: bilen lite mer åt höger (900 → 1000) och större vagnar (skala 0,095 → 0,12, lådan 198 px).
-const SJUNGS2 = 585, BILX2 = 1000, VAGN0 = 595, VAGN_B = 215, VAGN_Y = 903, BS_T = 1.6, BACKA = 0.3, NER = 0.4;
-// I vagnen: ingen bokstav bredare än BRED_T px i bild (vagnens låda är 198), så att M och W inte når grannarna; mätt en gång (strecket inräknat)
-const BRED_T = 186;
+// Sanna 2026-12-07 (0:58): större vagn (0,12 → 0,155, lådan 256 px) och bilen ännu lite längre åt höger (1000 → 1080).
+// 1:06 "avoid overlap of letters": bokstaven åker inte längre förbi bakom bilen och kaninen på kanten. Den väntar i luften över platsen för
+// nästa vagn som ett tunt vitt kritstreck (som i varv 1), fylls med färg när den sjungs och hoppar ner i vagnen (LUFT: x, nederkant, skala).
+const BILX2 = 1080, VAGN0 = 650, VAGN_B = 275, VAGN_Y = 878, BS_T = 1.6, BACKA = 0.3, NER = 0.4, LUFT = [650, 610, 2.2];   // LUFT över bokstaven som just landat i vagnen under
+// I vagnen: ingen bokstav bredare än BRED_T px i bild (vagnens låda är 256), så att M och W inte når grannarna; mätt en gång (strecket inräknat)
+const BRED_T = 210;
 VB.forEach(o => { const bb = o.hel.getBBox(); o.vagnK = Math.min(BS_T, BRED_T / (bb.width + TJOCK)); });
 const JOIN = T2.slice(0, N);   // hoppet börjar på ordet
-const VAGN_IN = JOIN.map((j, i) => i ? j - BACKA : 57.2);   // första vagnen kommer redan i mellanspelet
+const VAGN_IN = JOIN.map((j, i) => i ? j - BACKA : V2 - 2);   // första vagnen står redan på vägen i mellanspelet (MS)
 // Bokstavsvagnen (rekvisita/bokstavsvagn.md): krit-vagnen ur Flow som bilen, klippt i lager av assets/rekvisita/bokstavsvagn/klipp.py.
 // Måtten ur cut/matt.json: mitt = den röda lådans mitt, mark = däckens nederkant. Ingen frampanel: bokstaven står bakom hela vagnen.
 // Skala 0,12: lådan blir 198 px bred (en plats, VAGN_B 215), och kanten 40 px · 0,12 + kant.js 1 px ≈ bilens 4,8 px.
 // Dragstängerna (Sanna 2026-12-06, 1:01): bildens tunna grå stång syntes inte mot vägen och gick in bakom bilens hjul, så den klipps
 // bort (clipPath #lada) och stängerna ritas i kod i en mörk krit-ton med vit kant: mellan vagnarna, och från den första vagnen till en
 // liten krok under bilens bakända (i bilens grupp, under karossen, fri från bakhjulet). Stängernas ändar ligger bakom lådorna.
-const VAGN = { bas: '/assets/rekvisita/bokstavsvagn/cut/', w: 3109, h: 935, mitt: 860.5, mark: 891.5, hjul: [[1369.5, 686.5], [430.5, 688.5]], hjulR: 202, skala: 0.12,
+const VAGN = { bas: '/assets/rekvisita/bokstavsvagn/cut/', w: 3109, h: 935, mitt: 860.5, mark: 891.5, hjul: [[1369.5, 686.5], [430.5, 688.5]], hjulR: 202, skala: 0.155,
   stang: [[1600, 601], [120, 601]] };   // stångens fästen i bilden (fram, bak), en bit inne bakom lådan
-// Hjulen (Sanna 2026-12-06, 0:18): navet får tre ekrar och däcket ett ljusare krit-streck, som rullar med marken (rull / hjulets radie).
+// Hjulen (Sanna 2026-12-06, 0:18; 2026-12-07 "make it more clear wheels are moving"): tre ekrar med 60° symmetri såg ut att stå
+// still eller rulla baklänges när hjulet vrids nära 60° per bildruta (M–P i 15 fps). Nu syns rörelsen åt ett håll: en mörk eker från navet
+// till fälgen, en gul prick på fälgen mitt emot och ett ljust krit-streck på däcket (allt bara en gång runt hjulet).
 const hjulMarken = (cx, cy) => `<g fill="none" stroke-linecap="round">
-    <path d="${[0, 60, 120].map(v => { const a = v * Math.PI / 180, c = 52 * Math.cos(a), s = 52 * Math.sin(a); return `M${(cx - c).toFixed(1)} ${(cy - s).toFixed(1)} L${(cx + c).toFixed(1)} ${(cy + s).toFixed(1)}`; }).join(' ')}" stroke="#8A857E" stroke-width="15"/>
-    <circle cx="${cx}" cy="${cy}" r="13" fill="#8A857E"/>
-    <path d="M${cx - 138 * Math.sin(0.45)} ${cy - 138 * Math.cos(0.45)} A138 138 0 0 1 ${cx + 138 * Math.sin(0.45)} ${cy - 138 * Math.cos(0.45)}" stroke="#7A706B" stroke-width="18" opacity="0.9"/></g>`;
+    <path d="M${cx} ${cy} L${cx} ${cy - 62}" stroke="#4A403B" stroke-width="17"/>
+    <circle cx="${cx}" cy="${cy}" r="16" fill="#4A403B"/><circle cx="${cx}" cy="${cy + 50}" r="20" fill="#F6C21C" stroke="#4A403B" stroke-width="5"/>
+    <path d="M${cx - 140 * Math.sin(0.55)} ${cy - 140 * Math.cos(0.55)} A140 140 0 0 1 ${cx + 140 * Math.sin(0.55)} ${cy - 140 * Math.cos(0.55)}" stroke="#E9E2D6" stroke-width="20" opacity="0.95"/></g>`;
 const VAGNAR = ALFABET.map(() => { const g = document.createElementNS(NS, 'g');
   g.innerHTML = `<g transform="scale(${VAGN.skala}) translate(${-VAGN.mitt} ${-VAGN.mark})"><image href="${VAGN.bas}vagn.png" width="${VAGN.w}" height="${VAGN.h}" clip-path="url(#lada)"/>
     ${['fram', 'bak'].map((n, k) => `<g class="hjul"><image href="${VAGN.bas}hjul-${n}.png" width="${VAGN.w}" height="${VAGN.h}"/>${hjulMarken(...VAGN.hjul[k])}</g>`).join('')}</g>`;
   $('vagnar').appendChild(g); kant.lagg(g, { bas: 1 }); return g; });   // kanten är redan inbakad: bara 1 px ovanpå, som bilens
+// ---------- mellanspelet (Sanna 2026-12-07, 0:58: "bunny walk up to car attaching it jumping in car and then going") ----------
+// Bilen står tom på vägen och vagnen en bit bakom. Kaninen går in från vänster, skjuter vagnen fram till bilen, böjer sig och knyter
+// repet till kroken (1:01, "a little rope"), går fram till bilen och hoppar upp på sätet. Sedan rullar bilen lugnt i gång (GO, RAMP2).
+// Tider [början, slut] i sångtid; kaninen till fots har samma skala som i bilen (0,34 × 1,4) och står på vägen (MS_Y).
+const MS = { in: [53.9, 55.5], skjut: [55.6, 57.3], ga: [57.3, 58.3], knyt: [58.4, 59.7], fram: [59.7, 60.4], hopp: [60.4, 61.2] };
+const GO = 61.9, RAMP2 = 1.6, VSTART = 440, MS_Y = 985, MS_K = 0.34 * 1.4, SKJUT_AV = 285, KNYT_X = 745, HOPP_X = 975, HOPP_H = 170;
+const repet = t => t > V2 - 3 && t < MS.knyt[1] ? kl((t - MS.knyt[0] - 0.55) / 0.6) : 1;   // repet ritas fram medan hon knyter
+const vagn0x = t => t < MS.skjut[0] ? VSTART : lerp(VSTART, VAGN0, mjukt(kl((t - MS.skjut[0]) / (MS.skjut[1] - MS.skjut[0]))));
 const vagnPlats = (i, t) => { let s = 0; for (let k = i + 1; k < N; k++) s += mjukt(kl((t - VAGN_IN[k]) / BACKA)); return s; };   // hur många steg vagn i har backat
 
 // ---------- backarna (Sanna 2026-12-06, 2:13; kväll: "more hills") ----------
@@ -173,42 +195,47 @@ const VS = VAGN.skala, VHJ = VAGN.hjul.map(([hx]) => (hx - VAGN.mitt) * VS);
 
 // vagn i: var den står i bild ({x, y, v, k}), eller null när den inte syns. ror 0–1: hur mycket tåget rullar (gungar bara då)
 function vagnLage(i, t, dx, ror) {
-  const x0 = VAGN0 - VAGN_B * vagnPlats(i, t) + dx, k = mjukt(kl((t - VAGN_IN[i]) / BACKA));
+  const x0 = (i ? VAGN0 : vagn0x(t)) - VAGN_B * vagnPlats(i, t) + dx, k = mjukt(kl((t - VAGN_IN[i]) / BACKA));
   if (k <= 0 || x0 < -260 || x0 > 2180) return null;
   const x = x0 + 60 * (1 - k), { lyft, vinkel } = lage(x, VHJ[0] * k, VHJ[1] * k);
   return { x, y: 990 - lyft + 2 * ror * Math.sin(t * 9 + i), v: vinkel, k };
 }
 const pkt = (p, [ix, iy]) => { const [a, b] = vrid((ix - VAGN.mitt) * VS * p.k, (iy - VAGN.mark) * VS * p.k, p.v); return [p.x + a, p.y + b]; };
-const STANG = (a, b, op) => `<g opacity="${op.toFixed(2)}" stroke-linecap="round"><path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${b[0].toFixed(1)} ${b[1].toFixed(1)}" stroke="#FBF8F1" stroke-width="13"/><path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${b[0].toFixed(1)} ${b[1].toFixed(1)}" stroke="#5A4E48" stroke-width="7"/></g>`;
+// Repet (Sanna 2026-12-07, 1:01): ett brunt rep med vit kant som hänger lite mellan fästena; ritas fram (dra 0–1) när kaninen knyter det.
+const STANG = (a, b, op, dra = 1) => { if (dra <= 0) return ''; const d = `M${a[0].toFixed(1)} ${a[1].toFixed(1)} Q${((a[0] + b[0]) / 2).toFixed(1)} ${((a[1] + b[1]) / 2 + 14).toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`, da = dra < 1 ? ` pathLength="1" stroke-dasharray="${dra.toFixed(3)} 2"` : '';
+  return `<g opacity="${op.toFixed(2)}" stroke-linecap="round" fill="none"><path d="${d}"${da} stroke="#FBF8F1" stroke-width="14"/><path d="${d}"${da} stroke="#8A5A36" stroke-width="8"/><path d="${d}"${da} stroke="#B98552" stroke-width="2.5" stroke-dasharray="${dra < 1 ? '' : '6 9'}"/></g>`; };
 function taget(t, dx, rull, ror, krok) {   // krok: bilens krok i bild, dit den första vagnens stång går
   const L = VAGNAR.map((g, i) => vagnLage(i, t, dx, ror));
   VAGNAR.forEach((g, i) => { const p = L[i];
     if (!p) { visa(g, 0); return; }
     visa(g, 1); g.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.v.toFixed(2)}) scale(${p.k.toFixed(3)})`);
-    g.querySelectorAll('.hjul').forEach((h, n) => h.setAttribute('transform', `rotate(${(rull / (VAGN.hjulR * VS) * 180 / Math.PI).toFixed(1)} ${VAGN.hjul[n][0]} ${VAGN.hjul[n][1]})`));
+    const egen = p.x - dx - VAGN0;   // vagnen som skjuts fram eller backar ett steg rullar också
+    g.querySelectorAll('.hjul').forEach((h, n) => h.setAttribute('transform', `rotate(${((rull + egen) / (VAGN.hjulR * VS) * 180 / Math.PI).toFixed(1)} ${VAGN.hjul[n][0]} ${VAGN.hjul[n][1]})`));
   });
   let s = '';
   for (let i = 0; i < N; i++) { const p = L[i]; if (!p) continue;
     const fore = L.slice(i + 1).findIndex(q => q);   // vagnen framför, annars bilen
     if (fore >= 0) { const q = L[i + 1 + fore]; s += STANG(pkt(p, VAGN.stang[0]), pkt(q, VAGN.stang[1]), Math.min(p.k, q.k)); }
-    else if (krok) s += STANG(pkt(p, VAGN.stang[0]), krok, p.k);
+    else if (krok) s += STANG(pkt(p, VAGN.stang[0]), krok, p.k, repet(t));
   }
   $('stanger').innerHTML = s;
   return L;
 }
+const LUFT_IN = JOIN.map((j, i) => Math.max(i ? JOIN[i - 1] + NER + 0.05 : MS.hopp[1], j - 1.0));   // kritstrecket syns när platsen är ledig
 function bokstaver2(t, m, L, hopp2, ror) {   // hopp2(i): ett litet extra hopp (Ö på "Ö", alla på "Bra jobbat!")
-  VB.forEach((o, i) => { const sedan = t - T2[i], xv = SJUNGS2 + GAP * i - m;
-    if (t < JOIN[i]) {   // på kanten: redan i färg, hoppar och växer när den sjungs
-      const sjungs = mjukt(kl(sedan / 0.18)) - mjukt(kl((t - (T2[i + 1] - 0.12)) / 0.2));
-      return stall(o, xv, KANTEN - backe(xv) - 40 * hopp(sedan), BS_K * (1 + 0.16 * sjungs), sedan > 0 ? 1.6 * Math.sin(sedan * Math.PI / BEAT / 2) * Math.exp(-sedan / 3) : 0);
+  VB.forEach((o, i) => { const sedan = t - T2[i], [xv, yv, kv] = LUFT;
+    if (t < JOIN[i]) {   // i luften: ett tunt kritstreck som tonas fram och svävar lite
+      if (t < LUFT_IN[i]) return stall(o, -9999, 0, 1);
+      const fram = mjukt(kl((t - LUFT_IN[i]) / 0.25));
+      return stall(o, xv, yv - 8 * Math.sin((t - LUFT_IN[i]) * 3), kv * (0.7 + 0.3 * fram), 0, 0);
     }
     const p = L[i]; if (!p) return stall(o, -9999, 0, 1);
     // i vagnen: bokstavens nederkant VAGN_Y − 990 över vagnens ankare, vriden med vagnen
     const [ox, oy] = vrid(0, (VAGN_Y - 990) * p.k, p.v), x = p.x + ox, y = p.y + oy;
     const u = kl((t - JOIN[i]) / NER), e = mjukt(u);   // ner i vagnen i en liten båge, sedan åker den med
     const gung = 5 * hopp(t - JOIN[i] - NER, 0.3);   // en liten studs när den har landat
-    stall(o, lerp(xv, x, e), lerp(KANTEN - backe(xv), y, e) - 70 * Math.sin(Math.PI * u) - gung - hopp2(i), lerp(BS_K, o.vagnK, e) * (1 + 0.16 * Math.sin(Math.PI * u)),
-      u < 1 ? 0 : p.v + 1.5 * ror * Math.sin(t * Math.PI / BEAT / 2 + i));
+    stall(o, lerp(xv, x, e), lerp(yv, y, e) - 70 * Math.sin(Math.PI * u) - gung - hopp2(i), lerp(kv, o.vagnK, e) * (1 + 0.16 * Math.sin(Math.PI * u)),
+      u < 1 ? 0 : p.v + 1.5 * ror * Math.sin(t * Math.PI / BEAT / 2 + i), kl(sedan / 0.2), mjukt(kl((sedan - 0.12) / 0.14)));   // fylls med färg och slår upp ögonen när den sjungs
   });
 }
 
@@ -218,7 +245,7 @@ function bokstaver2(t, m, L, hopp2, ror) {   // hopp2(i): ett litet extra hopp (
 // Kroken: under bakre karossen (x 175 i bilden, karossens nederkant ca 760), fri från bakhjulet (det börjar vid x ≥ 280 där), ner till
 // stångens höjd (vagnens fäste 35 px över marken = 870 i bilden).
 const BIL = { bas: '/assets/rekvisita/bil-rod-veteran/cut/', w: 1856, h: 1009, ankare: [949.5, 973], hjul: [[1418.5, 759], [480.5, 763]], hjulR: 203,
-  kanin: [900, 600, 1.4], skala: 0.34, mark: 990, krok: [175, 870] };
+  kanin: [960, 600, 1.4], skala: 0.34, mark: 990, krok: [175, 870] };   // kanin x 900 → 960: lite längre åt höger i bilen (Sanna 2026-12-07, 0:19)
 const K = await v2rigg('kaninen-kanel');
 function nyBil(g, krok) {
   g.innerHTML = `${krok ? `<g class="krok" stroke-linecap="round"><path d="M175 720 V${BIL.krok[1]}" stroke="#FBF8F1" stroke-width="38"/><path d="M175 720 V${BIL.krok[1]}" stroke="#5A4E48" stroke-width="21"/></g>` : ''}
@@ -229,7 +256,15 @@ function nyBil(g, krok) {
   kanin.querySelector('.skugga').setAttribute('display', 'none');   // riggens rita() rör skuggan, så den göms i stället för att tas bort
   return { g, kanin, krok: g.querySelector('.krok'), hjul: [...g.querySelectorAll('.hjul')], blinka: skapaBlinka(74) };
 }
-const BIL1 = nyBil($('bil1'), true), BIL2 = nyBil($('bil2'), false);
+const BIL1 = nyBil($('bil1'), true);
+// Kaninen till fots: i mellanspelet på vägen (GA) och dansande i regnbågen utan bil (DANS, Sanna 2026-12-07, 0:38: "bunny is just dancing no car")
+const tillFots = parent => { const g = document.createElementNS(NS, 'g'); parent.appendChild(g); const kanin = K.figur(0, 0, 1, g);
+  kanin.querySelector('.skugga')?.setAttribute('display', 'none'); return { g, kanin, blinka: skapaBlinka(74) }; };
+const GA = tillFots($('gaende')), DANS = tillFots($('bil2'));
+const stallFig = (o, x, y, k) => o.g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(4)})`);
+// dansen: riggens dansa (gungar på två slag, armarna turas om upp, foten lyfts), utan in- och uttoningen i loopens ändar
+const dansPose = t => K.ROR.dansa(1 + varvT(t / (2 * BEAT), 2))[1];
+const varvT = (x, w) => ((x % w) + w) % w;
 // fart: 1 = vanlig fart (0 står still), nick 0–1: nickar till på bokstaven, vink: [tid in i vinkningen, längd] eller null, rull: hur långt hjulen har rullat (px),
 // vinkel: lutning i backen (grader). Svarar med bilens krok i bild.
 // Sanna 2026-12-06 kväll ("more reactions from bunny", "bunny dancing"): dans 0–1 hur mycket hon dansar på sätet (gungar åt sidorna på
@@ -259,7 +294,7 @@ const senaste = (T, t) => { const i = T.findLastIndex((s, n) => n < N && s <= t)
 // Stunder: [tid, uttryck, längd, vänder sig mot oss 0–1]. Backarna ger egna: förvånad uppför, skrattar nedför (efter lutningen).
 // Varv 2: hon tittar bakåt när bokstaven hoppar ner i vagnen, och skrattar på var fjärde.
 const STUNDER1 = [[2.9, 'jatteglad', 1.6, 1], [8.3, 'fnissig', 1.4, 0], [16.1, 'skrattar', 2.2, 0.5], [22.7, 'ivrig', 1.3, 0], [28.0, 'jatteglad', 1.5, 1], [33.8, 'stolt', 2.2, 0.6]];
-const STUNDER2 = [[63.9, 'jatteglad', 1.5, 1], [78.1, 'skrattar', 2.0, 0], [96.0, 'stolt', 2.2, 0.6]];
+const STUNDER2 = [[61.2, 'jatteglad', 1.3, 1], [63.9, 'jatteglad', 1.5, 1], [78.1, 'skrattar', 2.0, 0], [96.0, 'stolt', 2.2, 0.6]];
 const inUt = (tl, d, r = 0.3) => tl <= 0 || tl >= d ? 0 : mjukt(kl(tl / r)) * mjukt(kl((d - tl) / r));
 function reaktion(t, tva, vinkel, fart) {
   let stund = null, vand = 0, bakat = 0;
@@ -275,28 +310,26 @@ function reaktion(t, tva, vinkel, fart) {
 // Slutet (Sanna 2026-12-06, 2:08 "för mycket"): tåget står still medan kameran åker längs det (marken står, hjulen står, ingen våg genom
 // bokstäverna, inget gung), kameran glider jämnt (mjuk start och stopp, inte fortast i mitten) och kommer fram på "Ö" (133,2).
 // Sedan rullar tåget lugnt i gång (RAMP s), bilen kör över backen och tåget kör ut åt höger som förut.
-const FRYS = SL - TON, RAMP = 1.5, KRON = 135.8;   // KRON: bilen är uppe på backen
-const mark2s = t => { if (t < FRYS) return mark2(t); const tau = t - AK[1];
+const FRYS = SL - TON, RAMP = 1.5, KRON = 137.4;   // KRON: bilen är uppe på backen
+// mellanspelet: marken står still tills bilen rullar i gång vid GO (mjuk start på RAMP2 s), sedan som förut
+const mark2v = t => { const c = mark2(GO + RAMP2 / 2); return t < GO ? c : t < GO + RAMP2 ? c + FART0 * (t - GO) ** 2 / (2 * RAMP2) : mark2(t); };
+const mark2s = t => { if (t < FRYS) return mark2v(t); const tau = t - START_UT;
   return mark2(FRYS) + (tau <= 0 ? 0 : FART0 * (tau < RAMP ? tau * tau / (2 * RAMP) : tau - RAMP / 2)); };
-const jamn = (u, r = 0.22) => { u = kl(u); const v = 1 / (1 - r); return u < r ? v * u * u / (2 * r) : u > 1 - r ? 1 - v * (1 - u) ** 2 / (2 * r) : v * (u - r / 2); };
-const LANGD = VAGN_B * (N - 1) - VAGN0 + 520;
-const akAt = t => t >= SL - TON ? jamn((t - AK[0]) / (AK[1] - AK[0])) : 1;
-const mmAt = t => mark2s(t) + (t >= SL - TON ? LANGD * akAt(t) : 0);   // marken i bild, andra halvan
-const MM_KRON = mmAt(KRON);
-const BK1 = BACKAR1.map(([t, h, w]) => [BILX1 + mark1(t), h, w]), BK2 = [...BACKAR2.map(([t, h, w]) => [BILX2 + mark2(t), h, w]), [BILX2 + MM_KRON, 70, 600]];
-const VAGG_P = 1735, VAGG_PAR = 0.5;   // väggens rutor (1935 breda, 200 px tonas in) och hur fort väggen går i förhållande till marken
-$('vagg').innerHTML = [0, 1, 2, 3].map(() => `<g><image href="/assets/stiltest-premium/vagen-teal.png" width="1935" height="1080" clip-path="url(#vaggKlipp)" mask="url(#tona)"/></g>`).join('');
+const BK1 = BACKAR1.map(([t, h, w]) => [BILX1 + mark1(t), h, w]), BK2 = [...BACKAR2.map(([t, h, w]) => [BILX2 + mark2(t), h, w]), [BILX2 + mark2s(KRON), 140, 950]];   // slutets backe: stor och lång, högst ca 13°
+// Väggen: en sömlös ruta (vagg-somlos.py, 1635 × 840) i tre exemplar som går i markens fart, så att hela bilden åker förbi
+// (Sanna 2026-12-07, 0:04: "make sure it looks like bg moving too same as road. create long seamless bg"; förut halva farten med tonade rutor).
+const VAGG_P = 1635, VAGG_PAR = 1;
+$('vagg').innerHTML = [0, 1, 2].map(() => `<g><image href="vagg-somlos.png" width="1635" height="840" clip-path="url(#vaggKlipp)"/></g>`).join('');
 const VAGG = [...$('vagg').children];
 function vagen(t) {
   const tva = t >= V2 - TON, T = tva ? T2 : T1, mark = tva ? mark2s : mark1, m = mark(t);
-  // slutet: kameran åker längs tåget från A till bilen (ak 0 → 1), sedan kör tåget ut åt höger (fram)
-  const ak = tva ? akAt(t) : 1;
-  const tu = Math.max(0, t - UT), fram = UT_FART * (tu < 2 ? tu * tu / 4 : tu - 1), dx = LANGD * (1 - ak) + fram, bx = (tva ? BILX2 : BILX1) + dx;
-  const mm = m + (tva && t >= SL - TON ? LANGD * ak : 0);   // marken i bild
+  // slutet: tåget kör ut åt höger (fram)
+  const tu = Math.max(0, t - UT), fram = UT_FART * (tu < 2 ? tu * tu / 4 : tu - 1), dx = fram, bx = (tva ? BILX2 : BILX1) + dx;
+  const mm = m;   // marken i bild
   MM = mm; BK = tva ? BK2 : BK1;   // backarna sitter fast i marken
   // väggen går med, långsammare än marken (Sanna 2026-12-06, 0:04)
   const vo = varv(mm * VAGG_PAR, VAGG_P);
-  VAGG.forEach((g, n) => g.setAttribute('transform', `translate(${((n - 1) * VAGG_P - vo - 7.5).toFixed(1)} 0)`));
+  VAGG.forEach((g, n) => g.setAttribute('transform', `translate(${(n * VAGG_P - vo).toFixed(1)} 0)`));
   $('streck').innerHTML = Array.from({ length: 16 }, (_, n) => `<rect x="${(varv(n * 133 - mm, 2128) - 133).toFixed(1)}" y="940" width="70" height="11" rx="5.5"/>`).join('');
   // vägbandet: helt, eller i skivor om 12 px som lyfts över backen
   const syns = BK.map(([c, , w]) => [Math.max(-20, Math.floor(c - mm - w)), Math.min(1940, Math.ceil(c - mm + w))]).filter(([a, b]) => a < b).sort((p, q) => p[0] - q[0]);
@@ -316,6 +349,7 @@ function vagen(t) {
   visa(BIL1.krok, tva && t >= VAGN_IN[0]);
   const krok = bil(BIL1, t, bx, BIL.mark - bl.lyft, BIL.skala, { fart, nick: hopp(senaste(T, t), 0.4), rull: m + fram, vink: [t - SLUTET.braJobbat + 0.1, 2.4], vinkel: bl.vinkel,
     ...reaktion(t, tva, bl.vinkel, fart) });
+  mellanspel(t, tva, bx, BIL.mark - bl.lyft);
   if (tva) {
     const sistaO = t - SLUTET.o, bra = t - SLUTET.braJobbat;
     const L = taget(t, dx, m + fram, ror, krok);
@@ -324,31 +358,71 @@ function vagen(t) {
   visa($('vagnar'), tva);
 }
 
+// Kaninen till fots i mellanspelet (MS): går in, skjuter vagnen, knyter repet, går fram till bilen och hoppar upp på sätet.
+// I hoppets andra halva tar bilens egen kanin över (bakom frampanelen), flyttad i sätet tills hon landar.
+const HOPP_BYT = 0.55, SATE = BIL1.g.querySelector('.sate');
+function mellanspel(t, tva, bx, by) {
+  const [h0, h1] = MS.hopp, byt = h0 + HOPP_BYT * (h1 - h0), ms = tva && t > V2 - 1 && t < h1;
+  const sx = bx + (BIL.kanin[0] - BIL.ankare[0]) * BIL.skala, sy = by + (BIL.kanin[1] - BIL.ankare[1]) * BIL.skala;   // sätet i bild
+  const ute = ms && t < byt;
+  visa(GA.g, ute); visa($('skugga3'), ute); visa(SATE, !ms || t >= byt);
+  SATE.removeAttribute('transform');
+  if (!ms) return;
+  const del = ([a, b]) => kl((t - a) / (b - a)), xin = VSTART - SKJUT_AV, xskjut = VAGN0 - SKJUT_AV;
+  let x, y = MS_Y, gar = 0, bojd = 0, u = -1;
+  if (t < MS.in[1]) { x = lerp(-260, xin, del(MS.in)); gar = t > MS.in[0] ? 1 : 0; }
+  else if (t < MS.skjut[0]) x = xin;
+  else if (t < MS.skjut[1]) { x = vagn0x(t) - SKJUT_AV; gar = 0.8; }
+  else if (t < MS.ga[0]) x = xskjut;
+  else if (t < MS.ga[1]) { x = lerp(xskjut, KNYT_X, mjukt(del(MS.ga))); gar = 1; }
+  else if (t < MS.fram[0]) { x = KNYT_X; bojd = inUt(t - MS.knyt[0], MS.knyt[1] - MS.knyt[0], 0.3); }
+  else if (t < h0) { x = lerp(KNYT_X, HOPP_X, mjukt(del(MS.fram))); gar = 1; }
+  else { u = del(MS.hopp); x = lerp(HOPP_X, sx, mjukt(u)); y = lerp(MS_Y, sy, u) - HOPP_H * 4 * u * (1 - u); }
+  let f, p;
+  if (u >= 0) { const luft = Math.sin(Math.PI * u); f = K.blanda('glad', 'jatteglad', luft); p = K.blandaPose(K.blandaPose('hoger', 'huka', kl(1 - u * 4)), 'strack', luft); }
+  else if (gar) { [f, p] = K.steg(t, gar, 1); if (t > MS.skjut[0] && t < MS.skjut[1]) p = { ...p, luta: p.luta + 4, boj: (p.boj ?? 0) + 6, armar: [30, 30] }; }   // skjuter: lutar sig fram mot vagnen
+  else { const klar = kl((t - MS.knyt[0] - 1.15) / 0.2);   // knyter: böjer sig ner mot kroken, glad när repet sitter
+    f = K.blanda('ivrig', 'jatteglad', klar); p = { ...K.blandaPose('hoger', 'ner', bojd), strack: -0.07 * bojd, bred: 0.04 * bojd, luta: 3 * bojd, armar: [-18 * bojd, -18 * bojd] }; }
+  if (t < byt) { K.rita(GA.kanin, GA.blinka(f, t), p); stallFig(GA, x, y, MS_K);
+    $('skugga3').setAttribute('cx', x.toFixed(1)); $('skugga3').setAttribute('cy', MS_Y + 4); $('skugga3').setAttribute('rx', (120 * (1 - 0.4 * Math.max(0, Math.sin(Math.PI * u)))).toFixed(1)); }
+  else { K.rita(BIL1.kanin, BIL1.blinka(f, t), p);   // bilens kanin, flyttad i sätet (bilens mått) tills hon landar
+    SATE.setAttribute('transform', `translate(${((x - sx) / BIL.skala).toFixed(1)} ${((y - sy) / BIL.skala).toFixed(1)})`); }
+}
+
 // ---------- kullarna: regnbågen i refrängen ----------
 // A–P i den yttre bågen, Q–Ö i den inre, från vänster till höger, med bilen under. Mitten i (960, 985).
-const BAGE = [960, 985, 790, 590, 16], BS_R = 0.9, BIL_R = 0.26;
+const BAGE = [960, 985, 790, 590, 16], BS_R = 0.9;
 const PLATS = ALFABET.map((_, i) => { const [cx, cy, ry, ri, ny] = BAGE, ytter = i < ny, n = ytter ? i : i - ny, v = Math.PI * (1 - n / ((ytter ? ny : N - ny) - 1)), r = ytter ? ry : ri;
   return [cx + r * Math.cos(v), cy - r * Math.sin(v)]; });
 function kullarna(t) {
-  const tva = t > 80, R = tva ? REFRANG2 : REFRANG1, borjan = tva ? R2 : R1, nara = t - NARA[0];
-  const z = nara > 0 ? lerp(1, NARA[1], mjukt(kl(nara / 0.7))) : lerp(1.06, 1, mjukt(kl((t - borjan + TON / 2) / 1.2)));   // bilden sätter sig lugnt efter växlingen
-  const in_ = nara > 0 ? mjukt(kl(nara / 0.7)) : 0, mx = lerp(960, NARA[2], in_), my = lerp(540, NARA[3], in_);
+  const tva = t > 80, R = tva ? REFRANG2 : REFRANG1, borjan = tva ? R2 : R1, nara = t - NARA[0], tb = t - TILLBAKA;
+  const in_ = nara > 0 ? mjukt(kl(nara / 0.7)) * (1 - mjukt(kl(tb / 1.0))) : 0;   // närbilden på "Å, ä, ö", ut igen på "Nu har vi sjungit"
+  const z = nara > 0 ? lerp(1, NARA[1], in_) : lerp(1.06, 1, mjukt(kl((t - borjan + TON / 2) / 1.2)));   // bilden sätter sig lugnt efter växlingen
+  const mx = lerp(960, NARA[2], in_), my = lerp(540, NARA[3], in_);
   $('kulle').setAttribute('transform', `translate(960 540) scale(${z.toFixed(4)}) translate(${(-mx).toFixed(1)} ${(-my).toFixed(1)})`);
   // hoppen: [bokstav, tid, höjd, växer]
   const vagTid = i => R.enBokstav + (R.hela - R.enBokstav - 0.7) * i / (N - 1);   // "En bokstav i taget": vågen går A → Ö
-  const S = SLUTET, sjungna = [[0, R.a1], [N - 1, R.o1], [0, R.a2], [N - 1, R.o2], [26, S.a1], [27, S.ae1], [28, S.oe1], [26, S.a2], [27, S.ae2], [28, S.oe2]];
-  const ut = nara > 0 ? mjukt(kl(nara / RAD_UT)) : 0, utHopp = nara > 0 ? 60 * Math.sin(Math.PI * kl(nara / RAD_UT)) : 0;
+  const S = SLUTET, sjungna = [[0, R.a1], [N - 1, R.o1], [0, R.a2], [N - 1, R.o2], [26, S.a1], [27, S.ae1], [28, S.oe1], [26, S.a2], [27, S.ae2], [28, S.oe2], [0, S.a], [N - 1, S.o]];
+  const ut = nara > 0 ? mjukt(kl(nara / RAD_UT)) * (1 - mjukt(kl(tb / RAD_UT))) : 0, utHopp = nara > 0 ? 60 * Math.sin(Math.PI * kl(nara / RAD_UT)) + 60 * Math.sin(Math.PI * kl(tb / RAD_UT)) : 0;
+  const slutTid = i => VAG_SL[0] + (VAG_SL[1] - VAG_SL[0]) * i / (N - 1);   // "Nu har vi sjungit från A till Ö": en lugn våg A → Ö
   KB.forEach((o, i) => { let [x, y] = PLATS[i], k = BS_R; const r = i - (N - 3);
     if (r >= 0 && ut > 0) { x = lerp(x, RAD[0][r], ut); y = lerp(y, RAD[1], ut) - utHopp; k = lerp(BS_R, RAD[2], ut); }   // Å, Ä, Ö kliver fram
     if (i >= 13 && i <= 15) x += RAD_SIDA * ut;   // N, O, P ger plats
-    let upp = 26 * hopp(t - vagTid(i), 0.42) + 34 * hopp(t - R.hela, 0.45) + 26 * hopp(t - R.alfabetet, 0.42), stor = 0;
+    let upp = 26 * hopp(t - vagTid(i), 0.42) + 34 * hopp(t - R.hela, 0.45) + 26 * hopp(t - R.alfabetet, 0.42) + 30 * hopp(t - slutTid(i), 0.5), stor = 0.18 * hopp(t - slutTid(i), 0.5);
     for (const [n, tid] of sjungna) if (n === i) { upp += 40 * hopp(t - tid, 0.45); stor += 0.28 * (mjukt(kl((t - tid) / 0.15)) - mjukt(kl((t - tid - 0.75) / 0.3))); }
     const fas = Math.PI * (t - R.a1) / (2 * BEAT) - i * 0.22;   // flytande: tyngden på slaget, bågen följer efter i fas
     stall(o, x, y - upp - 4 * Math.abs(Math.sin(fas)), k * (1 + stor), 2.4 * Math.sin(fas));
   });
   const [cx, cy] = BAGE;
   const hurra = inUt(t - R.hela + 0.1, 1.9, 0.4);
-  bil(BIL2, t, cx, cy, BIL_R, { fart: 0, vink: [t - R.kom + 0.15, 3.1], titt: [0, -2], dans: 1.4, hurra, stund: hurra ? ['skrattar', hurra] : [['jatteglad', inUt(t - R.a1 + 0.1, 1.4)], ['fnissig', inUt(t - R.enBokstav, 2.2)]].find(([, k]) => k > 0) ?? null });
+  // kaninen dansar på kullen, utan bil (Sanna 2026-12-07, 0:38): vinkar på "Kom och sjung med mig", hurra på "Hela alfabetet" och på "Ö" i slutet
+  const hurraNu = Math.max(hurra, inUt(t - S.o + 0.1, 1.5, 0.35)), vl = t - R.kom + 0.15, vk = vl > 0 && vl < 3.1 ? K.ARMROR.inUt(vl, 3.1) : 0;
+  const stund = hurraNu ? ['skrattar', hurraNu] : [['jatteglad', inUt(t - R.a1 + 0.1, 1.4)], ['fnissig', inUt(t - R.enBokstav, 2.2)], ['stolt', inUt(t - S.nu, 2.4)]].find(([, k]) => k > 0) ?? null;
+  let f = K.blanda('glad', stund ? stund[0] : 'glad', stund ? stund[1] : 0), p = dansPose(t - R.a1);
+  f = { ...f, titt: [f.titt[0], f.titt[1] - 2] };
+  if (hurraNu) p = K.blandaPose(p, 'hurra', hurraNu);
+  if (vk) [f, p] = K.ARMROR.vinka(f, p, vl, vk, { hand: 0 });
+  K.rita(DANS.kanin, DANS.blinka(f, t), p); stallFig(DANS, cx, cy, 0.44);
   // krit-gnistor (kritan-ritar.js) på "Hela alfabetet" i andra refrängen
   $('gnistor').innerHTML = tva ? gnistor(cx, 470, 620, t - R.hela, 7, 40) + gnistor(cx, 520, 380, t - R.alfabetet, 5, 34) : '';
   return z;
@@ -356,7 +430,7 @@ function kullarna(t) {
 
 function rita(t) {
   // kullarna ligger över vägen och tonas in och ut; vägen står kvar under
-  const k = mjukt(kl((t - R1 + TON / 2) / TON)) - mjukt(kl((t - V2 + TON / 2) / TON)) + mjukt(kl((t - R2 + TON / 2) / TON)) - mjukt(kl((t - SL + TON / 2) / TON));
+  const k = mjukt(kl((t - R1 + TON / 2) / TON)) - mjukt(kl((t - V2 + TON / 2) / TON)) + mjukt(kl((t - R2 + TON / 2) / TON)) - mjukt(kl((t - VAG_IN + TON / 2) / TON));   // slutet stannar i regnbågen till "Bra jobbat!" (VAG_IN)
   visa($('vag'), k < 1); visa($('kulle'), k > 0); $('kulle').setAttribute('opacity', k.toFixed(3));
   const z = k > 0 ? kullarna(t) : 1;
   if (k < 1) vagen(t);

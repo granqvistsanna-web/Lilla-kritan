@@ -54,6 +54,15 @@
         "cd /private/tmp/claude-501/-Users-sannagranqvist-Documents-Lilla-kritan/9907b27c-b41c-4e25-8155-b2069918dd3c/scratchpad/fb && exec python3 -m http.server 8812 --bind 127.0.0.1"
       ],
       "port": 8812
+    },
+    {
+      "name": "repo-node",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "const h=require('http'),f=require('fs'),p=require('path'),R='/Users/sannagranqvist/Documents/Lilla-kritan',T={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.css':'text/css'};h.createServer((q,s)=>{let u=decodeURIComponent(new URL(q.url,'http://x').pathname);if(u.endsWith('/'))u+='index.html';f.readFile(p.join(R,u),(e,d)=>{if(e){s.writeHead(404);return s.end()}s.writeHead(200,{'Content-Type':T[p.extname(u)]||'application/octet-stream','Cache-Control':'no-store'});s.end(d)})}).listen(8813,'127.0.0.1')"
+      ],
+      "port": 8813
     }
   ]
 }

@@ -143,6 +143,8 @@ async function djurRigg(n, h, [x, z], flip = 1) {
     q.save(); q.translate(0, st.ned); vrid(HV, st.hg);
     for (const d of rig.lager.filter(d => d.startsWith('ora'))) { q.save(); vrid(P[d].vridpunkt, st.oron[d === 'ora-1' ? 0 : 1]); q.drawImage(IM[d], 0, 0); q.restore(); }
     q.drawImage(IM.huvud, 0, 0);
+    // kinder i kod (runda kon och grisen, 7/12): rig.kinder [[x, y, r]] i rig.kind_farg, följer huvudet
+    for (const [kx, ky, r] of rig.kinder || []) { const g = q.createRadialGradient(kx, ky, 0, kx, ky, r); g.addColorStop(0, rig.kind_farg + 'AA'); g.addColorStop(0.6, rig.kind_farg + '66'); g.addColorStop(1, rig.kind_farg + '00'); q.fillStyle = g; q.beginPath(); q.ellipse(kx, ky, r, r * 0.78, 0, 0, 7); q.fill(); }
     for (const [ex, ey, r] of ogon) { q.fillStyle = '#2B2523'; q.beginPath(); q.ellipse(ex, ey, r, Math.max(1.5, r * 1.12 * st.bl), 0, 0, 7); q.fill();
       if (st.bl > 0.5) { q.fillStyle = 'rgba(255,255,255,0.85)'; q.beginPath(); q.arc(ex - r * 0.35, ey - r * 0.4, r * 0.32, 0, 7); q.fill(); } }
     if (rig.mun) { const [mx, my, w] = MUN, o = st.tugg * 12 + st.mu * 14, le = 6 + st.gl * 10;

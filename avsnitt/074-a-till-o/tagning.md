@@ -41,3 +41,18 @@ Sanna: "bokstäverna kommer före sången". Slagen räckte inte: Sanna sjunger f
 ## A–Q en bokstav för tidigt (2026-12-06 natt)
 
 Sanna: "när H sjungs lyser I". Rösten börjar först 2,69 s; A på 1,6 var en gissning, så A–Q satt ett steg för tidigt i båda varven (R–Ö var rätt). Nya tider ur Demucs-rösten (ljudstyrkans början): varv 1 A 2,69 … P 18,15, Q 18,8; varv 2 A 64,79 … P 80,23, Q 80,9 (Q hörs svagt). Efter G kommer en paus på ca 1,7 s innan H (11,47).
+
+## Q–Ö en bokstav för tidigt (2026-12-07)
+
+Sanna: "still not matching" (färger). Ljudet i filmen ligger rätt mot sången (0,01 s); felet var bokstäverna. Räknade stavelser i Demucs-rösten (ljudstyrkans början): vers 1 har exakt 16 början, A–P (2,7–18,16), sedan en paus. Vers 2 börjar med "Ku" vid 20,38, och vid 18,8 sjungs ingenting, så Q–Ö visades en bokstav för tidigt. Raderna: Ku ärr ess té | U vé dub-bel-vé | Ex y sä-ta | Å ä ö. Nya tider varv 1: Q 20,38 · R 21,58 · S 22,68 · T 23,5 · U 24,92 · V 25,63 · W 26,94 · X 29,35 · Y 30,47 · Z 31,32 · Å 32,69 · Ä 33,78 · Ö 34,89; varv 2 samma mönster (Q 82,43 … Ö 96,9).
+
+## Bilen, feedback 2026-12-07
+
+Sannas elva punkter (0:04–2:13) i `scener/bilen/index.html`:
+- **Väggen** går i markens fart som en lång sömlös bild (`vagg-somlos.py` → `vagg-somlos.png`, 1635 px som går ihop med sig själv).
+- **Hjulen**: en eker, en gul prick och ett ljust streck, bara en gång runt hjulet. De tre ekrarna (60° symmetri) såg ut att stå still eller rulla baklänges genom M–P.
+- **Kaninen** sitter lite längre åt höger i bilen och bilen står längre åt höger i varv 2 (1080).
+- **Refrängerna**: kaninen dansar på kullen utan bil (riggens `dansa`), vinkar och hurrar som förut. Kullarna har väggens teal som himmel (`kullar-teal.py`).
+- **Mellanspelet** (53,6–63,6): bilen står tom. Kaninen går in, skjuter vagnen fram till bilen, knyter ett rep till kroken, går fram och hoppar upp på sätet, och bilen rullar i gång vid 61,9. Hon går bakom vagnen och bilen. Vagnarna är större (0,155) och sitter ihop med rep i stället för stänger.
+- **Inga bokstäver över varandra**: i varv 2 väntar bokstaven som ett kritstreck i luften över vagnen, fylls när den sjungs och hoppar ner. I varv 1 krymper bokstaven ihop på kanten när bilen kör ikapp.
+- **Slutet**: kameran åker inte längs tåget. "Nu har vi sjungit från A till Ö" stannar i regnbågen med en lugn våg A → Ö. Vägen kommer tillbaka på "Bra jobbat!", och bilen kör upp för en stor backe och ut.
