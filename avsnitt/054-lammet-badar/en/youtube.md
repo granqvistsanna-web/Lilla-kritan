@@ -1,5 +1,7 @@
 # YouTube (engelska) – Avsnitt 054 Bath Time
 
+Uploaded 7 Dec 2026, scheduled 24 Dec 2026 09:00: https://youtu.be/T1L-EES9ZzI
+
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-054-en.mp4` (5:05). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Bath Time!", "5 min").
 
 En bilderbok utan sång (Little Animal Stories): Shanny berättar och lammet svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).

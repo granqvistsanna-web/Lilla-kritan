@@ -1,5 +1,7 @@
 # YouTube (engelska) – Avsnitt 066 The Mitten in the Book
 
+Uploaded 7 Dec 2026, scheduled 23 Dec 2026 17:00: https://youtu.be/4ZXdWgWP_9M
+
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-066-en.mp4` (5:35). Miniatyr: `thumbnail/miniatyr-bok-en.png` (Kritans bok, "Learn About Winter", "Mitten", ingen längd).
 
 En bilderbok utan sång (Little Animal Stories, Kritans bok, den uppfällbara boken som 062–065): Shanny berättar och kaninen svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).

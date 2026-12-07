@@ -1,5 +1,7 @@
 # YouTube (engelska) – Avsnitt 064 Winter in the Book
 
+Uploaded 7 Dec 2026, scheduled 23 Dec 2026 09:00: https://youtu.be/o01k6M3g4Dw
+
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-064-en.mp4` (6:08). Miniatyr: `thumbnail/miniatyr-bok-en.png` (Kritans bok, "Learn the Seasons", "Winter", snögubben bredvid kaninen, ingen längd).
 
 En bilderbok utan sång (Little Animal Stories, Kritans bok, den uppfällbara boken som 062, 063 och 065): Shanny berättar och kaninen svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).

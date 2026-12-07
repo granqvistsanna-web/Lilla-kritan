@@ -1,5 +1,7 @@
 # YouTube (engelska) – Avsnitt 056 Good Night with the Fox
 
+Uploaded 7 Dec 2026, scheduled 24 Dec 2026 17:00: https://youtu.be/g4KRWSyxbbM
+
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-056-en.mp4` (4:10, ombyggd 4 dec 2026 med stjärnor i nattfönstret). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Good Night!", "4 min").
 
 En bilderbok utan sång (Little Animal Stories): Shanny berättar och räven svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).
@@ -11,7 +13,7 @@ Kapitlen är uppmätta med whisper (ordtider) på den färdiga engelska filmen, 
 ## Titel
 
 ```
-Good Night with the Fox 🦊🧸 | Little Animal Stories – help the fox find the teddy bear | Tiny Crayon TV
+Good Night with the Fox 🦊🧸 | Little Animal Stories – help the fox find the teddy | Tiny Crayon TV
 ```
 
 ## Beskrivning

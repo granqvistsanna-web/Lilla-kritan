@@ -1,5 +1,7 @@
 # YouTube (engelska) – Avsnitt 058 Play Outside
 
+Uploaded 7 Dec 2026, scheduled 25 Dec 2026 09:00: https://youtu.be/hLTm1oIYtsU
+
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-058-en.mp4` (6:29,7). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Play Outside!", "6 min").
 
 **Klar 5 dec 2026, mätt på slutfilmen.** Titel, beskrivning och taggar är klara. Kapitlen är mätta på den slutrenderade filmen (QA 5 dec): scenens replikstarter (`window.LJUD` + 5,2 s intro), kontrollerade med whisper på korta klipp. Fyra kapitel flyttades från förhandsvisningens tider: 0:59 (pandans ledsna ljud, förut 0:56), 3:18 (bollen rullar iväg, förut 3:16), 4:51 (repliken börjar 4:51,98, förut 4:52) och 5:59 (förut 5:55).
@@ -13,7 +15,7 @@ Kapitlen är avrundade nedåt, minst 10 s per kapitel (introt *Little Animal Sto
 ## Titel
 
 ```
-Play Outside with the Panda 🐼⚽ | Little Animal Stories – help the panda find the ball | Tiny Crayon TV
+Play Outside with the Panda 🐼⚽ | Little Animal Stories – where did the ball go? | Tiny Crayon TV
 ```
 
 ## Beskrivning

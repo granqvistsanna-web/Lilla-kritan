@@ -1,5 +1,7 @@
 # YouTube (engelska) – Avsnitt 062 Summer in the Book
 
+Uploaded 7 Dec 2026, scheduled 22 Dec 2026 09:00: https://youtu.be/3Z_8BPFWIQg
+
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-062-en.mp4` (5:20). Miniatyr: `thumbnail/miniatyr-bok-en.png` (Kritans bok, "Learn the Seasons", "Summer", grodan med glassen, ingen längd).
 
 En bilderbok utan sång (Little Animal Stories, Kritans bok, den uppfällbara boken som 063–065): Shanny berättar och grodan svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).
@@ -11,7 +13,7 @@ Inga ljud kräver kredit (CC0, ElevenLabs eller egna enligt `assets/ljud/effekte
 ## Titel
 
 ```
-Summer in the Book ☀️🐸 | Little Animal Stories – ice cream, a splash and a sandcastle | Tiny Crayon TV
+Summer in the Book ☀️🐸 | Little Animal Stories – ice cream and a sandcastle | Tiny Crayon TV
 ```
 
 ## Beskrivning
