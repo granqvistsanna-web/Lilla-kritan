@@ -13234,5 +13234,12 @@
   "rendered": "2026-12-07 00:17 (Engelska M (förhandsvisning --snabb): mouse, moon, milk. Mössan blev ett glas mjölk (Sannas val), musen dricker, 'Mmm!', och somnar utan mössa. Shanny berättar, Clara säger 'Em!'. Svenska filmen orörd.)",
   "file": "produktion/youtube/alfabet/abc-m-recept-3/abc-m-recept-3-en.mp4",
   "status": "granska"
+ },
+ "ABC-k3-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-k3-en-1207-0550.mp4",
+  "duration": 286.9,
+  "rendered": "2026-12-07 05:50 (Engelska ABC K (förhandsvisning, --snabb): kitty (Katten Kaj), kazoo (ny Flow-bild, tagning 1) och kite (röda draken); grisen är den udda. Katten blåser i kazoon i stället för att blåsa ut ljuset, och draken flyger i stället för att kronan landar på huvudet. Shanny berättar, Clara säger 'Kay!'.)",
+  "file": "produktion/youtube/alfabet/abc-k-recept-3/abc-k-recept-3-en.mp4",
+  "status": "granska"
  }
 }
