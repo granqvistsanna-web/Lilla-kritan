@@ -140,8 +140,8 @@ const A_FRAM = [...A].sort((p, q) => q.z - p.z), B_BAK = [...BU].sort((p, q) => 
 A_FRAM.forEach((k, i) => k.ner = NER[0] + 0.1 + i * NER[1] / (A.length - 1));
 B_BAK.forEach((k, i) => k.upp = UPP_B[0] + i * UPP_B[1] / (BU.length - 1));
 // kaninen går in från kanten med riggens steg (som 064): fasen ur vägen, jämnt antal steg, mjuk start och stopp (Sanna 2026-12-07)
-const GA = [T4 + 0.5, T4 + 2.8], GX = [0.5, 0], FIG_A = [0.05, -0.12], FIG_B_Z = 0.12;
-const VINK = [T4 + 3.1, 2.0], FIG_UPP = UPP_B[0] + UPP_B[1];   // kaninen fälls upp på B sist, som korten, och går sedan inom bild
+const GA = [T4 + 1.9, T4 + 3.7], GX = [0.42, 0], FIG_A = [0.05, -0.12], FIG_B_Z = 0.12;
+const VINK = [T4 + 4.0, 2.0], FIG_UPP = UPP_B[0] + UPP_B[1];   // kaninen fälls upp på B sist, som korten, och går sedan inom bild
 const gaM = t => { const u = k01((t - GA[0]) / (GA[1] - GA[0])); return 0.15 * u + 0.85 * mjuk(u); };
 const GA_N = 2 * Math.max(2, Math.round(Math.abs(GX[1] - GX[0]) / 0.16));
 const FIG_TRYCK = duk(figur.material.map.image.width, figur.material.map.image.height), FIG_TRYCK_T = tex(FIG_TRYCK);
@@ -201,8 +201,7 @@ const VY = {
 const KAM = kamera(cam, VY, { blur: n => n === 'helhet' ? 0.003 : 0.006 }), { vy, glid } = KAM;
 vy(0, 'damm');
 glid(S('02'), 1.0, 'helhet');
-glid(UPP_B[0] - 0.1, 2.9, 'halv', v3((GX[0] + GX[1]) / 2, SIDA, FIG_B_Z));
-glid(GA[1] - 0.9, 1.4, 'halv', v3(GX[1], SIDA, FIG_B_Z));   // följer med henne in till mitten när hon stannar   // kameran glider in medan korten fälls upp (Sanna 2026-12-07)
+glid(UPP_B[0] - 0.1, 2.9, 'halv', v3(0.2, SIDA, FIG_B_Z));   // kameran stannar först (9,2 s), sedan går kaninen över en stilla bild; en zoom under gången fick henne att glida bakåt i bild (Sanna 2026-12-07)
 
 const VOL = f => /prassel/.test(f) ? 0.9 : /(pop|hopp-mjuk|landa-mjuk)/.test(f) ? 0.7 : 1.0;
 starta(RD, KAM.plan(DURATION), bildruta, { rost: 'ingen', vol: VOL, matta: ['skogsljud/skogsljud-1', 0.3], RIT: [] });

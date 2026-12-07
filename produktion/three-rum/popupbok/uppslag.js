@@ -264,7 +264,7 @@ export function djupskarpa({ R, scen, cam, W, H, PR }) {
   bokeh.materialDepth = null;
   const DJUP0 = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, blending: THREE.NoBlending }), bokehRender = bokeh.render.bind(bokeh);
   bokeh.render = (...a) => {
-    const byt = []; scen.traverse(o => { if (o.isMesh) { byt.push([o, o.material]); o.material = o.customDepthMaterial ?? DJUP0; } });
+    const byt = []; scen.traverse(o => { if (o.isMesh) { byt.push([o, o.material]); o.material = o.customDepthMaterial ?? o.parent?.customDepthMaterial ?? DJUP0; } });   // kortens baksidor (barn) i kortets form: annars blev hela rektangeln skarp runt figuren (vand-prov, Sanna 2026-12-07: "jagged cut")
     const bg = scen.background; scen.background = null; bokehRender(...a); scen.background = bg;
     for (const [o, m] of byt) o.material = m;
   };
