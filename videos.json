@@ -1999,9 +1999,11 @@
   "duration": 25.1,
   "rendered": "2026-11-28 18:34 (flaggan vajar på slutet)",
   "file": "produktion/youtube/shorts/gissa/arstider/blomma/blomma-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Gissa årstider: blomma",
-  "approved": 1796068977565
+  "approved": 1796068977565,
+  "publish": "2026-12-25 12:00",
+  "youtube": "https://youtube.com/shorts/l4e5wzODy3g"
  },
  "GA-fagel": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/GA-fagel-1205-1410.mp4",
