@@ -101,18 +101,18 @@ Filmerna ligger i `frukost/<ord>/<ord>-liggande.mp4` (1920×1080, liggande som F
 
 ## Årstiderna · Seasons
 
-Stående Shorts (`arstider/<ord>/<ord>-staende.mp4`, engelska `-staende-en.mp4`), inga 16:9-miniatyrer (Sanna 2026-12-05: bara Shorts). Engelska spellista `Guess the Drawing – Seasons`. Svenska texter saknas än.
+Stående Shorts (`arstider/<ord>/<ord>-staende.mp4`, engelska `-staende-en.mp4`), inga 16:9-miniatyrer (Sanna 2026-12-05: bara Shorts). Engelska spellista `Guess the Drawing – Seasons`. Svenska texter för snögubbe, blomma, glass och löv skrivna 7 dec 2026 (de fyra som är godkända på svenska), övriga saknas än.
 
 | Short | Emoji | Svenska | English |
 |---|---|---|---|
-| snogubbe | ⛄ | — | Titel `Can you guess? ⛄ \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a big round ball, then a smaller one with three buttons … what do you think it is? Guess in the pause, then watch it jump in the snow!` |
+| snogubbe | ⛄ | Titel `Vad ritar kritan? ⛄ \| Gissa teckningen \| lilla kritan`. `Kritan ritar en stor rund boll och sedan en mindre med tre knappar … vad blir det? Gissa i pausen, och se den hoppa i snön!` | Titel `Can you guess? ⛄ \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a big round ball, then a smaller one with three buttons … what do you think it is? Guess in the pause, then watch it jump in the snow!` |
 | pulka | 🛷 | — | Titel `Can you guess? 🛷 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a red seat on two short legs … what do you think it is? Guess in the pause, then wheee, off it slides through the snow!` |
-| blomma | 🌷 | — | Titel `Can you guess? 🌷 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a green stem and two leaves … what do you think it is? Guess in the pause, then watch it dance in the breeze!` |
+| blomma | 🌷 | Titel `Vad ritar kritan? 🌷 \| Gissa teckningen \| lilla kritan`. `Kritan ritar en grön stjälk och två blad … vad blir det? Gissa i pausen, och se den dansa i vinden!` | Titel `Can you guess? 🌷 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a green stem and two leaves … what do you think it is? Guess in the pause, then watch it dance in the breeze!` |
 | fagel | 🐦 | — | Titel `Can you guess? 🐦 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a round red ball with a tail and two thin legs … what do you think it is? Guess in the pause, then watch it hop and fly away!` |
 | sol | ☀️ | — | Titel `Can you guess? ☀️ \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a round ring and colors it yellow … what do you think it is? Guess in the pause, then watch it twinkle!` |
-| glass | 🍦 | — | Titel `Can you guess? 🍦 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a pointy shape with a crisscross pattern … what do you think it is? Guess in the pause, then watch it hop away!` |
+| glass | 🍦 | Titel `Vad ritar kritan? 🍦 \| Gissa teckningen \| lilla kritan`. `Kritan ritar en spetsig form med rutmönster … vad blir det? Gissa i pausen, och se den skutta iväg!` | Titel `Can you guess? 🍦 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a pointy shape with a crisscross pattern … what do you think it is? Guess in the pause, then watch it hop away!` |
 | apple | 🍎 | — | Titel `Can you guess? 🍎 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a round shape with a dip at the top and colors it red … what do you think it is? Guess in the pause, then watch it bounce away!` |
-| lov | 🍂 | — | Titel `Can you guess? 🍂 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a little stick with lines branching out … what do you think it is? Guess in the pause, then watch it float down, down, down!` |
+| lov | 🍂 | Titel `Vad ritar kritan? 🍂 \| Gissa teckningen \| lilla kritan`. `Kritan ritar en liten pinne med streck som grenar sig … vad blir det? Gissa i pausen, och se det singla ner, ner, ner!` | Titel `Can you guess? 🍂 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a little stick with lines branching out … what do you think it is? Guess in the pause, then watch it float down, down, down!` |
 
 ## Uppladdade
 
@@ -171,3 +171,8 @@ Stående Shorts (`arstider/<ord>/<ord>-staende.mp4`, engelska `-staende-en.mp4`)
 | bi | svenska (Lilla Kritan) | https://youtube.com/shorts/fgFZBKJGBG8 | 11 nov 2026 |
 | igelkott | svenska (Lilla Kritan) | https://youtube.com/shorts/FB6CIsvYr_s | 11 nov 2026 |
 | ekorre | svenska (Lilla Kritan) | https://youtube.com/shorts/FjpWmV9kaMU | 11 nov 2026 |
+
+| snogubbe (årstider) | svenska (Lilla Kritan) | https://youtube.com/shorts/hKHsmw5bAwc | 21 dec 2026 12:00 (schemalagd 7 dec, spellista Korta klipp) |
+| glass (årstider) | svenska (Lilla Kritan) | https://youtube.com/shorts/MkwvWkvJdrk | 23 dec 2026 12:00 (schemalagd 7 dec, spellista Korta klipp) |
+| blomma (årstider) | svenska (Lilla Kritan) | https://youtube.com/shorts/l4e5wzODy3g | 25 dec 2026 12:00 (schemalagd 7 dec, spellista Korta klipp) |
+| lov (årstider) | svenska (Lilla Kritan) | https://youtube.com/shorts/maV9eOFXoMw | 26 dec 2026 12:00 (schemalagd 7 dec, spellista Korta klipp) |
