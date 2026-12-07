@@ -18609,9 +18609,10 @@
   "sec": 107,
   "tags": [],
   "note": "polish transition page turning",
-  "fixed": false,
+  "fixed": true,
   "at": 1796672165191,
-  "render": "2026-12-07 20:09 (Fix 5: En bok! / Titta, en bondgård!, grisen vill ha fler äpplen (trädet vickar, äpplena faller och rullar till grisen, regn av äpplen), hönan lägger tre ägg och tre kycklingar kläcks med skalet som hatt)"
+  "render": "2026-12-07 20:09 (Fix 5: En bok! / Titta, en bondgård!, grisen vill ha fler äpplen (trädet vickar, äpplena faller och rullar till grisen, regn av äpplen), hönan lägger tre ägg och tre kycklingar kläcks med skalet som hatt)",
+  "fixedAt": 1796677182881
  },
  "o9h33fr1nnmxdo8972": {
   "ep": "075",
