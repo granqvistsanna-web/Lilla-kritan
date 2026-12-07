@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""Riggar ett runt djur på fyra ben (Sanna 2026-12-07: "one round body, one head and ears, legs tail eyes cheeks
+mouth in code"). EN Flow-bild per djur: ett dockark med fyra bitar – en klotrund kropp, huvudet utan öron och ansikte,
+två öron med lång rot. Allt annat (ben, svans, ögon, kinder, mun) görs i kod. Ingen tagning att passa mot:
+delarna läggs efter några få mått, satta efter Sannas förlagor (ko-rund, gris-rund).
+
+  python3 verktyg/djur_rund.py <mapp> <namn>
+
+<mapp>/rund-spec.json (mått i kroppens radie R från klotets mitt, eller som andel av huvudets ruta):
+  {"ark": "dockark.jpeg",
+   "kropp_hojd": 0.85,                                 klotets höjd/bredd (<1 grundare mage)
+   "huvud": {"hojd": 0.7, "plats": [-0.77, -0.6]},     huvudets höjd (andel av klotets höjd), mitt (i R från klotets mitt)
+   "nacke": [0.75, 0.85],                              huvudets vridpunkt (andel av huvudets ruta)
+   "oron": [{"plats": [0.12, 0.3], "vrid": 60, "skala": 0.45}, {...}],   örats rotände här (andel av huvudets ruta),
+                                                        vridet (grader, moturs), höjd = skala × huvudets höjd; bakom huvudet
+   "oga": [[fx, fy, r], [fx, fy, r]], "kinder": [[fx, fy, r], ...], "mun": [fx, fy, bredd]   (andel av huvudets bredd)
+   "kind_farg": "#EE8C95",
+   "ben": {"farg": "#E9D9BC", "klov": "#4A3328", "langd": 0.2, "bredd": 0.19},             i R
+   "svans": {"sort": "tofs" | "knorr" | "bild" (+ "fil", "fäste" i bilden, "skala", "vrid"), "farg": "...", "tofs": "#2E2A28", "vinkel": -15, "storlek": 1}}
+Skriver cut/<namn>-*.png, <namn>-rigg.json (samma form som docka_fyra.py + kodben.py läser i 075:s djurRigg,
+plus "kinder" och "kind_farg") och prov.jpg (vila, gå med lyfta diagonala benpar, äta med sänkt huvud).
+"""
+import json, sys
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy import ndimage
+sys.path.insert(0, str(Path(__file__).parent))
+import tunn_kant
+
+mapp, namn = Path(sys.argv[1]), sys.argv[2]
+S = json.load(open(mapp / 'rund-spec.json'))
+(mapp / 'cut').mkdir(exist_ok=True)
+rng = np.random.default_rng(7)
+hex_ = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], float)
+
+# ---- bitarna på arket: störst = kropp, sedan huvud, de två minsta = öron (vänster, höger)
+J = np.asarray(Image.open(mapp / S['ark']).convert('RGB'))
+gra = (J.max(2).astype(int) - J.min(2) < 14) & (J.min(2) > 150)     # grå skugga under bitarna bort
+fyll = ndimage.binary_fill_holes(ndimage.binary_closing((J.min(2) < 228) & ~gra, iterations=3))
+lab, n = ndimage.label(ndimage.binary_opening(fyll, iterations=2))
+stl = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1)); ids = 1 + np.argsort(-stl)[:4]
+bit = {}
+for d, i in zip(['body', 'huvud', 'ora', 'ora_'], ids):
+    r = ndimage.find_objects(lab)[i - 1]; a = np.dstack([J[r], (lab[r] == i) * 255]).astype(np.uint8)
+    bit[d] = (a, r[1].start)
+oron = sorted([bit.pop('ora'), bit.pop('ora_')], key=lambda b: b[1])
+bit = {k: v[0] for k, v in bit.items()}; bit['ora-1'], bit['ora-2'] = oron[0][0], oron[1][0]
+
+# ---- mått: klotet D = 600 px i en arbetsruta, allt räknas därifrån och skalas in i 1024 med fötterna på y = 960
+D = 600.0; R = D / 2
+kb = bit['body']; ks = D / kb.shape[0]; KH = S.get('kropp_hojd', 1.0)   # <1: klotet trycks ihop uppifrån (grundare mage)
+hb = bit['huvud']; hs = S['huvud']['hojd'] * D / hb.shape[0]
+ben = S['ben']; BL, BB = ben.get('langd', 0.2) * R, ben.get('bredd', 0.19) * R
+hw, hh = hb.shape[1] * hs, hb.shape[0] * hs
+hcx, hcy = S['huvud']['plats'][0] * R, S['huvud']['plats'][1] * R       # huvudets mitt, klotets mitt = (0, 0)
+kw = kb.shape[1] * ks
+x0 = min(-kw / 2, hcx - hw / 2); x1 = max(kw / 2, R * 1.25); y0 = min(-R, hcy - hh / 2) - 0.12 * D; y1 = R * (2 * KH - 1) + BL
+SKL = min(1.0, 900 / (y1 - y0), 960 / (x1 - x0))
+OX = 512 - SKL * (x0 + x1) / 2; OY = 960 - SKL * y1
+P = lambda x, y: (OX + SKL * x, OY + SKL * y)                              # arbetsruta → riggens 1024
+H0 = P(hcx - hw / 2, hcy - hh / 2); HW, HH = hw * SKL, hh * SKL          # huvudets ruta i riggen
+hp = lambda fx, fy: (H0[0] + fx * HW, H0[1] + fy * HH)
+Rr = R * SKL; KC = P(0, 0)
+
+
+def duk(a, skala, mitt, vrid=0, fast=None):
+    """bit → 1024-duk, skalad, med 'fast' (bitens egna px, standard mitten) på 'mitt'."""
+    im = Image.fromarray(a); fx, fy = fast if fast else (im.width / 2, im.height / 2)
+    if vrid:
+        w, h = im.width, im.height
+        st = Image.new('RGBA', (w * 3, h * 3)); st.paste(im, (w, h))
+        im = st.rotate(vrid, center=(w + fx, h + fy), resample=Image.BICUBIC); fx, fy = fx + w, fy + h
+    sx, sy = skala if isinstance(skala, tuple) else (skala, skala)
+    im = im.resize((max(1, round(im.width * sx)), max(1, round(im.height * sy))), Image.LANCZOS)
+    ut = Image.new('RGBA', (1024, 1024)); ut.paste(im, (round(mitt[0] - fx * sx), round(mitt[1] - fy * sy)), im)
+    a = np.asarray(ut).copy(); a[a[..., 3] == 0, :3] = 255
+    return a
+
+
+def kant(a, n=10, utan=None):
+    rgb, al = tunn_kant.ny_alfa(a, n)
+    lb, k = ndimage.label(al > 0.08)
+    if k > 1: al = al * (lb == np.bincount(lb[lb > 0]).argmax())
+    if utan is not None:   # kanten tonas bort mjukt (ingen trappa där den slutar)
+        m = ndimage.gaussian_filter(utan.astype(float), 2); al = np.where(tunn_kant.fyllning(a), al, al * (1 - np.clip(m * 2, 0, 1)))
+    return np.dstack([rgb, (al * 255).astype(np.uint8)])
+
+
+B = {}
+B['body'] = kant(duk(kb, (ks * SKL, ks * SKL * KH), P(0, -R * (1 - KH))))
+B['huvud'] = kant(duk(hb, hs * SKL, P(hcx, hcy)))   # vit kant runt hela huvudet, även mot kroppen (Sanna 2026-12-07)
+rigg = {'huvud': {'fil': f'cut/{namn}-huvud.png', 'vridpunkt': [round(v) for v in hp(*S['nacke'])]}}
+for i, o in enumerate(S['oron'], 1):
+    a = bit[f'ora-{i}']; ys, xs = np.nonzero(a[..., 3])
+    rot = (xs[ys > ys.max() - 6].mean(), ys.max() - 0.12 * a.shape[0])   # rotänden: nedersta punkten, lite in
+    p = [round(v) for v in hp(*o['plats'])]
+    B[f'ora-{i}'] = kant(duk(a, o.get('skala', 0.45) * HH / a.shape[0], p, o.get('vrid', 0), rot))
+    rigg[f'ora-{i}'] = {'fil': f'cut/{namn}-ora-{i}.png', 'vridpunkt': p}
+
+# ---- ben och svans i kod (samma kritstil som kodben.py)
+SS = 3
+def krita(mask, farg, mork=1.0):
+    f = hex_(farg) * mork
+    k = ndimage.gaussian_filter(rng.normal(0, 1, mask.shape), 0.7) * 5 + ndimage.gaussian_filter(rng.normal(0, 1, mask.shape), [1, 6]) * 14
+    rgb = np.clip(f[None, None] + k[..., None], 0, 255)
+    tjock = ndimage.distance_transform_edt(mask).max()
+    e = mask & ~ndimage.binary_erosion(mask, iterations=max(1, min(4, round(tjock / 3))))   # smala delar: smal kant
+    return rgb * (1 - 0.22 * (ndimage.gaussian_filter(e.astype(float), 1.5) * mask)[..., None])
+
+
+def kodbit(lager, n=10):
+    rgb = np.full((1024, 1024, 3), 255.0); stor = np.zeros((1024 * SS,) * 2, bool)
+    for L, farg, mork in lager:
+        L = np.asarray(L) > 127; stor |= L
+        m = L.reshape(1024, SS, 1024, SS).mean((1, 3))
+        rgb = rgb * (1 - m[..., None]) + krita(m > 0.5, farg, mork) * m[..., None]
+    al = (ndimage.distance_transform_edt(~stor) / SS <= n).reshape(1024, SS, 1024, SS).mean((1, 3))
+    return np.dstack([rgb.clip(0, 255), al * 255]).astype(np.uint8)
+
+
+s = lambda *p: [q * SS for q in p]
+for nr, f in {3: -0.50, 4: -0.28, 1: 0.24, 2: 0.46}.items():   # udda = bortre (mörkare, lite högre), 1–2 bak, 3–4 fram
+    x = KC[0] + f * Rr; nere = KC[1] - Rr * (1 - KH) + Rr * KH * np.sqrt(1 - f * f)            # klotets underkant vid x
+    fot = 960 - (14 if nr % 2 else 0); b = BB * SKL; mork = 0.86 if nr % 2 else 1
+    L, Hh = Image.new('L', (1024 * SS,) * 2), Image.new('L', (1024 * SS,) * 2)
+    ImageDraw.Draw(L).rounded_rectangle(s(x - b / 2, nere - 0.35 * Rr, x + b / 2, fot), radius=b / 2 * SS, fill=255)
+    kh = b * 0.42; e = ImageDraw.Draw(Hh)
+    e.rounded_rectangle(s(x - b / 2 - 3, fot - kh, x + b / 2 + 3, fot), radius=b * 0.28 * SS, fill=255)
+    e.rectangle(s(x - b / 2 - 3, fot - kh, x + b / 2 + 3, fot - kh + b * 0.2), fill=255)
+    B[f'ben-{nr}'] = kodbit([(L, ben['farg'], mork), (Hh, ben['klov'], mork)])
+    rigg[f'ben-{nr}'] = {'fil': f'cut/{namn}-ben-{nr}.png', 'vridpunkt': [round(x), fot]}
+
+sv = S.get('svans')
+if sv and sv['sort'] == 'bild':   # målad svans (grisens knorr från 075:s första gris), roten bakom kroppen
+    a = np.radians(sv.get('vinkel', -15)); ut = np.array([np.cos(a), np.sin(a)])
+    rot = np.array([KC[0] + 0.9 * Rr * ut[0], KC[1] - Rr * (1 - KH) + 0.9 * Rr * KH * ut[1]])
+    im = Image.open(mapp / sv['fil']).convert('RGBA'); b = im.getbbox(); fx, fy = sv['fäste']
+    B['svans'] = duk(np.asarray(im.crop(b)), sv.get('skala', 1) * Rr / 300, rot, sv.get('vrid', 0), (fx - b[0], fy - b[1]))
+    rigg['svans'] = {'fil': f'cut/{namn}-svans.png', 'vridpunkt': [round(v) for v in rot]}
+elif sv:
+    a = np.radians(sv.get('vinkel', -15)); ut = np.array([np.cos(a), np.sin(a)])
+    rot = np.array([KC[0] + 0.86 * Rr * ut[0], KC[1] - Rr * (1 - KH) + 0.86 * Rr * KH * ut[1]])                                    # roten inne i kroppen: svansen ligger bakom
+    g_ = sv.get('storlek', 1); w = sv.get('bredd', 0.045) * Rr * g_; L, T = Image.new('L', (1024 * SS,) * 2), Image.new('L', (1024 * SS,) * 2)
+    if sv['sort'] == 'knorr':   # roten ut ur kroppen, sedan en öppen, rund slinga spiral (1,1 varv) utanför kroppen
+        r0 = 0.085 * g_ * Rr; nor = np.array([-ut[1], ut[0]]); ut_ = rot + ut * 0.26 * g_ * Rr
+        v = np.linspace(0, 2.2 * np.pi, 220); r_ = r0 * (1 - 0.55 * v / (2.2 * np.pi))   # spiral: inre varvet syns innanför
+        mitt = ut_ + ut * r0   # slingan ligger utanför kroppen
+        kurva = np.vstack([np.linspace(rot, ut_, 20, endpoint=False), mitt + (-ut[None] * np.cos(v)[:, None] - nor[None] * np.sin(v)[:, None]) * r_[:, None]])
+    else:                       # hänger: ut och ner i en båge
+
+        u = np.linspace(0, 1, 60)[:, None]
+        kurva = rot + ut[None] * 0.34 * Rr * u + np.array([0.04, 1])[None] * 0.55 * Rr * u ** 1.6
+    d = ImageDraw.Draw(L)   # en rund pensel tätt längs kurvan: jämna kanter, smalnar lite mot spetsen
+    tat = np.concatenate([np.linspace(p, q, max(2, int(np.hypot(*(q - p)) * 2)), endpoint=False) for p, q in zip(kurva, kurva[1:])] + [kurva[-1:]])
+    for j, p in enumerate(tat):
+        r = w / 2 * (1 - 0.25 * j / len(tat)); d.ellipse([*((p - r) * SS), *((p + r) * SS)], fill=255)
+    lag = [(L, sv['farg'], 1)]
+    if sv['sort'] == 'tofs':    # en droppe längs svansens riktning
+        x, y = kurva[-1]; rt = 0.075 * Rr; dx, dy = (kurva[-1] - kurva[-5]) / np.hypot(*(kurva[-1] - kurva[-5]))
+        a_ = np.linspace(0, 2 * np.pi, 72); lx = rt * (1 - np.cos(a_)) * 0.95; ly = rt * 0.62 * np.sin(a_) * (1 - 0.35 * (1 - np.cos(a_)) / 2) ** 1.5
+        ImageDraw.Draw(T).polygon([((x + dx * p - dy * q) * SS, (y + dy * p + dx * q) * SS) for p, q in zip(lx, ly)], fill=255)
+        lag.append((T, sv.get('tofs', '#2E2A28'), 1))
+    B['svans'] = kodbit(lag, 8 if sv['sort'] == 'tofs' else 5); rigg['svans'] = {'fil': f'cut/{namn}-svans.png', 'vridpunkt': [round(v) for v in rot]}
+
+for k, a in B.items(): Image.fromarray(a).save(mapp / 'cut' / f'{namn}-{k}.png', optimize=True)
+lager = ['svans'] * ('svans' in B) + ['ben-1', 'ben-3', 'ben-2', 'ben-4', 'body', 'ora-1', 'ora-2', 'huvud']
+pp = lambda L: [[*(round(v) for v in hp(fx, fy)), round(r * HW)] for fx, fy, r in L]
+R_ = {'storlek': 1024, 'kropp': f'cut/{namn}-body.png', 'lager': lager, 'delar': rigg,
+      'oga': pp(S['oga']), 'mun': pp([S['mun']])[0], 'kinder': pp(S.get('kinder', [])), 'kind_farg': S.get('kind_farg', '#E98A8A')}
+json.dump(R_, open(mapp / f'{namn}-rigg.json', 'w'), indent=1, ensure_ascii=False)
+
+
+# ---- prov: vila, gå (diagonala benpar lyfta), äta (huvudet sänkt). Ansiktet ritas som i 075:s djurRigg.
+def ansikte(ut, st, hvp):
+    d = ImageDraw.Draw(ut, 'RGBA'); g = np.radians(st.get('huvud', 0)); ned = st.get('ned', 0)
+    def t(x, y):
+        dx, dy = x - hvp[0], y - hvp[1]
+        return hvp[0] + dx * np.cos(g) - dy * np.sin(g), hvp[1] + dx * np.sin(g) + dy * np.cos(g) + ned
+    kf = hex_(R_['kind_farg']).astype(int)
+    for x, y, r in R_['kinder']:
+        x, y = t(x, y)
+        for i in range(12, 0, -1): q = r * i / 12; d.ellipse([x - q, y - q * 0.8, x + q, y + q * 0.8], fill=(*kf, 22))
+    for x, y, r in R_['oga']:
+        x, y = t(x, y); d.ellipse([x - r, y - r * 1.12, x + r, y + r * 1.12], fill=(43, 37, 35))
+        d.ellipse([x - r * 0.67, y - r * 0.72, x - r * 0.03, y - r * 0.08], fill=(255, 255, 255, 215))
+    mx, my, w = R_['mun']; o = st.get('mun', 0)
+    a, b, c = t(mx - w / 2, my - 3), t(mx, my + 6 + o * 1.6), t(mx + w / 2, my - 3)
+    kur = [((1 - u) ** 2 * a[0] + 2 * u * (1 - u) * b[0] + u * u * c[0], (1 - u) ** 2 * a[1] + 2 * u * (1 - u) * b[1] + u * u * c[1]) for u in np.linspace(0, 1, 20)]
+    if o: d.polygon(kur, fill=(90, 46, 20))
+    d.line(kur, fill=(90, 46, 20), width=5, joint='curve')
+
+
+def bygg(st):
+    ut = Image.new('RGBA', (1024, 1024), (205, 232, 168, 255)); hvp = rigg['huvud']['vridpunkt']
+    for k in lager:
+        im = Image.fromarray(B[k])
+        if k.startswith('ben') and st.get(k): im = im.transform(im.size, Image.AFFINE, (1, 0, 0, 0, 1, st[k]), resample=Image.BICUBIC)
+        if k == 'svans' and st.get('svans'): im = im.rotate(st['svans'], center=tuple(rigg['svans']['vridpunkt']), resample=Image.BICUBIC)
+        if k.startswith('ora') or k == 'huvud':
+            if k.startswith('ora') and st.get(k): im = im.rotate(st[k], center=tuple(rigg[k]['vridpunkt']), resample=Image.BICUBIC)
+            im = im.rotate(-st.get('huvud', 0), center=tuple(hvp), resample=Image.BICUBIC, translate=(0, st.get('ned', 0)))
+        ut.alpha_composite(im)
+        if k == 'huvud': ansikte(ut, st, hvp)
+    return ut.convert('RGB')
+
+
+lagen = [bygg({}), bygg({'ben-1': -26, 'ben-4': -26, 'svans': 12, 'ora-1': 8, 'ora-2': -8, 'huvud': -3}),
+         bygg({'ned': 0.1 * Rr, 'huvud': 6, 'mun': 8, 'ora-1': -6, 'ora-2': 6, 'svans': -8})]
+prov = Image.new('RGB', (3072, 1024)); [prov.paste(p, (i * 1024, 0)) for i, p in enumerate(lagen)]
+prov.resize((1536, 512)).save(mapp / 'prov.jpg', quality=88)
+print(json.dumps({'skala': round(SKL, 3), **{k: v['vridpunkt'] for k, v in rigg.items()}}))

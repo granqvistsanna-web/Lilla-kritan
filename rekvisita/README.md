@@ -304,8 +304,8 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Ladugården | [ladugard.md](ladugard.md) | 075 |
 | Hötussen | [hotuss.md](hotuss.md) | 075 |
 | Äppelskrutten | [appelskrutt.md](appelskrutt.md) | 075 |
-| Kon (fyra ben, trekvart) | [ko-fyra.md](ko-fyra.md) | 075 |
-| Grisen (fyra ben, trekvart) | [gris-fyra.md](gris-fyra.md) | 075 |
+| Kon (fyra ben, rund) | [ko-fyra.md](ko-fyra.md) | 075 |
+| Grisen (fyra ben, rund) | [gris-fyra.md](gris-fyra.md) | 075 |
 | Lammet (fyra ben, trekvart) | [lamm-fyra.md](lamm-fyra.md) | 075 |
 | Hönan (trekvart) | [hona-fyra.md](hona-fyra.md) | 075 |
 | Kycklingen (trekvart) | [kyckling-tre.md](kyckling-tre.md) | 075 |

@@ -1,0 +1,90 @@
+{
+  "storlek": 1024,
+  "kropp": "cut/gris-body.png",
+  "lager": [
+    "svans",
+    "ben-1",
+    "ben-3",
+    "ben-2",
+    "ben-4",
+    "body",
+    "ora-1",
+    "ora-2",
+    "huvud"
+  ],
+  "delar": {
+    "huvud": {
+      "fil": "cut/gris-huvud.png",
+      "vridpunkt": [
+        347,
+        500
+      ]
+    },
+    "ora-1": {
+      "fil": "cut/gris-ora-1.png",
+      "vridpunkt": [
+        195,
+        328
+      ]
+    },
+    "ora-2": {
+      "fil": "cut/gris-ora-2.png",
+      "vridpunkt": [
+        540,
+        330
+      ]
+    },
+    "ben-1": {
+      "fil": "cut/gris-ben-1.png",
+      "vridpunkt": [
+        690,
+        662
+      ]
+    },
+    "ben-2": {
+      "fil": "cut/gris-ben-2.png",
+      "vridpunkt": [
+        805,
+        632
+      ]
+    },
+    "ben-3": {
+      "fil": "cut/gris-ben-3.png",
+      "vridpunkt": [
+        358,
+        662
+      ]
+    },
+    "ben-4": {
+      "fil": "cut/gris-ben-4.png",
+      "vridpunkt": [
+        525,
+        694
+      ]
+    },
+    "svans": {
+      "fil": "cut/gris-svans.png",
+      "vridpunkt": [
+        892,
+        368
+      ]
+    }
+  },
+  "oga": [
+    [
+      268,
+      425,
+      14
+    ],
+    [
+      410,
+      425,
+      14
+    ]
+  ],
+  "mun": [
+    338,
+    618,
+    40
+  ]
+}

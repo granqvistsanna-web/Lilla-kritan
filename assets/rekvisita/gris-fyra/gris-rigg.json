@@ -1,90 +1,103 @@
 {
-  "storlek": 1024,
-  "kropp": "cut/gris-body.png",
-  "lager": [
-    "svans",
-    "ben-1",
-    "ben-3",
-    "ben-2",
-    "ben-4",
-    "body",
-    "ora-1",
-    "ora-2",
-    "huvud"
-  ],
-  "delar": {
-    "huvud": {
-      "fil": "cut/gris-huvud.png",
-      "vridpunkt": [
-        347,
-        500
-      ]
-    },
-    "ora-1": {
-      "fil": "cut/gris-ora-1.png",
-      "vridpunkt": [
-        195,
-        328
-      ]
-    },
-    "ora-2": {
-      "fil": "cut/gris-ora-2.png",
-      "vridpunkt": [
-        540,
-        330
-      ]
-    },
-    "ben-1": {
-      "fil": "cut/gris-ben-1.png",
-      "vridpunkt": [
-        690,
-        662
-      ]
-    },
-    "ben-2": {
-      "fil": "cut/gris-ben-2.png",
-      "vridpunkt": [
-        805,
-        632
-      ]
-    },
-    "ben-3": {
-      "fil": "cut/gris-ben-3.png",
-      "vridpunkt": [
-        358,
-        662
-      ]
-    },
-    "ben-4": {
-      "fil": "cut/gris-ben-4.png",
-      "vridpunkt": [
-        525,
-        694
-      ]
-    },
-    "svans": {
-      "fil": "cut/gris-svans.png",
-      "vridpunkt": [
-        892,
-        368
-      ]
-    }
+ "storlek": 1024,
+ "kropp": "cut/gris-body.png",
+ "lager": [
+  "svans",
+  "ben-1",
+  "ben-3",
+  "ben-2",
+  "ben-4",
+  "body",
+  "ora-1",
+  "ora-2",
+  "huvud"
+ ],
+ "delar": {
+  "huvud": {
+   "fil": "cut/gris-huvud.png",
+   "vridpunkt": [
+    438,
+    692
+   ]
   },
-  "oga": [
-    [
-      268,
-      425,
-      14
-    ],
-    [
-      410,
-      425,
-      14
-    ]
-  ],
-  "mun": [
-    338,
+  "ora-1": {
+   "fil": "cut/gris-ora-1.png",
+   "vridpunkt": [
+    211,
+    479
+   ]
+  },
+  "ora-2": {
+   "fil": "cut/gris-ora-2.png",
+   "vridpunkt": [
+    443,
+    479
+   ]
+  },
+  "ben-3": {
+   "fil": "cut/gris-ben-3.png",
+   "vridpunkt": [
+    396,
+    946
+   ]
+  },
+  "ben-4": {
+   "fil": "cut/gris-ben-4.png",
+   "vridpunkt": [
+    462,
+    960
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/gris-ben-1.png",
+   "vridpunkt": [
     618,
-    40
+    946
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/gris-ben-2.png",
+   "vridpunkt": [
+    684,
+    960
+   ]
+  },
+  "svans": {
+   "fil": "cut/gris-svans.png",
+   "vridpunkt": [
+    784,
+    516
+   ]
+  }
+ },
+ "oga": [
+  [
+   251,
+   530,
+   19
+  ],
+  [
+   402,
+   530,
+   19
   ]
+ ],
+ "mun": [
+  327,
+  700,
+  45
+ ],
+ "kinder": [
+  [
+   170,
+   598,
+   40
+  ],
+  [
+   483,
+   598,
+   40
+  ]
+ ],
+ "kind_farg": "#E57A80"
 }
