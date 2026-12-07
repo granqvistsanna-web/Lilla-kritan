@@ -12951,11 +12951,12 @@
   "youtube": "https://youtu.be/TUEx0DuWcqM"
  },
  "075": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/075-1207-2158.mp4",
-  "duration": 385.9,
-  "rendered": "2026-12-07 21:59 (Fix 6: alla 19 punkter från 7/12 + en räkning (äggen), kornen ur fröpåsen, hattarna skakas av, fnisset före vändningen. Ny replik: 'Titta, alla djuren!')",
-  "file": "film/forhandsvisning-075-fix6.mp4",
-  "status": "granska"
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/075-1207-2327.mp4",
+  "duration": 402.5,
+  "rendered": "2026-12-07 23:27 (19 punkter: skottkärran framför leo, tre äpplen, hö sedan morot, ba-ba-ba, säcken, ägg 1 2 3, bordet)",
+  "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/forhandsvisning-075-fix7.mp4",
+  "status": "granska",
+  "name": "Fix 7"
  },
  "ABC-l3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-l3-en-1206-2150.mp4",
