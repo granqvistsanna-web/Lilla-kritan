@@ -12886,8 +12886,10 @@
   "duration": 344.8,
   "rendered": "2026-12-06 12:54 (--snabb: engelska (Shanny), Little Animal Stories-intro, 5:45)",
   "file": "avsnitt/047-katten-aker-buss/film/avsnitt-047-en.mp4",
-  "status": "klar",
-  "approved": 1796674682618
+  "status": "schemalagd",
+  "approved": 1796674682618,
+  "publish": "2026-12-21 09:00",
+  "youtube": "https://youtu.be/0yuDZ004Sqg"
  },
  "074-farger": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/074-farger-1206-2343.mp4",
