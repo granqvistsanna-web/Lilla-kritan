@@ -381,6 +381,8 @@ export function kamera(cam, vyerna, { blur, lyft = () => 0, fovGlid = false }) {
       VYER.push({ t: t + S.aka[1], mot: 'pOmslag', fran: omL, till: [omL[0] + 1, omL[1] * 0.97, omL[2] * 0.97, omL[3], omL[4]], fov: f.fov, mal: C, blur: 0.003, rorelse: 'push' });
       IRIS = { t, C };
     },
+    // kritirisen sluter sig runt C från t (prov ?slut=ut: figuren vinkar framför den stängda boken, Sanna 2026-12-06)
+    irisVid(t, C) { IRIS = { t: t - SLUTET.iris[0], C }; },
     plan(langd) { LANGD = langd; VYER.sort((a, b) => a.t - b.t); const pk = kameraplan({ cam, canvas: $('bild'), platser, vyer: VYER, langd });
       const pk2 = fovGlid ? { ...pk, rita: (t, bild) => pk.rita(t, () => { fovJustera(t); return bild(); }) } : pk;
       return IRIS ? { ...pk2, rita: async (t, bild) => { const r = await pk2.rita(t, bild); kritiris(t - IRIS.t, IRIS.C, cam, t); return r; } } : pk2; } };

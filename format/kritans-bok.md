@@ -280,6 +280,25 @@ Det här syntes när de fyra förhandsvisningarna lades bredvid varandra. Pröva
 - **Stam utan krona.** I närbilder på saker på marken bredvid ett högt kort (063:s ekollon och svamp) fyller en avklippt stam övre delen av bilden. Förslag: flytta kameran i sidled eller ge kortet mer oskärpa. Med låg kamera är det regel att välja mellanstora träd (se *Uppslaget*).
 - **Papperskorn över bilden.** Bokfilmerna har inget papperskorn över hela bilden, som julkalendern får i masteringen (0,45). Pröva det i `film/satt-ihop.sh`, inte i scenen.
 
+### Från en annan popup-boksång (studerad 2026-12-06, inte beslutat av Sanna)
+
+En svensk barnsång på YouTube (2:50, en tandborstningssång) berättas i en popup-bok som vår och byter plats genom att **vända blad**. Sanna: *"too busy but like the transitions and book feel … also the fluid motion and depth in water"*. Det som var för rörigt tar vi inte: kameran rör sig hela tiden (38 åkningar på 2:50, en ny vy var 3:e sekund, inget klipp alls), sex figurer i bild till slut, karaokerad och sifferrad överst, täta bakgrunder med granar och buskar. Det som är värt att pröva, mätt bildruta för bildruta:
+
+- **Bladvändningen, ett platsbyte på ca 3,5 s utan klipp.** Vårt recept har i dag ett uppslag och klipper om platsen byts. Så här gör förlagan:
+  1. Sista ordet i raden klingar ut. Kameran drar sig ut till hela uppslaget, med bordet i kanten (0,3 s).
+  2. **Korten fälls ner platt**, alla på en gång (0,2–0,3 s), figuren också. Uppslaget ligger stilla som en platt bild i ca 0,4 s.
+  3. **Bladet vänds framifrån och bakåt:** markbladets främre högra hörn lyfter först, så att bladet böjer sig, sveper snett upp över sidan och reser sig mot pärmen (ca 1 s). Bladets baksida är **nästa uppslags himmel**, så när det står upp har himlen bytts. Under bladet ligger nästa mark, redan där.
+  4. Det nya uppslaget ligger platt ca 0,4 s (sakerna syns som tryck på marken).
+  5. **Korten fälls upp bakifrån och fram** (träden, sedan buskarna och blommorna, ca 0,7 s), och kameran börjar glida in samtidigt.
+  6. **Figuren kommer in från bildkanten**, på sitt kort, och går in mot mitten medan kameran glider in till halvbild (ca 2 s). Repliken kommer när figuren står.
+
+  I `uppslag.js` blir det `NER` och `ORDNING` vi redan har, plus ett nytt blad mellan pärmen och marken (två texturer: mark fram, nästa himmel bak) som roteras kring ryggen med en böj från hörnet. Pröva den i ett bokavsnitt med två platser (till exempel trädgården och dammen), som stillbildsprov först.
+- **Öppningen är som vår** (pärmen 0,75 s, himlen reser sig, korten bakifrån och fram, figuren sist med ett skutt, kameran glider in under tiden, första ordet efter ca 5,5 s). Bekräftar receptet, inget att ändra.
+- **Slutet: figuren hoppar ut ur boken och vinkar utanför den (Sanna gillar, 2026-12-06: *"i also like character waving on outro outside book"*).** Kameran glider ut, korten fälls ner, pärmen slår igen (ca 1 s), kameran sänks till bordets höjd med den stängda boken suddig bakom, och figuren skuttar in framför boken och vinkar hej då i 4–5 s. Kan ersätta åkningen upp mot medaljongen före kritirisen, eller komma före den. Det här är först i tur att prova, som en egen sak i `SLUTET` i `uppslag.js` (figuren redan riggad på sitt kort, vinka bakom kroppen men högt enligt *Figuren på kortet*).
+- **Djup i vattnet.** Dammen speglar stranden, träden och figuren upp och ner, med svaga vågrörelser i sidled som bryter spegelbilden. Tunna vita glimtar driver långsamt över ytan, strandkanten är mörkare och mitten ljusare, utan kontur. Vår damm (062) har ringar men ingen spegling. Pröva en speglad, vågig kopia av korten närmast dammen i kod (samma kort upp och ner, ljusare och lite genomskinliga, förskjutna med en långsam sinusvåg i sidled), och några glimtar.
+- **Flytande rörelse.** Figurerna står aldrig helt still (andas och gungar lite hela tiden), och kameran accelererar och bromsar mjukt. Vi har redan andning och `glid()`, men titta efter stillastående bildrutor mellan rörelserna.
+- **Ett uppslag per vers.** Varje plats ger ett nytt djur och en ny rad om tänderna, och vändningen markerar att något nytt kommer. För oss betyder det högst två platser (regler.md), alltså **en** vändning per avsnitt, och ingen ny figur per uppslag (högst 3 figurer).
+
 ## 4. Ljudet
 
 Som bilderboken: figurens ljudfamilj (8 känslor), `pop` när kort fälls upp, `prassel-tyg` när pärmen slås upp och igen, `landa-mjuk` när den stängs, `krita-ritar` som slinga medan kritan ritar, `glitter` och `tindra` när teckningen fylls i, `glimt` per sak som barnet hittar. **En matta under hela scenen** som hör till temat (062: `skogsljud` 0,3), Openverse först.

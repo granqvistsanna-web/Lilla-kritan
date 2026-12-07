@@ -20,7 +20,7 @@ const FIGS = 1 - (1 - STOR) * 0.714, KDRAG = 1 + (1 - STOR) * 0.43;   // grodan 
 
 // ---- raderna ----
 // rader.mjs direkt (läget per rad, st, finns inte i rader.json; rader.json skrivs för qa-verktygen)
-const RM = await import('/avsnitt/062-sommaren-i-boken/storyboard/rader.mjs'), RD = rader(RM), { IN05, TA14, UPP15, FRAGA22B, GRAV22F, O, EN, MELLAN } = RM, { RAD, RR, S, LN, SVAR, MAL, DURATION, rad, GLES, UPPSKATTAD } = RD;
+const RM = await import('/avsnitt/062-sommaren-i-boken/storyboard/rader.mjs'), RD = rader(RM), { IN05, TA14, UPP15, FRAGA22B, GRAV22F, O, EN, MELLAN, UT, UT_T } = RM, { RAD, RR, S, LN, SVAR, MAL, DURATION, rad, GLES, UPPSKATTAD } = RD;
 const [ORD_SOL, ORD_BLOM, ORD_SLOTT, ORD_DAMM] = O.hej;   // hej då-raderna: saken sägs så här långt in i repliken (rader.mjs O, sv och en)
 
 // ---- renderaren ----
@@ -441,7 +441,13 @@ function vink(f, p, tl, d, stor = false) {   // armen bakom kroppen, snett upp o
   if (stor) return [f, { ...p, armar: [p.armar[0] + upp * (a + b * s), p.armar[1]], fram: [0, p.fram?.[1] || 0], luta: (p.luta || 0) + upp * (1.5 + 1.2 * s) }];
   return [f, { ...p, armar: [p.armar[0], p.armar[1] + upp * (a + b * s)], fram: [p.fram?.[0] || 0, 0], luta: (p.luta || 0) - upp * (1.5 + 1.2 * s) }];
 }
-const HEJDA = () => [S('25') + 0.1, STANG + 0.25];   // hej då, samma i alla böcker (2/12): vinkar på sitt eget hej då (rad 25), tills kortet fälls ner
+const HEJDA = () => [S('25') + 0.1, STANG + 0.25];
+// prov ?slut=ut: grodan framför den stängda boken, på bordet, i tre små hopp från höger (utanför bild) in mot mitten
+const UTZ = 1.1, UTX = [1.7, 1.1, 0.5, 0];
+function utPos(t) {
+  const e = t - STANG, i = UT_T.hopp.findLastIndex(a => e >= a), u = i < 0 ? 0 : k01((e - UT_T.hopp[i]) / 0.45);
+  return [i < 0 ? UTX[0] : lerp(UTX[i], UTX[i + 1], mjuk(u)), i < 0 ? 0 : 0.06 * Math.sin(Math.PI * u), UTZ];
+}   // hej då, samma i alla böcker (2/12): vinkar på sitt eget hej då (rad 25), tills kortet fälls ner
 // grodan är varm (Sanna 27/11 "show signs of heat"): svettdroppar som rinner ner från pannan och värmestreck som stiger över huvudet
 // Värmen i tre steg (Sanna 28/11): rad 06 skönt (bara ljuset), 06b "Oj! Nu blev det lite varmt" (två värmestreck), 07 "Grodan svettas" (fyra streck och svetten)
 // runda 8 (Sanna 28/11, "oj is too dramatic"): 06b "Oj! Nu blev det lite varmt" borta. Rad 07: värmestrecken från klippet, svetten på "svettas"
@@ -712,8 +718,8 @@ function bygge(t) {
 // ---- en bildruta ----
 const V = { e: 0 };
 async function ritaGroda(t) {
-  const [x, y, z] = grodPos(t); groda.position.set(x, GRODKORT.y + y, z);
-  const [f, p] = grodan(t);
+  const ute = UT && t >= STANG + UT_T.hopp[0] - 0.02, [x, y, z] = ute ? utPos(t) : grodPos(t); groda.position.set(x, ute ? 0.002 + y : GRODKORT.y + y, z);
+  const [f, p] = ute ? vinkU(...grodan(t), t - STANG - UT_T.vink, UT_T.vinkD, true) : grodan(t);
   const sak = t >= SPADE_TA[1] ? SPADE_SAK : SAK; if (G.sak !== sak) L.sakIn(G, sak);   // glassen, sedan spaden (utkast B)
   L.rita(G, f, p); L.sakRita(G, p);   // grodans uttryck.html ritar ingen sak själv (inget referensark än)
   $('dropparG').innerHTML = droppar;
@@ -832,7 +838,7 @@ async function bildruta(t) {
   if (t < S('19b')) for (const k of BLOMS_K) k.m.material.emissive.setScalar(Math.max(k.m.material.emissive.r, 0.02 * skim));   // studsen satte värdet nyss
   // grodans kort: upp med de andra när boken öppnas, ner först när boken stängs
   // entrén: kortet står redan (utanför bild på blad 2) och syns först i rad 05; ner först när boken stängs
-  groda.visible = t >= S('05') - 0.02; vik(GRODKORT, 1 - mjuk((t - STANG - 0.25) / 0.35));
+  groda.visible = t >= S('05') - 0.02; vik(GRODKORT, UT && t >= STANG + UT_T.hopp[0] - 0.02 ? 1 : 1 - mjuk((t - STANG - 0.25) / 0.35));
   // solen: syns när fyllningen är klar
   SOLEN.visible = t >= SOL_KLAR - 0.05; SOLEN.rotation.z = 0.035 * Math.sin((t - SOL_KLAR) * 0.7) * k01((t - SOL_KLAR) / 1.5) + 0.06 * Math.sin(2 * Math.PI * 2 * (t - S('06') - 0.6)) * bump(S('06') + 0.6, S('06') + 1.6, t, 0.25);   // runda 9: gungar glatt på "skönt i solen"   // gungar lugnt ±2° (runda 5, Sanna 27/11 "sun face tilt too much": den snurrade förut hela tiden)
   { const k = k01((t - SOL_KLAR - 0.4) / 1.5); STRALAR.rotation.z = 0.11 * Math.sin(1.1 * (t - SOL_KLAR)) * k; STRALAR.scale.setScalar(1 + k * (0.03 + 0.03 * Math.sin(1.9 * (t - SOL_KLAR)))); }   // runda 12
@@ -961,6 +967,12 @@ for (const r of RAD) {
   if (r.id === '01a') { KAM.oppning(r.s, S('01b') + 0.6, 'bred'); glid(S('02') - 0.1, 2.6, 'himmel', g); forra = 'himmel' + r.st.blad; continue; }
   if (r.id === '01b' || r.id === '02') continue;
   // ut ur boken: kameran är ute vid slut innan pärmen faller, sedan en långsam push in mot den stängda boken (QA 28/11 F2, uppslag.js klar)
+  if (r.id === '26' && UT) {   // prov ?slut=ut: pärmen slår igen, kameran sänks till bordet framför boken, grodan skuttar in och vinkar
+    KAM.stangning(r.s); const V = KAM.VYER, f = V.at(-1), P = [0, 0, UTZ], mal = v3(0, 0.17, UTZ), L1 = lage(v3(0, 0.24, UTZ + 1.15), mal, P), [p0, m0] = fran3(f.till, KAM.platser[f.mot]);
+    V.push({ ...f, t: r.s + SLUTET.ut, fran: f.till, till: f.till, rorelse: 'hold' }); KAM.platser.pUt = P;
+    V.push({ t: r.s + UT_T.ner, mot: 'pUt', fran: lage(p0, paZ(p0, m0, UTZ), P), till: L1, fov: f.fov, mal, blur: 0.006, rorelse: 'glid' });
+    V.push({ t: r.s + UT_T.landa, mot: 'pUt', fran: L1, till: skjut(L1), fov: f.fov, mal, blur: 0.006, rorelse: 'push' });
+    KAM.irisVid(r.s + UT_T.iris, mal); continue; }
   if (r.id === '26') { KAM.slutet(r.s, insida); continue; }   // ut ur boken, pärmen slår igen, kameran åker upp mot medaljongen, kritirisen sluter sig (Sanna 28/11)
   // rad 22: hela uppslaget medan grodan hoppar över bladen, sedan glider kameran till sandhörnet när hon landar (QA 28/11 R6)
   if (r.id === '22') { vy(r.s, 'helhet', g); glid(r.s + 1.0, 1.4, namn, g); forra = key; continue; }

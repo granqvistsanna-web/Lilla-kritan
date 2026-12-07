@@ -263,6 +263,11 @@ export const RADER = [
   { id: '26', d: 3.05, plats: 'Skrivbordet, kameran glider ut en bit', ljud: [['prassel-tyg/prassel-tyg-1', 0.8], ['landa-mjuk/landa-mjuk-1', 1.3]],   // SLUTET i uppslag.js (Sanna 28/11 "more snappy"): d = langd, ljuden vid prassel och landa
     bild: 'Kameran glider ut ur boken (0,9 s) medan korten fälls ner, grodan först. Pärmen slår igen med en liten studs, kameran åker upp mot solen på pärmen och kritirisen sluter sig runt den till svart', ljudtext: 'prassel-tyg, landa-mjuk', s: { vy: 'bord', parm: 0, kort: 0, groda: 'nere', vink: false } },
 ];
+// Prov ?slut=ut (Sanna 2026-12-06, ur popup-boksången): när pärmen har slagit igen sänks kameran till bordet, grodan skuttar in
+// framför den stängda boken i tre små hopp och vinkar hej då, och kritirisen sluter sig runt henne. Tider i s från radens början.
+export const UT = typeof location !== 'undefined' && new URLSearchParams(location.search).get('slut') === 'ut';
+export const UT_T = { ner: 1.35, landa: 2.6, hopp: [1.8, 2.25, 2.7], vink: 3.5, vinkD: 3.0, iris: 6.7, langd: 7.75 };
+if (UT) Object.assign(RADER.at(-1), { d: UT_T.langd, ljud: [...RADER.at(-1).ljud, ...UT_T.hopp.map((a, i) => [`hopp-mjuk/hopp-mjuk-${i + 1}`, a + 0.45]), G('groda-hejda-1', UT_T.vink + 0.2)] });
 // varje rad ärver läget från raden före
 RADER.reduce((f, r) => (r.s = { ...f, ...r.s }), START);
 // Lugnare tempo (Sanna 27/11, grind 6: "a bit slower pace and more expressions"): varje rad får GLES s luft i slutet, där grodan
