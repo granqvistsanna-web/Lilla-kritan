@@ -51,6 +51,17 @@ Egna uppladdningar på **Tiny Crayon TV**. YouTubes flerspråkiga ljudspår (eng
 | 042 Hunden går på pottan (Christmas Potty) | klar (5:08), slutrenderad i molnet 6 dec, godkänd 6 dec, QA ren | `miniatyr-strimma-en.png` ("Christmas Potty!", 5 min) | ✅ klar 7 dec (kapitel mätta på slutfilmen) | 📅 15 dec 17:00, https://youtu.be/XiKEpjekE1I |
 | ABC B (Crayon's ABC: The Letter B) | klar (4:37), molnet 6 dec, godkänd 7 dec; de två stilla bilderna (0:45, 1:31) fixade 7 dec, QA ren | `alfabet/abc-b-recept-3/thumbnail/miniatyr-strimma-en.png` | ✅ `abc-b-recept-3/en/youtube.md` 7 dec | 📅 16 dec 09:00, https://youtu.be/GEaQQVSG_uk (första uppladdningen YKaT2i2_inc privat) |
 | ABC D (Crayon's ABC: The Letter D) | klar (4:34), molnet 6 dec, godkänd 7 dec, QA ren | `alfabet/abc-d-recept-3/thumbnail/miniatyr-strimma-en.png` | ✅ `abc-d-recept-3/en/youtube.md` 7 dec | 📅 16 dec 17:00, https://youtu.be/7ZwqjMQoI3A |
+| 062 Sommaren i boken (Summer in the Book) | klar, QA 5–6 dec | se `en/youtube.md` / `texter.md` | ✅ 7 dec (sessionen en-bocker) | 📅 22 dec 09:00, https://youtu.be/3Z_8BPFWIQg |
+| 063 Hösten i boken (Fall in the Book) | klar, QA 5–6 dec | se `en/youtube.md` / `texter.md` | ✅ 7 dec (sessionen en-bocker) | 📅 22 dec 17:00, https://youtu.be/EhFFp-c2qgE |
+| 064 Vintern i boken (Winter in the Book) | klar, QA 5–6 dec | se `en/youtube.md` / `texter.md` | ✅ 7 dec (sessionen en-bocker) | 📅 23 dec 09:00, https://youtu.be/o01k6M3g4Dw |
+| 066 Kaninen och vanten i boken (The Mitten in the Book) | klar, QA 5–6 dec | se `en/youtube.md` / `texter.md` | ✅ 7 dec (sessionen en-bocker) | 📅 23 dec 17:00, https://youtu.be/4ZXdWgWP_9M |
+| 054 (Bath Time) | klar, QA 5–6 dec | se `en/youtube.md` / `texter.md` | ✅ 7 dec (sessionen en-bocker) | 📅 24 dec 09:00, https://youtu.be/T1L-EES9ZzI |
+| 056 Räven går och lägger sig (Good Night) | klar, QA 5–6 dec | se `en/youtube.md` / `texter.md` | ✅ 7 dec (sessionen en-bocker) | 📅 24 dec 17:00, https://youtu.be/g4KRWSyxbbM |
+| 058 Pandan leker ute (Play Outside) | klar, QA 5–6 dec | se `en/youtube.md` / `texter.md` | ✅ 7 dec (sessionen en-bocker) | 📅 25 dec 09:00, https://youtu.be/hLTm1oIYtsU |
+| Short 054: A bubble hat! | klar, QA 5–6 dec | se `en/youtube.md` / `texter.md` | ✅ 7 dec (sessionen en-bocker) | 📅 25 dec 19:00, https://youtube.com/shorts/WpfvDkLPBMA |
+| Short 054: Fluffy like a little cloud | klar, QA 5–6 dec | se `en/youtube.md` / `texter.md` | ✅ 7 dec (sessionen en-bocker) | 📅 26 dec 19:00, https://youtube.com/shorts/THfzqLQCM44 |
+| Short 056: Too small, too big, just right | klar, QA 5–6 dec | se `en/youtube.md` / `texter.md` | ✅ 7 dec (sessionen en-bocker) | 📅 27 dec 19:00, https://youtube.com/shorts/GNPVeMFEbhw |
+| Short 056: A shadow fox on the wall | klar, QA 5–6 dec | se `en/youtube.md` / `texter.md` | ✅ 7 dec (sessionen en-bocker) | 📅 28 dec 19:00, https://youtube.com/shorts/0J0Wy2miqEU |
 
 Bilderböckernas engelska miniatyrer har titeln och YouTube-titeln i `verktyg/miniatyr.html` (*… with the Lamb | Little Animal Stories – … | Tiny Crayon TV*) och längden ur slutfilmen (4 dec kväll); ändras filmen till en annan hel minut, ändra `tid` och rendera om. Kapitlen börjar med kritan vid 0:00 (introt ingår, YouTube kräver minst 10 s per kapitel).
 
