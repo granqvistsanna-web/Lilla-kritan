@@ -13325,8 +13325,10 @@
   "duration": 287.5,
   "rendered": "2026-12-07 00:17 (Engelska M (förhandsvisning --snabb): mouse, moon, milk. Mössan blev ett glas mjölk (Sannas val), musen dricker, 'Mmm!', och somnar utan mössa. Shanny berättar, Clara säger 'Em!'. Svenska filmen orörd.)",
   "file": "produktion/youtube/alfabet/abc-m-recept-3/abc-m-recept-3-en.mp4",
-  "status": "klar",
-  "approved": 1796674682618
+  "status": "schemalagd",
+  "approved": 1796674682618,
+  "publish": "2026-12-30 09:00",
+  "youtube": "https://youtu.be/oYUx0yb6cr0"
  },
  "ABC-k3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-k3-en-1207-0550.mp4",
