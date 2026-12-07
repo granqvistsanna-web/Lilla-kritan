@@ -13255,5 +13255,12 @@
   "rendered": "2026-12-07 06:21 (Engelska (Tiny Crayon TV), förhandsvisning --snabb. Owl, orange, ox: Ugglan Ulla i stället för ormen, apelsinen (apelsin-v2) i stället för osten, katten den udda. Shanny berättar, Clara säger Oh!)",
   "file": "produktion/youtube/alfabet/abc-o-recept-3/abc-o-recept-3-en.mp4",
   "status": "granska"
+ },
+ "ABC-p3-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-p3-en-1207-0624.mp4",
+  "duration": 277.1,
+  "rendered": "2026-12-07 06:25 (Engelska P (Tiny Crayon TV), --snabb: palm leaf (Flow nr 2) i stället för paraplyet, ankungen är den udda i stället för grisen. Shanny berättar, Clara säger Pee.)",
+  "file": "produktion/youtube/alfabet/abc-p-recept-3/abc-p-recept-3-en.mp4",
+  "status": "granska"
  }
 }
