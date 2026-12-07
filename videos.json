@@ -12927,9 +12927,11 @@
   "duration": 115.7,
   "rendered": "2026-12-06 19:27 (Little Animal Stories! (engelska mixen): pussel-prov.py --en (Shannys 81 pusselrepliker i roster/pussel-en, en/rost.txt))",
   "file": "produktion/youtube/pussel/pussel-mix-6-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Pussel Mix 6 (engelska)",
-  "approved": 1796674682618
+  "approved": 1796674682618,
+  "publish": "2026-12-28 09:00",
+  "youtube": "https://youtu.be/8HgLsvYs6PY"
  },
  "PUSSEL-mix-6b-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/PUSSEL-mix-6b-en-1206-1927.mp4",
