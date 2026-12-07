@@ -18565,9 +18565,10 @@
   "sec": 79,
   "tags": [],
   "note": "polish animation coming out from behind hö",
-  "fixed": false,
+  "fixed": true,
   "at": 1796672088316,
-  "render": "2026-12-07 20:09 (Fix 5: En bok! / Titta, en bondgård!, grisen vill ha fler äpplen (trädet vickar, äpplena faller och rullar till grisen, regn av äpplen), hönan lägger tre ägg och tre kycklingar kläcks med skalet som hatt)"
+  "render": "2026-12-07 20:09 (Fix 5: En bok! / Titta, en bondgård!, grisen vill ha fler äpplen (trädet vickar, äpplena faller och rullar till grisen, regn av äpplen), hönan lägger tre ägg och tre kycklingar kläcks med skalet som hatt)",
+  "fixedAt": 1796677170259
  },
  "6a00kamojsmxdo6ocd": {
   "ep": "075",
