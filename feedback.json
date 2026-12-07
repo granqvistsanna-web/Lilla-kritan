@@ -18719,9 +18719,10 @@
   "sec": 312,
   "tags": [],
   "note": "more coutig with stickers",
-  "fixed": false,
+  "fixed": true,
   "at": 1796672402960,
-  "render": "2026-12-07 20:33 (Fix 5 + djup QA: leoparden tar kärrans handtag på uppslag 1, äpplet når grisens mun, kornen syns, kycklingarnas ansikten syns under hattarna. Förbättringsförslag i manus.md)"
+  "render": "2026-12-07 20:33 (Fix 5 + djup QA: leoparden tar kärrans handtag på uppslag 1, äpplet når grisens mun, kornen syns, kycklingarnas ansikten syns under hattarna. Förbättringsförslag i manus.md)",
+  "fixedAt": 1796677214708
  },
  "tjnpfxwlfqmxdoe423": {
   "ep": "075",
