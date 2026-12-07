@@ -7,8 +7,8 @@
 //   node produktion/three-rum/render.mjs produktion/three-rum/popupbok/vand-prov --snabb
 import * as THREE from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { tex, trim, skrivbord, skapaBok, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
-import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, bild, lad, bredare, mark, kortmotor, vik, stall, PARM, figurKort, vink,
+import { duk, tex, trim, skrivbord, skapaBok, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
+import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, bild, lad, bredare, mark, kortmotor, vik, stall, PARM, figurKort, vink, mat,
   ljuset, djupskarpa, kamera, starta } from '/produktion/three-rum/popupbok/uppslag.js';
 
 const RD = rader(await import('./rader.mjs')), { RAD, S, DURATION } = RD;
@@ -68,14 +68,29 @@ function kopia(m, [x, y, z], g0) {
   const ms = [m, ...m.children.filter(c => c.isMesh)].map(o => { const k = new THREE.Mesh(g, o.material); k.visible = false; scen.add(k); return k; });
   ms[0].userData.vila = g.attributes.position.array.slice(); KOPIOR.push(ms); return ms;
 }
-const iBladet = k => { kopia(k.m, [k.x, k.y + k.hog, k.z], k.m.geometry); return k; };
+// Tryckt baksida (Sanna 2026-12-07, ur förlagan): ett nedfällt kort visar sin bild svagt, som ett tryck på papperet, i stället för
+// vitt papper. Vänd upp och ner, så att trycket står rätt sett från kameran när kortet ligger nedfällt framåt.
+function tryck(src, ut = duk(src.width, src.height)) {
+  const x = ut.getContext('2d'); x.save(); x.clearRect(0, 0, ut.width, ut.height);   // ingen vändning: kortet fälls framåt, bildens topp ligger mot oss och reser sig först (Sanna 2026-12-07)
+  x.drawImage(src, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#F4ECDD'; x.fillRect(0, 0, ut.width, ut.height);
+  x.globalCompositeOperation = 'source-atop'; x.globalAlpha = 0.5; x.drawImage(src, 0, 0); x.restore(); return ut;
+}
+const tryckMat = map => mat(tex(tryck(map.image)), { alphaTest: 0.5, alphaToCoverage: true, side: THREE.BackSide });
+const tryckt = k => { k.m.children.find(c => c.isMesh).material = tryckMat(k.m.material.map); return k; };
+// Blad A ligger lite högre (1 mm i boken), så att B:s nedfällda, tryckta kort (högst ca 0,009) ligger under det tills bladet lyfter
+const A_Y = 0.011, lyft = k => { k.y += A_Y; k.m.position.y += A_Y; return k; };
+const iBladet = k => { tryckt(lyft(k)); kopia(k.m, [k.x, k.y + k.hog, k.z], k.m.geometry); return k; };
 
 // uppslag A: dammen, vassen, två träd, kullarna. Allt ligger på bladet
-const MARK_A = bojbar(platt(tex(mark('#6CC04A', '#8ED46A', '#56A83A')), BR, 0, 0, DJ, SIDA + 0.0012));
+const MARK_A = bojbar(platt(tex(mark('#6CC04A', '#8ED46A', '#56A83A')), BR, 0, 0, DJ, SIDA + A_Y));
 const DAMM_W = 1.1, DAMM_D = 0.5, DAMM_Z = 0.24;
-const DAMM_A = bojbar(platt(DAMM, DAMM_W, 0, DAMM_Z, DAMM_D, SIDA + 0.0016));
+const DAMM_A = bojbar(platt(DAMM, DAMM_W, 0, DAMM_Z, DAMM_D, SIDA + A_Y + 0.0004));
 const A = [kort(bredare(KB, 5.2 * BOK), 2.15 / 5.2, 0, -0.6), kort(bredare(KF, 6.2 * BOK), 1.95 / 6.2, 0.05, -0.47),
-  kort(TRAD1, 0.62, -1.05, -0.3), kort(TRAD2, 0.56, 1.0, -0.25), kort(VASS, 0.2, -0.5, 0.08), kort(VASS, 0.17, 0.52, 0.12)].map(iBladet);
+  kort(TRAD1, 0.62, -1.05, -0.3), kort(TRAD2, 0.56, 1.0, -0.25), kort(VASS, 0.2, -0.5, 0.08), kort(VASS, 0.17, 0.52, 0.12)];
+// Varje nedfällt kort på sin egen höjd: lika höga kort som ligger över varandra flimrade (Sanna 2026-12-07 "flickery and odd").
+// Det främsta fälls först och ligger underst, kortet längst bak ligger överst (som FALL.upp i uppslag.js)
+[...A].sort((p, q) => q.z - p.z).forEach((k, i) => k.hog = 0.002 + 0.0012 * i);
+A.forEach(iBladet);
 
 // vattnet: en spegel i dammens form. Vågor i sidled bryter spegelbilden, kanten mörkare, mitten ljusare, glimtar som driver
 const VATTEN = new Reflector(new THREE.PlaneGeometry(DAMM_W, DAMM_D), { textureWidth: 1024, textureHeight: 512, clipBias: 0.002, shader: {
@@ -95,7 +110,7 @@ const VATTEN = new Reflector(new THREE.PlaneGeometry(DAMM_W, DAMM_D), { textureW
       gl_FragColor = vec4(c, 1.0);
       #include <colorspace_fragment>
     }` } });
-VATTEN.rotation.x = -Math.PI / 2; VATTEN.position.set(0, SIDA + 0.002, DAMM_Z); scen.add(VATTEN);   // släcks när bladet börjar vändas
+VATTEN.rotation.x = -Math.PI / 2; VATTEN.position.set(0, SIDA + A_Y + 0.0008, DAMM_Z); scen.add(VATTEN);   // släcks när bladet börjar vändas
 
 // bladets baksida: nästa uppslags himmel med molnen målade i (vänd nedåt när bladet ligger, mot kameran när det står)
 const HIMMEL_B = (() => { const W = 1024, H = Math.round(W * DJ / BR), c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
@@ -108,7 +123,8 @@ const HIMMEL_B = (() => { const W = 1024, H = Math.round(W * DJ / BR), c = docum
 // uppslag B: ligger under bladet, en gulare äng i skogen med höstkullar, träd, tulpaner och svampar
 platt(tex(mark('#9CC650', '#B8D873', '#7FA83C')), BR, 0, 0, DJ, SIDA + 0.0004);
 const BU = [kort(bredare(KB_H, 5.2 * BOK), 2.15 / 5.2, 0, -0.6), kort(bredare(KF_H, 6.2 * BOK), 1.95 / 6.2, 0.05, -0.47),
-  kort(TRAD_G, 0.6, -0.95, -0.3), kort(EK, 0.66, 1.02, -0.32), kort(TULPAN, 0.16, -0.42, 0.3), kort(TULPAN, 0.13, -0.28, 0.38), kort(SVAMP, 0.13, 0.62, 0.34)];
+  kort(TRAD_G, 0.6, -0.95, -0.3), kort(EK, 0.66, 1.02, -0.32), kort(TULPAN, 0.16, -0.42, 0.3), kort(TULPAN, 0.13, -0.28, 0.38), kort(SVAMP, 0.13, 0.62, 0.34)].map(tryckt);
+[...BU].sort((p, q) => q.z - p.z).forEach((k, i) => k.hog = 0.002 + 0.0012 * i);   // samma på B: längst bak överst
 
 // ---- kaninen ----
 const L = await v2rigg('kaninen-kanel'), FOT = L.FOTTER || 947, G = L.figur(512, FOT, 1, $('figurer'));
@@ -123,21 +139,33 @@ const NER = [T3, 0.3], VAND = [T3 + 0.8, T3 + 1.95], UPP_B = [T3 + 2.2, 0.6];   
 const A_FRAM = [...A].sort((p, q) => q.z - p.z), B_BAK = [...BU].sort((p, q) => p.z - q.z);
 A_FRAM.forEach((k, i) => k.ner = NER[0] + 0.1 + i * NER[1] / (A.length - 1));
 B_BAK.forEach((k, i) => k.upp = UPP_B[0] + i * UPP_B[1] / (BU.length - 1));
-const HOPP = [T4 + 0.3, T4 + 0.75, T4 + 1.2], HX = [1.35, 0.9, 0.5, 0.15], FIG_A = [0.05, -0.12], FIG_B_Z = 0.12;
-const VINK = [T4 + 2.1, 2.2];
+// kaninen går in från kanten med riggens steg (som 064): fasen ur vägen, jämnt antal steg, mjuk start och stopp (Sanna 2026-12-07)
+const GA = [T4 + 0.5, T4 + 2.8], GX = [0.5, 0], FIG_A = [0.05, -0.12], FIG_B_Z = 0.12;
+const VINK = [T4 + 3.1, 2.0], FIG_UPP = UPP_B[0] + UPP_B[1];   // kaninen fälls upp på B sist, som korten, och går sedan inom bild
+const gaM = t => { const u = k01((t - GA[0]) / (GA[1] - GA[0])); return 0.15 * u + 0.85 * mjuk(u); };
+const GA_N = 2 * Math.max(2, Math.round(Math.abs(GX[1] - GX[0]) / 0.16));
+const FIG_TRYCK = duk(figur.material.map.image.width, figur.material.map.image.height), FIG_TRYCK_T = tex(FIG_TRYCK);
+figur.children.find(c => c.isMesh).material = mat(FIG_TRYCK_T, { alphaTest: 0.5, alphaToCoverage: true, side: THREE.BackSide });
+const FY_B = FK.y; FK.y += A_Y; FK.hog = 0.0015;   // kaninen fälls först och ligger under korten, över dammen
 kopia(figur, [FIG_A[0], FK.y + FK.hog, FIG_A[1]], figur.geometry);   // kaninen nedfälld på blad A
 
 function figurPos(t) {
-  if (t < VAND[1]) return [...FIG_A, 1 - mjuk((t - NER[0]) / 0.35)];   // står vid dammen, fälls ner först
-  const i = HOPP.findLastIndex(a => t >= a), u = i < 0 ? 0 : k01((t - HOPP[i]) / 0.45);
-  return [i < 0 ? HX[0] : lerp(HX[i], HX[i + 1], mjuk(u)), FIG_B_Z, 1, i < 0 ? 0 : 0.055 * Math.sin(Math.PI * u)];
+  if (t < VAND[0]) return [...FIG_A, 1 - mjuk((t - NER[0]) / 0.35)];   // står vid dammen, fälls ner först
+  return [lerp(GX[0], GX[1], gaM(t)), FIG_B_Z, reser((t - FIG_UPP) / 0.45)];
 }
 function figuren(t) {
   const B_ = n => L.blanda('neutral', n, 1);
   let f = B_('glad'), p = { ...L.POSE0, armar: [0, 0], fram: [0, 0] };
   [f, p] = L.vila(f, p, t); p = { ...p, armar: p.armar || [0, 0], fram: p.fram || [0, 0] };
-  if (t > HOPP[0] - 0.2 && t < HOPP[2] + 0.6) p.rikt = -0.5 * bump(HOPP[0] - 0.2, HOPP[2] + 0.6, t, 0.25);   // tittar åt hållet hon skuttar
-  [f, p] = vink(f, p, t - VINK[0], VINK[1], true);
+  if (t > GA[0] - 0.3 && t < GA[1] + 0.3) {   // gången som 064:s gang(): steg och riktning tonas in och ut, blicken 0,2 s före
+    const kant = Math.min(t - GA[0], GA[1] - t), rs = Math.sign(GX[1] - GX[0]);
+    const [, gp] = L.steg(GA_N * gaM(t) / 2.4, mjuk((kant - 0.2) / 0.3), 0.8 * rs * mjuk((kant - 0.1) / 0.5));
+    f = { ...f, titt: [9 * rs * mjuk((kant + 0.2) / 0.3), 2] }; p = L.blandaPose(p, gp, mjuk((kant + 0.2) / 0.3));
+    p = { ...p, armar: p.armar || [0, 0], fram: p.fram || [0, 0] };
+  }
+  { const tl = t - VINK[0];   // vinkar lågt (86–96°; 106° visade roten): armen börjar bakom kroppen, roten syns aldrig (Sanna 2026-12-07)
+    if (tl > 0 && tl < VINK[1]) { const upp = mjuk(Math.min(tl / 0.4, (VINK[1] - tl) / 0.4)), sv = Math.sin(2 * Math.PI * 1.3 * tl);
+      p = { ...p, armar: [p.armar[0] + upp * (91 + 5 * sv), p.armar[1]], fram: [0, p.fram?.[1] || 0], gom: [(p.gom?.[0] || 0) + 0.18 * upp, p.gom?.[1] || 0], luta: (p.luta || 0) + upp * (1.5 + 1.2 * sv) }; } }   // gom: axeln 36 px in bakom kroppen, armens runda rotände syns inte
   p.strack = (p.strack || 0) + 0.006 * Math.sin(t * 2.4);   // andas
   return [BL(f, t), p];
 }
@@ -153,10 +181,11 @@ async function bildruta(t) {
   for (const m of [MARK_A, DAMM_A]) m.visible = v < 1;   // när bladet står mot pärmen är det nästa himmel
   HIMMEL_B.visible = v > 0;
   VATTEN.visible = t < VAND[0]; VATTEN.material.uniforms.tid.value = t;
-  for (const k of BU) { k.m.visible = t > k.upp - 0.02; /* inte som vita baksidor medan de ligger */ stall(k, reser((t - k.upp) / 0.45)); }
-  const [x, z, e, h = 0] = figurPos(t);
-  figur.position.set(x, FK.y + h, z); vik(FK, e); figur.visible = t < VAND[0] || t >= HOPP[0] - 0.05;
+  for (const k of BU) stall(k, reser((t - k.upp) / 0.45));   // ligger tryckta under blad A tills bladet lyfter, fälls sedan upp
+  const [x, z, e] = figurPos(t);
+  FK.y = t < VAND[0] ? FY_B + A_Y : FY_B; figur.position.set(x, FK.y, z); vik(FK, e);   // på B ligger hon tryckt under blad A tills det lyfter
   L.rita(G, ...figuren(t)); await FK.textur(t);
+  if (t < VAND[1] && (t < NER[0] + 0.45 || !FIG_TRYCK.klar)) { tryck(figur.material.map.image, FIG_TRYCK); FIG_TRYCK.klar = t >= NER[0] + 0.45; FIG_TRYCK_T.needsUpdate = true; }   // trycket fryses när kaninen ligger (riggens boil flimrade i det)
   DOF.fokus(KAM.aktiv(t));
   scen.updateMatrixWorld(true);
   $('ov').innerHTML = '';
@@ -172,7 +201,8 @@ const VY = {
 const KAM = kamera(cam, VY, { blur: n => n === 'helhet' ? 0.003 : 0.006 }), { vy, glid } = KAM;
 vy(0, 'damm');
 glid(S('02'), 1.0, 'helhet');
-glid(T4 + 0.1, 2.2, 'halv', v3(HX[3], SIDA, FIG_B_Z));
+glid(UPP_B[0] - 0.1, 2.9, 'halv', v3((GX[0] + GX[1]) / 2, SIDA, FIG_B_Z));
+glid(GA[1] - 0.9, 1.4, 'halv', v3(GX[1], SIDA, FIG_B_Z));   // följer med henne in till mitten när hon stannar   // kameran glider in medan korten fälls upp (Sanna 2026-12-07)
 
 const VOL = f => /prassel/.test(f) ? 0.9 : /(pop|hopp-mjuk|landa-mjuk)/.test(f) ? 0.7 : 1.0;
 starta(RD, KAM.plan(DURATION), bildruta, { rost: 'ingen', vol: VOL, matta: ['skogsljud/skogsljud-1', 0.3], RIT: [] });
