@@ -18663,9 +18663,10 @@
   "sec": 167,
   "tags": [],
   "note": "more aggressive longer wiggle of tree",
-  "fixed": false,
+  "fixed": true,
   "at": 1796672232521,
-  "render": "2026-12-07 20:33 (Fix 5 + djup QA: leoparden tar kärrans handtag på uppslag 1, äpplet når grisens mun, kornen syns, kycklingarnas ansikten syns under hattarna. Förbättringsförslag i manus.md)"
+  "render": "2026-12-07 20:33 (Fix 5 + djup QA: leoparden tar kärrans handtag på uppslag 1, äpplet når grisens mun, kornen syns, kycklingarnas ansikten syns under hattarna. Förbättringsförslag i manus.md)",
+  "fixedAt": 1796677194466
  },
  "4vv5310y6jmxdo9od7": {
   "ep": "075",
