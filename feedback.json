@@ -18327,5 +18327,115 @@
   "at": 1796596303095,
   "render": "2026-12-06 23:19 (Omgång 10 (--snabb, 181,2 s): ledset ljud när kaninen är ledsen med fågeln, chockad kanin på 'Kan du pipa?', pipan i tassen framför kroppen och blåsmun med runda kinder, tydligare pip långt bort)",
   "fixedAt": 1796597783191
+ },
+ "uxskkhg2j6mxc59dl4": {
+  "ep": "074",
+  "time": "0:04",
+  "sec": 4,
+  "tags": [],
+  "note": "make sure it looks like bg movng too same as road. create long seamless bg",
+  "fixed": false,
+  "at": 1796579856904,
+  "render": "2026-12-06 18:09 (Bokstaven hoppar i vagnen när den sjungs, första vagnen står längre bak så bokstaven går fri från reservhjulet, krit-vagnar ur Flow (--snabb))"
+ },
+ "byoxq1nhy5mxc59vih": {
+  "ep": "074",
+  "time": "0:18",
+  "sec": 18,
+  "tags": [],
+  "note": "make it more clear wheels are moving",
+  "fixed": false,
+  "at": 1796579880137,
+  "render": "2026-12-06 18:09 (Bokstaven hoppar i vagnen när den sjungs, första vagnen står längre bak så bokstaven går fri från reservhjulet, krit-vagnar ur Flow (--snabb))"
+ },
+ "yuij5brbj7mxc5ahjw": {
+  "ep": "074",
+  "time": "0:48",
+  "sec": 48,
+  "tags": [],
+  "note": "make bg ft more with the teal road",
+  "fixed": false,
+  "at": 1796579908700,
+  "render": "2026-12-06 18:09 (Bokstaven hoppar i vagnen när den sjungs, första vagnen står längre bak så bokstaven går fri från reservhjulet, krit-vagnar ur Flow (--snabb))"
+ },
+ "sm3a85d9m9mxc5b9di": {
+  "ep": "074",
+  "time": "1:01",
+  "sec": 61,
+  "tags": [],
+  "note": "Add a little rope or connector with vagn and car",
+  "fixed": false,
+  "at": 1796579944758,
+  "render": "2026-12-06 18:09 (Bokstaven hoppar i vagnen när den sjungs, första vagnen står längre bak så bokstaven går fri från reservhjulet, krit-vagnar ur Flow (--snabb))"
+ },
+ "9cgigkcb88mxc5bjva": {
+  "ep": "074",
+  "time": "2:08",
+  "sec": 128,
+  "tags": [],
+  "note": "this is a bit ovewhealming",
+  "fixed": false,
+  "at": 1796579958358,
+  "render": "2026-12-06 18:09 (Bokstaven hoppar i vagnen när den sjungs, första vagnen står längre bak så bokstaven går fri från reservhjulet, krit-vagnar ur Flow (--snabb))"
+ },
+ "wj5ql653q6mxc5bxra": {
+  "ep": "074",
+  "time": "2:13",
+  "sec": 133,
+  "tags": [],
+  "note": "waybe bunny drive on hill for some variation",
+  "fixed": false,
+  "at": 1796579976358,
+  "render": "2026-12-06 18:09 (Bokstaven hoppar i vagnen när den sjungs, första vagnen står längre bak så bokstaven går fri från reservhjulet, krit-vagnar ur Flow (--snabb))"
+ },
+ "xkbx7gd31mxcxaqu2": {
+  "ep": "074",
+  "time": "0:38",
+  "sec": 38,
+  "tags": [],
+  "note": "maybe here bunny is just dancing no car.",
+  "fixed": false,
+  "at": 1796626949978,
+  "render": "2026-12-07 07:55 (Ny rendering med --med-sang: sången i ett stycke, A–Q när de sjungs (--snabb))"
+ },
+ "h96dopytbdmxcxaxbw": {
+  "ep": "074",
+  "time": "0:19",
+  "sec": 19,
+  "tags": [],
+  "note": "move bunny a bit to the right in car",
+  "fixed": false,
+  "at": 1796626958395,
+  "render": "2026-12-07 07:55 (Ny rendering med --med-sang: sången i ett stycke, A–Q när de sjungs (--snabb))"
+ },
+ "ul1mn6u7t2mxcxbpu2": {
+  "ep": "074",
+  "time": "0:58",
+  "sec": 58,
+  "tags": [],
+  "note": "imporve appearns of the wagon, maybe bunny walk up to car attaching it jumping in car and then going",
+  "fixed": false,
+  "at": 1796626995338,
+  "render": "2026-12-07 07:55 (Ny rendering med --med-sang: sången i ett stycke, A–Q när de sjungs (--snabb))"
+ },
+ "u8sgu1a78bmxcxc2nl": {
+  "ep": "074",
+  "time": "0:58",
+  "sec": 58,
+  "tags": [],
+  "note": "make wagon a bit bigger position bunny more to the right",
+  "fixed": false,
+  "at": 1796627011953,
+  "render": "2026-12-07 07:55 (Ny rendering med --med-sang: sången i ett stycke, A–Q när de sjungs (--snabb))"
+ },
+ "1qlawn9y0pmxcxcez2": {
+  "ep": "074",
+  "time": "1:06",
+  "sec": 66,
+  "tags": [],
+  "note": "try to avoid overlap of letters",
+  "fixed": false,
+  "at": 1796627027918,
+  "render": "2026-12-07 07:55 (Ny rendering med --med-sang: sången i ett stycke, A–Q när de sjungs (--snabb))"
  }
 }
