@@ -11484,7 +11484,7 @@
  },
  "035-en": {
   "name": "Katten hittar julklappar (engelska)",
-  "status": "klar",
+  "status": "schemalagd",
   "manus": [
    [
     "01-kritan-ritar",
@@ -11672,7 +11672,9 @@
   "duration": 277.6,
   "rendered": "2026-12-06 19:23 (035-en QA: ny Shanny-tagning av 27 (drawing, inte drying), EN-ljudtider i rader.mjs (rad 4, 6, 22, 26: djurljud och brr )",
   "file": "avsnitt/035-katten-hittar-julklappar/film/avsnitt-035-en.mp4",
-  "approved": 1796674682618
+  "approved": 1796674682618,
+  "publish": "2026-12-18 09:00",
+  "youtube": "https://youtu.be/x1M992JqGRc"
  },
  "034-en": {
   "name": "034-en Christmas Tree (Musen pyntar granen, EN)",
