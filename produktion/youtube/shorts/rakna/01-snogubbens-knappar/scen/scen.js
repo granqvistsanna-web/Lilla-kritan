@@ -14,7 +14,7 @@ import { $, kl, k01, lerp, mjuk, bump, v3, rader, scenen, bild, ruta, bredare, m
 import { kulleSno, frost, granSno } from '/avsnitt/064-vintern-i-boken/kod/vinter.js';
 import { kaltTrad, GRENAR, punkt, W as TW, H as TH } from '/avsnitt/064-vintern-i-boken/prov/trad/trad.js';
 
-const RD = rader(await import('./rader.mjs')), { RAD, S, LN, MAL, DURATION, rad, ROSTMAPP, MATTA, RITA, RAKNA, HAR, SAK, HUR, VIN, FAG, LED, ROP, KRP, PIP, BLA, SVR, FLYG, FAM, FIR, KUL, HEJ2 } = RD;
+const RD = rader(await import('./rader.mjs')), { RAD, S, LN, MAL, DURATION, rad, ROSTMAPP, MATTA, RITA, RAKNA, HAR, KLAR, SAK, HUR, VIN, FAG, LED, ROP, KRP, PIP, BLA, SVR, FLYG, FAM, FIR, KUL, HEJ2 } = RD;
 const SC = scenen(), { scen, cam } = SC;
 cam.near = 0.1; cam.updateProjectionMatrix();
 
@@ -269,6 +269,10 @@ function kaninRad(t, r) {   // kaninen i raden r vid tiden t: [ansikte, pose, fr
     case 'fin': f = L.blanda(B('jatteglad'), 'kawaii', mjuk((tl - 0.2 - LN(18)) / 0.3)); p.luta = 3 * Math.sin(tl * 5) * bump(0.2 + LN(18), r.d, tl, 0.2); break;
     case 'har': { const i = kl(0, 3, HAR_T.filter(h => t >= h - 0.15).length - 1);   // tittar på saken Malin säger
       f = L.blanda({ ...B('nyfiken'), titt: blick(DELAR()[i]) }, 'jatteglad', 0.4 * bump(HAR_T[i] + 0.3, HAR_T[i] + 1.1, t, 0.25)); p.rikt = -0.3 * mjuk(tl / 0.4); break; }
+    case 'klar': { const d = KLAR.skakD, u = tl - KLAR.skak, e = mjuk(kl(0, 1, u / 0.3)) * mjuk(kl(0, 1, (d - u) / 0.4)), fas = 2 * Math.PI * 2 * kl(0, d, u) / d;   // skakar på huvudet (som rigg-motorns skakaHuvud, 2 varv)
+      const sk = u > 0 && u < d ? e * Math.sin(fas) : 0, sl = u > 0 && u < d ? e * Math.sin(fas - 0.9) : 0;
+      f = L.blanda({ ...B('glad'), titt: blick(mage) }, 'nyfiken', mjuk((tl - KLAR.skak + 0.2) / 0.3)); f = { ...f, titt: [f.titt[0] + 9 * sk, f.titt[1]] };
+      p.skak = [sk, sl]; p.luta = (p.luta || 0) + 1.5 * sk; p.oron = [(p.oron?.[0] || 0) + 6 * sl, (p.oron?.[1] || 0) - 6 * sl]; p.rikt = -0.2; break; }
     case 'saknas': { const prat = bump(SAK.prat, SAK.prat + 1.4, tl, 0.15), q = tl * 9, fund = bump(SAK.m1 + 0.4, SAK.prat, tl, 0.3);   // funderar, pratar och pekar på magen
       f = L.blanda({ ...B('nyfiken'), titt: [6 * fund, -6 * fund] }, 'jatteglad', (0.5 + 0.5 * Math.sin(q)) * prat); p.luta = 6 * fund + 4 * Math.sin(q * 0.5) * prat; p.upp = 0.15 * Math.abs(Math.sin(q * 0.5)) * prat;
       const k = bump(SAK.prat + 0.4, SAK.ja, tl, 0.3); arm(k); if (k > 0) { f = { ...f, titt: blick(mage) }; p.rikt = -0.3 * k; [f, p] = L.ARMROR.peka(f, p, rigg(mage), k); }
@@ -325,7 +329,7 @@ function kaninRad(t, r) {   // kaninen i raden r vid tiden t: [ansikte, pose, fr
 }
 // Omgång 9 (Sanna 6/12 "improve bunny rig overall a bit more fluid"): byten mellan raderna glider över 0,45 s (lageMjuk, 006),
 // och ett lugnt liv ovanpå: kroppen gungar från fötterna (boj), huvudet följer 0,22 varv efter, öronen och lediga armar 0,4 varv efter (lk-figur 3c, i fas, ingen fjäder)
-const BYTE = 0.45, LIV = { ledsen: 0.3, ropa: 0.3, kanin: 0.5, pipa: 0.5, blasa: 0.25, kul: 0.4, fira: 0.3, rita: 0.6, fem: 0.6 }, livK = id => LIV[id] ?? 0.8;
+const BYTE = 0.45, LIV = { klar: 0.4, ledsen: 0.3, ropa: 0.3, kanin: 0.5, pipa: 0.5, blasa: 0.25, kul: 0.4, fira: 0.3, rita: 0.6, fem: 0.6 }, livK = id => LIV[id] ?? 0.8;
 function kaninen(t) {
   const r = rad(t), i = RAD.indexOf(r);
   KIND_PUFF = 0;
@@ -457,6 +461,7 @@ vy(0, 'bord'); stilla();
 glid(S('oppna') + 0.6, 2.0, 'halv');
 vy(S('fin'), 'nara');                           // "Vad fin!": snögubben
 HAR_T.forEach((h, i) => glid(h - 0.15, 1.5, 'del' + i));   // långsamt till varje sak när den sägs
+vy(S('klar'), 'nara');                          // "Då är snögubben klar!": hela snögubben, kaninen skakar på huvudet
 vy(S('saknas'), 'kanin');                       // "Vad saknas?": kaninen pratar, skuttar, föreslår fem
 vy(S('rita'), 'nara'); glid(S('rita') + 0.05, 0.7, 'mage');   // klipp till snögubben och in till knapparna medan kritan kommer
 vy(S('vind'), 'nara');                          // vinden tar knappen; fågeln kommer med den och landar på armen (samma bild)

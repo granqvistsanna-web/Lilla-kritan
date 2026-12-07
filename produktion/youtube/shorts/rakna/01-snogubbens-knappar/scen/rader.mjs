@@ -35,6 +35,9 @@ export const ROST = [
   ['58-kan-du-pipa', 'Kan du pipa, kaninen?'], ['59-fem-faglar-fem-knappar', 'Fem fåglar och fem knappar!'], ['60-med-sina-kompisar', 'Nu är fågeln med sina kompisar.'],
   // rost-8.txt (Sanna 6/12: "better outro … vilken kul dag, vad sa du kaninen, ska du gå in och värma tassarna, bra idé")
   ['61-vilken-kul-dag', 'Vilken kul dag!'], ['62-vad-sa-du-kaninen', 'Vad sa du, kaninen?'], ['63-varma-tassarna', 'Ska du gå in och värma tassarna?'],
+  // rost-12.txt (Sanna 7/12: "då är snögubben klar, kaninen skakar på huvudet, nähä vad saknas?", "vad många kompisar, hur många … vi räknar")
+  ['64-da-ar-snogubben-klar', 'Då är snögubben klar!'], ['65-naha-vad-saknas', 'Nähä? Vad saknas då?'], ['66-vad-manga-kompisar', 'Vad många kompisar!'],
+  ['67-hur-manga-faglar', 'Hur många fåglar?'], ['68-vi-raknar', 'Vi räknar!'],
 ].map(([f, text]) => [f, TJ[f].d, text]);
 const L = n => ROST[n - 1][1], LUFT = 0.9;
 export const RAKNA = [55, 3, 4, 5, 6];   // "En. Två. Tre. Fyra. Fem." (Sanna 6/12: "dont count ett instead en": en knapp, en fågel)
@@ -45,8 +48,10 @@ export const RAKNA = [55, 3, 4, 5, 6];   // "En. Två. Tre. Fyra. Fem." (Sanna 6
 // fågeln tydligt ledsen och svarar med ett litet piip, "Kan du pipa, kaninen?", pipan i närbild, två pip långt bort, "Fem fåglar och fem knappar!".
 // har: en sak i taget, kameran glider långsamt till saken när den sägs (inga glimtar: "sparkles is a bit much")
 export const HAR = { m: [] }; { let x = 0.5; for (const n of [42, 43, 44, 45]) { HAR.m.push(x); x += L(n) + 1.1; } HAR.d = x + 0.1; }
-// saknas: "Vad saknas?", kaninen funderar, pratar och pekar på magen, "Vad sa du?", "Just det! Knappar av stenar.", ja-skutt ("Sen är snögubben klar" bort)
-export const SAK = { m1: 0.3 }; SAK.prat = SAK.m1 + L(46) + 1.3; SAK.m2 = SAK.prat + 1.6; SAK.m3 = SAK.m2 + L(19) + 0.8; SAK.ja = SAK.m3 + L(47) + 0.2; SAK.d = SAK.ja + 1.7;
+// klar (omgång 12): hela snögubben, "Då är snögubben klar!", kaninen skakar på huvudet (mmm)
+export const KLAR = { m: 0.3 }; KLAR.skak = KLAR.m + L(64) + 0.3; KLAR.skakD = 1.8; KLAR.d = KLAR.skak + KLAR.skakD + 0.3;
+// saknas: "Nähä? Vad saknas då?" (omgång 12, förut "Vad saknas?"), kaninen funderar, pratar och pekar på magen, "Vad sa du?", "Just det! Knappar av stenar.", ja-skutt ("Sen är snögubben klar" bort)
+export const SAK = { m1: 0.3 }; SAK.prat = SAK.m1 + L(65) + 1.3; SAK.m2 = SAK.prat + 1.6; SAK.m3 = SAK.m2 + L(19) + 0.8; SAK.ja = SAK.m3 + L(47) + 0.2; SAK.d = SAK.ja + 1.7;
 // hurmanga: "Hur många knappar ska snögubben få?", kaninen funderar (mmm), räcker upp tassen och svarar, "Fem? Ja, fem knappar!"
 export const HUR = { m1: 0.3 }; HUR.mmm = HUR.m1 + L(24) + 0.4; HUR.tass = HUR.mmm + 1.4; HUR.m2 = HUR.tass + 1.2; HUR.d = HUR.m2 + L(49) + 0.8;
 // Tiderna inne i raderna (s från radens början), som scen.js också läser
@@ -78,11 +83,13 @@ export const SVR = { pip: 1.4, pip2: 2.5 }; SVR.m = SVR.pip2 + 0.67 + 0.7;
 export const FLYG = 1.3, FAM = { land: [] };
 { let land = 0.15 + FLYG; for (let j = 0; j < 4; j++) { FAM.land.push(land); land += j === 0 ? 0.55 + L(54) + 0.4 : 1.2; } }
 FAM.m = FAM.land[0] + 0.55; FAM.bla0 = FAM.land[3] + 0.8; FAM.blaFlyg = 1.7; FAM.blaLand = FAM.bla0 + FAM.blaFlyg;
-FAM.ord = [0, 1, 2, 3, 4].map(i => FAM.blaLand + 1.1 + 1.3 * i); FAM.fem = FAM.ord[4] + L(6) + 0.8;
+// omgång 12: "Vad många kompisar!" (en fågel piper), "Hur många fåglar?" (paus), "Vi räknar!", sedan räkningen
+FAM.m66 = FAM.blaLand + 0.6; FAM.kvitt = FAM.m66 + L(66) + 0.1; FAM.m67 = FAM.m66 + L(66) + 0.8; FAM.m68 = FAM.m67 + L(67) + 1.0;
+FAM.ord = [0, 1, 2, 3, 4].map(i => FAM.m68 + L(68) + 0.6 + 1.3 * i); FAM.fem = FAM.ord[4] + L(6) + 0.8;
 // fira: alla firar: kaninen skuttar och klappar, fåglarna viftar, snögubben blinkar, "Fem fåglar och fem knappar!", "Nu är fågeln med sina kompisar."
 export const FIR = { klapp: 0.6 }; FIR.m1 = FIR.klapp + 2.6; FIR.knappar = FIR.m1 + 0.55 * L(59); FIR.m2 = FIR.m1 + L(59) + LUFT;   // riggens klapp: händerna möts 1,0, 1,5 och 2,0 s efter FIR.klapp
 // kul (Sanna 6/12, omgång 8): "Vilken kul dag!", kaninen huttrar (brr) i närbild, "Vad sa du, kaninen?" "Ska du gå in och värma tassarna?", kaninen ja och skutt, "Ja, bra idé!"
-export const KUL = { m1: 0.4 }; KUL.brr = KUL.m1 + L(61) + 0.9; KUL.m2 = KUL.brr + 1.4; KUL.m3 = KUL.m2 + L(62) + 0.6; KUL.ja = KUL.m3 + L(63) + 0.5; KUL.m4 = KUL.ja + 1.0; KUL.d = KUL.m4 + L(21) + LUFT;
+export const KUL = { m1: 0.4 }; KUL.fniss = KUL.m1 + L(61) + 0.1; KUL.brr = KUL.fniss + 1.6 + 0.6; KUL.m2 = KUL.brr + 1.4; KUL.m3 = KUL.m2 + L(62) + 0.6; KUL.ja = KUL.m3 + L(63) + 0.5; KUL.m4 = KUL.ja + 1.0; KUL.d = KUL.m4 + L(21) + LUFT;   // omgång 12: klippet till närbilden (brr − 0,4) först när fnisset (1,6 s) är slut, förut gick det över klippet
 const HEJ = 0.5, HEJ2 = HEJ + L(15) + 0.7;   // "Hej då, snögubben!" direkt, "Hej då, kaninen! Hej då, fåglarna!" efter
 export { HEJ2 };
 const FPIP = j => `fagel-pip/fagel-pip-${[1, 2, 3, 6][j]}`;
@@ -98,9 +105,11 @@ export const RADER = [
     bild: 'Kaninen blir stolt och fnissar, snögubben blinkar' },
   { id: 'har', d: HAR.d, malin: [42, 43, 44, 45].map((n, i) => [n, HAR.m[i]]),
     bild: 'Snögubben (nara). Malin går igenom den, en sak i taget, kameran glider långsamt till saken: halsduken, armarna (vickar), moroten, ögonen (blinkar). Kaninen tittar på varje sak' },
-  { id: 'saknas', d: SAK.d, malin: [[46, SAK.m1], [19, SAK.m2], [47, SAK.m3]],
+  { id: 'klar', d: KLAR.d, malin: [[64, KLAR.m]], ljud: [['kanin-ny/kanin-ny-mmm-3', KLAR.skak + 0.2]],
+    bild: 'Klipp ut till hela snögubben och kaninen (nara). "Då är snögubben klar!" Kaninen skakar på huvudet, öronen släpar efter, mmm' },
+  { id: 'saknas', d: SAK.d, malin: [[65, SAK.m1], [19, SAK.m2], [47, SAK.m3]],
     ljud: [['kanin-ny/kanin-ny-fragande-1', SAK.prat], ['kanin-ny/kanin-ny-ja-2', SAK.ja], ['landa-mjuk/landa-mjuk-2', SAK.ja + 0.45, 0.35]],
-    bild: 'Närbild på kaninen. "Vad saknas?" Kaninen funderar, pratar och pekar på snögubbens mage. "Vad sa du?" "Just det! Knappar av stenar." Kaninen svarar ja och skuttar' },
+    bild: 'Närbild på kaninen. "Nähä? Vad saknas då?" Kaninen funderar, pratar och pekar på snögubbens mage. "Vad sa du?" "Just det! Knappar av stenar." Kaninen svarar ja och skuttar' },
   { id: 'hurmanga', d: HUR.d, malin: [[24, HUR.m1], [49, HUR.m2]], ljud: [['kanin-ny/kanin-ny-mmm-1', HUR.mmm], ['kanin-ny/kanin-ny-ja-3', HUR.tass + 0.2]],
     bild: 'Närbild på kaninen. "Hur många knappar ska snögubben få?" Kaninen funderar (mmm), räcker upp tassen och svarar. "Fem? Ja, fem knappar!"' },
   { id: 'rita', d: ritOrd(4) + L(6) + 0.3, malin: [0, 1, 2, 3, 4].map(i => [RAKNA[i], ritOrd(i)]),
@@ -125,15 +134,15 @@ export const RADER = [
     bild: 'Närbild på kaninen och pipan: pipan till munnen, kaninen blåser pip-pip, pipan skakar och små ljudbågar går ut. Klipp ut (nara): fågeln piggnar till och tittar upp. "Pip-pip! Den låter som en fågel!"' },
   { id: 'svar', d: SVR.m + L(37) + LUFT, malin: [[37, SVR.m]], ljud: [['fagel-pip/fagel-pip-1', SVR.pip, 0.6], ['fagel-pip/fagel-pip-2', SVR.pip2, 0.7]],   // omgång 10 (Sanna 6/12 "more clear bird sound"): klara pip, inte det svaga fagel-pip-4
     bild: 'Samma. Tyst en stund … två pip långt borta, små ljudbågar från trädet i bildens kant. Kaninen spetsar öronen, fågeln sträcker på sig mot ljudet. "Oj! Någon svarar!"' },
-  { id: 'familj', d: FAM.fem + L(23) + LUFT, malin: [[54, FAM.m], ...FAM.ord.map((o, i) => [RAKNA[i], o]), [23, FAM.fem]],
-    ljud: [['vingflax/vingflax-2', 0.15, 0.3], ...FAM.land.map((l, j) => [FPIP(j), l, 0.32]), ['vingflax/vingflax-3', FAM.bla0, 0.3], ['fagel-pip/fagel-pip-5', FAM.blaLand, 0.3],
+  { id: 'familj', d: FAM.fem + L(23) + LUFT, malin: [[54, FAM.m], [66, FAM.m66], [67, FAM.m67], [68, FAM.m68], ...FAM.ord.map((o, i) => [RAKNA[i], o]), [23, FAM.fem]],
+    ljud: [['vingflax/vingflax-2', 0.15, 0.3], ...FAM.land.map((l, j) => [FPIP(j), l, 0.32]), ['vingflax/vingflax-3', FAM.bla0, 0.3], ['fagel-pip/fagel-pip-5', FAM.blaLand, 0.3], [FPIP(2), FAM.kvitt, 0.3],
       ['tindra/tindra-1', FAM.fem + 0.2, 0.8]],
-    bild: 'Klipp till trädet. Fyra fåglar landar mjukt på grenarna, en i taget, var och en piper. "Där kommer kompisarna!" efter den första. Den blå flyger dit från snögubben. Räkning från vänster (En … Fem), varje fågel hoppar lite på sitt ord, räknaren i hörnet. Alla hoppar: "Fem fåglar!"' },
+    bild: 'Klipp till trädet. Fyra fåglar landar mjukt på grenarna, en i taget, var och en piper. "Där kommer kompisarna!" efter den första. Den blå flyger dit från snögubben. "Vad många kompisar!" (en piper) "Hur många fåglar?" "Vi räknar!" Räkning från vänster (En … Fem), varje fågel hoppar lite på sitt ord, räknaren i hörnet. Alla hoppar: "Fem fåglar!"' },
   { id: 'fira', d: FIR.m2 + L(60) + LUFT, malin: [[59, FIR.m1], [60, FIR.m2]],
     ljud: [['kanin-ny/kanin-ny-jippi-2', 0.1], ['vingflax/vingflax-4', 0.15, 0.3], ...[1.0, 1.5, 2.0].map((k, i) => [`klapp/klapp-${i % 2 + 1}`, FIR.klapp + k, 0.6]), ['tindra/tindra-1', FIR.knappar, 0.6]],
     bild: 'Hela bilden: snögubben, kaninen och fåglarna i trädet. Kaninen skuttar och klappar, fåglarna viftar. "Fem fåglar och fem knappar!" (fåglarna hoppar, knapparna glimtar). "Nu är fågeln med sina kompisar."' },
   { id: 'kul', d: KUL.d, malin: [[61, KUL.m1], [62, KUL.m2], [63, KUL.m3], [21, KUL.m4]],
-    ljud: [['kanin-ny/kanin-ny-fniss-3', KUL.m1 + L(61) + 0.1], ['kanin-ny/kanin-ny-brr-1', KUL.brr], ['kanin-ny/kanin-ny-ja-2', KUL.ja], ['landa-mjuk/landa-mjuk-2', KUL.ja + 0.45, 0.35]],
+    ljud: [['kanin-ny/kanin-ny-fniss-3', KUL.fniss], ['kanin-ny/kanin-ny-brr-1', KUL.brr], ['kanin-ny/kanin-ny-ja-2', KUL.ja], ['landa-mjuk/landa-mjuk-2', KUL.ja + 0.45, 0.35]],
     bild: 'Samma bild. "Vilken kul dag!" Kaninen fnissar. Klipp till närbild: kaninen huttrar, brr, och gnider tassarna. "Vad sa du, kaninen?" "Ska du gå in och värma tassarna?" Kaninen svarar ja och skuttar. "Ja, bra idé!"' },
   { id: 'hejda', d: HEJ2 + L(25) + 1.8, malin: [[15, HEJ], [25, HEJ2]],
     ljud: [['vingflax/vingflax-3', HEJ2 + 0.55 * L(25), 0.35], ['fagel-pip/fagel-pip-2', HEJ2 + 0.75 * L(25), 0.3], ['kanin-ny/kanin-ny-hej-2', HEJ2 + L(25) + 0.2]],

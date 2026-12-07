@@ -11,7 +11,32 @@ Första provet av den nya räkneformen (Sanna 2026-12-05: *"current räkna is to
 | 3 · Röst | Omgång 4 (5/12 natt, Sanna ja till replikerna): 26 *"Hur många fåglar?"* och 27 *"Och en till …"*, en fil per replik med `eleven-repliker.py` (v4, Malin), whisper hör *"Hur många fåglar?"* och *"Och en till."* ([`rost-4.txt`](rost-4.txt)). 15 repliker i tagning 1; tagning 2 (5/12, Sanna ja): 8 nya, intro och fåglarna, v4, delad vid pauserna (18, 22, 23 klippta för hand). Räkneorden för fåglarna är 02–06 igen. Omgång 3 (5/12 kväll): 24 "Hur många knappar ska snögubben få?" och 25 "Hej då, kaninen! Hej då, fåglarna!" (snöflingornas två repliker spelades in men togs bort med snöflingorna), en fil per replik med `eleven-repliker.py`, whisper rätt på alla fyra | [`rost.txt`](rost.txt), [`rost-2.txt`](rost-2.txt), [`rost-3.txt`](rost-3.txt), `produktion/ljud-original/roster/rakna-snogubbens-knappar/malin-tagning-2.mp3` |
 | 4 · Ljud | – bara befintliga (kaninens familj, `pop`, `glimt`, `krita-ritar`, `vinterljud-2`) | |
 | 6a · Stillbilder | omgång 4 kollade av Claude (se nedan). Omgång 3 (5/12 kväll): fåglarna landar och räknas i trädet (närbild), hej då med kaninen och fåglarna i bild, "Hur många knappar ska snögubben få?" före ritandet, närbilder i introt, snöhögen med knappen längre bort, lätt snöfall, fyra granar till. Snöflingorna att räkna provades och togs bort ("not very clear"). Omgång 2 (16:9, intro, räknaren, fåglarna) var godkänd | `scen/` |
-| 6b · Förhandsvisning | ⏳ väntar på Sanna: omgång 11, `--snabb`, 181,2 s (se *Omgång 11*). Tidigare: omgång 4, 16:9 `--snabb`, 110,3 s, första räkningen (rad `rita`) börjar 29,1 s. Förra versionen i `scen/aldre/scen-fore-ideer.mp4`. Omgång 3: ca 100 s, kaninens ljud ett i taget (aldrig ovanpå varandra eller under Malin). Omgång 2 (85,4 s) var godkänd | `scen/scen.mp4`, `scen/scen-qa.jpg` |
+| 6b · Förhandsvisning | ⏳ väntar på Sanna: omgång 12, `--snabb`, 194,3 s, med bokens musik (se *Omgång 12*). qa-film utan anmärkningar. Fnisset i `kul` gick över klippet till närbilden (flaggat 172,2 s): klippet väntar nu tills fnisset är slut (+1,4 s); bara `kul` till slutet renderades om (169,8 s–) och skarvades på, förra i `scen/aldre/scen-omgang12-fore-kul.mp4`. Omgång 11: 181,2 s. Tidigare: omgång 4, 16:9 `--snabb`, 110,3 s, första räkningen (rad `rita`) börjar 29,1 s. Förra versionen i `scen/aldre/scen-fore-ideer.mp4`. Omgång 3: ca 100 s, kaninens ljud ett i taget (aldrig ovanpå varandra eller under Malin). Omgång 2 (85,4 s) var godkänd | `scen/scen.mp4`, `scen/scen-qa.jpg` |
+
+## Omgång 12 (7/12): musik, "Då är snögubben klar!", räkna fåglarna med en fråga
+
+Sanna 7/12 (feedback på omgång 11): *"add music"* (0:02); *"maybe malin says, då är snögubben klar, kaninen skakar på huvudet, nähä vad saknas?"* och *"polish script"* (0:21); *"add something like vad många kompisar, hur många är de? vi räknar"* (2:23).
+
+**Vad som ändras**
+
+- **Musik:** Kritans boks musik (`assets/ljud/musik/kritans-bok.m4a`, samma som i alla böcker) med `produktion/three-rum/popupbok/musik.sh`: från första bilden, när boken öppnas, tonas ut ca 9 s in och sänks under Malin; slutet med sista tonen när pärmen slår igen. Ingen ny musik.
+- **0:21, `har` → `saknas`:** efter *"Och två ögon."* klipp ut så att hela snögubben syns: *"Då är snögubben klar!"* Kaninen skakar på huvudet (öronen släpar efter) med ett frågande ljud. Närbild på kaninen: *"Nähä? Vad saknas då?"* (ersätter 46 *"Vad saknas?"*). Sedan som förut: kaninen pratar och pekar på magen, *"Vad sa du?"*, *"Just det! Knappar av stenar."*
+- **2:23, `familj`:** när den blå fågeln har landat hos de andra: *"Vad många kompisar!"* (fåglarna kvittrar), *"Hur många fåglar?"* (alla fåglar tittar mot oss, 1 s paus), *"Vi räknar!"*, sedan *"En … Fem"* och *"Fem fåglar!"* som förut.
+- Filmen blir ca 7 s längre (ca 188 s).
+
+**Malins nya repliker (v4, en fil per replik med `eleven-repliker.py`)**
+
+```
+64-da-ar-snogubben-klar  [happy] Då är snögubben klar!
+65-naha-vad-saknas  [curious] Nähä? Vad saknas då?
+66-vad-manga-kompisar  [happy] Vad många kompisar!
+67-hur-manga-faglar  [curious] Hur många fåglar?
+68-vi-raknar  [happy] Vi räknar!
+```
+
+*"Hur många fåglar?"* finns redan (26, tagning från 5/12), men spelas in igen i samma omgång så att de tre replikerna låter likadant. Används inte längre: 46.
+
+**Inspelad 7/12 (Sanna: "Ja, spela in"):** 5 repliker i [`rost-12.txt`](rost-12.txt), v4, Malin, whisper rätt på alla (65 hörs som *"Nähe, vad saknas då?"*), längderna i `tider.json`. **Byggd:** ny rad `klar` (4,5 s, vyn `nara`): kaninen skakar på huvudet två varv på 1,8 s (riggens `skak`, öronen släpar) med `kanin-ny-mmm-3`. I `familj` kommer de tre replikerna efter att den blå landat, ett pip efter *"Vad många kompisar!"*. Fåglarna vänder sig inte mot oss (urklippen vänds inte). Musiken läggs på efter renderingen med `musik.sh`.
 
 ## Omgång 11 (6/12): nytt ledset kaninljud, putsning efter djup QA
 
