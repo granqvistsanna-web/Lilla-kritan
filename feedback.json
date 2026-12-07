@@ -18576,9 +18576,10 @@
   "sec": 81,
   "tags": [],
   "note": "place cow mouth more in center and higher up. animate moo on moo sound effect",
-  "fixed": false,
+  "fixed": true,
   "at": 1796672109757,
-  "render": "2026-12-07 20:09 (Fix 5: En bok! / Titta, en bondgård!, grisen vill ha fler äpplen (trädet vickar, äpplena faller och rullar till grisen, regn av äpplen), hönan lägger tre ägg och tre kycklingar kläcks med skalet som hatt)"
+  "render": "2026-12-07 20:09 (Fix 5: En bok! / Titta, en bondgård!, grisen vill ha fler äpplen (trädet vickar, äpplena faller och rullar till grisen, regn av äpplen), hönan lägger tre ägg och tre kycklingar kläcks med skalet som hatt)",
+  "fixedAt": 1796677173603
  },
  "oz3wz4lssvmxdo7cjx": {
   "ep": "075",
