@@ -2016,9 +2016,11 @@
   "duration": 23.7,
   "rendered": "2026-11-28 18:34 (flaggan vajar på slutet)",
   "file": "produktion/youtube/shorts/gissa/arstider/glass/glass-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Gissa årstider: glass",
-  "approved": 1796068977565
+  "approved": 1796068977565,
+  "publish": "2026-12-23 12:00",
+  "youtube": "https://youtube.com/shorts/MkwvWkvJdrk"
  },
  "GA-apple": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/GA-apple-1128-1835.mp4",
