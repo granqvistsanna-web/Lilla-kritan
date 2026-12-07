@@ -18448,5 +18448,45 @@
   "at": 1796627027918,
   "render": "2026-12-07 07:55 (Ny rendering med --med-sang: sången i ett stycke, A–Q när de sjungs (--snabb))",
   "fixedAt": 1796627918334
+ },
+ "v9hsgsot6nmxcxe1uu": {
+  "ep": "rakna-01",
+  "time": "0:02",
+  "sec": 2,
+  "tags": [],
+  "note": "add music",
+  "fixed": false,
+  "at": 1796627104229,
+  "render": "2026-12-06 23:56 (Omgång 11 (--snabb, 181,2 s): nytt ledset kaninljud (mjukt fallande aww), hängande öron när kaninen är ledsen, pipan syns hela tiden i blås-närbilden)"
+ },
+ "y63utbqmswmxcxhgck": {
+  "ep": "rakna-01",
+  "time": "2:23",
+  "sec": 143,
+  "tags": [],
+  "note": "add something like vad många kompisar, hur många år dom? vi räknar",
+  "fixed": false,
+  "at": 1796627262980,
+  "render": "2026-12-06 23:56 (Omgång 11 (--snabb, 181,2 s): nytt ledset kaninljud (mjukt fallande aww), hängande öron när kaninen är ledsen, pipan syns hela tiden i blås-närbilden)"
+ },
+ "kyf1xa6zbwmxcxiydh": {
+  "ep": "rakna-01",
+  "time": "0:21",
+  "sec": 21,
+  "tags": [],
+  "note": "maybe malin says, då är snögubben klar, kanienn skakr på huvudet, nähä vad saknas?",
+  "fixed": false,
+  "at": 1796627332997,
+  "render": "2026-12-06 23:56 (Omgång 11 (--snabb, 181,2 s): nytt ledset kaninljud (mjukt fallande aww), hängande öron när kaninen är ledsen, pipan syns hela tiden i blås-närbilden)"
+ },
+ "1j9y0jdc33mxcxj24k": {
+  "ep": "rakna-01",
+  "time": "0:21",
+  "sec": 21,
+  "tags": [],
+  "note": "polish script",
+  "fixed": false,
+  "at": 1796627337860,
+  "render": "2026-12-06 23:56 (Omgång 11 (--snabb, 181,2 s): nytt ledset kaninljud (mjukt fallande aww), hängande öron när kaninen är ledsen, pipan syns hela tiden i blås-närbilden)"
  }
 }
