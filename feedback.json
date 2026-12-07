@@ -18532,9 +18532,10 @@
   "sec": 227,
   "tags": [],
   "note": "maybe longer scene with counting eggs that hen lay make it something like tree eggs, and then bigger anticipation when chicks show up",
-  "fixed": false,
+  "fixed": true,
   "at": 1796663525177,
-  "render": "2026-12-07 09:35 (Runda kon och grisen med kinder (grisen mindre än kon), plus fix 4: ny sidvändning, slutet utanför boken, 'Titta, en stor hage!', mjölkkanna och solrosor)"
+  "render": "2026-12-07 09:35 (Runda kon och grisen med kinder (grisen mindre än kon), plus fix 4: ny sidvändning, slutet utanför boken, 'Titta, en stor hage!', mjölkkanna och solrosor)",
+  "fixedAt": 1796672628613
  },
  "z64k2bdih5mxdo57qu": {
   "ep": "075",
