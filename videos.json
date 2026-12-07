@@ -10818,7 +10818,7 @@
  },
  "041-en": {
   "name": "041 EN: Bunny's Warm Bath",
-  "status": "klar",
+  "status": "schemalagd",
   "manus": [
    [
     "01-kritan-ritar",
@@ -11041,7 +11041,9 @@
   "duration": 282.7,
   "rendered": "2026-12-06 19:23 (041-en QA: rapport (qa-film.sh, whisper, krockar, pauser, bild, språk); Shanny flyttad efter kaninens ljud i rad 5, 15,)",
   "file": "avsnitt/041-kaninen-badar-varmt/film/avsnitt-041-en.mp4",
-  "approved": 1796674682618
+  "approved": 1796674682618,
+  "publish": "2026-12-19 09:00",
+  "youtube": "https://youtu.be/oXKGuNs_C7o"
  },
  "044-en": {
   "name": "044-en",
