@@ -1,8 +1,10 @@
 # Mix 7 – Vår och sommar – text till YouTube
 
+**Ombyggda versionen (5 dec) uppladdad och offentlig 2026-12-07: https://youtu.be/avJ4rz8Lpqw** (Sanna godkände ombygget och bytet 7/12; miniatyr `thumbnail/miniatyr-strimma-b.png`, titel, beskrivning, taggar, gjord för barn och spellistorna enligt nedan). Den förra Re004J19RsI är satt till Privat.
+
 
 **Uppladdad och satt till Offentlig 2026-12-02 kväll: https://youtu.be/Re004J19RsI** (publiceras när bearbetningen är klar; miniatyren bytt samma kväll till B-bilden `thumbnail/miniatyr-strimma-b.png` (en figur, "Mix" stort med årstiden under, Sanna 2026-12-02; uppladdad igen 23-tiden); titel, beskrivning, taggar, miniatyr, gjord för barn och spellistorna enligt nedan).
-**Ombyggd 2026-12-05 (39:01), inte uppladdad till YouTube:** Gissa blomman säger "En gul blomma!", 065 med ny replik och musens hopp (klipp 284,36), 057 där svansen glider ner bakom handfatet. Kapitlen ovan är uppdaterade. Väntar på Sannas OK för att byta på YouTube.
+**Ombyggd 2026-12-05 (39:01), inte uppladdad till YouTube:** Gissa blomman säger "En gul blomma!", 065 med ny replik och musens hopp (klipp 284,36), 057 där svansen glider ner bakom handfatet. Kapitlen ovan är uppdaterade. Bytt på YouTube 2026-12-07 (se överst).
 
 Kanal: **lilla kritan**. Fil: `mix-7.mp4` (38:59), byggd 2026-12-02 med `bash produktion/youtube/mix/scenmix.sh mix-7`. Miniatyr: `thumbnail/miniatyr-strimma.png` (turkos strimma, "Mix vår & sommar", "39 min", godkänd av Sanna 2026-11-30).
 Kapitlen kommer ur `kapitel.txt`, med samma ändringar som i mix 6: introt ingår i första kapitlet och prenumerera-kortet i det sista (minst 10 s per kapitel). Två Gissa efter varandra är ett kapitel, och svaret står inte i kapitlet. **Byggs mixen om: gör om kapitlen.**
