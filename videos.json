@@ -1971,9 +1971,11 @@
   "duration": 23.9,
   "rendered": "2026-11-28 18:34 (flaggan vajar på slutet)",
   "file": "produktion/youtube/shorts/gissa/arstider/lov/lov-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Gissa årstider: löv",
-  "approved": 1796068977565
+  "approved": 1796068977565,
+  "publish": "2026-12-26 12:00",
+  "youtube": "https://youtube.com/shorts/maV9eOFXoMw"
  },
  "GA-snogubbe": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/GA-snogubbe-1128-1834.mp4",
