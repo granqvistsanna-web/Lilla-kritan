@@ -11,7 +11,7 @@ import * as THREE from 'three';
 import { SIDA, duk, tex } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, bild, ruta, kontur, vik, PARM, SLUTET, fallning, figurKort, renaOgon, vink, kritan,
   ljuset, djupskarpa, kamera, starta, mark, mat, lage, fran3, paZ, skjut } from '/produktion/three-rum/popupbok/uppslag.js';
-import { RQ, MW, MD, DJUR, DJURPOS, LEOPOS, KARRPOS, GOMD, LEO1, KARR1, LAD, ALLA, LEO6, KARR6, KYCK, VAND6, VAND_Z, vagen, byggUppslaget } from '../../storyboard/uppslaget.js';
+import { RQ, MW, MD, DJUR, DJURPOS, DPOS, BAKUTAN, LEOPOS, KARRPOS, GOMD, LEO1, KARR1, LAD, ALLA, LEO6, KARR6, KYCK, VAND6, VAND_Z, vagen, byggUppslaget } from '../../storyboard/uppslaget.js';
 
 const RM = await import('../../storyboard/rader.mjs');
 const RD = rader(RM), { RAD, RR, S, MAL, LN, DURATION, rad, MATTA, ROSTMAPP } = RD, N = RM.N, L_ = RM.L;
@@ -172,7 +172,7 @@ async function djurRigg(n, h, [x, z], flip = 1) {
   k.m.scale.x = flip;
   return { n, k, rita, varld, s, MUN, HV, flip, h, fx, hx: (HV[0] - fx) * s };
 }
-const DJ = Object.fromEntries(await Promise.all(Object.entries(DJUR).map(async ([n, { h }]) => [n, await djurRigg(n, h, DJURPOS)])));
+const DJ = Object.fromEntries(await Promise.all(Object.entries(DJUR).map(async ([n, { h }]) => [n, await djurRigg(n, h, DPOS(n))])));
 const ALL = Object.fromEntries(await Promise.all(Object.entries(DJUR).map(async ([n, { h }]) => [n, await djurRigg(n, h, ALLA[n], VAND6.includes(n) ? -1 : 1)])));
 
 // ---- leoparden: v2-riggen med kläderna ----
@@ -203,7 +203,7 @@ function utPos(t) {
 // ---- tiderna ----
 const MT = RM.MT, VT = RM.VANDT, V0 = v => RR[v].v0;
 const UT = { ko: '11', gris: '21', lamm: '26', hona: '31' }, MATA = { ko: '17', gris: '22', lamm: '27' }, NARA = { ko: '18', gris: '23', lamm: '28' };
-const HOR = { 2: '09', 3: '19', 4: '24', 5: '29' }, SAK = { 2: 2, 3: 0, 4: 0, 5: 0 };   // gissraden och saken djuret gömmer sig bakom (index i UPP)
+const HOR = { 2: '09', 3: '19', 4: '24', 5: '29' }, SAK = { 2: 0, 3: 0, 4: 0, 5: 0 };   // gömstället är första kortet (uppslag-layout.json)   // gissraden och saken djuret gömmer sig bakom (index i UPP)
 const VANDR = ['v1', 'v2', 'v3', 'v4', 'v5'], IN = v => S(v) + V0(v) + RM.VANDL + 0.1;   // bladet lyfts v0 s in i raden; leoparden kommer in efter vändningen
 const LAD_KLAR = S('06') + 0.5, KARR_KLAR = S('15') + 0.5;
 const LEOFRAM = [LEOPOS[0] + 0.17, LEOPOS[1] - 0.02];   // nära nog att tassen når djurets mun
@@ -257,7 +257,8 @@ const AGG = (() => { const c = duk(160, 200), q = c.getContext('2d'); q.fillStyl
 
 // ---- djuren: läge och riggens ställning vid t ----
 const HK = [DJURPOS[0] - 0.13, DJURPOS[1] + 0.05];    // hönan vid kornen
-const STAM = 0.875;   // äppelträdets stam (trad-var-1, x 0,79), högra kanten sedd från kameran i grisens djup: 0,89 (gom) och 0,93 (djur)
+const HUSKANT = 0.56;   // hönshusets vänstra vägg (honshus.png 7 % in, h 0,6 vid x 0,8)
+const STAM = 0.95;   // större äppelträd 7/12 (h 0,82 vid x 0,828), mätt i bild; förut 0,875: äppelträdets stam (trad-var-1, x 0,79), högra kanten sedd från kameran i grisens djup: 0,89 (gom) och 0,93 (djur)
 const in2 = k => k01(k) ** 2, ut3 = k => 1 - (1 - k01(k)) ** 3, utBack = k => (k = k01(k), 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2);
 const dampa = (t, f, d) => t < 0 ? 0 : Math.exp(-d * t) * Math.sin(2 * PI * f * t);
 function glad(t, t0, hh) {   // litet glatt hopp vid t0: sats, luft, mjuk landning (rigg-prov)
@@ -272,10 +273,12 @@ function ga(st, u, steg = 4) {   // benen ur sträckan: fyra halvsteg, alla föt
 }
 function spelDjur(n, t) {   // djuret på sitt uppslag (2–5)
   const D = DJ[n], u = DJUR[n].upp, t0 = S(UT[n]), fas = u * 1.3, h = DJUR[n].h, hona = n === 'hona';
-  let st = stall0(t, fas), x = DJURPOS[0], z = DJURPOS[1], y = 0;
+  const DP = DPOS(n);   // grisen står mitt i lerpölen (7/12)
+  let st = stall0(t, fas), x = DP[0], z = DP[1], y = 0;
   // grisen bakom äppelträdet (7/12 "polish pig behind tree"): stammen är smalare än grisen, så allt till höger om stammens
   // högra kant (STAM, i grisens djup) ritas inte, och bara huvudet tittar fram vid stammens vänstra kant
-  const gris = n === 'gris', klipp = X => gris ? D.fx + (STAM - X) / D.s : undefined;
+  // hönan (7/12): hönshuset står på ben, så allt av hönan till höger om husets vänstra vägg (HUSKANT) ritas inte; hon kommer fram bakom huset
+  const gris = n === 'gris', kant = gris ? STAM : hona ? HUSKANT : null, klipp = X => kant != null ? D.fx + (kant - X) / D.s : undefined;
   const titt = pk => gris ? lerp(STAM - 0.02, STAM - 0.17, pk) - D.hx : GOMD[0] + 0.04 - 0.14 * pk;
   // tittut (7/12, Sanna "polish how animals appear"): på varje gissljud tittar huvudet fram vid sakens kant och drar sig tillbaka
   if (t < t0) {
@@ -289,7 +292,7 @@ function spelDjur(n, t) {   // djuret på sitt uppslag (2–5)
   const w0 = t0 + 0.35, w1 = t0 + 2.1, wu = k01((t - w0) / (w1 - w0)), e = 0.5 - 0.5 * Math.cos(PI * wu);   // ansats: hukar först (7/12)
   { const an = bump(t0, t0 + 0.45, t, 0.18); st.sq -= 0.06 * an; st.hg -= 5 * an; }
   const F0 = [titt(gris ? 1 : 0), GOMD[1] - 0.1];
-  x = lerp(F0[0], DJURPOS[0], e); z = lerp(F0[1], DJURPOS[1], k01((e - 0.35) / 0.65));
+  x = lerp(F0[0], DP[0], e); z = lerp(F0[1], DP[1], k01((e - 0.35) / 0.65));
   if (wu > 0 && wu < 1) { st = ga(st, e); y += st.gupp * D.s; }
   // svaret: glad på sitt ljud
   const g1 = glad(t, t0 + 0.4 + L_(UT[n]) + 0.05, h);
@@ -327,7 +330,7 @@ function spelDjur(n, t) {   // djuret på sitt uppslag (2–5)
   y += g1.y; st.sq += g1.sq; st.gl = Math.max(st.gl, g1.gl);
   st.oron = st.oron.map((o, i) => o + (i ? -1 : 1) * 8 * dampa(t - t0 - 0.45 - L_(UT[n]), 3, 3) - st.hg * 0.5);
   st.svans += 10 * st.gl * Math.sin(t * 2 * PI * 2.2);
-  D.k.luft = y; if (gris) st.klipp = klipp(x);
+  D.k.luft = y; if (kant != null) st.klipp = klipp(x);
   return { syns: true, x, z, y, st };
 }
 const RAKNA = [1.65, 2.2, 2.75, 3.3].map(o => S('35') + 0.4 + o);
@@ -461,8 +464,9 @@ async function bildruta(t) {
   BLAD.visible = BLAD_B.visible = vfas === 'vand';
   if (vfas === 'vand') { boj(BLAD, uu); BLAD_B.material.opacity = 1 - mjuk((uu - 0.8) / 0.2); BLAD.material.transparent = true; BLAD.material.opacity = 1 - mjuk((uu - 0.85) / 0.15); }
   // kullarna (gemensamma): de riktiga hör till det nya uppslaget, kopian till det gamla
-  U.BAK.forEach((k, i) => { const e = FALL.e(k, t); placera(k, vfas ? F.ny : F.visad, k.x, k.y, k.z, true, e);
-    if (vfas) placera(BAK2[i], F.gammal, k.x, k.y, k.z, true, 1); else gom(BAK2[i]); });
+  // uppslag 1 och 6 har bara det långa fältbandet (BAKUTAN), inga gröna kullar
+  U.BAK.forEach((k, i) => { const e = FALL.e(k, t), s = vfas ? F.ny : F.visad; placera(k, s, k.x, k.y, k.z, !BAKUTAN.includes(s), e);
+    if (vfas) placera(BAK2[i], F.gammal, k.x, k.y, k.z, !BAKUTAN.includes(F.gammal), 1); else gom(BAK2[i]); });
   // korten på uppslagen
   for (const [u, ks] of Object.entries(U.UPP)) {
     const sida = +u;
@@ -486,6 +490,7 @@ async function bildruta(t) {
   U.KYCKLINGAR.forEach((k, i) => {
     const t0 = S('31') + 0.7 + 0.13 * i, l = hl(t - 0.35 - 0.12 * i);
     if (t < t0 || !l.syns) return gom(k);
+    if (l.x + KYCK[i][0] > HUSKANT - 0.03 && l.z + KYCK[i][1] < -0.2) return gom(k);   // bakom hönshuset: syns inte mellan benen (7/12)
     const lp = hl(t - 0.38 - 0.12 * i), mv = l.syns && lp.syns ? Math.hypot(l.x - lp.x, l.z - lp.z) > 0.0004 : false;
     const y = mv ? 0.009 * Math.abs(Math.sin((t + i) * 12)) : 0;
     k.m.rotation.z = (t > S('33') + 1.0 && t < S('34')) ? -0.25 * Math.max(0, Math.sin((t - S('33')) * 5 + i * 1.3)) ** 6 * (k.m.scale.x < 0 ? -1 : 1) : 0;

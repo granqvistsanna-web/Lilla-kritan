@@ -25,3 +25,15 @@ Alla i Flow 2026-12-06 (Nano Banana, 0 krediter), 4 tagningar var i `grind2/orig
 Alla ark i en bild: [`grind2/alla-grind2.jpg`](grind2/alla-grind2.jpg). Flow tog inte formaten 1:1 och 16:9 den 6/12, så tagningarna har Flows standardformat (kvadratiska). Prompterna för ladugården och hötussen står i `rekvisita/ladugard.md` och `rekvisita/hotuss.md`, de andra i Flow-jobben (`flow-mcp-out/lk-075-bondgard-c`). Originalen till bokens kort ligger i `popupbok/bilder/original/staket-1…4`, `hostack-1…4`, `trag-1…4`.
 
 **Alla kort ihop:** [`grind2/landskapskort.jpg`](grind2/landskapskort.jpg), en platt skiss av uppslaget med djuren och leoparden i kläder. Hönan är den nya tvåbenta (`honan-hedda`), inte `hona-brun`.
+
+## Uppslagen omgjorda (Sanna 2026-12-07)
+
+Granskningssidan [`granska/`](granska/) (den riktiga boken, korten flyttbara) gav läget i [`storyboard/uppslag-layout.json`](storyboard/uppslag-layout.json), som scenen läser. Ladugården 1,0 hög, en sak per sort i en storlek, varje korts fot mätt ur bilden (`fotSank` i `uppslaget.js`), uppslag 6 som uppslag 1 men traktorn bakom staketet till vänster. Nya bilder i Flow (0 krediter), original i `produktion/three-rum/popupbok/bilder/original/075/`:
+
+| Vad | Fil | Tagning |
+|---|---|---|
+| Fältkullar, enkla (bakgrund på alla uppslag; 1 och 6 som ett långt band utan de gröna kullarna) | `popupbok/bilder/faltkullar.png`, `faltkullar-lang.png` | B4 (Sanna *"B4"*); alla i `granska/flow/faltkullar-enkel-jamforelse.jpg`, den detaljerade i `original/075/` |
+| Tråget med höet i | `popupbok/bilder/tragho.png` | 3 |
+| Äppelskruttet som ligger ner | `popupbok/bilder/skruttligg.png` | 1 |
+| Korgen med ägg i halm (hönsgården) | `popupbok/bilder/korg-agg.png` | 2 (Sanna *"basket needs some polish"*) |
+| Traktorn | `assets/rekvisita/traktor-gron-v2` | v2 (Sanna *"tractor v2"*) |

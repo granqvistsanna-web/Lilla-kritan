@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>075 – granska uppslagen</title>
+<!-- 075: granskning av de sex uppslagen före rendering (Sanna 2026-12-07 "show me stills before render, sketch web for me to review and polish").
+     Samma bok, kort och ljus som scenen (produktion/three-rum/popupbok). Korten läses ur layout.json och kan flyttas, skalas, vändas och
+     läggas ner här; "Spara" skriver ner läget som json, som sedan förs in i storyboard/uppslaget.js. Kör: launch "repo" (port 8811),
+     http://127.0.0.1:8811/avsnitt/075-leoparden-matar-djuren-i-boken/granska/ -->
+<style>
+  html, body { margin: 0; height: 100%; background: #1c1b1a; color: #eee; font: 14px/1.4 system-ui, sans-serif; overflow: hidden; }
+  #wrap { display: grid; grid-template-columns: 1fr 340px; height: 100vh; }
+  #stage { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; }
+  canvas#bild { width: 100%; aspect-ratio: 16/9; max-height: 100vh; display: block; cursor: grab; }
+  #ov, #kort, #vinjett { display: none; }
+  aside { background: #262523; padding: 12px; overflow-y: auto; border-left: 1px solid #333; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #aaa; margin: 14px 0 6px; }
+  .rad { display: flex; gap: 4px; flex-wrap: wrap; }
+  button, select { background: #3a3835; color: #eee; border: 1px solid #4a4744; border-radius: 6px; padding: 5px 9px; font: inherit; cursor: pointer; }
+  button.on { background: #e8b84a; color: #222; border-color: #e8b84a; }
+  #lista div { display: grid; grid-template-columns: 1fr 52px 52px 52px; gap: 3px; align-items: center; padding: 2px 4px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+  #lista div.val { background: #4a3f22; }
+  #lista div.las { color: #9ab; }
+  #lista input { width: 100%; box-sizing: border-box; background: #1c1b1a; color: #eee; border: 1px solid #444; border-radius: 3px; font: 11px monospace; padding: 1px 3px; }
+  textarea { width: 100%; box-sizing: border-box; height: 70px; background: #1c1b1a; color: #eee; border: 1px solid #444; border-radius: 6px; font: inherit; }
+  .hj { color: #999; font-size: 12px; }
+  #info { position: absolute; left: 12px; top: 10px; background: rgba(0,0,0,.55); padding: 6px 10px; border-radius: 6px; font-size: 13px; pointer-events: none; }
+  #anteckning { position: absolute; left: 12px; bottom: 10px; right: 12px; background: rgba(0,0,0,.6); padding: 8px 12px; border-radius: 6px; font-size: 13px; pointer-events: none; }
+</style>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage"><canvas id="bild"></canvas><div id="info"></div><div id="anteckning"></div></div>
+  <aside>
+    <h2>Uppslag</h2>
+    <div class="rad" id="uppslag"></div>
+    <h2>Version</h2>
+    <div class="rad"><button data-v="forslag" class="on">Förslag</button><button data-v="nu">Nu (i filmen)</button></div>
+    <h2>Kamera</h2>
+    <div class="rad" id="vyer"></div>
+    <h2>Fälten i bakgrunden</h2>
+    <div class="rad"><select id="bakgrund"><option value="nu">Nu (detaljerat)</option><option>A1</option><option>A2</option><option>A3</option><option>A4</option><option>B1</option><option>B2</option><option>B3</option><option>B4</option></select><span class="hj">A: ett fält per kulle. B: bakre kulle + några stora fält.</span></div>
+    <h2>Saker på uppslaget</h2>
+    <div class="hj">Klicka en sak i bilden. Dra = flytta. Alt+dra = bara djup. + / − = större/mindre, L = lägg ner, F = spegla, ⌫ = ta bort, pilar = knuffa. Högerdra = vrid kameran, hjulet = zooma.</div>
+    <div id="lista" style="margin-top:6px"></div>
+    <div class="rad" style="margin-top:6px"><select id="ny"></select><button id="lagg">Lägg till</button></div>
+    <h2>Anteckning till uppslaget</h2>
+    <textarea id="not" placeholder="Vad ska ändras här?"></textarea>
+    <h2>Spara</h2>
+    <div class="rad"><button id="spara">Kopiera json</button><button id="ladda">Ladda ner</button><button id="aterstall">Återställ förslaget</button></div>
+    <div class="hj" id="status" style="margin-top:6px">Ändringar sparas i webbläsaren. Klistra in json:en i chatten när du är klar.</div>
+  </aside>
+</div>
+<svg id="kort"></svg><svg id="ov"></svg><div id="vinjett"></div>
+<script type="module" src="granska.js"></script>
+</body>
+</html>

@@ -16,15 +16,19 @@ export const BOK = 1.3, MW = 2.26 * BOK, MD = 1.5 * BOK;
 // bakom en sak till höger (höstacken, äppelträdet, blommorna, i hönshuset); det kliver fram åt vänster på svaret
 export const DJUR = { ko: { h: 0.3, upp: 2 }, gris: { h: 0.25, upp: 3 }, lamm: { h: 0.25, upp: 4 }, hona: { h: 0.2, upp: 5 } };
 export const DJURPOS = [0.24, 0.06], LEOPOS = [-0.2, 0.14], KARRPOS = [-0.55, 0.2], GOMD = [0.74, -0.16], LEOH = 0.34, KARRH = 0.17;
-export const LEO1 = [0.08, 0.2], KARR1 = [-0.3, 0.24];                     // uppslag 1: leoparden framför ladugården, kärran ritas bredvid
-export const LAD = [0.02, -0.3, 0.6];                                      // ladugården [x, z, höjd]
+export const LEO1 = [0.08, 0.2], KARR1 = [-0.456, 0.184];   // kärran: Sannas läge i granska/ (7/12)                     // uppslag 1: leoparden framför ladugården, kärran ritas bredvid
+export const LAD = [0.1, -0.42, 1.0];                                     // ladugården [x, z, höjd]: mycket större (Sanna 7/12 "lada can be much bigger")                                      // ladugården [x, z, höjd]
 export const ALLA = { ko: [-0.8, 0.02], gris: [-0.44, 0.14], lamm: [0.3, 0.14], hona: [0.6, 0.04] }, LEO6 = [0.98, 0.2], KARR6 = [1.2, 0.1];   // uppslag 6 (scenen speglar kärran: handtagen mot leoparden)   // uppslag 6
-export const LERPOL = [0.26, 0.16, 0.8];                                   // [x, z, bredd]
+export const LERPOL = [0.24, 0.16, 0.9];                                   // [x, z, bredd]
 // kycklingarna (Sanna 2026-12-06 "hen has many little chicks too"): fem små efter hönan, [dx, dz] från hönan; på uppslag 6 runt hönan
 export const KYCKH = 0.08, KYCK = [[0.16, 0.1], [0.25, 0.0], [0.31, 0.13], [0.41, 0.05], [0.1, 0.2]];
 // djuren som vänds (Sanna 2026-12-06 "make sure some animals can turn so they dont face same way"): kortet speglas (scale.x −1), ingen
 // snurr (figurer-snurrar-inte); i scenen byter djuret håll i toppen av ett litet hopp. VAND6: djuren som tittar åt höger på uppslag 6
 export const VAND6 = ['ko', 'gris'];
+// uppslagen ur granska/ (Sanna 2026-12-07): korten i uppslag-layout.json; grisen står mitt i lerpölen. BAKUTAN: uppslag utan de gröna
+// kullarna (bara det långa fältbandet bakom ladugården, Sanna "maybe just the new piece for 1 but long")
+export const LAYOUT = await fetch(new URL('./uppslag-layout.json', import.meta.url)).then(r => r.json());
+export const DPOS = n => LAYOUT.figurer[n] ?? DJURPOS, BAKUTAN = [1, 6];
 export const VAND_Z = -MD / 2;
 // en liten grusväg i marken, där leoparden går med kärran (Sanna 2026-12-06 "add a little road in the ground"): mark(..., vagen)
 export function vagen(x, W, D) {
@@ -38,6 +42,22 @@ export function vagen(x, W, D) {
   for (let i = 0; i < 40; i++) { q.fillStyle = r() < 0.5 ? '#B98F5C' : '#EBD3A6'; q.beginPath(); q.ellipse(r() * W, r() * D, 4 + r() * 4, 3 + r() * 3, r() * 3, 0, 7); q.fill(); }
   x.globalAlpha = 0.9; x.drawImage(v, 0, 0); x.globalAlpha = 1;
 }                                             // sidvändningen: bladet vrids kring sidans bakkant
+
+// foten (Sanna 7/12 "make items such as trees stand better on ground and not be clipped or float above"): hur stor del av bildens höjd
+// som ligger under den lägsta målade (inte vita) raden, alltså den vita kanten och luften under foten. Kortet sänks precis så mycket
+// (+ 0,3 % in i marken), i stället för samma 1,2 % för alla bilder
+const SANK = new WeakMap();
+export function fotSank(i) {
+  if (SANK.has(i)) return SANK.get(i);
+  const c = i.getContext ? i : (() => { const d = duk(i.width, i.height); d.getContext('2d').drawImage(i, 0, 0); return d; })();
+  const n = Math.max(4, Math.round(i.height * 0.2)), a = c.getContext('2d').getImageData(0, i.height - n, i.width, n).data, W = i.width;
+  let rad = -1;
+  for (let y = n - 1; y >= 0 && rad < 0; y--) { let k = 0;
+    for (let x = 0; x < W; x++) { const j = (y * W + x) * 4, mn = Math.min(a[j], a[j + 1], a[j + 2]), mx = Math.max(a[j], a[j + 1], a[j + 2]);
+      if (a[j + 3] > 128 && !(mn > 228 && mx - mn < 22) && ++k >= Math.max(3, W * 0.004)) { rad = y; break; } } }
+  const v = rad < 0 ? 0.012 : (n - 1 - rad) / i.height + 0.003;
+  SANK.set(i, v); return v;
+}
 
 // djurets vila: riggens delar i lagerordning (alla i samma 1024-ruta), ögonen (två) och munnen ur riggen
 async function djurBild(n) {
@@ -110,6 +130,10 @@ export async function byggUppslaget(scen) {
   const [BUSKE, HINK, STUBBE, SVAMP, BO, HALMBAL, SKRUTT, GRIND, KANNA, SOLROSOR] = await Promise.all([RQ + 'blabarsbuske/cut/blabarsbuske.png', RQ + 'hink-bla/cut/hink-bla.png',
     RQ + 'stubbe/cut/stubbe.png', P + 'svamp.png',
     RQ + 'fagelbo/cut/fagelbo-fram.png', P + 'halmbal.png', RQ + 'appelskrutt/cut/appelskrutt.png', P + 'grind.png', P + 'mjolkkanna.png', P + 'solrosor.png'].map(lad));   // mjölkkannan (tagning 2) och solrosorna (tagning 1): Sanna 7/12   // halmbalen, skrutten och grinden: Flow 7/12, tagning 1   // halmbalen: Flow 7/12, tagning 1
+  // nya 7/12 (Flow, granska/): tråget med höet i, äppelskruttet som ligger ner, fältkullarna (och det långa bandet), traktorn v2 m.fl.
+  const [TRAGHO, SKRUTTLIGG, FALT, SVAMPKLASE, HINKGUL, TRAKTOR, KRATTA, KORG] = await Promise.all([P + 'tragho.png', P + 'skruttligg.png', P + 'faltkullar.png', P + 'svampklase.png',
+    RQ + 'hink-gul/cut/hink-gul.png', RQ + 'traktor-gron-v2/cut/traktor-gron-v2.png', RQ + 'kratta/cut/kratta.png', P + 'korg-agg.png'].map(lad));   // korgen med ägg i halm (Flow 7/12 tagning 2, Sanna "basket needs some polish")
+  const FALTLANG = bredare(await lad(P + 'faltkullar-lang.png'), 5.2);   // B4 (Sanna 7/12, enklare fält; den detaljerade i original/075), mitten lite utdragen så att bandet räcker över hela sidan
   const LEO_B = await leoBild(), SOL_I = await bild(P + 'sol-bok.png');
   const DB = Object.fromEntries(await Promise.all(Object.keys(DJUR).map(async n => [n, await djurBild(n)])));
   skrivbord(scen, [['#E2563F', 2.15, 0.75, 0.5], ['#F2C23A', 2.35, 0.98, 0.35], ['#3F8FD2', -2.25, 1.15, -0.25]]);
@@ -123,42 +147,28 @@ export async function byggUppslaget(scen) {
   [[MOLN1, 0.22, -0.7, 1.0], [MOLN2, 0.16, -0.3, 1.22], [MOLN3, 0.13, 0.15, 1.12]].forEach(([m, h, x, y], i) => pa(m, h, x, y, 0.016 + 0.006 * i));
   platt(tex(mark('#7CCB4E', '#A2DE72', '#5DB040', vagen)), MW, 0, 0, MD, SIDA + 0.0004);
 
-  // korten per uppslag: [bild, höjd, x, z, o]. Staketet på var sida om ladugården. Varje stående kort sänks med sin vita nederkant
-  // (mätt: ca 1 % av höjden), så att foten, inte kanten, står på sidan (Sanna 2026-12-06 "lower some trees and house so they dont float");
-  // blommorna har en vit fotplatta (4,8 %). o.sank ändrar, o.y går före
-  const K = (m, h, x, z, o = {}) => kort(m, h, x, z, { y: SIDA - (o.sank ?? 0.012) * h, ...o });
-  const LADUGARD = K(LAD_B, LAD[2], LAD[0], LAD[1]), LADKONTUR = K(await teckning(RQ + 'ladugard/cut/ladugard'), LAD[2], LAD[0], LAD[1], { flik: false });
-  const gard = () => [K(STAKET, 0.13, -0.62, -0.32), K(STAKET, 0.13, 0.68, -0.32), K(TV1, 0.6, -1.25, -0.42), K(TV3, 0.5, 1.28, -0.38)];
-  // förgrunden: låga saker nära sidans framkant, ute vid sidorna så att djuren, leoparden och kärran syns (Sanna 2026-12-06 "add a few more fg items")
-  // förgrunden: två–tre låga grästuvor vid framkanten, i sidans egna gröna (Sanna 2026-12-06 "fg elements are a bit too attention grabbing just use like 2-3 grass")
+  // korten per uppslag ur uppslag-layout.json (Sanna 7/12, granska/): det första kortet är ladugården (1, 6) eller saken djuret gömmer
+  // sig bakom (2–5, vickar på gissljudet); äppelträdet får sina tre äpplen direkt efter (index 1–3, följer trädet när sidan vänds).
+  // Varje stående kort sänks med sin vita nederkant (ca 1 % av höjden), o.sank ändrar. Grästuvorna vid framkanten som förut.
+  const K = (m, h, x, z, o = {}) => kort(m, h, x, z, { y: SIDA - (o.sank ?? fotSank(m.image)) * h, ...o });
   const fram = () => [[-0.86, 0.42, 0.045, 1], [0.64, 0.4, 0.04, 2], [0.95, 0.6, 0.05, 3]].map(([x, z, h, f]) => K(GRAS[f - 1], h, x, z, { flik: false, sank: 0 }));
-  // buskar längs kullens fot, så att uppslagen inte har samma tomma band bakom djuren; [x, z, h]
-  const buskar = l => l.map(([x, z, h]) => K(BUSKE, h, x, z));
-  // gården (1 och 6): en buske på var sida och hinken vid ladugården (fågeln på staketet blev en röd prick i bild, 7/12)
-  const gardMer = () => [...buskar([[-0.95, -0.42, 0.2], [1.0, -0.36, 0.18]]), K(HINK, 0.1, 0.42, -0.18), K(HALMBAL, 0.1, -0.4, -0.26), K(HALMBAL, 0.08, -0.3, -0.33)];
-  // nya kort läggs sist i varje lista: index 0–3 används av scenen (ladugården, gömstället, äppelträdet och äpplena)
-  const UPP = {
-    1: [LADUGARD, ...gard(), ...fram(), ...gardMer()],
-    2: [K(STAKET, 0.13, -0.5, -0.36), K(STAKET, 0.13, 0.2, -0.36), K(HOSTACK, 0.34, GOMD[0], GOMD[1]), K(TRAG, 0.1, -0.05, -0.2), K(TV2, 0.62, -1.2, -0.42), ...fram(),
-      // höet i tråget (foten under trågets kant), hinken bredvid, buskar bak
-      ...[[-0.09, 0.012], [0.0, 0.016]].map(([dx, dz]) => K(HO_B, 0.065, -0.05 + dx, -0.2 + dz, { y: SIDA + 0.05, flik: false })), K(HINK, 0.1, 0.13, -0.22), K(KANNA, 0.11, 0.3, -0.27), K(HALMBAL, 0.1, -0.32, -0.26), ...buskar([[-0.88, -0.44, 0.2], [1.15, -0.42, 0.18]])],
-    // äppelträdet framför grisens gömställe (7/12: grisen stod på samma djup som stammen och flimrade, och trädet stod på kullens kant):
-    // lägre, längre fram på gräset, foten sänkt så att rötterna står i marken
-    3: [K(TV1, 0.6, GOMD[0] + 0.05, GOMD[1] + 0.04, { sank: 0.03 }), ...[[-0.07, 0.37], [0.04, 0.43], [0.13, 0.35]].map(([x, y]) => K(APPLE_B, 0.05, GOMD[0] + 0.05 + x, GOMD[1] + 0.05, { y: SIDA + y, flik: false })), K(TV3, 0.5, -1.25, -0.38), ...fram(),
-      // två äppelskrutt i gräset till höger om trädet (Sanna 7/12 "äppelskott instead of nedfallna äpplen"), stubben och en svamp till vänster, staket och en buske bak
-      ...[[0.95, 0.05], [0.58, -0.13]].map(([x, z], i) => K(SKRUTT, 0.065, x, z, i ? {} : { flik: false })), K(STUBBE, 0.12, -1.02, -0.3), K(SVAMP, 0.08, -0.9, -0.2), K(STAKET, 0.13, -0.3, -0.38), ...buskar([[0.3, -0.46, 0.2]])],
-    // hagen (Sanna 7/12 "make haga look more like hage, the flowers dont fit"): staket med en grind längs kullens fot, lammet gömmer sig
-    // bakom en stor buske (index 0, vickar på bä), halmbalar och grästuvor, inga blommor
-    4: [K(BUSKE, 0.28, GOMD[0], GOMD[1]), ...[-1.07, -0.84, -0.61, -0.38].map((x, i) => K(STAKET, 0.13, x, -0.36 + 0.01 * (i % 2))), K(GRIND, 0.14, -0.17, -0.37),
-      ...[0.04, 0.27, 0.5, 0.96].map((x, i) => K(STAKET, 0.13, x, -0.36 + 0.01 * (i % 2))), K(TV1, 0.6, -1.25, -0.42), K(TV2, 0.62, 1.2, -0.42), ...fram(),
-      K(HALMBAL, 0.1, -0.78, -0.22), K(HALMBAL, 0.08, 1.05, -0.2),
-      ...[[-0.42, -0.12, 0.05, 2], [0.45, -0.06, 0.045, 3], [1.08, 0.12, 0.05, 1]].map(([x, z, h, f]) => K(GRAS[f - 1], h, x, z, { flik: false, sank: 0 }))],
-    5: [K(HONSHUS, 0.46, GOMD[0], GOMD[1] - 0.04, { sank: 0.02 }), K(STAKET, 0.13, -0.4, -0.34), K(TV3, 0.5, -1.25, -0.38), ...fram(),
-      // staket på andra sidan, ett bo med halm vid hönshusets trappa, en hink med vatten, en liten höstack och buskar bak
-      K(STAKET, 0.13, 0.22, -0.38), K(SOLROSOR, 0.24, 0.42, -0.3), K(BO, 0.06, 1.03, 0.02), K(HINK, 0.1, -0.78, -0.22), K(HALMBAL, 0.11, 1.18, -0.3), K(HALMBAL, 0.09, 1.3, -0.38), ...buskar([[-0.95, -0.44, 0.2]])],
-    6: [K(LAD_B, LAD[2], LAD[0], LAD[1]), ...gard(), ...fram(), ...gardMer()],
-  };
-  const LERPOLEN = platt(LERPOL_B, LERPOL[2], LERPOL[0], LERPOL[1], undefined, SIDA + 0.0012); UPP[3].plattor = [LERPOLEN];
+  const BILD = { lada: LAD_B, staket: STAKET, grind: GRIND, hostack: HOSTACK, trag: TRAG, tragho: TRAGHO, honshus: HONSHUS, halmbal: HALMBAL, kanna: KANNA, solrosor: SOLROSOR,
+    svamp: SVAMP, svampklase: SVAMPKLASE, trad1: TV1, trad2: TV2, trad3: TV3, appeltrad: TV1, buske: BUSKE, hink: HINK, hinkgul: HINKGUL, stubbe: STUBBE, bo: BO, skrutt: SKRUTT,
+    skruttligg: SKRUTTLIGG, traktor: TRAKTOR, kratta: KRATTA, korg: KORG, faltkullar: FALT, faltlang: FALTLANG };
+  const kortet = it => K(BILD[it.b], it.h, it.x, it.z, { ...(it.sank != null && { sank: it.sank }), ...(/^falt/.test(it.b) && { flik: false }) });
+  let LERPOLEN;
+  const UPP = Object.fromEntries(Object.entries(LAYOUT.uppslag).map(([n, lista]) => {
+    const ks = [];
+    for (const it of lista) {
+      if (it.platt) { LERPOLEN = platt(LERPOL_B, it.platt, it.x, it.z, undefined, SIDA + 0.0012); continue; }
+      const k = kortet(it); ks.push(k);
+      if (it.b === 'appeltrad') { const s = it.h / 0.6; for (const [x, y] of [[-0.07, 0.37], [0.04, 0.43], [0.13, 0.35]]) ks.push(K(APPLE_B, 0.05 * s, it.x + x * s, it.z + 0.01, { y: SIDA + y * s, flik: false })); }
+    }
+    return [n, [...ks, ...fram()]];
+  }));
+  for (const k of UPP[1].concat(UPP[6]).filter(k => k.h > 0.4 && k.w > 2)) k.m.receiveShadow = false;   // fältbandet: ingen skugga från ladugården
+  const LADUGARD = UPP[1][0], LADKONTUR = K(await teckning(RQ + 'ladugard/cut/ladugard'), LAD[2], LAD[0], LAD[1], { flik: false });
+  UPP[3].plattor = [LERPOLEN];
   // djuren: ett kort på sitt uppslag och ett på uppslag 6 (alla fyra)
   const DJUREN = Object.fromEntries(Object.entries(DJUR).map(([n, { h }]) => [n, K(DB[n], h, ...DJURPOS)]));
   const ALLADJUR = Object.fromEntries(Object.entries(DJUR).map(([n, { h }]) => [n, K(DB[n], h, ...ALLA[n])]));
@@ -179,8 +189,8 @@ export async function byggUppslaget(scen) {
     in: () => [v3(0, 0.66, 1.85), v3(0, 0.3, -0.2), 32],
     uppslag: () => [v3(0.12, 0.62, 2.45), v3(0.12, 0.35, -0.3), 30],
     vand: () => [v3(0, 0.8, 2.1), v3(0, 0.4, -0.35), 32],   // närmare (7/12): bara boken i bild, bladet stort
-    tom: () => [v3(LAD[0], 0.36, 1.2), v3(LAD[0], 0.24, LAD[1]), 32],                  // den tomma platsen mellan staketen
-    lad: () => [v3(LAD[0], 0.4, 1.35), v3(LAD[0], 0.3, LAD[1]), 32],
+    tom: () => [v3(LAD[0], 0.6, 1.75), v3(LAD[0], 0.5, LAD[1]), 32],   // den större ladugården (7/12): hela i bild                  // den tomma platsen mellan staketen
+    lad: () => [v3(LAD[0], 0.64, 1.85), v3(LAD[0], 0.55, LAD[1]), 32],
     gard: () => [v3(0.02, 0.42, 1.45), v3(0.02, 0.26, -0.1), 32],                      // ladugården och leoparden
     halv1: () => [v3(LEO1[0], 0.3, LEO1[1] + 0.85), v3(LEO1[0], 0.22, LEO1[1]), 30],
     karra1: () => [v3((LEO1[0] + KARR1[0]) / 2 - 0.05, 0.31, 1.03), v3((LEO1[0] + KARR1[0]) / 2 - 0.05, 0.16, KARR1[1]), 32],   // hela kärrans kontur i bild (7/12)
