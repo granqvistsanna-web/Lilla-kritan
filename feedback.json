@@ -18334,9 +18334,10 @@
   "sec": 4,
   "tags": [],
   "note": "make sure it looks like bg movng too same as road. create long seamless bg",
-  "fixed": false,
+  "fixed": true,
   "at": 1796579856904,
-  "render": "2026-12-06 18:09 (Bokstaven hoppar i vagnen när den sjungs, första vagnen står längre bak så bokstaven går fri från reservhjulet, krit-vagnar ur Flow (--snabb))"
+  "render": "2026-12-06 18:09 (Bokstaven hoppar i vagnen när den sjungs, första vagnen står längre bak så bokstaven går fri från reservhjulet, krit-vagnar ur Flow (--snabb))",
+  "fixedAt": 1796627918334
  },
  "byoxq1nhy5mxc59vih": {
   "ep": "074",
@@ -18344,9 +18345,10 @@
   "sec": 18,
   "tags": [],
   "note": "make it more clear wheels are moving",
-  "fixed": false,
+  "fixed": true,
   "at": 1796579880137,
-  "render": "2026-12-06 18:09 (Bokstaven hoppar i vagnen när den sjungs, första vagnen står längre bak så bokstaven går fri från reservhjulet, krit-vagnar ur Flow (--snabb))"
+  "render": "2026-12-06 18:09 (Bokstaven hoppar i vagnen när den sjungs, första vagnen står längre bak så bokstaven går fri från reservhjulet, krit-vagnar ur Flow (--snabb))",
+  "fixedAt": 1796627918334
  },
  "yuij5brbj7mxc5ahjw": {
   "ep": "074",
@@ -18354,9 +18356,10 @@
   "sec": 48,
   "tags": [],
   "note": "make bg ft more with the teal road",
-  "fixed": false,
+  "fixed": true,
   "at": 1796579908700,
-  "render": "2026-12-06 18:09 (Bokstaven hoppar i vagnen när den sjungs, första vagnen står längre bak så bokstaven går fri från reservhjulet, krit-vagnar ur Flow (--snabb))"
+  "render": "2026-12-06 18:09 (Bokstaven hoppar i vagnen när den sjungs, första vagnen står längre bak så bokstaven går fri från reservhjulet, krit-vagnar ur Flow (--snabb))",
+  "fixedAt": 1796627918334
  },
  "sm3a85d9m9mxc5b9di": {
   "ep": "074",
@@ -18364,9 +18367,10 @@
   "sec": 61,
   "tags": [],
   "note": "Add a little rope or connector with vagn and car",
-  "fixed": false,
+  "fixed": true,
   "at": 1796579944758,
-  "render": "2026-12-06 18:09 (Bokstaven hoppar i vagnen när den sjungs, första vagnen står längre bak så bokstaven går fri från reservhjulet, krit-vagnar ur Flow (--snabb))"
+  "render": "2026-12-06 18:09 (Bokstaven hoppar i vagnen när den sjungs, första vagnen står längre bak så bokstaven går fri från reservhjulet, krit-vagnar ur Flow (--snabb))",
+  "fixedAt": 1796627918334
  },
  "9cgigkcb88mxc5bjva": {
   "ep": "074",
@@ -18374,9 +18378,10 @@
   "sec": 128,
   "tags": [],
   "note": "this is a bit ovewhealming",
-  "fixed": false,
+  "fixed": true,
   "at": 1796579958358,
-  "render": "2026-12-06 18:09 (Bokstaven hoppar i vagnen när den sjungs, första vagnen står längre bak så bokstaven går fri från reservhjulet, krit-vagnar ur Flow (--snabb))"
+  "render": "2026-12-06 18:09 (Bokstaven hoppar i vagnen när den sjungs, första vagnen står längre bak så bokstaven går fri från reservhjulet, krit-vagnar ur Flow (--snabb))",
+  "fixedAt": 1796627918334
  },
  "wj5ql653q6mxc5bxra": {
   "ep": "074",
@@ -18384,9 +18389,10 @@
   "sec": 133,
   "tags": [],
   "note": "waybe bunny drive on hill for some variation",
-  "fixed": false,
+  "fixed": true,
   "at": 1796579976358,
-  "render": "2026-12-06 18:09 (Bokstaven hoppar i vagnen när den sjungs, första vagnen står längre bak så bokstaven går fri från reservhjulet, krit-vagnar ur Flow (--snabb))"
+  "render": "2026-12-06 18:09 (Bokstaven hoppar i vagnen när den sjungs, första vagnen står längre bak så bokstaven går fri från reservhjulet, krit-vagnar ur Flow (--snabb))",
+  "fixedAt": 1796627918334
  },
  "xkbx7gd31mxcxaqu2": {
   "ep": "074",
@@ -18394,9 +18400,10 @@
   "sec": 38,
   "tags": [],
   "note": "maybe here bunny is just dancing no car.",
-  "fixed": false,
+  "fixed": true,
   "at": 1796626949978,
-  "render": "2026-12-07 07:55 (Ny rendering med --med-sang: sången i ett stycke, A–Q när de sjungs (--snabb))"
+  "render": "2026-12-07 07:55 (Ny rendering med --med-sang: sången i ett stycke, A–Q när de sjungs (--snabb))",
+  "fixedAt": 1796627918334
  },
  "h96dopytbdmxcxaxbw": {
   "ep": "074",
@@ -18404,9 +18411,10 @@
   "sec": 19,
   "tags": [],
   "note": "move bunny a bit to the right in car",
-  "fixed": false,
+  "fixed": true,
   "at": 1796626958395,
-  "render": "2026-12-07 07:55 (Ny rendering med --med-sang: sången i ett stycke, A–Q när de sjungs (--snabb))"
+  "render": "2026-12-07 07:55 (Ny rendering med --med-sang: sången i ett stycke, A–Q när de sjungs (--snabb))",
+  "fixedAt": 1796627918334
  },
  "ul1mn6u7t2mxcxbpu2": {
   "ep": "074",
@@ -18414,9 +18422,10 @@
   "sec": 58,
   "tags": [],
   "note": "imporve appearns of the wagon, maybe bunny walk up to car attaching it jumping in car and then going",
-  "fixed": false,
+  "fixed": true,
   "at": 1796626995338,
-  "render": "2026-12-07 07:55 (Ny rendering med --med-sang: sången i ett stycke, A–Q när de sjungs (--snabb))"
+  "render": "2026-12-07 07:55 (Ny rendering med --med-sang: sången i ett stycke, A–Q när de sjungs (--snabb))",
+  "fixedAt": 1796627918334
  },
  "u8sgu1a78bmxcxc2nl": {
   "ep": "074",
@@ -18424,9 +18433,10 @@
   "sec": 58,
   "tags": [],
   "note": "make wagon a bit bigger position bunny more to the right",
-  "fixed": false,
+  "fixed": true,
   "at": 1796627011953,
-  "render": "2026-12-07 07:55 (Ny rendering med --med-sang: sången i ett stycke, A–Q när de sjungs (--snabb))"
+  "render": "2026-12-07 07:55 (Ny rendering med --med-sang: sången i ett stycke, A–Q när de sjungs (--snabb))",
+  "fixedAt": 1796627918334
  },
  "1qlawn9y0pmxcxcez2": {
   "ep": "074",
@@ -18434,8 +18444,9 @@
   "sec": 66,
   "tags": [],
   "note": "try to avoid overlap of letters",
-  "fixed": false,
+  "fixed": true,
   "at": 1796627027918,
-  "render": "2026-12-07 07:55 (Ny rendering med --med-sang: sången i ett stycke, A–Q när de sjungs (--snabb))"
+  "render": "2026-12-07 07:55 (Ny rendering med --med-sang: sången i ett stycke, A–Q när de sjungs (--snabb))",
+  "fixedAt": 1796627918334
  }
 }
