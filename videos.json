@@ -7448,8 +7448,10 @@
   "duration": 334.7,
   "rendered": "2026-12-06 19:19 (EN-QA 062, 063, 064, 066, 058, 028: nya Shanny-tagningar för avklippta repliker (11 st), klick tystade (12 st), 063 eng)",
   "file": "avsnitt/066-kaninen-och-vanten-i-boken/film/avsnitt-066-en.mp4",
-  "status": "klar",
-  "approved": 1796674682618
+  "status": "schemalagd",
+  "approved": 1796674682618,
+  "publish": "2026-12-23 17:00",
+  "youtube": "https://youtu.be/4ZXdWgWP_9M"
  },
  "063-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/063-en-1206-1918.mp4",
