@@ -11296,7 +11296,7 @@
   "duration": 272.1,
   "rendered": "2026-12-06 19:18 (036-en: rad 29 \"Look! The crayon is drawing a towel!\" (ny Shanny-tagning v4, utan \"big\"), rostdata-en, QA-rapporten uppd)",
   "file": "avsnitt/036-hunden-ater-julmat/film/avsnitt-036-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "manus": [
    [
     "01-kritan-ritar",
@@ -11480,7 +11480,9 @@
    ]
   ],
   "manusAt": "2026-12-05 23:13",
-  "approved": 1796674682618
+  "approved": 1796674682618,
+  "publish": "2026-12-18 17:00",
+  "youtube": "https://youtu.be/pUV1dDQnZ5A"
  },
  "035-en": {
   "name": "Katten hittar julklappar (engelska)",
