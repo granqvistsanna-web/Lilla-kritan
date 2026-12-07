@@ -6677,7 +6677,7 @@
  },
  "058-en": {
   "name": "Pandan leker ute (engelska)",
-  "status": "klar",
+  "status": "schemalagd",
   "manus": [
    [
     "01-kritan-ritar",
@@ -7025,7 +7025,9 @@
   "duration": 389.7,
   "rendered": "2026-12-06 19:18 (EN-QA 062, 063, 064, 066, 058, 028: nya Shanny-tagningar för avklippta repliker (11 st), klick tystade (12 st), 063 eng)",
   "file": "avsnitt/058-pandan-leker-ute/film/avsnitt-058-en.mp4",
-  "approved": 1796674682618
+  "approved": 1796674682618,
+  "publish": "2026-12-25 09:00",
+  "youtube": "https://youtu.be/hLTm1oIYtsU"
  },
  "026-en": {
   "name": "026 Zebra Goes to Bed (EN, preview)",
