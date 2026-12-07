@@ -54,7 +54,7 @@
   "duration": 220.4,
   "file": "avsnitt/014-grona-traktorn/film/avsnitt-014-v2-grovklipp.mp4",
   "rendered": "2026-12-06 19:19 (Färgsånger: 008, 012 och 014 v2 – scener, kit och hopsättning uppdaterade)",
-  "status": "granska",
+  "status": "klar",
   "youtube": "https://youtu.be/t9DABoy7yw4",
   "name": "Gröna sången",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/014-1206-1919.mp4",
@@ -2249,7 +2249,7 @@
   "duration": 116.4,
   "rendered": "2026-12-02 07:29 (ny badanka-replik (v4), inget Där!/Den passar!, raskare (137→116 s))",
   "file": "produktion/youtube/pussel/pussel-mix-6.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "Pussel Mix 6: prov på glassen",
   "stills": [
    {
@@ -2285,7 +2285,7 @@
   "duration": 112.1,
   "rendered": "2026-12-02 07:29 (inget Där!/Den passar!, raskare (133→112 s))",
   "file": "produktion/youtube/pussel/pussel-mix-6b.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "Pussel Mix 6b: vattenkannan, glassen, vanten",
   "approved": 1795898296714
  },
@@ -2338,8 +2338,9 @@
   "duration": 268.4,
   "rendered": "2026-12-02 07:43 (Nytt hej då (2/12): fin sommardag, grodan ska sova middag, hej då till ankungen, bollen och smultronen, grodan vinkar och lägger sig och sover)",
   "file": "avsnitt/067-grodan-och-badbollen-i-boken/film/avsnitt-067-forhandsvisning.mp4",
-  "status": "granska",
-  "name": "067 Grodan och badbollen i boken"
+  "status": "klar",
+  "name": "067 Grodan och badbollen i boken",
+  "approved": 1796674682618
  },
  "068": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/068-1201-0241.mp4",
@@ -2355,8 +2356,9 @@
   "duration": 2690.9,
   "rendered": "2026-12-05 14:57 (052 ny halsduksteckning (0:12–0:23), Gissa kanelbulle ny, 063 ny vinkning; strumpan: rad 39 med rad 11:s tagning sedan 3/12)",
   "file": "produktion/youtube/mix/mix-6/mix-6.mp4",
-  "status": "granska",
-  "name": "Mix 6: höst och vinter"
+  "status": "klar",
+  "name": "Mix 6: höst och vinter",
+  "approved": 1796674682618
  },
  "mix-abc-a-j": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/mix-abc-a-j-1205-1832.mp4",
@@ -2371,8 +2373,9 @@
   "duration": 2341.4,
   "rendered": "2026-12-05 15:11 (Gissa blomman: En gul blomma! (3:28), 065 ny replik och musens hopp, 057 svansen glider ner bakom handfatet (20:33))",
   "file": "produktion/youtube/mix/mix-7/mix-7.mp4",
-  "status": "granska",
-  "name": "Mix 7: vår och sommar"
+  "status": "klar",
+  "name": "Mix 7: vår och sommar",
+  "approved": 1796674682618
  },
  "012": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/012-1204-1339.mp4",
@@ -2797,8 +2800,9 @@
   "duration": 305.4,
   "rendered": "2026-12-05 09:42 (QA-fix 5/12: lammets engelska Hi!, lätena före Shanny (0:52, 2:16, 3:31), båttutet före Toot-toot)",
   "file": "avsnitt/054-lammet-badar/film/avsnitt-054-en.mp4",
-  "status": "granska",
-  "name": "054 The Lamb Takes a Bath (engelska)"
+  "status": "klar",
+  "name": "054 The Lamb Takes a Bath (engelska)",
+  "approved": 1796674682618
  },
  "060-en": {
   "name": "Kaninen går på pottan (engelska)",
@@ -4229,7 +4233,7 @@
  },
  "056-en": {
   "name": "Räven går och lägger sig (engelska)",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-kritan-ritar",
@@ -4457,7 +4461,8 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/056-en-1206-1923.mp4",
   "duration": 250.8,
   "rendered": "2026-12-06 19:23 (056 engelska: QA-fix – rad 37 \"Yes, there! Under the bed!\" (ny Shanny-tagning), nallens hopp 3:18 (kant.js-rutan klipp)",
-  "file": "avsnitt/056-raven-gar-och-lagger-sig/film/avsnitt-056-en.mp4"
+  "file": "avsnitt/056-raven-gar-och-lagger-sig/film/avsnitt-056-en.mp4",
+  "approved": 1796674682618
  },
  "046-en": {
   "name": "Kaninen går till doktorn (engelska)",
@@ -6241,7 +6246,7 @@
   "duration": 247.1,
   "rendered": "2026-12-06 14:53 (Fix 8: större stubbe, ny tagning av rad 12, ekorren dold bakom trädet tills ledtråden, stjärnfallet tonas mjukt bort, ny rad: Då får du önska dig något, kaninen (kaninen blundar och önskar), vita strecket vid örat borta. Snabb förhandsvisning)",
   "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/forhandsvisning-073-fix8.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "073 Kaninen och stjärnorna i boken",
   "stills": [
    {
@@ -6262,7 +6267,8 @@
    }
   ],
   "layout": "rader",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-1206-1453.mp4"
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-1206-1453.mp4",
+  "approved": 1796674682618
  },
  "024-en": {
   "name": "Lammet klär på sig (engelska)",
@@ -6657,7 +6663,7 @@
  },
  "058-en": {
   "name": "Pandan leker ute (engelska)",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-kritan-ritar",
@@ -7004,7 +7010,8 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/058-en-1206-1918.mp4",
   "duration": 389.7,
   "rendered": "2026-12-06 19:18 (EN-QA 062, 063, 064, 066, 058, 028: nya Shanny-tagningar för avklippta repliker (11 st), klick tystade (12 st), 063 eng)",
-  "file": "avsnitt/058-pandan-leker-ute/film/avsnitt-058-en.mp4"
+  "file": "avsnitt/058-pandan-leker-ute/film/avsnitt-058-en.mp4",
+  "approved": 1796674682618
  },
  "026-en": {
   "name": "026 Zebra Goes to Bed (EN, preview)",
@@ -7422,36 +7429,41 @@
   "duration": 319.8,
   "rendered": "2026-12-06 19:23 (EN-QA 062, 063, 064, 066, 058, 028: nya Shanny-tagningar för avklippta repliker (11 st), klick tystade (12 st), 063 eng)",
   "file": "avsnitt/062-sommaren-i-boken/film/avsnitt-062-en.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1796674682618
  },
  "072": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/072-1206-0933.mp4",
   "duration": 203.5,
   "rendered": "2026-12-06 09:34 (Spåret fixat: ringen är en ljus linje med tunn mjukt blå kant i alla vinklar (förut mörkblått band i de låga bilderna rad 34–42). Förhandsvisning (--snabb), 3:24.)",
   "file": "avsnitt/072-kaninen-och-isen-i-boken/film/avsnitt-072-snabb.mp4",
-  "status": "granska",
-  "name": "072 Kaninen och isen i boken"
+  "status": "klar",
+  "name": "072 Kaninen och isen i boken",
+  "approved": 1796674682618
  },
  "066-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/066-en-1206-1918.mp4",
   "duration": 334.7,
   "rendered": "2026-12-06 19:19 (EN-QA 062, 063, 064, 066, 058, 028: nya Shanny-tagningar för avklippta repliker (11 st), klick tystade (12 st), 063 eng)",
   "file": "avsnitt/066-kaninen-och-vanten-i-boken/film/avsnitt-066-en.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1796674682618
  },
  "063-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/063-en-1206-1918.mp4",
   "duration": 373.9,
   "rendered": "2026-12-06 19:18 (EN-QA 062, 063, 064, 066, 058, 028: nya Shanny-tagningar för avklippta repliker (11 st), klick tystade (12 st), 063 eng)",
   "file": "avsnitt/063-hosten-i-boken/film/avsnitt-063-en.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1796674682618
  },
  "064-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/064-en-1206-1923.mp4",
   "duration": 368.1,
   "rendered": "2026-12-06 19:24 (EN-QA 062, 063, 064, 066, 058, 028: nya Shanny-tagningar för avklippta repliker (11 st), klick tystade (12 st), 063 eng)",
   "file": "avsnitt/064-vintern-i-boken/film/avsnitt-064-en.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1796674682618
  },
  "028-en": {
   "name": "Leoparden bygger i sanden (engelska)",
@@ -7829,24 +7841,27 @@
   "duration": 136.0,
   "rendered": "2026-12-06 19:24 (Vinkning: armen bakom kroppen men högt så att tassen syns (Sanna 2026-12-05); Kritans bok vink() 100 ± 14, 063 vinkHo)",
   "file": "avsnitt/033-borsta-borsta-dinosaurier/scener/badet/badet-en.mp4",
-  "status": "granska",
-  "name": "033 Brush Your Teeth with Dinosaurs (EN)"
+  "status": "klar",
+  "name": "033 Brush Your Teeth with Dinosaurs (EN)",
+  "approved": 1796674682618
  },
  "012-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/012-en-1205-2145.mp4",
   "duration": 200.8,
   "rendered": "2026-12-05 21:45 (Final render (1920): berry chain panda → raccoon → train in the cloud, all scenes rendered in full)",
   "file": "avsnitt/012-bla-mopeden/film/avsnitt-012-en-final.mp4",
-  "status": "granska",
-  "name": "012 The Blue Song (EN)"
+  "status": "klar",
+  "name": "012 The Blue Song (EN)",
+  "approved": 1796674682618
  },
  "006-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/006-en-1205-1455.mp4",
   "duration": 266.2,
   "rendered": "2026-12-05 14:55 (v2-animationen i hela engelska funkversionen (förhandsvisning --snabb))",
   "file": "avsnitt/006-orange-baten/v2/film/avsnitt-006-v2-en.mp4",
-  "status": "granska",
-  "name": "006 The Orange Song – funk (EN, preview)"
+  "status": "klar",
+  "name": "006 The Orange Song – funk (EN, preview)",
+  "approved": 1796674682618
  },
  "031-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/031-en-1205-1254.mp4",
@@ -9829,7 +9844,7 @@
  },
  "ABC-a3-en": {
   "name": "Kritans ABC: A (apan är hungrig) (engelska)",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "p-hej-hej",
@@ -10126,7 +10141,8 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-a3-en-1206-2319.mp4",
   "duration": 273.0,
   "rendered": "2026-12-06 23:20 (recept 3: kritan släpper ner bilen i muren (Which one doesn't start with A? + paus + Ay-ay!), discot på instrumentalen i en bild, nya danssteg)",
-  "file": "produktion/youtube/alfabet/abc-a-recept-3/abc-a-recept-3-en.mp4"
+  "file": "produktion/youtube/alfabet/abc-a-recept-3/abc-a-recept-3-en.mp4",
+  "approved": 1796674682618
  },
  "ABC-e3-en": {
   "name": "Kritans ABC: E (kompisen vill leka) (engelska)",
@@ -10752,8 +10768,9 @@
   "duration": 254.7,
   "rendered": "2026-12-06 20:18 (Omrenderad från dagens kod: utan J, j, juice, ny mur och disco på instrumentalen, ingen gul blixt före discot (den förra uppladdningen hade trasig bild))",
   "file": "produktion/youtube/alfabet/abc-o-recept-3/abc-o-recept-3.mp4",
-  "status": "granska",
-  "name": "Kritans ABC O (recept 3): Ormen bjuder på fika"
+  "status": "klar",
+  "name": "Kritans ABC O (recept 3): Ormen bjuder på fika",
+  "approved": 1796674682618
  },
  "ABC-p3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-p3-1206-2018.mp4",
@@ -10765,7 +10782,7 @@
  },
  "041-en": {
   "name": "041 EN: Bunny's Warm Bath",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-kritan-ritar",
@@ -10987,11 +11004,12 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/041-en-1206-1923.mp4",
   "duration": 282.7,
   "rendered": "2026-12-06 19:23 (041-en QA: rapport (qa-film.sh, whisper, krockar, pauser, bild, språk); Shanny flyttad efter kaninens ljud i rad 5, 15,)",
-  "file": "avsnitt/041-kaninen-badar-varmt/film/avsnitt-041-en.mp4"
+  "file": "avsnitt/041-kaninen-badar-varmt/film/avsnitt-041-en.mp4",
+  "approved": 1796674682618
  },
  "044-en": {
   "name": "044-en",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-kritan-ritar",
@@ -11223,22 +11241,24 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/044-en-1206-1918.mp4",
   "duration": 321.7,
   "rendered": "2026-12-06 19:18 (044-en Christmas Snowman: Shannys repliker (en/rost.txt), EN-växel i rader.mjs/bygg.mjs/scenen, ORD och engelska pauser)",
-  "file": "avsnitt/044-katten-gor-en-snogubbe/film/avsnitt-044-en.mp4"
+  "file": "avsnitt/044-katten-gor-en-snogubbe/film/avsnitt-044-en.mp4",
+  "approved": 1796674682618
  },
  "rakna-01": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/rakna-01-1207-0839.mp4",
   "duration": 194.3,
   "rendered": "2026-12-07 08:40 (Omgång 12 (--snabb, 194,3 s): bokens musik, Då är snögubben klar + huvudskak, Vad många kompisar! Hur många fåglar? Vi räknar!; fnisset går inte längre över klippet i slutet)",
   "file": "produktion/youtube/shorts/rakna/01-snogubbens-knappar/scen/scen.mp4",
-  "status": "granska",
-  "name": "Räkna 01: Snögubbens knappar"
+  "status": "klar",
+  "name": "Räkna 01: Snögubbens knappar",
+  "approved": 1796674682618
  },
  "036-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/036-en-1206-1917.mp4",
   "duration": 272.1,
   "rendered": "2026-12-06 19:18 (036-en: rad 29 \"Look! The crayon is drawing a towel!\" (ny Shanny-tagning v4, utan \"big\"), rostdata-en, QA-rapporten uppd)",
   "file": "avsnitt/036-hunden-ater-julmat/film/avsnitt-036-en.mp4",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-kritan-ritar",
@@ -11421,11 +11441,12 @@
     "[warm] See you soon!"
    ]
   ],
-  "manusAt": "2026-12-05 23:13"
+  "manusAt": "2026-12-05 23:13",
+  "approved": 1796674682618
  },
  "035-en": {
   "name": "Katten hittar julklappar (engelska)",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-kritan-ritar",
@@ -11612,11 +11633,12 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/035-en-1206-1922.mp4",
   "duration": 277.6,
   "rendered": "2026-12-06 19:23 (035-en QA: ny Shanny-tagning av 27 (drawing, inte drying), EN-ljudtider i rader.mjs (rad 4, 6, 22, 26: djurljud och brr )",
-  "file": "avsnitt/035-katten-hittar-julklappar/film/avsnitt-035-en.mp4"
+  "file": "avsnitt/035-katten-hittar-julklappar/film/avsnitt-035-en.mp4",
+  "approved": 1796674682618
  },
  "034-en": {
   "name": "034-en Christmas Tree (Musen pyntar granen, EN)",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-kritan-ritar",
@@ -11818,7 +11840,8 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/034-en-1206-1917.mp4",
   "duration": 297.5,
   "rendered": "2026-12-06 19:17 (Samlad commit: nya figurer och rekvisita (ABC Q–Z m.fl.), röster, 072-fixar, EN-rader och YouTube-filer)",
-  "file": "avsnitt/034-musen-pyntar-granen/film/avsnitt-034-en.mp4"
+  "file": "avsnitt/034-musen-pyntar-granen/film/avsnitt-034-en.mp4",
+  "approved": 1796674682618
  },
  "042-en": {
   "name": "042-en",
@@ -12095,7 +12118,7 @@
  },
  "050-en": {
   "name": "050-en",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-kritan-ritar",
@@ -12302,11 +12325,12 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/050-en-1206-1237.mp4",
   "duration": 230.0,
   "rendered": "2026-12-06 12:37 (--snabb, engelska: Shanny, pauser, ordtider ur whisper)",
-  "file": "avsnitt/050-kaninen-bygger-torn/film/avsnitt-050-en.mp4"
+  "file": "avsnitt/050-kaninen-bygger-torn/film/avsnitt-050-en.mp4",
+  "approved": 1796674682618
  },
  "045-en": {
   "name": "045-en",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-kritan-ritar",
@@ -12563,11 +12587,12 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/045-en-1206-1236.mp4",
   "duration": 305.7,
   "rendered": "2026-12-06 12:36 (--snabb-förhandsvisning, Shanny, Little Animal Stories-intro)",
-  "file": "avsnitt/045-lammet-bakar-pepparkakor/film/avsnitt-045-en.mp4"
+  "file": "avsnitt/045-lammet-bakar-pepparkakor/film/avsnitt-045-en.mp4",
+  "approved": 1796674682618
  },
  "043-en": {
   "name": "043-en",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-kritan-ritar",
@@ -12809,14 +12834,16 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/043-en-1206-1237.mp4",
   "duration": 337.2,
   "rendered": "2026-12-06 12:37 (förhandsvisning (--snabb), Shanny, längre pauser)",
-  "file": "avsnitt/043-grisen-matar-faglarna/film/avsnitt-043-en.mp4"
+  "file": "avsnitt/043-grisen-matar-faglarna/film/avsnitt-043-en.mp4",
+  "approved": 1796674682618
  },
  "047-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/047-en-1206-1254.mp4",
   "duration": 344.8,
   "rendered": "2026-12-06 12:54 (--snabb: engelska (Shanny), Little Animal Stories-intro, 5:45)",
   "file": "avsnitt/047-katten-aker-buss/film/avsnitt-047-en.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1796674682618
  },
  "074-farger": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/074-farger-1206-2343.mp4",
@@ -12831,40 +12858,45 @@
   "duration": 249.3,
   "rendered": "2026-12-06 19:20 (EN-QA 039/040/049/051/011/019: rapporter, 019 introtitel Pink Is My Favorite Color, 040 stjärngnistor, 051 ny slutrepli)",
   "file": "avsnitt/011-gula-helikoptern/film/avsnitt-011-en.mp4",
-  "status": "granska",
-  "name": "011 The Yellow Song (EN)"
+  "status": "klar",
+  "name": "011 The Yellow Song (EN)",
+  "approved": 1796674682618
  },
  "little-animal-stories-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/little-animal-stories-en-1206-1925.mp4",
   "duration": 3291.3,
   "rendered": "2026-12-06 19:27 (Engelska: 006 reggae-tagning, 012 en röst och ny sångtagning, stills-en för 027/031/033/064, 074 A till Ö, fågelbo )",
   "file": "produktion/youtube/mix/little-animal-stories-en/little-animal-stories-en.mp4",
-  "status": "granska",
-  "name": "Little Animal Stories (EN mix)"
+  "status": "klar",
+  "name": "Little Animal Stories (EN mix)",
+  "approved": 1796674682618
  },
  "019-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/019-en-1206-1924.mp4",
   "duration": 207.6,
   "rendered": "2026-12-06 19:24 (EN-QA 039/040/049/051/011/019: rapporter, 019 introtitel Pink Is My Favorite Color, 040 stjärngnistor, 051 ny slutrepli)",
   "file": "avsnitt/019-rosa-favoritfarg/film/avsnitt-019-en.mp4",
-  "status": "granska",
-  "name": "019 Pink Is My Favorite Color (EN)"
+  "status": "klar",
+  "name": "019 Pink Is My Favorite Color (EN)",
+  "approved": 1796674682618
  },
  "PUSSEL-mix-6-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/PUSSEL-mix-6-en-1206-1927.mp4",
   "duration": 115.7,
   "rendered": "2026-12-06 19:27 (Little Animal Stories! (engelska mixen): pussel-prov.py --en (Shannys 81 pusselrepliker i roster/pussel-en, en/rost.txt))",
   "file": "produktion/youtube/pussel/pussel-mix-6-en.mp4",
-  "status": "granska",
-  "name": "Pussel Mix 6 (engelska)"
+  "status": "klar",
+  "name": "Pussel Mix 6 (engelska)",
+  "approved": 1796674682618
  },
  "PUSSEL-mix-6b-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/PUSSEL-mix-6b-en-1206-1927.mp4",
   "duration": 114.0,
   "rendered": "2026-12-06 19:27 (Little Animal Stories! (engelska mixen): pussel-prov.py --en (Shannys 81 pusselrepliker i roster/pussel-en, en/rost.txt))",
   "file": "produktion/youtube/pussel/pussel-mix-6b-en.mp4",
-  "status": "granska",
-  "name": "Pussel Mix 6b (engelska)"
+  "status": "klar",
+  "name": "Pussel Mix 6b (engelska)",
+  "approved": 1796674682618
  },
  "075": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/075-1207-2032.mp4",
@@ -13241,14 +13273,16 @@
   "duration": 287.5,
   "rendered": "2026-12-07 00:17 (Engelska M (förhandsvisning --snabb): mouse, moon, milk. Mössan blev ett glas mjölk (Sannas val), musen dricker, 'Mmm!', och somnar utan mössa. Shanny berättar, Clara säger 'Em!'. Svenska filmen orörd.)",
   "file": "produktion/youtube/alfabet/abc-m-recept-3/abc-m-recept-3-en.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1796674682618
  },
  "ABC-k3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-k3-en-1207-0550.mp4",
   "duration": 286.9,
   "rendered": "2026-12-07 05:50 (Engelska ABC K (förhandsvisning, --snabb): kitty (Katten Kaj), kazoo (ny Flow-bild, tagning 1) och kite (röda draken); grisen är den udda. Katten blåser i kazoon i stället för att blåsa ut ljuset, och draken flyger i stället för att kronan landar på huvudet. Shanny berättar, Clara säger 'Kay!'.)",
   "file": "produktion/youtube/alfabet/abc-k-recept-3/abc-k-recept-3-en.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1796674682618
  },
  "ABC-n3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-n3-en-1207-0611.mp4",
