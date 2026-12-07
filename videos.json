@@ -2366,9 +2366,10 @@
   "duration": 2690.9,
   "rendered": "2026-12-05 14:57 (052 ny halsduksteckning (0:12–0:23), Gissa kanelbulle ny, 063 ny vinkning; strumpan: rad 39 med rad 11:s tagning sedan 3/12)",
   "file": "produktion/youtube/mix/mix-6/mix-6.mp4",
-  "status": "klar",
+  "status": "live",
   "name": "Mix 6: höst och vinter",
-  "approved": 1796674682618
+  "approved": 1796674682618,
+  "youtube": "https://youtu.be/Y6i-b6AXD5A"
  },
  "mix-abc-a-j": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/mix-abc-a-j-1205-1832.mp4",
