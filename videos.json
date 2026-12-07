@@ -1733,9 +1733,10 @@
   "duration": 219.1,
   "rendered": "2026-11-30 19:12 (omgång 10: borsten över öronen 1:43, samma håll före och efter klippet 2:37)",
   "file": "avsnitt/055-raven-borstar-tanderna/film/avsnitt-055.mp4",
-  "status": "klar",
+  "status": "live",
   "name": "Räven borstar tänderna",
-  "approved": 1795901938001
+  "approved": 1795901938001,
+  "youtube": "https://youtu.be/kTrM2mZHrkc"
  },
  "052": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/052-1127-1029.mp4",
