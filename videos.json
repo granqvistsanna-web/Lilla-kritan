@@ -13398,5 +13398,12 @@
   "file": "produktion/youtube/alfabet/abc-e-recept-3/abc-e-recept-3.mp4",
   "status": "granska",
   "name": "Kritans ABC: E (ny sång)"
+ },
+ "ABC-j3-sang": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-j3-sang-1208-2052.mp4",
+  "duration": 295.6,
+  "rendered": "2026-12-08 20:52 (sakerna följer sången)",
+  "file": "produktion/youtube/alfabet/abc-j-recept-3/abc-j-recept-3.mp4",
+  "status": "granska"
  }
 }
