@@ -1,0 +1,48 @@
+01-en-bok  [warm] En bok!
+02-titta-en-bondgard  [happy] Titta, en bondgård!
+03-alldeles-tomt  [curious] Men här är det alldeles tomt.
+04-kritan-ritar-hus  [warm] Titta, kritan ritar ett hus.
+05-vad-blir-det  [curious] Vad blir det nu?
+06-ett-stall  [happy] Ett stall!
+07-hej-leoparden  [happy] Titta, där är leoparden! Hej, leoparden! Hej, hej!
+08-halsa-pa-djuren  [curious] Ska du hälsa på djuren, leoparden?
+09-kom-vi-halsar  [happy] Kom, vi går och hälsar!
+10-stor-ladugard  [happy] Titta, en stor ladugård!
+11-hor-du  [curious] Hör du?
+12-vem-bor-i-ladugarden  [curious] Vem bor i ladugården?
+13-hej-katten  [happy] En katt! Hej, katten!
+14-en-kattunge  [surprised] Oj! En kattunge!
+15-tre-kattungar  [happy] En, två, tre kattungar!
+16-vad-sota  [warm] Åh, vad söta!
+17-leka-med-svansen  [playful] Kattungarna vill leka med svansen!
+18-nasta-djur  [happy] Kom, vi går till nästa djur!
+19-en-hundkoja  [happy] Titta, en hundkoja!
+20-hej-hunden  [happy] En hund! Hej, hunden!
+21-vill-du-leka  [curious] Vill du leka, hunden?
+22-inget-att-leka-med  [curious] Men vi har inget att leka med.
+23-langt-och-smalt  [curious] Kritan ritar något långt och smalt. Vad blir det?
+24-en-pinne  [happy] En pinne! Varsågod, leoparden.
+25-tack-kritan  [happy] Tack, kritan!
+26-kasta-hamta  [playful] Kasta … hämta!
+27-en-gang-till  [playful] En gång till!
+28-leoparden-blot  [surprised] Oj! Nu blev leoparden blöt!
+29-till-stallet  [happy] Kom, hunden! Vi går till stallet.
+30-stor-hage  [happy] Titta, en stor hage!
+31-vem-bor-i-stallet  [curious] Vem bor i stallet?
+32-hej-hasten  [happy] En häst! Hej, hästen!
+33-dar-ar-asnan  [surprised] Oj! Där är åsnan!
+34-asnan-komma-ut  [curious] Vill åsnan inte komma ut?
+35-hunden-hjalpte  [happy] Hunden hjälpte till! Hej, åsnan!
+36-vill-du-springa  [curious] Vill du springa, hästen?
+37-klippeti-klopp  [playful] Klippeti-klopp, klippeti-klopp!
+38-katterna-kom  [happy] Titta, katten och kattungarna kom också!
+39-alla-djuren  [happy] Titta, alla djuren!
+40-harlig-sommardag  [warm] Åh, vilken härlig sommardag!
+41-vila-i-hoet  [curious] Vad sa du, leoparden? Ska du vila i höet nu?
+42-ja-vad-skont  [happy] Ja, vad skönt!
+43-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+44-hej-da-stallet  [warm] Hej då, stallet!
+45-hej-da-hasten-asnan  [warm] Hej då, hästen! Hej då, åsnan!
+46-hej-da-hunden  [warm] Hej då, hunden!
+47-hej-da-katterna  [warm] Hej då, katten! Hej då, kattungarna!
+48-hej-da-leoparden  [happy] Och hej då, leoparden! Vi ses!

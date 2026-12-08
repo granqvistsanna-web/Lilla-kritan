@@ -18,7 +18,7 @@ Idé: Sanna 2026-12-08 (*"another kritans bok video on bondgård where leo visit
 |---|---|---|
 | 1 · Manus | ✅ godkänd av Sanna 2026-12-08 (*"Yes, gate 2"*), med ändringarna under *Sannas ändringar 8/12* | den här filen |
 | 2 · Rekvisita | pågår. **Djuren byggs i kod** (Sanna 2026-12-08: *"try to create animals in code first"*), en session per djur, skisser i `grind2/djur-kod/` (`katt.html`, `hund.html`, `asna.html`, `hast.html`). **Katten ✅ ok** (Sanna 2026-12-08: *"cat is ok"*): huvud A, kritstrukturen som 075:s urklipp (receptet i `katt.html`), ingen halssöm. **Katten, hunden och åsnan ✅ godkända** (Sanna 2026-12-08, statusfilmen `grind2/djur-kod/djur-status.mp4`: *"Godkänn alla"*): Flow-katten (`katt.html` vy 6) och Flow-kattungarna (vy 7), Flow-hunden raggig (`hund.html` vy 5), Flow-åsnan (`asna.html` vy 4). **Hästen görs om** (Sanna 2026-12-08: *"alla flow djur bra, need new horse"*): ny häst i lammets stil som åsnan, ur `hast-flow/som-lammet/`. Stallet, hundkojan och kattluckan i Flow | djuren i det runda receptet (en session per djur när förlagan är vald), se *Nya saker* |
-| 3 · Röst | – | Malin, Eleven v4, en tagning ur blocket nedan |
+| 3 · Röst | väntar på Sannas lyssning | Tagning 2 (Eleven v4, Malin, 2026-12-08, `produktion/ljud-original/roster/076/malin-tagning-2.mp3`) med 075:s lärdomar (Sanna *"look at learnings from 075"*, *"Ja, tagning 2"*), delad i 48 filer i `assets/ljud/roster/leoparden-halsar-pa-djuren-i-boken/`, normaliserad till −18 LUFS, topp −3 (osorterade i `…/076/delat-fore-normalisering/`). 87,6 s röst, längder i `…/076/langder.txt`, provlyssning `ljud/provlyssna-076-rost.m4a`. Lyssna på 28 (whisper hör *"Oj, hur blev …"*), 34 (*"åsnaren"*), 37 (*"klippity"*), 26 (pausen i *"Kasta … hämta"*). Tagning 1 (före lärdomarna) används inte |
 | 4 · Ljud | – | åsnans *i-a* (Openverse först), kattungarnas pip-mjau |
 | 5 · Animatik | – | |
 | 6 · Förhandsvisning | – | |
@@ -137,53 +137,60 @@ Idé: Sanna 2026-12-08 (*"another kritans bok video on bondgård where leo visit
 
 ## Malins repliker att klistra in (ElevenLabs)
 
-Malin – Professional Swedish Narration, **Eleven v4** (`eleven_v4`, språk sv), stability 0,5, similarity 0,75. Ett block, en tagning. 41 repliker (rad 23 återanvänder rad 22:s *"Kasta … hämta!"*, rad 26 rad 10:s *"Hör du?"*). Hej då-raderna (35–43) följer receptet från 2026-12-02.
+Malin – Professional Swedish Narration, **Eleven v4** (`eleven_v4`, språk sv), stability 0,5, similarity 0,75. Ett block, en tagning (`rost.txt`, `verktyg/eleven-tagning.py`). 48 repliker; *"Kasta … hämta!"* (26) används vid alla tre kasten, *"Hör du?"* (11) också vid stallet.
+
+**Ändrat efter 075:s lärdomar (Sanna 2026-12-08, tagning 2):** introt som 075 fix 5 (*"En bok!"*, *"Titta, en bondgård!"* när uppslaget står uppe); Malin säger vad som finns på varje nytt uppslag (10, 19, 30); djurets ljud före *"Hör du?"*; Malin frågar hunden (21) och hunden svarar innan *"Men vi har inget att leka med."* (22); *"Åh, vad söta!"* efter kattungarna (16); *"En gång till!"* före andra kastet (27); *"Titta, alla djuren!"* (39), djuren hoppar ett i taget med sitt ljud, före sommardagen.
 
 ```
-[warm] Titta! En bok.
-[happy] Oj, en bondgård!
-[curious] Men här är det alldeles tomt.
-[warm] Titta, kritan ritar ett hus.
-[curious] Vad blir det nu?
-[happy] Ett stall!
-[happy] Titta, där är leoparden! Hej, leoparden! Hej, hej!
-[curious] Ska du hälsa på djuren, leoparden?
-[happy] Kom, vi går och hälsar!
-[curious] Hör du?
-[curious] Vem bor i ladugården?
-[happy] En katt! Hej, katten!
-[surprised] Oj! En kattunge!
-[happy] En, två, tre kattungar!
-[playful] Kattungarna vill leka med svansen!
-[happy] Kom, vi går till nästa djur!
-[happy] En hund! Hej, hunden!
-[curious] Hunden vill leka. Men hunden har inget att leka med.
-[curious] Kritan ritar något långt och smalt. Vad blir det?
-[happy] En pinne! Varsågod, leoparden.
-[happy] Tack, kritan!
-[playful] Kasta … hämta!
-[surprised] Oj! Nu blev leoparden blöt!
-[happy] Kom, hunden! Vi går till stallet.
-[curious] Vem bor i stallet?
-[happy] En häst! Hej, hästen!
-[surprised] Oj! Där är åsnan!
-[curious] Vill åsnan inte komma ut?
-[happy] Hunden hjälpte till! Hej, åsnan!
-[curious] Vill du springa, hästen?
-[playful] Klippeti-klopp, klippeti-klopp!
-[happy] Titta, katten och kattungarna kom också!
-[warm] Åh, vilken härlig sommardag!
-[curious] Vad sa du, leoparden? Ska du vila i höet nu?
-[happy] Ja, vad skönt!
-[warm] Då säger vi hej då.
-[warm] Hej då, stallet!
-[warm] Hej då, hästen! Hej då, åsnan!
-[warm] Hej då, hunden!
-[warm] Hej då, katten! Hej då, kattungarna!
-[happy] Och hej då, leoparden! Vi ses!
+01-en-bok  [warm] En bok!
+02-titta-en-bondgard  [happy] Titta, en bondgård!
+03-alldeles-tomt  [curious] Men här är det alldeles tomt.
+04-kritan-ritar-hus  [warm] Titta, kritan ritar ett hus.
+05-vad-blir-det  [curious] Vad blir det nu?
+06-ett-stall  [happy] Ett stall!
+07-hej-leoparden  [happy] Titta, där är leoparden! Hej, leoparden! Hej, hej!
+08-halsa-pa-djuren  [curious] Ska du hälsa på djuren, leoparden?
+09-kom-vi-halsar  [happy] Kom, vi går och hälsar!
+10-stor-ladugard  [happy] Titta, en stor ladugård!
+11-hor-du  [curious] Hör du?
+12-vem-bor-i-ladugarden  [curious] Vem bor i ladugården?
+13-hej-katten  [happy] En katt! Hej, katten!
+14-en-kattunge  [surprised] Oj! En kattunge!
+15-tre-kattungar  [happy] En, två, tre kattungar!
+16-vad-sota  [warm] Åh, vad söta!
+17-leka-med-svansen  [playful] Kattungarna vill leka med svansen!
+18-nasta-djur  [happy] Kom, vi går till nästa djur!
+19-en-hundkoja  [happy] Titta, en hundkoja!
+20-hej-hunden  [happy] En hund! Hej, hunden!
+21-vill-du-leka  [curious] Vill du leka, hunden?
+22-inget-att-leka-med  [curious] Men vi har inget att leka med.
+23-langt-och-smalt  [curious] Kritan ritar något långt och smalt. Vad blir det?
+24-en-pinne  [happy] En pinne! Varsågod, leoparden.
+25-tack-kritan  [happy] Tack, kritan!
+26-kasta-hamta  [playful] Kasta … hämta!
+27-en-gang-till  [playful] En gång till!
+28-leoparden-blot  [surprised] Oj! Nu blev leoparden blöt!
+29-till-stallet  [happy] Kom, hunden! Vi går till stallet.
+30-stor-hage  [happy] Titta, en stor hage!
+31-vem-bor-i-stallet  [curious] Vem bor i stallet?
+32-hej-hasten  [happy] En häst! Hej, hästen!
+33-dar-ar-asnan  [surprised] Oj! Där är åsnan!
+34-asnan-komma-ut  [curious] Vill åsnan inte komma ut?
+35-hunden-hjalpte  [happy] Hunden hjälpte till! Hej, åsnan!
+36-vill-du-springa  [curious] Vill du springa, hästen?
+37-klippeti-klopp  [playful] Klippeti-klopp, klippeti-klopp!
+38-katterna-kom  [happy] Titta, katten och kattungarna kom också!
+39-alla-djuren  [happy] Titta, alla djuren!
+40-harlig-sommardag  [warm] Åh, vilken härlig sommardag!
+41-vila-i-hoet  [curious] Vad sa du, leoparden? Ska du vila i höet nu?
+42-ja-vad-skont  [happy] Ja, vad skönt!
+43-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+44-hej-da-stallet  [warm] Hej då, stallet!
+45-hej-da-hasten-asnan  [warm] Hej då, hästen! Hej då, åsnan!
+46-hej-da-hunden  [warm] Hej då, hunden!
+47-hej-da-katterna  [warm] Hej då, katten! Hej då, kattungarna!
+48-hej-da-leoparden  [happy] Och hej då, leoparden! Vi ses!
 ```
-
-**Lyssna extra på:** *"Kasta … hämta!"* (pausen mellan orden ska vara tydlig), *"Klippeti-klopp"* (ska låta som hovar), *"kattungarna"*.
 
 ## Nya saker (grind 2)
 
