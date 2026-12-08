@@ -19312,9 +19312,10 @@
   "sec": 248,
   "tags": [],
   "note": "remove oj då äppet rullade iväg",
-  "fixed": false,
+  "fixed": true,
   "at": 1796755861270,
-  "render": "2026-12-08 19:44 (v2 slutrenderad 8/12 (molnet), 6:09. Ny röst, strukna gung-frågor, lugnare tempo, lugnare bollek, färre pandaljud.)"
+  "render": "2026-12-08 19:44 (v2 slutrenderad 8/12 (molnet), 6:09. Ny röst, strukna gung-frågor, lugnare tempo, lugnare bollek, färre pandaljud.)",
+  "fixedAt": 1796757683352
  },
  "grmjm2oeqlmxf22k9p": {
   "ep": "058",
