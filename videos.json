@@ -13420,5 +13420,12 @@
   "rendered": "2026-12-08 21:09 (sakerna följer sången, flytande dans)",
   "file": "produktion/youtube/alfabet/abc-b-recept-3/abc-b-recept-3.mp4",
   "status": "granska"
+ },
+ "ABC-i3-sang": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-i3-sang-1208-2124.mp4",
+  "duration": 264.6,
+  "rendered": "2026-12-08 21:25 (sakerna följer sången: igelkotten, isen och igloon växer och plingar när de sjungs, båda rundorna; gnistor utan närbild på första ordraden; märket sjunger)",
+  "file": "produktion/youtube/alfabet/abc-i-recept-3/abc-i-recept-3.mp4",
+  "status": "granska"
  }
 }
