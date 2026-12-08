@@ -11,9 +11,9 @@ export const P = '/produktion/three-rum/popupbok/bilder/', RQ = '/assets/rekvisi
 export const BOK = 1.3, MW = 2.26 * BOK, MD = 1.5 * BOK;
 // husen [x, z, höjd]: stallet ritas mitt bak på gården (1) och står större till vänster i hagen (4); ladugården med kattluckan liten
 // till höger på gården (1) och stor till höger vid knuten (2); hundkojan till höger på gräsplanen (3)
-export const STALL1 = [-0.22, -0.42, 0.5], LAD1 = [0.62, -0.42, 0.55], LAD2 = [0.66, -0.3, 1.0], KOJA3 = [0.78, -0.2, 0.42], STALL4 = [-0.62, -0.32, 0.6];
-// djurens höjd i världen (som 075: kon 0,3, grisen 0,21, lammet 0,25), kattungarna mindre
-export const DJUR = { katt: 0.19, ku1: 0.11, ku2: 0.11, ku3: 0.11, hund: 0.22, asna: 0.27, hast: 0.3 };
+export const STALL1 = [-0.22, -0.42, 0.5], LAD1 = [0.62, -0.42, 0.55], LAD2 = [0.66, -0.3, 1.0], KOJA3 = [0.78, -0.2, 0.42], STALL4 = [-0.62, -0.32, 0.75];   // 0,75 (förut 0,6): hästen (0,38) ska rymmas i dörren (grind 6a)
+// djurens höjd i världen (Sanna 2026-12-08: "dog should be much smaller and horse bigger"), riggarna har ingen egen höjd
+export const DJUR = { katt: 0.19, ku1: 0.11, ku2: 0.11, ku3: 0.11, hund: 0.16, asna: 0.27, hast: 0.38 };
 const DJURBILD = { katt: 'katt', ku1: 'kattunge-orange', ku2: 'kattunge-gra', ku3: 'kattunge-svartvit', hund: 'hund', asna: 'asna', hast: 'hast' };
 export const LEOH = 0.34, LEO1 = [-0.02, 0.2];
 export const LAYOUT = await fetch(new URL('./uppslag-layout.json', import.meta.url)).then(r => r.json());
@@ -25,8 +25,18 @@ const DORRAR = { vo: [201, 313, 450, 520, -1], vn: [201, 520, 450, 751, -1], ho:
 export const dorrX = (S, px) => S[0] - S[2] * SW / SH / 2 + px / SW * S[2] * SW / SH;   // stallets px → världens x
 export const dorrY = (S, py) => (SH - py) / SH * S[2];                                    // stallets px → höjd över foten
 export const LUCKAX = LAD2[0] - LAD2[2] * LUCKA.W / LUCKA.H / 2 + (LUCKA.x + LUCKA.b / 2) / LUCKA.W * LAD2[2] * LUCKA.W / LUCKA.H;
+// hålen djuren kommer ut genom, [x0, x1, y0, y1] i världen (y över kortets fot): kattluckans hål (kattlucka-ram.png 79–443 × 80–439 av 524 × 528),
+// hundkojans öppning (hundkoja.png 280–612 × 354–757 av 891 × 771) och stallets dörröppningar (stall-dorrar.json)
+const LB = LAD2[2] * LUCKA.W / LUCKA.H, LX0 = LAD2[0] - LB / 2 + LUCKA.x / LUCKA.W * LB, LRH = LAD2[2] * LUCKA.b * LUCKA.bild[1] / LUCKA.bild[0] / LUCKA.H;
+const LY0 = (LUCKA.H - LUCKA.y - LUCKA.b * LUCKA.bild[1] / LUCKA.bild[0]) / LUCKA.H * LAD2[2];
+export const LUCKHAL = [LX0 + 79 / 524 * LUCKA.b / LUCKA.W * LB, LX0 + 443 / 524 * LUCKA.b / LUCKA.W * LB, LY0 + (528 - 439) / 528 * LRH, LY0 + (528 - 80) / 528 * LRH];
+export const LUCKGANG = LY0 + (528 - 80) / 528 * LRH, LOCKH = 360 / 528 * LRH;   // lockets överkant (gångjärnet) och höjd
+const KB = KOJA3[2] * 891 / 771;
+export const KOJHAL = [KOJA3[0] - KB / 2 + 280 / 891 * KB, KOJA3[0] - KB / 2 + 612 / 891 * KB, (771 - 757) / 771 * KOJA3[2], (771 - 354) / 771 * KOJA3[2]];
+export const DORRHAL = Object.fromEntries(['v', 'h'].map(d => [d, [dorrX(STALL4, DORRAR[d + 'o'][0]), dorrX(STALL4, DORRAR[d + 'o'][2]), dorrY(STALL4, DORRAR[d + 'n'][3]), dorrY(STALL4, DORRAR[d + 'o'][1])]]));
+export const DORRMITT = dorrY(STALL4, DORRAR.vo[3]);   // övre och nedre halvdörrens skarv
 // pinnen (kvist.png, 1168 × 295): kritans kontur och detaljstreck för hand (ingen kontur.json): stammen och de tre kvistarna
-const PINNDRAG = ['M40 128 C260 120 520 124 930 150 C1000 110 1050 70 1135 42 M930 150 C1000 190 1060 215 1122 232 M40 128 C22 150 22 188 40 205 C320 200 640 182 945 175',
+export const PINNDRAG = ['M40 128 C260 120 520 124 930 150 C1000 110 1050 70 1135 42 M930 150 C1000 190 1060 215 1122 232 M40 128 C22 150 22 188 40 205 C320 200 640 182 945 175',
   'M520 124 L585 88', 'M1000 108 L1045 30', 'M1010 200 L1030 262'];
 
 // foten (kopia av 075): hur stor del av bildens höjd som ligger under den lägsta målade raden; kortet sänks så mycket
@@ -183,5 +193,5 @@ export async function byggUppslaget(scen) {
     'hej-hund': () => [v3(0.0, 0.29, 0.85), v3(0.0, 0.19, 0.15), 30],
     'hej-katter': () => [v3(-0.75, 0.3, 1.0), v3(-0.75, 0.15, 0.25), 30],
   };
-  return { insida, satt, kort, platt, pa, BAK, UPP, STALL_1, STALLKONT, LAD_1, LAD_2, KOJA, LUCKOR, STALL_4, STALLOPPEN, DORR, ASNAHUVUD, FIG, PINNKONTUR, PINNE, STANK, VY };
+  return { HIMMELTEX: bredare(HIMMEL, 1.5), SOLMOLN, insida, satt, kort, platt, pa, BAK, UPP, STALL_1, STALLKONT, LAD_1, LAD_2, KOJA, LUCKOR, STALL_4, STALLOPPEN, DORR, ASNAHUVUD, FIG, PINNKONTUR, PINNE, STANK, VY };
 }

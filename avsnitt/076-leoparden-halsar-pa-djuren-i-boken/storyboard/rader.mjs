@@ -87,6 +87,8 @@ const vand = (id, till, text, fore, kommentar, s = {}) => { const v0 = 0.3 + L(f
 export const KAST = { ansats: 0.3, kast: 0.75, luft: [0.75, 1.75], spring: 1.1, tar: 2.4, tillbaka: [2.6, 3.8] };
 export const PLASKT = { landa: 1.75, tyst: 1.2 };   // tredje kastet: pinnen i tråget, sedan 1,2 s utan ord
 // djurens hopp på "Titta, alla djuren!" (rad 39b): ett i taget med sitt ljud, s in i raden
+// leoparden lägger sig i höet (rad 37, grind 6a, Sanna 8/12 "improve leo laying down"): går dit 0,2–1,4 s, riggens laggaSig 3,6 s, sedan Malin
+export const LAGG = { ga: [0.2, 1.4], ner: 1.4, d: 3.6, malin: 5.4 };
 export const HOPP = [0, 1, 2, 3, 4].map(i => 0.4 + L('39') + 0.35 + 0.65 * i);
 
 // figurernas platser [x, z] per uppslag (LX = kattluckans x i uppslaget.js, ca 0,83)
@@ -180,8 +182,8 @@ export const RADER = [
   { id: '35', d: 0.4 + L('40') + GLES, plats: 'Uppslag 4, helbild', malin: [M('40', 0.4)], bild: 'Alla djuren och leoparden, solen och stallet', ljudtext: '–', s: { vy: 'uppslag' } },
   { id: '36', d: 1.0 + L('41') + 1.2 + GLES, plats: 'Uppslag 4, leoparden, halvbild', malin: [M('41', 1.0)], ljud: [['spinn-gullig/spinn-gullig-5b', 1.0 + L('41') + 0.3]],
     bild: 'Leoparden gäspar vid staketet **först**. *Pausen:* nick, spinn', ljudtext: 'spinn-gullig-5b', s: { vy: 'leo4' } },
-  { id: '37', d: 2.4 + L('42') + GLES, plats: 'Uppslag 4, höstacken', malin: [M('42', 2.4)], ljud: [['prassel-ho/prassel-ho-1', 1.2], ['spinn-gullig/spinn-gullig-6', 1.9, 0.7]],
-    bild: 'Leoparden går till höstacken och lägger sig på sidan i höet, blundar halvt och spinner, **sedan** Malin', ljudtext: 'prassel-ho, spinn', s: { vy: 'ho', fig: { ...ALLA, leo: [0.98, 0.02, { ligg: true }] } } },
+  { id: '37', d: LAGG.malin + L('42') + GLES, plats: 'Uppslag 4, höstacken', malin: [M('42', LAGG.malin)], ljud: [['prassel-ho/prassel-ho-1', LAGG.ner + 1.0], ['prassel-ho/prassel-ho-1', LAGG.ner + 2.5, 0.5], ['spinn-gullig/spinn-gullig-6', LAGG.ner + 3.2, 0.7]],
+    bild: 'Leoparden går till höstacken, sätter sig, lutar sig och lägger sig på sidan mot höet, halvslutna och sedan slutna ögon, andas och spinner, **sedan** Malin', ljudtext: 'prassel-ho, spinn', s: { vy: 'ho', fig: { ...ALLA, leo: [0.98, 0.02, { ligg: true }] } } },
   { id: '38', d: 0.4 + L('43') + 0.8, plats: 'Uppslag 4, kameran glider ut', malin: [M('43', 0.4)], bild: 'Kameran glider ut till hela uppslaget', ljudtext: '–', s: { vy: 'uppslag' } },
   { id: '39', d: 0.3 + L('44') + 0.6, plats: 'Uppslag 4, stallet', malin: [M('44', 0.3)], ljud: [['glimt/glimt-1', 0.1]], bild: 'Stallet, hästskon glimtar', ljudtext: 'glimt', s: { vy: 'hej-stall' } },
   { id: '40', d: 0.3 + L('45') + 0.6, plats: 'Uppslag 4, hästen och åsnan', malin: [M('45', 0.3)], ljud: [['gnagg/gnagg-1', 0.3 + 0.9, 0.45], ['i-a/i-a-hejda-1', 0.3 + L('45') + 0.05, 0.6]],
