@@ -19,7 +19,7 @@ Idé: Sanna 2026-12-08 (*"another kritans bok video on bondgård where leo visit
 | 1 · Manus | ✅ godkänd av Sanna 2026-12-08 (*"Yes, gate 2"*), med ändringarna under *Sannas ändringar 8/12* | den här filen |
 | 2 · Rekvisita | pågår. **Djuren byggs i kod** (Sanna 2026-12-08: *"try to create animals in code first"*), en session per djur, skisser i `grind2/djur-kod/` (`katt.html`, `hund.html`, `asna.html`, `hast.html`). **Katten ✅ ok** (Sanna 2026-12-08: *"cat is ok"*): huvud A, kritstrukturen som 075:s urklipp (receptet i `katt.html`), ingen halssöm. **Katten, hunden och åsnan ✅ godkända** (Sanna 2026-12-08, statusfilmen `grind2/djur-kod/djur-status.mp4`: *"Godkänn alla"*): Flow-katten (`katt.html` vy 6) och Flow-kattungarna (vy 7), Flow-hunden raggig (`hund.html` vy 5), Flow-åsnan (`asna.html` vy 4). **Hästen görs om** (Sanna 2026-12-08: *"alla flow djur bra, need new horse"*): ny häst i lammets stil som åsnan, ur `hast-flow/som-lammet/`. Stallet, hundkojan och kattluckan i Flow | djuren i det runda receptet (en session per djur när förlagan är vald), se *Nya saker* |
 | 3 · Röst | väntar på Sannas lyssning | Tagning 2 (Eleven v4, Malin, 2026-12-08, `produktion/ljud-original/roster/076/malin-tagning-2.mp3`) med 075:s lärdomar (Sanna *"look at learnings from 075"*, *"Ja, tagning 2"*), delad i 48 filer i `assets/ljud/roster/leoparden-halsar-pa-djuren-i-boken/`, normaliserad till −18 LUFS, topp −3 (osorterade i `…/076/delat-fore-normalisering/`). 87,6 s röst, längder i `…/076/langder.txt`, provlyssning `ljud/provlyssna-076-rost.m4a`. Lyssna på 28 (whisper hör *"Oj, hur blev …"*), 34 (*"åsnaren"*), 37 (*"klippity"*), 26 (pausen i *"Kasta … hämta"*). Tagning 1 (före lärdomarna) används inte |
-| 4 · Ljud | – | åsnans *i-a* (Openverse först), kattungarnas pip-mjau |
+| 4 · Ljud | valda av Claude (Sanna 2026-12-08: *"Du väljer"*), se *Ljud (grind 4)* | ElevenLabs SFX 2026-12-08 (Sanna: *"create new sound effects using eleven labs"*), `ljud/provlyssna-076-djurljud.m4a` |
 | 5 · Animatik | – | |
 | 6 · Förhandsvisning | – | |
 
@@ -213,15 +213,22 @@ En session per djur, som minnet om det runda receptet säger: riggtest och jämf
 
 ## Ljud (grind 4)
 
-| Ljud | Var |
-|---|---|
-| Leoparden | `spinn-gullig`, `spinn-fniss` (finns) |
-| Katten | `mjau-gullig` (finns) |
-| Kattungarna, *pip-mjau* | **nytt:** prova först `mjau-gullig` en kvint upp och kortare; annars Openverse |
-| Hunden | `vov-hej`, `vov-pip`, `vov-ja`, `vov-fniss`, `vov-gullig`, `vov-hejda` (finns) |
-| Hästen | `gnagg` (en riktig häst, finns) och `trav`. `gnagg-gullig` är zebrans och används inte; om `gnagg` låter för vuxet görs ett mjukare gnägg (ElevenLabs SFX, fråga först) |
-| Åsnan, *i-a* | **nytt:** Openverse först (CC0/BY), en glad och en sur |
-| Pinnen | `swoosh`, `plask` (finns) |
+Åsnans och kattungarnas ljud är nya (ElevenLabs SFX 2026-12-08, `assets/ljud/effekter/i-a/` och `pip-mjau/`). Sanna lät Claude välja (*"Du väljer"*). Valet bygger på uppmätt tonhöjd och klarhet (`tonande`/autokorrelation): ren ton, rätt riktning på tonen, inget brus.
+
+| Ljud | Fil | Var | Varför |
+|---|---|---|---|
+| Leoparden | `spinn-gullig`, `spinn-fniss` (finns) | | |
+| Katten | `mjau-gullig` (finns) | 12, 16, 34 | |
+| Kattungarna, *pip-mjau* | `pip-mjau-2` bakom luckan, `pip-mjau-1`, `-3`, `-4` en per kattunge | 10, 13, 14, 34, 42 | högst (700–900 Hz) och nästan helt tonande; samma familj, så de tre låter som syskon |
+| Hunden | `vov-hej`, `vov-pip`, `vov-ja`, `vov-fniss`, `vov-gullig`, `vov-hejda` (finns) | | |
+| Hästen | `gnagg` (en riktig häst, finns), `trav` | 26, 28, 32, 40 | |
+| Åsnan glad | `i-a-glad-4` (reserv `-1`) | 29, 31 | klarast (0,91), faller från hög till låg som ett *ee-aw* |
+| Åsnan sur | `i-a-sur-3` (reserv `-1`) | 30 | lägst och jämnast, låter trumpen utan att bli hård |
+| Åsnan nyfiken | `i-a-nyfiken-1` | när öronen syns i springan (29) | klarast; ingen tagning stiger på slutet, så den används bara som liten titt |
+| Åsnan hej då | `i-a-hejda-1` (reserv `-4`) | 40 | mest tonande (0,94), lång och fallande |
+| Pinnen | `swoosh`, `plask` (finns) | 22–24 | |
+
+Två riktiga åsnor från Openverse (CC0) ligger i `produktion/ljud-original/effekter/i-a/` om de tecknade låter fel. Kattens `mjau-gullig` en kvint upp är andra valet för kattungarna (8 och 2 var klarast).
 
 ## Längd, uppskattad
 
