@@ -12972,10 +12972,10 @@
   "youtube": "https://youtu.be/TUEx0DuWcqM"
  },
  "075": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/075-1208-1921.mp4",
-  "duration": 24.0,
-  "rendered": "2026-12-08 19:21 (Sidvändningen: kameran drar ut till hela boken, bladet i papper med ljus och skugga, hörnet lyfts först (vändning 1 och 2))",
-  "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/forhandsvisning-075-fix9-vand.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/075-1208-2008.mp4",
+  "duration": 22.0,
+  "rendered": "2026-12-08 20:08 (Enklare sidvändning: bladet fälls rakt bakåt som en flik på 1,1 s (förut 1,8 s + ansats), korten viks ner på 0,4 s, klipp till hela boken i stället för kamera ut och in (vändning 1 och 2))",
+  "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/forhandsvisning-075-fix10-vand.mp4",
   "status": "granska",
   "name": "fix9-vand"
  },
