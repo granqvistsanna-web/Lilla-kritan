@@ -667,7 +667,8 @@ const SANG = EN ? { fil: 'assets/ljud/musik/disco-funkig.m4a', langd: 20.76, vol
   intro: b(7), gunga: [b(8), b(13)], paus: b(15), hopp: [b(17), b(18), b(22)],
   eko: [b(8), b(16)], lila: 48, bokstav: b(25), gemen: b(26), heja: [b(28), b(30), b(32)], sist: 20.13, slut: 20.76 } : { fil: 'assets/ljud/musik/abc-sang/sager-i.m4a', langd: 30.49, vol: 0.9,
   intro: 4.82, gunga: [5.42, 9.25], paus: 10.7, hopp: [12.2, 14.73, 16.94],   // närbild med huk-dansen, klossarna snurrar, hoppar, kompisen in, pyramiden
-  eko: [1.18, 3.4, 9.78, 12.2], lila: 35, bokstav: 19.96, gemen: 20.51, heja: [26.56, 27.66, 28.76], sist: 29.31, slut: 29.68 };   // eko: där bokstaven sjungs; heja: märket hoppar före sista slaget
+  eko: [1.18, 3.4, 9.78, 12.2], lila: 35, bokstav: 19.96, gemen: 20.51, heja: [26.56, 27.66, 28.76], sist: 29.31, slut: 29.68,
+  ord: [[5.48, 6.94, 8.28], [14.3, 15.72, 17.04]] };   // "Igelkotten, Isen och Igloon" två gånger (demucs + whisper large-v3-turbo, ordens början + 0,1, 2026-12-08)   // eko: där bokstaven sjungs; heja: märket hoppar före sista slaget
 const SLAG = EN ? B / 2 : B, MUSIK_DISCO = t + 0.25, SLAG_N = Math.ceil((SANG.heja[2] + 1) / SLAG);
 const sang = x => MUSIK_DISCO + x;
 const DANS_STEG = [[0, 'gung'], [SANG.gunga[0], 'huk'], [SANG.gunga[1], 'klapp'], [SANG.paus, 'upp']];   // [instrumentalens sekund, steg]: ett nytt steg per fras (2026-12-06)
@@ -701,7 +702,8 @@ const slag = k => MUSIK_DISCO + B0 + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
     flyttaK(s, t0, mal, PS, 0.9, s === c1 ? 240 : 130);   // upp på en kloss: högt nog att gå fri när den snurrar
     s.spinn.push([t0, t0 + 0.9]); s.landa.push(t0 + 0.9);
     latFx(s, t0 + 0.15); fx(t0 + 0.9, 'duns', 0.35); });
-  { const [a, e] = SANG.gunga.map(sang); kamTill(a, 960, 690, 1.5, 0.8); kamTill(e - 0.3, 960, 540, 1, 0.8);   // kortare: instrumentalen är snabbare än sången   // närbild på den som dansar: "vi gungar hit, vi gungar dit"
+  if (!EN) SANG.ord[0].forEach((x, i) => { const [gx, gy] = i ? (i === 1 ? torn(LX, 0) : torn(RX0, 1)) : [960, 640]; GN.push([sang(x), gx, gy, i ? 170 : 280, i ? 150 : 240]); });   // svenska: ingen närbild på första ordraden, alla tre syns och gnistrar på sitt ord (som D, Sanna 2026-12-08)
+  if (EN) { const [a, e] = SANG.gunga.map(sang); kamTill(a, 960, 690, 1.5, 0.8); kamTill(e - 0.3, 960, 540, 1, 0.8);   // kortare: instrumentalen är snabbare än sången   // närbild på den som dansar: "vi gungar hit, vi gungar dit"
     GN.push([a + 1.2, 960, 640, 300, 250], [e - 0.9, 960, 640, 300, 250]); }   // stjärnregn runt den som dansar
   [[lb, torn(LX, 0), sang(SANG.paus) - 1.0], [c1, torn(RX0, 1), sang(SANG.paus)]].forEach(([s, mal, t0]) => {   // klossarna snurrar en i taget mellan vers och refräng
     flyttaK(s, t0, mal, PS, 0.9, s === c1 ? 240 : 130); s.spinn.push([t0, t0 + 0.9]); s.landa.push(t0 + 0.9); });
@@ -724,10 +726,13 @@ const slag = k => MUSIK_DISCO + B0 + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
   // Märket sjunger svaren (bara sin bokstav): det växer i hörnet, har ögon och mun och hoppar på varje svar
   { const E0 = sang(SANG.eko[0]) - 0.7, E1 = sang(SANG.heja[2]) + 0.9;
     flyttaK(A, E0, [AHORN[0] + 45, AHORN[1] + 40, 0], AHS * 1.45, 0.45); A.ansikten.push([E0 + 0.25, E1]); flyttaK(A, E1, AHORN, AHS, 0.5);
-    SANG.eko.forEach((x, i) => { if (!i || x - SANG.eko[i - 1] > 0.45) A.hopp.push(sang(x) - 0.1); });   // ingen sång: märket hoppar i takt men sjunger inte
-    for (const x of SANG.heja) A.hopp.push(sang(x) - 0.1); }
+    SANG.eko.forEach((x, i) => { EN || A.mun.push([sang(x), sang(x) + 0.26]); if (!i || x - SANG.eko[i - 1] > 0.45) A.hopp.push(sang(x) - 0.1); });   // engelska: ingen sång, märket hoppar men sjunger inte
+    for (const x of SANG.heja) { A.hopp.push(sang(x) - 0.1); EN || A.mun.push([sang(x), sang(x) + 0.25]); }
+    EN || A.mun.push([sang(SANG.sist), sang(SANG.sist) + 0.5]); }
 }
 for (const s of [is, igloo]) s.levande.push([DISCO[0], 'gunga', DISCO[1]]);
+if (!EN) for (const rad of SANG.ord) rad.forEach((x, i) => { const s = [igelkott, is, igloo][i]; s.sjungs = [...(s.sjungs ?? []), sang(x)]; fx(sang(x), 'pling', 0.3); });   // varje sak växer till när den sjungs (som D, Sanna 2026-12-08)
+if (!EN) { igloo.bars = [sang(SANG.ord[0][0]), sang(SANG.ord[1][0])]; igelkott.bars = [sang(SANG.ord[1][2])]; }   // klossen ovanpå åker med upp när den under växer: igloon står på igelkottens kloss, och i pyramiden landar igelkotten på igloon på sista "Igloon" (krock.mjs)
 DISCO[1] = KULA.upp = 1e9;   // discot är på tills bokstäverna tar över bilden
 // SLUTET, samma i varje bokstav (Sanna 2026-11-30): sången är slutet. I och i dansar till sista tonen, Malin säger "Hej då! Vi ses!", I svarar och båda
 // hoppar på varje I. Ingen musik efter sången. Svaret är x-hejda (Olivia, olivia-2.mp3).
@@ -741,7 +746,7 @@ const LEKMUSIK = Math.max(NULEKER, LEKSLUT - 64);   // slingan är 64 s och går
 // Två musiker ligger aldrig över varandra (Sanna 2026-11-30 "some music overlapping"): den ena har tonat ut när nästa börjar.
 LJUD.unshift({ t: 0, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: 0.38, loop: true, langd: LEKMUSIK, fade: 1.2 },   // 0.5 → 0.38 (Sanna 2026-11-25, 0:33: sänk musiken lite)
   { t: LEKMUSIK, fil: 'assets/ljud/musik/stada-radion-slinga.m4a', vol: 0.42, langd: LEKSLUT - LEKMUSIK, fade: 1.8, fadeIn: 1.0 },
-  { t: MUSIK_DISCO, fil: SANG.fil, vol: SANG.vol, langd: SANG.langd, fade: 0.6, fadeIn: 0.12 });   // instrumentalen, tonas mjukt i sitt tvära slut (som L)
+  { t: MUSIK_DISCO, fil: SANG.fil, vol: SANG.vol, langd: SANG.langd, fade: EN ? 0.6 : 2.5, fadeIn: 0.12 });   // engelska: instrumentalen tonas mjukt i sitt tvära slut (som L); svenska: hela sången, de sista 2,5 s tonas (som D)
 // Efter discomusiken ligger introts bädd kvar lågt under hej då och tonas ut med bilden, så slutet inte blir tyst (Sanna 2026-12-08, ABC D 4:09: "music can play on low on ending too and then fade out").
 { const m = LJUD.find(c => c.t === MUSIK_DISCO && c.fil.includes('/musik/')), t0 = m.t + m.langd - 0.6;
   LJUD.push({ t: t0, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: 0.2, loop: true, langd: DURATION - t0, fade: 2.2, fadeIn: 1.0 }); }
@@ -1125,12 +1130,14 @@ function klossO(X, t) {
   const pop = X.kpop === undefined ? 1 : inUt(clamp((t - X.kpop) / 0.35)) + 0.06 * bage((t - X.kpop - 0.2) / 0.35);
   const mur = X !== A && t >= MURTID[0] && (!MURTID[1] || t < MURTID[1]);
   const hopp = X.hopp.reduce((h, h0) => h + bage((t - h0) / 0.45), 0);
+  const sjungs = (X.sjungs ?? []).reduce((v, a) => v + bage((t - a + 0.08) / 0.7), 0);   // discot: klossen växer till när sången nämner den (som D, Sanna 2026-12-08)
+  const bars = (X.bars ?? []).reduce((v, a) => v + bage((t - a + 0.08) / 0.7), 0);   // klossen under växer: åk med upp lika mycket som dess ovansida (45 + 0,28 · sidan)
   const fram = X.fram.reduce((f, [a, b]) => f + inUt(clamp((t - a) / 0.3)) * inUt(clamp((b - t) / 0.3)), 0);   // klossen som Malin pratar om
   const tr = (X.landa ?? []).reduce((v, l) => { const d = t - l; return d > 0 && d < 0.22 ? v + 0.12 * Math.sin(Math.PI * d / 0.22) : v; }, 0);
   // rullning: en kvarts varv per sida, och mitten lyfts när klossen står på kanten
   const rull = X.rull && t > X.rull[0] ? -(Math.PI / 2) * (Math.min(x, X.rull[2]) - X.rull[1]) / sd : 0;
   const fi = Math.abs(rull) % (Math.PI / 2), kant = rull ? sd / 2 * (Math.SQRT2 * Math.cos(fi - Math.PI / 4) - 1) : 0;
-  const topp = X.toppT?.some(([a, b]) => t >= a && t < b), lyft = (mur ? (topp ? 22 : 0) : 40) * hopp + kant, S = sd * pop;
+  const topp = X.toppT?.some(([a, b]) => t >= a && t < b), lyft = (mur ? (topp ? 22 : 0) : 40) * hopp + 45 * sjungs + (50 + 0.28 * sd) * bars + kant, S = sd * pop * (1 + 0.28 * sjungs);
   const slut = X.slutVrid ? (X.slutAv ? 1 - inUt(del(X.slutAv.slice(0, 2), t)) + inUt(del(X.slutAv.slice(2), t)) : 1) * X.slutVrid * inUt(del([MURTID[1] + (X === igelkott ? 0.5 : 0), MURTID[1] + (X === igelkott ? 1.5 : 1.0)], t)) : 0;   // vrids medan den flyttar till slutraden
   const spinn = (X.spinn ?? []).reduce((v, [a, b]) => v + 2 * Math.PI * inUt(del([a, b], t)), 0);   // hela varv i torndansen
   const vand = (X.vand ?? []).reduce((v, a) => v + Math.PI * inUt(del([a, a + VANDSEK], t)), 0);   // gömleken: ett halvt varv per vändning
