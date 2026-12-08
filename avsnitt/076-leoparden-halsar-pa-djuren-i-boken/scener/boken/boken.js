@@ -26,6 +26,8 @@ const PI = Math.PI, GR = PI / 180;
 const alla = [...U.BAK, ...Object.values(U.UPP).flat(), U.STALL_1, ...Object.values(U.LUCKOR), U.STALL_4, U.STALLOPPEN, ...Object.values(U.DORR), U.PINNE];
 const forbered = k => { if (k.flik) { k.fdx = k.flik.position.x - k.x; k.fdz = k.flik.position.z - k.z; } return k; };
 alla.forEach(forbered);
+// höstacken flyttas in från uppslagets högra kant (1,02 → 0,8), så att liggvyerna inte ser bokens kant och rummet bakom (granskning 6a)
+{ const h = U.UPP[4].find(k => k.h === 0.42); h.x = 0.8; h.m.position.x = 0.8; }
 const gom = k => { k.m.visible = false; if (k.flik) k.flik.visible = false; };
 // storyboardens platta kort och hjälpkort ersätts här (riggarna, kritan, luckan och dörrarna i kod)
 for (const k of [...Object.values(U.FIG), ...Object.values(U.STALLKONT), U.PINNKONTUR, U.ASNAHUVUD, U.STANK, U.LUCKOR.stangd, U.STALL_4]) gom(k);
@@ -189,7 +191,7 @@ const DOF = djupskarpa(SC), KR = kritan(cam), { glimt, skarm } = KR;
 // ---- tiderna ----
 const VT = RM.VANDT, V0 = v => RR[v].v0, IN = v => S(v) + V0(v) + RM.VANDL + 0.1;
 const STALL_KLAR = S('06') + 0.5, KAST = RM.KAST, LAGG = RM.LAGG;
-const L1 = LEO1, L2 = [-0.2, 0.18], L3 = [-0.12, 0.22], L4 = [0.5, 0.24], HO = [0.98, 0.02];   // leopardens platser (rader.mjs)
+const L1 = LEO1, L2 = [-0.2, 0.18], L3 = [-0.12, 0.22], L4 = [0.5, 0.24], HO = [0.78, 0.04];   // leopardens platser (rader.mjs)
 const ENTRE = 2.4, LAGP = HO;
 
 // ---- djuren: rörelser som vägar ----
@@ -341,8 +343,8 @@ vag(ASNA, S29 + 0.15, S29 + 0.7, [[ASNA_IN - 0.04, 0, Z_STALL], [ASNA_IN, 0, Z_S
 vag(ASNA, S30 + 0.9, S30 + 1.5, [[ASNA_IN, 0, Z_STALL], [ASNA_IN - 0.06, 0, Z_STALL]], 'smyg');   // backar in
 vag(ASNA, S31 + 2.1, S31 + 2.9, [[ASNA_IN - 0.06, 0, Z_STALL], [ASNA_IN + 0.04, 0, Z_STALL + 0.14], ASNA_UT]);
 // varvet (rad 33): fram åt höger, bakom höstacken (där djuret byter håll, osynligt), åt vänster mellan höstacken och staketet, fram till platsen
-const HOSTACK = U.UPP[4].find(k => k.h === 0.42), BAKOM = [HOSTACK.x - 0.02, 0, HOSTACK.z - 0.13];
-const VARV = (start, mal) => [start, [0.55, 0, 0.12], [0.86, 0, 0.02], BAKOM, [0.72, 0, -0.27], [0.42, 0, -0.27], [lerp(0.42, mal[0], 0.5), 0, lerp(-0.27, mal[1], 0.6)], [mal[0], 0, mal[1]]];
+const HOSTACK = U.UPP[4].find(k => k.h === 0.42), BAKOM = [HOSTACK.x, 0, HOSTACK.z - 0.13];
+const VARV = (start, mal) => [start, [0.55, 0, 0.12], [1.0, 0, 0.08], [1.16, 0, -0.06], [1.08, 0, -0.27], BAKOM, [0.46, 0, -0.27], [0.3, 0, -0.27], [lerp(0.3, mal[0], 0.5), 0, lerp(-0.27, mal[1], 0.6)], [mal[0], 0, mal[1]]];   // runt höstackens högra ände, inte genom den
 const ALLA4 = { hast: [0.18, 0.0], asna: ASNA_UT, hund: [-0.12, 0.16] };
 const VARVT = { hast: [S33 + 0.5, S33 + 4.4], asna: [S33 + 0.7, S33 + 4.9], hund: [S33 + 0.9, S33 + 5.0] };   // inom rad 33 (5,07 s)
 for (const [n, I] of [['hast', HAST], ['asna', ASNA], ['hund', H4]]) {
@@ -651,7 +653,10 @@ U.VY.vandUt = () => [v3(0, 2.7, 3.3), v3(0, 0.45, -0.3), 34];
 U.VY.halv1B = () => { const [p, m, f] = U.VY.halv1(); return [p.clone().add(v3(0.2, 0.02, -0.04)), m.clone().add(v3(0.1, 0, 0)), f]; };
 U.VY.luckaNara = () => { const [p, m, f] = U.VY.lucka(); return [p.clone().lerp(m, 0.22), m.clone().add(v3(0, 0.01, 0)), f]; };
 U.VY.stallNara = () => { const [p, m, f] = U.VY.stall4(); return [p.clone().lerp(m, 0.22), m.clone().add(v3(0, 0.01, 0)), f]; };
-U.VY.liggNara = () => [v3(HO[0] - 0.06, 0.32, HO[1] + 1.0), v3(HO[0] - 0.04, 0.16, HO[1]), 31];
+// höstacken står nära uppslagets högra kant: liggvyerna tittar lite åt vänster, så att bildens högra kant hamnar på höstacken och himlen
+// och aldrig når bokens kant eller rummet bakom (granskning 6a)
+U.VY.liggNara = () => [v3(HO[0] + 0.02, 0.32, HO[1] + 1.0), v3(HO[0] - 0.12, 0.16, HO[1]), 31];
+U.VY.ho = () => [v3(0.74, 0.36, 1.05), v3(0.58, 0.18, -0.05), 30];
 const KAM = kamera(cam, U.VY, { fovGlid: true, lyft: () => 0, blur: n => /nara|Nara/.test(n) ? 0.008 : /halv|hund|katt|lek|pinne|trag|asna|hast|leo4|ho|hej|lucka|koja|stall4/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
 const GLID = { '03': [0, 1.6], '07': [0.2, 1.2], '12': [0.1, 1.0], '13': [0.1, 1.0], '15': [0.1, 1.0], '18a': [0, 0.8], '19': [0.05, 0.8], '28': [0.3, 1.2], '31': [0.1, 1.0], '33': [0.6, 1.4], '34': [0, 1.2], '35': [0, 1.0], '36': [0, 1.0], '38': [0, 1.2], '39': [0, 1.0], '40': [0, 1.0], '41': [0, 0.9], '42': [0, 1.0] };
 let forra = '';
