@@ -1,0 +1,17 @@
+62-en-bok  [warmly] En bok!
+63-en-bondgard  [happy] Titta, en bondgård!
+64-ett-apple-till  [curious] Vill du ha ett äpple till, grisen?
+65-applen-i-tradet  [happy] Titta, äpplen i trädet!
+66-vill-du-ha-fler  [playfully] Vill du ha fler?
+67-annu-fler  [surprised] Ännu fler?
+68-vad-manga-applen  [happy] Oj, oj, oj! Vad många äpplen!
+69-proppmatt  [cheerfully] Nu är grisen proppmätt!
+70-tva-agg  [happy] Två ägg!
+71-tre-agg  [happy] Tre ägg!
+72-agget-ror-sig  [surprised] Oj! Ägget rör sig!
+73-vem-sager-pip  [curious] Vem säger pip?
+74-en-kyckling  [happy] En kyckling! Hej, kycklingen!
+75-en-till  [happy] En till!
+76-och-en-till  [happy] Och en till!
+77-tre-sma-kycklingar  [warmly] Tre små kycklingar!
+78-alla-djuren  [happy] Titta, alla djuren!

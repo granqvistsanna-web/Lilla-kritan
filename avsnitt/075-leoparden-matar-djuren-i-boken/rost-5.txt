@@ -1,0 +1,6 @@
+79-vem-sager-bababa  [curious] Vem säger ba-ba-ba?
+80-inte-ho  [curious] Inte hö? Vill du ha en morot?
+81-oj-vad-hander  [curious] Oj, vad händer?
+82-titta  [happy] Titta!
+83-ett-tva-tre-agg  [happy] Ett, två, tre ägg! Ja!
+84-ah-vad-sota  [warm] Åh, vad söta!

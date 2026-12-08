@@ -1,0 +1,3 @@
+85-har-far-du-ho  [warm] Här får du lite hö, lammet.
+86-vad-vill-du-ha  [curious] Vad vill du ha då?
+87-har-du-morot  [curious] Har du en morot, leoparden?

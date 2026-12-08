@@ -13,7 +13,7 @@ Idé: Sanna 2026-12-06 (*"Bondgården i boken … but bunny is always for winter
 | 3 · Röst | ✅ 2026-12-06 *"Yes, gate 4"* | Tagning 1 (Eleven v4, Malin, 78,1 s, `produktion/ljud-original/roster/075/`), delad i 38 filer i `assets/ljud/roster/leoparden-matar-djuren-i-boken/`, topp −3 dB. 12 och 13 delade om för hand (12 slutade mitt i "hungrig"). Lyssna på 32 (whisper hörde "Oj, kon!"). Längder i `langder.txt` |
 | 4 · Ljud | ✅ 2026-12-06 *"Yes, gate 5"* | Inga nya ljud, förslag och val i [`ljud-effekter.md`](ljud-effekter.md), provlyssna `ljud/provlyssna-075.m4a` |
 | 5 · Animatik | ✅ 2026-12-06 *"Yes, gate 6"* | 49 stillbilder i sex uppslag med fem sidvändningar, 3:21.6, [`storyboard/animatik.mp4`](storyboard/animatik.mp4), [`storyboard/kontaktark.jpg`](storyboard/kontaktark.jpg). Kvar till grind 6: sidvändningen i rörelse, bokens kant syns i helbilderna på uppslag 6 (35, 36) och bordet till höger i 37, 38, 43 |
-| 6 · Förhandsvisning | fix 4 väntar på Sanna | **Fix 4 2026-12-07** (Sanna via 074: sidvändningen ur `popupbok/vand-prov` och 062:s slut `?slut=ut`, ingen spegling i lerpölen): korten fälls ner framifrån, bladet lyfts från främre högra hörnet och böjer sig med de nedfällda korten tryckta på sig, det nya uppslaget ligger tryckt och fälls upp bakifrån (`VANDT` ner/vand/paus/upp, ca 3,25 s); slutet: pärmen slår igen, kameran sänks till bordet, leoparden skuttar in framför boken i tre hopp, vinkar och kritirisen sluter sig runt henne (`UT_T`, rad 44 är 7,75 s). Kopiorna ligger 1 cm över bladet, annars stack hönshuset igenom himlen. `film/forhandsvisning-075-fix4b.mp4` (med mjölkkannan, solrosorna och *"Titta, en stor hage!"*). **Putsning 2026-12-07** (Sanna: *"work more on each scene … consider creating more assets"*): fler kort ur förrådet på varje uppslag (`storyboard/uppslaget.js`, sist i UPP-listorna): buskar (`blabarsbuske`) längs kullens fot på alla uppslag, hinken (`hink-bla`) vid ladugården, tråget och hönshuset, hö i tråget, nedfallna äpplen, stubben och svampen vid leran, tulpaner och smultron på ängen, ett bo med halm och en liten höstack vid hönshuset. Stillbilder i `scener/boken/stills/sheet.jpg` (förra i `stills/fore-polish/`). Flow-förslag i `grind2/polish-jamforelse.jpg`. Sanna 7/12: *"höbalar"* (halmbalen, tagning 1, `popupbok/bilder/halmbal.png`), *"äppelskott instead of nedfallna äpplen"* (`assets/rekvisita/appelskrutt/`, tagning 1) och *"make haga look more like hage, the flowers dont fit"*: uppslag 4 är en hage med staket och grind (`popupbok/bilder/grind.png`, tagning 1), lammet gömmer sig bakom en buske, inga blommor. Mjölkkannan (tagning 2, `popupbok/bilder/mjolkkanna.png`) vid tråget hos kon och solrosorna (tagning 1, `popupbok/bilder/solrosor.png`) till vänster om hönshuset (Sanna 7/12). Malins replik 48 är nu *"Titta, en stor hage!"* (Sanna 7/12, ElevenLabs v4, `48-en-stor-hage`). `film/forhandsvisning-075-fix3.mp4` (snabb, ca 4:45). Fix 3 (Sanna 2026-12-07, feedbacksidan): Malins tagning 3 (`rost-3.txt`, 11 repliker): *"Här kommer leoparden med maten!"*, *"Är du också hungrig, grisen/lammet?"*, *"Är du hungrig, hönan?"* (djuret svarar med sitt ljud och ett hopp, leoparden nickar), *"Oj, du var hungrig!"*, *"Titta, grisen är glad!"*, *"Nu är lammet mätt."*, och före varje sidvändning *"Kom, vi går till nästa djur!"*, *"Vem ska få mat nu?"*, *"Vidare till nästa djur!"*, *"Nu har alla djuren fått mat!"*; det nya uppslagets kort fälls upp när bladet har passerat (äpplena poppar upp när trädet står); grisen bakom äppelträdet syns bara till vänster om stammen; grisens öron med långa rötter (förra i `gris-fyra/cut/v1/`); kycklingarna gulare med vit kant (förra i `kyckling-tre/cut/v1/`); kameran följer räkningen från kon till hönan och ut på *"Fyra djur!"*. Fix 2: `film/forhandsvisning-075-fix2.mp4`. Sannas feedback 2026-12-06 (*"polish this in detail … hat looks clipped, slower walk in entrance, clarify att leo ska mata djuren, skottkärra still flicker, more muu, improve mums, improve turning pages, maybe malin comment on new scene, pig flickery on entrance, lower tree, apple gets bits, more anticipation, counting to 4 feels off with the chickens"*): hattens brätte helt igen (`klader/lova-klader-lager.png`, förra i `-fore-hatt.png`), entrén 3 s, rad 08 blir *"Ska du mata djuren på bondgården, leoparden?"* och v1 *"Nu ska leoparden mata djuren. Kom!"*, Malin säger vad som finns på varje nytt uppslag (tagning 2, `rost-2.txt`), sidan lyfts lite och vänds med böj och pappersbaksida, äppelträdet längre fram och lägre (grisen stod på stammens djup och flimrade), maten i kärran utan skugga och följer gungningen, tre bett med bettmärken och smulor, `nom-2` + `knaper-morot` i stället för den tysta `nom-1`, *"Mm-mm!"* (`mums-8`), fler *mu*, ansats före djurens kliv och matningen, `GLES` 1,7, kycklingarna kommer först efter räkningen |
+| 6 · Förhandsvisning | fix 8 byggd, `film/forhandsvisning-075-fix8.mp4` väntar på Sanna | **Fix 8 byggd 2026-12-08:** sidvändningen 1,8 s som i en riktig popupbok, ett äpple och skrutt, lammet vill ha morot (repliker 85–87), hönan hackar, se *Fix 8 – byggt* nedan. **Fix 7 byggd 2026-12-07 natt:** Sannas 19 punkter, se *Fix 7 – byggt* nedan. **Fix 6 byggd 2026-12-07 kväll:** Sannas 19 punkter och förbättring 2, 3, 4, 7, se *Fix 6 – byggt* nedan. **Fix 5 byggd 2026-12-07 kväll:** se *Fix 5 – byggt* nedan, `film/forhandsvisning-075-fix5.mp4` (snabb). **Fix 5 2026-12-07 kväll** (Sanna, feedbacksidan: *"improve intro, something like en bok. titta en bondgård!"*, *"maybe make an extended fun scene where pig want lots of apples"*, *"polish sheet ears please"*, *"maybe longer scene with counting eggs … three eggs, and then bigger anticipation when chicks show up"*): lammets öron lagda om i `assets/rekvisita/lamm-fyra/docka-spec.json` (roten in bakom huvudet så stjälken inte syns, lite hängande som i Flow-tagningen, fylligare; förra i `lamm-fyra/aldre/fore-oron/`, före och efter i `scener/boken/stills/lamm-oron-fore-efter.jpg`). Introt, grisens äpplen och hönans ägg: byggda, se *Fix 5 – byggt* nedan. **Runda kon och grisen 2026-12-07** (godkända av Sanna, `verktyg/djur_rund.py`, gamla delar i `aldre/fore-rund/`): kinder i kod ur riggens `kinder`/`kind_farg`, grisen lägre än kon (h 0,21, förut 0,25; Sanna *"make pig smaller than cow"*). `film/forhandsvisning-075-rund.mp4`. **Fix 4 2026-12-07** (Sanna via 074: sidvändningen ur `popupbok/vand-prov` och 062:s slut `?slut=ut`, ingen spegling i lerpölen): korten fälls ner framifrån, bladet lyfts från främre högra hörnet och böjer sig med de nedfällda korten tryckta på sig, det nya uppslaget ligger tryckt och fälls upp bakifrån (`VANDT` ner/vand/paus/upp, ca 3,25 s); slutet: pärmen slår igen, kameran sänks till bordet, leoparden skuttar in framför boken i tre hopp, vinkar och kritirisen sluter sig runt henne (`UT_T`, rad 44 är 7,75 s). Kopiorna ligger 1 cm över bladet, annars stack hönshuset igenom himlen. `film/forhandsvisning-075-fix4b.mp4` (med mjölkkannan, solrosorna och *"Titta, en stor hage!"*). **Putsning 2026-12-07** (Sanna: *"work more on each scene … consider creating more assets"*): fler kort ur förrådet på varje uppslag (`storyboard/uppslaget.js`, sist i UPP-listorna): buskar (`blabarsbuske`) längs kullens fot på alla uppslag, hinken (`hink-bla`) vid ladugården, tråget och hönshuset, hö i tråget, nedfallna äpplen, stubben och svampen vid leran, tulpaner och smultron på ängen, ett bo med halm och en liten höstack vid hönshuset. Stillbilder i `scener/boken/stills/sheet.jpg` (förra i `stills/fore-polish/`). Flow-förslag i `grind2/polish-jamforelse.jpg`. Sanna 7/12: *"höbalar"* (halmbalen, tagning 1, `popupbok/bilder/halmbal.png`), *"äppelskott instead of nedfallna äpplen"* (`assets/rekvisita/appelskrutt/`, tagning 1) och *"make haga look more like hage, the flowers dont fit"*: uppslag 4 är en hage med staket och grind (`popupbok/bilder/grind.png`, tagning 1), lammet gömmer sig bakom en buske, inga blommor. Mjölkkannan (tagning 2, `popupbok/bilder/mjolkkanna.png`) vid tråget hos kon och solrosorna (tagning 1, `popupbok/bilder/solrosor.png`) till vänster om hönshuset (Sanna 7/12). Malins replik 48 är nu *"Titta, en stor hage!"* (Sanna 7/12, ElevenLabs v4, `48-en-stor-hage`). `film/forhandsvisning-075-fix3.mp4` (snabb, ca 4:45). Fix 3 (Sanna 2026-12-07, feedbacksidan): Malins tagning 3 (`rost-3.txt`, 11 repliker): *"Här kommer leoparden med maten!"*, *"Är du också hungrig, grisen/lammet?"*, *"Är du hungrig, hönan?"* (djuret svarar med sitt ljud och ett hopp, leoparden nickar), *"Oj, du var hungrig!"*, *"Titta, grisen är glad!"*, *"Nu är lammet mätt."*, och före varje sidvändning *"Kom, vi går till nästa djur!"*, *"Vem ska få mat nu?"*, *"Vidare till nästa djur!"*, *"Nu har alla djuren fått mat!"*; det nya uppslagets kort fälls upp när bladet har passerat (äpplena poppar upp när trädet står); grisen bakom äppelträdet syns bara till vänster om stammen; grisens öron med långa rötter (förra i `gris-fyra/cut/v1/`); kycklingarna gulare med vit kant (förra i `kyckling-tre/cut/v1/`); kameran följer räkningen från kon till hönan och ut på *"Fyra djur!"*. Fix 2: `film/forhandsvisning-075-fix2.mp4`. Sannas feedback 2026-12-06 (*"polish this in detail … hat looks clipped, slower walk in entrance, clarify att leo ska mata djuren, skottkärra still flicker, more muu, improve mums, improve turning pages, maybe malin comment on new scene, pig flickery on entrance, lower tree, apple gets bits, more anticipation, counting to 4 feels off with the chickens"*): hattens brätte helt igen (`klader/lova-klader-lager.png`, förra i `-fore-hatt.png`), entrén 3 s, rad 08 blir *"Ska du mata djuren på bondgården, leoparden?"* och v1 *"Nu ska leoparden mata djuren. Kom!"*, Malin säger vad som finns på varje nytt uppslag (tagning 2, `rost-2.txt`), sidan lyfts lite och vänds med böj och pappersbaksida, äppelträdet längre fram och lägre (grisen stod på stammens djup och flimrade), maten i kärran utan skugga och följer gungningen, tre bett med bettmärken och smulor, `nom-2` + `knaper-morot` i stället för den tysta `nom-1`, *"Mm-mm!"* (`mums-8`), fler *mu*, ansats före djurens kliv och matningen, `GLES` 1,7, kycklingarna kommer först efter räkningen |
 
 ## Kort
 
@@ -108,7 +108,7 @@ Bakifrån och fram.
 | 32 | Leoparden tittar ner i kärran: bara ett äpple kvar. Hon lyfter handtagen, hukar och skakar kärran två gånger, och korn rinner ut | Oj! Korn! | `prassel`, `spinn-gullig-4` |
 | 33 | Hönan går fram och pickar tre gånger | Hönan äter korn. | `kluck` × 2 |
 | 34 | Hönan sätter sig. **Paus 1 s.** `plopp`, hon reser sig, ett ägg ligger under henne. Leoparden stora ögon | Oj! Ett ägg! | `plopp`, `kluck` |
-| 35 | Helbild: alla fyra djuren. Ett i taget studsar med siffran i krita | Vi räknar djuren! En, två, tre, fyra. Fyra djur! | `glimt` × 4 |
+| 35 | Helbild: alla fyra djuren. Ett i taget hoppar med sitt ljud (fix 6: ingen räkning, äggen är filmens räkning) | Titta, alla djuren! | `mu`, `noff`, `bää`, `kluck` |
 | 36 | Helbild, alla djuren och leoparden, solen och ladugården | Åh, vilken fin dag på bondgården! | – |
 | 37 ✱ | Halvbild: leoparden tittar på det sista äpplet. *Pausen:* nick, spinn | Vad sa du, leoparden? Ska du också äta nu? | `spinn-gullig-5b` |
 | 38 | Leoparden tar äpplet och tuggar, öronen vickar | Ja, smaklig måltid! | `mums`, `spinn-fniss` |
@@ -118,6 +118,205 @@ Bakifrån och fram.
 | 42 | Lammet och hönan, var sin nick | Hej då, lammet! Hej då, hönan! | `ba-gullig`, `kluck` |
 | 43 | Halvbild, leoparden vinkar | Och hej då, leoparden! Vi ses! | `spinn-gullig-7` |
 | 44 | Kameran glider ut, korten fälls ner, leoparden först, pärmen slås igen (`SLUTET`) | – | `prassel-tyg`, `landa-mjuk`, musik E |
+
+## Fix 8 – byggt 2026-12-08
+
+Sannas fyra nya punkter på Fix 7 (feedbacksidan). `film/forhandsvisning-075-fix8.mp4` (snabb). Koden före fix 8 i sessionens scratchpad.
+
+- **1:52 sidvändningen snabbare och mer som en bok** (*"everything do need to go down before turning page?"*): nej. Som i en riktig popupbok viks varje kort ner precis innan bladet under det lyfts (`lyftT`, från höger), och det nya uppslagets kort reser sig så fort bladet har passerat dem (`friT`, framifrån), medan bladet ännu vänds. Ingen paus. `VANDT` ner 0,35 / vand 1,0, hela vändningen 1,8 s (förut 3,25).
+- **2:32 ett äpple och äppelskrutt:** leoparden ger grisen ett äpple, tre bett, kvar blir skruttet (`appelskrutt`) i tassen; hon håller upp det, fnissar och släpper det på marken, där det ligger kvar. Fler äpplen ligger kvar i kärran (`lada`).
+- **3:46 lammet, mer tid och tydligare:** *"Här får du lite hö, lammet."* (85) när hon håller fram höet, lammet nosar och skakar på huvudet, leoparden förvånad, *"Vad vill du ha då?"* (86), kameran glider ut så att kärran syns, lammet tittar mot moroten (som vickar och glimtar) och bräker, *"Har du en morot, leoparden?"* (87), hon nickar, lammet skuttar. Rad 27 är 19,4 s (förut 11,8). Replik 80 används inte längre.
+- **4:41 hönan äter från marken:** sex riktiga hack (`HACK`): ansats, snabbt ner med kroppen lutad framåt och näbben i kornen, upp med en sväljnick, trampar på stället; fyra korn försvinner på varje hack, `pick`-ljud. Kornen ligger lite närmare hönan.
+
+**Malins nya repliker (tagning 7, `rost-6.txt`, ElevenLabs v4):**
+
+```
+[warm] Här får du lite hö, lammet.
+[curious] Vad vill du ha då?
+[curious] Har du en morot, leoparden?
+```
+
+## Fix 7 – byggt 2026-12-07 natt
+
+Sannas feedback på fix 6 (feedbacksidan, 19 punkter). `film/forhandsvisning-075-fix7.mp4` (snabb). Säkerhetskopior av koden före fix 7 i sessionens scratchpad.
+
+- **Sidvändningarna:** kameran glider lite närmare och följer bladet åt vänster under vändningen (`vandB`); de nedfällda kortens baksida visar mer av bilden (inget vitt streck).
+- **0:50 maten flimrade:** sakerna i kärran låg på samma djup; nu har varje sak sitt eget (`dz` i `ILADAN`).
+- **1:07, 3:06 kärran framför leoparden:** kärran ritas speglad (`scener/boken/karra-spegel.png` och `-kontur.json`, hjulet åt höger) och leoparden skjuter den framför sig med tassarna på handtagen. Handtagen lyfts och kärran lutar kring hjulet, som är ett eget kort och rullar. På varje uppslag går hon runt kärran (framför den) mellan handtagen och sin plats. Uppslag 6: hon skjuter in kärran över gården och ställer sig bredvid den.
+- **1:10 mu före "Hör du?":** ett *mu* först, sedan Malin (`hor(…, fore)`).
+- **1:25 kons gång:** benen svänger fram och tillbaka, kroppen gungar och huvudet nickar med stegen (alla djur).
+- **1:31, 2:16 matningen:** i varv (`VARV` i `rader.mjs`): leoparden går till kärran, lutar sig in och tar maten, går till djuret och håller fram den. Grisen får tre äpplen, ett i taget; Malin säger *"Grisen äter ett äpple."* under det första och *"Mumsa, mumsa …"* under det andra (närbilden 23 är borta).
+- **1:55 äpplena i trädet:** de fem hängande äpplena låg över trädets egna på samma djup; nu flyttade och på egna djup.
+- **2:56, 2:59:** ingen närbild i 23d–23f; *"Nu är grisen proppmätt!"* i trädets bild, *"Titta, grisen är glad!"* och fnisset borta.
+- **3:34 lammet:** leoparden ger höet först, lammet nosar och skakar på huvudet (*bää*), Malin: *"Inte hö? Vill du ha en morot?"* (ny 80), leoparden byter i kärran. *"Lammet äter en morot."* sägs medan lammet äter; närbilden säger bara *"Nu är lammet mätt."*
+- **4:14:** Malin frågar *"Vem säger ba-ba-ba?"* (ny 79).
+- **4:22 fröpåsen:** ligger i kärran från början, leoparden går dit, lyfter upp den, häller och lägger tillbaka den.
+- **4:31 ägget:** hönan tittar sig omkring och fluffar upp sig, Malin *"Oj, vad händer?"* (81), *"Titta!"* (82), sedan ploppet.
+- **4:38 klistermärkena:** borta från äggen och kycklingarna. Ny rad 34c2: Malin räknar om *"Ett, två, tre ägg! Ja!"* (83) med ett märke per ord, äggen skuttar till.
+- **5:11:** *"Åh, vad söta!"* (84) efter *"Och en till!"*.
+- **5:53 äpplet:** leoparden går till kärran, tar äpplet och håller det i tassen vid munnen, tre bett.
+- **6:15 bordet:** `vik()` skrev över höjden, så leoparden stod i bokens höjd; nu står hon på bordet.
+
+**Malins nya repliker (tagning 6, `rost-5.txt`, ElevenLabs v4):**
+
+```
+[curious] Vem säger ba-ba-ba?
+[curious] Inte hö? Vill du ha en morot?
+[curious] Oj, vad händer?
+[happy] Titta!
+[happy] Ett, två, tre ägg! Ja!
+[warm] Åh, vad söta!
+```
+
+## Fix 6 – byggt 2026-12-07
+
+Sannas feedback 7/12 (feedbacksidan, 19 punkter) och förbättring 2, 3, 4 och 7 ur den djupa QA:n nedan. `film/forhandsvisning-075-fix6.mp4` (snabb). Säkerhetskopior av koden före fix 6: `rader-fore-fix6.mjs` och `boken-fore-fix6.js` i sessionens scratchpad (inte i repot).
+
+**Sannas punkter:**
+- **0:25 långsammare in:** leoparden går in på 4,0 s (förut 3,0) och vinkar när hon står still.
+- **0:49 kärran fylls tydligare, zooma in:** kameran glider in till kärran (`karraNara`), maten poppar upp en sak i taget (0,24 s isär, `FYLL`) med ett litet glitter per sak.
+- **1:19 kon bakom höet:** kon kliver först ut åt vänster tills hela kroppen är fri från höstacken och går sedan fram (förut gick hon fram genom höstackens kant). Hon går strax framför mjölkkannan, så kannan skymmer aldrig benen. Lammet gör likadant vid busken.
+- **1:21 kons mun:** munnen sitter mitt på mulen och högre (`MUNFIX`) och öppnar sig på *mu*-ljudet. Alla djur rör nu munnen (hönan näbben) i takt med sina ljud, ur ljudens styrkekurva (`scener/boken/munljud.json`).
+- **1:40 närbilden:** ny vy `naraKo`, lite längre ut, med hela huvudet och tråget.
+- **1:43 och 1:51 långsammare ut, bättre dragning:** utgångarna tar längre tid (`V1_TAG` 1,6 s, utgången börjar 0,3 s in), leoparden lutar sig framåt och ser stolt ut när hon drar, kärran tippar mot handtagen och hjulen skumpar i takt med stegen. Kärran skakas inte längre.
+- **1:47 sidvändningen:** de nya korten fälls upp först när bladet har lagt sig (inga spökkort under bladet), bladets baksida tonas ut sist. Pausen före vändningen är 1,8 s (`UTG`), efter 3,2 s (`ING`).
+- **2:06 lerstänk:** bruna droppar stänker när grisen kliver i leran och när hon landar efter hoppet (`plask`).
+- **2:44 fler närbilder:** ny vy `grisNara`, klipp mellan grisen och trädet i 23c–23e.
+- **2:47 trädet vickar mer och längre:** större utslag för varje knuff (0,06 → 0,11) och längre efterdallring, löv faller.
+- **2:49 äpplen i trädet från början:** fem äpplen hänger i kronan från sidvändningen och följer trädets vickning tills de lossnar.
+- **3:13 ett bättre bää:** `ba-gullig-5b` (rad 24, 0,4) och `ba/ba-8`, `ba/ba-7` i stället för det gamla.
+- **4:13 fler sorters kluck:** fem nya varianter `kluck-2..6` (`assets/ljud/effekter/kluck/`, gjorda ur `kluck-1`: andra delar, högre och lägre, snabbare), en annan på varje rad.
+- **4:24 kornen:** leoparden tar en fröpåse ur kärran, vänder den upp och ner och skakar, kornen rinner ut i en stråle och sprids på marken framför hönan (80 korn som kommer ett i taget). Förbättring 3 är därmed löst: kornen kommer från leoparden.
+- **4:27 och 3:47 ägget:** hönan tittar bakåt, sätter sig, vickar, krystar två gånger och fluffar vingarna innan ägget kommer. Ägget plumsar ut bakom henne, studsar lite på marken och glider på plats. Hönan hoppar glatt och tittar ner på ägget.
+- **5:12 räkning med klistermärken:** siffrorna 1, 2, 3 kommer som klistermärken framför äggen och kycklingarna (på marken, så de aldrig täcker ansikten), numrerade från vänster till höger.
+- **6:03 leoparden:** större i slutet (ny vy `leo6nara` på rad 43 och kameran närmare i slutet, hatten syns hela), mjukare med gungning i kroppen när hon vinkar.
+
+**Förbättringarna ur den djupa QA:n:**
+- **2 · En räkning:** slutet räknar inte längre djuren. Malin säger *"Titta, alla djuren!"* (ny replik 78) och djuren hoppar ett i taget med sitt ljud. Äggen är filmens räkning.
+- **3 · Kornen:** se 4:24 ovan.
+- **4 · Hattarna:** varje kyckling skakar av sig skalhatten med ett litet hopp när den kommer fram till hönan, och hatten ligger kvar på marken.
+- **7 · Grisens fniss:** fnisset (`noff-fniss-3`) slutar innan bladet vänds (raden är längre).
+
+**QA:** 6:25,9 med prenumerera-kortet (scenen 379,2 s; fix 5 var 6:12,9, längre pauser vid sidvändningarna och långsammare gång enligt Sanna), −14,6 LUFS, topp −2,0 dBFS. `qa-film.sh` utan anmärkningar (flaggan för fnisset vid sidvändningen är borta). Whisper hör alla repliker i ordning, också 78. Täta bilder (6/s) vid fröpåsen, äggen, klistermärkena och hattarna: inget går genom något.
+
+**Malins nya replik (tagning 5, `rost-4.txt`, ElevenLabs v4):**
+
+```
+[happy] Titta, alla djuren!
+```
+
+## Fix 5 – byggt 2026-12-07
+
+Förslaget nedan är byggt i scenkoden med Malins tagning 4 (`rost-4.txt`, 62–77), `film/forhandsvisning-075-fix5.mp4` (snabb). Vyerna `trad` och `agg` i `storyboard/uppslaget.js`, kameran glider in i 23b/23c, klipper till 23f och 34d och glider ut i 34i.
+
+- **Introt:** *"Titta, en bondgård!"* (63) kommer 3,55 s in, när uppslaget står uppe. Bokens musik slutar 9,05 s, före kritan (9,72 s). Ljudet på rad 02 (prassel och pop) låg inne i en kommentar i `rader.mjs` och hördes inte; nu är det rättat.
+- **Grisens äpplen (23b–23f):** leoparden går bakom grisen till äppelträdet (en mellanpunkt, så hon aldrig går genom grisen), knuffar stammen tre gånger, och trädet vickar mer för varje knuff. Äpplena lossnar ur kronan, faller, studsar två gånger och rullar fram till grisens nos. Grisen äter med två bett per äpple (bettmärke, smulor) och lämnar ett skrutt. I 23e regnar det: ett äpple studsar på grisens rygg och grisen blinkar. Grisen blir rundare för varje äpple. Leoparden fnissar och går tillbaka. 23f är en närbild med tuggande och en nöjd suck. Äpplena som fallit från trädet är borta efter sidvändningen.
+- **Hönans ägg (31–34i):** kycklingarna följer inte med hönan i 31. Hon lägger tre ägg (`VARP`), ett steg åt höger för varje ägg, med vickande stjärt som ansats före ägg två och tre. Äggen vickar på *knack* och *pip* (`KLACK`). De kläcks i ordningen mitten, vänster, höger: toppen av skalet lyfts som en hatt, kycklingen reser sig, blinkar och hoppar på sitt *pip*. I 34i hoppar kycklingarna ur skalen och trippar till hönan, som hoppar på sitt *kluck*. Kycklingarna är tre också på uppslag 6.
+
+**Ändrat från förslaget:**
+- Vyn `trad` tittar från höger, så att himlen täcker trädets högra kant (rakt framifrån syntes bokens kant och solen).
+- Målpunkten för `agg` ligger högre, ovanför sidan.
+- Äggen är större och rundare (h 0,095) och kycklingen mindre (h 0,06, förut 0,065), så att kycklingen gömmer sig helt bakom skalet tills den kläcks.
+- Äppelträdet står vid x 0,64.
+- Varje uppätet äpple lämnar ett skrutt (8 st), inte bara äpplena i 23e.
+- Kycklingarna och hattarna kastar ingen skugga, eftersom skuggan blev grå fläckar på skalen.
+- Hattens kant sitter ovanför kycklingens ögon och lutar mindre, så att ansiktet syns också när kycklingarna trippar till hönan.
+
+**QA:** 6:12,9 med prenumerera-kortet, −14,5 LUFS, topp −1,9 dBFS. Whisper hör alla repliker i ordning. Efter *"Vem säger pip?"* är det ca 4,4 s tyst. `qa-film.sh` flaggar *röst tvärt vid klipp* vid 181,04 s: där spelar grisens fniss (`noff-fniss-1`, 2,8 s) över sidvändningen, ingen replik klipps. Filmen är 6:13, receptet siktar på 3:15–4:00.
+
+### Djup QA av hela filmen (7/12 kväll)
+
+Hela filmen genomgången: kontaktark var 2:a sekund, täta bilder (6/s) vid varje matning, utgång och kläckning, whisper mot `rost*.txt` och ljudstyrkan sekund för sekund.
+
+**Rättat (bara de korta bitarna omrenderade):**
+- **0:58** Leoparden gick ut åt höger före kärran, och kärran rullade efter av sig själv med handtagen ca 240 px från tassen. På uppslag 1 står kärran längre bort (Sannas läge). Nu går leoparden först till handtagen (kärran står kvar) och drar sedan ut kärran.
+- **2:16** Grisen tog bett i äpplet på ca 200 px avstånd. Grisen står längre till höger i layouten (x 0,33 mot 0,24), så leoparden går nu lika mycket längre fram (`LEOFRAM_D`) och äpplet når grisens mun.
+- **4:15** Malin säger *"Oj, korn!"* men kornen syntes inte: små gula prickar på den gula vägen. Nu är kornen större och har mörk kant.
+- **5:08** Skalhattarna täckte kycklingarnas ansikten när de trippade till hönan. Nu sitter hattens kant ovanför ögonen.
+
+**Förbättringsområden (förslag, viktigast först; ✅ = byggt i fix 6, resten öppet, Sanna bestämmer):**
+1. **Längden, hela filmen.** 6:13, receptet siktar på 3:15–4:00. Jag skulle korta grisens scen till två knuffar (ta bort 23d, ca 8 s) och hönans till två värpningar plus ett ägg som vickar (ca 10 s).
+2. ✅ **Två räkningar (4:24–5:12 och 5:21–5:28).** Äggen räknas *"Två ägg! Tre ägg!"* och sedan *"En, två, tre, fyra. Fyra djur!"*. Regeln från 6/12 är en räkning per film. Jag skulle låta slutet säga *"Alla djuren!"* utan att räkna, så att äggen blir filmens räkning.
+3. ✅ **4:14 Kornen kommer inte ur kärran.** Leoparden skakar kärran längst till vänster, men kornen dyker upp till höger om henne, mellan henne och hönan. Jag skulle låta kornen rinna ut vid kärran och hönan gå dit, eller låta leoparden dra kärran fram till hönan först.
+4. ✅ **5:12 Hattarna försvinner i sidvändningen.** I 34i går kycklingarna med skalhattar, men på uppslag 6 (5:21) har de inga. Jag skulle låta varje kyckling skaka av sig hatten med ett litet hopp när den kommer fram till hönan, så att hattarna ligger kvar vid skalen.
+5. **2:51 Tuggandet i äppelregnet (23e) är det starkaste stället i filmen** (−7,6 LUFS kortvarigt, filmen −14,5). Fem `knaper-morot` och fem `nom-2` ligger tätt. Jag skulle sänka `knaper-morot` i 23e från 0,85 till 0,6.
+6. **Malins nivåer skiljer sig mellan filerna.** *"Hej då kon/grisen"* (41) ligger på −22,4 LUFS och *"Vad blir det nu?"* (05) på −14,8, ca 7 dB isär. Fil 45 (*"Nu ska leoparden mata djuren. Kom!"*) toppar på +0,6 dBFS, alltså klipper den. Jag skulle normalisera röstbanken till samma ljudstyrka (t.ex. −18 LUFS, topp −3).
+7. ✅ **3:01 Grisens fniss går in i sidvändningen** (`qa-film.sh`: *röst tvärt vid klipp* 181,04 s). Jag skulle lägga fnisset 0,8 s tidigare eller vända bladet 0,8 s senare.
+8. **2:02 Äppelskrutt ligger vid trädet innan grisen har ätit.** Nu när grisen själv lämnar skrutt läses de som rester från förut. Jag skulle ta bort `appelskrutt` från uppslag 3 (Sanna valde in dem 7/12, så det är hennes beslut).
+9. **2:06 Leoparden skärs av vid bildens vänsterkant** i halvbilden 21b (armen utanför). Jag skulle flytta kameran lite åt vänster i den vyn.
+
+## Fix 5 – förslag (godkänt, byggt ovan)
+
+Sannas feedback 2026-12-07 på `forhandsvisning-075-rund.mp4`.
+
+### Introt (0:00–0:08)
+
+| # | Bild | Malin säger (nu) | Malin säger (förslag) |
+|---|---|---|---|
+| 01 | Den stängda boken, kameran driver mot den | Titta! En bok. | **En bok!** |
+| 02 | Pärmen slås upp, korten fälls upp. Repliken kommer när uppslaget står uppe, inte medan det fälls upp | Oj! Det är bondgård i boken. | **Titta, en bondgård!** |
+| 03 | Den tomma platsen | Men var är ladan? | *(som nu)* |
+
+### Grisen vill ha fler äpplen (efter rad 23, ca 2:28)
+
+*"Titta, grisen är glad!"* flyttas från rad 23 till scenens slut. Äpplena kommer ur äppelträdet som redan står på uppslaget, så leopardens sista äpple ligger kvar i kärran till slutet.
+
+| # | Bild (en rörelse) | Malin säger | Svar, ljud |
+|---|---|---|---|
+| 23 | Närbild, grisen tuggar klart | Grisen äter ett äpple. | `noff-fniss` |
+| 23b | Grisen tittar på leoparden och skuttar till **först**, *nöff, nöff!* | Vill du ha ett äpple till, grisen? | `noff-glad`, nick |
+| 23c | Leoparden tittar upp i äppelträdet **först**. Hon går dit, hukar och knuffar till stammen: trädets kort vickar, **ett** äpple faller och rullar till grisen. Grisen äter (två tugg) | Titta, äpplen i trädet! | `prassel-lov`, `apple-studs`, `knaper-morot` |
+| 23d | Grisen: *nöff, nöff!* Leoparden knuffar igen, **två** äpplen faller. Grisen äter | Vill du ha fler? | `noff-glad`, `apple-studs` × 2, `knaper-morot` |
+| 23e | Grisen skuttar: *nöff!* Leoparden hukar djupt (ansats) och knuffar: **många** äpplen regnar ner, ett studsar mjukt på grisens rygg. Grisen stora ögon, leoparden fnissar | Ännu fler? … Oj, oj, oj! Vad många äpplen! | `apple-studs` × 5, `spinn-fniss` |
+| 23f | Närbild: grisen bland äppelskrutten (`appelskrutt`), tuggar klart, nöjd suck | Nu är grisen proppmätt! Titta, grisen är glad! *(55, finns)* | `noff-mums`, `noff-fniss` |
+
+### Hönan: tre ägg och kycklingarna (rad 31–34, ca 3:35–4:00)
+
+Kycklingarna kommer inte längre ut med hönan i rad 31. De kläcks ur äggen, och de är **tre** (förut fem, också på uppslag 6).
+
+| # | Bild (en rörelse) | Malin säger | Svar, ljud |
+|---|---|---|---|
+| 31–33 | Som nu, men hönan kommer ensam ut och pickar ensam | *(som nu)* | *(som nu)* |
+| 34 | Hönan sätter sig i boet. Paus 1 s. *plopp*, hon reser sig: ett ägg | Oj! Ett ägg! *(finns)* | `plopp`, `kluck` |
+| 34b | Hon sätter sig igen, vickar på stjärten (ansats), *plopp* | Två ägg! | `plopp`, `kluck` |
+| 34c | En gång till, längre ansats, *plopp*. Hönan kluckar stolt, leoparden stora ögon | Tre ägg! | `plopp`, `kluck` × 2 |
+| 34d | Detaljbild på de tre äggen i boet. Stilla 1,5 s. Ett ägg vickar till, **sedan** repliken | Oj! Ägget rör sig! | `knack` (nytt, Openverse) |
+| 34e | Samma. *"Hör du?"*, 0,6 s tyst, *pip* två gånger, krumelurer i krita stiger ur ägget | Hör du? *(09, finns)* | `pip` × 2 |
+| 34f | Samma, äggen vickar lite. **Gisspaus 3 s** | Vem säger pip? | – |
+| 34g | Skalet spricker (knak), toppen lyfts och en kyckling tittar upp med skalet som hatt, blinkar | En kyckling! Hej, kycklingen! | `knak`, `pip` |
+| 34h | Ägg två: vickar, knak, upp. Ägg tre: vickar, stannar, vickar igen (längst väntan), knak, upp | En till! … Och en till! | `knak` × 2, `pip` × 2 |
+| 34i | Halvbild: kycklingarna trippar till hönan, hönan kluckar, leoparden nickar | Tre små kycklingar! | `kluck`, `pip` × 3 |
+
+### Malins tagning 4 att klistra in (ElevenLabs)
+
+Malin, Eleven v4, en tagning, 16 repliker. *"Ännu fler?"* och *"Oj, oj, oj! …"* är två rader med grisens skutt och äppelregnet emellan.
+
+```
+[warmly] En bok!
+[happy] Titta, en bondgård!
+[curious] Vill du ha ett äpple till, grisen?
+[happy] Titta, äpplen i trädet!
+[playfully] Vill du ha fler?
+[surprised] Ännu fler?
+[happy] Oj, oj, oj! Vad många äpplen!
+[cheerfully] Nu är grisen proppmätt!
+[happy] Två ägg!
+[happy] Tre ägg!
+[surprised] Oj! Ägget rör sig!
+[curious] Vem säger pip?
+[happy] En kyckling! Hej, kycklingen!
+[happy] En till!
+[happy] Och en till!
+[warmly] Tre små kycklingar!
+```
+
+### Att veta
+
+- **Längden:** filmen är 4:58 nu. Grisens scen lägger till ca 35 s och hönans ca 40 s, alltså ca **6:10**. Receptet siktar på 3:15–4:00.
+- **Räkningen:** äggen räknas när de kommer (*"Ett ägg! Två ägg! Tre ägg!"*), och slutet har kvar *"En, två, tre, fyra. Fyra djur!"*. Det blir två räkningar i filmen; regeln från 6/12 är en räkning ord för ord per film.
+- **Sju gisspauser** i stället för sex (*"Vem säger pip?"*).
+- **Nya ljud:** ett knack och ett knak för äggskalet (Openverse först). Allt annat finns.
+- **Regelkoll:** inga djurnamn, alla repliker har tagg (ingen `[excited]`, `[softly]`, `[gently]`), frågor bara till djuret, Malin efter handlingen, inget snurrar, äpplena faller framför trädet och landar på marken.
 
 ## Gissa, lära, lugnt
 
