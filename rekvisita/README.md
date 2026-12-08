@@ -309,3 +309,6 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Lammet (fyra ben, trekvart) | [lamm-fyra.md](lamm-fyra.md) | 075 |
 | Hönan (trekvart) | [hona-fyra.md](hona-fyra.md) | 075 |
 | Kycklingen (trekvart) | [kyckling-tre.md](kyckling-tre.md) | 075 |
+| Stallet | [stall.md](stall.md) | 076 |
+| Hundkojan | [hundkoja.md](hundkoja.md) | 076 |
+| Kattluckan | [kattlucka.md](kattlucka.md) | 076 |

@@ -4,6 +4,17 @@ Sannas stil 2026-12-06 (förlaga: C). Bokstaven och dess ljud, sedan avsnittets 
 
 **Tagningar (2026-12-06):** D, E, H, I och J ligger i `assets/ljud/musik/abc-sang/sager-<b>.m4a` (originalen i `produktion/ljud-original/musik/abc-sang-v2/`). De gamla `hej-<b>.m4a` är orörda. E, H, I och J går på de nya sångerna sedan 2026-12-06 kväll (tiderna i scenens `SANG`, mätta med demucs + whisper + librosa; Malins "… dansar!" i introt är borttagen på svenska, sången sjunger redan efter 1,1 s). D väntar: en annan session arbetade i `abc-d-recept-3/index.html`. D:s tider: 109,89 BPM, första slaget 0,156, intro 4,98, gunga [5,58, 9,27], paus 10,62, hopp [12,12, 15,26, 17,46], eko [1,2, 3,38, 9,93, 12,12], lila 35, bokstav 19,81, gemen 20,36, heja [25,82, 26,91, 28,0], sist 28,55, slut 29,16, längd 29,17. Att lyssna på: D sjungs "du-du-du" (buh-felet), H sjungs "Hå säger hu" och är 45 s med upprepning i slutet, J kan ha "ljusen" i stället för "juicen" (whisper osäker).
 
+**Tagningar (2026-12-08): Y, Å, Ä och Ö** ligger i `assets/ljud/musik/abc-sang/sager-<b>.m4a` (`sager-y`, `sager-aa`, `sager-ae`, `sager-oe`; originalen i `produktion/ljud-original/musik/abc-sang-v2/`). Scenerna finns inte än, så tiderna står här tills de byggs. Mätt med demucs + mlx-whisper (large-v3-turbo) + librosa; orden är röstens ansats ur onset + whisper, ungefär (±0,2 s), lägg på 0,1 s och kontrollera mot spektrogrammet när scenen byggs.
+
+| | Längd | BPM | Första slaget | Ord runda 1 | Ord runda 2 | Sista röst | Att lyssna på |
+|---|---|---|---|---|---|---|---|
+| Y | 45,7 s | 107,5 | 0,124 | 5,32 · 6,29 · 7,36 | 13,86 · 15,09 · 16,10 | 18,2 | Whisper hör "I säger U"; kolla att Y låter som i *ny*. Mer sång i utspelet ca 31–45,6 s (whisper: något som "Y dansar nu" flera gånger) |
+| Å | 36,2 s | 107,5 | 0,111 | 5,41 · 6,64 · 7,64 | ca 14,2 · 15,4 · 16,4 | 17,9 | Runda 2 hördes inte av whisper, tiderna är runda 1 + 8,8 s. Röst igen ca 30–31 s ("Å, å, åran") |
+| Ä | 28,4 s | 113,6 | 0,331 | 5,55 · 6,64 · 7,62 | 14,28 · 15,37 · 16,14 | 18,4 | |
+| Ö | 28,0 s | 112,7 | 0,245 | 5,39 · 6,83 · 7,69 | 13,68 · 15,53 · 16,39 | 18,4 | "Örnen" hörs som "önen" |
+
+Alla fyra sjunger första bokstaven ca 1,1 s in (`eko` börjar där), som D.
+
 ## A
 
 ```

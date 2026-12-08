@@ -77,3 +77,5 @@ Inga nya bilder behövs: ödlan och ön är valda och passar den nya berättelse
 ## Grindar
 
 1. Sanna godkänner den nya meningen och replikerna. 2. Urklipp och kontur av ön; en stillbild av lekhavet bredvid Å:s damm. 3. Ödlans rigg (`lk-figur`), Sanna godkänner. 4. Malins och Olivias tagningar. 5. Bygget ur Q:s scen (ödlans rigg i stället för quokkans, lekhavet och ön i stället för quilten).
+
+**Sången (2026-12-08):** `assets/ljud/musik/abc-sang/sager-oe.m4a` ("Ö säger …" med de tre orden två gånger). Tempo, första slaget och ordens tider står i `abc-sang/sangtexter-v2.md`. Scenen byggs med den sången efter *Lärdomar från D* i receptet.

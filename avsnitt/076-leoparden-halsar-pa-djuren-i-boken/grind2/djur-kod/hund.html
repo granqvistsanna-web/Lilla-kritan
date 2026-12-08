@@ -29,7 +29,7 @@
   <span class="sep"></span>
   <button data-e="skall">Skäll (m)</button><button data-e="skaka">Skaka (s)</button><button data-p>Pinne (p)</button>
   <span class="sep"></span>
-  <button data-h>Huvud (h): B mjuk bulle</button><button data-f>Päls (f): karamell</button><button data-d>Mörk (d)</button>
+  <button data-h>Huvud (h): B mjuk bulle</button><button data-f>Päls (f): karamell</button><button data-b>Line boil (b): av</button><button data-d>Mörk (d)</button>
 </div>
 <main id="main"></main>
 
@@ -271,6 +271,7 @@ const V = {
    svansRot:[270,294], svansVinkel:-6, svansLangd:96, svansKrull:-36, hals:[200,122], kropp:[200,230], fot:[200,301], sitter:true },
 };
 
+let boilPa=false; // line boil av i skissen (Sanna 8/12: inget animerat brus); kritkornet har fasta frön och följer delen
 const main=document.getElementById('main');
 function bygg(){ main.innerHTML = Object.entries(V).map(([k,v])=>`<div class="kort" data-k="${k}"><div class="scen"><svg viewBox="0 0 400 340" id="s${k}"><g class="boil">
   <g id="c${k}-scen">
@@ -282,7 +283,7 @@ function bygg(){ main.innerHTML = Object.entries(V).map(([k,v])=>`<div class="ko
   // en line boil per scen, så att den blir 2,5 px i bild oavsett hur stor scenen visas
   document.querySelectorAll('.scen svg').forEach(sv=>{ const id=sv.id;
     sv.insertAdjacentHTML('afterbegin',`<defs><filter id="boil-${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="bt-${id}" type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="1" result="b"/><feDisplacementMap id="bd-${id}" in="SourceGraphic" in2="b" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`);
-    sv.querySelector('.boil').setAttribute('filter',`url(#boil-${id})`); }); }
+    if(boilPa) sv.querySelector('.boil').setAttribute('filter',`url(#boil-${id})`); }); }
 bygg();
 
 function farga(){
@@ -324,7 +325,7 @@ function kojLage(v,t){
 function ram(ms){
   const t=ms/1000;
   // line boil: ny brusbild 6 ggr/s, 2,5 px i bild
-  document.querySelectorAll('.scen svg').forEach(sv=>{ const w=sv.getBoundingClientRect().width; if(!w)return;
+  if(boilPa) document.querySelectorAll('.scen svg').forEach(sv=>{ const w=sv.getBoundingClientRect().width; if(!w)return;
     $('bt-'+sv.id).setAttribute('seed', Math.floor(t*6)%50+1); $('bd-'+sv.id).setAttribute('scale',(2.5*sv.viewBox.baseVal.width/w).toFixed(2)); });
   const sk=t-skallT, skallF = sk<0.75 ? Math.max(Math.sin(Math.PI*mjuk(sk/0.32)), sk>0.4?Math.sin(Math.PI*mjuk((sk-0.4)/0.32)):0)*(sk<0.72?1:0) : 0;
   const sh=t-skakaT, skak = sh<1.5 ? Math.sin(sh*2*Math.PI*6.5)*Math.sin(Math.PI*mjuk(sh/1.5)) : 0, skakAv = sh<1.5? Math.sin(Math.PI*mjuk(sh/1.5)) : 0;
@@ -402,10 +403,12 @@ function pinne(){ bar_=!bar_; bar.querySelector('[data-p]').classList.toggle('on
 function pals(){ const l=Object.values(PALS); pal=l[(l.indexOf(pal)+1)%l.length]; farga(); bar.querySelector('[data-f]').textContent='Päls (f): '+pal.n; }
 function huvudByt(){ const l=Object.keys(HUVUD); hv=l[(l.indexOf(hv)+1)%l.length]; const vis=[...document.querySelectorAll('.kort')].find(e=>e.classList.contains('on')); bygg(); farga(); matMitt();
   if(vis) document.querySelector(`.kort[data-k="${vis.dataset.k}"]`).classList.add('on'); bar.querySelector('[data-h]').textContent='Huvud (h): '+hv+' '+HUVUD[hv].n; }
+function boil(){ boilPa=!boilPa; document.querySelectorAll('.scen svg').forEach(sv=>{ const g=sv.querySelector('.boil'); boilPa? g.setAttribute('filter',`url(#boil-${sv.id})`) : g.removeAttribute('filter'); });
+  const k=bar.querySelector('[data-b]'); k.textContent='Line boil (b): '+(boilPa?'på':'av'); k.classList.toggle('on',boilPa); }
 function mork(){ const b=document.body; b.dataset.theme = b.dataset.theme==='dark'?'light':'dark'; }
-bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(b.dataset.v)visa(b.dataset.v); else if(b.dataset.a)satt(b.dataset.a); else if(b.dataset.e)engang(b.dataset.e); else if('p' in b.dataset)pinne(); else if('h' in b.dataset)huvudByt(); else if('f' in b.dataset)pals(); else if('d' in b.dataset)mork();});
+bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(b.dataset.v)visa(b.dataset.v); else if(b.dataset.a)satt(b.dataset.a); else if(b.dataset.e)engang(b.dataset.e); else if('p' in b.dataset)pinne(); else if('h' in b.dataset)huvudByt(); else if('f' in b.dataset)pals(); else if('b' in b.dataset)boil(); else if('d' in b.dataset)mork();});
 addEventListener('keydown',e=>{ if('0123'.includes(e.key))visa(e.key); if(e.key==='g')satt(lage==='ga'?'vila':'ga'); if(e.key==='k')satt('koja');
-  if(e.key==='m')engang('skall'); if(e.key==='s')engang('skaka'); if(e.key==='p')pinne(); if(e.key==='h')huvudByt(); if(e.key==='f')pals(); if(e.key==='d')mork(); });
+  if(e.key==='m')engang('skall'); if(e.key==='s')engang('skaka'); if(e.key==='p')pinne(); if(e.key==='h')huvudByt(); if(e.key==='f')pals(); if(e.key==='b')boil(); if(e.key==='d')mork(); });
 visa(new URLSearchParams(location.search).get('v')||'0');
 </script>
 </body>

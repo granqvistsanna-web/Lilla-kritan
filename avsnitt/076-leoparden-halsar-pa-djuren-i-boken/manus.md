@@ -10,6 +10,8 @@ Idé: Sanna 2026-12-08 (*"another kritans bok video on bondgård where leo visit
 - *"hunden bor i en hundkoja"*: hunden tittar ut ur sin hundkoja (förut sprang den in).
 - *"jag tror inte det går att göra bra rid animation"*: ingen ridning. Hästen travar ett varv med åsnan och hunden efter, och leoparden hejar vid staketet. Rad 32 är *"Vill du springa, hästen?"*.
 
+- *"but no animated noise effect"*, *"remove line boil from the film too"*: ingen line boil och inget rörligt brus i hela 076, varken på djuren, leoparden eller boken. Krittexturen ligger still och följer med delen. Avsteg från line boil-regeln i `CLAUDE.md`.
+
 ## Status
 
 | Grind | Status | Underlag |
@@ -192,9 +194,9 @@ Malin – Professional Swedish Narration, **Eleven v4** (`eleven_v4`, språk sv)
 | **Hunden** | runt recept, `assets/rekvisita/hund-fyra/` | **ny** (ersätter `hund-brun` här) |
 | **Hästen** | runt recept, `assets/rekvisita/hast-fyra/` | **ny** (ersätter `hast-brun` här) |
 | **Åsnan** | runt recept, `assets/rekvisita/asna-fyra/`, färgerna ur `karaktarer/asnan-ake.md` (gråbrun, gräddvit mule, långa öron med rosa insida) | **ny** |
-| **Stallet** | ljusbrunt stall med två halvdörrar som öppnas (egna urklipp, övre och nedre), hästsko över dörren, i 075:s ladugårdsstil. Måste skilja sig från ladugården | **ny** |
-| **Hundkojan** | blå koja med rött tak och en rundad mörk öppning, hunden kliver ut bakom framkanten | **ny** |
-| **Kattluckan** | liten röd lucka med vit ram på ladugårdens dörr, svängs upp på ett gångjärn upptill; hålet bakom mörkt i kod | **ny** |
+| **Stallet** | ljusbrunt stall med två halvdörrar som öppnas (egna urklipp, övre och nedre), hästsko över dörren, i 075:s ladugårdsstil. Måste skilja sig från ladugården | ✅ tagning 3, [`rekvisita/stall`](../../rekvisita/stall.md) |
+| **Hundkojan** | blå koja med rött tak och en rundad mörk öppning, hunden kliver ut bakom framkanten | ✅ tagning 1, [`rekvisita/hundkoja`](../../rekvisita/hundkoja.md) |
+| **Kattluckan** | liten röd lucka med vit ram på ladugårdens dörr, svängs upp på ett gångjärn upptill; hålet bakom mörkt i kod | ✅ tagning 1, [`rekvisita/kattlucka`](../../rekvisita/kattlucka.md) |
 | Pinnen | `rekvisita/kvist` | finns |
 | Tråget, halmbalen, höstacken, grinden, staketet, solrosorna | 075:s kort | finns |
 | Vattnet i tråget, stänken, ljudkrumelurerna, siffrorna | kod och `klistermarke.js` | kod |

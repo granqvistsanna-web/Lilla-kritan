@@ -19,4 +19,6 @@ const VARV2 = [64.79, 65.85, 66.77, 67.75, 69.23, 70.33, 71.26, 73.59, 74.77, 75
 // ordtider; SLUTET Å–ä–ö = tre slag mellan, "från A till Ö" ur ljudstyrkan i den tysta delen. Osäkrast: a1, kom, hela, alfabetet, vi, till.
 const REFRANG1 = { a1: 37.66, till1: 38.22, o1: 39.33, a2: 39.89, till2: 40.44, o2: 41.56, kom: 42.1, enBokstav: 45.43, hela: 49.85, alfabetet: 50.96 };
 const REFRANG2 = { a1: 99.64, till1: 100.2, o1: 101.31, a2: 101.87, till2: 102.42, o2: 103.54, kom: 104.08, enBokstav: 107.41, hela: 111.83, alfabetet: 112.94 };
-const SLUTET = { a1: 116.23, ae1: 117.89, oe1: 119.55, a2: 121.21, ae2: 122.86, oe2: 124.52, nu: 125.06, har: 125.62, vi: 126.73, sjungit: 127.55, fran: 130.35, a: 131.0, till: 132.0, o: 133.2, braJobbat: 133.85 };
+// Slutet mätt i rösten 2026-12-08 (Sanna, 074 färger 2:19 "time better to singing"): Demucs-rösten, ljudstyrka och tonhöjd. Å–ä–ö sjungs två
+// gånger med samma melodi, "Nu har vi sjungit" 126,62, "Bra jobbat!" 136,75–137,6 (förut 1–3 s för tidigt). "Från A till Ö" stämde.
+const SLUTET = { a1: 117.88, ae1: 118.80, oe1: 119.84, a2: 122.28, ae2: 123.20, oe2: 124.24, nu: 126.62, har: 127.58, vi: 128.06, sjungit: 128.46, fran: 130.44, a: 131.0, till: 132.16, o: 133.30, braJobbat: 136.75 };

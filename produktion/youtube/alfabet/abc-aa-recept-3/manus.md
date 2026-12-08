@@ -96,3 +96,5 @@ Images 1 and 2 are STYLE references only: copy their drawing technique exactly (
 ## Grindar
 
 1. Sanna godkänner meningen, orden, replikerna och Flow-prompterna. 2. Åsnan, åran och ålen i Flow, Sanna väljer; urklipp och konturer. 3. Åsnans rigg (`lk-figur`), Sanna godkänner. 4. Malins och Olivias tagningar. 5. Bygget ur Q:s scen (åsnans rigg i stället för quokkans, dammen och båten i stället för quilten).
+
+**Sången (2026-12-08):** `assets/ljud/musik/abc-sang/sager-aa.m4a` ("Å säger …" med de tre orden två gånger). Tempo, första slaget och ordens tider står i `abc-sang/sangtexter-v2.md`. Scenen byggs med den sången efter *Lärdomar från D* i receptet.

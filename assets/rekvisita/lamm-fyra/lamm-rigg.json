@@ -23,15 +23,15 @@
     "ora-1": {
       "fil": "cut/lamm-ora-1.png",
       "vridpunkt": [
-        210,
+        250,
         318
       ]
     },
     "ora-2": {
       "fil": "cut/lamm-ora-2.png",
       "vridpunkt": [
-        478,
-        318
+        438,
+        320
       ]
     },
     "ben-1": {

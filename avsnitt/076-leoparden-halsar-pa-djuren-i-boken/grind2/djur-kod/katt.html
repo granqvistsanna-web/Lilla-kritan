@@ -31,7 +31,7 @@
   <span class="sep"></span>
   <button data-a="vila" class="on">Vila</button><button data-a="ga">Gå (g)</button><button data-a="mjau">Mjau (m)</button><button data-a="hopp">Hopp (h)</button><button data-a="tumla">Tumla (t)</button>
   <span class="sep"></span>
-  <button data-f>Päls (f): orange</button><button data-d>Mörk (d)</button>
+  <button data-f>Päls (f): orange</button><button data-b>Boil (b): av</button><button data-d>Mörk (d)</button>
 </div>
 <main id="main"></main>
 
@@ -115,25 +115,8 @@
       <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="9" result="fn"/>
       <feDisplacementMap in="SourceGraphic" in2="fn" scale="2" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
-    <!-- huvudets vita kant ensam: ritas bakom huvudet och tonas bort mot halsen (halsmask) -->
-    <filter id="kantBara" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
-      <feComponentTransfer in="b" result="r"><feFuncA type="linear" slope="16" intercept="-.75"/></feComponentTransfer>
-      <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="11" result="rn"/>
-      <feDisplacementMap in="r" in2="rn" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="r2"/>
-      <feFlood flood-color="#fffdf7"/><feComposite in2="r2" operator="in"/>
-    </filter>
     <linearGradient id="halsgrad" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="34"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
     <mask id="halsmask" maskUnits="userSpaceOnUse" x="-300" y="-300" width="600" height="600"><rect x="-300" y="-300" width="600" height="600" fill="url(#halsgrad)"/></mask>
-    <!-- vit klistermärkeskant: rund, jämn, lätt handklippt (ca 3 px + 1 % av höjden) -->
-    <filter id="kant" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
-      <feComponentTransfer in="b" result="r"><feFuncA type="linear" slope="16" intercept="-.75"/></feComponentTransfer>
-      <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="11" result="rn"/>
-      <feDisplacementMap in="r" in2="rn" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="r2"/>
-      <feFlood flood-color="#fffdf7"/><feComposite in2="r2" operator="in" result="vit"/>
-      <feMerge><feMergeNode in="vit"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
   </defs>
 </svg>
 
@@ -146,6 +129,24 @@ const PALS = {
 let pal = PALS.orange;
 const PINK='#EFA3A8', NOSE='#E57F8C', EYE='#2a211c';
 const KORN='filter="url(#korn)"', KANT='filter="url(#kant)"';
+// ===== VIT KANT, husregeln (skill vita-kanter): kanten i en 1920 bred bild = KANT_BAS px + KANT_ANDEL × djurets höjd i bild.
+// Kopiera de här två raderna och kantFilter() till hund, häst och åsna. HOJD = djurets höjd i viewBox-enheter (öron till tassar).
+const KANT_BAS = 3, KANT_ANDEL = 0.01;
+function kantFilter(id, vbW, hojd){
+  const r = KANT_BAS*vbW/1920 + KANT_ANDEL*hojd;      // kantens bredd i viewBox-enheter (bilden = scenens bredd)
+  const sd = (r/1.4).toFixed(2), korn = (0.35*1920/vbW).toFixed(2), vag = (0.05*1920/vbW).toFixed(3);
+  const bas = `<feGaussianBlur in="SourceAlpha" stdDeviation="${sd}" result="b"/>
+      <feComponentTransfer in="b" result="r"><feFuncA type="linear" slope="16" intercept="-.75"/></feComponentTransfer>
+      <feTurbulence type="fractalNoise" baseFrequency="${vag}" numOctaves="2" seed="11" result="rn"/>
+      <feDisplacementMap in="r" in2="rn" scale="${(r*0.35).toFixed(2)}" xChannelSelector="R" yChannelSelector="G" result="r2"/>
+      <feTurbulence type="fractalNoise" baseFrequency="${korn}" numOctaves="1" seed="2" result="k"/>
+      <feColorMatrix in="k" type="matrix" values="0 0 0 0 1  0 0 0 0 .99  0 0 0 0 .97  0 0 0 -0.9 1.45" result="kk"/>
+      <feComposite in="kk" in2="r2" operator="in" result="vit"/>`;
+  return `<filter id="kant-${id}" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">${bas}
+      <feMerge><feMergeNode in="vit"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="kantBara-${id}" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">${bas}</filter>`;
+}
+const HOJD = { s1:250, s2:250, s3:250, s4:178, shA:250, shB:250, shC:250, szA:250, szB:250, szC:250 };
 
 // ---------- delar ----------
 // ---------- nya huvuden (grind 2, 8/12): rundare, större öron närmare, ögon på mittlinjen, liten nos lågt ----------
@@ -272,11 +273,11 @@ main.innerHTML = Object.entries(V).map(([k,v])=>`<div class="kort" data-k="${k}"
  + `<div class="kort" data-k="4"><div class="scen"><svg viewBox="0 0 600 300" id="s4"><g class="boil">${KU.map((u,i)=>`<g transform="translate(${u.x},0)">${kattunge('u'+i)}</g>`).join('')}</g></svg></div>
     <h2>4 · Kattungarna</h2><p>Tre kattungar, orange, grå och svartvit: mindre, rundare, stort huvud och stora ögon, korta ben. Byggda som kon (rund, från sidan) så de passar ihop med vilken katt du än väljer. Pip-mjau (m), hopp (h) och tumla (t): de lekbockar, kastar sig fram och trillar baklänges på rumpan.</p></div>` + kort5;
 
-// en line boil per scen, så att den blir 2,5 px i bild oavsett hur stor scenen visas
+// per scen: vit kant efter husregeln + line boil (av i 076, b slår på för att jämföra)
 document.querySelectorAll('.scen svg').forEach(s=>{
   const id=s.id;
-  s.insertAdjacentHTML('afterbegin',`<defs><filter id="boil-${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="bt-${id}" type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="1" result="b"/><feDisplacementMap id="bd-${id}" in="SourceGraphic" in2="b" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`);
-  s.querySelector('.boil').setAttribute('filter',`url(#boil-${id})`);
+  s.innerHTML = s.innerHTML.replaceAll('url(#kant)',`url(#kant-${id})`).replaceAll('url(#kantBara)',`url(#kantBara-${id})`);
+  s.insertAdjacentHTML('afterbegin',`<defs>${kantFilter(id, s.viewBox.baseVal.width, HOJD[id]||250)}<filter id="boil-${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="bt-${id}" type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="1" result="b"/><feDisplacementMap id="bd-${id}" in="SourceGraphic" in2="b" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`);
 });
 
 function farga(rot, p){
@@ -344,11 +345,12 @@ function ansikte(c, t, k, mjF, oppen){
   $(c+'-mun').setAttribute('opacity', oppen>0.12?0:1);
 }
 
+const TFRYS = new URLSearchParams(location.search).get('t');
 function ram(ms){
-  const t=ms/1000;
+  const t = TFRYS!==null ? +TFRYS : ms/1000;
   // line boil: ny brusbild 6 ggr/s, 2,5 px i bild
   document.querySelectorAll('.scen svg').forEach(s=>{ const w=s.getBoundingClientRect().width; if(!w)return;
-    $('bt-'+s.id).setAttribute('seed', Math.floor(t*6)%50+1); $('bd-'+s.id).setAttribute('scale',(2.5*s.viewBox.baseVal.width/w).toFixed(2)); });
+    if(!boil) return; $('bt-'+s.id).setAttribute('seed', Math.floor(t*6)%50+1); $('bd-'+s.id).setAttribute('scale',(2.5*s.viewBox.baseVal.width/w).toFixed(2)); });
   const mj=t-mjauT, mjF = mj<0.9 ? bump(mjuk(mj/0.9)) : 0;
 
   // katterna
@@ -418,9 +420,11 @@ function satt(a){ const nu=performance.now()/1000;
   if(a==='mjau'){mjauT=nu;return;} if(a==='hopp'){hoppT=nu;return;} if(a==='tumla'){tumlaT=nu;return;}
   lage=a; bar.querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('on',b.dataset.a===a)); }
 function pals(){ const l=Object.values(PALS); pal=l[(l.indexOf(pal)+1)%l.length]; fargaAlla(); bar.querySelector('[data-f]').textContent='Päls (f): '+pal.n; }
+let boil=false; // line boil (kanterna darrar 2,5 px, ny brusbild 6 ggr/s) – av i skissen, b slår på
+function boilVaxla(){ boil=!boil; document.querySelectorAll('.scen svg').forEach(s=>{ const g=s.querySelector('.boil'); boil? g.setAttribute('filter',`url(#boil-${s.id})`) : g.removeAttribute('filter'); }); bar.querySelector('[data-b]').textContent='Boil (b): '+(boil?'på':'av'); bar.querySelector('[data-b]').classList.toggle('on',boil); }
 function mork(){ const b=document.body; b.dataset.theme = b.dataset.theme==='dark'?'light':'dark'; }
-bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(b.dataset.v)visa(b.dataset.v); else if(b.dataset.a)satt(b.dataset.a); else if('f' in b.dataset)pals(); else if('d' in b.dataset)mork();});
-addEventListener('keydown',e=>{ if('012345'.includes(e.key))visa(e.key); if(e.key==='g')satt(lage==='ga'?'vila':'ga'); if(e.key==='m')satt('mjau'); if(e.key==='h')satt('hopp'); if(e.key==='t')satt('tumla'); if(e.key==='f')pals(); if(e.key==='d')mork(); });
+bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(b.dataset.v)visa(b.dataset.v); else if(b.dataset.a)satt(b.dataset.a); else if('f' in b.dataset)pals(); else if('b' in b.dataset)boilVaxla(); else if('d' in b.dataset)mork();});
+addEventListener('keydown',e=>{ if('012345'.includes(e.key))visa(e.key); if(e.key==='g')satt(lage==='ga'?'vila':'ga'); if(e.key==='m')satt('mjau'); if(e.key==='h')satt('hopp'); if(e.key==='t')satt('tumla'); if(e.key==='f')pals(); if(e.key==='d')mork(); if(e.key==='b')boilVaxla(); });
 const q=new URLSearchParams(location.search); visa(q.get('v')||'0'); if(q.get('f')){ pal=PALS[q.get('f')]||pal; fargaAlla(); }
 </script>
 </body>

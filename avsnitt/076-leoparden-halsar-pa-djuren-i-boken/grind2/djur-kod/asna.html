@@ -28,7 +28,7 @@
   <button data-a="vila" class="on">Vila</button><button data-a="trav">Trav (g)</button>
   <button data-e="ia">I-a (m)</button><button data-e="sur">Sur + backar (s)</button><button data-e="perk">Öronen upp (p)</button><button data-e="nod">Kliver fram + nick (n)</button><button data-e="dorr">Dörren, hela (k)</button>
   <span class="sep"></span>
-  <button data-h>Huvud (h): Långt och mjukt</button><button data-f>Päls (f): grå</button><button data-d>Mörk (d)</button>
+  <button data-h>Huvud (h): Långt och mjukt</button><button data-b>Boil (b): av</button><button data-f>Päls (f): grå</button><button data-d>Mörk (d)</button>
 </div>
 <main id="main"></main>
 
@@ -53,6 +53,30 @@
       <feColorMatrix in="kn" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -.75" result="hopp"/>
       <feComposite in="band1" in2="hopp" operator="in" result="band"/>
       <feFlood flood-color="#8c7e77" flood-opacity=".75"/><feComposite in2="band" operator="in" result="kantgra"/>
+      <feFlood flood-color="#fff" result="vitt"/>
+      <feMerge result="kantmult"><feMergeNode in="vitt"/><feMergeNode in="kantgra"/></feMerge>
+      <feBlend in="g2" in2="kantmult" mode="multiply" result="g3"/>
+      <feComposite in="g3" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <!-- mulen: samma krita, men kanten i en mörkare grädde, så den inte blir grå mot det ljusa -->
+    <filter id="kornMule" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+      <!-- jämn färg + fin vaxkritstand i streckets riktning, låg kontrast -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.22 1.9" numOctaves="2" seed="7" result="st"/>
+      <feColorMatrix in="st" type="matrix" values=".22 0 0 0 .9  .22 0 0 0 .9  .22 0 0 0 .9  0 0 0 0 1" result="stmult"/>
+      <feBlend in="SourceGraphic" in2="stmult" mode="multiply" result="g1"/>
+      <!-- glesa små ljusa papperskorn -->
+      <feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="1" seed="3" result="pn"/>
+      <feColorMatrix in="pn" type="matrix" values="0 0 0 0 1  0 0 0 0 .99  0 0 0 0 .96  10 0 0 0 -6.85" result="prick"/>
+      <feComposite in="prick" in2="SourceAlpha" operator="in" result="prick2"/>
+      <feMerge result="g2"><feMergeNode in="g1"/><feMergeNode in="prick2"/></feMerge>
+      <!-- tunn, ojämn, lite mörkare kritkant (multiply, så den följer pälsfärgen) -->
+      <feMorphology in="SourceAlpha" operator="erode" radius="2.2" result="inre"/>
+      <feComposite in="SourceAlpha" in2="inre" operator="arithmetic" k2="1" k3="-1" result="band0"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="kn"/>
+      <feDisplacementMap in="band0" in2="kn" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="band1"/>
+      <feColorMatrix in="kn" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -.75" result="hopp"/>
+      <feComposite in="band1" in2="hopp" operator="in" result="band"/>
+      <feFlood flood-color="#c9b393" flood-opacity=".7"/><feComposite in2="band" operator="in" result="kantgra"/>
       <feFlood flood-color="#fff" result="vitt"/>
       <feMerge result="kantmult"><feMergeNode in="vitt"/><feMergeNode in="kantgra"/></feMerge>
       <feBlend in="g2" in2="kantmult" mode="multiply" result="g3"/>
@@ -85,18 +109,11 @@
       <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="9" result="fn"/>
       <feDisplacementMap in="SourceGraphic" in2="fn" scale="2" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
-    <filter id="kant" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
-      <feComponentTransfer in="b" result="r"><feFuncA type="linear" slope="16" intercept="-.75"/></feComponentTransfer>
-      <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="11" result="rn"/>
-      <feDisplacementMap in="r" in2="rn" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="r2"/>
-      <feFlood flood-color="#fffdf7"/><feComposite in2="r2" operator="in" result="vit"/>
-      <feMerge><feMergeNode in="vit"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
     <clipPath id="oraklipp"><path d="M-17,28 C-23,-30 -19,-92 0,-118 C19,-92 23,-30 17,28 Z"/></clipPath>
   </defs>
 </svg>
 
+<script src="../../../../verktyg/kant.js"></script>
 <script>
 const PALS = {
   gra:  {n:'grå',     fur:'#A39E9A', far:'#8E8985', cream:'#EFE6D8', dark:'#6E6763', line:'#6f6864'},
@@ -121,14 +138,16 @@ const HUVUD = {
   C:{n:'Mulen först', form:`<ellipse class="fur" cx="0" cy="-26" rx="44" ry="48"/><ellipse class="cream" filter="url(#frans)" cx="0" cy="34" rx="58" ry="38"/>`,
      topp:-74, ora:[22,-58,-14], oga:-20, kind:[37,-8], nos:32, mun:52, bryn:-35},
 };
-let hv='B';
+let hv='B', boilPa=false; // line boil av i skissen (b); kritkornet ligger still med delen
+const MULE=/<ellipse class="cream"[^>]*>/;
 function huvud(id){
   const h=HUVUD[hv], t=h.topp+10, [ox,oy,or]=h.ora, e=h.oga, m=h.mun;
   return `<g id="${id}-huvud">
     ${ora(id,'L',-ox,oy,or)}${ora(id,'R',ox,oy,-or)}
-    <g filter="url(#korn)">${h.form}
+    <g filter="url(#korn)">${h.form.replace(MULE,'')}
       <g class="tofs" stroke-width="8" stroke-linecap="round" fill="none"><path d="M0,${t} L0,${t-22}"/><path d="M-5,${t} L-15,${t-19}"/><path d="M5,${t} L15,${t-19}"/><path d="M-8,${t-2} L-23,${t-12}"/><path d="M8,${t-2} L23,${t-12}"/></g>
     </g>
+    <g filter="url(#kornMule)">${h.form.match(MULE)[0]}</g>
     <g id="${id}-ansikte">
       <circle cx="${-h.kind[0]}" cy="${h.kind[1]}" r="10" fill="${CHEEK}" opacity=".45"/><circle cx="${h.kind[0]}" cy="${h.kind[1]}" r="10" fill="${CHEEK}" opacity=".45"/>
       <g id="${id}-ogon" data-y="${e+10}"><ellipse cx="-21" cy="${e}" rx="8" ry="10" fill="${EYE}"/><ellipse cx="21" cy="${e}" rx="8" ry="10" fill="${EYE}"/>
@@ -153,14 +172,14 @@ const skugga = (x,y,rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="10" fill
 // ---------- de tre åsnorna ----------
 const V = {
  1:{ namn:'Rund som kon', idé:'Samma byggsätt som 075:s ko och gris: klotkropp, stort huvud framme till vänster, korta ben. Passar familjen bäst och är enklast att rigga i det runda receptet. Mot hästen skiljer öronen, mulen och den grå färgen, men korta ben gör travet lite tantigt.',
-   svg:id=>`${skugga(232,296,118)}<g filter="url(#kant)">${svans(id)}
+   svg:id=>`${skugga(232,296,118)}<g data-kant>${svans(id)}
      ${ben(id+'-b1',300,240,26,46,1)}${ben(id+'-b3',196,240,26,46,1)}${ben(id+'-b2',278,244,28,44)}${ben(id+'-b4',172,244,28,44)}
      <g id="${id}-kropp" filter="url(#korn)"><ellipse class="fur" cx="236" cy="192" rx="102" ry="76"/><ellipse class="cream" filter="url(#frans)" cx="226" cy="238" rx="60" ry="26"/></g>
-     <g id="${id}-hg"><g filter="url(#kant)">${huvud(id)}</g></g></g>`,
+     <g id="${id}-hg"><g data-kant>${huvud(id)}</g></g></g>`,
    svansRot:[334,182], svansVinkel:62, svansLangd:74, svansKrull:18, hals:[140,148], skalaH:.95, fot:[236,290], swing:14,
    legs:{a:['b2','b3'],b:['b1','b4']} },
  2:{ namn:'Från sidan', idé:'Som ABC-djuren: lång kropp från sidan, hals, huvudet vänt mot oss. Travar på riktigt med längre ben, och den korta stubbiga manen och ålstrimman på ryggen säger åsna bredvid hästens långa man. Men den står längst ifrån kon och grisen i formen.',
-   svg:id=>`${skugga(196,300,128)}<g filter="url(#kant)">${svans(id)}
+   svg:id=>`${skugga(196,300,128)}<g data-kant>${svans(id)}
      ${ben(id+'-b1',112,222,24,68,1)}${ben(id+'-b3',240,222,24,68,1)}${ben(id+'-b2',136,226,26,66)}${ben(id+'-b4',262,226,26,66)}
      <g id="${id}-kropp" filter="url(#korn)">
        <path class="fur" d="M76,194 C76,146 128,132 190,132 C254,132 294,146 296,192 C298,236 256,250 190,250 C126,250 76,238 76,194Z"/>
@@ -169,14 +188,14 @@ const V = {
        <path class="mork-linje" fill="none" stroke-width="5" stroke-linecap="round" opacity=".5" d="M100,150 C140,136 210,134 250,142"/>
        <path class="mork-linje" fill="none" stroke-width="11" stroke-linecap="round" stroke-dasharray="4 6" d="M232,170 C242,130 266,102 292,86"/>
      </g>
-     <g id="${id}-hg"><g filter="url(#kant)">${huvud(id)}</g></g></g>`,
+     <g id="${id}-hg"><g data-kant>${huvud(id)}</g></g></g>`,
    svansRot:[80,176], svansVinkel:104, svansLangd:84, svansKrull:-14, hals:[316,96], skalaH:.8, fot:[190,292], swing:20,
    legs:{a:['b2','b3'],b:['b1','b4']} },
  3:{ namn:'Stort huvud', idé:'Sitta passar inte en åsna, så i stället: huvudet nästan lika stort som kroppen och ännu längre öron. Allt manus vill (öron i springan, skaka på huvudet, i-a, nicka) sitter i huvudet, så det syns bäst här, även i helbild. Men travet blir ett litet trippande och den sticker ut bredvid kon och grisen.',
-   svg:id=>`${skugga(232,296,100)}<g filter="url(#kant)">${svans(id)}
+   svg:id=>`${skugga(232,296,100)}<g data-kant>${svans(id)}
      ${ben(id+'-b1',292,246,24,38,1)}${ben(id+'-b3',222,246,24,38,1)}${ben(id+'-b2',272,250,26,36)}${ben(id+'-b4',204,250,26,36)}
      <g id="${id}-kropp" filter="url(#korn)"><ellipse class="fur" cx="250" cy="214" rx="80" ry="56"/><ellipse class="cream" filter="url(#frans)" cx="246" cy="248" rx="44" ry="18"/></g>
-     <g id="${id}-hg"><g filter="url(#kant)">${huvud(id)}</g></g></g>`,
+     <g id="${id}-hg"><g data-kant>${huvud(id)}</g></g></g>`,
    svansRot:[326,206], svansVinkel:60, svansLangd:62, svansKrull:18, hals:[170,166], skalaH:1.15, fot:[248,288], swing:12,
    legs:{a:['b2','b3'],b:['b1','b4']} },
 };
@@ -184,13 +203,14 @@ const V = {
 const main=document.getElementById('main');
 function bygg(){
 main.innerHTML = Object.entries(V).map(([k,v])=>`<div class="kort" data-k="${k}"><div class="scen"><svg viewBox="0 -40 400 380" id="s${k}"><g class="boil">
-  <g id="c${k}-bak"><rect id="c${k}-inne" y="-40" height="340" fill="#4a362b" display="none"/><g id="c${k}-djur">${v.svg('c'+k)}</g></g>
+  <g id="c${k}-bak"><g id="c${k}-inne" display="none"><rect class="inne-r" y="-40" height="340" fill="#4a362b"/><rect class="inne-h" y="268" height="32" fill="#D8B458"/><path class="inne-s" stroke="#B8923C" stroke-width="3" stroke-linecap="round" fill="none"/></g><g id="c${k}-djur">${v.svg('c'+k)}</g></g>
   <g id="c${k}-vagg" display="none"><path id="c${k}-vaggyta" fill="#C98B5A" fill-rule="evenodd"/><g id="c${k}-plank" stroke="#A86F45" stroke-width="3"></g>
-    <g id="c${k}-dorrblad"><rect id="c${k}-blad" y="-40" height="340" fill="#B5784A"/><path id="c${k}-bladlinje" stroke="#8E5A36" stroke-width="7" stroke-linecap="round" fill="none"/></g></g>
+    <g id="c${k}-dorrblad"><rect id="c${k}-blad" y="-40" height="340" fill="#B5784A"/><path id="c${k}-gangjarn" stroke="#4a3a30" stroke-width="9" stroke-linecap="round" fill="none"/><path id="c${k}-bladlinje" stroke="#8E5A36" stroke-width="7" stroke-linecap="round" fill="none"/></g></g>
   <g id="c${k}-fram"></g></g></svg></div><h2>${k} · ${v.namn}</h2><p>${v.idé}</p></div>`).join('');
  document.querySelectorAll('.scen svg').forEach(sv=>{ // en line boil per scen, 2,5 px i bild oavsett storlek
   sv.insertAdjacentHTML('afterbegin',`<defs><filter id="boil-${sv.id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="bt-${sv.id}" type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="1" result="b"/><feDisplacementMap id="bd-${sv.id}" in="SourceGraphic" in2="b" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`);
-  sv.querySelector('.boil').setAttribute('filter',`url(#boil-${sv.id})`); });
+  if(boilPa) sv.querySelector('.boil').setAttribute('filter',`url(#boil-${sv.id})`); });
+ document.querySelectorAll('[data-kant]').forEach(g=>window.kant?.lagg(g,{andel:.01})); // hela djuret och huvudet, som kons huvud
  for(const k in G) delete G[k]; if(typeof farga==='function') farga();
 }
 bygg();
@@ -219,7 +239,8 @@ function matt(){ // mäts efter första bildrutan, när huvud och svans har sina
   G[k]=g;
   const vy=document.getElementById('c'+k+'-vaggyta');
   vy.setAttribute('d',`M-10,-40 H410 V300 H-10 Z M${g.dl},-40 V300 H${g.dr} V-40 Z`);
-  const inne=document.getElementById('c'+k+'-inne'); inne.setAttribute('x',g.dl); inne.setAttribute('width',g.D);
+  const inne=document.getElementById('c'+k+'-inne'); inne.querySelectorAll('rect').forEach(r=>{r.setAttribute('x',g.dl); r.setAttribute('width',g.D);});
+  let st=''; for(let x=g.dl+8;x<g.dr-8;x+=13){ const y=274+((x*7)%17); st+=`M${x.toFixed(0)},${y} l${(x%3)*4-4},-7 `; } inne.querySelector('.inne-s').setAttribute('d',st);
   let pl=''; for(let x=20;x<400;x+=38) if(x<g.dl-6||x>g.dr+6) pl+=`<line x1="${x}" y1="-40" x2="${x}" y2="300"/>`;
   document.getElementById('c'+k+'-plank').innerHTML = pl+`<line x1="-10" y1="300" x2="410" y2="300" stroke-width="5"/><rect x="${g.dl-8}" y="-40" width="8" height="340" fill="#8E5A36" stroke="none"/><rect x="${g.dr}" y="-40" width="8" height="340" fill="#8E5A36" stroke="none"/>`;
  }
@@ -241,7 +262,7 @@ function svansVag(k,v,sw){
 }
 function ram(ms){
   const t = window.frys ?? ms/1000; // frys: fast tid för kontrollbilder
-  document.querySelectorAll('.scen svg').forEach(sv=>{ const w=sv.getBoundingClientRect().width; if(!w)return;
+  if(boilPa) document.querySelectorAll('.scen svg').forEach(sv=>{ const w=sv.getBoundingClientRect().width; if(!w)return;
     $('bt-'+sv.id).setAttribute('seed', Math.floor(t*6)%50+1); $('bd-'+sv.id).setAttribute('scale',(2.5*sv.viewBox.baseVal.width/w).toFixed(2)); });
   // i-a: "i" (litet gap, huvudet upp) och "a" (stort gap, huvudet högre)
   const ip=t-T.ia, iaI=bump(ip,0,.45), iaA=bump(ip,.5,1.35);
@@ -252,6 +273,8 @@ function ram(ms){
   const sur = mjuk(sp/.3)*(1-slapp);
   const surIa = bump(sp,0,.6);
   const skak = i(sp,.6,1.8) ? Math.sin(2*Math.PI*2.5*(sp-.6))*Math.sin(Math.PI*(sp-.6)/1.2) : 0;
+  const skakSen = i(sp-.12,.6,1.8) ? Math.sin(2*Math.PI*2.5*(sp-.72))*Math.sin(Math.PI*(sp-.72)/1.2) : 0; // öronen hänger efter
+  const backar = bump(sp,1.7,3.0); // huvudet sänks och vänds lite bort medan den backar
   const perk = mjuk(pp/.15)*(1-mjuk((pp-1.4)/.6));
   const nick = np>0&&np<1.1 ? (1-Math.cos(2*Math.PI*np/.55))/2 : 0;
   // dörren
@@ -287,25 +310,27 @@ function ram(ms){
     $(c+'-vagg').setAttribute('display',dorr?'inline':'none'); $(c+'-inne').setAttribute('display',dorr?'inline':'none');
     if(dorr){ const gap=GAP*open, bw=(g.D-gap)*(1-helt), bx= g.vanster? g.dr-bw : g.dl;
       $(c+'-blad').setAttribute('x',bx); $(c+'-blad').setAttribute('width',Math.max(0,bw));
-      $(c+'-bladlinje').setAttribute('d', bw>8? `M${bx+6},40 H${bx+bw-6} M${bx+6},230 H${bx+bw-6} M${bx+8},226 L${bx+bw-8},44` : ''); }
+      $(c+'-bladlinje').setAttribute('d', bw>8? `M${bx+6},40 H${bx+bw-6} M${bx+6},230 H${bx+bw-6} M${bx+8},226 L${bx+bw-8},44` : '');
+      const hx0 = g.vanster? bx+bw-6 : bx+6; $(c+'-gangjarn').setAttribute('d', bw>20? `M${hx0},30 h${g.vanster?-26:26} M${hx0},240 h${g.vanster?-26:26}` : ''); }
     // kropp: andas
-    $(c+'-kropp').setAttribute('transform',`translate(0,${bob}) translate(${fx},${fy}) scale(1,${1+andas/170}) translate(${-fx},${-fy})`);
+    const gung = trav? Math.sin(fas*2)*1.3 : 0;
+    $(c+'-kropp').setAttribute('transform',`translate(0,${bob}) translate(${fx},${fy}) rotate(${gung.toFixed(2)}) scale(1,${1+andas/170}) translate(${-fx},${-fy})`);
     // ben: diagonala par
     for(const [grupp,s] of [['a',1],['b',-1]]) for(const b of v.legs[grupp]){ const e=$(c+'-'+b), x=+e.dataset.x, y=+e.dataset.y;
       const vinkel = gar? s*Math.sin(fas)*v.swing*(trav?1.15:1) : 0, lyft = gar? Math.max(0,s*Math.cos(fas))*-(trav?6:4) : 0;
       e.setAttribute('transform',`translate(0,${bob*.6+lyft}) rotate(${vinkel} ${x} ${y})`); }
     // huvud
     const [hx,hy]=v.hals, sk=v.skalaH;
-    const lyftH = 8*iaI + 14*iaA + 6*perk - 9*nick + (dorr? -16*kika : 0);
-    const tilt = Math.sin(t*.8+ +k)*2.5*(1-sur) + skak*12 - 4*iaA + (trav? Math.sin(fas*2)*1.5 : 0);
+    const lyftH = 8*iaI + 14*iaA + 6*perk - 9*nick + (dorr? -16*kika : 0) - 7*backar + (trav? Math.sin(fas*2+1.2)*2.5 : 0);
+    const tilt = Math.sin(t*.8+ +k)*2.5*(1-sur) + skak*12 + 5*backar - 4*iaA + (trav? Math.sin(fas*2)*1.5 : 0);
     $(c+'-hg').setAttribute('transform',`translate(${hx+skak*4},${hy+bob*.8 - lyftH + andas*.4}) rotate(${tilt}) scale(${sk},${sk*(1-.04*nick)})`);
     // öron: rör sig mycket i vila, bakåt när sur, raka när de reser sig
     const lugn=(1-sur)*(1-perk*.85)*(1-upprat*.85);
     const flL=(t+ +k*.7)%2.9, flickL= flL<.25? Math.sin(flL/.25*Math.PI)*20 : 0;
     const flR=(t+ +k*1.1+1.3)%3.4, flickR= flR<.25? Math.sin(flR/.25*Math.PI)*-18 : 0;
     const flopp = trav? Math.sin(fas-1)*9 : 0;
-    const oL = lugn*(Math.sin(t*.9+ +k)*11 + Math.sin(t*2.3)*4 - flickL) + flopp - 22*sur + 16*Math.max(perk,upprat) - 10*iaA;
-    const oR = lugn*(Math.sin(t*.7+ +k+2)*11 + Math.sin(t*1.9+1)*4 - flickR) - flopp + 22*sur - 16*Math.max(perk,upprat) + 10*iaA;
+    const oL = lugn*(Math.sin(t*.9+ +k)*11 + Math.sin(t*2.3)*4 - flickL) + flopp - 22*sur - 14*skakSen + 16*Math.max(perk,upprat) - 10*iaA;
+    const oR = lugn*(Math.sin(t*.7+ +k+2)*11 + Math.sin(t*1.9+1)*4 - flickR) - flopp + 22*sur - 14*skakSen - 16*Math.max(perk,upprat) + 10*iaA;
     const oS = (1-.25*sur)*(1+.1*perk);
     $(c+'-oraL').setAttribute('transform',`rotate(${oL.toFixed(2)}) scale(1,${oS.toFixed(3)})`);
     $(c+'-oraR').setAttribute('transform',`rotate(${oR.toFixed(2)}) scale(1,${oS.toFixed(3)})`);
@@ -323,6 +348,7 @@ function ram(ms){
     const sw = trav? Math.sin(t*5)*22 : Math.sin(t*1.6+ +k)*16 + skak*10;
     svansVag(k,v,sw);
   }
+  window.kant?.uppdatera();
   requestAnimationFrame(ram);
 }
 requestAnimationFrame(ram);
@@ -338,11 +364,12 @@ function handelse(e){ const nu=performance.now()/1000;
   if(e==='nod' && !dorr){ T.nod=nu; return; }
   T[e]=nu; }
 function byt(){ const l=Object.keys(HUVUD); hv=l[(l.indexOf(hv)+1)%l.length]; const n=[...document.querySelectorAll('.kort.on')].map(e=>e.dataset.k); const alla=main.classList.contains('alla'); bygg(); if(dorr) matt(); visa(alla?'0':(n[0]||'0')); bar.querySelector('[data-h]').textContent='Huvud (h): '+HUVUD[hv].n; }
+function boil(){ boilPa=!boilPa; document.querySelectorAll('.scen svg').forEach(sv=>{ const g=sv.querySelector('.boil'); boilPa? g.setAttribute('filter',`url(#boil-${sv.id})`) : g.removeAttribute('filter'); }); bar.querySelector('[data-b]').textContent='Boil (b): '+(boilPa?'på':'av'); }
 function pals(){ const l=Object.values(PALS); pal=l[(l.indexOf(pal)+1)%l.length]; farga(); bar.querySelector('[data-f]').textContent='Päls (f): '+pal.n; }
 function mork(){ const b=document.body; b.dataset.theme = b.dataset.theme==='dark'?'light':'dark'; }
-bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(b.dataset.v)visa(b.dataset.v); else if(b.dataset.a)satt(b.dataset.a); else if(b.dataset.e)handelse(b.dataset.e); else if('h' in b.dataset)byt();else if('f' in b.dataset)pals(); else if('d' in b.dataset)mork();});
+bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(b.dataset.v)visa(b.dataset.v); else if(b.dataset.a)satt(b.dataset.a); else if(b.dataset.e)handelse(b.dataset.e); else if('h' in b.dataset)byt();else if('b' in b.dataset)boil(); else if('f' in b.dataset)pals(); else if('d' in b.dataset)mork();});
 addEventListener('keydown',e=>{ if('0123'.includes(e.key))visa(e.key); if(e.key==='g')satt(lage==='trav'?'vila':'trav');
-  const m={m:'ia',s:'sur',p:'perk',n:'nod',k:'dorr'}; if(m[e.key])handelse(m[e.key]); if(e.key==='h')byt(); if(e.key==='f')pals(); if(e.key==='d')mork(); });
+  const m={m:'ia',s:'sur',p:'perk',n:'nod',k:'dorr'}; if(m[e.key])handelse(m[e.key]); if(e.key==='h')byt(); if(e.key==='b')boil(); if(e.key==='f')pals(); if(e.key==='d')mork(); });
 visa(new URLSearchParams(location.search).get('v')||'0');
 </script>
 </body>

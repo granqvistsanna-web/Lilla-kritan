@@ -75,3 +75,5 @@ Inga nya bilder behövs om den gula rutschkanan passar: älgen är vald, och bal
 ## Grindar
 
 1. Sanna godkänner den nya meningen och replikerna. 2. Rutschkanan i en stillbild bredvid älgen (befintlig bild eller kod); äpplets kontur. 3. Älgens rigg (`lk-figur`), Sanna godkänner. 4. Malins och Olivias tagningar. 5. Bygget ur Q:s scen (älgens rigg i stället för quokkans, rutschkanan i stället för quilten).
+
+**Sången (2026-12-08):** `assets/ljud/musik/abc-sang/sager-ae.m4a` ("Ä säger …" med de tre orden två gånger). Tempo, första slaget och ordens tider står i `abc-sang/sangtexter-v2.md`. Scenen byggs med den sången efter *Lärdomar från D* i receptet.

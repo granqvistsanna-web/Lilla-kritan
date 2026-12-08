@@ -28,10 +28,12 @@
   <g id="varld"></g>
   <image href="/verktyg/papper-textur.png" x="0" y="-420" width="1920" height="1920" opacity="0.1" style="mix-blend-mode:multiply"/>
   <g id="rad"></g>
+  <g id="bage"></g>
+  <g id="iris"></g>
 </svg>
-<script src="/verktyg/klistermarke.js"></script><script src="../takt.js"></script>
+<script src="/verktyg/klistermarke.js"></script><script src="/verktyg/kritan-ritar.js"></script><script src="../takt.js"></script>
 <script>
-const SLUT = 37, NS = 'http://www.w3.org/2000/svg', KRAM = '#FFF6E0', MORK = '#231A16';
+const SLUT = 138.4, NS = 'http://www.w3.org/2000/svg', KRAM = '#FFF6E0', MORK = '#231A16';
 const $ = id => document.getElementById(id), f = v => (+v).toFixed(2);
 const kl = k => Math.max(0, Math.min(1, k)), lerp = (a, b, k) => a + (b - a) * k;
 const studs = k => k >= 1 ? 1 : 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2;   // landar med en liten, lugn överslängning (skissen)
@@ -134,9 +136,12 @@ $('varld').innerHTML = VARLDAR.map(v => {
   const skiva = grupp ? `<rect x="${PILLER.x - PILLER.w / 2}" y="${PILLER.y - PILLER.h / 2}" width="${PILLER.w}" height="${PILLER.h}" rx="${PILLER.h / 2}" fill="${KRAM}" filter="url(#skugga-skiva)"/>`
     : `<circle cx="${SKIVA.x}" cy="${SKIVA.y}" r="${SKIVA.r}" fill="${KRAM}" filter="url(#skugga-skiva)"/>`;
   const bokst = (grupp ? GRUPP : [v]).map(b => `<g filter="url(#boil)"><g class="b" data-b="${b}" filter="url(#skugga)"></g></g>`).join('');
-  return `<g id="v-${v}" style="display:none"><defs>${monster('m-' + v, saker)}</defs><rect width="1920" height="1080" fill="${farg}"/>
+  document.querySelector('defs').insertAdjacentHTML('beforeend', monster('m-' + v, saker));
+  return `<g id="v-${v}" style="display:none"><rect width="1920" height="1080" fill="${farg}"/>
     <rect width="1920" height="1080" fill="url(#m-${v})" filter="url(#vit)" opacity="0.14"/>${skiva}${bokst}</g>`;
-}).join('') + `<g id="v-start"><rect width="1920" height="1080" fill="#FBF5E6"/></g>`;
+}).join('') + `<g id="v-start"><rect width="1920" height="1080" fill="#FBF5E6"/>
+    <g id="flod"></g><circle id="start-skiva" cx="${SKIVA.x}" cy="${SKIVA.y}" r="${SKIVA.r}" fill="${KRAM}" filter="url(#skugga-skiva)"/>
+    <g filter="url(#boil)"><g id="start-a"></g></g></g>`;
 const BEL = {}; document.querySelectorAll('.b').forEach(g => BEL[g.dataset.b] = g);
 const MUN_INNE = {};   // senaste ansiktet per bokstav (ritas bara om munnen ändras)
 
@@ -145,34 +150,238 @@ const RAD = { y: 1012, steg: 62, r: 25, k: 0.27 };
 const radX = i => 960 + (i - (ALFABET.length - 1) / 2) * RAD.steg;
 const CHIP = ALFABET.map(b => `<circle r="${RAD.r}" fill="${KRAM}"/><g transform="scale(${RAD.k})">${bokstav(b, { korn: false, kant: false })}</g>`);
 
-// Tider: takt.js VARV1 (mätt i rösten 2026-12-06 kväll). Bilden kommer när bokstaven börjar sjungas (FORE 0; 0,07 före kändes för tidigt).
-const FORE = 0, TID = VARV1.map(v => v - FORE);
+// Tider: takt.js VARV1/VARV2 (mätta i rösten). Bilden kommer när bokstaven börjar sjungas.
+// Hela sången (Sanna 2026-12-08 "make full video of song"): varv 1 och 2 i färgvärldarna, refrängerna och mellanspelet som en regnbåge av alla
+// 29 bokstäver på papperet, "Å, ä, ö" på en bred skiva som M–P, "Nu har vi sjungit från A till Ö" i regnbågen igen, sist en kritiris till svart
+// (prenumerera-kortet öppnar sig ur svart). Scenen slutar på sångtid 138,4 (efter "Bra jobbat!"); kortet och outrot ligger under sångens slutmusik.
+// Slutets tider (SLUTET i takt.js) mätta i rösten 2026-12-08 (2:19 "time better to singing").
+const R1 = 36.2, R2 = 98.3, AAO = SLUTET.a1, FIN = 125.9, MELLAN_UT = 62.2;   // FIN: regnbågen tillbaka när andra Ö:et klingat ut, före "Nu"   // R1/R2: refrängen tar över (1,3 s efter Ö); FIN: slutraden
+// Förspelen: raden med tomma platser fylls i en våg, skivan står där. Varv 1: kritan har nyss ritat skivan och A (scenen kritan-ritar),
+// så skivan och A står redan där från första bildrutan. Varv 2: skivan poppar fram två slag före A. Färgen flyter ut från skivan strax före A.
+const INTRO1 = { rad: 0.49, steg: 0.05, skiva: -9, medA: true }, INTRO2 = { rad: 62.75, steg: 0.04, skiva: 63.68, medA: false };
 
-function rita(t) {
+const CACHE = new Map(), bok = (b, mun = 0, korn = true) => { const k = b + mun + korn; if (!CACHE.has(k)) CACHE.set(k, bokstav(b, { mun, korn })); return CACHE.get(k); };
+const munAv = (q, ton = 0.45) => Math.round(10 * Math.min(Math.sin(Math.PI / 2 * kl(q / 0.08)), 1 - kl((q - ton) / 0.12))) / 10 * (q >= 0 ? 1 : 0);
+const sm = k => (k = kl(k), k * k * (3 - 2 * k)), del = (a, b, t) => sm((t - a) / (b - a)), bump = (a, b, t) => (t <= a || t >= b) ? 0 : Math.sin(Math.PI * (t - a) / (b - a));
+const SLAG0 = 0.49, fas = t => (t - SLAG0) / SLAG;   // slag nr i sången
+
+function vers(t, TID, IN) {
   const a = ALFABET.findLastIndex((_, i) => TID[i] <= t), v = a < 0 ? 'start' : scen(a);
   for (const w of [...VARLDAR, 'start']) $('v-' + w).style.display = w === v ? '' : 'none';
-  $('brus').setAttribute('seed', 1 + Math.floor(t * 6) % 24); $('brus').nextElementSibling.setAttribute('scale', (2.5 / 1).toFixed(2));   // line boil 2,5 px i bild, 6 brusbilder/s (kameran zoomar inte)
   const visa = v === 'MNOP' ? GRUPP.filter(b => TID[ALFABET.indexOf(b)] <= t) : a < 0 ? [] : [v];
   for (const b of visa) {
-    const i = ALFABET.indexOf(b), t0 = TID[i], q = t - t0, grupp = v === 'MNOP';
-    const s = (grupp ? LITEN : STOR) * lerp(0.86, 1, studs(kl(q / 0.24)));
-    const rot = 1.1 * Math.sin(q * Math.PI / (2 * SLAG));          // vaggar lugnt i takt, fyra slag fram och tillbaka
+    const i = ALFABET.indexOf(b), t0 = TID[i], q = Math.min(t - t0, 8), grupp = v === 'MNOP';   // q högst 8: bokstaven står still i övergången till refrängen
+    const forst = i === 0 && IN.medA;   // A har redan stått på skivan i förspelet: ingen ny pop, bara munnen
+    const s = (grupp ? LITEN : STOR) * (forst ? lerp(1, 1.06, bump(0, 0.3, q)) : lerp(0.86, 1, studs(kl(q / 0.24))));
+    const rot = 1.1 * Math.sin(q * Math.PI / (2 * SLAG));
     const x = grupp ? PLATS4(GRUPP.indexOf(b)) : SKIVA.x, y = (grupp ? PILLER.y : SKIVA.y) + 6;
-    const mun = Math.round(10 * Math.sin(Math.PI * kl(q / 0.42))) / 10;   // sjunger sin bokstav: munnen öppen en kort stund på slaget
+    const ton = Math.min(0.6, 0.7 * ((TID[i + 1] ?? t0 + 1) - t0)), mun = munAv(q, ton);
     const g = BEL[b];
     if (MUN_INNE[b] !== mun) { g.innerHTML = bokstav(b, { mun }); MUN_INNE[b] = mun; }
     g.setAttribute('transform', `translate(${x} ${y}) rotate(${f(rot)}) scale(${f(s)})`);
   }
-  $('rad').innerHTML = ALFABET.map((b, i) => i > a ? '' :
-    `<g transform="translate(${radX(i)} ${RAD.y}) scale(${i === a ? 1.3 : 1})">${CHIP[i]}</g>`).join('');
+  if (a < 0) {
+    $('start-skiva').setAttribute('transform', `translate(${SKIVA.x} ${SKIVA.y}) scale(${f(Math.max(0.001, studs(kl((t - IN.skiva) / 0.4))))}) translate(${-SKIVA.x} ${-SKIVA.y})`);
+    // A på skivan (bara varv 1): vaggar lugnt i takt och väntar
+    $('start-a').innerHTML = IN.medA ? `<g transform="translate(${SKIVA.x} ${SKIVA.y + 6}) rotate(${f(1.1 * Math.sin(Math.PI * fas(t) / 2))}) scale(${STOR})" filter="url(#skugga)">${bok('A')}</g>` : '';
+    // färgen flyter ut från skivans kant de sista 0,3 s före A
+    const r = lerp(SKIVA.r, 1150, sm(kl((t - (TID[0] - 0.32)) / 0.32))), farg = BOKSTAV.A[0];
+    $('flod').innerHTML = t < TID[0] - 0.32 ? '' : `<circle cx="${SKIVA.x}" cy="${SKIVA.y}" r="${f(r)}" fill="${farg}"/><circle cx="${SKIVA.x}" cy="${SKIVA.y}" r="${f(r)}" fill="url(#m-A)" filter="url(#vit)" opacity="0.14"/>`;
+  }
+  $('rad').innerHTML = ALFABET.map((b, i) => {
+    if (i > a) {
+      const k = studs(kl((t - IN.rad - i * IN.steg) / 0.3));
+      return k <= 0 ? '' : `<g transform="translate(${radX(i)} ${RAD.y}) scale(${f(k * 0.72)})"><circle r="${RAD.r}" fill="${KRAM}" opacity="0.55" stroke="${BOKSTAV[b][0]}" stroke-width="4"/></g>`;
+    }
+    const k = i === a ? lerp(1, 1.3, studs(kl((t - TID[i]) / 0.24))) : 1;
+    return `<g transform="translate(${radX(i)} ${RAD.y}) scale(${f(k)})">${CHIP[i]}</g>`;
+  }).join('');
 }
 
-window.seek = rita; window.DURATION = SLUT; window.SANG = [0, SLUT];
+// ---------- regnbågen: A–P i den yttre bågen, Q–Ö i den inre, på papperet ----------
+const BAGE = { cx: 960, cy: 1010, r: [800, 565], v0: 12, s: 0.82 };
+const bagePos = i => { const yttre = i < 16, n = yttre ? 16 : 13, j = yttre ? i : i - 16, r = BAGE.r[yttre ? 0 : 1];
+  const a = Math.PI * (1 - (BAGE.v0 + j * (180 - 2 * BAGE.v0) / (n - 1)) / 180);
+  return [BAGE.cx + r * Math.cos(a), BAGE.cy - r * Math.sin(a), (a - Math.PI / 2) * -0.35 * 180 / Math.PI]; };   // lutar lite med bågen
+// Sanna 2026-12-08 (1:01, 2:12 "more colourful"): mättad himmel och en regnbåge i sju hela färger (kraftiga-bakgrunder), moln vid fötterna.
+// Bokstavsraderna (800, 565) åker på var sin ljus fil, så att en bokstav aldrig står på ett band i sin egen färg; färgbanden ligger runt filerna.
+const HIMMEL = '#5DB7EA', FIL = '#FFF4DE';
+const BANDLAG = [['#E8574A', 965, 72], ['#F2913A', 895, 72], [FIL, 800, 122], ['#F5CB45', 712, 58], ['#79C25A', 655, 58], [FIL, 565, 124],
+  ['#3F9BD6', 475, 58], ['#6A6ACD', 418, 58], ['#A464C4', 361, 58]];
+const BAND = BANDLAG.map(([c, r, w]) => `<path d="M${BAGE.cx - r} 1120 L${BAGE.cx - r} ${BAGE.cy} A${r} ${r} 0 0 1 ${BAGE.cx + r} ${BAGE.cy} L${BAGE.cx + r} 1120" fill="none" stroke="${c}" stroke-width="${w + 1}"/>`).join('')
+  + [[150, 1050, 1], [1770, 1050, -1]].map(([x, y, v]) => `<g transform="translate(${x} ${y}) scale(${v} 1)" fill="#fff">`
+    + [[-120, 10, 95], [-20, -40, 120], [100, -5, 100], [190, 30, 75], [40, 40, 110]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}"/>`).join('') + '</g>').join('');
+
+// händelser i en refräng (REFRANG1/2): A och Ö växer på sina ord, alla vinkar på "kom", en våg A→Ö på "en bokstav i taget", alla hoppar på "hela alfabetet"
+function refrang(t, R, i) {
+  let dy = 0, s = 1, rot = 0, mun = 0;
+  const vaxa = t0 => { const p = bump(t0 - 0.05, t0 + 1.0, t); s += 0.75 * Math.min(1, p * 1.6); mun = Math.max(mun, munAv(t - t0, 0.5)); dy -= 30 * p; };
+  if (i === 0) { vaxa(R.a1); vaxa(R.a2); }
+  if (i === 28) { vaxa(R.o1); vaxa(R.o2); }
+  const vink = del(R.kom, R.kom + 0.3, t) * (1 - del(R.kom + 2.6, R.kom + 3.1, t));
+  rot += 9 * vink * Math.sin(Math.PI * fas(t) + i * 0.2);
+  if (vink > 0.3) mun = Math.max(mun, munAv(t - R.kom, 0.6));
+  const w0 = R.enBokstav + i * (R.hela - 0.5 - R.enBokstav) / 29; dy -= 42 * bump(w0, w0 + 0.4, t); mun = Math.max(mun, munAv(t - w0, 0.3));
+  for (const h of [R.hela, R.alfabetet]) { dy -= 60 * bump(h, h + 0.45, t); mun = Math.max(mun, munAv(t - h, 0.5)); }
+  return { dy, s, rot, mun };
+}
+// mellanspelet: varannan bokstav hoppar på varje slag, lugnt
+function mellan(t, i) { const b = Math.floor(fas(t)), u = fas(t) - b; return { dy: (b + i) % 2 ? 0 : -24 * Math.sin(Math.PI * kl(u / 0.8)), s: 1, rot: ((b + i) % 2 ? -1 : 1) * 3 * Math.sin(Math.PI * u), mun: 0 }; }
+// slutraden: våg A→Ö på "Nu har vi sjungit", A och Ö växer på sina ord, alla hoppar på "Bra jobbat!"
+function slutrad(t, i) {
+  const S = SLUTET; let dy = 0, s = 1, mun = 0;
+  const w0 = S.nu + i * (S.fran - 0.3 - S.nu) / 29; dy -= 40 * bump(w0, w0 + 0.42, t); mun = Math.max(mun, munAv(t - w0, 0.3));
+  if (i === 0) { const p = bump(S.a - 0.05, S.a + 1.0, t); s += 0.75 * Math.min(1, p * 1.6); dy -= 30 * p; mun = Math.max(mun, munAv(t - S.a, 0.5)); }
+  if (i === 28) { const p = bump(S.o - 0.05, S.o + 1.1, t); s += 0.75 * Math.min(1, p * 1.6); dy -= 30 * p; mun = Math.max(mun, munAv(t - S.o, 0.5)); }
+  for (const h of [S.braJobbat, S.braJobbat + SLAG]) { dy -= 55 * bump(h, h + 0.45, t); mun = Math.max(mun, munAv(t - h, 0.5)); }
+  return { dy, s, rot: 0, mun };
+}
+// en bokstav i bågen, med lugnt gung i takt (en våg genom bågen) och händelsen ovanpå
+function bageBokstav(t, i, e, x0, y0, s0, rot0) {
+  const gung = -7 * Math.abs(Math.sin(Math.PI * fas(t) - i * 0.22));
+  return `<g transform="translate(${f(x0)} ${f(y0 + gung + e.dy)}) rotate(${f(rot0 + e.rot)}) scale(${f(s0 * e.s)})" filter="url(#skugga)">${bok(ALFABET[i], e.mun)}</g>`;
+}
+// bågen: in = när refrängen tar över (bokstäverna flyger dit från raden, den sjungna från skivan), ut = när mellanspelet slutar
+function bage(t, tIn, handelse, { fran = 'rad', ut = Infinity, sist = 28 } = {}) {
+  const papper = fran === 'rad' ? sm(kl((t - tIn) / 0.45)) : sm(kl((t - tIn) / 0.5));
+  const r = lerp(fran === 'rad' ? SKIVA.r : 0, 1200, papper), cx = fran === 'rad' ? SKIVA.x : PILLER.x, cy = fran === 'rad' ? SKIVA.y : PILLER.y;
+  let h = papper < 1 ? `<circle cx="${cx}" cy="${cy}" r="${f(r)}" fill="${HIMMEL}"/>` : `<rect width="1920" height="1080" fill="${HIMMEL}" opacity="${f(1 - sm(kl((t - ut) / 0.5)))}"/>`;   // himlen tonas bort med banden när mellanspelet slutar
+  h += `<image href="/verktyg/papper-textur.png" x="0" y="-420" width="1920" height="1920" opacity="0.1" style="mix-blend-mode:multiply"/>`;
+  const band = sm(kl((t - tIn - 0.3) / 0.6)) * (1 - sm(kl((t - ut) / 0.5)));
+  if (band > 0) h += `<g opacity="${f(band)}" filter="url(#boil)">${BAND}</g>`;
+  let bl = '';
+  for (let i = 0; i < 29; i++) {
+    const [bx, by, br] = bagePos(i), e = handelse(t, i);
+    if (fran === 'rad') {   // flyger från raden (den sjungna från skivan) i en båge till sin plats
+      const t0 = tIn + 0.1 + i * 0.025, k = kl((t - t0) / 0.6), m = sm(k);
+      const [sx, sy, ss] = i === sist ? [SKIVA.x, SKIVA.y + 6, STOR] : [radX(i), RAD.y, RAD.k];
+      if (k < 1) { const x = lerp(sx, bx, m), y = lerp(sy, by, m) - 160 * Math.sin(Math.PI * m) * (i === sist ? 0.3 : 1);
+        bl += `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(br * m)}) scale(${f(lerp(ss, BAGE.s, m))})" filter="url(#skugga)">${bok(ALFABET[i], 0, false)}</g>`; continue; }
+    }
+    const pu = ut === Infinity ? 1 : 1 - sm(kl((t - ut - i * 0.022) / 0.3));   // ut: poppar bort i en våg A→Ö
+    if (pu <= 0) continue;
+    const kliv = fran === 'rad' ? 1 + 0.08 * bump(tIn + 0.7 + i * 0.025, tIn + 1.0 + i * 0.025, t) : 1;   // landar med en liten studs
+    bl += bageBokstav(t, i, e, bx, by, BAGE.s * kliv * (pu < 1 ? lerp(0, 1.08, studs(pu)) : 1), br);
+  }
+  h += `<g filter="url(#boil)">${bl}</g>`;
+  return papper < 1 && fran !== 'rad' ? `<clipPath id="pc"><circle cx="${cx}" cy="${cy}" r="${f(r)}"/></clipPath><g clip-path="url(#pc)">${h}</g>` : h;
+}
+
+// ---------- "Å, ä, ö" två gånger: en bred skiva med de tre, världen i den sjungna bokstavens färg ----------
+const AAO_ORD = [['Å', SLUTET.a1], ['Ä', SLUTET.ae1], ['Ö', SLUTET.oe1], ['Å', SLUTET.a2], ['Ä', SLUTET.ae2], ['Ö', SLUTET.oe2]];
+const PLATS3 = i => PILLER.x + (i - 1) * 420;
+function aao(t) {
+  const n = AAO_ORD.findLastIndex(([, t0]) => t0 <= t), [nu, t0] = AAO_ORD[n], farg = BOKSTAV[nu][0];
+  let h = `<rect width="1920" height="1080" fill="${farg}"/><rect width="1920" height="1080" fill="url(#m-${nu})" filter="url(#vit)" opacity="0.14"/>
+    <rect x="${PILLER.x - 650}" y="${PILLER.y - PILLER.h / 2}" width="1300" height="${PILLER.h}" rx="${PILLER.h / 2}" fill="${KRAM}" filter="url(#skugga-skiva)"/>`;
+  let bl = '';
+  ['Å', 'Ä', 'Ö'].forEach((b, j) => {
+    const forst = AAO_ORD.findIndex(([c]) => c === b), tf = AAO_ORD[forst][1], x = PLATS3(j);
+    if (t < tf) { bl += `<circle cx="${x}" cy="${PILLER.y}" r="70" fill="none" stroke="${BOKSTAV[b][0]}" stroke-width="6" stroke-dasharray="18 14" opacity="0.5"/>`; return; }
+    const sjung = AAO_ORD.filter(([c, s]) => c === b && s <= t).at(-1)[1], q = t - sjung, aktiv = b === nu;
+    const s = LITEN * (q < 0.5 && sjung === tf ? lerp(0.86, 1, studs(kl(q / 0.24))) : 1) * (aktiv ? 1 + 0.12 * Math.min(1, bump(0, 1.4, q) * 1.5) : 1);
+    bl += `<g transform="translate(${x} ${PILLER.y + 6 - 24 * bump(0, 0.4, q)}) rotate(${f(1.1 * Math.sin(Math.PI * fas(t) / 2))}) scale(${f(s)})" filter="url(#skugga)">${bok(b, aktiv ? munAv(q, 0.6) : 0)}</g>`;
+  });
+  return h + `<g filter="url(#boil)">${bl}</g>`;
+}
+
+function rita(t) {
+  $('brus').setAttribute('seed', 1 + Math.floor(t * 6) % 24); $('brus').nextElementSibling.setAttribute('scale', (2.5 / 1).toFixed(2));   // line boil 2,5 px i bild, 6 brusbilder/s
+  let ovan = '';
+  if (t < R1 + 0.5) vers(t, VARV1, INTRO1);                         // varv 1 (och under papperet som växer ut i refrängen)
+  else if (t >= MELLAN_UT && t < R2 + 0.5) vers(t, VARV2, INTRO2); // varv 2, förspelet under bågen som poppar bort
+  else { for (const w of [...VARLDAR, 'start']) $('v-' + w).style.display = 'none'; $('rad').innerHTML = ''; }
+  if (t >= R1 && t < MELLAN_UT + 0.9) ovan = bage(t, R1, (t, i) => t < 53.6 ? refrang(t, REFRANG1, i) : mellan(t, i), { ut: MELLAN_UT });
+  else if (t >= R2 && t < AAO) ovan = bage(t, R2, (t, i) => refrang(t, REFRANG2, i)) + gnistor(960, 640, 640, t - REFRANG2.hela, 7, 60);
+  else if (t >= AAO && t < FIN + 0.5) ovan = aao(t) + (t >= FIN ? bage(t, FIN, slutrad, { fran: 'skiva' }) : '');
+  else if (t >= FIN) ovan = bage(t, FIN, slutrad, { fran: 'skiva' }) + gnistor(960, 640, 640, t - SLUTET.braJobbat, 7, 60);
+  if (t >= MELLAN_UT && t < MELLAN_UT + 0.9) ovan = ovan.replace(/<image href="\/verktyg\/papper-textur.png"[^>]*>/, '');   // bågen poppar bort över varv 2:s förspel (samma papper)
+  $('bage').innerHTML = ovan;
+  // sist: kritirisen sluter sig till svart runt bågens mitt (prenumerera-kortet öppnar sig ur svart)
+  const ir = lerp(1250, 0, sm(kl((t - (SLUT - 0.85)) / 0.8)));
+  $('iris').innerHTML = t < SLUT - 0.85 ? '' : `<path fill-rule="evenodd" fill="#000" d="M-10 -10H1930V1090H-10Z M${960 - ir} 560 a${ir} ${ir} 0 1 0 ${2 * ir} 0 a${ir} ${ir} 0 1 0 ${-2 * ir} 0Z"/>`;
+}
+
+// ---------- kritan-ritar (scener/kritan-ritar är en länk hit): kritan ritar skivan och A före sången ----------
+// Efter sångintrot (Sanna 2026-12-08: "more interesting intro, less abrupt"): på papperet ritar kritan skivans rand i ett drag och A:s två drag,
+// skivan och A fylls i inifrån med gnistor, kritan flyger ut. Sista bilden är samma som sångens första (skivan med A), så klippet syns inte.
+const RITAR = location.pathname.includes('/kritan-ritar/'), RT = { in: [0.5, 0.9], rit: [1.0, 5.0], vanta: [5.15, 5.95], ut: [6.3, 7.1] }, RFYLL = 5.4;
+const RITAR_LANGD = 7.6, RFARG = blanda(BOKSTAV.A[0], 20, 0.45);
+const A_DRAG = MARKE_BOKSTAVER.A.drag.map(d => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => `${f(SKIVA.x + (x - MARKE_BOKSTAVER.A.mitt) * STOR)} ${f(SKIVA.y + 6 + (y - 70) * STOR)}`));
+const RAND = `M${SKIVA.x} ${SKIVA.y - SKIVA.r} A${SKIVA.r} ${SKIVA.r} 0 1 1 ${SKIVA.x - 0.1} ${SKIVA.y - SKIVA.r}`;
+function ritar(t) {
+  for (const w of VARLDAR) $('v-' + w).style.display = 'none';
+  $('rad').innerHTML = ''; $('flod').innerHTML = '';
+  $('brus').setAttribute('seed', 1 + Math.floor(t * 6) % 24); $('brus').nextElementSibling.setAttribute('scale', (2.5 / 1).toFixed(2));
+  const k = ritfart((t - RT.rit[0]) / (RT.rit[1] - RT.rit[0])), fy = kl((t - RFYLL) / 0.7);
+  const R = ritBana([RAND, ...A_DRAG], k, { vila: [0.5], t, farg: RFARG, attr: `fill="none" stroke="${RFARG}" stroke-width="${KRITAN.BRED}" stroke-linecap="round" stroke-linejoin="round" opacity="${linjeOpacitet(fy)}"` });
+  // skivan och A ligger i startvärlden; fyllningen är en växande cirkel från mitten
+  $('start-skiva').removeAttribute('transform');
+  $('start-a').innerHTML = `<g transform="translate(${SKIVA.x} ${SKIVA.y + 6}) rotate(${f(1.1 * Math.sin(Math.PI * fas(t + RITAR_LANGD - 0.01) / 2) * (t > RFYLL + 0.7 ? 1 : 0))}) scale(${STOR})" filter="url(#skugga)">${bok('A')}</g>`;
+  $('v-start').setAttribute('clip-path', 'url(#rfy)');
+  let h = `<rect width="1920" height="1080" fill="#FBF5E6"/><defs>${fyllMask('rfy', SKIVA.x, SKIVA.y, 1300, fy)}</defs>`;
+  const kr = kritaFas(t, RT, { start: R.start, spets: R.spets, slut: R.slut, vanta: [1560, 250] });
+  $('bage').innerHTML = R.html + (kr ? kritaBild(kr.x, kr.y, kr) : '') + gnistor(SKIVA.x, SKIVA.y, 430, t - RFYLL);
+  $('ritpapper').innerHTML = h;
+  // introts röda kritsvep går ut åt höger (andra halvan, som 012:s svepUt), så att klippet från introt inte syns
+  const u = sm(kl(t / 0.8)), E = lerp(-260, 2300, u), kant = [];
+  for (let y = -120; y <= 1200; y += 40) kant.push(`${f(E + 30 * Math.sin(y * 0.013) + 14 * Math.sin(y * 0.07 + 1.3) + 6 * Math.sin(y * 0.31))} ${y}`);
+  const drag = Array.from({ length: 11 }, (_, i) => { const x = i * 250 - 380 + 30 * Math.sin(i * 2.7), w = 46 + 20 * Math.abs(Math.sin(i * 1.9)), o = 0.22 + 0.12 * Math.abs(Math.sin(i * 3.1)), b = 24 * Math.sin(i * 1.3);
+    return `<path d="M${x.toFixed(0)} -100 Q${(x + 160 + b).toFixed(0)} 540 ${(x + 320).toFixed(0)} 1180" stroke-width="${w.toFixed(0)}" opacity="${o.toFixed(2)}"/>`; }).join('');
+  $('iris').innerHTML = u >= 1 ? '' : svepVax('svep', `M2400 -200 L${kant.join(' L')} L2400 1300Z`, '/avsnitt/013-rod-brandbil/storyboard-v2/kritsvep-korn.png', '#E5302A', '#A9231E', drag, true);
+}
+// introts svep (../../intro/index.html, svepVax), samma vaxkorn och färg
+const svepVax = (id, yta, korn, RÖD, RÖD_M, drag, kant) => `<defs>
+  <pattern id="${id}-korn" patternUnits="userSpaceOnUse" width="890" height="510" patternTransform="rotate(10) scale(1.45)"><image href="${korn}" width="890" height="510"/></pattern>
+  <mask id="${id}-m" maskUnits="userSpaceOnUse" x="-500" y="-500" width="2920" height="2080"><rect x="-500" y="-500" width="2920" height="2080" fill="url(#${id}-korn)"/></mask>
+  <filter id="${id}-rand" filterUnits="userSpaceOnUse" x="-500" y="-500" width="2920" height="2080"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="31"/>
+    <feDisplacementMap in="SourceGraphic" scale="18" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <clipPath id="${id}-yta"><path d="${yta}"/></clipPath></defs>
+  <g filter="url(#boil)"><g filter="url(#${id}-rand)"><g clip-path="url(#${id}-yta)">
+    <rect x="-400" y="-200" width="2800" height="1500" fill="#FBF7EE"/><rect x="-400" y="-200" width="2800" height="1500" fill="${RÖD}" opacity="0.3"/>
+    <rect x="-400" y="-200" width="2800" height="1500" fill="${RÖD}" mask="url(#${id}-m)"/>
+    <g fill="none" stroke="${RÖD_M}" stroke-linecap="round" mask="url(#${id}-m)">${drag}</g></g>
+    ${kant ? `<path d="${yta}" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="70 9 26 7" opacity="0.6"/>` : ''}</g></g>`;
+
+if (RITAR) { document.querySelector('defs').insertAdjacentHTML('afterend', '<g id="ritpapper"></g>'); }
+
+// ---------- outrot (scener/outro är en länk hit): efter prenumerera-kortet, sångtid 145,1–149,6 (format/intro-outro.md) ----------
+// Kritirisen öppnar sig ur svart på regnbågen, bokstäverna vinkar, LILLA KRITAN ritas i introts röda handtextade versaler inne i bågen,
+// och introts röda kritsvep täcker bilden.
+const OUTRO = location.pathname.includes('/outro/'), O0 = 145.1, OLANGD = 4.5, OSVEP = 3.6;   // efter kortet (138,4 + 6,7) till sångens slut 149,6
+const VERS = { L: ['M14 -168 Q10 -80 14 -4 Q48 -9 84 -2', 86], I: ['M18 -170 Q22 -84 18 0', 36], A: ['M2 0 Q26 -88 48 -172 Q72 -86 96 0 M24 -60 Q50 -66 76 -58', 98], K: ['M14 -170 Q11 -84 16 0 M88 -168 Q52 -122 20 -82 Q56 -40 92 0', 94], R: ['M14 0 Q12 -86 14 -170 Q90 -178 90 -126 Q88 -86 20 -86 Q58 -44 92 0', 96], T: ['M2 -164 Q50 -172 98 -167 M50 -168 Q47 -84 52 0', 100], N: ['M14 0 Q12 -86 14 -170 Q50 -84 86 0 Q83 -86 88 -170', 102] };   // 012:s outro (introts versaler)
+const LK = []; { let x = 0; for (const c of 'LILLA KRITAN') { if (c === ' ') { x += 50; continue; } const n = LK.length; LK.push({ d: VERS[c][0], x, w: VERS[c][1], r: (n % 3 - 1) * 2.2, y: (n % 2) * -6 }); x += VERS[c][1] + 22; } const w = x - 22; LK.forEach(b => b.x -= w / 2); }
+function outro(t) {
+  const nu = O0 + t;
+  for (const w of [...VARLDAR, 'start']) $('v-' + w).style.display = 'none'; $('rad').innerHTML = '';
+  $('brus').setAttribute('seed', 1 + Math.floor(t * 6) % 24); $('brus').nextElementSibling.setAttribute('scale', (2.5 / 1).toFixed(2));
+  const vinka = (u, i) => ({ dy: -30 * bump(0.9 + i * 0.03, 1.35 + i * 0.03, u), s: 1, rot: 9 * del(1.2, 1.5, u) * (1 - del(3.4, 3.8, u)) * Math.sin(Math.PI * fas(nu) + i * 0.2), mun: munAv(u - 1.0 - i * 0.03, 0.4) });
+  let h = bage(nu, -99, (_, i) => vinka(t, i), { fran: 'skiva' });
+  let kant = '', farg = '';
+  LK.forEach((b, i) => { const t0 = 1.3 + 0.1 * i, k = kl((t - t0) / 0.32); if (k <= 0) return; const sc = 1 + 0.12 * bump(t0 + 0.25, t0 + 0.55, t), g = -5 * Math.abs(Math.sin(Math.PI * fas(nu) + i * 0.35)) * del(t0 + 0.5, t0 + 0.9, t);
+    const T = `translate(${f(b.x)} ${f(b.y + g)}) rotate(${b.r} ${b.w / 2} -85) translate(${b.w / 2} -85) scale(${f(sc)}) translate(${-b.w / 2} 85)`, st = `fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1.02 2" stroke-dashoffset="${(1.02 * (1 - sm(k))).toFixed(3)}"`;
+    kant += `<path transform="${T}" d="${b.d}" ${st} stroke="#fff" stroke-width="46"/>`; farg += `<path transform="${T}" d="${b.d}" ${st} stroke="#E5302A" stroke-width="30"/>`; });
+  h += `<g filter="url(#boil)"><g transform="translate(960 830) scale(0.62)"><g filter="url(#skugga-skiva)">${kant}</g><g filter="url(#korn-stor)">${farg}</g></g></g>`;
+  $('bage').innerHTML = h + gnistor(960, 700, 430, t - 2.6, 5, 46);
+  const ir = lerp(0, 1250, sm(kl((t - 0.05) / 0.75)));
+  const svart = ir >= 1250 ? '' : `<path fill-rule="evenodd" fill="#000" d="M-10 -10H1930V1090H-10Z M${960 - ir} 560 a${ir} ${ir} 0 1 0 ${2 * ir} 0 a${ir} ${ir} 0 1 0 ${-2 * ir} 0Z"/>`;
+  // introts röda svep in från vänster (k 0–0,46 på 0,75 s), sedan helt täckt
+  const k = (t - OSVEP) / 1.6, inne = k >= 0.46, u = Math.min(1, k / 0.46), E = inne ? 2200 : lerp(-260, 2200, 1 - (1 - u) * (1 - u)), kp = [];
+  for (let y = -120; y <= 1200; y += 40) kp.push(`${f(E + 30 * Math.sin(y * 0.013) + 14 * Math.sin(y * 0.07 + 1.3) + 6 * Math.sin(y * 0.31))} ${y}`);
+  const drag = Array.from({ length: 11 }, (_, i) => { const x = i * 250 - 380 + 30 * Math.sin(i * 2.7), w = 46 + 20 * Math.abs(Math.sin(i * 1.9)), o = 0.22 + 0.12 * Math.abs(Math.sin(i * 3.1)), b = 24 * Math.sin(i * 1.3);
+    return `<path d="M${x.toFixed(0)} -100 Q${(x + 160 + b).toFixed(0)} 540 ${(x + 320).toFixed(0)} 1180" stroke-width="${w.toFixed(0)}" opacity="${o.toFixed(2)}"/>`; }).join('');
+  $('iris').innerHTML = svart + (k <= 0 ? '' : svepVax('svep', `M-400 -200 L${kp.join(' L')} L-400 1300Z`, '/avsnitt/013-rod-brandbil/storyboard-v2/kritsvep-korn.png', '#E5302A', '#A9231E', drag, !inne));
+}
+if (OUTRO) document.querySelector('defs').insertAdjacentHTML('beforeend', `<filter id="korn-stor" filterUnits="userSpaceOnUse" x="-1400" y="-400" width="2800" height="600"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="11" result="korn"/><feColorMatrix in="korn" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.2 0 0 0 2.3" result="tand"/><feComposite in="SourceGraphic" in2="tand" operator="in"/></filter>`);
+
+window.seek = OUTRO ? outro : RITAR ? ritar : rita; window.DURATION = OUTRO ? OLANGD : RITAR ? RITAR_LANGD : SLUT; window.SANG = OUTRO ? [O0, O0 + OLANGD] : RITAR ? null : [0, SLUT];
+window.LJUD = OUTRO ? [[1.3, 'tindra', 0.5], [OSVEP, 'swoosh', 0.5]].map(([t, n, vol]) => ({ fil: `assets/ljud/effekter/${n}/${n}-1.m4a`, t, vol, langd: 1.6, fade: 0.4 })) : RITAR ? [{ fil: 'assets/ljud/effekter/krita-ritar/krita-ritar-1.m4a', t: RT.rit[0], vol: 1.2, langd: RT.rit[1] - RT.rit[0], loop: true, fade: 0.4 }, { fil: 'assets/ljud/effekter/pling/pling-1.m4a', t: RFYLL, vol: 0.7, langd: 1.5 }] : [[R1, 'swoosh', 0.5], [R2, 'swoosh', 0.5], [REFRANG2.hela, 'tindra', 0.6], [SLUTET.braJobbat, 'tindra', 0.7]]
+  .map(([t, n, vol]) => ({ fil: `assets/ljud/effekter/${n}/${n}-1.m4a`, t, vol, langd: 1.6, fade: 0.4 }));
 const bilder = [...new Set(Object.values(BOKSTAV).map(([, [n]]) => R + n + '.png'))];
 Promise.all(bilder.map(src => { const im = new Image(); im.src = src; return im.decode().catch(() => console.error('saknas:', src)); })).then(() => {
   window.ready = true;
   const q = new URLSearchParams(location.search).get('t');
-  if (q) rita(+q); else if (!navigator.webdriver) { const s = performance.now(); (function g() { rita((performance.now() - s) / 1000 % SLUT); requestAnimationFrame(g); })(); }
-  else rita(0);
+  if (q) window.seek(+q); else if (!navigator.webdriver) { const s = performance.now(); (function g() { window.seek((performance.now() - s) / 1000 % window.DURATION); requestAnimationFrame(g); })(); }
+  else window.seek(0);
 });
 </script>

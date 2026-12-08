@@ -1,0 +1,44 @@
+{
+ "bild": [
+  1123,
+  765
+ ],
+ "dorrar": {
+  "stall-dorr-v-ovre": {
+   "ruta": [
+    201,
+    313,
+    450,
+    520
+   ],
+   "gangjarn": "vanster"
+  },
+  "stall-dorr-v-nedre": {
+   "ruta": [
+    201,
+    520,
+    450,
+    751
+   ],
+   "gangjarn": "vanster"
+  },
+  "stall-dorr-h-ovre": {
+   "ruta": [
+    676,
+    313,
+    925,
+    520
+   ],
+   "gangjarn": "hoger"
+  },
+  "stall-dorr-h-nedre": {
+   "ruta": [
+    676,
+    520,
+    925,
+    751
+   ],
+   "gangjarn": "hoger"
+  }
+ }
+}

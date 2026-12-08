@@ -63,6 +63,15 @@
         "const h=require('http'),f=require('fs'),p=require('path'),R='/Users/sannagranqvist/Documents/Lilla-kritan',T={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.css':'text/css'};h.createServer((q,s)=>{let u=decodeURIComponent(new URL(q.url,'http://x').pathname);if(u.endsWith('/'))u+='index.html';f.readFile(p.join(R,u),(e,d)=>{if(e){s.writeHead(404);return s.end()}s.writeHead(200,{'Content-Type':T[p.extname(u)]||'application/octet-stream','Cache-Control':'no-store'});s.end(d)})}).listen(8813,'127.0.0.1')"
       ],
       "port": 8813
+    },
+    {
+      "name": "skiss-vand",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd /private/tmp/claude-501/s/735840075085/scratchpad/sketch-sidvandning && exec python3 -m http.server 8823 --bind 127.0.0.1"
+      ],
+      "port": 8823
     }
   ]
 }

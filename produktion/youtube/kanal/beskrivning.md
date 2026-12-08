@@ -3,13 +3,13 @@
 Klistras in i YouTube Studio under Anpassning → Grundläggande info → Beskrivning (max 1 000 tecken).
 
 ```
-Välkommen till lilla kritan! Här blir kritteckningar till sånger och sagor för de minsta, ungefär 1–4 år.
+Svenska barnsånger och tecknat barnprogram för små barn, ungefär 1–4 år.
 
-En krita ritar, och så vaknar världen till liv. Den lilla röda bussen kör sina kompisar till badet, Lilla Kvack leker med sin boll och fjärilen fladdrar förbi. Grodan, ankan och många fler är också med.
+En krita ritar, och teckningen vaknar till liv. Här finns sånger om färger, siffror och bokstäver, ABC och räkna till tio, små berättelser om att bada, borsta tänderna och sova, godnattsagor och sagor i Kritans bok.
 
-I varje avsnitt händer en sak i taget. Det finns mycket upprepning och pauser där barnet kan sjunga med, räkna, tuta, vinka och säga ord. Inget är läskigt, och när något blir svårt hjälper kompisarna till.
+En sak händer i taget. Det är mycket upprepning och pauser där barnet kan sjunga med, räkna, vinka och säga ord. Inget är läskigt, och när något blir svårt hjälper kompisarna till.
 
-Sångerna är egna och på svenska, med enkla texter som är lätta att lära sig.
+Alla sånger är egna och på svenska. Bra för förskolan, i bilen eller hemma i soffan.
 
-Nya avsnitt med sånger, ord och bokstäver är på väg.
+Prenumerera så missar du inga nya avsnitt.
 ```

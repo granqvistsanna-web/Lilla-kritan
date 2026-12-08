@@ -131,3 +131,5 @@ Pinnarmarna klipps sedan ut som egna delar (skillnaden mot originalet, `delar_di
 ## Grindar
 
 1. Sanna godkänner berättelsen, orden, replikerna och Flow-prompterna (eller väljer kort eller gemensam film). 2. Nystanet, mössan, vantarna och snögubbens armar i Flow, Sanna väljer; urklipp och konturer. 3. Nystanet riggat som citronen, Sanna godkänner. 4. Malins och Olivias tagningar. 5. Bygget ur J:s scen (citronens rigg) och Q:s.
+
+**Sången (2026-12-08):** `assets/ljud/musik/abc-sang/sager-y.m4a` ("Y säger …" med de tre orden två gånger). Tempo, första slaget och ordens tider står i `abc-sang/sangtexter-v2.md`. Scenen byggs med den sången efter *Lärdomar från D* i receptet.
