@@ -669,7 +669,8 @@ const SANG = EN ? { fil: 'assets/ljud/musik/disco-funkig.m4a', langd: 20.76, vol
   intro: b(7), gunga: [b(8), b(13)], paus: b(15), hopp: [b(17), b(18), b(22)],
   eko: [b(8), b(16)], lila: 48, bokstav: b(25), gemen: b(26), heja: [b(28), b(30), b(32)], sist: 20.13, slut: 20.76 } : { fil: 'assets/ljud/musik/abc-sang/sager-j.m4a', langd: 36.81, vol: 0.9,
   intro: 4.88, gunga: [5.48, 9.25], paus: 10.35, hopp: [11.85, 14.56, 16.76],   // närbild med huk-dansen, klossarna snurrar, hoppar, kompisen in, pyramiden
-  eko: [1.12, 3.3, 9.85, 11.85], lila: 35, bokstav: 19.76, gemen: 20.3, heja: [32.81, 33.9, 34.98], sist: 35.53, slut: 36.13 };   // eko: där bokstaven sjungs; heja: märket hoppar före sista slaget
+  eko: [1.12, 3.3, 9.85, 11.85], lila: 35, bokstav: 19.76, gemen: 20.3, heja: [32.81, 33.9, 34.98], sist: 35.53, slut: 36.13,
+  ord: [[5.5, 6.7, 8.4], [14.2, 15.5, 17.05]] };   // eko: där bokstaven sjungs; heja: märket hoppar före sista slaget; ord: "Jordgubben, Jackan och Juicen" två gånger (whisper large-v3-turbo + rösten ur demucs, ordens början + 0,1; whisper hör "ljusen")
 const SANG_FINNS = true;
 const SLAG = EN ? B / 2 : B, MUSIK_DISCO = t + 0.25, SLAG_N = Math.ceil((SANG.heja[2] + 1) / SLAG);
 const sang = x => MUSIK_DISCO + x;
@@ -704,7 +705,8 @@ const slag = k => MUSIK_DISCO + B0 + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
     flyttaK(s, t0, mal, PS, 0.9, s === c1 ? 240 : 130);   // upp på en kloss: högt nog att gå fri när den snurrar
     s.spinn.push([t0, t0 + 0.9]); s.landa.push(t0 + 0.9);
     latFx(s, t0 + 0.15); fx(t0 + 0.9, 'duns', 0.35); });
-  { const [a, e] = SANG.gunga.map(sang); kamTill(a, 960, 690, 1.5, 0.8); kamTill(e - 0.3, 960, 540, 1, 0.8);   // kortare: instrumentalen är snabbare än hej-j   // närbild på den som dansar: "vi gungar hit, vi gungar dit"
+  if (!EN) SANG.ord[0].forEach((x, i) => { const [gx, gy] = i ? (i === 1 ? torn(LX, 0) : torn(RX0, 1)) : [960, 640]; GN.push([sang(x), gx, gy, i ? 170 : 280, i ? 150 : 240]); });   // svenska: ingen närbild på första ordraden, alla tre syns och gnistrar på sitt ord (som D, Sanna 2026-12-08)
+  if (EN) { const [a, e] = SANG.gunga.map(sang); kamTill(a, 960, 690, 1.5, 0.8); kamTill(e - 0.3, 960, 540, 1, 0.8);   // kortare: instrumentalen är snabbare än hej-j   // närbild på den som dansar: "vi gungar hit, vi gungar dit"
     GN.push([a + 1.2, 960, 640, 300, 250], [e - 0.9, 960, 640, 300, 250]); }   // stjärnregn runt den som dansar
   [[lb, torn(LX, 0), sang(SANG.paus) - 1.0], [c1, torn(RX0, 1), sang(SANG.paus)]].forEach(([s, mal, t0]) => {   // klossarna snurrar en i taget mellan vers och refräng
     flyttaK(s, t0, mal, PS, 0.9, s === c1 ? 240 : 130); s.spinn.push([t0, t0 + 0.9]); s.landa.push(t0 + 0.9); });
@@ -731,6 +733,11 @@ const slag = k => MUSIK_DISCO + B0 + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
     for (const x of SANG.heja) A.hopp.push(sang(x) - 0.1); }
 }
 for (const s of [jacka, juice]) s.levande.push([DISCO[0], 'gunga', DISCO[1]]);
+if (!EN) { for (const rad of SANG.ord) rad.forEach((x, i) => { const s = [jordgubbe, jacka, juice][i]; s.sjungs = [...(s.sjungs ?? []), sang(x)]; fx(sang(x), 'pling', 0.3); });   // varje sak växer till när den sjungs (som D, Sanna 2026-12-08)
+  // klossen ovanpå åker med när den under växer, annars går de in i varandra: juicen står på jordgubbens kloss i tornet, jordgubbens kloss överst på juicen i pyramiden
+  const [o1, o2] = SANG.ord;
+  juice.ovanpa = [[sang(o1[0]) - 0.1, sang(o1[0]) + 0.8, jordgubbe], [sang(o2[0]) - 0.1, sang(o2[0]) + 0.8, jordgubbe]];
+  jordgubbe.ovanpa = [[sang(o2[2]) - 0.1, sang(o2[2]) + 0.8, juice]]; }
 DISCO[1] = KULA.upp = 1e9;   // discot är på tills bokstäverna tar över bilden
 // SLUTET, samma i varje bokstav (Sanna 2026-11-30: "no need to repeat all in the end one more time", "maybe we dont need outro song,
 // maybe we can end on the song"): sången är slutet. G och g dansar till sista tonen. Malin säger bara
@@ -1107,6 +1114,7 @@ const aGung = t => A.hopp.reduce((s, h) => { const d = t - h; return d < 0 || d 
 const KLOSSAR = [A, ...BILDKLOSS.map(n => SAKER[n])];
 const vaggskugga = el('rect', { fill: '#3b3431', filter: 'url(#mjuk)', opacity: 0 }, document.getElementById('klosskuggor'));
 const kuggor = KLOSSAR.map(() => el('ellipse', { fill: 'url(#klosskugga-g)', opacity: 0 }, document.getElementById('klosskuggor')));
+const sjungsAt = (X, t) => (X.sjungs ?? []).reduce((v, a) => v + bage((t - a + 0.08) / 0.7), 0);
 function klossO(X, t) {
   if (!X.kk.length || t < X.ksyns) return { syns: false };
   const [x, y, z, sd] = klossLage(X.kk, t);
@@ -1114,12 +1122,14 @@ function klossO(X, t) {
   const mur = X !== A && t >= MURTID[0] && (!MURTID[1] || t < MURTID[1]);
   const hopp = X.hopp.reduce((h, h0) => h + bage((t - h0) / 0.45), 0);
   const fram = X.fram.reduce((f, [a, b]) => f + inUt(clamp((t - a) / 0.3)) * inUt(clamp((b - t) / 0.3)), 0);   // klossen som Malin pratar om
+  const sjungs = sjungsAt(X, t);   // discot: klossen växer till när sången nämner den (som D, 2026-12-08)
+  const bars = (X.ovanpa ?? []).reduce((v, [a, b, U]) => t >= a && t < b ? v + (45 + 0.28 * klossLage(U.kk, t)[3]) * sjungsAt(U, t) : v, 0);   // står på en kloss som växer: åker med upp (J: pyramiden står redan på "Juicen")
   const tr = (X.landa ?? []).reduce((v, l) => { const d = t - l; return d > 0 && d < 0.22 ? v + 0.12 * Math.sin(Math.PI * d / 0.22) : v; }, 0);
   // rullning: en kvarts varv per sida, och mitten lyfts när klossen står på kanten
   const vick = (X.vick ?? []).reduce((v, a) => { const d = t - a; return d > 0 && d < 0.9 ? v + 0.07 * Math.sin(d * 2 * Math.PI / 0.3) * (1 - d / 0.9) : v; }, 0);   // ledtråd: klossen vickar till
   const rull = X.rull && t > X.rull[0] ? -(Math.PI / 2) * (Math.min(x, X.rull[2]) - X.rull[1]) / sd : 0;
   const fi = Math.abs(rull) % (Math.PI / 2), kant = rull ? sd / 2 * (Math.SQRT2 * Math.cos(fi - Math.PI / 4) - 1) : 0;
-  const topp = X.toppT?.some(([a, b]) => t >= a && t < b), lyft = (mur ? (topp ? 22 : 0) : 40) * hopp + kant, S = sd * pop;
+  const topp = X.toppT?.some(([a, b]) => t >= a && t < b), lyft = (mur ? (topp ? 22 : 0) : 40) * hopp + 45 * sjungs + bars + kant, S = sd * pop * (1 + 0.28 * sjungs);
   const slut = X.slutVrid ? (X.slutAv ? 1 - inUt(del(X.slutAv.slice(0, 2), t)) + inUt(del(X.slutAv.slice(2), t)) : 1) * X.slutVrid * inUt(del([MURTID[1] + (X === jordgubbe ? 0.5 : 0), MURTID[1] + (X === jordgubbe ? 1.5 : 1.0)], t)) : 0;   // vrids medan den flyttar till slutraden
   const spinn = (X.spinn ?? []).reduce((v, [a, b]) => v + 2 * Math.PI * inUt(del([a, b], t)), 0);   // hela varv i torndansen
   const vand = (X.vand ?? []).reduce((v, a) => v + Math.PI * inUt(del([a, a + VANDSEK], t)), 0);   // gömleken: ett halvt varv per vändning
