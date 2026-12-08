@@ -53,7 +53,7 @@
 43-rakt-ner-i-hinken  [happy] Där kommer bollen! Rakt ner i hinken!
 44-ska-du-smaka  [curious] Ska du smaka på äpplet, pandan?
 45-mums-vad-gott  [happy] Mums! Vad gott!
-45b-nu-far-pandan-gunga  [happy] Nu vill pandan gunga!
+45b-nu-far-pandan-gunga  [happy] Och nu vill pandan gunga!
 46-nu-gungar-pandan  [warm] Nu gungar pandan. Gung … gung …
 46c-vad-mysigt  [happy] Vad mysigt!
 47-var-det-roligt  [warm] Var det roligt att leka ute?

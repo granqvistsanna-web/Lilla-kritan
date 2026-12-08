@@ -67,7 +67,7 @@ export const ROST = (EN ? (await import('./rostdata-en.mjs')).ROST : [
   ['43-rakt-ner-i-hinken', 2.72, 'Där kommer bollen! Rakt ner i hinken!'],
   ['44-ska-du-smaka', 1.80, 'Ska du smaka på äpplet, pandan?'],
   ['45-mums-vad-gott', 1.90, 'Mums! Vad gott!'],
-  ['45b-nu-far-pandan-gunga', 1.67, 'Nu vill pandan gunga!'],
+  ['45b-nu-far-pandan-gunga', 1.67, 'Och nu vill pandan gunga!'],
   ['46-nu-gungar-pandan', 3.53, 'Nu gungar pandan. Gung … gung …'],
   ['46c-vad-mysigt', 1.35, 'Vad mysigt!'],
   ['47-var-det-roligt', 1.59, 'Var det roligt att leka ute?'],
