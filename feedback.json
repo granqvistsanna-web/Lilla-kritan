@@ -18836,9 +18836,10 @@
   "sec": 45,
   "tags": [],
   "note": "fia can show a bit later. polish fia lines and make her head a bit lighter",
-  "fixed": false,
+  "fixed": true,
   "at": 1796713481693,
-  "render": "2026-12-07 22:33 (Inga ansikten på bokstäverna, kaninens tassar på bilens kant, Fia i refrängerna, bokstäverna tonas bort i varv 1 (--snabb))"
+  "render": "2026-12-07 22:33 (Inga ansikten på bokstäverna, kaninens tassar på bilens kant, Fia i refrängerna, bokstäverna tonas bort i varv 1 (--snabb))",
+  "fixedAt": 1796714092248
  },
  "58nniqvm0emxectwes": {
   "ep": "074",
@@ -18846,9 +18847,10 @@
   "sec": 55,
   "tags": [],
   "note": "jaggaed moption bunny",
-  "fixed": false,
+  "fixed": true,
   "at": 1796713504084,
-  "render": "2026-12-07 22:33 (Inga ansikten på bokstäverna, kaninens tassar på bilens kant, Fia i refrängerna, bokstäverna tonas bort i varv 1 (--snabb))"
+  "render": "2026-12-07 22:33 (Inga ansikten på bokstäverna, kaninens tassar på bilens kant, Fia i refrängerna, bokstäverna tonas bort i varv 1 (--snabb))",
+  "fixedAt": 1796714092248
  },
  "v8wtkji880mxecuhbs": {
   "ep": "074",
@@ -18856,9 +18858,10 @@
   "sec": 63,
   "tags": [],
   "note": "overall polish bunny in car ad try to avoid overlappong car of hands and body",
-  "fixed": false,
+  "fixed": true,
   "at": 1796713531192,
-  "render": "2026-12-07 22:33 (Inga ansikten på bokstäverna, kaninens tassar på bilens kant, Fia i refrängerna, bokstäverna tonas bort i varv 1 (--snabb))"
+  "render": "2026-12-07 22:33 (Inga ansikten på bokstäverna, kaninens tassar på bilens kant, Fia i refrängerna, bokstäverna tonas bort i varv 1 (--snabb))",
+  "fixedAt": 1796714092248
  },
  "fjqy7n5wbmmxecvbrs": {
   "ep": "074",
@@ -18866,8 +18869,9 @@
   "sec": 85,
   "tags": [],
   "note": "going i more hills and maybe diffrent camera angles",
-  "fixed": false,
+  "fixed": true,
   "at": 1796713570648,
-  "render": "2026-12-07 22:33 (Inga ansikten på bokstäverna, kaninens tassar på bilens kant, Fia i refrängerna, bokstäverna tonas bort i varv 1 (--snabb))"
+  "render": "2026-12-07 22:33 (Inga ansikten på bokstäverna, kaninens tassar på bilens kant, Fia i refrängerna, bokstäverna tonas bort i varv 1 (--snabb))",
+  "fixedAt": 1796714092248
  }
 }
