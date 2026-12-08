@@ -19323,5 +19323,25 @@
   "fixed": false,
   "at": 1796755898653,
   "render": "2026-12-08 19:44 (v2 slutrenderad 8/12 (molnet), 6:09. Ny röst, strukna gung-frågor, lugnare tempo, lugnare bollek, färre pandaljud.)"
+ },
+ "u6pnlx8ng3mxf23yoh": {
+  "ep": "075",
+  "time": "0:07",
+  "sec": 7,
+  "tags": [],
+  "note": "turning pages still look bad. maybe we need to make it more simple",
+  "fixed": false,
+  "at": 1796755963985,
+  "render": "2026-12-08 19:21 (Sidvändningen: kameran drar ut till hela boken, bladet i papper med ljus och skugga, hörnet lyfts först (vändning 1 och 2))"
+ },
+ "i3xrlmqpusmxf24ec4": {
+  "ep": "075",
+  "time": "0:07",
+  "sec": 7,
+  "tags": [],
+  "note": "also a bit too slow transition",
+  "fixed": false,
+  "at": 1796755984276,
+  "render": "2026-12-08 19:21 (Sidvändningen: kameran drar ut till hela boken, bladet i papper med ljus och skugga, hörnet lyfts först (vändning 1 och 2))"
  }
 }
