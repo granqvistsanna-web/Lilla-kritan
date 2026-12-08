@@ -3,7 +3,7 @@
 **Uppladdad 2026-12-01, schemalagd 9 dec 2026 12:00:** https://youtu.be/5rRZAtm72b0
 Satt till **Privat** 2026-12-08 (schemat borttaget), i väntan på en putsad omrendering.
 
-Kanal: **lilla kritan**. Fil: `film/avsnitt-058.mp4` (6:09,4, v2 slutrenderad i molnet 8 dec, `film/satt-ihop.sh`; v1 i iCloud som `avsnitt-058-v1.mp4`). **v2 måste laddas upp som ny video** (en publicerad video kan inte få ny fil); den gamla (5rRZAtm72b0) är privat. Undertexter: `film/avsnitt-058.sv.srt` (Malins exakta repliker). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman, "5 min"; B-bild `thumbnail/miniatyr-strimma-b.png`, utan text `thumbnail/miniatyr-utan-text.png`). Ställ in **Ja, det är gjort för barn**.
+Kanal: **lilla kritan**. Fil: `film/avsnitt-058.mp4` (6:04,9, v2 slutrenderad i molnet 8 dec, efter feedbacken, `film/satt-ihop.sh`; v1 i iCloud som `avsnitt-058-v1.mp4`). **v2 måste laddas upp som ny video** (en publicerad video kan inte få ny fil); den gamla (5rRZAtm72b0) är privat. Undertexter: `film/avsnitt-058.sv.srt` (Malins exakta repliker). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman, "5 min"; B-bild `thumbnail/miniatyr-strimma-b.png`, utan text `thumbnail/miniatyr-utan-text.png`). Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång, som 020 Grisen badar: Malin berättar och pandan svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
@@ -35,13 +35,13 @@ En bilderbok i vaxkrita för de minsta, ungefär 1–3 år. Berättaren pratar m
 2:14 Bollen gungar på gunganden
 2:35 Rulla, rulla – i sandlådan!
 2:50 Bakom gunganden
-3:10 Kan du se var bollen är?
-3:43 Bollen fastnar i trädet
-4:10 Ett rött äpple
-4:33 Kritan ritar en hink
-5:05 Mums, äpplet!
-5:17 Pandan gungar
-5:41 Hej då, pandan!
+3:04 Kan du se var bollen är?
+3:37 Bollen fastnar i trädet
+4:03 Ett rött äpple
+4:29 Kritan ritar en hink
+5:01 Mums, äpplet!
+5:13 Pandan gungar
+5:37 Hej då, pandan!
 
 Lilla Kritan är tecknade sånger och berättelser i vaxkrita för små barn: en sak i taget och mycket upprepning.
 
