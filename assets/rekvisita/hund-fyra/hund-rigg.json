@@ -1,0 +1,87 @@
+{
+  "storlek": 1024,
+  "kropp": "cut/hund-body.png",
+  "lager": [
+    "svans",
+    "ben-1",
+    "ben-3",
+    "ben-2",
+    "ben-4",
+    "body",
+    "huvud"
+  ],
+  "delar": {
+    "huvud": {
+      "fil": "cut/hund-huvud.png",
+      "vridpunkt": [
+        342,
+        647
+      ]
+    },
+    "svans": {
+      "fil": "cut/hund-svans.png",
+      "vridpunkt": [
+        806,
+        531
+      ]
+    },
+    "ben-1": {
+      "fil": "cut/hund-ben-1.png",
+      "vridpunkt": [
+        748,
+        915
+      ]
+    },
+    "ben-3": {
+      "fil": "cut/hund-ben-3.png",
+      "vridpunkt": [
+        418,
+        915
+      ]
+    },
+    "ben-2": {
+      "fil": "cut/hund-ben-2.png",
+      "vridpunkt": [
+        650,
+        927
+      ]
+    },
+    "ben-4": {
+      "fil": "cut/hund-ben-4.png",
+      "vridpunkt": [
+        505,
+        927
+      ]
+    }
+  },
+  "oga": [
+    [
+      227,
+      491,
+      23
+    ],
+    [
+      365,
+      491,
+      23
+    ]
+  ],
+  "mun": [
+    296,
+    618,
+    62
+  ],
+  "kinder": [
+    [
+      194,
+      563,
+      27
+    ],
+    [
+      398,
+      563,
+      27
+    ]
+  ],
+  "kind_farg": "#EFA3A8"
+}
