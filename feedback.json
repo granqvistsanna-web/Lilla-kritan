@@ -18930,8 +18930,9 @@
   "sec": -1,
   "tags": [],
   "note": "remove this one",
-  "fixed": false,
+  "fixed": true,
   "at": 1796627493088,
-  "render": "2026-12-06 23:43 (A–Q en bokstav senare: när H sjungs lyser H; nu med sången (förra uppladdningen var stum) (--snabb))"
+  "render": "2026-12-06 23:43 (A–Q en bokstav senare: när H sjungs lyser H; nu med sången (förra uppladdningen var stum) (--snabb))",
+  "fixedAt": 1796714276740
  }
 }
