@@ -759,6 +759,9 @@ LJUD.unshift({ t: 0, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: 0.38, loop:
   { t: LEKMUSIK, fil: 'assets/ljud/musik/stada-radion-slinga.m4a', vol: 0.42, langd: LEKSLUT - LEKMUSIK, fade: 1.8, fadeIn: 1.0 },
   EN ? { t: MUSIK_DISCO, fil: 'assets/ljud/musik/disco-funkig.m4a', vol: 0.75, langd: 20.76, fade: 0.6, fadeIn: 0.12 }   // engelska: instrumentalen, tonas mjukt i sitt tvära slut
     : { t: MUSIK_DISCO, fil: SANG.fil, vol: SANG.vol, langd: SANG.langd, fade: SANG.fade, fadeIn: 0.12 });   // sången klipps inte ("B säger be" tonas ut efter sista raden, Sanna 2026-12-06)
+// Efter discomusiken ligger introts bädd kvar lågt under hej då och tonas ut med bilden, så slutet inte blir tyst (Sanna 2026-12-08, ABC D 4:09: "music can play on low on ending too and then fade out").
+{ const m = LJUD.find(c => c.t === MUSIK_DISCO && c.fil.includes('/musik/')), t0 = m.t + m.langd - 0.6;
+  LJUD.push({ t: t0, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: 0.2, loop: true, langd: DURATION - t0, fade: 2.2, fadeIn: 1.0 }); }
 const STRECK = [];   // alla streck i tidsordning, för kritan
 for (const s of Object.values(SAKER)) for (const x of s.streck) STRECK.push([s, x[0], ...s.T[x[0]], x[2]]);
 STRECK.sort((a, b) => a[2] - b[2]);
