@@ -119,6 +119,22 @@ Bakifrån och fram.
 | 43 | Halvbild, leoparden vinkar | Och hej då, leoparden! Vi ses! | `spinn-gullig-7` |
 | 44 | Kameran glider ut, korten fälls ner, leoparden först, pärmen slås igen (`SLUTET`) | – | `prassel-tyg`, `landa-mjuk`, musik E |
 
+## Fix 15 – byggt 2026-12-08 kväll
+
+Sannas tolv punkter på fix 13/14 (feedbacksidan). `film/forhandsvisning-075-fix15.mp4` (snabb). Koden före i sessionens scratchpad, förra scenfilmen i `scener/boken/aldre/boken-fix13.mp4`.
+
+- **0:49 mindre glitter:** kritans gnistor när kärran fylls 26 px (förut 44), en liten glimt på kärran och ingen på varje sak.
+- **1:29 ögonskuggan:** glad-bågen tonades halvvägs (jatteglad × 0,6) och pupillerna syntes som mörka skuggor. Nu är leopardens ögon antingen öppna eller bågar.
+- **1:34 "Kon äter hö." medan hon äter, in på höet:** kon tar fem bett (0,75 s mellan), kameran glider in på höet vid munnen (`hoNara`), och Malin säger *"Kon äter hö."* medan höet syns. Närbilden efteråt har bara *"Oj, du var hungrig!"*.
+- **1:41 kons mun** 18 px lägre (`MUNFIX`).
+- **2:33 äpplet rullar:** vrids som en riktig rullning (sträckan / radien), trycks ihop när det slår i marken och gungar när det stannar.
+- **2:46 leopardens fniss** (`spinn-fniss-2`) bytt mot `spinn-gullig-4b`.
+- **2:55 proppmätt gris:** glada stängda ögon (bågar), stort leende, puffad mage, lutar sig bakåt och andas djupt; kameran in på grisen (`grisMatt`), raden 1 s längre.
+- **4:40 hönans ansats:** skakar hela kroppen allt starkare, vingarna fladdrar, stjärten vippar, små hopp på stället; kameran skjuter in medan hon skakar (förut först på ägget).
+- **5:32 kycklingarna räknas:** *"Ett, två,"* (klippt ur replik 83 före "tre", ingen ny röst, `88-ett-tva`) och *"Tre små kycklingar!"*, ett klistermärke 1, 2, 3 över varje kyckling och ett skutt på sitt tal.
+- **6:06 leoparden äter inte äpplet:** rad 37 och 38 borta.
+- **6:11 djuren rör sig i slutet:** alla andas tydligare, hönan pickar i gräset, lammet tar några steg och betar, kon säger mu och grisen nöff och skuttar i helbilden (rad 39 är 2 s längre).
+
 ## Fix 8 – byggt 2026-12-08
 
 Sannas fyra nya punkter på Fix 7 (feedbacksidan). `film/forhandsvisning-075-fix8.mp4` (snabb). Koden före fix 8 i sessionens scratchpad.

@@ -61,3 +61,33 @@ ABC-sessionen sätter ihop alla tio filmer på nytt (ordning b c d e g h i j f a
 - Mät om längd, in och sångens slut för alla tio (skriptet stoppar annars på längden). A byter till `film('a')`, E:s `svans` tas bort.
 - **J:** klipp efter kritirisen, före filmens eget prenumerera-kort, annars kommer kortet två gånger.
 - Sänk slutnivån lite: provklippets topp är −1,4 dB, gränsen −1,5.
+
+## Ombygget 8/12: gissa mellan bokstäverna, pussel och A till Ö sist
+
+Sanna 2026-12-08: bygg om mixen med dagens A–J (alla omrenderade 8/12), och lägg till:
+
+1. **Gissa teckningen mellan bokstäverna** (16:9, `--liggande`, utan flagga). Saken börjar på bokstaven vi **nyss** lärt oss och finns inte i bokstavens film. Efter svaret och sagoraden kommer bokstavsmärket ("A!"), sedan Malin: *"Ankunge börjar på A!"* (ny rad per bokstav, **ingen** "A, a, ankunge", 6/12-regeln gäller). Ordning: A-filmen → kritövergång → gissa A → klossbytet → B-filmen.
+   | Efter | Sak | Finns |
+   |---|---|---|
+   | A | ankunge | ✓ Short |
+   | B | badanka | ✓ Short |
+   | C | cykelhjälm | ✓ Short |
+   | D | drake | ✓ Short |
+   | E | eka | ✓ Short |
+   | F | fisk (förslag) | bild `fisk-orange-v2` ✓, ny Short |
+   | G | giraff (förslag) | ny bild |
+   | H | helikopter (förslag) | bild `helikopter-gul` ✓, ny Short |
+   | I | isbjörn (förslag) | ny bild |
+   `MARKE_BOKSTAVER` har bara A–E: F–I behöver banor.
+2. **J** klipps som de andra (hej då flyttar till slutet).
+3. **Några bokstavspussel** efter J (format/pussel.md, 5 bitar). Vad pusslen föreställer: se frågan nedan.
+4. **074 A till Ö** sist (hela sången), sedan Malins hej då och prenumerera-kortet. 074 är inte klar (förhandsvisning 8/12); mixen väntar på den.
+
+Ny längd ca 53 min (42 + 9 × 30 s gissa + ca 3 min pussel + 2:46 sång).
+
+Sångslut ur `LJUD` 8/12 (sista dansljud före hej då; `x-hejda`/`p-hej-da-slut`): A 248,47 (hej då), B 244,88, C 237,96, D 246,95, E 245,24, F 253,92, G 254,00, H 273,75, I 251,53, J 282,36.
+
+**Beslut 8/12 (Sanna):** F–I = fisk, giraff, helikopter, isbjörn. Pusslen: tre pussel av kompisar ur filmerna (t.ex. apan, björnen, jordgubben), svaret *"En apa!"* och sedan bokstavsmärket som säger *"A!"*. Krediter för ElevenLabs v4 och två Flow-bilder (giraff, isbjörn) godkända; visa varje sak innan den går in.
+
+**Bygget 8/12:** `mix-abc-a-j/satt-ihop.py` är omskrivet. A–J med dagens filmer (längder och sångslut ovan; första bilderna B–J kollade, alla på den tomma klossen). Efter A–I: kritövergång (typ A klotter i bokstavens färg) in i `bokstaver/<ord>/<ord>-liggande-mix.mp4`, filmen till 1,1 s före slutet, sedan klossbytet ut till nästa bokstav. Efter J: kritövergång till `pussel/pussel-abc-mix.mp4`, kritövergång till 074 (`SANG` i skriptet: sätt filmen och `ut` när 074 är klar), prenumerera-kortet. Det som saknas hoppas över. `PROV=1` bygger bara A → ankungen → B till `prov-a-b.mp4`.
+Obs: i E, I och J tonas sången under Malins hej då; klippet vid hej då tar de sista 0,3–0,8 s av uttoningen (som i 5/12-bygget).

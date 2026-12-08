@@ -97,6 +97,8 @@ export const ROST = [
   ['85-har-far-du-ho', 1.79, 'Här får du lite hö, lammet.'],
   ['86-vad-vill-du-ha', 1.44, 'Vad vill du ha då?'],
   ['87-har-du-morot', 2.24, 'Har du en morot, leoparden?'],
+  // fix 15 (8/12, "count again" 5:32): "Ett, två," klippt ur 83 före "tre" (whisper), sedan 77 "Tre små kycklingar!", ingen ny röst
+  ['88-ett-tva', 0.95, 'Ett, två,'],
 ];
 export const N = id => ROST.findIndex(r => r[0].startsWith(id + '-')) + 1;
 export const L = id => ROST[N(id) - 1][1];
@@ -142,13 +144,13 @@ const vand = (id, till, text, kommentar, fore) => { const v0 = fore ? 0.3 + L(fo
 // fix 8 ("give just one apple and make appelskrutt"): grisen får ett äpple, tre bett, kvar blir skruttet i leopardens tass; hon tittar på det och släpper det.
 // fix 8 ("more time for reactions and more clear"): lammet. Leoparden håller fram höet ("Här får du lite hö, lammet."), lammet nosar och skakar på
 // huvudet, leoparden blir förvånad, "Vad vill du ha då?", lammet tittar mot moroten i kärran och bräker, "Har du en morot, leoparden?", hon nickar
-const VARVD = { '17': [{ mat: 'ho', i: 0, bett: 3 }], '22': [{ mat: 'apple', i: 3, bett: 3, skrutt: true }],
+const VARVD = { '17': [{ mat: 'ho', i: 0, bett: 5, mellan: 0.75 }], '22': [{ mat: 'apple', i: 3, bett: 3, skrutt: true }],
   '27': [{ mat: 'ho', i: 7, nej: true }, { mat: 'morot', i: 1, bett: 3 }] };
 export const VARV = Object.fromEntries(Object.entries(VARVD).map(([id, vs]) => { let c = 0.15;
   return [id, vs.map(v => { const o = { ...v, c, till: [c, c + 0.75], grip: c + 1.15, ta: [c + 0.75, c + 1.4], ga: [c + 1.45, c + 2.45], ner: c + 2.55 };
     if (v.nej) { o.m85 = c + 2.2; o.nos = o.m85 + L('85') + 0.15; o.skak = [o.nos + 0.35, o.nos + 1.25]; o.m86 = o.skak[1] + 0.8; o.titta = o.m86 + L('86') + 0.1;
       o.m87 = o.titta + 1.2; o.nick = o.m87 + L('87') + 0.1; o.slut = o.nick + 0.9; }
-    else { o.bett = [...Array(v.bett)].map((_, j) => c + 3.0 + 0.6 * j); o.upp = o.bett.at(-1) + 0.35; o.slut = o.upp + 0.25; if (v.skrutt) o.slapp = o.upp + 1.1; }
+    else { o.bett = [...Array(v.bett)].map((_, j) => c + 3.0 + (v.mellan || 0.6) * j); o.upp = o.bett.at(-1) + 0.35; o.slut = o.upp + 0.25; if (v.skrutt) o.slapp = o.upp + 1.1; }
     c = o.slut; return o; })]; }));
 const BETTLJUD = { ho: ['nom/nom-2', 'nom/nom-2', 'nom/nom-2'], apple: ['knaper-morot/knaper-morot-1', 'knaper-morot/knaper-morot-2', 'knaper-morot/knaper-morot-3'], morot: ['knaper-morot/knaper-morot-2', 'knaper-morot/knaper-morot-3', 'knaper-morot/knaper-morot-1'] };
 const MATNAMN = { ho: 'en tuss hö', apple: 'ett äpple', morot: 'en morot' };
@@ -156,10 +158,10 @@ const MATNAMN = { ho: 'en tuss hö', apple: 'ett äpple', morot: 'en morot' };
 const hungrig = (id, fraga, ljud, plats) => ({ id, d: 0.4 + L(fraga) + 1.3 + L('51') + GLES, plats, malin: [M(fraga, 0.4), M('51', 0.4 + L(fraga) + 1.3)],
   ljud: [[ljud, 0.4 + L(fraga) + 0.2, VOLD[ljud]]], bild: 'Djuret tittar på leoparden och svarar med sitt ljud, leoparden nickar mot kärran', ljudtext: ljud.split('/')[1], s: { vy: 'halv' } });
 // malin: [[replik, varv, s efter varvets första bett (eller efter varvets tid nyckel)]]; glad: djurets glada ljud efter sista bettet; nej: ljudet när djuret skakar på huvudet
-const mata = (id, glad, plats, malin, { nej, efter = [] } = {}) => { const V = VARV[id], sista = V.at(-1);
+const mata = (id, glad, plats, malin, { nej, efter = [], gladO = 0.3 } = {}) => { const V = VARV[id], sista = V.at(-1);
   return { id, d: sista.upp + 2.5, plats, malin: malin.map(([r, v, o, k]) => M(r, (k ? V[v][k] : V[v].nej ? V[v].skak[0] : V[v].bett[0]) + o)),
-    ljud: [...V.flatMap(v => v.nej ? [[nej, v.skak[0], VOLD[nej]]] : v.bett.flatMap((b, j) => [[BETTLJUD[v.mat][j], b - 0.05, 0.85], ['nom/nom-2', b + 0.1, 0.5]])),
-      [glad, sista.upp + 0.3], ...efter],
+    ljud: [...V.flatMap(v => v.nej ? [[nej, v.skak[0], VOLD[nej]]] : v.bett.flatMap((b, j) => [[BETTLJUD[v.mat][j % 3], b - 0.05, 0.85], ['nom/nom-2', b + 0.1, 0.5]])),
+      [glad, sista.upp + gladO], ...efter],
     bild: V.map(v => `Leoparden går till kärran och tar ${MATNAMN[v.mat]}, går till djuret och håller fram det. ` + (v.nej ? 'Djuret nosar och skakar på huvudet.' : `Djuret tar ${v.bett.length} bett.`)).join(' '),
     ljudtext: `knaper, nom, ${glad.split('/')[1]}`, s: { vy: 'mata' } }; };
 
@@ -182,6 +184,7 @@ const applen = (id, d, malin, fore, efter, bild) => { const a = AT[id];
 export const VARP = [['34', 3.4, '34', 4.3], ['34b', 1.7, '70', 2.6], ['34c', 2.4, '71', 3.3]];
 export const KLACK = { ordning: [1, 0, 2], nar: [['34g', 0.2, 1.1], ['34h', 0.2, 0.7], ['34h', 4.4, 4.9]], vicka: { '34d': [1.5, 1.9], '34f': [2.0], '34g': [0.2, 0.8], '34h': [0.2, 2.6, 3.4, 4.4] }, ut: 0.4 };
 const PIP = 0.3 + L('09') + 0.9;
+export const KR88 = 2.7, KR77 = KR88 + L('88') + 0.25, RAKNAK = [KR88 + 0.05, KR88 + 0.55, KR77 + 0.05];   // fix 15: kycklingarna räknas (orden i 88 och "Tre" i 77)
 // fix 7 ("improve eating apple holding"): leoparden går till kärrans sida, tar äpplet (ta, grip) och tar tre bett (s in i rad 38)
 export const LEO38 = { ta: [0.55, 1.0], grip: 0.85, bett: [1.6, 2.15, 2.7] };
 export const RAKNA3 = [0.05, 0.55, 1.07];   // fix 7: orden "ett", "två", "tre" i replik 83 (whisper), s in i repliken   // "Hör du?", 0,6 s tyst, pip-pip två gånger
@@ -234,8 +237,9 @@ export const RADER = [
     bild: 'Kon kliver fram bakom höstacken (benen lyfts i diagonala par), stannar, blinkar och nickar', ljudtext: 'pop, mu', s: { vy: 'djur', djur: 'upp' } },
   { id: '12', d: 1.6 + L('12') + 0.7 + L('51') + GLES, plats: 'Uppslag 2, kon och leoparden', malin: [M('12', 1.6), M('51', 1.6 + L('12') + 0.7)], ljud: [['mu/mu-3', 0.2, 0.8]],
     bild: 'Kon tittar på leoparden och öppnar munnen **först**, ett litet *mu*', ljudtext: 'mu mjukt', s: { vy: 'halv' } },
-  mata('17', 'mu/mu-4', 'Uppslag 2, leoparden matar kon', [['17', 0, 0.5]]),
-  { id: '18', d: 0.4 + L('18') + 1.3 + L('54') + GLES, plats: 'Uppslag 2, kon, närbild', malin: [M('18', 0.4), M('54', 0.4 + L('18') + 1.3)], ljud: [['mums/mums-8', 0.15, 0.8], ['mu/mu-4', 0.4 + L('18') + 0.2]],
+  // fix 15 ("add ko äter hö innan ko äter hö and zoom in on hö"): kameran in på höet vid munnen, och "Kon äter hö." medan hon äter (förut i närbilden efteråt, när höet var borta)
+  mata('17', 'mu/mu-4', 'Uppslag 2, leoparden matar kon', [['17', 0, 0.5], ['18', 0, 1.9]], { gladO: 0.25 }),
+  { id: '18', d: 0.4 + L('54') + GLES, plats: 'Uppslag 2, kon, närbild', malin: [M('54', 0.4)], ljud: [['mums/mums-8', 0.15, 0.8], ['mu/mu-2', 0.4 + L('54') + 0.2, 0.7]],
     bild: 'Kon tuggar klart', ljudtext: 'mums', s: { vy: 'nara', mat: '', lada: [1, 2, 3, 4, 5, 6, 7] } },
   vand('v2', 3, 'Bladet vänds, lerpölen och äppelträdet fälls upp när bladet har passerat', '47', '57'),
   // ---- uppslag 3: leran, grisen ----
@@ -254,10 +258,10 @@ export const RADER = [
     'Leoparden tittar upp i äppelträdet **först**, går dit och knuffar till stammen: trädet vickar, **ett** äpple faller och rullar till grisen, som äter'),
   applen('23d', 7.7, [M('66', 1.1)], [['noff/noff-3', 0.2], ['noff-glad/noff-glad-2', 1.1 + L('66') + 0.1]], [['noff-mums/noff-mums-1', 7.0]],
     'Grisen: *nöff!* Leoparden knuffar igen, **två** äpplen faller. Grisen äter'),
-  { ...applen('23e', 9.0, [M('67', 1.0), M('68', 4.7)], [['noff/noff-5', 0.2], ['noff-glad/noff-glad-2', 1.0 + L('67') + 0.1], ['prassel-lov/prassel-lov-1', AT['23e'].knuff + 0.5, 0.7]], [['spinn-fniss/spinn-fniss-2', 4.3]],
+  { ...applen('23e', 9.0, [M('67', 1.0), M('68', 4.7)], [['noff/noff-5', 0.2], ['noff-glad/noff-glad-2', 1.0 + L('67') + 0.1], ['prassel-lov/prassel-lov-1', AT['23e'].knuff + 0.5, 0.7]], [['spinn-gullig/spinn-gullig-4b', 4.3]],
     'Grisen skuttar. Leoparden hukar djupt och knuffar: **många** äpplen regnar ner, ett studsar mjukt på grisens rygg. Grisen äter, leoparden fnissar och går tillbaka'), ljudtext: 'prassel-lov, apple-studs × 5, spinn-fniss' },
   // fix 7 ("reduce closeups stills", "clip scene"): ingen närbild; "Nu är grisen proppmätt!" i trädets bild, sedan direkt till sidvändningen
-  { id: '23f', d: 0.4 + L('69') + 1.6, plats: 'Uppslag 3, grisen och trädet', malin: [M('69', 0.4)], ljud: [['noff-mums/noff-mums-1', 0.4 + L('69') + 0.05, 0.8]],
+  { id: '23f', d: 0.4 + L('69') + 2.6, plats: 'Uppslag 3, grisen och trädet', malin: [M('69', 0.4)], ljud: [['noff-mums/noff-mums-1', 0.4 + L('69') + 0.05, 0.8]],
     bild: 'Grisen bland äppelskrutten, rund om magen, suckar nöjt', ljudtext: 'noff-mums', s: { vy: 'trad' } },
   vand('v3', 4, 'Bladet vänds, hagen med staket och grind fälls upp', '48', '58'),
   // ---- uppslag 4: ängen, lammet ----
@@ -304,19 +308,19 @@ export const RADER = [
   { id: '34h', d: 5.3 + L('76') + 0.6 + L('84') + 1.0, plats: 'Uppslag 5, äggen, detaljbild', malin: [M('75', 1.1), M('76', 5.3), M('84', 5.3 + L('76') + 0.6)],   // fix 7: "åh vad söta" 
     ljud: [['knack-is/knack-is-2', 0.2], ['pop/pop-3', 0.7, 0.6], ['pip/pip-1', 0.85], ['knack/knack-1', 2.6, 0.8], ['knack/knack-2', 3.4, 0.8], ['knack-is/knack-is-1', 4.4], ['pop/pop-4', 4.9, 0.6], ['pip/pip-1', 5.05]],
     bild: 'Ägg två: vickar, knak, upp. Ägg tre: vickar, stannar, vickar igen (längst väntan), knak, upp', ljudtext: 'knack-is × 2, knack × 2, pop × 2, pip × 2', s: {} },
-  { id: '34i', d: 1.4 + L('77') + GLES, plats: 'Uppslag 5, hönan och kycklingarna', malin: [M('77', 1.4)], ljud: [['kluck/kluck-2', 0.3], ...[0.5, 0.8, 1.1, 1.4 + L('77') + 0.2, 1.4 + L('77') + 0.6].map(o => ['pip/pip-1', o, 0.7])],
-    bild: 'Kycklingarna hoppar ur skalen och trippar till hönan, som kluckar', ljudtext: 'kluck, pip × 5', s: { vy: 'djur' } },
+  // fix 15 ("count again"): när kycklingarna har kommit fram räknar Malin dem, ett klistermärke 1, 2, 3 på varje ord (RAKNAK, s in i raden)
+  { id: '34i', d: KR77 + L('77') + GLES, plats: 'Uppslag 5, hönan och kycklingarna', malin: [M('88', KR88), M('77', KR77)],
+    ljud: [['kluck/kluck-2', 0.3], ...[0.5, 0.8, 1.1, KR77 + L('77') + 0.2, KR77 + L('77') + 0.6].map(o => ['pip/pip-1', o, 0.7]), ...RAKNAK.map(o => ['pop/pop-1', o, 0.4])],
+    bild: 'Kycklingarna hoppar ur skalen och trippar till hönan, som kluckar. Malin räknar dem: ett klistermärke 1, 2, 3 på varje ord, kycklingen skuttar till', ljudtext: 'kluck, pip × 5, pop × 3', s: { vy: 'djur' } },
   vand('v5', 6, 'Bladet vänds tillbaka till gården: ladugården och alla fyra djuren fälls upp', '50', '60'),
   // ---- uppslag 6: gården igen ----
   // fix 6 (förbättring 2): ingen räkning här, äggen är filmens räkning. Djuren gör ett litet hopp i tur och ordning och säger sitt ljud
   { id: '35', d: HOPP6[3] + 1.0 + GLES, plats: 'Uppslag 6, helbild', malin: [M('78', 0.4)], ljud: [['mu/mu-2', HOPP6[0] + 0.1, 0.9], ['noff/noff-2', HOPP6[1] + 0.1, 0.6], ['ba/ba-7', HOPP6[2] + 0.1, 0.45], ['kluck/kluck-4', HOPP6[3] + 0.1, 0.7]],
     bild: 'Alla fyra djuren (kycklingarna kommer först på "fin dag"). Ett i taget gör ett litet glatt hopp och säger sitt ljud', ljudtext: 'mu, nöff, bää, kluck', s: { vy: 'alla', vand: false, lad: 'ja', siffror: 0, lada: [2, 4, 5, 6, 7] } },
   { id: '36', d: 0.4 + L('36') + GLES, plats: 'Uppslag 6, helbild', malin: [M('36', 0.4)], ljud: [['mu/mu-2', 0.4 + L('36') + 0.2, 0.6], ['pip/pip-1', 0.4 + L('36') + 0.9, 0.4]], bild: 'Alla djuren och leoparden, solen och ladugården', ljudtext: '–', s: { siffror: 0, vy: 'uppslag' } },
-  { id: '37', d: 0.6 + L('37') + 1.4 + GLES, plats: 'Uppslag 6, leoparden, halvbild', malin: [M('37', 0.6)], ljud: [['spinn-gullig/spinn-gullig-5b', 0.6 + L('37') + 0.3]],
-    bild: 'Leoparden tittar på det sista äpplet. *Pausen:* nick, spinn', ljudtext: 'spinn-gullig-5b', s: { vy: 'leo6' } },
-  { id: '38', d: 1.6 + L('38') + GLES, plats: 'Uppslag 6, leoparden äter', malin: [M('38', 1.6)], ljud: [...LEO38.bett.flatMap((b, i) => [[`knaper-morot/knaper-morot-${i + 1}`, b - 0.05, 0.7], ['nom/nom-2', b + 0.1, 0.5]]), ['spinn-fniss/spinn-fniss-1', 1.6 + L('38') + 0.3]],
-    bild: 'Leoparden tar äpplet och tuggar, öronen vickar', ljudtext: 'nom × 2, spinn-fniss', s: { mat: 'apple', lada: [2, 5, 6, 7] } },
-  { id: '39', d: 0.4 + L('39') + 0.6, plats: 'Uppslag 6, kameran glider ut', malin: [M('39', 0.4)], bild: 'Kameran glider ut till hela uppslaget', ljudtext: '–', s: { vy: 'uppslag', mat: '' } },
+  // fix 15 ("can animals move a bit not just stand still"): helbilden lite längre, kon säger mu och grisen nöff, hönan pickar, lammet betar
+  { id: '39', d: 0.4 + L('39') + 2.6, plats: 'Uppslag 6, kameran glider ut', malin: [M('39', 0.4)], ljud: [['mu/mu-2', 0.4 + L('39') + 0.35, 0.7], ['noff/noff-3', 0.4 + L('39') + 1.6, 0.55]],
+    bild: 'Kameran glider ut till hela uppslaget. Kon säger mu, grisen nöff, hönan pickar i gräset, lammet betar', ljudtext: 'mu, noff', s: { vy: 'uppslag', mat: '' } },
   { id: '40', d: 0.3 + L('40') + 0.6, plats: 'Uppslag 6, ladugården', malin: [M('40', 0.3)], ljud: [['glimt/glimt-1', 0.1]], bild: 'Ladugården, glimt', ljudtext: 'glimt', s: { vy: 'lad' } },
   { id: '41', d: 0.3 + L('41') + 0.6, plats: 'Uppslag 6, kon och grisen', malin: [M('41', 0.3)], ljud: [['mu/mu-1', 0.3 + 1.0, 0.5], ['noff/noff-2', 0.3 + L('41'), 0.5]],
     bild: 'Kon och grisen, var sin nick', ljudtext: 'mu, noff', s: { vy: 'hej-ko-gris' } },

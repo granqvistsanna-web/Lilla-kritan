@@ -164,6 +164,33 @@ NYA = [
                   (1, 'vanten-prickar', '[curious] Vita prickar.'), (3, 'vanten-kant', '[curious] En vit kant.'),
                   (0, 'vanten-tumme', '[happy] En tumme!')],
          svar=('en-vante', '[happy] En vante!'), levande='studsa', ljud='klapp'),
+    # ---------- ABC-mixen A–J (2026-12-08): kompisar ur ABC-filmerna, sedan bokstavsmärket ----------
+    # Bilderna: riggarna (uttryck.html ?bara=glad) via verktyg/figur-png.mjs, markskuggan bortklippt.
+    # bokstav: märket (verktyg/klistermarke.js) landar efter svaret och säger bokstaven med ABC:s bokstavsröst.
+    dict(namn='apan', bild=B + 'apa.png', bg=(246, 228, 170), hojd=1.0, yfast=0.5,
+         snitt=dict(y=0.42, topp=0.56, botten=(0.35, 0.68), agare=dict(topp=1, h1=1, h2=1)),   # h1: munnen hör till högra halvan av ansiktet; h2: högra örat stannar uppe
+         # 3: magen och fötterna (brunt)  2: vänstra armen  0: vänstra örat, ansiktet och munnen  1: högra ögat och örat  4: svansen (avgör)
+         ordning=[(3, 'kaninen-brunt', '[curious] Något brunt.'), (2, 'kaninen-tass', '[curious] En liten tass.'),
+                  (0, 'grisen-ora', '[curious] Ett öra.'), (1, 'kaninen-oga', '[curious] Ett litet öga.'),
+                  (4, 'apan-svans', '[happy] En lång svans som snurrar!')],
+         svar=('en-apa', '[happy] En apa!'), levande='skutta', ljud='hej-babbel',
+         bokstav=('A', 'assets/ljud/roster/alfabet/abc-a-recept-3/a-ja.m4a')),
+    dict(namn='bjornen', bild=B + 'bjorn.png', bg=(200, 222, 246), hojd=1.0, yfast=0.5,
+         snitt=dict(y=0.45, topp=0.44, botten=(0.33, 0.67), agare=dict(topp=0, h0=2, h1=1)),   # topp: knoppen mellan ögonen; h0: armen i bit 2; h1: nosen stannar uppe
+         # 3: vita magen och benen  2: vänstra armen (brunt)  4: högra armen  0: vänstra örat  1: högra örat, ögat och nosen (avgör)
+         ordning=[(3, 'kon-vitt', '[curious] Något vitt.'), (2, 'hunden-brunt', '[curious] Något brunt.'),
+                  (4, 'hunden-tass', '[curious] En tass.'), (0, 'bjornen-ora', '[curious] Ett runt öra.'),
+                  (1, 'bjornen-oron', '[happy] Två runda öron!')],
+         svar=('en-bjorn', '[happy] En björn!'), levande='skutta', ljud='brum-glad',
+         bokstav=('B', 'assets/ljud/roster/alfabet/abc-b-recept-3/x-ja.m4a')),
+    dict(namn='jordgubben', bild=B + 'jordgubbe.png', bg=(222, 208, 238), hojd=1.0, yfast=0.5,
+         snitt=dict(y=0.25, topp=0.64, botten=(0.36, 0.64)),
+         # 1: högra axeln (rött)  2: vänstra sidan med prickar  4: högra sidan  3: ansiktet  0: bladen (avgör)
+         ordning=[(1, 'bilen-rott', '[curious] Något rött.'), (2, 'jordgubben-prickar', '[curious] Små gula prickar.'),
+                  (4, 'applet-rott-runt', '[curious] Rött och runt …'), (3, 'pepparkakan-ansikte', '[excited] Ett glatt ansikte!'),
+                  (0, 'jordgubben-blad', '[happy] Gröna blad!')],
+         svar=('en-jordgubbe', '[happy] En jordgubbe!'), levande='skutta', ljud='fniss',
+         bokstav=('J', 'assets/ljud/roster/alfabet/abc-j-recept-3/x-ja.m4a')),
 ]
 
 FILMER = {
@@ -174,6 +201,7 @@ FILMER = {
     'pussel-mix-6': ['badankan', 'paraplyet', 'tandborsten'],   # Mix 6, nya pussel (Sanna 2026-11-28)
     'pussel-mix-6b': ['vattenkannan', 'glassen', 'vanten'],   # Mix 6, andra pusselstunden
     'pussel-lucka-13': ['pepparkakan', 'tomten', 'kalken'],
+    'pussel-abc-mix': ['apan', 'bjornen', 'jordgubben'],   # ABC-mixen A–J, efter J (2026-12-08)
     'pussel-lucka-10': ['julgranen', 'snogubben', 'julklappen'],   # julkalenderns lucka 10 (Sanna 2026-11-19: ett till julpussel)   # julkalenderns lucka 13 (Sanna 2026-11-17: tre pussel i stället för Lucia)
 }
 

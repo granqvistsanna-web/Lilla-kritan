@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen I – isbjörn</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script src="/verktyg/klistermarke.js"></script>
+<script>
+// Bokstäverna, I (ABC-mixen A–J, 2026-12-08): en vit isbjörn från sidan, nosen åt höger. Först en stor vit kropp på fyra
+// tjocka ben (ett får? en gris?), och frågan kommer före huvudet med de runda öronen och den svarta nosen. Bilden spåras
+// från teckningen (rigg/, FLOD=1 för vita djur), utan öga. Efter sagoraden kommer I-märket och Malins rad (bara i mixen).
+// Sist lunkar isbjörnen ut åt höger.
+const { spiral, sick, FARG: F } = gissa;
+const VIT = '#F1ECE2';
+gissa.kor({
+  rost: 4, svar: 'En isbjörn!', saga: 'Isbjörnen säger brum.', lat: 'brum-gullig', latText: 'Brumm', fragaFore: 'huvud',
+  bokstav: { tecken: 'I', rad: 'Isbjörn börjar på I!', ljud: 'assets/ljud/roster/alfabet/abc-i-recept-3/x-glad.m4a' },
+  liv: { typ: 'ga', ben: [['ben1', 'ben3'], ['ben2', 'ben4']], ljud: 'tass', takt: 1.9, studs: 5, vagga: 2, sek: 4 },
+  streck: [
+    ['kropp', 'M300 980 C300 880 400 830 560 830 C700 830 790 870 800 950 C810 1030 760 1080 640 1085 L420 1085 C340 1080 300 1040 300 980 Z', F.svart, 16, 1.4],
+    ['vitt', sick(290, 812, 820, 1095, 16), VIT, 30, 1.0, 'kropp'],
+    ['ben1', 'M365 1060 L363 1240', F.svart, 18, 0.3],
+    ['ben2', 'M445 1078 L447 1240', F.svart, 18, 0.3],
+    ['ben3', 'M640 1078 L640 1240', F.svart, 18, 0.3],
+    ['ben4', 'M722 1058 L727 1240', F.svart, 18, 0.3],
+    ['svans', 'M304 948 C282 942 276 966 298 976', F.svart, 10, 0.2],
+    ['huvud', 'M760 880 C760 830 810 800 870 805 C930 810 975 845 975 890 C975 935 930 960 870 958 C810 955 760 930 760 880 Z', F.svart, 14, 0.8],
+    ['huvudvitt', sick(750, 985, 795, 968, 14), VIT, 26, 0.4, 'huvud'],
+    ['ora', 'M792 830 C772 800 805 782 822 808', F.svart, 10, 0.2],
+    ['nos', spiral(966, 886, 12, 1.6), F.svart, 10, 0.15],
+    ['oga', spiral(892, 862, 8, 1.6), F.svart, 10, 0.15],
+  ],
+});
+</script>

@@ -139,6 +139,10 @@ async function kor(g) {
   // 16:9: halva bildbredden i teckningens ruta, jämfört med stående (540 px); vägarna ut ur bild sträcks lika mycket
   const [VW, VH] = LIGG ? [1920, 1080] : [1080, 1920], BRED = LIGG ? 960 / LIGG_SKALA / 540 : 1;
   const MIX = q.has('mix'), HEJ = !MIX || q.has('sist');   // mix: ingen intro-replik, "Hej då" bara i sista Shorten
+  // bokstav.mix: märket bara i mixen (D och E har inget i sina Shorts); bokstav.rad: Malins "Ankunge börjar på A!" efter märket,
+  // bara i mixen (ABC-mixen A–J, 2026-12-08), filen <short>/rad.m4a. Shortsen renderas som förut
+  if (g.bokstav?.mix && !MIX) delete g.bokstav;
+  const RAD = MIX && g.bokstav?.rad;
   const N = !MIX && g.lucka;   // julkalendern: dagens lucka (inte i mixarna, som saknar intro)
   const EN = q.has('en');   // ?en (render.mjs --en): engelska repliker ur roster/en/ och <short>/en/, texterna ur g.en
   if (EN) Object.assign(g, g.en);
@@ -212,7 +216,9 @@ async function kor(g) {
   const dBok = g.bokstav ? await langd(g.bokstav.ljud, 0.7) : 0, efterSaga = (g.saga ? T.saga + dSaga : T.saga) + 0.5;
   T.bokstav = efterSaga - 0.1;   // märket landar tomt; kritan flyger dit (0,5 s) och ritar bokstaven (RITB), och sedan säger den sin bokstav
   T.bokRit = [T.bokstav + 0.5, T.bokstav + 0.5 + RITB]; T.bokSag = T.bokRit[1] + 0.15;
-  T.lat = g.bokstav ? T.bokSag + dBok + 0.5 : efterSaga;
+  const dRad = RAD ? await langd(`${rmapp}rad.m4a`, 1.6) : 0;
+  if (RAD) T.rad = T.bokSag + dBok + 0.4;
+  T.lat = RAD ? T.rad + dRad + 0.5 : g.bokstav ? T.bokSag + dBok + 0.5 : efterSaga;
   T.liv = [T.lat + 0.5, T.lat + 0.5 + (BANA.at(-1)?.t1 ?? g.liv?.sek ?? 3.5)];
   T.ut = g.liv ? [T.liv[1], T.liv[1] + (['gunga', 'yra', 'glida', 'blinka'].includes(g.liv.typ) ? 1 : 0)] : [T.lat + 1.5, T.lat + 2.5];   // det som stannar i bild tonar bort
   T.hejda = T.ut[1] - 0.8;   // "Hej då!" medan saken försvinner
@@ -245,6 +251,8 @@ async function kor(g) {
     const im = el('image', { href: '/' + fil, width: 1024, height: 1024 }, bildG);
     if (fil !== B.fil) bildHjul.find(h => h[1] === fil).push(im);
   }
+  // liv.rotor [x, y, halv bredd] i bildens px: helikopterns huvudrotor från sidan, en grå list som blir smal och bred när den snurrar
+  const rotorG = g.liv?.rotor && B && el('rect', { fill: '#8F9198', height: 20, rx: 10 }, bildG);
   const ogon = (B?.oga ? Array.isArray(B.oga[0]) ? B.oga : [B.oga] : []).map(([cx, cy, r, fill = '#2B2523']) =>
     [r, el('ellipse', { cx, cy, rx: r, ry: r, fill }, bildG)]);
   let skugga;   // mjuk: en svag skugga på papperet under saken, från svaret
@@ -382,6 +390,12 @@ async function kor(g) {
       const f = (tt * 4) % 1, slag = f < 0.6 ? f / 0.6 : 1 - (f - 0.6) / 0.4;
       return { dx: r * dx, dy: -0.5 * upp, vrid: -12 * r * clamp(upp / 250), ben: 0, sving: L.flax ? L.flax * inUt(slag) * clamp(tt / 0.3) : 0 };
     }
+    // lyfta (helikoptern, 2026-12-08): rotorn (liv.rotor, ritas i kod) varvar upp, den lyfter rakt upp och svävar en stund,
+    // och flyger sedan ut uppe till höger med nosen lite nedåt
+    if (L.typ === 'lyfta') {
+      const tt = t - T.liv[0], upp = inUt(clamp((tt - 0.8) / 1.2)), ut = clamp((tt - 2.2) / ((L.sek ?? 4.4) - 2.2)) ** 2, sv = clamp(tt - 0.8);
+      return { dx: r * 1400 * BRED * ut, dy: -150 * upp - 700 * ut + 8 * Math.sin(tt * 5) * sv, vrid: 7 * r * clamp(ut * 6) + 1.5 * Math.sin(tt * 3.1) * sv, ben: 0 };
+    }
     // drake: dansar i vinden (lutar fram och tillbaka kring snörets fäste nedtill), stiger och seglar ut uppe till höger
     if (L.typ === 'drake') {
       const tt = t - T.liv[0], ut = inUt(clamp((k - 0.3) / 0.7));
@@ -490,6 +504,11 @@ async function kor(g) {
       vax.style.opacity = g.mjuk ? 1 - del([T.svar + 0.35, T.svar + 0.6], t) : 1 - b; bildG.setAttribute('opacity', b);
       for (const [i, [x, y], , im] of bildBen.flat()) im.setAttribute('transform', `rotate(${(i ? -L.ben : L.ben).toFixed(2)} ${x} ${y})`);
       const f = ((t - T.svar) % 3 + 3) % 3, slut = f > 1.2 && f < 1.35 ? Math.abs(Math.cos(Math.PI * (f - 1.2) / 0.15)) : 1;
+      if (rotorG) {   // varvar upp på 0,8 s (vinkeln växer med tiden i kvadrat), sedan jämnt fort
+        const [rx, ry, hw] = g.liv.rotor, u = Math.max(0, t - T.liv[0]), v = u < 0.8 ? 14 * u * u : 8.96 + 22.4 * (u - 0.8);
+        const w = hw * Math.max(0.08, Math.abs(Math.cos(v)));
+        rotorG.setAttribute('x', (rx - w).toFixed(1)); rotorG.setAttribute('y', ry - 10); rotorG.setAttribute('width', (2 * w).toFixed(1));
+      }
       for (const [r, e] of ogon) e.setAttribute('ry', (r * Math.max(0.12, slut)).toFixed(1));   // blinkar var tredje sekund (0,15 s)
       for (const [[x, y], fil, r, im] of bildHjul) im.setAttribute('transform',
         `rotate(${(fil === B.sving?.[0] ? L.sving ?? 0 : L.dx / r * 180 / Math.PI).toFixed(1)} ${x} ${y})`);
@@ -527,6 +546,7 @@ async function kor(g) {
     { t: T.svar, fil: `${rmapp}svar.m4a`, vol: 2.5, tal: g.svar },
     ...(g.saga ? [{ t: T.saga, fil: `${rmapp}saga.m4a`, vol: 2.5, tal: g.saga }] : []),
     ...(g.bokstav ? [{ t: T.bokstav, fil: effekt('pop'), vol: 0.6 }, { t: T.bokSag, fil: g.bokstav.ljud, vol: 2.5, tal: g.bokstav.tecken }] : []),
+    ...(RAD ? [{ t: T.rad, fil: `${rmapp}rad.m4a`, vol: 2.5, tal: g.bokstav.rad }] : []),
     { t: T.lat, fil: effekt(g.lat), vol: 1.5, tal: g.latText },
     ...(FL ? [{ t: T.flagga[0], fil: effekt('pop'), vol: 0.6 }, { t: T.flagga[0] + 0.2, fil: effekt('sus'), vol: 0.8, fade: 0.6, langd: 2.8 }] : []),
     ...(g.liv?.typ === 'skuttaut' ? Array.from({ length: (g.liv.hopp ?? 5) - 1 }, (_, i) => ({   // varje skutt, svagare ju längre bort

@@ -3,6 +3,8 @@
 <title>Gissa teckningen E – eka</title>
 <script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
 <script src="/verktyg/kant.js"></script>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script src="/verktyg/klistermarke.js"></script>
 <script>
 // Bokstäverna, E: en brun eka (roddbåt) på vattnet, fören åt höger. Först en blå våg och ett brunt skrov (en skål?), och
 // frågan kommer före de två årorna. Ritad i bildens px (gissa.ruta), så att teckningen har samma form som bilden: lågt
@@ -12,6 +14,8 @@ const { sick, ruta, FARG: F } = gissa;
 const R = ruta(1024, 1024, [125, 355, 912, 733]);
 gissa.kor({
   rost: 5, svar: 'En eka!', saga: 'Ekan guppar på vattnet.', lat: 'plask', latText: 'Plask', fragaFore: 'ara1',
+  // ABC-mixen A–J (2026-12-08): märket och Malins rad bara i mixen (?mix); Shorten är som förut, utan märke
+  bokstav: { tecken: 'E', rad: 'Eka börjar på E!', mix: true, ljud: 'assets/ljud/roster/alfabet/abc-e-recept-3-v2/x-glad.m4a' },
   bild: { fil: 'assets/rekvisita/eka-brun/cut/eka-brun.png', x: R.x, y: R.y, skala: R.skala },
   liv: { typ: 'flyta', ljud: 'vagor', bana: [[1.8, 0], [3, 1100]] },
   streck: [

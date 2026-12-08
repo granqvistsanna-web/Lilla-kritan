@@ -3,6 +3,8 @@
 <title>Gissa teckningen D – drake</title>
 <script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
 <script src="/verktyg/kant.js"></script>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script src="/verktyg/klistermarke.js"></script>
 <script>
 // Bokstäverna, D: en röd pappersdrake. Först en röd romb med ett kors (ett fönster? en ruta?), och frågan kommer före svansen
 // med de två blå rosetterna. Ritad i bildens px (gissa.ruta), så att teckningen har samma form som bilden. Sist dansar draken
@@ -11,6 +13,8 @@ const { sick, ruta, FARG: F } = gissa;
 const R = ruta(1024, 1024, [392, 269, 632, 757], 600);
 gissa.kor({
   rost: 4, svar: 'En drake!', saga: 'Draken flyger.', lat: 'sus', latText: 'Sus', fragaFore: 'svans',
+  // ABC-mixen A–J (2026-12-08): märket och Malins rad bara i mixen (?mix); Shorten är som förut, utan märke
+  bokstav: { tecken: 'D', rad: 'Drake börjar på D!', mix: true, ljud: 'assets/ljud/roster/alfabet/abc-d-recept-3/x-glad.m4a' },
   bild: { fil: 'assets/rekvisita/drake-rod/cut/drake-rod.png', x: R.x, y: R.y, skala: R.skala },
   liv: { typ: 'drake', ljud: 'sus', sek: 4.2 },
   streck: [

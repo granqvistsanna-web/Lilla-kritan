@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen F – fisk</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script src="/verktyg/klistermarke.js"></script>
+<script>
+// Bokstäverna, F (ABC-mixen A–J, 2026-12-08): en orange fisk från sidan, nosen åt höger. Ritad på bilden fisk-orange-v2
+// (gissa.ruta). Först en rund orange kropp (en boll? ett ägg?) med två ljusa ränder och fenor, och frågan kommer före
+// stjärtfenan. Efter sagoraden kommer F-märket och Malins rad (bara i mixen). Sist simmar fisken ut åt höger.
+const { spiral, sick, ruta, FARG: F } = gissa;
+const R = ruta(756, 574, [9, 8, 748, 565]);
+gissa.kor({
+  rost: 1, svar: 'En fisk!', saga: 'Fisken simmar.', lat: 'blubb', latText: 'Blubb blubb', fragaFore: 'stjart',
+  bokstav: { tecken: 'F', rad: 'Fisk börjar på F!', ljud: 'assets/ljud/roster/alfabet/abc-f-recept-3/x-glad.m4a' },
+  bild: { fil: 'assets/rekvisita/fisk-orange-v2/cut/fisk-orange-v2.png', x: R.x, y: R.y, skala: R.skala, oga: [...R.i1024(645, 245), 13] },
+  liv: { typ: 'flyta', ljud: 'simma', bana: [[1.4, 0], [3, 1100]] },
+  streck: [
+    ['kropp', R.pa('M172 290 C178 180 300 100 470 92 C620 88 720 170 742 290 C735 400 640 480 480 490 C320 495 182 420 172 290 Z'), F.svart, 16, 1.4],
+    ['orange', R.pa(sick(160, 752, 82, 500, R.steg)), '#F2A23C', 30, 1.0, 'kropp'],
+    ['rand1', R.pa('M345 118 C318 210 314 340 352 470'), '#F5E6C8', 16, 0.35],
+    ['rand2', R.pa('M535 104 C496 210 492 345 535 478'), '#F5E6C8', 16, 0.35],
+    ['fena', R.pa('M345 100 C335 42 380 20 440 22 C482 26 505 55 515 82'), F.svart, 12, 0.4],
+    ['fena2', R.pa('M410 490 C390 512 386 540 420 548 C460 552 490 522 500 492'), F.svart, 12, 0.35],
+    ['stjart', R.pa('M172 235 L45 145 C22 230 22 370 45 455 L172 360 Z'), F.svart, 14, 0.7],
+    ['stjartfarg', R.pa(sick(20, 178, 140, 462, R.steg)), '#E8722A', 26, 0.5, 'stjart'],
+    ['oga', spiral(...R.P(645, 245), 11, 1.6), F.svart, 10, 0.15],
+  ],
+});
+</script>
