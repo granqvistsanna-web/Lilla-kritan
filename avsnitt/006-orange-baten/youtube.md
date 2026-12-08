@@ -1,5 +1,43 @@
 # YouTube – Avsnitt 006 Orangea sången
 
+## v2 (art direction v2, godkänd 28/11, uppladdad 8 dec 2026)
+
+**Offentlig sedan 2026-12-08:** https://youtu.be/9jhJowykD1U. v1 är satt till Privat. Shortsen Vem kan hjälpa? och Danspaus! länkar nu hit ("Hela avsnittet").
+
+Fil: `v2/film/avsnitt-006-v2.mp4` (3:48, 1920×1080). Miniatyr: `v2/thumbnail/miniatyr-strimma.png` (färgstrimman, "4 min", samma hjälte som engelska v2, raden `006-v2-en` i `verktyg/miniatyr.html`). Ersätter v1 (https://youtu.be/EMhD7juFARg), som sätts som Privat. Titel, spellistor, språk, kategori och gjort för barn återanvänds från v1.
+
+Kapitlen är sångtiden i `rader.txt` + 9,0 s (v2:s intro), avrundat nedåt, minst 10 s per kapitel. Kritan ritar står på 0:10 i stället för 0:09 så att första kapitlet blir 10 s; fiskens kapitel börjar på "Vad är orange?" (1:14) så att fågeln får 14 s.
+
+```
+Tut-tut! Dinon kör sin orange båt och letar efter saker som är orange. Fisken är orange, fågeln är orange, västen och flaggan – och apelsinen! Men plask, apelsinen flyter bort. Vem kan hjälpa? Ankan hoppar i och simmar efter den, och sedan delar de en halva var. Till sist blir det danspaus med alla kompisar.
+
+En glad sång med enkla bilder för de minsta, ungefär 1–3 år. Ropa "Orange!" i ekot, titta efter något orange, plaska, klappa och dansa med!
+
+0:00 lilla kritan
+0:10 Kritan ritar en orange båt
+0:39 Dinon kör sin orange båt
+1:01 Orange! Orange!
+1:14 Fisken är orange
+1:28 Fågeln är orange – vad mer?
+1:45 Orange! Orange! igen
+1:59 Apelsinen är orange
+2:18 Oj, plask! Vem kan hjälpa?
+2:36 Ankan hoppar i
+2:50 Danspaus!
+3:19 Orange är bästa färgen
+3:32 Hej då!
+
+lilla kritan är tecknade sånger i vaxkrita för små barn: en sak i taget och mycket upprepning.
+
+Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berättelser för de minsta.
+
+#barnsång #barnvisor #lillakritan
+```
+
+Taggar: samma som v1 nedan.
+
+## v1 (publicerad november 2026)
+
 Fil: `film/avsnitt-006.mp4` (3:48, slutklippet med rörelsepolishen 6 nov). Miniatyr: `thumbnail/miniatyr.png` (1280×720), utan text: `thumbnail/miniatyr-utan-text.png`. Ställ in **Ja, det är gjort för barn**.
 
 ## Titel
@@ -49,7 +87,7 @@ barnsång, barnsånger, barnvisor, sånger för barn, svenska barnsånger, färg
 
 ## Shorts
 
-Kvadratiska (1080×1080, en 4:3-bild ur avsnittet med en suddig kant ovanför och under; YouTube räknar kvadratiskt som Shorts), i `shorts/` (mp4 utanför git, SRT i git), med undertexter som SRT bredvid. Titel och beskrivning efter `produktion/youtube/shorts-plan.md`; avsnittet ligger på https://youtu.be/EMhD7juFARg.
+Kvadratiska (1080×1080, en 4:3-bild ur avsnittet med en suddig kant ovanför och under; YouTube räknar kvadratiskt som Shorts), i `shorts/` (mp4 utanför git, SRT i git), med undertexter som SRT bredvid. Titel och beskrivning efter `produktion/youtube/shorts-plan.md`; avsnittet ligger på https://youtu.be/9jhJowykD1U (v2; v1 EMhD7juFARg är privat sedan 8 dec).
 
 **Uppladdade 5 dec 2026 (schemalagda, Korta klipp och Färgsånger, gjort för barn, svenska undertexter publicerade):** Vem kan hjälpa? 14 dec 2026 12:00: https://youtube.com/shorts/P5EcpbmH3UE · Danspaus! 14 dec 2026 19:00: https://youtube.com/shorts/McIaYLJOQQE. Nummer 1 (Vad kan det vara?) och de äldre är inte med i den här omgången.
 

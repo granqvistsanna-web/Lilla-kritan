@@ -1,4 +1,6 @@
-# Avsnitt 006 v2 – Orangea sången i art direction v2 (plan)
+# Avsnitt 006 v2 – Orangea sången i art direction v2
+
+**Publicerad 2026-12-08** på lilla kritan: https://youtu.be/9jhJowykD1U (ersätter v1, som är privat). Texter i `../youtube.md`.
 
 **Status (2026-11-26):** plan. Sanna valde "full 013-recept" och att Claude gör den nya konsten i Flow. Omgång 1 (två tagningar var av båten, apelsinen, sjön och bryggan) ligger i `original/` (`scene-01` båten, `-02` apelsinen, `-03` sjön, `-04` bryggan), jämförelse i `jamforelse-omgang1.jpg`. Sanna valde båten 01-v1, apelsinen 02-v1, sjön 03-v2 och bryggan 04-v1 (2026-11-26). **Urklippta:** `assets/rekvisita/orange-baten-v2/`, `apelsin-v2/`, `bryggan-v2/` (9 px kant, kontroll `kontroll-urklipp.jpg`) och plattan `assets/bakgrunder/sjon-v2/sjon-v2.png` (1920 × 1080, sömlös i sidled, `kontroll-sjon-tva.jpg`). **Fisken och fågeln** (omgång 2, ljusare guldorange `#F7A23B` än båten): `original/djur-scene-01-v1/v2` (fisken) och `djur-scene-02-v1/v2` (fågeln), jämförelse `jamforelse-djur.jpg`. Sanna valde fisken v1 och fågeln v2. **Urklippta:** `assets/rekvisita/fisk-orange-v2/` och `fagel-orange-v2/` (fågeln delad i kropp och vinge med rigg, kontroll `kontroll-fagel-flax.jpg`). **Sedan:** Disa i båten.
 
