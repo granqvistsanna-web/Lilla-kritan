@@ -19280,9 +19280,10 @@
   "sec": 162,
   "tags": [],
   "note": "odd echo sound effect here, remove it",
-  "fixed": false,
+  "fixed": true,
   "at": 1796755792989,
-  "render": "2026-12-08 19:44 (v2 slutrenderad 8/12 (molnet), 6:09. Ny röst, strukna gung-frågor, lugnare tempo, lugnare bollek, färre pandaljud.)"
+  "render": "2026-12-08 19:44 (v2 slutrenderad 8/12 (molnet), 6:09. Ny röst, strukna gung-frågor, lugnare tempo, lugnare bollek, färre pandaljud.)",
+  "fixedAt": 1796757675836
  },
  "p10358wns2mxf20ous": {
   "ep": "058",
