@@ -18,6 +18,7 @@
   main:not(.alla) .kort{width:min(760px,92vw)}
   .scen{border-radius:16px;overflow:hidden;background:linear-gradient(var(--sky) 0 62%,var(--grass) 62% 100%);aspect-ratio:400/380}
   .scen svg{width:100%;height:100%;display:block}
+  body.utan-y [data-papper]{filter:none} body.utan-y .skugg{display:none}
   h2{margin:0;font-weight:600;font-size:18px} p{margin:0;color:var(--mut);font-size:14px;line-height:1.4}
 </style>
 </head>
@@ -28,92 +29,17 @@
   <button data-a="vila" class="on">Vila</button><button data-a="trav">Trav (g)</button>
   <button data-e="ia">I-a (m)</button><button data-e="sur">Sur + backar (s)</button><button data-e="perk">Öronen upp (p)</button><button data-e="nod">Kliver fram + nick (n)</button><button data-e="dorr">Dörren, hela (k)</button>
   <span class="sep"></span>
-  <button data-h>Huvud (h): Långt och mjukt</button><button data-b>Boil (b): av</button><button data-f>Päls (f): grå</button><button data-d>Mörk (d)</button>
+  <button data-h>Huvud (h): Långt och mjukt</button><button data-y>Skuggning (y): på</button><button data-b>Boil (b): av</button><button data-f>Päls (f): grå</button><button data-d>Mörk (d)</button>
 </div>
 <main id="main"></main>
 
-<svg width="0" height="0" style="position:absolute">
+<svg width="0" height="0" style="position:absolute" id="gdefs">
   <defs>
-    <!-- KRITA: samma recept som katt.html (8/12, efter 075:s urklipp): platt färg, fin vaxkritstand, glesa papperskorn, tunn ojämn kritkant per del, fransiga ljusa fläckar, en vit kant runt hela djuret -->
-    <filter id="korn" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
-      <!-- jämn färg + fin vaxkritstand i streckets riktning, låg kontrast -->
-      <feTurbulence type="fractalNoise" baseFrequency="0.22 1.9" numOctaves="2" seed="7" result="st"/>
-      <feColorMatrix in="st" type="matrix" values=".22 0 0 0 .9  .22 0 0 0 .9  .22 0 0 0 .9  0 0 0 0 1" result="stmult"/>
-      <feBlend in="SourceGraphic" in2="stmult" mode="multiply" result="g1"/>
-      <!-- glesa små ljusa papperskorn -->
-      <feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="1" seed="3" result="pn"/>
-      <feColorMatrix in="pn" type="matrix" values="0 0 0 0 1  0 0 0 0 .99  0 0 0 0 .96  10 0 0 0 -6.85" result="prick"/>
-      <feComposite in="prick" in2="SourceAlpha" operator="in" result="prick2"/>
-      <feMerge result="g2"><feMergeNode in="g1"/><feMergeNode in="prick2"/></feMerge>
-      <!-- tunn, ojämn, lite mörkare kritkant (multiply, så den följer pälsfärgen) -->
-      <feMorphology in="SourceAlpha" operator="erode" radius="2.2" result="inre"/>
-      <feComposite in="SourceAlpha" in2="inre" operator="arithmetic" k2="1" k3="-1" result="band0"/>
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="kn"/>
-      <feDisplacementMap in="band0" in2="kn" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="band1"/>
-      <feColorMatrix in="kn" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -.75" result="hopp"/>
-      <feComposite in="band1" in2="hopp" operator="in" result="band"/>
-      <feFlood flood-color="#8c7e77" flood-opacity=".75"/><feComposite in2="band" operator="in" result="kantgra"/>
-      <feFlood flood-color="#fff" result="vitt"/>
-      <feMerge result="kantmult"><feMergeNode in="vitt"/><feMergeNode in="kantgra"/></feMerge>
-      <feBlend in="g2" in2="kantmult" mode="multiply" result="g3"/>
-      <feComposite in="g3" in2="SourceAlpha" operator="in"/>
-    </filter>
-    <!-- mulen: samma krita, men kanten i en mörkare grädde, så den inte blir grå mot det ljusa -->
-    <filter id="kornMule" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
-      <!-- jämn färg + fin vaxkritstand i streckets riktning, låg kontrast -->
-      <feTurbulence type="fractalNoise" baseFrequency="0.22 1.9" numOctaves="2" seed="7" result="st"/>
-      <feColorMatrix in="st" type="matrix" values=".22 0 0 0 .9  .22 0 0 0 .9  .22 0 0 0 .9  0 0 0 0 1" result="stmult"/>
-      <feBlend in="SourceGraphic" in2="stmult" mode="multiply" result="g1"/>
-      <!-- glesa små ljusa papperskorn -->
-      <feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="1" seed="3" result="pn"/>
-      <feColorMatrix in="pn" type="matrix" values="0 0 0 0 1  0 0 0 0 .99  0 0 0 0 .96  10 0 0 0 -6.85" result="prick"/>
-      <feComposite in="prick" in2="SourceAlpha" operator="in" result="prick2"/>
-      <feMerge result="g2"><feMergeNode in="g1"/><feMergeNode in="prick2"/></feMerge>
-      <!-- tunn, ojämn, lite mörkare kritkant (multiply, så den följer pälsfärgen) -->
-      <feMorphology in="SourceAlpha" operator="erode" radius="2.2" result="inre"/>
-      <feComposite in="SourceAlpha" in2="inre" operator="arithmetic" k2="1" k3="-1" result="band0"/>
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="kn"/>
-      <feDisplacementMap in="band0" in2="kn" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="band1"/>
-      <feColorMatrix in="kn" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -.75" result="hopp"/>
-      <feComposite in="band1" in2="hopp" operator="in" result="band"/>
-      <feFlood flood-color="#c9b393" flood-opacity=".7"/><feComposite in2="band" operator="in" result="kantgra"/>
-      <feFlood flood-color="#fff" result="vitt"/>
-      <feMerge result="kantmult"><feMergeNode in="vitt"/><feMergeNode in="kantgra"/></feMerge>
-      <feBlend in="g2" in2="kantmult" mode="multiply" result="g3"/>
-      <feComposite in="g3" in2="SourceAlpha" operator="in"/>
-    </filter>
-    <filter id="kornSv" filterUnits="userSpaceOnUse" x="-150" y="-150" width="900" height="650" color-interpolation-filters="sRGB">
-      <!-- jämn färg + fin vaxkritstand i streckets riktning, låg kontrast -->
-      <feTurbulence type="fractalNoise" baseFrequency="0.22 1.9" numOctaves="2" seed="7" result="st"/>
-      <feColorMatrix in="st" type="matrix" values=".22 0 0 0 .9  .22 0 0 0 .9  .22 0 0 0 .9  0 0 0 0 1" result="stmult"/>
-      <feBlend in="SourceGraphic" in2="stmult" mode="multiply" result="g1"/>
-      <!-- glesa små ljusa papperskorn -->
-      <feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="1" seed="3" result="pn"/>
-      <feColorMatrix in="pn" type="matrix" values="0 0 0 0 1  0 0 0 0 .99  0 0 0 0 .96  10 0 0 0 -6.85" result="prick"/>
-      <feComposite in="prick" in2="SourceAlpha" operator="in" result="prick2"/>
-      <feMerge result="g2"><feMergeNode in="g1"/><feMergeNode in="prick2"/></feMerge>
-      <!-- tunn, ojämn, lite mörkare kritkant (multiply, så den följer pälsfärgen) -->
-      <feMorphology in="SourceAlpha" operator="erode" radius="2.2" result="inre"/>
-      <feComposite in="SourceAlpha" in2="inre" operator="arithmetic" k2="1" k3="-1" result="band0"/>
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="kn"/>
-      <feDisplacementMap in="band0" in2="kn" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="band1"/>
-      <feColorMatrix in="kn" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -.75" result="hopp"/>
-      <feComposite in="band1" in2="hopp" operator="in" result="band"/>
-      <feFlood flood-color="#8c7e77" flood-opacity=".75"/><feComposite in2="band" operator="in" result="kantgra"/>
-      <feFlood flood-color="#fff" result="vitt"/>
-      <feMerge result="kantmult"><feMergeNode in="vitt"/><feMergeNode in="kantgra"/></feMerge>
-      <feBlend in="g2" in2="kantmult" mode="multiply" result="g3"/>
-      <feComposite in="g3" in2="SourceAlpha" operator="in"/>
-    </filter>
-    <filter id="frans" x="-6%" y="-10%" width="112%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="9" result="fn"/>
-      <feDisplacementMap in="SourceGraphic" in2="fn" scale="2" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
+    <!-- kritfiltren (korn, kornSv, kornMule, frans) byggs i skriptet med kattens recept, se KRITA; vit kant per scen (kant-<svg>) -->
     <clipPath id="oraklipp"><path d="M-17,28 C-23,-30 -19,-92 0,-118 C19,-92 23,-30 17,28 Z"/></clipPath>
   </defs>
 </svg>
 
-<script src="../../../../verktyg/kant.js"></script>
 <script>
 const PALS = {
   gra:  {n:'grå',     fur:'#A39E9A', far:'#8E8985', cream:'#EFE6D8', dark:'#6E6763', line:'#6f6864'},
@@ -121,6 +47,88 @@ const PALS = {
   ljus: {n:'ljusgrå', fur:'#BCB7B2', far:'#A7A29D', cream:'#F4EEE4', dark:'#6E6763', line:'#7d7772'},
 };
 let pal = PALS.gra;
+// ===== KRITA (Sanna 8/12): STILLA krittextur, ingen rörlig brus. Allt brus bakas EN gång till bilder (TEX) när sidan laddas,
+// och filtren läser bilderna med feImage i delens egna koordinater. Då följer kornet med delen och kan inte glittra
+// eller slumpas om mellan bildrutorna (feTurbulence direkt i filtret glittrar när filterytan flyttas en bråkdels pixel).
+// Kopiera TEX, TEXDEF, img(), kritFilter(), kantFilter() och bakaTex() till hund, häst och åsna.
+const TEX = { X:-160, Y:-220, W:820, H:580, PX:2.5 };       // bildernas yta i användarenheter, PX pixlar per enhet
+const OPAK = '<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1"/>';
+const TEXDEF = {
+  tand:  '<feTurbulence type="fractalNoise" baseFrequency="0.22 1.9" numOctaves="2" seed="7"/><feColorMatrix type="matrix" values=".22 0 0 0 .9  .22 0 0 0 .9  .22 0 0 0 .9  0 0 0 0 1"/>',
+  prick: '<feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="1" seed="3"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .99  0 0 0 0 .96  10 0 0 0 -6.85"/>',
+  brus:  '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5"/>'+OPAK,
+  frans: '<feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="9"/>'+OPAK,
+  kantvag:  '<feTurbulence type="fractalNoise" baseFrequency="0.24" numOctaves="2" seed="11"/>'+OPAK,
+  kantkorn: '<feTurbulence type="fractalNoise" baseFrequency="1.68" numOctaves="1" seed="2"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .99  0 0 0 0 .97  0 0 0 -0.9 1.45"/>',
+};
+const img = (namn, res) => `<feImage data-tex="${namn}" x="${TEX.X}" y="${TEX.Y}" width="${TEX.W}" height="${TEX.H}" preserveAspectRatio="none" result="${res}"/>`;
+const kritBand = `<feMorphology in="SourceAlpha" operator="erode" radius="1.7" result="inre"/>
+      <feComposite in="SourceAlpha" in2="inre" operator="arithmetic" k2="1" k3="-1" result="band0"/>
+      ${img('brus','kn')}<feDisplacementMap in="band0" in2="kn" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="band1"/>
+      <feColorMatrix in="kn" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -.75" result="hopp"/>
+      <feComposite in="band1" in2="hopp" operator="in" result="band"/>
+      <feFlood flood-color="#8c7e77" flood-opacity=".55"/><feComposite in2="band" operator="in" result="kantgra"/>`;
+function kritFilter(id, region, kant=true, band=kritBand){   // platt färg × fin vaxkritstand + glesa ljusa papperskorn (+ tunn ojämn kritkant)
+  return `<filter id="${id}" ${region} color-interpolation-filters="sRGB">
+      ${img('tand','t')}<feBlend in="SourceGraphic" in2="t" mode="multiply" result="g1"/>
+      ${img('prick','p')}<feComposite in="p" in2="SourceAlpha" operator="in" result="p2"/>
+      <feMerge result="g2"><feMergeNode in="g1"/><feMergeNode in="p2"/></feMerge>
+      ${kant ? `${band}<feFlood flood-color="#fff" result="vitt"/>
+      <feMerge result="kantmult"><feMergeNode in="vitt"/><feMergeNode in="kantgra"/></feMerge>
+      <feBlend in="g2" in2="kantmult" mode="multiply" result="g3"/>` : '<feOffset in="g2" result="g3"/>'}
+      <feComposite in="g3" in2="SourceAlpha" operator="in"/></filter>`;
+}
+document.getElementById('gdefs').querySelector('defs').insertAdjacentHTML('beforeend',
+  kritFilter('korn','x="-4%" y="-4%" width="108%" height="108%"')
+  + kritFilter('kornSv','filterUnits="userSpaceOnUse" x="-150" y="-150" width="900" height="650"')   // svansar: tunna former klipps annars
+  + kritFilter('kornH','x="-4%" y="-4%" width="108%" height="108%"', false)                          // huvudet: kanten som eget lager (halsen)
+  + `<filter id="kritkant" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">${kritBand}<feComposite in="kantgra" in2="SourceAlpha" operator="in"/></filter>
+     ${kritFilter('kornMule','x="-4%" y="-4%" width="108%" height="108%"', true, kritBand.replace('flood-color="#8c7e77" flood-opacity=".55"','flood-color="#c4ad8c" flood-opacity=".6"'))}   <!-- mulen: kanten i mörkare grädde -->
+     <filter id="frans" x="-6%" y="-10%" width="112%" height="120%">${img('frans','fn')}<feDisplacementMap in="SourceGraphic" in2="fn" scale="2" xChannelSelector="R" yChannelSelector="G"/></filter>`);
+// bakar bruset en gång till bilder och sätter in dem i alla filter
+const texKlara = (async()=>{
+  const ut={};
+  for(const [namn,def] of Object.entries(TEXDEF)){
+    const {X,Y,W,H,PX}=TEX;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W*PX}" height="${H*PX}" viewBox="${X} ${Y} ${W} ${H}"><filter id="f" filterUnits="userSpaceOnUse" x="${X}" y="${Y}" width="${W}" height="${H}" color-interpolation-filters="sRGB">${def}</filter><rect x="${X}" y="${Y}" width="${W}" height="${H}" filter="url(#f)"/></svg>`;
+    const bild=new Image(); bild.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); await bild.decode();
+    const c=document.createElement('canvas'); c.width=W*PX; c.height=H*PX; c.getContext('2d').drawImage(bild,0,0);
+    ut[namn]=URL.createObjectURL(await new Promise(ok=>c.toBlob(ok,'image/png')));
+  }
+  document.querySelectorAll('feImage[data-tex]').forEach(e=>e.setAttribute('href',ut[e.dataset.tex]));
+  document.body.dataset.tex='klar';
+  return ut;
+})();
+// ===== VIT KANT, husregeln (skill vita-kanter): kanten i en 1920 bred bild = KANT_BAS px + KANT_ANDEL × djurets höjd i bild.
+// Kopiera de här två raderna och kantFilter() till hund, häst och åsna. HOJD = djurets höjd i viewBox-enheter (öron till tassar).
+const KANT_BAS = 3, KANT_ANDEL = 0.01;
+function kantFilter(id, vbW, hojd){
+  const r = KANT_BAS*vbW/1920 + KANT_ANDEL*hojd;      // kantens bredd i viewBox-enheter (bilden = scenens bredd)
+  const sd = (r/1.4).toFixed(2);
+  const bas = `<feGaussianBlur in="SourceAlpha" stdDeviation="${sd}" result="b"/>
+      <feComponentTransfer in="b" result="r"><feFuncA type="linear" slope="16" intercept="-.75"/></feComponentTransfer>
+      ${img('kantvag','rn')}<feDisplacementMap in="r" in2="rn" scale="${(r*0.35).toFixed(2)}" xChannelSelector="R" yChannelSelector="G" result="r2"/>
+      ${img('kantkorn','kk')}<feComposite in="kk" in2="r2" operator="in" result="vit"/>`;
+  // fast filteryta (inte djurets bbox, som ändras när svansen rör sig), så att stilla delar ritas exakt lika varje ruta
+  return `<filter id="kant-${id}" filterUnits="userSpaceOnUse" x="${TEX.X}" y="${TEX.Y}" width="${TEX.W}" height="${TEX.H}" color-interpolation-filters="sRGB">${bas}
+      <feMerge><feMergeNode in="vit"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="kantBara-${id}" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">${bas}</filter>`;
+}
+// ===== SKUGGNING (Sanna 8/12: "add some shading", "kind of a papercollage"): mjuk kritskugga längs undersidan som kons
+// förlaga, och varje del är ett papper som ligger på delen bakom och kastar en liten varm skugga (papperstjocklek, inget glöd).
+// Allt är stilla (fasta filterytor, bakat brus) och följer med delen. y slår av och på.
+const PAPPER = (id, dy, sd, op, dy2, sd2, op2) => `<filter id="${id}" filterUnits="userSpaceOnUse" x="${TEX.X}" y="${TEX.Y}" width="${TEX.W}" height="${TEX.H}" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="${dy2}" stdDeviation="${sd2}" flood-color="#000" flood-opacity="${op2}" result="a"/>
+    <feDropShadow in="a" dx="0" dy="${dy}" stdDeviation="${sd}" flood-color="#4a3016" flood-opacity="${op}"/></filter>`;
+document.getElementById('gdefs').querySelector('defs').insertAdjacentHTML('beforeend',
+  PAPPER('papper', 3.2, 2.2, .2, .8, .5, .14) + PAPPER('papperLiten', 1.6, 1.1, .18, .4, .3, .12)
+  + `<filter id="fransGrov" x="-10%" y="-10%" width="120%" height="120%">${img('frans','fn')}<feDisplacementMap in="SourceGraphic" in2="fn" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>`);
+// kritskugga i en kroppsform: mörkare ton längs undersidan och lite på sidorna, ljusare fläck på ryggen; klipps i formen
+const kritskugga = (id, form, c, dy, ljus='') => `<g class="skugg" clip-path="url(#${id}-kk)"><clipPath id="${id}-kk">${form}</clipPath>
+    <g class="skuggmork" fill-opacity=".34">${form}</g>
+    <g class="fur" filter="url(#fransGrov)" transform="translate(${c[0]},${c[1]-dy}) scale(.95,1) translate(${-c[0]},${-c[1]})">${form}</g>
+    ${ljus?`<g fill="#fff" fill-opacity=".07" filter="url(#fransGrov)">${ljus}</g>`:''}</g>`;
+const HOJD = 300; // åsnan från örontopp till hovar, i viewBox-enheter
 const PINK='#E9B8B0', CHEEK='#EFA3A8', EYE='#2a211c', HOOF='#56504C', NOS='#857771';
 const ORA='M-17,28 C-23,-30 -19,-92 0,-118 C19,-92 23,-30 17,28 Z'; // roten går långt ner i huvudet, så ingen stump syns när örat vrids
 
@@ -128,6 +136,7 @@ const ORA='M-17,28 C-23,-30 -19,-92 0,-118 C19,-92 23,-30 17,28 Z'; // roten gå
 const ora=(id,s,x,y,r)=>`<g transform="translate(${x},${y}) rotate(${r})"><g id="${id}-ora${s}" filter="url(#korn)">
   <path class="fur" d="${ORA}"/>
   <path fill="${PINK}" d="M-8,-2 C-11,-40 -9,-78 0,-97 C9,-78 11,-40 8,-2 Z"/>
+  <path class="skugg" fill="#c98a84" fill-opacity=".45" filter="url(#frans)" d="M-8,-2 C-10,-16 -10,-28 -9,-38 Q0,-44 9,-38 C10,-28 10,-16 8,-2 Z"/>
   <g clip-path="url(#oraklipp)"><rect class="mork" x="-30" y="-130" width="60" height="40"/></g></g></g>`;
 // tre huvuden, egna för åsnan (inte kattens): öronen är hjälten, mulen stor och lågt, ögonen kring mittlinjen
 const HUVUD = {
@@ -147,7 +156,7 @@ function huvud(id){
     <g filter="url(#korn)">${h.form.replace(MULE,'')}
       <g class="tofs" stroke-width="8" stroke-linecap="round" fill="none"><path d="M0,${t} L0,${t-22}"/><path d="M-5,${t} L-15,${t-19}"/><path d="M5,${t} L15,${t-19}"/><path d="M-8,${t-2} L-23,${t-12}"/><path d="M8,${t-2} L23,${t-12}"/></g>
     </g>
-    <g filter="url(#kornMule)">${h.form.match(MULE)[0]}</g>
+    <g data-papper filter="url(#papperLiten)"><g filter="url(#kornMule)">${h.form.match(MULE)[0]}</g></g>
     <g id="${id}-ansikte">
       <circle cx="${-h.kind[0]}" cy="${h.kind[1]}" r="10" fill="${CHEEK}" opacity=".45"/><circle cx="${h.kind[0]}" cy="${h.kind[1]}" r="10" fill="${CHEEK}" opacity=".45"/>
       <g id="${id}-ogon" data-y="${e+10}"><ellipse cx="-21" cy="${e}" rx="8" ry="10" fill="${EYE}"/><ellipse cx="21" cy="${e}" rx="8" ry="10" fill="${EYE}"/>
@@ -172,30 +181,31 @@ const skugga = (x,y,rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="10" fill
 // ---------- de tre åsnorna ----------
 const V = {
  1:{ namn:'Rund som kon', idé:'Samma byggsätt som 075:s ko och gris: klotkropp, stort huvud framme till vänster, korta ben. Passar familjen bäst och är enklast att rigga i det runda receptet. Mot hästen skiljer öronen, mulen och den grå färgen, men korta ben gör travet lite tantigt.',
-   svg:id=>`${skugga(232,296,118)}<g data-kant>${svans(id)}
+   svg:id=>`${skugga(232,296,118)}<g data-papper filter="url(#papper)"><g data-kant filter="url(#kant)">${svans(id)}</g></g><g data-kant filter="url(#kant)">
      ${ben(id+'-b1',300,240,26,46,1)}${ben(id+'-b3',196,240,26,46,1)}${ben(id+'-b2',278,244,28,44)}${ben(id+'-b4',172,244,28,44)}
-     <g id="${id}-kropp" filter="url(#korn)"><ellipse class="fur" cx="236" cy="192" rx="102" ry="76"/><ellipse class="cream" filter="url(#frans)" cx="226" cy="238" rx="60" ry="26"/></g>
-     <g id="${id}-hg"><g data-kant>${huvud(id)}</g></g></g>`,
+     <g data-papper filter="url(#papper)"><g id="${id}-kropp" filter="url(#korn)"><ellipse class="fur" cx="236" cy="192" rx="102" ry="76"/>${kritskugga(id+"-k",'<ellipse cx="236" cy="192" rx="102" ry="76"/>',[236,192],15,'<ellipse cx="262" cy="140" rx="54" ry="18"/>')}<ellipse class="cream" filter="url(#frans)" cx="226" cy="238" rx="60" ry="26"/></g></g>
+     <g id="${id}-hg" data-papper filter="url(#papper)"><g data-kant filter="url(#kant)">${huvud(id)}</g></g></g>`,
    svansRot:[334,182], svansVinkel:62, svansLangd:74, svansKrull:18, hals:[140,148], skalaH:.95, fot:[236,290], swing:14,
    legs:{a:['b2','b3'],b:['b1','b4']} },
  2:{ namn:'Från sidan', idé:'Som ABC-djuren: lång kropp från sidan, hals, huvudet vänt mot oss. Travar på riktigt med längre ben, och den korta stubbiga manen och ålstrimman på ryggen säger åsna bredvid hästens långa man. Men den står längst ifrån kon och grisen i formen.',
-   svg:id=>`${skugga(196,300,128)}<g data-kant>${svans(id)}
+   svg:id=>`${skugga(196,300,128)}<g data-papper filter="url(#papper)"><g data-kant filter="url(#kant)">${svans(id)}</g></g><g data-kant filter="url(#kant)">
      ${ben(id+'-b1',112,222,24,68,1)}${ben(id+'-b3',240,222,24,68,1)}${ben(id+'-b2',136,226,26,66)}${ben(id+'-b4',262,226,26,66)}
-     <g id="${id}-kropp" filter="url(#korn)">
+     <g data-papper filter="url(#papper)"><g id="${id}-kropp" filter="url(#korn)">
        <path class="fur" d="M76,194 C76,146 128,132 190,132 C254,132 294,146 296,192 C298,236 256,250 190,250 C126,250 76,238 76,194Z"/>
-       <path class="fur" d="M228,180 C236,134 264,100 294,82 L340,104 C324,132 312,166 302,202 Z"/>
+       ${kritskugga(id+"-k",'<path d="M76,194 C76,146 128,132 190,132 C254,132 294,146 296,192 C298,236 256,250 190,250 C126,250 76,238 76,194Z"/>',[190,190],14,'<ellipse cx="170" cy="146" rx="70" ry="12"/>')}
+       <path class="fur" d="M228,180 C236,134 264,100 294,82 L340,104 C324,132 312,166 302,202 Z"/>  <!-- halsen efter skuggan: ingen söm -->
        <path class="cream" filter="url(#frans)" d="M130,238 C150,222 226,220 252,236 C236,248 156,250 130,238Z"/>
        <path class="mork-linje" fill="none" stroke-width="5" stroke-linecap="round" opacity=".5" d="M100,150 C140,136 210,134 250,142"/>
        <path class="mork-linje" fill="none" stroke-width="11" stroke-linecap="round" stroke-dasharray="4 6" d="M232,170 C242,130 266,102 292,86"/>
-     </g>
-     <g id="${id}-hg"><g data-kant>${huvud(id)}</g></g></g>`,
+     </g></g>
+     <g id="${id}-hg" data-papper filter="url(#papper)"><g data-kant filter="url(#kant)">${huvud(id)}</g></g></g>`,
    svansRot:[80,176], svansVinkel:104, svansLangd:84, svansKrull:-14, hals:[316,96], skalaH:.8, fot:[190,292], swing:20,
    legs:{a:['b2','b3'],b:['b1','b4']} },
  3:{ namn:'Stort huvud', idé:'Sitta passar inte en åsna, så i stället: huvudet nästan lika stort som kroppen och ännu längre öron. Allt manus vill (öron i springan, skaka på huvudet, i-a, nicka) sitter i huvudet, så det syns bäst här, även i helbild. Men travet blir ett litet trippande och den sticker ut bredvid kon och grisen.',
-   svg:id=>`${skugga(232,296,100)}<g data-kant>${svans(id)}
+   svg:id=>`${skugga(232,296,100)}<g data-papper filter="url(#papper)"><g data-kant filter="url(#kant)">${svans(id)}</g></g><g data-kant filter="url(#kant)">
      ${ben(id+'-b1',292,246,24,38,1)}${ben(id+'-b3',222,246,24,38,1)}${ben(id+'-b2',272,250,26,36)}${ben(id+'-b4',204,250,26,36)}
-     <g id="${id}-kropp" filter="url(#korn)"><ellipse class="fur" cx="250" cy="214" rx="80" ry="56"/><ellipse class="cream" filter="url(#frans)" cx="246" cy="248" rx="44" ry="18"/></g>
-     <g id="${id}-hg"><g data-kant>${huvud(id)}</g></g></g>`,
+     <g data-papper filter="url(#papper)"><g id="${id}-kropp" filter="url(#korn)"><ellipse class="fur" cx="250" cy="214" rx="80" ry="56"/>${kritskugga(id+"-k",'<ellipse cx="250" cy="214" rx="80" ry="56"/>',[250,214],12,'<ellipse cx="272" cy="176" rx="40" ry="13"/>')}<ellipse class="cream" filter="url(#frans)" cx="246" cy="248" rx="44" ry="18"/></g></g>
+     <g id="${id}-hg" data-papper filter="url(#papper)"><g data-kant filter="url(#kant)">${huvud(id)}</g></g></g>`,
    svansRot:[326,206], svansVinkel:60, svansLangd:62, svansKrull:18, hals:[170,166], skalaH:1.15, fot:[248,288], swing:12,
    legs:{a:['b2','b3'],b:['b1','b4']} },
 };
@@ -210,7 +220,11 @@ main.innerHTML = Object.entries(V).map(([k,v])=>`<div class="kort" data-k="${k}"
  document.querySelectorAll('.scen svg').forEach(sv=>{ // en line boil per scen, 2,5 px i bild oavsett storlek
   sv.insertAdjacentHTML('afterbegin',`<defs><filter id="boil-${sv.id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="bt-${sv.id}" type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="1" result="b"/><feDisplacementMap id="bd-${sv.id}" in="SourceGraphic" in2="b" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`);
   if(boilPa) sv.querySelector('.boil').setAttribute('filter',`url(#boil-${sv.id})`); });
- document.querySelectorAll('[data-kant]').forEach(g=>window.kant?.lagg(g,{andel:.01})); // hela djuret och huvudet, som kons huvud
+ // vit kant efter husregeln (3 px + 1 % av höjden, fast filteryta så att stilla delar ritas exakt lika varje ruta)
+ document.querySelectorAll('.scen svg').forEach(sv=>{
+   sv.querySelector('defs').insertAdjacentHTML('beforeend', kantFilter(sv.id, sv.viewBox.baseVal.width, HOJD));
+   sv.querySelectorAll('[data-kant]').forEach(g=>g.setAttribute('filter',`url(#kant-${sv.id})`)); });
+ texKlara.then(ut=>document.querySelectorAll('feImage[data-tex]').forEach(e=>{ if(!e.getAttribute('href')) e.setAttribute('href',ut[e.dataset.tex]); }));
  for(const k in G) delete G[k]; if(typeof farga==='function') farga();
 }
 bygg();
@@ -220,6 +234,7 @@ function farga(){
   document.querySelectorAll('.far').forEach(e=>e.setAttribute('fill',pal.far));
   document.querySelectorAll('.cream').forEach(e=>e.setAttribute('fill',pal.cream));
   document.querySelectorAll('.mork').forEach(e=>e.setAttribute('fill',pal.dark));
+  document.querySelectorAll('.skuggmork').forEach(e=>e.setAttribute('fill',pal.dark));
   document.querySelectorAll('.tofs,.mork-linje').forEach(e=>e.setAttribute('stroke',pal.dark));
   document.querySelectorAll('.svlinje').forEach(e=>e.setAttribute('stroke',pal.far));
 }
@@ -348,7 +363,6 @@ function ram(ms){
     const sw = trav? Math.sin(t*5)*22 : Math.sin(t*1.6+ +k)*16 + skak*10;
     svansVag(k,v,sw);
   }
-  window.kant?.uppdatera();
   requestAnimationFrame(ram);
 }
 requestAnimationFrame(ram);
@@ -365,11 +379,12 @@ function handelse(e){ const nu=performance.now()/1000;
   T[e]=nu; }
 function byt(){ const l=Object.keys(HUVUD); hv=l[(l.indexOf(hv)+1)%l.length]; const n=[...document.querySelectorAll('.kort.on')].map(e=>e.dataset.k); const alla=main.classList.contains('alla'); bygg(); if(dorr) matt(); visa(alla?'0':(n[0]||'0')); bar.querySelector('[data-h]').textContent='Huvud (h): '+HUVUD[hv].n; }
 function boil(){ boilPa=!boilPa; document.querySelectorAll('.scen svg').forEach(sv=>{ const g=sv.querySelector('.boil'); boilPa? g.setAttribute('filter',`url(#boil-${sv.id})`) : g.removeAttribute('filter'); }); bar.querySelector('[data-b]').textContent='Boil (b): '+(boilPa?'på':'av'); }
+function skuggning(){ const av=document.body.classList.toggle('utan-y'); bar.querySelector('[data-y]').textContent='Skuggning (y): '+(av?'av':'på'); }
 function pals(){ const l=Object.values(PALS); pal=l[(l.indexOf(pal)+1)%l.length]; farga(); bar.querySelector('[data-f]').textContent='Päls (f): '+pal.n; }
 function mork(){ const b=document.body; b.dataset.theme = b.dataset.theme==='dark'?'light':'dark'; }
-bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(b.dataset.v)visa(b.dataset.v); else if(b.dataset.a)satt(b.dataset.a); else if(b.dataset.e)handelse(b.dataset.e); else if('h' in b.dataset)byt();else if('b' in b.dataset)boil(); else if('f' in b.dataset)pals(); else if('d' in b.dataset)mork();});
+bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(b.dataset.v)visa(b.dataset.v); else if(b.dataset.a)satt(b.dataset.a); else if(b.dataset.e)handelse(b.dataset.e); else if('h' in b.dataset)byt();else if('y' in b.dataset)skuggning(); else if('b' in b.dataset)boil(); else if('f' in b.dataset)pals(); else if('d' in b.dataset)mork();});
 addEventListener('keydown',e=>{ if('0123'.includes(e.key))visa(e.key); if(e.key==='g')satt(lage==='trav'?'vila':'trav');
-  const m={m:'ia',s:'sur',p:'perk',n:'nod',k:'dorr'}; if(m[e.key])handelse(m[e.key]); if(e.key==='h')byt(); if(e.key==='b')boil(); if(e.key==='f')pals(); if(e.key==='d')mork(); });
+  const m={m:'ia',s:'sur',p:'perk',n:'nod',k:'dorr'}; if(m[e.key])handelse(m[e.key]); if(e.key==='h')byt(); if(e.key==='y')skuggning(); if(e.key==='b')boil(); if(e.key==='f')pals(); if(e.key==='d')mork(); });
 visa(new URLSearchParams(location.search).get('v')||'0');
 </script>
 </body>

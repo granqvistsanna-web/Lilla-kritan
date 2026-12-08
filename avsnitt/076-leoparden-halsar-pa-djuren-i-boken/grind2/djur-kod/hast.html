@@ -5,6 +5,7 @@
 <title>Hästen i kod – tre vägar (076)</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
 <style>
+  .maskvit *{fill:#fff !important;stroke:none !important}
   :root{--bg:#f4efe6;--ink:#3b3029;--mut:#8a7b6e;--sky:#d6ecf3;--grass:#c3df92;--bar:#fffaf2;}
   [data-theme=dark]{--bg:#1d2027;--ink:#efe6d8;--mut:#a59a8c;--sky:#2d3e57;--grass:#4f6b3c;--bar:#272b33;}
   *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Fredoka,system-ui,sans-serif}
@@ -27,7 +28,7 @@
   <span class="sep"></span>
   <button data-a="vila" class="on">Vila (v)</button><button data-a="dorr">Dörren (h)</button><button data-a="ut">Kliv ut (u)</button><button data-a="nicka">Nicka (n)</button><button data-a="trav">Trav (t)</button><button data-a="skrapa">Skrapa (s)</button><button data-a="gnagg">Gnägg (m)</button>
   <span class="sep"></span>
-  <button data-k>Huvud (k): A · mjuk lång</button><button data-f>Päls (f): fux</button><button data-b>Line boil (b): av</button><button data-d>Mörk (d)</button>
+  <button data-k>Huvud (k): A · mjuk lång</button><button data-f>Päls (f): fux</button><button data-y>Skuggning (y): på</button><button data-b>Line boil (b): av</button><button data-d>Mörk (d)</button>
 </div>
 <main id="main"></main>
 
@@ -41,7 +42,7 @@
       <feColorMatrix in="st" type="matrix" values=".22 0 0 0 .9  .22 0 0 0 .9  .22 0 0 0 .9  0 0 0 0 1" result="stmult"/>
       <feBlend in="SourceGraphic" in2="stmult" mode="multiply" result="g1"/>
       <feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="1" seed="3" result="pn"/>
-      <feColorMatrix in="pn" type="matrix" values="0 0 0 0 1  0 0 0 0 .99  0 0 0 0 .96  10 0 0 0 -6.85" result="prick"/>
+      <feColorMatrix in="pn" type="matrix" values="0 0 0 0 1  0 0 0 0 .99  0 0 0 0 .96  10 0 0 0 -7.9" result="prick"/>
       <feComposite in="prick" in2="SourceAlpha" operator="in" result="prick2"/>
       <feMerge result="g2"><feMergeNode in="g1"/><feMergeNode in="prick2"/></feMerge>
       <feMorphology in="SourceAlpha" operator="erode" radius="2.2" result="inre"/>
@@ -54,13 +55,29 @@
       <feFlood flood-color="#fff" result="vitt"/>
       <feMerge result="kantmult"><feMergeNode in="vitt"/><feMergeNode in="kantgra"/></feMerge>
       <feBlend in="g2" in2="kantmult" mode="multiply" result="g3"/>
-      <feComposite in="g3" in2="SourceAlpha" operator="in" result="farg"/>
+      <!-- skuggning (y): mörkare krittoning längs undersidan, svagt ljusare ovansida; fast brus, följer delen -->
+      <feOffset in="SourceAlpha" dy="-13" result="opp"/><feComposite in="SourceAlpha" in2="opp" operator="out" result="nerband"/>
+      <feGaussianBlur in="nerband" stdDeviation="4" result="nerbl"/>
+      <feColorMatrix in="st" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.2 0 0 0 -.35" result="streck"/>
+      <feComposite in="nerbl" in2="streck" operator="in" result="skugg0"/>
+      <feFlood class="skuggop" flood-color="#3a1c0c" flood-opacity=".2"/><feComposite in2="skugg0" operator="in" result="skugg"/>
+      <feOffset in="SourceAlpha" dy="12" result="ned"/><feComposite in="SourceAlpha" in2="ned" operator="out" result="uppband"/>
+      <feGaussianBlur in="uppband" stdDeviation="5" result="uppbl"/>
+      <feComposite in="uppbl" in2="streck" operator="in" result="ljus0"/>
+      <feFlood class="ljusop" flood-color="#fff6e6" flood-opacity=".1"/><feComposite in2="ljus0" operator="in" result="ljus"/>
+      <feMerge result="skuggad"><feMergeNode in="g3"/><feMergeNode in="skugg"/><feMergeNode in="ljus"/></feMerge>
+      <feComposite in="skuggad" in2="SourceAlpha" operator="in" result="farg"/>
       <feGaussianBlur in="SourceAlpha" stdDeviation="1.35" result="bl"/>
       <feComponentTransfer in="bl" result="r"><feFuncA type="linear" slope="16" intercept="-.75"/></feComponentTransfer>
       <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="11" result="rn"/>
       <feDisplacementMap in="r" in2="rn" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="r2"/>
       <feFlood flood-color="#fffdf7"/><feComposite in2="r2" operator="in" result="vit"/>
-      <feMerge result="hel"><feMergeNode in="vit"/><feMergeNode in="farg"/></feMerge>
+      <!-- papperskollage (y): klistermärket (färg + vit kant) kastar en mjuk, varm skugga på det som ligger bakom, som papperstjocklek -->
+      <feOffset in="r2" dy="2.4" result="pf"/><feGaussianBlur in="pf" stdDeviation="1.3" result="pfb"/>
+      <feFlood class="pappop" data-pa=".26" flood-color="#4a3016" flood-opacity=".26"/><feComposite in2="pfb" operator="in" result="pskugga"/>
+      <feOffset in="r2" dy=".7" result="pt"/><feGaussianBlur in="pt" stdDeviation=".4" result="ptb"/>
+      <feFlood class="pappop" data-pa=".16" flood-color="#000" flood-opacity=".16"/><feComposite in2="ptb" operator="in" result="pskugga2"/>
+      <feMerge result="hel"><feMergeNode in="pskugga"/><feMergeNode in="pskugga2"/><feMergeNode in="vit"/><feMergeNode in="farg"/></feMerge>
       <feTurbulence id="boilbrus" type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="1" result="b"/>
       <feDisplacementMap class="boilmap" in="hel" in2="b" scale="0" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
@@ -71,10 +88,30 @@
       <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="11" result="rn"/>
       <feDisplacementMap in="r" in2="rn" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="r2"/>
       <feFlood flood-color="#fffdf7"/><feComposite in2="r2" operator="in" result="vit"/>
-      <feMerge result="hel"><feMergeNode in="vit"/><feMergeNode in="SourceGraphic"/></feMerge>
+      <feTurbulence type="fractalNoise" baseFrequency="0.22 1.9" numOctaves="2" seed="7" result="st"/>
+      <!-- skuggning (y): mörkare krittoning längs undersidan, svagt ljusare ovansida; fast brus, följer delen -->
+      <feOffset in="SourceAlpha" dy="-13" result="opp"/><feComposite in="SourceAlpha" in2="opp" operator="out" result="nerband"/>
+      <feGaussianBlur in="nerband" stdDeviation="4" result="nerbl"/>
+      <feColorMatrix in="st" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.2 0 0 0 -.35" result="streck"/>
+      <feComposite in="nerbl" in2="streck" operator="in" result="skugg0"/>
+      <feFlood class="skuggop" flood-color="#3a1c0c" flood-opacity=".2"/><feComposite in2="skugg0" operator="in" result="skugg"/>
+      <feOffset in="SourceAlpha" dy="12" result="ned"/><feComposite in="SourceAlpha" in2="ned" operator="out" result="uppband"/>
+      <feGaussianBlur in="uppband" stdDeviation="5" result="uppbl"/>
+      <feComposite in="uppbl" in2="streck" operator="in" result="ljus0"/>
+      <feFlood class="ljusop" flood-color="#fff6e6" flood-opacity=".1"/><feComposite in2="ljus0" operator="in" result="ljus"/>
+      <feMerge result="skuggad"><feMergeNode in="SourceGraphic"/><feMergeNode in="skugg"/><feMergeNode in="ljus"/></feMerge>
+      <feComposite in="skuggad" in2="SourceAlpha" operator="in" result="farg"/>
+      <!-- papperskollage (y): klistermärket (färg + vit kant) kastar en mjuk, varm skugga på det som ligger bakom, som papperstjocklek -->
+      <feOffset in="r2" dy="2.4" result="pf"/><feGaussianBlur in="pf" stdDeviation="1.3" result="pfb"/>
+      <feFlood class="pappop" data-pa=".26" flood-color="#4a3016" flood-opacity=".26"/><feComposite in2="pfb" operator="in" result="pskugga"/>
+      <feOffset in="r2" dy=".7" result="pt"/><feGaussianBlur in="pt" stdDeviation=".4" result="ptb"/>
+      <feFlood class="pappop" data-pa=".16" flood-color="#000" flood-opacity=".16"/><feComposite in2="ptb" operator="in" result="pskugga2"/>
+      <feMerge result="hel"><feMergeNode in="pskugga"/><feMergeNode in="pskugga2"/><feMergeNode in="vit"/><feMergeNode in="farg"/></feMerge>
       <feTurbulence id="boilbrus2" type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="1" result="b"/>
       <feDisplacementMap class="boilmap" in="hel" in2="b" scale="0" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
+    <filter id="vitSil"><feFlood flood-color="#fff"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+    <filter id="hakblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
   </defs>
 </svg>
 
@@ -223,13 +260,13 @@ const V = {
    man:[[256,80,212,32],[246,93,202,34],[236,107,194,34],[227,121,186,32],[219,135,178,30],[212,149,170,26]],
    ben:[['ff',208,1],['fb',96,1],['nf',230,0],['nb',118,0]], hy:196, l:100, w:20, swing:20,
    svans:{rot:[76,152], v:128, krull:-30, L:120}, skugga:[178,299,122] },
- 4:{ namn:'Flow-kropp och -huvud', dir:1, huvud:'bild', hals:[276,116], sk:1, cx:190, ds:0.68, ey:-2, oraP:[23,-50], fot:326, smal:true,
+ 4:{ namn:'Flow-kropp och -huvud', dir:1, huvud:'bild', hals:[276,86], sk:1, cx:190, ds:0.6, skala:0.82, ey:-2, oraP:[23,-50], fot:326, smal:true,
    idé:'Kroppen, huvudet och öronen är målade i Flow, ett dockark. Ben, svans, man, ögon, kinder och mun är kod. De långa, smala benen sitter bakom kroppen med roten högt upp under magen.',
-   kropp:'<image filter="url(#kritBild)" href="hast-flow/kropp.png" x="70" y="78" width="230.4" height="214.8"/>',
+   kropp:'<image filter="url(#kritBild)" href="hast-flow/kropp.png" x="70" y="48" width="230.4" height="214.8"/>',
    halsform:'',
-   man:[[251,100,212,34],[246,112,206,36],[241,124,200,36],[235,136,194,36],[229,148,188,34],[221,160,182,32],[212,171,176,28]],
-   ben:[['ff',222,1],['fb',116,1],['nf',244,0],['nb',138,0]], hy:252, l:74, w:22, swing:17,
-   svans:{rot:[80,184], v:150, krull:-50, L:108}, skugga:[190,326,118] },
+   man:[[251,70,212,34],[246,82,206,36],[241,94,200,36],[235,106,194,36],[229,118,188,34],[221,130,182,32],[212,141,176,28]],
+   ben:[['ff',222,1],['fb',116,1],['nf',244,0],['nb',138,0]], hy:222, l:104, w:22, swing:15,
+   svans:{rot:[80,154], v:150, krull:-50, L:112}, skugga:[190,326,118] },
 };
 
 function hastSvg(k,v){
@@ -243,6 +280,8 @@ function hastSvg(k,v){
       <g id="${id}-svans" filter="url(#krit)"><path id="${id}-sv" class="man"/><path id="${id}-svl" fill="none" stroke-width="2.5" stroke-linecap="round" opacity=".35"/></g>
       ${b(1)}${v.smal?b(0):''}
       <g id="${id}-kropp" ${v.huvud==='bild'?'':'filter="url(#krit)"'}>${v.kropp}<path class="fur" d="${v.halsform}"/></g>
+      <mask id="${id}-kmask" maskUnits="userSpaceOnUse" x="-100" y="-100" width="600" height="500"><g class="maskvit">${v.huvud==='bild'?v.kropp.replace('url(#kritBild)','url(#vitSil)'):v.kropp+`<path d="${v.halsform}"/>`}</g></mask>
+      <g id="${id}-haka" mask="url(#${id}-kmask)"><ellipse filter="url(#hakblur)" fill="#3a1c0c" opacity=".22" cx="${v.hals[0]+(v.huvud==='profil'?28*v.sk:0)}" cy="${v.hals[1]+(v.huvud==='profil'?44:v.huvud==='bild'?72:78)*v.sk}" rx="${44*v.sk}" ry="${16*v.sk}"/></g>
       <g id="${id}-man" filter="url(#krit)">${v.man.map(m=>tofs(...m)).join('')}</g>
       ${v.smal?'':b(0)}
       ${damm(id)}
@@ -266,6 +305,8 @@ function farga(){
 farga();
 
 // ---------- rörelse ----------
+let skuggning=true;
+function skuggByt(){ skuggning=!skuggning; document.querySelectorAll('.skuggop').forEach(e=>e.setAttribute('flood-opacity',skuggning?.2:0)); document.querySelectorAll('.ljusop').forEach(e=>e.setAttribute('flood-opacity',skuggning?.1:0)); document.querySelectorAll('.pappop').forEach(e=>e.setAttribute('flood-opacity',skuggning?e.dataset.pa:0)); document.querySelectorAll('[id$=-haka]').forEach(e=>e.setAttribute('display',skuggning?'inline':'none')); bar.querySelector('[data-y]').textContent='Skuggning (y): '+(skuggning?'på':'av'); }
 let boil=false;
 function boilByt(){ boil=!boil; document.querySelectorAll('.boilmap').forEach(e=>e.setAttribute('scale',boil?2.5:0)); bar.querySelector('[data-b]').textContent='Line boil (b): '+(boil?'på':'av'); }
 let lage='vila', lageT=0, nickT=-9, skrapT=-9, gnaggT=-9;
@@ -299,11 +340,11 @@ function ram(ms){
   for(const [k,v] of Object.entries(V)){
     const c='c'+k, D=v.dir, u=t-lageT;
     // --- var står hästen (G) ---
-    let S=1, X=v.cx, Y=v.fot||300, oppet=0, ladan=false, klipp=false, dorrBak=false, fas=0, amp=0, trav=false, luta=0;
+    let S=v.skala||1, X=v.cx, Y=v.fot||300, oppet=0, ladan=false, klipp=false, dorrBak=false, fas=0, amp=0, trav=false, luta=0;
     if(lage==='dorr' || lage==='ut'){ ladan=true; S=v.ds; X=200; Y=272; klipp=true; }
     if(lage==='dorr'){ const p=u%8; luta = p<1.2? mjuk(p/1.2) : p<5.6? 1 : p<6.8? 1-mjuk((p-5.6)/1.2) : 0; }
     if(lage==='ut'){ oppet=mjuk(u/1.0);
-      if(u>1){ const w=mjuk((u-1)/2.6); S=lerp(v.ds,1,w); X=lerp(200,v.cx,w); Y=lerp(272,v.fot||300,w); klipp=false; dorrBak=true;
+      if(u>1){ const w=mjuk((u-1)/2.6); S=lerp(v.ds,v.skala||1,w); X=lerp(200,v.cx,w); Y=lerp(272,v.fot||300,w); klipp=false; dorrBak=true;
         amp=Math.max(0,Math.min(1,(u-1)/0.35,(3.6-u)/0.35)); fas=(u-1)*5.2; } }
     if(lage==='trav'){ const uu=Math.min(1,u/7), dist=800*stracka(uu), vm=1/0.85, ut=uu<.15?uu/.15:uu>.85?(1-uu)/.15:1;
       const dx = dist<=400? dist : dist-800; X=v.cx+D*dx; fas=dist*0.075; amp=ut; trav=true; }
@@ -379,11 +420,11 @@ function satt(a){ const nu=performance.now()/1000;
   lage=a; lageT=nu; bar.querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('on',b.dataset.a===a)); }
 function pals(){ const l=Object.values(PALS); pal=l[(l.indexOf(pal)+1)%l.length]; farga(); bar.querySelector('[data-f]').textContent='Päls (f): '+pal.n; }
 let vy='0';
-function huvudByt(){ const l=Object.values(HUVUD); hv=l[(l.indexOf(hv)+1)%l.length]; bygg(); farga(); visa(vy); bar.querySelector('[data-k]').textContent='Huvud (k): '+hv.n; }
+function huvudByt(){ const l=Object.values(HUVUD); hv=l[(l.indexOf(hv)+1)%l.length]; bygg(); farga(); visa(vy); if(!skuggning){skuggning=true;skuggByt();} bar.querySelector('[data-k]').textContent='Huvud (k): '+hv.n; }
 function mork(){ const b=document.body; b.dataset.theme = b.dataset.theme==='dark'?'light':'dark'; }
-bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(b.dataset.v)visa(b.dataset.v); else if(b.dataset.a)satt(b.dataset.a); else if('k' in b.dataset)huvudByt(); else if('f' in b.dataset)pals(); else if('b' in b.dataset)boilByt(); else if('d' in b.dataset)mork();});
+bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(b.dataset.v)visa(b.dataset.v); else if(b.dataset.a)satt(b.dataset.a); else if('k' in b.dataset)huvudByt(); else if('f' in b.dataset)pals(); else if('y' in b.dataset)skuggByt(); else if('b' in b.dataset)boilByt(); else if('d' in b.dataset)mork();});
 const TANG={v:'vila',h:'dorr',u:'ut',n:'nicka',t:'trav',s:'skrapa',m:'gnagg'};
-addEventListener('keydown',e=>{ if('01234'.includes(e.key))visa(e.key); if(TANG[e.key])satt(TANG[e.key]); if(e.key==='f')pals(); if(e.key==='k')huvudByt(); if(e.key==='d')mork(); if(e.key==='b')boilByt(); });
+addEventListener('keydown',e=>{ if('01234'.includes(e.key))visa(e.key); if(TANG[e.key])satt(TANG[e.key]); if(e.key==='f')pals(); if(e.key==='k')huvudByt(); if(e.key==='d')mork(); if(e.key==='b')boilByt(); if(e.key==='y')skuggByt(); });
 visa(new URLSearchParams(location.search).get('v')||'0');
 </script>
 </body>
