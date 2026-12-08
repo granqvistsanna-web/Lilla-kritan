@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Hästen i lammets stil (076)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f4efe6;--ink:#3b3029;--mut:#8a7b6e;--sky:#d6ecf3;--grass:#c3df92;--bar:#fffaf2;}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Fredoka,system-ui,sans-serif}
+  .bar{position:fixed;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:4px;background:var(--bar);padding:6px;border-radius:999px;box-shadow:0 2px 10px #0002;z-index:9;flex-wrap:wrap;justify-content:center;max-width:96vw}
+  .bar button{font:inherit;font-size:13px;border:0;border-radius:999px;padding:7px 11px;background:transparent;color:var(--ink);cursor:pointer}
+  .bar button.on{background:var(--ink);color:var(--bg)}
+  .bar .sep{width:1px;background:var(--mut);opacity:.4;margin:4px 2px}
+  main{padding:110px 24px 30px;display:grid;gap:10px;justify-content:center}
+  .scen{width:min(760px,92vw);border-radius:16px;overflow:hidden;background:linear-gradient(var(--sky) 0 62%,var(--grass) 62% 100%);aspect-ratio:400/380}
+  .scen svg{width:100%;height:100%;display:block}
+  body.utan-y [data-papper]{filter:none}
+  p{margin:0;color:var(--mut);font-size:14px;line-height:1.4;max-width:760px}
+</style>
+</head>
+<body>
+<div class="bar" id="bar">
+  <button data-a="vila" class="on">Vila (v)</button><button data-a="ga">Gå (g)</button><button data-e="nick">Nicka (n)</button><button data-e="gnagg">Gnägg (m)</button><button data-a="dorr">Dörren (h)</button><button data-a="ut">Kliv ut (u)</button>
+  <span class="sep"></span>
+  <button data-y class="on">Skuggning (y): på</button><button data-c class="on">Kinder (c): på</button>
+</div>
+<main><div class="scen"><svg viewBox="0 -40 400 380" id="s"></svg></div>
+<p>Hästen i lammets stil, som Flow-åsnan (asna.html vy 4): tre Flow-bilder ur hast-flow/som-lammet/delar (kropp med slät mage och man, huvud med öronen och luggen fast, svans). Ben med knän bakom kroppen, ögon, kinder och mun i kod. Ögonen sitter under luggen. Samma storlek som åsnan. Ingen line boil, ingen rörlig textur.</p></main>
+<svg width="0" height="0" style="position:absolute" id="gdefs"><defs></defs></svg>
+<script>
+const TEX = { X:-160, Y:-220, W:820, H:580, PX:2.5 };       // bildernas yta i användarenheter, PX pixlar per enhet
+const OPAK = '<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1"/>';
+const TEXDEF = {
+  tand:  '<feTurbulence type="fractalNoise" baseFrequency="0.22 1.9" numOctaves="2" seed="7"/><feColorMatrix type="matrix" values=".22 0 0 0 .9  .22 0 0 0 .9  .22 0 0 0 .9  0 0 0 0 1"/>',
+  prick: '<feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="1" seed="3"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .99  0 0 0 0 .96  10 0 0 0 -6.85"/>',
+  brus:  '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5"/>'+OPAK,
+  frans: '<feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="9"/>'+OPAK,
+  kantvag:  '<feTurbulence type="fractalNoise" baseFrequency="0.24" numOctaves="2" seed="11"/>'+OPAK,
+  kantkorn: '<feTurbulence type="fractalNoise" baseFrequency="1.68" numOctaves="1" seed="2"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .99  0 0 0 0 .97  0 0 0 -0.9 1.45"/>',
+};
+const img = (namn, res) => `<feImage data-tex="${namn}" x="${TEX.X}" y="${TEX.Y}" width="${TEX.W}" height="${TEX.H}" preserveAspectRatio="none" result="${res}"/>`;
+const kritBand = `<feMorphology in="SourceAlpha" operator="erode" radius="1.7" result="inre"/>
+      <feComposite in="SourceAlpha" in2="inre" operator="arithmetic" k2="1" k3="-1" result="band0"/>
+      ${img('brus','kn')}<feDisplacementMap in="band0" in2="kn" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="band1"/>
+      <feColorMatrix in="kn" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -.75" result="hopp"/>
+      <feComposite in="band1" in2="hopp" operator="in" result="band"/>
+      <feFlood flood-color="#8c7e77" flood-opacity=".55"/><feComposite in2="band" operator="in" result="kantgra"/>`;
+function kritFilter(id, region, kant=true, band=kritBand){   // platt färg × fin vaxkritstand + glesa ljusa papperskorn (+ tunn ojämn kritkant)
+  return `<filter id="${id}" ${region} color-interpolation-filters="sRGB">
+      ${img('tand','t')}<feBlend in="SourceGraphic" in2="t" mode="multiply" result="g1"/>
+      ${img('prick','p')}<feComposite in="p" in2="SourceAlpha" operator="in" result="p2"/>
+      <feMerge result="g2"><feMergeNode in="g1"/><feMergeNode in="p2"/></feMerge>
+      ${kant ? `${band}<feFlood flood-color="#fff" result="vitt"/>
+      <feMerge result="kantmult"><feMergeNode in="vitt"/><feMergeNode in="kantgra"/></feMerge>
+      <feBlend in="g2" in2="kantmult" mode="multiply" result="g3"/>` : '<feOffset in="g2" result="g3"/>'}
+      <feComposite in="g3" in2="SourceAlpha" operator="in"/></filter>`;
+}
+document.getElementById('gdefs').querySelector('defs').insertAdjacentHTML('beforeend',
+  kritFilter('korn','x="-4%" y="-4%" width="108%" height="108%"')
+  + kritFilter('kornSv','filterUnits="userSpaceOnUse" x="-150" y="-150" width="900" height="650"')   // svansar: tunna former klipps annars
+  + kritFilter('kornH','x="-4%" y="-4%" width="108%" height="108%"', false)                          // huvudet: kanten som eget lager (halsen)
+  + `<filter id="kritkant" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">${kritBand}<feComposite in="kantgra" in2="SourceAlpha" operator="in"/></filter>
+     ${kritFilter('kornMule','x="-4%" y="-4%" width="108%" height="108%"', true, kritBand.replace('flood-color="#8c7e77" flood-opacity=".55"','flood-color="#c4ad8c" flood-opacity=".6"'))}   <!-- mulen: kanten i mörkare grädde -->
+     <filter id="frans" x="-6%" y="-10%" width="112%" height="120%">${img('frans','fn')}<feDisplacementMap in="SourceGraphic" in2="fn" scale="2" xChannelSelector="R" yChannelSelector="G"/></filter>`);
+// bakar bruset en gång till bilder och sätter in dem i alla filter
+const texKlara = (async()=>{
+  const ut={};
+  for(const [namn,def] of Object.entries(TEXDEF)){
+    const {X,Y,W,H,PX}=TEX;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W*PX}" height="${H*PX}" viewBox="${X} ${Y} ${W} ${H}"><filter id="f" filterUnits="userSpaceOnUse" x="${X}" y="${Y}" width="${W}" height="${H}" color-interpolation-filters="sRGB">${def}</filter><rect x="${X}" y="${Y}" width="${W}" height="${H}" filter="url(#f)"/></svg>`;
+    const bild=new Image(); bild.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); await bild.decode();
+    const c=document.createElement('canvas'); c.width=W*PX; c.height=H*PX; c.getContext('2d').drawImage(bild,0,0);
+    ut[namn]=URL.createObjectURL(await new Promise(ok=>c.toBlob(ok,'image/png')));
+  }
+  document.querySelectorAll('feImage[data-tex]').forEach(e=>e.setAttribute('href',ut[e.dataset.tex]));
+  document.body.dataset.tex='klar';
+  return ut;
+})();
+// ===== VIT KANT, husregeln (skill vita-kanter): kanten i en 1920 bred bild = KANT_BAS px + KANT_ANDEL × djurets höjd i bild.
+// Kopiera de här två raderna och kantFilter() till hund, häst och åsna. HOJD = djurets höjd i viewBox-enheter (öron till tassar).
+const KANT_BAS = 3, KANT_ANDEL = 0.01;
+function kantFilter(id, vbW, hojd){
+  const r = KANT_BAS*vbW/1920 + KANT_ANDEL*hojd;      // kantens bredd i viewBox-enheter (bilden = scenens bredd)
+  const sd = (r/1.4).toFixed(2);
+  const bas = `<feGaussianBlur in="SourceAlpha" stdDeviation="${sd}" result="b"/>
+      <feComponentTransfer in="b" result="r"><feFuncA type="linear" slope="16" intercept="-.75"/></feComponentTransfer>
+      ${img('kantvag','rn')}<feDisplacementMap in="r" in2="rn" scale="${(r*0.35).toFixed(2)}" xChannelSelector="R" yChannelSelector="G" result="r2"/>
+      ${img('kantkorn','kk')}<feComposite in="kk" in2="r2" operator="in" result="vit"/>`;
+  // fast filteryta (inte djurets bbox, som ändras när svansen rör sig), så att stilla delar ritas exakt lika varje ruta
+  return `<filter id="kant-${id}" filterUnits="userSpaceOnUse" x="${TEX.X}" y="${TEX.Y}" width="${TEX.W}" height="${TEX.H}" color-interpolation-filters="sRGB">${bas}
+      <feMerge><feMergeNode in="vit"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="kantBara-${id}" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">${bas}</filter>`;
+}
+// ===== SKUGGNING (Sanna 8/12: "add some shading", "kind of a papercollage"): mjuk kritskugga längs undersidan som kons
+// förlaga, och varje del är ett papper som ligger på delen bakom och kastar en liten varm skugga (papperstjocklek, inget glöd).
+// Allt är stilla (fasta filterytor, bakat brus) och följer med delen. y slår av och på.
+const PAPPER = (id, dy, sd, op, dy2, sd2, op2) => `<filter id="${id}" filterUnits="userSpaceOnUse" x="${TEX.X}" y="${TEX.Y}" width="${TEX.W}" height="${TEX.H}" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="${dy2}" stdDeviation="${sd2}" flood-color="#000" flood-opacity="${op2}" result="a"/>
+    <feDropShadow in="a" dx="0" dy="${dy}" stdDeviation="${sd}" flood-color="#4a3016" flood-opacity="${op}"/></filter>`;
+document.getElementById('gdefs').querySelector('defs').insertAdjacentHTML('beforeend',
+  PAPPER('papper', 3.2, 2.2, .2, .8, .5, .14) + PAPPER('papperLiten', 1.6, 1.1, .18, .4, .3, .12)
+  + `<filter id="fransGrov" x="-10%" y="-10%" width="120%" height="120%">${img('frans','fn')}<feDisplacementMap in="SourceGraphic" in2="fn" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>`);
+// kritskugga i en kroppsform: mörkare ton längs undersidan och lite på sidorna, ljusare fläck på ryggen; klipps i formen
+const kritskugga = (id, form, c, dy, ljus='') => `<g class="skugg" clip-path="url(#${id}-kk)"><clipPath id="${id}-kk">${form}</clipPath>
+    <g class="skuggmork" fill-opacity=".34">${form}</g>
+    <g class="fur" filter="url(#fransGrov)" transform="translate(${c[0]},${c[1]-dy}) scale(.95,1) translate(${-c[0]},${-c[1]})">${form}</g>
+    ${ljus?`<g fill="#fff" fill-opacity=".07" filter="url(#fransGrov)">${ljus}</g>`:''}</g>`;
+const HOJD = 300; // åsnan från örontopp till hovar, i viewBox-enheter
+const CHEEK='#EFA3A8', EYE='#2a211c', HOOF='#5A3F31';
+const D='hast-flow/som-lammet/delar/';
+const GNAGG = new Audio('../../../../assets/ljud/effekter/gnagg/gnagg-1.mp3');
+
+// ---------- hästen, i åsnans koordinater (marken y 296, samma storlek som åsnan) ----------
+function ben(id, x, y, w, l, far){ // vridpunkt i höften (x,y), toppen gömd i kroppen; lår + skenben som viker sig vid knät (x,ky)
+  const c = far? '#B0703F' : '#C47E4B';
+  const hov=`<rect x="${x-w/2-1}" y="${y+l-13}" width="${w+2}" height="15" rx="6" fill="${HOOF}"/>`;
+  const ky=Math.round(y+l*.45);
+  return `<g id="${id}" data-x="${x}" data-y="${y}" data-ky="${ky}">
+    <rect fill="${c}" x="${x-w/2}" y="${y-30}" width="${w}" height="${ky+w/2-(y-30)}" rx="${w/2}"/>
+    <g id="${id}-sk"><rect fill="${c}" x="${x-w/2}" y="${ky-w/2}" width="${w}" height="${y+l-4-(ky-w/2)}" rx="${w/2}"/>${hov}</g></g>`;
+}
+// kroppen 1185×1000 → 210 bred (halsen uppe till vänster, manen på halsen); huvudet 588×783 → 132 bred, (0,0) där det sitter på halsen
+const KX=134, KY=60, KW=210, KH=177, HW=132, HH=176, HY=-150;
+const HALS=[176,168], FOT=[236,296], SVANS=[330,136];
+const hast = `
+  <ellipse cx="236" cy="298" rx="112" ry="10" fill="#000" opacity=".12"/>
+  <g id="svans"><g data-kant><image href="${D}svans.png" x="-3" y="-7" width="68" height="73"/></g></g>
+  <g data-kant>
+    ${ben('b1',316,222,22,72,1)}${ben('b3',212,222,22,72,1)}${ben('b2',296,226,24,70)}${ben('b4',190,226,24,70)}
+    <g id="kropp"><image href="${D}kropp.png" x="${KX}" y="${KY}" width="${KW}" height="${KH}"/></g></g>
+  <g id="hg"><g data-papper filter="url(#papperLiten)"><g data-kant><g id="huvud">
+    <image href="${D}huvud.png" x="${-HW/2}" y="${HY}" width="${HW}" height="${HH}"/>
+    <g id="kinder"><circle cx="-37" cy="-44" r="9.5" fill="${CHEEK}" opacity=".38"/><circle cx="37" cy="-44" r="9.5" fill="${CHEEK}" opacity=".38"/></g>
+    <g id="ogon" data-y="-60"><ellipse cx="-22" cy="-60" rx="7.5" ry="9.5" fill="${EYE}"/><ellipse cx="22" cy="-60" rx="7.5" ry="9.5" fill="${EYE}"/>
+      <circle cx="-19.5" cy="-64" r="2.5" fill="#fff"/><circle cx="24.5" cy="-64" r="2.5" fill="#fff"/></g>
+    <ellipse id="gap" cx="0" cy="8" rx="12" ry="0" fill="#6b2b30"/>
+    <path id="mun" d="M-11,4 Q0,12 11,4" fill="none" stroke="${EYE}" stroke-width="2.4" stroke-linecap="round"/>
+  </g></g></g></g>`;
+
+// ---------- stallet: vägg med öppning, övre och nedre halvdörrar (två blad var, slås upp åt sidorna) ----------
+const O={x0:80, x1:320, y0:20, y1:292, del:200, cx:200};   // öppningen; del = där övre och nedre dörren möts
+const blad=(id,x0,x1,y0,y1,fast)=>`<g id="${id}" data-fast="${fast}"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="#C55A4B" stroke="#fff7ea" stroke-width="6"/>
+  <path d="M${x0+7},${y0+7} L${x1-7},${y1-7} M${x1-7},${y0+7} L${x0+7},${y1-7}" stroke="#fff7ea" stroke-width="6" stroke-linecap="round"/></g>`;
+const plankor = [16,48,352,384].map(x=>`<path d="M${x},-40 V292"/>`).join('') + [112,144,176,208,240,272,304].map(x=>`<path d="M${x},-24 V${O.y0-4}"/>`).join('');
+const stall = `<g id="inne" display="none"><rect x="${O.x0}" y="${O.y0}" width="${O.x1-O.x0}" height="${O.y1-O.y0}" fill="#3a2b25"/>
+    <path d="M${O.x0},282 Q140,272 190,281 T280,278 T${O.x1},283 V${O.y1} H${O.x0}Z" fill="#E2C46A"/></g>`;
+const vagg = `<g id="vagg" display="none" data-papper filter="url(#papper)">
+    <path fill="#C55A4B" fill-rule="evenodd" d="M-10,-40 H410 V292 H-10Z M${O.x0},${O.y0} V${O.y1} H${O.x1} V${O.y0}Z"/>
+    <g stroke="#a8473b" stroke-width="3" opacity=".6">${plankor}</g>
+    <path d="M-10,-40 H410 V-26 H-10Z" fill="#8b3e33"/>
+    <rect x="${O.x0}" y="${O.y0}" width="${O.x1-O.x0}" height="${O.y1-O.y0}" fill="none" stroke="#fff7ea" stroke-width="8"/>
+    <path d="M${O.cx-13},6 C${O.cx-15},-12 ${O.cx+15},-12 ${O.cx+13},6" fill="none" stroke="#8d8d8d" stroke-width="6" stroke-linecap="round"/></g>`;
+const dorrUpp = `<g id="dorrUpp" display="none" data-papper filter="url(#papper)">${blad('uL',O.x0,O.cx,O.y0,O.del,O.x0)}${blad('uR',O.cx,O.x1,O.y0,O.del,O.x1)}</g>`;
+const dorrNer = `<g id="dorrNer" display="none" data-papper filter="url(#papper)">${blad('nL',O.x0,O.cx,O.del,O.y1,O.x0)}${blad('nR',O.cx,O.x1,O.del,O.y1,O.x1)}</g>`;
+
+const svg=document.getElementById('s');
+svg.innerHTML = `<defs>${kantFilter('s',400,HOJD)}<clipPath id="oppning"><rect x="${O.x0}" y="${O.y0}" width="${O.x1-O.x0}" height="${O.y1-O.y0}"/></clipPath></defs>
+  ${stall}${vagg}<g id="klipp"><g id="G">${hast}</g></g>${dorrNer}${dorrUpp}`;
+svg.querySelectorAll('[data-kant]').forEach(g=>g.setAttribute('filter','url(#kant-s)'));
+
+// ---------- rörelse ----------
+const $=id=>document.getElementById(id);
+const mjuk=x=>x<0?0:x>1?1:x*x*(3-2*x);
+const bump=(p,a,b)=> p>a&&p<b ? Math.sin(Math.PI*(p-a)/(b-a)) : 0;
+const lerp=(a,b,u)=>a+(b-a)*u;
+let lage='vila', lageT=-99; const T={nick:-99, gnagg:-99};
+// inne i stallet: huvudet mitt i öppningen, hakan vilar på nedre dörren; ute: framför stallet
+const INNE={x:156, y:292, s:.7}, UTE={x:150, y:326, s:.9};
+function ram(ms){
+  const t = window.frys ?? ms/1000, u=t-lageT;
+  const andas=Math.sin(t*2.1)*1.6;
+  let stallet=false, klipp=false, framfor=false, upp=0, ner=0, gang=0, luta=0, pos=null;
+  if(lage==='dorr'||lage==='ut'){ stallet=true; klipp=true; pos=INNE; }
+  if(lage==='dorr'){ upp = mjuk((u-.3)/.7); luta = mjuk((u-1.1)/.8); }
+  if(lage==='ut'){ upp=1; luta = 1-mjuk(u/.5); ner = mjuk((u-.4)/.9);
+    if(u>1.3){ const w=mjuk((u-1.3)/2.8); pos={x:lerp(INNE.x,UTE.x,w), y:lerp(INNE.y,UTE.y,w), s:lerp(INNE.s,UTE.s,w)}; klipp=false; framfor=true;
+      gang = Math.max(0, Math.min(1,(u-1.3)/.3,(4.1-u)/.3)); } }
+  if(lage==='ga') gang=1;
+  // var står hästen
+  $('G').setAttribute('transform', pos? `translate(${pos.x.toFixed(2)},${pos.y.toFixed(2)}) scale(${pos.s.toFixed(4)}) translate(${-HALS[0]},${-FOT[1]})` : '');
+  $('klipp').setAttribute('clip-path', klipp?'url(#oppning)':'');
+  for(const id of ['inne','vagg','dorrUpp','dorrNer']) $(id).setAttribute('display', stallet?'inline':'none');
+  // dörrbladen slås upp åt sidorna (vrids runt gångjärnet = smalnar mot kanten); bakom hästen när den kliver ut
+  for(const [id,o] of [['uL',upp],['uR',upp],['nL',ner],['nR',ner]]){ const x=+$(id).dataset.fast; $(id).setAttribute('transform',`translate(${x},0) scale(${(1-.9*o).toFixed(3)},1) translate(${-x},0)`); }
+  const dn=$('dorrNer'), du=$('dorrUpp'), kl=$('klipp');
+  if(framfor && kl.previousElementSibling!==du){ svg.insertBefore(dn,kl); svg.insertBefore(du,kl); }
+  if(!framfor && kl.nextElementSibling!==dn){ svg.appendChild(dn); svg.appendChild(du); }
+  // gång: ben i diagonala par, knät viker sig när benet lyfts
+  const gar=gang>0, fas=t*7, bob = gar? -Math.abs(Math.sin(fas))*3*gang : 0;
+  $('kropp').setAttribute('transform',`translate(0,${bob}) translate(${FOT[0]},${FOT[1]}) scale(1,${1+andas/170}) translate(${-FOT[0]},${-FOT[1]})`);
+  for(const [grupp,s] of [[['b2','b3'],1],[['b1','b4'],-1]]) for(const b of grupp){ const e=$(b), x=+e.dataset.x, y=+e.dataset.y;
+    const vinkel = gar? s*Math.sin(fas)*14*gang : 0, lyft = gar? Math.max(0,s*Math.cos(fas))*-4*gang : 0;
+    e.setAttribute('transform',`translate(0,${(bob*.6+lyft).toFixed(2)}) rotate(${vinkel.toFixed(2)} ${x} ${y})`);
+    const bo = gar? Math.max(0,s*Math.cos(fas-.35))*30*gang : 0;
+    $(b+'-sk').setAttribute('transform',`rotate(${(-bo).toFixed(2)} ${x} ${e.dataset.ky})`); }
+  // huvud: nick (två lugna nickar), gnägg (huvudet upp och lite bakåt, munnen öppen), lutar över dörren
+  const np=t-T.nick, nick = np>0&&np<1.2 ? (1-Math.cos(2*Math.PI*np/.6))/2 : 0;
+  const gp=t-T.gnagg, gn = bump(gp,0,1.5), gnM = bump(gp,.1,1.3);
+  const lyftH = -10*nick + 10*gn + 26*luta + (gar? Math.sin(fas*2+1.2)*1.5 : 0);
+  const tilt = Math.sin(t*.8)*2.5 + 8*luta*Math.sin(t*.9)*.5 - 5*gn + (gar? Math.sin(fas*2)*1.2 : 0);
+  $('hg').setAttribute('transform',`translate(${HALS[0]},${(HALS[1]+bob*.8-lyftH+andas*.4).toFixed(2)}) rotate(${tilt.toFixed(2)}) scale(1,${(1-.04*nick).toFixed(3)})`);
+  // ögon: blink (öppna när den är glad)
+  const bl=t%3.7, blink= bl<.14 ? .12 : 1;
+  $('ogon').setAttribute('transform',`translate(0,-60) scale(1,${blink}) translate(0,60)`);
+  $('gap').setAttribute('ry',(11*gnM).toFixed(2)); $('mun').setAttribute('opacity', gnM>.12?0:1);
+  // svans: viftar lugnt
+  const sw = gar? Math.sin(t*5)*10 : Math.sin(t*1.4)*6 + Math.max(0,Math.sin(t*.9))**8*8 + gn*6;
+  $('svans').setAttribute('transform',`translate(${SVANS[0]},${(SVANS[1]+bob*.6).toFixed(2)}) rotate(${sw.toFixed(2)})`);
+  requestAnimationFrame(ram);
+}
+requestAnimationFrame(ram);
+
+// ---------- knappar ----------
+const bar=$('bar');
+function satt(a){ lage=a; lageT=performance.now()/1000; bar.querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('on',b.dataset.a===a));
+  if(a==='dorr') setTimeout(()=>handelse('gnagg'), 2000); }
+function handelse(e){ T[e]=performance.now()/1000; if(e==='gnagg'){ GNAGG.currentTime=0; GNAGG.play().catch(()=>{}); } }
+function skuggning(){ const av=document.body.classList.toggle('utan-y'); const k=bar.querySelector('[data-y]'); k.textContent='Skuggning (y): '+(av?'av':'på'); k.classList.toggle('on',!av); }
+function kinder(){ const k=$('kinder'), av=k.getAttribute('display')!=='none'; k.setAttribute('display',av?'none':'inline'); const b=bar.querySelector('[data-c]'); b.textContent='Kinder (c): '+(av?'av':'på'); b.classList.toggle('on',!av); }
+bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(b.dataset.a) satt(b.dataset.a); else if(b.dataset.e) handelse(b.dataset.e); else if('y' in b.dataset) skuggning(); else if('c' in b.dataset) kinder(); });
+addEventListener('keydown',e=>{ const a={v:'vila',h:'dorr',u:'ut'}, h={n:'nick',m:'gnagg'};
+  if(e.key==='g') satt(lage==='ga'?'vila':'ga'); else if(a[e.key]) satt(a[e.key]); else if(h[e.key]) handelse(h[e.key]); else if(e.key==='y') skuggning(); else if(e.key==='c') kinder(); });
+const q=new URLSearchParams(location.search); if(q.get('a')) { lage=q.get('a'); lageT=0; }
+</script>
+</body>
+</html>
