@@ -213,7 +213,7 @@ En session per djur, som minnet om det runda receptet säger: riggtest och jämf
 
 ## Ljud (grind 4)
 
-Åsnans och kattungarnas ljud är nya (ElevenLabs SFX 2026-12-08, `assets/ljud/effekter/i-a/` och `pip-mjau/`). Sanna lät Claude välja (*"Du väljer"*). Valet bygger på uppmätt tonhöjd och klarhet (`tonande`/autokorrelation): ren ton, rätt riktning på tonen, inget brus.
+Åsnans och kattungarnas ljud är nya (ElevenLabs SFX 2026-12-08; åsnan omgjord samma kväll till svenskt *i-a* utan ord, Sanna: *"dont have english i dont want to"*, *"en version innehåll ordet i dont want"*; `assets/ljud/effekter/i-a/` och `pip-mjau/`). Sanna lät Claude välja (*"Du väljer"*). Valet bygger på uppmätt tonhöjd och klarhet (`tonande`/autokorrelation): ren ton, rätt riktning på tonen, inget brus.
 
 | Ljud | Fil | Var | Varför |
 |---|---|---|---|
@@ -222,10 +222,10 @@ En session per djur, som minnet om det runda receptet säger: riggtest och jämf
 | Kattungarna, *pip-mjau* | `pip-mjau-2` bakom luckan, `pip-mjau-1`, `-3`, `-4` en per kattunge | 10, 13, 14, 34, 42 | högst (700–900 Hz) och nästan helt tonande; samma familj, så de tre låter som syskon |
 | Hunden | `vov-hej`, `vov-pip`, `vov-ja`, `vov-fniss`, `vov-gullig`, `vov-hejda` (finns) | | |
 | Hästen | `gnagg` (en riktig häst, finns), `trav` | 26, 28, 32, 40 | |
-| Åsnan glad | `i-a-glad-4` (reserv `-1`) | 29, 31 | klarast (0,91), faller från hög till låg som ett *ee-aw* |
-| Åsnan sur | `i-a-sur-3` (reserv `-1`) | 30 | lägst och jämnast, låter trumpen utan att bli hård |
-| Åsnan nyfiken | `i-a-nyfiken-1` | när öronen syns i springan (29) | klarast; ingen tagning stiger på slutet, så den används bara som liten titt |
-| Åsnan hej då | `i-a-hejda-1` (reserv `-4`) | 40 | mest tonande (0,94), lång och fallande |
+| Åsnan glad | `i-a-glad-4` (reserv `-1`) | 29, 31 | svenskt *i-a*, klarast med en hög topp i mitten |
+| Åsnan sur | `i-a-sur-1` (reserv `-4`) | 30 | närmast *i-a* (whisper hör *"Eegah!"*), klar ton |
+| Åsnan nyfiken | `i-a-nyfiken-1` | när öronen syns i springan (29) | klarast, stiger lite på slutet |
+| Åsnan hej då | `i-a-hejda-1` (reserv `-4`) | 40 | två långa stavelser, lugn och lite fallande |
 | Pinnen | `swoosh`, `plask` (finns) | 22–24 | |
 
 Två riktiga åsnor från Openverse (CC0) ligger i `produktion/ljud-original/effekter/i-a/` om de tecknade låter fel. Kattens `mjau-gullig` en kvint upp är andra valet för kattungarna (8 och 2 var klarast).
