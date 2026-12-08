@@ -13,7 +13,7 @@
   .bar button.on{background:var(--ink);color:var(--bg)}
   .bar .sep{width:1px;background:var(--mut);opacity:.4;margin:4px 2px}
   main{padding:110px 24px 30px;display:grid;gap:22px;justify-content:center}
-  main.alla{grid-template-columns:repeat(3,minmax(0,420px))}
+  main.alla{grid-template-columns:repeat(4,minmax(0,340px))}
   .kort{display:none;flex-direction:column;gap:8px} main.alla .kort,.kort.on{display:flex}
   main:not(.alla) .kort{width:min(760px,92vw)}
   .scen{border-radius:16px;overflow:hidden;background:linear-gradient(var(--sky) 0 62%,var(--grass) 62% 100%);aspect-ratio:400/380}
@@ -24,7 +24,7 @@
 </head>
 <body data-theme="light">
 <div class="bar" id="bar">
-  <button data-v="1">1 · Rund som kon</button><button data-v="2">2 · Från sidan</button><button data-v="3">3 · Stort huvud</button><button data-v="0">0 · Alla</button>
+  <button data-v="1">1 · Rund som kon</button><button data-v="2">2 · Från sidan</button><button data-v="3">3 · Stort huvud</button><button data-v="4">4 · Flow-åsnan</button><button data-v="0">0 · Alla</button>
   <span class="sep"></span>
   <button data-a="vila" class="on">Vila</button><button data-a="trav">Trav (g)</button>
   <button data-e="ia">I-a (m)</button><button data-e="sur">Sur + backar (s)</button><button data-e="perk">Öronen upp (p)</button><button data-e="nod">Kliver fram + nick (n)</button><button data-e="dorr">Dörren, hela (k)</button>
@@ -178,6 +178,7 @@ function ben(id, x, y, w, l, far){ // vridpunkt i höften (x,y); toppen gömd i 
     <rect class="${c}" x="${x-w/2}" y="${y-24}" width="${w}" height="${ky+w/2-(y-24)}" rx="${w/2}"/>
     <g id="${id}-sk"><rect class="${c}" x="${x-w/2}" y="${ky-w/2}" width="${w}" height="${y+l-4-(ky-w/2)}" rx="${w/2}"/>${hov}</g></g>`;
 }
+const benF = (id,x,y,w,l,far) => ben(id,x,y,w,l,far).replace(' filter="url(#korn)"','').replace(/class="(fur|far)"/g,(m,c)=>`fill="${c==='far'?'#AA9C8C':'#BFB1A1'}"`);
 const svans = id => `<g id="${id}-svans" filter="url(#kornSv)"><path id="${id}-sv1" class="svlinje" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
   <path id="${id}-svtofs" class="mork" d="M-3,-5 C8,-11 20,-8 25,0 C20,8 8,11 -3,5 Z"/></g>`;
 const skugga = (x,y,rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="10" fill="#000" opacity=".12"/>`;
@@ -211,6 +212,26 @@ const V = {
      <g data-papper filter="url(#papper)"><g id="${id}-kropp" filter="url(#korn)"><ellipse class="fur" cx="250" cy="214" rx="80" ry="56"/>${kritskugga(id+"-k",'<ellipse cx="250" cy="214" rx="80" ry="56"/>',[250,214],12,'<ellipse cx="272" cy="176" rx="40" ry="13"/>')}<ellipse class="cream" filter="url(#frans)" cx="246" cy="248" rx="44" ry="18"/></g></g>
      <g id="${id}-hg" data-papper filter="url(#papper)"><g data-kant filter="url(#kant)">${huvud(id)}</g></g></g>`,
    svansRot:[326,206], svansVinkel:60, svansLangd:62, svansKrull:18, hals:[170,166], skalaH:1.15, fot:[248,288], swing:12, bak:-1,
+   legs:{a:['b2','b3'],b:['b1','b4']} },
+ 4:{ namn:'Flow-åsnan', idé:'Sannas val: åsnan i lammets stil (asna-flow/som-lammet, åsna 1 → dockark 2). Tre Flow-bilder: kropp med slät mage, huvud med öronen fast, svans. Ben med knän, ögon, kinder och mun i kod. Lättast att animera: bara huvud, ben och svans rör sig.',
+   svansBild:true, D4:'asna-flow/som-lammet/delar/',
+   svg:id=>`${skugga(236,298,112)}
+     <g id="${id}-svans"><g data-kant filter="url(#kant)"><image href="asna-flow/som-lammet/delar/svans.png" x="-10" y="-4" width="46" height="96"/></g></g>
+     <g data-kant filter="url(#kant)">
+     ${benF(id+'-b1',300,246,24,48,1)}${benF(id+'-b3',204,246,24,48,1)}${benF(id+'-b2',282,250,26,46)}${benF(id+'-b4',180,250,26,46)}
+     <g id="${id}-kropp"><image href="asna-flow/som-lammet/delar/kropp.png" x="128" y="62" width="214" height="189"/></g></g>
+     <g id="${id}-hg"><g data-kant filter="url(#kant)"><g id="${id}-huvud"><g id="${id}-oraL"></g><g id="${id}-oraR"></g>
+       <image href="asna-flow/som-lammet/delar/huvud.png" x="-69" y="-180" width="138" height="197"/>
+       <g id="${id}-ansikte">
+         <circle cx="-38" cy="-50" r="10" fill="${CHEEK}" opacity=".4"/><circle cx="38" cy="-50" r="10" fill="${CHEEK}" opacity=".4"/>
+         <g id="${id}-ogon" data-y="-58"><ellipse cx="-21" cy="-68" rx="7.5" ry="9.5" fill="${EYE}"/><ellipse cx="21" cy="-68" rx="7.5" ry="9.5" fill="${EYE}"/>
+           <circle cx="-18.5" cy="-72" r="2.5" fill="#fff"/><circle cx="23.5" cy="-72" r="2.5" fill="#fff"/></g>
+         <g id="${id}-bryn" opacity="0" stroke="${EYE}" stroke-width="3.2" stroke-linecap="round"><path d="M-30,-81 Q-21,-84 -12,-83"/><path d="M30,-81 Q21,-84 12,-83"/></g>
+         <ellipse id="${id}-gap" cx="0" cy="4" rx="13" ry="0" fill="#6b2b30"/>
+         <path id="${id}-mun" d="M-12,0 Q0,9 12,0" fill="none" stroke="${EYE}" stroke-width="2.4" stroke-linecap="round"/>
+         <path id="${id}-surmun" d="M-9,6 Q0,0 9,6" fill="none" stroke="${EYE}" stroke-width="2.4" stroke-linecap="round" opacity="0"/>
+       </g></g></g></g>`,
+   svansRot:[338,140], svansVinkel:0, hals:[156,196], skalaH:1, fot:[236,296], swing:14, bak:-1,
    legs:{a:['b2','b3'],b:['b1','b4']} },
 };
 
@@ -367,7 +388,8 @@ function ram(ms){
     $(c+'-surmun').setAttribute('opacity', gapRy<=1.5&&sur>.4 ? 1 : 0);
     // svans: tunn med tofs, viftar lugnt
     const sw = trav? Math.sin(t*5)*22 : Math.sin(t*1.6+ +k)*16 + skak*10;
-    svansVag(k,v,sw);
+    if(v.svansBild){ const [sx,sy]=v.svansRot; $(c+'-svans').setAttribute('transform',`translate(${sx},${sy+bob*.6}) rotate(${(v.svansVinkel+sw*.7).toFixed(2)})`); }
+    else svansVag(k,v,sw);
   }
   requestAnimationFrame(ram);
 }
@@ -390,7 +412,7 @@ function pals(){ const l=Object.values(PALS); pal=l[(l.indexOf(pal)+1)%l.length]
 function knaByt(){ knan=!knan; const n=[...document.querySelectorAll('.kort.on')].map(e=>e.dataset.k); const alla=main.classList.contains('alla'); bygg(); if(dorr) matt(); visa(alla?'0':(n[0]||'0')); bar.querySelector('[data-j]').textContent='Knän (j): '+(knan?'på':'av'); }
 function mork(){ const b=document.body; b.dataset.theme = b.dataset.theme==='dark'?'light':'dark'; }
 bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(b.dataset.v)visa(b.dataset.v); else if(b.dataset.a)satt(b.dataset.a); else if(b.dataset.e)handelse(b.dataset.e); else if('h' in b.dataset)byt();else if('y' in b.dataset)skuggning(); else if('b' in b.dataset)boil(); else if('f' in b.dataset)pals(); else if('d' in b.dataset)mork(); else if('j' in b.dataset)knaByt();});
-addEventListener('keydown',e=>{ if('0123'.includes(e.key))visa(e.key); if(e.key==='g')satt(lage==='trav'?'vila':'trav');
+addEventListener('keydown',e=>{ if('01234'.includes(e.key))visa(e.key); if(e.key==='g')satt(lage==='trav'?'vila':'trav');
   const m={m:'ia',s:'sur',p:'perk',n:'nod',k:'dorr'}; if(m[e.key])handelse(m[e.key]); if(e.key==='h')byt(); if(e.key==='y')skuggning(); if(e.key==='b')boil(); if(e.key==='f')pals(); if(e.key==='d')mork(); if(e.key==='j')knaByt(); });
 visa(new URLSearchParams(location.search).get('v')||'0');
 </script>
