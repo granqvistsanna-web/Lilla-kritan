@@ -19352,8 +19352,9 @@
   "sec": 249,
   "tags": [],
   "note": "music can play om low on ending too and then fade out",
-  "fixed": false,
+  "fixed": true,
   "at": 1796756458928,
-  "render": "2026-12-08 17:15 (dans, saker på orden, sången tonas)"
+  "render": "2026-12-08 17:15 (dans, saker på orden, sången tonas)",
+  "fixedAt": 1796756939613
  }
 }
