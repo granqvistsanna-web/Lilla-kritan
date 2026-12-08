@@ -19273,5 +19273,55 @@
   "at": 1796715742536,
   "render": "2026-12-08 08:38 (hela sången: LK-intro, kritan ritar skivan och A, regnbåge i refrängerna, Å ä ö, prenumerera och outro (--snabb))",
   "fixedAt": 1796749483073
+ },
+ "b125zl87u7mxf20aql": {
+  "ep": "058",
+  "time": "2:42",
+  "sec": 162,
+  "tags": [],
+  "note": "odd echo sound effect here, remove it",
+  "fixed": false,
+  "at": 1796755792989,
+  "render": "2026-12-08 19:44 (v2 slutrenderad 8/12 (molnet), 6:09. Ny röst, strukna gung-frågor, lugnare tempo, lugnare bollek, färre pandaljud.)"
+ },
+ "p10358wns2mxf20ous": {
+  "ep": "058",
+  "time": "2:59",
+  "sec": 179,
+  "tags": [],
+  "note": "remove this part",
+  "fixed": false,
+  "at": 1796755811284,
+  "render": "2026-12-08 19:44 (v2 slutrenderad 8/12 (molnet), 6:09. Ny röst, strukna gung-frågor, lugnare tempo, lugnare bollek, färre pandaljud.)"
+ },
+ "db7dyn30mbmxf21byl": {
+  "ep": "058",
+  "time": "4:14",
+  "sec": 254,
+  "tags": [],
+  "note": "add panda shaking head and a bit more pauses",
+  "fixed": false,
+  "at": 1796755841229,
+  "render": "2026-12-08 19:44 (v2 slutrenderad 8/12 (molnet), 6:09. Ny röst, strukna gung-frågor, lugnare tempo, lugnare bollek, färre pandaljud.)"
+ },
+ "awqeeke6wwmxf21rfa": {
+  "ep": "058",
+  "time": "4:08",
+  "sec": 248,
+  "tags": [],
+  "note": "remove oj då äppet rullade iväg",
+  "fixed": false,
+  "at": 1796755861270,
+  "render": "2026-12-08 19:44 (v2 slutrenderad 8/12 (molnet), 6:09. Ny röst, strukna gung-frågor, lugnare tempo, lugnare bollek, färre pandaljud.)"
+ },
+ "grmjm2oeqlmxf22k9p": {
+  "ep": "058",
+  "time": "5:16",
+  "sec": 316,
+  "tags": [],
+  "note": "odd sound effect here too remove",
+  "fixed": false,
+  "at": 1796755898653,
+  "render": "2026-12-08 19:44 (v2 slutrenderad 8/12 (molnet), 6:09. Ny röst, strukna gung-frågor, lugnare tempo, lugnare bollek, färre pandaljud.)"
  }
 }
