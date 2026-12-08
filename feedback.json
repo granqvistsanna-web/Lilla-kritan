@@ -19324,9 +19324,10 @@
   "sec": 316,
   "tags": [],
   "note": "odd sound effect here too remove",
-  "fixed": false,
+  "fixed": true,
   "at": 1796755898653,
-  "render": "2026-12-08 19:44 (v2 slutrenderad 8/12 (molnet), 6:09. Ny röst, strukna gung-frågor, lugnare tempo, lugnare bollek, färre pandaljud.)"
+  "render": "2026-12-08 19:44 (v2 slutrenderad 8/12 (molnet), 6:09. Ny röst, strukna gung-frågor, lugnare tempo, lugnare bollek, färre pandaljud.)",
+  "fixedAt": 1796757691499
  },
  "u6pnlx8ng3mxf23yoh": {
   "ep": "075",
