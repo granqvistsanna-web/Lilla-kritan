@@ -128,83 +128,81 @@ Utsnitt: **H** helbild, **HB** halvbild, **N** närbild på ansiktet, **D** deta
 
 **Short:** uppslag 13–17 (bollen är borta, barnet hittar den), ca 40 s. Eller 18–25 (trädet, äpplet, färgerna och hinken), ca 65 s.
 
-## Malins repliker att klistra in (ElevenLabs)
+## Malins repliker (tagning v2, 2026-12-08)
 
-Malin – Professional Swedish Narration, Eleven v3, stability 0,5, similarity 0,75. Ett block, en tagning. Filerna hamnar i `assets/ljud/roster/pandan-leker-ute/` (`01-kritan-ritar` …), listan står i `rost.txt`. **Spelas inte in förrän manuset är godkänt.**
+Sanna 8/12: "polish … pacing is a bit too fast … record all new lines and improved script so its cohesive". Hela manuset omspelat i tre hela tagningar (eleven_v4, Malin, `verktyg/eleven-tagning.py`, delade med `dela-tagning.py`), plus tre korta omtagningar (04/04b, 13/14, 36/37) där whisper hörde fel. Strukna: *"Vill du också gunga, pandan?" / "Sen! Först leker vi med bollen."* (9b) och *"Är det kul att gunga, pandan?"* (26b). Ändrade: pandan i tredje person i stället för "du" (15, 26), *"En boll! Varsågod!"*, *"Titta! Kritan ritar något igen."*, *"Tack, kritan!"* (41), *"Puffa på trädet en gång till!"*, *"Nu vill pandan gunga!"* (knyter an till "Inte nu?" i början). Inga [gently]-taggar. 0,6 s paus efter varje replik och reaktionsslag (SLAG) i `storyboard/rader.mjs`. Gamla filer i `produktion/ljud-original/roster/pandan-leker-ute/v1-filer/`, gamla listor i `aldre/rost-v1/`.
 
 ```
-[warmly] Kritan ritar …
-[curious] Hm … vad blir det nu?
-[happy] Oj! En gungand!
-[curious] Vilken färg har gunganden?
-[happy] Gul! En gul gungand.
-[happy] Hej, pandan! Hej, hej!
-[warmly] Vad roligt att du kom ut, pandan!
-[cheerfully] Vill du leka ute, pandan?
-[happy] Ja, vad kul! Nu leker vi!
-[curious] Vad säger du, pandan?
-[gently] Har du inget att leka med?
-[curious] Hm … det finns ju massor av saker på lekplatsen.
-[curious] Vill du gunga på gunganden?
-[gently] Inte nu? Okej.
-[curious] Vill du leka i sandlådan?
-[gently] Inte det heller.
-[gently] Nähä. Oj då.
-[curious] Hm … vad ska pandan leka med?
-[happy] Titta! Kritan ritar något på marken.
-[happy] En boll! Varsågod, pandan.
-[happy] Tack, kritan!
-[curious] Vilken färg har bollen?
-[happy] Röd! En röd boll.
-[surprised] Oj! Du puffar på bollen med tassen!
-[laughs] Oj! Bollen gungar på gunganden!
-[playfully] Gung, gung, bollen!
-[curious] Vill du också gunga, pandan?
-[warmly] Sen! Först leker vi med bollen.
-[cheerfully] Ska bollen rulla nu, pandan?
-[happy] Ja, bra idé!
-[happy] Bollen rullar. Rulla, rulla … där! I sandlådan.
-[laughs] Oj, bollen är full av sand!
-[happy] Rulla, rulla … där! Bakom gunganden.
-[curious] Ser du bollen, pandan? Ja, där är den!
-[curious] Oj, nu är bollen borta. Pandan vet inte var bollen är.
-[warmly] Kan du hjälpa pandan? Kan du se var bollen är?
-[happy] Ja, där! Bakom trädet!
-[happy] Bollen rullar fram. Rulla, rulla … där!
-[happy] Bollen är tillbaka! Nu är pandan glad.
-[surprised] Oj! Du puffade bollen högt!
-[surprised] Oj! Bollen fastnade uppe i trädet!
-[curious] Kan du nå bollen, pandan?
-[gently] Nej, trädet är för högt.
-[surprised] Oj! Ett äpple ramlade ner!
-[gently] Oj då. Äpplet rullade iväg.
-[curious] Vilken färg har äpplet?
-[playfully] Är det grönt? Nej.
-[playfully] Är det gult? Nej.
-[happy] Det är rött! Precis som bollen.
-[warmly] Ett rött äpple och en röd boll.
-[curious] Hm … om bollen ramlar ner, då rullar den också iväg.
-[happy] Titta! Kritan ritar något under trädet.
-[happy] En hink! Då landar bollen i hinken.
-[happy] Tack för hinken, kritan!
-[playfully] Puffa en gång till!
-[happy] Där kommer bollen! Rakt ner i hinken!
-[cheerfully] Ska du smaka på äpplet, pandan?
-[happy] Mums! Vad gott!
-[happy] Nu får pandan gunga!
-[warmly] Nu gungar pandan. Gung … gung …
-[curious] Är det kul att gunga, pandan?
-[happy] Vad mysigt!
-[warmly] Var det roligt att leka ute?
-[happy] Ja, det tyckte jag också!
-[happy] Hej då, pandan! Hej då, bollen!
-[happy] Hej då, gunganden!
-[warmly] Hej då! Vi ses snart! [giggles]
+01-kritan-ritar  [warm] Kritan ritar …
+02-vad-blir-det  [curious] Hm … vad blir det nu?
+03-oj-en-gungand  [happy] Oj! En gungand!
+03b-vilken-farg-gunganden  [curious] Vilken färg har gunganden?
+03c-gul-gungand  [happy] Gul! En gul gungand.
+04-hej-pandan  [happy] Hej, pandan! Hej, hej!
+04b-roligt-att-du-kom-ut  [warm] Vad roligt att du kom ut, pandan!
+05-vill-du-leka-ute  [curious] Vill du leka ute, pandan?
+06-vad-kul-nu-leker-vi  [happy] Ja, vad kul! Nu leker vi!
+07-vad-sager-du  [curious] Vad säger du, pandan?
+08-inget-att-leka-med  [warm] Har du inget att leka med?
+09-massor-av-saker  [curious] Hm … det finns ju massor av saker på lekplatsen.
+09b-vill-du-gunga  [curious] Vill du gunga på gunganden?
+09c-inte-nu-okej  [warm] Inte nu? Okej.
+09d-vill-du-leka-i-sandladan  [curious] Vill du leka i sandlådan?
+09e-inte-det-heller  [warm] Inte det heller.
+10-naha-oj-da  [warm] Nähä. Oj då.
+11-vad-ska-pandan-leka-med  [curious] Hm … vad ska pandan leka med?
+12-kritan-ritar-nagot  [happy] Titta! Kritan ritar något på marken.
+13-en-boll  [happy] En boll! Varsågod!
+14-tack-kritan  [happy] Tack, kritan!
+14b-vilken-farg-bollen  [curious] Vilken färg har bollen?
+14c-rod-boll  [happy] Röd! En röd boll.
+15-puffar-pa-bollen  [surprised] Oj! Pandan puffar på bollen!
+16-bollen-gungar  [laughs] Oj! Bollen gungar på gunganden!
+16b-gung-gung-bollen  [playfully] Gung, gung, bollen!
+17-ska-bollen-rulla  [curious] Ska bollen rulla nu, pandan?
+18-ja-bra-ide  [happy] Ja, bra idé!
+19-i-sandladan  [happy] Bollen rullar. Rulla, rulla … där! I sandlådan.
+19b-full-av-sand  [laughs] Oj, bollen är full av sand!
+20-bakom-gunganden  [happy] Rulla, rulla … där! Bakom gunganden.
+20b-ser-du-bollen  [curious] Ser du bollen, pandan? Ja, där är den!
+21-bollen-ar-borta  [curious] Oj, nu är bollen borta. Pandan vet inte var bollen är.
+22-kan-du-hjalpa  [warm] Kan du hjälpa pandan? Kan du se var bollen är?
+23-bakom-tradet  [happy] Ja, där! Bakom trädet!
+24-bollen-rullar-fram  [happy] Bollen rullar fram. Rulla, rulla … där!
+25-bollen-ar-tillbaka  [happy] Bollen är tillbaka! Nu är pandan glad.
+26-puffade-hogt  [surprised] Oj! Pandan puffade bollen högt!
+27-fastnade-i-tradet  [surprised] Oj! Bollen fastnade uppe i trädet!
+28-kan-du-na-bollen  [curious] Kan du nå bollen, pandan?
+29-tradet-ar-for-hogt  [warm] Nej, trädet är för högt.
+31-ett-apple  [surprised] Oj! Ett äpple ramlade ner!
+32-applet-rullade-ivag  [warm] Oj då. Äpplet rullade iväg.
+33-vilken-farg  [curious] Vilken färg har äpplet?
+34-ar-det-gront  [playfully] Är det grönt? Nej.
+35-ar-det-gult  [playfully] Är det gult? Nej.
+36-det-ar-rott  [happy] Det är rött! Precis som bollen.
+37-rott-apple-rod-boll  [warm] Ett rött äpple och en röd boll.
+39-kritan-ritar-under-tradet  [happy] Titta! Kritan ritar något igen.
+40-en-hink  [happy] En hink! Då landar bollen i hinken.
+41-tack-for-hinken  [happy] Tack, kritan!
+42-puffa-en-gang-till  [playfully] Puffa på trädet en gång till!
+43-rakt-ner-i-hinken  [happy] Där kommer bollen! Rakt ner i hinken!
+44-ska-du-smaka  [curious] Ska du smaka på äpplet, pandan?
+45-mums-vad-gott  [happy] Mums! Vad gott!
+45b-nu-far-pandan-gunga  [happy] Nu vill pandan gunga!
+46-nu-gungar-pandan  [warm] Nu gungar pandan. Gung … gung …
+46c-vad-mysigt  [happy] Vad mysigt!
+47-var-det-roligt  [warm] Var det roligt att leka ute?
+48-ja-det-tyckte-jag  [happy] Ja, det tyckte jag också!
+49-hej-da-pandan  [happy] Hej då, pandan! Hej då, bollen!
+49b-hej-da-gunganden  [happy] Hej då, gunganden!
+50-vi-ses-snart  [warm] Hej då! Vi ses snart! [giggles]
 ```
 
-68 repliker, alla inspelade 2026-11-27: 28–45 i tagning 1–2, 01–27 och 46–50 i tagning 3 (det korta blocket, `rost-2.txt`), de nya b-raderna i tagning 4 (`rost-3.txt`, Sanna: *"a bit short needs to be longer"*), 46b *"Är det kul att gunga"* i tagning 5. Original i `produktion/ljud-original/roster/pandan-leker-ute/`. 10 är kortad till *"Nähä. Oj då."* (09b–09e säger resten). Alla delade med `dela-tagning.py`, whisper stämmer, toppen −3 dBFS. Röstens summa: 140 s.
+
 
 ## Pandans röst och ljuden
+
+**8/12 (Sanna: "lots of odd sound effects for panda. one looks like an echo"):** inga tonhöjdsändringar (`fart`) längre, det ljusa "mm-hm?" (7/7b, lät som en annan röst) är bytt mot det nyfikna 5, och bara ett brum per svar: de dubbla trumpna i rad 3 (lät som ett eko) och brummen mitt i lekens ljud (8, 10, 13, 20, 24d, 25, 25b) är borta.
 
 **Pandan låter som björnen** (Sanna 2026-11-27: *"använd björnen"*, *"samma ljud som björnen"*): familjen `brum-gullig` från 023 i `assets/ljud/effekter/brum-gullig/`, inga nya ljud och inga krediter. Provlyssning i tabellens ordning: [`ljud/provlyssna-pandan-brum.m4a`](ljud/provlyssna-pandan-brum.m4a) (0,6 s mellan).
 

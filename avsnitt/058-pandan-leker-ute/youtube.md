@@ -1,6 +1,7 @@
 # YouTube – Avsnitt 058 Pandan leker ute
 
 **Uppladdad 2026-12-01, schemalagd 9 dec 2026 12:00:** https://youtu.be/5rRZAtm72b0
+Satt till **Privat** 2026-12-08 (schemat borttaget), i väntan på en putsad omrendering.
 
 Kanal: **lilla kritan**. Fil: `film/avsnitt-058.mp4` (5:03,6, slutrenderingen i molnet 30 nov, `film/satt-ihop.sh`). Undertexter: `film/avsnitt-058.sv.srt` (Malins exakta repliker). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman, "5 min"; B-bild `thumbnail/miniatyr-strimma-b.png`, utan text `thumbnail/miniatyr-utan-text.png`). Ställ in **Ja, det är gjort för barn**.
 

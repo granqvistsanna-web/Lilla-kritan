@@ -3,83 +3,79 @@
 // skriver tabellen i storyboard.md, index.html och animatiken.
 // d = radens längd i s. malin = [[replikens nr i ROST, s in i raden]]. ljud = [[fil under assets/ljud/effekter/ utan .m4a, s in, volym (0,7)]].
 //
-// Malins repliker (tagning 1–5 2026-11-27), normaliserade till −3 dBFS. Filnamn och text ur ../rost.txt, längderna mätta.
+// Malins repliker: tagning v2 2026-12-08 (tre hela tagningar, eleven_v4, verktyg/eleven-tagning.py + dela-tagning.py), −3 dBFS. Filnamn och text ur ../rost.txt, längderna mätta.
+// Sanna 8/12: "pacing is a bit too fast overall": PAUS och SLAG gäller nu också svenskan (rösten saktas aldrig ner).
 export const UPPSKATTAD = false;
 // EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04 (som 059).
 // Shanny är snabbare än Malin (Sanna 4/12): rösten saktas inte ner; i stället PAUS efter varje replik (räknas in i längden, så att bild,
 // ljud och scenens ML() följer med) och SLAG, ett reaktionsslag i slutet av raden efter frågor och händelser (längst ner).
 export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
 const PAUS = 0.6;
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST.map(([n, l, t]) => [n, l ? +(l + PAUS).toFixed(2) : 0, t]) : [
-  ['01-kritan-ritar', 1.69, 'Kritan ritar …'],
-  ['02-vad-blir-det', 1.76, 'Hm … vad blir det nu?'],
-  ['03-oj-en-gungand', 1.76, 'Oj! En gungand!'],
-  ['03b-vilken-farg-gunganden', 1.86, 'Vilken färg har gunganden?'],
-  ['03c-gul-gungand', 2.35, 'Gul! En gul gungand.'],
-  ['04-hej-pandan', 1.58, 'Hej, pandan! Hej, hej!'],
-  ['04b-roligt-att-du-kom-ut', 2.13, 'Vad roligt att du kom ut, pandan!'],
-  ['05-vill-du-leka-ute', 1.45, 'Vill du leka ute, pandan?'],
-  ['06-vad-kul-nu-leker-vi', 2.09, 'Ja, vad kul! Nu leker vi!'],
-  ['07-vad-sager-du', 1.09, 'Vad säger du, pandan?'],
-  ['08-inget-att-leka-med', 1.38, 'Har du inget att leka med?'],
-  ['09-massor-av-saker', 2.97, 'Hm … det finns ju massor av saker på lekplatsen.'],
-  ['09b-vill-du-gunga', 1.48, 'Vill du gunga på gunganden?'],
-  ['09c-inte-nu-okej', 1.48, 'Inte nu? Okej.'],
-  ['09d-vill-du-leka-i-sandladan', 1.43, 'Vill du leka i sandlådan?'],
-  ['09e-inte-det-heller', 1.11, 'Inte det heller.'],
-  ['10-naha-oj-da', 1.57, 'Nähä. Oj då.'],
-  ['11-vad-ska-pandan-leka-med', 2.21, 'Hm … vad ska pandan leka med?'],
-  ['12-kritan-ritar-nagot', 2.59, 'Titta! Kritan ritar något på marken.'],
-  ['13-en-boll', 2.01, 'En boll! Varsågod, pandan.'],
-  ['14-tack-kritan', 0.92, 'Tack, kritan!'],
-  ['14b-vilken-farg-bollen', 1.45, 'Vilken färg har bollen?'],
-  ['14c-rod-boll', 1.8, 'Röd! En röd boll.'],
-  ['15-puffar-pa-bollen', 2.59, 'Oj! Du puffar på bollen med tassen!'],
-  ['16-bollen-gungar', 2.93, 'Oj! Bollen gungar på gunganden!'],
-  ['16b-gung-gung-bollen', 1.29, 'Gung, gung, bollen!'],
-  ['16c-vill-du-ocksa-gunga', 1.52, 'Vill du också gunga, pandan?'],
-  ['16d-sen-forst-bollen', 2.23, 'Sen! Först leker vi med bollen.'],
-  ['17-ska-bollen-rulla', 1.56, 'Ska bollen rulla nu, pandan?'],
-  ['18-ja-bra-ide', 1.38, 'Ja, bra idé!'],
-  ['19-i-sandladan', 4.04, 'Bollen rullar. Rulla, rulla … där! I sandlådan.'],
-  ['19b-full-av-sand', 2.92, 'Oj, bollen är full av sand!'],
-  ['20-bakom-gunganden', 2.90, 'Rulla, rulla … där! Bakom gunganden.'],
-  ['20b-ser-du-bollen', 2.64, 'Ser du bollen, pandan? Ja, där är den!'],
-  ['21-bollen-ar-borta', 3.87, 'Oj, nu är bollen borta. Pandan vet inte var bollen är.'],
-  ['22-kan-du-hjalpa', 2.83, 'Kan du hjälpa pandan? Kan du se var bollen är?'],
-  ['23-bakom-tradet', 1.96, 'Ja, där! Bakom trädet!'],
-  ['24-bollen-rullar-fram', 3.18, 'Bollen rullar fram. Rulla, rulla … där!'],
-  ['25-bollen-ar-tillbaka', 2.71, 'Bollen är tillbaka! Nu är pandan glad.'],
-  ['26-puffade-hogt', 2.31, 'Oj! Du puffade bollen högt!'],
-  ['27-fastnade-i-tradet', 2.57, 'Oj! Bollen fastnade uppe i trädet!'],
-  ['28-kan-du-na-bollen', 1.71, 'Kan du nå bollen, pandan?'],
-  ['29-tradet-ar-for-hogt', 2.28, 'Nej, trädet är för högt.'],
-  ['30-puffar-pa-tradet', 1.91, 'Du puffar på trädet med tassen.'],
-  ['31-ett-apple', 2.09, 'Oj! Ett äpple ramlade ner!'],
-  ['32-applet-rullade-ivag', 2.25, 'Oj då. Äpplet rullade iväg.'],
-  ['33-vilken-farg', 1.53, 'Vilken färg har äpplet?'],
+export const ROST = (EN ? (await import('./rostdata-en.mjs')).ROST : [
+  ['01-kritan-ritar', 1.78, 'Kritan ritar …'],
+  ['02-vad-blir-det', 2.25, 'Hm … vad blir det nu?'],
+  ['03-oj-en-gungand', 1.77, 'Oj! En gungand!'],
+  ['03b-vilken-farg-gunganden', 1.72, 'Vilken färg har gunganden?'],
+  ['03c-gul-gungand', 2.19, 'Gul! En gul gungand.'],
+  ['04-hej-pandan', 2.19, 'Hej, pandan! Hej, hej!'],
+  ['04b-roligt-att-du-kom-ut', 2.32, 'Vad roligt att du kom ut, pandan!'],
+  ['05-vill-du-leka-ute', 1.53, 'Vill du leka ute, pandan?'],
+  ['06-vad-kul-nu-leker-vi', 2.26, 'Ja, vad kul! Nu leker vi!'],
+  ['07-vad-sager-du', 1.22, 'Vad säger du, pandan?'],
+  ['08-inget-att-leka-med', 1.49, 'Har du inget att leka med?'],
+  ['09-massor-av-saker', 3.24, 'Hm … det finns ju massor av saker på lekplatsen.'],
+  ['09b-vill-du-gunga', 1.46, 'Vill du gunga på gunganden?'],
+  ['09c-inte-nu-okej', 1.58, 'Inte nu? Okej.'],
+  ['09d-vill-du-leka-i-sandladan', 1.48, 'Vill du leka i sandlådan?'],
+  ['09e-inte-det-heller', 1.21, 'Inte det heller.'],
+  ['10-naha-oj-da', 1.59, 'Nähä. Oj då.'],
+  ['11-vad-ska-pandan-leka-med', 2.52, 'Hm … vad ska pandan leka med?'],
+  ['12-kritan-ritar-nagot', 2.77, 'Titta! Kritan ritar något på marken.'],
+  ['13-en-boll', 1.75, 'En boll! Varsågod!'],
+  ['14-tack-kritan', 1.57, 'Tack, kritan!'],
+  ['14b-vilken-farg-bollen', 1.49, 'Vilken färg har bollen?'],
+  ['14c-rod-boll', 1.93, 'Röd! En röd boll.'],
+  ['15-puffar-pa-bollen', 2.33, 'Oj! Pandan puffar på bollen!'],
+  ['16-bollen-gungar', 3.20, 'Oj! Bollen gungar på gunganden!'],
+  ['16b-gung-gung-bollen', 1.37, 'Gung, gung, bollen!'],
+  ['17-ska-bollen-rulla', 1.68, 'Ska bollen rulla nu, pandan?'],
+  ['18-ja-bra-ide', 1.50, 'Ja, bra idé!'],
+  ['19-i-sandladan', 4.71, 'Bollen rullar. Rulla, rulla … där! I sandlådan.'],
+  ['19b-full-av-sand', 3.29, 'Oj, bollen är full av sand!'],
+  ['20-bakom-gunganden', 3.44, 'Rulla, rulla … där! Bakom gunganden.'],
+  ['20b-ser-du-bollen', 2.91, 'Ser du bollen, pandan? Ja, där är den!'],
+  ['21-bollen-ar-borta', 4.11, 'Oj, nu är bollen borta. Pandan vet inte var bollen är.'],
+  ['22-kan-du-hjalpa', 2.90, 'Kan du hjälpa pandan? Kan du se var bollen är?'],
+  ['23-bakom-tradet', 2.22, 'Ja, där! Bakom trädet!'],
+  ['24-bollen-rullar-fram', 3.40, 'Bollen rullar fram. Rulla, rulla … där!'],
+  ['25-bollen-ar-tillbaka', 3.22, 'Bollen är tillbaka! Nu är pandan glad.'],
+  ['26-puffade-hogt', 2.69, 'Oj! Pandan puffade bollen högt!'],
+  ['27-fastnade-i-tradet', 2.73, 'Oj! Bollen fastnade uppe i trädet!'],
+  ['28-kan-du-na-bollen', 1.52, 'Kan du nå bollen, pandan?'],
+  ['29-tradet-ar-for-hogt', 2.07, 'Nej, trädet är för högt.'],
+  ['31-ett-apple', 2.01, 'Oj! Ett äpple ramlade ner!'],
+  ['32-applet-rullade-ivag', 2.31, 'Oj då. Äpplet rullade iväg.'],
+  ['33-vilken-farg', 1.60, 'Vilken färg har äpplet?'],
   ['34-ar-det-gront', 1.72, 'Är det grönt? Nej.'],
-  ['35-ar-det-gult', 1.76, 'Är det gult? Nej.'],
-  ['36-det-ar-rott', 2.22, 'Det är rött! Precis som bollen.'],
-  ['37-rott-apple-rod-boll', 2.09, 'Ett rött äpple och en röd boll.'],
-  ['38-rullar-ocksa-ivag', 4.08, 'Hm … om bollen ramlar ner, då rullar den också iväg.'],
-  ['39-kritan-ritar-under-tradet', 2.75, 'Titta! Kritan ritar något under trädet.'],
-  ['40-en-hink', 2.57, 'En hink! Då landar bollen i hinken.'],
-  ['41-tack-for-hinken', 1.47, 'Tack för hinken, kritan!'],
-  ['42-puffa-en-gang-till', 1.03, 'Puffa en gång till!'],
-  ['43-rakt-ner-i-hinken', 2.46, 'Där kommer bollen! Rakt ner i hinken!'],
-  ['44-ska-du-smaka', 1.71, 'Ska du smaka på äpplet, pandan?'],
-  ['45-mums-vad-gott', 1.76, 'Mums! Vad gott!'],
-  ['45b-nu-far-pandan-gunga', 1.47, 'Nu får pandan gunga!'],
-  ['46-nu-gungar-pandan', 2.97, 'Nu gungar pandan. Gung … gung …'],
-  ['46b-kul-att-gunga', 1.81, 'Är det kul att gunga, pandan?'],
-  ['46c-vad-mysigt', 1.31, 'Vad mysigt!'],
-  ['47-var-det-roligt', 1.45, 'Var det roligt att leka ute?'],
-  ['48-ja-det-tyckte-jag', 1.71, 'Ja, det tyckte jag också!'],
-  ['49-hej-da-pandan', 2.02, 'Hej då, pandan! Hej då, bollen!'],
-  ['49b-hej-da-gunganden', 1.22, 'Hej då, gunganden!'],
-  ['50-vi-ses-snart', 2.16, 'Hej då! Vi ses snart! [giggles]'],
-];
+  ['35-ar-det-gult', 1.67, 'Är det gult? Nej.'],
+  ['36-det-ar-rott', 2.42, 'Det är rött! Precis som bollen.'],
+  ['37-rott-apple-rod-boll', 2.50, 'Ett rött äpple och en röd boll.'],
+  ['39-kritan-ritar-under-tradet', 2.51, 'Titta! Kritan ritar något igen.'],
+  ['40-en-hink', 2.86, 'En hink! Då landar bollen i hinken.'],
+  ['41-tack-for-hinken', 1.11, 'Tack, kritan!'],
+  ['42-puffa-en-gang-till', 1.75, 'Puffa på trädet en gång till!'],
+  ['43-rakt-ner-i-hinken', 2.72, 'Där kommer bollen! Rakt ner i hinken!'],
+  ['44-ska-du-smaka', 1.80, 'Ska du smaka på äpplet, pandan?'],
+  ['45-mums-vad-gott', 1.90, 'Mums! Vad gott!'],
+  ['45b-nu-far-pandan-gunga', 1.67, 'Nu vill pandan gunga!'],
+  ['46-nu-gungar-pandan', 3.53, 'Nu gungar pandan. Gung … gung …'],
+  ['46c-vad-mysigt', 1.35, 'Vad mysigt!'],
+  ['47-var-det-roligt', 1.59, 'Var det roligt att leka ute?'],
+  ['48-ja-det-tyckte-jag', 1.68, 'Ja, det tyckte jag också!'],
+  ['49-hej-da-pandan', 2.03, 'Hej då, pandan! Hej då, bollen!'],
+  ['49b-hej-da-gunganden', 1.29, 'Hej då, gunganden!'],
+  ['50-vi-ses-snart', 2.53, 'Hej då! Vi ses snart!'],
+]).map(([n, l, t]) => [n, l ? +(l + PAUS).toFixed(2) : 0, t]);
 const NR = k => { const i = ROST.findIndex(r => r[0].split('-')[0] === k); if (i < 0) throw new Error('ingen replik ' + k); return i + 1; };
 export const L = k => ROST[NR(k) - 1][1];
 const M = (k, o) => [NR(k), o];
@@ -89,8 +85,8 @@ const M = (k, o) => [NR(k), o];
 // fart = tonhöjden (1 = som den är), så att samma brum inte låter likadant varje gång; 1e och 5b används inte (de väser, Sanna 30/11, 3:31).
 // FN = björnens korta fniss (brum-fniss 4–6), langd = ljudet kortas till så många sekunder.
 // EN: hej (1c, hörs som "Hey!") byts mot björnens engelska tagning 1 ("Hello!"); hej då 8/8b är redan brum utan ord.
-const BR = (n, o, v, fart) => [`brum-gullig/brum-gullig-${EN && n === '1c' ? '1' : n}`, o, v, undefined, fart];
-const FN = (n, o, v, fart) => [`brum-fniss/brum-fniss-${n}`, o, v, undefined, fart];
+const BR = (n, o, v) => [`brum-gullig/brum-gullig-${EN && n === '1c' ? '1' : n === '7' || n === '7b' ? '5' : n}`, o, v];   // ingen fart (tonhöjd), 7/7b → 5 (Sanna 8/12: "odd sound effects")
+const FN = (n, o, v) => [`brum-fniss/brum-fniss-${n}`, o, v];
 const E = (f, o, v, langd) => [f, o, v, langd];
 
 export const RADER = [
@@ -112,7 +108,7 @@ export const RADER = [
     bild: 'Pandan trampar glatt på stället medan Malin pratar, sedan ett skutt med armarna upp, öronen upp (Sanna 28/11: "more movement maybe jump or stomping happy")', ljudtext: '`smasteg`, `hopp-mjuk`, glad', ansikte: 'jätteglad' },
   { id: '2', d: 0.5 + L('05') + 1.7 + L('06') + 0.8, plats: 'Närbild', malin: [M('05', 0.5), M('06', 0.5 + L('05') + 1.7)], ljud: [BR('2', 0.7 + L('05'))],
     bild: 'Pandan tittar på oss. **Pausen:** förtjust brum, öronen upp, en nick', ljudtext: 'förtjust i pausen', ansikte: 'nyfiken → jätteglad' },
-  { id: '3', d: 4.2 + L('07') + 1.8 + L('08') + 0.8, plats: 'Halvbild → närbild', malin: [M('07', 4.2), M('08', 4.2 + L('07') + 1.8)], ljud: [BR('6', 2.5), BR('6b', 4.4 + L('07'), undefined, 1.08)],
+  { id: '3', d: 4.2 + L('07') + 1.8 + L('08') + 0.8, plats: 'Halvbild → närbild', malin: [M('07', 4.2), M('08', 4.2 + L('07') + 1.8)], ljud: [BR('6b', 4.4 + L('07'), undefined, 1.08)],
     bild: 'Pandan ser sig om åt vänster och åt höger. Klipp till närbild: trumpen min och trumpet brum. Malin frågar "Vad säger du, pandan?", pandan svarar trumpet, Malin tolkar (Sanna 30/11)', ljudtext: 'trumpen ×2', ansikte: 'nyfiken → lite ledsen' },
   { id: '4', d: 0.4 + L('09') + 0.8 + L('09b') + 1.6 + L('09c') + 0.6, plats: 'Helbild', malin: [M('09', 0.4), M('09b', 0.4 + L('09') + 0.8), M('09c', 0.4 + L('09') + 0.8 + L('09b') + 1.6)],
     ljud: [BR('6b', 0.6 + L('09') + 0.8 + L('09b'), 0.6, 0.95)],
@@ -128,19 +124,19 @@ export const RADER = [
     bild: 'Bollen fylls i och guppar. Klipp: kawaii-ögon, öronen upp. Kritan flyger ut', ljudtext: '`glitter`, förtjust', ansikte: 'kawaii' },
   { id: '6c', d: 0.4 + L('14') + 1.0, plats: 'Halvbild', malin: [M('14', 0.4)], ljud: [FN(5, 0.6 + L('14'))],
     bild: 'Pandan tittar på bollen och nickar', ljudtext: 'glad', ansikte: 'jätteglad' },
-  { id: '6d', d: 0.4 + L('14b') + 3.0 + L('14c') + 0.8, plats: 'Detalj bollen', malin: [M('14b', 0.4), M('14c', 0.4 + L('14b') + 3.0)], ljud: [E('tass/tass-2', 2.15), E('swoosh/swoosh-1', 2.3, 0.3), E('boing/boing-3', 2.95), BR('3', 3.15, 0.6), E('boing/boing-2', 3.45, 0.5), E('boing/boing-4', 4.4, 0.4), E('boing/boing-1', 0.4 + L('14b') + 3.0, 0.4)],
-    bild: 'Bollen. **Paus 3 s** (klipp till halvbild): pandan kastar upp bollen, den studsar två gånger på huvudet och faller ner på marken igen (Sanna 28/11: "throw up ball bounce on head"). Klipp till bollen på "Röd!"', ljudtext: '`tass`, `boing`, fniss', ansikte: 'förvånad → skrattar' },
-  { id: '7', d: 1.2 + L('15') + 1.0, plats: 'Detalj tassen → helbild', malin: [M('15', 1.2)],
-    ljud: [E('tass/tass-1', 0.2), E('boing/boing-2', 0.7), E('boing/boing-3', 1.0, 0.5), BR('3b', 1.4 + L('15'))],
+  { id: '6d', d: 0.4 + L('14b') + 3.0 + L('14c') + 0.8, plats: 'Detalj bollen', malin: [M('14b', 0.4), M('14c', 0.4 + L('14b') + 3.0)], ljud: [E('tass/tass-2', 2.35), E('swoosh/swoosh-1', 2.5, 0.3), E('boing/boing-3', 3.2), BR('3', 3.45, 0.6), E('boing/boing-2', 3.8, 0.5), E('boing/boing-4', 4.95, 0.4)],   // tiderna = HUV.t i scenen (8/12: lugnare kast)
+    bild: 'Bollen. **Paus 3 s** (klipp till halvbild): pandan kastar upp bollen, den studsar två gånger på huvudet och faller ner på marken igen (Sanna 28/11: "throw up ball bounce on head"). Bollen guppar på "Röd!" i samma bild (inget klipp tillbaka, 8/12)', ljudtext: '`tass`, `boing`, fniss', ansikte: 'förvånad → skrattar' },
+  { id: '7', d: 1.5 + L('15') + 1.0, plats: 'Halvbild (samma som 6d och 8)', malin: [M('15', 1.5)],
+    ljud: [E('tass/tass-1', 0.2), E('boing/boing-2', 0.9), E('boing/boing-3', 1.3, 0.5), BR('3b', 1.7 + L('15'))],
     bild: 'Pandan lutar sig fram, tassen ligger på bollen och puffar den, den far i en liten båge, landar och studsar två gånger', ljudtext: '`tass`, `boing`, fniss', ansikte: 'fnissig' },
-  { id: '8', d: 5.5, plats: 'Halvbild', ljud: [BR('7', 0.2, undefined, 1.06), E('tass/tass-1', 1.05, 0.5), E('boing/boing-4', 1.3, 0.4), E('tass/tass-2', 1.6, 0.5), E('boing/boing-2', 2.1, 0.4), E('tass/tass-3', 2.4, 0.5), FN(6, 2.65), E('boing/boing-1', 2.9, 0.4), E('tass/tass-4', 3.2, 0.5), E('boing/boing-3', 3.7, 0.35), E('hopp-mjuk/hopp-mjuk-2', 4.25, 0.3), BR('3b', 4.5, undefined, 1.06)],
+  { id: '8', d: 6.9, plats: 'Halvbild (samma som 6d och 7)', ljud: [E('smasteg/smasteg-1', 0.2, 0.35), E('tass/tass-1', 1.5, 0.5), E('boing/boing-4', 1.7, 0.4), E('tass/tass-2', 2.2, 0.5), E('boing/boing-2', 2.7, 0.4), E('tass/tass-3', 3.2, 0.5), E('boing/boing-1', 3.7, 0.4), E('boing/boing-3', 4.7, 0.3), E('hopp-mjuk/hopp-mjuk-2', 5.65, 0.3), BR('3b', 5.9)],   // DRIB i scenen: start 1,7, period 1,0 (8/12, lugnare)
     bild: 'Tyst: pandan går fram till bollen, lägger tassen på den och dribblar: bollen studsar upp i tassen, tassen trycker ner den, tre gånger. Skutt och fniss (Sanna 30/11: "make pandas hand touch ball, polish animation")', ljudtext: 'brum, `tass`, `boing`, fniss', ansikte: 'nyfiken → fnissig' },
-  { id: '9', d: 1.4 + L('16') + 0.4 + L('16b') + 1.0, plats: 'Halvbild (pandan och gunganden)', malin: [M('16', 1.4), M('16b', 1.4 + L('16') + 0.4)],
-    ljud: [E('tass/tass-2', 0.2), E('gung-knarr/gung-knarr-1', 0.9, 0.5), BR('7', 1.5 + L('16') + 0.4 + L('16b'))],
+  { id: '9', d: 1.7 + L('16') + 0.4 + L('16b') + 1.0, plats: 'Vidare bild (pandan och gunganden)', malin: [M('16', 1.7), M('16b', 1.7 + L('16') + 0.4)],
+    ljud: [E('tass/tass-2', 0.2), E('gung-knarr/gung-knarr-1', 1.15, 0.5), BR('7', 1.8 + L('16') + 0.4 + L('16b'))],
     bild: 'Pandan lägger tassen på bollen och puffar upp den: bollen landar i gungandens sadel och gungar med på fjädern', ljudtext: '`tass`, `gung-knarr`, förvånad', ansikte: 'förvånad → fnissig' },
-  { id: '9b', d: 0.4 + L('16c') + 1.8 + L('16d') + 0.8, plats: 'Närbild', malin: [M('16c', 0.4), M('16d', 0.4 + L('16c') + 1.8)], ljud: [BR('2', 0.6 + L('16c'))],
-    bild: 'Pandan tittar på den gungande anden. **Pausen:** nickar ivrigt. Sedan tittar den på bollen', ljudtext: 'förtjust i pausen', ansikte: 'jätteglad' },
-  { id: '10', d: 0.3 + L('17') + 2.4 + L('18') + 0.8, plats: 'Helbild → närbild', malin: [M('17', 0.3), M('18', 0.3 + L('17') + 2.4)], ljud: [BR('7b', 0.5 + L('17'), undefined, 0.95), BR('2b', 0.5 + L('17') + 1.0, 0.6)],
+  { id: '9b', d: 3.4, plats: 'Närbild', ljud: [BR('2', 0.5)],
+    bild: 'Tyst slag: pandan tittar på den gungande anden och nickar ivrigt. Sist hoppar bollen ner ur sadeln (Malins "Vill du också gunga? Sen!" struken, Sanna 8/12)', ljudtext: 'förtjust', ansikte: 'jätteglad' },
+  { id: '10', d: 0.3 + L('17') + 2.4 + L('18') + 0.8, plats: 'Helbild → närbild', malin: [M('17', 0.3), M('18', 0.3 + L('17') + 2.4)], ljud: [BR('7b', 0.5 + L('17'), undefined, 0.95)],
     bild: 'Bollen ligger framför pandan. **Pausen:** pandan pratar och nickar', ljudtext: 'pratar', ansikte: 'glad' },
   { id: '11', d: 0.5 + L('19') + 2.6, plats: 'Helbild → detalj sandlådan', malin: [M('19', 0.5)],
     ljud: [E('rull/rull-1', 0.5), E('sand/sand-1', 0.5 + L('19') - 1.0), FN(4, 0.7 + L('19')), E('hopp-mjuk/hopp-mjuk-2', 4.35, 0.4), E('smasteg/smasteg-2', 1.0 + L('19'), 0.4)],
@@ -152,7 +148,7 @@ export const RADER = [
     bild: 'Pandan puffar ut bollen ur sanden, den rullar åt vänster och stannar bakom gunganden **på "där"**: en röd bit vid fjädern', ljudtext: '`sand`, `rull`, förtjust', ansikte: 'jätteglad' },
   { id: '12b', d: 0.3 + L('20b') + 1.0, plats: 'Halvbild', malin: [M('20b', 0.3)], ljud: [BR('2b', 0.5 + L('20b'))],
     bild: 'Pandan kikar bakom anden och nickar', ljudtext: 'förtjust', ansikte: 'jätteglad' },
-  { id: '13', d: 1.6 + L('21') + 1.0, plats: 'Halvbild → närbild', malin: [M('21', 1.6)], ljud: [E('rull/rull-1', 0.1), BR('7', 0.8, 0.6), BR('7b', 1.8 + L('21'), undefined, 0.92)],
+  { id: '13', d: 1.6 + L('21') + 1.0, plats: 'Halvbild → närbild', malin: [M('21', 1.6)], ljud: [E('rull/rull-1', 0.1), BR('7b', 1.8 + L('21'), undefined, 0.92)],
     bild: 'Bollen rullar bakom trädet och ut på dess vänstra sida, utom synhåll för pandan (Sanna 30/11). Förvånad (0,3 s stilla), tittar åt vänster och åt höger', ljudtext: '`rull`, förvånad, frågande', ansikte: 'förvånad → nyfiken' },
   { id: '14', d: 0.3 + L('22') + 3.0, plats: 'Närbild → helbild', malin: [M('22', 0.3)], ljud: [],
     bild: '**Kan du hjälpa pandan?** Helbild med alla gömställen, en röd kant till vänster om äppelträdets stam. Paus 5 s', ljudtext: 'tyst', ansikte: 'nyfiken' },
@@ -170,7 +166,7 @@ export const RADER = [
     bild: 'Bollen landar i en klyka bland äpplena, vickar och ligger still', ljudtext: '`prassel-lov`, `vick`, förvånad', ansikte: 'förvånad' },
   { id: '20', d: 11.5, plats: 'Trädets utsnitt, sakta inåt → närbild', malin: [M('28', EN ? 1.2 : 1.5), M('29', 8.1)],   // EN: Shannys 28 är 1,94 s, börjar 1,2 så att den slutar före pandans brum på 3,3 (29 och 31 i rad 21 ryms på sina tider)
    
-    ljud: [E('smasteg/smasteg-2', 0.2, 1.0), BR('7', 3.3, undefined, 0.95), E('hopp-mjuk/hopp-mjuk-4', 3.75, 0.4), E('hopp-mjuk/hopp-mjuk-5', 4.95, 0.5), E('prassel-lov/prassel-lov-1', 5.2, 0.4), E('duns/duns-1', 6.1, 0.3), BR('6', 6.75, undefined, 0.9), BR('7b', 10.6, undefined, 1.05)],
+    ljud: [E('smasteg/smasteg-2', 0.2, 1.0), E('hopp-mjuk/hopp-mjuk-4', 3.75, 0.4), E('hopp-mjuk/hopp-mjuk-5', 4.95, 0.5), E('prassel-lov/prassel-lov-1', 5.2, 0.4), E('duns/duns-1', 6.1, 0.3), BR('6', 6.75, undefined, 0.9)],
     bild: 'Pandan går dit, tittar upp, sträcker armen och skuttar, tar sats och skuttar högt: löven prasslar, men den når inte. Sätter sig, duns. **Närbild:** öronen faller, djup suck. "Nej, trädet är för högt." Sedan tittar den upp, öronen upp: en idé, och reser sig (Sanna 30/11: "a bit more drama")', ljudtext: '`smasteg`, `hopp-mjuk` ×2, `prassel-lov`, `duns`, trumpen suck, nyfiken', ansikte: 'nyfiken → arg/bestämd → ledsen → nyfiken' },
   { id: '21', d: 4.76667, plats: 'Trädets utsnitt', malin: [M('31', 2.1)],
     ljud: [E('tass/tass-4', 0.2), E('prassel-lov/prassel-lov-1', 0.5), E('vind-host/vind-host-1', 0.4, 0.45, 3.2), E('apple-studs/apple-studs-1', 1.7), E('rull/rull-1', 1.8)],
@@ -192,17 +188,17 @@ export const RADER = [
   { id: '24c', d: 0.3 + L('42') + 1.2 + L('43') + 1.0, plats: 'Trädets utsnitt → detalj hinken', malin: [M('42', 0.3), M('43', 0.3 + L('42') + 1.2)],
     ljud: [E('tass/tass-5', 0.4 + L('42')), E('prassel-lov/prassel-lov-1', 0.6 + L('42')), E('hink-dunk/hink-dunk-1', 1.1 + L('42')), BR('2', 0.5 + L('42') + 1.2 + L('43'))],
     bild: 'Pandan puffar på stammen igen. Bollen ramlar rakt ner i hinken: övre halvan ovanför kanten', ljudtext: '`tass`, `prassel-lov`, `hink-dunk`, förtjust', ansikte: 'jätteglad' },
-  { id: '24d', d: 6.1, plats: 'Trädets utsnitt, marken syns', ljud: [E('gung-knarr/gung-knarr-1', 0.4, 0.25), E('hink-dunk/hink-dunk-1', 2.48), BR('3', 2.75), E('hopp-mjuk/hopp-mjuk-2', 3.2, 0.4), BR('7b', 3.65, 0.6, 1.08), E('smasteg/smasteg-1', 3.8, 0.35), E('tass/tass-1', 5.25, 0.4), BR('7', 5.35, 0.6, 0.96)],
+  { id: '24d', d: 6.1, plats: 'Trädets utsnitt, marken syns', ljud: [E('gung-knarr/gung-knarr-1', 0.4, 0.25), E('hink-dunk/hink-dunk-1', 2.48), BR('3', 2.75), E('hopp-mjuk/hopp-mjuk-2', 3.2, 0.4), E('smasteg/smasteg-1', 3.8, 0.35), E('tass/tass-1', 5.25, 0.4)],
     bild: 'Pandan lutar ner hinken på pinnen och ställer den på marken, skrattar och skuttar, får syn på äpplet, går dit, böjer sig och tar upp det (Sanna 28/11: "lift ball down in bucket", "polish transition")', ljudtext: '`gung-knarr`, `hink-dunk`, skratt, `smasteg`', ansikte: 'nyfiken → skrattar' },
-  { id: '25', d: 0.4 + L('44') + 2.0 + L('45') + 0.8, plats: 'Halvbild', malin: [M('44', 0.4), M('45', 0.4 + L('44') + 2.0)], ljud: [BR('2b', 0.6 + L('44'), undefined, 1.08), E('mums/mums-5', 1.2 + L('44'), 0.35), E('mums/mums-7', 1.8 + L('44'), 0.2), BR('4b', 2.5 + L('44') + L('45') + 0.0, undefined, 1.08)],
+  { id: '25', d: 0.4 + L('44') + 2.0 + L('45') + 0.8, plats: 'Halvbild', malin: [M('44', 0.4), M('45', 0.4 + L('44') + 2.0)], ljud: [BR('2b', 0.6 + L('44'), undefined, 1.08), E('mums/mums-5', 1.2 + L('44'), 0.35), E('mums/mums-7', 1.8 + L('44'), 0.2)],
     bild: 'Pandan har hämtat äpplet, håller det vid tassens spets. **Pausen:** nickar, tar en tugga', ljudtext: 'glad, `mums`', ansikte: 'mums' },
-  { id: '25b', d: 3.0, plats: 'Trädets utsnitt, marken syns', ljud: [BR('7b', 0.1, 0.5, 1.02), E('tass/tass-1', 0.85), E('swoosh/swoosh-2', 0.95, 0.3), E('boing/boing-3', 1.55, 0.4), FN(6, 1.75, undefined, 1.05), E('hopp-mjuk/hopp-mjuk-3', 2.2, 0.4)],
+  { id: '25b', d: 3.0, plats: 'Trädets utsnitt, marken syns', ljud: [E('tass/tass-1', 0.85), E('swoosh/swoosh-2', 0.95, 0.3), E('boing/boing-3', 1.55, 0.4), FN(6, 1.75, undefined, 1.05), E('hopp-mjuk/hopp-mjuk-3', 2.2, 0.4)],
     bild: 'Pandan står vid hinken, puffar upp bollen ur hinken med tassen, fångar den mot magen och skuttar glatt (Sanna 28/11: "panda hold ball while gunga")', ljudtext: 'nyfiken, `tass`, `boing`, glad', ansikte: 'nyfiken → strålar' },
   { id: '26', d: 0.4 + L('45b') + 2.0 + L('46') + 1.0, plats: 'Helbild', malin: [M('45b', 0.4), M('46', 0.4 + L('45b') + 2.0)],
     ljud: [E('smasteg/smasteg-2', 0.2, 0.35), E('hopp-mjuk/hopp-mjuk-5', 0.6 + L('45b'), 0.4), E('gung-knarr/gung-knarr-1', 1.4 + L('45b'), 0.4), BR('2', 0.6 + L('45b') + 2.0 + L('46'), 0.6, 1.08)],
     bild: 'Pandan går till gunganden med bollen i famnen, skuttar upp i sadeln och gungar lugnt fram och tillbaka med bollen i knät. Hinken tom, äpplet bredvid', ljudtext: '`hopp-mjuk`, `gung-knarr` lågt, förtjust', ansikte: 'glad' },
-  { id: '26b', d: 0.3 + L('46b') + 1.6 + L('46c') + 0.8, plats: 'Närbild', malin: [M('46b', 0.3), M('46c', 0.3 + L('46b') + 1.6)], ljud: [BR('3', 0.5 + L('46b'), undefined, 1.04)],
-    bild: 'Pandan gungar. **Pausen:** fnissar, öronen vippar', ljudtext: 'fniss i pausen', ansikte: 'fnissig' },
+  { id: '26b', d: 2.0 + L('46c') + 0.8, plats: 'Närbild', malin: [M('46c', 2.0)], ljud: [BR('3', 0.4)],
+    bild: 'Pandan gungar och fnissar, öronen vippar. Sedan "Vad mysigt!" ("Är det kul att gunga?" struken, Sanna 8/12)', ljudtext: 'fniss', ansikte: 'fnissig' },
   { id: '27', d: 0.3 + L('47') + 1.8 + L('48') + 0.8, plats: 'Närbild', malin: [M('47', 0.3), M('48', 0.3 + L('47') + 1.8)], ljud: [BR('4', 0.5 + L('47'))],
     bild: 'Pandan tittar på oss. **Pausen:** mysig suck, nickar', ljudtext: 'mysig suck', ansikte: 'blundar, ler' },
   { id: '28', d: 0.7 + L('49') + 0.3 + L('49b') + 1.3, plats: 'Halvbild', malin: [M('49', 0.7), M('49b', 0.7 + L('49') + 0.3)], ljud: [BR('8', 0.9 + L('49') + 0.3 + L('49b'))],
@@ -221,9 +217,9 @@ for (const r of RADER) if (r.malin && !['01a', '01b', '14'].includes(r.id)) r.d 
 const SLAG = { '1': 0.4, '1b': 0.4, '2': 0.6, '3': 0.6, '4': 0.6, '4b': 0.6, '4c': 0.6, '6': 0.6, '6c': 0.4, '6d': 0.4, '7': 0.6, '9': 0.6, '9b': 0.6,
   '10': 0.6, '11': 0.4, '11b': 0.6, '12': 0.4, '12b': 0.6, '13': 0.8, '15': 0.6, '16': 0.4, '17': 0.6, '18': 0.4, '19': 0.6, '21b': 0.6, '22': 0.4,
   '22b': 0.6, '24a': 0.6, '24b': 0.6, '24c': 0.6, '25': 0.6, '26': 0.4, '26b': 0.6, '27': 0.6, '28': 0.4 };
-if (EN) for (const r of RADER) r.d = +(r.d + (SLAG[r.id] || 0)).toFixed(3);
+for (const r of RADER) r.d = +(r.d + (SLAG[r.id] || 0)).toFixed(3);
 
 // ordtider (whisper ord för ord, 2026-11-27): bollen stannar på "där", gunganden vippar på "gung". Mät om om en tagning byts.
 // Engelska (Shanny, 2026-12-04): början av "there" och "rock" ur pauserna i filerna (silencedetect −32 dB), whisper ord för ord som kontroll.
-export const DAR = EN ? { '19': 2.93, '20': 1.69, '24': 3.04 } : { '19': 2.6, '20': 1.32, '24': 2.64 };
-export const GUNG = EN ? { '16b': [0.05, 0.49], '46': [1.42, 2.74] } : { '16b': [0.07, 0.3], '46': [1.72, 2.17] };
+export const DAR = EN ? { '19': 2.93, '20': 1.69, '24': 3.04 } : { '19': 2.93, '20': 1.51, '24': 2.95 };   // sv: tagning v2 8/12
+export const GUNG = EN ? { '16b': [0.05, 0.49], '46': [1.42, 2.74] } : { '16b': [0.05, 0.32], '46': [1.80, 2.77] };

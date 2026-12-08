@@ -1,0 +1,28 @@
+01-kritan-ritar  [warm] Kritan ritar …
+02-vad-blir-det  [curious] Hm … vad blir det nu?
+03-oj-en-gungand  [happy] Oj! En gungand!
+03b-vilken-farg-gunganden  [curious] Vilken färg har gunganden?
+03c-gul-gungand  [happy] Gul! En gul gungand.
+04-hej-pandan  [happy] Hej, pandan! Hej, hej!
+04b-roligt-att-du-kom-ut  [warm] Vad roligt att du kom ut, pandan!
+05-vill-du-leka-ute  [curious] Vill du leka ute, pandan?
+06-vad-kul-nu-leker-vi  [happy] Ja, vad kul! Nu leker vi!
+07-vad-sager-du  [curious] Vad säger du, pandan?
+08-inget-att-leka-med  [warm] Har du inget att leka med?
+09-massor-av-saker  [curious] Hm … det finns ju massor av saker på lekplatsen.
+09b-vill-du-gunga  [curious] Vill du gunga på gunganden?
+09c-inte-nu-okej  [warm] Inte nu? Okej.
+09d-vill-du-leka-i-sandladan  [curious] Vill du leka i sandlådan?
+09e-inte-det-heller  [warm] Inte det heller.
+10-naha-oj-da  [warm] Nähä. Oj då.
+11-vad-ska-pandan-leka-med  [curious] Hm … vad ska pandan leka med?
+12-kritan-ritar-nagot  [happy] Titta! Kritan ritar något på marken.
+13-en-boll  [happy] En boll! Varsågod!
+14-tack-kritan  [happy] Tack, kritan!
+14b-vilken-farg-bollen  [curious] Vilken färg har bollen?
+14c-rod-boll  [happy] Röd! En röd boll.
+15-puffar-pa-bollen  [surprised] Oj! Pandan puffar på bollen!
+16-bollen-gungar  [laughs] Oj! Bollen gungar på gunganden!
+16b-gung-gung-bollen  [playfully] Gung, gung, bollen!
+17-ska-bollen-rulla  [curious] Ska bollen rulla nu, pandan?
+18-ja-bra-ide  [happy] Ja, bra idé!

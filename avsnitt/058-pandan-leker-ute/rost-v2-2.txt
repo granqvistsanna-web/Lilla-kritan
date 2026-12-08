@@ -1,0 +1,20 @@
+19-i-sandladan  [happy] Bollen rullar. Rulla, rulla … där! I sandlådan.
+19b-full-av-sand  [laughs] Oj, bollen är full av sand!
+20-bakom-gunganden  [happy] Rulla, rulla … där! Bakom gunganden.
+20b-ser-du-bollen  [curious] Ser du bollen, pandan? Ja, där är den!
+21-bollen-ar-borta  [curious] Oj, nu är bollen borta. Pandan vet inte var bollen är.
+22-kan-du-hjalpa  [warm] Kan du hjälpa pandan? Kan du se var bollen är?
+23-bakom-tradet  [happy] Ja, där! Bakom trädet!
+24-bollen-rullar-fram  [happy] Bollen rullar fram. Rulla, rulla … där!
+25-bollen-ar-tillbaka  [happy] Bollen är tillbaka! Nu är pandan glad.
+26-puffade-hogt  [surprised] Oj! Pandan puffade bollen högt!
+27-fastnade-i-tradet  [surprised] Oj! Bollen fastnade uppe i trädet!
+28-kan-du-na-bollen  [curious] Kan du nå bollen, pandan?
+29-tradet-ar-for-hogt  [warm] Nej, trädet är för högt.
+31-ett-apple  [surprised] Oj! Ett äpple ramlade ner!
+32-applet-rullade-ivag  [warm] Oj då. Äpplet rullade iväg.
+33-vilken-farg  [curious] Vilken färg har äpplet?
+34-ar-det-gront  [playfully] Är det grönt? Nej.
+35-ar-det-gult  [playfully] Är det gult? Nej.
+36-det-ar-rott  [happy] Det är rött! Precis som bollen.
+37-rott-apple-rod-boll  [warm] Ett rött äpple och en röd boll.
