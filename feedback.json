@@ -18968,9 +18968,10 @@
   "sec": -1,
   "tags": [],
   "note": "consider how to make an more intresting intro, less abrupt",
-  "fixed": false,
+  "fixed": true,
   "at": 1796714729442,
-  "render": "2026-12-08 08:21 (intro: raden fylls med tomma platser och skivan poppar fram; Q på 20,4; munnen öppen så länge bokstaven sjungs (--snabb))"
+  "render": "2026-12-08 08:21 (intro: raden fylls med tomma platser och skivan poppar fram; Q på 20,4; munnen öppen så länge bokstaven sjungs (--snabb))",
+  "fixedAt": 1796715516510
  },
  "oxklczh0z1mxedkf2h": {
   "ep": "074-farger",
@@ -18978,9 +18979,10 @@
   "sec": -1,
   "tags": [],
   "note": "add lilla kritan intro too",
-  "fixed": false,
+  "fixed": true,
   "at": 1796714741321,
-  "render": "2026-12-08 08:21 (intro: raden fylls med tomma platser och skivan poppar fram; Q på 20,4; munnen öppen så länge bokstaven sjungs (--snabb))"
+  "render": "2026-12-08 08:21 (intro: raden fylls med tomma platser och skivan poppar fram; Q på 20,4; munnen öppen så länge bokstaven sjungs (--snabb))",
+  "fixedAt": 1796715516510
  },
  "heqjqcpjn1mxedki8d": {
   "ep": "074-farger",
@@ -18988,8 +18990,9 @@
   "sec": 36,
   "tags": [],
   "note": "add outro",
-  "fixed": false,
+  "fixed": true,
   "at": 1796714745421,
-  "render": "2026-12-08 08:21 (intro: raden fylls med tomma platser och skivan poppar fram; Q på 20,4; munnen öppen så länge bokstaven sjungs (--snabb))"
+  "render": "2026-12-08 08:21 (intro: raden fylls med tomma platser och skivan poppar fram; Q på 20,4; munnen öppen så länge bokstaven sjungs (--snabb))",
+  "fixedAt": 1796715516510
  }
 }
