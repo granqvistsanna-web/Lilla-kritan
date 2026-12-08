@@ -1,0 +1,87 @@
+{
+  "storlek": 1024,
+  "kropp": "cut/asna-body.png",
+  "lager": [
+    "svans",
+    "ben-1",
+    "ben-3",
+    "ben-2",
+    "ben-4",
+    "body",
+    "huvud"
+  ],
+  "delar": {
+    "huvud": {
+      "fil": "cut/asna-huvud.png",
+      "vridpunkt": [
+        258,
+        618
+      ]
+    },
+    "svans": {
+      "fil": "cut/asna-svans.png",
+      "vridpunkt": [
+        804,
+        450
+      ]
+    },
+    "ben-1": {
+      "fil": "cut/asna-ben-1.png",
+      "vridpunkt": [
+        690,
+        918
+      ]
+    },
+    "ben-3": {
+      "fil": "cut/asna-ben-3.png",
+      "vridpunkt": [
+        402,
+        918
+      ]
+    },
+    "ben-2": {
+      "fil": "cut/asna-ben-2.png",
+      "vridpunkt": [
+        636,
+        924
+      ]
+    },
+    "ben-4": {
+      "fil": "cut/asna-ben-4.png",
+      "vridpunkt": [
+        330,
+        924
+      ]
+    }
+  },
+  "oga": [
+    [
+      195,
+      414,
+      24
+    ],
+    [
+      321,
+      414,
+      24
+    ]
+  ],
+  "mun": [
+    258,
+    621,
+    66
+  ],
+  "kinder": [
+    [
+      144,
+      468,
+      30
+    ],
+    [
+      372,
+      468,
+      30
+    ]
+  ],
+  "kind_farg": "#EFA3A8"
+}
