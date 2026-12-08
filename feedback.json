@@ -18941,9 +18941,10 @@
   "sec": 1,
   "tags": [],
   "note": "polish intro",
-  "fixed": false,
+  "fixed": true,
   "at": 1796714283705,
-  "render": "2026-12-06 23:43 (A–Q en bokstav senare: när H sjungs lyser H; nu med sången (förra uppladdningen var stum) (--snabb))"
+  "render": "2026-12-06 23:43 (A–Q en bokstav senare: när H sjungs lyser H; nu med sången (förra uppladdningen var stum) (--snabb))",
+  "fixedAt": 1796714481147
  },
  "0izqdpg05lmxedb4ku": {
   "ep": "074-farger",
@@ -18951,8 +18952,9 @@
   "sec": 21,
   "tags": [],
   "note": "sing Q here, polish timing of letters in song and animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1796714307822,
-  "render": "2026-12-06 23:43 (A–Q en bokstav senare: när H sjungs lyser H; nu med sången (förra uppladdningen var stum) (--snabb))"
+  "render": "2026-12-06 23:43 (A–Q en bokstav senare: när H sjungs lyser H; nu med sången (förra uppladdningen var stum) (--snabb))",
+  "fixedAt": 1796714481147
  }
 }
