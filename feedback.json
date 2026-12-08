@@ -19330,9 +19330,10 @@
   "sec": 7,
   "tags": [],
   "note": "turning pages still look bad. maybe we need to make it more simple",
-  "fixed": false,
+  "fixed": true,
   "at": 1796755963985,
-  "render": "2026-12-08 19:21 (Sidvändningen: kameran drar ut till hela boken, bladet i papper med ljus och skugga, hörnet lyfts först (vändning 1 och 2))"
+  "render": "2026-12-08 19:21 (Sidvändningen: kameran drar ut till hela boken, bladet i papper med ljus och skugga, hörnet lyfts först (vändning 1 och 2))",
+  "fixedAt": 1796756913345
  },
  "i3xrlmqpusmxf24ec4": {
   "ep": "075",
@@ -19340,8 +19341,9 @@
   "sec": 7,
   "tags": [],
   "note": "also a bit too slow transition",
-  "fixed": false,
+  "fixed": true,
   "at": 1796755984276,
-  "render": "2026-12-08 19:21 (Sidvändningen: kameran drar ut till hela boken, bladet i papper med ljus och skugga, hörnet lyfts först (vändning 1 och 2))"
+  "render": "2026-12-08 19:21 (Sidvändningen: kameran drar ut till hela boken, bladet i papper med ljus och skugga, hörnet lyfts först (vändning 1 och 2))",
+  "fixedAt": 1796756913345
  }
 }
