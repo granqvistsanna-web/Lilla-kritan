@@ -1026,7 +1026,10 @@ U.satt(PARM[1]); scen.updateMatrixWorld(true);
   U.VY.vandUt = () => [v3(0, 2.7, 3.3), v3(0, 0.45, -0.3), 34];   // fix 11: hela boken uppifrån (fix 9: 0, 1,75, 4,1), bladets ovansida syns längre
   U.VY.vandB = () => { const [p, m, f] = U.VY.vand(); return [p.clone().add(v3(-0.14, 0.06, -0.16)), m.clone().add(v3(-0.08, -0.03, 0)), f]; };
   U.VY.grisNara = () => [v3(GR2[0] + 0.1, 0.25, GR2[1] + 0.72), v3(GR2[0] + 0.1, 0.16, GR2[1]), 28]; }
-const KAM = kamera(cam, U.VY, { fovGlid: true, blur: n => /nara|agg/.test(n) ? 0.008 : /halv|djur|mata|gom|leo6|hej|karra/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
+// fix 14 (Sanna 8/12 "förbättra kameravinklar och overall flow, ungefär som kritans bok sommar eller höst"): kameran lite högre i
+// figurernas bilder och tittar ner på marken som en scen (062:s lyft), mindre himmel och mer gräs runt djuren
+const KLYFT = /^(nara|naraKo|grisNara|karra1|karraNara|hej-|gom)/, KLYFT2 = /^(halv$|mata$|djur$)/;
+const KAM = kamera(cam, U.VY, { fovGlid: true, lyft: n => KLYFT2.test(n) ? 0.11 : KLYFT.test(n) ? 0.06 : 0, blur: n => /nara|agg/.test(n) ? 0.008 : /halv|djur|mata|gom|leo6|hej|karra/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
 const GLID = { '23b': [0.1, 1.0], '23c': [0, 1.2], '34i': [0, 1.2], '03': [0, 1.6], '12': [0.1, 1.0], '21b': [0.1, 1.0], '26b': [0.1, 1.0], '31b': [0.1, 1.0], '17': [0, 0.8], '22': [0, 0.8], '27': [0, 0.8], '33': [0, 0.8], '36': [0, 1.2], '39': [0, 1.0], '16': [0, 0.8] };
 let forra = '';
 const G0 = v3(0, SIDA, 0);
@@ -1065,6 +1068,24 @@ for (const r of RAD) {
   if (key === forra) continue; forra = key;
   if (GLID[r.id]) glid(r.s + GLID[r.id][0], GLID[r.id][1], namn, G0); else vy(r.s, namn, G0);
 }
+// fix 14: lugna zoomar på nyckelögonblicken (062 tryck(), 28/11 alla bokavsnitten): kameran skjuter mjukt in mitt i en vy (k × avståndet
+// mot målet, d s, aldrig ett ryck) och står sedan nästan still till nästa vy
+{ const LAGE_E = { glid: k => 0.5 - 0.5 * Math.cos(PI * k), push: k => k, settle: k => 1 - (1 - k) ** 3, hold: () => 0 };
+  const tryck = (t, d, k) => {
+    const V = KAM.VYER; V.sort((a, b) => a.t - b.t);
+    const i = V.findLastIndex(v => v.t <= t), v = V[i], nx = V[i + 1], slut = nx ? nx.t : DURATION; d = Math.min(d, slut - t - 0.4); if (d < 0.6) return;
+    const b = v.till ?? v.fran, e = LAGE_E[v.rorelse ?? 'glid'](k01((t - v.t) / (slut - v.t))), A = v.fran.map((a, j) => lerp(a, b[j], e));
+    const C = [A[0], A[1] * k, A[4] + (A[2] - A[4]) * k, A[3], A[4]], D = [C[0] + 0.4, C[1] * 0.99, C[4] + (C[2] - C[4]) * 0.99, C[3], C[4]];
+    v.till = A; const { in: _i, ut: _u, ...w } = v;
+    V.splice(i + 1, 0, { ...w, t, fran: A, till: C, rorelse: 'glid' }, { ...w, t: t + d, fran: C, till: D, rorelse: 'glid' });
+    if (nx?.rorelse === 'glid') { const [p0, m0] = fran3(D, KAM.platser[v.mot]), P = KAM.platser[nx.mot]; nx.fran = lage(p0, paZ(p0, m0, P[2]), P); } };
+  tryck(S('07') + 1.6, 1.8, 0.88);   // "Hej, leoparden!" när hon vinkar
+  for (const id of ['11', '21', '26', '31']) tryck(S(id) + 0.4, 1.6, 0.88);   // "En ko! Hej, kon!" (och grisen, lammet, hönan)
+  tryck(S('18') + 0.2, 1.6, 0.9);    // kon: mums
+  tryck(S('28') + 0.3, 1.4, 0.9);    // lammet är mätt
+  tryck(S('34') + 3.3, 1.4, 0.88);   // "Oj! Ett ägg!"
+  tryck(S('36') + 0.3, 2.0, 0.9);    // "Åh, vilken fin dag på bondgården!"
+}   // (23f och 43 provade: zoomen skar leoparden vid kanten respektive hatten)
 
 // ---- ljudet ----
 const VOL = f => /(glitter|glimt)/.test(f) ? 0.85 : /prassel/.test(f) ? 0.9 : /(pop|swoosh|landa-mjuk)/.test(f) ? 0.7 : /spinn/.test(f) ? 1.1 : 1.0;
