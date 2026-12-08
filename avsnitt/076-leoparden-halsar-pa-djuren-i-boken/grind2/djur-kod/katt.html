@@ -16,6 +16,7 @@
   main.alla{grid-template-columns:repeat(3,minmax(0,420px))}
   main.alla .kort[data-k="4"]{grid-column:1/-1;justify-self:center;width:min(860px,100%)}
   main.alla .kort[data-k="5"]{display:none}
+  main.alla .kort[data-k="7"]{grid-column:1/-1;justify-self:center;width:min(860px,100%);order:6}
   main.alla .kort[data-k="1"]{order:1} main.alla .kort[data-k="2"]{order:2} main.alla .kort[data-k="6"]{order:3} main.alla .kort[data-k="3"]{order:4} main.alla .kort[data-k="4"]{order:5}
   .kort[data-k="5"]{width:min(1280px,96vw)!important}
   .tre{display:grid;grid-template-columns:repeat(3,1fr);gap:16px} .tre>div{display:flex;flex-direction:column;gap:6px}
@@ -28,7 +29,7 @@
 </head>
 <body data-theme="light">
 <div class="bar" id="bar">
-  <button data-v="1">1 · Rund som kon</button><button data-v="2">2 · Från sidan</button><button data-v="3">3 · Sitter</button><button data-v="4">4 · Kattungarna</button><button data-v="5">5 · Huvuden</button><button data-v="6">6 · Flow-delar</button><button data-v="0">0 · Alla</button>
+  <button data-v="1">1 · Rund som kon</button><button data-v="2">2 · Från sidan</button><button data-v="3">3 · Sitter</button><button data-v="4">4 · Kattungarna</button><button data-v="5">5 · Huvuden</button><button data-v="6">6 · Flow-delar</button><button data-v="7">7 · Flow-kattungar</button><button data-v="0">0 · Alla</button>
   <span class="sep"></span>
   <button data-a="vila" class="on">Vila</button><button data-a="ga">Gå (g)</button><button data-a="mjau">Mjau (m)</button><button data-a="hopp">Hopp (h)</button><button data-a="tumla">Tumla (t)</button>
   <span class="sep"></span>
@@ -122,6 +123,8 @@ document.getElementById('gdefs').querySelector('defs').insertAdjacentHTML('befor
   + kritFilter('kornH','x="-4%" y="-4%" width="108%" height="108%"', false, {ljus:[34,11]})                          // huvudet: kanten som eget lager (halsen)
   + kritFilter('skuggBildK','x="-4%" y="-4%" width="108%" height="108%"', false, {bild:1, under:[18,7], ljus:[30,12]})   // Flow-kroppen: egen kritstruktur, bara skuggning
   + kritFilter('kornBF','x="-15%" y="-6%" width="130%" height="112%"', false, {utanPrick:1, ovanMork:[38,9]})   // Flow-ben: krittand utan vita prickar, målad kontur som stroke
+  + `<filter id="fGra" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".27 .53 .1 0 -.02  .28 .55 .1 0 -.01  .29 .56 .12 0 .01  0 0 0 1 0"/></filter>
+     <filter id="fSvart" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 2.05 0 -.65  0 0 2.05 0 -.67  0 0 2.05 0 -.69  0 0 0 1 0"/></filter>`
   + kritFilter('skuggBildH','x="-4%" y="-4%" width="108%" height="108%"', false, {bild:1, under:[10,6], ljus:[34,11]})   // Flow-huvudet
   + `<filter id="kritkant" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">${kritBand}<feComposite in="kantgra" in2="SourceAlpha" operator="in"/></filter>
      ${['papper','papperLiten'].map((n,i)=>{ const k=i?0.55:1; return `<filter id="${n}" x="-15%" y="-15%" width="130%" height="140%" color-interpolation-filters="sRGB">
@@ -163,7 +166,7 @@ function kantFilter(id, vbW, hojd){
       <feMerge><feMergeNode in="vit"/><feMergeNode in="bild"/></feMerge></filter>
     <filter id="kantBara-${id}" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">${bas}</filter>`;
 }
-const HOJD = { s6:240, s1:250, s2:250, s3:250, s4:178, shA:250, shB:250, shC:250, szA:250, szB:250, szC:250 };
+const HOJD = { s7:160, s6:240, s1:250, s2:250, s3:250, s4:178, shA:250, shB:250, shC:250, szA:250, szB:250, szC:250 };
 
 // ---------- delar ----------
 // ---------- nya huvuden (grind 2, 8/12): rundare, större öron närmare, ögon på mittlinjen, liten nos lågt ----------
@@ -219,15 +222,15 @@ function huvud2(id, typ, o={}){
 // retuscherade ur nosfläcken (originalet katt-flow/huvud-med-mun.png); nos, mun, ögon, kinder, morrhår och ben ritas i kod.
 // Öronens och svansens skaft ligger bakom huvudet och kroppen.
 const FLOW = { fur:'#EAA667', far:'#D69356', cream:'#F7E8CB', linje:'#C27C4B' };
-function huvudFlow(id){
-  const nos=5, ny=12, E={x:31,y:-6,rx:10.5,ry:12.5};
+function huvudFlow(id, o={}){   // o.bf = färgfilter på de målade bilderna (kattungarna), o.ogon = ögonskala, o.ring = ljus ring runt ögonen (svart päls)
+  const nos=5, ny=12, g=o.ogon||1, E={x:31,y:-6,rx:10.5*g,ry:12.5*g}, bf=o.bf?`filter="${o.bf}"`:'';
   // öronen växer ur huvudet som i referensen: ytterkanten fortsätter huvudets sida, basen (bildrad O[4]) djupt inne i huvudet.
   // O = [bredd, basX, basY, lutning, bildrad i basen]. Högre upp (8/12 första försöket, [52,36,-60,7,90]) svävade de.
   const O=[46,33,-52,4,84], k=O[0]/100;
-  const ora=(s,f,cx)=>{ const sg=s==='L'?-1:1; return `<g id="${id}-ora${s}"><g transform="rotate(${sg*O[3]} ${sg*O[1]} ${O[2]})"><image href="katt-flow/${f}.png" x="${(sg*O[1]-cx*k).toFixed(1)}" y="${(O[2]-O[4]*k).toFixed(1)}" width="${O[0]}" height="${(197*k).toFixed(1)}"/></g></g>`; };
+  const ora=(s,f,cx)=>{ const sg=s==='L'?-1:1; return `<g id="${id}-ora${s}"><g transform="rotate(${sg*O[3]} ${sg*O[1]} ${O[2]})"><image ${bf} href="katt-flow/${f}.png" x="${(sg*O[1]-cx*k).toFixed(1)}" y="${(O[2]-O[4]*k).toFixed(1)}" width="${O[0]}" height="${(197*k).toFixed(1)}"/></g></g>`; };
   const ogon=s=>`<ellipse cx="${s*E.x}" cy="${E.y}" rx="${E.rx}" ry="${E.ry}" fill="${EYE}"/><circle cx="${s*E.x+E.rx*.32}" cy="${E.y-E.ry*.38}" r="${E.rx*.34}" fill="#fff"/><circle cx="${s*E.x-E.rx*.3}" cy="${E.y+E.ry*.4}" r="${E.rx*.13}" fill="#fff" opacity=".8"/>`;
   const morr=s=>[[-4,-7],[0,0],[4,7]].map(([a,b])=>`<path d="M${s*24},${ny+3+a*.4} Q${s*42},${ny+3+a+b*.2} ${s*60},${ny+3+a*1.6}"/>`).join('');
-  const bild=`<image href="katt-flow/huvud.png" x="-75" y="-66" width="150" height="119.1"/>`;
+  const bild=`<image ${bf} href="katt-flow/huvud.png" x="-75" y="-66" width="150" height="119.1"/>`;
   return `
   <g id="${id}-huvud">
     ${ora('L','ora1',41)}${ora('R','ora2',58)}
@@ -236,7 +239,7 @@ function huvudFlow(id){
     <g filter="url(#skuggBildH)">${bild}</g>
     <g id="${id}-ansikte">
       <circle cx="-50" cy="16" r="10" fill="${PINK}" opacity=".42"/><circle cx="50" cy="16" r="10" fill="${PINK}" opacity=".42"/>
-      <g transform="translate(0,-6)"><g id="${id}-ogon">${ogon(-1)}${ogon(1)}</g></g>
+      <g transform="translate(0,-6)"><g id="${id}-ogon">${o.ring?[-1,1].map(s=>`<ellipse cx="${s*E.x}" cy="${E.y}" rx="${E.rx+3}" ry="${E.ry+3}" fill="${o.ring}"/>`).join(''):''}${ogon(-1)}${ogon(1)}</g></g>
       <g class="morr" stroke-width="1.3" stroke-linecap="round" fill="none" opacity=".42">${morr(-1)}${morr(1)}</g>
       <g transform="translate(0,${ny+4.5}) scale(1.2)"><g id="${id}-gap" transform="scale(1,0)"><path d="M-8,0 Q0,-1.5 8,0 Q7,14 0,15 Q-7,14 -8,0Z" fill="#7a2f35"/><ellipse cx="0" cy="10" rx="4.5" ry="3.2" fill="${PINK}"/></g></g>
       <path id="${id}-mun" d="M0,${ny} L0,${ny+5} Q-4,${ny+13} -11,${ny+9} M0,${ny+5} Q4,${ny+13} 11,${ny+9}" fill="none" stroke="${EYE}" stroke-width="2.1" stroke-linecap="round"/>
@@ -244,11 +247,33 @@ function huvudFlow(id){
     </g>
   </g>`;
 }
+// en hel Flow-katt; P = mått (katten i vy 6, kattungarna i vy 7). Allt i samma ram: marken vid y≈290, huvudet till höger.
+function flowKatt(id, P){
+  const [kx,ky,kw,kh]=P.kropp, [sx,sy,sr,ss]=P.svans, bf=P.bf?`filter="${P.bf}"`:'', F=P.F||FLOW;
+  return `${skugga(...P.skugga)}
+     <g ${KANT}>
+     <g id="${id}-sv"><g transform="translate(${sx},${sy}) rotate(${sr}) scale(${-ss},${ss}) translate(-45,-222)">${svansF(id,bf)}</g></g>
+     ${benF(id+'-b1',P.ben[0][0],P.benY,P.w,P.l+2,1,F)}${benF(id+'-b3',P.ben[0][1],P.benY,P.w,P.l+2,1,F)}
+     ${benF(id+'-b2',P.ben[1][0],P.benY+4,P.w+2,P.l,0,F)}${benF(id+'-b4',P.ben[1][1],P.benY+4,P.w+2,P.l,0,F)}
+     <g id="${id}-kropp"><g filter="url(#skuggBildK)"><image ${bf} href="katt-flow/kropp.png" x="${kx}" y="${ky}" width="${kw}" height="${kh}"/></g></g>
+     <g id="${id}-hg">${huvudFlow(id,P)}</g></g>`;
+}
+const FLOW_KATT = { kropp:[100,122,210,130.8], svans:[122,196,38,0.3], ben:[[136,258],[156,280]], benY:220, w:24, l:64, skugga:[212,296,124] };
+// kattungarna: kortare och rundare kropp, stort huvud och stora ögon, korta ben. Pälsen färgas om med feColorMatrix på de målade bilderna
+// (grå: gråskala med lite blått; svartvit: blå kanalen skiljer orange (B≈103) från grädde (B≈203), så orange blir svart och grädde vitt).
+const FK_MATT = { kropp:[120,146,160,118], svans:[138,180,34,0.24], ben:[[150,248],[168,266]], benY:248, w:22, l:40, skugga:[205,294,100],
+  bas:[200,264], hals:[280,146], skalaH:1.14, ogon:1.18, svansBild:[138,180], knan:true, legs:{a:['b2','b3'],b:['b1','b4']}, swing:16 };
+const FK = [
+  { ...FK_MATT, pal:'orange' },
+  { ...FK_MATT, pal:'gra', bf:'url(#fGra)', F:{ fur:'#A1A5B0', far:'#8A8F99', cream:'#EEEBE6', linje:'#6C717A' } },
+  { ...FK_MATT, pal:'svartvit', bf:'url(#fSvart)', ring:'#EDE3CF', F:{ fur:'#2D2823', far:'#221E1A', cream:'#F6F2EA', linje:'#141110' } },
+];
+
 // Flow-svansen i tre delar, skarvarna på släta ställen mellan ränderna (bildkolumn 248 och 304), mjukt övertonade 16 px,
 // så att mitten och spetsen kan följa efter basen. Lederna ligger på mittlinjen i bildens koordinater (före spegling).
 const SV_LED = [[248,106],[304,108]];
-function svansF(id){
-  const bild=`<image href="katt-flow/svans.png" width="433" height="227"/>`;
+function svansF(id, bf=''){
+  const bild=`<image ${bf} href="katt-flow/svans.png" width="433" height="227"/>`;
   const grad=(n,x)=>`<linearGradient id="${id}-svg${n}" gradientUnits="userSpaceOnUse" x1="${x-8}" y1="0" x2="${x+8}" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
     <mask id="${id}-svm${n}" maskUnits="userSpaceOnUse" x="-50" y="-50" width="560" height="330"><rect x="-50" y="-50" width="560" height="330" fill="url(#${id}-svg${n})"/></mask>`;
   return `<defs>${grad(1,SV_LED[0][0])}${grad(2,SV_LED[1][0])}<clipPath id="${id}-svc0"><rect x="-50" y="-50" width="${SV_LED[0][0]+58}" height="330"/></clipPath><clipPath id="${id}-svc1"><rect x="-50" y="-50" width="${SV_LED[1][0]+58}" height="330"/></clipPath></defs>
@@ -258,15 +283,15 @@ function svansF(id){
 }
 
 // Flow-ben: smalnar lite mot tassen, målad brun kontur som kroppen, tassen en rund kudde som pekar framåt (katten tittar åt höger)
-function benF(id, x, y, w, l, far){   // med knä (Sanna 8/12 "testa knän"): nedre delen ${id}-n/-n2 böjs bakåt när tassen lyfts, k slår av
-  const u=w*0.84, kw=w*0.46, k=y+l*0.52, f=y+l, c=far?FLOW.far:FLOW.fur;
+function benF(id, x, y, w, l, far, F=FLOW){   // med knä (Sanna 8/12 "testa knän"): nedre delen ${id}-n/-n2 böjs bakåt när tassen lyfts, k slår av
+  const u=w*0.84, kw=w*0.46, k=y+l*0.52, f=y+l, c=far?F.far:F.fur;
   const ovan=`M${x-w/2},${y-24} L${x+w/2},${y-24} L${x+kw},${k} L${x-kw},${k}Z`, nedan=`M${x-kw},${k} L${x+kw},${k} L${x+u/2},${f-5} L${x-u/2},${f-5}Z`;
-  const O=`stroke="${FLOW.linje}" stroke-width="3.4" stroke-linejoin="round"`;   // konturen som eget lager under fyllningen: syns bara i ytterkanten, aldrig i knäleden
+  const O=`stroke="${F.linje}" stroke-width="3.4" stroke-linejoin="round"`;   // konturen som eget lager under fyllningen: syns bara i ytterkanten, aldrig i knäleden
   return `<g ${far?'':'filter="url(#papper)"'}><g id="${id}" filter="url(#kornBF)" data-x="${x}" data-y="${y}" data-l="${l}" data-k="${k}">
     <path fill="${c}" ${O} d="${ovan}"/><circle fill="${c}" ${O} cx="${x}" cy="${k}" r="${kw}"/>
     <g id="${id}-n"><path fill="${c}" ${O} d="${nedan}"/></g>
     <path fill="${c}" d="${ovan}"/><circle fill="${c}" cx="${x}" cy="${k}" r="${kw}"/>
-    <g id="${id}-n2"><path fill="${c}" d="${nedan}"/><ellipse fill="${FLOW.cream}" stroke="${FLOW.linje}" stroke-width="1.7" cx="${x+1.5}" cy="${f-6}" rx="${u/2+2.5}" ry="6.5"/></g></g></g>`;
+    <g id="${id}-n2"><path fill="${c}" d="${nedan}"/><ellipse fill="${F.cream}" stroke="${F.linje}" stroke-width="1.7" cx="${x+1.5}" cy="${f-6}" rx="${u/2+2.5}" ry="6.5"/></g></g></g>`;
 }
 
 // ett ben, vridpunkt i höften (x,y); toppen göms alltid av kroppen
@@ -316,13 +341,7 @@ const V = {
    // svansen: från bakom höger lår, ner och fram längs marken framför tassarna
    svansPunkter:[[262,262],[294,278],[304,300],[286,315],[246,320],[206,320],[172,314]], svansFram:2 },
  6:{ namn:'Flow-delar', idé:'Kropp, huvud, öron och svans målade i Flow (dockarket), samma kritstruktur som bilderna. Nos, mun, ögon, kinder, morrhår och ben i kod, så munnen öppnas på mjau. Pälsfärgen (f) gäller inte de målade delarna.',
-   svg:id=>`${skugga(212,296,124)}
-     <g ${KANT}>
-     <g id="${id}-sv"><g transform="translate(122,196) rotate(38) scale(-0.3,0.3) translate(-45,-222)">${svansF(id)}</g></g>
-     ${benF(id+'-b1',136,220,24,66,1)}${benF(id+'-b3',258,220,24,66,1)}
-     ${benF(id+'-b2',156,224,26,64)}${benF(id+'-b4',280,224,26,64)}
-     <g id="${id}-kropp"><g filter="url(#skuggBildK)"><image href="katt-flow/kropp.png" x="100" y="122" width="210" height="130.8"/></g></g>
-     <g id="${id}-hg">${huvudFlow(id)}</g></g>`,
+   svg:id=>flowKatt(id, FLOW_KATT),
    bas:[205,252], hals:[300,146], skalaH:0.92, svansBild:[122,196], knan:true, legs:{a:['b2','b3'],b:['b1','b4']}, swing:19 },
 };
 
@@ -355,7 +374,9 @@ const kort5 = `<div class="kort" data-k="5"><h2>5 · Tre nya huvuden på samma k
    <h2>${HV[T].namn}</h2><p>${HV[T].text}</p></div>`).join('')}</div></div>`;
 main.innerHTML = Object.entries(V).map(([k,v])=>`<div class="kort" data-k="${k}"><div class="scen"><svg viewBox="0 0 400 340" id="s${k}"><g class="boil">${v.svg('c'+k)}</g></svg></div><h2>${k} · ${v.namn}</h2><p>${v.idé}</p></div>`).join('')
  + `<div class="kort" data-k="4"><div class="scen"><svg viewBox="0 0 600 300" id="s4"><g class="boil">${KU.map((u,i)=>`<g transform="translate(${u.x},0)">${kattunge('u'+i)}</g>`).join('')}</g></svg></div>
-    <h2>4 · Kattungarna</h2><p>Tre kattungar, orange, grå och svartvit: mindre, rundare, stort huvud och stora ögon, korta ben. Byggda som kon (rund, från sidan) så de passar ihop med vilken katt du än väljer. Pip-mjau (m), hopp (h) och tumla (t): de lekbockar, kastar sig fram och trillar baklänges på rumpan.</p></div>` + kort5;
+    <h2>4 · Kattungarna</h2><p>Tre kattungar, orange, grå och svartvit: mindre, rundare, stort huvud och stora ögon, korta ben. Byggda som kon (rund, från sidan) så de passar ihop med vilken katt du än väljer. Pip-mjau (m), hopp (h) och tumla (t): de lekbockar, kastar sig fram och trillar baklänges på rumpan.</p></div>` + kort5
+ + `<div class="kort" data-k="7"><div class="scen"><svg viewBox="0 0 600 300" id="s7"><g class="boil">${FK.map((u,i)=>`<g id="f${i}" transform="translate(${200*i-26},95) scale(.62)">${flowKatt('f'+i,u)}</g>`).join('')}</g></svg></div>
+    <h2>7 · Flow-kattungarna</h2><p>Samma målade Flow-delar som katten i vy 6, i kattungemått: kortare och rundare kropp, stort huvud, stora ögon och korta ben med knän. Orange, grå och svartvit (färgade med filter, ben i kod). Pip-mjau (m) en efter en och gå (g).</p></div>`;
 
 // per scen: vit kant efter husregeln + line boil (av i 076, b slår på för att jämföra)
 document.querySelectorAll('.scen svg').forEach(s=>{
@@ -377,6 +398,7 @@ function farga(rot, p){
 }
 function fargaAlla(){ for(const k in V) farga(document.getElementById('s'+k), pal); for(const p of ['sh','sz']) for(const T of ['A','B','C']) farga(document.getElementById(p+T), pal); KU.forEach((u,i)=>farga(document.getElementById('u'+i), u.pal)); }
 fargaAlla();
+FK.forEach((u,i)=>farga(document.getElementById('f'+i), PALS[u.pal]));   // morrhåren i Flow-kattungarna
 // stillbilderna: huvudet på plats, svansen ritad, färgat
 setTimeout(()=>{ for(const p of ['h','z']) for(const T of HUVTYP){ const id=p+T;
   document.getElementById(id+'-hg').setAttribute('transform','translate(150,150)');
@@ -429,17 +451,9 @@ function ansikte(c, t, k, mjF, oppen){
   $(c+'-mun').setAttribute('opacity', oppen>0.12?0:1);
 }
 
-let TFRYS = new URLSearchParams(location.search).get('t');   // ?t=2 fryser tiden (kontroll och stillbilder)
-function ram(ms){
-  const t = TFRYS!==null ? +TFRYS : ms/1000;
-  // line boil: ny brusbild 6 ggr/s, 2,5 px i bild
-  document.querySelectorAll('.scen svg').forEach(s=>{ const w=s.getBoundingClientRect().width; if(!w)return;
-    if(!boil) return; $('bt-'+s.id).setAttribute('seed', Math.floor(t*6)%50+1); $('bd-'+s.id).setAttribute('scale',(2.5*s.viewBox.baseVal.width/w).toFixed(2)); });
-  const mj=t-mjauT, mjF = mj<0.9 ? bump(mjuk(mj/0.9)) : 0;
-
-  // katterna
-  for(const [k,v] of Object.entries(V)){
-    const c='c'+k, gar = lage==='ga' && !v.sitter, fas=t*6.2;
+// en katt (V) eller Flow-kattunge (FK) per bildruta
+function animera(c, v, k, t, mjF){
+    const gar = lage==='ga' && !v.sitter, fas=t*6.2;
     const andas=Math.sin(t*2.1)*1.4, bob = gar? -Math.abs(Math.sin(fas))*3 : 0;
     const [bx,by]=v.bas;
     $(c+'-kropp').setAttribute('transform',`translate(0,${bob}) translate(${bx},${by}) scale(1,${1+andas/170}) translate(${-bx},${-by})`);
@@ -463,6 +477,18 @@ function ram(ms){
     }
     else rita(c+'-sv', kedja(v,sw));
   }
+
+let TFRYS = new URLSearchParams(location.search).get('t');   // ?t=2 fryser tiden (kontroll och stillbilder)
+function ram(ms){
+  const t = TFRYS!==null ? +TFRYS : ms/1000;
+  // line boil: ny brusbild 6 ggr/s, 2,5 px i bild
+  document.querySelectorAll('.scen svg').forEach(s=>{ const w=s.getBoundingClientRect().width; if(!w)return;
+    if(!boil) return; $('bt-'+s.id).setAttribute('seed', Math.floor(t*6)%50+1); $('bd-'+s.id).setAttribute('scale',(2.5*s.viewBox.baseVal.width/w).toFixed(2)); });
+  const mj=t-mjauT, mjF = mj<0.9 ? bump(mjuk(mj/0.9)) : 0;
+
+  // katterna
+  for(const [k,v] of Object.entries(V)) animera('c'+k, v, +k, t, mjF);
+  FK.forEach((u,i)=>{ const pm=t-mjauT-i*0.22; animera('f'+i, u, 11+i*1.7, t, pm>0&&pm<0.6 ? bump(pm/0.6) : 0); });   // Flow-kattungarna: pip-mjau en efter en
 
   // kattungarna
   const mjU=t-mjauT, ht=t-hoppT, tt=t-tumlaT;
@@ -523,7 +549,7 @@ function skuggVaxla(){ skuggning=!skuggning;
   const k=bar.querySelector('[data-y]'); k.textContent='Skuggning (y): '+(skuggning?'på':'av'); k.classList.toggle('on',skuggning); }
 function mork(){ const b=document.body; b.dataset.theme = b.dataset.theme==='dark'?'light':'dark'; }
 bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(b.dataset.v)visa(b.dataset.v); else if(b.dataset.a)satt(b.dataset.a); else if('f' in b.dataset)pals(); else if('b' in b.dataset)boilVaxla(); else if('y' in b.dataset)skuggVaxla(); else if('kn' in b.dataset)knaVaxla(); else if('d' in b.dataset)mork();});
-addEventListener('keydown',e=>{ if('0123456'.includes(e.key))visa(e.key); if(e.key==='g')satt(lage==='ga'?'vila':'ga'); if(e.key==='m')satt('mjau'); if(e.key==='h')satt('hopp'); if(e.key==='t')satt('tumla'); if(e.key==='f')pals(); if(e.key==='d')mork(); if(e.key==='b')boilVaxla(); if(e.key==='y')skuggVaxla(); if(e.key==='k')knaVaxla(); });
+addEventListener('keydown',e=>{ if('01234567'.includes(e.key))visa(e.key); if(e.key==='g')satt(lage==='ga'?'vila':'ga'); if(e.key==='m')satt('mjau'); if(e.key==='h')satt('hopp'); if(e.key==='t')satt('tumla'); if(e.key==='f')pals(); if(e.key==='d')mork(); if(e.key==='b')boilVaxla(); if(e.key==='y')skuggVaxla(); if(e.key==='k')knaVaxla(); });
 const q=new URLSearchParams(location.search); visa(q.get('v')||'0'); if(q.get('y')==='0') skuggVaxla(); if(q.get('f')){ pal=PALS[q.get('f')]||pal; fargaAlla(); }
 </script>
 </body>

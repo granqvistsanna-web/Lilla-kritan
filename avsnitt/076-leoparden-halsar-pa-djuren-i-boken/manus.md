@@ -17,7 +17,7 @@ Idé: Sanna 2026-12-08 (*"another kritans bok video on bondgård where leo visit
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänd av Sanna 2026-12-08 (*"Yes, gate 2"*), med ändringarna under *Sannas ändringar 8/12* | den här filen |
-| 2 · Rekvisita | pågår. **Djuren byggs i kod** (Sanna 2026-12-08: *"try to create animals in code first"*), en session per djur, skisser i `grind2/djur-kod/` (`katt.html`, `hund.html`, `asna.html`, `hast.html`). **Katten ✅ ok** (Sanna 2026-12-08: *"cat is ok"*): huvud A, kritstrukturen som 075:s urklipp (receptet i `katt.html`), ingen halssöm. Stallet, hundkojan och kattluckan i Flow | djuren i det runda receptet (en session per djur när förlagan är vald), se *Nya saker* |
+| 2 · Rekvisita | pågår. **Djuren byggs i kod** (Sanna 2026-12-08: *"try to create animals in code first"*), en session per djur, skisser i `grind2/djur-kod/` (`katt.html`, `hund.html`, `asna.html`, `hast.html`). **Katten ✅ ok** (Sanna 2026-12-08: *"cat is ok"*): huvud A, kritstrukturen som 075:s urklipp (receptet i `katt.html`), ingen halssöm. **Alla djur ✅ godkända** (Sanna 2026-12-08, statusfilmen `grind2/djur-kod/djur-status.mp4`: *"Godkänn alla"*): Flow-katten (`katt.html` vy 6) och Flow-kattungarna (vy 7), Flow-hunden raggig (`hund.html` vy 5), Flow-hästen med stalldörren (`hast-filt.html`), Flow-åsnan (`asna.html` vy 4). Stallet, hundkojan och kattluckan i Flow | djuren i det runda receptet (en session per djur när förlagan är vald), se *Nya saker* |
 | 3 · Röst | – | Malin, Eleven v4, en tagning ur blocket nedan |
 | 4 · Ljud | – | åsnans *i-a* (Openverse först), kattungarnas pip-mjau |
 | 5 · Animatik | – | |
