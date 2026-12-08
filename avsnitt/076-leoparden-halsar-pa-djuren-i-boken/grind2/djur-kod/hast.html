@@ -24,7 +24,7 @@
 </head>
 <body data-theme="light">
 <div class="bar" id="bar">
-  <button data-v="1">1 · Rund som kon</button><button data-v="2">2 · Från sidan</button><button data-v="3">3 · Långbent profil</button><button data-v="4">4 · Flow-delar</button><button data-v="5">5 · Ny Flow-häst</button><button data-v="6">6 · Häst som lammet</button><button data-v="0">0 · Alla</button>
+  <button data-v="1">1 · Rund som kon</button><button data-v="2">2 · Från sidan</button><button data-v="3">3 · Långbent profil</button><button data-v="4">4 · Flow-delar</button><button data-v="5">5 · Ny Flow-häst</button><button data-v="0">0 · Alla</button>
   <span class="sep"></span>
   <button data-a="vila" class="on">Vila (v)</button><button data-a="dorr">Dörren (h)</button><button data-a="ut">Kliv ut (u)</button><button data-a="nicka">Nicka (n)</button><button data-a="trav">Trav (t)</button><button data-a="skrapa">Skrapa (s)</button><button data-a="gnagg">Gnägg (m)</button>
   <span class="sep"></span>
@@ -219,19 +219,6 @@ function huvudBild2(id){ // vy 5: Flow-huvudet med målat ansikte; (0,0) = där 
     <path id="${id}-mun" d="" fill="none"/>
   </g>`;
 }
-function huvudBild3(id){ // vy 6: Flow-huvudet i lammets stil, öronen sitter fast (riggas inte); (0,0) = halsen under hakan
-  return `
-  <g id="${id}-huvud">
-    <g id="${id}-oraL"></g><g id="${id}-oraR"></g>
-    <g filter="url(#kritBild)"><image href="hast-flow/som-lammet/delar/huvud.png" x="-65" y="-158" width="130" height="173"/></g>
-    <g id="${id}-lugg"></g>
-    <circle cx="-40" cy="-50" r="10" fill="${PINK}" opacity=".45"/><circle cx="40" cy="-50" r="10" fill="${PINK}" opacity=".45"/>
-    <g id="${id}-ogon"><ellipse cx="-23" cy="-72" rx="7.5" ry="9.5" fill="${EYE}"/><ellipse cx="23" cy="-72" rx="7.5" ry="9.5" fill="${EYE}"/>
-      <circle cx="-20.5" cy="-75.5" r="2.6" fill="#fff"/><circle cx="25.5" cy="-75.5" r="2.6" fill="#fff"/></g>
-    <ellipse id="${id}-gap" cx="0" cy="2" rx="11" ry="0" fill="#7a2f35"/>
-    <path id="${id}-mun" d="M-11,-1 Q0,7 11,-1" fill="none" stroke="${EYE}" stroke-width="2.4" stroke-linecap="round"/>
-  </g>`;
-}
 // smalt hästben (vy 4): bred överarm, knä, smal pipa, kota och hov; roten långt upp under magen (ritas bakom kroppen)
 function benSmal(id, namn, x, y, w, l, far){
   const k=y+l*0.5, c=far?'far':'fur', u=w*0.8, p=w*0.6, f=y+l;
@@ -302,19 +289,12 @@ const V = {
    halsform:'', man:[],
    ben:[['ff',258,1],['fb',110,1],['nf',280,0],['nb',132,0]], hy:196, l:128, w:28, swing:14,
    svansBild:{href:'hast-flow/v2/svans.png', x:14, y:112, w:78.4, h:151.6, rot:[86,118]}, skugga:[190,326,120] },
- 6:{ namn:'Häst som lammet', dir:-1, huvud:'bild3', hals:[156,200], sk:1, cx:236, ds:0.62, skala:0.9, fot:300, ey:-72, benBak:true, hakaDy:6,
-   benFarg:['#C38150','#A96D42'],
-   idé:'Sannas val (8/12): hästen i lammets stil, som åsnan (häst 1 i hast-flow/som-lammet, dockark 1). Tre Flow-bilder: kropp med slät mage och man, huvud med öronen fast, svans. Ben med knän, ögon, kinder och mun i kod. Alla ben bakom den släta kroppen.',
-   kropp:'<image filter="url(#kritBild)" href="hast-flow/som-lammet/delar/kropp.png" x="128" y="66" width="214" height="180.6"/>',
-   halsform:'', man:[],
-   ben:[['ff',204,1],['fb',300,1],['nf',180,0],['nb',282,0]], hy:238, l:62, w:26, swing:14,
-   svansBild:{href:'hast-flow/som-lammet/delar/svans.png', x:317, y:130, w:86, h:93, rot:[320,140]}, skugga:[236,302,112] },
 };
 
 function hastSvg(k,v){
   const id='c'+k, [sx,sy,sr]=v.skugga;
   const bf=v.smal?benSmal:ben, b=(f)=>v.ben.filter(x=>x[2]==f).map(([n,x,far])=>bf(`${id}-${n}`,n,x,v.hy,v.w,v.l,far)).join('');
-  const huvud = v.huvud==='fram' ? huvudFram(id, v.fx||0) : v.huvud==='bild' ? huvudBild(id) : v.huvud==='bild2' ? huvudBild2(id) : v.huvud==='bild3' ? huvudBild3(id) : huvudProfil(id);
+  const huvud = v.huvud==='fram' ? huvudFram(id, v.fx||0) : v.huvud==='bild' ? huvudBild(id) : v.huvud==='bild2' ? huvudBild2(id) : huvudProfil(id);
   return `<clipPath id="${id}-oppning"><rect x="60" y="54" width="280" height="218"/></clipPath>
     ${lada(id)}
     <g id="${id}-klipp"><g id="${id}-hast">
@@ -473,7 +453,7 @@ function huvudByt(){ const l=Object.values(HUVUD); hv=l[(l.indexOf(hv)+1)%l.leng
 function mork(){ const b=document.body; b.dataset.theme = b.dataset.theme==='dark'?'light':'dark'; }
 bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(b.dataset.v)visa(b.dataset.v); else if(b.dataset.a)satt(b.dataset.a); else if('k' in b.dataset)huvudByt(); else if('f' in b.dataset)pals(); else if('y' in b.dataset)skuggByt(); else if('b' in b.dataset)boilByt(); else if('d' in b.dataset)mork();});
 const TANG={v:'vila',h:'dorr',u:'ut',n:'nicka',t:'trav',s:'skrapa',m:'gnagg'};
-addEventListener('keydown',e=>{ if('0123456'.includes(e.key))visa(e.key); if(TANG[e.key])satt(TANG[e.key]); if(e.key==='f')pals(); if(e.key==='k')huvudByt(); if(e.key==='d')mork(); if(e.key==='b')boilByt(); if(e.key==='y')skuggByt(); });
+addEventListener('keydown',e=>{ if('012345'.includes(e.key))visa(e.key); if(TANG[e.key])satt(TANG[e.key]); if(e.key==='f')pals(); if(e.key==='k')huvudByt(); if(e.key==='d')mork(); if(e.key==='b')boilByt(); if(e.key==='y')skuggByt(); });
 visa(new URLSearchParams(location.search).get('v')||'0');
 </script>
 </body>
