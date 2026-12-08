@@ -20,7 +20,7 @@ En liten, knubbig gårdshund på fyra korta ben, byggd som kon och grisen i 075:
   - De bortre benen är mörkade (0,88).
 - Vridpunkter: huvudet (342, 647) vid halsen, svansen (806, 531) vid roten, benen vid foten (de lyfts men svänger inte).
 - Ansiktet: ögon `[[227, 491, 23], [365, 491, 23]]`, mun `[296, 618, 62]`, kinder `[[194, 563, 27], [398, 563, 27]]`, färg `#EFA3A8`.
-- Höjd i boken: ca 0,22 (`DJUR.hund` i 076:s `storyboard/uppslaget.js`). Riggen är provad med `djurRigg` ur 075:s `boken.js`.
+- Höjd i boken: 0,16, strax under katten (0,19) och över kattungarna (0,11). Sanna 2026-12-08: *"dog should be much smaller"*, förut 0,22. Höjden står i `DJUR.hund` i 076:s `storyboard/uppslaget.js`. Riggen är provad med `djurRigg` ur 075:s `boken.js`.
 
 **Bild (2026-12-08, Google Flow, Nano Banana 2.1, 0 krediter):** dockarket är variant 1 av 2 i tredje omgången (`dockark.jpeg`). Det gjordes med den raggiga varianten ur andra omgången som referens (`grind2/djur-kod/hund-flow2/dockark.jpeg`), och den gjordes i sin tur med första dockarket (`hund-flow/`) som referens. Sannas egna referensbilder skickades inte till Flow, eftersom deras drag beskrevs i texten. Delarna är urklippta utan Flows vita kant, som läggs på igen med `tunn_kant.py`. Öronens skaft är bortklippta, och kroppens tofs bak togs bort redan i Flow.
 
