@@ -19302,9 +19302,10 @@
   "sec": 254,
   "tags": [],
   "note": "add panda shaking head and a bit more pauses",
-  "fixed": false,
+  "fixed": true,
   "at": 1796755841229,
-  "render": "2026-12-08 19:44 (v2 slutrenderad 8/12 (molnet), 6:09. Ny röst, strukna gung-frågor, lugnare tempo, lugnare bollek, färre pandaljud.)"
+  "render": "2026-12-08 19:44 (v2 slutrenderad 8/12 (molnet), 6:09. Ny röst, strukna gung-frågor, lugnare tempo, lugnare bollek, färre pandaljud.)",
+  "fixedAt": 1796757687881
  },
  "awqeeke6wwmxf21rfa": {
   "ep": "058",
