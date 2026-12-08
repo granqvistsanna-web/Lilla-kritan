@@ -12972,12 +12972,12 @@
   "youtube": "https://youtu.be/TUEx0DuWcqM"
  },
  "075": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/075-1208-1831.mp4",
-  "duration": 396.9,
-  "rendered": "2026-12-08 18:32 (Fix 8: sidvändningen 1,8 s som i en riktig popupbok, ett äpple och skrutt, lammet vill ha morot (hö först, förvånad leopard, 'Vad vill du ha då?'), hönan hackar från marken)",
-  "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/forhandsvisning-075-fix8.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/075-1208-1921.mp4",
+  "duration": 24.0,
+  "rendered": "2026-12-08 19:21 (Sidvändningen: kameran drar ut till hela boken, bladet i papper med ljus och skugga, hörnet lyfts först (vändning 1 och 2))",
+  "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/forhandsvisning-075-fix9-vand.mp4",
   "status": "granska",
-  "name": "Fix 8"
+  "name": "fix9-vand"
  },
  "ABC-l3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-l3-en-1206-2150.mp4",
