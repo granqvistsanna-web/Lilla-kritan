@@ -210,25 +210,27 @@ function huvud(id, fx=0){ // huvud med öron, nosparti och ansikte; fx flyttar a
     </g>
   </g>`;
 }
-function ben(id, x, y, w, l, far){ // ett ben med vridpunkt i höften (x,y), gräddvit tass
+function ben(id, x, y, w, l, far, rund){ // ett ben med vridpunkt i höften (x,y), gräddvit tass; rund: en rund gräddvit tass utanför benet (Flow-hundarna, Sannas referens 8/12)
   return `<g id="${id}" filter="url(#korn)" data-x="${x}" data-y="${y}">
     <clipPath id="${id}-bkl"><rect x="${x-w/2}" y="${y-20}" width="${w}" height="${l+20}" rx="${w/2}"/></clipPath>
     <rect class="${far?'far':'fur'}" x="${x-w/2}" y="${y-20}" width="${w}" height="${l+20}" rx="${w/2}"/>
     <g class="skuggning benskugga" clip-path="url(#${id}-bkl)"><rect filter="url(#kritskugga)" x="${x-w/2-6}" y="${y-20}" width="${w+12}" height="20" fill="${SKUGG}" fill-opacity="${far?.3:.24}"/></g>
-    <path class="cream" d="M${x-w/2},${y+l-w/2-3} Q${x},${y+l-w/2+3} ${x+w/2},${y+l-w/2-3} L${x+w/2},${y+l-w/2} A${w/2},${w/2} 0 0 1 ${x-w/2},${y+l-w/2} Z"/></g>`;   // tassen: en ljus strumpa inne i benets egen form
+    ${rund? `<ellipse class="cream" cx="${x+1}" cy="${y+l-w*.3}" rx="${w*.66}" ry="${w*.4}" stroke="${far?'#a46a3c':'#b07a4a'}" stroke-width="1.3" stroke-opacity=".7"/>`
+      : `<path class="cream" d="M${x-w/2},${y+l-w/2-3} Q${x},${y+l-w/2+3} ${x+w/2},${y+l-w/2-3} L${x+w/2},${y+l-w/2} A${w/2},${w/2} 0 0 1 ${x-w/2},${y+l-w/2} Z"/>`}</g>`;   // tassen: en ljus strumpa inne i benets egen form
 }
 // huvudets (och öronens) skugga på kroppen: följer huvudet varje bildruta, klipps till kroppen
 const huvudSkugga = (id,kl) => `<g class="skuggning" clip-path="url(#${id}-${kl})"><g id="${id}-hs"><g filter="url(#papper)"><path d="${HUVUD[hv].skalle}"/><g id="${id}-hsL"><path d="${HUVUD[hv].ora}"/></g><g id="${id}-hsR"><path transform="scale(-1,1)" d="${HUVUD[hv].ora}"/></g></g></g></g>`;
 // ---------- Flow-delar (dockark hund-flow/dockark.jpeg, Nano Banana 2.1, 8/12) ----------
 // Kropp, huvud (med nos och nosparti) och öron är målade bilder, vit kant borttagen (originalen i hund-flow/med-kant/); kant.js ritar husregelns kant.
 // Öronen hänger bakom huvudet så att skaften göms. Ben, svans, ögon, kinder och mun ritas i kod i Flow-färgerna.
-// vy 5: andra dockarket (hund-flow2/, raggig bröstlapp och skägg, efter Sannas referens 8/12), med svansen som bild
+// vy 5: tredje dockarket (hund-flow3/, enklare version av den raggiga i hund-flow2/, efter Sannas referens 8/12), med svansen som bild.
+// Öronen sitter framför huvudet uppe vid hörnen (fram:true), skaften bortklippta, och kastar papperskugga på huvudet och kroppen.
 const FLOW = {
  4:{ mapp:'hund-flow', piv:[-69.5,-38], oga:[25,-3,8.5,10], nos:24, kind:26, farg:{ fur:'#DC985B', far:'#C9864C', cream:'#F5E5CC' },
      huvud:[-72,-65.4,144.2,131.8], ora1:[-99.4,-49.7,70.1,123.4], ora2:[30.4,-49.7,67.9,123.4], kropp:[144,109,192,166] },
- 5:{ mapp:'hund-flow2', piv:[-73.8,-32], oga:[25,-6,8.5,10], nos:24, kind:20, farg:{ fur:'#DA9659', far:'#C6844C', cream:'#F2DDB6' },
-     huvud:[-72,-64.6,144.1,135], ora1:[-104.8,-44.8,74.1,123], ora2:[31.8,-44.8,73,123], kropp:[142,111,196,161.6],
-     svans:{ ram:[268,92,112.5,87.5], rot:[326,158] } },
+ 5:{ mapp:'hund-flow3', piv:[-70,-44], oga:[25,-6,8.5,10], nos:24, kind:20, kindX:37, farg:{ fur:'#DA9659', far:'#C6844C', cream:'#F2DDB6' },
+     huvud:[-72,-64.6,144.1,133.8], ora1:[-94,-50,47.9,110.5], ora2:[46,-50,47.5,110.5], kropp:[142,107,196,170.2], fram:true,
+     svans:{ ram:[268,92,113.2,87.8], rot:[326,158] } },
 };
 const bildF = (F,n,r) => `<image href="${F.mapp}/${n}.png" x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}"/>`;
 function huvudFlow(id,F){
@@ -236,12 +238,11 @@ function huvudFlow(id,F){
   return `
   <g id="${id}-huvud">
     <clipPath id="${id}-skl"><ellipse cx="0" cy="0" rx="70" ry="64"/></clipPath>
-    <g id="${id}-oraL" class="kantdel">${fOra(-1)}</g><g id="${id}-oraR" class="kantdel">${fOra(1)}</g>
-    <g id="${id}-osL"></g><g id="${id}-osR"></g>
+    ${F.fram? '' : `<g id="${id}-oraL" class="kantdel">${fOra(-1)}</g><g id="${id}-oraR" class="kantdel">${fOra(1)}</g><g id="${id}-osL"></g><g id="${id}-osR"></g>`}
     <g mask="url(#halsmask)"><g class="kantdel">${fHuvud}</g></g>
     ${fHuvud}
     <g id="${id}-ansikte">
-      <circle cx="-42" cy="${F.kind}" r="9.5" fill="${PINK}" opacity=".45"/><circle cx="42" cy="${F.kind}" r="9.5" fill="${PINK}" opacity=".45"/>
+      <circle cx="${-(F.kindX||42)}" cy="${F.kind}" r="9.5" fill="${PINK}" opacity=".45"/><circle cx="${F.kindX||42}" cy="${F.kind}" r="9.5" fill="${PINK}" opacity=".45"/>
       <g id="${id}-ogon"><ellipse cx="${-ox}" cy="${oy}" rx="${orx}" ry="${ory}" fill="${EYE}"/><ellipse cx="${ox}" cy="${oy}" rx="${orx}" ry="${ory}" fill="${EYE}"/>
         <circle cx="${-ox+3}" cy="${oy-4}" r="3" fill="#fff"/><circle cx="${ox+3}" cy="${oy-4}" r="3" fill="#fff"/></g>
       <g transform="translate(0,${dy})">
@@ -249,6 +250,8 @@ function huvudFlow(id,F){
       <path id="${id}-mun" d="M0,23 L0,29 M0,29 Q-6,37 -14,32 M0,29 Q6,37 14,32" fill="none" stroke="${EYE}" stroke-width="2.4" stroke-linecap="round"/>
       </g>
     </g>
+    ${F.fram? `<g class="skuggning" clip-path="url(#${id}-skl)"><g filter="url(#papper)"><g id="${id}-osL">${fOra(-1)}</g><g id="${id}-osR">${fOra(1)}</g></g></g>
+    <g id="${id}-oraL" class="kantdel">${fOra(-1)}</g><g id="${id}-oraR" class="kantdel">${fOra(1)}</g>` : ''}
     <g id="${id}-pinne" display="none" transform="translate(0,${dy})">
       <g class="skuggning" clip-path="url(#${id}-skl)" transform="translate(0,${-dy})"><path filter="url(#papper)" transform="translate(0,${dy})" d="M-104,36 Q0,30 104,38 L104,49 Q0,43 -104,47 Z"/></g>
       <g class="kantdel"><g filter="url(#kornSv)"><path d="M-104,36 Q0,30 104,38 L104,49 Q0,43 -104,47 Z" fill="${TRA}"/><path d="M58,36 L76,20 L82,24 L68,38 Z" fill="${TRA}"/>
@@ -258,7 +261,7 @@ function huvudFlow(id,F){
     </g>
   </g>`;
 }
-const huvudSkuggaF = (id,kl,F) => `<g class="skuggning" clip-path="url(#${id}-${kl})"><g id="${id}-hs"><g filter="url(#papper)">${bildF(F,'huvud',F.huvud)}<g id="${id}-hsL"></g><g id="${id}-hsR"></g></g></g></g>`;
+const huvudSkuggaF = (id,kl,F) => `<g class="skuggning" clip-path="url(#${id}-${kl})"><g id="${id}-hs"><g filter="url(#papper)">${bildF(F,'huvud',F.huvud)}<g id="${id}-hsL">${F.fram?bildF(F,'ora1',F.ora1):''}</g><g id="${id}-hsR">${F.fram?bildF(F,'ora2',F.ora2):''}</g></g></g></g>`;
 const svans = id => `<g id="${id}-svans" filter="url(#kornSv)"><path id="${id}-sv1" class="svlinje"/><path id="${id}-sv2" class="svtopp"/></g>`;
 const skugga = (x,y,rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="10" fill="#000" opacity=".12"/>`;
 const droppar = id => `<g id="${id}-dropp">${Array.from({length:16},(_,i)=>`<ellipse rx="4" ry="5.5" fill="#9fd6f0" stroke="#fffdf8" stroke-width="1.5" opacity="0"/>`).join('')}</g>`;
@@ -324,16 +327,16 @@ const V = {
      ${droppar(id)}`,
    svansRot:[270,294], svansVinkel:-6, svansLangd:96, svansKrull:-36, hals:[200,122], kropp:[200,230], fot:[200,301], sitter:true },
  4:flowVy(4,'Flow','Samma byggsätt som 1, men kropp, huvud och öron är målade i Google Flow (dockark hund-flow/dockark.jpeg). Ben, svans, ögon, kinder och mun i kod. Rör sig som 1.'),
- 5:flowVy(5,'Flow, raggig','Andra Flow-dockarket (hund-flow2/dockark.jpeg) efter Sannas referens: raggig gräddvit bröstlapp, skägg runt nosen, stor svart nos, yvig svans som bild. Ben, ögon, kinder och mun i kod. Rör sig som 1.'),
+ 5:flowVy(5,'Flow, raggig','Flow-dockarket hund-flow3/dockark.jpeg efter Sannas referens, enklare: gräddvit bröstlapp och skägg med några mjuka uddar, stor svart nos, svans som bild, öronen framför huvudet. Ben, ögon, kinder och mun i kod. Rör sig som 1.'),
 };
 function flowVy(k,namn,idé){ const F=FLOW[k];
   return { namn, idé, F,
    svg:id=>`${skugga(236,292,118)}
      <g class="djur">
      ${F.svans? `<g id="${id}-svans"><path id="${id}-sv1" display="none"/><path id="${id}-sv2" display="none"/><g id="${id}-svF">${bildF(F,'svans',F.svans.ram)}</g></g>` : svans(id)}
-     ${ben(id+'-b1',300,238,28,50,1)}${ben(id+'-b3',198,238,28,50,1)}
+     ${ben(id+'-b1',306,238,26,50,1,1)}${ben(id+'-b3',192,238,26,50,1,1)}
      <clipPath id="${id}-kl"><ellipse cx="240" cy="192" rx="95" ry="82"/></clipPath>
-     ${ben(id+'-b2',272,240,30,52)}${ben(id+'-b4',214,240,30,52)}
+     ${ben(id+'-b2',272,240,28,52,0,1)}${ben(id+'-b4',222,240,28,52,0,1)}
      <g id="${id}-kropp">${bildF(F,'kropp',F.kropp)}
        <ellipse class="fur" cx="240" cy="192" rx="95" ry="82" fill-opacity="0"/>
        <g class="skuggning" clip-path="url(#${id}-kl)"><ellipse filter="url(#kritskugga)" cx="244" cy="290" rx="118" ry="44" fill="${SKUGG}" fill-opacity=".14"/></g></g>
@@ -456,7 +459,7 @@ function ram(ms){
     // öron: hänger, släpar efter, flaxar när den skakar, viftar till ibland
     const fl=(t+ +k*0.9)%4.3, flopp = fl<0.9 ? Math.sin(fl/0.9*Math.PI*3)*Math.exp(-fl*3)*14 : 0;
     const studs = gar? Math.sin(fas*2-0.8)*7 : 0;
-    const ut = skak*24 + sF*9 + studs + (kl?kl.nyfiken*-8:0);
+    const ut = (skak*24 + sF*9 + studs + (kl?kl.nyfiken*-8:0)) * (v.F?.fram? 0.45 : 1);   // öron framför huvudet får inte släppa från det
     const Hd = v.F || HUVUD[hv];
     const trL=`rotate(${Math.max(-6, ut + flopp + andas*0.6)} ${Hd.piv[0]} ${Hd.piv[1]})`, trR=`rotate(${Math.min(6, ut*-1 - flopp*0.6 - andas*0.6 + Math.sin(t*1.1)*2)} ${-Hd.piv[0]} ${Hd.piv[1]})`;
     for(const n of ['oraL','osL','hsL']) $(c+'-'+n).setAttribute('transform',trL);
