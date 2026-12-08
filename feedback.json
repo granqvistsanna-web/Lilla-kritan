@@ -18789,5 +18789,45 @@
   "at": 1796678715791,
   "render": "2026-12-07 22:00 (Kaninen längre bak i bilen, hopp och klappar i refrängens dans, bilen och tåget längre åt höger i varv 2 (--snabb))",
   "fixedAt": 1796679220591
+ },
+ "swgcv39znpmxecojbd": {
+  "ep": "075",
+  "time": "3:46",
+  "sec": 226,
+  "tags": [],
+  "note": "some more time for reactions and more cleasr. här får du lite hö lammet. suprised leo. vad vill du ha då? morot. har du mortot leo. nickar",
+  "fixed": false,
+  "at": 1796713253833,
+  "render": "2026-12-07 23:27 (19 punkter: skottkärran framför leo, tre äpplen, hö sedan morot, ba-ba-ba, säcken, ägg 1 2 3, bordet)"
+ },
+ "g8shjum7d8mxecowuz": {
+  "ep": "075",
+  "time": "2:32",
+  "sec": 152,
+  "tags": [],
+  "note": "give just one apple and make appelskruttt",
+  "fixed": false,
+  "at": 1796713271387,
+  "render": "2026-12-07 23:27 (19 punkter: skottkärran framför leo, tre äpplen, hö sedan morot, ba-ba-ba, säcken, ägg 1 2 3, bordet)"
+ },
+ "r2puz1hhy9mxecptcb": {
+  "ep": "075",
+  "time": "1:52",
+  "sec": 112,
+  "tags": [],
+  "note": "faster page transitions, make it look more like book turning pages. everthing dot eed to go down before turning page?",
+  "fixed": false,
+  "at": 1796713313483,
+  "render": "2026-12-07 23:27 (19 punkter: skottkärran framför leo, tre äpplen, hö sedan morot, ba-ba-ba, säcken, ägg 1 2 3, bordet)"
+ },
+ "2ockt1e8j3mxecqgik": {
+  "ep": "075",
+  "time": "4:41",
+  "sec": 281,
+  "tags": [],
+  "note": "improva höna eating from ground animation",
+  "fixed": false,
+  "at": 1796713343516,
+  "render": "2026-12-07 23:27 (19 punkter: skottkärran framför leo, tre äpplen, hö sedan morot, ba-ba-ba, säcken, ägg 1 2 3, bordet)"
  }
 }
