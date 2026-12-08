@@ -13380,5 +13380,13 @@
   "rendered": "2026-12-07 06:25 (Engelska P (Tiny Crayon TV), --snabb: palm leaf (Flow nr 2) i stället för paraplyet, ankungen är den udda i stället för grisen. Shanny berättar, Clara säger Pee.)",
   "file": "produktion/youtube/alfabet/abc-p-recept-3/abc-p-recept-3-en.mp4",
   "status": "granska"
+ },
+ "ABC-d3-sang": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-d3-sang-1208-0941.mp4",
+  "duration": 259.7,
+  "rendered": "2026-12-08 09:41 (ny sång säger-d)",
+  "file": "produktion/youtube/alfabet/abc-d-recept-3/abc-d-recept-3.mp4",
+  "status": "granska",
+  "name": "Kritans ABC: D (ny sång)"
  }
 }
