@@ -2,7 +2,7 @@
 
 **Kritans bok** är bilderboken ([bilderbok.md](bilderbok.md)) berättad i en uppfällbar bok i three.js. Boken ligger på ett skrivbord, pärmen slås upp, landskapet reser sig i papperskort, och berättelsen händer inne i uppslaget. Ingen sång: Malin (BERÄTTAREN) pratar med **en** djurfigur, som svarar med ljud, ögon och små hopp. Varje avsnitt har **ett tema** (en årstid, ett väder, en färg, djur på en plats) i stället för en vardagshändelse.
 
-Förlagan för berättelsen är `avsnitt/062-sommaren-i-boken/` (grind 6, runda 7, 2026-11-27). Sedan dess finns också 063 Hösten, 064 Vintern och 065 Våren i boken, och **den nyaste scenkoden är 064 och 065** (de har hjälpare som 062 saknar). Allt som inte står här gör man som i bilderboken: rösten, ljuden, grindarna, QA och YouTube. Det här receptet beskriver bara det som skiljer sig. **Skillen `bilderbok`** pekar hit för bokavsnitt. Receptet gicks igenom mot alla fyra avsnitten 2026-11-27. Det som är Sannas beslut står med datum eller runda, och det som är förslag från genomgången står under *Puts att pröva*.
+Förlagan för berättelsen är `avsnitt/062-sommaren-i-boken/` (grind 6, runda 7, 2026-11-27). Sedan dess finns också 063 Hösten, 064 Vintern och 065 Våren i boken, och **den nyaste scenkoden är 064 och 065** (de har hjälpare som 062 saknar). **075 Leoparden matar djuren i boken** (2026-12-06–08) är förlagan för en bok med flera uppslag, sidvändningar och djur på fyra ben; lärdomarna står i avsnitt 7. Allt som inte står här gör man som i bilderboken: rösten, ljuden, grindarna, QA och YouTube. Det här receptet beskriver bara det som skiljer sig. **Skillen `bilderbok`** pekar hit för bokavsnitt. Receptet gicks igenom mot alla fyra avsnitten 2026-11-27. Det som är Sannas beslut står med datum eller runda, och det som är förslag från genomgången står under *Puts att pröva*.
 
 ## Formen
 
@@ -20,7 +20,7 @@ Förlagan för berättelsen är `avsnitt/062-sommaren-i-boken/` (grind 6, runda 
 | Hej då | samma ordning i alla böcker (Sanna 2026-12-02): *"Åh, vilken fin vårdag!"* → Malin frågar djuret vad det ska göra nu (*"Vad sa du, musen? Ska du vila nu?"*), djuret svarar med sitt ljud → *"Ja, bra idé!"* → *"Då säger vi hej då."* → hej då till varje sak → sist *"Och hej då, musen! Vi ses!"*. Inget *"Hej då! Vi ses snart!"* efteråt | 187–211 |
 | Boken stängs | kameran glider ut (0,9 s), korten fälls ner i omvänd ordning (figuren först), pärmen slår igen med en liten studs (1,3 s), kameran åker upp över den stängda boken mot medaljongen och kritirisen sluter sig runt den till svart (3,05 s). Prenumerera-kortet öppnar sig ur svart med samma iris (`SLUTET`, Sanna 28/11) | 211–214 |
 
-**Längden:** 062 är 3:34 i runda 7 (2:16 i animatiken, den har vuxit med badet, sandslottet och hej då). De godkända animatikerna för 063–065 är 3:48, 3:21 och 3:55 med loggan (*"Behåll 3:55"*, Sanna 27/11), alltså 1 s kortare nu när loggan är borta: filmens tid är scenens tid, utan +1 s. Räkna med **3:15–4:00**, och **räkna längden ur raderna** innan du lovar något: röstfilernas längd + `GLES` × antalet rader + gisspauserna (3 s var) + öppningens och stängningens rörelse. 065 uppskattades till 3:00–3:15 och blev 3:55, för `GLES` 1,0 s på 43 rader (43 s) räknades inte med. Prenumerera-kortet och outrot läggs på efter stängningen som i alla avsnitt (`format/intro-outro.md`).
+**Längden:** 062 är 3:34 i runda 7 (2:16 i animatiken, den har vuxit med badet, sandslottet och hej då). De godkända animatikerna för 063–065 är 3:48, 3:21 och 3:55 med loggan (*"Behåll 3:55"*, Sanna 27/11), alltså 1 s kortare nu när loggan är borta: filmens tid är scenens tid, utan +1 s. Räkna med **3:15–4:00**, och **räkna längden ur raderna** innan du lovar något: röstfilernas längd + `GLES` × antalet rader + gisspauserna (3 s var) + öppningens och stängningens rörelse. 065 uppskattades till 3:00–3:15 och blev 3:55, för `GLES` 1,0 s på 43 rader (43 s) räknades inte med. 075 (sex uppslag, fyra djur) planerades till 3:40–4:00 och blev ca 6:30 (avsnitt 7). Prenumerera-kortet och outrot läggs på efter stängningen som i alla avsnitt (`format/intro-outro.md`).
 
 ## Filerna
 
@@ -77,7 +77,7 @@ Samma kärna som bilderboken, men problemet kommer ur temat:
 
 - **Gissa:** tre–fyra gisspauser på 3 s, och svaret kommer efter pausen. Kritans två teckningar är alltid två av dem. De andra kan vara ett ljud innan man ser vem som låter (064: *"Vem är det som piper?"*), vad något ska bli (064: de tre snöbollarna), eller något uppe i trädet (065: boet). Inget är gömt, och aldrig *"Vad kan det vara?"*.
 - **Lära:** några få saker, **en gång var, och bilden visar det när Malin säger det.** Färger (en sak i taget), räkna till tre (varje sak studsar på sitt tal, 065 visar siffran i krita bredvid), stor/mellan/liten, kall och varm, hur något låter.
-- **Lugnt:** `GLES` 1,0–1,1 s (062: 0,9), kameran glider mellan närliggande vyer, figuren rör sig med små skutt och lugna steg, vädret faller långsamt och glest (064: ca 0,4 flingor per sekund i halvbild), mattan lågt (ca 0,25), mjuka `pop`. Malins repliker är mest påståenden med `[warmly]` och `[softly]`, och utrop bara där något händer.
+- **Lugnt:** `GLES` 1,0–1,1 s (062: 0,9; 075 med fyra djur och många reaktioner: 1,7, se avsnitt 7), kameran glider mellan närliggande vyer, figuren rör sig med små skutt och lugna steg, vädret faller långsamt och glest (064: ca 0,4 flingor per sekund i halvbild), mattan lågt (ca 0,25), mjuka `pop`. Malins repliker är mest påståenden med `[warmly]` och `[softly]`, och utrop bara där något händer.
 
 ### Visa, vänta, säg – dramaturgin (Sanna 2026-11-29)
 
@@ -118,7 +118,7 @@ Alla bilderbokens regler (inga djurnamn, v3-taggar utan `[excited]`, aldrig *"Va
 
 ### Avstegen som receptet redan har
 
-Ingen sång. Inget *"Djuren hittar på!"* och inget ritintro på papper. Kameran glider in i boken i början och ut i slutet i stället för zoom in och kritiris. Fler än 6 utsnitt. En plats (uppslaget) och inget platsbyte. Säg till Sanna om manuset bryter `format/regler.md` på något annat sätt.
+Ingen sång. Inget *"Djuren hittar på!"* och inget ritintro på papper. Kameran glider in i boken i början och ut i slutet i stället för zoom in och kritiris. Fler än 6 utsnitt. En plats (uppslaget) och inget platsbyte; i en bok med flera uppslag (075) räknas hela boken som en plats och sidvändningen är inget klipp. Säg till Sanna om manuset bryter `format/regler.md` på något annat sätt.
 
 ## 2. Grindarna
 
@@ -233,6 +233,7 @@ Gå igenom stillbilderna i grind 6a och förhandsvisningen med den här listan, 
 9. **Öppningens och stängningens helbild:** inget kort står på sidans vita kant eller utanför gräsarket. Titta på en stillbild vid ca 3,5 s och en i början av stängningen.
 10. **Vyer räknade från en plats flyttar med platsen.** En vy som tar sitt mål ur figurens plats kontrolleras mot punkt 1 igen varje gång en plats eller sak flyttas. Står något som berättelsen använder närmare än ca 0,3 från sidans kant (064:s snögubbe), flytta saken inåt i stället för att vrida varje vy. Läs vykommentarerna mot bilden: efter att en figur blivit större eller flyttats stämmer de inte längre (065).
 11. **Överlägg i `#ov` har inget djup.** Siffror, klistermärken och gnistor ritas ovanpå allt. Släck dem innan figuren går förbi deras plats.
+12. **Inget flimmer:** inga två kort på samma djup (sakerna i en kärra, äpplen i ett träd, en figur vid en stam). Varje sak har sitt eget `dz` (075, fyra rundor).
 
 ### Kameran
 
@@ -294,12 +295,14 @@ En svensk barnsång på YouTube (2:50, en tandborstningssång) berättas i en po
 
   I `uppslag.js` blir det `NER` och `ORDNING` vi redan har, plus ett nytt blad mellan pärmen och marken (två texturer: mark fram, nästa himmel bak) som roteras kring ryggen med en böj från hörnet. Pröva den i ett bokavsnitt med två platser (till exempel trädgården och dammen), som stillbildsprov först.
 - **Öppningen är som vår** (pärmen 0,75 s, himlen reser sig, korten bakifrån och fram, figuren sist med ett skutt, kameran glider in under tiden, första ordet efter ca 5,5 s). Bekräftar receptet, inget att ändra.
-- **Slutet: figuren hoppar ut ur boken och vinkar utanför den (Sanna gillar, 2026-12-06: *"i also like character waving on outro outside book"*).** Kameran glider ut, korten fälls ner, pärmen slår igen (ca 1 s), kameran sänks till bordets höjd med den stängda boken suddig bakom, och figuren skuttar in framför boken och vinkar hej då i 4–5 s. Kan ersätta åkningen upp mot medaljongen före kritirisen, eller komma före den. Det här är först i tur att prova, som en egen sak i `SLUTET` i `uppslag.js` (figuren redan riggad på sitt kort, vinka bakom kroppen men högt enligt *Figuren på kortet*).
+- **Slutet: figuren hoppar ut ur boken och vinkar utanför den (Sanna gillar, 2026-12-06: *"i also like character waving on outro outside book"*).** Kameran glider ut, korten fälls ner, pärmen slår igen (ca 1 s), kameran sänks till bordets höjd med den stängda boken suddig bakom, och figuren skuttar in framför boken och vinkar hej då i 4–5 s. Kan ersätta åkningen upp mot medaljongen före kritirisen, eller komma före den. Används i 075 och 076 (`UT_T` i 075:s `rader.mjs`, se avsnitt 7). Var först tänkt som en egen sak i `SLUTET` i `uppslag.js` (figuren redan riggad på sitt kort, vinka bakom kroppen men högt enligt *Figuren på kortet*).
 - **Djup i vattnet.** Dammen speglar stranden, träden och figuren upp och ner, med svaga vågrörelser i sidled som bryter spegelbilden. Tunna vita glimtar driver långsamt över ytan, strandkanten är mörkare och mitten ljusare, utan kontur. Vår damm (062) har ringar men ingen spegling. Pröva en speglad, vågig kopia av korten närmast dammen i kod (samma kort upp och ner, ljusare och lite genomskinliga, förskjutna med en långsam sinusvåg i sidled), och några glimtar.
 - **Flytande rörelse.** Figurerna står aldrig helt still (andas och gungar lite hela tiden), och kameran accelererar och bromsar mjukt. Vi har redan andning och `glid()`, men titta efter stillastående bildrutor mellan rörelserna.
 - **Ett uppslag per vers.** Varje plats ger ett nytt djur och en ny rad om tänderna, och vändningen markerar att något nytt kommer. För oss betyder det högst två platser (regler.md), alltså **en** vändning per avsnitt, och ingen ny figur per uppslag (högst 3 figurer).
 
 #### Provat i `produktion/three-rum/popupbok/vand-prov/` (2026-12-06–07, förhandsvisning, inte godkänt än)
+
+**Sedan dess:** 075 började med den här böjda vändningen och landade i en mycket enklare (bladet fälls rakt bakåt som en flik, ca 2 s), se *Sidvändningen* i avsnitt 7. Gången in, trycken och djupskärpan nedan gäller fortfarande.
 
 Dammen med spegling, bladvändningen och kaninen som går in och vinkar, utan röst (13,5 s). Slutet utanför boken provades i 062 med `?slut=ut`. Det här fungerade, i sex omgångar med Sannas feedback:
 
@@ -359,7 +362,109 @@ Kvar i avsnittets `boken.js` är det som är temat: bilderna, uppslagets kort oc
 7. Grind 6b: rörelsen, stillbildsprov för det som är osäkert, förhandsvisningen med `render-delat.mjs --snabb`. I varje feedbackrunda renderas bara de ändrade raderna, och hela filmen en gång när rundan är klar.
 8. QA som bilderboken (`bash verktyg/qa-film.sh`, täta bilder runt varje rörelse) och *Bokkollen* en gång till på filmen, sedan feedbacksidan och `harriets-favoriter.md`.
 
-## 7. Temablad
+## 7. Lärdomar från 075 – flera uppslag och djur på fyra ben (2026-12-06–08)
+
+075 Leoparden matar djuren i boken är den första boken med **sex uppslag och fem sidvändningar**, **fyra riggade djur på fyra ben** som statister och en sak som figuren kör (skottkärran). Den gick igenom 15 feedbackrundor på tre dagar (ca 60 punkter på feedbacksidan). Det här är vad rundorna lärde, ordnat efter var det hör hemma. Det som är Sannas ord står med citat; resten är vad som fungerade i koden. Förlagan för nästa bok i samma form är `avsnitt/075-leoparden-matar-djuren-i-boken/` (`storyboard/rader.mjs`, `storyboard/uppslaget.js`, `scener/boken/boken.js`, 1 115 rader), och 076 bygger redan på den.
+
+### Formen: ett uppslag per djur
+
+- **Boken vänds en sida per djur** (Sanna 6/12: *"scene need to be improved and much bigger, consider new scene for each animal also, might turn page"*). Varje uppslag är en egen plats på gården (hagen, leran, hagen med grind, hönsgården) med få stora former, och djuret fyller ungefär halva uppslagets höjd i halvbild. Hela boken räknas som **en plats** mot `format/regler.md`; säg det till Sanna i grind 1.
+- **Före varje vändning säger Malin vart vi ska** (*"Kom, vi går till nästa djur!"*, *"Vem ska få mat nu?"*, *"Vidare till nästa djur!"*), och **efter vändningen säger hon vad som finns på det nya uppslaget** (*"Titta, en stor hage!"*). Sanna bad om båda (*"add line like vidare till nästa djur"*, *"maybe malin comment on new scene"*).
+- **Figuren går ut och in med lugna steg**, inte i hopp: in på 4,0 s (*"slower walk in"*), ut på ca 1,6 s per steg-tagning (*"slower walk out"*). Hon går ut åt höger före vändningen och kommer in efter, och raden räcker tills hon står still.
+- **Uppslagets kort fälls upp först när bladet har passerat** (*"fold up items on new page in changing pages for smoother transitions"*), aldrig spökkort under bladet.
+
+### Sidvändningen: enkel slog den avancerade
+
+Sidvändningen gjordes om fem gånger. Den som gäller (fix 10–12, 8/12) är **den enklaste**:
+
+| Runda | Hur | Sannas ord |
+|---|---|---|
+| vand-prov / fix 4 | bladet lyfts från främre högra hörnet, böjs, korten tryckta på det, 3,25 s | – |
+| fix 8 | som en riktig popupbok: varje kort viks ner precis innan bladet under det lyfts och reser sig när bladet passerat, 1,8 s | *"everything do need to go down before turning page?"* |
+| fix 9 | kameran drar ut till hela boken, hörnet lyfts, stannar, bladet vänds | *"doesn't look like page is turning, looks like another page come from the side and sweep"* |
+| **fix 10–12** | **bladet fälls rakt bakåt kring bakkanten som en flik** (`LEDA` 0, svag böj `KROK` 0,35, ingen ansats), `VANDT` ner 0,4 s + vänd 1,1 s + 0,45 s upp. Kameran glider ut och upp till hela boken medan korten fälls (0,7 s) och in igen när bladet lagt sig (0,8 s) | *"turning pages still look bad. maybe we need to make it more simple"*, *"also a bit too slow transition"*, *"more camera zooms not just cuts"* |
+
+Detaljerna som gjorde fix 10–12 ren:
+- **De nedfällda korten trycks på bladets gräs och följer med när det lyfts** (*"can the turned down content follow page along?"*), i stället för egna kopior.
+- **Solen och molnen göms medan bladet står mot pärmen och poppar in efteråt**; bladet tonas de sista 0,3 s.
+- **Ingen blå blixt:** bladet kastar ingen skugga under toningen (skuggan på pärmen låg kvar och försvann sedan på en gång), och baksidan lyser lite själv (`emissiveIntensity` 0,37, mätt så att bladet har pärmens blå när det står).
+- Ett sidvändningsavsnitt behöver ca **2 s per vändning** i längdräkningen.
+
+### Djuren på fyra ben
+
+- **Statisterna är riktiga djur på fyra ben med full rigg** (Sanna 6/12: *"i want the animals to be animals on all fours"*, *"just leo main character on 2 legs"*, *"they must have full rigs … face, legs, tail, ears, neck head"*). Platta kort räckte inte. Receptet är det runda: ett Flow-dockark i trekvartsvy, `docka-spec.json` och `verktyg/djur_rund.py` (ben, svans, ögon, kinder och mun i kod). Riggprovet visas för Sanna innan djuren går in i scenen.
+- **Munnen rör sig på djurets ljud,** ur ljudets styrkekurva (`scener/boken/munljud.json`), och sitter mitt på mulen (*"place cow mouth more in center and higher up. animate moo on moo sound effect"*). Mät munnens plats i en närbild; 075 flyttade kons mun två gånger (`MUNFIX`).
+- **Gången:** benen svänger i diagonala par, kroppen gungar och huvudet nickar med stegen (*"polish cow walking rig"*). Ett djur som kommer fram bakom något **kliver först åt sidan tills hela kroppen är fri** och går sedan fram, aldrig genom kanten (*"polish animation coming out from behind hö"*).
+- **Huvudet som böjs ner** (hönan som pickar) behöver luft i riggens duk, annars klipps huvudet (*"hens head get clipped on bending down to eat"*).
+- **Djuren lever i slutet:** alla andas, hönan pickar, lammet betar, kon och grisen låter och skuttar i helbilden (fix 15). Ingen står still i hej då-delen.
+- **Glad = stängda bågögon, eller öppna ögon, aldrig mitt emellan.** En glad båge som tonas halvvägs gör pupillerna till mörka skuggor (fix 15). Proppmätt: bågögon, stort leende, puffad mage, lutar sig bakåt och andas djupt.
+
+### Gissa på ljudet
+
+- **Djurets ljud kommer först, sedan *"Hör du?"*** (*"add moo sound befroe malin say hör du"*), sedan ljudet igen, frågan och gisspausen. Inget rör sig och kameran glider långsamt in mot gömstället (`gomNara`).
+- **Variera frågan och ljuden:** *"Vem säger ba-ba-ba?"* i stället för samma *"kluck-kluck"* (*"change up malin from kluckkluck to bababa"*), fem varianter av klucket (*"more varied hen sounds"*), ett bättre bää (*"improve bäää"*). Samma ljudfil två gånger i rad hörs.
+
+### Varje djur får en egen liten vändning
+
+Ett och samma upplägg fyra gånger (låter, gissa, mata, *"Mumsa, mumsa"*) blev för likt. Sanna bad om små berättelser i stället, och de blev filmens bästa delar:
+- **Grisen vill ha mer** (*"maybe make an extended fun scene where pig want lots of apples"*): leoparden knuffar äppelträdet, trädet vickar mer för varje knuff (*"more aggressive longer wiggle of tree"*), äpplena hänger i trädet från början (*"make sure apples show from the start"*), de faller, studsar och rullar (rotation = sträckan / radien, ihoptryckt när de slår i marken).
+- **Lammet vill inte ha hö** (*"maybe first give hay but sheep want carrot"*, *"some more time for reactions and more clear"*): *"Här får du lite hö, lammet."* – lammet nosar och skakar på huvudet – leoparden förvånad – *"Vad vill du ha då?"* – lammet tittar på moroten, som vickar och glimtar – *"Har du en morot, leoparden?"* – nick. Ett nej, en förvåning och en lösning, med tid för varje reaktion (raden 19 s).
+- **Hönan värper tre ägg och kycklingarna kläcks** (*"bigger anticipation when chicks show up"*): hönan tittar sig omkring, fluffar upp sig och skakar allt starkare (*"Oj, vad händer?"*, *"Titta!"*), kameran skjuter in medan hon skakar, ägget kommer, och kycklingarna gissas på sitt *pip* innan de kläcks.
+
+Det kostar längd (se nedan), så välj **en** sådan vändning per djur, och korta väntan i stället.
+
+### Mata och äta
+
+- **Matningen i varv** (*"have leo walk up to wheelbarrow grab food and feed better"*): figuren går till kärran, lutar sig in och tar saken, går till djuret och håller fram den. Ingen sak flyger själv mellan kärran och munnen.
+- **En sak per djur, och resten syns** (*"give just one apple and make appelskrutt"*): tre bett med bettmärken och smulor, kvar blir skruttet, som figuren håller upp och släpper på marken där det ligger kvar.
+- **Malin säger vad djuret äter medan det äter, och kameran går in på maten** (*"zoom in on hö"*, fix 15: *"Kon äter hö."* över `hoNara`). Säg aldrig att djuret äter något som redan är uppätet (*"dont say få äter morot när den redan ätit upp"*).
+- **Tuggljudet hörs:** `nom-2` + `knaper-morot`, inte den tysta `nom-1`, och *"Mm-mm!"* (`mums-8`). Fem tuggljud tätt blev det starkaste stället i filmen (−7,6 LUFS kortvarigt); sänk dem när de ligger tätt.
+- **Kornen till hönan kommer ur något figuren gör** (*"improve korn animation spread out, maybe a sack leo turns upside down"*): fröpåsen ligger i kärran från början, leoparden lyfter upp den, häller och lägger tillbaka den (*"dont just appear and go away"*). Kornen är stora nog med mörk kant, annars syns de inte på gul mark. Hönan hackar på riktigt: ansats, snabbt ner med kroppen lutad, upp med en sväljnick, och några korn försvinner per hack.
+
+### Skottkärran och saker som figuren kör
+
+- **Kärran framför figuren, som hon skjuter** (*"position wheelbarrow in front of leo"*, fix 7): urklippet speglat så att hjulet är fram, tassarna på handtagen, handtagen lyfts och kärran lutar kring hjulet, som är ett eget kort och rullar. Hon lutar sig framåt och skumpar i takt med stegen. Mellan handtagen och sin plats går hon **runt** kärran, framför den.
+- **Fyllningen syns** (*"make it more visible fills, and zoom in"*): kameran glider in, sakerna poppar upp en i taget (0,24 s isär). Glittret litet (fix 15: kritans gnistor 26 px i stället för 44, en glimt på kärran, inte en per sak).
+- **Varje sak i kärran på sitt eget djup**, utan skugga, och följer kärrans gungning (se nästa punkt).
+
+### Flimmer: allt på samma djup flimrar
+
+Fyra av rundorna hade flimmer, alltid av samma orsak: två kort på samma djup (maten i kärran, äpplena i trädet över trädets egna, grisen på stammens djup, äpplena i trädet). **Ge varje sak sitt eget djup** (`dz`, några mm), och lägg aldrig en figur exakt på ett korts djup. Det hör till *Bokkollen*.
+
+### Kameran
+
+- **Lugna push-in på nyckelögonblicken, som 062** (Sanna 8/12: *"förbättra kameravinklar och overall flow, ungefär som kritans bok sommar eller höst"*): `tryck()` i 075:s `boken.js` skjuter in mjukt mitt i en vy och står sedan nästan still.
+- **Kameran lite högre i figurernas bilder, och tittar ner på marken som en scen** (`lyft` 0,06–0,11): mindre himmel, mer gräs runt djuren.
+- **Långsamma åkningar där ingen går** (*"add some more cool kameraåkningar where they fit"*): in mot gömstället under gisspausen, i sidled medan figuren tittar ut över gården, in mot äggen under väntan. En glidning per förflyttning, aldrig två i rad.
+- **Närbilder som rör sig, inte stillbilder:** *"more close zooms"* och samtidigt *"reduce closeups stills here"*. En närbild utan rörelse i bild känns som ett stopp.
+
+### Replikerna
+
+- **Introt:** *"En bok!"* och *"Titta, en bondgård!"* när uppslaget står uppe, inte medan det fälls upp (*"improve intro, something like en bok. titta en bondgård!"*).
+- **Säg vad figuren ska göra tidigt** (*"clarify att leo ska mata djuren"*): *"Ska du mata djuren på bondgården, leoparden?"* och *"Nu ska leoparden mata djuren. Kom!"*.
+- **Fler korta reaktioner** (*"add more lines overall like oo du var hungrig, här kommer leo med mat"*): *"Här kommer leoparden med maten!"*, *"Oj, du var hungrig!"*, *"Nu är lammet mätt."*, *"Åh, vad söta!"*.
+- **`GLES` 1,7 s** i stället för 1,0–1,1 (Sanna 7/12: *"more slow pacing with more reactions"*, *"feels a bit rushed overall"*). Det gäller en bok med många djur och reaktioner; böckerna med en figur har kvar 1,0–1,1.
+- **Normalisera röstbanken** till samma ljudstyrka (−18 LUFS, topp −3 dB) när den delas. 075:s filer låg 7 dB isär och en klippte; 076 gör det från början.
+
+### Räkningen
+
+En räkning per film (*rakning-invavd*), och den görs **som en omräkning efter händelsen**: äggen kommer ett i taget utan siffror, sedan räknar Malin om *"Ett, två, tre ägg! Ja!"* med ett klistermärke per ord (*"remove stickers and add them on a repeat count"*). Kycklingarna räknas likadant (*"Ett, två … Tre små kycklingar!"*). Slutets *"En, två, tre, fyra. Fyra djur!"* togs bort; i stället *"Titta, alla djuren!"* och djuren hoppar ett i taget med sitt ljud.
+
+### Slutet utanför boken
+
+Figuren skuttar ut ur boken och vinkar på bordet framför den stängda boken (`UT_T` i `rader.mjs`, rad 44 är 7,75 s) gäller i 075 och 076. Figuren ska stå **på bordet**, inte i bokens höjd (`vik()` skrev över höjden, *"lower leo to the table"*). Hej då-frågan till figuren (*"Ska du också äta nu?"*, rad 37–38) togs bort i fix 15 (Sannas punkt 6:06: leoparden äter inte äpplet): figuren behöver inte göra något eget före hej då när djuren har gjort det.
+
+### Kläder på en låst figur
+
+Leopardens hängselbyxor och halmhatt är **ett urklipp lagt ovanpå riggen** (`klader/lova-klader-lager.png`); figuren själv ändras inte. Brättet klipptes först av riggens duk (*"hat looks clipped"*): mät att kläderna ryms i duken.
+
+### Längden och arbetssättet
+
+- **075 planerades till 3:40–4:00 och blev ca 6:30** (fix 13: 6:38 som film). Allt Sanna bad om var bra, men varje vändning, reaktion och liten berättelse lade till sekunder. Räkna i grind 1 med **ca 4:30–5:00 för fyra djur på fyra uppslag**, eller välj tre djur. 076 siktar på 4:00 och kortar hellre väntan än reaktionerna.
+- **Femton rundor på tre dagar fungerade** därför att varje runda bara renderade om de ändrade raderna, med en `--snabb` hel film på slutet. Varje runda står i `manus.md` som *Fix N – byggt* med Sannas punkter och tidskoden, nyast överst.
+- **Två buggar av samma slag:** ljudet på rad 02 och `return` i `tryck()` låg efter `//` på en lång rad och kördes aldrig. Lägg kommentarer på egen rad i `rader.mjs` och `boken.js`.
+
+## 8. Temablad
 
 De fyra årstiderna är gjorda (raderna visar hur avsnitten blev, inte de första förslagen). Resten är förslag att utgå från. Figuren ska ha v2-rigg. Varje rad är en kärna, inte ett färdigt manus.
 
@@ -371,14 +476,15 @@ De fyra årstiderna är gjorda (raderna visar hur avsnitten blev, inte de först
 | **Vår** (065) | grön, en tulpan i knopp | musen (först kycklingen), fjärilen och nyckelpigan i kod | blommorna: kritan ritar en gul tulpan, och knopparna slår ut | blommorna hänger, de är törstiga → en vattenkanna | *"Vattna, vattna … upp!"* och en blomma reser sig varje gång, räknade till tre | fjärilen och nyckelpigan på blommorna, och fjärilen landar på huvudet | fågelboet med tre ägg uppe i trädet |
 | **Regn** | grå, ett moln | ankan | regnet: kritan ritar ett moln, det börjar regna lugnt | ankan blir blöt → ett paraply | *"Hopp … plask!"* i vattenpölarna (062:s ringar och stänk) | regnbågens färger, en i taget | regnbågen efter regnet, ritad av kritan |
 | **En färg** (t.ex. röd) | röd, en färgklick | nyckelpigan | färgen: korten reser sig vita, och kritan fyller i det första röda | nyckelpigan har tappat sina prickar → kritan ritar prickarna | *"Pang … rött!"*: kritan färglägger en sak i taget | de röda sakerna: äpplet, bilen, bollen, jordgubben | en röd ballong (`rekvisita/ballong-rod`) |
-| **Djur på en plats** (t.ex. bondgården) | grön, ladugården | kon | gräset på ängen: kritan ritar gräset, och det växer upp | kon är hungrig → en höstack | *"Mumsa, mumsa … mu!"* | djuren som står i uppslaget (platta statister med sina ljud): grisen, lammet, hönan | ladugårdsdörren som öppnas |
+| **Djur på en plats** (075, bondgården) | grön, ladugården | leoparden i bondgårdskläder; kon, grisen, lammet och hönan på fyra ben som statister, ett uppslag var | ladugården | djuren är hungriga → en skottkärra full med mat | *"Hör du?"* – djurets ljud – *"Vem säger mu?"*, och *"Mumsa, mumsa …"*; varje djur sin egen lilla vändning (grisen vill ha fler äpplen, lammet vill ha morot, hönan värper) | vad djuren säger och äter, tre ägg räknade | tre kycklingar som kläcks |
 
 - **Färgavsnittet** ligger nära färgsångerna (`format/fargsang-v2.md`), men pratas i stället för sjungs. Ordet och färgen kommer samtidigt.
-- **Djuravsnittet:** bara den riggade figuren pratar med Malin. De andra djuren är statister (högst 2 nya, `format/regler.md`), platta kort med ett ljud och en rörelse var. Kalla dem alltid vad de är.
+- **Djuravsnittet:** bara den riggade figuren pratar med Malin. De andra djuren är statister (högst 2 nya, `format/regler.md`), sedan 075 riggade djur på fyra ben (avsnitt 7). Kalla dem alltid vad de är. 076 Leoparden hälsar på djuren i boken (katten, hunden, hästen, åsnan) är nästa i samma form.
 - **En ny figur per årstid** blev det: grodan, räven, kaninen och musen. Pärmen byter färg och siluett per tema, så böckerna kan stå i en rad senare.
 
 ## Öppet (2026-11-27, efter genomgången av 062–065)
 
+- **075 (2026-12-08):** fix 15 väntar på Sanna; inget i avsnitt 7 är slutgodkänt som film, men varje punkt är Sannas egen kommentar eller hennes val i en runda.
 - Inget av de fyra avsnitten är slutgodkänt än. 062 är i runda 7, 063 och 065 i förhandsvisning, och 064 slutrenderas i molnet. Reglerna ovan bygger på Sannas kommentarer rundorna igenom. Läs avsnittets senaste `boken.js` och `manus.md` innan du kopierar.
 - `uppslag.js` och `avsnitt/_mall-kritans-bok/` finns inte än (avsnitt 5). Arbetet är startat i en egen session 2026-11-27.
 - Bokkollen i `verktyg/qa-scen.py` (`--bok`: kanten, skuggorna, längden) finns inte än, listan under *Bokkollen* görs för hand.
