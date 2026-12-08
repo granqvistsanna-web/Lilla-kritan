@@ -19291,9 +19291,10 @@
   "sec": 179,
   "tags": [],
   "note": "remove this part",
-  "fixed": false,
+  "fixed": true,
   "at": 1796755811284,
-  "render": "2026-12-08 19:44 (v2 slutrenderad 8/12 (molnet), 6:09. Ny röst, strukna gung-frågor, lugnare tempo, lugnare bollek, färre pandaljud.)"
+  "render": "2026-12-08 19:44 (v2 slutrenderad 8/12 (molnet), 6:09. Ny röst, strukna gung-frågor, lugnare tempo, lugnare bollek, färre pandaljud.)",
+  "fixedAt": 1796757680452
  },
  "db7dyn30mbmxf21byl": {
   "ep": "058",
