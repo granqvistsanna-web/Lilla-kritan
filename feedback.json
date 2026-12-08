@@ -18873,5 +18873,55 @@
   "at": 1796713570648,
   "render": "2026-12-07 22:33 (Inga ansikten på bokstäverna, kaninens tassar på bilens kant, Fia i refrängerna, bokstäverna tonas bort i varv 1 (--snabb))",
   "fixedAt": 1796714092248
+ },
+ "ehonncdgbtmxed81vx": {
+  "ep": "074",
+  "time": "0:20",
+  "sec": 20,
+  "tags": [],
+  "note": "buny body a bit clipped by car on sway to the right",
+  "fixed": false,
+  "at": 1796714164365,
+  "render": "2026-12-08 08:14 (Fia senare och ljusare huvud, jämnare gång i mellanspelet, armarna inne i bilen, fler backar och kameravinklar i varv 2 (--snabb))"
+ },
+ "wktqaqemjhmxed8851": {
+  "ep": "074",
+  "time": "0:22",
+  "sec": 22,
+  "tags": [],
+  "note": "missing bunny arms",
+  "fixed": false,
+  "at": 1796714172468,
+  "render": "2026-12-08 08:14 (Fia senare och ljusare huvud, jämnare gång i mellanspelet, armarna inne i bilen, fler backar och kameravinklar i varv 2 (--snabb))"
+ },
+ "t65rw5df6mxed8tud": {
+  "ep": "074",
+  "time": "0:47",
+  "sec": 47,
+  "tags": [],
+  "note": "hade bunny look at fia and react",
+  "fixed": false,
+  "at": 1796714200597,
+  "render": "2026-12-08 08:14 (Fia senare och ljusare huvud, jämnare gång i mellanspelet, armarna inne i bilen, fler backar och kameravinklar i varv 2 (--snabb))"
+ },
+ "5vft46k6ynmxed95cv": {
+  "ep": "074",
+  "time": "0:55",
+  "sec": 55,
+  "tags": [],
+  "note": "polish transitions",
+  "fixed": false,
+  "at": 1796714215519,
+  "render": "2026-12-08 08:14 (Fia senare och ljusare huvud, jämnare gång i mellanspelet, armarna inne i bilen, fler backar och kameravinklar i varv 2 (--snabb))"
+ },
+ "kktpl8oov1mxed9fru": {
+  "ep": "074",
+  "time": "0:36",
+  "sec": 36,
+  "tags": [],
+  "note": "polish transitions",
+  "fixed": false,
+  "at": 1796714229018,
+  "render": "2026-12-08 08:14 (Fia senare och ljusare huvud, jämnare gång i mellanspelet, armarna inne i bilen, fler backar och kameravinklar i varv 2 (--snabb))"
  }
 }
