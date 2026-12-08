@@ -6265,7 +6265,7 @@
   "duration": 247.1,
   "rendered": "2026-12-06 14:53 (Fix 8: större stubbe, ny tagning av rad 12, ekorren dold bakom trädet tills ledtråden, stjärnfallet tonas mjukt bort, ny rad: Då får du önska dig något, kaninen (kaninen blundar och önskar), vita strecket vid örat borta. Snabb förhandsvisning)",
   "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/forhandsvisning-073-fix8.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "073 Kaninen och stjärnorna i boken",
   "stills": [
    {
@@ -6287,7 +6287,9 @@
   ],
   "layout": "rader",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-1206-1453.mp4",
-  "approved": 1796674682618
+  "approved": 1796674682618,
+  "publish": "2026-12-20 12:00",
+  "youtube": "https://youtu.be/D9yPzDToWeE"
  },
  "024-en": {
   "name": "Lammet klär på sig (engelska)",
