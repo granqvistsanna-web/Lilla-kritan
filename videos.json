@@ -2346,9 +2346,11 @@
   "duration": 268.4,
   "rendered": "2026-12-02 07:43 (Nytt hej då (2/12): fin sommardag, grodan ska sova middag, hej då till ankungen, bollen och smultronen, grodan vinkar och lägger sig och sover)",
   "file": "avsnitt/067-grodan-och-badbollen-i-boken/film/avsnitt-067-forhandsvisning.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "067 Grodan och badbollen i boken",
-  "approved": 1796674682618
+  "approved": 1796674682618,
+  "publish": "2026-12-16 12:00",
+  "youtube": "https://youtu.be/7gfKXaslk-s"
  },
  "068": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/068-1201-0241.mp4",
