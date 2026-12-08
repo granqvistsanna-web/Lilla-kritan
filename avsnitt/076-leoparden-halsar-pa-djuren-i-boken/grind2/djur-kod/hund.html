@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Hunden i kod – tre vägar (076)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f4efe6;--ink:#3b3029;--mut:#8a7b6e;--sky:#d6ecf3;--grass:#c3df92;--grass2:#a9cf74;--bar:#fffaf2;}
+  [data-theme=dark]{--bg:#1d2027;--ink:#efe6d8;--mut:#a59a8c;--sky:#2d3e57;--grass:#4f6b3c;--grass2:#425a33;--bar:#272b33;}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Fredoka,system-ui,sans-serif}
+  .bar{position:fixed;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:var(--bar);padding:6px;border-radius:999px;box-shadow:0 2px 10px #0002;z-index:9;flex-wrap:wrap;justify-content:center;max-width:96vw}
+  .bar button{font:inherit;font-size:14px;border:0;border-radius:999px;padding:7px 13px;background:transparent;color:var(--ink);cursor:pointer}
+  .bar button.on{background:var(--ink);color:var(--bg)}
+  .bar .sep{width:1px;background:var(--mut);opacity:.4;margin:4px 2px}
+  main{padding:120px 24px 30px;display:grid;gap:22px;justify-content:center}
+  main.alla{grid-template-columns:repeat(3,minmax(0,420px))}
+  .kort{display:none;flex-direction:column;gap:8px} main.alla .kort,.kort.on{display:flex}
+  main:not(.alla) .kort{width:min(760px,92vw)}
+  .scen{border-radius:16px;overflow:hidden;background:linear-gradient(var(--sky) 0 62%,var(--grass) 62% 100%);aspect-ratio:400/340}
+  .scen svg{width:100%;height:100%;display:block}
+  h2{margin:0;font-weight:600;font-size:18px} p{margin:0;color:var(--mut);font-size:14px;line-height:1.4}
+</style>
+</head>
+<body data-theme="light">
+<div class="bar" id="bar">
+  <button data-v="1">1 · Rund som kon</button><button data-v="2">2 · Från sidan</button><button data-v="3">3 · Sitter</button><button data-v="0">0 · Alla</button>
+  <span class="sep"></span>
+  <button data-a="vila" class="on">Vila</button><button data-a="ga">Trava (g)</button><button data-a="koja">Kojan (k)</button>
+  <span class="sep"></span>
+  <button data-e="skall">Skäll (m)</button><button data-e="skaka">Skaka (s)</button><button data-p>Pinne (p)</button>
+  <span class="sep"></span>
+  <button data-h>Huvud (h): B mjuk bulle</button><button data-f>Päls (f): karamell</button><button data-d>Mörk (d)</button>
+</div>
+<main id="main"></main>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- KRITTEXTUR v2 från katt.html (8/12): platt färg, fin vaxkritstand, glesa papperskorn, tunn avbruten kritkant, EN vit kant runt djuret. Line boil per scen. -->
+        <!-- KRITA (8/12, efter 075:s urklipp): platt färg, fin riktad vaxkritstand, glesa ljusa papperskorn, tunn ojämn mörkare kritkant. Inga moln. -->
+    <filter id="korn" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+      <!-- jämn färg + fin vaxkritstand i streckets riktning, låg kontrast -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.22 1.9" numOctaves="2" seed="7" result="st"/>
+      <feColorMatrix in="st" type="matrix" values=".22 0 0 0 .9  .22 0 0 0 .9  .22 0 0 0 .9  0 0 0 0 1" result="stmult"/>
+      <feBlend in="SourceGraphic" in2="stmult" mode="multiply" result="g1"/>
+      <!-- glesa små ljusa papperskorn -->
+      <feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="1" seed="3" result="pn"/>
+      <feColorMatrix in="pn" type="matrix" values="0 0 0 0 1  0 0 0 0 .99  0 0 0 0 .96  10 0 0 0 -6.85" result="prick"/>
+      <feComposite in="prick" in2="SourceAlpha" operator="in" result="prick2"/>
+      <feMerge result="g2"><feMergeNode in="g1"/><feMergeNode in="prick2"/></feMerge>
+      <!-- tunn, ojämn, lite mörkare kritkant (multiply, så den följer pälsfärgen) -->
+      <feMorphology in="SourceAlpha" operator="erode" radius="2.2" result="inre"/>
+      <feComposite in="SourceAlpha" in2="inre" operator="arithmetic" k2="1" k3="-1" result="band0"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="kn"/>
+      <feDisplacementMap in="band0" in2="kn" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="band1"/>
+      <feColorMatrix in="kn" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -.75" result="hopp"/>
+      <feComposite in="band1" in2="hopp" operator="in" result="band"/>
+      <feFlood flood-color="#8c7e77" flood-opacity=".75"/><feComposite in2="band" operator="in" result="kantgra"/>
+      <feFlood flood-color="#fff" result="vitt"/>
+      <feMerge result="kantmult"><feMergeNode in="vitt"/><feMergeNode in="kantgra"/></feMerge>
+      <feBlend in="g2" in2="kantmult" mode="multiply" result="g3"/>
+      <feComposite in="g3" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <!-- samma för svansar: egen filteryta, annars klipps tunna former av -->
+    <filter id="kornSv" filterUnits="userSpaceOnUse" x="-150" y="-150" width="900" height="650" color-interpolation-filters="sRGB">
+      <!-- jämn färg + fin vaxkritstand i streckets riktning, låg kontrast -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.22 1.9" numOctaves="2" seed="7" result="st"/>
+      <feColorMatrix in="st" type="matrix" values=".22 0 0 0 .9  .22 0 0 0 .9  .22 0 0 0 .9  0 0 0 0 1" result="stmult"/>
+      <feBlend in="SourceGraphic" in2="stmult" mode="multiply" result="g1"/>
+      <!-- glesa små ljusa papperskorn -->
+      <feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="1" seed="3" result="pn"/>
+      <feColorMatrix in="pn" type="matrix" values="0 0 0 0 1  0 0 0 0 .99  0 0 0 0 .96  10 0 0 0 -6.85" result="prick"/>
+      <feComposite in="prick" in2="SourceAlpha" operator="in" result="prick2"/>
+      <feMerge result="g2"><feMergeNode in="g1"/><feMergeNode in="prick2"/></feMerge>
+      <!-- tunn, ojämn, lite mörkare kritkant (multiply, så den följer pälsfärgen) -->
+      <feMorphology in="SourceAlpha" operator="erode" radius="2.2" result="inre"/>
+      <feComposite in="SourceAlpha" in2="inre" operator="arithmetic" k2="1" k3="-1" result="band0"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="kn"/>
+      <feDisplacementMap in="band0" in2="kn" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="band1"/>
+      <feColorMatrix in="kn" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -.75" result="hopp"/>
+      <feComposite in="band1" in2="hopp" operator="in" result="band"/>
+      <feFlood flood-color="#8c7e77" flood-opacity=".75"/><feComposite in2="band" operator="in" result="kantgra"/>
+      <feFlood flood-color="#fff" result="vitt"/>
+      <feMerge result="kantmult"><feMergeNode in="vitt"/><feMergeNode in="kantgra"/></feMerge>
+      <feBlend in="g2" in2="kantmult" mode="multiply" result="g3"/>
+      <feComposite in="g3" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <!-- huvudet: utan kritkant här; kanten ritas som eget lager som tonas bort mot halsen -->
+    <filter id="kornH" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+      <!-- jämn färg + fin vaxkritstand i streckets riktning, låg kontrast -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.22 1.9" numOctaves="2" seed="7" result="st"/>
+      <feColorMatrix in="st" type="matrix" values=".22 0 0 0 .9  .22 0 0 0 .9  .22 0 0 0 .9  0 0 0 0 1" result="stmult"/>
+      <feBlend in="SourceGraphic" in2="stmult" mode="multiply" result="g1"/>
+      <!-- glesa små ljusa papperskorn -->
+      <feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="1" seed="3" result="pn"/>
+      <feColorMatrix in="pn" type="matrix" values="0 0 0 0 1  0 0 0 0 .99  0 0 0 0 .96  10 0 0 0 -6.85" result="prick"/>
+      <feComposite in="prick" in2="SourceAlpha" operator="in" result="prick2"/>
+      <feMerge result="g2"><feMergeNode in="g1"/><feMergeNode in="prick2"/></feMerge>
+      <feOffset in="g2" result="g3"/>
+      <feComposite in="g3" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <!-- huvudets kritkant ensam (grå, läggs med multiply och halsmask) -->
+    <filter id="kritkant" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="erode" radius="2.2" result="inre"/>
+      <feComposite in="SourceAlpha" in2="inre" operator="arithmetic" k2="1" k3="-1" result="band0"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="kn"/>
+      <feDisplacementMap in="band0" in2="kn" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="band1"/>
+      <feColorMatrix in="kn" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -.75" result="hopp"/>
+      <feComposite in="band1" in2="hopp" operator="in" result="band"/>
+      <feFlood flood-color="#8c7e77" flood-opacity=".75"/><feComposite in2="band" operator="in"/>
+      <feComposite in2="SourceAlpha" operator="in"/>
+    </filter>
+    <!-- ljusa fläckar (mage, bröst, nos) får en lite fransig kritkant -->
+    <filter id="frans" x="-6%" y="-10%" width="112%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="9" result="fn"/>
+      <feDisplacementMap in="SourceGraphic" in2="fn" scale="2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- huvudets vita kant ensam: ritas bakom huvudet och tonas bort mot halsen (halsmask) -->
+    <filter id="kantBara" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
+      <feComponentTransfer in="b" result="r"><feFuncA type="linear" slope="16" intercept="-.75"/></feComponentTransfer>
+      <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="11" result="rn"/>
+      <feDisplacementMap in="r" in2="rn" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="r2"/>
+      <feFlood flood-color="#fffdf7"/><feComposite in2="r2" operator="in"/>
+    </filter>
+    <linearGradient id="halsgrad" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="34"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <mask id="halsmask" maskUnits="userSpaceOnUse" x="-300" y="-300" width="600" height="600"><rect x="-300" y="-300" width="600" height="600" fill="url(#halsgrad)"/></mask>
+    <!-- vit klistermärkeskant: rund, jämn, lätt handklippt (ca 3 px + 1 % av höjden) -->
+    <filter id="kant" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
+      <feComponentTransfer in="b" result="r"><feFuncA type="linear" slope="16" intercept="-.75"/></feComponentTransfer>
+      <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="11" result="rn"/>
+      <feDisplacementMap in="r" in2="rn" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="r2"/>
+      <feFlood flood-color="#fffdf7"/><feComposite in2="r2" operator="in" result="vit"/>
+      <feMerge><feMergeNode in="vit"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- vit kant för smala saker (pinnen) -->
+    <filter id="kantSv" filterUnits="userSpaceOnUse" x="-150" y="-150" width="900" height="650" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
+      <feComponentTransfer in="b" result="r"><feFuncA type="linear" slope="16" intercept="-.75"/></feComponentTransfer>
+      <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="11" result="rn"/>
+      <feDisplacementMap in="r" in2="rn" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="r2"/>
+      <feFlood flood-color="#fffdf7"/><feComposite in2="r2" operator="in" result="vit"/>
+      <feMerge><feMergeNode in="vit"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- dörröppningen i kojan (scenens koordinater) -->
+    <clipPath id="dorr" clipPathUnits="userSpaceOnUse"><path d="M66,302 L66,222 A74,74 0 0 1 214,222 L214,302 Z"/></clipPath>
+  </defs>
+</svg>
+
+<script>
+const PALS = {
+  karamell:{n:'karamell', fur:'#E2A66C', far:'#CF925A', cream:'#FAEEDB', line:'#9c6437', ora:'#A96B3C', sadel:'#C98A52', flackOga:false},
+  choklad: {n:'choklad',  fur:'#9C6B4C', far:'#87593D', cream:'#F2DFC5', line:'#5a3826', ora:'#6A4230', sadel:'#845639', flackOga:false},
+  vit:     {n:'vit med bruna fläckar', fur:'#F7F1E7', far:'#E7DDCE', cream:'#FFFDF8', line:'#a99a86', ora:'#B07444', sadel:'#C98A52', flackOga:true},
+};
+let pal = PALS.karamell;
+const PINK='#EFA3A8', TUNGA='#E8828E', EYE='#2a211c', NOS='#3a2a25', TRA='#9A6A43', TRA2='#7c5233';
+
+// ---------- delar ----------
+// tre huvuden att välja mellan (h). Alla: mjuk rund form, ögonen på huvudets mittlinje, nospartiet lågt och tydligt, öron med tyngd.
+const HUVUD = {
+ A:{ n:'hängöron',
+   skalle:'M-70,-4 C-70,-52 -38,-70 0,-70 C38,-70 70,-52 70,-4 C70,34 44,56 0,56 C-44,56 -70,34 -70,-4Z',
+   ora:'M-44,-64 C-70,-70 -92,-42 -89,-6 C-87,20 -75,34 -63,30 C-51,26 -52,2 -48,-18 C-45,-36 -36,-58 -44,-64Z', piv:[-46,-60],
+   oga:[27,-10,9,10.5], nos:16, nosparti:[0,30,38,26], bles:true },
+ B:{ n:'mjuk bulle',
+   skalle:'M-72,6 C-74,-44 -42,-66 0,-66 C42,-66 74,-44 72,6 C70,44 42,62 0,62 C-42,62 -70,44 -72,6Z',
+   ora:'M-38,-64 C-64,-74 -92,-50 -93,-10 C-94,28 -84,52 -68,54 C-52,56 -50,30 -50,6 C-50,-22 -30,-54 -38,-64Z', piv:[-42,-60],
+   oga:[25,-3,8.5,10], nos:24, nosparti:[0,37,40,24], bles:false },
+ C:{ n:'valp, vikta öron',
+   skalle:'M-68,0 C-68,-42 -38,-64 0,-64 C38,-64 68,-42 68,0 C68,38 40,60 0,60 C-40,60 -68,38 -68,0Z',
+   ora:'M-22,-63 C-40,-82 -76,-76 -87,-50 C-93,-34 -90,-14 -80,-8 C-72,-4 -66,-14 -62,-24 C-56,-38 -44,-48 -32,-52 C-22,-55 -16,-58 -22,-63Z', piv:[-30,-60],
+   oga:[24,-2,9.5,11.5], nos:22, nosparti:[0,34,34,23], bles:false },
+};
+let hv='B';
+function huvud(id, fx=0){ // huvud med öron, nosparti och ansikte; fx flyttar ansiktet lite (trekvart)
+  const H=HUVUD[hv], [ox,oy,orx,ory]=H.oga, [mx,my,mrx,mry]=H.nosparti, dy=H.nos-14;
+  const bles = H.bles ? (H.blesKort? `<path class="cream" filter="url(#frans)" d="M-6,-54 C-2,-57 2,-57 6,-54 L9,-26 L-9,-26 Z"/>` : `<path class="cream" filter="url(#frans)" d="M-8,-58 C-3,-62 3,-62 8,-58 L16,${my-20} L-16,${my-20} Z"/>`) : '';
+  return `
+  <g id="${id}-huvud">
+    <g filter="url(#kantBara)" mask="url(#halsmask)"><path d="${H.skalle}"/></g>
+    <g filter="url(#kornH)">
+      <path class="fur" d="${H.skalle}"/>
+      <g transform="translate(${fx},0)">
+        ${bles}
+        <ellipse class="ogonflack" filter="url(#frans)" cx="${ox+2}" cy="${oy}" rx="21" ry="19"/>
+        <ellipse class="cream" filter="url(#frans)" cx="${mx}" cy="${my}" rx="${mrx}" ry="${mry}"/>
+      </g>
+    </g>
+    <g filter="url(#kritkant)" mask="url(#halsmask)" style="mix-blend-mode:multiply"><path d="${H.skalle}"/></g>
+    <g id="${id}-ansikte" transform="translate(${fx},0)">
+      <circle cx="-41" cy="${H.nos-3}" r="10" fill="${PINK}" opacity=".5"/><circle cx="41" cy="${H.nos-3}" r="10" fill="${PINK}" opacity=".5"/>
+      <g id="${id}-ogon"><ellipse cx="${-ox}" cy="${oy}" rx="${orx}" ry="${ory}" fill="${EYE}"/><ellipse cx="${ox}" cy="${oy}" rx="${orx}" ry="${ory}" fill="${EYE}"/>
+        <circle cx="${-ox+3}" cy="${oy-4}" r="3" fill="#fff"/><circle cx="${ox+3}" cy="${oy-4}" r="3" fill="#fff"/></g>
+      <g transform="translate(0,${dy})">
+      <g id="${id}-gap" transform="translate(0,30) scale(1,0)"><path d="M-14,0 L14,0 C14,12 8,20 0,20 C-8,20 -14,12 -14,0Z" fill="#6b2a2f"/><ellipse cx="0" cy="14" rx="8" ry="6" fill="${TUNGA}"/></g>
+      <path id="${id}-mun" d="M0,22 L0,29 M0,29 Q-6,37 -14,32 M0,29 Q6,37 14,32" fill="none" stroke="${EYE}" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="0" cy="14" rx="14" ry="9.5" fill="${NOS}"/><ellipse cx="-4" cy="10.5" rx="4.5" ry="2.4" fill="#fff" opacity=".55"/>
+      </g>
+    </g>
+    <g id="${id}-oraL" filter="url(#kant)"><g filter="url(#korn)"><path class="ora" d="${H.ora}"/></g></g>
+    <g id="${id}-oraR" filter="url(#kant)"><g filter="url(#korn)"><path class="ora" transform="scale(-1,1)" d="${H.ora}"/></g></g>
+    <g id="${id}-pinne" display="none" transform="translate(${fx},${dy})">
+      <g filter="url(#kantSv)"><g filter="url(#kornSv)"><path d="M-104,36 Q0,30 104,38 L104,49 Q0,43 -104,47 Z" fill="${TRA}"/><path d="M58,36 L76,20 L82,24 L68,38 Z" fill="${TRA}"/>
+        <g stroke="${TRA2}" stroke-width="2" stroke-linecap="round" opacity=".6"><path d="M-80,41 L-58,40"/><path d="M30,41 L52,42"/></g></g></g>
+      <ellipse class="cream" filter="url(#frans)" cx="-11" cy="33" rx="13" ry="7"/><ellipse class="cream" filter="url(#frans)" cx="11" cy="33" rx="13" ry="7"/>
+      <path d="M0,22 L0,30" stroke="${EYE}" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="0" cy="14" rx="14" ry="9.5" fill="${NOS}"/><ellipse cx="-4" cy="10.5" rx="4.5" ry="2.4" fill="#fff" opacity=".55"/>
+    </g>
+  </g>`;
+}
+function ben(id, x, y, w, l, far){ // ett ben med vridpunkt i höften (x,y), gräddvit tass
+  return `<g id="${id}" filter="url(#korn)" data-x="${x}" data-y="${y}">
+    <rect class="${far?'far':'fur'}" x="${x-w/2}" y="${y-20}" width="${w}" height="${l+20}" rx="${w/2}"/>
+    <ellipse class="cream" filter="url(#frans)" cx="${x+2}" cy="${y+l-3}" rx="${w/2+1}" ry="7.5"/></g>`;
+}
+const svans = id => `<g id="${id}-svans" filter="url(#kornSv)"><path id="${id}-sv1" class="svlinje" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="17"/><path id="${id}-sv2" fill="none" class="svtopp" stroke-linecap="round" stroke-width="17"/></g>`;
+const skugga = (x,y,rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="10" fill="#000" opacity=".12"/>`;
+const droppar = id => `<g id="${id}-dropp">${Array.from({length:16},(_,i)=>`<ellipse rx="4" ry="5.5" fill="#9fd6f0" stroke="#fffdf8" stroke-width="1.5" opacity="0"/>`).join('')}</g>`;
+const koja = () => `<g filter="url(#kant)"><g filter="url(#korn)">
+    <path d="M30,302 L30,176 L250,176 L250,302 Z" fill="#D2654F"/>
+    <g stroke="#b5503d" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M36,206 L62,206"/><path d="M218,206 L244,206"/><path d="M36,240 L60,240"/><path d="M220,240 L244,240"/><path d="M36,274 L60,274"/><path d="M220,274 L244,274"/></g>
+    <path d="M66,302 L66,222 A74,74 0 0 1 214,222 L214,302 Z" fill="#3b2a23"/>
+  </g></g>
+  <g filter="url(#kant)"><g filter="url(#korn)"><path d="M140,74 L268,186 L250,198 L140,102 L30,198 L12,186 Z" fill="#8C5A43"/><path d="M140,88 L248,182" stroke="#74482f" stroke-width="3" opacity=".5"/></g></g>`;
+const kojRam = `<path d="M66,302 L66,222 A74,74 0 0 1 214,222 L214,302" fill="none" stroke="#F3E3C8" stroke-width="6" stroke-linejoin="round"/>`;
+
+// ---------- de tre hundarna ----------
+// fot: mitt under fötterna (lokalt), för kojan och skalning. kropp: mitt för skakningen och dropparna.
+const V = {
+ 1:{ namn:'Rund som kon', idé:'Samma byggsätt som 075:s ko, gris och lamm: klotkropp, stort huvud framme till vänster, korta ben. Passar familjen bäst och är lättast att rigga som de andra, men travet blir lite tultigt.',
+   svg:id=>`${skugga(236,292,118)}
+     <g filter="url(#kant)">
+     ${svans(id)}
+     ${ben(id+'-b1',300,238,28,50,1)}${ben(id+'-b3',198,238,28,50,1)}
+     <clipPath id="${id}-kl"><ellipse cx="240" cy="192" rx="94" ry="78"/></clipPath>
+     ${ben(id+'-b2',272,240,30,52)}${ben(id+'-b4',214,240,30,52)}
+     <g id="${id}-kropp" filter="url(#korn)"><ellipse class="fur" cx="240" cy="192" rx="94" ry="78"/>
+       <g clip-path="url(#${id}-kl)"><path class="sadel" filter="url(#frans)" d="M214,108 C268,100 330,126 340,176 C300,182 262,168 238,154 C218,142 206,122 214,108Z"/></g>
+       <ellipse class="cream" filter="url(#frans)" cx="236" cy="236" rx="54" ry="26"/></g>
+     <g id="${id}-hg">${huvud(id)}</g></g>
+     ${droppar(id)}`,
+   svansRot:[326,158], svansVinkel:-48, svansLangd:84, svansKrull:-40, hals:[150,150], skalaH:0.95, kropp:[240,192], fot:[248,292],
+   legs:{a:['b2','b3'],b:['b1','b4']}, swing:13 },
+ 2:{ namn:'Från sidan', idé:'Som ABC-djuren: längre kropp från sidan, längre ben, huvudet vänt mot oss. Travar och bär pinnen tydligast, och svansen viftar fritt bakom. Skiljer sig lite från kon och grisen i formen.',
+   svg:id=>`${skugga(194,294,128)}
+     <g filter="url(#kant)">
+     ${svans(id)}
+     ${ben(id+'-b1',112,222,26,64,1)}${ben(id+'-b3',244,222,26,64,1)}
+     ${ben(id+'-b2',134,226,28,62)}${ben(id+'-b4',266,226,28,62)}
+     <clipPath id="${id}-kl"><path d="M84,196 C84,152 128,140 190,140 C252,140 292,150 296,192 C300,236 258,254 192,254 C128,254 84,238 84,196Z"/></clipPath>
+     <g id="${id}-kropp" filter="url(#korn)"><path class="fur" d="M84,196 C84,152 128,140 190,140 C252,140 292,150 296,192 C300,236 258,254 192,254 C128,254 84,238 84,196Z"/>
+       <g clip-path="url(#${id}-kl)"><path class="sadel" filter="url(#frans)" d="M96,150 C130,130 200,128 236,140 C226,166 186,178 150,176 C118,174 98,166 96,150Z"/></g>
+       <path class="cream" filter="url(#frans)" d="M140,242 C156,228 236,226 262,240 C244,252 164,254 140,242Z"/></g>
+     <g id="${id}-hg">${huvud(id,8)}</g></g>
+     ${droppar(id)}`,
+   svansRot:[92,170], svansVinkel:-128, svansLangd:92, svansKrull:40, hals:[300,140], skalaH:0.86, kropp:[190,196], fot:[190,292],
+   legs:{a:['b2','b3'],b:['b1','b4']}, swing:20 },
+ 3:{ namn:'Sitter', idé:'Sitter rakt framifrån med frambenen raka och svansen som sopar på marken – "sitt!". Gulligast i närbild och bra när den tittar ut ur kojan, men kan inte trava; den behöver den stående hunden bredvid för att gå.',
+   svg:id=>`${skugga(200,304,112)}
+     <g filter="url(#kant)">
+     ${svans(id)}
+     <clipPath id="${id}-kl"><ellipse cx="136" cy="264" rx="44" ry="37"/></clipPath>
+     <g id="${id}-kropp" filter="url(#korn)"><ellipse class="fur" cx="136" cy="264" rx="44" ry="37"/><ellipse class="fur" cx="264" cy="264" rx="44" ry="37"/>
+       <g clip-path="url(#${id}-kl)"><ellipse class="sadel flackbara" filter="url(#frans)" cx="118" cy="252" rx="30" ry="24"/></g>
+       <path class="fur" d="M200,122 C256,122 280,190 282,244 C284,292 248,301 200,301 C152,301 116,292 118,244 C120,190 144,122 200,122Z"/>
+       <ellipse class="cream" filter="url(#frans)" cx="200" cy="240" rx="36" ry="42"/></g>
+     ${ben(id+'-b1',180,226,28,70)}${ben(id+'-b2',220,226,28,70)}
+     <g id="${id}-hg">${huvud(id)}</g></g>
+     ${droppar(id)}`,
+   svansRot:[270,294], svansVinkel:-6, svansLangd:96, svansKrull:-36, hals:[200,122], kropp:[200,230], fot:[200,301], sitter:true },
+};
+
+const main=document.getElementById('main');
+function bygg(){ main.innerHTML = Object.entries(V).map(([k,v])=>`<div class="kort" data-k="${k}"><div class="scen"><svg viewBox="0 0 400 340" id="s${k}"><g class="boil">
+  <g id="c${k}-scen">
+    <g id="c${k}-koja" display="none">${koja()}</g>
+    <g id="c${k}-inne" clip-path="url(#dorr)"><path id="c${k}-morker" d="M66,302 L66,222 A74,74 0 0 1 214,222 L214,302 Z" fill="#20150f" opacity="0"/></g>
+    <g id="c${k}-ram" display="none">${kojRam}</g>
+    <g id="c${k}-ute"><g id="c${k}-hela">${v.svg('c'+k)}</g></g>
+  </g></g></svg></div><h2>${k} · ${v.namn}</h2><p>${v.idé}</p></div>`).join('');
+  // en line boil per scen, så att den blir 2,5 px i bild oavsett hur stor scenen visas
+  document.querySelectorAll('.scen svg').forEach(sv=>{ const id=sv.id;
+    sv.insertAdjacentHTML('afterbegin',`<defs><filter id="boil-${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="bt-${id}" type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="1" result="b"/><feDisplacementMap id="bd-${id}" in="SourceGraphic" in2="b" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`);
+    sv.querySelector('.boil').setAttribute('filter',`url(#boil-${id})`); }); }
+bygg();
+
+function farga(){
+  const s=(q,a,v)=>document.querySelectorAll(q).forEach(e=>e.setAttribute(a,v));
+  s('.fur','fill',pal.fur); s('.far','fill',pal.far); s('.cream','fill',pal.cream); s('.ora','fill',pal.ora); s('.sadel','fill',pal.sadel);
+  s('.ogonflack','fill',pal.ora); s('.ogonflack','display',pal.flackOga?'inline':'none');
+  s('.sadel','opacity',pal.flackOga?1:.75); s('.flackbara','display',pal.flackOga?'inline':'none');
+  s('.svlinje','stroke',pal.fur); s('.svtopp','stroke',pal.cream);
+}
+farga();
+
+// ---------- rörelse ----------
+let lage='vila', skallT=-9, skakaT=-9, kojaT=-9, bar_=false;
+const $=id=>document.getElementById(id);
+const mjuk=x=>x<0?0:x>1?1:x*x*(3-2*x);
+const lerp=(a,b,u)=>a+(b-a)*u;
+function svansVag(k,v,sw){
+  const [x0,y0]=v.svansRot, N=16, L=v.svansLangd/N; let a=v.svansVinkel*Math.PI/180, x=x0, y=y0, pts=[[x,y]];
+  for(let i=1;i<=N;i++){ const u=i/N; a += (v.svansKrull/N + sw*Math.pow(u,1.2)*1.5/N)*Math.PI/180; x+=Math.cos(a)*L; y+=Math.sin(a)*L; pts.push([x,y]); }
+  const d=p=>'M'+p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' L');
+  $('c'+k+'-sv1').setAttribute('d',d(pts)); $('c'+k+'-sv2').setAttribute('d',d(pts.slice(N-3)));
+  return pts;
+}
+// kojan: var hunden står (scenens koordinater) och hur stor den är, över tiden
+function kojLage(v,t){
+  const hoger = v.hals[0] > v.fot[0];         // huvudet åt höger → kikar fram från vänster vägg
+  const sida = hoger? -1 : 1, s0=0.40;
+  const gom = 140 + sida*170, kik = 140 + sida*62;  // bakom väggen, och halvvägs ut i öppningen
+  let x, y=290, s=s0, rorelse=false, nyfiken=0;
+  if(t<0.5){ x=gom; }
+  else if(t<1.7){ const u=mjuk((t-0.5)/1.2); x=lerp(gom,kik,u); rorelse=true; }
+  else if(t<2.8){ x=kik; nyfiken=Math.sin(Math.PI*mjuk((t-1.7)/1.1)); }
+  else if(t<3.8){ const u=mjuk((t-2.8)/1.0); x=lerp(kik,140,u); rorelse=true; }
+  else if(t<4.2){ x=140; }
+  else if(t<6.0){ const u=mjuk((t-4.2)/1.8); x=lerp(140,236,u**4); y=lerp(290,322,u); s=s0+(1-s0)*u**3; rorelse=true; }
+  else { x=236; y=322; s=1; }
+  return {x,y,s,rorelse,nyfiken,ute: y>=301};
+}
+function ram(ms){
+  const t=ms/1000;
+  // line boil: ny brusbild 6 ggr/s, 2,5 px i bild
+  document.querySelectorAll('.scen svg').forEach(sv=>{ const w=sv.getBoundingClientRect().width; if(!w)return;
+    $('bt-'+sv.id).setAttribute('seed', Math.floor(t*6)%50+1); $('bd-'+sv.id).setAttribute('scale',(2.5*sv.viewBox.baseVal.width/w).toFixed(2)); });
+  const sk=t-skallT, skallF = sk<0.75 ? Math.max(Math.sin(Math.PI*mjuk(sk/0.32)), sk>0.4?Math.sin(Math.PI*mjuk((sk-0.4)/0.32)):0)*(sk<0.72?1:0) : 0;
+  const sh=t-skakaT, skak = sh<1.5 ? Math.sin(sh*2*Math.PI*6.5)*Math.sin(Math.PI*mjuk(sh/1.5)) : 0, skakAv = sh<1.5? Math.sin(Math.PI*mjuk(sh/1.5)) : 0;
+  for(const [k,v] of Object.entries(V)){
+    const c='c'+k;
+    // kojan
+    const iKoja = lage==='koja', kt=t-kojaT, kl = iKoja? kojLage(v,kt) : null;
+    $(c+'-koja').setAttribute('display',iKoja?'inline':'none'); $(c+'-ram').setAttribute('display',iKoja?'inline':'none');
+    const hela=$(c+'-hela'), mal = iKoja && !kl.ute ? $(c+'-inne') : $(c+'-ute');
+    if(hela.parentNode!==mal) mal.insertBefore(hela, mal.firstChild);
+    $(c+'-scen').setAttribute('transform', iKoja? 'translate(200,336) scale(.8) translate(-200,-336)' : '');
+    if(iKoja){ const fx=v.mitt, fy=v.fot[1]; hela.setAttribute('transform',`translate(${kl.x},${kl.y}) scale(${kl.s}) translate(${-fx},${-fy})`);
+      $(c+'-morker').setAttribute('opacity', kl.ute?0:(0.32*(1-mjuk((kl.y-290)/11)) * (kt<4.2?1:1)).toFixed(3)); }
+    else hela.removeAttribute('transform');
+    // skäll efter att den kommit ut
+    const kojSkall = iKoja && kt>6.3 && kt<7.05 ? (()=>{const q=kt-6.3; return Math.sin(Math.PI*mjuk(q/0.32))*(q<0.32?1:0) + (q>0.4?Math.sin(Math.PI*mjuk((q-0.4)/0.32)):0);})() : 0;
+    const sF = Math.max(skallF, kojSkall);
+    const gar = !v.sitter && (lage==='ga' || (iKoja && kl.rorelse)), fas=t*8;
+    const andas=Math.sin(t*2.4)*1.6, bob = gar? -Math.abs(Math.sin(fas))*3.5 : 0;
+    const skx = skak*5;
+    $(c+'-kropp').setAttribute('transform',`translate(${skx},${bob}) translate(${v.kropp[0]},${v.fot[1]}) scale(1,${1+andas/160}) translate(${-v.kropp[0]},${-v.fot[1]})`);
+    if(v.legs){ for(const [grupp,s] of [['a',1],['b',-1]]) for(const b of v.legs[grupp]){ const e=$(c+'-'+b), x=+e.dataset.x, y=+e.dataset.y;
+      const vinkel = gar? s*Math.sin(fas)*v.swing : 0, lyft = gar? Math.max(0,s*Math.cos(fas))*-5 : 0;
+      e.setAttribute('transform',`translate(0,${bob+lyft}) rotate(${vinkel} ${x} ${y})`);} }
+    else for(const b of ['b1','b2']) $(c+'-'+b).setAttribute('transform',`translate(${skx*0.4},0)`);
+    // huvud
+    const [hx,hy]=v.hals, sc=v.skalaH||1;
+    const tilt=Math.sin(t*0.8+ +k)*2.5 - sF*7 + (gar?Math.sin(fas*2)*1.5:0) - skak*9 + (kl?kl.nyfiken*12:0);
+    $(c+'-hg').setAttribute('transform',`translate(${hx+skx*1.4},${hy+bob*0.8 - sF*6 + andas*0.4}) rotate(${tilt}) scale(${sc})`);
+    // öron: hänger, släpar efter, flaxar när den skakar, viftar till ibland
+    const fl=(t+ +k*0.9)%4.3, flopp = fl<0.9 ? Math.sin(fl/0.9*Math.PI*3)*Math.exp(-fl*3)*14 : 0;
+    const studs = gar? Math.sin(fas*2-0.8)*7 : 0;
+    const ut = skak*34 + sF*9 + studs + (kl?kl.nyfiken*-8:0);
+    $(c+'-oraL').setAttribute('transform',`rotate(${Math.max(-6, ut + flopp + andas*0.6)} ${HUVUD[hv].piv[0]} ${HUVUD[hv].piv[1]})`);
+    $(c+'-oraR').setAttribute('transform',`rotate(${Math.min(6, ut*-1 - flopp*0.6 - andas*0.6 + Math.sin(t*1.1)*2)} ${-HUVUD[hv].piv[0]} ${HUVUD[hv].piv[1]})`);
+    // blink (inte mitt i skakningen eller skallet)
+    const bl=(t+ +k*1.3)%3.9, sy= bl<0.14 ? 0.12 : 1;
+    $(c+'-ogon').setAttribute('transform',`translate(0,${HUVUD[hv].oga[1]}) scale(1,${sy}) translate(0,${-HUVUD[hv].oga[1]})`);
+    // mun och pinne
+    $(c+'-pinne').setAttribute('display', bar_?'inline':'none');
+    const gap = bar_? 0 : sF;
+    $(c+'-gap').setAttribute('transform',`translate(0,30) scale(1,${gap.toFixed(3)})`); $(c+'-mun').setAttribute('opacity', (gap>0.12||bar_)?0:1);
+    // svans: viftar hela tiden, fortare när den travar, skäller eller kommit ut
+    const glad = gar || sF>0 || (iKoja && kt>6);
+    let sw = Math.sin(t*(glad?11:6.5))*(glad?24:16) + skak*30;
+    if(v.sitter) sw = -Math.abs(Math.sin(t*(glad?5.5:3.4)))*30;   // sopar på marken, aldrig ner i den
+    svansVag(k,v,sw);
+    // vattendroppar när den skakar
+    const dr=[...$(c+'-dropp').children], [cx,cy]=v.kropp;
+    dr.forEach((e,i)=>{ const ti = sh - 0.1 - (i%5)*0.12, a = -Math.PI*(0.08+0.84*((i*7)%16)/15);
+      if(sh>1.9||ti<0){ e.setAttribute('opacity',0); return; }
+      const vv=150+((i*37)%5)*22, px=cx+Math.cos(a)*(82+vv*ti), py=cy+Math.sin(a)*(66+vv*ti)*0.8 + 380*ti*ti;
+      const o = Math.max(0, 1 - ti/0.75) * (py<v.fot[1]-8?1:0);
+      e.setAttribute('cx',px.toFixed(1)); e.setAttribute('cy',py.toFixed(1)); e.setAttribute('opacity',o.toFixed(2)); });
+  }
+  if(++bilder===3) matMitt();
+  requestAnimationFrame(ram);
+}
+let bilder=0;
+// mitten av hunden i sidled (vila), så att den står mitt i dörren
+for(const v of Object.values(V)) v.mitt=v.fot[0];
+function matMitt(){ for(const [k,v] of Object.entries(V)){ const h=$('c'+k+'-hela'), kort=h.closest('.kort'), syns=kort.style.display; kort.style.display='flex';
+  let a=1e9,b=-1e9; for(const e of h.querySelectorAll('[id$=-kropp],[id$=-hg],[id*=-b]')){ const r=e.getBBox(), m=e.getCTM(), hm=h.getCTM().inverse();
+    for(const x of [r.x,r.x+r.width]){ const p=new DOMPoint(x,r.y).matrixTransform(m).matrixTransform(hm); a=Math.min(a,p.x); b=Math.max(b,p.x);} }
+  kort.style.display=syns; v.mitt=(a+b)/2; } }
+requestAnimationFrame(ram);
+
+// ---------- knappar ----------
+const bar=document.getElementById('bar');
+function visa(n){ main.classList.toggle('alla',n==='0'); document.querySelectorAll('.kort').forEach(e=>e.classList.toggle('on',e.dataset.k===n));
+  bar.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===n)); }
+function satt(a){ if(a==='koja') kojaT=performance.now()/1000; lage=a; bar.querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('on',b.dataset.a===a)); }
+function engang(e){ const n=performance.now()/1000; if(e==='skall')skallT=n; if(e==='skaka')skakaT=n; }
+function pinne(){ bar_=!bar_; bar.querySelector('[data-p]').classList.toggle('on',bar_); }
+function pals(){ const l=Object.values(PALS); pal=l[(l.indexOf(pal)+1)%l.length]; farga(); bar.querySelector('[data-f]').textContent='Päls (f): '+pal.n; }
+function huvudByt(){ const l=Object.keys(HUVUD); hv=l[(l.indexOf(hv)+1)%l.length]; const vis=[...document.querySelectorAll('.kort')].find(e=>e.classList.contains('on')); bygg(); farga(); matMitt();
+  if(vis) document.querySelector(`.kort[data-k="${vis.dataset.k}"]`).classList.add('on'); bar.querySelector('[data-h]').textContent='Huvud (h): '+hv+' '+HUVUD[hv].n; }
+function mork(){ const b=document.body; b.dataset.theme = b.dataset.theme==='dark'?'light':'dark'; }
+bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(b.dataset.v)visa(b.dataset.v); else if(b.dataset.a)satt(b.dataset.a); else if(b.dataset.e)engang(b.dataset.e); else if('p' in b.dataset)pinne(); else if('h' in b.dataset)huvudByt(); else if('f' in b.dataset)pals(); else if('d' in b.dataset)mork();});
+addEventListener('keydown',e=>{ if('0123'.includes(e.key))visa(e.key); if(e.key==='g')satt(lage==='ga'?'vila':'ga'); if(e.key==='k')satt('koja');
+  if(e.key==='m')engang('skall'); if(e.key==='s')engang('skaka'); if(e.key==='p')pinne(); if(e.key==='h')huvudByt(); if(e.key==='f')pals(); if(e.key==='d')mork(); });
+visa(new URLSearchParams(location.search).get('v')||'0');
+</script>
+</body>
+</html>
