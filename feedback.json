@@ -18994,5 +18994,35 @@
   "at": 1796714745421,
   "render": "2026-12-08 08:21 (intro: raden fylls med tomma platser och skivan poppar fram; Q på 20,4; munnen öppen så länge bokstaven sjungs (--snabb))",
   "fixedAt": 1796715516510
+ },
+ "a6x0l3t8ovmxevfmfy": {
+  "ep": "ABC-d3-sang",
+  "time": "4:03",
+  "sec": 243,
+  "tags": [],
+  "note": "fade out music better",
+  "fixed": false,
+  "at": 1796744750686,
+  "render": "2026-12-08 09:41 (ny sång säger-d)"
+ },
+ "ruglftaf9xmxevfx6a": {
+  "ep": "ABC-d3-sang",
+  "time": "3:47",
+  "sec": 227,
+  "tags": [],
+  "note": "highlight items on mention betetr",
+  "fixed": false,
+  "at": 1796744764594,
+  "render": "2026-12-08 09:41 (ny sång säger-d)"
+ },
+ "q3gwjzywmimxevg687": {
+  "ep": "ABC-d3-sang",
+  "time": "3:40",
+  "sec": 220,
+  "tags": [],
+  "note": "improve dino dancing more fuid and varied",
+  "fixed": false,
+  "at": 1796744776327,
+  "render": "2026-12-08 09:41 (ny sång säger-d)"
  }
 }
