@@ -130,7 +130,7 @@ Utsnitt: **H** helbild, **HB** halvbild, **N** närbild på ansiktet, **D** deta
 
 ## Malins repliker (tagning v2, 2026-12-08)
 
-Sanna 8/12: "polish … pacing is a bit too fast … record all new lines and improved script so its cohesive". Hela manuset omspelat i tre hela tagningar (eleven_v4, Malin, `verktyg/eleven-tagning.py`, delade med `dela-tagning.py`), plus tre korta omtagningar (04/04b, 13/14, 36/37) där whisper hörde fel. Strukna: *"Vill du också gunga, pandan?" / "Sen! Först leker vi med bollen."* (9b) och *"Är det kul att gunga, pandan?"* (26b). Ändrade: pandan i tredje person i stället för "du" (15, 26), *"En boll! Varsågod!"*, *"Titta! Kritan ritar något igen."*, *"Tack, kritan!"* (41), *"Puffa på trädet en gång till!"*, *"Nu vill pandan gunga!"* (knyter an till "Inte nu?" i början). Inga [gently]-taggar. 0,6 s paus efter varje replik och reaktionsslag (SLAG) i `storyboard/rader.mjs`. Gamla filer i `produktion/ljud-original/roster/pandan-leker-ute/v1-filer/`, gamla listor i `aldre/rost-v1/`.
+Sanna 8/12: "polish … pacing is a bit too fast … record all new lines and improved script so its cohesive". Hela manuset omspelat i tre hela tagningar (eleven_v4, Malin, `verktyg/eleven-tagning.py`, delade med `dela-tagning.py`), plus tre korta omtagningar (04/04b, 13/14, 36/37) där whisper hörde fel. Strukna: *"Vill du också gunga, pandan?" / "Sen! Först leker vi med bollen."* (9b) och *"Är det kul att gunga, pandan?"* (26b). Ändrade: pandan i tredje person i stället för "du" (15, 26), *"En boll! Varsågod!"*, *"Titta! Kritan ritar något igen."*, *"Tack, kritan!"* (41), *"Puffa på trädet en gång till!"*, *"Nu vill pandan gunga!"* (knyter an till "Inte nu?" i början). Inga [gently]-taggar. **Feedback 8/12 kväll:** *"Ser du bollen, pandan? Ja, där är den!"* (12b) och *"Oj då. Äpplet rullade iväg."* (21b) strukna; 34/35 delade vid pausen före "Nej." (samma tagning) så att pandan hinner skaka på huvudet; brum-fniss 4 och 6 (eko, udda) borta. 0,6 s paus efter varje replik och reaktionsslag (SLAG) i `storyboard/rader.mjs`. Gamla filer i `produktion/ljud-original/roster/pandan-leker-ute/v1-filer/`, gamla listor i `aldre/rost-v1/`.
 
 ```
 01-kritan-ritar  [warm] Kritan ritar …
@@ -177,8 +177,10 @@ Sanna 8/12: "polish … pacing is a bit too fast … record all new lines and im
 31-ett-apple  [surprised] Oj! Ett äpple ramlade ner!
 32-applet-rullade-ivag  [warm] Oj då. Äpplet rullade iväg.
 33-vilken-farg  [curious] Vilken färg har äpplet?
-34-ar-det-gront  [playfully] Är det grönt? Nej.
-35-ar-det-gult  [playfully] Är det gult? Nej.
+34-ar-det-gront  [playfully] Är det grönt?
+34b-nej  [playfully] Nej.
+35-ar-det-gult  [playfully] Är det gult?
+35b-nej  [playfully] Nej.
 36-det-ar-rott  [happy] Det är rött! Precis som bollen.
 37-rott-apple-rod-boll  [warm] Ett rött äpple och en röd boll.
 39-kritan-ritar-under-tradet  [happy] Titta! Kritan ritar något igen.

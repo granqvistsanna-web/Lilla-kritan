@@ -541,7 +541,15 @@ const RS = {
   // äpplet rullar vidare och stannar på "rullade iväg"
   '21b': (tl, d) => LK({ kam: TRADUT, pos: TRAD_P, f: F('forvanad', { titt: [lerp(12, 16, del(0, 1.5, tl)), 12] }), p: P({ rikt: lerp(0.1, 0.3, del(0, 1.2, tl)) }), boll: { pos: B_KRONA, krona: true, rot: R.krona }, apple: appleRull(RR['21b'].s + tl) }),
   // "Vilken färg har äpplet?": detalj, paus 3 s
-  '22': (tl, d) => LK({ kam: K_APP, pos: TRAD_P, f: F('nyfiken'), p: P(), boll: { pos: B_KRONA, krona: true, rot: R.krona }, apple: { pos: APPLE_STOPP, lager: 'fram', mark: APPLE_STOPP[1], rot: 1.5 * Math.sin(tl * 1.7) } }),
+  // "Vilken färg har äpplet?": detalj, paus 3 s; klipp till pandan: på varje "Är det …?" skakar den på huvudet före Malins "Nej." (Sanna 8/12)
+  '22': (tl, d) => { const ap = { pos: APPLE_STOPP, lager: 'fram', mark: APPLE_STOPP[1], rot: 1.5 * Math.sin(tl * 1.7) }, boll = { pos: B_KRONA, krona: true, rot: R.krona };
+    if (EN || RR['22'].malin.length < 5) return LK({ kam: K_APP, pos: TRAD_P, f: F('nyfiken'), p: P(), boll, apple: ap });   // engelska: som förut
+    const klipp = MO('22', 1) - 0.2;
+    if (tl < klipp) return LK({ kam: K_APP, pos: TRAD_P, f: F('nyfiken'), p: P(), boll, apple: ap });
+    const sk = [1, 3].map(i => MO('22', i) + ML('22', i) - 0.6 + 0.2), [s1, s2] = sk;
+    let [f, p] = [F('nyfiken', { titt: [0, 4] }), P({ rikt: 0.05 })];
+    [f, p] = tl < s2 ? skaka(f, p, tl - s1) : skaka(f, p, tl - s2);
+    return LK({ kam: NARA(TRAD_P), pos: TRAD_P, f, p, boll, apple: ap }); },
   '22b': (tl, d) => LK({ kam: K_KRONA, pos: TRAD_P, f: F('nyfiken'), p: P(), boll: { pos: B_KRONA, krona: true, rot: R.krona + 3 * Math.sin(tl * 1.4) }, apple: { pos: APPLE_STOPP, lager: 'fram', mark: APPLE_STOPP[1] } }),
   // tittar upp mot bollen, sedan på oss och brummar frågande (Malins "om bollen ramlar ner …" struken, Sanna 28/11)
   '23': (tl, d) => { const u = del(0.7, 1.1, tl), sv = 1.1;
@@ -774,7 +782,7 @@ window.ready = (async () => {
   const s24 = RR['24'].s, s24a = RR['24a'].s;
   T_H = { in: [s24 + 0.1, s24 + 0.7], rit: [s24 + 0.8, s24 + 4.2], vanta: [s24 + 4.3, s24a + 0.9], ut: [s24a + 0.9, s24a + 1.7] };
   MARK_T = { gung: RR['4'].s + MO('4', 1) + 0.9, sand: RR['4b'].s + MO('4b', 0) + 0.85 };
-  { APPLE_T = [RR['21'].s + APPLE_NER + 0.45, RR['21b'].s + MO('21b') + ML('21b') - 0.2]; }
+  { APPLE_T = [RR['21'].s + APPLE_NER + 0.45, RR['21b'].s + (RR['21b'].malin ? MO('21b') + ML('21b') - 0.2 : 1.4)]; }   // sv 8/12: repliken struken, äpplet stannar 1,4 s in
   T_SITT = RR['26'].s + 0.6 + ML('26') + 0.55;   // pandan landar i sadeln
   djup.init(document.querySelector('svg'));
   djup.skott(t => { const st = lage(t); return st.plats === 'papper' ? null : st.kam || K_HEL; }, DURATION);

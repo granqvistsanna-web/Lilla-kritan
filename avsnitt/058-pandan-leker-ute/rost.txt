@@ -42,8 +42,10 @@
 31-ett-apple  [surprised] Oj! Ett äpple ramlade ner!
 32-applet-rullade-ivag  [warm] Oj då. Äpplet rullade iväg.
 33-vilken-farg  [curious] Vilken färg har äpplet?
-34-ar-det-gront  [playfully] Är det grönt? Nej.
-35-ar-det-gult  [playfully] Är det gult? Nej.
+34-ar-det-gront  [playfully] Är det grönt?
+34b-nej  [playfully] Nej.
+35-ar-det-gult  [playfully] Är det gult?
+35b-nej  [playfully] Nej.
 36-det-ar-rott  [happy] Det är rött! Precis som bollen.
 37-rott-apple-rod-boll  [warm] Ett rött äpple och en röd boll.
 39-kritan-ritar-under-tradet  [happy] Titta! Kritan ritar något igen.
