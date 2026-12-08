@@ -81,6 +81,7 @@ Sanna 2026-12-08: bygg om mixen med dagens A–J (alla omrenderade 8/12), och l�
    `MARKE_BOKSTAVER` har bara A–E: F–I behöver banor.
 2. **J** klipps som de andra (hej då flyttar till slutet).
 3. **Några bokstavspussel** efter J (format/pussel.md, 5 bitar). Vad pusslen föreställer: se frågan nedan.
+   **Klar och godkänd av Sanna 8/12:** `pussel/pussel-abc-mix.mp4`, **1:58,7** (118,7 s, 1920×1080). Sanna 8/12: nya saker, inget som redan finns i mixen: ambulansen (A), bananen (B), druvorna (D). Bit 2 och 4 tysta (färre kommentarer). Efter svaret landar bokstavsmärket uppe till höger om brickan och säger bokstaven (*"A! A!"*), sedan Malin *"Ambulans börjar på A!"* och saken blir levande. Öppnar med *"Ska vi lägga ett pussel?"*, inget hej då sist. Data i `pussel/pusseldata.py` (`pussel-abc-mix`).
 4. **074 A till Ö** sist (hela sången), sedan Malins hej då och prenumerera-kortet. 074 är inte klar (förhandsvisning 8/12); mixen väntar på den.
 
 Ny längd ca 53 min (42 + 9 × 30 s gissa + ca 3 min pussel + 2:46 sång).

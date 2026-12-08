@@ -5,25 +5,30 @@
 <script src="/verktyg/kant.js"></script>
 <script src="/verktyg/kritan-ritar.js"></script>
 <script src="/verktyg/klistermarke.js"></script>
-<script>
-// Bokstäverna, H (ABC-mixen A–J, 2026-12-08): den gula helikoptern från 011 (helikopter-gul), nosen åt höger. Ritad på
-// bilden (gissa.ruta). Först en gul halvmåne (en måne? en skål?), medarna och stjärtpropellern, och frågan kommer före
-// huvudrotorn. Bilden har bara rotorfoten: rotorn ritas i kod (liv.rotor) och snurrar, helikoptern lyfter rakt upp,
-// svävar och flyger ut uppe till höger med nosen lite nedåt.
-const { sick, ruta, FARG: F } = gissa;
-const R = ruta(1024, 1024, [77, 202, 893, 870], 600);
+<script type="module">
+// Bokstäverna, H (ABC-mixen A–J, 2026-12-08): den gula helikoptern från 011 (helikopter-gul), nosen åt höger. Ritad som
+// frukt och grönsaker (mjuk: true, delarna mätta ur bilden i bilder/konturer.js). Först en gul halvmåne (en måne? en skål?),
+// medarna, rotorfoten och stjärtpropellern, och frågan kommer före huvudrotorn. Bilden har bara rotorfoten: rotorn ritas i
+// kod (liv.rotor) och snurrar, helikoptern lyfter rakt upp, svävar och flyger ut uppe till höger med nosen lite nedåt.
+import { forbered } from '../../frukt-och-gronsaker/teckning.js';
+import bilder from '../bilder/konturer.js';
+const { R, F, bild, kontur, fyll } = forbered('helikopter', 600, bilder);
+const GUL = '#F6DD1E', GRA = '#9C9EA3';
 gissa.kor({
   rost: 3, svar: 'En helikopter!', saga: 'Helikoptern flyger.', lat: 'helikopter-start', latText: 'Vrrr', fragaFore: 'rotor',
   bokstav: { tecken: 'H', rad: 'Helikopter börjar på H!', ljud: 'assets/ljud/roster/alfabet/abc-h-recept-3/x-glad.m4a' },
-  bild: { fil: 'assets/rekvisita/helikopter-gul/cut/helikopter-gul.png', x: R.x, y: R.y, skala: R.skala },
+  bild,
+  mjuk: true,
   liv: { typ: 'lyfta', rotor: [576, 214, 300], ljud: 'helikopter-surr', sek: 4.4 },
   streck: [
-    ['kropp', R.pa('M150 418 L200 412 L230 486 L330 470 C385 380 470 318 602 292 C562 380 562 470 615 535 C640 572 700 585 735 540 L756 498 L862 494 C882 600 862 700 782 750 C700 792 520 792 420 748 C352 712 332 650 330 592 L172 572 C150 522 146 468 150 418 Z'), F.svart, 16, 1.4],
-    ['gul', R.pa(sick(140, 880, 285, 800, R.steg)), F.gul, 30, 1.0, 'kropp'],
-    ['medar', R.pa('M492 772 L476 822 M712 760 L734 822 M400 836 C500 842 700 838 800 822 C832 814 838 790 822 780'), F.gra, 14, 0.6],
-    ['propeller', R.pa('M108 408 C124 450 124 590 108 626'), F.gra, 16, 0.3],
-    ['fot', R.pa('M560 222 L596 222 L600 290 L554 290 Z'), F.svart, 12, 0.3],
-    ['rotor', R.pa('M300 212 L852 212'), F.gra, 16, 0.5],
+    kontur('kropp', 1.8),
+    fyll('kroppfarg', 'kropp', GUL, 2.4),
+    ['stag', R.pa('M508 770 L484 826 M700 762 L728 822'), GRA, 18, 0.4],
+    ['medar', R.pa('M398 838 C520 846 690 842 790 828 C826 820 838 800 826 784'), GRA, 24, 0.7],
+    kontur('fot', 0.4),
+    fyll('fotfarg', 'fot', '#4A4747', 0.3),
+    kontur('propeller', 0.5, GRA, 11),
+    ['rotor', R.pa('M300 212 L852 212'), GRA, 18, 0.6],
   ],
 });
 </script>

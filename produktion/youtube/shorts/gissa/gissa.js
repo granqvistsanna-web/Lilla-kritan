@@ -489,6 +489,7 @@ async function kor(g) {
     if (g.bokstav) document.getElementById('marke').innerHTML = klistermarke(t, { x: LIGG ? 1720 : 210, y: LIGG ? 210 : 330, d: LIGG ? 230 : 260,
       t0: T.bokstav, t1: T.ut[1], bokstav: g.bokstav.tecken, tilt: -5, ritFran: 0.5, ritSek: RITB, ut: MK });
     (g.liv?.ben ?? []).forEach((par, i) => par.forEach(id => {
+      if (!drag[id]) return;   // teckningen kan rita benen i kroppens kontur (bokstäverna F–I); då svänger bara bildens ben
       const [x, y] = drag[id].spets(0);
       drag[id].setAttribute('transform', `rotate(${(i ? -L.ben : L.ben).toFixed(2)} ${x} ${y})`);
     }));

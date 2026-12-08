@@ -314,3 +314,5 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Hundkojan | [hundkoja.md](hundkoja.md) | 076 |
 | Kattluckan | [kattlucka.md](kattlucka.md) | 076 |
 | Ladugården med plats för kattluckan | [ladugard-lucka.md](ladugard-lucka.md) | 076 |
+| Gula giraffen | [giraff-gul.md](giraff-gul.md) | Gissa G (ABC-mix A–J) |
+| Vita isbjörnen | [isbjorn-vit.md](isbjorn-vit.md) | Gissa I (ABC-mix A–J) |

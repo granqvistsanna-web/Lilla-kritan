@@ -95,7 +95,7 @@ FRAGA = 4.0                             # tyst gissningspaus efter frågan
 TAKTER = {'dar': [0, 2, 4]}             # efter vilka bitar Malin säger "Där!"/"Den passar!"
 UTAN_DEN_PASSAR = {'pussel-vanliga', 'pussel-mix-5', 'pussel-mix-5b'}    # Sanna 2026-11-18: bara "Där!" efter bit 1, inget "Den passar!" efter bit 3
 TYST_FORSTA = {'pussel-jul', 'pussel-lucka-13', 'pussel-lucka-10'}            # Sanna 2026-11-18: filmens allra första bit får ingen kommentar
-TEMPO = {'pussel-jul': 0.88, 'pussel-lucka-13': 0.88, 'pussel-lucka-10': 0.88, 'pussel-mix-6': 0.75, 'pussel-mix-6b': 0.75}           # Sanna 2026-11-18: julfilmen lite raskare (bitarnas rörelser och pauserna, inte gissningspausen)
+TEMPO = {'pussel-jul': 0.88, 'pussel-lucka-13': 0.88, 'pussel-lucka-10': 0.88, 'pussel-mix-6': 0.75, 'pussel-mix-6b': 0.75, 'pussel-abc-mix': 0.75}           # Sanna 2026-11-18: julfilmen lite raskare (bitarnas rörelser och pauserna, inte gissningspausen)
 K = 1.0                                 # sätts i main
 TYSTA_BITAR = {'pussel-jul', 'pussel-lucka-13', 'pussel-lucka-10'}            # Sanna 2026-11-18: bit 1–2 tysta (svåra att se), bit 3–4 kommenteras när de ligger, bit 5 i närbild; inget "Där!"/"Den passar!"
 LIGG_KOMMENTAR = False                  # sätts i main
@@ -104,8 +104,9 @@ FORSTA_TYST = False                     # sätts i main
 BIT_PA_JA = {'pussel-lucka-13', 'pussel-lucka-10'}         # QA 26/11 (J05): första biten kommer in på "Ja!" i stället för efter repliken (ingen tom bricka)
 JA = {'jul-oppna-1': 1.83, 'jul-oppna-2': 1.22, 'jul-oppna-4': 1.21, 'jul-oppna-10': 1.27}   # s in i röstfilen där "Ja!" börjar (silencedetect −35 dB)
 ANDAS_FILMER = {'pussel-lucka-10'}      # QA 27/11 (J10): hela bilden andas svagt (1,000–1,010 på 4 s), så att den aldrig står helt still i gissningspauserna
-UTAN_DAR = {'pussel-mix-6', 'pussel-mix-6b'}            # Sanna 2026-12-02 (mix 7): för många ord, inget "Där!"/"Den passar!" i de nya pusslen; TEMPO 0,75 = lite raskare
-VAGGA_FILMER = {'pussel-mix-6', 'pussel-mix-6b'}      # Sanna 1/12: brickan vaggar svagt (±0,5°, 3 s) i gissapausen, så att bilden aldrig står still
+UTAN_DAR = {'pussel-mix-6', 'pussel-mix-6b', 'pussel-abc-mix'}            # Sanna 2026-12-02 (mix 7): för många ord, inget "Där!"/"Den passar!" i de nya pusslen; TEMPO 0,75 = lite raskare
+UTAN_HEJDA = {'pussel-abc-mix'}                # ABC-mixen fortsätter med alfabetssången: inget hej då sist (2026-12-08)
+VAGGA_FILMER = {'pussel-mix-6', 'pussel-mix-6b', 'pussel-abc-mix'}      # Sanna 1/12: brickan vaggar svagt (±0,5°, 3 s) i gissapausen, så att bilden aldrig står still
 NAMN = ''                               # sätts i main
 
 
@@ -498,6 +499,19 @@ class Tagningar:
 TIDER, BARA_TID = [], False     # BARA_TID: räkna bara ut tiderna (för stillbilder), rita inget
 
 
+MARKE_D = px(165)
+MARKE_XY = (round((W / 2 + BRADA_W / 2 + W) / 2) + px(10), px(125))   # uppe till höger om brickan, inte i sakens väg
+_marken = {}
+def marke_rutor(b):
+    """Bokstavsmärkets rutor (verktyg/klistermarke.js via bokstav-marke.mjs), landar 0,2 s in, 14 s gung."""
+    if b not in _marken:
+        mapp = os.path.join(UT, f'marke-{b}-{MARKE_D}')
+        if not os.path.isdir(mapp) or len(os.listdir(mapp)) < 14 * FPS:
+            subprocess.run(['node', os.path.join(UT, 'bokstav-marke.mjs'), b, str(MARKE_D), '14', mapp], check=True)
+        _marken[b] = [Image.open(os.path.join(mapp, x)).convert('RGBA') for x in sorted(os.listdir(mapp))]
+    return _marken[b]
+
+
 def rendera(p, rd, f0, ljud, tagn, forsta, sista):
     k = tagn.n; tagn.n += 1
     _sk.clear(); _saksk.clear()     # cachen nycklas på id(): förra pusslets bitar får annars ge sina skuggor åt de nya
@@ -555,6 +569,13 @@ def rendera(p, rd, f0, ljud, tagn, forsta, sista):
     svar_t = klar + 1.1
     d = sag(p['svar'], svar_t)
     liv_t = svar_t + d + 0.5
+    bok = p.get('bokstav')                             # ABC-mixen: bokstavsmärket landar, säger bokstaven, Malin säger vad saken börjar på
+    if bok:
+        mk_t = svar_t + d + 0.3
+        ljud.append((E + f'klistra/klistra-{k % 2 + 1}.m4a', T0 + mk_t, 0.5))
+        ljud.append((bok[1], T0 + mk_t + 0.05, 1.0))
+        t2 = mk_t + 0.05 + langd(os.path.join(REPO, bok[1])) + 0.4
+        liv_t = t2 + sag(bok[2], t2) + 0.6
     ljud.extend((f, T0 + tt, v) for f, tt, v in levande_ljud(p, liv_t, k))
     ljud.append((E + f'pop/pop-{k % 4 + 1}.m4a', T0 + liv_t + 0.08, 0.6))
     ljud.append((E + 'glitter/glitter-3.m4a', T0 + liv_t + 0.1, 0.2))
@@ -566,7 +587,7 @@ def rendera(p, rd, f0, ljud, tagn, forsta, sista):
         for j in range(3):
             ljud.append((E + f'klapp/klapp-{j % 2 + 1}.m4a', T0 + liv_slut - 0.6 + 0.28 * j, 0.5))
     slut = liv_slut + (0.8 * K if NAMN in UTAN_DAR else 0.8)
-    if sista:
+    if sista and NAMN not in UTAN_HEJDA:
         slut += sag('sa-fint-hej-da', liv_slut + 0.3) + 0.9
 
     n_rutor = int(slut * FPS)
@@ -579,6 +600,9 @@ def rendera(p, rd, f0, ljud, tagn, forsta, sista):
         tt = f / FPS
         ram = Image.new('RGBA', (W, H), PAPPER + (255,))
         ram.alpha_composite(br, (bx, by))
+        if bok and tt >= mk_t - 0.2:                   # märket ligger på papperet: saken rör sig över det
+            rutor = marke_rutor(bok[0]); m = rutor[min(len(rutor) - 1, round((tt - mk_t + 0.2) * FPS))]
+            ram.alpha_composite(m, (MARKE_XY[0] - m.width // 2, MARKE_XY[1] - m.height // 2))
         q = tt - klar
         if q < 0:
             flyg = None
@@ -678,7 +702,7 @@ def remsa(p):
     kk = Image.fromarray((kant * 255).astype(np.uint8)).resize(hel.size, Image.BILINEAR).point(lambda v: v // 3)
     hel.paste((60, 40, 30), mask=kk)
     ft = ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Rounded Bold.ttf', 16)
-    spr = [(n, i, replik(rid)[2]) for n, (i, rid) in enumerate(p['ordning'])]
+    spr = [(n, i, replik(rid)[2] if rid else '(tyst)') for n, (i, rid) in enumerate(p['ordning'])]
     celler = [(hel, 'hela bilden')] + [(bitar[i]['sprite_ligg'][0], f'{n + 1}. {text}') for n, i, text in spr]
     skal = [min(1, (HH - 30) / c.height) for c, _ in celler]
     bredd = [max(round(c.width * k), 150) for (c, _), k in zip(celler, skal)]

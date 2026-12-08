@@ -5,35 +5,35 @@
 <script src="/verktyg/kant.js"></script>
 <script src="/verktyg/kritan-ritar.js"></script>
 <script src="/verktyg/klistermarke.js"></script>
-<script>
-// Bokstäverna, G (ABC-mixen A–J, 2026-12-08): en gul giraff från sidan med bruna fläckar, huvudet åt höger. Först en gul
-// kropp på fyra ben med fläckar (en ko? en häst?), och frågan kommer före den långa halsen. Bilden spåras från teckningen
-// (rigg/), utan öga. Efter sagoraden kommer G-märket och Malins rad (bara i mixen). Sist går giraffen lugnt ut åt höger.
-const { spiral, sick, FARG: F } = gissa;
+<script type="module">
+// Bokstäverna, G (ABC-mixen A–J, 2026-12-08): en gul giraff från sidan (Flow-bild först, giraff-gul; Sanna 8/12 "start with
+// flow image first"). Ritad som frukt och grönsaker (mjuk: true, delarna mätta ur bilden i bilder/konturer.js). Först en
+// gul kropp på fyra ben med orange fläckar (en ko? en häst?), och frågan kommer före den långa halsen med huvudet. Benen är
+// egna bilder (bilder/benrigg.py) som går. Efter sagoraden kommer G-märket och Malins rad (bara i mixen). Sist går
+// giraffen lugnt ut åt höger.
+import { forbered } from '../../frukt-och-gronsaker/teckning.js';
+import bilder from '../bilder/konturer.js';
+const { R, F, bild, kontur, fyll } = forbered('giraff', 660, bilder);
+const GUL = '#F2C14A', ORANGE = '#E2862F', BRUN = '#7A4A2A', C = 'assets/rekvisita/giraff-gul/cut/giraff-gul';
+const flack = (id, farg, sek) => [kontur(id, sek / 2, farg, 8), fyll(id + 'f', id, farg, sek / 2)];
+const ben = (n, x) => [C + `-ben${n}.png`, R.i1024(x, 1345)];
 gissa.kor({
-  rost: 2, svar: 'En giraff!', saga: 'Giraffen har en lång hals.', lat: 'fnys', latText: 'Fnys', fragaFore: 'hals', mitt: [620, 860], skala: 1.0,
+  rost: 2, svar: 'En giraff!', saga: 'Giraffen har en lång hals.', lat: 'fnys', latText: 'Fnys', fragaFore: 'hals',
   bokstav: { tecken: 'G', rad: 'Giraff börjar på G!', ljud: 'assets/ljud/roster/alfabet/abc-g-recept-3/x-glad.m4a' },
-  liv: { typ: 'ga', ben: [['ben1', 'ben3'], ['ben2', 'ben4']], ljud: 'steg', takt: 1.8, studs: 5, vagga: 1.2, sek: 4 },
+  bild: { ...bild, fil: C + '.png', oga: [...R.i1024(1545, 430), 9], ben: [[ben(1, 768), ben(3, 1189)], [ben(2, 923), ben(4, 1337)]] },
+  mjuk: true,
+  liv: { typ: 'ga', ben: [['ben1', 'ben3'], ['ben2', 'ben4']], ljud: 'steg', takt: 1.8, studs: 5, vagga: 1.2, sek: 3.6 },
   streck: [
-    ['kropp', 'M330 930 C330 880 400 860 520 860 C640 860 720 870 735 930 C745 990 700 1050 560 1055 C420 1058 330 1020 330 930 Z', F.svart, 16, 1.4],
-    ['gul', sick(320, 745, 850, 1065, 16), F.gul, 30, 1.0, 'kropp'],
-    ['ben1', 'M385 1030 L383 1240', F.svart, 14, 0.3],
-    ['ben2', 'M455 1048 L457 1240', F.svart, 14, 0.3],
-    ['ben3', 'M625 1048 L623 1240', F.svart, 14, 0.3],
-    ['ben4', 'M695 1025 L700 1240', F.svart, 14, 0.3],
-    ['flack1', spiral(430, 935, 26), F.brun, 12, 0.25],
-    ['flack2', spiral(545, 985, 24), F.brun, 12, 0.25],
-    ['flack3', spiral(640, 925, 26), F.brun, 12, 0.25],
-    ['svans', 'M335 915 C312 945 302 985 306 1025', F.svart, 10, 0.3],
-    ['hals', 'M650 885 L755 565 L822 580 L738 908 Z', F.svart, 16, 1.0],
-    ['halsgul', sick(640, 832, 555, 915, 16), F.gul, 28, 0.6, 'hals'],
-    ['flack4', spiral(745, 700, 16), F.brun, 10, 0.2],
-    ['flack5', spiral(712, 805, 16), F.brun, 10, 0.2],
-    ['huvud', 'M750 565 C748 522 790 505 840 514 C892 524 928 550 922 582 C916 608 880 612 840 603 C800 597 752 600 750 565 Z', F.svart, 14, 0.7],
-    ['huvudgul', sick(740, 932, 500, 618, 14), F.gul, 26, 0.4, 'huvud'],
-    ['horn', 'M788 515 L781 470 M818 512 L818 466', F.svart, 10, 0.25],
-    ['ora', 'M768 528 L732 506 L760 545', F.svart, 10, 0.2],
-    ['oga', spiral(838, 552, 9, 1.6), F.svart, 10, 0.15],
+    kontur('kropp', 1.6),
+    fyll('kroppfarg', 'kropp', GUL, 1.7),
+    kontur('svans', 0.4),
+    fyll('svansfarg', 'svans', GUL, 0.3),
+    ...flack('flack1', BRUN, 0.4),
+    ...[3, 6].flatMap(i => flack('flack' + i, ORANGE, 0.5)),
+    kontur('hals', 1.2),
+    fyll('halsfarg', 'hals', GUL, 1.1),
+    ...[10].flatMap(i => flack('flack' + i, ORANGE, 0.45)),
+    ['oga', gissa.spiral(...R.P(1545, 430), 9, 1.6), F.svart, 10, 0.2],
   ],
 });
 </script>
