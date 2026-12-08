@@ -1,0 +1,87 @@
+{
+  "storlek": 1024,
+  "kropp": "cut/hast-body.png",
+  "lager": [
+    "svans",
+    "ben-1",
+    "ben-3",
+    "ben-2",
+    "ben-4",
+    "body",
+    "huvud"
+  ],
+  "delar": {
+    "huvud": {
+      "fil": "cut/hast-huvud.png",
+      "vridpunkt": [
+        318,
+        462
+      ]
+    },
+    "svans": {
+      "fil": "cut/hast-svans.png",
+      "vridpunkt": [
+        708,
+        414
+      ]
+    },
+    "ben-1": {
+      "fil": "cut/hast-ben-1.png",
+      "vridpunkt": [
+        738,
+        918
+      ]
+    },
+    "ben-3": {
+      "fil": "cut/hast-ben-3.png",
+      "vridpunkt": [
+        426,
+        918
+      ]
+    },
+    "ben-2": {
+      "fil": "cut/hast-ben-2.png",
+      "vridpunkt": [
+        678,
+        924
+      ]
+    },
+    "ben-4": {
+      "fil": "cut/hast-ben-4.png",
+      "vridpunkt": [
+        360,
+        924
+      ]
+    }
+  },
+  "oga": [
+    [
+      261,
+      305,
+      21
+    ],
+    [
+      375,
+      305,
+      21
+    ]
+  ],
+  "mun": [
+    318,
+    480,
+    57
+  ],
+  "kinder": [
+    [
+      221,
+      347,
+      26
+    ],
+    [
+      415,
+      347,
+      26
+    ]
+  ],
+  "kind_farg": "#EFA3A8"
+}
