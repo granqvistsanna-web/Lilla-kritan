@@ -1,0 +1,87 @@
+{
+  "storlek": 1024,
+  "kropp": "cut/katt-body.png",
+  "lager": [
+    "svans",
+    "ben-1",
+    "ben-3",
+    "ben-2",
+    "ben-4",
+    "body",
+    "huvud"
+  ],
+  "delar": {
+    "huvud": {
+      "fil": "cut/katt-huvud.png",
+      "vridpunkt": [
+        247,
+        656
+      ]
+    },
+    "svans": {
+      "fil": "cut/katt-svans.png",
+      "vridpunkt": [
+        710,
+        679
+      ]
+    },
+    "ben-1": {
+      "fil": "cut/katt-ben-1.png",
+      "vridpunkt": [
+        673,
+        913
+      ]
+    },
+    "ben-3": {
+      "fil": "cut/katt-ben-3.png",
+      "vridpunkt": [
+        356,
+        913
+      ]
+    },
+    "ben-2": {
+      "fil": "cut/katt-ben-2.png",
+      "vridpunkt": [
+        621,
+        918
+      ]
+    },
+    "ben-4": {
+      "fil": "cut/katt-ben-4.png",
+      "vridpunkt": [
+        299,
+        918
+      ]
+    }
+  },
+  "oga": [
+    [
+      321,
+      520,
+      25
+    ],
+    [
+      173,
+      520,
+      25
+    ]
+  ],
+  "mun": [
+    247,
+    594,
+    53
+  ],
+  "kinder": [
+    [
+      367,
+      587,
+      29
+    ],
+    [
+      127,
+      587,
+      29
+    ]
+  ],
+  "kind_farg": "#EFA3A8"
+}

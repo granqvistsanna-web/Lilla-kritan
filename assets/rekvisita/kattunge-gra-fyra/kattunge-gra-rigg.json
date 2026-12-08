@@ -1,0 +1,87 @@
+{
+  "storlek": 1024,
+  "kropp": "cut/kattunge-gra-body.png",
+  "lager": [
+    "svans",
+    "ben-1",
+    "ben-3",
+    "ben-2",
+    "ben-4",
+    "body",
+    "huvud"
+  ],
+  "delar": {
+    "huvud": {
+      "fil": "cut/kattunge-gra-huvud.png",
+      "vridpunkt": [
+        299,
+        682
+      ]
+    },
+    "svans": {
+      "fil": "cut/kattunge-gra-svans.png",
+      "vridpunkt": [
+        668,
+        637
+      ]
+    },
+    "ben-1": {
+      "fil": "cut/kattunge-gra-ben-1.png",
+      "vridpunkt": [
+        637,
+        923
+      ]
+    },
+    "ben-3": {
+      "fil": "cut/kattunge-gra-ben-3.png",
+      "vridpunkt": [
+        382,
+        923
+      ]
+    },
+    "ben-2": {
+      "fil": "cut/kattunge-gra-ben-2.png",
+      "vridpunkt": [
+        590,
+        928
+      ]
+    },
+    "ben-4": {
+      "fil": "cut/kattunge-gra-ben-4.png",
+      "vridpunkt": [
+        335,
+        928
+      ]
+    }
+  },
+  "oga": [
+    [
+      391,
+      513,
+      37
+    ],
+    [
+      207,
+      513,
+      37
+    ]
+  ],
+  "mun": [
+    299,
+    605,
+    65
+  ],
+  "kinder": [
+    [
+      447,
+      596,
+      36
+    ],
+    [
+      151,
+      596,
+      36
+    ]
+  ],
+  "kind_farg": "#EFA3A8"
+}

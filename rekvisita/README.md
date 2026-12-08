@@ -308,6 +308,8 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Grisen (fyra ben, rund) | [gris-fyra.md](gris-fyra.md) | 075 |
 | Lammet (fyra ben, trekvart) | [lamm-fyra.md](lamm-fyra.md) | 075 |
 | Åsnan (fyra ben, trekvart) | [asna-fyra.md](asna-fyra.md) | 076 |
+| Katten (fyra ben, från sidan) | [katt-fyra.md](katt-fyra.md) | 076 |
+| Kattungarna (fyra ben, orange, grå, svartvit) | [kattunge-fyra.md](kattunge-fyra.md) | 076 |
 | Hunden (fyra ben, rund) | [hund-fyra.md](hund-fyra.md) | 076 |
 | Hästen (fyra ben, trekvart) | [hast-fyra.md](hast-fyra.md) | 076 |
 | Hönan (trekvart) | [hona-fyra.md](hona-fyra.md) | 075 |
