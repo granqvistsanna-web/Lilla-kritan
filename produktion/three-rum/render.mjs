@@ -38,6 +38,7 @@ const url = `http://localhost:${server.address().port}/${relative(ROT, dir)}/ind
 // KRITA_GL: grafikläge, t.ex. swiftshader (CPU, som molnet utan GPU) eller vulkan/gl-egl (Linux med GPU); standard metal (Mac)
 const b = await chromium.launch({ channel: process.env.KRITA_KANAL || undefined, args: [`--use-angle=${process.env.KRITA_GL || 'metal'}`, '--enable-gpu', '--ignore-gpu-blocklist'] });   // KRITA_KANAL=chromium: hela Chromium (GPU i Linux) i stället för headless shell
 const p = await b.newPage({ viewport: VY });
+p.setDefaultTimeout(180000);   // molnet utan GPU laddar tunga scener långsamt (073 föll på 30 s)
 p.on('pageerror', e => console.error('sidfel:', e.message));
 p.on('console', m => { if (m.type() === 'error') console.error('konsol:', m.text()); });
 await p.goto(url, { waitUntil: 'networkidle' });
