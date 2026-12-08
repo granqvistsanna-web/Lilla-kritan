@@ -312,3 +312,4 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Stallet | [stall.md](stall.md) | 076 |
 | Hundkojan | [hundkoja.md](hundkoja.md) | 076 |
 | Kattluckan | [kattlucka.md](kattlucka.md) | 076 |
+| Ladugården med plats för kattluckan | [ladugard-lucka.md](ladugard-lucka.md) | 076 |

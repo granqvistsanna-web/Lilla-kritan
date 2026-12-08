@@ -4,7 +4,7 @@ En liten fyrkantig kattlucka rakt framifrån: röd lucka (`#D2453B`) i en grädd
 
 **I 076 Leoparden hälsar på djuren i boken:** sitter nere på ladugårdsdörrens högra halva. Luckan svängs upp utåt på gångjärnet upptill, och katten och kattungarna kommer ut.
 
-**Urklippet:** `cut/kattlucka.png` (524 × 528), kant 18 px (ca 5 px på ladugården). Delad: `cut/kattlucka-ram.png` (ramen med mörkt hål) och `cut/kattlucka-lock.png` (luckan med gångjärnet). **Läge** i `cut/kattlucka.json`: på `ladugard.png` vid x 465, nederkant y 822, 160 px bred. Provbild: `original/mockup-dorren.jpg`.
+**Urklippet:** `cut/kattlucka.png` (524 × 528), kant 18 px (ca 8 px på ladugården). Delad: `cut/kattlucka-ram.png` (ramen med mörkt hål) och `cut/kattlucka-lock.png` (luckan med gångjärnet). **Läge** i `cut/kattlucka.json`: på [ladugården med plats för luckan](ladugard-lucka.md) vid x 597, y 637, 230 px bred. Provbild: `assets/rekvisita/ladugard-lucka/prov/mockup-dorren.jpg`.
 
 Används i: 076 Leoparden hälsar på djuren i boken.
 

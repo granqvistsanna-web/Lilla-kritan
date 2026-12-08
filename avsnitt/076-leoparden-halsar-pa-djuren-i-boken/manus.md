@@ -197,6 +197,7 @@ Malin – Professional Swedish Narration, **Eleven v4** (`eleven_v4`, språk sv)
 | **Stallet** | ljusbrunt stall med två halvdörrar som öppnas (egna urklipp, övre och nedre), hästsko över dörren, i 075:s ladugårdsstil. Måste skilja sig från ladugården | ✅ tagning 3, [`rekvisita/stall`](../../rekvisita/stall.md) |
 | **Hundkojan** | blå koja med rött tak och en rundad mörk öppning, hunden kliver ut bakom framkanten | ✅ tagning 1, [`rekvisita/hundkoja`](../../rekvisita/hundkoja.md) |
 | **Kattluckan** | liten röd lucka med vit ram på ladugårdens dörr, svängs upp på ett gångjärn upptill; hålet bakom mörkt i kod | ✅ tagning 1, [`rekvisita/kattlucka`](../../rekvisita/kattlucka.md) |
+| **Ladugården med större dörr** | slät nederdel så att kattluckan ryms (uppslag 1 och 2, i stället för 075:s) | ✅ tagning 1, [`rekvisita/ladugard-lucka`](../../rekvisita/ladugard-lucka.md) |
 | Pinnen | `rekvisita/kvist` | finns |
 | Tråget, halmbalen, höstacken, grinden, staketet, solrosorna | 075:s kort | finns |
 | Vattnet i tråget, stänken, ljudkrumelurerna, siffrorna | kod och `klistermarke.js` | kod |

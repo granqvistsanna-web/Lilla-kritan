@@ -29,7 +29,7 @@
   <button data-a="vila" class="on">Vila</button><button data-a="trav">Trav (g)</button>
   <button data-e="ia">I-a (m)</button><button data-e="sur">Sur + backar (s)</button><button data-e="perk">Öronen upp (p)</button><button data-e="nod">Kliver fram + nick (n)</button><button data-e="dorr">Dörren, hela (k)</button>
   <span class="sep"></span>
-  <button data-h>Huvud (h): Långt och mjukt</button><button data-y>Skuggning (y): på</button><button data-b>Boil (b): av</button><button data-f>Päls (f): grå</button><button data-d>Mörk (d)</button>
+  <button data-h>Huvud (h): Långt och mjukt</button><button data-y>Skuggning (y): på</button><button data-b>Boil (b): av</button><button data-j>Knän (j): på</button><button data-f>Päls (f): grå</button><button data-d>Mörk (d)</button>
 </div>
 <main id="main"></main>
 
@@ -147,7 +147,7 @@ const HUVUD = {
   C:{n:'Mulen först', form:`<ellipse class="fur" cx="0" cy="-26" rx="44" ry="48"/><ellipse class="cream" filter="url(#frans)" cx="0" cy="34" rx="58" ry="38"/>`,
      topp:-74, ora:[22,-58,-14], oga:-20, kind:[37,-8], nos:32, mun:52, bryn:-35},
 };
-let hv='B', boilPa=false; // line boil av i skissen (b); kritkornet ligger still med delen
+let hv='B', boilPa=false, knan=true; // line boil av i skissen (b); kritkornet ligger still med delen
 const MULE=/<ellipse class="cream"[^>]*>/;
 function huvud(id){
   const h=HUVUD[hv], t=h.topp+10, [ox,oy,or]=h.ora, e=h.oga, m=h.mun;
@@ -169,10 +169,14 @@ function huvud(id){
     </g>
   </g>`;
 }
-function ben(id, x, y, w, l, far){ // vridpunkt i höften (x,y); toppen gömd i kroppen
-  return `<g id="${id}" filter="url(#korn)" data-x="${x}" data-y="${y}">
-    <rect class="${far?'far':'fur'}" x="${x-w/2}" y="${y-24}" width="${w}" height="${l+20}" rx="${w/2}"/>
-    <rect x="${x-w/2-1}" y="${y+l-12}" width="${w+2}" height="14" rx="6" fill="${HOOF}"/></g>`;
+function ben(id, x, y, w, l, far){ // vridpunkt i höften (x,y); toppen gömd i kroppen. Med knän (j): lår + skenben som viker sig vid knät (x,ky)
+  const c=far?'far':'fur', hov=`<rect x="${x-w/2-1}" y="${y+l-12}" width="${w+2}" height="14" rx="6" fill="${HOOF}"/>`;
+  if(!knan) return `<g id="${id}" filter="url(#korn)" data-x="${x}" data-y="${y}">
+    <rect class="${c}" x="${x-w/2}" y="${y-24}" width="${w}" height="${l+20}" rx="${w/2}"/>${hov}</g>`;
+  const ky=Math.round(y+l*.42); // knät: rundade ändar med samma mitt, så leden aldrig syns
+  return `<g id="${id}" filter="url(#korn)" data-x="${x}" data-y="${y}" data-ky="${ky}">
+    <rect class="${c}" x="${x-w/2}" y="${y-24}" width="${w}" height="${ky+w/2-(y-24)}" rx="${w/2}"/>
+    <g id="${id}-sk"><rect class="${c}" x="${x-w/2}" y="${ky-w/2}" width="${w}" height="${y+l-4-(ky-w/2)}" rx="${w/2}"/>${hov}</g></g>`;
 }
 const svans = id => `<g id="${id}-svans" filter="url(#kornSv)"><path id="${id}-sv1" class="svlinje" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
   <path id="${id}-svtofs" class="mork" d="M-3,-5 C8,-11 20,-8 25,0 C20,8 8,11 -3,5 Z"/></g>`;
@@ -185,7 +189,7 @@ const V = {
      ${ben(id+'-b1',300,240,26,46,1)}${ben(id+'-b3',196,240,26,46,1)}${ben(id+'-b2',278,244,28,44)}${ben(id+'-b4',172,244,28,44)}
      <g data-papper filter="url(#papper)"><g id="${id}-kropp" filter="url(#korn)"><ellipse class="fur" cx="236" cy="192" rx="102" ry="76"/>${kritskugga(id+"-k",'<ellipse cx="236" cy="192" rx="102" ry="76"/>',[236,192],15,'<ellipse cx="262" cy="140" rx="54" ry="18"/>')}<ellipse class="cream" filter="url(#frans)" cx="226" cy="238" rx="60" ry="26"/></g></g>
      <g id="${id}-hg" data-papper filter="url(#papper)"><g data-kant filter="url(#kant)">${huvud(id)}</g></g></g>`,
-   svansRot:[334,182], svansVinkel:62, svansLangd:74, svansKrull:18, hals:[140,148], skalaH:.95, fot:[236,290], swing:14,
+   svansRot:[334,182], svansVinkel:62, svansLangd:74, svansKrull:18, hals:[140,148], skalaH:.95, fot:[236,290], swing:14, bak:-1,
    legs:{a:['b2','b3'],b:['b1','b4']} },
  2:{ namn:'Från sidan', idé:'Som ABC-djuren: lång kropp från sidan, hals, huvudet vänt mot oss. Travar på riktigt med längre ben, och den korta stubbiga manen och ålstrimman på ryggen säger åsna bredvid hästens långa man. Men den står längst ifrån kon och grisen i formen.',
    svg:id=>`${skugga(196,300,128)}<g data-papper filter="url(#papper)"><g data-kant filter="url(#kant)">${svans(id)}</g></g><g data-kant filter="url(#kant)">
@@ -199,14 +203,14 @@ const V = {
        <path class="mork-linje" fill="none" stroke-width="11" stroke-linecap="round" stroke-dasharray="4 6" d="M232,170 C242,130 266,102 292,86"/>
      </g></g>
      <g id="${id}-hg" data-papper filter="url(#papper)"><g data-kant filter="url(#kant)">${huvud(id)}</g></g></g>`,
-   svansRot:[80,176], svansVinkel:104, svansLangd:84, svansKrull:-14, hals:[316,96], skalaH:.8, fot:[190,292], swing:20,
+   svansRot:[80,176], svansVinkel:104, svansLangd:84, svansKrull:-14, hals:[316,96], skalaH:.8, fot:[190,292], swing:20, bak:1,
    legs:{a:['b2','b3'],b:['b1','b4']} },
  3:{ namn:'Stort huvud', idé:'Sitta passar inte en åsna, så i stället: huvudet nästan lika stort som kroppen och ännu längre öron. Allt manus vill (öron i springan, skaka på huvudet, i-a, nicka) sitter i huvudet, så det syns bäst här, även i helbild. Men travet blir ett litet trippande och den sticker ut bredvid kon och grisen.',
    svg:id=>`${skugga(232,296,100)}<g data-papper filter="url(#papper)"><g data-kant filter="url(#kant)">${svans(id)}</g></g><g data-kant filter="url(#kant)">
      ${ben(id+'-b1',292,246,24,38,1)}${ben(id+'-b3',222,246,24,38,1)}${ben(id+'-b2',272,250,26,36)}${ben(id+'-b4',204,250,26,36)}
      <g data-papper filter="url(#papper)"><g id="${id}-kropp" filter="url(#korn)"><ellipse class="fur" cx="250" cy="214" rx="80" ry="56"/>${kritskugga(id+"-k",'<ellipse cx="250" cy="214" rx="80" ry="56"/>',[250,214],12,'<ellipse cx="272" cy="176" rx="40" ry="13"/>')}<ellipse class="cream" filter="url(#frans)" cx="246" cy="248" rx="44" ry="18"/></g></g>
      <g id="${id}-hg" data-papper filter="url(#papper)"><g data-kant filter="url(#kant)">${huvud(id)}</g></g></g>`,
-   svansRot:[326,206], svansVinkel:60, svansLangd:62, svansKrull:18, hals:[170,166], skalaH:1.15, fot:[248,288], swing:12,
+   svansRot:[326,206], svansVinkel:60, svansLangd:62, svansKrull:18, hals:[170,166], skalaH:1.15, fot:[248,288], swing:12, bak:-1,
    legs:{a:['b2','b3'],b:['b1','b4']} },
 };
 
@@ -333,7 +337,9 @@ function ram(ms){
     // ben: diagonala par
     for(const [grupp,s] of [['a',1],['b',-1]]) for(const b of v.legs[grupp]){ const e=$(c+'-'+b), x=+e.dataset.x, y=+e.dataset.y;
       const vinkel = gar? s*Math.sin(fas)*v.swing*(trav?1.15:1) : 0, lyft = gar? Math.max(0,s*Math.cos(fas))*-(trav?6:4) : 0;
-      e.setAttribute('transform',`translate(0,${bob*.6+lyft}) rotate(${vinkel} ${x} ${y})`); }
+      e.setAttribute('transform',`translate(0,${bob*.6+lyft}) rotate(${vinkel} ${x} ${y})`);
+      const sk=$(c+'-'+b+'-sk'); if(sk){ const bo = gar? Math.max(0,s*Math.cos(fas-.35))*(trav?42:30) : 0; // skenbenet viker sig bakåt när benet lyfts
+        sk.setAttribute('transform',`rotate(${(v.bak*bo).toFixed(2)} ${x} ${e.dataset.ky})`); } }
     // huvud
     const [hx,hy]=v.hals, sk=v.skalaH;
     const lyftH = 8*iaI + 14*iaA + 6*perk - 9*nick + (dorr? -16*kika : 0) - 7*backar + (trav? Math.sin(fas*2+1.2)*2.5 : 0);
@@ -381,10 +387,11 @@ function byt(){ const l=Object.keys(HUVUD); hv=l[(l.indexOf(hv)+1)%l.length]; co
 function boil(){ boilPa=!boilPa; document.querySelectorAll('.scen svg').forEach(sv=>{ const g=sv.querySelector('.boil'); boilPa? g.setAttribute('filter',`url(#boil-${sv.id})`) : g.removeAttribute('filter'); }); bar.querySelector('[data-b]').textContent='Boil (b): '+(boilPa?'på':'av'); }
 function skuggning(){ const av=document.body.classList.toggle('utan-y'); bar.querySelector('[data-y]').textContent='Skuggning (y): '+(av?'av':'på'); }
 function pals(){ const l=Object.values(PALS); pal=l[(l.indexOf(pal)+1)%l.length]; farga(); bar.querySelector('[data-f]').textContent='Päls (f): '+pal.n; }
+function knaByt(){ knan=!knan; const n=[...document.querySelectorAll('.kort.on')].map(e=>e.dataset.k); const alla=main.classList.contains('alla'); bygg(); if(dorr) matt(); visa(alla?'0':(n[0]||'0')); bar.querySelector('[data-j]').textContent='Knän (j): '+(knan?'på':'av'); }
 function mork(){ const b=document.body; b.dataset.theme = b.dataset.theme==='dark'?'light':'dark'; }
-bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(b.dataset.v)visa(b.dataset.v); else if(b.dataset.a)satt(b.dataset.a); else if(b.dataset.e)handelse(b.dataset.e); else if('h' in b.dataset)byt();else if('y' in b.dataset)skuggning(); else if('b' in b.dataset)boil(); else if('f' in b.dataset)pals(); else if('d' in b.dataset)mork();});
+bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(b.dataset.v)visa(b.dataset.v); else if(b.dataset.a)satt(b.dataset.a); else if(b.dataset.e)handelse(b.dataset.e); else if('h' in b.dataset)byt();else if('y' in b.dataset)skuggning(); else if('b' in b.dataset)boil(); else if('f' in b.dataset)pals(); else if('d' in b.dataset)mork(); else if('j' in b.dataset)knaByt();});
 addEventListener('keydown',e=>{ if('0123'.includes(e.key))visa(e.key); if(e.key==='g')satt(lage==='trav'?'vila':'trav');
-  const m={m:'ia',s:'sur',p:'perk',n:'nod',k:'dorr'}; if(m[e.key])handelse(m[e.key]); if(e.key==='h')byt(); if(e.key==='y')skuggning(); if(e.key==='b')boil(); if(e.key==='f')pals(); if(e.key==='d')mork(); });
+  const m={m:'ia',s:'sur',p:'perk',n:'nod',k:'dorr'}; if(m[e.key])handelse(m[e.key]); if(e.key==='h')byt(); if(e.key==='y')skuggning(); if(e.key==='b')boil(); if(e.key==='f')pals(); if(e.key==='d')mork(); if(e.key==='j')knaByt(); });
 visa(new URLSearchParams(location.search).get('v')||'0');
 </script>
 </body>

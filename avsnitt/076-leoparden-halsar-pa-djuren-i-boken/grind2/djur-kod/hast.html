@@ -24,7 +24,7 @@
 </head>
 <body data-theme="light">
 <div class="bar" id="bar">
-  <button data-v="1">1 · Rund som kon</button><button data-v="2">2 · Från sidan</button><button data-v="3">3 · Långbent profil</button><button data-v="4">4 · Flow-delar</button><button data-v="0">0 · Alla</button>
+  <button data-v="1">1 · Rund som kon</button><button data-v="2">2 · Från sidan</button><button data-v="3">3 · Långbent profil</button><button data-v="4">4 · Flow-delar</button><button data-v="5">5 · Ny Flow-häst</button><button data-v="0">0 · Alla</button>
   <span class="sep"></span>
   <button data-a="vila" class="on">Vila (v)</button><button data-a="dorr">Dörren (h)</button><button data-a="ut">Kliv ut (u)</button><button data-a="nicka">Nicka (n)</button><button data-a="trav">Trav (t)</button><button data-a="skrapa">Skrapa (s)</button><button data-a="gnagg">Gnägg (m)</button>
   <span class="sep"></span>
@@ -204,6 +204,21 @@ function huvudBild(id){
     <path id="${id}-mun" d="M-11,62 Q0,69 11,62" fill="none" stroke="${EYE}" stroke-width="2.2" stroke-linecap="round"/>
   </g>`;
 }
+function huvudBild2(id){ // vy 5: Flow-huvudet med målat ansikte; (0,0) = där huvudets hals möter kroppens
+  const ora=(f,x,y,w,h,r)=>`<image filter="url(#kritBild)" href="hast-flow/v2/${f}.png" x="${-w/2}" y="${-h}" width="${w}" height="${h}" transform="translate(${x},${y}) rotate(${r})"/>`;
+  return `
+  <g id="${id}-huvud">
+    <g id="${id}-oraL">${ora('ora1',24,-92,23.2,46.4,-14)}</g>
+    <g id="${id}-oraR">${ora('ora2',54,-88,23.6,36.8,12)}</g>
+    <g filter="url(#kritBild)"><image href="hast-flow/v2/huvud.png" x="-24" y="-104" width="128" height="137.2"/></g>
+    <g id="${id}-lugg"><g filter="url(#kritBild)"><image href="hast-flow/v2/man.png" x="-58" y="-100" width="85.6" height="124.4"/></g></g>
+    <g id="${id}-ogon" opacity="0">
+      <ellipse cx="42" cy="-56" rx="7.4" ry="8.6" fill="#CF7E46"/><path d="M35,-55 Q42,-50 49,-55" fill="none" stroke="${EYE}" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="81" cy="-60" rx="6.8" ry="8.4" fill="#D49A6E"/><path d="M75,-59 Q81,-54 87,-59" fill="none" stroke="${EYE}" stroke-width="2" stroke-linecap="round"/></g>
+    <ellipse id="${id}-gap" cx="63" cy="-6" rx="8" ry="0" fill="#7a2f35"/>
+    <path id="${id}-mun" d="" fill="none"/>
+  </g>`;
+}
 // smalt hästben (vy 4): bred överarm, knä, smal pipa, kota och hov; roten långt upp under magen (ritas bakom kroppen)
 function benSmal(id, namn, x, y, w, l, far){
   const k=y+l*0.5, c=far?'far':'fur', u=w*0.8, p=w*0.6, f=y+l;
@@ -267,21 +282,28 @@ const V = {
    man:[[251,70,212,34],[246,82,206,36],[241,94,200,36],[235,106,194,36],[229,118,188,34],[221,130,182,32],[212,141,176,28]],
    ben:[['ff',222,1],['fb',116,1],['nf',244,0],['nb',138,0]], hy:222, l:104, w:22, swing:15,
    svans:{rot:[80,154], v:150, krull:-50, L:112}, skugga:[190,326,118] },
+ 5:{ namn:'Ny Flow-häst', dir:1, huvud:'bild2', hals:[272,88], sk:1, cx:190, ds:0.55, skala:0.7, fot:326, smal:true,
+   ora:[[24,-92],[54,-88]],
+   idé:'Först en hel häst i Flow som förlaga, sedan ett dockark ur den: kropp med hals, huvud, två öron, man och svans är målade i Flow. Benen är kod och sitter bakom kroppen. Ögonen blinkar med kod-lock, munnen öppnas i kod när den gnäggar.',
+   kropp:'<image filter="url(#kritBild)" href="hast-flow/v2/kropp.png" x="70" y="30" width="235.6" height="186.8"/>',
+   halsform:'', man:[],
+   ben:[['ff',258,1],['fb',110,1],['nf',280,0],['nb',132,0]], hy:196, l:128, w:28, swing:14,
+   svansBild:{href:'hast-flow/v2/svans.png', x:14, y:112, w:78.4, h:151.6, rot:[86,118]}, skugga:[190,326,120] },
 };
 
 function hastSvg(k,v){
   const id='c'+k, [sx,sy,sr]=v.skugga;
   const bf=v.smal?benSmal:ben, b=(f)=>v.ben.filter(x=>x[2]==f).map(([n,x,far])=>bf(`${id}-${n}`,n,x,v.hy,v.w,v.l,far)).join('');
-  const huvud = v.huvud==='fram' ? huvudFram(id, v.fx||0) : v.huvud==='bild' ? huvudBild(id) : huvudProfil(id);
+  const huvud = v.huvud==='fram' ? huvudFram(id, v.fx||0) : v.huvud==='bild' ? huvudBild(id) : v.huvud==='bild2' ? huvudBild2(id) : huvudProfil(id);
   return `<clipPath id="${id}-oppning"><rect x="60" y="54" width="280" height="218"/></clipPath>
     ${lada(id)}
     <g id="${id}-klipp"><g id="${id}-hast">
       ${skugga(sx,sy,sr)}
-      <g id="${id}-svans" filter="url(#krit)"><path id="${id}-sv" class="man"/><path id="${id}-svl" fill="none" stroke-width="2.5" stroke-linecap="round" opacity=".35"/></g>
+      ${v.svansBild? `<g id="${id}-svans"><image filter="url(#kritBild)" href="${v.svansBild.href}" x="${v.svansBild.x}" y="${v.svansBild.y}" width="${v.svansBild.w}" height="${v.svansBild.h}"/></g>` : `<g id="${id}-svans" filter="url(#krit)"><path id="${id}-sv" class="man"/><path id="${id}-svl" fill="none" stroke-width="2.5" stroke-linecap="round" opacity=".35"/></g>`}
       ${b(1)}${v.smal?b(0):''}
-      <g id="${id}-kropp" ${v.huvud==='bild'?'':'filter="url(#krit)"'}>${v.kropp}<path class="fur" d="${v.halsform}"/></g>
-      <mask id="${id}-kmask" maskUnits="userSpaceOnUse" x="-100" y="-100" width="600" height="500"><g class="maskvit">${v.huvud==='bild'?v.kropp.replace('url(#kritBild)','url(#vitSil)'):v.kropp+`<path d="${v.halsform}"/>`}</g></mask>
-      <g id="${id}-haka" mask="url(#${id}-kmask)"><ellipse filter="url(#hakblur)" fill="#3a1c0c" opacity=".22" cx="${v.hals[0]+(v.huvud==='profil'?28*v.sk:0)}" cy="${v.hals[1]+(v.huvud==='profil'?44:v.huvud==='bild'?72:78)*v.sk}" rx="${44*v.sk}" ry="${16*v.sk}"/></g>
+      <g id="${id}-kropp" ${v.huvud.startsWith('bild')?'':'filter="url(#krit)"'}>${v.kropp}<path class="fur" d="${v.halsform}"/></g>
+      <mask id="${id}-kmask" maskUnits="userSpaceOnUse" x="-100" y="-100" width="600" height="500"><g class="maskvit">${v.huvud.startsWith('bild')?v.kropp.replace('url(#kritBild)','url(#vitSil)'):v.kropp+`<path d="${v.halsform}"/>`}</g></mask>
+      <g id="${id}-haka" mask="url(#${id}-kmask)"><ellipse filter="url(#hakblur)" fill="#3a1c0c" opacity=".22" cx="${v.hals[0]+(v.huvud==='profil'?28*v.sk:0)}" cy="${v.hals[1]+(v.huvud==='profil'?44:v.huvud==='bild'?72:v.huvud==='bild2'?30:78)*v.sk}" rx="${44*v.sk}" ry="${16*v.sk}"/></g>
       <g id="${id}-man" filter="url(#krit)">${v.man.map(m=>tofs(...m)).join('')}</g>
       ${v.smal?'':b(0)}
       ${damm(id)}
@@ -385,7 +407,8 @@ function ram(ms){
       g.setAttribute('transform',`translate(0,${bob+andas*0.3}) rotate(${a.toFixed(2)} ${g.dataset.x} ${g.dataset.y})`); });
     // --- svans ---
     const sw = Math.sin(t*1.2+ +k)*10 + (trav? Math.sin(fas)*8 : 0) + Math.max(0,Math.sin(t*0.9+ +k))**8*16;
-    svansForm(k,v,sw, D*(trav?28*amp:0)*1 , bob);
+    if(v.svansBild){ const [rx,ry]=v.svansBild.rot; $(c+'-svans').setAttribute('transform',`translate(0,${bob.toFixed(2)}) rotate(${(-sw*0.55 + (trav?-D*10*amp:0)).toFixed(2)} ${rx} ${ry})`); }
+    else svansForm(k,v,sw, D*(trav?28*amp:0)*1 , bob);
     // --- huvud ---
     const [hx,hy]=v.hals; let dx=0, dy=bob+andas*0.4, rot=Math.sin(t*0.8+ +k)*2, sk=v.sk, sy=1;
     if(v.huvud==='profil'){ rot += D*(14*nk + 22*luta + (skrapar?7:0)) - D*22*gn; dx += D*10*luta; dy += 18*luta - 4*gn; }
@@ -394,17 +417,22 @@ function ram(ms){
     $(c+'-hg').setAttribute('transform',`${G} translate(${(hx+dx).toFixed(2)},${(hy+dy).toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${sk.toFixed(3)},${(sk*sy).toFixed(3)})`);
     // öron: ryck ibland, bakåt vid gnägg, framåt när den nickar
     const ry=(t+ +k*0.7)%3.3, ryck= ry<0.24 ? Math.sin(ry/0.24*Math.PI)*12 : 0;
-    if(v.huvud!=='profil'){ const [px,py]=v.oraP||[26,-78];
+    if(v.ora){ const [[lx,ly],[rx2,ry2]]=v.ora;
+      $(c+'-oraL').setAttribute('transform',`rotate(${(-ryck - gn*12).toFixed(2)} ${lx} ${ly})`);
+      $(c+'-oraR').setAttribute('transform',`rotate(${(Math.sin(t*1.3)*2 + gn*12).toFixed(2)} ${rx2} ${ry2})`);
+    } else if(v.huvud!=='profil'){ const [px,py]=v.oraP||[26,-78];
       $(c+'-oraL').setAttribute('transform',`rotate(${(-ryck - gn*14).toFixed(2)} ${-px} ${py})`);
       $(c+'-oraR').setAttribute('transform',`rotate(${(Math.sin(t*1.3)*2 + gn*14).toFixed(2)} ${px} ${py})`);
     } else {
       $(c+'-oraL').setAttribute('transform',`rotate(${(-ryck - gn*18 + nk*8).toFixed(2)} -8 -36)`);
       $(c+'-oraR').setAttribute('transform',`rotate(${(Math.sin(t*1.3)*2 - gn*14 + nk*8).toFixed(2)} 12 -40)`);
     }
-    $(c+'-lugg').setAttribute('transform',`rotate(${(Math.sin(t*1.4+ +k)*3 + gn*Math.sin(t*8)*2).toFixed(2)} 0 ${v.huvud==='profil'?-48:v.huvud==='bild'?-62:-86})`);
+    if(v.huvud==='bild2') $(c+'-lugg').setAttribute('transform',`rotate(${(Math.sin(t*1.4+ +k)*2.5 + (trav?D*5*amp:0) + gn*Math.sin(t*8)*1.5).toFixed(2)} 20 -96)`);
+    else $(c+'-lugg').setAttribute('transform',`rotate(${(Math.sin(t*1.4+ +k)*3 + gn*Math.sin(t*8)*2).toFixed(2)} 0 ${v.huvud==='profil'?-48:v.huvud==='bild'?-62:-86})`);
     // blink (inte under gnägget: glad häst har öppna ögon)
     const bl=(t+ +k*1.3)%3.9, syO= bl<0.14 && gn<0.05 ? 0.12 : 1, ey=v.ey??(v.huvud==='fram'?hv.ey:-19);
-    $(c+'-ogon').setAttribute('transform',`translate(0,${ey}) scale(1,${syO}) translate(0,${-ey})`);
+    if(v.huvud==='bild2') $(c+'-ogon').setAttribute('opacity', syO<1?1:0);
+    else $(c+'-ogon').setAttribute('transform',`translate(0,${ey}) scale(1,${syO}) translate(0,${-ey})`);
     $(c+'-gap').setAttribute('ry',(gnM*11).toFixed(2)); $(c+'-mun').setAttribute('opacity', gnM>0.15?0:1);
   }
   requestAnimationFrame(ram);
@@ -424,7 +452,7 @@ function huvudByt(){ const l=Object.values(HUVUD); hv=l[(l.indexOf(hv)+1)%l.leng
 function mork(){ const b=document.body; b.dataset.theme = b.dataset.theme==='dark'?'light':'dark'; }
 bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(b.dataset.v)visa(b.dataset.v); else if(b.dataset.a)satt(b.dataset.a); else if('k' in b.dataset)huvudByt(); else if('f' in b.dataset)pals(); else if('y' in b.dataset)skuggByt(); else if('b' in b.dataset)boilByt(); else if('d' in b.dataset)mork();});
 const TANG={v:'vila',h:'dorr',u:'ut',n:'nicka',t:'trav',s:'skrapa',m:'gnagg'};
-addEventListener('keydown',e=>{ if('01234'.includes(e.key))visa(e.key); if(TANG[e.key])satt(TANG[e.key]); if(e.key==='f')pals(); if(e.key==='k')huvudByt(); if(e.key==='d')mork(); if(e.key==='b')boilByt(); if(e.key==='y')skuggByt(); });
+addEventListener('keydown',e=>{ if('012345'.includes(e.key))visa(e.key); if(TANG[e.key])satt(TANG[e.key]); if(e.key==='f')pals(); if(e.key==='k')huvudByt(); if(e.key==='d')mork(); if(e.key==='b')boilByt(); if(e.key==='y')skuggByt(); });
 visa(new URLSearchParams(location.search).get('v')||'0');
 </script>
 </body>
