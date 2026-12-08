@@ -19243,9 +19243,10 @@
   "sec": 132,
   "tags": [],
   "note": "more colourful",
-  "fixed": false,
+  "fixed": true,
   "at": 1796715718866,
-  "render": "2026-12-08 08:38 (hela sången: LK-intro, kritan ritar skivan och A, regnbåge i refrängerna, Å ä ö, prenumerera och outro (--snabb))"
+  "render": "2026-12-08 08:38 (hela sången: LK-intro, kritan ritar skivan och A, regnbåge i refrängerna, Å ä ö, prenumerera och outro (--snabb))",
+  "fixedAt": 1796749488895
  },
  "j2lqnr5dpomxee5mua": {
   "ep": "074-farger",
