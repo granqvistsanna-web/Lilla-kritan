@@ -12972,10 +12972,10 @@
   "youtube": "https://youtu.be/TUEx0DuWcqM"
  },
  "075": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/075-1208-2057.mp4",
-  "duration": 11.0,
-  "rendered": "2026-12-08 20:57 (Ingen blå blixt när bladet tonas: bladets skugga på pärmen släcks under toningen (vändning 1))",
-  "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/forhandsvisning-075-fix12-vand.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/075-1208-2154.mp4",
+  "duration": 397.6,
+  "rendered": "2026-12-08 21:54 (fix 13: QA – äggen fria från hönan, kärran ut framför djuren, bakom grisen till trädet, krattan hel, ingen vit rand på sista uppslaget; nya sidvändningen)",
+  "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/forhandsvisning-075-fix13.mp4",
   "status": "granska",
   "name": "fix9-kamera"
  },
