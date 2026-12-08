@@ -13434,5 +13434,13 @@
   "rendered": "2026-12-08 21:30 (sakerna följer sången)",
   "file": "produktion/youtube/alfabet/abc-h-recept-3/abc-h-recept-3.mp4",
   "status": "granska"
+ },
+ "mix-abc-a-d": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/mix-abc-a-d-1209-0014.mp4",
+  "duration": 1211.3,
+  "rendered": "2026-12-09 00:15 (A–D med gissa teckningen och pusslen, 20 min)",
+  "file": "produktion/youtube/mix/mix-abc-a-d/mix-abc-a-d.mp4",
+  "status": "granska",
+  "name": "Kritans ABC A–D (mix 1)"
  }
 }
