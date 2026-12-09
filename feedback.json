@@ -19841,8 +19841,9 @@
   "sec": 1161,
   "tags": [],
   "note": "add eyes and mouth and nostrills",
-  "fixed": false,
+  "fixed": true,
   "at": 1796820426857,
-  "render": "2026-12-09 11:16 (fåret och hönan i pusslet har ögon, hönan har ben (19:57, 20:41))"
+  "render": "2026-12-09 11:16 (fåret och hönan i pusslet har ögon, hönan har ben (19:57, 20:41))",
+  "fixedAt": 1796822686012
  }
 }
