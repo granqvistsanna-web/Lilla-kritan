@@ -13605,5 +13605,13 @@
   "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/shorts/02-hopp-hopp-blink.mp4",
   "status": "granska",
   "name": "Kaninen och stjärnorna i boken: Hopp, hopp … blink!"
+ },
+ "JP-short-073-4": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-073-4-1209-2320.mp4",
+  "duration": 31.4,
+  "rendered": "2026-12-09 23:20 (ny short ur avsnittet (vinterböckerna))",
+  "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/shorts/04-ett-tacke.mp4",
+  "status": "granska",
+  "name": "Kaninen och stjärnorna i boken: Ett mjukt täcke"
  }
 }
