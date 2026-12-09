@@ -13725,5 +13725,13 @@
   "file": "produktion/youtube/shorts/abc/abc-l-2-busiga-kritan/abc-l-2-busiga-kritan.mp4",
   "status": "granska",
   "name": "Kritans ABC L, Short 2: Busiga kritan!"
+ },
+ "ABC-SH-m1": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-SH-m1-1209-2343.mp4",
+  "duration": 38.9,
+  "rendered": "2026-12-09 23:43 (stående, bokstaven + musen)",
+  "file": "produktion/youtube/shorts/abc/abc-m-1-vem-ar-det/abc-m-1-vem-ar-det.mp4",
+  "status": "granska",
+  "name": "Kritans ABC M, Short 1: Vem är det?"
  }
 }
