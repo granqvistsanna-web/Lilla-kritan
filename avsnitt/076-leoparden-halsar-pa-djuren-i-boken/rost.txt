@@ -56,3 +56,10 @@
 56-hunden-kan-hjalpa  [happy] Hunden kan hjälpa till!
 57-dar-kommer-asnan  [happy] Där kommer åsnan! Hej, åsnan!
 58-hasten-springer  [happy] Titta, hästen springer!
+59-halsa-pa-fler  [curious] Ska du hälsa på fler djur, leoparden?
+60-hasten-kom-ocksa  [happy] Titta, hästen kom också!
+61-kattungarna-mjau  [happy] Kattungarna säger mjau!
+62-brun-gra-svart  [warm] En brun, en grå och en svart.
+63-var-ar-svarta  [curious] Oj! Var är den svarta kattungen?
+64-kan-du-hitta  [curious] Kan du hitta den?
+65-tittut  [happy] Tittut! Där är den!

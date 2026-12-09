@@ -274,3 +274,11 @@ Två riktiga åsnor från Openverse (CC0) ligger i `produktion/ljud-original/eff
 - 3:02 inget "Klippeti-klopp" (varvet är kvar).
 - 3:08 ny rad 34m: leoparden tar morötter ur en korg och matar hästen och åsnan (*"Titta, en korg med morötter!"*, *"Varsågod, hästen!"*, *"Varsågod, åsnan!"*, *"Mums, vad gott!"*).
 - 3:14 räkningen: *"Ska vi räkna djuren?"*, alla sju djuren hoppar på sitt tal med en siffra (1–7), *"Sju djur!"*. Siffran 6 är ny i `verktyg/klistermarke.js`.
+
+## Fix 9 (Sanna 2026-12-09, feedback på fix 8)
+- 0:31 hästen bor i stallet som kritan ritar: stallet på uppslag 1 är lika stort som i hagen (0,75) med samma dörrar. Gnägg, *"Hör du?"*, *"Vem bor i stallet?"*, hästen tittar ut och går till korgen, *"Titta, en korg med morötter!"*, *"Varsågod, hästen!"*, *"Mums, vad gott!"*, sedan ny replik 59 *"Ska du hälsa på fler djur, leoparden?"* (ersätter 08). Leoparden vinkar till hästen och går.
+- 0:57 mjau-gullig-1 sa *"Hey, Meow!"* (whisper): bytt mot mjau-gullig-6 överallt.
+- 1:09 kattungarnas svans sitter 60 px lägre på ryggen (bara i 076).
+- 1:20 svansleken (replik 17) borttagen. Nya rader 15a–15d: *"Kattungarna säger mjau!"* (en i taget), *"En brun, en grå och en svart."* (var och en skuttar på sin färg), den svarta smyger bakom höbalen (flyttad till x 0,2), *"Oj! Var är den svarta kattungen?"*, *"Kan du hitta den?"*, gisspaus med svansspetsen som ledtråd, *"Tittut! Där är den!"*
+- Uppslag 4: *"Hör du?"* med i-a, bara åsnan i stallet. Hästen springer inte längre ut och in; den travar in från höger till höstacken (*"Klippeti-klopp, klippeti-klopp!"*, ny replik 60 *"Titta, hästen kom också!"*), så att ingen korsar någon.
+- Repliker 59–65 i `ljud/fix9/` (tagning 2), normaliserade till −18,5 LUFS. Utgått: 08, 17, 36, 58.

@@ -11,7 +11,7 @@ export const P = '/produktion/three-rum/popupbok/bilder/', RQ = '/assets/rekvisi
 export const BOK = 1.3, MW = 2.26 * BOK, MD = 1.5 * BOK;
 // husen [x, z, höjd]: stallet ritas mitt bak på gården (1) och står större till vänster i hagen (4); ladugården med kattluckan liten
 // till höger på gården (1) och stor till höger vid knuten (2); hundkojan till höger på gräsplanen (3)
-export const STALL1 = [-0.22, -0.42, 0.5], LAD1 = [0.62, -0.42, 0.55], LAD2 = [0.66, -0.3, 1.0], KOJA3 = [0.78, -0.2, 0.42], STALL4 = [-0.62, -0.32, 0.75];   // 0,75 (förut 0,6): hästen (0,38) ska rymmas i dörren (grind 6a)
+export const STALL1 = [-0.25, -0.42, 0.75], LAD1 = [0.66, -0.42, 0.55], LAD2 = [0.66, -0.3, 1.0], KOJA3 = [0.78, -0.2, 0.42], STALL4 = [-0.62, -0.32, 0.75];   // 0,75 (förut 0,6): hästen (0,38) ska rymmas i dörren (grind 6a)
 // djurens höjd i världen (Sanna 2026-12-08: "dog should be much smaller and horse bigger"), riggarna har ingen egen höjd
 export const DJUR = { katt: 0.19, ku1: 0.11, ku2: 0.11, ku3: 0.11, hund: 0.145, asna: 0.3, hast: 0.42 };   // fix 7 (Sanna 9/12 "make dog smaller or donkey + horse larger"): hunden 0,16 → 0,145, åsnan 0,27 → 0,3, hästen 0,38 → 0,42 (dörrhålet 0,43)
 const DJURBILD = { katt: 'katt', ku1: 'kattunge-orange', ku2: 'kattunge-gra', ku3: 'kattunge-svartvit', hund: 'hund', asna: 'asna', hast: 'hast' };
@@ -34,7 +34,9 @@ export const LUCKGANG = LY0 + (528 - 80) / 528 * LRH, LOCKH = 360 / 528 * LRH;  
 const KB = KOJA3[2] * 891 / 771;
 export const KOJHAL = [KOJA3[0] - KB / 2 + 280 / 891 * KB, KOJA3[0] - KB / 2 + 612 / 891 * KB, (771 - 757) / 771 * KOJA3[2], (771 - 354) / 771 * KOJA3[2]];
 export const DORRHAL = Object.fromEntries(['v', 'h'].map(d => [d, [dorrX(STALL4, DORRAR[d + 'o'][0]), dorrX(STALL4, DORRAR[d + 'o'][2]), dorrY(STALL4, DORRAR[d + 'n'][3]), dorrY(STALL4, DORRAR[d + 'o'][1])]]));
-export const DORRMITT = dorrY(STALL4, DORRAR.vo[3]);   // övre och nedre halvdörrens skarv
+export const DORRMITT = dorrY(STALL4, DORRAR.vo[3]);
+// fix 9 (Sanna 9/12 0:31 "draw stable and then meet horse"): stallet på uppslag 1 är lika stort som i hagen, med samma dörrar
+export const DORRHAL1 = Object.fromEntries(['v', 'h'].map(d => [d, [dorrX(STALL1, DORRAR[d + 'o'][0]), dorrX(STALL1, DORRAR[d + 'o'][2]), dorrY(STALL1, DORRAR[d + 'n'][3]), dorrY(STALL1, DORRAR[d + 'o'][1])]]));   // övre och nedre halvdörrens skarv
 // pinnen (kvist.png, 1168 × 295): kritans kontur och detaljstreck för hand (ingen kontur.json): stammen och de tre kvistarna
 export const PINNDRAG = ['M40 128 C260 120 520 124 930 150 C1000 110 1050 70 1135 42 M930 150 C1000 190 1060 215 1122 232 M40 128 C22 150 22 188 40 205 C320 200 640 182 945 175',
   'M520 124 L585 88', 'M1000 108 L1045 30', 'M1010 200 L1030 262'];
@@ -144,10 +146,12 @@ export async function byggUppslaget(scen) {
     lock: K(LOCK_B, LH * (LUCKA.lock[3] - LUCKA.lock[1]) / LUCKA.bild[1], LUCKAX, LAD2[1] + 0.02, { y: LY + LH * (1 - LUCKA.gang / LUCKA.bild[1]), flik: false }) };
   LUCKOR.lock.m.scale.y = 0.32;   // uppsvängt utåt: syns förkortat ovanför gångjärnet
   // stallet i hagen: stängt (stall.png) eller med öppna hål (stall-oppen.png) och de fyra dörrbladen ovanpå
-  const STALL_4 = K(STALL_B, STALL4[2], STALL4[0], STALL4[1]), STALLOPPEN = K(STALLOPPEN_B, STALL4[2], STALL4[0], STALL4[1], { flik: false });
-  const DORR = Object.fromEntries(Object.entries(DORRAR).map(([d, [x0, y0, x1, y1, sida]]) => {
-    const k = K(DORR_B[d], dorrY(STALL4, y0) - dorrY(STALL4, y1), dorrX(STALL4, (x0 + x1) / 2), STALL4[1] + 0.006, { y: STALLOPPEN.m.position.y + dorrY(STALL4, y1), flik: false });
-    k.gang = dorrX(STALL4, sida < 0 ? x0 : x1); return [d, k]; }));
+  const STALL_4 = K(STALL_B, STALL4[2], STALL4[0], STALL4[1]);
+  const stallDorr = S => { const OPP = K(STALLOPPEN_B, S[2], S[0], S[1], { flik: false });
+    return [OPP, Object.fromEntries(Object.entries(DORRAR).map(([d, [x0, y0, x1, y1, sida]]) => {
+      const k = K(DORR_B[d], dorrY(S, y0) - dorrY(S, y1), dorrX(S, (x0 + x1) / 2), S[1] + 0.006, { y: OPP.m.position.y + dorrY(S, y1), flik: false });
+      k.gang = dorrX(S, sida < 0 ? x0 : x1); return [d, k]; }))]; };
+  const [STALLOPPEN, DORR] = stallDorr(STALL4), [STALLOPPEN1, DORR1] = stallDorr(STALL1);
   const ASNAHUVUD = K(asnaHuvud(DB.asna), DJUR.asna * 0.58, dorrX(STALL4, 800), STALL4[1] + 0.003, { flik: false });
   // figurerna: ett kort var, flyttas mellan uppslagen
   const FIG = Object.fromEntries(Object.entries(DJUR).map(([n, h]) => [n, K(DB[n], h, 0, 0)]));
@@ -198,5 +202,5 @@ export async function byggUppslaget(scen) {
     hastSpring: () => [v3(0.85, 0.42, 1.55), v3(0.85, 0.23, -0.05), 30],
     'hej-katter': () => [v3(-0.75, 0.3, 1.0), v3(-0.75, 0.15, 0.25), 30],
   };
-  return { HIMMELTEX: bredare(HIMMEL, 1.5), SOLMOLN, insida, satt, kort, platt, pa, BAK, UPP, STALL_1, STALLKONT, LAD_1, LAD_2, KOJA, LUCKOR, STALL_4, STALLOPPEN, DORR, ASNAHUVUD, FIG, PINNKONTUR, PINNE, STANK, VY };
+  return { HIMMELTEX: bredare(HIMMEL, 1.5), SOLMOLN, insida, satt, kort, platt, pa, BAK, UPP, STALL_1, STALLKONT, LAD_1, LAD_2, KOJA, LUCKOR, STALL_4, STALLOPPEN, DORR, STALLOPPEN1, DORR1, ASNAHUVUD, FIG, PINNKONTUR, PINNE, STANK, VY };
 }
