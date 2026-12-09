@@ -482,7 +482,6 @@ function utPos(t) {
 const LVAG = [[S('07') + 0.2, S('07') + 0.2 + ENTRE, [-1.55, L1[1]], L1]];
 const UTV = { v1: [L1, L2, 0.3], v2: [L2, L3, 1.3], v3: [L3, L4, 1.2] };
 for (const [v, [fr, ti, ut0]] of Object.entries(UTV)) { LVAG.push([S(v) + ut0, S(v) + V0(v) - 0.05, fr, [1.75, fr[1] + 0.06]]); LVAG.push([IN(v), IN(v) + RM.ING, [-2.1, ti[1]], ti]); }
-LVAG.push([S('37') + LAGG.ga[0], S('37') + LAGG.ga[1], L4, LAGP]);
 LVAG.sort((a, b) => a[0] - b[0]);
 const gaM = u => 0.15 * u + 0.85 * mjuk(u), gaN = (f, t) => 2 * Math.max(2, Math.round(Math.hypot(t[0] - f[0], t[1] - f[1]) / 0.1));
 function lvag(t) {   // [x, z, gång 0–1, riktning, stegfas]
@@ -546,14 +545,8 @@ function leoparden(t, pos, g) {
     if ((kh > 0.5 || vid) && !(vid && t > vid[0] + KAST.kast)) TASS = handPos(f, p);
     if (t > PLASK_T - 1.1 && t < SV3) blick(-10, 4);
   }
-  // rad 37: lägger sig i höet (riggens laggaSig: sätter sig, armarna in, halvslutna ögon, blundar, på sidan, andas), rad 43 sätter sig upp och vinkar
-  const l0 = S('37') + LAGG.ner;
-  if (t > l0) {
-    const somnig = L.blanda(B('glad'), 'somnig', 0.35), S43 = S('43');
-    if (t < S43) [f, p] = L.laggaSig(somnig, p, t - l0, LAGG.d);
-    else { [f, p] = L.laggaSig(L.blanda(B('glad'), 'jatteglad', 0.5), p, Math.min(t - S43, 1.89), 3.6, true); [f, p] = vink(f, p, t - S43 - 1.5, slut('43') - S43 - 1.3, true); }
-    LIGG = p.ligg || 0;
-  }
+  // rad 43: leoparden står kvar vid staketet och vinkar hej då (Sanna 2026-12-09: inget liggande i höet)
+  if (t > S('43')) { const S43 = S('43'); f = L.blanda(f, 'jatteglad', bump(S43 + 0.3, slut('43'), t, 0.3) * 0.5); [f, p] = vink(f, p, t - S43 - 0.3, slut('43') - S43 - 0.5, true); }
   if (g) { const [, ps] = L.steg(g.fas, 0.9 * g.k, g.dir * g.k); p = { ...p, ...ps, armar: p.armar.map((v, i) => lerp(v, ps.armar?.[i] ?? v, g.k)) }; blick(6 * g.dir, 2, g.k); }
   const sk = v => +(v > 0.5); if (f.glad != null) f = { ...f, glad: Array.isArray(f.glad) ? f.glad.map(sk) : sk(f.glad) };
   return [renaOgon(BL, f, t), p];
@@ -680,8 +673,6 @@ for (const r of RAD) {
   if (r.id === '11') continue;
   if (r.id === '26') { vy(r.s, 'stall4', G0); glid(r.s + 0.6, RR['27'].s + RR['27'].d - r.s - 0.9, 'stallNara', G0); forra = 'stallNara:4'; continue; }
   if (r.id === '27') continue;
-  if (r.id === '37') { vy(r.s, 'ho', G0); glid(r.s + LAGG.ner + 0.6, LAGG.d, 'liggNara', G0); forra = 'liggNara:4'; continue; }
-  if (r.id === '43') { vy(r.s, 'liggNara', G0); forra = 'liggNara:4'; continue; }
   if (key === forra) continue; forra = key;
   if (GLID[r.id]) glid(r.s + GLID[r.id][0], GLID[r.id][1], namn, G0); else vy(r.s, namn, G0);
 }
