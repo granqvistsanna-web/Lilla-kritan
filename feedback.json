@@ -20061,9 +20061,10 @@
   "sec": 291,
   "tags": [],
   "note": "remove butterfly they are too distracting",
-  "fixed": false,
+  "fixed": true,
   "at": 1796849342139,
-  "render": "2026-12-09 20:57 (förhandsvisning 12: fix 12 (topp 7 + alla QA-förslag))"
+  "render": "2026-12-09 20:57 (förhandsvisning 12: fix 12 (topp 7 + alla QA-förslag))",
+  "fixedAt": 1796856507482
  },
  "qmhp1d3fpdmxglq7ha": {
   "ep": "076",
