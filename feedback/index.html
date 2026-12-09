@@ -229,17 +229,16 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
       <button class="tab" type="button" data-tab="granska">Att granska <span class="cnt" id="nGranska"></span></button>
       <button class="tab" type="button" data-tab="todo">Att göra <span class="cnt" id="nTodo"></span></button>
       <button class="tab" type="button" data-tab="publicera">Publicera <span class="cnt" id="nPub"></span></button>
-      <details class="tabmenu" id="tabmenu"><summary class="tab" id="tabmenuBtn"><span id="tabmenuLbl">Jul och engelska</span> <span class="cnt" id="nMenu"></span> ▾</summary>
+      <details class="tabmenu" id="tabmenu"><summary class="tab" id="tabmenuBtn"><span id="tabmenuLbl">Projekt</span> <span class="cnt" id="nMenu"></span> ▾</summary>
         <div class="menu">
           <button type="button" data-tab="jul">Julkalendern <span class="cnt" id="nJul"></span></button>
           <button type="button" data-tab="engelska">Engelska <span class="cnt" id="nEng"></span></button>
         </div>
       </details>
-      <button class="tab" type="button" data-tab="shorts">Shorts <span class="cnt" id="nShorts"></span></button>
       <button class="tab" type="button" data-tab="alla">Alla videor</button>
       <button class="tab" type="button" data-tab="assets">Assets</button>
     </nav>
-    <div class="right"><span class="updated" id="updated"></span><button class="btn ghost small" type="button" id="keyBtn">Logga in</button></div>
+    <div class="right"><span class="updated" id="updated"></span></div>
   </div>
 </header>
 
@@ -265,17 +264,15 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
   <section class="view" id="v-jul" hidden>
     <div class="vhead"><div><h1>Julkalendern</h1><p class="lead" id="julLead"></p></div></div>
     <div class="panel"><div class="rows" id="julRows"></div></div>
+    <div id="julShorts"></div>
   </section>
 
   <section class="view" id="v-engelska" hidden>
     <div class="vhead"><div><h1>Engelska</h1><p class="lead" id="engLead"></p></div></div>
     <div class="panel"><div class="rows" id="engRows"></div></div>
+    <div id="engShorts"></div>
   </section>
 
-  <section class="view" id="v-shorts" hidden>
-    <div class="vhead"><div><h1>Shorts</h1><p class="lead" id="shortsLead"></p></div></div>
-    <div id="shortsBody"></div>
-  </section>
 
   <section class="view" id="v-alla" hidden>
     <div class="vhead"><div><h1>Alla videor</h1><p class="lead" id="allaLead"></p></div></div>
@@ -358,13 +355,13 @@ const OLD = { "vit-kant":["bild","Vit kant för tjock"], stump:["bild","Stump/ro
   "for-lang":["tempo","För långsamt"], "for-kort":["tempo","För snabbt"], klipp:["tempo","Klipp/övergång"], miniatyr:["text","Miniatyr/YouTube-text"] };
 const catOf = k => TAGS.some(t => t[0] === k) ? k : (OLD[k] || [""])[0];
 const tagName = k => (TAGS.find(t => t[0] === k) || [, (OLD[k] || [, k])[1]])[1];
-const TYPES = [["alla","Alla"],["avsnitt","Avsnitt"],["jul","Julkalender"],["bg","Bakgrunder"],["ovrigt","Övrigt"],["arkiv","Arkiv"]];
+const TYPES = [["alla","Alla"],["avsnitt","Avsnitt"],["shorts","Shorts"],["jul","Julkalender"],["bg","Bakgrunder"],["ovrigt","Övrigt"],["arkiv","Arkiv"]];
 // Shorts (ABC-SH, Gissa, Tittut, julpromo) har egna id-prefix och hålls borta från avsnittsvyerna. Hela ABC-filmer (ABC-f3) är inte shorts
 const isShort = id => /^(ABC-SH|GA|GB|G|JP|T)-/.test(id) || id.startsWith("gissa-");
 const typeOf = id => /^\d{3}/.test(id) ? "avsnitt" : /^J\d\d/.test(id) ? "jul" : id.startsWith("B-") ? "bg" : "ovrigt";
 const ORDER = ["avsnitt", "jul", "ovrigt", "bg"];
 
-const LISTS = ["granska", "todo", "publicera", "jul", "engelska", "shorts", "alla", "assets"];
+const LISTS = ["granska", "todo", "publicera", "jul", "engelska", "alla", "assets"];
 let ALL = GROUPS.flatMap(g => g.eps.map(e => ({ id: e[0], name: e[1], group: g.name })));
 let items = [], videos = {}, db = null, loaded = false;
 let view = "granska", from = "granska", filter = "alla";
@@ -422,7 +419,7 @@ function lazy(el) { el.querySelectorAll("video[data-src]").forEach(v => io ? io.
 function go(v) { if (location.hash.slice(1) !== v) location.hash = v; else route(); }
 function route() {
   let next = location.hash.slice(1); try { next = decodeURIComponent(next); } catch (e) {}
-  next = next || "granska";
+  next = next === "shorts" ? "alla" : next || "granska";
   if (LISTS.includes(next) && $("#vid")) $("#vid").pause();
   if (LISTS.includes(next)) from = next;
   if (next !== view) { view = next; selected.clear(); noteTime = null; $("#note").value = ""; scrollTo(0, 0); }
@@ -443,13 +440,12 @@ function render() {
   $("#nTodo").textContent = nt || "";
   $("#nPub").textContent = ready().length || "";
   $("#nJul").textContent = julDone() + "/24";
-  $("#nEng").textContent = engWaiting() || "";
-  $("#nShorts").textContent = shortsWaiting() || "";
+  $("#nEng").textContent = engWaiting() + shortsWaiting(isEnShort) || "";
   const cur = isList ? view : from, inMenu = ["jul", "engelska"].includes(cur);
   document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-current", String(b.dataset.tab === cur)));
   $("#tabmenuBtn").setAttribute("aria-current", String(inMenu));
-  $("#tabmenuLbl").textContent = cur === "jul" ? "Julkalendern" : cur === "engelska" ? "Engelska" : "Jul och engelska";
-  $("#nMenu").textContent = engWaiting() || "";
+  $("#tabmenuLbl").textContent = cur === "jul" ? "Julkalendern" : cur === "engelska" ? "Engelska" : "Projekt";
+  $("#nMenu").textContent = engWaiting() + shortsWaiting(isEnShort) || "";
   for (const v of [...LISTS, "video"]) $("#v-" + v).hidden = v !== (isList ? view : "video");
   updated();
   if (view === "granska") renderGranska();
@@ -457,7 +453,6 @@ function render() {
   else if (view === "publicera") renderPub();
   else if (view === "jul") renderJul();
   else if (view === "engelska") renderEng();
-  else if (view === "shorts") renderShorts();
   else if (view === "alla") renderAlla();
   else if (view === "assets") renderAssets();
   else renderVideo();
@@ -525,6 +520,7 @@ function renderJul() {
       <span class="name"><span class="num">${+id.slice(1)}</span>&nbsp; ${has && nm !== id ? esc(nm) : has ? "Namn saknas" : "Öppen lucka"}</span>
       <span class="st">${has ? `<span class="dot ${st}"></span>${esc(st === "klar" ? "Godkänd, inte uppladdad" : statusText(id))}` : ""}</span>
       <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join(""));
+  put($("#julShorts"), shortsHtml(shortsAll(isJulShort)));
 }
 // Engelska: de engelska bilderböckerna (`NNN-en`) i planerad ordning. Manus (svenska | engelska) godkänns först, sedan granskas filmen som vanligt.
 const ENG = ["054","055","060","052","057","059","056","046","053","023","021","022","020","024","058","061","026","027","028","029","062","063","064","065","066","068","067","069"];
@@ -541,36 +537,36 @@ function renderEng() {
       <span class="name"><span class="num">${id}</span>&nbsp; ${esc(nameOf(id) !== id ? nameOf(id) : nameOf(en).replace(/\s*\(engelska\)$/, ""))}</span>
       <span class="st">${has ? `<span class="dot ${hot ? "granska" : statusOf(en)}"></span>${esc(step)}` : esc(step)}</span>
       <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join(""));
+  put($("#engShorts"), shortsHtml(shortsAll(isEnShort)));
 }
-// Shorts: egen flik så att avsnittsvyerna bara handlar om avsnitten. Parkerade (arkiv) shorts visas inte.
-const shortsAll = () => ALL.filter(e => isShort(e.id) && statusOf(e.id) !== "arkiv");
-const shortsWaiting = () => shortsAll().filter(e => statusOf(e.id) === "granska" && hasMedia(e.id)).length;
-function renderShorts() {
-  const sh = shortsAll();
+// Shorts hålls borta från avsnittsvyerna. Julens shorts (JP-*, Jultittut) visas under Julkalendern, de engelska (*-en) under Engelska,
+// resten under filtret Shorts i Alla videor. Parkerade (arkiv) shorts visas inte.
+const isEnShort = id => /-en$/.test(id);
+const isJulShort = id => !isEnShort(id) && (/^JP-/.test(id) || /^Jul/.test(nameOf(id)));
+const shortsAll = f => ALL.filter(e => isShort(e.id) && f(e.id) && statusOf(e.id) !== "arkiv");
+const shortsWaiting = f => shortsAll(f).filter(e => statusOf(e.id) === "granska" && hasMedia(e.id)).length;
+function shortsHtml(sh) {
   const f = sh.filter(e => isNew(e.id)).sort(byNewest);
   const w = sh.filter(e => statusOf(e.id) === "granska" && hasMedia(e.id) && !isNew(e.id)).sort(byNewest);
   const k = sh.filter(e => statusOf(e.id) === "klar").sort((a, b) => approvedAt(a.id) - approvedAt(b.id));
   const live = sh.filter(e => statusOf(e.id) === "live").sort((a, b) => a.id.localeCompare(b.id, "sv"));
   const rest = sh.filter(e => !["granska", "klar", "live"].includes(statusOf(e.id)) || (statusOf(e.id) === "granska" && !hasMedia(e.id))).sort((a, b) => a.id.localeCompare(b.id, "sv"));
-  const open = openItems().filter(i => isShort(i.ep));
+  const ids = new Set(sh.map(e => e.id)), open = openItems().filter(i => ids.has(i.ep));
   const eps = [...new Set(open.map(i => i.ep))].sort();
-  $("#shortsLead").textContent = !loaded ? "Laddar…" : w.length + f.length ? `${w.length + f.length} väntar på granskning, ${open.length} öppna kommentarer.` : open.length ? `${open.length} öppna kommentarer.` : "Inget att granska just nu.";
   const rows = list => list.map(e => { const st = statusOf(e.id), d = rDate(V(e.id).rendered), c = open.filter(i => i.ep === e.id).length;
     return `<button class="vrow" type="button" data-go="${esc(e.id)}"><span class="num"></span><span class="name">${esc(shortName(e.id))}</span>
       <span class="st"><span class="dot ${st}"></span>${esc(statusText(e.id))}</span><span class="when">${d ? esc(when(d, true)) : V(e.id).youtube ? "på YouTube" : "–"}</span>
       <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join("");
-  put($("#shortsBody"),
-    (open.length ? `<h2 class="sec">Öppen feedback <span class="cnt hot">${open.length}</span></h2><div class="panel">${eps.map(ep => `<div class="todo-ep"><h3><button type="button" data-go="${esc(ep)}">${esc(shortName(ep))}</button><span class="dot ${statusOf(ep)}"></span><span class="cnt">${open.filter(i => i.ep === ep).length}</span></h3>${open.filter(i => i.ep === ep).sort(bySec).map(i => itemRow(i, false)).join("")}</div>`).join("")}</div>` : "")
-    + (f.length ? `<h2 class="sec">Nya renderingar <span class="cnt hot">${f.length}</span></h2><div class="cards">${f.map(card).join("")}</div>` : "")
-    + (w.length ? `<h2 class="sec">Väntar på granskning <span class="cnt">${w.length}</span></h2><div class="cards">${w.map(card).join("")}</div>` : "")
-    + (k.length ? `<h2 class="sec">Klar att publicera <span class="cnt">${k.length}</span></h2><div class="cards">${k.map(card).join("")}</div>` : "")
-    + (live.length ? `<h2 class="sec">Live <span class="cnt">${live.length}</span></h2><div class="panel"><div class="rows">${rows(live)}</div></div>` : "")
-    + (rest.length ? `<h2 class="sec">Övriga <span class="cnt">${rest.length}</span></h2><div class="panel"><div class="rows">${rows(rest)}</div></div>` : "")
-    || `<div class="empty">Inga shorts än.</div>`);
+  return (open.length ? `<h2 class="sec">Shorts: öppen feedback <span class="cnt hot">${open.length}</span></h2><div class="panel">${eps.map(ep => `<div class="todo-ep"><h3><button type="button" data-go="${esc(ep)}">${esc(shortName(ep))}</button><span class="dot ${statusOf(ep)}"></span><span class="cnt">${open.filter(i => i.ep === ep).length}</span></h3>${open.filter(i => i.ep === ep).sort(bySec).map(i => itemRow(i, false)).join("")}</div>`).join("")}</div>` : "")
+    + (f.length ? `<h2 class="sec">Shorts: nya renderingar <span class="cnt hot">${f.length}</span></h2><div class="cards">${f.map(card).join("")}</div>` : "")
+    + (w.length ? `<h2 class="sec">Shorts: väntar på granskning <span class="cnt">${w.length}</span></h2><div class="cards">${w.map(card).join("")}</div>` : "")
+    + (k.length ? `<h2 class="sec">Shorts: klara att publicera <span class="cnt">${k.length}</span></h2><div class="cards">${k.map(card).join("")}</div>` : "")
+    + (live.length ? `<h2 class="sec">Shorts: live <span class="cnt">${live.length}</span></h2><div class="panel"><div class="rows">${rows(live)}</div></div>` : "")
+    + (rest.length ? `<h2 class="sec">Shorts: övriga <span class="cnt">${rest.length}</span></h2><div class="panel"><div class="rows">${rows(rest)}</div></div>` : "");
 }
 function renderAlla() {
-  // Archived (old) videos only show under the Arkiv chip; shorts have their own tab
-  const inF = (e, k) => k === "arkiv" ? statusOf(e.id) === "arkiv" && !isShort(e.id) : statusOf(e.id) !== "arkiv" && !isShort(e.id) && (k === "alla" || typeOf(e.id) === k);
+  // Archived (old) videos only show under the Arkiv chip; julens och de engelska shortsen finns under Julkalendern och Engelska
+  const inF = (e, k) => k === "arkiv" ? statusOf(e.id) === "arkiv" && !isShort(e.id) : statusOf(e.id) !== "arkiv" && (k === "shorts" ? isShort(e.id) && !isEnShort(e.id) && !isJulShort(e.id) : !isShort(e.id) && (k === "alla" || typeOf(e.id) === k));
   put($("#fchips"), TYPES.map(([k, l]) => `<button class="chip" type="button" data-filter="${k}" aria-pressed="${k === filter}">${l} <span class="cnt">${ALL.filter(e => inF(e, k)).length}</span></button>`).join(""));
   const q = fold($("#q").value).trim();
   const list = ALL.filter(e => inF(e, filter) && (!q || fold(e.id + " " + e.name).includes(q))).sort(byType);
@@ -610,7 +606,7 @@ function renderVideo() {
   const id = view, v = V(id);
   if (!ALL.find(e => e.id === id)) { $("#epTitle").textContent = loaded ? "Hittar inte " + id : "Laddar…";
     for (const s of ["#epMeta", "#player", "#marks", "#pics", "#comments"]) put($(s), ""); shownVideo = null; return; }
-  $("#backBtn").textContent = "← " + { granska: "Att granska", todo: "Att göra", publicera: "Att publicera", jul: "Julkalendern", engelska: "Engelska", shorts: "Shorts", alla: "Alla videor", assets: "Assets" }[from];
+  $("#backBtn").textContent = "← " + { granska: "Att granska", todo: "Att göra", publicera: "Att publicera", jul: "Julkalendern", engelska: "Engelska", alla: "Alla videor", assets: "Assets" }[from];
   $("#epTitle").textContent = titleOf(id);
   const st = statusOf(id), d = rDate(v.rendered);
   $("#epMeta").innerHTML = `<span><span class="dot ${st}"></span> ${esc(statusText(id))}</span>` + (d ? `<span>Renderad <b>${esc(when(d))}</b>${rNote(v.rendered) ? " · " + esc(rNote(v.rendered)) : ""}</span>` : "")
@@ -882,16 +878,7 @@ async function loadNow() {
     if (!token) db = localWriter;   // can still save in this browser
     $("#dbStatus").textContent = "Kunde inte läsa feedbacken: " + (err.message || err); loaded = true; render(); }
 }
-function keyLabel() { $("#keyBtn").textContent = token ? "Logga ut" : "Logga in"; }
-$("#keyBtn").addEventListener("click", async () => {
-  if (token) { if (!confirm("Ta bort nyckeln från den här webbläsaren? Det du skriver sparas då bara här tills du loggar in igen.")) return; token = ""; try { localStorage.removeItem("lk-gh-token"); } catch (e) {} keyLabel(); load(); return; }
-  const t = (prompt("Klistra in din GitHub-nyckel (fine-grained, bara Lilla-kritan, Contents: Read and write). Den sparas bara i den här webbläsaren.") || "").trim();
-  if (!t) return;
-  const r = await fetch(GH + "feedback.json?ref=data", { headers: { Authorization: "Bearer " + t } });
-  if (!r.ok) { toast("Nyckeln fungerade inte (" + r.status + ")"); return; }
-  token = t; try { localStorage.setItem("lk-gh-token", t); } catch (e) {} keyLabel(); toast("Inloggad"); load();
-});
-keyLabel();
+function keyLabel() {}
 route();
 load();
 // Pick up what Claude (or another device) saved: every minute while the tab is visible, and when you come back to it
