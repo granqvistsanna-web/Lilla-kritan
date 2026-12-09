@@ -20039,9 +20039,10 @@
   "sec": 197,
   "tags": [],
   "note": "malin say hämta too fast",
-  "fixed": false,
+  "fixed": true,
   "at": 1796849267501,
-  "render": "2026-12-09 20:57 (förhandsvisning 12: fix 12 (topp 7 + alla QA-förslag))"
+  "render": "2026-12-09 20:57 (förhandsvisning 12: fix 12 (topp 7 + alla QA-förslag))",
+  "fixedAt": 1796856501301
  },
  "ihkmhkd0yemxglp38w": {
   "ep": "076",
