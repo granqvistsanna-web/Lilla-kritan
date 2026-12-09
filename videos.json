@@ -13525,5 +13525,13 @@
   "file": "avsnitt/066-kaninen-och-vanten-i-boken/shorts/02-var-tog-vanten-vagen.mp4",
   "status": "granska",
   "name": "Kaninen och vanten i boken: Var tog vanten vägen?"
+ },
+ "JP-short-066-4": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-066-4-1209-2318.mp4",
+  "duration": 40.8,
+  "rendered": "2026-12-09 23:18 (ny short ur avsnittet (vinterböckerna))",
+  "file": "avsnitt/066-kaninen-och-vanten-i-boken/shorts/04-varm-choklad.mp4",
+  "status": "granska",
+  "name": "Kaninen och vanten i boken: En mugg varm choklad"
  }
 }
