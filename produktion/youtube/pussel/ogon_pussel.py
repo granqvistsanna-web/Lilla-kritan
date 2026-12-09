@@ -1,4 +1,4 @@
-"""Ögon (och hönans ben) på pusselbilderna i ABC Mix 2 (Sanna 2026-12-09: "add eyes", "need legs and eyes").
+"""Ögon (och hönans ben, enhörningens näsborre och mun) på pusselbilderna i ABC Mix 2 (Sanna 2026-12-09: "add eyes", "need legs and eyes").
 Ritar ögon som delfin-ogon.png: mörk oval med vit glans. Fåret har svart ansikte, så det får ett vitt öga runt pupillen."""
 import os
 from PIL import Image, ImageDraw
@@ -19,10 +19,23 @@ def oga(im, x, y, r, vitt=0):
     return Image.alpha_composite(im, lager.resize(im.size, Image.LANCZOS))
 
 
-def gor(fran, till, ogon):
+def nos_mun(im, nasborre, mun, linje=(120, 110, 104, 255)):
+    """Näsborre (liten mörk oval) och ett litet leende (båge) i samma gråbruna som konturen."""
+    lager = Image.new('RGBA', (im.width * K, im.height * K))
+    d = ImageDraw.Draw(lager)
+    x, y, rx, ry = nasborre
+    d.ellipse([(x - rx) * K, (y - ry) * K, (x + rx) * K, (y + ry) * K], fill=linje)
+    cx, cy, r, bredd = mun
+    d.arc([(cx - r) * K, (cy - r) * K, (cx + r) * K, (cy + r) * K], 25, 115, fill=linje, width=int(bredd * K))
+    return Image.alpha_composite(im, lager.resize(im.size, Image.LANCZOS))
+
+
+def gor(fran, till, ogon, ansikte=None):
     im = Image.open(os.path.join(REPO, fran)).convert('RGBA')
     for o in ogon:
         im = oga(im, *o)
+    if ansikte:
+        im = nos_mun(im, *ansikte)
     im.save(os.path.join(REPO, till))
     print(till)
 
@@ -31,6 +44,8 @@ gor('assets/rekvisita/hona-brun/cut/hona-brun-hel.png', 'assets/rekvisita/hona-b
     [(850, 199, 17)])                      # ögat ur hona-brun-rigg.json, benen finns i -hel
 gor('assets/rekvisita/far-vitt/cut/far-vitt.png', 'assets/rekvisita/far-vitt/cut/far-vitt-ogon.png',
     [(811, 457, 12, 21)])                  # över den grå pricken
+gor('assets/rekvisita/enhorning/cut/enhorning.png', 'assets/rekvisita/enhorning/cut/enhorning-ansikte.png',
+    [(728, 222, 15)], ((806, 252, 5, 7), (785, 282, 22, 5)))   # öga under luggen, näsborre och leende på mulen (Sanna 9/12: "add eyes and mouth and nostrils")
 
 
 # ABC Mix 1 (Sanna 2026-12-09, mix-abc-a-d 19:51: "add eyes to delfin"): delfinens öga var för litet i pusslet; ett större öga med vit ring över det gamla

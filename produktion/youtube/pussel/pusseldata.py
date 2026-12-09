@@ -192,7 +192,7 @@ NYA = [
          svar=('en-delfin', '[happy] En delfin!'), levande='gunga', ljud='plask',
          bokstav=('D', 'assets/ljud/roster/alfabet/abc-d-recept-3/x-ja.m4a', 'delfin-d', '[warm] Delfin börjar på D!')),
     # ---------- ABC Mix 2, E–H (2026-12-09): enhörningen, fåret, hönan; G hoppas över som C i Mix 1 ----------
-    dict(namn='enhorningen', bild=R + 'enhorning/cut/enhorning.png', bg=(200, 226, 238), hojd=1.0, yfast=0.5,
+    dict(namn='enhorningen', bild=R + 'enhorning/cut/enhorning-ansikte.png', bg=(200, 226, 238), hojd=1.0, yfast=0.5,
          snitt=dict(y=0.45, topp=0.66, botten=(0.30, 0.62)),
          # 2: manen (rosa)  4: kroppens kant (tyst)  3: hovarna  0: ryggen och manen (tyst)  1: huvudet med hornet (avgör)
          ordning=[(2, 'enhorningen-rosa', '[curious] Något rosa.'), (4, None, None),
