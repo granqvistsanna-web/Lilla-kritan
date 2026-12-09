@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # ABC-mixen A–J (ombyggd 8/12): bokstavsfilmerna klipps vid sångens slut. Efter A–I en Gissa teckningen på samma bokstav
 # (kritövergång in, klossbytet ut till nästa bokstav), efter J bokstavspusslen och alfabetssången 074, sist prenumerera-kortet.
-#   bash ../../../../verktyg/rendera-plats.sh python3 satt-ihop.py    -> mix-abc-a-j.mp4, kapitel.txt och skarvar.txt
+#   bash ../../../../verktyg/rendera-plats.sh python3 satt-ihop.py a-d    -> ../mix-abc-a-d/mix-abc-a-d.mp4, kapitel.txt och skarvar.txt
+# Ca 20 min per mix (Sanna 2026-12-08: 49 min för långt): fyra bokstäver, A–D med pusslen (ambulansen, bananen, delfinen), sedan E–H, I–L …
 # Delar som inte finns än (gissa, pussel, 074) hoppas över, så mixen går att bygga i varje steg.
 # Varje rad: bokstav, film, filmens väntade längd (stoppar om filmen är en annan version: mät då om ur window.LJUD), in, sångens slut, ramfärg, övrigt.
-import os, re, shutil, subprocess as sp
+import os, re, shutil, sys, subprocess as sp
 from concurrent.futures import ThreadPoolExecutor
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 AL, LJ, T, KO = '../../alfabet', '../../../../assets/ljud', '.tmp', '../../../../verktyg/kritovergang'
@@ -13,21 +14,24 @@ gissa = lambda o: f'../../shorts/gissa/bokstaver/{o}/{o}-liggande-mix.mp4'
 HALL, BYTE, KRIT = 0.6, 2.1, 0.9    # bokstäverna står kvar efter sången; klossbytets längd; kritövergången täcker sista 0,9 s före klippet
 # Slutrenderingarna 8/12. Sångens slut = Malins "Hej då!" (B, C: bokstavens hej då) i LJUD minus 0,1 s; sången är slut där (t + langd ur LJUD).
 DELAR = [
- ('A', film('a'), 266.30, 0, 248.37, '#E5302A', {'gissa': gissa('ankunge')}),
+ ('A', film('a'), 260.30, 0, 247.10, '#E5302A', {'gissa': gissa('ankunge')}),
  ('B', film('b'), 256.97, 2.1, 244.78, '#2E78D2', {'gissa': gissa('buss')}),   # bussen i stället för badankan: ankungen är Gissa A (feedback mix-abc-a-d 7:59, 2026-12-09)
  ('C', film('c'), 249.91, 2.1, 237.86, '#8E5BD0', {'gissa': gissa('cykelhjalm')}),
- ('D', film('d'), 259.70, 2.1, 246.85, '#E0803A', {'gissa': gissa('drake')}),
- ('E', film('e'), 257.73, 2.1, 245.14, '#3E9E4F', {'gissa': gissa('eka')}),
+ ('D', film('d'), 259.70, 2.1, 246.85, '#E0803A', {'gissa': gissa('drake-gron'), 'krit': 244.7}),   # sista slaget 244,6, sedan 2 s svans (som E, 2026-12-09)
+ ('E', film('e'), 257.73, 2.1, 245.14, '#3E9E4F', {'gissa': gissa('eka'), 'krit': 242.2}),   # krit: kritövergången börjar på sista slaget (E:s sång klingar av 3 s före hej då; feedback mix-abc-e-h 4:00, 2026-12-09)
  ('F', film('f'), 266.71, 2.1, 253.82, '#1C9C9A', {'gissa': gissa('fisk')}),
- ('G', film('g'), 267.30, 3.4, 253.90, '#E9B021', {'YTA': '896,553', 'gissa': gissa('giraff')}),
+ ('G', film('g'), 267.30, 3.4, 253.90, '#E9B021', {'YTA': '896,553', 'gissa': gissa('gurka')}),
  ('H', film('h'), 286.80, 2.1, 273.65, '#D8719C', {'gissa': gissa('helikopter')}),
  ('I', film('i'), 264.57, 2.1, 251.43, '#DE8878', {'gissa': gissa('isbjorn')}),
  ('J', film('j'), 295.60, 2.1, 282.26, '#86B52C', {}),
 ]
-PUSSEL = '../../pussel/pussel-abc-mix.mp4'
+SPANN = (sys.argv[1] if len(sys.argv) > 1 else 'a-j').lower()
+DELAR = [d for d in DELAR if SPANN[0] <= d[0].lower() <= SPANN[-1]]
+NAMN_UT = f'mix-abc-{SPANN}'; os.makedirs(f'../{NAMN_UT}', exist_ok=True)
+PUSSEL = {'a-d': '../../pussel/pussel-abc-mix.mp4'}.get(SPANN, f'../../pussel/pussel-abc-{SPANN}.mp4')   # tre pussel på mixens bokstäver
 PROV = os.environ.get('PROV')   # PROV=1: bara A, ankungen (gamla Shorten) och B, till prov-a-b.mp4
 if PROV: DELAR = DELAR[:2]; DELAR[0][6]['gissa'] = '../../shorts/gissa/bokstaver/ankunge/ankunge-liggande.mp4'
-SANG = ('../../../../avsnitt/074-a-till-o/film/avsnitt-074.mp4', 0, None)   # (film, in, ut): 074 med Malins hej då, utan eget prenumerera-kort/outro. Sätt ut när 074 är klar.
+SANG = ('../../../../avsnitt/074-a-till-o/film/avsnitt-074-bilen-mix.mp4', 0, 149.6)   # (film, in, ut): 074 bilen, hela sången + Malins hej då, utan eget kort/outro (avsnitt/074-a-till-o/film/satt-ihop-bilen-mix.sh, 9/12)
 PREN = '../../prenumerera/prenumerera.mp4'
 V = '-c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -color_range tv -r 30 -an'.split()
 W = '-ar 48000 -ac 2 -c:a pcm_s16le -vn'.split()
@@ -65,9 +69,10 @@ def krit(fore, efter, farg):
     mov = f'{KO}/bilder/a-{farg.lstrip("#").lower()}.mov'
     if not os.path.exists(mov): sp.run(['node', f'{KO}/render.mjs', f'a-{farg.lstrip("#").lower()}'], check=True)
     L = langd(f'{T}/{fore}.mp4'); S = L - KRIT
+    # före: repeat, annars släpps sista bildrutan omålad när övergången tar slut (blinkade fram i mix-abc-e-h 4:03, 2026-12-09)
     for x, fk in ((fore, f'[1:v]trim=end_frame=27,setpts=PTS+{S:.3f}/TB[o]'), (efter, '[1:v]trim=start_frame=27,setpts=PTS-STARTPTS[o]')):
         n = rutor(langd(f'{T}/{x}.mp4'))
-        ff('-i', f'{T}/{x}.mp4', '-i', mov, '-filter_complex', f'{fk};[0:v][o]overlay=eof_action=pass[v]', '-map', '[v]', '-frames:v', n, *V, f'{T}/{x}-k.mp4'); os.replace(f'{T}/{x}-k.mp4', f'{T}/{x}.mp4')
+        ff('-i', f'{T}/{x}.mp4', '-i', mov, '-filter_complex', f'{fk};[0:v][o]overlay=eof_action=' + ('repeat' if x == fore else 'pass') + '[v]', '-map', '[v]', '-frames:v', n, *V, f'{T}/{x}-k.mp4'); os.replace(f'{T}/{x}-k.mp4', f'{T}/{x}.mp4')
     E = f'{LJ}/effekter'   # fyra kritdrag medan bilden färgläggs, ett swoosh när den öppnas (som skarv.sh)
     ff(*[a for k in (1, 2, 3, 4) for a in ('-i', f'{E}/skrrrrt-kort/skrrrrt-kort-{k}.m4a')], '-i', f'{E}/swoosh/swoosh-1.m4a', '-filter_complex',
        '[1]adelay=185:all=1[b];[2]adelay=370:all=1[c];[3]adelay=555:all=1[d];[4]adelay=980:all=1,volume=0.6[h];[0][b][c][d][h]amix=inputs=5:normalize=0,volume=-10dB,aformat=sample_rates=48000:channel_layouts=stereo', *W, f'{T}/s-{fore}.wav')
@@ -78,7 +83,8 @@ def krit(fore, efter, farg):
 
 def del_(i):
     l, f, L, inn, slut, farg, o = DELAR[i]
-    sek = klipp(f'{i}a', f, inn, slut + HALL, tal=slut - inn, fadein=i > 0)
+    ut = o['krit'] + KRIT if 'krit' in o else slut + HALL
+    sek = klipp(f'{i}a', f, inn, ut, tal=min(slut, ut) - inn, fadein=i > 0)
     g, sist = o.get('gissa'), i + 1 == len(DELAR)
     if finns(g):   # Gissa teckningen: hela filmen utom sista 1,1 s tomt papper, som klossen kommer in över
         gu = langd(g) - 1.1; klipp(f'{i}g', g, 0, gu); krit(f'{i}a', f'{i}g', farg)
@@ -90,7 +96,8 @@ with ThreadPoolExecutor(3) as p: list(p.map(del_, range(len(DELAR))))
 efter_j = []
 if finns(PUSSEL): klipp('pussel', PUSSEL, 0, langd(PUSSEL)); efter_j.append('pussel')
 if finns(SANG[0]) and SANG[2]: klipp('sang', SANG[0], SANG[1], SANG[2]); efter_j.append('sang')
-for a, b in zip([f'{len(DELAR) - 1}a'] + efter_j, efter_j): krit(a, b, DELAR[-1][5] if a.endswith('a') else '#E5302A')
+sista = f'{len(DELAR) - 1}g' if os.path.exists(f'{T}/{len(DELAR) - 1}g.mp4') else f'{len(DELAR) - 1}a'
+for a, b in zip([sista] + efter_j, efter_j): krit(a, b, DELAR[-1][5] if a == sista else '#E5302A')
 ff('-i', PREN, '-vf', 'fps=30,scale=1920:1080:out_range=tv,setsar=1', *V, f'{T}/pren.mp4'); pl = langd(f'{T}/pren.mp4')
 ff('-i', PREN, '-af', f'apad,atrim=0:{pl:.6f}', *W, f'{T}/pren.wav')
 ordn = [f'{i}{x}' for i in range(len(DELAR)) for x in 'agb' if os.path.exists(f'{T}/{i}{x}.mp4')] + efter_j + ['pren']
@@ -101,10 +108,10 @@ for x in ordn:
     if rubrik: kap.append(f'{int(t) // 60}:{int(t) % 60:02d} {rubrik}')
     if x.endswith('b') or x.endswith('g') or x in efter_j: sk.append(f'{t:.2f} {x}')
     d, w = langd(f'{T}/{x}.mp4'), langd(f'{T}/{x}.wav'); assert abs(d - w) < 0.02, (x, d, w); t += d
-open('kapitel.txt', 'w').write('\n'.join(kap) + '\n'); open('skarvar.txt', 'w').write('\n'.join(sk) + '\n')
+open(f'../{NAMN_UT}/kapitel.txt', 'w').write('\n'.join(kap) + '\n'); open(f'../{NAMN_UT}/skarvar.txt', 'w').write('\n'.join(sk) + '\n')
 for e in ('mp4', 'wav'): open(f'{T}/{e}.txt', 'w').write(''.join(f"file '{x}.{e}'\n" for x in ordn))
 ff('-f', 'concat', '-safe', 0, '-i', f'{T}/mp4.txt', '-c', 'copy', f'{T}/hel.mp4'); ff('-f', 'concat', '-safe', 0, '-i', f'{T}/wav.txt', '-c', 'copy', f'{T}/hel.wav')
-UT = 'prov-a-b.mp4' if PROV else 'mix-abc-a-j.mp4'
-if not PROV: os.makedirs('aldre', exist_ok=True); os.path.exists(UT) and os.replace(UT, 'aldre/mix-abc-a-j-forra.mp4')
+UT = 'prov-a-b.mp4' if PROV else f'../{NAMN_UT}/{NAMN_UT}.mp4'
+if not PROV: os.makedirs(f'../{NAMN_UT}/aldre', exist_ok=True); os.path.exists(UT) and os.replace(UT, f'../{NAMN_UT}/aldre/{NAMN_UT}-forra.mp4')
 ff('-i', f'{T}/hel.mp4', '-i', f'{T}/hel.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', UT)
-shutil.rmtree(T); print(langd(UT)); print(open('kapitel.txt').read())
+shutil.rmtree(T); print(langd(UT)); print(open(f'../{NAMN_UT}/kapitel.txt').read())

@@ -214,3 +214,18 @@ vanten-kant          [curious] En vit kant.
 vanten-tumme         [happy] En tumme!
 en-vante             [happy] En vante!
 sa-fint-hej-da       [warm] Så fint! Hej då!
+enhorningen-rosa     [curious] Något rosa.
+enhorningen-hovar    [curious] Små hovar.
+enhorningen-horn     [happy] Ett gult horn!
+en-enhorning         [happy] En enhörning!
+enhorning-e          [warm] Enhörning börjar på E!
+faret-mjukt          [curious] Något mjukt och vitt.
+faret-ben            [curious] Svarta ben.
+faret-huvud          [happy] Ett svart huvud!
+ett-far              [happy] Ett får!
+far-f                [warm] Får, det börjar på F!
+honan-brunt          [curious] Något brunt.
+honan-fjadrar        [curious] Vita fjädrar.
+honan-kam            [happy] En röd kam!
+en-hona              [happy] En höna!
+hona-h               [warm] Höna börjar på H!

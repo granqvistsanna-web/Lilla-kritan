@@ -771,6 +771,7 @@ const slag = k => MUSIK_DISCO + B0 + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
     s.landa.push(t0 + 0.9); fx(t0, 'swoosh', 0.3); fx(t0 + 0.88, 'duns', 0.4); });
   fx(sang(SANG.hopp[2]) - 0.8, 'nalle-hopp', 0.5, { langd: 1.4, fade: 0.4 });
   { const [x, y] = pp(1, 1); GN.push([sang(SANG.hopp[2]) + 0.1, x, y, 200, 150]); fx(sang(SANG.hopp[2]) + 0.1, 'pling', 0.4); }
+  if (!EN) { const [x, y] = pp(1.5, 0); GN.push([sang(SANG.ord[1][2]), x, y, 170, 150]); }   // ekollonet i pyramiden gnistrar i stället för att växa: elefantens kloss landar på det i samma stund (feedback mix-abc-e-h 3:49, 2026-12-09)
   for (const x of [SANG.hopp[2] + 2 * SLAG]) elefant.hopp.push(sang(x) - 0.2);   // och den översta hoppar på svaret
   if (EN) { kamTill(sang(SANG.hopp[2]) + 0.4, 960, 640, 1.18, 2.2); kamTill(sang(SANG.lila * SLAG), 960, 540, 1, 0.6); }   // engelska som L
   else { kamTill(sang(SANG.hopp[2]) + 0.4, 960, 640, 1.18, 3.2); kamTill(slag(SANG.lila), 960, 540, 1, 1.2); }   // lugn inåkning mot pyramiden
@@ -783,7 +784,7 @@ const slag = k => MUSIK_DISCO + B0 + k * SLAG, DISCO = [slag(0), slag(SLAG_N)];
     EN || A.mun.push([sang(SANG.sist), sang(SANG.sist) + 0.5]); }
 }
 for (const s of [ekorre, ekollon]) s.levande.push([DISCO[0], 'gunga', DISCO[1]]);
-if (!EN) for (const rad of SANG.ord) rad.forEach((x, i) => { const s = [elefant, ekorre, ekollon][i]; s.sjungs = [...(s.sjungs ?? []), sang(x)]; fx(sang(x), 'pling', 0.3); });   // varje sak växer till när den sjungs (Sanna 2026-12-08)
+if (!EN) SANG.ord.forEach((rad, r) => rad.forEach((x, i) => { const s = [elefant, ekorre, ekollon][i]; fx(sang(x), 'pling', 0.3); if (r && s === ekollon) return; s.sjungs = [...(s.sjungs ?? []), sang(x)]; }));   // varje sak växer till när den sjungs (Sanna 2026-12-08), utom ekollonet i pyramiden (se ovan)
 DISCO[1] = KULA.upp = 1e9;   // discot är på tills bokstäverna tar över bilden
 // SLUTET, samma i varje bokstav (Sanna 2026-11-30: "no need to repeat all in the end one more time", "maybe we dont need outro song,
 // maybe we can end on the song"): sången är slutet. G och g dansar till sista tonen. Malin säger bara

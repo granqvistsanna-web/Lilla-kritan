@@ -293,3 +293,15 @@ Två riktiga åsnor från Openverse (CC0) ligger i `produktion/ljud-original/eff
 - 2:05 tittut: rad 15c är en närbild på leoparden som klappar i händerna och fnissar medan den svarta kattungen smyger till höbalen utanför bild, sedan *"Oj! Vart tog den svarta kattungen vägen?"* (70) och *"Den har gömt sig. Den är borta!"* (71). Rad 15e zoomar ut till höbalen, *"Kan du hitta den?"*, gisspaus med svansspetsen, sedan tittut som förut. Utgått: 63.
 - 4:15 kattungen som sätter sig: baken ner på marken, kroppen upprätt (32°), frambenen in under bröstet, bakbenen vikta under baken.
 - Repliker 66–71 i `ljud/fix10/` (tagning 1, Eleven v4), normaliserade till −18,5 LUFS. Filmen blir ca 5:15 före prenumerera-kortet.
+
+## Fix 11 (Sanna 2026-12-09, feedback på fix 10)
+- 0:06 en liten fjäril i krita (gul, rosa prickar, vit kant) fladdrar på uppslag 1 från korten fälls upp tills leoparden har kommit in: in från vänster, till den tomma platsen, lågt över gräset till vänster medan kritan ritar (inte i teckningen), över leopardens hatt och ut till höger. Ritad i kod (`fjaril()` i `boken.js`).
+- 0:13 *"Men här är det alldeles tomt."* (03) borttagen; rad 03 är bara glidet till den tomma platsen (1,8 s).
+- 0:26 leoparden går med längre steg (ca 3 steg/s, förut 8, så att hon trippade och såg ut att glida) och korgen gungar en gång per stegpar.
+- 0:51 hästen går först åt höger längs väggen tills bakdelen är i dörrhålet, och kliver sedan fram till korgen, så att inget av den syns genom väggen. Leoparden och korgen på uppslag 1 står 0,12 längre åt höger (`LEO1` x 0,1), så att hästen inte behöver backa till moroten. Vyerna `hast1` och `mata1` följer med.
+- 0:58 morötterna syns nere i korgen: klippet för korgens framsida använde den bakre bågen, så korgen täckte hela öppningen och bara blasten syntes bakom kanten.
+- 2:18 på *"Den har gömt sig. Den är borta!"* glider kameran ut från närbilden (vyn `saknas`) så att man ser katten och två kattungar utan den svarta. Under tiden sitter den orange kattungen, och katten andas lugnt och går några steg.
+- 4:33 den sittande kattungens svans pekar upp längs ryggen i stället för ner under kanten där den klipptes.
+- 4:44 räkningen går från vänster till höger: katten, de tre kattungarna, hunden, åsnan och hästen (`RAKNA_ORDNING`).
+- Mammakattens mjau lät argt: `mjau-gullig-6` är bytt mot `mjau-trill-1` (hälsningarna, räkningen) och `mjau-gullig-3` mot `mjau-ooo-1` (vad söta).
+- Animationsförslagen i `film/animation-forslag-fix10.md` (pinnen, katternas och hundens vägar, åsnan i dörren, öronen, vyerna) kom in i koden efter fix 10:s rendering och syns först i den här.

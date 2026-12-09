@@ -15,7 +15,7 @@ export const STALL1 = [-0.25, -0.42, 0.75], LAD1 = [0.66, -0.42, 0.55], LAD2 = [
 // djurens höjd i världen (Sanna 2026-12-08: "dog should be much smaller and horse bigger"), riggarna har ingen egen höjd
 export const DJUR = { katt: 0.19, ku1: 0.11, ku2: 0.11, ku3: 0.11, hund: 0.145, asna: 0.3, hast: 0.42 };   // fix 7 (Sanna 9/12 "make dog smaller or donkey + horse larger"): hunden 0,16 → 0,145, åsnan 0,27 → 0,3, hästen 0,38 → 0,42 (dörrhålet 0,43)
 const DJURBILD = { katt: 'katt', ku1: 'kattunge-orange', ku2: 'kattunge-gra', ku3: 'kattunge-svartvit', hund: 'hund', asna: 'asna', hast: 'hast' };
-export const LEOH = 0.34, LEO1 = [-0.02, 0.2];
+export const LEOH = 0.34, LEO1 = [0.1, 0.2];   // fix 11: 0,12 åt höger (förut −0,02), så att hästen kan gå ut ur stallet och fram till korgen utan att backa
 export const LAYOUT = await fetch(new URL('./uppslag-layout.json', import.meta.url)).then(r => r.json());
 export const VAND_Z = -MD / 2;
 // kattluckan på ladugårdens dörr (kattlucka.json: vänstra övre hörnet 597, 637 och bredden 230 px i ladugard-lucka.png 1124 × 901)

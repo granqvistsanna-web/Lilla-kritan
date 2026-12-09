@@ -320,3 +320,4 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Ladugården med plats för kattluckan | [ladugard-lucka.md](ladugard-lucka.md) | 076 |
 | Gula giraffen | [giraff-gul.md](giraff-gul.md) | Gissa G (ABC-mix A–J) |
 | Vita isbjörnen | [isbjorn-vit.md](isbjorn-vit.md) | Gissa I (ABC-mix A–J) |
+| Gröna draken | [drake-gron.md](drake-gron.md) | Gissa D (ABC-mix A–J) |

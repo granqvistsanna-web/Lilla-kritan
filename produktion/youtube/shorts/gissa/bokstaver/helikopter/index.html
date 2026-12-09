@@ -21,13 +21,13 @@ gissa.kor({
   mjuk: true,
   liv: { typ: 'lyfta', rotor: [576, 214, 300], ljud: 'helikopter-surr', sek: 4.4 },
   streck: [
-    kontur('kropp', 1.8),
+    kontur('kropp', 1.8, F.svart, 12),
     fyll('kroppfarg', 'kropp', GUL, 2.4),
     ['stag', R.pa('M508 770 L484 826 M700 762 L728 822'), GRA, 18, 0.4],
     ['medar', R.pa('M398 838 C520 846 690 842 790 828 C826 820 838 800 826 784'), GRA, 24, 0.7],
     kontur('fot', 0.4),
     fyll('fotfarg', 'fot', '#4A4747', 0.3),
-    kontur('propeller', 0.5, GRA, 11),
+    ['propeller', R.pa('M108 404 C128 440 126 482 112 514 C98 548 96 598 110 634'), GRA, 24, 0.5],
     ['rotor', R.pa('M300 212 L852 212'), GRA, 18, 0.6],
   ],
 });

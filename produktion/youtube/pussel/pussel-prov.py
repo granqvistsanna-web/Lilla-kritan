@@ -95,7 +95,7 @@ FRAGA = 4.0                             # tyst gissningspaus efter frågan
 TAKTER = {'dar': [0, 2, 4]}             # efter vilka bitar Malin säger "Där!"/"Den passar!"
 UTAN_DEN_PASSAR = {'pussel-vanliga', 'pussel-mix-5', 'pussel-mix-5b'}    # Sanna 2026-11-18: bara "Där!" efter bit 1, inget "Den passar!" efter bit 3
 TYST_FORSTA = {'pussel-jul', 'pussel-lucka-13', 'pussel-lucka-10'}            # Sanna 2026-11-18: filmens allra första bit får ingen kommentar
-TEMPO = {'pussel-jul': 0.88, 'pussel-lucka-13': 0.88, 'pussel-lucka-10': 0.88, 'pussel-mix-6': 0.75, 'pussel-mix-6b': 0.75, 'pussel-abc-mix': 0.75}           # Sanna 2026-11-18: julfilmen lite raskare (bitarnas rörelser och pauserna, inte gissningspausen)
+TEMPO = {'pussel-jul': 0.88, 'pussel-lucka-13': 0.88, 'pussel-lucka-10': 0.88, 'pussel-mix-6': 0.75, 'pussel-mix-6b': 0.75, 'pussel-abc-mix': 0.75, 'pussel-abc-e-h': 0.75}           # Sanna 2026-11-18: julfilmen lite raskare (bitarnas rörelser och pauserna, inte gissningspausen)
 K = 1.0                                 # sätts i main
 TYSTA_BITAR = {'pussel-jul', 'pussel-lucka-13', 'pussel-lucka-10'}            # Sanna 2026-11-18: bit 1–2 tysta (svåra att se), bit 3–4 kommenteras när de ligger, bit 5 i närbild; inget "Där!"/"Den passar!"
 LIGG_KOMMENTAR = False                  # sätts i main
@@ -104,9 +104,9 @@ FORSTA_TYST = False                     # sätts i main
 BIT_PA_JA = {'pussel-lucka-13', 'pussel-lucka-10'}         # QA 26/11 (J05): första biten kommer in på "Ja!" i stället för efter repliken (ingen tom bricka)
 JA = {'jul-oppna-1': 1.83, 'jul-oppna-2': 1.22, 'jul-oppna-4': 1.21, 'jul-oppna-10': 1.27}   # s in i röstfilen där "Ja!" börjar (silencedetect −35 dB)
 ANDAS_FILMER = {'pussel-lucka-10'}      # QA 27/11 (J10): hela bilden andas svagt (1,000–1,010 på 4 s), så att den aldrig står helt still i gissningspauserna
-UTAN_DAR = {'pussel-mix-6', 'pussel-mix-6b', 'pussel-abc-mix'}            # Sanna 2026-12-02 (mix 7): för många ord, inget "Där!"/"Den passar!" i de nya pusslen; TEMPO 0,75 = lite raskare
-UTAN_HEJDA = {'pussel-abc-mix'}                # ABC-mixen fortsätter med alfabetssången: inget hej då sist (2026-12-08)
-VAGGA_FILMER = {'pussel-mix-6', 'pussel-mix-6b', 'pussel-abc-mix'}      # Sanna 1/12: brickan vaggar svagt (±0,5°, 3 s) i gissapausen, så att bilden aldrig står still
+UTAN_DAR = {'pussel-mix-6', 'pussel-mix-6b', 'pussel-abc-mix', 'pussel-abc-e-h'}            # Sanna 2026-12-02 (mix 7): för många ord, inget "Där!"/"Den passar!" i de nya pusslen; TEMPO 0,75 = lite raskare
+UTAN_HEJDA = {'pussel-abc-mix', 'pussel-abc-e-h'}                # ABC-mixen fortsätter med alfabetssången: inget hej då sist (2026-12-08)
+VAGGA_FILMER = {'pussel-mix-6', 'pussel-mix-6b', 'pussel-abc-mix', 'pussel-abc-e-h'}      # Sanna 1/12: brickan vaggar svagt (±0,5°, 3 s) i gissapausen, så att bilden aldrig står still
 NAMN = ''                               # sätts i main
 
 

@@ -30,8 +30,16 @@ def nos_mun(im, nasborre, mun, linje=(120, 110, 104, 255)):
     return Image.alpha_composite(im, lager.resize(im.size, Image.LANCZOS))
 
 
-def gor(fran, till, ogon, ansikte=None):
+def kind(im, x, y, rx, ry, f=(244, 150, 172, 190)):
+    lager = Image.new('RGBA', (im.width * K, im.height * K))
+    ImageDraw.Draw(lager).ellipse([(x - rx) * K, (y - ry) * K, (x + rx) * K, (y + ry) * K], fill=f)
+    return Image.alpha_composite(im, lager.resize(im.size, Image.LANCZOS))
+
+
+def gor(fran, till, ogon, ansikte=None, kinder=()):
     im = Image.open(os.path.join(REPO, fran)).convert('RGBA')
+    for k in kinder:
+        im = kind(im, *k)
     for o in ogon:
         im = oga(im, *o)
     if ansikte:
@@ -43,11 +51,13 @@ def gor(fran, till, ogon, ansikte=None):
 gor('assets/rekvisita/hona-brun/cut/hona-brun-hel.png', 'assets/rekvisita/hona-brun/cut/hona-brun-pussel.png',
     [(850, 199, 17)])                      # ögat ur hona-brun-rigg.json, benen finns i -hel
 gor('assets/rekvisita/far-vitt/cut/far-vitt.png', 'assets/rekvisita/far-vitt/cut/far-vitt-ogon.png',
-    [(811, 457, 12, 21)])                  # över den grå pricken
+    [(811, 457, 12, 21), (866, 452, 11, 19)])   # över den grå pricken, och ett öga till (Sanna 9/12 mix-abc-e-h 19:57: "2 eyes needed")
 gor('assets/rekvisita/enhorning/cut/enhorning.png', 'assets/rekvisita/enhorning/cut/enhorning-ansikte.png',
     [(728, 222, 15)], ((806, 252, 5, 7), (785, 282, 22, 5)))   # öga under luggen, näsborre och leende på mulen (Sanna 9/12: "add eyes and mouth and nostrils")
 
 
 # ABC Mix 1 (Sanna 2026-12-09, mix-abc-a-d 19:51: "add eyes to delfin"): delfinens öga var för litet i pusslet; ett större öga med vit ring över det gamla
-gor('assets/rekvisita/delfin/cut/delfin-ogon.png', 'assets/rekvisita/delfin/cut/delfin-ogon-stor.png',
-    [(735, 281, 20, 25)])
+# 19:58 "polish eye placement": den vita ringen över det gamla ögat såg påklistrad ut. Nu på delfin.png utan öga: lite lägre och bakåt,
+# närmare munvikens slut, smalare vit ring, och kinden ritad på nytt
+gor('assets/rekvisita/delfin/cut/delfin.png', 'assets/rekvisita/delfin/cut/delfin-ogon-stor.png',
+    [(728, 289, 18, 21)], kinder=[(750, 320, 18, 9)])

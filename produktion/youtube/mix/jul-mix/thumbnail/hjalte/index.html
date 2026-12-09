@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><title>Miniatyr julmix – hjältebilden</title>
+<style>html, body { margin:0; overflow:hidden; } svg { width:100vw; height:100vh; display:block; }</style></head>
+<body>
+<!-- Hjältebilden till julmixens miniatyr, utan text: grisen, lammet och hunden jublar i tomteluvor framför julgranen i snön.
+     Figurerna: figurer.mjs (riggarnas uttryck.html, jatteglad + hurra). Bakgrunden: assets/bakgrunder/julgranen-ute.
+     Varje figur: [fil, fotens x, fotens y, skala, luva: [x, y, skala, vridning] i figurens 1920-bild]; foten ligger vid (960, 842). -->
+<svg viewBox="0 0 1280 720">
+  <image href="../../../../../../assets/bakgrunder/julgranen-ute/julgranen-ute.jpeg" width="1280" height="720" preserveAspectRatio="xMidYMid slice"/>
+  <g id="f"></g>
+</svg>
+<script>
+const LUVA = '../../../../../../assets/rekvisita/tomteluva/cut/tomteluva.png';
+const FIG = [
+  ['hunden-hugo', 1060, 640, 0.66, [962, 445, 0.32, 10]],
+  ['lammet-ludde', 610, 650, 0.68, [958, 430, 0.32, -10]],
+  ['grisen-greta', 835, 700, 0.86, [958, 425, 0.33, 4]],
+];
+document.getElementById('f').innerHTML = FIG.map(([n, x, y, s, [lx, ly, ls, lr]]) =>
+  `<g transform="translate(${x} ${y}) scale(${s}) translate(-960 -842)">
+     <image href="${n}.png" width="1920" height="1080"/>
+     <image href="${LUVA}" width="1024" height="1024" transform="translate(${lx} ${ly}) rotate(${lr}) scale(${ls}) translate(-450 -840)"/>
+   </g>`).join('');
+</script>
+</body></html>

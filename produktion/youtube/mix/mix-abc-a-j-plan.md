@@ -78,10 +78,24 @@ Sanna 2026-12-08: bygg om mixen med dagens A–J (alla omrenderade 8/12), och l�
    | G | giraff (förslag) | ny bild |
    | H | helikopter (förslag) | bild `helikopter-gul` ✓, ny Short |
    | I | isbjörn (förslag) | ny bild |
-   `MARKE_BOKSTAVER` har bara A–E: F–I behöver banor.
+   `MARKE_BOKSTAVER` har bara A–E: F–I behöver banor. (F–I fanns redan, från 074:s prov.)
+
+   **Gissa-filmerna klara 8/12, godkända av Sanna** (16:9, `render.mjs <mapp> --liggande --mix`: ingen intro-replik och inget "Hej då", kritan poppar fram efter kritsvepet, ingen flagga). Efter sagoraden: bokstavsmärket, bokstavsrösten och Malins rad *"X börjar på X!"* (`bokstav.rad`, `<mapp>/rad.m4a`, bara i `?mix`; D och E har märket bara i mixen, `bokstav.mix`). Shortsen renderas som förut.
+   | Bokstav | Film | Längd |
+   |---|---|---|
+   | A | `produktion/youtube/shorts/gissa/bokstaver/ankunge/ankunge-liggande-mix.mp4` (ny svensk "A!") | 25,5 s |
+   | B | `…/bokstaver/buss/buss-liggande-mix.mp4` (Sanna 9/12, mix-abc-a-d 7:59: badankan liknade ankungen i Gissa A; bussen ur fordon/buss, Malins rad "Buss börjar på B!" i ElevenLabs v4. Badankan kvar i `badanka/`) | – |
+   | C | `…/bokstaver/cykelhjalm/cykelhjalm-liggande-mix.mp4` | 25,5 s |
+   | D | `…/bokstaver/drake-gron/drake-gron-liggande-mix.mp4` (Sanna 8/12: en drake, inte pappersdraken; Flow-bild drake-gron, flyger ut; pappersdraken kvar i `drake/`) | 33,5 s |
+   | E | `…/bokstaver/eka/eka-liggande-mix.mp4` | 26,4 s |
+   | F | `…/bokstaver/fisk/fisk-liggande-mix.mp4` (fisk-orange-v2, simmar ut) | 29,1 s |
+   | G | `…/bokstaver/gurka/gurka-liggande-mix.mp4` (Sanna 8/12: giraff har mjukt G; gurkan från frukt och grönsaker) | 26,2 s |
+   | H | `…/bokstaver/helikopter/helikopter-liggande-mix.mp4` (helikopter-gul, rotorn i kod, lyfter och flyger ut; jämnare teckning och ny H-ton "Hå!" 8/12) | 29,6 s |
+   | I | `…/bokstaver/isbjorn/isbjorn-liggande-mix.mp4` (ny Flow-bild isbjorn-vit, lunkar ut) | 28,6 s |
+   Sammanlagt ca 4 min 12 s. Olivias H-ton (`abc-h-recept-3/x-glad.m4a`) byttes 8/12 till "Hå!" (den gamla i `aldre/ha-fore-8-12/`). F–I ritas på bilden som frukt och grönsaker (`mjuk: true`, konturer i `bokstaver/bilder/konturer.js`, benen i `bilder/benrigg.py`).
 2. **J** klipps som de andra (hej då flyttar till slutet).
 3. **Några bokstavspussel** efter J (format/pussel.md, 5 bitar). Vad pusslen föreställer: se frågan nedan.
-   **Klar och godkänd av Sanna 8/12:** `pussel/pussel-abc-mix.mp4`, **1:58,7** (118,7 s, 1920×1080). Sanna 8/12: nya saker, inget som redan finns i mixen: ambulansen (A), bananen (B), druvorna (D). Bit 2 och 4 tysta (färre kommentarer). Efter svaret landar bokstavsmärket uppe till höger om brickan och säger bokstaven (*"A! A!"*), sedan Malin *"Ambulans börjar på A!"* och saken blir levande. Öppnar med *"Ska vi lägga ett pussel?"*, inget hej då sist. Data i `pussel/pusseldata.py` (`pussel-abc-mix`).
+   **Klar och godkänd av Sanna 8/12 (v2):** `pussel/pussel-abc-mix.mp4`, **1:58,7** (118,7 s, 1920×1080). Sanna 8/12: nya saker, inget som redan finns i mixen: ambulansen (A), bananen (B), delfinen (D) (druvorna bort: man säger vindruvor; den versionen i `pussel/aldre/`). Bit 2 och 4 tysta (färre kommentarer). Efter svaret landar bokstavsmärket uppe till höger om brickan och säger bokstaven (*"A! A!"*), sedan Malin *"Ambulans börjar på A!"* och saken blir levande. Öppnar med *"Ska vi lägga ett pussel?"*, inget hej då sist. Data i `pussel/pusseldata.py` (`pussel-abc-mix`).
 4. **074 A till Ö** sist (hela sången), sedan Malins hej då och prenumerera-kortet. 074 är inte klar (förhandsvisning 8/12); mixen väntar på den.
 
 Ny längd ca 53 min (42 + 9 × 30 s gissa + ca 3 min pussel + 2:46 sång).
@@ -92,3 +106,11 @@ Sångslut ur `LJUD` 8/12 (sista dansljud före hej då; `x-hejda`/`p-hej-da-slut
 
 **Bygget 8/12:** `mix-abc-a-j/satt-ihop.py` är omskrivet. A–J med dagens filmer (längder och sångslut ovan; första bilderna B–J kollade, alla på den tomma klossen). Efter A–I: kritövergång (typ A klotter i bokstavens färg) in i `bokstaver/<ord>/<ord>-liggande-mix.mp4`, filmen till 1,1 s före slutet, sedan klossbytet ut till nästa bokstav. Efter J: kritövergång till `pussel/pussel-abc-mix.mp4`, kritövergång till 074 (`SANG` i skriptet: sätt filmen och `ut` när 074 är klar), prenumerera-kortet. Det som saknas hoppas över. `PROV=1` bygger bara A → ankungen → B till `prov-a-b.mp4`.
 Obs: i E, I och J tonas sången under Malins hej då; klippet vid hej då tar de sista 0,3–0,8 s av uttoningen (som i 5/12-bygget).
+
+## Delat i mixar på ca 20 min (Sanna 2026-12-08: "49 min is a bit too long … maybe 20 min")
+
+Fyra bokstäver per mix (ca 4:30 per bokstav med gissa och klossbyte). `python3 mix-abc-a-j/satt-ihop.py <spann>` bygger `mix-abc-<spann>/`.
+- **Mix 1, A–D:** A–D, gissa A–D, pusslen (ambulansen, bananen, delfinen, alla på A–D) och prenumerera-kortet. Ca 20:05. Byggs 8/12.
+- **Mix 2, E–H:** gissa E–H finns; pusslen enhörningen (E), fåret (F) och hönan (H) i `pussel/pussel-abc-e-h.mp4` (9/12).
+- **Mix 3, I–L:** behöver gissa på J, K, L och pussel. K och L är klara filmer.
+- **Varje mix slutar med 074 A till Ö** (hela sången, Malins hej då, det enda i mixen), sedan prenumerera-kortet (Sanna 9/12: *"incl it and remember this mix structure"*). Sätt `ut` i `SANG` när 074 är klar och bygg om alla mixar. Ca 2:50 längre.

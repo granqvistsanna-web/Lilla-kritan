@@ -130,7 +130,8 @@ const effekt = n => `assets/ljud/effekter/${n}/${n}-1.m4a`;
 //             1024-rutan, lagd på x, y i teckningens ruta i skala); hjulen rullar kring sina vridpunkter (radie i bildens px,
 //             eget per hjul om de är olika stora; hjulBakom: true lägger dem under kroppen); sving: [fil, [x, y]] gungar med liv.del kring sin vridpunkt;
 //             ben: [[[fil, [x, y]], ...], [...]] två benpar i egna bilder (bakom kroppen) som svänger kring sin topp som liv.ben;
-//             oga: [x, y, r, färg?] eller en lista av dem: ritade ögon (i bildens px) som blinkar; bilden görs då utan ögon },
+//             oga: [x, y, r, färg?] eller en lista av dem: ritade ögon (i bildens px) som blinkar; bilden görs då utan ögon;
+//             glans: true ger ögonen en vit prick; ansikte: SVG (nos, mun, kind) i bildens px ovanpå bilden },
 //      lucka: 1–24 – julkalendern (produktion/youtube/shorts/jul/lucka.js, laddad före): Shorten börjar på kalendern, åker in i
 //             dagens lucka och slutar där igen; kalendern har egna repliker i stället för "Gissa teckningen!" och "Hej då!" }
 async function kor(g) {
@@ -254,7 +255,9 @@ async function kor(g) {
   // liv.rotor [x, y, halv bredd] i bildens px: helikopterns huvudrotor från sidan, en grå list som blir smal och bred när den snurrar
   const rotorG = g.liv?.rotor && B && el('rect', { fill: '#8F9198', height: 20, rx: 10 }, bildG);
   const ogon = (B?.oga ? Array.isArray(B.oga[0]) ? B.oga : [B.oga] : []).map(([cx, cy, r, fill = '#2B2523']) =>
-    [r, el('ellipse', { cx, cy, rx: r, ry: r, fill }, bildG)]);
+    [r, el('ellipse', { cx, cy, rx: r, ry: r, fill }, bildG),
+     B.glans && el('circle', { cx: cx + r * 0.3, cy: cy - r * 0.35, r: r * 0.3, fill: '#fff' }, bildG)]);   // glans: vit prick i ögat, borta när det blinkar
+  if (B?.ansikte) bildG.insertAdjacentHTML('beforeend', B.ansikte);   // ansikte: nos, mun, kind (SVG i bildens 1024-ruta), ovanpå bilden
   let skugga;   // mjuk: en svag skugga på papperet under saken, från svaret
   if (g.mjuk) {
     defs.insertAdjacentHTML('beforeend', '<radialGradient id="markskugga"><stop stop-color="#5B4A36" stop-opacity=".26"/><stop offset="1" stop-color="#5B4A36" stop-opacity="0"/></radialGradient>');
@@ -510,7 +513,7 @@ async function kor(g) {
         const w = hw * Math.max(0.08, Math.abs(Math.cos(v)));
         rotorG.setAttribute('x', (rx - w).toFixed(1)); rotorG.setAttribute('y', ry - 10); rotorG.setAttribute('width', (2 * w).toFixed(1));
       }
-      for (const [r, e] of ogon) e.setAttribute('ry', (r * Math.max(0.12, slut)).toFixed(1));   // blinkar var tredje sekund (0,15 s)
+      for (const [r, e, gl] of ogon) { e.setAttribute('ry', (r * Math.max(0.12, slut)).toFixed(1)); gl?.setAttribute('opacity', slut > 0.6 ? 1 : 0); }   // blinkar var tredje sekund (0,15 s)
       for (const [[x, y], fil, r, im] of bildHjul) im.setAttribute('transform',
         `rotate(${(fil === B.sving?.[0] ? L.sving ?? 0 : L.dx / r * 180 / Math.PI).toFixed(1)} ${x} ${y})`);
     }

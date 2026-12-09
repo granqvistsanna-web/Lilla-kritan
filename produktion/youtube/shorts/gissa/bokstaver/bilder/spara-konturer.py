@@ -25,6 +25,7 @@ BILDER = {
     'helikopter': 'assets/rekvisita/helikopter-gul/cut/helikopter-gul.png',
     'giraff': 'assets/rekvisita/giraff-gul/cut/giraff-gul-hel.png',
     'isbjorn': 'assets/rekvisita/isbjorn-vit/cut/isbjorn-vit-hel.png',
+    'drake-gron': 'assets/rekvisita/drake-gron/cut/drake-gron.png',
 }
 GIRAFF_KANT, GIRAFF_BEN = 1345, [(695, 842), (842, 1005), (1115, 1264), (1264, 1410)]
 ISBJORN_KANT, ISBJORN_BEN = 1225, [(400, 968), (1035, 1590)]   # isbjörnens bortre och närmre ben går i ett: två benbitar
@@ -45,13 +46,24 @@ for namn, fil in BILDER.items():
         extra['ranker'] = kontur(alfa & (S < 120) & cv2.erode(kropp.astype('uint8'), np.ones((15, 15), np.uint8)).astype(bool))
     elif namn == 'helikopter':
         gra = alfa & (S < 50)
-        masker = {'kropp': alfa & (S > 100), 'fot': gra & (V < 130) & (y < 320), 'propeller': gra & (x < 150), 'medar': gra & (y > 740)}
+        slat = lambda m, sig: cv2.GaussianBlur(m.astype(np.float32), (0, 0), sig) > 0.5   # krithårens fransar bort (Sanna 8/12: jämnare teckning)
+        masker = {'kropp': slat(cv2.morphologyEx((alfa & (S > 100)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((15, 15), np.uint8)), 9), 'fot': gra & (V < 130) & (y < 320), 'propeller': slat(gra & (x < 150), 5), 'medar': gra & (y > 740)}
     elif namn == 'giraff':   # benen och kroppen delas vid KANT (benriggen i benrigg.py använder samma tal)
         sil = alfa & ((S > 40) | (V < 200)); KANT = GIRAFF_KANT
         hals = sil & (x > 1100) & (y < 860 + (x - 1100) * 0.55)   # snett över halsens rot, så att den möter kroppen mjukt
         masker = {'kropp': sil & (x >= 650) & ~hals, 'svans': sil & (x < 650) & (y > 1000), 'hals': hals}
         orange = sil & (H < 16) & (S > 120) & (V > 150)
         for grupp, m in (('flack', orange & (y > 500) & (y < 1500)), ('hov', orange & (y >= 1500)), ('horn', orange & (y < 300))):
+            for i, bit in enumerate(sorted(bitar(m, 1500), key=lambda b: np.nonzero(b)[1].mean())): masker[f'{grupp}{i + 1}'] = bit
+    elif namn == 'drake-gron':   # D (Sanna 8/12: en drake, inte pappersdraken): grön kropp, gul mage, orange vinge, taggar och horn
+        rund = lambda m, k: cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))) > 0
+        ora = farg & (H < 20); gron = farg & (H >= 28); gul = farg & (H >= 20) & (H < 28)
+        storst = max(bitar(ora), key=lambda m: m.sum())   # vingen, med ryggtaggarna som rör vid den
+        karna = storst & ((y < 880) | (x > 950))
+        vinge = fylld(cv2.morphologyEx(cv2.dilate(karna.astype(np.uint8), np.ones((25, 25), np.uint8)), cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8)) > 0) & farg
+        horn = ora & (y < 440) & (x > 1340)
+        masker = {'kropp': fylld(rund(gron | gul, 41) & ~vinge), 'vinge': fylld(vinge)}
+        for grupp, m in (('mage', rund(gul, 15)), ('tagg', ora & ~vinge & ~horn), ('horn', horn)):
             for i, bit in enumerate(sorted(bitar(m, 1500), key=lambda b: np.nonzero(b)[1].mean())): masker[f'{grupp}{i + 1}'] = bit
     else:   # isbjörnen
         sil = alfa & ((S > 12) | (V < 245)); KANT = ISBJORN_KANT
