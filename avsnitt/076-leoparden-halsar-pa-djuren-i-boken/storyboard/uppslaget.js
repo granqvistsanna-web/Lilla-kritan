@@ -181,7 +181,7 @@ export async function byggUppslaget(scen) {
     pinne: () => [v3(-0.06, 0.3, 0.95), v3(-0.06, 0.19, 0.15), 30],
     nara3: () => [v3(-0.1, 0.33, 0.75), v3(-0.1, 0.27, 0.2), 28],
     kast: () => [v3(0.1, 0.4, 1.4), v3(0.1, 0.24, -0.02), 30],
-    trag: () => [v3(-0.42, 0.34, 1.05), v3(-0.42, 0.18, 0.0), 30],
+    trag: () => [v3(-0.48, 0.34, 1.05), v3(-0.48, 0.18, 0.0), 30],   // fix 8: dammen 0,1 åt vänster
     stall4: () => [v3(sx, 0.42, 1.0), v3(sx, 0.28, sz), 30],
     hast: () => [v3(-0.2, 0.36, 1.25), v3(-0.2, 0.22, -0.05), 30],
     asna: () => [v3(dorrX(STALL4, 800) + 0.05, 0.3, 0.7), v3(dorrX(STALL4, 800) + 0.05, 0.2, -0.2), 30],
@@ -189,8 +189,13 @@ export async function byggUppslaget(scen) {
     leo4: () => [v3(0.6, 0.32, 1.0), v3(0.6, 0.2, 0.1), 30],
     ho: () => [v3(0.72, 0.36, 1.05), v3(0.72, 0.18, -0.05), 30],
     'hej-stall': () => [v3(sx, 0.48, 1.3), v3(sx, 0.3, sz), 30],
-    'hej-hast-asna': () => [v3(-0.1, 0.34, 1.15), v3(-0.1, 0.2, 0.0), 30],
-    'hej-hund': () => [v3(0.0, 0.29, 0.85), v3(0.0, 0.19, 0.15), 30],
+    'hej-hast-asna': () => [v3(0.6, 0.36, 1.35), v3(0.6, 0.21, 0.0), 30],   // fix 8: åsnan vid korgen, hästen vid höet
+    'hej-hund': () => [v3(-0.2, 0.29, 0.85), v3(-0.2, 0.19, 0.15), 30],
+    // fix 8: hästen och åsnan (rader.mjs P4)
+    mata: () => [v3(0.3, 0.34, 1.2), v3(0.3, 0.21, 0.1), 30],
+    asnaUt: () => [v3(-0.5, 0.34, 1.15), v3(-0.5, 0.2, -0.05), 30],
+    hastHo: () => [v3(0.85, 0.36, 1.25), v3(0.85, 0.22, -0.03), 30],
+    hastSpring: () => [v3(0.85, 0.42, 1.55), v3(0.85, 0.23, -0.05), 30],
     'hej-katter': () => [v3(-0.75, 0.3, 1.0), v3(-0.75, 0.15, 0.25), 30],
   };
   return { HIMMELTEX: bredare(HIMMEL, 1.5), SOLMOLN, insida, satt, kort, platt, pa, BAK, UPP, STALL_1, STALLKONT, LAD_1, LAD_2, KOJA, LUCKOR, STALL_4, STALLOPPEN, DORR, ASNAHUVUD, FIG, PINNKONTUR, PINNE, STANK, VY };

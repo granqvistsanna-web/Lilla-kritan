@@ -2,7 +2,7 @@
 
 En stillbild per rad i [`manus.md`](../manus.md) (raderna 01–44 med Malins tagning 2, 48 repliker), med de fyra uppslagen och de tre sidvändningarna. Bilderna är ritade i three.js-boken av `bygg.mjs` (scen.js, uppslaget.js, kopior av 075:s). Leoparden är v2 i bondgårdskläderna som platt kort; djuren är platta kort ur de godkända versionerna i `grind2/djur-kod/` (katten vy 6, kattungarna vy 7, hunden vy 5, åsnan vy 4, hästen `hast-lammet.html`), tagna med `kort.mjs` och beskurna med `kort-beskar.py` till `kort/`. Riggarna kommer i grind 6. Animatiken: [`animatik.mp4`](animatik.mp4), kontaktarket: [`kontaktark.jpg`](kontaktark.jpg), sidan: [`index.html`](index.html).
 
-**Längd:** 3:59.0 utan outro (ingen logga) (räknat av bygg.mjs ur raderna).
+**Längd:** 3:44.7 utan outro (ingen logga) (räknat av bygg.mjs ur raderna).
 
 **Ändrat mot manusets radtabell (tagning 2):** *"En bok!"* (01) och *"Titta, en bondgård!"* (02) när uppslaget står uppe; Malin säger vad som finns på varje nytt uppslag i sidvändningen (10, 19, 30); djurets ljud **före** *"Hör du?"* (som 075 fix 7); *"Vill du leka, hunden?"* (rad 18a, hunden svarar *vov*) före *"Men vi har inget att leka med."*; *"Åh, vad söta!"* efter kattungarna (rad 14b); *"En gång till!"* före andra kastet; *"Kasta … hämta!"* vid alla tre kasten; *"Titta, alla djuren!"* (rad 39b, djuren hoppar ett i taget med sitt ljud) före sommardagen. Repliken *"Kom, vi går till nästa djur!"* och leopardens vink ligger i sidvändningen v2 (förut rad 16), *"Kom, hunden! Vi går till stallet."* i v3 (förut rad 25).
 
@@ -49,13 +49,11 @@ En stillbild per rad i [`manus.md`](../manus.md) (raderna 01–44 med Malins tag
 | [34](frames/34.jpg) | 3:03.6 | 5.5 s | Uppslag 4, katterna vid staketet | *"Titta, katten och kattungarna kom också!"* (3:05.4) | Katten och kattungarna går in från vänster längs staketet och sätter sig och tittar **först** | mjau-gullig, pip-mjau |
 | [39b](frames/39b.jpg) | 3:09.1 | 7.3 s | Uppslag 4, helbild | *"Titta, alla djuren!"* (3:09.5) | Alla djuren i hagen. Ett i taget gör ett litet glatt hopp och säger sitt ljud: hästen, åsnan, hunden, katten, kattungarna | gnagg, i-a, vov, mjau, pip-mjau |
 | [35](frames/35.jpg) | 3:16.4 | 3.9 s | Uppslag 4, helbild | *"Åh, vilken härlig sommardag!"* (3:16.8) | Alla djuren och leoparden, solen och stallet | – |
-| [36](frames/36.jpg) | 3:20.3 | 6.2 s | Uppslag 4, leoparden, halvbild | *"Vad sa du, leoparden? Ska du vila i höet nu?"* (3:21.3) | Leoparden gäspar vid staketet **först**. *Pausen:* nick, spinn | spinn-gullig-5b |
-| [37](frames/37.jpg) | 3:26.4 | 8.1 s | Uppslag 4, höstacken | *"Ja, vad skönt!"* (3:31.8) | Leoparden går till höstacken, sätter sig, lutar sig och lägger sig på sidan mot höet, halvslutna och sedan slutna ögon, andas och spinner, **sedan** Malin | prassel-ho, spinn |
-| [38](frames/38.jpg) | 3:34.5 | 2.3 s | Uppslag 4, kameran glider ut | *"Då säger vi hej då."* (3:34.9) | Kameran glider ut till hela uppslaget | – |
-| [39](frames/39.jpg) | 3:36.9 | 2.0 s | Uppslag 4, stallet | *"Hej då, stallet!"* (3:37.2) | Stallet, hästskon glimtar | glimt |
-| [40](frames/40.jpg) | 3:38.8 | 3.1 s | Uppslag 4, hästen och åsnan | *"Hej då, hästen! Hej då, åsnan!"* (3:39.1) | Hästen och åsnan, var sin nick | gnagg, i-a-hejda-1 |
-| [41](frames/41.jpg) | 3:42.0 | 2.0 s | Uppslag 4, hunden | *"Hej då, hunden!"* (3:42.3) | Hunden viftar | vov-hejda |
-| [42](frames/42.jpg) | 3:44.0 | 3.3 s | Uppslag 4, katten och kattungarna | *"Hej då, katten! Hej då, kattungarna!"* (3:44.3) | Katten och kattungarna, var sin nick | mjau-gullig, pip-mjau |
-| [43](frames/43.jpg) | 3:47.3 | 3.9 s | Uppslag 4, leoparden i höet, halvbild | *"Och hej då, leoparden! Vi ses!"* (3:47.9) | Leoparden sätter sig upp i höet och vinkar | prassel-ho, spinn-gullig-7 |
-| [44](frames/44.jpg) | 3:51.2 | 7.8 s | Kameran glider ut, boken stängs, leoparden vinkar framför boken | – | Korten fälls ner, pärmen slår igen, kameran sänks till bordet, leoparden skuttar in framför boken och vinkar, kritirisen sluter sig runt henne | prassel-tyg, landa-mjuk, hopp-mjuk × 3, spinn-gullig-7, musik E |
+| [38](frames/38.jpg) | 3:20.3 | 2.3 s | Uppslag 4, kameran glider ut | *"Då säger vi hej då."* (3:20.7) | Kameran glider ut till hela uppslaget | – |
+| [39](frames/39.jpg) | 3:22.6 | 2.0 s | Uppslag 4, stallet | *"Hej då, stallet!"* (3:22.9) | Stallet, hästskon glimtar | glimt |
+| [40](frames/40.jpg) | 3:24.6 | 3.1 s | Uppslag 4, hästen och åsnan | *"Hej då, hästen! Hej då, åsnan!"* (3:24.9) | Hästen och åsnan, var sin nick | gnagg, i-a-hejda-1 |
+| [41](frames/41.jpg) | 3:27.7 | 2.0 s | Uppslag 4, hunden | *"Hej då, hunden!"* (3:28.0) | Hunden viftar | vov-hejda |
+| [42](frames/42.jpg) | 3:29.7 | 3.3 s | Uppslag 4, katten och kattungarna | *"Hej då, katten! Hej då, kattungarna!"* (3:30.0) | Katten och kattungarna, var sin nick | mjau-gullig, pip-mjau |
+| [43](frames/43.jpg) | 3:33.0 | 3.9 s | Uppslag 4, leoparden, halvbild | *"Och hej då, leoparden! Vi ses!"* (3:33.6) | Leoparden står kvar vid staketet och vinkar hej då (Sanna 2026-12-09: inget liggande i höet) | spinn-gullig-7 |
+| [44](frames/44.jpg) | 3:37.0 | 7.8 s | Kameran glider ut, boken stängs, leoparden vinkar framför boken | – | Korten fälls ner, pärmen slår igen, kameran sänks till bordet, leoparden skuttar in framför boken och vinkar, kritirisen sluter sig runt henne | prassel-tyg, landa-mjuk, hopp-mjuk × 3, spinn-gullig-7, musik E |
 <!-- /tabell -->

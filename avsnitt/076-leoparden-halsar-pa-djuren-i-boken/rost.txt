@@ -32,7 +32,6 @@
 32-hej-hasten  [happy] En häst! Hej, hästen!
 33-dar-ar-asnan  [surprised] Oj! Där är åsnan!
 34-asnan-komma-ut  [curious] Vill åsnan inte komma ut?
-35-hunden-hjalpte  [happy] Hunden hjälpte till! Hej, åsnan!
 36-vill-du-springa  [curious] Vill du springa, hästen?
 37-klippeti-klopp  [playful] Klippeti-klopp, klippeti-klopp!
 38-katterna-kom  [happy] Titta, katten och kattungarna kom också!
@@ -54,3 +53,6 @@
 54-en-till-sju  [happy] En. Två. Tre. Fyra. Fem. Sex. Sju!
 55-sju-djur  [happy] Sju djur!
 08b-saga-hej-djuren  [curious] Ska du säga hej till djuren, leoparden?
+56-hunden-kan-hjalpa  [happy] Hunden kan hjälpa till!
+57-dar-kommer-asnan  [happy] Där kommer åsnan! Hej, åsnan!
+58-hasten-springer  [happy] Titta, hästen springer!
