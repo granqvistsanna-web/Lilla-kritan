@@ -1,0 +1,11 @@
+08-halsa-pa-djuren  [curious] Ska du hälsa på djuren, leoparden?
+10-stor-lada  [happy] Titta, en stor lada!
+12-vem-bor-i-ladan  [curious] Vem bor i ladan?
+49-vem-ar-det  [curious] Vem är det?
+50-korg-morotter  [happy] Titta, en korg med morötter!
+51-varsagod-hast-asna  [warm] Varsågod, hästen! Varsågod, åsnan!
+52-mums  [happy] Mums, vad gott!
+53-ska-vi-rakna  [curious] Ska vi räkna djuren?
+54-en-till-sju  [happy] En. Två. Tre. Fyra. Fem. Sex. Sju!
+55-sju-djur  [happy] Sju djur!
+08b-saga-hej-djuren  [curious] Ska du säga hej till djuren, leoparden?

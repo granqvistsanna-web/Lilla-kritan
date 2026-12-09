@@ -13,7 +13,7 @@ export const BOK = 1.3, MW = 2.26 * BOK, MD = 1.5 * BOK;
 // till höger på gården (1) och stor till höger vid knuten (2); hundkojan till höger på gräsplanen (3)
 export const STALL1 = [-0.22, -0.42, 0.5], LAD1 = [0.62, -0.42, 0.55], LAD2 = [0.66, -0.3, 1.0], KOJA3 = [0.78, -0.2, 0.42], STALL4 = [-0.62, -0.32, 0.75];   // 0,75 (förut 0,6): hästen (0,38) ska rymmas i dörren (grind 6a)
 // djurens höjd i världen (Sanna 2026-12-08: "dog should be much smaller and horse bigger"), riggarna har ingen egen höjd
-export const DJUR = { katt: 0.19, ku1: 0.11, ku2: 0.11, ku3: 0.11, hund: 0.16, asna: 0.27, hast: 0.38 };
+export const DJUR = { katt: 0.19, ku1: 0.11, ku2: 0.11, ku3: 0.11, hund: 0.145, asna: 0.3, hast: 0.42 };   // fix 7 (Sanna 9/12 "make dog smaller or donkey + horse larger"): hunden 0,16 → 0,145, åsnan 0,27 → 0,3, hästen 0,38 → 0,42 (dörrhålet 0,43)
 const DJURBILD = { katt: 'katt', ku1: 'kattunge-orange', ku2: 'kattunge-gra', ku3: 'kattunge-svartvit', hund: 'hund', asna: 'asna', hast: 'hast' };
 export const LEOH = 0.34, LEO1 = [-0.02, 0.2];
 export const LAYOUT = await fetch(new URL('./uppslag-layout.json', import.meta.url)).then(r => r.json());

@@ -256,3 +256,21 @@ Två riktiga åsnor från Openverse (CC0) ligger i `produktion/ljud-original/eff
 2. **Fem nya djur eller färre:** åsnan kunde strykas (hunden hjälper då hästen ut i stället), då blir det fyra. (Behåll åsnan, den sura *i-a* och hunden som hjälper är filmens lilla problem.)
 3. **Hundkojan:** en gissning till (*"Vem bor i hundkojan?"*) ger fem gisspauser och avslöjar svaret i ordet. (Ingen gissning, hunden tittar ut direkt.)
 4. **Kattungarna i 077:** samma tre ungar dricker mjölk i nästa bok, så de görs en gång här.
+
+
+## Fix 7 (Sanna 2026-12-09, feedback på 6b)
+- 0:28 "hälsa på" ny tagning (fix 7, tagning 2; alternativet "Ska du säga hej till djuren" ligger i röstbanken som 08b); kameran åker rakt in i stället för i sidled, så att leoparden inte ser ut att glida.
+- 0:42 *lada* i stället för ladugård (rad 10 och 12, nya repliker).
+- 0:46 nytt kattungemjau ur ElevenLabs SFX (`assets/ljud/effekter/kattunge-mjau/`, prompter i `produktion/ljud-original/effekter/kattunge-mjau/`), i rad 10, 13 och räkningen.
+- 1:11 kattungen sitter lägre på svansen.
+- 1:27 hunden skäller två gånger inne i kojan, tittar ut, skäller, kommer ut sedan; en röd vattenskål vid kojan.
+- 1:34 bara skall (vov-ja-4 i stället för vov-pip).
+- 1:44 hunden nosar i gräset och flämtar sedan med tungan ute (rad 20–22).
+- 2:05–2:07 en liten damm i stället för tråget; pinnen flyter, ringar på vattnet, hunden står på stranden.
+- 2:15 inga djur syns utanför boken (katterna väntade till vänster om boken under sidvändningen).
+- 2:19 figurerna går in långsammare (ING 2,2 → 3,2 s). 2:37 hästen går ut långsammare (0,8 → 1,7 s).
+- 2:42 åsnan: dörren vickar, *"Vem är det?"*, paus, sedan öppnas dörren.
+- 2:51 hunden 0,145, åsnan 0,3, hästen 0,42.
+- 3:02 inget "Klippeti-klopp" (varvet är kvar).
+- 3:08 ny rad 34m: leoparden tar morötter ur en korg och matar hästen och åsnan (*"Titta, en korg med morötter!"*, *"Varsågod, hästen!"*, *"Varsågod, åsnan!"*, *"Mums, vad gott!"*).
+- 3:14 räkningen: *"Ska vi räkna djuren?"*, alla sju djuren hoppar på sitt tal med en siffra (1–7), *"Sju djur!"*. Siffran 6 är ny i `verktyg/klistermarke.js`.

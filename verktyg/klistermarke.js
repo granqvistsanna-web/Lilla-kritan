@@ -35,6 +35,7 @@ const MARKE_SIFFROR = {   // samma banor som 063 och 065, i en 100 × 140-ruta; 
   3: { drag: ['M22 26 C44 4 90 12 82 44 C77 64 52 68 44 68 C62 68 92 76 86 102 C80 136 30 136 16 112'], mitt: 53 },
   4: { drag: ['M62 14 L16 92 L88 92', 'M64 52 L64 130'], mitt: 52 },   // räkna-shorten Snögubbens knappar, 2026-12-05 (inte godkänd än)
   5: { drag: ['M80 16 L34 16 L27 64 C46 50 88 56 86 94 C84 134 34 138 16 112'], mitt: 51 },   // räkna-shorten Snögubbens knappar, 2026-12-05 (inte godkänd än)
+  6: { drag: ['M74 16 C40 20 18 60 20 96 C22 126 44 134 58 132 C80 130 88 110 86 94 C84 74 66 64 50 66 C34 68 22 82 20 96'], mitt: 53 },   // 076 räkna djuren, 2026-12-09 (inte godkänd än)
   7: { drag: ['M18 18 L84 16 C66 48 52 88 42 128'], mitt: 51 },   // format/rakna.md, prov 2026-12-05 (inte godkänd än)
 };
 
