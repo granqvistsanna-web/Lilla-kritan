@@ -19951,9 +19951,10 @@
   "sec": 31,
   "tags": [],
   "note": "less butterlies",
-  "fixed": false,
+  "fixed": true,
   "at": 1796849060392,
-  "render": "2026-12-09 20:57 (förhandsvisning 12: fix 12 (topp 7 + alla QA-förslag))"
+  "render": "2026-12-09 20:57 (förhandsvisning 12: fix 12 (topp 7 + alla QA-förslag))",
+  "fixedAt": 1796856476977
  },
  "8km63kj83jmxglk7wl": {
   "ep": "076",
