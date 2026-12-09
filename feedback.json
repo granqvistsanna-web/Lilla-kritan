@@ -20072,8 +20072,9 @@
   "sec": 297,
   "tags": [],
   "note": "maybe something like, vad kul det var att hälsa pådjuren. det får vi göra om snartmen nu är det dags att säga hejdå hejdå djuren osv",
-  "fixed": false,
+  "fixed": true,
   "at": 1796849380702,
-  "render": "2026-12-09 20:57 (förhandsvisning 12: fix 12 (topp 7 + alla QA-förslag))"
+  "render": "2026-12-09 20:57 (förhandsvisning 12: fix 12 (topp 7 + alla QA-förslag))",
+  "fixedAt": 1796856510408
  }
 }
