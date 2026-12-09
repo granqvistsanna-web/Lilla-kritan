@@ -19940,9 +19940,10 @@
   "sec": 11,
   "tags": [],
   "note": "make butterfly fly in to guide the eye and then maybe land and fence so its a bit more subtle in bg",
-  "fixed": false,
+  "fixed": true,
   "at": 1796849030850,
-  "render": "2026-12-09 20:57 (förhandsvisning 12: fix 12 (topp 7 + alla QA-förslag))"
+  "render": "2026-12-09 20:57 (förhandsvisning 12: fix 12 (topp 7 + alla QA-förslag))",
+  "fixedAt": 1796856473796
  },
  "77v96j9lcjmxgljcbs": {
   "ep": "076",
