@@ -1956,8 +1956,9 @@
   "duration": 266.7,
   "rendered": "2026-12-06 21:16 (Omrenderad från dagens kod: utan J, j, juice, ny mur och disco på instrumentalen, ingen gul blixt före discot)",
   "file": "produktion/youtube/alfabet/abc-f-recept-3/abc-f-recept-3.mp4",
-  "status": "granska",
-  "name": "Kritans ABC F (recept 3) – fjärilen flyger ikapp"
+  "status": "klar",
+  "name": "Kritans ABC F (recept 3) – fjärilen flyger ikapp",
+  "approved": 1796829246541
  },
  "GA-sol": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/GA-sol-1128-1833.mp4",
@@ -2323,24 +2324,27 @@
   "duration": 286.8,
   "rendered": "2026-12-08 17:14 (ny sång säger-h)",
   "file": "produktion/youtube/alfabet/abc-h-recept-3/abc-h-recept-3.mp4",
-  "status": "granska",
-  "name": "Kritans ABC H – Hunden får en hatt"
+  "status": "klar",
+  "name": "Kritans ABC H – Hunden får en hatt",
+  "approved": 1796829246541
  },
  "ABC-i3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-i3-1208-1714.mp4",
   "duration": 264.6,
   "rendered": "2026-12-08 17:14 (ny sång säger-i)",
   "file": "produktion/youtube/alfabet/abc-i-recept-3/abc-i-recept-3.mp4",
-  "status": "granska",
-  "name": "igelkott-armar"
+  "status": "klar",
+  "name": "igelkott-armar",
+  "approved": 1796829246541
  },
  "ABC-j3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-j3-1208-1718.mp4",
   "duration": 295.6,
   "rendered": "2026-12-08 17:18 (ny sång säger-j)",
   "file": "produktion/youtube/alfabet/abc-j-recept-3/abc-j-recept-3.mp4",
-  "status": "granska",
-  "name": "Kritans ABC J – Jordgubben fryser"
+  "status": "klar",
+  "name": "Kritans ABC J – Jordgubben fryser",
+  "approved": 1796829246541
  },
  "067": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/067-1202-0743.mp4",
@@ -3286,7 +3290,7 @@
  },
  "052-en": {
   "name": "Zebran klär på sig (engelska)",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-kritan-ritar",
@@ -3539,7 +3543,8 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/052-en-1204-2350.mp4",
   "duration": 283.1,
   "rendered": "2026-12-04 23:50 (zebrans svar, engelskt no, öronen)",
-  "file": "avsnitt/052-zebran-klar-pa-sig/film/avsnitt-052-en.mp4"
+  "file": "avsnitt/052-zebran-klar-pa-sig/film/avsnitt-052-en.mp4",
+  "approved": 1796829246541
  },
  "057-en": {
   "name": "Katten tvättar händerna (engelska)",
@@ -5080,7 +5085,7 @@
  },
  "023-en": {
   "name": "Björnen tvättar händerna (engelska)",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-kritan-ritar",
@@ -5253,11 +5258,12 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/023-en-1205-0940.mp4",
   "duration": 226.3,
   "rendered": "2026-12-05 09:40 (lägre toppar)",
-  "file": "film/avsnitt-023-en.mp4"
+  "file": "film/avsnitt-023-en.mp4",
+  "approved": 1796829246541
  },
  "020-en": {
   "name": "Grisen badar (engelska)",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-kritan-ritar",
@@ -5435,7 +5441,8 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/020-en-1205-0037.mp4",
   "duration": 278.1,
   "rendered": "2026-12-05 00:37 (slutrendering, nytt intro)",
-  "file": "avsnitt/020-grisen-badar/film/avsnitt-020-en.mp4"
+  "file": "avsnitt/020-grisen-badar/film/avsnitt-020-en.mp4",
+  "approved": 1796829246541
  },
  "065-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/065-en-1205-0030.mp4",
@@ -7907,8 +7914,9 @@
   "duration": 151.0,
   "rendered": "2026-12-05 12:54 (titeln i introt: Brush Your Teeth on the Farm)",
   "file": "avsnitt/031-borsta-borsta-bondgarden/film/avsnitt-031-en-grovklipp.mp4",
-  "status": "granska",
-  "name": "031 Brush Your Teeth on the Farm (EN, förhandsvisning)"
+  "status": "klar",
+  "name": "031 Brush Your Teeth on the Farm (EN, förhandsvisning)",
+  "approved": 1796829246541
  },
  "gissa-gris-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-gris-en-1205-1248.mp4",
@@ -8099,8 +8107,9 @@
   "duration": 149.6,
   "rendered": "2026-12-08 18:11 (slutet tajmat till rösten: Å ä ö, Nu har vi sjungit, Bra jobbat (--snabb))",
   "file": "avsnitt/074-a-till-o/scener/bilen/bilen.mp4",
-  "status": "granska",
-  "name": "farger"
+  "status": "klar",
+  "name": "farger",
+  "approved": 1796829246541
  },
  "072-en": {
   "name": "072 Kaninen och isen i boken (engelska)",
@@ -10187,7 +10196,7 @@
  },
  "ABC-e3-en": {
   "name": "Kritans ABC: E (kompisen vill leka) (engelska)",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "p-hej-hej",
@@ -10479,11 +10488,12 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-e3-en-1206-2244.mp4",
   "duration": 272.8,
   "rendered": "2026-12-06 22:44 (recept 3: ny mur (kritan släpper ner katten), discot på instrumentalen i en bild, nya danssteg)",
-  "file": "produktion/youtube/alfabet/abc-e-recept-3/abc-e-recept-3-en.mp4"
+  "file": "produktion/youtube/alfabet/abc-e-recept-3/abc-e-recept-3-en.mp4",
+  "approved": 1796829246541
  },
  "ABC-c3-en": {
   "name": "Kritans ABC: C (citronen vill cykla) (engelska)",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "p-hej-hej",
@@ -10770,39 +10780,44 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-c3-en-1206-2327.mp4",
   "duration": 267.5,
   "rendered": "2026-12-06 23:28 (recept 3: kritan släpper ner bollen, discot på instrumentalen)",
-  "file": "produktion/youtube/alfabet/abc-c-recept-3/abc-c-recept-3-en.mp4"
+  "file": "produktion/youtube/alfabet/abc-c-recept-3/abc-c-recept-3-en.mp4",
+  "approved": 1796829246541
  },
  "ABC-l3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-l3-1206-2017.mp4",
   "duration": 282.8,
   "rendered": "2026-12-06 20:17 (Omrenderad från dagens kod: utan J, j, juice, ny mur och disco på instrumentalen, ingen gul blixt före discot (den förra uppladdningen hade trasig bild))",
   "file": "produktion/youtube/alfabet/abc-l-recept-3/abc-l-recept-3.mp4",
-  "status": "granska",
-  "name": "Kritans ABC L – Lammet leker tittut"
+  "status": "klar",
+  "name": "Kritans ABC L – Lammet leker tittut",
+  "approved": 1796829246541
  },
  "ABC-k3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-k3-1206-2016.mp4",
   "duration": 272.4,
   "rendered": "2026-12-06 20:17 (Omrenderad från dagens kod: utan J, j, juice, ny mur och disco på instrumentalen, ingen gul blixt före discot (den förra uppladdningen hade trasig bild))",
   "file": "produktion/youtube/alfabet/abc-k-recept-3/abc-k-recept-3.mp4",
-  "status": "granska",
-  "name": "Kritans ABC K – Kaninen har kalas"
+  "status": "klar",
+  "name": "Kritans ABC K – Kaninen har kalas",
+  "approved": 1796829246541
  },
  "ABC-m3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-m3-1206-2017.mp4",
   "duration": 274.0,
   "rendered": "2026-12-06 20:17 (Omrenderad från dagens kod: utan J, j, juice, ny mur och disco på instrumentalen, ingen gul blixt före discot (den förra uppladdningen hade trasig bild))",
   "file": "produktion/youtube/alfabet/abc-m-recept-3/abc-m-recept-3.mp4",
-  "status": "granska",
-  "name": "Kritans ABC: M (recept 3)"
+  "status": "klar",
+  "name": "Kritans ABC: M (recept 3)",
+  "approved": 1796829246541
  },
  "ABC-n3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-n3-1206-2017.mp4",
   "duration": 267.3,
   "rendered": "2026-12-06 20:18 (Omrenderad från dagens kod: utan J, j, juice, ny mur och disco på instrumentalen, ingen gul blixt före discot (den förra uppladdningen hade trasig bild))",
   "file": "produktion/youtube/alfabet/abc-n-recept-3/abc-n-recept-3.mp4",
-  "status": "granska",
-  "name": "Kritans ABC – N, recept 3"
+  "status": "klar",
+  "name": "Kritans ABC – N, recept 3",
+  "approved": 1796829246541
  },
  "ABC-o3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-o3-1206-2018.mp4",
@@ -10820,8 +10835,9 @@
   "duration": 263.0,
   "rendered": "2026-12-06 20:18 (Omrenderad från dagens kod: utan J, j, juice, ny mur och disco på instrumentalen, ingen gul blixt före discot (den förra uppladdningen hade trasig bild))",
   "file": "produktion/youtube/alfabet/abc-p-recept-3/abc-p-recept-3.mp4",
-  "status": "granska",
-  "name": "Kritans ABC P (recept 3): Pandan i regnet"
+  "status": "klar",
+  "name": "Kritans ABC P (recept 3): Pandan i regnet",
+  "approved": 1796829246541
  },
  "041-en": {
   "name": "041 EN: Bunny's Warm Bath",
@@ -12913,8 +12929,9 @@
   "duration": 165.9,
   "rendered": "2026-12-08 18:04 (färgrik regnbåge, slutet tajmat till rösten (--snabb))",
   "file": "avsnitt/074-a-till-o/film/avsnitt-074-farger-forhandsvisning.mp4",
-  "status": "granska",
-  "name": "074 A till Ö (färg, bara bokstaven)"
+  "status": "klar",
+  "name": "074 A till Ö (färg, bara bokstaven)",
+  "approved": 1796829246541
  },
  "011-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/011-en-1206-1919.mp4",
@@ -12991,21 +13008,23 @@
   "duration": 275.9,
   "rendered": "2026-12-06 23:24 (English F (Tiny Crayon TV), recipe 3, --snabb preview. Words: firefly, finch, flag (butterfly and bird don't start with F). The firefly is a new EN-only Flow picture on Fia's rig, with a soft glow that pulses. Shanny narrates, Clara does 'Eff!'. Disco on the instrumental, same timing as Swedish.)",
   "file": "produktion/youtube/alfabet/abc-f-recept-3/abc-f-recept-3-en.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1796829246541
  },
  "ABC-h3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-h3-en-1206-2324.mp4",
   "duration": 304.1,
   "rendered": "2026-12-06 23:24 (English H (Tiny Crayon TV): horse, hat, honeybee; the pig is the odd one. The dog is the horse Hulda (existing v2 figure, rig ported from the dog). Shanny narrates, Clara says Aitch. Quick preview (--snabb).)",
   "file": "produktion/youtube/alfabet/abc-h-recept-3/abc-h-recept-3-en.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1796829246541
  },
  "ABC-g3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-g3-en-1206-2325.mp4",
   "duration": 288.5,
   "rendered": "2026-12-06 23:25 (English G: the pig isn't a G word in English, so the frog is now a grasshopper (new Flow picture), the ice cream is now grapes (they munch), and the pig hides in a gift (pig's block). Wall: Gift, grasshopper, grapes. Shanny narrates, Clara says Gee.)",
   "file": "produktion/youtube/alfabet/abc-g-recept-3/abc-g-recept-3-en.mp4",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "p-hej-hej",
@@ -13318,14 +13337,16 @@
     "[happy] A gift!"
    ]
   ],
-  "manusAt": "2026-12-06 23:25"
+  "manusAt": "2026-12-06 23:25",
+  "approved": 1796829246541
  },
  "ABC-j3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-j3-en-1206-2333.mp4",
   "duration": 294.4,
   "rendered": "2026-12-06 23:33 (Engelska J (förhandsvisning --snabb, 4:54): kompisen är en geléböna (jelly bean, Sanna 2026-12-06), Flow-redigering av jordgubben med samma fötter och rigg, den gamla jackan (lite rymlig). Orden: jelly bean, jacket, juice; glassen udda. Shanny berättar, Clara säger Jay. Discot på L:s instrumental (svenska sager-j har svensk text).)",
   "file": "produktion/youtube/alfabet/abc-j-recept-3/abc-j-recept-3-en.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1796829246541
  },
  "074-bokstaver": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/074-bokstaver-1206-2343.mp4",
@@ -13340,7 +13361,8 @@
   "duration": 269.7,
   "rendered": "2026-12-06 23:40 (ABC I engelska (Tiny Crayon TV), förhandsvisning --snabb: iguana, ice, igloo, pottan udda. Leguanen är ny (Flow, tagning 2, Sanna 6/12), ett urklipp från sidan: hoppar, nosar på isen, gömmer sig bakom igloon och tittar fram vid högra kanten. Shanny + Clara (Eye!), discot på instrumentalen.)",
   "file": "produktion/youtube/alfabet/abc-i-recept-3/abc-i-recept-3-en.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1796829246541
  },
  "ABC-m3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-m3-en-1207-0016.mp4",
@@ -13388,8 +13410,9 @@
   "duration": 259.7,
   "rendered": "2026-12-08 20:09 (musiken ligger lågt under hej då och tonas ut)",
   "file": "produktion/youtube/alfabet/abc-d-recept-3/abc-d-recept-3.mp4",
-  "status": "granska",
-  "name": "Kritans ABC: D (ny sång)"
+  "status": "klar",
+  "name": "Kritans ABC: D (ny sång)",
+  "approved": 1796829246541
  },
  "ABC-e3-sang": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-e3-sang-1208-1715.mp4",
@@ -13404,36 +13427,41 @@
   "duration": 295.6,
   "rendered": "2026-12-08 20:52 (sakerna följer sången)",
   "file": "produktion/youtube/alfabet/abc-j-recept-3/abc-j-recept-3.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1796829246541
  },
  "ABC-c3-sang": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-c3-sang-1208-2107.mp4",
   "duration": 249.9,
   "rendered": "2026-12-08 21:08 (sakerna följer sången, flytande dans)",
   "file": "produktion/youtube/alfabet/abc-c-recept-3/abc-c-recept-3.mp4",
-  "status": "granska",
-  "name": "Kritans ABC: C (ny sång)"
+  "status": "klar",
+  "name": "Kritans ABC: C (ny sång)",
+  "approved": 1796829246541
  },
  "ABC-b3-sang": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-b3-sang-1208-2108.mp4",
   "duration": 257.0,
   "rendered": "2026-12-08 21:09 (sakerna följer sången, flytande dans)",
   "file": "produktion/youtube/alfabet/abc-b-recept-3/abc-b-recept-3.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1796829246541
  },
  "ABC-i3-sang": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-i3-sang-1208-2124.mp4",
   "duration": 264.6,
   "rendered": "2026-12-08 21:25 (sakerna följer sången: igelkotten, isen och igloon växer och plingar när de sjungs, båda rundorna; gnistor utan närbild på första ordraden; märket sjunger)",
   "file": "produktion/youtube/alfabet/abc-i-recept-3/abc-i-recept-3.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1796829246541
  },
  "ABC-h3-sang": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-h3-sang-1208-2129.mp4",
   "duration": 286.8,
   "rendered": "2026-12-08 21:30 (sakerna följer sången)",
   "file": "produktion/youtube/alfabet/abc-h-recept-3/abc-h-recept-3.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1796829246541
  },
  "mix-abc-a-d": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/mix-abc-a-d-1209-1513.mp4",
