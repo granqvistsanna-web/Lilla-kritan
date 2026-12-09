@@ -13573,5 +13573,13 @@
   "file": "avsnitt/066-kaninen-och-vanten-i-boken/shorts/01-en-rod-pulka.mp4",
   "status": "granska",
   "name": "Kaninen och vanten i boken: En röd pulka!"
+ },
+ "JP-short-066-3": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-066-3-1209-2319.mp4",
+  "duration": 42.4,
+  "rendered": "2026-12-09 23:19 (ny short ur avsnittet (vinterböckerna))",
+  "file": "avsnitt/066-kaninen-och-vanten-i-boken/shorts/03-en-pall-nu-nar-du.mp4",
+  "status": "granska",
+  "name": "Kaninen och vanten i boken: En pall – nu når du!"
  }
 }
