@@ -19599,9 +19599,10 @@
   "sec": 98,
   "tags": [],
   "note": "pacing is a bit fast",
-  "fixed": false,
+  "fixed": true,
   "at": 1796807712033,
-  "render": "2026-12-09 10:04 (fix 7: damm, vattenskål, morötter till hästen och åsnan, räkna till sju, lada, nytt mjau, långsammare in)"
+  "render": "2026-12-09 10:04 (fix 7: damm, vattenskål, morötter till hästen och åsnan, räkna till sju, lada, nytt mjau, långsammare in)",
+  "fixedAt": 1796817128203
  },
  "cdaeampm4nmxfwxee1": {
   "ep": "076",
@@ -19609,9 +19610,10 @@
   "sec": 98,
   "tags": [],
   "note": "dog should not say hej or ja. oly voff voff bark",
-  "fixed": false,
+  "fixed": true,
   "at": 1796807725849,
-  "render": "2026-12-09 10:04 (fix 7: damm, vattenskål, morötter till hästen och åsnan, räkna till sju, lada, nytt mjau, långsammare in)"
+  "render": "2026-12-09 10:04 (fix 7: damm, vattenskål, morötter till hästen och åsnan, räkna till sju, lada, nytt mjau, långsammare in)",
+  "fixedAt": 1796817128204
  },
  "nu1vrm403zmxfwxpx7": {
   "ep": "076",
@@ -19619,9 +19621,10 @@
   "sec": 132,
   "tags": [],
   "note": "avoid overlap",
-  "fixed": false,
+  "fixed": true,
   "at": 1796807740795,
-  "render": "2026-12-09 10:04 (fix 7: damm, vattenskål, morötter till hästen och åsnan, räkna till sju, lada, nytt mjau, långsammare in)"
+  "render": "2026-12-09 10:04 (fix 7: damm, vattenskål, morötter till hästen och åsnan, räkna till sju, lada, nytt mjau, långsammare in)",
+  "fixedAt": 1796817128204
  },
  "cpo0gqy2qemxfwyu84": {
   "ep": "076",
@@ -19629,9 +19632,10 @@
   "sec": 142,
   "tags": [],
   "note": "i have asked this many times, but it never gets done. why? can the characters walk in slower on entrance?",
-  "fixed": false,
+  "fixed": true,
   "at": 1796807793028,
-  "render": "2026-12-09 10:04 (fix 7: damm, vattenskål, morötter till hästen och åsnan, räkna till sju, lada, nytt mjau, långsammare in)"
+  "render": "2026-12-09 10:04 (fix 7: damm, vattenskål, morötter till hästen och åsnan, räkna till sju, lada, nytt mjau, långsammare in)",
+  "fixedAt": 1796817128204
  },
  "8tbzwtvc7fmxfwzaji": {
   "ep": "076",
@@ -19639,9 +19643,10 @@
   "sec": 159,
   "tags": [],
   "note": "make camera follow horse",
-  "fixed": false,
+  "fixed": true,
   "at": 1796807814174,
-  "render": "2026-12-09 10:04 (fix 7: damm, vattenskål, morötter till hästen och åsnan, räkna till sju, lada, nytt mjau, långsammare in)"
+  "render": "2026-12-09 10:04 (fix 7: damm, vattenskål, morötter till hästen och åsnan, räkna till sju, lada, nytt mjau, långsammare in)",
+  "fixedAt": 1796817128204
  },
  "xbf6gpzhj9mxfwzuu7": {
   "ep": "076",
@@ -19649,9 +19654,10 @@
   "sec": 177,
   "tags": [],
   "note": "avid overlap on going  outdoor",
-  "fixed": false,
+  "fixed": true,
   "at": 1796807840479,
-  "render": "2026-12-09 10:04 (fix 7: damm, vattenskål, morötter till hästen och åsnan, räkna till sju, lada, nytt mjau, långsammare in)"
+  "render": "2026-12-09 10:04 (fix 7: damm, vattenskål, morötter till hästen och åsnan, räkna till sju, lada, nytt mjau, långsammare in)",
+  "fixedAt": 1796817128204
  },
  "hc9f8mj1k5mxfwzzmr": {
   "ep": "076",
@@ -19659,9 +19665,10 @@
   "sec": 177,
   "tags": [],
   "note": "more clear script",
-  "fixed": false,
+  "fixed": true,
   "at": 1796807846691,
-  "render": "2026-12-09 10:04 (fix 7: damm, vattenskål, morötter till hästen och åsnan, räkna till sju, lada, nytt mjau, långsammare in)"
+  "render": "2026-12-09 10:04 (fix 7: damm, vattenskål, morötter till hästen och åsnan, räkna till sju, lada, nytt mjau, långsammare in)",
+  "fixedAt": 1796817128204
  },
  "dlgly1qwohmxfx0ian": {
   "ep": "076",
@@ -19669,9 +19676,10 @@
   "sec": 185,
   "tags": [],
   "note": "lots of overlap on running around. more simple script and actions",
-  "fixed": false,
+  "fixed": true,
   "at": 1796807870879,
-  "render": "2026-12-09 10:04 (fix 7: damm, vattenskål, morötter till hästen och åsnan, räkna till sju, lada, nytt mjau, långsammare in)"
+  "render": "2026-12-09 10:04 (fix 7: damm, vattenskål, morötter till hästen och åsnan, räkna till sju, lada, nytt mjau, långsammare in)",
+  "fixedAt": 1796817128204
  },
  "fk8uw5w1ezmxfx161i": {
   "ep": "076",
@@ -19679,9 +19687,10 @@
   "sec": 201,
   "tags": [],
   "note": "feed horse earlier befoe the donkey show. carrots INSIDE basket not behind",
-  "fixed": false,
+  "fixed": true,
   "at": 1796807901654,
-  "render": "2026-12-09 10:04 (fix 7: damm, vattenskål, morötter till hästen och åsnan, räkna till sju, lada, nytt mjau, långsammare in)"
+  "render": "2026-12-09 10:04 (fix 7: damm, vattenskål, morötter till hästen och åsnan, räkna till sju, lada, nytt mjau, långsammare in)",
+  "fixedAt": 1796817128204
  },
  "qj36ldbyrvmxfx241m": {
   "ep": "076",
@@ -19689,9 +19698,10 @@
   "sec": 227,
   "tags": [],
   "note": "can one kitty sit down?",
-  "fixed": false,
+  "fixed": true,
   "at": 1796807945722,
-  "render": "2026-12-09 10:04 (fix 7: damm, vattenskål, morötter till hästen och åsnan, räkna till sju, lada, nytt mjau, långsammare in)"
+  "render": "2026-12-09 10:04 (fix 7: damm, vattenskål, morötter till hästen och åsnan, räkna till sju, lada, nytt mjau, långsammare in)",
+  "fixedAt": 1796817128204
  },
  "safqq3qam7mxg0llhk": {
   "ep": "076",
@@ -19699,9 +19709,10 @@
   "sec": 57,
   "tags": [],
   "note": "remove hej mjau and just have cat sounds",
-  "fixed": false,
+  "fixed": true,
   "at": 1796813893640,
-  "render": "2026-12-09 11:51 (fix 8)"
+  "render": "2026-12-09 11:51 (fix 8)",
+  "fixedAt": 1796817128204
  },
  "0vj73q8t83mxg0m7js": {
   "ep": "076",
@@ -19709,9 +19720,10 @@
   "sec": 69,
   "tags": [],
   "note": "lower tails of kittens they sit too high on back",
-  "fixed": false,
+  "fixed": true,
   "at": 1796813922232,
-  "render": "2026-12-09 11:51 (fix 8)"
+  "render": "2026-12-09 11:51 (fix 8)",
+  "fixedAt": 1796817128204
  },
  "3n74to0my9mxg0nyc7": {
   "ep": "076",
@@ -19719,9 +19731,10 @@
   "sec": 80,
   "tags": [],
   "note": "remove the kattunga vill leka med svansen and instead have something like kattungarna säger mjau and en brun en grå och svart, sen gömmer sig den svarta bakom hö och leker och tittut fråga tittaren kan du hitta.",
-  "fixed": false,
+  "fixed": true,
   "at": 1796814003607,
-  "render": "2026-12-09 11:51 (fix 8)"
+  "render": "2026-12-09 11:51 (fix 8)",
+  "fixedAt": 1796817128204
  },
  "3u48n25cfdmxg0oxra": {
   "ep": "076",
@@ -19729,8 +19742,9 @@
   "sec": 31,
   "tags": [],
   "note": "i doesnt make sense here that we draw house and then just leave. maybe we can draw stable and then meet horse and give carrot and on next stable meet donkey",
-  "fixed": false,
+  "fixed": true,
   "at": 1796814049510,
-  "render": "2026-12-09 11:51 (fix 8)"
+  "render": "2026-12-09 11:51 (fix 8)",
+  "fixedAt": 1796817128204
  }
 }
