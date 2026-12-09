@@ -19995,9 +19995,10 @@
   "sec": 84,
   "tags": [],
   "note": "remove butterfly, too distracting.",
-  "fixed": false,
+  "fixed": true,
   "at": 1796849151389,
-  "render": "2026-12-09 20:57 (förhandsvisning 12: fix 12 (topp 7 + alla QA-förslag))"
+  "render": "2026-12-09 20:57 (förhandsvisning 12: fix 12 (topp 7 + alla QA-förslag))",
+  "fixedAt": 1796856489895
  },
  "aowj6a6ofomxglll0s": {
   "ep": "076",
