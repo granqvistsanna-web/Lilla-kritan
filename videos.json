@@ -13485,5 +13485,13 @@
   "file": "produktion/youtube/mix/mix-abc-e-h/mix-abc-e-h.mp4",
   "status": "granska",
   "name": "ABC Mix 2: E–H"
+ },
+ "jul-mix": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/jul-mix-1209-1612.mp4",
+  "duration": 4799.1,
+  "rendered": "2026-12-09 16:18 (Julmixen 1:19:59, de 24 luckorna utan kalenderram, pussel-jul struket)",
+  "file": "produktion/youtube/mix/jul-mix/jul-mix.mp4",
+  "status": "granska",
+  "name": "Julmix: alla 24 luckorna (80 min)"
  }
 }
