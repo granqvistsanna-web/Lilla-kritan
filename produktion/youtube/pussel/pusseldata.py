@@ -183,7 +183,7 @@ NYA = [
                   (1, 'bananen-stjalk', '[happy] En stjälk!')],
          svar=('en-banan', '[happy] En banan!'), levande='gunga', ljud='mums',
          bokstav=('B', 'assets/ljud/roster/alfabet/abc-b-recept-3/x-ja.m4a', 'banan-b', '[warm] Banan börjar på B!')),
-    dict(namn='delfinen', bild=R + 'delfin/cut/delfin.png', bg=(246, 228, 170), hojd=1.0, yfast=0.5,
+    dict(namn='delfinen', bild=R + 'delfin/cut/delfin-ogon-stor.png', bg=(246, 228, 170), hojd=1.0, yfast=0.5,
          snitt=dict(y=0.55, topp=0.62, botten=(0.24, 0.45)),
          # 4: hörnet nere till höger (tyst)  3: stjärtens mitt (blått)  2: stjärtfenan  0: ryggfenan (tyst)  1: huvudet med nosen (avgör)
          ordning=[(4, None, None), (3, 'delfinen-blatt', '[curious] Något blått.'),

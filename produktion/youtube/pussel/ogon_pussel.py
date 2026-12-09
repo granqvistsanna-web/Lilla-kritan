@@ -31,3 +31,8 @@ gor('assets/rekvisita/hona-brun/cut/hona-brun-hel.png', 'assets/rekvisita/hona-b
     [(850, 199, 17)])                      # ögat ur hona-brun-rigg.json, benen finns i -hel
 gor('assets/rekvisita/far-vitt/cut/far-vitt.png', 'assets/rekvisita/far-vitt/cut/far-vitt-ogon.png',
     [(811, 457, 12, 21)])                  # över den grå pricken
+
+
+# ABC Mix 1 (Sanna 2026-12-09, mix-abc-a-d 19:51: "add eyes to delfin"): delfinens öga var för litet i pusslet; ett större öga med vit ring över det gamla
+gor('assets/rekvisita/delfin/cut/delfin-ogon.png', 'assets/rekvisita/delfin/cut/delfin-ogon-stor.png',
+    [(735, 281, 20, 25)])

@@ -1,0 +1,46 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen D – draken</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script src="/verktyg/klistermarke.js"></script>
+<script type="module">
+// Bokstäverna, D i ABC-mixen A–J (Sanna 2026-12-08: "draw a dragon drake instead of kite"). En grön drake från sidan
+// (Flow-bild först, drake-gron). Ritad som frukt och grönsaker (mjuk: true, delarna mätta ur bilden i bilder/konturer.js).
+// Först en grön kropp med svans, gul mage och orange taggar (en dinosaurie?), och frågan kommer före vingen och hornen.
+// Efter sagoraden kommer D-märket och Malins rad. Sist lyfter draken och flyger ut uppe till höger. Bara för mixen;
+// pappersdrakens Short ligger kvar i ../drake/.
+import { forbered } from '../../frukt-och-gronsaker/teckning.js';
+import bilder from '../bilder/konturer.js';
+const { R, F, bild, kontur, fyll } = forbered('drake-gron', 560, bilder);
+const GRON = '#8DBE62', GUL = '#F3D88A', ORANGE = '#EE8A3C';
+// drakens ansikte i Flow-bildens egna px (2272 × 1817), flyttat in i 1024-rutan
+const [ox, oy] = R.i1024(0, 0), s0 = R.i1024(1, 0)[0] - ox;
+const ANSIKTE = `<g transform="translate(${ox} ${oy}) scale(${s0})">
+  <ellipse cx="1752" cy="676" rx="40" ry="25" fill="#F2A08C" opacity=".6"/>
+  <ellipse cx="1893" cy="598" rx="14" ry="20" fill="#2B2523" transform="rotate(-20 1893 598)"/>
+  <path d="M1792 686 Q1852 704 1906 672 Q1886 750 1836 746 Q1800 740 1792 686 Z" fill="#7A3B33" stroke="#2B2523" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M1812 728 Q1846 708 1878 730 Q1858 746 1836 744 Q1820 740 1812 728 Z" fill="#F0918C"/>
+</g>`;
+const flack = (id, farg, sek) => [kontur(id, sek / 2, farg, 8), fyll(id + 'f', id, farg, sek / 2)];
+gissa.kor({
+  rost: 1, svar: 'En drake!', saga: 'Draken flyger.', lat: 'ryt-gasp', latText: 'Rawr', fragaFore: 'vinge',
+  bokstav: { tecken: 'D', rad: 'Draken börjar på D!', mix: true, ljud: 'assets/ljud/roster/alfabet/abc-d-recept-3/x-glad.m4a' },
+  // Sanna 2026-12-09 (Mix 1, 17:56, två gånger): "add eyes better to dragon and nose and mouth too" – stort öga med glans, tydlig näsborre,
+  // öppen glad mun med tunga och kind (andra omgången 13:55: ögat 24, näsborren och munnen större)
+  bild: { ...bild, oga: [...R.i1024(1812, 586), 24], glans: true, ansikte: ANSIKTE },
+  mjuk: true,
+  liv: { typ: 'flyga', ljud: 'vingflax', sek: 3.6 },
+  streck: [
+    kontur('kropp', 1.8),
+    fyll('kroppfarg', 'kropp', GRON, 2.0),
+    ...[1, 2, 3].flatMap(i => flack('mage' + i, GUL, 0.35)),
+    ...[1, 2, 3, 4, 5].flatMap(i => flack('tagg' + i, ORANGE, 0.3)),
+    kontur('vinge', 0.9),
+    fyll('vingefarg', 'vinge', ORANGE, 0.8),
+    ...[1, 2].flatMap(i => flack('horn' + i, ORANGE, 0.3)),
+    ['oga', gissa.spiral(...R.P(1812, 586), 15, 1.6), F.svart, 10, 0.2],
+  ],
+});
+</script>

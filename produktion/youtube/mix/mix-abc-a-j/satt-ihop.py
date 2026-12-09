@@ -14,7 +14,7 @@ HALL, BYTE, KRIT = 0.6, 2.1, 0.9    # bokstäverna står kvar efter sången; klo
 # Slutrenderingarna 8/12. Sångens slut = Malins "Hej då!" (B, C: bokstavens hej då) i LJUD minus 0,1 s; sången är slut där (t + langd ur LJUD).
 DELAR = [
  ('A', film('a'), 266.30, 0, 248.37, '#E5302A', {'gissa': gissa('ankunge')}),
- ('B', film('b'), 256.97, 2.1, 244.78, '#2E78D2', {'gissa': gissa('badanka')}),
+ ('B', film('b'), 256.97, 2.1, 244.78, '#2E78D2', {'gissa': gissa('buss')}),   # bussen i stället för badankan: ankungen är Gissa A (feedback mix-abc-a-d 7:59, 2026-12-09)
  ('C', film('c'), 249.91, 2.1, 237.86, '#8E5BD0', {'gissa': gissa('cykelhjalm')}),
  ('D', film('d'), 259.70, 2.1, 246.85, '#E0803A', {'gissa': gissa('drake')}),
  ('E', film('e'), 257.73, 2.1, 245.14, '#3E9E4F', {'gissa': gissa('eka')}),
