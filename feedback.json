@@ -19962,9 +19962,10 @@
   "sec": 72,
   "tags": [],
   "note": "polish horse tail a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1796849101317,
-  "render": "2026-12-09 20:57 (förhandsvisning 12: fix 12 (topp 7 + alla QA-förslag))"
+  "render": "2026-12-09 20:57 (förhandsvisning 12: fix 12 (topp 7 + alla QA-förslag))",
+  "fixedAt": 1796856480279
  },
  "etctd5zbormxglkicq": {
   "ep": "076",
