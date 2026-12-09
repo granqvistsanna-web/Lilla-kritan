@@ -191,6 +191,31 @@ NYA = [
                   (1, 'delfinen-nos', '[happy] En lång nos!')],
          svar=('en-delfin', '[happy] En delfin!'), levande='gunga', ljud='plask',
          bokstav=('D', 'assets/ljud/roster/alfabet/abc-d-recept-3/x-ja.m4a', 'delfin-d', '[warm] Delfin börjar på D!')),
+    # ---------- ABC Mix 2, E–H (2026-12-09): enhörningen, fåret, hönan; G hoppas över som C i Mix 1 ----------
+    dict(namn='enhorningen', bild=R + 'enhorning/cut/enhorning.png', bg=(200, 226, 238), hojd=1.0, yfast=0.5,
+         snitt=dict(y=0.45, topp=0.66, botten=(0.30, 0.62)),
+         # 2: manen (rosa)  4: kroppens kant (tyst)  3: hovarna  0: ryggen och manen (tyst)  1: huvudet med hornet (avgör)
+         ordning=[(2, 'enhorningen-rosa', '[curious] Något rosa.'), (4, None, None),
+                  (3, 'enhorningen-hovar', '[curious] Små hovar.'), (0, None, None),
+                  (1, 'enhorningen-horn', '[happy] Ett gult horn!')],
+         svar=('en-enhorning', '[happy] En enhörning!'), levande='skutta', ljud='tindra',
+         bokstav=('E', 'assets/ljud/roster/alfabet/abc-e-recept-3-v2/x-ja.m4a', 'enhorning-e', '[warm] Enhörning börjar på E!')),
+    dict(namn='faret', bild=R + 'far-vitt/cut/far-vitt-ogon.png', bg=(204, 230, 200), hojd=1.0, yfast=0.5,
+         snitt=dict(y=0.50, topp=0.62, botten=(0.38, 0.55), agare=dict(h2=1)),   # h2: knoppen över bakbenen hör till huvudet, annars syns huvudet för tidigt
+         # 3: ull (mjukt och vitt)  4: bakbenen (tyst)  2: frambenen  0: ullen uppe (tyst)  1: det svarta huvudet (avgör)
+         ordning=[(3, 'faret-mjukt', '[curious] Något mjukt och vitt.'), (4, None, None),
+                  (2, 'faret-ben', '[curious] Svarta ben.'), (0, None, None),
+                  (1, 'faret-huvud', '[happy] Ett svart huvud!')],
+         svar=('ett-far', '[happy] Ett får!'), levande='skutta', ljud='ba-gullig',
+         bokstav=('F', 'assets/ljud/roster/alfabet/abc-f-recept-3/x-ja.m4a', 'far-f', '[warm] Får, det börjar på F!')),
+    dict(namn='honan', bild=R + 'hona-brun/cut/hona-brun-pussel.png', bg=(246, 228, 170), hojd=1.0, yfast=0.5,
+         snitt=dict(y=0.42, topp=0.62, botten=(0.35, 0.65)),
+         # 3: magen (brunt)  4: bröstet (tyst)  0: stjärtfjädrarna  2: baken (tyst)  1: huvudet med kammen och näbben (avgör)
+         ordning=[(3, 'honan-brunt', '[curious] Något brunt.'), (4, None, None),
+                  (0, 'honan-fjadrar', '[curious] Vita fjädrar.'), (2, None, None),
+                  (1, 'honan-kam', '[happy] En röd kam!')],
+         svar=('en-hona', '[happy] En höna!'), levande='gunga', ljud='kluck',
+         bokstav=('H', 'assets/ljud/roster/alfabet/abc-h-recept-3/x-ja.m4a', 'hona-h', '[warm] Höna börjar på H!')),
 ]
 
 FILMER = {
@@ -201,7 +226,8 @@ FILMER = {
     'pussel-mix-6': ['badankan', 'paraplyet', 'tandborsten'],   # Mix 6, nya pussel (Sanna 2026-11-28)
     'pussel-mix-6b': ['vattenkannan', 'glassen', 'vanten'],   # Mix 6, andra pusselstunden
     'pussel-lucka-13': ['pepparkakan', 'tomten', 'kalken'],
-    'pussel-abc-mix': ['ambulansen', 'bananen', 'delfinen'],   # ABC-mixen A–J, efter J (2026-12-08); druvorna bort, man säger vindruvor (Sanna 8/12)
+    'pussel-abc-mix': ['ambulansen', 'bananen', 'delfinen'],
+    'pussel-abc-e-h': ['enhorningen', 'faret', 'honan'],   # ABC Mix 2, E–H (2026-12-09)   # ABC-mixen A–J, efter J (2026-12-08); druvorna bort, man säger vindruvor (Sanna 8/12)
     'pussel-lucka-10': ['julgranen', 'snogubben', 'julklappen'],   # julkalenderns lucka 10 (Sanna 2026-11-19: ett till julpussel)   # julkalenderns lucka 13 (Sanna 2026-11-17: tre pussel i stället för Lucia)
 }
 
