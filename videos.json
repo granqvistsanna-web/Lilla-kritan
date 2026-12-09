@@ -13557,5 +13557,13 @@
   "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/shorts/03-vems-spar-ar-det.mp4",
   "status": "granska",
   "name": "Kaninen och stjärnorna i boken: Vems spår är det?"
+ },
+ "JP-short-064-3": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-064-3-1209-2319.mp4",
+  "duration": 24.2,
+  "rendered": "2026-12-09 23:19 (ny short ur avsnittet (vinterböckerna))",
+  "file": "avsnitt/064-vintern-i-boken/shorts/03-vem-ar-det-som-piper.mp4",
+  "status": "granska",
+  "name": "Vintern i boken: Vem är det som piper?"
  }
 }
