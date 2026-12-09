@@ -80,12 +80,19 @@ export const ROST = [
   ['63-var-ar-svarta', 2.32, 'Oj! Var är den svarta kattungen?'],
   ['64-kan-du-hitta', 1.00, 'Kan du hitta den?'],
   ['65-tittut', 1.68, 'Tittut! Där är den!'],
+  // fix 10 (Sanna 9/12): tagning 1 i ljud/fix10, normaliserad till −18,5 LUFS
+  ['66-kritan-ritar-nagot', 2.37, 'Titta, kritan ritar något.'],
+  ['67-ja-vad-kul', 1.51, 'Ja, vad kul!'],
+  ['68-vad-sager-hasten', 1.09, 'Vad säger hästen?'],
+  ['69-den-gnaggar', 1.60, 'Ja, den gnäggar!'],
+  ['70-vart-tog-svarta', 2.64, 'Oj! Vart tog den svarta kattungen vägen?'],
+  ['71-gomt-sig', 2.29, 'Den har gömt sig. Den är borta!'],
 ];
 export const N = nr => ROST.findIndex(r => r[0].startsWith(nr + '-')) + 1;
 export const L = nr => ROST[N(nr) - 1][1];
 const M = (nr, s) => [N(nr), s];
 // GLES: luft i radens slut (manus: 1,1 s). GISS: gisspausen, stilla. SLAG: reaktionsslaget efter en fråga eller händelse
-const GLES = 1.1, GISS = 3.0, SLAG = 0.6;
+const GLES = 1.1, GISS = 3.0, SLAG = 0.6, SVAR08 = 1.5;   // SVAR08: leopardens nick och spinn före "Ja, vad kul!" (rad 08)
 // ljudens längd (ffprobe) för tiderna
 const LJ = { 'pip-mjau/pip-mjau-1': 0.64, 'pip-mjau/pip-mjau-2': 0.8, 'pip-mjau/pip-mjau-3': 0.7, 'pip-mjau/pip-mjau-4': 0.7, 'gnagg/gnagg-1': 1.84, 'kattunge-mjau/kattunge-mjau-3': 0.8, 'kattunge-mjau/kattunge-mjau-4': 0.8, 'i-a/i-a-nyfiken-1': 0.94 };
 // "Hör du?" (som 075 fix 7): djurets ljud först, sedan "Hör du?", 0,6 s tyst, ljudet två gånger med 0,8 s mellan, små ljudkrumelurer
@@ -127,6 +134,7 @@ export const ASNAKIK = { vick: 0.9, fraga: 1.25, oppna: 2.6 };
 export const P4 = { H0: [-1.12, 0.34], HD: [-0.62, 0.14], HM: [-0.2, 0.3], A_UT: [-0.3, 0.06], H_VILA: [1.0, 0.12] };
 // fix 7/8: hästen går ut långsammare och kameran följer den ända fram till korgen (Sanna 9/12 "make camera follow horse"): s in i rad 28
 export const HASTUT = [1.2, 3.9];
+export const GN28 = { gnagg: 0.3 + L('68') + 0.7 }; GN28.svar = GN28.gnagg + LJ['gnagg/gnagg-1'] + 0.2;   // fix 10: rad 28s, s in i raden
 // fix 8: hästen äter direkt när den kommit ut, före åsnan (Sanna 9/12 "feed horse earlier before the donkey show"), rad 28m;
 // åsnan äter när hunden hjälpt den ut, rad 31m. s in i raden. ga: hästen går till sin plats framför höstacken; hund: hunden till mitten
 export const MATA = {
@@ -142,7 +150,11 @@ export const ANKOMST = { in: [0.3, 2.8] };
 // fix 9 (Sanna 9/12 1:20): kattungarna mjauar en i taget (rad 15a, s in i raden), färgorden i 62-brun-gra-svart (whisper),
 // den svarta smyger bakom höbalen (rad 15c) och tittar fram (rad 15d)
 export const KUMJAU = [0, 1, 2].map(i => 0.3 + L('61') + 0.4 + 0.8 * i), FARG = [0.2, 0.9, 1.6];
-export const GOMMA = { ga: [0.3, 3.0], fraga: 3.4 }; GOMMA.hitta = GOMMA.fraga + L('63') + 0.6; GOMMA.giss = [GOMMA.hitta + L('64'), GOMMA.hitta + L('64') + GISS];
+// fix 10 (Sanna 9/12 2:05 "cut to leo face clapping hands and then oj vad tog den svarta vägen, den har gömt sig. den är borta. zoom ut and
+// then peek face"): rad 15c är en närbild på leoparden som klappar (klapp) medan den svarta smyger till höbalen utanför bild (ga),
+// sedan 70 och 71; rad 15e zoomar ut till höbalen, "Kan du hitta den?" (hitta) och gisspausen med svansspetsen (giss), s in i raden
+export const GOMMA = { klapp: [0.2, 2.6], ga: [0.3, 3.0], fraga: 3.0 }; GOMMA.gomt = GOMMA.fraga + L('70') + 0.5; GOMMA.d = GOMMA.gomt + L('71') + 0.6;
+GOMMA.hitta = 1.3; GOMMA.giss = [GOMMA.hitta + L('64'), GOMMA.hitta + L('64') + GISS];
 export const TITTUT = { ut: [0.3, 0.75], pip: 0.65, malin: 0.95 };
 // fix 7: räkna djuren (Sanna 9/12 "lets count animals more"): ett djur i taget hoppar på sitt tal, med en siffra som klistermärke.
 // ORD: talens början i 54-en-till-sju (silencedetect)
@@ -155,7 +167,9 @@ const HAGE = { hast: [0.13, 0.19], asna: [0.18, 0.19], hund: [-0.2, 0.3], leo: L
 const KATTER4 = { katt: [-1.02, 0.28], ku1: [-0.78, 0.36], ku2: [-0.6, 0.3], ku3: [-0.42, 0.38] };   // fix 8: glesare, ingen står i någon annan
 const ALLA = { ...HAGE, ...KATTER4 };
 // fix 8: katterna går in lugnt (GANG), en i taget: [start, framme] s in i rad 34. Kattungen ku1 sätter sig när den är framme
-export const KATT_IN = Object.values(KATTER4).map((p, i) => { const a = 0.1 + 0.15 * i; return [a, a + gangTid([-1.6 - 0.12 * i, p[1]], p)]; });
+// fix 11: alla från samma start, den som ska längst bort (ku3) går först och katten sist, så att ingen går om någon
+export const KATT_IN = Object.values(KATTER4).map((p, i) => { const a = 0.1 + 0.5 * (3 - i); return [a, a + gangTid([-1.6, p[1]], p)]; });
+const KATT_FRAM = Math.max(...KATT_IN.map(k => k[1]));
 
 // Lägena: upp: uppslaget (1–4). vand: sidan vänds. stall: 'nej' | 'kontur' | 'detalj' | 'ja' (uppslag 1). kritan: '' | 'stall' | 'pinne'.
 // fig: { namn: [x, z, { lyft, ligg }] } för figurerna som syns. lucka: 'stangd' | 'oppen'. dorr: { vo, vn, ho, hn } (0 stängd, 1 öppen).
@@ -169,7 +183,7 @@ export const RADER = [
     bild: 'Pärmen slås upp, korten fälls upp (den enda gången): kullarna, ladugården till höger, staketet, träden. Mitt bak är det tomt. *"Titta, en bondgård!"* när uppslaget står uppe', ljudtext: 'prassel-tyg, pop mjukt', s: { vy: 'in', parm: 1, kort: 1 } },
   { id: '03', d: 0.3 + L('03') + GLES, plats: 'Uppslag 1, den tomma platsen', malin: [M('03', 0.3)],
     bild: 'Kameran glider till den tomma platsen mitt bak', ljudtext: '–', s: { vy: 'tom' } },
-  { id: '04', d: 0.5 + L('04') + 1.2, plats: 'Uppslag 1, stallets plats', malin: [M('04', 0.5)], ljud: [['krita-ritar/krita-ritar-1', 0]],
+  { id: '04', d: 0.5 + L('66') + 1.2, plats: 'Uppslag 1, stallets plats', malin: [M('66', 0.5)],   // fix 10 (Sanna 9/12 0:15 "titta kritan ritar något") ljud: [['krita-ritar/krita-ritar-1', 0]],
     bild: 'Kritan kommer in och ritar en stor kontur: väggar och tak. Repliken 0,5 s in', ljudtext: 'krita-ritar', s: { vy: 'stall1', stall: 'kontur', kritan: 'stall' } },
   { id: '05', d: 0.3 + L('05') + GISS, plats: 'Uppslag 1, stallets plats', malin: [M('05', 0.3)], ljud: [['krita-ritar/krita-ritar-2', 0]],
     bild: 'De två halvdörrarna och hästskon som detaljstreck. Kritan svajar. **Gisspaus 3 s**', ljudtext: 'krita-ritar', s: { stall: 'detalj' } },
@@ -177,6 +191,9 @@ export const RADER = [
     bild: 'Stallet fylls i inifrån, hästskon glimtar, kritan flyger ut', ljudtext: 'glitter, glimt', s: { stall: 'ja', kritan: '' } },
   { id: '07', d: 2.6 + L('07') + 0.6 + GLES, plats: 'Uppslag 1, stallet och leoparden', malin: [M('07', 2.6)], ljud: [['pop/pop-1', 0.3, 0.5], ['spinn-gullig/spinn-gullig-2', 2.6 + L('07') + 0.3]],
     bild: 'Leoparden (v2 i hängselbyxor och halmhatt) kliver in från vänster och ställer sig framför stallet, hon vinkar', ljudtext: 'pop, spinn-gullig-2', s: { vy: 'gard', fig: { leo: L1 } } },
+  // fix 10 (Sanna 9/12 0:42 "more intro hej leoparden ska du hälsa på djuren ja vad kul"): leoparden nickar och spinner, sedan "Ja, vad kul!"
+  { id: '08', d: 0.4 + L('08') + SVAR08 + L('67') + GLES, plats: 'Uppslag 1, leoparden, halvbild', malin: [M('08', 0.4), M('67', 0.4 + L('08') + SVAR08)],
+    ljud: [['spinn-gullig/spinn-gullig-2b', 0.4 + L('08') + 0.5]], bild: '*"Ska du hälsa på djuren, leoparden?"* Leoparden nickar och spinner, *"Ja, vad kul!"*, hon skuttar till', ljudtext: 'spinn-gullig-2b', s: { vy: 'halv1' } },
   // fix 9 (Sanna 9/12 0:31 "it doesnt make sense that we draw house and then just leave … draw stable and then meet horse and give carrot"):
   // hästen bor i stallet som kritan ritade, leoparden ger den en morot ur korgen
   hor('08h', 1, ['gnagg/gnagg-1', 'gnagg/gnagg-1', 'gnagg/gnagg-1'], 'gnägg', 'stallet', { vy: 'stall1N', fig: { leo: L1 } }),
@@ -186,6 +203,9 @@ export const RADER = [
   { id: '28m', d: MATA.hast.mums + L('52') + 0.6 + GLES, plats: 'Uppslag 1, leoparden och hästen', malin: [M('50', 0.3), M('51a', MATA.hast.fram + 0.3), M('52', MATA.hast.mums)],
     ljud: [['pop/pop-1', MATA.hast.tar[1] - 0.1, 0.4], ...MATA.hast.bett.map(a => ['knaper-morot/knaper-morot-1', a, 0.8]), ['gnagg/gnagg-1', MATA.hast.bett[2] + 0.6, 0.5]],
     bild: 'Leoparden tar en morot ur korgen bredvid sig och håller fram den. Hästen äter (tre tuggor), *gnägg*, *"Mums, vad gott!"*', ljudtext: 'pop, knaper × 3, gnägg', s: { vy: 'mata1' } },
+  // fix 10 (Sanna 9/12 1:06 "also add vad säger hästen, ja den gnäggar"): frågan, en paus, hästen gnäggar, sedan svaret
+  { id: '28s', d: GN28.svar + L('69') + GLES, plats: 'Uppslag 1, leoparden och hästen', malin: [M('68', 0.3), M('69', GN28.svar)], ljud: [['gnagg/gnagg-1', GN28.gnagg]],
+    bild: '*"Vad säger hästen?"* Paus, hästen lyfter huvudet och gnäggar, *"Ja, den gnäggar!"*', ljudtext: 'gnagg', s: {} },
   { id: '08n', d: 0.8 + L('59') + 1.2 + GLES, plats: 'Uppslag 1, leoparden, halvbild', malin: [M('59', 0.8)], ljud: [['spinn-gullig/spinn-gullig-2b', 0.8 + L('59') + 0.3]],
     bild: 'Leoparden tittar ut över gården. *Pausen:* nick, spinn', ljudtext: 'spinn-gullig-2b', s: { vy: 'halv1' } },
   vand('v1', 2, 'Leoparden vinkar till hästen och går ut till höger (*"Kom, vi går och hälsar!"*), bladet fälls bakåt, hon kommer in från vänster vid ladugårdsknuten (*"Titta, en stor ladugård!"*)', '09', '10', L2),
@@ -193,7 +213,7 @@ export const RADER = [
   hor('10', 2, ['kattunge-mjau/kattunge-mjau-3', 'kattunge-mjau/kattunge-mjau-4', 'kattunge-mjau/kattunge-mjau-3'], 'kattungens mjau',   // fix 7: nytt mjau (ElevenLabs SFX, Sanna 9/12)
   'kattluckan', { vy: 'lucka', vand: false, fig: { leo: L2 } }),
   { id: '11', d: 0.3 + L('12') + GISS, plats: 'Uppslag 2, kattluckan', malin: [M('12', 0.3)], bild: 'Samma, stilla. **Gisspaus 3 s**', ljudtext: '–', s: {} },
-  { id: '12', d: 1.6 + L('13') + GLES, plats: 'Uppslag 2, katten', malin: [M('13', 1.6)], ljud: [['mjau-gullig/mjau-gullig-6', 0.9], ['klonk/klonk-1', 1.2, 0.7]],
+  { id: '12', d: 2.1 + L('13') + GLES, plats: 'Uppslag 2, katten', malin: [M('13', 2.1)], ljud: [['mjau-gullig/mjau-gullig-6', 0.9], ['klonk/klonk-1', 1.2, 0.7]],
     bild: 'Kattluckan vickar och svängs upp, katten kliver ut (bakom dörren tills hela kroppen är ute), luckan slår igen (*klonk*). Hon blinkar och nickar, *mjau*, **sedan** Malin', ljudtext: 'mjau-gullig-6, klonk', s: { vy: 'katt', fig: { leo: L2, katt: KATTER2.katt } } },
   { id: '13', d: 1.7 + 0.8 + L('14') + GLES, plats: 'Uppslag 2, kattluckan och den första kattungen', malin: [M('14', 2.5)], ljud: [['kattunge-mjau/kattunge-mjau-4', 0.2], ['kattunge-mjau/kattunge-mjau-6', 1.5]],
     bild: '*Pip* bakom luckan. Katten tittar på luckan. Luckan svängs upp och den första kattungen tumlar ut och landar mjukt i gräset. Paus 0,8 s, sedan Malin', ljudtext: 'pip-mjau-2, pip-mjau-1', s: { vy: 'kattungar', lucka: 'oppen', fig: { leo: L2, katt: KATTER2.katt, ku1: [0.84, 0.0] } } },
@@ -208,8 +228,10 @@ export const RADER = [
     bild: '*"Kattungarna säger mjau!"* Kattungarna mjauar en i taget och nickar', ljudtext: 'kattunge-mjau × 3', s: { vy: 'kattungar', fig: { leo: L2, ...KATTER2 } } },
   { id: '15b', d: 0.3 + L('62') + 0.6 + GLES, plats: 'Uppslag 2, kattungarna', malin: [M('62', 0.3)], ljud: FARG.map(o => ['pop/pop-1', 0.3 + o + 0.05, 0.35]),
     bild: '*"En brun, en grå och en svart."* Varje kattunge skuttar på sin färg', ljudtext: 'pop × 3', s: {} },
-  { id: '15c', d: GOMMA.giss[1] + 0.2, plats: 'Uppslag 2, höbalen', malin: [M('63', GOMMA.fraga), M('64', GOMMA.hitta)],
-    bild: 'Den svarta kattungen smyger bakom de andra till höbalen och gömmer sig. *"Oj! Var är den svarta kattungen?" "Kan du hitta den?"* **Gisspaus 3 s**: svansspetsen viftar vid balens kant', ljudtext: '–', s: { vy: 'gomma' } },
+  { id: '15c', d: GOMMA.d, plats: 'Uppslag 2, leoparden, närbild', malin: [M('70', GOMMA.fraga), M('71', GOMMA.gomt)], ljud: [['spinn-fniss/spinn-fniss-1', 0.4, 0.7]],
+    bild: 'Klipp till leopardens ansikte: hon klappar i händerna och fnissar (den svarta kattungen smyger till höbalen utanför bild). Hon slutar, tittar sig omkring. *"Oj! Vart tog den svarta kattungen vägen?" "Den har gömt sig. Den är borta!"*', ljudtext: 'spinn-fniss', s: { vy: 'nara2' } },
+  { id: '15e', d: GOMMA.giss[1] + 0.2, plats: 'Uppslag 2, höbalen', malin: [M('64', GOMMA.hitta)],
+    bild: 'Kameran zoomar ut till höbalen. *"Kan du hitta den?"* **Gisspaus 3 s**: svansspetsen viftar vid balens kant', ljudtext: '–', s: { vy: 'gomma' } },
   { id: '15d', d: TITTUT.malin + L('65') + 1.4 + GLES, plats: 'Uppslag 2, höbalen', malin: [M('65', TITTUT.malin)], ljud: [['pip-mjau/pip-mjau-1', TITTUT.pip, 0.7], ['spinn-fniss/spinn-fniss-1', TITTUT.malin + L('65') + 0.2]],
     bild: 'Kattungen tittar fram vid balens kant, *pip*, *"Tittut! Där är den!"*, leoparden fnissar', ljudtext: 'pip-mjau, spinn-fniss', s: {} },
   vand('v2', 3, 'Leoparden vinkar till katterna och går ut till höger (*"Kom, vi går till nästa djur!"*), bladet vänds, gräsplanen med hundkojan (*"Titta, en hundkoja!"*)', '18', '19', L3),
@@ -219,7 +241,7 @@ export const RADER = [
   { id: '18a', d: 0.3 + L('21') + 0.4 + 0.9 + SLAG + 0.6, plats: 'Uppslag 3, leoparden och hunden', malin: [M('21', 0.3)], ljud: [['skall/skall-dubbel', 0.3 + L('21') + 0.4]],   // fix 8: lugnare (Sanna 9/12 "pacing is a bit fast")
     bild: 'Hunden skuttar till och svarar *vov!*', ljudtext: 'skall × 2', s: { vy: 'hund', fig: { leo: L3, hund: [0.3, 0.12, { lyft: 0.02 }] } } },
   { id: '18', d: 2.0 + L('22') + GLES + 0.4, plats: 'Uppslag 3, leoparden och hunden', malin: [M('22', 2.0)], ljud: [['skall/skall-1', 0.9]],   // fix 7: bara skall; fix 8: lugnare
-    bild: 'Hunden tittar sig omkring, puttar leoparden försiktigt med nosen, ett skall **före** repliken. Leoparden har tomma tassar', ljudtext: 'skall', s: { fig: { leo: L3, hund: [0.14, 0.16] } } },
+    bild: 'Hunden tittar sig omkring, puttar leoparden försiktigt med nosen, ett skall **före** repliken. Leoparden har tomma tassar', ljudtext: 'skall', s: { fig: { leo: L3, hund: [0.16, 0.27] } } },
   { id: '19', d: 0.5 + L('23') + GISS, plats: 'Uppslag 3, bredvid leoparden', malin: [M('23', 0.5)], ljud: [['krita-ritar/krita-ritar-3', 0]],
     bild: 'Kritan ritar en lång, smal kontur bredvid leoparden, sedan kvistarna som detaljstreck (som i kvist.png). **Gisspaus 3 s**', ljudtext: 'krita-ritar', s: { vy: 'pinne', pinne: 'kontur', kritan: 'pinne' } },
   { id: '20', d: 0.6 + L('24') + GLES, plats: 'Uppslag 3, pinnen', malin: [M('24', 0.6)], ljud: [['glitter/glitter-1', 0.1], ['pop/pop-1', 0.6 + L('24') - 0.4, 0.5]],
@@ -255,7 +277,7 @@ export const RADER = [
   { id: '33', d: ANKOMST.in[1] + 0.4 + L('60') + GLES, plats: 'Uppslag 4, hästen kommer', malin: [M('37', ANKOMST.in[0] + 0.3), M('60', ANKOMST.in[1] + 0.4)],
     ljud: [['trav/trav-1', ANKOMST.in[0]], ['trav/trav-1', ANKOMST.in[0] + 1.2, 0.8], ['gnagg/gnagg-1', ANKOMST.in[1] + 0.1, 0.6], ['spinn-fniss/spinn-fniss-3', ANKOMST.in[1] + 0.4 + L('60'), 0.7]],
     bild: 'Hästen travar in från höger (*"Klippeti-klopp, klippeti-klopp!"*) och stannar framför höstacken, *gnägg*, *"Titta, hästen kom också!"* Leoparden klappar i händerna', ljudtext: 'trav × 2, gnägg, spinn-fniss', s: { vy: 'hastKom', fig: { leo: L4, hund: P4.HM, asna: HAGE.asna, hast: P4.H_VILA } } },
-  { id: '34', d: Math.max(KATT_IN.at(-1)[1] + 0.8, 2.4 + L('38') + GLES), plats: 'Uppslag 4, katterna vid staketet', malin: [M('38', 2.4)], ljud: [['mjau-gullig/mjau-gullig-6', 0.5, 0.7], ['pip-mjau/pip-mjau-3', 1.1, 0.5]],
+  { id: '34', d: KATT_FRAM + 0.4 + L('38') + GLES, plats: 'Uppslag 4, katterna vid staketet', malin: [M('38', KATT_FRAM + 0.4)], ljud: [['mjau-gullig/mjau-gullig-6', 0.5, 0.7], ['pip-mjau/pip-mjau-3', 1.1, 0.5]],
     bild: 'Katten och kattungarna går lugnt in från vänster, den orange kattungen sätter sig och tittar **först**', ljudtext: 'mjau-gullig, pip-mjau', s: { vy: 'hej-katter', fig: ALLA } },
   { id: '39b', d: RAKNA.sju + L('55') + GLES, plats: 'Uppslag 4, helbild', malin: [M('39', 0.4), M('53', RAKNA.fraga), M('54', RAKNA.start), M('55', RAKNA.sju)],
     ljud: [...HOPP.map(a => ['pop/pop-1', a + 0.05, 0.4]), ...['gnagg/gnagg-1', 'i-a/i-a-glad-4', 'skall/skall-1', 'mjau-gullig/mjau-gullig-2', 'kattunge-mjau/kattunge-mjau-3', 'kattunge-mjau/kattunge-mjau-4', 'kattunge-mjau/kattunge-mjau-6'].map((f, i) => [f, HOPP[i] + 0.45, 0.35])],

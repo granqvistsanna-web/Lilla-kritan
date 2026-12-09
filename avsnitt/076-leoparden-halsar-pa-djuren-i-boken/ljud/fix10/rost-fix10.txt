@@ -1,0 +1,6 @@
+66-kritan-ritar-nagot  [warm] Titta, kritan ritar något.
+67-ja-vad-kul  [happy] Ja, vad kul!
+68-vad-sager-hasten  [curious] Vad säger hästen?
+69-den-gnaggar  [happy] Ja, den gnäggar!
+70-vart-tog-svarta  [surprised] Oj! Vart tog den svarta kattungen vägen?
+71-gomt-sig  [curious] Den har gömt sig. Den är borta!

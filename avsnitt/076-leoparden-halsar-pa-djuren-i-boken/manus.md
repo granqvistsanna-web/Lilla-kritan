@@ -282,3 +282,14 @@ Två riktiga åsnor från Openverse (CC0) ligger i `produktion/ljud-original/eff
 - 1:20 svansleken (replik 17) borttagen. Nya rader 15a–15d: *"Kattungarna säger mjau!"* (en i taget), *"En brun, en grå och en svart."* (var och en skuttar på sin färg), den svarta smyger bakom höbalen (flyttad till x 0,2), *"Oj! Var är den svarta kattungen?"*, *"Kan du hitta den?"*, gisspaus med svansspetsen som ledtråd, *"Tittut! Där är den!"*
 - Uppslag 4: *"Hör du?"* med i-a, bara åsnan i stallet. Hästen springer inte längre ut och in; den travar in från höger till höstacken (*"Klippeti-klopp, klippeti-klopp!"*, ny replik 60 *"Titta, hästen kom också!"*), så att ingen korsar någon.
 - Repliker 59–65 i `ljud/fix9/` (tagning 2), normaliserade till −18,5 LUFS. Utgått: 08, 17, 36, 58.
+
+## Fix 10 (Sanna 2026-12-09, feedback på fix 9)
+- 0:15 rad 04 säger *"Titta, kritan ritar något."* (ny replik 66) i stället för *"… ritar ett hus"*, så att stallet inte avslöjas före gissningen.
+- 0:19 staketet på uppslag 1 flyttat åt vänster (x −1,17 och −0,95), det slutar före stallets vänstra kant (−0,80) i stället för att gå in i det.
+- 0:23 korgen: fem morötter i en solfjäder, nere i korgen ända till främre kanten (förut klipptes de vid den bakre kanten och såg ut att stå på kanten).
+- 0:25 leoparden bär korgen i vänster tass när hon går (in på uppslag 1 och mellan alla uppslag), ställer ner den bredvid sig när hon kommit fram och tar upp den innan hon går; hon vinkar med höger. På uppslag 3 behåller hon korgen i vänster tass (pinnen tar och kastar hon med höger), så att den aldrig står framför hunden.
+- 0:42 ny rad 08 efter *"Hej, leoparden!"*: *"Ska du hälsa på djuren, leoparden?"* (08), hon nickar och spinner, *"Ja, vad kul!"* (ny replik 67) och skuttar till.
+- 1:06 ny rad 28s efter matningen: *"Vad säger hästen?"* (68), paus, hästen lyfter huvudet och gnäggar, *"Ja, den gnäggar!"* (69).
+- 2:05 tittut: rad 15c är en närbild på leoparden som klappar i händerna och fnissar medan den svarta kattungen smyger till höbalen utanför bild, sedan *"Oj! Vart tog den svarta kattungen vägen?"* (70) och *"Den har gömt sig. Den är borta!"* (71). Rad 15e zoomar ut till höbalen, *"Kan du hitta den?"*, gisspaus med svansspetsen, sedan tittut som förut. Utgått: 63.
+- 4:15 kattungen som sätter sig: baken ner på marken, kroppen upprätt (32°), frambenen in under bröstet, bakbenen vikta under baken.
+- Repliker 66–71 i `ljud/fix10/` (tagning 1, Eleven v4), normaliserade till −18,5 LUFS. Filmen blir ca 5:15 före prenumerera-kortet.
