@@ -13493,5 +13493,13 @@
   "file": "produktion/youtube/mix/jul-mix/jul-mix.mp4",
   "status": "granska",
   "name": "Julmix: alla 24 luckorna (80 min)"
+ },
+ "JP-short-064-1": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-064-1-1209-2318.mp4",
+  "duration": 38.4,
+  "rendered": "2026-12-09 23:18 (ny short ur avsnittet (vinterböckerna))",
+  "file": "avsnitt/064-vintern-i-boken/shorts/01-fryser-du-om-oronen.mp4",
+  "status": "granska",
+  "name": "Vintern i boken: Fryser du om öronen?"
  }
 }
