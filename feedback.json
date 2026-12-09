@@ -19834,5 +19834,15 @@
   "at": 1796818442527,
   "render": "2026-12-09 12:52 (fix 9: hästen i det ritade stallet får en morot, kattungarnas mjau, färger och tittut bakom höet, i-a och bara åsnan i stallet på uppslag 4, hästen travar in, lägre kattsvansar, nytt mjau)",
   "fixedAt": 1796822666439
+ },
+ "onoiurti27mxg4hmjt": {
+  "ep": "mix-abc-e-h",
+  "time": "19:21",
+  "sec": 1161,
+  "tags": [],
+  "note": "add eyes and mouth and nostrills",
+  "fixed": false,
+  "at": 1796820426857,
+  "render": "2026-12-09 11:16 (fåret och hönan i pusslet har ögon, hönan har ben (19:57, 20:41))"
  }
 }
