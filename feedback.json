@@ -19577,9 +19577,10 @@
   "sec": 1241,
   "tags": [],
   "note": "need legs and eyes",
-  "fixed": false,
+  "fixed": true,
   "at": 1796810103125,
-  "render": "2026-12-09 10:28 (klossarna vid 3:49 går fria, övergången E→gissa på sista slaget utan blink; 074 A till Ö med)"
+  "render": "2026-12-09 10:28 (klossarna vid 3:49 går fria, övergången E→gissa på sista slaget utan blink; 074 A till Ö med)",
+  "fixedAt": 1796811380115
  },
  "o76x47ydfkmxfycl9c": {
   "ep": "mix-abc-e-h",
@@ -19587,8 +19588,9 @@
   "sec": 1197,
   "tags": [],
   "note": "add eyes",
-  "fixed": false,
+  "fixed": true,
   "at": 1796810114208,
-  "render": "2026-12-09 10:28 (klossarna vid 3:49 går fria, övergången E→gissa på sista slaget utan blink; 074 A till Ö med)"
+  "render": "2026-12-09 10:28 (klossarna vid 3:49 går fria, övergången E→gissa på sista slaget utan blink; 074 A till Ö med)",
+  "fixedAt": 1796811380115
  }
 }
