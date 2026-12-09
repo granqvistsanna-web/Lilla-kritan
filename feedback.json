@@ -19852,9 +19852,10 @@
   "sec": 6,
   "tags": [],
   "note": "maybe add a little butterfly for some visual intrest",
-  "fixed": false,
+  "fixed": true,
   "at": 1796822911015,
-  "render": "2026-12-09 14:25 (fix 10)"
+  "render": "2026-12-09 14:25 (fix 10)",
+  "fixedAt": 1796827321217
  },
  "kduyx2cfpemxg5z66w": {
   "ep": "076",
@@ -19862,9 +19863,10 @@
   "sec": 13,
   "tags": [],
   "note": "remove men här är det tomt",
-  "fixed": false,
+  "fixed": true,
   "at": 1796822925080,
-  "render": "2026-12-09 14:25 (fix 10)"
+  "render": "2026-12-09 14:25 (fix 10)",
+  "fixedAt": 1796827321217
  },
  "kag2571dnqmxg5zvnf": {
   "ep": "076",
@@ -19872,9 +19874,10 @@
   "sec": 26,
   "tags": [],
   "note": "improve leo holdong basket and walkign",
-  "fixed": false,
+  "fixed": true,
   "at": 1796822958074,
-  "render": "2026-12-09 14:25 (fix 10)"
+  "render": "2026-12-09 14:25 (fix 10)",
+  "fixedAt": 1796827321217
  },
  "1vfz4n5u1tmxg616ds": {
   "ep": "076",
@@ -19882,9 +19885,10 @@
   "sec": 58,
   "tags": [],
   "note": "carrots IN basked not behind basket - fix this",
-  "fixed": false,
+  "fixed": true,
   "at": 1796823018640,
-  "render": "2026-12-09 14:25 (fix 10)"
+  "render": "2026-12-09 14:25 (fix 10)",
+  "fixedAt": 1796827321217
  },
  "btqff6ifbtmxg61ojp": {
   "ep": "076",
@@ -19892,9 +19896,10 @@
   "sec": 51,
   "tags": [],
   "note": "improve horse exit stable avoid overlap going through walls",
-  "fixed": false,
+  "fixed": true,
   "at": 1796823042180,
-  "render": "2026-12-09 14:25 (fix 10)"
+  "render": "2026-12-09 14:25 (fix 10)",
+  "fixedAt": 1796827321217
  },
  "m6k66fe65dmxg64mch": {
   "ep": "076",
@@ -19902,9 +19907,10 @@
   "sec": 138,
   "tags": [],
   "note": "zoom out when commenting its borta so viewer see its missing, maybe one cat in sitting position and mama cat breating, walking a bit , or laying down chilling",
-  "fixed": false,
+  "fixed": true,
   "at": 1796823179296,
-  "render": "2026-12-09 14:25 (fix 10)"
+  "render": "2026-12-09 14:25 (fix 10)",
+  "fixedAt": 1796827321217
  },
  "ze3mi6yfk3mxg66eve": {
   "ep": "076",
@@ -19912,9 +19918,10 @@
   "sec": 273,
   "tags": [],
   "note": "sitting cat tail is clipped",
-  "fixed": false,
+  "fixed": true,
   "at": 1796823262922,
-  "render": "2026-12-09 14:25 (fix 10)"
+  "render": "2026-12-09 14:25 (fix 10)",
+  "fixedAt": 1796827321217
  },
  "v42h7epstkmxg66w4u": {
   "ep": "076",
@@ -19922,8 +19929,9 @@
   "sec": 284,
   "tags": [],
   "note": "order of counting is weird",
-  "fixed": false,
+  "fixed": true,
   "at": 1796823285294,
-  "render": "2026-12-09 14:25 (fix 10)"
+  "render": "2026-12-09 14:25 (fix 10)",
+  "fixedAt": 1796827321217
  }
 }
