@@ -13509,5 +13509,13 @@
   "file": "avsnitt/064-vintern-i-boken/shorts/02-rulla-rulla-snoboll.mp4",
   "status": "granska",
   "name": "Vintern i boken: Rulla, rulla … snöboll!"
+ },
+ "JP-short-064-4": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-064-4-1209-2318.mp4",
+  "duration": 45.6,
+  "rendered": "2026-12-09 23:18 (ny short ur avsnittet (vinterböckerna))",
+  "file": "avsnitt/064-vintern-i-boken/shorts/04-snogubben-far-en-nasa.mp4",
+  "status": "granska",
+  "name": "Vintern i boken: Snögubben får en näsa"
  }
 }
