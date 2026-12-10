@@ -20413,9 +20413,10 @@
   "sec": 85,
   "tags": [],
   "note": "improve the moo cow sound, use previous sound too. this doesntt sound like cow",
-  "fixed": false,
+  "fixed": true,
   "at": 1796885601326,
-  "render": "2026-12-10 07:46 (fix 17 (snabb): 9 punkter, se manus.md)"
+  "render": "2026-12-10 07:46 (fix 17 (snabb): 9 punkter, se manus.md)",
+  "fixedAt": 1796888628897
  },
  "v3ft5b9dxmmxh7e98k": {
   "ep": "075",
@@ -20423,9 +20424,10 @@
   "sec": 326,
   "tags": [],
   "note": "två line is clipped at end here, record new lines",
-  "fixed": false,
+  "fixed": true,
   "at": 1796885774660,
-  "render": "2026-12-10 07:46 (fix 17 (snabb): 9 punkter, se manus.md)"
+  "render": "2026-12-10 07:46 (fix 17 (snabb): 9 punkter, se manus.md)",
+  "fixedAt": 1796888628898
  },
  "5cwktqc1yumxh7esej": {
   "ep": "075",
@@ -20433,9 +20435,10 @@
   "sec": 333,
   "tags": [],
   "note": "nu har alla djuren fått mat, show leo face and nodd. bra jobbat leoparden malin line",
-  "fixed": false,
+  "fixed": true,
   "at": 1796885799499,
-  "render": "2026-12-10 07:46 (fix 17 (snabb): 9 punkter, se manus.md)"
+  "render": "2026-12-10 07:46 (fix 17 (snabb): 9 punkter, se manus.md)",
+  "fixedAt": 1796888628898
  },
  "fxnryqo46smxh7fo45": {
   "ep": "075",
@@ -20443,8 +20446,9 @@
   "sec": 147,
   "tags": [],
   "note": "maybe something counting element count number of apples pig eat",
-  "fixed": false,
+  "fixed": true,
   "at": 1796885840597,
-  "render": "2026-12-10 07:46 (fix 17 (snabb): 9 punkter, se manus.md)"
+  "render": "2026-12-10 07:46 (fix 17 (snabb): 9 punkter, se manus.md)",
+  "fixedAt": 1796888628898
  }
 }
