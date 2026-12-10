@@ -136,7 +136,7 @@ function delMarke(g, siffra) {
     'stroke-width': 20, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', filter: 'url(#mi-vax-latt)' }, m);
 }
 
-async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = null, abc = null, etikett = '', del = '' }) {
+async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = null, abc = null, etikett = '', del = '', cirkelHoger = false }) {
   if (jul) cirkel = [];
   const svg = parent.ownerSVGElement; defs(svg);
   await document.fonts.load('600 100px Fredoka', titel.join(' ') + kanal + etikett + '0123456789 min');
@@ -151,16 +151,17 @@ async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = nul
   el('image', { href: TEXTUR, x: -40, y: -40, width: 620, height: 820, preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#mi-klipp)', style: 'mix-blend-mode:soft-light' }, s);
 
   // cirkeln: stor och gul, mitten nära hörnet så att bildkanten klipper den
+  // cirkelHoger: uppe till höger i stället, där YouTubes "Ny"-märke inte täcker den (mix 8, Sanna 2026-12-10)
   if (cirkel.length) {
-    const [x, y, r] = [104, 96, 120], c = el('g', { transform: `rotate(-8 ${x} ${y})` }, el('g', { filter: 'url(#mi-skugga)' }, g));
+    const [x, y, r] = cirkelHoger ? [1184, 92, 120] : [104, 96, 120], c = el('g', { transform: `rotate(-8 ${x} ${y})` }, el('g', { filter: 'url(#mi-skugga)' }, g));
     el('circle', { cx: x, cy: y, r: r + 12, fill: '#fff' }, c);
     el('circle', { cx: x, cy: y, r, fill: ljus ? '#fdfbf4' : GUL, filter: 'url(#mi-vax)' }, c);   // på en ljus strimma blir cirkeln vit
     if (cirkel.length === 1) text(cirkel[0], x, y + r * 0.36, r * 1.02, r * 1.5, MORK_TEXT, c);
     else { text(cirkel[0], x + 6, y + 22, r * 0.86, r * 1.3, MORK_TEXT, c); text(cirkel[1], x + 6, y + 72, r * 0.4, r, MORK_TEXT, c); }
   }
 
-  // titeln och kanalnamnet, lutade som strimmans kant
-  const t = el('g', { transform: `translate(0 ${jul ? 36 : 0}) rotate(-7 222 453)`, filter: ljus ? '' : 'url(#mi-skugga-text)' }, g);
+  // titeln och kanalnamnet, lutade som strimmans kant (med cirkelHoger lite högre upp, där cirkeln annars står)
+  const t = el('g', { transform: `translate(0 ${jul ? 36 : cirkelHoger ? -56 : 0}) rotate(-7 222 453)`, filter: ljus ? '' : 'url(#mi-skugga-text)' }, g);
   if (abc) {
     abcKloss(g, farg, abc.bokstav);
     text(titel[0], 222, 590, 64, 330, fg, t);   // "Kritans" mindre, "ABC" stort: seriens namn läses i 168 px
@@ -179,7 +180,7 @@ async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = nul
   }
   if (kanal) text(kanal, 196, 664, 40, 300, fg, g, { opacity: 0.95, transform: 'rotate(-7 196 664)' });
   if (jul) julpynt(g, jul.lucka);
-  if (del) delMarke(g, del);
+  if (del) delMarke(cirkelHoger ? el('g', { transform: 'translate(0 -40)' }, g) : g, del);
   return g;
 }
 
