@@ -20615,5 +20615,95 @@
   "at": 1796894722627,
   "render": "2026-12-10 09:41 (6b: första förhandsvisningen (snabb))",
   "fixedAt": 1796897615122
+ },
+ "up6p2tvd9emxhetdmt": {
+  "ep": "077",
+  "time": "0:19",
+  "sec": 19,
+  "tags": [],
+  "note": "ear is clipped. still wrong sound effect with hej",
+  "fixed": false,
+  "at": 1796898237509,
+  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)"
+ },
+ "9562mf936omxheufl9": {
+  "ep": "077",
+  "time": "0:38",
+  "sec": 38,
+  "tags": [],
+  "note": "better bubble , bigger and more to the right",
+  "fixed": false,
+  "at": 1796898286701,
+  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)"
+ },
+ "f0lepafetxmxheukz9": {
+  "ep": "077",
+  "time": "1:19",
+  "sec": 79,
+  "tags": [],
+  "note": "polish cow utters",
+  "fixed": false,
+  "at": 1796898293685,
+  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)"
+ },
+ "hvrimcluplmxhevc59": {
+  "ep": "077",
+  "time": "1:29",
+  "sec": 89,
+  "tags": [],
+  "note": "make it more clear of leo placing bucket under cow and then more reaction shock of cow moving",
+  "fixed": false,
+  "at": 1796898328893,
+  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)"
+ },
+ "kuk19d9yznmxhevpg8": {
+  "ep": "077",
+  "time": "1:33",
+  "sec": 93,
+  "tags": [],
+  "note": "maybe malin is more clear, jaha kon vill äta lite först",
+  "fixed": false,
+  "at": 1796898346136,
+  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)"
+ },
+ "54s8oe4cm2mxhevwnh": {
+  "ep": "077",
+  "time": "1:38",
+  "sec": 98,
+  "tags": [],
+  "note": "move up camera",
+  "fixed": false,
+  "at": 1796898355469,
+  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)"
+ },
+ "a7tia2a8mpmxhew559": {
+  "ep": "077",
+  "time": "2:00",
+  "sec": 120,
+  "tags": [],
+  "note": "zoom out a bit",
+  "fixed": false,
+  "at": 1796898366477,
+  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)"
+ },
+ "r740u98wxbmxhewuxr": {
+  "ep": "077",
+  "time": "3:36",
+  "sec": 216,
+  "tags": [],
+  "note": "remove malin slurp lines",
+  "fixed": false,
+  "at": 1796898399903,
+  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)"
+ },
+ "cmnv4hjbrjmxhex317": {
+  "ep": "077",
+  "time": "3:36",
+  "sec": 216,
+  "tags": [],
+  "note": "body behind bowl and head inside bowl",
+  "fixed": false,
+  "at": 1796898410395,
+  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)"
  }
 }
