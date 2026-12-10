@@ -1130,7 +1130,7 @@ for (const r of RAD) {
   // fix 9 ("Dra ut och vänd"): kameran glider ut till hela boken med bordet runt, bladet vänds, och kameran glider in medan korten fälls upp
   // fix 11 ("more camera zooms not just cuts"): kameran glider ut och upp till hela boken medan korten fälls (0,7 s), och in igen när bladet
   // har lagt sig (0,8 s). Högre än i fix 9, så att bladets gräs med de tryckta korten syns längre när det lyfts
-  if (namn === 'vand') { const v = r.s + r.v0; vy(r.s + (RM.UTR0[r.id] ?? RM.UTR0.v), 'vand', G0);   // fix 17 ("avoid overlap leo wheelbarrow", 1:41): förra bilden står kvar medan hon går runt kärran
+  if (namn === 'vand') { const v = r.s + r.v0; vy(r.s + (r.id === 'v1' ? 2.13 : Math.max(RM.UTR0.v, r.malin[0][1] + RM.ROST[r.malin[0][0] - 1][1] + 0.15)), 'vand', G0);   // QA: v2–v5 efter Malins första replik; v1 i Malins paus före "Kom!" (närbilden tom, hon vid handtagen)
     glid(v - 0.02, 0.7, 'vandUt', G0); glid(v + VT.ner + VT.vand + 0.05, 0.8, 'vand', G0); forra = key; continue; }
   // fix 9: åkningarna (se gomNara ovan). Varje åkning är en enda glidning till nästa klipp, aldrig två i rad
   if (['09', '19', '24', '29'].includes(r.id)) { vy(r.s, 'gom', G0); const nasta = RAD[RAD.indexOf(r) + 2]; glid(r.s + 0.6, nasta.s - r.s - 0.9, 'gomNara', G0); forra = key; continue; }

@@ -131,7 +131,9 @@ Sannas nio nya punkter på fix 16 (feedbacksidan; de andra tolv i blocket var ga
 - **1:21 hackigt klipp:** när djuret kommer fram (rad 11, 21, 26, 31) glider kameran in på 0,9 s från närbilden på gömstället i stället för att klippa till en nästan likadan bild och skjuta in direkt; zoomen på *"En ko! Hej, kon!"* börjar efter glidningen (1,0 s in).
 - **1:37 fler *mu*:** `mu-1`–`mu-4` var samma fil. Sex nya i ElevenLabs SFX (`mu-5`–`mu-10`, svensk form, inga ord, whisper hör inga ord, −28 LUFS), utspridda över kons alla ljud: gisset (8, 6, 5), *"En ko!"* (7), hungrig (5), glad efter höet (9), närbilden (10) och slutet (7, 6, 8, 5).
 - **1:39 mums-ljudet borta:** `mums-8` i rad 18 låg 0,25 s före Malins *"Oj, du var hungrig!"*; nu bara Malin och sedan *mu*.
-- **1:41 leoparden och kärran:** vid varje sidvändning står förra bilden kvar tills hon har gått runt kärran och tagit handtagen (`UTR0`), så att man inte ser henne gå över kärran; på väg in går hon runt den längre fram (`RUNT` 0,12 → 0,18).
+- **1:41 leoparden och kärran:** vid varje sidvändning står förra bilden kvar tills hon har gått runt kärran och tagit handtagen, så att man inte ser henne gå över kärran: v2–v5 klipper efter Malins första replik (+0,15 s), v1 i pausen före *"Kom!"* (2,13 s in, närbilden på ladan är tom då). På väg in går hon runt den längre fram (`RUNT` 0,12 → 0,18).
+
+**QA:** `qa-film.sh` tom efter varje kolon (replik 51 går med flit 0,2 s in i matraden, som i fix 16). 6:25,1, −14,5 LUFS, topp −2,1 dBFS. Det första klippet vid v1 (1,93 s in) låg 0,1 s från ett tvärt klusilljud i Malins replik 45 och flaggades; det flyttades in i pausen. Sidvändningarnas fem bitar renderades om för sig och skarvades in (5676 bildrutor som förut), förra scenfilmen i `scener/boken/aldre/boken-fix17-fore-klipp.mp4`. Filmen på feedbacksidan (#075), de nio punkterna avbockade.
 
 ## Fix 16 – byggt 2026-12-09
 
