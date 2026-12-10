@@ -20215,9 +20215,10 @@
   "sec": 34,
   "tags": [],
   "note": "skip this glide of camera",
-  "fixed": false,
+  "fixed": true,
   "at": 1796845145527,
-  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)"
+  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)",
+  "fixedAt": 1796885187897
  },
  "3szuz2zk8pmxgj81bs": {
   "ep": "075",
@@ -20225,9 +20226,10 @@
   "sec": 40,
   "tags": [],
   "note": "maybe malin says men var är maten?",
-  "fixed": false,
+  "fixed": true,
   "at": 1796845173688,
-  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)"
+  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)",
+  "fixedAt": 1796885187897
  },
  "83grycr53gmxgj99nz": {
   "ep": "075",
@@ -20235,9 +20237,10 @@
   "sec": 40,
   "tags": [],
   "note": "move bag seeds more to the right so its more center",
-  "fixed": false,
+  "fixed": true,
   "at": 1796845231151,
-  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)"
+  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)",
+  "fixedAt": 1796885187897
  },
  "him90kpyzjmxgjad7u": {
   "ep": "075",
@@ -20245,9 +20248,10 @@
   "sec": 67,
   "tags": [],
   "note": "make the food tray empty, or fill it with water instead",
-  "fixed": false,
+  "fixed": true,
   "at": 1796845282410,
-  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)"
+  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)",
+  "fixedAt": 1796885187897
  },
  "oh1k7mssiamxgjan3e": {
   "ep": "075",
@@ -20255,9 +20259,10 @@
   "sec": 72,
   "tags": [],
   "note": "white rim for milk bringer",
-  "fixed": false,
+  "fixed": true,
   "at": 1796845295210,
-  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)"
+  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)",
+  "fixedAt": 1796885187897
  },
  "k50b1o0i0jmxgjb0rv": {
   "ep": "075",
@@ -20265,9 +20270,10 @@
   "sec": 81,
   "tags": [],
   "note": "jagged cut please fix",
-  "fixed": false,
+  "fixed": true,
   "at": 1796845312939,
-  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)"
+  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)",
+  "fixedAt": 1796885187897
  },
  "oelr0lm7chmxgjbj4b": {
   "ep": "075",
@@ -20275,9 +20281,10 @@
   "sec": 97,
   "tags": [],
   "note": "create more cow muu sounds to use",
-  "fixed": false,
+  "fixed": true,
   "at": 1796845336714,
-  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)"
+  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)",
+  "fixedAt": 1796885187897
  },
  "qaic1rfdfdmxgjbuyu": {
   "ep": "075",
@@ -20285,9 +20292,10 @@
   "sec": 99,
   "tags": [],
   "note": "remove the mums sound and avoid overlap with malin sound",
-  "fixed": false,
+  "fixed": true,
   "at": 1796845352070,
-  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)"
+  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)",
+  "fixedAt": 1796885187897
  },
  "wj6hdl3ovpmxgjch0d": {
   "ep": "075",
@@ -20295,9 +20303,10 @@
   "sec": 101,
   "tags": [],
   "note": "avoid overlap leo wheelbarrow",
-  "fixed": false,
+  "fixed": true,
   "at": 1796845380637,
-  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)"
+  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)",
+  "fixedAt": 1796885187897
  },
  "3fgjq5h2znmxh4avqm": {
   "ep": "076",
