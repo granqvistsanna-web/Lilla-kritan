@@ -86,16 +86,7 @@ async function leoBild() {
   for (const x of [332, 356]) { q.beginPath(); q.arc(x, 377, 12, 0.05 * Math.PI, 0.95 * Math.PI); q.stroke(); }
   return tex(trim(c));
 }
-// solens glada ansikte (kopia av 065 storyboard/uppslaget.js solAnsikte; skivan i sol-bok.png kring (512, 512), k 1,37)
-function solAnsikte(i, cx, cy, k, { glad = 0 } = {}) {
-  const c = duk(i.width, i.height), x = c.getContext('2d'); x.drawImage(i, 0, 0);
-  x.translate(cx, cy); x.scale(k, k); x.translate(-433, -434); cx = 433; cy = 434; x.lineCap = x.lineJoin = 'round';
-  x.fillStyle = `rgba(236,92,96,${0.5 + 0.2 * glad})`; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * 128, cy + 50 - 8 * glad, 42 + 6 * glad, 28 + 4 * glad, 0, 0, 7); x.fill(); }
-  for (const s of [-1, 1]) { const ex = cx + s * 78, ey = cy - 30; x.fillStyle = '#3A2414'; x.beginPath(); x.ellipse(ex, ey, 24 + 3 * glad, 32 + 3 * glad, 0, 0, 7); x.fill();
-    x.fillStyle = '#FFF'; x.beginPath(); x.arc(ex + 8, ey - 12, 9 + 2 * glad, 0, 7); x.fill(); }
-  const mr = 62 + 16 * glad, v0 = 0.22 - 0.07 * glad; x.strokeStyle = '#3A2414'; x.lineWidth = 16; x.beginPath(); x.arc(cx, cy + 22, mr, v0 * Math.PI, (1 - v0) * Math.PI); x.stroke();
-  return c;
-}
+const utanAnsikte = i => { const c = duk(i.width, i.height); c.getContext('2d').drawImage(i, 0, 0); return c; };
 // kycklingen: Flow-tagning 3 (Sanna 2026-12-06 "Chick 3", rekvisita/kyckling-tre.md) med ögonen i kod; gulare och med vit kant 17 px
 // (Sanna 2026-12-07 "make chicks more yellow and white outline", förra i cut/v1/)
 async function kycklingBild(blunda = false) {   // ögonen +24 px: bilden fick marginal för kanten (7/12); blunda: stängda ögon (fix 5, blinkar i ägget)
@@ -151,7 +142,7 @@ export async function byggUppslaget(scen) {
   pa(bredare(HIMMEL, 1.5), 2.03, 0, 0.07 + 2.03 / 2, 0.004, 2.3 * BOK);
   // SOLMOLN (fix 11): molnen och solen, så att de kan poppa in efter sidvändningen
   const SOLMOLN = [[MOLN1, 0.22, -0.7, 1.0], [MOLN2, 0.16, -0.3, 1.22], [MOLN3, 0.13, 0.15, 1.12]].map(([m, h, x, y], i) => pa(m, h, x, y, 0.024 + 0.001 * i));
-  SOLMOLN.push(pa(tex(trim(solAnsikte(SOL_I, 512, 512, 1.37, { glad: 1 }))), 0.5, 0.62, 1.05));   // glad sol (Sanna 2026-12-06 "happy face to sun")
+  SOLMOLN.push(pa(tex(trim(utanAnsikte(SOL_I))), 0.5, 0.62, 1.05));   // fix 19 (Sanna 10/12 "remove face from sun"): solen utan ansikte (förut glad, 6/12)
   platt(tex(mark('#7CCB4E', '#A2DE72', '#5DB040', vagen)), MW, 0, 0, MD, SIDA + 0.0004).name = 'sidan';
 
   // korten per uppslag ur uppslag-layout.json (Sanna 7/12, granska/): det första kortet är ladugården (1, 6) eller saken djuret gömmer

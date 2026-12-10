@@ -1068,6 +1068,7 @@ U.satt(PARM[1]); scen.updateMatrixWorld(true);
 // grisNara: grisen och äpplena vid nosen ("more close zooms" 2:44)
 { const KO = DPOS('ko'), GR2 = DPOS('gris');
   U.VY.karraNara = () => [v3(KARR1[0] + 0.03, 0.29, KARR1[1] + 0.68), v3(KARR1[0] + 0.03, 0.19, KARR1[1]), 30];
+  U.VY.karraLeo = () => [v3(KARR1[0] - 0.12, 0.31, KARR1[1] + 0.85), v3(KARR1[0] - 0.12, 0.19, KARR1[1]), 30];   // fix 19: kärran och leoparden vid handtagen, när kameran följer henne i v1
   U.VY.naraKo = () => [v3(KO[0] + 0.09, 0.3, KO[1] + 0.84), v3(KO[0] + 0.09, 0.21, KO[1]), 28];   // fix 16: 0,06 åt höger, leopardens svans stack in från vänster
   U.VY.leo6nara = () => [v3(LEO6[0] + 0.16, 0.3, LEO6[1] + 0.72), v3(LEO6[0] + 0.16, 0.24, LEO6[1] - 0.07), 28];   // fix 16: leoparden och kärran hela, hönan och kycklingarna utanför
   // fix 9 ("add some more cool kameraåkningar where they fit"): långsamma åkningar där ingen går (Sanna 7/12: ingen kamerarörelse medan någon går).
@@ -1098,7 +1099,7 @@ U.satt(PARM[1]); scen.updateMatrixWorld(true);
   U.VY.kyckRakna = () => [v3(0.22, 0.22, 0.34 + 1.3), v3(0.22, 0.13, 0.34), 8.5]; }
 // fix 14 (Sanna 8/12 "förbättra kameravinklar och overall flow, ungefär som kritans bok sommar eller höst"): kameran lite högre i
 // figurernas bilder och tittar ner på marken som en scen (062:s lyft), mindre himmel och mer gräs runt djuren
-const KLYFT = /^(nara|naraKo|grisNara|karra1|karraNara|hej-|gom)/, KLYFT2 = /^(halv$|mata$|djur$)/;
+const KLYFT = /^(nara|naraKo|grisNara|karra1|karraNara|karraLeo|hej-|gom)/, KLYFT2 = /^(halv$|mata$|djur$)/;
 const KAM = kamera(cam, U.VY, { fovGlid: true, lyft: n => KLYFT2.test(n) ? 0.11 : KLYFT.test(n) ? 0.06 : 0, blur: n => /nara|agg/.test(n) ? 0.008 : /halv|djur|mata|gom|leo6|hej|karra/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
 const GLID = { '11': [0, 0.9], '21': [0, 0.9], '26': [0, 0.9], '31': [0, 0.9], '23b': [0.1, 1.0], '23c': [0, 1.2], '03': [0, 1.6], '12': [0.1, 1.0], '21b': [0.1, 1.0], '26b': [0.1, 1.0], '31b': [0.1, 1.0], '33': [0, 0.8], '36': [0, 1.2], '39': [0, 1.0], '16': [0, 0.8] };
 let forra = '';
@@ -1142,7 +1143,9 @@ for (const r of RAD) {
   // fix 11 ("more camera zooms not just cuts"): kameran glider ut och upp till hela boken medan korten fälls (0,7 s), och in igen när bladet
   // har lagt sig (0,8 s). Högre än i fix 9, så att bladets gräs med de tryckta korten syns längre när det lyfts
   if (namn === 'vand') { const v = r.s + r.v0; if (r.id === 'v5') vy(r.s + RM.V5.nick - 0.35, 'leoReak', G0);   // fix 18: närbild på leoparden när hon nickar
-    vy(r.s + (r.id === 'v1' ? 2.13 : Math.max(RM.UTR0[r.id] ?? RM.UTR0.v, r.malin[0][1] + RM.ROST[r.malin[0][0] - 1][1] + 0.15)), 'vand', G0);   // QA: v2–v5 efter Malins första replik; v1 i Malins paus före "Kom!" (närbilden tom, hon vid handtagen)
+    // fix 19 (Sanna 10/12 "camera must follow leo", 0:58): i v1 följer kameran henne från ladan till kärran och glider ut när hon skjuter iväg (förut stod närbilden på ladan tom ca 1 s)
+    if (r.id === 'v1') { glid(r.s + 0.3, 1.45, 'karraLeo', G0); glid(r.s + RM.UTR0.v1 + 0.05, 1.1, 'vand', G0); }
+    else vy(r.s + Math.max(RM.UTR0[r.id] ?? RM.UTR0.v, r.malin[0][1] + RM.ROST[r.malin[0][0] - 1][1] + 0.15), 'vand', G0);   // QA: v2–v5 efter Malins första replik
     glid(v - 0.02, 0.7, 'vandUt', G0); glid(v + VT.ner + VT.vand + 0.05, 0.8, 'vand', G0); forra = key; continue; }
   // fix 9: åkningarna (se gomNara ovan). Varje åkning är en enda glidning till nästa klipp, aldrig två i rad
   if (['09', '19', '24', '29'].includes(r.id)) { vy(r.s, 'gom', G0); const nasta = RAD[RAD.indexOf(r) + 2]; glid(r.s + 0.6, nasta.s - r.s - 0.9, 'gomNara', G0); forra = key; continue; }
