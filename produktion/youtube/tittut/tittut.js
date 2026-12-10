@@ -480,6 +480,7 @@ async function tittut(g) {
     // g.tittutSen (kaninen vid svampen, Sanna 2026-11-14: Malin är alltid lite före handlingen): "ut" och poppljudet kommer så mycket senare, när huvudet faktiskt syns
     const SEN = g.tittutSen ?? 0;
     sag(R.tittut + POPP - off + SEN, tf); e = tf ? R.tittut + POPP - off + SEN + LANGD[tf] : R.tittut;
+    if (tf) R.tittutFil = R.tittut + POPP - off + SEN;   // g.klippForeTittut: där Malins "Tittut!"-fil börjar
     fx(R.tittut + POPP + SEN, 'pop', 0.8);
     if (g.glad) { fx(R.tittut + POPP + 0.5, 'svansvift', 0.5); if (i % 2) fx(R.tittut + POPP + 0.1, 'vov-pip', 0.7); }   // svansen viftar, och ett litet vov när babblet inte hörs (Hugo)   // svansen viftar (Hugo); tyst tills familjen finns
     // sista rundan: "Du hittade björnen!" 0,9 s efter poppet (huvudet är uppe efter 0,75 s), björnens brum efter repliken
@@ -1194,7 +1195,11 @@ async function tittut(g) {
         continue;
       }
       if (g.klippKamera) {   // v3: klipp i stället för zoom. Halvnära när den gömmer sig, närbild på gömstället i pausen, ansiktet på "ut", tillbaka vid hoppet
-        const pf = lage(R.tittut + 1.0), ans = [pf.x, pf.y + (pf.sjunk ?? 0) - H * 0.72, 2.2], k = R.tittut + POPP + (g.tittutSen ?? 0);
+        // g.klippForeTittut (grisen i julskogen, QA julmixen 2026-12-09): klippet på poppet låg mellan "Tit-" och "-tut" i Malins "Tittut!"
+        // (qa-scen: röst tvärt vid klipp). Nu klipps bilden till ansiktet strax före ordet (filen börjar ca 0,15 s före "Tit-"), huvudet poppar
+        // upp i närbilden på "-tut" som förut och hela ordet hörs i samma bild. Efter ordet gick inte: runda 3 klipper ut igen innan ordet är slut.
+        const pf = lage(R.tittut + 1.0), ans = [pf.x, pf.y + (pf.sjunk ?? 0) - H * 0.72, 2.2], k0 = R.tittut + POPP + (g.tittutSen ?? 0),
+          k = g.klippForeTittut && R.tittutFil != null ? Math.min(k0, R.tittutFil - 0.05) : k0;
         nya.push([R.retas[0] - 0.33, ...vid], [R.retas[0] - 0.3, ...nar], [k - 0.03, ...nar], [k, ...ans], [R.ansSlut - 0.03, ...ans], [R.ansSlut, ...nar], [R.slut - 1.0, ...nar]);
         if (g.blunda) nya.push([(T.rundor[R.i + 1]?.ga[0] ?? T.mitt[0] + 0.4) - 0.02, ...nar]);   // blunda: håll bilden tills ögonen sluts, ingen långsam utzoom
         continue;

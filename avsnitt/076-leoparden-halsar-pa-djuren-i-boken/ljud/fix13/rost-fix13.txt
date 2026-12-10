@@ -1,0 +1,10 @@
+73-ja-kom-fler-djur  [happy] Ja! Kom, vi går och hälsar på fler djur!
+74-kasta  [playful] Kasta!
+75-hamta  [playful] Hämta!
+76-vad-kul-halsa  [warm] Vad kul det var att hälsa på djuren!
+77-dags-att-saga-hej-da  [warm] Det får vi göra om snart. Men nu är det dags att säga hej då.
+78-hej-da-stallet  [warm] Hej då, stallet!
+79-hej-da-hasten-asnan  [warm] Hej då, hästen! Hej då, åsnan!
+80-hej-da-hunden  [warm] Hej då, hunden!
+81-hej-da-katterna  [warm] Hej då, katten! Hej då, kattungarna!
+82-hej-da-leoparden  [happy] Och hej då, leoparden! Vi ses!

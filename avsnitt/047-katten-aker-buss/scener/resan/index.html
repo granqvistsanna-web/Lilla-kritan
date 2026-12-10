@@ -899,12 +899,15 @@ const VOL = f => /^mjau/.test(f) ? 0.85 : /snoplog/.test(f) ? 0.45 : /^buss\/(bu
 // [ss, var i raden: + så många s efter replikens plats]. 25 läggs 1,0 s tidigare än förut (Sanna 2026-11-20: pausen efter "Vad ser katten?"
 // som de andra frågorna, ca 5,7 s)
 const TRIM = EN ? {} : { '25-en-snogubbe': [1.25, 0.25], '29-nu-aker-bussen-genom': [1.15, 1.15] };
+// mjau-gullig-7 (tre mjau) är avklippt mitt i det tredje mjauet (sista 20 ms lika starka som ljudet), och i rad 12 kom avklippningen
+// 0,2 s före klippet till rad 13 (qa-scen "röst tvärt vid klipp" på julmixen 2026-12-09): bara de två hela mjauen, slut i tystnaden efter mjau två
+const KORT = { 'mjau-gullig/mjau-gullig-7': { langd: 1.05, fade: 0.08 } };
 function ljud() {
   const ut = [];
   for (const r of RAD_L) {
     for (const [n, o] of r.malin || []) { const namn = ROSTER[n - 1][0], [ss, dt] = TRIM[namn] || [0, 0];
       ut.push({ t: r.s + o + dt, ss, fil: `assets/ljud/roster/katten-aker-buss${X}/${namn}.m4a`, vol: 1.0 }); }
-    for (const [f, o] of r.ljud || []) if (f) ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: VOL(f) });
+    for (const [f, o] of r.ljud || []) if (f) ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: VOL(f), ...KORT[f] });
   }
   ut.push({ t: at('4') + 4.45, fil: E + 'fagel-pip/fagel-pip-1.m4a', vol: 0.3 });   // fågeln på skylten piper lågt när Malin tystnat
   ut.push({ t: FAGEL_IN()[1] + 0.1, fil: E + 'fagel-pip/fagel-pip-1.m4a', vol: 0.3 });   // och när den landat i rad 1

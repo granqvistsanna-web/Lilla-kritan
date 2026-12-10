@@ -19,9 +19,9 @@ DELAR = [
  ('C', film('c'), 249.91, 2.1, 237.86, '#8E5BD0', {'gissa': gissa('cykelhjalm')}),
  ('D', film('d'), 259.70, 2.1, 246.85, '#E0803A', {'gissa': gissa('drake-gron'), 'krit': 244.7}),   # sista slaget 244,6, sedan 2 s svans (som E, 2026-12-09)
  ('E', film('e'), 257.73, 2.1, 245.14, '#3E9E4F', {'gissa': gissa('eka'), 'krit': 242.2}),   # krit: kritövergången börjar på sista slaget (E:s sång klingar av 3 s före hej då; feedback mix-abc-e-h 4:00, 2026-12-09)
- ('F', film('f'), 266.71, 2.1, 253.82, '#1C9C9A', {'gissa': gissa('fisk')}),
+ ('F', film('f'), 266.71, 2.1, 253.82, '#1C9C9A', {'gissa': gissa('fisk'), 'krit': 253.0}),   # bokstäverna krymper och klossarna kommer upp från 253,4 (QA mix-abc-e-h 8:40, 2026-12-10)
  ('G', film('g'), 267.30, 3.4, 253.90, '#E9B021', {'YTA': '896,553', 'gissa': gissa('gurka')}),
- ('H', film('h'), 286.80, 2.1, 273.65, '#D8719C', {'gissa': gissa('helikopter')}),
+ ('H', film('h'), 286.80, 2.1, 273.65, '#D8719C', {'gissa': gissa('helikopter'), 'krit': 272.75}),   # sista slaget 272,8, bokstäverna krymper från 273,3 (QA mix-abc-e-h 18:21, 2026-12-10)
  ('I', film('i'), 264.57, 2.1, 251.43, '#DE8878', {'gissa': gissa('isbjorn')}),
  ('J', film('j'), 295.60, 2.1, 282.26, '#86B52C', {}),
 ]
@@ -45,13 +45,14 @@ finns = lambda f: f and os.path.exists(f)
 for l, f, L, *_ in DELAR: assert abs(langd(f) - L) < 0.25, f'{l}: {f} är {langd(f)} s, väntade {L}; mät om in/slut'
 shutil.rmtree(T, ignore_errors=True); os.makedirs(T)
 
-def klipp(namn, f, inn, ut, tal=None, fadein=True):
-    """Bild inn–ut i 30 fps, ljudet till −15 LUFS. tal: ljudet klipps där (tonas 0,15 s), resten tyst."""
+def klipp(namn, f, inn, ut, tal=None, fadein=True, fadeut=0):
+    """Bild inn–ut i 30 fps, ljudet till −15 LUFS. tal: ljudet klipps där (tonas 0,15 s), resten tyst. fadeut: tona ut sista sekunderna."""
     n = rutor(ut - inn); sek = n / 30; tal = sek if tal is None else tal
     ff('-ss', inn, '-i', f, '-vf', SKALA + ',tpad=stop_mode=clone:stop_duration=1', '-frames:v', n, *V, f'{T}/{namn}.mp4')
     fk = f'[0:a]volume={-15 - lufs(f, inn, tal):.2f}dB,aresample=192000,alimiter=limit=0.74:level=false,aresample=48000'
     if tal < sek: fk += f',afade=t=out:st={tal - 0.15:.3f}:d=0.15'
     if fadein: fk += ',afade=t=in:d=0.1'
+    if fadeut and tal >= sek: fk += f',afade=t=out:st={tal - fadeut:.3f}:d={fadeut}'
     ff('-ss', inn, '-t', f'{tal:.3f}', '-i', f, '-filter_complex', fk + f',apad,atrim=0:{sek:.6f}[o]', '-map', '[o]', *W, f'{T}/{namn}.wav')
     return sek
 
@@ -87,7 +88,7 @@ def del_(i):
     sek = klipp(f'{i}a', f, inn, ut, tal=min(slut, ut) - inn, fadein=i > 0)
     g, sist = o.get('gissa'), i + 1 == len(DELAR)
     if finns(g):   # Gissa teckningen: hela filmen utom sista 1,1 s tomt papper, som klossen kommer in över
-        gu = langd(g) - 1.1; klipp(f'{i}g', g, 0, gu); krit(f'{i}a', f'{i}g', farg)
+        gu = langd(g) - 1.1; klipp(f'{i}g', g, 0, gu, fadeut=0.3); krit(f'{i}a', f'{i}g', farg)   # fadeut: bädden klipptes tvärt med ett klick vid klossbytet (QA mix-abc-e-h, 2026-12-10)
         if not sist: klossbyte(f'{i}b', g, gu, i + 1, 1 if i % 2 == 0 else -1)
     elif not sist: klossbyte(f'{i}b', f, inn + sek, i + 1, 1 if i % 2 == 0 else -1)
     return l

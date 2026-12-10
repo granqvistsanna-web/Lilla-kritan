@@ -1,5 +1,7 @@
 # YouTube (engelska) – Avsnitt 020 Muddy Bath
 
+**Uppladdad 9 dec 2026, schemalagd 31 dec 09:00:** https://youtu.be/34XitvohAas
+
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-020-en.mp4` (4:38). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Muddy Bath", "5 min").
 
 En bilderbok utan sång (Little Animal Stories): Shanny berättar och grisen svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).

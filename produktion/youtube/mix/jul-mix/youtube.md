@@ -2,7 +2,7 @@
 
 **Inte uppladdad.** Utkast 2026-12-09, väntar på att Sanna godkänner filmen.
 
-Kanal: **lilla kritan**. Fil: `jul-mix.mp4` (1:19:59), byggd 2026-12-09 med `bash produktion/youtube/mix/scenmix.sh jul-mix`. Miniatyr: `thumbnail/miniatyr-strimma.png` (röd strimma, "Julmix", "80 min"; grisen, lammet och hunden i tomteluvor vid julgranen, Sanna valde alternativ A 9/12).
+Kanal: **lilla kritan**. Fil: `jul-mix.mp4` (1:19:51), byggd 2026-12-09 kväll med nya Borsta, borsta jul (Suno) och QA-fixarna i 034, 039, 041, 047, 050, tittut och pussel lucka 13 med `bash produktion/youtube/mix/scenmix.sh jul-mix`. Miniatyr: `thumbnail/miniatyr-strimma.png` (röd strimma, "Julmix", "80 min"; grisen, lammet och hunden i tomteluvor vid julgranen, Sanna valde alternativ A 9/12).
 Kapitlen kommer ur `kapitel.txt`, med ändringar för YouTube: introt (9 s) ingår i första kapitlet och prenumerera-kortet (6 s) i det sista, eftersom kapitel måste vara minst 10 s. Svaret står inte i kapitlet (pusslen heter "Lägg pussel", gissa heter "Gissa teckningen"). **Byggs mixen om: gör om kapitlen.**
 **Ljudkrediterna (CC BY) måste stå i beskrivningen:** samma fyra som i julkalenderns luckor (`julkalender-youtube.md`).
 
@@ -40,10 +40,10 @@ Tecknade bilderböcker i vaxkrita för de minsta, ungefär 1–4 år. Berättare
 54:16 Bruna sången
 57:57 Katten åker buss
 1:02:54 Borsta, borsta jul
-1:05:42 Rosa sången
-1:09:07 Musen pyntar granen
-1:13:15 Kaninen bygger torn
-1:16:09 Leoparden vaknar på julafton
+1:05:34 Rosa sången
+1:08:59 Musen pyntar granen
+1:13:06 Kaninen bygger torn
+1:16:00 Leoparden vaknar på julafton
 
 Ljud: Cotton Thud by rainial.co (freesound.org), CC BY 4.0. Happy chirp, friendly bird by kevinmead (freesound.org), CC BY 4.0. pineforest winter NL by klankbeeld (freesound.org), CC BY 4.0. slide_whistle_down_slow_01 by joedeshon (freesound.org), CC BY 4.0.
 

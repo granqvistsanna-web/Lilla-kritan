@@ -19,8 +19,8 @@
 3256.233 Bruna sången
 3477.233 Katten åker buss
 3774.533 Borsta, borsta jul
-3942.733 Rosa sången
-4147.833 Musen pyntar granen
-4395.433 Kaninen bygger torn
-4569.033 Leoparden vaknar på julafton
-4793.133 Prenumerera
+3934.233 Rosa sången
+4139.333 Musen pyntar granen
+4386.933 Kaninen bygger torn
+4560.533 Leoparden vaknar på julafton
+4784.633 Prenumerera

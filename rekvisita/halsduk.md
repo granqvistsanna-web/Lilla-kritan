@@ -4,6 +4,8 @@ En kort, knubbig stickad jul-halsduk i rött (`#C8372D`) och varmvitt (`#F4EFE6`
 
 **I julborstasången (038):** kaninens halsduk (Sanna 2026-11-14: "ta dina förslag"). Läggs runt halsen i kod, under huvudet, med den hängande änden åt det håll kaninen tittar bort från. Den måste inte följa med öronen men ska följa kroppens gungning och kroppsböjen. Halsduken får inte täcka munnen eller hakan i närbilderna (ansiktet 2,8 och munnen 4,0): lägg den lågt på halsen. Speglas bara om hela figuren tittar åt andra hållet.
 
+**Omgjord 2026-12-09** (Sanna: *"the buddy halsduk on borsta tänderna looks bad"*: förut ett stelt urklipp ovanpå kroppen som stack ut över kanterna, hängde ner mot benen och nuddade nosen i närbilderna): som i 050 sitter halsduken nu i kaninens `.kropp`, maskad med kroppens form så att bandets ändar går runt kanten, lägre på halsen (`translate(484 574) scale(0.76 0.5)`), och snibben är en egen bit som svänger lite i takt kring fästet under bandet. Se `halsduk()` i `avsnitt/038-borsta-borsta-jul/scener/badet/index.html`.
+
 **Urklippet:** `assets/rekvisita/halsduk/cut/halsduk.png`, 1024², vit kant 8 px (ca 1 %, med `tunn_kant.py 8`), innehåll ca x 130–917, y 282–770.
 
 **Bild (2026-11-14, Google Flow, Nano Banana Pro, 0 krediter, stilreferenser `assets/rekvisita/tomteluva/cut/tomteluva.png` och `assets/rekvisita/tavlan/tavlan.jpeg`):** tre tagningar i `assets/rekvisita/halsduk/original/`. Vald nr 2 (Claudes val, Sanna: "halsduk 2"): tydligast ränder och en fin böj. Urklippt med `python3 verktyg/klistra.py` och kanten omräknad.

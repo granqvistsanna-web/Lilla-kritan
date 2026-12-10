@@ -25,9 +25,6 @@ Egna uppladdningar på **Tiny Crayon TV**. YouTubes flerspråkiga ljudspår (eng
 | 059 Räven plockar blåbär (Blueberry Picking) | klar (4:23) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | 📅 10 dec 17:00, https://youtu.be/BCVqmf8YYNw |
 | 060 Kaninen går på pottan (Potty Time!) | klar (4:47) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen) | 📅 11 dec 17:00, https://youtu.be/5ktW2zuB7Ls |
 | 024 Lammet klär på sig (Boots On!) | klar (3:14), slutrenderad i molnet 5 dec, QA ren | `miniatyr-strimma-en.png` (slutlängd, "Boots On!") | ✅ klar 5 dec (kapitel ur slutfilmen) | 📅 12 dec 17:00, https://youtu.be/FW_QX6O9yO8 |
-| 052 Zebran klär på sig | omrenderas (feedback 4/12 kväll), fix-052-en | `miniatyr-strimma-en.png` (fix-052-en uppdaterar tid) | ✅ klar (kolla att filmen är den fixade före uppladdning) | |
-| 020 Grisen badar (Muddy Bath) | klar utan badrumsljudet (4:38) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen), väntar på Sannas granskning | |
-| 023 Björnen tvättar händerna (Clean Paws!) | klar utan badrumsljudet (3:46) | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen), väntar på Sannas granskning | |
 | 054 Lammet badar (Bath Time!) | klar utan badrumsljudet (5:05), QA-fix 5 dec: engelska Hi!, lätena och båttutet före Shanny | `miniatyr-strimma-en.png` (slutlängd), nu 5 min | ✅ klar 5 dec (kapitel mätta om, `film/qa-en-rapport.md` klar att ladda upp), väntar på Sannas granskning | |
 | 056 Räven lägger sig (Good Night!) | klar med stjärnorna (4:10), QA-fix 5 dec: *"Under the bed!"* (3:13) och nallens hopp (3:18), `film/qa-en-rapport.md` | `miniatyr-strimma-en.png` (slutlängd) | ✅ klar 5 dec (kapitel ur slutfilmen, 3:14 *There! Under the bed*), väntar på Sannas granskning | |
 | 062 Sommaren i boken (Summer) | klar (5:20), slutrenderad i molnet 5 dec, QA ren | `miniatyr-bok-en.png` görs efter slutrenderingen | ✅ 5 dec (kapitel ur förhandsvisningen, mät om på slutfilmen) | |
@@ -82,6 +79,17 @@ Egna uppladdningar på **Tiny Crayon TV**. YouTubes flerspråkiga ljudspår (eng
 | ABC K (Crayon's ABC: The Letter K) | klar | se `en/youtube.md` | ✅ 7 dec (sessionen en-sang-abc) | 📅 29 dec 09:00, https://youtu.be/G4izFAOSFNg |
 | Pussel mix 6b (EN) | klar | se `en/youtube.md` | ✅ 7 dec (sessionen en-sang-abc) | 📅 29 dec 17:00, https://youtu.be/TUEx0DuWcqM |
 | ABC M (Crayon's ABC: The Letter M) | klar | se `en/youtube.md` | ✅ 7 dec (sessionen en-sang-abc) | 📅 30 dec 09:00, https://youtu.be/oYUx0yb6cr0 |
+| ABC C (uppladdad 9 dec) | klar | `miniatyr-strimma-en.png` | `en/youtube.md` | 📅 30 dec 17:00, https://youtu.be/Rwwl0pagN7w |
+| 020 (uppladdad 9 dec) | klar | `miniatyr-strimma-en.png` | `en/youtube.md` | 📅 31 dec 09:00, https://youtu.be/34XitvohAas |
+| ABC E (uppladdad 9 dec) | klar | `miniatyr-strimma-en.png` | `en/youtube.md` | 📅 31 dec 17:00, https://youtu.be/sUwSPr0JeQQ |
+| 023 (uppladdad 9 dec) | klar | `miniatyr-strimma-en.png` | `en/youtube.md` | 📅 1 jan 2027 09:00, https://youtu.be/jmrclOC7q_A |
+| ABC F (uppladdad 9 dec) | klar | `miniatyr-strimma-en.png` | `en/youtube.md` | 📅 1 jan 2027 17:00, https://youtu.be/d1ZReNPm9ZI |
+| 031 (uppladdad 9 dec) | klar | `miniatyr-strimma-en.png` | `en/youtube.md` | 📅 2 jan 2027 09:00, https://youtu.be/fWWxEpHe9Mc |
+| ABC G (uppladdad 9 dec) | klar | `miniatyr-strimma-en.png` | `en/youtube.md` | 📅 2 jan 2027 17:00, https://youtu.be/aNVirMceoXs |
+| 052 (uppladdad 9 dec) | klar | `miniatyr-strimma-en.png` | `en/youtube.md` | 📅 3 jan 2027 09:00, https://youtu.be/k6YTgE3N7_o |
+| ABC H (uppladdad 9 dec) | klar | `miniatyr-strimma-en.png` | `en/youtube.md` | 📅 3 jan 2027 17:00, https://youtu.be/G-hkrlacT3c |
+| ABC I (uppladdad 9 dec) | klar | `miniatyr-strimma-en.png` | `en/youtube.md` | 📅 4 jan 2027 09:00, https://youtu.be/_1tfZXs0c4c |
+| ABC J (uppladdad 9 dec) | klar | `miniatyr-strimma-en.png` | `en/youtube.md` | 📅 4 jan 2027 17:00, https://youtu.be/nmGuUAsdC74 |
 
 Bilderböckernas engelska miniatyrer har titeln och YouTube-titeln i `verktyg/miniatyr.html` (*… with the Lamb | Little Animal Stories – … | Tiny Crayon TV*) och längden ur slutfilmen (4 dec kväll); ändras filmen till en annan hel minut, ändra `tid` och rendera om. Kapitlen börjar med kritan vid 0:00 (introt ingår, YouTube kräver minst 10 s per kapitel).
 

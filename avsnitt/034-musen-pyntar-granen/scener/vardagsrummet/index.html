@@ -372,6 +372,16 @@ const SLUT = {};
   } }
 const FORE = id => { const i = RAD.findIndex(r => r.id === id); return i > 0 ? SLUT[RAD[i - 1].id] : KULOR; };
 
+// Närbilden på julgransfoten i tittpausen (rad 17 efter Malins fråga till "Ja, där!" i 18; QA julmixen 2026-12-09: bilden stod
+// helt still i 5,7 s). Kameran glider långsamt in mot den gömda blå kulan (2,6 → 2,8, kulan står kvar på samma ställe i bild,
+// stannar mjukt vid klippet), och kulan gungar till lite när glittret kommer (tipset), rullar på stället bakom foten. s = s i närbilden.
+const FOT_IN = () => M(22, '17') + LANGD(22) + 0.2, FOT_LANGD = () => Rd['17'].d - FOT_IN() + 1.25;
+const kamTx = (z, cx, w) => Math.max(w - w * z, Math.min(0, w / 2 - cx * z));
+const fotKam = s => { const [z0, cx0, cy0] = K.FOT, z = lerp(z0, 2.8, mjuk(s / FOT_LANGD())), b = [GOMD[0], GOMD[1] - (KULA.botten - KULA.mitt[1]) * KULA.s];
+  const sx = kamTx(z0, cx0, 1920) + b[0] * z0, sy = kamTx(z0, cy0, 1080) + b[1] * z0;   // kulans mitt i bild vid klippet
+  return [z, (960 - sx) / z + b[0], (540 - sy) / z + b[1]]; };
+const fotGung = s => { const w = s - 3.0; return w > 0 && w < 1.4 ? 5 * Math.exp(-2.2 * w) * Math.sin(2 * Math.PI * 1.3 * w) * (1 - del(1.1, 1.4, w)) : 0; };
+
 // tl i raden → läget. Varje rad returnerar { plats, kam, f, p, pos, kulor, … }
 const EFTER_PALL = id => RAD.findIndex(r => r.id === id) > RAD.findIndex(r => r.id === '13b');
 const RUM = (id, o = {}) => ({ plats: 'rum', kam: K.STA, pos: EFTER_PALL(id) ? STA2 : STA, kulor: { ...FORE(id) }, ...o });
@@ -491,14 +501,15 @@ const S = {
   '14': upp('14', 'rod', 19), '15': upp('15', 'gul', 20),
   '16': (tl, d) => { const a = del(0.85, 1.2, tl), b = del(2.05, 2.45, tl), x = -16 * a + 32 * b;   // ner, vänster, höger: glider (QA 2026-11-21)
     return RUM('16', { kam: K.STA, f: ANS('nyfiken', { titt: [x, lerp(14, 4, a)] }), p: POS({ rikt: 0.3 * x / 16, oron: [4, -4] }) }); },
-  '17': (tl, d) => { const c = M(22, '17') + LANGD(22) + 0.2;
-    return RUM('17', { kam: tl < c ? K.STA : K.FOT, f: ANS('nyfiken', { titt: [lerp(-14, 14, del(1.8, 2.2, tl)), 8] }), p: POS({ oron: [4, -4] }), gomdSkimmer: del(c + 3.0, c + 3.6, tl) * 0.6 }); },
+  '17': (tl, d) => { const c = FOT_IN(), s = tl - c;
+    return RUM('17', { kam: tl < c ? K.STA : fotKam(s), f: ANS('nyfiken', { titt: [lerp(-14, 14, del(1.8, 2.2, tl)), 8] }), p: POS({ oron: [4, -4] }), gomdSkimmer: del(c + 3.0, c + 3.6, tl) * 0.6,
+      ...(s > 0 && { kulor: { ...FORE('17'), bla: { gomd: true, gung: fotGung(s) } } }) }); },
   // den blå rullar fram och hoppar tillbaka upp i lådan (0,9–2,3 s), sedan tar musen den (som de andra, T.a 2,5 s)
   // QA 2026-11-27: klippet till halvbilden i pausen efter "Ja, där!" (1,25 s), inte mitt i ordet; kulan börjar rulla i närbilden
   '18': (tl, d) => { const r = del(1.1, 2.4, tl), arm = 30 * (1 - del(1.8, 2.5, tl));
     if (tl > 2.5) { const y = pynta(tl, 'bla', { a: 2.5, g: 3.6, u: 99, u2: 99.5, pl: 100 });
       return RUM('18', { kam: K.STA, f: L.blanda(ANS('jatteglad'), y.f, del(2.5, 3.0, tl)), p: y.p, pos: y.pos, kulor: { ...FORE('18'), bla: y.kula } }); }
-    return RUM('18', { kam: tl < 1.25 ? K.FOT : K.STA, f: ANS('jatteglad'), p: POS({ armar: [arm, arm] }), gomdSkimmer: tl < 1.25 ? 1 : 0, kulor: { ...FORE('18'), bla: r < 1 ? { rull: 1 - r } : G0 } }); },
+    return RUM('18', { kam: tl < 1.25 ? fotKam(Rd['17'].d - FOT_IN() + tl) : K.STA, f: ANS('jatteglad'), p: POS({ armar: [arm, arm] }), gomdSkimmer: tl < 1.25 ? 1 : 0, kulor: { ...FORE('18'), bla: r < 1 ? { rull: 1 - r } : G0 } }); },
   '19': upp('19', 'bla', 24),
   '20': (tl, d) => { const c = M(26, '20') - 0.2;
     return RUM('20', { kam: tl < c ? K.HEL : K.GRAN, f: tl < c ? ANS('jatteglad') : ANS('nyfiken', { titt: [14, -14] }), p: POS({ upp: tl < c ? 0 : 0.6 }), glimt: bump(0.3, 1.3, tl), glimtVar: 'alla' }); },
@@ -574,7 +585,7 @@ function kula(n, X, st, t) {
   else if (X.iHand) { hang(hand(), 3 * Math.sin(t * 1.7 + n.length), 'gomd'); tass(); }   // öglan i handen: framför kroppen, tassen ovanpå
   else if (X.gran) { const g = X.gung, v = 6 * Math.exp(-1.6 * g) * Math.sin(2 * Math.PI * 1.1 * g) + 0.8 * Math.sin(t * 0.9 + n.length), k = mjuk(g / 0.35);
     hang(k < 1 ? [lerp(KTH[n][0], KT_[n][0], k), lerp(KTH[n][1], KT_[n][1], k)] : KT_[n], v, k < 1 ? 'gomd' : 'kulgran'); }
-  else if (X.rull != null || X.gomd) { const u = X.gomd ? 1 : mjuk(X.rull), x = lerp(KG.bla[0], GOMD[0], u);
+  else if (X.rull != null || X.gomd) { const u = X.gomd ? 1 : mjuk(X.rull), x = lerp(KG.bla[0], GOMD[0], u) + (X.gung || 0) / 57.3 * KULA.r * s;   // gung: rullar några grader på stället
     // rullar över lådans högra kant och ramlar mjukt ner bakom julgransfoten (y = kulans underkant)
     const kant = (LADA.x1 - KG.bla[0]) / (GOMD[0] - KG.bla[0]), y = u < kant ? lerp(KG.bla[1], KG.bla[1] - 6, u / kant) : lerp(KG.bla[1] - 6, GOMD[1], ((u - kant) / (1 - kant)) ** 2);
     const rot = (x - KG.bla[0]) / (KULA.r * s) * 57.3;   // rullar: vrider sig med sträckan

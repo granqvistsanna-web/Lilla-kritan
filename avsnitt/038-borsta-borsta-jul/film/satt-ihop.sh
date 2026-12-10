@@ -1,7 +1,7 @@
 #!/bin/bash
 # Grovklipp av avsnitt 038 Borsta, borsta jul: introt (intro/, 030:s intro med titeln "Borsta, borsta jul" på röd etikett, 9,0 s, jingeln) och sedan
 # scenen (scener/badet, hela sången). Introt slutar helt täckt av det turkosa kritsvepet och tonar över till badrummet på XF s.
-# Avsnittstid = sångtid + (introts längd − XF) = sångtid + 8,6 (sången är 169,99 s, filmen 178,6 s). Sången (sang.m4a) är oklippt.
+# Avsnittstid = sångtid + (introts längd − XF) = sångtid + 8,6 (sången är Suno-tagningen 159,96 s sedan 2026-12-09, filmen 168,6 s; Mureka-tagningen ligger i aldre/). Sången (sang.m4a) är oklippt.
 # Mixen som 023, men scenens effekter +3 dB i stället för +6 (Sanna 2026-11-11: "lower sound effects a bit"); introts effekter +6 dB, mastrat till −14 LUFS / −1,5 dBTP (loudnorm i två pass).
 # Kör efter: node scener/render.mjs intro   och   node scener/render.mjs scener/badet [--snabb]
 set -e

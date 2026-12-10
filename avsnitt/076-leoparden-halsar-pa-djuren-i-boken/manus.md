@@ -86,7 +86,7 @@ Idé: Sanna 2026-12-08 (*"another kritans bok video on bondgård where leo visit
 | 06 | Stallet fylls i, hästskon glimtar | Ett stall! | `glitter` |
 | 07 | Leopardens kort fälls upp framför stallet, hon vinkar | Titta, där är leoparden! Hej, leoparden! Hej, hej! | `pop`, `spinn-gullig-2` |
 | 08 ✱ | Halvbild: leoparden tittar ut över gården **först**. *Pausen:* nick, spinn | Ska du hälsa på djuren, leoparden? | `spinn-gullig` |
-| 09 | Leoparden går ut till höger, bladet vänds | Kom, vi går och hälsar! | `prassel-tyg` |
+| 09 | Leoparden går ut till höger, bladet vänds | Ja! Kom, vi går och hälsar på fler djur! *(fix 13)* | `prassel-tyg` |
 | **Uppslag 2** | | | |
 | 10 | Halvbild mot ladugårdsdörren med kattluckan, stilla. Malin frågar, 0,6 s tyst, *pip-mjau* två gånger med krumelurer | Hör du? | `pip-mjau` × 2 |
 | 11 | Samma, stilla. **Gisspaus 3 s** | Vem bor i ladugården? | – |
@@ -97,12 +97,12 @@ Idé: Sanna 2026-12-08 (*"another kritans bok video on bondgård where leo visit
 | 16 | Leoparden vinkar till katterna och går ut till höger, bladet vänds | Kom, vi går till nästa djur! | `mjau-gullig-8`, `prassel-tyg` |
 | **Uppslag 3** | | | |
 | 17 | *Vov* inifrån hundkojan, hunden tittar ut och kliver ut, stannar framför leoparden, viftar och skäller **först** | En hund! Hej, hunden! | `vov-hej` |
-| 18 | Hunden tittar sig omkring, puttar leoparden med nosen, ett litet pip **före** repliken | Hunden vill leka. Men hunden har inget att leka med. | `vov-pip` |
+| 18 | Hunden tittar sig omkring, puttar leoparden med nosen, ett litet pip **före** repliken | Hunden vill leka. Men vad ska vi leka med? | `vov-pip` |
 | 19 | Kritan ritar en lång, smal kontur bredvid leoparden, sedan en liten kvist och ett löv som detaljstreck. **Gisspaus 3 s** | Kritan ritar något långt och smalt. Vad blir det? | `krita-ritar` |
 | 20 | Pinnen fylls i och landar i leopardens tass | En pinne! Varsågod, leoparden. | `glitter`, `pop` |
 | 21 | Närbild, leoparden nickar | Tack, kritan! | `spinn-gullig-2b` |
-| 22 | Ansats, kast, hunden springer och hämtar | Kasta … hämta! | `swoosh`, `vov-ja` |
-| 23 | Samma igen, lite längre kast *(rad 22:s tagning)* | Kasta … hämta! | `swoosh`, `vov-ja` |
+| 22 | Ansats, kast, hunden springer och hämtar | Kasta! … Hämta! *(två rop, fix 13)* | `swoosh`, `vov-ja` |
+| 23 | Samma igen, lite längre kast *(rad 22:s tagning)* | Kasta! … Hämta! | `swoosh`, `vov-ja` |
 | 24 | Tredje kastet: pinnen i tråget, plask. **Paus 1,2 s.** Hunden doppar nosen, kommer upp med pinnen, skakar sig, droppar på leoparden. Leoparden stora ögon, fniss | Oj! Nu blev leoparden blöt! | `plask`, `vov-fniss`, `spinn-fniss` |
 | 25 | Hunden lägger pinnen vid leopardens fötter. Leoparden och hunden går ut till höger tillsammans, bladet vänds | Kom, hunden! Vi går till stallet. | `vov-gullig`, `prassel-tyg` |
 | **Uppslag 4** | | | |
@@ -115,10 +115,10 @@ Idé: Sanna 2026-12-08 (*"another kritans bok video on bondgård where leo visit
 | 32 | Hästen tittar ut över hagen och skrapar med hoven | Vill du springa, hästen? | `gnagg` |
 | 33 | Hästen nickar, ansats, travar ett varv runt hagen, kameran glider ut, åsnan och hunden efter. Leoparden klappar i händerna vid staketet | Klippeti-klopp, klippeti-klopp! | `trav`, `spinn-fniss` |
 | 34 | Katten och kattungarna går in längs staketet och sätter sig **först** | Titta, katten och kattungarna kom också! | `mjau-gullig`, `pip-mjau` |
-| 35 | Helbild: alla djuren i hagen, solen, stallet | Åh, vilken härlig sommardag! | – |
+| 35 | Helbild: alla djuren i hagen, solen, stallet | Vad kul det var att hälsa på djuren! *(fix 13)* | – |
 | 36 ✱ | Halvbild: leoparden gäspar vid staketet. *Pausen:* nick, spinn | Vad sa du, leoparden? Ska du vila i höet nu? | `spinn-gullig-5b` |
 | 37 | Leoparden går till höstacken och lägger sig på sidan | Ja, vad skönt! | `prassel-ho`, `spinn` |
-| 38 | Kameran glider ut till hela uppslaget | Då säger vi hej då. | – |
+| 38 | Kameran glider ut till hela uppslaget | Det får vi göra om snart. Men nu är det dags att säga hej då. *(fix 13)* | – |
 | 39 | Stallet, hästskon glimtar | Hej då, stallet! | `glimt` |
 | 40 | Hästen och åsnan, var sin nick | Hej då, hästen! Hej då, åsnan! | `gnagg`, `i-a` |
 | 41 | Hunden viftar | Hej då, hunden! | `vov-hejda` |
@@ -163,7 +163,7 @@ Malin – Professional Swedish Narration, **Eleven v4** (`eleven_v4`, språk sv)
 19-en-hundkoja  [happy] Titta, en hundkoja!
 20-hej-hunden  [happy] En hund! Hej, hunden!
 21-vill-du-leka  [curious] Vill du leka, hunden?
-22-inget-att-leka-med  [curious] Men vi har inget att leka med.
+83-vad-ska-vi-leka-med  [curious] Men vad ska vi leka med?
 23-langt-och-smalt  [curious] Kritan ritar något långt och smalt. Vad blir det?
 24-en-pinne  [happy] En pinne! Varsågod, leoparden.
 25-tack-kritan  [happy] Tack, kritan!
@@ -305,3 +305,66 @@ Två riktiga åsnor från Openverse (CC0) ligger i `produktion/ljud-original/eff
 - 4:44 räkningen går från vänster till höger: katten, de tre kattungarna, hunden, åsnan och hästen (`RAKNA_ORDNING`).
 - Mammakattens mjau lät argt: `mjau-gullig-6` är bytt mot `mjau-trill-1` (hälsningarna, räkningen) och `mjau-gullig-3` mot `mjau-ooo-1` (vad söta).
 - Animationsförslagen i `film/animation-forslag-fix10.md` (pinnen, katternas och hundens vägar, åsnan i dörren, öronen, vyerna) kom in i koden efter fix 10:s rendering och syns först i den här.
+
+## Fix 12 (QA 2026-12-09, Sanna "fix top 7" och "fix all your recommendations")
+Tider i förhandsvisning 11 → 12. Allt i `scener/boken/boken.js` och `storyboard/rader.mjs` (inga ändringar i `karaktarer/`).
+
+**De sju**
+- 3:20 dammen (rad 24): pinnen landar inne i dammen (P3 0,08 längre åt vänster, så att hunden vid stranden går fri från korgen), lägre båge så att den stannar i bild; kameran `trag` (dammen och hunden hela), `damm` för plasket, och i stället för närbilden `naraBlot` en tvåbild `blot` med leoparden blöt och hunden hela. Större plask, fler ringar, stora droppar när hunden skakar sig. Hundens väg framför hennes fötter till dammen är kvar (fix 8).
+- 2:17 tittut (15e/15d): kattungen reser sig bakom balen (öronspetsar och svans som viftar syns över balen, `LYFT_GOM` 0,065), vyn `gomma` längre bort med smal vinkel så att ledtråden och platsen för tittut är i bild; kattungen hoppar fram framför balens vänstra hörn, mitt i bild, och glittrar till på "Tittut!". Katten går bara ett par steg i 15c.
+- Den första kattungen är brun överallt (förut orange som katten).
+- "Hör du?" (08h, 10, 26): dörren/luckan skakar till på varje ljud, ljudkrumelurerna stiger ur dörren själv, leoparden vänder sig mot dörren och lyssnar. **Avsteg från `format/kritans-bok.md` ("Inget rör sig … under Hör du?"):** nu rör sig dörren och leoparden; bakgrundslivet (fjärilen, höstråna, svajet) tonas bort under blocken. Regeln behöver uppdateras om Sanna godkänner.
+- Hästen och katten tittar ut 1–1,5 s (blink, öronryck, ljud) innan de kliver ut.
+- Ny replik 72 *"Vem mer bor i stallet?"* (rad 27) i stället för samma *"Vem bor i stallet?"* två gånger (tagning 2 i `ljud/fix12`).
+- 4:44 räkningen (39b): kameran stannar vid varje djur från strax före skuttet till strax efter (siffran syns) och glider lugnt emellan; klistermärkena är större. Den andra sessionens ändring av `U.VY.alla` gäller bara helbilden före och efter.
+
+**Utsnitt**
+- 0:52–1:17 hästen och leoparden: kameran glider in till `mataNara` vid tuggorna (28m) och ut till `mata1` igen i början av 28s, så att hästen är hel på "Vad säger hästen?"; 08n står kvar i `mata1` med en liten push (halvbilden `halv1` skar hästens ansikte).
+- 1:39–2:07: närbilden `kattungarNara` på de tre kattungarna i 15a och 15b (den bruna står 0,04 längre åt höger).
+- 2:45 `hund` vidare: leoparden, hatten, korgen och hunden hela; 3:05 `nara3` tätt på ansiktet och pinnen; 18 → 19 glider nu (1,2 s) ut till den nya `pinne`.
+- 3:16 andra pinnen landar längre in (P2), och när hunden tar pinnen klipper kameran till närbilden `hamta1`/`hamta2` som glider tillbaka till `hund`.
+- 3:52 `asna` lyft och närmare, åsnan mitt i bild.
+- 4:27 rad 34 klipp i stället för det snabba glidet.
+- Hej då: `hej-katter` (rad 34 och 42) bara katterna, alla fyra hela; `hej-stall` stallets övre del; `hej-hund` nära på hunden; `leo4` leoparden mellan åsnan och hästen, alla tre hela. Hundens plats på slutet (`P4.HM`) är 0,08 längre åt höger, fri från kattungarna.
+
+**Animation**
+- Svansen stod i en kommentar sedan fix 11, så ingen stillastående svans rörde sig. Nu: svansen ±9°, huvudet vrids och sänks lite, två öronryck i olika takt, vikten flyttas. När ett djur kommit fram gungar det till, tittar upp och rycker på svansen och ett öra.
+- Djuren tittar på leoparden (ögonen), hunden på kritan när den ritar pinnen och på åsnan när den kommer ut, åsnan på hunden, kattungarna på den som mjauar, och alla på barnet under räkningen och hej då. Hunden lutar huvudet, spetsar öronen och viftar medan kritan ritar, och blir glad när pinnen fylls i.
+- Leoparden: armarna vilar lägre (−22°) och hon vänder sig lite (riktningsposen och lutningen) mot det hon har att göra med; vinkningen är lika hög som förut.
+- Moroten: syns från att tassen når ner i korgen, ligger bakom tassen med spetsen åt vänster (förut 40 px ovanför tassen).
+- Pinnen: kritan ritar den på fri mark till höger om hunden (kritan går aldrig över något djur), större i bild; leoparden sträcker fram tassen och tar emot den. Vid fötterna går tassen ner (0,4 s), tar tag och lyfts med pinnen; pinnen ligger bakom tassen. Kasten har en ansats (armen ner och in, hon lutar bakåt) och ett snabbt kast upp och ut.
+- Kattungarna 2 och 3 tumlar ut en i taget (den tredje när den andra har landat); rad 14 börjar räkna 0,4 s senare.
+- Vägar: på uppslag 2 backar leoparden bakom balen och går ut längs ladans vägg, bakom katterna. På uppslag 3 travar hunden efter henne, till vänster om henne. På uppslag 4 följer hunden med leoparden in och stannar mitt på sidan (`P4.H0`, i bild, utanför stallbilderna under "Hör du?"), travar till åsnans dörr i rad 31 och står längre från dörren (`P4.HD`), fri från åsnans ben; `asna` står lite längre bort så att hunden är hel.
+- Kvar som förut: pinnen ligger kvar i gräset på uppslag 3. Hästen travar in från höger utanför boken, som alla djur kommer in på uppslagen (fix 7: inga djur syns utanför boken när de inte är på väg in).
+
+**Liv på uppslagen**
+- Molnen driver långsamt, träden, solrosorna och buskarna svajar lugnt, en fjäril i egen färg på varje uppslag (fladdrar kring en plats bakom djuren, i bild i uppslagets vida bilder), glitter på dammen, höstrån som lossnar vid balen och höstacken. Allt tonas bort under "Hör du?"-blocken och gisspausen vid balen.
+- Glitter på "Tittut!" och när åsnan kommer ut.
+
+## Fix 13 (Sanna 2026-12-09, feedback på förhandsvisning 12)
+Tider i förhandsvisning 12. Allt i `scener/boken/boken.js` och `storyboard/rader.mjs`.
+
+- 0:11 fjärilen: fladdrar in från vänster till den tomma platsen (kameran följer efter), och när kritan kommer flyger den till staketet och sätter sig, liten och stilla med vingar som öppnas och stängs långsamt. Borta vid klippet till leoparden (rad 08).
+- 0:31, 1:24, 1:41, 2:35, 4:51: fjärilarna på varje uppslag (fix 12) är borta. Kvar av livet: trädens svaj, molnen, glittret på dammen, höstråna.
+- 1:12 hästens svans: 45 px in mot kroppen (`SVANS_IN` i scenen, riggens filer orörda), så att taglet börjar vid länden. Förut stack den ljusa roten ut som en pinne.
+- 1:16 klippet: kameran glider ut (1,5 s) från hästen och leoparden till uppslaget i stället för att klippa rakt bakåt. Leoparden går ut i lugnare fart (den nya repliken är längre).
+- 1:19 ny replik 73 *"Ja! Kom, vi går och hälsar på fler djur!"* (09 utgår).
+- 3:08 `nara3` (*"Tack, kritan!"*): leoparden nästan hel med pinnen, korgen och hundens ansikte hela. Förut var ansiktet kapat vid munnen.
+- 3:17 *"Kasta!"* (74) och *"Hämta!"* (75) är två rop med ca 0,7 s luft emellan (`ROP`); *"Hämta!"* kommer när pinnen landar. Vid dammen 0,2 s tidigare, så att ropet är klart före plasket. 26 utgår.
+- 4:46 räkningen: kortare stopp vid varje djur (0,24 s, förut 0,55), längre och mjukare glid emellan, och de små djuren lite vidare så att bilden ändrar storlek mindre.
+- 4:57 nytt slut: 76 *"Vad kul det var att hälsa på djuren!"*, 77 *"Det får vi göra om snart. Men nu är det dags att säga hej då."*, och hela hej då-blocket i samma tagning (78–82 ersätter 44–48). 40 och 43 utgår.
+- Slutet (rad 35 och 38, 8,5 s) står kvar i räkningens helbild `alla`, där alla sju djuren är hela. Vyn `uppslag` skar katten i vänsterkanten, och med de längre replikerna hade den legat kvar i 8 s.
+- Repliker 73–82 i `ljud/fix13/` (tagning 2, Eleven v4), normaliserade till −18,5 LUFS. *"Kasta!"* och *"Hämta!"* delade för hand vid tystnaderna (verktyget klippte mitt i *"Kasta"*).
+
+```
+73-ja-kom-fler-djur  [happy] Ja! Kom, vi går och hälsar på fler djur!
+74-kasta  [playful] Kasta!
+75-hamta  [playful] Hämta!
+76-vad-kul-halsa  [warm] Vad kul det var att hälsa på djuren!
+77-dags-att-saga-hej-da  [warm] Det får vi göra om snart. Men nu är det dags att säga hej då.
+78-hej-da-stallet  [warm] Hej då, stallet!
+79-hej-da-hasten-asnan  [warm] Hej då, hästen! Hej då, åsnan!
+80-hej-da-hunden  [warm] Hej då, hunden!
+81-hej-da-katterna  [warm] Hej då, katten! Hej då, kattungarna!
+82-hej-da-leoparden  [happy] Och hej då, leoparden! Vi ses!
+```

@@ -1,0 +1,188 @@
+1
+00:00:00,300 --> 00:00:02,360
+Titta! En bok.
+
+2
+00:00:03,160 --> 00:00:06,060
+Oj! Det är kväll i boken.
+
+3
+00:00:08,060 --> 00:00:11,000
+Men det är så mörkt. Var är månen?
+
+4
+00:00:12,400 --> 00:00:15,450
+Titta, kritan ritar något runt.
+
+5
+00:00:16,950 --> 00:00:18,240
+Vad blir det nu?
+
+6
+00:00:22,740 --> 00:00:25,320
+Månen! Nu lyser snön.
+
+7
+00:00:26,920 --> 00:00:30,780
+Titta, två långa öron. Vems öron är det?
+
+8
+00:00:34,480 --> 00:00:37,470
+En kanin! Hej, kaninen! Hej, hej!
+
+9
+00:00:39,070 --> 00:00:41,370
+Är du vaken så sent, kaninen?
+
+10
+00:00:44,070 --> 00:00:47,310
+På kvällen lyser månen. Och stjärnorna.
+
+11
+00:00:49,110 --> 00:00:52,690
+Men titta, himlen är tom. Var är stjärnorna?
+
+12
+00:00:54,890 --> 00:00:58,150
+Kritan ritar något. Vad blir det?
+
+13
+00:01:02,250 --> 00:01:04,980
+En stjärna! Varsågod, kaninen.
+
+14
+00:01:07,080 --> 00:01:08,370
+Tack, kritan!
+
+15
+00:01:10,470 --> 00:01:11,880
+En stjärna.
+
+16
+00:01:13,280 --> 00:01:17,220
+Kaninen, om du hoppar, kanske det kommer en stjärna till?
+
+17
+00:01:20,720 --> 00:01:23,660
+Hopp, hopp … blink! Två stjärnor.
+
+18
+00:01:25,760 --> 00:01:28,670
+Hopp, hopp … blink! Tre stjärnor!
+
+19
+00:01:30,670 --> 00:01:35,590
+Vi räknar! En, två, tre. Tre stjärnor!
+
+20
+00:01:40,190 --> 00:01:42,780
+Oj! En stjärna som faller!
+
+21
+00:01:46,280 --> 00:01:49,220
+Då får du önska dig något, kaninen.
+
+22
+00:01:52,920 --> 00:01:54,440
+Vad fint!
+
+23
+00:01:57,240 --> 00:01:58,950
+Titta, i snön.
+
+24
+00:02:00,350 --> 00:02:02,670
+Spår! Någon har gått här.
+
+25
+00:02:03,770 --> 00:02:06,970
+Små, små spår. Vems spår är det?
+
+26
+00:02:12,170 --> 00:02:14,790
+En fågel! Fågeln har gått här.
+
+27
+00:02:15,890 --> 00:02:18,250
+Hopp, hopp, hopp. Vems spår är det?
+
+28
+00:02:23,050 --> 00:02:25,500
+En ekorre! Hej, ekorren!
+
+29
+00:02:27,700 --> 00:02:30,120
+Och de här spåren går till stubben.
+
+30
+00:02:33,520 --> 00:02:36,500
+Ha ha! Det är kaninens egna spår!
+
+31
+00:02:38,800 --> 00:02:40,920
+Två långa och två små.
+
+32
+00:02:43,620 --> 00:02:46,400
+Ska du lägga dig och sova nu, kaninen?
+
+33
+00:02:48,800 --> 00:02:53,790
+Fågeln ska också sova. Kritan ritar ett litet bo av kvistar.
+
+34
+00:02:56,190 --> 00:02:59,120
+Ett fågelbo! God natt, fågeln.
+
+35
+00:03:01,320 --> 00:03:05,530
+Och ekorren sover i ett hål i trädet. God natt, ekorren.
+
+36
+00:03:11,560 --> 00:03:14,280
+Oj, snön är kall att sova i.
+
+37
+00:03:15,480 --> 00:03:18,410
+Kritan ritar något mjukt. Vad blir det?
+
+38
+00:03:22,910 --> 00:03:25,580
+Ett täcke! Varsågod, kaninen.
+
+39
+00:03:27,480 --> 00:03:28,770
+Tack, kritan!
+
+40
+00:03:31,070 --> 00:03:33,830
+Åh, vilken mysig vinterkväll!
+
+41
+00:03:35,230 --> 00:03:37,500
+Är det skönt under täcket, kaninen?
+
+42
+00:03:39,900 --> 00:03:41,750
+Ja, vad skönt!
+
+43
+00:03:42,850 --> 00:03:44,300
+Då säger vi hej då.
+
+44
+00:03:45,400 --> 00:03:46,880
+Hej då, månen!
+
+45
+00:03:47,480 --> 00:03:49,030
+Hej då, stjärnorna!
+
+46
+00:03:50,030 --> 00:03:52,690
+Hej då, fågeln! Hej då, ekorren!
+
+47
+00:03:53,490 --> 00:03:55,960
+Och hej då, kaninen! Vi ses!
+

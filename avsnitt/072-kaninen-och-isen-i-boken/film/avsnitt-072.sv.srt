@@ -1,0 +1,176 @@
+1
+00:00:00,300 --> 00:00:02,400
+Titta! En bok.
+
+2
+00:00:03,000 --> 00:00:05,530
+Oj! Det är vinter i boken!
+
+3
+00:00:09,130 --> 00:00:12,770
+Titta, en damm. Den är alldeles blank.
+
+4
+00:00:15,070 --> 00:00:17,210
+Hej, kaninen! Hej, hej!
+
+5
+00:00:18,310 --> 00:00:23,190
+Titta, kaninen har vantar! En vante … två vantar!
+
+6
+00:00:24,190 --> 00:00:26,290
+Vill du leka på dammen, kaninen?
+
+7
+00:00:30,590 --> 00:00:32,930
+Oj! Kaninen halkade!
+
+8
+00:00:34,130 --> 00:00:37,030
+Dammen har frusit. Det är is.
+
+9
+00:00:38,730 --> 00:00:41,010
+Knack, knack. Isen är hård.
+
+10
+00:00:42,410 --> 00:00:44,420
+Och den är kall och hal.
+
+11
+00:00:45,420 --> 00:00:48,720
+Hm … hur ska kaninen leka på isen?
+
+12
+00:00:51,320 --> 00:00:54,750
+Titta, kritan ritar något långt och rakt.
+
+13
+00:00:56,250 --> 00:00:58,560
+Två … Vad blir det nu?
+
+14
+00:01:02,160 --> 00:01:04,740
+Skridskor! Varsågod, kaninen.
+
+15
+00:01:06,040 --> 00:01:07,390
+Tack, kritan!
+
+16
+00:01:08,990 --> 00:01:11,070
+Kaninen tar på sig skridskorna.
+
+17
+00:01:11,370 --> 00:01:14,030
+En skridsko … två skridskor!
+
+18
+00:01:16,530 --> 00:01:19,230
+Titta! Kaninen åker skridskor!
+
+19
+00:01:20,530 --> 00:01:22,520
+Oj, oj, det går fort!
+
+20
+00:01:24,720 --> 00:01:27,090
+Oj! Rakt in i snön!
+
+21
+00:01:28,790 --> 00:01:31,790
+Ha ha! Kaninen har snö på öronen.
+
+22
+00:01:34,390 --> 00:01:38,320
+Det gick för fort. Sakta, sakta, kaninen.
+
+23
+00:01:40,420 --> 00:01:42,750
+Glid, glid … stopp!
+
+24
+00:01:44,050 --> 00:01:46,650
+Pip, pip. Vem är det som piper?
+
+25
+00:01:51,550 --> 00:01:54,340
+En fågel! Den halkar också!
+
+26
+00:01:55,640 --> 00:01:59,020
+Hej, fågeln! En liten röd fågel.
+
+27
+00:02:00,720 --> 00:02:03,340
+Fågeln vill också åka skridskor.
+
+28
+00:02:04,440 --> 00:02:08,140
+Kritan ritar något litet, litet. Vad blir det?
+
+29
+00:02:12,440 --> 00:02:15,260
+Små skridskor! Varsågod, fågeln.
+
+30
+00:02:16,260 --> 00:02:19,120
+En, två! Två små skridskor.
+
+31
+00:02:20,320 --> 00:02:21,670
+Tack, kritan!
+
+32
+00:02:23,170 --> 00:02:25,420
+Glid, glid … stopp!
+
+33
+00:02:27,320 --> 00:02:29,510
+Fågeln åker också skridskor!
+
+34
+00:02:30,510 --> 00:02:34,480
+Kaninen … och fågeln! Två som åker skridskor!
+
+35
+00:02:35,580 --> 00:02:37,830
+Glid, glid … stopp!
+
+36
+00:02:40,230 --> 00:02:43,820
+Titta! Kaninen har ritat en stor ring i isen.
+
+37
+00:02:46,420 --> 00:02:49,720
+Oj! Kaninen halkade igen!
+
+38
+00:02:51,620 --> 00:02:54,140
+Åh, vilken härlig vinterdag!
+
+39
+00:02:55,140 --> 00:02:58,310
+Vad sa du, kaninen? Ska du gå hem och värma tassarna?
+
+40
+00:03:00,610 --> 00:03:02,100
+Ja, gör det!
+
+41
+00:03:03,100 --> 00:03:04,520
+Då säger vi hej då.
+
+42
+00:03:05,120 --> 00:03:06,520
+Hej då, fågeln!
+
+43
+00:03:07,520 --> 00:03:08,920
+Hej då, dammen!
+
+44
+00:03:10,220 --> 00:03:12,760
+Och hej då, kaninen! Vi ses!
+

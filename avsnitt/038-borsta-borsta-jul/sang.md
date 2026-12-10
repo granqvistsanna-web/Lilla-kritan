@@ -1,6 +1,6 @@
 # Sång – Borsta, borsta (jul)
 
-**Takt/känsla:** funkig julig barnpop, 96 bpm, bjällror och celesta. Tagning i Mureka 2026-11-14 (`sang.m4a`, 2:50).
+**Takt/känsla:** funkig julig barnpop, 96 bpm, bjällror och celesta. Tagning sedan 2026-12-09: Suno (`sang.m4a`, 2:39,96, 97,2 bpm, utan "En gång till!", Sanna: *"use this for xmas borsta video"*); den första tagningen (Mureka 2026-11-14, 2:50) ligger i `aldre/sang-mureka.m4a`. Tiderna i `rader.txt`.
 
 Kvinnliga körröster upprepar orden i parentes (vuxen kvinnoröst, inga barnröster). Inga djurnamn i det som sjungs: katten, kaninen, pandan. Öppnar inte med "Det är jul".
 

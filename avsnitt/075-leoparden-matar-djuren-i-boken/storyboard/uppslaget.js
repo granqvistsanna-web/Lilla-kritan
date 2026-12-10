@@ -19,7 +19,8 @@ export const DJUR = { ko: { h: 0.3, upp: 2 }, gris: { h: 0.21, upp: 3 }, lamm: {
 export const DJURPOS = [0.24, 0.06], LEOPOS = [-0.2, 0.14], KARRPOS = [-0.5, 0.2], GOMD = [0.74, -0.16], LEOH = 0.34, KARRH = 0.17;
 export const LEO1 = [0.08, 0.2], KARR1 = [-0.456, 0.184];   // kärran: Sannas läge i granska/ (7/12)                     // uppslag 1: leoparden framför ladugården, kärran ritas bredvid
 export const LAD = [0.1, -0.42, 1.0];                                     // ladugården [x, z, höjd]: mycket större (Sanna 7/12 "lada can be much bigger")                                      // ladugården [x, z, höjd]
-export const ALLA = { ko: [-0.8, 0.02], gris: [-0.44, 0.14], lamm: [0.3, 0.14], hona: [0.6, 0.04] }, LEO6 = [1.02, 0.27], KARR6 = [1.24, 0.2];   // fix 7: kärran skjuts in, leoparden ställer sig framför handtagen   // uppslag 6 (scenen speglar kärran: handtagen mot leoparden)   // uppslag 6
+// fix 16 ("kon skärs av vänsterkanten och leoparden av högerkanten", "kon och grisen överlappar"): tätare och med jämna mellanrum
+export const ALLA = { ko: [-0.72, 0.04], gris: [-0.36, 0.16], lamm: [0.18, 0.14], hona: [0.47, 0.04] }, LEO6 = [0.86, 0.27], KARR6 = [1.1, 0.0];   // fix 16: kärran bakom leoparden till höger   // fix 7: kärran skjuts in, leoparden ställer sig framför handtagen   // uppslag 6 (scenen speglar kärran: handtagen mot leoparden)   // uppslag 6
 export const LERPOL = [0.24, 0.16, 0.9];                                   // [x, z, bredd]
 // kycklingarna: tre (fix 5, 7/12 kväll: de kläcks ur hönans tre ägg på uppslag 5), lite mindre så att en kyckling ryms i sitt ägg;
 // [dx, dz] från hönan på uppslag 6
@@ -127,13 +128,13 @@ const GRAS = [1, 2, 3].map(grasTuva);
 export async function byggUppslaget(scen) {
   const [HIMMEL, KBAK, KFRAM, MOLN1, MOLN2, MOLN3, , TV1, TV2, TV3, STAKET, HOSTACK, TRAG, BLOMMOR, LERPOL_B, HONSHUS, LAD_B, KARRA_B, HO_B, APPLE_B, MOROT_B] =
     await Promise.all([...['himmel', 'kulle-bak-075', 'kulle-fram-075', 'moln-stor', 'moln-mellan', 'moln-liten', 'sol-bok', 'trad-var-1', 'trad-var-2', 'trad-var-3',
-      'staket', 'hostack', 'trag', 'blommor', 'lerpol', 'honshus'].map(n => P + n + '.png'),
+      'staket', 'hostack', 'trag-kant', 'blommor', 'lerpol', 'honshus'].map(n => P + n + '.png'),
       RQ + 'ladugard/cut/ladugard.png', RQ + 'skottkarra/cut/skottkarra.png', RQ + 'hotuss/cut/hotuss.png', RQ + 'applet-rott/cut/applet-rott-v3.png', RQ + 'morot/cut/morot.png'].map(lad));
   // fler kort ur förrådet (7/12 "work more on each scene"): buskar bakom, en hink, halmbalar, hagen med grind,
   // en stubbe och äppelskrutt vid leran, ett bo med halm vid hönshuset
   const [BUSKE, HINK, STUBBE, SVAMP, BO, HALMBAL, SKRUTT, GRIND, KANNA, SOLROSOR] = await Promise.all([RQ + 'blabarsbuske/cut/blabarsbuske.png', RQ + 'hink-bla/cut/hink-bla.png',
     RQ + 'stubbe/cut/stubbe.png', P + 'svamp.png',
-    RQ + 'fagelbo/cut/fagelbo-fram.png', P + 'halmbal.png', RQ + 'appelskrutt/cut/appelskrutt.png', P + 'grind.png', P + 'mjolkkanna.png', P + 'solrosor.png'].map(lad));   // mjölkkannan (tagning 2) och solrosorna (tagning 1): Sanna 7/12   // halmbalen, skrutten och grinden: Flow 7/12, tagning 1   // halmbalen: Flow 7/12, tagning 1
+    RQ + 'fagelbo/cut/fagelbo-fram.png', P + 'halmbal.png', RQ + 'appelskrutt/cut/appelskrutt.png', P + 'grind.png', P + 'mjolkkanna-kant.png', P + 'solrosor.png'].map(lad));   // mjölkkannan (tagning 2) och solrosorna (tagning 1): Sanna 7/12   // halmbalen, skrutten och grinden: Flow 7/12, tagning 1   // halmbalen: Flow 7/12, tagning 1
   // nya 7/12 (Flow, granska/): tråget med höet i, äppelskruttet som ligger ner, fältkullarna (och det långa bandet), traktorn v2 m.fl.
   const [TRAGHO, SKRUTTLIGG, FALT, SVAMPKLASE, HINKGUL, TRAKTOR, KRATTA, KORG] = await Promise.all([P + 'tragho.png', P + 'skruttligg.png', P + 'faltkullar.png', P + 'svampklase.png',
     RQ + 'hink-gul/cut/hink-gul.png', RQ + 'traktor-gron-v2/cut/traktor-gron-v2.png', RQ + 'kratta/cut/kratta.png', P + 'korg-agg.png'].map(lad));   // korgen med ägg i halm (Flow 7/12 tagning 2, Sanna "basket needs some polish")
@@ -179,7 +180,7 @@ export async function byggUppslaget(scen) {
   const ALLADJUR = Object.fromEntries(Object.entries(DJUR).map(([n, { h }]) => [n, K(DB[n], h, ...ALLA[n])]));
   for (const n of VAND6) ALLADJUR[n].m.scale.x = -1;
   const KB = await kycklingBild(), KBLUND = await kycklingBild(true), KYCKLINGAR = KYCK.map(([dx, dz]) => K(KB, KYCKH, DJURPOS[0] + dx, DJURPOS[1] + dz)),
-    KYCK6 = KYCK.map(([dx, dz]) => K(KB, KYCKH, ALLA.hona[0] + dx * 0.8 - 0.1, ALLA.hona[1] + dz + 0.06));
+    KYCK6 = [[-0.12, 0.16], [-0.02, 0.2], [0.07, 0.15]].map(([dx, dz]) => K(KB, KYCKH, ALLA.hona[0] + dx, ALLA.hona[1] + dz));   // fix 16: framför hönan (förut bort mot leoparden)
   for (const [i, k] of [...KYCKLINGAR, ...KYCK6].entries()) if (i % 3 === 1) k.m.scale.x = -1;   // några kycklingar åt andra hållet
   const LEO = K(LEO_B, LEOH, ...LEOPOS), KARRA = K(KARRA_B, KARRH, ...KARRPOS), KARRKONTUR = K(await teckning(RQ + 'skottkarra/cut/skottkarra'), KARRH, ...KARRPOS, { flik: false });
   // maten I kärran (Sanna 2026-12-06 "make sure food sit INSIDE wheel barrel"): urklippen står strax bakom kärrans kort, med foten under
@@ -208,15 +209,15 @@ export async function byggUppslaget(scen) {
     halv: () => [v3(-0.12, 0.36, 1.35), v3(-0.12, 0.2, 0.08), 30],                       // leoparden, kärran och djuret
     mata: () => [v3(0.03, 0.3, 1.0), v3(0.03, 0.2, 0.08), 30],                          // leoparden och djuret, maten mellan dem
     nara: () => [v3(DJURPOS[0] + 0.01, 0.27, DJURPOS[1] + 0.6), v3(DJURPOS[0] + 0.01, 0.2, DJURPOS[1]), 28],   // leoparden har gått tillbaka (7/12)
-    alla: () => [v3(0.1, 0.5, 2.3), v3(0.1, 0.3, -0.05), 28.5],   // QA 8/12: 28,5 (förut 30), bokens övre kant syntes som en vit rand   // bokens framkant utanför bild
-    raknaV: () => [v3(-0.5, 0.36, 1.45), v3(-0.5, 0.24, 0.05), 30],   // räkningen (7/12): kon och grisen
-    raknaH: () => [v3(0.5, 0.36, 1.45), v3(0.5, 0.24, 0.05), 30],      // lammet och hönan
+    alla: () => [v3(0.19, 0.54, 2.55), v3(0.19, 0.33, -0.05), 28.5],   // fix 16: alla fem och kärran hela, bokens framkant utanför   // QA 8/12: 28,5 (förut 30), bokens övre kant syntes som en vit rand   // bokens framkant utanför bild
+    raknaV: () => [v3(-0.56, 0.34, 0.97), v3(-0.56, 0.22, 0.06), 30],   // fix 16: kon och grisen hela, lammet utanför   // räkningen (7/12): kon och grisen
+    raknaH: () => [v3(0.31, 0.34, 0.97), v3(0.31, 0.22, 0.06), 30],   // fix 16: lammet, hönan och kycklingarna hela, leoparden utanför      // lammet och hönan
     'leo6': () => [v3(LEO6[0] + 0.14, 0.32, LEO6[1] + 0.8), v3(LEO6[0] - 0.02, 0.22, LEO6[1]), 30],   // snett från höger: mindre vägg bakom   // leoparden och kärran (sista äpplet), skrivbordet så lite som möjligt
     // fix 5 (7/12 kväll): grisens äpplen, äppelträdets krona, grisen, leoparden och marken i en bild; hönans tre ägg i detaljbild
     trad: () => [v3(0.7, 0.58, 1.45), v3(0.36, 0.43, -0.142), 32],   // lite från höger: himlen räcker inte till trädets högra kant rakt framifrån
     agg: () => [v3(0.19, 0.2, 0.6), v3(0.19, 0.125, 0.12), 28],   // QA 8/12: följer äggen (EX 0,08–0,28)   // sidan ligger på y 0,075 (SIDA)
-    'hej-ko-gris': () => [v3(-0.62, 0.32, 0.95), v3(-0.62, 0.18, 0.08), 30],
-    'hej-lamm-hona': () => [v3(0.45, 0.32, 0.95), v3(0.45, 0.16, 0.08), 30],
+    'hej-ko-gris': () => [v3(-0.57, 0.32, 0.95), v3(-0.57, 0.18, 0.08), 30],   // fix 16: efter de nya platserna
+    'hej-lamm-hona': () => [v3(0.3, 0.32, 0.95), v3(0.3, 0.16, 0.08), 30],   // fix 16: lammet, hönan och kycklingarna hela, leoparden utanför
   };
   return { HIMMELTEX: bredare(HIMMEL, 1.5), SOLMOLN, insida, satt, kort, platt, pa, BAK, UPP, LADUGARD, LADKONTUR, LERPOLEN, DJUREN, ALLADJUR, LEO, KARRA, KARRKONTUR, ILADAN, MAT, KYCKLINGAR, KYCK6, KB, KBLUND, SKRUTTLIGG, VY };
 }

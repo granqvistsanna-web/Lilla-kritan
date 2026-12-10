@@ -1,5 +1,7 @@
 # YouTube (engelska) – Avsnitt 023 Clean Paws
 
+**Uppladdad 9 dec 2026, schemalagd 1 jan 2027 09:00:** https://youtu.be/jmrclOC7q_A
+
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-023-en.mp4` (3:46). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Clean Paws!", "4 min").
 
 En bilderbok utan sång (Little Animal Stories): Shanny berättar och björnen svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).

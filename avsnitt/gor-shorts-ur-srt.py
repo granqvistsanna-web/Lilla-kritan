@@ -12,6 +12,15 @@ SHORTS = {
             (3, 'kan-du-hjalpa-bjornen', 108.0, 140.5), (4, 'klapp-klapp-och-handduken', 140.5, 184.0)],
     '024': [(1, 'en-rod-mossa', 43.5, 70.9), (2, 'tittut-var-ar-lammet', 70.9, 92.0),
             (3, 'var-ar-stovlarna', 110.0, 139.0), (4, 'stamp-stamp-stamp', 139.0, 163.5)],
+    # Vinterböckerna (Kritans bok med kaninen), 2026-12-09. 072 och 073 fick sin .sv.srt ur rader.mjs, kollad med whisper.
+    '064': [(1, 'fryser-du-om-oronen', 56.6, 95.0), (2, 'rulla-rulla-snoboll', 105.6, 138.5),
+            (3, 'vem-ar-det-som-piper', 140.4, 164.6), (4, 'snogubben-far-en-nasa', 227.0, 272.6)],
+    '066': [(1, 'en-rod-pulka', 21.3, 48.4), (2, 'var-tog-vanten-vagen', 66.4, 100.0),
+            (3, 'en-pall-nu-nar-du', 113.6, 156.0), (4, 'varm-choklad', 177.7, 218.5)],
+    '072': [(1, 'hur-ska-kaninen-leka-pa-isen', 45.0, 80.0), (2, 'det-gar-fort', 80.0, 103.5),
+            (3, 'sma-skridskor', 120.1, 155.1)],
+    '073': [(1, 'var-ar-manen', 7.5, 38.4), (2, 'hopp-hopp-blink', 69.9, 97.2),
+            (3, 'vems-spar-ar-det', 116.6, 157.5), (4, 'ett-tacke', 190.9, 222.3)],
 }
 
 def tid(s):

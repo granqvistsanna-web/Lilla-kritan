@@ -1,5 +1,7 @@
 # YouTube (engelska) – Avsnitt 052 Getting Dressed
 
+**Uppladdad 9 dec 2026, schemalagd 3 jan 2027 09:00:** https://youtu.be/k6YTgE3N7_o
+
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-052-en.mp4` (4:43). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "Getting Dressed", "5 min").
 
 En bilderbok utan sång (Little Animal Stories): Shanny berättar och zebran svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).
@@ -11,7 +13,7 @@ Inga CC BY-krediter behövs: rösten och effekterna är ElevenLabs eller CC0 (so
 ## Titel
 
 ```
-Getting Dressed with the Zebra 🦓🧣 | Little Animal Stories – help the zebra find the sock | Tiny Crayon TV
+Getting Dressed with the Zebra 🦓🧣 | Little Animal Stories – find the sock | Tiny Crayon TV
 ```
 
 ## Beskrivning

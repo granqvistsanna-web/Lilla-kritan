@@ -30,7 +30,7 @@ DELAR=(
   "djur|$A/042-hunden-gar-pa-pottan/scener/badrummet/badrummet|a-33cbbc-h|219.60|218.85|0.4|Hunden går på pottan|"
   "sang|$A/007-bruna-ladbilen/film/avsnitt-007-v2-final.mp4|a-a8784e|221|221|0.6|Bruna sången|8.8"
   "djur|$A/047-katten-aker-buss/scener/resan/resan|a-f7c225-h|297.30|296.70|0.25|Katten åker buss|"
-  "sang|$A/038-borsta-borsta-jul/film/avsnitt-038.mp4|a-2fb5a8|168.20|168.20|0.3|Borsta, borsta jul|8.8"
+  "sang|$A/038-borsta-borsta-jul/film/avsnitt-038.mp4|a-2fb5a8|159.70|159.70|0.3|Borsta, borsta jul|8.8"
   "sang|$A/019-rosa-favoritfarg/film/avsnitt-019.mp4|a-f3a1bb-h|205.10|205.10|0.6|Rosa sången|11.1"
   "djur|$A/034-musen-pyntar-granen/scener/vardagsrummet/vardagsrummet|a-4fae4a|247.60|246.85|0.4|Musen pyntar granen|"
   "djur|$A/050-kaninen-bygger-torn/scener/granstugan/granstugan|a-3b8fe0-h|173.60|173|0.25|Kaninen bygger torn|"

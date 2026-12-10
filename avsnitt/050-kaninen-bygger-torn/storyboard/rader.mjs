@@ -50,7 +50,8 @@ export const RADER = [
   { id: '1', d: 3.0 + L(4) + G + 1.0, plats: 'Granstugan, helbild', malin: [[4, 3.0]], musik: true,
     ljud: [...[1, 2, 3, 4, 5, 6, 7].map(n => [KNARR((n - 1) % 4 + 1), 0.3 + 0.347 * n]), [HEJ, 3.2 + L(4)]],   // feedback 22/11: går in (riggens gång), ett knarr per steg
     bild: 'Kaninen med halsduken går in från vänster, klipp till närbild, vinkar (armen bakom kroppen). Det snöar lätt', ljudtext: '`knarr-sno` per steg, kanin hej', ansikte: 'jätteglad' },
-  { id: '2', d: 0.7 + L(5) + G + 0.4, plats: 'Helbild', malin: [[5, 0.7]], ljud: [[HOPP(4), 0.1], [KN('jippi', 1), 0.9 + L(5)]], musik: true,
+  // rad 2: skuttet (och dunset) 0,2 s in, inte 0,1: dunset slutar tvärt och låg 0,13 s efter klippet (qa-scen "röst tvärt vid klipp", julmixen 2026-12-09)
+  { id: '2', d: 0.7 + L(5) + G + 0.4, plats: 'Helbild', malin: [[5, 0.7]], ljud: [[HOPP(4), 0.2], [KN('jippi', 1), 0.9 + L(5)]], musik: true,
     bild: 'Glatt skutt, öronen vippar. Malin när den landat', ljudtext: '`hopp-mjuk`, jippi', ansikte: 'jätteglad' },
   { id: '3', d: 0.4 + L(6) + G + 0.6, plats: 'Närbild', malin: [[6, 0.4]], ljud: [[KN('fortjust', 1), 0.6 + L(6)]], musik: true,
     bild: 'Kaninen tittar mot stugans tända fönster', ljudtext: 'förtjust', ansikte: 'glittriga ögon' },

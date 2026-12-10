@@ -302,11 +302,13 @@ const BAD = (o = {}) => ({ plats: 'bad', kam: K_BAD(), pos: IKAR(), ikar: true, 
 const RUM = (o = {}) => ({ plats: 'bad', kam: K_HEL, pos: STA, ...o });
 
 function kritaPa(tl, a, mal, [p0, v0] = [[2200, -150], 150]) { return glid([p0, v0], [mal, 125], kl(tl / a)); }
+const PUSH = 0.04;   // ritintrots långsamma kamerapush i gisspausen
 const S = {
   // ritintrot: kritan glider in, ritar snöflingans kontur (7 s, QA 19/11), väntar svajande, flingan fylls inifrån och snurrar, zoom in
   '01a': tl => ({ plats: 'papper', k: (tl - 0.8) / 7, inn: tl }),
-  '01b': tl => ({ plats: 'papper', k: 1, efter: tl }),
-  '01c': (tl, d) => ({ plats: 'papper', k: 1, fyll: del(0, 0.9, tl), snurr: tl, ut: tl, zoom: lerp(1, 2.6, del(d - 0.8, d, tl) ** 2), vit: del(d - 0.45, d, tl) }),
+  // gisspausen: kameran glider lugnt 4 % närmare medan kritan svajar, så att bilden aldrig står helt still (QA julmixen 2026-12-09: 3,7 s fryst)
+  '01b': (tl, d) => ({ plats: 'papper', k: 1, efter: tl, zoom: 1 + PUSH * del(0, d, tl) }),
+  '01c': (tl, d) => ({ plats: 'papper', k: 1, fyll: del(0, 0.9, tl), snurr: tl, ut: tl, zoom: lerp(1 + PUSH, 2.6, del(d - 0.8, d, tl) ** 2), vit: del(d - 0.45, d, tl) }),
   // skuttar in från dörren, vinkar
   '1': (tl, d) => { const A = [-80, GOLV], B = [140, GOLV], pos = tl < 0.75 ? hoppVag(tl, 0, 0.6, A, B) : hoppVag(tl, 0.75, 1.35, B, STA);
     let p = P({ rikt: 0.4 * (1 - del(1.5, 1.9, tl)) }); p = skutt(p, tl, 0.0, 60, 0.6); p = skutt(p, tl, 0.75, 55, 0.6);

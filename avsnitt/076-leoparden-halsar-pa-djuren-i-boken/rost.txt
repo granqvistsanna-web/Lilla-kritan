@@ -19,7 +19,7 @@
 19-en-hundkoja  [happy] Titta, en hundkoja!
 20-hej-hunden  [happy] En hund! Hej, hunden!
 21-vill-du-leka  [curious] Vill du leka, hunden?
-22-inget-att-leka-med  [curious] Men vi har inget att leka med.
+83-vad-ska-vi-leka-med  [curious] Men vad ska vi leka med?
 23-langt-och-smalt  [curious] Kritan ritar något långt och smalt. Vad blir det?
 24-en-pinne  [happy] En pinne! Varsågod, leoparden.
 25-tack-kritan  [happy] Tack, kritan!

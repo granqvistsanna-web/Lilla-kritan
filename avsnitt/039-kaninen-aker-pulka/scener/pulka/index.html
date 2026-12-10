@@ -567,11 +567,13 @@ function gaPulka(x, t) {
 }
 // --- Raderna ------------------------------------------------------------------------------------------------------------------
 const TUMME = () => [KORG.x + 214, GOLV - 72];
+const PUSH = 0.04;   // ritintrots långsamma kamerapush i gisspausen
 const S = {
   // ritintrot: kritan glider in (0,8 s), ritar vantarnas kontur (5 s), väntar svajande, de fylls i inifrån, zoom in i teckningen
   '01a': tl => ({ plats: 'papper', k: (tl - 0.8) / RIT_TID, inn: tl, efter: tl - 0.8 - RIT_TID }),
-  '01b': tl => ({ plats: 'papper', k: 1, vanta: true, efter: 0.2 + tl }),
-  '01c': (tl, d) => ({ plats: 'papper', k: 1, fyll: del(0, 0.9, tl), ut: tl, kam: [lerp(1, 2.4, del(d - 0.8, d, tl) ** 2), 960, 625], vit: del(d - 0.45, d, tl) }),
+  // gisspausen: kameran glider lugnt 4 % närmare medan kritan svajar, så att bilden aldrig står helt still (QA julmixen 2026-12-09: 3,3 s fryst)
+  '01b': (tl, d) => ({ plats: 'papper', k: 1, vanta: true, efter: 0.2 + tl, kam: [1 + PUSH * del(0, d, tl), 960, 625] }),
+  '01c': (tl, d) => ({ plats: 'papper', k: 1, fyll: del(0, 0.9, tl), ut: tl, kam: [lerp(1 + PUSH, 2.4, del(d - 0.8, d, tl) ** 2), 960, 625], vit: del(d - 0.45, d, tl) }),
   // hoppar in från vänster (två lugna hopp), Malin efter landningen, vinkar (armen bakom kroppen)
   '1': (tl, d) => { const A = [-160, GOLV], B = [400, GOLV], i2 = tl >= 0.8, pos = i2 ? hoppVag(tl, 0.8, 1.55, B, STA) : hoppVag(tl, 0.0, 0.75, A, B);
     let p = P({ rikt: 0.5 * (1 - del(1.6, 2.0, tl)) }); p = skutt(p, tl, 0.0, 70, 0.75); p = skutt(p, tl, 0.8, 60, 0.75);

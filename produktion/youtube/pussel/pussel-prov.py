@@ -103,7 +103,7 @@ LIGG_ALLA = {'pussel-vanliga'}          # Sanna 2026-11-18: bit 1–4 sägs när
 FORSTA_TYST = False                     # sätts i main
 BIT_PA_JA = {'pussel-lucka-13', 'pussel-lucka-10'}         # QA 26/11 (J05): första biten kommer in på "Ja!" i stället för efter repliken (ingen tom bricka)
 JA = {'jul-oppna-1': 1.83, 'jul-oppna-2': 1.22, 'jul-oppna-4': 1.21, 'jul-oppna-10': 1.27}   # s in i röstfilen där "Ja!" börjar (silencedetect −35 dB)
-ANDAS_FILMER = {'pussel-lucka-10'}      # QA 27/11 (J10): hela bilden andas svagt (1,000–1,010 på 4 s), så att den aldrig står helt still i gissningspauserna
+ANDAS_FILMER = {'pussel-lucka-10', 'pussel-lucka-13'}      # QA 27/11 (J10), lucka 13 QA 9/12 (julmixen): hela bilden andas svagt (1,000–1,010 på 4 s), så att den aldrig står helt still i gissningspauserna
 UTAN_DAR = {'pussel-mix-6', 'pussel-mix-6b', 'pussel-abc-mix', 'pussel-abc-e-h'}            # Sanna 2026-12-02 (mix 7): för många ord, inget "Där!"/"Den passar!" i de nya pusslen; TEMPO 0,75 = lite raskare
 UTAN_HEJDA = {'pussel-abc-mix', 'pussel-abc-e-h'}                # ABC-mixen fortsätter med alfabetssången: inget hej då sist (2026-12-08)
 VAGGA_FILMER = {'pussel-mix-6', 'pussel-mix-6b', 'pussel-abc-mix', 'pussel-abc-e-h'}      # Sanna 1/12: brickan vaggar svagt (±0,5°, 3 s) i gissapausen, så att bilden aldrig står still

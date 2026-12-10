@@ -7,8 +7,8 @@
 </head>
 <body>
 <!-- Avsnitt 038 Borsta, borsta (jul): 030:s scen (kopierad) med julkläder (tomteluva på katten och pandan, halsduk på kaninen), ett pyntat badrum
-     (tomtetavla, granris, ljusslinga) och 038:s tider ur ../../rader.txt (Mureka-tagningen, ca 2:50). Efter vers 3 kommer dansmellanspelet (3d)
-     mitt i sången. Förlaga i 030: 023 scener/badet (kopierad och bantad). Ett läge per rad i ../../storyboard/storyboard.md: S['id'] = (tl, d) => ({ kam, figs, … }), tl = sekunder in i raden.
+     (tomtetavla, granris, ljusslinga) och 038:s tider ur ../../rader.txt (Suno-tagningen 2026-12-09, 2:39,96; Mureka-tagningen ligger i ../../aldre/). Efter pandans mellanspel
+     kommer dansmellanspelet (3d) och efter sista refrängens "God jul!" ett till (60). Förlaga i 030: 023 scener/badet (kopierad och bantad). Ett läge per rad i ../../storyboard/storyboard.md: S['id'] = (tl, d) => ({ kam, figs, … }), tl = sekunder in i raden.
      TID: scenens t = sångtid (t 0 = sångens 0:00.0). Inget intro än: när introt är bestämt blir avsnittstid = sångtid + introts längd,
      och bara den summan ändras (scenen och ../sang.m4a hänger ihop som de är, sången klipps aldrig).
      Rendera: node ../render.mjs badet --snabb (från scener/). Stillbilder: node ../render.mjs badet 12 40 …
@@ -185,9 +185,26 @@ const LUVA = R + 'tomteluva/cut/tomteluva.png', HALSDUK = R + 'halsduk/cut/halsd
 const luvaSvg = (x, y, k, rot, filt = '') => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${rot})"><g transform="scale(${k}) translate(-450 -845)" style="filter:${filt || 'none'}"><image href="${LUVA}" width="1024" height="1024"/></g></g>`;
 const PYNT = [
   { y: 300, rx: 26, svg: (x, y) => luvaSvg(x, y, 0.447, -8) },                                         // katten: röd tomteluva, som i 035
-  { y: 650, rx: 26, svg: (x, y) => `<g transform="translate(${f1(x)} ${f1(y)}) scale(0.55) translate(-523 -526)"><image href="${HALSDUK}" width="1024" height="1024"/></g>` },   // kaninen: halsduk, stor så den läser som halsduk (Sanna 2026-11-16: "way too small")
+  { y: 650, rx: 26, svg: () => '' },                                                                    // kaninen: halsduken sitter i kroppen, se halsduk() nedan
   { y: 300, rx: 26, svg: (x, y) => luvaSvg(x, y, 0.46, 8, 'url(#gron)') }];        // pandan: grön tomteluva (färgen byts i kod)
-function pynta(n, G, p) {
+// Kaninens halsduk (Sanna 2026-12-09: "looks bad"): förut ett stelt urklipp ovanpå kroppen som stack ut över kanterna och hängde ner mot benen.
+// Nu som i 050 Kaninen bygger torn: i kroppen (följer gungning, böj och andning), maskad med kroppens form så att bandets ändar går runt
+// kanten, och snibben är en egen bit som svänger lite i takt (ett slag åt var håll) kring där den fäster under bandet.
+// Urklippets mått: bandet x 130–917, y 282–600, snibben x 655–870, y 540–770, fästet ca (750 548).
+const SNIBB = '655 565 830 528 875 528 875 780 655 780';
+function halsduk(G) {
+  const kb = G.querySelector('.kropp-bild').getAttribute('href'), id = G.id || ('k' + Math.random().toString(36).slice(2, 7));
+  G.querySelector('.kropp').insertAdjacentHTML('beforeend', `<mask id="hdMask-${id}" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><image href="${kb}" width="1024" height="1024"/></mask>
+    <clipPath id="hdBand-${id}"><path d="M0 0H1024V1024H0Z M${SNIBB.split(' ').reduce((a, v, i) => a + (i % 2 ? ',' : i ? ' L' : '') + v, '')}Z" clip-rule="evenodd"/></clipPath>
+    <clipPath id="hdSnibb-${id}"><polygon points="655 520 875 520 875 780 655 780"/></clipPath>
+    <g mask="url(#hdMask-${id})"><g class="halsduk"><g transform="translate(484 574) scale(0.76 0.5) translate(-523 -430)">
+      <g class="snibb"><image href="${HALSDUK}" width="1024" height="1024" clip-path="url(#hdSnibb-${id})"/></g>
+      <image href="${HALSDUK}" width="1024" height="1024" clip-path="url(#hdBand-${id})"/></g></g></g>`);
+}
+function pynta(n, G, p, t = 0) {
+  if (n === 1) { const h = G.querySelector('.halsduk'), sn = G.querySelector('.snibb');
+    h.setAttribute('transform', `translate(${f1(PYNT[1].rx * kl(p.rikt || 0, -1, 1))} 0)`);
+    sn.setAttribute('transform', `rotate(${(1.5 + 4 * Math.sin(Math.PI * t / TAKT) - 4 * (p.luta || 0) / 10).toFixed(2)} 750 548)`); }
   const g = G.querySelector('.pynt'); if (!g) return;
   const m = (G.querySelector('.kropp').getAttribute('transform') || '').match(/translate\(0 ([-\d.e]+)\).*scale\(([-\d.e]+) ([-\d.e]+)\)/), [sank, sx, sy] = m ? m.slice(1).map(Number) : [0, 1, 1];
   const Fo = FIG[n].L.FOTTER, r = kl(p.rikt || 0, -1, 1), P = PYNT[n];
@@ -232,7 +249,7 @@ function figur({ n, x, f, p, vid = false, blink = true, kawaii = 0, s = SK, fot 
   if (n === 0) p = { ...p, svans: (p.svans || 0) + 4 * Math.sin(2 * Math.PI * t / 2.6) };          // kattens svans gungar hela tiden (Sanna 2026-11-12: "some sway to cat tail")
   if (n === 1) p = { ...p, armar: p.armar.map(a => a <= 60 ? 0.55 * a : a) };             // kaninens armar stod för långt ut (Sanna 2026-11-12)
   F.L.rita(G, fb, andas(p, t, n));
-  pynta(n, G, andas(p, t, n));
+  pynta(n, G, andas(p, t, n), t);
   if (vid) G.querySelector('.skugga').setAttribute('opacity', 0);
   // kawaii-ögon på de glada slagen: större glans i ögonen (pandan har sina egna i riggen, f.kawaii)
   if (kawaii > 0.05 && F.oga) { const inv = $('kamera').getScreenCTM().inverse();
@@ -241,22 +258,25 @@ function figur({ n, x, f, p, vid = false, blink = true, kawaii = 0, s = SK, fot 
 }
 const KAWAII = (n, k) => n === 2 ? { ...ANS(n, 'glad'), kawaii: k } : ANS(n, 'glad', { ogonS: [1 + 0.1 * k, 1 + 0.12 * k] });
 
-// --- Raderna: id och sångtid ur ../../rader.txt (tagning 2, 2:44.8). Tider med ~ där är inte hörda än; var de ligger står i storyboarden.
+// --- Raderna: id och sångtid ur ../../rader.txt (Suno-tagningen 2026-12-09, 2:39,96, 97,2 bpm). Mätta med demucs + whisper på korta bitar
+// och lagda på slagen: ett refrängvarv är 16 slag (9,88 s), och raderna i varvet ligger på samma ställe i alla varv (uppe +2,95, nere +5,45,
+// "Rena tänder!" +7,85, "Hurra!" ca +9,2). Suno sjunger inget "En gång till!": raden ae är första varvets "Rena tänder! (Hurra!)".
 // Versen för figur a (1 katten, 2 kaninen, 3 pandan): a0 kommer in · a1 gapa · a2 mellanspel · a3–a5 första varvet (skrubba, uppe, nere)
-// · ae "En gång till!" · a3b–a5b andra varvet · a6 "Rena tänder!". 50–53 alla tre borstar · 60 dansmellanspel · 61 lugnar sig, stängda
-// munnar · 41 frågan · 42a–c tre ansikten · 43 "Hej då!" · 44 dansslutet · 45 svart efter musikens sista slag.
-const TIDER = [['00', 0],   // förspelet (tandkrämen, borstarna i muggen) över öppningen
- ['10', 15.5], ['11', 22.2], ['12', 25.0], ['13', 30.2], ['14', 34.2], ['15', 36.0], ['1e', 37.8], ['13b', 42.6], ['14b', 46.2], ['15b', 48.0], ['16', 49.8],
- ['20', 52.1], ['21', 55.2], ['22', 57.2], ['23', 61.0], ['24', 65.4], ['25', 67.2], ['2e', 69.0], ['23b', 73.8], ['24b', 77.4], ['25b', 79.3], ['26', 81.1],
- ['30', 83.0], ['31', 86.5], ['32', 89.0], ['3d', 93.5],   // 3d = dansmellanspelet mitt i sången (ca 1:29–1:52, ingen sång), efter vers 3
- ['33', 112.0], ['34', 115.9], ['35', 117.8], ['3e', 119.6], ['33b', 124.5], ['34b', 127.5], ['35b', 129.5], ['36', 131.4],
- ['50', 134.2], ['51', 139.0], ['52', 141.3], ['53', 143.6], ['41', 145.9], ['42a', 149.5], ['42b', 150.4], ['42c', 151.3],
- ['43', 152.4], ['44', 156.2], ['45', 168.6]];
-const DURATION = 169.99;                              // sångens längd
+// · ae "Rena tänder!" (första varvet) · a3b–a5b andra varvet · a6 "Rena tänder!". 3d dansmellanspel efter pandans mellanspel · 50–53 alla
+// tre borstar · 60 dansmellanspel efter "God jul!" · 61 lugnar sig · 41 frågan · 42a–c tre ansikten · 43 "God jul! … Hej då!" · 44 dansslutet
+// · 45 svart efter musikens sista slag (ca 2:39,0; filen tonas ut till 2:39,96).
+const TIDER = [['00', 0],   // öppningen: "Nu ska vi borsta tänderna!" ×2 (2,6–12,0) över förspelet (tandkrämen, borstarna i muggen)
+ ['10', 13.5], ['11', 16.6], ['12', 19.1], ['13', 24.80], ['14', 27.75], ['15', 30.25], ['1e', 32.65], ['13b', 34.68], ['14b', 37.63], ['15b', 40.13], ['16', 42.53],
+ ['20', 45.88], ['21', 48.9], ['22', 51.0], ['23', 56.90], ['24', 59.85], ['25', 62.35], ['2e', 64.75], ['23b', 66.78], ['24b', 69.73], ['25b', 72.23], ['26', 74.63],
+ ['30', 78.03], ['31', 80.9], ['32', 83.3], ['3d', 89.04],   // 3d = dansmellanspelet (1:29,0–1:38,9, ingen sång, fyra rader på slagen), efter pandans mellanspel
+ ['33', 98.85], ['34', 101.80], ['35', 104.30], ['3e', 106.70], ['33b', 108.78], ['34b', 111.73], ['35b', 114.23], ['36', 116.63],
+ ['50', 118.5], ['51', 124.1], ['52', 126.6], ['53', 129.0], ['60', 132.84], ['61', 140.66], ['41', 142.16], ['42a', 145.08], ['42b', 145.9], ['42c', 146.7],
+ ['43', 147.46], ['44', 151.39], ['45', 159.0]];
+const DURATION = 159.96;                              // sångens längd
 const RAD = TIDER.map(([id, s], i) => ({ id, s, d: (TIDER[i + 1]?.[1] ?? DURATION) - s })), T = Object.fromEntries(RAD.map(r => [r.id, r]));
-const TAKT = 2.4 / 4;                                // ett slag (en takt är 2,4 s, 100 bpm i Mureka-tagningen)
-const HEJ = [3.4, 1.7, 2.0];                         // ekot "Hej, …!" in i raden a0: 0:19.0, 0:51.0, 1:22.7 (där vinkar figuren)
-const GLANS = [1.3, 1.3, 1.3, 1.3];                  // "Hurra!" in i raden "Rena tänder!": 0:47.2, 1:19.7, 1:51.6 och sista refrängen 2:01.5
+const TAKT = 0.6173;                                 // ett slag (97,2 bpm i Suno-tagningen, en takt 2,47 s)
+const HEJ = [1.8, 1.65, 1.67];                       // ekot "Hej, …!" in i raden a0: 0:15,3, 0:47,5, 1:19,7 (där vinkar figuren)
+const GLANS = [1.3, 1.2, 1.25, 2.45];                // "Hurra!" in i raden "Rena tänder!": 0:43,8, 1:15,8, 1:57,9 och sista refrängens "God jul!" 2:11,4
 const LJUD_IN = 0.7;                                 // djurets ljud in i mellanspelet (rad 12, 22, 32)
 const GANGFART = 255, STEGTAKT = 0.6;                // lugn promenad (runda 4: hälften så fort): px per sekund i scenen, och stegens takt mot riggens gång
 
@@ -455,7 +475,7 @@ const dansbild = (tl, RADER, mer = {}) => { const [, ror, solo] = radVid(tl, RAD
   return { kam, tub: null, figs, dansare: dans, regn: dj == null ? null : [dj], regnPunkt, ...mer }; };
 // Dansmellanspelet i badrummet (förhandsvisar discot): sakerna hoppar ur händerna ner på golvet och får ansikten, och gruppen
 // dansar fyra rader tillsammans; kulans ljuskäglor sveper svagt över väggen.
-const MELLAN = [['stampa', null], ['vifta', null], ['hoppa', null], ['armar', null], ['stampa', null], ['vifta', null], ['hoppa', null], ['armar', null]];   // 038: ca 18,5 s
+const MELLAN = [['stampa', null], ['vifta', null], ['hoppa', null], ['armar', null]];   // 038 (Suno): 3d är 9,9 s och 60 7,8 s, fyra rader
 // QA 2026-11-12 (tempo): varannan rad (vifta, armar) hårt klipp till en närmare gruppbild, så att 11 s helbild bryts upp på takten
 const K_GRUPP = [ZH * 1.18, 960, 600];
 S['3d'] = (tl, d) => { const ut = del(0.1, 0.8, tl), k = 1 - del(0.1, 0.35, tl), in_ = del(0.3, 1.0, tl), st = dansbild(tl, MELLAN);
@@ -463,6 +483,8 @@ S['3d'] = (tl, d) => { const ut = del(0.1, 0.8, tl), k = 1 - del(0.1, 0.35, tl),
   st.figs.forEach(fg => { const ha = HALLARM(fg.n, 1); fg.p = { ...fg.p, armar: [0, 1].map(i => lerp(ha[i], fg.p.armar[i], in_)), lyft: (fg.p.lyft || 0) * in_ }; });
   return { ...st, hall: k > 0 ? HALL(k) : null, disco: { s: tl, k: 0, kula: 0, kaglor: 0.55 * del(0.4, 1.4, tl) * (1 - del(d - 1.0, d - 0.2, tl)) },
     dansare: ut > 0 ? st.dansare.map((s, i) => ({ ...s, fran: [[1, 0], [0, 0], [1, 1], [2, 1]][i], ut })) : null }; };
+// 038 (Suno): efter "God jul!" kommer ett instrumentalt mellanspel (2:12,8–2:20,7) före frågan: samma dans som 3d, från 53:s håll
+S['60'] = (tl, d) => S['3d'](tl, d);
 // de lugnar sig, 1,5 s före frågan; katten och pandan kastar en blick på kaninen i mitten, sedan ser alla på tittaren
 S['61'] = tl => { const g = bump(0.5, 1.4, tl);
   return { kam: K_HEL, tub: null, dansare: STILLA, figs: rad3(n => ANS(n, 'glad', { titt: [[8, 0, -8][n] * g, 0] }), n => POS(n, { boj: [2, 0, -2][n] * g })) }; };
@@ -480,7 +502,7 @@ S['43'] = (tl, d) => ({ kam: K_HEL, tub: null, dansare: dansare(tl, 'vila'),
   figs: rad3(n => LER(n), n => POS(n, vink(tl + 0.4 * n, del(0.1 + 0.2 * n, 0.6 + 0.2 * n, tl) * (1 - del(d - 0.4, d, tl)), n))) });
 // Dansslutet i discot (013:s discoplatta och kula omfärgade till turkost i kod): nio rader om fyra slag, grupprader och ett solo var.
 // Kritirisen sluter sig runt kaninen de sista 3 s (under sista raden), stängd på musikens sista slag.
-const SLUT = [['stampa', null], ['hoppa', 0], ['vifta', 1], ['hoppa', 2], ['armar', null], ['armar', null]];   // 038: dansslutet är 12,4 s (sex rader)
+const SLUT = [['stampa', null], ['hoppa', null], ['armar', null], ['armar', null]];   // 038 (Suno): dansslutet är bara 7,6 s (tre rader), så inga solon; hela gruppen i bild när irisen sluter sig
 const IRIS = 2.9, ANSY = MARK + FRAM - SK * 455;
 S['44'] = (tl, d) => { const sista = tl > d - IRIS - 0.3, st = dansbild(tl, SLUT);
   return { ...st, disco: { s: tl + T['43'].d, k: 1, slag: tl }, iris: st.figs.length > 1 ? tl - (d - IRIS) : 0, irisVid: [RAD3[1], ANSY], regn: st.regn || ((sista || radVid(tl, SLUT)[1] === 'armar') && st.figs.length ? [0, 1, 2] : null) }; };
@@ -600,9 +622,9 @@ function ljud() {
   [0, 1, 2].forEach(n => { const r = T[(n + 1) + '2']; ut.push({ t: r.s + r.d - 2.3 + swapU(n) - FLYG_UT, fil: E + 'tindra/tindra-3.m4a', vol: 1.0 }); });   // och ur den till handen
   // gnistor: öppningens hopp, dansmellanspelet, "Hej då!", och de tre solona i dansslutet
   // gnistor: öppningens hopp, dansmellanspelet, "Hej då!", och lågt på slaget i discot (armarna upp, och de tre solona)
-  [T['3d'].s + 1.2, T['43'].s + 0.4].forEach(t => ut.push({ t, fil: E + 'tindra/tindra-4.m4a', vol: 0.9 }));
+  [T['3d'].s + 1.2, T['60'].s + 1.2, T['43'].s + 0.4].forEach(t => ut.push({ t, fil: E + 'tindra/tindra-4.m4a', vol: 0.9 }));
   ut.push({ t: T['43'].s + 1.9, fil: E + 'tindra/tindra-3.m4a', vol: 0.7 });                                                       // discokulan är nere
-  [1, 2, 3, 4].forEach(rad => ut.push({ t: T['44'].s + rad * 4 * TAKT, fil: E + 'tindra/tindra-4.m4a', vol: 0.5 }));                                // lågt, när ett solo börjar
+  [1, 2].forEach(rad => ut.push({ t: T['44'].s + rad * 4 * TAKT, fil: E + 'tindra/tindra-4.m4a', vol: 0.5 }));                                // lågt, när ett solo börjar
   return ut;
 }
 
@@ -621,6 +643,7 @@ window.ready = (async () => {
   for (const [n, F] of FIG.entries()) {
     F.L = await v2rigg(F.slug); F.G = F.L.figur(512, F.L.FOTTER, 1, $('gomda')); F.blinka = skapaBlinka(31 + 7 * n);
     F.G.querySelector('.kropp').insertAdjacentHTML('beforeend', '<g class="pynt"></g>');
+    if (n === 1) halsduk(F.G);
     F.G.querySelector('.borste image').setAttribute('href', BORSTE);       // riggens borstbild pekar relativt figurens sida
     if (F.tunna) { F.tunnEl = F.G.children[1]; tunna(F.tunnEl, F.tunna); F.tunnFilter = F.tunnEl.getAttribute('filter'); }
     window.kant?.lagg(F.G.children[1]);                                    // figuren utan skuggan (annars får skuggan en kant)

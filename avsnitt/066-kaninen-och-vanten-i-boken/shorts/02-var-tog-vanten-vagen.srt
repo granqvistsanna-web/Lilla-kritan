@@ -1,0 +1,36 @@
+1
+00:00:00,680 --> 00:00:02,670
+Var tog vanten vägen, kaninen?
+
+2
+00:00:04,540 --> 00:00:05,640
+Den är borta.
+
+3
+00:00:07,810 --> 00:00:08,970
+Känns det kallt?
+
+4
+00:00:11,140 --> 00:00:13,070
+Vi hjälps åt att hitta vanten.
+
+5
+00:00:13,840 --> 00:00:15,180
+Vem är det som piper?
+
+6
+00:00:18,840 --> 00:00:21,540
+En gul fågel. Den sitter i trädet.
+
+7
+00:00:22,310 --> 00:00:23,550
+Hej, lilla fågeln!
+
+8
+00:00:25,420 --> 00:00:27,060
+Ser du den rosa vanten?
+
+9
+00:00:30,830 --> 00:00:32,610
+Där! Uppe på grenen.
+
