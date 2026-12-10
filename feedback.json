@@ -20714,5 +20714,65 @@
   "at": 1796898410395,
   "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)",
   "fixedAt": 1796901266594
+ },
+ "j6e5umvs6amxhgo87s": {
+  "ep": "077",
+  "time": "0:19",
+  "sec": 19,
+  "tags": [],
+  "note": "ear is clipped",
+  "fixed": false,
+  "at": 1796901356440,
+  "render": "2026-12-10 12:14"
+ },
+ "qmxg7ys5xgmxhgoh8s": {
+  "ep": "077",
+  "time": "0:16",
+  "sec": 16,
+  "tags": [],
+  "note": "overlap of cat and lucka",
+  "fixed": false,
+  "at": 1796901368140,
+  "render": "2026-12-10 12:14"
+ },
+ "bgjypytercmxhgpaz5": {
+  "ep": "077",
+  "time": "0:39",
+  "sec": 39,
+  "tags": [],
+  "note": "place brat bubbla to the left and add moo sound",
+  "fixed": false,
+  "at": 1796901406673,
+  "render": "2026-12-10 12:14"
+ },
+ "xrsjcbhzmmmxhgrfzf": {
+  "ep": "077",
+  "time": "2:11",
+  "sec": 131,
+  "tags": [],
+  "note": "cat ear is clippd on sitting down",
+  "fixed": false,
+  "at": 1796901506475,
+  "render": "2026-12-10 12:14"
+ },
+ "l9sdylk4ufmxhgrycj": {
+  "ep": "077",
+  "time": "3:33",
+  "sec": 213,
+  "tags": [],
+  "note": "cats and bowl need polish",
+  "fixed": false,
+  "at": 1796901530275,
+  "render": "2026-12-10 12:14"
+ },
+ "uwf9k8y9bzmxhgswe7": {
+  "ep": "077",
+  "time": "3:41",
+  "sec": 221,
+  "tags": [],
+  "note": "make stills and try t get cats to drink. consider code bowl, anything to make the animation more simple. or just not seeing inside bow at all",
+  "fixed": false,
+  "at": 1796901574399,
+  "render": "2026-12-10 12:14"
  }
 }
