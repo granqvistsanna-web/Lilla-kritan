@@ -20076,5 +20076,215 @@
   "at": 1796849380702,
   "render": "2026-12-09 20:57 (förhandsvisning 12: fix 12 (topp 7 + alla QA-förslag))",
   "fixedAt": 1796856510408
+ },
+ "zueu8xabkamxf8abmd": {
+  "ep": "075",
+  "time": "0:49",
+  "sec": 49,
+  "tags": [],
+  "note": "reduce sparkle",
+  "fixed": false,
+  "at": 1796766338389,
+  "render": "2026-12-08 21:54 (fix 13: QA – äggen fria från hönan, kärran ut framför djuren, bakom grisen till trädet, krattan hel, ingen vit rand på sista uppslaget; nya sidvändningen)"
+ },
+ "lvjhial979mxf8ay4o": {
+  "ep": "075",
+  "time": "1:29",
+  "sec": 89,
+  "tags": [],
+  "note": "why does shadow of eyes linger when leo close eyes?",
+  "fixed": false,
+  "at": 1796766367560,
+  "render": "2026-12-08 21:54 (fix 13: QA – äggen fria från hönan, kärran ut framför djuren, bakom grisen till trädet, krattan hel, ingen vit rand på sista uppslaget; nya sidvändningen)"
+ },
+ "kbu7gochvymxf8bfra": {
+  "ep": "075",
+  "time": "1:41",
+  "sec": 101,
+  "tags": [],
+  "note": "lower mouth of cow a bit",
+  "fixed": false,
+  "at": 1796766390406,
+  "render": "2026-12-08 21:54 (fix 13: QA – äggen fria från hönan, kärran ut framför djuren, bakom grisen till trädet, krattan hel, ingen vit rand på sista uppslaget; nya sidvändningen)"
+ },
+ "n2bxrjwm96mxf8c3jw": {
+  "ep": "075",
+  "time": "1:34",
+  "sec": 94,
+  "tags": [],
+  "note": "add ko äter hö innan ko äter hö and zoom in on hö",
+  "fixed": false,
+  "at": 1796766421244,
+  "render": "2026-12-08 21:54 (fix 13: QA – äggen fria från hönan, kärran ut framför djuren, bakom grisen till trädet, krattan hel, ingen vit rand på sista uppslaget; nya sidvändningen)"
+ },
+ "ich9aut5ewmxf8dbuc": {
+  "ep": "075",
+  "time": "2:33",
+  "sec": 153,
+  "tags": [],
+  "note": "imporbe animation rolling apple",
+  "fixed": false,
+  "at": 1796766478644,
+  "render": "2026-12-08 21:54 (fix 13: QA – äggen fria från hönan, kärran ut framför djuren, bakom grisen till trädet, krattan hel, ingen vit rand på sista uppslaget; nya sidvändningen)"
+ },
+ "nk6rrfgea1mxf8dwkq": {
+  "ep": "075",
+  "time": "2:46",
+  "sec": 166,
+  "tags": [],
+  "note": "improge leo sound effect here, this giggle sounds odd",
+  "fixed": false,
+  "at": 1796766505514,
+  "render": "2026-12-08 21:54 (fix 13: QA – äggen fria från hönan, kärran ut framför djuren, bakom grisen till trädet, krattan hel, ingen vit rand på sista uppslaget; nya sidvändningen)"
+ },
+ "h6no8xvqqwmxf8edip": {
+  "ep": "075",
+  "time": "2:55",
+  "sec": 175,
+  "tags": [],
+  "note": "show more proppmätt face of pig here and zoom in",
+  "fixed": false,
+  "at": 1796766527473,
+  "render": "2026-12-08 21:54 (fix 13: QA – äggen fria från hönan, kärran ut framför djuren, bakom grisen till trädet, krattan hel, ingen vit rand på sista uppslaget; nya sidvändningen)"
+ },
+ "1whom9svm9mxf8gh5y": {
+  "ep": "075",
+  "time": "4:40",
+  "sec": 280,
+  "tags": [],
+  "note": "more skaking antification of hen",
+  "fixed": false,
+  "at": 1796766625510,
+  "render": "2026-12-08 21:54 (fix 13: QA – äggen fria från hönan, kärran ut framför djuren, bakom grisen till trädet, krattan hel, ingen vit rand på sista uppslaget; nya sidvändningen)"
+ },
+ "rrq88jfrtpmxf8glcn": {
+  "ep": "075",
+  "time": "4:40",
+  "sec": 280,
+  "tags": [],
+  "note": "maybe zoom in",
+  "fixed": false,
+  "at": 1796766630935,
+  "render": "2026-12-08 21:54 (fix 13: QA – äggen fria från hönan, kärran ut framför djuren, bakom grisen till trädet, krattan hel, ingen vit rand på sista uppslaget; nya sidvändningen)"
+ },
+ "8fh583iq8vmxf8gz33": {
+  "ep": "075",
+  "time": "5:32",
+  "sec": 332,
+  "tags": [],
+  "note": "count again",
+  "fixed": false,
+  "at": 1796766648735,
+  "render": "2026-12-08 21:54 (fix 13: QA – äggen fria från hönan, kärran ut framför djuren, bakom grisen till trädet, krattan hel, ingen vit rand på sista uppslaget; nya sidvändningen)"
+ },
+ "zwqoak3imzmxf8hmdz": {
+  "ep": "075",
+  "time": "6:06",
+  "sec": 366,
+  "tags": [],
+  "note": "dont eat apple",
+  "fixed": false,
+  "at": 1796766678935,
+  "render": "2026-12-08 21:54 (fix 13: QA – äggen fria från hönan, kärran ut framför djuren, bakom grisen till trädet, krattan hel, ingen vit rand på sista uppslaget; nya sidvändningen)"
+ },
+ "mz5ejwe9simxf8ioyn": {
+  "ep": "075",
+  "time": "6:11",
+  "sec": 371,
+  "tags": [],
+  "note": "can animals move a bit not just stand still. maybe hen pick ground. lamb walk around a bit cow saying moo. someting. breathing",
+  "fixed": false,
+  "at": 1796766728927,
+  "render": "2026-12-08 21:54 (fix 13: QA – äggen fria från hönan, kärran ut framför djuren, bakom grisen till trädet, krattan hel, ingen vit rand på sista uppslaget; nya sidvändningen)"
+ },
+ "ylb4hbqghimxgj7flj": {
+  "ep": "075",
+  "time": "0:34",
+  "sec": 34,
+  "tags": [],
+  "note": "skip this glide of camera",
+  "fixed": false,
+  "at": 1796845145527,
+  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)"
+ },
+ "3szuz2zk8pmxgj81bs": {
+  "ep": "075",
+  "time": "0:40",
+  "sec": 40,
+  "tags": [],
+  "note": "maybe malin says men var är maten?",
+  "fixed": false,
+  "at": 1796845173688,
+  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)"
+ },
+ "83grycr53gmxgj99nz": {
+  "ep": "075",
+  "time": "0:40",
+  "sec": 40,
+  "tags": [],
+  "note": "move bag seeds more to the right so its more center",
+  "fixed": false,
+  "at": 1796845231151,
+  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)"
+ },
+ "him90kpyzjmxgjad7u": {
+  "ep": "075",
+  "time": "1:07",
+  "sec": 67,
+  "tags": [],
+  "note": "make the food tray empty, or fill it with water instead",
+  "fixed": false,
+  "at": 1796845282410,
+  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)"
+ },
+ "oh1k7mssiamxgjan3e": {
+  "ep": "075",
+  "time": "1:12",
+  "sec": 72,
+  "tags": [],
+  "note": "white rim for milk bringer",
+  "fixed": false,
+  "at": 1796845295210,
+  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)"
+ },
+ "k50b1o0i0jmxgjb0rv": {
+  "ep": "075",
+  "time": "1:21",
+  "sec": 81,
+  "tags": [],
+  "note": "jagged cut please fix",
+  "fixed": false,
+  "at": 1796845312939,
+  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)"
+ },
+ "oelr0lm7chmxgjbj4b": {
+  "ep": "075",
+  "time": "1:37",
+  "sec": 97,
+  "tags": [],
+  "note": "create more cow muu sounds to use",
+  "fixed": false,
+  "at": 1796845336714,
+  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)"
+ },
+ "qaic1rfdfdmxgjbuyu": {
+  "ep": "075",
+  "time": "1:39",
+  "sec": 99,
+  "tags": [],
+  "note": "remove the mums sound and avoid overlap with malin sound",
+  "fixed": false,
+  "at": 1796845352070,
+  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)"
+ },
+ "wj6hdl3ovpmxgjch0d": {
+  "ep": "075",
+  "time": "1:41",
+  "sec": 101,
+  "tags": [],
+  "note": "avoid overlap leo wheelbarrow",
+  "fixed": false,
+  "at": 1796845380637,
+  "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)"
  }
 }
