@@ -126,18 +126,19 @@ function grasTuva(fro) {
 const GRAS = [1, 2, 3].map(grasTuva);
 
 export async function byggUppslaget(scen) {
+  const ladN = async f => { const t = await lad(f); t.name = f.split('/').pop().replace(/\.png$/, ''); return t; };   // namnet syns i 3D-kontrollen (render.mjs --kontroll)
   const [HIMMEL, KBAK, KFRAM, MOLN1, MOLN2, MOLN3, , TV1, TV2, TV3, STAKET, HOSTACK, TRAG, BLOMMOR, LERPOL_B, HONSHUS, LAD_B, KARRA_B, HO_B, APPLE_B, MOROT_B] =
     await Promise.all([...['himmel', 'kulle-bak-075', 'kulle-fram-075', 'moln-stor', 'moln-mellan', 'moln-liten', 'sol-bok', 'trad-var-1', 'trad-var-2', 'trad-var-3',
       'staket', 'hostack', 'trag-kant', 'blommor', 'lerpol', 'honshus'].map(n => P + n + '.png'),
-      RQ + 'ladugard/cut/ladugard.png', RQ + 'skottkarra/cut/skottkarra.png', RQ + 'hotuss/cut/hotuss.png', RQ + 'applet-rott/cut/applet-rott-v3.png', RQ + 'morot/cut/morot.png'].map(lad));
+      RQ + 'ladugard/cut/ladugard.png', RQ + 'skottkarra/cut/skottkarra.png', RQ + 'hotuss/cut/hotuss.png', RQ + 'applet-rott/cut/applet-rott-v3.png', RQ + 'morot/cut/morot.png'].map(ladN));
   // fler kort ur förrådet (7/12 "work more on each scene"): buskar bakom, en hink, halmbalar, hagen med grind,
   // en stubbe och äppelskrutt vid leran, ett bo med halm vid hönshuset
   const [BUSKE, HINK, STUBBE, SVAMP, BO, HALMBAL, SKRUTT, GRIND, KANNA, SOLROSOR] = await Promise.all([RQ + 'blabarsbuske/cut/blabarsbuske.png', RQ + 'hink-bla/cut/hink-bla.png',
     RQ + 'stubbe/cut/stubbe.png', P + 'svamp.png',
-    RQ + 'fagelbo/cut/fagelbo-fram.png', P + 'halmbal.png', RQ + 'appelskrutt/cut/appelskrutt.png', P + 'grind.png', P + 'mjolkkanna-kant.png', P + 'solrosor.png'].map(lad));   // mjölkkannan (tagning 2) och solrosorna (tagning 1): Sanna 7/12   // halmbalen, skrutten och grinden: Flow 7/12, tagning 1   // halmbalen: Flow 7/12, tagning 1
+    RQ + 'fagelbo/cut/fagelbo-fram.png', P + 'halmbal.png', RQ + 'appelskrutt/cut/appelskrutt.png', P + 'grind.png', P + 'mjolkkanna-kant.png', P + 'solrosor.png'].map(ladN));   // mjölkkannan (tagning 2) och solrosorna (tagning 1): Sanna 7/12   // halmbalen, skrutten och grinden: Flow 7/12, tagning 1   // halmbalen: Flow 7/12, tagning 1
   // nya 7/12 (Flow, granska/): tråget med höet i, äppelskruttet som ligger ner, fältkullarna (och det långa bandet), traktorn v2 m.fl.
   const [TRAGHO, SKRUTTLIGG, FALT, SVAMPKLASE, HINKGUL, TRAKTOR, KRATTA, KORG] = await Promise.all([P + 'tragho.png', P + 'skruttligg.png', P + 'faltkullar.png', P + 'svampklase.png',
-    RQ + 'hink-gul/cut/hink-gul.png', RQ + 'traktor-gron-v2/cut/traktor-gron-v2.png', RQ + 'kratta/cut/kratta.png', P + 'korg-agg.png'].map(lad));   // korgen med ägg i halm (Flow 7/12 tagning 2, Sanna "basket needs some polish")
+    RQ + 'hink-gul/cut/hink-gul.png', RQ + 'traktor-gron-v2/cut/traktor-gron-v2.png', RQ + 'kratta/cut/kratta.png', P + 'korg-agg.png'].map(ladN));   // korgen med ägg i halm (Flow 7/12 tagning 2, Sanna "basket needs some polish")
   const FALTLANG = bredare(await lad(P + 'faltkullar-lang.png'), 5.2);   // B4 (Sanna 7/12, enklare fält; den detaljerade i original/075), mitten lite utdragen så att bandet räcker över hela sidan
   const LEO_B = await leoBild(), SOL_I = await bild(P + 'sol-bok.png');
   const DB = Object.fromEntries(await Promise.all(Object.keys(DJUR).map(async n => [n, await djurBild(n)])));
@@ -146,17 +147,17 @@ export async function byggUppslaget(scen) {
   const { kort, platt, pa } = kortmotor(scen, insida, { kskugga: ['28,52,18', 0.55, 0.26], paSkuggsida: true, mjuk: true });
   // pärmen: himlen, solen, molnen; kullarna längst bak (gemensamma)
   const BAK = [kort(bredare(KBAK, 5.2 * BOK), 2.15 / 5.2, 0, -0.6), kort(bredare(KFRAM, 6.2 * BOK), 1.95 / 6.2, 0.05, -0.47)];
-  for (const k of BAK) k.m.receiveShadow = false;
+  for (const k of BAK) k.m.receiveShadow = false; BAK[0].m.name = 'kullar-bak'; BAK[1].m.name = 'kullar-fram';
   pa(bredare(HIMMEL, 1.5), 2.03, 0, 0.07 + 2.03 / 2, 0.004, 2.3 * BOK);
   // SOLMOLN (fix 11): molnen och solen, så att de kan poppa in efter sidvändningen
   const SOLMOLN = [[MOLN1, 0.22, -0.7, 1.0], [MOLN2, 0.16, -0.3, 1.22], [MOLN3, 0.13, 0.15, 1.12]].map(([m, h, x, y], i) => pa(m, h, x, y, 0.024 + 0.001 * i));
   SOLMOLN.push(pa(tex(trim(solAnsikte(SOL_I, 512, 512, 1.37, { glad: 1 }))), 0.5, 0.62, 1.05));   // glad sol (Sanna 2026-12-06 "happy face to sun")
-  platt(tex(mark('#7CCB4E', '#A2DE72', '#5DB040', vagen)), MW, 0, 0, MD, SIDA + 0.0004);
+  platt(tex(mark('#7CCB4E', '#A2DE72', '#5DB040', vagen)), MW, 0, 0, MD, SIDA + 0.0004).name = 'sidan';
 
   // korten per uppslag ur uppslag-layout.json (Sanna 7/12, granska/): det första kortet är ladugården (1, 6) eller saken djuret gömmer
   // sig bakom (2–5, vickar på gissljudet); äppelträdet får sina tre äpplen direkt efter (index 1–3, följer trädet när sidan vänds).
   // Varje stående kort sänks med sin vita nederkant (ca 1 % av höjden), o.sank ändrar. Grästuvorna vid framkanten som förut.
-  const K = (m, h, x, z, o = {}) => kort(m, h, x, z, { y: SIDA - (o.sank ?? fotSank(m.image)) * h, ...o });
+  const K = (m, h, x, z, o = {}) => { const k = kort(m, h, x, z, { y: SIDA - (o.sank ?? fotSank(m.image)) * h, ...o }); if (m.name) k.m.name = m.name; return k; };
   const fram = () => [[-0.86, 0.42, 0.045, 1], [0.64, 0.4, 0.04, 2], [0.95, 0.6, 0.05, 3]].map(([x, z, h, f]) => K(GRAS[f - 1], h, x, z, { flik: false, sank: 0 }));
   const BILD = { lada: LAD_B, staket: STAKET, grind: GRIND, hostack: HOSTACK, trag: TRAG, tragho: TRAGHO, honshus: HONSHUS, halmbal: HALMBAL, kanna: KANNA, solrosor: SOLROSOR,
     svamp: SVAMP, svampklase: SVAMPKLASE, trad1: TV1, trad2: TV2, trad3: TV3, appeltrad: TV1, buske: BUSKE, hink: HINK, hinkgul: HINKGUL, stubbe: STUBBE, bo: BO, skrutt: SKRUTT,

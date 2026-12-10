@@ -603,6 +603,8 @@ const REAK = [...Object.values(MATA).map(m => S(m) + VARV[m].at(-1).upp + 0.4), 
 const BAGAR = [...REAK.map(t0 => [t0 + 0.05, t0 + 0.95]), [M('07') + 1.4, M('07') + 2.3], [S('15') + 0.6, S('15') + 1.5], [S('32') + RM.KT.malin + 0.1, S('32') + RM.KT.malin + 1.0],
   [S('27') + VARV['27'][0].nick + 0.1, S('27') + VARV['27'][0].nick + 1.0]];
 const leoHopp = t => REAK.reduce((y, t0) => y + glad(t, t0, 0.335).y, 0);
+// [från, till, riktning]: 0:31 (rad 08, mot Malin), 0:44 (kritan ritar kärran till vänster), 1:26 (kon), 2:08 (grisen), 2:21 (grisen), 3:32 (lammet nosar på höet)
+const LIV = [[31.2, 33.9, -1], [44.2, 47.7, 1], [86.4, 88.9, -1], [127.8, 131.0, -1], [141.2, 143.7, -1], [212.0, 215.9, -1]];   // luta > 0 är åt vänster
 let MATMAL = null;   // var maten hålls (världen), sätts i leoparden() och används för maten i tassen
 function leoparden(t, pos, g) {
   const r = rad(t), id = r.id, tl = t - r.s, B = n => L.blanda('neutral', n, 1);
@@ -613,6 +615,8 @@ function leoparden(t, pos, g) {
   f = L.blanda(f, 'jatteglad', REAK.reduce((mx, t0) => Math.max(mx, bump(t0 - 0.1, t0 + 1.7, t, 0.3)), 0));
   const n = r.st.upp, djur = Object.keys(DJUR).find(d => DJUR[d].upp === n);
   if (n >= 2 && n <= 5 && djur && t > S(UT[djur]) + 0.6) blick(9, 2, 0.8);   // tittar på djuret
+  // 3D-kontrollen (10/12, "stilla" 2 s): där hon stod helt still lutar hon sig lugnt mot det hon tittar på och tillbaka, en båge per fönster
+  for (const [a, b, dir] of LIV) { const k = k01((t - a) / (b - a)); if (k > 0 && k < 1) p.luta = (p.luta || 0) + dir * 4 * Math.sin(PI * k) ** 2; }
   switch (id) {
     case '07': [f, p] = vinka(f, p, t - S('07') - ENTRE - 0.2, 2.0); f = L.blanda(f, 'jatteglad', bump(M('07') + 1.3, slut('07'), t, 0.3) * 0.7); break;   // fix 6: vinkar när hon har kommit fram
     case '08': { const k = mjuk(tl / 0.4) * (1 - mjuk((tl - 0.9) / 0.3)); blick(-10 + 22 * mjuk((tl - 0.1) / 0.8), -2, k); [f, p] = nick(f, p, t - SV('08', '44') - 0.1);
@@ -1167,6 +1171,12 @@ for (const r of RAD) {
 }   // (23f och 43 provade: zoomen skar leoparden vid kanten respektive hatten)
 
 // ---- ljudet ----
+// 3D-kontrollen (render.mjs --kontroll, verktyg/qa-3d.js) säger vem: namn på figurerna och korten med ritad bild (de andra heter som sin bildfil)
+leo.name = 'leoparden'; for (const [n, D] of Object.entries(DJ)) D.k.m.name = n; for (const [n, D] of Object.entries(ALL)) D.k.m.name = n + '-6';
+U.KYCKLINGAR.forEach((k, i) => k.m.name = 'kyckling-' + (i + 1)); HJUL.m.name = 'hjulet'; for (const [n, k] of Object.entries(IHAND)) k.m.name = n + '-i-tassen';
+APPLEN.forEach(a => a.k.m.name = `applet-${a.rad}-${a.i + 1}`); KARNOR.forEach((c, i) => c.k.m.name = 'skrutt-' + (i + 1)); U.KYCK6.forEach((k, i) => k.m.name = 'kyckling6-' + (i + 1));
+scen.traverse(o => { if (!o.isMesh || o.name || o.material?.map?.image?.src) return; const g = o.geometry.parameters || {};
+  o.name = o.material?.map?.name || `utan-namn ${(g.width ?? 0).toFixed(2)}×${(g.height ?? 0).toFixed(2)}`; });
 const VOL = f => /(glitter|glimt)/.test(f) ? 0.85 : /prassel/.test(f) ? 0.9 : /(pop|swoosh|landa-mjuk)/.test(f) ? 0.7 : /spinn/.test(f) ? 1.1 : 1.0;
 starta(RD, KAM.plan(DURATION), bildruta, { rost: ROSTMAPP, vol: VOL, matta: MATTA, RIT: KR.RIT });
 // fix 16 ("tuggljuden på 0,85 över Malin"): knaper och nom sänks när de hörs samtidigt som en replik (knaper 0,85 → 0,5, nom 0,5 → 0,3)
