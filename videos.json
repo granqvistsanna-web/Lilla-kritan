@@ -13775,11 +13775,11 @@
   "name": "Kritans ABC N, Short 2: Busiga kritan!"
  },
  "077": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/077-1210-0940.mp4",
-  "duration": 249.3,
-  "rendered": "2026-12-10 09:41 (6b: första förhandsvisningen (snabb))",
-  "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/forhandsvisning-077-6b.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/077-1210-1113.mp4",
+  "duration": 262.9,
+  "rendered": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)",
+  "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/forhandsvisning-077-fix1.mp4",
   "status": "granska",
-  "name": "077 Leoparden mjölkar kon i boken"
+  "name": "fix 1 (snabb)"
  }
 }
