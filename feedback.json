@@ -20622,9 +20622,10 @@
   "sec": 19,
   "tags": [],
   "note": "ear is clipped. still wrong sound effect with hej",
-  "fixed": false,
+  "fixed": true,
   "at": 1796898237509,
-  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)"
+  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)",
+  "fixedAt": 1796901266594
  },
  "9562mf936omxheufl9": {
   "ep": "077",
@@ -20632,9 +20633,10 @@
   "sec": 38,
   "tags": [],
   "note": "better bubble , bigger and more to the right",
-  "fixed": false,
+  "fixed": true,
   "at": 1796898286701,
-  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)"
+  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)",
+  "fixedAt": 1796901266594
  },
  "f0lepafetxmxheukz9": {
   "ep": "077",
@@ -20642,9 +20644,10 @@
   "sec": 79,
   "tags": [],
   "note": "polish cow utters",
-  "fixed": false,
+  "fixed": true,
   "at": 1796898293685,
-  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)"
+  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)",
+  "fixedAt": 1796901266594
  },
  "hvrimcluplmxhevc59": {
   "ep": "077",
@@ -20652,9 +20655,10 @@
   "sec": 89,
   "tags": [],
   "note": "make it more clear of leo placing bucket under cow and then more reaction shock of cow moving",
-  "fixed": false,
+  "fixed": true,
   "at": 1796898328893,
-  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)"
+  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)",
+  "fixedAt": 1796901266594
  },
  "kuk19d9yznmxhevpg8": {
   "ep": "077",
@@ -20662,9 +20666,10 @@
   "sec": 93,
   "tags": [],
   "note": "maybe malin is more clear, jaha kon vill äta lite först",
-  "fixed": false,
+  "fixed": true,
   "at": 1796898346136,
-  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)"
+  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)",
+  "fixedAt": 1796901266594
  },
  "54s8oe4cm2mxhevwnh": {
   "ep": "077",
@@ -20672,9 +20677,10 @@
   "sec": 98,
   "tags": [],
   "note": "move up camera",
-  "fixed": false,
+  "fixed": true,
   "at": 1796898355469,
-  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)"
+  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)",
+  "fixedAt": 1796901266594
  },
  "a7tia2a8mpmxhew559": {
   "ep": "077",
@@ -20682,9 +20688,10 @@
   "sec": 120,
   "tags": [],
   "note": "zoom out a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1796898366477,
-  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)"
+  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)",
+  "fixedAt": 1796901266594
  },
  "r740u98wxbmxhewuxr": {
   "ep": "077",
@@ -20692,9 +20699,10 @@
   "sec": 216,
   "tags": [],
   "note": "remove malin slurp lines",
-  "fixed": false,
+  "fixed": true,
   "at": 1796898399903,
-  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)"
+  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)",
+  "fixedAt": 1796901266594
  },
  "cmnv4hjbrjmxhex317": {
   "ep": "077",
@@ -20702,8 +20710,9 @@
   "sec": 216,
   "tags": [],
   "note": "body behind bowl and head inside bowl",
-  "fixed": false,
+  "fixed": true,
   "at": 1796898410395,
-  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)"
+  "render": "2026-12-10 11:13 (fix 1: 15 punkter, 6 nya repliker)",
+  "fixedAt": 1796901266594
  }
 }
