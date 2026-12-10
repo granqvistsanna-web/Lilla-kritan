@@ -1,6 +1,7 @@
 // Renderar en three.js-scen i produktion/three-rum/ till 1920×1080, 30 fps (samma upplägg som avsnittens render.mjs, utan sång; ljudet ur window.LJUD).
 //   node render.mjs <scenmapp>                         -> <scenmapp>/<scen>.mp4
 //   node render.mjs <scenmapp> 0 5 9.5                  -> <scenmapp>/stills/<t>.jpg + stills/sheet.jpg
+//   node render.mjs <scenmapp> --kontroll [--steg 0.2] [--fran 2 --till 4]  -> inget går genom något, räknat i 3D (verktyg/qa-3d.js), var 0,2 s; listar tider med fel
 //   node render.mjs <scenmapp> --krita                  -> <scenmapp>/stills/krita/<teckning>.jpg: 9 bilder per teckning kritan ritar (in, 20–100 %, gisspausen, fyllningen)
 //   node render.mjs <scenmapp> --snabb                  -> förhandsvisning 960×540, 15 fps
 //   node render.mjs <scenmapp> --en                     -> engelska: sidan får ?en, filerna -en (<scen>-en.mp4, -en-effekter.wav, stills-en/)
@@ -19,6 +20,7 @@ const args = process.argv.slice(2), dir = resolve(args.shift());
 const flagga = n => { const i = args.indexOf(n); return i < 0 ? undefined : +args.splice(i, 2)[1]; };
 const ta = n => args.includes(n) && !!args.splice(args.indexOf(n), 1);
 const EN = ta('--en'), X = EN ? '-en' : '';   // --en: engelska versionen (Kritans bok, plan-alla-avsnitt.md fas 0, 2026-12-04)
+const KONTROLL = args.includes('--kontroll') && (args.splice(args.indexOf('--kontroll'), 1), flagga('--steg') ?? 0.2);
 const KRITA = ta('--krita'), baraLjud = ta('--bara-ljud'), snabb = ta('--snabb'), LANGD = ta('--langd'), TIDER = ta('--tider');   // --tider: sidans window.TIDER som json
 const UT = args.includes('--ut') ? resolve(args.splice(args.indexOf('--ut'), 2)[1]) : undefined;
 const FRAGA = args.includes('--fraga') ? args.splice(args.indexOf('--fraga'), 2)[1] : '';   // extra sidfråga, t.ex. armar=b
@@ -61,7 +63,19 @@ async function effektWav() {
     '-map', '[a]', '-t', DURATION, '-c:a', 'pcm_s16le', wav].map(String));
   return wav;
 }
-if (TIDER) { console.log(JSON.stringify(await p.evaluate(() => ({ ...window.TIDER, LJUD_NYA: window.LJUD_NYA || [], LJUD_SLUT: window.LJUD_SLUT || [] })))); }
+if (KONTROLL) {   // fel som håller i sig slås ihop till tidsspann
+  if (!await p.evaluate(() => !!window.QA3D)) throw new Error('sidan saknar window.QA3D = { scen, cam, THREE } (bokens scenen() sätter den)');
+  const spann = new Map(), ut = [], tid = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
+  const n0 = Math.round(fran / KONTROLL), n1 = Math.floor(till / KONTROLL);
+  for (let n = n0; n <= n1; n++) { const t = +(n * KONTROLL).toFixed(3); await seek(t);
+    const fel = new Set(await p.evaluate(() => import('/verktyg/qa-3d.js').then(m => m.kolla(window.QA3D))));
+    for (const f of fel) spann.has(f) ? spann.get(f)[1] = t : spann.set(f, [t, t]);
+    for (const [f, [a, b]] of spann) if (!fel.has(f)) { ut.push([a, b, f]); spann.delete(f); } }
+  for (const [f, [a, b]] of spann) ut.push([a, b, f]);
+  ut.sort((x, y) => x[0] - y[0]);
+  for (const [a, b, f] of ut) console.log(`${tid(a)}${b > a ? '–' + tid(b) : '     '}  ${f}`);
+  console.log(`kontroll 3d: ${ut.length ? ut.length + ' fel' : 'inga fel'} (${tid(n0 * KONTROLL)}–${tid(n1 * KONTROLL)}, var ${KONTROLL} s)`);
+} else if (TIDER) { console.log(JSON.stringify(await p.evaluate(() => ({ ...window.TIDER, LJUD_NYA: window.LJUD_NYA || [], LJUD_SLUT: window.LJUD_SLUT || [] })))); }
 else if (LANGD) { console.log(JSON.stringify({ langd: till - fran, fps: FPS, ut })); }
 else if (baraLjud) { console.log(await effektWav());
 } else if (KRITA) {   // kritans teckningar (window.KRITA_RIT ur uppslag.js kritan()): ett ark per teckning, att godkänna innan scenen renderas om

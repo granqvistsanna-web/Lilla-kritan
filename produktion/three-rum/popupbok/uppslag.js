@@ -40,7 +40,9 @@ export function scenen() {
   R.setPixelRatio(PR); R.setSize(W, H, false);
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
   const scen = new THREE.Scene(); scen.background = new THREE.Color('#E9D9C2');
-  return { SNABB, W, H, PR, R, scen, cam: new THREE.PerspectiveCamera(30, W / H, 0.05, 40) };
+  const cam = new THREE.PerspectiveCamera(30, W / H, 0.05, 40);
+  window.QA3D = { scen, cam, THREE };   // verktyg/qa-3d.js (render.mjs --kontroll)
+  return { SNABB, W, H, PR, R, scen, cam };
 }
 
 // ---- bilderna ----
