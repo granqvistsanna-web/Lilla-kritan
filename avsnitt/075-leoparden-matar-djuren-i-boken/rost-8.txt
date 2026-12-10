@@ -1,0 +1,4 @@
+90-ett-apple  [happy] Ett äpple!
+91-tva-applen  [happy] Ett, två! Två äpplen!
+92-tre-kycklingar  [happy] Ett, två, tre! Tre små kycklingar!
+93-bra-jobbat  [warm] Bra jobbat, leoparden!

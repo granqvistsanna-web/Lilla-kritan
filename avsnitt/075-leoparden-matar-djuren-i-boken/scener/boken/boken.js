@@ -283,7 +283,7 @@ const ENTRE = 4.0;   // fix 6 ("slower walk in"): förut 3,0 s
 const VAG = [[S('07'), S('07') + ENTRE, [-1.55, LEO1[1]], LEO1]];   // lugn entré (7/12 "slower walk in entrance")
 const UTR = {};   // när leoparden tar handtagen och börjar skjuta ut (per vändning)
 VANDR.forEach((v, i) => {
-  const till = i + 2, ut0 = S(v) + 0.3, ut1 = S(v) + V0(v) - 0.05, [fore, hand, kv] = i === 0 ? [LEO1, H1, KARR1] : [LEOPOS, HP, KARRPOS];
+  const till = i + 2, ut0 = S(v) + 0.3 + (v === 'v5' ? RM.V5.ut - 0.3 : 0), ut1 = S(v) + V0(v) - 0.05, [fore, hand, kv] = i === 0 ? [LEO1, H1, KARR1] : [LEOPOS, HP, KARRPOS];
   const runt = 0.9 + 0.55 * Math.hypot(fore[0] - hand[0], fore[1] - hand[1]); UTR[v] = ut0 + runt + 0.25;
   VAG.push([ut0, ut0 + runt, fore, hand, true, RUNT(kv)]);                    // runt kärran till handtagen
   VAG.push([UTR[v], ut1, hand, [1.3, hand[1] + 0.1], false, null, true]);   // fix 16 ("utgångarna är språng"): jämn fart hela vägen ut, ca 3 s som entrén   // QA 8/12: främre spåret (+0,1), förut körde kärran genom lammet                            // skjuter ut kärran åt höger
@@ -599,7 +599,7 @@ const tillRigg = (w, pos) => [512 + (w.x - pos.x) / FIG.ENHET, FOT - (w.y - pos.
 function handPos(f, p) { const h = L.ARMROR.hojd('r', (f.armar?.[1] || 0) + (p.armar?.[1] || 0)); return FIG.fig2varld(L.ARMROR.tass('r', h)); }
 // leopardens reaktioner (7/12, Sanna "more reactions"): jättegla och ett litet hopp när djuret har ätit, när kärran är full, när ägget kommer och på "fin dag"
 const REAK = [...Object.values(MATA).map(m => S(m) + VARV[m].at(-1).upp + 0.4), KARR_KLAR + 0.25, S('34') + RM.VARP[0][3] + L_('34') + 0.3, S('36') + 0.5,
-  S('23e') + 4.3 - 0.1, S('34g') + 3.95];   // fix 16: glad när kycklingen kläcks (reaktionsbild)   // fix 5: fnissar när äpplena regnar ner
+  S('23e') + 4.3 - 0.1, S('34g') + 3.95, S('v5') + RM.V5.glad];   // fix 18: jätteglad efter "Bra jobbat, leoparden!"   // fix 16: glad när kycklingen kläcks (reaktionsbild)   // fix 5: fnissar när äpplena regnar ner
 const BAGAR = [...REAK.map(t0 => [t0 + 0.05, t0 + 0.95]), [M('07') + 1.4, M('07') + 2.3], [S('15') + 0.6, S('15') + 1.5], [S('32') + RM.KT.malin + 0.1, S('32') + RM.KT.malin + 1.0],
   [S('27') + VARV['27'][0].nick + 0.1, S('27') + VARV['27'][0].nick + 1.0]];
 const leoHopp = t => REAK.reduce((y, t0) => y + glad(t, t0, 0.335).y, 0);
@@ -623,6 +623,8 @@ function leoparden(t, pos, g) {
     case '14': blick(-11, 5, mjuk(tl / 0.4)); f = L.blanda(f, 'nyfiken', 0.5); break;
     case '15': blick(-10, 5); f = L.blanda(f, 'jatteglad', bump(S('15') + 0.55, slut('15'), t, 0.3)); break;
     case '16': [f, p] = nick(f, p, t - SV('16')); break;
+    // fix 18 (5:33): efter "Nu har alla djuren fått mat!" tittar hon mot oss och nickar stolt, sedan "Bra jobbat, leoparden!"
+    case 'v5': if (tl < RM.V5.ut) { blick(0, 1, bump(r.s + RM.V5.nick - 0.4, r.s + RM.V5.ut, t, 0.3)); [f, p] = nick(f, p, tl - RM.V5.nick); } break;
     case '12': case '21b': case '26b': blick(9, 2); break;   // fix 16: på "Här kommer leoparden med maten!" går hon till kärran (matblocket nedan)
     case '31b': blick(9, 3); break;
     // fix 5: grisens äpplen. 23b tittar på grisen; vid trädet: upp i kronan, knuffen, sedan ner på äpplena och grisen
@@ -933,7 +935,10 @@ const VANSTER = [0, 1, 2].sort((a, b) => TILL[a][0] - TILL[b][0]);   // "Tre sm�
 // alla tre ligger kvar till raden slutar
 const RAKNA3 = RM.RAKNA3.map(o => M('34c2', '83') + o);
 const RAKNAK = RM.RAKNAK.map(o => S('34i') + o);   // fix 15 ("count again"): kycklingarna, 1, 2, 3 från vänster
-const MARKEN = [...[0, 1, 2].map(i => [RAKNA3[i], slut('34c2') - 0.3, i, AGGP(i)]), ...[0, 1, 2].map(j => [RAKNAK[j], slut('34i') - 0.3, j, KYCKP(VANSTER[j], true)])];   // ovanför huvudet: framför dem hamnade märket under bildkanten
+// fix 18 (2:27 "count number of apples pig eat"): ett märke på varje äpple på Malins ord, borta när grisen tar första biten av det
+const APPLEP = a => () => a.k.m.getWorldPosition(v3()).add(v3(0, a.h * 0.75, 0));
+const MARKEN = [...Object.entries(RM.RAKNAA).flatMap(([rd, [n, o, ord]]) => APPLEN.filter(a => a.rad === rd).map((a, i) => [S(rd) + o + ord[i], a.bett[0] - 0.15, i, APPLEP(a)])),
+  ...[0, 1, 2].map(i => [RAKNA3[i], slut('34c2') - 0.3, i, AGGP(i)]), ...[0, 1, 2].map(j => [RAKNAK[j], slut('34i') - 0.3, j, KYCKP(VANSTER[j], true)])];   // ovanför huvudet: framför dem hamnade märket under bildkanten
 function siffror(t) {
   let h = '';
   MARKEN.forEach(([t0, t1, i, pos]) => { if (t < t0 - 0.4 || t > t1 + 0.05) return;
@@ -1123,14 +1128,17 @@ for (const r of RAD) {
   if (namn === 'nara' && r.st.upp === 2) { if (forra !== 'naraKo:2') vy(r.s, 'naraKo', G0); forra = 'naraKo:2'; continue; }
   // fix 7 ("reduce closeups stills here", 2:56): en närbild på grisen bara i 23c, sedan står kameran kvar på trädet till sidvändningen
   if (/^23[cde]$/.test(r.id)) { const a = AT[r.id];
-    if (r.id === '23c') { glid(r.s, 1.2, 'trad', G0); vy(r.s + a.bett[0] - 0.45, 'grisNara', G0); forra = 'grisNara:3'; }
+    // fix 18: närbilden på grisen när äpplena har landat, så att märkena syns när Malin räknar (RM.RAKNAA)
+    if (r.id === '23c') { glid(r.s, 1.2, 'trad', G0); vy(r.s + RM.RAKNAA['23c'][1] - 0.15, 'grisNara', G0); forra = 'grisNara:3'; }
+    else if (r.id === '23d') { const [n, o] = RM.RAKNAA['23d']; vy(r.s, 'trad', G0); vy(r.s + o - 0.2, 'grisNara', G0); vy(r.s + Math.max(a.bett[0] - 0.45, o + L_(n) + 0.1), 'grisAt', G0); forra = 'grisAt:3'; }
     else { vy(r.s, 'trad', G0); vy(r.s + a.bett[0] - 0.45, 'grisAt', G0); forra = 'grisAt:3'; }   // fix 16: in på grisen när den äter (förut 16 s i samma helbild)
     continue; }
   // fix 7 ("polish turning pages"): under vändningen glider kameran lite närmare och följer bladet åt vänster
   // fix 9 ("Dra ut och vänd"): kameran glider ut till hela boken med bordet runt, bladet vänds, och kameran glider in medan korten fälls upp
   // fix 11 ("more camera zooms not just cuts"): kameran glider ut och upp till hela boken medan korten fälls (0,7 s), och in igen när bladet
   // har lagt sig (0,8 s). Högre än i fix 9, så att bladets gräs med de tryckta korten syns längre när det lyfts
-  if (namn === 'vand') { const v = r.s + r.v0; vy(r.s + (r.id === 'v1' ? 2.13 : Math.max(RM.UTR0.v, r.malin[0][1] + RM.ROST[r.malin[0][0] - 1][1] + 0.15)), 'vand', G0);   // QA: v2–v5 efter Malins första replik; v1 i Malins paus före "Kom!" (närbilden tom, hon vid handtagen)
+  if (namn === 'vand') { const v = r.s + r.v0; if (r.id === 'v5') vy(r.s + RM.V5.nick - 0.35, 'leoReak', G0);   // fix 18: närbild på leoparden när hon nickar
+    vy(r.s + (r.id === 'v1' ? 2.13 : Math.max(RM.UTR0[r.id] ?? RM.UTR0.v, r.malin[0][1] + RM.ROST[r.malin[0][0] - 1][1] + 0.15)), 'vand', G0);   // QA: v2–v5 efter Malins första replik; v1 i Malins paus före "Kom!" (närbilden tom, hon vid handtagen)
     glid(v - 0.02, 0.7, 'vandUt', G0); glid(v + VT.ner + VT.vand + 0.05, 0.8, 'vand', G0); forra = key; continue; }
   // fix 9: åkningarna (se gomNara ovan). Varje åkning är en enda glidning till nästa klipp, aldrig två i rad
   if (['09', '19', '24', '29'].includes(r.id)) { vy(r.s, 'gom', G0); const nasta = RAD[RAD.indexOf(r) + 2]; glid(r.s + 0.6, nasta.s - r.s - 0.9, 'gomNara', G0); forra = key; continue; }
