@@ -111,7 +111,7 @@ const M = (nr, s) => [N(nr), s];
 // GLES: luft i radens slut (manus: 1,1 s). GISS: gisspausen, stilla. SLAG: reaktionsslaget efter en fråga eller händelse
 const GLES = 1.1, GISS = 3.0, SLAG = 0.6, SVAR08 = 1.5;   // SVAR08: leopardens nick och spinn före "Ja, vad kul!" (rad 08)
 // ljudens längd (ffprobe) för tiderna
-const LJ = { 'pip-mjau/pip-mjau-1': 0.64, 'pip-mjau/pip-mjau-2': 0.8, 'pip-mjau/pip-mjau-3': 0.7, 'pip-mjau/pip-mjau-4': 0.7, 'gnagg/gnagg-1': 1.84, 'kattunge-mjau/kattunge-mjau-3': 0.8, 'kattunge-mjau/kattunge-mjau-4': 0.8, 'i-a/i-a-nyfiken-1': 0.94 };
+const LJ = { 'pip-mjau/pip-mjau-1': 0.64, 'pip-mjau/pip-mjau-2': 0.8, 'pip-mjau/pip-mjau-3': 0.7, 'pip-mjau/pip-mjau-4': 0.7, 'gnagg/gnagg-1': 1.84, 'kattunge-mjau/kattunge-mjau-3': 0.8, 'kattunge-mjau/kattunge-mjau-4': 0.8, 'i-a/i-a-nyfiken-1': 0.94, 'i-a/i-a-skri-1': 1.37 };
 // "Hör du?" (som 075 fix 7): djurets ljud först, sedan "Hör du?", 0,6 s tyst, ljudet igen (efter: en eller två gånger, 0,8 s mellan),
 // ljudkrumelurer i krita stiger ur kattluckan/dörren. fix 12 (QA 9/12): dörren/luckan skakar till på varje ljud, leoparden lyssnar
 // (boken.js), och 08h har bara två gnägg (gnagg-1 är 1,84 s)
@@ -177,7 +177,7 @@ export const MATA = {
   asna: { ga: [0.4, 1.9], tar: [0.5, 1.2], fram: 2.0, bett: [3.8, 4.4, 5.0], ia: 5.6, hund: [6.0, 7.2] } };
 // fix 8: hunden hjälper åsnan ut, rad 31 (Sanna 9/12 "more clear script"): "Hunden kan hjälpa till!", hunden går till dörren, voff voff
 // två gånger, öronen upp, dörren öppnas, åsnan kliver ut, "Där kommer åsnan! Hej, åsnan!", i-a. s in i raden
-export const HJALP = { ga: [0.8, 2.2], vov: [2.4, 3.3], oron: 2.7, oppna: [3.4, 3.7], ut: [3.8, 4.9], malin: 4.4, ia: 7.1 };
+export const HJALP = { ga: [0.8, 2.2], vov: [2.4, 3.3], oron: 2.7, oppna: [3.4, 3.7], ut: [3.8, 5.6], malin: 4.4, ia: 7.1 };   // fix 14 (Sanna 10/12 4:13 "improve walking out from the stable"): ut 1,8 s (förut 1,1)
 // fix 8: hästen springer ut över sidans kant och tillbaka (rad 33), ensam, så att ingen springer i vägen för någon
 export const SPRING = { ut: [0.6, 2.0], vand: 2.2, in: [2.5, 4.1] };
 // fix 9: hästen travar in från höger på uppslag 4 (rad 33), "Klippeti-klopp" medan den travar, sedan "Titta, hästen kom också!"
@@ -306,19 +306,21 @@ export const RADER = [
     bild: 'Tredje kastet: pinnen flyger i en låg båge (hela tiden i bild). Klipp till dammen: pinnen landar, stort *plask*, stänk och ringar. Hunden springer fram och tittar. **Paus 1,2 s utan ord.** Hunden doppar nosen, kommer upp med pinnen och skakar sig med stora droppar. Klipp till leoparden: droppar på henne, stora ögon, blink, sedan fniss, **sedan** Malin', ljudtext: 'swoosh, plask-stor, plask, stänk, droppar × 2, spinn-fniss', s: { vy: 'trag', pinne: [-0.62, 0.105, -0.07, 0.08], stank: true, fig: { leo: L3, hund: [-0.38, 0.05] } } },
   vand('v3', 4, 'Hunden lägger pinnen vid leopardens fötter. Leoparden och hunden går ut till höger tillsammans (*"Kom, hunden! Vi går till stallet."*), bladet vänds, hagen vid stallet (*"Titta, en stor hage!"*)', '29', '30', L4),
   // ---- uppslag 4: hagen ----
-  hor('26', 4, ['i-a/i-a-nyfiken-1', 'i-a/i-a-nyfiken-1', 'i-a/i-a-nyfiken-1'], 'i-a', 'stallet', { vy: 'stall4', vand: false, pinne: '', stank: false, fig: { leo: L4, hund: P4.H0 } }),
+  // fix 14 (Sanna 10/12 3:51 "improve donkey sound, sounds a bit like a duck"): i-a-skri-1/-2 (ElevenLabs SFX, ett pip in och ett lågt, skrovligt
+  // "aaa" ut, som en riktig åsna) ersätter i-a-nyfiken-1 och i-a-glad-4, som låg högt och lät som en anka
+  hor('26', 4, ['i-a/i-a-skri-1', 'i-a/i-a-skri-1', 'i-a/i-a-skri-1'], 'i-a', 'stallet', { vy: 'stall4', vand: false, pinne: '', stank: false, fig: { leo: L4, hund: P4.H0 } }),
   { id: '27', d: 0.3 + L('72') + GISS, plats: 'Uppslag 4, stallet', malin: [M('72', 0.3)], bild: '*"Vem mer bor i stallet?"* (fix 12). **Gisspaus 3 s**, leoparden lyssnar', ljudtext: '–', s: {} },
-  { id: '29', d: ASNAKIK.oppna + 1.2 + L('33') + GLES, plats: 'Uppslag 4, stallets andra dörr', malin: [M('49', ASNAKIK.fraga), M('33', ASNAKIK.oppna + 1.2)], ljud: [['i-a/i-a-nyfiken-1', ASNAKIK.oppna + 0.5, 0.6]],
+  { id: '29', d: ASNAKIK.oppna + 1.2 + L('33') + GLES, plats: 'Uppslag 4, stallets andra dörr', malin: [M('49', ASNAKIK.fraga), M('33', ASNAKIK.oppna + 1.2)], ljud: [['i-a/i-a-skri-1', ASNAKIK.oppna + 0.5, 0.6]],
     bild: '*I-a* bakom den andra dörren. Dörren vickar, *"Vem är det?"*. Övre dörren öppnas på glänt, åsnans öron och ansikte syns **först**', ljudtext: 'i-a-nyfiken-1', s: { vy: 'asna', dorr: { ho: 0.6 }, asna: 'ut' } },
   { id: '30', d: 2.1 + L('34') + SLAG + GLES, plats: 'Uppslag 4, stallets andra dörr', malin: [M('34', 2.1)], ljud: [['i-a/i-a-sur-1', 0.2]],
     bild: 'Åsnan skakar på huvudet, *i-a* surt, och backar in. Öronen syns kvar ovanför nedre dörren', ljudtext: 'i-a-sur-1', s: { dorr: { ho: 0.35 }, asna: 'oron' } },
   // fix 8: tydligare (Sanna 9/12 "more clear script", "avoid overlap on going outdoor"): hunden står till vänster om dörren och åsnan kliver
   // ut till höger om den, ingen står i den andra
   { id: '31', d: HJALP.ia + 1.0 + GLES, plats: 'Uppslag 4, hunden och åsnan vid dörren', malin: [M('56', 0.3), M('57', HJALP.malin)],
-    ljud: [...HJALP.vov.map(a => ['skall/skall-dubbel', a, 0.9]), ['i-a/i-a-nyfiken-1', HJALP.oron + 0.2, 0.5], ['i-a/i-a-glad-4', HJALP.ia]],
+    ljud: [...HJALP.vov.map(a => ['skall/skall-dubbel', a, 0.9]), ['i-a/i-a-skri-1', HJALP.oron + 0.2, 0.5], ['i-a/i-a-skri-2', HJALP.ia]],
     bild: '*"Hunden kan hjälpa till!"* Hunden går till åsnans dörr och skäller *voff voff* två gånger. Öronen reser sig, dörren öppnas, åsnan kliver ut, *"Där kommer åsnan! Hej, åsnan!"*, åsnan nickar, *i-a* glatt', ljudtext: 'skall × 4, i-a × 2', s: { vy: 'asnaUt', dorr: { ho: 1, hn: 1 }, asna: 'nej', fig: { leo: L4, hund: P4.HD, asna: P4.A_UT } } },
   { id: '31m', d: MATA.asna.hund[1] + 0.5, plats: 'Uppslag 4, leoparden och åsnan', malin: [M('51b', MATA.asna.fram + 0.3)],
-    ljud: [['pop/pop-1', MATA.asna.tar[1] - 0.1, 0.4], ...MATA.asna.bett.map(a => ['knaper-morot/knaper-morot-2', a, 0.8]), ['i-a/i-a-glad-4', MATA.asna.ia, 0.6]],
+    ljud: [['pop/pop-1', MATA.asna.tar[1] - 0.1, 0.4], ...MATA.asna.bett.map(a => ['knaper-morot/knaper-morot-2', a, 0.8]), ['i-a/i-a-skri-2', MATA.asna.ia, 0.6]],
     bild: 'Åsnan går fram till korgen. Leoparden tar en ny morot, *"Varsågod, åsnan!"*, åsnan äter (tre tuggor) och säger *i-a*. Hunden går till mitten', ljudtext: 'pop, knaper × 3, i-a', s: { vy: 'mata', fig: { leo: L4, hund: P4.HM, asna: HAGE.asna } } },
   // fix 9: hästen bor på uppslag 1 och travar in från höger till sin plats framför höstacken (ingen korsar någon)
   { id: '33', d: ANKOMST.in[1] + 0.4 + L('60') + GLES, plats: 'Uppslag 4, hästen kommer', malin: [M('37', ANKOMST.in[0] + 0.3), M('60', ANKOMST.in[1] + 0.4)],
@@ -327,7 +329,7 @@ export const RADER = [
   { id: '34', d: KATT_FRAM + 0.4 + L('38') + GLES, plats: 'Uppslag 4, katterna vid staketet', malin: [M('38', KATT_FRAM + 0.4)], ljud: [['mjau-trill/mjau-trill-1', 0.5, 0.7], ['pip-mjau/pip-mjau-3', 1.1, 0.5]],
     bild: 'Katten och kattungarna går lugnt in från vänster, den bruna kattungen sätter sig och tittar **först**', ljudtext: 'mjau-trill, pip-mjau', s: { vy: 'hej-katter', fig: ALLA } },
   { id: '39b', d: RAKNA.sju + L('55') + GLES, plats: 'Uppslag 4, helbild', malin: [M('39', 0.4), M('53', RAKNA.fraga), M('54', RAKNA.start), M('55', RAKNA.sju)],
-    ljud: [...HOPP.map(a => ['pop/pop-1', a + 0.05, 0.4]), ...['mjau-trill/mjau-trill-1', 'kattunge-mjau/kattunge-mjau-3', 'kattunge-mjau/kattunge-mjau-4', 'kattunge-mjau/kattunge-mjau-6', 'skall/skall-1', 'i-a/i-a-glad-4', 'gnagg/gnagg-1'].map((f, i) => [f, HOPP[i] + 0.45, 0.35])],
+    ljud: [...HOPP.map(a => ['pop/pop-1', a + 0.05, 0.4]), ...['mjau-trill/mjau-trill-1', 'kattunge-mjau/kattunge-mjau-3', 'kattunge-mjau/kattunge-mjau-4', 'kattunge-mjau/kattunge-mjau-6', 'skall/skall-1', 'i-a/i-a-skri-2', 'gnagg/gnagg-1'].map((f, i) => [f, HOPP[i] + 0.45, 0.35])],
     bild: 'Alla djuren i hagen. *"Ska vi räkna djuren?"* Malin räknar till sju från vänster till höger: katten, de tre kattungarna, hunden, åsnan och hästen hoppar var sitt på sitt tal och får sin siffra. *"Sju djur!"*', ljudtext: 'pop × 7, djurens ljud lågt', s: { vy: 'alla' } },
   // fix 13 (Sanna 9/12 4:57 "vad kul det var att hälsa på djuren. det får vi göra om snart men nu är det dags att säga hej då"): nytt slut,
   // "Åh, vilken härlig sommardag!" och "Då säger vi hej då." utgår

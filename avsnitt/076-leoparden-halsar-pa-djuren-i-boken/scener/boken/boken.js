@@ -299,7 +299,10 @@ function lage_(I, t) {   // [x, lyft, z, gång 0–1 (u), steg, typ, i vägen]
   for (const [a, b, pts, typ] of I.vag) {
     if (t < a) break;
     if (t <= b) { const u = (t - a) / (b - a), e = typ === 'hopp' ? mjuk(u) : 0.12 * u + 0.88 * mjuk(u), p = pa(pts, e), L0 = langs(pts).at(-1);
-      return { p, u, e, typ, steg: Math.max(2, 2 * Math.round(L0 / (typ === 'trav' ? 0.09 : 0.06))), langd: L0, a, b }; }
+      // fix 14 (Sanna 10/12 4:35 "improve walking animation for animals overall"): steglängden följer djurets storlek (förut 0,06 för
+      // alla: hästen och åsnan trippade med 5–7 steg/s); skutt: ett hopp per kroppslängd
+      const kliv = Math.max(0.06, (typ === 'skutt' ? 1.6 : typ === 'trav' ? 1.3 : 1.0) * I.D.h);
+      return { p, u, e, typ, steg: Math.max(2, 2 * Math.round(L0 / kliv)), langd: L0, a, b }; }
     cur = pts.at(-1);
   }
   return { p: cur, u: 0, typ: null };
@@ -318,8 +321,12 @@ function stall0(t, fas) { return { ben: [0, 0], ned: 1.5 * Math.sin(t * 0.45 + 2
   bl: [0, 1.7].reduce((m, o) => Math.min(m, 1 - 0.9 * Math.sin(PI * k01(((t + fas + o) % 4.1) / 0.16))), 1), mu: 0, tu: 0, pant: 0, gl: 0, sq: 0, luta: 0.8 * Math.sin(t * 0.7 + fas), andas: 0.014 * Math.sin(t * 2 * PI / 2.8 + fas) }; }
 function ga(st, u, steg = 4, trav = false) {   // 075 fix 7: benen i diagonala par, kroppen gungar, huvudet nickar med stegen
   const fas = PI * steg * u, fart = u > 0 && u < 1 ? Math.sin(PI * u) : 0, A = Math.max(0, Math.sin(fas)) ** 2, B = Math.max(0, -Math.sin(fas)) ** 2, sv = 13 * Math.cos(fas) * Math.min(1, 2.5 * fart);
-  return { ...st, ben: [A, B], bx: [sv, -sv], luta: -2 * fart + 1.4 * Math.sin(2 * fas) * fart, hg: st.hg + (trav ? 5 : 3.5) * Math.sin(2 * fas + 0.6) * fart, svans: st.svans + 6 * fart * Math.sin(fas),
-    sq: st.sq - 0.012 * Math.abs(Math.cos(fas)) * fart, gupp: (trav ? 9 : 6) * (A + B), andas: 0 };
+  // fix 14 (Sanna 10/12 4:35): större kliv (benen svänger ±18 px, förut 13), öronen och svansen guppar med stegen, huvudet följer efter
+  // kroppen (fasförskjutet), och kroppen sjunker lite när en fot sätts ner
+  const sv2 = 18 * Math.cos(fas) * Math.min(1, 2.5 * fart);
+  return { ...st, ben: [A, B], bx: [sv2, -sv2], luta: -2 * fart + 1.6 * Math.sin(2 * fas) * fart, hg: st.hg + (trav ? 5 : 3.5) * Math.sin(2 * fas + 0.9) * fart, ned: st.ned + 3 * Math.cos(2 * fas) * fart,
+    svans: st.svans + 9 * fart * Math.sin(fas - 0.5), oron: st.oron.map((v, i) => v + 8 * fart * Math.sin(2 * fas - 0.8 + 0.6 * i)),
+    sq: st.sq - 0.016 * Math.abs(Math.cos(fas)) * fart, gupp: (trav ? 9 : 6) * (A + B), andas: 0 };
 }
 const nicka = (st, t, t0) => { const nk = bump(t0 - 0.1, t0 + 0.7, t, 0.2); st.ned += 14 * nk; st.hg += 6 * nk; st.gl = Math.max(st.gl, nk); };
 const hoppa = (st, t, t0, h, o) => { const g = glad(t, t0, h); o.y += g.y; st.sq += g.sq; st.gl = Math.max(st.gl, g.gl); };
@@ -452,7 +459,11 @@ for (const k of Object.keys(DORRTID)) DORRTID[k].sort((a, b) => a[0] - b[0]);
 const H4_0 = [IN_X, P4.H0[1]], H4IN = IN('v3') + 1.0;   // hunden en bit efter leoparden
 const H4 = await inst('hund4', 'hund', 4, H4_0, { flip: -1 });
 vag(H4, H4IN, H4IN + RM.gangTid(H4_0, P4.H0), [H4_0, P4.H0]);
-vag(H4, S31 + HJ.ga[0], S31 + HJ.ga[1], [P4.H0, P4.HD]);   // till vänster om åsnans dörr
+// fix 14 (Sanna 10/12 4:10 "improve dog walking animation, have dog jump or run in from the left"): förut gick hunden åt vänster vänd åt
+// höger (baklänges). I klippet till rad 31 står den utanför bilden till vänster och skuttar in åt höger till platsen vänster om dörren
+const H4_V = [P4.HD[0] - 0.55, P4.HD[1] + 0.04];
+vag(H4, S31 - 0.03, S31 - 0.02, [P4.H0, H4_V], 'smyg');
+vag(H4, S31 + HJ.ga[0], S31 + HJ.ga[1], [H4_V, P4.HD], 'skutt');   // till vänster om åsnans dörr
 vag(H4, S31m + MA.asna.hund[0], S31m + MA.asna.hund[1], [P4.HD, P4.HM]);   // till mitten när åsnan gått till korgen
 const HV_ = DORRHAL.v, HH_ = DORRHAL.h, MOROTX = L4[0] - 0.2;   // morotens spets i världen (x), vänster om leoparden
 const ATA = I => [MOROTX + I.D.mx, L4[1] - 0.05];   // vänd åt höger: munnen vid moroten (x − mx)
@@ -516,6 +527,11 @@ function djurNu(I, t) {
   let st = stall0(t, I.fas), [x, y, z] = l.p; const o = { y: 0 };
   if (l.typ && l.typ !== 'smyg' && l.u > 0 && l.u < 1) {
     if (l.typ === 'hopp') { const b = Math.sin(PI * l.e); o.y += 0.03 * b; st.sq += 0.05 * b - 0.06 * bump(l.a, l.a + 0.15, t, 0.06); st.luta += (ku ? -14 : -6) * b; }
+    else if (l.typ === 'skutt') {   // fix 14 (Sanna 10/12 4:10 "have dog jump or run in"): glada skutt, ett per kliv: upp med nosen, landar mjukt
+      const fas = PI * l.steg * l.e, fart = Math.sin(PI * l.u) ** 0.3, luft = Math.abs(Math.sin(fas)), land = (1 - luft) ** 6;
+      st = ga(st, l.e, l.steg, true); st.ben = [0.55 * luft, 0.55 * luft]; st.bx = [14 * Math.cos(fas), -14 * Math.cos(fas)];
+      o.y += 0.22 * h * luft * fart; st.luta += -7 * Math.cos(fas) * fart; st.sq += (0.04 * luft - 0.07 * land) * fart;
+      st.oron = st.oron.map((v, i) => v - 18 * Math.cos(fas + 0.4 * i) * fart); st.gl = Math.max(st.gl, 0.8); }
     else { st = ga(st, l.e, l.steg, l.typ === 'trav'); o.y += st.gupp * D.s; }
   }
   // ansats: hukar lite innan den går ut eller hoppar (075 7/12)
@@ -566,7 +582,10 @@ function djurNu(I, t) {
   if (nm === 'hast4') { nicka(st, t, S33 + RM.ANKOMST.in[1] + 0.1); nicka(st, t, S('40') + 0.3 + 0.9); }
   if (nm === 'asna') { const sk = bump(S30 + 0.2, S30 + 0.9, t, 0.12); st.hg += 10 * sk * Math.sin((t - S30) * 2 * PI * 2.6); st.bl = Math.min(st.bl, 1 - 0.6 * sk);
     st.hg -= 6 * bump(S30 + 0.9, S31 + HJ.oron, t, 0.3); st.hg += 5 * bump(S31 + HJ.oron, S31 + HJ.oron + 0.7, t, 0.2);   // surt ner, öronen upp när hunden skäller
-    nicka(st, t, S31 + HJ.ia - 0.2); nicka(st, t, S('40') + 0.3 + L_('79')); }
+    nicka(st, t, S31 + HJ.ia - 0.2); nicka(st, t, S('40') + 0.3 + L_('79'));
+    // fix 14 (Sanna 10/12 4:13): ut ur stallet: huvudet först, lite nedåtböjt och nyfiket, kliver ner över tröskeln (sjunker och reser sig)
+    const ut0 = S31 + HJ.ut[0], fram = bump(ut0 - 0.3, ut0 + 0.9, t, 0.3), kliv = Math.sin(PI * k01((t - ut0 - 0.15) / 0.5));
+    st.hg -= 7 * fram; st.ned += 6 * fram; st.oron = st.oron.map(v => v - 10 * fram); st.sq -= 0.03 * kliv; st.luta -= 3 * kliv; }
   if (nm === 'katt_4') nicka(st, t, S('42') + 0.3 + 1.1);
   if (nm.endsWith('_4') && ku) nicka(st, t, S('42') + 0.3 + L_('81') + 0.1 * (+n[2]));
   // "Titta, alla djuren!": ett i taget, ett litet glatt hopp med sitt ljud
@@ -794,7 +813,7 @@ function leoparden(t, pos, g) {
     case '28m': case '31m': {   // fix 7/8: tar en morot ur korgen, håller fram den till hästens (28m) eller åsnans (31m) mun
       { const [I, R0, { tar, fram: f0, bett }] = id === '28m' ? [HAST, S28m, MA.hast] : [ASNA, S31m, MA.asna], S34m = R0;
         const a = S34m + tar[0], b = S34m + bett[2] + 0.3; if (t < a - 0.35 || t > b + 0.45) break;
-        const l = djurNu(I, t), D = I.D, sk = sankMat(I.D === HAST.D ? 'hast' : 'asna', t), mun = D.varld([D.MUN[0], D.MUN[1] + (sk ? sk[0] * sk[1] : 0)], l.x, D.k.y + l.y, l.flip).add(v3(0.04, -0.01, 0));
+        const l = djurNu(I, t), D = I.D, sk = sankMat(I.D === HAST.D ? 'hast' : 'asna', t), mun = D.varld([D.MUN[0], D.MUN[1] + (sk ? sk[0] * sk[1] : 0)], l.x, D.k.y + l.y, l.flip).add(v3(0.04, id === '31m' ? -0.03 : -0.01, 0));   // fix 14 (Sanna 10/12 4:21 "hold carrot a bit lower by åsna mouth"): 0,02 lägre vid åsnan
         const KG = id === '28m' ? KORG1 : KORG, korg = v3(KG.x + 0.01, SIDA + 0.07, KG.z), hall_ = v3(pos.x - 0.16, SIDA + 0.18, pos.z);
         const mal = korg.clone().lerp(hall_, mjuk((t - S34m - tar[1] + 0.15) / 0.45)).lerp(mun, mjuk((t - S34m - f0) / 0.5));
         const k = mjuk((t - a + 0.35) / 0.35) * (1 - mjuk((t - b) / 0.45));
@@ -883,24 +902,36 @@ function siffror(t) {
     h += klistermarke(t, { x, y, d: Math.min(200, Math.max(120, 1.6 * Math.abs(y - y2))), t0, t1, siffra: String(i + 1), tilt: [-5, 4, -3][i] }); }
   return h;
 }
-function droppar(t, t0, fran, mot, n, v, farg = '#6CB4E6', stor = 1, bred = 0.25) {   // vattendroppar i en båge, blå krita med vit kant (i #ov); fix 12: stor, bred
+// fix 14 (Sanna 10/12 3:28 "improve animation of water drops"): dropparna är droppformade (spetsen bakåt i flygriktningen, en vit glans),
+// mindre och snabbare med tydligare tyngd (förut runda blåsor som klumpade ihop sig och svävade). Smulorna (orange) är kvar som prickar
+const dropp = (x, y, R, rot, farg, op) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)})" opacity="${op.toFixed(2)}">` +
+  `<path d="M0 ${(-2.1 * R).toFixed(1)} C${(0.5 * R).toFixed(1)} ${(-1.2 * R).toFixed(1)} ${R.toFixed(1)} ${(-0.5 * R).toFixed(1)} ${R.toFixed(1)} 0 A${R.toFixed(1)} ${R.toFixed(1)} 0 0 1 ${(-R).toFixed(1)} 0 C${(-R).toFixed(1)} ${(-0.5 * R).toFixed(1)} ${(-0.5 * R).toFixed(1)} ${(-1.2 * R).toFixed(1)} 0 ${(-2.1 * R).toFixed(1)}Z" fill="${farg}" stroke="#FFFFFF" stroke-width="${Math.max(1.6, 0.28 * R).toFixed(1)}" stroke-linejoin="round"/>` +
+  `<ellipse cx="${(-0.35 * R).toFixed(1)}" cy="${(-0.35 * R).toFixed(1)}" rx="${(0.22 * R).toFixed(1)}" ry="${(0.4 * R).toFixed(1)}" fill="#FFFFFF" opacity="0.8"/></g>`;
+function droppar(t, t0, fran, mot, n, v, farg = '#6CB4E6', stor = 1, bred = 0.25, tung = 1.6) {   // vattendroppar i en båge (i #ov); fix 12: stor, bred; fix 14: tung
   let h = ''; const u = t - t0; if (u < 0 || u > 1.0) return '';
   let s0 = Math.floor(t0 * 997) % 991 + 5; const r = () => (s0 = (s0 * 9301 + 49297) % 233280) / 233280;
-  for (let i = 0; i < n; i++) { const vx = (mot + (r() - 0.5) * bred) * v, vy = (0.35 + r() * 0.3) * v, y = fran.y + vy * u - 1.6 * u * u; if (y < SIDA + 0.003) continue;
-    const w = v3(fran.x + vx * u, y, fran.z + 0.04), [x, sy] = skarm(w), sy2 = skarm(w.clone().add(v3(0, 0.005, 0)))[1], rad = Math.max(3, 1.3 * Math.abs(sy - sy2)) * (0.7 + r() * 0.5) * stor, op = 1 - mjuk((u - 0.6) / 0.3);
-    h += `<ellipse cx="${x.toFixed(1)}" cy="${sy.toFixed(1)}" rx="${(rad * 1.2).toFixed(1)}" ry="${(rad * 1.45).toFixed(1)}" fill="${farg}" stroke="#FFFFFF" stroke-width="2.2" opacity="${op.toFixed(2)}"/>`; }
+  const vatten = farg !== '#F08A2A';
+  for (let i = 0; i < n; i++) { const vx = (mot + (r() - 0.5) * bred) * v, vy = (0.35 + r() * 0.3) * v, sk = 0.7 + r() * 0.5, sen = vatten ? r() * 0.12 : 0, uu = u - sen;
+    const pos = uu => v3(fran.x + vx * uu, fran.y + vy * uu - tung * uu * uu, fran.z + 0.04); if (uu < 0) continue;
+    const w = pos(uu); if (w.y < SIDA + 0.003) continue;
+    const [x, sy] = skarm(w), sy2 = skarm(w.clone().add(v3(0, 0.005, 0)))[1], rad = Math.max(3, 1.3 * Math.abs(sy - sy2)) * sk * stor, op = 1 - mjuk((uu - 0.55) / 0.3);
+    if (!vatten) { h += `<ellipse cx="${x.toFixed(1)}" cy="${sy.toFixed(1)}" rx="${(rad * 1.2).toFixed(1)}" ry="${(rad * 1.45).toFixed(1)}" fill="${farg}" stroke="#FFFFFF" stroke-width="2.2" opacity="${op.toFixed(2)}"/>`; continue; }
+    const [x2, y2] = skarm(pos(uu + 0.02)), rot = Math.atan2(sy - y2, x - x2) * 180 / PI + 90;
+    h += dropp(x, sy, rad, rot, farg, op); }
   return h;
 }
 // ---- fix 12 (QA 9/12): dropparna på leoparden i närbilden efter skakningen: de flyger in från vänster, fastnar och rinner sakta ner ----
-const BLOTD = [[-0.075, 0.27], [0.05, 0.29], [-0.02, 0.21], [0.085, 0.19], [-0.1, 0.16], [0.03, 0.13], [0.065, 0.245], [-0.05, 0.31], [0.005, 0.325]];
+// fix 14 (Sanna 10/12 3:28): sex droppar (förut nio, som satt kvar som prickar till sidvändningen), droppformade, rinner ner och tonas bort efter ca 2 s
+const BLOTD = [[-0.075, 0.27], [0.05, 0.29], [-0.02, 0.21], [0.085, 0.19], [-0.1, 0.16], [0.01, 0.32]];
 function blotDroppar(t) {
-  const a = BLOT - 0.12, b = S('v3') + 0.5; if (t < a || t > b || !leo.visible || F.fas) return '';
-  let h = ''; const op = 1 - mjuk((t - b + 0.5) / 0.5);
+  const a = BLOT - 0.12, b = a + 3.2; if (t < a || t > b || !leo.visible || F.fas) return '';
+  let h = '';
   BLOTD.forEach(([dx, dy], i) => { const t0 = a + 0.035 * i, u = mjuk(k01((t - t0) / 0.2)); if (t < t0) return;
-    const ner = 0.014 * k01((t - t0 - 0.4) / 2.6) * (1 + (i % 3) * 0.4), w = v3(leo.position.x + dx - 0.12 * (1 - u), leo.position.y + dy + 0.04 * (1 - u) - ner, leo.position.z + 0.03);
-    const [x, y] = skarm(w), r = Math.abs(skarm(w.clone().add(v3(0, 0.0065, 0)))[1] - y);
-    h += `<g opacity="${op.toFixed(2)}"><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${r.toFixed(1)}" ry="${(r * 1.25).toFixed(1)}" fill="#7EC3EE" stroke="#FFFFFF" stroke-width="${Math.max(2, r * 0.24).toFixed(1)}"/>` +
-      `<ellipse cx="${(x - r * 0.3).toFixed(1)}" cy="${(y - r * 0.4).toFixed(1)}" rx="${(r * 0.26).toFixed(1)}" ry="${(r * 0.34).toFixed(1)}" fill="#FFFFFF" opacity="0.85"/></g>`; });
+    const fall = k01((t - t0 - 0.5) / (1.4 + 0.3 * (i % 3))), ner = 0.05 * fall * fall, op = 1 - mjuk((t - t0 - 1.5 - 0.15 * (i % 3)) / 0.5);
+    if (op <= 0.01) return;
+    const w = v3(leo.position.x + dx - 0.12 * (1 - u), leo.position.y + dy + 0.04 * (1 - u) - ner, leo.position.z + 0.03);
+    const [x, y] = skarm(w), r = Math.abs(skarm(w.clone().add(v3(0, 0.0055, 0)))[1] - y);
+    h += dropp(x, y, r, 0, '#7EC3EE', op); });   // spetsen upp: droppen rinner nedåt
   return h;
 }
 // ---- fix 11 (Sanna 9/12 0:06 "maybe add a little butterfly for some visual interest"): en liten fjäril i krita på uppslag 1.
@@ -1013,9 +1044,9 @@ async function bildruta(t) {
   DOF.fokus(RKV || KAM.aktiv(t)); scen.updateMatrixWorld(true);
   let ov = KR.rita(t) + krumelurer(t) + siffror(t) + fjaril(t) + glitter(t) + stran(t);   // fix 12: livet på uppslagen
   // fix 12 (QA 9/12): ett stort plask (en krona av droppar åt alla håll och ljusa stänk), och stora droppar när hunden skakar sig, åt båda hållen
-  ov += droppar(t, PLASK_T, v3(P3[0], SIDA + 0.01, P3[2] + 0.02), 0, 26, 1.45, '#6CB4E6', 1.9, 0.7) + droppar(t, PLASK_T + 0.04, v3(P3[0] + 0.02, SIDA + 0.01, P3[2] + 0.02), 0.1, 12, 1.15, '#9FD0F2', 1.5, 0.9) + ringar(t);
+  ov += droppar(t, PLASK_T, v3(P3[0], SIDA + 0.01, P3[2] + 0.02), 0, 22, 1.7, '#6CB4E6', 1.25, 0.8, 2.4) + droppar(t, PLASK_T + 0.04, v3(P3[0] + 0.02, SIDA + 0.01, P3[2] + 0.02), 0.1, 10, 1.35, '#9FD0F2', 1.0, 0.9, 2.4) + ringar(t);   // fix 14: mindre, snabbare
   if (t > SKAK && t < SKAK + 1.7) { const l = djurNu(H3, t), b = v3(l.x, SIDA + DJUR.hund * 0.7, l.z);
-    ov += droppar(t, SKAK + 0.1, b, 0.5, 16, 1.0, '#6CB4E6', 1.9, 0.9) + droppar(t, SKAK + 0.3, b, -0.4, 12, 0.9, '#6CB4E6', 1.9, 0.9) + droppar(t, SKAK + 0.5, b, 0.6, 10, 0.95, '#9FD0F2', 1.7, 0.9); }
+    ov += droppar(t, SKAK + 0.1, b, 0.6, 14, 1.25, '#6CB4E6', 1.0, 1.0, 2.2) + droppar(t, SKAK + 0.3, b, -0.5, 12, 1.15, '#6CB4E6', 1.0, 1.0, 2.2) + droppar(t, SKAK + 0.5, b, 0.6, 10, 1.2, '#9FD0F2', 0.9, 1.0, 2.2); }   // fix 14: mindre, snabbare, åt båda hållen
   ov += blotDroppar(t);
   for (const [t0, p, rr] of GLIMTAR) ov += glimt(t, t0, p(), rr);
   for (const [n, R0, m] of MATN) for (const b of m.bett) { const a = R0 + b, I = n === 'hast' ? HAST : ASNA; if (t < a || t > a + 1) continue;   // smulor vid varje bett
