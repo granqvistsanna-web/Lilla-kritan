@@ -271,6 +271,7 @@ async function djurRigg(n) {
 const L = await v2rigg('leoparden-lova'), FOT = L.FOTTER || 922, TOPP = 104, G = L.figur(512, FOT, 1, $('figurer'));
 G.querySelector('.mage').insertAdjacentHTML('afterend', '<g class="klader"><image href="/assets/karaktarer/leoparden-lova/klader/lova-klader-lager.png" width="1024" height="1024"/></g>');
 const FIG = await figurKort(scen, cam, L, G, { fot: FOT, topp: TOPP, hojd: 0.335 }), { m: leo, BL, nick } = FIG;
+leo.name = 'leoparden';   // namnet i render.mjs --kontroll
 
 // ---- ljuset, skärpan, kritan ----
 ljuset(scen);
@@ -287,7 +288,7 @@ const ENTRE = RM.ENTRE, LAGP = HO, IN_X = RM.IN_X, P4 = RM.P4;
 // typ: 'ga' (benen), 'trav' (snabbare steg), 'hopp' (en båge), 'smyg' (glider, inga steg: kikar fram i ett hål). hall: [[t, flip]].
 // klipp(t, x, z): världens rektanglar [x0, x1, y0, y1] där djuret syns (hålet och det som redan är ute), eller null.
 const DJ = {}, INST = [];
-async function inst(namn, n, upp, fran, o = {}) { const D = await djurRigg(n); const I = { namn, n, upp, D, vag: [], hall: [[-1, o.flip ?? 1]], fran, fas: o.fas ?? INST.length * 1.3, syns: o.syns || (() => true), klipp: o.klipp || (() => null), mod: o.mod || null }; INST.push(I); DJ[namn] = I; return I; }
+async function inst(namn, n, upp, fran, o = {}) { const D = await djurRigg(n); const I = { namn, n, upp, D, vag: [], hall: [[-1, o.flip ?? 1]], fran, fas: o.fas ?? INST.length * 1.3, syns: o.syns || (() => true), klipp: o.klipp || (() => null), mod: o.mod || null }; D.k.m.name = namn; INST.push(I); DJ[namn] = I; return I; }
 const vag = (I, a, b, pts, typ = 'ga') => I.vag.push([a, b, pts.map(p => p.length === 2 ? [p[0], 0, p[1]] : p), typ]);
 const hall = (I, t, f) => I.hall.push([t, f]);
 const flipVid = (I, t) => I.hall.filter(([a]) => a <= t).at(-1)[1];
@@ -618,7 +619,7 @@ const LUCKTID = [[S12 + 0.3, S12 + 0.55, S12 + KU.stang[0], S12 + KU.stang[1]], 
 const VICK = [S12, S13 + 0.2, ...RR['10'].ljud.map(([, o]) => S('10') + o + 0.05)];   // fix 12: och på varje mjau i "Hör du?"   // vickar innan den öppnas (ansats) och när det piper bakom den
 function luckan(t) {
   let a = 0; for (const [o0, o1, s0, s1] of LUCKTID) { if (t < o0 || t > s1 + 0.6) continue; a = 1.75 * (t < s0 ? mjuk((t - o0) / (o1 - o0)) : 1 - in2((t - s0) / (s1 - s0))) - 0.12 * dampa(t - s1, 3, 6); }
-  return a + VICK.reduce((s, v) => s + 0.12 * bump(v, v + 0.3, t, 0.06) * Math.sin((t - v) * 2 * PI * 5), 0);
+  return Math.abs(a + VICK.reduce((s, v) => s + 0.12 * bump(v, v + 0.3, t, 0.06) * Math.sin((t - v) * 2 * PI * 5), 0));   // fix 15 (render.mjs --kontroll, 10/12): vickningen och studsen gick bakåt in genom ramen; nu studsar locket mot ramen
 }
 
 // ---- pinnen: ritas av kritan (rad 19), i tassen, i luften, i munnen, vid fötterna, i tråget ----
@@ -778,10 +779,11 @@ function leoparden(t, pos, g) {
   const n = r.st.upp;
   switch (id) {
     case '07': [f, p] = vinka(f, p, t - S('07') - ENTRE - 0.3, 2.0); f = L.blanda(f, 'jatteglad', bump(M('07') + 1.3, slut('07'), t, 0.3) * 0.7); break;
-    case '08': { const R8 = S('08'), sv = M('08', '67'); [f, p] = nick(f, p, t - M('08', '08') - L_('08') - 0.3); f = L.blanda(f, 'jatteglad', bump(sv - 0.1, slut('08'), t, 0.3)); break; }   // fix 10
+    case '08': { const R8 = S('08'), sv = M('08', '67'), ly = bump(M('08', '08') + 0.2, M('08', '08') + L_('08') + 0.3, t, 0.5);   // fix 15 (stilla 2,6 s): lyssnar på frågan med huvudet på sned
+      p = { ...p, luta: (p.luta || 0) + 5 * ly }; f = L.blanda(f, 'nyfiken', 0.45 * ly); [f, p] = nick(f, p, t - M('08', '08') - L_('08') - 0.3); f = L.blanda(f, 'jatteglad', bump(sv - 0.1, slut('08'), t, 0.3)); break; }   // fix 10
     case '28s': { const R = S('28s'); blick(-10, 1); f = L.blanda(f, 'nyfiken', 0.5 * bump(R + 0.2, R + RM.GN28.gnagg, t, 0.3)); f = L.blanda(f, 'jatteglad', bump(R + RM.GN28.gnagg + 0.4, slut('28s'), t, 0.3)); break; }   // fix 10
     case '08h': case '08v': lyssna(-1, '08h'); break;   // fix 12
-    case '28': blick(-10, 1); break;   // fix 9: stallet och hästen till vänster
+    case '28': { const k = bump(S('28') + 0.4, S('28') + HU[1] + 0.3, t, 0.5); blick(-10, 1); p = { ...p, rikt: (p.rikt || 0) - 0.3 * k, luta: (p.luta || 0) - 4 * k }; f = L.blanda(f, 'nyfiken', 0.4 * k); break; }   // fix 9: stallet och hästen till vänster; fix 15 (stilla 2,0 s): vänder sig och lutar sig mot hästen som kommer ut
     case '08n': { const k = mjuk(tl / 0.4) * (1 - mjuk((tl - 0.9) / 0.3)); blick(-10 + 22 * mjuk((tl - 0.1) / 0.8), -2, k); [f, p] = nick(f, p, t - M('08n', '59') - L_('59') - 0.3); break; }
     case '10': case '11': lyssna(1, '10'); break;   // fix 12 (utanför bild i vyn lucka)
     case '12': blick(10, 4); [f, p] = nick(f, p, t - M('12', '13') - L_('13') - 0.1); break;
@@ -792,7 +794,9 @@ function leoparden(t, pos, g) {
       const [a, b] = GO.klapp; if (tl > a && tl < b) [f, p] = L.ROR.klappa(tl - a);
       f = L.blanda(f, 'jatteglad', bump(a, b + 0.2, tl, 0.3));
       const om = bump(GO.fraga - 0.3, GO.d, tl, 0.3); f = L.blanda(f, 'forvanad', 0.7 * bump(GO.fraga - 0.3, GO.gomt, tl, 0.3)); f = L.blanda(f, 'nyfiken', 0.6 * bump(GO.gomt - 0.2, GO.d, tl, 0.3));
-      blick(9 * Math.sin((tl - GO.fraga) * 2 * PI * 0.35) * om, 3 * om, 1); break; }
+      blick(9 * Math.sin((tl - GO.fraga) * 2 * PI * 0.35) * om, 3 * om, 1);
+      p = { ...p, rikt: (p.rikt || 0) + 0.35 * Math.sin((tl - GO.fraga) * 2 * PI * 0.35) * om, luta: (p.luta || 0) + 3 * om };   // fix 15 (stilla 2,2 + 2,0 s): huvudet följer blicken när hon letar
+      break; }
     case '15e': blick(lerp(-4, 6, mjuk(tl / 1.2)), 4); f = L.blanda(f, 'nyfiken', 0.5 * bump(GO.hitta, GO.giss[1], tl, 0.3)); break;
     case '15d': blick(lerp(4, 8, mjuk((tl - TT.glid) / 1.0)), 4); f = L.blanda(f, 'jatteglad', bump(TT.reak - 0.3, slut('15d') - S15d, tl, 0.3)); break;
     case 'v1': [f, p] = vinka(f, p, t - S('v1') - 0.2, 1.1); blick(-10, 2, 1 - mjuk((tl - 1.2) / 0.3)); break;   // fix 9: vinkar till hästen
@@ -800,7 +804,8 @@ function leoparden(t, pos, g) {
     case '17': blick(10, 2, mjuk((tl - 0.2) / 0.4)); break;
     case '18a': blick(9, 3); break;
     case '18': blick(9, 3 + 5 * bump(S('18') + 0.6, S('18') + 2.6, t, 0.3)); break;   // fix 11: tittar ner på hunden som puttar henne
-    case '19': blick(6, 6, mjuk(tl / 0.4)); f = L.blanda(f, 'nyfiken', 0.5); break;
+    case '19': { blick(6, 6, mjuk(tl / 0.4)); f = L.blanda(f, 'nyfiken', 0.5); const k = mjuk((tl - 0.3) / 0.6);   // fix 15 (stilla 2,8 s): följer kritan, lutar huvudet åt teckningen
+      p = { ...p, rikt: (p.rikt || 0) + 0.25 * k, luta: (p.luta || 0) + k * (4 + 2 * Math.sin((tl - 0.3) * 2 * PI / 2.4)) }; break; }
     case '21': blick(5, 4); [f, p] = nick(f, p, t - M('21', '25') - L_('25') - 0.05); break;
     case '24': {   // fix 12: närbilden efter skakningen: stora ögon när dropparna träffar, blink, sedan fniss (och skutt, REAK), sedan Malin
       f = L.blanda(f, 'forvanad', bump(BLOT - 0.05, BLOT + PL.fniss - 0.05, t, 0.12)); if (t > BLOT + PL.blink && t < BLOT + PL.blink + 0.16) f = { ...f, sov: 1 };
@@ -810,7 +815,8 @@ function leoparden(t, pos, g) {
     case '31': blick(-9, 3); break;
     case '33': { const a = RM.ANKOMST.in[1] + 0.3; if (tl > a && tl < a + 2.8) [f, p] = L.ROR.klappa(tl - a); blick(10, 3); f = L.blanda(f, 'jatteglad', 0.8 * mjuk((tl - 1) / 0.5)); break; }
     case '34': blick(-12, 2, mjuk(tl / 0.6)); break;
-    case '28m': case '31m': {   // fix 7/8: tar en morot ur korgen, håller fram den till hästens (28m) eller åsnans (31m) mun
+    case '28m': case '31m': {
+      if (id === '28m') [f, p] = nick(f, p, t - M('28m', '52') - L_('52') + 0.1);   // fix 15 (stilla 2,4 s): nickar glatt efter Malins mums   // fix 7/8: tar en morot ur korgen, håller fram den till hästens (28m) eller åsnans (31m) mun
       { const [I, R0, { tar, fram: f0, bett }] = id === '28m' ? [HAST, S28m, MA.hast] : [ASNA, S31m, MA.asna], S34m = R0;
         const a = S34m + tar[0], b = S34m + bett[2] + 0.3; if (t < a - 0.35 || t > b + 0.45) break;
         const l = djurNu(I, t), D = I.D, sk = sankMat(I.D === HAST.D ? 'hast' : 'asna', t), mun = D.varld([D.MUN[0], D.MUN[1] + (sk ? sk[0] * sk[1] : 0)], l.x, D.k.y + l.y, l.flip).add(v3(0.04, id === '31m' ? -0.03 : -0.01, 0));   // fix 14 (Sanna 10/12 4:21 "hold carrot a bit lower by åsna mouth"): 0,02 lägre vid åsnan
@@ -823,6 +829,9 @@ function leoparden(t, pos, g) {
         f = L.blanda(f, 'jatteglad', 0.6 * bump(S34m + bett[0], b, t, 0.3));
       }
       break; }
+    case '39b': { const R = S('39b'), RK = RM.RAKNA, k = bump(R + RK.fraga - 0.2, R + RK.sju + 0.5, t, 0.5);   // fix 15 (stilla 2,4 s): ser över djuren medan de räknas, vänster till höger
+      p = { ...p, rikt: (p.rikt || 0) + k * (-0.3 + 0.6 * mjuk((t - R - RK.start) / (RK.sju - RK.start))), luta: (p.luta || 0) + 3 * k }; f = L.blanda(f, 'nyfiken', 0.4 * k); break; }
+    case '38': [f, p] = nick(f, p, tl - 0.9); break;   // fix 15 (stilla 2,0 s): nickar varmt på "Det får vi göra om snart"
     case '36': f = L.blanda(f, 'somnig', bump(r.s + 0.1, M('36', '41') - 0.1, t, 0.3) * 0.8); [f, p] = nick(f, p, t - M('36', '41') - L_('41') - 0.1); break;
   }
   // kasten (rad 20–24): håller pinnen framför sig; ansats (armen bakåt, lutar bakåt), kastet (armen upp mot målet, lutar fram)

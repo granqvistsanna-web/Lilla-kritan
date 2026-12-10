@@ -68,7 +68,7 @@ if (KONTROLL) {   // fel som håller i sig slås ihop till tidsspann
   const spann = new Map(), ut = [], tid = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
   const n0 = Math.round(fran / KONTROLL), n1 = Math.floor(till / KONTROLL);
   for (let n = n0; n <= n1; n++) { const t = +(n * KONTROLL).toFixed(3); await seek(t);
-    const fel = new Set(await p.evaluate(() => import('/verktyg/qa-3d.js').then(m => m.kolla(window.QA3D))));
+    const fel = new Set(await p.evaluate(t => import('/verktyg/qa-3d.js').then(m => m.kolla(window.QA3D, t)), t));
     for (const f of fel) spann.has(f) ? spann.get(f)[1] = t : spann.set(f, [t, t]);
     for (const [f, [a, b]] of spann) if (!fel.has(f)) { ut.push([a, b, f]); spann.delete(f); } }
   for (const [f, [a, b]] of spann) ut.push([a, b, f]);

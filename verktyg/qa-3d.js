@@ -3,9 +3,11 @@
 // (bokens scenen() gör det). Kort = platta urklipp (PlaneGeometry med alphaTest). Bara ogenomskinliga pixlar räknas, på båda sakerna.
 //   genom:  ett kort skär genom ett annat kort, sidan, en låda … (kortets fot får stå på något: nedersta 6 % räknas inte)
 //   kamera: något ligger närmare kameran än 1,5 × near, så linsen skär av det
-const FOT = 0.06;
+//   stilla:  en levande figur (kortets bild har ändrats någon gång) syns i bild men har varken ändrats eller flyttat sig på 2 s.
+//            Andning och blinkning räknas inte som rörelse (bilden i 24 × 24 ändras < 1 i snitt; mätt på 076: andning 0–0,2, rörelse 2–26)
+const FOT = 0.06, STILLA = 2, RORT = 1, minne = new Map(), levande = new Set();
 
-export function kolla({ scen, cam, THREE }) {
+export function kolla({ scen, cam, THREE }, t) {
   scen.updateMatrixWorld(true); cam.updateMatrixWorld();
   const syns = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
   const pixlar = new Map();   // ny för varje kontroll: figurernas canvas ritas om varje bildruta
@@ -69,6 +71,16 @@ export function kolla({ scen, cam, THREE }) {
           par.add(nyckel); fel.push(`genom: ${namn(k)} / ${namn(h.object)}`);
         }
       }
+
+      // stilla
+      const im = k.material.map?.image, mitt = P((b.min.x + b.max.x) / 2, (y0 + b.max.y) / 2), s = mitt.clone().project(cam);
+      if (t == null || !(im instanceof HTMLCanvasElement) || Math.abs(s.x) > 0.9 || Math.abs(s.y) > 0.9 || s.z > 1) { minne.delete(k.id); continue; }
+      const c = kolla.duk ??= Object.assign(document.createElement('canvas'), { width: 24, height: 24 }), x = c.getContext('2d', { willReadFrequently: true });
+      x.clearRect(0, 0, 24, 24); x.drawImage(im, 0, 0, 24, 24); const sig = x.getImageData(0, 0, 24, 24).data, m = minne.get(k.id);
+      let d = 0; if (m) for (let i = 0; i < sig.length; i++) d += Math.abs(sig[i] - m.sig[i]);
+      if (m && d / sig.length > RORT) levande.add(k.id);
+      if (!m || d / sig.length > RORT || mitt.distanceTo(m.mitt) > 0.01 * hh) minne.set(k.id, { sig, mitt, t0: t });
+      else if (levande.has(k.id) && t - m.t0 >= STILLA) fel.push(`stilla sedan ${Math.floor(m.t0 / 60)}:${(m.t0 % 60).toFixed(1).padStart(4, '0')}: ${namn(k)}`);
     }
   } finally { for (const [m, s] of sidor) m.side = s; }
   return fel;
