@@ -20298,5 +20298,95 @@
   "fixed": false,
   "at": 1796845380637,
   "render": "2026-12-09 20:23 (fix 16 (snabb): 27 punkter, se manus.md)"
+ },
+ "3fgjq5h2znmxh4avqm": {
+  "ep": "076",
+  "time": "0:08",
+  "sec": 8,
+  "tags": [],
+  "note": "jagged cut just have butterfly fly past",
+  "fixed": false,
+  "at": 1796880578350,
+  "render": "2026-12-09 23:47 (förhandsvisning 13: fix 13 (fjärilen till staketet, övriga fjärilar borta, svansen, mjukare klipp och kamera, nya repliker))"
+ },
+ "xkt5lh79smxh4bkq5": {
+  "ep": "076",
+  "time": "0:22",
+  "sec": 22,
+  "tags": [],
+  "note": "looks like basket fly after leo on walking, improve carry basket animation",
+  "fixed": false,
+  "at": 1796880610733,
+  "render": "2026-12-09 23:47 (förhandsvisning 13: fix 13 (fjärilen till staketet, övriga fjärilar borta, svansen, mjukare klipp och kamera, nya repliker))"
+ },
+ "ec782ticblmxh4f9xd": {
+  "ep": "076",
+  "time": "2:57",
+  "sec": 177,
+  "tags": [],
+  "note": "change line from men vi har inget att leka med to men vad ska vi leka med?",
+  "fixed": false,
+  "at": 1796880783361,
+  "render": "2026-12-09 23:47 (förhandsvisning 13: fix 13 (fjärilen till staketet, övriga fjärilar borta, svansen, mjukare klipp och kamera, nya repliker))"
+ },
+ "83w4qdzf1nmxh4g4fe": {
+  "ep": "076",
+  "time": "3:28",
+  "sec": 208,
+  "tags": [],
+  "note": "improve animation of water drops",
+  "fixed": false,
+  "at": 1796880822890,
+  "render": "2026-12-09 23:47 (förhandsvisning 13: fix 13 (fjärilen till staketet, övriga fjärilar borta, svansen, mjukare klipp och kamera, nya repliker))"
+ },
+ "46zwh8jgq0mxh4gwab": {
+  "ep": "076",
+  "time": "3:51",
+  "sec": 231,
+  "tags": [],
+  "note": "improve donkey sound, sounds a bit like a duck",
+  "fixed": false,
+  "at": 1796880858995,
+  "render": "2026-12-09 23:47 (förhandsvisning 13: fix 13 (fjärilen till staketet, övriga fjärilar borta, svansen, mjukare klipp och kamera, nya repliker))"
+ },
+ "1si8d4e8acmxh4hps4": {
+  "ep": "076",
+  "time": "4:10",
+  "sec": 250,
+  "tags": [],
+  "note": "improve dog walking animation, have dog jump or run in from the left",
+  "fixed": false,
+  "at": 1796880897220,
+  "render": "2026-12-09 23:47 (förhandsvisning 13: fix 13 (fjärilen till staketet, övriga fjärilar borta, svansen, mjukare klipp och kamera, nya repliker))"
+ },
+ "qoxx6waus9mxh4hzod": {
+  "ep": "076",
+  "time": "4:13",
+  "sec": 253,
+  "tags": [],
+  "note": "imporve walking out from the stable",
+  "fixed": false,
+  "at": 1796880910045,
+  "render": "2026-12-09 23:47 (förhandsvisning 13: fix 13 (fjärilen till staketet, övriga fjärilar borta, svansen, mjukare klipp och kamera, nya repliker))"
+ },
+ "t5a0yqovfpmxh4ihpc": {
+  "ep": "076",
+  "time": "4:21",
+  "sec": 261,
+  "tags": [],
+  "note": "hold carrot a bit lower by åsna mouth",
+  "fixed": false,
+  "at": 1796880933408,
+  "render": "2026-12-09 23:47 (förhandsvisning 13: fix 13 (fjärilen till staketet, övriga fjärilar borta, svansen, mjukare klipp och kamera, nya repliker))"
+ },
+ "rzzl9rmzsjmxh4j08d": {
+  "ep": "076",
+  "time": "4:35",
+  "sec": 275,
+  "tags": [],
+  "note": "improva walking animation for animals overall",
+  "fixed": false,
+  "at": 1796880957421,
+  "render": "2026-12-09 23:47 (förhandsvisning 13: fix 13 (fjärilen till staketet, övriga fjärilar borta, svansen, mjukare klipp och kamera, nya repliker))"
  }
 }
