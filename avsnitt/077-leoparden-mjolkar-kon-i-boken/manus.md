@@ -9,11 +9,45 @@ Idé: Sanna i 076 (*"Fortsätter i 077, där leoparden mjölkar kon och ger katt
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänd av Sanna 2026-12-10 (*"Ja, grind 2"*) | den här filen |
-| 2 · Rekvisita | pågår | [`bildlista.md`](bildlista.md) |
-| 3 · Röst | – | |
-| 4 · Ljud | – | |
-| 5 · Animatik | – | |
-| 6 · Förhandsvisning | – | |
+| 2 · Rekvisita | ✅ godkänd 2026-12-10 (*"Hink 3, skål 2, pall 1"*); rörelseprovet godkänt samma dag | [`bildlista.md`](bildlista.md), [`rorelseprov/`](rorelseprov/) |
+| 3 · Röst | ✅ godkänd 2026-12-10 (*"Alla godkända"*), v4, en tagning | `rost.txt`, `assets/ljud/roster/leoparden-mjolkar-kon-i-boken/` |
+| 4 · Ljud | ✅ godkänd 2026-12-10 (*"Stråle 2, hälla 2"*) | tabellen *Ljud* nedan |
+| 5 · Animatik | ✅ godkänd 2026-12-10 (*"Ja, grind 6"*), 4:02,5 | [`storyboard/`](storyboard/) |
+| 6 · Förhandsvisning | 6b visad 10/12, fix 1 (15 punkter) visad 10/12, **fix 2** (9 punkter) renderad 10/12 | `film/forhandsvisning-077-fix2.mp4` |
+
+### Fix 1 (Sanna 2026-12-10, feedback på 6b)
+
+| Tid | Feedback | Gjort |
+|---|---|---|
+| 0:16 | kattluckans lock över katten | locket öppnas 1,9 (var 1,75) och katten tittar ut 0,03 lägre i hålet |
+| 0:18 | katten kan sätta sig | sätter sig när hon landat, reser sig före skålen |
+| 0:35 | bara mjau för katterna | `mjau-trill`, `mjau-fraga`, `mjau-glad` och `mjau-puttar` bytta mot `mjau-gullig` 1, 2, 5, 8, `mjau-oj-1` och `kattunge-mjau-2` |
+| 0:38 | *"Då måste vi gå och mjölka kon"* + tankebubbla | rad 07 i tre repliker (47–49), en tankebubbla med kon stiger ur leopardens huvud mellan dem |
+| 1:14 | höj kameran | `koHalv` 0,08 högre |
+| 1:29 | *"Kon vill äta först"* lät som att kon ville äta före de andra | ny replik *"Kon vill äta lite först!"* (50) |
+| 1:47 | mer förväntan före mjölkningen | rad 20: hon sitter och tittar ut, *"Nu kan leoparden mjölka kon."* (51), vänder sig mot juvret och sträcker fram tassen, 1,3 s paus |
+| 1:54 | bättre mjölk, träffa kattens mun, mindre katt | strålarna faller med droppar och stänk, tredje strålen träffar munnen där den ritas (sitter, huvudet vridet), katten 0,19 → 0,155 |
+| 1:55 | kameran åt vänster och högre | `mjolka` åt vänster och högre, juvret syns bredvid leoparden |
+| 2:11 | *"tungt"* efter lyftet, och en min | lyfter först, kniper ihop ögonen (`kisar`) och sjunker, sedan *"Oj, vad tungt!"* |
+| 2:30 | zooma in | kameran stod kvar i vändningens vida bild till rad 32; nu glider den in mot leoparden och luckan när hon gått in |
+| 3:09 | bättre hällning | strålen pulserar med gluggandet, stänk i skålen, hinken gungar, vänster tass under botten, mjölken stiger i skålen |
+| 3:16 | *"Ska vi räkna katterna?"* | ny rad 38a (52) före räkningen |
+| 3:18 | huvudet ner i skålen | katterna står bakom skålarna, så att kanten går framför munnen |
+| 3:25 | mer mjölkstänk | stänk när katterna lappar, större klick med stänk på den svarta kattungens nos, som kliver ur skålen så att den syns |
+
+### Fix 2 (Sanna 2026-12-10, feedback på fix 1). Tiderna nedan gäller fix 1-filmen
+
+| Tid | Feedback | Gjort |
+|---|---|---|
+| 0:19 | örat klipps, fel ljud på *"hej"* | kattens kort har 170 px marginal i sidled (var 90; huvudet vreds ut över kanten när hon satte sig). `mjau-gullig-1` säger själv *"Hej, miau!"* och `mjau-gullig-8` *"Hej då!"* (Whisper): bytta mot `mjau-gullig-6` (rad 04, 38) och `mjau-oj-2` (rad 47) |
+| 0:38 | större bubbla, mer åt höger | tankebubblan 0,068 → 0,085, till höger om huvudet och lägre, kon helt inne i molnet |
+| 1:19 | putsa juvret | ritat om: en rund påse i två halvor som sitter in under magen (ritas före kroppen), fyra avsmalnande spenar i samma silhuett, mjuk rosa skuggning, vit kant bara utåt |
+| 1:29 | tydligare att hinken ställs under kon, mer reaktion när kon går | hinken ställs närmare kon (in under magen), hon hukar 1,1 s (var 0,4), kliver ett steg tillbaka och nickar så att hinken och juvret syns, sedan går kon och hon blir förvånad med ett litet skutt bakåt och följer kon med blicken. Rad 16 +0,4 s, rad 17 +0,9 s |
+| 1:33 | *"Jaha, kon vill äta lite först"* | ny replik 53 *"Jaha! Kon vill äta lite först!"* (`rost-4.txt`, `ljud/fix2/b`, tre tagningar, den tydligaste vald), kon nosar och muar först |
+| 1:38 | kameran upp | `hoet` 0,07 högre, kons horn i bild |
+| 2:00 | zooma ut lite | `mjolka` fov 30 → 34 och längre bak, kons huvud och katten i bild |
+| 3:36 | ta bort Malins slurp | rad 39 och 40 utan *"Slurp, slurp!"*, 2,6 s var med katternas slurp |
+| 3:36 | kroppen bakom skålen, huvudet i skålen | katterna står strax framför skålen i djup, men det som ligger bakom skålens framvägg klipps bort efter skålbildens egen form (`skalKlipp`): kroppen står bakom skålen och huvudet syns nere i den. Mjölkringarna (som hamnade över ansiktena) borta, stänket kommer ur munnen |
 
 ## Kort
 
@@ -53,14 +87,14 @@ Idé: Sanna i 076 (*"Fortsätter i 077, där leoparden mjölkar kon och ger katt
 | Bära hinken | hinken hänger i handtaget i leopardens högra tass och gungar lite med stegen (som 076:s korg). Tom: lätt gung. Full: långsammare gung, leoparden lutar sig lite åt sidan |
 | Kon går iväg | leoparden ställer hinken under kon (huk, armen ner). Kon lyfter huvudet, tittar på höstacken och tar två lugna steg framåt, så hinken står tom bakom henne. Leoparden tittar på hinken, på kon: förvånad. **Andra gången** samma, och kon nosar mot höstacken |
 | Hö till kon | leoparden går till höstacken, tar en hötuss (075:s `hotuss`) i tassen och håller fram den. Kon äter tre tuggor med `nom-2`, svansen viftar, och hon står still |
-| Mjölka | leoparden hukar på pallen vid kons sida med hinken under juvret. **Juvret ritas i kod** (rosa, fyra spenar, ritat på `ko-fyra` från sidan). Tassarna rör sig upp och ner om vartannat, små rörelser (±6 px, raka armar, armen rör sig bara från axeln). En vit stråle i kod går ner i hinken på varje *sch*, och mjölken i hinken stiger ett steg (tre nivåer). Kon tuggar lugnt och blinkar |
+| Mjölka | **Rörelseprov 10/12 (`rorelseprov/`, godkänt):** kon är 1,45 gånger större med längre ben, så juvret når upp. Leoparden sitter på pallen **framför kon**, vänd mot juvret, och mjölkar med en tass (vänster arm, rikt −0,7). Hinken (större, 0,1·U) står rakt under juvret, och strålarna går rakt ner från de två bakre spenarna. Byxbenen följer benen när hon sätter sig. Hon häller med hinken i handtaget, kons ben böjer sig i knät när den går, och två kattungar dricker per skål med huvudet framför skålkanten. Första tanken: Mjölka | leoparden hukar på pallen vid kons sida med hinken under juvret. **Juvret ritas i kod** (rosa, fyra spenar, ritat på `ko-fyra` från sidan). Tassarna rör sig upp och ner om vartannat, små rörelser (±6 px, raka armar, armen rör sig bara från axeln). En vit stråle i kod går ner i hinken på varje *sch*, och mjölken i hinken stiger ett steg (tre nivåer). Kon tuggar lugnt och blinkar |
 | Mjölk i munnen | tredje gången: katten har satt sig bredvid och tittar upp med öppen mun. Leoparden vänder tassen lite, strålen går i en båge rakt i kattens mun, `slurp`. **Paus 1,2 s utan ord.** Katten slickar sig om munnen (`slick`), leoparden stora ögon, sedan fniss. Sedan Malin. Strålen syns i luften minst 0,8 s |
 | Tack, kon | kon vänder huvudet mot leoparden och muar glatt, leoparden nickar |
 | Kattungarna tumlar ut | som 076: *pip* bakom luckan, luckan skakar, en kattunge i taget tumlar ut och landar mjukt, luckan slår igen efter varje |
 | Inte plats | alla fyra katterna går till den lilla skålen och trängs, den svarta kattungen puttas ut åt sidan och tittar ledset upp (öronen ner). Visas **före** repliken |
 | Skålen ritas | kritan ritar en låg, bred oval (skålens kant), sedan kanten runt om och en fisk på sidan som detaljstreck, fyllningen inifrån. På fri mark, ingen katt inne i konturen |
 | Hälla | leoparden lyfter hinken med båda tassarna (raka armar, hinken mellan tassarna), lutar den sakta (ansats: lyfter först), en tjock vit stråle i kod rinner i skålen med `glugg`, mjölken stiger i skålen. Hinken ställs ner bredvid |
-| Slurp, slurp | de fyra katterna går fram till den stora skålen, en i taget på sitt tal, och sätter sig runt den. Tungorna slickar (huvudet ner och upp i olika takt), mjölken i skålen sjunker lite |
+| Slurp, slurp | **Högst två vid samma skål (Sanna 10/12).** Den svarta och den grå kattungen dricker ur den stora skålen, katten och den bruna kattungen ur kattens lilla skål bredvid. Tungorna slickar (huvudet ner och upp i olika takt), mjölken sjunker lite |
 | Mjölk på nosen | den svarta kattungen tittar upp med en vit mjölkfläck på nosen. **Paus 1 s.** Den blinkar, slickar sig och fnissar |
 | Kon kommer | kon går in från vänster och stannar bakom staketet, tittar på katterna och muar |
 
@@ -108,12 +142,12 @@ Idé: Sanna i 076 (*"Fortsätter i 077, där leoparden mjölkar kon och ger katt
 | 35 | Skålen fylls i, fisken glimtar. Den svarta kattungen spetsar öronen | En stor skål! Varsågod! | `glitter`, `pop` |
 | 36 | Närbild, leoparden nickar | Tack, kritan! *(rad 11:s tagning)* | `spinn-gullig-2b` |
 | 37 | Leoparden lyfter hinken med båda tassarna, ansats, häller. Mjölken stiger i skålen | Leoparden häller i mjölken. | `glugg` |
-| 38 | Katterna går fram och sätter sig runt skålen, en i taget på sitt tal, en siffra i krita per katt (klistermärke) | En, två, tre, fyra. Fyra katter! | `kattunge-mjau`, `mjau-trill-1`, `pop` |
-| 39 | Alla fyra slickar, huvudena ner och upp i olika takt | Slurp, slurp! | `slurp` |
+| 38 | Katterna går fram en i taget på sitt tal, två till den stora skålen och två till den lilla, en siffra i krita per katt (klistermärke) | En, två, tre, fyra. Fyra katter! | `kattunge-mjau`, `mjau-trill-1`, `pop` |
+| 39 | Två vid varje skål slickar, huvudena ner och upp i olika takt | Slurp, slurp! | `slurp` |
 | 40 | Samma, närmare *(rad 39:s tagning)* | Slurp, slurp! | `slurp` |
 | 41 | Den svarta kattungen tittar upp med mjölk på nosen. **Paus 1 s.** Blinkar, slickar sig, fnissar | Oj! Mjölk på nosen! | `slick`, `kattunge-mjau` |
 | 42 | Kon går in från vänster och stannar bakom staketet, muar **först** | Titta, kon kom också! | `mu` |
-| 43 | Helbild: ladan, katterna vid skålen, kon, solen | Åh, vilken fin sommardag! | – |
+| 43 | Helbild: ladan, katterna vid skålen, kon, solen | Vad kul det var att mjölka kon! *(46, ny 10/12)* | – |
 | 44 | Kameran glider ut till hela uppslaget | Då säger vi hej då. | – |
 | 45 | Hinken, handtaget glimtar | Hej då, hinken! | `glimt` |
 | 46 | Kon nickar | Hej då, kon! | `mu` |
@@ -174,12 +208,30 @@ Malin – Professional Swedish Narration, **Eleven v4** (`eleven_v4`, språk sv)
 37-slurp-slurp  [playful] Slurp, slurp!
 38-mjolk-pa-nosen  [surprised] Oj! Mjölk på nosen!
 39-kon-kom-ocksa  [happy] Titta, kon kom också!
-40-fin-sommardag  [warm] Åh, vilken fin sommardag!
+40-fin-sommardag  [warm] Åh, vilken fin sommardag!   ← utgår 10/12, ersatt av 46
 41-da-sager-vi-hej-da  [warm] Då säger vi hej då.
 42-hej-da-hinken  [warm] Hej då, hinken!
 43-hej-da-kon  [warm] Hej då, kon!
 44-hej-da-katterna  [warm] Hej då, katten! Hej då, kattungarna!
 45-hej-da-leoparden  [happy] Och hej då, leoparden! Vi ses!
+46-kul-att-mjolka  [happy] Vad kul det var att mjölka kon!
+```
+
+Fix 1 (en tagning, `rost-3.txt`, `ljud/fix1/tagning-2.mp3`; tagning 1 sa *"korn"*). 47–49 ersätter 07, 50 ersätter 17:
+
+```
+47-mjolk-av-kon  [curious] Mjölk får vi av kon.
+48-ga-och-mjolka  [happy] Då måste vi gå och mjölka kon!
+49-vad-ha-mjolken-i  [curious] Men vad ska vi ha mjölken i?
+50-ata-lite-forst  [playful] Kon vill äta lite först!
+51-nu-kan-leoparden  [warm] Nu kan leoparden mjölka kon.
+52-rakna-katterna  [curious] Ska vi räkna katterna?
+```
+
+Fix 2 (`rost-4.txt`, `ljud/fix2/b`; ersätter 50 på rad 17):
+
+```
+53-jaha-ata-forst  [playful] Jaha! Kon vill äta lite först!
 ```
 
 (*"Hör du?"* finns redan i 076:s bank men spelas in på nytt här så att hela tagningen låter likadant.)
@@ -207,9 +259,10 @@ Malin – Professional Swedish Narration, **Eleven v4** (`eleven_v4`, språk sv)
 | Katten | `mjau-trill-1`, `mjau-fraga`, `mjau-glad`, `mjau-puttar` | finns |
 | Kattungarna | `kattunge-mjau` (076 fix 7) | finns |
 | Slicka, dricka | `slick`, `slurp` | finns |
-| **Mjölkstråle i en hink** | ElevenLabs SFX, kort *sch* mot plåt, 3–4 tagningar. Openverse först | **ny** |
-| **Hälla mjölk** (`glugg`) | Openverse först, annars ElevenLabs SFX | **ny** |
-| Kons steg | 075:s gång | finns |
+| Mjölkstråle i en hink | `mjolk-hink-2` (handmjölkning, Work With Sounds / Technical Museum of Slovenia, **CC BY: kreditrad i YouTube-beskrivningen**) | vald 10/12 |
+| Hälla mjölk | `glugg-2` (*Daniel G Pouring Milk*, DannyG1207, CC0) | vald 10/12 |
+| Kons steg | `steg` | finns |
+| Kattluckan | `tra-knarr` | finns |
 
 ## Längd, uppskattad
 

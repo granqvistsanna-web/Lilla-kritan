@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8">
+<title>077 – rörelseprov</title>
+<!-- Rörelseprov för 077 (Sanna 2026-12-10: "we need to do tests of all new tricky animations such as milking sitting on pall
+     and bending down and similar"). Platt 2D med de riktiga riggarna: leoparden (v2-riggen i bondgårdskläder), kon, katten och
+     kattungarna (075/076:s runda riggar, ritade som i 076:s boken.js), hinken, skålen och pallen ur grind 2. Sju delar efter
+     varandra, 36 s, window.render(t). Serveras från repots rot: /avsnitt/077-leoparden-mjolkar-kon-i-boken/rorelseprov/ -->
+<style>html,body{margin:0;background:#CFE8A8}svg{display:block;width:1920px;height:1080px}</style>
+<script src="/verktyg/blinka.js"></script>
+<script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+</head><body>
+<svg id="s" viewBox="0 0 1920 1080">
+  <g id="kam"><rect x="-2000" y="-2000" width="6000" height="2640" fill="#BFE3F2"/><rect x="-2000" y="640" width="6000" height="2000" fill="#A9D67E"/><g id="leobak"></g><g id="bak"></g><g id="mitt"></g><g id="fram"></g><g id="ov"></g></g>
+  <text id="rubrik" x="40" y="70" font-family="Arial" font-weight="bold" font-size="44" fill="#2F3A2A"></text>
+</svg>
+<script>
+const NS = 'http://www.w3.org/2000/svg', R = '/assets/rekvisita/', PI = Math.PI, GR = PI / 180;
+const el = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
+const kl = k => Math.min(1, Math.max(0, k)), mjuk = k => (k = kl(k), k * k * (3 - 2 * k)), lerp = (a, b, k) => a + (b - a) * k;
+const bump = (a, b, t, r = 0.3) => mjuk((t - a) / r) * mjuk((b - t) / r);
+const $ = id => document.getElementById(id);
+const MARK = 880, U = 1500;   // marken (y) och px per världsenhet (076:s höjder: leoparden 0,335, kon 0,3, katten 0,19, kattungen 0,11)
+
+// ---------- delarna ----------
+const DELAR = [
+  [0, 8, '1 · Sätter sig på pallen och mjölkar'],
+  [8, 12.5, '2 · Hukar, ställer ner hinken och tar upp den'],
+  [12.5, 16.5, '3 · Bär den fulla hinken'],
+  [16.5, 21.5, '4 · Häller mjölken i skålen'],
+  [21.5, 26, '5 · Strålen i kattens mun, katten slickar sig'],
+  [26, 31, '6 · Två kattungar dricker ur skålen, mjölk på nosen'],
+  [31, 37, '7 · Kon går iväg och äter hö ur tassen'],
+];
+const T = 37;
+
+// ---------- bilderna ----------
+async function bild(url) { const im = new Image(); im.src = url; await im.decode(); return im; }
+function ruta(ims, S) {   // ihopritade lagrens synliga ruta
+  const c = new OffscreenCanvas(S, S), x = c.getContext('2d'); for (const im of ims) x.drawImage(im, 0, 0, S, S);
+  const a = x.getImageData(0, 0, S, S).data; let x0 = S, x1 = 0, y0 = S, y1 = 0;
+  for (let y = 0; y < S; y++) for (let i = 0; i < S; i++) if (a[(y * S + i) * 4 + 3] > 40) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (y < y0) y0 = y; y1 = y; }
+  return { x0, x1, y0, y1, w: x1 - x0, h: y1 - y0, a, S };
+}
+const SAK = {};
+async function sak(n, fil, hojd) { const im = await bild(R + fil); SAK[n] = { w: im.naturalWidth, h: im.naturalHeight, url: R + fil, s: hojd / im.naturalHeight }; }
+
+// ---------- djuren på fyra ben (076:s djurRigg, i SVG) ----------
+const DJ = {};
+async function djur(namn, mapp, hojd, lager) {
+  const rig = await (await fetch(R + mapp + '-rigg.json')).json(), dir = R + mapp.split('/')[0] + '/';
+  const url = d => dir + (d === 'body' ? rig.kropp : rig.delar[d].fil);
+  const ims = await Promise.all(rig.lager.map(d => bild(url(d)))), Rr = ruta(ims, rig.storlek);
+  const D = { namn, rig, P: rig.delar, R: Rr, fx: (Rr.x0 + Rr.x1) / 2, fy: Rr.y1, s: hojd * U / Rr.h, h: hojd };
+  D.g = el('g', {}, $(lager));
+  D.skugga = el('ellipse', { rx: Rr.w * 0.42, ry: 24, fill: '#000', opacity: 0.1, cx: D.fx, cy: D.fy - 4 }, D.g);
+  D.kropp = el('g', {}, D.g); D.del = {};
+  const im = (d, p) => el('image', { href: url(d), width: rig.storlek, height: rig.storlek }, p);
+  // Klipp: en clipPath per del, i bildens egna koordinater (följer bildens transform)
+  const klipp = (id, p, ...former) => { const c = el('clipPath', { id, clipPathUnits: 'userSpaceOnUse' }, p); return former.map(([n, a]) => el(n, a, c)); };
+  if (namn === 'ko') D.kna = {};
+  for (const d of rig.lager) {
+    if (d.startsWith('ora') || d === 'huvud') continue;
+    D.del[d] = el('g', {}, D.kropp);
+    if (namn === 'ko' && d.startsWith('ben')) {   // knän (Sanna 10/12 "add knees to cow walking rig"): samma målade benbild två gånger,
+      // över- och underben klippta vid knät; båda har samma runda led (en cirkel kring knäpunkten), så att inget glapp syns när underbenet vrids
+      const id = 'kna-' + d, gn = el('g', {}, D.del[d]), gm = el('g', {}, D.del[d]), go = el('g', {}, D.del[d]);
+      const [rn, en] = klipp(id + 'n', D.del[d], ['rect', { x: 0, width: 1024, height: 1024 }], ['ellipse', {}]);
+      const [ro, eo] = klipp(id + 'o', D.del[d], ['rect', { x: 0, y: 0, width: 1024 }], ['ellipse', {}]);
+      im(d, gn).setAttribute('clip-path', `url(#${id}n)`); im(d, go).setAttribute('clip-path', `url(#${id}o)`);
+      // mellandelen: bara den runda leden, vriden halva knävinkeln, fyller kilen på böjens utsida så att den vita kanten går runt utan hack
+      const [em] = klipp(id + 'm', D.del[d], ['ellipse', {}]); im(d, gm).setAttribute('clip-path', `url(#${id}m)`);
+      D.kna[d] = { go, gm, gn, rn, en, ro, eo, em }; continue;
+    }
+    im(d, D.del[d]);
+    if (d === 'body' && namn === 'ko') D.juver = el('g', {}, D.kropp);
+  }
+  D.hs = el('g', {}, D.kropp); D.hg = el('g', {}, D.hs);
+  for (const d of rig.lager.filter(d => d.startsWith('ora'))) { D.del[d] = el('g', {}, D.hg); im(d, D.del[d]); }
+  if (namn.startsWith('ku')) {   // kattungarnas öron sitter i huvudbilden: klipps ut ovanför y 352 (där öronen möts) och skevas kring den
+    // linjen, så att örats bas står still och ingen skarv syns; huvudet under linjen ligger kvar (4 px överlapp)
+    const id = 'or-' + namn, OY = 352, MX = 297;
+    klipp(id + 'bas', D.hg, ['rect', { x: 0, y: OY - 2, width: 1024, height: 1024 }]); im('huvud', D.hg).setAttribute('clip-path', `url(#${id}bas)`);
+    D.oronKlipp = ['v', 'h'].map((s, i) => { const g = el('g', {}, D.hg);
+      klipp(id + s, g, ['rect', { x: i ? MX : 0, y: 0, width: i ? 1024 - MX : MX, height: OY + 2 }]); im('huvud', g).setAttribute('clip-path', `url(#${id}${s})`); return g; });
+    D.OY = OY;
+  } else im('huvud', D.hg);
+  for (const [kx, ky, r] of rig.kinder || []) el('ellipse', { cx: kx, cy: ky, rx: r, ry: r * 0.75, fill: rig.kind_farg, opacity: 0.45 }, D.hg);
+  D.ogon = (Array.isArray(rig.oga[0]) ? rig.oga : [rig.oga]).map(([x, y, r]) => ({ x, y, r, e: el('ellipse', { fill: '#2B2523' }, D.hg), h: el('circle', { r: r * 0.32, fill: '#fff', opacity: 0.85 }, D.hg) }));
+  D.MUN = rig.mun || [D.ogon[0].x - 10, D.ogon[0].y + 70, 30];
+  D.mun = el('path', { fill: '#5A2E14', stroke: '#5A2E14', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, D.hg);
+  D.tunga = el('ellipse', { fill: '#F2788A', stroke: '#C24E62', 'stroke-width': 3.5 }, D.hg);
+  D.nos = el('g', {}, D.hg);   // mjölken på nosen
+  if (namn === 'ko') {   // juvret i kod (riggen har inget): rosa, under magen vid bakbenen (magen nästan nere vid marken: korta ben)
+    const x = 610, y = 893;   // magens underkant i x 610 (mätt ur kroppsbilden)
+    D.JUV = [x, y];
+    el('ellipse', { cx: x, cy: y + 2, rx: 52, ry: 24, fill: '#F4A9B8', stroke: '#fff', 'stroke-width': 6 }, D.juver);
+    D.spenar = [-30, -10, 10, 30].map(dx => { const g = el('g', {}, D.juver); el('rect', { x: x + dx - 7, y: y + 14, width: 14, height: 26, rx: 7, fill: '#EE93A6', stroke: '#fff', 'stroke-width': 4 }, g); return { g, x: x + dx, y: y + 40 }; });
+  }
+  DJ[namn] = D; return D;
+}
+function stall(t, fas) {   // 076:s stall0: andas, svans, öron, blink
+  return { ben: [0, 0], bx: [0, 0], ned: 1.5 * Math.sin(t * 0.45 + 2 * fas), hg: 3 * Math.sin(t * 0.9 + fas), oron: [3 * Math.sin(t * 1.7 + fas), -3 * Math.sin(t * 1.3 + fas)],
+    svans: 9 * Math.sin(t * 1.6 + fas), bl: [0, 1.7].reduce((m, o) => Math.min(m, 1 - 0.9 * Math.sin(PI * kl(((t + fas + o) % 4.1) / 0.16))), 1),
+    mu: 0, tu: 0, gl: 0, sq: 0, luta: 0.8 * Math.sin(t * 0.7 + fas), andas: 0.014 * Math.sin(t * 2 * PI / 2.8 + fas), sitt: 0, ox: 0, oy: 0, gupp: 0, nos: 0, spene: null };
+}
+function ga(st, u, steg = 4) {   // 076:s ga
+  const fas = PI * steg * u, fart = u > 0 && u < 1 ? Math.sin(PI * u) : 0, A = Math.max(0, Math.sin(fas)) ** 2, B = Math.max(0, -Math.sin(fas)) ** 2, sv = 18 * Math.cos(fas) * Math.min(1, 2.5 * fart);
+  return { ...st, ben: [A, B], bx: [sv, -sv], luta: -2 * fart + 1.6 * Math.sin(2 * fas) * fart, hg: st.hg + 3.5 * Math.sin(2 * fas + 0.9) * fart, ned: st.ned + 3 * Math.cos(2 * fas) * fart,
+    svans: st.svans + 9 * fart * Math.sin(fas - 0.5), oron: st.oron.map((v, i) => v + 8 * fart * Math.sin(2 * fas - 0.8 + 0.6 * i)), sq: st.sq - 0.016 * Math.abs(Math.cos(fas)) * fart, gupp: 6 * (A + B), andas: 0 };
+}
+function ritaDjur(D, x, st, flip = 1, syns = true) {   // x: mitten av fötterna i bild; flip −1 vänder djuret åt höger
+  D.g.style.display = syns ? '' : 'none'; if (!syns) return;
+  const { fx, fy, R: Rr, P } = D, si = st.sitt;
+  // längre ben (D.ben, riggens px, bara i 077): kroppen lyfts så mycket och benen sträcks från hoven upp till kroppen
+  const LB = D.ben || 0, sy = 1 + LB / 195, sc = D.s * (D.skala || 1);
+  D.g.setAttribute('transform', `translate(${x} ${MARK}) scale(${flip * sc} ${sc}) translate(${-fx} ${-fy})`);
+  D.kropp.setAttribute('transform', `translate(0 ${-LB - st.gupp}) translate(${fx} ${fy}) rotate(${st.luta}) scale(${1 - st.sq * 0.6} ${1 + st.sq + st.andas}) translate(${-fx} ${-fy})`);
+  const SP = [fx + 0.3 * Rr.w, fy - 0.12 * Rr.h], sittK = si ? `translate(0 ${0.14 * Rr.h * si}) rotate(${32 * si} ${SP[0]} ${SP[1]})` : '';
+  for (const d in D.del) {
+    if (d.startsWith('ora')) continue;
+    let tr = '';
+    if (d.startsWith('ben')) { const nr = +d.slice(4), par = (nr === 1 || nr === 4) ? 1 : 0, vx = P[d].vridpunkt[0];
+      if (si && vx < fx) tr = `translate(${vx} ${fy}) scale(${1 - 0.12 * si} ${1 + 0.3 * si}) translate(${-vx} ${-fy}) translate(${0.16 * Rr.w * si} 0)`;
+      else if (si) tr = `${sittK} translate(${0.05 * Rr.w * si} ${-70 * si})`;
+      const lyft = (D.kna ? 8 : 26) * st.ben[par ? 0 : 1], bx = st.bx[par ? 0 : 1];
+      tr += ` translate(${bx} ${-lyft})`;
+      if (LB) tr = `translate(0 ${LB}) translate(0 ${fy}) scale(1 ${sy}) translate(0 ${-fy}) ` + tr;
+      if (D.kna) { knan(D, d, tr, bx, lyft, st.ben[par ? 0 : 1], vx < fx, LB, sy); continue; } }
+    else if (d === 'svans') tr = `${sittK} rotate(${st.svans - 50 * si} ${P.svans.vridpunkt[0]} ${P.svans.vridpunkt[1]})`;
+    else tr = sittK;
+    D.del[d].setAttribute('transform', tr);
+  }
+  if (D.juver) D.juver.setAttribute('transform', sittK);
+  const HV = P.huvud.vridpunkt;
+  D.hs.setAttribute('transform', `${sittK} rotate(${-20 * si} ${HV[0]} ${HV[1]})`);
+  D.hg.setAttribute('transform', `translate(0 ${st.ned}) rotate(${st.hg} ${HV[0]} ${HV[1]})`);
+  for (const d of ['ora-1', 'ora-2']) if (D.del[d]) D.del[d].setAttribute('transform', `rotate(${st.oron[d === 'ora-1' ? 0 : 1]} ${P[d].vridpunkt[0]} ${P[d].vridpunkt[1]})`);
+  if (D.oronKlipp) D.oronKlipp.forEach((g, i) => g.setAttribute('transform', `translate(0 ${D.OY}) skewX(${(i ? -1 : 1) * st.oron[i]}) translate(0 ${-D.OY})`));   // + = utåt
+  for (const o of D.ogon) { const ex = o.x + st.ox * o.r * 0.32, ey = o.y + st.oy * o.r * 0.28;
+    o.e.setAttribute('cx', ex); o.e.setAttribute('cy', ey); o.e.setAttribute('rx', o.r); o.e.setAttribute('ry', Math.max(1.5, o.r * 1.12 * st.bl));
+    o.h.setAttribute('cx', ex - o.r * 0.35); o.h.setAttribute('cy', ey - o.r * 0.4); o.h.setAttribute('opacity', st.bl > 0.5 ? 0.85 : 0); }
+  const [mx, my, w0] = D.MUN;
+  if (st.tu > 0.01) { const w = w0 * 1.15, o = 16 * st.tu, tl = 26 * st.tu;
+    D.mun.setAttribute('d', `M${mx - w / 2} ${my} Q${mx} ${my + o * 2.2} ${mx + w / 2} ${my} Z`); D.mun.setAttribute('fill', '#5A2E14');
+    Object.entries({ cx: mx + 2, cy: my + o * 0.8 + tl * 0.5, rx: w * 0.27, ry: tl * 0.62 }).forEach(([k, v]) => D.tunga.setAttribute(k, v)); D.tunga.style.display = ''; }
+  else { D.tunga.style.display = 'none'; const o = st.mu * 26, le = 6 + st.gl * 10, w = w0 * (1 + 0.25 * st.mu);
+    D.mun.setAttribute('d', o > 1 ? `M${mx - w / 2} ${my} Q${mx} ${my + o * 1.6} ${mx + w / 2} ${my} Z` : `M${mx - w / 2} ${my - 3} Q${mx} ${my + le} ${mx + w / 2} ${my - 3}`);
+    D.mun.setAttribute('fill', o > 1 ? '#5A2E14' : 'none'); }
+  D.nos.innerHTML = st.nos > 0.01 ? `<ellipse cx="${mx - 2}" cy="${my - 62}" rx="${34 * st.nos}" ry="${20 * st.nos}" fill="#FFFDF6" stroke="#E9E2D0" stroke-width="3"/>` : '';
+  if (D.spenar) D.spenar.forEach((s, i) => s.g.setAttribute('transform', st.spene && st.spene[i] ? `translate(0 ${st.spene[i]})` : ''));
+}
+// Kons knän: lårbenet vrids kring höften och underbenet kring knät i stegets svingfas (s = A eller B ur ga, 0–1). Vridningarna
+// läggs utanför sträckningen (tr), så att benet inte skevas. Knät ligger 45 % ner på den synliga delen (magens underkant → hoven).
+// Framben: knät fram, hoven bakåt. Bakben: hasen bakåt, hoven fram. Står kon still (s = 0) ser benet ut precis som förut.
+const MAGE = { 'ben-1': 901, 'ben-2': 877, 'ben-3': 880, 'ben-4': 902 }, KNA_R = 42;   // magens underkant vid varje ben (mätt ur ko-body.png)
+function knan(D, d, tr, bx, lyft, s, fram, LB, sy) {
+  const { fy } = D, [vx, vy] = D.P[d].vridpunkt, K = D.kna[d];
+  const Y = py => LB + fy + sy * (py - lyft - fy), inv = Y => fy + (Y - LB - fy) / sy;
+  const pk = inv(lerp(MAGE[d], LB + fy + sy * (vy - fy), 0.45)), ph = inv(MAGE[d] - 30);   // knät och höften (bildens px, stående)
+  const H = [vx + bx, Y(ph)], Kp = [vx + bx, Y(pk)];
+  const a1 = (fram ? 14 : -12) * s, a2 = (fram ? -50 : 46) * s;
+  // klippen: rak skarv vid knät plus samma cirkel (r 40 efter sträckningen) i båda delarna
+  K.ro.setAttribute('height', pk); K.rn.setAttribute('y', pk);
+  for (const e of [K.eo, K.en, K.em]) for (const [k, v] of Object.entries({ cx: vx, cy: pk, rx: KNA_R, ry: KNA_R / sy })) e.setAttribute(k, v);
+  K.go.setAttribute('transform', `rotate(${a1} ${H[0]} ${H[1]}) ${tr}`);
+  K.gm.setAttribute('transform', `rotate(${a1} ${H[0]} ${H[1]}) rotate(${a2 / 2} ${Kp[0]} ${Kp[1]}) ${tr}`);
+  K.gn.setAttribute('transform', `rotate(${a1} ${H[0]} ${H[1]}) rotate(${a2} ${Kp[0]} ${Kp[1]}) ${tr}`);
+}
+// en punkt i djurets rigg (px) → bild, med samma kedja som ritaDjur (utan huvudets rörelse; mun/juver räknas för hand)
+function djurPunkt(D, x, [px, py], flip = 1, st = null) {
+  let X = px, Y = py;
+  if (st) { const HV = D.P.huvud.vridpunkt, a = st.hg * GR; Y += st.ned; const dx = X - HV[0], dy = Y - HV[1]; X = HV[0] + dx * Math.cos(a) - dy * Math.sin(a); Y = HV[1] + dx * Math.sin(a) + dy * Math.cos(a); }
+  return [x + flip * D.s * (X - D.fx), MARK + D.s * (Y - D.fy) - D.s * (st?.gupp || 0)];
+}
+
+// en punkt i ett elements egna koordinater → bild (hela kedjan av transformer)
+function pt(e, [x, y]) { const m = $('kam').getScreenCTM().inverse().multiply(e.getScreenCTM()), q = new DOMPoint(x, y).matrixTransform(m); return [q.x, q.y]; }
+
+// ---------- leoparden ----------
+let L, G, LEOS;
+const FOT = () => L.FOTTER || 922;
+function leoRita(x, y, f, p) { G.setAttribute('transform', `translate(${x} ${y}) scale(${LEOS}) translate(-512 ${-FOT()})`); L.rita(G, f, p);
+  for (const n of ['l', 'r']) G.querySelector('.byxben-' + n).setAttribute('transform', G.querySelector('.leg-' + n).getAttribute('transform') || ''); }
+// tassarnas mitt i bild: alla armbilder som syns, HAND-punkten genom bildens CTM
+function tassar() {
+  const ut = [], sm = $('kam').getScreenCTM().inverse();
+  for (const e of G.querySelectorAll('image')) {
+    const c = [...e.classList][0] || ''; if (!c.startsWith('arm-')) continue;
+    let syns = true; for (let n = e; n && n !== G; n = n.parentNode) { const cs = getComputedStyle(n); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.5 || n.getAttribute?.('opacity') === '0') syns = false; }
+    if (!syns) continue;
+    const h = L.HAND[c.includes('arm-r') ? 'r' : 'l'], m = sm.multiply(e.getScreenCTM()), q = new DOMPoint(h[0], h[1]).matrixTransform(m);
+    ut.push({ c, x: q.x, y: q.y });
+  }
+  return ut;
+}
+const A = () => L.ARMROR;
+const glad = () => L.blanda('neutral', 'glad', 0.6);
+const B = n => L.blanda('neutral', n, 1);
+
+// ---------- saker ----------
+function sakRita(e, n, x, y, o = {}) {   // x, y: fotpunkten (botten mitt); o.rot kring o.kring ([x, y] i bild), o.skala
+  const S = SAK[n], s = S.s * (o.skala || 1), w = S.w * s, h = S.h * s;
+  e.style.display = o.syns === false ? 'none' : '';
+  e.setAttribute('transform', (o.rot ? `rotate(${o.rot} ${o.kring[0]} ${o.kring[1]}) ` : '') + `translate(${x - w / 2} ${y - h}) scale(${s})`);
+}
+let HINK, SKAL, PALL, HO, LITEN, MJOLK, SKALMJOLK, STRALE, STRALE2, NOSDROPP;
+function hinkMjolk(x, y, niva, o = {}) {   // mjölken i hinken: en oval i öppningen och fyllnadens kant, niva 0–1
+  const S = SAK.hink, s = S.s, w = S.w * s, h = S.h * s;
+  if (niva < 0.02 || o.syns === false) { MJOLK.style.display = 'none'; return; }
+  MJOLK.style.display = '';
+  const topp = y - h * 0.58, rx = w * 0.36, ry = h * 0.035, yy = topp + (1 - niva) * h * 0.12;
+  MJOLK.setAttribute('transform', o.rot ? `rotate(${o.rot} ${o.kring[0]} ${o.kring[1]})` : '');
+  MJOLK.innerHTML = `<ellipse cx="${x}" cy="${yy}" rx="${rx * (0.9 + 0.1 * niva)}" ry="${ry}" fill="#FFFDF6" stroke="#E6E0D2" stroke-width="3"/>`;
+}
+function stråle(e, a, b, k, tjock = 7, bage = 0) {   // en vit stråle från a till b; k 0–1 hur långt den har nått
+  if (k <= 0.01) { e.style.display = 'none'; return; } e.style.display = '';
+  const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - bage, n = 24, pts = [];
+  for (let i = 0; i <= n * k; i++) { const u = i / n; pts.push([(1 - u) ** 2 * a[0] + 2 * u * (1 - u) * mx + u * u * b[0], (1 - u) ** 2 * a[1] + 2 * u * (1 - u) * my + u * u * b[1]]); }
+  e.setAttribute('d', 'M' + pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join(' L'));
+  e.setAttribute('stroke-width', tjock);
+}
+
+// ---------- tiderna och lägena ----------
+const KO_X = 900, LEO_PALL_X = 1240;   // del 1 och 5: kon och pallen (leopardens x räknas fram ur tassarna)
+let MJ;   // mjölkningens mått, räknas i bygg()
+
+async function bygg() {
+  L = await v2rigg('leoparden-lova');
+  G = L.figur(512, FOT(), 1, $('mitt'));
+  // Kläderna: byxbenens rör (x 380–486 och 555–656 under y 814) klipps ur överdelen och följer benen när hon sätter sig
+  // (Sanna 10/12). Rören börjar redan vid y 790 och ligger bakom kroppen, så deras övre kant alltid är gömd under byxornas kant.
+  const KL = '/assets/karaktarer/leoparden-lova/klader/lova-klader-lager.png', RO = { l: [380, 486], r: [555, 656] }, BX = 814;
+  const hal = ['l', 'r'].map(n => `M${RO[n][0]} ${BX} H${RO[n][1]} V1024 H${RO[n][0]} Z`).join(' ');
+  G.querySelector('.mage').insertAdjacentHTML('afterend', `<g class="klader"><clipPath id="kl-topp" clipPathUnits="userSpaceOnUse"><path clip-rule="evenodd" d="M0 0 H1024 V1024 H0 Z ${hal}"/></clipPath>
+    <image href="${KL}" width="1024" height="1024" clip-path="url(#kl-topp)"/></g>`);
+  G.querySelector('.kropp').insertAdjacentHTML('beforebegin', ['l', 'r'].map(n => `<g class="byxben-${n}"><clipPath id="bx-${n}" clipPathUnits="userSpaceOnUse">
+    <rect x="${RO[n][0]}" y="790" width="${RO[n][1] - RO[n][0]}" height="234"/></clipPath><image href="${KL}" width="1024" height="1024" clip-path="url(#bx-${n})"/></g>`).join(''));
+  LEOS = 0.335 * U / (FOT() - 104);
+  await djur('ko', 'ko-fyra/ko', 0.3, 'bak');
+  const q = new URLSearchParams(location.search); DJ.ko.ben = +(q.get('koben') ?? 125); DJ.ko.skala = +(q.get('koskala') ?? 1.45);   // större ko med längre ben (Sanna 10/12)
+  await sak('hink', 'mjolkhink/cut/mjolkhink.png', 0.1 * U)   // större (Sanna 10/12);
+  await sak('skal', 'skal-stor/cut/skal-stor.png', 0.08 * U);
+  await sak('pall', 'mjolkpall/cut/mjolkpall.png', 0.06 * U);
+  await sak('ho', 'hotuss/cut/hotuss.png', 0.05 * U);
+  PALL = el('image', { href: SAK.pall.url, width: SAK.pall.w, height: SAK.pall.h }, $('leobak'));
+  SKAL = el('image', { href: SAK.skal.url, width: SAK.skal.w, height: SAK.skal.h }, $('bak'));
+  SKALMJOLK = el('g', {}, $('bak'));
+  await djur('katt', 'katt-fyra/katt', 0.16, 'fram');   // mindre bredvid den större kon (Sanna 10/12)
+  await djur('ku1', 'kattunge-fyra/kattunge', 0.11, 'bak');
+  await djur('ku2', 'kattunge-gra-fyra/kattunge-gra', 0.11, 'fram');
+  await djur('ku3', 'kattunge-svartvit-fyra/kattunge-svartvit', 0.11, 'fram');
+  HINK = el('image', { href: SAK.hink.url, width: SAK.hink.w, height: SAK.hink.h }, $('fram'));
+  MJOLK = el('g', {}, $('fram'));
+  HO = el('image', { href: SAK.ho.url, width: SAK.ho.w, height: SAK.ho.h }, $('ov'));
+  const sv = { fill: 'none', stroke: '#FFFDF6', 'stroke-linecap': 'round', opacity: 0.95 };
+  STRALE = el('path', sv, $('ov')); STRALE2 = el('path', sv, $('ov'));
+  // mjölkningen: kon är större och har längre ben i 077 (Sanna 10/12), så juvret sitter högre. Leoparden sitter på pallen FRAMFÖR
+  // kon till höger om juvret med båda armarna åt vänster; armvinkeln och platsen räknas fram så att tassarna når spenarna.
+  // Armen ska synas snett ner mot juvret (−35°), inte rakt ner längs magen: tassens höjd räknas först, sedan får kons ben den
+  // längd som lägger spenarna där, och sist flyttas leoparden i sidled så att tassarna når dem.
+  const ko = DJ.ko, pallH = SAK.pall.h * SAK.pall.s, lyft = 0.25 * pallH / LEOS, A0 = -42;
+  const tass = (a, i) => { const [f, p] = mjolkPose(0, 1, 0, a); leoRita(1000, MARK, f, { ...p, golv: [lyft, lyft, 1] });
+    const ta = tassar(); window.TA = ta.map(q => q.c); const v = ta.filter(q => q.c === (i ? 'arm-l2' : 'arm-l')); return v.length ? [v[0].x, v[0].y] : null; };   // riktningsposen åt vänster: vänster arm och kopian av den högra (arm-l2)
+  // En tass mjölkar (vänster arm −35°, synlig snett ner); den andra (arm-l2, som riggen alltid lägger 57 px lägre) hålls bakom
+  // kroppen (−80°). Kons ben får den längd som lägger spenarnas överdel i tassens höjd, och leoparden flyttas i sidled dit.
+  const m = tass([A0, 0], 0);
+  const spene = () => { ritaDjur(ko, KO_X, stall(0, 0)); return ko.spenar.map(q => pt(q.g, [q.x, q.y - 22])); };
+  for (let i = 0; i < 3; i++) { const sp = spene(), dy = (sp[2][1] + sp[3][1]) / 2 - m[1]; ko.ben = Math.max(0, ko.ben + dy / (ko.s * (ko.skala || 1))); }
+  const sp = spene(), dx = (sp[2][0] + sp[3][0]) / 2 - m[0];
+  MJ = { x: 1000 + dx, a: [A0, 0], lyft, sp, koben: ko.ben };
+  window.MJ = MJ;
+}
+function mjolkPose(tl, k, r = 0, a = MJ?.a ?? [-35, -35]) {
+  let f = glad(), p = { ...L.POSE0 };
+  [f, p] = L.sattaSig(f, p, 9, 1.6);   // sitter (sattaSig färdig)
+  p = L.blandaPose(p, { ...p, rikt: -0.7 }, k);   // ansiktet mot juvret; bara vänster arm mjölkar, den högra vilar på sin sida
+  const sv = Math.sin(2 * PI * 2.2 * r), d = 4 * k * sv;
+  // tassarna drar om vartannat: armarna, en liten gungning i kroppen och huvudet som nickar lite i takten
+  p = { ...p, armar: [p.armar[0] + a[0] * k + 1.4 * d, p.armar[1] + a[1] * k],  luta: (p.luta || 0) - 3 * k + 1.2 * k * sv, boj: (p.boj || 0) - 5 * k,
+    sank: (p.sank || 0) + 3 * k * Math.abs(sv), nick: [0.5 * k * Math.abs(sv), 0.5 * k * Math.abs(sv)] };
+  f = { ...f, titt: [-10 * k, 10 * k] };
+  return [f, p];
+}
+
+window.render = t => {
+  t = ((t % T) + T) % T;
+  const del = DELAR.findIndex(([a, b]) => t >= a && t < b), [d0, , namn] = DELAR[Math.max(0, del)], tl = t - d0;
+  $('rubrik').textContent = namn;
+  // kameran: närmare på katterna (del 6) och på mjölkningen
+  const KAM = { 0: [1.15, 980, 560], 4: [1.05, 860, 540], 5: [2.4, 960, 730] }[del] || [1, 960, 540];
+  $('kam').setAttribute('transform', `translate(960 540) scale(${KAM[0]}) translate(${-KAM[1]} ${-KAM[2]})`);
+  const ko = DJ.ko, katt = DJ.katt;
+  // allt dolt först
+  for (const D of Object.values(DJ)) D.g.style.display = 'none';
+  for (const e of [HINK, MJOLK, SKAL, SKALMJOLK, PALL, HO, STRALE, STRALE2]) e.style.display = 'none';
+  $('bak').append(SKAL, SKALMJOLK); G.style.display = ''; $('mitt').appendChild(G);
+  let f = glad(), p = { ...L.POSE0 };
+  [f, p] = L.vila(f, p, t);
+
+  if (del === 0 || del === 4) {   // ---- 1 och 5: mjölka på pallen ----
+    const st = stall(t, 0.3); st.mu = 0.25 * Math.max(0, Math.sin(t * 2 * PI * 0.9)) * (tl > 2);   // kon tuggar lugnt
+    const k = del === 0 ? mjuk((tl - 2.2) / 0.5) : 1, r = del === 0 ? Math.max(0, tl - 2.6) : tl + 6;
+    const fas = Math.sin(2 * PI * 2.2 * r); st.spene = [0, 0, 5 * k * Math.max(0, fas), 5 * k * Math.max(0, -fas)];   // spenarna följer tassarna
+    if (del === 0) st.oron = st.oron.map(o => o - 10 * bump(2.6, 3.6, tl, 0.2));   // kon lyssnar när det börjar
+    ritaDjur(ko, KO_X, st);
+    const sittK = del === 0 ? mjuk((tl - 0.6) / 1.6) : 1;
+    sakRita(PALL, 'pall', MJ.x + 10, MARK + 4);
+    if (del === 0) {
+      [f, p] = tl < 0.6 ? [glad(), { ...L.POSE0 }] : L.sattaSig(glad(), { ...L.POSE0 }, tl - 0.6, 1.6);
+      if (tl > 2.2) [f, p] = mjolkPose(tl, k, r);
+      f = L.blanda(f, 'jatteglad', bump(4.5, 7.6, tl, 0.15));
+    } else [f, p] = mjolkPose(tl, 1, r);
+    p = { ...p, golv: [MJ.lyft * sittK, MJ.lyft * sittK, 1] };   // upp på pallen
+    let kast = 0;
+    if (del === 4) {   // 5: tredje strålen: tassarna lyfts lite (siktar), förvånad, blinkar, fnissar
+      kast = bump(1.0, 1.9, tl, 0.12); const chock = bump(1.9, 3.0, tl, 0.15), fniss = bump(3.0, 4.5, tl, 0.15);
+      p = { ...p, armar: [p.armar[0] + 8 * kast, p.armar[1] + 8 * kast] };
+      f = L.blanda(f, 'forvanad', chock); f = L.blanda(f, 'jatteglad', fniss);
+    }
+    leoRita(MJ.x, MARK, f, p);
+    // hinken till vänster om juvret (under magen, framför benen); mjölken stiger i tre steg
+    const sp = ko.spenar.map(q => pt(q.g, [q.x, q.y])), hx = (sp[2][0] + sp[3][0]) / 2 - 4, hH = SAK.hink.h * SAK.hink.s, hTopp = MARK + 4 - hH * 0.6;
+    const niva = del === 0 ? 0.3 * Math.min(3, Math.floor(kl((tl - 2.6) / 5.2) * 3.6)) : 0.75;
+    sakRita(HINK, 'hink', hx, MARK + 4); hinkMjolk(hx, MARK + 4, niva);
+    // strålarna: en spene i taget, varje gång tassen dras ner; en båge upp och in i hinken
+    if (k > 0.5 && !(del === 4 && tl > 0.9 && tl < 2.2)) {
+      stråle(STRALE, sp[2], [sp[2][0] - 4, hTopp + 14], kl(fas * 3), 6, 0);
+      stråle(STRALE2, sp[3], [sp[3][0] - 8, hTopp + 14], kl(-fas * 3), 6, 0);
+    }
+    if (del === 4) {   // katten sitter under kons hals, strax till vänster om hinken, vänd mot juvret med öppen mun; strålen i en kort båge till munnen
+      const ks = stall(t, 1.1); ks.sitt = 1; ks.ox = 1; ks.oy = 0.5;
+      ks.mu = tl < 2.0 ? 0.9 * mjuk((tl - 0.2) / 0.4) : 0; ks.tu = 0.9 * bump(2.4, 3.6, tl, 0.15) * (0.6 + 0.4 * Math.sin(tl * 18));
+      if (tl > 1.95 && tl < 2.15) ks.bl = 0.1; ks.gl = bump(3.4, 4.6, tl, 0.3);
+      ks.sitt = 1; ritaDjur(katt, 0, ks, -1); const m0 = pt(katt.hg, [katt.MUN[0], katt.MUN[1]]), kx = sp[0][0] - 150 - m0[0];
+      ritaDjur(katt, kx, ks, -1);
+      const mun = pt(katt.hg, [katt.MUN[0], katt.MUN[1] + 10]), ka = kl((tl - 1.05) / 0.5);
+      if (tl > 1.0 && tl < 2.1) { stråle(STRALE, sp[2], mun, ka, 7, 45); STRALE2.style.display = 'none'; }
+    }
+  }
+  else if (del === 1) {   // ---- 2: huka, ställa ner och ta upp hinken (vänster tass) ----
+    // Kroppen böjer sig fram (boj, luta), sjunker (sank, strack) och armen går rakt ner; hinken följer tassen tills den står på
+    // marken, där den stannar. Samma böjning på väg upp, så tassen kommer tillbaka till handtaget.
+    const X = 960, b1 = bump(0.4, 2.2, tl, 0.7), b2 = bump(2.4, 4.2, tl, 0.7), b = Math.max(b1, b2);
+    const har = tl < 1.3 || tl > 3.3;
+    [f, p] = A().bara(f, p, 1, { hand: 0 });
+    p = { ...p, luta: (p.luta || 0) - 9 * b, boj: (p.boj || 0) - 16 * b, strack: (p.strack || 0) - 0.14 * b, bred: (p.bred || 0) + 0.07 * b, sank: (p.sank || 0) + 34 * b,
+      ben: [(p.ben?.[0] || 0) + 8 * b, (p.ben?.[1] || 0) + 8 * b], oron: [(p.oron?.[0] || 0) + 6 * b, (p.oron?.[1] || 0) + 6 * b] };
+    [f, p] = A().satt(f, p, 0, -82, b);   // armen rakt ner mot marken
+    p = { ...p, hall: [1, p.hall?.[1] || 0] };
+    f = { ...f, titt: [-8 * b, 12 * b] }; if (!har) f = L.blanda(f, 'glad', 0.5);
+    leoRita(X, MARK, f, p);
+    const ta = tassar().filter(q => q.c.startsWith('arm-l')).sort((a, b) => a.x - b.x)[0], hH = SAK.hink.h * SAK.hink.s;
+    const hy = Math.min(MARK + 4, ta.y + hH * 0.93);
+    if (har || !window.HINK_STAR) { if (hy >= MARK + 4) window.HINK_STAR = ta.x; }
+    const hx = har ? ta.x : window.HINK_STAR;
+    sakRita(HINK, 'hink', hx, har ? hy : MARK + 4); hinkMjolk(hx, hy, 0);
+  }
+  else if (del === 2) {   // ---- 3: bära den fulla hinken (tung: lutar mot hinken, långsamma steg) ----
+    const u = kl((tl - 0.3) / 3.4), X = lerp(1350, 650, mjuk(u)), ga_ = u > 0 && u < 1;
+    if (ga_) { const [f2, p2] = L.steg(tl * 0.85, 1.0, -1); f = f2; p = { ...p, ...p2 }; }
+    [f, p] = A().bara(f, p, 1, { hand: 0 });
+    const tung = 1;
+    p = { ...p, luta: (p.luta || 0) + 4 * tung, boj: (p.boj || 0) - 3 * tung, armar: [p.armar[0] - 8, p.armar[1] + 18] };
+    f = L.blanda(f, 'nyfiken', 0.3);
+    leoRita(X, MARK, f, p);
+    const ta = tassar().filter(q => q.c.startsWith('arm-l')).sort((a, b) => a.x - b.x)[0] || { x: X - 150, y: MARK - 300 };
+    const sving = 5 * Math.sin(tl * 2 * PI * 0.9) * (ga_ ? 1 : 0.3);
+    const hH = SAK.hink.h * SAK.hink.s;
+    sakRita(HINK, 'hink', ta.x, ta.y - 6 + hH * 0.92, { rot: sving, kring: [ta.x, ta.y] });
+    hinkMjolk(ta.x, ta.y - 6 + hH * 0.92, 0.85, { rot: sving, kring: [ta.x, ta.y] });
+  }
+  else if (del === 3) {   // ---- 4: hälla i skålen: hinken hänger i handtaget i vänster tass, armen lyfts (ansats), hinken lutas runt tassen ----
+    // En tass håller handtaget hela tiden, så hinken svävar aldrig fritt; armen är rak och rör sig bara från axeln.
+    const X = 1080, skalX = window.SKAL_X || 0;
+    const lyft = 0.65 + 0.35 * mjuk((tl - 0.3) / 0.9) * (1 - mjuk((tl - 4.0) / 0.7)), ans = bump(1.15, 1.55, tl, 0.15),   // börjar lite lyft: hinken går fri från skålens kant
+    luta = mjuk((tl - 1.5) / 0.8) * (1 - mjuk((tl - 3.4) / 0.6));
+    [f, p] = A().bara(f, p, 1, { hand: 0 });
+    const h0 = A().geo('l').vila + L.NEUTRAL.armar[0] + (L.HAND.bara ?? 10);
+    [f, p] = A().satt(f, p, 0, lerp(h0, 8, lyft) - 6 * ans, 1);
+    p = { ...p, hall: [1, 0], luta: (p.luta || 0) + 2 * lyft - 2 * luta, boj: (p.boj || 0) - 3 * luta, sank: (p.sank || 0) + 6 * ans };
+    f = { ...f, titt: [-11 * lyft, 8 * lyft] }; f = L.blanda(f, 'jatteglad', bump(2.6, 4.5, tl, 0.15));
+    leoRita(X, MARK, f, p);
+    const ta = tassar().filter(q => q.c.startsWith('arm-l')).sort((a, b) => a.x - b.x)[0], hH = SAK.hink.h * SAK.hink.s, hW = SAK.hink.w * SAK.hink.s;
+    const fot = [ta.x, ta.y - 4 + hH * 0.93], kring = [ta.x, ta.y], rot = -72 * luta;
+    const vinkel = rot * GR, rp = ([x, y]) => [kring[0] + (x - kring[0]) * Math.cos(vinkel) - (y - kring[1]) * Math.sin(vinkel), kring[1] + (x - kring[0]) * Math.sin(vinkel) + (y - kring[1]) * Math.cos(vinkel)];
+    const pip = rp([fot[0] - hW * 0.36, fot[1] - hH * 0.6]);
+    if (!window.SKAL_X && luta > 0.99) window.SKAL_X = pip[0] - 10;   // skålen under pipen (räknas första gången)
+    const sx = window.SKAL_X || pip[0] - 10;
+    sakRita(SKAL, 'skal', sx, MARK + 4);
+    sakRita(HINK, 'hink', fot[0], fot[1], { rot, kring });
+    hinkMjolk(fot[0], fot[1], 0.85 - 0.6 * kl((tl - 2.0) / 1.4), { rot, kring });
+    const fl = kl((tl - 1.95) / 0.25) * (1 - kl((tl - 3.4) / 0.25));
+    stråle(STRALE, pip, [sx + 6, MARK - SAK.skal.h * SAK.skal.s * 0.5], fl, 14 * fl + 2, 0);
+    skalMjolk(sx, 0.85 * kl((tl - 2.1) / 1.4));
+  }
+  else if (del === 5) {   // ---- 6: katterna dricker ur skålen ----
+    // Sanna 10/12 "improve kittens drinking from bowl": huvudet sänks ner till mjölken och lutar mot skålen, ögonen tittar ner i den,
+    // sedan lappar de i takt: tungan ut kort, huvudet nickar lätt, öronen följer med och en ring sprids i mjölken vid varje slick.
+    // Var sin takt och start, så att de aldrig rör sig i samma fas. Skålen bakom: huvudena framför (Sanna 10/12), högst två vid skålen.
+    const X = 960, S = SAK.skal, sw = S.w * S.s, mjolkY = MARK + 4 - S.h * S.s * 0.73;
+    sakRita(SKAL, 'skal', X, MARK + 4); skalMjolk(X, 0.8 - 0.3 * kl((tl - 1) / 3.5));
+    G.style.display = 'none';
+    // [djur, munnens plats (andel av skålens bredd från mitten), hållet (−1 åt höger), start (s), lapp per s, upp (s), blundar [från, till], örat rycker (s)]
+    const plats = [['ku3', -0.42, -1, 0.0, 2.1, 3.3, [1.15, 2.0], 1.9], ['ku2', 0.42, 1, 0.45, 2.45, 4.2, [2.2, 3.3], 3.0]];
+    let ringar = '';
+    for (const [n, mx, fl, st0, hz, upp, [b0, b1], ryck] of plats) {
+      const D = DJ[n], st = stall(t, st0 * 4), ner = mjuk((tl - 0.3 - st0) / 0.5) * (1 - mjuk((tl - upp) / 0.35));
+      const lt = (tl - 0.8 - st0) * hz, fi = ((lt % 1) + 1) % 1, dricker = lt > 0 && tl < upp - 0.1 ? 1 : 0;
+      const nick = dricker * Math.max(0, Math.sin(2 * PI * fi)), tunga = dricker * (fi > 0.12 && fi < 0.5 ? Math.sin(PI * (fi - 0.12) / 0.38) : 0);
+      // mät munnen stående, flytta djuret så att munnen hamnar över skålen och sänk huvudet till mjölken
+      ritaDjur(D, 0, st, fl); const m0 = pt(D.hg, [D.MUN[0], D.MUN[1]]);
+      const x = X + mx * sw - m0[0], ned = (mjolkY + 12 - m0[1]) / D.s;
+      st.ned += ned * ner + 7 * nick; st.hg += -12 * ner - 3 * nick; st.tu = 0.75 * tunga;
+      st.ox = -0.9 * ner; st.oy = 1.6 * ner;   // tittar ner i skålen
+      st.oron = st.oron.map((o, i) => o + 4 * nick + (i === 0 ? 9 : 0) * bump(ryck, ryck + 0.35, tl, 0.08) * Math.sin(2 * PI * 6 * (tl - ryck)));
+      st.svans += 10 * ner * Math.sin((tl - st0) * 2 * PI * 0.7);
+      const blund = bump(b0, b1, tl, 0.15); st.bl = Math.min(st.bl, 1 - 0.9 * blund);   // nöjd: blundar helt en stund (0,15 s in och ut)
+      if (n === 'ku3') { st.nos = mjuk((tl - 3.4) / 0.2); const ch = bump(3.6, 4.6, tl, 0.12); st.oy = -2 * ch; if (tl > 4.0 && tl < 4.15) st.bl = 0.1; st.gl = bump(4.3, 5, tl, 0.2); st.tu = Math.max(st.tu, 0.8 * bump(4.2, 4.9, tl, 0.1)); }
+      if (n === 'ku2') { st.nos = mjuk((tl - 4.3) / 0.2); st.gl = bump(4.45, 5.2, tl, 0.2); st.tu = Math.max(st.tu, 0.7 * bump(4.6, 5.0, tl, 0.1)); }
+      ritaDjur(D, x, st, fl);
+      // ringen i mjölken: börjar när tungan når mjölken och sprids framför munnen (mot skålens mitt)
+      const ald = (((lt - 0.3) % 1) + 1) % 1 / hz;
+      if (dricker && lt > 0.3 && ald < 0.6) { const rx = 8 + 55 * ald, o = 0.6 * (1 - ald / 0.6);
+        ringar += `<ellipse cx="${X + mx * sw * 0.55}" cy="${mjolkY}" rx="${rx}" ry="${rx * 0.28}" fill="none" stroke="#E2D9C4" stroke-width="2.5" opacity="${o.toFixed(2)}"/>`; }
+    }
+    SKALMJOLK.insertAdjacentHTML('beforeend', ringar);
+  }
+  else if (del === 6) {   // ---- 7: kon går iväg två steg (vänd åt höger), vänder, kommer tillbaka och äter hö ur tassen ----
+    const st0 = stall(t, 0.2), u1 = kl((tl - 0.3) / 1.6), u2 = kl((tl - 2.4) / 1.4);
+    // slutplatsen: där kons mun hamnar vid tassens högsta räckvidd åt höger (räknas en gång)
+    if (!window.KO7) { const LX0 = 620, iR = ([x, y]) => [512 + (x - LX0) / LEOS, FOT() + (y - MARK) / LEOS];
+      ritaDjur(ko, 1000, stall(0, 0.2), 1); const mu = pt(ko.hg, [ko.MUN[0], ko.MUN[1]]);
+      const [fa, pa] = A().peka(glad(), { ...L.POSE0 }, iR([mu[0] + 400, mu[1] + 20]), 1, { hand: 1 }); leoRita(LX0, MARK, fa, pa);
+      const tp = tassar().filter(q => q.c.startsWith('arm-r')).sort((a, b) => b.x - a.x)[0]; window.KO7 = 1000 + (tp.x + 55) - mu[0]; window.HO7 = [tp.x, tp.y]; }
+    const XS = window.KO7 + 190, X = XS + 140 * mjuk(u1) - 330 * mjuk(u2), flip = tl < 2.2 ? -1 : 1;
+    let st = u1 > 0 && u1 < 1 ? ga(st0, u1, 2) : u2 > 0 && u2 < 1 ? ga(st0, u2, 2) : st0;
+    const ner = mjuk((tl - 3.9) / 0.4) * (1 - mjuk((tl - 5.6) / 0.3)), tugg = Math.max(0, Math.sin((tl - 4.2) * 2 * PI * 1.3)) * (tl > 4.2 && tl < 5.6);
+    st.ned += 45 * ner; st.hg -= 6 * ner; st.mu = 0.5 * tugg; st.svans += 14 * Math.sin(tl * 5) * kl((tl - 4) / 0.4);
+    if (tl > 4.2) st.bl = Math.min(st.bl, 1 - 0.7 * bump(4.8, 5.1, tl, 0.1));
+    ritaDjur(ko, X, st, flip);
+    const LX = 620, iRigg = ([x, y]) => [512 + (x - LX) / LEOS, FOT() + (y - MARK) / LEOS];
+    const k = mjuk((tl - 2.2) / 0.5) * (1 - mjuk((tl - 5.6) / 0.35));
+    const mu = pt(ko.hg, [ko.MUN[0], ko.MUN[1]]), ut = [mu[0] + 400, mu[1] + 20];   // samma riktning som när slutplatsen räknades
+    [f, p] = A().peka(f, p, iRigg(ut), k, { hand: 1 });
+    f = L.blanda(f, 'forvanad', bump(0.5, 2.2, tl, 0.3)); f = L.blanda(f, 'jatteglad', bump(4.3, 5.9, tl, 0.15));
+    leoRita(LX, MARK, f, p);
+    const ta = tassar().filter(q => q.c.startsWith('arm-r')).sort((a, b) => b.x - a.x)[0];
+    if (k > 0.05 && ta) { const kvar = 1 - 0.6 * kl((tl - 4.2) / 1.4); sakRita(HO, 'ho', ta.x + 18, ta.y + 22, { skala: kvar }); }
+  }
+};
+function skalMjolk(x, niva, dy = 0) {
+  if (niva < 0.02) { SKALMJOLK.innerHTML = ''; SKALMJOLK.style.display = 'none'; return; }
+  SKALMJOLK.style.display = '';
+  const S = SAK.skal, w = S.w * S.s, h = S.h * S.s, y = MARK + 4 + dy - h * 0.73 + (1 - niva) * h * 0.08;
+  SKALMJOLK.innerHTML = `<ellipse cx="${x}" cy="${y}" rx="${w * 0.33 * (0.85 + 0.15 * niva)}" ry="${h * 0.08}" fill="#FFFDF6" stroke="#E6E0D2" stroke-width="3"/>`;
+}
+bygg().then(() => { window.render(19.4); window.render(0); window.klar = true; })   // 19,4: hällningens topp ger skålens plats (SKAL_X).catch(e => { document.title = 'FEL ' + e.message + ' ' + JSON.stringify(window.TA); console.error(e); });
+</script></body></html>

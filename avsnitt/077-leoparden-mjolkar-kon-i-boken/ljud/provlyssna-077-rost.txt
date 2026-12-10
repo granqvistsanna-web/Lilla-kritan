@@ -1,0 +1,45 @@
+  0.0 s  01-en-bok
+  1.8 s  02-rod-lada
+  4.6 s  03-hej-leoparden
+  9.0 s  04-hej-katten
+ 11.6 s  05-skalen-ar-tom
+ 14.3 s  06-vill-du-ha-mjolk
+ 17.3 s  07-mjolk-av-kon
+ 21.7 s  08-kritan-ritar
+ 24.6 s  09-vad-blir-det
+ 26.4 s  10-en-hink
+ 29.5 s  11-tack-kritan
+ 31.2 s  12-ga-till-kon
+ 33.3 s  13-stor-hage
+ 36.2 s  14-hej-kon
+ 38.7 s  15-fa-mjolk
+ 41.0 s  16-kon-gick
+ 43.6 s  17-ata-forst
+ 45.9 s  18-har-far-du-ho
+ 48.0 s  19-kon-ater-ho
+ 50.9 s  20-star-still
+ 53.0 s  21-sch-sch-mjolk
+ 55.5 s  22-katten-fick
+ 58.3 s  23-hinken-full
+ 60.8 s  24-tack-kon
+ 62.5 s  25-vad-tungt
+ 64.6 s  26-tillbaka-ladan
+ 66.9 s  27-hor-du
+ 68.3 s  28-vem-piper
+ 70.8 s  29-kattungarna
+ 72.6 s  30-hej-kattungarna
+ 74.8 s  31-ocksa-mjolk
+ 76.9 s  32-for-liten
+ 79.6 s  33-nagot-runt
+ 82.9 s  34-stor-skal
+ 85.9 s  35-haller-mjolk
+ 88.4 s  36-fyra-katter
+ 92.9 s  37-slurp-slurp
+ 95.1 s  38-mjolk-pa-nosen
+ 97.7 s  39-kon-kom-ocksa
+100.3 s  40-fin-sommardag
+103.2 s  41-da-sager-vi-hej-da
+105.1 s  42-hej-da-hinken
+106.8 s  43-hej-da-kon
+108.5 s  44-hej-da-katterna
+111.6 s  45-hej-da-leoparden

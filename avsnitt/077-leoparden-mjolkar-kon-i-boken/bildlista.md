@@ -6,10 +6,12 @@ Bilderna görs i Flow (Nano Banana, 0 krediter), fyra tagningar per sak i `asset
 
 | # | Vad | Hamnar i | Status |
 |---|---|---|---|
-| 1 | **Mjölkhinken** (kritans teckning 1, pärmens siluett) | `assets/rekvisita/mjolkhink/`, `rekvisita/mjolkhink.md`, kontur med `verktyg/kontur.py` (kontur + handtag + två ringar) | ⏳ |
-| 2 | **Den stora skålen** (kritans teckning 2) | `assets/rekvisita/skal-stor/`, `rekvisita/skal-stor.md`, kontur (oval + kant + fisken) | ⏳ |
-| 3 | **Mjölkpallen**, en låg pall med tre ben som leoparden hukar på. **Förslag** att välja mot den befintliga trappallen `pall-tunn.png`, som har två steg och passar sämre vid en ko | `assets/rekvisita/mjolkpall/` eller `assets/rekvisita/pall/cut/pall-tunn.png` | ⏳ Sanna väljer |
+| 1 | **Mjölkhinken** (kritans teckning 1, pärmens siluett) | `assets/rekvisita/mjolkhink/`, `rekvisita/mjolkhink.md`, kontur med `verktyg/kontur.py` (kontur + handtag + två ringar) | ✅ tagning 3 (Sanna 2026-12-10). `cut/mjolkhink.png`, kant 19 px, kontur med 4 detaljstreck (`grind2/mjolkhink-kontur.jpg`), pärmen `grind2/parm-siluett.jpg` |
+| 2 | **Den stora skålen** (kritans teckning 2) | `assets/rekvisita/skal-stor/`, `rekvisita/skal-stor.md`, kontur (oval + kant + fisken) | ✅ tagning 2 (Sanna 2026-12-10). `cut/skal-stor.png`, kant 14 px, kontur med 3 detaljstreck (`grind2/skal-stor-kontur.jpg`) |
+| 3 | **Mjölkpallen**, en låg pall med tre ben som leoparden hukar på. **Förslag** att välja mot den befintliga trappallen `pall-tunn.png`, som har två steg och passar sämre vid en ko | `assets/rekvisita/mjolkpall/` eller `assets/rekvisita/pall/cut/pall-tunn.png` | ✅ tagning 1 (Sanna 2026-12-10), i stället för trappallen. `cut/mjolkpall.png`, kant 15 px |
 | 4 | Juvret, mjölkstrålen, mjölken i hinken och skålen, mjölkfläcken på nosen, kattens lilla skål | kod (`skalBild()` ur 076) | i grind 6 |
+
+Alla tagningar sida vid sida, med den nuvarande trappallen längst till höger: [`grind2/jamforelse.jpg`](grind2/jamforelse.jpg). Flow-jobbet: `~/flow-mcp-out/lk-077-mjolk/`.
 
 ## Prompterna
 

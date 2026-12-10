@@ -1,0 +1,45 @@
+01-en-bok  [warm] En bok!
+02-rod-lada  [happy] Titta, en röd lada!
+03-hej-leoparden  [happy] Titta, där är leoparden! Hej, leoparden! Hej, hej!
+04-hej-katten  [happy] En katt! Hej, katten!
+05-skalen-ar-tom  [surprised] Oj! Skålen är tom.
+06-vill-du-ha-mjolk  [curious] Är du hungrig, katten? Vill du ha mjölk?
+07-mjolk-av-kon  [curious] Mjölk får vi av kon. Men vad ska vi ha mjölken i?
+08-kritan-ritar  [warm] Titta, kritan ritar något.
+09-vad-blir-det  [curious] Vad blir det nu?
+10-en-hink  [happy] En hink! Varsågod, leoparden.
+11-tack-kritan  [happy] Tack, kritan!
+12-ga-till-kon  [happy] Kom, vi går till kon!
+13-stor-hage  [happy] Titta, en stor hage!
+14-hej-kon  [happy] En ko! Hej, kon!
+15-fa-mjolk  [curious] Kan vi få lite mjölk, kon?
+16-kon-gick  [surprised] Oj! Kon gick iväg.
+17-ata-forst  [playful] Kon vill äta först!
+18-har-far-du-ho  [warm] Här får du hö, kon.
+19-kon-ater-ho  [warm] Kon äter hö. Mm-mm!
+20-star-still  [warm] Nu står kon still.
+21-sch-sch-mjolk  [playful] Sch, sch … mjölk!
+22-katten-fick  [surprised] Oj! Katten fick också mjölk!
+23-hinken-full  [happy] Titta, hinken är full!
+24-tack-kon  [warm] Tack, kon!
+25-vad-tungt  [playful] Oj, vad tungt!
+26-tillbaka-ladan  [happy] Nu går vi tillbaka till ladan.
+27-hor-du  [curious] Hör du?
+28-vem-piper  [curious] Vem är det som piper?
+29-kattungarna  [happy] Kattungarna!
+30-hej-kattungarna  [happy] Hej, kattungarna!
+31-ocksa-mjolk  [curious] Vill ni också ha mjölk?
+32-for-liten  [surprised] Oj! Skålen är för liten.
+33-nagot-runt  [curious] Kritan ritar något runt. Vad blir det?
+34-stor-skal  [happy] En stor skål! Varsågod!
+35-haller-mjolk  [warm] Leoparden häller i mjölken.
+36-fyra-katter  [happy] En, två, tre, fyra. Fyra katter!
+37-slurp-slurp  [playful] Slurp, slurp!
+38-mjolk-pa-nosen  [surprised] Oj! Mjölk på nosen!
+39-kon-kom-ocksa  [happy] Titta, kon kom också!
+40-fin-sommardag  [warm] Åh, vilken fin sommardag!
+41-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+42-hej-da-hinken  [warm] Hej då, hinken!
+43-hej-da-kon  [warm] Hej då, kon!
+44-hej-da-katterna  [warm] Hej då, katten! Hej då, kattungarna!
+45-hej-da-leoparden  [happy] Och hej då, leoparden! Vi ses!

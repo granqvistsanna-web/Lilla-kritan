@@ -1,0 +1,7 @@
+  0.0 s  mjolk-hink-1
+  3.7 s  mjolk-hink-2
+  7.4 s  mjolk-hink-3
+ 11.1 s  mjolk-hink-4
+ 14.3 s  glugg-1
+ 19.0 s  glugg-2
+ 22.7 s  glugg-3
