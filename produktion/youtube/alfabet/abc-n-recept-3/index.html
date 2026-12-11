@@ -200,8 +200,12 @@ const kistaKant = el('line', { x1: KX0 + 18 * KQ, x2: KX0 + 713 * KQ, y1: KANT -
 // Engelska: fågelboet (rekvisita/fagelbo, färgytan x 21–868, y 20–580) poppar fram på nyckelpigans platta framför hennes nedre halva, så att huvudet
 // syns över kanten (som G:s paket, men nyckelpigan syns). I plattans mått: 470 brett, nederkanten 290 (fötterna står på 250).
 let REDE_T = 1e9;
-const rede = el('g', { style: 'display:none' }, sakerG);
-if (EN) await bildEl('fagelbo/cut/fagelbo', 888, 599, `translate(-235 ${290 - 560 * 470 / 847}) scale(${470 / 847}) translate(-21 -20)`, el('g', { filter: 'url(#boil)' }, rede));
+// I boet (Sanna 2026-12-11, 3:29: INUTI boet, inte bakom): hela boet bakom henne, framkanten (fagelbo-fram.png, samma ruta) framför, som i 073.
+const rede = el('g', { style: 'display:none' }, sakerG), redeFram = el('g', { style: 'display:none' }, sakerG);
+const REDE_B = 560, REDE_M = `translate(${-REDE_B / 2} ${300 - 560 * REDE_B / 847}) scale(${REDE_B / 847}) translate(-21 -20)`;   // 470 → 560 brett (3:27: större bo runt henne)
+if (EN) { kompis.o.before(rede); kompis.o.after(redeFram);
+  await bildEl('fagelbo/cut/fagelbo', 888, 599, REDE_M, el('g', { filter: 'url(#boil)' }, rede));
+  await bildEl('fagelbo/cut/fagelbo-fram', 888, 599, REDE_M, el('g', { filter: 'url(#boil)' }, redeFram)); }
 const kistaSkugga = el('ellipse',{ fill: 'url(#sakskugga-g)', rx: 300, ry: 46, cy: GOLVF0 - 4 }, document.getElementById('sakskuggor'));
 // lägen (scenens px; nallens och nyckelns y är teckningens ankare, nederkanten 250 · skalan under)
 const KOMPIS = [520, 700, 0.95], LYFT_P = [578, 700, 0.95], BAKAT_P = [380, 700, 0.95], KRAM_P = [440, 700, 0.95];   // nyckelpigans fötter på 939
@@ -409,7 +413,7 @@ function gissning(s, levande, vanta, livSek, rit = RITA, nara = [rit[0], 640, 1.
   // "X, x, ord!" (s.kort) sägs inte längre: lät konstigt (Sanna 2026-12-06)
   s.levande.push([u + 0.2, vanta, u + 1.5]);
   s === kompis ? fxf(u + 0.4, BRUM(1), 0.9, { langd: 1.4, fade: 0.3 }) : latFx(s, u + 0.4, 1.1);   // och låter
-  u = eTon(u + 1.6, 'x-ja') + 0.1;   // C: ja! sedan jublar saken och Malin säger att ordet börjar på C
+  u = EN ? u + 1.0 : eTon(u + 1.6, 'x-ja') + 0.1;   // engelska: inget "En! En!" (ladybug och key börjar inte på N, Sanna 2026-12-11, 0:38). C: ja! sedan jublar saken och Malin säger att ordet börjar på C
   fx(u + 0.1, 'jippi', 0.5);
   s.R ? s.levande.push([u + 0.1, 'hoppa']) : s.hopp.push(u + 0.1);
   t = sag(u + 0.6, s.berom);   // märket i hörnet säger sitt ljud efter varje ord (ABC-b3, Sanna 2026-11-22: fler bokstavsljud genom filmen)
@@ -1292,8 +1296,9 @@ function rita(t) {
       let rv = t >= REDE_T && L[s.ki].syns;
       if (rv) { const [a, b, c, d, e, f] = framsida(s.ki), [, cy, h] = s.platta, q = BILDHOJD / h, k = inUt(clamp((t - REDE_T) / 0.25)) * (1 + 0.12 * bage(clamp((t - REDE_T) / 0.45)));
         rv = a * d - b * c >= 0;
-        rede.setAttribute('transform', `matrix(${[a * q, b * q, c * q, d * q, e - c * q * cy, f - d * q * cy].map(v => v.toFixed(4)).join(' ')}) translate(0 250) scale(${k.toFixed(4)}) translate(0 -250)`); }
-      rede.style.display = rv ? '' : 'none';
+        const m = `matrix(${[a * q, b * q, c * q, d * q, e - c * q * cy, f - d * q * cy].map(v => v.toFixed(4)).join(' ')}) translate(0 250) scale(${k.toFixed(4)}) translate(0 -250)`;
+        rede.setAttribute('transform', m); redeFram.setAttribute('transform', m); }
+      rede.style.display = redeFram.style.display = rv ? '' : 'none';
     }
     s.bak = false;
     // På svaret fylls den riktiga bilden i inifrån (en rund mask som växer, ritintrots sätt), och konturen tonar bort.
