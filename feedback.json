@@ -20829,5 +20829,35 @@
   "at": 1796901769809,
   "render": "2026-12-10 07:30 (förhandsvisning 14: fix 14 (fjärilen flyger förbi, korgen gupper med stegen, Men vad ska vi leka med?, droppar, åsnans i-a, hunden skuttar in, åsnan ut ur stallet, moroten lägre, djurens gång))",
   "fixedAt": 1796968987851
+ },
+ "pl6lchw6hqmxcxln1k": {
+  "ep": "ABC-n3-en",
+  "time": "3:27",
+  "sec": 207,
+  "tags": [],
+  "note": "imporve lady bug + nest",
+  "fixed": false,
+  "at": 1796627458280,
+  "render": "2026-12-07 06:11 (ABC N engelska (förhandsvisning --snabb, 4:38): nest, nut, necklace, bilen udda. Nyckelpigan och nyckeln räknas inte; halsbandet (ny Flow-bild, nr 1) och nöten kommer upp ur kistan, nyckelpigan gömmer sig i ett fågelbo på sin kloss.)"
+ },
+ "nejc4rr7bqmxcxm5bl": {
+  "ep": "ABC-n3-en",
+  "time": "3:29",
+  "sec": 209,
+  "tags": [],
+  "note": "lady bug should be INSIDE est not behind nest",
+  "fixed": false,
+  "at": 1796627481969,
+  "render": "2026-12-07 06:11 (ABC N engelska (förhandsvisning --snabb, 4:38): nest, nut, necklace, bilen udda. Nyckelpigan och nyckeln räknas inte; halsbandet (ny Flow-bild, nr 1) och nöten kommer upp ur kistan, nyckelpigan gömmer sig i ett fågelbo på sin kloss.)"
+ },
+ "7ub3ika4s8mxilwvmz": {
+  "ep": "ABC-n3-en",
+  "time": "0:38",
+  "sec": 38,
+  "tags": [],
+  "note": "lady bug dont start with n",
+  "fixed": false,
+  "at": 1796970624299,
+  "render": "2026-12-07 06:11 (ABC N engelska (förhandsvisning --snabb, 4:38): nest, nut, necklace, bilen udda. Nyckelpigan och nyckeln räknas inte; halsbandet (ny Flow-bild, nr 1) och nöten kommer upp ur kistan, nyckelpigan gömmer sig i ett fågelbo på sin kloss.)"
  }
 }
