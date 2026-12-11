@@ -7465,11 +7465,11 @@
   "youtube": "https://youtu.be/3Z_8BPFWIQg"
  },
  "072": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/072-1206-0933.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/072-1212-0006.mp4",
   "duration": 203.5,
-  "rendered": "2026-12-06 09:34 (Spåret fixat: ringen är en ljus linje med tunn mjukt blå kant i alla vinklar (förut mörkblått band i de låga bilderna rad 34–42). Förhandsvisning (--snabb), 3:24.)",
-  "file": "avsnitt/072-kaninen-och-isen-i-boken/film/avsnitt-072-snabb.mp4",
-  "status": "schemalagd",
+  "rendered": "2026-12-12 00:06 (Nytt ljus från uppslag.js (mjuka skuggor, skärpan följer kaninen); vinter, så inga molnskuggor eller dis)",
+  "file": "avsnitt/072-kaninen-och-isen-i-boken/film/forhandsvisning-072-ljus.mp4",
+  "status": "granska",
   "name": "072 Kaninen och isen i boken",
   "approved": 1796674682618,
   "publish": "2026-12-17 12:00",
