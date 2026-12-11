@@ -20781,9 +20781,10 @@
   "sec": 89,
   "tags": [],
   "note": "some flicker to the lucka flashing black",
-  "fixed": false,
+  "fixed": true,
   "at": 1796885444151,
-  "render": "2026-12-10 07:30 (förhandsvisning 14: fix 14 (fjärilen flyger förbi, korgen gupper med stegen, Men vad ska vi leka med?, droppar, åsnans i-a, hunden skuttar in, åsnan ut ur stallet, moroten lägre, djurens gång))"
+  "render": "2026-12-10 07:30 (förhandsvisning 14: fix 14 (fjärilen flyger förbi, korgen gupper med stegen, Men vad ska vi leka med?, droppar, åsnans i-a, hunden skuttar in, åsnan ut ur stallet, moroten lägre, djurens gång))",
+  "fixedAt": 1796968987851
  },
  "jvl7zqxk2zmxh77hi4": {
   "ep": "076",
@@ -20791,9 +20792,10 @@
   "sec": 150,
   "tags": [],
   "note": "gave mama cat sit",
-  "fixed": false,
+  "fixed": true,
   "at": 1796885458780,
-  "render": "2026-12-10 07:30 (förhandsvisning 14: fix 14 (fjärilen flyger förbi, korgen gupper med stegen, Men vad ska vi leka med?, droppar, åsnans i-a, hunden skuttar in, åsnan ut ur stallet, moroten lägre, djurens gång))"
+  "render": "2026-12-10 07:30 (förhandsvisning 14: fix 14 (fjärilen flyger förbi, korgen gupper med stegen, Men vad ska vi leka med?, droppar, åsnans i-a, hunden skuttar in, åsnan ut ur stallet, moroten lägre, djurens gång))",
+  "fixedAt": 1796968987851
  },
  "iu7adgkgoamxh77q7s": {
   "ep": "076",
@@ -20801,9 +20803,10 @@
   "sec": 151,
   "tags": [],
   "note": "have brown kitty sniff ground",
-  "fixed": false,
+  "fixed": true,
   "at": 1796885470072,
-  "render": "2026-12-10 07:30 (förhandsvisning 14: fix 14 (fjärilen flyger förbi, korgen gupper med stegen, Men vad ska vi leka med?, droppar, åsnans i-a, hunden skuttar in, åsnan ut ur stallet, moroten lägre, djurens gång))"
+  "render": "2026-12-10 07:30 (förhandsvisning 14: fix 14 (fjärilen flyger förbi, korgen gupper med stegen, Men vad ska vi leka med?, droppar, åsnans i-a, hunden skuttar in, åsnan ut ur stallet, moroten lägre, djurens gång))",
+  "fixedAt": 1796968987851
  },
  "zu9zqilgvbmxh78xah": {
   "ep": "076",
@@ -20811,9 +20814,10 @@
   "sec": 262,
   "tags": [],
   "note": "add something what donkey says",
-  "fixed": false,
+  "fixed": true,
   "at": 1796885525897,
-  "render": "2026-12-10 07:30 (förhandsvisning 14: fix 14 (fjärilen flyger förbi, korgen gupper med stegen, Men vad ska vi leka med?, droppar, åsnans i-a, hunden skuttar in, åsnan ut ur stallet, moroten lägre, djurens gång))"
+  "render": "2026-12-10 07:30 (förhandsvisning 14: fix 14 (fjärilen flyger förbi, korgen gupper med stegen, Men vad ska vi leka med?, droppar, åsnans i-a, hunden skuttar in, åsnan ut ur stallet, moroten lägre, djurens gång))",
+  "fixedAt": 1796968987851
  },
  "xf9gy6ed4umxhgx36a": {
   "ep": "076",
@@ -20821,8 +20825,9 @@
   "sec": 90,
   "tags": [],
   "note": "avoid flashing of lucka here\nlucka gets black flash on mjau",
-  "fixed": false,
+  "fixed": true,
   "at": 1796901769809,
-  "render": "2026-12-10 07:30 (förhandsvisning 14: fix 14 (fjärilen flyger förbi, korgen gupper med stegen, Men vad ska vi leka med?, droppar, åsnans i-a, hunden skuttar in, åsnan ut ur stallet, moroten lägre, djurens gång))"
+  "render": "2026-12-10 07:30 (förhandsvisning 14: fix 14 (fjärilen flyger förbi, korgen gupper med stegen, Men vad ska vi leka med?, droppar, åsnans i-a, hunden skuttar in, åsnan ut ur stallet, moroten lägre, djurens gång))",
+  "fixedAt": 1796968987851
  }
 }
