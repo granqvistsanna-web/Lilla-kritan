@@ -274,31 +274,9 @@ G.querySelector('.mage').insertAdjacentHTML('afterend', '<g class="klader"><imag
 const FIG = await figurKort(scen, cam, L, G, { fot: FOT, topp: TOPP, hojd: 0.335 }), { m: leo, BL, nick } = FIG;
 leo.name = 'leoparden';   // namnet i render.mjs --kontroll
 
-// ---- ljuset, skärpan, kritan ----
-// ljuset (Sanna 2026-12-11, godkänt som standard: "Yes, full preview"; ?gammaltljus ger ljuset från fix 16): mjuka skuggor (PCF med radie), varmt huvudljus och svagare fyllnad, kontaktskugga under leoparden,
-// mörkare kontaktskuggor under korten och mer oskärpa i bakgrunden. Värmen halverad, mitt emellan förut och första provet (Sanna 2026-12-11: "turn down warmth"; första provet gjorde himlen turkos och gräset grumligt).
-const LJUS = !location.search.includes('gammaltljus');
-if (LJUS) SC.R.shadowMap.type = THREE.PCFShadowMap;   // PCF med radie: mjuk kant men skuggan sitter kvar vid foten (VSM tappade hundens skugga)
-const LJ = ljuset(scen, LJUS ? { himmel: ['#FFF6E7', '#C8A37A', 1.9], sol: ['#FFE3BE', 2.65], hojd: 3.4 } : undefined);
-if (LJUS) { LJ.ljus.shadow.radius = 8; }
+// ---- ljuset, skärpan, kritan ---- (ljuset, skärpan på figuren, kontaktskuggan, diset och molnskuggan: uppslag.js)
+ljuset(scen);
 const DOF = djupskarpa(SC), KR = kritan(cam), { glimt, skarm } = KR;
-const LKS = LJUS && (() => { const f = KORG1.flik.material; f.opacity = 1.7;   // alla kortens kontaktskuggor delar materialet
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.21, 0.075), f.clone()); m.rotation.x = -Math.PI / 2; m.renderOrder = 1; scen.add(m); return m; })();
-if (LJUS) { const f0 = DOF.fokus; DOF.fokus = v => f0({ ...v, blur: v.blur * 1.7, ap: (v.ap ?? (v.blur > 0.003 ? 0.012 : 0.002)) * 2.2 }); }
-// ljusprov 2 (Sanna 2026-12-11): de bortre kullarna ljusare och blåare (avstånd) och molnskuggor som driver över sidan. Av med ?gammaltljus.
-// Grästuvor i förgrunden och papperskanter på korten provades och togs bort ("keep those three": ljuset, kullarna, molnskuggan).
-if (LJUS) {
-  const dis = (m, k) => { m.material = m.material.clone(); m.material.emissive = new THREE.Color('#B8CCE6'); m.material.emissiveIntensity = k; m.material.color.lerp(new THREE.Color('#DDE6F2'), k * 0.8); };
-  U.BAK.forEach((k, i) => dis(k.m, i ? 0.1 : 0.2));   // bakre kullen mest
-  for (const k of U.UPP[1].filter(k => k.h > 0.4 && k.w > 2)) dis(k.m, 0.14);   // fältkullarna längst bak på uppslag 1
-  BAK2.forEach((k, i) => { k.m.material = U.BAK[i].m.material; });
-}
-const MOLNSK = LJUS && (() => {   // molnskuggor: en mjuk fläck på sidan som driver långsamt med molnen
-  const c = duk(512, 256), q = c.getContext('2d');
-  for (const [x, y, r] of [[170, 130, 80], [260, 110, 95], [350, 135, 75], [230, 150, 70]]) { const g = q.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, 'rgba(20,40,70,0.55)'); g.addColorStop(1, 'rgba(20,40,70,0)'); q.fillStyle = g; q.fillRect(0, 0, 512, 256); }
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.7), new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, opacity: 0.5, depthWrite: false }));
-  m.rotation.x = -Math.PI / 2; m.renderOrder = 1; scen.add(m); return m; })();
 
 // ---- tiderna ----
 const VT = RM.VANDT, V0 = v => RR[v].v0, IN = v => S(v) + V0(v) + RM.VANDL + 0.1;
@@ -759,7 +737,7 @@ function korgen(t) {
   if (hand <= 0.001) { KORGB.m.rotation.z = 0; KORGB.luft = 0; return placera(KORGB, upp, gx, KORG1.y, gz, true, e); }
   // fix 14 (Sanna 10/12 0:22 "looks like basket fly after leo on walking"): korgen gupper med kroppen i varje steg (förut stod den stilla
   // i höjd medan tassen och kroppen guppade, så att den såg ut att sväva efter henne), hänger lite högre i tassen och svänger mindre
-  const hx = KH.w.x - 0.004, hy = Math.max(KORG1.y, KH.w.y + KH.dy - 0.078), hz = leo.position.z + 0.015;   // handtaget i tassen, korgen hänger under den
+  const hx = KH.w.x + 0.04, hy = Math.max(KORG1.y, KH.w.y + KH.dy - 0.105), hz = leo.position.z + 0.015;   // handtaget i tassen, korgen hänger under den; fix 17 (Sanna 11/12 "flies in the air, need to be closer to body"): 4 cm in mot kroppen och 2,7 cm lägre
   KORGB.m.rotation.z = 0.035 * Math.sin((KH.fas - 0.06) * 2.4 * PI) * hand;
   KORGB.luft = lerp(0, hy - KORG1.y, hand);   // fix 12 (QA 9/12, korgen såg ut att sväva): ingen kontaktskugga på marken när den hänger i tassen   // gungar i takt med stegen (fix 11: en sving per stegpar, som stegets egen fas)
   placera(KORGB, F.visad, lerp(gx, hx, hand), lerp(KORG1.y, hy, hand), lerp(gz, hz, hand), true, 1);
@@ -1080,10 +1058,6 @@ async function bildruta(t) {
       const w = bump(STANG + UT_T.vink, STANG + UT_T.vink + UT_T.vinkD, t, 0.4); p.luta = (p.luta || 0) + 3 * w * Math.sin((t - STANG - UT_T.vink) * 2 * PI * 0.9); }
     L.rita(G, f, p);
     await FIG.textur(t); }
-  if (MOLNSK) { MOLNSK.visible = t > OPPNA + 1 && t < STANG; MOLNSK.position.set(0.5 * Math.sin(2 * PI * t / 70 + 0.6), SIDA + 0.0006, 0.05 + 0.25 * Math.sin(2 * PI * t / 110)); }
-  if (LKS) { const golv = utanfor ? 0.002 : SIDA, h = Math.max(0, leo.position.y - golv - 0.002), k = 1 - Math.min(1, h / 0.08);   // skuggan krymper och tonar när hon hoppar
-    LKS.visible = leo.visible && k > 0.02; LKS.position.set(leo.position.x, golv + 0.0009, leo.position.z + 0.004);
-    LKS.scale.set(0.6 + 0.4 * k, 0.6 + 0.4 * k, 1); LKS.material.opacity = 1.5 * k; }
   pinnen(t); moroten(t); korgen(t);
 
   if (vfas === 'vand') tryckBladet();

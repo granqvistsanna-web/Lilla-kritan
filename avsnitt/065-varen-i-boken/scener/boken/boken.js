@@ -314,7 +314,7 @@ const L = await v2rigg('musen-mille'), G = L.figur(512, FOT, 1, $('figurer'));
 const PIP = [368, 78], KSKALA = KH / (MH / (FOT - TOPP)) / 339;   // musens höjd MH (0,235 i ?prov=l): kannan i handen lika stor som 3D-kannan
 const SAK = L.sakBild(KANNA_URL, 388, 339, { grepp: [144, 36], fot: [194, 323], skala: KSKALA, folj: 0, kant: 4 });
 L.sakIn(G, SAK);
-const MUSKORT = await figurKort(scen, cam, L, G, { fot: FOT, topp: TOPP, hojd: MH, blink: 31, hog: 0.008 }), { m: mus, ENHET, fig2varld, BL, nick } = MUSKORT;
+const MUSKORT = await figurKort(scen, cam, L, G, { fot: FOT, topp: TOPP, hojd: MH, blink: 31, hog: 0.008, kontakt: false }), { m: mus, ENHET, fig2varld, BL, nick } = MUSKORT;
 G.insertAdjacentHTML('beforeend', '<g id="dropparG"></g>');
 L.rita(G, L.NEUTRAL, L.POSE0);
 // baksidan grön medan kortet ligger nedfällt i gräset (före rad 06), och en kontaktskugga under fötterna som under de andra korten

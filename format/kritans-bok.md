@@ -272,16 +272,18 @@ Den första teckningen ritas på pärmens insida (himlen), den andra i uppslaget
 
 ### Ljuset och djupet (076, Sanna 2026-12-11)
 
-Godkänt i 076 efter stillbildsprov och ett rörligt prov (`avsnitt/076-leoparden-halsar-pa-djuren-i-boken/prov/ljus/`), och det som gäller i nya bokavsnitt. Koden står i 076:s `boken.js` vid `// ---- ljuset, skärpan, kritan ----` (av med `?gammaltljus`, för att jämföra). Kopiera blocket därifrån tills det flyttas in i `uppslag.js`.
+Godkänt i 076 efter stillbildsprov och ett rörligt prov (`avsnitt/076-leoparden-halsar-pa-djuren-i-boken/prov/ljus/`). **Ligger i `uppslag.js` och gäller alla böcker** (Sanna 11/12 *"move the light into uppslag.js for all books"*): `ljuset(scen)`, `djupskarpa(SC)` och `figurKort()` ger allt i tabellen, avsnittet skriver inget eget. `?gammaltljus` ger det gamla ljuset, för att jämföra. En färdig film ändras först när den renderas om.
 
 | Vad | Hur (076) |
 |---|---|
 | **Mjuka skuggor** | `R.shadowMap.type = THREE.PCFShadowMap` och `ljus.shadow.radius = 8`. Inte `PCFSoftShadowMap` (den struntar i radien) och inte `VSMShadowMap` (hundens skugga vid tassarna försvann) |
 | **Varmt huvudljus, halverat** | `ljuset(scen, { himmel: ['#FFF6E7', '#C8A37A', 1.9], sol: ['#FFE3BE', 2.65], hojd: 3.4 })`. Det första provet (sol `#FFD6A0` 3,1, himmel 1,55) gjorde himlen turkos och gräset grumligt (*"turn down warmth"*) |
-| **Kontaktskugga under figuren** | ett plan 0,21 × 0,075 med kortens kontaktskuggmaterial (klonat) under figurens fot, opacitet 1,5. Det krymper och tonar bort när figuren hoppar (borta vid 8 cm). Kortens egna kontaktskuggor får opacitet 1,7 (materialet är delat, sätt det en gång) |
-| **Mer oskärpa bakom** | `DOF.fokus` lindas: `blur × 1,7` och bländaren × 2,2 |
-| **Bortre kullar i dis** | de bakre kullarna och fältkullarna (`h > 0,4 && w > 2`) får eget material med `emissive '#B8CCE6'` och färgen mot `#DDE6F2`: 0,2 på den bakre kullen, 0,1 på den främre, 0,14 på fälten. Kopiorna av kullarna (`BAK2`) får samma material |
-| **Molnskugga** | ett plan 1,4 × 0,7 på sidan (`SIDA + 0,0006`, under kontaktskuggorna) med mjuka mörkblå fläckar (`rgba(20,40,70,…)`), opacitet 0,5, som driver långsamt (x: 0,5 · sin(2πt/70), z: 0,05 + 0,25 · sin(2πt/110)). Bara när boken är öppen |
+| **Kontaktskugga under figuren** | `figurKort()` lägger en mjuk oval (0,21 × 0,075 för en figur på 0,335) under fötterna. Den krymper och tonar när figuren hoppar (borta vid 8 cm) och syns inte när figuren är nere i vatten. Avsnitt med en egen skugga under figuren skickar `kontakt: false` (063, 065, 068, 072), och 062 där grodan badar. Kortens egna kontaktskuggor har opacitet 1,7 |
+| **Skärpan på figuren, mer oskärpa bakom** | figuren är skarp när hon syns i bild och står närmare än vyns mål, annars målet (Sanna 11/12, 076 0:39 *"focus looks a bit odd"*: leoparden blev suddig framför stalldörren). Vyns oskärpa × 1,5 och bländaren × 1,8 |
+| **Bortre kullar i dis** | breda kort längst bak (bredd över 2, z under −0,4) blir ljusare och blåare: 0,2 på den bakre kullen, 0,1 på den främre, 0,14 på fälten. Bara i varmt dagsljus (solens styrka över 2, alltså inte vintern eller natten i 073) |
+| **Molnskugga** | ett plan 1,4 × 0,7 på sidan (`SIDA + 0,0006`, under kontaktskuggorna) med mjuka mörkblå fläckar (`rgba(20,40,70,…)`), opacitet 0,5, som driver långsamt (x: 0,5 · sin(2πt/70), z: 0,05 + 0,25 · sin(2πt/110)). Bara i varmt dagsljus: på snön blev den en grå fläck |
+
+**En sak i tassen (076 korgen, Sanna 11/12 *"flies in the air, need to be closer to body"*):** saken hänger från tassen intill kroppen, 4 cm innanför riggens tasspunkt, med handtaget i tassen, och följer kroppens gupp i stegen.
 
 **Provat och bortvalt (11/12):** grästuvor nära kameran för en suddig förgrund (blev skarpa fläckar mitt i bilden och försvann i närbilderna) och papperskanter bakom korten (syntes knappt, och lagret lyste igenom springan mellan stalldörrens halvor). Föreslå dem inte igen.
 

@@ -44,7 +44,7 @@ for (const img of [...G.querySelectorAll('image.arm-l,image.arm-l2,image.arm-r,i
   g.setAttribute('class', cl); img.setAttribute('class', 'vante-armbild'); img.replaceWith(g); g.appendChild(img);
   g.insertAdjacentHTML('beforeend', `<image class="vante-${n}" href="/assets/rekvisita/tumvantar-rosa/cut/tumvante-rosa-${n === 'r' ? 1 : 2}.png" width="448" height="685" transform="translate(${L.HAND[n][0]} ${L.HAND[n][1]}) rotate(${n === 'r' ? 135 : -135}) scale(.26) translate(-224 -500)"/>`);
 }
-const FIG = await figurKort(scen, cam, L, G, { fot: FOT, topp: 31, hojd: FH }), { m: kanin, BL, nick } = FIG;
+const FIG = await figurKort(scen, cam, L, G, { fot: FOT, topp: 31, hojd: FH, kontakt: false }), { m: kanin, BL, nick } = FIG;
 const fig2varld = ([x, y]) => { kanin.updateMatrixWorld(true); return kanin.localToWorld(v3((x - 512) * E, (FOT - y) * E, 0.01)); };
 L.rita(G, L.NEUTRAL, L.POSE0);
 ljuset(scen, { himmel: ['#F4F8FF', '#C8D2DC', 2.3], sol: ['#FFF6EA', 2.0], hojd: 4.4 });   // som 064/066

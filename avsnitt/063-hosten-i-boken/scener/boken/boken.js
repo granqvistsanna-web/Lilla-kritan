@@ -208,7 +208,7 @@ G.querySelector('.kropp').insertAdjacentHTML('afterend', ST_BEN.map((x, i) => `<
 G.querySelector('.kropp').insertAdjacentHTML('beforeend', `<g id="huvudLov">${[[440, 196, -35], [516, 178, 10], [594, 198, 38]].map(([x, y, r], i) =>
   `<image class="hlov" href="${LOVSMA_URL[i]}" x="-48" y="-48" width="96" height="96" transform="translate(${x} ${y}) rotate(${r})" data-x="${x}" data-y="${y}" data-r="${r}"/>`).join('')}</g>`);
 // lika hög som rut.png-kortet i storyboarden (0,34)
-const RAVKORT = await figurKort(scen, cam, L, G, { fot: FOT, topp: TOPP, hojd: LUFT ? 0.306 : 0.34 }), { m: rav, fig2varld, BL, nick, ENHET } = RAVKORT;
+const RAVKORT = await figurKort(scen, cam, L, G, { fot: FOT, topp: TOPP, hojd: LUFT ? 0.306 : 0.34, kontakt: false }), { m: rav, fig2varld, BL, nick, ENHET } = RAVKORT;
 // Sanna 29/11, 2:11: en mjuk kontaktskugga följer fötterna. Ingen hård rävsiluett på lövhögen.
 rav.castShadow = false;
 const RAVSKUGGA = (() => { const c = duk(256, 128), x = c.getContext('2d'); x.save(); x.scale(1, 0.5);

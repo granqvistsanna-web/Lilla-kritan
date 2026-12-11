@@ -20,6 +20,11 @@ export const reser = k => { k = k01(k); const s = 0.9; return 1 + (s + 1) * (k -
 export const v3 = (...a) => new THREE.Vector3(...a);
 // ?short: stående bild 1080 × 1920 (Shorts i boken, räkna-shorten 2026-12-05). Utan den är bilden 1920 × 1080 som förut.
 export const SHORT = typeof location !== 'undefined' && /[?&]short\b/.test(location.search), BW = SHORT ? 1080 : 1920, BH = SHORT ? 1920 : 1080;
+// Ljuset och djupet från 076, i alla böcker (Sanna 2026-12-11 "move the light into uppslag.js for all books"), se format/kritans-bok.md.
+// ?gammaltljus ger det gamla ljuset, för att jämföra.
+const NYLJUS = typeof location !== 'undefined' && !location.search.includes('gammaltljus');
+let TID = 0, FIGUR = null, FOTSKUGGA = null;   // tiden i window.seek, figurens kort { m, hojd }, kortens kontaktskuggmaterial
+const BAKRE = [], FORE = [];   // korten längst bak { m, k: dis }, och det som räknas om före varje bild
 
 // ---- raderna: rader.mjs → tider. Scenens t = 0 är första raden efter loggan (rad 00 läggs på i sammansättningen) ----
 // EN (?en): Shanny är snabbare än Malin, så varje rad med en replik får PAUS_EN s extra i slutet (r.enPaus byter den), Sanna 2026-12-04
@@ -38,8 +43,9 @@ export function scenen() {
   const SNABB = location.search.includes('snabb'), W = SHORT ? BW : SNABB ? 960 : 1920, H = SHORT ? BH : SNABB ? 540 : 1080, PR = SNABB ? 1 : 1.5;
   const R = new THREE.WebGLRenderer({ canvas: $('bild'), antialias: true, preserveDrawingBuffer: true });
   R.setPixelRatio(PR); R.setSize(W, H, false);
-  R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.shadowMap.enabled = true; R.shadowMap.type = NYLJUS ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;   // PCF: radien gör kanten mjuk och skuggan sitter kvar vid foten (VSM tappade den)
   const scen = new THREE.Scene(); scen.background = new THREE.Color('#E9D9C2');
+  scen.onBeforeRender = () => FORE.forEach(f => f());
   const cam = new THREE.PerspectiveCamera(30, W / H, 0.05, 40);
   window.QA3D = { scen, cam, THREE };   // verktyg/qa-3d.js (render.mjs --kontroll)
   return { SNABB, W, H, PR, R, scen, cam };
@@ -102,12 +108,14 @@ export function kortmotor(scen, insida, { kskugga: [rgb, a0, a1], paSkuggsida = 
     const c = duk(256, 64), x = c.getContext('2d'), g = x.createRadialGradient(128, 32, 0, 128, 32, 128);
     g.addColorStop(0, `rgba(${rgb},${a0})`); g.addColorStop(0.55, `rgba(${rgb},${a1})`); g.addColorStop(1, `rgba(${rgb},0)`);
     x.fillStyle = g; x.fillRect(0, 0, 256, 64); return new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }); })();
+  FOTSKUGGA = KSKUGGA; if (NYLJUS) KSKUGGA.opacity = 1.7;
   // kort: står på sidan med foten i (x, z). o: y, flik: false (ingen kontaktskugga), vaj (vajar, fas), dx (flyttar bilden i sidled)
   function kort(map, h, x, z, o = {}) {
     const w = h * map.image.width / map.image.height, g = new THREE.PlaneGeometry(w, h); g.translate(o.dx ?? 0, h / 2, 0);
     const m = skugga(new THREE.Mesh(g, urklipp(map))); m.customDepthMaterial = djup(map);
     m.add(new THREE.Mesh(g, baksida(map)));
     m.position.set(x, o.y ?? SIDA, z); scen.add(m);
+    if (w > 2 && z < -0.4) BAKRE.push({ m, k: z > -0.55 ? 0.1 : h > 0.5 ? 0.14 : 0.2 });   // kullarna och fälten: dis i ljuset()
     const k = { m, x, y: m.position.y, z, h, w, hog: 0.002, vaj: o.vaj };
     if (o.flik !== false) { const [f0, f1] = MJUK ? fotbredd(map.image) : [0, 1], fb = (f1 - f0) * w;
       const f = new THREE.Mesh(MJUK ? new THREE.PlaneGeometry(fb * 1.35, Math.min(0.09, 0.035 + fb * 0.22)) : new THREE.PlaneGeometry(w * 0.9, 0.07), KSKUGGA); f.rotation.x = -Math.PI / 2;
@@ -158,7 +166,7 @@ export function renaOgon(BL, f, t, gladTonas = false) {   // gladTonas: riggar s
 // Avsnittet skapar riggen (L = await v2rigg(…), G = L.figur(512, fot, 1, $('figurer'))), lägger in sitt eget i G (saker i handen,
 // kläder, masker) och anropar sedan figurKort. hojd: figurens höjd i världen från topp till fot (riggens px). Efteråt: L.rita(G, …).
 export const VB = { x: -150, y: -200, w: 1324, h: 1200 };   // #kort:s viewBox
-export async function figurKort(scen, cam, L, G, { fot, topp, hojd, blink = 62, hog = 0.001, mitt = hojd / 2 }) {
+export async function figurKort(scen, cam, L, G, { fot, topp, hojd, blink = 62, hog = 0.001, mitt = hojd / 2, kontakt = true }) {   // kontakt: false när avsnittet ritar sin egen kontaktskugga under figuren
   G.querySelector('.skugga')?.setAttribute('display', 'none');
   await Promise.all([...$('kort').querySelectorAll('image')].map(async im => { const h = im.getAttribute('href'); if (!h.startsWith('data:')) im.setAttribute('href', await dataUrl(h)); }));
   window.kant.lagg(G); const kantF = $('defs').lastElementChild;
@@ -171,7 +179,13 @@ export async function figurKort(scen, cam, L, G, { fot, topp, hojd, blink = 62, 
   m.castShadow = m.receiveShadow = true;
   m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: kortTex, alphaTest: 0.5 });
   scen.add(m);
-  const stillBild = new Image();
+  const stillBild = new Image(); FIGUR = { m, hojd };
+  if (NYLJUS && kontakt && FOTSKUGGA) {   // kontaktskuggan under fötterna: krymper och tonar när figuren hoppar, borta när kortet är nedfällt eller figuren är nere i något (vattnet)
+    const s = hojd / 0.335, f = new THREE.Mesh(new THREE.PlaneGeometry(0.21 * s, 0.075 * s), FOTSKUGGA.clone()); f.rotation.x = -Math.PI / 2; f.renderOrder = 1; scen.add(f);
+    FORE.push(() => { const y = m.position.y, golv = y < SIDA / 2 ? 0.002 : SIDA, h = y - golv, k = h < -0.01 ? 0 : 1 - k01((h - 0.002) / 0.08);   // golv 0,002: skrivbordet utanför boken
+      f.visible = m.visible && m.rotation.x < 0.3 && k > 0.02; f.position.set(m.position.x, golv + 0.0009, m.position.z + 0.004);
+      f.scale.setScalar(0.6 + 0.4 * k); f.material.opacity = 1.5 * k; f.updateMatrixWorld(); });
+  }
   return { m, y: SIDA + 0.004, hog, ENHET, BL,
     fig2varld: ([x, y], pos = m.position) => v3(pos.x + (x - 512) * ENHET, pos.y + (fot - y) * ENHET, pos.z + 0.01),   // riggens px → världen
     nick: (f, p, tl) => tl >= 0 && tl < 2 ? L.nicka(f, p, tl) : [f, p],
@@ -250,11 +264,20 @@ export function kritan(cam) {
 }
 
 // ---- ljuset ----
-export function ljuset(scen, { himmel = ['#FFFAF0', '#D8B892', 2.3], sol = ['#FFF0DC', 2.2], hojd = 4 } = {}) {
+export function ljuset(scen, { himmel = NYLJUS ? ['#FFF6E7', '#C8A37A', 1.9] : ['#FFFAF0', '#D8B892', 2.3], sol = NYLJUS ? ['#FFE3BE', 2.65] : ['#FFF0DC', 2.2], hojd = NYLJUS ? 3.4 : 4 } = {}) {
   const hemi = new THREE.HemisphereLight(...himmel); scen.add(hemi);
   const ljus = new THREE.DirectionalLight(...sol); ljus.position.set(-2.2, hojd, 3); ljus.castShadow = true;
   Object.assign(ljus.shadow.camera, { left: -2.6, right: 2.6, top: 2.6, bottom: -2.6, near: 0.5, far: 12 });
-  ljus.shadow.mapSize.set(4096, 4096); ljus.shadow.bias = -0.0004; ljus.shadow.normalBias = 0.01; ljus.shadow.radius = 4; scen.add(ljus);
+  ljus.shadow.mapSize.set(4096, 4096); ljus.shadow.bias = -0.0004; ljus.shadow.normalBias = 0.01; ljus.shadow.radius = NYLJUS ? 8 : 4; scen.add(ljus);
+  if (NYLJUS && sol[1] > 2) {   // varmt dagsljus (inte natten i 073 eller vintern, sol 2,0: molnskuggan blev en grå fläck på snön): de bortre kullarna ljusare och blåare, och en molnskugga som driver långsamt över sidan
+    for (const { m: { material: M }, k } of BAKRE) { M.emissive.set('#B8CCE6'); M.emissiveIntensity = k; M.color.lerp(new THREE.Color('#DDE6F2'), k * 0.8); }
+    const c = duk(512, 256), q = c.getContext('2d');
+    for (const [x, y, r] of [[170, 130, 80], [260, 110, 95], [350, 135, 75], [230, 150, 70]]) { const g = q.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, 'rgba(20,40,70,0.55)'); g.addColorStop(1, 'rgba(20,40,70,0)'); q.fillStyle = g; q.fillRect(0, 0, 512, 256); }
+    const moln = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.7), new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, opacity: 0.5, depthWrite: false }));
+    moln.rotation.x = -Math.PI / 2; moln.renderOrder = 1; scen.add(moln);
+    FORE.push(() => { moln.position.set(0.5 * Math.sin(2 * Math.PI * TID / 70 + 0.6), SIDA + 0.0006, 0.05 + 0.25 * Math.sin(2 * Math.PI * TID / 110)); moln.updateMatrixWorld(); });
+  }
   return { hemi, ljus };
 }
 
@@ -272,7 +295,13 @@ export function djupskarpa({ R, scen, cam, W, H, PR }) {
   };
   komp.addPass(new RenderPass(scen, cam)); komp.addPass(bokeh); komp.addPass(new OutputPass());
   // fokus på vyns mål, mer oskärpa i närbilder (vyns blur)
-  const fokus = v => { bokeh.uniforms.focus.value = cam.position.distanceTo(v.mal); bokeh.uniforms.maxblur.value = v.blur; bokeh.uniforms.aperture.value = v.ap ?? (v.blur > 0.003 ? 0.012 : 0.002); };
+  // figuren är skarp när hon syns i bild och står närmare än vyns mål, annars målet (Sanna 2026-12-11, 076 0:39 "focus looks a bit odd").
+  // Räknat ur läget i bildrutan, tonat vid bildkanten och när de är ungefär lika långt bort, så att skärpan aldrig hoppar.
+  const avstand = mal => { const dm = cam.position.distanceTo(mal); if (!NYLJUS || !FIGUR?.m.visible) return dm; cam.updateMatrixWorld();
+    const p = FIGUR.m.position.clone().add(v3(0, FIGUR.hojd / 2, 0)), d = p.clone().sub(cam.position), dl = d.length();
+    if (d.dot(cam.getWorldDirection(v3())) <= 0) return dm;
+    const q = p.project(cam); return lerp(dm, dl, mjuk((0.98 - Math.max(Math.abs(q.x), Math.abs(q.y))) / 0.2) * mjuk((dm - dl) / 0.12 + 0.25)); };
+  const fokus = v => { bokeh.uniforms.focus.value = avstand(v.mal); bokeh.uniforms.maxblur.value = v.blur * (NYLJUS ? 1.5 : 1); bokeh.uniforms.aperture.value = (v.ap ?? (v.blur > 0.003 ? 0.012 : 0.002)) * (NYLJUS ? 1.8 : 1); };
   return { komp, fokus };
 }
 
@@ -415,6 +444,6 @@ export function starta({ RAD, ROST, DURATION }, plan, bildruta, { rost, vol, mat
   window.LJUD = LJUD.filter(c => c.t < DURATION).sort((a, b) => a.t - b.t);
   window.DURATION = DURATION;
   window.TIDER = Object.fromEntries(RAD.map(r => [r.id, +r.s.toFixed(2)]));
-  window.seek = t => plan.rita(t, () => bildruta(t));
+  window.seek = t => { TID = t; return plan.rita(t, () => bildruta(t)); };
   window.ready = window.seek(+(new URLSearchParams(location.search).get('t') || 0)).then(() => true);
 }

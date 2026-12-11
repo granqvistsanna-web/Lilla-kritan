@@ -341,7 +341,7 @@ async function djurRigg(n) {
   return { n, k, rita, varld, mun, iRigg, s, MUN, HV, h, fx, fy, LB, hx: (HV[0] - fx) * s, mx: (MUN[0] - fx) * s, halv: R.w * s / 2 };
 }
 
-// ---- ljuset, skärpan, kritan ----
+// ---- ljuset, skärpan, kritan ---- (ljuset, skärpan på figuren, kontaktskuggan, diset och molnskuggan: uppslag.js)
 ljuset(scen);
 const DOF = djupskarpa(SC), KR = kritan(cam), { glimt, skarm } = KR;
 

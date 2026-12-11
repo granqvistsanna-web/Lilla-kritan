@@ -56,7 +56,7 @@ G.querySelector('.famnklipp').insertAdjacentHTML('beforeend', `<image class="mor
 const PO = await bild(PB + '-oppen.png'), PSK = PASE_H / EN / 855;
 KR0.querySelector('.arm-l:not([href*="fram"])').insertAdjacentHTML('beforebegin', `<image class="pasehand" href="${PB}-oppen.png" width="${PO.width}" height="${PO.height}" visibility="hidden"/>`);
 VB.h = 1500;   // högre duk nedåt (index.html #kort), annars klipps moroten av under fötterna när musen hoppar till
-const FIG = await figurKort(scen, cam, L, G, { fot: FOT, topp: 103, hojd: MH, blink: 31, hog: 0.008 }), { m: mus, BL, nick } = FIG, KROPPG = KR0;
+const FIG = await figurKort(scen, cam, L, G, { fot: FOT, topp: 103, hojd: MH, blink: 31, hog: 0.008, kontakt: false }), { m: mus, BL, nick } = FIG, KROPPG = KR0;
 L.rita(G, L.NEUTRAL, L.POSE0);
 const FLIK = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.05), KSKUGGA); FLIK.rotation.x = -Math.PI / 2; FLIK.renderOrder = 1; scen.add(FLIK);
 const PFLIK = FLIK.clone(); PFLIK.scale.set(0.7, 0.7, 1); scen.add(PFLIK);

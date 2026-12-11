@@ -328,7 +328,7 @@ L.sakIn(G, SAK);
 // spaden (utkast B): greppet i handtagets ögla, bladet nedåt; skalan så att den är lika stor som spaden i hinken
 const SPADE_SAK = L.sakKod(spadeSvg(false), { grepp: [0, 0], fot: [-56, 98], v: SPADE_V, skala: HINKEN.h / 404 / (0.36 * FIGS / (FOT - 168)), folj: 1, kant: 0 });   // spaden i kod, greppet om skaftet
 // grodans höjd (ögonen till fötterna) styr kortets skala: lika hög som gurra.png-kortet i storyboarden (0,36)
-const GRODKORT = await figurKort(scen, cam, L, G, { fot: FOT, topp: TOPP, hojd: 0.36 * FIGS, mitt: 0.18 }), { m: groda, ENHET, fig2varld, BL, nick } = GRODKORT;
+const GRODKORT = await figurKort(scen, cam, L, G, { fot: FOT, topp: TOPP, hojd: 0.36 * FIGS, mitt: 0.18, kontakt: false }), { m: groda, ENHET, fig2varld, BL, nick } = GRODKORT;
 // Kortets baksida (barnet i figurKort) saknar eget djupmaterial, så djupskärpan ritade hela den genomskinliga rektangeln på grodans djup:
 // skarpt bakom kortet, suddigt utanför, med lodräta skarvar i kullarna och gräset vid kortets kanter (runda 6, 28/11). Samma alfa som framsidan.
 for (const c of groda.children) if (c.isMesh && !c.customDepthMaterial) c.customDepthMaterial = groda.customDepthMaterial;
