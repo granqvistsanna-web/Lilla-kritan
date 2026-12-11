@@ -20836,9 +20836,10 @@
   "sec": 207,
   "tags": [],
   "note": "imporve lady bug + nest",
-  "fixed": false,
+  "fixed": true,
   "at": 1796627458280,
-  "render": "2026-12-07 06:11 (ABC N engelska (förhandsvisning --snabb, 4:38): nest, nut, necklace, bilen udda. Nyckelpigan och nyckeln räknas inte; halsbandet (ny Flow-bild, nr 1) och nöten kommer upp ur kistan, nyckelpigan gömmer sig i ett fågelbo på sin kloss.)"
+  "render": "2026-12-07 06:11 (ABC N engelska (förhandsvisning --snabb, 4:38): nest, nut, necklace, bilen udda. Nyckelpigan och nyckeln räknas inte; halsbandet (ny Flow-bild, nr 1) och nöten kommer upp ur kistan, nyckelpigan gömmer sig i ett fågelbo på sin kloss.)",
+  "fixedAt": 1796971095031
  },
  "nejc4rr7bqmxcxm5bl": {
   "ep": "ABC-n3-en",
@@ -20846,9 +20847,10 @@
   "sec": 209,
   "tags": [],
   "note": "lady bug should be INSIDE est not behind nest",
-  "fixed": false,
+  "fixed": true,
   "at": 1796627481969,
-  "render": "2026-12-07 06:11 (ABC N engelska (förhandsvisning --snabb, 4:38): nest, nut, necklace, bilen udda. Nyckelpigan och nyckeln räknas inte; halsbandet (ny Flow-bild, nr 1) och nöten kommer upp ur kistan, nyckelpigan gömmer sig i ett fågelbo på sin kloss.)"
+  "render": "2026-12-07 06:11 (ABC N engelska (förhandsvisning --snabb, 4:38): nest, nut, necklace, bilen udda. Nyckelpigan och nyckeln räknas inte; halsbandet (ny Flow-bild, nr 1) och nöten kommer upp ur kistan, nyckelpigan gömmer sig i ett fågelbo på sin kloss.)",
+  "fixedAt": 1796971095031
  },
  "7ub3ika4s8mxilwvmz": {
   "ep": "ABC-n3-en",
@@ -20856,8 +20858,9 @@
   "sec": 38,
   "tags": [],
   "note": "lady bug dont start with n",
-  "fixed": false,
+  "fixed": true,
   "at": 1796970624299,
-  "render": "2026-12-07 06:11 (ABC N engelska (förhandsvisning --snabb, 4:38): nest, nut, necklace, bilen udda. Nyckelpigan och nyckeln räknas inte; halsbandet (ny Flow-bild, nr 1) och nöten kommer upp ur kistan, nyckelpigan gömmer sig i ett fågelbo på sin kloss.)"
+  "render": "2026-12-07 06:11 (ABC N engelska (förhandsvisning --snabb, 4:38): nest, nut, necklace, bilen udda. Nyckelpigan och nyckeln räknas inte; halsbandet (ny Flow-bild, nr 1) och nöten kommer upp ur kistan, nyckelpigan gömmer sig i ett fågelbo på sin kloss.)",
+  "fixedAt": 1796971095031
  }
 }
