@@ -13775,10 +13775,10 @@
   "name": "Kritans ABC N, Short 2: Busiga kritan!"
  },
  "077": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/077-1211-2052.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/077-1211-2343.mp4",
   "duration": 266.0,
-  "rendered": "2026-12-11 20:53 (Fix 3: alla 6 punkter från fix 2, och ljuset från 076 (mjuka skuggor, kontaktskuggor, blåare kullar, molnskuggor))",
-  "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/forhandsvisning-077-fix3.mp4",
+  "rendered": "2026-12-11 23:44 (Fix 4: skärpan följer leoparden (som 076 0:39), ljuset från uppslag.js)",
+  "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/forhandsvisning-077-fix4.mp4",
   "status": "granska",
   "name": "fix 2: 9 punkter, 1 ny replik"
  }
