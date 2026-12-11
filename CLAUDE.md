@@ -38,6 +38,6 @@ Repot innehåller allt material för YouTube-kanalen *Lilla Kritan*: tecknade cu
 
 **Inget går genom något (Sanna 2026-11-23):** ingen sak, figur, arm, tass eller kamera får gå genom en vägg, ett golv, en lådkant, ett bord eller en annan figur. En boll som läggs i en låda åker över kanten och ner, inte genom sidan. En tass som håller något ligger på det, inte inne i det. Kameran stannar inne i rummet. Kontaktarket med 20 bilder missar korta ögonblick, så titta på täta bilder (6 per sekund) runt varje rörelse där något når fram till, lämnar eller rör något annat. `qa-film.sh` påminner om det.
 
-I 3D-scenerna (boken, three-rum) räknas samma sak med `node <scener>/render.mjs <scenmapp> --snabb --kontroll` (`verktyg/qa-3d.js`): kort som skär genom något och kameran för nära, var 0,2 s. Se `format/kritans-bok.md`.
+I 3D-scenerna (boken, three-rum) räknas samma sak med `node <scener>/render.mjs <scenmapp> --snabb --kontroll` (`verktyg/qa-3d.js`): kort som skär genom något, kameran för nära och figurer som står still i 2 s, var 0,2 s. Se `format/kritans-bok.md`.
 
 `python3 verktyg/qa-scen.py --alla` går igenom koden i alla scener, `--pussel` Malins tider i `pussel-prov.py`.

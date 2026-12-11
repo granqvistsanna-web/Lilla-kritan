@@ -1,6 +1,6 @@
 # Mix 8 – Färgsånger 2 – text till YouTube
 
-**Uppladdad 2026-12-04, schemalagd 13 dec 2026 12:00:** https://youtu.be/-ic74SNzVmw (dagen efter silversången, så att 070 och 071 har premiär som egna videor först; titel, beskrivning, taggar, miniatyren "19 min", gjord för barn och fyra spellistor satta och kontrollerade i Studio). Fil: `mix-8.mp4` (19:25, slutbygget 4/12 14:53), flyttad till iCloud `Mixar/` med en länk hit.
+**Uppladdad 2026-12-04, schemalagd 13 dec 2026 12:00:** https://youtu.be/-ic74SNzVmw (dagen efter silversången, så att 070 och 071 har premiär som egna videor först; titel, beskrivning, taggar, miniatyren "19 min", gjord för barn och fyra spellistor satta och kontrollerade i Studio). Ny miniatyr 2026-12-10: mindre himmel, stjärnor och "19 min" uppe till höger (YouTubes "Ny"-märke täckte den uppe till vänster). Fil: `mix-8.mp4` (19:25, slutbygget 4/12 14:53), flyttad till iCloud `Mixar/` med en länk hit.
 Kanal: **lilla kritan**. Miniatyr: `thumbnail/miniatyr-strimma.png` (lila strimma, "Färg- / sånger", klistermärket 2, "19 min").
 Del 1 är Mix 4 (https://youtu.be/rvq6PHpKOK0). Den heter "Färgsånger 1! …" sedan 2026-12-04.
 

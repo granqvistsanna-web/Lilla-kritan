@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><title>Miniatyr julmix B – hjältebilden</title>
+<style>html, body { margin:0; overflow:hidden; } svg { width:100vw; height:100vh; display:block; }</style></head>
+<body>
+<!-- Julmixens miniatyr, version B (Sanna 10/12): grisen (skrattar, hurra) och hunden (ivrig, lutar sig) i tomteluvor vid en stor julgran mitt i bild,
+     stjärnor på en blå himmel (blå, inte lila). gran-b.png och stjarna-b.png är klippta ur bakgrunden julgranen-ute; figurerna: figurer-b.mjs. -->
+<svg viewBox="0 0 1280 720">
+  <filter id="mjuk"><feGaussianBlur stdDeviation="0.8"/></filter>
+  <filter id="bla"><feColorMatrix type="hueRotate" values="-38"/></filter>
+  <g filter="url(#bla)">
+    <image href="../../../../../../assets/bakgrunder/julgranen-ute/julgranen-ute.jpeg" width="1290" height="720" x="-5"/>
+    <!-- himmel över bakgrundens lilla gran -->
+    <svg x="990" y="0" width="290" height="536" viewBox="1100 0 434 832" preserveAspectRatio="none">
+      <image href="../../../../../../assets/bakgrunder/julgranen-ute/julgranen-ute.jpeg" width="2000" height="1116"/></svg>
+  </g>
+  <g id="stjarnor"></g>
+  <g id="sno"></g>
+  <image id="gran" href="gran-b.png"/>
+  <g id="f"></g>
+</svg>
+<script>
+const [gx, gy, gs] = [905, 600, 0.86];   // granen: mitten-x, fot-y, skala
+Object.entries({ x: gx - 405 * gs / 2, y: gy - 683 * gs, width: 405 * gs, height: 683 * gs }).forEach(([k, v]) => document.getElementById('gran').setAttribute(k, v));
+const ST = [[640, 95, 62, -12], [1200, 80, 70, 10], [1090, 190, 40, 16], [745, 235, 34, -18], [1240, 305, 42, -6], [590, 340, 32, 12], [1015, 45, 34, -8], [805, 58, 28, 20]];   // [x, y, storlek, vridning]; rekvisitan stjarna-gul
+// stjärnorna i kod (Sanna 10/12): rundad femuddig stjärna, varmt gul, vit klistermärkeskant, en ljusare fläck uppe till vänster
+const stjarna = n => Array.from({ length: 10 }, (_, i) => { const v = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 0.46 : 1;
+  return `${(Math.cos(v) * r * 50).toFixed(1)},${(Math.sin(v) * r * 50).toFixed(1)}`; }).join(' ');
+const P = stjarna();
+document.getElementById('stjarnor').innerHTML = ST.map(([x, y, s, r]) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s / 100})">
+    <polygon points="${P}" fill="#fff" stroke="#fff" stroke-width="22" stroke-linejoin="round" transform="translate(2 5)" opacity="0.25" filter="url(#mjuk)"/>
+    <polygon points="${P}" fill="#fff" stroke="#fff" stroke-width="22" stroke-linejoin="round"/>
+    <polygon points="${P}" fill="#FFC93C" stroke="#FFC93C" stroke-width="10" stroke-linejoin="round"/>
+    <ellipse cx="-12" cy="-12" rx="9" ry="6" fill="#FFE79A" transform="rotate(-30 -12 -12)"/></g>`).join('')
+  // små glimtar mellan stjärnorna
+  + [[700, 140, 14], [960, 120, 12], [1150, 250, 14], [650, 420, 12], [1260, 150, 11], [870, 12, 10]].map(([x, y, s]) =>
+    `<path d="M${x} ${y - s}Q${x} ${y} ${x + s} ${y}Q${x} ${y} ${x} ${y + s}Q${x} ${y} ${x - s} ${y}Q${x} ${y} ${x} ${y - s}Z" fill="#FFE79A"/>`).join('');
+// fallande snö: mjuka vita prickar, fast slump (samma bild varje render), bakom djuren
+let fro = 7; const slump = () => (fro = (fro * 16807) % 2147483647) / 2147483647;
+document.getElementById('sno').innerHTML = Array.from({ length: 70 }, () => {
+  const x = 540 + slump() * 760, y = slump() * 560, r = 2.5 + slump() ** 2 * 6;
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${0.55 + slump() * 0.4}" filter="url(#mjuk)"/>`; }).join('');
+const LUVA = '../../../../../../assets/rekvisita/tomteluva/cut/tomteluva.png';
+const FIG = [   // [fil, fotens x, fotens y, skala (minus = speglad, grisen pekar mot granen), luva: [x, y, skala, vridning] i figurens 1920-bild]
+  ['grisen-greta-b', 690, 702, -0.8, [958, 425, 0.33, -4]],
+  ['hunden-hugo-b', 1110, 690, 0.72, [930, 458, 0.32, -6]],
+];
+document.getElementById('f').innerHTML = FIG.map(([n, x, y, s, [lx, ly, ls, lr]]) =>
+  `<g transform="translate(${x} ${y}) scale(${s} ${Math.abs(s)}) translate(-960 -842)">
+     <image href="${n}.png" width="1920" height="1080"/>
+     <image href="${LUVA}" width="1024" height="1024" transform="translate(${lx} ${ly}) rotate(${lr}) scale(${ls}) translate(-450 -840)"/>
+   </g>`).join('');
+</script>
+</body></html>

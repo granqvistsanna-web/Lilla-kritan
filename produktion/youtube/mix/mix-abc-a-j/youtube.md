@@ -1,5 +1,7 @@
 # ABC-mixen A–J – text till YouTube
 
+**Arkiverad 2026-12-10, laddas inte upp.** Ersatt av ABC-mixarna med fyra bokstäver (Mix 1 A–D, Mix 2 E–H); 43 min var för långt. `satt-ihop.py` här bygger de nya mixarna och ska vara kvar.
+
 Kanal: **lilla kritan**. Fil: `mix-abc-a-j.mp4` (42:51, 1920×1080), byggd 2026-11-30, ombyggd 2026-12-05 med nya A, E, G och H (`python3 satt-ihop.py`). Miniatyr: `thumbnail/miniatyr-strimma.png` (blå strimma, "43 min", tre klossar, godkänd av Sanna 2026-11-30). **Inte uppladdad.** Väntar på Sannas godkännande av mixen.
 
 Kapitlen kommer ur `kapitel.txt` (var för sig minst 4 min). Prenumerera-kortet ingår i J. **Byggs mixen om: gör om kapitlen.**

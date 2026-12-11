@@ -5,13 +5,20 @@
 <!-- Hjältebilden till mix 5:s miniatyr, utan text: kaninen (022), leoparden (028, 029) och zebran (026, 027) tillsammans på
      det nya introts himmel och gräs, så att bilden säger "mix" och inte liknar någon enskild films miniatyr.
      Figurerna: figurer.mjs (riggarnas uttryck.html). Bakgrunden: samma som mix 3 (introts tomma himmel och gräs, före logotypen).
-     Varje figur: [fil, fotens x, fotens y, skala]; foten ligger vid (960, 842) i figurens 1920-bild. -->
+     Större djur och små vita stjärnor i kod: Sanna 10/12. Varje figur: [fil, fotens x, fotens y, skala]; foten ligger vid (960, 842) i figurens 1920-bild. -->
 <svg viewBox="0 0 1280 720">
   <image href="bakgrund.png" width="1280" height="720"/>
+  <!-- ett moln till (Sanna 10/12): bakgrundens moln, mindre, uppe till höger -->
+  <svg id="moln2" x="1105" y="118" width="88" height="51" viewBox="595 50 107 62"><image href="bakgrund.png" width="1280" height="720"/></svg>
+  <g id="glimt"></g>
   <g id="f"></g>
 </svg>
 <script>
-const FIG = [['kaninen-kanel', 640, 690, 0.78], ['zebran-zebbe', 1160, 690, 0.78], ['leoparden-lova', 900, 745, 0.9]];
+const GLIMT = [[585, 40, 9], [700, 120, 6], [780, 30, 7], [990, 70, 10], [1080, 140, 6], [1235, 45, 8], [1150, 230, 7], [640, 250, 6], [860, 175, 5], [1260, 190, 6], [930, 18, 5], [1030, 215, 5]];   // små vita stjärnor i kod (Sanna 10/12): [x, y, storlek]
+document.getElementById("glimt").innerHTML = GLIMT.map(([x, y, s]) =>
+  `<path d="M${x} ${y - s}Q${x} ${y} ${x + s} ${y}Q${x} ${y} ${x} ${y + s}Q${x} ${y} ${x - s} ${y}Q${x} ${y} ${x} ${y - s}Z" fill="#fff" opacity="0.92"/>`).join("")
+  + [[640, 85], [735, 200], [905, 95], [1120, 95], [1200, 150], [820, 250], [1015, 160]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="#fff" opacity="0.85"/>`).join("");
+const FIG = [['kaninen-kanel', 632, 682, 0.87], ['zebran-zebbe', 1168, 682, 0.87], ['leoparden-lova', 900, 738, 1.0]];
 document.getElementById('f').innerHTML = FIG.map(([n, x, y, s]) =>
   `<image href="${n}.png" width="1920" height="1080" transform="translate(${x} ${y}) scale(${s}) translate(-960 -842)"/>`).join('');
 </script>

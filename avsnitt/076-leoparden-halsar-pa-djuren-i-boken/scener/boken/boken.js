@@ -213,7 +213,8 @@ async function djurRigg(n) {
   const IM = Object.fromEntries(await Promise.all(rig.lager.map(async d => [d, await bild(fil(d))])));
   if (n === 'ku1') for (const d of rig.lager) IM[d] = brun(IM[d]);   // fix 12: brun i 076
   const c0 = duk(rig.storlek, rig.storlek), q0 = c0.getContext('2d'); for (const d of rig.lager) q0.drawImage(IM[d], 0, 0);
-  const R = ruta(c0), PX = 90, PT = 110, C = duk(R.w + 2 * PX, R.h + PT), q = C.getContext('2d'), T = tex(C);
+  // fix 16: katten sitter (2:30): plats för huvudet och örat ovanför när kroppen reser sig (077 fix 3, PT 110 → 240)
+  const R = ruta(c0), PX = n === 'katt' ? 170 : 90, PT = n === 'katt' ? 240 : 110, C = duk(R.w + 2 * PX, R.h + PT), q = C.getContext('2d'), T = tex(C);
   const hc = h * C.height / R.h, k = forbered(U.kort(T, hc, 0, 0, { y: SIDA - 0.012 * h }));
   const fx = R.ox + R.w / 2, fy = R.oy + R.h, s = hc / C.height, ox = PX - R.ox, oy = PT - R.oy, P = rig.delar;
   const ogon = Array.isArray(rig.oga[0]) ? rig.oga : [rig.oga], HV = P.huvud.vridpunkt, MUN = rig.mun || [ogon[0][0] - 10, ogon[0][1] + 70, 30];
@@ -374,7 +375,7 @@ const KU = RM.KATTUT;   // fix 12: huvudet i luckan ca 1,1 s (mjau, blink, öron
   vag(K, S12 + KU.kik[0], S12 + KU.kik[1], [[x0 + 0.12, LYFT_L, Z_LAD], [x0, LYFT_L, Z_LAD]], 'smyg');
   vag(K, S12 + KU.ut[0], S12 + KU.ut[1], [[x0, LYFT_L, Z_LAD], [x0 - 0.06, LYFT_L * 0.6, Z_LAD + 0.08], [...KATTER2.katt.slice(0, 1), 0, KATTER2.katt[1]]], 'hopp');
 }
-const KU_UT = { ku1: [S13 + 1.15, S13 + 1.3, S13 + 1.85, [0.84, 0.0]], ku2: [S14 + 0.25, S14 + 0.4, S14 + 0.95, KATTER2.ku2], ku3: [S14 + 1.45, S14 + 1.55, S14 + 2.1, KATTER2.ku3] };   // fix 12 (QA 9/12): den tredje kommer när den andra har landat (förut 0,95–1,55)
+const KU_UT = { ku1: [S13 + 1.15, S13 + 1.3, S13 + 1.85, [0.84, 0.0]], ku2: [S14 + 0.25, S14 + 0.4, S14 + 0.95, KATTER2.ku2], ku3: [S14 + 0.9, S14 + 1.55, S14 + 2.1, KATTER2.ku3] };   // fix 16 (QA 10/12): den tredje glider in i hålet när den andra hoppat ut (0,9), så att hålet aldrig står tomt och mörkt   // fix 12 (QA 9/12): den tredje kommer när den andra har landat (förut 0,95–1,55)
 for (const [n, [p0, p1, p2, mal]] of Object.entries(KU_UT)) {
   const K = await inst(n + '_2', n, 2, [LMID + 0.15, LYFT_L, Z_LAD], { syns: t => t > p0, klipp: (t, x, z) => iLuckan(null, t, x, z, p1) }), x0 = LMID - K.D.hx;
   vag(K, p0, p1, [[x0 + 0.08, LYFT_L, Z_LAD], [x0, LYFT_L, Z_LAD]], 'smyg');
@@ -393,7 +394,7 @@ vag(DJ.ku3_2, S15c + GO.ga[0], S15c + GO.ga[1], [KATTER2.ku3, [KATTER2.ku3[0] - 
 const LYFT_GOM = 0.065, UT_X = BAL2.x - BALW / 2 - DJ.ku3_2.D.halv - 0.02;
 vag(DJ.ku3_2, S15e + 0.25, S15e + 0.85, [[GOM_X, 0, BALZ], [GOM_X, LYFT_GOM, BALZ]], 'smyg');
 vag(DJ.ku3_2, S15d + TT.ut[0], S15d + TT.ut[1], [[GOM_X, LYFT_GOM, BALZ], [UT_X, LYFT_GOM * 0.6, BALZ]], 'trav');
-vag(DJ.ku3_2, S15d + TT.ut[1], S15d + TT.ut[2], [[UT_X, LYFT_GOM * 0.6, BALZ], [BAL2.x - BALW / 2 + 0.05, 0, BAL2.z + 0.16]], 'hopp');   // fix 12: fram framför balens vänstra hörn, mitt i bild
+vag(DJ.ku3_2, S15d + TT.ut[1], S15d + TT.ut[2], [[UT_X, LYFT_GOM * 0.6, BALZ], [UT_X, 0.03, BAL2.z + 0.07], [BAL2.x - BALW / 2 + 0.05, 0, BAL2.z + 0.16]], 'hopp');   // fix 16 (QA 10/12 2:25): först fram förbi balens kant, sedan åt höger (förut rakt snett genom hörnet)   // fix 12: fram framför balens vänstra hörn, mitt i bild
 // egna mjau: under rad 15a och tittut rör bara den kattunge som låter munnen ([start, ljud, kattunge])
 const KUEGEN = [...RM.KUMJAU.map((o, i) => [S('15a') + o, ['kattunge-mjau/kattunge-mjau-3', 'kattunge-mjau/kattunge-mjau-4', 'kattunge-mjau/kattunge-mjau-6'][i], 'ku' + (i + 1)]),
   [S15d + TT.pip, 'pip-mjau/pip-mjau-1', 'ku3']];
@@ -573,6 +574,9 @@ function djurNu(I, t) {
     const dopp = bump(DOPP, DOPP + 0.6, t, 0.2); st.ned += 46 * dopp; st.hg += 10 * dopp;
     const sk = bump(SKAK, SKAK + 0.7, t, 0.1); st.luta += 9 * sk * Math.sin((t - SKAK) * 2 * PI * 4.5); st.sq += 0.04 * sk * Math.sin((t - SKAK) * 2 * PI * 9); st.bl = Math.min(st.bl, 1 - 0.9 * sk);
     st.svans += 10 * bump(SKAK + 0.7, SKAK + 2.5, t, 0.3) * Math.sin(t * 2 * PI * 3);
+    // fix 16 (QA 10/12 3:27–3:32 "dog frozen by the pond"): viftar vidare, tittar sig omkring och flämtar tills de går till stallet
+    { const ef = bump(SKAK + 2.3, S('v3') + 1.0, t, 0.4); st.svans += 9 * ef * Math.sin(t * 2 * PI * 2.4); st.hg += ef * (5 * Math.sin((t - SKAK) * 2 * PI * 0.35) + 3 * Math.sin((t - SKAK) * 2 * PI * 0.9));
+      st.oron = st.oron.map((v, i) => v + 8 * ef * Math.sin((t - SKAK) * 2 * PI * (0.6 + 0.25 * i))); st.tu = Math.max(st.tu || 0, 0.7 * bump(SKAK + 3.0, SKAK + 5.5, t, 0.3)); st.pant = Math.sin((t - SKAK) * 2 * PI * 3.2); }
   }
   // uppslag 4
   if (nm === 'hund4') { for (const v of HJ.vov) hoppa(st, t, S31 + v - 0.15, h, o); st.svans += 14 * bump(S31 + HJ.ga[1], S31 + HJ.ia + 1, t, 0.3) * Math.sin(t * 2 * PI * 3.2);
@@ -597,15 +601,21 @@ function djurNu(I, t) {
     st.mu = Math.max(st.mu, 0.45 * bump(a, a + 0.55, t, 0.05) * Math.abs(Math.sin((t - a) * 2 * PI * 3))); }
   { const sk = sankMat(nm, t); if (sk) { st.ned += sk[0] * sk[1]; if (nm === 'hast') x += 0.07 * sk[0]; } }   // fix 11: hästen kliver fram till moroten   // fix 8: sänker huvudet till moroten i leopardens tass (Sanna 9/12, 3:21)
   if (nm === 'hast') nicka(st, t, S28m + MA.hast.bett[2] + 0.7);
-  if (nm === 'asna') nicka(st, t, S31m + MA.asna.bett[2] + 0.4);
+  if (nm === 'asna') { nicka(st, t, S31m + MA.asna.bett[2] + 0.4); nicka(st, t, S31m + MA.asna.svar + 0.2); }   // fix 16: nickar på "Ja, den säger tack!"
   if (nm === 'ku1_4') st.sitt = mjuk((t - SITT) / 0.6);   // fix 8: sätter sig
   if (nm === 'ku1_2') st.sitt = bump(SITT2[0], SITT2[1], t, 0.6);   // fix 11
   if (nm === 'katt2') st.andas += 0.025 * bump(S15c, S('v2'), t, 0.6) * Math.sin((t - S15c) * 2 * PI / 2.4);   // fix 11: andas lugnt och synligt
+  // fix 16 (Sanna 10/12 2:30 "have mama cat sit"): katten sätter sig när leoparden vinkar hej då och sitter kvar tills sidan vänds
+  if (nm === 'katt2') st.sitt = mjuk((t - S('v2') + 0.3) / 0.6);
+  // fix 16 (Sanna 10/12 2:31 "have brown kitty sniff ground"): den bruna kattungen nosar i gräset efter nicken, som hunden på rad 20
+  if (nm === 'ku1_2') { const V2 = S('v2'), sn = bump(V2 + 1.1, V2 + 3.3, t, 0.3); st.ned += 130 * sn + 8 * sn * Math.sin((t - V2) * 2 * PI * 5); st.hg += 22 * sn; x -= 0.008 * sn; st.snus = sn;
+    st.oron = st.oron.map((v, i) => v + (i ? 6 : -6) * sn * Math.sin((t - V2) * 2 * PI * 0.9)); }
   // fix 12 (QA 9/12, "every animal holds one pose for 3–4 s after its entrance"): när djuret kommit fram gungar det till, tittar upp
   // och rycker på svansen och ett öra
   for (const [, b, , typ] of I.vag) { if (typ === 'smyg' || t < b || t > b + 1.3) continue; const u = t - b;
     st.sq -= 0.035 * dampa(u, 1.6, 3.5); st.hg += 7 * Math.sin(PI * k01(u / 1.1)); st.svans -= 14 * Math.sin(PI * k01(u / 0.7)); st.oron[0] -= 12 * Math.sin(PI * k01((u - 0.3) / 0.35)); }
   { const mx = titta(I, t); if (mx != null) { st.ox = Math.max(-1, Math.min(1, Math.tanh((mx - x) * 7) * flipVid(I, t))); st.oy = -0.35; } }
+  if (st.snus) { st.oy = lerp(st.oy || 0, 0.5, st.snus); st.ox = lerp(st.ox || 0, 0.6 * flipVid(I, t), st.snus); }   // fix 16: tittar ner i gräset när den nosar
   st.svans += 8 * st.gl * Math.sin(t * 2 * PI * 2);
   { const m = 12 * Math.min(1, 2 * st.mu); st.oron = st.oron.map((v, i) => v + (i ? -m : m)); }   // fix 11: öronen följer djurets eget ljud
   return { x, y: y + o.y, z, st, flip: flipVid(I, t) };
@@ -616,7 +626,10 @@ const LOCK = U.LUCKOR.lock, RAM = U.LUCKOR.ram;
 { const g = LOCK.m.geometry.clone().translate(0, -LOCK.h, 0); LOCK.m.geometry = g; for (const c of LOCK.m.children) c.geometry = g; LOCK.m.scale.y = 1;
   LOCK.y = LADFOT + LUCKGANG; LOCK.z = LAD2[1] + 0.012; LOCK.hog = 0; }
 const LUCKTID = [[S12 + 0.3, S12 + 0.55, S12 + KU.stang[0], S12 + KU.stang[1]], [S13 + 1.0, S13 + 1.15, S13 + 1.9, S13 + 2.1], [S14 + 0.12, S14 + 0.25, S14 + 2.15, S14 + 2.35]];
-const VICK = [S12, S13 + 0.2, ...RR['10'].ljud.map(([, o]) => S('10') + o + 0.05)];   // fix 12: och på varje mjau i "Hör du?"   // vickar innan den öppnas (ansats) och när det piper bakom den
+// fix 16 (QA 10/12): katten och kattungarna i luckans hål var suddiga och bleka (skärpan låg på vyns mål framför ladan). Medan någon
+// är i hålet flyttas skärpan till hålet och oskärpan minskas
+const LUCKMITT = v3(LMID, (HAL_L[2] + HAL_L[3]) / 2, Z_LAD), LUCKFOKUS = [[S12 + KU.kik[0], S12 + KU.ut[1]], ...Object.values(KU_UT).map(([a, , c]) => [a, c])];
+const VICK = [S12, S13 + 0.2, S('11') + 1.6, S('11') + 3.0, ...RR['10'].ljud.map(([, o]) => S('10') + o + 0.05)];   // fix 12: och på varje mjau i "Hör du?"   // vickar innan den öppnas (ansats) och när det piper bakom den
 function luckan(t) {
   let a = 0; for (const [o0, o1, s0, s1] of LUCKTID) { if (t < o0 || t > s1 + 0.6) continue; a = 1.75 * (t < s0 ? mjuk((t - o0) / (o1 - o0)) : 1 - in2((t - s0) / (s1 - s0))) - 0.12 * dampa(t - s1, 3, 6); }
   return Math.abs(a + VICK.reduce((s, v) => s + 0.12 * bump(v, v + 0.3, t, 0.06) * Math.sin((t - v) * 2 * PI * 5), 0));   // fix 15 (render.mjs --kontroll, 10/12): vickningen och studsen gick bakåt in genom ramen; nu studsar locket mot ramen
@@ -816,7 +829,9 @@ function leoparden(t, pos, g) {
     case '33': { const a = RM.ANKOMST.in[1] + 0.3; if (tl > a && tl < a + 2.8) [f, p] = L.ROR.klappa(tl - a); blick(10, 3); f = L.blanda(f, 'jatteglad', 0.8 * mjuk((tl - 1) / 0.5)); break; }
     case '34': blick(-12, 2, mjuk(tl / 0.6)); break;
     case '28m': case '31m': {
-      if (id === '28m') [f, p] = nick(f, p, t - M('28m', '52') - L_('52') + 0.1);   // fix 15 (stilla 2,4 s): nickar glatt efter Malins mums   // fix 7/8: tar en morot ur korgen, håller fram den till hästens (28m) eller åsnans (31m) mun
+      if (id === '28m') [f, p] = nick(f, p, t - M('28m', '52') - L_('52') + 0.1);
+      if (id === '31m') { [f, p] = nick(f, p, t - S31m - MA.asna.ia - 0.3);
+        const ned = bump(S31m + MA.asna.bett[2] + 0.6, slut('31m') + 0.6, t, 0.5); p = { ...p, armar: [p.armar[0] - 30 * ned, p.armar[1]] }; }   // fix 16 (QA 10/12 4:25): tassen ner från åsnans mun när moroten är slut   // fix 16: nickar mot åsnan när den svarar   // fix 15 (stilla 2,4 s): nickar glatt efter Malins mums   // fix 7/8: tar en morot ur korgen, håller fram den till hästens (28m) eller åsnans (31m) mun
       { const [I, R0, { tar, fram: f0, bett }] = id === '28m' ? [HAST, S28m, MA.hast] : [ASNA, S31m, MA.asna], S34m = R0;
         const a = S34m + tar[0], b = S34m + bett[2] + 0.3; if (t < a - 0.35 || t > b + 0.45) break;
         const l = djurNu(I, t), D = I.D, sk = sankMat(I.D === HAST.D ? 'hast' : 'asna', t), mun = D.varld([D.MUN[0], D.MUN[1] + (sk ? sk[0] * sk[1] : 0)], l.x, D.k.y + l.y, l.flip).add(v3(0.04, id === '31m' ? -0.03 : -0.01, 0));   // fix 14 (Sanna 10/12 4:21 "hold carrot a bit lower by åsna mouth"): 0,02 lägre vid åsnan
@@ -1050,7 +1065,9 @@ async function bildruta(t) {
     const s = !vr || u < VT.ner ? 1 : u < VT.ner + VT.vand ? 1 - mjuk((uu - 0.5) / 0.3) : reser((u - VT.ner - VT.vand - 0.05 - 0.09 * i) / 0.4);
     m.scale.setScalar(Math.max(0.001, s)); m.visible = s > 0.01; });
   // kameran, kritan, krumelurerna, siffrorna, dropparna, glimtarna
-  DOF.fokus(RKV || KAM.aktiv(t)); scen.updateMatrixWorld(true);
+  { const v = RKV || KAM.aktiv(t), k = LUCKFOKUS.reduce((m, [a, b]) => Math.max(m, bump(a - 0.2, b, t, 0.3)), 0);   // fix 16: skärpan på kattluckan
+    DOF.fokus(k > 0.001 ? { ...v, mal: v.mal.clone().lerp(LUCKMITT, k), blur: v.blur * (1 - 0.6 * k) } : v); }
+  scen.updateMatrixWorld(true);
   let ov = KR.rita(t) + krumelurer(t) + siffror(t) + fjaril(t) + glitter(t) + stran(t);   // fix 12: livet på uppslagen
   // fix 12 (QA 9/12): ett stort plask (en krona av droppar åt alla håll och ljusa stänk), och stora droppar när hunden skakar sig, åt båda hållen
   ov += droppar(t, PLASK_T, v3(P3[0], SIDA + 0.01, P3[2] + 0.02), 0, 22, 1.7, '#6CB4E6', 1.25, 0.8, 2.4) + droppar(t, PLASK_T + 0.04, v3(P3[0] + 0.02, SIDA + 0.01, P3[2] + 0.02), 0.1, 10, 1.35, '#9FD0F2', 1.0, 0.9, 2.4) + ringar(t);   // fix 14: mindre, snabbare
@@ -1090,7 +1107,8 @@ U.VY.trag = () => [v3(-0.22, 0.4, 1.34), v3(-0.22, 0.19, 0.0), 32];   // fix 12:
 U.VY.damm = () => [v3(-0.63, 0.27, 0.78), v3(-0.63, 0.09, -0.05), 30];
 U.VY.blot = () => [v3(-0.29, 0.3, 1.1), v3(-0.29, 0.24, 0.15), 28];   // fix 12: leoparden och hunden hela (närbilden skar hunden och korgen)
 // fix 12 (QA 9/12, utsnitt): ingen halv figur i kanten i en stillastående bild, och de långa inställningarna bryts
-U.VY.mataNara = () => [v3(-0.03, 0.33, 0.74), v3(-0.03, 0.29, 0.15), 30];   // hästens huvud och leoparden nära vid tuggorna och "Vad säger hästen?"
+U.VY.mataNara = () => [v3(-0.03, 0.38, 0.88), v3(-0.03, 0.33, 0.15), 30];
+U.VY.mata = () => [v3(0.19, 0.35, 1.3), v3(0.19, 0.21, 0.1), 30];   // fix 16 (QA 10/12 4:29): hunden i mitten (P4.HM) hel i bild, inte halv i kanten (förut x 0,3, z 1,2)   // fix 16 (QA 10/12 1:00): lite längre ut och högre, hästens öron i bild   // hästens huvud och leoparden nära vid tuggorna och "Vad säger hästen?"
 U.VY.mata1B = () => { const [p, m, f] = U.VY.mata1(); return [p.clone().lerp(m, 0.08), m.clone(), f]; };
 U.VY.kattungarNara = () => [v3(0.95, 0.17, 0.85), v3(0.95, 0.13, 0.15), 20];   // de tre kattungarna nära (15a, 15b), katten utanför
 U.VY.hund = () => [v3(-0.06, 0.32, 1.15), v3(-0.06, 0.25, 0.25), 30];   // leoparden, korgen och hunden hela (förut x 0,12, korgen och hatten skars)
@@ -1104,7 +1122,7 @@ U.VY['hej-hund'] = () => [v3(-0.12, 0.17, 0.63), v3(-0.12, 0.15, 0.3), 30];   //
 U.VY.leo4 = () => [v3(0.62, 0.36, 1.55), v3(0.62, 0.25, 0.2), 30];   // leoparden vinkar mellan åsnan och hästen, alla tre hela (förut två halva huvuden)
 U.VY.hastKom = () => [v3(0.66, 0.38, 1.5), v3(0.66, 0.22, 0.0), 30];   // fix 9: hästen in från höger till höstacken, leoparden och korgen i bild, inte bokens kant
 const KAM = kamera(cam, U.VY, { fovGlid: true, lyft: () => 0, blur: n => /nara|Nara/.test(n) ? 0.008 : /halv|hund|katt|lek|pinne|trag|asna|hast|leo4|ho|hej|lucka|koja|stall4|mata/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
-const GLID = { '03': [0, 1.6], '04': [0, 1.0], '07': [0.2, 1.2], '12': [0.1, 1.0], '13': [0.1, 1.0], '15e': [0, 1.2], '18a': [0, 0.8], '19': [0.05, 1.2], '33': [0.2, 1.0], '35': [0, 1.0], '36': [0, 1.0], '38': [0, 1.2], '39': [0, 1.0], '40': [0, 1.0], '41': [0, 0.9], '42': [0, 1.0] };
+const GLID = { '03': [0, 1.6], '04': [0, 1.0], '07': [0.2, 1.2], '12': [0.1, 1.0], '13': [0.1, 1.0], '15e': [0, 1.2], '18a': [0, 0.8], '19': [0.05, 1.2], '33': [0.2, 1.0], '35': [0, 1.0], '36': [0, 1.0], '38': [0, 1.2], '39': [0, 1.4], '40': [0, 1.4], '41': [0, 1.4], '42': [0, 1.4] };   // fix 16 (QA 10/12): lugnare glid mellan hej då-bilderna (förut 0,9–1,0)
 let forra = '';
 const G0 = v3(0, SIDA, 0);
 for (const r of RAD) {

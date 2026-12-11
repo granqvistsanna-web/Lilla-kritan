@@ -63,3 +63,5 @@
 63-var-ar-svarta  [curious] Oj! Var är den svarta kattungen?
 64-kan-du-hitta  [curious] Kan du hitta den?
 65-tittut  [happy] Tittut! Där är den!
+84-vad-sager-asnan  [curious] Vad säger åsnan?
+85-den-sager-tack  [happy] Ja, den säger tack!

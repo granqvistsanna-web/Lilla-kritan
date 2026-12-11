@@ -1,8 +1,8 @@
 # Julmix – text till YouTube
 
-**Inte uppladdad.** Utkast 2026-12-09, väntar på att Sanna godkänner filmen.
+**Live:** https://youtu.be/qC3B1XA3krw (uppladdad och publicerad 2026-12-10, Sanna godkände).
 
-Kanal: **lilla kritan**. Fil: `jul-mix.mp4` (1:19:51), byggd 2026-12-09 kväll med nya Borsta, borsta jul (Suno) och QA-fixarna i 034, 039, 041, 047, 050, tittut och pussel lucka 13 med `bash produktion/youtube/mix/scenmix.sh jul-mix`. Miniatyr: `thumbnail/miniatyr-strimma.png` (röd strimma, "Julmix", "80 min"; grisen, lammet och hunden i tomteluvor vid julgranen, Sanna valde alternativ A 9/12).
+Kanal: **lilla kritan**. Fil: `jul-mix.mp4` (1:19:51), byggd 2026-12-09 kväll med nya Borsta, borsta jul (Suno) och QA-fixarna i 034, 039, 041, 047, 050, tittut och pussel lucka 13 med `bash produktion/youtube/mix/scenmix.sh jul-mix`. Miniatyr: `thumbnail/miniatyr-strimma.png` (röd strimma, "Julmix", "80 min"; grisen, lammet och hunden i tomteluvor vid julgranen, Sanna valde alternativ A 9/12). **B godkänd 10/12:** `thumbnail/miniatyr-strimma-b.png` ("Julmix / alla luckorna", grisen och hunden vid en stor julgran, stjärnor i kod, fallande snö, blå himmel; `thumbnail/hjalte/index-b.html`). Uppladdad i YouTube Studio 2026-12-10.
 Kapitlen kommer ur `kapitel.txt`, med ändringar för YouTube: introt (9 s) ingår i första kapitlet och prenumerera-kortet (6 s) i det sista, eftersom kapitel måste vara minst 10 s. Svaret står inte i kapitlet (pusslen heter "Lägg pussel", gissa heter "Gissa teckningen"). **Byggs mixen om: gör om kapitlen.**
 **Ljudkrediterna (CC BY) måste stå i beskrivningen:** samma fyra som i julkalenderns luckor (`julkalender-youtube.md`).
 
@@ -10,7 +10,7 @@ Kapitlen kommer ur `kapitel.txt`, med ändringar för YouTube: introt (9 s) ing�
 
 ## Titel
 ```
-Jul för barn 🎄 80 minuter julsagor och sånger på svenska | Lilla Kritan
+Jul för barn 🎄 80 minuter tecknat barnprogram på svenska | Lilla Kritan
 ```
 
 ## Beskrivning

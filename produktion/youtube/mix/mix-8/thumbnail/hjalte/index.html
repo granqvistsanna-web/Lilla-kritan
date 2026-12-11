@@ -7,12 +7,29 @@
      Figurerna: figurer.mjs (riggarnas uttryck.html). Bakgrunden: samma som mix 3 (introts tomma himmel och gräs, före logotypen).
      Varje figur: [fil, fotens x, fotens y, skala]; foten ligger vid (960, 842) i figurens 1920-bild. -->
 <svg viewBox="0 0 1280 720">
-  <image href="bakgrund.png" width="1280" height="720"/>
-  <g id="f"></g>
+  <!-- Mindre himmel (Sanna 10/12): hela bilden förstoras 1,32 gånger kring (900, 720), så att figurerna fyller höjden och gräset syns kvar. -->
+  <g transform="translate(900 720) scale(1.32) translate(-900 -720)">
+    <image href="bakgrund.png" width="1280" height="720"/>
+    <g id="f"></g>
+  </g>
+  <!-- Stjärnor i himlen (Sanna 10/12): gula klistermärken med vit kant, lite snett, plus små gnistor. Ovanför zoomen så att de inte förstoras. -->
+  <defs>
+    <path id="stj" d="M0,-1 C0.12,-0.42 0.22,-0.32 0.95,-0.31 C0.38,0.1 0.34,0.22 0.59,0.81 C0.08,0.45 -0.08,0.45 -0.59,0.81 C-0.34,0.22 -0.38,0.1 -0.95,-0.31 C-0.22,-0.32 -0.12,-0.42 0,-1Z"/>
+    <path id="gn" d="M0,-1 Q0.12,-0.12 1,0 Q0.12,0.12 0,1 Q-0.12,0.12 -1,0 Q-0.12,-0.12 0,-1Z"/>
+  </defs>
+  <g id="stjarnor"></g>
 </svg>
 <script>
-const FIG = [['dinon-disa', 640, 690, 0.78], ['leoparden-lova', 1160, 690, 0.78], ['hunden-hugo', 900, 745, 0.9]];
+const FIG = [['dinon-disa', 680, 700, 0.78], ['leoparden-lova', 1125, 730, 0.78], ['hunden-hugo', 905, 750, 0.8]];   // leoparden lägre: tidscirkeln står uppe till höger
 document.getElementById('f').innerHTML = FIG.map(([n, x, y, s]) =>
   `<image href="${n}.png" width="1920" height="1080" transform="translate(${x} ${y}) scale(${s}) translate(-960 -842)"/>`).join('');
+const STJ = [[640, 62, 30, -12], [800, 118, 20, 10], [960, 48, 32, 8], [1015, 130, 18, -8]];   // uppe till höger står tidscirkeln
+const GN = [[715, 125, 9], [890, 100, 8], [575, 140, 7], [1040, 60, 7]];
+document.getElementById('stjarnor').innerHTML =
+  STJ.map(([x, y, r, v]) => `<g transform="translate(${x} ${y}) rotate(${v}) scale(${r})">
+    <use href="#stj" fill="#fff" stroke="#fff" stroke-width="${0.34}" stroke-linejoin="round"/>
+    <use href="#stj" fill="#FFD54A" stroke="#F5B82E" stroke-width="${0.06}" stroke-linejoin="round"/>
+    <ellipse cx="-0.2" cy="-0.25" rx="0.16" ry="0.09" fill="#fff" opacity="0.55" transform="rotate(-30 -0.2 -0.25)"/></g>`).join('') +
+  GN.map(([x, y, r]) => `<use href="#gn" fill="#FFF7D1" transform="translate(${x} ${y}) scale(${r})"/>`).join('');
 </script>
 </body></html>

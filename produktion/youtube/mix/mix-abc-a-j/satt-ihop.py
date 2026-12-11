@@ -84,6 +84,7 @@ def krit(fore, efter, farg):
 
 def del_(i):
     l, f, L, inn, slut, farg, o = DELAR[i]
+    if i == 0: inn = 0   # mixens första bokstav börjar med filmens "Hej hej!" (Sanna 2026-12-10, Mix 2 började på "Titta!")
     ut = o['krit'] + KRIT if 'krit' in o else slut + HALL
     sek = klipp(f'{i}a', f, inn, ut, tal=min(slut, ut) - inn, fadein=i > 0)
     g, sist = o.get('gissa'), i + 1 == len(DELAR)

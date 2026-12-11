@@ -35,3 +35,5 @@ Alla nio sångerna i en lång stund med Lilla Kritan. Sjung med i rosa, röda, b
 Sångerna börjar efter sitt intro (019: 11,3 s, borstasångerna 8,6 s där sången börjar under det turkosa kritsvepet, de andra 9 s) och kortas aldrig. Kritsvepet i nästa sångs färg på varje skarv; borstasångernas turkos är `2fb5a8` (mätt ur 030, renderad i `../mix-1/kritsvep/bilder/`).
 031 är Murekalåten utan sång (instrumental) och har ingen egen YouTube-sida än; beskrivningen säger därför "borsta", inte "sjung".
 Ljudet: sångerna jämnade till ca −15 LUFS (bara nivån, inget klipps). Bygg om mixen innan uppladdning om någon sång renderas om.
+
+**Miniatyr bytt 2026-12-10** i YouTube Studio: större djur, ett moln till och små vita stjärnor i kod (`thumbnail/miniatyr-strimma.png`; den förra är `miniatyr-strimma-forra.png`).
