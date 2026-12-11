@@ -1,6 +1,6 @@
 # Doktorn A
 
-**Art:** doktor (människa) · **Favoritsak:** – · **Status:** ✅ Vald för 046 av Sanna 2026-11-20, rigg klar
+**Art:** doktor (människa) · **Favoritsak:** – · **Status:** ✅ Vald för 046 av Sanna 2026-11-20, rigg klar. Också sjuksköterskan (*nurse*) i Kritans ABC N på engelska (2026-12-11)
 
 > **Besöket** ([`format/besoket.md`](../format/besoket.md)): den tysta doktorn, först i 046 *Kaninen går till doktorn*. Mer mänskliga proportioner än Mor (Sanna 2026-11-20): ett runt huvud på kort hals, kropp i rock, långa raka armar och ben. Sanna valde A för 046 (2026-11-20); B sparas till BVC eller tandläkaren.
 >

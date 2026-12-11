@@ -6,6 +6,7 @@
 <script src="/verktyg/kritan-ritar.js"></script>
 <script src="/verktyg/blinka.js"></script>
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+<script src="/verktyg/doktor-saker.js"></script>
 <script src="/produktion/youtube/alfabet/abc-e/klossar.js"></script>
 <script>
 // Kritans ABC N efter recept 3 (2026-12-05), kopierad ur abc-m-recept-3/: nyckelpigan hittar en låst kista. Kritan ritar fel (en bil, som backar in
@@ -88,11 +89,22 @@ const SAKER = {
       ['hal', ny(ell(228, 230, 89, 94)), '#B07A12', 12, 0.6],
       ['tander', ny('M760 296 L760 372 M868 296 L868 376'), '#B07A12', 12, 0.5]] },
 };
+// Engelska (Sanna 2026-12-11): nyckelpigan börjar inte på N, så kompisen är sjuksköterskan (nurse), riggen doktorn-a (046), i skalan DQ.
+// Konturen ur cut/doktorn-a-faceless.png (delarna lagda på varandra), strecken i riggens 1024-ruta (håret, kragen, fickan, ansiktet ur uttryck.html).
+const DQ = 0.5, DOKT = [1024, 1024, 1024 * DQ, 252 + (1024 - 975) * DQ], di = d => iTeckning(d, ...DOKT);
+if (EN) Object.assign(SAKER.nyckelpiga, { rigg: 'doktorn-a', riggSkala: DQ, platta: ['#7FC8A9', 26, 480, -0.08], fragaVid: 'krage',
+  streck: [['kontur', await kontur('karaktarer/doktorn-a/premium/cut/doktorn-a-faceless', ...DOKT), '#6E6A66', 15, 6.0],
+    ['har', di('M372 300 Q330 210 380 150 Q440 70 520 80 Q610 75 650 150 Q690 220 650 300'), '#8C3B1E', 13, 1.0],
+    ['krage', di('M450 385 L508 515 L570 385'), '#6E6A66', 11, 0.6],
+    ['ficka', di('M567 505 L625 505 L625 560 L567 560 Z'), '#6E6A66', 10, 0.45],
+    ['oga-l', di(ifyllt(435, 399, 11, 1.3)), '#2B2523', 11, 0.4],
+    ['oga-r', di(ifyllt(588, 399, 11, 1.3)), '#2B2523', 11, 0.4],
+    ['mun', di('M480 478 Q512 500 544 478'), '#4A1418', 9, 0.35]] });
 if (EN) {   // engelska: nallen blir halsbandet (rekvisita/halsband-abc, 747 × 917, hålet genomskinligt) och nöten (ekollonet ur E) kommer upp efter det; ingen av dem ritas
   Object.assign(SAKER.nalle, { bild: passa('halsband-abc/cut/halsband-abc', 747, 917, 0, 917, 300), ogon: [], platta: ['#B9A3DB', 100, 380, -0.06] });
   SAKER.not = { platta: ['#8FC9E8', 155, 250, 0.08], fraga: 'p-vad-blir', lang: 'p-not', berom: 'p-ocksa-not', bild: passa('ekollon/cut/ekollon', 681, 874, 0, 874, 190), skuggaB: 80, streck: [] };
 }
-const RIGG_SKALA = NQ;
+const RIGG_SKALA = EN ? DQ : NQ;
 
 // ---------- scenen ----------
 document.head.insertAdjacentHTML('beforeend', `<style>
@@ -413,7 +425,7 @@ function gissning(s, levande, vanta, livSek, rit = RITA, nara = [rit[0], 640, 1.
   // "X, x, ord!" (s.kort) sägs inte längre: lät konstigt (Sanna 2026-12-06)
   s.levande.push([u + 0.2, vanta, u + 1.5]);
   s === kompis ? fxf(u + 0.4, BRUM(1), 0.9, { langd: 1.4, fade: 0.3 }) : latFx(s, u + 0.4, 1.1);   // och låter
-  u = EN ? u + 1.0 : eTon(u + 1.6, 'x-ja') + 0.1;   // engelska: inget "En! En!" (ladybug och key börjar inte på N, Sanna 2026-12-11, 0:38). C: ja! sedan jublar saken och Malin säger att ordet börjar på C
+  u = EN && s === nyckel ? u + 1.0 : eTon(u + 1.6, 'x-ja') + 0.1;   // engelska: inget "En! En!" efter key (börjar inte på N, Sanna 2026-12-11). C: ja! sedan jublar saken och Malin säger att ordet börjar på C
   fx(u + 0.1, 'jippi', 0.5);
   s.R ? s.levande.push([u + 0.1, 'hoppa']) : s.hopp.push(u + 0.1);
   t = sag(u + 0.6, s.berom);   // märket i hörnet säger sitt ljud efter varje ord (ABC-b3, Sanna 2026-11-22: fler bokstavsljud genom filmen)
@@ -590,7 +602,8 @@ START.forEach((s, i) => { const t0 = u + 0.2 + TUR.indexOf(s) * 0.8;
 u += 0.2 + 2 * 0.8 + 1.5;
 // Engelska: nyckelpigan gömmer sig i ett fågelbo (nest, Sanna 2026-12-07, som G:s paket). Boet poppar fram på hennes platta när hon har hoppat in,
 // framför hennes nedre halva, och är med i gömleken, muren och discot (hon hoppar ut ur boet och tillbaka i discot).
-if (EN) { REDE_T = u - 0.1; fx(REDE_T, 'pop', 0.7); fxf(REDE_T + 0.05, 'prassel-gras/prassel-gras-1', 0.6, { langd: 0.8, fade: 0.3 }); fxf(REDE_T + 0.5, BRUM(1), 0.6, { langd: 1.0, fade: 0.3 });
+if (false) { REDE_T = u - 0.1;   // fågelboet: bara när nyckelpigan var kompisen på engelska (sjuksköterskan sedan 2026-12-11)
+  fx(REDE_T, 'pop', 0.7); fxf(REDE_T + 0.05, 'prassel-gras/prassel-gras-1', 0.6, { langd: 0.8, fade: 0.3 }); fxf(REDE_T + 0.5, BRUM(1), 0.6, { langd: 1.0, fade: 0.3 });
   { const [x, y] = klossLage(kompis.kk, REDE_T); GN.push([REDE_T + 0.1, x, y - 20, 150, 130]); }
   kompis.lang = 'p-rede';   // i muren: "A nest!"
   u = sag(REDE_T + 0.6, 'n-rede') + 0.3; A.hopp.push(u + 0.2); kompis.hopp.push(u + 0.1); u = sag(u, 'p-ocksa-rede') + 0.6; }
@@ -624,7 +637,7 @@ const MURTID = [u, 0];   // i muren nickar klossarna fram mot kameran i stället
 // Efter blandningen: ord 2 till vänster om ord 3, kompisen ytterst till vänster. Kompisen hoppar upp först (hög båge,
 // landar sist), och de andra glider in under den när den redan är uppe, så att ingen går in i en annan kloss.
 const VANTAR = [MUR[1][0] + 440, golvY(MS), MUR[1][2]];   // UDDA 1: ord 3 väntar på golvet till höger tills den udda har landat
-const TRE_ORD = EN ? [0.05, 1.05, 2.09] : [0.05, 0.75, 1.35];   // när varje ord börjar i n-tre-pa-n (engelska "Nest, nut, necklace." mätt med silencedetect 2026-12-07)
+const TRE_ORD = EN ? [0.05, 1.06, 1.98] : [0.05, 0.75, 1.35];   // när varje ord börjar i n-tre-pa-n (engelska "Nurse, nut, necklace." mätt med silencedetect 2026-12-11)
 const KVID = [1420, 540];   // kritan vid muren (recept 3): mellan den tomma platsen och ord 3 som väntar; i bild också i 1,3-zoomen (x < 1698)
 [[kompis, UDDA === 2 ? 3 : 2, 300, 0, 1.3], [nalle, UDDA === 1 ? VANTAR : 1, 40, 0.4, 0.8], [ORD2, 0, 40, 0.4, 0.8]].forEach(([s, plats, bage, dt, sek]) => { const t0 = u + 0.3 + dt;
   flyttaK(s, t0, plats === VANTAR ? VANTAR : MUR[plats], MS, sek, bage); fx(t0, 'swoosh', 0.4); fx(t0 + sek - 0.05, 'duns', 0.35); });
