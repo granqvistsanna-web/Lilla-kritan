@@ -21106,9 +21106,10 @@
   "sec": 83,
   "tags": [],
   "note": "better sound effect, create new",
-  "fixed": false,
+  "fixed": true,
   "at": 1797083042265,
-  "render": "2026-12-12 00:06 (Nytt ljus från uppslag.js (mjuka skuggor, skärpan följer kaninen); vinter, så inga molnskuggor eller dis)"
+  "render": "2026-12-12 00:06 (Nytt ljus från uppslag.js (mjuka skuggor, skärpan följer kaninen); vinter, så inga molnskuggor eller dis)",
+  "fixedAt": 1797114339278
  },
  "z4yid2z6fsmxkgun2t": {
   "ep": "072",
@@ -21116,9 +21117,10 @@
   "sec": 85,
   "tags": [],
   "note": "polish inside snow animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1797083054165,
-  "render": "2026-12-12 00:06 (Nytt ljus från uppslag.js (mjuka skuggor, skärpan följer kaninen); vinter, så inga molnskuggor eller dis)"
+  "render": "2026-12-12 00:06 (Nytt ljus från uppslag.js (mjuka skuggor, skärpan följer kaninen); vinter, så inga molnskuggor eller dis)",
+  "fixedAt": 1797114339278
  },
  "um4wo6u09ymxkgv0iy": {
   "ep": "072",
@@ -21126,9 +21128,10 @@
   "sec": 91,
   "tags": [],
   "note": "move camera up a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1797083071594,
-  "render": "2026-12-12 00:06 (Nytt ljus från uppslag.js (mjuka skuggor, skärpan följer kaninen); vinter, så inga molnskuggor eller dis)"
+  "render": "2026-12-12 00:06 (Nytt ljus från uppslag.js (mjuka skuggor, skärpan följer kaninen); vinter, så inga molnskuggor eller dis)",
+  "fixedAt": 1797114339278
  },
  "fpx7y2e3f1mxkgwvfa": {
   "ep": "072",
@@ -21136,9 +21139,10 @@
   "sec": 190,
   "tags": [],
   "note": "mprove animation of bird picking",
-  "fixed": false,
+  "fixed": true,
   "at": 1797083158294,
-  "render": "2026-12-12 00:06 (Nytt ljus från uppslag.js (mjuka skuggor, skärpan följer kaninen); vinter, så inga molnskuggor eller dis)"
+  "render": "2026-12-12 00:06 (Nytt ljus från uppslag.js (mjuka skuggor, skärpan följer kaninen); vinter, så inga molnskuggor eller dis)",
+  "fixedAt": 1797114339278
  },
  "foyfh5pa2cmxktangi": {
   "ep": "077-en",
@@ -21146,9 +21150,10 @@
   "sec": 166,
   "tags": [],
   "note": "clipped cow at left edge remove (both swedish and eng)",
-  "fixed": false,
+  "fixed": true,
   "at": 1797103956546,
-  "render": "2026-12-12 18:32 (engelska, Shanny, 4:48)"
+  "render": "2026-12-12 18:32 (engelska, Shanny, 4:48)",
+  "fixedAt": 1797114339278
  },
  "iywunotncsmxktb95r": {
   "ep": "077-en",
@@ -21156,9 +21161,10 @@
   "sec": 185,
   "tags": [],
   "note": "move camera so kittens show better",
-  "fixed": false,
+  "fixed": true,
   "at": 1797103984671,
-  "render": "2026-12-12 18:32 (engelska, Shanny, 4:48)"
+  "render": "2026-12-12 18:32 (engelska, Shanny, 4:48)",
+  "fixedAt": 1797114339278
  },
  "q0kqogw2xrmxktbilk": {
   "ep": "077-en",
@@ -21166,9 +21172,10 @@
   "sec": 178,
   "tags": [],
   "note": "add suprised face to leo have mama cat sit",
-  "fixed": false,
+  "fixed": true,
   "at": 1797103996904,
-  "render": "2026-12-12 18:32 (engelska, Shanny, 4:48)"
+  "render": "2026-12-12 18:32 (engelska, Shanny, 4:48)",
+  "fixedAt": 1797114339278
  },
  "mg1w6wscalmxktc10f": {
   "ep": "077-en",
@@ -21176,9 +21183,10 @@
   "sec": 195,
   "tags": [],
   "note": "make sure kittens are not blurry or out of focus",
-  "fixed": false,
+  "fixed": true,
   "at": 1797104020767,
-  "render": "2026-12-12 18:32 (engelska, Shanny, 4:48)"
+  "render": "2026-12-12 18:32 (engelska, Shanny, 4:48)",
+  "fixedAt": 1797114339278
  },
  "co5xi20cmimxktc9j5": {
   "ep": "077-en",
@@ -21186,9 +21194,10 @@
   "sec": 198,
   "tags": [],
   "note": "polish how they walk and position",
-  "fixed": false,
+  "fixed": true,
   "at": 1797104031808,
-  "render": "2026-12-12 18:32 (engelska, Shanny, 4:48)"
+  "render": "2026-12-12 18:32 (engelska, Shanny, 4:48)",
+  "fixedAt": 1797114339278
  },
  "w18n2jzmvomxktdk6j": {
   "ep": "077-en",
@@ -21196,9 +21205,10 @@
   "sec": 237,
   "tags": [],
   "note": "still need a bit of polish to drinking animation. create a new code bowl that sit plat on the ground",
-  "fixed": false,
+  "fixed": true,
   "at": 1797104092267,
-  "render": "2026-12-12 18:32 (engelska, Shanny, 4:48)"
+  "render": "2026-12-12 18:32 (engelska, Shanny, 4:48)",
+  "fixedAt": 1797114339278
  },
  "83eu17ad7tmxkte6oq": {
   "ep": "077-en",
@@ -21206,9 +21216,10 @@
   "sec": 249,
   "tags": [],
   "note": "make cow in focus and flip to head turn to barn",
-  "fixed": false,
+  "fixed": true,
   "at": 1797104121434,
-  "render": "2026-12-12 18:32 (engelska, Shanny, 4:48)"
+  "render": "2026-12-12 18:32 (engelska, Shanny, 4:48)",
+  "fixedAt": 1797114339278
  },
  "2jo1e1r83jmxktfxvz": {
   "ep": "072-en",
@@ -21216,9 +21227,10 @@
   "sec": 25,
   "tags": [],
   "note": "when turn up hands the mitten thhumbs should point inward, how can this be sorted",
-  "fixed": false,
+  "fixed": true,
   "at": 1797104203343,
-  "render": "2026-12-12 17:25 (English version: Shanny (eleven_v4), molnrender 30 fps, QA without remarks, whisper heard all 43 lines)"
+  "render": "2026-12-12 17:25 (English version: Shanny (eleven_v4), molnrender 30 fps, QA without remarks, whisper heard all 43 lines)",
+  "fixedAt": 1797114339278
  },
  "jt48fnhz35mxktgv1q": {
   "ep": "072-en",
@@ -21226,9 +21238,10 @@
   "sec": 59,
   "tags": [],
   "note": "comments apply for both eng and swedish",
-  "fixed": false,
+  "fixed": true,
   "at": 1797104246318,
-  "render": "2026-12-12 17:25 (English version: Shanny (eleven_v4), molnrender 30 fps, QA without remarks, whisper heard all 43 lines)"
+  "render": "2026-12-12 17:25 (English version: Shanny (eleven_v4), molnrender 30 fps, QA without remarks, whisper heard all 43 lines)",
+  "fixedAt": 1797114339278
  },
  "vbhh1v8zhxmxktqajj": {
   "ep": "076",
@@ -21236,9 +21249,10 @@
   "sec": 47,
   "tags": [],
   "note": "fix focus so horse is not out of focus",
-  "fixed": false,
+  "fixed": true,
   "at": 1797104686303,
-  "render": "2026-12-11 22:31 (Slutrendering: nytt ljus och djup (mjuka skuggor, kontaktskugga, blekare bortre kullar, molnskugga), skärpan på leoparden (0:39), korgen intill kroppen när hon går)"
+  "render": "2026-12-11 22:31 (Slutrendering: nytt ljus och djup (mjuka skuggor, kontaktskugga, blekare bortre kullar, molnskugga), skärpan på leoparden (0:39), korgen intill kroppen när hon går)",
+  "fixedAt": 1797114339278
  },
  "k559he24ssmxktqqcj": {
   "ep": "076",
@@ -21246,9 +21260,10 @@
   "sec": 59,
   "tags": [],
   "note": "maybe horse sniff first",
-  "fixed": false,
+  "fixed": true,
   "at": 1797104706787,
-  "render": "2026-12-11 22:31 (Slutrendering: nytt ljus och djup (mjuka skuggor, kontaktskugga, blekare bortre kullar, molnskugga), skärpan på leoparden (0:39), korgen intill kroppen när hon går)"
+  "render": "2026-12-11 22:31 (Slutrendering: nytt ljus och djup (mjuka skuggor, kontaktskugga, blekare bortre kullar, molnskugga), skärpan på leoparden (0:39), korgen intill kroppen när hon går)",
+  "fixedAt": 1797114339278
  },
  "on9sjuglojmxkuonr6": {
   "ep": "073-en",
