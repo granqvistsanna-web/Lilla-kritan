@@ -8113,7 +8113,7 @@
  },
  "072-en": {
   "name": "072 Kaninen och isen i boken (engelska)",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-titta-en-bok",
@@ -8301,7 +8301,11 @@
     "[warm] And bye-bye, little bunny! See you soon!"
    ]
   ],
-  "manusAt": "2026-12-05 14:47"
+  "manusAt": "2026-12-05 14:47",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/072-en-1212-1725.mp4",
+  "duration": 246.0,
+  "rendered": "2026-12-12 17:25 (English version: Shanny (eleven_v4), molnrender 30 fps, QA without remarks, whisper heard all 43 lines)",
+  "file": "avsnitt/072-kaninen-och-isen-i-boken/film/avsnitt-072-en.mp4"
  },
  "040-en": {
   "name": "040-en",
