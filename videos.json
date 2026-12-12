@@ -13401,7 +13401,8 @@
   "duration": 268.3,
   "rendered": "2026-12-12 23:20 (förhandsvisning: Yum, tasty!)",
   "file": "produktion/youtube/alfabet/abc-o-recept-3/abc-o-recept-3-en.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1797114181267
  },
  "ABC-p3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-p3-en-1212-2320.mp4",
