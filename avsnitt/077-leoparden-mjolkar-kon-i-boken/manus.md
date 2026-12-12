@@ -49,6 +49,18 @@ Idé: Sanna i 076 (*"Fortsätter i 077, där leoparden mjölkar kon och ger katt
 | 3:36 | ta bort Malins slurp | rad 39 och 40 utan *"Slurp, slurp!"*, 2,6 s var med katternas slurp |
 | 3:36 | kroppen bakom skålen, huvudet i skålen | katterna står strax framför skålen i djup, men det som ligger bakom skålens framvägg klipps bort efter skålbildens egen form (`skalKlipp`): kroppen står bakom skålen och huvudet syns nere i den. Mjölkringarna (som hamnade över ansiktena) borta, stänket kommer ur munnen |
 
+### Fix 4 (Sanna 2026-12-12, feedback på 077-en). Gäller svenska och engelska, tiderna är engelska
+
+| Tid | Feedback | Gjort |
+|---|---|---|
+| 2:46 | halv ko i vänsterkanten | kon på uppslag 3 syns först när hon går in (rad 42) |
+| 2:58 | förvånad leopard, kattmamman sitter | `lucka3` vidare, leoparden i bild, `forvanad` på pipet och på frågan; kattmamman sitter från att hon gått in till rad 33 |
+| 3:05 | kattungarna ska synas bättre | ny vy `ungar3` från att luckan öppnas, kattungarna utspridda |
+| 3:15 | kattungarna oskarpa | skärpan styrs per rad (`FOKUS`) till det raden handlar om, med större skärpedjup |
+| 3:18 | gången och platserna | lugnare gång, luft emellan; till den lilla skålen går de framåt från höger (gick baklänges förut), ny vy `skal1b` |
+| 3:57 | dricka, ny skål i kod plant på marken | `scener/boken/skal3d.js`: runda 3D-skålar (den stora blå med fisken, den lilla röda överallt); huvudet sträcks över kanten ner i mjölken, fyra lapp och en paus, ringar på mjölkytan. Kritans teckning ritas av ur skålen själv |
+| 4:09 | kon i fokus, huvudet mot ladan | kon vänd åt höger och skarp; `lada3` vidare så att hela kon syns |
+
 ## Kort
 
 | | |
