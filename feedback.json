@@ -21025,9 +21025,10 @@
   "sec": 1,
   "tags": [],
   "note": "polish bunny arms in car",
-  "fixed": false,
+  "fixed": true,
   "at": 1796716307751,
-  "render": "2026-12-08 08:26 (kaninen håller i bilen, mindre gung åt höger, tittar på Fia, kritövergångar in och ut ur refrängerna (--snabb))"
+  "render": "2026-12-08 08:26 (kaninen håller i bilen, mindre gung åt höger, tittar på Fia, kritövergångar in och ut ur refrängerna (--snabb))",
+  "fixedAt": 1797112740657
  },
  "cemsg0illfmxfupd15": {
   "ep": "mix-abc-a-d",
