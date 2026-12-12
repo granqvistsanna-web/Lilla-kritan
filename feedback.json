@@ -20962,9 +20962,10 @@
   "sec": 50,
   "tags": [],
   "note": "needs qa overall to better work for eng",
-  "fixed": false,
+  "fixed": true,
   "at": 1796583495590,
-  "render": "2026-12-06 19:24 (EN-QA 039/040/049/051/011/019: rapporter, 019 introtitel Pink Is My Favorite Color, 040 stjärngnistor, 051 ny slutrepli)"
+  "render": "2026-12-06 19:24 (EN-QA 039/040/049/051/011/019: rapporter, 019 introtitel Pink Is My Favorite Color, 040 stjärngnistor, 051 ny slutrepli)",
+  "fixedAt": 1797109561279
  },
  "4xpl0xq0cwmxc7fvvd": {
   "ep": "019-en",
@@ -20972,9 +20973,10 @@
   "sec": 58,
   "tags": [],
   "note": "video is sometimes slowed down and speed up, needs better flow",
-  "fixed": false,
+  "fixed": true,
   "at": 1796583519769,
-  "render": "2026-12-06 19:24 (EN-QA 039/040/049/051/011/019: rapporter, 019 introtitel Pink Is My Favorite Color, 040 stjärngnistor, 051 ny slutrepli)"
+  "render": "2026-12-06 19:24 (EN-QA 039/040/049/051/011/019: rapporter, 019 introtitel Pink Is My Favorite Color, 040 stjärngnistor, 051 ny slutrepli)",
+  "fixedAt": 1797109561279
  },
  "igm45d8roimxcbnwg0": {
   "ep": "ABC-l3-en",
