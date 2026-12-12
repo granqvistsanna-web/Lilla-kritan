@@ -4,6 +4,6 @@
 
 - **Ingen röst.** Bara ordet Prenumerera, för de vuxna; barnen ser kritan, Fia och klockan. Uppmaningen riktas inte till barnen (innehållet är *Gjort för barn*).
 - **Var:** precis före outrot i varje avsnitt och i varje mix (en gång, på slutet). Inte i Shorts (9:16 och för korta).
-- **Filer:** `prenumerera.mp4` (svenska, med effektljud), `prenumerera-en.mp4` (*"Subscribe"*). Effekterna ligger också för sig i `*-effekter.wav`.
-- **Rendera om:** `node avsnitt/030-borsta-borsta-gulliga-djur/scener/render.mjs produktion/youtube/prenumerera` (lägg till `--en` för engelska, eller tider för stillbilder: `… prenumerera 2.4 3.0`).
+- **Filer:** `prenumerera.mp4` (svenska, med effektljud), `prenumerera-en.mp4` (*"Subscribe"*), `prenumerera-de.mp4` (*"Abonnieren"*, 2026-12-12). Effekterna ligger också för sig i `*-effekter.wav`.
+- **Rendera om:** `node avsnitt/030-borsta-borsta-gulliga-djur/scener/render.mjs produktion/youtube/prenumerera` (lägg till `--en` för engelska, `--de` för tyska, eller tider för stillbilder: `… prenumerera 2.4 3.0`).
 - Line boil 2,5 px och ny brusbild 6 gånger/s, som regeln säger.

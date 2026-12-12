@@ -1,0 +1,76 @@
+plats 1: node verktyg/render-delat.mjs avsnitt/077-leoparden-mjolkar-kon-i-boken/scener/boken --bitar 4 --samtidigt 2 --snabb
+ruta 0/972, 0 s
+ruta 0/973, 2 s
+ruta 60/972, 8 s
+ruta 60/973, 28 s
+ruta 120/972, 28 s
+ruta 180/972, 80 s
+ruta 120/973, 82 s
+ruta 240/972, 128 s
+ruta 180/973, 130 s
+ruta 300/972, 172 s
+ruta 240/973, 176 s
+ruta 360/972, 215 s
+ruta 300/973, 225 s
+ruta 420/972, 256 s
+ruta 360/973, 274 s
+ruta 480/972, 302 s
+ruta 420/973, 323 s
+ruta 540/972, 348 s
+ruta 480/973, 373 s
+ruta 600/972, 396 s
+ruta 540/973, 421 s
+ruta 660/972, 441 s
+ruta 600/973, 467 s
+ruta 720/972, 486 s
+ruta 660/973, 509 s
+ruta 780/972, 532 s
+ruta 720/973, 556 s
+ruta 840/972, 578 s
+ruta 780/973, 605 s
+ruta 900/972, 621 s
+ruta 840/973, 654 s
+ruta 960/972, 668 s
+bit 1/4 klar
+ruta 0/972, 2 s
+ruta 900/973, 705 s
+ruta 60/972, 51 s
+ruta 960/973, 757 s
+bit 2/4 klar
+ruta 0/972, 3 s
+ruta 120/972, 93 s
+ruta 180/972, 145 s
+ruta 60/972, 63 s
+ruta 240/972, 194 s
+ruta 120/972, 115 s
+ruta 300/972, 249 s
+ruta 180/972, 173 s
+ruta 360/972, 273 s
+ruta 240/972, 224 s
+ruta 420/972, 332 s
+ruta 300/972, 282 s
+ruta 480/972, 379 s
+ruta 540/972, 422 s
+ruta 360/972, 343 s
+ruta 600/972, 464 s
+ruta 420/972, 398 s
+ruta 660/972, 510 s
+ruta 480/972, 453 s
+ruta 720/972, 560 s
+ruta 540/972, 518 s
+ruta 780/972, 612 s
+ruta 840/972, 660 s
+ruta 600/972, 583 s
+ruta 900/972, 713 s
+ruta 660/972, 651 s
+ruta 960/972, 767 s
+bit 3/4 klar
+ruta 720/972, 715 s
+ruta 780/972, 778 s
+ruta 840/972, 840 s
+ruta 900/972, 908 s
+ruta 960/972, 969 s
+bit 4/4 klar
+/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/077-leoparden-mjolkar-kon-i-boken/scener/boken/boken.mp4: 259.235 s, 3889 bildrutor, med ljud, 1772 s
+plats 1: bash avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh film/forhandsvisning-077-fix3.mp4
+266.000000

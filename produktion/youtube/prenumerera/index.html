@@ -135,7 +135,7 @@
 // Ingen röst. ?en ger engelska. 6,7 s. Passar avsnittens slut (Sanna 2026-11-25): avsnittet slutar med kritirisen och svart, kortet öppnar
 // sig ur svart med samma iris runt knappen, och sluter sig på slutet med kritirisen runt Fias ansikte (+ 0,4 s svart), sedan outrot.
 const Q = new URLSearchParams(location.search), EN = Q.has('en');
-const TEXT = EN ? { knapp: 'Subscribe' } : { knapp: 'Prenumerera' };
+const TEXT = Q.has('de') ? { knapp: 'Abonnieren' } : EN ? { knapp: 'Subscribe' } : { knapp: 'Prenumerera' };
 const DURATION = 6.7;
 const T = {
   oppna: [0, 0.7],        // irisen öppnar sig ur svart runt knappen

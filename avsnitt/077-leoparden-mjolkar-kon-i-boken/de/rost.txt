@@ -1,0 +1,48 @@
+01-en-bok  [warm] Ein Buch!
+02-rod-lada  [happy] Schau mal, eine rote Scheune!
+03-hej-leoparden  [happy] Und da ist der Leopard! Hallo, kleiner Leopard!
+04-hej-katten  [happy] Eine Katze! Hallo, liebe Katze!
+05-skalen-ar-tom  [surprised] Oh! Der Napf ist leer.
+06-vill-du-ha-mjolk  [curious] Na, hast du Hunger? Möchtest du Milch?
+47-mjolk-av-kon  [curious] Wo kommt die Milch her? Von der Kuh!
+48-ga-och-mjolka  [happy] Los, wir melken die Kuh!
+49-vad-ha-mjolken-i  [curious] Hm… aber wo kommt die Milch rein?
+08-kritan-ritar  [warm] Schau mal, der Malstift malt was!
+09-vad-blir-det  [curious] Was wird das wohl?
+10-en-hink  [happy] Ein Eimer! Bitte schön, kleiner Leopard.
+11-tack-kritan  [happy] Danke, lieber Malstift!
+12-ga-till-kon  [happy] Komm, wir gehen zur Kuh!
+13-stor-hage  [happy] So eine große Wiese!
+14-hej-kon  [happy] Da ist ja die Kuh! Hallo, liebe Kuh!
+15-fa-mjolk  [curious] Dürfen wir ein bisschen Milch haben?
+16-kon-gick  [surprised] Huch! Wo will die Kuh denn hin?
+53-jaha-ata-forst  [playful] Ach so! Die Kuh will erst mal fressen!
+18-har-far-du-ho  [warm] Hier, liebe Kuh! Heu für dich!
+19-kon-ater-ho  [warm] Mampf, mampf. Leckeres Heu!
+20-star-still  [warm] Prima! Die Kuh steht ganz still.
+51-nu-kan-leoparden  [warm] Jetzt kannst du melken, kleiner Leopard!
+21-sch-sch-mjolk  [playful] Spritz, spritz… Milch!
+22-katten-fick  [surprised] Ups! Die Katze hat auch Milch abbekommen!
+23-hinken-full  [happy] Der Eimer ist ja schon voll!
+24-tack-kon  [warm] Danke, liebe Kuh!
+25-vad-tungt  [playful] Uff! Ist der Eimer schwer!
+26-tillbaka-ladan  [happy] Und jetzt zurück zur Scheune!
+27-hor-du  [curious] Hörst du das?
+28-vem-piper  [curious] Wer ruft denn da so leise?
+29-kattungarna  [happy] Katzenbabys!
+30-hej-kattungarna  [happy] Hallo, ihr Kleinen!
+31-ocksa-mjolk  [curious] Wollt ihr auch Milch?
+32-for-liten  [surprised] Oh nein! Der Napf ist viel zu klein.
+33-nagot-runt  [curious] Der Malstift malt was Rundes. Was wird das wohl?
+34-stor-skal  [happy] Ein großer Napf! Bitte schön!
+35-haller-mjolk  [warm] Gluck, gluck… rein mit der Milch!
+52-rakna-katterna  [happy] Komm, wir zählen die Katzen!
+36-fyra-katter  [happy] Eins, zwei, drei, vier. Vier Katzen!
+38-mjolk-pa-nosen  [surprised] Oh! Du hast ja Milch auf der Nase!
+39-kon-kom-ocksa  [happy] Schau mal, wer da kommt! Die Kuh!
+46-kul-att-mjolka  [happy] Melken macht richtig Spaß!
+41-da-sager-vi-hej-da  [warm] Jetzt sagen wir Tschüss.
+42-hej-da-hinken  [warm] Tschüss, Eimer!
+43-hej-da-kon  [warm] Tschüss, liebe Kuh!
+44-hej-da-katterna  [warm] Tschüss, Katze! Tschüss, ihr Kleinen!
+45-hej-da-leoparden  [happy] Tschüss, kleiner Leopard! Bis bald!
