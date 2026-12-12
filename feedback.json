@@ -20985,9 +20985,10 @@
   "sec": 27,
   "tags": [],
   "note": "mprove drawing",
-  "fixed": false,
+  "fixed": true,
   "at": 1796590612224,
-  "render": "2026-12-06 21:50 (English pilot for F–P (Shanny narrates, Clara is L). Words: lamb, LOG (new Flow picture, EN only, the box doesn't start with L), leaves. Wall round in English; disco on the instrumental, same as the Swedish.)"
+  "render": "2026-12-06 21:50 (English pilot for F–P (Shanny narrates, Clara is L). Words: lamb, LOG (new Flow picture, EN only, the box doesn't start with L), leaves. Wall round in English; disco on the instrumental, same as the Swedish.)",
+  "fixedAt": 1797114029009
  },
  "ak4zv85i5wmxcbo51l": {
   "ep": "ABC-l3-en",
