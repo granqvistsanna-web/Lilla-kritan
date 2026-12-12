@@ -1,10 +1,18 @@
 # Palmbladet (ABC)
 
-Ett stort rundat solfjäderpalmblad som hålls som ett paraply: en bred kupol av spetsiga bladfingrar i friskt grönt (`#5FB045`) med ljusare veck (`#8FD06A`), fingrarnas spetsar böjda nedåt som en paraplykant, och en lång rak grönbrun stjälk (`#7D9A3C`) rakt ner från mitten. Ingen mörk kontur, vit klistermärkeskant.
+Ett stort solfjäderpalmblad som hålls över huvudet i regnet: långa, smala, spetsiga blad som spretar som solstrålar ur en punkt, i friskt grönt (`#5FB045`) med en ljusare nerv (`#8FD06A`) i varje blad, och en lång rak grönbrun stjälk (`#7D9A3C`) rakt ner från mitten. Ingen mörk kontur, vit klistermärkeskant.
 
 **I Kritans ABC: P (recept 3), bara på engelska:** ord 2 i stället för paraplyet (*umbrella* börjar inte på P): *"A palm leaf! Palm leaf starts with P, too!"* (Sanna 2026-12-07). Samma plats i berättelsen: det ritas till höger, svävar över och landar med stjälken i pandans tass, regnet rinner av kupolens kanter, och pandan och pingvinen står under det ([`produktion/youtube/alfabet/abc-p-recept-3/`](../produktion/youtube/alfabet/abc-p-recept-3/manus.md), `if (EN)`). Den svenska filmen har kvar paraplyet.
 
-**Kritans teckning:** konturen spåras med `kontur-bild.py`; fyra veck från toppen och stjälken sist (`fragaVid`).
+**Kritans teckning:** konturen spåras med `kontur-bild.py`; sju bladnerver från mitten och stjälken sist (`fragaVid`).
+
+**Ny bild 2026-12-12 (gäller nu):** Sanna om P på 2:15: *"make it look more like palm leaf"*. Nr 1–4 nedan är en kupol på en pinne och såg ut som ett paraply. Fyra nya tagningar i Flow (0 krediter): nr 5–6 ett fjäderblad (kokospalm), nr 7–8 ett solfjäderblad med smala, spetsiga, spretande blad. **Nr 8 används** (godkänt av Sanna 2026-12-12). Urklippet 1040 × 1225: stjälken förlängd i koden, vit kant 14 px räknad direkt ur färgytan (`tunn_kant.py` prickade skårorna mellan bladen). **Mått (px):** färgytan x 47–993, y 46–1177, mitten (520, 605), greppet (520, 1120).
+
+```prompt
+Image 1 is a STYLE reference only: copy its drawing technique exactly (clean, smooth, even colour fill with only a very subtle fine crayon grain, soft premium toddler picture-book look, no dark outline, clean white sticker border), not its subject. Draw ONE single real fan palm leaf for a toddler picture book: a long straight green-brown stem (#7D9A3C) goes up from the bottom centre and ends in the MIDDLE of the leaf. From that one point at the top of the stem, 13 long, slim, sharply pointed leaf blades spread out like the rays of a sun or the fingers of an open hand: straight up, diagonally up, out to both sides and slightly drooping down at the lowest left and right. The blades are joined only near the centre and are separated by deep V-shaped gaps for more than half of their length, so the outer edge is a spiky star shape. Fresh leaf green (#5FB045) with one lighter green (#8FD06A) fold line along each blade. It must be recognised at once as a tropical PALM LEAF, never as an umbrella: no smooth dome, no canopy, no handle hook. Chunky and simple. The bare stem below the leaf is long and straight so a small paw can hold it at the bottom. No hand, no animal, no face, no text, no shading, no 3D, no shine, no outline. A thick, clean, even white sticker border all around. The leaf is wider than tall, centered with space around, plain pure solid white background, no shadow, no ground.
+```
+
+Det som följer gäller den gamla bilden (nr 1–4, 2026-12-07).
 
 **Bild (2026-12-07, Google Flow, Nano Banana 2.1, 0 krediter, gjord av Claude, layoutreferens `paraply/cut/paraply.png`, stilreferenser `ost` och `nyckel`):** fyra tagningar i `assets/rekvisita/palmblad-abc/original/palmblad-abc-1…4.jpeg`, sida vid sida i `original/jamforelse.jpg`. **Sanna valde nr 2** (2026-12-07).
 

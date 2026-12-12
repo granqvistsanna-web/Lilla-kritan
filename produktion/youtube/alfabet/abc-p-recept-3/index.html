@@ -90,18 +90,18 @@ const SAKER = {
   pingvin: { platta: ['#9ED6B8', 60, 470, -0.06], fraga: 'p-vem', lang: 'p-pingvin', kort: 'p-p-p-pingvin', berom: 'p-ocksa-pingvin', bild: PINGVIN, skuggaB: 150,
     ogon: [[...pgp(178, 205), 9]], streck: [] },
 };
-if (EN) {   // engelska: grisen blir ankungen (ankunge-gul-abc, vänd åt höger som grisen, ögat i kod) och paraplyet palmbladet (palmblad-abc, Sanna valde nr 2)
+if (EN) {   // engelska: grisen blir ankungen (ankunge-gul-abc, vänd åt höger som grisen, ögat i kod) och paraplyet palmbladet (palmblad-abc; ny bild nr 8 med spretande blad 2026-12-12, Sanna 2:15 "make it look more like palm leaf")
   const AQ = 360 / 431, ANKA = ['ankunge-gul/cut/ankunge-gul-abc', 1024, 1024, 1024 * AQ, 250 + (1024 - 727) * AQ], an = d => iTeckning(d, ...ANKA.slice(1));
   Object.assign(SAKER.gris, { bild: ANKA, platta: ['#E9806A', 70, 430, 0.09, '#CFE6BC'], fragaVid: 'nabb', ogon: [[(592 - 512) * AQ, 250 + (345 - 727) * AQ, 9.5]],   // gul anka: färgad ram, inte gul
     streck: [['kontur', await kontur('rekvisita/ankunge-gul/cut/ankunge-gul-abc', ...ANKA.slice(1)), '#C98A1E', 15, 5],
       ['vinge', an('M395 512 Q470 492 548 522 Q522 562 472 576 Q430 570 405 548'), '#C98A1E', 12, 0.8],
       ['nabb', an(ell(668, 398, 40, 17)), '#E0701E', 12, 0.6],
       ['oga', an(ifyllt(592, 345, 9, 1.2)), '#3B3431', 11, 0.4]] });
-  const BLAD = passa('palmblad-abc/cut/palmblad-abc', 990, 922, 3, 919, 610), bl = d => iTeckning(d, ...BLAD.slice(1));
-  Object.assign(SAKER.paraply, { bild: BLAD, fragaVid: 'stjalk',
+  const BLAD = passa('palmblad-abc/cut/palmblad-abc', 1040, 1225, 32, 1191, 690), bl = d => iTeckning(d, ...BLAD.slice(1));
+  Object.assign(SAKER.paraply, { bild: BLAD, fragaVid: 'stjalk', platta: ['#7FB8E0', -95, 740, 0.08],
     streck: [['kontur', await kontur('rekvisita/palmblad-abc/cut/palmblad-abc', ...BLAD.slice(1)), '#3F7F2C', 15, 4.5],
-      ['veck', bl('M494 30 Q300 160 175 470 M494 30 Q400 220 380 490 M494 30 Q590 220 610 490 M494 30 Q690 160 815 470'), '#3F7F2C', 11, 1.0],
-      ['stjalk', bl('M494 505 L494 890'), '#5E7429', 12, 0.6]] });
+      ['veck', bl('M520 580 L520 95 M505 585 L352 135 M498 590 L215 220 M495 596 L125 350 M535 585 L688 135 M542 590 L825 220 M545 596 L915 350'), '#3F7F2C', 11, 1.0],
+      ['stjalk', bl('M520 640 L520 1165'), '#5E7429', 12, 0.6]] });
 }
 const RIGG_SKALA = PQ;
 
@@ -211,7 +211,7 @@ const RITA_PARAPLY = [1450, 540, 0.85];              // paraplyet ritas till hö
 const PING_Y = GOLVF0 - 250, PING_TITT = 1890, PING_GOMD = 2260, PING_REGN = 1060, PING_P = 830, PING_POL = 1020;   // titt: näbben och ögat syns vid högra kanten
 const POL_X = 960, POL_Y = 960, POL_R = 230;
 const HALL = [1e9, 1e9];   // paraplyet svävar över till pandans tass: [från, i tassen]
-const HALLARM = 75, HALL_SK = 0.95, GREPP = EN ? [494, 862] : [477, 835], TASS = [845, 650];   // armens vinkel när den håller, greppet (paraplyets px), tassens spets (riggens px)
+const HALLARM = 75, HALL_SK = 0.95, PAR = SAKER.paraply.bild, GREPP = EN ? [520, 1120] : [477, 835], TASS = [845, 650];   // armens vinkel när den håller, greppet (paraplyets px), tassens spets (riggens px)
 const STANK = [];   // plask i pölen: [t, x]
 const REGNLJUD = { fil: 'assets/ljud/effekter/regn/regn-1.m4a', vol: 0.3, loop: true, langd: 30, fade: 1 };
 const hallK = t => inUt(del([HALL[1] - 0.5, HALL[1]], t)) * (1 - inUt(del(paraply.pa ?? [1e9, 1e9 + 1], t)));   // armen håller paraplyet
@@ -219,8 +219,8 @@ const vinkArm = (s, t, t0) => { const w = 70 + 6 * Math.sin((t - t0) * 2 * Math.
   return s === kompis && hallK(t) > 0.5 ? { armar: [w, 0], luta: -l } : { armar: [0, w], luta: l }; };   // med paraplyet i högra tassen vinkar den med den vänstra
 function hallLage(t, x, y, sk) {   // paraplyet i tassen: greppet på tassens spets
   const h = inUt(del(HALL, t)); if (h <= 0) return [x, y, sk];
-  const m = sakerG.getCTM().inverse().multiply(kompis.fig.querySelector('.arm-r').getCTM()), p = new DOMPoint(...TASS).matrixTransform(m), q = PARAPLY[3] / PARAPLY[2];
-  const gx = (GREPP[0] - PARAPLY[1] / 2) * q, gy = PARAPLY[4] - PARAPLY[3] + GREPP[1] * q;
+  const m = sakerG.getCTM().inverse().multiply(kompis.fig.querySelector('.arm-r').getCTM()), p = new DOMPoint(...TASS).matrixTransform(m), q = PAR[3] / PAR[2];
+  const gx = (GREPP[0] - PAR[1] / 2) * q, gy = PAR[4] - PAR[3] + GREPP[1] * q;
   return [lerp(x, p.x - HALL_SK * gx, h), lerp(y, p.y - HALL_SK * gy, h) - 120 * bage(del(HALL, t)), lerp(sk, HALL_SK, h)];
 }
 
@@ -1013,8 +1013,8 @@ function vaderRita(t, ut) {
   molnG.setAttribute('transform', `translate(${mx.toFixed(1)} ${(5 * Math.sin(t * 1.3)).toFixed(1)})`);
   molnG.style.opacity = ut;
   // paraplyets duk (när det sitter i tassen): en halv ellips, i scenens px
-  const tak = hallK(t) > 0.98 ? (([x, y, S]) => { const q = PARAPLY[3] / PARAPLY[2], Y = v => y + S * (PARAPLY[4] - PARAPLY[3] + v * q);
-    return EN ? { cx: x, w: S * 470 * q, yB: Y(470), yT: Y(20) } : { cx: x, w: S * 452 * q, yB: Y(500), yT: Y(90) }; })(paraply.hallTill) : null;   // engelska: palmbladets kupol
+  const tak = hallK(t) > 0.98 ? (([x, y, S]) => { const q = PAR[3] / PAR[2], Y = v => y + S * (PAR[4] - PAR[3] + v * q);
+    return EN ? { cx: x, w: S * 450 * q, yB: Y(560), yT: Y(120) } : { cx: x, w: S * 452 * q, yB: Y(500), yT: Y(90) }; })(paraply.hallTill) : null;   // engelska: palmbladets blad, lite innanför spetsarna
   let d = '';
   if (t > REGN[0] && t < REGN[1] + 1.2) {
     const y0 = MOLN.botten - 30, w = 677 * MOLN.sk - 160;

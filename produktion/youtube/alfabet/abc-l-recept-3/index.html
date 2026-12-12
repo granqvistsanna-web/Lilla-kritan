@@ -103,6 +103,7 @@ const SAKER = {
       ['blad-3', iTeckning(lonn(230, 350, 85), ...LOV.slice(1)), '#E0761C', 11, 0.9],
       ['blad-4', iTeckning(lonn(640, 370, 90), ...LOV.slice(1)), '#C2401F', 11, 0.9]] },
 };
+const KROPP_SEK = 2.8;   // 6,0 − lemmarna (1,7) − fem mellanrum à 0,12 s i lammets tempo 0,4 (1,5)
 if (EN) {   // engelska: lådan blir en stock (log, Sanna 2026-12-06): rekvisita/stock-abc, samma plats i berättelsen och samma kloss
   // Urklippet 871 × 484, färgytan x 5–865, y 5–478, 460 högt i teckningens mått. Ändytan till höger: sömmen x ca 727–760, ringen kring (794, 246).
   const STOCK = ['stock-abc/cut/stock-abc', 871, 484, 484 * 460 / 473, 250 + 6 * 460 / 473];
@@ -111,6 +112,19 @@ if (EN) {   // engelska: lådan blir en stock (log, Sanna 2026-12-06): rekvisita
       ['bark', iTeckning('M140 160 Q420 150 700 156 M90 362 Q390 356 690 350', ...STOCK.slice(1)), '#83532E', 11, 1.0],
       ['ande', iTeckning('M762 18 Q716 242 762 468', ...STOCK.slice(1)), '#B07A45', 12, 0.7],
       ['ring', iTeckning(ell(794, 246, 18, 98), ...STOCK.slice(1)), '#CFA06A', 10, 0.6]] });
+  // Lammets teckning (Sanna 2026-12-06, 0:27 "improve drawing"): kroppen, båda armarna, båda benen och svansen, spårade ur riggens delar
+  // (bara det som syns utanför kroppen). Konturen var 6,0 s; KROPP_SEK + lemmarna tar lika lång tid, så att resten av filmen ligger kvar.
+  const del_ = (n, d, sek) => [n, iTeckning(d, ...LUDDE), '#A8806A', 14, sek], [, ...RESTEN] = SAKER.lamm.streck;
+  SAKER.lamm.streck = [['kontur', await kontur('karaktarer/lammet-ludde/premium/ludde-body', ...LUDDE), '#A8806A', 15, KROPP_SEK],
+    del_('ben-l', 'M466 814 C467 816 469 823 469 827 C470 832 471 836 471 841 C471 845 470 850 469 855 C469 859 468 864 467 869 C467 873 466 878 465 882 C464 887 464 892 463 896 C462 901 461 906 458 910 C456 913 452 917 448 919 C444 921 439 921 435 921 C430 921 425 920 421 918 C417 916 414 912 411 908 C409 904 408 899 406 895 C404 891 402 887 400 882 C399 878 396 874 396 869 C395 865 396 860 396 855 C395 850 395 846 395 841 C394 837 392 832 392 827 C392 823 392 818 394 814 C397 810 404 808 406 806', 0.35),
+    del_('ben-r', 'M634 800 C636 801 645 802 647 805 C649 809 647 815 647 819 C647 824 645 828 644 833 C644 838 643 842 643 847 C643 851 644 856 643 861 C642 865 640 870 638 874 C637 878 635 883 633 887 C632 892 631 896 629 900 C627 905 625 909 622 912 C618 915 613 917 609 918 C605 919 600 919 595 918 C591 917 586 915 583 912 C580 909 578 904 576 900 C575 896 574 891 573 886 C573 882 572 877 572 872 C571 868 570 863 569 859 C568 854 568 849 567 845 C567 840 566 835 567 831 C567 826 569 819 570 817', 0.35),
+    del_('arm-l', 'M240 615 C238 616 233 620 229 623 C226 626 222 629 218 632 C215 635 211 638 208 641 C204 644 200 646 197 649 C193 652 190 655 186 658 C183 661 179 664 175 667 C172 670 168 673 164 675 C160 677 156 680 152 681 C148 682 143 683 138 683 C134 683 129 682 125 681 C120 680 116 677 112 675 C109 672 106 668 103 665 C100 661 98 657 97 652 C96 648 95 643 95 639 C95 634 96 629 98 625 C99 621 102 617 104 613 C107 609 111 606 114 603 C118 600 122 598 126 596 C130 593 134 591 138 588 C141 586 145 584 149 581 C153 579 157 576 161 574 C165 572 169 569 173 567 C177 564 181 562 185 560 C189 557 193 555 197 552 C201 550 204 548 208 545 C212 543 216 540 220 538 C224 536 231 534 233 533', 0.35),
+    del_('arm-r', 'M781 528 C783 529 789 531 794 533 C798 535 802 537 806 540 C809 542 813 545 817 547 C821 550 825 552 829 554 C833 557 837 559 841 562 C845 564 849 566 853 569 C857 571 860 574 864 576 C868 578 872 581 876 583 C880 586 884 588 888 590 C892 593 896 595 900 598 C903 601 907 604 910 607 C912 611 915 615 916 619 C918 624 918 628 919 633 C919 638 918 642 917 647 C916 651 914 655 912 659 C909 663 906 667 902 669 C899 672 894 674 890 676 C886 677 881 678 877 678 C872 678 867 677 863 676 C859 675 854 673 850 670 C846 668 843 665 840 662 C836 659 832 656 829 653 C825 650 821 648 818 645 C814 642 811 639 807 636 C803 633 800 630 796 628 C793 625 787 620 785 619', 0.35),
+    del_('svans', 'M750 705 C752 704 757 697 761 696 C765 695 771 695 774 698 C777 700 779 706 780 710 C782 714 783 719 784 724 C785 728 785 733 785 738 C785 742 784 747 783 752 C783 756 784 761 783 766 C782 770 780 775 777 778 C774 782 770 785 766 787 C761 788 756 788 752 788 C747 789 742 789 738 790 C733 790 728 791 724 791 C719 791 714 792 710 791 C705 791 700 789 696 787 C693 784 690 779 690 775 C691 771 696 768 699 764 C701 760 704 754 706 752', 0.3), ...RESTEN];
+  // ulltussarna på kroppen och de mörka klövarna på armarna, som i bilden
+  const till = (n, d) => { const i = SAKER.lamm.streck.findIndex(x => x[0] === n); SAKER.lamm.streck[i] = SAKER.lamm.streck[i].with(1, `${SAKER.lamm.streck[i][1]} ${iTeckning(d, ...LUDDE)}`); };
+  till('lockar', 'M318 560 C290 560 290 600 316 602 C292 606 296 642 322 640 M706 540 C732 544 732 580 708 584 C732 590 728 624 704 624 M400 742 C392 766 424 776 432 754 C434 776 464 778 468 758 M580 752 C586 774 616 770 618 748 C626 766 650 758 648 738');
+  till('klovar', `${ifyllt(128, 645, 24, 0.9)} ${ifyllt(888, 640, 24, 0.9)}`);
 }
 const RIGG_SKALA = LS;
 
@@ -463,10 +477,11 @@ lamm.levande.push([t + 0.1, 'vinka', t + 0.5 + D['n-hej-lammet'] + 0.4]); t = sa
 t = sag(t + 0.2, 'p-engang');
 t = sag(t + 0.3, 'n-gomstalle-pa-l') - 0.2;
 kanner(t + 0.8, t + 5, 'nyfiken', 'lyssnar');
-gissning(lada, 'vicka', 'gunga', 1.4, [1240, 560, 1.0], [1240, 600, 1.12]); fxf(lada.svar + 0.5, 'duns/duns-2', 0.6);
+gissning(lada, 'vicka', 'gunga', 1.4, ...(EN ? [[1240, 690, 0.72], [1240, 690, 0.8]] : [[1240, 560, 1.0], [1240, 600, 1.12]]));   // engelska: mindre stock (Sanna 2026-12-06, 1:49 "make log smaller")
+ fxf(lada.svar + 0.5, 'duns/duns-2', 0.6);
 kanner(lada.svar + 0.3, lada.svar + 2.4, 'jatteglad', 'hurra'); fxf(lada.svar + 0.6, BRUM(2), 0.8, { langd: 1.6, fade: 0.3 });
 const GOMD = [];   // [från, till]: lammet gömmer sig (hukar med armarna intill kroppen, så att inga klövar sticker ut)
-const LADA_P = [EN ? 1500 : 1600, 955 - 250 * 0.95, 0.95], GOM = [EN ? 1320 : 1600, 918 - 252 * 0.72, 0.72];   // engelska: stocken är bredare, lammet gömmer sig nära dess vänstra ände
+const LADA_S = EN ? 0.72 : 0.95, LADA_P = [EN ? 1500 : 1600, 955 - 250 * LADA_S, LADA_S], GOM = EN ? [1350, 900 - 252 * 0.56, 0.56] : [1600, 918 - 252 * 0.72, 0.72];   // engelska: stocken är bredare, lammet gömmer sig nära dess vänstra ände
 const TITTA_UT = EN ? 160 : 150;   // tittut 1: så långt åt vänster att huvudet kommer fram vid kanten   // lådan längst till höger; lammet bakom den, längre bort (mindre), så att armarna inte sticker ut
 t = flytta(lada, t + 0.2, ...LADA_P, 1.2); fx(t - 1.2, 'swoosh', 0.4); lada.levande.push([t - 1.2, 'still']);
 { const a = t + 0.2, g1 = flytta(lamm, a, ...GOM, 3.0); lamm.levande.push([a, 'ga', g1 - 0.3]);
@@ -500,7 +515,7 @@ t = sag(t + 0.9, 'n-tack') + 0.2; kSvar(t, 'ja'); t += 1.2;
 lamm.levande.push([t, 'titta', t + 0.3 + D['n-nytt-stalle'] + 0.4, 'nyfiken', { rikt: 1, bada: 1 }]);
 t = sag(t + 0.3, 'n-nytt-stalle') + 0.4;
 KVISA.push(t); t = sag(t + 0.4, 'n-rita-nytt') + 0.4; kSvar(t - 0.2, 'ja'); t += 0.4;
-if (EN) { flytta(lada, t - 0.6, 1740, LADA_P[1], LADA_P[2], 1.0); fx(t - 0.6, 'swoosh', 0.3); }   // engelska: stocken glider åt höger, så att lövhögen får plats
+if (EN) { flytta(lada, t - 0.6, 1670, LADA_P[1], LADA_P[2], 1.0); fx(t - 0.6, 'swoosh', 0.3); }   // engelska: stocken glider åt höger, så att lövhögen får plats
 kanner(t + 0.8, t + 4.5, 'nyfiken', 'lyssnar');
 gissning(lov, 'vicka', 'gunga', 1.4, [1020, 600, 1.0], [1020, 600, 1.1]); fxf(lov.svar + 0.5, 'prassel-lov/prassel-lov-1', 0.8, { langd: 1.4, fade: 0.4 });
 kanner(lov.svar + 0.3, lov.svar + 2.4, 'jatteglad', 'hurra');

@@ -27,7 +27,7 @@ p-ocksa-oxe  [happy] Ox starts with O, too!
 n-hej-oxen  [happy] Hi, ox!
 n-valkommen  [warm] Come on in! It's snack time!
 n-ater-ost  [warm] The owl and the ox share the orange.
-n-mums  [happy] Yum! So good!
+n-mums  [happy] Yum, tasty!
 n-var-ar-ormen  [curious] Where's the owl?
 n-vad-gor-kritan  [curious] Uh-oh! What's the crayon doing?
 n-kritan-katten  [laughs] Ha-ha! The crayon dropped the cat!
