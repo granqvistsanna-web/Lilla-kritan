@@ -562,7 +562,7 @@ function spelDjur(n, t) {   // djuret på sitt uppslag (2–5)
   y += g1.y; st.sq += g1.sq; st.gl = Math.max(st.gl, g1.gl);
   st.oron = st.oron.map((o, i) => o + (i ? -1 : 1) * 8 * dampa(t - t0 - 0.45 - L_(UT[n]), 3, 3) - st.hg * 0.5);
   st.svans += 10 * st.gl * Math.sin(t * 2 * PI * 2.2);
-  D.k.luft = y; if (kant != null && flip > 0) st.klipp = klipp(x);
+  D.k.luft = y; if (kant != null && flip > 0 && !(hona && t > w1)) st.klipp = klipp(x);   // fix 21 (4:52 "he is clipped here"): hönan klipps bara medan hon kliver fram bakom huset; efter tredje ägget går hon förbi husets kant
   return { syns: true, x, z, y, st, flip };
 }
 const RAKNA = RM.HOPP6.map(o => S('35') + o);   // fix 6: djurens hopp på uppslag 6, ingen räkning (ljudet 0,1 s in i hoppet)
@@ -899,7 +899,8 @@ function aggen(t) {
   U.KYCKLINGAR.forEach((k, i) => {
     const c = KN[i], e = c.e;
     if (t < c.up - 0.02) return gom(k);
-    const ned = SIDA + 0.012, upp = SIDA + 0.028, ru = ut3((t - c.up) / 0.4) + 0.08 * bump(c.up + 0.25, c.up + 0.6, t, 0.15);   // inne i ägget ovanför sidan, upp utan att lämna skalet
+    const ned = SIDA + 0.012, upp = SIDA + 0.036,   // fix 21 (5:20 "make them show more"): 0,008 högre (förut 0,028), mer av kycklingen ovanför skalet
+      ru = ut3((t - c.up) / 0.4) + 0.08 * bump(c.up + 0.25, c.up + 0.6, t, 0.15);   // inne i ägget ovanför sidan, upp utan att lämna skalet
     let x = EX[e], y = lerp(ned, upp, ru), z = EZ - 0.006, flip = 1, iLuft = 1;
     const sen = KN.filter(d => d.up <= t).at(-1);
     for (const p of KPIP) if (KN.filter(d => d.up <= p).at(-1) === c) y += 0.006 * Math.sin(PI * k01((t - p) / 0.3));
@@ -915,7 +916,7 @@ function aggen(t) {
     placera(k, 5, x, y, z, true);
     // hatten: toppen av skalet på huvudet, lite på sned, lyfts av kycklingen; kanten ovanför ögonen (0,016 under hjässan), så att ansiktet syns
     // fix 16 ("hattarna svävar"): hatten ligger på huvudet (0,016 under hjässan i stället för 0,006), var kyckling med sin lutning och sin vickning
-    const H = AGGEN[e].hatt, topp = y + k.h, hy = Math.max(EY, topp - 0.016 - (SPR - EY)), sned = [0.12, -0.08, 0.17][i] + 0.035 * Math.sin((t - c.up) * [1.7, 2.3, 1.3][i] + i * 2.1) * mjuk((t - c.up - 0.4) / 0.5),
+    const H = AGGEN[e].hatt, topp = y + k.h, hy = Math.max(EY, topp - 0.013 - (SPR - EY)), sned = [0.12, -0.08, 0.17][i] + 0.035 * Math.sin((t - c.up) * [1.7, 2.3, 1.3][i] + i * 2.1) * mjuk((t - c.up - 0.4) / 0.5),
       rot = flip * (sned * mjuk((t - c.up) / 0.4)) + 0.05 * Math.sin(PI * k01((t - c.up) / 0.4));
     H.m.scale.x = flip;
     // fix 6 (förbättring 4): när kycklingen har kommit fram till hönan skakar den av sig hatten; den flyger upp och bakåt i en båge (bakom kycklingen
@@ -1075,14 +1076,16 @@ U.satt(PARM[1]); scen.updateMatrixWorld(true);
   // gomNara: in mot gömstället under "Hör du?" och gisspausen. halv1B: sidled åt höger medan leoparden tittar ut över gården (korten
   // glider förbi varandra, bokens djup). aggNara: in mot äggen under väntan på pipet.
   // (Rad 36 fick ingen: leoparden går där, och en åkning i sidled tog henne ut ur bild.)
-  U.VY.gomNara = () => { const [p, m, f] = U.VY.gom(); return [p.clone().lerp(m, 0.28).add(v3(0.06, 0, 0)), m.clone().add(v3(0.06, 0.01, 0)), f]; };
+  // fix 21 (1:17 "move camera up a bit"): gömbilderna skar toppen av höstacken, trädet, busken och hönshusets tak; kameran 0,02 högre och åkningen 0,06
+  { const GOM0 = U.VY.gom, H = v3(0, 0.02, 0); U.VY.gom = () => { const [p, m, f] = GOM0(); return [p.clone().add(H), m.clone().add(H), f]; }; }
+  U.VY.gomNara = () => { const [p, m, f] = U.VY.gom(); return [p.clone().lerp(m, 0.28).add(v3(0.06, 0.04, 0)), m.clone().add(v3(0.06, 0.06, 0)), f]; };
   U.VY.halv1B = () => { const [p, m, f] = U.VY.halv1(); return [p.clone().add(v3(0.2, 0.02, -0.04)), m.clone().add(v3(0.1, 0, 0)), f]; };
   U.VY.aggNara = () => { const [p, m, f] = U.VY.agg(); return [p.clone().lerp(m, 0.2), m.clone().add(v3(0, 0.005, 0)), f]; };
   U.VY.vandUt = () => [v3(0, 2.7, 3.3), v3(0, 0.45, -0.3), 34];   // fix 11: hela boken uppifrån (fix 9: 0, 1,75, 4,1), bladets ovansida syns längre
   U.VY.vandB = () => { const [p, m, f] = U.VY.vand(); return [p.clone().add(v3(-0.14, 0.06, -0.16)), m.clone().add(v3(-0.08, -0.03, 0)), f]; };
   U.VY.grisNara = () => [v3(GR2[0] + 0.1, 0.25, GR2[1] + 0.72), v3(GR2[0] + 0.1, 0.16, GR2[1]), 28];
   // fix 15: hoNara, in på höet vid kons mun medan hon äter ("zoom in on hö"); grisMatt, nära på den proppmätta grisen
-  U.VY.hoNara = () => { const D = DJ.ko, m = D.varld([D.MUN[0] - 40, D.MUN[1] + 30]); return [v3(m.x + 0.02, m.y + 0.03, m.z + 0.5), v3(m.x + 0.02, m.y - 0.01, m.z), 28]; };
+  U.VY.hoNara = () => { const D = DJ.ko, m = D.varld([D.MUN[0] - 40, D.MUN[1] + 30]); return [v3(m.x + 0.02, m.y + 0.04, m.z + 0.7), v3(m.x + 0.02, m.y - 0.005, m.z), 28]; };   // fix 21 (1:36 "zoom out a bit"): 0,7 bort (förut 0,5)
   U.VY.grisMatt = () => [v3(GR2[0] + 0.03, 0.27, GR2[1] + 0.6), v3(GR2[0] + 0.03, 0.17, GR2[1]), 28];   // fix 16: högre, öronen skars av upptill
   // fix 16: nya vyer. mata: lite vidare, leoparden hel vid kärrans sida. karra1: leoparden hel medan kärran ritas. appleNara: grisens äpple
   // som kons hö. leoReak: leopardens reaktionsbilder under äggen. honaAgg: hönan och där ägget landar. aggRad: hönan, äggen och märkena.
@@ -1096,10 +1099,11 @@ U.satt(PARM[1]); scen.updateMatrixWorld(true);
   // kycklingarna med tele (smal fov, långt bort): bakgrunden blir inte bredare än förgrunden, så leoparden och hönan bakom hamnar utanför
   U.VY.kyckUt = () => [v3(0.22, 0.27, 0.25 + 1.2), v3(0.22, 0.125, 0.25), 11];
   U.VY.grisAt = () => [v3(GR2[0] - 0.11, 0.24, GR2[1] + 0.57), v3(GR2[0] - 0.11, 0.155, GR2[1]), 28];   // grisen äter vid trädet, leoparden utanför bild
+  U.VY.leoKom = () => [v3(LEOPOS[0] - 0.29, 0.32, LEOPOS[1] + 1.05), v3(LEOPOS[0] - 0.29, 0.19, LEOPOS[1] + 0.03), 30];   // fix 21: leoparden och kärran när Malin säger att de går vidare (v2–v4)
   U.VY.kyckRakna = () => [v3(0.22, 0.22, 0.34 + 1.3), v3(0.22, 0.13, 0.34), 8.5]; }
 // fix 14 (Sanna 8/12 "förbättra kameravinklar och overall flow, ungefär som kritans bok sommar eller höst"): kameran lite högre i
 // figurernas bilder och tittar ner på marken som en scen (062:s lyft), mindre himmel och mer gräs runt djuren
-const KLYFT = /^(nara|naraKo|grisNara|karra1|karraNara|karraLeo|hej-|gom)/, KLYFT2 = /^(halv$|mata$|djur$)/;
+const KLYFT = /^(nara|naraKo|grisNara|karra1|karraNara|karraLeo|leoKom|hej-|gom)/, KLYFT2 = /^(halv$|mata$|djur$)/;
 const KAM = kamera(cam, U.VY, { fovGlid: true, lyft: n => KLYFT2.test(n) ? 0.11 : KLYFT.test(n) ? 0.06 : 0, blur: n => /nara|agg/.test(n) ? 0.008 : /halv|djur|mata|gom|leo6|hej|karra/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
 const GLID = { '11': [0, 0.9], '21': [0, 0.9], '26': [0, 0.9], '31': [0, 0.9], '23b': [0.1, 1.0], '23c': [0, 1.2], '03': [0, 1.6], '12': [0.1, 1.0], '21b': [0.1, 1.0], '26b': [0.1, 1.0], '31b': [0.1, 1.0], '33': [0, 0.8], '36': [0, 1.2], '39': [0, 1.0], '16': [0, 0.8] };
 let forra = '';
@@ -1145,7 +1149,8 @@ for (const r of RAD) {
   if (namn === 'vand') { const v = r.s + r.v0; if (r.id === 'v5') vy(r.s + RM.V5.nick - 0.35, 'leoReak', G0);   // fix 18: närbild på leoparden när hon nickar
     // fix 19 (Sanna 10/12 "camera must follow leo", 0:58): i v1 följer kameran henne från ladan till kärran och glider ut när hon skjuter iväg (förut stod närbilden på ladan tom ca 1 s)
     if (r.id === 'v1') { glid(r.s + 0.3, 1.45, 'karraLeo', G0); glid(r.s + RM.UTR0.v1 + 0.05, 1.1, 'vand', G0); }
-    else vy(r.s + Math.max(RM.UTR0[r.id] ?? RM.UTR0.v, r.malin[0][1] + RM.ROST[r.malin[0][0] - 1][1] + 0.15), 'vand', G0);   // QA: v2–v5 efter Malins första replik
+    // fix 21 (1:44 "on line Kom, vi går till nästa djur show leo"): i v2–v4 klipp till leoparden och kärran på Malins första replik (förut stod närbilden på djuret kvar)
+    else { if (r.id !== 'v5') vy(r.s, 'leoKom', G0); vy(r.s + Math.max(RM.UTR0[r.id] ?? RM.UTR0.v, r.malin[0][1] + RM.ROST[r.malin[0][0] - 1][1] + 0.15), 'vand', G0); }   // QA: v2–v5 efter Malins första replik
     glid(v - 0.02, 0.7, 'vandUt', G0); glid(v + VT.ner + VT.vand + 0.05, 0.8, 'vand', G0); forra = key; continue; }
   // fix 9: åkningarna (se gomNara ovan). Varje åkning är en enda glidning till nästa klipp, aldrig två i rad
   if (['09', '19', '24', '29'].includes(r.id)) { vy(r.s, 'gom', G0); const nasta = RAD[RAD.indexOf(r) + 2]; glid(r.s + 0.6, nasta.s - r.s - 0.9, 'gomNara', G0); forra = key; continue; }
