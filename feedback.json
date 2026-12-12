@@ -21007,9 +21007,10 @@
   "sec": 135,
   "tags": [],
   "note": "make it look more like palm leaf",
-  "fixed": false,
+  "fixed": true,
   "at": 1796627391604,
-  "render": "2026-12-07 06:25 (Engelska P (Tiny Crayon TV), --snabb: palm leaf (Flow nr 2) i stället för paraplyet, ankungen är den udda i stället för grisen. Shanny berättar, Clara säger Pee.)"
+  "render": "2026-12-07 06:25 (Engelska P (Tiny Crayon TV), --snabb: palm leaf (Flow nr 2) i stället för paraplyet, ankungen är den udda i stället för grisen. Shanny berättar, Clara säger Pee.)",
+  "fixedAt": 1797114058358
  },
  "bt1ac7ytn6mxcxl1v2": {
   "ep": "ABC-o3-en",
