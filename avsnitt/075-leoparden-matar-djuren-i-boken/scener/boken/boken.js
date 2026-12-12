@@ -566,7 +566,7 @@ function spelDjur(n, t) {   // djuret på sitt uppslag (2–5)
   return { syns: true, x, z, y, st, flip };
 }
 const RAKNA = RM.HOPP6.map(o => S('35') + o);   // fix 6: djurens hopp på uppslag 6, ingen räkning (ljudet 0,1 s in i hoppet)
-const NICK6 = { ko: S('41') + 0.3 + 1.0, gris: S('41') + 0.3 + L_('41'), lamm: S('42') + 0.3 + 1.0, hona: S('42') + 0.3 + L_('42') };
+const NICK6 = { ko: S('41') + 0.3 + RM.ORD.hej41, gris: S('41') + 0.3 + L_('41'), lamm: S('42') + 0.3 + 1.0, hona: S('42') + 0.3 + L_('42') };
 function gardDjur(n, i, t) {   // uppslag 6: står, studsar på sitt tal, nickar på sitt hej då
   const h = DJUR[n].h, fas = 3 + i * 1.7; let st = stall0(t, fas), y = 0;
   const g = glad(t, RAKNA[i] - 0.2, h); y += g.y; st.sq += g.sq; st.gl = Math.max(st.gl, g.gl);
@@ -600,7 +600,7 @@ function handPos(f, p) { const h = L.ARMROR.hojd('r', (f.armar?.[1] || 0) + (p.a
 // leopardens reaktioner (7/12, Sanna "more reactions"): jättegla och ett litet hopp när djuret har ätit, när kärran är full, när ägget kommer och på "fin dag"
 const REAK = [...Object.values(MATA).map(m => S(m) + VARV[m].at(-1).upp + 0.4), KARR_KLAR + 0.25, S('34') + RM.VARP[0][3] + L_('34') + 0.3, S('36') + 0.5,
   S('23e') + 4.3 - 0.1, S('34g') + 3.95, S('v5') + RM.V5.glad];   // fix 18: jätteglad efter "Bra jobbat, leoparden!"   // fix 16: glad när kycklingen kläcks (reaktionsbild)   // fix 5: fnissar när äpplena regnar ner
-const BAGAR = [...REAK.map(t0 => [t0 + 0.05, t0 + 0.95]), [M('07') + 1.4, M('07') + 2.3], [S('15') + 0.6, S('15') + 1.5], [S('32') + RM.KT.malin + 0.1, S('32') + RM.KT.malin + 1.0],
+const BAGAR = [...REAK.map(t0 => [t0 + 0.05, t0 + 0.95]), [M('07') + RM.ORD.hej07, M('07') + RM.ORD.hej07 + 0.9], [S('15') + 0.6, S('15') + 1.5], [S('32') + RM.KT.malin + 0.1, S('32') + RM.KT.malin + 1.0],
   [S('27') + VARV['27'][0].nick + 0.1, S('27') + VARV['27'][0].nick + 1.0]];
 const leoHopp = t => REAK.reduce((y, t0) => y + glad(t, t0, 0.335).y, 0);
 // [från, till, riktning]: 0:31 (rad 08, mot Malin), 0:44 (kritan ritar kärran till vänster), 1:26 (kon), 2:08 (grisen), 2:21 (grisen), 3:32 (lammet nosar på höet)

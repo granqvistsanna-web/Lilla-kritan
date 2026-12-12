@@ -8,7 +8,9 @@ export const ROSTMAPP = 'leoparden-matar-djuren-i-boken';
 export const MATTA = ['skog-lugn/skog-lugn-3', 0.3];   // grind 4; fix 16: 0,3 (förut 0,2: ljudet föll till ca −40 LUFS mellan replikerna)
 export const UPPSKATTAD = false;
 // Malins repliker: [fil, längd i s, text], uppmätta ur röstfilerna (grind 3, 2026-12-06). "Hör du?" (09) och "Mumsa, mumsa …" (17) används för alla fyra djuren
-export const ROST = [
+// EN: engelska versionen (?en i sidan, EN=1 i node). Shannys längder i rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-12
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+const ROST_SV = [
   ['01-titta-en-bok', 1.76, 'Titta! En bok.'],
   ['02-bondgard-i-boken', 2.45, 'Oj! Det är bondgård i boken.'],
   ['03-var-ar-ladan', 1.68, 'Men var är ladan?'],
@@ -107,6 +109,11 @@ export const ROST = [
   ['92-tre-kycklingar', 2.95, 'Ett, två, tre! Tre små kycklingar!'],
   ['93-bra-jobbat', 2.17, 'Bra jobbat, leoparden!'],
 ];
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
+// ordtider inne i repliker (s från replikens start, whisper): a90/a91 äpplena, r83 äggen, r92 kycklingarna, hej07 "Hej, leoparden"/"Hi there",
+// hej41 "Hej då, grisen"/"Bye, pig" (kons mu och nick före), r91 när repliken 91 börjar i rad 23d (EN tidigare: "Two apples" är längre)
+export const ORD = EN ? { a90: [0.08], a91: [0.15, 0.85], r91: 4.05, r83: [0.07, 0.5, 0.98], r92: [0.1, 0.7, 1.25], hej07: 2.1, hej41: 0.65 }
+  : { a90: [0.08], a91: [0.1, 0.57], r91: 4.35, r83: [0.05, 0.55, 1.07], r92: [0.08, 0.47, 0.76], hej07: 1.4, hej41: 1.0 };
 export const N = id => ROST.findIndex(r => r[0].startsWith(id + '-')) + 1;
 export const L = id => ROST[N(id) - 1][1];
 const GLES = 1.7, GISS = 3.0;   // 7/12: lugnare takt, fler reaktioner (Sanna "more slow pacing with more ractions"); 1,7 efter "feels a bit rushed overall"
@@ -191,7 +198,7 @@ const mata = (id, glad, plats, malin, { nej, efter = [], gladO = 0.3 } = {}) => 
 export const AT = { FALL: 0.42, '23c': { ga: [1.0, 3.0], vand: 2.0, knuff: 3.5, slapp: [3.8], bett: [6.2, 6.8] },
   '23d': { knuff: 2.9, slapp: [3.15, 3.35], bett: [6.7, 7.2, 7.8, 8.3] },
   '23e': { knuff: 3.1, slapp: [3.3, 3.45, 3.6, 3.8, 4.0], bett: [6.0, 6.5, 7.0, 7.5, 8.0], hem: [6.0, 8.3] } };
-export const RAKNAA = { '23c': ['90', 4.75, [0.08]], '23d': ['91', 4.35, [0.1, 0.57]] };
+export const RAKNAA = { '23c': ['90', 4.75, ORD.a90], '23d': ['91', ORD.r91, ORD.a91] };
 const KNAP = i => `knaper-morot/knaper-morot-${i % 3 + 1}`;
 const applen = (id, d, malin, fore, efter, bild) => { const a = AT[id];
   return { id, d, plats: 'Uppslag 3, äppelträdet, grisen och leoparden', malin, bild, ljudtext: 'prassel-lov, apple-studs, knaper-morot',
@@ -204,10 +211,10 @@ const applen = (id, d, malin, fore, efter, bild) => { const a = AT[id];
 export const VARP = [['34', 3.4, '34', 4.3], ['34b', 1.7, '70', 2.6], ['34c', 2.4, '71', 3.3]];
 export const KLACK = { ordning: [1, 0, 2], nar: [['34g', 0.2, 1.1], ['34h', 0.2, 0.7], ['34h', 4.4, 4.9]], vicka: { '34d': [1.5, 1.9], '34f': [2.0], '34g': [0.2, 0.8], '34h': [0.2, 2.6, 3.4, 4.4] }, ut: 0.4 };
 const PIP = 0.3 + L('09') + 0.9;
-export const KR88 = 3.3, RAKNAK = [KR88 + 0.08, KR88 + 0.47, KR88 + 0.76];   // fix 15: kycklingarna räknas; fix 18 (5:26 "två is clipped"): en hel replik 92, orden ur whisper
+export const KR88 = 3.3, RAKNAK = ORD.r92.map(o => KR88 + o);   // fix 15: kycklingarna räknas; fix 18 (5:26 "två is clipped"): en hel replik 92, orden ur whisper
 // fix 7 ("improve eating apple holding"): leoparden går till kärrans sida, tar äpplet (ta, grip) och tar tre bett (s in i rad 38)
 export const LEO38 = { ta: [0.55, 1.0], grip: 0.85, bett: [1.6, 2.15, 2.7] };
-export const RAKNA3 = [0.05, 0.55, 1.07];   // fix 7: orden "ett", "två", "tre" i replik 83 (whisper), s in i repliken   // "Hör du?", 0,6 s tyst, pip-pip två gånger
+export const RAKNA3 = ORD.r83;   // fix 7: orden "ett", "två", "tre" i replik 83 (whisper), s in i repliken   // "Hör du?", 0,6 s tyst, pip-pip två gånger
 
 // Lägena: upp: uppslaget (1–6). vand: sidan vänds (det nya uppslaget står redan under bladet, inget fälls upp). lad: 'nej' | 'kontur' | 'ja'.
 // djur: '' | 'gomd' | 'upp' (uppslagets djur, gömt bakom sin sak eller framme). leo: leoparden uppe. karra: 'nej' | 'kontur' | 'full' | 'tom'. lada: maten som ligger kvar i kärran.
@@ -342,7 +349,7 @@ export const RADER = [
   { id: '39', d: 0.4 + L('39') + 2.6, plats: 'Uppslag 6, kameran glider ut', malin: [M('39', 0.4)], ljud: [['mu/mu-1', 0.4 + L('39') + 0.35, 0.8], ['noff/noff-3', 0.4 + L('39') + 1.6, 0.55]],
     bild: 'Kameran glider ut till hela uppslaget. Kon säger mu, grisen nöff, hönan pickar i gräset, lammet betar', ljudtext: 'mu, noff', s: { vy: 'uppslag', mat: '' } },
   { id: '40', d: 0.3 + L('40') + 0.6, plats: 'Uppslag 6, ladugården', malin: [M('40', 0.3)], ljud: [['glimt/glimt-1', 0.1]], bild: 'Ladugården, glimt', ljudtext: 'glimt', s: { vy: 'lad' } },
-  { id: '41', d: 0.3 + L('41') + 0.6, plats: 'Uppslag 6, kon och grisen', malin: [M('41', 0.3)], ljud: [['mu/mu-11', 0.3 + 1.0, 0.5], ['noff/noff-2', 0.3 + L('41'), 0.5]],
+  { id: '41', d: 0.3 + L('41') + 0.6, plats: 'Uppslag 6, kon och grisen', malin: [M('41', 0.3)], ljud: [['mu/mu-11', 0.3 + ORD.hej41, 0.5], ['noff/noff-2', 0.3 + L('41'), 0.5]],
     bild: 'Kon och grisen, var sin nick', ljudtext: 'mu, noff', s: { vy: 'hej-ko-gris' } },
   { id: '42', d: 0.3 + L('42') + 0.6, plats: 'Uppslag 6, lammet och hönan', malin: [M('42', 0.3)], ljud: [['ba/ba-7', 0.3 + 1.0, 0.45], ['kluck/kluck-3', 0.3 + L('42'), 0.6]],
     bild: 'Lammet och hönan, var sin nick', ljudtext: 'ba-7, kluck-3', s: { vy: 'hej-lamm-hona' } },
@@ -359,3 +366,5 @@ export const RADER = [
 export const UT_T = { ut: 1.2, korten: [2.2, 0.55], parm: [2.95, 4.5], ner: 4.3, landa: 5.6, hopp: [5.0, 5.45, 5.9], vink: 6.5, vinkD: 3.0, iris: 9.3 };   // fix 16 (förut ner 1,35, hopp 1,8, vink 3,5, iris 6,7; rad 7,75 s)
 // arv: varje rad tar det förra lägets värden och ändrar bara sina egna
 for (let i = 0, f = {}; i < RADER.length; i++) { RADER[i].s = f = { ...f, ...RADER[i].s }; }
+// EN: 0,6 s extra i radens slut bara där Shannys replik är kortare än Malins (som 068 och 069), annars 0 (uppslag.js PAUS_EN)
+if (EN) for (const r of RADER) r.enPaus = (r.malin || []).some(([n]) => ROST[n - 1][1] < ROST_SV[n - 1][1]) ? 0.6 : 0;
