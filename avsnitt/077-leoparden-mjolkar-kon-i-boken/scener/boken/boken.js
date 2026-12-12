@@ -747,15 +747,16 @@ function leoparden(t, pos, g) {
       [f, p] = nick(f, p, t - NICK16[i]); f = L.blanda(f, 'forvanad', Math.max(0.6 * ch, stor));
       p = { ...p, luta: (p.luta || 0) + 4 * stor, strack: (p.strack || 0) + 0.07 * stor, oron: [(p.oron?.[0] || 0) - 14 * stor, (p.oron?.[1] || 0) - 14 * stor] }; break; }
     case '18': case '19': blick(10, 2); f = L.blanda(f, 'jatteglad', bump(S19 + 1.6, slut('19'), t, 0.15)); break;
+    case '20': if (RM.EN) [f, p] = nick(f, p, t - M('20', '51') - 1.0); break;   // EN: "Okay, leopard …" är 3 s, hon nickar mitt i
     case '24': blick(-6, 8); f = L.blanda(f, 'jatteglad', 0.8 * mjuk(tl / 0.2)); break;
-    case '25': [f, p] = nick(f, p, t - lj('25', /^mu/) - 0.1); break;
+    case '25': [f, p] = nick(f, p, t - lj('25', /^mu/) - 0.1); if (RM.EN) [f, p] = nick(f, p, t - M('25', '24') - 0.3); break;   // EN: nickar på "Thank you, cow!" också
     case '28': case '29': if (t > S28 + 0.1 + ING3 + 0.6) lyssna(1, '28'); break;
     case '30': case '31': blick(10, 3); f = L.blanda(f, 'jatteglad', bump(S30 + 0.9, S30 + 2.2, t, 0.15)); break;
     case '32': case '33': blick(8, 6); break;
     case '34': { const k = mjuk(tl / 0.5); blick(7, 6, k); f = L.blanda(f, 'nyfiken', 0.5 * k); break; }
     case '36': [f, p] = nick(f, p, t - M('36', '11') - L_('11') - 0.05); break;
     case '41': blick(10, 5); f = L.blanda(f, 'jatteglad', bump(S41 + 1.9, slut('41'), t, 0.15)); break;
-    case '42': blick(-12, 1); break;
+    case '42': blick(-12, 1); if (RM.EN) [f, p] = nick(f, p, t - M('42', '39') - 1.2); break;   // EN: Shannys längre replik, en nick så att hon inte står still 2 s (--kontroll)
     case '48': { const S48 = S('48'); [f, p] = vinkHejda(f, p, t - S48 - 0.3, slut('48') - S48 - 0.5); break; }
   }
   if (['07', '17', '18', '19'].includes(id) && !g) p = { ...p, luta: (p.luta || 0) + 2.5 * Math.sin(t * 2 * PI / 2.2), nick: [0.3 * Math.max(0, Math.sin(t * 2 * PI / 2.2)), 0.3 * Math.max(0, Math.sin(t * 2 * PI / 2.2))] };   // aldrig helt still (--kontroll)

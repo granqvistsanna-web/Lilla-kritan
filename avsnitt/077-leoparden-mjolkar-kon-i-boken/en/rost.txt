@@ -1,0 +1,48 @@
+01-en-bok  [warm] A book!
+02-rod-lada  [happy] Look, a red barn!
+03-hej-leoparden  [happy] And there's the leopard! Hello, little leopard!
+04-hej-katten  [happy] A kitty! Hi, kitty!
+05-skalen-ar-tom  [surprised] Oh! The bowl is empty.
+06-vill-du-ha-mjolk  [curious] Are you hungry, kitty? Do you want some milk?
+47-mjolk-av-kon  [curious] Milk comes from the cow.
+48-ga-och-mjolka  [happy] Let's go milk the cow!
+49-vad-ha-mjolken-i  [curious] Hmm… what can we carry the milk in?
+08-kritan-ritar  [warm] Look, the crayon is drawing something.
+09-vad-blir-det  [curious] What's it going to be?
+10-en-hink  [happy] A bucket! Here you go, little leopard.
+11-tack-kritan  [happy] Thank you, crayon!
+12-ga-till-kon  [happy] Come on, let's go see the cow!
+13-stor-hage  [happy] Look, a great big field!
+14-hej-kon  [happy] A cow! Hello, cow!
+15-fa-mjolk  [curious] Can we have some milk, cow?
+16-kon-gick  [surprised] Uh-oh! The cow walked away.
+53-jaha-ata-forst  [playful] Oh, I see! The cow wants to eat first!
+18-har-far-du-ho  [warm] Here's some hay, cow.
+19-kon-ater-ho  [warm] Munch, munch. Yummy hay!
+20-star-still  [warm] There. Now the cow is standing still.
+51-nu-kan-leoparden  [warm] Okay, leopard. Time to milk the cow!
+21-sch-sch-mjolk  [playful] Squirt, squirt… milk!
+22-katten-fick  [surprised] Whoa! The kitty got some milk too!
+23-hinken-full  [happy] Look, the bucket is full!
+24-tack-kon  [warm] Thank you, cow!
+25-vad-tungt  [playful] Oof! So heavy!
+26-tillbaka-ladan  [happy] Now back to the barn we go.
+27-hor-du  [curious] Do you hear that?
+28-vem-piper  [curious] Who's making that tiny sound?
+29-kattungarna  [happy] Kittens!
+30-hej-kattungarna  [happy] Hello, little kittens!
+31-ocksa-mjolk  [curious] Do you want some milk too?
+32-for-liten  [surprised] Oh no! The bowl is too small.
+33-nagot-runt  [curious] The crayon is drawing something round. Can you guess?
+34-stor-skal  [happy] A big bowl! Here you go!
+35-haller-mjolk  [warm] Pour, pour… in goes the milk!
+52-rakna-katterna  [happy] Let's count the kitties!
+36-fyra-katter  [happy] One, two, three, four. Four kitties!
+38-mjolk-pa-nosen  [surprised] Oh! Milk on your nose!
+39-kon-kom-ocksa  [happy] Look who's here! The cow came too!
+46-kul-att-mjolka  [happy] Milking the cow was so much fun!
+41-da-sager-vi-hej-da  [warm] Let's say goodbye.
+42-hej-da-hinken  [warm] Bye, bucket!
+43-hej-da-kon  [warm] Bye, cow!
+44-hej-da-katterna  [warm] Bye, kitty! Bye, little kittens!
+45-hej-da-leoparden  [happy] And bye-bye, leopard! See you soon!

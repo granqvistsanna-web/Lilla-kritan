@@ -11,7 +11,9 @@ export const MATTA = ['skog-lugn/skog-lugn-3', 0.2];   // som 075 och 076
 export const UPPSKATTAD = false;
 // Malins repliker: [fil, längd i s, text], uppmätta med ffprobe ur röstfilerna (v4, en tagning, godkänd 2026-12-10).
 // "Tack, kritan!" (11) används på rad 11 och 36, "Sch, sch … mjölk!" (21) på rad 21 och 22, "Slurp, slurp!" (37) på rad 39 och 40
-export const ROST = [
+// EN: engelska versionen (?en i sidan, EN=1 i node). Shannys längder i rostdata-en.mjs (verktyg/rostdata.mjs ur en/rost.txt), 2026-12-12
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+const ROST_SV = [
   ['01-en-bok', 1.14, 'En bok!'],
   ['02-rod-lada', 2.06, 'Titta, en röd lada!'],
   ['03-hej-leoparden', 3.66, 'Titta, där är leoparden! Hej, leoparden! Hej, hej!'],
@@ -69,11 +71,12 @@ export const ROST = [
   // fix 2 (Sanna 10/12, 1:33): "Jaha! Kon vill äta lite först!" i stället för 50 (ljud/fix2/b, rost-4.txt)
   ['53-jaha-ata-forst', 2.80, 'Jaha! Kon vill äta lite först!'],
 ];
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
 export const N = nr => ROST.findIndex(r => r[0].startsWith(nr + '-')) + 1;
 export const L = nr => ROST[N(nr) - 1][1];
 const M = (nr, s) => [N(nr), s];
 // rad 07 (fix 1): när tankebubblan kommer, när "Då måste vi …" och "Men vad ska vi …" börjar (s in i raden)
-export const T07 = { bubbla: 0.6 + 1.99 + 0.1 }; T07.mu = T07.bubbla + 0.5; T07.b48 = T07.mu + 1.6 + 0.2; T07.ut = T07.b48 + 1.96 + 0.5; T07.b49 = T07.ut + 0.5;   // fix 3 (0:39): kon i bubblan säger mu före repliken
+export const T07 = { bubbla: 0.6 + L('47') + 0.1 }; T07.mu = T07.bubbla + 0.5; T07.b48 = T07.mu + 1.6 + 0.2; T07.ut = T07.b48 + L('48') + 0.5; T07.b49 = T07.ut + 0.5;   // fix 3 (0:39): kon i bubblan säger mu före repliken
 // GLES: luft i radens slut (manus: 1,1 s, som 076). GISS: gisspausen, stilla
 const GLES = 1.1, GISS = 3.0;
 // ljudens längd (ffprobe) för tiderna
@@ -98,10 +101,12 @@ const JUVER = KO2[0] + 0.07, PALL = [JUVER + 0.2, 0.11], LEO_PALL = [JUVER + 0.2
 export const ING3 = gangTid([IN_X, L3[1]], L3);
 const H28 = { mjau: ING3 + 0.6 }; H28.hor = H28.mjau + LJ['kattunge-mjau/kattunge-mjau-3'] + 0.5; H28.igen = H28.hor + L('27') + 0.6;
 // räkningen (rad 38): talens början i 36-fyra-katter (silencedetect), katterna går fram en i taget på sitt tal
-const ORD = [0.05, 0.63, 1.3, 1.87];
+// EN: "One, two, three, four" (whisper-ord + silencedetect, 2026-12-12)
+const ORD = EN ? [0.06, 0.84, 1.58, 2.23] : [0.05, 0.63, 1.3, 1.87];
 const R38 = 0.4;
 // rad 20 (fix 1): "Nu kan leoparden mjölka kon." när hon satt sig (s in i raden), och förväntan före första strålen
-export const R20 = { nu: 5.7, fore: 1.3 };
+// EN: Shannys rad 20 är 3,0 s och slutar 5,4 s in, så "Okay, leopard …" kommer 6,0 s in (0,6 s luft)
+export const R20 = { nu: EN ? 6.0 : 5.7, fore: 1.3 };
 // katterna vid skålarna (högst två vid samma skål, Sanna 10/12): den svarta och den grå vid den stora skålen (SKAL_S 0,62, 0,24),
 // katten och den bruna vid kattens lilla skål
 const DRICKER = { ku3: [0.49, 0.27], ku2: [0.77, 0.29], katt: [0.27, 0.01, { spegel: true }], ku1: [0.53, 0.02] };
@@ -243,7 +248,7 @@ export const RADER = [
     bild: 'Hinken, handtaget glimtar', ljudtext: 'glimt', s: { vy: 'hej-hink' } },
   { id: '46', d: 0.3 + L('43') + 0.6 + 0.4, plats: 'Uppslag 3, kon', malin: [M('43', 0.3)], ljud: [['mu/mu-16', 0.3 + L('43') + 0.05, 0.7]],
     bild: 'Kon nickar och muar', ljudtext: 'mu-16', s: { vy: 'hej-kon' } },
-  { id: '47', d: 0.3 + L('44') + 0.6, plats: 'Uppslag 3, katten och kattungarna', malin: [M('44', 0.3)], ljud: [['mjau-oj/mjau-oj-2', 0.3 + 1.1, 0.5], ['kattunge-mjau/kattunge-mjau-3', 0.3 + L('44') + 0.05, 0.5]],
+  { id: '47', d: 0.3 + L('44') + 0.6, plats: 'Uppslag 3, katten och kattungarna', malin: [M('44', 0.3)], ljud: [['mjau-oj/mjau-oj-2', 0.3 + (EN ? 0.9 : 1.1), 0.5], ['kattunge-mjau/kattunge-mjau-3', 0.3 + L('44') + 0.05, 0.5]],
     bild: 'Katten och kattungarna, var sin nick', ljudtext: 'mjau-trill-1, kattunge-mjau', s: { vy: 'hej-katter' } },
   { id: '48', d: 0.6 + L('45') + 1.0, plats: 'Uppslag 3, leoparden, halvbild', malin: [M('45', 0.6)], ljud: [['spinn-gullig/spinn-gullig-7', 0.6 + L('45') + 0.1]],
     bild: 'Leoparden vinkar hej då', ljudtext: 'spinn-gullig-7', s: { vy: 'hej-leo' } },
@@ -254,5 +259,7 @@ export const RADER = [
     s: { vy: 'bord', parm: 0, kort: 0 } },
 ];
 export const UT_T = { ner: 1.35, landa: 2.6, hopp: [1.8, 2.25, 2.7], vink: 3.5, vinkD: 3.0, iris: 6.7 };
+// EN (som 069): 0,6 s extra luft bara på rader där Shannys replik är kortare än Malins (uppslag.js PAUS_EN annars på alla rader)
+for (const r of RADER) r.enPaus = (r.malin || []).some(([n]) => ROST[n - 1][1] < ROST_SV[n - 1][1]) ? 0.6 : 0;
 // arv: varje rad tar det förra lägets värden och ändrar bara sina egna
 for (let i = 0, f = {}; i < RADER.length; i++) { RADER[i].s = f = { ...f, ...RADER[i].s }; }
