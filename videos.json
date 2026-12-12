@@ -13781,5 +13781,347 @@
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/forhandsvisning-077-fix4.mp4",
   "status": "granska",
   "name": "fix 2: 9 punkter, 1 ny replik"
+ },
+ "076-en": {
+  "name": "076-en",
+  "status": "plan",
+  "manus": [
+   [
+    "01-en-bok",
+    "En bok!",
+    "[warm] Look, a book!"
+   ],
+   [
+    "02-titta-en-bondgard",
+    "Titta, en bondgård!",
+    "[happy] Oh, it's a farm!"
+   ],
+   [
+    "66-kritan-ritar-nagot",
+    "",
+    "[curious] The crayon is drawing something."
+   ],
+   [
+    "05-vad-blir-det",
+    "Vad blir det nu?",
+    "[curious] What's it going to be?"
+   ],
+   [
+    "06-ett-stall",
+    "Ett stall!",
+    "[happy] A stable!"
+   ],
+   [
+    "07-hej-leoparden",
+    "Titta, där är leoparden! Hej, leoparden! Hej, hej!",
+    "[happy] There's the leopard! Hello, little leopard!"
+   ],
+   [
+    "08-halsa-pa-djuren",
+    "Ska du hälsa på djuren, leoparden?",
+    "[curious] Do you want to visit the animals, little leopard?"
+   ],
+   [
+    "67-ja-vad-kul",
+    "",
+    "[happy] Oh, fun!"
+   ],
+   [
+    "11-hor-du",
+    "Hör du?",
+    "[curious] Do you hear that?"
+   ],
+   [
+    "31-vem-bor-i-stallet",
+    "Vem bor i stallet?",
+    "[curious] Who lives in the stable?"
+   ],
+   [
+    "32-hej-hasten",
+    "En häst! Hej, hästen!",
+    "[happy] A horse! Hi, horse!"
+   ],
+   [
+    "50-korg-morotter",
+    "Titta, en korg med morötter!",
+    "[happy] Ooh, a basket of carrots!"
+   ],
+   [
+    "51a-varsagod-hasten",
+    "",
+    "[warm] Here you go, horse!"
+   ],
+   [
+    "52-mums",
+    "Mums, vad gott!",
+    "[happy] Yum! What a tasty carrot!"
+   ],
+   [
+    "68-vad-sager-hasten",
+    "",
+    "[curious] What does the horse say?"
+   ],
+   [
+    "69-den-gnaggar",
+    "",
+    "[playful] Neigh! The horse says neigh!"
+   ],
+   [
+    "59-halsa-pa-fler",
+    "Ska du hälsa på fler djur, leoparden?",
+    "[curious] Want to visit more animals, little leopard?"
+   ],
+   [
+    "73-ja-kom-fler-djur",
+    "",
+    "[happy] Yes! Come on, let's go see more animals!"
+   ],
+   [
+    "10-stor-lada",
+    "Titta, en stor lada!",
+    "[happy] Look, a big barn!"
+   ],
+   [
+    "12-vem-bor-i-ladan",
+    "Vem bor i ladan?",
+    "[curious] Who lives in the barn?"
+   ],
+   [
+    "13-hej-katten",
+    "En katt! Hej, katten!",
+    "[happy] A cat! Hi, kitty!"
+   ],
+   [
+    "14-en-kattunge",
+    "Oj! En kattunge!",
+    "[surprised] Oh! A kitten!"
+   ],
+   [
+    "15-tre-kattungar",
+    "En, två, tre kattungar!",
+    "[happy] One, two, three kittens!"
+   ],
+   [
+    "16-vad-sota",
+    "Åh, vad söta!",
+    "[warm] Aww, so cute!"
+   ],
+   [
+    "61-kattungarna-mjau",
+    "Kattungarna säger mjau!",
+    "[happy] The kittens say meow!"
+   ],
+   [
+    "62-brun-gra-svart",
+    "En brun, en grå och en svart.",
+    "[warm] A brown one, a gray one, and a black one."
+   ],
+   [
+    "70-vart-tog-svarta",
+    "",
+    "[surprised] Oh! Where did the black kitten go?"
+   ],
+   [
+    "71-gomt-sig",
+    "",
+    "[curious] It's hiding. It's gone!"
+   ],
+   [
+    "64-kan-du-hitta",
+    "Kan du hitta den?",
+    "[curious] Can you find it?"
+   ],
+   [
+    "65-tittut",
+    "Tittut! Där är den!",
+    "[happy] Peekaboo! There it is!"
+   ],
+   [
+    "18-nasta-djur",
+    "Kom, vi går till nästa djur!",
+    "[happy] Come on, let's find the next animal!"
+   ],
+   [
+    "19-en-hundkoja",
+    "Titta, en hundkoja!",
+    "[happy] Look, a doghouse!"
+   ],
+   [
+    "20-hej-hunden",
+    "En hund! Hej, hunden!",
+    "[happy] A dog! Hi, doggy!"
+   ],
+   [
+    "21-vill-du-leka",
+    "Vill du leka, hunden?",
+    "[curious] Do you want to play, doggy?"
+   ],
+   [
+    "83-vad-ska-vi-leka-med",
+    "Men vad ska vi leka med?",
+    "[curious] Hmm… what can we play with?"
+   ],
+   [
+    "23-langt-och-smalt",
+    "Kritan ritar något långt och smalt. Vad blir det?",
+    "[curious] The crayon is drawing something long and skinny. Can you guess?"
+   ],
+   [
+    "24-en-pinne",
+    "En pinne! Varsågod, leoparden.",
+    "[happy] A stick! Here you go, little leopard."
+   ],
+   [
+    "25-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "74-kasta",
+    "",
+    "[playful] Throw!"
+   ],
+   [
+    "75-hamta",
+    "",
+    "[playful] Fetch!"
+   ],
+   [
+    "27-en-gang-till",
+    "En gång till!",
+    "[playful] One more time!"
+   ],
+   [
+    "28-leoparden-blot",
+    "Oj! Nu blev leoparden blöt!",
+    "[surprised] Whoa! The leopard got all wet!"
+   ],
+   [
+    "29-till-stallet",
+    "Kom, hunden! Vi går till stallet.",
+    "[happy] Come on, doggy! Let's go to the stable."
+   ],
+   [
+    "30-stor-hage",
+    "Titta, en stor hage!",
+    "[happy] Look, a big field!"
+   ],
+   [
+    "72-vem-mer-bor-i-stallet",
+    "",
+    "[curious] Who else lives in the stable?"
+   ],
+   [
+    "49-vem-ar-det",
+    "Vem är det?",
+    "[curious] Who's that?"
+   ],
+   [
+    "33-dar-ar-asnan",
+    "Oj! Där är åsnan!",
+    "[surprised] Oh! A donkey!"
+   ],
+   [
+    "34-asnan-komma-ut",
+    "Vill åsnan inte komma ut?",
+    "[curious] Don't you want to come out, donkey?"
+   ],
+   [
+    "56-hunden-kan-hjalpa",
+    "Hunden kan hjälpa till!",
+    "[happy] The doggy can help!"
+   ],
+   [
+    "57-dar-kommer-asnan",
+    "Där kommer åsnan! Hej, åsnan!",
+    "[happy] Here comes the donkey! Hi, donkey!"
+   ],
+   [
+    "51b-varsagod-asnan",
+    "",
+    "[warm] Here you go, donkey!"
+   ],
+   [
+    "84-vad-sager-asnan",
+    "Vad säger åsnan?",
+    "[curious] What does the donkey say?"
+   ],
+   [
+    "85-den-sager-tack",
+    "Ja, den säger tack!",
+    "[happy] Hee-haw! That means thank you!"
+   ],
+   [
+    "37-klippeti-klopp",
+    "Klippeti-klopp, klippeti-klopp!",
+    "[playful] Clip-clop, clip-clop!"
+   ],
+   [
+    "60-hasten-kom-ocksa",
+    "Titta, hästen kom också!",
+    "[happy] Oh, the horse is here too!"
+   ],
+   [
+    "38-katterna-kom",
+    "Titta, katten och kattungarna kom också!",
+    "[happy] And here come the cat and the kittens!"
+   ],
+   [
+    "39-alla-djuren",
+    "Titta, alla djuren!",
+    "[happy] Look at all the animals!"
+   ],
+   [
+    "53-ska-vi-rakna",
+    "Ska vi räkna djuren?",
+    "[cheerful] Let's count the animals!"
+   ],
+   [
+    "54-en-till-sju",
+    "En. Två. Tre. Fyra. Fem. Sex. Sju!",
+    "[happy] One. Two. Three. Four. Five. Six. Seven!"
+   ],
+   [
+    "55-sju-djur",
+    "Sju djur!",
+    "[happy] Seven animals!"
+   ],
+   [
+    "76-vad-kul-halsa",
+    "",
+    "[happy] Visiting the animals was so much fun!"
+   ],
+   [
+    "77-dags-att-saga-hej-da",
+    "",
+    "[warm] Let's do it again soon. But now it's time to say goodbye."
+   ],
+   [
+    "78-hej-da-stallet",
+    "",
+    "[warm] Bye, stable!"
+   ],
+   [
+    "79-hej-da-hasten-asnan",
+    "",
+    "[warm] Bye, horse! Bye, donkey!"
+   ],
+   [
+    "80-hej-da-hunden",
+    "",
+    "[warm] Bye-bye, doggy!"
+   ],
+   [
+    "81-hej-da-katterna",
+    "",
+    "[warm] Bye, kitty! Bye, kittens!"
+   ],
+   [
+    "82-hej-da-leoparden",
+    "",
+    "[happy] And bye-bye, little leopard! See you soon!"
+   ]
+  ],
+  "manusAt": "2026-12-12 13:38"
  }
 }
