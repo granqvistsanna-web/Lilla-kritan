@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>006 engelska · hej då på sjön</title>
+<style>html,body{margin:0;background:#222;overflow:hidden}svg{display:block;width:100vw;height:auto}</style></head>
+<body>
+<!-- 006 engelska (funken), hej då på sjön, sångtid 3:42.6–4:17.47 (E är sångtid överallt). Båten kör in, fisken, fågeln, västen, apelsinen och båten
+     kommer på sina ord, alla vinkar, och på den sista grooven kör båten ut mot horisonten. Platsen, båten, ankan och fjärilen är som i
+     ../../scener/discot (hej då). Rakt klipp till prenumerera-kortet. Plan: ../../storyboard-en.md. ?t=<sångtid> visar en bild. -->
+<svg id="scen" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="boil" filterUnits="userSpaceOnUse" x="-100" y="-100" width="2120" height="1280">
+      <feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/>
+      <feDisplacementMap id="flytt" in="SourceGraphic" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <clipPath id="havklipp" clipPathUnits="userSpaceOnUse"><rect x="-400" y="-400" width="2800" height="1285"/></clipPath>
+    <clipPath id="ovanyta"><rect x="-200" y="-400" width="2400" height="1288"/></clipPath>
+    <clipPath id="apelsinyta"><rect x="-200" y="-400" width="2400" height="1372"/></clipPath>
+  </defs>
+  <g id="kamera">
+    <image href="/assets/bakgrunder/sjon-v2/sjon-v2.png" width="1920" height="1080"/><g id="havet"></g><g id="vagor"></g>
+    <g filter="url(#boil)">
+      <g id="fagel"></g>
+      <g id="bat"></g>
+      <g id="fia"></g>
+      <g id="agda" clip-path="url(#havklipp)"></g>
+      <g id="fisk" clip-path="url(#ovanyta)"></g>
+      <g id="apelsin" clip-path="url(#apelsinyta)"></g>
+      <g id="fram"></g>
+    </g>
+  </g>
+  <g id="ram"></g>
+</svg>
+<script src="/verktyg/blinka.js"></script>
+<script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script src="../../scener/kit.js"></script>
+<script src="../kit-en.js"></script>
+<script>
+const E0 = 222.6, E1 = 257.4667;
+// Alla lika stora: Disa i båten 0,5 × 1,25, Agda 0,72 × 0,8, Fia 0,42
+const VL = 885, AGDA = [1480, 1040, 0.8], AMITT = [1480, 690], APEL = [395, 930], HORISONT = [1060, 688, 0.5];
+const IN = [222.7, 224.4], UT = [247.3, 254.6];   // båten kör in, och ut mot horisonten på sista grooven
+const VINK = { disa: 240.3, agda: 241.4, fia: 242.5 }, TUT = [b(494), b(496)], JA = [233.35, 234.1], SLUT = b(516);
+const FISKHOPP = [[224.45, 1.3, 190, 420, 330], [b(508), b(510) - b(508) + 0.2, 545, 730, 280], [SLUT - 1.2, 1.2, 585, 800, 330]];   // sista plasket på sista slaget
+const FAGEL_FLYG = [226.2, 3.5], APEL_UPP = 231.4;
+
+// Båtens läge: [x, y, skala]. Ut mot horisonten: rakt, jämnt, mindre och mindre.
+function bat(E) {
+  const u = mjuk((E - UT[0]) / (UT[1] - UT[0])), x = E < UT[0] ? lerp(-700, 880, 1 - (1 - kl((E - IN[0]) / (IN[1] - IN[0]))) ** 3) : lerp(880, HORISONT[0], u);
+  return [x, lerp(860, HORISONT[1], u), lerp(1.25, HORISONT[2], u)];
+}
+const dface = E => { const [x, y, s] = bat(E); return [x - 8 * s / 1.25, y - 370 * s / 1.25]; };
+const fiaPlats = E => { const [x, y, s] = bat(E), k = s / 1.25; return [x - 280 * k, y - 440 * k, k]; };
+
+let B, A, F;
+const fiskLage = (E, [t0, D, x0, x1, H]) => { const u = (E - t0) / D; return u < 0 || u > 1 ? null : [lerp(x0, x1, u), VL + 80 - (H + 80) * 4 * u * (1 - u), kl(Math.atan2((H + 80) * 4 * (1 - 2 * u), x1 - x0) * -180 / Math.PI * 0.7, -40, 40)]; };
+const fiskNu = E => { for (const h of FISKHOPP) { const q = fiskLage(E, h); if (q) return q; } return null; };
+const fagelNu = E => { const u = (E - FAGEL_FLYG[0]) / FAGEL_FLYG[1]; return u < 0 || u > 1 ? null : [lerp(2100, 640, u), 175 + 26 * Math.sin(2 * Math.PI * 1.5 * u) - 380 * mjuk((u - 0.6) / 0.4)]; };
+const apelHopp = E => 70 * pulsar(E, [238.45, 239.35], 0.6);
+const apelNu = E => { const u = kl((E - APEL_UPP) / 0.8); return u <= 0 ? null : [APEL[0], APEL[1] + 130 * (1 - mjuk(u * 1.6)) - 110 * Math.sin(Math.PI * u) + 5 * Math.sin(E * 3.1) - apelHopp(E)]; };
+// Vart alla tittar: [från, till, punkt]
+const BLICK = [[224.2, 226.0, E => fiskNu(E) || [420, VL]], [226.4, 229.5, E => fagelNu(E) || [1000, 0]], [APEL_UPP - 0.05, 232.3, () => APEL], [238.2, 239.9, () => APEL], [FISKHOPP[1][0], FISKHOPP[1][0] + 1.2, E => fiskNu(E) || [730, VL]], [FISKHOPP[2][0], SLUT + 0.2, E => fiskNu(E) || [800, VL]]];
+const blick = E => { for (const [a, c, p] of BLICK) if (E >= a && E < c) return [p(E), del(a, a + 0.25, E) * (1 - del(c - 0.25, c, E))]; return [[960, 500], 0]; };
+// Ansikten: häpen när något dyker upp, sedan jätteglad; glad med öppna ögon när de tittar och gungar
+const MIN = [[E0, 'jatteglad'], [224.5, 'forvanad'], [225.35, 'jatteglad'], [226.4, 'glad'], [226.9, 'forvanad'], [227.7, 'glad'], [229.2, 'jatteglad'], [230.4, 'glad'], [APEL_UPP, 'forvanad'], [232.15, 'jatteglad'], [235.0, 'glad'], [236.0, 'jatteglad'],
+  [238.2, 'glad'], [239.1, 'jatteglad'], [240.2, 'glad'], [TUT[0] - 0.05, 'jatteglad'], [246.4, 'glad'], [248.3, 'jatteglad'], [251.5, 'glad'], [SLUT - 1.1, 'forvanad'], [SLUT - 0.15, 'jatteglad']];
+const min = (L, E, d = 0) => { let i = 0; while (i + 1 < MIN.length && E - d >= MIN[i + 1][0]) i++; return i ? L.blanda(MIN[i - 1][1], MIN[i][1], del(MIN[i][0], MIN[i][0] + 0.15, E - d)) : L.param(MIN[0][1]); };
+const rentOga = f => { const g = f.glad, m = Math.max(...g); return m < 0.5 ? { ...f, glad: [0, 0], ogonS: [f.ogonS[0], f.ogonS[1] * (1 - m)] } : { ...f, glad: [1, 1] }; };
+const upp = E => Math.max(...JA.map((t, i) => del(t - 0.1, t + 0.15, E) * (1 - del(t + 0.4, t + 0.65, E))), del(SLUT - 0.1, SLUT + 0.12, E) * (1 - del(SLUT + 1.0, SLUT + 1.4, E)));   // hurra på ropen och på sista slaget
+const magen = E => del(234.9, 235.2, E) * (1 - del(237.6, 237.9, E));   // "orange is the best color"
+const avArm = (f, a) => a.map((v, i) => v && v - (f.armar?.[i] || 0));   // uttrycket lyfter redan armarna lite
+
+function disaPose(E, f) {
+  const L = B.L, m = Math.max(magen(E), del(230.4, 230.7, E) * (1 - del(231.2, 231.45, E)));   // tassarna på västen: "vest", och på magen
+  let p = L.blandaPose('neutral', 'magen', m); const u = upp(E);
+  if (u > 0) p = { ...p, armar: avArm(f, [62 * u, 62 * u]), vink: 1 };
+  if (E > VINK.disa && E < 254.5) { const W = 247 - VINK.disa, e = E - VINK.disa, v = E < 247 ? vinkV(e, W, { bas: 62 }) : vinkV(E - 247.8, 6.4, { bas: 62 }); if (E < 247 || E > 247.8) p = { ...p, ...v, armar: avArm(f, v.armar) }; }
+  return p;
+}
+function agdaPose(E, f) {
+  const L = A.L, x = slagNr(E), g = gungan(x / 2), ner = (1 + Math.cos(2 * Math.PI * x)) / 2, u = upp(E);
+  let p = L.blandaPose('neutral', 'magen', magen(E)); p = { ...p, luta: 3 * g, x: 14 * g, strack: 0.01 - 0.026 * ner, bred: 0.012 * ner };
+  if (u > 0) p = { ...p, armar: avArm(f, [62 * u, 62 * u]), vink: 1 };
+  for (const [t, W] of [[VINK.agda, 247 - VINK.agda], [247.9, 5.9]]) if (E > t && E < t + W) { const v = vink(E - t, W, { bas: 60, amp: 15 }); p = { ...p, ...v, luta: v.luta + 1.5 * g, armar: avArm(f, v.armar) }; }
+  return p;
+}
+const HEL = [960, 540, 1], NARA = [1000, 575, 1.22];
+const KAMKF = [[229.9, NARA, 1.2], [247.0, HEL, 2.2]];
+const kamAt = E => { let k = HEL; for (const [a, m, d] of KAMKF) k = kamMix(k, m, (E - a) / d); return k; };
+
+function rita(E) {
+  if (!F) return;
+  havRor('vatten', E); $('vagor').innerHTML = vagor(E);
+  const [bl, bk] = blick(E), ut = E > UT[0] ? del(UT[0], UT[0] + 1.5, E) : 0;
+  // fågeln: in från höger, över ankan och dinon, upp ur bild före fjärilen
+  const fg = fagelNu(E); $('fagel').innerHTML = fg ? fagelSvg(fg[0], fg[1], 0.3, flax(E, 3), -1, 0, -8 * Math.cos(2 * Math.PI * 1.5 * (E - FAGEL_FLYG[0]) / FAGEL_FLYG[1])) : '';
+  // båten med dinon
+  const [x, y, s] = bat(E), fart = Math.max(1 - del(IN[1] - 0.8, IN[1] + 0.4, E), ut), hopp = 20 * pulsar(E, [232.15, ...TUT], 0.42) + 16 * pulsar(E, JA, 0.4);
+  let f = rentOga(min(B.L, E)), p = disaPose(E, f); [f, p] = tittaPa(f, p, dface(E), bl, bk);
+  B.yttre.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${s.toFixed(4)})`);
+  batRita(B, E, { x: 0, y: 0, s: (E - E0) * 140, fart: 0.2 + 0.8 * fart, hopp: hopp / s, f, p, liv: 0.75, fl: 1 + pulsar(E, [232.3], 1.2) });
+  // fjärilen följer båten, ovanför flaggan
+  { const [fx, fy, k] = fiaPlats(E), L = F.L, g = gungan(slagNr(E) / 2), ner = (1 + Math.cos(2 * Math.PI * slagNr(E))) / 2, v = E - VINK.fia;
+    let f = min(L, E, 0.1), p = { ...L.ROR.flaxa(E)[1] }; p = { ...p, x: 30 * g, luta: 5 * g, lyft: p.lyft + 14 * ner }; [f, p] = tittaPa(rentOga(f), p, [fx, fy - 50], bl, bk);
+    const dy = 10 * Math.sin(E * 2.4) - 34 * [0, 0.95, 1.9].reduce((a, t) => a + Math.sin(Math.PI * kl((v - t) / 0.9)), 0) - 30 * upp(E) - 26 * pulsar(E, TUT, 0.42);
+    F.g.setAttribute('transform', `translate(${fx.toFixed(1)} ${(fy + dy * k).toFixed(1)}) scale(${k.toFixed(4)})`); F.L.rita(F.fig, F.blinka(f, E), p); }
+  // ankan flyter i förgrunden
+  { const hoppA = 30 * pulsar(E, JA, 0.45) + 24 * pulsar(E, TUT, 0.42) + 46 * pulsar(E, [SLUT], 0.6); let f = rentOga(min(A.L, E, 0.06)), p = agdaPose(E, f);
+    const mot = bk || !ut ? [bl, bk] : [dface(E), 0.6 * ut * (1 - del(254, 254.6, E))]; [f, p] = tittaPa(f, p, AMITT, ...mot);   // tittar efter båten
+    A.g.setAttribute('transform', `translate(${AGDA[0]} ${(AGDA[1] + 7 * Math.sin(E * 2.1) - hoppA).toFixed(1)}) scale(${AGDA[2]})`); A.L.rita(A.fig, A.blinka(f, E), p); }
+  // fisken och apelsinen
+  const fq = fiskNu(E); $('fisk').innerHTML = fq ? fiskSvg(...fq, 1, 0.34) : '';
+  const ap = apelNu(E); $('apelsin').innerHTML = ap ? apelsinSvg(ap[0], ap[1], 62, E > 238 ? E - 238.2 + 1.9 : 0) : '';
+  let h = [0, 1].map(j => { const u = (E * 0.7 + j * 0.5) % 1; return `<ellipse cx="${AGDA[0]}" cy="${VL + 4}" rx="${(150 + 70 * u).toFixed(0)}" ry="${(16 + 10 * u).toFixed(0)}" fill="none" stroke="#fff" stroke-width="6" opacity="${(0.75 * (1 - u)).toFixed(2)}"/>`; }).join('');
+  if (ap && E > APEL_UPP + 0.7) h += `<path d="M${APEL[0] - 74} 972 A74 11 0 0 0 ${APEL[0] + 74} 972" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="36 12" opacity="0.7"/>`;
+  const pl = (t, x, y, sk) => { const w = (E - t) / 0.7; if (w > 0 && w < 1) h += plaskRita(x, y, w, sk); };
+  FISKHOPP.forEach(([t0, D, x0, x1]) => { pl(t0 - 0.05, x0, VL, 0.8); pl(t0 + D - 0.1, x1, VL, 1.1); }); pl(APEL_UPP, APEL[0], 965, 0.8); pl(239.0, APEL[0], 965, 0.5); pl(239.9, APEL[0], 965, 0.5);
+  const gl = (x, y, R, t0, n) => { if (E > t0 && E < t0 + 3) h += gnistor(x, y, R, (E - t0) * 1.3, n); };
+  gl(dface(230.9)[0] - 60, 640, 60, 230.75, 3); gl(dface(230.9)[0] + 70, 640, 60, 230.9, 3); gl(...APEL, 110, 238.4, 5);
+  $('fram').innerHTML = h;
+  kamera(...kamAt(E), E);
+  orangesvep((E - E0 + 0.8) / 1.6);
+}
+
+const EF = 'assets/ljud/effekter/';
+function ljud() {
+  const ut = [{ t: E0 + 0.1, fil: EF + 'tuff-tuff/tuff-tuff-1.m4a', vol: 0.45, langd: 2.2, fade: 0.6 }, { t: UT[0], fil: EF + 'tuff-tuff/tuff-tuff-1.m4a', vol: 0.35, langd: 3, fade: 1.2 },
+    { t: FAGEL_FLYG[0] + 0.2, fil: EF + 'vingflax/vingflax-1.m4a', vol: 0.45 }, { t: 230.8, fil: EF + 'tindra/tindra-3.m4a', vol: 0.6 }, { t: APEL_UPP, fil: EF + 'plask/plask-2.m4a', vol: 0.6 }, { t: 238.5, fil: EF + 'tindra/tindra-4.m4a', vol: 0.6 }];
+  FISKHOPP.forEach(([t0, D], i) => ut.push({ t: t0, fil: EF + 'plask/plask-2.m4a', vol: 0.3 }, { t: t0 + D - 0.1, fil: EF + 'plask/plask-1.m4a', vol: 0.7 }));
+  return ut;
+}
+async function figur(slug, s, parent, fro) {
+  const R = { L: await v2rigg(slug), g: document.createElementNS(NS, 'g'), blinka: skapaBlinka(fro) }; parent.appendChild(R.g);
+  R.fig = R.L.figur(0, 0, s, R.g); R.fig.querySelectorAll('.skugga').forEach(e => e.style.display = 'none'); return R;
+}
+scenEn({ E0, E1, rita, ljud, ladda: async () => {
+  $('havet').innerHTML = havVatten('vatten');
+  const yttre = document.createElementNS(NS, 'g'); $('bat').appendChild(yttre); B = await batBygg(yttre); B.yttre = yttre;
+  A = await figur('ankan-agda', 0.72, $('agda'), 37); const f = await figur('fjarilen-fia', 0.42, $('fia'), 23);
+  await bilderKlara(['/assets/bakgrunder/sjon-v2/sjon-v2.png', FISK, APELSIN, FAGEL + 'fagel-vinge.png', FAGEL + 'fagel-kropp.png', KORN]); F = f;
+} });
+</script>
+</body></html>

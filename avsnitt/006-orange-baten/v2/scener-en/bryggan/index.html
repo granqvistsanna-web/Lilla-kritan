@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>006 engelska · bryggan</title>
+<style>html,body{margin:0;background:#222;overflow:hidden}svg{display:block;width:100vw;height:auto}</style></head>
+<body>
+<!-- 006 engelska (funken), bryggan, sångtid 1:33.93–2:19.87 (E är sångtid överallt). Ritkoden är kopierad ur ../../scener/bryggan,
+     skotten och tajmingen är egna, på funkens slag (kit-en.js). Plan: ../../storyboard-en.md. ?t=<sångtid> visar en bild. -->
+<svg id="scen" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="boil" filterUnits="userSpaceOnUse" x="-100" y="-100" width="2120" height="1280">
+      <feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/>
+      <feDisplacementMap id="flytt" in="SourceGraphic" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <clipPath id="vattenytan" clipPathUnits="userSpaceOnUse"><rect id="vy" x="-200" y="-400" width="2400" height="2000"/></clipPath>
+    <filter id="kritring" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+  </defs>
+  <g id="kamera">
+    <image href="/assets/bakgrunder/sjon-v2/sjon-v2.png" width="1920" height="1080"/>
+    <g id="havet"></g>
+    <g filter="url(#boil)">
+      <g id="vagor"></g>
+      <g id="ringar"></g>
+      <g id="brygga"></g>
+      <g id="agda-g" clip-path="url(#vattenytan)"><g id="agda"></g></g>
+      <g id="batlager"></g>
+      <g id="fram"></g>
+    </g>
+  </g>
+  <g id="ram"></g>
+</svg>
+<script src="/verktyg/blinka.js"></script>
+<script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script src="../../scener/kit.js"></script>
+<script src="../kit-en.js"></script>
+<script>
+const E0 = 93.9333, E1 = 139.8667;   // etta till etta; det orangea svepet ligger mitt på båda
+const R = '/assets/rekvisita/';
+const BRYGGA = R + 'bryggan-v2/cut/bryggan-v2.png', KORG = R + 'korg/cut/korg-v3-tunn.png', 
+  BANAN = R + 'banan/cut/banan-v2-tunn.png', APPLE = R + 'applet-rott/cut/applet-rott-v3-tunn.png';
+
+// Platsen: bryggan (1242 × 400: däckets ovansida y 17–180, framkanten till y 244, stolparna ner till y 381) i skala 0,7 till höger.
+// Agda och korgen står mitt på däckets ovansida (y 110 i bilden), inte på bakkanten.
+// Båten lägger till vid bryggans vänstra ände, vattenlinjen y 800. Agda (skala 0,4) sitter på däcket, korgen bredvid.
+const JS = 0.7, JX = 1010, JY = 629, DACK = JY + 110 * JS, B_X1 = 700, B_Y = 800, AX = 1180, AS = 0.4, VY = 915;
+const KX = 1430, KS = 0.22, KY = DACK - 915 * KS;   // korgen: botten (y 915 i rutan) på däcket
+const RIM = KY + 505 * KS, KORG_APELSIN = [KX + 30, RIM - 16, 0.75];   // korgens öppning; apelsinen ligger i korgen (Sanna 2026-11-26: "place fruits better in basket not behind it")
+// Kameror [cx, cy, zoom]. QA 2026-11-27: närbilderna så att den andra figuren är helt ute (förut halva Agda i NAR_D och en bit
+// Disa i NAR_A; 2026-11-28: NAR_A på Agda och korgen, hela Agda i bild); VANST: helbild åt vänster med öppet vatten bakom båten, dit apelsinen flyter bort och där Agda simmar.
+// KORGNAR (Sanna 28/11 vid 2:05): kameran åker in nära på apelsinen i korgen på "Apelsinen är orange", Agdas vinge pekar in från vänster.
+const KORGNAR = [1495, 585, 4.4], KORG_IN = [97.8, 98.7];
+const HEL = [1075, 560, 1.12], TVA = [960, 600, 1.4], NAR_D = [575, 520, 2.3], NAR_A = [1340, 540, 2.6], VANST = [800, 590, 1.12];
+
+let B, A, LA;   // båten med Disa (kit.js), Agda (grupp, rigg)
+const DP = (a, b, k = 1) => B.L.blandaPose(a, b, k), DF = n => B.L.param(n), DB = (a, b, k) => B.L.blanda(a, b, k);
+const AP = (a, b, k = 1) => LA.blandaPose(a, b, k), AF = n => LA.param(n), AB = (a, b, k) => LA.blanda(a, b, k);
+const D0 = () => ({ ...B.L.POSE0 }), A0 = () => ({ ...LA.POSE0 });
+const GRAT = tl => B.L.ROR.grata(tl);   // riggens gråtslinga (verktyg/rigg-motor.js gratDel)
+const pekH = k => ({ ...DP('neutral', 'pekar', k), rikt: 0.6 * k }), pekV = k => ({ ...D0(), armar: [16 * k, 0], luta: -k, boj: -2.5 * k, rikt: -0.6 * k });
+const sitt = (o = {}) => ({ ...AP('neutral', 'sitter'), ...o });
+const haller = (k, upp = 0) => sitt({ rikt: -k, bada: k, armar: [6 + 19 * k + upp, 6] });   // sitter och håller fram något mot Disa (upp: vingen högre)
+const DFACE = [727, 495], AFACE = [1180, 488];   // ansiktenas mitt (för blicken)
+const dTitta = ([f, p], mal, k = 1) => tittaPa(f, p, DFACE, mal, k);
+// "Nej" till äpplet och bananen (QA 2026-11-28: förut ett glatt leende och en liten vridning som inte lästes som nej): tänker,
+// munnen rak, och skakar lugnt och tydligt på huvudet (vridning ± 0,55, blicken följer med), varv gånger på d sekunder.
+const nej = (tl, d, varv) => { const u = kl((tl - 0.15) / d), v = Math.sin(2 * Math.PI * varv * u) * Math.sin(Math.PI * u) ** 0.6;
+  const [f, p] = dTitta([{ ...DF('tanker'), le: 0.05, leBred: 0.6, leX: 0 }, D0()], [1300, 560]);
+  return [{ ...f, titt: [f.titt[0] - 7 * v, f.titt[1]] }, { ...p, rikt: (p.rikt || 0) - 0.55 * v, luta: (p.luta || 0) - 2.5 * v }]; };
+
+// "round, round, round": tassen ritar en cirkel per ord, en orange kritring följer handen.
+const RUND = [99.6, 100.3, 100.9], RUND_D = 0.5;
+// Pantomimen i grooven: Agda lyfter äpplet (Disa skakar på huvudet), sedan apelsinen (stor nick). Bananen ligger kvar i korgen.
+const FRUKT = { applet: [101.95, 104.9], apelsin: [105.4] };
+// Överlämningen, "Uh-oh" (glider ur tassen, plasket på "splash"), hoppet, delningen ("half for me"), halvan till Agda ("for you"), "yum"
+const OVER = [107.2, 107.85], UPP = [108.0, 108.6], TAPP = [110.7, 111.3], DYK = [128.65, 129.35], SIMMAT = b(271), DELA = 135.3, DIG = 136.05, BETT = [136.75, 137.2, 137.65], JA = [138.1, 138.85];
+// mellan rund-orden glider tassen; ringens vinkel θ (0–2π per ord)
+const rundTheta = E => { for (const t0 of RUND) if (E >= t0 && E < t0 + RUND_D) return 2 * Math.PI * mjuk((E - t0) / RUND_D); return 0; };
+const rundPose = E => { const th = rundTheta(E), k = del(99.2, 99.45, E) * (1 - del(101.5, 101.85, E));
+  return { ...D0(), vink: 1, armar: [k * (46 + 20 * Math.sin(th)), 0], armY: -k * 22 * (1 - Math.cos(th)), rikt: -0.15 * k, luta: -1.5 * k }; };
+
+// Skottlistan: [sångtid, namn, kamera, (tl) => [[Disa f, p], [Agda f, p]]]
+const titta11 = E => { const f = E < 96.9 ? DB('glad', 'forvanad', del(95.8, 96.0, E)) : DB('forvanad', 'glad', del(96.9, 97.1, E));
+  const [df, dp] = dTitta([f, D0()], E < 97.3 ? [1440, 690] : AFACE, del(95.7, 96.1, E)), k = del(95.6, 96.0, E) * (1 - del(99.0, 99.4, E));
+  return [E > 97.4 && E < 98.4 ? B.L.nicka(df, dp, E - 97.4, 1.0, 1) : [df, dp], [AF('stolt'), sitt({ armar: [6, 6 + 48 * k], rikt: 0.8 * k, bada: 0.8 * k, boj: 2 * k })]]; };
+const S = [
+  [E0, 'till', HEL, () => [[DF('glad'), D0()], [AF('glad'), sitt()]]],
+  // "What's orange? Look right there!": Agda pekar på apelsinen i korgen
+  [95.4, 'titta', HEL, tl => titta11(95.4 + tl)],
+  // "The orange is orange": kameran glider in på apelsinen, som skuttar till
+  [KORG_IN[0], 'korg', tl => kamMix(HEL, KORGNAR, tl / (KORG_IN[1] - KORG_IN[0])), tl => titta11(KORG_IN[0] + tl)],
+  [b(199), 'rund', NAR_D, tl => [[DF('glad'), rundPose(b(199) + tl)], [AF('stolt'), sitt()]]],
+  // Grooven: äpplet (nej), apelsinen (ja!), tre slag per bild
+  [b(204), 'applet', NAR_A, tl => [[DF('glad'), D0()], [AF('nyfiken'), haller(del(0.1, 0.5, tl), 20)]]],
+  [b(207), 'nej', NAR_D, tl => [nej(tl, 1.15, 2), [AF('nyfiken'), haller(1, 20)]]],
+  [b(210), 'apelsin', NAR_A, tl => [[DF('glad'), D0()], [tl < 1.0 ? AF('nyfiken') : AB('nyfiken', 'jatteglad', del(1.0, 1.15, tl)), haller(1, 20 * (1 - Math.sin(Math.PI * del(0, 0.8, tl))))]]],
+  // stor glad nick, vingen och tassen möts, upp mot himlen, sedan ett tack mot Agda
+  [b(213), 'ja', TVA, tl => { const E = b(213) + tl, r = del(OVER[0] - 0.3, OVER[1], E), u = del(UPP[0], UPP[1], E);
+    let d = [DF(E < 107.3 || E > 108.1 ? 'jatteglad' : 'glad'), { ...pekH(r), armar: [0, 16 * r + 12 * r * (1 - u) + 52 * u], boj: 2.5 * r + 3 * r * (1 - u) }];
+    if (tl < 0.85) d = B.L.nicka(d[0], d[1], tl, 0.85, 2);
+    if (E > UPP[0]) d = dTitta(E < 109.1 ? d : [DF('glad'), d[1]], E < 109.1 ? [880, 380] : AFACE, del(UPP[0], UPP[1], E));
+    if (E > 109.2 && E < 110.1) d = B.L.nicka(d[0], d[1], E - 109.2, 0.9, 1);
+    return [d, [AF('glad'), { ...haller(1 - del(OVER[1] + 0.1, OVER[1] + 0.6, E), 20 + 16 * r * (1 - del(OVER[1], OVER[1] + 0.5, E))), boj: -4 * r * (1 - del(OVER[1], OVER[1] + 0.5, E)) }]]; }],
+  // "Uh-oh, splash!": den vinglar i tassen, glider ur
+  [b(221), 'uhoh', TVA, tl => { const E = b(221) + tl, n = del(TAPP[0] + 0.1, TAPP[0] + 0.5, E);
+    return [[DB('glad', 'forvanad', del(0, 0.15, tl)), { ...pekH(1 - n), armar: [0, 68 * (1 - n) + 5 * Math.sin(E * 22) * del(0, 0.15, tl) * (1 - n)] }], [AF('forvanad'), sitt({ rikt: -0.6 })]]; }],
+  [b(224), 'ser', NAR_A, tl => [[DF('forvanad'), { ...D0(), rikt: 0.6 }], [tl < 0.5 ? AF('forvanad') : AB('forvanad', 'ledsen', del(0.5, 0.65, tl)), sitt({ rikt: -0.6, upp: -0.4 * del(0.1, 0.5, tl) })]]],
+  // "Further, further, further away": ett steg per ord
+  [b(226), 'bort', VANST, tl => [[tl < 1.6 ? DF('forvanad') : DB('forvanad', 'ledsen', del(1.6, 1.8, tl)), { ...D0(), rikt: -0.5 }], [AF('ledsen'), sitt({ rikt: -0.6 })]]],
+  // "Oh no! The dino is sad": riggens gråt
+  [115.9, 'grat', NAR_D, tl => { const [gf, gp] = GRAT(tl), k = del(0, 0.4, tl); return [[B.L.blanda(DF('ledsen'), gf, k), { ...D0(), ...gp }], [AF('ledsen'), sitt()]]; }],
+  // "Who can help?": tårarna torkar, hon tänker
+  [b(243), 'vem', NAR_D, tl => { const k = del(0, 0.4, tl), f = B.L.blanda(GRAT(b(243) - 115.9 + tl)[0], DF('tanker'), k);
+    return [[{ ...f, titt: [lerp(f.titt[0], -9, k), lerp(f.titt[1], -11, k)] },
+      { ...D0(), luta: -6 * k + 2 * k * Math.sin(Math.PI * slagNr(b(243) + tl) / 2), rikt: -0.3 * k, upp: 0.4 * k }], [AF('ledsen'), sitt()]]; }],
+  // stråkarna: Agda pekar ut mot apelsinen, som blänker
+  [b(248), 'dar', VANST, tl => [[DF('nyfiken'), { ...D0(), rikt: -0.5 }], [AF('nyfiken'), (k => sitt({ armar: [6 + 50 * k, 6], rikt: -0.8 * k, bada: 0.8 * k, boj: -2 * k }))(del(0.2, 0.6, tl))]]],
+  // "The duck! (The duck!)": närbild, stolt, vingarna fladdrar till på varje rop
+  [b(253), 'ankan', NAR_A, tl => { const E = b(253) + tl, p = AP('sitter', 'stolt', del(0.3, 0.7, tl)), v = 26 * pulsar(E, [127.05, 127.75], 0.5);
+    return [[DF('glad'), D0()], [tl < 0.6 ? AB('nyfiken', 'glad', del(0.3, 0.5, tl)) : AF('stolt'), { ...p, armar: (p.armar || [0, 0]).map(a => a + v) }]]; }],
+  // "jumps in – splash!"
+  [b(257), 'hopp', VANST, tl => { const E = b(257) + tl; return [[DF('jatteglad'), { ...D0(), rikt: E < 129 ? 0.4 : -0.2 }], [AF('jatteglad'), E < DYK[0] ? AP('stolt', 'huka', del(0.1, 0.5, tl)) : { ...AP('huka', 'hurra', 0.6 * del(DYK[0], DYK[0] + 0.15, E)), rikt: -0.5 }]]; }],
+  [129.8, 'simmar', VANST, tl => [[DF('glad'), { ...D0(), rikt: -0.6 * del(0.3, 1.2, tl) }], [AF('glad'), { ...A0(), rikt: -0.8, armar: [-20 + 14 * Math.sin(tl * 9), -20 - 14 * Math.sin(tl * 9)] }]]],
+  // "Bring the orange here, here, here": en knuff per "here"
+  [132.4, 'hit', VANST, tl => [dTitta([DF('jatteglad'), pekV(del(0.2, 0.6, tl))], apelsinPlats(132.4 + tl) || [700, 880]),
+    [AF('glad'), { ...A0(), rikt: 0.2 * del(0.3, 0.7, tl), armar: Array(2).fill(30 * pulsar(132.4 + tl, HIT.map(t => t - 0.05), 0.4)) }]]],
+  // "Half for me and half for you!"
+  [SIMMAT, 'halva', TVA, tl => { const E = SIMMAT + tl; return [dTitta([E < DELA ? DF('glad') : DF('jatteglad'), pekH(1)], AFACE, del(DIG - 0.3, DIG, E)), [AF(E < DIG + 0.3 ? 'glad' : 'jatteglad'), haller(1)]]; }],
+  [136.65, 'mums', TVA, tl => { const k = pulsar(136.65 + tl, BETT, 0.42); return [[DB('fnissig', 'jatteglad', k), pekH(1)], [AB('fnissig', 'mums', k), haller(1)]]; }],
+  // "hooray, hooray!": armarna upp på varje rop
+  [138.0, 'hurra', TVA, tl => { const E = 138.0 + tl, k = del(JA[0], JA[0] + 0.25, E) - 0.6 * del(JA[0] + 0.45, JA[0] + 0.65, E) + 0.6 * del(JA[1], JA[1] + 0.25, E);
+    return [[DB('glad', 'kawaii', del(0, 0.15, tl)), DP('neutral', 'hurra', k)], [AB('jatteglad', 'kawaii', del(0, 0.15, tl)), sitt({ armar: [70 * k, 70 * k] })]]; }],   // kawaii 3 av 3
+];
+
+function lage(E) {
+  const { i, s, tl } = skott(S, E); let [[df, dp], [af, ap]] = s[3](tl);
+  if (i && tl < 0.45 && S[i - 1][2] === s[2]) { const [[df0, dp0], [af0, ap0]] = S[i - 1][3](s[0] - S[i - 1][0]), k = mjuk(tl / 0.45);
+    df = B.L.blanda(df0, df, k); dp = { ...dp, ...B.L.blandaPose(dp0, dp, k) }; af = LA.blanda(af0, af, k); ap = { ...ap, ...LA.blandaPose(ap0, ap, k) }; }
+  // lyfta armar (26–80°) göms bakom kroppen i riggen; riggens vink håller dem synliga (som i sjön)
+  const A = Math.max(...[0, 1].map(i => (df.armar?.[i] || 0) + (dp.armar?.[i] || 0)));
+  dp = { ...dp, vink: Math.max(dp.vink || 0, mjuk((A - 12) / 12)) };
+  return [[df, dp], [af, ap]];
+}
+
+// Båten: puttrar in från vänster och lägger till (93.9–95.6), sedan ligger den still och gungar lätt.
+const batX = E => lerp(260, B_X1, 1 - (1 - kl((E - E0) / 1.7)) ** 2), batFart = E => 1 - del(94.9, 95.7, E);
+
+// Apelsinen i vattnet: [x, y, skala]. "Längre bort" (QA 2026-11-27: förut stannade den vid bryggans sista stolpe): åt vänster
+// framför båten och ut på öppet vatten till vänster om motorn, ett steg per "längre". "Hit" (QA 2026-11-28): apelsinen flyter i
+// vattenytan precis framför Agda och hon knuffar den en bit per "hit" (förut ritades den uppe på båten, över västen och skrovet).
+const LANGRE = [112.85, 113.6, 114.3], HIT = [133.05, 133.65, 134.25];
+const DRIV = [[985, 905, 1], [770, 897, 0.9], [545, 883, 0.8], [215, 888, 0.72]];
+const stegP = (E, ts, P, d) => { let q = P[0]; ts.forEach((t0, j) => { q = q.map((v, n) => lerp(v, P[j + 1][n], mjuk((E - t0) / d))); }); return q; };
+function apelsinPlats(E) {
+  const bob = 5 * Math.sin(E * 3.1);
+  if (E < TAPP[1] || E >= SIMMAT) return null;
+  if (E < b(226)) return [lerp(1000, 985, del(111.9, b(226), E)), 905 + bob, 1];
+  if (E < SIM[3][0]) { const [x, y, sk] = stegP(E, LANGRE, DRIV, 0.5); return [x, y + bob, sk]; }
+  const [ax, vl] = simPlats(E + 0.12);   // knuffen: apelsinen ett litet ögonblick före Agda
+  return [ax, vl + 8 + 0.6 * bob, 0.72 * agdaSkala(vl + 110) / 1.1];   // i hennes vattenlinje, precis framför näbben
+}
+// Agda: var hon är (gruppens fötter), om hon är i vattnet och var hennes vattenlinje är.
+const AGDA_IN = [1230, VY + 125];
+// Simvägen (QA 2026-11-28) som [x, vattenlinje]: efter plasket sjunker hon tills bara huvudet syns (näbben strax över ytan,
+// storyboard 14c) och täcker aldrig skrovet (botten y 791, x 440–1010, motorn 400–482 × 616–764): fram, åt vänster under
+// båten, ut till apelsinen vänster om motorn, sedan knuffar hon den mot kameran, ett kliv per "hit".
+const HUVUD = 165, SIM = [[129.8, [1230, 917]], [130.3, [1150, 990]], [131.3, [420, 990]], [132.0, [215, 880]]];   // huvudet syns ca 153 px över ytan
+const SIM_HIT = [[215, 880], [235, 925], [260, 965], [290, 1000]];
+const simPlats = E => { if (E < SIM[3][0]) { let q = SIM[0][1]; for (let i = 1; i < SIM.length; i++) q = q.map((v, n) => lerp(v, SIM[i][1][n], mjuk((E - SIM[i - 1][0]) / (SIM[i][0] - SIM[i - 1][0])))); return q; }
+  return stegP(E, HIT, SIM_HIT, 0.45); };
+const agdaSkala = y => 1 + 0.12 * kl((y - DACK) / (VY + 125 - DACK));   // närmare kameran = lite större (framför bryggan)
+function agdaPlats(E) {
+  if (E < DYK[0] || E >= SIMMAT) return [AX, DACK, false];
+  // hoppet (QA 2026-11-27): rakt fram ut över däckets framkant, mot kameran: först upp, sedan ner framför bryggan i det närmre
+  // vattnet och lite större (närmare). Förut åt sidan över båten och Disa.
+  if (E < DYK[1]) { const u = (E - DYK[0]) / (DYK[1] - DYK[0]); return [lerp(AX, AGDA_IN[0], u), lerp(DACK, AGDA_IN[1], u * u) - 230 * Math.sin(Math.PI * u), u > 0.8]; }
+  const bob = 6 * Math.sin(E * 4);
+  if (E < SIM[0][0]) { const sk = agdaSkala(AGDA_IN[1]), off = lerp(110, HUVUD, del(DYK[1], SIM[0][0], E));   // sjunker efter plasket
+    return [AGDA_IN[0], AGDA_IN[1] - 110 * sk + off * sk + bob, true, sk, off]; }
+  const [x, vl] = simPlats(E), sk = agdaSkala(vl + 110); return [x, vl + HUVUD * sk + bob, true, sk, HUVUD];
+}
+const AHAND = [140, 600], DHAND = [885, 600];   // vingens och tassens spets i riggarnas rutor
+const apelsinBild = (x, y, s) => `<image href="${APELSIN}" x="${(x - 781 * 0.14 * s / 2).toFixed(1)}" y="${(y - 713 * 0.14 * s / 2).toFixed(1)}" width="${(781 * 0.14 * s).toFixed(1)}" height="${(713 * 0.14 * s).toFixed(1)}"/>`;
+const frukt = { applet: (x, y) => `<image href="${APPLE}" x="${(x - 729 * 0.075 / 2).toFixed(1)}" y="${(y - 836 * 0.075 / 2).toFixed(1)}" width="${729 * 0.075}" height="${836 * 0.075}"/>`,
+  banan: (x, y) => `<image href="${BANAN}" x="${(x - 1659 * 0.055 / 2).toFixed(1)}" y="${(y - 1535 * 0.055 / 2).toFixed(1)}" width="${1659 * 0.055}" height="${1535 * 0.055}" transform="rotate(-20 ${x.toFixed(1)} ${y.toFixed(1)})"/>` };
+const KORG_P = { applet: [KX - 34, RIM - 20], banan: [KX + 8, RIM - 34] };
+const halva = (x, y, k) => { const r = 40 * k; if (r < 3) return '';   // en halva i snitt: skal, vitt, ljust fruktkött och klyftorna
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${r + 6}" fill="#fff"/><circle r="${r}" fill="#F28C28"/><circle r="${r * 0.86}" fill="#FFF3DC"/>
+    <circle r="${r * 0.78}" fill="#FFB347"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(j => { const a = j * Math.PI / 4; return `<line x2="${(r * 0.78 * Math.cos(a)).toFixed(1)}" y2="${(r * 0.78 * Math.sin(a)).toFixed(1)}" stroke="#FFE2B0" stroke-width="${(r * 0.07).toFixed(1)}"/>`; }).join('')}</g>`; };
+
+// Fruktens väg: korgen → i en båge över ankans huvud → vingen (0,6 s) → tillbaka samma väg (0,5 s); aldrig över ansiktet
+const BAGE = 165;
+function fruktVag(E, [t0, t1], korg, ah) {
+  if (E < t0 || (t1 && E >= t1 + 0.5)) return null;
+  const u = mjuk((E - t0) / 0.6), b = t1 && E > t1 ? mjuk((E - t1) / 0.5) : 0;
+  const x = lerp(lerp(korg[0], ah.x, u), korg[0], b), y = lerp(lerp(korg[1], ah.y - 10, u), korg[1], b) - BAGE * Math.sin(Math.PI * (b ? b : u));
+  return [x, y];
+}
+
+function fram(E) {
+  const g = $('fram'), aArm = A.fig.querySelector('.arm-l'), dArm = B.fig.querySelector('.arm-r');
+  const ah = punkt(g, aArm, ...AHAND), dh = punkt(g, dArm, ...DHAND);
+  let h = '';
+  // äpplet och bananen i pantomimen
+  for (const n of ['applet']) { const q = fruktVag(E, FRUKT[n], KORG_P[n], ah); $('korgen-' + n).style.display = q ? 'none' : ''; if (q) h += frukt[n](...q); }
+  // apelsinen: korgen → Agdas vinge (132.75) → Disas tass (överlämningen) → upp mot himlen → vattnet → bort → framför Agdas näbb
+  let bak = '';
+  if (E >= FRUKT.apelsin[0] && E < SIMMAT) {
+    let p = null;
+    if (E < FRUKT.apelsin[0] + 0.6) { const u = mjuk((E - FRUKT.apelsin[0]) / 0.6); p = [lerp(KORG_APELSIN[0], ah.x, u), lerp(KORG_APELSIN[1], ah.y - 10, u) - BAGE * Math.sin(Math.PI * u), lerp(KORG_APELSIN[2], 1, u)]; }
+    else if (E < OVER[0]) p = [ah.x, ah.y - 10, 1];
+    else if (E < OVER[1]) { const u = mjuk((E - OVER[0]) / (OVER[1] - OVER[0])); p = [lerp(ah.x, dh.x, u), lerp(ah.y - 10, dh.y - 10, u), 1]; }   // vingen och tassen möts
+    else if (E < TAPP[0]) p = [dh.x, dh.y - 10, 1];
+    else if (E < TAPP[1]) { const u = (E - TAPP[0]) / (TAPP[1] - TAPP[0]); p = [lerp(dh.x, 1000, u), lerp(dh.y - 10, VY - 8, u * u) - 40 * Math.sin(Math.PI * u), 1]; }
+    else p = apelsinPlats(E);
+    // längre bort än Agda (hennes vattenlinje närmare kameran): bakom henne, i #ringar som ligger före Agda
+    const ag = agdaPlats(E), agVl = ag[2] ? ag[1] - (ag[4] ?? 110) * (ag[3] ?? agdaSkala(ag[1])) : 0;
+    if (p && ag[2] && p[1] < agVl - 12 && E < SIM[3][0]) bak = apelsinBild(...p); else if (p) h += apelsinBild(...p);
+  }
+  $('korgen-apelsin').style.display = E < FRUKT.apelsin[0] ? '' : 'none';
+  { const u = E - 98.85, hopp = u > 0 && u < 0.5 ? Math.sin(Math.PI * u / 0.5) : 0;   // närbilden: ett litet skutt i korgen och glitter
+    $('korgen-apelsin').setAttribute('transform', `translate(0 ${(-14 * hopp).toFixed(1)})`);
+    if (E > 98.8 && E < 99.6) h += gnistor(KORG_APELSIN[0], KORG_APELSIN[1] - 10, 55, (E - 98.8) * 1.4, 5); }
+  // "rund, rund, rund": en orange kritring efter tassen, en per ord, tonas bort
+  h += rundRing(E);
+  // "En halva var": hela apelsinen i Disas tass, poppar isär i två halvor på DELA som flyger till var sin
+  if (E >= SIMMAT && E < 138.0) {
+    if (E < DELA) h += apelsinBild(dh.x, dh.y - 10, 1 + 0.08 * Math.sin(Math.PI * del(DELA - 0.3, DELA, E)));
+    else { const u = mjuk((E - DELA) / 0.25), v = mjuk((E - DIG) / 0.45), k = (1 - 0.27 * BETT.filter(t => E >= t).length) * (0.8 + 0.2 * pop((E - DELA) * 1.4));
+      h += halva(dh.x - 24 * u, dh.y - 10 + 10 * v, k) + halva(lerp(dh.x + 46 * u, ah.x, v), lerp(dh.y - 10, ah.y, v) - 60 * Math.sin(Math.PI * v), k); }
+  }
+  // plask: apelsinen (TAPP), Agda (DYK)
+  const w1 = (E - TAPP[1] + 0.05) / 0.7, w2 = (E - DYK[1] + 0.05) / 0.9;
+  if (w1 > 0 && w1 < 1) h += plaskRita(1000, VY - 8, w1, 0.7);
+  if (w2 > 0 && w2 < 1) h += plaskRita(AGDA_IN[0], VY, w2, 1.3);
+  // glimten på apelsinen långt bort (13f) och på delningen (14e)
+  const o = apelsinPlats(E);
+  if (o && E > 124.3 && E < b(253)) h += gnistor(o[0], o[1], 60, (E - 124.4) * 1.5, 4);
+  if (E > DELA - 0.05 && E < DELA + 2) h += gnistor(dh.x + 10, dh.y - 20, 110, E - DELA);
+  g.innerHTML = h;
+  // ringar efter Agda när hon simmar
+  let r = '';
+  if (E > DYK[1] + 0.15 && E < SIMMAT) for (let j = 0; j < 3; j++) { const u = ((E + j * 0.5) % 1.5) / 1.5, [x, y, , s2, o2 = 110] = agdaPlats(E - u * 0.6); if (E - u * 0.6 < DYK[1]) continue;
+    r += `<ellipse cx="${x.toFixed(0)}" cy="${(y - o2 * (s2 ?? agdaSkala(y)) + 6).toFixed(0)}" rx="${(70 + 90 * u).toFixed(0)}" ry="${(14 + 16 * u).toFixed(0)}" fill="none" stroke="#fff" stroke-width="5" opacity="${(0.7 * (1 - u)).toFixed(2)}"/>`; }
+  $('ringar').innerHTML = r + bak;
+}
+
+// Kritringen i "rund, rund, rund": ringens mitt = handens läge i grundposen (mäts genom att rita grundposen), radien ungefär
+// handens rörelse. Ringen ritas med handen (θ) och ligger kvar en stund efter ordet.
+let RUND_C = null;
+function rundRing(E) {
+  if (E < RUND[0] || E > RUND[2] + RUND_D + 0.6 || !RUND_C) return '';
+  return RUND.map(t0 => { const u = (E - t0) / RUND_D; if (u < 0 || u > 2.2) return '';
+    const k = mjuk(u), o = u > 1 ? 1 - mjuk((u - 1) / 1.2) : 1, [cx, cy] = RUND_C;
+    return `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="46" ry="40" fill="none" stroke="#F28C28" stroke-width="9" stroke-linecap="round" pathLength="1"
+      stroke-dasharray="${k.toFixed(3)} 1" opacity="${(0.85 * o).toFixed(2)}" transform="rotate(-100 ${cx.toFixed(1)} ${cy.toFixed(1)})" filter="url(#kritring)"/>`; }).join('');
+}
+
+// hur mycket Disa gungar i takten (batLiv, kit.js): stilla när tassen ritar ringarna (11b), nästan stilla när hon skakar på huvudet, bara andning när hon är ledsen
+const LIV = [[E0, 0.6], [99.2, 0], [b(204), 0.8], [b(207), 0.15], [b(210), 0.8], [b(213), 0.6], [b(221), 0.2], [b(224), 0.12], [b(248), 0.3], [b(253), 0.6], [b(257), 0.8],
+  [SIMMAT, 0.5], [136.65, 0.6], [138.0, 0.9]];
+// Agda gungar med: samma steg som batLiv, lite mindre
+const agdaLiv = (p, E, k) => { const x = slagNr(E), ner = (1 + Math.cos(2 * Math.PI * x)) / 2; return { ...p, luta: (p.luta || 0) + 2.6 * k * gungan(x / 2), strack: (p.strack || 0) + k * (0.01 - 0.026 * ner), bred: (p.bred || 0) + 0.012 * k * ner }; };
+function rita(E) {
+  if (!B || !A?.fig) return;
+  havRor('vatten', E); $('vagor').innerHTML = vagor(E);
+  const [[df, dp], [af, ap]] = lage(E);
+  const blink = skott(S, E).tl > 0.4;   // ingen blinkning precis efter ett klipp (QA 2026-11-27: halvslutna ögon vid 2:05.67 såg ut som en övertoning)
+  batRita(B, E, { x: batX(E), y: B_Y, s: E * 140, fart: batFart(E), f: df, p: dp, blink, liv: livAt(LIV, E) });
+  const [x, y, vatten, sk0, off = 110] = agdaPlats(E);
+  const sk = sk0 ?? agdaSkala(y);
+  A.g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sk.toFixed(3)})`);
+  $('vy').setAttribute('height', !vatten ? 2000 : E < DYK[1] ? AGDA_IN[1] - 110 * agdaSkala(AGDA_IN[1]) + 400 + 8 : y - off * sk + 400 + 8);   // i hoppet ligger ytan fast där hon landar
+    // hennes vattenlinje (110 px över fötterna, i simningen HUVUD)
+  // i vattnet simmar hon framför båten (närmare än skrovet), på bryggan sitter hon bakom den
+  const ag = $('agda-g'); if (vatten !== (ag.nextElementSibling === $('fram'))) ag.parentNode.insertBefore(ag, vatten ? $('fram') : $('batlager'));
+  LA.rita(A.fig, blink ? A.blinka(af, E) : af, vatten ? ap : agdaLiv(ap, E, livAt(LIV, E)));
+  if (E >= RUND[0] - 0.5 && E < RUND[2] + 2) {   // ringens mitt: handen i grundposen (utan cirkeln)
+    const p0 = { ...rundPose(RUND[0] + 0.001), armY: 0, armar: [46, 0] }; B.L.rita(B.fig, df, p0);
+    const q = punkt($('fram'), B.fig.querySelector('.arm-l'), 1024 - DHAND[0], DHAND[1]); RUND_C = [q.x, q.y + 18];
+    batRita(B, E, { x: batX(E), y: B_Y, s: E * 140, fart: batFart(E), f: df, p: dp, blink, liv: livAt(LIV, E) }); }
+  fram(E);
+  const ks = skott(S, E), [cx, cy, z] = typeof ks.s[2] === 'function' ? ks.s[2](ks.tl) : ks.s[2]; kamera(cx, cy, z, E);
+  orangesvep((E - (E < 110 ? E0 : E1) + 0.8) / 1.6);   // klippen från sjön och till discot mitt i svepet
+}
+
+const EF = 'assets/ljud/effekter/';
+function ljud() {
+  const ut = [{ t: E0, fil: EF + 'tuff-tuff/tuff-tuff-1.m4a', vol: 0.5, langd: 1.8, fade: 0.6 }];
+  [FRUKT.applet[0], FRUKT.apelsin[0]].forEach(t => ut.push({ t, fil: EF + 'pop/pop-1.m4a', vol: 0.5 }));
+  ut.push({ t: DELA, fil: EF + 'pop/pop-2.m4a', vol: 0.8 });
+  ut.push({ t: TAPP[1], fil: EF + 'plask/plask-1.m4a', vol: 0.9 }, { t: DYK[1], fil: EF + 'plask-stor/plask-stor-1.m4a', vol: 0.9 });
+  ut.push({ t: 129.7, fil: EF + 'simma/simma-1.m4a', vol: 0.6, langd: 4.6, loop: true, fade: 0.5 });
+  ut.push({ t: 98.85, fil: EF + 'tindra/tindra-3.m4a', vol: 0.6 }, { t: 124.5, fil: EF + 'tindra/tindra-4.m4a', vol: 0.7 }, { t: DELA, fil: EF + 'tindra/tindra-3.m4a', vol: 0.8 });
+  ut.push({ t: E1 - 0.8, fil: EF + 'swoosh/swoosh-1.m4a', vol: 0.7 });   // kritsvepet till discot
+  return ut;
+}
+
+scenEn({ E0, E1, rita, ljud, ladda: async () => {
+  // bryggan, korgen, frukterna I korgen (bananen bakerst, äpplet, apelsinen främst) och korgens framsida (under kanten) över dem
+  const korg = klipp => `<g transform="translate(${KX - 512 * KS} ${KY}) scale(${KS})"><image href="${KORG}" width="1024" height="1024"${klipp}/></g>`;
+  $('brygga').innerHTML = `<image href="${BRYGGA}" x="${JX}" y="${JY}" width="${1242 * JS}" height="${400 * JS}"/>
+    <clipPath id="korgfram"><path d="M0 1024 L0 492 Q512 632 1024 492 L1024 1024Z"/></clipPath>
+    ${korg('')}
+    <g id="korgen-banan"><image href="${BANAN}" x="${KX + 8 - 1659 * 0.055 / 2}" y="${RIM - 34 - 1535 * 0.055 / 2}" width="${1659 * 0.055}" height="${1535 * 0.055}" transform="rotate(-20 ${KX + 8} ${RIM - 34})"/></g>
+    <g id="korgen-applet"><image href="${APPLE}" x="${KX - 34 - 729 * 0.075 / 2}" y="${RIM - 20 - 836 * 0.075 / 2}" width="${729 * 0.075}" height="${836 * 0.075}"/></g>
+    <g id="korgen-apelsin">${apelsinBild(...KORG_APELSIN)}</g>
+    ${korg(' clip-path="url(#korgfram)"')}`;
+  $('havet').innerHTML = havVatten('vatten');
+  B = await batBygg($('batlager'));
+  LA = await v2rigg('ankan-agda');
+  A = { g: $('agda'), blinka: skapaBlinka(37) };
+  A.fig = LA.figur(0, 0, AS, A.g);
+  A.fig.querySelectorAll('.skugga').forEach(e => e.style.display = 'none');
+  await bilderKlara([BRYGGA, KORG, APELSIN, BANAN, APPLE, KORN, '/assets/bakgrunder/sjon-v2/sjon-v2.png']);   // kastar om en bild inte laddas (QA 2026-11-28)
+} });
+</script>
+</body></html>

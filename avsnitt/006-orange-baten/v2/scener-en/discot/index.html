@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>006 engelska · discot</title>
+<style>html,body{margin:0;background:#222;overflow:hidden}svg{display:block;width:100vw;height:auto}</style></head>
+<body>
+<!-- 006 engelska (funken), discot, sångtid 2:19.87–3:42.6 (E är sångtid överallt). Ritkoden är kopierad ur ../../scener/discot; vad alla gör
+     och när (PLAN) är eget, på funkens slag (kit-en.js): solon, ekon, listan, låtsasslutet, härma-dansen, den orangea paraden, andra varvet.
+     Plan: ../../storyboard-en.md. ?t=<sångtid> visar en bild. -->
+<svg id="scen" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="boil" filterUnits="userSpaceOnUse" x="-100" y="-100" width="2120" height="1280">
+      <feTurbulence id="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/>
+      <feDisplacementMap id="flytt" in="SourceGraphic" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="mjuk" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="30"/></filter>
+    <!-- dansmärket (013:s rörelsesymbol): kritkorn, ojämn kant, mjuk skugga -->
+    <filter id="kritkorn" filterUnits="userSpaceOnUse" x="-100" y="-100" width="2120" height="1280">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="9" result="v"/>
+      <feDisplacementMap in="SourceGraphic" in2="v" scale="5" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -6 2.3" result="p"/>
+      <feComposite in="p" in2="d" operator="in" result="pk"/>
+      <feMerge><feMergeNode in="d"/><feMergeNode in="pk"/></feMerge>
+    </filter>
+    <filter id="ikonkant" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+    <filter id="dekalskugga" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <g id="kamera">
+    <g id="disco"><image href="../../scener/lager/disco-orange.png" width="1920" height="1080"/>   <!-- 013:s disco-rod.png omfärgad till orange (mallen) -->
+    <g id="ljus"></g></g>
+    <g filter="url(#boil)">
+      <g id="kula"></g>
+      <g id="ikoner"></g>
+      <g id="figurer"></g>
+      <g id="ikonstor"></g>
+      <g id="parad"></g>
+    </g>
+    <rect id="dim" x="-100" y="-100" width="2120" height="1280" fill="#5a2408" opacity="0"/>
+  </g>
+  <g id="symbol"></g>
+  <g id="ram"></g>
+</svg>
+<script src="/verktyg/blinka.js"></script>
+<script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script src="../../scener/kit.js"></script>
+<script src="../kit-en.js"></script>
+<script>
+const E0 = 139.8667, E1 = 222.6;   // sångtid; det orangea svepet ligger mitt på båda
+const R = '/assets/rekvisita/', LAGER = '../../scener/lager/';
+
+// Figurerna: [rigg, skala, fötter x, y]. Större 2026-11-26 (Sanna: "bigger animals in dance disco"). V-raden: Gurra, Disa (fram, störst), Agda; Fia flyger ovanför till höger.
+const FIG = {
+  disa: { slug: 'dinon-disa', s: 0.8, x: 960, y: 1050, fro: 11 },
+  agda: { slug: 'ankan-agda', s: 0.72, x: 1480, y: 1005, fro: 37 },
+  gurra: { slug: 'grodan-gurra', s: 0.72, x: 440, y: 1005, fro: 53 },
+  fia: { slug: 'fjarilen-fia', s: 0.42, x: 1700, y: 440, fro: 23 },   // in från högerkanten, ovanför Agda, inte på henne (QA 2026-11-27, punkt 25)
+};
+// Solona (QA 2026-11-27, punkt 25): figurerna står så brett att en närbild skär grannen mitt itu, så kameran glider bara in
+// lite mot den som dansar och alla är hela i bild (Gurra 146–608, Disa 665–1271, Agda 1300–1718, Fia 1545–1860 × 140–415).
+const HEL = [960, 540, 1], GURRA = [905, 571, 1.06], FIAK = [960, 540, 1], AGDAK = [1000, 566, 1.05], ALLA = [960, 570, 1.05];
+const MITT = { gurra: [380, 590], disa: [960, 615], agda: [1510, 590], fia: [1640, 290] };   // ungefär ansiktena (blicken)
+const MAGEN = [950, 560, 1.06], mixa = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
+
+// Vad alla gör, från och med sångtid: dans; solo (en gör sitt drag, de andra gungar och tittar); alla (samma drag); magen; hej; parad
+const DRAG = { gurra: 'hopp', disa: 'upp', agda: 'klapp', fia: 'ogla' };
+const PLAN = [[E0, 'dans'], [143.3, 'solo', 'gurra'], [145.7, 'solo', 'fia'], [147.6, 'solo', 'agda'], [149.3, 'dans'],   // Hop! Spin around! Clap! Everybody's dancing
+  [b(304), 'solo', 'gurra'], [b(308), 'solo', 'disa'], [b(312), 'solo', 'agda'], [b(316), 'alla', 'upp'], [158.0, 'dans'],   // orange dance! (orange dance!)
+  [165.5, 'alla', 'upp'], [168.4, 'magen'], [174.4, 'hej'],   // Orange! × 3, the best color, bye-bye – toot, toot!
+  [b(356), 'alla', 'hopp'], [b(360), 'dans'],   // grooven kommer tillbaka
+  [b(372), 'solo', 'gurra'], [b(376), 'alla', 'hopp'], [b(380), 'solo', 'disa'], [b(384), 'alla', 'upp'],   // härma-dansen: en takt visar en, en takt gör alla
+  [b(388), 'solo', 'agda'], [b(392), 'alla', 'klapp'], [b(396), 'solo', 'fia', 'flax'], [b(400), 'alla', 'flax'],
+  [b(404), 'parad'], [b(420), 'alla', 'hopp'], [b(425), 'alla', 'snurr'], [b(429), 'alla', 'klapp'], [b(432.5), 'dans'],   // andra varvet: Hop, spin around, clap
+  [216.9, 'alla', 'upp'], [218.3, 'dans'], [218.9, 'alla', 'upp'], [220.3, 'dans'], [220.9, 'alla', 'upp']];   // orange dance × 3
+const planNr = E => { let i = 0; while (i + 1 < PLAN.length && E >= PLAN[i + 1][0]) i++; return i; };
+const HARMA = [372, 380, 388, 396].map((n, i) => [b(n), b(n + 4), ['gurra', 'disa', 'agda', 'fia'][i]]);   // den som visar kommer lite närmare
+
+// Entréerna och listan (som ../../scener/discot)
+const AGDA_IN = [141.0, 141.8], GURRA_IN = [142.2, 143.3], FIA_IN = [144.6, 145.7];
+const IKON_T = [158.5, 160.4, 162.35, 163.1, 164.0], UT = [158.0, 158.45], IN = [165.1, 165.55], LISTA = [IKON_T[0] - 0.02, 165.3];
+const IKON_BORT = [403.5, 407.5, 415, 411.5, 415].map(b);   // klistermärkena far iväg när paraden kommer (och dansmärket behöver hörnet)
+const TUR = { gurra: 0, disa: 0.1, agda: 0.2, fia: 0 };   // turordning ut och in: grodan, dinon, ankan; fjärilen direkt
+function listaDy(n, E) {
+  const d = TUR[n] || 0, u = kl((E - UT[0] - d) / (UT[1] - UT[0])), v = kl((E - IN[0] - d) / (IN[1] - IN[0]));
+  const studs = E > IN[1] + d ? (n === 'fia' ? -14 : -24) * Math.sin(Math.PI * kl((E - IN[1] - d) / 0.3)) : 0;
+  if (n === 'fia') {   // en mjuk båge ut uppåt höger, och tillbaka samma väg med ett litet studs
+    const dx = 300 * (E < IN[0] ? u * u : 1 - mjuk(v)), dy = -760 * (E < IN[0] ? Math.pow(u, 1.7) : 1 - mjuk(v));
+    return [dx, dy + studs];
+  }
+  const hopp = -58 * Math.sin(Math.PI * kl(u / 0.32)) * (1 - del(0.28, 0.36, u));   // ett glatt hopp först …
+  const fall = 900 * Math.pow(kl((u - 0.28) / 0.72), 2.4);   // … sedan rakt ner under golvet, allt snabbare
+  const ut = E < IN[0] ? hopp + fall : 0;
+  const upp = E >= IN[0] ? 900 * (1 - mjuk(v)) : 0;   // poppar upp underifrån, mjukt stopp och ett studsande skutt
+  return [0, ut + upp + studs];
+}
+// Kameran: lugnt in mot den som dansar, ut när alla gör samma
+const KAMKF = [[143.3, GURRA], [145.7, FIAK], [147.6, AGDAK], [149.3, HEL], [b(304), GURRA], [b(308), [960, 566, 1.05]], [b(312), AGDAK], [b(316), HEL], [168.4, MAGEN, 3.4], [b(356) + 0.2, HEL, 0.8],
+  [b(372), GURRA], [b(376), HEL], [b(380), [960, 566, 1.05]], [b(384), HEL], [b(388), AGDAK], [b(392), HEL], [216.0, [960, 560, 1.04], 5]];
+const kamAt = E => { let k = ALLA; for (const [a, m, d = 0.9] of KAMKF) k = mixa(k, m, mjuk((E - a + 0.3) / d)); return k; };
+
+// Reaktionsslag: de som tittar på fnissar eller häpnar. [start, längd, vilka, uttryck]
+const ALLA4 = ['gurra', 'disa', 'agda', 'fia'], utom = n => ALLA4.filter(x => x !== n);
+const REAK = [[141.3, 0.6, ['disa'], 'forvanad'], [141.95, 1.0, ['disa', 'agda'], 'fnissig'], [143.9, 1.2, ['disa', 'agda'], 'fnissig'], [146.3, 1.1, ['disa', 'agda', 'gurra'], 'fnissig'], [148.1, 1.0, ['disa', 'gurra', 'fia'], 'fnissig'],
+  ...[304, 308, 312].map((n, i) => [b(n) + 0.8, 1.0, utom(['gurra', 'disa', 'agda'][i]), 'fnissig']),
+  [174.9, 1.5, ALLA4, 'glad'], [b(356) - 0.25, 0.7, ALLA4, 'forvanad'], ...HARMA.map(([a, , n]) => [a + 0.7, 1.0, utom(n), 'fnissig']),
+  [b(405), 0.9, ['gurra', 'disa'], 'forvanad'], [b(409), 0.9, ['gurra', 'fia'], 'forvanad'], [b(413), 1.0, ['disa', 'agda'], 'forvanad'], [b(416), 1.4, ALLA4, 'fnissig']];
+function reaktion(n, L, f, E) {
+  for (const [a, d, vem, u] of REAK) if (vem.includes(n) && E >= a && E < a + d) return L.blanda(f, u, del(a, a + 0.14, E) * (1 - del(a + d - 0.14, a + d, E)));
+  return f;
+}
+const syns = (n, E) => (E < UT[1] + (TUR[n] || 0) || E >= IN[0]) && E >= ({ agda: AGDA_IN, gurra: GURRA_IN, fia: FIA_IN }[n]?.[0] ?? 0);
+const OGON = { gurra: 2, disa: 0, agda: 4, fia: 6 }, GRANNE = { gurra: ['disa', 'disa'], disa: ['gurra', 'agda'], agda: ['disa', 'fia'], fia: ['agda', 'disa'] };
+function ogon(n, L, f, p, E) {
+  const x = slagNr(E) / 2 + OGON[n], c = ((x % 8) + 8) % 8, k = del(0, 0.7, c) * (1 - del(4.3, 5, c));
+  if (k <= 0) return [f, p];
+  const varv = Math.floor(x / 8), [g, pg] = [L.blanda(f, 'glad', k), p];
+  if (varv % 2 === 0) return [{ ...g, titt: g.titt.map(v => v * (1 - k)) }, pg];   // tittar på tittaren
+  return tittaPa(g, pg, MITT[n], MITT[GRANNE[n][Math.floor(varv / 2) % 2]], k);
+}
+
+
+// Dansen på funken: ett steg åt sidan per två slag (tyngden landar på bastrumman), ett litet svikt i knäna på varje slag. Armarna turas om i
+// fyra steg och är sedan uppe i fyra. amp < 1: de som tittar på, mindre steg och inga armar upp.
+function dans(n, L, E, amp = 1) {
+  const x = slagNr(E) / 2, s = gungan(x), ner = (1 + Math.cos(4 * Math.PI * x)) / 2, steg = (1 + Math.cos(2 * Math.PI * x)) / 2;
+  if (n === 'fia') { const [f, p] = L.ROR.flaxa(E); return [f, { ...p, x: 40 * amp * s, luta: 7 * amp * s, lyft: p.lyft + 18 * amp * ner }]; }
+  const [f, p] = L.ROR.dansa(1 + (((x / 2 + 0.25) % 1) + 1) % 1), c = ((x % 8) + 8) % 8, upp = amp < 1 ? 0 : del(4, 5, c) * (1 - del(7, 8, c));
+  return [f, { ...p, x: 36 * amp * s, luta: 4 * amp * s, boj: (p.boj || 0) * amp, lyft: -14 * amp * (1 - steg), strack: -0.028 * amp * ner, bred: 0.018 * amp * ner,
+    armar: p.armar.map((a, i) => lerp(a * amp, 56 + 6 * s * (i ? -1 : 1), upp)), vink: upp, ben: p.ben.map(a => a * amp), benY: [-28 * amp * Math.max(0, s), -28 * amp * Math.max(0, -s)] }];
+}
+// Dragen: [ansikte, pose, dx, dy]. Hoppet ett per två slag, landar på bastrumman; klapp på varje slag; t0 = när draget börjar.
+const rentOga = f => { const g = f.glad, m = Math.max(...g); return m < 0.5 ? { ...f, glad: [0, 0], ogonS: [f.ogonS[0], f.ogonS[1] * (1 - m)] } : { ...f, glad: [1, 1] }; };
+function drag(typ, n, L, E, t0, d) {
+  const x = slagNr(E), ner = (1 + Math.cos(2 * Math.PI * x)) / 2, jg = L.param('jatteglad'), glad = L.param('glad'), P = o => ({ ...L.POSE0, ...o });
+  if (typ === 'ogla' || typ === 'snurr') {   // ögla (fjärilen) eller en liten cirkel på golvet, aldrig vända
+    const a = 2 * Math.PI * mjuk(kl((E - t0) / d));
+    if (n === 'fia') return [glad, L.ROR.flaxa(E)[1], -65 * Math.sin(a), -65 + 65 * Math.cos(a)];
+    return [jg, dans(n, L, E, 0.7)[1], 42 * Math.sin(a), 16 * (Math.cos(a) - 1)];
+  }
+  if (n === 'fia') { const p = L.ROR.flaxa(E)[1], h = Math.abs(Math.sin(Math.PI * x / 2));   // fjärilen gör allt med vingarna: lyfter med de andra
+    return [typ === 'klapp' ? glad : jg, { ...p, lyft: p.lyft + (typ === 'klapp' ? 22 * ner : (typ === 'hopp' ? -100 : -50) * h) }, 0, 0]; }
+  if (typ === 'hopp') { const p = L.ROR.hoppa((((x / 2) % 1 + 1) % 1 * 1.65 + 1.35) % 1.65)[1]; return [jg, { ...p, lyft: 0.7 * p.lyft }, 0, 0]; }
+  if (typ === 'klapp') return [glad, L.ROR.klappa(1 + (((x + 0.5) % 3 + 3) % 3 - 0.5) * 0.5)[1], 0, 0];
+  const s = gungan(x / 2), k = del(0, 0.22, E - t0) * (1 - del(d - 0.22, d, E - t0));
+  if (typ === 'flax') { const a = 46 + 22 * Math.cos(2 * Math.PI * x); return [glad, P({ armar: [a * k, a * k], vink: 1, x: 20 * s, luta: 2 * s, strack: 0.02 * k * (1 - ner), lyft: -12 * k * (1 - ner) }), 0, 0]; }   // vingslag på varje slag
+  const av = (jg.armar?.[0] || 0) - (glad.armar?.[0] || 0);   // jätteglad lyfter redan armarna
+  return [jg, P({ armar: [0, 1].map(() => (58 - av + 5 * ner) * k), vink: k, x: 26 * s, luta: 3 * s, strack: 0.03 * k - 0.03 * ner, lyft: -12 * k * (1 - ner) }), 0, 0];   // armarna upp
+}
+// Den orangea paraden: fisken, fågeln och apelsinen far förbi framför dansarna, en per takt, i skutt på två slag
+const PARAD = [[b(404), 'fisk'], [b(408), 'fagel'], [b(412), 'apelsin']], PARAD_D = 3.5;
+const paradXY = (E, [t0, typ]) => { const u = (E - t0) / PARAD_D, h = Math.abs(Math.sin(Math.PI * slagNr(E) / 2)); if (u < 0 || u > 1) return null;
+  return [lerp(-260, 2180, u), typ === 'fagel' ? 850 + 45 * Math.sin(2 * Math.PI * 1.5 * u) : 960 - 150 * h, h]; };
+function paraden(E) {
+  $('parad').innerHTML = PARAD.map(q => { const a = paradXY(E, q); if (!a) return ''; const [x, y, h] = a;
+    if (q[1] === 'fisk') return fiskSvg(x, y, -18 * Math.sin(Math.PI * slagNr(E)), 1, 0.42);
+    if (q[1] === 'fagel') return fagelSvg(x, y, 0.42, flax(E, 2.5), 1, 1, 8 * Math.cos(2 * Math.PI * 1.5 * (E - q[0]) / PARAD_D));
+    const sq = 0.1 * kl(1 - h * 5); return `<ellipse cx="${x.toFixed(0)}" cy="1046" rx="${(70 - 25 * h).toFixed(0)}" ry="10" fill="#8a3a10" opacity="0.22"/>` + apelsinSvg(x, y, 84, E - q[0] + 1.2, 1 + sq, 1 - sq); }).join('');
+}
+const paradMal = E => { for (const q of [...PARAD].reverse()) { const a = paradXY(E, q); if (a && a[0] > -60 && a[0] < 2000) return a; } return null; };
+
+// Varje figurs [ansikte, pose, dx, dy] vid sångtid E
+function lageI(i, n, F, E) {
+  const L = F.L, P = o => ({ ...L.POSE0, ...o }), [t0, vad, vem, eget] = PLAN[i], d = (PLAN[i + 1]?.[0] ?? E1 + 1) - t0;
+  if (n === 'gurra' && E < GURRA_IN[1]) { const u = kl((E - GURRA_IN[0]) / (GURRA_IN[1] - GURRA_IN[0])), x = 1 - (1 - u) ** 1.6, h = Math.sin(Math.PI * ((u * 2) % 1));   // två hopp in från vänster
+    return [L.param('jatteglad'), P({ armar: [30 + 25 * h, 30 + 25 * h], strack: 0.04 * h }), -820 * (1 - x), -170 * h * (1 - 0.3 * Math.floor(u * 2))]; }
+  if (n === 'fia' && E < FIA_IN[1]) { const u = mjuk((E - FIA_IN[0]) / (FIA_IN[1] - FIA_IN[0])); return [L.param('glad'), L.ROR.flaxa(E)[1], 420 * (1 - u), -360 * (1 - u) + 40 * Math.sin(Math.PI * 2 * u) * (1 - u)]; }
+  if (n === 'agda' && E < AGDA_IN[1]) { const u = kl((E - AGDA_IN[0]) / (AGDA_IN[1] - AGDA_IN[0])), x = 1 - (1 - u) ** 2; return [L.param('jatteglad'), P({ armar: [50, 50] }), (1 - x) * 900, -360 * Math.sin(Math.PI * u)]; }
+  if (vad === 'solo' && vem === n) return drag(eget || DRAG[n], n, L, E, t0, d);
+  if (vad === 'solo') return [...tittaPa(L.param('glad'), dans(n, L, E, 0.6)[1], MITT[n], MITT[vem], 1), 0, 0];
+  if (vad === 'alla') return drag(vem, n, L, E, t0, d);
+  if (vad === 'magen') {   // händerna på magen; från 170,7 ("like a juicy orange") tittar alla upp på apelsinen i bågen
+    const p = { ...dans(n, L, E, 0.7)[1], ...(n === 'fia' ? {} : (({ armar, fram, klapp }) => ({ armar, fram, klapp, vink: 0 }))(L.blandaPose('neutral', 'magen', 1))) };
+    return [...tittaPa(L.param(E > 172.6 || E < 170.4 ? 'jatteglad' : 'glad'), p, MITT[n], [IKON_X[3], ikonY(IKON_X[3])], del(170.4, 170.8, E) * (1 - del(172.6, 173.0, E))), 0, 0];
+  }
+  if (vad === 'hej') { const u = E - 174.5 - { gurra: 0, disa: 0.12, agda: 0.24, fia: 0 }[n];   // låtsasslutet: alla vinkar
+    if (n === 'fia') return [L.param('glad'), L.ROR.flaxa(E)[1], 0, -26 * Math.sin(Math.PI * kl(u / 0.8)) - 26 * Math.sin(Math.PI * kl((u - 0.9) / 0.8))];
+    return [L.param('glad'), P(vink(Math.max(0, u), 2.2, { bas: 60, amp: 15 })), 0, 0]; }
+  const [f, p] = dans(n, L, E, vad === 'parad' ? 0.7 : 1);
+  if (vad === 'parad') { const m = paradMal(E); return [...tittaPa(L.param('glad'), p, MITT[n], m || [960, 900], m ? 1 : 0), 0, 0]; }
+  const [f2, p2] = ogon(n, L, f, p, E);
+  if (n !== 'gurra' && E > GURRA_IN[0] && E < GURRA_IN[1]) return [...tittaPa(L.param('glad'), p, MITT[n], [MITT.gurra[0] - 400 * (1 - del(...GURRA_IN, E)), MITT.gurra[1]], del(GURRA_IN[0], GURRA_IN[0] + 0.3, E)), 0, 0];
+  return [f2, p2, 0, 0];
+}
+// Byten mellan lägena glider över 0,35 s; båda lägena räknas vid samma tid, så att takten fortsätter genom bytet
+function lage(n, F, E) {
+  const i = planNr(E), nu = lageI(i, n, F, E), u = (E - PLAN[i][0]) / 0.35;
+  const inne = { gurra: GURRA_IN, fia: FIA_IN, agda: AGDA_IN }[n]; if (!i || u >= 1 || (inne && E < inne[1] + 0.4)) return nu;
+  const fore = lageI(i - 1, n, F, E), k = mjuk(u);
+  return [F.L.blanda(fore[0], nu[0], mjuk((u - 0.25) / 0.4)), { ...nu[1], ...F.L.blandaPose(fore[1], nu[1], k) }, lerp(fore[2], nu[2], k), lerp(fore[3], nu[3], k)];
+}
+
+// Klistermärkena i bågen överst: fisken, fågeln, västen, apelsinen, båten
+const IKON_X = [250, 470, 690, 1190, 1400], ikonY = x => 120 + 0.00022 * (x - 960) ** 2;
+// Västen (QA 2026-11-27, punkt 28: den gamla lästes som ett fönster eller paket): axelband, V-ringning, ärmhål, mittsöm,
+// det vita bandet och spännet, som Disas väst.
+const VAST_IKON = `<g stroke-linejoin="round"><path d="M-38 -58 L-20 -58 Q-18 -24 0 -18 Q18 -24 20 -58 L38 -58 Q40 -22 58 -14 L58 40 Q58 52 46 52 L-46 52 Q-58 52 -58 40 L-58 -14 Q-40 -22 -38 -58Z" fill="#FF7A21" stroke="#fff" stroke-width="8" paint-order="stroke"/>
+  <path d="M0 -18 V52" stroke="#B85A14" stroke-width="4"/><path d="M-36 -52 Q-34 -30 -52 -18 M36 -52 Q34 -30 52 -18" fill="none" stroke="#FFA35C" stroke-width="5" stroke-linecap="round"/>
+  <rect x="-58" y="10" width="116" height="11" fill="#FFF6E8"/><rect x="-12" y="5" width="24" height="20" rx="5" fill="#5b5b66"/></g>`;
+const IKON = [
+  `<image href="${R}fisk-orange-v2/cut/fisk-orange-v2.png" x="-75" y="-57" width="150" height="114"/>`,
+  `<image href="${R}fagel-orange-v2/delar/fagel-hel.png" x="-95" y="-95" width="190" height="190"/>`,
+  VAST_IKON,
+  `<image href="${R}apelsin-v2/cut/apelsin-v2.png" x="-62" y="-57" width="124" height="113"/>`,
+  `<image href="${R}orange-baten-v2/cut/orange-baten-v2.png" x="-95" y="-35" width="190" height="70"/>`,
+];
+// Som 013: varje sak poppar först upp stor mitt i bilden på en vit kritskiva (0,75 s), glider sedan upp till sin plats i raden.
+const STOR = [960, 520], SKIVA = (x, y, sk, h) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sk.toFixed(3)})">
+  <circle cx="4" cy="8" r="70" fill="#8a3a10" opacity="0.2" filter="url(#mjuk)"/><circle r="70" fill="#fff"/><circle r="59" fill="#FDEBD8"/>
+  <g transform="scale(0.62)">${h}</g></g>`;
+function ikoner(E) {
+  let stor = '';
+  $('ikoner').innerHTML = IKON.map((h, i) => { const u = E - IKON_T[i], bort = mjuk((E - IKON_BORT[i]) / 0.3); if (u < 0 || bort >= 1) return '';
+    const x1 = IKON_X[i], y1 = ikonY(x1) + 5 * Math.sin(E * 2 + i), flyg = i < 4 ? IKON_T[i + 1] : LISTA[1], g = mjuk((E - flyg + 0.32) / 0.3);
+    const tut = i === 4 ? pulsar(E, [175.6, 176.1], 0.4) : 0, extra = (1 - bort) * (i === 3 && E > 170.7 && E < 173.6 ? 1 + 0.12 * Math.abs(Math.sin(Math.PI * slagNr(E) / 2)) : 1 + 0.35 * tut);   // båtmärket tutar i låtsasslutet
+    const x = lerp(STOR[0], x1, g), y = lerp(STOR[1] + 8 * Math.sin(E * 2.5), y1, g) - 70 * Math.sin(Math.PI * g), sk = lerp(2.6 * pop(u * 1.2), 1, g) * extra;
+    if (g < 1) { stor += SKIVA(x, y, sk, h) + (u < 0.9 ? gnistor(STOR[0], STOR[1], 190, u * 1.3, 5) : ''); return ''; }   // stor: framför dansarna
+    return SKIVA(x, y, sk, h); }).join('');
+  $('ikonstor').innerHTML = stor;
+}
+
+// Kulan och ljuset (som 013:s disco()): kulan gungar, fyra mjuka ljuskäglor, ljusfläckar på golvet som byter färg på slaget.
+function ljus(E) {
+  const s = E - E0, gung = gungan(slagNr(E) / 2), kagla = v => { const r = v * Math.PI / 180, L = 1300, b = 0.16;
+    return `M960 200 L${(960 + L * Math.sin(r - b)).toFixed(0)} ${(200 + L * Math.cos(r - b)).toFixed(0)} L${(960 + L * Math.sin(r + b)).toFixed(0)} ${(200 + L * Math.cos(r + b)).toFixed(0)}Z`; };
+  $('ljus').innerHTML = `<g opacity="${(0.2 + 0.06 * gung).toFixed(3)}" filter="url(#mjuk)">${[-50, -18, 18, 50].map((v, i) => `<path d="${kagla(v + 6 * Math.sin(s * 0.7 + i))}" fill="#FFF6EC"/>`).join('')}</g>
+    ${[[520, 960, 170], [960, 1010, 200], [1400, 950, 160]].map(([x, y, r], i) => `<ellipse cx="${(x + 120 * Math.sin(s * 0.5 + i * 2)).toFixed(0)}" cy="${y}" rx="${r}" ry="${r * 0.3}" fill="${['#FFF0B0', '#FFFFFF', '#FFD8A8'][(i + Math.floor(slagNr(E) / 4)) % 3]}" opacity="0.35" filter="url(#mjuk)"/>`).join('')}`;
+  // musiknoter som gungar på slaget (013:s, uppe till vänster)
+  const not = (x, y, k, dubbel) => `<g transform="translate(${x} ${(y - 10 * gung).toFixed(1)}) rotate(${(-8 * gung).toFixed(1)}) scale(${k})" fill="#B5531A" stroke="#B5531A" stroke-width="7" stroke-linecap="round">
+    ${(dubbel ? [0, 44] : [0]).map(dx => `<ellipse cx="${dx}" cy="0" rx="14" ry="10" transform="rotate(-22 ${dx} 0)" stroke="none"/><path d="M${dx + 12} -4V-64" fill="none"/>`).join('')}
+    <path d="${dubbel ? 'M12 -64L56 -72' : 'M12 -64Q16 -48 34 -42'}" fill="none"/></g>`;
+  // kulan snurrar (Sanna 2026-11-26 "spinning disco ball"): ljusa fasettrader glider runt klotet (projicerade på en cirkel),
+  // två glimtar tänds och slocknar; hela kulan gungar lite i snöret
+  const KX = 960, KY = 200, KR = 128, w = s * 1.6;
+  const rader = Array.from({ length: 16 }, (_, j) => { const a = w + j * Math.PI / 8, x = KR * Math.sin(a), fram = Math.cos(a);
+    return fram <= 0 ? '' : `<rect x="${(KX + x - 9 * fram).toFixed(1)}" y="${KY - KR}" width="${(18 * fram).toFixed(1)}" height="${2 * KR}" fill="#fff" opacity="${(0.13 * fram * (j % 2 ? 0.5 : 1)).toFixed(2)}"/>`; }).join('');
+  // mindre glans (Sanna 2026-11-26 "less shine on the disco ball" vid 3:30): svagare fasettrader, glimtarna mindre, halvgenomskinliga och glesare
+  const glimt = (x, y, fas) => { const k = Math.max(0, Math.sin(s * 1.6 + fas)) ** 4; return k < 0.05 ? '' : `<path d="M0 -1 L.18 -.18 L1 0 L.18 .18 L0 1 L-.18 .18 L-1 0 L-.18 -.18Z" fill="#fff" opacity="0.7" transform="translate(${x} ${y}) scale(${(16 * k).toFixed(1)})"/>`; };
+  $('kula').innerHTML = `<g transform="rotate(${(2 * Math.sin(s * 1.2)).toFixed(2)} 960 0)"><image href="${LAGER}discokula-orange.png" x="${960 - 132}" y="-10" width="264" height="${(264 * 824 / 632).toFixed(0)}"/>
+    <clipPath id="kulklipp"><circle cx="${KX}" cy="${KY}" r="${KR - 4}"/></clipPath><g clip-path="url(#kulklipp)" style="mix-blend-mode:screen">${rader}</g>
+    ${glimt(KX - 60, KY - 50, 0)}${glimt(KX + 55, KY + 30, 3.1)}</g>
+    ${not(150, 360, 1.2) + not(250, 520, 0.9, true) + not(110, 610, 0.85)}`;
+}
+
+// --- Dansmärket i övre vänstra hörnet (Fia flyger uppe till höger) (013:s rörelsesymbol, Sanna 2026-11-26 "add the dance sticker like in the red song" vid 3:03) ---
+// Slås upp på radens första slag och dras av (krymper med en vickning) när raden slutar. Ingen text, inga pilar.
+// Raderna: Hoppa (Gurra), Snurra runt (Fia), Klappa (Agda), Alla dansar (noter) till listan börjar.
+const SYM = [[143.3, 145.7, 'hoppa'], [145.7, 147.6, 'snurra'], [147.6, 149.3, 'klappa'], [149.3, 157.9, 'noter'],
+  [b(420), b(425), 'hoppa'], [b(425), b(429), 'snurra'], [b(429), b(432.5), 'klappa'], [b(432.5), 221.7, 'noter']];
+const BRUN = '#8A4A22', SYMX = 185, SYMY = 185, SYMR = 104, FALL = 0.18;   // SYMY 185: hela märket i bild även när det faller in (punkt 28)
+function slagUpp(q) {   // 013:s: faller ner och studsar till som ett klistermärke
+  let dy = 0, rot = 0, sx = 1, sy = 1;
+  if (q < 0) { const k = kl(1 + q / FALL); dy = -46 * (1 - k * k); rot += 10 * (1 - k); sx = sy = 1.15 - 0.15 * k; }
+  else { const s = Math.exp(-q * 9) * Math.cos(q * 28); sx = 1 + 0.12 * s; sy = 1 - 0.14 * s; rot += 5 * Math.exp(-q * 6) * Math.sin(q * 26); }
+  return { dy, rot, sx, sy };
+}
+const tass = (x, y, rx, ry, rot = 0) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})">
+  <ellipse rx="${rx}" ry="${ry}" fill="${BRUN}" stroke="#fff" stroke-width="5"/><ellipse cy="${(ry * 0.25).toFixed(1)}" rx="${(rx * 0.45).toFixed(1)}" ry="${(ry * 0.32).toFixed(1)}" fill="#F2C29A"/>
+  ${[-0.5, 0, 0.5].map(k => `<circle cx="${(k * rx * 0.9).toFixed(1)}" cy="${(-ry * 0.42 + Math.abs(k) * ry * 0.12).toFixed(1)}" r="${(rx * 0.17).toFixed(1)}" fill="#F2C29A"/>`).join('')}</g>`;
+const noten = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" fill="#B5531A" stroke="#B5531A" stroke-width="7" stroke-linecap="round">
+  <ellipse cx="0" cy="0" rx="14" ry="10" transform="rotate(-22)" stroke="none"/><path d="M12 -4V-64" fill="none"/><path d="M12 -64Q16 -48 34 -42" fill="none"/></g>`;
+function symbolMotiv(typ, E, t0) {
+  const x = slagNr(E), n = Math.floor(x), q = (x - n) * 0.49, qn = q - 0.49, p = x / 2 % 1;   // p: ett hopp per två slag, som grodan
+  if (typ === 'hoppa') {    // en liten grön groda (rund kropp, två ögonbulor) som hoppar på ett markstreck, ett hopp per slag (punkt 28)
+    const h = Math.sin(Math.PI * p), sq = p < 0.1 ? 1 - p / 0.1 : p > 0.92 ? (p - 0.92) / 0.08 : 0, sx = 1 + 0.2 * sq, sy = 1 - 0.2 * sq;
+    const form = `<ellipse cx="0" cy="-24" rx="34" ry="25"/><circle cx="-16" cy="-46" r="12"/><circle cx="16" cy="-46" r="12"/>`;
+    return `<ellipse cx="0" cy="44" rx="${(32 - 16 * h).toFixed(1)}" ry="6" fill="#8a3a10" opacity="0.25"/>
+      <path d="M-66 46H66" stroke="${BRUN}" stroke-width="6" stroke-linecap="round"/>
+      <g transform="translate(0 ${(44 - 74 * h).toFixed(1)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)})">
+        <g fill="#fff" stroke="#fff" stroke-width="9">${form}</g><g fill="#6CBF4A">${form}</g>
+        <circle cx="-16" cy="-47" r="5" fill="#2b2b2b"/><circle cx="16" cy="-47" r="5" fill="#2b2b2b"/>
+        <path d="M-12 -16 Q0 -8 12 -16" fill="none" stroke="#2b2b2b" stroke-width="3.5" stroke-linecap="round"/></g>`;
+  }
+  if (typ === 'snurra') {   // QA 2026-11-28 (en prickad ring läste inte): en ögla ritas som en kritlinje, med en liten fjäril (som Fia) i linjens
+    // ände. Linjen är en kurva med en ögla (x = 16t − 36 sin t, y = −36 cos t, t −π…π), ritad på 1,9 s; svagt spår före. Fjärilen vänds aldrig.
+    const P = t => [0.86 * (16 * t - 36 * Math.sin(t)), 0.86 * -36 * Math.cos(t) + 2], u = mjuk(kl((E - t0 - 0.05) / 1.6)), N = 48;
+    const pts = n => Array.from({ length: n + 1 }, (_, i) => P(-Math.PI + 2 * Math.PI * u * i / n).map(v => v.toFixed(1)).join(' ')).join(' L');
+    const spar = Array.from({ length: N + 1 }, (_, i) => P(-Math.PI + 2 * Math.PI * i / N).map(v => v.toFixed(1)).join(' ')).join(' L');
+    const [bx, by] = P(-Math.PI + 2 * Math.PI * u), fl = 0.55 + 0.45 * Math.abs(Math.cos(E * 14));
+    const vinge = (sx) => `<g transform="scale(${(sx * fl).toFixed(3)} 1)"><ellipse cx="11" cy="-7" rx="12" ry="10" fill="#A98BD8" stroke="#fff" stroke-width="3"/>
+      <ellipse cx="9" cy="8" rx="8" ry="7" fill="#A98BD8" stroke="#fff" stroke-width="3"/><circle cx="12" cy="-8" r="3" fill="#F6D04D"/></g>`;
+    return `<path d="M${spar}" fill="none" stroke="${BRUN}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.18"/>
+      ${u > 0 ? `<path d="M${pts(Math.max(2, Math.round(N * u)))}" fill="none" stroke="${BRUN}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+      <g transform="translate(${bx.toFixed(1)} ${by.toFixed(1)})">${vinge(-1)}${vinge(1)}
+        <ellipse rx="5" ry="13" fill="#4A3348"/><path d="M-2 -12 Q-6 -20 -9 -22 M2 -12 Q6 -20 9 -22" stroke="#4A3348" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`;
+  }
+  if (typ === 'klappa') {   // två tassar som slår ihop på slaget
+    const isar = q < 0.12 ? 0 : qn > -0.18 ? -qn / 0.18 : 1, gap = 8 + 30 * mjuk(isar);
+    return tass(-gap - 14, 0, 20, 30, 12) + tass(gap + 14, 0, 20, 30, -12);
+  }
+  const g = gungan(x / 2);   // noter: två noter som gungar på slaget
+  return noten(-22, 30 - 6 * g, 0.85) + noten(26, 22 + 6 * g, 0.7);
+}
+function symbol(E) {
+  let h = '';
+  for (const [a, b, typ] of SYM) {
+    if (E < a - FALL || E >= b) continue;
+    let { dy, rot, sx, sy } = slagUpp(E - a), skala = 1;
+    if (E > b - 0.2) { const k = (b - E) / 0.2; skala = mjuk(k); rot += 12 * Math.sin((1 - k) * 9); }   // dras av
+    h += `<g transform="translate(${SYMX} ${(SYMY + dy).toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${skala.toFixed(3)}) translate(0 ${SYMR}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(0 ${-SYMR})">
+      <circle cx="5" cy="9" r="${SYMR}" fill="#8a3a10" opacity="0.25" filter="url(#dekalskugga)"/>
+      <circle r="${SYMR}" fill="#fff" filter="url(#ikonkant)"/><circle r="${SYMR - 14}" fill="#FDEBD8"/>
+      <g filter="url(#kritkorn)" transform="scale(1.3)">${symbolMotiv(typ, E, a)}</g></g>`;
+  }
+  $('symbol').innerHTML = h;
+}
+
+function rita(E) {
+  if (!FIG.fia.fig) return;
+  ljus(E); ikoner(E); paraden(E);
+  $('dim').setAttribute('opacity', (0.34 * del(174.45, 175.0, E) * (1 - del(b(356) - 0.05, b(356) + 0.1, E))).toFixed(3));   // låtsasslutet: ljuset sänks
+  for (const [n, F] of Object.entries(FIG)) {
+    F.g.style.display = syns(n, E) ? '' : 'none'; if (!syns(n, E)) continue;
+    const [f0, p, dx, dy] = lage(n, F, E), f = rentOga(reaktion(n, F.L, f0, E)), [lx, ly] = listaDy(n, E);
+    let sk = 1; for (const [a, c, vem] of HARMA) { const k = del(a - 0.25, a + 0.25, E) * (1 - del(c - 0.1, c + 0.4, E)); sk += (vem === n ? 0.09 : -0.05) * k; }
+    F.g.setAttribute('transform', `translate(${(F.x + dx + lx).toFixed(1)} ${(F.y + dy + ly).toFixed(1)}) scale(${sk.toFixed(4)})`);
+    F.L.rita(F.fig, F.blinka(f, E), p);
+  }
+  kamera(...kamAt(E), E);
+  symbol(E);
+  orangesvep((E - (E < 180 ? E0 : E1) + 0.8) / 1.6);
+}
+
+const EF = 'assets/ljud/effekter/';
+function ljud() {
+  const boing = (t, vol) => ({ t, fil: EF + 'boing/boing-1.m4a', vol }), flaxa = (t, vol) => ({ t, fil: EF + 'vingflax/vingflax-1.m4a', vol });
+  const ut = [boing(AGDA_IN[1], 0.6), boing((GURRA_IN[0] + GURRA_IN[1]) / 2, 0.45), boing(GURRA_IN[1], 0.5), flaxa(FIA_IN[0], 0.45), flaxa(145.8, 0.5), boing(b(358), 0.5), flaxa(PARAD[1][0], 0.5)];
+  IKON_T.forEach((t, i) => ut.push({ t, fil: EF + `pop/pop-${1 + i % 2}.m4a`, vol: 0.7 }));
+  PARAD.forEach(([t], i) => i !== 1 && [2, 4].forEach(n => ut.push(boing(b(slagNr(t) + n), 0.25))));
+  ut.push({ t: E1 - 0.8, fil: EF + 'swoosh/swoosh-1.m4a', vol: 0.7 });   // kritsvepet till sjön
+  SYM.forEach(([a, , typ], i) => typ !== 'klappa' && ut.push({ t: a, fil: EF + `klistra/klistra-${1 + i % 2}.m4a`, vol: 0.5 }));
+  return ut;
+}
+
+scenEn({ E0, E1, rita, ljud, ladda: async () => {
+  for (const n of ['gurra', 'disa', 'agda', 'fia']) { const F = FIG[n];
+    F.L = await v2rigg(F.slug); F.g = document.createElementNS(NS, 'g'); $('figurer').appendChild(F.g);
+    F.fig = F.L.figur(0, 0, F.s, F.g); F.blinka = skapaBlinka(F.fro);
+    if (n === 'fia') F.fig.querySelectorAll('.skugga').forEach(e => e.style.display = 'none'); }
+  await bilderKlara([LAGER + 'disco-orange.png', LAGER + 'discokula-orange.png', FISK, APELSIN, FAGEL + 'fagel-vinge.png', FAGEL + 'fagel-kropp.png', R + 'fagel-orange-v2/delar/fagel-hel.png', KORN]);
+} });
+</script>
+</body></html>

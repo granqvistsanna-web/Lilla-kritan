@@ -7,6 +7,8 @@ Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `v2/film/avsnitt-006-v2-en.mp4
 
 Kapitlen är tiderna i `en/rader.txt` (mätta med whisper på tagningen) plus introts 9 s, avrundat nedåt, minst 10 s per kapitel. Fågeln och "What else is orange?" ligger för tätt och delar ett kapitel.
 
+**Ska bytas (12/12 2026):** filmen på YouTube är den gamla, där bilden drogs ut och trycktes ihop efter funksången. En ny version är animerad i sångens takt (`v2/scener-en/`, plan i `v2/storyboard-en.md`). Den behöver Sannas godkännande, slutrendering och uppladdning före 28/12 17:00. Kapitlen nedan stämmer även med den nya filmen. En ny uppladdning får en ny länk: byt länken överst.
+
 ## Titel
 
 ```
