@@ -21032,9 +21032,10 @@
   "sec": 1076,
   "tags": [],
   "note": "add eyes better to dragon and nose and mouth too",
-  "fixed": false,
+  "fixed": true,
   "at": 1796803991609,
-  "render": "2026-12-09 00:15 (A–D med gissa teckningen och pusslen, 20 min)"
+  "render": "2026-12-09 00:15 (A–D med gissa teckningen och pusslen, 20 min)",
+  "fixedAt": 1797105141295
  },
  "wp05271nd0mxfupwec": {
   "ep": "mix-abc-a-d",
@@ -21042,9 +21043,10 @@
   "sec": 1191,
   "tags": [],
   "note": "add eyes to delfin",
-  "fixed": false,
+  "fixed": true,
   "at": 1796804016708,
-  "render": "2026-12-09 00:15 (A–D med gissa teckningen och pusslen, 20 min)"
+  "render": "2026-12-09 00:15 (A–D med gissa teckningen och pusslen, 20 min)",
+  "fixedAt": 1797105141295
  },
  "y4yiav8p3pmxg4ipdq": {
   "ep": "mix-abc-a-d",
@@ -21052,9 +21054,10 @@
   "sec": 479,
   "tags": [],
   "note": "anka and badanka is too similar make gissa teckning more diffrent",
-  "fixed": false,
+  "fixed": true,
   "at": 1796820477182,
-  "render": "2026-12-09 10:58 (övergången D→gissa på sista slaget utan blink; 074 A till Ö med)"
+  "render": "2026-12-09 10:58 (övergången D→gissa på sista slaget utan blink; 074 A till Ö med)",
+  "fixedAt": 1797105141295
  },
  "gkkeua5qq9mxg68a2m": {
   "ep": "mix-abc-a-d",
@@ -21062,9 +21065,10 @@
   "sec": 1072,
   "tags": [],
   "note": "weird placement of eyes",
-  "fixed": false,
+  "fixed": true,
   "at": 1796823350013,
-  "render": "2026-12-09 14:33 (Gissa B är bussen i stället för badankan (8:37), draken med stort öga, näsborre och öppen mun (17:56), delfinen med större öga i pusslet (19:52))"
+  "render": "2026-12-09 14:33 (Gissa B är bussen i stället för badankan (8:37), draken med stort öga, näsborre och öppen mun (17:56), delfinen med större öga i pusslet (19:52))",
+  "fixedAt": 1797105141295
  },
  "hyuviuk3p2mxg68iqn": {
   "ep": "mix-abc-a-d",
@@ -21072,9 +21076,10 @@
   "sec": 1198,
   "tags": [],
   "note": "polish eye placement",
-  "fixed": false,
+  "fixed": true,
   "at": 1796823361247,
-  "render": "2026-12-09 14:33 (Gissa B är bussen i stället för badankan (8:37), draken med stort öga, näsborre och öppen mun (17:56), delfinen med större öga i pusslet (19:52))"
+  "render": "2026-12-09 14:33 (Gissa B är bussen i stället för badankan (8:37), draken med stort öga, näsborre och öppen mun (17:56), delfinen med större öga i pusslet (19:52))",
+  "fixedAt": 1797105141295
  },
  "xdvdx5f8c1mxg695b4": {
   "ep": "mix-abc-e-h",
@@ -21082,9 +21087,10 @@
   "sec": 1197,
   "tags": [],
   "note": "2 eyes needed",
-  "fixed": false,
+  "fixed": true,
   "at": 1796823390496,
-  "render": "2026-12-09 14:24 (enhörningen i pusslet har öga, näsborre och mun (19:21))"
+  "render": "2026-12-09 14:24 (enhörningen i pusslet har öga, näsborre och mun (19:21))",
+  "fixedAt": 1797105141295
  },
  "rcbs2zxkjxmxkgudw9": {
   "ep": "072",
