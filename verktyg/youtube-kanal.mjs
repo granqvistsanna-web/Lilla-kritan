@@ -1,6 +1,7 @@
 // YouTube-banner (2560×1440) och avatar (800×800) ur 013:s intro. Serverar repot själv (som produktion/youtube/kanal/render.mjs).
 //   node verktyg/youtube-kanal.mjs assets/format/youtube
 //   node verktyg/youtube-kanal.mjs produktion/youtube/kanal-en en   → bara bannern, "TINY CRAYON" utan tv (Sanna 2026-12-04)
+//   node verktyg/youtube-kanal.mjs produktion/youtube/kanal-de "kleine kreide"   → bara bannern med ett annat ord
 // Bilderna vid t = 8 (titelkortet klart, Fia på sista bokstaven)
 import { createRequire } from 'module'; const require = createRequire('/Users/sannagranqvist/.claude/skills/launch-video/scripts/node_modules/');
 import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { join, resolve, extname, dirname } from 'node:path'; import { fileURLToPath } from 'node:url';
@@ -11,7 +12,7 @@ const server = createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': TYP[extname(fil)] || 'application/octet-stream' }); res.end(data); }
   catch { res.writeHead(404); res.end(); }
 }).listen(0);
-const UT = process.argv[2], ENG = process.argv[3] === 'en', ADR = `http://localhost:${server.address().port}/avsnitt/013-rod-brandbil/intro/index.html` + (ENG ? '?en&ord=tiny%20crayon' : '');
+const UT = process.argv[2], ENG = !!process.argv[3], ORD = !ENG || process.argv[3] === 'en' ? 'tiny crayon' : process.argv[3], ADR = `http://localhost:${server.address().port}/avsnitt/013-rod-brandbil/intro/index.html` + (ENG ? '?en&ord=' + encodeURIComponent(ORD) : '');
 const REGNBAGE = ['#e2402f', '#f2862e', '#f6b81f', '#3f9b3c', '#2f7fe0', '#8e4fc9', '#ec5fa0'];
 const b = await chromium.launch(), fel = [];
 async function sida(w, h, skala) {
@@ -27,7 +28,7 @@ async function sida(w, h, skala) {
 // ---- banner: logga + Fia i mitten av det säkra området (1546×423 av 2560×1440 = 1160×317 i 1920-rutan, y 381–698)
 {
   const p = await sida(1920, 1080, 4 / 3);
-  await p.evaluate(() => {
+  await p.evaluate(lyft => {
     const svg = document.querySelector('svg'), g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     const fiaLager = $('fia').parentNode; svg.insertBefore(g, $('golv')); g.append($('kort'), fiaLager);
     const a = $('ordmarke').getBoundingClientRect(), f = $('fia').getBoundingClientRect();
@@ -36,8 +37,9 @@ async function sida(w, h, skala) {
     // lite åt vänster: Fia på sista bokstaven väger åt höger
     g.setAttribute('transform', `translate(${960 - 0.03 * r.width * s} ${540 + 0.2 * r.height * s}) scale(${s}) translate(${-(r.x + r.width / 2)} ${-(r.y + r.height / 2)})`);
     const pos = { stor: [-30, 40], liten: [880, 70], mellan: [40, 545], lang: [1555, 560] };   // lika stora moln på var sin sida, i samma höjd
+    if (lyft) { const l = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.append(l); l.append(fiaLager); l.setAttribute('transform', `translate(${-16 / s} ${-20 / s})`); }   // Fia ovanför ett smalt sista E i stället för över det
     MOLN.forEach(o => { const n = o.m.querySelector('image').getAttribute('href').match(/moln-(\w+)\.png/)[1]; const [x, y] = pos[n]; o.m.setAttribute('transform', `translate(${x} ${y})`); });
-  });
+  }, ENG && ORD !== 'tiny crayon');
   await p.screenshot({ path: `${UT}/${ENG ? 'kanalbanner' : 'banner'}.png` });
   await p.close();
 }
