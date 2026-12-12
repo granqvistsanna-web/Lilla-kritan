@@ -20945,5 +20945,295 @@
   "at": 1797085498365,
   "render": "2026-12-11 23:54 (Fix 20: nytt ljus och djup från 076 (mjuka skuggor, kontaktskugga, blåare bortre kullar, molnskugga) och skärpan följer leoparden)",
   "fixedAt": 1797088580690
+ },
+ "rgfjbyhylvmxbslq9b": {
+  "ep": "006-en",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "this needs deep qa, some scenes are oddly slowed down. need to rethink video considering the new song and how it can match bettr",
+  "fixed": false,
+  "at": 1796558598190,
+  "render": "2026-12-05 14:55 (v2-animationen i hela engelska funkversionen (förhandsvisning --snabb))"
+ },
+ "3qdiht7vbsmxc7fd7q": {
+  "ep": "019-en",
+  "time": "0:50",
+  "sec": 50,
+  "tags": [],
+  "note": "needs qa overall to better work for eng",
+  "fixed": false,
+  "at": 1796583495590,
+  "render": "2026-12-06 19:24 (EN-QA 039/040/049/051/011/019: rapporter, 019 introtitel Pink Is My Favorite Color, 040 stjärngnistor, 051 ny slutrepli)"
+ },
+ "4xpl0xq0cwmxc7fvvd": {
+  "ep": "019-en",
+  "time": "0:58",
+  "sec": 58,
+  "tags": [],
+  "note": "video is sometimes slowed down and speed up, needs better flow",
+  "fixed": false,
+  "at": 1796583519769,
+  "render": "2026-12-06 19:24 (EN-QA 039/040/049/051/011/019: rapporter, 019 introtitel Pink Is My Favorite Color, 040 stjärngnistor, 051 ny slutrepli)"
+ },
+ "igm45d8roimxcbnwg0": {
+  "ep": "ABC-l3-en",
+  "time": "0:27",
+  "sec": 27,
+  "tags": [],
+  "note": "mprove drawing",
+  "fixed": false,
+  "at": 1796590612224,
+  "render": "2026-12-06 21:50 (English pilot for F–P (Shanny narrates, Clara is L). Words: lamb, LOG (new Flow picture, EN only, the box doesn't start with L), leaves. Wall round in English; disco on the instrumental, same as the Swedish.)"
+ },
+ "ak4zv85i5wmxcbo51l": {
+  "ep": "ABC-l3-en",
+  "time": "1:49",
+  "sec": 109,
+  "tags": [],
+  "note": "make log smaller",
+  "fixed": false,
+  "at": 1796590623369,
+  "render": "2026-12-06 21:50 (English pilot for F–P (Shanny narrates, Clara is L). Words: lamb, LOG (new Flow picture, EN only, the box doesn't start with L), leaves. Wall round in English; disco on the instrumental, same as the Swedish.)"
+ },
+ "o7jhcnkb52mxcxk7lg": {
+  "ep": "ABC-p3-en",
+  "time": "2:15",
+  "sec": 135,
+  "tags": [],
+  "note": "make it look more like palm leaf",
+  "fixed": false,
+  "at": 1796627391604,
+  "render": "2026-12-07 06:25 (Engelska P (Tiny Crayon TV), --snabb: palm leaf (Flow nr 2) i stället för paraplyet, ankungen är den udda i stället för grisen. Shanny berättar, Clara säger Pee.)"
+ },
+ "bt1ac7ytn6mxcxl1v2": {
+  "ep": "ABC-o3-en",
+  "time": "2:39",
+  "sec": 159,
+  "tags": [],
+  "note": "isnt better english maybe yum tasty",
+  "fixed": false,
+  "at": 1796627430830,
+  "render": "2026-12-07 06:21 (Engelska (Tiny Crayon TV), förhandsvisning --snabb. Owl, orange, ox: Ugglan Ulla i stället för ormen, apelsinen (apelsin-v2) i stället för osten, katten den udda. Shanny berättar, Clara säger Oh!)"
+ },
+ "dg79jgzx9jmxeehzqg": {
+  "ep": "074",
+  "time": "0:01",
+  "sec": 1,
+  "tags": [],
+  "note": "polish bunny arms in car",
+  "fixed": false,
+  "at": 1796716307751,
+  "render": "2026-12-08 08:26 (kaninen håller i bilen, mindre gung åt höger, tittar på Fia, kritövergångar in och ut ur refrängerna (--snabb))"
+ },
+ "cemsg0illfmxfupd15": {
+  "ep": "mix-abc-a-d",
+  "time": "17:56",
+  "sec": 1076,
+  "tags": [],
+  "note": "add eyes better to dragon and nose and mouth too",
+  "fixed": false,
+  "at": 1796803991609,
+  "render": "2026-12-09 00:15 (A–D med gissa teckningen och pusslen, 20 min)"
+ },
+ "wp05271nd0mxfupwec": {
+  "ep": "mix-abc-a-d",
+  "time": "19:51",
+  "sec": 1191,
+  "tags": [],
+  "note": "add eyes to delfin",
+  "fixed": false,
+  "at": 1796804016708,
+  "render": "2026-12-09 00:15 (A–D med gissa teckningen och pusslen, 20 min)"
+ },
+ "y4yiav8p3pmxg4ipdq": {
+  "ep": "mix-abc-a-d",
+  "time": "7:59",
+  "sec": 479,
+  "tags": [],
+  "note": "anka and badanka is too similar make gissa teckning more diffrent",
+  "fixed": false,
+  "at": 1796820477182,
+  "render": "2026-12-09 10:58 (övergången D→gissa på sista slaget utan blink; 074 A till Ö med)"
+ },
+ "gkkeua5qq9mxg68a2m": {
+  "ep": "mix-abc-a-d",
+  "time": "17:52",
+  "sec": 1072,
+  "tags": [],
+  "note": "weird placement of eyes",
+  "fixed": false,
+  "at": 1796823350013,
+  "render": "2026-12-09 14:33 (Gissa B är bussen i stället för badankan (8:37), draken med stort öga, näsborre och öppen mun (17:56), delfinen med större öga i pusslet (19:52))"
+ },
+ "hyuviuk3p2mxg68iqn": {
+  "ep": "mix-abc-a-d",
+  "time": "19:58",
+  "sec": 1198,
+  "tags": [],
+  "note": "polish eye placement",
+  "fixed": false,
+  "at": 1796823361247,
+  "render": "2026-12-09 14:33 (Gissa B är bussen i stället för badankan (8:37), draken med stort öga, näsborre och öppen mun (17:56), delfinen med större öga i pusslet (19:52))"
+ },
+ "xdvdx5f8c1mxg695b4": {
+  "ep": "mix-abc-e-h",
+  "time": "19:57",
+  "sec": 1197,
+  "tags": [],
+  "note": "2 eyes needed",
+  "fixed": false,
+  "at": 1796823390496,
+  "render": "2026-12-09 14:24 (enhörningen i pusslet har öga, näsborre och mun (19:21))"
+ },
+ "rcbs2zxkjxmxkgudw9": {
+  "ep": "072",
+  "time": "1:23",
+  "sec": 83,
+  "tags": [],
+  "note": "better sound effect, create new",
+  "fixed": false,
+  "at": 1797083042265,
+  "render": "2026-12-12 00:06 (Nytt ljus från uppslag.js (mjuka skuggor, skärpan följer kaninen); vinter, så inga molnskuggor eller dis)"
+ },
+ "z4yid2z6fsmxkgun2t": {
+  "ep": "072",
+  "time": "1:25",
+  "sec": 85,
+  "tags": [],
+  "note": "polish inside snow animation",
+  "fixed": false,
+  "at": 1797083054165,
+  "render": "2026-12-12 00:06 (Nytt ljus från uppslag.js (mjuka skuggor, skärpan följer kaninen); vinter, så inga molnskuggor eller dis)"
+ },
+ "um4wo6u09ymxkgv0iy": {
+  "ep": "072",
+  "time": "1:31",
+  "sec": 91,
+  "tags": [],
+  "note": "move camera up a bit",
+  "fixed": false,
+  "at": 1797083071594,
+  "render": "2026-12-12 00:06 (Nytt ljus från uppslag.js (mjuka skuggor, skärpan följer kaninen); vinter, så inga molnskuggor eller dis)"
+ },
+ "fpx7y2e3f1mxkgwvfa": {
+  "ep": "072",
+  "time": "3:10",
+  "sec": 190,
+  "tags": [],
+  "note": "mprove animation of bird picking",
+  "fixed": false,
+  "at": 1797083158294,
+  "render": "2026-12-12 00:06 (Nytt ljus från uppslag.js (mjuka skuggor, skärpan följer kaninen); vinter, så inga molnskuggor eller dis)"
+ },
+ "foyfh5pa2cmxktangi": {
+  "ep": "077-en",
+  "time": "2:46",
+  "sec": 166,
+  "tags": [],
+  "note": "clipped cow at left edge remove (both swedish and eng)",
+  "fixed": false,
+  "at": 1797103956546,
+  "render": "2026-12-12 18:32 (engelska, Shanny, 4:48)"
+ },
+ "iywunotncsmxktb95r": {
+  "ep": "077-en",
+  "time": "3:05",
+  "sec": 185,
+  "tags": [],
+  "note": "move camera so kittens show better",
+  "fixed": false,
+  "at": 1797103984671,
+  "render": "2026-12-12 18:32 (engelska, Shanny, 4:48)"
+ },
+ "q0kqogw2xrmxktbilk": {
+  "ep": "077-en",
+  "time": "2:58",
+  "sec": 178,
+  "tags": [],
+  "note": "add suprised face to leo have mama cat sit",
+  "fixed": false,
+  "at": 1797103996904,
+  "render": "2026-12-12 18:32 (engelska, Shanny, 4:48)"
+ },
+ "mg1w6wscalmxktc10f": {
+  "ep": "077-en",
+  "time": "3:15",
+  "sec": 195,
+  "tags": [],
+  "note": "make sure kittens are not blurry or out of focus",
+  "fixed": false,
+  "at": 1797104020767,
+  "render": "2026-12-12 18:32 (engelska, Shanny, 4:48)"
+ },
+ "co5xi20cmimxktc9j5": {
+  "ep": "077-en",
+  "time": "3:18",
+  "sec": 198,
+  "tags": [],
+  "note": "polish how they walk and position",
+  "fixed": false,
+  "at": 1797104031808,
+  "render": "2026-12-12 18:32 (engelska, Shanny, 4:48)"
+ },
+ "w18n2jzmvomxktdk6j": {
+  "ep": "077-en",
+  "time": "3:57",
+  "sec": 237,
+  "tags": [],
+  "note": "still need a bit of polish to drinking animation. create a new code bowl that sit plat on the ground",
+  "fixed": false,
+  "at": 1797104092267,
+  "render": "2026-12-12 18:32 (engelska, Shanny, 4:48)"
+ },
+ "83eu17ad7tmxkte6oq": {
+  "ep": "077-en",
+  "time": "4:09",
+  "sec": 249,
+  "tags": [],
+  "note": "make cow in focus and flip to head turn to barn",
+  "fixed": false,
+  "at": 1797104121434,
+  "render": "2026-12-12 18:32 (engelska, Shanny, 4:48)"
+ },
+ "2jo1e1r83jmxktfxvz": {
+  "ep": "072-en",
+  "time": "0:25",
+  "sec": 25,
+  "tags": [],
+  "note": "when turn up hands the mitten thhumbs should point inward, how can this be sorted",
+  "fixed": false,
+  "at": 1797104203343,
+  "render": "2026-12-12 17:25 (English version: Shanny (eleven_v4), molnrender 30 fps, QA without remarks, whisper heard all 43 lines)"
+ },
+ "jt48fnhz35mxktgv1q": {
+  "ep": "072-en",
+  "time": "0:59",
+  "sec": 59,
+  "tags": [],
+  "note": "comments apply for both eng and swedish",
+  "fixed": false,
+  "at": 1797104246318,
+  "render": "2026-12-12 17:25 (English version: Shanny (eleven_v4), molnrender 30 fps, QA without remarks, whisper heard all 43 lines)"
+ },
+ "vbhh1v8zhxmxktqajj": {
+  "ep": "076",
+  "time": "0:47",
+  "sec": 47,
+  "tags": [],
+  "note": "fix focus so horse is not out of focus",
+  "fixed": false,
+  "at": 1797104686303,
+  "render": "2026-12-11 22:31 (Slutrendering: nytt ljus och djup (mjuka skuggor, kontaktskugga, blekare bortre kullar, molnskugga), skärpan på leoparden (0:39), korgen intill kroppen när hon går)"
+ },
+ "k559he24ssmxktqqcj": {
+  "ep": "076",
+  "time": "0:59",
+  "sec": 59,
+  "tags": [],
+  "note": "maybe horse sniff first",
+  "fixed": false,
+  "at": 1797104706787,
+  "render": "2026-12-11 22:31 (Slutrendering: nytt ljus och djup (mjuka skuggor, kontaktskugga, blekare bortre kullar, molnskugga), skärpan på leoparden (0:39), korgen intill kroppen när hon går)"
  }
 }
