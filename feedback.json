@@ -20952,9 +20952,10 @@
   "sec": -1,
   "tags": [],
   "note": "this needs deep qa, some scenes are oddly slowed down. need to rethink video considering the new song and how it can match bettr",
-  "fixed": false,
+  "fixed": true,
   "at": 1796558598190,
-  "render": "2026-12-05 14:55 (v2-animationen i hela engelska funkversionen (förhandsvisning --snabb))"
+  "render": "2026-12-05 14:55 (v2-animationen i hela engelska funkversionen (förhandsvisning --snabb))",
+  "fixedAt": 1797109808007
  },
  "3qdiht7vbsmxc7fd7q": {
   "ep": "019-en",
