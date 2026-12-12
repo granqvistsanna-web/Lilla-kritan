@@ -96,10 +96,18 @@ export async function byggUppslaget(scen) {
     const kant = new THREE.Mesh(geo, [mat(map), mat(null, { color: '#C9D6E4', emissive: '#A9BCD0' })]);   // sidan ljust blågrå även i skugga (putsning 2: en svart linje längs kanten)
     kant.rotation.x = -Math.PI / 2; kant.position.set(DAMM.x, SIDA + 0.0005, DAMM.z); kant.castShadow = kant.receiveShadow = true; scen.add(kant); }
   // snödrivan i två halvor: kaninen glider in mellan dem. Den främre är drivans nedre 55 %, så att öronspetsarna syns över den
-  const DRIVA_T = tex(trim(drivaI)), dc = trim(drivaI), fram = duk(dc.width, Math.round(dc.height * 0.55));
-  fram.getContext('2d').drawImage(dc, 0, dc.height - fram.height, dc.width, fram.height, 0, 0, dc.width, fram.height);
+  // Överkanten på den främre är rundade snökuddar med samma vita kant och grå kritlinje som drivan (Sanna 2026-12-12 "polish inside snow": förut ett rakt snitt)
+  const DRIVA_T = tex(trim(drivaI)), dc = trim(drivaI), fram = duk(dc.width, Math.round(dc.height * 0.62));
+  { const x = fram.getContext('2d'), W = fram.width, H = fram.height, y0 = dc.height - H;
+    const dal = [[-0.02, 0.62], [0.16, 0.30], [0.36, 0.16], [0.60, 0.15], [0.80, 0.22], [0.93, 0.52], [1.02, 0.80]];   // dalarna mellan kuddarna (andel av W, H)
+    const topp = dy => { x.beginPath(); x.moveTo(dal[0][0] * W, dal[0][1] * H + dy); for (let i = 1; i < dal.length; i++) { const [ax, ay] = dal[i - 1], [bx, by] = dal[i];
+      x.quadraticCurveTo((ax + bx) / 2 * W, (Math.min(ay, by) + Math.abs(ay - by) * 0.25 - 0.20) * H + dy, bx * W, by * H + dy); } };
+    x.save(); topp(0); x.lineTo(1.1 * W, H); x.lineTo(-0.1 * W, H); x.closePath(); x.clip(); x.drawImage(dc, 0, -y0); x.restore();
+    x.globalCompositeOperation = 'source-atop'; x.lineJoin = 'round';
+    x.strokeStyle = '#FFFFFF'; x.lineWidth = 0.036 * W; topp(0); x.stroke();
+    x.strokeStyle = 'rgba(178,182,194,0.75)'; x.lineWidth = 0.0055 * W; topp(0.020 * W); x.stroke(); }
   const DRIVA_LITEN = kort(DRIVA_T, DRIVA2.h, DRIVA2.x, DRIVA2.z);
-  const DRIVA_BAK = kort(DRIVA_T, DRIVA.h, DRIVA.x, DRIVA.z), DRIVA_FRAM = kort(tex(fram), DRIVA.h * 0.55, DRIVA.x - 0.04, DRIVA.z + 0.09);
+  const DRIVA_BAK = kort(DRIVA_T, DRIVA.h, DRIVA.x, DRIVA.z - 0.10), DRIVA_FRAM = kort(tex(fram), DRIVA.h * 0.62, DRIVA.x - 0.04, DRIVA.z + 0.09);   // bakre halvan bakom kaninens väg in (förut gick kaninen genom den)
   // kritans saker: korten ligger nedfällda tills teckningen är klar
   const SKRKORT = kort(tex(SKR_PAR), SKRH, ...SKRPOS), ANKSKRKORT = kort(tex(SKR_PAR), ANKSKRH, ...ANKSKRPOS);
 

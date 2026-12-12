@@ -38,6 +38,8 @@ En bilderbok i vaxkrita för de minsta, ungefär 1–3 år. Berättaren pratar m
 
 Lilla Kritan är tecknade sånger och berättelser i vaxkrita för små barn: en sak i taget och mycket upprepning.
 
+Ljud: Cotton Thud av rainial.co (freesound.org), CC BY 4.0. Happy chirp, friendly bird av kevinmead (freesound.org), CC BY 4.0.
+
 Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berättelser för de minsta.
 
 #bilderbok #barnprogram #lillakritan

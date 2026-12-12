@@ -44,7 +44,7 @@ Kaninens svar kommer i pausen efter Malin. Inget kaninljud två rader i följd.
 | 14 | `kanin-ny-ja-1` | – |
 | 15 | – | `pop-2`, `pop-3` (en per skridsko) |
 | 16–17 | `kanin-ny-ja-2` i 17 | `is-glid-a` per tag |
-| 18 | – | `sno-duns-1` + `puff-1` in i drivan |
+| 18 | – | `sno-dyk-1` in i drivan (ny 2026-12-12), `puff-2` och `puff-3` när öronen poppar upp |
 | 19 | `kanin-ny-fniss-1` | `knarr-sno` när snön skakas av |
 | 20 | `kanin-ny-fragande-2` | – |
 | 21–22 | `kanin-ny-fortjust-2` i 22 | `krita-ritar`, `glitter-2`, `pop-4` |
