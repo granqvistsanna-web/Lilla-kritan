@@ -21282,8 +21282,9 @@
   "sec": 163,
   "tags": [],
   "note": "only use numbers stickers when counting",
-  "fixed": false,
+  "fixed": true,
   "at": 1797105079674,
-  "render": "2026-12-12 17:15 (Engelsk version, Shanny (v4))"
+  "render": "2026-12-12 17:15 (Engelsk version, Shanny (v4))",
+  "fixedAt": 1797115702210
  }
 }
