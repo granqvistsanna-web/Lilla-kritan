@@ -20868,5 +20868,75 @@
   "at": 1796970624299,
   "render": "2026-12-07 06:11 (ABC N engelska (förhandsvisning --snabb, 4:38): nest, nut, necklace, bilen udda. Nyckelpigan och nyckeln räknas inte; halsbandet (ny Flow-bild, nr 1) och nöten kommer upp ur kistan, nyckelpigan gömmer sig i ett fågelbo på sin kloss.)",
   "fixedAt": 1796971095031
+ },
+ "ktz1a2r3ojmxhcdfnh": {
+  "ep": "075",
+  "time": "0:58",
+  "sec": 58,
+  "tags": [],
+  "note": "camera must follow leo",
+  "fixed": false,
+  "at": 1796894134397,
+  "render": "2026-12-10 09:48 (fix 18 (snabb): 4 punkter + 3D-kontrollen (leoparden lutar sig där hon stod still), se manus.md)"
+ },
+ "l0q3cgjoyvmxhcdyjk": {
+  "ep": "075",
+  "time": "1:16",
+  "sec": 76,
+  "tags": [],
+  "note": "remov face from sun",
+  "fixed": false,
+  "at": 1796894158880,
+  "render": "2026-12-10 09:48 (fix 18 (snabb): 4 punkter + 3D-kontrollen (leoparden lutar sig där hon stod still), se manus.md)"
+ },
+ "chmix3e257mxkhepp1": {
+  "ep": "075",
+  "time": "1:17",
+  "sec": 77,
+  "tags": [],
+  "note": "move camera up a bit",
+  "fixed": false,
+  "at": 1797083990677,
+  "render": "2026-12-11 23:54 (Fix 20: nytt ljus och djup från 076 (mjuka skuggor, kontaktskugga, blåare bortre kullar, molnskugga) och skärpan följer leoparden)"
+ },
+ "hfg2lfev2nmxkhff3u": {
+  "ep": "075",
+  "time": "1:36",
+  "sec": 96,
+  "tags": [],
+  "note": "move camera out , zoom out a bit",
+  "fixed": false,
+  "at": 1797084023610,
+  "render": "2026-12-11 23:54 (Fix 20: nytt ljus och djup från 076 (mjuka skuggor, kontaktskugga, blåare bortre kullar, molnskugga) och skärpan följer leoparden)"
+ },
+ "q2t0egft21mxkhg03o": {
+  "ep": "075",
+  "time": "1:44",
+  "sec": 104,
+  "tags": [],
+  "note": "on line kom vi går till nästa djur show leo",
+  "fixed": false,
+  "at": 1797084050820,
+  "render": "2026-12-11 23:54 (Fix 20: nytt ljus och djup från 076 (mjuka skuggor, kontaktskugga, blåare bortre kullar, molnskugga) och skärpan följer leoparden)"
+ },
+ "j3404xk5p6mxkiaozr": {
+  "ep": "075",
+  "time": "4:52",
+  "sec": 292,
+  "tags": [],
+  "note": "he is clipped here",
+  "fixed": false,
+  "at": 1797085482759,
+  "render": "2026-12-11 23:54 (Fix 20: nytt ljus och djup från 076 (mjuka skuggor, kontaktskugga, blåare bortre kullar, molnskugga) och skärpan följer leoparden)"
+ },
+ "vnntok10ammxkib119": {
+  "ep": "075",
+  "time": "5:20",
+  "sec": 320,
+  "tags": [],
+  "note": "make them show more",
+  "fixed": false,
+  "at": 1797085498365,
+  "render": "2026-12-11 23:54 (Fix 20: nytt ljus och djup från 076 (mjuka skuggor, kontaktskugga, blåare bortre kullar, molnskugga) och skärpan följer leoparden)"
  }
 }
