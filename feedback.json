@@ -21017,9 +21017,10 @@
   "sec": 159,
   "tags": [],
   "note": "isnt better english maybe yum tasty",
-  "fixed": false,
+  "fixed": true,
   "at": 1796627430830,
-  "render": "2026-12-07 06:21 (Engelska (Tiny Crayon TV), förhandsvisning --snabb. Owl, orange, ox: Ugglan Ulla i stället för ormen, apelsinen (apelsin-v2) i stället för osten, katten den udda. Shanny berättar, Clara säger Oh!)"
+  "render": "2026-12-07 06:21 (Engelska (Tiny Crayon TV), förhandsvisning --snabb. Owl, orange, ox: Ugglan Ulla i stället för ormen, apelsinen (apelsin-v2) i stället för osten, katten den udda. Shanny berättar, Clara säger Oh!)",
+  "fixedAt": 1797114045236
  },
  "dg79jgzx9jmxeehzqg": {
   "ep": "074",
