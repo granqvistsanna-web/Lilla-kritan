@@ -5,7 +5,7 @@ Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-075-en.mp4` (ca 
 
 En bilderbok utan sång (Little Animal Stories, Kritans bok, den uppfällbara boken): Shanny berättar och djuren svarar med sina ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).
 
-Kapitlen är räknade ur scenens tider (`render.mjs --en --tider`, replikens start, avrundat nedåt), 12 dec 2026. Mät om med whisper om filmen ändras. Boken är introt (rösten börjar vid 0:00).
+Kapitlen är räknade ur scenens tider (`render.mjs --en --tider`, replikens start, avrundat nedåt), 12 dec 2026, kollade med whisper mot färdiga filmen (6:59). Mät om om filmen ändras. Boken är introt (rösten börjar vid 0:00).
 
 **Krediten för `fro-prassel-3` (CC BY) måste stå i beskrivningen** (`ricetrickle`, kornen ur påsen), före prenumerera-raden. Övriga ljud är CC0, ElevenLabs eller egna, och Kritans boks musik är ElevenLabs Music (ingen kredit).
 
