@@ -1,4 +1,16 @@
-# QA – avsnitt-019-en.mp4 (Pink Is My Favorite Color, engelska)
+# QA – avsnitt-019-en.mp4, ny film 2026-12-12 (jämnt tempo)
+
+Sannas feedback 12/12 (0:50 och 0:58): filmen gick ryckigt och passade inte den engelska sången. Bilden är nu en egen scen i sångens egen tid (`scener-en/`, tabell i `en/omtajmning.md`). **Väntar på Sannas godkännande.** Den gamla filmen, som ligger uppladdad, är `film/aldre/avsnitt-019-en-fore-tempo.mp4`.
+
+- `qa-film.sh`: 206,8 s (3:26), I −13,0 LUFS, peak 0,0 dBFS (förut −13,1/−0,2, samma mix). Fryst, tyst, färgomfång, boil kod, boil film (0,2) och röst tvärt: tomma.
+- Svart 3:18,4–3:20,2 (irisen är stängd medan sångens sista ton klingar ut) och 3:26,1–slut.
+- "egen krita" i `intro/index.html`: känd, gäller från 052.
+- Täta bilder (3–6 per sekund) runt övergångar, kiosken, dansen, ballongen och hej då: jämn rörelse, inget går genom något.
+- Inte gjort: ny whisper-koll av filmen. Sången och Shannys repliker är samma filer som förut.
+
+---
+
+# Förra filmen (5 dec 2026)
 
 Granskat 2026-12-05/06. Filmen byggdes om 2026-12-05 22:57 med rätt titel i introt (den förra ligger i `film/aldre/avsnitt-019-en-fore-titel.mp4`). Inte uppladdad än, så den behöver inte laddas upp på nytt.
 

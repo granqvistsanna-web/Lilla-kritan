@@ -1,13 +1,15 @@
 # YouTube (engelska) – Avsnitt 019 Pink Is My Favorite Color
 Uploaded 7 Dec 2026, scheduled 26 Dec 2026 17:00: https://youtu.be/7CSA7Usg9Q8
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-019-en.mp4` (3:27, 5 dec 2026, med prenumerera-kortet sist). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman).
+**Filmen är omgjord 12 dec 2026** (jämnt tempo, bilden gjord efter den engelska sången, se `en/omtajmning.md`). Den uppladdade är den gamla: ladda upp den nya filen och byt kapitlen i beskrivningen före 26 dec, när Sanna har godkänt förhandsvisningen.
+
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-019-en.mp4` (3:26, 12 dec 2026, med prenumerera-kortet sist). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman).
 
 Titeln är **Pink Is My Favorite Color**, inte "The Pink Song": det heter redan 005 på Tiny Crayon TV (Sanna 2026-12-05).
 
 Prenumerera-kortet läggs sist av `film/satt-ihop.sh` (5 dec 2026).
 
-Kapitlen är engelska sångtiden i `en/rader.txt` + 24,1 s (det engelska introt 11,3 s och kritans ritande 12,8 s, `film/satt-ihop.sh en`), avrundat nedåt, minst 10 s per kapitel. Kollade mot bilder ur den färdiga filmen 5 dec 2026.
+Kapitlen är sångtiden i `en/rader.txt` + 23,3 s (det engelska introt 11,3 s och kritans ritande 12 s, `film/satt-ihop.sh en`), avrundat nedåt, minst 10 s per kapitel.
 
 ## Titel
 
@@ -24,17 +26,17 @@ A happy song with simple pictures for the littlest ones, about 1–3 years old. 
 
 0:00 Tiny Crayon TV
 0:11 The crayon draws a pink flower
-0:24 The mouse drives her pink car
+0:23 The mouse drives her pink car
 0:37 Pink, pink, pink – what a pretty color!
-0:57 Pink is my favorite color – yummy pink ice cream
+0:56 Pink is my favorite color – yummy pink ice cream
 1:15 Look over there – a pink balloon
-1:27 Up, up, up – a pink cloud
-1:35 Hop from cloud to cloud – everything is pink
+1:26 Up, up, up – a pink cloud
+1:34 Hop from cloud to cloud – everything is pink
 1:53 A pink car – beep, beep!
-2:03 Let's get ice cream – uh-oh, it's wobbly!
+2:02 Let's get ice cream – uh-oh, it's wobbly!
 2:13 The frog helps out – the ice creams dance
 2:31 Now let's dance! Clap, sway, jump
-2:45 Pink flowers, pink balloon, pink ice cream
+2:44 Pink flowers, pink balloon, pink ice cream
 3:05 Bye-bye!
 
 Tiny Crayon TV is crayon cartoon songs for little kids: one thing at a time and lots of repetition.

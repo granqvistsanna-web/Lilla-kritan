@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>019 scenerna, engelska</title>
+<style>html,body{margin:0;background:#FBF7EE;overflow:hidden}body>svg{position:absolute;inset:0;width:100vw;height:100vh;display:block}</style>
+</head><body>
+<!-- Avsnitt 019, engelska: Pink Is My Favorite Color. Egen scen i den engelska sångens egen tid (Sanna 2026-12-12: "video is sometimes slowed
+     down and speed up, needs better flow"). Förut räknades den svenska scenen om genom en tidskarta (0,42–2,74 gånger farten). Här går allt i 1:1:
+     samma rörelser som ../scener/index.html, men varje händelse ligger på sitt engelska ord (../en/omtajmning.md, ../en/rader.txt).
+     Scenens t = sångtid + FORSPEL 12. Sången: 100 bpm, BEAT 0,5994, BEAT0 0, takten 2,398 s (trumslagen mätta i hela en/sang.m4a).
+     Rendera UTAN --en (scenen har ingen tidskarta): node ../render.mjs scener-en [--fran … --till …]. Den svenska scenen är orörd. -->
+<script src="../../005-rosa-bilen/scener/kit.js"></script><script src="../../005-rosa-bilen/scener/ansikten.js"></script>
+<script src="../../007-bruna-ladbilen/scener/v2-riggar.js"></script><script>window.R007 = window.v2riggar;</script><script src="../../005-rosa-bilen/scener/v2-riggar.js"></script>
+<script>['lammet-ludde', 'bjornen-bulle', 'igelkotten-igge', 'leoparden-lova'].forEach(n => (v2riggar[n] = R007[n]));   // djuren vid vägen (vers 3) ur 007:s riggar</script><script src="../../005-rosa-bilen/scener/v2.js"></script>
+<script>window.BIL_SKISS = { ratt: [680, 690], r: 150, hall: 'r', grepp: { fram: [1, 1], armar: [-45, -45], klapp: 240 }, armSk: 1.6, mal: { r: [815, 640], sk: 1.15 } };   // 019: ratten lite åt höger och större (005: [672, 700], r 139). Armarna (Sanna 2026-11-09 "polish millies arms in car", provbänk 005 _test/ratt/H2): tassen mot fronten på rattens kant, den andra bakom kroppen (armen över magen såg ut som en veck), armarna som är uppe längre (1,6)</script><script src="../../005-rosa-bilen/scener/bilen.js"></script><script src="../../../verktyg/kant.js"></script><script src="../../../verktyg/kritan-ritar.js"></script><script src="../../005-rosa-bilen/scener/discoljus.js"></script>
+<script>
+(async () => {
+const { W, H, ROT, el, bild, lerp, mjuk, inUt, del, clamp } = kit;
+const FORSPEL = 12, SLUT = 176.8;   // kritan ritar blomman i 12 s innan sången börjar (Sanna 2026-11-09: "longer better drawing scene, song start after flower drawing"); sångens längd
+const BEAT = 0.5994, BEAT0 = 0, fas = s => (s - BEAT0) / BEAT;
+const bump = k => Math.sin(Math.PI * clamp(k)) ** 2;          // 0 → 1 → 0, mjukt
+const puls = (s, tider, d = 0.35) => tider.reduce((a, b) => Math.max(a, bump(del(b - 0.05, b + d, s))), 0);
+const RV2 = `${ROT}assets/rekvisita/refrang-v2/cut/`, MOLN = `${ROT}assets/rekvisita/moln/cut/`, ROSA = `${ROT}assets/rekvisita/moln-rosa/cut-tunn/`;   // tunnare vit kant (Sanna 2026-11-09)
+const MOLNFIL = { stor: [641, 366], lang: [677, 260], mellan: [514, 292], liten: [404, 234] };
+const ROSAFIL = { stor: [1271, 724], lang: [1346, 509], mellan: [1020, 576], liten: [798, 460] };
+const MOLNROSA = '#F8BDD3';                                   // molnens krita (provtagen)
+
+// line boil 2,5 px i bild (1920) = 1,79 i 1376-duken, ny brusbild 6 gånger/s (CLAUDE.md, QA 2026-11-25; förr 005:s kit.js: 3,5 px, 7,5/s, och ×zoom i ritintrot).
+// #boil ligger utanför kameran (fast skala, sätts före duk()); #boil-zoom är för saker inne i kameran (ritintrot) och delas med zoomen varje bildruta.
+kit.BOIL.skala = 1.79; kit.BOIL.bilder = 5;
+const L = kit.duk(null), defs = document.querySelector('svg defs');
+defs.insertAdjacentHTML('beforeend', `<filter id="boil-zoom" filterUnits="userSpaceOnUse" x="-400" y="-400" width="2176" height="1568"><feTurbulence class="brus" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="1.79"/></filter>`);
+const boilZoom = defs.querySelector('#boil-zoom feDisplacementMap'), kamera0 = kit.kamera;
+kit.kamera = (cx, cy, zoom = 1, fri) => { boilZoom.setAttribute('scale', (1.79 / zoom).toFixed(3)); kamera0(cx, cy, zoom, fri); };
+defs.insertAdjacentHTML('beforeend', `<linearGradient id="himmel19" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fcdee"/><stop offset="1" stop-color="#b4e1f5"/></linearGradient>
+  <mask id="m-fyll" maskUnits="userSpaceOnUse" x="-300" y="-300" width="2000" height="1400"><circle id="fyllC" cx="${W / 2}" cy="400" r="0" fill="#fff" filter="url(#halkant)"/></mask>
+  <filter id="vax" x="-15%" y="-15%" width="130%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="2" seed="3" result="korn"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.035 0.55" numOctaves="2" seed="8" result="strak"/>
+    <feComposite in="korn" in2="strak" operator="arithmetic" k2="0.55" k3="0.45" result="mix"/>
+    <feColorMatrix in="mix" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -7 0 0 0 4.5" result="tand"/>
+    <feComposite in="SourceGraphic" in2="tand" operator="in" result="fyll"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="5" result="kant"/>
+    <feDisplacementMap in="fyll" in2="kant" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="halkant" filterUnits="userSpaceOnUse" x="-600" y="-600" width="2600" height="2000">
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="11" result="v"/>
+    <feDisplacementMap in="SourceGraphic" in2="v" scale="70" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="korn" x="0" y="0" width="1" height="1">
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="2"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.47  0 0 0 0 0.36  1.1 0 0 0 -0.47"/>
+  </filter>
+  <path id="krita-form" d="M-9 -2 Q0 4 9 -2 L19 -46 L19 -262 Q19 -270 11 -270 L-11 -270 Q-19 -270 -19 -262 L-19 -46 Z"/>`);
+
+// ---------- platserna (som bildstoryboarden) ----------
+const SET = {};
+const nyttSet = namn => (SET[namn] = el('g', {}, L.plate));
+nyttSet('papper').innerHTML = `<rect x="-400" y="-300" width="2200" height="1400" fill="#FBF7EE"/><rect x="-400" y="-300" width="2200" height="1400" filter="url(#korn)"/>`;   // kornigt papper som 007:s ritintro
+// kritan ritar blommans kontur och detaljerna med verktyg/kritan-ritar.js (QA 27/11: förut tre egna kritor), sedan fylls riktiga bilden i inifrån.
+// Konturen ur blomma-rosa.png utan den vita kanten (vitt gjort genomskinligt, sedan verktyg/kontur.py --krymp 4: lager/blomma-kontur.json, med stjälken och bladen), detaljerna mätta i bildens pixlar (599 × 732).
+const RM = { x: W / 2 - 229, y: 110, width: 458, height: 560 }, BLOMMA = `${ROT}assets/rekvisita/blomma-rosa/cut/blomma-rosa.png`;
+const BKONTUR = await (await fetch(`${ROT}avsnitt/019-rosa-favoritfarg/scener/lager/blomma-kontur.json`)).json(), BSK = RM.width / 599;
+const BDETALJ = ['M208 305 A92 92 0 1 1 392 305 A92 92 0 1 1 208 305',   // gula mitten
+  'M224 248 Q206 196 198 140', 'M376 248 Q394 196 402 140',            // kronbladens skarvar upptill
+  'M488 352 Q440 342 390 340', 'M112 352 Q160 342 210 340',            // och på sidorna
+  'M300 398 L300 492'];                                                 // mellan de nedre kronbladen
+const BVIKT = [2.8, 0.6, 0.25, 0.25, 0.25, 0.25, 0.25], BVILA = [0.3];
+const BLINJE = '#9c3462', DK = W / 1920;   // färgsångerna: en mörk ton av avsnittets färg; DK: duken är 1376 bred, kritan-ritar.js mäter i 1920
+const ritad = el('g', {}, el('g', { filter: 'url(#boil-zoom)' }, SET.papper));   // teckningen och bilden; skumpar på svaret
+const ritBild = el('g', { transform: `translate(${RM.x} ${RM.y}) scale(${BSK.toFixed(5)})` }, ritad);
+const kritaG = el('g', {}, SET.papper), bGnistor = el('g', {}, SET.papper);
+const BMITT = [RM.x + BKONTUR.mitt[0] * BSK, RM.y + BKONTUR.mitt[1] * BSK], RFOT = [W / 2, RM.y + 726 * BSK];
+const tillScen = ([x, y]) => [RM.x + x * BSK, RM.y + y * BSK];
+const RT = { in: [-11.1, -10.7], rit: [-10.6, -4.8], vanta: [-4.7, -3.9], svar: -1.6, ut: [-1.0, -0.2] };   // ritintrots tider (sångtid); Malin: -11,3 "Nu ska vi se …", -6,2 "Hmm", -1,6 "En blomma!"
+const pop = tau => tau <= 0 ? 0 : 1 - Math.exp(-7 * tau) * Math.cos(16 * tau);   // klistermärkes-pop
+nyttSet('vag');
+const VAGPLATTA = `${ROT}assets/bakgrunder/vagen/vagen-bla-kulle.png`, VAGPLATTA_SLAT = `${ROT}assets/bakgrunder/vagen/vagen-bla.png`;   // runda 4: samma blåa toning som himlen och en grön kulle bakom vägen (gor-bla.py); kullarna (07k) utan kulle   // runda 3 (Sanna 2026-11-09: "scen 1 kan ha annan bg färg", "gör himmel blå"): väggen omfärgad till glasskioskens blå #44A9D3, så att det rosa lyser; förut vagen-rosa.png
+el('rect', { x: -800, y: -1600, width: W + 1600, height: 1700, fill: '#44A9D3' }, SET.vag);   // väggen fortsätter uppåt (zoomen mot ballongens ansikte, 1:27)
+bild(VAGPLATTA, SET.vag, { width: W, height: H });
+const streck = kit.vagstreck(SET.vag);
+// Sanna 2026-11-09: "just grass as fg": svampen, stenen och stocken bort ur förgrunden, en grästuva där var och en stod
+[...streck.fram.querySelectorAll('image')].filter(b => /skogen-gron-saker/.test(b.getAttribute('href') || b.getAttribute('xlink:href') || '')).forEach(b => {
+  const x = +b.getAttribute('x') + +b.getAttribute('width') / 2, sk = 52 / 597, gg = el('g', { transform: `translate(${x} ${790 - 573 * sk})` }, streck.fram);
+  bild(`${ROT}assets/stiltest-premium/cut/egen/gras.png`, gg, { x: -669 * sk / 2, y: 0, width: 669 * sk, height: 52 }); b.remove(); });
+// vägkanten (som 005:s vägen 1): v2-granar och rosa buskar glider förbi bakom vägen; [tid när mitten är vid x = W, sak, höjd].
+// Rosenbusken på "rosa blommor" (sångtid 16,9) står mitt i bild då. I 14 står bilen still, och sakerna med.
+const kantG = el('g', {}, SET.vag), KANT_Y = 574, V = 300;   // V: vägens fart, px/s
+const VAGKANT = [];
+for (let t = 5, i = 0; t < 80; t += 1.6, i++) VAGKANT.push([t, 'lovtrad', [230, 260, 205, 245][i % 4]]);   // Sanna 2026-11-09: "green trees as bg assets"
+const kant = VAGKANT.map(([tid, namn, h]) => ({ tid, s: kit.vagsak(namn, kantG, KANT_Y, h) }));
+function vagkant(d) { kant.forEach(({ tid, s: k }) => { const x = W + V * tid - d; k.g.style.display = x > -300 && x < W + 300 ? '' : 'none'; k.pa(x); }); }
+// kullarna (vers 3, Sanna 2026-11-09: "1:57 this is too slow, static, maybe car drive on hills instead"): rosa vägg, gröna kullar långt bort,
+// vägen (vitt golv med streck) går upp och ner; bilen följer kurvan och lutar. Allt i kod, med vaxfiltret.
+nyttSet('kullar');
+bild(VAGPLATTA_SLAT, SET.kullar, { width: W, height: H * 1.45, preserveAspectRatio: 'none' });   // samma vägg som vägen, horisonten under bilden
+const kullBak = el('path', { fill: '#A6D86B' }, SET.kullar), kullBakK = el('path', { fill: 'none', stroke: '#8CC95A', 'stroke-width': 6, filter: 'url(#vax)' }, SET.kullar);   // vaxfiltret bara på kanterna (stora ytor får hål)
+const kullBak2 = el('path', { fill: '#94CF61' }, SET.kullar), kullBak2K = el('path', { fill: 'none', stroke: '#7DBA4E', 'stroke-width': 6, filter: 'url(#vax)' }, SET.kullar);
+const kullMark = el('path', { fill: '#FAF8F2' }, SET.kullar);
+const kullKant = el('path', { fill: 'none', stroke: '#E4D8C6', 'stroke-width': 7, 'stroke-linecap': 'round', filter: 'url(#vax)' }, SET.kullar);
+el('rect', { x: -300, y: -300, width: W + 600, height: H + 600, filter: 'url(#korn)', opacity: 0.6 }, SET.kullar);   // papperskorn över kullarna
+const kullStreck = el('path', { fill: 'none', stroke: '#A39C93', 'stroke-width': 13, 'stroke-dasharray': '72 58', 'stroke-linecap': 'round', filter: 'url(#vax)' }, SET.kullar);
+const KULLE = x => 548 + 42 * Math.sin(x / 165) + 30 * Math.sin(x / 470 + 1.3);   // golvets överkant vid världens x
+const linje = (fn, a = -300, b = W + 300) => { let d = ''; for (let x = a; x <= b; x += 16) d += `${d ? 'L' : 'M'}${x} ${fn(x).toFixed(1)}`; return d; };
+function kullar(d) {
+  visa('kullar');
+  const b1 = x => 455 + 55 * Math.sin((x + 0.25 * d) / 300) + 25 * Math.sin((x + 0.25 * d) / 120 + 2), b2 = x => 520 + 40 * Math.sin((x + 0.5 * d) / 210 + 0.7);
+  kullBak.setAttribute('d', linje(b1) + `L${W + 300} 900L-300 900Z`); kullBakK.setAttribute('d', linje(b1));
+  kullBak2.setAttribute('d', linje(b2) + `L${W + 300} 900L-300 900Z`); kullBak2K.setAttribute('d', linje(b2));
+  kullMark.setAttribute('d', linje(x => KULLE(x + d)) + `L${W + 300} 900L-300 900Z`);
+  kullKant.setAttribute('d', linje(x => KULLE(x + d)));
+  kullStreck.setAttribute('d', linje(x => KULLE(x + d) + 92)); kullStreck.setAttribute('stroke-dashoffset', d % 130);
+}
+nyttSet('disco');   // 005:s disco (Sanna 2026-11-09: "back disco scene"): dansen 12a–12h
+bild(`${ROT}avsnitt/019-rosa-favoritfarg/scener/lager/disco-rosa.png`, SET.disco, { width: W, height: H, preserveAspectRatio: 'xMidYMid slice' });   // 013:s disco (rutigt golv) omfärgat till rosa (Sanna 2026-11-09: "match disco closer of röd sång floor but make it pink")
+const ljus = discoljus.ny({ plate: el('g', {}, SET.disco) });
+// glasskiosken ur 005 (refrängerna, Sanna 2026-11-09): plattan här, grodan och disken i figurlagret
+nyttSet('kiosk');
+defs.insertAdjacentHTML('beforeend', `<linearGradient id="kioskHimmel" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="585"><stop offset="0" stop-color="#44A9D3"/><stop offset="1" stop-color="#B2E0F2"/></linearGradient>`);
+el('rect', { x: -500, y: -800, width: W + 1000, height: 1393, fill: 'url(#kioskHimmel)' }, SET.kiosk); el('rect', { x: -500, y: 592, width: W + 1000, height: 600, fill: '#F9F8F3' }, SET.kiosk);   // himlen och marken fortsätter åt sidorna (kameran lite längre ut, runda 3)
+bild(`${ROT}avsnitt/019-rosa-favoritfarg/scener/lager/kiosk-ra-bla.png`, SET.kiosk, { width: W, height: H });   // runda 4: 005:s platta med samma blåa toning som resten (gor-bla.py)
+bild(`${ROT}avsnitt/005-rosa-bilen/scener/lager/kiosk-topp.png`, SET.kiosk, { y: -300, width: W, height: 300 });   // markisens stora strut ovanför bilden (08a)
+nyttSet('berg');
+el('rect', { x: -400, y: -900, width: 2720, height: 2200, fill: '#44A9D3' }, SET.berg);   // himlens översta färg ovanför bilden
+// Sanna 2026-11-09: "we need a pink bg for the glassberg scene": rosa krithimmel (Flow), bara himlen (bildens övre 83 %), marken i kod ovanpå
+bild(`${ROT}assets/bakgrunder/glassberget/varianter/bla-himmel.png`, SET.berg, { x: -400, y: -615, width: 2720, height: 1265, preserveAspectRatio: 'xMidYMin slice' });
+const marken = el('g', {}, SET.berg);
+el('path', { d: `M-400 640 Q300 600 900 625 T1900 615 V1300 H-400Z`, fill: '#9fd46e' }, marken);
+el('path', { d: `M-400 700 Q400 680 900 692 T1900 690 V1300 H-400Z`, fill: '#FBF7EE' }, marken);
+const berget = el('g', {}, SET.berg);
+const GBERG = { fil: `${ROT}assets/rekvisita/glassberg-v3/cut/glassberg.png`, w: 2360, h: 1750, topp: [1200, 95], mitt: 1180 };
+bild(GBERG.fil, berget, { width: GBERG.w, height: GBERG.h });
+const fjarranBerg = el('g', {}); SET.vag.insertBefore(fjarranBerg, kantG); bild(GBERG.fil, fjarranBerg, { width: GBERG.w, height: GBERG.h });   // glassberget långt bort vid vägen (sista refrängen)
+// utsikten (Sanna 2026-11-09: "the mouse is on top of mountain and behind sees a landscape of icecream mountains"): himlen,
+// landskapet av glassberg (rör sig långsammare än berget när kameran zoomar, parallax) och berget hon står på
+nyttSet('vy');
+defs.insertAdjacentHTML('beforeend', `<linearGradient id="vyHimmel" gradientUnits="userSpaceOnUse" x1="0" y1="-1300" x2="0" y2="-150"><stop offset="0" stop-color="#3C9FCB"/><stop offset="1" stop-color="#44A9D3"/></linearGradient>`);
+el('rect', { x: -1400, y: -1400, width: 4200, height: 3600, fill: 'url(#vyHimmel)' }, SET.vy);   // rosa himlen ovanför utsikten (refräng 1: kameran åker upp)
+const vyG = el('g', {}, SET.vy);
+el('rect', { x: -1400, y: 1100, width: 4200, height: 2400, fill: '#FAE0DA' }, vyG);   // marken fortsätter nedåt (vid utzoomning syntes himlen under bilden, runda 3)
+bild(`${ROT}assets/bakgrunder/glassberget/varianter/glassbergen-vy-bla.png`, vyG, { x: -650, y: -260, width: 2676, height: 1494 });
+defs.insertAdjacentHTML('beforeend', `<linearGradient id="vyTona" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#44A9D3"/><stop offset="0.35" stop-color="#5DB5DB"/><stop offset="1" stop-color="#7EC6E6" stop-opacity="0"/></linearGradient>`);
+el('rect', { x: -650, y: -300, width: 2676, height: 420, fill: 'url(#vyTona)' }, vyG);   // landskapets överkant tonar in i himlen (Sanna 2026-11-09: "improve up transition more blended")
+const vyBerg = el('g', { transform: `translate(695 ${520}) translate(${-GBERG.topp[0]} ${-GBERG.topp[1]})` }, SET.vy);
+bild(GBERG.fil, vyBerg, { width: GBERG.w, height: GBERG.h });
+// rosa himlen (Sanna 2026-11-09: "jumps on pink clouds in a new scene with pink skies"): himlen ur glassbergets rosa platta, bara himmelsdelen
+nyttSet('himmel');
+defs.insertAdjacentHTML('beforeend', `<linearGradient id="himmelR" gradientUnits="userSpaceOnUse" x1="0" y1="-500" x2="0" y2="600"><stop offset="0" stop-color="#44A9D3"/><stop offset="1" stop-color="#B2E0F2"/></linearGradient>`);
+el('rect', { x: -1400, y: -1600, width: 4200, height: 3800, fill: 'url(#himmelR)' }, SET.himmel);
+bild(`${ROT}assets/bakgrunder/glassberget/varianter/bla-himmel.png`, SET.himmel, { x: -500, y: -500, width: 2400, height: 1100, preserveAspectRatio: 'xMidYMin slice' });
+const himmelBerg = el('g', {}, SET.himmel); bild(GBERG.fil, himmelBerg, { width: GBERG.w, height: GBERG.h });   // glassberget som stiger upp bland molnen på "som ett glassberg" (refräng 2)
+
+// moln som klistermärken (rosa eller vita) i figurlagret: [typ, x, y, bredd, rosa, sy]
+const molnG = el('g', {}, L.figurer);
+const molnen = Array.from({ length: 16 }, () => { const g = el('g', {}, molnG), b = bild(`${MOLN}moln-stor.png`, g, { width: 1, height: 1 }); return { g, b }; });
+const molnH = (typ, w, rosa = true) => { const [w0, h0] = (rosa ? ROSAFIL : MOLNFIL)[typ]; return w * h0 / w0; };
+function moln(lista) {
+  molnen.forEach((m, i) => {
+    const d = lista[i]; m.g.style.display = d ? '' : 'none'; if (!d) return;
+    const [typ, x, y, w, rosa = SET.vag.style.display === 'none' && SET.kullar.style.display === 'none', sy = 1] = d, h = molnH(typ, w, rosa);   // vita moln mot vägens rosa vägg
+    m.b.setAttribute('href', rosa ? `${ROSA}moln-rosa-${typ}.png` : `${MOLN}moln-${typ}.png`);
+    Object.entries({ x: -w / 2, y: -h / 2, width: w, height: h }).forEach(([k, v]) => m.b.setAttribute(k, v));
+    m.g.setAttribute('transform', `translate(${x} ${y}) scale(${2 - sy} ${sy})`);
+  });
+}
+const pa = (x, y, typ, w) => [x, y - 0.36 * molnH(typ, w)];   // där en figur står på ett moln
+
+// ---------- figurerna ----------
+const bil = bilen.ny(L.figurer, { kontur: true }), bilTom = bilen.ny(L.figurer, { mus: false });
+const mus = await bilen.musen({ h: 300, forelder: L.figurer });
+const fia = v2.figur('fjarilen-fia', L.figurer, { h: 150 });   // lite större (Sanna 2026-11-09, granskningen: 110 → 150)   // Sanna 2026-11-09: "add some more visual intrest to 0.30 scene maybe fia flying around milie car a bit"
+const kanin = v2.figur('leoparden-lova', L.figurer, { h: 300, ben: true });   // Sanna 2026-11-09: "lets use lova instead of bunny" (namnet kanin står kvar i koden)
+L.figurer.insertBefore(kanin.g, mus.g);   // Mille framför kaninen när de står tätt (trappan)
+const stralar = el('g', { style: 'display:none' }); L.figurer.insertBefore(stralar, kanin.g);   // ljusstrålar bakom Mille (upp bland molnen)
+stralar.innerHTML = Array.from({ length: 14 }, (_, i) => { const a = i * Math.PI / 7, b = a + 0.12; return `<path d="M0 0L${1400 * Math.cos(a)} ${1400 * Math.sin(a)}L${1400 * Math.cos(b)} ${1400 * Math.sin(b)}Z" fill="#fff"/>`; }).join('');
+const saker = el('g', {}, L.figurer);
+// kiosken: grodan bakom disken (005:s mått), bakom bilen
+const kioskFig = el('g', {}); L.figurer.insertBefore(kioskFig, bil.g);
+const groda = v2.figur('grodan-gurra', kioskFig, { s: 0.4 });
+bild(`${ROT}avsnitt/005-rosa-bilen/scener/lager/disk.png`, kioskFig, { width: W, height: H });
+const GRODA = { x: 1010 + (509 - 512) * 0.4, fot: 276 + (926 - 165) * 0.4, s: 0.4 };
+const GPIV = { r: [813, 568], l: [208, 571] }, GSPETS = { r: [885, 634], l: [136, 637] };
+const gVinkel = (sd, [mx, my]) => { const [px, py] = GPIV[sd], [sx, sy] = GSPETS[sd]; return (Math.atan2(py - my, mx - px) - Math.atan2(py - sy, sx - px)) * 180 / Math.PI; };
+const gHand = (sd, v) => { const [px, py] = GPIV[sd], [sx, sy] = GSPETS[sd], a = v * Math.PI / 180, dx = sx - px, dy = sy - py;
+  return [px + dx * Math.cos(a) + dy * Math.sin(a), py - dx * Math.sin(a) + dy * Math.cos(a)]; };
+const G_VILA = { r: gVinkel('r', [700, 880]), l: gVinkel('l', [330, 880]) }, G_UPP = { r: gVinkel('r', [1500, -600]), l: gVinkel('l', [-480, -600]) }, G_RACK = gVinkel('l', [-700, 450]);
+const grodPa = ({ l = G_VILA.l, r = G_VILA.r, humor = 'glad', m, lyft = 0, titt = -0.6 } = {}) =>
+  groda.pose({ x: GRODA.x, y: GRODA.fot - lyft, s: GRODA.s, humor, m, titt, delar: { 'arm-r': -r, 'arm-l': -l } });
+const sak = (fil, w, h0w0, forelder = saker) => { const g = el('g', {}, forelder); bild(fil, g, { width: w, height: w * h0w0 }); return { g,
+  pa(x, y, s = 1, rot = 0, sy = 1) { g.style.display = s > 0.01 ? '' : 'none'; g.setAttribute('transform', `translate(${x} ${y}) rotate(${rot}) scale(${s} ${s * sy}) translate(${-w / 2} ${-w * h0w0})`); } }; };
+// ansikte ritat i kod (som figurerna): svarta ögon med glans, rosa kinder, leende; (x, y) i bildens egna px, k = bildens px → sakens
+const ritaAnsikte = (g, x, y, k, d = 55, kind = '#E9578F') => el('g', { transform: `scale(${k})` }, g).innerHTML =
+  [-1, 1].map(i => `<ellipse cx="${x + i * d}" cy="${y}" rx="17" ry="24" fill="#2a2224"/><circle cx="${x + i * d - 5}" cy="${y - 9}" r="6" fill="#fff"/>`
+    + `<circle cx="${x + i * (d + 38)}" cy="${y + 52}" r="24" fill="${kind}" opacity="0.5"/>`).join('')
+  + `<path d="M${x - 30} ${y + 48} Q${x} ${y + 82} ${x + 30} ${y + 48}" fill="none" stroke="#2a2224" stroke-width="9" stroke-linecap="round"/>`;
+// levande glassansikte (Sanna 2026-11-09: "happy faces on the icecream (animated in claude code)"): blinkar, glada ^ ^-ögon när den landar,
+// munnen öppnas när den hoppar, ögonen tittar lite åt sidan. Storleken följer d (ögonavståndet) i bildens px. Returnerar ritaren.
+const glassAnsikte = (g, x, y, k, d = 55, kind = '#D9436F') => { const a = el('g', { transform: `scale(${k})` }, g), e = d / 55;
+  return ({ blink = 0, glad = 0, oppen = 0, titt = 0, oo = 0, wink = false } = {}) => { const tx = 9 * e * titt, ry = 24 * e * Math.max(0.1, 1 - blink);
+    a.innerHTML = [-1, 1].map(i => { const ex = x + i * d + tx;
+      return (glad > 0.5 || (wink && i > 0) ? `<path d="M${ex - 18 * e} ${y + 4 * e} Q${ex} ${y - 18 * e} ${ex + 18 * e} ${y + 4 * e}" fill="none" stroke="#2a2224" stroke-width="${9 * e}" stroke-linecap="round"/>`
+        : `<ellipse cx="${ex}" cy="${y}" rx="${17 * e}" ry="${ry}" fill="#2a2224"/>` + (blink < 0.6 ? `<circle cx="${ex - 5 * e}" cy="${y - 9 * e * ry / (24 * e)}" r="${6 * e}" fill="#fff"/>` : ''))
+        + `<circle cx="${x + i * (d + 38 * e)}" cy="${y + 52 * e}" r="${24 * e}" fill="${kind}" opacity="0.5"/>`; }).join('')
+      + (oo > 0.05 ? `<ellipse cx="${x}" cy="${y + 62 * e}" rx="${(10 + 13 * oo) * e}" ry="${(12 + 22 * oo) * e}" fill="#6b2335" stroke="#2a2224" stroke-width="${7 * e}"/>`   // "oo"-mun
+        : oppen > 0.05 ? `<path d="M${x - 30 * e} ${y + 46 * e} Q${x} ${y + (60 + 50 * oppen) * e} ${x + 30 * e} ${y + 46 * e}Z" fill="#6b2335" stroke="#2a2224" stroke-width="${7 * e}" stroke-linejoin="round"/>`
+        + `<ellipse cx="${x}" cy="${y + (50 + 30 * oppen) * e}" rx="${13 * e}" ry="${8 * e * oppen}" fill="#F08AA8"/>`
+        : `<path d="M${x - 30 * e} ${y + 48 * e} Q${x} ${y + 82 * e} ${x + 30 * e} ${y + 48 * e}" fill="none" stroke="#2a2224" stroke-width="${9 * e}" stroke-linecap="round"/>`); }; };
+// glansiga glassar i kiosken och bilen (runda 3, Sanna 2026-11-09: "improve ice cream at kiosk and 3.25"): dansglassen i v1-rutorna, assets/rekvisita/glass-v2/gor-glans.py;
+// bara i 019 (005:s bilen.js orörd)
+Object.assign(bilen.GLASS, Object.fromEntries(['rosa', 'gul', 'gron', 'tva', 'tre'].map(t => [t, `${ROT}assets/rekvisita/glass-v2/cut/glass-glans-${t}.png`])));
+const glass2 = sak(bilen.GLASS.rosa, 70, 743 / 431);
+const flygGlass = sak(bilen.GLASS.rosa, 70, 743 / 431);
+defs.insertAdjacentHTML('beforeend', `<clipPath id="kulaklipp" clipPathUnits="userSpaceOnUse"><rect x="0" y="0" width="431" height="340"/></clipPath>`);
+const fallKula = el('g', {}, saker); bild(bilen.GLASS.rosa, fallKula, { width: 431, height: 743, 'clip-path': 'url(#kulaklipp)' });   // kulan ensam (som 005:s kiosk)
+const klisterGlass = sak(bilen.GLASS.rosa, 120, 743 / 431);
+const ballong = sak(`${RV2}ballong-rosa-v2.png`, 150, 1050 / 671);
+// ballongens ansikte lever (Sanna 2026-11-09 runda 2: "make ballon more face expressions blinking and oo on bouncing moln"): blinkar,
+// "oo"-mun när den studsar mot molnet (04b), ^ ^ när den fnissar (04), blinkar med ena ögat i slutet (15: "make balloon make a winky face")
+const ballAnsikte = glassAnsikte(ballong.g, 335, 320, 150 / 671, 58, '#E9578F');
+const BSTEG = [57.95, 58.55, 59.05, 59.55];   // ballongens steg upp i 04 ("upp, upp, upp")
+const ballUtt = s => { const bt = (s + 1.1) % 2.9, blink = bt < 0.16 ? Math.sin(Math.PI * bt / 0.16) : 0;
+  return { blink, oo: Math.max(bump(del(66.05, 67.05, s)), bump(del(67.25, 68.25, s))), glad: s > 59.8 && s < 60.5 ? 1 : 0, oppen: s > 57.7 && s < 61.2 ? 0.8 * Math.max(...BSTEG.map(t => bump(del(t, t + 0.4, s))), mjuk(del(60.2, 60.5, s))) : 0, wink: s > 172.3 && s < 173.0 }; };
+const BALL_ANS = s => -156.5 * s;   // ansiktets y över ballongens fot (skala s)
+// glassarna som dansar på rad i mellanspelet (Sanna 2026-11-09: "2.31 remove this scene and instead just dancing ice cream on a row", "create new icecream assets"):
+// fyra nya ur Google Flow med glans och en slät yta för ansiktet (glass-v2/gor-dans.py). [fil, bredd, höjd, ansiktets x, y, storlek] i bildens pixlar
+const GLASSRAD = [['glass-jordgubb', 690, 1191, 352, 269, 90], ['glass-hallon', 680, 1164, 345, 250, 88], ['glass-korsbar', 638, 1193, 326, 367, 83], ['glass-hjarta', 610, 1139, 309, 312, 84]]
+  .map(([n, w0, h0, fx, fy, d], j) => { const w = 400 * w0 / h0, g = sak(`${ROT}assets/rekvisita/glass-v2/cut/${n}.png`, w, h0 / w0); return { x: 235 + 302 * j, g, ansikte: glassAnsikte(g.g, fx, fy, w / w0, d) }; });
+const radSkugga = el('g', {}); saker.parentNode.insertBefore(radSkugga, saker);
+// pynt i bildrutan (utanför kameran): gnistor, strössel, varmt ljus, molnsvepet, kritirisen
+const gnistor = el('g', {}, L.overst);
+const STJ = r => `M0 ${-r * 2}L${r * 0.5} ${-r * 0.5}L${r * 2} 0L${r * 0.5} ${r * 0.5}L0 ${r * 2}L${-r * 0.5} ${r * 0.5}L${-r * 2} 0L${-r * 0.5} ${-r * 0.5}Z`;
+function gnista(lista, s = 0, farg = '#F6AAC8') {   // [x, y, r]; blinkar en i taget
+  gnistor.innerHTML = lista.map(([x, y, r = 10], i) => { const k = 0.55 + 0.45 * Math.sin(s * 5 + i * 1.9);
+    return `<g transform="translate(${x} ${y}) rotate(${(s * 25 + i * 40) % 90}) scale(${k.toFixed(3)})"><path d="${STJ(r)}" fill="${farg}" stroke="#fff" stroke-width="3"/></g>`; }).join('');
+}
+const hjartan = el('g', {}, L.overst);   // små rosa hjärtan som poppar fram runt Mille (skärmens px)
+const HJ = 'M0 8 C-14 -2 -14 -16 -6 -18 C-2 -19 0 -16 0 -13 C0 -16 2 -19 6 -18 C14 -16 14 -2 0 8Z';
+const hjartPop = (s, fodda, cx, cy) => { hjartan.innerHTML = fodda.map((t, i) => { const a = s - t; if (a < 0 || a > 1.4) return '';
+  const sida = i % 2 ? 1 : -1, x = cx + sida * (200 + 45 * (i % 3)), y = cy - 60 * (i % 3) - 70 * a, k = 2.2 * poppa(a) * (1 - mjuk(clamp((a - 1.0) / 0.4)));
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${sida * (12 + 6 * Math.sin(a * 6))}) scale(${k.toFixed(3)})"><path d="${HJ}" fill="#F06FA2" stroke="#fff" stroke-width="3"/></g>`; }).join(''); };
+const strossel = el('g', {}, L.overst);
+const STR = Array.from({ length: 46 }, (_, i) => ({ x: (i * 157) % W, v: 70 + (i * 37) % 60, f: ['#F28DB8', '#FFD45C', '#7CC7F0', '#9FD46E', '#fff'][i % 5], r: (i * 47) % 180, o: (i * 0.137) % 1 }));
+function strossla(s, k) {
+  strossel.innerHTML = k <= 0 ? '' : STR.map(p => { const y = ((s * p.v + p.o * (H + 60)) % (H + 60)) - 30, x = p.x + 18 * Math.sin(s * 1.3 + p.o * 9);
+    return `<rect x="-10" y="-3.5" width="20" height="7" rx="3.5" fill="${p.f}" stroke="#fff" stroke-width="1.5" opacity="${k}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(p.r + s * 90) % 360})"/>`; }).join('');
+}
+const varm = el('rect', { x: 0, y: 0, width: W, height: H, fill: '#FFC98A', opacity: 0, style: 'mix-blend-mode:multiply' }, L.overst);
+// molnsvepet (Sanna 2026-11-09: "i like the cloud transition, polish and improve it"): två lager rosa moln. Det bakre (ljusare,
+// mindre) drar förbi lite före och snabbare, det främre är en tät molnbank utan platt yta: kanterna och mitten är molnbilder.
+// Banken saktar in medan den täcker bilden (klippet sker mitt i), molnen gungar lite var för sig och puffar upp sig.
+const svep = el('g', {}, L.overst), svepBak = el('g', { opacity: 0.85 }, svep), svepFram = el('g', {}, svep);
+const SVEP_B = 1900;   // bankens bredd
+el('rect', { x: 260, y: -200, width: SVEP_B - 520, height: H + 400, fill: MOLNROSA }, svepFram);
+const svepMoln = [];
+const lagg = (g, typ, x, y, w, fas) => { const h = molnH(typ, w), mg = el('g', {}, g);
+  bild(`${ROSA}moln-rosa-${typ}.png`, mg, { x: -w / 2, y: -h / 2, width: w, height: h }); svepMoln.push({ mg, x, y, fas }); };
+[[0, -40], [60, 170], [-20, 390], [50, 600], [-10, 810]].forEach(([dx, y], i) => lagg(svepFram, ['stor', 'mellan', 'stor', 'lang', 'stor'][i], 260 + dx, y, 620, i));
+[[0, 40], [-60, 260], [20, 480], [-40, 700], [10, 900]].forEach(([dx, y], i) => lagg(svepFram, ['mellan', 'stor', 'lang', 'stor', 'mellan'][i], SVEP_B - 260 + dx, y, 620, i + 5));
+[[700, 120], [1150, 300], [820, 520], [1250, 700], [950, 860], [1000, 60]].forEach(([x, y], i) => lagg(svepFram, ['stor', 'mellan', 'stor', 'liten', 'mellan', 'lang'][i], x, y, 560, i + 10));
+[[0, 120], [300, 420], [80, 700], [520, 250], [380, 880]].forEach(([x, y], i) => lagg(svepBak, ['liten', 'mellan', 'liten', 'stor', 'mellan'][i], x, y, 360, i + 20));
+const SVEP = [33.0, 51.2, 83.45, 117.4, 128.4, 141.1];   // runda 7: kiosken till 123,0 (var 121,6), trolleriet längre   // platsbyten (sångtid): molnen täcker bilden här
+const SV = 1.0;   // halva svepet (s)
+// lodrätt svep (granskningen 2026-11-09 punkt 6: "1:50 underifrån eller ovanifrån"): när Mille faller ner i bilen kommer molnbanken
+// underifrån och drar uppåt; samma moln, banken liggande: tät rad längs över- och underkanten, fylld mellan
+const SVEP_LODRATT = [83.45], SVEP_HV = 1700, svepV = el('g', {}, svep), svepVBak = el('g', { opacity: 0.85 }, svep);
+el('rect', { x: -300, y: 260, width: W + 600, height: SVEP_HV - 520, fill: MOLNROSA }, svepV);
+[-60, 300, 660, 1020, 1380, 1740, 2000].forEach((x, i) => { lagg(svepV, ['stor', 'mellan', 'stor', 'lang', 'stor', 'mellan', 'stor'][i], x, 260 + [0, 50, -20, 40, -10, 30, 0][i], 620, i + 30);
+  lagg(svepV, ['mellan', 'stor', 'lang', 'stor', 'mellan', 'stor', 'mellan'][i], x + 120, SVEP_HV - 260 + [20, -40, 10, -30, 30, 0, -20][i], 620, i + 40); });
+[[200, 640], [760, 560], [1350, 700], [480, 1000], [1100, 1080], [1700, 920], [900, 820]].forEach(([x, y], i) => lagg(svepV, ['stor', 'mellan', 'stor', 'lang', 'stor', 'mellan', 'liten'][i], x, y, 560, i + 50));
+[[150, 0], [700, 380], [1300, 120], [1000, 700], [400, 900]].forEach(([x, y], i) => lagg(svepVBak, ['liten', 'mellan', 'liten', 'stor', 'mellan'][i], x, y, 360, i + 60));
+function molnsvep(s) {
+  const t0 = SVEP.find(a => s > a - SV && s < a + SV);
+  svep.style.display = t0 == null ? 'none' : '';
+  if (t0 == null) return;
+  // läget: in snabbt, långsamt genom mitten (täcker), ut snabbt; vid t0 täcker banken hela bilden
+  const k = del(t0 - SV, t0 + SV, s), u = 0.5 + 0.5 * Math.sign(k - 0.5) * Math.abs(2 * k - 1) ** 1.6;
+  const lodratt = SVEP_LODRATT.includes(t0);
+  [svepFram, svepBak].forEach(g => (g.style.display = lodratt ? 'none' : '')); [svepV, svepVBak].forEach(g => (g.style.display = lodratt ? '' : 'none'));
+  if (lodratt) { const mittY = (H - SVEP_HV) / 2;   // underifrån, uppåt
+    svepV.setAttribute('transform', `translate(0 ${u < 0.5 ? lerp(H - 60, mittY, u * 2) : lerp(mittY, -SVEP_HV - 60, u * 2 - 1)})`);
+    svepVBak.setAttribute('transform', `translate(0 ${lerp(H + 300, -1300, del(t0 - SV * 1.1, t0 + SV * 0.6, s))})`); }
+  const mittX = (W - SVEP_B) / 2;
+  svepFram.setAttribute('transform', `translate(${u < 0.5 ? lerp(W + 40, mittX, u * 2) : lerp(mittX, -SVEP_B - 40, u * 2 - 1)} 0)`);
+  svepBak.setAttribute('transform', `translate(${lerp(W + 500, -900, del(t0 - SV * 1.1, t0 + SV * 0.6, s))} 0)`);
+  svepMoln.forEach(({ mg, x, y, fas }) => { const p = 1 + 0.04 * Math.sin(s * 4 + fas * 1.7);
+    mg.setAttribute('transform', `translate(${x + 10 * Math.sin(s * 2 + fas)} ${y + 8 * Math.cos(s * 2.3 + fas)}) scale(${p})`); });
+}
+const susG = el('g', { style: 'display:none' }); L.figurer.insertBefore(susG, L.figurer.firstChild);   // molnen som susar förbi, bakom Mille (runda 4: förut framför kameran, över hennes huvud)
+const vipMoln = el('g', { style: 'display:none' }, L.overst); { const w = 1900, h = molnH('stor', w); bild(`${ROSA}moln-rosa-stor.png`, vipMoln, { x: -w / 2, y: -h / 2, width: w, height: h }); }
+const vip = s => { const k = del(71.1, 71.75, s); vipMoln.style.display = k > 0 && k < 1 ? '' : 'none'; vipMoln.setAttribute('transform', `translate(${W / 2 + 80} ${lerp(H + 600, -600, k)})`); };   // runda 4: ett rosa moln far upp förbi kameran mitt i svepet
+const susMoln = ['stor', 'mellan', 'stor'].map(typ => { const m = el('g', {}, susG), w = 760, h = molnH(typ, w); bild(`${ROSA}moln-rosa-${typ}.png`, m, { x: -w / 2, y: -h / 2, width: w, height: h, opacity: 0.95 }); return m; });
+const iris = el('path', { fill: '#000', 'fill-rule': 'evenodd' }, L.overst);
+const irisKant = el('path', { fill: 'none', stroke: '#fff8e0', 'stroke-linejoin': 'round' }, el('g', { filter: 'url(#boil)' }, L.overst));
+const IRIS = [170.4, 172.0, 174.0, 176.0], IRIS_R = 210;
+let BF = null;   // ballongens ansikte i slutet (skott 15)
+// klistermärken på orden i sista refrängen (Sanna 2026-11-09: "add the stickers when words are mentioned above mille"), som 005:s discot: vita skivor
+const klisterG = el('g', {}, L.overst);
+defs.insertAdjacentHTML('beforeend', `<filter id="ikonkant" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+  <filter id="dekalskugga" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>`);
+const KLISTER = [[146.3, `${ROT}assets/rekvisita/blomma-rosa/cut/blomma-rosa.png`, 599, 732], [148.4, `${RV2}ballong-rosa-v2.png`, 671, 1050],
+  [150.95, `${ROT}assets/rekvisita/rosa-bilen/v2/cut/rosa-bil-v2.png`, 1031, 653], [154.0, bilen.GLASS.rosa, 431, 743]], KL_XY = [[1015, 150], [1240, 150], [1015, 375], [1240, 375]], KL_R = 100,   // runda 6: 80 → 100 (förslag 5)
+  KL_TILT = [-5, 4, 4, -5];   // 2 × 2 till höger (Sanna 2026-11-09)
+function klister(s) {   // som 013:s dekaler: faller in 46 px på 0,18 s, fastnar på ordet (trycks ihop, vickar), gungar lugnt, gnistor när den fastnar
+  const R0 = KL_R, ut = 1 - mjuk(del(157.6, 158.0, s));
+  klisterG.innerHTML = ut < 0.01 ? '' : KLISTER.map(([t, fil, w0, h0], i) => { const q = s - t; if (q < -0.18) return '';
+    let dy = 0, rot = KL_TILT[i], sx = 1, sy = 1;
+    if (q < 0) { const k = 1 + q / 0.18; dy = -46 * (1 - k * k); rot += 10 * (1 - k); sx = sy = 1.15 - 0.15 * k; }
+    else { const e = Math.exp(-q * 9) * Math.cos(q * 28); sx = 1 + 0.12 * e; sy = 1 - 0.14 * e; rot += 5 * Math.exp(-q * 6) * Math.sin(q * 26) + 1.2 * Math.sin(Math.PI * fas(s) / 2 + i * 1.3); dy = 3 * Math.sin(Math.PI * fas(s) / 2 + i * 1.3); }
+    const sk = Math.min(1.3 * R0 / h0, 1.35 * R0 / w0), [x, y] = KL_XY[i];
+    const gn = q >= 0 && q < 0.5 ? [[-1, -1], [1, -0.6], [0.8, 1]].map(([a, b], j) => { const p = Math.sin(Math.PI * q / 0.5);
+      return `<path d="${STJ(9 * p)}" transform="translate(${x + a * (R0 + 22)} ${y + b * (R0 + 10)}) rotate(${j * 20})" fill="#F6AAC8" stroke="#fff" stroke-width="3"/>`; }).join('') : '';
+    return `<g transform="translate(${x} ${y + dy}) rotate(${rot.toFixed(2)}) scale(${ut.toFixed(3)}) translate(0 ${R0}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(0 ${-R0})">
+      <circle cx="-5" cy="9" r="${R0}" fill="#7a2048" opacity="0.28" filter="url(#dekalskugga)"/><circle r="${R0}" fill="#fff" filter="url(#ikonkant)"/><circle r="${R0 - 12}" fill="#FCE4EE"/>
+      <image href="${fil}" x="${-w0 * sk / 2}" y="${-h0 * sk / 2}" width="${w0 * sk}" height="${h0 * sk}"/></g>${gn}`; }).join('');
+}
+// rörelsesymbolen i discot (som 013:s och 005:s): en vit skiva uppe till höger som slås upp på varje sjungen rörelse
+const symG = el('g', {}, L.overst), SYM = [[128.8, 130.4, 'noter'], [130.4, 131.95, 'klappa'], [131.95, 134.05, 'gunga'], [134.05, 135.3, 'hoppa'],
+  [135.3, 136.6, 'klappa'], [136.6, 137.8, 'gunga'], [137.8, 139.0, 'hoppa'], [139.0, 141.0, 'noter']], SYMX = W - 120, SYMY = 120, SYMR = 74;
+const RO = '#C2507F', DYNA = '#F9C9DA';
+const tass = (x, y, rx, ry, rot = 0) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})"><ellipse rx="${rx}" ry="${ry}" fill="${RO}" stroke="#fff" stroke-width="5"/>`
+  + `<ellipse cy="${ry * 0.25}" rx="${rx * 0.45}" ry="${ry * 0.32}" fill="${DYNA}"/>` + [-0.5, 0, 0.5].map(k => `<circle cx="${k * rx * 0.9}" cy="${-ry * 0.42 + Math.abs(k) * ry * 0.12}" r="${rx * 0.17}" fill="${DYNA}"/>`).join('') + '</g>';
+const not = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" fill="${RO}" stroke="${RO}" stroke-width="7" stroke-linecap="round"><ellipse rx="14" ry="10" transform="rotate(-22)" stroke="none"/><path d="M12 -4V-64M12 -64Q16 -48 34 -42" fill="none"/></g>`;
+function symbolMotiv(typ, s) {
+  const n = Math.floor(fas(s)), p = fas(s) - n, q = p * BEAT, qn = q - BEAT;
+  if (typ === 'klappa') { const isar = q < 0.12 ? 0 : qn > -0.18 ? -qn / 0.18 : 1, gap = 8 + 30 * mjuk(isar); return tass(-gap - 14, 0, 20, 30, 12) + tass(gap + 14, 0, 20, 30, -12); }
+  if (typ === 'gunga') { const v = (n % 2 ? 1 : -1) * 18 * Math.cos(Math.PI * p);   // en liten figur som gungar från sida till sida
+    return `<path d="M-46 42H46" stroke="${RO}" stroke-width="6" stroke-linecap="round"/><g transform="rotate(${v.toFixed(1)} 0 40)"><ellipse cy="6" rx="27" ry="34" fill="${RO}" stroke="#fff" stroke-width="5"/><circle cx="-9" cy="-2" r="4" fill="#fff"/><circle cx="9" cy="-2" r="4" fill="#fff"/></g>`; }
+  if (typ === 'hoppa') { const f2 = n % 2 ? 1 - p : p, x = lerp(-48, 48, f2), y = 30 - 248 * f2 * (1 - f2);
+    return Array.from({ length: 9 }, (_, i) => { const g = i / 8; return `<circle cx="${lerp(-48, 48, g).toFixed(1)}" cy="${(30 - 248 * g * (1 - g)).toFixed(1)}" r="4.5" fill="#E59AB8"/>`; }).join('')
+      + `<path d="M-62 40H-34M34 40H62" stroke="${RO}" stroke-width="6" stroke-linecap="round"/><circle cx="${x.toFixed(1)}" cy="${(y - 12).toFixed(1)}" r="13" fill="${RO}" stroke="#fff" stroke-width="4"/>`; }
+  const g = Math.sin(Math.PI * fas(s)); return not(-22, 30 - 6 * g, 0.85) + not(26, 22 + 6 * g, 0.7);
+}
+function symbol(s) {
+  const r = SYM.find(([a, b]) => s >= a && s < b); if (!r) return; const [a, b, typ] = r;
+  const k = pop((s - a) / 0.6) * (s > b - 0.2 ? mjuk((b - s) / 0.2) : 1), rot = -5 + 4 * Math.sin(Math.PI * fas(s));
+  symG.innerHTML = `<g transform="translate(${SYMX} ${SYMY}) rotate(${rot.toFixed(2)}) scale(${k.toFixed(3)})"><circle cx="5" cy="9" r="${SYMR}" fill="#6a1a40" opacity="0.22"/>`
+    + `<circle r="${SYMR}" fill="#fff"/><circle r="${SYMR - 12}" fill="#FCE4EE"/><g transform="scale(1.1)">${symbolMotiv(typ, s)}</g></g>`;
+}
+
+// ---------- uppställningar ----------
+const DY = 735, DH = 440;   // större (Sanna 2026-11-09: "bigger animals on dance scene, maybe just 3 animals")   // discot: Mille, kaninen, golvet, storleken
+const GV = 735, BIL_H = 480, BIL_X = W / 3, FOT = 690, GB_FOT = { x: 1000, h: 720 }, GB_TOPP = 520;
+function visa(...namn) { for (const k in SET) SET[k].style.display = namn.includes(k) ? '' : 'none'; kioskFig.style.display = namn.includes('kiosk') ? '' : 'none'; }
+function nollstall() {
+  [...saker.children].forEach(c => (c.style.display = 'none'));
+  bil.pose({ synlig: false }); bilSkugga.style.display = 'none'; bilTom.pose({ synlig: false }); mus.pose({ synlig: false }); kanin.pose({ synlig: false }); fia.pose({ synlig: false });
+  moln([]); gnista([]); strossla(0, 0); streck.fram.style.display = 'none';
+  [...blomG.children].forEach(c => (c.style.display = 'none')); kantG.style.display = ''; BF = null; hjartan.innerHTML = ''; radSkugga.innerHTML = ''; radNoter.innerHTML = ''; skylt.style.display = 'none'; dansSkugga.innerHTML = ''; brak.innerHTML = ''; stralar.style.display = 'none'; susG.style.display = 'none'; klisterG.innerHTML = ''; symG.innerHTML = ''; pol.style.display = 'none'; marken.style.display = ''; fjarranBerg.style.display = 'none'; himmelBerg.style.display = 'none'; djur.forEach(f => f.pose({ synlig: false })); dansMus.pose({ synlig: false }); varm.setAttribute('opacity', 0);
+  kit.kamera(W / 2, H / 2, 1);
+}
+function bergTopp() { visa('berg'); marken.style.display = 'none'; berget.setAttribute('transform', `translate(695 ${GB_TOPP}) translate(${-GBERG.topp[0]} ${-GBERG.topp[1]})`); }
+function vag(dist) { visa('vag'); streck.rulla(dist); streck.fram.style.display = ''; vagkant(dist); }
+function disco(s) { visa('disco'); ljus.rita(s); ljus.fade(1); }
+const gung = (s, amp = 2.5) => -amp * (1 - Math.cos(Math.PI * fas(s))) / 2;      // bilen lyfter sig mjukt varannat slag
+const bilSkugga = el('ellipse', { fill: '#000', opacity: 0.12 }, L.figurer); L.figurer.insertBefore(bilSkugga, bil.g);
+const PUFF = Array.from({ length: 160 }, (_, i) => BEAT0 + 4 * BEAT * i);
+const iBil = (s, p = {}) => { const x = p.x ?? BIL_X, y = p.y ?? GV, h = p.h ?? BIL_H;
+  bilSkugga.style.display = ''; Object.entries({ cx: x + 0.02 * h, cy: y - 0.012 * h, rx: 0.5 * h, ry: 0.045 * h }).forEach(([k, v]) => bilSkugga.setAttribute(k, v));
+  bil.pose({ x: p.x ?? BIL_X, y: (p.y ?? GV) + gung(s) + (p.dy ?? 0), h: p.h ?? BIL_H, sx: p.sx, sy: p.sy, tilt: (p.tilt ?? -1) + 0.8 * Math.sin(Math.PI * fas(s) / 2),
+  dist: p.dist ?? V * s, lyft: p.lyft, rot: p.rot, humor: p.humor || 'glad', titt: p.titt ?? 0.4, tittY: p.tittY,
+  arm_r: p.arm_r ?? 'kant', arm_l: p.arm_l ?? 'kant', m: p.m, mums: p.mums, kropp: p.kropp, fram: p.fram, glass: p.glass });
+  if (p.dist == null || p.puffa) bil.puffa(s, PUFF); };
+const narMus = (zoom = 1.7) => { const [x, y] = bil.musPunkt([512, 560]); kit.kamera(x, y + 40, zoom); };
+const musPa = p => mus.pose({ h: 260, humor: 'glad', ...p });
+// lugnt tuggande i takt (Sanna 2026-11-09: "the mouse mouth flickering 0.49"): bilen.js mums växlar munnen var 0,26 s, för fort
+const tugg = s => ({ humor: 'mumsar', m: 0.3 + 0.2 * Math.sin(2 * Math.PI * s / (2 * BEAT)) });
+// Storlek i världen (art direction v2, Sanna 2026-11-09 "make the characters the same size"): kroppen, utan öronen, lika hög.
+// Mätt i ../_test/: kaninen på h × 1,03 har Milles kroppshöjd på h, och Mille i bilen är lika stor som Mille på h = 0,777 × bilens h.
+const KANIN_K = 0.92, I_BIL = 0.777;   // Lova: kroppen lika hög som Milles (inga långa öron i bboxen)
+   // kaninen lite större (Sanna 2026-11-09: "make bunny a bit bigger"; lika kropp var 1,03)
+// kaninen använder sin egen v2-rigg fullt ut: pose (POSER: hurra, lyssnar, sitter, ner, pekar …) och rörelser (klappa, dansa)
+const kaninPa = p => { const P = p.pose ? { ...kanin.R.POSER[p.pose], ...(p.pose2 || {}) } : p.pose2;
+  kanin.pose({ humor: 'glad', ...p, pose2: P, s: (p.h ?? 260) * KANIN_K / (kanin.F.bbox[3] - kanin.F.bbox[1]) }); };   // v2.figur läser s, inte h
+// hopp längs en bana: punkter p0 … pn, hopp i från p[i] till p[i+1] på tider[i] (d s i luften). → { x, y, ben, sx, sy }
+function bana(s, punkter, tider, h = 70, d = 0.42) {
+  let i = 0; while (i < tider.length && s >= tider[i] + d) i++;
+  const [ax, ay] = punkter[i], [bx, by] = punkter[Math.min(i + 1, punkter.length - 1)];
+  if (i >= tider.length) return { x: ax, y: ay, ben: [0, 0], sx: 1, sy: 1 };
+  const k = del(tider[i], tider[i] + d, s), hp = kit.hopp(s, tider[i], tider[i] + d, h + Math.max(0, ay - by) * 0.6);
+  const prev = i > 0 ? kit.hopp(s, tider[i - 1], tider[i - 1] + d, h) : null;   // landningens tryck från förra hoppet
+  const sy = s < tider[i] ? (prev && s > tider[i - 1] + d ? prev.sy : hp.sy) : hp.sy;
+  return { x: lerp(ax, bx, mjuk(k)), y: lerp(ay, by, k) + hp.y, ben: [18 * hp.ben, 18 * hp.ben], sx: 2 - sy, sy };
+}
+const hopp1 = (s, tider, h = 40, d = 0.36) => tider.reduce((a, t0) => a + kit.hopp(s, t0, t0 + d, h).y, 0);   // hopp på stället, y
+
+// ---------- skotten (sångtid ur ../rader.txt, tagning 6) ----------
+// Platsbyten: molnsvepet bara när platsen byts helt (väg → glassberg → väg, himmel → väg, kiosk → glassberg, → disco, → vägen igen);
+// raka klipp inom samma värld (vägen → himlen efter ballongen, ballongen → molnhoppen, vägen → kiosken).
+// körning(nycklar): sträckan bilen kört vid sångtid s, ur farten [[tid, px/s], …] (linjärt mellan nycklarna, sträckan 0 vid första nyckeln)
+const korning = nycklar => s => {
+  let d = 0;
+  for (let i = 0; i < nycklar.length - 1; i++) { const [a, va] = nycklar[i], [b, vb] = nycklar[i + 1]; if (s <= a) break;
+    const e = Math.min(s, b), ve = va + (vb - va) * (e - a) / (b - a); d += (va + ve) / 2 * (e - a); }
+  const [l, vl] = nycklar.at(-1), [f, vf] = nycklar[0];
+  return d + (s > l ? vl * (s - l) : 0) - (s < f ? vf * (f - s) : 0);
+};
+const fartNu = (D, s) => (D(s + 0.05) - D(s - 0.05)) / 0.1;
+const BL_K = 560 / 458;   // blomma-rosa.png, höjd/bredd
+const blomG = el('g', {}); L.figurer.insertBefore(blomG, bilSkugga);   // blommorna vid vägen bakom bilen
+const BLOMFILER = ['rosa', 'cerise', 'ljusrosa', 'korall'].map(n => [`${ROT}assets/rekvisita/blomma-rosa/cut/blomma-${n}.png`, BL_K]);   // fyra rosa sorter (omfärgade ur blomma-rosa.png) så att blommorna syns mot den rosa väggen
+const blommor = Array.from({ length: 34 }, (_, i) => sak(BLOMFILER[i % BLOMFILER.length][0], 120, BLOMFILER[i % BLOMFILER.length][1], blomG));
+// vägsaker som kommer in från höger när bilen kör: [världens x, fot, bredd] → skärmens x = världens x − sträckan
+const vid = (D, t, x) => x + D(t);   // världens x för en sak som ska stå på skärmens x vid sångtid t
+// intro och blomversen: hon kör och vinkar genom förspelet, saktar in och stannar vid första blomman ("titta här"), rullar sedan sakta vidare
+const startBlomma = sak(BLOMMA, 150, BL_K, blomG);   // blomman vid vägen som filmen börjar i (dess gula mitt = den ritade blommans)
+const FRAMBL = Array.from({ length: 10 }, (_, i) => ({ i, s: sak(BLOMFILER[i % 4][0], 120, BL_K) }));   // förgrundsblommor i stället för gräs (03)
+const D1 = korning([[0, V], [17.0, V], [19.8, 0], [24.9, 0], [26.1, 0.6 * V]]);
+// "Rosa blommor överallt" (Sanna 2026-11-09: "many more flowers in the first scene"): två blommor på orden, sedan poppar blommor upp
+// längs båda vägkanterna, en var 0,13 s, tills bilden är full; [tid, världens x, fot, bredd]
+const BLOM = [[19.8, 1000, 585, 150], [26.1, 1250, 585, 130], [27.1, 1300, 800, 140],
+  ...Array.from({ length: 26 }, (_, i) => { const t = 28.3 + 0.11 * i, bak = i % 2 === 0, x = 70 + ((i * 487) % 1240);
+    return [t, x, bak ? 578 + (i * 7) % 22 : 845 + (i * 11) % 25, bak ? 95 + (i * 13) % 35 : 130 + (i * 17) % 40]; })]
+  .map(([t, x, y, w]) => [t, vid(D1, t, x), y, w]);
+const D_BALL = korning([[51.2, V], [52.3, V], [53.8, 0]]), BALL_X = vid(D_BALL, 53.8, 1000);   // ballongen vid vägkanten: hon stannar vid den
+// vers 3: djuren vid vägen; bilen kör in, stannar ("tut, tut"), kör på "nu kör vi" och djuren vinkar när hon kör förbi
+const D3 = korning([[94.5, 0], [95.5, V]]);
+const DJUR = [['lammet-ludde', 960, 200], ['bjornen-bulle', vid(D3, 106.0, 1150), 230], ['igelkotten-igge', vid(D3, 107.6, 1150), 150]];
+// sista refrängen: hon kör förbi allt hon sjunger om; glassberget långt bort (rör sig långsammare), blommorna, ballongen
+const D5 = korning([[141.1, V], [158.4, V], [160.9, 0]]);
+const F_BERG = 145.2, F_BLOM = [[146.3, 1000, 585, 140], [146.7, 1180, 805, 130], [147.2, 1300, 585, 120], ...Array.from({ length: 12 }, (_, i) => [146.4 + 0.14 * i, 760 + ((i * 331) % 600), i % 2 ? 795 : 582, i % 2 ? 125 : 105])].map(([t, x, y, w]) => [t, vid(D5, t, x), y, w]), F_BALL = vid(D5, 148.6, 980);
+const HIMMEL = [['mellan', 280, 640, 300], ['liten', 540, 500, 230], ['mellan', 790, 380, 250], ['stor', 1060, 270, 360]];   // molnstegen i rosa himlen
+const BLOMKULLE = Array.from({ length: 10 }, (_, i) => 500 + 330 * i + 90 * Math.sin(i * 2.7));   // blommorna vid kullvägen (världens x)
+const djur = DJUR.map(([n, , h]) => { const f = v2.figur(n, L.figurer, { h, ben: true }); L.figurer.insertBefore(f.g, bilSkugga); return f; });
+// Mille i discot som en vanlig v2-figur (som lammet och Lova), så att hon kan använda riggens klapp: tassarna möts framför bröstet (granskningen 2026-11-09 punkt 10)
+const dansMus = v2.figur('musen-mille', L.figurer, { h: DH, ben: true });
+[dansMus, kanin].forEach(f => f.fig.querySelectorAll('[class^="arm-"]').forEach(e => (e.style.filter = 'drop-shadow(0 7px 5px rgba(70, 35, 50, 0.5))')));   // tassar i kroppens färg: en skugga under armarna så att klappen syns (Mille, Lova)   // grå tassar mot grå mage: en skugga under armarna så att klappen syns
+// skylten vid vägen (Sanna 2026-11-09: "a bit sign with glass this way, but just arrow and ice cream beside the road 2:05"): glass och en pil åt höger
+const SKYLT_X = vid(D3, 100.1, 1040), skylt = el('g', { style: 'display:none' }, L.figurer); L.figurer.insertBefore(skylt, bilSkugga);
+bild(`${ROT}assets/rekvisita/skylt-glass/cut/skylt-glass.png`, skylt, { x: -150, y: -260, width: 300, height: 300 * 639 / 736 });   // ur Google Flow (assets/rekvisita/skylt-glass/)
+skylt.insertAdjacentHTML('afterbegin', '<ellipse cx="0" cy="0" rx="60" ry="9" fill="#000" opacity="0.1"/>');
+const vinkTass = (sida, s) => { const a = (116 + 16 * Math.sin(Math.PI * fas(s))) * Math.PI / 180, d = sida === 'l' ? -1 : 1; return [512 + d * (182 + 400 * Math.sin(a)), 560 + 400 * Math.cos(a)]; };   // djurens vinkning i takt: tassen högt och utanför kroppen, armen bakom (v2.js pekar armen mot punkten)
+const vinkande = s => 140 + 15 * Math.sin(Math.PI * fas(s));
+const SKOTT = [
+  ['02', -FORSPEL, s => {   // innan sången: kritan (verktyg/kritan-ritar.js) ritar konturen och detaljerna, väntar och svajar; på "En blomma!" fylls bilden i inifrån, gnistor, kritan flyger ut
+    visa('papper');
+    const k = ritfart((s - RT.rit[0]) / (RT.rit[1] - RT.rit[0])), f = clamp((s - RT.svar) / 0.7);
+    const R = ritBana([BKONTUR.d, ...BDETALJ], s < RT.rit[0] ? 0 : k, { vikt: BVIKT, vila: BVILA, t: s,
+      attr: `fill="none" stroke="${BLINJE}" stroke-width="${(KRITAN.BRED * DK / BSK).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" opacity="${linjeOpacitet(f).toFixed(3)}"` });
+    ritBild.innerHTML = (f > 0 ? fyllMask('bfyll', BKONTUR.mitt[0], BKONTUR.mitt[1], 470, f) + `<image href="${BLOMMA}" width="599" height="732" clip-path="url(#bfyll)"/>` : '') + (f < 1 ? R.html : '');
+    const nar = mjuk(del(RT.rit[0], RT.rit[0] + 2, s)), kryp = mjuk(del(RT.vanta[1], RT.svar, s)), zoom = 1 + 0.04 * nar + 0.08 * kryp;   // lite närmare medan den ritar, kryper in i pausen (+12 %)
+    const kr = kritaFas(s, RT, { start: tillScen(R.start), spets: tillScen(R.spets), slut: tillScen(R.slut), vanta: [W * 0.81, H * 0.3], s: KRITAN.SKALA_PAPPER * DK });
+    kritaG.innerHTML = kr ? kritaBild(kr.x, kr.y, kr) : '';
+    const h = kit.hopp(s, RT.svar, RT.svar + 0.6, 30, 0.15, 0.25), gung = mjuk(del(RT.svar + 0.7, RT.svar + 1.1, s)), luta = 2 * gung * Math.sin(Math.PI * (s - RT.svar) / 0.6);
+    ritad.setAttribute('transform', `translate(${RFOT[0]} ${RFOT[1] + h.y}) rotate(${luta.toFixed(2)}) scale(${h.sx.toFixed(4)} ${h.sy.toFixed(4)}) translate(${-RFOT[0]} ${-RFOT[1]})`);
+    bGnistor.innerHTML = window.gnistor(BMITT[0], BMITT[1] + 30, 240, s - RT.svar);
+    kit.kamera(W / 2, lerp(H / 2, RM.y + 0.45 * RM.height, nar), zoom, true);
+  }],
+  ['02b', 0, s => {   // sången börjar: kameran åker in i blommans gula mitt tills bilden är gul (Sanna 2026-11-09: "improve transition from drawing to first scene")
+    visa('papper'); bGnistor.innerHTML = ''; kritaG.innerHTML = ''; ritBild.innerHTML = `<image href="${BLOMMA}" width="599" height="732"/>`;
+    kit.kamera(W / 2, lerp(H / 2, RM.y + 0.418 * RM.height, mjuk(del(0, 1.2, s))), 9 ** inUt(del(0.1, 1.6, s)), true);   // runda 6 (Sanna 2026-11-09: förslag 4): 9 i stället för 16, så att den gula mitten aldrig fyller hela bilden platt
+  }],
+  ['03', 1.6, s => {   // förspelet: Mille kör längs vägen och vinkar; "titta här" – hon ser blomman och pekar; blommorna kommer in när hon rullar vidare
+    const d = D1(s); vag(d); kantG.style.display = 'none'; streck.fram.style.display = 'none';   // inga träd, inga moln, inget gräs (Sanna 2026-11-09)
+    const sbx = vid(D1, 1.6, 1010) - d; startBlomma.pa(sbx, 585, 1.25);
+    const z = inUt(del(1.6, 3.2, s)), cz = mjuk(del(1.6, 3.0, s)); kit.kamera(lerp(sbx, W / 2, cz), lerp(585 - 1.25 * 150 * BL_K * 0.582, H / 2, cz), 12 ** (1 - z), true);   // runda 6: från 12 (var 44) och fortare ut, ingen platt gul bild   // ut ur blommans gula mitt
+    FRAMBL.forEach(({ i, s: b }) => { const x = ((i * 175 + 60 - 1.25 * d) % 1750 + 1750) % 1750 - 180; b.pa(x, 815 + 12 * (i % 3), 1 + 0.12 * (i % 3), 5 * Math.sin(s * 1.8 + i)); });
+    // närbild på första blomman med gnistor på "En rosa blomma (Åh, åh!)" (Sanna 2026-11-09, granskningen punkt 2); den skuttar på "åh, åh"
+    const nb = inUt(del(22.5, 23.3, s)) * (1 - inUt(del(25.2, 25.9, s))), skutt = bump(del(24.45, 24.8, s)) + bump(del(24.9, 25.25, s));
+    BLOM.forEach(([t, wx, y, w], i) => blommor[i].pa(wx - d, y + 4 * Math.sin(s * 2 + i) - (i ? 0 : 14 * skutt), w / 120 * (i < 3 ? 1 : pop((s - t) / 0.7)) * (i ? 1 : 1 + 0.05 * skutt), 4 * Math.sin(s * 1.6 + i) * (i ? 1 : 1 + 1.5 * nb)));
+    if (nb > 0) kit.kamera(lerp(W / 2, BLOM[0][1] - d, nb), lerp(H / 2, 470, nb), lerp(1, 2.5, nb), true);
+    if (nb > 0.6) gnista([[W / 2 - 300, 170, 22], [W / 2 + 290, 210, 18], [W / 2 - 280, 560, 16], [W / 2 + 300, 540, 18], [W / 2 + 30, 90, 14], [W / 2 - 110, 680, 13]], s);
+    const vink = s < 14.0, pek = (s > 18.8 && s < 21.2) || (s > 22.9 && s < 25.0) || (s > 25.9 && s < 30.3), hu = s > 30.4 && s < 33.0;
+    iBil(s, { dist: d, puffa: fartNu(D1, s) > 20, arm_r: hu ? 150 : vink ? vinkande(s) : pek ? 125 : 'kant', arm_l: hu ? 150 : 'kant',
+      humor: s > 22.9 && s < 24.4 ? 'kawaii' : s > 24.4 && s < 25.4 ? 'njuter' : s > 18.8 && s < 19.4 ? 'forvanad' : s > 21.2 && s < 22.8 ? 'nyfiken' : s > 8.6 && s < 10.8 ? 'kawaii' : 'jublar', titt: pek ? 1 : 0, dy: hopp1(s, [14.24, 14.84, 15.44, 30.57, 31.8, 32.4], 18, 0.3) });
+    // runda 4 (variation 0:28–0:46): halvnära när Fia kommer, nära på Milles ansikte medan Fia flyger runt (kawaii), ut när Fia flyger iväg,
+    // halvnära igen på "rosa, rosa, rosa" (hon skuttar på varje "rosa"), helbild på "vilken fin färg"
+    if (s > 4.0 && nb === 0) { const [fx, fy] = bil.musPunkt([512, 420]), halv = mjuk(del(4.2, 5.0, s)) * (1 - mjuk(del(7.8, 8.6, s))) + mjuk(del(13.9, 14.5, s)) * (1 - mjuk(del(16.0, 16.8, s))), nara = mjuk(del(7.8, 8.6, s)) * (1 - mjuk(del(10.8, 11.6, s)));
+      let cx = lerp(W / 2, fx, halv), cy = lerp(H / 2, fy + 60, halv), cz = lerp(1, 1.35, halv); cx = lerp(cx, fx, nara); cy = lerp(cy, fy + 15, nara); cz = lerp(cz, 1.85, nara);
+      if (cz > 1.001) kit.kamera(cx, cy, cz); }
+    if (s > 29.6) gnista([[300, 150], [880, 160], [1150, 330, 7], [640, 420, 7]], s);
+    if (s > FIA03[0] && s < FIA03[3]) { const [x, y, z] = fia03(s), [x0, y0] = fia03(s - 0.15), [x1, y1] = fia03(s + 0.15), dx = x1 - x0, dy = y1 - y0;   // Fia flyger in, två varv runt bilen och iväg
+      const bak = z < 0, gupp = -7 * Math.sin(2 * Math.PI * 3 * s - 0.6);   // lyfter lite på varje vingslag (flaxas takt, tre slag i sekunden)
+      if (bak ? fia.g.nextSibling !== bil.g : bil.g.nextSibling !== fia.g) L.figurer.insertBefore(fia.g, bak ? bil.g : bil.g.nextSibling);   // bakom bilen på bortre sidan (byter vid sidorna, fritt från Mille)
+      fia.pose({ x, y: y + gupp, k: 0.93 + 0.07 * z, opacity: 1 - 0.12 * Math.max(0, -z), tilt: clamp(dx / 10, -12, 12), synlig: true, humor: 'glad',   // lite mindre och mjukare bakom
+        titt: clamp(dx / 40, -1, 1), tittY: clamp(dy / 40, -1, 1), blink: 0, rorelse: ['flaxa', s] }); }
+  }],
+  ['06', 33.0, s => {   // refräng 1, utsikten: nära hennes ansikte, ut till henne på toppen, ut till landskapet av glassberg ("som ett glassberg"); hoppar i mellanspelet
+    refrang1(s);
+  }],
+  ['04', 51.2, s => {   // "titta där!": hon kör, ser ballongen vid vägkanten och stannar; "den flyger upp", ett steg per "upp", ut ur bilden
+    const d = D_BALL(s); vag(d);
+    const by = 560 - 160 * mjuk(del(56.3, 57.5, s)) - BSTEG.reduce((a, t) => a + 90 * mjuk(del(t, t + 0.3, s)), 0) - 500 * mjuk(del(60.2, 61.1, s));
+    const bx = BALL_X - d + 30 * Math.sin(s * 1.3), fniss = bump(del(59.7, 60.5, s)) * Math.sin(s * 30);   // fnissar när kameran är nära
+    // runda 4 ("improve animation 1.28"): tryck före varje steg, sträck på väg upp, gungar efter när den stannar; sträck i sista farten ut
+    const str = BSTEG.reduce((a, t) => a - 0.07 * bump(del(t - 0.16, t + 0.02, s)) + 0.13 * bump(del(t, t + 0.3, s)) - 0.06 * bump(del(t + 0.28, t + 0.55, s)), 0) + 0.16 * bump(del(60.15, 61.1, s));
+    const efter = BSTEG.reduce((a, t, i) => a + (i % 2 ? 7 : -7) * bump(del(t + 0.15, t + 0.75, s)), 0);
+    ballong.pa(bx, by + 8 * Math.sin(s * 2.4), 1, 6 * Math.sin(s * 1.7) + 6 * fniss + efter, 1 + str - 0.04 * Math.abs(fniss));
+    const pek = s > 51.7 && s < 54.0;
+    iBil(s, { dist: d, puffa: s < 53.8, arm_r: pek ? 125 : s > 54.0 ? 135 + 10 * Math.sin(s * 3) : 'kant', humor: s > 54.0 && s < 56.3 ? 'kawaii' : s > 56.3 ? 'jublar' : 'nyfiken',
+      titt: clamp((bx - BIL_X) / 400, -1, 1), tittY: s > 56.3 ? -1 : -0.3 });
+    // Sanna 2026-11-09: "1.27 zoom in to balloon face", "more smooth crop on ballon": längre inzoomning, kameran följer en mjuk linje (inte stegen)
+    const zb = mjuk(del(57.9, 59.9, s)), byM = 560 - 160 * mjuk(del(56.3, 57.5, s)) - 360 * inUt(del(57.7, 60.1, s)) - 500 * mjuk(del(60.2, 61.1, s));
+    if (zb > 0) kit.kamera(lerp(W / 2, bx, zb), lerp(H / 2, byM + BALL_ANS(1), zb), lerp(1, 2.3, zb), true);
+  }],
+  ['04b', 61.1, s => {   // klipp upp i rosa himlen: ballongen stiger, "ett rosa moln" glider in, ballongen puffar mjukt mot molnet; "hej då, ballong"
+    visa('himmel');
+    const studs = bump(del(66.5, 67.0, s)) + bump(del(67.7, 68.2, s)), cx = lerp(1800, 760, mjuk(del(62.9, 64.1, s)));
+    moln([['stor', cx, 200 + 6 * Math.sin(s * 1.3) + 8 * studs, 440, true, 1 - 0.1 * studs], ['liten', 250 - 6 * (s - 61.1), 560, 170], ['mellan', 1250 - 5 * (s - 61.1), 620, 220], ['liten', 120 + 4 * (s - 61.1), 130, 140]]);
+    const ut = mjuk(del(68.3, 71.4, s));   // runda 4: ballongen svävar iväg uppåt och blir mindre men stannar i bild till klippet (förut tom himmel 1:35–1:37)
+    const bx = lerp(700 + 20 * Math.sin(s * 1.3), 1150, ut), by = lerp(lerp(1100, 600, mjuk(del(61.1, 63.2, s))) - 45 * bump(del(66.2, 67.0, s)) - 45 * bump(del(67.4, 68.2, s)), 330, ut);
+    ballong.pa(bx, by + 6 * Math.sin(s * 2.4), lerp(1.15, 0.7, ut), 6 * Math.sin(s * 1.7) + 10 * ut);
+    if (s > 65.2) gnista([[cx - 300, 120], [cx + 290, 170, 8], [cx + 200, 40, 7]], s, '#fff');
+    const pan = del(70.6, 71.4, s) ** 2;   // runda 4 ("1.38 better transition where camera span and find mouse"): kameran sveper neråt genom himlen
+    if (pan > 0) kit.kamera(W / 2, H / 2 + 560 * pan, 1, true);
+  }],
+  ['06f', 71.4, s => {   // refräng 2: Mille hoppar uppför molnen, ett per "rosa"; ett glassberg stiger upp bland molnen och hon hoppar upp på det på "som ett glassberg"
+    visa('himmel');   // (Sanna 2026-11-09: "millie jumps to glassberg when glassberg sings"); "upp bland molnen" flyger hon upp till ett moln, kliver av och faller ner i bilen
+    // granskningen 2026-11-09 (punkt 4–6): sats, sträck och tryck i hoppen, molnen trycks ner när hon landar, kameran närmare; fallet ner och svepet underifrån
+    const SMA = [74.05], tryck = puls(s, SMA.map(x => x + 0.36), 0.25), TOPP = [1360, 318], HOPP = [72.03, 73.13, 75.0], LUFT = 0.5;
+    const bk = mjuk(del(73.8, 74.9, s)); himmelBerg.style.display = bk > 0 ? '' : 'none'; himmelBerg.setAttribute('transform', `translate(${TOPP[0]} ${300 + 560 * (1 - bk)}) scale(0.3) translate(${-GBERG.topp[0]} ${-GBERG.topp[1]})`);
+    const landa = i => bump(del(HOPP[i - 2] + LUFT, HOPP[i - 2] + LUFT + 0.4, s));   // molnet i trycks ner när hon landar på det
+    const lista = HIMMEL.map(([typ, x, y, w], i) => { const l = i > 1 ? landa(i) : 0; return [typ, x, y + 6 * Math.sin(s * 1.3 + i) + 16 * l + (i === 3 ? 10 * tryck : 0), w, true, 1 - 0.14 * l - (i === 3 ? 0.12 * tryck : 0)]; });
+    // molnet högst upp som hon flyger upp till, kliver av från (86,4–87,2)
+    const YT = TOPP[1] - 620, MT = ['mellan', 300], mtH = molnH(MT[0], MT[1]), mtX = lerp(TOPP[0] + 900, TOPP[0] + 10, mjuk(del(77.1, 78.0, s))), mtL = bump(del(78.04, 78.44, s)) + 0.8 * bump(del(81.0, 81.35, s));
+    moln([...lista, ['liten', 120 - 6 * (s - 71.4), 160, 150], ['liten', 1300 - 5 * (s - 71.4), 460, 130], ['mellan', 700 + 4 * (s - 71.4), -120, 200],
+      ...(s > 77.1 ? [[MT[0], mtX, YT + 0.36 * mtH + 14 * mtL + 5 * Math.sin(s * 1.4), MT[1], true, 1 - 0.14 * mtL]] : [])]);
+    const steg = HIMMEL.map(([typ, x, y, w]) => pa(x, y, typ, w)), PKT = [...steg.slice(1), TOPP], b = bana(s, PKT, HOPP, 70, LUFT), uppe = s > 73.65, paBerg = s > 75.5;
+    const iLuft = HOPP.some(a => s >= a && s <= a + LUFT), sats = HOPP.some(a => s > a - 0.14 && s < a), mer = k => 1 + (k - 1) * 1.7;   // tydligare tryck och sträck än kit.hopp
+    // upp (84,76–86,4) till molnet, står (landar med tryck), sats 87,0, kliver av 87,15, faller från 87,4 (armarna upp) ner genom molnen
+    const fk = del(76.4, 78.04, s), FALL = 81.0, fq = Math.max(0, s - FALL - 0.3);
+    const flyg = s < 78.04 ? -620 * (1 - (1 - fk) ** 2) + 10 * Math.sin(s * 3) * fk : s < FALL ? -620 : -620 - 4 * 80 * clamp((s - FALL) / 0.6) * (1 - clamp((s - FALL) / 0.6)) + 330 * fq ** 1.7;
+    const top = s > 76.4, h1 = kit.hopp(s, FALL, FALL + 0.3, 0, 0.16, 0), h2 = kit.hopp(s, 78.03, 78.04, 0, 0, 0.3);   // sats före avkliv, tryck när hon når molnet
+    const y = !uppe || (s > 75.0 && !paBerg) ? b.y : top ? TOPP[1] + flyg : paBerg ? TOPP[1] : steg[3][1] + 10 * tryck + hopp1(s, SMA, 35, 0.34);
+    const x = uppe && s < 75.0 ? steg[3][0] : top ? TOPP[0] + 60 * del(FALL, FALL + 1.2, s) : b.x;
+    const faller = s > FALL + 0.3, pek = s > 74.1 && s < 75.0, armar = iLuft || faller || (s > 76.4 && s < 78.04) ? 165 : sats ? 110 : (s > 73.1 && s < 74.1) || s > 75.0 ? 155 : 135;
+    const dingla = top ? (faller ? 22 : 12) * Math.sin(s * (faller ? 11 : 6)) : 0;
+    const [sx, sy] = top ? [mer(h1.sx) * mer(h2.sx), mer(h1.sy) * mer(h2.sy)] : [mer(b.sx), mer(b.sy)];
+    musPa({ x, y, h: 260, sx, sy, tilt: faller ? 6 * Math.sin(s * 4) : 0, humor: pek ? 'forvanad' : s > 78.4 && s < 80.9 ? 'kawaii' : 'jublar', m: faller ? 0.9 : undefined, arm_r: pek ? 125 : armar, arm_l: pek ? 100 : armar,
+      ben: top ? [dingla, -dingla] : b.ben, titt: pek ? 1 : uppe ? 0 : 0.8, tittY: faller ? 0.6 : 0 });
+    // kameran närmare och efter henne (granskningen punkt 5): x med 0,25 s släp, höjden på molnen hon står på (inte hoppen)
+    const lag = bana(s - 0.25, PKT, HOPP, 70, LUFT), golv = xx => { for (let i = 1; i < PKT.length; i++) if (xx <= PKT[i][0] || i === PKT.length - 1) return lerp(PKT[i - 1][1], PKT[i][1], clamp((xx - PKT[i - 1][0]) / (PKT[i][0] - PKT[i - 1][0]))); };
+    const fx = uppe && s < 75.0 ? steg[3][0] : lag.x, f0 = 1;
+    let kx = lerp(steg[0][0] + 150, fx, f0), ky = lerp(steg[0][1] - 110, golv(fx) - 165 + 0.8 * (lag.y - golv(lag.x)), f0), kz = lerp(1.1, 1.6, f0);
+    // runda 3: vid på de tre första hoppen (hela molntrappan), tät närbild på ansiktet med kawaii-ögonen och hjärtana, sedan som förut
+    const vid = s < 74.2 ? 1 : 0, tat = mjuk(del(78.4, 79.2, s)) * (1 - mjuk(del(80.3, 81.0, s)));
+    kx = lerp(kx, (steg[0][0] + steg[3][0]) / 2, vid); ky = lerp(ky, (steg[0][1] + steg[3][1]) / 2 - 190, vid); kz = lerp(kz, 1.0, vid);
+    const film = mjuk(del(76.1, 76.6, s));   // kameran följer henne upp och ner
+    if (top) { kx = lerp(kx, TOPP[0] + 30, film); ky = lerp(ky, TOPP[1] + flyg - 150 + (faller ? 60 * clamp(fq) : 0), film); kz = lerp(kz, 1.45, film); }
+    kx = lerp(kx, x, tat); ky = lerp(ky, y - 150, tat); kz = lerp(kz, 2.3, tat);   // uppe på molnet, "everything is pink": nära ansiktet, kawaii och hjärtan
+    const nb = s > 74.1 && s < 76.3 ? 1 - mjuk(del(75.8, 76.3, s)) : 0;   // klipp nära glassbergets topp när det stiger upp (Sanna 2026-11-09: "1.46 cut to close on … with sparkle")
+    const panK = clamp((s - 71.4) / 1.0), pan = 700 * (1 - panK) ** 2;   // runda 4: svepet från ballongen fortsätter neråt och hittar henne på första molnet
+    kit.kamera(lerp(kx, (x + TOPP[0]) / 2, nb), lerp(ky, Math.min(TOPP[1] - 80, (y + TOPP[1]) / 2 - 110), nb) - pan, lerp(kz, 1.6, nb), true);   // hela hoppet upp på berget i bild
+    const stra = film * (1 - mjuk(del(78.04, 78.7, s)));   // strålarna bakom henne på väg upp
+    if (stra > 0.01) { stralar.style.display = ''; stralar.setAttribute('transform', `translate(${x} ${y - 120}) rotate(${(s * 18) % 360})`); stralar.setAttribute('opacity', 0.45 * stra); }
+    if (film > 0.01) { susG.style.display = '';   // molnen susar förbi framför kameran: neråt när hon åker upp, uppåt när hon faller
+      susMoln.forEach((m, i) => { const upp = s < 78.4, q = upp ? s - 76.45 - 0.25 * i : s - FALL - 0.2 - 0.22 * i, per = upp ? 1.9 : 0.85, k = q < 0 ? 0 : (q % per) / (per * 0.6);
+        m.setAttribute('transform', `translate(${(upp ? [160, 1150, 640] : [90, 1290, 1180])[i]} ${upp ? lerp(-450, H + 450, k) : lerp(H + 450, -450, k)})`); m.style.display = k > 0 && k < 1 && !(s > 78.4 && s < FALL + 0.2) ? '' : 'none'; });
+      if (s < 81.05) gnista([[W / 2 - 330, 200], [W / 2 + 320, 180, 8], [W / 2 - 280, 560, 7], [W / 2 + 300, 530, 9]], s, '#fff'); }
+    // Sanna 2026-11-09 runda 2: "1:42 maybe kawaii eyes and hearts": kawaii-ögon och hjärtan som poppar fram runt henne när hon står på molnet
+    if (s > 78.4 && s < 81.6) hjartPop(s, [78.9, 79.2, 79.5, 79.8, 80.1, 80.4], W / 2, H / 2 + 20);
+    if (iLuft || (s > 73.1 && s < 74.1) || (s > 74.3 && s < 76.2)) gnista([[W / 2 - 420, 180], [W / 2 + 380, 230, 8], [W / 2 + 300, 520, 7], [W / 2 - 360, 560]], s, '#fff');
+    if (nb > 0.5) gnista([[W / 2 - 330, 170, 14], [W / 2 + 300, 220, 11], [W / 2 + 380, 520, 9], [W / 2 - 360, 560, 10], [W / 2 - 60, 110, 8]], s, '#fff');
+  }],
+  ['07k', 83.45, s => {   // vers 3 börjar: Mille kör upp och ner över kullarna (bilen följer vägen och lutar), armarna upp i nedförsbackarna; blommor vid vägen
+    const d = 1.25 * V * (s - 83.45); kullar(d);   // inget moln (Sanna 2026-11-09)
+    BLOMKULLE.forEach((wx, i) => { const x = wx - d; blommor[i].pa(x, KULLE(x + d) + 30, (i % 3 ? 0.9 : 1.1), 5 * Math.sin(s * 2 + i)); });
+    const hjul = [BIL_X - 150, BIL_X + 150].map(x => KULLE(x + d)), lut = Math.atan2(hjul[1] - hjul[0], 300) * 180 / Math.PI, ner = lut > 6;
+    // Mille faller ner i bilen ovanifrån genom molnsvepet och landar med en studs (granskningen 2026-11-09, punkt 4)
+    const LANDB = 84.6, fk = clamp(del(83.9, LANDB, s)), q = s - LANDB, e = q > 0 && q < 0.9 ? Math.exp(-6 * q) * Math.cos(16 * q) : 0, iLuft = s < LANDB, jubel = s < 85.25;
+    iBil(s, { x: BIL_X, y: (hjul[0] + hjul[1]) / 2 + 187, dist: d, tilt: lut, puffa: true, lyft: iLuft ? -1300 * (1 - fk * fk) : 0, sx: 1 + 0.07 * e, sy: 1 - 0.1 * e,
+      arm_r: iLuft ? 165 : jubel ? 150 : ner ? 155 : s < 85.85 ? vinkande(s) : 'kant', arm_l: iLuft ? 165 : jubel ? 150 : ner ? 155 : 'kant',
+      humor: 'jublar', m: iLuft ? 0.9 : undefined, titt: ner ? 0 : 0.6, tittY: iLuft ? 0.6 : 0 });
+    halvnara(s, 86.05, 89.7, 1.4, 60);   // uppför och nerför kullarna, nära
+    if (q > 0 && q < 0.7) gnista([[BIL_X - 230, 330], [BIL_X + 240, 300, 9], [BIL_X - 300, 520, 7], [BIL_X + 320, 500, 8]], s, '#fff');
+    if (ner && !(q > 0 && q < 0.7)) gnista([[260, 160], [1100, 140, 8], [700, 90, 7]], s, '#fff');
+  }],
+  ['07', 89.9, s => {   // vers 3, vägen: lammet lyssnar ("vad kommer här?"); bilen kör in och tutar; "nu kör vi" – djuren vid vägen vinkar när hon kör förbi
+    const x = lerp(-330, BIL_X, mjuk(del(91.5, 93.1, s))), d = D3(s); vag(d);
+    const sporj = s > 97.2 && s < 99.4, skyltPek = s > 99.5 && s < 100.2, jubel = s > 100.2, vink = (s > 93.2 && s < 94.4) || (s > 95.6 && s < 97.2);
+    iBil(s, { x, dist: x + 330 + d, puffa: s < 93.3 || s > 94.5, arm_r: skyltPek ? 125 : jubel ? 150 : sporj ? 120 : vink ? vinkande(s) : 'kant', arm_l: jubel ? 150 : sporj ? 120 : 'kant',
+      humor: sporj ? 'nyfiken' : 'jublar', titt: sporj ? 0 : vink || skyltPek ? 1 : 0.4, dy: hopp1(s, [93.6, 94.15], 10, 0.3) });
+    halvnara(s, 97.0, 99.45, 1.6, 20);   // nära på hennes nyfikna ansikte
+    const sx = SKYLT_X - d; skylt.style.display = sx > -200 && sx < W + 200 ? '' : 'none'; skylt.setAttribute('transform', `translate(${sx.toFixed(1)} 600) rotate(${(1.5 * Math.sin(s * 2)).toFixed(2)})`);
+    djur.forEach((f, i) => { const [, wx, h] = DJUR[i], dx = wx - d; f.g.style.display = i === 0 && dx > -250 && dx < W + 250 ? '' : 'none'; if (f.g.style.display) return;   // runda 4: bara lammet (björnen och igelkotten bort, högst tre figurer)
+      // lammet (granskningen 2026-11-09 punkt 7): pekar på skylten när bilen kommer, vänder sig och vinkar till Mille
+      const lyss = i === 0 && s < 91.4, pekar = i === 0 && s > 91.4 && s < 93.2, tillMille = i === 0 && s > 93.2 && s < 95.9, vinkar = dx < W - 80 && s > 93.2;
+      const pk = mjuk(del(91.4, 91.8, s)) * (1 - mjuk(del(92.9, 93.2, s)));
+      djurPa(f, { x: dx, y: 590, h, titt: lyss ? -1 : pekar ? -1 : tillMille ? -1 : vinkar ? -0.6 : 0, tittY: pekar ? -0.3 : 0, tilt: lyss ? -6 : pekar ? -4 * pk : 0, humor: pekar ? 'glad' : vinkar ? 'jatteglad' : 'glad',
+        r: vinkar && !tillMille ? vinkTass('r', s) : undefined,
+        l: pekar ? [lerp(324, -156, pk), lerp(560, 400, pk) + 8 * Math.sin(s * 5)] : tillMille ? vinkTass('l', s) : undefined,   // runda 4 ("make animals wave along road 2.03"): vinkar till Mille redan när hon kör in
+ dy: vinkar ? hopp1(s, [93.5, 95.8].map(a => a + 0.2 * i), 18, 0.3) : 0 }); });
+    if (s < 91.35) kit.kamera(930, 450, 1.75, true);   // engelska, "What's that coming?": nära på lammet som lyssnar, klipp ut på "Look!"
+  }],
+  ['08', 100.7, s => kiosk(s, 100.4)],   // klipp till kiosken: "en rosa glass – mums – oj, den vinglar", kulan ramlar fort (plupp), tre nya kulor
+  ['09', 117.4, s => {   // runda 7: från 123,0 (var 121,6)   // mellanspelet: glassberget som i refräng 1 – nära ansiktet med tre-kulors-glassen, ut till toppen, ut över alla glassbergen
+    glassrad(s);
+  }],
+  ['12', 128.4, s => {   // "nu dansar vi!" i discot: dansa; varv 1 solon (Mille klappar, lammet gungar, Lova hoppar), varv 2 alla; "hurra"
+    disco(s); strossla(s, 0);   // ingen konfetti i discot (runda 3, Sanna 2026-11-09: "remove confetti from disco")
+    dansare(s); symbol(s);
+  }],
+  ['14', 141.1, s => {   // sista refrängen på vägen: hon kör förbi glassberget, blommorna och ballongen; "rosa bil" nära bilen, "rosa glass" upp med glassen; stannar och vinkar "hej då"
+    const d = D5(s); vag(d); toppMolnVag(s); kantG.style.display = 'none';   // inga träd (Sanna 2026-11-09: "3.15 remove the trees")
+    const bx = 1000 + 0.35 * (D5(F_BERG) - d);   // långt bort: 35 % av farten
+    fjarranBerg.style.display = ''; fjarranBerg.setAttribute('transform', `translate(${bx} 588) scale(${360 / GBERG.h}) translate(${-GBERG.mitt} ${-GBERG.h})`);
+    F_BLOM.forEach(([t, wx, y, w], i) => blommor[i].pa(wx - d, y + 4 * Math.sin(s * 2 + i), w / 120 * (i < 3 ? 1 : pop((s - t) / 0.7)), 4 * Math.sin(s * 1.6 + i)));
+    if (s < 165.44) ballong.pa(F_BALL - d + 20 * Math.sin(s * 1.3), 470 + 8 * Math.sin(s * 2.4) - 560 * mjuk(del(148.9, 149.95, s)), 1, 6 * Math.sin(s * 1.7));
+    else ballong.pa(980 + 30 * Math.sin(s * 1.3), lerp(820, -320, mjuk(del(165.6, 169.0, s))), 1.2, 6 * Math.sin(s * 1.7));   // långsammare (Sanna 2026-11-09: "3.25 slower entrance of balloon")   // "hej då": ballongen flyger upp förbi henne
+    klister(s);
+    const R = [141.9, 142.5, 143.7, 144.3, 155.7, 156.3, 156.9], yummy = s > 144.4 && s < 145.7, glassUpp = s > 153.4 && s < 155.6, dag = s > 158.0 && s < 161.0, hej = s > 161.6;
+    const tittPa = s > 145.8 && s < 150.3 ? 1 : 0;
+    iBil(s, { dist: d, puffa: s < 160.9, arm_r: hej ? 140 : glassUpp || dag ? 150 : 95, arm_l: hej ? vinkande(s) : dag ? 150 : 'kant', glass: { s: 'r', typ: 'tre', k: GK }, fram: 'r',   // runda 3: glassen i tassen framför kroppen (inte stel bakom henne)
+     
+      ...(yummy || s > 154.7 && s < 156.0 ? tugg(s) : { humor: dag ? 'kawaii' : 'glad' }), titt: s > 165.9 ? 0.7 : tittPa, tittY: s > 165.9 ? -1 : 0, dy: hopp1(s, R, 16, 0.3) });   // öppna ögon (Sanna 2026-11-09: "3.24 mouse has more open eyes"); tittar upp på ballongen
+    const nar = inUt(del(150.3, 151.4, s)) * (1 - inUt(del(155.9, 157.1, s)));
+    // runda 4 (variation 3:18–3:28, slutet bygger upp): nära med glassen (öronen och tornet hela), helbild på "rosa, rosa",
+    // kameran glider sakta in mot henne på "vilken rosa dag" och ut igen när ballongen flyger upp förbi henne på "hej då"
+    const [mx, my] = bil.musPunkt([512, 560]), upp = s > 165 ? 0 : inUt(del(157.6, 161.4, s));
+    kit.kamera(lerp(W / 2, BIL_X + 60, Math.max(nar, upp)), lerp(H / 2, my - 70, Math.max(nar, upp)), lerp(1, 1.14, nar) + 0.18 * upp);
+    halvnara(s, 141.9, 145.9, 1.3, 50);   // första raderna: halvnära, sedan helbild när sakerna åker förbi
+    if (dag || s > 153.4 && s < 154.6) gnista([[230, 180], [820, 140, 8], [300, 560, 7], [1080, 560]], s);
+  }],
+  ['14b', 163.04, s => {   // "bye-bye" i barnkören: klipp till lammet och leoparden vid samma väg, de vinkar tillbaka (engelska: i stället för att sträcka ut slutet)
+    visa('vag'); streck.rulla(D5(s)); kantG.style.display = 'none'; toppMolnVag(s);
+    [[130, 585, 120], [690, 580, 105], [1260, 585, 125], [330, 845, 150], [1090, 850, 150]].forEach(([x, y, w], i) => blommor[i].pa(x, y + 4 * Math.sin(s * 2 + i), w / 120, 4 * Math.sin(s * 1.6 + i)));
+    djur[0].g.style.display = ''; djurPa(djur[0], { x: 455, y: 725 + hopp1(s, [163.5], 16, 0.34), h: 400, titt: -0.6, humor: 'jatteglad', l: vinkTass('l', s) });
+    kaninPa({ x: 925, y: 730 + hopp1(s, [163.75], 16, 0.34), h: 440, titt: -0.6, humor: 'jatteglad', l: vinkTass('l', s - 0.15) });
+  }],
+  ['14c', 165.44, s => SKOTT.find(([id]) => id === '14')[2](s)],   // tillbaka till Mille: hon vinkar, ballongen stiger förbi
+  ['15', 167.83, s => {   // slutet (Sanna 2026-11-09: "end on pink balloon with face fly up in the clouds"): ballongen stiger bland rosa moln, kritirisen stänger runt dess ansikte
+    visa('himmel'); const k = mjuk(del(167.83, 170.43, s)), off = 420 * k + 18 * (s - 167.83);
+    moln([['stor', 230, -80 + off, 380], ['mellan', 1150, 160 + off - 260, 300], ['liten', 1000, -360 + off, 200], ['lang', 330, 380 + off - 120, 420], ['liten', 120, -420 + off, 160]]);
+    const sc = 2.2, x = W / 2 + 22 * Math.sin(s * 0.9), y = lerp(H + 420, 600, k) + 10 * Math.sin(s * 2), rot = 4 * Math.sin(s * 1.3);
+    ballong.pa(x, y, sc, rot, 1 - 0.05 * bump(del(170.1, 170.6, s))); BF = [x, y + BALL_ANS(sc)];
+    if (s > 169.3) gnista([[x - 330, y - 520], [x + 320, y - 430, 8], [x - 260, y - 160, 7], [x + 300, y - 120]], s, '#fff');
+  }],
+];
+// refräng 1 (Sanna 2026-11-09, "1.13 this scene needs work"): 1) nära ansiktet, hon blundar · 2) ögonen upp, ut till henne på glassbergets topp ·
+// 3) "rosa som ett glassberg": längre ut, mer av berget · 4) kameran åker upp i rosa himlen bland rosa moln, glassar dansar på rad · 5) Mille hoppar på molnen långt bort
+const R1 = { oppna: 35.0, ut1: [35.5, 37.2], nara: [38.2, 40.7], ut2: [40.7, 43.0], ballIn: [42.2, 44.0], arm: [43.2, 43.8], stig: [44.1, 46.7], upp: [43.5, 46.7], slapp: 46.7, hopp: [47.35, 48.55, 49.75], studs: [50.65] };   // "yummy pink ice cream": ut på "pink, pink" så att glassberget syns på "ice cream"; "oh, so sweet": klipp nära, hon slickar på glassen; "everything is pink": ut över alla glassbergen
+const R1MOLN = [['mellan', 170, -680, 270], ['liten', 440, -800, 220], ['mellan', 720, -900, 250], ['liten', 1000, -830, 220], ['stor', 1280, -950, 300]];
+const R1PYNT = [['liten', -80, -1110, 170], ['mellan', 1520, -1180, 220], ['liten', 420, -1180, 150], ['mellan', 1060, -600, 190]];   // runda 5 ("two more clouds at 1.14"): två till
+function refrang1(s) {   // (Sanna 2026-11-09: "remove icreams 0.57", "improve up transition more blended and maybe no dancing ice creams, just milie jumping on clouds, maybe holding hand on balooin flying up")
+  visa('vy'); const a = inUt(del(...R1.ut1, s)), b = inUt(del(...R1.ut2, s)), c = inUt(del(...R1.upp, s)), t0 = 33.0;
+  strossla(s, 0);   // inget strössel (Sanna 2026-11-09: "1.00 no confetti sprinkle rain")
+  // Mille: på toppen; en rosa ballong svävar fram, hon tar den och flyger mjukt upp till första molnet (blir mindre, långt bort), släpper, hoppar från moln till moln
+  const steg = R1MOLN.map(([typ, x, y, w]) => pa(x, y, typ, w)), TOPP = [695, GB_TOPP + 10], haller = s > R1.arm[0] && s < R1.slapp;
+  let x = TOPP[0], y = TOPP[1] + hopp1(s, [42.0], 25), h = 260, ben = [0, 0], sxy = [1, 1], tilt = 5 * Math.sin(Math.PI * fas(s) / 2);
+  if (s > R1.stig[0]) { const k = inUt(del(...R1.stig, s)); x = lerp(TOPP[0], steg[0][0], k); y = lerp(TOPP[1], steg[0][1], k) - 40 * Math.sin(Math.PI * k); h = lerp(260, 150, k);
+    const dingla = Math.sin(Math.PI * k); ben = [14 * dingla * Math.sin(s * 7), -14 * dingla * Math.sin(s * 7)]; tilt = 7 * dingla * Math.sin(s * 2.2); }
+  if (s > R1.slapp) { const bb = bana(s, steg, R1.hopp, 50, 0.45); x = bb.x; y = bb.y + hopp1(s, R1.studs, 30); h = 150; ben = bb.ben; sxy = [1 + (bb.sx - 1) * 1.7, 1 + (bb.sy - 1) * 1.7]; tilt = 5 * Math.sin(Math.PI * fas(s) / 2); }
+  const uppe = s > 36.2, ater = s > 36.2 && s < R1.nara[1] - 0.15, vift = 10 * Math.sin(Math.PI * fas(s)), armR = haller ? lerp(150, 168, mjuk(del(...R1.arm, s))) : uppe ? 150 + vift : s > R1.oppna ? 120 : 'kant';
+  const mp = { x, y, h, ben, tilt, sx: sxy[0], sy: sxy[1], humor: s < R1.oppna ? 'njuter' : s > 49.9 && s < 51.4 ? 'kawaii' : uppe ? 'jublar' : 'kawaii', titt: s < R1.oppna ? 0.6 * Math.sin((s - t0) * 1.3) : haller && s < R1.stig[0] ? 1 : 0,
+    tittY: haller && s < R1.stig[0] ? -0.8 : 0, arm_r: armR, arm_l: ater ? 100 + 6 * Math.sin(Math.PI * fas(s)) : 95, fram: 'l', glass: { s: 'l', typ: 'rosa', k: GK }, ...(ater ? tugg(s) : {}) };   // engelska: "yummy pink ice cream", en rosa glass i vänster tass genom hela refrängen
+  // ballongen: in från höger mot tassen, i tassen, släpps vid första molnet och flyger iväg uppåt
+  if (s > R1.ballIn[0] && s < R1.slapp + 3) {
+    let bp, bs = 0.95 * h / 260;
+    if (s < R1.slapp) { musPa(mp); bp = mus.punkt(bilen.hand('r', armR, 1)); }
+    else { musPa({ x: steg[0][0], y: steg[0][1], h: 150, arm_r: 168, arm_l: 95, fram: 'l', glass: mp.glass }); const q = s - R1.slapp, p0 = mus.punkt(bilen.hand('r', 168, 1)); bp = [p0[0] + 70 * q, p0[1] - 220 * q - 90 * q * q]; bs = 0.95 * 150 / 260; }
+    if (s < R1.ballIn[1]) { const k = mjuk(del(...R1.ballIn, s)); bp = [lerp(1750, bp[0], k), lerp(260, bp[1], k) + 30 * Math.sin(Math.PI * k)]; }
+    ballong.pa(bp[0], bp[1] + 6 * Math.sin(s * 2.4), bs, 6 * Math.sin(s * 1.7));
+  }
+  musPa(mp);
+  // kameran: ansiktet → henne på toppen → mer av berget → följer henne upp i himlen
+  const [fx, fy] = s < R1.ut1[1] ? mus.punkt([512, 560]) : [688, 400];
+  let cx = lerp(lerp(fx, 688, a), 700, b), cy = lerp(lerp(fy, 400, a), 720, b), z = lerp(lerp(lerp(2.5, 2.8, del(t0, R1.oppna, s)), 1, a), 0.5, b);
+  const folj = mjuk(del(46.7, 47.7, s));   // närmare henne på molnen (Sanna 2026-11-09: "1.14 closer crop on millie"): följer x, molnens höjd (inte hoppen)
+  const molnY = xx => { for (let i = 1; i < steg.length; i++) if (xx <= steg[i][0] || i === steg.length - 1) return lerp(steg[i - 1][1], steg[i][1], clamp((xx - steg[i - 1][0]) / (steg[i][0] - steg[i - 1][0]))); };
+  // runda 3 (Sanna 2026-11-09: "improve millie jumping on clouds, varied tight crop and zoomed out"): vid bild på hela molntrappan och himlen,
+  // tät närbild på ansiktet när hon landar på tredje molnet (kawaii), vid igen för hoppet upp till sista molnet, nära på studsarna; lugna zoomar på hopp-slagen
+  const nara = mjuk(del(49.4, 50.6, s)), vidX = (steg[0][0] + steg[3][0]) / 2, vidY = (steg[0][1] + steg[3][1]) / 2 - 90;   // runda 4 ("a bit too much zoom in and out on jumping clouds 1.15"): vid länge, sedan en enda lugn inzoomning som stannar
+  cx = lerp(cx, lerp(x, lerp(vidX, x, nara), folj), c); cy = lerp(cy, lerp(y - 60, lerp(vidY, molnY(x) - 70 + 0.6 * (y - molnY(x)), nara), folj), c); z = lerp(z, lerp(0.95, lerp(1.3, 2.4, nara), folj), c);
+  if (s >= R1.nara[0] && s < R1.nara[1]) { const [nx, ny] = mus.punkt([512, 560]); cx = nx - 12; cy = ny + 4; z = 2.6 + 0.12 * del(...R1.nara, s); }   // klipp nära: hon slickar på glassen
+  kit.kamera(cx, cy, z, true);
+  vyG.setAttribute('transform', `translate(${cx} ${cy}) scale(${z ** -0.3}) translate(${-cx} ${-cy})`);   // landskapet långt bort: zoomar mindre
+  const studs = j => 14 * Math.abs(Math.sin(Math.PI * (fas(s) + 0.5 * j))), tryck = puls(s, [33.4, 34.6, 35.8, 37.2, 38.4, 41.4], 0.3);
+  moln([['liten', 260 + 4 * (s - t0), 150 - studs(0), 170, true, 1 - 0.14 * tryck], ['mellan', 1130 - 3 * (s - t0), 90 - studs(1), 220, true, 1 - 0.14 * tryck],
+    ['liten', -150 + 3 * (s - t0), -60 - studs(0), 150, true, 1 - 0.14 * tryck], ['stor', 1500 - 4 * (s - t0), 230 - studs(1), 330, true, 1 - 0.1 * tryck],
+    ['mellan', 380, -330, 260, true], ['liten', 1050, -420, 200, true],   // moln på vägen upp: himlen och landskapet flyter ihop
+    ...R1MOLN.map(([typ, mx, my, w], i) => { const l = i ? bump(del(R1.hopp[i - 1] + 0.45, R1.hopp[i - 1] + 0.85, s)) : 0; return [typ, mx, my + 5 * Math.sin(s * 1.2 + i) + 12 * l, w, true, 1 - 0.14 * l]; }), ...R1PYNT.map(([typ, mx, my, w], i) => [typ, mx + 5 * (s - t0) * (i % 2 ? -1 : 1), my, w, true])]);
+  if (s > R1.oppna && s < 41.6) gnista([[420, 300], [980, 260, 8], [1150, 430, 7], [250, 470, 7]], s, '#fff');
+  if (s > R1.stig[0]) gnista([[180, 140], [640, 90, 8], [1100, 160, 7], [1300, 420], [80, 380, 7]], s, '#fff');
+}
+// glassarna på rad: poppar fram en i taget, hoppar varannan i takt, en våg från vänster till höger, alla hoppar på varje slag, ett stort sista hopp
+const RAD_IN = 117.75, RAD_VAG = 120.5, RAD_ALLA = 124.68, RAD_SIST = 126.95, slagTid = n => BEAT0 + n * BEAT;
+// granskningen 2026-11-09 punkt 9: alla gungar i takt, en våg, paren hoppar över varandra och byter plats (och tillbaka), sats före
+// varje hopp, sträckta i luften, tryck när de landar, sjunger på slaget, noter stiger; ett stort sista hopp
+const RAD_BYT = [[slagTid(204), 0.75], [slagTid(206), 0.75]];   // 0 ↔ 1 och 2 ↔ 3
+function radHopp(j) {   // [start, längd, höjd] för glass j
+  const lista = [], n0 = Math.ceil(fas(RAD_IN + 0.6 + 0.45 * j)), n1 = Math.floor(fas(RAD_VAG)), n2 = Math.ceil(fas(RAD_ALLA)), n3 = Math.floor(fas(RAD_SIST - 0.3));
+  for (let n = n0; n < n1; n++) if (n % 2 === j % 2) lista.push([slagTid(n), 0.42, 34]);
+  lista.push([slagTid(n1 + 1) + j * 0.4 * BEAT, 0.5, 90]);   // vågen
+  RAD_BYT.forEach(([a, d]) => lista.push([a, d, j % 2 ? 60 : 150]));   // byter plats: den ena över, den andra under
+  for (let n = n2; n <= n3; n++) lista.push([slagTid(n), 0.42, 50]);
+  lista.push([RAD_SIST, 0.7, 150]);
+  return lista;
+}
+const RAD_HOPP = GLASSRAD.map((_, j) => radHopp(j));
+const radX = (j, s) => { let x = GLASSRAD[j].x; const dx = GLASSRAD[j ^ 1].x - x; RAD_BYT.forEach(([a, d], n) => (x += (n % 2 ? -1 : 1) * dx * mjuk(del(a, a + d, s)))); return x; };
+const radNoter = el('g', {}, L.figurer);
+function glassrad(s) {
+  visa('himmel'); const t0 = 117.4;
+  moln([['lang', 180, 790, 560, true], ['lang', 690, 802, 600, true], ['lang', 1200, 790, 560, true], ['liten', 150 + 5 * (s - t0), 170, 170, true], ['mellan', 1150 - 4 * (s - t0), 120, 230, true], ['liten', 700 + 3 * (s - t0), 60, 140, true]]);
+  let skuggor = '', noter = '';
+  const c = Math.cos(Math.PI * fas(s)), gungar = mjuk(del(RAD_IN + 2.0, RAD_IN + 2.6, s)) * (1 - mjuk(del(RAD_VAG - 0.3, RAD_VAG, s))) + mjuk(del(RAD_ALLA, RAD_ALLA + 0.4, s)) * (1 - mjuk(del(RAD_SIST - 0.4, RAD_SIST, s)));
+  GLASSRAD.forEach(({ g, ansikte }, j) => {
+    const k = pop((s - RAD_IN - 0.45 * j) / 0.8); if (k < 0.01) { g.g.style.display = 'none'; return; }
+    let y = 0, tryck = 0, strack = 0, byter = 0;
+    RAD_HOPP[j].forEach(([a, d, h]) => { const u = (s - a) / d;
+      if (u > 0 && u < 1) { y -= h * 4 * u * (1 - u); strack = 0.12 * Math.abs(1 - 2 * u) * Math.min(1, h / 60); }
+      const fore = a - s; if (fore > 0 && fore < 0.1) tryck = Math.max(tryck, 0.7 * Math.sin(Math.PI / 2 * (1 - fore / 0.1)));   // sats
+      const q = s - a - d; if (q > 0 && q < 0.22) tryck = Math.max(tryck, Math.sin(Math.PI * q / 0.22)); });
+    RAD_BYT.forEach(([a, d]) => { if (s > a && s < a + d) byter = 1; });
+    const sida = s > RAD_ALLA ? (j % 2 ? -1 : 1) : 1, x = radX(j, s) + 14 * c * gungar * sida;
+    const rot = (10 * c * gungar * sida + 4 * Math.sin(Math.PI * fas(s) / 2 + j * 1.6) * (1 - gungar)) * (y < -1 ? 0.4 : 1), bl = ((s + 0.83 * j) % (2.6 + 0.4 * j)) / 0.14;   // egna blinkningar
+    const sjung = gungar * bump(clamp((fas(s) % 1) / 0.5));   // munnen öppnas på slaget när de gungar
+    ansikte({ blink: bl < 1 ? Math.sin(Math.PI * bl) : 0, glad: tryck > 0.3 || s > RAD_SIST + 0.5 ? 1 : 0, oppen: Math.max(clamp(-y / 60), 0.7 * sjung), titt: byter ? (j % 2 ? -1 : 1) : 0.6 * Math.sin(s * 0.9 + j * 1.7) });
+    const sy = (1 - 0.14 * tryck) * (1 + strack), sx = (1 + 0.1 * tryck) * (1 - 0.7 * strack);
+    g.pa(x, 700 + y, k * sx, rot, sy / sx);
+    const sk = Math.max(0.4, 1 + y / 300);
+    skuggor += `<ellipse cx="${x}" cy="702" rx="${(95 * sk * k).toFixed(1)}" ry="${(16 * sk * k).toFixed(1)}" fill="#C2507F" opacity="${(0.22 * sk).toFixed(2)}" filter="url(#markskugga)"/>`;
+    if (gungar > 0.5) for (let n = Math.floor(fas(s)) - 2; n <= Math.floor(fas(s)); n++) { if ((n + j) % 2) continue;   // en not varannat slag, i otakt mellan grannarna
+      const age = s - slagTid(n) - 0.1 * j; if (age < 0 || age > 1.3) continue;
+      noter += `<g opacity="${(1 - age / 1.3).toFixed(2)}">${not(x + 60 + 18 * Math.sin(age * 4 + j), 300 + y - 110 * age, 0.8)}</g>`; }
+  });
+  radSkugga.innerHTML = skuggor; radNoter.innerHTML = noter;
+  kit.kamera(W / 2, H / 2 - 10, 1 + 0.06 * mjuk(del(RAD_VAG, RAD_ALLA, s)) - 0.06 * mjuk(del(RAD_SIST - 0.6, RAD_SIST, s)), true);
+  if (s > RAD_ALLA) gnista([[160, 150], [520, 90, 8], [880, 140, 9], [1230, 110], [690, 260, 7]], s, '#fff');
+}
+// Glasskiosken i vers 3 (Sanna 2026-11-09): bilen kör in · grodan räcker över en rosa glass · Mille slickar ("mums") · "oj, den vinglar":
+// kulan vinglar · ramlar fort till marken (plupp) · grodan sätter tre nya kulor (pling) · armarna upp · hon slickar
+const GK = 1.7, GKK = 2.05;   // GKK: glassen i kiosken, större (runda 3)   // glassen i bilen större än bilen.js standard, så att kulorna syns
+// Sanna 2026-11-09: "mouse picks between 3 color ice cream", "more drama slower scene so kids have more time to react", "improve the icecream laying on floor":
+// tre glassar på disken hoppar i tur, den rosa på "rosa"; kulan vinglar allt mer, väger på kanten, faller (swoosh), plaskar till en pöl med stänk; Mille ledsen
+// och kameran nära i två sekunder (tyst), grodan får en idé (pling) och sätter tre nya kulor
+const KI = { val: [0.45, 0.6, 0.75], valHopp: [0.62, 0.8, 1.0], rack: 1.6, fram: 2.3, slick: 2.4, vingla: 4.0, tipp: 6.35, av: 7.1, land: 7.65, overr: 9.8, kulor: [11.09, 12.29, 13.49], hurra: 14.35 };
+const VAL = [['gron', 1185], ['gul', 1010], ['rosa', 835]].map(([typ, x]) => ({ x, s: sak(bilen.GLASS[typ], 96, 743 / 431) }));   // runda 3: 74 → 96   // större (Sanna 2026-11-09: "make the other colors icecreams lower and bigger")   // hoppar i den ordningen, rosa sist
+const pol = el('g', { style: 'display:none' }); saker.insertBefore(pol, fallKula);   // pölen och stänken under kulan
+// runda 4 (Sanna 2026-11-09: "maybe frog has a magic wand and do magic to bring more ice cream"): grodan lyfter ett trollspö (ritat i kod, kort pinne
+// med en gul stjärna och vit kant) och svingar det mot strutens topp en gång per kula; ett spår av små stjärnor flyger dit och kulan poppar fram
+const trollspo = el('g', { style: 'display:none' }, saker), trollSpar = el('g', {}, saker);
+{ const st = Array.from({ length: 10 }, (_, k) => { const r = k % 2 ? 11 : 26, a = Math.PI * k / 5 - Math.PI / 2; return `${(r * Math.cos(a)).toFixed(1)} ${(-128 + r * Math.sin(a)).toFixed(1)}`; }).join('L');
+  // runda 5 ("make it fit video style better"): vaxkrita (#vax som den ritade blomman), vit klistermärkeskant (kant.js), kokar med figurlagret; grodans gröna tass håller i pinnen
+  const inre = el('g', {}, trollspo); inre.innerHTML = `<g filter="url(#vax)"><path d="M0 22L0 -104" stroke="#7B58A6" stroke-width="15" stroke-linecap="round"/><path d="M-3 10L-3 -100" stroke="#A687CC" stroke-width="4" stroke-linecap="round"/>`
+    + `<path d="M${st}Z" fill="#FFD45C" stroke="#F2B93A" stroke-width="3" stroke-linejoin="round"/><circle cx="-7" cy="-136" r="5" fill="#FFF3B8"/><ellipse cx="0" cy="2" rx="21" ry="17" fill="#80AE55"/><path d="M-12 -4Q0 -10 12 -4" stroke="#6E9A47" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+  window.kant.lagg(inre, { andel: 0.01 }); }
+  + `<path d="M0 -8L0 -105" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.35" transform="translate(-3 0)"/><g transform="translate(0 -128)"><path d="${STJ(17)}" fill="#FFD45C" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><circle cx="-6" cy="-8" r="5" fill="#fff" opacity="0.7"/></g>`;
+const G_TROLL = gVinkel('r', [1500, 250]);   // armen uppåt åt sidan (som hurra), spöet syns bredvid huvudet
+function kiosk(s, t0) {
+  visa('kiosk'); const u = s - t0;
+  const KX = 540, x = lerp(-260, KX, mjuk(del(0.2, 1.5, u))), gar = u > 0.2 && u < 1.5, gf = Math.sin(2 * Math.PI * (u - 0.2) / (2 * BEAT)), los = u >= KI.vingla, n = KI.kulor.filter(a => u >= a).length;
+  const typ = u < KI.fram ? null : !los ? 'rosa' : ['strut', 'rosa', 'tva', 'tre'][n];
+  const upp = u > KI.hurra && u < KI.hurra + 1.4, slick = (u > KI.slick && u < KI.vingla - 0.1) || u > KI.hurra + 1.4;
+  const oj = los && n === 0 && u < KI.land, sorg = n === 0 && u >= KI.land && u < KI.overr, ide = n === 0 && u >= KI.overr, pekar = u > 1.0 && u < 1.6, valjer = u > 0.55 && u < 1.0;
+  // Mille går fram till kiosken (Sanna 2026-11-09: "have millie not sit in car, walk in to kiosk")
+  musPa({ x, y: 720 - (gar ? 10 * Math.abs(gf) : 0), h: 330, ben: gar ? [24 * gf, -24 * gf] : [0, 0], tilt: gar ? 3 * gf : 0, arm_r: pekar ? 125 : u < 1.6 ? 'kant' : typ ? (upp ? 150 : 95) : lerp(60, 95, mjuk(del(1.6, 2.2, u))), arm_l: upp ? 150 : gar ? 20 * gf : undefined,
+    glass: typ ? { s: 'r', typ, k: GKK } : undefined, fram: typ ? 'r' : undefined, titt: upp ? 0 : sorg || valjer || ide ? 1 : 0.6, tittY: sorg ? 0.9 : oj ? -0.6 : 0,
+    dy: hopp1(s, [t0 + KI.hurra + 0.1, t0 + 1.05], 18, 0.3), ...(slick ? tugg(s) : { humor: sorg ? 'ledsen' : oj ? 'forvanad' : ide ? 'nyfiken' : n === 3 && !upp ? 'kawaii' : upp || n === 3 || pekar ? 'jublar' : 'glad' }) });
+  const [hx, hy] = bilen.hand('r', 95, 1), P = mus.punkt, mk = GKK * Math.hypot(...P([100, 0]).map((v, i) => v - P([0, 0])[i])) / 100;
+  const rack = bump(del(KI.rack - 0.5, KI.fram + 0.3, u));
+  const wk = mjuk(del(KI.overr - 0.15, KI.overr + 0.2, u)) * (1 - mjuk(del(KI.hurra - 0.25, KI.hurra + 0.1, u))), sving = KI.kulor.reduce((a, b) => a + 32 * bump(del(b - 0.32, b + 0.08, u)), 0);   // trollspöet: upp, sving per kula
+  const rTroll = lerp(G_VILA.r, G_TROLL + sving, wk);
+  grodPa({ l: upp ? G_UPP.l : lerp(G_VILA.l, G_RACK, rack), r: upp ? G_UPP.r : rTroll, humor: upp || n === 3 || ide ? 'skrattar' : los && n === 0 ? 'forvanad' : 'glad', titt: -1 });
+  // de tre glassarna på disken: poppar fram, hoppar i tur; den rosa (Milles) lyfts av grodan
+  VAL.forEach(({ x: vx, s: g }, i) => { if (i === 2 && u > KI.rack) return; const k = pop((u - KI.val[i]) / 0.7), h = kit.hopp(u, KI.valHopp[i], KI.valHopp[i] + (i === 2 ? 0.5 : 0.35), i === 2 ? 60 : 30);
+    g.pa(vx, 520 + h.y, k, i === 2 && u > 1.0 ? 6 * Math.sin(u * 9) : 0, h.sy); });
+  if (u > 1.0 && u < 1.6) gnista([[835, 380], [770, 460, 7], [900, 445, 8]], s, '#fff');
+  if (u > KI.rack - 0.2 && u < KI.fram) {   // glassen i luften från disken till Milles tass
+    const k = mjuk(del(KI.rack, KI.fram, u)), a = [835, 520], b = P([hx, hy + 75 * GKK]);
+    flygGlass.pa(lerp(a[0], b[0], k), lerp(a[1], b[1], k) - 60 * Math.sin(Math.PI * k), lerp(96 / 70, 145 * mk / 70, k), lerp(0, 0, k));
+  }
+  if (los) {   // kulan: vinglar allt mer, väger på kanten, faller, plaskar ut till en pöl som smälter; ligger kvar
+    const [kx, ky] = P([hx, hy - 114 * GKK]), sk = 145 * mk / 431, golv = GV - 30 - 170 * sk;
+    const amp = lerp(4, 16, del(KI.vingla, KI.tipp, u)), vv = amp * Math.sin(2 * Math.PI * (u - KI.vingla) / (2 * BEAT));
+    const tippK = mjuk(del(KI.tipp, KI.av, u)), darr = 2 * Math.sin(u * 40) * (u > KI.tipp && u < KI.av ? 1 : 0);
+    const k = clamp((u - KI.av) / (KI.land - KI.av)), q = u - KI.land, nere = u >= KI.land;
+    const sy = nere ? 0.74 + 0.25 * Math.exp(-5 * q) * Math.cos(18 * q) - 0.05 * clamp(q / 4) : 1;
+    const xx = kx + (u < KI.av ? vv * 1.5 + 30 * tippK : 30 + 170 * k), yy = nere ? golv : lerp(ky - 6 * tippK, golv, k * k);
+    const rot = u < KI.av ? lerp(vv, 38, tippK) + darr : lerp(38, 95, k), rotNere = nere ? 12 : rot;
+    fallKula.style.display = ''; fallKula.setAttribute('transform', `translate(${xx} ${yy}) rotate(${rotNere}) scale(${sk * (2 - sy)} ${sk * sy}) translate(-215 -180)`);
+    if (nere) {   // pölen växer fort ut, sedan sakta (smälter); stänk flyger ut och landar
+      const vx = xx, vy = yy + 150 * sk * sy, rx = 150 * sk * (0.25 + 0.75 * mjuk(clamp(q / 0.35)) + 0.35 * clamp(q / 5)), ry = rx * 0.26;
+      const kant = Array.from({ length: 28 }, (_, i) => { const a = i / 28 * 2 * Math.PI, r = 1 + 0.12 * Math.sin(5 * a + 1) + 0.07 * Math.sin(9 * a);
+        return `${(vx + rx * r * Math.cos(a)).toFixed(1)} ${(vy + ry * r * Math.sin(a)).toFixed(1)}`; }).join('L');
+      const stank = [[-1.4, 1.1], [-0.8, 1.5], [0.6, 1.6], [1.3, 1.0], [1.0, 1.9], [-0.2, 2.1], [-1.7, 0.7], [1.7, 0.8], [0.3, 2.4]].map(([dx, hh], i) => { const p2 = clamp(q / 0.55);   // runda 4: fler och större stänk, så att plasket läses direkt
+        const px = vx + dx * 120 * sk * 2.4 * p2, py = vy - hh * 90 * sk * 2.4 * 4 * p2 * (1 - p2), r = (13 - i) * sk * 5 * (p2 < 1 ? 1 : 0.8);
+        return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="#F08DB6" stroke="#fff" stroke-width="3"/>`; }).join('');
+      pol.style.display = ''; pol.innerHTML = `<path d="M${kant}Z" fill="#F08DB6" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`
+        + `<ellipse cx="${vx - rx * 0.3}" cy="${vy - ry * 0.25}" rx="${rx * 0.28}" ry="${ry * 0.22}" fill="#fff" opacity="0.45"/>` + stank;
+    }
+  }
+  const nara = mjuk(del(KI.land + 0.2, KI.land + 1.3, u)) * (1 - mjuk(del(KI.overr - 0.5, KI.overr + 0.1, u)));   // ut igen innan grodan trollar   // nära på Milles ledsna ansikte och kulan
+  const ner = mjuk(del(KI.vingla - 0.5, KI.vingla + 0.4, u)) * (1 - mjuk(del(KI.hurra + 0.2, KI.hurra + 1.0, u)));   // runda 4 ("zoom in more 2.16"): närmare från vinglet till hurra
+  const zt = wk * (1 - nara);   // runda 5: lite närmare på grodan och struten medan hon trollar
+  kit.kamera(lerp(lerp(lerp(W / 2, 720, ner), 600, nara), 840, zt), lerp(lerp(lerp(H / 2 - 50, 392, ner), 470, nara), 380, zt), lerp(lerp(lerp(0.86, 1.04, ner), 1.32, nara), 1.12, zt), true);   // runda 6 (förslag 2): närmare än helbilden men markisen hel, också när grodan trollar; närbilden på Milles ledsna ansikte som förut   // lite längre ut så att skyltglassen på taket syns hel (runda 3)
+  if (u > 2.95 && u < 6.75) kit.kamera(600, 445, lerp(1.5, 1.66, del(2.95, 6.75, u)), true);   // engelska, "Yum! Uh-oh, it's wobbly": klipp nära på henne och kulan som vinglar, tillbaka till helbilden innan den ramlar
+  if (ide && u < KI.kulor[0]) gnista([[1010, 230], [1070, 190, 8], [950, 200, 7]], s, '#FFD45C');   // grodan får en idé
+  trollSpar.innerHTML = '';
+  if (wk > 0.01) { const hand = groda.punkt([880 - 0.6 * sving, 455 + 0.8 * sving]),   // greppet vid grodans axel (runda 5: tassen sitter mot kroppen, inte ute vid glassen)
+     piv = groda.punkt(GPIV.r), vin = 12 - 1.6 * sving, sk = 1.0 * pop((u - KI.overr + 0.05) / 0.6) * (wk < 1 && u > KI.hurra - 0.3 ? wk : 1);
+    trollspo.style.display = ''; trollspo.setAttribute('transform', `translate(${hand[0].toFixed(1)} ${hand[1].toFixed(1)}) rotate(${vin.toFixed(1)}) scale(${sk.toFixed(3)})`);
+    const a = vin * Math.PI / 180, spets = [hand[0] + 128 * sk * Math.sin(a), hand[1] - 128 * sk * Math.cos(a)];
+    KI.kulor.forEach((b, i) => { const mal = P([hx + 50 * i - 50, hy - GKK * (190 + 60 * i)]), k0 = (u - (b - 0.3)) / 0.36; if (k0 < 0 || k0 > 1.5) return;   // stjärnspåret till kulans plats
+      const ctl = [(spets[0] + mal[0]) / 2, Math.min(spets[1], mal[1]) - 120];
+      trollSpar.insertAdjacentHTML('beforeend', [0, 1, 2, 3, 4, 5].map(j => { const k = clamp(k0 - 0.09 * j); if (k <= 0 || k0 - 0.09 * j > 1.15) return '';
+        const x = (1 - k) ** 2 * spets[0] + 2 * (1 - k) * k * ctl[0] + k * k * mal[0], y = (1 - k) ** 2 * spets[1] + 2 * (1 - k) * k * ctl[1] + k * k * mal[1];
+        return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(u * 200 + j * 50) % 90})"><path d="${STJ(9 - j)}" fill="${j % 2 ? '#fff' : '#FFD45C'}" stroke="#fff" stroke-width="3"/></g>`; }).join('')); });
+  } else trollspo.style.display = 'none';
+  KI.kulor.forEach((a, i) => { if (u > a && u < a + 0.6) gnista([P([hx + 50 * i - 50, hy - GKK * (190 + 60 * i)])], s, '#fff'); });
+  if (upp) gnista([[380, 260], [1000, 240, 8], [690, 150, 7], [1250, 320, 8]], s);
+}
+// ---------- discot som röda sångens (013 discot/scen.js; Sanna 2026-11-09: "Yes, do 1–5" + gnistor på klapp och landning, golvet skakar,
+// munnen på takten, alla gungar lite och blinkar i sin egen takt) ----------
+const DANS = [{ x: 300, h: 0.88 }, { x: 688, h: 1 }, { x: 1076, h: 1, flip: true }];   // runda 4: närmare varandra (förut 235/685/1145), så att alla tre är hela i bild även i solona   // lammet, Mille, Lova
+const DRAD = { klapp: [[130.4, 131.95], [135.3, 136.6]], gunga: [[131.95, 134.05], [136.6, 137.8]], hopp: [[134.05, 135.3], [137.8, 139.0]] };
+const SOLO = { klapp: 1, gunga: 0, hopp: 2 };   // varv 1: ett djur i taget (kameran nära), varv 2: alla
+const DHOPP = [129.95, 134.07, 134.87, 137.87, 138.47, 139.3, 140.2], DLUFT = 0.4, HURRA = [139.1, 141.1];
+const studsSlag = q => q < 0 ? 0 : Math.exp(-11 * q) * Math.cos(30 * q);   // 013: dämpad studs efter en stöt
+const iFon = (w, t) => w.findIndex(([a, b]) => t >= a && t < b);
+const medI = (rad, j, t) => { const k = iFon(DRAD[rad], t); return k === 1 || (k === 0 && SOLO[rad] === j); };
+// runda 6 (förslag 3): den som har solot kliver fram (större, lite närmare kameran) i ett mjukt ljus på golvet; alla tre är kvar hela i bild (punkt 27)
+const SOLOF = [[DRAD.gunga[0], 0], [DRAD.klapp[0], 1], [DRAD.hopp[0], 2]];
+const soloVikt = (j, t) => SOLOF.reduce((a, [[x, y], w]) => w === j ? Math.max(a, mjuk(clamp((t - x) / 0.35)) * mjuk(clamp((y - t) / 0.35))) : a, 0);
+const hoppFor = j => DHOPP.filter(a => a < 130.4 || a >= HURRA[0] || medI('hopp', j, a + 0.01));
+function dansKropp(j, t) {   // kroppen (v2-pose, figurens px) för dansare j vid t; som 013:s kropp()
+  const B = { lyft: 0, luta: 0, x: 0, strack: 0, bred: 0, armar: [10, 10], acc: 0.15, tryck: 0, klapp: false };
+  const p = fas(t), n = Math.floor(p), q = t - (BEAT0 + n * BEAT), u = q / BEAT;
+  let fri = true;
+  if (medI('gunga', j, t)) {   // gunga: kroppen vaggar med ytterläget på slaget, små skutt, armarna upp och vinkar (lammets öron flaxar)
+    fri = false; const [a, b] = DRAD.gunga[iFon(DRAD.gunga, t)], env = mjuk(clamp((t - a) / 0.25)) * mjuk(clamp((b - t) / 0.25)), c = Math.cos(Math.PI * p), v = Math.sin(4 * Math.PI * p);
+    B.luta += 8 * c * env; B.x += 40 * c * env; B.lyft -= (j === 0 ? 70 : 45) * Math.sin(Math.PI * u) * env;
+    B.armar = [lerp(10, 72 + 18 * c + 8 * v, env), lerp(10, 72 - 18 * c - 8 * v, env)];
+    const imp = studsSlag(q) * env; B.strack -= 0.06 * imp; B.bred += 0.05 * imp; B.tryck = Math.max(0, imp); B.acc = Math.max(B.acc, (0.4 + 0.6 * Math.exp(-q * 5)) * env);
+  }
+  const HT = hoppFor(j), ti = HT.filter(a => a <= t).length - 1, tk = HT[ti], tn = HT[ti + 1];
+  const H = j === 2 && iFon(DRAD.hopp, t) === 0 ? 320 : 200;   // Lovas solo: stora hopp åt sidorna
+  let press = 0;
+  if (tk != null && t - tk < DLUFT) {   // i luften: sträckt, armarna ut
+    fri = false; const k = (t - tk) / DLUFT, sn = Math.sin(Math.PI * k), sc = Math.min(1, H / 250);
+    B.lyft -= 4 * H * k * (1 - k); B.strack += 0.07 * sc * Math.abs(1 - 2 * k); B.bred -= 0.05 * sc * Math.abs(1 - 2 * k);
+    B.armar = B.armar.map(v => v + 30 * sn); B.acc = Math.max(B.acc, 0.55 + 0.45 * sn);
+  } else if (tk != null && t - tk < DLUFT + 0.7) { fri = false; press = studsSlag(t - tk - DLUFT) * 0.8; B.acc = Math.max(B.acc, Math.exp(-(t - tk - DLUFT) * 5)); }   // landat: tryck och studs
+  if (tn != null && tn - t < 0.15) { fri = false; press = Math.max(press, 0.7 * Math.sin(Math.PI * (0.15 - (tn - t)) / 0.15)); }   // huk före hoppet
+  B.strack -= 0.12 * press; B.bred += 0.1 * press; B.armar = B.armar.map(v => v - 12 * Math.max(0, press)); B.tryck = Math.max(B.tryck, press);
+  if (j === 2 && iFon(DRAD.hopp, t) === 0) { const ix = HT.filter(a => a <= t && a >= 134).length, xe = m => (m % 2 ? 1 : -1) * 60, k = tk != null && t - tk < DLUFT ? mjuk((t - tk) / DLUFT) : 1; B.x += lerp(xe(ix - 1), xe(ix), k); }
+  if (medI('klapp', j, t)) {   // klappa: tassarna ihop exakt på slaget
+    fri = false; B.klapp = true; const slag = Math.abs(Math.sin(Math.PI * p)), smack = (1 - slag) ** 4;
+    B.strack -= 0.03 * smack; B.bred += 0.025 * smack; B.lyft -= 10 * slag; B.acc = Math.max(B.acc, 0.3 + 0.7 * smack);
+  }
+  const hu = mjuk(clamp((t - HURRA[0] + 0.12) / 0.12)) * mjuk(clamp((HURRA[1] - t) / 0.15));
+  if (hu > 0) { B.armar = B.armar.map(v => lerp(v, 100, hu)); B.acc = Math.max(B.acc, hu); }
+  if (fri) { B.lyft -= 12 * Math.abs(Math.sin(Math.PI * p)); B.luta += 3 * Math.sin(Math.PI * p); B.armar = B.armar.map((v, i) => v + (i ? -8 : 8) * Math.sin(Math.PI * p)); }   // alla gungar lite i takten
+  return B;
+}
+defs.insertAdjacentHTML('beforeend', `<filter id="markskugga" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>`);
+const dansSkugga = el('g', {}, L.figurer); L.figurer.insertBefore(dansSkugga, L.figurer.firstChild);   // rosa kontaktskuggor på golvet
+const brak = el('g', {}, L.figurer);   // gnistor som slår ut på klapp och landning
+const KLAPPSLAG = j => { const ut = []; DRAD.klapp.forEach(([a, b], r) => { for (let n = Math.ceil(fas(a)); BEAT0 + n * BEAT < b; n++) { const t = BEAT0 + n * BEAT; if (medI('klapp', j, t + 0.01)) ut.push(t); } }); return ut; };
+const DKLAPP = DANS.map((d, j) => KLAPPSLAG(j)), DLAND = DANS.map((d, j) => hoppFor(j).map(a => a + DLUFT));
+const poppa = a => a < 0.12 ? 1.15 * a / 0.12 : 1 + 0.15 * Math.exp(-(a - 0.12) * 10) * Math.cos((a - 0.12) * 18);
+function dansare(s) {
+  const skuggor = [], gn = [];
+  DANS.forEach((d, j) => {
+    const B = dansKropp(j, s), B1 = dansKropp(j, s - 0.04), B2 = dansKropp(j, s - 0.09), Bl = dansKropp(j, s - 0.12);
+    // öronen och svansen släpar efter kroppen (013 stallning): ur farten en stund bakåt, landningen fäller dem
+    const v = (B1.lyft - B2.lyft) / 0.05, ora = clamp((-0.008 * v + 24) / 48) * 48 - 24 + 16 * B.tryck, sv = 1.6 * (Bl.luta - B.luta), fl = j === 0 ? 1.6 : 1;
+    const oron = [fl * (ora - sv), fl * (ora + sv)], svans = 3 * Math.sin(s * 3) - 2.2 * Bl.luta - 0.012 * v;
+    const op = clamp((B.acc - 0.35) / 0.3), m = 1.1 * op * op * (3 - 2 * op);   // munnen öppnas bara på takten
+    const bt = (s + j * 0.77) % 3.3, blink = B.acc < 0.6 && bt < 0.16 ? Math.sin(Math.PI * bt / 0.16) : 0;   // var och en blinkar i sin takt
+    const so = soloVikt(j, s), andra = Math.max(...[0, 1, 2].filter(i => i !== j).map(i => soloVikt(i, s))), h = DH * d.h * (1 + 0.14 * so) * (1 - 0.05 * andra), sc = h / 821, slag = Math.abs(Math.sin(Math.PI * fas(s))), x = d.x + (d.flip ? -1 : 1) * B.x * sc;
+    {
+      const kp = { lyft: B.lyft, strack: B.strack, bred: B.bred, oron, svans }, pose2 = B.klapp ? kp : { ...kp, luta: B.luta, x: B.x, armar: B.armar };
+      // lammet och Lova (runda 2, Sanna 2026-11-09 "improve animals rigs claps"): riggens klapp är för korta armar (klövarna vid magens kanter);
+      // armarna −140° och klapp 200 lägger händerna ihop mitt framför magen på slaget (provbänk _test/klapp), isär till magen mellan slagen
+      if (B.klapp) { const [a, b] = DRAD.klapp[iFon(DRAD.klapp, s)], env = mjuk(clamp((s - a) / 0.25)) * mjuk(clamp((b - s) / 0.25)), c = Math.abs(Math.sin(Math.PI * fas(s)));
+        Object.assign(pose2, { fram: [env, env], armar: [env * (-140 + 40 * c), env * (-140 + 40 * c)], klapp: env * (200 - 90 * c) }); }
+      const rorelse = undefined, gem = { x: d.x, y: DY + 22 * so, h, flip: d.flip, humor: 'glad', m, blink, titt: 0, pose2, rorelse };
+      if (j === 0) { djur[0].g.style.display = ''; djurPa(djur[0], gem); } else if (j === 1) djurPa(dansMus, gem); else kaninPa(gem);
+    }
+    const k = 1 - 0.5 * clamp(-B.lyft * sc / (0.9 * h) * 2.5), rx = 0.36 * h * k * (1 + B.bred);
+    if (so > 0.01) skuggor.push(`<ellipse cx="${x.toFixed(1)}" cy="${DY + 22 * so + 6}" rx="${(0.62 * h).toFixed(1)}" ry="${(0.13 * h).toFixed(1)}" fill="#FFF4F8" opacity="${(0.55 * so).toFixed(3)}" filter="url(#markskugga)"/>`);   // ljuset på golvet
+    skuggor.push(`<ellipse cx="${x.toFixed(1)}" cy="${DY + 22 * so + 4}" rx="${rx.toFixed(1)}" ry="${(rx * 0.16).toFixed(1)}" fill="#8a2350" opacity="${(0.32 * k).toFixed(3)}" filter="url(#markskugga)"/>`);
+    DKLAPP[j].forEach(t => { const a = s - t; if (a >= 0 && a < 0.5) gn.push([x, DY - 0.42 * h, a, 0.75]); });   // där tassarna möts
+    DLAND[j].forEach(t => { const a = s - t; if (a >= 0 && a < 0.5) { gn.push([x - 0.24 * h, DY - 12, a, 0.6]); gn.push([x + 0.24 * h, DY - 12, a, 0.6]); } });
+  });
+  dansSkugga.innerHTML = skuggor.join('');
+  brak.innerHTML = gn.map(([x, y, a, sk]) => [[-1, -0.6], [1, -0.8], [0.1, -1.4]].map(([dx, dy], i) => { const r = (9 + 3 * i) * sk * poppa(a), ut = 1 + 1.4 * a;
+    return `<path d="${STJ(r)}" transform="translate(${(x + dx * 55 * sk * ut).toFixed(1)} ${(y + dy * 40 * sk * ut).toFixed(1)})" fill="#fff" stroke="#F06FA2" stroke-width="3" opacity="${(1 - a / 0.5).toFixed(2)}"/>`; }).join('')).join('');
+  // kameran: gruppen, eller nära den som har solot (013 SOLO_Z); golvet skakar lite när de landar
+  const SEG = [[128.4, null], [130.4, 1], [131.95, 0], [134.05, 2], [135.3, null]], i = SEG.filter(([a]) => s >= a).length - 1;
+  const mal = w => w == null ? [690, 500, 1.05] : [lerp(688, DANS[w].x, 0.2), 490, 1.06], A = mal(i > 0 ? SEG[i - 1][1] : null), Bm = mal(SEG[i][1]), k = inUt(clamp((s - SEG[i][0]) / 0.4));   // solot: lite närmare och mot den som har solot, men alla tre hela (runda 4; förut zoom 1,3 på den ena)
+  const skak = DLAND.flat().reduce((acc, t) => { const q = s - t; return acc + (q >= 0 && q < 0.4 ? 5 * Math.exp(-14 * q) * Math.cos(40 * q) : 0); }, 0) / 2;
+  const z0 = lerp(1.0, 1, inUt(del(128.4, 129.6, s))) - 0.05 * inUt(del(139, 140.6, s));
+  kit.kamera(lerp(A[0], Bm[0], k), lerp(A[1], Bm[1], k) + skak, lerp(A[2], Bm[2], k) * z0);
+}
+// djuren vid vägen (v2-figurer ur 007:s riggar)
+const djurPa = (f, p) => f.pose({ humor: 'glad', ...p, y: p.y + (p.dy || 0), s: p.h / (f.F.bbox[3] - f.F.bbox[1]) });
+function toppMolnVag(s) { moln([['stor', 700 - 6 * (s - 141), 130, 300], ['liten', 1150 - 6 * (s - 141), 110, 170]]); }
+
+const FIA03 = [4.4, 6.2, 13.0, 14.6];   // in, varven, ut (sångtid)
+function fia03(s) {   // runt bilen: ett lutande, ojämnt varv kring Mille och bilen → [x, y, z]; z = 1 framför (lägre), −1 bakom (högre, ovanför öronen)
+  const [a, b, c, d] = FIA03, T = (c - b) / 2, u = s - b, mx = BIL_X + 10;
+  const v = 2 * Math.PI * u / T - Math.PI / 2 + 0.35 * Math.sin(3 * Math.PI * u / T + 0.4), z = -Math.sin(v);   // ojämn fart: lite långsammare, lite snabbare
+  const dopp = 26 * Math.max(0, Math.sin(2.4 * s + 1)) ** 8;   // små dyk, och upp igen
+  const varv = [mx + 330 * Math.cos(v) + 22 * Math.sin(2 * v + 1), 370 + 150 * z - 30 * z * z + 12 * Math.sin(3.3 * u + 0.5) + dopp];
+  const inn = mjuk(del(a, b, s)), ut = mjuk(del(c, d, s));   // mjukt in och mjukt ut, i bågar
+  const p = [lerp(W + 120, varv[0], inn), lerp(150, varv[1], inn) - 70 * Math.sin(Math.PI * inn)];
+  return [lerp(p[0], W + 150, ut), lerp(p[1], -80, ut) - 60 * Math.sin(Math.PI * ut), z * inn * (1 - ut)];
+}
+const START = SKOTT.map(([, a]) => a);
+const skott = s => { let i = 0; while (i + 1 < START.length && s >= START[i + 1]) i++; return i; };
+const ansiktsPunkt = () => BF || bil.musPunkt([512, 420]);   // kritirisen runt ballongens ansikte (slutet), annars Milles
+// runda 6 (förslag 1): halvnära på Mille i bilen, mjukt in och ut; anropas efter iBil så att ansiktets punkt är aktuell
+function halvnara(s, a, b, z, dy = 40) { const k = mjuk(del(a, a + 0.6, s)) * (1 - mjuk(del(b - 0.6, b, s))); if (k <= 0) return;
+  const [fx, fy] = bil.musPunkt([512, 420]); kit.kamera(lerp(W / 2, fx, k), lerp(H / 2, fy + dy, k), lerp(1, z, k)); }
+function render(t) {
+  const s = t - FORSPEL; nollstall(); ballAnsikte(ballUtt(s)); ritad.removeAttribute('transform'); kritaG.innerHTML = bGnistor.innerHTML = '';
+  SKOTT[skott(s)][2](s); vip(s);
+  molnsvep(s);
+  // kritirisen runt Milles ansikte (bilen står still och kameran också)
+  const pa15 = s >= IRIS[0], [ix, iy] = pa15 ? ansiktsPunkt() : [0, 0];
+  const ir = s < IRIS[1] ? lerp(1220, IRIS_R, mjuk(del(IRIS[0], IRIS[1], s))) : lerp(IRIS_R, 0, mjuk(del(IRIS[2], IRIS[3], s)));
+  const ring = 'M' + Array.from({ length: 145 }, (_, i) => { const a = i / 144 * 2 * Math.PI, rr = ir * (1 + 0.07 * Math.sin(9 * a + s * 0.8));
+    return `${(ix + rr * Math.cos(a)).toFixed(1)} ${(iy + rr * Math.sin(a)).toFixed(1)}`; }).join('L') + 'Z';
+  iris.style.display = pa15 ? '' : 'none';
+  iris.setAttribute('d', `M-50 -50H${W + 50}V${H + 50}H-50Z ${ring}`);
+  irisKant.setAttribute('d', pa15 && ir > 1 ? ring : ''); irisKant.setAttribute('stroke-width', Math.min(14, ir / 4));
+}
+
+// ---------- ljud (scentid = sångtid + FORSPEL) ----------
+const LJ = (namn, s, o) => kit.ljud(namn, s + FORSPEL, o);
+const rost = async (namn, s, vol = 1) => { const fil = `assets/ljud/roster/${namn}.m4a`; if ((await fetch(ROT + fil)).ok) LJ(fil, s, { vol, fade: 0.05 }); };
+// Shannys repliker i rosa-favoritfarg-en/ (tysta tills filerna finns)
+const R = { nu: 'rosa-favoritfarg-en/01-lets-see', hmm: 'rosa-favoritfarg-en/02-hmm', svar: 'rosa-favoritfarg-en/03-a-flower' };
+await rost(R.nu, -11.3); await rost(R.hmm, -6.2);   // runda 7 (Sanna 2026-11-09, ny tagning med Malin: "use this"): "Nu ska vi se vad kritan ritar." … "Hmm." … "En blomma!"
+   // "Titta!" i stället för "Vad ritar kritan?" som 013 (0f1ff22, Sanna 2026-11-09)  // som 007:s ritintro: hmm 4,6 s före svaret
+await rost(R.svar, -1.6);   // Malins nya repliker: tysta tills filerna finns
+LJ('boing', -1.6, { vol: 0.3 }); LJ('pling', -1.4, { vol: 0.4 });
+SVEP.forEach(a => LJ('swoosh', a - 0.7, { vol: 0.45 }));
+BLOM.slice(3).filter((_, i) => i % 3 === 0).forEach(([t]) => LJ('pop', t, { vol: 0.22 }));   // blommorna poppar upp
+GLASSRAD.forEach((_, j) => { LJ('pop', RAD_IN + 0.45 * j + 0.05, { vol: 0.35 }); LJ('pling', RAD_IN + 0.45 * j + 0.1, { vol: 0.2 + 0.05 * j }); });   // glassarna på rad poppar fram
+RAD_HOPP.forEach(l => l.filter(([, , h]) => h >= 90).forEach(([a, d]) => LJ('boing', a + d, { vol: 0.15, langd: 0.4 }))); LJ('glitter', RAD_SIST + 0.7, { vol: 0.35 }); LJ('boing', RAD_SIST + 0.7, { vol: 0.25, langd: 0.45 });   // vågen, sista hoppet
+[[1.6, 19.8], [24.9, 33.0], [83.45, 89.9], [51.2, 53.8], [91.5, 100.7], [141.1, 160.9]].forEach(([a, b]) => LJ('brum', a, { loop: true, langd: b - a, vol: 0.3, fade: 0.6 }));
+[74.05].forEach(a => LJ('boing', a + 0.38, { vol: 0.2, langd: 0.42 }));   // studsarna på molnet
+const E = (namn, v = 1) => `assets/ljud/effekter/${namn}/${namn}-${v}.m4a`;   // effekter som kit.js inte känner till (LJUDFILER)
+LJ(E('krita-ritar', 3), RT.rit[0] - 0.1, { loop: true, langd: RT.rit[1] - RT.rit[0] + 0.2, vol: 1.2, fade: 0.4 });   // kritan ritar (skillen kritan-ritar: krita-ritar i loop, inget skrrrrt)
+// granskningen 2026-11-09 punkt 8: fler effekter (projektets bibliotek först, visselpipan ur Openverse)
+[72.03, 73.13, 75.0].forEach((a, i) => { LJ(E('hopp-mjuk', 1 + i % 6), a - 0.03, { vol: 0.28}); LJ(E('landa-mjuk', 1 + i % 8), a + 0.5, { vol: 0.38}); LJ(E('puff', 1 + i % 3), a + 0.5, { vol: 0.22}); });   // molnhoppen i refräng 2
+LJ(E('landa-mjuk', 5), 78.04, { vol: 0.3}); LJ(E('puff', 2), 78.04, { vol: 0.2});   // når molnet högst upp
+LJ(E('hopp-mjuk', 3), 80.97, { vol: 0.3}); LJ(E('visselpipa-ner', 1), 81.25, { vol: 0.35 });   // kliver av och faller
+LJ(E('studs', 2), 84.6, { vol: 0.4}); LJ(E('landa-mjuk', 6), 84.6, { vol: 0.4}); LJ(E('glimt', 1), 84.65, { vol: 0.25 });   // landar i bilen
+[[4.4, 1], [8.0, 2], [11.6, 3]].forEach(([a, v]) => LJ('fladder', a, { vol: 0.2, variant: v, langd: 3.4, fade: 0.5 }));   // Fia flaxar runt bilen
+LJ(E('glimt', 1), 23.0, { vol: 0.35 }); [24.45, 24.9].forEach(a => LJ(E('studs', 1), a, { vol: 0.18}));   // närbilden på blomman, den skuttar
+LJ('pling', 91.5, { vol: 0.3 });   // lammet pekar på skylten
+RAD_BYT.forEach(([a, d]) => { LJ(E('hopp-mjuk', 1), a - 0.03, { vol: 0.25 }); });   // glassarna byter plats
+for (let n = Math.ceil(fas(RAD_ALLA)); n <= Math.floor(fas(RAD_SIST - 0.3)); n++) LJ(E('studs', 1 + n % 4), slagTid(n) + 0.42, { vol: 0.1});   // alla glassarna landar på slaget
+[66.5, 67.7].forEach(a => LJ('boing', a, { vol: 0.12, langd: 0.4 }));   // ballongen mot molnet
+{ const K = a => 100.4 + a;   // kiosken (Sanna 2026-11-09: "more sound effects when dropping icecream and getting new")
+  KI.val.forEach(a => LJ('pop', K(a), { vol: 0.3 })); KI.valHopp.slice(0, 2).forEach(a => LJ('boing', K(a), { vol: 0.12, langd: 0.4 })); LJ('pling', K(1.0), { vol: 0.45 }); LJ('glitter', K(1.05), { vol: 0.25 });
+  LJ('pop', K(KI.fram - 0.05), { vol: 0.4 });
+  for (let a = KI.vingla; a < KI.tipp; a += 2 * BEAT) LJ('boing', K(a), { vol: 0.1, langd: 0.35 });   // kulan vinglar
+  LJ('hjul-gnissel', K(KI.tipp), { vol: 0.25, langd: 0.7 }); LJ('swoosh', K(KI.av), { vol: 0.4 });
+  LJ('plask', K(KI.land), { vol: 0.55 }); LJ('plupp', K(KI.land), { vol: 0.5 }); LJ('duns', K(KI.land), { vol: 0.25 });
+  LJ('kiosk-pling', K(KI.overr), { vol: 0.4 }); LJ(E('glimt', 2), K(KI.overr), { vol: 0.35 });   // trollspöet kommer fram
+  KI.kulor.forEach((a, i) => { LJ(E('glitter', 1 + i), K(a) - 0.3, { vol: 0.28 }); LJ('pop', K(a) - 0.04, { vol: 0.4 }); LJ('pling', K(a), { vol: 0.25 + 0.06 * i }); });   // trolleri: glitter när spöet svingas, pop när kulan kommer
+  LJ('glitter', K(KI.kulor[2] + 0.1), { vol: 0.35 }); LJ('jubel', K(KI.hurra), { vol: 0.25 }); }
+LJ('swoosh', 76.35, { vol: 0.5 }); LJ('glitter', 76.9, { vol: 0.4 }); LJ('swoosh', 80.8, { vol: 0.3 }); LJ('glitter', 74.1, { vol: 0.35 }); LJ('pling', 74.15, { vol: 0.3 });   // upp bland molnen; klippet till glassberget
+LJ('fniss', 59.85, { vol: 0.6 });
+LJ(E('mus-pip', 9), 3.6, { vol: 0.3 }); LJ(E('mus-pip', 5), 12.4, { vol: 0.3 });   // runda 7: hon vinkar i förspelet (sången börjar 14,3)
+// Milles små ljud (runda 3, Sanna 2026-11-09: "add sound effect like gigle, pip, hehe to millie"): bara i pauser och instrumentala delar, lågt
+LJ(E('mus-pip', 4), 47.5, { vol: 0.35 }); LJ(E('fniss', 2), 48.8, { vol: 0.35 }); LJ(E('mus-pip', 6), 50.3, { vol: 0.35 });   // runda 7: Sannas nya musljud (mus-pip 4–9)   // molnhoppen i refräng 1 (instrumentalt 47–55,6)
+LJ(E('fniss', 3), 84.85, { vol: 0.35 });   // landar i bilen (paus efter "allting är rosa")
+LJ(E('fniss', 1), 112.0, { vol: 0.3 });   // får tre nya kulor (mellanspelet)
+LJ(E('mus-pip', 8), 166.3, { vol: 0.3 });   // efter "hurra" i discot (klappen sjungs, så inget där)
+// glassarnas visselpipa (Sanna 2026-11-09: "2.28 maybe ice cream whistle"), mellanspelet: hopp, vågen, platsbytet, sista stora hoppet
+LJ(E('visselpipa-upp', 1), 119.2, { vol: 0.22 }); LJ(E('visselpipa-upp', 2), 120.95, { vol: 0.22 }); RAD_BYT.forEach(([a, d]) => LJ('boing', a + d / 2, { vol: 0.22, langd: 0.4 })); LJ(E('visselpipa-upp', 1), 126.85, { vol: 0.25 });   // runda 4: glassarna hoppar bock över varandra, "bonk" när de korsas   // ballongen fnissar när kameran kommer nära
+KLISTER.forEach(([t]) => LJ('klistra', t, { vol: 0.5 }));   // klistermärkena i sista refrängen
+SYM.forEach(([a]) => LJ('klistra', a, { vol: 0.3 }));   // rörelsesymbolen i discot
+LJ('glitter', 168.1, { vol: 0.3 }); LJ('swoosh', 165.6, { vol: 0.3 }); LJ('pling', 43.9, { vol: 0.35 }); LJ('swoosh', 44.1, { vol: 0.3 }); LJ('glitter', 46.7, { vol: 0.25 });   // ballongen i tassen, upp, släpper
+[...R1.hopp, ...R1.studs].forEach(a => LJ('boing', a + 0.38, { vol: 0.18, langd: 0.42 }));   // refräng 1: molnhoppen
+LJ('swoosh', IRIS[0], { vol: 0.35 });
+
+window.SKOTT_ID = SKOTT.map(([id]) => id); window.SKOTT_START = START.map(a => a + FORSPEL);
+kit.kor(render, SLUT + FORSPEL, { sang: [-FORSPEL, SLUT] });
+})();
+</script>
+</body></html>
