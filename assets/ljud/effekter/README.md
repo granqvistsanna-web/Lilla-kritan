@@ -98,10 +98,12 @@ Djurrösterna kommer från piloten Lilla Kvack (`produktion/sfx/new/`). Inga ord
 | `cykelklocka` | 1 | 2,0 s | en cykelklocka ringer två gånger (cykeln), Gissa teckningen, ElevenLabs SFX |
 | `buss-dorr` | 2 | 2,0 s | bussdörren öppnas och stängs med ett pys (bussen), Gissa teckningen, ElevenLabs SFX |
 | `pick` | 1 | 1,7 s | en höna pickar i marken (hönan), Gissa teckningen, ElevenLabs SFX |
-| `trav` | 1 | 1,8 s | en häst travar några steg (hästen), Gissa teckningen, ElevenLabs SFX |
+| `trav` | 3 | 1,8–5,9 s | en häst travar några steg (hästen). 1: Gissa teckningen, ElevenLabs SFX, mycket svagt (topp −29 dBFS). 2: jämn, rask takt, 5,1 s; 3: lugnare, ojämna steg, hästen går, 5,9 s. 2–3 från Sanna 2026-12-12 (*horse walking sound*), **ca 20 dB starkare än `trav-1`**: sänk volymen om du byter. Originalen i `produktion/ljud-original/effekter/trav/` |
 | `gung-knarr` | 1 | 1,4 s | gungans kedjor knarrar (gungan), Gissa teckningen, ElevenLabs SFX |
 | `kluck` | 1 | 1,9 s | **en höna, inte vätska** (vätskan är `klunk`): en riktig höna kacklar (hönan), Gissa teckningen, ElevenLabs SFX |
-| `gnagg` | 1 | 1,8 s | en riktig häst gnäggar (hästen), Gissa teckningen, ElevenLabs SFX |
+| `gnagg` | 5 | 1,2–3,3 s | en riktig häst gnäggar (hästen). 1: Gissa teckningen, ElevenLabs SFX. Från Sanna 2026-12-12: 2 långt, starkt gnägg (3,3 s); 3 mellanlångt (2,5 s); 4 kort, svagare svar (1,2 s, slutet av samma tagning som 3); 5 lugnt, kort gnägg (1,7 s). 2 och 3 lika starka som 1, 4 och 5 är 4 och 2 dB svagare. Originalen i `produktion/ljud-original/effekter/gnagg/` |
+| `hast-ater` | 1 | 5,3 s | hästen äter: fem tuggor i lugn takt (bondgården). Från Sanna 2026-12-12 (*horse eating sound*), topp −11 dBFS. Originalet i `produktion/ljud-original/effekter/hast-ater/` |
+| `hast-mhm` | 1 | 1,7 s | ett litet tecknat djur hummar nöjt "mm-hm" (whisper hör "Mm-hm!" på svenska och engelska, inga andra ord): hästen svarar ja eller är nöjd. Från Sanna 2026-12-12 (*cute cartoon animal*), lika starkt som `gnagg-mjuk`. Originalet i `produktion/ljud-original/effekter/hast-mhm/` |
 | `mjau` | 1 | 1,4 s | en kattunge säger mjau (katten), Gissa teckningen, ElevenLabs SFX |
 | `kazoo` | 2 | 2,7 / 1,6 s | en leksakskazoo tutar (ABC K engelska). 1: [Two Kazoo Fanfare](https://freesound.org/people/pel2na/sounds/321937/), pel2na, CC0; 2: [kazoo tin](https://freesound.org/people/Saltbearer/sounds/506307/), Saltbearer, CC0 (Openverse 2026-12-06); originalen i `produktion/ljud-original/effekter/kazoo/` |
 | `noff` | 5 | 1,0–1,8 s | en riktig gris grymtar (grisen). 1: Gissa teckningen, ElevenLabs SFX. 2–5: vanliga svar i 020, ur [Pig - Grunt 1–4](https://freesound.org/people/JarredGibb/sounds/233169), JarredGibb, CC0 (Openverse 2026-11-10) |

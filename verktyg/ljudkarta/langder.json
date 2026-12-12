@@ -2184,52 +2184,52 @@
 2.0
 ],
 "mjau-aah/mjau-aah-1.m4a": [
-1795356480.9030855,
-0.76
+1796508019.272415,
+0.9
 ],
 "mjau-aah/mjau-aah-2.m4a": [
-1795356481.261284,
-0.75
+1796508019.4963698,
+0.9
 ],
 "mjau-aah/mjau-aah-3.m4a": [
-1795356481.631346,
-0.75
+1796508019.7194319,
+0.89
 ],
 "mjau-aah/mjau-aah-4.m4a": [
-1795356481.990432,
-0.68
+1796508020.0195935,
+0.83
 ],
 "mjau-fraga/mjau-fraga-1.m4a": [
-1795356482.5684354,
-0.44
+1796508020.2508225,
+0.6
 ],
 "mjau-fraga/mjau-fraga-2.m4a": [
-1795356482.9767537,
-0.39
+1796508020.457423,
+0.55
 ],
 "mjau-fraga/mjau-fraga-3.m4a": [
-1795356483.2641993,
-0.56
-],
-"mjau-fraga/mjau-fraga-4.m4a": [
-1795356483.5414255,
-0.38
-],
-"mjau-glad/mjau-glad-1.m4a": [
-1795356483.910776,
+1796508020.655514,
 0.68
 ],
+"mjau-fraga/mjau-fraga-4.m4a": [
+1796508020.8515937,
+0.55
+],
+"mjau-glad/mjau-glad-1.m4a": [
+1796508021.0788174,
+0.85
+],
 "mjau-glad/mjau-glad-2.m4a": [
-1795356484.3642437,
-0.71
+1796508021.3214877,
+0.88
 ],
 "mjau-glad/mjau-glad-3.m4a": [
-1795356484.6628873,
-0.63
+1796508021.534555,
+0.8
 ],
 "mjau-glad/mjau-glad-4.m4a": [
-1795356485.0024643,
-0.66
+1796508021.7425334,
+0.83
 ],
 "mjau-gullig/mjau-gullig-1.m4a": [
 1794585763.6838396,
@@ -2280,20 +2280,20 @@
 0.94
 ],
 "mjau-prat/mjau-prat-1.m4a": [
-1795356485.3654404,
-0.86
+1796508021.9735143,
+0.99
 ],
 "mjau-prat/mjau-prat-2.m4a": [
-1795356485.7894142,
-0.77
+1796508022.2063458,
+0.93
 ],
 "mjau-prat/mjau-prat-3.m4a": [
-1795356486.1472297,
-0.79
+1796508022.5015414,
+0.96
 ],
 "mjau-prat/mjau-prat-4.m4a": [
-1795356486.498025,
-0.84
+1796508022.7820716,
+0.98
 ],
 "mjau-puttar/mjau-puttar-1.m4a": [
 1795097410.3895948,
@@ -4530,5 +4530,605 @@
 "vind-host/vind-host-1.m4a": [
 1795802442.841489,
 68.0
+],
+"ba-gullig-en/ba-gullig-1.m4a": [
+1796389910.4207962,
+0.88
+],
+"doktor-bra-en/doktor-bra-1.m4a": [
+1796389710.562533,
+0.88
+],
+"doktor-hej-en/doktor-hej-2.m4a": [
+1796389697.1269448,
+0.83
+],
+"doktor-hejda-en/doktor-hejda-1.m4a": [
+1796389698.4080596,
+1.2
+],
+"fagel-hes/fagel-hes-1.m4a": [
+1796556564.3456814,
+1.12
+],
+"fagel-ledsen/fagel-ledsen-1.m4a": [
+1796567339.3584166,
+0.86
+],
+"fagel-sprucket/fagel-sprucket-1.m4a": [
+1796567339.4125578,
+0.89
+],
+"fagelsang/fagelsang-1.m4a": [
+1796472311.42338,
+4.5
+],
+"fagelsang/fagelsang-2.m4a": [
+1796472319.7259347,
+4.5
+],
+"fagelsang/fagelsang-3.m4a": [
+1796472324.0673366,
+2.2
+],
+"glugg/glugg-1.m4a": [
+1796886448.9174757,
+4.0
+],
+"glugg/glugg-2.m4a": [
+1796886449.1413293,
+3.0
+],
+"glugg/glugg-3.m4a": [
+1796886449.4693267,
+3.0
+],
+"gnagg/gnagg-2.m4a": [
+1797105129.2175336,
+3.32
+],
+"gnagg/gnagg-3.m4a": [
+1797105129.5557942,
+2.47
+],
+"gnagg/gnagg-4.m4a": [
+1797105129.8223195,
+1.17
+],
+"gnagg/gnagg-5.m4a": [
+1797105130.1286733,
+1.68
+],
+"gnagg-gullig-en/gnagg-gullig-1c.m4a": [
+1796389796.7203994,
+0.73
+],
+"gnagg-gullig-en/gnagg-gullig-1d.m4a": [
+1796389796.940174,
+0.76
+],
+"gnagg-gullig-en/gnagg-gullig-1e.m4a": [
+1796389915.9472458,
+0.75
+],
+"gnagg-gullig-en/gnagg-gullig-1f.m4a": [
+1796389916.1774764,
+0.73
+],
+"gnagg-gullig-en/gnagg-gullig-8c.m4a": [
+1796389805.579769,
+1.08
+],
+"gnagg-gullig-en/gnagg-gullig-8d.m4a": [
+1796389805.8244345,
+1.08
+],
+"gnagg-gullig-en/gnagg-gullig-8e.m4a": [
+1796389806.1170576,
+1.08
+],
+"gnagg-gullig-en/gnagg-gullig-8f.m4a": [
+1796389806.3846002,
+1.08
+],
+"gnagg-mjuk-en/gnagg-mjuk-hej-b.m4a": [
+1796389915.5061946,
+0.88
+],
+"gnagg-mjuk-en/gnagg-mjuk-hej.m4a": [
+1796389915.2461896,
+0.79
+],
+"gnagg-mjuk-en/gnagg-mjuk-hejda.m4a": [
+1796389754.3004086,
+1.08
+],
+"gnagg-mjuk-en/gnagg-mjuk-nej.m4a": [
+1796413007.4918141,
+0.7
+],
+"gnagg-nej-en/gnagg-nej-3.m4a": [
+1796397173.8264225,
+0.75
+],
+"groda-fortjust-en/groda-fortjust-1.m4a": [
+1796389655.3111885,
+1.0
+],
+"groda-fortjust-en/groda-fortjust-2.m4a": [
+1796389655.5175436,
+0.88
+],
+"groda-fortjust-en/groda-fortjust-3.m4a": [
+1796389655.7109528,
+0.88
+],
+"groda-hej-en/groda-hej-1.m4a": [
+1796389607.7101176,
+0.8
+],
+"groda-hej-en/groda-hej-2.m4a": [
+1796389607.9310467,
+0.59
+],
+"groda-hejda-en/groda-hejda-1.m4a": [
+1796389614.1201282,
+1.0
+],
+"groda-hejda-en/groda-hejda-2.m4a": [
+1796389614.3096964,
+0.8
+],
+"groda-nyfiken-en/groda-nyfiken-1.m4a": [
+1796389650.77478,
+0.59
+],
+"groda-nyfiken-en/groda-nyfiken-3.m4a": [
+1796389650.9559748,
+0.54
+],
+"hast-ater/hast-ater-1.m4a": [
+1797105131.289169,
+5.34
+],
+"hast-mhm/hast-mhm-1.m4a": [
+1797105131.5751023,
+1.7
+],
+"i-a/i-a-glad-1.m4a": [
+1796768177.4881554,
+1.23
+],
+"i-a/i-a-glad-2.m4a": [
+1796768178.0332708,
+1.36
+],
+"i-a/i-a-glad-3.m4a": [
+1796768178.2605147,
+1.21
+],
+"i-a/i-a-glad-4.m4a": [
+1796768178.45448,
+1.27
+],
+"i-a/i-a-hejda-1.m4a": [
+1796768180.399669,
+1.48
+],
+"i-a/i-a-hejda-2.m4a": [
+1796768180.5804567,
+1.48
+],
+"i-a/i-a-hejda-3.m4a": [
+1796768180.8495572,
+1.48
+],
+"i-a/i-a-hejda-4.m4a": [
+1796768181.0693507,
+1.2
+],
+"i-a/i-a-nyfiken-1.m4a": [
+1796768179.7030003,
+0.94
+],
+"i-a/i-a-nyfiken-2.m4a": [
+1796768179.8717446,
+1.06
+],
+"i-a/i-a-nyfiken-3.m4a": [
+1796768180.0453355,
+1.02
+],
+"i-a/i-a-nyfiken-4.m4a": [
+1796768180.2242544,
+1.07
+],
+"i-a/i-a-skri-1.m4a": [
+1796881401.5535872,
+1.37
+],
+"i-a/i-a-skri-2.m4a": [
+1796881402.1454403,
+1.45
+],
+"i-a/i-a-sur-1.m4a": [
+1796768178.6627676,
+1.6
+],
+"i-a/i-a-sur-2.m4a": [
+1796768178.8553333,
+1.4
+],
+"i-a/i-a-sur-3.m4a": [
+1796768179.0533617,
+1.36
+],
+"i-a/i-a-sur-4.m4a": [
+1796768179.3441246,
+1.6
+],
+"i-a-en/i-a-hejda-1.m4a": [
+1797081845.9729238,
+1.18
+],
+"i-a-en/i-a-skri-1.m4a": [
+1797081845.1892087,
+1.38
+],
+"i-a-en/i-a-skri-2.m4a": [
+1797081845.4749875,
+1.48
+],
+"i-a-en/i-a-sur-1.m4a": [
+1797081845.7249608,
+1.52
+],
+"is-glid/is-glid-1.m4a": [
+1796414941.7783763,
+1.8
+],
+"is-glid/is-glid-2.m4a": [
+1796414941.789242,
+1.2
+],
+"is-glid/is-glid-3.m4a": [
+1796414941.8024406,
+2.0
+],
+"kanin-gullig-en/kanin-hej-1.m4a": [
+1796389550.9888713,
+0.65
+],
+"kanin-gullig-en/kanin-hej-4.m4a": [
+1796389551.2455513,
+0.7
+],
+"kanin-gullig-en/kanin-hejda-2.m4a": [
+1796389555.2355258,
+1.09
+],
+"kanin-gullig-en/kanin-hejda-3.m4a": [
+1796389555.5820215,
+0.96
+],
+"kanin-ledsen/kanin-ledsen-1.m4a": [
+1796596427.031739,
+1.2
+],
+"kanin-ledsen/kanin-ledsen-2.m4a": [
+1796596427.3424351,
+1.36
+],
+"kanin-ledsen/kanin-ledsen-3.m4a": [
+1796596427.6299071,
+1.36
+],
+"kanin-ledsen/kanin-ledsen-4.m4a": [
+1796596428.0096474,
+1.36
+],
+"kanin-ledsen/provlyssna-kanin-ledsen.m4a": [
+1796596428.5224617,
+7.38
+],
+"kanin-ny-en/kanin-ny-hej-2.m4a": [
+1796389577.3427675,
+0.78
+],
+"kattunge-mjau/kattunge-mjau-1.m4a": [
+1796804111.1461499,
+0.88
+],
+"kattunge-mjau/kattunge-mjau-2.m4a": [
+1796804111.223221,
+1.0
+],
+"kattunge-mjau/kattunge-mjau-3.m4a": [
+1796804111.3036358,
+1.0
+],
+"kattunge-mjau/kattunge-mjau-4.m4a": [
+1796804111.3867168,
+1.0
+],
+"kattunge-mjau/kattunge-mjau-5.m4a": [
+1796804111.4679072,
+0.96
+],
+"kattunge-mjau/kattunge-mjau-6.m4a": [
+1796804111.550391,
+1.0
+],
+"kazoo/kazoo-1.m4a": [
+1796596791.6924093,
+2.67
+],
+"kazoo/kazoo-2.m4a": [
+1796596791.797572,
+1.56
+],
+"kluck/kluck-2.m4a": [
+1796673303.2837348,
+0.76
+],
+"kluck/kluck-3.m4a": [
+1796673303.450158,
+0.88
+],
+"kluck/kluck-4.m4a": [
+1796673303.6005344,
+0.57
+],
+"kluck/kluck-5.m4a": [
+1796673303.7771375,
+1.23
+],
+"kluck/kluck-6.m4a": [
+1796673303.97392,
+1.88
+],
+"knack-is/knack-is-1.m4a": [
+1796414941.8124893,
+0.35
+],
+"knack-is/knack-is-2.m4a": [
+1796414941.824067,
+0.35
+],
+"mjau-gullig-en/mjau-gullig-1.m4a": [
+1796389779.622804,
+0.85
+],
+"mjau-gullig-en/mjau-gullig-8.m4a": [
+1796389722.4277854,
+0.91
+],
+"mjolk-hink/mjolk-hink-1.m4a": [
+1796886448.0745037,
+3.0
+],
+"mjolk-hink/mjolk-hink-2.m4a": [
+1796886448.2530956,
+3.0
+],
+"mjolk-hink/mjolk-hink-3.m4a": [
+1796886448.4434633,
+3.0
+],
+"mjolk-hink/mjolk-hink-4.m4a": [
+1796886448.7215865,
+2.5
+],
+"mu/mu-5.m4a": [
+1796880672.591788,
+1.6
+],
+"mu/mu-6.m4a": [
+1796880672.7136257,
+1.6
+],
+"mu/mu-7.m4a": [
+1796880672.8318362,
+1.6
+],
+"mu/mu-8.m4a": [
+1796880672.952237,
+1.6
+],
+"mu/mu-9.m4a": [
+1796880673.0738137,
+1.6
+],
+"mu/mu-10.m4a": [
+1796880673.1929302,
+1.6
+],
+"mu/mu-11.m4a": [
+1796885958.2841437,
+1.6
+],
+"mu/mu-12.m4a": [
+1796885958.443867,
+1.6
+],
+"mu/mu-13.m4a": [
+1796885958.658055,
+1.6
+],
+"mu/mu-14.m4a": [
+1796885958.869212,
+1.61
+],
+"mu/mu-15.m4a": [
+1796885959.0662208,
+1.6
+],
+"mu/mu-16.m4a": [
+1796885959.2589161,
+1.61
+],
+"mus-hej-en/mus-hej-1.m4a": [
+1796389602.5326767,
+0.8
+],
+"mus-hej-en/mus-hej-2.m4a": [
+1796389602.7525752,
+0.71
+],
+"mus-hej-en/mus-hej-3.m4a": [
+1796389602.9993703,
+0.79
+],
+"mus-hejda-en/mus-hejda-1.m4a": [
+1796389605.9221866,
+1.2
+],
+"mus-hejda-en/mus-hejda-3.m4a": [
+1796389606.197872,
+1.2
+],
+"pip-mjau/pip-mjau-1.m4a": [
+1796767968.31235,
+0.64
+],
+"pip-mjau/pip-mjau-2.m4a": [
+1796767968.4878733,
+0.8
+],
+"pip-mjau/pip-mjau-3.m4a": [
+1796767968.6620731,
+0.63
+],
+"pip-mjau/pip-mjau-4.m4a": [
+1796767968.872449,
+0.62
+],
+"raket-start/raket-start-1.m4a": [
+1796242133.1272552,
+3.5
+],
+"raket-start/raket-start-2.m4a": [
+1796242451.8317118,
+5.65
+],
+"rav-gullig-en/rav-gullig-1.m4a": [
+1796389547.7278004,
+0.74
+],
+"rav-gullig-en/rav-gullig-1b.m4a": [
+1796389548.0980537,
+0.86
+],
+"rav-gullig-en/rav-gullig-8.m4a": [
+1796389560.203693,
+0.87
+],
+"rav-gullig-en/rav-gullig-8b.m4a": [
+1796389560.5667415,
+1.03
+],
+"rav-gullig-en/rav-gullig-8c.m4a": [
+1796389561.0633218,
+0.96
+],
+"skall/skall-1.m4a": [
+1796808204.330036,
+0.32
+],
+"skall/skall-2.m4a": [
+1796808211.0889883,
+0.4
+],
+"skall/skall-3.m4a": [
+1796808211.1561913,
+0.42
+],
+"skall/skall-dubbel.m4a": [
+1796808204.5835474,
+0.82
+],
+"spinn-gullig-en/spinn-gullig-1c.m4a": [
+1796389664.365181,
+0.66
+],
+"spinn-gullig-en/spinn-gullig-1d.m4a": [
+1796389664.5625842,
+0.73
+],
+"spinn-gullig-en/spinn-gullig-1e.m4a": [
+1796389664.7539673,
+0.58
+],
+"spinn-gullig-en/spinn-gullig-1f.m4a": [
+1796389664.9672177,
+0.59
+],
+"spinn-gullig-en/spinn-gullig-8c.m4a": [
+1796389660.2030385,
+0.73
+],
+"spinn-gullig-en/spinn-gullig-8e.m4a": [
+1796389660.4046218,
+0.82
+],
+"stjarnfall/stjarnfall-1.m4a": [
+1796414508.6829503,
+1.58
+],
+"stjarnfall/stjarnfall-2.m4a": [
+1796414511.951876,
+1.95
+],
+"stjarnfall/stjarnfall-3.m4a": [
+1796414495.7965672,
+2.64
+],
+"syrsa-kort/syrsa-kort-1.m4a": [
+1796594312.598361,
+0.9
+],
+"syrsa-kort/syrsa-kort-2.m4a": [
+1796594312.7756333,
+0.78
+],
+"trav/trav-2.m4a": [
+1797105130.5008712,
+5.11
+],
+"trav/trav-3.m4a": [
+1797105130.8756235,
+5.85
+],
+"tvattbjorn-gullig-en/tvattbjorn-gullig-1.m4a": [
+1796389724.900942,
+0.84
+],
+"tvattbjorn-gullig-en/tvattbjorn-gullig-8.m4a": [
+1796389745.4998736,
+1.2
+],
+"tvattbjorn-gullig-en/tvattbjorn-gullig-8b.m4a": [
+1796389745.716143,
+1.01
+],
+"vov-hej-en/vov-hej-3.m4a": [
+1796389684.510622,
+0.72
+],
+"vov-hejda-en/vov-hejda-1.m4a": [
+1796389697.285927,
+1.2
+],
+"vov-hejda-en/vov-hejda-2.m4a": [
+1796389697.6979575,
+1.2
+],
+"wiii/wiii-3.m4a": [
+1796242507.9237342,
+1.65
+],
+"wiii/wiii-4.m4a": [
+1796242986.0074403,
+3.75
 ]
 }
