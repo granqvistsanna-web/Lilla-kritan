@@ -108,8 +108,8 @@ const FAGEL_UT = [S('23') + 0.15, S('23') + 1.6], EKORRE_UT = [S('25') + 0.1, S(
 const GISS22 = slut('22') - RM.GISS_SPAR, GISS24 = slut('24') - RM.GISS_SPAR;   // gisspausernas start (spåren, Fix 4)
 // god natt (rad 28b–28e, Sanna 2026-12-05): kritan ritar boet uppe i trädet, fågeln flyger dit och somnar, ekorren skuttar upp i hålet i trädet,
 // tittar ut och somnar (Fix 2: "fågelbo should be up in tree", "see face in tree"). "God natt" 1,61 s in i 28d och 2,81 s in i 28e (tystnaderna i röstfilerna)
-const BO_KLAR = S('28d') + 0.35, FAGEL_BO = [S('28d') + 0.45, S('28d') + 1.45], FAGEL_SOV = M('28d') + 1.62;
-const EKORRE_HAL = [S('28e') + 0.1, S('28e') + 1.3], EKORRE_TITT = EKORRE_HAL[1] + 0.05, EKORRE_SOV = M('28e') + 2.82;
+const BO_KLAR = S('28d') + 0.35, FAGEL_BO = [S('28d') + 0.45, S('28d') + 1.45], FAGEL_SOV = M('28d') + ORD.natt28d;
+const EKORRE_HAL = [S('28e') + 0.1, S('28e') + 1.3], EKORRE_TITT = EKORRE_HAL[1] + 0.05, EKORRE_SOV = M('28e') + ORD.natt28e;
 const GASP28 = [S('28b') + 0.1, S('28b') + 1.75];   // gäspningen i 28b, lång (Fix 2 "longer yawn"): öppnar, håller, stänger, före repliken
 const HEJ_FAGEL = M('36') + ORD.fageln, HEJ_EKORRE = M('36') + ORD.ekorren, BLUNDA = M('37') + LN(N('37')) + 0.7;
 
@@ -122,10 +122,10 @@ const HIMMELKRITA = NY ? { under: { farg: '#FFF2D2', k: 2.5, op: 0.6, blur: 0.4 
 { const a = S('04'), c = S('05'), e = slut('05');
   KR.teckning('mane', MANE + '.png', await kontur(MANE + '-kontur.json'), MANE_R, MANEN,
     { in: [a + 0.1, a + 0.5], rit: [a + 0.6, c + 0.15], vanta: [c + 0.25, e - 0.05], ut: [e + 0.05, e + 0.8] }, [e, MANE_KLAR], [330, 60], HIMMELKRITA);
-  const s12 = S('12'), q = M('12') + 2.1, e12 = slut('12');   // ritar klart före "Vad blir det?" (Fix 8: nya tagningen, frågan 2,2 s in)
+  const s12 = S('12'), q = M('12') + ORD.fraga12, e12 = slut('12');   // ritar klart före "Vad blir det?" (Fix 8: nya tagningen, frågan 2,2 s in)
   KR.teckning('stjarna', STJARNA + '.png', await kontur(STJARNA + '-kontur.json'), STJ_R, STJARNOR[0],
     { in: [s12 + 0.05, s12 + 0.45], rit: [s12 + 0.5, q], vanta: [q + 0.1, e12 - 0.1], ut: [e12 + 0.05, e12 + 0.8] }, [e12 - 0.1, STJ_KLAR], [280, 40], { ...HIMMELKRITA, gnista: GNISTA });
-  const s29 = S('29b'), q2 = M('29b') + 1.65, e29 = slut('29b');
+  const s29 = S('29b'), q2 = M('29b') + ORD.fraga29b, e29 = slut('29b');
   KR.teckning('tacke', TACKE + '.png', await kontur(TACKE + '-kontur.json'), TACKE_R, TACKET.m,
     { in: [s29 + 0.05, s29 + 0.45], rit: [s29 + 0.5, q2], vanta: [q2 + 0.1, e29 - 0.95], ut: [e29 - 0.85, e29 - 0.1] }, [e29 - 0.95, TACK_KLAR], [-320, -120]);
   const sb = S('28c'), qb = M('28c') + LN(N('28c')) - 0.2, eb = slut('28c');   // fågelboet: ritar under repliken, fylls i när boet nämns (rad 28d)

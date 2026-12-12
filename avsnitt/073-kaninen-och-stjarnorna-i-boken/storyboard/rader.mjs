@@ -9,7 +9,9 @@ export const ROSTMAPP = 'kaninen-och-stjarnorna-i-boken';
 export const MATTA = ['skog-lugn/skog-lugn-1-sus', 0.2];   // grind 4 (Sanna 2026-12-04): 064:s matta utan fåglarna
 // Malins repliker: [fil, längd i s, text], uppmätta ur röstfilerna (grind 3, 2026-12-04)
 export const UPPSKATTAD = false;
-export const ROST = [
+// EN: engelska versionen (?en i sidan, EN=1 i node). Shannys längder i rostdata-en.mjs (node verktyg/rostdata.mjs avsnitt/073-…), 2026-12-12
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+const ROST_SV = [
   ['01-titta-en-bok', 1.76, 'Titta! En bok.'],
   ['02-kvall-i-boken', 2.60, 'Oj! Det är kväll i boken.'],
   ['03-var-ar-manen', 2.64, 'Men det är så mörkt. Var är månen?'],
@@ -58,6 +60,7 @@ export const ROST = [
   ['36-hej-da-fageln-ekorren', 2.36, 'Hej då, fågeln! Hej då, ekorren!'],
   ['37-hej-da-kaninen', 2.17, 'Och hej då, kaninen! Vi ses!'],
 ];
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
 export const N = id => ROST.findIndex(r => r[0].startsWith(id + '-')) + 1;   // replikens nr ur filens prefix ('29b' → 30)
 export const L = id => ROST[N(id) - 1][1];
 export const GLES = 1.1;    // luft i varje rads slut (reaktionsslaget), lugnast av vinterböckerna
@@ -69,7 +72,13 @@ export const FALL = 1.5;    // stjärnfallet över himlen
 export const BRR29 = 3.1;   // rad 29 (Fix 6, visa, vänta, säg): kaninen landar 2,8 s in, huttrar och säger brr 0,4 s efter (ljudet hörs 0,1–1,33 s in i filen), paus 0,8 s, sedan Malin
 export const M29 = BRR29 + 1.33 + 0.8;
 // orden i replikerna, s in i röstfilen (whisper-cli ord för ord + tystnaderna, 2026-12-04): stjärnan tänds på "blink", spåren glimtar på "långa"/"små"
-export const ORD = { blink16: 0.99, blink17: 0.90, hopp16: [0.13, 0.44], hopp17: [0.06, 0.43], langa: 0.24, sma: 1.15, fageln: 0.39, ekorren: 1.38, rakna: [1.24, 1.88, 2.66] };   // rakna: "En", "två", "tre" i 17b (silencedetect)
+// fraga12/fraga29b: kritan ritar klart strax före frågan; natt28d/natt28e: fågeln och ekorren blundar på "God natt"
+// EN (2026-12-12): Shannys filer, whisper-cli -ml 1 + silencedetect + ljudstyrka per 50 ms
+export const ORD = EN
+  ? { blink16: 1.10, blink17: 1.07, hopp16: [0.05, 0.35], hopp17: [0.05, 0.36], langa: 0.30, sma: 1.68, fageln: 0.95, ekorren: 2.45, rakna: [1.37, 2.10, 2.62],
+      fraga12: 2.34, fraga29b: 2.78, natt28d: 1.45, natt28e: 3.45 }
+  : { blink16: 0.99, blink17: 0.90, hopp16: [0.13, 0.44], hopp17: [0.06, 0.43], langa: 0.24, sma: 1.15, fageln: 0.39, ekorren: 1.38, rakna: [1.24, 1.88, 2.66],   // rakna: "En", "två", "tre" i 17b (silencedetect)
+      fraga12: 2.1, fraga29b: 1.65, natt28d: 1.62, natt28e: 2.82 };
 const M = (id, s) => [N(id), s];
 const K = (n, s, v) => ['kanin-ny/kanin-ny-' + n, s, v];
 
@@ -112,9 +121,9 @@ export const RADER = [
     bild: 'Stjärnan blinkar lugnt. Klistermärket **1**. Månen och stjärnan med luft över, kaninens öron helt under bilden (Fix 6)', ljudtext: 'glimt', s: { vy: 'himmel' } },
   { id: '15b', d: 0.6 + L('15b') + 1.4 + GLES, plats: 'Kaninen och himlen', malin: [M('15b', 0.6)], ljud: [K('ja-1', 0.6 + L('15b') + 0.3)],
     bild: 'Halvbild: kaninen tittar upp mot stjärnan, sedan på oss. *Pausen:* nick och ett litet pip (Sanna 2026-12-05 "lägg till kanske"; Fix 6: halvbild så att ansiktet syns)', ljudtext: 'kanin-ny-ja-1', s: { vy: 'ansats' } },
-  { id: '16', d: ANSATS + L('16') + GLES, plats: 'Kaninen och himlen', malin: [M('16', ANSATS)], ljud: [['tindra/tindra-3', ANSATS + 0.99, 0.4], ['knarr-sno/knarr-sno-1', ANSATS + 0.8, 0.5]],
+  { id: '16', d: ANSATS + L('16') + GLES, plats: 'Kaninen och himlen', malin: [M('16', ANSATS)], ljud: [['tindra/tindra-3', ANSATS + ORD.blink16, 0.4], ['knarr-sno/knarr-sno-1', ANSATS + ORD.hopp16[1] + 0.36, 0.5]],
     bild: '**Ansats** i halvbild (Fix 6): kaninen tittar upp, hukar, gungar. Kameran glider ut med hoppet. Ett litet hopp på "hopp", ett stort med armarna upp på andra "hopp": ett litet ljus flyger från öronen upp till himlen och blir stjärna 2 **på "blink"** (Fix 4). Klistermärket **2**', ljudtext: 'tindra-3, knarr-sno', s: { vy: 'hopp', stjarnor: 2 } },
-  { id: '17', d: ANSATS + L('17') + 0.8 + GLES, plats: 'Kaninen och himlen', malin: [M('17', ANSATS)], ljud: [['tindra/tindra-4', ANSATS + 0.9, 0.4], ['knarr-sno/knarr-sno-2', ANSATS + 0.78, 0.5], K('jippi-1', ANSATS + L('17') + 0.1)],
+  { id: '17', d: ANSATS + L('17') + 0.8 + GLES, plats: 'Kaninen och himlen', malin: [M('17', ANSATS)], ljud: [['tindra/tindra-4', ANSATS + ORD.blink17, 0.4], ['knarr-sno/knarr-sno-2', ANSATS + ORD.hopp17[1] + 0.35, 0.5], K('jippi-1', ANSATS + L('17') + 0.1)],
     bild: 'Samma: ansatsen i halvbild, kameran glider ut med hoppet, stjärna 3 tänds **på "blink"**. Klistermärket **3**. Kameran glider in igen till jublet (Fix 6)', ljudtext: 'tindra-4, knarr-sno, kanin-ny-jippi-1', s: { stjarnor: 3 } },
   { id: '17b', d: 0.4 + L('17b') + GLES, plats: 'Stjärnorna', malin: [M('17b', 0.4)], ljud: ORD.rakna.map(x => ['glimt/glimt-1', 0.4 + x, 0.6]),
     bild: 'Månen och de tre stjärnorna. Vi räknar: klistermärkena 1, 2, 3 poppar fram igen, var och en på sitt tal, och stjärnan glimtar (Sanna 2026-12-05 "räkna igen för repetition")', ljudtext: 'glimt × 3', s: { vy: 'rakna' } },
@@ -143,7 +152,7 @@ export const RADER = [
     bild: 'De sista spåren går rakt till stubben. Kaninen tittar ner, förvånad', ljudtext: 'kanin-ny-fragande-2', s: { vy: 'spar-kanin', glimt: 'kanin' } },
   { id: '27', d: 1.6 + L('27') + 1.2 + GLES, plats: 'Kaninen, halvbild', malin: [M('27', 1.6)], ljud: [K('fniss-1', 1.6 + L('27') + 0.1)],
     bild: 'Kaninen tittar på sina fötter och lyfter ena foten. **Paus 1 s**, sedan Malin', ljudtext: 'kanin-ny-fniss-1', s: { vy: 'halv', glimt: '' } },
-  { id: '28', d: 0.3 + L('28') + GLES, plats: 'Kaninens spår, närbild', malin: [M('28', 0.3)], ljud: [['glimt/glimt-1', 0.3 + 0.24], ['glimt/glimt-2', 0.3 + 1.15]],
+  { id: '28', d: 0.3 + L('28') + GLES, plats: 'Kaninens spår, närbild', malin: [M('28', 0.3)], ljud: [['glimt/glimt-1', 0.3 + ORD.langa], ['glimt/glimt-2', 0.3 + ORD.sma]],
     bild: 'De två långa glimtar på *"långa"*, de två små på *"små"*', ljudtext: 'glimt × 2', s: { vy: 'spar-kanin-nara', glimt: 'kanin' } },
   { id: '28b', d: 1.9 + L('28b') + 1.2 + GLES, plats: 'Kaninen, halvbild', malin: [M('28b', 1.9)], ljud: [['gaspning/gaspning-2', 0.1, 0.5], K('ja-1', 1.9 + L('28b') + 0.3)],
     bild: 'Kaninen gäspar länge **först** (1,65 s, Fix 2 "longer yawn"), sträcker sig. *Pausen:* nick, ett litet pip', ljudtext: 'gaspning-2, kanin-ny-ja-1', s: { vy: 'halv', glimt: '' } },
@@ -170,7 +179,7 @@ export const RADER = [
   { id: '34', d: 0.3 + L('34') + 0.6, plats: 'Månen', malin: [M('34', 0.3)], ljud: [['glimt/glimt-1', 0.5]], bild: 'Månen glimtar, hela månen och de två stjärnorna i bild (Fix 6)', ljudtext: 'glimt', s: { vy: 'mane-hej' } },
   { id: '35', d: 0.3 + L('35') + 1.0, plats: 'Stjärnorna', malin: [M('35', 0.3)], ljud: [['glimt/glimt-1', 0.4, 0.6], ['glimt/glimt-2', 0.8, 0.6]],
     bild: 'Stjärnorna, var sin glimt', ljudtext: 'glimt × 2', s: { vy: 'himmel' } },
-  { id: '36', d: 0.3 + L('36') + 0.8, plats: 'Trädet: fågeln och ekorren sover', malin: [M('36', 0.3)], ljud: [['fagel-pip/fagel-pip-2', 0.3 + 0.39]],
+  { id: '36', d: 0.3 + L('36') + 0.8, plats: 'Trädet: fågeln och ekorren sover', malin: [M('36', 0.3)], ljud: [['fagel-pip/fagel-pip-2', 0.3 + ORD.fageln]],
     bild: 'Fågeln sover i boet och vickar lite på *"fågeln"*, ekorren sover i hålet och vickar på *"ekorren"*. Ingen pärmkant, inget bord (Fix 6)', ljudtext: 'fagel-pip-2', s: { vy: 'statister' } },
   { id: '37', d: 0.3 + L('37') + 1.6, plats: 'Kaninen under täcket', malin: [M('37', 0.3)], ljud: [['kanin-gullig/kanin-hejda-2', 0.3 + L('37') + 0.1]],
     bild: 'Kaninen vinkar liggande under täcket, sedan blundar den', ljudtext: 'kanin-hejda-2', s: { vy: 'hejda' } },
