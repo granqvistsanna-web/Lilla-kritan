@@ -387,7 +387,10 @@ const V = id => videos[id] || {};
 const nameOf = id => (ALL.find(e => e.id === id) || { name: id }).name;
 const shortName = id => /^B-/.test(id) ? titleOf(id) : nameOf(id);
 const titleOf = id => /^B-|-bg$/.test(id) ? nameOf(id).replace(/^(Inne|Ute) · /, "") : id + " " + nameOf(id);
-const statusOf = id => V(id).status || { "Väntar på granskning": "granska", "Pågår": "pagar", "Julkalender": "granska", "Live": "live" }[(ALL.find(e => e.id === id) || {}).group] || "plan";
+// Bara en miniatyr, ingen film än: inget att granska, så den visas som Pågår tills filmen kommer
+const thumbOnly = id => { const v = V(id), st = v.stills || []; return !v.video && st.length > 0 && st.every(x => /^miniatyr/i.test(x.label || "")); };
+const statusOf = id => { const st = rawStatus(id); return st === "granska" && thumbOnly(id) ? "pagar" : st; };
+const rawStatus = id => V(id).status || { "Väntar på granskning": "granska", "Pågår": "pagar", "Julkalender": "granska", "Live": "live" }[(ALL.find(e => e.id === id) || {}).group] || "plan";
 const statusName = st => (STATUSES.find(s => s[0] === st) || [, st])[1];
 // "Schemalagd 1 dec 05:00": publish = "2026-12-01 05:00"
 const statusText = id => { const st = statusOf(id), p = st === "schemalagd" && rDate(V(id).publish); return statusName(st) + (p ? " " + p.toLocaleDateString("sv", { day: "numeric", month: "short" }).replace(".", "") + " " + p.toLocaleTimeString("sv", { hour: "2-digit", minute: "2-digit" }) : ""); };
