@@ -21251,8 +21251,9 @@
   "sec": 69,
   "tags": [],
   "note": "have moon blink and subtle motion like suprise, looking",
-  "fixed": false,
+  "fixed": true,
   "at": 1797106289730,
-  "render": "2026-12-12 17:13 (Engelska (Shanny), The Stars in the Book. Svenska 073 granskas fortfarande: fixar där ska in här också.)"
+  "render": "2026-12-12 17:13 (Engelska (Shanny), The Stars in the Book. Svenska 073 granskas fortfarande: fixar där ska in här också.)",
+  "fixedAt": 1797109919944
  }
 }
