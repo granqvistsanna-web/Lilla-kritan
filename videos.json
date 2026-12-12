@@ -14133,6 +14133,239 @@
   "duration": 300.4,
   "rendered": "2026-12-12 17:13 (Engelska (Shanny), The Stars in the Book. Svenska 073 granskas fortfarande: fixar där ska in här också.)",
   "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/avsnitt-073-en.mp4",
-  "status": "granska"
+  "status": "granska",
+  "manus": [
+   [
+    "01-titta-en-bok",
+    "Titta! En bok.",
+    "[warm] Look! A book."
+   ],
+   [
+    "02-kvall-i-boken",
+    "Oj! Det är kväll i boken.",
+    "[happy] Oh! It's nighttime in the book."
+   ],
+   [
+    "03-var-ar-manen",
+    "Men det är så mörkt. Var är månen?",
+    "[curious] It's so dark! Where's the moon?"
+   ],
+   [
+    "04-kritan-ritar-runt",
+    "Titta, kritan ritar något runt.",
+    "[warm] Look, the crayon is drawing something round."
+   ],
+   [
+    "05-vad-blir-det",
+    "Vad blir det nu?",
+    "[curious] What's it going to be?"
+   ],
+   [
+    "06-manen",
+    "Månen! Nu lyser snön.",
+    "[happy] The moon! Now the snow is glowing."
+   ],
+   [
+    "07-vems-oron",
+    "Titta, två långa öron. Vems öron är det?",
+    "[curious] Two long ears. Whose ears are those?"
+   ],
+   [
+    "08-hej-kaninen",
+    "En kanin! Hej, kaninen! Hej, hej!",
+    "[happy] A bunny! Hello, little bunny!"
+   ],
+   [
+    "09-vaken-sa-sent",
+    "Är du vaken så sent, kaninen?",
+    "[curious] Are you still awake, little bunny?"
+   ],
+   [
+    "10-manen-och-stjarnorna",
+    "På kvällen lyser månen. Och stjärnorna.",
+    "[warm] At night, the moon shines. And the stars twinkle."
+   ],
+   [
+    "11-var-ar-stjarnorna",
+    "Men titta, himlen är tom. Var är stjärnorna?",
+    "[curious] Hmm, the sky is empty. Where are the stars?"
+   ],
+   [
+    "12-nagot",
+    "Kritan ritar något. Vad blir det?   (Fix 8: ny tagning)",
+    "[curious] The crayon is drawing something. What's it going to be?"
+   ],
+   [
+    "13-en-stjarna",
+    "En stjärna! Varsågod, kaninen.",
+    "[happy] A star! Here you go, little bunny."
+   ],
+   [
+    "14-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Thank you, crayon!"
+   ],
+   [
+    "15-en-stjarna-1",
+    "En stjärna.",
+    "[warm] One star."
+   ],
+   [
+    "15b-om-du-hoppar",
+    "Kaninen, om du hoppar, kanske det kommer en stjärna till?   (tagning 3, Fix 5)",
+    "[curious] Little bunny, if you hop, maybe another star will come out?"
+   ],
+   [
+    "16-blink-tva",
+    "Hopp, hopp … blink! Två stjärnor.",
+    "[playful] Hop, hop… twinkle! Two stars."
+   ],
+   [
+    "17-blink-tre",
+    "Hopp, hopp … blink! Tre stjärnor!",
+    "[playful] Hop, hop… twinkle! Three stars!"
+   ],
+   [
+    "17b-vi-raknar",
+    "Vi räknar! En, två, tre. Tre stjärnor!   (tagning 3, Fix 5)",
+    "[happy] Let's count! One, two, three. Three stars!"
+   ],
+   [
+    "18-stjarnfall",
+    "Oj! En stjärna som faller!",
+    "[surprised] Whoa! A shooting star!"
+   ],
+   [
+    "18c-onska",
+    "Då får du önska dig något, kaninen.   (Fix 8)",
+    "[warm] Make a wish, little bunny."
+   ],
+   [
+    "19-vad-fint",
+    "Vad fint!",
+    "[warm] How pretty!"
+   ],
+   [
+    "20-i-snon",
+    "Titta, i snön.",
+    "[curious] Look, down in the snow."
+   ],
+   [
+    "21-spar",
+    "Spår! Någon har gått här.",
+    "[happy] Footprints! Somebody walked here."
+   ],
+   [
+    "22-sma-spar",
+    "Små, små spår. Vems spår är det?",
+    "[curious] Tiny, tiny footprints. Whose footprints are these?"
+   ],
+   [
+    "23-en-fagel",
+    "En fågel! Fågeln har gått här.",
+    "[happy] A bird! They're the bird's footprints."
+   ],
+   [
+    "24-hopp-spar",
+    "Hopp, hopp, hopp. Vems spår är det?",
+    "[curious] Hop, hop, hop. Whose footprints are these?"
+   ],
+   [
+    "25-en-ekorre",
+    "En ekorre! Hej, ekorren!",
+    "[happy] A squirrel! Hello, little squirrel!"
+   ],
+   [
+    "26-till-stubben",
+    "Och de här spåren går till stubben.",
+    "[curious] And these go all the way to the stump."
+   ],
+   [
+    "27-kaninens-egna-spar",
+    "Ha ha! Det är kaninens egna spår!",
+    "[laughs] Ha-ha! They're the bunny's very own footprints!"
+   ],
+   [
+    "28-langa-och-sma",
+    "Två långa och två små.",
+    "[warm] Two long ones and two small ones."
+   ],
+   [
+    "28b-lagga-dig-och-sova",
+    "Ska du lägga dig och sova nu, kaninen?",
+    "[curious] Are you ready for bed, little bunny?"
+   ],
+   [
+    "28c-ett-litet-bo",
+    "Fågeln ska också sova. Kritan ritar ett litet bo av kvistar.",
+    "[warm] The bird is sleepy too. The crayon is drawing a little nest of twigs."
+   ],
+   [
+    "28d-ett-fagelbo",
+    "Ett fågelbo! God natt, fågeln.",
+    "[happy] A nest! Good night, little bird."
+   ],
+   [
+    "28e-hal-i-tradet",
+    "Och ekorren sover i ett hål i trädet. God natt, ekorren.",
+    "[warm] And the squirrel sleeps in a hole in the tree. Good night, squirrel."
+   ],
+   [
+    "29-snon-ar-kall",
+    "Oj, snön är kall att sova i.",
+    "[surprised] Oh! The snow is too cold for sleeping."
+   ],
+   [
+    "29b-nagot-mjukt",
+    "Kritan ritar något mjukt. Vad blir det?",
+    "[curious] The crayon is drawing something soft. Can you guess?"
+   ],
+   [
+    "29c-ett-tacke",
+    "Ett täcke! Varsågod, kaninen.",
+    "[happy] A blanket! Here you go, little bunny."
+   ],
+   [
+    "30-mysig-vinterkvall",
+    "Åh, vilken mysig vinterkväll!",
+    "[warm] Oh, what a cozy winter night!"
+   ],
+   [
+    "31-skont-under-tacket",
+    "Är det skönt under täcket, kaninen?",
+    "[curious] Nice and warm under the blanket, little bunny?"
+   ],
+   [
+    "32-vad-skont",
+    "Ja, vad skönt!",
+    "[cheerful] Oh, I'm so glad!"
+   ],
+   [
+    "33-da-sager-vi-hej-da",
+    "Då säger vi hej då.",
+    "[warm] Now let's say goodbye."
+   ],
+   [
+    "34-hej-da-manen",
+    "Hej då, månen!",
+    "[warm] Bye-bye, moon!"
+   ],
+   [
+    "35-hej-da-stjarnorna",
+    "Hej då, stjärnorna!",
+    "[warm] Goodbye, stars!"
+   ],
+   [
+    "36-hej-da-fageln-ekorren",
+    "Hej då, fågeln! Hej då, ekorren!",
+    "[warm] Night-night, little bird! Night-night, squirrel!"
+   ],
+   [
+    "37-hej-da-kaninen",
+    "Och hej då, kaninen! Vi ses!",
+    "[happy] And bye-bye, little bunny! See you soon!"
+   ]
+  ],
+  "manusAt": "2026-12-12 17:13"
  }
 }
