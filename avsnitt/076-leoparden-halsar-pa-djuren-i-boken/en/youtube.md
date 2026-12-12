@@ -27,20 +27,20 @@ A crayon picture book in a pop-up book for little kids, about 1–3 years old. T
 0:25 Hello, little leopard! Let's visit the animals
 0:40 Do you hear that? A horse!
 1:00 A basket of carrots – yum!
-1:12 What does the horse say? Neigh!
-1:36 A big barn – who lives there?
-1:56 A kitty! One, two, three kittens
-2:33 Where did the black kitten go? Peekaboo!
-3:01 A doghouse! Hi, doggy
-3:26 The crayon draws something long – a stick! Thank you, crayon
-3:43 Throw! Fetch! Whoa, the leopard got all wet
-4:15 A big field – who else lives in the stable?
-4:37 Who's that? A shy donkey
-4:48 The doggy can help – hee-haw!
-5:07 Clip-clop! The horse is here too
-5:18 Look at all the animals – let's count to seven!
-5:46 What a fun visit! Bye-bye, animals
-6:10 Bye-bye, little leopard! See you soon
+1:15 What does the horse say? Neigh!
+1:39 A big barn – who lives there?
+1:59 A kitty! One, two, three kittens
+2:36 Where did the black kitten go? Peekaboo!
+3:04 A doghouse! Hi, doggy
+3:29 The crayon draws something long – a stick! Thank you, crayon
+3:46 Throw! Fetch! Whoa, the leopard got all wet
+4:18 A big field – who else lives in the stable?
+4:40 Who's that? A shy donkey
+4:51 The doggy can help – hee-haw!
+5:10 Clip-clop! The horse is here too
+5:21 Look at all the animals – let's count to seven!
+5:49 What a fun visit! Bye-bye, animals
+6:13 Bye-bye, little leopard! See you soon
 
 Tiny Crayon TV is crayon cartoon songs and little stories for little kids: one thing at a time and lots of repetition.
 

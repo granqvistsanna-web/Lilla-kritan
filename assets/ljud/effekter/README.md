@@ -120,6 +120,7 @@ Djurrösterna kommer från piloten Lilla Kvack (`produktion/sfx/new/`). Inga ord
 | `smyg` | 7 | 0,1–0,4 s | ett litet pizzicato-tå-steg (6–7: valptassar på trägolv) när en figur smyger (`smyg` i Tittut). ElevenLabs SFX 2026-11-10 |
 | `svansvift` | 4 | 0,3–0,8 s | svansen viftar glatt efter tittut (`glad` i Tittut). ElevenLabs SFX 2026-11-10 |
 | `nos` | 3 | 1,3 s | valpen nosar snabbt när den kommit fram till gömstället (`smyg` i Tittut). ElevenLabs SFX 2026-11-10 |
+| `nos` (`nos-hast-1`) | 1 | 1,2 s | hästen nosar på moroten (076): tre mjuka nospustar ur `nos-3`, sänkta till 75 % fart och ton |
 | `flamt-valp` | 3 | 1,4 s | valpen flåsar glatt efter hoppet (`glad` i Tittut). ElevenLabs SFX 2026-11-10 |
 | `vov-pip` | 3 | 0,15–0,5 s | ett litet glatt vov när valpen poppar upp (`glad` i Tittut). ElevenLabs SFX 2026-11-10 |
 | `bat-tut` | 1 | 1,5 s | en liten båt tutar (båten), Gissa teckningen, ElevenLabs SFX |
