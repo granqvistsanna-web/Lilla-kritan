@@ -279,7 +279,7 @@ const varvT = (x, w) => ((x % w) + w) % w;
 // Sanna 2026-12-06 kväll ("more reactions from bunny", "bunny dancing"): dans 0–1 hur mycket hon dansar på sätet (gungar åt sidorna på
 // vartannat slag, tyngden på slaget), stund [uttryck, k] ett annat ansikte än glad, vand 0–1 vänder sig mot oss, bakat 0–1 tittar bakåt
 // (på vagnen), hurra 0–1 båda armarna upp (vänd mot oss).
-const HOGER_GUNG = 0.4, HALL = K.ROR.klappa(0.75)[1], HALL_NER = 70, HALL_ISAR = 110;   // HALL: klappens tassar framför magen, sänkta HALL_NER till bilens kant, HALL_ISAR in från kanten (klappen möts vid 163)
+const HOGER_GUNG = 0.4, HALL = K.ROR.klappa(0.75)[1], HALL_NER = 70, HALL_ISAR = 110, HALL_MAGE = [0.07, -0.16];   // HALL: klappens tassar framför magen, sänkta HALL_NER till bilens kant, HALL_ISAR in från kanten (klappen möts vid 163)
 function bil(o, t, x, y, skala, { fart = 1, nick = 0, vink = null, rull = 0, titt = [7, -3], vinkel = 0, dans = 1, stund = null, vand = 0, bakat = 0, hurra = 0 } = {}) {
   const takt = Math.sin(Math.PI * t / BEAT), slapar = Math.cos(Math.PI * t / BEAT), vind = 3 * Math.sin(t * 9) * fart;
   const vk = vink && vink[0] > 0 && vink[0] < vink[1] ? K.ARMROR.inUt(vink[0], vink[1]) : 0;   // när hon vinkar vänder hon sig mot oss
@@ -293,7 +293,8 @@ function bil(o, t, x, y, skala, { fart = 1, nick = 0, vink = null, rull = 0, tit
   const hall = 1 - Math.max(vk, hurra);
   // Sanna 2026-12-08 (0:01, "polish bunny arms in car"): båda tassarna framifrån (bada 0: riktningsposen gömmer annars den bortre armen
   // och dess kopia stack ut bakom kroppen), isär i stället för klappens möte, och hela tassen vilar på kanten i stället för att skäras av.
-  p = { ...p, armar: p.armar.map((a, i) => lerp(a, HALL.armar[i], hall)), fram: HALL.fram.map(v => v * hall), hand: HALL.hand, klapp: lerp(p.klapp ?? 0, HALL_ISAR, hall), armY: lerp(p.armY ?? 0, (HALL.armY ?? 0) + HALL_NER, hall), bada: (p.bada ?? 0) * (1 - hall) };
+  p = { ...p, armar: p.armar.map((a, i) => lerp(a, HALL.armar[i], hall)), fram: HALL.fram.map(v => v * hall), hand: HALL.hand, klapp: lerp(p.klapp ?? 0, HALL_ISAR, hall), armY: lerp(p.armY ?? 0, (HALL.armY ?? 0) + HALL_NER, hall), bada: (p.bada ?? 0) * (1 - hall),
+    gom: p.gom.map((g, i) => g + HALL_MAGE[i] * hall * (1 - mot)) };   // Sanna 2026-12-12: tassarna följer med magen när hon tittar framåt, annars syntes magen som en ljus strimma genom den högra armens tonade rot
   const sv = dans * (sida > 0 ? HOGER_GUNG * sida : sida);   // Sanna 2026-12-08 (0:20): åt höger sjönk kroppen in bakom bilens främre kant
   p = { ...p, luta: p.luta + 1.6 * sv, boj: (p.boj ?? 0) + 4 * sv, sank: p.sank + 5 * dans * studs };
   // öronen ligger bakåt i fartvinden (mer genom M–P) och släpar efter takten; hon tittar fram mot bokstaven som sjungs, eller bakåt
