@@ -13784,7 +13784,7 @@
  },
  "076-en": {
   "name": "076-en",
-  "status": "plan",
+  "status": "granska",
   "manus": [
    [
     "01-en-bok",
@@ -14122,6 +14122,10 @@
     "[happy] And bye-bye, little leopard! See you soon!"
    ]
   ],
-  "manusAt": "2026-12-12 13:38"
+  "manusAt": "2026-12-12 13:38",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/076-en-1212-1445.mp4",
+  "duration": 391.7,
+  "rendered": "2026-12-12 14:46 (Engelsk förhandsvisning (--snabb): Shanny, nya hee-haw för åsnan (i-a-en))",
+  "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/avsnitt-076-en.mp4"
  }
 }
