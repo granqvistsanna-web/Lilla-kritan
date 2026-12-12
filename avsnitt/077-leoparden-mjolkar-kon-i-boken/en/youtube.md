@@ -1,14 +1,14 @@
 # YouTube (engelska) – Avsnitt 077 Milking the Cow in the Book
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-077-en.mp4` (LANGD). Miniatyr: saknas än (`miniatyrer`-skillen, engelsk bild).
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-077-en.mp4` (4:48). Miniatyr: saknas än (`miniatyrer`-skillen, engelsk bild).
 
 Svenska 077 är fortfarande i granskning (12 dec 2026): den engelska görs ändå (Sanna). Får den svenska en fix ska den engelska få samma fix.
 
 En bilderbok utan sång (Little Animal Stories, Kritans bok, den uppfällbara boken): Shanny berättar och leoparden, katten, kattungarna och kon svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).
 
-Kapitlen är uppmätta med whisper (ordtider) på den engelska filmen, avrundat nedåt, minst 10 s per kapitel. Mät om om filmen ändras. Boken är introt (inget *Little Animal Stories!*-intro, rösten börjar direkt), så första kapitlet heter *A book! A red barn*.
+Kapitlen är uppmätta med whisper på den engelska filmen och kollade mot radtiderna (whisper missade 1:30–2:10), avrundat nedåt, minst 10 s per kapitel. Mät om om filmen ändras. Boken är introt (inget *Little Animal Stories!*-intro, rösten börjar direkt), så första kapitlet heter *A book! A red barn*.
 
-**Krediten för `klonk` (CC BY 4.0) måste stå i beskrivningen** (kattluckan slår igen, 0:1x och 2:xx), före prenumerera-raden nedan. Övriga ljud är CC0, ElevenLabs eller egna, och Kritans boks musik är ElevenLabs Music (ingen kredit).
+**Krediten för `klonk` (CC BY 4.0) måste stå i beskrivningen** (kattluckan slår igen, 0:18 och 3:08), före prenumerera-raden nedan. Övriga ljud är CC0, ElevenLabs eller egna, och Kritans boks musik är ElevenLabs Music (ingen kredit).
 
 ## Titel
 
@@ -23,7 +23,16 @@ A book! Look, a red barn, and there's the leopard. A kitty comes out, but uh-oh,
 
 A crayon picture book in a pop-up book for little kids, about 1–3 years old. The storyteller talks with the leopard, and the leopard, the kitty, the kittens and the cow answer with happy little sounds. Guess along: what is the crayon drawing? Count the kitties to four, say thank you to the crayon and the cow, and wave bye-bye.
 
-KAPITEL
+0:00 A book! A red barn
+0:37 Milk comes from the cow
+0:49 The crayon draws a bucket
+1:14 The cow in the big field
+1:42 The cow wants to eat first
+2:10 Time to milk the cow
+2:50 Who's making that tiny sound?
+3:19 The crayon draws a big bowl
+3:45 Let's count the kitties
+4:19 Bye-bye!
 
 Tiny Crayon TV is crayon cartoon songs and little stories for little kids: one thing at a time and lots of repetition.
 
