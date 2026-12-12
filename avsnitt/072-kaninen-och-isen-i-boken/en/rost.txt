@@ -1,0 +1,43 @@
+01-titta-en-bok  [warm] Look! A book.
+02-vinter-i-boken  [happy] Oh! It's winter in the book!
+03-en-damm  [warm] Look, a pond. So smooth and shiny.
+04-hej-kaninen  [happy] Hello, little bunny!
+04b-tva-vantar  [happy] Look at those mittens! One mitten… two mittens!
+05-leka-pa-dammen  [curious] Do you want to play on the pond, little bunny?
+06-kaninen-halkade  [surprised] Whoops! The bunny slipped!
+07-dammen-har-frusit  [warm] The pond is frozen. It's ice!
+08-isen-ar-hard  [playful] Knock, knock. The ice is hard.
+09-kall-och-hal  [warm] And cold… and slippery!
+10-hur-ska-kaninen-leka  [curious] Hmm… how can the bunny play on the ice?
+11-kritan-ritar-langt  [warm] Look, the crayon is drawing something long and straight.
+12-tva-vad-blir-det  [curious] Two of them. Hmm… what's it going to be?
+13-skridskor  [happy] Ice skates! Here you go, little bunny.
+14-tack-kritan  [happy] Thank you, crayon!
+15-tar-pa-skridskorna  [warm] Let's put on the skates.
+15b-tva-skridskor  [playful] One skate… two skates!
+16-aker-skridskor  [happy] Look at the bunny go!
+17-det-gar-fort  [surprised] Whoa, whoa! So fast!
+18-rakt-in-i-snon  [surprised] Uh-oh! Right into the snow!
+19-sno-pa-oronen  [laughs] Ha-ha! Snow on your ears!
+24b-for-fort  [warm] That was too fast. Slowly, slowly, little bunny.
+25-glid-stopp-1  [playful] Glide, glide… stop!
+26-vem-piper  [curious] Tweet, tweet! Who's that?
+27-en-fagel-halkar  [surprised] A little bird! Whoops, it slipped too!
+28-hej-fageln  [happy] Hi, little bird! So small and red.
+29-fageln-vill-aka  [curious] Do you want to skate too, little bird?
+29b-nagot-litet  [curious] The crayon is drawing something teeny-tiny. Can you guess?
+29c-sma-skridskor-fageln  [happy] Tiny skates! Here you go, little bird.
+29e-tva-sma-skridskor  [playful] One, two! Two tiny skates!
+30-glid-stopp-2  [playful] Glide, glide… stop!
+31-fageln-aker  [happy] The little bird is skating too!
+31b-tva-som-aker  [happy] The bunny… and the bird! Two friends on the ice!
+32-glid-stopp-3  [playful] Glide, glide… stop!
+33-en-stor-ring  [happy] Look! The bunny made a big circle in the ice!
+34b-halkade-igen  [surprised] Whoops! Slipped again!
+35-harlig-vinterdag  [happy] Oh, what a lovely winter day!
+36-varma-tassarna  [curious] What's that, little bunny? Time to go home and warm your paws?
+37-ja-gor-det  [warm] Okay! Off you go!
+38-da-sager-vi-hej-da  [warm] Let's say goodbye.
+39-hej-da-fageln  [happy] Bye, little bird!
+41-hej-da-dammen  [playful] Bye, pond!
+42-hej-da-kaninen  [warm] And bye-bye, little bunny! See you soon!

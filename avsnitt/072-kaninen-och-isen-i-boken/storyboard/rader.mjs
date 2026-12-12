@@ -8,7 +8,10 @@ export const MATTA = ['skog-lugn/skog-lugn-1-sus', 0.25];
 export const UPPSKATTAD = false;
 // Malins repliker: [fil, längd i s (ffprobe 2026-12-04), text]. 34 har ingen replik, 29d använder 14.
 // 20–24 och 40 (kälken) används inte: Sanna 2026-12-04 "remove the släde and bunny will åka skidskor on ice". De står kvar så att numren stämmer.
-export const ROST = [
+// EN: engelska versionen (?en i sidan, EN=1 i node). Shannys repliker ur en/rost.txt, mätta med verktyg/rostdata.mjs → rostdata-en.mjs (2026-12-12).
+// Uppslag.js ger varje rad med replik 0,6 s extra (PAUS_EN). Rösten saktas aldrig ner. Svenska oförändrad.
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+const ROST_SV = [
   ['01-titta-en-bok', 1.80, 'Titta! En bok.'],
   ['02-vinter-i-boken', 2.23, 'Oj! Det är vinter i boken!'],
   ['03-en-damm', 3.34, 'Titta, en damm. Den är alldeles blank.'],
@@ -59,14 +62,19 @@ export const ROST = [
   ['41-hej-da-dammen', 1.10, 'Hej då, dammen!'],
   ['42-hej-da-kaninen', 2.24, 'Och hej då, kaninen! Vi ses!'],
 ];
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
 const NR = Object.fromEntries(ROST.map((r, i) => [r[0].split('-')[0], i + 1]));   // '29b' → plats i ROST
 export const N = k => NR[k], L = k => ROST[NR[k] - 1][1];
 // Ord inne i replikerna (s in i röstfilen, whisper-cli -ml 1, 2026-12-04): kälken stannar på "stopp", ringen glittrar på "ring".
-export const ORD = { stopp25: 1.42, stopp30: 1.00, stopp32: 1.38, ring: 2.47,
+const ORD_SV = { stopp25: 1.42, stopp30: 1.00, stopp32: 1.38, ring: 2.47,
   // tvåan: klistermärkena 1 och 2 på "en" och "två" (whisper 2026-12-05)
   en04b: 2.00, tva04b: 2.99, en15b: 0.08, tva15b: 1.20, en29e: 0.05, tva29e: 0.63, kan31b: 0.08, fag31b: 1.22,
   // putsning 2 (whisper 2026-12-05): "Sakta" i 24b, "Oj" i 34b
   sakta24b: 1.43, oj34b: 0.11 };
+// EN: samma ord i Shannys filer (whisper-cli -ml 1, 2026-12-12): "stop", "circle", "One"/"two", "bunny"/"bird", "Slowly", "Whoops"
+const ORD_EN = { stopp25: 2.13, stopp30: 1.71, stopp32: 1.74, ring: 2.34, en04b: 1.88, tva04b: 2.58, en15b: 0.05, tva15b: 1.35, en29e: 0.09, tva29e: 0.77,
+  kan31b: 0.36, fag31b: 1.58, sakta24b: 1.92, oj34b: 0.05 };
+export const ORD = EN ? ORD_EN : ORD_SV;
 export const GLES = 1.0, GISS = 3.0, PAUS = 1.4;   // reaktionsslaget, gisspausen, svarspausen efter en fråga till kaninen
 
 // R(id, plats, [nyckel, fore], efter, bild, s, ljud): d = fore + replik + efter. ljud-tider kan använda E (0,2 s efter repliken).
