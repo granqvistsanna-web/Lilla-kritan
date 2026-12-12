@@ -747,9 +747,8 @@ function leoparden(t, pos, g) {
       [f, p] = nick(f, p, t - NICK16[i]); f = L.blanda(f, 'forvanad', Math.max(0.6 * ch, stor));
       p = { ...p, luta: (p.luta || 0) + 4 * stor, strack: (p.strack || 0) + 0.07 * stor, oron: [(p.oron?.[0] || 0) - 14 * stor, (p.oron?.[1] || 0) - 14 * stor] }; break; }
     case '18': case '19': blick(10, 2); f = L.blanda(f, 'jatteglad', bump(S19 + 1.6, slut('19'), t, 0.15)); break;
-    case '20': if (RM.EN) [f, p] = nick(f, p, t - M('20', '51') - 1.0); break;   // EN: "Okay, leopard …" är 3 s, hon nickar mitt i
     case '24': blick(-6, 8); f = L.blanda(f, 'jatteglad', 0.8 * mjuk(tl / 0.2)); break;
-    case '25': [f, p] = nick(f, p, t - lj('25', /^mu/) - 0.1); if (RM.EN) [f, p] = nick(f, p, t - M('25', '24') - 0.3); break;   // EN: nickar på "Thank you, cow!" också
+    case '25': [f, p] = nick(f, p, t - lj('25', /^mu/) - 0.1); break;
     case '28': case '29': if (t > S28 + 0.1 + ING3 + 0.6) lyssna(1, '28'); break;
     case '30': case '31': blick(10, 3); f = L.blanda(f, 'jatteglad', bump(S30 + 0.9, S30 + 2.2, t, 0.15)); break;
     case '32': case '33': blick(8, 6); break;
@@ -793,6 +792,8 @@ function leoparden(t, pos, g) {
     ps = { ...ps, armar: [ps.armar[0] + 8 * kast, ps.armar[1] + 8 * kast] };
     fs = L.blanda(fs, 'forvanad', chock); fs = L.blanda(fs, 'jatteglad', Math.max(fniss, bump(S24, slut('24'), t, 0.15)));
     if (id === '25') [fs, ps] = nick(fs, ps, t - lj('25', /^mu/) - 0.1);
+    if (RM.EN && id === '25') [fs, ps] = nick(fs, ps, t - M('25', '24') - 0.3);   // EN: nickar på "Thank you, cow!" också (hon sitter, så här och inte i switchen)
+    if (RM.EN && id === '20') [fs, ps] = nick(fs, ps, t - M('20', '51') - 1.0);   // EN: "Okay, leopard …" är 3 s, hon nickar mitt i
     f = fs; p = ps;
   }
   const sk = v => +(v > 0.5); if (f.glad != null) f = { ...f, glad: Array.isArray(f.glad) ? f.glad.map(sk) : sk(f.glad) };
