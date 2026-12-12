@@ -173,9 +173,9 @@ export async function byggUppslaget(scen) {
   pa(tex(bredareC(kvallHimmel(HIMMEL_I), 1.5)), 2.03, 0, 0.07 + 2.03 / 2, 0.004, 2.3 * BOK);
   const MANEN = pa(tex(trim(MANE_I)), MAN.h, MAN.x, MAN.upp, 0.012), MANE_R = ruta(MANE_I);
   // Fix 6: ett mjukt varmt sken runt månen (scenen tänder det med månen). Ingen djupyta (alfan under 0,5), så skärpedjupet ritar ingen ruta
-  const HALO = NY ? (() => { const c = duk(256, 256), q = c.getContext('2d'), g = q.createRadialGradient(128, 128, 0, 128, 128, 128);
-    g.addColorStop(0, 'rgba(255,226,150,0.5)'); g.addColorStop(0.3, 'rgba(255,220,140,0.32)'); g.addColorStop(0.6, 'rgba(240,210,150,0.12)'); g.addColorStop(1, 'rgba(230,210,160,0)');
-    q.fillStyle = g; q.fillRect(0, 0, 256, 256); const T = tex(c), m = new THREE.Mesh(new THREE.PlaneGeometry(MAN.h * 2.7, MAN.h * 2.7),
+  const HALO = NY ? (() => { const c = duk(512, 512), q = c.getContext('2d'), g = q.createRadialGradient(256, 256, 0, 256, 256, 256);
+    for (let i = 0; i <= 20; i++) g.addColorStop(i / 20, `rgba(250,218,145,${(0.9 * (1 - i / 20) ** 2.6).toFixed(4)})`);   // Fix 11: tonar ut mjukt, förut syntes skenets kant som en ring
+    q.fillStyle = g; q.fillRect(0, 0, 512, 512); const T = tex(c), m = new THREE.Mesh(new THREE.PlaneGeometry(MAN.h * 2.7, MAN.h * 2.7),
       new THREE.MeshBasicMaterial({ map: T, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
     m.customDepthMaterial = djup(T); m.rotation.x = Math.PI / 2; m.position.set(MAN.x, -0.008, MAN.upp); insida.add(m); return m; })() : null;
   const STJT = tex(trim(STJ_I)), STJARNOR = STJ.map(([x, y], i) => pa(STJT, STJH, x, y, 0.014 + 0.002 * i)), STJ_R = ruta(STJ_I);

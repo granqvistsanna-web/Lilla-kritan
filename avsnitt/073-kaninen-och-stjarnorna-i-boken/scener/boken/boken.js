@@ -29,6 +29,28 @@ for (const k of [LIGGER, UNDER, TACKET]) { k.m.material.transparent = true; k.m.
 // som riggens kort (figurKort: emissive 0,3): täcket och de liggande bilderna lika ljusa som kaninen, och täcket hoppar inte i ljus när fyllningen tar slut
 for (const k of [LIGGER, UNDER, TACKET]) { Object.assign(k.m.material, { emissive: new THREE.Color(0.3, 0.3, 0.3), emissiveMap: k.m.material.map }); k.m.material.needsUpdate = true; }
 const [MANE_OJ, MANE_GLAD] = await Promise.all(['-oj', '-glad'].map(x => lad(MANE + x + '.png'))), MANE_N = MANEN.material.map;   // månens reaktion (kod/ansikten.py)
+// Månens ansikte i kod i närbilden när kritan ritar stjärnan (rad 12), Sanna 2026-12-12 073-en 1:09 "have moon blink and subtle motion like suprise,
+// looking". Samma mått och färger som kod/ansikten.py, men blicken, blinkningen och förvåningen går mjukt (bilderna ovan byts rakt av).
+// x, y: blicken (−1–1, hela ansiktet följer med, ögonen mest), blink 0–1, oj 0–1 (större ögon, rund mun)
+const MANE_LIV = await (async () => {
+  const raw = await bild(MANE.replace('-ansikte', '') + '.png'), { width: W, height: H } = MANE_N.image, c = duk(W, H), q = c.getContext('2d'), T = tex(c);
+  const oval = (x, y, rx, ry, f) => { q.fillStyle = f; q.beginPath(); q.ellipse(x, y, rx, ry, 0, 0, 7); q.fill(); };
+  let forra = '';
+  return { T, rita({ x, y, blink, oj }) {
+    const k = [x, y, blink, oj].map(v => v.toFixed(3)).join(); if (k === forra) return; forra = k;
+    q.clearRect(0, 0, W, H); q.save(); q.translate(-MANE_R.ox, -MANE_R.oy); q.drawImage(raw, 0, 0);
+    for (const cx of [292, 548]) oval(cx + 12 * x, 468 + 8 * y, 42, 25, 'rgba(236,143,150,0.59)');
+    const rx = 26 + 5 * oj, ry = (34 + 6 * oj) * (1 - 0.82 * blink);
+    for (const cx of [330, 505]) { const ex = cx + 30 * x, ey = 392 + 22 * y - 5 * oj + 8 * blink;
+      if (blink > 0.6) { q.strokeStyle = '#2A1D1A'; q.lineWidth = 11; q.lineCap = 'round'; q.beginPath(); q.moveTo(ex - 27, ey - 4); q.quadraticCurveTo(ex, ey + 16, ex + 27, ey - 4); q.stroke(); continue; }   // Fix 11: blundar med en mjuk båge som kaninen
+      oval(ex, ey, rx * (1 + 0.08 * blink), ry, '#2A1D1A');
+      if (blink < 0.5) oval(ex - 14 + 16 * Math.max(0, x), ey - ry * 0.52, 5.5 + 2.5 * oj, 5.5 + 2.5 * oj, '#fff'); }
+    q.translate(418 + 16 * x, 486 + 12 * y); q.strokeStyle = '#3A2A22'; q.lineWidth = 13; q.lineCap = q.lineJoin = 'round';
+    const o = k01((oj - 0.35) / 0.65), b = 1 - k01(oj / 0.35);   // leendet drar ihop sig, sedan öppnas den runda munnen
+    if (o > 0) { oval(0, 12, 10 + 19 * o, 7 + 28 * o, '#3A2A22'); if (o > 0.4) oval(0, 20, 18 * o, 20 * o, '#C45C5C'); }
+    else { const w = 12 + 34 * b, d = 4 + 13 * b; q.beginPath(); q.moveTo(-w, -d); q.bezierCurveTo(-w * 0.5, d * 1.5, w * 0.5, d * 1.5, w, -d); q.stroke(); }
+    q.restore(); T.needsUpdate = true; } };
+})();
 const FAGEL_SOVER = await lad('/assets/rekvisita/smafaglar/cut/fagel-rod-hel-sover.png'), FAGEL_VAKEN = FAGELN.m.material.map;   // kod/ansikten.py
 // ---- Fix 7 (Sanna 2026-12-06 3:17 "polish bunny in sleeping position, make mouth animated and breathing animation and rig ears too") ----
 // De liggande bilderna riggas utan nya bilder. Varje bildruta ritas uttrycksbilden på en duk, munnen täcks med nosens lapp
@@ -130,7 +152,7 @@ const HIMMELKRITA = NY ? { under: { farg: '#FFF2D2', k: 2.5, op: 0.6, blur: 0.4 
     { in: [s29 + 0.05, s29 + 0.45], rit: [s29 + 0.5, q2], vanta: [q2 + 0.1, e29 - 0.95], ut: [e29 - 0.85, e29 - 0.1] }, [e29 - 0.95, TACK_KLAR], [-320, -120]);
   const sb = S('28c'), qb = M('28c') + LN(N('28c')) - 0.2, eb = slut('28c');   // fågelboet: ritar under repliken, fylls i när boet nämns (rad 28d)
   KR.teckning('bo', BO + '.png', await kontur(BO + '-kontur.json'), BO_R, BOET,
-    { in: [sb + 0.05, sb + 0.45], rit: [sb + 0.5, qb], vanta: [qb + 0.1, eb - 0.1], ut: [eb + 0.05, eb + 0.8] }, [eb - 0.1, BO_KLAR], [300, 40]); }   // täcket fyllt och kritan ute före klippet (aldrig över kaninens ansikte); linjen: kritans vanliga mörka ton av sakens färg (Sanna 2026-12-04 "use lilla kritan krita")
+    { in: [sb + 0.05, sb + 0.45], rit: [sb + 0.5, qb], vanta: [qb + 0.1, eb - 0.1], ut: [eb + 0.05, eb + 0.8] }, [eb - 0.1, BO_KLAR], [300, 40], HIMMELKRITA); }   // täcket fyllt och kritan ute före klippet (aldrig över kaninens ansikte); linjen: kritans vanliga mörka ton av sakens färg (Sanna 2026-12-04 "use lilla kritan krita")
 
 // ---- månskenet på snön: den ljusa marken sveper in från vänster (alphaMap som skjuts) ----
 const SVEP = (() => { const c = duk(256, 4), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 256, 0);
@@ -181,10 +203,14 @@ function kaninPos(t) {
   for (const [top, h] of HOPP) { const u = (t - top + 0.25) / 0.5; if (u > 0 && u < 1) y = Math.max(y, h * Math.sin(Math.PI * u)); }
   return [x, y, z];
 }
+const GOMARM = -50;
 const SANK = 0.14 - (STUBBE[2] - 0.15);   // Fix 8: stubben 0,05 högre, kaninen sjunker lika mycket mindre så att öronspetsarna syns lika mycket
 const sank = t => t < FRAM[0] ? lerp(SANK + 0.19, SANK, mjuk((t - ORON[0]) / (ORON[1] - ORON[0]))) : SANK * (1 - mjuk((t - FRAM[0]) / 0.35));   // under sidan bakom stubben: bara öronspetsarna syns
 
 // ---- kaninen per rad (stående riggen) ----
+// gäspar (Fix 11): munnen öppnas mjukt (g), ögonen blundar helt och snabbt (o). 'somnig' gav halvstängda ögon som såg arga ut
+const gaspa = (g, o) => { const glad = L.blanda('neutral', 'glad', 1), m = L.blanda(glad, { ...glad, mun: L.blanda('neutral', 'forvanad', 1).mun, oron: L.blanda('neutral', 'somnig', 1).oron }, g);
+  return L.blanda(m, { ...L.blanda('neutral', 'sover', 1), mun: m.mun, le: m.le, leBred: m.leBred, oron: m.oron, armar: m.armar, strack: m.strack }, o); };
 const REAKTION = { '08': 'jatteglad', '09': 'glad', '10': 'kawaii', '13': 'jatteglad', '14': 'kawaii', '16': 'jatteglad', '17': 'jatteglad', '18c': 'jatteglad', '19': 'jatteglad', '25': 'glad', '27': 'skrattar' };
 function kaninen(t) {
   const r = rad(t), tl = t - r.s, id = r.id, B = n => L.blanda('neutral', n, 1);
@@ -194,17 +220,17 @@ function kaninen(t) {
   switch (id) {
     case '06': { const v = bump(VICK06[0], VICK06[1], t, 0.12); p.oron = [12 * v * Math.sin((t - VICK06[0]) * 14), -12 * v * Math.sin((t - VICK06[0]) * 14)]; break; }
     case '07': { const v = bump(VICK[0], VICK[1], t, 0.12); p.oron = [12 * v * Math.sin((t - VICK[0]) * 14), -12 * v * Math.sin((t - VICK[0]) * 14)]; f = B('nyfiken'); break; }
-    case '08': { f = L.blanda(B('glad'), 'jatteglad', mjuk((t - FRAM[1]) / 0.3)); const w = bump(M('08') + 0.9, M('08') + 3.1, t, 0.4); f = { ...f, armar: [lerp(f.armar[0], 0, w), f.armar[1]] }; [f, p] = vink(f, p, t - M('08') - 0.9, 2.2, true); break; }   // jätteglad lyfter armen 40° till: tas bort under vinkningen, så att armen hamnar på 97–133° och tassen syns   // stor vinkning: armen bakom kroppen men högt (Sanna 2026-12-05 "better wave")
-    case '09': { const g = bump(S('09') + 0.05, S('09') + 1.0, t, 0.25); f = L.blanda(B('glad'), { ...B('somnig'), mun: B('forvanad').mun }, g); p.strack = 0.02 * g;   // gäspar först
+    case '08': { f = L.blanda(B('glad'), 'jatteglad', mjuk((t - FRAM[1]) / 0.15)); const w = bump(M('08') + 0.9, M('08') + 3.1, t, 0.4); f = { ...f, armar: [lerp(f.armar[0], 0, w), f.armar[1]] }; [f, p] = vink(f, p, t - M('08') - 0.9, 2.2, true); break; }   // jätteglad lyfter armen 40° till: tas bort under vinkningen, så att armen hamnar på 97–133° och tassen syns   // stor vinkning: armen bakom kroppen men högt (Sanna 2026-12-05 "better wave")
+    case '09': { const g = bump(S('09') + 0.05, S('09') + 1.0, t, 0.25); f = gaspa(g, bump(S('09') + 0.1, S('09') + 0.95, t, 0.15)); p.strack = 0.02 * g;   // gäspar först
       [f, p] = nick(f, p, t - SV('09')); break; }
     case '28b': { const g = bump(GASP28[0], GASP28[1], t, 0.45), h = bump(GASP28[0] + 0.35, GASP28[1] - 0.3, t, 0.2);   // gäspar länge först: munnen upp, sträcker sig, öronen bakåt, blundar
-      f = L.blanda(B('glad'), { ...B('somnig'), mun: B('forvanad').mun }, g); f = L.blanda(f, 'somnig', 0.3 * h);
+      f = gaspa(g, bump(GASP28[0] + 0.1, GASP28[1] - 0.05, t, 0.15));
       p.strack = 0.035 * g; p.luta = (p.luta || 0) - 3 * h; p.oron = [-8 * h, 8 * h]; p.armar = [30 * h, 30 * h];
-      f = L.blanda(f, 'glad', mjuk((t - GASP28[1]) / 0.4)); [f, p] = nick(f, p, t - SV('28b')); break; }
+      [f, p] = nick(f, p, t - SV('28b')); break; }
     case '10': blick(-12, -13); p.rikt = -0.25; p.upp = 0.3; break;
     case '11': { const k = mjuk((tl - 0.2) / 1.4), m = mjuk((t - M('11') - LN(N('11'))) / 0.4); blick(lerp(lerp(-12, 12, k), 0, m), lerp(-13, 0, m)); p.upp = 0.3 * (1 - m); if (m > 0) f = L.blanda(f, 'nyfiken', m); break; }
     case '12': blick(10, -14); p.upp = 0.35; f = L.blanda(f, 'nyfiken', 0.7); break;
-    case '13': { f = L.blanda({ ...B('nyfiken'), titt: [6, -14] }, { ...B('jatteglad'), titt: [6, -14] }, mjuk((t - STJ_KLAR + 0.1) / 0.3)); p.upp = 0.35; break; }
+    case '13': { f = L.blanda({ ...B('nyfiken'), titt: [6, -14] }, { ...B('jatteglad'), titt: [6, -14] }, mjuk((t - STJ_KLAR + 0.1) / 0.15)); p.upp = 0.35; break; }
     case '14': [f, p] = nick({ ...f, titt: [0, 0] }, p, t - SV('14')); break;
     case '15b': { const k = mjuk((t - SV('15b') + 0.6) / 0.4); blick(lerp(4, 0, k), lerp(-14, 0, k)); p.upp = 0.35 * (1 - k); f = L.blanda(f, 'nyfiken', 0.6 * (1 - k));   // tittar på stjärnan, sedan på oss och nickar
       [f, p] = nick(f, p, t - SV('15b')); break; }
@@ -213,27 +239,30 @@ function kaninen(t) {
       blick(id === '18' ? lerp(4, 14, mjuk((t - FALLA[0]) / FALLTID)) : 4, id === '18' ? lerp(-14, 6, mjuk((t - FALLA[0]) / FALLTID)) : -14 * mjuk(tl / 0.4));
       p.upp = 0.35 * mjuk(tl / 0.4); p = L.blandaPose(p, 'huka', 0.6 * gung * (0.75 + 0.25 * Math.sin((t - sats) * 7.8)));   // hukar och gungar i knäna före hoppen
       if (id === '18') { f = L.blanda(f, 'forvanad', bump(FALLA[0] + 0.2, FALLA[1] + 0.6, t, 0.3)); p.rikt = 0.3 * mjuk((t - FALLA[0]) / 0.6); }
-      else f = L.blanda(f, 'jatteglad', bump(BLINK[+(id === '17')], BLINK[+(id === '17')] + 1.6, t, 0.2));
+      else f = L.blanda(f, 'jatteglad', bump(BLINK[+(id === '17')], BLINK[+(id === '17')] + 1.6, t, 0.15));
       break; }
     case '18c': {   // Fix 8 (Sanna 2026-12-06 "och kaninen som önskar något"): blundar med tassarna mot magen, önskar (mmm), öppnar ögonen jätteglad
-      const w0 = SV('18c'), w1 = w0 + RM.ONSKA - 0.5, k = bump(w0, w1, t, 0.35);
-      f = L.blanda(L.blanda(f, 'jatteglad', mjuk((t - w1 + 0.1) / 0.3)), { ...B('sover'), le: 1.2, leBred: 1.05, oron: [0, 0], armar: [0, 0], strack: 1 }, k);
+      const w0 = SV('18c'), w1 = w0 + RM.ONSKA - 0.5, k = bump(w0, w1, t, 0.35), o = bump(w0, w1, t, 0.15);
+      f = L.blanda(L.blanda(f, 'jatteglad', mjuk((t - w1 + 0.1) / 0.15)), { ...B('sover'), le: 1.2, leBred: 1.05, oron: [0, 0], armar: [0, 0], strack: 1 }, o);
       p = L.blandaPose(p, 'magen', 0.9 * k); p.luta = (p.luta || 0) + 2 * k * Math.sin((t - w0) * 1.6); p.upp = 0.25 * k; break; }
-    case '19': { f = L.blanda(B('jatteglad'), 'kawaii', 0.5); const v = bump(S('19') + 0.2, S('19') + 1.0, t, 0.15); p.oron = [10 * v * Math.sin(tl * 16), -10 * v * Math.sin(tl * 16)]; break; }
+    case '19': { f = B('jatteglad'); const v = bump(S('19') + 0.2, S('19') + 1.0, t, 0.15); p.oron = [10 * v * Math.sin(tl * 16), -10 * v * Math.sin(tl * 16)]; break; }
     case '20': case '21': blick(0, 10); break;
     case '22': case '23': blick(-13, 5); p.rikt = -0.35; break;
     case '24': case '25': blick(13, 3); p.rikt = 0.35; break;
     case '26': { blick(0, 13); f = L.blanda(f, 'forvanad', mjuk((t - SV('26') + 0.4) / 0.4)); break; }
     case '27': { const k = bump(S('27') + 0.3, S('27') + 1.5, t, 0.3); blick(4, 14); p = L.blandaPose(p, 'stampar', 0.7 * k); f = L.blanda(f, 'fnissig', mjuk((t - M('27')) / 0.3)); break; }
     case '28': blick(0, 12); break;
-    case '29': { f = L.blanda(B('glad'), { ...B('somnig'), mun: B('forvanad').mun }, bump(GASP[0], GASP[1], t, 0.3)); p.strack = 0.025 * bump(GASP[0], GASP[1], t, 0.3);
-      p = L.blandaPose(p, 'huka', 0.85 * bump(HUK[0], LAGG[1] + 0.1, t, 0.2)); f = L.blanda(f, 'somnig', mjuk((t - HUK[0]) / 0.3)); break; }
+    case '29': { f = gaspa(bump(GASP[0], GASP[1], t, 0.3), mjuk((t - GASP[0] - 0.1) / 0.15));   // blundar tills den ligger
+      p.strack = 0.025 * bump(GASP[0], GASP[1], t, 0.3);
+      p = L.blandaPose(p, 'huka', 0.85 * bump(HUK[0], LAGG[1] + 0.1, t, 0.2)); break; }
   }
   // hoppen: hukar före, sträcker i luften, landar mjukt
   for (const [top] of HOPP) { p = L.blandaPose(p, 'huka', 0.6 * bump(top - 0.45, top - 0.23, t, 0.1) + 0.4 * bump(top + 0.22, top + 0.42, t, 0.1)); p.strack = (p.strack || 0) + 0.02 * bump(top - 0.2, top + 0.2, t, 0.1); }
   for (const [a] of FLYG) { const k = bump(a - 0.25, a + 0.35, t, 0.15); if (k > 0) p.armar = [55 * k, 55 * k]; }   // armarna upp i det stora hoppet
+  { const g = 1 - mjuk((t - FRAM[0]) / 0.3); if (g > 0) p.armar = p.armar.map(a => a + GOMARM * g); }   // Fix 11: armarna bakom kroppen medan den gömmer sig (tassarna stack ut på stubbens sidor)
   p = L.blandaPose(p, 'huka', 0.5 * bump(FRAM[0] - 0.25, FRAM[0] + 0.05, t, 0.1));
-  const RE = REAKTION[id]; if (RE) { const k = bump(r.d - GLES - 0.15, r.d + 0.35, tl, 0.3); f = L.blanda(f, RE, 0.85 * k); p.luta = (p.luta || 0) + (RAD.indexOf(r) % 2 ? 2.5 : -2.5) * k; }
+  const RE = REAKTION[id]; if (RE) { const k = bump(r.d - GLES - 0.15, r.d + 0.35, tl, 0.3); f = L.blanda(f, RE, /glad|skrattar/.test(RE) && RE !== 'glad' ? mjuk((tl - r.d + GLES + 0.15) / 0.15) : 0.85 * k);   // Fix 11: uttryck med stängda ögon blandas in helt, annars syns ögat halvt under bågen
+    p.luta = (p.luta || 0) + (RAD.indexOf(r) % 2 ? 2.5 : -2.5) * k; }
   p.strack = (p.strack || 0) + 0.006 * Math.sin(t * 2.4);
   if (ARMPROV) for (const i of [0, 1]) { const a = (f.armar?.[i] || 0) + p.armar[i]; p.armar[i] += VILA * (1 - k01(Math.abs(a) / 25)); }   // vila snett nedåt, gesterna tar över
   return [renaOgon(BL, f, t), p];
@@ -300,7 +329,7 @@ function tacket(t) {
   // upp och över till platsen ovanför kroppen, sedan rakt ner på den (förut en båge framför kaninen: täcket skymde huvudet)
   const v = mjuk(u / 0.6), y = u < 0.55 ? 0.2 * mjuk(u / 0.3) : lerp(0.2, 0.012, mjuk((u - 0.55) / 0.45));
   K.m.position.set(lerp(TACKPOS[0], mal[0], v), SIDA + y, lerp(TACKPOS[1], mal[1], v));
-  const s = lerp(1, 0.6, mjuk(u / 0.4)) * (1 + 0.05 * bump(TACK_KLAR, TACK_KLAR + 0.4, t, 0.12)); K.m.scale.set(s, s * lerp(1, 0.8, e), 1);
+  const s = lerp(1, 0.6, mjuk(u / 0.4)) * (1 + 0.05 * bump(TACK_KLAR + 0.3, TACK_KLAR + 0.7, t, 0.12)); K.m.scale.set(s, s * lerp(1.08, 0.8, e), 1);   // Fix 11: 1,08: lika högt i bild som teckningen (kameran ser kortet lite uppifrån), förut syntes en dubbel kant när fyllningen tonade över
 }
 
 // ---- statisterna: fågeln kikar fram och skuttar ut, flyger upp till boet och somnar; ekorren kikar fram, kryper in i hålet och somnar där ----
@@ -387,10 +416,19 @@ function statister(t) {
 // ---- stjärnorna, månen, stjärnfallet ----
 const TANDS = [STJ_KLAR, BLINK[0], BLINK[1]];
 const RAKNA = ORD.rakna.map(x => M('17b') + x), DANS = [RAKNA[2] + 0.35, slut('17b') - 0.15];   // månen räknar och dansar (Fix 7)
+// rad 12 (närbilden på månen). Fix 11 (Sanna 2026-12-12 "moon blinks", "not too much moon motion on kritan ritar"): månen står still medan kritan
+// ritar, tittar bara lugnt mot stjärnans plats och blinkar; ett litet "oj" när stjärnan är klar och en blick på barnet i frågan.
+// a = radens start, q = frågan (kritan är klar)
+function manensLiv(t, a, q) {
+  const ser = mjuk((t - a - 0.4) / 0.5) * (1 - bump(q + 1.5, q + 2.9, t, 0.4));
+  return { x: 0.6 * ser, y: -0.35 * ser, blink: Math.max(...[a + 1.3, q + 1.5, q + 2.8].map(b => bump(b, b + 0.24, t, 0.09))), oj: 0.6 * bump(q + 0.1, q + 1.2, t, 0.25) };
+}
+const MANBLINK = t => ({ x: 0, y: 0, blink: bump(3.4, 3.64, t % 3.7, 0.09), oj: 0 });   // Fix 11: månen blinkar lugnt i alla andra bilder
 function himlen(t) {
   // månen reagerar på stjärnfallet: stora ögon och rund mun när stjärnan lossnar, sedan ett stort leende och en liten gungning (rad 18b–19)
   const OJ = FALLA[0] + 0.3, GLAD = S('18b') + 1.0, oj = t >= OJ && t < GLAD, glad = (t >= GLAD && t < slut('19')) || (t >= RAKNA[0] - 0.25 && t < slut('17b'));
-  MANEN.material.map = MANEN.material.emissiveMap = oj ? MANE_OJ : glad ? MANE_GLAD : MANE_N;
+    if (!oj && !glad) MANE_LIV.rita(t >= S('12') && t < S('13') ? manensLiv(t, S('12'), M('12') + ORD.fraga12) : MANBLINK(t));
+  MANEN.material.map = MANEN.material.emissiveMap = oj ? MANE_OJ : glad ? MANE_GLAD : MANE_LIV.T;
   MANEN.visible = t >= MANE_KLAR - 0.05; MANEN.scale.setScalar(1 + 0.05 * bump(MANE_KLAR - 0.05, MANE_KLAR + 0.4, t, 0.12) + 0.05 * bump(M('34') + 0.15, M('34') + 0.7, t, 0.15)
     + 0.06 * bump(OJ, OJ + 0.45, t, 0.12) + 0.05 * bump(GLAD, GLAD + 0.45, t, 0.12));
   MANEN.rotation.z = 0.1 * bump(GLAD, GLAD + 1.6, t, 0.3) * Math.sin((t - GLAD) * 6);
