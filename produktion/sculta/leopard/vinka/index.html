@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Leo vinkar – 3D-prov</title>
+<style>html, body { margin: 0; background: #f6eedf; overflow: hidden; } canvas { display: block; width: 100vw; height: 100vh; }</style>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<!-- Prov 2026-12-12: Leo (Sculta, ../leopard.glb) riggad med ../rigg.json. Varje led är en Group i sin vridpunkt; delarna hängs på sin led.
+     Kontrakt som produktion/three-rum/render.mjs: window.ready, window.seek(t), window.DURATION. -->
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const DURATION = 8;
+const snabb = location.search.includes('snabb');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scen = new THREE.Scene();
+scen.background = new THREE.Color('#f6eedf');
+const cam = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.1, 50);
+
+// ljus: varmt solljus snett uppifrån, mjukt fyllnadsljus, himmel/golv
+scen.add(new THREE.HemisphereLight('#fff6e6', '#e8cfa6', 1.1));
+const sol = new THREE.DirectionalLight('#fff1d6', 2.2);
+sol.position.set(2.5, 4, 3);
+sol.castShadow = true;
+sol.shadow.mapSize.set(2048, 2048);
+Object.assign(sol.shadow.camera, { left: -2, right: 2, top: 3, bottom: -1, near: 0.5, far: 12 });
+sol.shadow.radius = 6;
+sol.shadow.bias = -0.0005;
+scen.add(sol);
+const fyll = new THREE.DirectionalLight('#dfe8ff', 0.5);
+fyll.position.set(-3, 2, 2);
+scen.add(fyll);
+
+// golv: ljust varmt, skuggan syns mjukt
+const golv = new THREE.Mesh(new THREE.CircleGeometry(6, 64), new THREE.MeshStandardMaterial({ color: '#f1e2c6', roughness: 1 }));
+golv.rotation.x = -Math.PI / 2;
+golv.receiveShadow = true;
+scen.add(golv);
+
+const rigg = await (await fetch('../rigg.json')).json();
+const gltf = await new GLTFLoader().loadAsync('../leopard.glb');
+const z2y = ([x, y, z]) => new THREE.Vector3(x, z, -y);   // Sculta Z upp, -Y fram -> three Y upp, +Z fram
+
+// leder i världen, sedan förälder för förälder
+const led = {};
+for (const [namn, p] of Object.entries(rigg.vridpunkter)) { const g = new THREE.Group(); g.name = namn; g.position.copy(z2y(p)); led[namn] = g; }
+const rot = new THREE.Group(); scen.add(rot);
+const ordning = Object.keys(led).sort((a, b) => djup(a) - djup(b));
+function djup(n) { let d = 0; while (rigg.foralder[n]) { n = rigg.foralder[n]; d++; } return d; }
+for (const n of ordning) (rigg.foralder[n] ? led[rigg.foralder[n]] : rot).attach(led[n]);
+
+const delTill = {};
+for (const [l, delar] of Object.entries(rigg.delar)) for (const d of delar) delTill[d] = l;
+const delar = {};
+for (const m of [...gltf.scene.children]) {
+  m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; if (o.material) o.material.envMapIntensity = 0.6; } });
+  delar[m.name] = m;
+  led[delTill[m.name] ?? (led[m.name] ? m.name : 'kropp')].attach(m);
+}
+// ögonlocken: ögon och glans skalas runt ögonens mitt
+const ogonMitt = new THREE.Box3().setFromObject(delar.ogon).getCenter(new THREE.Vector3());
+const blink = new THREE.Group(); blink.position.copy(led.huvud.worldToLocal(ogonMitt.clone())); led.huvud.add(blink);
+blink.attach(delar.ogon); blink.attach(delar.glans);
+
+// vila i alla leder
+const vila = {}; for (const n in led) vila[n] = led[n].quaternion.clone();
+const tmp = new THREE.Euler();
+function satt(n, x = 0, y = 0, z = 0) { led[n].quaternion.copy(vila[n]).multiply(new THREE.Quaternion().setFromEuler(tmp.set(x, y, z))); }
+
+// mjuka kurvor
+const klamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = t => t * t * (3 - 2 * t);
+const fas = (t, a, b) => ease(klamp((t - a) / (b - a)));
+const D = Math.PI / 180;
+
+function posera(t) {
+  // andning
+  const and = Math.sin(t * 2 * Math.PI / 2.6);
+  led.kropp.scale.set(1 + and * 0.012, 1 + and * 0.018, 1 + and * 0.012);
+  // hela kroppen gungar lätt i höften
+  satt('kropp', 0, Math.sin(t * 0.7) * 4 * D, Math.sin(t * 1.3) * 1.5 * D);
+
+  // vinkningen: höger arm (från tittaren vänster) upp 1,2–6,2 s, underarmen vinkar
+  const upp = fas(t, 1.2, 1.9) * (1 - fas(t, 5.6, 6.3));
+  const vink = Math.sin((t - 1.9) * 2 * Math.PI * 1.25) * fas(t, 1.8, 2.2) * (1 - fas(t, 5.3, 5.7));
+  satt('arm_h', -8 * D * upp, 0, 108 * D * upp);
+  satt('armbage_h', -20 * D * upp, 0, (-12 * upp + 24 * vink) * D);
+  satt('arm_v', 0, 0, -Math.sin(t * 1.3) * 2 * D);
+  satt('armbage_v', Math.sin(t * 1.3 + 1) * 4 * D, 0, 0);
+
+  // huvudet lutar mot vinkningen och nickar lite
+  satt('huvud', (Math.sin(t * 1.1) * 3 - 4 * upp) * D, (Math.sin(t * 0.6) * 6 - 8 * upp) * D, (-7 * upp + Math.sin(t * 0.9) * 2) * D);
+  // öronen: ryck vid 3,4 s och 7 s, annars små rörelser
+  const ryck = s => Math.exp(-((t - s) ** 2) / 0.012) * 18 * D;
+  satt('ora_h', 0, 0, -(ryck(3.4) + Math.sin(t * 2.1) * 2 * D));
+  satt('ora_v', 0, 0, ryck(3.5) + ryck(7) + Math.sin(t * 2.1 + 1) * 2 * D);
+  // svansen: tre leder i fas efter varandra
+  for (const [i, n] of ['svans1', 'svans2', 'svans3'].entries()) {
+    const v = Math.sin(t * 2 * Math.PI / 2.2 - i * 0.7);
+    satt(n, 0, v * (8 + i * 6) * D, v * (5 + i * 4) * D);
+  }
+  // benen står still, fötterna vickar
+  satt('ben_v', 0, 0, 0); satt('ben_h', 0, 0, 0);
+
+  // blinka (0,15 s) vid 0,9, 4,4 och 6,9 s
+  const b = [0.9, 4.4, 6.9].map(s => Math.max(0, 1 - Math.abs(t - s) / 0.075)).reduce((a, c) => Math.max(a, c), 0);
+  blink.scale.y = 1 - 0.92 * b;
+
+  // kameran: halvnära, glider långsamt in och lite runt
+  const k = ease(t / DURATION), vinkel = (-14 + 22 * k) * D, avst = 6.2 - 0.9 * k;
+  cam.position.set(Math.sin(vinkel) * avst, 1.35 + 0.15 * k, Math.cos(vinkel) * avst);
+  cam.lookAt(0, 1.0, 0);
+  // figurark: ?vy=<grader runt figuren>, fast helbild (0 = framifrån, 90 = höger sida)
+  const vy = new URLSearchParams(location.search).get('vy');
+  if (vy !== null) { const v = +vy * D; cam.position.set(Math.sin(v) * 6.4, 1.25, Math.cos(v) * 6.4); cam.lookAt(0, 1.0, 0); }
+}
+
+window.DURATION = DURATION;
+window.LJUD = [];
+window.QA3D = { scen, cam, THREE };
+window.seek = async t => { posera(t); renderer.render(scen, cam); };
+window.ready = Promise.resolve(true);
+posera(0); renderer.render(scen, cam);
+</script>
+</body>
+</html>

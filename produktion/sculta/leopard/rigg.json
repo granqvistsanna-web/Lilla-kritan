@@ -1,0 +1,144 @@
+{
+ "upp": "z (i glb: y)",
+ "fram": "-y",
+ "vridpunkter": {
+  "kropp": [
+   0,
+   0,
+   0.12
+  ],
+  "huvud": [
+   0,
+   -0.02,
+   0.98
+  ],
+  "ora_v": [
+   -0.34,
+   0.0,
+   1.8
+  ],
+  "ora_h": [
+   0.34,
+   0.0,
+   1.8
+  ],
+  "arm_v": [
+   -0.32,
+   -0.06,
+   0.84
+  ],
+  "arm_h": [
+   0.32,
+   -0.06,
+   0.84
+  ],
+  "ben_v": [
+   -0.21,
+   -0.06,
+   0.3
+  ],
+  "ben_h": [
+   0.21,
+   -0.06,
+   0.3
+  ],
+  "svans1": [
+   0.0,
+   0.3,
+   0.32
+  ],
+  "svans2": [
+   0.0,
+   0.8,
+   0.45
+  ],
+  "svans3": [
+   0.0,
+   0.92,
+   0.95
+  ],
+  "armbage_v": [
+   -0.434,
+   -0.12,
+   0.626
+  ],
+  "armbage_h": [
+   0.434,
+   -0.12,
+   0.626
+  ]
+ },
+ "foralder": {
+  "huvud": "kropp",
+  "ora_v": "huvud",
+  "ora_h": "huvud",
+  "arm_v": "kropp",
+  "arm_h": "kropp",
+  "armbage_v": "arm_v",
+  "armbage_h": "arm_h",
+  "ben_v": "kropp",
+  "ben_h": "kropp",
+  "svans1": "kropp",
+  "svans2": "svans1",
+  "svans3": "svans2"
+ },
+ "delar": {
+  "kropp": [
+   "kropp",
+   "mage",
+   "kroppsprickar"
+  ],
+  "svans2": [
+   "svans2",
+   "svansring2"
+  ],
+  "huvud": [
+   "huvud",
+   "huvudprickar",
+   "nosparti",
+   "nos",
+   "ogon",
+   "glans",
+   "kinder"
+  ],
+  "ora_v": [
+   "ora_v",
+   "inre_v"
+  ],
+  "ora_h": [
+   "ora_h",
+   "inre_h"
+  ],
+  "arm_v": [
+   "arm_v"
+  ],
+  "arm_h": [
+   "arm_h"
+  ],
+  "armbage_v": [
+   "underarm_v",
+   "tassdyna_v"
+  ],
+  "armbage_h": [
+   "underarm_h",
+   "tassdyna_h"
+  ],
+  "ben_v": [
+   "ben_v",
+   "fot_v",
+   "sula_v",
+   "tar_v"
+  ],
+  "ben_h": [
+   "ben_h",
+   "fot_h",
+   "sula_h",
+   "tar_h"
+  ],
+  "svans3": [
+   "svans3",
+   "svansring3",
+   "svanstipp"
+  ]
+ }
+}
