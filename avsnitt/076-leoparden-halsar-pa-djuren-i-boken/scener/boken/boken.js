@@ -335,7 +335,7 @@ const hoppa = (st, t, t0, h, o) => { const g = glad(t, t0, h); o.y += g.y; st.sq
 
 // munnen följer ljudets styrka (munljud.json) varje gång djurets ljud spelas, som 075 fix 6
 const MUNL = await (await fetch(new URL('./munljud.json', import.meta.url))).json();
-const MUNRE = { katt: /^mjau/, ku: /^(pip-mjau|kattunge-mjau)\//, hund: /^(vov|skall)/, hast: /^gnagg\//, asna: /^i-a\// };
+const MUNRE = { katt: /^mjau/, ku: /^(pip-mjau|kattunge-mjau)\//, hund: /^(vov|skall)/, hast: /^gnagg\//, asna: /^i-a(-en)?\// };
 const MUNT = Object.fromEntries(Object.entries(MUNRE).map(([n, re]) => [n, RAD.flatMap(r => (r.ljud || []).filter(([f]) => re.test(f) && MUNL.env[f]).map(([f, o]) => [r.s + o, MUNL.env[f]]))]));
 function munLjud(n, t) {
   let m = 0;
@@ -545,7 +545,7 @@ function djurNu(I, t) {
     st.bl = Math.min(st.bl, 1 - 0.95 * bump(S12 + KU.blink, S12 + KU.blink + 0.18, t, 0.06)); st.oron[0] += 24 * Math.sin(PI * k01((t - S12 - KU.ora) / 0.3));   // fix 12: blink och öronryck i luckan
     st.hg += 8 * bump(S13 + 0.1, S13 + 1.6, t, 0.3);   // tittar på luckan när det piper bakom den
     nicka(st, t, M('14b', '16') + 0.4); }
-  if (nm.endsWith('_2') && ku) { const i = +n[2] - 1, tt = S14 + RM.R14 + [0.05, 0.75, 1.6][i]; hoppa(st, t, tt - 0.2, h, o); }
+  if (nm.endsWith('_2') && ku) { const i = +n[2] - 1, tt = S14 + RM.R14 + RM.TRE[i]; hoppa(st, t, tt - 0.2, h, o); }
   if (nm === 'katt2' || nm.endsWith('_2') && ku) nicka(st, t, S('v2') + 0.4 + 0.1 * (+n[2] || 0));   // fix 11: svarar när leoparden vinkar hej då
   if (nm === 'ku1_2' || nm === 'ku2_2') hoppa(st, t, S15d + TT.reak - 0.15 + 0.25 * (+n[2] - 1), h, o);   // fix 12: syskonen skuttar på tittut
   if (nm === 'katt2') nicka(st, t, S15d + TT.reak);
@@ -913,7 +913,7 @@ function raknaKamera(t) {
   cam.position.lerpVectors(p0, pos, w); const m = m0.lerp(mal, w); cam.fov = lerp(cam.fov, 30, w); cam.updateProjectionMatrix(); cam.lookAt(m); cam.updateMatrixWorld();
   return { mal: m, blur: 0.004 };
 }
-const MARKEN = [0, 1, 2].map(i => [S14 + RM.R14 + [0.05, 0.75, 1.6][i], slut('14') - 0.25, i]);
+const MARKEN = [0, 1, 2].map(i => [S14 + RM.R14 + RM.TRE[i], slut('14') - 0.25, i]);
 const MARKEN4 = HOPP.map((t0, i) => [t0, S('39b') + RM.RAKNA.sju + L_('55') + 0.5, i]);   // fix 7: räkningen på uppslag 4
 function siffror(t) {
   let h = '';

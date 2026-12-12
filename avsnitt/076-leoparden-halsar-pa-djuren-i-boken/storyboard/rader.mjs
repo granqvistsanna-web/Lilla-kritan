@@ -8,9 +8,11 @@ export const TITEL = 'Leoparden hälsar på djuren i boken';
 export const ROSTMAPP = 'leoparden-halsar-pa-djuren-i-boken';
 export const MATTA = ['skog-lugn/skog-lugn-3', 0.2];   // som 075 (grind 4 valde ingen ny matta)
 export const UPPSKATTAD = false;
+// EN: engelska versionen (?en i sidan, EN=1 i node). Shannys längder i rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-12
+export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
 // Malins repliker: [fil, längd i s, text], uppmätta med ffprobe ur röstfilerna (tagning 2, 2026-12-08). "Hör du?" (11) används vid
 // ladugården och stallet, "Kasta … hämta!" (26) vid alla tre kasten
-export const ROST = [
+const ROST_SV = [
   ['01-en-bok', 1.04, 'En bok!'],
   ['02-titta-en-bondgard', 1.94, 'Titta, en bondgård!'],
   ['03-alldeles-tomt', 2.07, 'Men här är det alldeles tomt.'],
@@ -108,6 +110,7 @@ export const ROST = [
   ['84-vad-sager-asnan', 1.57, 'Vad säger åsnan?'],
   ['85-den-sager-tack', 1.97, 'Ja, den säger tack!'],
 ];
+export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
 export const N = nr => ROST.findIndex(r => r[0].startsWith(nr + '-')) + 1;
 export const L = nr => ROST[N(nr) - 1][1];
 const M = (nr, s) => [N(nr), s];
@@ -190,7 +193,9 @@ export const SPRING = { ut: [0.6, 2.0], vand: 2.2, in: [2.5, 4.1] };
 export const ANKOMST = { in: [0.3, 2.8] };
 // fix 9 (Sanna 9/12 1:20): kattungarna mjauar en i taget (rad 15a, s in i raden), färgorden i 62-brun-gra-svart (whisper),
 // den svarta smyger bakom höbalen (rad 15c) och tittar fram (rad 15d)
-export const KUMJAU = [0, 1, 2].map(i => 0.3 + L('61') + 0.4 + 0.8 * i), FARG = [0.2, 0.9, 1.6];
+export const KUMJAU = [0, 1, 2].map(i => 0.3 + L('61') + 0.4 + 0.8 * i), FARG = EN ? [0.15, 1.25, 2.7] : [0.2, 0.9, 1.6];   // EN: "A brown one, a gray one, and a black one" (whisper)
+// rad 14: "En, två, tre kattungar!" / "One, two, three kittens!": talens början i 15-tre-kattungar
+export const TRE = EN ? [0.05, 0.71, 1.35] : [0.05, 0.75, 1.6];
 // fix 10 (Sanna 9/12 2:05 "cut to leo face clapping hands and then oj vad tog den svarta vägen, den har gömt sig. den är borta. zoom ut and
 // then peek face"): rad 15c är en närbild på leoparden som klappar (klapp) medan den svarta smyger till höbalen utanför bild (ga),
 // sedan 70 och 71; rad 15e zoomar ut till höbalen, "Kan du hitta den?" (hitta) och gisspausen med svansspetsen (giss), s in i raden
@@ -201,7 +206,7 @@ GOMMA.hitta = 1.3; GOMMA.giss = [GOMMA.hitta + L('64'), GOMMA.hitta + L('64') + 
 export const TITTUT = { ut: [0.3, 0.62, 1.0], pip: 0.65, malin: 1.05 }; TITTUT.glid = TITTUT.malin + L('65') - 0.2; TITTUT.reak = TITTUT.glid + 1.0;
 // fix 7: räkna djuren (Sanna 9/12 "lets count animals more"): ett djur i taget hoppar på sitt tal, med en siffra som klistermärke.
 // ORD: talens början i 54-en-till-sju (silencedetect)
-const ORD = [0.05, 0.96, 1.96, 2.84, 3.81, 4.66, 5.58];
+const ORD = EN ? [0.05, 1.11, 2.04, 3.08, 4.04, 5.03, 5.92] : [0.05, 0.96, 1.96, 2.84, 3.81, 4.66, 5.58];   // EN: whisper + silencedetect
 // fix 12 (QA 9/12): kameran glider in till halvnära före "En" och åker längs raden medan djuren räknas, sedan ut till helbilden före
 // "Sju djur!" (boken.js raknaKamera), därför lite mer tid före och efter
 export const RAKNA = { fraga: 0.4 + L('39') + 0.3 }; RAKNA.start = RAKNA.fraga + L('53') + 1.2; RAKNA.sju = RAKNA.start + L('54') + 1.1;
@@ -270,7 +275,7 @@ export const RADER = [
   { id: '13', d: 1.7 + 0.8 + L('14') + GLES, plats: 'Uppslag 2, kattluckan och den första kattungen', malin: [M('14', 2.5)], ljud: [['kattunge-mjau/kattunge-mjau-4', 0.2], ['kattunge-mjau/kattunge-mjau-6', 1.5]],
     bild: '*Pip* bakom luckan. Katten tittar på luckan. Luckan svängs upp och den första kattungen tumlar ut och landar mjukt i gräset. Paus 0,8 s, sedan Malin', ljudtext: 'pip-mjau-2, pip-mjau-1', s: { vy: 'kattungar', lucka: 'oppen', fig: { leo: L2, katt: KATTER2.katt, ku1: [0.84, 0.0] } } },
   { id: '14', d: R14 + L('15') + GLES, plats: 'Uppslag 2, kattungarna', malin: [M('15', R14)], ljud: [['pip-mjau/pip-mjau-3', 0.4], ['pip-mjau/pip-mjau-4', 1.45], ['klonk/klonk-1', 2.35, 0.6],
-    ...[0.05, 0.75, 1.6].map((o, i) => ['pop/pop-1', R14 + o, 0.4]), ...[0.15, 0.85, 1.7].map((o, i) => [`pip-mjau/pip-mjau-${[1, 3, 4][i]}`, R14 + o, 0.5])],
+    ...TRE.map((o, i) => ['pop/pop-1', R14 + o, 0.4]), ...TRE.map((o, i) => [`pip-mjau/pip-mjau-${[1, 3, 4][i]}`, +(R14 + o + 0.1).toFixed(2), 0.5])],
     bild: 'Två till tumlar ut genom luckan, en i taget (den tredje när den andra har landat, fix 12), luckan slår igen. Malin räknar: varje kattunge skuttar på sitt tal och får sin siffra som klistermärke', ljudtext: 'pip-mjau × 5, klonk, pop × 3', s: { lucka: 'stangd', siffror: 3, fig: { leo: L2, ...KATTER2 } } },
   { id: '14b', d: 0.3 + L('16') + GLES, plats: 'Uppslag 2, katten och kattungarna', malin: [M('16', 0.3)], ljud: [['mjau-ooo/mjau-ooo-1', 0.3 + L('16') + 0.2, 0.7]],
     bild: 'Kattungarna sätter sig tätt intill katten, som slickar den minsta', ljudtext: 'mjau-ooo', s: { siffror: 0 } },
@@ -356,5 +361,7 @@ export const RADER = [
     bild: 'Korten fälls ner, pärmen slår igen, kameran sänks till bordet, leoparden skuttar in framför boken och vinkar, kritirisen sluter sig runt henne', ljudtext: 'prassel-tyg, landa-mjuk, hopp-mjuk × 3, spinn-gullig-7, musik E', s: { vy: 'bord', parm: 0, kort: 0 } },
 ];
 export const UT_T = { ner: 1.35, landa: 2.6, hopp: [1.8, 2.25, 2.7], vink: 3.5, vinkD: 3.0, iris: 6.7 };
+// EN (Sanna 2026-12-12 "Yes, make hee-haws"): åsnans svenska i-a byts mot engelska bray i effekter/i-a-en/ (samma filnamn)
+if (EN) for (const r of RADER) r.ljud = r.ljud?.map(([f, ...v]) => [/^i-a\/i-a-(skri-[12]|sur-1|hejda-1)$/.test(f) ? f.replace('i-a/', 'i-a-en/') : f, ...v]);
 // arv: varje rad tar det förra lägets värden och ändrar bara sina egna
 for (let i = 0, f = {}; i < RADER.length; i++) { RADER[i].s = f = { ...f, ...RADER[i].s }; }
