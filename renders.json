@@ -1,5 +1,5 @@
 {
- "at": 1797186740,
+ "at": 1797186820,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -55,14 +55,6 @@
    "kod": 0
   },
   {
-   "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/prov-ton-blomkal-in",
-   "vad": "render",
-   "koad": 1797181896,
-   "start": 1797181896,
-   "slut": 1797181897,
-   "kod": 0
-  },
-  {
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/prov-ton-blomkal-ut",
    "vad": "render",
    "koad": 1797181897,
@@ -98,7 +90,9 @@
    "text": "produktion/youtube/alfabet/satt-ihop.sh --en",
    "vad": "sätter ihop",
    "koad": 1797182694,
-   "start": 1797186739
+   "start": 1797186739,
+   "slut": 1797186819,
+   "kod": 0
   },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener",
