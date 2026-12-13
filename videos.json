@@ -15291,5 +15291,13 @@
   "file": "produktion/youtube/shorts/gissa/skogen/ekorre/ekorre-staende-de.mp4",
   "status": "granska",
   "name": "Rate mal: Ein Eichhörnchen (tyska)"
+ },
+ "gissa-groda-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-groda-de-1213-1313.mp4",
+  "duration": 23.8,
+  "rendered": "2026-12-13 13:13",
+  "file": "produktion/youtube/shorts/gissa/skogen/groda/groda-staende-de.mp4",
+  "status": "granska",
+  "name": "Rate mal: Ein Frosch (tyska)"
  }
 }
