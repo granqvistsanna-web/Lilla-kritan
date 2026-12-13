@@ -1,5 +1,5 @@
 {
- "at": 1797180581,
+ "at": 1797180584,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -145,6 +145,11 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797180365
+  },
+  {
+   "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
+   "vad": "förhandsvisning",
+   "koad": 1797180583
   }
  ]
 }
