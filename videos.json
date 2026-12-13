@@ -15979,11 +15979,13 @@
    }
   ],
   "rendered": "2026-12-13 20:50 (Slutversionen, med ny tagning av hälsningen. Ingen tysktalande har lyssnat än.)",
-  "status": "granska",
+  "status": "live",
   "name": "061 Der Waschbär buddelt im Sand (tyska)",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/061-de-1213-2049.mp4",
   "duration": 256.6,
-  "file": "avsnitt/061-tvattbjornen-bygger-i-sanden/film/avsnitt-061-de.mp4"
+  "file": "avsnitt/061-tvattbjornen-bygger-i-sanden/film/avsnitt-061-de.mp4",
+  "publish": "2026-12-13 20:54",
+  "youtube": "https://youtu.be/7cVnawWVTeI"
  },
  "062-de": {
   "duration": 299.3,
