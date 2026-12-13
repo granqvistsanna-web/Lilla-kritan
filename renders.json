@@ -1,5 +1,5 @@
 {
- "at": 1797176245,
+ "at": 1797176306,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -8,6 +8,11 @@
    "start": 1797176233,
    "slut": 1797176245,
    "kod": 3
+  },
+  {
+   "text": "avsnitt/004-bussen-badar/scener/render.mjs",
+   "vad": "render",
+   "koad": 1797176306
   }
  ]
 }
