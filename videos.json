@@ -15478,9 +15478,11 @@
   "duration": 263.2,
   "rendered": "2026-12-13 19:07 (Slutversionen i full kvalitet. Alla repliker är kontrollerade; ingen tysktalande har lyssnat än.)",
   "file": "avsnitt/052-zebran-klar-pa-sig/film/avsnitt-052-de.mp4",
-  "status": "granska",
+  "status": "live",
   "name": "052 Das Zebra zieht sich an (tyska)",
-  "approved": 1797173461197
+  "approved": 1797173461197,
+  "publish": "2026-12-13 19:26",
+  "youtube": "https://youtu.be/wr7kCLBrOWc"
  },
  "054-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/054-de-1213-1907.mp4",
