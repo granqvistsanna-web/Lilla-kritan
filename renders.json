@@ -1,5 +1,5 @@
 {
- "at": 1797187094,
+ "at": 1797187235,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -44,14 +44,6 @@
    "koad": 1797181483,
    "start": 1797184535,
    "slut": 1797185113,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/082-traktorn-kor-i-boken/scener",
-   "vad": "kontroll",
-   "koad": 1797181598,
-   "start": 1797181899,
-   "slut": 1797182862,
    "kod": 0
   },
   {
@@ -103,7 +95,9 @@
    "text": "avsnitt/069-raven-och-applena-i-boken",
    "vad": "sätter ihop",
    "koad": 1797184780,
-   "start": 1797186840
+   "start": 1797186840,
+   "slut": 1797187235,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
