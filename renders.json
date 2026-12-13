@@ -1,5 +1,5 @@
 {
- "at": 1797191393,
+ "at": 1797191395,
  "jobb": [
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/film/satt-ihop.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/shorts/gissa/.tmp/",
    "vad": "render",
-   "koad": 1797191319
+   "koad": 1797191319,
+   "start": 1797191395
   }
  ]
 }
