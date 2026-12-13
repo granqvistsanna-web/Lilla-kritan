@@ -1,5 +1,5 @@
 {
- "at": 1797188232,
+ "at": 1797188269,
  "jobb": [
   {
    "text": "avsnitt/057-katten-tvattar-handerna/film/avsnitt-057-de.mp4",
@@ -31,14 +31,6 @@
    "text": "produktion/youtube/shorts/gissa/.tmp/ton-",
    "vad": "render",
    "koad": 1797187037
-  },
-  {
-   "text": "produktion/youtube/mix/mix-9/klipp-068.sh",
-   "vad": "render",
-   "koad": 1797187093,
-   "start": 1797187650,
-   "slut": 1797187712,
-   "kod": 0
   },
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069.mp4",
@@ -156,7 +148,9 @@
    "text": "produktion/youtube/shorts/gissa/arstider/glass --en",
    "vad": "render",
    "koad": 1797188230,
-   "start": 1797188230
+   "start": 1797188230,
+   "slut": 1797188268,
+   "kod": 0
   }
  ]
 }
