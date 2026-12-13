@@ -2304,7 +2304,7 @@
   "duration": 267.3,
   "rendered": "2026-12-06 21:17 (Omrenderad från dagens kod: utan J, j, juice, ny mur och disco på instrumentalen, ingen gul blixt före discot)",
   "file": "produktion/youtube/alfabet/abc-g-recept-3/abc-g-recept-3.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "Kritans ABC G – Grisen vill hoppa",
   "approved": null
  },
@@ -8119,7 +8119,7 @@
  },
  "072-en": {
   "name": "072 Kaninen och isen i boken (engelska)",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-titta-en-bok",
@@ -8311,7 +8311,8 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/072-en-1213-0441.mp4",
   "duration": 246.0,
   "rendered": "2026-12-13 04:41 (Slutrendering: vantarnas tummar inåt, rundad driva med levande öron och ny duns, fågeln pickar från höften)",
-  "file": "avsnitt/072-kaninen-och-isen-i-boken/film/avsnitt-072-en.mp4"
+  "file": "avsnitt/072-kaninen-och-isen-i-boken/film/avsnitt-072-en.mp4",
+  "approved": 1797171406716
  },
  "040-en": {
   "name": "040-en",
@@ -13498,7 +13499,8 @@
   "duration": 343.0,
   "rendered": "2026-12-13 04:39 (Slutrendering fix 22: hästen nosar på moroten innan den äter, alla djur i bild skarpa, nya hästljud (trav, tugg))",
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/avsnitt-076.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1797171406716
  },
  "mix-abc-e-h": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/mix-abc-e-h-1210-0650.mp4",
@@ -13801,12 +13803,13 @@
   "duration": 266.0,
   "rendered": "2026-12-13 13:02 (Slutrendering, fix 5: grå kattungen går fram utan hopp, mindre blå skål)",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/avsnitt-077.mp4",
-  "status": "granska",
-  "name": "fix 2: 9 punkter, 1 ny replik"
+  "status": "klar",
+  "name": "fix 2: 9 punkter, 1 ny replik",
+  "approved": 1797171406716
  },
  "076-en": {
   "name": "076-en",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-en-bok",
@@ -14148,7 +14151,8 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/076-en-1213-0446.mp4",
   "duration": 395.1,
   "rendered": "2026-12-13 04:46 (Slutrendering fix 22: hästen nosar på moroten innan den äter, alla djur i bild skarpa, nya hästljud (trav, tugg))",
-  "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/avsnitt-076-en.mp4"
+  "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/avsnitt-076-en.mp4",
+  "approved": 1797171406716
  },
  "073-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-en-1213-0529.mp4",
@@ -14398,7 +14402,7 @@
   "duration": 419.2,
   "rendered": "2026-12-12 23:48 (siffermärkena bara när hon räknar (2:43))",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/avsnitt-075-en.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "075 The Leopard Feeds the Farm Animals (English)",
   "manus": [
    [
@@ -14782,14 +14786,15 @@
     "[happy] And bye-bye, leopard! See you soon!"
    ]
   ],
-  "manusAt": "2026-12-12 17:15"
+  "manusAt": "2026-12-12 17:15",
+  "approved": 1797171406716
  },
  "077-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/077-en-1213-0855.mp4",
   "duration": 287.9,
   "rendered": "2026-12-13 08:55 (Slutrendering, fix 4: runda skålar, katterna dricker om, kattungarna skarpa, kon vänd mot ladan)",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/avsnitt-077-en.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "077 Milking the Cow in the Book (EN)",
   "manus": [
    [
@@ -15033,7 +15038,8 @@
     "[happy] And bye-bye, leopard! See you soon!"
    ]
   ],
-  "manusAt": "2026-12-12 18:32"
+  "manusAt": "2026-12-12 18:32",
+  "approved": 1797171406716
  },
  "077-de": {
   "stills": [
@@ -15043,7 +15049,7 @@
    }
   ],
   "rendered": "2026-12-13 12:37 (Tyska: fyra repliker inspelade på nytt (Leopard, zur Kuh, Malstift), 13 dec)",
-  "status": "granska",
+  "status": "klar",
   "name": "077 Wir melken die Kuh (DE)",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/077-de-1213-1237.mp4",
   "duration": 285.8,
@@ -15054,7 +15060,7 @@
   "duration": 338.1,
   "rendered": "2026-12-13 13:34 (full kvalitet, klar)",
   "file": "avsnitt/064-vintern-i-boken/film/avsnitt-064-de.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "064 Winter im Buch (tyska)",
   "stills": [
    {
@@ -15062,13 +15068,14 @@
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/064-de-1213-1334-1.png"
    }
   ],
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/064-de-1213-1334.mp4"
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/064-de-1213-1334.mp4",
+  "approved": 1797171406716
  },
  "065-de": {
   "duration": 298.6,
   "rendered": "2026-12-13 13:35 (full kvalitet, klar)",
   "file": "avsnitt/065-varen-i-boken/film/avsnitt-065-de.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "065 Frühling im Buch (tyska)",
   "stills": [
    {
@@ -15076,7 +15083,8 @@
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/065-de-1213-1334-1.png"
    }
   ],
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/065-de-1213-1334.mp4"
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/065-de-1213-1334.mp4",
+  "approved": 1797171406716
  },
  "gissa-blomma-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-blomma-de-1213-1457.mp4",
