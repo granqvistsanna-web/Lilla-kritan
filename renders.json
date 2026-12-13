@@ -1,5 +1,5 @@
 {
- "at": 1797187879,
+ "at": 1797187914,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -8,14 +8,6 @@
    "start": 1797187236,
    "slut": 1797187272,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/004-bussen-badar/scener/render.mjs",
-   "vad": "render",
-   "koad": 1797181922,
-   "start": 1797185711,
-   "slut": 1797185718,
-   "kod": 1
   },
   {
    "text": "okänt jobb",
@@ -156,7 +148,9 @@
    "text": "produktion/youtube/shorts/gissa/arstider/pulka",
    "vad": "render",
    "koad": 1797187876,
-   "start": 1797187876
+   "start": 1797187876,
+   "slut": 1797187914,
+   "kod": 0
   }
  ]
 }
