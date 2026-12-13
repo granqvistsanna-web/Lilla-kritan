@@ -1,5 +1,5 @@
 {
- "at": 1797188759,
+ "at": 1797188761,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
@@ -18,7 +18,8 @@
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797187014
+   "koad": 1797187014,
+   "start": 1797188759
   },
   {
    "text": "produktion/youtube/shorts/gissa/.tmp/ton-",
@@ -146,6 +147,11 @@
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1797188740
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/arstider/lov",
+   "vad": "render",
+   "koad": 1797188759
   }
  ]
 }
