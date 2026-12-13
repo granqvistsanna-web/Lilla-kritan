@@ -1,5 +1,5 @@
 {
- "at": 1797177760,
+ "at": 1797177771,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -31,6 +31,11 @@
    "text": "avsnitt/016-blinka-lilla-stjarna/film/avsnitt-016-grovklipp.mp4",
    "vad": "förhandsvideo",
    "koad": 1797177325
+  },
+  {
+   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken",
+   "vad": "sätter ihop",
+   "koad": 1797177770
   }
  ]
 }
