@@ -1,5 +1,5 @@
 {
- "at": 1797195476,
+ "at": 1797195478,
  "jobb": [
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
@@ -137,6 +137,11 @@
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797195476
+  },
+  {
+   "text": "avsnitt/064-vintern-i-boken/scener/boken --de",
+   "vad": "kontroll",
+   "koad": 1797195478
   }
  ]
 }
