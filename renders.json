@@ -1,5 +1,5 @@
 {
- "at": 1797188126,
+ "at": 1797188128,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -80,7 +80,8 @@
   {
    "text": "r5.sh --de",
    "vad": "sätter ihop",
-   "koad": 1797187390
+   "koad": 1797187390,
+   "start": 1797188128
   },
   {
    "text": "produktion/youtube/shorts/gissa/arstider/pulka",
