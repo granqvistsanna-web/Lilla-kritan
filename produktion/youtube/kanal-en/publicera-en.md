@@ -90,6 +90,7 @@ Egna uppladdningar på **Tiny Crayon TV**. YouTubes flerspråkiga ljudspår (eng
 | ABC H (uppladdad 9 dec) | klar | `miniatyr-strimma-en.png` | `en/youtube.md` | 📅 3 jan 2027 17:00, https://youtu.be/G-hkrlacT3c |
 | ABC I (uppladdad 9 dec) | klar | `miniatyr-strimma-en.png` | `en/youtube.md` | 📅 4 jan 2027 09:00, https://youtu.be/_1tfZXs0c4c |
 | ABC J (uppladdad 9 dec) | klar | `miniatyr-strimma-en.png` | `en/youtube.md` | 📅 4 jan 2027 17:00, https://youtu.be/nmGuUAsdC74 |
+| 073 Kaninen och stjärnorna i boken (The Stars in the Book) | klar (5:00), slutrendering 13 dec | `miniatyr-bok-en.png` ("Learn About Winter", "Stars") | `en/youtube.md` | 📅 5 jan 2027 09:00, https://youtu.be/JDShIhpuI1M |
 
 Bilderböckernas engelska miniatyrer har titeln och YouTube-titeln i `verktyg/miniatyr.html` (*… with the Lamb | Little Animal Stories – … | Tiny Crayon TV*) och längden ur slutfilmen (4 dec kväll); ändras filmen till en annan hel minut, ändra `tid` och rendera om. Kapitlen börjar med kritan vid 0:00 (introt ingår, YouTube kräver minst 10 s per kapitel).
 
