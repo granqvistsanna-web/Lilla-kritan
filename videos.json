@@ -14143,7 +14143,7 @@
   "duration": 300.4,
   "rendered": "2026-12-13 05:29 (slutrendering med fix 11: lugnare måne, mjukare sken, gäspningar, tassarna gömda bakom stubben)",
   "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/avsnitt-073-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "manus": [
    [
     "01-titta-en-bok",
@@ -14377,7 +14377,9 @@
    ]
   ],
   "manusAt": "2026-12-12 17:13",
-  "approved": 1797110251553
+  "approved": 1797110251553,
+  "publish": "2027-01-05 09:00",
+  "youtube": "https://youtu.be/JDShIhpuI1M"
  },
  "075-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/075-en-1212-2348.mp4",
