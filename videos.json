@@ -15227,5 +15227,13 @@
   "file": "produktion/youtube/shorts/gissa/lekplatsen/boll/boll-staende-de.mp4",
   "status": "granska",
   "name": "Rate mal: Ein Ball (tyska)"
+ },
+ "gissa-gunga-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-gunga-de-1213-1311.mp4",
+  "duration": 25.3,
+  "rendered": "2026-12-13 13:11",
+  "file": "produktion/youtube/shorts/gissa/lekplatsen/gunga/gunga-staende-de.mp4",
+  "status": "granska",
+  "name": "Rate mal: Eine Schaukel (tyska)"
  }
 }
