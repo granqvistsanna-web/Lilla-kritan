@@ -1,5 +1,5 @@
 {
- "at": 1797181462,
+ "at": 1797181466,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -20,14 +20,6 @@
    "koad": 1797177224,
    "start": 1797180415,
    "slut": 1797180565,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/069-raven-och-applena-i-boken/film/satt-ihop.sh --en",
-   "vad": "sätter ihop",
-   "koad": 1797177854,
-   "start": 1797179794,
-   "slut": 1797180159,
    "kod": 0
   },
   {
@@ -171,7 +163,9 @@
    "text": "produktion/youtube/shorts/gissa/frukost/agg/agg-liggande.mp4",
    "vad": "förhandsvideo",
    "koad": 1797181460,
-   "start": 1797181460
+   "start": 1797181460,
+   "slut": 1797181465,
+   "kod": 0
   }
  ]
 }
