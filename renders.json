@@ -1,5 +1,5 @@
 {
- "at": 1797198561,
+ "at": 1797199043,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797193957,
    "start": 1797193957,
    "slut": 1797194691,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/prenumerera",
-   "vad": "render",
-   "koad": 1797194243,
-   "start": 1797194243,
-   "slut": 1797194256,
    "kod": 0
   },
   {
@@ -115,7 +107,9 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1797195778,
-   "start": 1797198560
+   "start": 1797198560,
+   "slut": 1797199042,
+   "kod": 0
   },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
