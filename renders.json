@@ -1,5 +1,5 @@
 {
- "at": 1797202599,
+ "at": 1797202601,
  "jobb": [
   {
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
@@ -100,7 +100,8 @@
   {
    "text": "avsnitt/083-taget-gar/thumbnail/hjalte.mjs",
    "vad": "render",
-   "koad": 1797201245
+   "koad": 1797201245,
+   "start": 1797202600
   },
   {
    "text": "produktion/youtube/shorts/gissa/mat/spagetti",
