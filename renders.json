@@ -1,5 +1,5 @@
 {
- "at": 1797183358,
+ "at": 1797183420,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro-en --de",
@@ -162,6 +162,11 @@
    "text": "avsnitt/082-traktorn-kor-i-boken/scener",
    "vad": "kontroll",
    "koad": 1797182903
+  },
+  {
+   "text": "avsnitt/057-katten-tvattar-handerna",
+   "vad": "render",
+   "koad": 1797183420
   }
  ]
 }
