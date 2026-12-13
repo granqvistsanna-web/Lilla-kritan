@@ -2324,9 +2324,11 @@
   "duration": 286.8,
   "rendered": "2026-12-08 17:14 (ny sång säger-h)",
   "file": "produktion/youtube/alfabet/abc-h-recept-3/abc-h-recept-3.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Kritans ABC H – Hunden får en hatt",
-  "approved": 1796820526065
+  "approved": 1796820526065,
+  "publish": "2026-12-21 12:00",
+  "youtube": "https://youtu.be/QNXR6UDBivE"
  },
  "ABC-i3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-i3-1208-1714.mp4",
