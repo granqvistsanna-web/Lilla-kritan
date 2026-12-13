@@ -15575,5 +15575,13 @@
   "file": "produktion/youtube/shorts/gissa/bondgarden/hund/hund-staende.mp4",
   "status": "granska",
   "name": "Gissa teckningen: hund"
+ },
+ "gissa-gris": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-gris-1213-1623.mp4",
+  "duration": 23.1,
+  "rendered": "2026-12-13 16:23 (Nytt ljud 13/12. På YouTube: publik sedan 11 nov, med det gamla ljudet. Den här filmen är inte uppladdad.)",
+  "file": "produktion/youtube/shorts/gissa/bondgarden/gris/gris-staende.mp4",
+  "status": "granska",
+  "name": "Gissa teckningen: gris"
  }
 }
