@@ -1,14 +1,6 @@
 {
- "at": 1797191304,
+ "at": 1797191308,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797186108,
-   "start": 1797188304,
-   "slut": 1797189013,
-   "kod": 0
-  },
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -136,7 +128,9 @@
    "text": "produktion/youtube/shorts/gissa/.tmp/",
    "vad": "render",
    "koad": 1797189935,
-   "start": 1797191303
+   "start": 1797191303,
+   "slut": 1797191307,
+   "kod": 0
   },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
