@@ -15919,5 +15919,13 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/061-de-1213-1814.mp4",
   "duration": 256.5,
   "file": "avsnitt/061-tvattbjornen-bygger-i-sanden/film/avsnitt-061-de.mp4"
+ },
+ "062-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/062-de-1213-1921.mp4",
+  "duration": 299.3,
+  "rendered": "2026-12-13 19:21 (Förhandsvisning i låg upplösning. Alla repliker hörs på filmen; ingen tysktalande har lyssnat än.)",
+  "file": "avsnitt/062-sommaren-i-boken/film/avsnitt-062-de.mp4",
+  "status": "granska",
+  "name": "062 Sommer im Buch (tyska)"
  }
 }
