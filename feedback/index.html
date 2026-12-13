@@ -174,7 +174,10 @@ h2.sec:first-of-type { margin-top: 0; }
 /* choosing a background: the options come first on a phone */
 @media (max-width: 999px) { .review.pickmode > #pics { order: -1; } }
 .player { position: relative; background: var(--solid); border-radius: var(--r-inner); overflow: hidden; aspect-ratio: 16 / 9; display: grid; place-items: center; }
-.player video { width: 100%; height: 100%; display: block; }
+.player video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* standing films (shorts): the player takes the film's own shape and fits the window height */
+.stage.tall { width: 100%; max-width: calc((100dvh - 270px) * var(--ar)); min-width: min(100%, 260px); margin-inline: auto; }
+.stage.tall .player { aspect-ratio: var(--ar); }
 .player .none { color: var(--solid-ink); text-align: center; padding: var(--s-9); opacity: .85; }
 .player .none a { color: inherit; font-weight: 500; }
 /* comment markers along the timeline */
@@ -416,6 +419,8 @@ function toast(msg) { document.querySelectorAll(".toast").forEach(t => t.remove(
 // Only touch the DOM when the markup changed, so the minute refresh doesn't reload thumbnails or reset scroll
 function put(el, html) { if (el._h !== html) { el._h = html; el.innerHTML = html; lazy(el); } }
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.src = e.target.dataset.src; io.unobserve(e.target); } }), { rootMargin: "300px" }) : null;
+// Standing films show whole in the cards instead of a cropped middle
+document.addEventListener("loadedmetadata", e => { if (e.target.closest(".thumb") && e.target.videoHeight > e.target.videoWidth) e.target.style.objectFit = "contain"; }, true);
 function lazy(el) { el.querySelectorAll("video[data-src]").forEach(v => io ? io.observe(v) : (v.src = v.dataset.src)); }
 
 /* ---------- views ---------- */
@@ -634,7 +639,8 @@ function renderVideo() {
     $("#player").hidden = !v.video && !!(v.stills || []).length;
     $("#player").innerHTML = v.video ? `<video id="vid" controls preload="metadata" playsinline src="${esc(v.video)}"></video>`
       : `<div class="none">${!loaded ? "Laddar…" : v.youtube ? `Den här videon ligger på YouTube.<br><a href="${esc(v.youtube)}" target="_blank" rel="noopener">Öppna på YouTube</a>` : "Ingen film uppladdad än."}</div>`;
-    const vid = $("#vid"); if (vid) vid.addEventListener("loadedmetadata", () => { renderMarks(); if (pendingSeek != null) { vid.currentTime = pendingSeek; pendingSeek = null; } });
+    const vid = $("#vid"); const stage = $(".stage"); stage.classList.remove("tall");
+    if (vid) vid.addEventListener("loadedmetadata", () => { stage.classList.toggle("tall", vid.videoHeight > vid.videoWidth); stage.style.setProperty("--ar", vid.videoWidth / vid.videoHeight || 16 / 9); renderMarks(); if (pendingSeek != null) { vid.currentTime = pendingSeek; pendingSeek = null; } });
   }
   const vid = $("#vid");
   if (pendingSeek != null && (!vid || vid.readyState >= 1)) { if (vid) vid.currentTime = pendingSeek; pendingSeek = null; }
