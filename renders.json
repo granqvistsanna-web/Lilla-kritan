@@ -1,5 +1,5 @@
 {
- "at": 1797191320,
+ "at": 1797191393,
  "jobb": [
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/film/satt-ihop.sh",
@@ -29,14 +29,6 @@
    "koad": 1797188839,
    "start": 1797189155,
    "slut": 1797189534,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/arstider/lov --en",
-   "vad": "render",
-   "koad": 1797189049,
-   "start": 1797189049,
-   "slut": 1797189089,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "kort bit",
    "koad": 1797190619,
-   "start": 1797191311
+   "start": 1797191311,
+   "slut": 1797191393,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/.tmp/",
