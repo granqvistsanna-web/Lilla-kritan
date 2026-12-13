@@ -1,5 +1,5 @@
 {
- "at": 1797193987,
+ "at": 1797194244,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -126,6 +126,11 @@
    "start": 1797193981,
    "slut": 1797193986,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/prenumerera",
+   "vad": "render",
+   "koad": 1797194243
   }
  ]
 }
