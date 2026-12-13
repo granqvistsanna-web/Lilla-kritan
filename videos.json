@@ -15695,5 +15695,13 @@
   "file": "produktion/youtube/shorts/gissa/lekplatsen/spade/spade-staende.mp4",
   "status": "granska",
   "name": "Gissa teckningen: spade"
+ },
+ "gissa-hink": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-hink-1213-1625.mp4",
+  "duration": 24.0,
+  "rendered": "2026-12-13 16:25 (Nytt ljud 13/12. På YouTube: publik sedan 19 nov, med det gamla ljudet. Den här filmen är inte uppladdad.)",
+  "file": "produktion/youtube/shorts/gissa/lekplatsen/hink/hink-staende.mp4",
+  "status": "granska",
+  "name": "Gissa teckningen: hink"
  }
 }
