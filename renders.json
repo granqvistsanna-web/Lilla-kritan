@@ -1,5 +1,5 @@
 {
- "at": 1797187281,
+ "at": 1797187314,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -7,14 +7,6 @@
    "koad": 1797180049,
    "start": 1797187236,
    "slut": 1797187272,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069-en.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1797180177,
-   "start": 1797183213,
-   "slut": 1797183230,
    "kod": 0
   },
   {
@@ -84,7 +76,8 @@
   {
    "text": "avsnitt/057-katten-tvattar-handerna/film/avsnitt-057-de.mp4",
    "vad": "render",
-   "koad": 1797183553
+   "koad": 1797183553,
+   "start": 1797187313
   },
   {
    "text": "avsnitt/069-raven-och-applena-i-boken",
@@ -161,7 +154,9 @@
    "text": "produktion/youtube/shorts/gissa/arstider/apple --en",
    "vad": "render",
    "koad": 1797187272,
-   "start": 1797187272
+   "start": 1797187272,
+   "slut": 1797187313,
+   "kod": 0
   },
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069.mp4",
