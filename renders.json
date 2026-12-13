@@ -1,5 +1,5 @@
 {
- "at": 1797201560,
+ "at": 1797201703,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
@@ -147,6 +147,11 @@
    "text": "produktion/youtube/shorts/gissa/mat/spagetti",
    "vad": "render",
    "koad": 1797201560
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa --de",
+   "vad": "render",
+   "koad": 1797201702
   }
  ]
 }
