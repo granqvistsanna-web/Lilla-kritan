@@ -13811,7 +13811,7 @@
  },
  "076-en": {
   "name": "076-en",
-  "status": "klar",
+  "status": "schemalagd",
   "manus": [
    [
     "01-en-bok",
@@ -14154,7 +14154,9 @@
   "duration": 395.1,
   "rendered": "2026-12-13 04:46 (Slutrendering fix 22: hästen nosar på moroten innan den äter, alla djur i bild skarpa, nya hästljud (trav, tugg))",
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/avsnitt-076-en.mp4",
-  "approved": 1797171406716
+  "approved": 1797171406716,
+  "publish": "2027-01-08 09:00",
+  "youtube": "https://youtu.be/tujPcbs72QM"
  },
  "073-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-en-1213-0529.mp4",
