@@ -1,5 +1,5 @@
 {
- "at": 1797194721,
+ "at": 1797194786,
  "jobb": [
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
@@ -8,14 +8,6 @@
    "start": 1797192628,
    "slut": 1797193472,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1797192929,
-   "start": 1797192989,
-   "slut": 1797192989,
-   "kod": 127
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
@@ -125,7 +117,9 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797194719,
-   "start": 1797194719
+   "start": 1797194719,
+   "slut": 1797194786,
+   "kod": 0
   }
  ]
 }
