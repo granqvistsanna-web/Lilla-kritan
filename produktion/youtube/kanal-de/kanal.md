@@ -6,7 +6,7 @@ Systerkanal till lilla kritan och Tiny Crayon TV, samma värld och stil, på tys
 - Studio direkt: `https://studio.youtube.com/channel/UCfMCEVQQx9KNGpcgjaOSPLw/editing/profile`
 - Status 12 dec 2026: banner, profilbild, vattenstämpel och beskrivning publicerade. Land, sökord och "avsedd för barn" satta.
 - Telefonen verifierad 13 dec 2026, så egna miniatyrer fungerar.
-- **Spellistor (skapade 13 dec 2026, offentliga, sorterade på publiceringsdatum):** Alle Folgen (alla, `list=PLZPSTxHeC6PE`), Kleine Tiergeschichten (2D-böckerna 023, 052, 054, 055, 057, 061, `list=PLCJ328OVQj2s`), Geschichten aus dem Pop-up-Buch (064, 065, 077, `list=PLfCaJsSQ9TL8`). Id:na är de som Studio visar i adressen. Nya avsnitt läggs i Alle Folgen och i sin serie.
+- **Spellistor (skapade 13 dec 2026, offentliga, sorterade på publiceringsdatum):** Alle Folgen (alla, `list=PLZPSTxHeC6PE`), Kleine Tiergeschichten (2D-böckerna 023, 052, 054, 055, 057, 061, `list=PLCJ328OVQj2s`), Geschichten aus dem Pop-up-Buch (062, 064, 065, 077, `list=PLfCaJsSQ9TL8`). Id:na är de som Studio visar i adressen. Nya avsnitt läggs i Alle Folgen och i sin serie.
 - Språket på spellistorna är inte satt: fältet kräver avancerade funktioner (verifiering med id eller video).
 - **Fliken Hem** påslagen 13 dec 2026: YouTubes standardrader, sedan Alle Folgen, Kleine Tiergeschichten och Geschichten aus dem Pop-up-Buch som "En spellista". 10 av högst 12 rader används.
 - Senare: en spellista för årstiderna när 062 och 063 är ute.
@@ -47,3 +47,4 @@ Alle Geschichten sind selbst gemacht. Neue Folgen kommen regelmäßig.
 | 057 Die Katze wäscht sich die Pfoten | offentlig 13 dec 2026 | https://youtu.be/cqwvdlZNutY | `avsnitt/057-katten-tvattar-handerna/thumbnail/miniatyr-strimma-de.png`, uppladdad 13 dec 2026 |
 | 023 Der Bär wäscht sich die Pfoten | schemalagd 27 dec 2026 09:00 | https://youtu.be/Q2dAxoLrlLg | `avsnitt/023-bjornen-tvattar-handerna/thumbnail/miniatyr-strimma-de.png`, uppladdad 13 dec 2026 |
 | 061 Der Waschbär buddelt im Sand | offentlig 13 dec 2026 | https://youtu.be/7cVnawWVTeI | `avsnitt/061-tvattbjornen-bygger-i-sanden/thumbnail/miniatyr-strimma-de.png`, uppladdad 13 dec 2026 |
+| 062 Sommer im Buch | offentlig 13 dec 2026 | https://youtu.be/ZGqbWM-b_e0 | `avsnitt/062-sommaren-i-boken/thumbnail/miniatyr-bok-de.png`, uppladdad 13 dec 2026 |

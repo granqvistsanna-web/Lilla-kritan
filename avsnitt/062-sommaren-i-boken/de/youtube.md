@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 062 Sommer im Buch
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-062-de.mp4` (4:59). Miniatyr: `thumbnail/miniatyr-bok-de.png` (Kritans bok, "Die Jahreszeiten", "Sommer", grodan och glassen, ingen längd). Inte uppladdad än.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-062-de.mp4` (4:59). Miniatyr: `thumbnail/miniatyr-bok-de.png` (Kritans bok, "Die Jahreszeiten", "Sommer", grodan och glassen, ingen längd). Uppladdad och offentlig 13 dec 2026: https://youtu.be/ZGqbWM-b_e0. Miniatyren är uppladdad och filmen ligger i båda spellistorna.
 
 En bilderbok utan sång: Mama (ElevenLabs) berättar och djuret svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
