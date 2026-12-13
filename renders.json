@@ -1,14 +1,6 @@
 {
- "at": 1797181894,
+ "at": 1797181896,
  "jobb": [
-  {
-   "text": "avsnitt/004-bussen-badar/scener/render.mjs",
-   "vad": "render",
-   "koad": 1797176306,
-   "start": 1797180788,
-   "slut": 1797180789,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/bilderbok-intro-en --de",
    "vad": "sätter ihop",
@@ -161,7 +153,15 @@
    "text": "produktion/youtube/shorts/gissa/frukost/prov-ton-mjolk-ut",
    "vad": "render",
    "koad": 1797181893,
-   "start": 1797181893
+   "start": 1797181893,
+   "slut": 1797181894,
+   "kod": 0
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/prov-ton-blomkal-0",
+   "vad": "render",
+   "koad": 1797181894,
+   "start": 1797181894
   }
  ]
 }
