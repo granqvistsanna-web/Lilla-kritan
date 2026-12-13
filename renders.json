@@ -1,14 +1,6 @@
 {
- "at": 1797199601,
+ "at": 1797200232,
  "jobb": [
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797193957,
-   "start": 1797193957,
-   "slut": 1797194691,
-   "kod": 0
-  },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "förhandsvisning",
@@ -109,7 +101,9 @@
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "förhandsvisning",
    "koad": 1797197749,
-   "start": 1797199043
+   "start": 1797199043,
+   "slut": 1797200232,
+   "kod": 0
   },
   {
    "text": "avsnitt/064-vintern-i-boken/film/satt-ihop.sh",
