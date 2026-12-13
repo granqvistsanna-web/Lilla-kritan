@@ -21883,5 +21883,35 @@
   "at": 1797188514279,
   "render": "2026-12-13 17:36 (Förhandsvisning 4, låg upplösning: leopardljud 0:31, andra vattna vattna borta, fåglarna byter plats och pickar mer)",
   "fixedAt": 1797191105043
+ },
+ "7ameb1wwptmxm7y8ei": {
+  "ep": "081",
+  "time": "0:13",
+  "sec": 13,
+  "tags": [],
+  "note": "polish this transition, maybe zoom in and out",
+  "fixed": false,
+  "at": 1797189037577,
+  "render": "2026-12-13 19:56 (förhandsvisning 4: strålar i himlens ton, kaninens armar och tunnare vit kant, långsammare snurr, svagare sol)"
+ },
+ "vs80qmg62qmxm7yhz6": {
+  "ep": "081",
+  "time": "0:15",
+  "sec": 15,
+  "tags": [],
+  "note": "more cinematic transition",
+  "fixed": false,
+  "at": 1797189049986,
+  "render": "2026-12-13 19:56 (förhandsvisning 4: strålar i himlens ton, kaninens armar och tunnare vit kant, långsammare snurr, svagare sol)"
+ },
+ "k0oea59zz1mxm7yuwo": {
+  "ep": "081",
+  "time": "0:21",
+  "sec": 21,
+  "tags": [],
+  "note": "polish bunny legs so the roots dont show",
+  "fixed": false,
+  "at": 1797189066744,
+  "render": "2026-12-13 19:56 (förhandsvisning 4: strålar i himlens ton, kaninens armar och tunnare vit kant, långsammare snurr, svagare sol)"
  }
 }
