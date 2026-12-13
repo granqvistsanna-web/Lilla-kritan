@@ -1,5 +1,5 @@
 {
- "at": 1797189479,
+ "at": 1797189534,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -42,14 +42,6 @@
    "kod": 0
   },
   {
-   "text": "produktion/youtube/shorts/gissa/arstider/glass --de",
-   "vad": "render",
-   "koad": 1797188268,
-   "start": 1797188269,
-   "slut": 1797188304,
-   "kod": 0
-  },
-  {
    "text": "produktion/youtube/shorts/gissa/arstider/glass",
    "vad": "render",
    "koad": 1797188304,
@@ -80,7 +72,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797188839,
-   "start": 1797189155
+   "start": 1797189155,
+   "slut": 1797189534,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/arstider/lov --en",
