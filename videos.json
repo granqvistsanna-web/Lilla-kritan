@@ -16050,5 +16050,13 @@
   "file": "produktion/youtube/shorts/gissa/mat/pizza/pizza-liggande-pl.mp4",
   "status": "granska",
   "name": "Gissa Pizza 16:9 (polska)"
+ },
+ "gissa-korv-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-korv-pl-1214-0002.mp4",
+  "duration": 28.9,
+  "rendered": "2026-12-14 00:02 (polska, Julias röst)",
+  "file": "produktion/youtube/shorts/gissa/mat/korv/korv-liggande-pl.mp4",
+  "status": "granska",
+  "name": "Gissa Korv 16:9 (polska)"
  }
 }
