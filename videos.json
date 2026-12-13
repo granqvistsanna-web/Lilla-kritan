@@ -15267,5 +15267,13 @@
   "file": "produktion/youtube/shorts/gissa/lekplatsen/sandlada/sandlada-staende-de.mp4",
   "status": "granska",
   "name": "Rate mal: Ein Sandkasten (tyska)"
+ },
+ "gissa-spade-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-spade-de-1213-1313.mp4",
+  "duration": 24.4,
+  "rendered": "2026-12-13 13:13",
+  "file": "produktion/youtube/shorts/gissa/lekplatsen/spade/spade-staende-de.mp4",
+  "status": "granska",
+  "name": "Rate mal: Eine Schaufel (tyska)"
  }
 }
