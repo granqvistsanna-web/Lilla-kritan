@@ -280,6 +280,7 @@ Alla tyska repliker står i [`de/rost.txt`](de/rost.txt), en rad per fil: 9 dela
 
 - `roster/<namn>` läggs som `assets/ljud/roster/de/<namn>.m4a`, `<tema>/<ord>/svar` som `<tema>/<ord>/de/svar.m4a`.
 - Rendera med `render.mjs <short> --staende --de` (eller `--liggande --de`), undertexter med `srt.mjs`.
+- Nivåerna i de tyska filmerna står i [`de/ljudniva.json`](de/ljudniva.json), en rad per ljudfil: `x` = gånger volymen, `fil`/`ss`/`langd` byter eller kortar ljudet, `liv` = samma fil när den loopas. Svenska och engelska läser den inte.
 - Efter inspelningen: skillen `tysk-ljudkoll`. Lyssna extra på `intro-1` (mal/malt), `agg/svar` (mycket kort), `hmm-1` och `hink/svar` (Eimer).
 
 ## Julkalendern (2026-11-11, piloterna lucka 1 och 2)

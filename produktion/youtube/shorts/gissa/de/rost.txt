@@ -30,7 +30,7 @@ bondgarden/samling/dar-ar-kon  [happy] Da ist die Kuh!
 fordon/bil/svar  [happy] Ein Auto!
 fordon/bil/saga  [playful] Das Auto macht tut, tut!
 fordon/buss/svar  [happy] Ein Bus!
-fordon/buss/saga  [playful] Tür auf, Tür zu, und los!
+fordon/buss/saga  [playful] Brumm, brumm! Der Bus fährt los!
 fordon/brandbil/svar  [happy] Ein Feuerwehrauto!
 fordon/brandbil/saga  [playful] Das Feuerwehrauto macht tatütata!
 fordon/tag/svar  [happy] Ein Zug!
@@ -48,7 +48,7 @@ lekplatsen/gunga/saga  [playful] Hui! Hin und her geht die Schaukel!
 lekplatsen/gungbrada/svar  [happy] Eine Wippe!
 lekplatsen/gungbrada/saga  [playful] Die Wippe geht rauf und runter!
 lekplatsen/hink/svar  [happy] Ein Eimer!
-lekplatsen/hink/saga  [playful] Der Eimer ist voller Sand!
+lekplatsen/hink/saga  [curious] Was ist denn da drin?
 lekplatsen/rutschkana/svar  [happy] Eine Rutsche!
 lekplatsen/rutschkana/saga  [playful] Hui, die Rutsche runter!
 lekplatsen/sandlada/svar  [happy] Ein Sandkasten!

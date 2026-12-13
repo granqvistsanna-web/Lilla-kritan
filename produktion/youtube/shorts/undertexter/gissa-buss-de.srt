@@ -15,9 +15,9 @@ Was wird das wohl?
 Ein Bus!
 
 5
-00:00:18,548 --> 00:00:20,908
-Tür auf, Tür zu, und los!
+00:00:18,548 --> 00:00:21,832
+Brumm, brumm! Der Bus fährt los!
 
 6
-00:00:25,608 --> 00:00:27,300
+00:00:26,532 --> 00:00:28,223
 Tschüss! Bis bald!

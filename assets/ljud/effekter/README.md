@@ -130,6 +130,7 @@ Djurrösterna kommer från piloten Lilla Kvack (`produktion/sfx/new/`). Inga ord
 | `bat-tut` | 1 | 1,5 s | en liten båt tutar (båten), Gissa teckningen, ElevenLabs SFX |
 | `hink-dunk` | 1 | 1,9 s | en plasthink sätts ner i sanden (hinken), Gissa teckningen, ElevenLabs SFX |
 | `flygplan` | 1 | 2,0 s | ett litet propellerplan lyfter och flyger iväg (flygplanet), Gissa teckningen, ElevenLabs SFX |
+| `flygplan-2` | 1 | 4,0 s | ett propellerplan flyger förbi (Gissa teckningen på tyska, 2026-12-13; `flygplan-1` är mest dovt muller som inte hörs i en telefon). Basen under 140 Hz bortfiltrerad, topp −3 dBFS. [Propeller Plane](https://freesound.org/people/cliftonmcarlson/sounds/251971), cliftonmcarlson, CC0 (Openverse) |
 | `tag-tjoff` | 1 | 1,8 s | ett litet ångtåg tuffar och visslar (tåget), Gissa teckningen, ElevenLabs SFX |
 | `grav` | 1 | 1,7 s | en leksaksspade gräver i sand (spaden), Gissa teckningen, ElevenLabs SFX |
 | `vick` | 1 | 1,6 s | en gungbräda knarrar upp och ner (gungbrädan), Gissa teckningen, ElevenLabs SFX |
@@ -197,6 +198,7 @@ Natt-ljuden på kullen. `syrsor` och `sus` ur Openverse (CC0), resten ElevenLabs
 | `syrsa-kort` | 2 | 0,8–0,9 s | gräshoppan kvittrar (ABC G engelska, grasshopper, 2026-12-06): två bitar ur `syrsor-1` (0,7–1,6 s och 11,5–12,3 s), toppen −6 dBFS, tonade in och ut. Ingen nedladdning, samma källa och licens som `syrsor` |
 | `sus` | 1 | 8 s | ett mjukt vindsus, molnet glider förbi i 016. Ur [a gentle breeze, wind 2](https://freesound.org/s/181251/), mario1298, CC0 (Openverse 2026-11-09) |
 | `uggla` | 3 | 2,5–3,5 s | en uggla hoar två gånger långt borta, mycket lågt under natten (*A gentle owl hooting twice, far away in a calm summer night, soft and distant with light reverb.*) |
+| `uggla-4` | 1 | 3,2 s | en uggla hoar två gånger, nära och tydligt (Gissa teckningen på tyska, 2026-12-13; `uggla-1`–`3` är nästan tysta). Pausen mellan hoandena kortad, topp −3 dBFS. [Tawny Owl](https://freesound.org/people/faxfaxfax/sounds/655380), faxfaxfax, CC0 (Openverse) |
 | `lysmask` | 2 | 2 s | **platshållare, använd inte** (syntetiska blipp, 2 KB). Var tänkt som: svaga magiska klingel som svävar, lysmaskar (*Very faint, soft magical tinkles drifting slowly through the air, like fireflies glowing on a summer night, sparse, quiet and dreamy.*) |
 | `maansken` | 2 | 3–3,4 s | ett mjukt magiskt skimmer som sväller, månen lyser upp (*A slow, soft magical shimmer swelling up, a warm airy pad with faint sparkles, like moonlight slowly brightening, calm and dreamy, no melody.*) |
 | `stjarnfall` | 3 | 1,6–2,6 s | ett stjärnfall (073): 1 fallande pling ur [Shooting Star 4](https://freesound.org/people/plasterbrain/sounds/351810), plasterbrain, CC0; 2 samma lägre och långsammare (0,8×); 3 mjukt magiskt svep ur [Magic sound 01](https://freesound.org/people/DreStortion/sounds/534080), DreStortion, CC0, högpass 400 Hz. Topp −9 dBFS (Openverse 2026-12-04). Originalen i `produktion/ljud-original/effekter/stjarnfall/` |

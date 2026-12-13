@@ -15,9 +15,9 @@ Was wird das wohl?
 Ein Eimer!
 
 5
-00:00:16,893 --> 00:00:18,858
-Der Eimer ist voller Sand!
+00:00:16,893 --> 00:00:18,172
+Was ist denn da drin?
 
 6
-00:00:24,058 --> 00:00:25,750
+00:00:23,372 --> 00:00:25,063
 Tschüss! Bis bald!

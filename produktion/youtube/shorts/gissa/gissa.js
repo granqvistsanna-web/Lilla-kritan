@@ -569,6 +569,14 @@ async function kor(g) {
     ...BANA.filter(b => b.ljud).map(b => ({   // studsa: ljudet när skuttet landar; kor: i början, eller mitt på guppet; hall: när sanden börjar rinna
       t: T.liv[0] + (g.liv.typ === 'studsa' ? b.t1 : b.hopp === 'hall' ? b.t0 + 0.3 * (b.t1 - b.t0) : b.hopp ? (b.t0 + b.t1) / 2 : b.t0), fil: effekt(b.ljud), vol: 1.5 })),
   ];
+  // tyska: egna nivåer per ljudfil (x = gånger volymen; ss, langd, fade, fil ersätter; liv = samma fil som loop). Svenska och engelska rörs inte
+  if (DE) {
+    const niva = await (await fetch('/produktion/youtube/shorts/gissa/de/ljudniva.json')).json();
+    for (const c of ljud) {
+      const { x = 1, liv, ...byt } = (c.loop ? niva[c.fil]?.liv : niva[c.fil]) ?? {};
+      c.vol *= x; Object.assign(c, byt);
+    }
+  }
   await Promise.all(ljud.map(async c => { if (!(await fetch('/' + c.fil, { method: 'HEAD' }).catch(() => ({}))).ok) c.fil = null; }));
   window.LJUD = ljud.filter(c => c.fil);
   window.DURATION = DURATION;
