@@ -1,5 +1,5 @@
 {
- "at": 1797178660,
+ "at": 1797178682,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -71,6 +71,11 @@
    "vad": "förhandsvisning",
    "koad": 1797178133,
    "start": 1797178660
+  },
+  {
+   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/forhandsvisning-080-6e.mp4",
+   "vad": "förhandsvideo",
+   "koad": 1797178680
   }
  ]
 }
