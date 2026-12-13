@@ -21890,9 +21890,10 @@
   "sec": 13,
   "tags": [],
   "note": "polish this transition, maybe zoom in and out",
-  "fixed": false,
+  "fixed": true,
   "at": 1797189037577,
-  "render": "2026-12-13 19:56 (förhandsvisning 4: strålar i himlens ton, kaninens armar och tunnare vit kant, långsammare snurr, svagare sol)"
+  "render": "2026-12-13 19:56 (förhandsvisning 4: strålar i himlens ton, kaninens armar och tunnare vit kant, långsammare snurr, svagare sol)",
+  "fixedAt": 1797191812291
  },
  "vs80qmg62qmxm7yhz6": {
   "ep": "081",
@@ -21900,9 +21901,10 @@
   "sec": 15,
   "tags": [],
   "note": "more cinematic transition",
-  "fixed": false,
+  "fixed": true,
   "at": 1797189049986,
-  "render": "2026-12-13 19:56 (förhandsvisning 4: strålar i himlens ton, kaninens armar och tunnare vit kant, långsammare snurr, svagare sol)"
+  "render": "2026-12-13 19:56 (förhandsvisning 4: strålar i himlens ton, kaninens armar och tunnare vit kant, långsammare snurr, svagare sol)",
+  "fixedAt": 1797191812291
  },
  "k0oea59zz1mxm7yuwo": {
   "ep": "081",
@@ -21910,8 +21912,9 @@
   "sec": 21,
   "tags": [],
   "note": "polish bunny legs so the roots dont show",
-  "fixed": false,
+  "fixed": true,
   "at": 1797189066744,
-  "render": "2026-12-13 19:56 (förhandsvisning 4: strålar i himlens ton, kaninens armar och tunnare vit kant, långsammare snurr, svagare sol)"
+  "render": "2026-12-13 19:56 (förhandsvisning 4: strålar i himlens ton, kaninens armar och tunnare vit kant, långsammare snurr, svagare sol)",
+  "fixedAt": 1797191812291
  }
 }
