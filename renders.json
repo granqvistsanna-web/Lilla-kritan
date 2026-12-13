@@ -1,5 +1,5 @@
 {
- "at": 1797182904,
+ "at": 1797183212,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro-en --de",
@@ -15,14 +15,6 @@
    "koad": 1797179512,
    "start": 1797180895,
    "slut": 1797180900,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/arstider/fagel --en",
-   "vad": "render",
-   "koad": 1797179864,
-   "start": 1797180812,
-   "slut": 1797180894,
    "kod": 0
   },
   {
@@ -90,7 +82,9 @@
    "text": "r5.sh --de",
    "vad": "sätter ihop",
    "koad": 1797181362,
-   "start": 1797182865
+   "start": 1797182865,
+   "slut": 1797183211,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/frukost/mjolk/mjolk-liggande.mp4",
