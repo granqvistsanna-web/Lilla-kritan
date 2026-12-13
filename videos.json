@@ -15507,5 +15507,13 @@
   "file": "produktion/youtube/shorts/gissa/mat/pannkakor/pannkakor-liggande.mp4",
   "status": "granska",
   "name": "Gissa Pannkakor 16:9"
+ },
+ "gissa-hamburgare": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-hamburgare-1213-1548.mp4",
+  "duration": 30.9,
+  "rendered": "2026-12-13 15:48",
+  "file": "produktion/youtube/shorts/gissa/mat/hamburgare/hamburgare-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa Hamburgare 16:9"
  }
 }
