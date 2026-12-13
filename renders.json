@@ -1,5 +1,5 @@
 {
- "at": 1797182389,
+ "at": 1797182694,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro-en --de",
@@ -172,6 +172,11 @@
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
    "koad": 1797182389
+  },
+  {
+   "text": "produktion/youtube/alfabet/satt-ihop.sh --en",
+   "vad": "sätter ihop",
+   "koad": 1797182694
   }
  ]
 }
