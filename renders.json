@@ -1,5 +1,5 @@
 {
- "at": 1797203090,
+ "at": 1797203098,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
@@ -140,7 +140,8 @@
   {
    "text": "produktion/youtube/shorts/gissa --de",
    "vad": "render",
-   "koad": 1797203053
+   "koad": 1797203053,
+   "start": 1797203098
   }
  ]
 }
