@@ -1,5 +1,5 @@
 {
- "at": 1797186394,
+ "at": 1797186736,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -55,14 +55,6 @@
    "kod": 0
   },
   {
-   "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/prov-ton-blomkal-0",
-   "vad": "render",
-   "koad": 1797181894,
-   "start": 1797181894,
-   "slut": 1797181896,
-   "kod": 0
-  },
-  {
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/prov-ton-blomkal-in",
    "vad": "render",
    "koad": 1797181896,
@@ -111,7 +103,9 @@
    "text": "avsnitt/082-traktorn-kor-i-boken/scener",
    "vad": "kontroll",
    "koad": 1797182903,
-   "start": 1797186392
+   "start": 1797186392,
+   "slut": 1797186736,
+   "kod": 0
   },
   {
    "text": "avsnitt/057-katten-tvattar-handerna/film/avsnitt-057-de.mp4",
