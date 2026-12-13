@@ -236,6 +236,7 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
         <div class="menu">
           <button type="button" data-tab="jul">Julkalendern <span class="cnt" id="nJul"></span></button>
           <button type="button" data-tab="engelska">Engelska <span class="cnt" id="nEng"></span></button>
+          <button type="button" data-tab="tyska">Tyska <span class="cnt" id="nTy"></span></button>
         </div>
       </details>
       <button class="tab" type="button" data-tab="alla">Alla videor</button>
@@ -274,6 +275,12 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
     <div class="vhead"><div><h1>Engelska</h1><p class="lead" id="engLead"></p></div></div>
     <div class="panel"><div class="rows" id="engRows"></div></div>
     <div id="engShorts"></div>
+  </section>
+
+  <section class="view" id="v-tyska" hidden>
+    <div class="vhead"><div><h1>Tyska</h1><p class="lead" id="tyLead"></p></div></div>
+    <div class="panel"><div class="rows" id="tyRows"></div></div>
+    <div id="tyShorts"></div>
   </section>
 
 
@@ -364,7 +371,7 @@ const isShort = id => /^(ABC-SH|GA|GB|G|JP|T)-/.test(id) || id.startsWith("gissa
 const typeOf = id => /^\d{3}/.test(id) ? "avsnitt" : /^J\d\d/.test(id) ? "jul" : id.startsWith("B-") ? "bg" : "ovrigt";
 const ORDER = ["avsnitt", "jul", "ovrigt", "bg"];
 
-const LISTS = ["granska", "todo", "publicera", "jul", "engelska", "alla", "assets"];
+const LISTS = ["granska", "todo", "publicera", "jul", "engelska", "tyska", "alla", "assets"];
 let ALL = GROUPS.flatMap(g => g.eps.map(e => ({ id: e[0], name: e[1], group: g.name })));
 let items = [], videos = {}, db = null, loaded = false;
 let view = "granska", from = "granska", filter = "alla";
@@ -449,11 +456,12 @@ function render() {
   $("#nPub").textContent = ready().length || "";
   $("#nJul").textContent = julDone() + "/24";
   $("#nEng").textContent = engWaiting() + shortsWaiting(isEnShort) || "";
-  const cur = isList ? view : from, inMenu = ["jul", "engelska"].includes(cur);
+  $("#nTy").textContent = tyWaiting() || "";
+  const cur = isList ? view : from, inMenu = ["jul", "engelska", "tyska"].includes(cur);
   document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-current", String(b.dataset.tab === cur)));
   $("#tabmenuBtn").setAttribute("aria-current", String(inMenu));
-  $("#tabmenuLbl").textContent = cur === "jul" ? "Julkalendern" : cur === "engelska" ? "Engelska" : "Projekt";
-  $("#nMenu").textContent = engWaiting() + shortsWaiting(isEnShort) || "";
+  $("#tabmenuLbl").textContent = cur === "jul" ? "Julkalendern" : cur === "engelska" ? "Engelska" : cur === "tyska" ? "Tyska" : "Projekt";
+  $("#nMenu").textContent = engWaiting() + shortsWaiting(isEnShort) + tyWaiting() || "";
   for (const v of [...LISTS, "video"]) $("#v-" + v).hidden = v !== (isList ? view : "video");
   updated();
   if (view === "granska") renderGranska();
@@ -461,6 +469,7 @@ function render() {
   else if (view === "publicera") renderPub();
   else if (view === "jul") renderJul();
   else if (view === "engelska") renderEng();
+  else if (view === "tyska") renderTy();
   else if (view === "alla") renderAlla();
   else if (view === "assets") renderAssets();
   else renderVideo();
@@ -547,9 +556,22 @@ function renderEng() {
       <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join(""));
   put($("#engShorts"), shortsHtml(shortsAll(isEnShort)));
 }
-// Shorts hålls borta från avsnittsvyerna. Julens shorts (JP-*, Jultittut) visas under Julkalendern, de engelska (*-en) under Engelska,
+// Tyska: alla `NNN-de` som finns på sidan, sedan de tyska shortsen.
+const tyEps = () => ALL.filter(e => /-de$/.test(e.id) && !isShort(e.id) && statusOf(e.id) !== "arkiv");
+const tyWaiting = () => tyEps().filter(e => statusOf(e.id) === "granska" && hasMedia(e.id)).length + shortsWaiting(isDeShort);
+function renderTy() {
+  const eps = tyEps().sort(byType);
+  $("#tyLead").textContent = !loaded ? "Laddar…" : `${tyWaiting()} att granska: ${tyWaiting() - shortsWaiting(isDeShort)} avsnitt och ${shortsWaiting(isDeShort)} shorts.`;
+  put($("#tyRows"), eps.map(e => { const d = rDate(V(e.id).rendered), c = openItems().filter(i => i.ep === e.id).length;
+    return `<button class="vrow" type="button" data-go="${esc(e.id)}"><span class="num">${esc(e.id)}</span><span class="name">${esc(shortName(e.id))}</span>
+      <span class="st"><span class="dot ${statusOf(e.id)}"></span>${esc(statusText(e.id))}</span><span class="when">${d ? esc(when(d, true)) : "–"}</span>
+      <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join(""));
+  put($("#tyShorts"), shortsHtml(shortsAll(isDeShort)));
+}
+// Shorts hålls borta från avsnittsvyerna. Julens shorts (JP-*, Jultittut) visas under Julkalendern, de engelska (*-en) under Engelska, de tyska (*-de) under Tyska,
 // resten under filtret Shorts i Alla videor. Parkerade (arkiv) shorts visas inte.
 const isEnShort = id => /-en$/.test(id);
+const isDeShort = id => /-de$/.test(id);
 const isJulShort = id => !isEnShort(id) && (/^JP-/.test(id) || /^Jul/.test(nameOf(id)));
 const shortsAll = f => ALL.filter(e => isShort(e.id) && f(e.id) && statusOf(e.id) !== "arkiv");
 const shortsWaiting = f => shortsAll(f).filter(e => statusOf(e.id) === "granska" && hasMedia(e.id)).length;
@@ -573,8 +595,8 @@ function shortsHtml(sh) {
     + (rest.length ? `<h2 class="sec">Shorts: övriga <span class="cnt">${rest.length}</span></h2><div class="panel"><div class="rows">${rows(rest)}</div></div>` : "");
 }
 function renderAlla() {
-  // Archived (old) videos only show under the Arkiv chip; julens och de engelska shortsen finns under Julkalendern och Engelska
-  const inF = (e, k) => k === "arkiv" ? statusOf(e.id) === "arkiv" && !isShort(e.id) : statusOf(e.id) !== "arkiv" && (k === "shorts" ? isShort(e.id) && !isEnShort(e.id) && !isJulShort(e.id) : !isShort(e.id) && (k === "alla" || typeOf(e.id) === k));
+  // Archived (old) videos only show under the Arkiv chip; julens, de engelska och de tyska shortsen finns under Julkalendern, Engelska och Tyska
+  const inF = (e, k) => k === "arkiv" ? statusOf(e.id) === "arkiv" && !isShort(e.id) : statusOf(e.id) !== "arkiv" && (k === "shorts" ? isShort(e.id) && !isEnShort(e.id) && !isDeShort(e.id) && !isJulShort(e.id) : !isShort(e.id) && (k === "alla" || typeOf(e.id) === k));
   put($("#fchips"), TYPES.map(([k, l]) => `<button class="chip" type="button" data-filter="${k}" aria-pressed="${k === filter}">${l} <span class="cnt">${ALL.filter(e => inF(e, k)).length}</span></button>`).join(""));
   const q = fold($("#q").value).trim();
   const list = ALL.filter(e => inF(e, filter) && (!q || fold(e.id + " " + e.name).includes(q))).sort(byType);
@@ -614,7 +636,7 @@ function renderVideo() {
   const id = view, v = V(id);
   if (!ALL.find(e => e.id === id)) { $("#epTitle").textContent = loaded ? "Hittar inte " + id : "Laddar…";
     for (const s of ["#epMeta", "#player", "#marks", "#pics", "#comments"]) put($(s), ""); shownVideo = null; return; }
-  $("#backBtn").textContent = "← " + { granska: "Att granska", todo: "Att göra", publicera: "Att publicera", jul: "Julkalendern", engelska: "Engelska", alla: "Alla videor", assets: "Assets" }[from];
+  $("#backBtn").textContent = "← " + { granska: "Att granska", todo: "Att göra", publicera: "Att publicera", jul: "Julkalendern", engelska: "Engelska", tyska: "Tyska", alla: "Alla videor", assets: "Assets" }[from];
   $("#epTitle").textContent = titleOf(id);
   const st = statusOf(id), d = rDate(v.rendered);
   $("#epMeta").innerHTML = `<span><span class="dot ${st}"></span> ${esc(statusText(id))}</span>` + (d ? `<span>Renderad <b>${esc(when(d))}</b>${rNote(v.rendered) ? " · " + esc(rNote(v.rendered)) : ""}</span>` : "")
