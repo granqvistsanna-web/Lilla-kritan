@@ -1,14 +1,6 @@
 {
- "at": 1797192576,
+ "at": 1797192584,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa",
-   "vad": "render",
-   "koad": 1797188738,
-   "start": 1797189370,
-   "slut": 1797189729,
-   "kod": 0
-  },
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
    "vad": "kontroll",
@@ -125,7 +117,9 @@
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "render",
    "koad": 1797192574,
-   "start": 1797192574
+   "start": 1797192574,
+   "slut": 1797192583,
+   "kod": 0
   }
  ]
 }
