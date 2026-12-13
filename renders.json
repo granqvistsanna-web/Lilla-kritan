@@ -1,5 +1,5 @@
 {
- "at": 1797179793,
+ "at": 1797179795,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -43,7 +43,8 @@
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/film/satt-ihop.sh --en",
    "vad": "sätter ihop",
-   "koad": 1797177854
+   "koad": 1797177854,
+   "start": 1797179794
   },
   {
    "text": "avsnitt/016-blinka-lilla-stjarna/film/avsnitt-016-grovklipp.mp4",
