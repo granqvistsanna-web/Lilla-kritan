@@ -1,5 +1,5 @@
 {
- "at": 1797188839,
+ "at": 1797189013,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
@@ -13,7 +13,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797186108,
-   "start": 1797188304
+   "start": 1797188304,
+   "slut": 1797189013,
+   "kod": 0
   },
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/film/satt-ihop.sh",
@@ -43,14 +45,6 @@
    "koad": 1797187390,
    "start": 1797188128,
    "slut": 1797188689,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/arstider/sol",
-   "vad": "render",
-   "koad": 1797187914,
-   "start": 1797187914,
-   "slut": 1797187950,
    "kod": 0
   },
   {
