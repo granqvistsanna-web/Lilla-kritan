@@ -15775,5 +15775,13 @@
   "file": "produktion/youtube/mix/mix-9/mix-9.mp4",
   "status": "granska",
   "name": "Mix 9: Mix på bondgården"
+ },
+ "gissa-apple-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-apple-en-1213-1627.mp4",
+  "duration": 25.7,
+  "rendered": "2026-12-13 16:27 (Nytt ljud 13/12. Den är inte uppladdad.)",
+  "file": "produktion/youtube/shorts/gissa/arstider/apple/apple-staende-en.mp4",
+  "status": "granska",
+  "name": "Guess the Drawing: apple (engelska)"
  }
 }
