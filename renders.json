@@ -1,5 +1,5 @@
 {
- "at": 1797177771,
+ "at": 1797177844,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -20,7 +20,9 @@
    "text": "avsnitt/069-raven-och-applena-i-boken/film/satt-ihop.sh --en",
    "vad": "sätter ihop",
    "koad": 1797177158,
-   "start": 1797177384
+   "start": 1797177384,
+   "slut": 1797177843,
+   "kod": 0
   },
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
