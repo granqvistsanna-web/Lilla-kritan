@@ -247,4 +247,6 @@ for (const r of RAD) {
 }
 
 // ---- ljudet ----
-starta({ ...RD, RAD: RAD.map(r => ({ ...r, ljud: (r.ljud || []).filter(l => l[0] && !l[0].startsWith('vind-host')) })) }, KAM.plan(DURATION), bildruta, { rost: ROSTMAPP, vol: () => 1.0, matta: MATTA, RIT: KR.RIT, extra: [{ t: S('28'), fil: 'assets/ljud/effekter/vind-host/vind-host-1.m4a', vol: 0.45, langd: 4.2, fadeIn: 0.4, fade: 1.6 }] });   // vindfilen är 68 s: spelas bara raden ut
+starta({ ...RD, RAD: RAD.map(r => ({ ...r, ljud: (r.ljud || []).filter(l => l[0] && !l[0].startsWith('vind-host')) })) }, KAM.plan(DURATION), bildruta, { rost: ROSTMAPP, vol: () => 1.0, matta: MATTA, RIT: KR.RIT, extra: [{ t: S('28'), fil: 'assets/ljud/effekter/vind-host/vind-host-1.m4a', vol: 0.45, langd: 4.2, fadeIn: 0.4, fade: 1.6 },
+  // igelkottens snarkning: mjuk och låg (Sanna 2026-12-13, snark-pip lät som "bää"), tre andetag före "lövhögen snarkar", två efter "Vem är det som snarkar?"
+  ...[[S('23') + 0.05, 3.5], [S('24') + 2.2, 1.95]].map(([t, langd]) => ({ t, fil: 'assets/ljud/effekter/snark-katt/snark-katt-1.m4a', vol: 0.8, langd, fade: 0.1 }))] });   // vindfilen är 68 s: spelas bara raden ut
