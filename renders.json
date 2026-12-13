@@ -1,5 +1,5 @@
 {
- "at": 1797179512,
+ "at": 1797179777,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -92,7 +92,9 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797179428,
-   "start": 1797179488
+   "start": 1797179488,
+   "slut": 1797179776,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/arstider/fagel/fagel-liggande-mix.mp4",
