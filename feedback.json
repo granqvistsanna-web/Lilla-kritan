@@ -21582,5 +21582,65 @@
   "at": 1797176980570,
   "render": "2026-12-13 16:31 (Förhandsvisning 3, bara ljudet ändrat: syrsorna tonas ut vid soluppgången, tystare bakgrund på morgonen)",
   "fixedAt": 1797179796236
+ },
+ "ztp2i5lzpmmxlywpuh": {
+  "ep": "081",
+  "time": "0:08",
+  "sec": 8,
+  "tags": [],
+  "note": "no need for normal book intro just zoom in to full scene no fold up. polish bg so it looks better with the raised hill",
+  "fixed": false,
+  "at": 1797173850329,
+  "render": "2026-12-13 15:52 (förhandsvisning 1, musikvideo i boken)"
+ },
+ "ozt5icuyvamxlyx3ke": {
+  "ep": "081",
+  "time": "0:16",
+  "sec": 16,
+  "tags": [],
+  "note": "polish transition",
+  "fixed": false,
+  "at": 1797173868110,
+  "render": "2026-12-13 15:52 (förhandsvisning 1, musikvideo i boken)"
+ },
+ "894jbcyy2nmxlyxbwv": {
+  "ep": "081",
+  "time": "0:22",
+  "sec": 22,
+  "tags": [],
+  "note": "closer crop",
+  "fixed": false,
+  "at": 1797173878927,
+  "render": "2026-12-13 15:52 (förhandsvisning 1, musikvideo i boken)"
+ },
+ "foi1gvtxrumxlyxi43": {
+  "ep": "081",
+  "time": "0:26",
+  "sec": 26,
+  "tags": [],
+  "note": "no sparkles",
+  "fixed": false,
+  "at": 1797173886963,
+  "render": "2026-12-13 15:52 (förhandsvisning 1, musikvideo i boken)"
+ },
+ "7n40bo0053mxlyy0pi": {
+  "ep": "081",
+  "time": "0:32",
+  "sec": 32,
+  "tags": [],
+  "note": "more smooth transitions and variations, maybe zooms, but nice flow and pacing.",
+  "fixed": false,
+  "at": 1797173911062,
+  "render": "2026-12-13 15:52 (förhandsvisning 1, musikvideo i boken)"
+ },
+ "ezj4d6b1admxlyyaf7": {
+  "ep": "081",
+  "time": "0:31",
+  "sec": 31,
+  "tags": [],
+  "note": "improve sitting no shadow",
+  "fixed": false,
+  "at": 1797173923651,
+  "render": "2026-12-13 15:52 (förhandsvisning 1, musikvideo i boken)"
  }
 }
