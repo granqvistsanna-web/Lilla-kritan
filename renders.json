@@ -1,5 +1,5 @@
 {
- "at": 1797180790,
+ "at": 1797180791,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -157,7 +157,15 @@
   {
    "text": "produktion/youtube/shorts/gissa/frukost/prov-ton-agg-in",
    "vad": "render",
-   "koad": 1797180789
+   "koad": 1797180789,
+   "start": 1797180789,
+   "slut": 1797180791,
+   "kod": 0
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/frukost/prov-ton-agg-ut",
+   "vad": "render",
+   "koad": 1797180791
   }
  ]
 }
