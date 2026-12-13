@@ -1,5 +1,5 @@
 {
- "at": 1797203498,
+ "at": 1797203510,
  "jobb": [
   {
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
@@ -116,7 +116,8 @@
   {
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
    "vad": "kort bit",
-   "koad": 1797203043
+   "koad": 1797203043,
+   "start": 1797203509
   },
   {
    "text": "produktion/youtube/shorts/gissa --de",
