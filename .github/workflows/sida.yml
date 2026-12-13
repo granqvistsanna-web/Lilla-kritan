@@ -31,5 +31,12 @@ jobs:
           du -sh /tmp/sajt; test -f /tmp/sajt/feedback/index.html
       - uses: actions/upload-pages-artifact@v3   # inte v4: den hoppar över mappar som börjar med punkt (.claude/… i galleriet)
         with: { path: /tmp/sajt }
+      # Paketet syns inte alltid direkt för nästa steg (första körningen 2026-12-13 föll på det): vänta lite, och försök en gång till
+      - run: sleep 10
       - id: ut
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.ut.outcome == 'failure'
+        run: sleep 45
+      - if: steps.ut.outcome == 'failure'
         uses: actions/deploy-pages@v4
