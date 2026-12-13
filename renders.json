@@ -1,14 +1,6 @@
 {
- "at": 1797188128,
+ "at": 1797188160,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/arstider/apple",
-   "vad": "render",
-   "koad": 1797180049,
-   "start": 1797187236,
-   "slut": 1797187272,
-   "kod": 0
-  },
   {
    "text": "avsnitt/057-katten-tvattar-handerna/film/avsnitt-057-de.mp4",
    "vad": "render",
@@ -151,7 +143,9 @@
    "text": "produktion/youtube/shorts/gissa/arstider/blomma --de",
    "vad": "render",
    "koad": 1797188119,
-   "start": 1797188119
+   "start": 1797188119,
+   "slut": 1797188160,
+   "kod": 0
   }
  ]
 }
