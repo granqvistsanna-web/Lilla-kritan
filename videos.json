@@ -15099,5 +15099,13 @@
   "file": "produktion/youtube/shorts/gissa/bondgarden/far/far-staende-de.mp4",
   "status": "granska",
   "name": "Rate mal: Ein Schaf (tyska)"
+ },
+ "gissa-gris-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-gris-de-1213-1309.mp4",
+  "duration": 25.8,
+  "rendered": "2026-12-13 13:09",
+  "file": "produktion/youtube/shorts/gissa/bondgarden/gris/gris-staende-de.mp4",
+  "status": "granska",
+  "name": "Rate mal: Ein Schwein (tyska)"
  }
 }
