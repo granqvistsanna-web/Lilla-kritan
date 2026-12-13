@@ -4,7 +4,7 @@
 # Tvåpassmastring till −14 LUFS / −1,5 dBTP, AAC 192k; molnets bild behålls.
 # --en: engelska versionen (boken-en, Shanny) med prenumerera-en före slutet (plan-alla-avsnitt.md ändring 6) → film/avsnitt-062-en.mp4 (2026-12-04)
 set -euo pipefail
-X=""; [ "${1:-}" = --en ] && X=-en
+X=""; [ "${1:-}" = --en ] && X=-en; [ "${1:-}" = --de ] && X=-de   # --de: tyska (2026-12-13)
 cd "$(dirname "$0")/.."
 UT=film/avsnitt-062$X.mp4
 PREN=../../produktion/youtube/prenumerera

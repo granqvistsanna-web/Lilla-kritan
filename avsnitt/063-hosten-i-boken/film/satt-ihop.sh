@@ -5,7 +5,7 @@
 # Prenumerera-kortet: produktion/youtube/prenumerera. Mixen som 058: effekterna +6 dB; mastras i två pass till −14 LUFS / −1,5 dBTP, AAC 192k → film/avsnitt-063.mp4.
 # --en: engelska versionen (boken-en, prenumerera-en) → film/avsnitt-063-en.mp4 (2026-12-04)
 set -e
-X=""; [ "$1" = --en ] && X=-en
+X=""; [ "$1" = --en ] && X=-en; [ "$1" = --de ] && X=-de   # --de: tyska (2026-12-13)
 cd "$(dirname "$0")/.."
 UT=film/avsnitt-063$X.mp4
 PREN=../../produktion/youtube/prenumerera

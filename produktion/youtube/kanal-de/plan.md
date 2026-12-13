@@ -45,7 +45,7 @@ Filmerna har en danssång. Den byts mot instrumentalen som i engelska B och D, s
 |---|---|---|---|
 | 0 | 077 + gemensamt | Wir melken die Kuh | klar som förhandsvisning, avgör röst och ton |
 | 1 | 064, 065 | Winter im Buch, Frühling im Buch | vintern är i säsong nu, våren går bäst; böckerna behöver inget intro – inspelad 13 dec, förhandsvisning på feedbacksidan (`064-de`, `065-de`) |
-| 2 | 052, 054, 055, 057 | Das Zebra zieht sich an, Das Lamm badet, Der Fuchs putzt Zähne, Die Katze wäscht sich die Pfoten | bäst av 2D-böckerna. Inspelade, introt klart, snabba förhandsvisningar på feedbacksidan 13/12 (052-de, 054-de, 055-de, 057-de); slutrendering, miniatyrer och YouTube-texter kvar |
+| 2 | 052, 054, 055, 057 | Das Zebra zieht sich an, Das Lamm badet, Der Fuchs putzt Zähne, Die Katze wäscht sich die Pfoten | bäst av 2D-böckerna. Inspelade, introt klart, slutversioner i full kvalitet med miniatyr och YouTube-text på feedbacksidan 13/12 (052-de, 054-de, 055-de, 057-de) |
 | 3a | 023, 061 | Der Bär wäscht sich die Pfoten, Der Waschbär buddelt im Sand | flest visningar totalt och bäst takt av de nya; inspelade 13 dec, förhandsvisningar på väg, Sanna vill ha båda färdiga |
 | 3b | 062, 063 | Sommer im Buch, Herbst im Buch | går bra, gör årstiderna klara på tyska; ut i rätt årstid, se *Omgång 3b* |
 | 4 | ABC E, ABC B | | egen växel, görs sist |
@@ -99,7 +99,7 @@ Manusen är ca 5 400 tecken på engelska (3a 2 300, 3b 3 100). I omgång 2 blev 
 
 Med dem finns alla fyra årstiderna på tyska, i samma bok och med samma röst. Då kan de också bli en mix, *Die vier Jahreszeiten*, utan något nytt att spela in.
 
-**Läge 13 dec:** manusen är skrivna och granskade av en fristående subagent (`de/rost.txt` i 062 och 063, 61 och 63 repliker, rad 35 i 063 struken). Inget inspelat än.
+**Läge 13 dec:** manusen är granskade av en fristående subagent och inspelade (61 resp. 63 repliker, rad 35 i 063 struken, nio rader omtagna efter uttalsgranskningen). Förhandsvisningar, miniatyrer och YouTube-texter är klara och ligger på feedbacksidan (`062-de` 4:59, `063-de` 5:47). Slutrendering i molnet återstår, efter Sannas ja. Ingen tysktalande har lyssnat.
 
 ### När
 

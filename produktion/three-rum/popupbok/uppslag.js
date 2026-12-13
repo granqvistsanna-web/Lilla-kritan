@@ -430,7 +430,10 @@ const LJUD_EN = { 'groda-fortjust-en': ['1', '2', '3'], 'groda-hej-en': ['1', '2
   'mus-hejda-en': ['1', '3'], 'rav-gullig-en': ['1', '1b', '8', '8b', '8c'] };
 const EN_FIL = Object.fromEntries(Object.entries(LJUD_EN).flatMap(([d, fs]) => fs.map(f => [/-/.test(f) ? f : d.replace(/-en$/, '') + '-' + f, d])));
 // Tyska tagningar (Hallo! / Tschüss!, 2026-12-13), samma sak i <mapp>-de/. Djur utan tysk tagning får den engelska (077).
-const DE_FIL = { 'kanin-hej-4': 'kanin-gullig-de', 'kanin-hejda-3': 'kanin-gullig-de', 'kanin-ny-hej-2': 'kanin-ny-de', 'mus-hej-1': 'mus-hej-de', 'mus-hejda-3': 'mus-hejda-de' };
+const DE_FIL = { 'kanin-hej-4': 'kanin-gullig-de', 'kanin-hejda-3': 'kanin-gullig-de', 'kanin-ny-hej-2': 'kanin-ny-de', 'mus-hej-1': 'mus-hej-de', 'mus-hejda-3': 'mus-hejda-de',
+  'groda-hej-1': 'groda-hej-de', 'groda-hej-2': 'groda-hej-de', 'groda-hejda-1': 'groda-hejda-de', 'groda-hejda-2': 'groda-hejda-de',
+  'groda-fortjust-1': 'groda-fortjust', 'groda-fortjust-2': 'groda-fortjust', 'groda-fortjust-3': 'groda-fortjust', 'groda-nyfiken-1': 'groda-nyfiken', 'groda-nyfiken-3': 'groda-nyfiken',   // svenska "kvack" = tyska "quak" (engelska säger "ribbit")
+  'rav-gullig-1': 'rav-gullig-de', 'rav-gullig-1b': 'rav-gullig-de', 'rav-gullig-8': 'rav-gullig-de', 'rav-gullig-8b': 'rav-gullig-de', 'rav-gullig-8c': 'rav-gullig-de' };
 const ljudDe = f => { const n = f.split('/').pop(); return DE_FIL[n] ? `${DE_FIL[n]}/${n}` : ljudEn(f); };
 const ljudEn = f => { const n = f.split('/').pop(); return EN_FIL[n] ? `${EN_FIL[n]}/${n}` : f; };
 export function starta({ RAD, ROST, DURATION }, plan, bildruta, { rost, vol, matta, RIT, extra = [] }) {

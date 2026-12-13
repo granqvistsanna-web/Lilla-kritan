@@ -6,8 +6,12 @@
 //
 // Malins repliker, uppmätta (ffprobe, filernas längd ur dela-tagning.py). Tagning 1 + omtagningen av 07, 08, 11, 28, 30 (grind 3 godkänd 2026-11-27).
 import { ROST_EN } from './rost-en.mjs';
+import { ROST_DE } from './rost-de.mjs';
 // EN: engelska versionen (?en i sidan, EN=1 i node). Shannys repliker ur en/rost.txt, längderna i rost-en.mjs (verktyg/rost-en.py), 2026-12-04
-export const EN = typeof location !== 'undefined' ? new URLSearchParams(location.search).has('en') : process.env.EN === '1';
+// DE: tyska (?de, DE=1), Mamas repliker ur de/rost.txt, längderna i rost-de.mjs (verktyg/rost-en.py … de), 2026-12-13. EN är sann även för tyska: samma
+// pauser som engelskan. Den strukna repliken (35) har längd 0 och spelas inte (uppslag.js).
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const EN = DE || (typeof location !== 'undefined' ? new URLSearchParams(location.search).has('en') : process.env.EN === '1');
 export const UPPSKATTAD = false;
 const ROST_SV = [
   ['01-titta-en-bok', 1.78, 'Titta! En bok.'],
@@ -85,7 +89,7 @@ const ROST_SV = [
   ['71-hejda-vattenpolen', 1.82, 'Hej då, vattenpölen!'],
   ['72-och-hejda-raven', 2.21, 'Och hej då, räven! Vi ses!'],
 ];
-export const ROST = EN ? ROST_SV.map((r, i) => ROST_EN[i + 1] ?? r) : ROST_SV;
+export const ROST = DE ? ROST_SV.map((r, i) => ROST_DE[i + 1] ?? [r[0], 0, '']) : EN ? ROST_SV.map((r, i) => ROST_EN[i + 1] ?? r) : ROST_SV;
 export const L = n => ROST[n - 1][1];
 
 // Alla tider inne i en replik (s in i röstfilen), svenska (Malin, uppmätta 27–30/11) och engelska (Shanny, whisper -ml 1 + energi, 2026-12-04).
@@ -93,7 +97,11 @@ export const L = n => ROST[n - 1][1];
 // rakna: "Ett … två … tre" (34). hejEkorre: "Hej, ekorren"/"Hello" (38), vink: räven vinkar. svamp: "svamp" (40). stovel: "på"/"on" och
 // "till"/"more" (56). plask63/plask59: hoppet lyfter och landar på "plask"/"splash". sol: solen börjar, uppe på "Titta"/"Look", glitter (61).
 // hogIn: rad 23c hade fast längd för Malins "Ja, det låter mysigt!" (räven går och hoppar i högen efter repliken).
-export const ORD = EN
+// de: Mamas filer, verktyg/qa-uttal.py (fonem för fonem) 2026-12-13: "Blätter", "so", "hüpf", "Eins zwei drei", "Hallo", "Pilz", "Stiefel" och "einer", "platsch", "Schau mal"
+export const ORD = DE
+  ? { lov: 1.18, sadar: 1.86, hopp: [0.98, 1.50], rakna: [1.16, 2.04, 2.82], hejEkorre: 1.98, vink: 1.6, svamp: 0.38, stovel: [0.72, 1.90],
+      plask63: [0.12, 0.76], plask59: [1.08, 1.70], sol: [0.9, 1.8, 2.4], hogIn: 4.0 }
+  : EN
   ? { lov: 0.8, sadar: 2.0, hopp: [1.14, 1.85], rakna: [2.57, 3.54, 4.41], hejEkorre: 3.1, vink: 1.85, svamp: 0.2, stovel: [0.95, 2.5],
       plask63: [0.17, 0.75], plask59: [1.54, 2.14], sol: [0.84, 2.24, 3.3], hogIn: 4.0 }   // "Yes! That sounds cozy!" 2,3 s som Malins, 23c oförändrad
   : { lov: 0.9, sadar: 2.37, hopp: [1.25, 1.85], rakna: [3.08, 4.01, 4.94], hejEkorre: 3.0, vink: 2.0, svamp: 0.45, stovel: [0.72, 2.25],
@@ -264,6 +272,7 @@ export const GLES = 1.1;
 // hej då-åkningen (24b–24f): kameran glider till nästa sak medan förra raden tonar ut, så slaget i slutet är kortare (QA 29/11, fynd 6 och 9)
 export const GLES_HEJ = 0.5;
 for (const r of RADER) if (!['00', '01a', '01b', '02', '26'].includes(r.id)) r.d += ['24b', '24c', '24e', '24f'].includes(r.id) ? GLES_HEJ : GLES;
+if (DE) RADER.find(r => r.id === '21c').d += 1.4;   // "Wer mag denn Eicheln?" är en gåta: barnet hinner gissa innan ekorren skuttar fram
 // ekorren skuttar fram ur gömstället i slutet av rad 21c, före "Titta, där är den ju!" (QA 29/11, show don't tell)
 { const r = RADER.find(r => r.id === '21c'); r.ljud.push(['pop/pop-1', r.d - 0.25], ['hopp-mjuk/hopp-mjuk-4', r.d - 0.6, 0.45], ['hopp-mjuk/hopp-mjuk-5', r.d - 0.25, 0.6]); }
 // räven doppar foten i pölen i slutet av rad r7, före "Ska du hoppa i vattenpölen?" (som grodans tå i 062)

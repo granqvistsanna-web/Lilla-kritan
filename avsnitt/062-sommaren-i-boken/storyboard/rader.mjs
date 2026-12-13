@@ -6,8 +6,11 @@
 //
 // Malins repliker, uppmätta (ffprobe, −3 dBFS, Sannas tagning 1 2026-11-27). Text ur ../rost.txt.
 import { ROST_EN } from './rost-en.mjs';
+import { ROST_DE } from './rost-de.mjs';
 // EN: engelska versionen (?en i sidan, EN=1 i node). Shannys repliker ur ../en/rost.txt, längderna i rost-en.mjs (verktyg/rost-en.py), 2026-12-04
-export const EN = typeof location !== 'undefined' ? new URLSearchParams(location.search).has('en') : process.env.EN === '1';
+// DE: tyska (?de, DE=1), Mamas repliker ur ../de/rost.txt, längderna i rost-de.mjs (verktyg/rost-en.py … de), 2026-12-13. EN är sann även för tyska: samma pauser som engelskan.
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const EN = DE || (typeof location !== 'undefined' ? new URLSearchParams(location.search).has('en') : process.env.EN === '1');
 export const UPPSKATTAD = false;
 const ROST_SV = [
   ['01-titta-en-bok', 1.69, 'Titta! En bok.'],
@@ -105,7 +108,7 @@ const ROST_SV = [
   ['83-hejda-dammen', 1.09, 'Hej då, dammen!'],
   ['84-hejda-grodan-vi-ses', 2.13, 'Och hej då, grodan! Vi ses!'],
 ];
-export const ROST = EN ? ROST_SV.map((r, i) => ROST_EN[i + 1] ?? r) : ROST_SV;
+export const ROST = DE ? ROST_SV.map((r, i) => ROST_DE[i + 1] ?? [r[0], 0, '']) : EN ? ROST_SV.map((r, i) => ROST_EN[i + 1] ?? r) : ROST_SV;
 export const L = n => ROST[n - 1][1];
 
 // Grodans röst (grind 4, Sanna 2026-11-27): befintliga ljud, valen i ../ljud-effekter.md.
@@ -114,9 +117,14 @@ const G = (f, o) => [f.replace(/-\d+$/, '') + '/' + f, o];
 // hej: saken i hej då-raderna 80–83 ("solen", "blommorna" …), mums: "Mums"/"Yum" i 17, plask: "plask"/"splash" i 25, blom: färgerna i 41–43, torn: "ett", "två" i 57
 // EN: Shanny är snabbare än Malin, så två repliker i rad i samma bild får 0,6 s mellan sig (sv 0,4), Sanna 4/12 "in between lines need pauses"
 export const MELLAN = EN ? 0.6 : 0.4;
-export const O = EN
+// de: Mamas filer, verktyg/qa-uttal.py (fonem för fonem) 2026-12-13. plask49: avståndet mellan de tre "platsch" i 49
+export const O = DE
+  ? { hej: [0.66, 0.54, 0.40, 0.72], mums: 1.50, plask: 0.68, blom: [0.40, 0.36, 0.34, 1.34], torn: [0.12, 0.88], hoch: [1.62, 1.40] }
+  : EN
   ? { hej: [0.56, 0.6, 0.57, 0.6], mums: 1.48, plask: 0.74, blom: [0.15, 0.15, 0.48, 2.1], torn: [0.05, 0.93] }
   : { hej: [0.35, 0.35, 0.35, 0.35], mums: 2.1, plask: 0.9, blom: [0.15, 0.15, 0.55, 1.55], torn: [0.03, 0.55] };
+export const LYFT = [54, 56].map((n, i) => O.hoch ? O.hoch[i] : L(n) - 0.25);   // hinken lyfts: på "hoch" (de), i slutet av repliken (sv, en)
+export const PLASK49 = DE ? 0.53 : L(49) / 3;   // de tre plasken i 49
 const SVAR = 1.6;   // grodans svar i pausen mellan Malins fråga och hennes reaktion (som 056 och 059)
 // runda 12 (28/11): radernas egna tider som scenen också läser
 export const TA14 = 2.6, UPP15 = 1.7, FRAGA22B = 5.1, GRAV22F = 3.35, RIT22G = 5.4;   // tån i vattnet före frågan; laddar före hoppet; bygger före frågan; gräver tre skopor; kritan ritar slottet
@@ -186,7 +194,7 @@ export const RADER = [
   { id: '15c', d: 0.4 + L(47) + 1.8, plats: 'Dammen, halvbild', malin: [[47, 0.4]], ljud: [['simma/simma-1', 0.2], ['vagor/vagor-2', 0.3], ['simma/simma-2', 1.6]],
     bild: 'Grodan simmar lugnt ett varv i dammen (helbild), simtagen syns över ytan, vattenringar följer henne', ljudtext: 'simma, vågor', s: { vy: 'halv2' } },
   { id: '15d', d: 0.2 + L(48) + SVAR + L(49) + 0.8, plats: 'Grodan i vattnet, närbild', malin: [[48, 0.2], [49, 0.2 + L(48) + SVAR]],
-    ljud: [G('groda-fniss-3', 0.2 + L(48) + 0.2), ...[0, 1, 2].map(i => ['plask/plask-' + (2 + i), 0.2 + L(48) + SVAR + 0.1 + i * L(49) / 3])],
+    ljud: [G('groda-fniss-3', 0.2 + L(48) + 0.2), ...[0, 1, 2].map(i => ['plask/plask-' + (2 + i), 0.2 + L(48) + SVAR + 0.1 + i * PLASK49])],
     bild: 'Grodan plaskar med händerna, tre plask på "Plask, plask, plask!". Pausen: fniss-kvak', ljudtext: 'fniss-kvak, plask ×3 lågt', s: { vy: 'nara2' } },
   { id: '16', d: 0.3 + L(27) + 1.4, plats: 'Grodan, närbild', malin: [[27, 0.3]], ljud: [G('groda-prat-1', 0.3 + L(27) + 0.2)],
     bild: 'Grodan sval och glad, dropparna glittrar', ljudtext: 'kvak (glad)', s: {} },
@@ -228,12 +236,12 @@ export const RADER = [
   { id: '22c', d: 4.7, plats: 'Sandhörnet, halvbild', malin: [[53, 0.9]],
     ljud: [0, 1, 2, 3].flatMap(k => [['grav/grav-1', 0.4 + k], [`sand/sand-${k % 3 + 1}`, 0.9 + k]]),
     bild: 'Grodan gräver fyra skopor till. Sanden syns i hinken', ljudtext: 'gräv + sand ×4', s: {} },
-  { id: '22d', d: 0.4 + L(54) + 1.0, plats: 'Sandhörnet, halvbild', malin: [[54, 0.4]], ljud: [['swoosh/swoosh-1', 0.15], ['hink-dunk/hink-dunk-1', 1.15], ['pop/pop-1', 0.4 + L(54) - 0.2]],
+  { id: '22d', d: 0.4 + L(54) + 1.0, plats: 'Sandhörnet, halvbild', malin: [[54, 0.4]], ljud: [['swoosh/swoosh-1', 0.15], ['hink-dunk/hink-dunk-1', 1.15], ['pop/pop-1', 0.4 + LYFT[0] + 0.05]],
     bild: 'Hinken lyfts upp och vänds över sandhögen (dunk). På "lyft!" lyfts den, och ett torn står kvar', ljudtext: 'swoosh, hink-dunk, pop på "lyft"', s: {} },
   { id: '22e', d: 0.5 + L(55) + 1.2, plats: 'Tornet, närbild', malin: [[55, 0.5]], ljud: [['glimt/glimt-1', 0.5], G('groda-fortjust-1', 0.5 + L(55) + 0.2)],
     bild: 'Närbild på tornet, som glimtar. Hinken flyger tillbaka bakom bilden', ljudtext: 'glimt, kvak-dubbel (förtjust)', s: { vy: 'torn' } },
   { id: '22f', d: GRAV22F + L(56) + 1.0, plats: 'Sandhörnet, halvbild', malin: [[56, GRAV22F]],   // runda 12 (Sanna 28/11, 3:09 "dig longer"): tre skopor
-    ljud: [...[0, 1, 2].flatMap(k => [['grav/grav-1', 0.25 + k], [`sand/sand-${k + 1}`, 0.75 + k]]), ['swoosh/swoosh-1', GRAV22F + 0.15], ['hink-dunk/hink-dunk-1', GRAV22F + 1.05], ['pop/pop-2', GRAV22F + L(56) - 0.2]],
+    ljud: [...[0, 1, 2].flatMap(k => [['grav/grav-1', 0.25 + k], [`sand/sand-${k + 1}`, 0.75 + k]]), ['swoosh/swoosh-1', GRAV22F + 0.15], ['hink-dunk/hink-dunk-1', GRAV22F + 1.05], ['pop/pop-2', GRAV22F + LYFT[1] + 0.05]],
     bild: 'Tre skopor till, hinken vänds på andra sidan om mitten, och på "lyft!" står torn två kvar', ljudtext: 'gräv + sand ×3, swoosh, hink-dunk, pop', s: { vy: 'bygge' } },
   // runda 9 (Sanna 28/11, 3:10 "a bit slower"): längre paus före "Titta, ett sandslott!" (kritan flyger in lugnare) och längre efteråt
   { id: '22g', d: 0.4 + L(57) + RIT22G + L(36) + 2.6, plats: 'Sandhörnet, halvbild', malin: [[57, 0.4], [36, 0.4 + L(57) + RIT22G]],
@@ -276,3 +284,4 @@ export const GLES = 0.9;
 // snabbare intro (Sanna 27/11 "we need a faster intro"): öppningen får ingen extra luft, inte heller EN:s 0,6 s (enPaus 0 i 01a–02):
 // kritan börjar rita solen när intromusiken tar slut (musik.sh 9,05 s; EN 8,9 s, sv 9,0 s)
 for (const r of RADER) if (!['00', '01a', '01b', '02', '26'].includes(r.id)) r.d += GLES;
+if (DE) RADER.find(r => r.id === '02').d -= 0.5;   // Mamas öppning är längre: kritan börjar ändå när intromusiken tar slut (9,05 s)

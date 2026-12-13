@@ -15,7 +15,7 @@ const LUFT = (new URLSearchParams(location.search).get('prov') || '') !== 'gamma
 const L85 = LUFT ? 0.85 : 1, KDRAG = LUFT ? 1.065 : 1;
 
 // ---- raderna ----
-const RD = rader(await import('/avsnitt/063-hosten-i-boken/storyboard/rader.mjs')), { RAD, S, LN, MAL, SVAR, DURATION, rad, GLES, UPP16, UPPR8, DR1, DOPP_R7, PRAT, HOG_HOPP, VINK_EFTER, LAGG, EN, ORD } = RD;   // ORD: tiderna inne i replikerna, svenska och engelska (rader.mjs)
+const RD = rader(await import('/avsnitt/063-hosten-i-boken/storyboard/rader.mjs')), { RAD, S, LN, MAL, SVAR, DURATION, rad, GLES, UPP16, UPPR8, DR1, DOPP_R7, PRAT, HOG_HOPP, VINK_EFTER, LAGG, EN, DE, ORD } = RD;   // ORD: tiderna inne i replikerna, svenska och engelska (rader.mjs)
 
 // ---- renderaren ----
 const SC = scenen(), { scen, cam } = SC;
@@ -308,7 +308,7 @@ const VINK = (id, n, d = 1.8) => [MAL(id, n) + 0.3, d];
 const vinkHog = (f, p, tl, d) => { if (tl < 0 || tl > d) return [f, p];
   const upp = mjuk(Math.min(tl / 0.45, (d - tl) / 0.45)), s = Math.sin(2 * Math.PI * 1.4 * tl);
   return [f, { ...p, armar: [p.armar[0] + upp * (105 + 18 * s), p.armar[1]], fram: [0, p.fram?.[1] || 0], luta: (p.luta || 0) + upp * (2 + 1.5 * s) }]; };
-const ORD_LOV = [30, 31, 32].map(n => MAL('19b', n) + 0.25);   // färgorden: lövet studsar och glimtar, räven tittar på det
+const ORD_LOV = [30, 31, 32].map(n => MAL('19b', n) + (DE && n === 32 ? 0.62 : 0.25));   // färgorden: lövet studsar och glimtar, räven tittar på det
 // reaktionsslaget i slutet av varje rad: ett annat uttryck än raden före (Sanna 28/11: fler uttryck, samma i alla bokavsnitt)
 const REAKTION = { '07': 'jatteglad', '07b': 'kawaii', '08': 'forvanad', '09': 'tanker', '09b': 'nyfiken', '10': 'tanker', '11': 'kawaii', '12': 'jatteglad', '13': 'stolt', '13b': 'kawaii',
   '15': 'fnissig', '15b': 'jatteglad', '16': 'skrattar', '16b': 'flinar', '17': 'fnissig', '18': 'nyfiken', '19': 'flinar', '19b': 'kawaii', '20': 'nyfiken',
@@ -786,7 +786,8 @@ const RAV_LUFS = { 'rav-gullig-1b': -23.8, 'rav-gullig-2': -19.9, 'rav-gullig-2b
   'rav-gullig-4b': -20.0, 'rav-gullig-4c': -22.0, 'rav-gullig-5': -22.7, 'rav-gullig-5b': -22.4, 'rav-gullig-6': -24.7, 'rav-gullig-7': -24.6, 'rav-gullig-7b': -30.3,
   'rav-gullig-8': -25.6, 'rav-gullig-8b': -23.6, 'rav-fniss-1': -26.4, 'rav-gullig-3b': -25.8, 'rav-gullig-7d': -24.4, 'rav-gullig-6c': -22.5, 'rav-gullig-7c': -27.7, 'rav-gullig-4d': -19.9,
   'rav-fniss-2': -26.0, 'rav-fniss-3': -26.3, 'rav-gullig-8c': -24.0, 'rav-fniss-4': -26.0 };
-if (EN) Object.assign(RAV_LUFS, { 'rav-gullig-1': -14.6, 'rav-gullig-1b': -14.7, 'rav-gullig-8c': -14.0 });   // engelska tagningarna (rav-gullig-en/, ebur128 2026-12-04)
+if (DE) Object.assign(RAV_LUFS, { 'rav-gullig-1': -13.8, 'rav-gullig-1b': -5.7, 'rav-gullig-8c': -12.1 });   // tyska (rav-gullig-de/, 2026-12-13)
+else if (EN) Object.assign(RAV_LUFS, { 'rav-gullig-1': -14.6, 'rav-gullig-1b': -14.7, 'rav-gullig-8c': -14.0 });   // engelska tagningarna (rav-gullig-en/, ebur128 2026-12-04)
 const ravVol = f => Math.min(5, 10 ** ((-9.6 - 3 - (RAV_LUFS[f.split('/').pop()] ?? -20)) / 20));
 const VOL = f => /rav-/.test(f) ? ravVol(f) : /(glitter|tindra|glimt)/.test(f) ? 0.85 : /prassel/.test(f) ? 0.9 : /(pop|swoosh|hopp-mjuk|landa-mjuk)/.test(f) ? 0.7 : 1.0;
 // radljud med ett fjärde fält { langd, fade } (vindstötarna) läggs in som extra, så att de tonas ut i stället för att spelas hela filen

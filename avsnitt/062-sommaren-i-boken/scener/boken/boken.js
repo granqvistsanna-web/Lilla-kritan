@@ -20,7 +20,7 @@ const FIGS = 1 - (1 - STOR) * 0.714, KDRAG = 1 + (1 - STOR) * 0.43;   // grodan 
 
 // ---- raderna ----
 // rader.mjs direkt (läget per rad, st, finns inte i rader.json; rader.json skrivs för qa-verktygen)
-const RM = await import('/avsnitt/062-sommaren-i-boken/storyboard/rader.mjs'), RD = rader(RM), { IN05, TA14, UPP15, FRAGA22B, GRAV22F, O, EN, MELLAN, UT, UT_T } = RM, { RAD, RR, S, LN, SVAR, MAL, DURATION, rad, GLES, UPPSKATTAD } = RD;
+const RM = await import('/avsnitt/062-sommaren-i-boken/storyboard/rader.mjs'), RD = rader(RM), { IN05, TA14, UPP15, FRAGA22B, GRAV22F, O, EN, DE, LYFT, PLASK49, MELLAN, UT, UT_T } = RM, { RAD, RR, S, LN, SVAR, MAL, DURATION, rad, GLES, UPPSKATTAD } = RD;
 const [ORD_SOL, ORD_BLOM, ORD_SLOTT, ORD_DAMM] = O.hej;   // hej då-raderna: saken sägs så här långt in i repliken (rader.mjs O, sv och en)
 
 // ---- renderaren ----
@@ -390,7 +390,7 @@ const GA = { t0: S('20') + 1.05, t1: S('20') + 2.45, fran: BLADPOS.kant3, till: 
 // runda 9: med hinken i handen till sandhögen (rad 22c), samma gångcykel
 const GA2 = { t0: S('22b') + 0.75, t1: S('22b') + 2.45, fran: BLADPOS.sand0, till: BLADPOS.sand, h: 0, ga: true };
 // utkast A: grodan simmar ett varv i dammen (rad 15c) och plaskar med händerna (rad 15d, på "Plask, plask, plask!")
-const SIM = [S('15c') + 0.3, S('15c') + 0.3 + 0.4 + LN(47) + 1.4], PLASK3 = [0, 1, 2].map(i => S('15d') + RR['15d'].malin[1][1] + 0.1 + i * LN(49) / 3);
+const SIM = [S('15c') + 0.3, S('15c') + 0.3 + 0.4 + LN(47) + 1.4], PLASK3 = [0, 1, 2].map(i => S('15d') + RR['15d'].malin[1][1] + 0.1 + i * PLASK49);
 // simtagen bryter ytan: armarna 45 ± 38° (förut 18 ± 18, under vattnet; QA 28/11 R1)
 const simU = t => k01((t - SIM[0]) / (SIM[1] - SIM[0]));
 // runda 10 (Sanna 28/11, 2:33 "better rig and walking for frog"): benen följer vägen. Stegfasen räknas ur hur långt hon har gått (inte ur t),
@@ -429,8 +429,8 @@ const SPADE_HEM = [UPP_SLOTT + 0.85, UPP_SLOTT + 1.65], KLAPP = UPP_SLOTT + 1.2;
 const BAR = [S('22b') + 0.1, S('22b') + 0.5, S('22b') + 2.45, S('22b') + 2.85];   // runda 12 (28/11, 2:46): hon börjar bygga redan före Malins fråga
 const SPADE_TA = [S('22b') + 2.95, S('22b') + 3.65];
 const SKOPA = [[S('22b') + 3.9, 0.95], ...[0, 1, 2, 3].map(k => [S('22c') + 0.3 + k, 0.95]), ...[0, 1, 2].map(k => [S('22f') + 0.15 + k, 0.95])];   // [start, längd]: spaden ner i högen, upp över hinken, sanden faller i
-const HINKFLYG = [S('22d') + 0.25, S('22f') + GRAV22F + 0.1].map((f0, i) => { const id = ['22d', '22f'][i], n = [54, 56][i], land = f0 + 0.9;
-  const lyft = Math.max(land + 0.35, S(id) + RR[id].malin[0][1] + LN(n) - 0.25); return { f0, land, lyft, tx: TORN_X[i], ut: lyft + 0.45, hem: lyft + 1.35 }; });
+const HINKFLYG = [S('22d') + 0.25, S('22f') + GRAV22F + 0.1].map((f0, i) => { const id = ['22d', '22f'][i], land = f0 + 0.9;
+  const lyft = Math.max(land + 0.35, S(id) + RR[id].malin[0][1] + LYFT[i]); return { f0, land, lyft, tx: TORN_X[i], ut: lyft + 0.45, hem: lyft + 1.35 }; });
 const klar = i => SKOPA[i][0] + 0.75 * SKOPA[i][1];   // sanden har fallit i hinken
 const sandFyll = t => t < HINKFLYG[0].land ? [0, 1, 2, 3, 4].reduce((a, i) => a + (t > klar(i)) * 0.2, 0) : t < HINKFLYG[1].land ? [5, 6, 7].reduce((a, i) => a + (t > klar(i)) / 3, 0) : 0;
 function vink(f, p, tl, d, stor = false) {   // armen bakom kroppen, snett upp och ut förbi kanten (som grodans testfilm, lugnare takt)
@@ -1017,9 +1017,12 @@ const ROST_DB_EN = {1: 0.2, 2: -1.9, 3: -0.3, 4: -3.6, 5: 2.4, 6: -1.5, 7: -1.3,
   21: 2.2, 22: -1.9, 23: 0.8, 24: -1.0, 25: 0.0, 26: 0.9, 27: 3.5, 28: -2.0, 32: -2.3, 33: -0.2, 34: -2.6, 35: -3.9, 36: -2.3, 40: -0.8, 41: -3.1, 42: -2.4, 43: -1.3,
   47: -1.7, 48: 0.3, 49: 1.3, 50: -0.3, 51: -0.6, 52: -0.8, 53: 0.4, 54: -0.1, 55: -2.4, 56: 1.3, 57: 0.5, 65: -2.4, 66: 0.8, 67: 0.5, 68: -2.3, 69: -0.5, 70: -0.7,
   71: 0.4, 72: -0.3, 76: -0.3, 77: 1.2, 78: -0.7, 79: -2.9, 80: -2.3, 81: 0.5, 82: -1.8, 83: -1.1, 84: 0.2};
+// DE: Mamas filer (sommaren-i-boken-de/), samma mål −20 LUFS, ebur128 2026-12-13
+const ROST_DB_DE = {1: -2.5, 2: -1.0, 3: -1.3, 4: -4.1, 5: 2.5, 6: -1.2, 7: 0.3, 8: -1.7, 9: 0.1, 14: -4.2, 15: -0.2, 16: -2.3, 17: -1.2, 18: -2.5, 19: 1.5, 20: -1.9, 21: -0.9, 22: 3.3, 23: -0.3, 24: -2.5, 25: 1.0, 26: -1.4, 27: -2.1, 28: -2.1, 32: -1.6, 33: -5.3, 34: -3.1, 35: -3.5, 36: -1.9, 40: -4.0, 41: -0.9, 42: -1.4, 43: -3.0, 47: -3.4, 48: -1.5, 49: 0.0, 50: -0.7, 51: -1.8, 52: -1.7, 53: -2.0, 54: 0.0, 55: -3.3, 56: -1.1, 57: 0.1, 65: -1.6, 66: -0.5, 67: -0.2, 68: -0.6, 69: 0.0, 70: -2.4, 71: 0.2, 72: 0.5, 76: 1.0, 77: -0.7, 78: -0.5, 79: 0.8, 80: -2.4, 81: -1.7, 82: -2.3, 83: -3.0, 84: 1.6};
 const FIGUR_DB = {'groda-fniss-1': 0.9, 'groda-fniss-2': 2.5, 'groda-fniss-3': 2.1, 'groda-fortjust-1': -0.2, 'groda-fortjust-2': 0.5, 'groda-fortjust-3': -2.0, 'groda-hej-2': -5.6, 'groda-hejda-1': -1.5, 'groda-hejda-2': -2.0, 'groda-mysig-suck-2': -3.8, 'groda-mysig-suck-3': -2.1, 'groda-nyfiken-1': -3.9, 'groda-nyfiken-2': -2.9, 'groda-nyfiken-3': -3.4, 'groda-prat-1': 2.2, 'groda-prat-2': -0.8, 'oj-oj-1': -7.5};
 // EN: grodans engelska tagningar (effekter/groda-*-en/, samma filnamn, uppslag.js LJUD_EN) är starkare: samma mål −23 LUFS, ebur128 2026-12-04
-if (EN) Object.assign(FIGUR_DB, { 'groda-fortjust-1': -4.3, 'groda-fortjust-2': -4.5, 'groda-fortjust-3': -2.1, 'groda-hej-2': -9.3, 'groda-hejda-1': -5.2, 'groda-hejda-2': -8.0,
+if (DE) Object.assign(FIGUR_DB, { 'groda-hej-2': -15.7, 'groda-hejda-1': -11.2, 'groda-hejda-2': -11.0 });   // tyska tagningarna; kvacken är de svenska (DE_FIL i uppslag.js)
+else if (EN) Object.assign(FIGUR_DB, { 'groda-fortjust-1': -4.3, 'groda-fortjust-2': -4.5, 'groda-fortjust-3': -2.1, 'groda-hej-2': -9.3, 'groda-hejda-1': -5.2, 'groda-hejda-2': -8.0,
   'groda-nyfiken-1': -5.4, 'groda-nyfiken-3': -5.7 });
 const dB = x => 10 ** (x / 20);
 starta(RD, plan, bildruta, { matta: ['skogsljud/skogsljud-1', 0.3], RIT: KR.RIT,
@@ -1030,4 +1033,4 @@ starta(RD, plan, bildruta, { matta: ['skogsljud/skogsljud-1', 0.3], RIT: KR.RIT,
     ...[1.0, 1.5, 2.0].map((k, i) => ({ t: S('10') + KLAPP10 + k, fil: `assets/ljud/effekter/klapp/klapp-${1 + i % 2}.m4a`, vol: 0.8 }))] });   // runda 10: klappen i rad 10
 // starta ger Malin 2,5 för alla filer: varje röstfil får här sin förstärkning ur ROST_DB
 { const N = new Map(RD.ROST.map(([fil], i) => [fil, i + 1]));
-  for (const c of window.LJUD) { const n = /\/(roster|platshallare)\//.test(c.fil) && N.get(c.fil.split('/').pop().replace(/\.m4a$/, '')); if (n) c.vol *= dB((EN ? ROST_DB_EN : ROST_DB)[n] ?? 0); } }
+  for (const c of window.LJUD) { const n = /\/(roster|platshallare)\//.test(c.fil) && N.get(c.fil.split('/').pop().replace(/\.m4a$/, '')); if (n) c.vol *= dB((DE ? ROST_DB_DE : EN ? ROST_DB_EN : ROST_DB)[n] ?? 0); } }
