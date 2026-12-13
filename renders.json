@@ -1,5 +1,5 @@
 {
- "at": 1797190775,
+ "at": 1797190777,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -135,7 +135,8 @@
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
    "vad": "render",
-   "koad": 1797189706
+   "koad": 1797189706,
+   "start": 1797190775
   },
   {
    "text": "produktion/youtube/shorts/gissa/.tmp/",
