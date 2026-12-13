@@ -1,5 +1,5 @@
 {
- "at": 1797187999,
+ "at": 1797188034,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -15,14 +15,6 @@
    "koad": 1797182694,
    "start": 1797186739,
    "slut": 1797186819,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/082-traktorn-kor-i-boken/scener",
-   "vad": "kontroll",
-   "koad": 1797182903,
-   "start": 1797186392,
-   "slut": 1797186736,
    "kod": 0
   },
   {
@@ -156,7 +148,9 @@
    "text": "produktion/youtube/shorts/gissa/arstider/sol",
    "vad": "render",
    "koad": 1797187997,
-   "start": 1797187997
+   "start": 1797187997,
+   "slut": 1797188034,
+   "kod": 0
   }
  ]
 }
