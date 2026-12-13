@@ -21315,9 +21315,10 @@
   "sec": 83,
   "tags": [],
   "note": "change to röd lada",
-  "fixed": false,
+  "fixed": true,
   "at": 1797171063047,
-  "render": "2026-12-13 15:06 (Mix 9 bondgården, 7–9 bitar, Malin inspelad)"
+  "render": "2026-12-13 15:06 (Mix 9 bondgården, 7–9 bitar, Malin inspelad)",
+  "fixedAt": 1797173298319
  },
  "h95jxxvzjlmxlxajfg": {
   "ep": "PUSSEL-mix-9",
@@ -21325,9 +21326,10 @@
   "sec": 49,
   "tags": [],
   "note": "use höna from krtians bok video about feeding animals",
-  "fixed": false,
+  "fixed": true,
   "at": 1797171135963,
-  "render": "2026-12-13 15:05 (Mix 9 bondgården, 5 bitar)"
+  "render": "2026-12-13 15:05 (Mix 9 bondgården, 5 bitar)",
+  "fixedAt": 1797173298319
  },
  "q6g7mv26mxmxlvewln": {
   "ep": "080",
