@@ -15283,5 +15283,13 @@
   "file": "produktion/youtube/shorts/gissa/skogen/bi/bi-staende-de.mp4",
   "status": "granska",
   "name": "Rate mal: Eine Biene (tyska)"
+ },
+ "gissa-ekorre-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-ekorre-de-1213-1313.mp4",
+  "duration": 24.2,
+  "rendered": "2026-12-13 13:13",
+  "file": "produktion/youtube/shorts/gissa/skogen/ekorre/ekorre-staende-de.mp4",
+  "status": "granska",
+  "name": "Rate mal: Ein Eichhörnchen (tyska)"
  }
 }
