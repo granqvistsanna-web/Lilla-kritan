@@ -1,5 +1,5 @@
 {
- "at": 1797185706,
+ "at": 1797185712,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro-en --de",
@@ -105,7 +105,8 @@
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
    "vad": "render",
-   "koad": 1797181922
+   "koad": 1797181922,
+   "start": 1797185711
   },
   {
    "text": "okänt jobb",
