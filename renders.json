@@ -1,5 +1,5 @@
 {
- "at": 1797202260,
+ "at": 1797202566,
  "jobb": [
   {
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
@@ -15,14 +15,6 @@
    "koad": 1797195778,
    "start": 1797198560,
    "slut": 1797199042,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/083-taget-gar/scener/spar",
-   "vad": "förhandsvisning",
-   "koad": 1797196012,
-   "start": 1797196358,
-   "slut": 1797197541,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797201069,
-   "start": 1797202063
+   "start": 1797202063,
+   "slut": 1797202565,
+   "kod": 0
   },
   {
    "text": "avsnitt/083-taget-gar/thumbnail/hjalte.mjs",
