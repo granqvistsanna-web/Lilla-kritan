@@ -21337,9 +21337,10 @@
   "sec": 2,
   "tags": [],
   "note": "k on \"bok\" is a bit clipped and heard on 0.04.",
-  "fixed": false,
+  "fixed": true,
   "at": 1797167980427,
-  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)"
+  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)",
+  "fixedAt": 1797174875908
  },
  "b4pawyxfflmxlvf6wl": {
   "ep": "080",
@@ -21347,9 +21348,10 @@
   "sec": 9,
   "tags": [],
   "note": "have leo walk in slow",
-  "fixed": false,
+  "fixed": true,
   "at": 1797167993781,
-  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)"
+  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)",
+  "fixedAt": 1797174875908
  },
  "zohqp423gwmxlvg1t8": {
   "ep": "080",
@@ -21357,9 +21359,10 @@
   "sec": 30,
   "tags": [],
   "note": "leo sound effect sounds odd delete",
-  "fixed": false,
+  "fixed": true,
   "at": 1797168033836,
-  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)"
+  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)",
+  "fixedAt": 1797174875908
  },
  "uzf9h5zh82mxlvgghh": {
   "ep": "080",
@@ -21367,9 +21370,10 @@
   "sec": 37,
   "tags": [],
   "note": "improve animation of grabbing vattenkanna",
-  "fixed": false,
+  "fixed": true,
   "at": 1797168052853,
-  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)"
+  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)",
+  "fixedAt": 1797174875908
  },
  "gtypgqlfpcmxlwc448": {
   "ep": "080",
@@ -21377,9 +21381,10 @@
   "sec": 48,
   "tags": [],
   "note": "remove dropp dropp",
-  "fixed": false,
+  "fixed": true,
   "at": 1797169529815,
-  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)"
+  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)",
+  "fixedAt": 1797174875908
  },
  "beuln0f2ermxlwcyio": {
   "ep": "080",
@@ -21387,9 +21392,10 @@
   "sec": 78,
   "tags": [],
   "note": "flicker by leo arm and wheel barrow handle",
-  "fixed": false,
+  "fixed": true,
   "at": 1797169569216,
-  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)"
+  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)",
+  "fixedAt": 1797174875908
  },
  "fkv57paj4amxlwdjuu": {
   "ep": "080",
@@ -21397,9 +21403,10 @@
   "sec": 85,
   "tags": [],
   "note": "maybe two bird naming their color for added drama. genreally a bit more zoom close crops",
-  "fixed": false,
+  "fixed": true,
   "at": 1797169596870,
-  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)"
+  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)",
+  "fixedAt": 1797174875908
  },
  "k5nr72pxc6mxlwdtna": {
   "ep": "080",
@@ -21407,9 +21414,10 @@
   "sec": 88,
   "tags": [],
   "note": "make sure tree is flat afainst ground",
-  "fixed": false,
+  "fixed": true,
   "at": 1797169609558,
-  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)"
+  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)",
+  "fixedAt": 1797174875908
  },
  "3hplvkp5c2mxlwebt3": {
   "ep": "080",
@@ -21417,9 +21425,10 @@
   "sec": 98,
   "tags": [],
   "note": "zoom in on leo upset face and suprise",
-  "fixed": false,
+  "fixed": true,
   "at": 1797169633095,
-  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)"
+  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)",
+  "fixedAt": 1797174875908
  },
  "yntmgebwb8mxlwetou": {
   "ep": "080",
@@ -21427,9 +21436,10 @@
   "sec": 104,
   "tags": [],
   "note": "be more clear, om fåglarna äter på morötterna kommer de inte hinna växa upp",
-  "fixed": false,
+  "fixed": true,
   "at": 1797169656270,
-  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)"
+  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)",
+  "fixedAt": 1797174875908
  },
  "7xcs1ijpwsmxlwfcon": {
   "ep": "080",
@@ -21437,9 +21447,10 @@
   "sec": 110,
   "tags": [],
   "note": "leo sound effect sound a bit odd, more clear cartoon sounds for leo",
-  "fixed": false,
+  "fixed": true,
   "at": 1797169680887,
-  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)"
+  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)",
+  "fixedAt": 1797174875908
  },
  "fu64v32aq1mxlwftey": {
   "ep": "080",
@@ -21447,9 +21458,10 @@
   "sec": 121,
   "tags": [],
   "note": "make sure the stick dont overlap too much",
-  "fixed": false,
+  "fixed": true,
   "at": 1797169702570,
-  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)"
+  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)",
+  "fixedAt": 1797174875908
  },
  "tr0lycr2s2mxlwh5ot": {
   "ep": "080",
@@ -21457,9 +21469,10 @@
   "sec": 149,
   "tags": [],
   "note": "jag tänkte mer att kritan skulle rita typ en sådan boll fåglar brukar äta på talgboll",
-  "fixed": false,
+  "fixed": true,
   "at": 1797169765133,
-  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)"
+  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)",
+  "fixedAt": 1797174875908
  },
  "8xnu9mrj1kmxlwhxcn": {
   "ep": "080",
@@ -21467,9 +21480,10 @@
   "sec": 180,
   "tags": [],
   "note": "lower bg sound",
-  "fixed": false,
+  "fixed": true,
   "at": 1797169800983,
-  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)"
+  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)",
+  "fixedAt": 1797174875908
  },
  "dzd3r95pqkmxlwigg9": {
   "ep": "080",
@@ -21477,9 +21491,10 @@
   "sec": 203,
   "tags": [],
   "note": "polish carrots in wheel barrow",
-  "fixed": false,
+  "fixed": true,
   "at": 1797169825737,
-  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)"
+  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)",
+  "fixedAt": 1797174875908
  },
  "yx8bgcuxt1mxlwjcfr": {
   "ep": "080",
@@ -21487,9 +21502,10 @@
   "sec": 244,
   "tags": [],
   "note": "polish leo pant legs, look like a white bottom edge",
-  "fixed": false,
+  "fixed": true,
   "at": 1797169867191,
-  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)"
+  "render": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)",
+  "fixedAt": 1797174875908
  },
  "ztmwcshmecmxlxtrrc": {
   "ep": "069",
