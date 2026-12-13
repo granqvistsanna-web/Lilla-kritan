@@ -15599,5 +15599,13 @@
   "file": "produktion/youtube/shorts/gissa/bondgarden/hast/hast-staende.mp4",
   "status": "granska",
   "name": "Gissa teckningen: hast"
+ },
+ "gissa-samling": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-samling-1213-1624.mp4",
+  "duration": 13.0,
+  "rendered": "2026-12-13 16:24 (Nytt ljud 13/12. Den är inte uppladdad.)",
+  "file": "produktion/youtube/shorts/gissa/bondgarden/samling/samling-staende.mp4",
+  "status": "granska",
+  "name": "Gissa teckningen: samling"
  }
 }
