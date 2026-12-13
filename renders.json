@@ -1,5 +1,5 @@
 {
- "at": 1797188036,
+ "at": 1797188074,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -7,14 +7,6 @@
    "koad": 1797180049,
    "start": 1797187236,
    "slut": 1797187272,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/satt-ihop.sh --en",
-   "vad": "sätter ihop",
-   "koad": 1797182694,
-   "start": 1797186739,
-   "slut": 1797186819,
    "kod": 0
   },
   {
@@ -156,7 +148,9 @@
    "text": "produktion/youtube/shorts/gissa/arstider/blomma",
    "vad": "render",
    "koad": 1797188034,
-   "start": 1797188034
+   "start": 1797188034,
+   "slut": 1797188073,
+   "kod": 0
   }
  ]
 }
