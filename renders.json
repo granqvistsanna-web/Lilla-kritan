@@ -1,5 +1,5 @@
 {
- "at": 1797180415,
+ "at": 1797180417,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -30,7 +30,8 @@
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
    "vad": "render",
-   "koad": 1797177224
+   "koad": 1797177224,
+   "start": 1797180415
   },
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken",
