@@ -15847,5 +15847,13 @@
   "file": "produktion/youtube/shorts/gissa/export/gissa-ko-en.mp4",
   "status": "granska",
   "name": "Guess the Drawing: ko (engelska)"
+ },
+ "gissa-groda-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-groda-en-1213-1631.mp4",
+  "duration": 24.4,
+  "rendered": "2026-12-13 16:32 (Nytt ljud 13/12. Den är inte uppladdad.)",
+  "file": "produktion/youtube/shorts/gissa/skogen/groda/groda-staende-en.mp4",
+  "status": "granska",
+  "name": "Guess the Drawing: groda (engelska)"
  }
 }
