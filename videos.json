@@ -15051,12 +15051,17 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/064-de-1213-1334.mp4"
  },
  "065-de": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/065-de-1213-1156.mp4",
   "duration": 298.5,
-  "rendered": "2026-12-13 11:56 (Förhandsvisning på tyska: hela \"Kopf\" hörs 3:04, \"Das kitzelt!\" börjar rent 3:08, 13 dec)",
+  "rendered": "2026-12-13 13:34",
   "file": "avsnitt/065-varen-i-boken/film/avsnitt-065-de.mp4",
   "status": "granska",
-  "name": "065 Frühling im Buch (tyska)"
+  "name": "065 Frühling im Buch (tyska)",
+  "stills": [
+   {
+    "label": "Miniatyr",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/065-de-1213-1334-1.png"
+   }
+  ]
  },
  "gissa-blomma-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-blomma-de-1213-1309.mp4",
