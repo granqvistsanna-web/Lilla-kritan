@@ -15187,5 +15187,13 @@
   "file": "produktion/youtube/shorts/gissa/fordon/brandbil/brandbil-staende-de.mp4",
   "status": "granska",
   "name": "Rate mal: Ein Feuerwehrauto (tyska)"
+ },
+ "gissa-buss-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-buss-de-1213-1311.mp4",
+  "duration": 27.6,
+  "rendered": "2026-12-13 13:11",
+  "file": "produktion/youtube/shorts/gissa/fordon/buss/buss-staende-de.mp4",
+  "status": "granska",
+  "name": "Rate mal: Ein Bus (tyska)"
  }
 }
