@@ -1,5 +1,5 @@
 {
- "at": 1797202067,
+ "at": 1797202069,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -147,6 +147,16 @@
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "kontroll",
    "koad": 1797202066
+  },
+  {
+   "text": "produktion/youtube/pussel/pussel-prov.py",
+   "vad": "render",
+   "koad": 1797202067
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/mat/hamburgare",
+   "vad": "render",
+   "koad": 1797202067
   }
  ]
 }
