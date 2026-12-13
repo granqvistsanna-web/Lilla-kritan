@@ -15807,5 +15807,13 @@
   "file": "produktion/youtube/shorts/gissa/arstider/glass/glass-staende-en.mp4",
   "status": "granska",
   "name": "Guess the Drawing: glass (engelska)"
+ },
+ "gissa-lov-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-lov-en-1213-1628.mp4",
+  "duration": 27.6,
+  "rendered": "2026-12-13 16:28 (Nytt ljud 13/12. Den är inte uppladdad.)",
+  "file": "produktion/youtube/shorts/gissa/arstider/lov/lov-staende-en.mp4",
+  "status": "granska",
+  "name": "Guess the Drawing: lov (engelska)"
  }
 }
