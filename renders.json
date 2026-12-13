@@ -1,5 +1,5 @@
 {
- "at": 1797197750,
+ "at": 1797198553,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797193957,
    "start": 1797193957,
    "slut": 1797194691,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/082-traktorn-kor-i-boken/thumbnail/hjalte.mjs",
-   "vad": "render",
-   "koad": 1797193981,
-   "start": 1797193981,
-   "slut": 1797193986,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "r5.sh --de",
    "vad": "sätter ihop",
    "koad": 1797197430,
-   "start": 1797197551
+   "start": 1797197551,
+   "slut": 1797198552,
+   "kod": 0
   },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
