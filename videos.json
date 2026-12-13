@@ -15513,8 +15513,10 @@
   "duration": 270.4,
   "rendered": "2026-12-13 18:35 (Slutversionen i full kvalitet. Alla repliker är kontrollerade; ingen tysktalande har lyssnat än.)",
   "file": "avsnitt/057-katten-tvattar-handerna/film/avsnitt-057-de.mp4",
-  "status": "granska",
-  "name": "057 Die Katze wäscht sich die Pfoten (tyska)"
+  "status": "live",
+  "name": "057 Die Katze wäscht sich die Pfoten (tyska)",
+  "publish": "2026-12-13 19:52",
+  "youtube": "https://youtu.be/cqwvdlZNutY"
  },
  "gissa-spagetti": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-spagetti-1213-1547.mp4",
