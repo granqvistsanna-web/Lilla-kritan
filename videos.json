@@ -15115,5 +15115,13 @@
   "file": "produktion/youtube/shorts/gissa/bondgarden/hast/hast-staende-de.mp4",
   "status": "granska",
   "name": "Rate mal: Ein Pferd (tyska)"
+ },
+ "gissa-hona-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-hona-de-1213-1309.mp4",
+  "duration": 25.8,
+  "rendered": "2026-12-13 13:10",
+  "file": "produktion/youtube/shorts/gissa/bondgarden/hona/hona-staende-de.mp4",
+  "status": "granska",
+  "name": "Rate mal: Ein Huhn (tyska)"
  }
 }
