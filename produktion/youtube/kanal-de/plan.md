@@ -66,7 +66,7 @@ Visningar på Lilla Kritan 13 dec, avlästa på kanalsidan. "Sedan i går" är s
 | 059 Räven plockar blåbär | 157 | 12 d | ca 13 | +2 | reserv: planar ut, och Mama betonade *Blaubeeren* fel i fyra av fyra tagningar, ordet hela berättelsen handlar om |
 | 069 Räven och äpplena | inte ute på svenska | | | | reserv: 210 på Tiny Crayon TV, mest där, men bara +4 sedan i går. Svenska filmen görs klar först |
 
-**Ordning:** 3a spelas in först och kan publiceras i januari. 3b görs direkt efter eller läggs på hög: *Sommer im Buch* 30 maj och *Herbst im Buch* 29 augusti, som *Frühling im Buch* som ligger på 28 februari. Vill Sanna ha fyra filmer att publicera i januari byts 3b mot 059 och 069.
+**Ordning:** 3a spelas in först och kan publiceras i januari. 3b går också ut direkt när filmerna är klara (Sanna 13 dec 2026); *Frühling im Buch* ligger kvar på 28 februari. Vill Sanna ha fyra filmer att publicera i januari byts 3b mot 059 och 069.
 
 ### Vad varje film behöver
 
@@ -106,8 +106,8 @@ Med dem finns alla fyra årstiderna på tyska, i samma bok och med samma röst. 
 | Film | Publiceras (förslag) | Varför |
 |---|---|---|
 | Frühling im Buch (065) | 28 feb 2027 | redan schemalagd |
-| **Sommer im Buch (062)** | söndag 30 maj 2027 09:00 | två dagar före juni, hinner få visningar hela säsongen |
-| **Herbst im Buch (063)** | söndag 29 aug 2027 09:00 | strax före hösten |
+| **Sommer im Buch (062)** | direkt, när slutversionen klarat kontrollerna | Sanna 13 dec 2026 (förslaget var 30 maj 2027) |
+| **Herbst im Buch (063)** | direkt, när slutversionen klarat kontrollerna | Sanna 13 dec 2026 (förslaget var 29 aug 2027) |
 | Mix med alla fyra | september 2027 | när den sista är ute |
 
 Brådskar inte. **Förslag:** manus och granskning nu (kostar inga krediter), inspelning i februari–mars när de första tyska filmerna har visat hur tonen tas emot och helst en tysktalande har lyssnat. Senast 1 maj ska sommaren vara inspelad.

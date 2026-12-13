@@ -1,6 +1,6 @@
 # Avsnitt 082 – Traktorn kör (musikvideo i papperslandet)
 
-Andra musikvideon i **Kritans bok**, efter receptet [`format/musikvideo-i-boken.md`](../../format/musikvideo-i-boken.md) (utkast, prövas på [081 Lilla morot](../081-lilla-morot-i-boken/manus.md)). Sannas idé 2026-12-13: *"mata hästen med morot"*, *"köra traktor"*. Sången är hennes egen (`sang.m4a`, tagning 2, 2:06, oförändrad). Filmen blir ca 2:10, före prenumerera-kort och outro.
+Andra musikvideon i **Kritans bok**, efter receptet [`format/kritans-musik.md`](../../format/kritans-musik.md) (utkast, prövas på [081 Lilla morot](../081-lilla-morot-i-boken/manus.md)). Sannas idé 2026-12-13: *"mata hästen med morot"*, *"köra traktor"*. Sången är hennes egen (`sang.m4a`, tagning 2, 2:06, oförändrad). Filmen blir ca 2:10, före prenumerera-kort och outro.
 
 **Utan bok (Sanna 2026-12-13: *"kritans bok style but no book"*):** samma papperskort, ljus, skuggor och djup som i Kritans bok, men ingen bok. Landet fyller hela bilden, ingen öppning eller stängning.
 
@@ -10,8 +10,9 @@ Andra musikvideon i **Kritans bok**, efter receptet [`format/musikvideo-i-boken.
 |---|---|
 | 0 · Plan | ✅ kaninen kör, släp 4 (Sanna 2026-12-13, *"Ja, kör"*) |
 | 1 · Körprov och stillbilder | körprovet (refräng 1): `film/korprov.mp4`. Röken gjordes om efter Sannas *"smoke from tractor overlaps weird"* (2026-12-13). 25 stillbilder för hela sången: [`stillbilder-1.jpg`](storyboard/stillbilder-1.jpg), [`stillbilder-2.jpg`](storyboard/stillbilder-2.jpg), ✅ Sanna 2026-12-13 (*"Ja, rendera"*). Hela sången byggs i `scener/landet/` |
-| 2 · Förhandsvisning och `--kontroll` | kontrollen klar 2026-12-13 (inga krockar), förhandsvisningen står i renderingskön |
-| Miniatyr | ✅ Sanna 2026-12-13: `thumbnail/miniatyr-strimma.png` (hjälten: `thumbnail/hjalte.mjs`; byt `tid` när slutfilmens längd är klar). Engelsk: `thumbnail/miniatyr-strimma-en.png` ("Tractor Song"), **väntar på Sanna** |
+| 2 · Förhandsvisning och `--kontroll` | kontrollen klar 2026-12-13 (inga krockar), förhandsvisningen av hela sången: `film/forhandsvisning-082.mp4`, upplagd på feedbacksidan (`#082`), **väntar på Sanna**. Rättat i scenen efteråt: moroten kastas från tassen i stället för framför ansiktet, och klippet efter *mums* ligger 0,5 s tidigare så att hästens öron inte skärs av. **Feedbackrunda 1 (Sanna 2026-12-13) inlagd:** moroten sitter i tassen och räcks fram, hästen äter ur släpet stående bakom det, ny dans, hästen springer i förväg före *Sakta ner*, nytt slut. **Feedbackrunda 2 (Sanna 2026-12-13) inlagd:** introt börjar i himlen och följer Fia fjäril ner, kaninen och hästen tar sig till släpet i bild i stället för ett klipp, ätandet är omgjort, kritringar in i och ut ur dansen, hästen travar med knän, kaninen hurrar, mjukare slutring. Ny förhandsvisning, **väntar på Sanna** |
+| Titel i himlen | ✅ inlagd 2026-12-13, **Traktorn kör** bokstav för bokstav med 081:s `titeln()` (Sanna 2026-12-13: *"Ja, i alla"*, gäller alla Kritans musik) |
+| Miniatyr | ✅ Sanna 2026-12-13: `thumbnail/miniatyr-strimma.png` (hjälten: `thumbnail/hjalte.mjs`; byt `tid` när slutfilmens längd är klar). Engelsk: `thumbnail/miniatyr-strimma-en.png` ("Tractor Song"), ✅ Sanna 2026-12-13 |
 | YouTube-text | ✅ Sanna 2026-12-13: [`youtube.md`](youtube.md) (kapitlen stäms av mot slutfilmen) |
 | 3 · Slutrendering | inte gjord |
 
@@ -51,7 +52,7 @@ Radernas tider är ungefärliga. Varje handling följer ordets uppmätta tid (`O
 
 | Tid | Sången | Bilden |
 |---|---|---|
-| före | – | Gården: ladugården, traktorn med släpet och kaninen |
+| före (6 s) | – | Himlen med moln. Titeln **Traktorn kör** kommer bokstav för bokstav medan Fia fjäril flyger in ovanför den, kameran följer henne ner till gården, kaninen följer henne med blicken och hon flyger vidare |
 | 0:02 | Lasta på, lasta på | En morot i släpet på varje *lasta på* |
 | 0:06 | Morötter, stora och små | Närbild på släpet: en stor morot på *stora*, en liten på *små* |
 | 0:12 | Hoppa upp, sätt dig här | Kaninen tar sats, hoppar upp och landar i sätet |
@@ -66,16 +67,16 @@ Radernas tider är ungefärliga. Varje handling följer ordets uppmätta tid (`O
 | 1:06 | Här får du en morot av mig | Kaninen har hoppat ner och räcker fram en stor morot |
 | 1:09 | Mums, mums, vad det är gott | Närbild, en tugga på varje *mums* |
 | 1:11 | Tänk så mycket du har fått! | Hästen ser alla morötterna i släpet och får stora ögon |
-| ca 1:14 | (instrumentalt, ca 20 s) | Hästen äter, morötterna i släpet tar slut en i taget. Sedan dansar kaninen och hästen i takt, och hästen kliver ut på vägen |
-| 1:33 | **Refräng 3** | Koreografin. Hästen travar bredvid, gården kommer närmare |
-| 1:44 | Sakta ner, ett litet stopp | Landskapet saktar in och stannar vid ladugården på *stopp* |
-| 1:48 | Nu är vi hemma, hoppa opp! | Kaninen hoppar ur traktorn på *opp*. Sedan dans och vink med hästen (ca 10 s utan sång), kritirisen sluter sig när sången tonar ut |
+| ca 1:14 | (instrumentalt, ca 20 s) | Kaninen skuttar och hästen travar bakom traktorn bort till släpet, kameran följer med. Hästen äter från höger till vänster i fyra tag på slaget (två små, den stora, två, den sista): lyfter moroten på sned, tre tuggor med smulor, blasten sist. Kaninen hejar. Kritring in i dansen, där de dansar i takt: fyra slag med armarna i tur och ordning, fyra med båda uppe och små skutt |
+| 1:33 | **Refräng 3** | Kritring ut ur dansen. Koreografin. Hästen travar före, och springer i förväg ur bild på slutet |
+| 1:44 | Sakta ner, ett litet stopp | Ingen häst i bild (Sanna 2026-12-13). Landskapet saktar in och stannar vid ladugården på *stopp* |
+| 1:48 | Nu är vi hemma, hoppa opp! | Kaninen hurrar med båda armarna i sätet, hoppar ur traktorn på *opp* och gör två glada skutt. Hästen kommer travande, de dansar, kameran glider närmare och kaninen vinkar. Kritirisen sluter sig runt båda och sist runt kaninen när sången tonat ut (mjuk, nästan rund ring) |
 
 Hästen travar före traktorn, på vägens bortre kant, så att den syns hela tiden och aldrig går genom traktorn eller släpet.
 
 ## Ljud
 
-Bara sången, plus några svaga effekter som finns: `plask`, `gnagg-gullig`, `hast-ater`, `knaper-morot`, `trav`. Inget motorljud, eftersom kören sjunger *brum*.
+Bara sången, plus några svaga effekter som finns: `plask`, `gnagg-gullig`, `hast-ater`, `knaper-morot`, `hopp-mjuk`, `jippi-4`. Inget motorljud, eftersom kören sjunger *brum*.
 
 ## Släpet (ny sak, förslag)
 

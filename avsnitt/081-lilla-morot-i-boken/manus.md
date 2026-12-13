@@ -1,13 +1,13 @@
 # Avsnitt 081 – Lilla morot (musikvideo i boken)
 
-Första musikvideon i **Kritans bok**, efter receptet [`format/musikvideo-i-boken.md`](../../format/musikvideo-i-boken.md). Sången är Sannas egen (`sang.m4a`, 1:12, oförändrad). Filmen blir ca 1:14, före prenumerera-kort och outro.
+Första musikvideon i **Kritans bok**, efter receptet [`format/kritans-musik.md`](../../format/kritans-musik.md). Sången är Sannas egen (`sang.m4a`, 2:46, oförändrad; **ny låt 2026-12-13**, den förra på 1:12 ligger i `sang-forra.m4a`). Filmen blir ca 2:47, före prenumerera-kort och outro.
 
 ## Status
 
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Stillbilder | ✅ Sanna 2026-12-13 (*"Ja, gör den"*), med ändringen att underjorden bara syns vid inzoomning | [`scener/stillbilder.jpg`](scener/stillbilder.jpg) |
-| 2 · Förhandsvisning | ⏳ **väntar på Sanna** (2026-12-13). `--kontroll` körd | `film/forhandsvisning-081.mp4`, 1:16 |
+| 2 · Förhandsvisning | ⏳ **väntar på Sanna** (2026-12-13, omgång 4: ny låt, alla tider och flera nya bilder) | `film/forhandsvisning-081.mp4`, 2:47 |
 | Omgång 2 | ⏳ 2026-12-13 | Sannas sex punkter, dansande morötter, och ingen bok alls (*"the style of kritans bok but no book"*) |
 | 3 · Slutrendering | – | – |
 
@@ -18,27 +18,30 @@ Första musikvideon i **Kritans bok**, efter receptet [`format/musikvideo-i-boke
 | **Figur** | kaninen ([`kaninen-kanel`](../../karaktarer/kaninen-kanel.md)) |
 | **Plats** | våruppslaget, vanlig mark; snittet genom jorden syns bara vid inzoomning |
 | **Saker** | spade, frö, vattenkanna, morot (alla finns) |
-| **Taktslag** | 98,7 per minut |
+| **Taktslag** | 98,8 per minut |
 
 ## Bild för bild (sångens tid)
 
 | Tid | Sången | Bilden |
 |---|---|---|
-| före | – | Ingen bok. Kameran åker in i landskapet, kaninen vinkar |
-| 0:02 | Gräv en grop, gräv en grop | Två spadtag, gropen blir djupare på varje |
-| 0:05 | Lägg ett litet frö | Fröet faller ner i gropen |
-| 0:07 | Täck med jord, täck med jord | Sitter och klappar igen gropen, två gånger |
-| 0:10 | Vattna lite grann | Vattenkannan |
-| 0:12 | Väx, väx, lilla morot … | Backen öppnar sig runt fröet medan kameran åker ner, fröet får en rot. Upp igen: refrängkoreografin, blasten växer på varje *väx*, tredje raden närmare |
-| 0:20 | Under jorden växer du | Närbild under jorden |
-| 0:23 | Solen lyser, solen lyser | Kameran åker från jorden ända upp till solen, som ler och blinkar |
-| 0:26 | Regnet faller ner | Ett moln driver in och regnar på blasten |
-| 0:28 | Vi får vänta, vi får vänta | Sitter och väntar, tittar på blasten |
-| 0:31 | Moroten blir stor | Närbild, moroten växer |
-| 0:33 | Väx, väx, lilla morot … | Kaninen på första raden. Sedan **dansande morötter** på ren gul botten, samma koreografi, och ner i jorden igen |
-| 0:44 | Dra och dra, dra och dra | Ett ryck på varje *dra* |
-| 0:47 | Upp ur jorden nu | Moroten kommer upp, gropen är tom |
-| 0:49 | Titta här … En morot, så fin! | Håller upp moroten |
-| 0:57 | Mums, mums … knaster, knak! | En tugga på varje ord |
-| 1:02 | (instrumentalt) | Morötterna dansar på rosa botten, sedan dansar kaninen och vinkar |
-| 1:11 | (tonar ut) | Kritringen sluter sig runt den vinkande kaninen, till svart |
+| 0:00 | (gitarr) | Titeln **Lilla morot** bokstav för bokstav i himlen, 3D-moroten snurrar i ljusstrålar. Kameran åker ner, kaninen skuttar in och gräver två spadtag |
+| 0:10 | Kom, så sår vi ett litet frö | Vinkar till sig tittaren, håller fram fröet |
+| 0:15 | I jorden, du och jag | Fröet landar i gropen på *jorden*, kaninen tittar på oss |
+| 0:20 | Täck med jord och vattna på | Klappar igen gropen. Kameran zoomar in på jorden, vattnet faller i närbild, zoomar ut till kaninen med kannan |
+| 0:25 | Lite varje dag | Vattnar vidare, närmare |
+| 0:30 | Väx, väx, lilla morot … | Kameran dyker genom jorden till fröet i stor närbild och drar sig ut medan roten växer. Upp igen, refrängkoreografin, blasten växer på varje *väx* |
+| 0:44 | Under jorden där du bor | Närbild under jorden, en liten morot |
+| 0:49 | Solen lyser, regnet faller | Solen ler och blinkar, molnet driver in och regnar |
+| 0:54 | Gröna blad vi ser | Bladen växer, nära |
+| 0:59 | Dag för dag, dag för dag | Sitter och väntar. Ljuset går ner och upp två gånger, plantan växer ett steg på varje *dag* |
+| 1:04 | Växer moroten mer | Under jorden, moroten blir större |
+| 1:09 | Väx, väx, lilla morot … | Kaninen på första raden, sedan **dansande morötter** på gul botten, och ner i jorden: moroten är klar |
+| 1:28 | (mellanspel, 20 s) | Kaninen dansar och vinkar, 3D-morötterna dansar på rosa botten, kaninen igen |
+| 1:47 | Nu är det dags att dra och dra | Tar tag i blasten, ett ryck på varje *dra* |
+| 1:52 | En, två, tre – så där! | Ett ryck på varje ord, det största på *så där* |
+| 1:57 | Upp ur jorden, titta nu | Moroten kommer upp, kaninen håller upp den |
+| 2:02 | Se vad fin den är! | Kastas upp i himlen, snurrar i 3D framför ljusstrålar och fångas på slaget |
+| 2:07 | Knapra, knapra … | En tugga på varje *knapra*, njuter på *gott* |
+| 2:18 | mums, mums, mums | Tuggar, en nick på varje ord |
+| 2:22 | Morot i vår lilla mun! | Sista tuggan på *mun* |
+| 2:26 | (gitarr) | 3D-morötterna på blå botten, kaninen dansar, kameran åker ut över landskapet, kaninen vinkar och hoppar på slutet. 2:45 kritringen, till svart |

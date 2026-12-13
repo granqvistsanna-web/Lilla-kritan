@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 023 Der Bär wäscht sich die Pfoten
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-023-de.mp4` (3:37). Miniatyr: `thumbnail/miniatyr-strimma-de.png` (färgstrimman, "Rubbel, rubbel!", "4 min"). Inte uppladdad än.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-023-de.mp4` (3:37). Miniatyr: `thumbnail/miniatyr-strimma-de.png` (färgstrimman, "Rubbel, rubbel!", "4 min"). Uppladdad 13 dec 2026, schemalagd till 27 dec 2026 kl. 09:00: https://youtu.be/Q2dAxoLrlLg. **Miniatyren är en automatisk bild ur filmen** tills kanalen är telefonverifierad, byt sedan till filen.
 
 En bilderbok utan sång (Kleine Tiergeschichten): Mama (ElevenLabs) berättar och björnen svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 

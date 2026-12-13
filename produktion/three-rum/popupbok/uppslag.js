@@ -166,7 +166,7 @@ export function renaOgon(BL, f, t, gladTonas = false) {   // gladTonas: riggar s
 // Avsnittet skapar riggen (L = await v2rigg(…), G = L.figur(512, fot, 1, $('figurer'))), lägger in sitt eget i G (saker i handen,
 // kläder, masker) och anropar sedan figurKort. hojd: figurens höjd i världen från topp till fot (riggens px). Efteråt: L.rita(G, …).
 export const VB = { x: -150, y: -200, w: 1324, h: 1200 };   // #kort:s viewBox
-export async function figurKort(scen, cam, L, G, { fot, topp, hojd, blink = 62, hog = 0.001, mitt = hojd / 2, kontakt = true }) {   // kontakt: false när avsnittet ritar sin egen kontaktskugga under figuren
+export async function figurKort(scen, cam, L, G, { fot, topp, hojd, blink = 62, hog = 0.001, mitt = hojd / 2, kontakt = true, kant = 3 }) {   // kant: vita grundkanten i px i bild (081 har 1, den inbakade räcker nästan) · kontakt: false när avsnittet ritar sin egen kontaktskugga under figuren
   G.querySelector('.skugga')?.setAttribute('display', 'none');
   await Promise.all([...$('kort').querySelectorAll('image')].map(async im => { const h = im.getAttribute('href'); if (!h.startsWith('data:')) im.setAttribute('href', await dataUrl(h)); }));
   window.kant.lagg(G); const kantF = $('defs').lastElementChild;
@@ -194,7 +194,7 @@ export async function figurKort(scen, cam, L, G, { fot, topp, hojd, blink = 62, 
       const d = m.position.clone().add(v3(0, mitt, 0)).sub(cam.position).dot(cam.getWorldDirection(v3())) || 3;
       const s = BH / 2 / (d * Math.tan(cam.fov * Math.PI / 360)) * ENHET;
       $('brus').setAttribute('seed', Math.floor(t * 6) % 50 + 1); $('boilStyrka').setAttribute('scale', (2.5 / s).toFixed(2));
-      const ru = 3 / s;
+      const ru = kant / s;
       kantF.querySelector('feMorphology[result="d"]')?.setAttribute('radius', ru.toFixed(3));
       kantF.querySelector('feDisplacementMap')?.setAttribute('scale', (0.35 * ru).toFixed(3));
       const tu = kantF.querySelectorAll('feTurbulence'); tu[0]?.setAttribute('baseFrequency', (0.05 * s).toFixed(5)); tu[1]?.setAttribute('baseFrequency', (0.35 * s).toFixed(5));
@@ -322,18 +322,19 @@ export const SLUTET = {
   ljud: { prassel: 0.8, landa: 1.3 },
 };
 // kritirisen (produktion/youtube/prenumerera, ur 020/034): svart utanför, krämvit vinglig ring med boil 2,5 px, ny brusbild 6 gånger/s
-function kritiris(e, C, cam, t) {
+// o (082, Sanna 2026-12-13 "a bit jagged"): iris = egna tider, len = mjuk nästan rund ring med tät kurva och utan boil
+function kritiris(e, C, cam, t, ring0 = SLUTET.ring, { iris = SLUTET.iris, len = false } = {}) {
   let ov = document.getElementById('slutiris');
   if (!ov) { ov = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); ov.id = 'slutiris'; ov.setAttribute('viewBox', '0 0 1920 1080'); ov.setAttribute('preserveAspectRatio', 'none');
     ov.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:10'; document.body.appendChild(ov); }
-  const [i0, i1, i2, i3] = SLUTET.iris, R0 = 1400, r = e < i0 ? R0 : e < i2 ? lerp(R0, SLUTET.ring, mjuk((e - i0) / (i1 - i0))) : lerp(SLUTET.ring, 0, mjuk((e - i2) / (i3 - i2)));
+  const [i0, i1, i2, i3] = iris, R0 = 1400, r = e < i0 ? R0 : e < i2 ? lerp(R0, ring0, mjuk((e - i0) / (i1 - i0))) : lerp(ring0, 0, mjuk((e - i2) / (i3 - i2)));
   if (r >= R0) { ov.innerHTML = ''; return; }
   const p = C.clone().project(cam), cx = (p.x + 1) * 960, cy = (1 - p.y) * 540;
-  const ring = 'M' + Array.from({ length: 145 }, (_, j) => { const a = j / 144 * 2 * Math.PI, rr = r * (1 + 0.07 * Math.sin(9 * a + t * 0.8));
+  const N = len ? 720 : 144, ring = 'M' + Array.from({ length: N + 1 }, (_, j) => { const a = j / N * 2 * Math.PI, rr = r * (1 + (len ? 0.007 * Math.sin(3 * a + t * 0.5) + 0.008 * Math.sin(5 * a - t * 0.4) : 0.07 * Math.sin(9 * a + t * 0.8)));
     return `${(cx + rr * Math.cos(a)).toFixed(1)} ${(cy + rr * Math.sin(a)).toFixed(1)}`; }).join('L') + 'Z';
   ov.innerHTML = `<defs><filter id="slutBoil" filterUnits="userSpaceOnUse" x="-100" y="-100" width="2120" height="1280"><feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="${Math.floor(t * 6) % 50 + 1}"/><feDisplacementMap in="SourceGraphic" scale="2.5"/></filter></defs>
     <path d="M-50 -50H1970V1130H-50Z ${r > 1 ? ring : ''}" fill="#101010" fill-rule="evenodd"/>
-    ${r > 1 ? `<path d="${ring}" fill="none" stroke="#fff8e0" stroke-width="${Math.min(14, r / 4).toFixed(1)}" stroke-linejoin="round" filter="url(#slutBoil)"/>` : ''}`;
+    ${r > 1 ? `<path d="${ring}" fill="none" stroke="#fff8e0" stroke-width="${Math.min(14, r / 4).toFixed(1)}" stroke-linejoin="round"${len ? '' : ' filter="url(#slutBoil)"'}/>` : ''}`;
 }
 
 // ---- kameran: vyer till verktyg/kamera3d.mjs ----
@@ -413,10 +414,10 @@ export function kamera(cam, vyerna, { blur, lyft = () => 0, fovGlid = false }) {
       IRIS = { t, C };
     },
     // kritirisen sluter sig runt C från t (prov ?slut=ut: figuren vinkar framför den stängda boken, Sanna 2026-12-06)
-    irisVid(t, C) { IRIS = { t: t - SLUTET.iris[0], C }; },
+    irisVid(t, C, ring, o) { IRIS = { t: t - (o?.iris ?? SLUTET.iris)[0], C, ring, o }; },   // ring: radien, när två figurer ska få plats, o: egna tider och len ring (082)
     plan(langd) { LANGD = langd; VYER.sort((a, b) => a.t - b.t); const pk = kameraplan({ cam, canvas: $('bild'), platser, vyer: VYER, langd });
       const pk2 = fovGlid ? { ...pk, rita: (t, bild) => pk.rita(t, () => { fovJustera(t); return bild(); }) } : pk;
-      return IRIS ? { ...pk2, rita: async (t, bild) => { const r = await pk2.rita(t, bild); kritiris(t - IRIS.t, IRIS.C, cam, t); return r; } } : pk2; } };
+      return IRIS ? { ...pk2, rita: async (t, bild) => { const r = await pk2.rita(t, bild); kritiris(t - IRIS.t, IRIS.C, cam, t, IRIS.ring, IRIS.o); return r; } } : pk2; } };
 }
 
 // ---- ljudet och sidans gränssnitt mot render.mjs (window.seek, LJUD, DURATION, TIDER, ready) ----

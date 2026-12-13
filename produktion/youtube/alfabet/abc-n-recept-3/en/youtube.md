@@ -1,9 +1,9 @@
 # YouTube (engelska) – Crayon's ABC: The Letter N
-Inte uppladdad än.
+Uppladdad 13 dec 2026, schemalagd 8 jan 2027 17:00: https://youtu.be/3Oe8Vf9Cvwk
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `abc-n-recept-3-en.mp4`. Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, bokstavsklossen, "Crayon's ABC", "4 min", sjuksköterskan; gjord om 13 dec 2026, den gamla hade nyckelpigan).
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `abc-n-recept-3-en.mp4` (4:27, 1920×1080, slutrenderad 13 dec 2026). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, bokstavsklossen, "Crayon's ABC", "4 min", sjuksköterskan; gjord om 13 dec 2026, den gamla hade nyckelpigan).
 
-På engelska är orden **nurse, necklace, nut** (sjuksköterska, halsband, nöt), och kritan ritar fel med en bil. Nyckeln öppnar lådan men räknas inte som ett N-ord. Shanny berättar, Clara säger bokstaven. Kapitlen är mätta med whisper (large-v3-turbo) på den godkända förhandsvisningen (samma ljud och tider som slutfilmen), alla minst 10 s.
+På engelska är orden **nurse, necklace, nut** (sjuksköterska, halsband, nöt), och kritan ritar fel med en bil. Nyckeln öppnar lådan men räknas inte som ett N-ord. Shanny berättar, Clara säger bokstaven. Kapitlen är mätta med whisper (large-v3-turbo) på slutfilmen 13 dec 2026, alla minst 10 s.
 
 Ljudkredit: ingen (som den svenska: egen musik, inga CC BY-effekter).
 
@@ -51,5 +51,5 @@ alphabet, ABC, letters, learn the alphabet, letter sounds, abc for kids, alphabe
 
 - Målgrupp: Yes, it's made for kids
 - Språk: English (US)
-- Synlighet: inte uppladdad
+- Synlighet: schemalagd 8 jan 2027 17:00
 - Spellistor: All episodes (ingen ABC-spellista på Tiny Crayon TV än)

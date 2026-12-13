@@ -1,26 +1,41 @@
 // 081 Lilla morot: sångens ord och takt. Allt i bilden hänger på de här tiderna (sångens tid, s in i sang.m4a).
-// Orden mätta med mlx-whisper large-v3-turbo, takten med librosa (98,7 slag/min), 2026-12-13. Sången är oförändrad.
-export const FORE = 2;          // kameran åker in i landskapet innan sången börjar (Sanna 2026-12-13: "no need for normal book intro", "the style of kritans bok but no book"); filmtid = sångtid + FORE
-export const SANG = 72.36, TAKT0 = 0.48, TAKT = 0.6138;
+// NY LÅT 2026-12-13 (Sanna: "use new song"), 2:46. Orden mätta med mlx-whisper large-v3-turbo i korta fönster, takten med librosa (98,8 slag/min).
+// Tempot driver lite (upp till 0,12 s från en rak linje), så takten är ankare var 16:e slag i stället för en formel. Sången är oförändrad.
+export const FORE = 0.5;        // titeln ligger över sångens gitarrintro (första ordet 9,98); filmtid = sångtid + FORE. Ingen bok (Sanna 2026-12-13)
+export const SANG = 166.4, TAKT = 0.607;
+const ANKARE = [0.63, 10.38, 20.1, 29.83, 39.54, 49.27, 59.0, 68.73, 78.45, 88.17, 97.89, 107.61, 117.31, 127.0, 136.67, 146.34, 156.01, 165.68];   // slag 0, 16, 32 …
+export const B = n => { const i = Math.min(16, Math.max(0, Math.floor(n / 16))); return ANKARE[i] + (n / 16 - i) * (ANKARE[i + 1] - ANKARE[i]); };   // slag n
+export const slag = s => { let i = ANKARE.findLastIndex(a => s >= a); i = Math.min(16, Math.max(0, i)); return 16 * (i + (s - ANKARE[i]) / (ANKARE[i + 1] - ANKARE[i])); };   // vilket slag vi är på
+export const narmast = s => B(Math.round(slag(s)));   // närmaste slag
 export const ORD = {
-  grav: [2.2, 3.74], grop: [3.14, 4.24], lagg: 4.96, fro: 6.1, tack: [7.02, 8.72], jord: [7.94, 9.16], vattna: 9.8, vattnatSlut: 11.6,
-  // refrängen, varje rad: [väx, väx, sista ordet]
-  vax: [[12.14, 13.06, 14.0], [14.98, 15.5, 16.46], [17.44, 17.98, 18.92], [32.8, 34.02, 35.04], [36.0, 36.46, 37.54], [38.08, 38.94, 39.98]],
-  under: [19.6, 40.6], vaxerDu: [20.32, 41.38], du: [20.98, 42.06],
-  sol: [23.28, 24.82], lyser: [24.1, 25.26], regnet: 26.08, vanta: [28.96, 30.18], moroten: 31.0, stor: 32.06,
-  dra: [44.04, 45.28, 45.9, 46.3], upp: 46.6, titta: [48.68, 50.84], har: [50.02, 51.22], morot: 52.04, fin: 54.22,
-  mums: [56.56, 57.7], knaster: [59.24, 60.06], knak: 60.66,
+  grop: [B(12), B(14)],   // spadtagen i gitarrintrot, före första ordet
+  kom: 9.98, sar: 11.7, fro: 14.04, jorden: 15.72, du: 16.54, jag: 17.76, tack: B(32), klapp: [B(32), B(33), B(34)], jord: [B(33), B(34)], vattna: 22.98, dag: 27.5,
+  // refrängen, varje rad: [väx, väx (rad 2: lång), sista ordet]
+  vax: [[29.75, 31.0, 32.36], [34.58, 36.12, 37.16], [39.48, 40.72, 42.08], [68.63, 69.88, 71.26], [73.46, 75.04, 76.12], [78.38, 79.62, 81.0]],
+  under: [43.9, 82.8], dar: [45.5, 84.42], bor: [46.96, 85.88],
+  sol: 49.2, lyser: 50.58, regnet: 52.28, faller: 52.82, grona: 54.4, blad: 55.26, dagfor: [58.82, 60.3, 61.0, 62.7], vaxer: 63.55, moroten: 64.28, mer: 65.98,
+  nu: 107.2, dra: [110.02, 111.5, 112.4, 113.36, 113.88], sadar: 114.6, upp: 117.3, titta: 120.32, se: 122.16, fin: 123.28,
+  knapra: [127.12, 128.16, 137.0, 137.78], gott: 129.5, vilken: 132.0, mums: [138.48, 138.92, 139.28], morot: 141.8, mun: 143.95,
 };
+export const KLIPP1 = narmast(22.5);   // kaninen byter till vattenkannan medan kameran är helt inne på jorden (vyn jord), så bytet syns inte
 // bilderna: [sångtid, vy, 'klipp' | 'glid' | 'iris', glidningens längd]. Kameran glider hela tiden vidare i samma värld (Sanna 2026-12-13:
-// "more smooth transitions and variations"): ner i jorden, upp till solen, ner till kaninen. Två klipp ligger på en radstart, irisen leder
-// till och från de dansande morötterna (vyerna mor*).
-export const VYER = [
-  [0.95, 'grav', 'glid', 1.25], [4.4, 'fro', 'glid', 1.0], [6.35, 'klapp', 'glid', 0.95], [9.55, 'vatt', 'klipp'],
-  [11.65, 'rot', 'glid', 1.35], [14.3, 'refr', 'glid', 1.15], [16.75, 'refrN', 'glid', 1.15], [19.25, 'rot', 'glid', 1.25],
-  [22.3, 'sol', 'glid', 1.5], [25.5, 'regn', 'glid', 1.1], [27.7, 'sitt', 'glid', 1.15], [30.6, 'rot', 'glid', 1.15], [32.5, 'refrV', 'glid', 1.15],
-  [35.6, 'mor', 'iris'], [37.6, 'morN', 'glid', 1.3], [40.35, 'rot', 'iris'],
-  [43.0, 'dra', 'glid', 1.05], [46.55, 'visa', 'glid', 1.1], [50.6, 'nara', 'glid', 1.5], [55.3, 'mums', 'glid', 1.2], [58.5, 'tugg', 'glid', 1.1],
-  [61.5, 'morV', 'iris'], [62.6, 'morH', 'glid', 1.5], [64.6, 'dans', 'iris'], [66.2, 'vink', 'glid', 1.4],
+// "more smooth transitions and variations"). Inga klipp: zoom in på jorden och ut igen till vattenkannan, och ett dyk genom jorden till fröet (Sanna 2026-12-13: "maybe zoom in and out", "more cinematic transition"). Irisen leder till och från de dansande morötterna (vyerna mor*).
+const KAMERA = [
+  [2.8, 'hel', 'glid', 2.7], [6.7, 'grav', 'glid', 1.8], [10.3, 'fro', 'glid', 1.4], [16.0, 'sitt', 'glid', 1.1], [18.2, 'klapp', 'glid', 1.2], [21.3, 'jord', 'glid', 1.25], [23.15, 'vatt', 'glid', 1.75],
+  [27.9, 'rotN', 'glid', 1.9], [30.3, 'rot', 'glid', 1.9], [32.9, 'refr', 'glid', 1.3], [38.1, 'refrN', 'glid', 1.25], [42.95, 'rot', 'glid', 1.3],
+  [47.8, 'sol', 'glid', 1.5], [51.4, 'regn', 'glid', 1.1], [54.0, 'blad', 'glid', 1.2], [57.3, 'sitt', 'glid', 1.2], [62.4, 'rot', 'glid', 1.6], [67.4, 'refrV', 'glid', 1.2],
+  [72.8, 'mor', 'iris'], [77.2, 'morN', 'glid', 1.3], [82.3, 'rot', 'iris'],
+  [86.7, 'dans', 'glid', 1.6], [91.4, 'vink', 'glid', 1.5], [95.46, 'morV', 'iris'], [97.0, 'morH', 'glid', 2.4], [101.53, 'dansV', 'iris'],
+  [105.9, 'dra', 'glid', 1.3], [111.9, 'draN', 'glid', 1.4], [116.95, 'visa', 'glid', 1.15], [119.8, 'nara', 'glid', 1.2], [121.9, 'luft', 'glid', 1.35], [124.54, 'mums', 'glid', 1.25],
+  [130.6, 'visa', 'glid', 1.4], [135.4, 'tugg', 'glid', 1.2], [140.3, 'nara', 'glid', 1.4], [145.74, 'morV', 'iris'], [146.9, 'morH', 'glid', 2.4], [151.17, 'dansV', 'iris'], [153.6, 'vink', 'glid', 1.6], [157.2, 'ut', 'glid', 2.4],
 ];
-export const DANS = 64.2;       // kaninen tar över efter morötterna (under irisen)
-export const IRIS = 70.9;       // kritringen sluter sig runt kaninen när sången tonar ut, svart efter 0,95 s
+// varje glidning landar på ett slag, och irisen är halvöppen på ett slag
+export const VYER = KAMERA.map(([a, vy, hur, d]) => hur === 'glid' ? [narmast(a + d) - d, vy, hur, d] : [narmast(a), vy, hur, d]);
+export const KAST = B(200), UPPE = B(202), NER = B(205), FANGA = B(206);   // moroten kastas, är uppe, faller och fångas ("Se vad fin den är!")
+export const SITT = [57.6, 63.15];    // sitter och väntar ("Dag för dag")
+export const SKYMNING = [[59.1, 60.4], [61.5, 62.8]];   // ljuset går ner och upp igen, en gång per "dag för dag"
+export const DANS = [[87.2, 105.6], [146.0, 156.8]];   // kaninen dansar i mellanspelet och i slutet
+export const VINK = [[9.75, 1.6], [92.0, 3.3], [157.6, 3.9], [163.0, 4.2]];   // [start, längd]: "Kom", mellanspelet, slutet
+export const SISTA = B(266);    // sista hoppet, på ett av de sista slagen
+export const IRIS = 165.2;      // sången får klinga ut, kaninen vinkar i hela landskapet, sedan sluter sig kritringen (Sanna: "have longer outro, dont cut it off")
+export const SLUT = 166.4;

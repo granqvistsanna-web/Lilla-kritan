@@ -2,7 +2,7 @@
 // Sången är Sannas tagning 2 ("Traktorn kör (1)", 2026-12-13), samma sång som tagning 1 men med ca 9 s längre slut. Den är oförändrad.
 // Raderna (RAD) kommer ur undertexten i sångfilen, orden (ORD) ur mlx-whisper large-v3-turbo och ligger upp till 1,5 s före: handlingarna ska följa ORD.
 // Slagen (SLAG) ur librosa, 95,8 per minut. De glider som mest 0,11 s från en jämn puls, så använd SLAG och inte en fast period.
-export const FORE = 1;          // landet syns innan sången börjar (filmtid = sångtid + FORE). Ingen bok (Sanna 2026-12-13)
+export const FORE = 6;          // introt: titeln i himlen, sedan följer kameran Fia ner innan sången börjar (filmtid = sångtid + FORE). Ingen bok (Sanna 2026-12-13)
 export const SANG = 125.52;
 export const RAD = {
   lasta: 1.78, morotter: 6.49, hoppaUpp: 11.81, vartDetBar: 16.46,

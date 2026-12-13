@@ -13,5 +13,5 @@ byt("k.m.visible = Math.abs(x) < 4.5;", "if (k.flik) k.flik.scale.setScalar(k.va
 byt("m.position.set(0, SIDA + hojd / 2 - 0.02, z);", "m.position.set(0, SIDA + hojd / 2 - 0.02, z); m.visible = k > 0.4;");   // bara den främsta kullen: traktorn mot himlen
 byt("hast.visible = s > 55", "hast.visible = false && s > 55");
 writeFileSync(join(U, 'landet.js'), s); copyFileSync(join(L, 'index.html'), join(U, 'index.html'));
-execFileSync('node', [join(H, '../scener/render.mjs'), U, '64.9'], { stdio: 'inherit' });
-execFileSync('ffmpeg', ['-nostdin', '-loglevel', 'error', '-y', '-i', join(U, 'stills/64.9.jpg'), '-vf', 'scale=1280:720', join(H, 'miniatyr-utan-text.png')]);
+execFileSync('node', [join(H, '../scener/render.mjs'), U, '69.9'], { stdio: 'inherit' });
+execFileSync('ffmpeg', ['-nostdin', '-loglevel', 'error', '-y', '-i', join(U, 'stills/69.9.jpg'), '-vf', 'scale=1280:720', join(H, 'miniatyr-utan-text.png')]);

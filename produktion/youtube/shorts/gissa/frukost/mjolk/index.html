@@ -11,7 +11,7 @@ const { R, F, bild, kontur, fyll } = forbered("mjolk", 640, bilder);
 const vicka = (B, ids, [px, py], grad) => ({ bild: { x: bild.x, y: bild.y, skala: bild.skala, sving: [bild.fil, R.i1024(px, py)] }, liv: { typ: "gunga", del: ids, vridpunkt: R.P(px, py), grad, period: 1.4, sek: 3.6 } });
 // Ett tomt glas först (vatten? saft?); efter frågan fylls det med vit mjölk. Sist vickar glaset lite och tonar bort.
 const v = vicka(bilder.mjolk, ['glas', 'blatt', 'mjolk', 'vit'], [333, 887], 4);
-await visa({
+await visa({ ton: 0.66,
   rost: 2, svar: 'Ett glas mjölk!', saga: 'Mjölken är vit.',
   en: { svar: 'A glass of milk!', saga: 'Nice cold milk!', latText: 'Clink' },   // ?en: engelska repliker i en/ (Shanny, 2026-12-05)
   lat: 'glas-klirr', latText: 'Klirr', fragaFore: 'mjolk', mjuk: true, ...v,

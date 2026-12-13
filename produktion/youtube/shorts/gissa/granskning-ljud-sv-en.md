@@ -97,7 +97,7 @@ YouTube-läget är från `youtube-text.md` och `videos.json`, inte kollat på Yo
 | anka | −17,1 | −17,1 | [publik sedan 23 nov](https://youtube.com/shorts/DWVf65mNejo) |
 | far | −19,9 | −19,9 | [publik sedan 14 nov](https://youtube.com/shorts/aHkkT5b2Qnc) |
 | hund | −19,3 | −19,3 | [publik sedan 29 nov](https://youtube.com/shorts/oi1ZsFkZWaM) |
-| samling | – | – | [publik sedan 1 dec](https://youtube.com/shorts/p1ns4pn4REY) |
+| samling | – | – | [privat sedan 13 dec](https://youtube.com/shorts/p1ns4pn4REY) |
 | bil | −20,0 | −20,0 | [publik sedan 9 nov](https://youtube.com/shorts/pOOlbXsCZkY) |
 | buss | −18,0 | −18,0 | [publik sedan 12 nov](https://youtube.com/shorts/lXoFKfhjlfs) |
 | hink | −20,4 | −20,4 | [publik sedan 19 nov](https://youtube.com/shorts/lceeJH4CFwk) |

@@ -181,7 +181,7 @@ Stående Shorts (`arstider/<ord>/<ord>-staende.mp4`, engelska `-staende-en.mp4`)
 | spade | engelska (Tiny Crayon TV) | https://youtube.com/shorts/cWCcp66g4Eo | 28 nov 2026, 14:00 (schemalagd) |
 | hund | engelska (Tiny Crayon TV) | https://youtube.com/shorts/oi1ZsFkZWaM | 29 nov 2026, 14:00 (schemalagd) |
 | traktor | engelska (Tiny Crayon TV) | https://youtube.com/shorts/6K58IDDpMg8 | 30 nov 2026, 14:00 (schemalagd) |
-| bondgarden-samling | engelska (Tiny Crayon TV) | https://youtube.com/shorts/p1ns4pn4REY | 1 dec 2026, 14:00 (schemalagd) |
+| bondgarden-samling | engelska (Tiny Crayon TV) | https://youtube.com/shorts/p1ns4pn4REY | publik 1–13 dec 2026, privat sedan 13 dec (Sanna: "boring, remove") |
 | groda | svenska (Lilla Kritan) | https://youtube.com/shorts/cWJWSNncp9M | 11 nov 2026 |
 | mus | svenska (Lilla Kritan) | https://youtube.com/shorts/lgdNMSaPBGU | 11 nov 2026 |
 | uggla | svenska (Lilla Kritan) | https://youtube.com/shorts/P0VXRyw8kwg | 11 nov 2026 |

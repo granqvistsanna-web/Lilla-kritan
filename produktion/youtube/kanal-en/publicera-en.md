@@ -94,9 +94,11 @@ Egna uppladdningar på **Tiny Crayon TV**. YouTubes flerspråkiga ljudspår (eng
 | ABC L (uppladdad 13 dec) | klar (4:56) | `miniatyr-strimma-en.png` | `en/youtube.md` | 📅 5 jan 2027 17:00, https://youtu.be/tehd6N_EA0w |
 | ABC O (uppladdad 13 dec) | klar (4:28) | `miniatyr-strimma-en.png` | `en/youtube.md` | 📅 6 jan 2027 09:00, https://youtu.be/iqDshZwK5-k |
 | ABC P (uppladdad 13 dec) | klar (4:37) | `miniatyr-strimma-en.png` | `en/youtube.md` | 📅 6 jan 2027 17:00, https://youtu.be/w9S5L65QA_8 |
-| 072 The Ice in the Book | klar (4:06) | `miniatyr-bok-en.png` | `en/youtube.md` | ✅ 13 dec, https://youtu.be/H9edn__NGUU (7 jan 2027 09:00 är ledig) |
+| 072 The Ice in the Book | klar (4:06) | `miniatyr-bok-en.png` | `en/youtube.md` | ✅ 13 dec, https://youtu.be/H9edn__NGUU (offentlig direkt, Sanna lät den ligga) |
+| 077 Milking the Cow in the Book | klar (4:48), fix 5 | `miniatyr-bok-en.png` | `en/youtube.md` | 📅 7 jan 2027 09:00, https://youtu.be/S4iUBKjCQ2E |
 | 075 The Leopard Feeds the Farm Animals | klar (6:59) | `miniatyr-bok-en.png` | `en/youtube.md` | 📅 7 jan 2027 17:00, https://youtu.be/cj3lYndl1G8 |
 | 076 Visiting the Farm Animals | klar (6:35) | `miniatyr-bok-en.png` | `en/youtube.md` | 📅 8 jan 2027 09:00, https://youtu.be/tujPcbs72QM |
+| ABC N (uppladdad 13 dec) | klar (4:27) | `miniatyr-strimma-en.png` (sjuksköterskan) | `en/youtube.md` | 📅 8 jan 2027 17:00, https://youtu.be/3Oe8Vf9Cvwk |
 
 Bilderböckernas engelska miniatyrer har titeln och YouTube-titeln i `verktyg/miniatyr.html` (*… with the Lamb | Little Animal Stories – … | Tiny Crayon TV*) och längden ur slutfilmen (4 dec kväll); ändras filmen till en annan hel minut, ändra `tid` och rendera om. Kapitlen börjar med kritan vid 0:00 (introt ingår, YouTube kräver minst 10 s per kapitel).
 

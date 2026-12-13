@@ -270,9 +270,27 @@ async function kor(g) {
     const rx = vax.getBBox().width * (g.skugga ?? 0.52);
     skugga = el('ellipse', { rx, ry: rx * 0.16, fill: 'url(#markskugga)', opacity: 0 }); ritning.parentNode.before(skugga);
   }
-  const kantG = kant.lagg(ritning, { andel: 0.025, ton: g.ton, tonUt: g.tonUt }), KANT = kantG.getAttribute('filter');   // ritat i kod; 0,025 (inte 0,01) så att kanten syns på det ljusa papperet i 9:16
+  const kantG = kant.lagg(ritning, { andel: 0.025 }), KANT = kantG.getAttribute('filter');   // ritat i kod; 0,025 (inte 0,01) så att kanten syns på det ljusa papperet i 9:16
+  // ton: 0.66 = en tonad linje längs sakens ytterkant, i sakens egna färger gånger 0,66 (ljusa saker på ljust papper, Sanna 2026-12-13).
+  // Linjen ligger inne i saken, så formen och den vita kanten är som förut; nästan vita punkter (inbakad vit kant) får ingen linje.
+  let tonB, tonA;
+  if (g.ton) {
+    const f = defs.querySelector(KANT.slice(4, -1)), m = f.querySelector('feMerge');
+    m.insertAdjacentHTML('beforebegin', `<feGaussianBlur in="SourceAlpha" stdDeviation="9" result="tb"/>
+      <feComponentTransfer in="tb" result="ty"><feFuncA type="linear" slope="12" intercept="-7.7"/></feComponentTransfer>
+      <feComponentTransfer in="tb" result="ti"><feFuncA type="linear" slope="20" intercept="-18"/></feComponentTransfer>
+      <feComposite in="ty" in2="ti" operator="out" result="band"/>
+      <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -5 -5 -5 0 14.5" result="ejvit"/>
+      <feComposite in="band" in2="ejvit" operator="in" result="band"/>
+      <feColorMatrix in="SourceGraphic" type="saturate" values="1.5" result="tf"/>
+      <feColorMatrix in="tf" values="${g.ton} 0 0 0 0  0 ${g.ton} 0 0 0  0 0 ${g.ton} 0 0  0 0 0 1 0" result="tf"/>
+      <feComposite in="tf" in2="band" operator="in" result="tl"/>
+      <feComponentTransfer in="tl" result="ton"><feFuncA type="linear" slope="0"/></feComponentTransfer>`);
+    m.insertAdjacentHTML('beforeend', '<feMergeNode in="ton"/>');
+    tonB = f.querySelector('feGaussianBlur'); tonA = f.querySelector('[result="ton"] feFuncA');
+  }
   kritaG.innerHTML = `<g><use href="#krita-form" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>
-    <g filter="url(#vax)"><use class="farg" href="#krita-form"/>
+    <g filter="url(#vax)"><use class="farg" href="#krita-form" stroke-width="11" stroke-linejoin="round"/>
     <path d="M-19 -78 Q0 -84 19 -78 L19 -232 Q0 -238 -19 -232 Z" fill="#fff" opacity=".35"/></g></g>`;
   const kritfarg = f => f === FARG.svart ? '#3B3431' : f;
   const MK = {};   // klistermärkets linjeände (ut.spets), för kritan
@@ -506,10 +524,17 @@ async function kor(g) {
     ritning.style.opacity = 1 - del(T.ut, t);
     const k = kritan(t);
     kritaG.style.display = k.syns === false ? 'none' : '';
-    kritaG.querySelector('.farg').setAttribute('fill', kritfarg(k.farg));
+    const kf = kritaG.querySelector('.farg'); kf.setAttribute('fill', kritfarg(k.farg));
+    if (g.mjuk) {   // mycket ljus krita (vit, gräddvit, ljusblå): en tonad kontur, annars syns den inte mot papperet (Sanna 2026-12-13)
+      const f = getComputedStyle(kf).fill, [R, G, B] = f.match(/[\d.]+/g).map(v => f.startsWith('rgb') ? v / 255 : +v), ljus = 0.3 * R + 0.59 * G + 0.11 * B;
+      kf.setAttribute('stroke', `color-mix(in srgb, ${kritfarg(k.farg)} 45%, ${R - B > 0.02 ? '#7A4E28' : '#4A5560'})`); kf.setAttribute('stroke-opacity', del([0.84, 0.9], ljus).toFixed(2));
+      kritaG.querySelector('use').setAttribute('stroke-width', 12 + 9 * del([0.84, 0.9], ljus));   // den vita kanten utanför linjen
+    }
     kritaG.firstChild.setAttribute('transform', `translate(${k.p[0].toFixed(1)} ${k.p[1].toFixed(1)}) rotate(38) scale(${0.8 * (k.sk ?? 1)})`);
     boil(t);
     kant.uppdatera();
+    tonA?.setAttribute('slope', del([T.svar + 0.35, T.svar + 0.6], t).toFixed(3));   // först när bilden täcker teckningen: i kritkornet blir annars hela teckningen mörk
+    if (tonB) { const c = kantG.getScreenCTM(), r = kantG.ownerSVGElement.getBoundingClientRect(); tonB.setAttribute('stdDeviation', (9 * Math.max(r.width, r.height) / 1920 / Math.hypot(c.a, c.b)).toFixed(1)); }   // 9 px i bild
   }
 
   // ljud, i render.mjs format (t, fil från repots rot, vol × 0,4, loop, langd, fade); ss = var i filen den börjar.

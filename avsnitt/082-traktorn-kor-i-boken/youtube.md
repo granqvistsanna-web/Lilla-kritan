@@ -4,7 +4,7 @@ Kanal: **lilla kritan**. Fil: slutfilmen finns inte än (förhandsvisningen stå
 
 **Godkänd av Sanna 2026-12-13.** En musikvideo med Sannas egen sång, utan berättare.
 
-Kapitlen är räknade ur sångens ord (`ORD` i `storyboard/takt.mjs`) + `FORE` (1 s), avrundat nedåt, minst 10 s per kapitel. Får filmen ett intro före sången: flytta alla kapitel utom 0:00. Stäm av mot slutfilmen.
+Kapitlen är räknade ur sångens ord (`ORD` i `storyboard/takt.mjs`) + `FORE` (6 s sedan 2026-12-13, titeln och introt från himlen), avrundat nedåt, minst 10 s per kapitel. Stäm av mot slutfilmen.
 
 Effektlistan (`assets/ljud/effekter/README.md`) anger inget kreditkrav för ljuden i filmen: `plask`, `gnagg-gullig`, `knaper-morot`, `hopp-mjuk` och `fagelkvitter`.
 
@@ -22,13 +22,13 @@ Brum, brum! Kaninen lastar släpet fullt med morötter, stora och små, hoppar u
 En glad traktorsång för de minsta, ungefär 1–3 år. Refrängen är likadan varje gång, så att det är lätt att sjunga med. Sjung brum, brum med traktorn, säg plask i vattenpölen och vinka till hästen!
 
 0:00 Lasta på! Morötter, stora och små
-0:21 Kör, kör, traktorn kör
-0:34 Upp och ner i backarna, och plask i pölen!
-0:53 Brum, brum! Vart är traktorn på väg?
-1:04 Hej, lilla häst! Här får du en morot
-1:15 Hästen äter, och sedan dansar vi
-1:34 Kör, kör, nu följer hästen med
-1:44 Sakta ner, nu är vi hemma!
+0:26 Kör, kör, traktorn kör
+0:39 Upp och ner i backarna, och plask i pölen!
+0:58 Brum, brum! Vart är traktorn på väg?
+1:09 Hej, lilla häst! Här får du en morot
+1:20 Hästen äter, och sedan dansar vi
+1:39 Kör, kör, nu följer hästen med
+1:49 Sakta ner, nu är vi hemma!
 
 Lilla Kritan är tecknade sånger och berättelser i vaxkrita för små barn: en sak i taget och mycket upprepning.
 

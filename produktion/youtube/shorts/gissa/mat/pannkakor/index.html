@@ -20,7 +20,7 @@ const streck = [
   kontur('sylt', 1.4, '#9E1B22', 12),
   fyll('rod', 'sylt', '#D6323A', 1.6),
 ];
-await visa({
+await visa({ ton: 0.66,
   rost: 2, svar: 'Pannkakor!', saga: 'Pannkakorna har sylt.',
   lat: 'mums', latText: 'Mums', fragaFore: 'sylt', bild: { x: bild.x, y: bild.y, skala: bild.skala, sving: [bild.fil, R.i1024(600, 976)] }, mjuk: true, under: ['tallrik', 'hog'],
   liv: { typ: 'gunga', del: streck.map(s => s[0]), vridpunkt: R.P(600, 976), grad: 3, period: 1.4, sek: 3.6 },

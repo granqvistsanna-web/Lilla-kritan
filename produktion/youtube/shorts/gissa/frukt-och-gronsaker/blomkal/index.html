@@ -21,7 +21,7 @@ const streck = [
   ['nerver', linjer([[500, 1020], [425, 900], [445, 790]], [[700, 1020], [775, 900], [755, 790]]), '#4F7A35', 12, 0.7],
   ['ljusnerv', linjer([[480, 1008], [330, 930], [165, 745]], [[600, 1025], [600, 705]], [[720, 1008], [870, 930], [1035, 745]]), '#A9C77C', 11, 0.9],
 ];
-await visa({
+await visa({ ton: 0.66,
   rost: 4, svar: 'En blomkål!', saga: 'Blomkålen har gröna blad.',
   lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'blad', bild, mjuk: true,
   liv: { typ: 'skuttaut', hopp: 5, studs: 45, sek: 3.2 },

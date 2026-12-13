@@ -2,7 +2,7 @@
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-077-en.mp4` (4:48). Miniatyr: `thumbnail/miniatyr-bok-en.png`.
 
-Svenska 077 är fortfarande i granskning (12 dec 2026): den engelska görs ändå (Sanna). Får den svenska en fix ska den engelska få samma fix.
+**Uppladdad 13 dec 2026, schemalagd 7 jan 2027 09:00:** https://youtu.be/S4iUBKjCQ2E (slutrenderad med fix 5, samma som den svenska: mindre blå skål, den grå kattungen hoppar inte).
 
 En bilderbok utan sång (Little Animal Stories, Kritans bok, den uppfällbara boken): Shanny berättar och leoparden, katten, kattungarna och kon svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).
 
@@ -53,5 +53,5 @@ stories for kids, toddler stories, picture book, pop-up book, read aloud, farm, 
 
 - Målgrupp: Yes, it's made for kids
 - Språk: English (US)
-- Synlighet: Public
+- Synlighet: schemalagd 7 jan 2027 09:00
 - Spellistor: All episodes, Little Animal Stories

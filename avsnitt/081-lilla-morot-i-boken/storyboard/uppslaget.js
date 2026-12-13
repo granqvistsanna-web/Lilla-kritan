@@ -73,7 +73,7 @@ export function marken(scen) {
   const gc = jord(256, 256, ['#5A341D', '#6A4026', '#482814']), grop = new THREE.Mesh(uv(new THREE.ShapeGeometry(sk, 24), -1, 2, -1, 1), new THREE.MeshBasicMaterial({ map: tex(gc) })); grop.position.set(hx, H + 0.001, ZF + 0.0015); G.add(grop);
   return { G, klumpar, framme, oppna(k, cam, W, Hp) {   // k 0–1: hålet växer från fröet till hela bilden
       BACKE.visible = k < 0.999; framme.visible = klumpar.visible && k < 0.999; framme.scale.y = klumpar.scale.y; if (k <= 0.02) { OPPNING.value.set(0, 0, 0, 1); return; }
-      const c = new THREE.Vector3(HAL[0][0], MARK + H - 0.1, ZF), q = c.clone().project(cam), px = Hp / 2 / (c.distanceTo(cam.position) * Math.tan(cam.fov * Math.PI / 360)); OPPNING.value.set((q.x + 1) * W / 2, (q.y + 1) * Hp / 2, 0.62 * k ** 1.5 * px, Math.min(6 * Hp / 1080, 0.62 * k ** 1.5 * px * 0.3)); }, grop(o, djup, bredd = hr) { hal.visible = grop.visible = o > 0.01; hal.scale.set(bredd * o ** 0.5, 0.044 * o, 1); grop.scale.set(bredd * o ** 0.5, djup * o, 1); },
+      const c = new THREE.Vector3(HAL[0][0], MARK + H - 0.1 * k, ZF + 0.07 * (1 - k)), q = c.clone().project(cam), px = Hp / 2 / (c.distanceTo(cam.position) * Math.tan(cam.fov * Math.PI / 360)); OPPNING.value.set((q.x + 1) * W / 2, (q.y + 1) * Hp / 2, 0.62 * k ** 1.5 * px, Math.min(6 * Hp / 1080, 0.62 * k ** 1.5 * px * 0.3)); }, grop(o, djup, bredd = hr) { hal.visible = grop.visible = o > 0.01; hal.scale.set(bredd * o ** 0.5, 0.044 * o, 1); grop.scale.set(bredd * o ** 0.5, djup * o, 1); },
     fall: e => { const a = Math.PI / 2 * e, s = Math.max(0.004, Math.sin(a)); G.visible = e > 0.001; G.matrix.set(1, 0, 0, 0, 0, s, 0, MARK, 0, Math.cos(a), 1, 0, 0, 0, 0, 1); G.matrixWorldNeedsUpdate = true; } };
 }
 
@@ -110,9 +110,9 @@ export async function byggUppslaget(scen) {
   const { kort, platt, pa, KSKUGGA } = kortmotor(scen, insida, { kskugga: ['28,52,18', 0.55, 0.26], paSkuggsida: true, mjuk: true });
   const BAK = [kort(bredare(KULLE_BAK, 5.2 * BOK), 2.15 / 5.2, 0, -0.6), kort(bredare(KULLE_FRAM, 6.2 * BOK), 1.95 / 6.2, 0.05, -0.47)]; for (const k of BAK) k.m.receiveShadow = false; BAK[0].lyft = 0.21; BAK[1].lyft = 0.235;   // kullarna följer med upp när marken är hög, så att båda syns bakom krönet (Sanna 2026-12-13)
   const HC = duk(2800, 1600); kritYta(HC.getContext('2d'), 2800, 1600, '#16ADF6', '#3DBBF8', '#109FE8', 0.12);
-  const HIMLEN = pa(tex(HC), 4, 0, 1.6, 0.004, 7);   // himlen går långt utanför bild
+  const HIMLEN = pa(tex(HC), 5.4, 0, 2.2, 0.004, 9);   // himlen går långt utanför bild
   const SOLBILD = await bild(P + 'sol-bok.png'), solMin = o => trim(solAnsikte(SOLBILD, 512, 512, 1.37, o)), SOLEN = pa(tex(solMin()), 0.5, 0.98, 1.13);   // till höger: mitten är fri för kritans moln
-  const MOLNEN = [[MOLN2, 0.15, -1.05, 1.15], [MOLN3, 0.12, -0.78, 1.32]].map(([m, h, x, y], i) => ({ m: pa(m, h, x, y, 0.016 + 0.006 * i), x, i }));
+  const MOLNEN = [[MOLN2, 0.15, -1.05, 1.15], [MOLN3, 0.12, -0.78, 1.32], [MOLN2, 0.2, 0.95, 1.62], [MOLN3, 0.17, -0.55, 1.72], [MOLN2, 0.17, -1.2, 2.2], [MOLN3, 0.15, 1.35, 2.35]].map(([m, h, x, y], i) => ({ m: pa(m, h, x, y, 0.016 + 0.006 * i), x, i }));
   const TV2 = tex(kortStam(TV2H.image, 620, 260));
   const BLOM = { vit: tex(trim((await lad('/assets/bakgrunder/vagen-saker/blomma-vit.png')).image)) };
   const TUVA = [0, 1, 2, 3].map(grastuva);
@@ -122,7 +122,9 @@ export async function byggUppslaget(scen) {
   platt(tex(mark('#7CCB4E', '#A2DE72', '#5DB040')), 2.26 * BOK, 0, 0, 1.5 * BOK, SIDA + 0.0004);
   const X = HAL[0][0];
   const M = MORY, VY = {   // [kamerans plats, målet, fov]. Marken är 2,88 bred
-    start: () => [v3(0.08, 0.95, 2.12), v3(0.08, 0.68, -0.1), 30],      // hela landskapet, filmens första bild
+    titel: () => [v3(0.1, HIMMELSY + 0.02, 1.62), v3(0.1, HIMMELSY, 0), 30],
+    luft: () => [v3(X + 0.16, HIMMELSY - 0.16, 1.2), v3(X, HIMMELSY - 0.1, 0.12), 36],     // moroten i luften
+    ut: () => [v3(0.04, 0.86, 2.02), v3(0.07, 0.7, -0.1), 31],
     hel: () => [v3(0.08, 0.78, 1.62), v3(0.08, 0.6, -0.1), 30],
     grav: () => [v3(0.16, 0.66, 1.1), v3(0.21, 0.5, 0), 30],
     fro: () => [v3(0.34, 0.63, 0.92), v3(0.25, 0.515, 0), 29],
@@ -130,17 +132,22 @@ export async function byggUppslaget(scen) {
     vatt: () => [v3(0.12, 0.65, 1.06), v3(0.19, 0.5, 0), 29],
     refr: () => [v3(X - 0.08, 0.65, 1.18), v3(X - 0.02, 0.53, 0), 27],        // refrängens bild: kaninen och blasten
     refrN: () => [v3(X + 0.14, 0.62, 0.98), v3(X + 0.01, 0.555, 0), 27],      // närmare, från andra hållet (Sanna 2026-12-13: "closer crop")
-    refrV: () => [v3(X - 0.2, 0.6, 1.08), v3(X - 0.02, 0.54, 0), 27],
+    refrV: () => [v3(X - 0.2, 0.6, 1.06), v3(X - 0.02, 0.528, 0), 27],
+    jord: () => [v3(X, 0.72, 0.33), v3(X, 0.4, 0.07), 14],      // rakt ner på jorden: bara landet i bild
+    rotN: () => [v3(X, 0.335, 0.46), v3(X, 0.305, 0), 25],                    // fröet i stor närbild, där dyket landar
+    blad: () => [v3(X - 0.12, 0.6, 0.98), v3(X - 0.15, 0.51, 0), 28],         // de gröna bladen, nära
     rot: () => [v3(X, 0.35, 0.82), v3(X, 0.285, 0), 25],               // under jorden, nära
     sol: () => [v3(0.2, 0.71, 1.3), v3(0.2, 0.83, -0.3), 28.5],
     regn: () => [v3(0.12, 0.72, 1.36), v3(0.1, 0.65, -0.05), 30.5],
     sitt: () => [v3(0.1, 0.62, 0.98), v3(0.15, 0.51, 0), 29],
     dra: () => [v3(X - 0.04, 0.65, 1.06), v3(X, 0.52, 0), 27.5],
-    visa: () => [v3(X - 0.16, 0.62, 1.12), v3(X, 0.53, -0.05), 29],
+    draN: () => [v3(X + 0.12, 0.62, 0.9), v3(X, 0.53, 0), 27.5],           // närmare när det räknas en, två, tre
+    visa: () => [v3(X - 0.16, 0.6, 1.08), v3(X, 0.51, -0.05), 28.5],
     nara: () => [v3(X + 0.1, 0.6, 0.84), v3(X + 0.02, 0.545, -0.08), 29],
     mums: () => [v3(X + 0.2, 0.6, 1.0), v3(X + 0.01, 0.53, -0.08), 29],
     tugg: () => [v3(X - 0.02, 0.62, 0.74), v3(X, 0.565, -0.08), 29],
-    dans: () => [v3(0.02, 0.7, 1.25), v3(0.08, 0.53, -0.05), 30],
+    dans: () => [v3(0.02, 0.69, 1.2), v3(0.08, 0.5, -0.05), 30],
+    dansV: () => [v3(-0.16, 0.62, 1.0), v3(0.08, 0.495, -0.05), 30],          // lägre och från vänster
     vink: () => [v3(0.12, 0.62, 0.98), v3(0.08, 0.535, -0.05), 29],
     mor: () => [v3(0, M + 0.28, 1.4), v3(0, M + 0.2, 0), 30],                // de dansande morötterna
     morN: () => [v3(0.22, M + 0.28, 1.36), v3(0, M + 0.235, 0), 30],
@@ -152,9 +159,9 @@ export async function byggUppslaget(scen) {
 
 // de dansande morötterna på ren bakgrund (Sanna 2026-12-13: "a scene with just dancing carrots on clean bg"): en egen liten scen högt ovanför boken.
 // Morötterna har inget ansikte, samma som moroten i landet. MORY = golvets höjd
-export const MORY = 50;
+export const MORY = 50, HIMMELSY = 1.98;   // HIMMELSY: titelns och den flygande morotens höjd
 const KRONOR = [0.37, 0.39, 0.39];   // var bladen möter roten i bilderna, uppifrån
-export async function morotscen(scen, farger = [['#FFC93A', '#FFDA6B', '#F5B823'], ['#FF9CB4', '#FFB6C8', '#F585A0']]) {   // gult i refrängen, rosa när de kommer tillbaka
+export async function morotscen(scen, farger = [['#FFC93A', '#FFDA6B', '#F5B823'], ['#FF9CB4', '#FFB6C8', '#F585A0'], ['#6CC8F5', '#8FD8FA', '#52B6E8']]) {   // gult i refrängen, rosa i mellanspelet, blått i slutet
   const G = new THREE.Group(); G.name = 'morotscen'; G.position.y = MORY; scen.add(G);
   const b = new THREE.Mesh(new THREE.PlaneGeometry(6, 3.4), new THREE.MeshBasicMaterial()); const BOTTEN = farger.map(f => tex(jord(2400, 1360, f))); b.material.map = BOTTEN[0]; b.position.set(0, 0.2, -0.7); G.add(b);
   const sc = duk(256, 128), q = sc.getContext('2d'), g = q.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(150,84,8,.5)'); g.addColorStop(0.5, 'rgba(150,84,8,.22)'); g.addColorStop(1, 'rgba(150,84,8,0)'); q.scale(2, 1); q.fillStyle = g; q.fillRect(0, 0, 128, 128);
@@ -164,7 +171,7 @@ export async function morotscen(scen, farger = [['#FFC93A', '#FFDA6B', '#F5B823'
     g.translate(0, over ? (yk - (y0 + y1) / 2) * k : (i.height - (y0 + y1) / 2) * k, 0); const t = tex(c); return new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, alphaTest: 0.5, alphaToCoverage: true })); };   // bladen vrids kring kronan, roten kring spetsen
   return { G, farg: i => { b.material.map = BOTTEN[i]; }, lista: [[0, 0.35, 0], [1, 0.39, 0.03], [2, 0.45, 0.07], [0, 0.39, 0.03], [1, 0.35, 0]].map(([n, h, z], i) => { const im = bilder[n], yk = Math.round(im.height * KRONOR[n]), k = h / im.height;
     const m = new THREE.Group(), kropp = bit(im, yk - 4, im.height, h, false), blad = bit(im, 0, yk + 22, h, true, yk); blad.position.set(0, (im.height - yk) * k, -0.003); m.add(kropp, blad); const x = (i - 2) * 0.235; m.position.set(x, 0, z); G.add(m);
-    const s = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.07), SK); s.rotation.x = -Math.PI / 2; s.position.set(x, 0.001, z + 0.002); G.add(s); return { m, blad, s, x, i }; }) };
+    const s = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.07), SK); s.rotation.x = -Math.PI / 2; s.position.set(x, 0.001, z + 0.002); G.add(s); return { m, blad, s, x, i, h }; }) };
 }
 
 // solens ansikte (062 scener/boken/boken.js SOL_C, skivans r ca 250 px; k skalar till en annan skiva): ögon med glans, rosiga kinder, leende.
