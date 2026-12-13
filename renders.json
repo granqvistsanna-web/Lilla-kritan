@@ -1,5 +1,5 @@
 {
- "at": 1797186833,
+ "at": 1797186840,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -102,7 +102,8 @@
   {
    "text": "avsnitt/069-raven-och-applena-i-boken",
    "vad": "sätter ihop",
-   "koad": 1797184780
+   "koad": 1797184780,
+   "start": 1797186840
   },
   {
    "text": "okänt jobb",
