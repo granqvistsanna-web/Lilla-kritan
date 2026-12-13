@@ -33,9 +33,9 @@ i=0; for d in "${DELAR[@]}"; do
     kort) ffmpeg -loglevel error -y "${ss[@]}" -i "$B" -af "$F" $AU $T/$n.wav ;;   # kortets eget ljud, orört som i Mix 5
     *)
       K="$B"; [ $typ = djur ] && case $f in *mottagningen) ;; *) K=$f-effekter.wav ;; esac   # 049: bädden ligger bara i filmens ljud
-      if [ $typ = bok ]; then   # bokens intromusik (musik.sh), men inte slutmusiken: den läggs 60 s efter scenens slut och klipps bort
+      if [ $typ = bok ]; then   # bokens intromusik (musik.sh). Slutmusiken bara i en bok som spelas hel (inget slut, mix 9:s sista), annars läggs den 60 s efter scenens slut och klipps bort
         ffmpeg -loglevel error -y -i $f-effekter.wav -af "$F,volume=6dB" -c:a pcm_f32le $T/$n-b.wav
-        K=$T/$n-m.wav; bash $R/produktion/three-rum/popupbok/musik.sh $T/$n-b.wav $(awk "BEGIN{print $VL+60}") $K; rm $T/$n-b.wav
+        K=$T/$n-m.wav; bash $R/produktion/three-rum/popupbok/musik.sh $T/$n-b.wav $(awk "BEGIN{print $VL${slut:++60}}") $K; rm $T/$n-b.wav
       fi
       af=$F; [ -n "$aslut" ] && af="$af,atrim=0:$aslut,afade=t=out:st=$(awk "BEGIN{print $aslut-$ton}"):d=$ton"
       [ $i -gt 0 ] && af="$af,afade=t=in:d=0.1"

@@ -2,7 +2,7 @@
 
 **Önskemål (Sanna 13/12):** en ny bondgårdsmix, kanske också med vårvideor, Gissa teckningen och pussel. Allt nedan är Claudes förslag tills Sanna har sagt ja.
 
-Motorn är `scenmix.sh` (som Mix 6–8): ett intro, en kritövergång i varje skarv, prenumerera-kortet sist. Ca 39 min.
+Motorn är `scenmix.sh` (som Mix 6–8): ett intro, en kritövergång i varje skarv, prenumerera-kortet sist. Ca 44 min.
 
 ## Ordning
 
@@ -10,36 +10,41 @@ Leoparden är med i fyra böcker, så det ligger alltid något annat emellan. De
 
 | # | Del | Ca | Läge 13/12 |
 |---|---|---|---|
-| 1 | Intro | 0:09 | görs |
-| 2 | Leoparden matar djuren i boken (075) | 6:10 | godkänd (fix 21), slutfilmen saknas |
+| 1 | Intro | 0:09 | gjort 13/12 (`mix-9/intro/`, "Bondgården", grön), väntar på Sanna |
+| 2 | Leoparden matar djuren i boken (075) | 6:10 | godkänd (fix 21), slutrenderas i molnet 13/12 |
 | 3 | Gissa: grisen | 0:23 | klar |
 | 4 | Musen och moroten i boken (068) | 4:45 | klar, premiär 14 dec, inte med i någon mix än |
 | 5 | Gissa: blomman | 0:20 | klar (med i Mix 7) |
-| 6 | Leoparden hälsar på djuren i boken (076) | 5:25 | slutrenderad, väntar på Sannas granskning |
+| 6 | Leoparden hälsar på djuren i boken (076) | 5:25 | klar, godkänd av Sanna 13/12 |
 | 7 | Pussel 1: fåret, hönan (från 075, Sanna 13/12), kycklingen | ca 1:50 | `pussel-mix-9`, 5 bitar, rösterna klara |
 | 8 | Gröna sången (014 v2), hela | 3:33 | klar (med i Mix 8) |
 | 9 | Gissa: hästen | 0:20 | klar |
-| 10 | Leoparden mjölkar kon i boken (077) | 4:10 | slutrenderad, väntar på Sannas granskning |
-| 11 | Gissa: ankungen | 0:26 | klar (med i ABC-mixen A–D) |
-| 12 | Våren i boken (065) | 4:44 | klar (med i Mix 7) |
-| 13 | Pussel 2, svårare: fågelskrämman, röda ladan (*"En röd lada!"*, Sanna 13/12), traktorn | ca 2:15 | `pussel-mix-9b`, 7–9 bitar, rösterna klara |
-| 14 | Gissa: fågeln | ca 0:20 | väntar på Sannas granskning, mixläget ska renderas |
-| 15 | Leoparden odlar morötter i boken (080), med hej då | 3:55 | 16 punkter feedback från Sanna 13/12 på förhandsvisning 1 rättas i en egen session, sedan ny slutrendering |
-| 16 | Prenumerera | 0:07 | klar |
+| 10 | Leoparden mjölkar kon i boken (077) | 4:10 | klar, godkänd av Sanna 13/12 |
+| 11 | Lilla morot (081), sången, hel | 1:16 | ny musikvideo i boken, egen session (Sanna 13/12: *"and one morot sång"*), stillbilderna väntar på Sanna |
+| 12 | Gissa: ankan | 0:21 | klar, flyttad hit (Sanna 13/12). Ankungen byttes 13/12: den är gjord för ABC och säger *"Ankungen börjar på A!"* |
+| 13 | Våren i boken (065) | 4:44 | klar (med i Mix 7) |
+| 14 | Gissa: kon | 0:24 | klar, tillagd mellan böckerna (Sanna 13/12: *"Yes, add kon"*) |
+| 15 | Räven och äpplena i boken (069) | 3:55 | (Sanna 13/12: *"also räven plockar äpple"*) förhandsvisningen från 30/11–1/12 väntar på Sanna, slutrendering saknas. Höst, inte vår |
+| 16 | Pussel 2, svårare: fågelskrämman, röda ladan (*"En röd lada!"*, Sanna 13/12), traktorn | ca 2:15 | `pussel-mix-9b`, 7–9 bitar, rösterna klara |
+| 17 | Gissa: fågeln | ca 0:20 | väntar på Sannas granskning, mixläget ska renderas |
+| 18 | Leoparden odlar morötter i boken (080), med hej då | 3:55 | 16 punkter feedback från Sanna 13/12 på förhandsvisning 1 rättas i en egen session, sedan ny slutrendering |
+| 19 | Prenumerera | 0:07 | klar |
 
 Utan: 079 (pausad), Gissa från Skogen (bi, groda, mus; Sanna valde bort dem i Mix 3, 5 och 6) och Borsta, borsta bondgården (031; kan läggas till, 2:30).
 
 ## Skarvarna
 
-- Böckerna tas från scenerna: boken öppnas i alla, men stängningen och hej då till figuren klipps bort i alla utom den sista (080). Klipptiderna mäts i bygget.
+- Böckerna tas från scenerna: boken öppnas i alla, men stängningen och "Vi ses snart!" klipps bort i alla utom den sista (080). I 075, 076 och 077 klipps också "Och hej då, leoparden" bort, eftersom leoparden kommer tillbaka. Musen (065, 068) och räven (069) får sitt hej då, som i mix 6 och 7. Klipptiderna står i `mix-9/delar.sh`.
 - Gröna sången klipps aldrig.
+- Slutbygget: Lilla morot (081) slutar med en svart kritiris som krockar med nästa kritövergång. Rendera 081 utan irisen till mixen (sången hel).
 - b-övergången in i böckerna, c in i pusslen, a i resten. Färgen hör till nästa del, aldrig samma två gånger i rad.
 - Pussel 1 och 2 görs i samma tempo som `pussel-mix-6` (0,75, inget "Där!" eller "Den passar!"). Fåret och hönan är gjorda för ABC-mixen: bokstavsklistermärket och bokstavsrepliken tas bort.
 
 ## Namn (förslag)
 
-- Introt och miniatyren: **"Bondgården"**, grön strimma, leoparden i halmhatten som hjälte.
-- YouTube: `Bondgården för barn 🐮 Barnprogram på svenska med djuren, pussel och sång | Lilla Kritan`
+- Miniatyren och YouTube: **"Mix på bondgården"** (Sanna 13/12), grön strimma, leoparden i halmhatten som hjälte (`mix-9/thumbnail/`). **Godkänd av Sanna 13/12.** 44 min ur utkastet (44:05), mät om i slutbygget.
+- Introt: "Bondgården" (mix-9/intro/).
+- YouTube: `Mix på bondgården 🐮 Barnprogram på svenska med djuren, pussel och sång | Lilla Kritan`
 
 ## Att bestämma (Sanna)
 
@@ -49,8 +54,8 @@ Utan: 079 (pausad), Gissa från Skogen (bi, groda, mus; Sanna valde bort dem i M
 
 ## Steg
 
-1. Sanna granskar 076, 077 och Gissa fågeln.
-2. Slutrendera 075 och 080 i molnet.
+1. Sanna granskar 069, 081 och Gissa fågeln.
+2. Slutrendera 069, 075, 080 och 081 i molnet.
 3. Pussel 1. Pussel 2 när Malins repliker är inspelade.
-4. Introt, `mix-9/delar.sh`, utkast, QA, miniatyr och `youtube.md`.
-5. Ladda upp efter att 075, 076, 077 och 080 har haft premiär som egna videor (som Mix 8).
+4. ~~Introt, `mix-9/delar.sh`~~ (13/12), utkast 1 med förhandsvisningar ur `mix-9/kallor/`, sedan QA, miniatyr och `youtube.md`. Slutbygget tar scenerna i `avsnitt/`, inte `kallor/`.
+5. Ladda upp efter att 069, 075, 076, 077, 080 och 081 har haft premiär som egna videor (som Mix 8).
