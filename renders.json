@@ -1,5 +1,5 @@
 {
- "at": 1797188199,
+ "at": 1797188230,
  "jobb": [
   {
    "text": "avsnitt/057-katten-tvattar-handerna/film/avsnitt-057-de.mp4",
@@ -15,14 +15,6 @@
    "koad": 1797185067,
    "start": 1797187713,
    "slut": 1797188126,
-   "kod": 0
-  },
-  {
-   "text": "produktion/three-rum/render.mjs --de",
-   "vad": "kontroll",
-   "koad": 1797185629,
-   "start": 1797185719,
-   "slut": 1797187650,
    "kod": 0
   },
   {
@@ -156,7 +148,9 @@
    "text": "produktion/youtube/shorts/gissa/arstider/glass",
    "vad": "render",
    "koad": 1797188197,
-   "start": 1797188197
+   "start": 1797188197,
+   "slut": 1797188230,
+   "kod": 0
   }
  ]
 }
