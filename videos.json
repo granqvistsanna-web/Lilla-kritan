@@ -15583,5 +15583,13 @@
   "file": "produktion/youtube/shorts/gissa/bondgarden/gris/gris-staende.mp4",
   "status": "granska",
   "name": "Gissa teckningen: gris"
+ },
+ "gissa-far": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-far-1213-1623.mp4",
+  "duration": 21.7,
+  "rendered": "2026-12-13 16:24 (Nytt ljud 13/12. På YouTube: publik sedan 14 nov, med det gamla ljudet. Den här filmen är inte uppladdad.)",
+  "file": "produktion/youtube/shorts/gissa/bondgarden/far/far-staende.mp4",
+  "status": "granska",
+  "name": "Gissa teckningen: far"
  }
 }
