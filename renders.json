@@ -1,5 +1,5 @@
 {
- "at": 1797192929,
+ "at": 1797192988,
  "jobb": [
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
@@ -15,14 +15,6 @@
    "koad": 1797189665,
    "start": 1797190585,
    "slut": 1797191309,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
-   "vad": "render",
-   "koad": 1797189706,
-   "start": 1797190775,
-   "slut": 1797191301,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "kort bit",
    "koad": 1797192858,
-   "start": 1797192858
+   "start": 1797192858,
+   "slut": 1797192987,
+   "kod": 0
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
