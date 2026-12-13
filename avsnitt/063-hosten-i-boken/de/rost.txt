@@ -1,0 +1,63 @@
+01-titta-en-bok  [warm] Schau mal! Ein Buch!
+02-host-i-boken  [happy] Oh! Im Buch ist Herbst!
+03-titta-tradet  [curious] Da steht ein großer Baum.
+04-kritan-ritar  [warm] Da kommt der Malstift!
+05-vad-blir-det  [curious] Hm… was wird das wohl?
+06-oj-ett-lov  [happy] Oh! Ein Blatt!
+07-sa-manga-lov  [warm] So viele Blätter!
+08-roda-och-gula  [warm] Im Herbst werden die Blätter rot und gelb.
+09-faller-ner  [warm] Und dann fallen sie runter… ganz langsam.
+10-hej-raven  [happy] Hallo, kleiner Fuchs!
+11-nu-ar-det-host  [warm] Na, magst du den Herbst?
+12-nu-blaser-det  [surprised] Hui! Ist das ein Wind!
+13-brr-fryser  [shivers] Brrr! So kalt!
+14-vad-gor-vi-nu  [curious] Hm… was machen wir denn da?
+15-kritan-ritar-varmt  [warm] Schau mal, der Malstift malt was Warmes!
+16-vad-blir-det-2  [curious] Na, weißt du es schon?
+17-en-halsduk-varsagod  [happy] Ein Schal! Bitte schön, kleiner Fuchs.
+18-tack-kritan  [happy] Danke, lieber Malstift!
+19-tar-pa-halsduken  [warm] Und jetzt um den Hals… so!
+20-mjuk-och-varm  [curious] Ist der weich und warm?
+21-kall-och-varm  [happy sigh] Mmm… schön kuschelig!
+22-en-lovhog  [warm] Oh, so ein großer Blätterhaufen!
+23-hoppa-i-loven  [cheerful] Willst du reinhüpfen?
+24-bra-ide  [happy] Au ja! Gute Idee!
+25-hopp  [playful] Hüpf!
+26-en-gang-till  [warm] Und noch mal… hüpf!
+27-lov-pa-huvudet  [chuckles] Haha! Blätter auf dem Kopf!
+28-vad-mer-finns  [curious] Was gibt's denn noch im Herbst?
+29-ser-du-lov  [curious] Siehst du die Blätter da unten?
+30-ett-rott-lov  [warm] Ein rotes Blatt.
+31-ett-gult-lov  [warm] Ein gelbes Blatt.
+32-ett-brunt-lov  [warm] Und ein braunes Blatt.
+33-ser-du-ekollonen  [curious] Wo sind denn die Eicheln?
+34-vi-raknar  [warm] Da sind sie! Eins… zwei… drei!
+36-luktar-skog  [happy sigh] Mmm… die riechen nach Wald.
+37-ekorren-samlar  [warm] Wer mag denn Eicheln?
+38-hej-ekorren  [happy] Schau mal, ein Eichhörnchen! Hallo!
+39-vad-vaxer-dar  [curious] Was wächst denn da drüben?
+40-en-svamp  [happy] Ein Pilz! Rot mit weißen Punkten.
+41-giftig  [warm] Der ist giftig. Den essen wir nicht.
+42-titta-pa-den  [warm] Nur anschauen!
+50-droppe-pa-nosen  [surprised] Huch! Ein Tropfen auf der Nase!
+51-nu-regnar-det  [warm] Es regnet! Tropf, tropf, tropf.
+52-tycker-du-om-regn  [curious] Magst du Regen?
+53-tassarna-blota  [warm] Oje! Nasse Pfoten!
+54-kritan-ritar-gult  [curious] Schau mal, der Malstift malt was Gelbes!
+55-gula-stovlar  [happy] Gelbe Gummistiefel! Bitte schön, kleiner Fuchs.
+56-en-stovel-pa  [warm] Ein Stiefel… und noch einer. Passt!
+57-en-vattenpol  [happy] Oh, eine Pfütze!
+58-hoppa-i-vattenpolen  [cheerful] Willst du reinhüpfen?
+59-hopp-plask  [playful] Und noch mal… hüpf… platsch!
+60-vad-det-skvatter  [chuckles] Haha! Wie das spritzt!
+61-nu-slutar-regnet  [warm] Der Regen hört auf. Schau mal, die Sonne!
+63-hopp-plask-1  [playful] Hüpf… platsch!
+64-rolig-hostdag  [happy] War das ein schöner Herbsttag!
+65-sova-i-lovhogen  [curious] Na, kleiner Fuchs, bist du müde?
+66-later-mysigt  [warm] Dann ab in die Blätter!
+67-da-sager-vi-hejda  [warm] Jetzt sagen wir Tschüss.
+68-hejda-ekorren  [happy] Tschüss, Eichhörnchen!
+69-hejda-loven  [warm] Tschüss, ihr Blätter!
+70-hejda-svampen  [playful] Tschüss, kleiner Pilz!
+71-hejda-vattenpolen  [happy] Tschüss, Pfütze!
+72-och-hejda-raven  [warm] Tschüss, kleiner Fuchs! Bis bald!

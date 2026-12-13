@@ -8,6 +8,7 @@ cd "$(dirname "$0")/.."
 # --en: engelska versionen (som 055): eget intro "Little Animal Stories!" med björnen (intro-en-bjornen-bulle), badet-en och sist
 # prenumerera-kortet på engelska (prenumerera-en; den svenska filmen har inget kort och är orörd) → film/avsnitt-023-en.mp4 (2026-12-04)
 X=""; I=intro; [ "$1" = --en ] && X=-en && I=intro-en-bjornen-bulle && shift
+[ "$1" = --de ] && X=-de && I=intro-de-bjornen-bulle && shift   # tyska: Kleine Tiergeschichten! (2026-12-13)
 UT=${1:-film/avsnitt-023$X.mp4}   # annan utfil för förhandsvisningen
 INTRO=../../produktion/youtube/bilderbok-intro
 PREN=../../produktion/youtube/prenumerera

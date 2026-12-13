@@ -119,4 +119,4 @@ Whisper hörde fel på *zur Kuh* och *Eimer* i 077: lyssna extra på dem.
 
 ## Ord som Mama säger fel (mätt, förslag 2026-12-13)
 
-Byt ordet i stället för att ta om: *Blaubeeren* och *blitzblank* får fel betoning (fyra av fyra tagningar), *in den Schnee!* sist i ett utrop låter "Schnie". Räkning i takt med en rörelse skrivs *Eins… zwei… drei!*, annars kommer talen för tätt.
+Byt ordet i stället för att ta om: *Blaubeeren* och *blitzblank* får fel betoning (fyra av fyra tagningar), *in den Schnee!* sist i ett utrop låter "Schnie". *Verstecken* (*Versteckst du …?*) får fel betoning i sju av sju tagningar: *Wo sind denn deine Pfoten?* i stället (023). Räkning i takt med en rörelse skrivs *Eins… zwei… drei!*, annars kommer talen för tätt.

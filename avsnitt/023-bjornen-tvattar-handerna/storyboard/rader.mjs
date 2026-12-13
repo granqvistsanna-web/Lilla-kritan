@@ -8,8 +8,10 @@
 // längderna ur ../rost-langder.txt. Mät om dem om tagningen byts. Pauserna är manusets.
 export const UPPSKATTAD = false;
 // EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
-export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : [
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const EN = DE || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const X = DE ? '-de' : EN ? '-en' : '';   // DE: tyska versionen (Mama, rostdata-de.mjs, 2026-12-13), samma rytm som den engelska med egna ordtider
+export const ROST = EN ? (await import(`./rostdata${X}.mjs`)).ROST : [
   ['01-kritan-ritar', 1.52, 'Kritan ritar …'],
   ['02-vad-blir-det', 1.79, 'Hm … vad blir det nu?'],
   ['03-bjorn', 1.96, 'Oj! En björn!'],
@@ -51,7 +53,9 @@ export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : [
 //   dropp      blöta tassar (rad 18c): när dropparna landar (s in i raden); de två sista på "Dropp, dropp." / "Drip, drip." (26b, 0,8 s in)
 //   paus7      pausen mellan 12 och 13 i rad 7: på svenska säger barnet tack ("Ska vi säga tack?"); på engelska säger Shanny
 //              "Thank you, crayon!" själv, så pausen är bara en kort reaktion före "Let's wash!"
-export const ORD = EN
+export const ORD = DE
+  ? { ren: { 17: 2.92, 18: 2.96, 22: 2.70 }, rub: { 17: 1.74, 18: 1.76 }, dropp: [0.25, 0.7, 1.2, 1.8, 2.4, 0.8 + 2.27, 0.8 + 2.83], paus7: 1.2, klapp: [0.48, 1.00, 1.46] }   // klapp = klappen på "Klatsch" (repliken 0,3 s in). Mama, mätt med fonemen i qa-uttal.py 2026-12-13; rub = första "Rubbel"
+  : EN
   ? { ren: { 17: 3.27, 18: 3.18, 22: 2.79 }, dropp: [0.25, 0.7, 1.2, 1.8, 2.4, 0.8 + 2.29, 0.8 + 2.78], paus7: 1.2 }
   : { ren: { 17: 4.32, 18: 4.62, 22: 2.19 }, dropp: [0.25, 0.7, 1.3, 2.0, 2.9, 4.1, 5.05], paus7: 2.5 };
 export const TASSDROPP = ORD.dropp;
@@ -97,9 +101,9 @@ export const RADER = [
     bild: 'En gång till: tvålen glider upp och landar. **Leken (den hala tvålen)**', ljudtext: '`plopp`, långt fniss (⚠)', ansikte: 'fnissig' },
   { id: '10', d: 0.3 + L(16) + 1.5, plats: 'Samma', malin: [[16, 0.3]], ljud: [BRUM('förtjust', 0.5 + L(16))],
     bild: 'Björnen håller tvålen mellan tassarna (klappen framför magen). **Shorten börjar här**', ljudtext: 'förtjust brum (⚠)', ansikte: 'glad' },
-  { id: '11', d: 0.8 + L(17) + 1.2, plats: 'Handfatet, närbild tassarna', malin: [[17, 0.8]], ljud: [['skrubb/skrubb-1', 2.8], ['glimt/glimt-1', 0.8 + REN[17], 4.8]],
+  { id: '11', d: 0.8 + L(17) + 1.2, plats: 'Handfatet, närbild tassarna', malin: [[17, 0.8]], ljud: [['skrubb/skrubb-1', 0.8 + (ORD.rub?.[17] ?? 2.0)], ['glimt/glimt-1', 0.8 + REN[17], 4.8]],
     bild: 'Skumtussen snurrar mellan tassarna och växer. Kladdet på vänstra tassen bleknar och är borta på *"ren!"*', ljudtext: '`skrubb`, `glimt` på "ren"', ansikte: 'glad' },
-  { id: '12', d: 0.7 + L(18) + 1.5, plats: 'Samma', malin: [[18, 0.7]], ljud: [['skrubb/skrubb-2', 2.6], ['glimt/glimt-2', 0.7 + REN[18], 2.7], FNISS(0.9 + L(18))],
+  { id: '12', d: 0.7 + L(18) + 1.5, plats: 'Samma', malin: [[18, 0.7]], ljud: [['skrubb/skrubb-2', 0.7 + (ORD.rub?.[18] ?? 1.9)], ['glimt/glimt-2', 0.7 + REN[18], 2.7], FNISS(0.9 + L(18))],
     bild: 'Samma på andra tassen (den vänstra redan ren)', ljudtext: '`skrubb`, `glimt`, fniss (⚠)', ansikte: 'fnissig' },
   { id: '13', d: 0.3 + L(19) + 1.6, plats: 'Badrummet, halvbild', malin: [[19, 0.3]], ljud: [BRUM('nyfiken', 0.5 + L(19))],
     bild: 'Rena tassar, men en gul klick är kvar på nosen. Björnen tittar på tassarna, sedan åt vänster och höger (ögonen, huvudet vänds inte)', ljudtext: 'frågande brum (⚠)', ansikte: 'nyfiken' },
@@ -113,7 +117,7 @@ export const RADER = [
     bild: 'Kritan ritar tre bubblor som flyger långsamt upp och spricker mjukt, en i taget', ljudtext: '`pop` × 3, fniss (⚠)', ansikte: 'förvånad → jätteglad' },
   { id: '18a', d: 0.3 + L(24) + 4.0, plats: 'Samma', malin: [[24, 0.3]],
     bild: 'Alldeles rena tassar, björnen visar dem. Efter frågan: paus 4 s', ljudtext: 'tyst i pausen', ansikte: 'stolt' },
-  { id: '18b', d: Math.max(2.0, L(25)) + 1.4, plats: 'Samma', malin: [[25, 0.0]], ljud: [['tass-klapp-tre/tass-klapp-tre-1', 0.1], FNISS(2.1)],
+  { id: '18b', d: Math.max(2.0, L(25)) + 1.4, plats: 'Samma', malin: [[25, DE ? 0.3 : 0.0]], ljud: [['tass-klapp-tre/tass-klapp-tre-1', 0.1], FNISS(2.1)],
     bild: 'Björnen klappar tre lugna klapp (riggens klapp), ett kritstreck-gnistrande per klapp. **Leken (klappa händerna). Shorten slutar här**', ljudtext: '`tass-klapp-tre`, fniss (⚠)', ansikte: 'jätteglad' },
   // handduken: tassarna är blöta, ingen handduk på kroken; kritan ritar en (kontur 3,5 s, gisspaus 0,8 s), den fylls i, tack
   { id: '18c', d: 0.8 + L(29) + 0.8 + L(30) + 1.6, plats: 'Samma', malin: [[29, 0.8], [30, 0.8 + L(29) + 0.8]],

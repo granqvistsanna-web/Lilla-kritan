@@ -11,9 +11,11 @@
 export const UPPSKATTAD = false;
 // EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04.
 // Shanny är snabbare än Malin (Sanna 4/12): rösten saktas inte ner; i stället PAUS efter varje replik och SLAG (längst ner).
-export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const EN = DE || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const X = DE ? '-de' : EN ? '-en' : '';   // DE: tyska versionen (Mama, rostdata-de.mjs, 2026-12-13), samma rytm som den engelska med egna ordtider
 const PAUS = 0.6;
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST.map(([n, l, t]) => [n, l ? +(l + PAUS).toFixed(2) : 0, t]) : [
+export const ROST = EN ? (await import(`./rostdata${X}.mjs`)).ROST.map(([n, l, t]) => [n, l ? +(l + PAUS).toFixed(2) : 0, t]) : [
   ['01-kritan-ritar', 1.76, 'Kritan ritar …'],
   ['02-vad-blir-det', 2.19, 'Hm … vad blir det nu?'],
   ['03-oj-en-spade', 2.01, 'Oj! En spade!'],
@@ -67,13 +69,15 @@ export const L = n => ROST[n - 1][1];
 // KLIPP (s in i repliken): klippet till gropen i rad 11 (efter "En gång till …"/"One more try.") och 17 (efter "En gång till."/"And again!").
 // RAD9 (s in i rad 9, fast för den svenska repliken): [tittar bort mot pölen på "fylla på pölen"/"back to the puddle", börjar gå].
 // Svenska rader.json saknar KLIPP och RAD9: scenen faller då tillbaka på samma tal som förut.
-export const VATTEN = EN ? { 11: 0.75 } : { 11: 1.05 };
-export const GNUGG = EN ? { 13: [2.2, 2.58], 33: [2.0, 2.5] } : { 13: [3.43, 3.85], 33: [2.48, 2.92] };
-export const RINNER = EN ? { 18: 1.85, 19: 2.92 } : { 18: 1.34, 19: 2.0 };
-export const PLASK = EN ? { 30: 1.8, 32: 2.6, 38: 1.75, 41: [0.1, 0.9] } : { 30: 1.85, 32: 3.42, 38: 1.80, 41: [0.05, 0.68] };
-export const KLIPP = EN ? { 11: 2.0, 17: 1.15 } : { 11: 1.35, 17: 1.45 };
-export const RAD9 = [3.2, 3.7];
+// Tyska (Mama, mätt med fonemen i qa-uttal.py, 2026-12-13): "Wasser", "Rubbel, rubbel", "rausgelaufen", "platsch"; RAD9 på "schnell zurück".
+export const VATTEN = DE ? { 11: 1.24 } : EN ? { 11: 0.75 } : { 11: 1.05 };
+export const GNUGG = DE ? { 13: [1.37, 1.79], 33: [2.57, 2.99] } : EN ? { 13: [2.2, 2.58], 33: [2.0, 2.5] } : { 13: [3.43, 3.85], 33: [2.48, 2.92] };
+export const RINNER = DE ? { 18: 1.15, 19: 2.77 } : EN ? { 18: 1.85, 19: 2.92 } : { 18: 1.34, 19: 2.0 };
+export const PLASK = DE ? { 30: 1.30, 32: 2.38, 38: 1.36, 41: [0.06, 0.62] } : EN ? { 30: 1.8, 32: 2.6, 38: 1.75, 41: [0.1, 0.9] } : { 30: 1.85, 32: 3.42, 38: 1.80, 41: [0.05, 0.68] };
+export const KLIPP = DE ? { 11: 1.55, 17: 1.05 } : EN ? { 11: 2.0, 17: 1.15 } : { 11: 1.35, 17: 1.45 };
+export const RAD9 = DE ? [2.7, 3.2] : [3.2, 3.7];
 
+const M23 = DE ? 0.8 : 0.4;   // tyskans "platsch" kommer tidigt: repliken börjar senare, så att hinken hinner tippa efter klippet
 // 1 hej, 2 förtjust, 3 fniss, 4 mysig suck, 5 nyfiken, 6 trumpen, 7 pratar, 8 hej då. Tagning: '2', '2b', '2c', '2d' (hej: 1–1c)
 const TB = (n, o, v) => [`tvattbjorn-gullig/tvattbjorn-gullig-${n}`, o, v];
 const VAG = (n = 1, v = 0.22) => [`vagor/vagor-${n}`, 0, v];
@@ -111,7 +115,7 @@ export const RADER = [
   { id: '8', d: 0.3 + L(15) + 1.8 + L(16) + 0.8, plats: 'Närbild pölen, tvättbjörnen tittar mot havet', malin: [[15, 0.3], [16, 0.3 + L(15) + 1.8]], ljud: [TB('5c', 0.6 + L(15))],
     bild: 'Den lilla pölen. Tvättbjörnen tittar ner i den, **pausen:** kurr och nick, sedan tittar den mot havet', ljudtext: 'nyfiken', ansikte: 'nyfiken' },
 
-  { id: '9', d: 1.0 + L(17) + 0.8, plats: 'Vid vågen, halvbild', malin: [[17, 1.0]], ljud: [VAG(2, 0.4), ['plask/plask-1', 0.5, 0.5], ['droppar/droppar-1', 4.0, 0.5], ['tass/tass-1', 4.0, 0.45], ['tass/tass-2', 4.5, 0.45], ['tass/tass-3', 5.0, 0.45], ['tass/tass-1', 5.5, 0.45]],
+  { id: '9', d: 1.0 + L(17) + 0.8, plats: 'Vid vågen, halvbild', malin: [[17, 1.0]], ljud: [VAG(2, 0.4), ['plask/plask-1', 0.5, 0.5], ['droppar/droppar-1', RAD9[1] + 0.3, 0.5], ...[1, 2, 3, 1].map((n, i) => [`tass/tass-${n}`, RAD9[1] + 0.3 + 0.5 * i, 0.45])],
     bild: 'En liten våg glider upp. Tassarna framför magen som en skål, vatten i skålen', ljudtext: '`vagor`, `plask` litet', ansikte: 'ivrig' },
   { id: '10', d: 0.4 + L(18) + 1.2, plats: 'Klipp: vid gropen, halvbild', malin: [[18, 0.4]], ljud: [['droppar/droppar-1', 0.2], TB('5d', 0.6 + L(18))],
     bild: 'Tassarna är tomma (tomt på *"rinner"*), ett spår av droppar i sanden bakom. Förvånad', ljudtext: '`droppar`, nyfiken', ansikte: 'förvånad' },
@@ -154,7 +158,7 @@ export const RADER = [
     bild: 'Hinken skimrar tydligt. Klipp till tvättbjörnen: glatt lugnt skutt', ljudtext: '`glimt`, förtjust', ansikte: 'jätteglad' },
   { id: '22', d: 0.6 + L(37) + 1.2, plats: 'Vid vågen, halvbild', malin: [[37, 0.6]], ljud: [VAG(1, 0.45), ['swoosh/swoosh-2', 0.3, 0.35], TB('7c', 0.8 + L(37))],
     bild: 'En våg bär hinken lugnt tillbaka och lägger den vid tassarna. Tvättbjörnen tar den', ljudtext: '`vagor`, pratar', ansikte: 'glad' },
-  { id: '23', d: 0.4 + L(38) + 1.2, plats: 'Vid vågen → klipp till gropen', malin: [[38, 0.4]], ljud: [['plask/plask-2', 0.1, 0.5], ['plask-stor/plask-stor-3', 0.4 + PLASK[38], 0.6]],
+  { id: '23', d: M23 + L(38) + 1.2, plats: 'Vid vågen → klipp till gropen', malin: [[38, M23]], ljud: [['plask/plask-2', 0.1, 0.5], ['plask-stor/plask-stor-3', M23 + PLASK[38], 0.6]],
     bild: 'Fyller, klipp, häller: vattnet stiger till kanten. **Shorten slutar här**', ljudtext: '`plask`', ansikte: 'glad' },
   { id: '24', d: 0.6 + L(39) + 1.8, plats: 'Helbild', malin: [[39, 0.6]], ljud: [['glimt/glimt-1', 0.3, 0.4], ['glimt/glimt-2', 0.9, 0.4], ['glimt/glimt-1', 1.5, 0.4], TB('4b', 0.9 + L(39))],
     bild: 'Gropen är en liten rund sjö, den glittrar på tre ställen. **Pausen:** stolt kurr', ljudtext: '`glimt` ×3, mysig suck', ansikte: 'stolt' },

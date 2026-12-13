@@ -46,14 +46,14 @@ Filmerna har en danssång. Den byts mot instrumentalen som i engelska B och D, s
 | 0 | 077 + gemensamt | Wir melken die Kuh | klar som förhandsvisning, avgör röst och ton |
 | 1 | 064, 065 | Winter im Buch, Frühling im Buch | vintern är i säsong nu, våren går bäst; böckerna behöver inget intro – inspelad 13 dec, förhandsvisning på feedbacksidan (`064-de`, `065-de`) |
 | 2 | 052, 054, 055, 057 | Das Zebra zieht sich an, Das Lamm badet, Der Fuchs putzt Zähne, Die Katze wäscht sich die Pfoten | bäst av 2D-böckerna. Inspelade, introt klart, snabba förhandsvisningar på feedbacksidan 13/12 (052-de, 054-de, 055-de, 057-de); slutrendering, miniatyrer och YouTube-texter kvar |
-| 3a | 023, 061 | Der Bär wäscht sich die Pfoten, Der Waschbär baut im Sand | flest visningar totalt och bäst takt av de nya; kan publiceras direkt, se *Omgång 3* |
-| 3b | 062, 063 | Sommer im Buch, Herbst im Buch | går bra, men bör ut i rätt årstid |
+| 3a | 023, 061 | Der Bär wäscht sich die Pfoten, Der Waschbär buddelt im Sand | flest visningar totalt och bäst takt av de nya; inspelade 13 dec, förhandsvisningar på väg, Sanna vill ha båda färdiga |
+| 3b | 062, 063 | Sommer im Buch, Herbst im Buch | går bra, gör årstiderna klara på tyska; ut i rätt årstid, se *Omgång 3b* |
 | 4 | ABC E, ABC B | | egen växel, görs sist |
 | 5 | Mix av de färdiga böckerna | | den svenska sagomixen har 355 visningar, mixar drar mest |
 
 Vintern bör ut före slutet av januari. Publicera 2–3 i veckan i stället för allt på en gång.
 
-## Omgång 3 (planerad 13 dec 2026, väntar på Sannas ja till inspelning)
+## Omgång 3 (planerad 13 dec 2026, 3a inspelad samma dag)
 
 Visningar på Lilla Kritan 13 dec, avlästa på kanalsidan. "Sedan i går" är skillnaden mot tabellen ovan.
 
@@ -66,7 +66,7 @@ Visningar på Lilla Kritan 13 dec, avlästa på kanalsidan. "Sedan i går" är s
 | 059 Räven plockar blåbär | 157 | 12 d | ca 13 | +2 | reserv: planar ut, och Mama betonade *Blaubeeren* fel i fyra av fyra tagningar, ordet hela berättelsen handlar om |
 | 069 Räven och äpplena | inte ute på svenska | | | | reserv: 210 på Tiny Crayon TV, mest där, men bara +4 sedan i går. Svenska filmen görs klar först |
 
-**Ordning:** 3a spelas in först och kan publiceras i januari. 3b görs direkt efter eller läggs på hög: *Sommer im Buch* publiceras lagom till juni och *Herbst im Buch* i september, som *Frühling im Buch* som ligger på 28 februari. Vill Sanna ha fyra filmer att publicera i januari byts 3b mot 059 och 069.
+**Ordning:** 3a spelas in först och kan publiceras i januari. 3b görs direkt efter eller läggs på hög: *Sommer im Buch* 30 maj och *Herbst im Buch* 29 augusti, som *Frühling im Buch* som ligger på 28 februari. Vill Sanna ha fyra filmer att publicera i januari byts 3b mot 059 och 069.
 
 ### Vad varje film behöver
 
@@ -74,8 +74,8 @@ Visningar på Lilla Kritan 13 dec, avlästa på kanalsidan. "Sedan i går" är s
 |---|---|---|---|---|---|
 | 023 | 3:46 | 908 | `?de`/`--de` efter mönstret i 057 | björnens *Hallo!* och *Tschüss!*, tyskt intro med björnen | handlar om samma sak som 057 (tvätta tassarna): publicera dem minst två veckor isär. Björnens ljud väljs efter tur i `scener/badet/index.html`, inte i `rader.mjs` |
 | 061 | 4:36 | 1 417 | `?de`/`--de` som 054, `VATTEN`, `GNUGG`, `RINNER`, `PLASK` och `KLIPP` mäts om | tvättbjörnens *Hallo!* och *Tschüss!*, tyskt intro med tvättbjörnen | *Waschbär* gör "raccoons love to wash things" till en riktig tysk poäng. `blubb` är CC BY och måste stå i beskrivningen |
-| 062 | 5:20 | 1 417 | `DE` och `rost-de.mjs` som 065 | grodans *Hallo!* och *Tschüss!*, *ribbit* blir *quak*; inget intro | räkning *ein, zwei Türme* och fyra färger på blommorna |
-| 063 | 6:14 | 1 684 | `DE` och `rost-de.mjs` som 065 | rävens hälsningar finns (`rav-gullig-de`); inget intro | längst av alla: stryk ekorren/svampen-prat där bilden räcker. Flugsvampen: *giftig* sägs lugnt, inte som varning |
+| 062 | 5:20 | 1 417 | `DE` och `rost-de.mjs` som 065 | grodans *Hallo!* och *Tschüss!*; de svenska kväken används i stället för de engelska; inget intro | räkning *ein, zwei Türme* och fyra färger på blommorna |
+| 063 | 6:14 | 1 684 | `DE` och `rost-de.mjs` som 065 | räven behöver en hälsning till och ett hej då till (`1b`, `8c`); inget intro | längst av alla: stryk ekorren/svampen-prat där bilden räcker. Flugsvampen: *giftig* sägs lugnt, inte som varning |
 
 ### Lärdomar från omgång 2 som gäller här
 
@@ -91,9 +91,73 @@ Manusen är ca 5 400 tecken på engelska (3a 2 300, 3b 3 100). I omgång 2 blev 
 
 ### Beslut för Sanna
 
-1. Ja till 3a (023 och 061): manus och granskning först, sedan inspelning.
-2. 3b nu på hög, eller 059 och 069 i stället så att allt kan ut i januari?
+1. 3a: avgjort, Sanna sa ja till manus, inspelning och färdiga filmer 13 dec.
+2. 3b: se *Omgång 3b* nedan. 059 och 069 är kvar som reserver om fler filmer behövs i januari.
 3. Ingen tysktalande har lyssnat på någon film än. Helst en gång före omgång 3, annars upprepas samma fel i fyra filmer till.
+
+## Omgång 3b: Sommer im Buch och Herbst im Buch (plan 13 dec 2026)
+
+Med dem finns alla fyra årstiderna på tyska, i samma bok och med samma röst. Då kan de också bli en mix, *Die vier Jahreszeiten*, utan något nytt att spela in.
+
+**Läge 13 dec:** manusen är skrivna och granskade av en fristående subagent (`de/rost.txt` i 062 och 063, 61 och 63 repliker, rad 35 i 063 struken). Inget inspelat än.
+
+### När
+
+| Film | Publiceras (förslag) | Varför |
+|---|---|---|
+| Frühling im Buch (065) | 28 feb 2027 | redan schemalagd |
+| **Sommer im Buch (062)** | söndag 30 maj 2027 09:00 | två dagar före juni, hinner få visningar hela säsongen |
+| **Herbst im Buch (063)** | söndag 29 aug 2027 09:00 | strax före hösten |
+| Mix med alla fyra | september 2027 | när den sista är ute |
+
+Brådskar inte. **Förslag:** manus och granskning nu (kostar inga krediter), inspelning i februari–mars när de första tyska filmerna har visat hur tonen tas emot och helst en tysktalande har lyssnat. Senast 1 maj ska sommaren vara inspelad.
+
+### Sommer im Buch (062, engelska filmen 5:20, 61 repliker)
+
+- **Titel:** *Sommer im Buch ☀️ | Bilderbuch für Kleinkinder: Der Frosch baut eine Sandburg | Kleine Kreide*. Miniatyr: "Sommer", serien "Die Jahreszeiten" som vintern och våren.
+- **Händer:** solen ritas, grodan blir varm, glassen, doppet i dammen, blommornas färger, sandslottet, hej då.
+- **Att lösa i manuset:**
+  - *Swimming in the pond!* och *Splash, splash, splash!*: *baden* och *Platsch!*, inte *schwimmen* i varje rad.
+  - Hinken (53–57): *Schaufel, schaufel! … und hoch!* Räkningen *Eins… zwei! Zwei Türme!* i stället för *ein, zwei Türme*, som ingen säger.
+  - Färgerna: *Eine rote Blume! Eine gelbe Blume! Und eine lila, und eine rosa!* (*lila* och *rosa* böjs inte).
+  - *Oopsie* blir *Hoppla!*, *All gone* blir *Alles weg!*
+  - Frågan 70 och svaret 71 ("The yellow one?") hänger ihop i genus: *Welche …? Die gelbe?*
+- **Ord som bilden väntar på** (`O`): hej då-sakerna i 80–83, "mums" i 17, "platsch" i 25, de fyra färgerna i 41–43, talen i 57.
+- **Ljud:** nytt *Hallo!* (`groda-hej-2`) och två *Tschüss!* (`groda-hejda-1`, `-2`). De engelska *ribbit*-ljuden byts mot de svenska kväken, som låter som tyskans *quak*: inget nytt behövs. Whisper-kolla att ingen av dem hörs som "hej".
+
+### Herbst im Buch (063, engelska filmen 6:13, 64 repliker)
+
+- **Titel:** *Herbst im Buch 🍂 | Bilderbuch für Kleinkinder: Der Fuchs hüpft in die Blätter | Kleine Kreide*. Miniatyr: "Herbst".
+- **Händer:** lövet ritas, det blåser, halsduken, lövhögen, ekollon och ekorre, flugsvampen, regnet, stövlarna, pölen, tuppluren.
+- **Stryk:** filmen är längst av alla. Vintern och våren blev 8–19 % kortare på tyska. Kandidater är repliker som säger det bilden redan visar: 11 *It's fall, little fox!* (sagt i 02), 35 *Such pretty acorns!*, 36 *they smell like the forest*, 42 *But we can look at it*. Strukna repliker får längd 0, som i 064.
+- **Att lösa i manuset:**
+  - Lövens färger: *Ein rotes Blatt, ein gelbes Blatt, ein braunes Blatt* (*das Blatt, die Blätter*).
+  - *Eichhörnchen* är svårt att säga och sägs två gånger: *kleines Eichhörnchen*, pröva uttalet i en provtagning. *Eicheln* för ekollon.
+  - Flugsvampen: *Der ist giftig. Den essen wir nicht. Nur gucken!* Sägs varmt, ingen *Pass auf!*
+  - Räkningen i 34: *Eins… zwei… drei!*
+  - Stövlarna i 56: *Ein Stiefel… und noch einer. So!*
+  - Hoppen: *Hüpf!* och *Hüpf… platsch!*, samma ord alla gånger.
+- **Ord som bilden väntar på** (`ORD`): löv (07), "so" (19), hoppen (26, 59, 63), talen (34), ekorren (38), svampen (40), stövlarna (56), solen (61), `hogIn` (66).
+- **Ljud:** ett *Hallo!* till (`rav-gullig-1b`) och ett *Tschüss!* till (`8c`); `1` finns. `rav-fniss-2` och `-3` hörs som "bye-bye" och "hej hej": använd `4` och `1` som i engelska.
+
+### Så görs de
+
+1. **Manus** till båda, med *tysk-putsning* och listan *Ord som Mama säger fel*.
+2. **Fristående granskning**, rättningar, hela manuset till Sanna.
+3. **Inspelning** i en tagning per bok, delad i pauserna, sedan `tysk-ljudkoll`.
+4. **Kod:** `DE` i `rader.mjs` och `boken.js` som i 065, `rost-de.mjs`, egna ordtider och röstnivåer, `de:` i `miniatyr-bok.html`, grodans och rävens ljud i `DE_FIL` (`uppslag.js`).
+5. **Förhandsvisning** på feedbacksidan (`062-de`, `063-de`), sedan slutrendering i molnet, miniatyr och YouTube-text.
+
+Inget intro behöver göras: boken är introt och musiken är redan samma i alla böcker.
+
+### Kostnad
+
+Manusen blir ca 2 700 tecken tillsammans. Med taggar (3a: 1,36 gånger manuset) och omtagningar: räkna med **ca 5 000 tecken** i ElevenLabs, plus omkring 20 korta ljudtagningar.
+
+### Beslut för Sanna
+
+1. Skriva manusen nu och spela in i februari–mars, eller spela in direkt så att de ligger klara?
+2. Publiceringsdagarna ovan.
 
 ## Omgång 0: gemensamt först
 

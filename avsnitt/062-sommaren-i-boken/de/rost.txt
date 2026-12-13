@@ -1,0 +1,61 @@
+01-titta-en-bok  [warm] Schau mal! Ein Buch!
+02-sommar-i-boken  [happy] Oh! Im Buch ist Sommer!
+03-var-ar-solen  [curious] Der Himmel ist blau. Und wo ist die Sonne?
+04-kritan-ritar  [warm] Da kommt der Malstift!
+05-vad-blir-det  [curious] Hm… was wird das wohl?
+06-oj-en-sol  [happy] Juhu! Die Sonne!
+07-hej-grodan  [happy] Hallo, kleiner Frosch!
+08-hur-ar-det  [curious] Na, magst du den Sommer?
+09-tycker-om-sommaren  [happy] Ja, Sommer ist toll!
+65-grodan-solar-sig  [happy] Ahh, die Sonne!
+66-sa-skont  [happy sigh] So schön warm.
+67-oj-da-svettas  [surprised] Uff! Du schwitzt ja!
+68-lite-for-varmt  [curious] Ist dir zu heiß?
+69-hmm-svalkande  [curious] Hm… wir brauchen was Kühles.
+14-kritan-ritar-nagot  [warm] Schau mal, der Malstift malt was!
+15-en-glass-varsagod  [happy] Ein Eis! Bitte schön, kleiner Frosch.
+16-tack-kritan  [happy] Danke, lieber Malstift!
+17-smakar-mums  [warm] Erst mal probieren. Mjam!
+18-kall-och-god  [curious] Ist das schön kalt?
+19-kall-glass  [happy sigh] Mmm… ja, und so lecker!
+20-glass-pa-nasan  [surprised] Huch! Eis auf der Nase!
+21-hoppsan  [laughs] Haha! Hoppla!
+22-glassen-slut  [warm] Alles weg! Uff, immer noch so heiß.
+23-svalka-dig  [cheerful] Willst du ins Wasser?
+24-bra-ide  [happy] Au ja! Gute Idee!
+25-hopp-plask  [playful] Hüpf… platsch!
+26-vad-skont  [happy sigh] Ahh, tut das gut!
+47-grodan-badar  [happy] Eine Runde schwimmen!
+48-ar-vattnet-svalt  [curious] Ist das Wasser schön kühl?
+49-plask-plask  [playful] Platsch, platsch, platsch!
+27-sval-och-glad  [happy] Endlich nicht mehr heiß!
+28-vad-mer-finns  [curious] Was gibt's denn noch im Sommer?
+40-ser-du-blommor  [curious] Siehst du die Blumen?
+32-ja-dar-blommorna  [happy] Ja, da sind sie!
+41-en-rod-blomma  [happy] Eine rote Blume!
+42-en-gul-blomma  [happy] Eine gelbe Blume!
+43-lila-och-rosa  [warm] Und lila… und rosa!
+33-vad-fina  [happy] Sind die schön!
+34-luktar-gott  [happy sigh] Mmm… die duften so gut!
+70-vilken-favorit  [curious] Welche gefällt dir am besten?
+71-den-gula  [warm] Die gelbe? Ja, die ist schön.
+72-lika-fina  [chuckles] Ich mag sie alle!
+35-och-sand  [happy] Oh, und Sand!
+50-hink-och-spade  [happy] Ein Eimer und eine Schaufel!
+51-bygga-sandslott  [curious] Bauen wir eine Sandburg?
+52-ja-vad-kul  [happy] Juhu! Los geht's!
+53-fyller-hinken  [playful] Buddeln, buddeln! Rein in den Eimer!
+54-vand-pa-hinken  [playful] Umdrehen… und hoch!
+55-ett-torn  [happy] Ein Turm!
+56-en-gang-till  [playful] Und noch einer… und hoch!
+57-ett-tva-torn  [happy] Eins… zwei! Zwei Türme!
+36-sandslott  [happy] Tada! Eine Sandburg!
+76-harlig-sommardag  [happy] War das ein schöner Sommertag!
+77-dopp-i-dammen  [curious] Na, kleiner Frosch, willst du noch mal ins Wasser?
+78-ja-vad-skont  [warm] Ja, schön planschen!
+79-da-sager-vi-hejda  [warm] Jetzt sagen wir Tschüss.
+80-hejda-solen  [happy] Tschüss, liebe Sonne!
+81-hejda-blommorna  [warm] Tschüss, ihr Blumen!
+82-hejda-sandslottet  [playful] Tschüss, Sandburg!
+83-hejda-dammen  [cheerful] Tschüss, kleiner Teich!
+84-hejda-grodan-vi-ses  [warm] Tschüss, kleiner Frosch! Bis bald!
