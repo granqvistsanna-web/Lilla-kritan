@@ -1,5 +1,5 @@
 {
- "at": 1797186250,
+ "at": 1797186392,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -52,14 +52,6 @@
    "koad": 1797181598,
    "start": 1797181899,
    "slut": 1797182862,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/frukost/prov-ton-mjolk-ut",
-   "vad": "render",
-   "koad": 1797181893,
-   "start": 1797181893,
-   "slut": 1797181894,
    "kod": 0
   },
   {
@@ -134,7 +126,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797184975,
-   "start": 1797185967
+   "start": 1797185967,
+   "slut": 1797186391,
+   "kod": 0
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
