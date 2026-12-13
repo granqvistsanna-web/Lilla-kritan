@@ -1,5 +1,5 @@
 {
- "at": 1797177129,
+ "at": 1797177158,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -20,6 +20,11 @@
    "text": "render.mjs",
    "vad": "förhandsvisning",
    "koad": 1797177129
+  },
+  {
+   "text": "avsnitt/069-raven-och-applena-i-boken/film/satt-ihop.sh --en",
+   "vad": "sätter ihop",
+   "koad": 1797177158
   }
  ]
 }
