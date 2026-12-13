@@ -1,5 +1,5 @@
 {
- "at": 1797188738,
+ "at": 1797188741,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
@@ -147,6 +147,11 @@
    "text": "produktion/youtube/shorts/gissa",
    "vad": "render",
    "koad": 1797188738
+  },
+  {
+   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
+   "vad": "kontroll",
+   "koad": 1797188740
   }
  ]
 }
