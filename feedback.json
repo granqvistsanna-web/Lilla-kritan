@@ -21538,5 +21538,45 @@
   "at": 1797175163001,
   "render": "2026-12-13 16:14 (Förhandsvisning 2, låg upplösning i rörelsen. Alla 16 punkter rättade: två fåglar, talgboll, kannan, närbilder, nya leopardljud och repliker)",
   "fixedAt": 1797175893201
+ },
+ "pnly2u252ymxm0pheu": {
+  "ep": "080",
+  "time": "0:31",
+  "sec": 31,
+  "tags": [],
+  "note": "add nice leo sound effect",
+  "fixed": false,
+  "at": 1797176872038,
+  "render": "2026-12-13 16:31 (Förhandsvisning 3, bara ljudet ändrat: syrsorna tonas ut vid soluppgången, tystare bakgrund på morgonen)"
+ },
+ "uw1jtfeg6smxm0q1e5": {
+  "ep": "080",
+  "time": "0:51",
+  "sec": 51,
+  "tags": [],
+  "note": "remove vattna vattna",
+  "fixed": false,
+  "at": 1797176897933,
+  "render": "2026-12-13 16:31 (Förhandsvisning 3, bara ljudet ändrat: syrsorna tonas ut vid soluppgången, tystare bakgrund på morgonen)"
+ },
+ "7gbzbch3s6mxm0ri1a": {
+  "ep": "080",
+  "time": "2:49",
+  "sec": 169,
+  "tags": [],
+  "note": "add some more motion to birds chaing position and pckicng",
+  "fixed": false,
+  "at": 1797176966158,
+  "render": "2026-12-13 16:31 (Förhandsvisning 3, bara ljudet ändrat: syrsorna tonas ut vid soluppgången, tystare bakgrund på morgonen)"
+ },
+ "wtcbu4yvk9mxm0rt5m": {
+  "ep": "080",
+  "time": "4:01",
+  "sec": 241,
+  "tags": [],
+  "note": "slight more motion to birds",
+  "fixed": false,
+  "at": 1797176980570,
+  "render": "2026-12-13 16:31 (Förhandsvisning 3, bara ljudet ändrat: syrsorna tonas ut vid soluppgången, tystare bakgrund på morgonen)"
  }
 }
