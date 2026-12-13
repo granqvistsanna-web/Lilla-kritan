@@ -15083,7 +15083,7 @@
   "duration": 298.6,
   "rendered": "2026-12-13 13:35 (full kvalitet, klar)",
   "file": "avsnitt/065-varen-i-boken/film/avsnitt-065-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "065 Frühling im Buch (tyska)",
   "stills": [
    {
@@ -15092,7 +15092,9 @@
    }
   ],
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/065-de-1213-1334.mp4",
-  "approved": 1797171406716
+  "approved": 1797171406716,
+  "publish": "2027-02-28 09:00",
+  "youtube": "https://youtu.be/KZrpmyW9Bic"
  },
  "gissa-blomma-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-blomma-de-1213-1457.mp4",
