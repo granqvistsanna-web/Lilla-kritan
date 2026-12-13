@@ -1,0 +1,91 @@
+# Avsnitt 082 – Traktorn kör (musikvideo i papperslandet)
+
+Andra musikvideon i **Kritans bok**, efter receptet [`format/musikvideo-i-boken.md`](../../format/musikvideo-i-boken.md) (utkast, prövas på [081 Lilla morot](../081-lilla-morot-i-boken/manus.md)). Sannas idé 2026-12-13: *"mata hästen med morot"*, *"köra traktor"*. Sången är hennes egen (`sang.m4a`, tagning 2, 2:06, oförändrad). Filmen blir ca 2:10, före prenumerera-kort och outro.
+
+**Utan bok (Sanna 2026-12-13: *"kritans bok style but no book"*):** samma papperskort, ljus, skuggor och djup som i Kritans bok, men ingen bok. Landet fyller hela bilden, ingen öppning eller stängning.
+
+## Status
+
+| Grind | Status |
+|---|---|
+| 0 · Plan | ✅ kaninen kör, släp 4 (Sanna 2026-12-13, *"Ja, kör"*) |
+| 1 · Körprov och stillbilder | körprovet (refräng 1): `film/korprov.mp4`. Röken gjordes om efter Sannas *"smoke from tractor overlaps weird"* (2026-12-13). 25 stillbilder för hela sången: [`stillbilder-1.jpg`](storyboard/stillbilder-1.jpg), [`stillbilder-2.jpg`](storyboard/stillbilder-2.jpg), **väntar på Sanna**. Hela sången byggs i `scener/landet-hela/` (ersätter `scener/landet/` när körprovets omrendering är klar) |
+| 2 · Förhandsvisning och `--kontroll` | inte gjord |
+| 3 · Slutrendering | inte gjord |
+
+## Kort
+
+| | |
+|---|---|
+| **Figur** | kaninen ([`kaninen-kanel`](../../karaktarer/kaninen-kanel.md)), **förslag**. Moroten är skördad i 081, nu körs morötterna till hästen. Leoparden kör redan grön traktor i 014 |
+| **Statist** | hästen ([`hast-fyra`](../../rekvisita/hast-fyra.md), från 076). Hönan får stå vid vägen |
+| **Platser** | gården med röda ladugården → hästens hage med stallet → gården |
+| **Saker** | gröna traktorn ([`traktor-gron-v2`](../../rekvisita/traktor-gron-v2.md)), morötterna, stallet, ladugården (alla finns), **släpet (nytt)** |
+| **I kod** | vägen, backarna, vattenpölen, plasket, vita avgaspuffar |
+| **Takt** | ca 96 slag per minut. Den glider lite, så bilden följer de uppmätta slagen i `storyboard/takt.mjs` |
+
+## Det nya: landet rullar
+
+Traktorn står nästan still i bild och **landet rullar åt vänster** (`scener/landet/landet.js`). Vägen, ängen och sakerna vid vägen går lika fort som hjulen, kullarna långsammare ju längre bort de ligger, himlen nästan still. Marken och kullarna är remsor där bilden speglas i varje skarv, så de kan rulla hur länge som helst.
+
+- Hjulen rullar lika långt som vägen flyttas, annars ser det ut som att de slirar.
+- Traktorn gungar mjukt på slaget. Släpet följer efter en aning senare, och morötterna skumpar lite.
+- I backarna lutar traktorn och släpet var för sig efter vägen.
+
+## Refrängens koreografi
+
+Samma varje gång, så att barnet kan härma:
+
+| Rad | Rörelse |
+|---|---|
+| *Kör, kör, traktorn kör* | kaninen lutar sig: vänster på första *kör*, höger på andra. Ingen ratt (Sanna 2026-12-13, *"remove ratt"*) |
+| *Brum, brum, hör hur den gör* | två avgaspuffar, en på varje *brum*, närmare bild så att hjulet och röken syns |
+
+**Det som förändras:** refräng 1 kör kaninen ensam förbi gården. Refräng 2 syns stallet längre och längre fram. Refräng 3 travar hästen bredvid, och släpet är tomt.
+
+## Bild för bild (sångens tid)
+
+Radernas tider är ungefärliga. Varje handling följer ordets uppmätta tid (`ORD` i `storyboard/takt.mjs`).
+
+| Tid | Sången | Bilden |
+|---|---|---|
+| före | – | Gården: ladugården, traktorn med släpet och kaninen |
+| 0:02 | Lasta på, lasta på | En morot i släpet på varje *lasta på* |
+| 0:06 | Morötter, stora och små | Närbild på släpet: en stor morot på *stora*, en liten på *små* |
+| 0:12 | Hoppa upp, sätt dig här | Kaninen tar sats, hoppar upp och landar i sätet |
+| 0:16 | Nu ska vi se vart det bär! | Kaninen tittar framåt, traktorn puffar igång och rullar |
+| 0:21 | **Refräng 1** | Koreografin. Ladugården, träden och hönan åker förbi |
+| 0:34 | Upp och ner, upp och ner | Två backar: upp på *upp*, ner på *ner* |
+| 0:39 | Titta vad vi ser! | Kaninen får stora ögon, vattenpölen kommer in från höger |
+| 0:42 | En liten pöl, ett litet plask | Närbild på hjulen, vattnet stänker på *plask* |
+| 0:48 | Traktorn åker ganska raskt! | Helbild, landskapet rullar lite fortare |
+| 0:53 | **Refräng 2** | Koreografin. Stallet syns långt bort och kommer närmare, traktorn saktar in på sista raden |
+| 1:04 | Hej lilla häst, hej på dig! | Hästen tittar fram bakom stallet, kaninen vinkar från sätet |
+| 1:06 | Här får du en morot av mig | Kaninen har hoppat ner och räcker fram en stor morot |
+| 1:09 | Mums, mums, vad det är gott | Närbild, en tugga på varje *mums* |
+| 1:11 | Tänk så mycket du har fått! | Hästen ser alla morötterna i släpet och får stora ögon |
+| ca 1:14 | (instrumentalt, ca 20 s) | Hästen äter, morötterna i släpet tar slut en i taget. Sedan dansar kaninen och hästen i takt, och hästen kliver ut på vägen |
+| 1:33 | **Refräng 3** | Koreografin. Hästen travar bredvid, gården kommer närmare |
+| 1:44 | Sakta ner, ett litet stopp | Landskapet saktar in och stannar vid ladugården på *stopp* |
+| 1:48 | Nu är vi hemma, hoppa opp! | Kaninen hoppar ur traktorn på *opp*. Sedan dans och vink med hästen (ca 10 s utan sång), kritirisen sluter sig när sången tonar ut |
+
+Hästen travar före traktorn, på vägens bortre kant, så att den syns hela tiden och aldrig går genom traktorn eller släpet.
+
+## Ljud
+
+Bara sången, plus några svaga effekter som finns: `plask`, `gnagg-gullig`, `hast-ater`, `knaper-morot`, `trav`. Inget motorljud, eftersom kören sjunger *brum*.
+
+## Släpet (ny sak, förslag)
+
+Ett lågt rött släp med öppet flak och två hjul, sett från sidan. Det ska vara högt nog att gömma morötternas nedre halva. Gjort i Flow 2026-12-13 (Nano Banana 3, 0 krediter, traktorns bild som stilreferens). Fyra tagningar i `assets/rekvisita/slap-rott/original/`, sida vid sida i `jamforelse.jpg`. **Vald: tagning 4** (Sanna 2026-12-13). Urklipp i `cut/`, hjulens mitt och radie i `slap-rott-rigg.json`. Den sitter med kaninen och traktorn i [`storyboard/skiss-ekipaget.jpg`](storyboard/skiss-ekipaget.jpg), bara en skiss av storlekarna.
+
+```prompt
+Image 1 is a STYLE reference only: copy its drawing technique exactly (flat premium wax crayon, clean bold even colour fill with a subtle fine crayon grain and soft crayon strokes, soft toddler picture-book look, no dark outline, thick clean even white sticker border). Draw ONE small simple toy farm trailer seen exactly from the side, made to be pulled by the tractor in image 1. A low, wide, empty open cargo box in warm red (#E5402F) with rounded corners and a thick straight top rim, two equal round dark grey wheels with light grey hubs under it, and one short straight dark grey tow bar sticking out to the RIGHT at the height of the wheel hubs. No load, no driver, no face, no text, no ground, no shadow. The whole trailer is visible and centred with wide space around it on a plain white background. 16:9.
+```
+
+## Ordning
+
+1. Sanna godkänner planen, föraren och släpet.
+2. Körningen provas i en kort snabb bit: 10 s av refräng 1.
+3. Stillbilder, en per rad → Sanna.
+4. Förhandsvisning med sång och `--kontroll`, sedan slutrendering i molnet, prenumerera-kort, outro, miniatyr och YouTube-text.

@@ -62,6 +62,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Rosa grisen | [gris-rosa.md](gris-rosa.md) | Shorts: gissa teckningen |
 | Gröna traktorn, öppen | [traktor-gron-oppen.md](traktor-gron-oppen.md) | 014 |
 | Gröna traktorn v2 | [traktor-gron-v2.md](traktor-gron-v2.md) | 014 v2 |
+| Röda släpet | [slap-rott.md](slap-rott.md) | 082 |
 | Ärtskidan | [artskida.md](artskida.md) | 014 |
 | Trafikljuset | [trafikljus.md](trafikljus.md) | 014 |
 | Trafikljuset v2 | [trafikljus-v2.md](trafikljus-v2.md) | 014 v2 |
@@ -254,6 +255,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Småfåglarna | [smafaglar.md](smafaglar.md) | 043 |
 | Julkärven | [julkarve.md](julkarve.md) | 043 |
 | Fröpåsen | [fropase.md](fropase.md) | 043 |
+| Talgbollen | [talgboll.md](talgboll.md) | 080 |
 | Kvisten | [kvist.md](kvist.md) | 044 |
 | Pepparkaksformarna | [pepparkaksformar.md](pepparkaksformar.md) | 045 |
 | Bakplåten | [bakplat.md](bakplat.md) | 045 |

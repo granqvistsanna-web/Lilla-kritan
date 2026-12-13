@@ -14,7 +14,8 @@
 // Kameran tittar på platsen + [titta x, titta y, 0]. Utan till står kameran på fran hela vyn. fov: valfritt per vy.
 // rorelse (inne i vyn): glid (standard: startar och stannar mjukt), push (jämn), settle (kommer in och landar),
 //   hold (stilla, högst 3 s: längre blir fryst bild i qa-film.sh).
-// in (hur vyn kommer in, centrerad på vyns t): cut (standard), dissolve (0,5 s), kritsvep (1,6 s, farg = nästa plats väggfärg,
+// in (hur vyn kommer in, centrerad på vyns t): cut (standard), dissolve (0,5 s), iris (0,9 s: nästa vy öppnar sig i en vinglig kritring
+//   runt mitt [x, y] i bild, standard mitten, 081), kritsvep (1,6 s, farg = nästa plats väggfärg,
 //   valfri mork = färgen på vaxdragen), moln (ett klipp här; molnen läggs på i sammansättningen, film/moln/, se format/regler.md;
 //   tiderna står i plan.moln), zoomin (bara första vyn: 1,5 s från papperet, kameran glider in från 1,6 × avståndet).
 // ut: 'zoomut' (bara sista vyn: sista 1,5 s glider kameran ut och papperet tonar in).
@@ -24,7 +25,7 @@
 const kl = (a, b, x) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
 const mjuk = k => (k = kl(0, 1, k), k * k * (3 - 2 * k));
 const RORELSE = { glid: k => 0.5 - 0.5 * Math.cos(Math.PI * k), push: k => k, settle: k => 1 - (1 - k) ** 3, hold: () => 0 };
-const LANGD = { cut: 0, moln: 0, dissolve: 0.5, kritsvep: 1.6, zoomin: 1.5, zoomut: 1.5 };
+const LANGD = { cut: 0, moln: 0, dissolve: 0.5, iris: 0.9, kritsvep: 1.6, zoomin: 1.5, zoomut: 1.5 };
 const LJUD = { kritsvep: ['skrrrrt-kort/skrrrrt-kort-1.m4a', 1], zoomin: ['swoosh/swoosh-1.m4a', 1.2], zoomut: ['swoosh/swoosh-2.m4a', 1.2] };
 const PAPPER = '#F6EFE3', ZOOM = 1.6;
 
@@ -75,12 +76,20 @@ export function kameraplan({ cam, canvas, platser, vyer, langd }) {
       forra.getContext('2d').drawImage(canvas, 0, 0, forra.width, forra.height);
       forra.style.display = 'block'; forra.style.opacity = (1 - mjuk(k)).toFixed(3);
     }
+    if (j > 0 && vyer[j].in === 'iris') {   // som dissolve, men förra vyn får ett växande hål med en krämvit kritkant
+      stall(j - 1, t); await ritaBild();
+      const x = forra.getContext('2d'), q = forra.width / 1920, [mx, my] = vyer[j].mitt ?? [960, 540], r = 1400 * mjuk(k) ** 1.25;
+      const ring = () => { x.beginPath(); for (let n = 0; n <= 144; n++) { const a = n / 72 * Math.PI, rr = r * (1 + 0.05 * Math.sin(9 * a + t * 0.8)); x.lineTo((mx + rr * Math.cos(a)) * q, (my + rr * Math.sin(a)) * q); } x.closePath(); };
+      x.globalCompositeOperation = 'source-over'; x.drawImage(canvas, 0, 0, forra.width, forra.height);
+      if (r > 1) { ring(); x.strokeStyle = '#FFF8E0'; x.lineWidth = Math.min(36, r / 3) * q; x.stroke(); x.globalCompositeOperation = 'destination-out'; ring(); x.fill(); x.globalCompositeOperation = 'source-over'; }
+      forra.style.display = 'block'; forra.style.opacity = 1;
+    }
     if (j >= 0 && vyer[j].in === 'kritsvep') over = kritsvep(k, vyer[j].farg, vyer[j].mork ?? vyer[j].farg, t);
     const zi = i === 0 && v.in === 'zoomin' ? 1 - mjuk((t - v.t) / LANGD.zoomin) : 0;
     const zu = v.ut === 'zoomut' ? mjuk((t - slut(i) + LANGD.zoomut) / LANGD.zoomut) : 0;
     if (zi + zu > 0) over += `<rect width="1920" height="1080" fill="${PAPPER}" opacity="${(zi + zu).toFixed(3)}"/>`;
     svg.innerHTML = over; svg.style.display = over ? 'block' : 'none';
-    stall(i, t); await ritaBild();
+    stall(j > 0 && vyer[j].in === 'iris' ? j : i, t); await ritaBild();   // irisen: nästa vy syns i hålet från början
   }
 
   const stillbilder = vyer.flatMap((v, i) => {
