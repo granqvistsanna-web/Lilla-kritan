@@ -15623,5 +15623,13 @@
   "file": "produktion/youtube/shorts/gissa/fordon/tag/tag-staende.mp4",
   "status": "granska",
   "name": "Gissa teckningen: tag"
+ },
+ "gissa-bat": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-bat-1213-1624.mp4",
+  "duration": 24.4,
+  "rendered": "2026-12-13 16:24 (Nytt ljud 13/12. På YouTube: publik sedan 21 nov, med det gamla ljudet. Den här filmen är inte uppladdad.)",
+  "file": "produktion/youtube/shorts/gissa/fordon/bat/bat-staende.mp4",
+  "status": "granska",
+  "name": "Gissa teckningen: bat"
  }
 }
