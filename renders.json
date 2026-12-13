@@ -1,5 +1,5 @@
 {
- "at": 1797203873,
+ "at": 1797203875,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa --de",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/064-vintern-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797203873
+   "koad": 1797203873,
+   "start": 1797203873
   }
  ]
 }
