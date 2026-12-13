@@ -1,5 +1,5 @@
 {
- "at": 1797181483,
+ "at": 1797181597,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -131,11 +131,6 @@
    "start": 1797180916,
    "slut": 1797180932,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
-   "vad": "förhandsvisning",
-   "koad": 1797180963
   },
   {
    "text": "r5.sh --de",
