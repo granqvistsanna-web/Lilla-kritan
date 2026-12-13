@@ -57,5 +57,5 @@ Utan: 079 (pausad), Gissa från Skogen (bi, groda, mus; Sanna valde bort dem i M
 1. Sanna granskar 069, 081 och Gissa fågeln.
 2. Slutrendera 069, 075, 080 och 081 i molnet.
 3. Pussel 1. Pussel 2 när Malins repliker är inspelade.
-4. ~~Introt, `mix-9/delar.sh`~~ (13/12), utkast 1 med förhandsvisningar ur `mix-9/kallor/`, sedan QA, miniatyr och `youtube.md`. Slutbygget tar scenerna i `avsnitt/`, inte `kallor/`.
+4. ~~Introt, `mix-9/delar.sh`, utkast 2, miniatyr och `youtube.md`~~ (13/12, utkastet med förhandsvisningar ur `mix-9/kallor/`). Slutbygget tar scenerna i `avsnitt/`, inte `kallor/`.
 5. Ladda upp efter att 069, 075, 076, 077, 080 och 081 har haft premiär som egna videor (som Mix 8).
