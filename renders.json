@@ -1,5 +1,5 @@
 {
- "at": 1797181892,
+ "at": 1797181894,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -50,14 +50,6 @@
    "start": 1797180580
   },
   {
-   "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
-   "vad": "förhandsvisning",
-   "koad": 1797180354,
-   "start": 1797180565,
-   "slut": 1797180580,
-   "kod": 0
-  },
-  {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797180365,
@@ -101,7 +93,9 @@
    "text": "produktion/youtube/shorts/gissa/frukost/prov-ton-mjolk-in",
    "vad": "render",
    "koad": 1797180794,
-   "start": 1797181891
+   "start": 1797181891,
+   "slut": 1797181893,
+   "kod": 0
   },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
@@ -162,6 +156,12 @@
    "text": "avsnitt/082-traktorn-kor-i-boken/scener",
    "vad": "kontroll",
    "koad": 1797181598
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/frukost/prov-ton-mjolk-ut",
+   "vad": "render",
+   "koad": 1797181893,
+   "start": 1797181893
   }
  ]
 }
