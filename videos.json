@@ -15559,5 +15559,13 @@
   "file": "produktion/youtube/shorts/gissa/bondgarden/traktor/traktor-staende.mp4",
   "status": "granska",
   "name": "Gissa teckningen: traktor"
+ },
+ "gissa-anka": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-anka-1213-1623.mp4",
+  "duration": 23.8,
+  "rendered": "2026-12-13 16:23 (Nytt ljud 13/12. På YouTube: publik sedan 23 nov, med det gamla ljudet. Den här filmen är inte uppladdad.)",
+  "file": "produktion/youtube/shorts/gissa/bondgarden/anka/anka-staende.mp4",
+  "status": "granska",
+  "name": "Gissa teckningen: anka"
  }
 }
