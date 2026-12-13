@@ -13811,9 +13811,11 @@
   "duration": 266.0,
   "rendered": "2026-12-13 13:02 (Slutrendering, fix 5: grå kattungen går fram utan hopp, mindre blå skål)",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/avsnitt-077.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "fix 2: 9 punkter, 1 ny replik",
-  "approved": 1797171406716
+  "approved": 1797171406716,
+  "publish": "2026-12-30 12:00",
+  "youtube": "https://youtu.be/EtE8CaYOY28"
  },
  "076-en": {
   "name": "076-en",
