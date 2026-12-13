@@ -1,5 +1,5 @@
 {
- "at": 1797191434,
+ "at": 1797191457,
  "jobb": [
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/film/satt-ihop.sh",
@@ -137,6 +137,11 @@
    "text": "produktion/youtube/shorts/gissa/.tmp/",
    "vad": "render",
    "koad": 1797191434
+  },
+  {
+   "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
+   "vad": "kontroll",
+   "koad": 1797191457
   }
  ]
 }
