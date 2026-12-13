@@ -2189,12 +2189,12 @@
   "name": "Gissa blomma 16:9"
  },
  "GA-fagel-16x9": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/GA-fagel-16x9-1205-1410.mp4",
-  "duration": 24.4,
-  "rendered": "2026-12-05 14:10 (ögat högre, vingen flaxar, fågelsång)",
-  "file": "produktion/youtube/shorts/gissa/arstider/fagel/fagel-liggande.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/GA-fagel-16x9-1213-1754.mp4",
+  "duration": 20.6,
+  "rendered": "2026-12-13 17:54 (utan flaggan på slutet, godkänd)",
+  "file": "produktion/youtube/shorts/gissa/arstider/fagel/fagel-liggande-mix.mp4",
   "status": "klar",
-  "name": "Gissa fagel 16:9",
+  "name": "Gissa fågeln 16:9 (Mix 9)",
   "approved": 1797179509103
  },
  "GA-glass-16x9": {
