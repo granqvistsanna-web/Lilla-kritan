@@ -13413,8 +13413,10 @@
   "duration": 266.8,
   "rendered": "2026-12-13 19:42 (Slutrendering, full kvalitet, samma som den godkända)",
   "file": "produktion/youtube/alfabet/abc-n-recept-3/abc-n-recept-3-en.mp4",
-  "status": "klar",
-  "approved": 1797106797953
+  "status": "schemalagd",
+  "approved": 1797106797953,
+  "publish": "2027-01-08 17:00",
+  "youtube": "https://youtu.be/3Oe8Vf9Cvwk"
  },
  "ABC-o3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-o3-en-1213-0453.mp4",
