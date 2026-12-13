@@ -1,14 +1,6 @@
 {
- "at": 1797196358,
+ "at": 1797197041,
  "jobb": [
-  {
-   "text": "avsnitt/083-taget-gar/scener/spar",
-   "vad": "kort bit",
-   "koad": 1797193091,
-   "start": 1797193407,
-   "slut": 1797193533,
-   "kod": 0
-  },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "kontroll",
@@ -130,7 +122,9 @@
    "text": "avsnitt/064-vintern-i-boken/scener/boken --de",
    "vad": "kontroll",
    "koad": 1797195478,
-   "start": 1797195764
+   "start": 1797195764,
+   "slut": 1797197041,
+   "kod": 0
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
