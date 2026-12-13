@@ -75,7 +75,7 @@ Egna uppladdningar på **Tiny Crayon TV**. YouTubes flerspråkiga ljudspår (eng
 | Little Animal Stories (mix, 55 min) | klar | se `en/youtube.md` | ✅ 7 dec (sessionen en-sang-abc) | 📅 27 dec 09:00, https://youtu.be/-XspU0_5JYg |
 | 012 Blue Song | klar | se `en/youtube.md` | ✅ 7 dec (sessionen en-sang-abc) | 📅 27 dec 17:00, https://youtu.be/hTargYWOQLs |
 | Pussel mix 6 (EN) | klar | se `en/youtube.md` | ✅ 7 dec (sessionen en-sang-abc) | 📅 28 dec 09:00, https://youtu.be/8HgLsvYs6PY |
-| 006 Orange Song v2 | klar | se `en/youtube.md` | ✅ 7 dec (sessionen en-sang-abc) | 📅 28 dec 17:00, https://youtu.be/ba0gctcsJJ0 (gamla AUjWBcFvvvA privat) |
+| 006 Orange Song v2 | klar | se `en/youtube.md` | ✅ 7 dec (sessionen en-sang-abc) | 📅 28 dec 17:00, https://youtu.be/fIZkTqJ_X5s (gamla AUjWBcFvvvA privat) |
 | ABC K (Crayon's ABC: The Letter K) | klar | se `en/youtube.md` | ✅ 7 dec (sessionen en-sang-abc) | 📅 29 dec 09:00, https://youtu.be/G4izFAOSFNg |
 | Pussel mix 6b (EN) | klar | se `en/youtube.md` | ✅ 7 dec (sessionen en-sang-abc) | 📅 29 dec 17:00, https://youtu.be/TUEx0DuWcqM |
 | ABC M (Crayon's ABC: The Letter M) | klar | se `en/youtube.md` | ✅ 7 dec (sessionen en-sang-abc) | 📅 30 dec 09:00, https://youtu.be/oYUx0yb6cr0 |
