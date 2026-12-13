@@ -45,8 +45,8 @@ Filmerna har en danssång. Den byts mot instrumentalen som i engelska B och D, s
 |---|---|---|---|
 | 0 | 077 + gemensamt | Wir melken die Kuh | klar som förhandsvisning, avgör röst och ton |
 | 1 | 064, 065 | Winter im Buch, Frühling im Buch | vintern är i säsong nu, våren går bäst; böckerna behöver inget intro – inspelad 13 dec, förhandsvisning på feedbacksidan (`064-de`, `065-de`) |
-| 2 | 052, 054, 055, 057 | Das Zebra zieht sich an, Das Lamm badet, Der Fuchs putzt Zähne, Die Katze wäscht sich die Pfoten | bäst av 2D-böckerna. Inspelade, introt klart, slutversioner i full kvalitet med miniatyr och YouTube-text på feedbacksidan 13/12 (052-de, 054-de, 055-de, 057-de) |
-| 3a | 023, 061 | Der Bär wäscht sich die Pfoten, Der Waschbär buddelt im Sand | flest visningar totalt och bäst takt av de nya; inspelade 13 dec, förhandsvisningar på väg, Sanna vill ha båda färdiga |
+| 2 | 052, 054, 055, 057 | Das Zebra zieht sich an, Das Lamm badet, Der Fuchs putzt Zähne, Die Katze wäscht sich die Pfoten | bäst av 2D-böckerna. Inspelade, introt klart, slutversioner i full kvalitet med miniatyr och YouTube-text och publicerade 13 dec (länkar i `kanal.md`) |
+| 3a | 023, 061 | Der Bär wäscht sich die Pfoten, Der Waschbär buddelt im Sand | flest visningar totalt och bäst takt av de nya; färdiga i full kvalitet 13 dec, på feedbacksidan (`023-de`, `061-de`); publicering väntar på Sannas ja |
 | 3b | 062, 063 | Sommer im Buch, Herbst im Buch | går bra, gör årstiderna klara på tyska; ut i rätt årstid, se *Omgång 3b* |
 | 4 | ABC E, ABC B | | egen växel, görs sist |
 | 5 | Mix av de färdiga böckerna | | den svenska sagomixen har 355 visningar, mixar drar mest |
