@@ -1,6 +1,6 @@
 # YouTube (engelska) – Avsnitt 077 Milking the Cow in the Book
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-077-en.mp4` (4:48). Miniatyr: saknas än (`miniatyrer`-skillen, engelsk bild).
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-077-en.mp4` (4:48). Miniatyr: `thumbnail/miniatyr-bok-en.png`.
 
 Svenska 077 är fortfarande i granskning (12 dec 2026): den engelska görs ändå (Sanna). Får den svenska en fix ska den engelska få samma fix.
 
@@ -8,7 +8,7 @@ En bilderbok utan sång (Little Animal Stories, Kritans bok, den uppfällbara bo
 
 Kapitlen är uppmätta med whisper på den engelska filmen och kollade mot radtiderna (whisper missade 1:30–2:10), avrundat nedåt, minst 10 s per kapitel. Mät om om filmen ändras. Boken är introt (inget *Little Animal Stories!*-intro, rösten börjar direkt), så första kapitlet heter *A book! A red barn*.
 
-**Krediten för `klonk` (CC BY 4.0) måste stå i beskrivningen** (kattluckan slår igen, 0:18 och 3:08), före prenumerera-raden nedan. Övriga ljud är CC0, ElevenLabs eller egna, och Kritans boks musik är ElevenLabs Music (ingen kredit).
+**Krediterna för `klonk` och `mjolk-hink-2` (CC BY 4.0) måste stå i beskrivningen** (kattluckan slår igen, 0:18 och 3:08), före prenumerera-raden nedan. Övriga ljud är CC0, ElevenLabs eller egna, och Kritans boks musik är ElevenLabs Music (ingen kredit).
 
 ## Titel
 
@@ -36,7 +36,7 @@ A crayon picture book in a pop-up book for little kids, about 1–3 years old. T
 
 Tiny Crayon TV is crayon cartoon songs and little stories for little kids: one thing at a time and lots of repetition.
 
-Sound: Soft hit wooden block by jorickhoofd (freesound.org), CC BY 4.0.
+Sound: Soft hit wooden block by jorickhoofd (freesound.org), CC BY 4.0. WWS Handmilking by Work With Sounds / Technical Museum of Slovenia (commons.wikimedia.org), CC BY 4.0.
 
 Subscribe to tiny crayon tv to find new songs and little stories for the youngest ones.
 

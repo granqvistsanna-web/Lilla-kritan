@@ -6,7 +6,7 @@ En bilderbok utan sång: Mama (ElevenLabs) berättar och djuren svarar med små 
 
 Kapitlen är räknade ur radtiderna (`DE=1`, `storyboard/rader.mjs`), avrundat nedåt. Mät om ifall filmen ändras eller får ett intro.
 
-**Krediten för `klonk` (CC BY 4.0) måste stå i beskrivningen.** Övriga ljud är CC0, ElevenLabs eller egna.
+**Krediterna för `klonk` och `mjolk-hink-2` (CC BY 4.0) måste stå i beskrivningen.** Övriga ljud är CC0, ElevenLabs eller egna.
 
 ## Titel
 
@@ -34,7 +34,7 @@ Ein gemaltes Pop-up-Bilderbuch für kleine Kinder von etwa 1 bis 3 Jahren, mit k
 
 Tiny Crayon TV: gemalte Lieder und kleine Geschichten für kleine Kinder.
 
-Ton: Soft hit wooden block von jorickhoofd (freesound.org), CC BY 4.0.
+Ton: Soft hit wooden block von jorickhoofd (freesound.org), CC BY 4.0. WWS Handmilking von Work With Sounds / Technical Museum of Slovenia (commons.wikimedia.org), CC BY 4.0.
 
 Abonniere Tiny Crayon TV und entdecke neue Lieder und kleine Geschichten für die Kleinsten.
 
