@@ -1,5 +1,5 @@
 {
- "at": 1797188121,
+ "at": 1797188126,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -18,18 +18,12 @@
    "kod": 0
   },
   {
-   "text": "avsnitt/069-raven-och-applena-i-boken",
-   "vad": "sätter ihop",
-   "koad": 1797184780,
-   "start": 1797186840,
-   "slut": 1797187235,
-   "kod": 0
-  },
-  {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797185067,
-   "start": 1797187713
+   "start": 1797187713,
+   "slut": 1797188126,
+   "kod": 0
   },
   {
    "text": "produktion/three-rum/render.mjs --de",
