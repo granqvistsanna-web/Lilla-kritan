@@ -1,5 +1,5 @@
 {
- "at": 1797177993,
+ "at": 1797178019,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -52,6 +52,11 @@
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1797177965
+  },
+  {
+   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken",
+   "vad": "sätter ihop",
+   "koad": 1797178019
   }
  ]
 }
