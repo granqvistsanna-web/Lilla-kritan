@@ -243,5 +243,6 @@ for name, f in (("video", cmd_video), ("bilder", cmd_bilder)):
     x.set_defaults(f=f)
 s.choices["video"].add_argument("--utan-bilder", action="store_true", help="ta bort gamla stillbilder")
 s.choices["bilder"].add_argument("--etikett", nargs="+"); s.choices["bilder"].add_argument("--rader", action="store_true")
-a = p.parse_args()
-a.f(a)
+if __name__ == "__main__":   # renderlage.py lånar mutate()
+    a = p.parse_args()
+    a.f(a)

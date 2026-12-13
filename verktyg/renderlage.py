@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Datorns renderingskö till fliken Renderas på feedbacksidan (renders.json på grenen `data`). Anropas av rendera-plats.sh.
+
+  renderlage.py koar PID KOMMANDO...    startar PID    klar PID KOD    publicera    --test
+
+Sidan är offentlig: bara sökvägen i repot och flaggorna läggs upp, aldrig hela kommandot."""
+import fcntl, json, os, re, subprocess, sys, time
+
+LAGE, SENAST = "/tmp/lk-renderlage.json", "/tmp/lk-renderlage-senast.json"
+
+
+def beskriv(cmd):
+    """Vad jobbet gäller: ur kommandot, annars ur skriptet det kör (sessionernas egna bygg.sh)."""
+    def stig(s):   # scenmappen hellre än skriptet som renderar den
+        alla = re.findall(r"(?:avsnitt/\d{3}|produktion/)[\w./-]*", s)
+        return next((x for x in alla if not x.endswith("render.mjs")), alla[0] if alla else "")
+    s = " ".join(cmd)
+    if not stig(s):
+        for a in cmd:
+            if a.endswith(".sh") and os.path.isfile(a):
+                s += "\n" + open(a, errors="ignore").read()
+    m = stig(s)
+    sprak = re.search(r"--(en|de)\b", s) or re.search(r"\bSPRAK=(en|de)\b", s)
+    vad = next((v for r, v in ((r"satt-ihop|hel-video", "sätter ihop"), (r"feedback\.py", "förhandsvideo"), (r"--kontroll\b", "kontroll"),
+                               (r"--fran\b", "kort bit"), (r"--snabb\b", "förhandsvisning")) if re.search(r, s)), "render")
+    namn = m or next((os.path.basename(a) for a in cmd if re.search(r"\.(sh|mjs|py)$", a)), "okänt jobb")
+    return {"text": namn + (f" --{sprak.group(1)}" if sprak else ""), "vad": vad}
+
+
+def lever(pid):
+    try:
+        os.kill(int(pid), 0)
+        return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+
+
+def stada(d, nu, lever=lever):
+    """Döda jobb blir avbrutna, jobb som aldrig fick en plats försvinner, de 15 senaste klara från ett dygn sparas."""
+    for p, j in d.items():
+        if "slut" not in j and not lever(p):
+            j.update(slut=nu, kod=137)
+    klara = sorted((p for p, j in d.items() if "slut" in j), key=lambda p: -d[p]["slut"])
+    behall = [p for p in klara if "start" in d[p] and nu - d[p]["slut"] < 86400][:15]
+    return {p: j for p, j in d.items() if "slut" not in j or p in behall}
+
+
+def andra(fn):
+    with open(LAGE, "a+") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        f.seek(0)
+        try:
+            d = json.load(f)
+        except ValueError:
+            d = {}
+        fn(d)
+        d = stada(d, int(time.time()))
+        f.seek(0), f.truncate()
+        json.dump(d, f, ensure_ascii=False)
+    return d
+
+
+def publicera():
+    from feedback import mutate
+    with open(SENAST, "a+") as f:   # en i taget; den som väntat och inte har något nytt gör ingenting
+        fcntl.flock(f, fcntl.LOCK_EX)
+        f.seek(0)
+        forra, d = f.read(), andra(lambda d: None)
+        ny = json.dumps(d, sort_keys=True)
+        if ny == forra:
+            return
+
+        def skriv(r):
+            r.clear()
+            r.update(at=int(time.time()), jobb=list(d.values()))
+        mutate("renders", skriv, "renderingskön på datorn")
+        f.seek(0), f.truncate()
+        f.write(ny)
+
+
+def test():
+    assert beskriv(["node", "verktyg/render-delat.mjs", "avsnitt/081-lilla-morot-i-boken/scener/boken", "--snabb"]) == {
+        "text": "avsnitt/081-lilla-morot-i-boken/scener/boken", "vad": "förhandsvisning"}
+    assert beskriv(["node", "avsnitt/004-x/scener/render.mjs", "avsnitt/004-x/scener/bad"])["text"] == "avsnitt/004-x/scener/bad"
+    assert beskriv(["bash", "avsnitt/077-x/film/satt-ihop.sh", "--de"]) == {"text": "avsnitt/077-x/film/satt-ihop.sh --de", "vad": "sätter ihop"}
+    assert beskriv(["bash", "/private/tmp/hemligt/bygg9.sh"]) == {"text": "bygg9.sh", "vad": "render"}
+    d = {"1": {"koad": 1}, "2": {"koad": 1, "start": 2}, "3": {"koad": 1}, "4": {"koad": 1, "start": 2, "slut": 5, "kod": 0}}
+    assert stada(d, 100, lambda p: p == "3") == {"2": {"koad": 1, "start": 2, "slut": 100, "kod": 137}, "3": {"koad": 1},
+                                                "4": {"koad": 1, "start": 2, "slut": 5, "kod": 0}}
+    print("ok")
+
+
+if __name__ == "__main__":
+    vad, *a = sys.argv[1:]
+    nu = int(time.time())
+    if vad == "--test":
+        test()
+    elif vad == "publicera":
+        publicera()
+    else:
+        if vad == "koar":
+            andra(lambda d: d.update({a[0]: {**beskriv(a[1:]), "koad": nu}}))
+        elif vad == "startar":
+            andra(lambda d: d.get(a[0], {}).update(start=nu))
+        elif vad == "klar":
+            andra(lambda d: d.get(a[0], {}).update(slut=nu, kod=int(a[1])))
+        # uppladdningen i en egen process utan kopplad utskrift: renderingen väntar aldrig på den
+        subprocess.Popen([sys.executable, os.path.abspath(__file__), "publicera"], start_new_session=True,
+                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

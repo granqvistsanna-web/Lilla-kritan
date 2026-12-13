@@ -133,6 +133,16 @@ h2.sec:first-of-type { margin-top: 0; }
 .vrow .when { font-size: 13px; color: var(--ink-4); font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) { .vrow { grid-template-columns: 56px minmax(0, 1fr) 36px; } .vrow .st, .vrow .when { display: none; } }
 
+/* Renderas */
+.rrow { grid-template-columns: 64px minmax(0, 1fr) 180px 150px; cursor: default; color: inherit; text-decoration: none; }
+a.rrow { cursor: pointer; } div.rrow:hover { background: none; }
+.rrow .sub { color: var(--ink-4); font-size: 13px; }
+.rrow .when { text-align: right; }
+.rrow progress { appearance: none; -webkit-appearance: none; flex: 1; min-width: 0; height: 6px; border: 0; border-radius: var(--r-pill); background: var(--wash-2); overflow: hidden; }
+.rrow progress::-webkit-progress-bar { background: var(--wash-2); }
+.rrow progress::-webkit-progress-value { background: var(--ink); } .rrow progress::-moz-progress-bar { background: var(--ink); }
+@media (max-width: 640px) { .rrow { grid-template-columns: 52px minmax(0, 1fr); row-gap: 0; } .rrow .st, .rrow .when { display: flex; grid-column: 2; text-align: left; } .rrow .name { white-space: normal; } }
+
 /* Julkalendern */
 .jrow { grid-template-columns: 22px minmax(0, 1fr) 170px 40px; }
 .manus { margin-bottom: var(--s-7); } .manus summary { list-style: none; cursor: pointer; margin: 0; } .manus summary::-webkit-details-marker { display: none; } .manus summary h2::before { content: "▸ "; color: var(--ink-4); } .manus[open] summary h2::before { content: "▾ "; } .manus[open] summary { margin-bottom: var(--s-4); } .manus table { width: 100%; border-collapse: collapse; font-size: 14px; } .manus td, .manus th { text-align: left; vertical-align: top; padding: var(--s-3) var(--s-4); border-top: 1px solid var(--hairline); }
@@ -232,6 +242,7 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
       <button class="tab" type="button" data-tab="granska">Att granska <span class="cnt" id="nGranska"></span></button>
       <button class="tab" type="button" data-tab="todo">Att göra <span class="cnt" id="nTodo"></span></button>
       <button class="tab" type="button" data-tab="publicera">Publicera <span class="cnt" id="nPub"></span></button>
+      <button class="tab" type="button" data-tab="renderas">Renderas <span class="cnt" id="nRend"></span></button>
       <details class="tabmenu" id="tabmenu"><summary class="tab" id="tabmenuBtn"><span id="tabmenuLbl">Projekt</span> <span class="cnt" id="nMenu"></span> ▾</summary>
         <div class="menu">
           <button type="button" data-tab="jul">Julkalendern <span class="cnt" id="nJul"></span></button>
@@ -263,6 +274,11 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
   <section class="view" id="v-publicera" hidden>
     <div class="vhead"><div><h1>Att publicera</h1><p class="lead" id="pubLead"></p></div></div>
     <div id="pubBody"></div>
+  </section>
+
+  <section class="view" id="v-renderas" hidden>
+    <div class="vhead"><div><h1>Renderas</h1><p class="lead" id="rendLead"></p></div></div>
+    <div id="rendBody"></div>
   </section>
 
   <section class="view" id="v-jul" hidden>
@@ -371,7 +387,7 @@ const isShort = id => /^(ABC-SH|GA|GB|G|JP|T)-/.test(id) || id.startsWith("gissa
 const typeOf = id => /^\d{3}/.test(id) ? "avsnitt" : /^J\d\d/.test(id) ? "jul" : id.startsWith("B-") ? "bg" : "ovrigt";
 const ORDER = ["avsnitt", "jul", "ovrigt", "bg"];
 
-const LISTS = ["granska", "todo", "publicera", "jul", "engelska", "tyska", "alla", "assets"];
+const LISTS = ["granska", "todo", "publicera", "renderas", "jul", "engelska", "tyska", "alla", "assets"];
 let ALL = GROUPS.flatMap(g => g.eps.map(e => ({ id: e[0], name: e[1], group: g.name })));
 let items = [], videos = {}, db = null, loaded = false;
 let view = "granska", from = "granska", filter = "alla";
@@ -467,6 +483,7 @@ function render() {
   if (view === "granska") renderGranska();
   else if (view === "todo") renderTodo();
   else if (view === "publicera") renderPub();
+  else if (view === "renderas") { renderRend(); loadRend(); }
   else if (view === "jul") renderJul();
   else if (view === "engelska") renderEng();
   else if (view === "tyska") renderTy();
@@ -524,6 +541,70 @@ function renderPub() {
   const groups = ORDER.map(t => [t, r.filter(e => typeOf(e.id) === t)]).filter(g => g[1].length);
   put($("#pubBody"), groups.length ? groups.map(([t, eps]) => `<h2 class="sec">${TYPES.find(x => x[0] === t)[1]} <span class="cnt">${eps.length}</span></h2><div class="cards">${eps.map(card).join("")}</div>`).join("")
     : `<div class="empty">${loaded ? "Inget godkänt än. Tryck Godkänn på en video när den är klar." : "Laddar…"}</div>`);
+}
+// Renderas: molnet läses direkt ur GitHub Actions, datorns kö ur renders.json (verktyg/renderlage.py).
+const ACT = "https://api.github.com/repos/granqvistsanna-web/Lilla-kritan/actions/";
+const rend = { runs: [], jobs: {}, mac: {}, at: 0, err: "", macErr: "", busy: false };
+// "avsnitt/077-…/scener/boken --de" → { id: "077-de", name, sub }
+function rendName(text) {
+  const lang = (text.match(/ --(en|de)\b/) || [])[1], path = text.replace(/ --.*$/, "").trim(), suf = lang ? "-" + lang : "";
+  const ep = path.match(/avsnitt\/(\d{3})-([^/]*)/), abc = path.match(/abc-([a-zåäö])-recept-(\d)/), base = ep ? ep[1] : abc ? "ABC-" + abc[1] + abc[2] : "";
+  const known = id => { const n = nameOf(id); return n === id ? "" : n.replace(/^\d{3} /, ""); };   // utan namn på sidan ger nameOf bara id:t
+  const name = !base ? path.replace(/\/$/, "").split("/").slice(-2).join(" / ")
+    : known(base + suf) || (known(base) || (ep ? ep[2].replace(/-/g, " ") : "Bokstaven " + abc[1].toUpperCase())) + (lang ? lang === "en" ? " (engelska)" : " (tyska)" : "");
+  return { id: base && base + suf, name, sub: (path.match(/\/scener[^/]*\/([^/.]+)\/?$/) || [])[1] || "" };
+}
+const ago = s => s < 60 ? "under 1 min" : s < 3600 ? Math.round(s / 60) + " min" : Math.floor(s / 3600) + " h " + Math.round(s % 3600 / 60) + " min";
+function rendRows() {
+  const now = Date.now() / 1000, ts = s => +new Date(s) / 1000;
+  const cloud = rend.runs.map(r => {
+    const m = r.display_title.match(/^Rendera (.*?)\s*\((\d+) bitar\)/) || [, r.display_title, 0], jobs = (rend.jobs[r.id] || []), bits = jobs.filter(j => /^rendera/.test(j.name));
+    const begun = bits.filter(j => j.status !== "queued" && j.started_at), done = bits.filter(j => j.conclusion === "success").length, active = r.status !== "completed";
+    // ett jobb räknas som igång när någon bit har börjat; körningens egen status hoppar tillbaka till "queued" mellan bitarna
+    const run = active && (bits.length ? begun.length > 0 : r.status === "in_progress");
+    return { where: "Moln", url: r.html_url, ...rendName(m[1]), vad: /--snabb/.test(m[1]) ? "förhandsvisning" : "", state: !active ? r.conclusion === "success" ? "ok" : r.conclusion === "cancelled" ? "stopp" : "fel" : run ? "kor" : "ko",
+      done, total: +m[2], queued: ts(r.created_at), start: run && begun.length ? Math.min(...begun.map(j => ts(j.started_at))) : ts(r.created_at), end: ts(r.updated_at) };
+  });
+  const mac = (rend.mac.jobb || []).map(j => ({ where: "Dator", ...rendName(j.text), vad: j.vad === "render" ? "" : j.vad, queued: j.koad, start: j.start, end: j.slut,
+    state: j.slut ? j.kod === 0 ? "ok" : [129, 130, 137, 143].includes(j.kod) ? "stopp" : "fel" : j.start ? "kor" : "ko" }));
+  return [...cloud, ...mac].map(x => ({ ...x, secs: x.state === "ko" ? now - x.queued : x.state === "kor" ? now - x.start : x.end - x.start }));
+}
+function renderRend() {
+  const all = rendRows(), by = s => all.filter(x => x.state === s), run = by("kor").sort((a, b) => a.start - b.start), q = by("ko").sort((a, b) => a.queued - b.queued);
+  const past = all.filter(x => !["kor", "ko"].includes(x.state)).sort((a, b) => b.end - a.end).slice(0, 15);
+  if (rend.at) $("#nRend").textContent = run.length + q.length || "";
+  const row = x => { const t = x.url ? "a" : "div", st = { ok: ["klar", "Klar"], fel: ["granska", "Misslyckades"], stopp: ["arkiv", "Avbruten"], ko: ["plan", "Väntar"] }[x.state];
+    return `<${t} class="vrow rrow"${x.url ? ` href="${esc(x.url)}" target="_blank" rel="noopener"` : ""}><span class="sub">${x.where}</span>
+      <span class="name">${x.id ? `<span class="num">${esc(x.id)}</span>&nbsp; ` : ""}${esc(x.name)} <span class="sub">${esc([x.sub, x.vad].filter(Boolean).join(", "))}</span></span>
+      <span class="st">${x.state !== "kor" ? `<span class="dot ${st[0]}"></span>${st[1]}` : x.total ? x.done >= x.total ? "Sätts ihop" : `<progress max="${x.total}" value="${x.done}" aria-label="Klara bitar"></progress>${x.done} av ${x.total}` : `<span class="dot pagar"></span>Renderas`}</span>
+      <span class="when">${x.state === "ko" ? "väntat " + ago(x.secs) : x.state === "kor" ? "i " + ago(x.secs) : esc(when(new Date(x.end * 1000))) }</span></${t}>`; };
+  const sec = (h, xs, none) => `<h2 class="sec">${h} <span class="cnt">${xs.length}</span></h2><div class="panel">${xs.length ? `<div class="rows">${xs.map(row).join("")}</div>` : `<div class="empty">${none}</div>`}</div>`;
+  const old = rend.mac.at && Date.now() / 1000 - rend.mac.at > 3 * 3600 && run.some(x => x.where === "Dator");
+  $("#rendLead").textContent = !rend.at ? "Laddar…" : [rend.err || `Molnet lästes ${when(new Date(rend.at))}.`, rend.macErr || (rend.mac.at ? `Datorn rapporterade senast ${when(new Date(rend.mac.at * 1000))}${old ? ", så den kan ha stannat eller sova" : ""}.` : "Datorn har inte rapporterat än."),
+    token ? "" : "Utan nyckel uppdateras sidan var femte minut."].filter(Boolean).join(" ");
+  put($("#rendBody"), !rend.at ? "" : sec("Renderas nu", run, "Inget renderas just nu.") + sec("Väntar", q, "Ingen kö.") + sec("Senaste", past, "Inget klart än."));
+}
+// En nyckel utan rätt till Actions får nej; då läses samma offentliga svar utan nyckel
+async function actGet(p) {
+  let r = await fetch(ACT + p, { headers: token ? auth() : {}, cache: "no-store" });
+  if (!r.ok && token) r = await fetch(ACT + p, { cache: "no-store" });
+  if (!r.ok) throw new Error([403, 429].includes(r.status) ? "GitHub tillåter inte fler frågor just nu, molnet visas igen inom en timme." : "Kunde inte läsa molnet (" + r.status + ").");
+  return r.json();
+}
+async function loadRend() {
+  // utan nyckel 60 frågor i timmen: var femte minut, högst fyra per gång (48 i timmen)
+  if (rend.busy || Date.now() - rend.at < (token ? 50000 : 295000)) return;
+  rend.busy = true;
+  await Promise.all([
+    ghGet("renders.json").then(d => { rend.mac = d.data; rend.macErr = ""; }, () => { rend.macErr = "Kunde inte läsa datorns kö."; }),
+    (async () => {
+      const runs = (await actGet("workflows/render.yml/runs?per_page=40")).workflow_runs, active = runs.filter(r => r.status !== "completed").sort((a, b) => (b.status === "in_progress") - (a.status === "in_progress"));
+      const jobs = {};
+      await Promise.all(active.slice(0, token ? 20 : 3).map(async r => { jobs[r.id] = (await actGet(`runs/${r.id}/jobs?per_page=100`)).jobs; }));
+      rend.runs = runs; rend.jobs = jobs; rend.err = "";
+    })().catch(e => { rend.err = /GitHub|molnet/.test(e.message) ? e.message : "Kunde inte läsa molnet."; })
+  ]);
+  rend.at = Date.now(); rend.busy = false; renderRend();
 }
 // Julkalendern: lucka 1–24 as a checklist. Done = Schemalagd or Live on YouTube.
 const JUL = Array.from({ length: 24 }, (_, i) => "J" + String(i + 1).padStart(2, "0"));
