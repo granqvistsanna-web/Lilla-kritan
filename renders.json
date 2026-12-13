@@ -1,14 +1,6 @@
 {
- "at": 1797197431,
+ "at": 1797197542,
  "jobb": [
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1797193499,
-   "start": 1797193499,
-   "slut": 1797193947,
-   "kod": 0
-  },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "förhandsvisning",
@@ -136,7 +128,9 @@
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "förhandsvisning",
    "koad": 1797196012,
-   "start": 1797196358
+   "start": 1797196358,
+   "slut": 1797197541,
+   "kod": 0
   },
   {
    "text": "r5.sh --de",
