@@ -1,14 +1,6 @@
 {
- "at": 1797194649,
+ "at": 1797194653,
  "jobb": [
-  {
-   "text": "avsnitt/083-taget-gar/scener/spar",
-   "vad": "kort bit",
-   "koad": 1797192431,
-   "start": 1797192431,
-   "slut": 1797192559,
-   "kod": 0
-  },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797194647,
-   "start": 1797194647
+   "start": 1797194647,
+   "slut": 1797194653,
+   "kod": 0
   }
  ]
 }
