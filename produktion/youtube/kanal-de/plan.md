@@ -1,6 +1,6 @@
 # Plan: tyska versioner till Kleine Kreide
 
-Skriven 12 dec 2026 (Sanna: *"plan more german translation of best performing videos but not songs"*). Sanna sa ja till Mama och runda 1 den 12–13 dec; 064 och 065 är inspelade 13 dec. Receptet är det engelska (`../kanal-en/plan-alla-avsnitt.md`) plus lärdomarna från 077 på tyska.
+Skriven 12 dec 2026 (Sanna: *"plan more german translation of best performing videos but not songs"*). Sanna sa ja till Mama och runda 1 den 12–13 dec; 064 och 065 är inspelade 13 dec och färdiga i full kvalitet med miniatyr och YouTube-text (`avsnitt/064-…/de/youtube.md`, `065-…`), inte uppladdade än. Receptet är det engelska (`../kanal-en/plan-alla-avsnitt.md`) plus lärdomarna från 077 på tyska.
 
 Shorts: [`plan-shorts.md`](plan-shorts.md).
 
