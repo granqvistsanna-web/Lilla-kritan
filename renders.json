@@ -1,5 +1,5 @@
 {
- "at": 1797180565,
+ "at": 1797180566,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -135,7 +135,8 @@
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "förhandsvisning",
-   "koad": 1797180354
+   "koad": 1797180354,
+   "start": 1797180565
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
