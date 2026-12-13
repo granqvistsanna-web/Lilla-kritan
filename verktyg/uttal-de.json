@@ -113,6 +113,12 @@
 ],
 "ljud": "De-becher.ogg"
 },
+"Beeren": {
+"ipa": [
+"ˈbeːʁən"
+],
+"ljud": "De-Beeren.ogg"
+},
 "Biene": {
 "ipa": [
 "ˈbiːnə"
@@ -184,6 +190,12 @@
 "boːt"
 ],
 "ljud": "De-Boot.ogg"
+},
+"Brumm": {
+"ipa": [
+"bʁʊm"
+],
+"ljud": "De-brumm.ogg"
 },
 "Buch": {
 "ipa": [
@@ -690,6 +702,12 @@
 "ˈkɪt͡sl̩t"
 ],
 "ljud": "De-kitzelt.ogg"
+},
+"Kleine": {
+"ipa": [
+"ˈklaɪ̯nə"
+],
+"ljud": "De-kleine.ogg"
 },
 "Kleinen": {
 "ipa": [
@@ -1239,6 +1257,10 @@
 ],
 "ljud": "De-Stöcke.ogg"
 },
+"Tiergeschichten": {
+"ipa": [],
+"ljud": ""
+},
 "Toll": {
 "ipa": [
 "tɔl"
@@ -1674,6 +1696,12 @@
 ],
 "ljud": "De-brauchen.ogg"
 },
+"brumm": {
+"ipa": [
+"bʁʊm"
+],
+"ljud": "De-brumm.ogg"
+},
 "buddelt": {
 "ipa": [
 "ˈbʊdl̩t"
@@ -1772,6 +1800,12 @@
 "dʁaʊ̯f"
 ],
 "ljud": "De-drauf.ogg"
+},
+"draußen": {
+"ipa": [
+"ˈdʁaʊ̯sn̩"
+],
+"ljud": "De-draußen.ogg"
 },
 "drei": {
 "ipa": [
@@ -2409,6 +2443,12 @@
 "ˈmyːdə"
 ],
 "ljud": "De-müde.ogg"
+},
+"nach": {
+"ipa": [
+"naːx"
+],
+"ljud": "De-nach.ogg"
 },
 "nass": {
 "ipa": [

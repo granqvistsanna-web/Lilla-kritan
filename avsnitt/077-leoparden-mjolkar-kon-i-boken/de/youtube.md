@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 077 Wir melken die Kuh
 
-Prov på tyska (Sanna 12 dec 2026). Kanal: inte bestämd, det finns ingen tysk kanal. Fil: `077-de`, ca 4:46 med det tyska prenumerera-kortet (*Abonnieren*). Miniatyr: `thumbnail/miniatyr-bok-de.png`.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-077-de.mp4` (4:46, med det tyska prenumerera-kortet *Abonnieren*). Inte uppladdad än. Miniatyr: `thumbnail/miniatyr-bok-de.png`.
 
 En bilderbok utan sång: Mama (ElevenLabs) berättar och djuren svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
@@ -11,7 +11,7 @@ Kapitlen är räknade ur radtiderna (`DE=1`, `storyboard/rader.mjs`), avrundat n
 ## Titel
 
 ```
-Wir melken die Kuh 🐄🥛 | Bilderbuch für Kleinkinder: Auf dem Bauernhof | Tiny Crayon TV
+Wir melken die Kuh 🐄🥛 | Bilderbuch für Kleinkinder: Auf dem Bauernhof | Kleine Kreide
 ```
 
 ## Beskrivning
@@ -32,11 +32,11 @@ Ein gemaltes Pop-up-Bilderbuch für kleine Kinder von etwa 1 bis 3 Jahren, mit k
 3:43 Wir zählen die Katzen
 4:15 Tschüss, bis bald!
 
-Tiny Crayon TV: gemalte Lieder und kleine Geschichten für kleine Kinder.
+Kleine Kreide: gezeichnete Geschichten für kleine Kinder. Es passiert immer nur eine Sache auf einmal, mit vielen Wiederholungen.
 
 Ton: Soft hit wooden block von jorickhoofd (freesound.org), CC BY 4.0. WWS Handmilking von Work With Sounds / Technical Museum of Slovenia (commons.wikimedia.org), CC BY 4.0.
 
-Abonniere Tiny Crayon TV und entdecke neue Lieder und kleine Geschichten für die Kleinsten.
+Abonniere Kleine Kreide und entdecke neue kleine Geschichten für die Kleinsten.
 
 #bilderbuch #kleinkinder #bauernhof
 ```
@@ -44,7 +44,7 @@ Abonniere Tiny Crayon TV und entdecke neue Lieder und kleine Geschichten für di
 ## Taggar
 
 ```
-bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschichten, vorlesen, pop-up buch, bauernhof, bauernhof für kinder, tiere auf dem bauernhof, kuh, kuh melken, milch, woher kommt die milch, katze, katzenbabys, leopard, scheune, heu, zählen bis vier, zählen lernen, erste wörter, sprechen lernen, kleinkinder, kindergarten, kita, ab 1 jahr, ab 2 jahren, deutsch für kinder, tiny crayon tv
+bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschichten, vorlesen, pop-up buch, bauernhof, bauernhof für kinder, tiere auf dem bauernhof, kuh, kuh melken, milch, woher kommt die milch, katze, katzenbabys, leopard, scheune, heu, zählen bis vier, zählen lernen, erste wörter, sprechen lernen, kleinkinder, kindergarten, kita, ab 1 jahr, ab 2 jahren, deutsch für kinder, kleine kreide
 ```
 
 ## Inställningar

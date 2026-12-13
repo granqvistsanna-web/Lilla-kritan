@@ -23,7 +23,7 @@ Visningar på Lilla Kritan 12 dec, avlästa på kanalsidan. Per dag är ungefär
 
 Siffrorna är små, så ordningen är en fingervisning. 023 har flest visningar totalt av bilderböckerna.
 
-**Bevakas, inte med än:** 061 Tvättbjörnen (58 på 2 d, för ny) och 069 Räven och äpplena (206 på ett dygn på Tiny Crayon TV, men inte ute på svenska än). Ta med dem om de håller i sig.
+**Bevakades 12 dec:** 061 Tvättbjörnen höll i sig och är med i omgång 3. 069 Räven och äpplena och 059 Räven plockar blåbär är reserver, se *Omgång 3*.
 
 ### ABC: bara B och E
 
@@ -46,11 +46,54 @@ Filmerna har en danssång. Den byts mot instrumentalen som i engelska B och D, s
 | 0 | 077 + gemensamt | Wir melken die Kuh | klar som förhandsvisning, avgör röst och ton |
 | 1 | 064, 065 | Winter im Buch, Frühling im Buch | vintern är i säsong nu, våren går bäst; böckerna behöver inget intro – inspelad 13 dec, förhandsvisning på feedbacksidan (`064-de`, `065-de`) |
 | 2 | 052, 054, 055, 057 | Das Zebra zieht sich an, Das Lamm badet, Der Fuchs putzt Zähne, Die Katze wäscht sich die Pfoten | bäst av 2D-böckerna. Inspelade, introt klart, snabba förhandsvisningar på feedbacksidan 13/12 (052-de, 054-de, 055-de, 057-de); slutrendering, miniatyrer och YouTube-texter kvar |
-| 3 | 023, 059, 063, 062 | Der Bär wäscht sich die Pfoten, Der Fuchs pflückt Blaubeeren, Herbst im Buch, Sommer im Buch | 059 och 063 återanvänder rävens ljud |
+| 3a | 023, 061 | Der Bär wäscht sich die Pfoten, Der Waschbär baut im Sand | flest visningar totalt och bäst takt av de nya; kan publiceras direkt, se *Omgång 3* |
+| 3b | 062, 063 | Sommer im Buch, Herbst im Buch | går bra, men bör ut i rätt årstid |
 | 4 | ABC E, ABC B | | egen växel, görs sist |
 | 5 | Mix av de färdiga böckerna | | den svenska sagomixen har 355 visningar, mixar drar mest |
 
 Vintern bör ut före slutet av januari. Publicera 2–3 i veckan i stället för allt på en gång.
+
+## Omgång 3 (planerad 13 dec 2026, väntar på Sannas ja till inspelning)
+
+Visningar på Lilla Kritan 13 dec, avlästa på kanalsidan. "Sedan i går" är skillnaden mot tabellen ovan.
+
+| Avsnitt | Visningar | Ålder | Per dag | Sedan i går | Beslut |
+|---|---|---|---|---|---|
+| 023 Björnen tvättar händerna | 338 | 1 mån | ca 10 | +13 | **3a**, flest visningar av alla enskilda bilderböcker och växer fortfarande |
+| 061 Tvättbjörnen bygger i sanden | 76 | 3 d | ca 25 | +18 | **3a**, bäst takt av de återstående |
+| 062 Sommaren i boken | 113 | 5 d | ca 23 | +6 | **3b** |
+| 063 Hösten i boken | 154 | 7 d | ca 22 | +3 | **3b** |
+| 059 Räven plockar blåbär | 157 | 12 d | ca 13 | +2 | reserv: planar ut, och Mama betonade *Blaubeeren* fel i fyra av fyra tagningar, ordet hela berättelsen handlar om |
+| 069 Räven och äpplena | inte ute på svenska | | | | reserv: 210 på Tiny Crayon TV, mest där, men bara +4 sedan i går. Svenska filmen görs klar först |
+
+**Ordning:** 3a spelas in först och kan publiceras i januari. 3b görs direkt efter eller läggs på hög: *Sommer im Buch* publiceras lagom till juni och *Herbst im Buch* i september, som *Frühling im Buch* som ligger på 28 februari. Vill Sanna ha fyra filmer att publicera i januari byts 3b mot 059 och 069.
+
+### Vad varje film behöver
+
+| Avsnitt | Längd (EN) | Tecken (EN) | Kod | Ljud och intro | Att se upp med |
+|---|---|---|---|---|---|
+| 023 | 3:46 | 908 | `?de`/`--de` efter mönstret i 057 | björnens *Hallo!* och *Tschüss!*, tyskt intro med björnen | handlar om samma sak som 057 (tvätta tassarna): publicera dem minst två veckor isär. Björnens ljud väljs efter tur i `scener/badet/index.html`, inte i `rader.mjs` |
+| 061 | 4:36 | 1 417 | `?de`/`--de` som 054, `VATTEN`, `GNUGG`, `RINNER`, `PLASK` och `KLIPP` mäts om | tvättbjörnens *Hallo!* och *Tschüss!*, tyskt intro med tvättbjörnen | *Waschbär* gör "raccoons love to wash things" till en riktig tysk poäng. `blubb` är CC BY och måste stå i beskrivningen |
+| 062 | 5:20 | 1 417 | `DE` och `rost-de.mjs` som 065 | grodans *Hallo!* och *Tschüss!*, *ribbit* blir *quak*; inget intro | räkning *ein, zwei Türme* och fyra färger på blommorna |
+| 063 | 6:14 | 1 684 | `DE` och `rost-de.mjs` som 065 | rävens hälsningar finns (`rav-gullig-de`); inget intro | längst av alla: stryk ekorren/svampen-prat där bilden räcker. Flugsvampen: *giftig* sägs lugnt, inte som varning |
+
+### Lärdomar från omgång 2 som gäller här
+
+1. Läs `ordlista.md`, *Ord som Mama säger fel*, innan manuset skrivs. Byt ordet i stället för att ta om.
+2. Räkning i takt med en rörelse skrivs *Eins… zwei… drei!*.
+3. Hela tagningen delas med exakta klipp i pauserna, sedan `tysk-ljudkoll` på listan och på den färdiga filmen.
+4. Djurens hälsningar: prompten "says one German word … nothing else is said". Whisper-kolla varje tagning.
+5. Manusen granskas av en fristående Claude-subagent före inspelning, YouTube-texterna före uppladdning.
+
+### Kostnad
+
+Manusen är ca 5 400 tecken på engelska (3a 2 300, 3b 3 100). I omgång 2 blev inspelningen ungefär dubbelt så lång som manusen: räkna med **ca 11 500 tecken** i ElevenLabs (3a ca 5 000, 3b ca 6 500), plus några få krediter för djurljuden och två inspelningsfria intron.
+
+### Beslut för Sanna
+
+1. Ja till 3a (023 och 061): manus och granskning först, sedan inspelning.
+2. 3b nu på hög, eller 059 och 069 i stället så att allt kan ut i januari?
+3. Ingen tysktalande har lyssnat på någon film än. Helst en gång före omgång 3, annars upprepas samma fel i fyra filmer till.
 
 ## Omgång 0: gemensamt först
 

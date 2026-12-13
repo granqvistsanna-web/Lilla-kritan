@@ -1,0 +1,33 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-bjorn  [happy] Oh! Ein Bär!
+04-hej-bjornen-hej  [happy] Hallo, kleiner Bär!
+05-vad-kladdig-ar  [laughs] Huch! Du klebst ja überall!
+06-titta-honung-golvet  [chuckles] Schau mal! Honig auf dem Boden!
+07-val-tvatta-handerna  [cheerful] Wollen wir die Pfoten waschen?
+08-bjornen-gommer-visst  [chuckles] Oh! Versteckst du etwa deine Pfoten?
+09-vad-gor  [curious] Hm… was machen wir denn da?
+10-titta-kritan-ritar  [happy] Schau mal, der Malstift malt was!
+11-tval-varsagod-bjornen  [happy] Seife! Bitte schön, kleiner Bär.
+12-saga-tack  [happy] Danke, lieber Malstift!
+13-tack  [cheerful] Und jetzt waschen!
+14-tvalen-ar-hal  [surprised] Hui! Die Seife ist ja rutschig!
+15-gang-till  [laughs] Haha! Und noch mal!
+16-tvatta-bort-all  [cheerful] Jetzt waschen wir den Honig ab!
+17-forst-ena-tassen  [happy] Erst die eine Pfote. Rubbel, rubbel… sauber!
+18-andra-tassen-gnugga  [happy] Und die andere Pfote. Rubbel, rubbel… sauber!
+19-lite-honung-ar  [curious] Hm… irgendwo klebt noch Honig. Aber wo?
+20-hjalpa-bjornen-se  [warm] Hilfst du dem Bären? Siehst du den Honig?
+21-dar-nosen  [happy] Da ist er! Auf der Nase!
+22-gnugga-gnugga-ren  [happy] Jetzt die Nase. Rubbel, rubbel… sauber!
+23-bubblor  [surprised] Oh! Seifenblasen!
+24-ar-alldeles-ren  [happy] Alles sauber, kleiner Bär! Freust du dich?
+25-klapp-klapp-klapp  [cheerful] Klatsch, klatsch, klatsch!
+26-mmm-mjuk-handduk  [happy sigh] Mmm… schön weich.
+27-hej-bjornen-hej  [happy] Tschüss, kleiner Bär! Tschüss, Seife!
+28-hej-ses-snart  [warm] Bis bald!
+26b-blota-tassar  [surprised] Huch! Ganz nasse Pfoten! Tropf, tropf.
+26c-var-ar-handduken  [curious] Hm… wo ist denn das Handtuch?
+26d-kritan-ritar-igen  [happy] Schau mal, der Malstift malt noch was!
+26e-en-handduk-varsagod  [happy] Ein Handtuch! Bitte schön, kleiner Bär.
+26f-tack-kritan  [happy] Danke, lieber Malstift!

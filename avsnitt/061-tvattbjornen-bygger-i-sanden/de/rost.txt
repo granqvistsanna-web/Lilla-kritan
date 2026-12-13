@@ -1,0 +1,45 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-oj-en-spade  [happy] Oh! Eine Schaufel!
+04-hej-tvattbjornen  [happy] Hallo, kleiner Waschbär!
+05-hur-ar-det  [cheerful] Na, gefällt's dir am Strand?
+06-tycker-om-stranden  [happy] Oh ja, hier ist es schön!
+07-spade-i-sanden  [happy] Schau mal! Da steckt ja die Schaufel!
+08-grava-med-spaden  [curious] Willst du buddeln?
+09-ja-vad-kul  [cheerful] Juhu! Los geht's!
+46-grav-pa  [cheerful] Buddel, buddel, buddel! Huch, ist das Loch tief!
+11-vatten-i-gropen  [surprised] Oh! Da kommt ja Wasser!
+12-en-liten-pol  [happy] Eine kleine Pfütze!
+47-vill-tvatta  [playful] Pfoten waschen! Rubbel, rubbel!
+14-riktig-tvattbjorn  [chuckles] Du bist ja ein richtiger Waschbär!
+15-mer-vatten  [curious] Soll noch mehr Wasser rein?
+16-dar-borta  [warm] Da drüben ist ganz viel Wasser.
+48-forsoker-ta  [cheerful] Wasser in die Pfoten… und schnell zurück zur Pfütze!
+49-rann-ju-ut  [surprised] Ups! Alles rausgelaufen!
+19-rinner-ut-igen  [chuckles] Und noch mal! Ups! Wieder rausgelaufen!
+20-vill-inte-stanna  [warm] Oje. Das Wasser bleibt nicht in den Pfoten.
+21-inte-latt  [warm] Gar nicht so einfach, was?
+22-hur-ska-vattnet  [curious] Hm… wie kommt das Wasser ins Loch?
+23-kritan-ritar-nagot  [happy] Schau mal, der Malstift malt was in den Sand!
+24-en-hink-varsagod  [happy] Ein Eimer! Bitte schön, kleiner Waschbär.
+25-fin-hink  [happy] Ooh, so ein schöner gelber Eimer!
+26-tack-kritan  [happy] Danke, lieber Malstift!
+27-bara-vatten  [curious] Wollen wir damit Wasser holen?
+28-ja-det-gor-vi  [cheerful] Au ja!
+50-blir-full  [warm] Da kommt eine Welle… und der Eimer ist voll!
+30-vatten-plask-1  [happy] Rein mit dem Wasser… platsch!
+31-mer-vatten-i-gropen  [happy] Oh, so viel Wasser!
+32-vatten-plask-2  [cheerful] Und noch mal! Rein mit dem Wasser… platsch!
+51-sandig  [playful] Oh, die Schaufel ist voller Sand! Rubbel, rubbel!
+34-var-ar-hinken  [curious] Hm… wo ist denn der Eimer?
+35-kan-du-hjalpa  [warm] Hilfst du dem Waschbären? Siehst du den Eimer?
+36-ja-dar-i-vagorna  [happy] Da ist er! In den Wellen!
+37-fick-tillbaka  [happy] Die Welle bringt den Eimer zurück. Juhu!
+38-vatten-plask-3  [happy] Rein mit dem Wasser… platsch!
+39-en-liten-sjo  [happy sigh] Bis oben hin voll! Ein kleiner See!
+40-vad-bra-det-blev  [happy] Toll gemacht!
+52-skvatter  [playful] Platsch, platsch! Huch, das spritzt ja bis hierher!
+42-roligt-gora-sjo  [curious] Hat das Buddeln Spaß gemacht?
+53-plaskande  [laughs] Haha! So ein Geplansche!
+44-hej-da-tvattbjornen  [happy] Tschüss, kleiner Waschbär! Tschüss, Eimer!
+45-vi-ses-snart  [warm] Bis bald!
