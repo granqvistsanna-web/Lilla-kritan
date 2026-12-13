@@ -70,11 +70,11 @@
   "name": "Bä, bä, vita lamm"
  },
  "016": {
-  "duration": 159,
+  "duration": 159.0,
   "file": "avsnitt/016-blinka-lilla-stjarna/film/avsnitt-016-grovklipp.mp4",
-  "rendered": "2026-11-13 10:55",
+  "rendered": "2026-12-13 17:11 (ugglan hoar nu vid 0:21 och 2:24, långt borta. På YouTube ligger den gamla filmen från 13 nov, den här är inte uppladdad)",
   "status": "live",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/e3c8350bcfa0042429b24b2046e490ad.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/016-1213-1711.mp4",
   "videoId": "e3c8350bcfa0042429b24b2046e490ad",
   "youtube": "https://youtu.be/lYuuZQYO4WY",
   "name": "Blinka lilla stjärna"
