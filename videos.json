@@ -15035,5 +15035,13 @@
   "duration": 285.8,
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/forhandsvisning-077-de.mp4",
   "approved": 1797111719831
+ },
+ "064-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/064-de-1213-0954.mp4",
+  "duration": 338.1,
+  "rendered": "2026-12-13 09:55 (Förhandsvisning på tyska: Mama, 13 dec)",
+  "file": "avsnitt/064-vintern-i-boken/film/avsnitt-064-de.mp4",
+  "status": "granska",
+  "name": "064 Winter im Buch (tyska)"
  }
 }
