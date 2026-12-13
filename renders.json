@@ -1,5 +1,5 @@
 {
- "at": 1797183654,
+ "at": 1797184532,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro-en --de",
@@ -53,18 +53,12 @@
    "kod": 0
   },
   {
-   "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
-   "vad": "förhandsvisning",
-   "koad": 1797180916,
-   "start": 1797180916,
-   "slut": 1797180932,
-   "kod": 0
-  },
-  {
    "text": "r5.sh --de",
    "vad": "sätter ihop",
    "koad": 1797181266,
-   "start": 1797183356
+   "start": 1797183356,
+   "slut": 1797184531,
+   "kod": 0
   },
   {
    "text": "r5.sh --de",
