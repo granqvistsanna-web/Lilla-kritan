@@ -1,5 +1,5 @@
 {
- "at": 1797199081,
+ "at": 1797199084,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
@@ -126,6 +126,12 @@
    "vad": "förhandsvisning",
    "koad": 1797197749,
    "start": 1797199043
+  },
+  {
+   "text": "avsnitt/064-vintern-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797199080,
+   "start": 1797199081
   }
  ]
 }
