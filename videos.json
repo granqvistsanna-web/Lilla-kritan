@@ -15751,5 +15751,13 @@
   "file": "produktion/youtube/shorts/gissa/skogen/mus/mus-staende.mp4",
   "status": "granska",
   "name": "Gissa teckningen: mus"
+ },
+ "gissa-igelkott": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-igelkott-1213-1626.mp4",
+  "duration": 23.3,
+  "rendered": "2026-12-13 16:26 (Nytt ljud 13/12. På YouTube: publik sedan 11 nov, med det gamla ljudet. Den här filmen är inte uppladdad.)",
+  "file": "produktion/youtube/shorts/gissa/skogen/igelkott/igelkott-staende.mp4",
+  "status": "granska",
+  "name": "Gissa teckningen: igelkott"
  }
 }
