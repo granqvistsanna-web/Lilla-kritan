@@ -15489,9 +15489,11 @@
   "duration": 273.0,
   "rendered": "2026-12-13 19:08 (Slutversionen i full kvalitet. Alla repliker är kontrollerade; ingen tysktalande har lyssnat än.)",
   "file": "avsnitt/054-lammet-badar/film/avsnitt-054-de.mp4",
-  "status": "granska",
+  "status": "live",
   "name": "054 Das Lamm badet (tyska)",
-  "approved": 1797173445901
+  "approved": 1797173445901,
+  "publish": "2026-12-13 19:33",
+  "youtube": "https://youtu.be/ZeqA_OsLOtQ"
  },
  "055-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/055-de-1213-1908.mp4",
