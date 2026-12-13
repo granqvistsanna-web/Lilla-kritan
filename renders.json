@@ -1,5 +1,5 @@
 {
- "at": 1797180795,
+ "at": 1797180810,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -36,14 +36,6 @@
    "koad": 1797177854,
    "start": 1797179794,
    "slut": 1797180159,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/016-blinka-lilla-stjarna/film/avsnitt-016-grovklipp.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1797177940,
-   "start": 1797178271,
-   "slut": 1797178288,
    "kod": 0
   },
   {
@@ -137,7 +129,9 @@
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "förhandsvisning",
    "koad": 1797180583,
-   "start": 1797180794
+   "start": 1797180794,
+   "slut": 1797180809,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/frukost/prov-ton-agg-in",
