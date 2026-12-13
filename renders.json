@@ -1,14 +1,6 @@
 {
- "at": 1797193533,
+ "at": 1797193947,
  "jobb": [
-  {
-   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1797188740,
-   "start": 1797191315,
-   "slut": 1797191935,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1797193499,
-   "start": 1797193499
+   "start": 1797193499,
+   "slut": 1797193947,
+   "kod": 0
   }
  ]
 }
