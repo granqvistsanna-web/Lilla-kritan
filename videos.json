@@ -16016,5 +16016,13 @@
    }
   ],
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/063-de-1213-2302.mp4"
+ },
+ "064-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/064-pl-1213-2308.mp4",
+  "duration": 329.7,
+  "rendered": "2026-12-13 23:09 (förhandsvisning, Julias röst)",
+  "file": "avsnitt/064-vintern-i-boken/film/avsnitt-064-pl.mp4",
+  "status": "granska",
+  "name": "064 Zima w książeczce (polska)"
  }
 }
