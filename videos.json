@@ -15481,12 +15481,12 @@
   "approved": 1797173461197
  },
  "054-de": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/054-de-1213-1545.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/054-de-1213-1907.mp4",
   "duration": 273.0,
-  "rendered": "2026-12-13 15:46 (Snabb förhandsvisning (låg upplösning): hela filmen på tyska med Mama, tyskt intro (Kleine Tiergeschichten!) och djurens Hallo och Tschüss.)",
+  "rendered": "2026-12-13 19:08 (Slutversionen i full kvalitet. Alla repliker är kontrollerade; ingen tysktalande har lyssnat än.)",
   "file": "avsnitt/054-lammet-badar/film/avsnitt-054-de.mp4",
-  "status": "klar",
-  "name": "Das Lamm badet (tyska)",
+  "status": "granska",
+  "name": "054 Das Lamm badet (tyska)",
   "approved": 1797173445901
  },
  "055-de": {
