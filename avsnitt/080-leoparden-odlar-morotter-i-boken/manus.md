@@ -13,8 +13,8 @@ Berättelsen är Sannas egen (2026-12-13): leoparden vattnar morötterna, fågel
 | 3 · Röst | ✅ godkänd av Sanna 2026-12-13 (*"Yes, gate 4"*). Tagning 1 (Eleven v4, Malin, hela manuset i ett), 08 ur tagning 2 (*"med"* var otydligt i tagning 1). 41 filer i `assets/ljud/roster/leoparden-odlar-morotter-i-boken/`, original och `normalisera.py` i `produktion/ljud-original/roster/leoparden-odlar-morotter-i-boken/` | [`ljud/provlyssna-080-rost.m4a`](ljud/provlyssna-080-rost.m4a) |
 | 4 · Ljud | ✅ godkänd av Sanna 2026-12-13 (*"Yes, gate 5"*). Allt ur ljudbanken; kurret B (ljusare), vattnet A, moroten i kärran B | [`ljud-effekter.md`](ljud-effekter.md), [`ljud/provlyssna-080-ljud.m4a`](ljud/provlyssna-080-ljud.m4a) |
 | 5 · Animatik | ✅ godkänd av Sanna 2026-12-13 (*"Yes, gate 6"*). 4:06, 54 bilder, med tio nya leopardljud (Sanna 2026-12-13: *"create some more leo sounds"*) | [`storyboard/animatik.mp4`](storyboard/animatik.mp4), [`storyboard/storyboard.md`](storyboard/storyboard.md), [`ljud/provlyssna-nya-spinn.m4a`](ljud/provlyssna-nya-spinn.m4a) |
-| 6a | ⏳ stillbilderna ur filmscenen väntar på Sannas ja 2026-12-13 | [`stillbilder-6a.jpg`](stillbilder-6a.jpg), scenen i `scener/boken/` |
-| 6b | inte börjat: rörlig förhandsvisning (`--snabb`), efter 6a | – |
+| 6a | ✅ godkänd av Sanna 2026-12-13 (*"Yes, preview"*), en stillbild per rad ur filmscenen | [`stillbilder-6a.jpg`](stillbilder-6a.jpg), scenen i `scener/boken/` |
+| 6b | ✅ förhandsvisning 1 (4:13) godkänd av Sanna 2026-12-13 (*"Approve, render final"*), slutrendering i molnet. Rättat efter egen genomgång: fågeln äter vidare på rad 13, månen hel, moroten bärs under ansiktet | [`film/forhandsvisning-080-6b.mp4`](film/forhandsvisning-080-6b.mp4) |
 
 ## Kort
 

@@ -80,7 +80,7 @@ const TURER = [
   [UPPAT('16b'), UPPAT('16b') + 1.2, J13, GP, 1, 0.1], [S('16d') + 0.4, S('16d') + 1.35, GP, J13, -1, 0.06], [S('18') - 0.01, S('18'), J13, GP, -1, 0],
   [S('23') + 0.75, S('23') + 1.5, GP, STOPP, -1, 0.02], [S('23') + 1.95, S('23') + 2.85, STOPP, GP, 1, 0.04]];
 const VILAFLIP = [[S('14') + 4.2, -1], [S('16c') + 0.0, 1], [S('16d') + 0.15, -1], [S('23') + 3.3, -1]];   // vänder sig på grenen
-const PICKT = RAD.flatMap(r => (r.ljud || []).filter(([f]) => /^pick/.test(f)).map(([, o]) => r.s + o)).concat([0.9, 1.5, 2.6].map(o => S('35') + o));
+const PICKT = RAD.flatMap(r => (r.ljud || []).filter(([f]) => /^pick/.test(f)).map(([, o]) => r.s + o)).concat([0.9, 1.5, 2.6].map(o => S('35') + o), [3.0, 3.75].map(o => S('13') + o));   // 13: fortsätter äta medan Malin pratar (utan ljud)
 const PIPT = RAD.flatMap(r => (r.ljud || []).filter(([f]) => /^fagel-pip/.test(f)).map(([, o]) => r.s + o));
 const KURR = lj('24', /kurr/), FRYS = S('16') + 0.35, STOPPT = S('23') + 1.5;
 function fagelNu(t) {
@@ -220,12 +220,12 @@ const SH_ = 0.25, skordT = i => { if (i < 2) { const id = i ? '32b' : '32'; retu
 // greppets mitt (0,64 av höjden upp på moroten) vid t, i världen
 const STV = [0, 1, 2, 3, 4].map(i => t => { const q = skordT(i), k = O.STORA[i], g0 = v3(MX[i], k.y0 + 0.64 * SH_, k.z0), upp = v3(MX[i] - 0.015, SIDA + 0.215, 0.2), K = O.LASS[i], s = 0.6;
   const hem = v3(LASSX + (K.x0 - KX), K.y0 + 0.64 * SH_ * s, K.z0), over = hem.clone().add(v3(0, 0.11, 0));
-  const e1 = k01((t - q.upp + 0.06) / 0.3), a = g0.clone().lerp(upp, e1 < 0.5 ? 2 * e1 * e1 : 1 - 2 * (1 - e1) ** 2);
+  const e1 = k01((t - q.upp + 0.06) / 0.3), e2 = e1 < 0.5 ? 2 * e1 * e1 : 1 - 2 * (1 - e1) ** 2, a = g0.clone().lerp(upp, e2); a.z = lerp(g0.z, upp.z, k01((e2 - 0.75) / 0.25));   // rakt upp ur jorden, framåt först när spetsen är fri
   if (t < q.upp + (i < 2 ? 0.4 : 0.15)) return a;
   const t0 = q.upp + (i < 2 ? 0.4 : 0.15), t1 = q.lagd - (i < 2 ? 0.28 : 0.16), u = k01((t - t0) / (t1 - t0)), b = upp.clone().lerp(over, mjuk(u)); b.y += (i < 2 ? 0.03 : 0.17) * Math.sin(PI * u);
   if (i < 2) b.z = lerp(b.z, 0.34, Math.sin(PI * u)); else b.z = Math.max(b.z, 0.2);   // 1–2 framför magen, 3–5 i en båge bakom hatten (leoparden står på 0,3), aldrig över ansiktet
   if (u > 0.82) b.z = lerp(b.z, hem.z, mjuk((u - 0.82) / 0.18));
-  if (i < 2 && TASSAR) { const { l, r } = TASSAR, w = r.clone().lerp(l, mjuk((t - q.over + 0.25) / 0.5)); w.z = 0.345; w.y -= 0.02 * Math.sin(PI * k01((t - q.over + 0.25) / 0.5)); const c = a.clone().lerp(w, mjuk((t - t0) / 0.2));   // i höger tass, över till vänster, sedan i en liten båge ner i kärran
+  if (i < 2 && TASSAR) { const { l, r } = TASSAR, w = r.clone().lerp(l, mjuk((t - q.over + 0.25) / 0.5)); w.z = 0.345; w.y -= 0.085 * Math.sin(PI * k01((t - q.over + 0.25) / 0.5)); const c = a.clone().lerp(w, mjuk((t - t0) / 0.2));   // i höger tass, över till vänster, sedan i en liten båge ner i kärran
     if (t < t1) return c; const n = k01((t - t1) / (q.lagd - t1)), v = l.clone().lerp(hem, mjuk(n)); v.y = lerp(l.y, hem.y, n * n) + 0.07 * Math.sin(PI * n); v.z = lerp(0.345, hem.z, mjuk(n / 0.6)); return v; }
   if (t < t1) return b;
   return over.lerp(hem, k01((t - t1) / (q.lagd - t1)) ** 2); });
@@ -314,7 +314,7 @@ function himlen(t) {
   hemi.color.copy(h); hemi.groundColor.copy(g); hemi.intensity = hi; ljus.color.copy(l); ljus.intensity = li;
   const ner = 0.42 * mjuk((t - s28) / 2.4) + 0.75 * mjuk((t - s28b + 1.4) / 1.6) - 1.17 * mjuk((t - s29 + 0.3) / 2.4), upp = mjuk((t - s28b + 0.3) / 1.3) * (1 - mjuk((t - s29 + 0.9) / 1.2));
   const rosa = mjuk((t - s28 - 0.1) / 2.2) * (1 - mjuk((t - s28b + 0.8) / 1.5)) + 0.55 * bump(s29 - 0.3, s29 + 2.2, t, 0.9); KVALLSHIMMEL.visible = rosa > 0.01; KVALLSHIMMEL.material.opacity = rosa;
-  O.SOLEN.visible = ner < 1.15; O.SOLEN.position.z = SOLZ - ner; O.MANEN.visible = upp > 0.02; O.MANEN.position.z = MANZ - 0.16 - 0.8 * (1 - upp);
+  O.SOLEN.visible = ner < 1.15; O.SOLEN.position.z = SOLZ - ner; O.MANEN.visible = upp > 0.02; O.MANEN.position.z = MANZ - 0.23 - 0.73 * (1 - upp);
 }
 
 // ---- en bildruta ----
