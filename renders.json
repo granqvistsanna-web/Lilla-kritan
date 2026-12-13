@@ -1,14 +1,6 @@
 {
- "at": 1797203012,
+ "at": 1797203017,
  "jobb": [
-  {
-   "text": "avsnitt/083-taget-gar/scener/spar",
-   "vad": "förhandsvisning",
-   "koad": 1797200936,
-   "start": 1797200936,
-   "slut": 1797200954,
-   "kod": 0
-  },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "förhandsvisning",
@@ -61,7 +53,9 @@
    "text": "produktion/youtube/shorts/gissa --de",
    "vad": "render",
    "koad": 1797201702,
-   "start": 1797203011
+   "start": 1797203011,
+   "slut": 1797203017,
+   "kod": 1
   },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
