@@ -2721,8 +2721,9 @@
   "duration": 21.7,
   "rendered": "2026-12-02 15:29",
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/tomat/tomat-liggande.mp4",
-  "status": "granska",
-  "name": "Gissa Tomat 16:9"
+  "status": "klar",
+  "name": "Gissa Tomat 16:9",
+  "approved": 1797172123063
  },
  "gissa-potatis": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-potatis-1202-1529.mp4",
@@ -2737,8 +2738,9 @@
   "duration": 22.4,
   "rendered": "2026-12-02 15:29",
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/jordgubbe/jordgubbe-liggande.mp4",
-  "status": "granska",
-  "name": "Gissa Jordgubbe 16:9"
+  "status": "klar",
+  "name": "Gissa Jordgubbe 16:9",
+  "approved": 1797172123063
  },
  "gissa-melon": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-melon-1202-1529.mp4",
@@ -2753,8 +2755,9 @@
   "duration": 23.9,
   "rendered": "2026-12-02 15:29",
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/svamp/svamp-liggande.mp4",
-  "status": "granska",
-  "name": "Gissa Svamp 16:9"
+  "status": "klar",
+  "name": "Gissa Svamp 16:9",
+  "approved": 1797172123063
  },
  "gissa-smorgas": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-smorgas-1202-1602.mp4",
@@ -2785,8 +2788,9 @@
   "duration": 24.0,
   "rendered": "2026-12-05 14:10 (bättre skiss, Mums, vad gott! i stället för snurrig)",
   "file": "produktion/youtube/shorts/gissa/frukost/kanelbulle/kanelbulle-liggande.mp4",
-  "status": "granska",
-  "name": "Gissa Kanelbulle 16:9"
+  "status": "klar",
+  "name": "Gissa Kanelbulle 16:9",
+  "approved": 1797172123063
  },
  "gissa-agg": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-agg-1202-1603.mp4",
