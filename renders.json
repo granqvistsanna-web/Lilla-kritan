@@ -1,5 +1,5 @@
 {
- "at": 1797201069,
+ "at": 1797201246,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
@@ -137,6 +137,11 @@
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797201069
+  },
+  {
+   "text": "avsnitt/083-taget-gar/thumbnail/hjalte.mjs",
+   "vad": "render",
+   "koad": 1797201245
   }
  ]
 }
