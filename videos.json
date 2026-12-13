@@ -6272,7 +6272,7 @@
   "duration": 247.0,
   "rendered": "2026-12-13 04:53 (slutrendering med fix 11: lugnare måne, mjukare sken, gäspningar, tassarna gömda bakom stubben)",
   "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/avsnitt-073.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "073 Kaninen och stjärnorna i boken",
   "stills": [
    {
@@ -14143,7 +14143,7 @@
   "duration": 300.4,
   "rendered": "2026-12-13 05:29 (slutrendering med fix 11: lugnare måne, mjukare sken, gäspningar, tassarna gömda bakom stubben)",
   "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/avsnitt-073-en.mp4",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-titta-en-bok",
