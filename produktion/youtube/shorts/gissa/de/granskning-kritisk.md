@@ -4,7 +4,7 @@ Granskat 2026-12-13, kl. 13:30–14:20. Filmerna är de som ligger i repot efter
 
 ## Åtgärdat 2026-12-13 (22 filmer)
 
-Resten av rapporten beskriver filmerna **före** åtgärderna. De 22 filmerna är ombyggda, och bara de tyska. Nivåerna står i [`ljudniva.json`](ljudniva.json), som `gissa.js` bara läser i `?de`.
+Resten av rapporten beskriver filmerna **före** åtgärderna. De 22 filmerna är ombyggda, och bara de tyska. Nivåerna står i [`../ljudniva.json`](../ljudniva.json), som sedan samma kväll gäller alla tre språken. Då rättades även musens pip (nästan borta, missat här), samlingen, cykeln, igelkotten, grisen, hästen, gungan och bollen, se [`../granskning-ljud-sv-en.md`](../granskning-ljud-sv-en.md).
 
 | | Före | Efter |
 |---|---|---|
