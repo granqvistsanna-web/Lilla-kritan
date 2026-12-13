@@ -95,7 +95,7 @@ FRAGA = 4.0                             # tyst gissningspaus efter frågan
 TAKTER = {'dar': [0, 2, 4]}             # efter vilka bitar Malin säger "Där!"/"Den passar!"
 UTAN_DEN_PASSAR = {'pussel-vanliga', 'pussel-mix-5', 'pussel-mix-5b'}    # Sanna 2026-11-18: bara "Där!" efter bit 1, inget "Den passar!" efter bit 3
 TYST_FORSTA = {'pussel-jul', 'pussel-lucka-13', 'pussel-lucka-10'}            # Sanna 2026-11-18: filmens allra första bit får ingen kommentar
-TEMPO = {'pussel-jul': 0.88, 'pussel-lucka-13': 0.88, 'pussel-lucka-10': 0.88, 'pussel-mix-6': 0.75, 'pussel-mix-6b': 0.75, 'pussel-abc-mix': 0.75, 'pussel-abc-e-h': 0.75}           # Sanna 2026-11-18: julfilmen lite raskare (bitarnas rörelser och pauserna, inte gissningspausen)
+TEMPO = {'pussel-jul': 0.88, 'pussel-lucka-13': 0.88, 'pussel-lucka-10': 0.88, 'pussel-mix-6': 0.75, 'pussel-mix-6b': 0.75, 'pussel-abc-mix': 0.75, 'pussel-abc-e-h': 0.75, 'pussel-mix-9': 0.75, 'pussel-mix-9b': 0.75}           # Sanna 2026-11-18: julfilmen lite raskare (bitarnas rörelser och pauserna, inte gissningspausen)
 K = 1.0                                 # sätts i main
 TYSTA_BITAR = {'pussel-jul', 'pussel-lucka-13', 'pussel-lucka-10'}            # Sanna 2026-11-18: bit 1–2 tysta (svåra att se), bit 3–4 kommenteras när de ligger, bit 5 i närbild; inget "Där!"/"Den passar!"
 LIGG_KOMMENTAR = False                  # sätts i main
@@ -104,9 +104,10 @@ FORSTA_TYST = False                     # sätts i main
 BIT_PA_JA = {'pussel-lucka-13', 'pussel-lucka-10'}         # QA 26/11 (J05): första biten kommer in på "Ja!" i stället för efter repliken (ingen tom bricka)
 JA = {'jul-oppna-1': 1.83, 'jul-oppna-2': 1.22, 'jul-oppna-4': 1.21, 'jul-oppna-10': 1.27}   # s in i röstfilen där "Ja!" börjar (silencedetect −35 dB)
 ANDAS_FILMER = {'pussel-lucka-10', 'pussel-lucka-13'}      # QA 27/11 (J10), lucka 13 QA 9/12 (julmixen): hela bilden andas svagt (1,000–1,010 på 4 s), så att den aldrig står helt still i gissningspauserna
-UTAN_DAR = {'pussel-mix-6', 'pussel-mix-6b', 'pussel-abc-mix', 'pussel-abc-e-h'}            # Sanna 2026-12-02 (mix 7): för många ord, inget "Där!"/"Den passar!" i de nya pusslen; TEMPO 0,75 = lite raskare
-UTAN_HEJDA = {'pussel-abc-mix', 'pussel-abc-e-h'}                # ABC-mixen fortsätter med alfabetssången: inget hej då sist (2026-12-08)
-VAGGA_FILMER = {'pussel-mix-6', 'pussel-mix-6b', 'pussel-abc-mix', 'pussel-abc-e-h'}      # Sanna 1/12: brickan vaggar svagt (±0,5°, 3 s) i gissapausen, så att bilden aldrig står still
+UTAN_DAR = {'pussel-mix-6', 'pussel-mix-6b', 'pussel-abc-mix', 'pussel-abc-e-h', 'pussel-mix-9', 'pussel-mix-9b'}            # Sanna 2026-12-02 (mix 7): för många ord, inget "Där!"/"Den passar!" i de nya pusslen; TEMPO 0,75 = lite raskare
+UTAN_BOKSTAV = {'pussel-mix-9', 'pussel-mix-9b'}             # mix 9 (bondgården): fåret och hönan utan ABC-mixens bokstavsmärke
+UTAN_HEJDA = {'pussel-abc-mix', 'pussel-abc-e-h', 'pussel-mix-9', 'pussel-mix-9b'}                # ABC-mixen fortsätter med alfabetssången: inget hej då sist (2026-12-08)
+VAGGA_FILMER = {'pussel-mix-6', 'pussel-mix-6b', 'pussel-abc-mix', 'pussel-abc-e-h', 'pussel-mix-9', 'pussel-mix-9b'}      # Sanna 1/12: brickan vaggar svagt (±0,5°, 3 s) i gissapausen, så att bilden aldrig står still
 NAMN = ''                               # sätts i main
 
 
@@ -160,8 +161,31 @@ def replik(rid):
     return None, 0.5 + 0.06 * len(text), text
 
 
+def rutnat(w, h, snitt):
+    """Svåra pussel (Sanna 2026-12-13, mix 9): rutnät med fler bitar, 0 överst till vänster, radvis. snitt: x och y = de inre snitten.
+    agare: {(a, b): a eller b} = vem knoppen mellan bit a och b hör till, annars varannan."""
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    X, Y = [0, *[v * w for v in snitt['x']], w], [0, *[v * h for v in snitt['y']], h]
+    nx, ny = len(X) - 1, len(Y) - 1
+    lab = sum((xx >= v).astype(int) for v in X[1:-1]) + nx * sum((yy >= v).astype(int) for v in Y[1:-1])
+    r = h * 0.058
+    for j in range(ny):
+        for i in range(nx):
+            a = j * nx + i
+            for b, cx, cy, dx, dy in ([(a + 1, X[i + 1], Y[j] + (Y[j + 1] - Y[j]) * (0.42 if i % 2 else 0.58), 1, 0)] if i < nx - 1 else []) + \
+                                     ([(a + nx, (X[i] + X[i + 1]) / 2, Y[j + 1], 0, 1)] if j < ny - 1 else []):
+                ag = snitt.get('agare', {}).get((a, b), a if (i + j) % 2 == 0 else b)
+                if ag == b: dx, dy = -dx, -dy
+                hx, hy = cx + dx * r * 1.15, cy + dy * r * 1.15
+                u, v = ((xx - cx) * dx, yy - cy) if dx else ((yy - cy) * dy, xx - cx)
+                lab[((xx - hx) ** 2 + (yy - hy) ** 2 < r * r) | ((np.abs(v) < r * 0.55) & (u > -2) & (u < r * 1.15))] = ag
+    for fran, till in snitt.get('ihop', {}).items(): lab[lab == fran] = till     # bitar utan motiv slås ihop med grannen
+    return lab
+
+
 def etiketter(w, h, snitt):
     """5 bitar efter snitten. Klassiska knoppar (hals + runt huvud) på varje inre kant."""
+    if 'x' in snitt: return rutnat(w, h, snitt)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     sy, st = snitt['y'] * h, snitt['topp'] * w
     b1, b2 = snitt['botten'][0] * w, snitt['botten'][1] * w
@@ -215,13 +239,14 @@ def bygg(p):
     lab = etiketter(w, h, p['snitt'])
     yta_s = yta.resize((w // SS, h // SS), Image.LANCZOS)
     bitar = []
-    for i in range(5):
+    for i in range(lab.max() + 1):
+        if not (lab == i).any(): bitar.append(None); continue      # ihopslagen bit
         alfa = mjuk(lab == i)
         topp = yta_s.copy(); topp.putalpha(alfa)
         ys, xs = np.where(np.array(alfa) > 0)
         bb = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
         bitar.append(dict(alfa=alfa.crop(bb), topp=topp.crop(bb), pos=(bb[0], bb[1])))
-    for b in bitar:
+    for b in filter(None, bitar):
         b['sprite_lyft'] = sprite(b, DJUP)
         b['sprite_ligg'] = sprite(b, px(4))
     sak_s = sak.resize((sak.width // SS, sak.height // SS), Image.LANCZOS)
@@ -535,6 +560,7 @@ def rendera(p, rd, f0, ljud, tagn, forsta, sista):
     d0 = sag(oppna, t)
     t += JA[oppna] if NAMN in BIT_PA_JA and oppna in JA else d0 + 0.9 * K
     plan = []
+    SIST = len(p['ordning']) - 1; FRAGA_EFTER = 2 if SIST == 4 else SIST // 2      # svåra pussel (9 bitar): frågan efter den femte
     for n, (i, rid) in enumerate(p['ordning']):
         sida = -1 if n % 2 == 0 else 1
         fram = t + IN
@@ -550,7 +576,7 @@ def rendera(p, rd, f0, ljud, tagn, forsta, sista):
         ljud.append((E + f'swoosh/swoosh-{(k + n) % 4 + 1}.m4a', T0 + t, 0.2))
         ljud.append((E + f'hopp-mjuk/hopp-mjuk-{n % 6 + 1}.m4a', T0 + fram + visa, 0.25))
         ljud.append((E + f'knack/knack-{n % 3 + 1}.m4a', T0 + land - 0.01, 0.55))
-        if n == 4:
+        if n == SIST:
             ljud.append((E + 'ding/ding-1.m4a', T0 + land + 0.05, 0.4))
         t = land
         if ligg:
@@ -560,7 +586,7 @@ def rendera(p, rd, f0, ljud, tagn, forsta, sista):
             t += 0.45 + d2 + 0.7
         else:
             t += MELLAN
-        if n == 2:
+        if n == FRAGA_EFTER:
             vagga0 = land + 0.2
             t += sag(tagn.ta('vad-blir-det'), t + 0.1) + 0.1 + FRAGA
             vagga1 = t
@@ -569,7 +595,7 @@ def rendera(p, rd, f0, ljud, tagn, forsta, sista):
     svar_t = klar + 1.1
     d = sag(p['svar'], svar_t)
     liv_t = svar_t + d + 0.5
-    bok = p.get('bokstav')                             # ABC-mixen: bokstavsmärket landar, säger bokstaven, Malin säger vad saken börjar på
+    bok = None if NAMN in UTAN_BOKSTAV else p.get('bokstav')                             # ABC-mixen: bokstavsmärket landar, säger bokstaven, Malin säger vad saken börjar på
     if bok:
         mk_t = svar_t + d + 0.3
         ljud.append((E + f'klistra/klistra-{k % 2 + 1}.m4a', T0 + mk_t, 0.5))
@@ -732,7 +758,7 @@ if __name__ == '__main__':
     else: namn = 'pussel-test'
     lista = FILMER[a[0]] if a and a[0] in FILMER else (a or FILMER['pussel-prov-3'])
     val = [next(p for p in PUSSEL if p['namn'] == n) for n in lista]
-    VISA_TEXT = any(replik(r)[0] is None for r in (EN_IDS if EN else REPLIKER))
+    VISA_TEXT = any(replik(r)[0] is None for r in (EN_IDS if EN else [r for q in val for r in [q['svar'], *(x for _, x in q['ordning'] if x)]]))   # bara filmens egna repliker
     if namn in UTAN_DEN_PASSAR: TAKTER['dar'] = [0]
     FORSTA_TYST = namn in TYST_FORSTA
     NAMN = namn; LIGG_KOMMENTAR = namn in TYSTA_BITAR or namn in LIGG_ALLA

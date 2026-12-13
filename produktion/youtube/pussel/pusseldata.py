@@ -216,6 +216,41 @@ NYA = [
                   (1, 'honan-kam', '[happy] En röd kam!')],
          svar=('en-hona', '[happy] En höna!'), levande='gunga', ljud='kluck',
          bokstav=('H', 'assets/ljud/roster/alfabet/abc-h-recept-3/x-ja.m4a', 'hona-h', '[warm] Höna börjar på H!')),
+    # ---------- Mix 9, bondgården (2026-12-13): bilder som redan finns, hopsatta med bilder_mix9.py. Fåordigt som ABC-pusslen ----------
+    dict(namn='kycklingen', bild=B + 'kyckling.png', bg=(200, 226, 238), hojd=1.0, yfast=0.5,
+         snitt=dict(y=0.50, topp=0.53, botten=(0.38, 0.62)),
+         # 2: magen (gult)  4: baken (tyst)  3: fötterna  1: ryggen (tyst)  0: huvudet med näbben (avgör)
+         ordning=[(2, 'kycklingen-gult', '[curious] Något gult.'), (4, None, None),
+                  (3, 'kycklingen-fotter', '[curious] Små fötter.'), (1, None, None),
+                  (0, 'kycklingen-nabb', '[happy] En liten näbb!')],
+         svar=('en-kyckling', '[happy] En kyckling!'), levande='skutta', ljud='fagelunge-pip'),
+    # hönan från 075 (Sanna 2026-12-13: "use höna from kritans bok"), huvudet till vänster; ABC-pusslet har kvar den sidovända
+    dict(namn='honan-bok', bild=B + 'hona-bok.png', bg=(246, 228, 170), hojd=1.0, yfast=0.5,
+         snitt=dict(y=0.56, topp=0.52, botten=(0.36, 0.66)),
+         # 3: magen och benen (brunt)  4: baken (tyst)  1: stjärtfjädrarna  2: bröstet (tyst)  0: huvudet med kammen och näbben (avgör)
+         ordning=[(3, 'honan-brunt', '[curious] Något brunt.'), (4, None, None),
+                  (1, 'honan-bruna-fjadrar', '[curious] Bruna fjädrar.'), (2, None, None),
+                  (0, 'honan-kam', '[happy] En röd kam!')],
+         svar=('en-hona', '[happy] En höna!'), levande='gunga', ljud='kluck'),
+    # svåra: sju till nio bitar i rutnät, de flesta tysta, frågan efter den femte (Sanna 2026-12-13: "more hard puzzles", "farming is the theme", "not flower")
+    dict(namn='fagelskramman', bild=B + 'fagelskramma.png', bg=(200, 226, 238), hojd=0.98, yfast=0.5,
+         snitt=dict(x=(0.37, 0.63), y=(0.385, 0.70), agare={(1, 4): 1}, ihop={6: 7, 8: 7}),
+         ordning=[(7, 'fagelskramman-pinne', '[curious] En pinne.'), (5, None, None), (3, 'fagelskramman-halm', '[curious] Lite halm.'),
+                  (0, None, None), (4, 'fagelskramman-lapp', '[curious] En gul lapp.'),
+                  (2, None, None), (1, 'fagelskramman-hatt', '[happy] En stor hatt!')],
+         svar=('en-fagelskramma', '[happy] En fågelskrämma!'), levande='gunga', ljud='prassel-ho'),
+    dict(namn='ladugarden', bild=R + 'ladugard/cut/ladugard.png', bg=(204, 230, 200), hojd=0.98, yfast=0.5,
+         snitt=dict(x=(0.36, 0.64), y=(0.40, 0.70), agare={(1, 4): 1}),
+         ordning=[(3, 'ladugarden-rott', '[curious] Något rött.'), (8, None, None), (0, 'ladugarden-tak', '[curious] Ett tak.'),
+                  (5, None, None), (2, None, None), (6, None, None), (1, 'ladugarden-fonster', '[curious] Ett runt fönster.'),
+                  (7, None, None), (4, 'ladugarden-dorrar', '[happy] Två stora dörrar!')],
+         svar=('en-rod-lada', '[happy] En röd lada!'), levande='gunga', ljud='mu'),
+    dict(namn='traktorn-svar', bild=B + 'traktor.png', bg=(246, 228, 170), hojd=0.98, yfast=0.5,
+         snitt=dict(x=(0.37, 0.64), y=(0.36, 0.66), agare={(1, 4): 1}),
+         ordning=[(5, 'traktorn-rott', '[curious] Oj, något rött.'), (0, None, None), (2, 'traktorn-ror', '[curious] Och ett rör.'),
+                  (7, None, None), (4, None, None), (1, 'traktorn-ratt', '[excited] Titta, en ratt!'),
+                  (8, None, None), (3, None, None), (6, 'traktorn-stort-hjul', '[excited] Och ett stort hjul!')],
+         svar=('en-traktor', '[excited] En traktor!'), levande='kora', ljud='tuff-tuff'),
 ]
 
 FILMER = {
@@ -228,6 +263,8 @@ FILMER = {
     'pussel-lucka-13': ['pepparkakan', 'tomten', 'kalken'],
     'pussel-abc-mix': ['ambulansen', 'bananen', 'delfinen'],
     'pussel-abc-e-h': ['enhorningen', 'faret', 'honan'],   # ABC Mix 2, E–H (2026-12-09)   # ABC-mixen A–J, efter J (2026-12-08); druvorna bort, man säger vindruvor (Sanna 8/12)
+    'pussel-mix-9': ['faret', 'honan-bok', 'kycklingen'],   # Mix 9, bondgården (2026-12-13), utan bokstavsmärken
+    'pussel-mix-9b': ['fagelskramman', 'ladugarden', 'traktorn-svar'],   # Mix 9, svåra bondgårdspussel, 7–9 bitar (2026-12-13)
     'pussel-lucka-10': ['julgranen', 'snogubben', 'julklappen'],   # julkalenderns lucka 10 (Sanna 2026-11-19: ett till julpussel)   # julkalenderns lucka 13 (Sanna 2026-11-17: tre pussel i stället för Lucia)
 }
 
