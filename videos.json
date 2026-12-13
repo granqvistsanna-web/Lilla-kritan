@@ -15038,7 +15038,7 @@
  },
  "064-de": {
   "duration": 338.1,
-  "rendered": "2026-12-13 13:34",
+  "rendered": "2026-12-13 13:34 (full kvalitet, klar)",
   "file": "avsnitt/064-vintern-i-boken/film/avsnitt-064-de.mp4",
   "status": "granska",
   "name": "064 Winter im Buch (tyska)",
@@ -15047,7 +15047,8 @@
     "label": "Miniatyr",
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/064-de-1213-1334-1.png"
    }
-  ]
+  ],
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/064-de-1213-1334.mp4"
  },
  "065-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/065-de-1213-1156.mp4",
