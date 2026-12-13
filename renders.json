@@ -1,11 +1,13 @@
 {
- "at": 1797187237,
+ "at": 1797187272,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
    "vad": "render",
    "koad": 1797180049,
-   "start": 1797187236
+   "start": 1797187236,
+   "slut": 1797187272,
+   "kod": 0
   },
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069-en.mp4",
@@ -29,14 +31,6 @@
    "koad": 1797181266,
    "start": 1797183356,
    "slut": 1797184531,
-   "kod": 0
-  },
-  {
-   "text": "r5.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1797181362,
-   "start": 1797182865,
-   "slut": 1797183211,
    "kod": 0
   },
   {
