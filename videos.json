@@ -15500,9 +15500,11 @@
   "duration": 243.2,
   "rendered": "2026-12-13 19:08 (Slutversionen i full kvalitet. Alla repliker är kontrollerade; ingen tysktalande har lyssnat än.)",
   "file": "avsnitt/055-raven-borstar-tanderna/film/avsnitt-055-de.mp4",
-  "status": "granska",
+  "status": "live",
   "name": "055 Der Fuchs putzt sich die Zähne (tyska)",
-  "approved": 1797173458371
+  "approved": 1797173458371,
+  "publish": "2026-12-13 19:33",
+  "youtube": "https://youtu.be/vR6Ue7U6I9U"
  },
  "057-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/057-de-1213-1835.mp4",
