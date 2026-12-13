@@ -1,5 +1,5 @@
 {
- "at": 1797194659,
+ "at": 1797194665,
  "jobb": [
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
@@ -126,6 +126,11 @@
    "start": 1797194653,
    "slut": 1797194658,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
+   "vad": "förhandsvisning",
+   "koad": 1797194664
   }
  ]
 }
