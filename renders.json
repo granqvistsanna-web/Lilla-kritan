@@ -1,5 +1,5 @@
 {
- "at": 1797183356,
+ "at": 1797183358,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro-en --de",
@@ -63,7 +63,8 @@
   {
    "text": "r5.sh --de",
    "vad": "sätter ihop",
-   "koad": 1797181266
+   "koad": 1797181266,
+   "start": 1797183356
   },
   {
    "text": "r5.sh --de",
