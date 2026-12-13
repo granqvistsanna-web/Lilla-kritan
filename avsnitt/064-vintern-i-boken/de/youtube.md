@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 064 Winter im Buch
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-064-de.mp4` (5:38). Miniatyr: `thumbnail/miniatyr-bok-de.png` (Kritans bok, "Die Jahreszeiten", "Winter", snögubben bredvid kaninen, ingen längd). Inte uppladdad än. Egna miniatyrer kräver att kanalen är telefonverifierad (`produktion/youtube/kanal-de/kanal.md`).
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-064-de.mp4` (5:38). Miniatyr: `thumbnail/miniatyr-bok-de.png` (Kritans bok, "Die Jahreszeiten", "Winter", snögubben bredvid kaninen, ingen längd). Uppladdad 13 dec 2026, schemalagd 14 dec 2026 09:00: https://youtu.be/lO4t9GvLcbI. **Miniatyren är en bild ur filmen** tills kanalen är telefonverifierad, byt sedan till filen ovan.
 
 En bilderbok utan sång: Mama (ElevenLabs) berättar och djuret svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
@@ -58,5 +58,5 @@ bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschich
 
 - Målgrupp: Ja, det är gjort för barn
 - Språk: Tyska
-- Synlighet: bestäms med Sanna (tid och dag)
+- Synlighet: schemalagd 14 dec 2026 09:00
 - Spellistor: inga än, kanalen har inga spellistor (`kanal.md`)

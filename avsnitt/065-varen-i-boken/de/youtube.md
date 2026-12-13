@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 065 Frühling im Buch
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-065-de.mp4` (4:59). Miniatyr: `thumbnail/miniatyr-bok-de.png` (Kritans bok, "Die Jahreszeiten", "Frühling", tulpanen och vattenkannan bredvid musen, ingen längd). Inte uppladdad än. Egna miniatyrer kräver att kanalen är telefonverifierad (`produktion/youtube/kanal-de/kanal.md`).
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-065-de.mp4` (4:59). Miniatyr: `thumbnail/miniatyr-bok-de.png` (Kritans bok, "Die Jahreszeiten", "Frühling", tulpanen och vattenkannan bredvid musen, ingen längd). Uppladdad 13 dec 2026, schemalagd 28 feb 2027 09:00: https://youtu.be/KZrpmyW9Bic. **Miniatyren är en bild ur filmen** tills kanalen är telefonverifierad, byt sedan till filen ovan.
 
 En bilderbok utan sång: Mama (ElevenLabs) berättar och djuret svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
@@ -55,5 +55,5 @@ bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschich
 
 - Målgrupp: Ja, det är gjort för barn
 - Språk: Tyska
-- Synlighet: bestäms med Sanna (tid och dag)
+- Synlighet: schemalagd 28 feb 2027 09:00
 - Spellistor: inga än, kanalen har inga spellistor (`kanal.md`)

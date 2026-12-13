@@ -1,19 +1,19 @@
 # YouTube (engelska) – Avsnitt 076 Visiting the Animals in the Book
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-076-en.mp4` (6:32). Miniatyr: saknas än (`miniatyrer`-skillen, engelsk bild).
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-076-en.mp4` (6:35). Miniatyr: `thumbnail/miniatyr-bok-en.png`.
 
-Svenska 076 är fortfarande i granskning (12 dec 2026): den engelska görs ändå (Sanna). Får den svenska en fix ska den engelska få samma fix.
+Uppladdad 13 dec 2026, schemalagd 8 jan 2027 09:00: https://youtu.be/tujPcbs72QM
 
 En bilderbok utan sång (Little Animal Stories, Kritans bok, den uppfällbara boken): Shanny berättar och leoparden, hästen, katten, kattungarna, hunden och åsnan svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).
 
-Kapitlen är uppmätta med whisper på den engelska förhandsvisningen (`--snabb`, 12 dec 2026), avrundat nedåt, minst 10 s per kapitel. Mät om om filmen ändras. Boken är introt (inget *Little Animal Stories!*-intro, rösten börjar direkt), så första kapitlet heter *A book! A farm*.
+Kapitlen är uppmätta med whisper på den engelska slutfilmen (13 dec 2026), avrundat nedåt, minst 10 s per kapitel. Mät om om filmen ändras. Boken är introt (inget *Little Animal Stories!*-intro, rösten börjar direkt), så första kapitlet heter *A book! A farm*.
 
 **Krediten för `klonk` (CC BY 4.0) måste stå i beskrivningen** (kattluckan slår igen), före prenumerera-raden nedan. Övriga ljud är CC0, ElevenLabs eller egna (`skall/` saknar rad i ljud-README; enligt manus.md fix 8 är det hundens ElevenLabs-skall), och Kritans boks musik är ElevenLabs Music (ingen kredit).
 
 ## Titel
 
 ```
-Visiting the Animals in the Book 🐴🐶 | Little Animal Stories – the crayon draws a stable | Tiny Crayon TV
+Visiting the Farm Animals 🐴🐶 | Little Animal Stories – the crayon draws a stable | Tiny Crayon TV
 ```
 
 ## Beskrivning
@@ -37,8 +37,8 @@ A crayon picture book in a pop-up book for little kids, about 1–3 years old. T
 4:18 A big field – who else lives in the stable?
 4:40 Who's that? A shy donkey
 4:51 The doggy can help – hee-haw!
-5:10 Clip-clop! The horse is here too
-5:21 Look at all the animals – let's count to seven!
+5:16 Clip-clop! The horse is here too
+5:31 Look at all the animals – let's count to seven!
 5:49 What a fun visit! Bye-bye, animals
 6:13 Bye-bye, little leopard! See you soon
 

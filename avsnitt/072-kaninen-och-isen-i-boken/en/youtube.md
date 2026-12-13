@@ -1,6 +1,6 @@
 # YouTube (engelska) – Avsnitt 072 The Ice in the Book
 
-Inte uppladdad. Den svenska versionen granskas fortfarande: får den en fix ska den engelska få samma fix.
+Uppladdad 13 dec 2026, schemalagd 7 jan 2027 09:00: https://youtu.be/H9edn__NGUU
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-072-en.mp4` (4:06). Miniatyr: `thumbnail/miniatyr-bok-en.png` ("Learn About Winter", "Ice Skating").
 
@@ -58,4 +58,4 @@ stories for kids, toddler stories, picture book, pop-up book, read aloud, winter
 - Målgrupp: Yes, it's made for kids
 - Språk: English (US)
 - Synlighet: Public
-- Spellistor: All episodes, Little Animal Stories
+- Spellistor: All episodes, Little Animal Stories, Seasons in the Book

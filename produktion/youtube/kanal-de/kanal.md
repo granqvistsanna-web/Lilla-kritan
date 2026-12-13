@@ -28,3 +28,10 @@ Alle Geschichten sind selbst gemacht. Neue Folgen kommen regelmäßig.
 
 - Banner: `kanalbanner.png` (2560×1440). Renderas med `node verktyg/youtube-kanal.mjs produktion/youtube/kanal-de "kleine kreide"`.
 - Profilbild och vattenstämpel: samma som lilla kritan (`../kanal/`).
+
+## Uppladdade filmer
+
+| Film | Publiceras | Länk | Miniatyr |
+|---|---|---|---|
+| 064 Winter im Buch | 14 dec 2026 09:00 | https://youtu.be/lO4t9GvLcbI | bild ur filmen, byt till `avsnitt/064-vintern-i-boken/thumbnail/miniatyr-bok-de.png` efter telefonverifieringen |
+| 065 Frühling im Buch | 28 feb 2027 09:00 | https://youtu.be/KZrpmyW9Bic | bild ur filmen, byt till `avsnitt/065-varen-i-boken/thumbnail/miniatyr-bok-de.png` efter telefonverifieringen |

@@ -1,7 +1,7 @@
 # YouTube (engelska) – Avsnitt 075 The Leopard Feeds the Farm Animals
-Inte uppladdad. **Svenska 075 väntar på granskning:** ändras den svenska versionen ska samma ändring göras här.
+Uppladdad 13 dec 2026, schemalagd 7 jan 2027 17:00: https://youtu.be/cj3lYndl1G8
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-075-en.mp4` (ca 7:00). Miniatyr: saknas än (`miniatyrer`-skillen, engelsk bild).
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-075-en.mp4` (ca 7:00). Miniatyr: `thumbnail/miniatyr-bok-en.png`.
 
 En bilderbok utan sång (Little Animal Stories, Kritans bok, den uppfällbara boken): Shanny berättar och djuren svarar med sina ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).
 
@@ -12,7 +12,7 @@ Kapitlen är räknade ur scenens tider (`render.mjs --en --tider`, replikens sta
 ## Titel
 
 ```
-The Leopard Feeds the Farm Animals 🐄🐷 | Little Animal Stories – the crayon draws a barn | Tiny Crayon TV
+The Leopard Feeds the Farm Animals 🐄🐷 | Little Animal Stories – animal sounds | Tiny Crayon TV
 ```
 
 ## Beskrivning
@@ -22,8 +22,7 @@ Look, a farm! But where's the barn? The crayon draws something big … a red bar
 
 A crayon picture book in a pop-up book for little kids, about 1–3 years old. The storyteller talks with the leopard and the farm animals, and they answer with their own sounds. Guess along: who's hiding, and what is the crayon drawing? Count the apples, the eggs and the chicks, and say the animal sounds together.
 
-0:00 A book! Look, a farm
-0:07 Where's the barn? The crayon draws something big
+0:00 A book! Look, a farm – but where's the barn?
 0:21 A red barn! Hi there, leopard
 0:41 The crayon draws a wheelbarrow full of food
 1:03 Time to feed the animals!
