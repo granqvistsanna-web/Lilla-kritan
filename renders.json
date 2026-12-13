@@ -1,5 +1,5 @@
 {
- "at": 1797189165,
+ "at": 1797189207,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -39,14 +39,6 @@
    "koad": 1797187390,
    "start": 1797188128,
    "slut": 1797188689,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/arstider/blomma --de",
-   "vad": "render",
-   "koad": 1797188119,
-   "start": 1797188119,
-   "slut": 1797188160,
    "kod": 0
   },
   {
@@ -141,7 +133,9 @@
    "text": "produktion/youtube/shorts/gissa/arstider/snogubbe",
    "vad": "render",
    "koad": 1797189164,
-   "start": 1797189164
+   "start": 1797189164,
+   "slut": 1797189207,
+   "kod": 0
   }
  ]
 }
