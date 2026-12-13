@@ -1,5 +1,5 @@
 {
- "at": 1797187831,
+ "at": 1797187877,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -70,14 +70,6 @@
    "vad": "förhandsvisning",
    "koad": 1797185067,
    "start": 1797187713
-  },
-  {
-   "text": "produktion/youtube/pussel/pussel-mix-9.mp4",
-   "vad": "render",
-   "koad": 1797185571,
-   "start": 1797185616,
-   "slut": 1797185706,
-   "kod": 0
   },
   {
    "text": "produktion/three-rum/render.mjs --de",
@@ -156,7 +148,9 @@
    "text": "produktion/youtube/shorts/gissa/arstider/pulka --en",
    "vad": "render",
    "koad": 1797187829,
-   "start": 1797187829
+   "start": 1797187829,
+   "slut": 1797187876,
+   "kod": 0
   }
  ]
 }
