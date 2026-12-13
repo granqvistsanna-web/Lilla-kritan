@@ -5,12 +5,13 @@
 # Klippen: 075, 076 och 077 slutar före "Och hej då, leoparden" (leoparden kommer tillbaka), 065, 068 och 069 före boken stängs eller "Vi ses snart!".
 # 080 spelas hel, med hej då, stängningen och bokens slutmusik. Gröna sången som i mix 8, hel.
 # kallor/081.mp4: kritirisen sist är borta (bilden fryst 74,87–75,80 under övergången), sången är hel.
+# 068-utan-kritan: 068 utan "Hej då, kritan. Tack för hjälpen." (Sanna 13/12), görs med klipp-068.sh. Kör om det när kallor/068* byts.
 KA=kallor
 DELAR=(
   "intro|$INTROMAPP/intro.mp4|||||Intro"
   "bok|$KA/075|b-4fae4a|371.83|371.83|0.4|Leoparden matar djuren i boken"
   "gissa|$G/bondgarden/gris/gris-liggande-mix.mp4|a-f3a1bb-h||||Gissa teckningen: grisen"
-  "bok|$KA/068|b-f28d3c|290.2|290.2|0.4|Musen och moroten i boken"
+  "bok|$KA/068-utan-kritan|b-f28d3c|286.03|286.03|0.4|Musen och moroten i boken"
   "gissa|$G/arstider/blomma/blomma-liggande-mix.mp4|a-e93c8f-h||||Gissa teckningen: blomman"
   "bok|$KA/076|b-3b8fe0|324.27|324.27|0.4|Leoparden hälsar på djuren i boken"
   "pussel|$KA/pussel-mix-9.mp4|c-000000||||Pussel: fåret, hönan, kycklingen"

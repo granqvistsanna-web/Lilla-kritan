@@ -12,13 +12,17 @@ PREN=../../produktion/youtube/prenumerera
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
 T=film/.tmp$X; mkdir -p $T
 V="-c:v libx264 -pix_fmt yuv420p -r 30 -an"
-ffmpeg -loglevel error -y -i scener/boken/boken$X.mp4 -vf scale=1920:1080:out_range=tv -color_range tv $V $T/01.mp4
+# svenska: rad 44 "Hej då, kritan. Tack för hjälpen." (bild 8490–8614, 283,00–287,17 s) klipps bort ur bild och ljud (Sanna 2026-12-13), som mix-9/klipp-068.sh
+KLIPP=""; E=scener/boken/boken$X-effekter.wav
+if [ -z "$X" ]; then KLIPP="select='not(between(n,8490,8614))',setpts=N/30/TB,"
+  ffmpeg -loglevel error -y -i $E -filter_complex "[0]asplit[x][y];[x]atrim=0:283.05[a];[y]atrim=start=287.1667,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=0.05:c1=tri:c2=tri" -c:a pcm_s16le $T/effekter.wav; E=$T/effekter.wav; fi
+ffmpeg -loglevel error -y -i scener/boken/boken$X.mp4 -vf "${KLIPP}scale=1920:1080:out_range=tv" -color_range tv $V $T/01.mp4
 ffmpeg -loglevel error -y -i $PREN/prenumerera$X.mp4 -vf scale=1920:1080:out_range=tv -color_range tv $V $T/02.mp4
 printf "file '01.mp4'\nfile '02.mp4'\n" > $T/bild.txt
 ffmpeg -loglevel error -y -f concat -safe 0 -i $T/bild.txt -c copy $T/bild.mp4
 SC=$(langd $T/01.mp4); TOT=$(langd $T/bild.mp4)
 PS=$(awk "BEGIN{printf \"%d\", $SC*1000}")
-ffmpeg -loglevel error -y -i scener/boken/boken$X-effekter.wav -i $PREN/prenumerera$X-effekter.wav -filter_complex \
+ffmpeg -loglevel error -y -i $E -i $PREN/prenumerera$X-effekter.wav -filter_complex \
   "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB[e];[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,adelay=$PS|$PS[p];[e][p]amix=inputs=2:duration=longest:normalize=0,apad,atrim=0:$TOT[a]" \
   -map "[a]" -c:a pcm_s24le $T/utan-musik.wav
 bash ../../produktion/three-rum/popupbok/musik.sh $T/utan-musik.wav $SC $T/mix.wav   # bokens musik i introt och slutet

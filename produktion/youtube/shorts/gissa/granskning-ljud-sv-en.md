@@ -46,8 +46,8 @@ YouTube-läget är från `youtube-text.md` och `videos.json`, inte kollat på Yo
 | mus | −40,0 | −17,6 | [publik sedan 11 nov](https://youtube.com/shorts/lgdNMSaPBGU) |
 | igelkott | −28,1 | −17,5 | [publik sedan 11 nov](https://youtube.com/shorts/FB6CIsvYr_s) |
 | apple | −29,6 | −17,6 | inte uppladdad |
-| glass | −45,3 | −22,2 | [schemalagd 23 dec, nya ljudet](https://youtube.com/shorts/cAYLmVTm66A) |
-| lov | −35,8 | −22,7 | [schemalagd 26 dec, nya ljudet](https://youtube.com/shorts/y2DK8P9XJEw) |
+| glass | −45,3 | −22,2 | [schemalagd 23 dec, nya ljudet](https://youtube.com/shorts/0ngVRGeIdIc) |
+| lov | −35,8 | −22,7 | [schemalagd 26 dec, nya ljudet](https://youtube.com/shorts/5IQEGX333oM) |
 | pulka | −25,4 | −20,3 | inte uppladdad |
 | sol | −68,2 | −17,6 | inte uppladdad |
 | grot | −45,3 | −22,2 | inte uppladdad som Short |
@@ -59,9 +59,9 @@ YouTube-läget är från `youtube-text.md` och `videos.json`, inte kollat på Yo
 | bil | −20,0 | −20,0 | [publik sedan 9 nov](https://youtube.com/shorts/vg0ui9T-T6I) |
 | hink | −20,4 | −20,4 | [publik sedan 19 nov](https://youtube.com/shorts/GSVQhzD_AAM) |
 | groda | −13,9 | −13,9 | [publik sedan 11 nov](https://youtube.com/shorts/cWJWSNncp9M) |
-| blomma | −15,2 | −15,2 | [schemalagd 25 dec, nya ljudet](https://youtube.com/shorts/m10iICkHsW8) |
+| blomma | −15,2 | −15,2 | [schemalagd 25 dec, nya ljudet](https://youtube.com/shorts/kXF6SJDE5Xk) |
 | fagel | −13,0 | −13,0 | inte uppladdad |
-| snogubbe | −19,0 | −19,0 | [schemalagd 21 dec, nya ljudet](https://youtube.com/shorts/IEiACD4Ytec) |
+| snogubbe | −19,0 | −19,0 | [schemalagd 21 dec, nya ljudet](https://youtube.com/shorts/ofJlEpMLJPQ) |
 
 ### Engelska
 

@@ -12,7 +12,7 @@ const REK = 'assets/rekvisita/tulpan-gul/cut/tulpan-gul';
 const K = await (await fetch('/' + REK + '-kontur.json')).json();
 const R = ruta(266, 461, [15, 15, 250, 445], 640), D = K.detaljer;
 const ALLA = ['stjalk', 'blad1', 'blad2', 'kontur', 'gul', 'gron', 'kronblad1', 'kronblad2'];
-gissa.kor({ flagga: true,
+gissa.kor({ 
   rost: 5, svar: 'En blomma!', saga: 'En gul blomma!', lat: 'sus', latText: 'Sus', fragaFore: 'kontur',
   en: { svar: 'A flower!', saga: 'The flower dances in the breeze.', latText: 'Whoosh' },   // ?en: engelska repliker i en/ (Shanny, 2026-12-05)
   // hela bilden gungar (sving) kring foten, som teckningen

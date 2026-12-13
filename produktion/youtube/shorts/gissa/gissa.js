@@ -170,7 +170,7 @@ async function kor(g) {
   document.body.innerHTML = `<svg viewBox="0 0 ${VW} ${VH}" xmlns="${NS}"><defs>${DEFS}</defs>
     <rect width="${VW}" height="${VH}" fill="#FBF7EE"/><rect width="${VW}" height="${VH}" filter="url(#korn)"/>
     <g id="marke"></g><g transform="${LIGG ? `translate(960 560) scale(${(g.skala ?? 1.2) * LIGG_SKALA})` : `translate(540 860) scale(${g.skala ?? 1.2})`} translate(${-(g.mitt ?? [603, 950])[0]} ${-(g.mitt ?? [603, 950])[1]})">
-      <g filter="url(#boil)"><g id="ritning"></g></g><g filter="url(#boil)"><g id="krita"></g></g></g><g id="flagga"></g>
+      <g filter="url(#boil)"><g id="ritning"></g></g><g filter="url(#boil)"><g id="krita"></g></g></g>
     ${LIGG ? '' : `<g class="zon"><rect y="1440" width="1080" height="480" fill="#e5302a" opacity=".12"/>
       <line x1="0" x2="1080" y1="1440" y2="1440" stroke="#e5302a" stroke-width="3" stroke-dasharray="14 10"/></g>`}</svg>`;
   const defs = document.querySelector('defs'), ritning = document.getElementById('ritning'), kritaG = document.getElementById('krita');
@@ -232,10 +232,7 @@ async function kor(g) {
   T.liv = [T.lat + 0.5, T.lat + 0.5 + (BANA.at(-1)?.t1 ?? g.liv?.sek ?? 3.5)];
   T.ut = g.liv ? [T.liv[1], T.liv[1] + (['gunga', 'yra', 'glida', 'blinka'].includes(g.liv.typ) ? 1 : 0)] : [T.lat + 1.5, T.lat + 2.5];   // det som stannar i bild tonar bort
   T.hejda = T.ut[1] - 0.8;   // "Hej då!" medan saken försvinner
-  // flagga: true – Lilla Kritans flagga (rekvisita flagga-kritan) poppar upp på det tomma papperet och vajar som avslutning (inte i mix/kalender)
-  const FL = g.flagga && !MIX && !N;
-  if (FL) T.flagga = [T.ut[1] + 0.2, T.ut[1] + 3.4];
-  const SLUT = MIX ? Math.max(T.ut[1] + MIX_SLUT, HEJ ? T.hejda + dHejda + 0.4 : 0) : Math.max(T.ut[1] + 0.5, T.hejda + dHejda + 0.4, FL ? T.flagga[1] + 0.3 : 0);
+  const SLUT = MIX ? Math.max(T.ut[1] + MIX_SLUT, HEJ ? T.hejda + dHejda + 0.4 : 0) : Math.max(T.ut[1] + 0.5, T.hejda + dHejda + 0.4);
   // kalendern: luckan stängs över det tomma papperet; kritan poppar fram bakom luckan när den öppnas
   const DURATION = KAL ? KAL.slut(T.ut[1] + 0.2) : SLUT, KRITA_IN = MIX ? MIX_KRITA : KAL ? KAL.oppnar + 0.3 : 0;
 
@@ -458,32 +455,7 @@ async function kor(g) {
     throw new Error(`liv.typ "${L.typ}" finns inte än; se gissa-teckningen/SKILL.md`);
   }
 
-  // flaggan: stången (x < 290 i bildens px) står still, duken är 24 lodräta remsor som vajar mer ju längre från stången
-  const FLF = '/assets/rekvisita/flagga-kritan/cut/flagga-kritan.png', FLN = 24, FLX = [290, 862];
-  const flaggaG = document.getElementById('flagga');
-  if (FL) {
-    const bild = (k, x0, x1) => `<clipPath id="fl${k}"><rect x="${x0}" y="0" width="${x1 - x0}" height="1024"/></clipPath>
-      <image href="${FLF}" width="1024" height="1024" clip-path="url(#fl${k})"/>`;
-    const w = (FLX[1] - FLX[0]) / FLN;
-    flaggaG.innerHTML = `<g>${bild('s', 0, FLX[0] + 1)}${Array.from({ length: FLN }, (_, i) =>
-      `<g class="remsa">${bild(i, FLX[0] + i * w, FLX[0] + (i + 1) * w + 1)}</g>`).join('')}</g>`;
-  }
-  const remsor = [...flaggaG.querySelectorAll('.remsa')];
-  function flagga(t) {
-    const syns = FL && t >= T.flagga[0];
-    flaggaG.style.display = syns ? '' : 'none';
-    if (!syns) return;
-    const a = clamp((t - T.flagga[0]) / 0.45), pop = 1 + 2.2 * (a - 1) ** 3 + 1.2 * (a - 1) ** 2;   // easeOutBack
-    const [cx, cy, sk] = LIGG ? [960, 540, 0.62] : [540, 860, 0.66];
-    flaggaG.firstChild.setAttribute('transform', `translate(${cx} ${cy}) scale(${(sk * Math.max(0, pop)).toFixed(3)}) translate(-520 -510)`);
-    flaggaG.style.opacity = 1 - clamp((t - T.flagga[1] + 0.5) / 0.5);
-    const u = t - T.flagga[0];
-    remsor.forEach((e, i) => e.setAttribute('transform',
-      `translate(0 ${(16 * Math.sin(2 * Math.PI * 1.1 * u - i * 0.32) * (i + 1) / FLN).toFixed(2)})`));
-  }
-
   function rita(t) {
-    flagga(t);
     for (const [id] of S) drag[id].rita(inUt(del(T[id], t)));
     // svaret: teckningen poppar och får den vita kanten; på lätet ett litet hopp, sedan blir den levande
     const p = t > T.svar ? 1 + 0.08 * Math.sin(Math.PI * clamp((t - T.svar) / 0.5)) : 1;
@@ -561,7 +533,6 @@ async function kor(g) {
     ...(g.bokstav ? [{ t: T.bokstav, fil: effekt('pop'), vol: 0.6 }, { t: T.bokSag, fil: g.bokstav.ljud, vol: 2.5, tal: g.bokstav.tecken }] : []),
     ...(RAD ? [{ t: T.rad, fil: `${rmapp}rad.m4a`, vol: 2.5, tal: g.bokstav.rad }] : []),
     { t: T.lat, fil: effekt(g.lat), vol: 1.5, tal: g.latText },
-    ...(FL ? [{ t: T.flagga[0], fil: effekt('pop'), vol: 0.6 }, { t: T.flagga[0] + 0.2, fil: effekt('sus'), vol: 0.8, fade: 0.6, langd: 2.8 }] : []),
     ...(g.liv?.typ === 'skuttaut' ? Array.from({ length: (g.liv.hopp ?? 5) - 1 }, (_, i) => ({   // varje skutt, svagare ju längre bort
       t: T.liv[0] + (i + 0.32) * (T.liv[1] - T.liv[0]) / (g.liv.hopp ?? 5), fil: effekt('hopp-mjuk'), vol: 0.9 - 0.12 * i })) : []),
     ...[g.liv?.ljud ?? []].flat().map(l => ({ t: T.liv[0] + (g.liv.pick ?? 0) * 0.6, fil: effekt(l), loop: true, langd: T.liv[1] - T.liv[0] - (g.liv.pick ?? 0) * 0.6, vol: 1.5, fade: 0.6 })),   // ljud: en effekt eller flera samtidigt

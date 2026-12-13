@@ -16,7 +16,7 @@ Leoparden är med i fyra böcker, så det ligger alltid något annat emellan. De
 | 4 | Musen och moroten i boken (068) | 4:45 | klar, premiär 14 dec, inte med i någon mix än |
 | 5 | Gissa: blomman | 0:20 | klar (med i Mix 7) |
 | 6 | Leoparden hälsar på djuren i boken (076) | 5:25 | klar, godkänd av Sanna 13/12 |
-| 7 | Pussel 1: fåret, hönan (från 075, Sanna 13/12), kycklingen | ca 1:50 | `pussel-mix-9`, 5 bitar, rösterna klara |
+| 7 | Pussel 1: fåret, hönan (från 075, Sanna 13/12), kycklingen | ca 1:50 | `pussel-mix-9`, 5 bitar, godkänd av Sanna 13/12 |
 | 8 | Gröna sången (014 v2), hela | 3:33 | klar (med i Mix 8) |
 | 9 | Gissa: hästen | 0:20 | klar |
 | 10 | Leoparden mjölkar kon i boken (077) | 4:10 | klar, godkänd av Sanna 13/12 |
@@ -25,8 +25,8 @@ Leoparden är med i fyra böcker, så det ligger alltid något annat emellan. De
 | 13 | Våren i boken (065) | 4:44 | klar (med i Mix 7) |
 | 14 | Gissa: kon | 0:24 | klar, tillagd mellan böckerna (Sanna 13/12: *"Yes, add kon"*) |
 | 15 | Räven och äpplena i boken (069) | 3:55 | (Sanna 13/12: *"also räven plockar äpple"*) förhandsvisningen från 30/11–1/12 väntar på Sanna, slutrendering saknas. Höst, inte vår |
-| 16 | Pussel 2, svårare: fågelskrämman, röda ladan (*"En röd lada!"*, Sanna 13/12), traktorn | ca 2:15 | `pussel-mix-9b`, 7–9 bitar, rösterna klara |
-| 17 | Gissa: fågeln | ca 0:20 | väntar på Sannas granskning, mixläget ska renderas |
+| 16 | Pussel 2, svårare: fågelskrämman, röda ladan (*"En röd lada!"*, Sanna 13/12), traktorn | ca 2:15 | `pussel-mix-9b`, 7–9 bitar, godkänd av Sanna 13/12 |
+| 17 | Gissa: fågeln | ca 0:20 | godkänd av Sanna 13/12, utan flaggan på slutet (*"remove the flag"*): mixläget `fagel-liggande-mix.mp4` har ingen flagga |
 | 18 | Leoparden odlar morötter i boken (080), med hej då | 3:55 | 16 punkter feedback från Sanna 13/12 på förhandsvisning 1 rättas i en egen session, sedan ny slutrendering |
 | 19 | Prenumerera | 0:07 | klar |
 
@@ -34,7 +34,7 @@ Utan: 079 (pausad), Gissa från Skogen (bi, groda, mus; Sanna valde bort dem i M
 
 ## Skarvarna
 
-- Böckerna tas från scenerna: boken öppnas i alla, men stängningen och "Vi ses snart!" klipps bort i alla utom den sista (080). I 075, 076 och 077 klipps också "Och hej då, leoparden" bort, eftersom leoparden kommer tillbaka. Musen (065, 068) och räven (069) får sitt hej då, som i mix 6 och 7. Klipptiderna står i `mix-9/delar.sh`.
+- Böckerna tas från scenerna: boken öppnas i alla, men stängningen och "Vi ses snart!" klipps bort i alla utom den sista (080). I 075, 076 och 077 klipps också "Och hej då, leoparden" bort, eftersom leoparden kommer tillbaka. Musen (065, 068) och räven (069) får sitt hej då, som i mix 6 och 7. Klipptiderna står i `mix-9/delar.sh`. I 068 är också "Hej då, kritan. Tack för hjälpen." borta (Sanna 13/12: *"remove hejdå kritan tack för hjälpen"*): `mix-9/klipp-068.sh` klipper bort den, bara i mixen. Kör det även på slutbyggets scen.
 - Gröna sången klipps aldrig.
 - Slutbygget: Lilla morot (081) slutar med en svart kritiris som krockar med nästa kritövergång. Rendera 081 utan irisen till mixen (sången hel).
 - b-övergången in i böckerna, c in i pusslen, a i resten. Färgen hör till nästa del, aldrig samma två gånger i rad.
@@ -54,7 +54,7 @@ Utan: 079 (pausad), Gissa från Skogen (bi, groda, mus; Sanna valde bort dem i M
 
 ## Steg
 
-1. Sanna granskar 069, 081 och Gissa fågeln.
+1. Sanna granskar 069, 080 och 081 (pusslen och Gissa fågeln godkända 13/12).
 2. Slutrendera 069, 075, 080 och 081 i molnet.
 3. Pussel 1. Pussel 2 när Malins repliker är inspelade.
 4. ~~Introt, `mix-9/delar.sh`, utkast 2, miniatyr och `youtube.md`~~ (13/12, utkastet med förhandsvisningar ur `mix-9/kallor/`). Slutbygget tar scenerna i `avsnitt/`, inte `kallor/`.

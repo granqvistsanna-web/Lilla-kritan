@@ -18,9 +18,9 @@ def oga(d, x, y, rx, ry):
 def spara(im, n): im.crop(im.getchannel('A').getbbox()).save(O + n); print(n)
 
 
-# kycklingen ur 075, ögonen enligt rekvisita/kyckling-tre.md, kanten tunnad
+# kycklingen ur 075, kanten tunnad; ögonen mitt över näbben (x 153) och lika högt, strax ovanför den (Sanna 2026-12-13: "polish eye placement")
 k = Image.open('assets/rekvisita/kyckling-tre/cut/kyckling-tre.png').convert('RGBA')
-k = rita(k, lambda d: (oga(d, 92, 176, 13, 15), oga(d, 176, 170, 13, 15)))
+k = rita(k, lambda d: [oga(d, x, 192, 14, 16) for x in (110, 196)])
 k.putalpha(k.getchannel('A').filter(ImageFilter.MinFilter(15)).filter(ImageFilter.GaussianBlur(.8)))
 spara(k, 'kyckling.png')
 

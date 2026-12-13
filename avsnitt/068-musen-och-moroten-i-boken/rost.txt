@@ -14,7 +14,7 @@
 14-frona-ar-torstiga  [curious] Inget växer än. Fröna är törstiga.
 15-kritan-ritar-igen  [curious] Titta. Kritan ritar igen.
 16-ett-moln  [happy] Ett moln!
-17-regn-pa-frona  [softly] Plipp, plipp. Regnet vattnar fröna.
+17-regn-pa-frona  [softly] Regnet vattnar fröna.
 18-blot-nos  [giggles] Nu blev nosen blöt!
 19-titta-under-jorden  [curious] Ska vi titta under jorden?
 20-frona-sover  [softly] Där ligger fröna och sover.

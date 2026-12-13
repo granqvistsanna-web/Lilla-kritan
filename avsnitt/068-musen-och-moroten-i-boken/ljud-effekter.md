@@ -10,7 +10,7 @@ Provlyssning: [`ljud/provlyssna-ljud.m4a`](ljud/provlyssna-ljud.m4a) (1:37, 1 s 
 0:03.7  09 glatt pip  mus-hej-3
 0:05.7  12 kort fniss  mus-fniss-kort-1
 0:07.4  14 nyfiken  mus-nyfiken-3
-0:08.9  16 förvånad  ooh-1
+0:08.9  16 förtjust  mus-pip-4 (ooh-1 bort, Sanna 13/12)
 0:11.3  18 blöt nos, kort fniss  mus-fniss-kort-2
 0:13.0  19 frågande  mus-nyfiken-1
 0:14.5  22 gäspning  gaspning-2
