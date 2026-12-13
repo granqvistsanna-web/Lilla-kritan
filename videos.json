@@ -15895,5 +15895,16 @@
   "rendered": "2026-12-13 18:14",
   "status": "granska",
   "name": "023 Der Bär wäscht sich die Pfoten (tyska)"
+ },
+ "061-de": {
+  "stills": [
+   {
+    "label": "Miniatyr",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/061-de-1213-1814-1.png"
+   }
+  ],
+  "rendered": "2026-12-13 18:14",
+  "status": "granska",
+  "name": "061 Der Waschbär buddelt im Sand (tyska)"
  }
 }
