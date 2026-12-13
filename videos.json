@@ -15251,5 +15251,13 @@
   "file": "produktion/youtube/shorts/gissa/lekplatsen/hink/hink-staende-de.mp4",
   "status": "granska",
   "name": "Rate mal: Ein Eimer (tyska)"
+ },
+ "gissa-rutschkana-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-rutschkana-de-1213-1313.mp4",
+  "duration": 23.8,
+  "rendered": "2026-12-13 13:13",
+  "file": "produktion/youtube/shorts/gissa/lekplatsen/rutschkana/rutschkana-staende-de.mp4",
+  "status": "granska",
+  "name": "Rate mal: Eine Rutsche (tyska)"
  }
 }
