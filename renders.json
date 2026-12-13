@@ -1,5 +1,5 @@
 {
- "at": 1797194245,
+ "at": 1797194256,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -7,14 +7,6 @@
    "koad": 1797192431,
    "start": 1797192431,
    "slut": 1797192559,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
-   "vad": "render",
-   "koad": 1797192541,
-   "start": 1797192541,
-   "slut": 1797192552,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/prenumerera",
    "vad": "render",
    "koad": 1797194243,
-   "start": 1797194243
+   "start": 1797194243,
+   "slut": 1797194256,
+   "kod": 0
   }
  ]
 }
