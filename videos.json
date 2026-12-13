@@ -15687,5 +15687,13 @@
   "file": "produktion/youtube/shorts/gissa/lekplatsen/sandlada/sandlada-staende.mp4",
   "status": "granska",
   "name": "Gissa teckningen: sandlada"
+ },
+ "gissa-spade": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-spade-1213-1625.mp4",
+  "duration": 23.7,
+  "rendered": "2026-12-13 16:25 (Nytt ljud 13/12. På YouTube: publik sedan 25 nov, med det gamla ljudet. Den här filmen är inte uppladdad.)",
+  "file": "produktion/youtube/shorts/gissa/lekplatsen/spade/spade-staende.mp4",
+  "status": "granska",
+  "name": "Gissa teckningen: spade"
  }
 }
