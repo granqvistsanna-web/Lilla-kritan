@@ -15551,5 +15551,13 @@
   "file": "produktion/youtube/shorts/gissa/bondgarden/katt/katt-staende.mp4",
   "status": "granska",
   "name": "Gissa teckningen: katt"
+ },
+ "gissa-traktor": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-traktor-1213-1623.mp4",
+  "duration": 24.3,
+  "rendered": "2026-12-13 16:23 (Nytt ljud 13/12. På YouTube: publik sedan 30 nov, med det gamla ljudet. Den här filmen är inte uppladdad.)",
+  "file": "produktion/youtube/shorts/gissa/bondgarden/traktor/traktor-staende.mp4",
+  "status": "granska",
+  "name": "Gissa teckningen: traktor"
  }
 }
