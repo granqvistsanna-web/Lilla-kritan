@@ -1,6 +1,6 @@
 # YouTube (engelska) – Avsnitt 072 The Ice in the Book
 
-Uppladdad 13 dec 2026, schemalagd 7 jan 2027 09:00: https://youtu.be/H9edn__NGUU
+**Offentlig sedan 2026-12-13:** https://youtu.be/H9edn__NGUU (blev offentlig direkt vid uppladdningen i stället för 7 jan 2027; Sanna lät den ligga)
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-072-en.mp4` (4:06). Miniatyr: `thumbnail/miniatyr-bok-en.png` ("Learn About Winter", "Ice Skating").
 

@@ -41,6 +41,10 @@
     var:    { ord: 'Vår', en: 'Spring', de: 'Frühling', himmel: ['#8FD3F5', '#2F8FD6'], mark: '#7CCB5A', skugga: 'rgba(20,80,110,.55)', serie: '#3D8A35',          // pärmen #4FA845
               marke: '/assets/rekvisita/tulpan-gul/cut/tulpan-gul.png' },
   };
+  // gard: bondgårdsböckerna (Sanna 2026-12-13 "more farm themed"): filmens kullar bakom, grusvägen eller landet (jord) framför, gårdens hus, staket och djur i sak. Hjälten och djuren: verktyg/miniatyr-bondgard.mjs
+  const GARD = jord => `<svg class="abs" style="left:0;bottom:0" width="1280" height="330" viewBox="0 0 1280 330"><g stroke="#fff" stroke-width="7"><path d="M-10 190 Q200 60 470 130 T900 90 T1290 110 V340 H-10Z" fill="#8CCB4B"/><path d="M-10 215 Q330 130 700 190 T1290 160 V340 H-10Z" fill="#2F9E4A"/><path d="M-10 222 Q400 196 760 216 T1290 206 V340 H-10Z" fill="#79CC3F"/></g>
+    ${jord ? `<path d="M470 330 Q500 258 620 252 H1290 V330Z" fill="#8A5A36" stroke="#fff" stroke-width="7"/><path d="M560 300 Q900 284 1290 292" fill="none" stroke="#6F4527" stroke-width="9" stroke-linecap="round"/>` : `<path d="M-10 296 Q500 262 1290 284 V322 Q600 300 -10 336Z" fill="#DDBB7E"/>`}</svg>`;
+  const PB = '/produktion/three-rum/popupbok/bilder/', RK = '/assets/rekvisita/', GD = '/verktyg/miniatyr-gard/', K76 = '/avsnitt/076-leoparden-halsar-pa-djuren-i-boken/storyboard/kort/';
   // avsnitten: hjälten ur thumbnail/hjalte-klipp.png, hojd i px (fötterna vid botten 665), x = hjältens mitt, y = egen botten.
   // Flera avsnitt per årstid skiljs åt av hjälten, posen och avsnittets sak (sak: bild, h höjd, x mitt, y nederkant, vrid, fram = framför hjälten) bredvid hjälten.
   const BOK = [
@@ -84,19 +88,29 @@
       lar: 'Lär dig om vintern', ord: 'Stjärnorna', stor: 140, marke: '/assets/rekvisita/stjarna-gul/cut/stjarna-gul.png', vrid: -10,
       sak: { bild: '/assets/rekvisita/manen/cut/manen-ansikte-glad.png', h: 200, x: 830, y: 260 },
       en: { lar: 'Learn About Winter', ord: 'Stars', stor: 170 } },   // engelska 12/12
-    // 075–077 bondgårdsböckerna (förslag 12/12): sommarens himmel och mark, leoparden i en egen pose per avsnitt, titeln säger vad som händer (Sanna 12/12: tydligare titlar), inget märke; saken står vid leoparden (076 utan sak).
-    { id: '075', arstid: 'sommar', ut: 'avsnitt/075-leoparden-matar-djuren-i-boken/thumbnail', hojd: 560, x: 1010, y: 700,
+    // Bondgårdsböckerna 075–077 och 080 (omgjorda 2026-12-13, Sanna: "mix up thumbnails so they feel a bit more farm themed"; alla fyra godkända samma dag): gård, leoparden i hatt och snickarbyxor, och bilden visar det titeln säger.
+    { id: '075', arstid: 'sommar', gard: 1, ut: 'avsnitt/075-leoparden-matar-djuren-i-boken/thumbnail', hjalte: '/avsnitt/075-leoparden-matar-djuren-i-boken/thumbnail/hjalte-gard.png', hojd: 510, x: 925, y: 690,
       lar: 'Lär dig vad djuren säger', ord: 'Mata<br>djuren', stor: 150,
-      sak: { bild: '/assets/rekvisita/hotuss/cut/hotuss.png', h: 200, x: 1170, y: 716, fram: 1 },
-      en: { lar: 'Learn Animal Sounds', ord: 'Feed the<br>Animals', stor: 140 } },
-    { id: '076', arstid: 'sommar', ut: 'avsnitt/076-leoparden-halsar-pa-djuren-i-boken/thumbnail', hojd: 560, x: 1000, y: 700,
-      lar: 'Lär dig om bondgården', ord: 'Djuren<br>på gården', stor: 135,
-      en: { lar: 'Learn About the Farm', ord: 'Farm<br>Animals', stor: 150 } },
-    { id: '077', arstid: 'sommar', ut: 'avsnitt/077-leoparden-mjolkar-kon-i-boken/thumbnail', hojd: 560, x: 990, y: 700,
-      lar: 'Lär dig om bondgården', ord: 'Mjölka<br>kon', stor: 160,
-      sak: { bild: '/assets/rekvisita/mjolkhink/cut/mjolkhink.png', h: 220, x: 1170, y: 716, vrid: 6, fram: 1 },
-      en: { lar: 'Learn About the Farm', ord: 'Milk<br>the Cow', stor: 150 },
-      de: { lar: 'Auf dem Bauernhof', ord: 'Wir melken<br>die Kuh', stor: 122 } },   // tyska 12/12, samma bild
+      sak: [{ bild: RK + 'ladugard/cut/ladugard.png', h: 400, x: 1130, y: 530 }, { bild: PB + 'staket.png', h: 92, x: 95, y: 690 }, { bild: PB + 'staket.png', h: 92, x: 245, y: 687 },
+            { bild: GD + 'gris.png', h: 190, x: 625, y: 704, fram: 1 }, { bild: RK + 'hotuss/cut/hotuss.png', h: 150, x: 1165, y: 712, fram: 1 }],
+      en: { lar: 'Learn Animal Sounds', ord: 'Feed the<br>Animals', stor: 132 } },
+    { id: '076', arstid: 'sommar', gard: 1, ut: 'avsnitt/076-leoparden-halsar-pa-djuren-i-boken/thumbnail', hjalte: '/avsnitt/076-leoparden-halsar-pa-djuren-i-boken/thumbnail/hjalte-gard.png', hojd: 460, x: 830, y: 700,
+      lar: 'Lär dig om bondgården', ord: 'Djuren<br>på gården', stor: 124,
+      sak: [{ bild: K76 + 'hast.png', h: 530, x: 1135, y: 655 }, { bild: PB + 'staket.png', h: 92, x: 95, y: 690 }, { bild: PB + 'staket.png', h: 92, x: 245, y: 687 },
+            { bild: K76 + 'kattunge-orange.png', h: 150, x: 500, y: 704, fram: 1 }],
+      en: { lar: 'Learn About the Farm', ord: 'Farm<br>Animals', stor: 145 } },
+    { id: '077', arstid: 'sommar', gard: 1, ut: 'avsnitt/077-leoparden-mjolkar-kon-i-boken/thumbnail', hjalte: '/avsnitt/077-leoparden-mjolkar-kon-i-boken/thumbnail/hjalte-gard.png', hojd: 430, x: 1080, y: 704,
+      lar: 'Lär dig om bondgården', ord: 'Mjölka<br>kon', stor: 150,
+      sak: [{ bild: PB + 'staket.png', h: 92, x: 95, y: 690 }, { bild: PB + 'staket.png', h: 92, x: 245, y: 687 },
+            { bild: GD + 'ko.png', h: 500, x: 815, y: 665 }, { bild: RK + 'mjolkhink/cut/mjolkhink.png', h: 160, x: 850, y: 712, fram: 1 }],
+      en: { lar: 'Learn About the Farm', ord: 'Milk<br>the Cow', stor: 125 },
+      de: { lar: 'Auf dem Bauernhof', ord: 'Wir<br>melken<br>die Kuh', stor: 118 } },
+    { id: '080', arstid: 'sommar', gard: 'jord', ut: 'avsnitt/080-leoparden-odlar-morotter-i-boken/thumbnail', hjalte: '/avsnitt/080-leoparden-odlar-morotter-i-boken/thumbnail/hjalte-gard.png', hojd: 530, x: 1000, y: 690,
+      lar: 'Lär dig om bondgården', ord: 'Odla<br>morötter', stor: 126,
+      sak: [{ bild: GD + 'fagelskramma.png', h: 390, x: 712, y: 590 }, { bild: PB + 'staket.png', h: 92, x: 95, y: 690 }, { bild: PB + 'staket.png', h: 92, x: 245, y: 687 },
+            { bild: RK + 'morot/cut/morot-staende-1.png', h: 300, x: 1185, y: 560, vrid: 14, fram: 1 },
+            { bild: RK + 'vattenkanna/cut/vattenkanna.png', h: 135, x: 600, y: 702, fram: 1 }],
+      en: { lar: 'Learn About the Farm', ord: 'Grow<br>Carrots', stor: 145 } },
     // Räkna 01 Snögubbens knappar (2026-12-08): 064:s kanin bredvid snögubben, titeln är knapparna.
     { id: 'rakna-01', arstid: 'vinter', ut: 'produktion/youtube/shorts/rakna/01-snogubbens-knappar/thumbnail', hjalte: '/avsnitt/064-vintern-i-boken/thumbnail/hjalte-klipp.png', hojd: 580, x: 960, y: 700,
       lar: 'Räkna till fem', ord: 'Knappar', marke: '/assets/rekvisita/snoflinga/cut/snoflinga.png',
@@ -118,11 +132,11 @@
                    lov: [[600,175,100,-30,'rott'],[720,410,84,25,'gult'],[1245,62,72,15,'gult'],[470,330,72,40,'brunt']] };
     const fall = a.fall === 'sno' ? FALL.sno.filter((_, i) => ![r.utanSno].flat().includes(i)).map(([x, y, r]) => `<div class="abs" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:#fff;opacity:.9;box-shadow:0 0 6px rgba(255,255,255,.8)"></div>`).join('')
       : a.fall === 'lov' ? FALL.lov.map(([x, y, h, v, f]) => `<img class="abs" src="/assets/rekvisita/lov/cut/lov-${f}.png" style="height:${h}px;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${v}deg);filter:drop-shadow(0 4px 5px rgba(0,0,0,.18))">`).join('') : '';
-    m.innerHTML = `${fall}<svg class="abs" style="left:0;bottom:0" width="1280" height="190" viewBox="0 0 1280 190"><path d="M-10 70 Q300 20 640 60 T1290 40 V200 H-10Z" fill="${a.mark}" stroke="#fff" stroke-width="8"/>${r.is ? `<ellipse cx="960" cy="158" rx="430" ry="62" fill="#A9DBF7" stroke="#fff" stroke-width="8"/><path d="M610 150l90 -14M640 172l60 -9M1215 160l95 -14" stroke="#fff" stroke-width="7" stroke-linecap="round"/>` : ''}</svg>
+    m.innerHTML = `${fall}${r.gard ? GARD(r.gard === 'jord') : `<svg class="abs" style="left:0;bottom:0" width="1280" height="190" viewBox="0 0 1280 190"><path d="M-10 70 Q300 20 640 60 T1290 40 V200 H-10Z" fill="${a.mark}" stroke="#fff" stroke-width="8"/>${r.is ? `<ellipse cx="960" cy="158" rx="430" ry="62" fill="#A9DBF7" stroke="#fff" stroke-width="8"/><path d="M610 150l90 -14M640 172l60 -9M1215 160l95 -14" stroke="#fff" stroke-width="7" stroke-linecap="round"/>` : ''}</svg>`}
       ${a.marke ? `<div class="marke" style="transform:rotate(${a.vrid || 0}deg)"><img src="${a.marke}"></div>` : ''}
       ${[r.sak || []].flat().map(k => `<img class="sak" src="${k.bild}" style="height:${k.h}px;bottom:${720 - k.y}px;left:${k.x}px;transform:translateX(-50%) rotate(${k.vrid || 0}deg);z-index:${k.fram ? 1 : 0}">`).join('')}
       <img class="hjalte" src="${r.hjalte || `/${r.ut}/hjalte-klipp.png`}" style="height:${r.hojd}px;bottom:${720 - (r.y || 665)}px;left:${r.x}px;transform:translateX(-50%)">
-      <div class="lar">${r.lar || 'Lär dig årstiderna'}</div><div class="titel" style="text-shadow:0 6px 0 ${a.skugga},0 0 22px ${a.skugga}"><b${r.stor ? ` style="font-size:${r.stor}px"` : ''}>${a.ord}</b></div>`;
+      <div class="lar">${r.lar || 'Lär dig årstiderna'}</div><div class="titel" style="${r.gard ? 'bottom:198px;' : ''}text-shadow:0 6px 0 ${a.skugga},0 0 22px ${a.skugga}"><b${r.stor ? ` style="font-size:${r.stor}px"` : ''}>${a.ord}</b></div>`;
     if (a.ansikte) m.querySelector('.marke')?.append(document.getElementById('solansikte').content.cloneNode(true));
     return m; };
   window.BOK = BOK;
@@ -130,5 +144,5 @@
   const lista = q.has('exempel') ? [BOK[0], ...EXEMPEL] : BOK;
   if (id) { document.body.style.background = 'none'; ut.append(ny(lista.find(r => r.id === id))); }
   else for (const r of lista) { const d = document.createElement('div'); d.className = 'rad'; const l = document.createElement('div'); l.className = 'liten'; l.append(ny(r)); d.append(ny(r), l); ut.append(d); }
-  document.fonts.load('700 100px Fredoka', 'Åka skridskor Ice Skating Lär dig årstiderna om vintern Kritans bok Sommar Höst Vinter Vår Hitta vanten Find the Mitten Learn the Seasons Summer Fall Winter Spring Ice Stars Feed the Animals Farm Milk the Cow Mata djuren Djuren på gården Mjölka kon Auf dem Bauernhof Wir melken die Kuh Die Jahreszeiten Frühling').then(() => document.body.dataset.klar = 1);
+  document.fonts.load('700 100px Fredoka', 'Åka skridskor Ice Skating Lär dig årstiderna om vintern Kritans bok Sommar Höst Vinter Vår Hitta vanten Find the Mitten Learn the Seasons Summer Fall Winter Spring Ice Stars Feed the Animals Farm Milk the Cow Mata djuren Djuren på gården Mjölka kon Odla morötter Grow Carrots Auf dem Bauernhof Wir melken die Kuh Die Jahreszeiten Frühling').then(() => document.body.dataset.klar = 1);
 </script>
