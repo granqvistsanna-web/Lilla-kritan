@@ -7,24 +7,26 @@
 07-ska-du-vattna  [curious] Ska du vattna morötterna, leoparden?
 08-vattna-med  [curious] Vad ska leoparden vattna med?
 09-vattenkannan  [happy] Ja! Med vattenkannan!
-10-vattna-vattna  [playful] Vattna, vattna … dropp, dropp!
+10-vattna-vattna  [playful] Vattna, vattna!
 11-nu-vaxer-de  [warm] Nu växer morötterna lite till.
-12-en-fagel  [happy] Oj! Här kommer en fågel! Hej, hej, fågeln!
+12-en-fagel  [happy] Oj! Här kommer en blå fågel! Hej, hej, fågeln!
 13-fageln-ater  [surprised] Oj! Nu äter fågeln på morötterna!
 14-nej-bort  [playful] Nej, nej, fågeln! Bort, bort!
 15-fageln-ar-borta  [warm] Så! Nu är fågeln borta.
-16-fageln-tillbaka  [surprised] Åh, nej! Fågeln kom tillbaka!
-17-varje-gang  [playful] Varje gång leoparden vänder sig om, kommer fågeln!
-18-kan-inte-vaxa  [warm] Då kan morötterna inte växa.
+16-tva-faglar  [surprised] Åh, nej! Nu är det två fåglar!
+16a-bla-och-rod  [curious] En blå fågel … och en röd fågel!
+16b-nej-bort-faglarna  [playful] Nej, nej, fåglarna! Bort, bort!
+17-varje-gang  [playful] Varje gång leoparden vänder sig om, kommer fåglarna!
+18-hinner-inte-vaxa  [warm] Om fåglarna äter på morötterna, då hinner morötterna inte växa sig stora.
 19-vad-gor-vi-nu  [curious] Hm … vad gör vi nu?
 20-nagot-med-hatt  [curious] Titta, kritan ritar något med en stor hatt. Vad blir det?
 21-en-fagelskramma  [happy] En fågelskrämma! Varsågod, leoparden.
 22-tack-kritan  [happy] Tack, kritan!
-23-haller-sig-borta  [happy] Nu håller fågeln sig borta!
-24-fageln-ar-hungrig  [warm] Men fågeln är hungrig.
+23-haller-sig-borta  [happy] Nu håller fåglarna sig borta!
+24-faglarna-ar-hungriga  [warm] Men fåglarna är hungriga.
 25-ritar-i-tradet  [curious] Kritan ritar något i trädet. Vad blir det?
-26-en-fropase  [happy] En påse med frön! Varsågod, fågeln.
-27-ater-fron-i-stallet  [happy] Nu äter fågeln frön i stället. Vad bra!
+26-en-talgboll  [happy] En talgboll med frön! Varsågod, fåglarna.
+27-ater-fron-i-stallet  [happy] Nu äter fåglarna frön i stället. Vad bra!
 28-god-natt  [warm] Nu går solen ner. God natt, leoparden!
 29-nasta-dag  [happy] Nästa dag! God morgon, leoparden!
 30-vad-de-har-vaxt  [surprised] Oj! Vad morötterna har växt!
@@ -37,5 +39,5 @@
 37-bra-ide  [happy] Ja, bra idé!
 38-da-sager-vi-hej-da  [warm] Då säger vi hej då.
 39-hej-da-fagelskramman  [warm] Hej då, fågelskrämman!
-40-hej-da-fageln  [warm] Hej då, fågeln!
+40-hej-da-faglarna  [warm] Hej då, fåglarna!
 41-hej-da-leoparden  [happy] Och hej då, leoparden! Vi ses!

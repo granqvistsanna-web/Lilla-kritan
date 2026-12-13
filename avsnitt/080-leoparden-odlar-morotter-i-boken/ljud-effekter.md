@@ -82,3 +82,11 @@ I animatiken ersätter de ljuden ovan på rad 07 (17), 15 (14), 16 (9), 17 (18),
 0:39.5  18 fniss i tassen  (1.56 s, topp -3.0)
 0:42.1  18b fniss i tassen  (1.44 s, topp -3.0)
 ```
+
+## Efter feedback 1 (Sanna 2026-12-13)
+
+*"leo sound effect odd, more clear cartoon sounds"*: åtta nya tecknade leopardljud i `assets/ljud/effekter/leo/` (`oj`, `besviken`, `ledsen`, `undrar`, `fniss`, `stolt`, `glad`, `tar-i`) ersätter `spinn-gullig-9` till `18` i filmen. Original och prompter i `produktion/ljud-original/effekter/leo-tecknad/`. Ljudet på rad 07 (0:30) är borttaget. Gårdsljudet (`skog-lugn-3`) är sänkt från 0,2 till 0,11 och fåglarna på morgonen från 0,4 till 0,22. Valda efter whisper och tonhöjd, inte på gehör.
+
+## Efter feedback 2 (Sanna 2026-12-13)
+
+*"lower background sounds"* (3:14) och *"fade out sound syrsor"* (3:22): `syrsor-1` är 30 s lång och låg kvar från natten (2:59) till 3:29. Nu tonas den in på 0,8 s och ut när solen går upp, borta 3:05,6 före Malins replik på rad 29. Under morgonen hörs bara gårdsljudet (0,11).

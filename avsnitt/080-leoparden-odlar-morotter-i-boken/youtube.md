@@ -1,0 +1,63 @@
+# YouTube – Avsnitt 080 Leoparden odlar morötter i boken
+
+Kanal: **lilla kritan**. Fil: `film/avsnitt-080.mp4` (4:27). Undertexter: `film/avsnitt-080.sv.srt`. Miniatyr: `thumbnail/miniatyr-bok.png` (godkänd 2026-12-13). Inte uppladdad än. Ställ in **Ja, det är gjort för barn**.
+
+En bilderbok utan sång, berättad i den uppfällbara boken (Kritans bok, leopardens fjärde dag på bondgården efter 075, 076 och 077): Malin berättar, leoparden och fåglarna svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
+
+Kapitlen är räknade ur radtiderna (`storyboard/rader.mjs`, 2026-12-13) och avrundat nedåt, minst 10 s per kapitel. Boken är introt, så filmen och raderna börjar båda på 0:00. Ändras filmen: räkna om kapitlen och undertexterna.
+
+Inga ljud kräver kredit: fåglarnas pip är tagning 1–3 och 6 (CC0, inte den femte som är CC BY), mattan är `skog-lugn` (ElevenLabs), resten CC0, ElevenLabs eller äldre egna effekter utan kreditkrav i `assets/ljud/effekter/README.md`.
+
+Titeln följer mönstret med sökord (`produktion/youtube/titlar-sokord-forslag.md`), som testas till 27/12.
+
+## Titel
+
+```
+Leoparden odlar morötter 🐆🥕 | Bondgården – barnprogram på svenska | Lilla Kritan
+```
+
+## Beskrivning
+
+```
+Boken öppnas, och där är ett stort fält! Leoparden har en skottkärra full med saker, och i jorden växer morötter. Vattna, vattna! Men oj, här kommer en blå fågel och äter på morötterna. Nej, nej, fågeln! Bort, bort! Sedan är det två fåglar, en blå och en röd, och varje gång leoparden vänder sig om kommer de tillbaka. Om fåglarna äter på morötterna, då hinner de inte växa sig stora. Vad gör vi nu? Kritan ritar något med en stor hatt: en fågelskrämma! Och fåglarna, som är hungriga, får en egen talgboll med frön i trädet. Solen går ner, morötterna växer, och nästa dag är det dags att skörda. Upp med moroten … och ner i skottkärran! Hur många blev det? Vi räknar!
+
+En bilderbok i vaxkrita för de minsta, ungefär 1–3 år. Berättaren pratar med leoparden, och leoparden svarar med glada små ljud. Gissa med: vad växer i jorden? Vad ska leoparden vattna med? Vad ritar kritan? Räkna morötterna till fem, säg tack till kritan och vinka hej då.
+
+0:00 En bok! Titta, ett stort fält
+0:18 Vad växer här? Morötter!
+0:28 Vad ska leoparden vattna med?
+0:44 Vattna, vattna!
+0:57 Oj, här kommer en blå fågel!
+1:10 Nej, nej, fågeln! Bort, bort!
+1:19 Nu är det två fåglar, en blå och en röd
+1:43 Varje gång leoparden vänder sig om
+2:02 Kritan ritar något med en stor hatt
+2:14 Tack, kritan! Nu håller fåglarna sig borta
+2:26 Fåglarna är hungriga – kritan ritar i trädet
+2:38 En talgboll med frön till fåglarna
+2:51 God natt, leoparden!
+3:03 Nästa dag – vad morötterna har växt!
+3:16 Dags att skörda: upp med moroten!
+3:34 Vi räknar morötterna till fem
+3:49 Ska du köra hem morötterna?
+3:59 Hej då, leoparden!
+
+Lilla Kritan är tecknade sånger och berättelser i vaxkrita för små barn: en sak i taget och mycket upprepning.
+
+Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berättelser för de minsta.
+
+#bilderbok #barnprogram #lillakritan
+```
+
+## Taggar
+
+```
+bilderbok, bilderbok för barn, saga för barn, berättelse för barn, högläsning, tecknat för barn, barnprogram, svenska barnprogram, för de minsta, småbarn, 1 år, 2 år, 3 år, bondgård, bondgården, leopard, leoparden, morot, morötter, odla, vattna, skörda, fågel, fåglar, talgboll, röd, blå, fågelskrämma, skottkärra, räkna till fem, gissa, popup-bok, kritans bok, lilla kritan
+```
+
+## Inställningar
+
+- Målgrupp: Ja, det är gjort för barn
+- Språk: svenska
+- Spellistor: **lilla kritan – alla avsnitt** och **Vardagsberättelser** (som 065, 068 och 072)
+- Undertexter: svenska, `film/avsnitt-080.sv.srt` (med tidskoder)

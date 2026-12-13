@@ -7,7 +7,7 @@ import { SIDA, duk, tex } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, bild, ruta, kontur, dataUrl, vik, PARM, SLUTET, fallning, figurKort, renaOgon, kritan, ljuset, djupskarpa,
   kamera, starta, mat, urklipp, djup, skugga, lage, fran3, paZ, skjut } from '/produktion/three-rum/popupbok/uppslag.js';
 import { RQ } from '/avsnitt/075-leoparden-matar-djuren-i-boken/storyboard/uppslaget.js';
-import { X0, MX, MZ, SZ, TX, TZ, KX, KZ, LASSX, GREN, PASPOS, byggOdlingen } from '../../storyboard/uppslaget.js';
+import { X0, SX, MX, MZ, SZ, TX, TZ, KX, KZ, LASSX, LASSH, GREN, GREN2, PASPOS, PASH, byggOdlingen } from '../../storyboard/uppslaget.js';
 
 const RM = await import('../../storyboard/rader.mjs'), NIV = await (await fetch(new URL('./nivaer.json', import.meta.url))).json();
 const RD = rader(RM), { RAD, RR, S, MAL, DURATION, rad, MATTA, ROSTMAPP } = RD, N = RM.N, L_ = RM.L, { ORD32, TAL, UT_T } = RM;
@@ -30,7 +30,7 @@ function paKort(m, p, dx, dy, dz, rz = 0) { m.position.copy(p.m.localToWorld(v3(
 
 // ---- leoparden: v2-riggen i bondgårdskläderna; byxbenen följer benen (077) ----
 const L = await v2rigg('leoparden-lova'), FOT = L.FOTTER || 922, G = L.figur(512, FOT, 1, $('figurer'));
-{ const KL = '/assets/karaktarer/leoparden-lova/klader/lova-klader-lager.png', RO = { l: [380, 486], r: [555, 656] }, BX = 814;
+{ const KL = '/assets/karaktarer/leoparden-lova/klader/lova-klader-lager.png', RO = { l: [380, 486], r: [555, 656] }, BX = 834;   // under magens vita kant, annars lyser den fram som en vit rand ovanför byxbenen (Sanna 2026-12-13, 4:04)
   const hal = ['l', 'r'].map(n => `M${RO[n][0]} ${BX} H${RO[n][1]} V1024 H${RO[n][0]} Z`).join(' ');
   G.querySelector('.mage').insertAdjacentHTML('afterend', `<g class="klader"><clipPath id="kl-topp" clipPathUnits="userSpaceOnUse"><path clip-rule="evenodd" d="M0 0 H1024 V1024 H0 Z ${hal}"/></clipPath>
     <image href="${KL}" width="1024" height="1024" clip-path="url(#kl-topp)"/></g>`);
@@ -56,58 +56,73 @@ const tillRigg = w => [512 + (w.x - leo.position.x) / FIG.ENHET, FOT - (w.y - le
 const KAN = await bild(RQ + 'vattenkanna/cut/vattenkanna.png'), KS = 0.1 / KAN.height;
 const KANNA = (() => { const g = new THREE.PlaneGeometry(KAN.width * KS, KAN.height * KS); g.translate((KAN.width / 2 - 144) * KS, (36 - KAN.height / 2) * KS, 0); const t = tex(KAN);
   const m = skugga(new THREE.Mesh(g, urklipp(t))); m.customDepthMaterial = djup(t); m.name = 'kannan'; m.visible = false; scen.add(m); return m; })();
+// kannan ur kärran (Sanna 2026-12-13, 0:37): rakt upp bakom kärrans kant i vänster tass, fram över kanten, i en båge framför magen till höger tass
+const KANHEM = v3(O.SAKER[2].x0 + (144 - KAN.width / 2) * 0.95 * KS, O.SAKER[2].y0 + 0.095 - 36 * 0.95 * KS, O.SAKER[2].z0);
+const tassL = h => { const [x, y] = A.tass('l', h); return [(x - 512) * FIG.ENHET, FIG.y + (FOT - y) * FIG.ENHET]; };
+const KANH = (() => { let b = 0; for (let h = -30; h <= 70; h++) if (Math.abs(tassL(h)[1] - KANHEM.y) < Math.abs(tassL(b)[1] - KANHEM.y)) b = h; return b; })(), HK = [KANHEM.x - tassL(KANH)[0] + 0.01, 0.125];   // bakom kärran, så att kannan syns hela vägen
+function kannanBars(t, l, r) { const g = t - KANT[0], u = mjuk((g - 0.1) / 0.45), kant = KANHEM.y + 0.07 * u, z1 = leo.position.z + 0.014, c = mjuk((t - OVER + 0.3) / 0.6);
+  const a = KANHEM.clone().lerp(v3(l.x, 0, 0), mjuk((g - 0.5) / 0.25)); a.y = Math.max(kant, lerp(kant, l.y, mjuk((g - 0.5) / 0.25))); 
+  KANNA.position.copy(a.lerp(v3(r.x, r.y, KANHEM.z), c)); KANNA.position.z = lerp(KANHEM.z, z1, mjuk((c - 0.8) / 0.2)); KANNA.position.y -= 0.015 * Math.sin(PI * c); }
 const STRIL = v3((366 - 144) * KS, (36 - 84) * KS, 0);
 
-// ---- fågeln: kroppen är urklippet, vinge, näbb och ben i kod; origo i fötterna (459, 678) ----
-const FB = { x: -150, y: -330, w: 1100, h: 1050 }, FS = 5600, FPX = [880, 840], FURL = await dataUrl('/assets/rekvisita/smafaglar/cut/fagel-kropp-bla-kod.png');
-const FC = duk(...FPX), FT = tex(FC), FIMG = new Image(); let FNYCKEL = '';
-const FAGELN = (() => { const g = new THREE.PlaneGeometry(FB.w / FS, FB.h / FS); g.translate((FB.x + FB.w / 2 - 459) / FS, (678 - FB.y - FB.h / 2) / FS, 0);
-  const m = skugga(new THREE.Mesh(g, urklipp(FT))); m.material.side = THREE.DoubleSide; m.customDepthMaterial = djup(FT); m.name = 'fageln'; scen.add(m); return m; })();
-async function ritaFagel(q0) {
+// ---- fåglarna, en blå och en röd (Sanna 2026-12-13, 1:25): kroppen är urklippet, vinge, näbb och ben i kod; origo i fötterna (459, 678) ----
+const FB = { x: -150, y: -330, w: 1100, h: 1050 }, FS = 5600, FPX = [880, 840];
+const GP = [...GREN], GP2 = [...GREN2], UTE = [1.5, 0.1, 0.5], J12 = [MX[3] + 0.02, MZ + 0.045, 0.012], J13 = [MX[2] + 0.075, MZ + 0.045, 0.012], J16 = [MX[1] + 0.075, MZ + 0.045, 0.012], R13 = [MX[3] + 0.085, MZ + 0.05, 0.012];
+const BOLL = [PASPOS[0] - 0.043, PASPOS[1] + 0.012, PASPOS[2] + 0.04];   // den röda klänger på talgbollens vänstra sida
+const UPPAT = (id, i = 0) => lj(id, /vingflax/, i) - 0.05, P_ = (id, i = 0) => lj(id, /^pick/, i), PIP = (id, i = 0) => lj(id, /^fagel-pip/, i);
+const FAGLAR = [
+  { farg: 'bla', fas: 0, stopp: [0.5, 0.06, 0.36], STOPPT: S('23') + 1.5, SLUTT: S('23') + 1.95, KURR: lj('24', /kurr/, 0),
+    TURER: h => [[S('12') + 0.1, S('12') + 1.3, UTE, J12, -1, 0.06], [S('13') - 0.01, S('13'), J12, J13, -1, 0], [UPPAT('14'), UPPAT('14') + 1.2, J13, GP, 1, 0.1], [S('15b') + 0.9, S('15b') + 1.9, GP, J13, -1, 0.06],
+      [UPPAT('16b'), UPPAT('16b') + 1.2, J13, GP, 1, 0.1], [S('16d') + 0.4, S('16d') + 1.35, GP, J16, -1, 0.06], [S('18b') - 0.01, S('18b'), J16, GP, -1, 0],
+      [S('23') + 0.75, S('23') + 1.5, GP, h.stopp, -1, 0.02], [S('23') + 1.95, S('23') + 2.85, h.stopp, GP, 1, 0.04]],
+    FLIP: [[S('14') + 4.2, -1], [S('16d') + 0.15, -1], [S('23') + 3.3, -1]],   // vänder sig på grenen
+    PICK: [P_('13'), P_('13', 1), P_('13', 2), S('13') + 3.0, S('13') + 3.75, P_('15b'), P_('16x'), P_('16x', 2), P_('16d'), P_('18'), S('18') + 2.0, P_('27'), P_('27', 1), S('27') + 4.2, S('35') + 0.9, S('35') + 2.6],
+    PIP: [PIP('12'), PIP('16a'), PIP('16e'), PIP('23'), PIP('24'), PIP('27'), PIP('35'), PIP('40')] },
+  { farg: 'rod', fas: 1.3, stopp: [0.64, 0.07, 0.3], STOPPT: S('23') + 1.75, SLUTT: S('23') + 2.15, KURR: lj('24', /kurr/, 1),
+    TURER: h => [[S('15b') + 2.3, S('15b') + 3.4, UTE, R13, -1, 0.06], [UPPAT('16b', 1), UPPAT('16b', 1) + 1.2, R13, GP2, 1, 0.13], [S('16d') + 0.55, S('16d') + 1.6, GP2, R13, -1, 0.08], [S('18b') - 0.01, S('18b'), R13, GP2, -1, 0],
+      [S('23') + 1.0, S('23') + 1.75, GP2, h.stopp, -1, 0.02], [S('23') + 2.15, S('23') + 3.05, h.stopp, GP2, 1, 0.04], [S('27') + 0.1, S('27') + 0.8, GP2, BOLL, 1, 0.03], [S('28') - 0.01, S('28'), BOLL, GP2, -1, 0], [S('35') - 0.01, S('35'), GP2, BOLL, 1, 0]],
+    FLIP: [[S('16e') + 0.9, -1], [S('23') + 3.45, -1]],
+    PICK: [P_('15b', 1), P_('16x', 1), S('16x') + 1.6, P_('16d', 1), P_('18', 1), S('18') + 2.7, P_('27', 1) + 0.15, P_('27', 2), S('27') + 3.4, S('27') + 4.6, S('35') + 1.5, S('35') + 3.1],
+    PIP: [PIP('16a', 1), PIP('16e', 1), S('27') + 2.5, PIP('40', 1)] }];
+for (const h of FAGLAR) { h.TURER = h.TURER(h); h.nyckel = ''; h.url = await dataUrl(`/assets/rekvisita/smafaglar/cut/fagel-kropp-${h.farg}-kod.png`); h.c = duk(...FPX); h.tex = tex(h.c); h.img = new Image();
+  const g = new THREE.PlaneGeometry(FB.w / FS, FB.h / FS); g.translate((FB.x + FB.w / 2 - 459) / FS, (678 - FB.y - FB.h / 2) / FS, 0);
+  h.m = skugga(new THREE.Mesh(g, urklipp(h.tex))); h.m.material.side = THREE.DoubleSide; h.m.customDepthMaterial = djup(h.tex); h.m.name = 'fageln-' + h.farg; scen.add(h.m); }
+async function ritaFagel(h, q0) {
   const q = { flax: +q0.flax.toFixed(2), oppen: +q0.oppen.toFixed(2), blink: +q0.blink.toFixed(1), t: q0.flax > 0.01 ? +q0.t.toFixed(3) : 0, blad: !!q0.blad, pick: +(q0.pick || 0).toFixed(1) }, n = JSON.stringify(q);
-  if (n === FNYCKEL) return; FNYCKEL = n;
+  if (n === h.nyckel) return; h.nyckel = n;
   const blad = q.blad ? '<g transform="translate(806 196) rotate(28)"><ellipse rx="70" ry="33" fill="#FFFDF6"/><ellipse rx="60" ry="23" fill="#3F8048"/><path d="M-48 0 H48" stroke="#2C6236" stroke-width="5"/></g>' : '';   // ett blad i näbben (rad 17)
-  const url = URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${FB.x} ${FB.y} ${FB.w} ${FB.h}" width="${FPX[0]}" height="${FPX[1]}">${window.fagelSvg('bla', { ...q, href: FURL }).replace('<image', `<g transform="rotate(${q.pick} 459 548)">${blad}<image`).replace(/<\/g>$/, '</g></g>')}</svg>`], { type: 'image/svg+xml' }));
-  FIMG.src = url; await FIMG.decode(); URL.revokeObjectURL(url);
-  const x = FC.getContext('2d'); x.clearRect(0, 0, ...FPX); x.drawImage(FIMG, 0, 0, ...FPX); FT.needsUpdate = true;
+  const url = URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${FB.x} ${FB.y} ${FB.w} ${FB.h}" width="${FPX[0]}" height="${FPX[1]}">${window.fagelSvg(h.farg, { ...q, href: h.url }).replace('<image', `<g transform="rotate(${q.pick} 459 548)">${blad}<image`).replace(/<\/g>$/, '</g></g>')}</svg>`], { type: 'image/svg+xml' }));
+  h.img.src = url; await h.img.decode(); URL.revokeObjectURL(url);
+  const x = h.c.getContext('2d'); x.clearRect(0, 0, ...FPX); x.drawImage(h.img, 0, 0, ...FPX); h.tex.needsUpdate = true;
 }
-// fågelns flygturer: [start, slut, från, till, håll (1 näbben åt höger), bågens höjd]. Mellan dem sitter den kvar, och FLIP vänder den i vila
-const GP = [...GREN], UTE = [1.5, 0.1, 0.5], J12 = [MX[3] + 0.02, MZ + 0.045, 0.012], J13 = [MX[2] + 0.075, MZ + 0.045, 0.012], STOPP = [0.5, 0.06, 0.36];
-const UPPAT = id => S(id) + RR[id].ljud.find(([f]) => /vingflax/.test(f))[1] - 0.05;
-const TURER = [
-  [S('12') + 0.1, S('12') + 1.3, UTE, J12, -1, 0.06], [S('13') - 0.01, S('13'), J12, J13, -1, 0],
-  [UPPAT('14'), UPPAT('14') + 1.2, J13, GP, 1, 0.1], [S('15b') + 0.9, S('15b') + 1.9, GP, J13, -1, 0.06],
-  [UPPAT('16b'), UPPAT('16b') + 1.2, J13, GP, 1, 0.1], [S('16d') + 0.4, S('16d') + 1.35, GP, J13, -1, 0.06], [S('18') - 0.01, S('18'), J13, GP, -1, 0],
-  [S('23') + 0.75, S('23') + 1.5, GP, STOPP, -1, 0.02], [S('23') + 1.95, S('23') + 2.85, STOPP, GP, 1, 0.04]];
-const VILAFLIP = [[S('14') + 4.2, -1], [S('16c') + 0.0, 1], [S('16d') + 0.15, -1], [S('23') + 3.3, -1]];   // vänder sig på grenen
-const PICKT = RAD.flatMap(r => (r.ljud || []).filter(([f]) => /^pick/.test(f)).map(([, o]) => r.s + o)).concat([0.9, 1.5, 2.6].map(o => S('35') + o), [3.0, 3.75].map(o => S('13') + o));   // 13: fortsätter äta medan Malin pratar (utan ljud)
-const PIPT = RAD.flatMap(r => (r.ljud || []).filter(([f]) => /^fagel-pip/.test(f)).map(([, o]) => r.s + o));
-const KURR = lj('24', /kurr/), FRYS = S('16') + 0.35, STOPPT = S('23') + 1.5;
-function fagelNu(t) {
-  let P = UTE, flip = -1, flax = 0, rot = 0, syns = t > S('12'), sq = 0;
-  let sist = -9;
-  for (const [a, b, f, ti, h, bage] of TURER) {
+// flygturerna (TURER): [start, slut, från, till, håll (1 näbben åt höger), bågens höjd]. Mellan dem sitter fågeln kvar, och FLIP vänder den i vila
+function fagelNu(h, t) {
+  const { TURER, FLIP, PICK, stopp, STOPPT, SLUTT, KURR } = h, tf = t + h.fas, syns = t > TURER[0][0] - 0.1;
+  let P = UTE, flip = -1, flax = 0, rot = 0, sq = 0, sist = -9;
+  for (const [a, b, f, ti, hall, bage] of TURER) {
     if (t < a) break;
-    if (t < b) { const u = k01((t - a) / (b - a)), e = mjuk(0.85 * u + 0.15 * u * u); P = f.map((v, i) => lerp(v, ti[i], e)); P[2] += bage * Math.sin(PI * u); flip = h; flax = Math.min(1, u / 0.08) * (1 - mjuk((u - 0.93) / 0.07)); if (ti === STOPP) flax = 1;
-      rot = h * (ti === GP ? 14 : -4) * Math.sin(PI * u); sist = a; break; }
-    P = ti; flip = h; sist = b; if (ti !== STOPP) sq = bump(b - 0.02, b + 0.2, t, 0.06); }
-  for (const [a, h] of VILAFLIP) if (t >= a && a > sist) { const u = k01((t - a) / 0.22); flip = flip === h ? h : flip * Math.cos(PI * u) || 0.01; }
-  if (t > STOPPT && t < S('23') + 1.95) { const u = (t - STOPPT) / 0.45; flax = 1; rot = 30 * Math.sin(PI * Math.min(1, u * 1.1)) * 1; P = [P[0] + 0.02 * Math.sin(PI * u), P[1], P[2] + 0.015 * Math.sin(2 * PI * u)]; }   // bromsar: lutar sig bakåt och fladdrar på stället
-  // nafsar: fötterna står kvar, kroppen tippar fram mot blasten (eller frön i påsen)
-  const pick = PICKT.reduce((m, a) => Math.max(m, bump(a - 0.16, a + 0.2, t, 0.14)), 0), pip = PIPT.reduce((m, a) => Math.max(m, bump(a, a + 0.5, t, 0.1) * (0.55 + 0.45 * Math.sin((t - a) * 22))), 0);
-  const frys = bump(FRYS, UPPAT('16b'), t, 0.12) + bump(S('17') + 0.5, S('18'), t, 0.12);
-  const tipp = 38 * pick + 14 * frys;
-  if (!flax) { rot += (frys ? 1.6 : 2) * Math.sin(t * 1.7); sq += 0.12 * Math.sin(t * 2.3); }   // andas, också när den fryser (--kontroll: aldrig still i 2 s)
-  if (t > S('24') && t < S('26')) { const k = bump(KURR, KURR + 1.5, t, 0.12); P = [P[0] + 0.0022 * k * Math.sin(t * 46), P[1], P[2]]; rot -= flip * 9 * bump(KURR + 1.1, S('25') + 0.4, t, 0.3); sq += 0.4 * k * Math.sin(t * 13) ** 2; }   // magen kurrar: kroppen darrar, sedan tittar den ner på den
+    if (t < b) { const u = k01((t - a) / (b - a)), e = mjuk(0.85 * u + 0.15 * u * u); P = f.map((v, i) => lerp(v, ti[i], e)); P[2] += bage * Math.sin(PI * u); flip = hall; flax = Math.min(1, u / 0.08) * (1 - mjuk((u - 0.93) / 0.07)); if (ti === stopp) flax = 1;
+      rot = hall * (ti === GP || ti === GP2 ? 14 : -4) * Math.sin(PI * u); if (ti === BOLL) rot = 34 * mjuk(u); sist = a; break; }
+    P = ti; flip = hall; sist = b; if (ti !== stopp) sq = bump(b - 0.02, b + 0.2, t, 0.06); }
+  for (const [a, v] of FLIP) if (t >= a && a > sist) { const u = k01((t - a) / 0.22); flip = flip === v ? v : flip * Math.cos(PI * u) || 0.01; }
+  const bollen = P === BOLL; if (bollen) rot = 34;
+  if (t > STOPPT && t < SLUTT) { const u = (t - STOPPT) / 0.45; flax = 1; rot = 30 * Math.sin(PI * Math.min(1, u * 1.1)); P = [P[0] + 0.02 * Math.sin(PI * u), P[1], P[2] + 0.015 * Math.sin(2 * PI * u)]; }   // bromsar: lutar sig bakåt och fladdrar på stället
+  // nafsar: fötterna står kvar, kroppen tippar fram mot blasten (eller talgbollen)
+  const pick = PICK.reduce((m, a) => Math.max(m, bump(a - 0.16, a + 0.2, t, 0.14)), 0), pip = h.PIP.reduce((m, a) => Math.max(m, bump(a, a + 0.5, t, 0.1) * (0.55 + 0.45 * Math.sin((t - a) * 22))), 0);
+  const frys = bump(S('17') + 0.3, S('18'), t, 0.12), tipp = (bollen ? 26 : 38) * pick + 14 * frys;
+  if (!flax) { rot += (frys ? 1.6 : 2) * Math.sin(tf * 1.7); sq += 0.12 * Math.sin(tf * 2.3); }   // andas, också när den fryser (--kontroll: aldrig still i 2 s)
+  if (t > S('24') && t < S('26')) { const k = bump(KURR, KURR + 1.2, t, 0.12); P = [P[0] + 0.0022 * k * Math.sin(t * 46), P[1], P[2]]; rot -= flip * 9 * bump(KURR + 0.9, S('25') + 0.4, t, 0.3); sq += 0.4 * k * Math.sin(t * 13) ** 2; }   // magen kurrar: kroppen darrar, sedan tittar den ner på den
   if (t > S('25') && t < S('26') + 0.4) rot -= flip * 12 * mjuk((t - S('25') - 0.6) / 0.5);   // tittar på kritans teckning
   const sov = mjuk((t - S('28b') - 0.1) / 0.4) * (1 - mjuk((t - S('29') - 1.2) / 0.3)); rot -= flip * 5 * sov;
-  const hopp = [...PIPT.filter(a => a > S('23') + 3), S('26') + 1.0].reduce((m, a) => Math.max(m, Math.sin(PI * k01((t - a - 0.1) / 0.3))), 0); if (!flax) P = [P[0], P[1], P[2] + 0.012 * hopp];
-  const blink = Math.max(t % 3.7 > 3.58 ? 1 : 0, sov > 0.5 ? 1 : 0);
-  return { P, flip, flax, rot, pick: tipp, sq: sq + 0.25 * sov * Math.sin(t * 2), oppen: Math.max(pip, 0.7 * pick, 0.6 * (t > STOPPT && t < S('23') + 1.95 ? 1 : 0)), blink, syns, blad: t > S('16d') + 1.7 && t < S('18'), pa: P[2] > 0.2 && !flax };
+  const NAMN = h.farg === 'bla' ? M('16a') + 0.25 : M('16a') + 1.6;   // skuttar till på sin färg
+  const hopp = [...h.PIP.filter(a => a > S('23') + 3), S('26') + 1.0, NAMN, NAMN + 0.36].reduce((m, a) => Math.max(m, Math.sin(PI * k01((t - a - 0.02) / 0.3))), 0); if (!flax && !bollen) P = [P[0], P[1], P[2] + 0.014 * hopp];
+  const blink = Math.max(tf % 3.7 > 3.58 ? 1 : 0, sov > 0.5 ? 1 : 0);
+  return { P, flip, flax, rot, pick: tipp, sq: sq + 0.25 * sov * Math.sin(t * 2), oppen: Math.max(pip, 0.7 * pick, t > STOPPT && t < SLUTT ? 0.6 : 0), blink, syns, bollen, blad: t > S('16d') + 2.2 && t < S('18'), pa: P[2] > 0.2 && !flax && !bollen };
 }
+const PICKT = FAGLAR.flatMap(h => h.PICK);
 
 // ---- leopardens väg: [start, slut, från, till] ----
-const LX = -0.33, LZ = 0.2, HEMUT = [-1.42, 0.42], ni = (a, b) => [a, b];
+const LX = -0.33, LZ = 0.24, HEMUT = [-1.42, 0.42], ni = (a, b) => [a, b];
 const DRA = i => [MX[i] - 0.17, 0.3], VIDKARRAN = [LASSX + 0.17, 0.32];
 const u32 = id => S(id) + 1.0;   // Malins replik 32 börjar
 const NER = id => u32(id) + ORD32.ner + 0.35, UPP = id => u32(id) + ORD32.upp + 0.1;
@@ -115,19 +130,21 @@ const SN = i => S('32c' + (i - 1));   // de snabba (morot 3–5)
 const HANDTAG = 0.345;   // leopardens mitt från kärrans, med vänster tass i handtaget
 const STRILDX = 0.215;   // strilens plats framför leopardens mitt när hon häller
 const LVAG = [
-  [S('10') + 0.05, S('10') + 0.85, ni(LX, LZ), ni(MX[0] - STRILDX, 0.24)], [S('10') + 1.5, slut('10') - 0.3, ni(MX[0] - STRILDX, 0.24), ni(MX[1] + 0.03 - STRILDX, 0.27)],
+  [S('03') + 0.1, S('03') + 2.2, HEMUT, ni(-0.52, 0.4)], [S('03') + 2.2, S('03') + 2.95, ni(-0.52, 0.4), ni(LX, LZ)],   // går sakta in (Sanna 2026-12-13, 0:09)
+  [S('09') + 0.02, S('09') + 0.4, ni(LX, LZ), ni(LX + 0.02, HK[1])], [S('09') + 0.4, S('09') + 1.0, ni(LX + 0.02, HK[1]), HK],   // runt handtagen, in bakom kärran
+  [S('10') + 0.05, S('10') + 0.85, HK, ni(MX[0] - STRILDX, 0.24)], [S('10') + 1.5, slut('10') - 0.3, ni(MX[0] - STRILDX, 0.24), ni(MX[1] + 0.03 - STRILDX, 0.27)],
   [S('10b') + 0.1, S('10b') + 0.8, ni(MX[1] + 0.03 - STRILDX, 0.27), ni(MX[2] - STRILDX, 0.3)], [S('10b') + 1.2, slut('10b') - 0.5, ni(MX[2] - STRILDX, 0.3), ni(MX[4] - STRILDX, 0.3)],
   [S('11'), S('11'), null, ni(LX, LZ)], [S('14') + 0.05, S('14') + 0.75, ni(LX, LZ), ni(-0.2, LZ)], [S('15'), S('15'), null, ni(LX, LZ)],
   [S('15b') + 0.1, S('15b') + 1.0, ni(LX, LZ), ni(-0.41, LZ)], [S('16b') + 0.0, S('16b') + 0.6, ni(-0.41, LZ), ni(-0.2, LZ)], [S('16c'), S('16c'), null, ni(-0.2, LZ)],
-  [S('16c') + 0.1, S('16c') + 0.9, ni(-0.2, LZ), ni(-0.34, LZ)], [S('16d') + 0.05, S('16d') + 0.85, ni(-0.34, LZ), ni(-0.42, LZ)], [S('17') + 0.55, S('17') + 1.1, ni(-0.42, LZ), ni(-0.28, LZ)],
-  [S('18'), S('18'), null, ni(LX, LZ)], [S('22b'), S('22b'), null, ni(0.0, 0.005)], [S('23'), S('23'), null, ni(-0.2, LZ)], [S('23') + 0.1, S('23') + 1.0, ni(-0.2, LZ), ni(-0.38, LZ)], [S('24'), S('24'), null, ni(LX, LZ)],
+  [S('16c') + 0.1, S('16c') + 0.9, ni(-0.2, LZ), ni(-0.34, LZ)], [S('16d') + 0.05, S('16d') + 0.85, ni(-0.34, LZ), ni(-0.42, LZ)], [S('17x'), S('17x'), null, ni(-0.28, LZ)],
+  [S('18'), S('18'), null, ni(LX, LZ)], [S('22b'), S('22b'), null, ni(SX - 0.24, 0.005)], [S('23'), S('23'), null, ni(-0.08, LZ)], [S('24'), S('24'), null, ni(LX, LZ)],
   [M('28') + L_('28') - 0.15, M('28') + L_('28') + 0.55, ni(LX, LZ), ni(-0.5, 0.4)], [M('28') + L_('28') + 0.55, slut('28') + 0.1, ni(-0.5, 0.4), HEMUT],
-  [S('29') + 0.2, S('29') + 2.0, HEMUT, ni(-0.5, 0.4)], [S('29') + 2.0, S('29') + 2.5, ni(-0.5, 0.4), ni(-0.4, 0.28)], [S('30') + 0.0, S('30') + 0.5, ni(-0.4, 0.28), ni(-0.28, 0.24)],
+  [S('29') + 0.2, S('29') + 2.0, HEMUT, ni(-0.5, 0.4)], [S('29') + 2.0, S('29') + 2.5, ni(-0.5, 0.4), ni(-0.4, 0.28)], [S('30'), S('30'), null, ni(-0.28, 0.24)],
   [S('31'), S('31'), null, ni(KX + HANDTAG, 0.26)], [S('31') + 0.3, S('31') + 1.5, ni(KX + HANDTAG, 0.26), ni(LASSX + HANDTAG, 0.26)], [S('32') - 0.6, S('32') - 0.1, ni(LASSX + HANDTAG, 0.26), DRA(0)],
   [UPP('32') + 0.45, NER('32') - 0.3, DRA(0), VIDKARRAN], [NER('32') + 0.5, S('32b') - 0.1, VIDKARRAN, DRA(1)],
   [UPP('32b') + 0.45, NER('32b') - 0.3, DRA(1), VIDKARRAN], [NER('32b') + 0.35, SN(2) - 0.02, VIDKARRAN, DRA(2)],
   [SN(3) - 0.35, SN(3) + 0.05, DRA(2), DRA(3)], [SN(4) - 0.35, SN(4) + 0.05, DRA(3), DRA(4)],
-  [S('33'), S('33'), null, ni(-0.2, 0.2)], [S('35'), S('35'), null, ni(-0.24, 0.24)]];
+  [S('33'), S('33'), null, ni(-0.2, 0.24)], [S('35'), S('35'), null, ni(-0.24, 0.24)]];
 const gaM = u => 0.6 * u + 0.4 * mjuk(u), gaN = (f, t) => 2 * Math.max(1, Math.round(Math.hypot(t[0] - f[0], t[1] - f[1]) / 0.22));
 function lvag(t) {   // [x, z, gång 0–1, riktning, stegfas]
   let cur = [LX, LZ];
@@ -139,21 +156,21 @@ function lvag(t) {   // [x, z, gång 0–1, riktning, stegfas]
 }
 const UTZ = 1.1, UTX = [1.7, 1.1, 0.5, 0];   // slutet framför boken (077)
 function utPos(t) { const e = t - STANG, i = UT_T.hopp.findLastIndex(a => e >= a), u = i < 0 ? 0 : k01((e - UT_T.hopp[i]) / 0.45); return [i < 0 ? UTX[0] : lerp(UTX[i], UTX[i + 1], mjuk(u)), i < 0 ? 0 : 0.06 * Math.sin(PI * u), UTZ]; }
-const POP = S('03') + 0.05, GOMD = [['05', S('05'), S('07')], ['11', S('11'), S('12')], ['18', S('18'), S('18b')], ['20', S('20'), S('22')], ['24', S('24'), S('27')], ['39', S('39'), S('41')]];   // raderna där leoparden inte är i bild
+const POP = S('03') - 0.4, GOMD = [['05', '07'], ['11', '12'], ['16x', '16b'], ['16e', '16d'], ['18', '18b'], ['20', '22'], ['24', '27b'], ['30x', '31'], ['39', '41']].map(([a, b]) => [a, S(a), S(b)]);   // raderna där leoparden inte är i bild
 const gomd = t => GOMD.some(([, a, b]) => t >= a && t < b) || (t > slut('28') + 0.05 && t < S('29') + 0.15);
 
 // ---- leoparden per rad ----
-const ARMVILA = 22, KANT = [S('09') + 0.35, S('11')];   // kannan i tassen
+const ARMVILA = 22, KANT = [S('09') + 1.4, S('11')], OVER = S('09') + 2.25;   // kannan: greppet, sista rutan, över i andra tassen
 const HALLER = [[S('10') + 0.95, slut('10') - 0.15], [S('10b') + 0.85, slut('10b') - 0.35]];
 const haller = t => Math.max(...HALLER.map(([a, b]) => bump(a - 0.35, b + 0.35, t, 0.35)));
-const REAK = [M('07') + L_('07') + 0.35, M('15') + L_('15') + 0.15, M('27') + L_('27') + 0.1, M('33') + L_('33') + 0.1, S('35') + 0.7, ...[2, 3, 4].map(i => SN(i) + 0.75)];   // glada skutt
+const REAK = [M('07') + L_('07') + 0.35, M('15') + L_('15') + 0.15, S('27b') + 0.35, M('33') + L_('33') + 0.1, S('35') + 0.7, ...[2, 3, 4].map(i => SN(i) + 0.75)];   // glada skutt
 const hoppY = t => REAK.reduce((y, a) => y + 0.028 * Math.sin(PI * k01((t - a) / 0.42)), 0);
 // vinkar och schasar: armen bakom kroppen men högt; på den här leoparden syns tassen bäst kring 80–90° (provat 80–145°)
 function armUpp(f, p, i, k, grad) { const armar = [...p.armar]; armar[i] = lerp(armar[i], grad - (f.armar?.[i] || 0), k); return [f, { ...p, armar, fram: p.fram.map((v, j) => j === i ? v * (1 - k) : v) }]; }
 function vinkar(f, p, tl, d, i = 0) { if (tl < 0 || tl > d) return [f, p]; const k = mjuk(Math.min(tl / 0.5, (d - tl) / 0.5)), s = Math.sin(2 * PI * 1.3 * Math.max(0, tl - 0.25)); [f, p] = armUpp(f, p, i, k, 86 + 13 * s); return [f, { ...p, luta: (p.luta || 0) + (i ? -1 : 1) * k * (2 + 2 * s) }]; }
 const schas = (f, p, a, b, t) => { const k = bump(a, b, t, 0.3), s = Math.sin((t - a) * 2 * PI * 1.8); for (const i of [0, 1]) [f, p] = armUpp(f, p, i, k, 82 + 15 * (i ? -s : s)); return [{ ...f, titt: [10 * k, -2 * k] }, { ...p, luta: (p.luta || 0) + k * (2 + 2 * s), rikt: (p.rikt || 0) + 0.2 * k }]; };
 const gaspa = (f, g, o) => { const m = L.blanda(f, { ...f, mun: B('forvanad').mun, oron: B('somnig').oron }, g); return L.blanda(m, { ...B('sover'), mun: m.mun, le: m.le, leBred: m.leBred, oron: m.oron, armar: m.armar, strack: m.strack }, o); };
-const RYGG = [[S('15b') + 0.05, S('16') + 0.35], [S('16c') + 0.05, S('16c') + 1.0], [S('16d') + 0.0, S('17') + 0.4], [S('23') + 0.05, S('23') + 1.35]];   // vänd bort från odlingen
+const RYGG = [[S('15b') + 0.05, S('16') + 0.3], [S('16c') + 0.05, S('16c') + 0.95], [S('16d') + 0.0, S('17') + 0.25]];   // vänd bort från odlingen
 const rygg = t => RYGG.reduce((m, [a, b]) => Math.max(m, mjuk((t - a) / 0.35) * (1 - mjuk((t - b) / 0.22))), 0);
 function leoparden(t, g) {
   const r = rad(t), id = r.id, tl = t - r.s;
@@ -166,7 +183,7 @@ function leoparden(t, g) {
   for (const a of REAK) min('jatteglad', bump(a - 0.12, a + 1.3, t, 0.15));
   const rg = rygg(t); if (rg) { p = { ...p, rikt: (p.rikt || 0) - 0.9 * rg }; blick(-12, 0, rg); }
   switch (id) {
-    case '03': [f, p] = vinkar(f, p, t - S('03') - 0.75, 2.9); break;
+    case '03': [f, p] = vinkar(f, p, t - S('03') - 3.15, 2.9); break;
     case '04': case '08': blick(-12, 5, mjuk(tl / 0.5)); p.rikt = -0.35 * mjuk(tl / 0.5); min('nyfiken', 0.5 * mjuk(tl / 0.5)); break;
     case '07': [f, p] = nick(f, p, t - M('07') - L_('07') - 0.1); blick(9, 3, bump(M('07') + 0.2, M('07') + 1.4, t, 0.3)); break;
     case '09': min('jatteglad', bump(M('09') + 1.9, slut('09') - 0.2, t, 0.15)); break;
@@ -175,21 +192,21 @@ function leoparden(t, g) {
     case '14': min('forvanad', 0.5 * (1 - mjuk((t - M('14') - 1.8) / 0.4))); [f, p] = schas(f, p, M('14') - 0.2, M('14') + L_('14') + 0.5, t); break;
     case '15': { const k = bump(S('15') + 0.0, M('15') + 0.7, t, 0.25), s = Math.sin(tl * 2 * PI * 2.6); for (const i of [0, 1]) p.armar[i] += k * (18 + (i ? -14 : 14) * s); blick(0, 10, k); break; }   // borstar av tassarna
     case '16': { const k = mjuk((tl - 0.4) / 0.15); blick(11, 4, mjuk((tl - 0.35) / 0.2)); min('forvanad', k); for (const i of [0, 1]) [f, p] = armUpp(f, p, i, 0.6 * k, 40); p.strack = (p.strack || 0) + 0.05 * bump(S('16') + 0.35, S('16') + 1.1, t, 0.15); p.rikt = (p.rikt || 0) + 0.2 * k; break; }
-    case '16b': min('forvanad', 1 - mjuk(tl / 0.6)); [f, p] = schas(f, p, M('16b', '14') - 0.2, M('16b', '14') + L_('14') + 0.5, t); break;
+    case '16b': min('forvanad', 1 - mjuk(tl / 0.6)); [f, p] = schas(f, p, M('16b') - 0.2, M('16b') + L_('16b') + 0.5, t); break;
     case '16c': { const k = mjuk((tl - 1.0) / 0.2); blick(12, -6, k); min('nyfiken', 0.9 * k); p.luta += 5 * k; p.rikt = (p.rikt || 0) + 0.45 * k; break; }
-    case '17': { const k = mjuk((tl - 0.4) / 0.15); blick(11, 4, k); min('forvanad', k * (1 - 0.8 * mjuk((t - M('17') - 1.6) / 0.4))); for (const i of [0, 1]) [f, p] = armUpp(f, p, i, 0.5 * k * (1 - mjuk((t - M('17') - 1.6) / 0.4)), 40);
-      p.luta += 3 * Math.sin(tl * 2) * bump(M('17') + 1.8, slut('17'), t, 0.3); break; }
+    case '17': { const k = mjuk((tl - 0.25) / 0.15), l = mjuk((tl - 0.8) / 0.25); blick(11, 4, k * (1 - 0.6 * l)); min('forvanad', k); min('ledsen', l); p = { ...p, oron: [p.oron[0] - 14 * l, p.oron[1] + 14 * l], strack: (p.strack || 0) + 0.04 * bump(S('17') + 0.25, S('17') + 0.9, t, 0.15), sank: 6 * l }; break; }
+    case '17x': { min('ledsen', 0.8); blick(11, 4, 1 - mjuk((t - M('17x', '17') - 1.4) / 0.3)); const k = bump(M('17x', '17') + 1.0, slut('17x') - 0.1, t, 0.35); for (const i of [0, 1]) [f, p] = armUpp(f, p, i, 0.55 * k, 42); p.luta += 3 * Math.sin(tl * 2); p.oron = [p.oron[0] - 10, p.oron[1] + 10]; break; }
     case '18b': f = L.blanda(f, 'ledsen', 1); { const k = mjuk(tl / 0.4); p = { ...p, oron: [p.oron[0] - 16 * k, p.oron[1] + 16 * k], sank: 8 * k, boj: 3 * k }; } blick(0, 9 * bump(S('18b'), S('18b') + 1.6, t, 0.3)); break;
     case '19': { const k = mjuk(tl / 0.4); f = L.blanda(L.blanda(f, 'ledsen', 1 - k), 'nyfiken', k); p.luta += 6 * k; p.oron = [p.oron[0] - 16 * (1 - k), p.oron[1] + 16 * (1 - k)]; blick(-8, -10, bump(M('19') + 0.2, M('19') + 1.7, t, 0.3)); break; }
     case '22': [f, p] = nick(f, p, t - M('22') - L_('22') - 0.1); min('jatteglad', bump(M('22') + 0.1, M('22') + L_('22') + 0.1, t, 0.15)); break;
     case '22b': { const tr = bump(S('22b') + 0.1, S('22b') + 1.4, t, 0.35), ner = mjuk((t - S('22b') - 0.75) / 0.18); blick(11, 0); p.rikt = 0.6;   // tar tag i stången och trycker ner den
-      [f, p] = A.peka(f, p, tillRigg(v3(X0 - 0.02, SIDA + 0.17 - 0.04 * ner, 0)), tr, { hand: 1 }); p = { ...p, sank: (p.sank || 0) + 12 * ner * tr, boj: 4 * ner * tr }; min('jatteglad', bump(S('22b') + 1.4, slut('22b') + 1, t, 0.15)); break; }
+      [f, p] = A.peka(f, p, tillRigg(v3(SX - 0.02, SIDA + 0.17 - 0.04 * ner, 0)), tr, { hand: 1 }); p = { ...p, sank: (p.sank || 0) + 12 * ner * tr, boj: 4 * ner * tr }; min('jatteglad', bump(S('22b') + 1.4, slut('22b') + 1, t, 0.15)); break; }
     case '23': { const k = mjuk((tl - 1.4) / 0.2); blick(12, -4, k); min('forvanad', k * (1 - mjuk((tl - 2.7) / 0.25))); p.rikt = (p.rikt || 0) + 0.4 * k * (1 - mjuk((t - M('23') - 0.4) / 0.4)); min('jatteglad', bump(M('23') + 0.6, slut('23') + 1, t, 0.15)); p.strack = (p.strack || 0) + 0.04 * mjuk((t - M('23') - 1.4) / 0.4); break; }
-    case '27': blick(12, -8, 1 - mjuk((t - M('27') - 1.6) / 0.4)); p.rikt = 0.4 * (1 - mjuk((t - M('27') - 1.6) / 0.4)); break;
+    case '27b': blick(12, -8); p.rikt = 0.4; break;
     case '28': { const a = lj('28', /gaspning/); f = gaspa(f, bump(a, a + 1.3, t, 0.35), bump(a + 0.12, a + 1.2, t, 0.15)); p.strack = (p.strack || 0) + 0.04 * bump(a, a + 1.3, t, 0.35);
       [f, p] = vinkar(f, p, t - M('28') - 1.0, 2.0); break; }
     case '29': [f, p] = vinkar(f, p, t - M('29') - 0.75, 2.4); { const k = bump(M('29') + L_('29') + 0.7, slut('29') + 0.2, t, 0.3); p.strack = (p.strack || 0) + 0.05 * k; } break;
-    case '30': { const k = mjuk((tl - 0.3) / 0.15); blick(11, 5, mjuk(tl / 0.3)); min('forvanad', k * (1 - mjuk((t - M('30') - 1.9) / 0.2))); min('jatteglad', bump(M('30') + 2.0, slut('30') + 0.3, t, 0.15)); for (const i of [0, 1]) [f, p] = armUpp(f, p, i, 0.6 * k * (1 - mjuk((t - M('30') - 1.5) / 0.4)), 42); p.rikt = 0.3 * k; break; }
+    case '30': { const k = mjuk((tl - 0.2) / 0.15); blick(11, 5, mjuk(tl / 0.2)); min('forvanad', k); min('jatteglad', bump(S('30') + 0.95, slut('30') + 0.5, t, 0.15)); p.strack = (p.strack || 0) + 0.05 * bump(S('30') + 0.2, S('30') + 1.0, t, 0.15); p.rikt = 0.3 * k; break; }
     case '31': blick(-11, 6, bump(S('31'), S('31') + 1.9, t, 0.3)); p.rikt = -0.5 * bump(S('31'), S('31') + 1.9, t, 0.3); { const k = bump(S('31') + 0.15, S('31') + 1.75, t, 0.25); [f, p] = A.satt(f, p, 0, -8, k); } break;
     case '33': blick(-11, 5, mjuk(tl / 0.3)); p.rikt = -0.3; break;
     case '34': blick(-12, 5); p.rikt = -0.3; break;
@@ -197,10 +214,12 @@ function leoparden(t, g) {
     case '37': { const k = mjuk((t - M('37') - 0.9) / 0.4); p.rikt = -0.55 * k; blick(-11, 5, k); [f, p] = A.satt(f, p, 0, -4, k); p.sank = 8 * bump(M('37') + 0.8, M('37') + 1.5, t, 0.25); break; }
     case '41': [f, p] = vinkar(f, p, t - S('41') - 0.4, slut('41') - S('41') - 0.6); min('jatteglad', bump(M('41') + L_('41') + 0.1, slut('41'), t, 0.15)); break;
   }
-  const bar = (t > KANT[0] && t < KANT[1]) || (t > S('31') && t < S('33'));   // bär något: bara benen går, armarna är lediga (stegets riktning och sving låser dem)
+  const bar = (t > S('09') + 0.7 && t < KANT[1]) || (t > S('31') && t < S('33'));   // bär något: bara benen går, armarna är lediga (stegets riktning och sving låser dem)
   if (g) { let [, ps] = L.steg(g.fas, 1.1 * g.k, g.dir * g.k); if (bar) ps = { ben: ps.ben, benY: ps.benY, lyft: ps.lyft, luta: (p.luta || 0) + (ps.luta || 0) * 0.5, rikt: 0.35 * g.dir * g.k }; p = { ...p, ...ps, armar: p.armar.map((v, i) => id === '31' && !i && t < S('31') + 1.7 ? v : lerp(v, ps.armar?.[i] ?? v, g.k * 0.7)), rikt: rg ? Math.min(p.rikt, ps.rikt) : ps.rikt }; if (!rg) blick(6 * g.dir, 2, g.k); }
   // kannan i höger tass: bärs, hålls upp på rad 09, och höjs när hon häller
-  if (t > KANT[0] - 0.3 && t < KANT[1]) { const inn = mjuk((t - KANT[0] + 0.3) / 0.3), upp = bump(S('09') + 0.5, slut('09') - 0.25, t, 0.4), h = haller(t);
+  if (t > S('09') + 0.7 && t < OVER + 0.35) { const k = bump(S('09') + 0.75, OVER + 0.3, t, 0.35), ly = mjuk((t - KANT[0] - 0.1) / 0.45); [f, p] = A.satt(f, p, 0, lerp(KANH, 62, ly), k);   // sträcker sig efter kannan, lyfter den
+    p = { ...p, strack: (p.strack || 0) + 0.06 * bump(KANT[0] + 0.05, OVER - 0.1, t, 0.3), luta: (p.luta || 0) - 3 * bump(S('09') + 0.8, KANT[0] + 0.3, t, 0.3), rikt: (p.rikt || 0) - 0.35 * k }; blick(-11, 4, k); }
+  if (t > OVER - 0.4 && t < KANT[1]) { const inn = mjuk((t - OVER + 0.4) / 0.35), upp = bump(S('09') + 2.7, slut('09') - 0.15, t, 0.4), h = haller(t);
     [f, p] = A.bara(f, p, inn, { hand: 1 }); [f, p] = A.satt(f, p, 1, lerp(lerp(A.geo('r').vila + 8, 40, upp), 64, h), inn); p = { ...p, hall: [0, 1], luta: (p.luta || 0) + 2 * h, boj: (p.boj || 0) + 3 * h }; blick(11, 8, h); blick(9, 1, upp * 0.8); }
   // skörden: höger tass i blasten, drar upp, över till vänster tass på väg mot kärran, ner över kanten
   for (const i of [0, 1, 2, 3, 4]) { const q = skordT(i); if (t < q.ta || t > q.lagd + 0.5) continue; const m = STV[i](t);
@@ -218,14 +237,14 @@ function leoparden(t, g) {
 let TASSAR = null;   // tassarna i världen när leoparden är ritad (bildruta)
 const SH_ = 0.25, skordT = i => { if (i < 2) { const id = i ? '32b' : '32'; return { ta: S(id) - 0.15, upp: UPP(id), over: UPP(id) + 0.75, lagd: NER(id) }; } const s = SN(i); return { ta: s + 0.02, upp: s + 0.3, over: s + 0.45, lagd: s + 0.95 }; };
 // greppets mitt (0,64 av höjden upp på moroten) vid t, i världen
-const STV = [0, 1, 2, 3, 4].map(i => t => { const q = skordT(i), k = O.STORA[i], g0 = v3(MX[i], k.y0 + 0.64 * SH_, k.z0), upp = v3(MX[i] - 0.015, SIDA + 0.215, 0.2), K = O.LASS[i], s = 0.6;
-  const hem = v3(LASSX + (K.x0 - KX), K.y0 + 0.64 * SH_ * s, K.z0), over = hem.clone().add(v3(0, 0.11, 0));
+const STV = [0, 1, 2, 3, 4].map(i => t => { const q = skordT(i), k = O.STORA[i], g0 = v3(MX[i], k.y0 + 0.64 * SH_, k.z0), upp = v3(MX[i] - 0.015, SIDA + 0.215, 0.2), K = O.LASS[i], s = LASSH / SH_;
+  const hem = v3(LASSX + (K.x0 - KX) - Math.sin(K.r0) * 0.64 * LASSH, K.y0 + Math.cos(K.r0) * 0.64 * LASSH, K.z0), over = hem.clone().add(v3(0, 0.11, 0));
   const e1 = k01((t - q.upp + 0.06) / 0.3), e2 = e1 < 0.5 ? 2 * e1 * e1 : 1 - 2 * (1 - e1) ** 2, a = g0.clone().lerp(upp, e2); a.z = lerp(g0.z, upp.z, k01((e2 - 0.75) / 0.25));   // rakt upp ur jorden, framåt först när spetsen är fri
   if (t < q.upp + (i < 2 ? 0.4 : 0.15)) return a;
   const t0 = q.upp + (i < 2 ? 0.4 : 0.15), t1 = q.lagd - (i < 2 ? 0.28 : 0.16), u = k01((t - t0) / (t1 - t0)), b = upp.clone().lerp(over, mjuk(u)); b.y += (i < 2 ? 0.03 : 0.17) * Math.sin(PI * u);
   if (i < 2) b.z = lerp(b.z, 0.34, Math.sin(PI * u)); else b.z = Math.max(b.z, 0.2);   // 1–2 framför magen, 3–5 i en båge bakom hatten (leoparden står på 0,3), aldrig över ansiktet
   if (u > 0.82) b.z = lerp(b.z, hem.z, mjuk((u - 0.82) / 0.18));
-  if (i < 2 && TASSAR) { const { l, r } = TASSAR, w = r.clone().lerp(l, mjuk((t - q.over + 0.25) / 0.5)); w.z = 0.345; w.y -= 0.085 * Math.sin(PI * k01((t - q.over + 0.25) / 0.5)); const c = a.clone().lerp(w, mjuk((t - t0) / 0.2));   // i höger tass, över till vänster, sedan i en liten båge ner i kärran
+  if (i < 2 && TASSAR) { const { l, r } = TASSAR, w = r.clone().lerp(l, mjuk((t - q.over + 0.25) / 0.5)); w.z = 0.345; w.y -= 0.065 * Math.sin(PI * k01((t - q.over + 0.25) / 0.5)); const c = a.clone().lerp(w, mjuk((t - t0) / 0.2));   // i höger tass, över till vänster, sedan i en liten båge ner i kärran
     if (t < t1) return c; const n = k01((t - t1) / (q.lagd - t1)), v = l.clone().lerp(hem, mjuk(n)); v.y = lerp(l.y, hem.y, n * n) + 0.07 * Math.sin(PI * n); v.z = lerp(0.345, hem.z, mjuk(n / 0.6)); return v; }
   if (t < t1) return b;
   return over.lerp(hem, k01((t - t1) / (q.lagd - t1)) ** 2); });
@@ -234,15 +253,15 @@ function morotter(t) {
   const e = FALL.e(O.SMA[0], t), natt = S('28b') + 0.5;
   O.SMA.forEach((k, i) => { const ant = t >= natt ? 0 : 1; k.m.visible = !!ant && e > 0; vik(k, FALL.e(k, t));
     const rest = 0.12 * reser((t - S('11') - 0.3 - 0.3 * i) / 0.4) * (t > S('11') + 0.3 + 0.3 * i), n = BETT[i];
-    k.m.scale.y = 1 + rest; O.nafsad(i, t >= n); const knyck = PICKT.reduce((m, a) => Math.max(m, t < S('18') && i === 2 ? bump(a - 0.02, a + 0.35, t, 0.06) : 0), 0), vat = HALLER.some(([a, b]) => t > a && t < b) && Math.abs(vatX(t) - MX[i]) < 0.07 ? 1 : 0;
+    k.m.scale.y = (1 + rest) * (1 - (t >= n && t < S('20') ? 0.3 * mjuk((t - M('18') - 2.3) / 1.3) : 0)); O.nafsad(i, t >= n); const knyck = FAGLAR.reduce((m, h, j) => h.PICK.reduce((q, a) => Math.max(q, a < S('18b') && i === (j ? 3 : a < S('16b') ? 2 : 1) ? bump(a - 0.02, a + 0.35, t, 0.06) : 0), m), 0), vat = HALLER.some(([a, b]) => t > a && t < b) && Math.abs(vatX(t) - MX[i]) < 0.07 ? 1 : 0;
     k.m.rotation.z = GR * (2 * Math.sin(t * 1.5 + i * 1.3) + 5 * bump(S('06') + 0.15 + 0.12 * i, S('06') + 1.3 + 0.12 * i, t, 0.3) * Math.sin((t - S('06')) * 8 + i) + 7 * knyck * Math.sin(t * 30) + 2.5 * vat * Math.sin(t * 14)); });
   O.STORA.forEach((k, i) => { const q = skordT(i), v = vaxt(i, t); k.m.visible = t >= natt && t < q.lagd; if (!k.m.visible) return;
     const h0 = 0.52, s = lerp(h0, 1, v), KF = [0.63, 0.607, 0.607, 0.607, 0.63][i]; let rot = GR * 1.6 * Math.sin(t * 1.3 + i * 1.3);
     if (t < q.upp - 0.06) { const uppg = lerp(0.04, 0.42, v), sl = bump(q.ta + 0.2, q.upp, t, 0.15); k.m.scale.setScalar(s); k.m.scale.x *= 1 - 0.05 * bump(0, 1, v, 0.5); k.m.position.set(k.x0, SIDA + 0.022 - SH_ * s * KF * (1 - uppg), k.z0); k.m.rotation.z = rot + sl * GR * 4 * Math.sin(t * 26); }
-    else { const g = STV[i](t), u = mjuk((t - q.upp - 0.2) / (q.lagd - q.upp - 0.2)), sc = lerp(1, 0.6, u), rz = lerp(-0.1 * Math.sin(PI * u), O.LASS[i].r0, u); k.m.scale.setScalar(sc); k.m.rotation.z = rz; const d = 0.64 * SH_ * sc; k.m.position.set(g.x + Math.sin(rz) * d, g.y - Math.cos(rz) * d, g.z); } });
+    else { const g = STV[i](t), u = mjuk((t - q.upp - 0.2) / (q.lagd - q.upp - 0.2)), sc = lerp(1, LASSH / SH_, u), rz = lerp((i < 2 ? -0.55 : -0.1) * Math.sin(PI * u), O.LASS[i].r0, u); k.m.scale.setScalar(sc); k.m.rotation.z = rz; const d = 0.64 * SH_ * sc; k.m.position.set(g.x + Math.sin(rz) * d, g.y - Math.cos(rz) * d, g.z); } });
 }
-// fågelns hack stannar kvar i blasten tills natten: planta 3 på rad 13, 4 på 15b, 2 på 16d
-const BETT = [Infinity, S('16d') + 1.65, lj('13', /pick/) + 0.02, lj('15b', /pick/) + 0.02, Infinity];
+// fågelns hack stannar kvar i blasten tills natten: planta 3 på rad 13, 4 på 15b (den röda), 2 på 16d. På rad 18 sjunker de nafsade ihop
+const BETT = [Infinity, P_('16d') + 0.02, P_('13') + 0.02, P_('15b', 1) + 0.02, Infinity];
 
 // ---- vattnet: jorden blir mörk där strålen gått, dropparna ur strilen (i #ov) ----
 let STRILV = null;
@@ -284,7 +303,7 @@ function karran(t) {
 
 // ---- fågelskrämman och fröpåsen: kritan ritar dem, sedan trycks stången ner och påsen gungar ----
 const SKR_KLAR = S('21') + 0.7, PASE_KLAR = S('26') + 0.65, TRYCK = S('22b') + 0.9;
-{ const hs = RQ + 'fagelskramma/cut/fagelskramma', hp = RQ + 'fropase/cut/fropase-bok', is = await bild(hs + '.png'), ip = await bild(hp + '.png');
+{ const hs = RQ + 'fagelskramma/cut/fagelskramma', hp = RQ + 'talgboll/cut/talgboll', is = await bild(hs + '.png'), ip = await bild(hp + '.png');
   const s20 = S('20'), s21 = S('21'), s25 = S('25'), s26 = S('26');
   KR.teckning('skramma', hs + '.png', await kontur(hs + '-kontur.json'), ruta(is), O.SKR.m, { in: [s20 + 0.05, s20 + 0.45], rit: [s20 + 0.5, M('20') + L_('20') + 0.3], vanta: [M('20') + L_('20') + 0.4, s21 - 0.05], ut: [s21 + 0.8, s21 + 1.5] }, [s21, SKR_KLAR], [330, 60]);
   KR.teckning('pase', hp + '.png', await kontur(hp + '-kontur.json'), { ox: 0, oy: 0, w: ip.width, h: ip.height, W: ip.width, H: ip.height }, O.PASEK.m, { in: [s25 + 0.05, s25 + 0.45], rit: [s25 + 0.5, M('25') + L_('25') + 0.2], vanta: [M('25') + L_('25') + 0.3, s26 - 0.05], ut: [s26 + 0.7, s26 + 1.4] }, [s26, PASE_KLAR], [-250, 60]); }
@@ -296,7 +315,7 @@ function skramman(t) {
 }
 function pasen(t) {
   const k = O.PASE, T = O.TRAD; k.m.visible = t >= PASE_KLAR - 0.05; if (!k.m.visible) return; T.m.updateMatrixWorld(true);
-  const a = GR * (1.6 * Math.sin(t * 1.9) + 7 * Math.exp(-Math.max(0, t - PASE_KLAR) * 1.1) * Math.sin((t - PASE_KLAR) * 5) + 2.5 * PICKT.reduce((m, p) => Math.max(m, t > S('27') ? bump(p, p + 0.5, t, 0.1) : 0), 0) * Math.sin(t * 16)), h = 0.125;   // gungar kring repets topp
+  const a = GR * (1.6 * Math.sin(t * 1.9) + 7 * Math.exp(-Math.max(0, t - PASE_KLAR) * 1.1) * Math.sin((t - PASE_KLAR) * 5) + 2.5 * PICKT.reduce((m, p) => Math.max(m, t > S('27') ? bump(p, p + 0.5, t, 0.1) : 0), 0) * Math.sin(t * 16)), h = PASH;   // gungar kring repets topp
   paKort(k.m, T, k.dx0 + Math.sin(a) * h, k.dy0 + (1 - Math.cos(a)) * h, k.dz0, a);
 }
 
@@ -324,44 +343,46 @@ async function bildruta(t) {
   for (const k of [...O.BAK, ...O.ODL, O.SKYLT, O.TRAD]) { const e = FALL.e(k, t); k.m.visible = e > 0.001 || t < STANG + SLUTET.parm[1]; vik(k, e); if (k.flik) k.flik.visible = e > 0.6; }
   O.TRAD.m.rotation.z = 0; O.SKYLT.m.rotation.z = GR * 1.5 * bump(S('05') + 0.3, S('05') + 1.4, t, 0.2) * Math.sin(t * 9);
   jorden(t); morotter(t); karran(t); skramman(t);
-  // fågeln
-  const F = fagelNu(t); FAGELN.visible = F.syns && !(t >= S('20') && t < S('22')) && t < STANG + SLUTET.parm[1];
-  if (FAGELN.visible) { await ritaFagel({ t, ...F }); const [x, z, y] = [F.P[0], F.P[1], F.P[2]]; O.TRAD.m.updateMatrixWorld(true);
-    if (F.pa) paKort(FAGELN, O.TRAD, x - O.TRAD.x0, SIDA + y - O.TRAD.y0, z - O.TRAD.z0, F.rot * GR); else { FAGELN.position.set(x, SIDA + y, z); FAGELN.rotation.set(0, 0, F.rot * GR); }
-    FAGELN.scale.set((F.flip || 0.01) * (1 + 0.06 * F.sq), 1 - 0.08 * F.sq, 1); }
   pasen(t);
+  for (const h of FAGLAR) { const F = fagelNu(h, t), m = h.m; m.visible = F.syns && !(t >= S('20') && t < S('22')) && t < STANG + SLUTET.parm[1]; if (!m.visible) continue;
+    await ritaFagel(h, { t, ...F }); const [x, z, y] = F.P; O.TRAD.m.updateMatrixWorld(true);
+    if (F.bollen) { O.PASE.m.updateMatrixWorld(true); paKort(m, O.PASE, BOLL[0] - PASPOS[0], BOLL[2] - PASPOS[2], BOLL[1] - PASPOS[1], F.rot * GR); }
+    else if (F.pa) paKort(m, O.TRAD, x - O.TRAD.x0, SIDA + y - O.TRAD.y0, z - O.TRAD.z0, F.rot * GR); else { m.position.set(x, SIDA + y, z); m.rotation.set(0, 0, F.rot * GR); }
+    m.scale.set((F.flip || 0.01) * (1 + 0.06 * F.sq), 1 - 0.08 * F.sq, 1); }
   // leoparden
   const [lx, lz, gk, dir, fas] = lvag(t), utanfor = t >= STANG + UT_T.hopp[0] - 0.02;
   if (utanfor) { const [x, y, z] = utPos(t); vik(FIG, 1); leo.position.set(x, 0.002 + y, z); leo.visible = true; }
-  else { leo.position.set(lx, FIG.y, lz); vik(FIG, FALL.e(FIG, t, reser((t - POP) / 0.45))); leo.position.y += hoppY(t); leo.visible = t > POP && !gomd(t) && t < STANG + 1.3; }
+  else { leo.position.set(lx, FIG.y, lz); vik(FIG, FALL.e(FIG, t, reser((t - POP) / 0.45))); leo.position.y += hoppY(t); leo.visible = t > S('03') + 0.12 && !gomd(t) && t < STANG + 1.3; }
   KANNA.visible = false; STRILV = null;
-  if (leo.visible) { const [f, p] = leoparden(t, !utanfor && gk > 0.01 ? { k: gk, dir, fas } : 0); ritaLeo(f, p); TASSAR = null; if (t > S('32') && t < S('32c1')) { const l = tassV('l'), r = tassV('r'); if (l && r) TASSAR = { l, r }; } morotter(t);
-    if (t > KANT[0] && t < KANT[1]) { const w = tassV('r'); if (w) { const k = reser((t - KANT[0]) / 0.35); KANNA.visible = true; KANNA.scale.setScalar(Math.max(0.01, k)); KANNA.position.set(w.x, w.y, leo.position.z + 0.014); KANNA.rotation.z = -34 * GR * haller(t) + 0.04 * Math.sin(t * 5) * gk; KANNA.updateMatrixWorld(true); STRILV = KANNA.localToWorld(STRIL.clone()); } }
+  if (leo.visible) { const [f, p] = leoparden(t, !utanfor && gk > 0.01 ? { k: gk, dir, fas } : 0); ritaLeo(f, p); TASSAR = null; if ((t > S('32') && t < S('32c1')) || (t > KANT[0] && t < OVER + 0.4)) { const l = tassV('l'), r = tassV('r'); if (l && r) TASSAR = { l, r }; } morotter(t);
+    if (t > KANT[0] && t < KANT[1]) { const w = tassV('r'), v = t < OVER + 0.35 && TASSAR?.l; if (w) { KANNA.visible = true; KANNA.scale.setScalar(lerp(0.95, 1, k01((t - KANT[0]) / 0.5))); if (v) kannanBars(t, v, w); else KANNA.position.set(w.x, w.y, leo.position.z + 0.014); KANNA.rotation.z = -34 * GR * haller(t) + 0.04 * Math.sin(t * 5) * gk; KANNA.updateMatrixWorld(true); STRILV = KANNA.localToWorld(STRIL.clone()); } }
     await FIG.textur(t); }
   O.SOLMOLN.forEach((m, i) => { if (i < 3) { m.userData.x0 ??= m.position.x; m.position.x = m.userData.x0 + 0.05 * Math.sin(2 * PI * t / 150 + 1.7 * i); } });
   DOF.fokus(KAM.aktiv(t)); scen.updateMatrixWorld(true);
   let ov = KR.rita(t) + vattnet(t);
   for (const [a, w, r] of GLIMTAR) ov += glimt(t, a, w(), r);
-  TAL.forEach((o, i) => { const l = O.LASS[i].m.position, w = v3(l.x + (i - 2) * 0.018, SIDA + 0.262, l.z), [x, y] = skarm(w); ov += klistermarke(t, { x, y, d: 118, t0: M('34') + o, t1: slut('34') - 0.1, siffra: String(i + 1), tilt: [-5, 4, -3, 5, -4][i] }); });
+  TAL.forEach((o, i) => { const l = O.LASS[i].m.position, w = v3(l.x - Math.sin(O.LASS[i].r0) * 0.2, SIDA + 0.268 - 0.1 * (1 - Math.cos(O.LASS[i].r0)) + (i % 2 ? 0.018 : 0), l.z), [x, y] = skarm(w); ov += klistermarke(t, { x, y, d: 104, t0: M('34') + o, t1: slut('34') - 0.1, siffra: String(i + 1), tilt: [-5, 4, -3, 5, -4][i] }); });
   $('ov').innerHTML = ov;
   DOF.komp.render();
 }
 const iKarran = i => () => v3(O.SAKER[i].m.position.x + [0.02, -0.02, 0.02][i], O.SAKER[i].m.position.y + [0.12, 0.15, 0.06][i], KZ);
-const GLIMTAR = [...[0, 1, 2].map(i => [lj('04', /glimt/, i), iKarran(i), 60]), [S('08') + RR['08'].ljud[0][1], iKarran(2), 70], [S('21') + 0.6, () => v3(X0, SIDA + 0.3, SZ), 150], [PASE_KLAR, () => v3(PASPOS[0], SIDA + 0.27, PASPOS[1]), 90],
-  [lj('33', /tindra/), () => v3(LASSX - 0.04, SIDA + 0.22, KZ), 120], [lj('39', /glimt/), () => v3(X0, SIDA + 0.36, SZ), 70]];
+const GLIMTAR = [...[0, 1, 2].map(i => [lj('04', /glimt/, i), iKarran(i), 60]), [S('08') + RR['08'].ljud[0][1], iKarran(2), 70], [S('21') + 0.6, () => v3(SX, SIDA + 0.3, SZ), 150], [PASE_KLAR, () => v3(PASPOS[0], SIDA + PASPOS[2] + 0.06, PASPOS[1]), 110],
+  [lj('33', /tindra/), () => v3(LASSX - 0.04, SIDA + 0.22, KZ), 120], [lj('39', /glimt/), () => v3(SX, SIDA + 0.36, SZ), 70]];
 
 // ---- kameran: storyboardens vyer, glid mellan närliggande vyer, klipp när platsen byts ----
 O.satt(PARM[1]); scen.updateMatrixWorld(true);
 // justerat mot storyboarden efter grind 6a:s första ark: helbilden trängre, så att bokens kanter och rummet inte syns (Bokkollen 1; öppningen och rad 38 behåller
 // den vida), leoparden hel bredvid kärran (04, 08, 33–34) i stället för halv i kanten
 const FALT = { falt: () => [v3(0.045, 0.46, 1.86), v3(0.045, 0.37, 0), 29.4], karra: () => [v3(-0.53, 0.36, 1.0), v3(-0.53, 0.205, KZ), 31], lass: () => [v3(LASSX + 0.13, 0.37, 1.0), v3(LASSX + 0.13, 0.215, KZ), 29], rad: () => [v3(X0 + 0.07, 0.36, 1.05), v3(X0 + 0.07, 0.15, MZ), 34] };
-const KAM = kamera(cam, { ...O.VY, ...FALT }, { fovGlid: true, lyft: () => 0, blur: n => /nara|nafs|raden|skylt|gren|pase/.test(n) ? 0.006 : /halv|karra|lass|leorad|skramma/.test(n) ? 0.005 : 0.003 }), { vy, glid } = KAM;
-const GLID = { '03': [0, 1.1], '04': [0.1, 1.3], '06': [0, 1.2], '10': [0, 1.1], '10b': [0, 1.1], '15b': [0, 1.0], '16b': [0, 0.9], '16d': [0, 0.9], '17': [0.2, 0.9], '21': [0.9, 1.1], '38': [0, 1.8] };
+const KAM = kamera(cam, { ...O.VY, ...FALT }, { fovGlid: true, lyft: () => 0, blur: n => /nara|ansikte|nafs|raden|stora|fagelpar|^bla|^rod|skylt|gren|pase/.test(n) ? 0.006 : /halv|karra|hamta|lass|leorad|skramma|tre$/.test(n) ? 0.005 : 0.003 }), { vy, glid } = KAM;
+const GLID = { '04': [0.1, 1.3], '06': [0, 1.2], '09': [0, 0.9], '10': [0, 1.1], '10b': [0, 1.1], '15b': [0, 1.0], '21': [0.9, 1.1], '25': [0, 0.8], '28b': [0.2, 1.8], '29': [0, 1.8], '32c1': [0, 0.6], '38': [0, 1.8] };
 let forra = '';
 for (const r of RAD) {
-  const namn = r.st.vy === 'hel' && r.id !== '02' ? 'falt' : r.st.vy, g = r.st.leo?.[1] ?? 0, key = namn + (/halv|nara/.test(namn) ? g : '');
+  const namn = r.st.vy === 'hel' && r.id !== '02' ? 'falt' : r.st.vy, g = r.st.leo?.[1] ?? 0, key = namn + (/halv|nara|ansikte/.test(namn) ? g : '');
   if (r.id === '01') { KAM.oppning(r.s, S('02') + 0.6, 'hel'); forra = 'hel'; continue; }
   if (r.id === '02') continue;
+  if (r.id === '03') { glid(r.s, 1.2, 'falt', 0); glid(r.s + 2.2, 1.3, 'halv', g); forra = 'halv' + g; continue; }   // helbild medan leoparden går in, sedan närmare
+  if (r.id === '16a') { vy(r.s, 'bla', 0); glid(M('16a') + 0.95, 0.6, 'rod', 0); forra = 'rod'; continue; }   // den blå, sedan den röda
   if (r.id === '42') {   // 077:s slut: pärmen slår igen, kameran sänks till bordet framför boken, leoparden skuttar in och vinkar, kritirisen
     KAM.stangning(r.s); const V = KAM.VYER, f = V.at(-1), P = [0, 0, UTZ], mal = v3(0, 0.19, UTZ), L1_ = lage(v3(0, 0.245, UTZ + 0.95), mal, P), [p0, m0] = fran3(f.till, KAM.platser[f.mot]);
     V.push({ ...f, t: r.s + SLUTET.ut, fran: f.till, till: f.till, rorelse: 'hold' }); KAM.platser.pUt = P;
@@ -373,4 +394,7 @@ for (const r of RAD) {
 }
 
 // ---- ljudet: filerna jämnade som i animatiken (nivaer.json), motorn gångar med 0,4 och delar vol med 0,7 ----
-starta(RD, KAM.plan(DURATION), bildruta, { rost: ROSTMAPP, vol: f => 0.7 * (NIV[f] ?? 1) / 0.4, matta: MATTA, RIT: KR.RIT });
+// radljud med ett fjärde fält { langd, fade, fadeIn } (syrsorna) läggs in som extra, så att de tonas ut i stället för att spelas hela filen (som 063)
+const VOL = f => 0.7 * (NIV[f] ?? 1) / 0.4;
+const TONADE = RAD.flatMap(r => (r.ljud || []).filter(l => l[3]).map(([f, o, v, x]) => ({ t: r.s + o, fil: `assets/ljud/effekter/${f}.m4a`, vol: VOL(f) * v / 0.7, ...x })));
+starta({ ...RD, RAD: RAD.map(r => ({ ...r, ljud: (r.ljud || []).filter(l => !l[3]) })) }, KAM.plan(DURATION), bildruta, { rost: ROSTMAPP, vol: VOL, matta: MATTA, RIT: KR.RIT, extra: TONADE });

@@ -5,8 +5,9 @@ import { duk, tex, trim, SIDA, kritYta } from '/produktion/three-rum/popupbok/bo
 import { v3, bild, lad, mark, stall, kontur } from '/produktion/three-rum/popupbok/uppslag.js';
 import { RQ, P, MW, MD, KARRH, fotSank, byggUppslaget } from '/avsnitt/075-leoparden-matar-djuren-i-boken/storyboard/uppslaget.js';
 export const X0 = 0.24, MX = [-0.26, -0.13, 0, 0.13, 0.26].map(d => X0 + d), MZ = 0.12;   // raden: mitten, plantorna, djupet
-export const SH = 0.39, SZ = MZ - 0.1, TX = 0.98, TZ = -0.06, KX = -0.7, KZ = 0.2;         // fågelskrämman, trädet, kärran
-export const GREN = [TX - 0.18, TZ + 0.03, 0.318], PASPOS = [TX - 0.222, TZ + 0.02, 0.205];  // fågeln på grenen, påsen [x, z, y]
+export const SH = 0.39, SX = X0 + 0.065, SZ = MZ - 0.1, TX = 0.98, TZ = -0.06, KX = -0.7, KZ = 0.2;         // fågelskrämman (stången mellan två plantor, så att den inte ligger över blasten), trädet, kärran
+export const TSANK = 0.03;   // trädet nersänkt, så att rötterna står plant på marken
+export const GREN = [TX - 0.195, TZ + 0.03, 0.318 - TSANK], GREN2 = [TX - 0.088, TZ + 0.034, 0.305 - TSANK], PASH = 0.1718, PASPOS = [TX - 0.209, TZ + 0.02, 0.152 - TSANK];  // blå och röda fågeln på grenen, talgbollen [x, z, y]
 export const PARMFARG = '#3FA7A0';
 
 export async function byggOdlingen(SC) {
@@ -57,15 +58,15 @@ async function skramma() { const i = await bild(RQ + 'fagelskramma/cut/fagelskra
   q.lineJoin = q.lineCap = 'round'; q.fillStyle = q.strokeStyle = '#F2994A'; q.lineWidth = 12; q.beginPath(); q.moveTo(676, 540); q.lineTo(718, 540); q.lineTo(697, 572); q.closePath(); q.fill(); q.stroke();
   q.strokeStyle = '#5A2E14'; q.lineWidth = 14; q.beginPath(); q.moveTo(618, 604); q.quadraticCurveTo(696, 676, 774, 604); q.stroke(); return tex(trim(c)); }
 async function teckning(fil) { const d = await kontur(fil + '-kontur.json'), i = await bild(fil + '.png'), c = duk(i.width, i.height), q = c.getContext('2d'); q.strokeStyle = '#3a2a20'; q.lineWidth = i.height / 62; q.lineCap = q.lineJoin = 'round'; for (const s of d) q.stroke(new Path2D(s)); return tex(c); }
-async function pase() { const i = await bild(RQ + 'fropase/cut/fropase-bok.png'), c = duk(i.width, i.height + 150), q = c.getContext('2d'); q.lineCap = 'round';
-  for (const [f, b] of [['#FFFDF6', 44], ['#A9743F', 22]]) { q.strokeStyle = f; q.lineWidth = b; q.beginPath(); q.moveTo(130, 230); q.quadraticCurveTo(i.width / 2, -170, i.width - 130, 230); q.stroke(); } q.drawImage(i, 0, 150); return tex(c); }
+async function pase() { const i = await bild(RQ + 'talgboll/cut/talgboll.png'), c = duk(i.width, i.height + 330), q = c.getContext('2d'), x = i.width / 2; q.lineCap = 'round';   // talgbollen i sitt snöre, en ögla om grenen (Sanna 2026-12-13)
+  for (const [f, b] of [['#FFFDF6', 34], ['#4E8F4A', 18]]) { q.strokeStyle = f; q.lineWidth = b; q.beginPath(); q.moveTo(x, 390); q.lineTo(x, 275); q.ellipse(x, 148, 34, 127, 0, Math.PI / 2, Math.PI * 2.5); q.stroke(); } q.drawImage(i, 0, 330); return tex(c); }
 const spegla = t => { const i = t.image, c = duk(i.width, i.height), q = c.getContext('2d'); q.translate(i.width, 0); q.scale(-1, 1); q.drawImage(i, 0, 0); return tex(c); };
-const SKYLT = K(await skylt(), 0.2, X0 + 0.42, MZ + 0.05, { sank: 0.04 }), SKR = K(await skramma(), SH, X0, SZ, { sank: 0.03 });
-const SKRK = kort(await teckning(RQ + 'fagelskramma/cut/fagelskramma'), SH * 1674 / 1629, X0, SZ, { flik: false, y: SIDA - 0.012 });
-const TRAD = K(spegla(await lad(P + 'trad-gren.png')), 0.74, TX, TZ);
-const PASE = kort(await pase(), 0.125, TX - 0.222, TZ + 0.02, { flik: false, y: SIDA + 0.205 });
+const SKYLT = K(await skylt(), 0.2, X0 + 0.42, MZ + 0.05, { sank: 0.04 }), SKR = K(await skramma(), SH, SX, SZ, { sank: 0.03 });
+const SKRK = kort(await teckning(RQ + 'fagelskramma/cut/fagelskramma'), SH * 1674 / 1629, SX, SZ, { flik: false, y: SIDA - 0.012 });
+const TRADT = spegla(await lad(P + 'trad-gren.png')), TRAD = K(TRADT, 0.74, TX, TZ, { sank: fotSank(TRADT.image) + TSANK / 0.74 });
+const PASE = kort(await pase(), PASH, PASPOS[0], PASPOS[1], { flik: false, y: SIDA + PASPOS[2] });
 const KARRA = K(await lad(RQ + 'skottkarra/cut/skottkarra.png'), KARRH, KX, KZ);
-const VERKTYG = [['spade/cut/spade', 0.17, -0.09, 0.11, 0.2], ['kratta/cut/kratta', 0.2, 0.0, 0.1, -0.16], ['vattenkanna/cut/vattenkanna', 0.095, -0.035, 0.125, 0]];
+const VERKTYG = [['spade/cut/spade', 0.17, -0.09, 0.11, 0.2], ['kratta/cut/kratta', 0.2, -0.035, 0.1, -0.1], ['vattenkanna/cut/vattenkanna', 0.095, 0.05, 0.125, 0]];
 const SAKER = []; for (const [i, [n, h, dx, dy, r]] of VERKTYG.entries()) { const k = kort(await lad(`${RQ}${n}.png`), h, KX + dx, KZ - 0.008 - 0.004 * (2 - i), { flik: false, y: SIDA + dy }); k.m.rotation.z = r; SAKER.push(k); }
 
 
@@ -74,10 +75,10 @@ const nafs = t => { const i = t.image, c = duk(i.width, i.height), q = c.getCont
   for (const [op, r] of [['source-atop', 0.125], ['destination-out', 0.1]]) { q.globalCompositeOperation = op; q.fillStyle = '#FFFDF6'; for (const [x, y] of [[0.08, 0.07], [0.5, -0.015], [0.9, 0.09]]) { q.beginPath(); q.arc(x * W, y * H, r * W, 0, 7); q.fill(); } } return tex(c); };
 const HEL_T = SMA.map(k => k.m.material.map), NAF_T = HEL_T.map(nafs);
 const nafsad = (i, ja) => { const m = SMA[i].m; m.material.map = ja ? NAF_T[i] : HEL_T[i]; m.customDepthMaterial.map = m.customDepthMaterial.alphaMap = null; m.customDepthMaterial.map = m.material.map; };
-const PASEK = kort(await teckning(RQ + 'fropase/cut/fropase-bok'), 0.125 * 0.84, PASPOS[0], PASPOS[1], { flik: false, y: SIDA + PASPOS[2] });
-// morötterna i kärran: bakom kärrans kort, blasten över kanten
-const LASSDX = i => -0.043 + (i - 2) * 0.037;
-const LASS = MX.map((_, i) => { const n = [0, 1, 2, 1, 0][i], k = kort(MB[n], 0.15, KX + LASSDX(i), KZ - 0.006 - 0.002 * (i % 2), { flik: false, y: SIDA + 0.09 }); k.m.rotation.z = -(i - 2) * 0.1; k.dx = LASSDX(i); k.m.material.clippingPlanes = [new THREE.Plane(v3(0, 1, 0), -SIDA - 0.135)]; return k; });
+const PASEK = kort(await teckning(RQ + 'talgboll/cut/talgboll'), PASH * 774 / 1104, PASPOS[0], PASPOS[1], { flik: false, y: SIDA + PASPOS[2] });
+// morötterna i kärran: en hög som sprider sig som en solfjäder bakom kärrans kant, två lite högre längst bak (Sanna 2026-12-13 "polish carrots in wheel barrow")
+const HOG = [[-0.066, 0.088, 0.44, 0], [-0.036, 0.102, 0.19, 1], [0.001, 0.088, -0.03, 0], [0.037, 0.104, -0.23, 1], [0.067, 0.088, -0.46, 0]];   // [x vid kanten från kärrans mitt, foten upp, lutning, bakre raden]
+const LASS = HOG.map(([u, y, rot, bak], i) => { const dx = -0.0375 + u + Math.sin(rot) * (0.135 - y), k = kort(MB[[0, 1, 2, 1, 0][i]], LASSH, KX + dx, KZ - (bak ? 0.012 : 0.005) - 0.0008 * i, { flik: false, y: SIDA + y }); k.m.rotation.z = rot; k.dx = dx; k.m.material.clippingPlanes = [new THREE.Plane(v3(0, 1, 0), -SIDA - 0.135)]; return k; });
 // månen (natten)
 const MANEN = U.pa(await lad(RQ + 'manen/cut/manen-ansikte.png'), 0.36, 0.62, 0.98);
 const SOLEN = U.SOLMOLN.at(-1);
@@ -89,16 +90,27 @@ const VY = {
   skylt: () => [v3(X0 + 0.42, 0.3, 0.75), v3(X0 + 0.42, 0.16, MZ), 26],
   rad: () => [v3(X0 + 0.04, 0.36, 1.05), v3(X0 + 0.04, 0.15, MZ), 34],
   raden: () => [v3(MX[2], 0.26, 0.72), v3(MX[2], 0.115, MZ), 27],
+  hamta: () => [v3(-0.5, 0.37, 1.2), v3(-0.5, 0.235, 0.15), 29],
+  fagelpar: () => [v3(0.375, 0.27, 0.8), v3(0.375, 0.115, MZ), 29],
+  fagelpar2: () => [v3(0.28, 0.27, 0.82), v3(0.28, 0.11, MZ), 30],
+  bla: () => [v3(0.3, 0.22, 0.62), v3(0.3, 0.105, MZ), 25],
+  rod: () => [v3(0.46, 0.22, 0.62), v3(0.46, 0.105, MZ), 25],
+  tre: () => [v3(0.1, 0.38, 1.3), v3(0.1, 0.2, 0.12), 30],
+  ansikte: g => [v3(g, 0.315, 0.82), v3(g, 0.288, 0.2), 29],
+  stora: () => [v3(X0, 0.34, 1.0), v3(X0, 0.14, MZ), 33],
+  skord1: () => [v3(-0.23, 0.39, 1.4), v3(-0.23, 0.22, 0.15), 31],
   halv: g => [v3(g + 0.04, 0.4, 1.35), v3(g + 0.04, 0.28, 0.1), 27],
   nara: g => [v3(g, 0.34, 1.0), v3(g, 0.27, 0.15), 25],
   leorad: () => [v3(0.0, 0.38, 1.35), v3(0.0, 0.27, 0.1), 32],
-  jaga: () => [v3(0.26, 0.44, 1.6), v3(0.26, 0.33, 0.05), 33],
+  jaga: () => [v3(0.2, 0.42, 1.42), v3(0.2, 0.285, 0.05), 33],
   nafs: () => [v3(MX[2], 0.26, 0.8), v3(MX[2], 0.15, MZ), 28],
-  vand: () => [v3(-0.06, 0.42, 1.55), v3(-0.06, 0.3, 0.1), 34],
-  ritar: () => [v3(X0, 0.42, 1.2), v3(X0, 0.31, SZ), 28],
-  skramma: () => [v3(X0, 0.4, 1.0), v3(X0, 0.3, SZ), 28],
-  gren: () => [v3(TX - 0.2, 0.42, 0.85), v3(TX - 0.2, 0.36, TZ), 26],
-  pase: () => [v3(TX - 0.2, 0.42, 0.85), v3(TX - 0.2, 0.345, TZ), 26],
+  vand: () => [v3(0.0, 0.4, 1.36), v3(0.0, 0.25, 0.1), 33],
+  ritar: () => [v3(SX, 0.42, 1.2), v3(SX, 0.31, SZ), 28],
+  skramma: () => [v3(SX, 0.4, 0.98), v3(SX, 0.29, SZ), 28],
+  gren: () => [v3(TX - 0.15, 0.38, 0.76), v3(TX - 0.15, 0.315, TZ), 26],
+  pase: () => [v3(TX - 0.17, 0.36, 0.78), v3(TX - 0.17, 0.283, TZ), 30.5],
+  bromsa: () => [v3(0.4, 0.42, 1.42), v3(0.4, 0.27, 0.05), 33],
+  natt: () => [v3(0.36, 0.44, 1.5), v3(0.36, 0.33, 0.05), 34],
   tva: () => [v3(0.48, 0.42, 1.5), v3(0.48, 0.3, 0.05), 32],
   skord: () => [v3(-0.06, 0.42, 1.65), v3(-0.06, 0.25, 0.15), 33],
   lass: () => [v3(LASSX + 0.02, 0.36, 0.95), v3(LASSX + 0.02, 0.22, KZ), 28],
@@ -106,4 +118,4 @@ const VY = {
 };
 return { ...U, BED, SMA, STORA, nafsad, SKYLT, SKR, SKRK, TRAD, PASE, PASEK, KARRA, karran, SAKER, LASS, MANEN, SOLEN, ODL: U.UPP[1].slice(0, 9).filter(k => ![TRAD2, TRAKTOR, HALMBAL, HINK, ST1, ST2].includes(k)), VY };
 }
-export const LASSX = -0.56;   // kärran vid skörden, närmare odlingen
+export const LASSH = 0.165, LASSX = -0.56;   // kärran vid skörden, närmare odlingen
