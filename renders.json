@@ -1,5 +1,5 @@
 {
- "at": 1797180810,
+ "at": 1797180813,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -94,7 +94,8 @@
   {
    "text": "produktion/youtube/shorts/gissa/arstider/fagel --en",
    "vad": "render",
-   "koad": 1797179864
+   "koad": 1797179864,
+   "start": 1797180812
   },
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
