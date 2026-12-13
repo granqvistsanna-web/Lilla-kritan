@@ -17,7 +17,8 @@ Berättelsen är Sannas egen (2026-12-13): leoparden vattnar morötterna, fågel
 | 6b | ✅ förhandsvisning 1 (4:13) godkänd av Sanna 2026-12-13 (*"Approve, render final"*), slutrendering i molnet. Rättat efter egen genomgång: fågeln äter vidare på rad 13, månen hel, moroten bärs under ansiktet | [`film/forhandsvisning-080-6b.mp4`](film/forhandsvisning-080-6b.mp4) |
 | 6c | 🔶 förhandsvisning 2 efter Sannas 16 synpunkter på förhandsvisning 1 (2026-12-13): två fåglar med färg, talgboll, kannan, närbilder, nya leopardljud, tretton nya repliker. Väntar på Sanna | [`film/forhandsvisning-080-6c.mp4`](film/forhandsvisning-080-6c.mp4) |
 | 6e | 🔶 förhandsvisning 4 efter Sannas fyra synpunkter på förhandsvisning 3 (2026-12-13): leopardljud 0:31, andra *"Vattna, vattna!"* borta, fåglarna byter plats och pickar mer. Låg upplösning, väntar på Sanna | [`film/forhandsvisning-080-6e.mp4`](film/forhandsvisning-080-6e.mp4) |
-| 6f | 🔶 förhandsvisning 5 efter Sannas två synpunkter på förhandsvisning 4 (2026-12-13): sakerna i kärran lyfts fram och får namn (tre nya repliker ur tagning 5, krattan med pinnarna uppåt i kärran), fåglarna 15 % mindre i hela filmen. Låg upplösning, väntar på Sanna | [`film/forhandsvisning-080-6f.mp4`](film/forhandsvisning-080-6f.mp4) |
+| 6f | ✅ förhandsvisning 5 efter Sannas två synpunkter på förhandsvisning 4 (2026-12-13): sakerna i kärran lyfts fram och får namn (tre nya repliker ur tagning 5, krattan med pinnarna uppåt i kärran), fåglarna 15 % mindre i hela filmen. Godkänd av Sanna 2026-12-13 (*"Ja, slutrendera"*) | [`film/forhandsvisning-080-6f.mp4`](film/forhandsvisning-080-6f.mp4) |
+| 7 | ✅ slutrenderad i molnet 2026-12-13 (4:32, 1920×1080), röda fågeln sticker inte längre ut ur sidan när boken stängs. Inte uppladdad på YouTube | [`film/avsnitt-080.mp4`](film/avsnitt-080.mp4) |
 
 ## Kort
 
