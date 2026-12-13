@@ -15727,5 +15727,13 @@
   "file": "produktion/youtube/shorts/gissa/skogen/uggla/uggla-staende.mp4",
   "status": "granska",
   "name": "Gissa teckningen: uggla"
+ },
+ "gissa-bi": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-bi-1213-1625.mp4",
+  "duration": 22.9,
+  "rendered": "2026-12-13 16:26 (Nytt ljud 13/12. På YouTube: publik sedan 11 nov, med det gamla ljudet. Den här filmen är inte uppladdad.)",
+  "file": "produktion/youtube/shorts/gissa/skogen/bi/bi-staende.mp4",
+  "status": "granska",
+  "name": "Gissa teckningen: bi"
  }
 }
