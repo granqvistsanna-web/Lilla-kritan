@@ -6269,10 +6269,10 @@
   "publish": "2026-12-08 09:00"
  },
  "073": {
-  "duration": 247.1,
-  "rendered": "2026-12-12 22:21 (Fix 10: månen blinkar, blir förvånad och följer kritan med blicken (0:54–1:01))",
-  "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/forhandsvisning-073-fix10.mp4",
-  "status": "klar",
+  "duration": 247.0,
+  "rendered": "2026-12-13 04:53 (slutrendering med fix 11: lugnare måne, mjukare sken, gäspningar, tassarna gömda bakom stubben)",
+  "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/avsnitt-073.mp4",
+  "status": "granska",
   "name": "073 Kaninen och stjärnorna i boken",
   "stills": [
    {
@@ -6293,7 +6293,7 @@
    }
   ],
   "layout": "rader",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-1212-2221.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/073-1213-0453.mp4",
   "approved": 1797111751740,
   "publish": "2026-12-20 12:00",
   "youtube": "https://youtu.be/D9yPzDToWeE"
