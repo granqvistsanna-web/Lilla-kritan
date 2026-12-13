@@ -15884,5 +15884,16 @@
   "file": "avsnitt/082-traktorn-kor-i-boken/film/forhandsvisning-082.mp4",
   "status": "granska",
   "name": "Traktorn kör"
+ },
+ "023-de": {
+  "stills": [
+   {
+    "label": "Miniatyr",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/023-de-1213-1814-1.png"
+   }
+  ],
+  "rendered": "2026-12-13 18:14",
+  "status": "granska",
+  "name": "023 Der Bär wäscht sich die Pfoten (tyska)"
  }
 }
