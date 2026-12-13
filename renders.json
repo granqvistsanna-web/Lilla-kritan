@@ -1,10 +1,11 @@
 {
- "at": 1797180584,
+ "at": 1797180788,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
    "vad": "render",
-   "koad": 1797176306
+   "koad": 1797176306,
+   "start": 1797180788
   },
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken --en",
