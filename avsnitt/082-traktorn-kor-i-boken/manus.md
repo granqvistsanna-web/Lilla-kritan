@@ -9,8 +9,10 @@ Andra musikvideon i **Kritans bok**, efter receptet [`format/musikvideo-i-boken.
 | Grind | Status |
 |---|---|
 | 0 · Plan | ✅ kaninen kör, släp 4 (Sanna 2026-12-13, *"Ja, kör"*) |
-| 1 · Körprov och stillbilder | körprovet (refräng 1): `film/korprov.mp4`. Röken gjordes om efter Sannas *"smoke from tractor overlaps weird"* (2026-12-13). 25 stillbilder för hela sången: [`stillbilder-1.jpg`](storyboard/stillbilder-1.jpg), [`stillbilder-2.jpg`](storyboard/stillbilder-2.jpg), **väntar på Sanna**. Hela sången byggs i `scener/landet-hela/` (ersätter `scener/landet/` när körprovets omrendering är klar) |
-| 2 · Förhandsvisning och `--kontroll` | inte gjord |
+| 1 · Körprov och stillbilder | körprovet (refräng 1): `film/korprov.mp4`. Röken gjordes om efter Sannas *"smoke from tractor overlaps weird"* (2026-12-13). 25 stillbilder för hela sången: [`stillbilder-1.jpg`](storyboard/stillbilder-1.jpg), [`stillbilder-2.jpg`](storyboard/stillbilder-2.jpg), ✅ Sanna 2026-12-13 (*"Ja, rendera"*). Hela sången byggs i `scener/landet/` |
+| 2 · Förhandsvisning och `--kontroll` | kontrollen klar 2026-12-13 (inga krockar), förhandsvisningen står i renderingskön |
+| Miniatyr | ✅ Sanna 2026-12-13: `thumbnail/miniatyr-strimma.png` (hjälten: `thumbnail/hjalte.mjs`; byt `tid` när slutfilmens längd är klar). Engelsk: `thumbnail/miniatyr-strimma-en.png` ("Tractor Song"), **väntar på Sanna** |
+| YouTube-text | ✅ Sanna 2026-12-13: [`youtube.md`](youtube.md) (kapitlen stäms av mot slutfilmen) |
 | 3 · Slutrendering | inte gjord |
 
 ## Kort
@@ -60,7 +62,7 @@ Radernas tider är ungefärliga. Varje handling följer ordets uppmätta tid (`O
 | 0:42 | En liten pöl, ett litet plask | Närbild på hjulen, vattnet stänker på *plask* |
 | 0:48 | Traktorn åker ganska raskt! | Helbild, landskapet rullar lite fortare |
 | 0:53 | **Refräng 2** | Koreografin. Stallet syns långt bort och kommer närmare, traktorn saktar in på sista raden |
-| 1:04 | Hej lilla häst, hej på dig! | Hästen tittar fram bakom stallet, kaninen vinkar från sätet |
+| 1:04 | Hej lilla häst, hej på dig! | Hästen tittar fram bakom stallet, **närbild** på kaninen som vinkar från sätet (Sanna 2026-12-13), hästen igen |
 | 1:06 | Här får du en morot av mig | Kaninen har hoppat ner och räcker fram en stor morot |
 | 1:09 | Mums, mums, vad det är gott | Närbild, en tugga på varje *mums* |
 | 1:11 | Tänk så mycket du har fått! | Hästen ser alla morötterna i släpet och får stora ögon |
