@@ -1,5 +1,5 @@
 {
- "at": 1797181467,
+ "at": 1797181479,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -20,14 +20,6 @@
    "koad": 1797177224,
    "start": 1797180415,
    "slut": 1797180565,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1797177965,
-   "start": 1797179396,
-   "slut": 1797180415,
    "kod": 0
   },
   {
@@ -127,7 +119,9 @@
    "text": "produktion/youtube/shorts/gissa/arstider/fagel/fagel-staende.mp4",
    "vad": "förhandsvideo",
    "koad": 1797180910,
-   "start": 1797181466
+   "start": 1797181466,
+   "slut": 1797181478,
+   "kod": 0
   },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
