@@ -21930,9 +21930,10 @@
   "sec": 43,
   "tags": [],
   "note": "polish dancing",
-  "fixed": false,
+  "fixed": true,
   "at": 1797192711825,
-  "render": "2026-12-13 20:56 (förhandsvisning 5: ny låt 2:46, alla tider nya, zoom in och ut till vattenkannan, dyk ner i jorden, nya benrötter)"
+  "render": "2026-12-13 20:56 (förhandsvisning 5: ny låt 2:46, alla tider nya, zoom in och ut till vattenkannan, dyk ner i jorden, nya benrötter)",
+  "fixedAt": 1797199085139
  },
  "ecz1qe7xsumxma5wfu": {
   "ep": "081",
@@ -21940,9 +21941,10 @@
   "sec": 78,
   "tags": [],
   "note": "growing more dramatic",
-  "fixed": false,
+  "fixed": true,
   "at": 1797192754554,
-  "render": "2026-12-13 20:56 (förhandsvisning 5: ny låt 2:46, alla tider nya, zoom in och ut till vattenkannan, dyk ner i jorden, nya benrötter)"
+  "render": "2026-12-13 20:56 (förhandsvisning 5: ny låt 2:46, alla tider nya, zoom in och ut till vattenkannan, dyk ner i jorden, nya benrötter)",
+  "fixedAt": 1797199085139
  },
  "zcfrb1pzjdmxmb3prd": {
   "ep": "081",
@@ -21950,8 +21952,9 @@
   "sec": 114,
   "tags": [],
   "note": "a faint line overlap carrot",
-  "fixed": false,
+  "fixed": true,
   "at": 1797194332201,
-  "render": "2026-12-13 20:56 (förhandsvisning 5: ny låt 2:46, alla tider nya, zoom in och ut till vattenkannan, dyk ner i jorden, nya benrötter)"
+  "render": "2026-12-13 20:56 (förhandsvisning 5: ny låt 2:46, alla tider nya, zoom in och ut till vattenkannan, dyk ner i jorden, nya benrötter)",
+  "fixedAt": 1797199085139
  }
 }
