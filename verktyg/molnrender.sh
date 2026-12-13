@@ -21,7 +21,7 @@ git fetch -q origin "$GREN"
 # Bokavsnitten (Kritans bok) läser också storyboard/rader.mjs och uppslaget.js och den delade koden i produktion/three-rum.
 # three-rum bara för scener som använder det (bilderböckerna gör inte det, och ett annat avsnitts ocommittade bok-kod ska inte stoppa dem, 2026-12-04)
 TRE=(); grep -rqE 'three-rum|popupbok' "$SCEN" "$R" 2>/dev/null && TRE=(produktion/three-rum/popupbok produktion/three-rum/render.mjs)
-ANDRAT=$(git diff --name-only "origin/$GREN" -- "$AVSNITT/scener" "$AVSNITT/storyboard/*.mjs" "$AVSNITT/storyboard/*.js" verktyg assets "${TRE[@]+"${TRE[@]}"}" | grep -E '^avsnitt/|\.(png|jpe?g|json|m?js)$' || true)
+ANDRAT=$(git diff --name-only "origin/$GREN" -- "$AVSNITT/scener" "$AVSNITT/storyboard/*.mjs" "$AVSNITT/storyboard/*.js" verktyg assets "${TRE[@]+"${TRE[@]}"}" | grep -E '^avsnitt/|\.(png|jpe?g|json|m?js)$' | grep -v '^verktyg/uttal-de.json$' || true)   # uttal-de.json läses bara av qa-uttal.py, inte av scener
 # assets/<typ>/<namn>/… räknas bara om <namn> står i scenens kod (scenmappen, render.mjs, grannarnas .js/.mjs och verktyg/*.js), så att
 # ett annat avsnitts ocommittade rekvisita inte stoppar scenen (ABC A stoppades av 075:s ko-fyra, Sanna 2026-12-06: "narrow the check").
 KOD=("$SCEN" "$R" $(ls "$(dirname "$SCEN")"/*.js "$(dirname "$SCEN")"/*.mjs verktyg/*.js 2>/dev/null || true))
