@@ -1,8 +1,8 @@
 # YouTube – Avsnitt 075 Leoparden matar djuren i boken
 
-**Uppladdad 2026-12-13, schemalagd 31 dec 2026 12:00:** LANK
+**Uppladdad 2026-12-13, schemalagd 31 dec 2026 12:00:** https://youtu.be/jLd0bZnkwHk
 
-Kanal: **lilla kritan**. Fil: `film/avsnitt-075.mp4` (6:32, slutrenderad i molnet 2026-12-13, 1920×1080, samma som fix 21 som Sanna godkände). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans bok, "Lär dig vad djuren säger", "Mata djuren", leoparden, grisen och ladan). Ställ in **Ja, det är gjort för barn**.
+Kanal: **lilla kritan**. Fil: `film/avsnitt-075.mp4` (6:33, slutrenderad i molnet 2026-12-13, 1920×1080, samma som fix 21 som Sanna godkände). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans bok, "Lär dig vad djuren säger", "Mata djuren", leoparden, grisen och ladan). Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång, berättad i den uppfällbara boken (Kritans bok): Malin berättar och djuren svarar med sina läten. Titel och beskrivning kallar det därför aldrig en sång.
 
