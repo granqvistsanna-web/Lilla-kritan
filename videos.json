@@ -15107,5 +15107,13 @@
   "file": "produktion/youtube/shorts/gissa/bondgarden/gris/gris-staende-de.mp4",
   "status": "granska",
   "name": "Rate mal: Ein Schwein (tyska)"
+ },
+ "gissa-hast-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-hast-de-1213-1309.mp4",
+  "duration": 24.6,
+  "rendered": "2026-12-13 13:09",
+  "file": "produktion/youtube/shorts/gissa/bondgarden/hast/hast-staende-de.mp4",
+  "status": "granska",
+  "name": "Rate mal: Ein Pferd (tyska)"
  }
 }
