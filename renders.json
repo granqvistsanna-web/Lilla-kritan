@@ -1,5 +1,5 @@
 {
- "at": 1797178604,
+ "at": 1797178660,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -62,12 +62,15 @@
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken",
    "vad": "sätter ihop",
    "koad": 1797178019,
-   "start": 1797178290
+   "start": 1797178290,
+   "slut": 1797178660,
+   "kod": 0
   },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "förhandsvisning",
-   "koad": 1797178133
+   "koad": 1797178133,
+   "start": 1797178660
   }
  ]
 }
