@@ -1,5 +1,5 @@
 {
- "at": 1797180793,
+ "at": 1797180795,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -29,14 +29,6 @@
    "start": 1797180415,
    "slut": 1797180565,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken",
-   "vad": "sätter ihop",
-   "koad": 1797177770,
-   "start": 1797177845,
-   "slut": 1797177991,
-   "kod": 234
   },
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/film/satt-ihop.sh --en",
@@ -144,7 +136,8 @@
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "förhandsvisning",
-   "koad": 1797180583
+   "koad": 1797180583,
+   "start": 1797180794
   },
   {
    "text": "produktion/youtube/shorts/gissa/frukost/prov-ton-agg-in",
@@ -161,6 +154,19 @@
    "start": 1797180791,
    "slut": 1797180792,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/frukost/prov-ton-mjolk-0",
+   "vad": "render",
+   "koad": 1797180792,
+   "start": 1797180792,
+   "slut": 1797180794,
+   "kod": 0
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/frukost/prov-ton-mjolk-in",
+   "vad": "render",
+   "koad": 1797180794
   }
  ]
 }
