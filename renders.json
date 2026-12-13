@@ -1,5 +1,5 @@
 {
- "at": 1797186392,
+ "at": 1797186394,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -110,7 +110,8 @@
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener",
    "vad": "kontroll",
-   "koad": 1797182903
+   "koad": 1797182903,
+   "start": 1797186392
   },
   {
    "text": "avsnitt/057-katten-tvattar-handerna/film/avsnitt-057-de.mp4",
