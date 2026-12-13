@@ -1,5 +1,5 @@
 {
- "at": 1797192543,
+ "at": 1797192553,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa",
@@ -23,14 +23,6 @@
    "koad": 1797188839,
    "start": 1797189155,
    "slut": 1797189534,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/arstider/snogubbe",
-   "vad": "render",
-   "koad": 1797189318,
-   "start": 1797189318,
-   "slut": 1797189360,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "render",
    "koad": 1797192541,
-   "start": 1797192541
+   "start": 1797192541,
+   "slut": 1797192552,
+   "kod": 0
   }
  ]
 }
