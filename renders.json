@@ -1,5 +1,5 @@
 {
- "at": 1797190777,
+ "at": 1797191301,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -15,14 +15,6 @@
    "koad": 1797187014,
    "start": 1797188759,
    "slut": 1797189154,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/arstider/glass",
-   "vad": "render",
-   "koad": 1797188304,
-   "start": 1797188725,
-   "slut": 1797188759,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
    "vad": "render",
    "koad": 1797189706,
-   "start": 1797190775
+   "start": 1797190775,
+   "slut": 1797191301,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/.tmp/",
