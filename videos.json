@@ -16042,5 +16042,13 @@
   "file": "produktion/youtube/shorts/gissa/mat/hamburgare/hamburgare-liggande-pl.mp4",
   "status": "granska",
   "name": "Gissa Hamburgare 16:9 (polska)"
+ },
+ "gissa-pizza-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-pizza-pl-1214-0002.mp4",
+  "duration": 35.8,
+  "rendered": "2026-12-14 00:02 (polska, Julias röst)",
+  "file": "produktion/youtube/shorts/gissa/mat/pizza/pizza-liggande-pl.mp4",
+  "status": "granska",
+  "name": "Gissa Pizza 16:9 (polska)"
  }
 }
