@@ -10,12 +10,12 @@ Kapitlen är räknade ur radtiderna (`storyboard/rader.mjs`, 2026-12-13) och avr
 
 Inga ljud kräver kredit: fåglarnas pip är tagning 1–3 och 6 (CC0, inte den femte som är CC BY), mattan är `skog-lugn` (ElevenLabs), resten CC0, ElevenLabs eller äldre egna effekter utan kreditkrav i `assets/ljud/effekter/README.md`.
 
-Titeln följer mönstret med sökord (`produktion/youtube/titlar-sokord-forslag.md`), som testas till 27/12.
+Titeln följer samma mönster som 075–077 (bytt 2026-12-13, Sanna: *"Ja, byt titel"*).
 
 ## Titel
 
 ```
-Leoparden odlar morötter 🐆🥕 | Bondgården – barnprogram på svenska | Lilla Kritan
+Lär dig om bondgården 🐆🥕 | Leoparden odlar morötter | Kritans bok | Lilla Kritan
 ```
 
 ## Beskrivning
