@@ -1,5 +1,5 @@
 {
- "at": 1797187390,
+ "at": 1797187651,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -47,14 +47,6 @@
    "koad": 1797182041,
    "start": 1797185560,
    "slut": 1797185967,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1797182389,
-   "start": 1797183231,
-   "slut": 1797183356,
    "kod": 0
   },
   {
@@ -120,7 +112,9 @@
    "text": "produktion/three-rum/render.mjs --de",
    "vad": "kontroll",
    "koad": 1797185629,
-   "start": 1797185719
+   "start": 1797185719,
+   "slut": 1797187650,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
