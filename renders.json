@@ -1,5 +1,5 @@
 {
- "at": 1797197054,
+ "at": 1797197431,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
@@ -137,6 +137,11 @@
    "vad": "förhandsvisning",
    "koad": 1797196012,
    "start": 1797196358
+  },
+  {
+   "text": "r5.sh --de",
+   "vad": "sätter ihop",
+   "koad": 1797197430
   }
  ]
 }
