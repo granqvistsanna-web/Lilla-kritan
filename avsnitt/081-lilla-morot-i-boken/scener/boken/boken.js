@@ -157,7 +157,7 @@ const IM = G.querySelector('.morot'), FK = G.querySelector('.famnklipp');
 function ritaKanin(s) {
   const q = plats(s); q.y -= SITT_NER * sitter(s); kanin.position.set(q.x, YTA + q.y, q.z); FIG.y = YTA + q.y; let [f, p] = kaninen(s); L.rita(G, f, p);
   IM.setAttribute('display', 'none'); FK.removeAttribute('clip-path');
-  const drar = greppet(s) && s < DRAUPP + 0.6; kanin.material.depthTest = !drar; kanin.renderOrder = drar ? 5 : 0; if (!greppet(s)) return;
+  const drar = greppet(s) && s < DRAUPP + 0.6; kanin.material.depthTest = !drar; kanin.renderOrder = drar ? 5 : 0; kanin.material.transparent = drar; if (!greppet(s)) return;   // transparent: kortet ritas efter markskuggan (FLIK), annars låg skuggan som en linje över moroten i gropen (Sanna 2026-12-13: "a faint line overlap carrot")
   const u = mjuk((s - DRAUPP - UTE) / 0.35), k = mjuk((s - DRAR.a) / 0.3), kh = MC.height, C = MC.width / 2, sk = MB.h / kh / EN, gp = [C, kh * (1 - MB.kropp) * 0.5];
   const bot = v3(X, YTA - K + KRONA + LYFT(s), ZM), top = bot.clone().setY(bot.y + MB.h), gW = bot.clone().lerp(top, 1 - gp[1] / kh);
   IM.setAttribute('display', 'inline');
