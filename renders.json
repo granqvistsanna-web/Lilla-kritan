@@ -1,5 +1,5 @@
 {
- "at": 1797192553,
+ "at": 1797192559,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa",
@@ -15,14 +15,6 @@
    "koad": 1797188740,
    "start": 1797191315,
    "slut": 1797191935,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797188839,
-   "start": 1797189155,
-   "slut": 1797189534,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "kort bit",
    "koad": 1797192431,
-   "start": 1797192431
+   "start": 1797192431,
+   "slut": 1797192559,
+   "kod": 0
   },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
