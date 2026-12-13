@@ -1,5 +1,5 @@
 {
- "at": 1797202568,
+ "at": 1797202599,
  "jobb": [
   {
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
@@ -15,14 +15,6 @@
    "koad": 1797195778,
    "start": 1797198560,
    "slut": 1797199042,
-   "kod": 0
-  },
-  {
-   "text": "r5.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1797197430,
-   "start": 1797197551,
-   "slut": 1797198552,
    "kod": 0
   },
   {
@@ -151,7 +143,9 @@
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797202565,
-   "start": 1797202565
+   "start": 1797202565,
+   "slut": 1797202599,
+   "kod": 0
   }
  ]
 }
