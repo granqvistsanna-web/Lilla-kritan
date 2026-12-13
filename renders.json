@@ -1,14 +1,6 @@
 {
- "at": 1797202057,
+ "at": 1797202059,
  "jobb": [
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797195036,
-   "start": 1797195036,
-   "slut": 1797195763,
-   "kod": 0
-  },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "kontroll",
@@ -141,7 +133,9 @@
    "text": "produktion/youtube/shorts/gissa/mat/spagetti",
    "vad": "render",
    "koad": 1797201560,
-   "start": 1797202057
+   "start": 1797202057,
+   "slut": 1797202059,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa --de",
