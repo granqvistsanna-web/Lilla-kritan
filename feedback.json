@@ -21721,9 +21721,10 @@
   "sec": 3,
   "tags": [],
   "note": "tone down shine of carrot, more tonal",
-  "fixed": false,
+  "fixed": true,
   "at": 1797184504693,
-  "render": "2026-12-13 18:11 (förhandsvisning 3: titel i himlen, 3D-morot i ljusstrålar, rörelser på slaget, längre slut)"
+  "render": "2026-12-13 18:11 (förhandsvisning 3: titel i himlen, 3D-morot i ljusstrålar, rörelser på slaget, längre slut)",
+  "fixedAt": 1797188173426
  },
  "y2h2js6qnqmxm59ueb": {
   "ep": "081",
@@ -21731,9 +21732,10 @@
   "sec": 24,
   "tags": [],
   "note": "polish rig and arms of bunny,",
-  "fixed": false,
+  "fixed": true,
   "at": 1797184540451,
-  "render": "2026-12-13 18:11 (förhandsvisning 3: titel i himlen, 3D-morot i ljusstrålar, rörelser på slaget, längre slut)"
+  "render": "2026-12-13 18:11 (förhandsvisning 3: titel i himlen, 3D-morot i ljusstrålar, rörelser på slaget, längre slut)",
+  "fixedAt": 1797188173426
  },
  "ul8sy53rdqmxm5aa5b": {
   "ep": "081",
@@ -21741,9 +21743,10 @@
   "sec": 58,
   "tags": [],
   "note": "spin slower",
-  "fixed": false,
+  "fixed": true,
   "at": 1797184560863,
-  "render": "2026-12-13 18:11 (förhandsvisning 3: titel i himlen, 3D-morot i ljusstrålar, rörelser på slaget, längre slut)"
+  "render": "2026-12-13 18:11 (förhandsvisning 3: titel i himlen, 3D-morot i ljusstrålar, rörelser på slaget, längre slut)",
+  "fixedAt": 1797188173426
  },
  "sg1yuk4rsdmxm5ap9v": {
   "ep": "081",
@@ -21751,9 +21754,10 @@
   "sec": 79,
   "tags": [],
   "note": "more subtle shine of sun",
-  "fixed": false,
+  "fixed": true,
   "at": 1797184580467,
-  "render": "2026-12-13 18:11 (förhandsvisning 3: titel i himlen, 3D-morot i ljusstrålar, rörelser på slaget, längre slut)"
+  "render": "2026-12-13 18:11 (förhandsvisning 3: titel i himlen, 3D-morot i ljusstrålar, rörelser på slaget, längre slut)",
+  "fixedAt": 1797188173426
  },
  "by8eudq68cmxm5brdm": {
   "ep": "081",
@@ -21761,9 +21765,10 @@
   "sec": 33,
   "tags": [],
   "note": "polish white rims, bunny white rim looks a bit thick",
-  "fixed": false,
+  "fixed": true,
   "at": 1797184629850,
-  "render": "2026-12-13 18:11 (förhandsvisning 3: titel i himlen, 3D-morot i ljusstrålar, rörelser på slaget, längre slut)"
+  "render": "2026-12-13 18:11 (förhandsvisning 3: titel i himlen, 3D-morot i ljusstrålar, rörelser på slaget, längre slut)",
+  "fixedAt": 1797188173426
  },
  "95g8lwixm9mxm5felm": {
   "ep": "082",
