@@ -1,5 +1,5 @@
 {
- "at": 1797185561,
+ "at": 1797185571,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro-en --de",
@@ -172,6 +172,11 @@
    "start": 1797185114,
    "slut": 1797185558,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/pussel/pussel-mix-9.mp4",
+   "vad": "render",
+   "koad": 1797185571
   }
  ]
 }
