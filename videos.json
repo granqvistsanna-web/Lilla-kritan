@@ -5750,7 +5750,7 @@
  },
  "069-en": {
   "name": "069-en",
-  "status": "schemalagd",
+  "status": "granska",
   "manus": [
    [
     "01-titta-en-bok",
@@ -5994,9 +5994,9 @@
    ]
   ],
   "manusAt": "2026-12-04 19:45",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/069-en-1204-2347.mp4",
-  "duration": 272.0,
-  "rendered": "2026-12-04 23:47",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/069-en-1213-1833.mp4",
+  "duration": 272.9,
+  "rendered": "2026-12-13 18:33 (mjuk snarkning i stället för bää, lyssna 2:03)",
   "file": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069-en.mp4",
   "youtube": "https://youtu.be/AaqrZoQ-3vc",
   "publish": "2026-12-12 09:00"
