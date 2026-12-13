@@ -1,0 +1,69 @@
+---
+name: tysk-ljudkoll
+description: Checks the recorded German narration (Kleine Kreide) for what Sanna hears but whisper misses - wrong word stress (LE-o-pard instead of leo-PARD), mispronounced sounds, and words cut off or chopped in the middle, both in the voice files and in the finished film. Runs verktyg/qa-uttal.py (a local phoneme model, stress measured against German Wiktionary, waveform checks, whisper) and gives a listening page where each suspicious line sits next to a recording of a real German speaker, so Sanna can judge without knowing German. Use when the user says "tysk ljudkoll", "korra tyskan", "kolla tyska rösten", "kolla uttalet", "fel betoning", "fel uttal", "ordet klipps", "hackigt", "check the German audio", "German pronunciation", after every German recording (assets/ljud/roster/*-de), and before a German film is shown or uploaded. For the German text itself, before recording, use tysk-putsning.
+---
+
+# Tysk ljudkoll
+
+Manuset putsas med `tysk-putsning` **före** inspelningen. Den här skillen lyssnar på det som spelades in.
+
+Whisper räcker inte: den gissar hela ord och skriver rätt ord även när det uttalas fel eller är halvt bortklippt.
+
+## Kör
+
+```bash
+uv run verktyg/qa-uttal.py avsnitt/NNN-namn film/avsnitt-NNN-de.mp4
+```
+
+Utan film: bara röstfilerna, direkt efter inspelningen. Med film: också att varje replik hörs hel i den. Enstaka filer: en tsv med `ljudfil<tab>text`. Ca 1,5 min per avsnitt, allt lokalt och gratis.
+
+Rapporten hamnar i `avsnitt/NNN-namn/de/granskning.html`.
+
+## Fyra kontroller
+
+| Kontroll | Hur | Prov 2026-12-13 (inlagda fel) |
+|---|---|---|
+| **Betoning** | styrka och tonhöjd i den vokal Wiktionary säger ska vara betonad, mot ordets andra vokaler | 11 av 15 hittade, inga falsklarm på originalen. Ett av de missade stod sist i en fråga, och de hoppas över |
+| **Uttal** | en modell som skriver ljud, inte ord | 7 av 9 hittade, dessutom svensk och amerikansk brytning. Missade *Küh* och *swei* |
+| **Klippt** | filen börjar eller slutar mitt i ljudet, tystnad mitt i ett ord, hack i vågen | början 10 av 10, slut 10 av 10, lucka 9 av 10. En snygg skarv där en bit av ordet fattas: 5 av 10 |
+| **I filmen** | letar upp varje röstfil i filmens ljud och ser om något fattas | 3 av 3, inga falsklarm på 153 repliker |
+
+**Röd** = troligt fel. **Gul** = lyssna. Modellen hör barnsliga, ljusa och lekfulla tonlägen sämre, så ungefär var femte rad blir gul utan att något är fel.
+
+## Gör så här
+
+1. Kör verktyget.
+2. Sortera fynden. Läs `betoning` och `klipp` först, de är säkrast och det Sanna hör mest. Ett **uttal**-fynd väger tungt när whisper också hör fel på raden, när flera ljud i samma ord är flaggade eller när samma ord flaggas i flera repliker. Ensamma gula ljud i *die, der, eine* och ljudord (*knirsch, plopp, mampf, gluck*) är oftast brus.
+3. Säg aldrig att tyskan är godkänd. Säg vad som är kollat och vad som är kvar att lyssna på. Du kan inte själv höra ljudet.
+4. Svara Sanna med högst tio rader, tydligaste felen först: `replik | vad som är fel | så ska det låta | gör så här`. Skriv betoningen med stora bokstäver som en svensk kan läsa: *le-o-PARD, ka-ROT-te, ma-RI-en-kä-fer*. Visa sedan rapporten.
+5. Sanna lyssnar: repliken, sedan den tyska inspelningen under. Hon behöver inte kunna tyska, bara höra om tyngden ligger på samma ställe.
+6. Det hon dömer ut rättas enligt nedan. Det hon säger låter bra lämnas.
+
+## Rätta
+
+Fråga före ny inspelning, den kostar krediter. Samla alla omtagningar i en omgång.
+
+- **Klippt i röstfilen:** dela om originaltagningen med `verktyg/dela-tagning.py` (`SPRAK=de`) och flytta snittet. Finns inte slutet i tagningen: spela in repliken igen.
+- **Klippt i filmen:** filen är hel, felet är tiden. Rätta i `storyboard/` så att repliken hinner klart före nästa rad eller bildklippet.
+- **Betoning eller uttal:** spela in raden igen med grannraderna i samma tagning, så att tonen hänger ihop, och kör kollen på den nya filen. Blir det fel två gånger: prova en annan ordning i meningen eller ett annat ord ur `tysk-putsning/ordlista.md`. Stavningsknep (*Leo-Pard*) är inte provade; visa Sanna resultatet innan de används.
+- Ett ord som blir fel gång på gång antecknas under "Svåra ord" nedan.
+
+## Ordboken
+
+`verktyg/uttal-de.json` fylls på från tyska Wiktionary när ett nytt ord dyker upp. Saknas ordet där kollas inte betoningen, och det står sist i rapporten. Lägg då in det för hand, t.ex. `"Karottennase": {"ipa": ["kaˈʁɔtn̩ˌnaːzə"], "ljud": ""}`. I sammansatta ord ligger tyngden nästan alltid på första ledets betonade stavelse. Säger ordboken fel sak om ett ord (fel uppslag): rätta raden, den skrivs inte över.
+
+## Svåra ord
+
+| Ord | Vad | Var |
+|---|---|---|
+| Leopard | ska vara le-o-PARD, låter ofta som LE-o-pard | 077, replik 03 och 45 |
+| zur Kuh | låter som *so cool* | 077, replik 12 |
+| Eimer | whisper hör *einmal* | 077, replik 42 |
+
+## Provat och bortvalt (2026-12-13)
+
+- **Gemini som lyssnare:** Flash godkände en svensk och en amerikansk röst som läste tyska, och Flash och Pro gav motsatta svar om samma *Leopard*. Den läser manuset mer än den lyssnar. Krediterna tog slut innan det blinda betoningsprovet hann köras, så det är inte avgjort.
+- **ElevenLabs Scribe** är också tal till text och gissar ord som whisper. Inte provat.
+- **Azure Pronunciation Assessment** finns för tyska och ger poäng per ljud, men kräver ett konto. Nästa steg om den här kollen missar för mycket.
+
+En tysktalande som lyssnar en gång på varje ny sorts avsnitt är fortfarande den säkraste kontrollen.
