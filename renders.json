@@ -1,5 +1,5 @@
 {
- "at": 1797203044,
+ "at": 1797203053,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -142,6 +142,11 @@
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797203043
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa --de",
+   "vad": "render",
+   "koad": 1797203053
   }
  ]
 }
