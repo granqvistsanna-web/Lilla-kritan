@@ -16002,8 +16002,8 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/062-de-1213-2301.mp4"
  },
  "063-de": {
-  "duration": 347.5,
-  "rendered": "2026-12-13 19:22",
+  "duration": 347.4,
+  "rendered": "2026-12-13 23:02 (Slutversionen. Publiceras direkt efter kontrollerna. Ingen tysktalande har lyssnat än.)",
   "file": "avsnitt/063-hosten-i-boken/film/avsnitt-063-de.mp4",
   "status": "granska",
   "name": "063 Herbst im Buch (tyska)",
@@ -16012,6 +16012,7 @@
     "label": "Miniatyr",
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/063-de-1213-1922-1.png"
    }
-  ]
+  ],
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/063-de-1213-2302.mp4"
  }
 }
