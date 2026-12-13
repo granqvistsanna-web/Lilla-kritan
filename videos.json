@@ -16090,5 +16090,13 @@
   "file": "produktion/youtube/pussel/pussel-mix-9b-pl.mp4",
   "status": "granska",
   "name": "Pussel 2 bondgården: fågelskrämman, ladan, traktorn (polska)"
+ },
+ "MIX-tiergeschichten-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-tiergeschichten-de-1214-0025.mp4",
+  "duration": 1569.9,
+  "rendered": "2026-12-14 00:26 (full kvalitet, 6 sagor + 5 Rate mal)",
+  "file": "produktion/youtube/mix/tiergeschichten-mix-de/tiergeschichten-mix-de.mp4",
+  "status": "granska",
+  "name": "Kleine Tiergeschichten (tysk mix)"
  }
 }
