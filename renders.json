@@ -1,5 +1,5 @@
 {
- "at": 1797187715,
+ "at": 1797187749,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -15,14 +15,6 @@
    "koad": 1797180295,
    "start": 1797180580,
    "slut": 1797185614,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/075-leoparden-matar-djuren-i-boken",
-   "vad": "sätter ihop",
-   "koad": 1797181483,
-   "start": 1797184535,
-   "slut": 1797185113,
    "kod": 0
   },
   {
@@ -61,7 +53,9 @@
    "text": "avsnitt/057-katten-tvattar-handerna/film/avsnitt-057-de.mp4",
    "vad": "render",
    "koad": 1797183553,
-   "start": 1797187313
+   "start": 1797187313,
+   "slut": 1797187749,
+   "kod": 0
   },
   {
    "text": "avsnitt/069-raven-och-applena-i-boken",
