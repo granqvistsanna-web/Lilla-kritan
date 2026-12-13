@@ -1,5 +1,5 @@
 {
- "at": 1797193091,
+ "at": 1797193093,
  "jobb": [
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
@@ -126,6 +126,17 @@
    "start": 1797192994,
    "slut": 1797193091,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
+   "vad": "kort bit",
+   "koad": 1797193091,
+   "start": 1797193091
+  },
+  {
+   "text": "avsnitt/083-taget-gar/scener/spar",
+   "vad": "kort bit",
+   "koad": 1797193091
   }
  ]
 }
