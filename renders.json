@@ -1,5 +1,5 @@
 {
- "at": 1797185115,
+ "at": 1797185558,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro-en --de",
@@ -58,14 +58,6 @@
    "koad": 1797181362,
    "start": 1797182865,
    "slut": 1797183211,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/frukost/mjolk/mjolk-liggande.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1797181454,
-   "start": 1797181454,
-   "slut": 1797181460,
    "kod": 0
   },
   {
@@ -176,7 +168,9 @@
    "text": "avsnitt/068-musen-och-moroten-i-boken",
    "vad": "render",
    "koad": 1797185068,
-   "start": 1797185114
+   "start": 1797185114,
+   "slut": 1797185558,
+   "kod": 0
   }
  ]
 }
