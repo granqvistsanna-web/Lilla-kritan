@@ -21523,9 +21523,10 @@
   "sec": 194,
   "tags": [],
   "note": "lower background sounds",
-  "fixed": false,
+  "fixed": true,
   "at": 1797175150076,
-  "render": "2026-12-13 16:14 (Förhandsvisning 2, låg upplösning i rörelsen. Alla 16 punkter rättade: två fåglar, talgboll, kannan, närbilder, nya leopardljud och repliker)"
+  "render": "2026-12-13 16:14 (Förhandsvisning 2, låg upplösning i rörelsen. Alla 16 punkter rättade: två fåglar, talgboll, kannan, närbilder, nya leopardljud och repliker)",
+  "fixedAt": 1797175893201
  },
  "0iv7mh8qodmxlzoupl": {
   "ep": "080",
@@ -21533,8 +21534,9 @@
   "sec": 202,
   "tags": [],
   "note": "fade out sound syrsor",
-  "fixed": false,
+  "fixed": true,
   "at": 1797175163001,
-  "render": "2026-12-13 16:14 (Förhandsvisning 2, låg upplösning i rörelsen. Alla 16 punkter rättade: två fåglar, talgboll, kannan, närbilder, nya leopardljud och repliker)"
+  "render": "2026-12-13 16:14 (Förhandsvisning 2, låg upplösning i rörelsen. Alla 16 punkter rättade: två fåglar, talgboll, kannan, närbilder, nya leopardljud och repliker)",
+  "fixedAt": 1797175893201
  }
 }
