@@ -15059,5 +15059,13 @@
   "file": "produktion/youtube/shorts/gissa/arstider/blomma/blomma-staende-de.mp4",
   "status": "granska",
   "name": "Rate mal: Eine Blume (tyska)"
+ },
+ "gissa-glass-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-glass-de-1213-1309.mp4",
+  "duration": 24.6,
+  "rendered": "2026-12-13 13:09",
+  "file": "produktion/youtube/shorts/gissa/arstider/glass/glass-staende-de.mp4",
+  "status": "granska",
+  "name": "Rate mal: Ein Eis (tyska)"
  }
 }
