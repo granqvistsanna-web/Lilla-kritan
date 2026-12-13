@@ -1,5 +1,5 @@
 {
- "at": 1797185571,
+ "at": 1797185615,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro-en --de",
@@ -26,7 +26,9 @@
    "text": "produktion/three-rum/render.mjs --de",
    "vad": "sätter ihop",
    "koad": 1797180295,
-   "start": 1797180580
+   "start": 1797180580,
+   "slut": 1797185614,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/frukost/prov-ton-mjolk-in",
@@ -58,14 +60,6 @@
    "koad": 1797181362,
    "start": 1797182865,
    "slut": 1797183211,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/frukost/agg/agg-liggande.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1797181460,
-   "start": 1797181460,
-   "slut": 1797181465,
    "kod": 0
   },
   {
