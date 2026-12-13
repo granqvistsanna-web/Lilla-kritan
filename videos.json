@@ -15437,5 +15437,13 @@
   "file": "produktion/youtube/shorts/gissa/mat/pizza/pizza-liggande.mp4",
   "status": "granska",
   "name": "Gissa Pizza 16:9"
+ },
+ "069": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/069-1213-1523.mp4",
+  "duration": 248.2,
+  "rendered": "2026-12-13 15:23 (Förhandsvisning runda 2 från 1 dec, låg upplösning i rörelsen. Ska med i Mix 9)",
+  "file": "avsnitt/069-raven-och-applena-i-boken/film/forhandsvisning-069.mp4",
+  "status": "granska",
+  "name": "069 Räven och äpplena i boken"
  }
 }
