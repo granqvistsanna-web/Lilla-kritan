@@ -1,5 +1,5 @@
 {
- "at": 1797182862,
+ "at": 1797182865,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro-en --de",
@@ -89,7 +89,8 @@
   {
    "text": "r5.sh --de",
    "vad": "sätter ihop",
-   "koad": 1797181362
+   "koad": 1797181362,
+   "start": 1797182865
   },
   {
    "text": "produktion/youtube/shorts/gissa/frukost/mjolk/mjolk-liggande.mp4",
