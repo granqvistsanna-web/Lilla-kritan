@@ -17,6 +17,7 @@ Berättelsen är Sannas egen (2026-12-13): leoparden vattnar morötterna, fågel
 | 6b | ✅ förhandsvisning 1 (4:13) godkänd av Sanna 2026-12-13 (*"Approve, render final"*), slutrendering i molnet. Rättat efter egen genomgång: fågeln äter vidare på rad 13, månen hel, moroten bärs under ansiktet | [`film/forhandsvisning-080-6b.mp4`](film/forhandsvisning-080-6b.mp4) |
 | 6c | 🔶 förhandsvisning 2 efter Sannas 16 synpunkter på förhandsvisning 1 (2026-12-13): två fåglar med färg, talgboll, kannan, närbilder, nya leopardljud, tretton nya repliker. Väntar på Sanna | [`film/forhandsvisning-080-6c.mp4`](film/forhandsvisning-080-6c.mp4) |
 | 6e | 🔶 förhandsvisning 4 efter Sannas fyra synpunkter på förhandsvisning 3 (2026-12-13): leopardljud 0:31, andra *"Vattna, vattna!"* borta, fåglarna byter plats och pickar mer. Låg upplösning, väntar på Sanna | [`film/forhandsvisning-080-6e.mp4`](film/forhandsvisning-080-6e.mp4) |
+| 6f | 🔶 förhandsvisning 5 efter Sannas två synpunkter på förhandsvisning 4 (2026-12-13): sakerna i kärran lyfts fram och får namn (tre nya repliker ur tagning 5, krattan med pinnarna uppåt i kärran), fåglarna 15 % mindre i hela filmen. Låg upplösning, väntar på Sanna | [`film/forhandsvisning-080-6f.mp4`](film/forhandsvisning-080-6f.mp4) |
 
 ## Kort
 
@@ -76,7 +77,7 @@ Omskrivet efter feedback 1 (2026-12-13), samma rader som `storyboard/rader.mjs`.
 | 01 | Den stängda turkosa boken med fågelskrämman i siluett på pärmen | En bok! | `glimt-1` |
 | 02 | Pärmen slås upp, korten fälls upp: ladugården, kärran, odlingen, skylten, trädet | Titta, ett stort fält! | `prassel-tyg-1`, `pop-1` |
 | 03 | Leoparden går sakta in från vänster **först**, stannar och vinkar | Hej, leoparden! Hej, hej! | `tass-1` × 2, `tass-2`, `tass-3`, `tass-4`, `tass-5`, `tass-6`, `spinn-gullig-2` |
-| 04 | Kameran glider in mot kärran. Spaden, krattan och kannan glimtar en i taget | Leoparden har en skottkärra full med saker. | `glimt-1` × 3 |
+| 04 | Kameran glider in mot kärran. Klipp till närbild: spaden, krattan och kannan lyfts upp ur kärran och blir större, en i taget, medan Malin säger vad de heter | Leoparden har en skottkärra full med saker. … En spade … *(04b)* en kratta … *(04c)* och en vattenkanna! *(04d)* | `glimt-1` × 3 |
 | 05 | Skylten med moroten på. **Gisspaus 3 s** | Titta på skylten! Vad växer här? | – |
 | 06 | Kameran glider från skylten till de fem blasttofsarna, de vajar till | Morötter! Här växer morötter. | `prassel-gras-1` |
 | 07 | *Pausen:* leoparden nickar och svarar glatt | Ska du vattna morötterna, leoparden? | `leo-glad` |
@@ -145,7 +146,7 @@ Omskrivet efter feedback 1 (2026-12-13), samma rader som `storyboard/rader.mjs`.
 
 ## Malins repliker
 
-43 repliker (tretton omtagna i tagning 4 efter feedback 1) i [`rost.txt`](rost.txt), **Eleven v4** (`eleven_v4`, sv), stability 0,5, similarity 0,75, en tagning. 32 används två gånger.
+46 repliker (tretton omtagna i tagning 4 efter feedback 1, 04b–04d ur tagning 5 efter feedback 4) i [`rost.txt`](rost.txt), **Eleven v4** (`eleven_v4`, sv), stability 0,5, similarity 0,75, en tagning. 32 används två gånger.
 
 ## Nya saker (grind 2)
 

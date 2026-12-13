@@ -67,7 +67,8 @@ const TRADT = spegla(await lad(P + 'trad-gren.png')), TRAD = K(TRADT, 0.74, TX, 
 const PASE = kort(await pase(), PASH, PASPOS[0], PASPOS[1], { flik: false, y: SIDA + PASPOS[2] });
 const KARRA = K(await lad(RQ + 'skottkarra/cut/skottkarra.png'), KARRH, KX, KZ);
 const VERKTYG = [['spade/cut/spade', 0.17, -0.09, 0.11, 0.2], ['kratta/cut/kratta', 0.2, -0.035, 0.1, -0.1], ['vattenkanna/cut/vattenkanna', 0.095, 0.05, 0.125, 0]];
-const SAKER = []; for (const [i, [n, h, dx, dy, r]] of VERKTYG.entries()) { const k = kort(await lad(`${RQ}${n}.png`), h, KX + dx, KZ - 0.008 - 0.004 * (2 - i), { flik: false, y: SIDA + dy }); k.m.rotation.z = r; SAKER.push(k); }
+const uppned = t => { const i = t.image, c = duk(i.width, i.height), q = c.getContext('2d'); q.translate(i.width, i.height); q.rotate(Math.PI); q.drawImage(i, 0, 0); return tex(c); };   // krattan med pinnarna uppåt, annars syns bara skaftet (Sanna 2026-12-13, 0:15)
+const SAKER = []; for (const [i, [n, h, dx, dy, r]] of VERKTYG.entries()) { const b = await lad(`${RQ}${n}.png`), k = kort(i === 1 ? uppned(b) : b, h, KX + dx, KZ - 0.008 - 0.004 * (2 - i), { flik: false, y: SIDA + dy }); k.m.rotation.z = r; SAKER.push(k); }
 
 
 // blasten med små hack (fågeln har nafsat)
@@ -87,6 +88,7 @@ const karran = x => { const d = x - KX; KARRA.m.position.x = x; if (KARRA.flik) 
 const VY = {
   hel: () => [v3(0.08, 0.5, 2.0), v3(0.08, 0.4, 0), 33],
   karra: () => [v3(KX + 0.02, 0.34, 0.98), v3(KX + 0.02, 0.2, KZ), 28],
+  sakerna: () => [v3(KX - 0.03, 0.41, 1.0), v3(KX - 0.03, 0.313, KZ), 28],
   skylt: () => [v3(X0 + 0.42, 0.3, 0.75), v3(X0 + 0.42, 0.16, MZ), 26],
   rad: () => [v3(X0 + 0.04, 0.36, 1.05), v3(X0 + 0.04, 0.15, MZ), 34],
   raden: () => [v3(MX[2], 0.26, 0.72), v3(MX[2], 0.115, MZ), 27],

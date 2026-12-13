@@ -65,9 +65,9 @@ function kannanBars(t, l, r) { const g = t - KANT[0], u = mjuk((g - 0.1) / 0.45)
   KANNA.position.copy(a.lerp(v3(r.x, r.y, KANHEM.z), c)); KANNA.position.z = lerp(KANHEM.z, z1, mjuk((c - 0.8) / 0.2)); KANNA.position.y -= 0.015 * Math.sin(PI * c); }
 const STRIL = v3((366 - 144) * KS, (36 - 84) * KS, 0);
 
-// ---- fåglarna, en blå och en röd (Sanna 2026-12-13, 1:25): kroppen är urklippet, vinge, näbb och ben i kod; origo i fötterna (459, 678) ----
-const FB = { x: -150, y: -330, w: 1100, h: 1050 }, FS = 5600, FPX = [880, 840];
-const GP = [...GREN], GP2 = [...GREN2], UTE = [1.5, 0.1, 0.5], J12 = [MX[3] + 0.02, MZ + 0.045, 0.012], J13 = [MX[2] + 0.075, MZ + 0.045, 0.012], J16 = [MX[1] + 0.075, MZ + 0.045, 0.012], R13 = [MX[3] + 0.085, MZ + 0.05, 0.012];
+// ---- fåglarna, en blå och en röd (Sanna 2026-12-13, 1:25): kroppen är urklippet, vinge, näbb och ben i kod; origo i fötterna (459, 678); FS = px per enhet, 15 % mindre än först (Sanna 2026-12-13, 2:46) ----
+const FB = { x: -150, y: -330, w: 1100, h: 1050 }, FS = 6600, FPX = [880, 840];
+const GP = [...GREN], GP2 = [...GREN2], UTE = [1.5, 0.1, 0.5], J12 = [MX[3] + 0.02, MZ + 0.045, 0.012], J13 = [MX[2] + 0.064, MZ + 0.045, 0.012], J16 = [MX[1] + 0.064, MZ + 0.045, 0.012], R13 = [MX[3] + 0.073, MZ + 0.05, 0.012];
 const BOLL = [PASPOS[0] - 0.043, PASPOS[1] + 0.012, PASPOS[2] + 0.04];   // den röda klänger på talgbollens vänstra sida
 const BOLL2 = [PASPOS[0] + 0.043, PASPOS[1] + 0.016, PASPOS[2] + 0.04], BLUT = b => b === BOLL ? 34 : b === BOLL2 ? -34 : 0;   // den blå på den högra (Sanna 2026-12-13, 2:49 "more motion, changing position and picking"), och lutningen där
 const UPPAT = (id, i = 0) => lj(id, /vingflax/, i) - 0.05, P_ = (id, i = 0) => lj(id, /^pick/, i), PIP = (id, i = 0) => lj(id, /^fagel-pip/, i);
@@ -159,7 +159,8 @@ function lvag(t) {   // [x, z, gång 0–1, riktning, stegfas]
 }
 const UTZ = 1.1, UTX = [1.7, 1.1, 0.5, 0];   // slutet framför boken (077)
 function utPos(t) { const e = t - STANG, i = UT_T.hopp.findLastIndex(a => e >= a), u = i < 0 ? 0 : k01((e - UT_T.hopp[i]) / 0.45); return [i < 0 ? UTX[0] : lerp(UTX[i], UTX[i + 1], mjuk(u)), i < 0 ? 0 : 0.06 * Math.sin(PI * u), UTZ]; }
-const POP = S('03') - 0.4, GOMD = [['05', '07'], ['11', '12'], ['16x', '16b'], ['16e', '16d'], ['18', '18b'], ['20', '22'], ['24', '27b'], ['30x', '31'], ['39', '41']].map(([a, b]) => [a, S(a), S(b)]);   // raderna där leoparden inte är i bild
+const SAKKLIPP = S('04') + RM.SAK[0] - 0.25;   // klippet till närbilden på sakerna i kärran
+const POP = S('03') - 0.4, GOMD = [['05', '07'], ['11', '12'], ['16x', '16b'], ['16e', '16d'], ['18', '18b'], ['20', '22'], ['24', '27b'], ['30x', '31'], ['39', '41']].map(([a, b]) => [a, S(a), S(b)]).concat([['04', SAKKLIPP, S('05')]]);   // raderna där leoparden inte är i bild
 const gomd = t => GOMD.some(([, a, b]) => t >= a && t < b) || (t > slut('28') + 0.05 && t < S('29') + 0.15);
 
 // ---- leoparden per rad ----
@@ -299,7 +300,8 @@ const karrLut = t => GR * (3 * bump(KSKJUT[0] - 0.1, KSKJUT[1] + 0.15, t, 0.2) +
 function karran(t) {
   const K = O.KARRA, x = karrX(t), e = FALL.e(K, t); K.m.visible = e > 0; vik(K, e); K.m.position.x = x; K.m.rotation.z = -karrLut(t); if (K.flik) { K.flik.visible = e > 0.6; K.flik.position.x = x + K.fdx; } K.m.updateMatrixWorld(true);
   O.SAKER.forEach((k, i) => { const syns = e > 0 && t < S('30') && !(i === 2 && t > KANT[0] && t < KANT[1]); k.m.visible = syns; if (!syns) return;
-    const g = [...(i === 2 ? [S('08') + RR['08'].ljud[0][1]] : []), lj('04', /glimt/, i)].reduce((m, a) => Math.max(m, Math.sin(PI * k01((t - a) / 0.45))), 0); paKort(k.m, K, k.dx0, k.dy0 + 0.012 * g, k.dz0, k.r0); });
+    const g = [...(i === 2 ? [S('08') + RR['08'].ljud[0][1]] : [])].reduce((m, a) => Math.max(m, Math.sin(PI * k01((t - a) / 0.45))), 0);
+    const a = S('04') + RM.SAK[i], u = t - a, f = bump(a, a + 1.9, t, 0.35); paKort(k.m, K, k.dx0, k.dy0 + 0.012 * g + [0.075, 0.03, 0.055][i] * f, k.dz0 + [0.011, 0.007, 0.003][i] * f, k.r0 * (1 - f) + GR * 5 * f * Math.sin(u * 5)); k.m.scale.setScalar(1 + 0.25 * f); });   // lyfts fram en i taget när Malin säger vad den heter
   O.LASS.forEach((k, i) => { const q = skordT(i), syns = t >= q.lagd; k.m.visible = syns; if (!syns) return; const d = t - q.lagd, st = 0.006 * Math.exp(-d * 8) * Math.cos(d * 22) + 0.022 * Math.sin(PI * k01((t - M('34') - TAL[i] + 0.04) / 0.34));
     k.m.scale.set(1, 1, 1); paKort(k.m, K, k.dx0, k.dy0 + st, k.dz0, k.r0); k.m.material.clippingPlanes[0].constant = t < STANG ? -SIDA - 0.135 : 9; });
 }
@@ -349,7 +351,7 @@ async function bildruta(t) {
   O.TRAD.m.rotation.z = 0; O.SKYLT.m.rotation.z = GR * 1.5 * bump(S('05') + 0.3, S('05') + 1.4, t, 0.2) * Math.sin(t * 9);
   jorden(t); morotter(t); karran(t); skramman(t);
   pasen(t);
-  for (const h of FAGLAR) { const F = fagelNu(h, t), m = h.m; m.visible = F.syns && !(t >= S('20') && t < S('22')) && t < STANG + SLUTET.parm[1]; if (!m.visible) continue;
+  for (const h of FAGLAR) { const F = fagelNu(h, t), m = h.m; m.visible = F.syns && !(t >= S('20') && t < S('22')) && (t < STANG || FALL.e(O.TRAD, t) > 0.5); if (!m.visible) continue;   // borta när trädet fälls, annars sticker den upp ur sidan
     await ritaFagel(h, { t, ...F }); const [x, z, y] = F.P; O.TRAD.m.updateMatrixWorld(true);
     if (F.pa) paKort(m, O.TRAD, x - O.TRAD.x0, SIDA + y - O.TRAD.y0, z - O.TRAD.z0, F.rot * GR); else { m.position.set(x, SIDA + y, z); m.rotation.set(0, 0, F.rot * GR); }
     if (F.vikt) { const p0 = m.position.clone(), B_ = F.vid; O.PASE.m.updateMatrixWorld(true); paKort(m, O.PASE, B_[0] - PASPOS[0], B_[2] - PASPOS[2], B_[1] - PASPOS[1]); m.position.lerpVectors(p0, m.position.clone(), F.vikt); m.rotation.set(0, 0, F.rot * GR + O.PASE.m.rotation.z * F.vikt); }
@@ -370,7 +372,7 @@ async function bildruta(t) {
   $('ov').innerHTML = ov;
   DOF.komp.render();
 }
-const iKarran = i => () => v3(O.SAKER[i].m.position.x + [0.02, -0.02, 0.02][i], O.SAKER[i].m.position.y + [0.12, 0.15, 0.06][i], KZ);
+const iKarran = i => () => v3(O.SAKER[i].m.position.x + [0.02, -0.02, 0.02][i], O.SAKER[i].m.position.y + [0.12, 0.17, 0.06][i], KZ);
 const GLIMTAR = [...[0, 1, 2].map(i => [lj('04', /glimt/, i), iKarran(i), 60]), [S('08') + RR['08'].ljud[0][1], iKarran(2), 70], [S('21') + 0.6, () => v3(SX, SIDA + 0.3, SZ), 150], [PASE_KLAR, () => v3(PASPOS[0], SIDA + PASPOS[2] + 0.06, PASPOS[1]), 110],
   [lj('33', /tindra/), () => v3(LASSX - 0.04, SIDA + 0.22, KZ), 120], [lj('39', /glimt/), () => v3(SX, SIDA + 0.36, SZ), 70]];
 
@@ -379,14 +381,15 @@ O.satt(PARM[1]); scen.updateMatrixWorld(true);
 // justerat mot storyboarden efter grind 6a:s första ark: helbilden trängre, så att bokens kanter och rummet inte syns (Bokkollen 1; öppningen och rad 38 behåller
 // den vida), leoparden hel bredvid kärran (04, 08, 33–34) i stället för halv i kanten
 const FALT = { falt: () => [v3(0.045, 0.46, 1.86), v3(0.045, 0.37, 0), 29.4], karra: () => [v3(-0.53, 0.36, 1.0), v3(-0.53, 0.205, KZ), 31], lass: () => [v3(LASSX + 0.13, 0.37, 1.0), v3(LASSX + 0.13, 0.215, KZ), 29], rad: () => [v3(X0 + 0.07, 0.36, 1.05), v3(X0 + 0.07, 0.15, MZ), 34] };
-const KAM = kamera(cam, { ...O.VY, ...FALT }, { fovGlid: true, lyft: () => 0, blur: n => /nara|ansikte|nafs|raden|stora|fagelpar|^bla|^rod|skylt|gren|pase/.test(n) ? 0.006 : /halv|karra|hamta|lass|leorad|skramma|tre$/.test(n) ? 0.005 : 0.003 }), { vy, glid } = KAM;
-const GLID = { '04': [0.1, 1.3], '06': [0, 1.2], '09': [0, 0.9], '10': [0, 1.1], '10b': [0, 1.1], '15b': [0, 1.0], '21': [0.9, 1.1], '25': [0, 0.8], '28b': [0.2, 1.8], '29': [0, 1.8], '32c1': [0, 0.6], '38': [0, 1.8] };
+const KAM = kamera(cam, { ...O.VY, ...FALT }, { fovGlid: true, lyft: () => 0, blur: n => /nara|ansikte|nafs|raden|stora|fagelpar|^bla|^rod|skylt|gren|pase/.test(n) ? 0.006 : /halv|karra|sakerna|hamta|lass|leorad|skramma|tre$/.test(n) ? 0.005 : 0.003 }), { vy, glid } = KAM;
+const GLID = { '06': [0, 1.2], '09': [0, 0.9], '10': [0, 1.1], '10b': [0, 1.1], '15b': [0, 1.0], '21': [0.9, 1.1], '25': [0, 0.8], '28b': [0.2, 1.8], '29': [0, 1.8], '32c1': [0, 0.6], '38': [0, 1.8] };
 let forra = '';
 for (const r of RAD) {
   const namn = r.st.vy === 'hel' && r.id !== '02' ? 'falt' : r.st.vy, g = r.st.leo?.[1] ?? 0, key = namn + (/halv|nara|ansikte/.test(namn) ? g : '');
   if (r.id === '01') { KAM.oppning(r.s, S('02') + 0.6, 'hel'); forra = 'hel'; continue; }
   if (r.id === '02') continue;
   if (r.id === '03') { glid(r.s, 1.2, 'falt', 0); glid(r.s + 2.2, 1.3, 'halv', g); forra = 'halv' + g; continue; }   // helbild medan leoparden går in, sedan närmare
+  if (r.id === '04') { glid(r.s + 0.1, 1.3, 'karra', 0); vy(SAKKLIPP, 'sakerna', 0); forra = 'sakerna'; continue; }   // kärran och leoparden, sedan sakerna nära
   if (r.id === '16a') { vy(r.s, 'bla', 0); glid(M('16a') + 0.95, 0.6, 'rod', 0); forra = 'rod'; continue; }   // den blå, sedan den röda
   if (r.id === '42') {   // 077:s slut: pärmen slår igen, kameran sänks till bordet framför boken, leoparden skuttar in och vinkar, kritirisen
     KAM.stangning(r.s); const V = KAM.VYER, f = V.at(-1), P = [0, 0, UTZ], mal = v3(0, 0.19, UTZ), L1_ = lage(v3(0, 0.245, UTZ + 0.95), mal, P), [p0, m0] = fran3(f.till, KAM.platser[f.mot]);

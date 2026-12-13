@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 080 Leoparden odlar morötter i boken
 
-Kanal: **lilla kritan**. Fil: `film/avsnitt-080.mp4` (4:27). Undertexter: `film/avsnitt-080.sv.srt`. Miniatyr: `thumbnail/miniatyr-bok.png` (godkänd 2026-12-13). Inte uppladdad än. Ställ in **Ja, det är gjort för barn**.
+Kanal: **lilla kritan**. Fil: `film/avsnitt-080.mp4` (4:32). Undertexter: `film/avsnitt-080.sv.srt`. Miniatyr: `thumbnail/miniatyr-bok.png` (godkänd 2026-12-13). Inte uppladdad än. Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång, berättad i den uppfällbara boken (Kritans bok, leopardens fjärde dag på bondgården efter 075, 076 och 077): Malin berättar, leoparden och fåglarna svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
@@ -24,23 +24,23 @@ Boken öppnas, och där är ett stort fält! Leoparden har en skottkärra full m
 En bilderbok i vaxkrita för de minsta, ungefär 1–3 år. Berättaren pratar med leoparden, och leoparden svarar med glada små ljud. Gissa med: vad växer i jorden? Vad ska leoparden vattna med? Vad ritar kritan? Räkna morötterna till fem, säg tack till kritan och vinka hej då.
 
 0:00 En bok! Titta, ett stort fält
-0:18 Vad växer här? Morötter!
-0:28 Vad ska leoparden vattna med?
-0:44 Vattna, vattna!
-0:57 Oj, här kommer en blå fågel!
-1:10 Nej, nej, fågeln! Bort, bort!
-1:19 Nu är det två fåglar, en blå och en röd
-1:43 Varje gång leoparden vänder sig om
-2:02 Kritan ritar något med en stor hatt
-2:14 Tack, kritan! Nu håller fåglarna sig borta
-2:26 Fåglarna är hungriga – kritan ritar i trädet
-2:38 En talgboll med frön till fåglarna
-2:51 God natt, leoparden!
-3:03 Nästa dag – vad morötterna har växt!
-3:16 Dags att skörda: upp med moroten!
-3:34 Vi räknar morötterna till fem
-3:49 Ska du köra hem morötterna?
-3:59 Hej då, leoparden!
+0:23 Vad växer här? Morötter!
+0:33 Vad ska leoparden vattna med?
+0:49 Vattna, vattna!
+1:02 Oj, här kommer en blå fågel!
+1:15 Nej, nej, fågeln! Bort, bort!
+1:24 Nu är det två fåglar, en blå och en röd
+1:48 Varje gång leoparden vänder sig om
+2:07 Kritan ritar något med en stor hatt
+2:19 Tack, kritan! Nu håller fåglarna sig borta
+2:31 Fåglarna är hungriga – kritan ritar i trädet
+2:43 En talgboll med frön till fåglarna
+2:56 God natt, leoparden!
+3:08 Nästa dag – vad morötterna har växt!
+3:21 Dags att skörda: upp med moroten!
+3:39 Vi räknar morötterna till fem
+3:54 Ska du köra hem morötterna?
+4:04 Hej då, leoparden!
 
 Lilla Kritan är tecknade sånger och berättelser i vaxkrita för små barn: en sak i taget och mycket upprepning.
 

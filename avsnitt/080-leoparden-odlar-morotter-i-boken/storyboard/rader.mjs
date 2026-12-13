@@ -14,6 +14,9 @@ export const ROST = [
   ['02-ett-stort-falt', 2.10, 'Titta, ett stort fält!'],
   ['03-hej-leoparden', 1.83, 'Hej, leoparden! Hej, hej!'],
   ['04-full-skottkarra', 2.86, 'Leoparden har en skottkärra full med saker.'],
+  ['04b-en-spade', 1.18, 'En spade …'],
+  ['04c-en-kratta', 1.17, 'en kratta …'],
+  ['04d-en-vattenkanna', 1.45, 'och en vattenkanna!'],
   ['05-vad-vaxer-har', 2.21, 'Titta på skylten! Vad växer här?'],
   ['06-morotter', 2.60, 'Morötter! Här växer morötter.'],
   ['07-ska-du-vattna', 2.17, 'Ska du vattna morötterna, leoparden?'],
@@ -65,6 +68,8 @@ const DRA = i => leo('morot', MX[i] - 0.17, 0.3);
 const S = 'spinn-gullig/spinn-gullig-', LEO = (n, s, v = 0.7) => ['leo/leo-' + n, s, v], TASS = (...t) => t.map((s, i) => [`tass/tass-${i % 6 + 1}`, s, 0.2]);
 // när orden i 32 (upp, ner) och talen i 34 sägs (whisper + tystnaderna i filen)
 export const ORD32 = { upp: 0.04, ner: 1.23 }, TAL = [1.12, 1.69, 2.32, 2.87, 3.42];
+// rad 04: när spaden, krattan och kannan lyfts fram, s in i raden (Sanna 2026-12-13, 0:15)
+export const SAK = [3.6, 5.6, 7.6];
 const PICK = (s, v = 0.45) => ['pick/pick-1', s, v];
 export const RADER = [
   { id: '01', d: 2.0, plats: 'Skrivbordet, helbild', malin: [M('01', 0.5)], ljud: [['glimt/glimt-1', 0.1, 0.4]], ljudtext: 'glimt, musik E',
@@ -73,8 +78,8 @@ export const RADER = [
     bild: 'Pärmen slås upp, korten fälls upp: ladugården, kärran, odlingen, skylten, trädet', s: { vy: 'hel', parm: 1, kort: 1 } },
   { id: '03', d: 3.3 + L('03') + 1.5, plats: 'Leoparden kommer in, sedan halvbild', malin: [M('03', 3.3)], ljud: [...TASS(0.4, 0.8, 1.2, 1.6, 2.0, 2.4, 2.8), [S + '2', 3.3 + L('03') + 0.1, 0.8]], ljudtext: 'tass, spinn-gullig-2',
     bild: 'Leoparden går sakta in från vänster **först**, stannar och vinkar', s: { vy: 'hel', leo: leo('hej') } },
-  { id: '04', d: 0.4 + L('04') + 1.9, plats: 'Skottkärran', malin: [M('04', 0.4)], ljud: [0, 0.5, 1.0].map(o => ['glimt/glimt-1', 0.4 + L('04') + 0.1 + o, 0.4]), ljudtext: 'glimt × 3',
-    bild: 'Kameran glider in mot kärran. Spaden, krattan och kannan glimtar en i taget', s: { vy: 'karra', leo: leo('star') } },
+  { id: '04', d: SAK[2] + 2.5, plats: 'Skottkärran, sedan sakerna i närbild', malin: [M('04', 0.4), ...['04b', '04c', '04d'].map((n, i) => M(n, SAK[i] + 0.4))], ljud: SAK.map(a => ['glimt/glimt-1', a + 0.15, 0.4]), ljudtext: 'glimt × 3',
+    bild: 'Kameran glider in mot kärran. Klipp till närbild: spaden, krattan och kannan lyfts upp ur kärran och blir större, en i taget, när Malin säger vad de heter', s: { vy: 'karra', leo: leo('star') } },
   { id: '05', d: 0.4 + L('05') + GISS, plats: 'Skylten, närbild', malin: [M('05', 0.4)], ljudtext: '–', bild: 'Skylten med moroten på. **Gisspaus 3 s**', s: { vy: 'skylt', leo: null } },
   { id: '06', d: 0.5 + L('06') + GLES, plats: 'Raden', malin: [M('06', 0.5)], ljud: [['prassel-gras/prassel-gras-1', 0.2, 0.4]], ljudtext: 'prassel-gras', bild: 'Kameran glider från skylten till de fem blasttofsarna, de vajar till', s: { vy: 'rad' } },
   { id: '07', d: 0.4 + L('07') + 2.0, plats: 'Leoparden, halvbild', malin: [M('07', 0.4)], ljud: [LEO('glad', 0.4 + L('07') + 0.15, 0.7)], ljudtext: 'leo-glad', bild: '*Pausen:* leoparden nickar och svarar glatt', s: { vy: 'halv', leo: leo('glad') } },

@@ -2,6 +2,9 @@
 02-ett-stort-falt  [happy] Titta, ett stort fält!
 03-hej-leoparden  [happy] Hej, leoparden! Hej, hej!
 04-full-skottkarra  [happy] Leoparden har en skottkärra full med saker.
+04b-en-spade  [happy] En spade …
+04c-en-kratta  [happy] en kratta …
+04d-en-vattenkanna  [happy] och en vattenkanna!
 05-vad-vaxer-har  [curious] Titta på skylten! Vad växer här?
 06-morotter  [happy] Morötter! Här växer morötter.
 07-ska-du-vattna  [curious] Ska du vattna morötterna, leoparden?
