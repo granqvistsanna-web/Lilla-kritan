@@ -1,5 +1,5 @@
 {
- "at": 1797180910,
+ "at": 1797180916,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -52,14 +52,6 @@
    "koad": 1797178680,
    "start": 1797179778,
    "slut": 1797179792,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1797179105,
-   "start": 1797179105,
-   "slut": 1797179395,
    "kod": 0
   },
   {
@@ -156,7 +148,9 @@
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "förhandsvisning",
    "koad": 1797180841,
-   "start": 1797180901
+   "start": 1797180901,
+   "slut": 1797180916,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/arstider/fagel/fagel-staende.mp4",
