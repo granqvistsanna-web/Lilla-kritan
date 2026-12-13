@@ -15475,5 +15475,13 @@
   "file": "avsnitt/054-lammet-badar/film/avsnitt-054-de.mp4",
   "status": "granska",
   "name": "Das Lamm badet (tyska)"
+ },
+ "055-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/055-de-1213-1546.mp4",
+  "duration": 243.2,
+  "rendered": "2026-12-13 15:46 (Snabb förhandsvisning (låg upplösning): hela filmen på tyska med Mama, tyskt intro (Kleine Tiergeschichten!) och djurens Hallo och Tschüss. Räkningen är långsam med flit, ett tal per borstdrag.)",
+  "file": "avsnitt/055-raven-borstar-tanderna/film/avsnitt-055-de.mp4",
+  "status": "granska",
+  "name": "Der Fuchs putzt sich die Zähne (tyska)"
  }
 }
