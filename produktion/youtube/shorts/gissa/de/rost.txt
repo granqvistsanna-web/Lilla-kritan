@@ -1,7 +1,7 @@
 roster/intro-1  [happy] Rate mal, was der Malstift malt!
 roster/intro-5  [happy] Hallo! Komm, wir raten mal!
 roster/hmm-1  [curious] Hmm.
-roster/hmm-3  [surprised] Oh! Schau mal!
+roster/hmm-3  [surprised] Oh! Wie spannend!
 roster/hmm-4  [curious] Hm, mal überlegen.
 roster/vad-blir-det-1  [curious] Was wird das wohl?
 roster/hej-da-1  [warm] Tschüss!

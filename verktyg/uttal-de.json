@@ -1,4 +1,10 @@
 {
+"Ab": {
+"ipa": [
+"ap"
+],
+"ljud": "De-ab.ogg"
+},
 "Ach": {
 "ipa": [
 "ax",
@@ -12,11 +18,36 @@
 ],
 "ljud": "De-alle.ogg"
 },
+"Alles": {
+"ipa": [
+"ˈaləs"
+],
+"ljud": "De-alles.ogg"
+},
+"Am": {
+"ipa": [
+"aːˈʔɛm",
+"am"
+],
+"ljud": "De-am.OGG‎"
+},
 "Arme": {
 "ipa": [
 "ˈaʁmə"
 ],
 "ljud": "De-arme.ogg"
+},
+"Au": {
+"ipa": [
+"aʊ̯"
+],
+"ljud": "De-au.ogg"
+},
+"Auch": {
+"ipa": [
+"aʊ̯x"
+],
+"ljud": "De-auch.ogg"
 },
 "Auf": {
 "ipa": [
@@ -36,11 +67,33 @@
 ],
 "ljud": "De-Auto.ogg"
 },
+"Badeente": {
+"ipa": [],
+"ljud": ""
+},
+"Baden": {
+"ipa": [
+"ˈbaːdn̩"
+],
+"ljud": "De-baden.ogg"
+},
 "Ball": {
 "ipa": [
 "bal"
 ],
 "ljud": "De-ball.ogg"
+},
+"Bart": {
+"ipa": [
+"baːɐ̯t"
+],
+"ljud": "De-Bart.ogg"
+},
+"Bauch": {
+"ipa": [
+"baʊ̯x"
+],
+"ljud": "De-bauch.ogg"
 },
 "Bauen": {
 "ipa": [
@@ -54,17 +107,35 @@
 ],
 "ljud": "De-baum.ogg"
 },
+"Becher": {
+"ipa": [
+"ˈbɛçɐ"
+],
+"ljud": "De-becher.ogg"
+},
 "Biene": {
 "ipa": [
 "ˈbiːnə"
 ],
 "ljud": "De-Biene.ogg"
 },
+"Bild": {
+"ipa": [
+"bɪlt"
+],
+"ljud": "De-bild.ogg"
+},
 "Bis": {
 "ipa": [
 "bɪs"
 ],
 "ljud": "De-bis.ogg"
+},
+"Bist": {
+"ipa": [
+"bɪst"
+],
+"ljud": "De-bist.ogg"
 },
 "Bitte": {
 "ipa": [
@@ -77,6 +148,18 @@
 "blat"
 ],
 "ljud": "De-blatt.ogg"
+},
+"Blaubeeren": {
+"ipa": [
+"ˈblaʊ̯ˌbeːʁən"
+],
+"ljud": "De-Blaubeeren.ogg"
+},
+"Blaue": {
+"ipa": [
+"ˈblaʊ̯ə"
+],
+"ljud": "De-blaue.ogg"
 },
 "Blume": {
 "ipa": [
@@ -113,6 +196,18 @@
 "bʊs"
 ],
 "ljud": "De-Bus.ogg"
+},
+"Bürste": {
+"ipa": [
+"ˈbʏʁstə"
+],
+"ljud": "De-bürste.ogg"
+},
+"Bürsten": {
+"ipa": [
+"ˈbʏʁstn̩"
+],
+"ljud": "De-bürsten.ogg"
 },
 "Da": {
 "ipa": [
@@ -238,6 +333,12 @@
 ],
 "ljud": "De-er.ogg"
 },
+"Erst": {
+"ipa": [
+"eːɐ̯st"
+],
+"ljud": "De-erst.ogg"
+},
 "Es": {
 "ipa": [
 "ɛs"
@@ -255,6 +356,14 @@
 "ˈfaːɐ̯ˌʁaːt"
 ],
 "ljud": "De-Fahrrad.ogg"
+},
+"Farbe": {
+"ipa": [
+"ˈfaʁbə",
+"ˈfaːʶbə",
+"ˈfaːɐ̯bə"
+],
+"ljud": "De-Farbe.ogg"
 },
 "Feuerwehrauto": {
 "ipa": [
@@ -286,17 +395,41 @@
 ],
 "ljud": "De-Frühlingstag.ogg"
 },
+"Fuchs": {
+"ipa": [
+"fʊks"
+],
+"ljud": "De-fuchs.ogg"
+},
 "Futter": {
 "ipa": [
 "ˈfʊtɐ"
 ],
 "ljud": "De-futter.ogg"
 },
+"Füße": {
+"ipa": [
+"ˈfyːsə"
+],
+"ljud": "De-Füße.ogg"
+},
 "Ganz": {
 "ipa": [
 "ɡant͡s"
 ],
 "ljud": "De-ganz.ogg"
+},
+"Gehst": {
+"ipa": [
+"ɡeːst"
+],
+"ljud": "LL-Q188 (deu)-Sebastian Wallroth-gehst.wav"
+},
+"Gelbe": {
+"ipa": [
+"ˈɡɛlbə"
+],
+"ljud": "De-gelbe.ogg"
 },
 "Genau": {
 "ipa": [
@@ -328,12 +461,43 @@
 ],
 "ljud": "De-groß.ogg"
 },
+"Grüne": {
+"ipa": [
+"ˈɡʁyːnə"
+],
+"ljud": "De-grüne.ogg"
+},
+"Gut": {
+"ipa": [
+"ɡuːt"
+],
+"ljud": "De-gut.ogg"
+},
+"Haha": {
+"ipa": [
+"haˈhaː",
+"haˈha"
+],
+"ljud": "De-haha.ogg"
+},
 "Hallo": {
 "ipa": [
 "haˈloː",
 "ˈhalo"
 ],
 "ljud": "De-hallo.ogg"
+},
+"Hals": {
+"ipa": [
+"hals"
+],
+"ljud": "De-hals.ogg"
+},
+"Handtuch": {
+"ipa": [
+"ˈhantˌtuːx"
+],
+"ljud": "De-Handtuch.ogg"
 },
 "Hase": {
 "ipa": [
@@ -347,6 +511,12 @@
 ],
 "ljud": "LL-Q188 (deu)-Poslovitch-hast.wav"
 },
+"Hat": {
+"ipa": [
+"hat"
+],
+"ljud": "De-hat.ogg"
+},
 "Heu": {
 "ipa": [
 "hɔɪ̯"
@@ -359,11 +529,29 @@
 ],
 "ljud": "De-hier.ogg"
 },
+"Hilfst": {
+"ipa": [
+"hɪlfst"
+],
+"ljud": "De-hilfst.ogg"
+},
 "Hin": {
 "ipa": [
 "hɪn"
 ],
 "ljud": "De-hin.ogg"
+},
+"Hinter": {
+"ipa": [
+"ˈhɪntɐ"
+],
+"ljud": "De-hinter.ogg"
+},
+"Hocker": {
+"ipa": [
+"ˈhɔkɐ"
+],
+"ljud": "De-Hocker.ogg"
 },
 "Hopp": {
 "ipa": [
@@ -400,6 +588,12 @@
 ],
 "ljud": "De-Hunger.ogg"
 },
+"Hut": {
+"ipa": [
+"huːt"
+],
+"ljud": "De-Hut.ogg"
+},
 "Hör": {
 "ipa": [
 "høːɐ̯"
@@ -425,6 +619,12 @@
 ],
 "ljud": "De-im.ogg"
 },
+"Immer": {
+"ipa": [
+"ˈɪmɐ"
+],
+"ljud": "De-immer.ogg"
+},
 "Ist": {
 "ipa": [
 "ɪst",
@@ -438,11 +638,23 @@
 ],
 "ljud": "CPIDL German - Ja.ogg"
 },
+"Jacke": {
+"ipa": [
+"ˈjakə"
+],
+"ljud": "De-Jacke.ogg"
+},
 "Jetzt": {
 "ipa": [
 "jɛt͡st"
 ],
 "ljud": "De-jetzt.ogg"
+},
+"Juhu": {
+"ipa": [
+"juˈhuː"
+],
+"ljud": "De-juhu.ogg"
 },
 "Karotte": {
 "ipa": [
@@ -472,6 +684,12 @@
 "ˈkat͡sn̩ˌbɛɪ̯bis"
 ],
 "ljud": "De-Katzenbabys.ogg"
+},
+"Kitzelt": {
+"ipa": [
+"ˈkɪt͡sl̩t"
+],
+"ljud": "De-kitzelt.ogg"
 },
 "Kleinen": {
 "ipa": [
@@ -503,11 +721,23 @@
 ],
 "ljud": "De-komm.ogg"
 },
+"Kommst": {
+"ipa": [
+"kɔmst"
+],
+"ljud": "De-kommst.ogg"
+},
 "Kopf": {
 "ipa": [
 "kɔp͡f"
 ],
 "ljud": "De-kopf.ogg"
+},
+"Korb": {
+"ipa": [
+"kɔʁp"
+],
+"ljud": "De-Korb.ogg"
 },
 "Kugel": {
 "ipa": [
@@ -532,6 +762,18 @@
 "ˈkœp͡fə"
 ],
 "ljud": "De-köpfe.ogg"
+},
+"Lamm": {
+"ipa": [
+"lam"
+],
+"ljud": "De-Lamm.ogg"
+},
+"Laune": {
+"ipa": [
+"ˈlaʊ̯nə"
+],
+"ljud": "De-Laune.ogg"
 },
 "Leckeres": {
 "ipa": [
@@ -601,15 +843,35 @@
 ],
 "ljud": "De-Milch.ogg"
 },
+"Mir": {
+"ipa": [
+"miːɐ̯"
+],
+"ljud": "De-mir.ogg"
+},
 "Mitraten": {
-"ipa": [],
+"ipa": [
+"ˈmɪtˌʁaːtn̩"
+],
 "ljud": ""
+},
+"Mund": {
+"ipa": [
+"mʊnt"
+],
+"ljud": "De-mund.ogg"
 },
 "Möchtest": {
 "ipa": [
 "ˈmœçtəst"
 ],
 "ljud": "LL-Q188 (deu)-Sebastian Wallroth-möchtest.wav"
+},
+"Mütze": {
+"ipa": [
+"ˈmʏt͡sə"
+],
+"ljud": "De-Mütze.ogg"
 },
 "Na": {
 "ipa": [
@@ -636,11 +898,35 @@
 ],
 "ljud": "De-nasse.ogg"
 },
+"Nein": {
+"ipa": [
+"naɪ̯n"
+],
+"ljud": "De-nein.ogg"
+},
 "Nest": {
 "ipa": [
 "nɛst"
 ],
 "ljud": "De-Nest.ogg"
+},
+"Noch": {
+"ipa": [
+"nɔx"
+],
+"ljud": "De-noch.ogg"
+},
+"Nur": {
+"ipa": [
+"nuːɐ̯"
+],
+"ljud": "De-nur fcm.ogg"
+},
+"Och": {
+"ipa": [
+"ɔx"
+],
+"ljud": ""
 },
 "Ohr": {
 "ipa": [
@@ -668,11 +954,42 @@
 ],
 "ljud": "De-Pferd.ogg"
 },
+"Pfote": {
+"ipa": [
+"ˈp͡foːtə"
+],
+"ljud": "De-Pfote.ogg"
+},
+"Pfoten": {
+"ipa": [
+"ˈp͡foːtn̩",
+"ˈfoːtn̩"
+],
+"ljud": "De-Pfoten.ogg"
+},
+"Pfotenabdrücke": {
+"ipa": [
+"ˈp͡foːtn̩ˌʔapdʁʏkə"
+],
+"ljud": "De-Pfotenabdrücke.ogg"
+},
 "Pfötchen": {
 "ipa": [
 "ˈp͡føːtçən"
 ],
 "ljud": "De-Pfötchen.ogg"
+},
+"Pinsel": {
+"ipa": [
+"ˈpɪnzl̩"
+],
+"ljud": "De-pinsel.ogg"
+},
+"Platsch": {
+"ipa": [
+"plat͡ʃ"
+],
+"ljud": "De-platsch.ogg"
 },
 "Plitsch": {
 "ipa": [],
@@ -690,17 +1007,39 @@
 ],
 "ljud": "De-prima.ogg"
 },
+"Putz": {
+"ipa": [
+"pʊt͡s"
+],
+"ljud": "De-putz.ogg"
+},
 "Rate": {
 "ipa": [
 "ˈʁaːtə"
 ],
 "ljud": "De-rate.ogg"
 },
+"Riesenzahnbürste": {
+"ipa": [],
+"ljud": ""
+},
 "Roll": {
 "ipa": [
 "ʁɔl"
 ],
 "ljud": ""
+},
+"Roter": {
+"ipa": [
+"ˈʁoːtɐ"
+],
+"ljud": "De-roter.ogg"
+},
+"Rubbel": {
+"ipa": [
+"ˈʁʊbl̩"
+],
+"ljud": "De-rubbel.ogg"
 },
 "Rundes": {
 "ipa": [
@@ -714,6 +1053,12 @@
 ],
 "ljud": "De-rutsche.ogg"
 },
+"Sachen": {
+"ipa": [
+"ˈzaxn̩"
+],
+"ljud": "De-Sachen.ogg"
+},
 "Sand": {
 "ipa": [
 "zant"
@@ -725,6 +1070,12 @@
 "ˈzantˌkastn̩"
 ],
 "ljud": "De-Sandkasten.ogg"
+},
+"Saubere": {
+"ipa": [
+"ˈzaʊ̯bəʁə"
+],
+"ljud": "De-saubere.ogg"
 },
 "Schaf": {
 "ipa": [
@@ -755,6 +1106,12 @@
 "ˈʃaʊ̯kl̩"
 ],
 "ljud": "De-schaukel.ogg"
+},
+"Schaum": {
+"ipa": [
+"ʃaʊ̯m"
+],
+"ljud": "De-Schaum.ogg"
 },
 "Scheune": {
 "ipa": [
@@ -802,11 +1159,43 @@
 ],
 "ljud": "De-Schwein.ogg"
 },
+"Seife": {
+"ipa": [
+"ˈzaɪ̯fə"
+],
+"ljud": "De-seife.ogg"
+},
+"Seifenblasen": {
+"ipa": [
+"ˈzaɪ̯fn̩ˌblaːzn̩"
+],
+"ljud": "De-Seifenblasen.ogg"
+},
+"Siehst": {
+"ipa": [
+"ziːst"
+],
+"ljud": "LL-Q188 (deu)-Sebastian Wallroth-siehst.wav"
+},
 "So": {
 "ipa": [
 "zoː"
 ],
 "ljud": "De-so.ogg"
+},
+"Socke": {
+"ipa": [
+"ˈzɔkə"
+],
+"ljud": "De-socke.ogg"
+},
+"Socken": {
+"ipa": [
+"ˈzɔkn̩",
+"ˈzɔkŋ̩",
+"ˈsɔkən"
+],
+"ljud": "De-socken.ogg"
 },
 "Spaß": {
 "ipa": [
@@ -832,6 +1221,12 @@
 ],
 "ljud": "De-steine.ogg"
 },
+"Stiefel": {
+"ipa": [
+"ˈʃtiːfl̩"
+],
+"ljud": "De-stiefel.ogg"
+},
 "Stirnband": {
 "ipa": [
 "ˈʃtɪʁnˌbant"
@@ -843,6 +1238,12 @@
 "ˈʃtœkə"
 ],
 "ljud": "De-Stöcke.ogg"
+},
+"Toll": {
+"ipa": [
+"tɔl"
+],
+"ljud": "De-toll.ogg"
 },
 "Traktor": {
 "ipa": [
@@ -863,6 +1264,18 @@
 ],
 "ljud": "De-Tulpe.ogg"
 },
+"Tupf": {
+"ipa": [
+"tʊp͡f"
+],
+"ljud": "De-tupf.ogg"
+},
+"Tut": {
+"ipa": [
+"tuːt"
+],
+"ljud": "De-tut.ogg"
+},
 "Tür": {
 "ipa": [
 "tyːɐ̯"
@@ -881,11 +1294,23 @@
 ],
 "ljud": "De-und.ogg"
 },
+"Unter": {
+"ipa": [
+"ˈʊntɐ"
+],
+"ljud": "De-unter.ogg"
+},
 "Ups": {
 "ipa": [
 "ʊps"
 ],
 "ljud": "De-ups.ogg"
+},
+"Viel": {
+"ipa": [
+"fiːl"
+],
+"ljud": "De-viel.ogg"
 },
 "Vier": {
 "ipa": [
@@ -924,6 +1349,12 @@
 ],
 "ljud": "De-vögel.ogg"
 },
+"Wanne": {
+"ipa": [
+"ˈvanə"
+],
+"ljud": "De-Wanne.ogg"
+},
 "War": {
 "ipa": [
 "vaːɐ̯"
@@ -941,6 +1372,12 @@
 "vas"
 ],
 "ljud": "De-Was.OGG‎‎"
+},
+"Waschen": {
+"ipa": [
+"ˈvaʃn̩"
+],
+"ljud": "De-waschen.ogg"
 },
 "Wasser": {
 "ipa": [
@@ -965,6 +1402,12 @@
 "veːɐ̯"
 ],
 "ljud": "De-wer.ogg‎‎"
+},
+"Wie": {
+"ipa": [
+"viː"
+],
+"ljud": "De-wie.ogg"
 },
 "Wiese": {
 "ipa": [
@@ -1008,11 +1451,65 @@
 ],
 "ljud": "De-wo.ogg‎‎"
 },
+"Wolke": {
+"ipa": [
+"ˈvɔlkə"
+],
+"ljud": "De-Wolke.ogg"
+},
+"Wolle": {
+"ipa": [
+"ˈvɔlə"
+],
+"ljud": "De-wolle.ogg"
+},
+"Wollen": {
+"ipa": [
+"ˈvɔlən"
+],
+"ljud": "De-wollen.ogg"
+},
 "Wollt": {
 "ipa": [
 "vɔlt"
 ],
 "ljud": "De-wollt.ogg"
+},
+"Zahnbürste": {
+"ipa": [
+"ˈt͡saːnˌbʏʁstə"
+],
+"ljud": "De-Zahnbürste.ogg"
+},
+"Zahnbürsten": {
+"ipa": [
+"ˈt͡saːnˌbʏʁstn̩"
+],
+"ljud": "LL-Q188 (deu)-Sebastian Wallroth-Zahnbürsten.wav"
+},
+"Zahnpasta": {
+"ipa": [
+"ˈt͡saːnˌpasta"
+],
+"ljud": "De-Zahnpasta.ogg"
+},
+"Zebra": {
+"ipa": [
+"ˈt͡seːbʁa"
+],
+"ljud": "De-Zebra.ogg"
+},
+"Zeigst": {
+"ipa": [
+"t͡saɪ̯kst"
+],
+"ljud": "De-zeigst.ogg"
+},
+"Zu": {
+"ipa": [
+"t͡suː"
+],
+"ljud": "DE-zu.OGG‎"
 },
 "Zug": {
 "ipa": [
@@ -1026,6 +1523,12 @@
 "t͡svaɪ̯"
 ],
 "ljud": "De-zwei.ogg"
+},
+"Zähne": {
+"ipa": [
+"ˈt͡sɛːnə"
+],
+"ljud": "De-zähne.ogg"
 },
 "ab": {
 "ipa": [
@@ -1045,11 +1548,41 @@
 ],
 "ljud": "De-aber.ogg"
 },
+"abtrocknen": {
+"ipa": [
+"ˈapˌtʁɔknən"
+],
+"ljud": "De-abtrocknen.ogg"
+},
+"alle": {
+"ipa": [
+"ˈalə"
+],
+"ljud": "De-alle.ogg"
+},
+"an": {
+"ipa": [
+"an"
+],
+"ljud": "De-an.ogg"
+},
 "andere": {
 "ipa": [
 "ˈandəʁə"
 ],
 "ljud": "De-andere.ogg"
+},
+"anziehen": {
+"ipa": [
+"ˈanˌt͡siːən"
+],
+"ljud": "De-anziehen.ogg"
+},
+"armes": {
+"ipa": [
+"ˈaʁməs"
+],
+"ljud": "De-armes.ogg"
 },
 "auch": {
 "ipa": [
@@ -1074,6 +1607,12 @@
 "aʊ̯s"
 ],
 "ljud": "de-aus.ogg"
+},
+"baden": {
+"ipa": [
+"ˈbaːdn̩"
+],
+"ljud": "De-baden.ogg"
 },
 "bald": {
 "ipa": [
@@ -1105,11 +1644,23 @@
 ],
 "ljud": "De-bist.ogg"
 },
+"blaue": {
+"ipa": [
+"ˈblaʊ̯ə"
+],
+"ljud": "De-blaue.ogg"
+},
 "blauer": {
 "ipa": [
 "ˈblaʊ̯ɐ"
 ],
 "ljud": "De-blauer.ogg"
+},
+"blitzblank": {
+"ipa": [
+"ˌblɪt͡sˈblaŋk"
+],
+"ljud": "De-blitzblank.ogg"
 },
 "boing": {
 "ipa": [
@@ -1117,17 +1668,35 @@
 ],
 "ljud": "De-boing.ogg"
 },
+"brauchen": {
+"ipa": [
+"ˈbʁaʊ̯xn̩"
+],
+"ljud": "De-brauchen.ogg"
+},
 "buddelt": {
 "ipa": [
 "ˈbʊdl̩t"
 ],
 "ljud": "De-buddelt.ogg"
 },
+"bürsten": {
+"ipa": [
+"ˈbʏʁstn̩"
+],
+"ljud": "De-bürsten.ogg"
+},
 "da": {
 "ipa": [
 "daː"
 ],
 "ljud": "De-da.ogg"
+},
+"damit": {
+"ipa": [
+"daˈmɪt"
+],
+"ljud": "De-damit.ogg"
 },
 "daraus": {
 "ipa": [
@@ -1141,6 +1710,12 @@
 "das"
 ],
 "ljud": "De-das.ogg"
+},
+"dein": {
+"ipa": [
+"daɪ̯n"
+],
+"ljud": "De-dein.ogg"
 },
 "deinem": {
 "ipa": [
@@ -1192,11 +1767,23 @@
 ],
 "ljud": "De-dir.ogg"
 },
+"drauf": {
+"ipa": [
+"dʁaʊ̯f"
+],
+"ljud": "De-drauf.ogg"
+},
 "drei": {
 "ipa": [
 "dʁaɪ̯"
 ],
 "ljud": "De-drei.ogg"
+},
+"drin": {
+"ipa": [
+"dʁɪn"
+],
+"ljud": "De-drin.ogg"
 },
 "du": {
 "ipa": [
@@ -1224,6 +1811,18 @@
 ],
 "ljud": "De-einen.ogg"
 },
+"einmal": {
+"ipa": [
+"ˈaɪ̯nmaːl"
+],
+"ljud": "De-einmal.ogg"
+},
+"eins": {
+"ipa": [
+"aɪ̯ns"
+],
+"ljud": "De-eins.ogg"
+},
 "endlich": {
 "ipa": [
 "ˈɛntlɪç"
@@ -1236,6 +1835,20 @@
 ],
 "ljud": "De-erst.ogg"
 },
+"fertig": {
+"ipa": [
+"ˈfɛʁtɪç",
+"ˈfɛʁtɪk"
+],
+"ljud": "De-fertig.ogg"
+},
+"flauschig": {
+"ipa": [
+"ˈflaʊ̯ʃɪç",
+"ˈflaʊ̯ʃɪk"
+],
+"ljud": "De-flauschig.ogg"
+},
 "fliegt": {
 "ipa": [
 "fliːkt"
@@ -1247,6 +1860,24 @@
 "ˈfʁɛsn̩"
 ],
 "ljud": "De-fressen.ogg"
+},
+"freut": {
+"ipa": [
+"fʁɔɪ̯t"
+],
+"ljud": "De-freut.ogg"
+},
+"fährt": {
+"ipa": [
+"fɛːɐ̯t"
+],
+"ljud": "LL-Q188 (deu)-Sebastian Wallroth-fährt.wav"
+},
+"fühlt": {
+"ipa": [
+"fyːlt"
+],
+"ljud": "De-fühlt.ogg"
 },
 "für": {
 "ipa": [
@@ -1270,11 +1901,35 @@
 ],
 "ljud": "De-ganz.ogg"
 },
+"ganze": {
+"ipa": [
+"ˈɡant͡sə"
+],
+"ljud": "De-ganze.ogg"
+},
+"gar": {
+"ipa": [
+"ɡaːɐ̯"
+],
+"ljud": "De-gar.ogg"
+},
 "gefallen": {
 "ipa": [
 "ɡəˈfalən"
 ],
 "ljud": "De-gefallen2.ogg"
+},
+"gefällt": {
+"ipa": [
+"ɡəˈfɛlt"
+],
+"ljud": "De-gefällt.ogg"
+},
+"gegessen": {
+"ipa": [
+"ɡəˈɡɛsn̩"
+],
+"ljud": "De-gegessen.ogg"
 },
 "gehen": {
 "ipa": [
@@ -1289,6 +1944,12 @@
 ],
 "ljud": "LL-Q188 (deu)-Sebastian Wallroth-geht.wav"
 },
+"gelb": {
+"ipa": [
+"ɡɛlp"
+],
+"ljud": "De-gelb.ogg"
+},
 "gelbe": {
 "ipa": [
 "ˈɡɛlbə"
@@ -1301,17 +1962,59 @@
 ],
 "ljud": "De-gelber.ogg"
 },
+"gemacht": {
+"ipa": [
+"ɡəˈmaxt"
+],
+"ljud": "De-gemacht.ogg"
+},
+"gemalt": {
+"ipa": [
+"ɡəˈmaːlt"
+],
+"ljud": "De-gemalt.ogg"
+},
+"genau": {
+"ipa": [
+"ɡəˈnaʊ̯"
+],
+"ljud": "de-genau.ogg"
+},
+"geschlafen": {
+"ipa": [
+"ɡəˈʃlaːfn̩"
+],
+"ljud": "De-geschlafen.ogg"
+},
 "gießen": {
 "ipa": [
 "ˈɡiːsn̩"
 ],
 "ljud": "De-gießen.oga"
 },
+"glatt": {
+"ipa": [
+"ɡlat"
+],
+"ljud": "De-glatt.ogg"
+},
 "gluck": {
 "ipa": [
 "ɡlʊk"
 ],
 "ljud": "De-gluck.ogg"
+},
+"glänzen": {
+"ipa": [
+"ˈɡlɛnt͡sn̩"
+],
+"ljud": "De-glänzen.ogg"
+},
+"groß": {
+"ipa": [
+"ɡʁoːs"
+],
+"ljud": "De-groß.ogg"
 },
 "große": {
 "ipa": [
@@ -1324,6 +2027,24 @@
 "ˈɡʁoːsɐ"
 ],
 "ljud": "De-großer.ogg"
+},
+"großes": {
+"ipa": [
+"ˈɡʁoːsəs"
+],
+"ljud": "De-großes.ogg"
+},
+"gut": {
+"ipa": [
+"ɡuːt"
+],
+"ljud": "De-gut.ogg"
+},
+"gute": {
+"ipa": [
+"ˈɡuːtə"
+],
+"ljud": "De-gute.ogg"
 },
 "haben": {
 "ipa": [
@@ -1349,6 +2070,12 @@
 "heːɐ̯"
 ],
 "ljud": "De-her.ogg"
+},
+"hier": {
+"ipa": [
+"hiːɐ̯"
+],
+"ljud": "De-hier.ogg"
 },
 "hin": {
 "ipa": [
@@ -1410,6 +2137,12 @@
 ],
 "ljud": "De-ins.ogg"
 },
+"irgendwo": {
+"ipa": [
+"ˈɪʁɡn̩tˈvoː"
+],
+"ljud": "De-irgendwo.ogg"
+},
 "ist": {
 "ipa": [
 "ɪst",
@@ -1440,6 +2173,12 @@
 "ˈkaltə"
 ],
 "ljud": "De-kalte.ogg"
+},
+"kann": {
+"ipa": [
+"kan"
+],
+"ljud": "De-kann.ogg"
 },
 "kannst": {
 "ipa": [
@@ -1484,7 +2223,9 @@
 "ljud": "De-kleines.ogg"
 },
 "klingeling": {
-"ipa": [],
+"ipa": [
+"klɪŋəˈlɪŋ"
+],
 "ljud": ""
 },
 "knack": {
@@ -1566,6 +2307,18 @@
 ],
 "ljud": "De-los.ogg"
 },
+"losgehen": {
+"ipa": [
+"ˈloːsˌɡeːən"
+],
+"ljud": "De-losgehen.ogg"
+},
+"lustige": {
+"ipa": [
+"ˈlʊstɪɡə"
+],
+"ljud": "De-lustige.ogg"
+},
 "machen": {
 "ipa": [
 "ˈmaxn̩"
@@ -1621,6 +2374,12 @@
 ],
 "ljud": "De-miau.ogg"
 },
+"mich": {
+"ipa": [
+"mɪç"
+],
+"ljud": "De-mich.ogg"
+},
 "mit": {
 "ipa": [
 "mɪt"
@@ -1663,6 +2422,12 @@
 ],
 "ljud": "De-nein.ogg"
 },
+"nicht": {
+"ipa": [
+"nɪçt"
+],
+"ljud": "De-nicht.ogg"
+},
 "noch": {
 "ipa": [
 "nɔx"
@@ -1686,6 +2451,12 @@
 "ipa": [],
 "ljud": ""
 },
+"passt": {
+"ipa": [
+"past"
+],
+"ljud": "De-passt.ogg"
+},
 "piep": {
 "ipa": [
 "piːp"
@@ -1704,11 +2475,41 @@
 ],
 "ljud": "De-platsch.ogg"
 },
+"platt": {
+"ipa": [
+"plat"
+],
+"ljud": "De-platt.ogg"
+},
+"plopp": {
+"ipa": [
+"plɔp"
+],
+"ljud": "De-plopp.ogg"
+},
+"putz": {
+"ipa": [
+"pʊt͡s"
+],
+"ljud": "De-putz.ogg"
+},
+"putzen": {
+"ipa": [
+"ˈpʊt͡sn̩"
+],
+"ljud": "De-putzen.ogg"
+},
 "quak": {
 "ipa": [
 "kvaːk"
 ],
 "ljud": "De-quak.ogg"
+},
+"ran": {
+"ipa": [
+"ʁan"
+],
+"ljud": "De-ran.ogg"
 },
 "raten": {
 "ipa": [
@@ -1721,6 +2522,12 @@
 "ʁaʊ̯f"
 ],
 "ljud": "De-rauf.ogg"
+},
+"raus": {
+"ipa": [
+"ʁaʊ̯s"
+],
+"ljud": "De-raus.ogg"
 },
 "rein": {
 "ipa": [
@@ -1735,11 +2542,23 @@
 ],
 "ljud": "De-richtig.ogg"
 },
+"riecht": {
+"ipa": [
+"ʁiːçt"
+],
+"ljud": "De-riecht.ogg"
+},
 "roll": {
 "ipa": [
 "ʁɔl"
 ],
 "ljud": ""
+},
+"rot": {
+"ipa": [
+"ʁoːt"
+],
+"ljud": "De-rot.ogg"
 },
 "rote": {
 "ipa": [
@@ -1752,6 +2571,12 @@
 "ˈʁoːtɐ"
 ],
 "ljud": "De-roter.ogg"
+},
+"rubbel": {
+"ipa": [
+"ˈʁʊbl̩"
+],
+"ljud": "De-rubbel.ogg"
 },
 "ruft": {
 "ipa": [
@@ -1771,12 +2596,28 @@
 ],
 "ljud": "De-runter.ogg"
 },
+"s": {
+"ipa": [],
+"ljud": ""
+},
 "sagen": {
 "ipa": [
 "ˈzaːɡn̩",
 "ˈzaːɡŋ̩"
 ],
 "ljud": "De-sagen.ogg"
+},
+"sagt": {
+"ipa": [
+"zaːkt"
+],
+"ljud": "De-sagt.ogg"
+},
+"sauber": {
+"ipa": [
+"ˈzaʊ̯bɐ"
+],
+"ljud": "De-sauber.ogg"
 },
 "schaukelt": {
 "ipa": [
@@ -1807,7 +2648,9 @@
 "ljud": "De-schon.ogg"
 },
 "schuhu": {
-"ipa": [],
+"ipa": [
+"ʃuˈhuː"
+],
 "ljud": ""
 },
 "schwer": {
@@ -1828,11 +2671,36 @@
 ],
 "ljud": "De-schöner.ogg"
 },
+"schönes": {
+"ipa": [
+"ˈʃøːnəs"
+],
+"ljud": "De-schönes.ogg"
+},
 "segelt": {
 "ipa": [
 "ˈzeːɡl̩t"
 ],
 "ljud": "De-segelt.ogg"
+},
+"sich": {
+"ipa": [
+"zɪç",
+"sɪç"
+],
+"ljud": "De-sich.ogg"
+},
+"sie": {
+"ipa": [
+"ziː"
+],
+"ljud": "De-sie.ogg"
+},
+"siehst": {
+"ipa": [
+"ziːst"
+],
+"ljud": "LL-Q188 (deu)-Sebastian Wallroth-siehst.wav"
 },
 "sind": {
 "ipa": [
@@ -1851,6 +2719,12 @@
 "zoː"
 ],
 "ljud": "De-so.ogg"
+},
+"spannend": {
+"ipa": [
+"ˈʃpanənt"
+],
+"ljud": "De-spannend.ogg"
 },
 "spielen": {
 "ipa": [
@@ -1889,6 +2763,12 @@
 ],
 "ljud": "De-still.ogg"
 },
+"suchen": {
+"ipa": [
+"ˈzuːxn̩"
+],
+"ljud": "De-suchen.ogg"
+},
 "summ": {
 "ipa": [
 "zʊm"
@@ -1907,6 +2787,20 @@
 ],
 "ljud": "De-tatütata.ogg"
 },
+"traurig": {
+"ipa": [
+"ˈtʁaʊ̯ʁɪç",
+"ˈtʁaʊ̯ʁɪk"
+],
+"ljud": "De-traurig.ogg"
+},
+"trocken": {
+"ipa": [
+"ˈtʁɔkn̩",
+"ˈtʁɔkŋ̩"
+],
+"ljud": "De-trocken.ogg"
+},
 "tschu": {
 "ipa": [],
 "ljud": ""
@@ -1915,11 +2809,23 @@
 "ipa": [],
 "ljud": ""
 },
+"tupf": {
+"ipa": [
+"tʊp͡f"
+],
+"ljud": "De-tupf.ogg"
+},
 "tut": {
 "ipa": [
 "tuːt"
 ],
 "ljud": "De-tut.ogg"
+},
+"um": {
+"ipa": [
+"ʊm"
+],
+"ljud": "De-um.ogg"
 },
 "und": {
 "ipa": [
@@ -1927,11 +2833,29 @@
 ],
 "ljud": "De-und.ogg"
 },
+"uns": {
+"ipa": [
+"ʊns"
+],
+"ljud": "de-uns.ogg"
+},
+"unten": {
+"ipa": [
+"ˈʊntn̩"
+],
+"ljud": "De-unten.ogg"
+},
 "viel": {
 "ipa": [
 "fiːl"
 ],
 "ljud": "De-viel.ogg"
+},
+"viele": {
+"ipa": [
+"ˈfiːlə"
+],
+"ljud": "De-viele.ogg"
 },
 "vier": {
 "ipa": [
@@ -1951,11 +2875,23 @@
 ],
 "ljud": "De-voller.ogg"
 },
+"vorne": {
+"ipa": [
+"ˈfɔʁnə"
+],
+"ljud": "De-vorne.ogg"
+},
 "wackeln": {
 "ipa": [
 "ˈvakl̩n"
 ],
 "ljud": "De-wackeln.ogg"
+},
+"warm": {
+"ipa": [
+"vaʁm"
+],
+"ljud": "De-warm.ogg"
 },
 "warme": {
 "ipa": [
@@ -1975,11 +2911,23 @@
 ],
 "ljud": "De-Was.OGG‎‎"
 },
+"waschen": {
+"ipa": [
+"ˈvaʃn̩"
+],
+"ljud": "De-waschen.ogg"
+},
 "wau": {
 "ipa": [
 "vaʊ̯"
 ],
 "ljud": "De-wau.ogg"
+},
+"weich": {
+"ipa": [
+"vaɪ̯ç"
+],
+"ljud": "De-weich.ogg"
 },
 "wer": {
 "ipa": [
@@ -2017,6 +2965,13 @@
 ],
 "ljud": "LL-Q188 (deu)-Jeuwre-willst.wav"
 },
+"winzig": {
+"ipa": [
+"ˈvɪnt͡sɪç",
+"ˈvɪnt͡sɪk"
+],
+"ljud": "De-winzig2.ogg"
+},
 "wir": {
 "ipa": [
 "viːɐ̯"
@@ -2029,6 +2984,12 @@
 "vɪɐ̯t"
 ],
 "ljud": "De-wird.ogg‎‎"
+},
+"wirklich": {
+"ipa": [
+"ˈvɪʁklɪç"
+],
+"ljud": "De-wirklich.ogg"
 },
 "wo": {
 "ipa": [
@@ -2048,6 +3009,12 @@
 ],
 "ljud": "DE-zu.OGG‎"
 },
+"zuerst": {
+"ipa": [
+"t͡suˈʔeːɐ̯st"
+],
+"ljud": "De-zuerst.ogg"
+},
 "zur": {
 "ipa": [
 "t͡suːɐ̯",
@@ -2060,6 +3027,12 @@
 "t͡suˈʁʏk"
 ],
 "ljud": "De-zurück2.ogg"
+},
+"zusammen": {
+"ipa": [
+"t͡suˈzamən"
+],
+"ljud": "De-zusammen.ogg"
 },
 "zwei": {
 "ipa": [
@@ -2085,6 +3058,18 @@
 "ˈɛːstə"
 ],
 "ljud": "De-äste.ogg"
+},
+"Überall": {
+"ipa": [
+"yːbɐˈʔal"
+],
+"ljud": "De-überall.ogg"
+},
+"überall": {
+"ipa": [
+"yːbɐˈʔal"
+],
+"ljud": "De-überall.ogg"
 },
 "überlegen": {
 "ipa": [
