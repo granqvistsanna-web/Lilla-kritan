@@ -15299,5 +15299,13 @@
   "file": "produktion/youtube/shorts/gissa/skogen/groda/groda-staende-de.mp4",
   "status": "granska",
   "name": "Rate mal: Ein Frosch (tyska)"
+ },
+ "gissa-igelkott-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-igelkott-de-1213-1313.mp4",
+  "duration": 24.3,
+  "rendered": "2026-12-13 13:13",
+  "file": "produktion/youtube/shorts/gissa/skogen/igelkott/igelkott-staende-de.mp4",
+  "status": "granska",
+  "name": "Rate mal: Ein Igel (tyska)"
  }
 }
