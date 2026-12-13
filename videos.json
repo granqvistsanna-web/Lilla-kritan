@@ -15631,5 +15631,13 @@
   "file": "produktion/youtube/shorts/gissa/fordon/bat/bat-staende.mp4",
   "status": "granska",
   "name": "Gissa teckningen: bat"
+ },
+ "gissa-flygplan": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-flygplan-1213-1624.mp4",
+  "duration": 24.7,
+  "rendered": "2026-12-13 16:24 (Nytt ljud 13/12. På YouTube: publik sedan 24 nov, med det gamla ljudet. Den här filmen är inte uppladdad.)",
+  "file": "produktion/youtube/shorts/gissa/fordon/flygplan/flygplan-staende.mp4",
+  "status": "granska",
+  "name": "Gissa teckningen: flygplan"
  }
 }
