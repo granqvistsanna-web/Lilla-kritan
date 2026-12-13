@@ -13011,9 +13011,11 @@
   "duration": 392.7,
   "rendered": "2026-12-12 16:16",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/forhandsvisning-075-fix21.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Fix 21 (snabb): gömbilderna högre, kon längre bort 1:36, leoparden på Kom vi går, hönan hel 4:52, kycklingarna syns mer",
-  "approved": 1797106370492
+  "approved": 1797106370492,
+  "publish": "2026-12-31 12:00",
+  "youtube": "https://youtu.be/jLd0bZnkwHk"
  },
  "ABC-l3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-l3-en-1213-0452.mp4",
