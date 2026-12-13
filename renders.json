@@ -1,5 +1,5 @@
 {
- "at": 1797202090,
+ "at": 1797202093,
  "jobb": [
   {
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
@@ -141,11 +141,6 @@
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "kontroll",
    "koad": 1797202066
-  },
-  {
-   "text": "produktion/youtube/pussel/pussel-prov.py",
-   "vad": "render",
-   "koad": 1797202067
   },
   {
    "text": "produktion/youtube/shorts/gissa/mat/hamburgare",
