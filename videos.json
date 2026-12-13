@@ -15491,5 +15491,13 @@
   "file": "avsnitt/057-katten-tvattar-handerna/film/avsnitt-057-de.mp4",
   "status": "granska",
   "name": "Die Katze wäscht sich die Pfoten (tyska)"
+ },
+ "gissa-spagetti": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-spagetti-1213-1547.mp4",
+  "duration": 31.6,
+  "rendered": "2026-12-13 15:47",
+  "file": "produktion/youtube/shorts/gissa/mat/spagetti/spagetti-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa Spagetti 16:9"
  }
 }
