@@ -1,0 +1,23 @@
+1
+00:00:00,300 --> 00:00:02,490
+Rate mal, was der Malstift malt!
+
+2
+00:00:06,300 --> 00:00:08,135
+Hm, mal überlegen.
+
+3
+00:00:08,735 --> 00:00:10,080
+Was wird das wohl?
+
+4
+00:00:14,380 --> 00:00:15,780
+Ein Sandkasten!
+
+5
+00:00:16,480 --> 00:00:18,165
+Komm, wir spielen im Sand!
+
+6
+00:00:21,565 --> 00:00:23,256
+Tschüss! Bis bald!

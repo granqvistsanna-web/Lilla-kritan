@@ -1,0 +1,44 @@
+01-en-bok  [warm] En bok!
+02-kvall-pa-bondgarden  [happy] Titta, det är kväll på bondgården!
+03-solen-gar-ner  [warm] Nu går solen ner.
+04-hej-leoparden  [happy] Hej, leoparden! Hej, hej!
+05-saga-god-natt  [curious] Ska du säga god natt till djuren, leoparden?
+06-oj-morkt  [surprised] Oj! Nu är det mörkt. Leoparden ser inte djuren.
+07-ritar-med-handtag  [curious] Titta, kritan ritar något med ett handtag. Vad blir det?
+08-en-lykta  [happy] En lykta! Varsågod, leoparden.
+09-tack-kritan  [happy] Tack, kritan!
+10-klick-lyser  [playful] Klick! Nu lyser lyktan.
+11-kom-vi-gar  [happy] Kom, vi går till djuren!
+12-hej-honan  [happy] Där är hönan! Hej, hönan!
+13-kycklingarna-ocksa  [happy] Och där är kycklingarna!
+14-dags-att-sova  [warm] Nu ska kycklingarna sova hos hönan.
+15-var-ar-den-tredje  [curious] En … två … Oj! Var är den tredje kycklingen?
+16-ser-du-den  [playful] Leoparden ser den inte. Ser du den?
+17-i-hatten  [happy] Ja! Kycklingen sitter i hatten!
+18-tre-kycklingar  [happy] En, två, tre. Tre kycklingar!
+19-god-natt-honan  [warm] God natt, hönan! God natt, kycklingarna!
+20-vi-gar-vidare  [happy] Kom, vi går vidare!
+21-hor-du  [curious] Hör du?
+22-vem-snarkar  [curious] Vem är det som snarkar?
+23-grisen-sover  [happy] Det är grisen! Grisen sover redan.
+24-smyga-forbi  [playful] Då måste leoparden smyga.
+25-smyg-smyg  [playful] Smyg, smyg … sch!
+26-oj-en-pinne  [surprised] Oj! En pinne!
+27-somnade-igen  [warm] Puh! Grisen somnade igen.
+28-god-natt-grisen  [warm] God natt, grisen!
+29-till-lammet  [happy] Nu går vi till lammet.
+30-ar-du-vaken  [curious] Hej, lammet! Är du vaken?
+31-kan-inte-sova  [warm] Lammet kan inte sova.
+32-nagot-att-krama  [warm] Lammet vill ha något att krama.
+33-tva-runda-oron  [curious] Kritan ritar något med två runda öron. Vad blir det?
+34-liten-leopard  [happy] En liten leopard! Varsågod, lammet.
+35-ser-likadana-ut  [playful] Titta! En stor leopard och en liten leopard!
+36-nu-kan-lammet-sova  [warm] Nu kan lammet sova.
+37-god-natt-lammet  [warm] God natt, lammet! Sov gott.
+38-mysig-kvall  [warm] Åh, vilken mysig kväll på bondgården!
+39-ocksa-sova  [curious] Vad sa du, leoparden? Ska du också sova nu?
+40-vad-skont  [warm] Ja, vad skönt!
+41-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+42-hej-da-manen  [warm] Hej då, månen!
+43-hej-da-lyktan  [warm] Hej då, lyktan!
+44-hej-da-leoparden  [warm] Och hej då, leoparden! Vi ses!

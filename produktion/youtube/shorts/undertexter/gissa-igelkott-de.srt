@@ -1,0 +1,23 @@
+1
+00:00:00,300 --> 00:00:02,540
+Hallo! Komm, wir raten mal!
+
+2
+00:00:05,840 --> 00:00:07,430
+Oh! Schau mal!
+
+3
+00:00:08,030 --> 00:00:09,375
+Was wird das wohl?
+
+4
+00:00:13,675 --> 00:00:14,770
+Ein Igel!
+
+5
+00:00:15,470 --> 00:00:17,905
+Schnüff, schnüff! Der Igel schnuppert!
+
+6
+00:00:21,705 --> 00:00:23,875
+Danke fürs Mitraten! Tschüss!

@@ -1,0 +1,23 @@
+1
+00:00:00,300 --> 00:00:02,490
+Rate mal, was der Malstift malt!
+
+2
+00:00:06,240 --> 00:00:07,830
+Oh! Schau mal!
+
+3
+00:00:08,430 --> 00:00:09,775
+Was wird das wohl?
+
+4
+00:00:14,075 --> 00:00:15,255
+Ein Frosch!
+
+5
+00:00:15,955 --> 00:00:17,995
+Der Frosch macht quak, quak!
+
+6
+00:00:21,695 --> 00:00:23,386
+Tschüss! Bis bald!

@@ -1,0 +1,23 @@
+1
+00:00:00,300 --> 00:00:02,540
+Hallo! Komm, wir raten mal!
+
+2
+00:00:04,190 --> 00:00:05,780
+Oh! Schau mal!
+
+3
+00:00:06,380 --> 00:00:07,725
+Was wird das wohl?
+
+4
+00:00:12,960 --> 00:00:14,070
+Eine Blume!
+
+5
+00:00:14,770 --> 00:00:16,660
+Die Blume tanzt im Wind.
+
+6
+00:00:22,360 --> 00:00:24,530
+Danke fürs Mitraten! Tschüss!

@@ -1,0 +1,58 @@
+01-titta-en-bok  [warmly] Titta! En bok.
+02-host-i-boken  [happy] Oj! Det är höst i boken!
+03-roda-och-gula-lov  [warmly] Löven på träden är röda och gula.
+04-hej-raven  [happy] Hej, räven! Hej, hej!
+05-pa-promenad  [curious] Ska du gå på promenad, räven?
+06-hor-du  [curious] Hör du? Dropp, dropp. Vad är det?
+07-det-regnar  [happy] Jaha! Det regnar!
+08-blota-oron  [surprised] Oj! Vad hände, räven? Blev du blöt?
+09-alldeles-blota  [warmly] Öronen är alldeles blöta.
+10-kritan-ritar-tak  [curious] Titta, kritan ritar något runt, som ett litet tak. Vad blir det?
+11-ett-paraply  [happy] Ett paraply! Varsågod, räven.
+12-tack-kritan  [happy] Tack, kritan!
+13-dropp-pa-paraplyet  [playfully] Dropp, dropp, dropp på paraplyet.
+14-oronen-ar-torra  [warmly] Så, ja! Nu är öronen torra.
+15-ett-lov-som-gar  [surprised] Oj! Vad är det? … Ett löv som går!
+16-vem-ar-under-lovet  [curious] Vem är det under lövet?
+17-hej-musen  [happy] Jaha, en liten mus! Hej, musen!
+18-fryser-du  [curious] Fryser du, musen?
+19-far-musen-plats  [curious] Får musen plats under paraplyet, räven?
+20-kom-in-1  [playfully] Kom in, kom in … så där!
+21-vad-skont  [happy] Åh, vad skönt!
+22b-vad-ar-det-som-later  [curious] Vad är det som låter?
+23-hej-igelkotten  [happy] Jaha, en igelkott! Hej, igelkotten!
+24-vad-blot-du-ar  [surprised] Oj, oj, vad blöt du är!
+25-far-igelkotten-plats  [curious] Får igelkotten plats, räven?
+26-kom-in-2  [playfully] Kom in, kom in … så där!
+27-taggarna-sticks  [chuckles] Oj! Vad hände? … Jaha, taggarna sticks!
+28-flyttar-sig-lite  [warmly] Igelkotten flyttar sig lite. Så, ja!
+29-alla-under-paraplyet  [warmly] Nu står alla under paraplyet.
+30-vad-ar-det-som-droppar  [surprised] Men oj! Vad är det som droppar?
+31-svansen-far-inte-plats  [chuckles] Jaha! Rävens svans! Den får inte plats.
+32-for-litet  [curious] Hm … paraplyet är för litet. Vad gör vi nu?
+33-kritan-ritar-stort  [curious] Titta, kritan ritar något stort. Vad blir det?
+34-en-koja  [happy] Wow, en koja! Varsågod, räven.
+35-tack-for-kojan  [happy] Tack för kojan, kritan!
+36-musen-gar-in  [playfully] Först går musen in.
+37-igelkotten-gar-in  [playfully] Sedan går igelkotten in.
+38-kom-in-raven  [playfully] Kom in, kom in, räven!
+39-far-svansen-plats  [curious] Men svansen, då? … Får den plats?
+40-hela-svansen  [happy] Ja! Hela svansen får plats!
+41-tre-djur  [warmly] Ett … två … tre djur i kojan.
+42-torrt-och-varmt  [warmly] Ute regnar det. Men i kojan är det varmt.
+43-dropp-pa-taket  [playfully] Dropp, dropp, dropp på taket. Vad mysigt!
+44-nu-ar-det-tyst  [curious] Hör du? … Vad hände? Det är alldeles tyst.
+45-regnet-har-slutat  [happy] Jaha! Regnet har slutat! Där är solen!
+46-alla-gar-ut  [cheerfully] Nu kan alla gå ut igen.
+47-en-regnbage  [surprised] Men titta! Vad är det? … En regnbåge!
+48-sol-och-regn  [warmly] Regnbågen kommer när solen lyser på regnet.
+49-fargerna  [warmly] Röd … gul … grön … och blå.
+50-mysig-hostdag  [warmly] Åh, vilken mysig höstdag!
+51-torka-svansen  [curious] Vad sa du, räven? Ska du gå hem och torka svansen?
+52-bra-ide  [cheerfully] Ja, bra idé!
+53-da-sager-vi-hej-da  [warmly] Då säger vi hej då.
+54-hej-da-musen  [warmly] Hej då, musen!
+55-hej-da-igelkotten  [happy] Hej då, igelkotten!
+56-hej-da-kojan  [warmly] Hej då, kojan!
+57-hej-da-regnbagen  [warmly] Hej då, regnbågen!
+58-hej-da-raven  [happy] Och hej då, räven! Vi ses!

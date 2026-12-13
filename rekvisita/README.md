@@ -287,7 +287,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Nyckeln (ABC) | [nyckel.md](nyckel.md) | Kritans ABC: N (recept 3) |
 | Osten (ABC) | [ost.md](ost.md) | Kritans ABC: O (recept 3) |
 | Oxen (ABC) | [oxe.md](oxe.md) | Kritans ABC: O (recept 3) |
-| Paraplyet (ABC) | [paraply.md](paraply.md) | Kritans ABC: P (recept 3) |
+| Paraplyet (ABC) | [paraply.md](paraply.md) | Kritans ABC: P (recept 3), 078 |
 | Pingvinen (ABC) | [pingvin.md](pingvin.md) | Kritans ABC: P (recept 3) |
 | Quilten (ABC) | [quilt.md](quilt.md) | Kritans ABC: Q (recept 3) |
 | Quetzalen (ABC) | [quetzal.md](quetzal.md) | Kritans ABC: Q (recept 3) |
@@ -324,3 +324,9 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Gula giraffen | [giraff-gul.md](giraff-gul.md) | Gissa G (ABC-mix A–J) |
 | Vita isbjörnen | [isbjorn-vit.md](isbjorn-vit.md) | Gissa I (ABC-mix A–J) |
 | Gröna draken | [drake-gron.md](drake-gron.md) | Gissa D (ABC-mix A–J) |
+| Kojan | [koja.md](koja.md) | 078 |
+| Ekorren med svansen som paraply | [ekorre-regn.md](ekorre-regn.md) | – (struken ur 078, sparad) |
+| Musen i boken | [mus-bok.md](mus-bok.md) | – (ersatt av den runda i 078, sparad) |
+| Musen (fyra ben, rund) | [mus-fyra.md](mus-fyra.md) | 078 |
+| Igelkotten (fyra ben, rund) | [igelkott-fyra.md](igelkott-fyra.md) | 078 |
+| Fågelskrämman | [fagelskramma.md](fagelskramma.md) | 080 |

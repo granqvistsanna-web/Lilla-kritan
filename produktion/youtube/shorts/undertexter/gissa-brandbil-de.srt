@@ -1,0 +1,23 @@
+1
+00:00:00,300 --> 00:00:02,540
+Hallo! Komm, wir raten mal!
+
+2
+00:00:07,880 --> 00:00:09,715
+Hm, mal überlegen.
+
+3
+00:00:10,860 --> 00:00:12,205
+Was wird das wohl?
+
+4
+00:00:17,310 --> 00:00:19,040
+Ein Feuerwehrauto!
+
+5
+00:00:19,740 --> 00:00:22,320
+Das Feuerwehrauto macht tatütata!
+
+6
+00:00:26,320 --> 00:00:27,035
+Tschüss!

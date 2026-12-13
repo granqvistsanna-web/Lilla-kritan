@@ -1,0 +1,133 @@
+roster/intro-1  [happy] Rate mal, was der Malstift malt!
+roster/intro-5  [happy] Hallo! Komm, wir raten mal!
+roster/hmm-1  [curious] Hmm.
+roster/hmm-3  [surprised] Oh! Schau mal!
+roster/hmm-4  [curious] Hm, mal überlegen.
+roster/vad-blir-det-1  [curious] Was wird das wohl?
+roster/hej-da-1  [warm] Tschüss!
+roster/hej-da-2  [warm] Tschüss! Bis bald!
+roster/hej-da-3  [warm] Danke fürs Mitraten! Tschüss!
+bondgarden/ko/svar  [happy] Eine Kuh!
+bondgarden/ko/saga  [playful] Die Kuh macht muh!
+bondgarden/gris/svar  [happy] Ein Schwein!
+bondgarden/gris/saga  [playful] Das Schwein macht oink, oink!
+bondgarden/far/svar  [happy] Ein Schaf!
+bondgarden/far/saga  [playful] Das Schaf macht mäh!
+bondgarden/hast/svar  [happy] Ein Pferd!
+bondgarden/hast/saga  [playful] Hör mal, wie das Pferd wiehert!
+bondgarden/hona/svar  [happy] Ein Huhn!
+bondgarden/hona/saga  [playful] Das Huhn macht gack, gack!
+bondgarden/anka/svar  [happy] Eine Ente!
+bondgarden/anka/saga  [playful] Die Ente macht quak, quak!
+bondgarden/katt/svar  [happy] Eine Katze!
+bondgarden/katt/saga  [playful] Die Katze macht miau!
+bondgarden/hund/svar  [happy] Ein Hund!
+bondgarden/hund/saga  [playful] Der Hund macht wau, wau!
+bondgarden/traktor/svar  [happy] Ein Traktor!
+bondgarden/traktor/saga  [playful] Der Traktor macht tuck, tuck, tuck!
+bondgarden/samling/var-ar-kon  [curious] Wo ist denn die Kuh?
+bondgarden/samling/dar-ar-kon  [happy] Da ist die Kuh!
+fordon/bil/svar  [happy] Ein Auto!
+fordon/bil/saga  [playful] Das Auto macht tut, tut!
+fordon/buss/svar  [happy] Ein Bus!
+fordon/buss/saga  [playful] Tür auf, Tür zu, und los!
+fordon/brandbil/svar  [happy] Ein Feuerwehrauto!
+fordon/brandbil/saga  [playful] Das Feuerwehrauto macht tatütata!
+fordon/tag/svar  [happy] Ein Zug!
+fordon/tag/saga  [playful] Der Zug macht tschu, tschu!
+fordon/bat/svar  [happy] Ein Boot!
+fordon/bat/saga  [warm] Das Boot schaukelt auf dem Wasser.
+fordon/flygplan/svar  [happy] Ein Flugzeug!
+fordon/flygplan/saga  [playful] Das Flugzeug fliegt ganz hoch!
+fordon/cykel/svar  [happy] Ein Fahrrad!
+fordon/cykel/saga  [playful] Das Fahrrad macht klingeling!
+lekplatsen/boll/svar  [happy] Ein Ball!
+lekplatsen/boll/saga  [playful] Boing, boing! Der Ball hüpft!
+lekplatsen/gunga/svar  [happy] Eine Schaukel!
+lekplatsen/gunga/saga  [playful] Hui! Hin und her geht die Schaukel!
+lekplatsen/gungbrada/svar  [happy] Eine Wippe!
+lekplatsen/gungbrada/saga  [playful] Die Wippe geht rauf und runter!
+lekplatsen/hink/svar  [happy] Ein Eimer!
+lekplatsen/hink/saga  [playful] Der Eimer ist voller Sand!
+lekplatsen/rutschkana/svar  [happy] Eine Rutsche!
+lekplatsen/rutschkana/saga  [playful] Hui, die Rutsche runter!
+lekplatsen/sandlada/svar  [happy] Ein Sandkasten!
+lekplatsen/sandlada/saga  [happy] Komm, wir spielen im Sand!
+lekplatsen/spade/svar  [happy] Eine Schaufel!
+lekplatsen/spade/saga  [playful] Die Schaufel buddelt im Sand!
+skogen/groda/svar  [happy] Ein Frosch!
+skogen/groda/saga  [playful] Der Frosch macht quak, quak!
+skogen/mus/svar  [happy] Eine Maus!
+skogen/mus/saga  [playful] Die Maus macht piep, piep!
+skogen/uggla/svar  [happy] Eine Eule!
+skogen/uggla/saga  [playful] Die Eule macht schuhu!
+skogen/bi/svar  [happy] Eine Biene!
+skogen/bi/saga  [playful] Die Biene macht summ, summ!
+skogen/igelkott/svar  [happy] Ein Igel!
+skogen/igelkott/saga  [playful] Schnüff, schnüff! Der Igel schnuppert!
+skogen/ekorre/svar  [happy] Ein Eichhörnchen!
+skogen/ekorre/saga  [playful] Hopp, hopp! Das Eichhörnchen hüpft!
+arstider/snogubbe/svar  [happy] Ein Schneemann!
+arstider/snogubbe/saga  [playful] Der Schneemann hüpft im Schnee!
+arstider/pulka/svar  [happy] Ein Schlitten!
+arstider/pulka/saga  [playful] Hui! Mit dem Schlitten durch den Schnee!
+arstider/blomma/svar  [happy] Eine Blume!
+arstider/blomma/saga  [warm] Die Blume tanzt im Wind.
+arstider/fagel/svar  [happy] Ein Vogel!
+arstider/fagel/saga  [playful] Der Vogel macht piep, piep!
+arstider/sol/svar  [happy] Die Sonne!
+arstider/sol/saga  [warm] Die Sonne scheint so schön!
+arstider/glass/svar  [happy] Ein Eis!
+arstider/glass/saga  [playful] Mmm, lecker!
+arstider/apple/svar  [happy] Ein Apfel!
+arstider/apple/saga  [playful] Der Apfel rollt und rollt!
+arstider/lov/svar  [happy] Ein Blatt!
+arstider/lov/saga  [warm] Das Blatt segelt ganz langsam runter.
+frukost/smorgas/svar  [happy] Ein Butterbrot!
+frukost/smorgas/saga  [playful] Mit ganz viel Butter! Lecker!
+frukost/mjolk/svar  [happy] Ein Glas Milch!
+frukost/mjolk/saga  [warm] Mmm, schön kalte Milch!
+frukost/grot/svar  [happy] Eine Schüssel Brei!
+frukost/grot/saga  [warm] Schön warm und lecker!
+frukost/kanelbulle/svar  [happy] Eine Zimtschnecke!
+frukost/kanelbulle/saga  [playful] Schau mal, die ist ja ganz eingerollt!
+frukost/agg/svar  [happy] Ein Ei!
+frukost/agg/saga  [playful] Wackel, wackel, kleines Ei!
+frukt-och-gronsaker/paron/svar  [happy] Eine Birne!
+frukt-och-gronsaker/paron/saga  [warm] Mmm, so eine leckere Birne!
+frukt-och-gronsaker/paprika/svar  [happy] Eine Paprika!
+frukt-och-gronsaker/paprika/saga  [warm] So eine schöne rote Paprika!
+frukt-och-gronsaker/broccoli/svar  [happy] Ein Brokkoli!
+frukt-och-gronsaker/broccoli/saga  [playful] Der sieht ja aus wie ein kleiner Baum!
+frukt-och-gronsaker/majs/svar  [happy] Ein Maiskolben!
+frukt-och-gronsaker/majs/saga  [playful] Hopp, hopp, kleiner Maiskolben!
+frukt-och-gronsaker/ananas/svar  [happy] Eine Ananas!
+frukt-och-gronsaker/ananas/saga  [warm] Die Ananas schmeckt schön süß!
+frukt-och-gronsaker/apelsin/svar  [happy] Eine Orange!
+frukt-och-gronsaker/apelsin/saga  [playful] Gleich rollt die Orange los!
+frukt-och-gronsaker/artskida/svar  [happy] Eine Erbsenschote!
+frukt-och-gronsaker/artskida/saga  [warm] Lauter kleine grüne Erbsen!
+frukt-och-gronsaker/banan/svar  [happy] Eine Banane!
+frukt-och-gronsaker/banan/saga  [warm] Gelb und lecker!
+frukt-och-gronsaker/citron/svar  [happy] Eine Zitrone!
+frukt-och-gronsaker/citron/saga  [playful] Huch, ist die sauer!
+frukt-och-gronsaker/druvor/svar  [happy] Weintrauben!
+frukt-och-gronsaker/druvor/saga  [warm] So viele kleine Trauben!
+frukt-och-gronsaker/gurka/svar  [happy] Eine Gurke!
+frukt-och-gronsaker/gurka/saga  [warm] Lang und grün!
+frukt-och-gronsaker/hallon/svar  [happy] Eine Himbeere!
+frukt-och-gronsaker/hallon/saga  [playful] So eine kleine rote Beere!
+frukt-och-gronsaker/jordgubbe/svar  [happy] Eine Erdbeere!
+frukt-och-gronsaker/jordgubbe/saga  [warm] Rot und schön süß!
+frukt-och-gronsaker/kiwi/svar  [happy] Eine Kiwi!
+frukt-och-gronsaker/kiwi/saga  [warm] Innen ist sie ganz grün!
+frukt-och-gronsaker/melon/svar  [happy] Eine Wassermelone!
+frukt-och-gronsaker/melon/saga  [warm] So ein großes, saftiges Stück!
+frukt-och-gronsaker/morot/svar  [happy] Eine Karotte!
+frukt-och-gronsaker/morot/saga  [playful] Orange und schön knackig!
+frukt-och-gronsaker/potatis/svar  [happy] Eine Kartoffel!
+frukt-och-gronsaker/potatis/saga  [warm] Kartoffeln wachsen in der Erde.
+frukt-och-gronsaker/svamp/svar  [happy] Ein Pilz!
+frukt-och-gronsaker/svamp/saga  [warm] Pilze wachsen im Wald.
+frukt-och-gronsaker/tomat/svar  [happy] Eine Tomate!
+frukt-och-gronsaker/tomat/saga  [warm] Rund und rot!

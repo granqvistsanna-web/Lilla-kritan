@@ -146,12 +146,21 @@ async function kor(g) {
   const RAD = MIX && g.bokstav?.rad;
   const N = !MIX && g.lucka;   // julkalendern: dagens lucka (inte i mixarna, som saknar intro)
   const EN = q.has('en');   // ?en (render.mjs --en): engelska repliker ur roster/en/ och <short>/en/, texterna ur g.en
+  const DE = q.has('de');   // ?de (render.mjs --de): tyska repliker ur roster/de/ och <short>/de/, texterna ur de/rost.txt (Kleine Kreide)
   if (EN) Object.assign(g, g.en);
-  const TEMPO = EN ? 0.9 : TEMPO_SV;   // engelska ritar lugnare (90 %); svenska som förut
-  const R = EN ? `${ROST}/en` : ROST;
   const mapp = decodeURIComponent(location.pathname).replace(/^\//, '').replace(/index\.html$/, '');
-  const rmapp = EN ? mapp + 'en/' : mapp;   // Shortens egna repliker (svar, saga)
-  document.documentElement.lang = EN ? 'en' : 'sv';
+  if (DE) {
+    const rader = Object.fromEntries((await fetch('/produktion/youtube/shorts/gissa/de/rost.txt').then(r => r.text())).split('\n')
+      .filter(Boolean).map(l => { const [, k, t] = l.match(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/); return [k, t]; }));
+    const k = mapp.split('/gissa/')[1];
+    if (!rader[k + 'svar']) throw new Error(`${k}: ingen tysk text i gissa/de/rost.txt`);
+    Object.assign(g, { svar: rader[k + 'svar'], saga: rader[k + 'saga'] });
+    delete g.bokstav;   // märkets bokstav följer det svenska ordet
+  }
+  const TEMPO = EN || DE ? 0.9 : TEMPO_SV;   // engelska ritar lugnare (90 %); svenska som förut
+  const R = EN ? `${ROST}/en` : DE ? `${ROST}/de` : ROST;
+  const rmapp = EN ? mapp + 'en/' : DE ? mapp + 'de/' : mapp;   // Shortens egna repliker (svar, saga)
+  document.documentElement.lang = EN ? 'en' : DE ? 'de' : 'sv';
   document.head.insertAdjacentHTML('beforeend', `<style>
     html,body{margin:0;height:100%;background:#2b2724;font:15px/1.4 system-ui,sans-serif;color:#eee}
     body{display:flex;gap:24px;align-items:center;justify-content:center}
@@ -188,7 +197,7 @@ async function kor(g) {
   // engelska: "Hello!" (roster/en/hello-N) före introt; intro-2 och intro-5 hälsar redan, så de blir intro-1 när hello finns
   const HELLO = EN && !MIX && await langd(`${R}/hello-${nr}.m4a`, 0) ? `${R}/hello-${nr}.m4a` : null;
   if (HELLO && (nr === 2 || nr === 5)) KOMBO[0] = 'intro-1';
-  const PE = EN ? 0.2 : 0;   // Shanny (engelska) pratar fortare än Malin: längre andning mellan replikerna, aldrig långsammare röst (2026-12-05)
+  const PE = EN || DE ? 0.2 : 0;   // Shanny (engelska) pratar fortare än Malin: längre andning mellan replikerna, aldrig långsammare röst (2026-12-05)
   const dHello = HELLO ? await langd(HELLO, 0) + 0.4 + PE : 0, T0 = 0.3 + dHello;   // T0: när introt börjar
   const variant = async (namn, reserv) => await langd(`${R}/${namn}.m4a`, 0) ? `${R}/${namn}.m4a` : reserv;
   // svenska frågan är alltid vad-blir-det-1 (Sanna 2026-11-08: "Vad kan det vara?" låter stelt, används aldrig); engelskan behåller sina
@@ -535,17 +544,17 @@ async function kor(g) {
   // Musiken sänks under pausen så att barnet hör tystnaden. Filer som saknas hoppas över; i förhandsvisningen läser
   // talsyntesen repliken i stället.
   // musiken ligger lågt och jämnt hela vägen, så att rösten alltid hörs; den tonas bara ut på slutet
-  const musik = [{ t: 0, fil: BAD, vol: EN ? 0.4 : 0.55, langd: DURATION, fade: 0.8 }];
+  const musik = [{ t: 0, fil: BAD, vol: EN || DE ? 0.4 : 0.55, langd: DURATION, fade: 0.8 }];
   const ljud = [
     ...musik,
     { t: KRITA_IN + 0.05, fil: effekt('pop'), vol: 0.6 },
     ...(KAL ? KAL.ljud() : []),
     ...(HELLO ? [{ t: 0.3, fil: HELLO, vol: 2.5, tal: 'Hello!' }] : []),
-    ...(MIX || N ? [] : [{ t: T0, fil: INTROFIL, vol: 2.5, tal: EN ? 'Guess the drawing!' : 'Gissa teckningen!' }]),
-    ...(HEJ && !N ? [{ t: T.hejda, fil: HEJDA, vol: 2.5, tal: EN ? 'Bye-bye!' : 'Hej då!' }] : []),
+    ...(MIX || N ? [] : [{ t: T0, fil: INTROFIL, vol: 2.5, tal: EN ? 'Guess the drawing!' : DE ? 'Rate mal, was der Malstift malt!' : 'Gissa teckningen!' }]),
+    ...(HEJ && !N ? [{ t: T.hejda, fil: HEJDA, vol: 2.5, tal: EN ? 'Bye-bye!' : DE ? 'Tschüss!' : 'Hej då!' }] : []),
     ...S.map(s => ({ t: T[s[0]][0], fil: effekt('skrrrrt-lang'), loop: true, langd: s[4] * TEMPO, vol: 4, fade: 0.1 })),
     { t: T.hmm, fil: HMM, vol: 2.2, tal: 'Hmm…' },
-    { t: T.fraga, fil: FRAGA, vol: 2.5, tal: EN ? 'What can it be?' : 'Vad blir det?' },
+    { t: T.fraga, fil: FRAGA, vol: 2.5, tal: EN ? 'What can it be?' : DE ? 'Was wird das wohl?' : 'Vad blir det?' },
     { t: T.svar, fil: effekt('pop'), vol: 0.7 }, { t: T.svar + 0.1, fil: effekt('pling'), vol: 0.5 },
     { t: T.svar, fil: `${rmapp}svar.m4a`, vol: 2.5, tal: g.svar },
     ...(g.saga ? [{ t: T.saga, fil: `${rmapp}saga.m4a`, vol: 2.5, tal: g.saga }] : []),
@@ -572,7 +581,7 @@ async function kor(g) {
   document.body.insertAdjacentHTML('beforeend', `<aside><button id="spela">▶ Spela</button><button id="om">↺ Om</button>
     <div id="tid"></div><p id="fas"></p><label><input type="checkbox" id="zon"> visa YouTube-zonen</label>
     <p style="opacity:.7">Saknade ljudfiler läses av talsyntesen.</p></aside>`);
-  const sag = text => { const u = new SpeechSynthesisUtterance(text); u.lang = EN ? 'en-US' : 'sv-SE'; u.rate = 0.8; speechSynthesis.speak(u); };
+  const sag = text => { const u = new SpeechSynthesisUtterance(text); u.lang = EN ? 'en-US' : DE ? 'de-DE' : 'sv-SE'; u.rate = 0.8; speechSynthesis.speak(u); };
   const spela = c => {
     if (!c.fil) return c.tal && sag(c.tal);
     const a = new Audio('/' + c.fil); a.currentTime = c.ss ?? 0; a.volume = Math.min(1, c.vol * 0.4); a.loop = !!c.loop; a.play();

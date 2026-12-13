@@ -1,0 +1,41 @@
+01-en-bok  [warm] En bok!
+02-ett-stort-falt  [happy] Titta, ett stort fält!
+03-hej-leoparden  [happy] Hej, leoparden! Hej, hej!
+04-full-skottkarra  [happy] Leoparden har en skottkärra full med saker.
+05-vad-vaxer-har  [curious] Titta på skylten! Vad växer här?
+06-morotter  [happy] Morötter! Här växer morötter.
+07-ska-du-vattna  [curious] Ska du vattna morötterna, leoparden?
+08-vattna-med  [curious] Vad ska leoparden vattna med?
+09-vattenkannan  [happy] Ja! Med vattenkannan!
+10-vattna-vattna  [playful] Vattna, vattna … dropp, dropp!
+11-nu-vaxer-de  [warm] Nu växer morötterna lite till.
+12-en-fagel  [happy] Oj! Här kommer en fågel! Hej, hej, fågeln!
+13-fageln-ater  [surprised] Oj! Nu äter fågeln på morötterna!
+14-nej-bort  [playful] Nej, nej, fågeln! Bort, bort!
+15-fageln-ar-borta  [warm] Så! Nu är fågeln borta.
+16-fageln-tillbaka  [surprised] Åh, nej! Fågeln kom tillbaka!
+17-varje-gang  [playful] Varje gång leoparden vänder sig om, kommer fågeln!
+18-kan-inte-vaxa  [warm] Då kan morötterna inte växa.
+19-vad-gor-vi-nu  [curious] Hm … vad gör vi nu?
+20-nagot-med-hatt  [curious] Titta, kritan ritar något med en stor hatt. Vad blir det?
+21-en-fagelskramma  [happy] En fågelskrämma! Varsågod, leoparden.
+22-tack-kritan  [happy] Tack, kritan!
+23-haller-sig-borta  [happy] Nu håller fågeln sig borta!
+24-fageln-ar-hungrig  [warm] Men fågeln är hungrig.
+25-ritar-i-tradet  [curious] Kritan ritar något i trädet. Vad blir det?
+26-en-fropase  [happy] En påse med frön! Varsågod, fågeln.
+27-ater-fron-i-stallet  [happy] Nu äter fågeln frön i stället. Vad bra!
+28-god-natt  [warm] Nu går solen ner. God natt, leoparden!
+29-nasta-dag  [happy] Nästa dag! God morgon, leoparden!
+30-vad-de-har-vaxt  [surprised] Oj! Vad morötterna har växt!
+31-dags-att-skorda  [happy] Nu är det dags att skörda!
+32-upp-och-ner  [playful] Upp med moroten … och ner i skottkärran!
+33-karran-ar-full  [happy] Nu är skottkärran full!
+34-fem-morotter  [happy] Vi räknar! En, två, tre, fyra, fem. Fem morötter!
+35-rolig-dag  [warm] Åh, vilken rolig dag på bondgården!
+36-kora-hem  [curious] Vad sa du, leoparden? Ska du köra hem morötterna nu?
+37-bra-ide  [happy] Ja, bra idé!
+38-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+39-hej-da-fagelskramman  [warm] Hej då, fågelskrämman!
+40-hej-da-fageln  [warm] Hej då, fågeln!
+41-hej-da-leoparden  [happy] Och hej då, leoparden! Vi ses!

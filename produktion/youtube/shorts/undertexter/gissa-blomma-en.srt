@@ -1,0 +1,27 @@
+1
+00:00:00,300 --> 00:00:01,471
+Hi, friends!
+
+2
+00:00:02,071 --> 00:00:03,431
+Guess the drawing!
+
+3
+00:00:05,081 --> 00:00:07,668
+Hmm. Drawing, drawing.
+
+4
+00:00:08,268 --> 00:00:09,931
+What did the crayon draw?
+
+5
+00:00:14,231 --> 00:00:15,430
+A flower!
+
+6
+00:00:16,130 --> 00:00:18,641
+The flower dances in the breeze.
+
+7
+00:00:24,341 --> 00:00:27,061
+Thanks for guessing! Bye-bye!

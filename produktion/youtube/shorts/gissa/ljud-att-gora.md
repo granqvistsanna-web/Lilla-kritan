@@ -274,6 +274,14 @@ Allt engelskt tal i Gissa görs om med en varmare röst. Ett manus i ett svep (E
 4. `[warmly] Hello, little friend!`
 5. `[warm] Hi, friends!` (Hi, hello! – dubbelt hej låter svenskt, 2026-12-04)
 
+## Tysk version (Kleine Kreide, 2026-12-13)
+
+Alla tyska repliker står i [`de/rost.txt`](de/rost.txt), en rad per fil: 9 delade, svar och saga för 61 Shorts, 2 för samlingen. Sidorna läser texten därifrån (`?de`), så den ska bara ändras där. Bokstäverna är inte med (orden börjar på andra bokstäver på tyska). Inget är inspelat än: rösten är Mama (`HSG0fTfxbcVZzohDGXwb`, eleven_v4).
+
+- `roster/<namn>` läggs som `assets/ljud/roster/de/<namn>.m4a`, `<tema>/<ord>/svar` som `<tema>/<ord>/de/svar.m4a`.
+- Rendera med `render.mjs <short> --staende --de` (eller `--liggande --de`), undertexter med `srt.mjs`.
+- Efter inspelningen: skillen `tysk-ljudkoll`. Lyssna extra på `intro-1` (mal/malt), `agg/svar` (mycket kort), `hmm-1` och `hink/svar` (Eimer).
+
 ## Julkalendern (2026-11-11, piloterna lucka 1 och 2)
 
 Luckorna ligger i `produktion/youtube/shorts/jul/`. Kalendern (`jul/lucka.js`) har egna repliker i stället för "Gissa teckningen!" och "Hej då!". Eleven v3, samma inställningar som ovan. Saknas en fil är den tyst i renderingen.

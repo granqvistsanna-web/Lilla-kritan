@@ -523,3 +523,7 @@ Tagning 3 (2026-12-07, fix 3, `rost-3.txt`, delad i `assets/ljud/roster/leoparde
 3. **Vad lammet äter:** morot (finns) eller gräs. (Morot: den är tydligare i bild och skiljer sig från höet.)
 4. **Leopardens hej:** hon fälls upp utan gissning. En gissning till (*"en svans med prickar bakom staketet"*) går att lägga till, men det blir sju gisspauser. (Ingen gissning.)
 5. **Ägget:** i kod eller som ett urklipp. (Kod: litet, vitt, enkelt.)
+
+### Fix 22 (Sanna 2026-12-12, feedback på 075-en 2:43 *"only use numbers stickers when counting"*). Bara engelska
+
+Inget klistermärke och inget pop på *"One apple!"* (hon räknar inte där). På *"One, two! Two apples!"* kommer 1 och 2 på orden och är borta när repliken är slut eller grisen biter (`MARKTA` i `rader.mjs`, `MARKEN` i `boken.js`). Äggen och kycklingarna räknas som förut. Den svenska filmen är godkänd och oförändrad (*"Ett äpple!"* har kvar sin etta). Bara 2:34–2:52 renderades om och skarvades in i `boken-en.mp4`.

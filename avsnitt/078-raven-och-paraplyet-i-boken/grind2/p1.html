@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#d9a93c}iframe{display:none}svg{width:1920px;height:1080px;display:block}</style>
+<svg id="s" viewBox="0 0 1920 1080"></svg>
+<script>
+// P1: räven med paraplyet och de tre djuren under. Två grepp: A riktningsposen (bada), B armen uppe bakom kroppen.
+const R='/assets/rekvisita/', bild=(h,x,y,w,ht)=>`<image href="${h}" x="${x}" y="${y}" width="${w}" height="${ht}"/>`;
+const K='/avsnitt/078-raven-och-paraplyet-i-boken/grind2/klipp/';
+// djur: fil, bildens mått, ögats plats (andel)
+const DJ={ekorre:[K+'ekorre-regn-4.png',1379,1767,.70,.455],mus:[K+'mus-bok-3.png',2046,1360,.815,.30],igel:['/avsnitt/069-raven-och-applena-i-boken/grind6/igelkott.png',923,760,.80,.50]};
+const djur=(n,x,y,h)=>{const [f,W,H,ex,ey]=DJ[n],k=h/H,w=W*k,X=x-w/2,r=h*(n==='igel'?.04:n==='mus'?.052:.028);   // x mitt, y fötter
+  return bild(f,X,y-h,w,h)+`<ellipse cx="${X+ex*w}" cy="${y-h+ey*h}" rx="${r*.8}" ry="${r*1.1}" fill="#2a1d1a"/><circle cx="${X+ex*w+r*.2}" cy="${y-h+ey*h-r*.4}" r="${r*.3}" fill="#fff"/>`;};
+const rav=(r,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s}) translate(-512 -925)">${r}</g>`;
+const mark='<rect width="1920" height="1080" fill="#8fb6c9"/><rect y="640" width="1920" height="440" fill="#d2a23a"/>';
+window.p1=(r,hand)=>{const s=.56,x=1100,y=930,u=.8,hx=x+(hand[0]-512)*s,hy=y+(hand[1]-925)*s;
+  document.getElementById('s').innerHTML=mark+bild(R+'paraply/cut/paraply.png',hx-477*u,hy-735*u,954*u,956*u)+rav(r,x,y,s)+djur('ekorre',625,950,245)+djur('igel',790,960,165)+djur('mus',975,970,100);};
+window.p2=(r,n)=>{const M={1:[2027,1453],2:[1905,1330],3:[2004,1446],4:[2084,1438]}[n],h=860,w=h*M[0]/M[1],y=980;
+  document.getElementById('s').innerHTML=mark+bild(K+'koja-'+n+'.png',960-w/2,y-h,w,h)+rav(r,985,y-25,.56)+djur('ekorre',785,y+10,215)+djur('igel',925,y+18,150)+djur('mus',1075,y+24,95);};
+</script>

@@ -9,7 +9,7 @@
 09-hej-kaninen  [happy] Hallo, kleiner Hase!
 10-tycker-om-snon  [curious] Na, magst du Schnee?
 11-leka-i-snon  [happy] Dann ab in den Schnee!
-12-snon-knarrar  [playful] Knirsch, knirsch!
+12-snon-knarrar  [playful] Stapf, stapf!
 13-landar-pa-oronen  [warm] Oh! Schneeflocken auf den Ohren!
 14-fryser-du  [curious] Hast du kalte Ohren?
 15-vad-gor-vi-nu  [curious] Hm… was machen wir denn da?
@@ -40,7 +40,7 @@
 37f-rod-halsduk  [warm] Und ein roter Schal!
 37g-vad-fin  [happy] So ein schöner Schneemann!
 44-dar-ar-tva-stenar  [happy] Schau mal, zwei Steine!
-45-dar-ar-tva-pinnar  [happy] Und zwei Stöcke!
+45-dar-ar-tva-pinnar  [happy] Und zwei Äste!
 46-ingen-nasa  [curious] Hm… und wo ist die Nase?
 47-en-morot  [happy] Eine Karotte!
 48-snogubben-blinkar  [surprised] Huch! Der zwinkert ja!

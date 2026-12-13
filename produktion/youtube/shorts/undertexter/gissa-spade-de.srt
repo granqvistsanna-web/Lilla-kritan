@@ -1,0 +1,23 @@
+1
+00:00:00,300 --> 00:00:02,540
+Hallo! Komm, wir raten mal!
+
+2
+00:00:06,800 --> 00:00:08,390
+Oh! Schau mal!
+
+3
+00:00:08,990 --> 00:00:10,335
+Was wird das wohl?
+
+4
+00:00:14,635 --> 00:00:15,810
+Eine Schaufel!
+
+5
+00:00:16,510 --> 00:00:18,595
+Die Schaufel buddelt im Sand!
+
+6
+00:00:21,795 --> 00:00:23,965
+Danke fürs Mitraten! Tschüss!

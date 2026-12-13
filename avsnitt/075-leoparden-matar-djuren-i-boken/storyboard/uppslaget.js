@@ -116,7 +116,7 @@ function grasTuva(fro) {
 }
 const GRAS = [1, 2, 3].map(grasTuva);
 
-export async function byggUppslaget(scen) {
+export async function byggUppslaget(scen, { farg = '#5DA34E', figur } = {}) {   // farg, figur: pärmen (080 lånar uppslaget med egen pärm)
   const ladN = async f => { const t = await lad(f); t.name = f.split('/').pop().replace(/\.png$/, ''); return t; };   // namnet syns i 3D-kontrollen (render.mjs --kontroll)
   const [HIMMEL, KBAK, KFRAM, MOLN1, MOLN2, MOLN3, , TV1, TV2, TV3, STAKET, HOSTACK, TRAG, BLOMMOR, LERPOL_B, HONSHUS, LAD_B, KARRA_B, HO_B, APPLE_B, MOROT_B] =
     await Promise.all([...['himmel', 'kulle-bak-075', 'kulle-fram-075', 'moln-stor', 'moln-mellan', 'moln-liten', 'sol-bok', 'trad-var-1', 'trad-var-2', 'trad-var-3',
@@ -134,7 +134,7 @@ export async function byggUppslaget(scen) {
   const LEO_B = await leoBild(), SOL_I = await bild(P + 'sol-bok.png');
   const DB = Object.fromEntries(await Promise.all(Object.keys(DJUR).map(async n => [n, await djurBild(n)])));
   skrivbord(scen, [['#E2563F', 2.15, 0.75, 0.5], ['#F2C23A', 2.35, 0.98, 0.35], ['#3F8FD2', -2.25, 1.15, -0.25]]);
-  const { insida, satt } = await skapaBok(scen, { farg: '#5DA34E', figur: LAD_B.image, doodles: true, oppna: PARM, storlek: BOK });
+  const { insida, satt } = await skapaBok(scen, { farg, figur: figur || LAD_B.image, doodles: true, oppna: PARM, storlek: BOK });
   const { kort, platt, pa } = kortmotor(scen, insida, { kskugga: ['28,52,18', 0.55, 0.26], paSkuggsida: true, mjuk: true });
   // pärmen: himlen, solen, molnen; kullarna längst bak (gemensamma)
   const BAK = [kort(bredare(KBAK, 5.2 * BOK), 2.15 / 5.2, 0, -0.6), kort(bredare(KFRAM, 6.2 * BOK), 1.95 / 6.2, 0.05, -0.47)];

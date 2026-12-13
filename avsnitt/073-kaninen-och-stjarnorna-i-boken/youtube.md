@@ -1,8 +1,8 @@
 # YouTube – Avsnitt 073 Kaninen och stjärnorna i boken
 
-**Uppladdad 2026-12-08, schemalagd 20 dec 2026 12:00:** https://youtu.be/D9yPzDToWeE (spellistor, taggar och svenska inställda)
+**Uppladdad 2026-12-13, schemalagd 20 dec 2026 12:00:** https://youtu.be/oFwU5Qjd1YQ (slutfilmen med fix 11, spellistor, taggar, miniatyr och svenska inställda). Ersätter https://youtu.be/D9yPzDToWeE (uppladdad 2026-12-08), som är satt till Privat och inte raderad.
 
-Kanal: **lilla kritan**. Fil: `film/avsnitt-073.mp4` (4:07, slutrenderad i molnet 2026-12-08 i 20 bitar, 1920×1080, samma längd och bild som den godkända förhandsvisningen fix 8, QA utan anmärkning). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans bok, "Stjärnorna", 064:s kanin, månen och stjärnan). Ställ in **Ja, det är gjort för barn**.
+Kanal: **lilla kritan**. Fil: `film/avsnitt-073.mp4` (4:07, slutrenderad i molnet 2026-12-13 med fix 11, 1920×1080, samma längd som den förra, så kapitlen gäller, QA utan anmärkning). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans bok, "Stjärnorna", 064:s kanin, månen och stjärnan). Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång, berättad i den uppfällbara boken (Kritans bok, den fjärde vinterboken och den första på kvällen): Malin berättar, kaninen, fågeln och ekorren svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 

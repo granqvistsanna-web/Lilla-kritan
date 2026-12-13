@@ -942,7 +942,7 @@ const RAKNA3 = RM.RAKNA3.map(o => M('34c2', '83') + o);
 const RAKNAK = RM.RAKNAK.map(o => S('34i') + o);   // fix 15 ("count again"): kycklingarna, 1, 2, 3 från vänster
 // fix 18 (2:27 "count number of apples pig eat"): ett märke på varje äpple på Malins ord, borta när grisen tar första biten av det
 const APPLEP = a => () => a.k.m.getWorldPosition(v3()).add(v3(0, a.h * 0.75, 0));
-const MARKEN = [...Object.entries(RM.RAKNAA).flatMap(([rd, [n, o, ord]]) => APPLEN.filter(a => a.rad === rd).map((a, i) => [S(rd) + o + ord[i], a.bett[0] - 0.15, i, APPLEP(a)])),
+const MARKEN = [...Object.entries(RM.RAKNAA).filter(([rd]) => RM.MARKTA(rd)).flatMap(([rd, [n, o, ord]]) => APPLEN.filter(a => a.rad === rd).map((a, i) => [S(rd) + o + ord[i], RM.EN ? Math.min(a.bett[0] - 0.15, S(rd) + o + L_(n) + 0.15) : a.bett[0] - 0.15, i, APPLEP(a)]   /* EN: borta när räkneraden är slut */)),
   ...[0, 1, 2].map(i => [RAKNA3[i], slut('34c2') - 0.3, i, AGGP(i)]), ...[0, 1, 2].map(j => [RAKNAK[j], slut('34i') - 0.3, j, KYCKP(VANSTER[j], true)])];   // ovanför huvudet: framför dem hamnade märket under bildkanten
 function siffror(t) {
   let h = '';

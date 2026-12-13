@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8">
+<title>080 – stillbilder, grind 2</title>
+<!-- Platta stillbilder med den riktiga leopardriggen och urklippen, ur 077:s rorelseprov/. window.visa(namn). Serveras från repots rot av p.mjs -->
+<style>html,body{margin:0;background:#CFE8A8}svg{display:block;width:1920px;height:1080px}</style>
+<script src="/avsnitt/043-grisen-matar-faglarna/fagel.js"></script>
+<script src="/verktyg/blinka.js"></script>
+<script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+</head><body>
+<svg id="s" viewBox="0 0 1920 1080">
+  <g id="kam"><rect x="-2000" y="-2000" width="6000" height="2640" fill="#BFE3F2"/><rect x="-2000" y="640" width="6000" height="2000" fill="#A9D67E"/><g id="leobak"></g><g id="bak"></g><g id="mitt"></g><g id="fram"></g><g id="ov"></g></g>
+  <text id="rubrik" x="40" y="70" font-family="Arial" font-weight="bold" font-size="44" fill="#2F3A2A"></text>
+</svg>
+<script>
+const NS = 'http://www.w3.org/2000/svg', R = '/assets/rekvisita/', PI = Math.PI, GR = PI / 180;
+const el = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
+const kl = k => Math.min(1, Math.max(0, k)), mjuk = k => (k = kl(k), k * k * (3 - 2 * k)), lerp = (a, b, k) => a + (b - a) * k;
+const bump = (a, b, t, r = 0.3) => mjuk((t - a) / r) * mjuk((b - t) / r);
+const $ = id => document.getElementById(id);
+const MARK = 880, U = 1500;   // marken (y) och px per världsenhet (076:s höjder: leoparden 0,335, kon 0,3, katten 0,19, kattungen 0,11)
+
+// ---------- bilderna ----------
+async function bild(url) { const im = new Image(); im.src = url; await im.decode(); return im; }
+function ruta(ims, S) {   // ihopritade lagrens synliga ruta
+  const c = new OffscreenCanvas(S, S), x = c.getContext('2d'); for (const im of ims) x.drawImage(im, 0, 0, S, S);
+  const a = x.getImageData(0, 0, S, S).data; let x0 = S, x1 = 0, y0 = S, y1 = 0;
+  for (let y = 0; y < S; y++) for (let i = 0; i < S; i++) if (a[(y * S + i) * 4 + 3] > 40) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (y < y0) y0 = y; y1 = y; }
+  return { x0, x1, y0, y1, w: x1 - x0, h: y1 - y0, a, S };
+}
+const SAK = {};
+async function sak(n, fil, hojd) { const im = await bild(R + fil); SAK[n] = { w: im.naturalWidth, h: im.naturalHeight, url: R + fil, s: hojd / im.naturalHeight }; }
+
+// en punkt i ett elements egna koordinater → bild (hela kedjan av transformer)
+function pt(e, [x, y]) { const m = $('kam').getScreenCTM().inverse().multiply(e.getScreenCTM()), q = new DOMPoint(x, y).matrixTransform(m); return [q.x, q.y]; }
+
+// ---------- leoparden ----------
+let L, G, LEOS;
+const FOT = () => L.FOTTER || 922;
+function leoRita(x, y, f, p) { G.setAttribute('transform', `translate(${x} ${y}) scale(${LEOS}) translate(-512 ${-FOT()})`); L.rita(G, f, p);
+  for (const n of ['l', 'r']) G.querySelector('.byxben-' + n).setAttribute('transform', G.querySelector('.leg-' + n).getAttribute('transform') || ''); }
+// tassarnas mitt i bild: alla armbilder som syns, HAND-punkten genom bildens CTM
+function tassar() {
+  const ut = [], sm = $('kam').getScreenCTM().inverse();
+  for (const e of G.querySelectorAll('image')) {
+    const c = [...e.classList][0] || ''; if (!c.startsWith('arm-')) continue;
+    let syns = true; for (let n = e; n && n !== G; n = n.parentNode) { const cs = getComputedStyle(n); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.5 || n.getAttribute?.('opacity') === '0') syns = false; }
+    if (!syns) continue;
+    const h = L.HAND[c.includes('arm-r') ? 'r' : 'l'], m = sm.multiply(e.getScreenCTM()), q = new DOMPoint(h[0], h[1]).matrixTransform(m);
+    ut.push({ c, x: q.x, y: q.y });
+  }
+  return ut;
+}
+const A = () => L.ARMROR;
+const glad = () => L.blanda('neutral', 'glad', 0.6);
+const B = n => L.blanda('neutral', n, 1);
+
+// ---------- saker ----------
+function sakRita(e, n, x, y, o = {}) {   // x, y: fotpunkten (botten mitt); o.rot kring o.kring ([x, y] i bild), o.skala
+  const S = SAK[n], s = S.s * (o.skala || 1), w = S.w * s, h = S.h * s;
+  e.style.display = o.syns === false ? 'none' : '';
+  e.setAttribute('transform', (o.rot ? `rotate(${o.rot} ${o.kring[0]} ${o.kring[1]}) ` : '') + `translate(${x - w / 2} ${y - h}) scale(${s})`);
+}
+
+// ---------- korten till boken (boken.js): genomskinliga bilder 1920 × 1080, foten i (960, 1008), 2700 px per världsenhet ----------
+const img = (n, p) => el('image', { href: SAK[n].url, width: SAK[n].w, height: SAK[n].h }, p);
+async function bygg() {
+  L = await v2rigg('leoparden-lova'); G = L.figur(512, FOT(), 1, $('mitt')); for (const r of $('kam').querySelectorAll(':scope > rect')) r.remove();
+  document.body.style.background = document.documentElement.style.background = 'transparent';
+  const KL = '/assets/karaktarer/leoparden-lova/klader/lova-klader-lager.png';
+  G.querySelector('.mage').insertAdjacentHTML('afterend', `<g class="klader"><image href="${KL}" width="1024" height="1024"/></g>`);
+  G.querySelector('.kropp').insertAdjacentHTML('beforebegin', '<g class="byxben-l"></g><g class="byxben-r"></g>');
+  LEOS = 0.335 * U / (FOT() - 104); await sak('kanna', 'vattenkanna/cut/vattenkanna.png', 0.1 * U);
+}
+const droppe = (x, y, k = 1) => el('path', { d: `M${x} ${y - 15 * k} Q${x + 11 * k} ${y + 2} ${x} ${y + 9 * k} Q${x - 11 * k} ${y + 2} ${x} ${y - 15 * k} Z`, fill: '#4FA9E0', stroke: '#EAF6FD', 'stroke-width': 1.5 }, $('ov'));
+window.visa = n => {
+  $('rubrik').textContent = ''; $('ov').innerHTML = ''; let f = glad(), p = { ...L.POSE0 };
+  $('kam').setAttribute('transform', `translate(960 540) scale(1.8) translate(-600 ${-(MARK - 260)})`);
+  if (n === 'vattna') {
+    [f, p] = A().bara(f, p, 1, { hand: 1 }); [f, p] = A().satt(f, p, 1, 22, 1); p = { ...p, hall: [0, 1], luta: 2, boj: 3 }; f = { ...f, titt: [11, 8] };
+    leoRita(600, MARK, f, p);
+    const t = tassar().filter(q => q.c.startsWith('arm-r')).sort((a, b) => b.x - a.x)[0], e = img('kanna', $('ov'));
+    e.setAttribute('transform', `translate(${t.x} ${t.y}) rotate(34) scale(${SAK.kanna.s}) translate(-144 -36)`);
+    const [px, py] = pt(e, [366, 84]);
+    for (const s of [-1, 0, 1]) for (let i = 0; i < 5; i++) { const u = (i + 0.35 * (s + 1)) / 5.4; droppe(px + 16 + 34 * Math.sqrt(u) + s * (9 + 30 * u), lerp(py - 2, MARK - 40, 0.25 * u + 0.75 * u * u), 1.15); }
+  } else if (n === 'bort') leoRita(600, MARK, { ...L.blanda(f, 'forvanad', 0.5), titt: [10, -8] }, { ...p, armar: [50, 50], boj: 4, luta: 2, strack: 0.02 });
+  else if (n === 'vand') leoRita(600, MARK, { ...f, titt: [-12, 0] }, { ...p, rikt: -0.9 });
+  else if (n === 'glad') leoRita(600, MARK, L.blanda(f, 'jatteglad', 1), p);
+  else if (n === 'oj') leoRita(600, MARK, { ...L.blanda(f, 'forvanad', 0.6), titt: [11, 4] }, { ...p, armar: [40, 40] });
+  else if (n === 'skylt-hej') leoRita(600, MARK, f, p);
+  G.style.display = n.startsWith('fagel') ? 'none' : '';
+  if (n.startsWith('fagel')) { $('kam').setAttribute('transform', ''); const o = { 'fagel-flyger': { flax: 1, t: 0.1, oppen: 0.7 }, 'fagel-ater': { oppen: 0.8 }, 'fagel-sitter': {} }[n];
+    $('ov').innerHTML = `<g transform="translate(960 1008) rotate(${n === 'fagel-ater' ? 14 : n === 'fagel-flyger' ? -14 : 0}) translate(-459 -678)">${fagelSvg('bla', o)}</g>`; }
+};
+bygg().then(() => { window.klar = true; }).catch(e => { document.title = 'FEL ' + e.message; console.error(e); });
+</script></body></html>

@@ -2,6 +2,8 @@
 
 Skriven 12 dec 2026 (Sanna: *"plan more german translation of best performing videos but not songs"*). Sanna sa ja till Mama och runda 1 den 12–13 dec; 064 och 065 är inspelade 13 dec. Receptet är det engelska (`../kanal-en/plan-alla-avsnitt.md`) plus lärdomarna från 077 på tyska.
 
+Shorts: [`plan-shorts.md`](plan-shorts.md).
+
 ## Urval
 
 Visningar på Lilla Kritan 12 dec, avlästa på kanalsidan. Per dag är ungefärligt (YouTube visar bara dagar eller veckor). Sånger, sångmixar, julluckor och pussel är borta. Alla i listan ligger ute på svenska och har en färdig engelsk film, så tajmningsväxel, ordtider och miniatyrmall finns.

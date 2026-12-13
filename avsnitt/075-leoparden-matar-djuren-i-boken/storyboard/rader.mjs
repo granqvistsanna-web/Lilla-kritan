@@ -199,10 +199,12 @@ export const AT = { FALL: 0.42, '23c': { ga: [1.0, 3.0], vand: 2.0, knuff: 3.5, 
   '23d': { knuff: 2.9, slapp: [3.15, 3.35], bett: [6.7, 7.2, 7.8, 8.3] },
   '23e': { knuff: 3.1, slapp: [3.3, 3.45, 3.6, 3.8, 4.0], bett: [6.0, 6.5, 7.0, 7.5, 8.0], hem: [6.0, 8.3] } };
 export const RAKNAA = { '23c': ['90', 4.75, ORD.a90], '23d': ['91', ORD.r91, ORD.a91] };
+// EN (Sanna 2026-12-12, 075-en 2:43 "only use numbers stickers when counting"): inget märke och inget pop på "One apple!", bara när hon räknar
+export const MARKTA = id => RAKNAA[id] && !(EN && id === '23c');
 const KNAP = i => `knaper-morot/knaper-morot-${i % 3 + 1}`;
 const applen = (id, d, malin, fore, efter, bild) => { const a = AT[id];
   return { id, d, plats: 'Uppslag 3, äppelträdet, grisen och leoparden', malin, bild, ljudtext: 'prassel-lov, apple-studs, knaper-morot',
-    ljud: [...fore, ...(RAKNAA[id] ? RAKNAA[id][2].map(o => ['pop/pop-1', RAKNAA[id][1] + o, 0.4]) : []), ['prassel-lov/prassel-lov-1', a.knuff - 0.05], ...a.slapp.map((s, i) => [`apple-studs/apple-studs-${i % 3 + 1}`, s + AT.FALL, 0.8]),
+    ljud: [...fore, ...(MARKTA(id) ? RAKNAA[id][2].map(o => ['pop/pop-1', RAKNAA[id][1] + o, 0.4]) : []), ['prassel-lov/prassel-lov-1', a.knuff - 0.05], ...a.slapp.map((s, i) => [`apple-studs/apple-studs-${i % 3 + 1}`, s + AT.FALL, 0.8]),
       ...a.bett.flatMap((b, i) => [[KNAP(i), b - 0.05, 0.85], ['nom/nom-2', b + 0.1, 0.5]]), ...efter], s: { vy: 'trad' } }; };
 // hönans tre ägg och kycklingarna (7/12 kväll, "counting eggs … three eggs, and then bigger anticipation when chicks show up"). VARP:
 // [rad, ploppet, Malins replik, s in]. KLACK: i vilken ordning äggen kläcks (0 = vänster), och när [rad, sprickan, kycklingen upp]

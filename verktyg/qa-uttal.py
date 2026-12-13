@@ -26,7 +26,8 @@ REPO = Path(__file__).resolve().parent.parent
 ORDBOK = REPO / 'verktyg/uttal-de.json'
 MODELL = 'facebook/wav2vec2-xlsr-53-espeak-cv-ft'
 UTTAL_FEL, UTTAL_KOLLA = -5.0, -2.5     # ljudets värde (0 = hördes som väntat)
-BET_FEL, BET_KOLLA = -6.0, -2.2         # betonad vokal minus starkaste andra, dB + 0,35 · halvtoner
+BET_KOLLA = -2.2                        # betonad vokal minus starkaste andra, dB + 0,35 · halvtoner. Under det jämförs repliken med Macens tyska röster
+BET_MARG, BET_FEL = 1.0, 3.0            # så mycket under den lägsta av dem: lyssna, troligt fel
 START, SLUT = -35, -45                  # dB under talet: rena filer börjar under −40 och slutar under −60
 HACK = 14                               # hack i vågen: gånger över det vanliga
 HAL = 0.10                              # s tystnad inne i ett ord (en vanlig p/t/k-paus är kortare)
@@ -143,6 +144,17 @@ def betoning(x, U, i, slut):
     P = [(b, e + .35 * ((h if h is not None else mitt) - mitt)) for b, e, h in v]
     return float(next(q for b, q in P if b) - max(q for b, q in P if not b))
 
+def facit(L, text, W, val, i):
+    """Samma mått för ord i när Macens tyska röster läser samma replik. Tonen faller i slutet av en mening, så ord med sen betoning
+    (Leopard, Marienkäfer) mäter lågt även när de är rätt (2026-12-13: nio av nio rätta röster låg på -7 till +1 för Marienkäfer)."""
+    ut = []
+    for v in re.findall(r'^(.+?) +de_DE', subprocess.run(['say', '-v', '?'], capture_output=True, text=True).stdout, re.M):
+        with tempfile.NamedTemporaryFile(suffix='.wav') as w:
+            subprocess.run(['say', '-v', v, '-o', w.name, '--data-format=LEI16@24000', text], check=True); x = ljud(w.name)
+        b = betoning(x, L.linje(x, [(o, q[0]) for o, q in zip(W, val)]), i, len(x) / SR)
+        if b is not None: ut.append(b)
+    return ut
+
 # ---------- klipp ----------
 def hack(x):
     """Ställen där vågen hoppar: ett klipp utan övergång. Skillnaden i andra derivatan mot omgivningen (44,1 kHz)."""
@@ -152,6 +164,7 @@ def hack(x):
         j = i + int(d[i:i + n].argmax()); om = np.r_[d[max(0, j - n):max(0, j - 12)], d[j + 12:j + n]]
         if len(om) < n: continue
         k = d[j] / (np.percentile(om, 95) + 1e-4)
+        if d[j] < .01 * abs(x).max(): continue               # brus i tystnaden före och efter talet
         if k > HACK / 2 and (not ut or j / 44100 - ut[-1][0] > .02): ut.append((j / 44100, float(k)))
     return ut
 
@@ -211,7 +224,8 @@ def granska(rader, film=None):
             b = betoning(x, U, i, slut) if mina and not re.search(re.escape(w) + r'\?', text) else None   # sist i en fråga går tonen upp av sig själv
             if b is not None:
                 ra.append((w, round(b, 1)))
-                if b < BET_KOLLA: fynd.append(('fel' if b < BET_FEL else 'kolla', 'betoning', w, f'{b:.0f}'))
+                if b < BET_KOLLA and (ref := facit(L, text, W, val, i)) and b < min(ref) - BET_MARG:
+                    fynd.append(('fel' if b < min(ref) - BET_FEL else 'kolla', 'betoning', w, f'{b:.1f}, tyska röster {min(ref):.1f} till {max(ref):.1f}'))
             for a, c in tysta(x):
                 if mina and a > mina[0]['a'] + .03 and c < mina[-1]['a'] and c - a > HAL: fynd.append(('fel', 'klipp', w, f'{c - a:.2f} s tystnad mitt i ordet'))
         db = 10 * np.log10((x[:len(x) // 80 * 80].reshape(-1, 80) ** 2).mean(1) + 1e-12); db -= np.percentile(db, 90)

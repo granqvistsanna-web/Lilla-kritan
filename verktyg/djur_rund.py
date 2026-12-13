@@ -16,7 +16,8 @@ delarna läggs efter några få mått, satta efter Sannas förlagor (ko-rund, gr
    "oga": [[fx, fy, r], [fx, fy, r]], "kinder": [[fx, fy, r], ...], "mun": [fx, fy, bredd]   (andel av huvudets bredd)
    "kind_farg": "#EE8C95",
    "ben": {"farg": "#E9D9BC", "klov": "#4A3328", "langd": 0.2, "bredd": 0.19},             i R
-   "svans": {"sort": "tofs" | "knorr" | "bild" (+ "fil", "fäste" i bilden, "skala", "vrid"), "farg": "...", "tofs": "#2E2A28", "vinkel": -15, "storlek": 1}}
+   "nos": [fx, fy, r], "nos_farg": "#E88A96",          valfritt: nosen i kod (musen, igelkotten), annars är den målad på huvudet
+   "svans": {"sort": "mus" | "stump" ("langd", "bredd") | "tofs" | "knorr" | "bild" (+ "fil", "fäste" i bilden, "skala", "vrid"), "farg": "...", "tofs": "#2E2A28", "vinkel": -15, "storlek": 1}}
 Skriver cut/<namn>-*.png, <namn>-rigg.json (samma form som docka_fyra.py + kodben.py läser i 075:s djurRigg,
 plus "kinder" och "kind_farg") och prov.jpg (vila, gå med lyfta diagonala benpar, äta med sänkt huvud).
 """
@@ -36,7 +37,7 @@ hex_ = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], float)
 
 # ---- bitarna på arket: störst = kropp, sedan huvud, de två minsta = öron (vänster, höger)
 J = np.asarray(Image.open(mapp / S['ark']).convert('RGB'))
-gra = (J.max(2).astype(int) - J.min(2) < 14) & (J.min(2) > 150)     # grå skugga under bitarna bort
+gra = (J.max(2).astype(int) - J.min(2) < 14) & (J.min(2) > S.get('skugga_fran', 150))     # grå skugga under bitarna bort (grå djur: höj skugga_fran, musen 215)
 fyll = ndimage.binary_fill_holes(ndimage.binary_closing((J.min(2) < 228) & ~gra, iterations=3))
 lab, n = ndimage.label(ndimage.binary_opening(fyll, iterations=2))
 stl = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1)); ids = 1 + np.argsort(-stl)[:4]
@@ -147,6 +148,11 @@ elif sv:
         v = np.linspace(0, 2.2 * np.pi, 220); r_ = r0 * (1 - 0.55 * v / (2.2 * np.pi))   # spiral: inre varvet syns innanför
         mitt = ut_ + ut * r0   # slingan ligger utanför kroppen
         kurva = np.vstack([np.linspace(rot, ut_, 20, endpoint=False), mitt + (-ut[None] * np.cos(v)[:, None] - nor[None] * np.sin(v)[:, None]) * r_[:, None]])
+    elif sv['sort'] == 'mus':   # lång, mjuk S-båge uppåt (musen 078). Längden = storlek, pennans bredd = bredd
+        u = np.linspace(0, 1, 80)[:, None]; lg = sv.get('langd', 1.0) * Rr
+        kurva = rot + np.array([1, 0])[None] * lg * (0.75 * np.sin(u * np.pi * 0.62) - 0.10 * u ** 3) + np.array([0, 1])[None] * lg * (0.16 * np.sin(u * np.pi) - 0.85 * u ** 2)
+    elif sv['sort'] == 'stump':  # kort, rund stump (igelkotten 078)
+        kurva = rot + ut[None] * np.linspace(0, 1, 30)[:, None] * sv.get('langd', 0.3) * Rr
     else:                       # hänger: ut och ner i en båge
 
         u = np.linspace(0, 1, 60)[:, None]
@@ -167,7 +173,8 @@ for k, a in B.items(): Image.fromarray(a).save(mapp / 'cut' / f'{namn}-{k}.png',
 lager = ['svans'] * ('svans' in B) + ['ben-1', 'ben-3', 'ben-2', 'ben-4', 'body', 'ora-1', 'ora-2', 'huvud']
 pp = lambda L: [[*(round(v) for v in hp(fx, fy)), round(r * HW)] for fx, fy, r in L]
 R_ = {'storlek': 1024, 'kropp': f'cut/{namn}-body.png', 'lager': lager, 'delar': rigg,
-      'oga': pp(S['oga']), 'mun': pp([S['mun']])[0], 'kinder': pp(S.get('kinder', [])), 'kind_farg': S.get('kind_farg', '#E98A8A')}
+      'oga': pp(S['oga']), 'mun': pp([S['mun']])[0], 'kinder': pp(S.get('kinder', [])), 'kind_farg': S.get('kind_farg', '#E98A8A'),
+      **({'nos': pp([S['nos']])[0], 'nos_farg': S['nos_farg']} if 'nos' in S else {})}
 json.dump(R_, open(mapp / f'{namn}-rigg.json', 'w'), indent=1, ensure_ascii=False)
 
 
@@ -184,6 +191,10 @@ def ansikte(ut, st, hvp):
     for x, y, r in R_['oga']:
         x, y = t(x, y); d.ellipse([x - r, y - r * 1.12, x + r, y + r * 1.12], fill=(43, 37, 35))
         d.ellipse([x - r * 0.67, y - r * 0.72, x - r * 0.03, y - r * 0.08], fill=(255, 255, 255, 215))
+    if 'nos' in R_:   # nosen i kod (musen och igelkotten 078): egen del, kan vicka när djuret nosar
+        x, y, r = R_['nos']; x, y = t(x + st.get('nos', 0), y - abs(st.get('nos', 0)) * 0.5); f = hex_(R_['nos_farg']).astype(int)
+        d.ellipse([x - r, y - r * 0.8, x + r, y + r * 0.8], fill=tuple((f * 0.8).astype(int))); d.ellipse([x - r * 0.84, y - r * 0.64, x + r * 0.84, y + r * 0.64], fill=tuple(f))
+        d.ellipse([x - r * 0.45, y - r * 0.5, x + r * 0.05, y - r * 0.15], fill=(255, 255, 255, 110))
     mx, my, w = R_['mun']; o = st.get('mun', 0)
     a, b, c = t(mx - w / 2, my - 3), t(mx, my + 6 + o * 1.6), t(mx + w / 2, my - 3)
     kur = [((1 - u) ** 2 * a[0] + 2 * u * (1 - u) * b[0] + u * u * c[0], (1 - u) ** 2 * a[1] + 2 * u * (1 - u) * b[1] + u * u * c[1]) for u in np.linspace(0, 1, 20)]
@@ -205,7 +216,7 @@ def bygg(st):
     return ut.convert('RGB')
 
 
-lagen = [bygg({}), bygg({'ben-1': -26, 'ben-4': -26, 'svans': 12, 'ora-1': 8, 'ora-2': -8, 'huvud': -3}),
+lagen = [bygg({}), bygg({'ben-1': -26, 'ben-4': -26, 'svans': 12, 'nos': 6, 'ora-1': 8, 'ora-2': -8, 'huvud': -3}),
          bygg({'ned': 0.1 * Rr, 'huvud': 6, 'mun': 8, 'ora-1': -6, 'ora-2': 6, 'svans': -8})]
 prov = Image.new('RGB', (3072, 1024)); [prov.paste(p, (i * 1024, 0)) for i, p in enumerate(lagen)]
 prov.resize((1536, 512)).save(mapp / 'prov.jpg', quality=88)

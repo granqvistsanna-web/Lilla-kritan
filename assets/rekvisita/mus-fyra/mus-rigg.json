@@ -1,0 +1,109 @@
+{
+ "storlek": 1024,
+ "kropp": "cut/mus-body.png",
+ "lager": [
+  "svans",
+  "ben-1",
+  "ben-3",
+  "ben-2",
+  "ben-4",
+  "body",
+  "ora-1",
+  "ora-2",
+  "huvud"
+ ],
+ "delar": {
+  "huvud": {
+   "fil": "cut/mus-huvud.png",
+   "vridpunkt": [
+    476,
+    680
+   ]
+  },
+  "ora-1": {
+   "fil": "cut/mus-ora-1.png",
+   "vridpunkt": [
+    232,
+    474
+   ]
+  },
+  "ora-2": {
+   "fil": "cut/mus-ora-2.png",
+   "vridpunkt": [
+    503,
+    474
+   ]
+  },
+  "ben-3": {
+   "fil": "cut/mus-ben-3.png",
+   "vridpunkt": [
+    403,
+    946
+   ]
+  },
+  "ben-4": {
+   "fil": "cut/mus-ben-4.png",
+   "vridpunkt": [
+    469,
+    960
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/mus-ben-1.png",
+   "vridpunkt": [
+    625,
+    946
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/mus-ben-2.png",
+   "vridpunkt": [
+    691,
+    960
+   ]
+  },
+  "svans": {
+   "fil": "cut/mus-svans.png",
+   "vridpunkt": [
+    772,
+    769
+   ]
+  }
+ },
+ "oga": [
+  [
+   264,
+   526,
+   28
+  ],
+  [
+   470,
+   526,
+   28
+  ]
+ ],
+ "mun": [
+  367,
+  676,
+  81
+ ],
+ "kinder": [
+  [
+   188,
+   615,
+   46
+  ],
+  [
+   546,
+   615,
+   46
+  ]
+ ],
+ "kind_farg": "#F09AA6",
+ "nos": [
+  367,
+  606,
+  38
+ ],
+ "nos_farg": "#EE8E9C"
+}

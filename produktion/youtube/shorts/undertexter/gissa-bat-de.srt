@@ -1,0 +1,23 @@
+1
+00:00:00,300 --> 00:00:02,490
+Rate mal, was der Malstift malt!
+
+2
+00:00:07,260 --> 00:00:09,095
+Hm, mal überlegen.
+
+3
+00:00:09,695 --> 00:00:11,040
+Was wird das wohl?
+
+4
+00:00:16,090 --> 00:00:17,190
+Ein Boot!
+
+5
+00:00:17,890 --> 00:00:20,025
+Das Boot schaukelt auf dem Wasser.
+
+6
+00:00:25,025 --> 00:00:26,716
+Tschüss! Bis bald!

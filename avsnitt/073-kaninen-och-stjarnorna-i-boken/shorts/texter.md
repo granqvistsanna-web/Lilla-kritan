@@ -1,6 +1,6 @@
 # Kaninen och stjärnorna i boken (073, Kritans bok) – 4 Shorts
 
-Klippta ur `film/avsnitt-073.mp4` med `avsnitt/gor-shorts-ur-srt.py 073` (2026-12-09): stående 1080×1920, hela 16:9-bilden i mitten med en suddig kopia bakom, 0,3 s toning, −14 LUFS. Undertexter: `.srt` bredvid varje film, ur `film/avsnitt-073.sv.srt`. Klippen börjar och slutar mellan Malins repliker.
+Klippta ur `film/avsnitt-073.mp4` med `avsnitt/gor-shorts-ur-srt.py 073` (2026-12-09, omklippta 2026-12-13 ur filmen med fix 11): stående 1080×1920, hela 16:9-bilden i mitten med en suddig kopia bakom, 0,3 s toning, −14 LUFS. Undertexter: `.srt` bredvid varje film, ur `film/avsnitt-073.sv.srt`. Klippen börjar och slutar mellan Malins repliker.
 
 **Samma för alla:** Gjort för barn: **Ja**. Språk: svenska. Spellista: **Korta klipp – lilla kritan**. Undertexter → Ladda upp fil → Med tidskoder. Relaterad video: Kaninen och stjärnorna i boken.
 
@@ -16,7 +16,7 @@ Var är månen? 🌙 | Kaninen och stjärnorna i boken | lilla kritan
 ```
 Det är så mörkt i boken, så kritan ritar något runt. Månen lyser, och där kommer två långa öron!
 
-Hela avsnittet: https://youtu.be/D9yPzDToWeE
+Hela avsnittet: https://youtu.be/oFwU5Qjd1YQ
 
 #shorts #lillakritan
 ```
@@ -29,7 +29,7 @@ Hopp, hopp … blink! ⭐ | Kaninen och stjärnorna i boken | lilla kritan
 ```
 När kaninen hoppar kommer det en stjärna till. Vi räknar: en, två, tre stjärnor!
 
-Hela avsnittet: https://youtu.be/D9yPzDToWeE
+Hela avsnittet: https://youtu.be/oFwU5Qjd1YQ
 
 #shorts #lillakritan
 ```
@@ -42,7 +42,7 @@ Vems spår är det? 🐾 | Kaninen och stjärnorna i boken | lilla kritan
 ```
 Små spår i snön – vem har gått här? En fågel, en ekorre och till sist kaninens egna spår!
 
-Hela avsnittet: https://youtu.be/D9yPzDToWeE
+Hela avsnittet: https://youtu.be/oFwU5Qjd1YQ
 
 #shorts #lillakritan
 ```
@@ -55,7 +55,7 @@ Ett mjukt täcke 🌙🐰 | Kaninen och stjärnorna i boken | lilla kritan
 ```
 Snön är kall att sova i, så kritan ritar något mjukt. Ett täcke – vad skönt!
 
-Hela avsnittet: https://youtu.be/D9yPzDToWeE
+Hela avsnittet: https://youtu.be/oFwU5Qjd1YQ
 
 #shorts #lillakritan
 ```

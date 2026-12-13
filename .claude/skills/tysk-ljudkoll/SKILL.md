@@ -23,7 +23,7 @@ Rapporten hamnar i `avsnitt/NNN-namn/de/granskning.html`.
 
 | Kontroll | Hur | Prov 2026-12-13 (inlagda fel) |
 |---|---|---|
-| **Betoning** | styrka och tonhöjd i den vokal Wiktionary säger ska vara betonad, mot ordets andra vokaler | 11 av 15 hittade, inga falsklarm på originalen. Ett av de missade stod sist i en fråga, och de hoppas över |
+| **Betoning** | styrka och tonhöjd i den vokal Wiktionary säger ska vara betonad, mot ordets andra vokaler. Ser det lågt ut läser Macens nio tyska röster samma replik, och det larmar bara om Mama ligger under alla | 11 av 15 hittade, inga falsklarm på originalen. Ett av de missade stod sist i en fråga, och de hoppas över |
 | **Uttal** | en modell som skriver ljud, inte ord | 7 av 9 hittade, dessutom svensk och amerikansk brytning. Missade *Küh* och *swei* |
 | **Klippt** | filen börjar eller slutar mitt i ljudet, tystnad mitt i ett ord, hack i vågen | början 10 av 10, slut 10 av 10, lucka 9 av 10. En snygg skarv där en bit av ordet fattas: 5 av 10 |
 | **I filmen** | letar upp varje röstfil i filmens ljud och ser om något fattas | 3 av 3, inga falsklarm på 153 repliker |
@@ -35,17 +35,18 @@ Rapporten hamnar i `avsnitt/NNN-namn/de/granskning.html`.
 1. Kör verktyget.
 2. Sortera fynden. Läs `betoning` och `klipp` först, de är säkrast och det Sanna hör mest. Ett **uttal**-fynd väger tungt när whisper också hör fel på raden, när flera ljud i samma ord är flaggade eller när samma ord flaggas i flera repliker. Ensamma gula ljud i *die, der, eine* och ljudord (*knirsch, plopp, mampf, gluck*) är oftast brus.
 3. Säg aldrig att tyskan är godkänd. Säg vad som är kollat och vad som är kvar att lyssna på. Du kan inte själv höra ljudet.
-4. Svara Sanna med högst tio rader, tydligaste felen först: `replik | vad som är fel | så ska det låta | gör så här`. Skriv betoningen med stora bokstäver som en svensk kan läsa: *le-o-PARD, ka-ROT-te, ma-RI-en-kä-fer*. Visa sedan rapporten.
-5. Sanna lyssnar: repliken, sedan den tyska inspelningen under. Hon behöver inte kunna tyska, bara höra om tyngden ligger på samma ställe.
-6. Det hon dömer ut rättas enligt nedan. Det hon säger låter bra lämnas.
+4. **Be aldrig Sanna avgöra om tyskan låter rätt.** Hon kan inte bedöma det (Sanna 2026-12-13: *"jag kan inte bedöma om det är rätt eller fel"*, *"om du tror att det är fel, skapa nya lines"*). Du bestämmer: tror du att en replik är fel görs den om enligt nedan.
+5. Svara kort: vilka repliker som var fel, vad som gjordes och hur nya tagningen mätte mot den gamla. Skriv betoningen så att en svensk kan läsa den: *le-o-PARD, ka-ROT-te, ma-RI-en-kä-fer*. Säg rakt ut vad som fortfarande är osäkert. Är något osäkert även efter omtagning är svaret en tysktalande, inte Sanna.
 
 ## Rätta
 
-Fråga före ny inspelning, den kostar krediter. Samla alla omtagningar i en omgång.
+Omtagningar av enstaka repliker som du tror är fel görs utan att fråga (Sanna 2026-12-13). Hela avsnitt kostar mer: fråga först. Samla omtagningarna i en omgång, gör tre tagningar av varje och välj den som mäter bäst i kollen.
 
 - **Klippt i röstfilen:** dela om originaltagningen med `verktyg/dela-tagning.py` (`SPRAK=de`) och flytta snittet. Finns inte slutet i tagningen: spela in repliken igen.
 - **Klippt i filmen:** filen är hel, felet är tiden. Rätta i `storyboard/` så att repliken hinner klart före nästa rad eller bildklippet.
-- **Betoning eller uttal:** spela in raden igen med grannraderna i samma tagning, så att tonen hänger ihop, och kör kollen på den nya filen. Blir det fel två gånger: prova en annan ordning i meningen eller ett annat ord ur `tysk-putsning/ordlista.md`. Stavningsknep (*Leo-Pard*) är inte provade; visa Sanna resultatet innan de används.
+- **Betoning eller uttal:** spela in raden igen med grannraderna i samma tagning, så att tonen hänger ihop, och kör kollen på den nya filen. Blir det fel två gånger: prova en annan ordning i meningen eller ett annat ord ur `tysk-putsning/ordlista.md`. Accent i texten (*Leopárd*, *Maríenkäfer*) hjälpte inte på åtta försök (2026-12-13). Kolla filslutet på den nya tagningen: ett andetag före nästa replik kan följa med.
+- **Larmar alla tagningar på samma ord** är det troligen mätningen som har fel, inte rösten. Så var det med *Marienkäfer*.
+- **Byt i filmen utan att rendera om bilden:** samma start, styrka (−3 dBFS) och ungefär samma längd, `render.mjs <scen> --de --bara-ljud`, sedan mixen ur `satt-ihop.sh`
 - Ett ord som blir fel gång på gång antecknas under "Svåra ord" nedan.
 
 ## Ordboken
@@ -56,9 +57,12 @@ Fråga före ny inspelning, den kostar krediter. Samla alla omtagningar i en omg
 
 | Ord | Vad | Var |
 |---|---|---|
-| Leopard | ska vara le-o-PARD, låter ofta som LE-o-pard | 077, replik 03 och 45 |
-| zur Kuh | låter som *so cool* | 077, replik 12 |
-| Eimer | whisper hör *einmal* | 077, replik 42 |
+| Leopard | ska vara le-o-PARD, blir ofta LE-o-pard sist i en replik | 077, replik 03 och 45, omtagna 2026-12-13 |
+| zur Kuh | lät som *so cool* | 077, replik 12, omtagen 2026-12-13 |
+| Malstift | ska vara MAL-stift | 077, replik 33, omtagen 2026-12-13 |
+| Eimer | whisper hör *einmal*, uttalet mäter rätt | 077, replik 42 |
+| Knirsch | *sch* blir *s* i alla Mamas tagningar, inte hos de tyska rösterna | bytt till *Stapf, stapf!* i 064, replik 12 |
+| Stöcke | *ö* blir *ä* i alla Mamas tagningar, inte hos de tyska rösterna | bytt till *Äste* i 064, replik 45 |
 
 ## Provat och bortvalt (2026-12-13)
 

@@ -1,0 +1,23 @@
+1
+00:00:00,300 --> 00:00:02,540
+Hallo! Komm, wir raten mal!
+
+2
+00:00:06,950 --> 00:00:08,540
+Oh! Schau mal!
+
+3
+00:00:09,140 --> 00:00:10,485
+Was wird das wohl?
+
+4
+00:00:16,155 --> 00:00:17,430
+Ein Flugzeug!
+
+5
+00:00:18,130 --> 00:00:20,360
+Das Flugzeug fliegt ganz hoch!
+
+6
+00:00:24,160 --> 00:00:26,330
+Danke fürs Mitraten! Tschüss!
