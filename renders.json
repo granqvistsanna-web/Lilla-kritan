@@ -1,5 +1,5 @@
 {
- "at": 1797185616,
+ "at": 1797185629,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro-en --de",
@@ -172,6 +172,11 @@
    "vad": "render",
    "koad": 1797185571,
    "start": 1797185616
+  },
+  {
+   "text": "produktion/three-rum/render.mjs --de",
+   "vad": "kontroll",
+   "koad": 1797185629
   }
  ]
 }
