@@ -1,5 +1,5 @@
 {
- "at": 1797182865,
+ "at": 1797182904,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro-en --de",
@@ -172,6 +172,11 @@
    "text": "produktion/youtube/alfabet/satt-ihop.sh --en",
    "vad": "sätter ihop",
    "koad": 1797182694
+  },
+  {
+   "text": "avsnitt/082-traktorn-kor-i-boken/scener",
+   "vad": "kontroll",
+   "koad": 1797182903
   }
  ]
 }
