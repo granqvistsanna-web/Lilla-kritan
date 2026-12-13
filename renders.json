@@ -1,5 +1,5 @@
 {
- "at": 1797185629,
+ "at": 1797185706,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro-en --de",
@@ -36,14 +36,6 @@
    "koad": 1797180794,
    "start": 1797181891,
    "slut": 1797181893,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/arstider/fagel/fagel-staende.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1797180910,
-   "start": 1797181466,
-   "slut": 1797181478,
    "kod": 0
   },
   {
@@ -171,7 +163,9 @@
    "text": "produktion/youtube/pussel/pussel-mix-9.mp4",
    "vad": "render",
    "koad": 1797185571,
-   "start": 1797185616
+   "start": 1797185616,
+   "slut": 1797185706,
+   "kod": 0
   },
   {
    "text": "produktion/three-rum/render.mjs --de",
