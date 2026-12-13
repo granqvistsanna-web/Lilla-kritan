@@ -2,7 +2,7 @@
 
 Andra musikvideon i **Kritans bok**, efter receptet [`format/kritans-musik.md`](../../format/kritans-musik.md) (utkast, prövas på [081 Lilla morot](../081-lilla-morot-i-boken/manus.md)). Sannas idé 2026-12-13: *"mata hästen med morot"*, *"köra traktor"*. Sången är hennes egen (`sang.m4a`, tagning 2, 2:06, oförändrad). Filmen blir ca 2:10, före prenumerera-kort och outro.
 
-**Utan bok (Sanna 2026-12-13: *"kritans bok style but no book"*):** samma papperskort, ljus, skuggor och djup som i Kritans bok, men ingen bok. Landet fyller hela bilden, ingen öppning eller stängning.
+**Utan bok (Sanna 2026-12-13: *"kritans bok style but no book"*):** samma papperskort och djup som i Kritans bok (neutralt ljus och en skugga per sak), men ingen bok. Landet fyller hela bilden, ingen öppning eller stängning.
 
 ## Status
 
@@ -11,6 +11,7 @@ Andra musikvideon i **Kritans bok**, efter receptet [`format/kritans-musik.md`](
 | 0 · Plan | ✅ kaninen kör, släp 4 (Sanna 2026-12-13, *"Ja, kör"*) |
 | 1 · Körprov och stillbilder | körprovet (refräng 1): `film/korprov.mp4`. Röken gjordes om efter Sannas *"smoke from tractor overlaps weird"* (2026-12-13). 25 stillbilder för hela sången: [`stillbilder-1.jpg`](storyboard/stillbilder-1.jpg), [`stillbilder-2.jpg`](storyboard/stillbilder-2.jpg), ✅ Sanna 2026-12-13 (*"Ja, rendera"*). Hela sången byggs i `scener/landet/` |
 | 2 · Förhandsvisning och `--kontroll` | kontrollen klar 2026-12-13 (inga krockar), förhandsvisningen av hela sången: `film/forhandsvisning-082.mp4`, upplagd på feedbacksidan (`#082`), **väntar på Sanna**. Rättat i scenen efteråt: moroten kastas från tassen i stället för framför ansiktet, och klippet efter *mums* ligger 0,5 s tidigare så att hästens öron inte skärs av. **Feedbackrunda 1 (Sanna 2026-12-13) inlagd:** moroten sitter i tassen och räcks fram, hästen äter ur släpet stående bakom det, ny dans, hästen springer i förväg före *Sakta ner*, nytt slut. **Feedbackrunda 2 (Sanna 2026-12-13) inlagd:** introt börjar i himlen och följer Fia fjäril ner, kaninen och hästen tar sig till släpet i bild i stället för ett klipp, ätandet är omgjort, kritringar in i och ut ur dansen, hästen travar med knän, kaninen hurrar, mjukare slutring. Ny förhandsvisning, **väntar på Sanna** |
+| Ljus och skuggor | inlagt 2026-12-13 efter Sannas *"looks a bit too yellow"* och *"shadows are a bit double"*: neutralt dagsljus (`DAGSLJUS`), bara kontaktskuggan under varje sak. **Väntar på Sanna.** Miniatyrerna omgjorda i samma ljus 2026-12-13 |
 | Titel i himlen | ✅ inlagd 2026-12-13, **Traktorn kör** bokstav för bokstav med 081:s `titeln()` (Sanna 2026-12-13: *"Ja, i alla"*, gäller alla Kritans musik) |
 | Miniatyr | ✅ Sanna 2026-12-13: `thumbnail/miniatyr-strimma.png` (hjälten: `thumbnail/hjalte.mjs`; byt `tid` när slutfilmens längd är klar). Engelsk: `thumbnail/miniatyr-strimma-en.png` ("Tractor Song"), ✅ Sanna 2026-12-13 |
 | YouTube-text | ✅ Sanna 2026-12-13: [`youtube.md`](youtube.md) (kapitlen stäms av mot slutfilmen) |

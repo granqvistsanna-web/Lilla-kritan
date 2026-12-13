@@ -149,10 +149,12 @@ export async function byggUppslaget(scen) {
     dans: () => [v3(0.02, 0.69, 1.2), v3(0.08, 0.5, -0.05), 30],
     dansV: () => [v3(-0.16, 0.62, 1.0), v3(0.08, 0.495, -0.05), 30],          // lägre och från vänster
     vink: () => [v3(0.12, 0.62, 0.98), v3(0.08, 0.535, -0.05), 29],
-    mor: () => [v3(0, M + 0.28, 1.4), v3(0, M + 0.2, 0), 30],                // de dansande morötterna
-    morN: () => [v3(0.22, M + 0.28, 1.36), v3(0, M + 0.235, 0), 30],
-    morV: () => [v3(-0.32, M + 0.22, 1.5), v3(0, M + 0.215, 0), 30],
-    morH: () => [v3(0.3, M + 0.3, 1.68), v3(0, M + 0.215, 0), 30],
+    mor: () => [v3(-0.1, M + 0.3, 1.3), v3(0, M + 0.2, 0), 30],                // morötterna växer: små skott i en stor gul bild
+    morN: () => [v3(0.12, M + 0.12, 1.42), v3(0, M + 0.325, 0), 30],          // nerifrån, så att de tornar upp sig (Sanna 2026-12-13: "growing more dramatic")
+    morV: () => [v3(-0.32, M + 0.22, 1.36), v3(0, M + 0.23, 0), 30],
+    morH: () => [v3(0.3, M + 0.3, 1.46), v3(0, M + 0.23, 0), 30],
+    rotS: () => [v3(X, 0.36, 0.52), v3(X, 0.272, 0), 25],                         // morotens spets, nära: moroten växer ner i bilden
+    slut: () => [v3(0.06, 0.72, 1.45), v3(0.08, 0.61, -0.08), 30],            // närmare igen till sista vinkningen
   };
   return { insida, satt, kort, platt, pa, BAK, HIMLEN, SOLEN, MOLNEN, SKOG, KSKUGGA, solMin, VY };
 }
@@ -163,13 +165,17 @@ export const MORY = 50, HIMMELSY = 1.98;   // HIMMELSY: titelns och den flygande
 const KRONOR = [0.37, 0.39, 0.39];   // var bladen möter roten i bilderna, uppifrån
 export async function morotscen(scen, farger = [['#FFC93A', '#FFDA6B', '#F5B823'], ['#FF9CB4', '#FFB6C8', '#F585A0'], ['#6CC8F5', '#8FD8FA', '#52B6E8']]) {   // gult i refrängen, rosa i mellanspelet, blått i slutet
   const G = new THREE.Group(); G.name = 'morotscen'; G.position.y = MORY; scen.add(G);
-  const b = new THREE.Mesh(new THREE.PlaneGeometry(6, 3.4), new THREE.MeshBasicMaterial()); const BOTTEN = farger.map(f => tex(jord(2400, 1360, f))); b.material.map = BOTTEN[0]; b.position.set(0, 0.2, -0.7); G.add(b);
+  const b = new THREE.Mesh(new THREE.PlaneGeometry(8, 4.54), new THREE.MeshBasicMaterial()); const BOTTEN = farger.map(f => tex(jord(2400, 1360, f))); b.material.map = BOTTEN[0]; b.position.set(0, 0.5, -0.7); G.add(b);
   const sc = duk(256, 128), q = sc.getContext('2d'), g = q.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(150,84,8,.5)'); g.addColorStop(0.5, 'rgba(150,84,8,.22)'); g.addColorStop(1, 'rgba(150,84,8,0)'); q.scale(2, 1); q.fillStyle = g; q.fillRect(0, 0, 128, 128);
+  // strålar i bottens egen gula färg, bara ljusare: tänds i takt med att morötterna växer
+  const RN = 1024, rc = duk(RN, RN), r = rc.getContext('2d'); r.translate(RN / 2, RN / 2); r.fillStyle = '#FFE79A'; for (let i = 0; i < 14; i++) { const a = i / 14 * 2 * Math.PI, w = 0.1 + 0.03 * Math.sin(i * 2.7); r.beginPath(); r.moveTo(0, 0); r.lineTo(RN * Math.cos(a - w), RN * Math.sin(a - w)); r.lineTo(RN * Math.cos(a + w), RN * Math.sin(a + w)); r.fill(); }
+  r.globalCompositeOperation = 'destination-in'; { const g = r.createRadialGradient(0, 0, 0, 0, 0, RN / 2); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.5, 'rgba(0,0,0,.7)'); g.addColorStop(1, 'rgba(0,0,0,0)'); r.fillStyle = g; r.fillRect(-RN / 2, -RN / 2, RN, RN); }
+  const STR = new THREE.Mesh(new THREE.PlaneGeometry(3, 3), new THREE.MeshBasicMaterial({ map: tex(rc), transparent: true, depthWrite: false })); STR.position.set(0, 0.36, -0.69); G.add(STR);
   const SK = new THREE.MeshBasicMaterial({ map: tex(sc), transparent: true, depthWrite: false });
   const bilder = await Promise.all([1, 2, 3].map(async n => (await lad(`${RQ}morot/cut/morot-staende-${n}.png`)).image));
   const bit = (i, y0, y1, h, over, yk) => { const c = duk(i.width, y1 - y0); c.getContext('2d').drawImage(i, 0, -y0); const k = h / i.height, g = new THREE.PlaneGeometry(i.width * k, (y1 - y0) * k);
     g.translate(0, over ? (yk - (y0 + y1) / 2) * k : (i.height - (y0 + y1) / 2) * k, 0); const t = tex(c); return new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, alphaTest: 0.5, alphaToCoverage: true })); };   // bladen vrids kring kronan, roten kring spetsen
-  return { G, farg: i => { b.material.map = BOTTEN[i]; }, lista: [[0, 0.35, 0], [1, 0.39, 0.03], [2, 0.45, 0.07], [0, 0.39, 0.03], [1, 0.35, 0]].map(([n, h, z], i) => { const im = bilder[n], yk = Math.round(im.height * KRONOR[n]), k = h / im.height;
+  return { G, STR, farg: i => { b.material.map = BOTTEN[i]; }, lista: [[0, 0.35, 0], [1, 0.39, 0.03], [2, 0.45, 0.07], [0, 0.39, 0.03], [1, 0.35, 0]].map(([n, h, z], i) => { const im = bilder[n], yk = Math.round(im.height * KRONOR[n]), k = h / im.height;
     const m = new THREE.Group(), kropp = bit(im, yk - 4, im.height, h, false), blad = bit(im, 0, yk + 22, h, true, yk); blad.position.set(0, (im.height - yk) * k, -0.003); m.add(kropp, blad); const x = (i - 2) * 0.235; m.position.set(x, 0, z); G.add(m);
     const s = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.07), SK); s.rotation.x = -Math.PI / 2; s.position.set(x, 0.001, z + 0.002); G.add(s); return { m, blad, s, x, i, h }; }) };
 }

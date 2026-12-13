@@ -1,6 +1,6 @@
 # Kritans musik – receptet för musikvideorna (utkast)
 
-**Kritans musik** (namnet: Sanna 2026-12-13) är musikvideor i samma papper, krita, ljus och djup som [Kritans bok](kritans-bok.md), men **utan bok i bild** och **utan berättare**. En sång, en figur, en sak som sången handlar om. Sången bestämmer allt: varje rörelse ligger på ett ord eller ett slag.
+**Kritans musik** (namnet: Sanna 2026-12-13) är musikvideor i samma papper, krita och djup som [Kritans bok](kritans-bok.md), i neutralt dagsljus, men **utan bok i bild** och **utan berättare**. En sång, en figur, en sak som sången handlar om. Sången bestämmer allt: varje rörelse ligger på ett ord eller ett slag.
 
 Receptet kommer ur [081 Lilla morot](../avsnitt/081-lilla-morot-i-boken/manus.md) och [082 Traktorn kör](../avsnitt/082-traktorn-kor-i-boken/manus.md), och ersätter `musikvideo-i-boken.md`.
 
@@ -60,6 +60,9 @@ Välj sort först. Den avgör kameran och vad som byggs.
 - Börja i himlen och åk ner (Sanna om 082: *"zooming down from sky, maybe follow fia butterfly"*). Det som leder blicken är sångens sak (081) eller Fia fjäril (082, alltid ur `cut-slat/`).
 - Har sången ett eget instrumentalt intro ligger bilden över det (`FORE` 0,5 s i 081). Börjar sången direkt läggs ca 6 s före (`FORE` 6 i 082): titeln är klar efter ca 1,5 s, står till ca 2,8 s och åker sedan ut uppåt när kameran går ner.
 - **Titeln** kommer bokstav för bokstav i himlen (081, Fredoka, `titeln()` i `flykt.js`). **Alla Kritans musik har titeln i himlen** (Sanna 2026-12-13: *"Ja, i alla"*). Det som flyger i introt går ovanför och bredvid titeln, aldrig framför bokstäverna, och molnen ligger inte bakom dem (082).
+- **Titeln har en enda färg och står alltid mitt i bild** (Sanna 2026-12-13: *"one color song title not multiple"*, *"cleaner look, always center text"*). Alla bokstäver har samma kritfärg, med den vita kanten kvar. Mitten räknas i bildrutan, i sidled, på hela titelns bredd, och den hålls medan titeln står still. Det som flyger får plats runt titeln, titeln flyttas inte åt sidan för det. Det här gäller i stället för de olika bokstavsfärgerna i [intro-outro.md](intro-outro.md).
+- *(förslag)* Färgen tas från sångens sak (moroten orange, traktorn röd). Är saken blå som himlen väljs en annan stark färg som syns mot den.
+- **Koden är inte ändrad än:** `titeln()` i `flykt.js` ger fortfarande sex färger i tur och ordning (`FARG`), så 081 och 082 har flerfärgad titel tills den får en färg att utgå från. 083 har ingen titel i koden än.
 
 ### Refrängens koreografi
 
@@ -135,7 +138,10 @@ Lugnt ändå: gungan är liten, skutt bara på utvalda ord, inga studsar däreme
 
 ## Världen
 
-**Gemensamt:** papperskorten, de vita kanterna, himlen, kullarna, solen med ansikte, ljuset och skuggorna ur `produktion/three-rum/popupbok/`. Landskapet är helt uppfällt från första bilden.
+**Gemensamt:** papperskorten, de vita kanterna, himlen, kullarna, solen med ansikte och djupet ur `produktion/three-rum/popupbok/`. Landskapet är helt uppfällt från första bilden.
+
+- **Neutralt dagsljus, inte bokens varma ljus** (Sanna om 082, 2026-12-13: *"looks a bit too yellow"*, *"update recept so not all get this yellow glow"*): `ljuset(scen, DAGSLJUS)`, båda ur `uppslag.js`. Bara `ljuset(scen)` ger bokens persikofärgade sol, som gör vitt beige och himlen turkos. Koll: moln, vita kanter och kaninens mage ska se vita ut, inte gräddgula, och himlen blå. Varmt ljus bara när sången handlar om kväll, och då bara i den delen.
+- **En skugga per sak** (Sanna om 082, 2026-12-13: *"shadows are a bit double, both under object and cast to the side"*): behåll den mjuka kontaktskuggan under saken (`KSKUGGA`) och låt inte mark, väg, kullar, himmel eller pölar ta emot solens skugga (ingen `receiveShadow` på dem). Saker som görs utan `kort()` (korg, fordon, djur) behöver en egen kontaktskugga, annars svävar de.
 
 - **Inga gnistor** (Sanna: *"no sparkles"*).
 - Solen lyser svagt (*"more subtle shine of sun"*).
@@ -215,18 +221,21 @@ Det som förändras:  refräng 1 …   refräng 2 …   sista …
 Mellanspelet:       vem dansar, vilken bottenfärg
 Stora ögonblicket:  … på ordet "…"
 Intro:              vad leder kameran ner från himlen
+Titelns färg:       … (en enda)
 Nytt att göra:      högst 2 saker
 ```
 
 ## Checklista före förhandsvisningen
 
-- [ ] Titeln kommer bokstav för bokstav i himlen
+- [ ] Titeln kommer bokstav för bokstav i himlen, i en enda färg och mitt i bild
 - [ ] Sången är hel och oförändrad, och slagen stämmer i början, mitten och slutet
 - [ ] Varje rad har en handling, och den händer på ordet
 - [ ] Refrängens rörelser är exakt lika varje gång, och något i världen är nytt
 - [ ] Inget klipp där någon har bytt plats
 - [ ] Glidningar, skutt och kast landar på slag
 - [ ] Ingen bok, inga gnistor, inga djurnamn
+- [ ] Vitt är vitt och himlen blå, ingen gul ton (`DAGSLJUS`)
+- [ ] En skugga per sak, under den, ingen åt sidan eller på kullarna
 - [ ] Det som hålls sitter i tassen, inget framför ansiktet
 - [ ] Hjul och hovar glider inte
 - [ ] Dans, vink och mjuk kritring i slutet, inget avhugget

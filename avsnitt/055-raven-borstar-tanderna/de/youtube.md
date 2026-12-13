@@ -56,4 +56,4 @@ bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschich
 - Målgrupp: Ja, det är gjort för barn
 - Språk: Tyska
 - Synlighet: Sanna bestämmer datum
-- Spellistor: inga än, kanalen har inga spellistor (`kanal.md`)
+- Spellistor: Alle Folgen, Kleine Tiergeschichten

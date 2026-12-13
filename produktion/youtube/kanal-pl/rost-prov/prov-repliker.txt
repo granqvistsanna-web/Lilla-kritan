@@ -1,0 +1,6 @@
+01  [happy] Cześć, owieczko! Cześć, cześć!
+02  [cheerful] Chcesz się wykąpać?
+03  [curious] Czy woda jest ciepła?
+04  [warm] Mmm… jaka ciepła, przyjemna woda.
+05  [laughs] Och! Piana na głowie! Czapka z piany!
+06  [happy] Ręcznik! Duży ręcznik! Proszę, owieczko.

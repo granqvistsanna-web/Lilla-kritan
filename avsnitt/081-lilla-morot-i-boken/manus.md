@@ -9,6 +9,7 @@ Första musikvideon i **Kritans bok**, efter receptet [`format/kritans-musik.md`
 | 1 · Stillbilder | ✅ Sanna 2026-12-13 (*"Ja, gör den"*), med ändringen att underjorden bara syns vid inzoomning | [`scener/stillbilder.jpg`](scener/stillbilder.jpg) |
 | 2 · Förhandsvisning | ⏳ **väntar på Sanna** (2026-12-13, omgång 4: ny låt, alla tider och flera nya bilder) | `film/forhandsvisning-081.mp4`, 2:47 |
 | Omgång 2 | ⏳ 2026-12-13 | Sannas sex punkter, dansande morötter, och ingen bok alls (*"the style of kritans bok but no book"*) |
+| Omgång 6 | ⏳ 2026-12-13 | *"polish dancing"* (0:43): tyngden landar på slaget, en arm upp på det andra *väx* och båda på sista ordet, samma dans i mellanspelet och slutet. *"growing more dramatic"* (1:18): morötterna växer från små skott tills de fyller bilden, sedan växer moroten under jorden i närbild. Neutralt dagsljus (`DAGSLJUS`), närmare kamera i de rosa och blå bilderna och i sista vinkningen |
 | 3 · Slutrendering | – | – |
 
 ## Kort
@@ -35,7 +36,7 @@ Första musikvideon i **Kritans bok**, efter receptet [`format/kritans-musik.md`
 | 0:54 | Gröna blad vi ser | Bladen växer, nära |
 | 0:59 | Dag för dag, dag för dag | Sitter och väntar. Ljuset går ner och upp två gånger, plantan växer ett steg på varje *dag* |
 | 1:04 | Växer moroten mer | Under jorden, moroten blir större |
-| 1:09 | Väx, väx, lilla morot … | Kaninen på första raden, sedan **dansande morötter** på gul botten, och ner i jorden: moroten är klar |
+| 1:09 | Väx, väx, lilla morot … | Kaninen på första raden, sedan **morötterna** på gul botten: små skott som växer ett stort steg på varje ord tills de fyller bilden. Ner i jorden, nära: moroten växer klart och kameran drar sig ut |
 | 1:28 | (mellanspel, 20 s) | Kaninen dansar och vinkar, 3D-morötterna dansar på rosa botten, kaninen igen |
 | 1:47 | Nu är det dags att dra och dra | Tar tag i blasten, ett ryck på varje *dra* |
 | 1:52 | En, två, tre – så där! | Ett ryck på varje ord, det största på *så där* |
@@ -44,4 +45,4 @@ Första musikvideon i **Kritans bok**, efter receptet [`format/kritans-musik.md`
 | 2:07 | Knapra, knapra … | En tugga på varje *knapra*, njuter på *gott* |
 | 2:18 | mums, mums, mums | Tuggar, en nick på varje ord |
 | 2:22 | Morot i vår lilla mun! | Sista tuggan på *mun* |
-| 2:26 | (gitarr) | 3D-morötterna på blå botten, kaninen dansar, kameran åker ut över landskapet, kaninen vinkar och hoppar på slutet. 2:45 kritringen, till svart |
+| 2:26 | (gitarr) | 3D-morötterna på blå botten, kaninen dansar, kameran åker ut över landskapet, kaninen vinkar och hoppar på slutet, kameran närmare igen. 2:45 kritringen, till svart |

@@ -8,8 +8,9 @@ Tredje filmen i **Kritans musik**, efter receptet [`format/kritans-musik.md`](..
 |---|---|
 | 0 · Sångtext | ✅ Sanna 2026-12-13 (*"Ja, den är klar"*) |
 | 0 · Plan (bilderna, backen, tuppen, stationen) | ⏳ **väntar på Sanna** |
-| Sången | ⏳ Sanna gör den. Texten och stilen står nedan. Läggs som `sang.m4a` i den här mappen |
-| 1 · Körprov och stillbilder | – |
+| Sången | ✅ Sannas tagning 2026-12-13 (*Lilla tåget går*), `sang.mp3`, 1:41, 98 slag per minut, oförändrad. Hela texten är med. Mellanspelet är 9,5 s (0:31–0:40) och utklangen 11 s (1:30–1:41), alltså dansar saken ensam i utklangen i stället för i mellanspelet (förslag) |
+| 1 · Körprov | ⏳ **väntar på Sanna**: `film/korprov-083.mp4`, 12,8 s ("hjulen rullar" och refräng 1), `--kontroll` utan fel. Musen lyfter en arm på slag 1 och den andra på slag 2 i *tuff, tuff, tuff* (orden ligger för tätt för en arm per *tuff*) |
+| 1 · Stillbilder | – |
 | 2 · Förhandsvisning | – |
 | 3 · Slutrendering | – |
 
@@ -25,7 +26,7 @@ Tredje filmen i **Kritans musik**, efter receptet [`format/kritans-musik.md`](..
 | **Platser** | ängen med rälsen → stationen → backen → hem |
 | **Refrängens krok** | *Tuff, tuff, tuff, tåget går* |
 | **Det som förändras** | refräng 1 musen ensam, refräng 2 lammet är med, refräng 3 efter backen, på väg hem i kvällsljus |
-| **Mellanspelet** | musen och lammet dansar på perrongen. Sedan bara saken: små blåa tåg på gul botten |
+| **Mellanspelet** | musen och lammet dansar på perrongen (9,5 s). De små blåa tågen på gul botten ligger i utklangen |
 | **Stora ögonblicket** | backen: sakta, sakta upp, stilla ett slag på toppen där tuppen står, och ner med armarna i luften på *"Ner, ner, ner"* |
 | **Intro** | titeln **Tåget går** bokstav för bokstav i himlen. En rökpuff stiger upp bredvid den, kameran följer röken ner till loket |
 | **Nytt att göra** | **stationen** (en låg perrong med ett litet tak, utan text). Rälsen och röken ritas i kod |
@@ -48,7 +49,7 @@ I refräng 2 och 3 gör lammet samma sak i vagnen, ett halvt slag efter.
 
 ## Bild för bild
 
-Tiderna mäts när sången finns.
+Tiderna är uppmätta i `storyboard/takt.mjs`.
 
 | Del | Sången | Bilden |
 |---|---|---|
@@ -62,7 +63,7 @@ Tiderna mäts när sången finns.
 | | till stationen, stor och fin! | Stationen kommer in från höger, tåget stannar på *fin* |
 | | Lilla lamm, lilla lamm | Lammet kikar fram bakom stationen, en gång på varje sida |
 | | kom fram, kom fram, kom fram! | Ett skutt närmare på varje *fram*, stor närbild på det sista |
-| Mellanspel | (ca 20 s) | De dansar på perrongen. Kritring till tågen på gul botten, och tillbaka |
+| Mellanspel | (9,5 s) | De dansar på perrongen |
 | Vers 3 | Hoppa på, hoppa på | Musen i loket på första, lammet i vagnen på andra |
 | | nu är vi två, nu är vi två! | Närbild på musen, sedan på lammet |
 | | Vinka så, vinka så | Båda vinkar |
@@ -77,7 +78,7 @@ Tiderna mäts när sången finns.
 | | tut, tut, tut, vi hoppar ut! | De skuttar av på *ut* |
 | | Hej, hej, hej, hej då till dig | Lammet vinkar till barnet, nära |
 | | hej, hej, hej, vinka till mig! | Musen vinkar, sedan båda |
-| Utklang | – | Dans, båda vinkar ca 3 s, mjuk kritring runt musens ansikte till svart |
+| Utklang | (11 s) | Små blåa tåg på gul botten med kritring, sedan dans, båda vinkar ca 3 s, mjuk kritring runt musens ansikte till svart |
 
 Backen ska kännas rolig, aldrig läskig: rund, mjuk och kort, och båda är glada hela vägen.
 

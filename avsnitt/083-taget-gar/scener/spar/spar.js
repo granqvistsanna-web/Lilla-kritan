@@ -3,7 +3,7 @@
 // s = sångens tid, t = filmens tid = s + FORE.
 import * as THREE from 'three';
 import { duk, kritYta, tex, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
-import { $, k01, lerp, mjuk, bump, v3, scenen, lad, bild, urklipp, djup, skugga, kortmotor, figurKort, renaOgon, ljuset, djupskarpa, kamera, starta, VB } from '/produktion/three-rum/popupbok/uppslag.js';
+import { $, k01, lerp, mjuk, bump, v3, scenen, lad, bild, urklipp, djup, skugga, kortmotor, figurKort, renaOgon, ljuset, DAGSLJUS, djupskarpa, kamera, starta, VB } from '/produktion/three-rum/popupbok/uppslag.js';
 import { FORE, SANG, ORD, SLAG, REFR } from '../../storyboard/takt.mjs';
 
 const SC = scenen(), { scen, cam } = SC, P = '/produktion/three-rum/popupbok/bilder/', RQ = '/assets/rekvisita/', DURATION = SANG + FORE;
@@ -17,12 +17,12 @@ const STEG = 1 / 60, SUMMA = [0], fart = s => { const i = FART.findLastIndex(a =
 for (let i = 1; i <= (SANG + 2) / STEG; i++) SUMMA.push(SUMMA[i - 1] + fart((i - 0.5) * STEG) * STEG);
 const vag = s => { const i = Math.max(0, Math.min(SUMMA.length - 2, s / STEG)), j = Math.floor(i); return lerp(SUMMA[j], SUMMA[j + 1], i - j); };
 
-// ---- landet: remsor som rullar. Bilden speglas i varje skarv (MirroredRepeat) ----
+// ---- landet: remsor som rullar. De tar inte emot solens skugga: en skugga per sak, kontaktskuggan (kritans-musik.md). Bilden speglas i varje skarv (MirroredRepeat) ----
 const BRED = 14, remsor = [], TZ = 0.03;
 const remsa = (c, rutaB, djupB, o = {}) => { const m = tex(c); m.wrapS = THREE.MirroredRepeatWrapping; m.repeat.x = BRED / rutaB; remsor.push({ m, rutaB, k: o.k ?? 1 });
   const p = new THREE.Mesh(new THREE.PlaneGeometry(BRED, djupB), o.kort ? urklipp(m) : new THREE.MeshLambertMaterial({ map: m, transparent: !!o.genom })); scen.add(p); return p; };
 const krit = (w, h, f, n = 0.7) => { const c = duk(w, h); kritYta(c.getContext('2d'), w, h, ...f, n); return c; };
-{ const g = remsa(krit(2048, 1600, ['#7CCB4E', '#A2DE72', '#5DB040']), 3.2, 2.5); g.rotation.x = -Math.PI / 2; g.position.set(0, SIDA, 0.1); g.receiveShadow = true; }
+{ const g = remsa(krit(2048, 1600, ['#7CCB4E', '#A2DE72', '#5DB040']), 3.2, 2.5); g.rotation.x = -Math.PI / 2; g.position.set(0, SIDA, 0.1); }
 // rälsen: grusbädd, 20 sliprar per ruta (halva avståndet i varje kant, så att speglingen ger jämna mellanrum) och två skenor. Hjulen står på den främre
 const SPARV = 0.2, BADD = 0.36;
 { const W = 2048, H = 264, c = duk(W, H), x = c.getContext('2d'), py = H / BADD, N = 20, dx = W / N, rund = (a, b, w, h, r, f) => { x.fillStyle = f; x.beginPath(); x.roundRect(a, b, w, h, r); x.fill(); };
@@ -31,14 +31,14 @@ const SPARV = 0.2, BADD = 0.36;
   const tra = krit(W, H, ['#96683F', '#AD7C50', '#7E5430']);
   for (let i = 0; i < N; i++) { const a = (i + 0.5) * dx - 20, v = 3 * Math.sin(i * 2.4); rund(a - 5, 25 + v, 50, H - 50, 12, '#FFFDF6'); x.save(); x.beginPath(); x.roundRect(a, 30 + v, 40, H - 60, 9); x.clip(); x.drawImage(tra, 0, 0); x.restore(); }
   for (const z of [-SPARV / 2, SPARV / 2]) { const y = H / 2 + z * py; x.fillStyle = '#FFFDF6'; x.fillRect(0, y - 14, W, 28); x.fillStyle = '#7C8187'; x.fillRect(0, y - 10, W, 20); x.fillStyle = '#A9AEB4'; x.fillRect(0, y - 8, W, 6); }
-  const g = remsa(c, 2.1, BADD, { genom: true }); g.rotation.x = -Math.PI / 2; g.position.set(0, SIDA + 0.0012, TZ + 0.02 - SPARV / 2); g.receiveShadow = true; }
+  const g = remsa(c, 2.1, BADD, { genom: true }); g.rotation.x = -Math.PI / 2; g.position.set(0, SIDA + 0.0012, TZ + 0.02 - SPARV / 2); }
 // kullarna ur 082: silhuetten är cosinus med lutning 0 i båda ändar, så att spegelskarven blir mjuk
 for (const [farg, k, z, hojd, rutaB, a, b] of [[['#A9CFA0', '#BBDCB2', '#98C18E'], 0.12, -1.75, 0.95, 3.4, 0.17, 0.05], [['#8FC07C', '#A3CF91', '#7DB16A'], 0.25, -1.4, 0.72, 2.6, -0.12, 0.06], [['#6FB556', '#85C76C', '#5CA245'], 0.45, -1.02, 0.42, 2.1, 0.07, -0.04]]) {
   const W = 1536, H = Math.round(W * hojd / rutaB), q = duk(W, H), x = q.getContext('2d'), px = W / rutaB, y = i => (0.02 + Math.abs(a) + Math.abs(b) + a * Math.cos(Math.PI * i / W) + b * Math.cos(3 * Math.PI * i / W)) * px;
   const form = e => { x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= W; i += 8) x.lineTo(i, y(i) + e); x.lineTo(W, H); x.closePath(); };
   x.fillStyle = '#FFFDF6'; form(0); x.fill(); x.save(); form(0.016 * px); x.clip(); x.drawImage(krit(W, H, farg), 0, 0); x.restore();
-  const m = remsa(q, rutaB, hojd, { k, kort: true }); m.position.set(0, SIDA + hojd / 2 - 0.02, z); m.castShadow = true; m.receiveShadow = true; m.customDepthMaterial = djup(m.material.map); }
-{ const h = new THREE.Mesh(new THREE.PlaneGeometry(BRED, 6), new THREE.MeshLambertMaterial({ map: tex(krit(2048, 878, ['#7CCDEB', '#97DAF1', '#63BEE0'], 0.5)), emissive: '#7CCDEB', emissiveIntensity: 0.12 })); h.position.set(0, 2.4, -2.35); h.receiveShadow = true; scen.add(h); }   // ljusare himmel än 082, så att det blåa tåget syns
+  const m = remsa(q, rutaB, hojd, { k, kort: true }); m.position.set(0, SIDA + hojd / 2 - 0.02, z); }
+{ const h = new THREE.Mesh(new THREE.PlaneGeometry(BRED, 6), new THREE.MeshLambertMaterial({ map: tex(krit(2048, 878, ['#7CCDEB', '#97DAF1', '#63BEE0'], 0.5)), emissive: '#7CCDEB', emissiveIntensity: 0.12 })); h.position.set(0, 2.4, -2.35); scen.add(h); }   // ljusare himmel än 082, så att det blåa tåget syns
 
 // ---- saker som står i landet ----
 const { kort, KSKUGGA } = kortmotor(scen, null, { kskugga: ['28,52,18', 0.55, 0.26], mjuk: true });
@@ -52,7 +52,7 @@ const himlen = (m, h, x, y, z, k = 0) => { const w = h * m.image.width / m.image
 const MOLNEN = [himlen(MOLN1, 0.24, -0.95, 1.1, -2.28, 0.03), himlen(MOLN2, 0.17, 0.2, 1.16, -2.29, 0.03), himlen(MOLN1, 0.2, 2.35, 1.1, -2.28, 0.03)], SOLEN = himlen(SOL, 0.36, 1.05, 1.1, -2.3).o;
 
 // ---- tåget (taget-blatt ur 012): platta delar, foten på rälsen i origo. Riggens mått är i 1024-rutan, bilderna är 2048 ----
-const RIGG = await (await fetch(RQ + 'taget-blatt/taget-blatt-rigg.json')).json(), TA = RQ + 'taget-blatt/cut/', PX = 0.5 / 735, BOTT = 843, TX = 0.34;
+const RIGG = await (await fetch(RQ + 'taget-blatt/taget-blatt-rigg.json')).json(), TA = RQ + 'taget-blatt/cut/', PX = 0.5 / 735, BOTT = 853, TX = 0.34;
 const tx = x => (x - 512) * PX, ty = y => (BOTT - y) * PX;
 const del = (G, map, w, h, x, y, z) => { const m = skugga(new THREE.Mesh(new THREE.PlaneGeometry(w, h), urklipp(map))); Object.assign(m.material, { emissive: new THREE.Color('#fff'), emissiveMap: map, emissiveIntensity: 0.13 }); m.customDepthMaterial = djup(map); m.position.set(x, y, z); G.add(m); return m; };
 const LOK = new THREE.Group(), VAGN = new THREE.Group(); scen.add(LOK, VAGN); LOK.name = 'loket'; VAGN.name = 'vagnen';
@@ -93,14 +93,14 @@ function musen(s) {
 }
 
 // ---- bildrutan ----
-const { ljus } = ljuset(scen), DOF = djupskarpa(SC); scen.children.at(-1).visible = false; ljus.shadow.camera.far = 14; ljus.shadow.camera.updateProjectionMatrix();
+const { ljus } = ljuset(scen, DAGSLJUS), DOF = djupskarpa(SC); scen.children.at(-1).visible = false; ljus.shadow.camera.far = 14; ljus.shadow.camera.updateProjectionMatrix();
 async function bildruta(t) {
   const s = t - FORE, o = vag(s), kor = k01(fart(s) / 0.4), gupp = (d = 0) => 0.004 * (1 - ner(s - d)) ** 2 * kor;
   for (const r of remsor) r.m.offset.x = (o * r.k) / r.rutaB - BRED / 2 / r.rutaB % 2;
   SAKER.forEach((k, i) => { const x = k.x0 - o; k.m.visible = Math.abs(x) < 4.5; k.m.position.x = x; k.m.rotation.z = k.vajar * gunga(s, 2, i * 0.13); k.m.position.y = k.y + Math.abs(Math.sin(k.m.rotation.z)) * k.w / 2; if (k.flik) { k.flik.visible = k.m.visible; k.flik.position.x = x; } });
   MOLNEN.forEach(({ o: m, x, k }) => m.position.x = x - o * k * 0.33 - 0.003 * s); SOLEN.rotation.z = 0.05 * gunga(s);
-  LOK.position.set(TX + 0.015 * Math.sin(s * 0.7) * kor, SIDA + 0.002 + gupp(), TZ); LOK.rotation.z = 0.004 * gunga(s, 1) * kor;
-  VAGN.position.set(LOK.position.x + VAGNX, SIDA + 0.002 + gupp(0.09), TZ - 0.002); VAGN.rotation.z = 0.005 * gunga(s - 0.09, 1) * kor;
+  LOK.position.set(TX + 0.015 * Math.sin(s * 0.7) * kor, SIDA + 0.003 + gupp(), TZ); LOK.rotation.z = 0.004 * gunga(s, 1) * kor;
+  VAGN.position.set(LOK.position.x + VAGNX, SIDA + 0.003 + gupp(0.09), TZ - 0.002); VAGN.rotation.z = 0.005 * gunga(s - 0.09, 1) * kor;
   for (const h of HJUL) h.m.rotation.z = -o / h.r;   // rullar lika långt som rälsen flyttas
   { const v = -o / HJUL[0].r; STANG.position.set((tx(HA[0]) + tx(HB[0])) / 2 + VEV * PX * Math.cos(v), ty(HA[1]) + VEV * PX * Math.sin(v), 0.022); }
   LOK.updateMatrixWorld(true); mus.position.copy(LOK.localToWorld(v3(tx(405), ty(675), 0.006))); mus.rotation.z = LOK.rotation.z;

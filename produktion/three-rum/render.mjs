@@ -19,7 +19,7 @@ const HAR = dirname(fileURLToPath(import.meta.url)), ROT = resolve(HAR, '../..')
 const args = process.argv.slice(2), dir = resolve(args.shift());
 const flagga = n => { const i = args.indexOf(n); return i < 0 ? undefined : +args.splice(i, 2)[1]; };
 const ta = n => args.includes(n) && !!args.splice(args.indexOf(n), 1);
-const SPRAK = ta('--en') ? 'en' : ta('--de') ? 'de' : '', X = SPRAK && `-${SPRAK}`;   // --de: tyska (077, 2026-12-12), samma sak med -de
+const SPRAK = ta('--en') ? 'en' : ta('--de') ? 'de' : ta('--pl') ? 'pl' : '', X = SPRAK && `-${SPRAK}`;   // --de: tyska (077, 2026-12-12), samma sak med -de
 // --en: engelska versionen (Kritans bok, plan-alla-avsnitt.md fas 0, 2026-12-04)
 const KONTROLL = args.includes('--kontroll') && (args.splice(args.indexOf('--kontroll'), 1), flagga('--steg') ?? 0.2);
 const KRITA = ta('--krita'), baraLjud = ta('--bara-ljud'), snabb = ta('--snabb'), LANGD = ta('--langd'), TIDER = ta('--tider');   // --tider: sidans window.TIDER som json

@@ -1,12 +1,12 @@
-# Polsk kanal – Mała Kredka (förslag)
+# Polsk kanal – Mała Kredka
 
 Systerkanal till lilla kritan, Tiny Crayon TV och Kleine Kreide, samma värld och stil, på polska.
 
-- **Status 13 dec 2026:** kanalen är inte skapad på YouTube. Namn och användarnamn väntar på Sannas ja. Ingen polsktalande har läst texterna.
-- **Namn:** Mała Kredka ("Lilla Kritan").
-- **Användarnamn:** `@MalaKredkaBajki`. Adressen gav 404 den 13 dec, så det verkar ledigt, men det är säkert först när YouTube godkänner det. `@MalaKredka` är upptaget.
-- **Samma namn finns:** en ritkanal som heter Mała Kredka (`@malakredka-de1ot`), 3 prenumeranter, 2 filmer, senaste för 3 år sedan.
-- **Reserv:** Kredeczka ("den lilla kritan"), `@Kredeczka` gav också 404. Ordet är ett vanligt smeknamn, flera små privata konton heter så.
+- **Mała Kredka**, `@MalaKredkaBajki`, kanal-id `UCn-yaEQjr-ELkY5qx-bT2Fw`.
+- Studio direkt: `https://studio.youtube.com/channel/UCn-yaEQjr-ELkY5qx-bT2Fw/editing/profile`
+- Status 13 dec 2026: kanalen skapad (Sanna: *"Yes, create it"*). Banner, profilbild, vattenstämpel och beskrivning publicerade. Land, sökord och "avsedd för barn" satta.
+- Inte gjort än: telefonverifiering (behövs för egna miniatyrer), spellistor, fliken Hem, standardinställningar för uppladdning. Ingen polsktalande har läst texterna.
+- `@MalaKredka` var upptaget. En liten ritkanal heter också Mała Kredka (`@malakredka-de1ot`, 3 prenumeranter, inget nytt på 3 år).
 
 ## Beskrivning
 
@@ -20,17 +20,34 @@ Zawsze dzieje się tylko jedna rzecz naraz, z wieloma powtórzeniami i przerwami
 Wszystkie historie są autorskie. Nowe odcinki pojawiają się regularnie.
 ```
 
-## Inställningar (som Kleine Kreide, inte satta än)
+## Inställningar (satta 13 dec 2026, som Kleine Kreide)
 
 - Land: Sverige. Avsedd för barn: ja, hela kanalen.
 - Sökord: bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, książeczka dla dzieci, zwierzątka dla dzieci, opowiadania dla dzieci, Mała Kredka.
-- Telefonverifiering direkt, annars går det inte att ladda upp egna miniatyrer (saknas fortfarande på Kleine Kreide).
+
+## Berättarröst
+
+**Julia – Warm & Enthusiastic** (`3U1eLgixPqHuRDH10Wyb`), vald av Sanna 13 dec 2026 efter provklippet. Hela provtagningen (`rost-prov/prov-julia.mp3`, repliker ur 054) väntar på Sannas lyssning. eleven_v4, `verktyg/eleven-tagning.py … --sprak pl --rost 3U1eLgixPqHuRDH10Wyb`. Pauserna i tagningen är korta (0,3–0,4 s): lägg 0,6 s och reaktionsslag mellan replikerna i klippet. Ingen polsktalande har lyssnat.
 
 ## Kanalbilder
 
-- Banner: `kanalbanner.png` (2560×1440). Renderas med `node verktyg/youtube-kanal.mjs produktion/youtube/kanal-pl "mała kredka"`. Bokstaven Ł finns i 013:s intro.
+- Banner: `kanalbanner.png` (2560×1440). Renderas med `node verktyg/youtube-kanal.mjs produktion/youtube/kanal-pl "mała kredka"`. Bokstäverna M och Ł finns i 013:s intro.
 - Profilbild och vattenstämpel: samma som lilla kritan (`../kanal/`).
 
 ## Första filmerna (förslag)
 
-Samma ordning som på tyska, där tajmningsväxel och recept redan finns (`../kanal-de/plan.md`): 064 Vintern i boken först, den är i säsong och behöver inget intro, sedan 077, 052, 054, 055 och 057. En polsk berättarröst måste väljas först.
+Samma ordning som på tyska, där tajmningsväxel och recept redan finns (`../kanal-de/plan.md`): 064 Vintern i boken först, den är i säsong och behöver inget intro, sedan 077, 052, 054, 055 och 057.
+
+**Läge 13 dec 2026:** 064 är inspelad med Julia i en tagning (1 705 tecken, inga omtagningar): `produktion/ljud-original/roster/vintern-i-boken-pl/julia-tagning-1.mp3`, 55 repliker i `assets/ljud/roster/vintern-i-boken-pl/` (−3 dBFS). Manuset är `avsnitt/064-vintern-i-boken/pl/rost.txt`. Snitten i 16, 37c, 37d, 37e och 37f är gjorda för hand, `dela-tagning.py` klippte *oczka* och *rączki* före sista stavelsen: kör inte om den utan att rätta dem. Kollat med whisper och fonemmodell, ingen polsktalande har lyssnat. Nästa steg: polsk växel i `rader.mjs` och `boken.js`, ordtider (`ORD`), förhandsvisning.
+
+## Ord i manusen (förslag ur 064, inte granskade av någon polsktalande)
+
+| Svenska | Polska |
+|---|---|
+| kritan / Tack, kritan! | kredka / Dziękujemy, kredko! |
+| Vad blir det? | Co to będzie? |
+| Titta! | Zobacz! / Patrz! |
+| Varsågod! | Proszę! |
+| Plopp! | Pyk! |
+| Hej! / Hej då! / Vi ses! | Cześć! / Pa, pa! / Do zobaczenia! |
+| kaninen, i tilltal | króliczek, króliczku |

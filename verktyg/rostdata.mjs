@@ -41,7 +41,7 @@ if (!mapp) {
     if (e.isDirectory() && !['aldre', 'film', 'node_modules', 'stills'].includes(e.name)) gå(join(d, e.name));
     else if (/\.(m?js|html)$/.test(e.name)) for (const m of readFileSync(join(d, e.name), 'utf8').matchAll(/roster\/([a-z0-9-]+)|(?:ROSTMAPP\s*=\s*|rost:\s*)'([a-z0-9-]+)'/g)) { const k = m[1] ?? m[2]; n[k] = (n[k] ?? 0) + 1; } } };
   gå(AV);
-  mapp = Object.entries(n).filter(([k]) => !/-(en|de)$/.test(k)).sort((a, b) => b[1] - a[1])[0]?.[0];
+  mapp = Object.entries(n).filter(([k]) => !/-(en|de|pl)$/.test(k)).sort((a, b) => b[1] - a[1])[0]?.[0];
   if (!mapp) fel('hittar ingen röstmapp i koden: ange --mapp');
 }
 const ROSTER = join(ROT, 'assets/ljud/roster', mapp + '-' + SPR);

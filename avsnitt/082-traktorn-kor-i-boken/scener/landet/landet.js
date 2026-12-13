@@ -1,8 +1,8 @@
-// 082 Traktorn kör: musikvideo i samma papperskort, ljus och skuggor som Kritans bok, men utan bok (Sanna 2026-12-13: "kritans bok style but no book").
+// 082 Traktorn kör: musikvideo i samma papperskort som Kritans bok, i neutralt dagsljus, men utan bok (Sanna 2026-12-13: "kritans bok style but no book").
 // Landet fyller hela bilden och rullar åt vänster; traktorn står nästan still. s = sångens tid, t = filmens tid = s + FORE.
 import * as THREE from 'three';
 import { duk, kritYta, tex, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
-import { $, k01, lerp, mjuk, bump, v3, scenen, lad, bild, urklipp, djup, skugga, kortmotor, figurKort, renaOgon, ljuset, djupskarpa, kamera, starta, VB } from '/produktion/three-rum/popupbok/uppslag.js';
+import { $, k01, lerp, mjuk, bump, v3, scenen, lad, bild, urklipp, djup, skugga, kortmotor, figurKort, renaOgon, ljuset, DAGSLJUS, djupskarpa, kamera, starta, VB } from '/produktion/three-rum/popupbok/uppslag.js';
 import { titeln } from '/avsnitt/081-lilla-morot-i-boken/storyboard/flykt.js';
 import { FORE, SANG, ORD, SLAG } from '../../storyboard/takt.mjs';
 
@@ -20,26 +20,27 @@ const vag = s => { const i = Math.max(0, Math.min(SUMMA.length - 2, s / STEG)), 
 const TX = 0.2, PX = 0.5 / 735;   // traktorns plats och skala
 // två backar (Upp och ner, upp och ner): krönen under traktorn mitt emellan "upp" och "ner"
 const BL_ = (vag(36.75) - vag(34.35)), B0 = TX + vag(34.35) - BL_ / 2, backe = x => x < B0 || x > B0 + 2 * BL_ ? 0 : 0.045 * (1 - Math.cos(2 * Math.PI * (x - B0) / BL_)), djupet = z => mjuk((z + 1) / 0.6);
+// Mark, kullar och himmel tar inte emot solens skugga: kontaktskuggan under varje sak räcker (Sanna 2026-12-13: "shadows are a bit double, both under object and cast to the side")
 // ---- landet: remsor som rullar. Bilden speglas i varje skarv (MirroredRepeat), så att ingen skarv syns ----
 const BRED = 14, remsor = [], MARK = [];
 const remsa = (c, rutaB, djupB, o = {}) => { const m = tex(c); m.wrapS = THREE.MirroredRepeatWrapping; m.repeat.x = BRED / rutaB; remsor.push({ m, rutaB, k: o.k ?? 1 });
   const p = new THREE.Mesh(new THREE.PlaneGeometry(BRED, djupB, ...(o.kort ? [1, 1] : [280, 24])), o.kort ? urklipp(m) : new THREE.MeshLambertMaterial({ map: m, transparent: !!o.genom })); scen.add(p); return p; };
 const krit = (w, h, f, n = 0.7) => { const c = duk(w, h); kritYta(c.getContext('2d'), w, h, ...f, n); return c; };
-{ const g = remsa(krit(2048, 1600, ['#7CCB4E', '#A2DE72', '#5DB040']), 3.2, 2.5); g.rotation.x = -Math.PI / 2; g.position.set(0, SIDA, 0.1); g.receiveShadow = true; MARK.push(g); }
+{ const g = remsa(krit(2048, 1600, ['#7CCB4E', '#A2DE72', '#5DB040']), 3.2, 2.5); g.rotation.x = -Math.PI / 2; g.position.set(0, SIDA, 0.1); MARK.push(g); }
 const VZ = 0.03, VB_ = 0.4;   // vägens mitt och bredd
 { const W = 2048, H = 300, c = duk(W, H), x = c.getContext('2d');
   const form = e => { x.beginPath(); for (let i = 0; i <= W; i += 16) x.lineTo(i, 22 - e + 5 * Math.cos(Math.PI * i / W * 6)); for (let i = W; i >= 0; i -= 16) x.lineTo(i, H - 22 + e + 5 * Math.cos(Math.PI * i / W * 8)); x.closePath(); };
   x.fillStyle = '#FFFDF6'; form(9); x.fill(); x.save(); form(0); x.clip(); x.drawImage(krit(W, H, ['#D2A673', '#E2BC8C', '#BC8E5C']), 0, 0);
   x.fillStyle = 'rgba(150,104,60,.28)'; for (const y of [104, 206]) { x.beginPath(); for (let i = 0; i <= W; i += 16) x.lineTo(i, y - 15 + 3 * Math.cos(Math.PI * i / W * 10)); for (let i = W; i >= 0; i -= 16) x.lineTo(i, y + 15 + 3 * Math.cos(Math.PI * i / W * 12)); x.fill(); }   // hjulspår
   for (let i = 0; i < 26; i++) { const u = (i * 0.7549 + 0.07) % 1, w = (i * 0.5698 + 0.2) % 1, r = 5 + 6 * ((i * 0.381) % 1); x.fillStyle = '#FFF6E4'; x.beginPath(); x.ellipse(40 + u * (W - 80), 45 + w * (H - 90), r * 1.5 + 2.5, r + 2.5, 0, 0, 7); x.fill(); x.fillStyle = i % 3 ? '#B9A48C' : '#A58F78'; x.beginPath(); x.ellipse(40 + u * (W - 80), 45 + w * (H - 90), r * 1.5, r, 0, 0, 7); x.fill(); }
-  x.restore(); const g = remsa(c, 2.9, VB_, { genom: true }); g.rotation.x = -Math.PI / 2; g.position.set(0, SIDA + 0.0012, VZ); g.receiveShadow = true; MARK.push(g); }
+  x.restore(); const g = remsa(c, 2.9, VB_, { genom: true }); g.rotation.x = -Math.PI / 2; g.position.set(0, SIDA + 0.0012, VZ); MARK.push(g); }
 // kullarna: silhuetten är cosinus med lutning 0 i båda ändar, så att spegelskarven blir mjuk
 for (const [farg, k, z, hojd, rutaB, a, b, fas] of [[['#A9CFA0', '#BBDCB2', '#98C18E'], 0.12, -1.75, 0.95, 3.4, 0.17, 0.05, 1], [['#8FC07C', '#A3CF91', '#7DB16A'], 0.25, -1.4, 0.72, 2.6, -0.12, 0.06, 1], [['#6FB556', '#85C76C', '#5CA245'], 0.45, -1.02, 0.42, 2.1, 0.07, -0.04, 1]]) {
   const W = 1536, H = Math.round(W * hojd / rutaB), q = duk(W, H), x = q.getContext('2d'), px = W / rutaB, y = i => (0.02 + Math.abs(a) + Math.abs(b) + a * Math.cos(Math.PI * i / W) + b * Math.cos(3 * Math.PI * i / W)) * px;
   const form = e => { x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= W; i += 8) x.lineTo(i, y(i) + e); x.lineTo(W, H); x.closePath(); };
   x.fillStyle = '#FFFDF6'; form(0); x.fill(); x.save(); form(0.016 * px); x.clip(); x.drawImage(krit(W, H, farg), 0, 0); x.restore();
-  const m = remsa(q, rutaB, hojd, { k, kort: true }); m.position.set(0, SIDA + hojd / 2 - 0.02, z); m.castShadow = true; m.receiveShadow = true; m.customDepthMaterial = djup(m.material.map); }
-{ const h = new THREE.Mesh(new THREE.PlaneGeometry(BRED, 6), new THREE.MeshLambertMaterial({ map: tex(krit(2048, 878, ['#3FB0DE', '#62C2E8', '#2C9FD0'], 0.5)), emissive: '#3FB0DE', emissiveIntensity: 0.12 })); h.position.set(0, 2.4, -2.35); h.receiveShadow = true; scen.add(h); }
+  const m = remsa(q, rutaB, hojd, { k, kort: true }); m.position.set(0, SIDA + hojd / 2 - 0.02, z); m.customDepthMaterial = djup(m.material.map); }
+{ const h = new THREE.Mesh(new THREE.PlaneGeometry(BRED, 6), new THREE.MeshLambertMaterial({ map: tex(krit(2048, 878, ['#3FB0DE', '#62C2E8', '#2C9FD0'], 0.5)), emissive: '#3FB0DE', emissiveIntensity: 0.12 })); h.position.set(0, 2.4, -2.35); scen.add(h); }
 
 // ---- kort: saker som står i landet. [bild, höjd, x längs vägen, z] ----
 const { kort, KSKUGGA } = kortmotor(scen, null, { kskugga: ['28,52,18', 0.55, 0.26], mjuk: true });
@@ -83,7 +84,7 @@ const TUGG = [0.62, 0.93, 1.24], GRUPPAV = i => GRUPP.findIndex(g => g.includes(
 const MOROTTER = [[255, 12, 0], [295, -9, -1], [235, 7, 1], [350, -5, -1], [265, 10, 0], [180, -11, 1]].map(([h, v, l], i) => { const H = h * PX, m = del(scen, MOROT, H * MOROT.image.width / MOROT.image.height, H, 0, 0, 0); const pl = new THREE.Plane(v3(0, -1, 0), 9); m.material.clippingPlanes = [pl]; return { m, pl, v: v * Math.PI / 180, x: sx(250 + i * 208), y: KANTEN + 0.06 * H, H, z: 0.004 - 0.003 * (1 - l) - 0.0004 * i, i }; });
 const skuggor = [[TRAK, 0, 0.62], [SLAP, -0.02, 0.5]].map(([G, dx, w]) => { const f = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.1), KSKUGGA); f.rotation.x = -Math.PI / 2; f.renderOrder = 1; scen.add(f); return { f, G, dx }; });
 // vattenpölen på vägen och dropparna som stänker när hjulen kör i den
-const plan2 = (c, w, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: tex(c), transparent: true })); m.rotation.x = -Math.PI / 2; m.receiveShadow = true; m.renderOrder = 1; scen.add(m); return m; };
+const plan2 = (c, w, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: tex(c), transparent: true })); m.rotation.x = -Math.PI / 2; m.renderOrder = 1; scen.add(m); return m; };
 const klump = (w, h, farg, e = 12) => { const c = duk(w, h), x = c.getContext('2d'), form = q => { x.beginPath(); for (let i = 0; i <= 80; i++) { const v = i / 80 * 2 * Math.PI, k = 1 + 0.05 * Math.sin(3 * v + 1) + 0.035 * Math.sin(5 * v); x.lineTo(w / 2 + (w * 0.44 - q) * k * Math.cos(v), h / 2 + (h * 0.42 - q) * k * Math.sin(v)); } x.closePath(); };
   x.fillStyle = '#FFFDF6'; form(0); x.fill(); x.save(); form(e); x.clip(); x.drawImage(krit(w, h, farg), 0, 0); x.restore(); return [c, x]; };
 const [PC, px] = klump(900, 420, ['#4DB7E6', '#7BCFF0', '#36A3D6']); px.strokeStyle = 'rgba(255,255,255,.65)'; px.lineWidth = 9; px.lineCap = 'round'; for (const [a, b, w] of [[300, 150, 130], [560, 235, 170], [330, 300, 90]]) { px.beginPath(); px.moveTo(a - w / 2, b); px.quadraticCurveTo(a, b - 18, a + w / 2, b); px.stroke(); }
@@ -107,6 +108,7 @@ const KORGB = await bild(RQ + 'korg/cut/korg-v3-tunn.png'), MB = MOROT.image, KO
   for (const [cx, v] of [[415, -0.2], [610, 0.18]].slice(0, n)) { x.save(); x.translate(cx, 640); x.rotate(v); x.drawImage(MB, -150, -400, 300, 300 * MB.height / MB.width); x.restore(); }
   x.beginPath(); x.moveTo(0, 636); x.lineTo(150, 636); x.quadraticCurveTo(512, 776, 874, 636); x.lineTo(1024, 636); x.lineTo(1024, 1160); x.lineTo(0, 1160); x.closePath(); x.clip(); x.drawImage(KORGB, 0, 136); return tex(c); });
 const KORG = KORGT.map(t => { const m = del(scen, t, 0.24, 0.24 * 1160 / 1024, 0, 0, 0); return m; }), KORGY = SIDA + 0.24 * (1160 / 2 - 110 - 8) / 1024;
+const KORGSK = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.07), KSKUGGA); KORGSK.rotation.x = -Math.PI / 2; KORGSK.renderOrder = 1; scen.add(KORGSK);
 // avgaspuffarna, en på varje "brum"
 const ROK = (() => { const c = duk(400, 360), x = c.getContext('2d'), form = e => { x.beginPath(); for (const [cx, cy, q] of [[135, 215, 88], [262, 208, 96], [195, 130, 92], [200, 225, 90]]) { x.moveTo(cx + q + e, cy); x.arc(cx, cy, q + e, 0, 7); } };
   x.fillStyle = '#FFFDF6'; form(14); x.fill(); x.save(); form(0); x.clip(); x.drawImage(krit(400, 360, ['#DDE1E6', '#EEF1F4', '#CBD1D9']), 0, 0); x.restore(); return tex(c); })();   // egen rund puff, så att röken inte ser ut som ett moln
@@ -266,7 +268,7 @@ function ritaFia(s) {
   fia.position.set(p.x, p.y - 0.012 * slagv, 0.3); fia.rotation.z = -Math.max(-0.4, Math.min(0.4, (q.x - p.x) * 5));
 }
 // ---- bildrutan ----
-const { ljus } = ljuset(scen), DOF = djupskarpa(SC); scen.children.at(-1).visible = false; ljus.shadow.camera.far = 14; ljus.shadow.camera.updateProjectionMatrix();
+const { ljus } = ljuset(scen, DAGSLJUS), DOF = djupskarpa(SC); scen.children.at(-1).visible = false; ljus.shadow.camera.far = 14; ljus.shadow.camera.updateProjectionMatrix();
 let VARV = 0;   // kritirisen ritar två vyer för samma tid: den gamla vyn stannar före skarven och den nya börjar efter den
 const SKARV = [84, 91.6];
 async function bildruta(t) {
@@ -302,7 +304,7 @@ async function bildruta(t) {
   for (const { m, t0, d, vx, vy, z, k } of DROPPAR) { const u = s - t0, y = vy * u - 1.9 * u * u; m.visible = u > 0 && y > -0.01; if (m.visible) { m.position.set(d + vx * u - 0.1 * u, SIDA + 0.02 + y, TZ + z); m.rotation.z = Math.atan2(-(vx), Math.max(0.15, Math.abs(vy - 3.8 * u))) * 0.8; m.scale.setScalar(k); } }
   { const n = s < BET1 + 0.06 ? 0 : s < BET2 + 0.08 ? 1 : 2, syns = s > 66.4 && s < SLURP[1], fram = mjuk((s - ORD.morot + 0.4) / 0.55), v = lerp(2.75, HV, fram) + 0.05 * gunga(s) * (1 - mjuk((s - BET1 + 0.5) / 0.3)), in_ = mjuk((s - SLURP[0] - 0.12) / 0.4) * 0.1;   // moroten följer tassen: intill kroppen, sedan fram mot hästen
     HALLEN.forEach((m, i) => { m.visible = syns && i === n; m.scale.x = 1 - 5 * in_; m.rotation.z = v; m.position.set(HAND.x + Math.sin(v) * GREPP + in_, HAND.y - Math.cos(v) * GREPP, sits.z - 0.006); }); HKLIPP.constant = s > SLURP[0] ? MUL.x + 0.004 : 99; }
-  { const X = -0.99 - o, n = s < LAST[5] - 0.6 ? 2 : s < LAST[4] - 0.6 ? 1 : 0; KORG.forEach((m, i) => { m.visible = X > -4.5 && i === n; m.position.set(X, KORGY, TZ + 0.02); }); }
+  { const X = -0.99 - o, n = s < LAST[5] - 0.6 ? 2 : s < LAST[4] - 0.6 ? 1 : 0; KORG.forEach((m, i) => { m.visible = X > -4.5 && i === n; m.position.set(X, KORGY, TZ + 0.02); }); KORGSK.visible = X > -4.5; KORGSK.position.set(X, SIDA + 0.0026, TZ + 0.03); }
   for (const [f, x, z] of [[HSK, hast.position.x, hast.position.z], [KSK, kanin.position.x, sits.z]]) f.position.set(x, SIDA + 0.0026, z + 0.01); HSK.visible = hast.visible; KSK.visible = kaninPlats(s)[2] > 0.5;
   for (const { f, G: g, dx } of skuggor) { f.position.set(g.position.x + dx, SIDA + 0.0024 + ihojd(g.position.x, TZ), TZ + 0.02); f.rotation.set(-Math.PI / 2, 0, g.rotation.z, 'ZYX'); }
   { const alla = ORD.brum.flat(), topp = TRAK.localToWorld(v3(tx(752), ty(318), 0)); PUFF.forEach((m, j) => { const a = alla.filter((_, i) => i % 2 === j).findLast(q => s >= q - 0.05 && s < q + 1.35); m.visible = a != null; if (a == null) return; const u = (s - a + 0.05) / 1.4; // rakt upp förbi taket som en liten puff, växer och driver bakåt först ovanför det; bakom hela traktorn, så att den aldrig hamnar mellan dess lager

@@ -58,4 +58,4 @@ bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschich
 - Målgrupp: Ja, det är gjort för barn
 - Språk: Tyska
 - Synlighet: bestäms vid uppladdningen
-- Spellistor: inga än, kanalen har inga spellistor (`kanal.md`)
+- Spellistor: Alle Folgen, Geschichten aus dem Pop-up-Buch

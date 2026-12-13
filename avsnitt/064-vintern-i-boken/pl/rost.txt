@@ -1,0 +1,55 @@
+01-titta-en-bok  [warm] Zobacz! Książeczka!
+02-vinter-i-boken  [happy] Och! W książeczce jest zima!
+03-var-ar-snon  [shivers] Brrr, ale zimno! [curious] A gdzie jest śnieg?
+04-kritan-ritar  [warm] O, jest kredka!
+05-vad-blir-det  [curious] Hmm… co to będzie?
+06-en-snoflinga  [happy] Śnieżynka!
+07-det-snoar  [warm] Pada śnieg!
+08-vit-och-kall  [warm] Ale biało! Wszędzie śnieg!
+09-hej-kaninen  [happy] Cześć, króliczku!
+10-tycker-om-snon  [curious] Lubisz śnieg?
+11-leka-i-snon  [happy] No to bawimy się w śniegu!
+12-snon-knarrar  [playful] Skrzyp, skrzyp!
+13-landar-pa-oronen  [warm] Och! Śnieżynki na uszkach!
+14-fryser-du  [curious] Zimno ci w uszka?
+15-vad-gor-vi-nu  [curious] Hmm… i co teraz?
+16-kritan-ritar-nagot  [warm] Patrz, kredka coś rysuje!
+17-ett-pannband-varsagod  [happy] Ciepła opaska! Proszę, króliczku.
+18-tack-kritan  [happy] Dziękujemy, kredko!
+19-tar-pa-pannbandet  [warm] Zakładamy opaskę!
+20-bara-ett-ora  [playful] Pyk! Ojej, a gdzie drugie uszko?
+21-dar-kom-det  [laughs] Pyk! O, tu jest!
+22-skont-med-pannbandet  [curious] I co, cieplej?
+23-oronen-varma  [happy sigh] Mmm… cieplutkie uszka!
+24-gora-snogubbe  [curious] Ulepimy bałwanka?
+25-ja-en-stor  [happy] Tak, dużego!
+26-rulla-snoboll  [playful] Turlu, turlu… i jest kula!
+27-stor-mellan-liten  [warm] Duża, średnia i mała!
+28-en-tva-tre  [warm] Jedna, dwie, trzy kule!
+30-vem-piper  [curious] A kto to tak ćwierka?
+31-det-ar-faglarna  [happy] To ptaszki! Siedzą na drzewie!
+32-en-rod-fagel  [warm] Czerwony ptaszek.
+33-en-bla-fagel  [warm] Niebieski ptaszek.
+34-och-en-gul  [warm] I żółty ptaszek.
+35-faglarna-sager-hej  [happy] Cześć, ptaszki! Ćwir, ćwir!
+36-vad-ska-det-bli  [curious] Trzy kule… co z nich będzie?
+37-ja-en-snogubbe  [happy] Bałwanek!
+37b-inget-ansikte  [curious] Ojej! Bałwanek nie ma buzi.
+37c-tva-ogon  [warm] Dwa oczka!
+37d-en-morot  [playful] I nos z marchewki!
+37e-tva-armar  [warm] Dwie rączki!
+37f-rod-halsduk  [warm] I czerwony szalik!
+37g-vad-fin  [happy] Jaki piękny bałwanek!
+44-dar-ar-tva-stenar  [happy] Patrz, dwa kamyki!
+45-dar-ar-tva-pinnar  [happy] I dwa patyki!
+46-ingen-nasa  [curious] Hmm… a gdzie jest nos?
+47-en-morot  [happy] Marchewka!
+48-snogubben-blinkar  [surprised] O! Bałwanek mrugnął!
+49-vilken-kul-vinterdag  [happy] Ale fajnie było na śniegu!
+50-ska-du-ga-in  [curious] Co mówisz, króliczku? Idziemy się ogrzać?
+51-ja-vad-skont  [warm] Tak, będzie cieplutko!
+52-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+53-hej-da-snoflingan-2  [cheerful] Pa, pa, śnieżynko!
+54-hej-da-faglarna-2  [happy] Pa, pa, ptaszki!
+55-hej-da-snogubben-2  [playful] Pa, pa, bałwanku!
+56-hej-da-kaninen-vi-ses  [warm] Pa, pa, króliczku! Do zobaczenia!

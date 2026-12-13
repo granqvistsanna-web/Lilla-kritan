@@ -264,6 +264,8 @@ export function kritan(cam) {
 }
 
 // ---- ljuset ----
+// DAGSLJUS: neutralt ljus för Kritans musik, ljuset(scen, DAGSLJUS). Bokens varma ljus gjorde vitt beige och landet gult (Sanna 2026-12-13 om 082: "looks a bit too yellow")
+export const DAGSLJUS = { himmel: ['#FFFFFF', '#C3C8CC', 1.9], sol: ['#FFF8F0', 2.45] };
 export function ljuset(scen, { himmel = NYLJUS ? ['#FFF6E7', '#C8A37A', 1.9] : ['#FFFAF0', '#D8B892', 2.3], sol = NYLJUS ? ['#FFE3BE', 2.65] : ['#FFF0DC', 2.2], hojd = NYLJUS ? 3.4 : 4 } = {}) {
   const hemi = new THREE.HemisphereLight(...himmel); scen.add(hemi);
   const ljus = new THREE.DirectionalLight(...sol); ljus.position.set(-2.2, hojd, 3); ljus.castShadow = true;
@@ -436,14 +438,17 @@ const DE_FIL = { 'kanin-hej-4': 'kanin-gullig-de', 'kanin-hejda-3': 'kanin-gulli
   'groda-fortjust-1': 'groda-fortjust', 'groda-fortjust-2': 'groda-fortjust', 'groda-fortjust-3': 'groda-fortjust', 'groda-nyfiken-1': 'groda-nyfiken', 'groda-nyfiken-3': 'groda-nyfiken',   // svenska "kvack" = tyska "quak" (engelska säger "ribbit")
   'rav-gullig-1': 'rav-gullig-de', 'rav-gullig-1b': 'rav-gullig-de', 'rav-gullig-8': 'rav-gullig-de', 'rav-gullig-8b': 'rav-gullig-de', 'rav-gullig-8c': 'rav-gullig-de' };
 const ljudDe = f => { const n = f.split('/').pop(); return DE_FIL[n] ? `${DE_FIL[n]}/${n}` : ljudEn(f); };
+// Polska: "hej" är en polsk hälsning, så de svenska tagningarna gäller; bara "hej då" byts, mot ett fniss (2026-12-13).
+const PL_FIL = { 'kanin-hejda-3': 'kanin-ny/kanin-ny-fniss-2' };
+const ljudPl = f => PL_FIL[f.split('/').pop()] ?? f;
 const ljudEn = f => { const n = f.split('/').pop(); return EN_FIL[n] ? `${EN_FIL[n]}/${n}` : f; };
 export function starta({ RAD, ROST, DURATION }, plan, bildruta, { rost, vol, matta, RIT, extra = [] }) {
   const LJUD = [], hoppa = new RegExp(`^(krita-ritar|${matta[0].split('/')[0]})/`);   // ritljudet och mattan läggs på här, inte ur raderna
-  const FR = new URLSearchParams(location.search), EN = FR.has('en') ? '-en' : FR.has('de') ? '-de' : '';   // ?de: tyska
+  const FR = new URLSearchParams(location.search), EN = FR.has('en') ? '-en' : FR.has('de') ? '-de' : FR.has('pl') ? '-pl' : '';   // ?de: tyska
   // ?en: Shannys filer i roster/<mapp>-en/ (render.mjs --en). Längd 0 = repliken är struken på det språket
   for (const r of RAD) {
     for (const [n, o] of r.malin || []) if (ROST[n - 1][1]) LJUD.push({ t: r.s + o, fil: `${typeof rost === 'function' ? rost(n) : 'assets/ljud/roster/' + rost}${EN}/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
-    for (const [f0, o, v] of r.ljud || []) { const f = EN === '-de' ? ljudDe(f0) : EN ? ljudEn(f0) : f0;
+    for (const [f0, o, v] of r.ljud || []) { const f = EN === '-pl' ? ljudPl(f0) : EN === '-de' ? ljudDe(f0) : EN ? ljudEn(f0) : f0;
       if (!hoppa.test(f)) LJUD.push({ t: r.s + o, fil: EF + f + (/\.\w+$/.test(f) ? '' : '.m4a'), vol: vol(f) * (v != null ? v / 0.7 : 1) }); }
   }
   for (const [i, D] of RIT.entries()) LJUD.push({ t: D.T.rit[0], fil: EF + `krita-ritar/krita-ritar-${i + 1}.m4a`, vol: 1.2, langd: D.T.rit[1] - D.T.rit[0] + 0.3, loop: true, fade: 0.4 });
