@@ -16066,5 +16066,13 @@
   "file": "produktion/youtube/shorts/gissa/mat/pannkakor/pannkakor-liggande-pl.mp4",
   "status": "granska",
   "name": "Gissa Pannkakor 16:9 (polska)"
+ },
+ "gissa-spagetti-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-spagetti-pl-1214-0003.mp4",
+  "duration": 35.8,
+  "rendered": "2026-12-14 00:03 (polska, Julias röst)",
+  "file": "produktion/youtube/shorts/gissa/mat/spagetti/spagetti-liggande-pl.mp4",
+  "status": "granska",
+  "name": "Gissa Spagetti 16:9 (polska)"
  }
 }
