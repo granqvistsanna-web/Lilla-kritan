@@ -15767,5 +15767,13 @@
   "file": "produktion/youtube/shorts/gissa/skogen/groda/groda-staende.mp4",
   "status": "granska",
   "name": "Gissa teckningen: groda"
+ },
+ "MIX-9": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-9-1213-1625.mp4",
+  "duration": 2669.1,
+  "rendered": "2026-12-13 16:27 (Utkast 2: Gissa ankan efter Lilla morot, Gissa kon mellan Våren och Räven. 075, 069, 080 och Lilla morot är förhandsvisningar)",
+  "file": "produktion/youtube/mix/mix-9/mix-9.mp4",
+  "status": "granska",
+  "name": "Mix 9: Mix på bondgården"
  }
 }
