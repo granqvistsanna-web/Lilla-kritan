@@ -1,5 +1,5 @@
 {
- "at": 1797202826,
+ "at": 1797202827,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -146,6 +146,12 @@
    "start": 1797202773,
    "slut": 1797202825,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/mat/spagetti",
+   "vad": "render",
+   "koad": 1797202825,
+   "start": 1797202825
   }
  ]
 }
