@@ -1,14 +1,6 @@
 {
- "at": 1797202635,
+ "at": 1797202669,
  "jobb": [
-  {
-   "text": "avsnitt/064-vintern-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797195476,
-   "start": 1797197054,
-   "slut": 1797199080,
-   "kod": 0
-  },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "förhandsvisning",
@@ -120,7 +112,9 @@
    "text": "produktion/youtube/shorts/gissa/mat/hamburgare",
    "vad": "render",
    "koad": 1797202067,
-   "start": 1797202611
+   "start": 1797202611,
+   "slut": 1797202669,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
