@@ -1,5 +1,5 @@
 {
- "at": 1797202601,
+ "at": 1797202607,
  "jobb": [
   {
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797195476,
    "start": 1797197054,
    "slut": 1797199080,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1797195778,
-   "start": 1797198560,
-   "slut": 1797199042,
    "kod": 0
   },
   {
@@ -101,7 +93,9 @@
    "text": "avsnitt/083-taget-gar/thumbnail/hjalte.mjs",
    "vad": "render",
    "koad": 1797201245,
-   "start": 1797202600
+   "start": 1797202600,
+   "slut": 1797202607,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/mat/spagetti",
