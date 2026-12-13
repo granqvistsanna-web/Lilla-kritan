@@ -293,7 +293,8 @@ const nej = (tl, a) => { const [sk, sl] = R.skaka(tl, a, a + 1.3); return [{ lut
 
 // --- Raderna ----------------------------------------------------------------------------------------------------------------
 let L, G, RAD = [], RR = {}, IDX = {}, ROST = [], PAW = {}, ORD = {}, DURATION = 0, LJUD = [];
-const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';   // ?en: engelska (rader-en.json, Shannys röst, zebrans -en-ljud), 2026-12-04
+const DE = new URLSearchParams(location.search).has('de'), EN = DE || new URLSearchParams(location.search).has('en'), X = DE ? '-de' : EN ? '-en' : '';   // ?de: tyska (2026-12-13), samma som ?en med rader-de.json och -de-ljud
+    // ?en: engelska (rader-en.json, Shannys röst, zebrans -en-ljud), 2026-12-04
 const SVART = 0.6, SVAR = 1.0;
 const LN = n => ROST[n - 1][1];   // rader.json: ROST = [namn, längd, text]
 const M = (id, n) => RR[id].malin.find(x => x[0] === n)[1];

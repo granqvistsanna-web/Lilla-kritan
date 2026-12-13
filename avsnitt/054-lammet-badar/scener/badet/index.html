@@ -95,7 +95,8 @@ const boGolv = x => { const u = kl((x - BO_START[0]) / (BO_PALL[0] - BO_START[0]
 let L, G, BLINKA, TT = 0, ZOOM = 1, RAD = [], RR = {}, IDX = {}, ROSTER = [], BORTA = {}, DURATION = 0;
 const SVART = 0.6;
 const LN = n => ROSTER.find(r => +r[0].slice(0, 2) === n).at(-1);   // rader.json: [namn, längd]
-const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';   // ?en: engelska (rader-en.json, Shannys röst), 2026-12-04
+const DE = new URLSearchParams(location.search).has('de'), EN = DE || new URLSearchParams(location.search).has('en'), X = DE ? '-de' : EN ? '-en' : '';   // ?de: tyska (2026-12-13), samma som ?en med rader-de.json och -de-ljud
+    // ?en: engelska (rader-en.json, Shannys röst), 2026-12-04
 let ORD = {};
 // andra borstdraget (tid i scenen): på andra "borsta"/"brush", men tidigast när det första (0,85 s + 0,1) är klart.
 // ponytail: på engelska ligger "Brush, brush" 0,26 s isär, så andra draget släpar ca 0,7 s efter ordet; spela in med längre paus om det syns
@@ -611,7 +612,7 @@ function rita(t) {
 
 // --- Ljudet -----------------------------------------------------------------------------------------------------------------------
 const E = 'assets/ljud/effekter/';
-const VOL = f => /^ba-gullig\/ba-gullig-8/.test(f) ? 0.6 : /^ba-gullig(-en)?\/ba-gullig-1/.test(f) ? 1.0 : /^(ba-gullig|ba-fniss)/.test(f) ? 0.8 : /^badanka-pip/.test(f) ? 0.8 :
+const VOL = f => /^ba-gullig\/ba-gullig-8/.test(f) ? 0.6 : /^ba-gullig(-en|-de)?\/ba-gullig-1/.test(f) ? 1.0 : /^(ba-gullig|ba-fniss)/.test(f) ? 0.8 : /^badanka-pip/.test(f) ? 0.8 :
   /^(glitter|tindra|glimt)/.test(f) ? 0.85 : /^(tass|plask|blubb)/.test(f) ? 0.7 : /^droppar/.test(f) ? 0.8 : /^handduk-gnugg/.test(f) ? 1.3 : /^prassel-tyg/.test(f) ? 0.8 : /^borsta/.test(f) ? 0.6 : /^vagor/.test(f) ? 0.5 : /^(plopp|bat-tut)/.test(f) ? 0.8 : /^hopp-mjuk/.test(f) ? 0.25 : /^(stank|glid|swoosh)/.test(f) ? 0.45 : /^moln-puff/.test(f) ? 0.6 : 1.0;
 function ljud() {
   const ut = [];

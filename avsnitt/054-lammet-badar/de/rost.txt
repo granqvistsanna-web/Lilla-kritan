@@ -1,0 +1,45 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-en-badanka  [happy] Oh! Eine Badeente!
+04-hej-lammet  [happy] Hallo, kleines Lamm!
+05-vill-du-bada  [cheerful] Na, willst du baden?
+06-ja-vad-kul  [happy] Juhu! Ab in die Wanne!
+07-ankan-i-badet  [happy] Schau mal! Die Ente ist schon drin!
+08-ett-skutt-plask  [cheerful] Hopp… hopp… und… platsch!
+09-ar-det-varmt  [curious] Ist das Wasser warm?
+10-varmt-och-skont  [happy sigh] Mmm… schön warm.
+12-vad-sager-ankan  [curious] Was sagt denn die Ente?
+13-jasa-det-tycker-ankan  [chuckles] Ach, wirklich? So eine lustige Ente!
+14-skumhatt  [laughs] Huch! Ein Hut aus Schaum!
+15-nu-ar-du-ren  [cheerful] Alles sauber!
+16-ett-skutt-ner  [cheerful] Hopp… hopp… und runter!
+17-ullen-blot  [surprised] Oje! Die Wolle ist ganz nass!
+18-och-platt  [warm] Und ganz platt!
+19-fryser-du  [shivers] Brrrr… [warm] ist dir kalt?
+20-lilla-van  [warm] Oh, du armes kleines Lamm!
+21-vad-gor-vi-nu  [curious] Hm… wie wird die Wolle wieder trocken?
+22-kritan-ritar-nagot  [happy] Schau mal, der Malstift malt was!
+23-en-handduk  [happy] Ein großes Handtuch! Bitte schön, kleines Lamm.
+25-tack  [happy] Danke, lieber Malstift!
+26-vad-mjuk  [happy sigh] Ooh, ist das weich!
+27-forst-oronen  [warm] Erst die Ohren. Rubbel, rubbel, rubbel… trocken!
+28-och-magen  [warm] Jetzt der Bauch. Rubbel, rubbel, rubbel… trocken!
+29-hela-lammet  [playful] Und jetzt… das ganze Lamm! Rubbel, rubbel, rubbel… trocken!
+30-ett-ullmoln  [surprised] Oh! Ganz flauschig! Wie eine kleine Wolke!
+31-ar-det-skont-nu  [warm] Na, ist dir jetzt wieder warm?
+32-mjukt-och-varmt  [happy sigh] Mmm, schön kuschelig!
+35-bakom-pallen  [happy] Da ist sie ja! Hinter dem Hocker!
+38-sa-fint  [happy] Ooh, siehst du schön aus!
+39-roligt-bad  [warm] Hat das Baden Spaß gemacht?
+40-ja-vad-bra  [happy] Das freut mich!
+41-hej-da-lammet  [happy] Tschüss, kleines Lamm! Tschüss, kleine Ente!
+42-vi-ses-snart  [warm] Bis bald!
+43-en-bat  [happy] Ein kleines Boot!
+44-tut-tut  [cheerful] Tut, tut! Das Boot fährt zur Ente.
+45-vad-fluffigt  [laughs] Huch! Die Wolle steht ja überall ab! Da brauchen wir die Bürste!
+46-var-ar-borsten  [curious] Hm… wo ist denn die Bürste?
+47-ser-du-borsten  [warm] Hilfst du dem Lamm? Siehst du die Bürste?
+49-borsta-fint  [warm] Erst die Ohren. Bürsten, bürsten… ganz glatt!
+50-borsta-mjukt  [warm] Jetzt der Bauch. Bürsten, bürsten… ganz weich!
+51-och-sist-borsta  [warm] Und jetzt… das ganze Lamm! Bürsten, bürsten… fertig!
+52-nu-kliver-vi-upp  [cheerful] Und jetzt raus aus der Wanne!

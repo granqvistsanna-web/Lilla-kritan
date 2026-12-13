@@ -1,0 +1,49 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-rod-halsduk  [happy] Oh! Ein roter Schal!
+04-hej-zebran-hej  [happy] Hallo, kleines Zebra!
+05-sovit-gott  [warm] Na, gut geschlafen?
+06-vad-bra  [happy] Das freut mich!
+07-titta-snoar  [happy] Schau mal! Es schneit!
+08-vad-fint  [happy] Ooh, so viel Schnee!
+09-ga-ut-snon-leka  [cheerful] Willst du raus in den Schnee? Au ja!
+10-kla-pa-kroken-strumporna  [cheerful] Erst mal anziehen! Da hängen die Sachen. Hm… was kommt zuerst? Die Socken? Genau! Erst die Socken.
+11-bla-strumpan-pa  [happy] Blaue Socke… und an!
+12-var-andra-strumpan  [surprised] Huch! Wo ist denn die andere?
+13-under-pallen  [curious] Unter dem Hocker?
+14-nej  [playful] Nein!
+15-i-korgen  [curious] Im Korb?
+16-nej  [playful] Auch nicht!
+17-lite-ledsen  [warm] Oje. Bist du traurig?
+18-jag-forstar-letar  [warm] Komm, wir suchen zusammen!
+19-vad-gor  [curious] Hm… und was kommt auf den Kopf?
+20-titta-kritan-ritar  [curious] Schau mal! Was malt der Malstift da?
+21-en-mossa  [happy] Eine Mütze!
+22-for-liten  [chuckles] Ups! Zu klein!
+23-en-gang-till  [playful] Und noch mal!
+24-for-stor  [laughs] Huch! Zu groß!
+25-ar-du-dar-inne  [playful] Hallo? Bist du da drin?
+26-en-gang-till  [playful] Und noch einmal!
+27-lagom-varsagod  [happy] Genau richtig! Bitte schön, kleines Zebra.
+28-tack-kritan  [happy] Danke, lieber Malstift!
+30-gula-mossan-pa  [happy] Gelbe Mütze… auf den Kopf!
+31-tycker-du-om  [happy] Oh, die gefällt dir!
+32-dar-ar-halsduken  [happy] Und da ist der Schal!
+33-roda-halsduken-pa  [happy] Roter Schal… um den Hals!
+34-varm-och-mjuk  [happy sigh] Mmm… schön weich und warm.
+37-hjalpa-zebran-se  [warm] Hilfst du dem Zebra? Wo ist die andere Socke?
+38-i-stoveln  [happy] Da ist sie! Im Stiefel!
+39-bla-strumpan-pa  [happy] Blaue Socke… und an!
+40-vad-skont  [happy sigh] Ahh, schon besser!
+42-sa-fin  [happy] Toll siehst du aus!
+43-ar-du-fardig  [cheerful] Na, kann's losgehen?
+44-ga-ut-i-snon  [happy] Dann ab nach draußen!
+45-hej-da-zebran  [warm] Tschüss, kleines Zebra! Tschüss, gelbe Mütze!
+46-roligt-i-snon  [warm] Viel Spaß im Schnee!
+47-hej-da-ses-snart  [warm] Bis bald!
+48-dar-ar-jackan  [happy] Und da ist die Jacke!
+49-grona-jackan-pa  [happy] Grüne Jacke… und an!
+50-pa-fotterna  [curious] Was kommt an die Füße?
+51-ja-stovlarna  [happy] Genau, die Stiefel!
+52-gula-stovlarna-pa  [happy] Gelbe Stiefel… und an!
+53-alla-kladerna  [happy] Socken, Mütze, Schal, Jacke… und Stiefel!

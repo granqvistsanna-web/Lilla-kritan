@@ -15,10 +15,11 @@ const HÄR = new URL('./', import.meta.url).pathname, ROT = new URL('../../../',
 const EFF = ROT + 'assets/ljud/effekter/', RÖST = ROT + 'assets/ljud/roster/katten-tvattar-handerna/';
 let t = 0; for (const r of RADER) { r.t = t; t += r.d; }
 // scenens rader (grind 6): scener/badet/index.html läser tiderna härifrån
+// (DE=1: samma sak för tyska, rader-de.json)
 // EN=1 node …/bygg.mjs: bara rader-en.json (engelska versionen); --bara-json: bara rader.json. Inga stillbilder eller tabeller.
-import { BORTA, FARG, ORD, EN } from './rader.mjs';
+import { BORTA, FARG, ORD, EN, X } from './rader.mjs';
 await mkdir(HÄR + '../scener/badet', { recursive: true });
-await writeFile(HÄR + `../scener/badet/rader${EN ? '-en' : ''}.json`, JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST, BORTA, FARG, ORD }));
+await writeFile(HÄR + `../scener/badet/rader${X}.json`, JSON.stringify({ RADER: RADER.map(({ id, d, malin, ljud }) => ({ id, d, malin, ljud })), ROST, BORTA, FARG, ORD }));
 if (EN || process.argv.includes('--bara-json')) process.exit(0);
 const LANGD = t, tid = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
 

@@ -79,7 +79,8 @@ const HANDDUK_POS = [HX + 520, 170, 300];
 let VID, PALL_KS, PALL_X0, PALL_Y0, STEG1;
 
 let L, G, BLINKA, TT = 0, ZOOM = 1, RAD = [], RR = {}, IDX = {}, ROSTER = [], BORTA = {}, FARG = {}, ORD = {}, DURATION = 0, PK;
-const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';   // ?en: engelska (rader-en.json, Shannys röst), 2026-12-04
+const DE = new URLSearchParams(location.search).has('de'), EN = DE || new URLSearchParams(location.search).has('en'), X = DE ? '-de' : EN ? '-en' : '';   // ?de: tyska (2026-12-13), samma som ?en med rader-de.json och -de-ljud
+    // ?en: engelska (rader-en.json, Shannys röst), 2026-12-04
 const SVART = 0.6;
 const LN = n => ROSTER[n - 1][1];
 const M = (id, n) => RR[id].malin.find(x => x[0] === n)[1];
@@ -595,7 +596,7 @@ function rita(t) {
 
 // --- Ljudet -----------------------------------------------------------------------------------------------------------------
 const E = 'assets/ljud/effekter/';
-const VOL = f => /^mjau-gullig(-en)?\/mjau-gullig-8/.test(f) ? 0.7 : /^(mjau|mjau-)/.test(f) ? 0.85 : /^(glitter|tindra|glimt)/.test(f) ? 0.85 :
+const VOL = f => /^mjau-gullig(-en|-de)?\/mjau-gullig-8/.test(f) ? 0.7 : /^(mjau|mjau-)/.test(f) ? 0.85 : /^(glitter|tindra|glimt)/.test(f) ? 0.85 :
   /^(tass|plask)/.test(f) ? 0.7 : /^droppar/.test(f) ? 0.8 : /^handduk-gnugg/.test(f) ? 1.2 : /^kran/.test(f) ? 0.8 : /^pop/.test(f) ? 0.9 : 1.0;
 function ljud() {
   const ut = [];

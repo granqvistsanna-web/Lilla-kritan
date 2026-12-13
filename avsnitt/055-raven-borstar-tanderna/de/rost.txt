@@ -1,0 +1,42 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-en-tandborste  [happy] Oh! Eine Zahnbürste!
+04-hej-raven  [happy] Hallo, kleiner Fuchs!
+05-hur-mar-du  [cheerful] Na, wie geht's dir?
+06-vad-roligt  [happy] Gut? Das freut mich!
+07-bla-bar  [surprised] Oh! Du hast ja blaue Zähne!
+08-atit-blabar  [curious] Hast du Beeren gegessen?
+09-vad-gott  [happy] Mmm, lecker!
+10-ska-vi-borsta  [cheerful] Wollen wir Zähne putzen?
+11-bra-ide  [happy] Au ja!
+12-for-liten  [surprised] Huch! Die Zahnbürste ist ja winzig!
+13-sa-manga-tander  [warm] So klein… und so viele Zähne!
+14-gar-inte-bra  [curious] Kommst du damit an alle Zähne ran?
+15-nej-det-gor  [warm] Nein… die ist zu klein.
+16-vad-gor-vi  [curious] Hm… was machen wir denn da?
+17-kritan-ritar-nagot  [happy] Schau mal, der Malstift malt was!
+22-ja-lagom  [happy] Ja! Die passt!
+24-kittlar  [laughs] Haha! Kitzelt das an der Nase?
+25-behovs-tandkram  [cheerful] Jetzt noch Zahnpasta!
+26-var-ar-tandkramen  [surprised] Huch! Wo ist denn die Zahnpasta?
+27-vet-inte-var  [curious] Hm… hier nicht. Und da auch nicht.
+28-kan-du-hjalpa  [warm] Hilfst du dem Fuchs? Siehst du die Zahnpasta?
+29-ja-dar  [happy] Da ist sie ja! Hinter dem Becher!
+30-plutt  [playful] Nur ein bisschen… plopp!
+31-forst-uppe  [cheerful] Erst oben. Putz, putz… Eins… zwei… drei!
+32-och-nere  [cheerful] Jetzt unten. Putz, putz… Eins… zwei… drei!
+33-langst-fram  [playful] Und jetzt vorne. Putz, putz… Eins… zwei… drei!
+34-blanka-tander  [happy] Schau mal, wie die Zähne glänzen!
+35-hur-kanns  [curious] Na, wie fühlt sich das an?
+36-rena-tander  [happy sigh] Ooh, so schön sauber!
+39-ga-och-leka  [curious] Gehst du jetzt spielen?
+40-vad-kul  [happy] Juhu! Viel Spaß!
+42-vi-ses-snart  [warm] Bis bald!
+43-jattestor  [surprised] Huch! Eine Riesenzahnbürste!
+44-for-stor  [laughs] Zu groß! Die passt ja gar nicht in den Mund!
+45-en-till  [curious] Und noch mal!
+46-lagom-tandborste  [happy] Noch eine Zahnbürste! Bitte schön, kleiner Fuchs.
+47-tack-kritan  [happy] Danke, lieber Malstift!
+48-lagom-nu  [curious] Na, passt die jetzt?
+49-tre-tandborstar  [playful] Zu klein… zu groß… und genau richtig!
+50-hej-da-tandborstarna  [happy] Tschüss, kleiner Fuchs! Tschüss, ihr Zahnbürsten!

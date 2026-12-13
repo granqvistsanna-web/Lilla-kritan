@@ -45,7 +45,7 @@ Filmerna har en danssång. Den byts mot instrumentalen som i engelska B och D, s
 |---|---|---|---|
 | 0 | 077 + gemensamt | Wir melken die Kuh | klar som förhandsvisning, avgör röst och ton |
 | 1 | 064, 065 | Winter im Buch, Frühling im Buch | vintern är i säsong nu, våren går bäst; böckerna behöver inget intro – inspelad 13 dec, förhandsvisning på feedbacksidan (`064-de`, `065-de`) |
-| 2 | 052, 054, 055, 057 | Das Zebra zieht sich an, Das Lamm badet, Der Fuchs putzt Zähne, Die Katze wäscht sich die Pfoten | bäst av 2D-böckerna |
+| 2 | 052, 054, 055, 057 | Das Zebra zieht sich an, Das Lamm badet, Der Fuchs putzt Zähne, Die Katze wäscht sich die Pfoten | bäst av 2D-böckerna. Inspelade, introt klart, snabba förhandsvisningar på feedbacksidan 13/12 (052-de, 054-de, 055-de, 057-de); slutrendering, miniatyrer och YouTube-texter kvar |
 | 3 | 023, 059, 063, 062 | Der Bär wäscht sich die Pfoten, Der Fuchs pflückt Blaubeeren, Herbst im Buch, Sommer im Buch | 059 och 063 återanvänder rävens ljud |
 | 4 | ABC E, ABC B | | egen växel, görs sist |
 | 5 | Mix av de färdiga böckerna | | den svenska sagomixen har 355 visningar, mixar drar mest |

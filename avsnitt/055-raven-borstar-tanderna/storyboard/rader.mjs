@@ -8,11 +8,13 @@
 // längderna ur ../rost-langder.txt. Mät om dem om tagningen byts. Pauserna är manusets.
 export const UPPSKATTAD = false;
 // EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
-export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const EN = DE || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const X = DE ? '-de' : EN ? '-en' : '';   // DE=1: tyska versionen (Mama, 2026-12-13), samma rytm som den engelska (PAUS, SLAG) med egna ordtider
 // Engelska: Shanny var för snabb (Sanna 4/12). Rösten saktas inte ner; i stället PAUS efter varje replik (räknas in i längden, så att bild,
 // ljud och scenens LN() följer med) och SLAG, ett reaktionsslag i slutet av raden efter frågor och händelser (som 066, minnet malin-taltempo).
 const PAUS = 0.6;
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST.map(([n, l, t]) => [n, l ? +(l + PAUS).toFixed(2) : 0, t]) : [
+export const ROST = EN ? (await import(`./rostdata${X}.mjs`)).ROST.map(([n, l, t]) => [n, l ? +(l + PAUS).toFixed(2) : 0, t]) : [
   ['01-kritan-ritar', 1.83, 'Kritan ritar …'],
   ['02-vad-blir-det', 2.09, 'Hm … vad blir det nu?'],
   ['03-en-tandborste', 2.18, 'Oj! En tandborste!'],
@@ -72,7 +74,9 @@ export const L = n => ROST[n - 1][1];
 // Alla ordtider inne i replikerna (receptändring 3): rakna = "ett, två, tre"/"one, two, three" i 31–33, plutt = "plutt!"/"plop!" i 30,
 // tre = de tre borstarna i 49 (liten, jättestor, lagom / "Too small", "too big", "just right"; scenens rad '9').
 // Engelska 2026-12-04: whisper (-ml 1) hamnade ett ord för sent i 31–33, så orden är tagna ur pauserna (energi per 25 ms).
-export const ORD = EN
+export const ORD = DE
+  ? { rakna: { 31: [2.22, 3.10, 3.92], 32: [2.48, 3.18, 3.84], 33: [2.52, 3.22, 3.82] }, plutt: 1.36, tre: [0.12, 1.10, 2.22] }   // Mama, mätt med fonemen i qa-uttal.py 2026-12-13
+  : EN
   ? { rakna: { 31: [2.73, 3.38, 3.85], 32: [2.90, 3.52, 3.95], 33: [2.65, 3.17, 3.52] }, plutt: 1.90, tre: [0.10, 1.68, 3.40] }
   : { rakna: { 31: [3.73, 4.47, 5.32], 32: [3.49, 4.32, 5.25], 33: [3.96, 4.77, 5.66] },   // "ett, två, tre" i tagningen 2026-11-25 (pauser + whisper)
       plutt: 2.66,   // "plutt!" i 30-plutt: klicken växer där

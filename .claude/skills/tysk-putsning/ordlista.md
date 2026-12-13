@@ -116,3 +116,7 @@ Whisper hörde fel på *zur Kuh* och *Eimer* i 077: lyssna extra på dem.
 ## Beslut
 
 (datum, vem, vad)
+
+## Ord som Mama säger fel (mätt, förslag 2026-12-13)
+
+Byt ordet i stället för att ta om: *Blaubeeren* och *blitzblank* får fel betoning (fyra av fyra tagningar), *in den Schnee!* sist i ett utrop låter "Schnie". Räkning i takt med en rörelse skrivs *Eins… zwei… drei!*, annars kommer talen för tätt.

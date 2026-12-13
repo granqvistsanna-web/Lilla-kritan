@@ -10,6 +10,7 @@ cd "$(dirname "$0")/.."
 # --en: engelska versionen (intro-en, badet-en, prenumerera-en) → film/avsnitt-057-en.mp4 (2026-12-04, som 054)
 X=""; [ "$1" = --en ] && X=-en
 IN_NAMN=intro; [ -n "$X" ] && IN_NAMN=intro-en-katten-kaj   # engelska: kattens eget intro (Little Animal Stories!, 4,8 s), 2026-12-04
+[ "$1" = --de ] && X=-de && IN_NAMN=intro-de-katten-kaj && shift   # tyska: Kleine Tiergeschichten! (2026-12-13)
 UT=film/avsnitt-057$X.mp4
 INTRO=../../produktion/youtube/bilderbok-intro
 PREN=../../produktion/youtube/prenumerera

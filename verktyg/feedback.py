@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Feedbacksidan (feedback/index.html) från terminalen. Data: feedback.json och videos.json på grenen `data`,
-media: releasen `forhandsvisningar`. Kräver gh (inloggad) och ffmpeg.
+media: releasen `forhandsvisningar-2` (den första, `forhandsvisningar`, blev full 2026-12-13: högst 1 000 filer per release). Kräver gh (inloggad) och ffmpeg.
 
   python3 verktyg/feedback.py lista [EP]            öppen feedback (alla, eller ett avsnitt)
   python3 verktyg/feedback.py fixad ID [ID ...]     bocka av efter en fix
@@ -17,7 +17,8 @@ import argparse, base64, datetime, json, os, re, subprocess, sys, tempfile
 
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = "granqvistsanna-web/Lilla-kritan"
-REL = f"https://github.com/{REPO}/releases/download/forhandsvisningar/"
+RELEASE = "forhandsvisningar-2"
+REL = f"https://github.com/{REPO}/releases/download/{RELEASE}/"
 
 
 def gh(*args, data=None):
@@ -51,7 +52,7 @@ def upload(src, name):
     """Upload src to the release as `name` (gh names the asset after the file, so copy it to that name first)."""
     dst = os.path.join(tempfile.mkdtemp(), name)
     subprocess.run(["cp", "-L", src, dst], check=True)
-    subprocess.run(["gh", "release", "upload", "forhandsvisningar", dst, "--clobber", "-R", REPO], check=True, capture_output=True)
+    subprocess.run(["gh", "release", "upload", RELEASE, dst, "--clobber", "-R", REPO], check=True, capture_output=True)
     return REL + name
 
 

@@ -8,8 +8,10 @@
 // ../rost-langder.txt. Mät om om tagningen byts. Pauserna är manusets.
 export const UPPSKATTAD = false;
 // EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
-export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : [
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const EN = DE || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const X = DE ? '-de' : EN ? '-en' : '';   // DE=1: tyska versionen (Mama, 2026-12-13), samma rytm som den engelska (PAUS, SLAG) med egna ordtider
+export const ROST = EN ? (await import(`./rostdata${X}.mjs`)).ROST : [
   ['01-kritan-ritar', 1.93, 'Kritan ritar …'],
   ['02-vad-blir-det', 1.88, 'Hm … vad blir det nu?'],
   ['03-oj-en-pensel', 2.16, 'Oj! En pensel!'],
@@ -65,14 +67,17 @@ export const L = n => ROST[n - 1][1];
 // skum = "Oj!"/"Whoa" i 23 (skummet växer), klipp = rad 19a:s längd (klippet till örat vid andra frågan i 31),
 // tackpaus = pausen efter 21 (svenska: barnet säger tack; engelska: Malin tackar själv, receptändring 7).
 // Engelska 2026-12-04: whisper -ml 1 + silencedetect −35 dB på Shannys filer. I 35 spricker den blå bubblan på "Pop!".
-export const ORD = EN
+export const ORD = DE
+  ? { borta: { 26: 2.72, 27: 2.72, 33: 2.40 }, farg: { 7: [0.96, 2.64], 35: [0.38, 1.46, 3.54], 40: [1.58, 2.50, 3.68] },   // Mama, mätt med fonemen i qa-uttal.py 2026-12-13
+      skum: { 23: 1.22 }, klipp: { 31: 1.63 }, tackpaus: 1.2 }
+  : EN
   ? { borta: { 26: 3.45, 27: 3.45, 33: 3.08 }, farg: { 7: [1.8, 3.35], 35: [0.25, 1.5, 4.15], 40: [1.35, 2.45, 3.6] },
       skum: { 23: 1.0 }, klipp: { 31: 2.05 }, tackpaus: 1.2 }
   : { borta: { 26: 4.04, 27: 3.93, 33: 4.20 }, farg: { 7: [1.98, 4.08], 35: [0.95, 2.6, 4.1], 40: [1.7, 3.1, 4.6] },
       skum: { 23: 2.42 }, klipp: { 31: 2.0 }, tackpaus: 2.5 };
 export const BORTA = ORD.borta, FARG = ORD.farg;
 
-const MJAU = (n, o, v) => [EN && [1, 8].includes(n) ? `mjau-gullig-en/mjau-gullig-${n}` : `mjau-gullig/mjau-gullig-${n}`, o, v];   // engelska "Hi!"/"Bye-bye!"   // 1 hej, 2 förtjust/glatt svar, 3 fniss, 4 mysig suck, 5 nyfiken, 6 trumpen, 7 pratar, 8 hej då
+const MJAU = (n, o, v) => [EN && [1, 8].includes(n) ? `mjau-gullig${X}/mjau-gullig-${n}` : `mjau-gullig/mjau-gullig-${n}`, o, v];   // engelska "Hi!"/"Bye-bye!"   // 1 hej, 2 förtjust/glatt svar, 3 fniss, 4 mysig suck, 5 nyfiken, 6 trumpen, 7 pratar, 8 hej då
 const BADRUM = ['badrumsljud/badrumsljud-2', 0, 0.25];
 
 export const RADER = [

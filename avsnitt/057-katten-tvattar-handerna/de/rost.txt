@@ -1,0 +1,45 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-oj-en-pensel  [happy] Oh! Ein Pinsel!
+04-hej-katten  [happy] Hallo, liebe Katze!
+05-hur-ar-det  [warm] Na, wie geht's dir?
+06-glad-i-dag  [happy] Oh! Du hast ja gute Laune!
+07-rod-tass-gul-tass  [laughs] Huch! Eine rote Pfote… und eine gelbe Pfote!
+08-har-du-malat  [curious] Hast du mit den Pfoten gemalt?
+09-ja-vad-kul  [happy] Das macht Spaß!
+10-tassar-pa-golvet  [chuckles] Schau mal! Überall Pfotenabdrücke!
+11-ska-vi-tvatta  [cheerful] Wollen wir die Pfoten waschen?
+12-ja-bra-ide  [happy] Au ja!
+13-bara-vatten  [warm] Pfoten ins Wasser. Platsch!
+14-fargen-sitter-kvar  [curious] Hm. Immer noch rot und gelb!
+15-sitter-fast  [chuckles] Oje. Die Farbe geht nicht ab!
+16-inte-roligt  [warm] Och, du Arme!
+17-vad-gor-vi-nu  [curious] Hm… was machen wir denn da?
+18-kritan-ritar-nagot  [happy] Schau mal, der Malstift malt was!
+19-en-tval  [happy] Seife! Bitte schön, liebe Katze.
+20-luktar-gott  [happy sigh] Mmm, riecht die gut!
+21-saga-tack  [happy] Danke, lieber Malstift!
+22-tack  [cheerful] Und jetzt waschen!
+23-mycket-skum  [happy] Seife drauf! Huch, so viel Schaum!
+24-skumskagg  [laughs] Haha! Ein Bart aus Schaum!
+25-jasa-roligt  [chuckles] Na, gefällt dir dein Bart?
+26-roda-tassen  [happy] Erst die rote Pfote. Rubbel, rubbel… sauber!
+27-gula-tassen  [happy] Jetzt die gelbe Pfote. Rubbel, rubbel… sauber!
+28-rena-tassar  [warm] Saubere Pfoten!
+29-sa-fina  [happy] Ooh, wie schön!
+30-lite-blatt-kvar  [curious] Hm… irgendwo ist noch blaue Farbe!
+31-kan-du-hjalpa  [warm] Hilfst du der Katze? Siehst du die blaue Farbe?
+32-ja-dar-pa-orat  [happy] Da ist sie! Am Ohr!
+33-tvatta-borta  [happy] Jetzt das Ohr. Rubbel, rubbel… sauber!
+34-bubblor  [surprised] Oh! Seifenblasen!
+35-rod-gul-bla-plopp  [playful] Eine rote… eine gelbe… und eine blaue. Plopp!
+36-torka-torka  [happy sigh] Und abtrocknen. Tupf, tupf… trocken!
+37-vad-har-du-malat  [curious] Was hast du denn gemalt?
+38-far-vi-se  [curious] Ach ja? Zeigst du uns das Bild?
+39-kritan-ritar-igen  [happy] Schau mal, der Malstift malt das Bild!
+40-tassar-rod-gul-bla  [happy] Pfotenabdrücke! Ein roter, ein gelber… und ein blauer!
+41-fin-malning  [warm] So ein schönes Bild! Danke, lieber Malstift!
+42-roligt-att-tvatta  [warm] Hat dir das Waschen Spaß gemacht?
+43-jag-ocksa  [happy] Mir auch!
+44-hej-da-katten  [happy] Tschüss, liebe Katze! Tschüss, Seife!
+45-vi-ses-snart  [warm] Bis bald! [chuckles]

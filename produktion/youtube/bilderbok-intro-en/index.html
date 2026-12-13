@@ -51,8 +51,10 @@ const F = val.titel ? { f: val.titel, s: ton(val.titel, -0.3) } : FARGER[val.far
 
 // --- tider (s): jingelns sju slag som det svenska introt, sedan omslaget och kameran --------------------------------------
 const SLAG = [0.05, 0.29, 0.43, 0.86, 1.14, 1.30, 1.57];
-const GRUPP = [['l', 'i', 't'], ['t', 'l', 'e'], ['a', 'n', 'i'], ['m', 'a', 'l'], ['s', 't', 'o'], ['r', 'i', 'e', 's'], ['!']];
-const NAR = GRUPP.flatMap((g, i) => g.map((_, j) => SLAG[i] + 0.06 * j));
+// "sprak": "de" i djur.json: "Kleine Tiergeschichten!" (Kleine Kreide, 2026-12-13), en stavelse per slag
+const DE = val.sprak === 'de';
+const GRUPP = DE ? ['klei', 'ne', 'tier', 'ge', 'schich', 'ten', '!'].map(g => [...g]) : [['l', 'i', 't'], ['t', 'l', 'e'], ['a', 'n', 'i'], ['m', 'a', 'l'], ['s', 't', 'o'], ['r', 'i', 'e', 's'], ['!']];
+const NAR = GRUPP.flatMap((g, i) => g.map((_, j) => SLAG[i] + (DE ? Math.min(0.06, 0.2 / g.length) : 0.06) * j));
 const STUDS = SLAG[6] + 0.08;
 // boken landar på första slaget (är redan i bild i första rutan); djuret står på omslaget från början, gungar på slagen och vinkar från utropstecknet
 const LANDAR = SLAG[0];
@@ -162,6 +164,10 @@ const GLYF = {
   s: { d: 'M70 -88 Q56 -102 36 -98 Q8 -94 12 -70 Q16 -52 44 -48 Q76 -44 74 -22 Q72 0 40 -2 Q18 -2 8 -14', b: 82 },
   o: { d: 'M48 -98 Q8 -100 6 -50 Q4 -2 46 -2 Q86 -2 86 -50 Q86 -98 48 -98', b: 92 },
   r: { d: 'M16 -98 Q14 -50 16 0 M16 -56 Q26 -100 66 -94', b: 70 },
+  k: { d: 'M18 -182 Q15 -90 18 0 M68 -98 Q44 -70 20 -48 Q46 -28 72 0', b: 82 },
+  g: { d: 'M74 -78 Q58 -106 32 -98 Q2 -88 4 -46 Q6 -2 36 -2 Q64 -2 74 -40 M76 -100 Q74 -40 76 8 Q74 42 40 42 Q18 42 8 30', b: 92 },
+  c: { d: 'M74 -82 Q60 -100 42 -98 Q6 -96 6 -50 Q6 -2 44 -2 Q62 -2 76 -18', b: 80 },
+  h: { d: 'M16 -182 Q14 -90 16 0 M16 -62 Q28 -104 56 -100 Q80 -96 79 -58 Q78 -30 80 0', b: 96 },
   '!': { d: 'M20 -182 Q17 -120 19 -58', b: 38, prick: [19, -8] },
 };
 const KORN = (() => { const c = duk(256, 256), x = c.getContext('2d'), d = x.createImageData(256, 256);   // jämnt ljust korn
@@ -169,7 +175,7 @@ const KORN = (() => { const c = duk(256, 256), x = c.getContext('2d'), d = x.cre
   x.putImageData(d, 0, 0); return c; })();
 const VIT_TITEL = new THREE.Color(F.f).getHSL({}).l > 0.9;   // vit titel: ingen bred vit kant, annars växer bokstäverna igen
 function glyfDuk(ch, sk) {
-  const g = GLYF[ch], w = Math.ceil((g.b + 60) * sk), h = Math.ceil(270 * sk), ox = 30, oy = 220, p = new Path2D(g.d);
+  const g = GLYF[ch], w = Math.ceil((g.b + 60) * sk), h = Math.ceil(310 * sk), ox = 30, oy = 220, p = new Path2D(g.d);
   const lager = (farg, bredd, alfa, dy = 0) => { const c = duk(w, h), x = c.getContext('2d'); x.scale(sk, sk); x.translate(ox, oy + dy);
     x.strokeStyle = x.fillStyle = farg; x.lineWidth = bredd; x.lineCap = x.lineJoin = 'round'; x.stroke(p);
     if (g.prick) { x.beginPath(); x.arc(g.prick[0], g.prick[1], bredd / 2, 0, Math.PI * 2); x.fill(); } return [c, alfa]; };
@@ -181,7 +187,7 @@ function glyfDuk(ch, sk) {
 const VRID = [3, -4, 2.5, -3, 4, -2.5, 3.5, -4, 2, -3.5, 3], LYFT = [0, -6, 3, -3, 5, -2];
 const TX = 470 * S, TY0 = 30 * S + (CH - 840 * S) * 0.3;
 let nr = 0;
-const BOKST = [['little animal', 120, 0.44], ['stories!', 274, 0.62]].flatMap(([text, bas, s]) => {
+const BOKST = (DE ? [['kleine', 146, 0.62], ['tiergeschichten!', 266, 0.39]] : [['little animal', 120, 0.44], ['stories!', 274, 0.62]]).flatMap(([text, bas, s]) => {
   const sk = s * S; let x = 0; const pos = [];
   for (const ch of text) { if (ch === ' ') { x += 90; continue; } pos.push({ ch, x }); x += GLYF[ch].b + 32; }
   const x0 = TX - (x - 32) / 2 * sk;
@@ -334,7 +340,7 @@ function render(t) {
 // --- ljudet: jingeln, Shanny läser titeln, pop och glitter, boken landar, kritan hoppar, omslaget slår upp ---------------------
 const E = 'assets/ljud/effekter/';
 const finns = async f => { try { return (await fetch('/' + f, { method: 'HEAD' })).ok; } catch { return false; } };
-const ROST = 'assets/ljud/roster/djuren-hittar-pa/en/little-animal-stories.m4a', ROST_T = 0.10;
+const ROST = DE ? 'assets/ljud/roster/djuren-hittar-pa/de/kleine-tiergeschichten.m4a' : 'assets/ljud/roster/djuren-hittar-pa/en/little-animal-stories.m4a', ROST_T = 0.10;
 const LJUD = [
   { t: 0, fil: 'assets/ljud/musik/tittut-jingel.m4a', vol: 1 },
   { t: LANDAR, fil: E + 'landa-mjuk/landa-mjuk-2.m4a', vol: 0.35 },

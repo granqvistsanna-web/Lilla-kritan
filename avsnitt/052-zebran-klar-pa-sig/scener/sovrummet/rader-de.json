@@ -1,0 +1,1131 @@
+{
+ "RADER": [
+  {
+   "id": "01a",
+   "d": 3.6,
+   "malin": [
+    [
+     1,
+     0.5
+    ]
+   ],
+   "ljud": [
+    [
+     "krita-ritar/krita-ritar-1",
+     0.3
+    ]
+   ],
+   "bild": "kritan ritar halsdukens kontur, maskorna och tofsarna"
+  },
+  {
+   "id": "01b",
+   "d": 7.6,
+   "malin": [
+    [
+     2,
+     1
+    ]
+   ],
+   "bild": "konturen står, kritan svajar: barnet gissar"
+  },
+  {
+   "id": "01c",
+   "d": 5.04,
+   "malin": [
+    [
+     3,
+     0.9
+    ]
+   ],
+   "ljud": [
+    [
+     "glitter/glitter-1",
+     0.1
+    ]
+   ],
+   "bild": "den riktiga halsduken fylls i, zoom in"
+  },
+  {
+   "id": "1",
+   "d": 6.53,
+   "malin": [
+    [
+     4,
+     2.6
+    ]
+   ],
+   "ljud": [
+    [
+     "trav/trav-1",
+     0.2
+    ],
+    [
+     "gnagg-gullig-de/gnagg-gullig-1c",
+     5.029999999999999
+    ]
+   ],
+   "bild": "helbild, zebran trippar in och vinkar"
+  },
+  {
+   "id": "1b",
+   "d": 6.2,
+   "malin": [
+    [
+     5,
+     0.3
+    ],
+    [
+     6,
+     3.4299999999999997
+    ]
+   ],
+   "ljud": [
+    [
+     "gnagg-gullig/gnagg-gullig-7",
+     2.53
+    ]
+   ],
+   "bild": "halvnära, nickar i pausen"
+  },
+  {
+   "id": "2",
+   "d": 9.07,
+   "malin": [
+    [
+     7,
+     0.6
+    ],
+    [
+     8,
+     4.42
+    ]
+   ],
+   "ljud": [
+    [
+     "glimt/glimt-1",
+     0.3
+    ],
+    [
+     "gnagg-mjuk/gnagg-mjuk-fortjust",
+     3.62
+    ]
+   ],
+   "bild": "närbild fönstret med snön, klipp till zebran"
+  },
+  {
+   "id": "3",
+   "d": 5.39,
+   "malin": [
+    [
+     9,
+     0.3
+    ]
+   ],
+   "ljud": [
+    [
+     "gnagg-mjuk/gnagg-mjuk-fniss",
+     2.9899999999999998
+    ]
+   ],
+   "bild": "halvnära, nickar, glatt skutt på \"Ja, vad kul!\""
+  },
+  {
+   "id": "4",
+   "d": 11.69,
+   "malin": [
+    [
+     10,
+     0.4
+    ],
+    [
+     54,
+     7.66
+    ]
+   ],
+   "ljud": [
+    [
+     "gnagg-mjuk/gnagg-mjuk-nyfiken",
+     1.9500000000000002
+    ],
+    [
+     "gnagg-gullig/gnagg-gullig-7b",
+     4.970000000000001
+    ]
+   ],
+   "bild": "helbild → närbild kroken → den blå strumpan"
+  },
+  {
+   "id": "5",
+   "d": 6.07,
+   "malin": [
+    [
+     11,
+     1.2
+    ]
+   ],
+   "ljud": [
+    [
+     "strumpa/strumpa-1",
+     2.0200000000000005
+    ],
+    [
+     "tindra/tindra-3",
+     2.4200000000000004
+    ],
+    [
+     "gnagg-mjuk/gnagg-mjuk-fortjust-b",
+     3.9699999999999998
+    ]
+   ],
+   "bild": "närbild benen, strumpan glider på"
+  },
+  {
+   "id": "6",
+   "d": 6.32,
+   "malin": [
+    [
+     12,
+     1.3
+    ]
+   ],
+   "ljud": [
+    [
+     "pling/pling-1",
+     1
+    ],
+    [
+     "gnagg-mjuk/gnagg-mjuk-nyfiken-b",
+     4.02
+    ]
+   ],
+   "bild": "lyfter andra benet: ingen strumpa, förvånad"
+  },
+  {
+   "id": "7",
+   "d": 6.47,
+   "malin": [
+    [
+     13,
+     0.3
+    ],
+    [
+     14,
+     3.17
+    ]
+   ],
+   "ljud": [
+    [
+     "gnagg-nej-de/gnagg-nej-3",
+     4.970000000000001
+    ]
+   ],
+   "bild": "närbild under pallen: bara golv"
+  },
+  {
+   "id": "8",
+   "d": 6.24,
+   "malin": [
+    [
+     15,
+     0.3
+    ],
+    [
+     16,
+     2.9699999999999998
+    ]
+   ],
+   "ljud": [
+    [
+     "gnagg-mjuk-de/gnagg-mjuk-nej",
+     4.74
+    ]
+   ],
+   "bild": "närbild i korgen: tom"
+  },
+  {
+   "id": "9",
+   "d": 9.48,
+   "malin": [
+    [
+     17,
+     1.6
+    ],
+    [
+     18,
+     5.359999999999999
+    ]
+   ],
+   "ljud": [
+    [
+     "gnagg-mjuk/gnagg-mjuk-trumpen",
+     4.46
+    ]
+   ],
+   "bild": "närbild, öronen faller, lite ledsen"
+  },
+  {
+   "id": "22a",
+   "d": 6,
+   "malin": [
+    [
+     37,
+     0.3
+    ]
+   ],
+   "bild": "bred bild mot dörren, stövlarna och pallen"
+  },
+  {
+   "id": "22b",
+   "d": 1.6,
+   "ljud": [
+    [
+     "glimt/glimt-1",
+     0.2
+    ]
+   ],
+   "bild": "närbild stöveln, strumpan skimrar direkt (Sanna 2026-11-25: \"find sock earlier when they are looking\")"
+  },
+  {
+   "id": "23",
+   "d": 5.04,
+   "malin": [
+    [
+     38,
+     0.5
+    ]
+   ],
+   "ljud": [
+    [
+     "tindra/tindra-4",
+     0.5
+    ],
+    [
+     "gnagg-mjuk/gnagg-mjuk-fortjust",
+     3.34
+    ]
+   ],
+   "bild": "strumpan i stöveln skimrar tydligt, zebran skuttar"
+  },
+  {
+   "id": "24",
+   "d": 9.58,
+   "malin": [
+    [
+     39,
+     1.6
+    ],
+    [
+     40,
+     5.8500000000000005
+    ]
+   ],
+   "ljud": [
+    [
+     "strumpa/strumpa-2",
+     2.4400000000000004
+    ],
+    [
+     "tindra/tindra-3",
+     2.8400000000000003
+    ],
+    [
+     "gnagg-mjuk/gnagg-mjuk-mysig-suck-c",
+     4.25
+    ]
+   ],
+   "bild": "kudden lutar, strumpan glider fram och på hoven"
+  },
+  {
+   "id": "10",
+   "d": 4.54,
+   "malin": [
+    [
+     19,
+     0.3
+    ]
+   ],
+   "ljud": [
+    [
+     "swoosh/swoosh-1",
+     0.1
+    ]
+   ],
+   "bild": "halvnära, kritan flyger in"
+  },
+  {
+   "id": "11",
+   "d": 12.39,
+   "malin": [
+    [
+     20,
+     0.3
+    ],
+    [
+     21,
+     9.37
+    ]
+   ],
+   "ljud": [
+    [
+     "krita-ritar/krita-ritar-2",
+     3.3699999999999997
+    ],
+    [
+     "gnagg-mjuk/gnagg-mjuk-nyfiken",
+     6.869999999999999
+    ],
+    [
+     "glitter/glitter-2",
+     9.37
+    ],
+    [
+     "gnagg-mjuk/gnagg-mjuk-fortjust",
+     11.290000000000001
+    ]
+   ],
+   "bild": "kritan ritar en mössa i luften, gisspaus, den fylls i pytteliten"
+  },
+  {
+   "id": "12",
+   "d": 5.91,
+   "malin": [
+    [
+     22,
+     1.4
+    ]
+   ],
+   "ljud": [
+    [
+     "prassel-tyg/prassel-tyg-1",
+     0.3
+    ],
+    [
+     "pop/pop-1",
+     1.3
+    ],
+    [
+     "gnagg-mjuk/gnagg-mjuk-fniss",
+     3.81
+    ]
+   ],
+   "bild": "den lilla mössan sitter på örat"
+  },
+  {
+   "id": "13",
+   "d": 13.58,
+   "malin": [
+    [
+     23,
+     0.3
+    ],
+    [
+     24,
+     4.34
+    ],
+    [
+     25,
+     7.8
+    ]
+   ],
+   "ljud": [
+    [
+     "krita-ritar/krita-ritar-3",
+     1.94
+    ],
+    [
+     "prassel-tyg/prassel-tyg-1",
+     3.94
+    ],
+    [
+     "landa-mjuk/landa-mjuk-1",
+     5.04
+    ],
+    [
+     "gnagg-mjuk/gnagg-mjuk-langt-fniss",
+     10.28
+    ]
+   ],
+   "bild": "kritan ritar en jättestor, den glider ner över ögonen; \"där inne\": kanten lyfts"
+  },
+  {
+   "id": "14",
+   "d": 10.53,
+   "malin": [
+    [
+     26,
+     0.3
+    ],
+    [
+     27,
+     5.16
+    ]
+   ],
+   "ljud": [
+    [
+     "swoosh/swoosh-2",
+     0.2
+    ],
+    [
+     "krita-ritar/krita-ritar-4",
+     2.16
+    ],
+    [
+     "glitter/glitter-3",
+     5.0600000000000005
+    ],
+    [
+     "gnagg-mjuk/gnagg-mjuk-fortjust",
+     8.93
+    ]
+   ],
+   "bild": "den stora glider av, kritan ritar en tredje, lagom, fylls i"
+  },
+  {
+   "id": "15",
+   "d": 4.46,
+   "malin": [
+    [
+     28,
+     0.3
+    ]
+   ],
+   "ljud": [
+    [
+     "gnagg-mjuk-de/gnagg-mjuk-hej-b",
+     2.66
+    ]
+   ],
+   "bild": "zebran tittar på mössan, öronen reser sig"
+  },
+  {
+   "id": "16",
+   "d": 1.6,
+   "ljud": [
+    [
+     "gnagg-mjuk/gnagg-mjuk-fortjust-b",
+     0.3
+    ]
+   ],
+   "bild": "nickar"
+  },
+  {
+   "id": "17",
+   "d": 8.99,
+   "malin": [
+    [
+     30,
+     1
+    ],
+    [
+     31,
+     5.18
+    ]
+   ],
+   "ljud": [
+    [
+     "prassel-tyg/prassel-tyg-1",
+     1.5399999999999996
+    ],
+    [
+     "pop/pop-2",
+     2.1399999999999997
+    ],
+    [
+     "gnagg-mjuk/gnagg-mjuk-fniss-b",
+     3.88
+    ]
+   ],
+   "bild": "mössan glider ner på huvudet, kritan flyger ut"
+  },
+  {
+   "id": "18",
+   "d": 3.96,
+   "malin": [
+    [
+     32,
+     0.8
+    ]
+   ],
+   "ljud": [
+    [
+     "glimt/glimt-2",
+     0.4
+    ]
+   ],
+   "bild": "närbild halsduken på kroken, den glimtar"
+  },
+  {
+   "id": "19",
+   "d": 6.41,
+   "malin": [
+    [
+     33,
+     1.2
+    ]
+   ],
+   "ljud": [
+    [
+     "prassel-tyg/prassel-tyg-1",
+     1.64
+    ],
+    [
+     "tindra/tindra-4",
+     2.64
+    ],
+    [
+     "gnagg-mjuk/gnagg-mjuk-fortjust",
+     4.3100000000000005
+    ]
+   ],
+   "bild": "halsduken glider från kroken runt halsen, glad närbild"
+  },
+  {
+   "id": "20",
+   "d": 6.38,
+   "malin": [
+    [
+     34,
+     0.5
+    ]
+   ],
+   "ljud": [
+    [
+     "gnagg-mjuk/gnagg-mjuk-mysig-suck",
+     3.88
+    ]
+   ],
+   "bild": "närbild, gosar in mulen i halsduken"
+  },
+  {
+   "id": "J1",
+   "d": 3.82,
+   "malin": [
+    [
+     48,
+     0.8
+    ]
+   ],
+   "ljud": [
+    [
+     "glimt/glimt-1",
+     0.4
+    ]
+   ],
+   "bild": "närbild jackan på andra knoppen, den glimtar"
+  },
+  {
+   "id": "J2",
+   "d": 6.12,
+   "malin": [
+    [
+     49,
+     1.2
+    ]
+   ],
+   "ljud": [
+    [
+     "prassel-tyg/prassel-tyg-1",
+     1.5999999999999999
+    ],
+    [
+     "tindra/tindra-4",
+     2.5
+    ],
+    [
+     "gnagg-mjuk/gnagg-mjuk-mysig-suck",
+     4.12
+    ]
+   ],
+   "bild": "jackan glider från knoppen in på kroppen, ärmarna kommer, mysig närbild"
+  },
+  {
+   "id": "S1",
+   "d": 7.54,
+   "malin": [
+    [
+     50,
+     0.3
+    ]
+   ],
+   "ljud": [
+    [
+     "gnagg-mjuk/gnagg-mjuk-nyfiken-b",
+     2.54
+    ],
+    [
+     "glimt/glimt-1",
+     3.4399999999999995
+    ]
+   ],
+   "bild": "zebran tittar på hovarna, klipp till stövlarna vid dörren som skimrar: barnet svarar"
+  },
+  {
+   "id": "S2",
+   "d": 4.36,
+   "malin": [
+    [
+     51,
+     0.3
+    ]
+   ],
+   "ljud": [
+    [
+     "gnagg-mjuk/gnagg-mjuk-fortjust",
+     2.86
+    ]
+   ],
+   "bild": "halvnära, zebran nickar och skuttar"
+  },
+  {
+   "id": "S3",
+   "d": 6.33,
+   "malin": [
+    [
+     52,
+     1.4
+    ]
+   ],
+   "ljud": [
+    [
+     "swoosh/swoosh-1",
+     1.2
+    ],
+    [
+     "landa-mjuk/landa-mjuk-1",
+     2.74
+    ],
+    [
+     "tindra/tindra-3",
+     2.89
+    ],
+    [
+     "gnagg-mjuk/gnagg-mjuk-fniss",
+     4.04
+    ]
+   ],
+   "bild": "stövlarna hoppar från dörren till hovarna, glad närbild på benen"
+  },
+  {
+   "id": "25",
+   "d": 9.26,
+   "malin": [
+    [
+     53,
+     0.6
+    ],
+    [
+     42,
+     5.34
+    ]
+   ],
+   "ljud": [
+    [
+     "glimt/glimt-1",
+     0.76
+    ],
+    [
+     "glimt/glimt-2",
+     1.42
+    ],
+    [
+     "glimt/glimt-1",
+     2.12
+    ],
+    [
+     "glimt/glimt-2",
+     2.74
+    ],
+    [
+     "glimt/glimt-1",
+     3.72
+    ],
+    [
+     "gnagg-mjuk/gnagg-mjuk-fortjust-b",
+     7.960000000000001
+    ]
+   ],
+   "bild": "halvbild, allt på, varje plagg glimtar när det nämns, stolt"
+  },
+  {
+   "id": "26",
+   "d": 7.72,
+   "malin": [
+    [
+     43,
+     0.4
+    ],
+    [
+     44,
+     3.4899999999999998
+    ]
+   ],
+   "ljud": [
+    [
+     "gnagg-mjuk-de/gnagg-mjuk-hej",
+     2.59
+    ],
+    [
+     "gnagg-mjuk/gnagg-mjuk-langt-fniss-b",
+     5.72
+    ]
+   ],
+   "bild": "tittar mot snön, nickar"
+  },
+  {
+   "id": "27",
+   "d": 8.29,
+   "malin": [
+    [
+     45,
+     0.6
+    ],
+    [
+     46,
+     4.79
+    ]
+   ],
+   "ljud": [
+    [
+     "gnagg-gullig-de/gnagg-gullig-8c",
+     3.8899999999999997
+    ]
+   ],
+   "bild": "vinkar"
+  },
+  {
+   "id": "28",
+   "d": 4.03,
+   "malin": [
+    [
+     47,
+     0.3
+    ]
+   ],
+   "ljud": [
+    [
+     "gnagg-mjuk-de/gnagg-mjuk-hejda",
+     1.93
+    ]
+   ],
+   "bild": "vinkar klart"
+  },
+  {
+   "id": "29",
+   "d": 3.1,
+   "bild": "kritirisen runt zebran"
+  }
+ ],
+ "ROST": [
+  [
+   "01-kritan-ritar",
+   2.2,
+   "Da kommt der Malstift!"
+  ],
+  [
+   "02-vad-blir-det",
+   2.6,
+   "Hm… was wird das wohl?"
+  ],
+  [
+   "03-rod-halsduk",
+   2.84,
+   "Oh! Ein roter Schal!"
+  ],
+  [
+   "04-hej-zebran-hej",
+   2.23,
+   "Hallo, kleines Zebra!"
+  ],
+  [
+   "05-sovit-gott",
+   2.13,
+   "Na, gut geschlafen?"
+  ],
+  [
+   "06-vad-bra",
+   1.87,
+   "Das freut mich!"
+  ],
+  [
+   "07-titta-snoar",
+   2.52,
+   "Schau mal! Es schneit!"
+  ],
+  [
+   "08-vad-fint",
+   3.15,
+   "Ooh, so viel Schnee!"
+  ],
+  [
+   "09-ga-ut-snon-leka",
+   3.29,
+   "Willst du raus in den Schnee? Au ja!"
+  ],
+  [
+   "10a-kla-pa-kroken-forst",
+   4.97,
+   "Erst mal anziehen! Da hängen die Sachen. Hm… was kommt zuerst?"
+  ],
+  [
+   "11-bla-strumpan-pa",
+   2.57,
+   "Blaue Socke… und an!"
+  ],
+  [
+   "12-var-andra-strumpan",
+   2.52,
+   "Huch! Wo ist denn die andere?"
+  ],
+  [
+   "13-under-pallen",
+   1.67,
+   "Unter dem Hocker?"
+  ],
+  [
+   "14-nej",
+   1.6,
+   "Nein!"
+  ],
+  [
+   "15-i-korgen",
+   1.47,
+   "Im Korb?"
+  ],
+  [
+   "16-nej",
+   1.57,
+   "Auch nicht!"
+  ],
+  [
+   "17-lite-ledsen",
+   2.76,
+   "Oje. Bist du traurig?"
+  ],
+  [
+   "18-jag-forstar-letar",
+   2.22,
+   "Komm, wir suchen zusammen!"
+  ],
+  [
+   "19-vad-gor",
+   2.84,
+   "Hm… und was kommt auf den Kopf?"
+  ],
+  [
+   "20-titta-kritan-ritar",
+   3.07,
+   "Schau mal! Was malt der Malstift da?"
+  ],
+  [
+   "21-en-mossa",
+   1.72,
+   "Eine Mütze!"
+  ],
+  [
+   "22-for-liten",
+   2.21,
+   "Ups! Zu klein!"
+  ],
+  [
+   "23-en-gang-till",
+   1.64,
+   "Und noch mal!"
+  ],
+  [
+   "24-for-stor",
+   2.66,
+   "Huch! Zu groß!"
+  ],
+  [
+   "25-ar-du-dar-inne",
+   2.38,
+   "Hallo? Bist du da drin?"
+  ],
+  [
+   "26-en-gang-till",
+   1.86,
+   "Und noch einmal!"
+  ],
+  [
+   "27-lagom-varsagod",
+   3.57,
+   "Genau richtig! Bitte schön, kleines Zebra."
+  ],
+  [
+   "28-tack-kritan",
+   2.16,
+   "Danke, lieber Malstift!"
+  ],
+  [
+   "29-tack",
+   0,
+   ""
+  ],
+  [
+   "30-gula-mossan-pa",
+   2.78,
+   "Gelbe Mütze… auf den Kopf!"
+  ],
+  [
+   "31-tycker-du-om",
+   2.21,
+   "Oh, die gefällt dir!"
+  ],
+  [
+   "32-dar-ar-halsduken",
+   2.06,
+   "Und da ist der Schal!"
+  ],
+  [
+   "33-roda-halsduken-pa",
+   2.91,
+   "Roter Schal… um den Hals!"
+  ],
+  [
+   "34-varm-och-mjuk",
+   3.28,
+   "Mmm… schön weich und warm."
+  ],
+  [
+   "35-jag-ocksa",
+   0,
+   ""
+  ],
+  [
+   "36-strumpan-da",
+   0,
+   ""
+  ],
+  [
+   "37-hjalpa-zebran-se",
+   3.4,
+   "Hilfst du dem Zebra? Wo ist die andere Socke?"
+  ],
+  [
+   "38-i-stoveln",
+   2.64,
+   "Da ist sie! Im Stiefel!"
+  ],
+  [
+   "39-bla-strumpan-pa",
+   2.55,
+   "Blaue Socke… und an!"
+  ],
+  [
+   "40-vad-skont",
+   2.33,
+   "Ahh, schon besser!"
+  ],
+  [
+   "41-rod-gul-bla",
+   0,
+   ""
+  ],
+  [
+   "42-sa-fin",
+   2.02,
+   "Toll siehst du aus!"
+  ],
+  [
+   "43-ar-du-fardig",
+   2.09,
+   "Na, kann's losgehen?"
+  ],
+  [
+   "44-ga-ut-i-snon",
+   2.13,
+   "Dann ab nach draußen!"
+  ],
+  [
+   "45-hej-da-zebran",
+   3.19,
+   "Tschüss, kleines Zebra! Tschüss, gelbe Mütze!"
+  ],
+  [
+   "46-roligt-i-snon",
+   2,
+   "Viel Spaß im Schnee!"
+  ],
+  [
+   "47-hej-da-ses-snart",
+   1.43,
+   "Bis bald!"
+  ],
+  [
+   "48-dar-ar-jackan",
+   1.92,
+   "Und da ist die Jacke!"
+  ],
+  [
+   "49-grona-jackan-pa",
+   2.62,
+   "Grüne Jacke… und an!"
+  ],
+  [
+   "50-pa-fotterna",
+   1.94,
+   "Was kommt an die Füße?"
+  ],
+  [
+   "51-ja-stovlarna",
+   2.36,
+   "Genau, die Stiefel!"
+  ],
+  [
+   "52-gula-stovlarna-pa",
+   2.73,
+   "Gelbe Stiefel… und an!"
+  ],
+  [
+   "53-alla-kladerna",
+   4.44,
+   "Socken, Mütze, Schal, Jacke… und Stiefel!"
+  ],
+  [
+   "10b-strumporna-bra-ide",
+   3.13,
+   "Die Socken? Genau! Erst die Socken."
+  ]
+ ],
+ "PA": {
+  "11": 1.12,
+  "30": 1.14,
+  "33": 1.24,
+  "39": 1.14,
+  "49": 1.2,
+  "52": 1.34
+ },
+ "UPPSKATTAD": [],
+ "ORD": {
+  "pa": {
+   "11": 1.12,
+   "30": 1.14,
+   "33": 1.24,
+   "39": 1.14,
+   "49": 1.2,
+   "52": 1.34
+  },
+  "rad10": {
+   "krok": 1.2,
+   "nyfiken": 1.55,
+   "tillbaka": 2.85,
+   "svar": 4.57,
+   "b": 7.26,
+   "str": 1.62,
+   "strNr": 54
+  },
+  "kul": [
+   1.2,
+   1.9
+  ],
+  "upp18": 1,
+  "lyft25": 1.06,
+  "klader": [
+   0.16,
+   0.82,
+   1.52,
+   2.14,
+   3.12
+  ]
+ }
+}
