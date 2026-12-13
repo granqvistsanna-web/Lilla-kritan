@@ -1,5 +1,5 @@
 {
- "at": 1797187950,
+ "at": 1797187952,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -151,6 +151,12 @@
    "start": 1797187914,
    "slut": 1797187950,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/arstider/sol --en",
+   "vad": "render",
+   "koad": 1797187950,
+   "start": 1797187950
   }
  ]
 }
