@@ -1,5 +1,5 @@
 {
- "at": 1797192989,
+ "at": 1797192991,
  "jobb": [
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797188740,
    "start": 1797191315,
    "slut": 1797191935,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797189665,
-   "start": 1797190585,
-   "slut": 1797191309,
    "kod": 0
   },
   {
@@ -123,6 +115,14 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797192929,
+   "start": 1797192989,
+   "slut": 1797192989,
+   "kod": 127
+  },
+  {
+   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
+   "vad": "kort bit",
+   "koad": 1797192989,
    "start": 1797192989,
    "slut": 1797192989,
    "kod": 127
