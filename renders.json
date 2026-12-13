@@ -1,5 +1,5 @@
 {
- "at": 1797183232,
+ "at": 1797183356,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro-en --de",
@@ -42,14 +42,6 @@
    "koad": 1797180794,
    "start": 1797181891,
    "slut": 1797181893,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
-   "vad": "förhandsvisning",
-   "koad": 1797180841,
-   "start": 1797180901,
-   "slut": 1797180916,
    "kod": 0
   },
   {
@@ -156,7 +148,9 @@
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
    "koad": 1797182389,
-   "start": 1797183231
+   "start": 1797183231,
+   "slut": 1797183356,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh --en",
