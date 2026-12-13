@@ -15429,5 +15429,13 @@
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/blomkal/blomkal-liggande.mp4",
   "status": "granska",
   "name": "Gissa Blomkål 16:9"
+ },
+ "gissa-pizza": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-pizza-1213-1519.mp4",
+  "duration": 31.7,
+  "rendered": "2026-12-13 15:19",
+  "file": "produktion/youtube/shorts/gissa/mat/pizza/pizza-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa Pizza 16:9"
  }
 }
