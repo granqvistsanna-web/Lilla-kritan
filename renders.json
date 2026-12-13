@@ -1,5 +1,5 @@
 {
- "at": 1797180580,
+ "at": 1797180581,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/three-rum/render.mjs --de",
    "vad": "sätter ihop",
-   "koad": 1797180295
+   "koad": 1797180295,
+   "start": 1797180580
   },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
