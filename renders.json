@@ -1,5 +1,5 @@
 {
- "at": 1797188076,
+ "at": 1797188120,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -43,14 +43,6 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1797186108
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/.tmp/prov-ton-",
-   "vad": "render",
-   "koad": 1797186250,
-   "start": 1797186821,
-   "slut": 1797186832,
-   "kod": 0
   },
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/film/satt-ihop.sh",
@@ -156,7 +148,9 @@
    "text": "produktion/youtube/shorts/gissa/arstider/blomma --en",
    "vad": "render",
    "koad": 1797188073,
-   "start": 1797188073
+   "start": 1797188073,
+   "slut": 1797188119,
+   "kod": 0
   }
  ]
 }
