@@ -1,5 +1,5 @@
 {
- "at": 1797192372,
+ "at": 1797192431,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa",
@@ -120,6 +120,11 @@
    "start": 1797191990,
    "slut": 1797192371,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/083-taget-gar/scener/spar",
+   "vad": "kort bit",
+   "koad": 1797192431
   }
  ]
 }
