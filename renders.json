@@ -1,5 +1,5 @@
 {
- "at": 1797203492,
+ "at": 1797203498,
  "jobb": [
   {
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
@@ -39,14 +39,6 @@
    "koad": 1797202067,
    "start": 1797202611,
    "slut": 1797202669,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/pussel/pussel-prov.py",
-   "vad": "render",
-   "koad": 1797202092,
-   "start": 1797202093,
-   "slut": 1797202095,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/083-taget-gar/thumbnail/hjalte.mjs",
    "vad": "render",
    "koad": 1797203041,
-   "start": 1797203492
+   "start": 1797203492,
+   "slut": 1797203498,
+   "kod": 0
   },
   {
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
