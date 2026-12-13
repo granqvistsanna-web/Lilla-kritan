@@ -15131,5 +15131,13 @@
   "file": "produktion/youtube/shorts/gissa/bondgarden/hund/hund-staende-de.mp4",
   "status": "granska",
   "name": "Rate mal: Ein Hund (tyska)"
+ },
+ "gissa-katt-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-katt-de-1213-1310.mp4",
+  "duration": 27.1,
+  "rendered": "2026-12-13 13:10",
+  "file": "produktion/youtube/shorts/gissa/bondgarden/katt/katt-staende-de.mp4",
+  "status": "granska",
+  "name": "Rate mal: Eine Katze (tyska)"
  }
 }
