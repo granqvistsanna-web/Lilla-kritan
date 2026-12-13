@@ -1,14 +1,6 @@
 {
- "at": 1797185712,
+ "at": 1797185719,
  "jobb": [
-  {
-   "text": "produktion/youtube/bilderbok-intro-en --de",
-   "vad": "sätter ihop",
-   "koad": 1797176936,
-   "start": 1797181478,
-   "slut": 1797181890,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
    "vad": "render",
@@ -106,7 +98,9 @@
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
    "vad": "render",
    "koad": 1797181922,
-   "start": 1797185711
+   "start": 1797185711,
+   "slut": 1797185718,
+   "kod": 1
   },
   {
    "text": "okänt jobb",
