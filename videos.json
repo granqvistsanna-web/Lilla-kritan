@@ -15203,5 +15203,13 @@
   "file": "produktion/youtube/shorts/gissa/fordon/cykel/cykel-staende-de.mp4",
   "status": "granska",
   "name": "Rate mal: Ein Fahrrad (tyska)"
+ },
+ "gissa-flygplan-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-flygplan-de-1213-1311.mp4",
+  "duration": 26.7,
+  "rendered": "2026-12-13 13:11",
+  "file": "produktion/youtube/shorts/gissa/fordon/flygplan/flygplan-staende-de.mp4",
+  "status": "granska",
+  "name": "Rate mal: Ein Flugzeug (tyska)"
  }
 }
