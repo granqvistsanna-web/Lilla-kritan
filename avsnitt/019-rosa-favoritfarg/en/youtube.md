@@ -1,7 +1,7 @@
 # YouTube (engelska) – Avsnitt 019 Pink Is My Favorite Color
-Uploaded 7 Dec 2026, scheduled 26 Dec 2026 17:00: https://youtu.be/7CSA7Usg9Q8
+Uploaded 13 Dec 2026, scheduled 26 Dec 2026 17:00: https://youtu.be/mO153eXMyN0
 
-**Filmen är omgjord 12 dec 2026** (jämnt tempo, bilden gjord efter den engelska sången, se `en/omtajmning.md`). Den uppladdade är den gamla: ladda upp den nya filen och byt kapitlen i beskrivningen före 26 dec, när Sanna har godkänt förhandsvisningen.
+Ersätter den gamla filmen från 7 dec (https://youtu.be/7CSA7Usg9Q8), som är privat. Filmen gjordes om 12 dec (jämnt tempo, bilden gjord efter den engelska sången, se `en/omtajmning.md`). Titeln och miniatyren gjordes tydligare 13 dec (Sanna: "make title + thumbnails a bit more clear"), och kapitlen kontrollerades mot den färdiga filmen.
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-019-en.mp4` (3:26, 12 dec 2026, med prenumerera-kortet sist). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman).
 
@@ -14,7 +14,7 @@ Kapitlen är sångtiden i `en/rader.txt` + 23,3 s (det engelska introt 11,3 s oc
 ## Titel
 
 ```
-Pink Is My Favorite Color 🍦💗 | Color Song for Kids – the mouse hops on pink clouds | Tiny Crayon TV
+Learn Colors: Pink 🍦💗 | Pink Is My Favorite Color | Color Song for Kids | Tiny Crayon TV
 ```
 
 ## Beskrivning
@@ -26,7 +26,7 @@ A happy song with simple pictures for the littlest ones, about 1–3 years old. 
 
 0:00 Tiny Crayon TV
 0:11 The crayon draws a pink flower
-0:23 The mouse drives her pink car
+0:25 The mouse drives her pink car
 0:37 Pink, pink, pink – what a pretty color!
 0:56 Pink is my favorite color – yummy pink ice cream
 1:15 Look over there – a pink balloon

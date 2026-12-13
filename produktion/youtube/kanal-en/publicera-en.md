@@ -71,7 +71,7 @@ Egna uppladdningar på **Tiny Crayon TV**. YouTubes flerspråkiga ljudspår (eng
 | Short 056: A shadow fox on the wall | klar, QA 5–6 dec | se `en/youtube.md` / `texter.md` | ✅ 7 dec (sessionen en-bocker) | 📅 28 dec 19:00, https://youtube.com/shorts/0J0Wy2miqEU |
 | 011 Yellow Song | klar | se `en/youtube.md` | ✅ 7 dec (sessionen en-sang-abc) | 📅 25 dec 17:00, https://youtu.be/73jhTv_wBY4 |
 | ABC A (Crayon's ABC: The Letter A) | klar | se `en/youtube.md` | ✅ 7 dec (sessionen en-sang-abc) | 📅 26 dec 09:00, https://youtu.be/CiVY-BbpgZA (första uppladdningen Yu_LRGg9QeE privat) |
-| 019 Pink Song | klar | se `en/youtube.md` | ✅ 7 dec (sessionen en-sang-abc) | 📅 26 dec 17:00, https://youtu.be/7CSA7Usg9Q8 |
+| 019 Pink Song | klar | se `en/youtube.md` | ✅ 7 dec (sessionen en-sang-abc) | 📅 26 dec 17:00, https://youtu.be/mO153eXMyN0 (ny film 13 dec) |
 | Little Animal Stories (mix, 55 min) | klar | se `en/youtube.md` | ✅ 7 dec (sessionen en-sang-abc) | 📅 27 dec 09:00, https://youtu.be/-XspU0_5JYg |
 | 012 Blue Song | klar | se `en/youtube.md` | ✅ 7 dec (sessionen en-sang-abc) | 📅 27 dec 17:00, https://youtu.be/hTargYWOQLs |
 | Pussel mix 6 (EN) | klar | se `en/youtube.md` | ✅ 7 dec (sessionen en-sang-abc) | 📅 28 dec 09:00, https://youtu.be/8HgLsvYs6PY |
