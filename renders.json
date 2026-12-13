@@ -1,5 +1,5 @@
 {
- "at": 1797185069,
+ "at": 1797185114,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro-en --de",
@@ -27,14 +27,6 @@
    "vad": "sätter ihop",
    "koad": 1797180295,
    "start": 1797180580
-  },
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797180365,
-   "start": 1797180936,
-   "slut": 1797181448,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/frukost/prov-ton-mjolk-in",
@@ -88,7 +80,9 @@
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken",
    "vad": "sätter ihop",
    "koad": 1797181483,
-   "start": 1797184535
+   "start": 1797184535,
+   "slut": 1797185113,
+   "kod": 0
   },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener",
