@@ -1,5 +1,5 @@
 {
- "at": 1797196013,
+ "at": 1797196353,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -7,14 +7,6 @@
    "koad": 1797193091,
    "start": 1797193407,
    "slut": 1797193533,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797193426,
-   "start": 1797193486,
-   "slut": 1797193498,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "kontroll",
    "koad": 1797195405,
-   "start": 1797195405
+   "start": 1797195405,
+   "slut": 1797196353,
+   "kod": 0
   },
   {
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
