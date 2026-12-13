@@ -1,5 +1,5 @@
 {
- "at": 1797180791,
+ "at": 1797180793,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -21,14 +21,6 @@
    "text": "produktion/youtube/bilderbok-intro-en --de",
    "vad": "sätter ihop",
    "koad": 1797176936
-  },
-  {
-   "text": "avsnitt/069-raven-och-applena-i-boken/film/satt-ihop.sh --en",
-   "vad": "sätter ihop",
-   "koad": 1797177158,
-   "start": 1797177384,
-   "slut": 1797177843,
-   "kod": 0
   },
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
@@ -165,7 +157,10 @@
   {
    "text": "produktion/youtube/shorts/gissa/frukost/prov-ton-agg-ut",
    "vad": "render",
-   "koad": 1797180791
+   "koad": 1797180791,
+   "start": 1797180791,
+   "slut": 1797180792,
+   "kod": 0
   }
  ]
 }
