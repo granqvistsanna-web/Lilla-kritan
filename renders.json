@@ -1,5 +1,5 @@
 {
- "at": 1797189707,
+ "at": 1797189729,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -34,14 +34,6 @@
    "kod": 0
   },
   {
-   "text": "r5.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1797187390,
-   "start": 1797188128,
-   "slut": 1797188689,
-   "kod": 0
-  },
-  {
    "text": "produktion/youtube/shorts/gissa/arstider/glass",
    "vad": "render",
    "koad": 1797188304,
@@ -53,7 +45,9 @@
    "text": "produktion/youtube/shorts/gissa",
    "vad": "render",
    "koad": 1797188738,
-   "start": 1797189370
+   "start": 1797189370,
+   "slut": 1797189729,
+   "kod": 0
   },
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
