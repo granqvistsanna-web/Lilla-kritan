@@ -1,5 +1,5 @@
 {
- "at": 1797177966,
+ "at": 1797177992,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -33,7 +33,9 @@
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken",
    "vad": "sätter ihop",
    "koad": 1797177770,
-   "start": 1797177845
+   "start": 1797177845,
+   "slut": 1797177991,
+   "kod": 234
   },
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/film/satt-ihop.sh --en",
