@@ -46,7 +46,7 @@ const [T1, T2, T3, STAKET, BUSKE, HOBAL, VIT, MOLN1, MOLN2, SOL] = await Promise
 const LANDET = [[HOBAL, 0.2, 1.9, -0.5], [BUSKE, 0.2, 3.3, -0.46], [HOBAL, 0.2, 5.9, -0.5]];
 for (let i = -2; i < 9; i++) LANDET.push([[T2, T1, T3][(i + 3) % 3], [0.78, 0.62, 0.7][(i + 3) % 3], 0.75 + i * 1.15 + 0.2 * Math.sin(i * 2.3), -0.7 - 0.08 * (i & 1)]);
 for (const [a, n] of [[2.3, 6], [5.0, 5]]) for (let i = 0; i < n; i++) if (i % 5 !== 3) LANDET.push([STAKET, 0.2, a + i * 0.42, -0.4]);
-for (let i = 0; i < 24; i++) LANDET.push([VIT, 0.07 + 0.03 * (i % 3) / 2, -1.6 + i * 0.47 + 0.12 * Math.sin(i * 5), i % 3 === 1 ? 0.44 + 0.03 * (i % 2) : -0.3 - 0.04 * (i % 2)]);
+for (let i = 0; i < 24; i++) if (i % 3 !== 1 || i > 9) LANDET.push([VIT, 0.07 + 0.03 * (i % 3) / 2, -1.6 + i * 0.47 + 0.12 * Math.sin(i * 5), i % 3 === 1 ? 0.44 + 0.03 * (i % 2) : -0.3 - 0.04 * (i % 2)]);
 const SAKER = LANDET.map(([m, h, x, z], i) => ({ ...kort(m, h, x, z - 0.0017 * (i % 5)), x0: x, vajar: m === VIT ? 0.06 : h > 0.5 ? 0.012 : 0 }));
 const himlen = (m, h, x, y, z, k = 0) => { const w = h * m.image.width / m.image.height, o = skugga(new THREE.Mesh(new THREE.PlaneGeometry(w, h), urklipp(m))); o.castShadow = false; o.customDepthMaterial = djup(m); o.position.set(x, y, z); scen.add(o); return { o, x, k }; };
 const MOLNEN = [himlen(MOLN1, 0.24, -0.95, 1.1, -2.28, 0.03), himlen(MOLN2, 0.17, 0.2, 1.16, -2.29, 0.03), himlen(MOLN1, 0.2, 2.35, 1.1, -2.28, 0.03)], SOLEN = himlen(SOL, 0.36, 1.05, 1.1, -2.3).o;
@@ -86,8 +86,8 @@ function musen(s) {
   const kor = k01(fart(s) / 0.4), g = gunga(s), a = arm(s, 0), b = arm(s, 1), v = sving(s), u = Math.max(0, ...TUT.map(r => bump(r[0] - 0.45, r[1] + 0.75, s, 0.3))), d = tut(s), glad = Math.max(a, b, u) > 0.5;
   let f = { ...L.blanda('glad', 'ivrig', glad ? 1 : 0), armar: [0, 0], titt: [8 * kor + 5 * v, u > 0.3 ? -8 : 0] }, p = { ...L.POSE0, armar: [0, 0], fram: [0, 0] };
   [f, p] = L.vila(f, p, s + FORE);
-  Object.assign(p, { armar: [lerp(16, 98, Math.max(a, 0)), lerp(16, lerp(98, 118 - 16 * d, u), Math.max(b, u))],   // armarna bakom kroppen, högt. Tut: högerarmen uppe och drar ner visslan på varje tut
-    armY: -70 * Math.max(a, b, u), luta: 1.4 * g * kor + 6 * v - 3 * a + 3 * b - 3 * u, boj: 1.8 * gunga(s, 2, -0.08) * kor, strack: -0.018 * ner(s) ** 2 * kor + 0.02 * Math.max(a, b) - 0.035 * d, rikt: 0.2 * kor + 0.2 * v });
+  Object.assign(p, { armar: [lerp(16, 116, a), lerp(16, lerp(116, 134 - 26 * d, u), Math.max(b, u))],   // armarna bakom kroppen, högt. Tut: högerarmen uppe och drar ner visslan på varje tut
+    armY: -135 * Math.max(a, b, u), luta: 1.4 * g * kor + 6 * v - 3 * a + 3 * b - 3 * u, boj: 1.8 * gunga(s, 2, -0.08) * kor, strack: -0.018 * ner(s) ** 2 * kor + 0.02 * Math.max(a, b) - 0.035 * d, rikt: 0.2 * kor + 0.2 * v });
   const o = 4 * gunga(s, 2, -0.25) * kor + 5 * v; p.oron = [-o, o];
   return [renaOgon(BL, f, s + FORE, true), p];
 }
@@ -103,7 +103,7 @@ async function bildruta(t) {
   VAGN.position.set(LOK.position.x + VAGNX, SIDA + 0.002 + gupp(0.09), TZ - 0.002); VAGN.rotation.z = 0.005 * gunga(s - 0.09, 1) * kor;
   for (const h of HJUL) h.m.rotation.z = -o / h.r;   // rullar lika långt som rälsen flyttas
   { const v = -o / HJUL[0].r; STANG.position.set((tx(HA[0]) + tx(HB[0])) / 2 + VEV * PX * Math.cos(v), ty(HA[1]) + VEV * PX * Math.sin(v), 0.022); }
-  LOK.updateMatrixWorld(true); mus.position.copy(LOK.localToWorld(v3(tx(405), ty(700), 0.006))); mus.rotation.z = LOK.rotation.z;
+  LOK.updateMatrixWorld(true); mus.position.copy(LOK.localToWorld(v3(tx(405), ty(675), 0.006))); mus.rotation.z = LOK.rotation.z;
   const [f, p] = musen(s); L.rita(G, f, p); G.querySelectorAll('.leg-l, .leg-r, .tail').forEach(e => e.setAttribute('display', 'none'));
   { const topp = LOK.localToWorld(v3(tx(751), ty(200), 0)); PUFF.forEach((m, j) => { const a = PUFFAR.filter((_, i) => i % 4 === j).findLast(q => s >= q - 0.04 && s < q + 1.9), u = a == null ? -1 : (s - a + 0.04) / 1.94;   // upp ur skorstenen, växer och driver bakåt bakom loket
     const stl = u < 0 ? 0 : (0.45 + 0.75 * mjuk(u)) * k01(u * 10) * (1 - mjuk((u - 0.72) / 0.28)); m.visible = stl > 0.08; if (!m.visible) return;
@@ -114,7 +114,7 @@ async function bildruta(t) {
 
 // ---- kameran: klipp på radens början i körningen (tåget står kvar i bild), som 082 ----
 const V = (x, y, d, o = {}) => () => [v3(x + (o.dx ?? 0.04), y + (o.dy ?? 0.14), d), v3(x, y, 0), 30];
-const VY = { hel: V(-0.06, 0.38, 2.1, { dy: 0.22 }), kor: V(0.0, 0.33, 1.75), hjul: V(0.3, 0.1, 0.62, { dy: 0.05 }), forare: V(0.33, 0.34, 1.05, { dy: 0.08 }) };
+const VY = { hel: V(-0.06, 0.38, 2.1, { dy: 0.22 }), kor: V(0.0, 0.33, 1.75), hjul: V(0.3, 0.135, 0.62, { dy: 0.05 }), forare: V(0.33, 0.34, 1.05, { dy: 0.08 }) };
 const KAM = kamera(cam, VY, { fovGlid: true, blur: n => /forare|hjul/.test(n) ? 0.004 : 0.002 });
 for (const [t, n, d] of [[-FORE, 'hel'], [ORD.hjulen - 0.3, 'hjul'], [REFR[0][0] - 0.3, 'kor'], [REFR[0][1] - 0.25, 'hjul'], [SL(REFR[0][1], 2) - 0.2, 'forare', 1.2], [REFR[0][3] - 0.25, 'hel']]) d ? KAM.glid(t + FORE, d, n) : KAM.vy(t + FORE, n);
 starta({ RAD: [{ id: 'sang', s: 0, d: DURATION }], ROST: [], DURATION }, KAM.plan(DURATION), bildruta, { rost: '', vol: () => 1, matta: ['fagelkvitter/fagelkvitter-1-stark', 0.05], RIT: [], extra: [{ t: FORE, fil: 'avsnitt/083-taget-gar/sang.mp3', vol: 2.1 }] });   // 1,4 dB starkare inspelad än 082 (2,5)
