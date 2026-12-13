@@ -1,5 +1,5 @@
 {
- "at": 1797189935,
+ "at": 1797190585,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -15,14 +15,6 @@
    "koad": 1797187014,
    "start": 1797188759,
    "slut": 1797189154,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/.tmp/ton-",
-   "vad": "render",
-   "koad": 1797187037,
-   "start": 1797188691,
-   "slut": 1797188708,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "förhandsvisning",
    "koad": 1797189592,
-   "start": 1797189729
+   "start": 1797189729,
+   "slut": 1797190584,
+   "kod": 0
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
