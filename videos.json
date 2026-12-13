@@ -15759,5 +15759,13 @@
   "file": "produktion/youtube/shorts/gissa/skogen/igelkott/igelkott-staende.mp4",
   "status": "granska",
   "name": "Gissa teckningen: igelkott"
+ },
+ "gissa-groda": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-groda-1213-1626.mp4",
+  "duration": 22.4,
+  "rendered": "2026-12-13 16:26 (Nytt ljud 13/12. På YouTube: publik sedan 11 nov, med det gamla ljudet. Den här filmen är inte uppladdad.)",
+  "file": "produktion/youtube/shorts/gissa/skogen/groda/groda-staende.mp4",
+  "status": "granska",
+  "name": "Gissa teckningen: groda"
  }
 }
