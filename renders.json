@@ -1,5 +1,5 @@
 {
- "at": 1797191311,
+ "at": 1797191315,
  "jobb": [
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/film/satt-ihop.sh",
@@ -20,7 +20,8 @@
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
    "vad": "kontroll",
-   "koad": 1797188740
+   "koad": 1797188740,
+   "start": 1797191315
   },
   {
    "text": "okänt jobb",
