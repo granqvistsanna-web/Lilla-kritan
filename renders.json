@@ -1,5 +1,5 @@
 {
- "at": 1797184536,
+ "at": 1797184781,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro-en --de",
@@ -162,6 +162,11 @@
    "text": "avsnitt/057-katten-tvattar-handerna/film/avsnitt-057-de.mp4",
    "vad": "render",
    "koad": 1797183553
+  },
+  {
+   "text": "avsnitt/069-raven-och-applena-i-boken",
+   "vad": "sätter ihop",
+   "koad": 1797184780
   }
  ]
 }
