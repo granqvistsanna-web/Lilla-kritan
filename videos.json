@@ -13006,8 +13006,10 @@
   "duration": 295.7,
   "rendered": "2026-12-13 04:52 (slutrendering, full kvalitet, samma som den godkända)",
   "file": "produktion/youtube/alfabet/abc-l-recept-3/abc-l-recept-3-en.mp4",
-  "status": "klar",
-  "approved": 1796970587625
+  "status": "schemalagd",
+  "approved": 1796970587625,
+  "publish": "2027-01-05 17:00",
+  "youtube": "https://youtu.be/tehd6N_EA0w"
  },
  "ABC-f3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-f3-en-1206-2323.mp4",
