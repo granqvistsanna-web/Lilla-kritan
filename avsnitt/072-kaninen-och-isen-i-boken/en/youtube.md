@@ -2,7 +2,7 @@
 
 Inte uppladdad. Den svenska versionen granskas fortfarande: får den en fix ska den engelska få samma fix.
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-072-en.mp4` (4:06). Miniatyr: saknas än (`thumbnail/miniatyr-bok-en.png`, Kritans bok, "Learn About Winter", "Ice Skates", görs med `miniatyrer`-skillen).
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-072-en.mp4` (4:06). Miniatyr: `thumbnail/miniatyr-bok-en.png` ("Learn About Winter", "Ice Skating").
 
 En bilderbok utan sång (Little Animal Stories, Kritans bok, den uppfällbara boken, den tredje vinterboken efter 064 och 066): Shanny berättar, kaninen och den lilla röda fågeln svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).
 

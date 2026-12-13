@@ -2,7 +2,7 @@
 
 **Uppladdad 2026-12-13, schemalagd 17 dec 2026 12:00:** https://youtu.be/ZNXzG24pd5o (spellistor och svenska inställda). Ersätter filmen från 8/12, https://youtu.be/Y618_g1KFpU, som är privat.
 
-Kanal: **lilla kritan**. Fil: `film/avsnitt-072.mp4` (3:23, slutrenderad 2026-12-13, 1920×1080, godkänd av Sanna 2026-12-13). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans bok, "Isen", kaninen ur 064). Ställ in **Ja, det är gjort för barn**.
+Kanal: **lilla kritan**. Fil: `film/avsnitt-072.mp4` (3:23, slutrenderad 2026-12-13, 1920×1080, godkänd av Sanna 2026-12-13). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans bok, "Åka skridskor", kaninen på isen, bytt på YouTube 2026-12-13). Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång, berättad i den uppfällbara boken (Kritans bok, den tredje vinterboken efter 064 och 066): Malin berättar, kaninen och den lilla röda fågeln svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 

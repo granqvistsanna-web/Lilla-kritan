@@ -75,10 +75,10 @@
       lar: 'Lär dig om hösten', ord: 'Äpplena', marke: '/assets/rekvisita/applet-rott/cut/applet-rott-v3.png', vrid: -12,
       sak: [{ bild: '/assets/rekvisita/applet-rott/cut/applet-rott-v3.png', h: 130, x: 730, y: 705, vrid: -10, fram: 1 }, { bild: '/assets/rekvisita/applet-rott/cut/applet-rott-v3.png', h: 115, x: 830, y: 708, vrid: 14, fram: 1 }],
       en: { lar: 'Learn About Fall', ord: 'Apples' } },
-    // 072: samma kanin och årstid som 064/066, så titeln är isen (2026-12-08); hjälten är 064:s kanin.
-    { id: '072', arstid: 'vinter', ut: 'avsnitt/072-kaninen-och-isen-i-boken/thumbnail', hjalte: '/avsnitt/064-vintern-i-boken/thumbnail/hjalte-klipp.png', hojd: 620, x: 1000, y: 700,
-      lar: 'Lär dig om vintern', ord: 'Isen', marke: '/assets/rekvisita/snoflinga/cut/snoflinga.png',
-      en: { lar: 'Learn About Winter', ord: 'Ice' } },   // engelska 12/12
+    // 072 (ny 13/12, Sanna "more clear"): som 066, titeln säger vad som händer och bilden visar det: kaninen åker skridskor på isen (thumbnail/hjalte-skridskor.mjs). Inget märke. is: isfläcken under skridskorna.
+    { id: '072', arstid: 'vinter', ut: 'avsnitt/072-kaninen-och-isen-i-boken/thumbnail', hjalte: '/avsnitt/072-kaninen-och-isen-i-boken/thumbnail/hjalte-skridskor.png', hojd: 640, x: 985, y: 702, utanSno: [1, 2, 10], is: 1,
+      lar: 'Lär dig om vintern', ord: 'Åka<br>skridskor', stor: 142,
+      en: { lar: 'Learn About Winter', ord: 'Ice<br>Skating', stor: 165 } },   // engelska 12/12
     // 073: samma kanin och årstid som 064/066/072, kvällsboken, så titeln och märket är stjärnorna (2026-12-08); 064:s kanin bredvid den glada månen.
     { id: '073', arstid: 'vinter', ut: 'avsnitt/073-kaninen-och-stjarnorna-i-boken/thumbnail', hjalte: '/avsnitt/064-vintern-i-boken/thumbnail/hjalte-klipp.png', hojd: 580, x: 1040, y: 700,
       lar: 'Lär dig om vintern', ord: 'Stjärnorna', stor: 140, marke: '/assets/rekvisita/stjarna-gul/cut/stjarna-gul.png', vrid: -10,
@@ -116,9 +116,9 @@
     m.style.background = `radial-gradient(circle at 75% 25%, ${a.himmel[0]}, ${a.himmel[1]} 70%)`;
     const FALL = { sno: [[330,250,9],[420,370,7],[560,140,11],[640,300,8],[700,60,7],[760,420,6],[1160,60,10],[1220,250,8],[1110,380,7],[1240,470,11],[600,470,9],[480,200,6],[1200,150,6],[690,200,10]],
                    lov: [[600,175,100,-30,'rott'],[720,410,84,25,'gult'],[1245,62,72,15,'gult'],[470,330,72,40,'brunt']] };
-    const fall = a.fall === 'sno' ? FALL.sno.filter((_, i) => i !== r.utanSno).map(([x, y, r]) => `<div class="abs" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:#fff;opacity:.9;box-shadow:0 0 6px rgba(255,255,255,.8)"></div>`).join('')
+    const fall = a.fall === 'sno' ? FALL.sno.filter((_, i) => ![r.utanSno].flat().includes(i)).map(([x, y, r]) => `<div class="abs" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:#fff;opacity:.9;box-shadow:0 0 6px rgba(255,255,255,.8)"></div>`).join('')
       : a.fall === 'lov' ? FALL.lov.map(([x, y, h, v, f]) => `<img class="abs" src="/assets/rekvisita/lov/cut/lov-${f}.png" style="height:${h}px;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${v}deg);filter:drop-shadow(0 4px 5px rgba(0,0,0,.18))">`).join('') : '';
-    m.innerHTML = `${fall}<svg class="abs" style="left:0;bottom:0" width="1280" height="190" viewBox="0 0 1280 190"><path d="M-10 70 Q300 20 640 60 T1290 40 V200 H-10Z" fill="${a.mark}" stroke="#fff" stroke-width="8"/></svg>
+    m.innerHTML = `${fall}<svg class="abs" style="left:0;bottom:0" width="1280" height="190" viewBox="0 0 1280 190"><path d="M-10 70 Q300 20 640 60 T1290 40 V200 H-10Z" fill="${a.mark}" stroke="#fff" stroke-width="8"/>${r.is ? `<ellipse cx="960" cy="158" rx="430" ry="62" fill="#A9DBF7" stroke="#fff" stroke-width="8"/><path d="M610 150l90 -14M640 172l60 -9M1215 160l95 -14" stroke="#fff" stroke-width="7" stroke-linecap="round"/>` : ''}</svg>
       ${a.marke ? `<div class="marke" style="transform:rotate(${a.vrid || 0}deg)"><img src="${a.marke}"></div>` : ''}
       ${[r.sak || []].flat().map(k => `<img class="sak" src="${k.bild}" style="height:${k.h}px;bottom:${720 - k.y}px;left:${k.x}px;transform:translateX(-50%) rotate(${k.vrid || 0}deg);z-index:${k.fram ? 1 : 0}">`).join('')}
       <img class="hjalte" src="${r.hjalte || `/${r.ut}/hjalte-klipp.png`}" style="height:${r.hojd}px;bottom:${720 - (r.y || 665)}px;left:${r.x}px;transform:translateX(-50%)">
@@ -130,5 +130,5 @@
   const lista = q.has('exempel') ? [BOK[0], ...EXEMPEL] : BOK;
   if (id) { document.body.style.background = 'none'; ut.append(ny(lista.find(r => r.id === id))); }
   else for (const r of lista) { const d = document.createElement('div'); d.className = 'rad'; const l = document.createElement('div'); l.className = 'liten'; l.append(ny(r)); d.append(ny(r), l); ut.append(d); }
-  document.fonts.load('700 100px Fredoka', 'Lär dig årstiderna om vintern Kritans bok Sommar Höst Vinter Vår Hitta vanten Find the Mitten Learn the Seasons Summer Fall Winter Spring Ice Stars Feed the Animals Farm Milk the Cow Mata djuren Djuren på gården Mjölka kon Auf dem Bauernhof Wir melken die Kuh Die Jahreszeiten Frühling').then(() => document.body.dataset.klar = 1);
+  document.fonts.load('700 100px Fredoka', 'Åka skridskor Ice Skating Lär dig årstiderna om vintern Kritans bok Sommar Höst Vinter Vår Hitta vanten Find the Mitten Learn the Seasons Summer Fall Winter Spring Ice Stars Feed the Animals Farm Milk the Cow Mata djuren Djuren på gården Mjölka kon Auf dem Bauernhof Wir melken die Kuh Die Jahreszeiten Frühling').then(() => document.body.dataset.klar = 1);
 </script>
