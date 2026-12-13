@@ -1,6 +1,8 @@
 # YouTube – Avsnitt 080 Leoparden odlar morötter i boken
 
-Kanal: **lilla kritan**. Fil: `film/avsnitt-080.mp4` (4:32). Undertexter: `film/avsnitt-080.sv.srt`. Miniatyr: `thumbnail/miniatyr-bok.png` (godkänd 2026-12-13). Inte uppladdad än. Ställ in **Ja, det är gjort för barn**.
+**Uppladdad 2026-12-13 som privat, inget publiceringsdatum än:** https://youtu.be/sWOtTbrcf_4
+
+Kanal: **lilla kritan**. Fil: `film/avsnitt-080.mp4` (4:32). Undertexter: `film/avsnitt-080.sv.srt`. Miniatyr: `thumbnail/miniatyr-bok.png` (godkänd 2026-12-13). Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång, berättad i den uppfällbara boken (Kritans bok, leopardens fjärde dag på bondgården efter 075, 076 och 077): Malin berättar, leoparden och fåglarna svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
