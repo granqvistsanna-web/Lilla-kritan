@@ -1,5 +1,5 @@
 {
- "at": 1797199044,
+ "at": 1797199081,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797193957,
    "start": 1797193957,
    "slut": 1797194691,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797194647,
-   "start": 1797194647,
-   "slut": 1797194653,
    "kod": 0
   },
   {
@@ -93,7 +85,9 @@
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797195476,
-   "start": 1797197054
+   "start": 1797197054,
+   "slut": 1797199080,
+   "kod": 0
   },
   {
    "text": "avsnitt/064-vintern-i-boken/scener/boken --de",
