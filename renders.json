@@ -1,5 +1,5 @@
 {
- "at": 1797194786,
+ "at": 1797194794,
  "jobb": [
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
@@ -120,6 +120,11 @@
    "start": 1797194719,
    "slut": 1797194786,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
+   "vad": "kort bit",
+   "koad": 1797194794
   }
  ]
 }
