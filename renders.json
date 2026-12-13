@@ -1,5 +1,5 @@
 {
- "at": 1797186821,
+ "at": 1797186833,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -52,14 +52,6 @@
    "koad": 1797181598,
    "start": 1797181899,
    "slut": 1797182862,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/prov-ton-blomkal-ut",
-   "vad": "render",
-   "koad": 1797181897,
-   "start": 1797181898,
-   "slut": 1797181899,
    "kod": 0
   },
   {
@@ -156,7 +148,9 @@
    "text": "produktion/youtube/shorts/gissa/.tmp/prov-ton-",
    "vad": "render",
    "koad": 1797186250,
-   "start": 1797186821
+   "start": 1797186821,
+   "slut": 1797186832,
+   "kod": 0
   }
  ]
 }
