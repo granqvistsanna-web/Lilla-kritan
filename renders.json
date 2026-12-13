@@ -1,5 +1,5 @@
 {
- "at": 1797189729,
+ "at": 1797189731,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -135,7 +135,8 @@
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "förhandsvisning",
-   "koad": 1797189592
+   "koad": 1797189592,
+   "start": 1797189729
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
