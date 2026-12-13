@@ -15389,5 +15389,13 @@
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/pumpa/pumpa-liggande.mp4",
   "status": "granska",
   "name": "Gissa Pumpa 16:9"
+ },
+ "gissa-rodbeta": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-rodbeta-1213-1519.mp4",
+  "duration": 24.4,
+  "rendered": "2026-12-13 15:19",
+  "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/rodbeta/rodbeta-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa Rödbeta 16:9"
  }
 }
