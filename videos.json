@@ -15275,5 +15275,13 @@
   "file": "produktion/youtube/shorts/gissa/lekplatsen/spade/spade-staende-de.mp4",
   "status": "granska",
   "name": "Rate mal: Eine Schaufel (tyska)"
+ },
+ "gissa-bi-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-bi-de-1213-1313.mp4",
+  "duration": 24.5,
+  "rendered": "2026-12-13 13:13",
+  "file": "produktion/youtube/shorts/gissa/skogen/bi/bi-staende-de.mp4",
+  "status": "granska",
+  "name": "Rate mal: Eine Biene (tyska)"
  }
 }
