@@ -1,5 +1,5 @@
 {
- "at": 1797192787,
+ "at": 1797192859,
  "jobb": [
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
@@ -126,6 +126,11 @@
    "start": 1797192659,
    "slut": 1797192787,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/083-taget-gar/scener/spar",
+   "vad": "kort bit",
+   "koad": 1797192858
   }
  ]
 }
