@@ -21688,9 +21688,10 @@
   "sec": 69,
   "tags": [],
   "note": "imporve animation of carrot in hand",
-  "fixed": false,
+  "fixed": true,
   "at": 1797180086321,
-  "render": "2026-12-13 17:37 (Hela sången. Redan rättat till slutfilmen: moroten framför ansiktet 0:02–0:09 och hästens öron 1:11)"
+  "render": "2026-12-13 17:37 (Hela sången. Redan rättat till slutfilmen: moroten framför ansiktet 0:02–0:09 och hästens öron 1:11)",
+  "fixedAt": 1797186778770
  },
  "vn8krficdmmxm2mpjl": {
   "ep": "082",
@@ -21698,9 +21699,10 @@
   "sec": 78,
   "tags": [],
   "note": "improve this animation scene",
-  "fixed": false,
+  "fixed": true,
   "at": 1797180101841,
-  "render": "2026-12-13 17:37 (Hela sången. Redan rättat till slutfilmen: moroten framför ansiktet 0:02–0:09 och hästens öron 1:11)"
+  "render": "2026-12-13 17:37 (Hela sången. Redan rättat till slutfilmen: moroten framför ansiktet 0:02–0:09 och hästens öron 1:11)",
+  "fixedAt": 1797186778770
  },
  "b38iq48d1ymxm2mxcu": {
   "ep": "082",
@@ -21708,9 +21710,10 @@
   "sec": 106,
   "tags": [],
   "note": "no horse here",
-  "fixed": false,
+  "fixed": true,
   "at": 1797180111966,
-  "render": "2026-12-13 17:37 (Hela sången. Redan rättat till slutfilmen: moroten framför ansiktet 0:02–0:09 och hästens öron 1:11)"
+  "render": "2026-12-13 17:37 (Hela sången. Redan rättat till slutfilmen: moroten framför ansiktet 0:02–0:09 och hästens öron 1:11)",
+  "fixedAt": 1797186778770
  },
  "hwxpo0xratmxm592t1": {
   "ep": "081",
@@ -21768,8 +21771,9 @@
   "sec": 126,
   "tags": [],
   "note": "better outro",
-  "fixed": false,
+  "fixed": true,
   "at": 1797184799914,
-  "render": "2026-12-13 17:37 (Hela sången. Redan rättat till slutfilmen: moroten framför ansiktet 0:02–0:09 och hästens öron 1:11)"
+  "render": "2026-12-13 17:37 (Hela sången. Redan rättat till slutfilmen: moroten framför ansiktet 0:02–0:09 och hästens öron 1:11)",
+  "fixedAt": 1797186778770
  }
 }
