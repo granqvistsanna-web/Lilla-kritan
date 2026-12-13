@@ -1,14 +1,6 @@
 {
- "at": 1797202775,
+ "at": 1797202826,
  "jobb": [
-  {
-   "text": "avsnitt/083-taget-gar/scener/spar",
-   "vad": "förhandsvisning",
-   "koad": 1797197749,
-   "start": 1797199043,
-   "slut": 1797200232,
-   "kod": 0
-  },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "kort bit",
@@ -151,7 +143,9 @@
    "text": "produktion/youtube/shorts/gissa/mat/pannkakor",
    "vad": "render",
    "koad": 1797202773,
-   "start": 1797202773
+   "start": 1797202773,
+   "slut": 1797202825,
+   "kod": 0
   }
  ]
 }
