@@ -1,5 +1,5 @@
 {
- "at": 1797202566,
+ "at": 1797202568,
  "jobb": [
   {
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
@@ -146,6 +146,12 @@
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
    "koad": 1797202259
+  },
+  {
+   "text": "avsnitt/064-vintern-i-boken/scener/boken",
+   "vad": "render",
+   "koad": 1797202565,
+   "start": 1797202565
   }
  ]
 }
