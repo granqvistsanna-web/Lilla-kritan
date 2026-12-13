@@ -15910,11 +15910,13 @@
    }
   ],
   "rendered": "2026-12-13 20:07 (Slutversionen i full kvalitet. Alla repliker hörs på filmen; ingen tysktalande har lyssnat än.)",
-  "status": "granska",
+  "status": "schemalagd",
   "name": "023 Der Bär wäscht sich die Pfoten (tyska)",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/023-de-1213-2007.mp4",
   "duration": 217.4,
-  "file": "avsnitt/023-bjornen-tvattar-handerna/film/avsnitt-023-de.mp4"
+  "file": "avsnitt/023-bjornen-tvattar-handerna/film/avsnitt-023-de.mp4",
+  "publish": "2026-12-27 09:00",
+  "youtube": "https://youtu.be/Q2dAxoLrlLg"
  },
  "061-de": {
   "stills": [
