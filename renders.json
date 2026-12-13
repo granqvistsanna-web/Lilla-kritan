@@ -1,5 +1,5 @@
 {
- "at": 1797181599,
+ "at": 1797181891,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -13,14 +13,8 @@
    "text": "produktion/youtube/bilderbok-intro-en --de",
    "vad": "sätter ihop",
    "koad": 1797176936,
-   "start": 1797181478
-  },
-  {
-   "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
-   "vad": "render",
-   "koad": 1797177224,
-   "start": 1797180415,
-   "slut": 1797180565,
+   "start": 1797181478,
+   "slut": 1797181890,
    "kod": 0
   },
   {
