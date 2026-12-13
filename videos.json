@@ -2346,9 +2346,11 @@
   "duration": 295.6,
   "rendered": "2026-12-08 17:18 (ny sång säger-j)",
   "file": "produktion/youtube/alfabet/abc-j-recept-3/abc-j-recept-3.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Kritans ABC J – Jordgubben fryser",
-  "approved": 1796756430662
+  "approved": 1796756430662,
+  "publish": "2026-12-23 12:00",
+  "youtube": "https://youtu.be/6cdjvVWxoZM"
  },
  "067": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/067-1202-0743.mp4",
