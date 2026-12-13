@@ -10,6 +10,8 @@
 //   kant.lagg(g, { bas: 1 })     en tunnare grundkant (px i bild) än BAS, när den inbakade kanten redan räcker (039:s kanin)
 //   kant.lagg(g, { rensa: 4 })    tar bort lösa kritsmulor (mindre än ca 2 × rensa, i sakens egna enheter) runt en bild
 //                                 innan kanten läggs, både i kanten och i bilden; bilden själv ändras inte
+//   kant.lagg(g, { ton: '#8FB0CC' }) en tonad linje (sakens egen färg, mörkare) mellan saken och den vita kanten, 4 px i bild;
+//                                 { tonUt: true } lägger den utanför den vita kanten. För ljusa saker på ljust papper.
 // Alla kit.figur får kanten av sig själva ({ kant: false } stänger av). kit.kor räknar om kanterna efter varje render.
 (() => {
 const NS = 'http://www.w3.org/2000/svg';
@@ -18,7 +20,7 @@ const VAG = 0.05, KORN = 0.35;   // kantens vågighet och kritkorn, per px i bil
 const lista = [];
 let nr = 0;
 
-function lagg(g, { andel = 0, rensa = 0, bas = BAS } = {}) {
+function lagg(g, { andel = 0, rensa = 0, bas = BAS, ton, tonUt = false, tonPx = 4 } = {}) {
   if (!g) return g;
   if (g.getAttribute('filter')) {   // har redan ett filter (t.ex. ljusare vinge): kanten läggs på en grupp runt om
     const w = document.createElementNS(NS, 'g');
@@ -36,11 +38,13 @@ function lagg(g, { andel = 0, rensa = 0, bas = BAS } = {}) {
       <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="1" seed="2" result="k"/>
       <feColorMatrix in="k" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.9 1.45" result="kk"/>
       <feComposite in="kk" in2="dd" operator="in" result="vit"/>
-      <feMerge><feMergeNode in="vit"/><feMergeNode in="${rensa ? 'kalla' : 'SourceGraphic'}"/></feMerge>
+      ${ton ? `<feMorphology in="${tonUt ? 'dd' : 'SourceAlpha'}" operator="dilate" radius="1" result="td"/>
+      <feFlood flood-color="${ton}"/><feComposite in2="td" operator="in" result="ton"/>` : ''}
+      <feMerge>${ton && tonUt ? '<feMergeNode in="ton"/>' : ''}<feMergeNode in="vit"/>${ton && !tonUt ? '<feMergeNode in="ton"/>' : ''}<feMergeNode in="${rensa ? 'kalla' : 'SourceGraphic'}"/></feMerge>
     </filter>`);
   const f = defs.lastElementChild;
   g.setAttribute('filter', `url(#${id})`);
-  lista.push({ g, f, andel, bas, m: f.querySelector('feMorphology[result="d"]'), t: f.querySelectorAll('feTurbulence'), dm: f.querySelector('feDisplacementMap'), r: 0, s: 0 });
+  lista.push({ g, f, andel, bas, tonUt, tonPx: ton ? tonPx : 0, tm: f.querySelector('feMorphology[result="td"]'), m: f.querySelector('feMorphology[result="d"]'), t: f.querySelectorAll('feTurbulence'), dm: f.querySelector('feDisplacementMap'), r: 0, s: 0 });
   return g;
 }
 
@@ -57,18 +61,19 @@ function uppdatera() {
     let bb;
     try { bb = k.g.getBBox(); } catch { continue; }
     if (!bb.width || !bb.height) continue;
-    const r = k.bas + k.andel * bb.height * s;
+    const r = k.bas + k.andel * bb.height * s + (k.tonUt ? 0 : k.tonPx);   // linjen innanför äter annars av det vita
     if (Math.abs(r - k.r) < 0.05 && Math.abs(s - k.s) < 0.01 * s && k.bw === bb.width && k.bh === bb.height) continue;
     Object.assign(k, { r, s, bw: bb.width, bh: bb.height });
     const ru = r / s;
     k.m.setAttribute('radius', ru.toFixed(3));
+    k.tm?.setAttribute('radius', (k.tonPx / s).toFixed(3));
     k.dm.setAttribute('scale', (0.35 * ru).toFixed(3));
     // Kornet och vågen sätts EN gång (första bildrutan) och ändras aldrig: om baseFrequency följer kamerans zoom ritas hela
     // kornmönstret om i varje bildruta och kanten glittrar/hoppar under åkningar (071, Sanna 2026-12-02: "white rims blinking glitchy").
     if (!k.fast) { k.t[0].setAttribute('baseFrequency', (VAG * s).toFixed(5)); k.t[1].setAttribute('baseFrequency', (KORN * s).toFixed(5)); k.fast = 1; }
     // Filtrets ruta i sakens egna enheter, och den får bara växa: en ruta som följer bboxen flyttar filtrets pixelrutnät
     // varje gång en arm eller ett öra rör sig, och då darrar kanten.
-    const p = 1.6 * ru + 4 / s, x0 = bb.x - p, y0 = bb.y - p, x1 = bb.x + bb.width + p, y1 = bb.y + bb.height + p;
+    const p = 1.6 * ru + (4 + k.tonPx) / s, x0 = bb.x - p, y0 = bb.y - p, x1 = bb.x + bb.width + p, y1 = bb.y + bb.height + p;
     if (!k.ruta || x0 < k.ruta[0] || y0 < k.ruta[1] || x1 > k.ruta[2] || y1 > k.ruta[3]) {
       const m = 0.15 * Math.max(bb.width, bb.height);   // lite marginal, så att rutan sällan behöver växa
       k.ruta = k.ruta ? [Math.min(k.ruta[0], x0 - m), Math.min(k.ruta[1], y0 - m), Math.max(k.ruta[2], x1 + m), Math.max(k.ruta[3], y1 + m)] : [x0 - m, y0 - m, x1 + m, y1 + m];

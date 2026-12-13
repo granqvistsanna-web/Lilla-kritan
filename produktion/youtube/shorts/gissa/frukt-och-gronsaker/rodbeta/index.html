@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – rödbeta</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../teckning.js';
+import bilder from '../bilder/mat-d/konturer.js';
+import { mjuk } from '../bilder/mat-d/hjalp.js';
+import { visa } from '../bilder/nya-2026-12-02/bild.js';
+const B = bilder.rodbeta, { R, F, bild, kontur, fyll } = forbered('rodbeta', 660, bilder);
+const linjer = (...l) => R.pa(l.map(p => mjuk(...p)).join(' '));   // flera mjuka linjer i bildens px
+// En mörkröd boll med en svans först (en ballong? en mus?); stjälkarna och bladen kommer efter frågan.
+const streck = [
+  kontur('rot', 2.2),
+  fyll('rod', 'rot', '#9E3152', 2.8),
+  ['drag', linjer([[440, 612], [480, 634], [540, 637]], [[662, 652], [720, 645], [760, 618]], [[400, 815], [450, 833], [500, 832]], [[690, 860], [740, 855], [775, 835]]), '#6E1F3A', 8, 0.8],
+  kontur('blad', 2.0),
+  fyll('gron', 'blad', '#7FA646', 2.0),
+  ['stjalkar', linjer([[565, 545], [525, 430], [460, 310], [380, 222]], [[597, 545], [592, 430], [607, 290], [642, 140]], [[628, 545], [655, 440], [725, 335], [828, 250]]), '#C43E5F', 20, 1.2],
+];
+await visa({
+  rost: 3, svar: 'En rödbeta!', saga: 'Rödbetan växer i jorden.',
+  lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'blad', bild, mjuk: true,
+  liv: { typ: 'skuttaut', hopp: 5, studs: 50, sek: 3.2 },
+  streck,
+}, B);
+</script>

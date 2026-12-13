@@ -276,7 +276,7 @@ Allt engelskt tal i Gissa görs om med en varmare röst. Ett manus i ett svep (E
 
 ## Tysk version (Kleine Kreide, 2026-12-13)
 
-Alla tyska repliker står i [`de/rost.txt`](de/rost.txt), en rad per fil: 9 delade, svar och saga för 61 Shorts, 2 för samlingen. Sidorna läser texten därifrån (`?de`), så den ska bara ändras där. Bokstäverna är inte med (orden börjar på andra bokstäver på tyska). Inget är inspelat än: rösten är Mama (`HSG0fTfxbcVZzohDGXwb`, eleven_v4).
+Alla tyska repliker står i [`de/rost.txt`](de/rost.txt), en rad per fil: 9 delade, svar och saga för 61 Shorts, 2 för samlingen. Sidorna läser texten därifrån (`?de`), så den ska bara ändras där. Bokstäverna är inte med (orden börjar på andra bokstäver på tyska). Inspelat 2026-12-13: de delade och 34 Shorts (bondgården med samlingen, fordon, lekplatsen, skogen, snögubbe, blomma, glass, löv). Kvar: frukt och grönsaker, frukosten, pulka, fågel, sol, äpple, som väntar på godkännande på svenska. Rösten är Mama (`HSG0fTfxbcVZzohDGXwb`, eleven_v4), tagningarna i `produktion/ljud-original/roster/gissa-teckningen/de/`.
 
 - `roster/<namn>` läggs som `assets/ljud/roster/de/<namn>.m4a`, `<tema>/<ord>/svar` som `<tema>/<ord>/de/svar.m4a`.
 - Rendera med `render.mjs <short> --staende --de` (eller `--liggande --de`), undertexter med `srt.mjs`.

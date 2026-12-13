@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – pumpa</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../teckning.js';
+import bilder from '../bilder/mat-d/konturer.js';
+import { mjuk } from '../bilder/mat-d/hjalp.js';
+import { visa } from '../bilder/nya-2026-12-02/bild.js';
+const B = bilder.pumpa, { R, F, bild, kontur, fyll } = forbered('pumpa', 600, bilder);
+const linjer = (...l) => R.pa(l.map(p => mjuk(...p)).join(' '));   // flera mjuka linjer i bildens px
+// En stor orange boll först (en apelsin? en boll?); räfflorna och stjälken avslöjar pumpan efter frågan.
+const streck = [
+  kontur('kropp', 2.4),
+  fyll('orange', 'kropp', '#F58A1F', 3.2),
+  ['rafflor', linjer([[500, 325], [330, 330], [208, 500], [205, 760], [245, 940], [325, 1035]], [[535, 345], [425, 440], [402, 720], [425, 950], [500, 1065]],
+    [[665, 345], [770, 440], [795, 720], [765, 950], [700, 1065]], [[700, 325], [870, 330], [990, 500], [995, 760], [950, 940], [875, 1035]]), '#C9620F', 12, 2.2],
+  kontur('stjalk', 1.0),
+  fyll('gron', 'stjalk', '#5E8E3A', 0.8),
+];
+await visa({
+  rost: 1, svar: 'En pumpa!', saga: 'Pumpan är stor.',
+  lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'rafflor', bild, mjuk: true,
+  liv: { typ: 'skuttaut', hopp: 5, studs: 45, sek: 3.2 },
+  streck,
+}, B);
+</script>

@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – spagetti</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../../frukt-och-gronsaker/teckning.js';
+import bilder from '../../frukt-och-gronsaker/bilder/mat-d/konturer.js';
+import { mjuk } from '../../frukt-och-gronsaker/bilder/mat-d/hjalp.js';
+import { visa } from '../../frukt-och-gronsaker/bilder/nya-2026-12-02/bild.js';
+const B = bilder.spagetti, { R, F, bild, kontur, fyll } = forbered('spagetti', 600, bilder);
+const linjer = (...l) => R.pa(l.map(p => mjuk(...p)).join(' '));   // flera mjuka linjer i bildens px
+// En turkos skål först (en hatt? en båt?); efter frågan kommer spagettin och såsen.
+const streck = [
+  kontur('skal', 2.2),
+  fyll('turkos', 'skal', '#3FA5A5', 2.8),
+  kontur('inne', 1.2, '#1F6A70', 12),
+  fyll('mork', 'inne', '#2E8388', 1.2),
+  kontur('pasta', 2.2, '#C98F1E', 12),
+  fyll('gul', 'pasta', '#F8D366', 2.0),
+  ['trad', linjer([[284, 560], [262, 650], [292, 715], [274, 772]]), '#F8D366', 34, 0.4, 'pasta'],
+  ['tradar', linjer([[200, 520], [330, 400], [600, 490], [800, 530], [930, 400], [890, 320]], [[290, 545], [430, 540], [640, 420], [820, 390], [950, 480]],
+    [[270, 480], [250, 360], [350, 320]], [[350, 520], [320, 420], [420, 350]], [[450, 570], [620, 530], [760, 470], [790, 360]]), '#DDA02E', 10, 2.0, 'pasta'],
+  kontur('sas', 1.2, '#A82A18', 12),
+  fyll('rod', 'sas', '#DA4428', 1.2),
+];
+await visa({
+  rost: 4, svar: 'Spagetti!', saga: 'Spagettin är lång.',
+  lat: 'mums', latText: 'Mums', fragaFore: 'pasta', bild: { x: bild.x, y: bild.y, skala: bild.skala, sving: [bild.fil, R.i1024(600, 1016)] }, mjuk: true, under: ['skal', 'inne', 'pasta'],
+  liv: { typ: 'gunga', del: streck.map(s => s[0]), vridpunkt: R.P(600, 1016), grad: 3, period: 1.4, sek: 3.6 },
+  streck,
+}, B);
+</script>

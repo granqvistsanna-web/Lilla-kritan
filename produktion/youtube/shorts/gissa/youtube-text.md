@@ -86,6 +86,11 @@ Filmerna ligger i `frukt-och-gronsaker/<ord>/<ord>-liggande.mp4` (1920×1080, li
 | jordgubbe | 🍓 | `Kritan ritar ett rött hjärta … vad blir det? Gissa i pausen, och se det skutta iväg!` | Titel `Can you guess? 🍓 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a red heart … what do you think it is? Guess in the pause, then watch it hop away!` |
 | melon | 🍉 | `Kritan ritar en grön halvcirkel … vad blir det? Gissa i pausen, och se den skutta iväg!` | Titel `Can you guess? 🍉 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a green half circle with a red inside … what do you think it is? Guess in the pause, then watch it skip away!` |
 | svamp | 🍄 | `Kritan ritar en ljus liten fot … vad blir det? Gissa i pausen, och se den skutta iväg!` | Titel `Can you guess? 🍄 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a little pale stem … what do you think it is? Guess in the pause, then watch it hop away!` |
+| pumpa | — | `Kritan ritar en stor orange boll … vad blir det? Gissa i pausen, och se den skutta iväg!` | — |
+| lok | 🧅 | `Kritan ritar en rund brun droppe … vad blir det? Gissa i pausen, och se den skutta iväg!` | — |
+| rodbeta | — | `Kritan ritar en mörkröd boll med en liten svans … vad blir det? Gissa i pausen, och se den skutta iväg!` | — |
+| blomkal | — | `Kritan ritar ett ljust moln … vad blir det? Gissa i pausen, och se det skutta iväg!` | — |
+| aubergine | 🍆 | `Kritan ritar en stor lila droppe … vad blir det? Gissa i pausen, och se den skutta iväg!` | — |
 
 ## Frukosten · Breakfast
 
@@ -98,6 +103,18 @@ Filmerna ligger i `frukost/<ord>/<ord>-liggande.mp4` (1920×1080, liggande som F
 | grot | 🥣 | `Kritan ritar en blå skål … vad blir det? Gissa i pausen, och se vad som finns i den!` | Titel `Can you guess? 🥣 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a blue bowl … what do you think is inside? Guess in the pause and find out!` |
 | kanelbulle | — | `Kritan ritar en rund brun boll … vad blir det? Gissa i pausen, och se den skutta iväg!` | Titel `Can you guess? \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a round brown ball … what do you think it is? Guess in the pause, then watch it hop away!` |
 | agg | 🥚 | `Kritan ritar en gul kopp på en fot … vad blir det? Gissa i pausen, och se vad som sticker upp!` | Titel `Can you guess? 🥚 \| Guess the Drawing \| Tiny Crayon TV`. `The crayon draws a yellow cup on a little foot … what do you think goes in it? Guess in the pause, then watch it wobble!` |
+
+## Maten · Food
+
+Filmerna ligger i `mat/<ord>/<ord>-liggande.mp4` (1920×1080, liggande som Frukosten, 2026-12-13). Spellista `Gissa teckningen – Maten` (engelska `Guess the Drawing – Food`). Pumpa, lök, rödbeta, blomkål och aubergine från samma omgång ligger under Frukt och grönsaker. Engelska texter skrivs när filmerna är godkända på svenska.
+
+| Short | Emoji | Svenska | English |
+|---|---|---|---|
+| pizza | 🍕 | `Kritan ritar en trekant och fyller den gul … vad blir det? Gissa i pausen, och se den skutta iväg!` | — |
+| pannkakor | 🥞 | `Kritan ritar en blå tallrik och något i lager … vad blir det? Gissa i pausen, och se vad som hamnar överst!` | — |
+| korv | 🌭 | `Kritan ritar något mjukt och brunt … vad blir det? Gissa i pausen, och se det skutta iväg!` | — |
+| spagetti | 🍝 | `Kritan ritar en turkos skål … vad blir det? Gissa i pausen, och se vad som finns i den!` | — |
+| hamburgare | 🍔 | `Kritan ritar lager på lager … vad blir det? Gissa i pausen, och se det skutta iväg!` | — |
 
 ## Årstiderna · Seasons
 

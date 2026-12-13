@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – aubergine</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../teckning.js';
+import bilder from '../bilder/mat-d/konturer.js';
+import { mjuk } from '../bilder/mat-d/hjalp.js';
+import { visa } from '../bilder/nya-2026-12-02/bild.js';
+const B = bilder.aubergine, { R, F, bild, kontur, fyll } = forbered('aubergine', 660, bilder);
+const linjer = (...l) => R.pa(l.map(p => mjuk(...p)).join(' '));   // flera mjuka linjer i bildens px
+// En lila droppe först (ett päron? en ballong?); den gröna hatten avslöjar auberginen efter frågan.
+const streck = [
+  kontur('kropp', 2.4),
+  fyll('lila', 'kropp', '#5E3470', 3.4),
+  ['glans', linjer([[480, 560], [410, 740], [400, 860]]), '#8A63A0', 16, 0.6],
+  kontur('hatt', 1.6),
+  fyll('gron', 'hatt', '#7C9A45', 1.3),
+];
+await visa({
+  rost: 5, svar: 'En aubergine!', saga: 'Auberginen är lila.',
+  lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'hatt', bild, mjuk: true,
+  liv: { typ: 'skuttaut', hopp: 5, studs: 50, sek: 3.2 },
+  streck,
+}, B);
+</script>

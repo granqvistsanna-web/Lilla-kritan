@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – korv med bröd</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../../frukt-och-gronsaker/teckning.js';
+import bilder from '../../frukt-och-gronsaker/bilder/mat-d/konturer.js';
+import { mjuk } from '../../frukt-och-gronsaker/bilder/mat-d/hjalp.js';
+import { visa } from '../../frukt-och-gronsaker/bilder/nya-2026-12-02/bild.js';
+const B = bilder.korv, { R, F, bild, kontur, fyll } = forbered('korv', 420, bilder);
+const linjer = (...l) => R.pa(l.map(p => mjuk(...p)).join(' '));   // flera mjuka linjer i bildens px
+// Ett mjukt bröd först (en kudde? en båt?), sedan korven; den gula senapen kommer efter frågan.
+const streck = [
+  kontur('bak', 1.8),
+  fyll('ljus', 'bak', '#E9BE7C', 1.2),
+  kontur('fram', 2.2),
+  fyll('brun', 'fram', '#DD9A4C', 2.4),
+  kontur('korv', 1.8),
+  fyll('rod', 'korv', '#C75A3C', 1.6),
+  ['senap', linjer([[215, 507], [260, 465], [325, 435], [360, 520], [400, 550], [450, 510], [495, 455], [545, 500], [590, 560], [640, 535], [685, 490], [735, 455], [775, 520], [825, 550], [860, 490], [895, 445], [935, 480], [1003, 492]]), '#F3C52E', 20, 1.8],
+];
+await visa({
+  rost: 3, svar: 'En korv med bröd!', saga: 'Korven är varm.',
+  lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'senap', bild, mjuk: true, under: ['bak', 'korv'],
+  liv: { typ: 'skuttaut', hopp: 5, studs: 45, sek: 3.2 },
+  streck,
+}, B);
+</script>

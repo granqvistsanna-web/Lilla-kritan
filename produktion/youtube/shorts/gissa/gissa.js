@@ -247,7 +247,7 @@ async function kor(g) {
   }
   const drag = {};
   for (const [id, d, farg, bredd, , k] of S) drag[id] = (g.mjuk ? mjuktStreck : streck)(k ? klipp[k] : vax, d, farg, bredd);
-  for (const id in klipp) vax.appendChild(drag[id]);   // konturerna överst
+  for (const id in klipp) g.under?.includes(id) ? klipp[id].after(drag[id]) : vax.appendChild(drag[id]);   // konturerna överst; under: ['skal'] = bakom det som fylls senare
   // bilden teckningen blir på svaret: kropp och hjul, laddade innan render.mjs börjar
   const B = g.bild, bildG = B && el('g', { opacity: 0, transform: `translate(${B.x} ${B.y}) scale(${B.skala})` }, ritning);
   const bildHjul = [...(B?.hjul ?? []), ...(B?.sving ? [B.sving] : [])].map(([fil, p, r]) => [p, fil, r ?? B.radie]);
@@ -273,7 +273,7 @@ async function kor(g) {
     const rx = vax.getBBox().width * (g.skugga ?? 0.52);
     skugga = el('ellipse', { rx, ry: rx * 0.16, fill: 'url(#markskugga)', opacity: 0 }); ritning.parentNode.before(skugga);
   }
-  const kantG = kant.lagg(ritning, { andel: 0.025 }), KANT = kantG.getAttribute('filter');   // ritat i kod; 0,025 (inte 0,01) så att kanten syns på det ljusa papperet i 9:16
+  const kantG = kant.lagg(ritning, { andel: 0.025, ton: g.ton, tonUt: g.tonUt }), KANT = kantG.getAttribute('filter');   // ritat i kod; 0,025 (inte 0,01) så att kanten syns på det ljusa papperet i 9:16
   kritaG.innerHTML = `<g><use href="#krita-form" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>
     <g filter="url(#vax)"><use class="farg" href="#krita-form"/>
     <path d="M-19 -78 Q0 -84 19 -78 L19 -232 Q0 -238 -19 -232 Z" fill="#fff" opacity=".35"/></g></g>`;
@@ -493,7 +493,7 @@ async function kor(g) {
     if (skugga) {
       const luft = clamp(-(hopp + L.dy) / 110), s = 1 - 0.3 * luft;
       skugga.setAttribute('transform', `translate(${mx + L.dx} ${my + 288}) scale(${s} ${s})`);
-      skugga.setAttribute('opacity', (inUt(del([T.svar + 0.2, T.svar + 0.7], t)) * (1 - 0.5 * luft)).toFixed(3));
+      skugga.setAttribute('opacity', (inUt(del([T.svar + 0.2, T.svar + 0.7], t)) * (1 - 0.5 * luft) * (1 - del(T.ut, t))).toFixed(3));   // tonar bort med saken
     }
     t >= T.svar ? kantG.setAttribute('filter', KANT) : kantG.removeAttribute('filter');
     ritning.setAttribute('transform', `translate(${mx + L.dx} ${my + 290 + hopp + L.dy}) rotate(${L.vrid}) scale(${p * (L.skala ?? 1) * (L.sx ?? 1)} ${p * (L.skala ?? 1) * (L.sy ?? 1)}) translate(${-mx} ${-my - 290})`);

@@ -109,11 +109,17 @@ En enda rörelse, som den riktiga saken gör. Samma regel som i avsnitten: urkli
 | apelsin | studsar och rullar ut åt höger |
 | banan, citron, vindruvor, ärtskida | skuttar ut åt höger |
 | tomat, potatis, jordgubbe, melon, svamp | skuttar ut åt höger |
+| pumpa, lök, rödbeta, blomkål, aubergine | skuttar ut åt höger |
 
 | Frukosten | Blir levande |
 |---|---|
 | smörgås, kanelbulle | skuttar ut åt höger |
 | mjölkglas, gröt, ägg | står kvar på bordet, vickar lugnt (3–6°) och tonar bort |
+
+| Maten | Blir levande |
+|---|---|
+| pizza, korv med bröd, hamburgare | skuttar ut åt höger |
+| pannkakor, spagetti | står kvar på bordet, vickar lugnt (3°) och tonar bort |
 
 ## Godnattsagan
 

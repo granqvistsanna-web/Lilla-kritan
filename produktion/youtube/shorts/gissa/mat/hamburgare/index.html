@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – hamburgare</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../../frukt-och-gronsaker/teckning.js';
+import bilder from '../../frukt-och-gronsaker/bilder/mat-d/konturer.js';
+import { prickstreck } from '../../frukt-och-gronsaker/bilder/mat-d/hjalp.js';
+import { visa } from '../../frukt-och-gronsaker/bilder/nya-2026-12-02/bild.js';
+const B = bilder.hamburgare, { R, F, bild, kontur, fyll } = forbered('hamburgare', 600, bilder);
+// Lagren byggs nerifrån och upp (en tårta? ett torn?); det runda brödet med frön kommer efter frågan.
+const streck = [
+  kontur('under', 1.1),
+  fyll('brun', 'under', '#DD9A4C', 1.0),
+  kontur('kott', 1.1),
+  fyll('morkbrun', 'kott', '#6E3F24', 1.0),
+  kontur('ost', 1.0),
+  fyll('gul', 'ost', '#F9C93C', 0.8),
+  kontur('tomat', 0.9),
+  fyll('rod', 'tomat', '#E0452F', 0.8),
+  kontur('sallad', 1.1),
+  fyll('gron', 'sallad', '#7FB03C', 0.8),
+  kontur('over', 1.2),
+  fyll('topp', 'over', '#DD9A4C', 1.6),
+  ['fron', R.pa(prickstreck(B.fron)), '#F8E6BE', 11, 1.2],
+];
+await visa({
+  rost: 5, svar: 'En hamburgare!', saga: 'Hamburgaren har många lager.',
+  lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'over', bild, mjuk: true, under: ['under'],
+  liv: { typ: 'skuttaut', hopp: 5, studs: 45, sek: 3.2 },
+  streck,
+}, B);
+</script>

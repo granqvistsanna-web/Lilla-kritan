@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – pizza</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../../frukt-och-gronsaker/teckning.js';
+import bilder from '../../frukt-och-gronsaker/bilder/mat-d/konturer.js';
+import { mjuk } from '../../frukt-och-gronsaker/bilder/mat-d/hjalp.js';
+import { visa } from '../../frukt-och-gronsaker/bilder/nya-2026-12-02/bild.js';
+const B = bilder.pizza, { R, F, bild, kontur, fyll } = forbered('pizza', 640, bilder);
+const linjer = (...l) => R.pa(l.map(p => mjuk(...p)).join(' '));   // flera mjuka linjer i bildens px
+// En trekant med gult i först (ett tält? en ost?); tomaterna och bladen avslöjar pizzan efter frågan.
+const streck = [
+  kontur('bit', 2.4),
+  fyll('brun', 'bit', '#D98B3A', 2.0),
+  ['kantlinje', linjer([[215, 325], [400, 245], [600, 212], [800, 245], [985, 325]]), '#A8652A', 12, 0.8],
+  kontur('ost', 1.8, '#D8482C', 16),
+  fyll('gul', 'ost', '#F9D25A', 2.2),
+  ...[1, 2, 3].flatMap(n => [kontur('tomat' + n, 0.6, '#B92F1E', 11), fyll('rod' + n, 'tomat' + n, '#E24A33', 0.7)]),
+  ...[1, 2, 3, 4].flatMap(n => [kontur('blad' + n, 0.4, '#3F6E2C', 9), fyll('gron' + n, 'blad' + n, '#5B9440', 0.4)]),
+];
+await visa({
+  rost: 1, svar: 'En pizza!', saga: 'Pizzan har ost.',
+  lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'tomat1', bild, mjuk: true,
+  liv: { typ: 'skuttaut', hopp: 5, studs: 50, sek: 3.2 },
+  streck,
+}, B);
+</script>

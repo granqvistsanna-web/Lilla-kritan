@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – lök</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../teckning.js';
+import bilder from '../bilder/mat-d/konturer.js';
+import { mjuk } from '../bilder/mat-d/hjalp.js';
+import { visa } from '../bilder/nya-2026-12-02/bild.js';
+const B = bilder.lok, { R, F, bild, kontur, fyll } = forbered('lok', 640, bilder);
+const linjer = (...l) => R.pa(l.map(p => mjuk(...p)).join(' '));   // flera mjuka linjer i bildens px
+// En brun droppe först (ett päron? en kula?); linjerna och rötterna avslöjar löken efter frågan.
+const streck = [
+  kontur('kropp', 2.4),
+  fyll('brun', 'kropp', '#DE9B45', 3.2),
+  ['linjer', linjer([[570, 235], [400, 350], [270, 520], [265, 780], [370, 960], [570, 1055]], [[592, 240], [465, 480], [435, 760], [480, 940], [590, 1060]],
+    [[625, 240], [720, 440], [755, 740], [710, 930], [615, 1060]], [[660, 235], [830, 350], [930, 520], [935, 780], [830, 960], [635, 1055]]), '#A8652A', 11, 2.2],
+  ['rotter', linjer([[522, 1078], [480, 1108]], [[550, 1084], [528, 1122]], [[580, 1088], [568, 1135]], [[622, 1088], [634, 1128]], [[652, 1084], [676, 1122]], [[682, 1078], [716, 1104]]), '#C9AE78', 12, 1.0],
+];
+await visa({
+  rost: 2, svar: 'En lök!', saga: 'Löken har många lager.',
+  lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'linjer', bild, mjuk: true,
+  liv: { typ: 'skuttaut', hopp: 5, studs: 50, sek: 3.2 },
+  streck,
+}, B);
+</script>

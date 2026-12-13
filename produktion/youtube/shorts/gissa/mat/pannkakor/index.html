@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen – pannkakor</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { forbered } from '../../frukt-och-gronsaker/teckning.js';
+import bilder from '../../frukt-och-gronsaker/bilder/mat-d/konturer.js';
+import { mjuk } from '../../frukt-och-gronsaker/bilder/mat-d/hjalp.js';
+import { visa } from '../../frukt-och-gronsaker/bilder/nya-2026-12-02/bild.js';
+const B = bilder.pannkakor, { R, F, bild, kontur, fyll } = forbered('pannkakor', 560, bilder);
+const linjer = (...l) => R.pa(l.map(p => mjuk(...p)).join(' '));   // flera mjuka linjer i bildens px
+// En blå tallrik och något gulbrunt i lager först (en tårta? ett torn?); den röda sylten avslöjar pannkakorna efter frågan.
+const streck = [
+  kontur('tallrik', 2.0, '#4F7FA8', 13),
+  fyll('bla', 'tallrik', '#B5D3E2', 2.2),
+  kontur('hog', 2.2),
+  fyll('gulbrun', 'hog', '#EDB865', 2.6),
+  ['lager', linjer([[212, 455], [300, 520], [600, 545], [900, 520], [990, 455]], [[210, 575], [300, 635], [600, 665], [900, 635], [992, 575]], [[212, 692], [300, 750], [600, 778], [900, 750], [992, 692]]), '#A8652A', 13, 1.8, 'hog'],
+  kontur('sylt', 1.4, '#9E1B22', 12),
+  fyll('rod', 'sylt', '#D6323A', 1.6),
+];
+await visa({
+  rost: 2, svar: 'Pannkakor!', saga: 'Pannkakorna har sylt.',
+  lat: 'mums', latText: 'Mums', fragaFore: 'sylt', bild: { x: bild.x, y: bild.y, skala: bild.skala, sving: [bild.fil, R.i1024(600, 976)] }, mjuk: true, under: ['tallrik', 'hog'],
+  liv: { typ: 'gunga', del: streck.map(s => s[0]), vridpunkt: R.P(600, 976), grad: 3, period: 1.4, sek: 3.6 },
+  streck,
+}, B);
+</script>
