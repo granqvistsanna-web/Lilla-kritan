@@ -15499,5 +15499,13 @@
   "file": "produktion/youtube/shorts/gissa/mat/spagetti/spagetti-liggande.mp4",
   "status": "granska",
   "name": "Gissa Spagetti 16:9"
+ },
+ "gissa-pannkakor": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-pannkakor-1213-1547.mp4",
+  "duration": 28.7,
+  "rendered": "2026-12-13 15:48",
+  "file": "produktion/youtube/shorts/gissa/mat/pannkakor/pannkakor-liggande.mp4",
+  "status": "granska",
+  "name": "Gissa Pannkakor 16:9"
  }
 }
