@@ -15892,9 +15892,12 @@
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/023-de-1213-1814-1.png"
    }
   ],
-  "rendered": "2026-12-13 18:14",
+  "rendered": "2026-12-13 18:14 (Förhandsvisning i låg upplösning, slutrenderingen är på gång i molnet. Mama berättar på tyska. Alla repliker är kontrollerade med taligenkänning och uttalskoll; ingen tysktalande har lyssnat än.)",
   "status": "granska",
-  "name": "023 Der Bär wäscht sich die Pfoten (tyska)"
+  "name": "023 Der Bär wäscht sich die Pfoten (tyska)",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/023-de-1213-1814.mp4",
+  "duration": 217.4,
+  "file": "avsnitt/023-bjornen-tvattar-handerna/film/avsnitt-023-de.mp4"
  },
  "061-de": {
   "stills": [
