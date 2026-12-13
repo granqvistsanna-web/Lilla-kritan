@@ -189,7 +189,7 @@ Stående Shorts (`arstider/<ord>/<ord>-staende.mp4`, engelska `-staende-en.mp4`)
 | igelkott | svenska (Lilla Kritan) | https://youtube.com/shorts/FB6CIsvYr_s | 11 nov 2026 |
 | ekorre | svenska (Lilla Kritan) | https://youtube.com/shorts/FjpWmV9kaMU | 11 nov 2026 |
 
-| snogubbe (årstider) | svenska (Lilla Kritan) | https://youtube.com/shorts/hKHsmw5bAwc | 21 dec 2026 12:00 (schemalagd 7 dec, spellista Korta klipp) |
-| glass (årstider) | svenska (Lilla Kritan) | https://youtube.com/shorts/MkwvWkvJdrk | 23 dec 2026 12:00 (schemalagd 7 dec, spellista Korta klipp) |
-| blomma (årstider) | svenska (Lilla Kritan) | https://youtube.com/shorts/l4e5wzODy3g | 25 dec 2026 12:00 (schemalagd 7 dec, spellista Korta klipp) |
-| lov (årstider) | svenska (Lilla Kritan) | https://youtube.com/shorts/maV9eOFXoMw | 26 dec 2026 12:00 (schemalagd 7 dec, spellista Korta klipp) |
+| snogubbe (årstider) | svenska (Lilla Kritan) | https://youtube.com/shorts/IEiACD4Ytec | 21 dec 2026 12:00 (nytt ljud, uppladdad 13 dec, spellista Korta klipp; den förra `hKHsmw5bAwc` är privat) |
+| glass (årstider) | svenska (Lilla Kritan) | https://youtube.com/shorts/cAYLmVTm66A | 23 dec 2026 12:00 (nytt ljud, uppladdad 13 dec, spellista Korta klipp; den förra `MkwvWkvJdrk` är privat) |
+| blomma (årstider) | svenska (Lilla Kritan) | https://youtube.com/shorts/m10iICkHsW8 | 25 dec 2026 12:00 (nytt ljud, uppladdad 13 dec, spellista Korta klipp; den förra `l4e5wzODy3g` är privat) |
+| lov (årstider) | svenska (Lilla Kritan) | https://youtube.com/shorts/y2DK8P9XJEw | 26 dec 2026 12:00 (nytt ljud, uppladdad 13 dec, spellista Korta klipp; den förra `maV9eOFXoMw` är privat) |

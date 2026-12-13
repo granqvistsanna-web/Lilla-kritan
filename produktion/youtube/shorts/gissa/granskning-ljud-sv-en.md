@@ -1,6 +1,6 @@
 # Ljudet i Gissa teckningen på svenska och engelska (2026-12-13)
 
-Samma ljudfel som i de tyska filmerna är rättade i 39 svenska och 35 engelska filmer. Bara ljudet är nytt: bild, repliker och tider är desamma. Inget är bytt på YouTube.
+Samma ljudfel som i de tyska filmerna är rättade i 39 svenska och 35 engelska filmer. Bara ljudet är nytt: bild, repliker och tider är desamma. På YouTube är bara de fyra schemalagda svenska bytta.
 
 - **Alla nivåer står på ett ställe:** [`ljudniva.json`](ljudniva.json), en rad per ljudfil, för svenska, engelska och tyska. `gissa.js` läser den i alla filmer.
 - **Sakens eget ljud** är höjt där det drunknade i musiken. Ugglan har samma hoande som i den tyska (`uggla-4`), biets surr börjar 6,2 s in i filen.
@@ -46,8 +46,8 @@ YouTube-läget är från `youtube-text.md` och `videos.json`, inte kollat på Yo
 | mus | −40,0 | −17,6 | [publik sedan 11 nov](https://youtube.com/shorts/lgdNMSaPBGU) |
 | igelkott | −28,1 | −17,5 | [publik sedan 11 nov](https://youtube.com/shorts/FB6CIsvYr_s) |
 | apple | −29,6 | −17,6 | inte uppladdad |
-| glass | −45,3 | −22,2 | [schemalagd 23 dec](https://youtube.com/shorts/MkwvWkvJdrk) |
-| lov | −35,8 | −22,7 | [schemalagd 26 dec](https://youtube.com/shorts/maV9eOFXoMw) |
+| glass | −45,3 | −22,2 | [schemalagd 23 dec, nya ljudet](https://youtube.com/shorts/cAYLmVTm66A) |
+| lov | −35,8 | −22,7 | [schemalagd 26 dec, nya ljudet](https://youtube.com/shorts/y2DK8P9XJEw) |
 | pulka | −25,4 | −20,3 | inte uppladdad |
 | sol | −68,2 | −17,6 | inte uppladdad |
 | grot | −45,3 | −22,2 | inte uppladdad som Short |
@@ -59,9 +59,9 @@ YouTube-läget är från `youtube-text.md` och `videos.json`, inte kollat på Yo
 | bil | −20,0 | −20,0 | [publik sedan 9 nov](https://youtube.com/shorts/vg0ui9T-T6I) |
 | hink | −20,4 | −20,4 | [publik sedan 19 nov](https://youtube.com/shorts/GSVQhzD_AAM) |
 | groda | −13,9 | −13,9 | [publik sedan 11 nov](https://youtube.com/shorts/cWJWSNncp9M) |
-| blomma | −15,2 | −15,2 | [schemalagd 25 dec](https://youtube.com/shorts/l4e5wzODy3g) |
+| blomma | −15,2 | −15,2 | [schemalagd 25 dec, nya ljudet](https://youtube.com/shorts/m10iICkHsW8) |
 | fagel | −13,0 | −13,0 | inte uppladdad |
-| snogubbe | −19,0 | −19,0 | [schemalagd 21 dec](https://youtube.com/shorts/hKHsmw5bAwc) |
+| snogubbe | −19,0 | −19,0 | [schemalagd 21 dec, nya ljudet](https://youtube.com/shorts/IEiACD4Ytec) |
 
 ### Engelska
 
@@ -105,7 +105,7 @@ YouTube-läget är från `youtube-text.md` och `videos.json`, inte kollat på Yo
 
 ## Kvar att bestämma
 
-- **Byta på YouTube:** en uppladdad film kan inte få nytt ljud, den måste laddas upp på nytt och förlorar visningarna. De fyra schemalagda (snögubben, glassen, blomman, löven) går att byta före 21 december.
+- **Byta på YouTube:** en uppladdad film kan inte få nytt ljud, den måste laddas upp på nytt och förlorar visningarna. **De fyra schemalagda svenska (snögubben, glassen, blomman, löven) är bytta 13 december** med samma texter och tider, och de gamla är privata.
 - **016 Blinka lilla stjärna** använder den gamla uggla-filen på två ställen och har alltså en nästan stum uggla. 071 spelar inget ugglehoande i scenkoden. `uggla-1` till `uggla-3` är orörda.
 - De liggande filmerna och de publicerade mixarna har kvar de gamla ljuden. De får de nya nivåerna nästa gång de renderas.
 - **Nya ord** behöver en rad i `ljudniva.json` för `svar` och `saga`: rösten ska ligga lika starkt som frågan.
