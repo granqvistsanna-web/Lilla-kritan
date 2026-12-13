@@ -467,7 +467,8 @@ addEventListener("scroll", () => { $("#tabmenu").open = false; }, { passive: tru
 function render() {
   const isList = LISTS.includes(view);
   const nf = fresh().length, nw = waiting().length, nt = openItems().filter(i => !isShort(i.ep)).length;
-  $("#nGranska").textContent = nf || nw || ""; $("#nGranska").className = "cnt" + (nf ? " hot" : "");
+  const sh = shortsToReview();
+  $("#nGranska").textContent = nf + nw + sh.length || ""; $("#nGranska").className = "cnt" + (nf || sh.some(e => isNew(e.id)) ? " hot" : "");
   $("#nTodo").textContent = nt || "";
   $("#nPub").textContent = ready().length || "";
   $("#nJul").textContent = julDone() + "/24";
@@ -507,13 +508,21 @@ function card(e) {
     <div class="cmeta"><span class="num">${/^B-|-bg$/.test(e.id) ? "" : esc(e.id)}</span><span class="name">${esc(shortName(e.id))}</span>
     <span class="when${nu ? " new" : ""}">${statusOf(e.id) === "klar" && v.approved ? "godkänd " + esc(when(new Date(v.approved))) : d ? "renderad " + esc(when(d)) : ""}</span></div></button>`;
 }
+// Allt som väntar på Sanna ligger här, även shorts (Sanna 2026-12-13: hon hittade dem inte under Engelska, Tyska och Alla videor)
+const shortsToReview = () => ALL.filter(e => isShort(e.id) && statusOf(e.id) === "granska" && hasMedia(e.id)).sort(byNewest);
+const isEnShort = id => /-en$/.test(id);
+const isDeShort = id => /-de$/.test(id);
+const isJulShort = id => !isEnShort(id) && (/^JP-/.test(id) || /^Jul/.test(nameOf(id)));
+const SHORT_GROUPS = [["Shorts på svenska", id => !isEnShort(id) && !isDeShort(id) && !isJulShort(id)], ["Shorts på engelska", isEnShort], ["Shorts på tyska", isDeShort], ["Julens shorts", isJulShort]];
 function renderGranska() {
-  const f = fresh(), w = waiting();
-  $("#granskaLead").textContent = !loaded ? "Laddar…" : f.length ? `${f.length} ${f.length === 1 ? "ny rendering" : "nya renderingar"} sedan du tittade senast.` : "Inga nya renderingar. Allt nytt har du sett.";
-  const groups = ORDER.map(t => [t, w.filter(e => typeOf(e.id) === t)]).filter(g => g[1].length);
-  put($("#granskaBody"), (f.length ? `<h2 class="sec">Nya renderingar <span class="cnt hot">${f.length}</span></h2><div class="cards">${f.map(card).join("")}</div>` : "")
-    + groups.map(([t, eps]) => `<h2 class="sec">${f.length ? "Väntar också · " : ""}${TYPES.find(x => x[0] === t)[1]} <span class="cnt">${eps.length}</span></h2><div class="cards">${eps.map(card).join("")}</div>`).join(""));
+  const f = fresh(), w = waiting(), sh = shortsToReview(), nya = f.length + sh.filter(e => isNew(e.id)).length;
+  $("#granskaLead").textContent = !loaded ? "Laddar…" : `${f.length + w.length} filmer och ${sh.length} shorts väntar på dig. ${nya ? `${nya} är nya sedan du tittade senast.` : "Allt nytt har du sett."}`;
+  const groups = [["Nya filmer", f], ...ORDER.map(t => [(f.length ? "Väntar också: " : "") + TYPES.find(x => x[0] === t)[1], w.filter(e => typeOf(e.id) === t)]),
+    ...SHORT_GROUPS.map(([n, ok]) => [n, sh.filter(e => ok(e.id))])].filter(g => g[1].length);
+  put($("#granskaBody"), (groups.length > 1 ? `<div class="filters">${groups.map(([n, eps], i) => `<button class="chip" type="button" data-jump="g-${i}">${n} <span class="cnt">${eps.length}</span></button>`).join("")}</div>` : "")
+    + groups.map(([n, eps], i) => `<h2 class="sec" id="g-${i}" style="scroll-margin-top:108px">${n} <span class="cnt${eps === f ? " hot" : ""}">${eps.length}</span></h2><div class="cards">${eps.map(card).join("")}</div>`).join(""));
 }
+$("#granskaBody").addEventListener("click", e => { const b = e.target.closest("[data-jump]"); if (b) document.getElementById(b.dataset.jump).scrollIntoView({ behavior: "smooth" }); });
 function itemRow(i, withDel) {
   const v = V(i.ep), d = rDate(i.render);
   const old = i.render && v.rendered && i.render !== v.rendered ? `<span class="old">om renderingen ${esc(when(d) || i.render)}</span>` : "";
@@ -649,11 +658,8 @@ function renderTy() {
       <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join(""));
   put($("#tyShorts"), shortsHtml(shortsAll(isDeShort)));
 }
-// Shorts hålls borta från avsnittsvyerna. Julens shorts (JP-*, Jultittut) visas under Julkalendern, de engelska (*-en) under Engelska, de tyska (*-de) under Tyska,
+// Shorts som väntar på granskning ligger i Att granska. Övriga hålls borta från avsnittsvyerna. Julens shorts (JP-*, Jultittut) visas under Julkalendern, de engelska (*-en) under Engelska, de tyska (*-de) under Tyska,
 // resten under filtret Shorts i Alla videor. Parkerade (arkiv) shorts visas inte.
-const isEnShort = id => /-en$/.test(id);
-const isDeShort = id => /-de$/.test(id);
-const isJulShort = id => !isEnShort(id) && (/^JP-/.test(id) || /^Jul/.test(nameOf(id)));
 const shortsAll = f => ALL.filter(e => isShort(e.id) && f(e.id) && statusOf(e.id) !== "arkiv");
 const shortsWaiting = f => shortsAll(f).filter(e => statusOf(e.id) === "granska" && hasMedia(e.id)).length;
 function shortsHtml(sh) {
