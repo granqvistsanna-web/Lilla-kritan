@@ -1,5 +1,5 @@
 {
- "at": 1797186840,
+ "at": 1797187014,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -152,6 +152,11 @@
    "start": 1797186821,
    "slut": 1797186832,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/068-musen-och-moroten-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797187014
   }
  ]
 }
