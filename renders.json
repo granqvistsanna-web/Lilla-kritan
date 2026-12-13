@@ -1,5 +1,5 @@
 {
- "at": 1797194256,
+ "at": 1797194647,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -126,6 +126,11 @@
    "start": 1797194243,
    "slut": 1797194256,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
+   "vad": "förhandsvisning",
+   "koad": 1797194647
   }
  ]
 }
