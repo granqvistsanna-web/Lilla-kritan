@@ -15091,5 +15091,13 @@
   "file": "produktion/youtube/shorts/gissa/bondgarden/anka/anka-staende-de.mp4",
   "status": "granska",
   "name": "Rate mal: Eine Ente (tyska)"
+ },
+ "gissa-far-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-far-de-1213-1309.mp4",
+  "duration": 24.3,
+  "rendered": "2026-12-13 13:09",
+  "file": "produktion/youtube/shorts/gissa/bondgarden/far/far-staende-de.mp4",
+  "status": "granska",
+  "name": "Rate mal: Ein Schaf (tyska)"
  }
 }
