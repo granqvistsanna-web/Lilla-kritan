@@ -15671,5 +15671,13 @@
   "file": "produktion/youtube/shorts/gissa/lekplatsen/gungbrada/gungbrada-staende.mp4",
   "status": "granska",
   "name": "Gissa teckningen: gungbrada"
+ },
+ "gissa-rutschkana": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-rutschkana-1213-1625.mp4",
+  "duration": 22.3,
+  "rendered": "2026-12-13 16:25 (Nytt ljud 13/12. På YouTube: publik sedan 16 nov, med det gamla ljudet. Den här filmen är inte uppladdad.)",
+  "file": "produktion/youtube/shorts/gissa/lekplatsen/rutschkana/rutschkana-staende.mp4",
+  "status": "granska",
+  "name": "Gissa teckningen: rutschkana"
  }
 }
