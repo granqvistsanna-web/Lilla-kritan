@@ -21868,9 +21868,10 @@
   "sec": 15,
   "tags": [],
   "note": "lets highlight what things leo has there, and name them",
-  "fixed": false,
+  "fixed": true,
   "at": 1797188498122,
-  "render": "2026-12-13 17:36 (Förhandsvisning 4, låg upplösning: leopardljud 0:31, andra vattna vattna borta, fåglarna byter plats och pickar mer)"
+  "render": "2026-12-13 17:36 (Förhandsvisning 4, låg upplösning: leopardljud 0:31, andra vattna vattna borta, fåglarna byter plats och pickar mer)",
+  "fixedAt": 1797191105043
  },
  "goi2f8dlytmxm7n0mf": {
   "ep": "080",
@@ -21878,8 +21879,9 @@
   "sec": 166,
   "tags": [],
   "note": "make birds a bit smaller",
-  "fixed": false,
+  "fixed": true,
   "at": 1797188514279,
-  "render": "2026-12-13 17:36 (Förhandsvisning 4, låg upplösning: leopardljud 0:31, andra vattna vattna borta, fåglarna byter plats och pickar mer)"
+  "render": "2026-12-13 17:36 (Förhandsvisning 4, låg upplösning: leopardljud 0:31, andra vattna vattna borta, fåglarna byter plats och pickar mer)",
+  "fixedAt": 1797191105043
  }
 }
