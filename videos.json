@@ -15051,5 +15051,13 @@
   "file": "avsnitt/065-varen-i-boken/film/avsnitt-065-de.mp4",
   "status": "granska",
   "name": "065 Frühling im Buch (tyska)"
+ },
+ "gissa-blomma-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-blomma-de-1213-1309.mp4",
+  "duration": 26.9,
+  "rendered": "2026-12-13 13:09",
+  "file": "produktion/youtube/shorts/gissa/arstider/blomma/blomma-staende-de.mp4",
+  "status": "granska",
+  "name": "Rate mal: Eine Blume (tyska)"
  }
 }
