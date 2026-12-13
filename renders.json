@@ -1,5 +1,5 @@
 {
- "at": 1797181466,
+ "at": 1797181467,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -126,7 +126,8 @@
   {
    "text": "produktion/youtube/shorts/gissa/arstider/fagel/fagel-staende.mp4",
    "vad": "förhandsvideo",
-   "koad": 1797180910
+   "koad": 1797180910,
+   "start": 1797181466
   },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
