@@ -15315,5 +15315,13 @@
   "file": "produktion/youtube/shorts/gissa/skogen/mus/mus-staende-de.mp4",
   "status": "granska",
   "name": "Rate mal: Eine Maus (tyska)"
+ },
+ "gissa-uggla-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-uggla-de-1213-1314.mp4",
+  "duration": 24.1,
+  "rendered": "2026-12-13 13:14",
+  "file": "produktion/youtube/shorts/gissa/skogen/uggla/uggla-staende-de.mp4",
+  "status": "granska",
+  "name": "Rate mal: Eine Eule (tyska)"
  }
 }
