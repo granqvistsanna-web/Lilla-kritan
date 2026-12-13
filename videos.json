@@ -15307,5 +15307,13 @@
   "file": "produktion/youtube/shorts/gissa/skogen/igelkott/igelkott-staende-de.mp4",
   "status": "granska",
   "name": "Rate mal: Ein Igel (tyska)"
+ },
+ "gissa-mus-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-mus-de-1213-1314.mp4",
+  "duration": 21.9,
+  "rendered": "2026-12-13 13:14",
+  "file": "produktion/youtube/shorts/gissa/skogen/mus/mus-staende-de.mp4",
+  "status": "granska",
+  "name": "Rate mal: Eine Maus (tyska)"
  }
 }
