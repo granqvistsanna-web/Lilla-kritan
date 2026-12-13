@@ -15337,5 +15337,13 @@
   "file": "produktion/youtube/shorts/gissa/skogen/uggla/uggla-staende-de.mp4",
   "status": "granska",
   "name": "Rate mal: Eine Eule (tyska)"
+ },
+ "080": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/080-1213-1412.mp4",
+  "duration": 253.1,
+  "rendered": "2026-12-13 14:12 (Förhandsvisning 1, låg upplösning i rörelsen)",
+  "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/forhandsvisning-080-6b.mp4",
+  "status": "granska",
+  "name": "080 Leoparden odlar morötter i boken"
  }
 }
