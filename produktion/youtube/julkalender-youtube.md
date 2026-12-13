@@ -248,7 +248,7 @@ Idag öppnar vi lucka elva! Hunden och nyckelpigan bäddar en filt på kullen oc
 
 Sjung med, blinka med ögonen och leta efter stjärnan bakom molnet.
 
-Hela sången finns också här: https://youtu.be/lYuuZQYO4WY
+Hela sången finns också här: https://youtu.be/JC6coV6B3O0
 
 Lilla Kritans julkalender: en ny lucka varje morgon från 1 december till julafton. Bakom luckan väntar en liten berättelse, en lek eller en sång för de minsta, ungefär 1–4 år.
 

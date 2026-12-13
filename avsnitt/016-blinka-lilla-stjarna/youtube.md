@@ -1,8 +1,8 @@
 # YouTube – Avsnitt 016 Blinka lilla stjärna
 
-**Live 13 nov 2026: https://youtu.be/lYuuZQYO4WY** (spellistor: lilla kritan – alla avsnitt, Barnsånger för de minsta).
+**Live 13 dec 2026: https://youtu.be/JC6coV6B3O0** (spellistor: lilla kritan – alla avsnitt, Barnsånger för de minsta). Ersätter https://youtu.be/lYuuZQYO4WY (live 13 nov–13 dec, 249 visningar, nu privat).
 
-**Filmen i repot är nyare än den på YouTube:** 13 dec 2026 fick den ett uggleho som hörs, vid 0:21 och 2:24 (förut nästan tyst). Bilden är renderad om 27 nov. Inte uppladdad.
+Ny i den här versionen: ett uggleho som hörs, vid 0:21 och 2:24 (förut nästan tyst), och bilden som renderades om 27 nov. Länken är bytt i de fyra Blinka-shortsen och i lucka 11.
 
 Kanal: **lilla kritan**. Fil: `film/avsnitt-016-grovklipp.mp4` (2:39, ihopsatt 13 nov efter feedbackrundan "016 klar"; trots namnet är det den färdiga filmen). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman, stjärngul, "3 min"; hjälten är filmens bild 0:34, beskuren: stjärnan ler med glimtar på natthimlen, utan text `thumbnail/miniatyr-utan-text.png`). Ställ in **Ja, det är gjort för barn**.
 

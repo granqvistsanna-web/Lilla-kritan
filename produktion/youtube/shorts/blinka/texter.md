@@ -18,7 +18,7 @@ Blinka lilla stjärna där ⭐ | Blinka lilla stjärna | lilla kritan #shorts
 ```
 Hunden och nyckelpigan ligger på filten och sjunger till stjärnan på natthimlen. Blinka med ögonen och peka upp på stjärnan!
 
-Hela sången: https://youtu.be/lYuuZQYO4WY
+Hela sången: https://youtu.be/JC6coV6B3O0
 
 #shorts #barnsång #barnvisor #lillakritan
 ```
@@ -31,7 +31,7 @@ Var är stjärnan? ☁️⭐ | Blinka lilla stjärna | lilla kritan #shorts
 ```
 Ett moln glider förbi, och stjärnan försvinner. Vänta lite … där är den!
 
-Hela sången: https://youtu.be/lYuuZQYO4WY
+Hela sången: https://youtu.be/JC6coV6B3O0
 
 #shorts #barnsång #barnvisor #lillakritan
 ```
@@ -44,7 +44,7 @@ Blinka igen – nu är det dags att sova 🌙 | Blinka lilla stjärna | lilla kr
 ```
 De blinkar åt stjärnan en gång till, och stjärnan blinkar tillbaka. Sedan gäspar de och somnar, en i taget.
 
-Hela sången: https://youtu.be/lYuuZQYO4WY
+Hela sången: https://youtu.be/JC6coV6B3O0
 
 #shorts #barnsång #barnvisor #lillakritan
 ```
@@ -57,7 +57,7 @@ Stjärnorna dansar ✨ | Blinka lilla stjärna | lilla kritan #shorts
 ```
 Alla sover, och stjärnorna dansar på natthimlen. Godnatt, lilla stjärna!
 
-Hela sången: https://youtu.be/lYuuZQYO4WY
+Hela sången: https://youtu.be/JC6coV6B3O0
 
 #shorts #barnsång #barnvisor #lillakritan
 ```
