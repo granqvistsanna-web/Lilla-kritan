@@ -1,5 +1,5 @@
 {
- "at": 1797202059,
+ "at": 1797202063,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -122,7 +122,8 @@
   {
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
    "vad": "kort bit",
-   "koad": 1797201069
+   "koad": 1797201069,
+   "start": 1797202063
   },
   {
    "text": "avsnitt/083-taget-gar/thumbnail/hjalte.mjs",
