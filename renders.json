@@ -1,14 +1,6 @@
 {
- "at": 1797203053,
+ "at": 1797203090,
  "jobb": [
-  {
-   "text": "avsnitt/083-taget-gar/scener/spar",
-   "vad": "kontroll",
-   "koad": 1797200978,
-   "start": 1797200978,
-   "slut": 1797202053,
-   "kod": 0
-  },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "förhandsvisning",
@@ -53,7 +45,9 @@
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "kontroll",
    "koad": 1797202066,
-   "start": 1797202097
+   "start": 1797202097,
+   "slut": 1797203090,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/mat/hamburgare",
