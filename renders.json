@@ -1,5 +1,5 @@
 {
- "at": 1797187751,
+ "at": 1797187789,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -80,14 +80,6 @@
    "start": 1797187713
   },
   {
-   "text": "avsnitt/068-musen-och-moroten-i-boken",
-   "vad": "render",
-   "koad": 1797185068,
-   "start": 1797185114,
-   "slut": 1797185558,
-   "kod": 0
-  },
-  {
    "text": "produktion/youtube/pussel/pussel-mix-9.mp4",
    "vad": "render",
    "koad": 1797185571,
@@ -151,7 +143,9 @@
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
    "vad": "render",
    "koad": 1797187314,
-   "start": 1797187750
+   "start": 1797187750,
+   "slut": 1797187789,
+   "kod": 0
   },
   {
    "text": "r5.sh --de",
