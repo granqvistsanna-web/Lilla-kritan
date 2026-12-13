@@ -1,5 +1,5 @@
 {
- "at": 1797180917,
+ "at": 1797180932,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -36,14 +36,6 @@
    "koad": 1797177965,
    "start": 1797179396,
    "slut": 1797180415,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
-   "vad": "förhandsvisning",
-   "koad": 1797178133,
-   "start": 1797178660,
-   "slut": 1797179488,
    "kod": 0
   },
   {
@@ -161,7 +153,9 @@
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "förhandsvisning",
    "koad": 1797180916,
-   "start": 1797180916
+   "start": 1797180916,
+   "slut": 1797180932,
+   "kod": 0
   }
  ]
 }
