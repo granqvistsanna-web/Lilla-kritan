@@ -1,5 +1,5 @@
 {
- "at": 1797193959,
+ "at": 1797193981,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa",
@@ -126,6 +126,11 @@
    "vad": "förhandsvisning",
    "koad": 1797193957,
    "start": 1797193957
+  },
+  {
+   "text": "avsnitt/082-traktorn-kor-i-boken/thumbnail/hjalte.mjs",
+   "vad": "render",
+   "koad": 1797193981
   }
  ]
 }
