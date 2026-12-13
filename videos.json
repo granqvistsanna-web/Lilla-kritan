@@ -15535,5 +15535,13 @@
   "file": "produktion/youtube/shorts/gissa/bondgarden/ko/ko-staende.mp4",
   "status": "granska",
   "name": "Gissa teckningen: ko"
+ },
+ "gissa-hona": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-hona-1213-1623.mp4",
+  "duration": 25.8,
+  "rendered": "2026-12-13 16:23 (Nytt ljud 13/12. På YouTube: publik sedan 20 nov, med det gamla ljudet. Den här filmen är inte uppladdad.)",
+  "file": "produktion/youtube/shorts/gissa/bondgarden/hona/hona-staende.mp4",
+  "status": "granska",
+  "name": "Gissa teckningen: hona"
  }
 }
