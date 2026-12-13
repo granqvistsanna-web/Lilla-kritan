@@ -15467,5 +15467,13 @@
   "file": "avsnitt/052-zebran-klar-pa-sig/film/avsnitt-052-de.mp4",
   "status": "granska",
   "name": "Das Zebra zieht sich an (tyska)"
+ },
+ "054-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/054-de-1213-1545.mp4",
+  "duration": 273.0,
+  "rendered": "2026-12-13 15:46 (Snabb förhandsvisning (låg upplösning): hela filmen på tyska med Mama, tyskt intro (Kleine Tiergeschichten!) och djurens Hallo och Tschüss.)",
+  "file": "avsnitt/054-lammet-badar/film/avsnitt-054-de.mp4",
+  "status": "granska",
+  "name": "Das Lamm badet (tyska)"
  }
 }
