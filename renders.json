@@ -1,14 +1,6 @@
 {
- "at": 1797203019,
+ "at": 1797203024,
  "jobb": [
-  {
-   "text": "avsnitt/083-taget-gar/scener/spar",
-   "vad": "förhandsvisning",
-   "koad": 1797200965,
-   "start": 1797200965,
-   "slut": 1797200977,
-   "kod": 0
-  },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "kontroll",
@@ -96,7 +88,9 @@
    "text": "avsnitt/083-taget-gar/thumbnail/hjalte.mjs",
    "vad": "render",
    "koad": 1797202627,
-   "start": 1797203018
+   "start": 1797203018,
+   "slut": 1797203024,
+   "kod": 0
   },
   {
    "text": "avsnitt/064-vintern-i-boken/film/satt-ihop.sh",
