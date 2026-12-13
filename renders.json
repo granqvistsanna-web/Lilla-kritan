@@ -1,5 +1,5 @@
 {
- "at": 1797188691,
+ "at": 1797188709,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
@@ -24,7 +24,9 @@
    "text": "produktion/youtube/shorts/gissa/.tmp/ton-",
    "vad": "render",
    "koad": 1797187037,
-   "start": 1797188691
+   "start": 1797188691,
+   "slut": 1797188708,
+   "kod": 0
   },
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069.mp4",
@@ -37,14 +39,6 @@
    "koad": 1797187390,
    "start": 1797188128,
    "slut": 1797188689,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/arstider/pulka",
-   "vad": "render",
-   "koad": 1797187789,
-   "start": 1797187789,
-   "slut": 1797187828,
    "kod": 0
   },
   {
