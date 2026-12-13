@@ -1,5 +1,5 @@
 {
- "at": 1797203875,
+ "at": 1797203991,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa --de",
@@ -15,14 +15,6 @@
    "koad": 1797202066,
    "start": 1797202097,
    "slut": 1797203090,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/mat/hamburgare",
-   "vad": "render",
-   "koad": 1797202067,
-   "start": 1797202611,
-   "slut": 1797202669,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/064-vintern-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797203873,
-   "start": 1797203873
+   "start": 1797203873,
+   "slut": 1797203990,
+   "kod": 0
   }
  ]
 }
