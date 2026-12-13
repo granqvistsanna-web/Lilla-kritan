@@ -1,5 +1,5 @@
 {
- "at": 1797202884,
+ "at": 1797202890,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -113,7 +113,8 @@
   {
    "text": "avsnitt/064-vintern-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797202634
+   "koad": 1797202634,
+   "start": 1797202890
   },
   {
    "text": "produktion/youtube/shorts/gissa/mat/pizza",
