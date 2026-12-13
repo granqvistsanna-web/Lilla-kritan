@@ -21545,9 +21545,10 @@
   "sec": 31,
   "tags": [],
   "note": "add nice leo sound effect",
-  "fixed": false,
+  "fixed": true,
   "at": 1797176872038,
-  "render": "2026-12-13 16:31 (Förhandsvisning 3, bara ljudet ändrat: syrsorna tonas ut vid soluppgången, tystare bakgrund på morgonen)"
+  "render": "2026-12-13 16:31 (Förhandsvisning 3, bara ljudet ändrat: syrsorna tonas ut vid soluppgången, tystare bakgrund på morgonen)",
+  "fixedAt": 1797179796236
  },
  "uw1jtfeg6smxm0q1e5": {
   "ep": "080",
@@ -21555,9 +21556,10 @@
   "sec": 51,
   "tags": [],
   "note": "remove vattna vattna",
-  "fixed": false,
+  "fixed": true,
   "at": 1797176897933,
-  "render": "2026-12-13 16:31 (Förhandsvisning 3, bara ljudet ändrat: syrsorna tonas ut vid soluppgången, tystare bakgrund på morgonen)"
+  "render": "2026-12-13 16:31 (Förhandsvisning 3, bara ljudet ändrat: syrsorna tonas ut vid soluppgången, tystare bakgrund på morgonen)",
+  "fixedAt": 1797179796236
  },
  "7gbzbch3s6mxm0ri1a": {
   "ep": "080",
@@ -21565,9 +21567,10 @@
   "sec": 169,
   "tags": [],
   "note": "add some more motion to birds chaing position and pckicng",
-  "fixed": false,
+  "fixed": true,
   "at": 1797176966158,
-  "render": "2026-12-13 16:31 (Förhandsvisning 3, bara ljudet ändrat: syrsorna tonas ut vid soluppgången, tystare bakgrund på morgonen)"
+  "render": "2026-12-13 16:31 (Förhandsvisning 3, bara ljudet ändrat: syrsorna tonas ut vid soluppgången, tystare bakgrund på morgonen)",
+  "fixedAt": 1797179796236
  },
  "wtcbu4yvk9mxm0rt5m": {
   "ep": "080",
@@ -21575,8 +21578,9 @@
   "sec": 241,
   "tags": [],
   "note": "slight more motion to birds",
-  "fixed": false,
+  "fixed": true,
   "at": 1797176980570,
-  "render": "2026-12-13 16:31 (Förhandsvisning 3, bara ljudet ändrat: syrsorna tonas ut vid soluppgången, tystare bakgrund på morgonen)"
+  "render": "2026-12-13 16:31 (Förhandsvisning 3, bara ljudet ändrat: syrsorna tonas ut vid soluppgången, tystare bakgrund på morgonen)",
+  "fixedAt": 1797179796236
  }
 }
