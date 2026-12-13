@@ -1,5 +1,5 @@
 {
- "at": 1797203796,
+ "at": 1797203804,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/thumbnail/hjalte.mjs",
@@ -39,14 +39,6 @@
    "koad": 1797202259,
    "start": 1797203026,
    "slut": 1797203375,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/064-vintern-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1797202565,
-   "start": 1797202565,
-   "slut": 1797202599,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797203043,
-   "start": 1797203509
+   "start": 1797203509,
+   "slut": 1797203803,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa --de",
