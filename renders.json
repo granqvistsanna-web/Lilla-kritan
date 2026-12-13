@@ -1,5 +1,5 @@
 {
- "at": 1797199475,
+ "at": 1797199601,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797193957,
    "start": 1797193957,
    "slut": 1797194691,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
-   "vad": "förhandsvisning",
-   "koad": 1797194664,
-   "start": 1797194664,
-   "slut": 1797194672,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797199472,
-   "start": 1797199472
+   "start": 1797199472,
+   "slut": 1797199601,
+   "kod": 0
   }
  ]
 }
