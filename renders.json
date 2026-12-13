@@ -1,5 +1,5 @@
 {
- "at": 1797186736,
+ "at": 1797186740,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -97,7 +97,8 @@
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh --en",
    "vad": "sätter ihop",
-   "koad": 1797182694
+   "koad": 1797182694,
+   "start": 1797186739
   },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener",
