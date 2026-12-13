@@ -1,14 +1,6 @@
 {
- "at": 1797202827,
+ "at": 1797202884,
  "jobb": [
-  {
-   "text": "avsnitt/083-taget-gar/scener/spar",
-   "vad": "kort bit",
-   "koad": 1797200256,
-   "start": 1797200256,
-   "slut": 1797200346,
-   "kod": 0
-  },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "förhandsvisning",
@@ -151,7 +143,9 @@
    "text": "produktion/youtube/shorts/gissa/mat/spagetti",
    "vad": "render",
    "koad": 1797202825,
-   "start": 1797202825
+   "start": 1797202825,
+   "slut": 1797202883,
+   "kod": 0
   }
  ]
 }
