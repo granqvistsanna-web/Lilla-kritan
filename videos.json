@@ -14404,7 +14404,7 @@
   "duration": 419.2,
   "rendered": "2026-12-12 23:48 (siffermärkena bara när hon räknar (2:43))",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/avsnitt-075-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "075 The Leopard Feeds the Farm Animals (English)",
   "manus": [
    [
@@ -14789,7 +14789,9 @@
    ]
   ],
   "manusAt": "2026-12-12 17:15",
-  "approved": 1797171406716
+  "approved": 1797171406716,
+  "publish": "2027-01-07 17:00",
+  "youtube": "https://youtu.be/cj3lYndl1G8"
  },
  "077-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/077-en-1213-0855.mp4",
