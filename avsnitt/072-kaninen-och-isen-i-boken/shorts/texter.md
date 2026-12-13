@@ -16,7 +16,7 @@ Hur ska man leka på isen? ⛸️🐰 | Kaninen och isen i boken | lilla kritan
 ```
 Isen är hård och hal, så kritan ritar skridskor. En skridsko … två skridskor, och nu åker kaninen!
 
-Hela avsnittet: https://youtu.be/Y618_g1KFpU
+Hela avsnittet: https://youtu.be/ZNXzG24pd5o
 
 #shorts #lillakritan
 ```
@@ -29,7 +29,7 @@ Oj, oj, det går fort! ⛸️❄️ | Kaninen och isen i boken | lilla kritan
 ```
 Kaninen åker skridskor rakt in i snön och får snö på öronen. Sakta, sakta … glid, glid, stopp!
 
-Hela avsnittet: https://youtu.be/Y618_g1KFpU
+Hela avsnittet: https://youtu.be/ZNXzG24pd5o
 
 #shorts #lillakritan
 ```
@@ -42,7 +42,7 @@ Små skridskor till fågeln ⛸️🐦 | Kaninen och isen i boken | lilla kritan
 ```
 Fågeln vill också åka skridskor, så kritan ritar små, små skridskor. Nu är de två som åker på isen!
 
-Hela avsnittet: https://youtu.be/Y618_g1KFpU
+Hela avsnittet: https://youtu.be/ZNXzG24pd5o
 
 #shorts #lillakritan
 ```
