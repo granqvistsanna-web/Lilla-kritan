@@ -1,5 +1,5 @@
 {
- "at": 1797189016,
+ "at": 1797189049,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
@@ -45,14 +45,6 @@
    "koad": 1797187390,
    "start": 1797188128,
    "slut": 1797188689,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/arstider/sol --en",
-   "vad": "render",
-   "koad": 1797187950,
-   "start": 1797187950,
-   "slut": 1797187997,
    "kod": 0
   },
   {
@@ -141,7 +133,9 @@
    "text": "produktion/youtube/shorts/gissa/arstider/lov",
    "vad": "render",
    "koad": 1797188759,
-   "start": 1797189015
+   "start": 1797189015,
+   "slut": 1797189049,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
