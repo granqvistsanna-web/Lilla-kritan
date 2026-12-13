@@ -21657,9 +21657,10 @@
   "sec": 12,
   "tags": [],
   "note": "boring remove this test vid",
-  "fixed": false,
+  "fixed": true,
   "at": 1797171949235,
-  "render": "2026-12-05 12:49 (Shanny, nya texter 4/12)"
+  "render": "2026-12-05 12:49 (Shanny, nya texter 4/12)",
+  "fixedAt": 1797184908252
  },
  "5lghvdyap7mxm0t2li": {
   "ep": "MIX-9",
