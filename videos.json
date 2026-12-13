@@ -15066,12 +15066,14 @@
    }
   ],
   "rendered": "2026-12-13 18:46 (Slutrendering i full kvalitet: runda skålar och fix 5, mindre blå skål, den grå kattungen hoppar inte)",
-  "status": "granska",
+  "status": "live",
   "name": "077 Wir melken die Kuh (DE)",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/077-de-1213-1845.mp4",
   "duration": 285.8,
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/avsnitt-077-de.mp4",
-  "approved": 1797111719831
+  "approved": 1797111719831,
+  "publish": "2026-12-13 18:51",
+  "youtube": "https://youtu.be/33viLaITRjw"
  },
  "064-de": {
   "duration": 338.1,
