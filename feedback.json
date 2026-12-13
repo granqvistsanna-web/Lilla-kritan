@@ -21286,5 +21286,25 @@
   "at": 1797105079674,
   "render": "2026-12-12 17:15 (Engelsk version, Shanny (v4))",
   "fixedAt": 1797115702210
+ },
+ "ua968z1casmxlngqmp": {
+  "ep": "077",
+  "time": "3:39",
+  "sec": 219,
+  "tags": [],
+  "note": "blue bowl can be a bit smaller, and just polish",
+  "fixed": false,
+  "at": 1797154629073,
+  "render": "2026-12-13 08:55 (Slutrendering, fix 4: runda skålar, katterna dricker om, kattungarna skarpa, kon vänd mot ladan)"
+ },
+ "3668jn793omxlnhbco": {
+  "ep": "077",
+  "time": "3:25",
+  "sec": 205,
+  "tags": [],
+  "note": "abrupt cut around here where gray cat clip to other position, polish and improve flow",
+  "fixed": false,
+  "at": 1797154655928,
+  "render": "2026-12-13 08:55 (Slutrendering, fix 4: runda skålar, katterna dricker om, kattungarna skarpa, kon vänd mot ladan)"
  }
 }
