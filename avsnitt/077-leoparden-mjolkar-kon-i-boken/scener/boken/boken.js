@@ -39,7 +39,8 @@ const RAM3 = klon(RAM), LOCK3 = klon(LOCK);
 // fix 4 (Sanna 12/12, 3:57): skålarna i kod (skal3d.js), runda och plant på sidan; kattens lilla röda på uppslag 1 och 3, den stora blå på 3
 const SKAL = (o, [x, z]) => { const k = { ...skal3d(o), x, y: SIDA + 0.0006, z }; scen.add(k.m); gom(k); return k; };
 const ROD = { r: 0.056, rk: 0.064, h: 0.032, farg: '#D9534A', mork: '#C2463D', kant: '#E87A6E', inne: '#B8453C' };
-const SL1 = SKAL(ROD, SKAL_L), SL3 = SKAL(ROD, SKAL_L), SB = SKAL({ r: 0.09, rk: 0.077, h: 0.044, farg: '#73A8D8', mork: '#5E92BC', kant: '#A9CDE9', inne: '#8DB9DF', fisk: true }, SKAL_S);
+// fix 5 (Sanna 13/12, 3:39): den stora blå skålen mindre (bredden 12 %, höjden 18 %)
+const SL1 = SKAL(ROD, SKAL_L), SL3 = SKAL(ROD, SKAL_L), SB = SKAL({ r: 0.079, rk: 0.069, h: 0.036, farg: '#73A8D8', mork: '#5E92BC', kant: '#A9CDE9', inne: '#8DB9DF', fisk: true }, SKAL_S);
 SL1.m.name = SL3.m.name = 'skal-liten'; SB.m.name = 'skal-stor';
 for (const k of [...Object.values(U.SKALAR_L), ...Object.values(U.SKALAR_S)]) gom(k);
 const alla = [...U.BAK, ...Object.values(U.UPP).flat(), RAM, LOCK, RAM3, LOCK3, ...U.HINKAR, U.PALL, U.HOTUSS];
@@ -497,7 +498,8 @@ for (const [n, d] of [['ku1', 0], ['ku2', 0.15], ['ku3', 0.3]]) vag(DJ[n + '_3']
 const PUTT = [S33 + 1.9, S33 + 2.35], PUTTAD = [0.8, 0.1];
 vag(DJ.ku3_3, ...PUTT, [R33.ku3, PUTTAD], 'hopp');
 // rad 38: på sina tal (pop-ljuden), högst två vid varje skål: den grå och den svarta vid den stora, katten och den bruna vid den lilla.
-// Vid klippet till rad 38 vänder sig den grå och katten åt höger (mot sin skål)
+// fix 5 (Sanna 13/12, 3:25: den grå hoppade till en ny plats vid klippet): inget klipp och inga flyttar. Den grå smyger fram och vänder sig
+// bakom leoparden medan hon häller, katten och den bruna står kvar vid sin skål, och kameran glider från hällningen till räkningen
 const RAKNA = ['ku3', 'ku2', 'katt', 'ku1'], ORD = RR['38'].ljud.filter(([f]) => /^pop\//.test(f)).map(([, o]) => S38 + o - 0.05);
 // den bruna står bakom den lilla skålen med huvudet över den, så att den inte hamnar bakom den grå (siffrorna klumpade sig)
 // huvudet framför skålens kant (rörelseprovet): kroppen bredvid, huvudet över kanten, djuret lite framför skålen
@@ -506,12 +508,12 @@ const RAKNA = ['ku3', 'ku2', 'katt', 'ku1'], ORD = RR['38'].ljud.filter(([f]) =>
 // bakom skålen och huvudet syns nere i mjölken
 // fix 3 (3:33): enklare. Huvudet mitt över var sin halva av skålen (två per skål, från var sin sida), kroppen utåt; platsen räknas från huvudet
 // fix 4 (3:57): skålarna är runda och huvudet står inne i dem på riktigt: kroppen utanför, huvudet sträckt fram över kanten, nosen i mjölken
-const S38A = S('38a'), VANTA38 = { ku2: [0.4, 0.2], ku3: PUTTAD, katt: [R33.katt[0] - 0.05, R33.katt[1]], ku1: [R33.ku1[0] + 0.06, R33.ku1[1]] };
-const DRICK = { ku2: vidSkal('ku2', SKAL_S[0] - 0.037, SKAL_S[1] - 0.03), ku3: vidSkal('ku3', SKAL_S[0] + 0.037, SKAL_S[1] - 0.026), katt: R33.katt, ku1: R33.ku1 };
+const VANTA38 = { ku2: [0.54, 0.09], ku3: PUTTAD };
+const DRICK = { ku2: vidSkal('ku2', SKAL_S[0] - 0.033, SKAL_S[1] - 0.018), ku3: vidSkal('ku3', SKAL_S[0] + 0.033, SKAL_S[1] - 0.014), katt: R33.katt, ku1: R33.ku1 };
 // rad 41 (fix 1): den svarta kattungen kliver ett steg bakåt och fram ur skålen, så att mjölken på nosen syns ovanför kanten
 const NOS41 = [SKAL_S[0] + 0.21, SKAL_S[1] + 0.05];
-RAKNA.forEach((n, i) => { const I = DJ3N(n);   // vid klippet till rad 38a står de och väntar en bit från sin skål
-  hall(I, S38A, FLIP38[n]); vag(I, S38A, S38A + 0.001, [VANTA38[n], VANTA38[n]], 'smyg'); vag(I, ORD[i] - 0.2, ORD[i] + 0.5, [VANTA38[n], DRICK[n]]); });
+vag(DJ.ku2_3, S37 + 2.3, S37 + 3.6, [R33.ku2, VANTA38.ku2]); hall(DJ.ku2_3, S37 + 3.75, FLIP38.ku2);
+RAKNA.forEach((n, i) => { if (VANTA38[n]) vag(DJ3N(n), ORD[i] - 0.2, ORD[i] + 0.5, [VANTA38[n], DRICK[n]]); });
 vag(DJ.ku3_3, S41, S41 + 0.001, [NOS41, NOS41], 'smyg');   // fix 4: vid klippet, så att den inte går genom skålkanten
 // kon på uppslag 3: in från vänster bakom staketet (rad 42)
 const KO3 = await inst('ko3', 'ko', 3, [IN_X, -0.44], { fas: 1.1, flip: -1, syns: t => t > S42 });   // fix 4: syns först på sin rad (2:46: hon stod halv i kanten), huvudet mot ladan (4:09)
@@ -958,7 +960,7 @@ async function bildruta(t) {
   placera(RAM, 1, RAM.x, RAM.y, RAM.z, true, eS(RAM, 1)); placera(LOCK, 1, LOCK.x, LOCK.y, LOCK.z, true, eS(LOCK, 1)); if (!F.fas && LOCK.m.visible) LOCK.m.rotation.x = -luckan(t, LUCKTID1, VICK1);
   placera(RAM3, 3, RAM.x, RAM.y, RAM.z, true, eS(RAM3, 3)); placera(LOCK3, 3, LOCK.x, LOCK.y, LOCK.z, true, eS(LOCK3, 3)); if (!F.fas && LOCK3.m.visible) LOCK3.m.rotation.x = -luckan(t, LUCKTID3, VICK3);
   placera(SL1, 1, SL1.x, SL1.y, SL1.z, true, eS(SL1, 1)); placera(SL3, 3, SL3.x, SL3.y, SL3.z, true, eS(SL3, 3));
-  SL3.mjolk(t > S('38a') - 0.01 ? 0.9 : 0, ringar(SL3, ['katt', 'ku1'], t));   // fylld vid klippet efter hällningen
+  SL3.mjolk(0.9 * mjuk((t - S37 - 3) / 1.5), ringar(SL3, ['katt', 'ku1'], t));   // fylls medan leoparden står framför den (fix 5)
   placera(U.PALL, 2, PALLP[0], U.PALL.y, PALLP[1], true);
   // fix 1 (3:09): mjölken stiger medan strålen rinner (mjölkskålen tonas in över den tomma), sedan bara mjölkskålen
   const fyll = mjuk((t - H37.strale[0] - 0.25) / (H37.strale[1] - H37.strale[0]));
@@ -1038,7 +1040,7 @@ U.VY.nos = () => [v3(NOS41[0] - 0.03, 0.16, NOS41[1] + 0.45), v3(NOS41[0] - 0.03
 U.VY['hej-hink'] = () => [v3(B38[0], 0.22, B38[1] + 0.55), v3(B38[0], 0.09, B38[1]), 30];
 U.VY['hej-leo'] = () => [v3(P38[0], 0.3, P38[1] + 0.75), v3(P38[0], 0.22, P38[1]), 30];
 const KAM = kamera(cam, U.VY, { fovGlid: true, lyft: () => 0, blur: n => /nara|Nara|nos/.test(n) ? 0.008 : /halv|katt|ungar|hink|lucka|ko|skal|hej|dricka|mjolka/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
-const GLID = { '03': [0.2, 1.2], '07': [0.2, 1.6], '13': [1.0, 2.0], '28': [ING3 + 0.3, 1.6], '43': [0, 1.0], '44': [0, 1.2] };   // 28: glid in mot luckan när hon gått in (fix 1)
+const GLID = { '03': [0.2, 1.2], '07': [0.2, 1.6], '13': [1.0, 2.0], '28': [ING3 + 0.3, 1.6], '38a': [-0.8, 1.6], '43': [0, 1.0], '44': [0, 1.2] };   // 28: glid in mot luckan när hon gått in (fix 1)
 let forra = '';
 const G0 = v3(0, SIDA, 0);
 for (const r of RAD) {

@@ -12,7 +12,9 @@ export const UPPSKATTAD = false;
 // Malins repliker: [fil, längd i s, text], uppmätta med ffprobe ur röstfilerna (v4, en tagning, godkänd 2026-12-10).
 // "Tack, kritan!" (11) används på rad 11 och 36, "Sch, sch … mjölk!" (21) på rad 21 och 22, "Slurp, slurp!" (37) på rad 39 och 40
 // EN: engelska versionen (?en i sidan, EN=1 i node). Shannys längder i rostdata-en.mjs (verktyg/rostdata.mjs ur en/rost.txt), 2026-12-12
-export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+// DE: tyska (?de, DE=1): Mamas längder i rostdata-de.mjs. EN är sann även för tyska: samma pauser och nickar som engelskan
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const EN = DE || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
 const ROST_SV = [
   ['01-en-bok', 1.14, 'En bok!'],
   ['02-rod-lada', 2.06, 'Titta, en röd lada!'],
@@ -71,7 +73,7 @@ const ROST_SV = [
   // fix 2 (Sanna 10/12, 1:33): "Jaha! Kon vill äta lite först!" i stället för 50 (ljud/fix2/b, rost-4.txt)
   ['53-jaha-ata-forst', 2.80, 'Jaha! Kon vill äta lite först!'],
 ];
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
+export const ROST = DE ? (await import('./rostdata-de.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
 export const N = nr => ROST.findIndex(r => r[0].startsWith(nr + '-')) + 1;
 export const L = nr => ROST[N(nr) - 1][1];
 const M = (nr, s) => [N(nr), s];
@@ -102,7 +104,8 @@ export const ING3 = gangTid([IN_X, L3[1]], L3);
 const H28 = { mjau: ING3 + 0.6 }; H28.hor = H28.mjau + LJ['kattunge-mjau/kattunge-mjau-3'] + 0.5; H28.igen = H28.hor + L('27') + 0.6;
 // räkningen (rad 38): talens början i 36-fyra-katter (silencedetect), katterna går fram en i taget på sitt tal
 // EN: "One, two, three, four" (whisper-ord + silencedetect, 2026-12-12)
-const ORD = EN ? [0.06, 0.84, 1.58, 2.23] : [0.05, 0.63, 1.3, 1.87];
+// DE: "Eins, zwei, drei, vier" (silencedetect, 2026-12-12)
+const ORD = DE ? [0.06, 0.83, 1.69, 2.38] : EN ? [0.06, 0.84, 1.58, 2.23] : [0.05, 0.63, 1.3, 1.87];
 const R38 = 0.4;
 // rad 20 (fix 1): "Nu kan leoparden mjölka kon." när hon satt sig (s in i raden), och förväntan före första strålen
 // EN: Shannys rad 20 är 3,0 s och slutar 5,4 s in, så "Okay, leopard …" kommer 6,0 s in (0,6 s luft)
