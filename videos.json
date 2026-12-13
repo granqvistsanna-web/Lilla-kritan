@@ -2335,9 +2335,11 @@
   "duration": 264.6,
   "rendered": "2026-12-08 17:14 (ny sång säger-i)",
   "file": "produktion/youtube/alfabet/abc-i-recept-3/abc-i-recept-3.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "igelkott-armar",
-  "approved": 1796820520981
+  "approved": 1796820520981,
+  "publish": "2026-12-22 12:00",
+  "youtube": "https://youtu.be/ZaR_1Rzp9gk"
  },
  "ABC-j3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-j3-1208-1718.mp4",
