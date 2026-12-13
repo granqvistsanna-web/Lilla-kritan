@@ -14808,7 +14808,7 @@
   "duration": 287.9,
   "rendered": "2026-12-13 17:20 (Slutrendering, fix 5: mindre blå skål, den grå kattungen hoppar inte)",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/avsnitt-077-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "077 Milking the Cow in the Book (EN)",
   "manus": [
    [
@@ -15053,7 +15053,9 @@
    ]
   ],
   "manusAt": "2026-12-12 18:32",
-  "approved": 1797171406716
+  "approved": 1797171406716,
+  "publish": "2027-01-07 09:00",
+  "youtube": "https://youtu.be/S4iUBKjCQ2E"
  },
  "077-de": {
   "stills": [
