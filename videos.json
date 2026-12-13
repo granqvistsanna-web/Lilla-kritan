@@ -15639,5 +15639,13 @@
   "file": "produktion/youtube/shorts/gissa/fordon/flygplan/flygplan-staende.mp4",
   "status": "granska",
   "name": "Gissa teckningen: flygplan"
+ },
+ "gissa-cykel": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-cykel-1213-1624.mp4",
+  "duration": 22.4,
+  "rendered": "2026-12-13 16:24 (Nytt ljud 13/12. På YouTube: publik sedan 27 nov, med det gamla ljudet. Den här filmen är inte uppladdad.)",
+  "file": "produktion/youtube/shorts/gissa/fordon/cykel/cykel-staende.mp4",
+  "status": "granska",
+  "name": "Gissa teckningen: cykel"
  }
 }
