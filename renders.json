@@ -1,5 +1,5 @@
 {
- "at": 1797180841,
+ "at": 1797180894,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -7,14 +7,6 @@
    "koad": 1797176306,
    "start": 1797180788,
    "slut": 1797180789,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken --en",
-   "vad": "sätter ihop",
-   "koad": 1797176759,
-   "start": 1797177992,
-   "slut": 1797178604,
    "kod": 0
   },
   {
@@ -95,7 +87,9 @@
    "text": "produktion/youtube/shorts/gissa/arstider/fagel --en",
    "vad": "render",
    "koad": 1797179864,
-   "start": 1797180812
+   "start": 1797180812,
+   "slut": 1797180894,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
