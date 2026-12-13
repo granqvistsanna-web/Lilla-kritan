@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 057 Die Katze wäscht sich die Pfoten
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-057-de.mp4` (4:30). Miniatyr: `thumbnail/miniatyr-strimma-de.png` (färgstrimman, "Pfoten waschen!", "5 min"). Inte uppladdad än.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-057-de.mp4` (4:30). Miniatyr: `thumbnail/miniatyr-strimma-de.png` (färgstrimman, "Pfoten waschen!", "5 min"). Uppladdad och offentlig 13 dec 2026: https://youtu.be/cqwvdlZNutY. **Miniatyren är en automatisk bild ur filmen** tills kanalen är telefonverifierad, byt sedan till filen.
 
 En bilderbok utan sång (Kleine Tiergeschichten): Mama (ElevenLabs) berättar och katten svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 

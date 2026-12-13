@@ -35,3 +35,8 @@ Alle Geschichten sind selbst gemacht. Neue Folgen kommen regelmäßig.
 |---|---|---|---|
 | 064 Winter im Buch | 14 dec 2026 09:00 | https://youtu.be/lO4t9GvLcbI | bild ur filmen, byt till `avsnitt/064-vintern-i-boken/thumbnail/miniatyr-bok-de.png` efter telefonverifieringen |
 | 065 Frühling im Buch | 28 feb 2027 09:00 | https://youtu.be/KZrpmyW9Bic | bild ur filmen, byt till `avsnitt/065-varen-i-boken/thumbnail/miniatyr-bok-de.png` efter telefonverifieringen |
+| 077 Wir melken die Kuh | offentlig 13 dec 2026 | https://youtu.be/33viLaITRjw | automatisk bild ur filmen, byt till `avsnitt/077-leoparden-mjolkar-kon-i-boken/thumbnail/miniatyr-bok-de.png` efter telefonverifieringen |
+| 052 Das Zebra zieht sich an | offentlig 13 dec 2026 | https://youtu.be/wr7kCLBrOWc | automatisk bild ur filmen, byt till `avsnitt/052-zebran-klar-pa-sig/thumbnail/miniatyr-strimma-de.png` efter telefonverifieringen |
+| 054 Das Lamm badet | offentlig 13 dec 2026 | https://youtu.be/ZeqA_OsLOtQ | automatisk bild ur filmen, byt till `avsnitt/054-lammet-badar/thumbnail/miniatyr-strimma-de.png` efter telefonverifieringen |
+| 055 Der Fuchs putzt sich die Zähne | offentlig 13 dec 2026 | https://youtu.be/vR6Ue7U6I9U | automatisk bild ur filmen, byt till `avsnitt/055-raven-borstar-tanderna/thumbnail/miniatyr-strimma-de.png` efter telefonverifieringen |
+| 057 Die Katze wäscht sich die Pfoten | offentlig 13 dec 2026 | https://youtu.be/cqwvdlZNutY | automatisk bild ur filmen, byt till `avsnitt/057-katten-tvattar-handerna/thumbnail/miniatyr-strimma-de.png` efter telefonverifieringen |

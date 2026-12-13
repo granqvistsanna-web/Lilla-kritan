@@ -1,10 +1,10 @@
 # YouTube (tyska) – Avsnitt 077 Wir melken die Kuh
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-077-de.mp4` (4:46, med det tyska prenumerera-kortet *Abonnieren*). Inte uppladdad än. Miniatyr: `thumbnail/miniatyr-bok-de.png`.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-077-de.mp4` (4:46, med det tyska prenumerera-kortet *Abonnieren*). Uppladdad och offentlig 13 dec 2026: https://youtu.be/33viLaITRjw. Miniatyr: `thumbnail/miniatyr-bok-de.png`. **Miniatyren är en automatisk bild ur filmen** tills kanalen är telefonverifierad, byt sedan till filen.
 
 En bilderbok utan sång: Mama (ElevenLabs) berättar och djuren svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
-Kapitlen är räknade ur radtiderna (`DE=1`, `storyboard/rader.mjs`), avrundat nedåt. Mät om ifall filmen ändras eller får ett intro.
+Kapitlen är kontrollerade med whisper mot slutrenderingen 2026-12-13 (fix 5). Mät om ifall filmen ändras.
 
 **Krediterna för `klonk` och `mjolk-hink-2` (CC BY 4.0) måste stå i beskrivningen.** Övriga ljud är CC0, ElevenLabs eller egna.
 
