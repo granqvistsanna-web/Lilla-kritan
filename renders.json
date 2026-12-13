@@ -1,5 +1,5 @@
 {
- "at": 1797203991,
+ "at": 1797204989,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa --de",
@@ -39,14 +39,6 @@
    "koad": 1797202634,
    "start": 1797202890,
    "slut": 1797203006,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/mat/pizza",
-   "vad": "render",
-   "koad": 1797202669,
-   "start": 1797202669,
-   "slut": 1797202727,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "förhandsvisning",
    "koad": 1797203510,
-   "start": 1797203796
+   "start": 1797203796,
+   "slut": 1797204988,
+   "kod": 0
   },
   {
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
