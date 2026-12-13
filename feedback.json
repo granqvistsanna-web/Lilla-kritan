@@ -21308,5 +21308,25 @@
   "at": 1797154655928,
   "render": "2026-12-13 08:55 (Slutrendering, fix 4: runda skålar, katterna dricker om, kattungarna skarpa, kon vänd mot ladan)",
   "fixedAt": 1797163333428
+ },
+ "1vfze2whzvmxlx8z5z": {
+  "ep": "PUSSEL-mix-9b",
+  "time": "1:23",
+  "sec": 83,
+  "tags": [],
+  "note": "change to röd lada",
+  "fixed": false,
+  "at": 1797171063047,
+  "render": "2026-12-13 15:06 (Mix 9 bondgården, 7–9 bitar, Malin inspelad)"
+ },
+ "h95jxxvzjlmxlxajfg": {
+  "ep": "PUSSEL-mix-9",
+  "time": "0:49",
+  "sec": 49,
+  "tags": [],
+  "note": "use höna from krtians bok video about feeding animals",
+  "fixed": false,
+  "at": 1797171135963,
+  "render": "2026-12-13 15:05 (Mix 9 bondgården, 5 bitar)"
  }
 }
