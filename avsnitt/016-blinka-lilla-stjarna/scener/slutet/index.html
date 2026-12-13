@@ -69,7 +69,7 @@ const ORD = new Map(SYNS.map((i, j) => [i, j]));
 kit.ljud('maansken', T.mane[0], { vol: 0.6 });   // månen lyser upp
 kit.ljud('glitter', T.himmel[0], { vol: 0.35 });
 for (let k = 0; k < Math.ceil(SYNS.length / 2); k++) kit.ljud('tindra', T.himmel[0] + 0.12 + k * BEAT / 4, { vol: 0.4 });   // stjärnorna tänds två och två
-kit.ljud('uggla', T.in_[0] + 1, { vol: 0.25 });
+kit.ljud('uggla', T.in_[0] + 1, { vol: 0.6, fil: 'assets/ljud/effekter/uggla/uggla-4.m4a' });   // uggla-1–3 är nästan tysta
 kit.ljud('glimt', T.in_[0] + 4, { vol: 0.3 });
 kit.ljud('syrsor', 0, { loop: true, langd: s(146.5), vol: 0.3, fade: 3 });
 kit.ljud('tindra', T.tindra, { vol: 0.5 });   // stjärnan tindrar i närbilden

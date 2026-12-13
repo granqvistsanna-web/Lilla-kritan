@@ -62,7 +62,7 @@ kit.ljud('prassel-tyg', T.skaka[0], { vol: 0.8 });
 kit.ljud('nalle-hopp', T.nalle[0], { vol: 0.7 });   // nallen hoppar ur korgen
 kit.ljud('pop', T.flaska[1], { vol: 0.4 });   // Nicke ställer ner vällingflaskan i gräset
 for (const [a, b] of [[T.nicke1[0] + 0.3, T.nicke1[1] - 0.3]]) kit.ljud('smasteg', a, { langd: b - a, vol: 0.45, fade: 0.3 });   // Nickes små steg
-kit.ljud('uggla', 1.4, { vol: 0.3 });   // långt borta
+kit.ljud('uggla', 1.4, { vol: 0.8, fil: 'assets/ljud/effekter/uggla/uggla-4.m4a' });   // långt borta
 kit.ljud('plopp', T.kudde[1], { vol: 0.6 });
 // Sanna 2026-11-12: ingen Malin-röst i 016 (feedback "remove malin VO") — kit.ljud('varsagod', T.vars[0], { fil: 'assets/ljud/roster/blinka-lilla-stjarna/01-varsagod.m4a' });   // Malin, rost.txt (2026-11-12)
 // Sanna 2026-11-12: ingen Malin-röst i 016 (feedback "remove malin VO") — kit.ljud('tack', T.tack[0], { fil: 'assets/ljud/roster/grisen-badar/12-tack.m4a' });   // "Tack!" (ur 020)

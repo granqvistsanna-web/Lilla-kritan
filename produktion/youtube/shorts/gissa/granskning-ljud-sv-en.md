@@ -106,6 +106,6 @@ YouTube-läget är från `youtube-text.md` och `videos.json`, inte kollat på Yo
 ## Kvar att bestämma
 
 - **Byta på YouTube:** en uppladdad film kan inte få nytt ljud, den måste laddas upp på nytt och förlorar visningarna. **De fyra schemalagda svenska (snögubben, glassen, blomman, löven) är bytta 13 december** med samma texter och tider, och de gamla är privata.
-- **016 Blinka lilla stjärna** använder den gamla uggla-filen på två ställen och har alltså en nästan stum uggla. 071 spelar inget ugglehoande i scenkoden. `uggla-1` till `uggla-3` är orörda.
+- **016 Blinka lilla stjärna** hade samma nästan stumma uggla på två ställen (0:21 och 2:24). Filmen i repot har `uggla-4` sedan 13 december, filmen på YouTube har det gamla ljudet. 071 spelar inget ugglehoande i scenkoden. `uggla-1` till `uggla-3` är orörda.
 - De liggande filmerna och de publicerade mixarna har kvar de gamla ljuden. De får de nya nivåerna nästa gång de renderas.
 - **Nya ord** behöver en rad i `ljudniva.json` för `svar` och `saga`: rösten ska ligga lika starkt som frågan.
