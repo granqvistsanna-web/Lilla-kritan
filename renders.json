@@ -1,5 +1,5 @@
 {
- "at": 1797190619,
+ "at": 1797190775,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -15,14 +15,6 @@
    "koad": 1797187014,
    "start": 1797188759,
    "slut": 1797189154,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1797187280,
-   "start": 1797188709,
-   "slut": 1797188725,
    "kod": 0
   },
   {
@@ -122,7 +114,9 @@
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
    "vad": "sätter ihop",
    "koad": 1797189342,
-   "start": 1797189538
+   "start": 1797189538,
+   "slut": 1797190775,
+   "kod": 0
   },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
