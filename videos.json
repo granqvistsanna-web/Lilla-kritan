@@ -13415,8 +13415,10 @@
   "duration": 276.9,
   "rendered": "2026-12-13 04:53 (slutrendering, full kvalitet, samma som den godkända)",
   "file": "produktion/youtube/alfabet/abc-p-recept-3/abc-p-recept-3-en.mp4",
-  "status": "klar",
-  "approved": null
+  "status": "schemalagd",
+  "approved": null,
+  "publish": "2027-01-06 17:00",
+  "youtube": "https://youtu.be/w9S5L65QA_8"
  },
  "ABC-d3-sang": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-d3-sang-1208-2009.mp4",
