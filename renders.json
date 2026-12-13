@@ -1,5 +1,5 @@
 {
- "at": 1797187651,
+ "at": 1797187652,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -142,7 +142,8 @@
   {
    "text": "produktion/youtube/mix/mix-9/klipp-068.sh",
    "vad": "render",
-   "koad": 1797187093
+   "koad": 1797187093,
+   "start": 1797187650
   },
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple --en",
