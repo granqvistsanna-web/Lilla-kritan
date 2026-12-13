@@ -15839,5 +15839,13 @@
   "file": "produktion/youtube/shorts/gissa/arstider/sol/sol-staende-en.mp4",
   "status": "granska",
   "name": "Guess the Drawing: sol (engelska)"
+ },
+ "gissa-ko-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-ko-en-1213-1629.mp4",
+  "duration": 29.0,
+  "rendered": "2026-12-13 16:29 (Nytt ljud 13/12. På YouTube: publik sedan 8 nov, med gammal röst och gammalt ljud. Den här filmen är inte uppladdad.)",
+  "file": "produktion/youtube/shorts/gissa/export/gissa-ko-en.mp4",
+  "status": "granska",
+  "name": "Guess the Drawing: ko (engelska)"
  }
 }
