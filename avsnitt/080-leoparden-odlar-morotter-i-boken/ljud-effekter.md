@@ -90,3 +90,7 @@ I animatiken ersätter de ljuden ovan på rad 07 (17), 15 (14), 16 (9), 17 (18),
 ## Efter feedback 2 (Sanna 2026-12-13)
 
 *"lower background sounds"* (3:14) och *"fade out sound syrsor"* (3:22): `syrsor-1` är 30 s lång och låg kvar från natten (2:59) till 3:29. Nu tonas den in på 0,8 s och ut när solen går upp, borta 3:05,6 före Malins replik på rad 29. Under morgonen hörs bara gårdsljudet (0,11).
+
+## Efter feedback 3 (Sanna 2026-12-13)
+
+*"add nice leo sound effect"* (0:31): `leo-glad` efter Malins fråga på rad 07, när leoparden nickar. *"remove vattna vattna"* (0:51): Malins andra *"Vattna, vattna!"* (rad 10b) är borta, vattnet hörs ensamt. *"more motion to birds"* (2:49, 4:01): lågt `vingflax` på rad 27, 38 och 40 när fåglarna byter plats.

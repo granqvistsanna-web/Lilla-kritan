@@ -16,6 +16,7 @@ Berättelsen är Sannas egen (2026-12-13): leoparden vattnar morötterna, fågel
 | 6a | ✅ godkänd av Sanna 2026-12-13 (*"Yes, preview"*), en stillbild per rad ur filmscenen | [`stillbilder-6a.jpg`](stillbilder-6a.jpg), scenen i `scener/boken/` |
 | 6b | ✅ förhandsvisning 1 (4:13) godkänd av Sanna 2026-12-13 (*"Approve, render final"*), slutrendering i molnet. Rättat efter egen genomgång: fågeln äter vidare på rad 13, månen hel, moroten bärs under ansiktet | [`film/forhandsvisning-080-6b.mp4`](film/forhandsvisning-080-6b.mp4) |
 | 6c | 🔶 förhandsvisning 2 efter Sannas 16 synpunkter på förhandsvisning 1 (2026-12-13): två fåglar med färg, talgboll, kannan, närbilder, nya leopardljud, tretton nya repliker. Väntar på Sanna | [`film/forhandsvisning-080-6c.mp4`](film/forhandsvisning-080-6c.mp4) |
+| 6e | 🔶 förhandsvisning 4 efter Sannas fyra synpunkter på förhandsvisning 3 (2026-12-13): leopardljud 0:31, andra *"Vattna, vattna!"* borta, fåglarna byter plats och pickar mer. Låg upplösning, väntar på Sanna | [`film/forhandsvisning-080-6e.mp4`](film/forhandsvisning-080-6e.mp4) |
 
 ## Kort
 
@@ -78,11 +79,11 @@ Omskrivet efter feedback 1 (2026-12-13), samma rader som `storyboard/rader.mjs`.
 | 04 | Kameran glider in mot kärran. Spaden, krattan och kannan glimtar en i taget | Leoparden har en skottkärra full med saker. | `glimt-1` × 3 |
 | 05 | Skylten med moroten på. **Gisspaus 3 s** | Titta på skylten! Vad växer här? | – |
 | 06 | Kameran glider från skylten till de fem blasttofsarna, de vajar till | Morötter! Här växer morötter. | `prassel-gras-1` |
-| 07 | *Pausen:* leoparden nickar | Ska du vattna morötterna, leoparden? | – |
+| 07 | *Pausen:* leoparden nickar och svarar glatt | Ska du vattna morötterna, leoparden? | `leo-glad` |
 | 08 | De tre sakerna i kärran. **Gisspaus 3 s**, kannan glimtar på slutet | Vad ska leoparden vattna med? | `glimt-1` |
 | 09 | Leoparden går fram till kärran, sträcker sig efter kannan, lyfter den över kanten och tar den i andra tassen **först** | Ja! Med vattenkannan! | `tass-1`, `tass-2`, `klonk-1`, `spinn-gullig-2b` |
 | 10 | Går fram och vattnar de första plantorna, jorden blir mörk | Vattna, vattna! | `tass-1`, `tass-2`, `regn-droppar-1` |
-| 10b | Går längs raden och vattnar resten | Vattna, vattna! *(10)* | `tass-1`, `tass-2`, `regn-droppar-1` |
+| 10b | **Utan ord:** går längs raden och vattnar resten | – | `tass-1`, `tass-2`, `regn-droppar-1` |
 | 11 | Blasten reser sig lite, en planta i taget, **före** repliken | Nu växer morötterna lite till. | `pop-1` × 5 |
 | 12 | Fågeln flyger in från höger, landar vid raden och piper | Oj! Här kommer en blå fågel! Hej, hej, fågeln! | `vingflax-1`, `fagel-pip-1` |
 | 13 | Fågeln nafsar två gånger i blasten **först**, och fortsätter äta under repliken | Oj! Nu äter fågeln på morötterna! | `pick-1` × 3 |
@@ -109,7 +110,7 @@ Omskrivet efter feedback 1 (2026-12-13), samma rader som `storyboard/rader.mjs`.
 | 24 | Magarna kurrar **först**, en i taget | Men fåglarna är hungriga. | `kurr-1-ljus` × 2, `fagel-pip-2` |
 | 25 | Kritan ritar en talgboll som hänger i grenen: konturen, nätet och snöret. **Gisspaus 3 s** | Kritan ritar något i trädet. Vad blir det? | `krita-ritar-4`, `krita-ritar-2` |
 | 26 | Talgbollen fylls i och gungar | En talgboll med frön! Varsågod, fåglarna. | `glitter-1`, `pop-1` |
-| 27 | Den röda fågeln hoppar över till talgbollen, båda pickar frön **först** | Nu äter fåglarna frön i stället. Vad bra! | `vingflax-2`, `pick-1` × 3, `fagel-pip-6` |
+| 27 | Den röda fågeln flyger till talgbollen, sedan den blå till andra sidan, båda pickar frön **först**. Den röda flyger upp på grenen och piper nöjt | Nu äter fåglarna frön i stället. Vad bra! | `vingflax-2` × 2, `vingflax-1`, `pick-1` × 3, `fagel-pip-6` |
 | 27b | Leoparden ser det och skuttar till | – | `leo-fniss` |
 | 28 | Solen sjunker **först**. Leoparden gäspar, vinkar och går ut | Nu går solen ner. God natt, leoparden! | `gaspning-2`, `tass-1`, `tass-2`, `tass-3` |
 | 28b | **Utan ord:** månen lyser, blasten växer, de orange axlarna kommer upp ur jorden. Fågeln sover på grenen | – | `syrsor-1`, `pop-1` × 5 |
@@ -129,7 +130,7 @@ Omskrivet efter feedback 1 (2026-12-13), samma rader som `storyboard/rader.mjs`.
 | 37 | Leoparden lyfter handtagen | Ja, bra idé! | `skottkarra-2` |
 | 38 | Hela uppslaget | Då säger vi hej då. | – |
 | 39 | Fågelskrämman vickar på hatten | Hej då, fågelskrämman! | `glimt-1` |
-| 40 | Fåglarna piper vid talgbollen | Hej då, fåglarna! | `fagel-pip-6`, `fagel-pip-1` |
+| 40 | Den blå fågeln flyger upp på grenen, båda piper och vinkar med vingarna | Hej då, fåglarna! | `vingflax-2`, `fagel-pip-6`, `fagel-pip-1` |
 | 41 | Leoparden vinkar hej då | Och hej då, leoparden! Vi ses! | `spinn-gullig-8c` |
 | 42 | Som 077: korten ner, pärmen stängs, leoparden skuttar in framför boken och vinkar, kritirisen | – | `prassel-tyg-1`, `landa-mjuk-1`, `hopp-mjuk-1`, `hopp-mjuk-2`, `hopp-mjuk-3`, `spinn-gullig-7` |
 
@@ -144,7 +145,7 @@ Omskrivet efter feedback 1 (2026-12-13), samma rader som `storyboard/rader.mjs`.
 
 ## Malins repliker
 
-43 repliker (tretton omtagna i tagning 4 efter feedback 1) i [`rost.txt`](rost.txt), **Eleven v4** (`eleven_v4`, sv), stability 0,5, similarity 0,75, en tagning. 10 och 32 används två gånger.
+43 repliker (tretton omtagna i tagning 4 efter feedback 1) i [`rost.txt`](rost.txt), **Eleven v4** (`eleven_v4`, sv), stability 0,5, similarity 0,75, en tagning. 32 används två gånger.
 
 ## Nya saker (grind 2)
 

@@ -69,43 +69,45 @@ const STRIL = v3((366 - 144) * KS, (36 - 84) * KS, 0);
 const FB = { x: -150, y: -330, w: 1100, h: 1050 }, FS = 5600, FPX = [880, 840];
 const GP = [...GREN], GP2 = [...GREN2], UTE = [1.5, 0.1, 0.5], J12 = [MX[3] + 0.02, MZ + 0.045, 0.012], J13 = [MX[2] + 0.075, MZ + 0.045, 0.012], J16 = [MX[1] + 0.075, MZ + 0.045, 0.012], R13 = [MX[3] + 0.085, MZ + 0.05, 0.012];
 const BOLL = [PASPOS[0] - 0.043, PASPOS[1] + 0.012, PASPOS[2] + 0.04];   // den röda klänger på talgbollens vänstra sida
+const BOLL2 = [PASPOS[0] + 0.043, PASPOS[1] + 0.016, PASPOS[2] + 0.04], BLUT = b => b === BOLL ? 34 : b === BOLL2 ? -34 : 0;   // den blå på den högra (Sanna 2026-12-13, 2:49 "more motion, changing position and picking"), och lutningen där
 const UPPAT = (id, i = 0) => lj(id, /vingflax/, i) - 0.05, P_ = (id, i = 0) => lj(id, /^pick/, i), PIP = (id, i = 0) => lj(id, /^fagel-pip/, i);
 const FAGLAR = [
   { farg: 'bla', fas: 0, stopp: [0.5, 0.06, 0.36], STOPPT: S('23') + 1.5, SLUTT: S('23') + 1.95, KURR: lj('24', /kurr/, 0),
     TURER: h => [[S('12') + 0.1, S('12') + 1.3, UTE, J12, -1, 0.06], [S('13') - 0.01, S('13'), J12, J13, -1, 0], [UPPAT('14'), UPPAT('14') + 1.2, J13, GP, 1, 0.1], [S('15b') + 0.9, S('15b') + 1.9, GP, J13, -1, 0.06],
       [UPPAT('16b'), UPPAT('16b') + 1.2, J13, GP, 1, 0.1], [S('16d') + 0.4, S('16d') + 1.35, GP, J16, -1, 0.06], [S('18b') - 0.01, S('18b'), J16, GP, -1, 0],
-      [S('23') + 0.75, S('23') + 1.5, GP, h.stopp, -1, 0.02], [S('23') + 1.95, S('23') + 2.85, h.stopp, GP, 1, 0.04]],
+      [S('23') + 0.75, S('23') + 1.5, GP, h.stopp, -1, 0.02], [S('23') + 1.95, S('23') + 2.85, h.stopp, GP, 1, 0.04],
+      [S('27') + 1.3, S('27') + 2.05, GP, BOLL2, -1, 0.02, 0.05], [S('28') - 0.01, S('28'), BOLL2, GP, -1, 0], [S('38') + 0.35, S('38') + 1.15, GP, BOLL2, -1, 0.02, 0.05], [S('40') + 0.3, S('40') + 1.05, BOLL2, GP, -1, 0.02, 0.05]],
     FLIP: [[S('14') + 4.2, -1], [S('16d') + 0.15, -1], [S('23') + 3.3, -1]],   // vänder sig på grenen
-    PICK: [P_('13'), P_('13', 1), P_('13', 2), S('13') + 3.0, S('13') + 3.75, P_('15b'), P_('16x'), P_('16x', 2), P_('16d'), P_('18'), S('18') + 2.0, P_('27'), P_('27', 1), S('27') + 4.2, S('35') + 0.9, S('35') + 2.6],
-    PIP: [PIP('12'), PIP('16a'), PIP('16e'), PIP('23'), PIP('24'), PIP('27'), PIP('35'), PIP('40')] },
+    PICK: [P_('13'), P_('13', 1), P_('13', 2), S('13') + 3.0, S('13') + 3.75, P_('15b'), P_('16x'), P_('16x', 2), P_('16d'), P_('18'), S('18') + 2.0, P_('27', 2), S('27') + 3.0, S('27') + 3.75, S('27') + 4.95, S('27') + 5.6, S('35') + 0.9, S('35') + 2.6, S('38') + 1.5, S('38') + 2.1],
+    PIP: [PIP('12'), PIP('16a'), PIP('16e'), PIP('23'), PIP('24'), PIP('35'), PIP('40')], VINK: PIP('40') },
   { farg: 'rod', fas: 1.3, stopp: [0.64, 0.07, 0.3], STOPPT: S('23') + 1.75, SLUTT: S('23') + 2.15, KURR: lj('24', /kurr/, 1),
     TURER: h => [[S('15b') + 2.3, S('15b') + 3.4, UTE, R13, -1, 0.06], [UPPAT('16b', 1), UPPAT('16b', 1) + 1.2, R13, GP2, 1, 0.13], [S('16d') + 0.55, S('16d') + 1.6, GP2, R13, -1, 0.08], [S('18b') - 0.01, S('18b'), R13, GP2, -1, 0],
-      [S('23') + 1.0, S('23') + 1.75, GP2, h.stopp, -1, 0.02], [S('23') + 2.15, S('23') + 3.05, h.stopp, GP2, 1, 0.04], [S('27') + 0.1, S('27') + 0.8, GP2, BOLL, 1, 0.03], [S('28') - 0.01, S('28'), BOLL, GP2, -1, 0], [S('35') - 0.01, S('35'), GP2, BOLL, 1, 0]],
-    FLIP: [[S('16e') + 0.9, -1], [S('23') + 3.45, -1]],
-    PICK: [P_('15b', 1), P_('16x', 1), S('16x') + 1.6, P_('16d', 1), P_('18', 1), S('18') + 2.7, P_('27', 1) + 0.15, P_('27', 2), S('27') + 3.4, S('27') + 4.6, S('35') + 1.5, S('35') + 3.1],
-    PIP: [PIP('16a', 1), PIP('16e', 1), S('27') + 2.5, PIP('40', 1)] }];
+      [S('23') + 1.0, S('23') + 1.75, GP2, h.stopp, -1, 0.02], [S('23') + 2.15, S('23') + 3.05, h.stopp, GP2, 1, 0.04], [S('27') + 0.1, S('27') + 0.8, GP2, BOLL, 1, 0.03], [S('27') + 4.1, S('27') + 4.85, BOLL, GP, 1, 0.02, -0.04], [S('28') - 0.01, S('28'), GP, GP2, -1, 0], [S('35') - 0.01, S('35'), GP2, BOLL, 1, 0]],
+    FLIP: [[S('16e') + 0.9, -1], [S('23') + 3.45, -1], [S('27') + 5.1, -1]],
+    PICK: [P_('15b', 1), P_('16x', 1), S('16x') + 1.6, P_('16d', 1), P_('18', 1), S('18') + 2.7, P_('27'), P_('27', 1), S('27') + 2.65, S('27') + 3.4, S('35') + 1.5, S('35') + 3.1, S('38') + 0.8, S('38') + 1.75, S('39') + 0.45, S('39') + 1.3, S('39') + 1.95, S('40') + 0.55],
+    PIP: [PIP('16a', 1), PIP('16e', 1), PIP('27'), PIP('40', 1)], VINK: PIP('40', 1) }];
 for (const h of FAGLAR) { h.TURER = h.TURER(h); h.nyckel = ''; h.url = await dataUrl(`/assets/rekvisita/smafaglar/cut/fagel-kropp-${h.farg}-kod.png`); h.c = duk(...FPX); h.tex = tex(h.c); h.img = new Image();
   const g = new THREE.PlaneGeometry(FB.w / FS, FB.h / FS); g.translate((FB.x + FB.w / 2 - 459) / FS, (678 - FB.y - FB.h / 2) / FS, 0);
   h.m = skugga(new THREE.Mesh(g, urklipp(h.tex))); h.m.material.side = THREE.DoubleSide; h.m.customDepthMaterial = djup(h.tex); h.m.name = 'fageln-' + h.farg; scen.add(h.m); }
 async function ritaFagel(h, q0) {
-  const q = { flax: +q0.flax.toFixed(2), oppen: +q0.oppen.toFixed(2), blink: +q0.blink.toFixed(1), t: q0.flax > 0.01 ? +q0.t.toFixed(3) : 0, blad: !!q0.blad, pick: +(q0.pick || 0).toFixed(1) }, n = JSON.stringify(q);
+  const q = { flax: +q0.flax.toFixed(2), oppen: +q0.oppen.toFixed(2), blink: +q0.blink.toFixed(1), t: q0.flax > 0.01 ? +q0.t.toFixed(3) : 0, blad: !!q0.blad, ben: +q0.ben.toFixed(2), pick: +(q0.pick || 0).toFixed(1) }, n = JSON.stringify(q);
   if (n === h.nyckel) return; h.nyckel = n;
   const blad = q.blad ? '<g transform="translate(806 196) rotate(28)"><ellipse rx="70" ry="33" fill="#FFFDF6"/><ellipse rx="60" ry="23" fill="#3F8048"/><path d="M-48 0 H48" stroke="#2C6236" stroke-width="5"/></g>' : '';   // ett blad i näbben (rad 17)
   const url = URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${FB.x} ${FB.y} ${FB.w} ${FB.h}" width="${FPX[0]}" height="${FPX[1]}">${window.fagelSvg(h.farg, { ...q, href: h.url }).replace('<image', `<g transform="rotate(${q.pick} 459 548)">${blad}<image`).replace(/<\/g>$/, '</g></g>')}</svg>`], { type: 'image/svg+xml' }));
   h.img.src = url; await h.img.decode(); URL.revokeObjectURL(url);
   const x = h.c.getContext('2d'); x.clearRect(0, 0, ...FPX); x.drawImage(h.img, 0, 0, ...FPX); h.tex.needsUpdate = true;
 }
-// flygturerna (TURER): [start, slut, från, till, håll (1 näbben åt höger), bågens höjd]. Mellan dem sitter fågeln kvar, och FLIP vänder den i vila
+// flygturerna (TURER): [start, slut, från, till, håll (1 näbben åt höger), bågens höjd, bågen åt sidan]. Mellan dem sitter fågeln kvar, och FLIP vänder den i vila
 function fagelNu(h, t) {
   const { TURER, FLIP, PICK, stopp, STOPPT, SLUTT, KURR } = h, tf = t + h.fas, syns = t > TURER[0][0] - 0.1;
-  let P = UTE, flip = -1, flax = 0, rot = 0, sq = 0, sist = -9;
-  for (const [a, b, f, ti, hall, bage] of TURER) {
+  let P = UTE, flip = -1, flax = 0, rot = 0, sq = 0, sist = -9, vid = null, vikt = 0;   // vid, vikt: hur mycket fågeln följer talgbollens gungning
+  for (const [a, b, f, ti, hall, bage, sida = 0] of TURER) {
     if (t < a) break;
-    if (t < b) { const u = k01((t - a) / (b - a)), e = mjuk(0.85 * u + 0.15 * u * u); P = f.map((v, i) => lerp(v, ti[i], e)); P[2] += bage * Math.sin(PI * u); flip = hall; flax = Math.min(1, u / 0.08) * (1 - mjuk((u - 0.93) / 0.07)); if (ti === stopp) flax = 1;
-      rot = hall * (ti === GP || ti === GP2 ? 14 : -4) * Math.sin(PI * u); if (ti === BOLL) rot = 34 * mjuk(u); sist = a; break; }
+    if (t < b) { const u = k01((t - a) / (b - a)), e = mjuk(0.85 * u + 0.15 * u * u); P = f.map((v, i) => lerp(v, ti[i], e)); P[2] += bage * Math.sin(PI * u); P[0] += sida * Math.sin(PI * u); flip = hall; flax = Math.min(1, u / 0.08) * (1 - mjuk((u - 0.93) / 0.07)); if (ti === stopp) flax = 1;
+      rot = hall * (ti === GP || ti === GP2 ? 14 : -4) * Math.sin(PI * u); if (BLUT(ti)) { rot = BLUT(ti) * mjuk(u); vid = ti; vikt = mjuk((u - 0.6) / 0.4); } else if (BLUT(f)) { rot = BLUT(f) * (1 - mjuk(u)); vid = f; vikt = 1 - mjuk(u / 0.4); } sist = a; break; }
     P = ti; flip = hall; sist = b; if (ti !== stopp) sq = bump(b - 0.02, b + 0.2, t, 0.06); }
   for (const [a, v] of FLIP) if (t >= a && a > sist) { const u = k01((t - a) / 0.22); flip = flip === v ? v : flip * Math.cos(PI * u) || 0.01; }
-  const bollen = P === BOLL; if (bollen) rot = 34;
+  const bollen = !!BLUT(P); if (bollen) { rot = BLUT(P); vid = P; vikt = 1; }
   if (t > STOPPT && t < SLUTT) { const u = (t - STOPPT) / 0.45; flax = 1; rot = 30 * Math.sin(PI * Math.min(1, u * 1.1)); P = [P[0] + 0.02 * Math.sin(PI * u), P[1], P[2] + 0.015 * Math.sin(2 * PI * u)]; }   // bromsar: lutar sig bakåt och fladdrar på stället
   // nafsar: fötterna står kvar, kroppen tippar fram mot blasten (eller talgbollen)
   const pick = PICK.reduce((m, a) => Math.max(m, bump(a - 0.16, a + 0.2, t, 0.14)), 0), pip = h.PIP.reduce((m, a) => Math.max(m, bump(a, a + 0.5, t, 0.1) * (0.55 + 0.45 * Math.sin((t - a) * 22))), 0);
@@ -117,7 +119,8 @@ function fagelNu(h, t) {
   const NAMN = h.farg === 'bla' ? M('16a') + 0.25 : M('16a') + 1.6;   // skuttar till på sin färg
   const hopp = [...h.PIP.filter(a => a > S('23') + 3), S('26') + 1.0, NAMN, NAMN + 0.36].reduce((m, a) => Math.max(m, Math.sin(PI * k01((t - a - 0.02) / 0.3))), 0); if (!flax && !bollen) P = [P[0], P[1], P[2] + 0.014 * hopp];
   const blink = Math.max(tf % 3.7 > 3.58 ? 1 : 0, sov > 0.5 ? 1 : 0);
-  return { P, flip, flax, rot, pick: tipp, sq: sq + 0.25 * sov * Math.sin(t * 2), oppen: Math.max(pip, 0.7 * pick, t > STOPPT && t < SLUTT ? 0.6 : 0), blink, syns, bollen, blad: t > S('16d') + 2.2 && t < S('18'), pa: P[2] > 0.2 && !flax && !bollen };
+  const vink = bump(h.VINK, h.VINK + 0.75, t, 0.12);   // hej då med vingarna, benen står kvar
+  return { P, flip, flax: Math.max(flax, vink), ben: flax, vid, vikt, rot, pick: tipp, sq: sq + 0.25 * sov * Math.sin(t * 2), oppen: Math.max(pip, 0.7 * pick, t > STOPPT && t < SLUTT ? 0.6 : 0), blink, syns, bollen, blad: t > S('16d') + 2.2 && t < S('18'), pa: P[2] > 0.2 && !flax && !bollen };
 }
 const PICKT = FAGLAR.flatMap(h => h.PICK);
 
@@ -313,9 +316,11 @@ function skramman(t) {
   k.m.rotation.z = GR * ((d > 0 ? 7 * Math.exp(-d * 2.6) * Math.sin(d * 13) : 0) + 1.1 * Math.sin(t * 1.4) + 6 * bump(S('39') + 0.5, S('39') + 2.0, t, 0.2) * Math.sin((t - S('39') - 0.5) * 9));
   const pop = bump(SKR_KLAR, SKR_KLAR + 0.45, t, 0.2); k.m.scale.set(1 + 0.03 * pop, 1 + 0.04 * pop, 1);
 }
+// talgbollen får en knuff när en fågel landar eller lyfter: [tid, håll]
+const KNUFF = FAGLAR.flatMap(h => h.TURER.filter(([a, b]) => b - a > 0.1).flatMap(([a, b, f, ti]) => BLUT(ti) ? [[b - 0.05, Math.sign(BLUT(ti))]] : BLUT(f) ? [[a, -Math.sign(BLUT(f))]] : []));
 function pasen(t) {
   const k = O.PASE, T = O.TRAD; k.m.visible = t >= PASE_KLAR - 0.05; if (!k.m.visible) return; T.m.updateMatrixWorld(true);
-  const a = GR * (1.6 * Math.sin(t * 1.9) + 7 * Math.exp(-Math.max(0, t - PASE_KLAR) * 1.1) * Math.sin((t - PASE_KLAR) * 5) + 2.5 * PICKT.reduce((m, p) => Math.max(m, t > S('27') ? bump(p, p + 0.5, t, 0.1) : 0), 0) * Math.sin(t * 16)), h = PASH;   // gungar kring repets topp
+  const a = GR * (1.6 * Math.sin(t * 1.9) + 7 * Math.exp(-Math.max(0, t - PASE_KLAR) * 1.1) * Math.sin((t - PASE_KLAR) * 5) + 2.5 * PICKT.reduce((m, p) => Math.max(m, t > S('27') ? bump(p, p + 0.5, t, 0.1) : 0), 0) * Math.sin(t * 16) + KNUFF.reduce((m, [a, s]) => m + (t > a ? 5 * s * Math.exp(-(t - a) * 1.6) * Math.sin((t - a) * 5) : 0), 0)), h = PASH;   // gungar kring repets topp
   paKort(k.m, T, k.dx0 + Math.sin(a) * h, k.dy0 + (1 - Math.cos(a)) * h, k.dz0, a);
 }
 
@@ -346,8 +351,8 @@ async function bildruta(t) {
   pasen(t);
   for (const h of FAGLAR) { const F = fagelNu(h, t), m = h.m; m.visible = F.syns && !(t >= S('20') && t < S('22')) && t < STANG + SLUTET.parm[1]; if (!m.visible) continue;
     await ritaFagel(h, { t, ...F }); const [x, z, y] = F.P; O.TRAD.m.updateMatrixWorld(true);
-    if (F.bollen) { O.PASE.m.updateMatrixWorld(true); paKort(m, O.PASE, BOLL[0] - PASPOS[0], BOLL[2] - PASPOS[2], BOLL[1] - PASPOS[1], F.rot * GR); }
-    else if (F.pa) paKort(m, O.TRAD, x - O.TRAD.x0, SIDA + y - O.TRAD.y0, z - O.TRAD.z0, F.rot * GR); else { m.position.set(x, SIDA + y, z); m.rotation.set(0, 0, F.rot * GR); }
+    if (F.pa) paKort(m, O.TRAD, x - O.TRAD.x0, SIDA + y - O.TRAD.y0, z - O.TRAD.z0, F.rot * GR); else { m.position.set(x, SIDA + y, z); m.rotation.set(0, 0, F.rot * GR); }
+    if (F.vikt) { const p0 = m.position.clone(), B_ = F.vid; O.PASE.m.updateMatrixWorld(true); paKort(m, O.PASE, B_[0] - PASPOS[0], B_[2] - PASPOS[2], B_[1] - PASPOS[1]); m.position.lerpVectors(p0, m.position.clone(), F.vikt); m.rotation.set(0, 0, F.rot * GR + O.PASE.m.rotation.z * F.vikt); }
     m.scale.set((F.flip || 0.01) * (1 + 0.06 * F.sq), 1 - 0.08 * F.sq, 1); }
   // leoparden
   const [lx, lz, gk, dir, fas] = lvag(t), utanfor = t >= STANG + UT_T.hopp[0] - 0.02;
