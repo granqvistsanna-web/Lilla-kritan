@@ -8119,7 +8119,7 @@
  },
  "072-en": {
   "name": "072 Kaninen och isen i boken (engelska)",
-  "status": "klar",
+  "status": "schemalagd",
   "manus": [
    [
     "01-titta-en-bok",
@@ -8312,7 +8312,9 @@
   "duration": 246.0,
   "rendered": "2026-12-13 04:41 (Slutrendering: vantarnas tummar inåt, rundad driva med levande öron och ny duns, fågeln pickar från höften)",
   "file": "avsnitt/072-kaninen-och-isen-i-boken/film/avsnitt-072-en.mp4",
-  "approved": 1797171406716
+  "approved": 1797171406716,
+  "publish": "2027-01-07 09:00",
+  "youtube": "https://youtu.be/H9edn__NGUU"
  },
  "040-en": {
   "name": "040-en",
