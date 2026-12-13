@@ -1,0 +1,35 @@
+# Lägger ut feedbacksidan (feedback/) och galleriet (index.html med sina bilder) på GitHub Pages.
+# Ersätter GitHubs eget sidbygge, som hämtade hela repot (13–15 min) och avbröts av varje push (2026-12-13).
+# Bara det här läggs ut: andra filer i repot nås via raw.githubusercontent.com. Körs när sidorna ändras, eller för hand:
+#   gh workflow run sida.yml
+name: Sidan
+on:
+  push:
+    branches: [claude/adoring-cerf-4qwj7e]
+    paths: ['feedback/**', index.html, .github/workflows/sida.yml]
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: sida, cancel-in-progress: false }   # en påbörjad utläggning får gå klart, nästa väntar
+
+jobs:
+  sida:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: { name: github-pages, url: '${{ steps.ut.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}', fetch-depth: 1, filter: 'blob:none', sparse-checkout: "/index.html\n/feedback/", sparse-checkout-cone-mode: false }
+      - name: Hämta galleriets bilder och lägg ihop sidan
+        run: |
+          python3 - > /tmp/filer <<'P'
+          import re, urllib.parse
+          print(*sorted({'/' + urllib.parse.unquote(x) for x in re.findall(r'(?:src|href)="([^"#:]+)"', open('index.html').read())}), sep='\n')
+          P
+          git sparse-checkout add --stdin < /tmp/filer
+          mkdir /tmp/sajt && tar c --exclude=./.git . | tar x -C /tmp/sajt
+          while read -r f; do [ -f "/tmp/sajt$f" ] || echo "::warning::saknas: $f"; done < /tmp/filer
+          du -sh /tmp/sajt; test -f /tmp/sajt/feedback/index.html
+      - uses: actions/upload-pages-artifact@v3   # inte v4: den hoppar över mappar som börjar med punkt (.claude/… i galleriet)
+        with: { path: /tmp/sajt }
+      - id: ut
+        uses: actions/deploy-pages@v4
