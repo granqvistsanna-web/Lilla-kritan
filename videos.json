@@ -15991,7 +15991,7 @@
   "duration": 299.3,
   "rendered": "2026-12-13 23:02 (Slutversionen. Publiceras direkt efter kontrollerna. Ingen tysktalande har lyssnat än.)",
   "file": "avsnitt/062-sommaren-i-boken/film/avsnitt-062-de.mp4",
-  "status": "granska",
+  "status": "live",
   "name": "062 Sommer im Buch (tyska)",
   "stills": [
    {
@@ -15999,7 +15999,9 @@
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/062-de-1213-1922-1.png"
    }
   ],
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/062-de-1213-2301.mp4"
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/062-de-1213-2301.mp4",
+  "publish": "2026-12-13 23:06",
+  "youtube": "https://youtu.be/ZGqbWM-b_e0"
  },
  "063-de": {
   "duration": 347.4,
