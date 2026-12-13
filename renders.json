@@ -1,5 +1,5 @@
 {
- "at": 1797187274,
+ "at": 1797187281,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/arstider/apple",
@@ -162,6 +162,11 @@
    "vad": "render",
    "koad": 1797187272,
    "start": 1797187272
+  },
+  {
+   "text": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069.mp4",
+   "vad": "förhandsvideo",
+   "koad": 1797187280
   }
  ]
 }
