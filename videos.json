@@ -13505,8 +13505,10 @@
   "duration": 343.0,
   "rendered": "2026-12-13 04:39 (Slutrendering fix 22: hästen nosar på moroten innan den äter, alla djur i bild skarpa, nya hästljud (trav, tugg))",
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/avsnitt-076.mp4",
-  "status": "klar",
-  "approved": 1797171406716
+  "status": "schemalagd",
+  "approved": 1797171406716,
+  "publish": "2026-12-29 12:00",
+  "youtube": "https://youtu.be/byJl4K57vMI"
  },
  "mix-abc-e-h": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/mix-abc-e-h-1210-0650.mp4",
