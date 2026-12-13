@@ -15647,5 +15647,13 @@
   "file": "produktion/youtube/shorts/gissa/fordon/cykel/cykel-staende.mp4",
   "status": "granska",
   "name": "Gissa teckningen: cykel"
+ },
+ "gissa-buss": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-buss-1213-1624.mp4",
+  "duration": 24.3,
+  "rendered": "2026-12-13 16:24 (Nytt ljud 13/12. På YouTube: publik sedan 12 nov, med det gamla ljudet. Den här filmen är inte uppladdad.)",
+  "file": "produktion/youtube/shorts/gissa/fordon/buss/buss-staende.mp4",
+  "status": "granska",
+  "name": "Gissa teckningen: buss"
  }
 }
