@@ -1,5 +1,5 @@
 {
- "at": 1797181456,
+ "at": 1797181460,
  "jobb": [
   {
    "text": "avsnitt/004-bussen-badar/scener/render.mjs",
@@ -36,14 +36,6 @@
    "koad": 1797177965,
    "start": 1797179396,
    "slut": 1797180415,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/forhandsvisning-080-6e.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1797178680,
-   "start": 1797179778,
-   "slut": 1797179792,
    "kod": 0
   },
   {
@@ -171,7 +163,9 @@
    "text": "produktion/youtube/shorts/gissa/frukost/mjolk/mjolk-liggande.mp4",
    "vad": "förhandsvideo",
    "koad": 1797181454,
-   "start": 1797181454
+   "start": 1797181454,
+   "slut": 1797181460,
+   "kod": 0
   }
  ]
 }
