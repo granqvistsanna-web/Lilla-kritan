@@ -21798,9 +21798,10 @@
   "sec": 79,
   "tags": [],
   "note": "polish eating animtion",
-  "fixed": false,
+  "fixed": true,
   "at": 1797188332271,
-  "render": "2026-12-13 19:32 (moroten i tassen, hästen äter ur släpet, ny dans, ingen häst vid 1:46, nytt slut)"
+  "render": "2026-12-13 19:32 (moroten i tassen, hästen äter ur släpet, ny dans, ingen häst vid 1:46, nytt slut)",
+  "fixedAt": 1797191953128
  },
  "igu9mq2dawmxm7jcvt": {
   "ep": "082",
@@ -21808,9 +21809,10 @@
   "sec": 76,
   "tags": [],
   "note": "polish transition",
-  "fixed": false,
+  "fixed": true,
   "at": 1797188343545,
-  "render": "2026-12-13 19:32 (moroten i tassen, hästen äter ur släpet, ny dans, ingen häst vid 1:46, nytt slut)"
+  "render": "2026-12-13 19:32 (moroten i tassen, hästen äter ur släpet, ny dans, ingen häst vid 1:46, nytt slut)",
+  "fixedAt": 1797191953128
  },
  "qjnaxp6ctimxm7jomq": {
   "ep": "082",
@@ -21818,9 +21820,10 @@
   "sec": 93,
   "tags": [],
   "note": "polish transition",
-  "fixed": false,
+  "fixed": true,
   "at": 1797188358770,
-  "render": "2026-12-13 19:32 (moroten i tassen, hästen äter ur släpet, ny dans, ingen häst vid 1:46, nytt slut)"
+  "render": "2026-12-13 19:32 (moroten i tassen, hästen äter ur släpet, ny dans, ingen häst vid 1:46, nytt slut)",
+  "fixedAt": 1797191953128
  },
  "3yf0szfacgmxm7k8wt": {
   "ep": "082",
@@ -21828,9 +21831,10 @@
   "sec": 106,
   "tags": [],
   "note": "improve horse runnng animation use knee rig",
-  "fixed": false,
+  "fixed": true,
   "at": 1797188385053,
-  "render": "2026-12-13 19:32 (moroten i tassen, hästen äter ur släpet, ny dans, ingen häst vid 1:46, nytt slut)"
+  "render": "2026-12-13 19:32 (moroten i tassen, hästen äter ur släpet, ny dans, ingen häst vid 1:46, nytt slut)",
+  "fixedAt": 1797191953128
  },
  "n0agz94u02mxm7khjd": {
   "ep": "082",
@@ -21838,9 +21842,10 @@
   "sec": 112,
   "tags": [],
   "note": "hurra reaction bunny",
-  "fixed": false,
+  "fixed": true,
   "at": 1797188396233,
-  "render": "2026-12-13 19:32 (moroten i tassen, hästen äter ur släpet, ny dans, ingen häst vid 1:46, nytt slut)"
+  "render": "2026-12-13 19:32 (moroten i tassen, hästen äter ur släpet, ny dans, ingen häst vid 1:46, nytt slut)",
+  "fixedAt": 1797191953128
  },
  "kg7ytbckn0mxm7l0at": {
   "ep": "082",
@@ -21848,9 +21853,10 @@
   "sec": 125,
   "tags": [],
   "note": "ouro a bit jagged polish",
-  "fixed": false,
+  "fixed": true,
   "at": 1797188420549,
-  "render": "2026-12-13 19:32 (moroten i tassen, hästen äter ur släpet, ny dans, ingen häst vid 1:46, nytt slut)"
+  "render": "2026-12-13 19:32 (moroten i tassen, hästen äter ur släpet, ny dans, ingen häst vid 1:46, nytt slut)",
+  "fixedAt": 1797191953128
  },
  "758itdiujqmxm7lf90": {
   "ep": "082",
@@ -21858,9 +21864,10 @@
   "sec": 1,
   "tags": [],
   "note": "polish intro maybe zooming down from sky, maybe follow fia butterfly",
-  "fixed": false,
+  "fixed": true,
   "at": 1797188439924,
-  "render": "2026-12-13 19:32 (moroten i tassen, hästen äter ur släpet, ny dans, ingen häst vid 1:46, nytt slut)"
+  "render": "2026-12-13 19:32 (moroten i tassen, hästen äter ur släpet, ny dans, ingen häst vid 1:46, nytt slut)",
+  "fixedAt": 1797191953128
  },
  "osr6oc4alcmxm7mo5m": {
   "ep": "080",
