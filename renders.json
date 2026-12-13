@@ -1,5 +1,5 @@
 {
- "at": 1797193501,
+ "at": 1797193533,
  "jobb": [
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797188740,
    "start": 1797191315,
    "slut": 1797191935,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/.tmp/",
-   "vad": "render",
-   "koad": 1797191434,
-   "start": 1797191900,
-   "slut": 1797191902,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "kort bit",
    "koad": 1797193091,
-   "start": 1797193407
+   "start": 1797193407,
+   "slut": 1797193533,
+   "kod": 0
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
