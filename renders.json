@@ -1,5 +1,5 @@
 {
- "at": 1797191903,
+ "at": 1797191935,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa",
@@ -13,7 +13,9 @@
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1797188740,
-   "start": 1797191315
+   "start": 1797191315,
+   "slut": 1797191935,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -21,14 +23,6 @@
    "koad": 1797188839,
    "start": 1797189155,
    "slut": 1797189534,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/arstider/snogubbe --en",
-   "vad": "render",
-   "koad": 1797189207,
-   "start": 1797189207,
-   "slut": 1797189268,
    "kod": 0
   },
   {
