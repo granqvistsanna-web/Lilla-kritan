@@ -1,5 +1,5 @@
 {
- "at": 1797182694,
+ "at": 1797182862,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro-en --de",
@@ -47,14 +47,6 @@
    "koad": 1797180365,
    "start": 1797180936,
    "slut": 1797181448,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
-   "vad": "förhandsvisning",
-   "koad": 1797180583,
-   "start": 1797180794,
-   "slut": 1797180809,
    "kod": 0
   },
   {
@@ -124,7 +116,9 @@
    "text": "avsnitt/082-traktorn-kor-i-boken/scener",
    "vad": "kontroll",
    "koad": 1797181598,
-   "start": 1797181899
+   "start": 1797181899,
+   "slut": 1797182862,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/frukost/prov-ton-mjolk-ut",
