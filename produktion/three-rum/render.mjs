@@ -19,7 +19,8 @@ const HAR = dirname(fileURLToPath(import.meta.url)), ROT = resolve(HAR, '../..')
 const args = process.argv.slice(2), dir = resolve(args.shift());
 const flagga = n => { const i = args.indexOf(n); return i < 0 ? undefined : +args.splice(i, 2)[1]; };
 const ta = n => args.includes(n) && !!args.splice(args.indexOf(n), 1);
-const EN = ta('--en'), X = EN ? '-en' : '';   // --en: engelska versionen (Kritans bok, plan-alla-avsnitt.md fas 0, 2026-12-04)
+const SPRAK = ta('--en') ? 'en' : ta('--de') ? 'de' : '', X = SPRAK && `-${SPRAK}`;   // --de: tyska (077, 2026-12-12), samma sak med -de
+// --en: engelska versionen (Kritans bok, plan-alla-avsnitt.md fas 0, 2026-12-04)
 const KONTROLL = args.includes('--kontroll') && (args.splice(args.indexOf('--kontroll'), 1), flagga('--steg') ?? 0.2);
 const KRITA = ta('--krita'), baraLjud = ta('--bara-ljud'), snabb = ta('--snabb'), LANGD = ta('--langd'), TIDER = ta('--tider');   // --tider: sidans window.TIDER som json
 const UT = args.includes('--ut') ? resolve(args.splice(args.indexOf('--ut'), 2)[1]) : undefined;
@@ -35,7 +36,7 @@ const server = createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': TYP[extname(fil)] || 'application/octet-stream' }); res.end(data); }
   catch { console.error('saknas:', req.url); res.writeHead(404); res.end(); }
 }).listen(0);
-const url = `http://localhost:${server.address().port}/${relative(ROT, dir)}/index.html?${[snabb ? 'snabb' : '', EN ? 'en' : '', FRAGA].filter(Boolean).join('&')}`;
+const url = `http://localhost:${server.address().port}/${relative(ROT, dir)}/index.html?${[snabb ? 'snabb' : '', SPRAK, FRAGA].filter(Boolean).join('&')}`;
 
 // KRITA_GL: grafikläge, t.ex. swiftshader (CPU, som molnet utan GPU) eller vulkan/gl-egl (Linux med GPU); standard metal (Mac)
 const b = await chromium.launch({ channel: process.env.KRITA_KANAL || undefined, args: [`--use-angle=${process.env.KRITA_GL || 'metal'}`, '--enable-gpu', '--ignore-gpu-blocklist'] });   // KRITA_KANAL=chromium: hela Chromium (GPU i Linux) i stället för headless shell

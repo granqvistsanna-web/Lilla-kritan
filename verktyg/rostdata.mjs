@@ -15,6 +15,7 @@ import { resolve, join } from 'node:path';
 
 const ROT = resolve(new URL('..', import.meta.url).pathname), args = process.argv.slice(2);
 const MALL = args.includes('--mall') && !!args.splice(args.indexOf('--mall'), 1);
+const SPR = args.includes('--sprak') ? args.splice(args.indexOf('--sprak'), 2)[1] : 'en';   // --sprak de: de/rost.txt -> rostdata-de.mjs (077)
 const mappArg = args.includes('--mapp') ? args.splice(args.indexOf('--mapp'), 2)[1] : undefined;
 const AV = resolve(args[0] ?? ''), fel = m => { console.error(m); process.exit(1); };
 if (!existsSync(join(AV, 'storyboard/rader.mjs'))) fel('användning: node verktyg/rostdata.mjs avsnitt/NNN-namn [--mall] [--mapp namn]');
@@ -40,12 +41,12 @@ if (!mapp) {
     if (e.isDirectory() && !['aldre', 'film', 'node_modules', 'stills'].includes(e.name)) gå(join(d, e.name));
     else if (/\.(m?js|html)$/.test(e.name)) for (const m of readFileSync(join(d, e.name), 'utf8').matchAll(/roster\/([a-z0-9-]+)|(?:ROSTMAPP\s*=\s*|rost:\s*)'([a-z0-9-]+)'/g)) { const k = m[1] ?? m[2]; n[k] = (n[k] ?? 0) + 1; } } };
   gå(AV);
-  mapp = Object.entries(n).filter(([k]) => !k.endsWith('-en')).sort((a, b) => b[1] - a[1])[0]?.[0];
+  mapp = Object.entries(n).filter(([k]) => !/-(en|de)$/.test(k)).sort((a, b) => b[1] - a[1])[0]?.[0];
   if (!mapp) fel('hittar ingen röstmapp i koden: ange --mapp');
 }
-const ROSTER = join(ROT, 'assets/ljud/roster', mapp + '-en');
+const ROSTER = join(ROT, 'assets/ljud/roster', mapp + '-' + SPR);
 
-const EN = las(join(AV, 'en/rost.txt'));
+const EN = las(join(AV, SPR + '/rost.txt'));
 if (!EN.length) fel(`${AV}/en/rost.txt saknas (gör en mall med --mall)`);
 const fels = [], ENT = Object.fromEntries(EN), SVN = new Set(SV.map(r => r[0]));
 const okand = EN.filter(([namn]) => !SVN.has(namn)).map(([namn]) => namn);
@@ -59,6 +60,6 @@ const tomma = [];
 const ROST = SV.map(r => { const namn = r[0], text = ENT[namn], l = text == null ? (tomma.push(namn), 0) : langd(namn);
   return r.length === 2 ? [namn, l] : textNr(r) === 1 ? [namn, text ?? '', l] : [namn, l, text ?? '']; });
 if (tomma.length) console.error(`inte i en/rost.txt (längd 0, ska inte användas i filmen): ${tomma.join(', ')}`);
-const ut = join(AV, 'storyboard/rostdata-en.mjs');
-writeFileSync(ut, `// Skriven av verktyg/rostdata.mjs ur en/rost.txt och assets/ljud/roster/${mapp}-en/ (ffprobe). Ändra inte för hand: kör om.\nexport const ROST = [\n${ROST.map(r => '  ' + JSON.stringify(r)).join(',\n')},\n];\n`);
-console.log(`${ut}: ${ROST.length - tomma.length} repliker, ${ROST.reduce((s, r) => s + r[textNr(r) === 1 ? 2 : 1], 0).toFixed(1)} s (${mapp}-en)`);
+const ut = join(AV, 'storyboard/rostdata-' + SPR + '.mjs');
+writeFileSync(ut, `// Skriven av verktyg/rostdata.mjs ur ${SPR}/rost.txt och assets/ljud/roster/${mapp}-${SPR}/ (ffprobe). Ändra inte för hand: kör om.\nexport const ROST = [\n${ROST.map(r => '  ' + JSON.stringify(r)).join(',\n')},\n];\n`);
+console.log(`${ut}: ${ROST.length - tomma.length} repliker, ${ROST.reduce((s, r) => s + r[textNr(r) === 1 ? 2 : 1], 0).toFixed(1)} s (${mapp}-${SPR})`);

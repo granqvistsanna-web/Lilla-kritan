@@ -1,0 +1,54 @@
+01-titta-en-bok  [warm] Schau mal! Ein Buch!
+02-vinter-i-boken  [happy] Oh! Im Buch ist Winter!
+03-var-ar-snon  [shivers] Brrrr, ist das kalt! [curious] Wo ist denn der Schnee?
+04-kritan-ritar  [warm] Da kommt der Malstift!
+05-vad-blir-det  [curious] Hm… was wird das wohl?
+06-en-snoflinga  [happy] Eine Schneeflocke!
+07-det-snoar  [warm] Es schneit!
+08-vit-och-kall  [warm] Weiß und kalt!
+09-hej-kaninen  [happy] Hallo, kleiner Hase!
+10-tycker-om-snon  [curious] Na, magst du Schnee?
+11-leka-i-snon  [happy] Dann ab in den Schnee!
+12-snon-knarrar  [playful] Knirsch, knirsch!
+13-landar-pa-oronen  [warm] Oh! Schneeflocken auf den Ohren!
+14-fryser-du  [curious] Hast du kalte Ohren?
+15-vad-gor-vi-nu  [curious] Hm… was machen wir denn da?
+16-kritan-ritar-nagot  [warm] Schau mal, der Malstift malt was!
+17-ett-pannband-varsagod  [happy] Ein warmes Stirnband! Bitte schön, kleiner Hase.
+18-tack-kritan  [happy] Danke, lieber Malstift!
+19-tar-pa-pannbandet  [warm] Und jetzt aufsetzen!
+20-bara-ett-ora  [playful] Plopp! Ups, nur ein Ohr.
+21-dar-kom-det  [laughs] Plopp! Da ist das andere!
+22-skont-med-pannbandet  [curious] Na, ist das besser?
+23-oronen-varma  [happy sigh] Mmm… endlich warme Ohren!
+24-gora-snogubbe  [curious] Bauen wir einen Schneemann?
+26-rulla-snoboll  [playful] Roll, roll, roll… eine Kugel!
+27-stor-mellan-liten  [warm] Groß, mittel, klein!
+28-en-tva-tre  [warm] Eins, zwei, drei Kugeln!
+30-vem-piper  [curious] Wer piept denn da?
+31-det-ar-faglarna  [happy] Die Vögel! Da oben im Baum!
+32-en-rod-fagel  [warm] Ein roter Vogel.
+33-en-bla-fagel  [warm] Ein blauer Vogel.
+34-och-en-gul  [warm] Und ein gelber Vogel.
+35-faglarna-sager-hej  [happy] Die Vögel sagen Hallo!
+36-vad-ska-det-bli  [curious] Was bauen wir daraus?
+37-ja-en-snogubbe  [happy] Einen Schneemann!
+37b-inget-ansikte  [curious] Oh! Er hat ja noch kein Gesicht.
+37c-tva-ogon  [warm] Zwei Augen!
+37d-en-morot  [playful] Eine Karottennase!
+37e-tva-armar  [warm] Zwei Arme!
+37f-rod-halsduk  [warm] Und ein roter Schal!
+37g-vad-fin  [happy] So ein schöner Schneemann!
+44-dar-ar-tva-stenar  [happy] Schau mal, zwei Steine!
+45-dar-ar-tva-pinnar  [happy] Und zwei Stöcke!
+46-ingen-nasa  [curious] Hm… und wo ist die Nase?
+47-en-morot  [happy] Eine Karotte!
+48-snogubben-blinkar  [surprised] Huch! Der zwinkert ja!
+49-vilken-kul-vinterdag  [happy] War das ein schöner Wintertag!
+50-ska-du-ga-in  [curious] Na, kleiner Hase, willst du rein ins Warme?
+51-ja-vad-skont  [warm] Ja, schön kuschelig!
+52-da-sager-vi-hej-da  [warm] Jetzt sagen wir Tschüss.
+53-hej-da-snoflingan-2  [cheerful] Tschüss, Schneeflocke!
+54-hej-da-faglarna-2  [happy] Tschüss, ihr Vögel!
+55-hej-da-snogubben-2  [playful] Tschüss, Schneemann!
+56-hej-da-kaninen-vi-ses  [warm] Tschüss, kleiner Hase! Bis bald!

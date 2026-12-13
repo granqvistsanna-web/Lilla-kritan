@@ -1,0 +1,51 @@
+01-titta-en-bok  [warm] Schau mal! Ein Buch!
+02-var-i-boken  [happy] Im Buch ist Frühling!
+03-var-ar-blommorna  [curious] Wo sind denn die Blumen?
+04-kritan-ritar  [warm] Da kommt der Malstift!
+05-vad-blir-det  [curious] Hm… was wird das wohl?
+06-en-gul-tulpan  [happy] Eine gelbe Tulpe!
+07-knopparna-blir-blommor  [warm] Und noch mehr Blumen!
+08-hej-musen  [happy] Hallo, kleine Maus!
+09-tycker-du-om-blommorna  [curious] Na, gefallen dir die Blumen?
+12-blommorna-hanger-ner  [curious] Oje! Die Blumen lassen die Köpfe hängen.
+13-behover-vatten  [warm] Die haben Durst!
+14-vad-gor-vi-nu  [curious] Hm… was machen wir denn da?
+15-kritan-ritar-nagot  [warm] Schau mal, der Malstift malt was!
+16-vattenkanna-varsagod  [happy] Eine Gießkanne! Bitte schön, kleine Maus.
+17-tack-kritan  [happy] Danke, lieber Malstift!
+18-vatten-pa-fotterna  [surprised] Huch! Ganz nass!
+19-blota-fotter  [laughs] Nasse Pfötchen!
+20-ska-du-vattna  [cheerful] Willst du die Blumen gießen?
+22-vattna-upp-1  [playful] Plitsch, platsch… hoch!
+23-den-roda-en  [happy] Die rote! Eins!
+24-vattna-upp-2  [playful] Plitsch, platsch… hoch!
+25-den-gula-tva  [happy] Die gelbe! Zwei!
+26-hanger-fortfarande  [curious] Oh! Eine hängt noch.
+27-vilken-ar-torstig  [curious] Welche denn?
+28-ja-den-lila  [happy] Genau, die lila!
+29-vattna-upp-3  [playful] Plitsch, platsch… hoch!
+30-den-lila-tre  [happy] Die lila! Drei!
+31-en-tva-tre  [warm] Eins, zwei, drei! Alle stehen wieder!
+33-sma-djur  [curious] Wer sitzt denn da auf den Blumen?
+34-en-fjaril  [happy] Ein Schmetterling!
+35-en-nyckelpiga  [warm] Und ein Marienkäfer!
+36-fjarilen-pa-huvudet  [chuckles] Der Schmetterling! Auf deinem Kopf!
+37-det-kittlas  [laughs] Das kitzelt!
+38-vad-finns-i-tradet  [curious] Was ist denn da oben im Baum?
+39-ett-fagelbo  [happy] Ein Vogelnest!
+40-tre-sma-agg  [warm] Eins, zwei, drei kleine Eier!
+49-aggen-ror-sig  [curious] Oh, die Eier wackeln!
+50-ett-litet-hal  [curious] Knack, knack… ein kleines Loch!
+51-tre-sma-fagelungar  [happy] Drei Vogelbabys!
+52-de-ar-hungriga  [warm] Die haben Hunger!
+53-mamman-har-mat  [happy] Da kommt die Mama mit Futter!
+54-en-tva-tre-faglar  [warm] Eins… zwei… drei!
+55-lilla-fageln-ocksa  [warm] Und der Kleinste auch. Mjam!
+57-vilken-fin-vardag  [happy] War das ein schöner Frühlingstag!
+58-ska-du-vila  [curious] Na, kleine Maus, bist du müde?
+59-bra-ide  [warm] Dann ruh dich schön aus!
+60-da-sager-vi-hej-da  [warm] Jetzt sagen wir Tschüss.
+61-hej-da-blommorna-2  [warm] Tschüss, ihr Blumen!
+62-hej-da-fjarilen-2  [happy] Tschüss, Schmetterling! Tschüss, Marienkäfer!
+63-hej-da-fagelboet-2  [cheerful] Tschüss, kleines Nest!
+64-hej-da-musen-vi-ses  [warm] Tschüss, kleine Maus! Bis bald!

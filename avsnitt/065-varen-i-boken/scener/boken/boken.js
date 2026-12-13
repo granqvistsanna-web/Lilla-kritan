@@ -10,10 +10,14 @@ import { RQ, KH, BO_OFF, MH, TH, MUSPOS, LUFT, INSEKTER, byggUppslaget } from '/
 import { fagelBo, maskDuk, RAM, UNGE_X, MUN } from './fagelungar.js';
 
 // ---- raderna ----
-const RD = rader(await import('/avsnitt/065-varen-i-boken/storyboard/rader.mjs')), { RAD, RR, S, LN, MAL, SVAR, DURATION, rad, GLES, EN } = RD;
+const RD = rader(await import('/avsnitt/065-varen-i-boken/storyboard/rader.mjs')), { RAD, RR, S, LN, MAL, SVAR, DURATION, rad, GLES, EN, DE } = RD;
 const ORD = (id, n, s) => MAL(id, n) + s;   // ett ord i replik n, s in i röstfilen
 // Orden i Shannys engelska filer (whisper -ml 1 + silencedetect −32 dB, 2026-12-04). sv = Malins (uppmätta 2026-11-27, se nedan)
-const O = EN
+// Mamas tyska (whisper dtw + silencedetect −32 dB, 2026-12-13); sol: 0,75/0,86 s in i de ordlösa raderna 07 och 20b
+const O = DE
+  ? { upp: [1.26, 1.26, 1.26], siffra: [1.00, 1.02, 0.98], rakna: [0.07, 0.71, 1.31], agg: [0.07, 0.70, 1.31], fjaril: 0.30, piga: 0.62, bo: 0.40,
+      hejBlommor: 0.52, hejFjaril: 0.36, hejPiga: 1.60, hejBo: 0.40, fagel: [0.07, 0.89, 1.66], sol: [0.75, 0.86] }
+  : EN
   ? { upp: [1.74, 1.80, 1.90], siffra: [1.71, 1.49, 1.59], rakna: [0.06, 0.79, 1.49], agg: [0.05, 0.84, 1.67], fjaril: 0.29, piga: 0.56, bo: 0.10,
       hejBlommor: 0.41, hejFjaril: 0.23, hejPiga: 1.95, hejBo: 0.28, fagel: [0.05, 1.52, 2.70], sol: [0.75, 0.86] }
   : { upp: [2.35, 2.48, 2.39], siffra: [1.64, 1.54, 1.45], rakna: [0.07, 1.10, 2.20], agg: [0.05, 0.98, 1.97], fjaril: 0.24, piga: 0.59, bo: 0.35,
@@ -808,7 +812,8 @@ const planK = KAM.plan(DURATION);
 const MUS_LUFS = { 'mus-hej-1': -15.4, 'mus-hej-2': -13.9, 'mus-hej-3': -13.7, 'mus-fortjust-1': -20.1, 'mus-fortjust-2': -19.9, 'mus-fortjust-3': -20.0,
   'mus-fortjust-4': -20.2, 'mus-nyfiken-1': -19.4, 'mus-nyfiken-3': -19.5, 'mus-pratar-1': -19.4, 'mus-pratar-3': -19.5, 'oj-oj-1': -16.0, 'mus-fniss-4': -17.2,
   'mus-suck-1': -11.5, 'mus-suck-2': -15.6, 'ooh-1': -14.2, 'mus-fniss-kort-1': -20.1, 'mus-hejda-1': -16.0, 'mus-hejda-3': -14.1 };
-if (EN) Object.assign(MUS_LUFS, { 'mus-hej-1': -10.3, 'mus-hej-2': -10.6, 'mus-hej-3': -10.6, 'mus-hejda-3': -12.7 });   // engelska tagningarna (mus-hej-en/, mus-hejda-en/)
+if (EN) Object.assign(MUS_LUFS, { 'mus-hej-1': -10.3, 'mus-hej-2': -10.6, 'mus-hej-3': -10.6, 'mus-hejda-3': -12.7 });
+if (DE) Object.assign(MUS_LUFS, { 'mus-hej-1': -9.9, 'mus-hejda-3': -10.9 });     // engelska tagningarna (mus-hej-en/, mus-hejda-en/)
 const musVol = f => { const L = MUS_LUFS[f.split('/').pop()]; return L == null ? 1.5 : 2.5 * 10 ** ((-18.4 - 3 - L) / 20); };
 const VOL = f => /mus-|oj-oj|ooh/.test(f) ? musVol(f) : /regn-droppar-1-stark/.test(f) ? 2.0 : /(glitter|glimt)/.test(f) ? 0.85 : /tindra/.test(f) ? 0.6 : /prassel-tyg/.test(f) ? 0.9
   : /(pop|swoosh|hopp-mjuk|landa-mjuk)/.test(f) ? 0.7 : /regn-droppar|fagel-pip/.test(f) ? 0.5 : /droppar/.test(f) ? 0.8 : 1.0;

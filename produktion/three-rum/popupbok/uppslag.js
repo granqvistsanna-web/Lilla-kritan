@@ -429,13 +429,17 @@ const LJUD_EN = { 'groda-fortjust-en': ['1', '2', '3'], 'groda-hej-en': ['1', '2
   'kanin-gullig-en': ['kanin-hej-1', 'kanin-hej-4', 'kanin-hejda-2', 'kanin-hejda-3'], 'kanin-ny-en': ['kanin-ny-hej-2'], 'mus-hej-en': ['1', '2', '3'],
   'mus-hejda-en': ['1', '3'], 'rav-gullig-en': ['1', '1b', '8', '8b', '8c'] };
 const EN_FIL = Object.fromEntries(Object.entries(LJUD_EN).flatMap(([d, fs]) => fs.map(f => [/-/.test(f) ? f : d.replace(/-en$/, '') + '-' + f, d])));
+// Tyska tagningar (Hallo! / Tschüss!, 2026-12-13), samma sak i <mapp>-de/. Djur utan tysk tagning får den engelska (077).
+const DE_FIL = { 'kanin-hej-4': 'kanin-gullig-de', 'kanin-hejda-3': 'kanin-gullig-de', 'kanin-ny-hej-2': 'kanin-ny-de', 'mus-hej-1': 'mus-hej-de', 'mus-hejda-3': 'mus-hejda-de' };
+const ljudDe = f => { const n = f.split('/').pop(); return DE_FIL[n] ? `${DE_FIL[n]}/${n}` : ljudEn(f); };
 const ljudEn = f => { const n = f.split('/').pop(); return EN_FIL[n] ? `${EN_FIL[n]}/${n}` : f; };
 export function starta({ RAD, ROST, DURATION }, plan, bildruta, { rost, vol, matta, RIT, extra = [] }) {
   const LJUD = [], hoppa = new RegExp(`^(krita-ritar|${matta[0].split('/')[0]})/`);   // ritljudet och mattan läggs på här, inte ur raderna
-  const EN = new URLSearchParams(location.search).has('en') ? '-en' : '';   // ?en: Shannys filer i roster/<mapp>-en/ (render.mjs --en)
+  const FR = new URLSearchParams(location.search), EN = FR.has('en') ? '-en' : FR.has('de') ? '-de' : '';   // ?de: tyska
+  // ?en: Shannys filer i roster/<mapp>-en/ (render.mjs --en). Längd 0 = repliken är struken på det språket
   for (const r of RAD) {
-    for (const [n, o] of r.malin || []) LJUD.push({ t: r.s + o, fil: `${typeof rost === 'function' ? rost(n) : 'assets/ljud/roster/' + rost}${EN}/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
-    for (const [f0, o, v] of r.ljud || []) { const f = EN ? ljudEn(f0) : f0;
+    for (const [n, o] of r.malin || []) if (ROST[n - 1][1]) LJUD.push({ t: r.s + o, fil: `${typeof rost === 'function' ? rost(n) : 'assets/ljud/roster/' + rost}${EN}/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
+    for (const [f0, o, v] of r.ljud || []) { const f = EN === '-de' ? ljudDe(f0) : EN ? ljudEn(f0) : f0;
       if (!hoppa.test(f)) LJUD.push({ t: r.s + o, fil: EF + f + (/\.\w+$/.test(f) ? '' : '.m4a'), vol: vol(f) * (v != null ? v / 0.7 : 1) }); }
   }
   for (const [i, D] of RIT.entries()) LJUD.push({ t: D.T.rit[0], fil: EF + `krita-ritar/krita-ritar-${i + 1}.m4a`, vol: 1.2, langd: D.T.rit[1] - D.T.rit[0] + 0.3, loop: true, fade: 0.4 });

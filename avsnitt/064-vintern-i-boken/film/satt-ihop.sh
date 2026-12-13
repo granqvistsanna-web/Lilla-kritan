@@ -5,7 +5,7 @@
 # Prenumerera-kortet: produktion/youtube/prenumerera. Mixen som 058: effekterna +6 dB; mastras i två pass till −14 LUFS / −1,5 dBTP, AAC 192k → film/avsnitt-064.mp4.
 # --en: engelska versionen (boken-en, prenumerera-en) → film/avsnitt-064-en.mp4 (2026-12-04)
 set -e
-X=""; [ "$1" = --en ] && X=-en
+X=""; [ "$1" = --en ] && X=-en; [ "$1" = --de ] && X=-de   # --de: tyska (2026-12-13)
 # Limitern: 0,76 (−2,4 dB). Engelska 0,70: AAC slog över till −0,77 dBFS på Shannys "Time to go in" (5:28, QA 2026-12-05)
 LIM=0.76; [ -n "$X" ] && LIM=0.70
 cd "$(dirname "$0")/.."

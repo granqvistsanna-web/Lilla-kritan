@@ -8,7 +8,10 @@
 // Orden som bilden träffar är mätta med whisper (ord för ord) 2026-11-27 och står vid raderna (ORD).
 export const UPPSKATTAD = false;
 // EN: engelska versionen (?en i sidan, EN=1 i node). Shannys repliker ur ../en/rost.txt, längderna i rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
-export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+// DE: tyska (?de, DE=1), Mamas repliker ur ../de/rost.txt, längderna i rostdata-de.mjs, 2026-12-13. EN är sann även för tyska: samma pauser som engelskan.
+// En struken replik (25) har längd 0 och spelas inte (uppslag.js).
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const EN = DE || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
 const ROST_SV = [
   ['01-titta-en-bok', 1.43, 'Titta! En bok.'],
   ['02-vinter-i-boken', 1.97, 'Oj, det är vinter i boken.'],
@@ -76,7 +79,7 @@ const ROST_SV = [
   ['55-hej-da-snogubben-2', 1.95, 'Hej då, snögubben!'],
   ['56-hej-da-kaninen-vi-ses', 2.39, 'Och hej då, kaninen! Vi ses!'],
 ];
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
+export const ROST = DE ? (await import('./rostdata-de.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
 export const L = n => ROST[n - 1][1];
 // ordens tider i sina filer (whisper, s). Scenen (boken.js) läser samma ORD.
 const ORD_SV = { snoflinga: 0.37, knarr1: 0.06, knarr2: 0.73, plopp1: 0.05, plopp2: 0.15, snoboll: 1.2, stor: 0.22, mellan: 1.11, liten: 2.4,
@@ -89,7 +92,12 @@ const ORD_SV = { snoflinga: 0.37, knarr1: 0.06, knarr2: 0.73, plopp1: 0.05, plop
 const ORD_EN = { snoflinga: 0.15, knarr1: 0.05, knarr2: 0.55, plopp1: 0.05, plopp2: 0.82, snoboll: 1.0, stor: 0.3, mellan: 1.12, liten: 2.55,
   en: 0.05, tva: 0.8, tre: 1.5, rod: 0.2, bla: 0.15, gul: 0.48, snogubbe: 0.9, fin: 0.6, stenar: 1.66, blinkar: 1.55,
   hejFlinga: 0.47, hejFaglar: 0.32, hejGubbe: 0.32, vinterdag: 1.42 };
-export const ORD = EN ? ORD_EN : ORD_SV;
+// Mamas ord (whisper dtw + silencedetect −32 dB, 2026-12-13): "Schneeflocke", "Knirsch, knirsch", "Plopp" (21 börjar med ett skratt), "Kugel",
+// "Groß, mittel, klein", "Eins, zwei, drei", "roter/blauer/gelber", "Schneemann", "schöner", "Steine", "zwinkert", hej då-orden, "Wintertag"
+const ORD_DE = { snoflinga: 0.40, knarr1: 0.07, knarr2: 0.67, plopp1: 0.07, plopp2: 0.60, snoboll: 2.09, stor: 0.07, mellan: 0.86, liten: 1.57,
+  en: 0.07, tva: 0.78, tre: 1.50, rod: 0.36, bla: 0.32, gul: 0.72, snogubbe: 0.45, fin: 0.72, stenar: 1.08, blinkar: 0.95,
+  hejFlinga: 0.42, hejFaglar: 0.55, hejGubbe: 0.45, vinterdag: 1.50 };
+export const ORD = DE ? ORD_DE : EN ? ORD_EN : ORD_SV;
 
 // Kaninens röst (grind 4, ljud-effekter.md): kanin-gullig, kanin-ny, kanin-tack; aldrig samma två rader i följd
 const K = (fil, o) => [(fil.startsWith('kanin-ny') ? 'kanin-ny/' : fil.startsWith('kanin-tack') ? 'kanin-tack/' : 'kanin-gullig/') + fil, o];
@@ -268,10 +276,13 @@ for (const r of RADER) if (!['00', '01a', '01b', '02', '26'].includes(r.id)) r.d
 // Öppningen blir i stället tätare och utan extra paus: Shannys rad 03 är 4,7 s (Malins 2,3), och kritan ska komma in när intromusiken
 // (musik.sh, 9,05 s) tonar ut (rad 03 börjar 9,8 s, svenska 9,2 s).
 const SLAG = { '06': 0.5, '11': 0.4, '13': 0.6, '15c': 0.4, '19': 0.4, '20': 0.5, '22i': 0.5, '22j': 0.4, '22m': 0.6, '23b': 0.4 };
+// DE: Mamas tagning är tätare (98 s tal), så reaktionsslagen är bara pausen i rader(). 02: kritan kommer efter intromusiken (9,05 s).
+// 06c: stegen hinner klart efter det korta "Knirsch, knirsch!". 14: svaret 25 är struket, så nicken räcker.
+const SLAG_DE = { '02': 0.35, '06c': 0.9, '14': -0.5 };
 if (EN) {
   const R = id => RADER.find(r => r.id === id);
   Object.assign(R('01a'), { d: 0.2 + L(1) + 0.3, malin: [[1, 0.2]], enPaus: 0 });
   Object.assign(R('01b'), { d: 0.3 + L(2) + 0.45, malin: [[2, 0.3]], enPaus: 0 });
   Object.assign(R('02'), { d: 0.05 + L(3) + 0.1, malin: [[3, 0.05]], enPaus: 0 });
-  for (const r of RADER) r.d = +(r.d + (SLAG[r.id] || 0)).toFixed(3);
+  for (const r of RADER) r.d = +(r.d + ((DE ? SLAG_DE : SLAG)[r.id] || 0)).toFixed(3);
 }
