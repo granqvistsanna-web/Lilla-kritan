@@ -1,5 +1,5 @@
 {
- "at": 1797202094,
+ "at": 1797202096,
  "jobb": [
   {
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797195476,
    "start": 1797197054,
    "slut": 1797199080,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/064-vintern-i-boken/scener/boken --de",
-   "vad": "kontroll",
-   "koad": 1797195478,
-   "start": 1797195764,
-   "slut": 1797197041,
    "kod": 0
   },
   {
@@ -151,7 +143,9 @@
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
    "koad": 1797202092,
-   "start": 1797202093
+   "start": 1797202093,
+   "slut": 1797202095,
+   "kod": 0
   }
  ]
 }
