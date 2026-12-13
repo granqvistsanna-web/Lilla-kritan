@@ -15615,5 +15615,13 @@
   "file": "produktion/youtube/shorts/gissa/fordon/brandbil/brandbil-staende.mp4",
   "status": "granska",
   "name": "Gissa teckningen: brandbil"
+ },
+ "gissa-tag": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-tag-1213-1624.mp4",
+  "duration": 21.8,
+  "rendered": "2026-12-13 16:24 (Nytt ljud 13/12. På YouTube: publik sedan 18 nov, med det gamla ljudet. Den här filmen är inte uppladdad.)",
+  "file": "produktion/youtube/shorts/gissa/fordon/tag/tag-staende.mp4",
+  "status": "granska",
+  "name": "Gissa teckningen: tag"
  }
 }
