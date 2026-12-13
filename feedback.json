@@ -21791,5 +21791,75 @@
   "fixed": false,
   "at": 1797185501915,
   "render": "2026-12-13 16:27 (Utkast 2: Gissa ankan efter Lilla morot, Gissa kon mellan Våren och Räven. 075, 069, 080 och Lilla morot är förhandsvisningar)"
+ },
+ "6dsgsiwew0mxm7j46n": {
+  "ep": "082",
+  "time": "1:19",
+  "sec": 79,
+  "tags": [],
+  "note": "polish eating animtion",
+  "fixed": false,
+  "at": 1797188332271,
+  "render": "2026-12-13 19:32 (moroten i tassen, hästen äter ur släpet, ny dans, ingen häst vid 1:46, nytt slut)"
+ },
+ "igu9mq2dawmxm7jcvt": {
+  "ep": "082",
+  "time": "1:16",
+  "sec": 76,
+  "tags": [],
+  "note": "polish transition",
+  "fixed": false,
+  "at": 1797188343545,
+  "render": "2026-12-13 19:32 (moroten i tassen, hästen äter ur släpet, ny dans, ingen häst vid 1:46, nytt slut)"
+ },
+ "qjnaxp6ctimxm7jomq": {
+  "ep": "082",
+  "time": "1:33",
+  "sec": 93,
+  "tags": [],
+  "note": "polish transition",
+  "fixed": false,
+  "at": 1797188358770,
+  "render": "2026-12-13 19:32 (moroten i tassen, hästen äter ur släpet, ny dans, ingen häst vid 1:46, nytt slut)"
+ },
+ "3yf0szfacgmxm7k8wt": {
+  "ep": "082",
+  "time": "1:46",
+  "sec": 106,
+  "tags": [],
+  "note": "improve horse runnng animation use knee rig",
+  "fixed": false,
+  "at": 1797188385053,
+  "render": "2026-12-13 19:32 (moroten i tassen, hästen äter ur släpet, ny dans, ingen häst vid 1:46, nytt slut)"
+ },
+ "n0agz94u02mxm7khjd": {
+  "ep": "082",
+  "time": "1:52",
+  "sec": 112,
+  "tags": [],
+  "note": "hurra reaction bunny",
+  "fixed": false,
+  "at": 1797188396233,
+  "render": "2026-12-13 19:32 (moroten i tassen, hästen äter ur släpet, ny dans, ingen häst vid 1:46, nytt slut)"
+ },
+ "kg7ytbckn0mxm7l0at": {
+  "ep": "082",
+  "time": "2:05",
+  "sec": 125,
+  "tags": [],
+  "note": "ouro a bit jagged polish",
+  "fixed": false,
+  "at": 1797188420549,
+  "render": "2026-12-13 19:32 (moroten i tassen, hästen äter ur släpet, ny dans, ingen häst vid 1:46, nytt slut)"
+ },
+ "758itdiujqmxm7lf90": {
+  "ep": "082",
+  "time": "0:01",
+  "sec": 1,
+  "tags": [],
+  "note": "polish intro maybe zooming down from sky, maybe follow fia butterfly",
+  "fixed": false,
+  "at": 1797188439924,
+  "render": "2026-12-13 19:32 (moroten i tassen, hästen äter ur släpet, ny dans, ingen häst vid 1:46, nytt slut)"
  }
 }
