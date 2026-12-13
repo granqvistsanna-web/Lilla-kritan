@@ -1,5 +1,5 @@
 {
- "at": 1797202611,
+ "at": 1797202627,
  "jobb": [
   {
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
@@ -142,6 +142,11 @@
    "start": 1797202565,
    "slut": 1797202599,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/083-taget-gar/thumbnail/hjalte.mjs",
+   "vad": "render",
+   "koad": 1797202627
   }
  ]
 }
