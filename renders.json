@@ -1,5 +1,5 @@
 {
- "at": 1797203024,
+ "at": 1797203027,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -74,7 +74,8 @@
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
-   "koad": 1797202259
+   "koad": 1797202259,
+   "start": 1797203026
   },
   {
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
