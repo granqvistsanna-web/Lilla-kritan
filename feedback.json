@@ -21669,9 +21669,10 @@
   "sec": 520,
   "tags": [],
   "note": "replace mouse oo sound effect and remove malin drip drip",
-  "fixed": false,
+  "fixed": true,
   "at": 1797177039462,
-  "render": "2026-12-13 16:27 (Utkast 2: Gissa ankan efter Lilla morot, Gissa kon mellan Våren och Räven. 075, 069, 080 och Lilla morot är förhandsvisningar)"
+  "render": "2026-12-13 16:27 (Utkast 2: Gissa ankan efter Lilla morot, Gissa kon mellan Våren och Räven. 075, 069, 080 och Lilla morot är förhandsvisningar)",
+  "fixedAt": 1797227254483
  },
  "fv2exb69u6mxm0tktr": {
   "ep": "MIX-9",
@@ -21679,9 +21680,10 @@
   "sec": 1134,
   "tags": [],
   "note": "polish eye placement",
-  "fixed": false,
+  "fixed": true,
   "at": 1797177063087,
-  "render": "2026-12-13 16:27 (Utkast 2: Gissa ankan efter Lilla morot, Gissa kon mellan Våren och Räven. 075, 069, 080 och Lilla morot är förhandsvisningar)"
+  "render": "2026-12-13 16:27 (Utkast 2: Gissa ankan efter Lilla morot, Gissa kon mellan Våren och Räven. 075, 069, 080 och Lilla morot är förhandsvisningar)",
+  "fixedAt": 1797227254483
  },
  "2sws7ah49emxm2mdkh": {
   "ep": "082",
@@ -21788,9 +21790,10 @@
   "sec": 690,
   "tags": [],
   "note": "remove hejdå kritan tack för hjälpen",
-  "fixed": false,
+  "fixed": true,
   "at": 1797185501915,
-  "render": "2026-12-13 16:27 (Utkast 2: Gissa ankan efter Lilla morot, Gissa kon mellan Våren och Räven. 075, 069, 080 och Lilla morot är förhandsvisningar)"
+  "render": "2026-12-13 16:27 (Utkast 2: Gissa ankan efter Lilla morot, Gissa kon mellan Våren och Räven. 075, 069, 080 och Lilla morot är förhandsvisningar)",
+  "fixedAt": 1797227254483
  },
  "6dsgsiwew0mxm7j46n": {
   "ep": "082",
