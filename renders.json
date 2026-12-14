@@ -1,5 +1,5 @@
 {
- "at": 1797242227,
+ "at": 1797242229,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
@@ -120,6 +120,12 @@
    "start": 1797241850,
    "slut": 1797241985,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797242226,
+   "start": 1797242226
   }
  ]
 }
