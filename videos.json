@@ -16066,7 +16066,7 @@
   "duration": 327.8,
   "rendered": "2026-12-14 21:58 (slutrendering i full kvalitet)",
   "file": "avsnitt/064-vintern-i-boken/film/avsnitt-064-pl.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "064 Zima w książeczce (polska)",
   "stills": [
    {
@@ -16074,7 +16074,8 @@
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/064-pl-1214-2157-1.png"
    }
   ],
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/064-pl-1214-2157.mp4"
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/064-pl-1214-2157.mp4",
+  "approved": 1797282714275
  },
  "083": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/083-1214-2013.mp4",
@@ -16161,7 +16162,7 @@
   "duration": 277.2,
   "rendered": "2026-12-14 21:31 (slutrendering i full kvalitet)",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/avsnitt-077-pl.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "077 Doimy krówkę (polska)",
   "stills": [
    {
@@ -16169,7 +16170,8 @@
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/077-pl-1214-2131-1.png"
    }
   ],
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/077-pl-1214-2131.mp4"
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/077-pl-1214-2131.mp4",
+  "approved": 1797282714275
  },
  "084": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/084-1214-2055.mp4",
