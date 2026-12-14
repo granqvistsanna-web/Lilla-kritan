@@ -1,14 +1,6 @@
 {
- "at": 1797232401,
+ "at": 1797232519,
  "jobb": [
-  {
-   "text": "avsnitt/064-vintern-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1797203043,
-   "start": 1797203509,
-   "slut": 1797203803,
-   "kod": 0
-  },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "förhandsvisning",
@@ -131,7 +123,9 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797232193,
-   "start": 1797232388
+   "start": 1797232388,
+   "slut": 1797232519,
+   "kod": 0
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
