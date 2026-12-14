@@ -1,5 +1,5 @@
 {
- "at": 1797272904,
+ "at": 1797272908,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -126,6 +126,11 @@
    "vad": "förhandsvisning",
    "koad": 1797272901,
    "start": 1797272901
+  },
+  {
+   "text": "avsnitt/084-ett-tva-tre/scener/angen",
+   "vad": "förhandsvisning",
+   "koad": 1797272908
   }
  ]
 }
