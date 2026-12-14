@@ -439,7 +439,8 @@ const DE_FIL = { 'kanin-hej-4': 'kanin-gullig-de', 'kanin-hejda-3': 'kanin-gulli
   'rav-gullig-1': 'rav-gullig-de', 'rav-gullig-1b': 'rav-gullig-de', 'rav-gullig-8': 'rav-gullig-de', 'rav-gullig-8b': 'rav-gullig-de', 'rav-gullig-8c': 'rav-gullig-de' };
 const ljudDe = f => { const n = f.split('/').pop(); return DE_FIL[n] ? `${DE_FIL[n]}/${n}` : ljudEn(f); };
 // Polska: "hej" är en polsk hälsning, så de svenska tagningarna gäller; bara "hej då" byts, mot "Pa, pa!" (2026-12-13).
-const PL_FIL = { 'kanin-hejda-3': 'kanin-gullig-pl/kanin-hejda-3' };
+// Musens hej då (065) säger "hej då": ett ordlöst glatt pip tills det finns en polsk tagning (2026-12-14).
+const PL_FIL = { 'kanin-hejda-3': 'kanin-gullig-pl/kanin-hejda-3', 'mus-hejda-3': 'mus-fortjust/mus-fortjust-1' };
 const ljudPl = f => PL_FIL[f.split('/').pop()] ?? f;
 const ljudEn = f => { const n = f.split('/').pop(); return EN_FIL[n] ? `${EN_FIL[n]}/${n}` : f; };
 export function starta({ RAD, ROST, DURATION }, plan, bildruta, { rost, vol, matta, RIT, extra = [] }) {

@@ -9,11 +9,14 @@
 // "tar" låg i början av 05, "k" ur "bok" i 02 och slutet av "vår" i 11.
 import { ROST_EN } from './rost-en.mjs';
 import { ROST_DE } from './rost-de.mjs';
+import { ROST_PL } from './rost-pl.mjs';
 // EN: engelska versionen (?en i sidan, EN=1 i node). Shannys repliker ur en/rost.txt, längderna i rost-en.mjs (verktyg/rost-en.py), 2026-12-04
 // DE: tyska (?de, DE=1), Mamas repliker ur de/rost.txt, längderna i rost-de.mjs (verktyg/rost-en.py … de), 2026-12-13. EN är sann även för tyska: samma
 // pauser som engelskan. Strukna repliker (10, 11, 21, 32, 41) har längd 0 och spelas inte (uppslag.js).
 export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
-export const EN = DE || (typeof location !== 'undefined' ? new URLSearchParams(location.search).has('en') : process.env.EN === '1');
+// PL: polska (?pl, PL=1), Julias repliker ur pl/rost.txt, längderna i rost-pl.mjs, samma strukna repliker som DE, 2026-12-14
+export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
+export const EN = DE || PL || (typeof location !== 'undefined' ? new URLSearchParams(location.search).has('en') : process.env.EN === '1');
 export const UPPSKATTAD = false;
 const ROST_SV = [
   ['01-titta-en-bok', 1.43, 'Titta! En bok.'],
@@ -85,7 +88,7 @@ const ROST_SV = [
   ['63-hej-da-fagelboet-2', 1.78, 'Hej då, fågelboet!'],
   ['64-hej-da-musen-vi-ses', 2.40, 'Och hej då, musen! Vi ses!'],
 ];
-export const ROST = DE ? ROST_SV.map((r, i) => ROST_DE[i + 1] ?? [r[0], 0, '']) : EN ? ROST_SV.map((r, i) => ROST_EN[i + 1] ?? r) : ROST_SV;
+export const ROST = PL ? ROST_SV.map((r, i) => ROST_PL[i + 1] ?? [r[0], 0, '']) : DE ? ROST_SV.map((r, i) => ROST_DE[i + 1] ?? [r[0], 0, '']) : EN ? ROST_SV.map((r, i) => ROST_EN[i + 1] ?? r) : ROST_SV;
 export const L = n => ROST[n - 1][1];
 
 // Musens röst (grind 4, Sanna 2026-11-27 "Ta dina förslag"): befintliga ljud, valen i ../ljud-effekter.md.
@@ -138,7 +141,7 @@ export const RADER = [
     bild: 'Kritan ritar en vattenkanna i gräset bredvid musen och svajar. Gissning 2: paus 3 s', ljudtext: 'kritan ritar', s: { vy: 'kanna', kanna: 'kontur', kritan: true } },
   { id: '10', d: 1.2 + L(16) + 0.9, plats: 'Gräset bredvid musen, nära', malin: [[16, 1.2]], ljud: [['glitter/glitter-1', 0.1], ['pop/pop-2', 1.1], M('mus-fortjust-1', 1.2 + L(16) + 0.2)],   // QA 29/11: Malin när kannan står upp
     bild: 'Kannan fylls i och kortet fälls upp. Musen ser den och får stora glada ögon (kawaii)', ljudtext: 'glitter, pop, mus-fortjust', s: { kanna: 'gras', kritan: false } },
-  { id: '11', d: 0.3 + L(17) + 1.2, plats: 'Musen, närbild', malin: [[17, 0.3]], ljud: [M(DE ? 'mus-fortjust-4' : 'mus-hej-3', 0.3 + L(17) + 0.2)],   // DE: ett glatt pip, inte "Hallo!" mitt i
+  { id: '11', d: 0.3 + L(17) + 1.2, plats: 'Musen, närbild', malin: [[17, 0.3]], ljud: [M(DE || PL ? 'mus-fortjust-4' : 'mus-hej-3', 0.3 + L(17) + 0.2)],   // DE: ett glatt pip, inte "Hallo!" mitt i
    
     bild: 'Musen nickar', ljudtext: 'glatt pip (mus-hej)', s: { vy: 'nara' } },
   // QA 29/11: kameran glider först (0–0,8), sedan sträcker musen sig efter kannan (0,75–1,45), dropparna landar 1,95–2,25, chock och paus, "Oj!" 3,05
@@ -158,7 +161,7 @@ export const RADER = [
     bild: 'Den röda står upp. En liten 1:a i krita glimtar vid blomman på "En!"', ljudtext: 'tindra svagt', s: { rod: 'uppe', droppar: false, siffra: '1' } },
   { id: '15', d: 0.9 + L(24) + 0.5, plats: 'Den gula, närbild', malin: [[24, 0.9]], ljud: [['hopp-mjuk/hopp-mjuk-3', 0.1], [VATTEN, 0.9], ['glimt/glimt-2', 0.9 + L(24) - 0.3]],
     bild: 'Musen går lugnt till den gula (svansen vickar), vattnar, och den reser sig på "upp"', ljudtext: 'steg, regn-droppar lågt, glimt på "upp"', s: { vy: 'gul-nara', pos: 'gul', droppar: 'gul', siffra: '' } },
-  { id: '15b', d: 0.3 + L(25) + 1.2, plats: 'Den gula, närbild', malin: [[25, 0.3]], ljud: [['tindra/tindra-3', 0.3 + L(25) - 0.5, 0.5], M(DE ? 'mus-fortjust-1' : 'mus-hej-2', 0.3 + L(25) + 0.2)],
+  { id: '15b', d: 0.3 + L(25) + 1.2, plats: 'Den gula, närbild', malin: [[25, 0.3]], ljud: [['tindra/tindra-3', 0.3 + L(25) - 0.5, 0.5], M(DE || PL ? 'mus-fortjust-1' : 'mus-hej-2', 0.3 + L(25) + 0.2)],
     bild: 'En 2:a glimtar vid den gula', ljudtext: 'tindra svagt, glatt pip (mus-hej)', s: { gul: 'uppe', droppar: false, siffra: '2' } },
   { id: '16', d: 0.3 + L(26) + 1.0, plats: 'Rabatten, halvbild', malin: [[26, 0.3]], ljud: [M('mus-nyfiken-1', 0.3 + L(26) + 0.2)],
     bild: 'Musen tittar runt. Den lila hänger fortfarande, i bild när den nämns', ljudtext: 'frågande pip (mus-nyfiken)', s: { vy: 'rabatt', siffra: '' } },
@@ -171,7 +174,7 @@ export const RADER = [
   { id: '19b', d: 0.3 + L(30) + 0.6, plats: 'Den lila, närbild', malin: [[30, 0.3]], ljud: [['tindra/tindra-3', 0.3 + L(30) - 0.5, 0.5]],
     bild: 'En 3:a glimtar vid den lila', ljudtext: 'tindra svagt', s: { lila: 'uppe', droppar: false, siffra: '3' } },
   { id: '20', d: 0.3 + L(31) + 1.4, plats: 'Hela rabatten', malin: [[31, 0.3]],
-    ljud: [['glimt/glimt-1', 0.35], ['glimt/glimt-2', DE ? 1.01 : 0.85], ['glimt/glimt-1', DE ? 1.61 : 1.35], ['klapp/klapp-1', 0.3 + L(31) + 0.1], M('mus-fortjust-4', 0.3 + L(31) + 0.4)],
+    ljud: [['glimt/glimt-1', 0.35], ['glimt/glimt-2', PL ? 1.02 : DE ? 1.01 : 0.85], ['glimt/glimt-1', PL ? 1.65 : DE ? 1.61 : 1.35], ['klapp/klapp-1', 0.3 + L(31) + 0.1], M('mus-fortjust-4', 0.3 + L(31) + 0.4)],
     bild: 'Alla tre tulpanerna vajar sakta i otakt. Siffrorna 1, 2, 3 glimtar en i taget på orden och tonas bort. Musen klappar', ljudtext: 'glimt ×3, klapp mjukt, mus-fortjust', s: { vy: 'rabatt-hel', siffra: '123' } },
   { id: '20b', d: 0.6 + L(32) + 1.6, plats: 'Solen och rabatten, halvbild', malin: [[32, 0.6]], ljud: [['tindra/tindra-3', 0.2, 0.5], M('mus-suck-2', 0.6 + L(32) + 0.2)],
     bild: 'Solen glimtar (musen går till blommorna utanför bild). På "Så växer blommorna" tiltar kameran ner till uppslaget, blommorna glimtar. Fjärilen flyger in till den lila, sedan kryper nyckelpigan upp på den gulas blad (QA 29/11)', ljudtext: 'tindra svagt, mysigt pip (mus-suck)', s: { vy: 'halv-sol', siffra: '' } },
@@ -195,13 +198,13 @@ export const RADER = [
     bild: 'Halvbilden står kvar: musen tittar upp mot trädet på "Titta upp i trädet". Klipp till lövträdet före "Vad finns där?". Boet ligger i grenen (har stått där hela tiden). En fågel piper svagt. Gissning 3: paus 3 s', ljudtext: 'fågel-pip svagt', s: { vy: 'trad' } },
   { id: '24b', d: 0.3 + L(39) + 1.0, plats: 'Boet, nära', malin: [[39, 0.3]], ljud: [['glimt/glimt-1', 0.3], M('mus-fortjust-1', 0.3 + L(39) + 0.2)],
     bild: 'Boet glimtar på sitt ord. Musen får kawaii-ögon', ljudtext: 'glimt, mus-fortjust', s: { vy: 'bo' } },
-  { id: '24c', d: 0.3 + L(40) + 0.6, plats: 'Boet, närbild', malin: [[40, 0.3]], ljud: [['glimt/glimt-1', 0.4], ['glimt/glimt-2', DE ? 1.0 : 0.9], ['glimt/glimt-1', DE ? 1.61 : 1.4]],
+  { id: '24c', d: 0.3 + L(40) + 0.6, plats: 'Boet, närbild', malin: [[40, 0.3]], ljud: [['glimt/glimt-1', 0.4], ['glimt/glimt-2', PL ? 1.05 : DE ? 1.0 : 0.9], ['glimt/glimt-1', PL ? 1.71 : DE ? 1.61 : 1.4]],
     bild: 'Äggen glimtar ett i taget på "ett, två, tre", en siffra under varje ägg', ljudtext: 'glimt ×3 svagt', s: { vy: 'bo-nara' } },
   { id: '24d', d: 0.5 + L(41) + 0.6, plats: 'Boet, närbild', malin: [[41, 0.5]], ljud: [['fagel-pip/fagel-pip-1', 0.1], M('mus-pratar-1', 0.5 + L(41) + 0.2)],
     bild: 'En fågel piper svagt i trädet', ljudtext: 'fågel-pip svagt, mus-pratar (mysigt)', s: {} },
 
   // Sanna 28/11 3:24 "eggs hatch and small bird babies pop out", 3:32 "mother bird might feed baby birds worm"
-  { id: '24e', d: 13.2 + L(54) + 0.7, plats: 'Boet, nära', malin: [[49, 0.9], [50, EN ? 3.55 : 3.35], [54, 13.2]], ljud: [['glimt/glimt-1', 13.2, 0.4], ['glimt/glimt-2', DE ? 14.09 : 14.25, 0.4], ['glimt/glimt-1', DE ? 14.86 : 15.3, 0.4]],
+  { id: '24e', d: 13.2 + L(54) + 0.7, plats: 'Boet, nära', malin: [[49, 0.9], [50, EN ? 3.55 : 3.35], [54, 13.2]], ljud: [['glimt/glimt-1', 13.2, 0.4], ['glimt/glimt-2', PL ? 13.97 : DE ? 14.09 : 14.25, 0.4], ['glimt/glimt-1', PL ? 14.66 : DE ? 14.86 : 15.3, 0.4]],
     bild: 'Alla tre äggen vickar på "rör sig". Det vänstra spricker på "Knack, knack" och öppnar sig på "ett litet hål", sedan mitten och höger. Ungarna är rosa, i lite olika nyanser, och kommer upp med den övre skalhalvan som hatt: skalet spricker, ungen kikar ut och dyker ner, ägget darrar, och sedan kommer den upp. Mamman sitter vänd mot äggen och lutar sig närmare. Malin räknar, en siffra under varje unge (Sanna 30/11)', ljudtext: 'knack lågt, knaster, pop, ungarnas pip', s: { vy: 'bo-ungar' } },
   { id: '24f', d: 1.5, plats: 'Musen, närbild', ljud: [M('mus-fortjust-2', 0.5)],
     bild: 'Musen tittar upp mot boet, överraskad och sedan kawaii', ljudtext: 'mus-fortjust', s: { vy: 'nara' } },
@@ -225,7 +228,7 @@ export const RADER = [
     bild: 'Musen och den lila tulpanen, musen glad', ljudtext: 'fågelkvitter', s: { vy: 'halv' } },
   { id: '26b', d: 0.3 + L(61) + 0.6, plats: 'Rabatten, halvbild', malin: [[61, 0.3]], ljud: [['glimt/glimt-1', 0.3 + 0.5]],
     bild: 'Tulpanerna vajar, studsar och glimtar på "blommorna"', ljudtext: 'glimt', s: { vy: 'rabatt-hej' } },
-  { id: '26c', d: 0.3 + L(62) + 0.6, plats: 'Fjärilen och nyckelpigan, nära', malin: [[62, 0.3]], ljud: [['glimt/glimt-1', 0.3 + 0.5], ['glimt/glimt-2', 0.3 + (DE ? 1.6 : 1.9)]],
+  { id: '26c', d: 0.3 + L(62) + 0.6, plats: 'Fjärilen och nyckelpigan, nära', malin: [[62, 0.3]], ljud: [['glimt/glimt-1', 0.3 + 0.5], ['glimt/glimt-2', 0.3 + (PL ? 1.65 : DE ? 1.6 : 1.9)]],
     bild: 'Fjärilen och nyckelpigan studsar och glimtar, var och en på sitt ord', ljudtext: 'glimt ×2', s: { vy: 'insekter' } },
   { id: '26d', d: 0.3 + L(63) + 0.8, plats: 'Lövträdet, halvbild', malin: [[63, 0.3]], ljud: [['glimt/glimt-2', 0.3 + 0.65], ['fagel-pip/fagel-pip-1', 0.3 + L(63) + 0.1]],
     bild: 'Boet studsar och glimtar på "fågelboet"', ljudtext: 'glimt, fågel-pip svagt', s: { vy: 'trad' } },
@@ -244,10 +247,12 @@ for (const r of RADER) if (!['00', '01', '02', '28'].includes(r.id)) r.d += GLES
 // DE: repliker som är strukna eller mycket kortare än Malins, så att kameran och djuren hinner klart: 03 kameran glider fram till kritans plats,
 // 06b nicken räcker, 07 solen ler och tittar ner (utan ord), 13 musen går till den röda, 20b fjärilen och nyckelpigan kommer (klara 6,2 s in, utan ord),
 // 22b nyckelpigan kryper. 14, 15 och 19: vattnet rinner ca 2 s före "hoch", så hela repliken börjar senare.
-if (DE) {
-  const D = { '03': 0.8, '06b': -0.8, '07': 0.7, '13': 0.5, '20b': 2.5, '22b': 0.4 }, SEN = { '14': 0.5, '15': 0.8, '19': 0.8 };
+// PL: samma rader, plus det som Julias repliker är kortare än Mamas. "hop" kommer tidigare i repliken än "hoch", så SEN är större och glimten 0,2 s tidigare.
+if (DE || PL) {
+  const D = PL ? { '03': 1.05, '06b': -0.3, '07': 0.7, '13': 0.9, '20b': 2.5, '22b': 1.1 } : { '03': 0.8, '06b': -0.8, '07': 0.7, '13': 0.5, '20b': 2.5, '22b': 0.4 },
+    SEN = PL ? { '14': 0.75, '15': 1.15, '19': 1.15 } : { '14': 0.5, '15': 0.8, '19': 0.8 }, GL = PL ? -0.2 : 0;
   for (const r of RADER) {
     r.d += (D[r.id] || 0) + (SEN[r.id] || 0);
-    if (SEN[r.id]) { r.malin = r.malin.map(([n, o]) => [n, o + SEN[r.id]]); r.ljud = r.ljud.map(l => /glimt/.test(l[0]) ? [l[0], l[1] + SEN[r.id]] : l); }
+    if (SEN[r.id]) { r.malin = r.malin.map(([n, o]) => [n, o + SEN[r.id]]); r.ljud = r.ljud.map(l => /glimt/.test(l[0]) ? [l[0], l[1] + SEN[r.id] + GL] : l); }
   }
 }

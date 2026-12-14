@@ -42,22 +42,26 @@ for (const [farg, k, z, hojd, rutaB, a, b] of [[['#A9CFA0', '#BBDCB2', '#98C18E'
   const form = e => { x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= W; i += 8) x.lineTo(i, y(i) + e); x.lineTo(W, H); x.closePath(); };
   x.fillStyle = '#FFFDF6'; form(0); x.fill(); x.save(); form(0.016 * px); x.clip(); x.drawImage(krit(W, H, farg), 0, 0); x.restore();
   const m = remsa(q, rutaB, hojd, { k, kort: true }); m.position.set(0, SIDA + hojd / 2 - 0.02, z); }
-{ const h = new THREE.Mesh(new THREE.PlaneGeometry(BRED, 6), new THREE.MeshLambertMaterial({ map: tex(krit(2048, 878, ['#7CCDEB', '#97DAF1', '#63BEE0'], 0.5)), emissive: '#7CCDEB', emissiveIntensity: 0.12 })); h.position.set(0, 2.4, -2.35); scen.add(h); }   // ljusare himmel än 082, så att det blåa tåget syns
+{ const h = new THREE.Mesh(new THREE.PlaneGeometry(BRED, 6), new THREE.MeshLambertMaterial({ map: tex(krit(2048, 878, ['#4DB2EE', '#68C3F5', '#38A0E2'], 0.5)), emissive: '#4DB2EE', emissiveIntensity: 0.12 })); h.position.set(0, 2.4, -2.35); scen.add(h); }   // klarblå (Sanna 2026-12-14: "sky blue is looking a bit pale"), fortfarande ljusare än tåget
 
 // ---- saker som står i landet ----
-const { kort, KSKUGGA } = kortmotor(scen, null, { kskugga: ['28,52,18', 0.55, 0.26], mjuk: true });
+const { kort, KSKUGGA } = kortmotor(scen, null, { kskugga: ['38,58,30', 0.34, 0.2], mjuk: true });   // mjuk och ljus som 082 (Sanna 2026-12-14: "soften shadows")
 const [T1, T2, T3, STAKET, BUSKE, HOBAL, VIT, SOLROS, MOLN1, MOLN2, SOL] = await Promise.all([...['trad-var-1', 'trad-var-2', 'trad-var-3', 'staket'].map(n => P + n + '.png'), RQ + 'blabarsbuske/cut/blabarsbuske.png', P + 'halmbal.png', '/assets/bakgrunder/vagen-saker/blomma-vit.png', P + 'solrosor.png', P + 'moln-mellan.png', P + 'moln-liten.png', P + 'sol-bok.png'].map(lad));
 const LANDET = [[HOBAL, 0.2, 1.9, -0.5], [BUSKE, 0.2, 3.3, -0.46], [HOBAL, 0.2, 5.9, -0.5]];
 for (let i = -2; i < 19; i++) LANDET.push([[T2, T1, T3][(i + 3) % 3], [0.78, 0.62, 0.7][(i + 3) % 3], 0.75 + i * 1.15 + 0.2 * Math.sin(i * 2.3), -0.7 - 0.08 * (i & 1)]);
 for (const [a, n] of [[2.3, 6], [5.0, 5], [8.7, 6], [17.2, 5]]) for (let i = 0; i < n; i++) if (i % 5 !== 3) LANDET.push([STAKET, 0.2, a + i * 0.42, -0.4]);
-for (let i = 0; i < 46; i++) if (i % 3 !== 1 || i > 9) LANDET.push([VIT, 0.07 + 0.03 * (i % 3) / 2, -1.6 + i * 0.47 + 0.12 * Math.sin(i * 5), i % 3 === 1 ? 0.44 + 0.03 * (i % 2) : -0.3 - 0.04 * (i % 2)]);
+// blommorna och tuvorna (Flow 2026-12-14): grupper bakom spåret, låga blomfläckar och gräs längst fram. Inget längst fram där kameran går ner till hjulen
+const BLOM = await Promise.all(['hog-rod', 'lag-gul', 'hog-bla', 'lag-lila', 'hog-rosa', 'lag-blandad', 'flack-vit', 'flack-rosa', 'flack-bla', 'flack-blandad'].map(n => lad(`${RQ}blomgrupper/cut/${n}.png`))), TUVA = await Promise.all(['bred', 'klover', 'hog'].map(n => lad(`${RQ}grastuvor/cut/tuva-${n}.png`)));
+const NARA = [[17.2, 20.3], [22, 24.8], [80.4, 83.2]].map(a => a.map(vag)), VAXER = new Set([VIT, ...BLOM, ...TUVA]);
+for (let i = 0; i < 46; i++) { const m = i % 2 ? BLOM[(i >> 1) % 6] : i % 4 ? TUVA[(i >> 2) % 2] : VIT; LANDET.push([m, m === VIT ? 0.09 : TUVA.includes(m) ? 0.06 : 0.115 + 0.012 * (i % 3), -1.6 + i * 0.47 + 0.12 * Math.sin(i * 5), -0.3 - 0.04 * (i % 2)]); }
+for (let i = 0; i < 33; i++) { const x = -1.3 + i * 0.65 + 0.14 * Math.sin(i * 3.7), m = i % 2 ? TUVA[(i >> 1) % 3] : BLOM[6 + (i >> 1) % 4]; if (!NARA.some(([a, b]) => x > a - 0.5 && x < b + 1.1)) LANDET.push([m, i % 2 ? [0.06, 0.07, 0.085][(i >> 1) % 3] : 0.095, x, 0.44 + 0.03 * (i % 3)]); }
 // solrosorna: det nya i sista refrängen ("vad vi ser")
 for (let i = 0; i < 16; i++) LANDET.push([SOLROS, 0.3 + 0.03 * (i % 2), TX + vag(74.65) + 0.75 + i * 0.42, -0.36 - 0.05 * (i % 3)]);
 // stationen ligger på två ställen: där lammet väntar och hemma. Inget annat står på perrongen, träden flyttas bakom den
 const STOPP = [vag(37.83), vag(SANG)], vidSt = x => STOPP.some(a => x - a > -0.75 && x - a < 2.25);
 for (let i = LANDET.length - 1; i >= 0; i--) if (vidSt(LANDET[i][2]) && LANDET[i][3] < 0) { if (LANDET[i][1] > 0.5) LANDET[i][3] = -0.93; else LANDET.splice(i, 1); }
 for (let i = LANDET.length - 1; i >= 0; i--) if (LANDET[i][0] === STAKET && backe(LANDET[i][2] - 0.2) + backe(LANDET[i][2] + 0.2) > 0.004) LANDET.splice(i, 1);   // inget staket i backen, det raka kortet skär ner i marken
-const SAKER = LANDET.map(([m, h, x, z], i) => ({ ...kort(m, h, x, z - 0.0017 * (i % 5)), x0: x, z0: z, vajar: m === SOLROS ? 0.025 : m === VIT ? 0.06 : h > 0.5 ? 0.012 : 0 }));
+const SAKER = LANDET.map(([m, h, x, z], i) => ({ ...kort(m, h, x, z - 0.0017 * (i % 5)), x0: x, z0: z, sank: VAXER.has(m) && m !== VIT ? 0.045 * h : 0, vajar: m === SOLROS ? 0.025 : VAXER.has(m) ? (m === VIT ? 0.06 : 0.035) : h > 0.5 ? 0.012 : 0 }));
 const himlen = (m, h, x, y, z, k = 0) => { const w = h * m.image.width / m.image.height, o = skugga(new THREE.Mesh(new THREE.PlaneGeometry(w, h), urklipp(m))); o.castShadow = false; o.customDepthMaterial = djup(m); o.position.set(x, y, z); scen.add(o); return { o, x, k }; };
 const MOLNEN = [himlen(MOLN1, 0.24, -0.95, 1.1, -2.28, 0.03), himlen(MOLN2, 0.17, 0.2, 1.16, -2.29, 0.03), himlen(MOLN1, 0.2, 2.35, 1.1, -2.28, 0.03), himlen(MOLN1, 0.3, -1.25, 2.85, -2.28)], SOLEN = himlen(SOL, 0.36, 1.05, 1.1, -2.3).o;
 
@@ -69,12 +73,14 @@ const ruta = (x, w, h, farg, form, kant = 14) => { x.fillStyle = x.strokeStyle =
   const g = new THREE.Mesh(new THREE.PlaneGeometry(B, D), new THREE.MeshLambertMaterial({ map: tex(c) })); g.rotation.x = -Math.PI / 2; g.position.set(0.72, SIDA + PERR, -0.23 - D / 2); STN.add(g);
   const f = krit(W, 64, ['#B98F63', '#CDA478', '#A1784E']), q = f.getContext('2d'); q.fillStyle = 'rgba(110,74,40,.4)'; for (let i = 1; i < 32; i++) q.fillRect(i * W / 32, 0, 5, 64);
   for (const [w, px, pz, ry] of [[B, 0.72, -0.23, 0], [D, 0.72 + B / 2, -0.23 - D / 2, Math.PI / 2], [D, 0.72 - B / 2, -0.23 - D / 2, -Math.PI / 2]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, PERR), new THREE.MeshLambertMaterial({ map: tex(f) })); m.position.set(px, SIDA + PERR / 2, pz); m.rotation.y = ry; STN.add(m); } }
-{ const W = 900, H = 800, c = duk(W, H), x = c.getContext('2d'), rr = (a, b, w, h, r) => q => { q.beginPath(); q.roundRect(a, b, w, h, r); }, cirkel = (a, b, r) => q => { q.beginPath(); q.arc(a, b, r, 0, 7); };
-  ruta(x, W, H, ['#E8765C', '#F08E74', '#D4614A'], rr(120, 330, 660, 460, 10));   // väggen
-  ruta(x, W, H, ['#F7C53F', '#FBD565', '#E5AE26'], q => { q.beginPath(); q.moveTo(450, 40); q.quadraticCurveTo(470, 40, 490, 60); q.lineTo(860, 330); q.quadraticCurveTo(880, 365, 840, 368); q.lineTo(60, 368); q.quadraticCurveTo(20, 365, 40, 330); q.lineTo(410, 60); q.quadraticCurveTo(430, 40, 450, 40); q.closePath(); });   // taket
-  ruta(x, W, H, ['#4E8FD0', '#6BA6DF', '#3D7BBA'], rr(365, 500, 170, 290, [85, 85, 4, 4]), 12); ruta(x, W, H, ['#F7C53F', '#FBD565', '#E5AE26'], cirkel(505, 660, 10), 0);   // dörren
-  ruta(x, W, H, ['#FFFDF6', '#FFFFFF', '#F4EDE0'], cirkel(450, 225, 74), 0); x.strokeStyle = '#6B4A36'; x.lineCap = 'round'; x.lineWidth = 11; x.beginPath(); x.arc(450, 225, 74, 0, 7); x.stroke(); x.beginPath(); x.moveTo(450, 178); x.lineTo(450, 225); x.lineTo(483, 242); x.stroke();   // klockan
+// huset är Flow-bilden i trä (Sanna 2026-12-14: "build house 3"), urtavlan är tom och får prickar och visare i kod
+const URET = {};
+{ const c = await bild(RQ + 'stationshus/cut/stationshus.png'), W = c.width, H = c.height, UX = 870, UY = 485, UR = 150;
   const h = 0.62, m = skugga(new THREE.Mesh(new THREE.PlaneGeometry(h * W / H, h), urklipp(tex(c)))); m.customDepthMaterial = djup(m.material.map); m.position.set(HUSX, SIDA + PERR + h / 2 - 0.008, -0.56); m.name = 'stationshuset'; m.castShadow = false; STN.add(m);
+  const e = h / H, ur = (b, l, rita) => { const d = duk(b, l), o = new THREE.Mesh(new THREE.PlaneGeometry(b * e, l * e), urklipp(tex(d))); rita(d.getContext('2d')); o.position.set((UX - W / 2) * e, (H / 2 - UY) * e, 0.001); m.add(o); return o; };
+  ur(2 * UR, 2 * UR, x => { x.fillStyle = '#C8955A'; for (let i = 0; i < 12; i++) { const v = i * Math.PI / 6; x.beginPath(); x.arc(UR + 122 * Math.sin(v), UR - 122 * Math.cos(v), i % 3 ? 6 : 11, 0, 7); x.fill(); } });
+  const visare = (l, b, z) => { const o = ur(240, 240, x => { x.strokeStyle = x.fillStyle = '#5A3B2A'; x.lineCap = 'round'; x.lineWidth = b; x.beginPath(); x.moveTo(120, 120 + 14); x.lineTo(120, 120 - l); x.stroke(); x.beginPath(); x.arc(120, 120, 15, 0, 7); x.fill(); }); o.position.z = z; return o; };
+  URET.tim = visare(62, 19, 0.002); URET.min = visare(98, 14, 0.003);
   const f = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.09), KSKUGGA); f.rotation.x = -Math.PI / 2; f.position.set(HUSX, SIDA + PERR + 0.001, -0.55); f.renderOrder = 1; STN.add(f); }
 // ---- tuppen på krönet (Sannas val, tupp 2): vit kant och öga i kod ----
 const rand = (i, r) => { const w = i.width + 2 * r, h = i.height + 2 * r, c = duk(w, h), x = c.getContext('2d'); for (let k = 0; k < 24; k++) x.drawImage(i, r + r * Math.cos(k * Math.PI / 12), r + r * Math.sin(k * Math.PI / 12)); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#FFFDF6'; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'source-over'; x.drawImage(i, r, r); return c; };
@@ -191,8 +197,9 @@ async function bildruta(t) {
   const ihojd = (x, z) => backe(x + o) * djupet(z), bak_ = o > KRON - UPPF - 4.6 && o < KRON + NERF + 4.6;
   if (bak_ || MARK.bojd) { for (const g of MARK) { const P = g.geometry.attributes.position; for (let i = 0; i < P.count; i++) P.setZ(i, bak_ ? ihojd(P.getX(i), g.position.z - P.getY(i)) : 0); P.needsUpdate = true; g.geometry.computeVertexNormals(); } MARK.bojd = bak_; }
   STN.position.x = STOPP[s < 64 ? 0 : 1] - o; STN.visible = Math.abs(STN.position.x) < 4.5;
+  { const k = slag(s) / 2, n = Math.floor(k), u = k - n, v = n + studs(u / 0.3); URET.min.rotation.z = -v * Math.PI / 6; URET.tim.rotation.z = -v * Math.PI / 72 - 0.9; }   // minutvisaren tar ett steg vartannat slag, timvisaren följer långsamt
   { const k = TUPP, x = k.x0 - o, h = ihojd(x, k.z), sk_ = Math.max(bump(70.02, 70.37, s, 0.17), bump(70.6, 70.97, s, 0.2)); k.m.visible = k.flik.visible = Math.abs(x) < 4; k.m.position.set(x, SIDA + h + 0.035 * sk_, k.z); k.m.rotation.z = 0.05 * gunga(s) + 0.1 * bump(70.55, 71.21, s, 0.2); k.flik.position.x = x; k.flik.position.y = SIDA + h + 0.0012; k.m.position.y += 0.012; }
-  SAKER.forEach((k, i) => { const x = k.x0 - o, h = ihojd(x, k.z0); k.m.visible = Math.abs(x) < 4.5; k.m.position.x = x; k.m.rotation.z = k.vajar * gunga(s, 2, i * 0.13); k.m.position.y = k.y + h + Math.abs(Math.sin(k.m.rotation.z)) * k.w / 2; if (k.flik) { k.flik.visible = k.m.visible; k.flik.position.x = x; k.flik.position.y = (k.flikY ??= k.flik.position.y) + h; } });
+  SAKER.forEach((k, i) => { const x = k.x0 - o, h = ihojd(x, k.z0); k.m.visible = Math.abs(x) < 4.5; k.m.position.x = x; k.m.rotation.z = k.vajar * gunga(s, 2, i * 0.13); k.m.position.y = k.y - k.sank + h + Math.abs(Math.sin(k.m.rotation.z)) * k.w / 2; if (k.flik) { k.flik.visible = k.m.visible; k.flik.position.x = x; k.flik.position.y = (k.flikY ??= k.flik.position.y) + h; } });
   MOLNEN.forEach(({ o: m, x, k }) => m.position.x = x - o * k * 0.33 - 0.003 * s); SOLEN.rotation.z = 0.05 * gunga(s);
   const pa = (G, a, b) => { const ya = ihojd(G.position.x + a, TZ), yb = ihojd(G.position.x + b, TZ), v = Math.atan2(yb - ya, b - a); G.rotation.z += v; G.position.y += ya - a * Math.sin(v) + 1.25 * Math.max(0, ihojd(G.position.x + (a + b) / 2, TZ) - (ya + yb) / 2); };   // båda hjulparen på rälsen i backen, på krönet bär det mellersta
   LOK.position.set(TX + 0.015 * Math.sin(s * 0.7) * kor, SIDA + 0.003 + gupp(), TZ); LOK.rotation.z = 0.004 * gunga(s, 1) * kor; pa(LOK, tx(286.9), tx(761.6));

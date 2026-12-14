@@ -21,11 +21,11 @@ export const KLIPP1 = narmast(22.5);   // kaninen byter till vattenkannan medan 
 // bilderna: [sångtid, vy, 'klipp' | 'glid' | 'iris', glidningens längd]. Kameran glider hela tiden vidare i samma värld (Sanna 2026-12-13:
 // "more smooth transitions and variations"). Inga klipp: zoom in på jorden och ut igen till vattenkannan, och ett dyk genom jorden till fröet (Sanna 2026-12-13: "maybe zoom in and out", "more cinematic transition"). Irisen leder till och från de dansande morötterna (vyerna mor*).
 const KAMERA = [
-  [2.8, 'hel', 'glid', 2.7], [6.7, 'grav', 'glid', 1.8], [10.3, 'fro', 'glid', 1.4], [16.0, 'sitt', 'glid', 1.1], [18.2, 'klapp', 'glid', 1.2], [21.3, 'jord', 'glid', 1.25], [23.15, 'vatt', 'glid', 1.75],
+  [2.8, 'hel', 'glid', 2.7], [6.7, 'grav', 'glid', 1.8], [10.3, 'fro', 'glid', 1.3], [12.8, 'froN', 'glid', 1.2], [16.0, 'sitt', 'glid', 1.1], [18.2, 'klapp', 'glid', 1.2], [21.3, 'jord', 'glid', 1.25], [23.15, 'vatt', 'glid', 1.75],
   [27.9, 'rotN', 'glid', 1.9], [30.3, 'rot', 'glid', 1.9], [32.9, 'refr', 'glid', 1.3], [38.1, 'refrN', 'glid', 1.25], [42.95, 'rot', 'glid', 1.3],
   [47.8, 'sol', 'glid', 1.5], [51.4, 'regn', 'glid', 1.1], [54.0, 'blad', 'glid', 1.2], [57.0, 'dag', 'glid', 1.5], [62.4, 'rot', 'glid', 1.6], [67.4, 'refrV', 'glid', 1.2],
   [72.8, 'mor', 'iris'], [76.6, 'morN', 'glid', 4.4], [82.3, 'rotS', 'iris'], [83.2, 'rot', 'glid', 2.7],
-  [86.7, 'dans', 'glid', 1.6], [91.4, 'vink', 'glid', 1.5], [95.46, 'morV', 'iris'], [97.0, 'morH', 'glid', 2.4], [101.53, 'dansV', 'klipp'],
+  [86.7, 'dans', 'glid', 1.6], [B(148), 'morV', 'iris'], [B(152.5), 'morH', 'glid', 3.3], [B(160), 'morM', 'glid', 2.4], [B(168), 'dansV', 'klipp'],
   [105.9, 'dra', 'glid', 1.3], [111.9, 'draN', 'glid', 1.4], [116.95, 'visa', 'glid', 1.15], [119.8, 'nara', 'glid', 1.2], [121.9, 'luft', 'glid', 1.35], [124.54, 'mums', 'glid', 1.25],
   [130.6, 'visa', 'glid', 1.4], [135.4, 'tugg', 'glid', 1.2], [137.4, 'mun', 'glid', 1.2], [140.5, 'nara', 'glid', 1.4], [145.74, 'morB', 'iris'], [146.6, 'morB2', 'glid', 3.4], [151.17, 'dansV', 'iris'], [153.6, 'vink', 'glid', 1.6], [157.2, 'ut', 'glid', 2.4], [160.4, 'slut', 'glid', 2.6],
 ];
@@ -35,7 +35,8 @@ export const KAST = B(200), UPPE = B(202), NER = B(205), FANGA = B(206);   // mo
 export const SITT = [57.6, 63.15];    // sitter och väntar ("Dag för dag")
 export const DYGN = [57.3, 63.0, 2];   // [från, till, varv]: solen och månen går i en båge över himlen, mitt emot varandra, ett varv per "dag för dag" (Sanna 2026-12-13: "moon alternate and sun moving more like sun across sky")
 export const DANS = [[B(144) - 0.2, 105.6], [B(240), 157.5]];   // kaninen dansar i mellanspelet och i slutet (första slaget räknas från början av varje dans)
-export const BLI3D = 158, REGNA = 166;   // slag: de platta morötterna på rosa botten snurrar och blir 3D, och regnet av morötter täcker hela bilden när vi byter till kaninen (klippet i KAMERA ligger på samma slag)
+// Omgång 9 (Sanna 2026-12-14, 1:38: "longer scene"): rosa bilden är 12,2 s i stället för 6,1 (slag 148–168): platta och dansande (148–154), blir 3D (154–160), dansar i 3D (160–166), regnet
+export const BLI3D = 154, REGNA = 168;   // slag: de platta morötterna på rosa botten snurrar och blir 3D, och regnet av morötter täcker hela bilden när vi byter till kaninen (klippet i KAMERA ligger på samma slag)
 export const VINK = [[9.75, 1.6], [92.0, 3.3], [157.6, 3.9], [163.0, 4.2]];   // [start, längd]: "Kom", mellanspelet, slutet
 export const SISTA = B(266);    // sista hoppet, på ett av de sista slagen
 export const IRIS = 165.2;      // sången får klinga ut, kaninen vinkar i hela landskapet, sedan sluter sig kritringen (Sanna: "have longer outro, dont cut it off")

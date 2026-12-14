@@ -22,6 +22,6 @@ for l in (avsnitt / sprak / 'rost.txt').read_text().splitlines():
     ren = json.dumps(re.sub(r'\[[^\]]*\]\s*', '', text), ensure_ascii=False)
     rader.append(f"  {int(namn[:2])}: [{json.dumps(namn)}, {langd:.2f}, {ren}],")
 (avsnitt / f'storyboard/rost-{sprak}.mjs').write_text(
-    f'// {dict(en="Shannys engelska", de="Mamas tyska")[sprak]} repliker, uppmätta med verktyg/rost-en.py (ffprobe, −3 dBFS). Filerna: assets/ljud/roster/{mapp}-{sprak}/\n'
+    f'// {dict(en="Shannys engelska", de="Mamas tyska", pl="Julias polska")[sprak]} repliker, uppmätta med verktyg/rost-en.py (ffprobe, −3 dBFS). Filerna: assets/ljud/roster/{mapp}-{sprak}/\n'
     f'export const ROST_{sprak.upper()} = {{\n' + '\n'.join(rader) + '\n};\n')
 print(f'{len(rader)} repliker → {avsnitt}/storyboard/rost-{sprak}.mjs')

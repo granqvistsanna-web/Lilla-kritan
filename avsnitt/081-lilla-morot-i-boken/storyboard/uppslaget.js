@@ -130,6 +130,7 @@ export async function byggUppslaget(scen) {
     hel: () => [v3(0.08, 0.78, 1.62), v3(0.08, 0.6, -0.1), 30],
     grav: () => [v3(0.16, 0.66, 1.1), v3(0.21, 0.5, 0), 30],
     fro: () => [v3(0.34, 0.63, 0.92), v3(0.25, 0.515, 0), 29],
+    froN: () => [v3(0.27, 0.6, 0.6), v3(0.19, 0.47, 0), 27],                 // tassen, fröet och gropen, nära (Sanna 2026-12-14, 0:14: "a bit still too long")
     klapp: () => [v3(X - 0.05, 0.65, 0.98), v3(X, 0.5, 0), 29],
     vatt: () => [v3(0.12, 0.65, 1.06), v3(0.19, 0.5, 0), 29],
     refr: () => [v3(X - 0.08, 0.65, 1.18), v3(X - 0.02, 0.53, 0), 27],        // refrängens bild: kaninen och blasten
@@ -155,6 +156,7 @@ export async function byggUppslaget(scen) {
     morN: () => [v3(0.12, M + 0.12, 1.42), v3(0, M + 0.325, 0), 30],          // nerifrån, så att de tornar upp sig (Sanna 2026-12-13: "growing more dramatic")
     morV: () => [v3(-0.26, M + 0.25, 1.52), v3(-0.01, M + 0.235, 0), 30],
     morH: () => [v3(0.3, M + 0.3, 1.5), v3(0, M + 0.235, 0), 30],
+    morM: () => [v3(-0.06, M + 0.16, 1.3), v3(0, M + 0.25, 0), 30],           // nära och nerifrån, när de dansar i 3D
     rotS: () => [v3(X, 0.36, 0.52), v3(X, 0.272, 0), 25],                         // morotens spets, nära: moroten växer ner i bilden
     morB: () => [v3(0.34, M + 0.12, 1.5), v3(0.01, M + 0.25, 0), 30],         // den blå bilden: från andra hållet och nerifrån
     morB2: () => [v3(-0.16, M + 0.4, 1.52), v3(0, M + 0.225, 0), 30],
