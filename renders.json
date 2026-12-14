@@ -1,5 +1,5 @@
 {
- "at": 1797231942,
+ "at": 1797231973,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/thumbnail/hjalte.mjs",
@@ -15,14 +15,6 @@
    "koad": 1797203043,
    "start": 1797203509,
    "slut": 1797203803,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa --de",
-   "vad": "render",
-   "koad": 1797203053,
-   "start": 1797203098,
-   "slut": 1797203480,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797231902,
-   "start": 1797231903
+   "start": 1797231903,
+   "slut": 1797231972,
+   "kod": 0
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
