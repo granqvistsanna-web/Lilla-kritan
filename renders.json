@@ -1,5 +1,5 @@
 {
- "at": 1797273416,
+ "at": 1797273418,
  "jobb": [
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
@@ -135,7 +135,8 @@
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
    "vad": "kontroll",
-   "koad": 1797273416
+   "koad": 1797273416,
+   "start": 1797273416
   }
  ]
 }
