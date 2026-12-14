@@ -13558,7 +13558,9 @@
   "rendered": "2026-12-10 06:52 (börjar med Hej hej! (E från 0 s); kritsvepen efter F och H på sista slaget; gissa-musiken tonas ut)",
   "file": "produktion/youtube/mix/mix-abc-e-h/mix-abc-e-h.mp4",
   "status": "schemalagd",
-  "name": "ABC Mix 2: E–H"
+  "name": "ABC Mix 2: E–H",
+  "publish": "2026-12-18 09:00",
+  "youtube": "https://youtu.be/UTlRpKsys6c"
  },
  "jul-mix": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/jul-mix-1209-2311.mp4",
