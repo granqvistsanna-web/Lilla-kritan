@@ -1,5 +1,5 @@
 {
- "at": 1797234402,
+ "at": 1797234412,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -7,14 +7,6 @@
    "koad": 1797225785,
    "start": 1797225785,
    "slut": 1797226434,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
-   "vad": "kort bit",
-   "koad": 1797226162,
-   "start": 1797226162,
-   "slut": 1797226253,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "render",
    "koad": 1797234400,
-   "start": 1797234400
+   "start": 1797234400,
+   "slut": 1797234412,
+   "kod": 0
   }
  ]
 }
