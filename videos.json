@@ -7936,7 +7936,9 @@
   "file": "avsnitt/031-borsta-borsta-bondgarden/film/avsnitt-031-en-grovklipp.mp4",
   "status": "schemalagd",
   "name": "031 Brush Your Teeth on the Farm (EN, förhandsvisning)",
-  "approved": 1796829246541
+  "approved": 1796829246541,
+  "publish": "2027-01-02 09:00",
+  "youtube": "https://youtu.be/fWWxEpHe9Mc"
  },
  "gissa-gris-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-gris-en-1213-1629.mp4",
