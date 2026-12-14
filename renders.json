@@ -1,5 +1,5 @@
 {
- "at": 1797271946,
+ "at": 1797271959,
  "jobb": [
   {
    "text": "avsnitt/064-vintern-i-boken/film/satt-ihop.sh",
@@ -7,14 +7,6 @@
    "koad": 1797270015,
    "start": 1797270016,
    "slut": 1797270176,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/083-taget-gar/scener/spar",
-   "vad": "render",
-   "koad": 1797270127,
-   "start": 1797270127,
-   "slut": 1797270154,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
    "vad": "förhandsvisning",
    "koad": 1797271943,
-   "start": 1797271943
+   "start": 1797271943,
+   "slut": 1797271959,
+   "kod": 0
   }
  ]
 }
