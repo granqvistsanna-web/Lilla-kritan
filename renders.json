@@ -1,5 +1,5 @@
 {
- "at": 1797225787,
+ "at": 1797225898,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa --de",
@@ -39,14 +39,6 @@
    "koad": 1797202634,
    "start": 1797202890,
    "slut": 1797203006,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/mat/pannkakor",
-   "vad": "render",
-   "koad": 1797202773,
-   "start": 1797202773,
-   "slut": 1797202825,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "kontroll",
    "koad": 1797225701,
-   "start": 1797225701
+   "start": 1797225701,
+   "slut": 1797225897,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
