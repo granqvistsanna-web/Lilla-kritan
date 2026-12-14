@@ -1,5 +1,5 @@
 {
- "at": 1797231802,
+ "at": 1797231824,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
@@ -120,6 +120,11 @@
    "start": 1797231786,
    "slut": 1797231802,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/083-taget-gar/scener/spar",
+   "vad": "render",
+   "koad": 1797231824
   }
  ]
 }
