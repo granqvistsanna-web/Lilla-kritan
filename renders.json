@@ -1,5 +1,5 @@
 {
- "at": 1797280649,
+ "at": 1797280651,
  "jobb": [
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
@@ -16,14 +16,6 @@
    "start": 1797273893,
    "slut": 1797274077,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/084-ett-tva-tre/scener/angen",
-   "vad": "förhandsvisning",
-   "koad": 1797273877,
-   "start": 1797273877,
-   "slut": 1797273889,
-   "kod": 0
   },
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
@@ -130,7 +122,10 @@
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "förhandsvisning",
-   "koad": 1797280649
+   "koad": 1797280649,
+   "start": 1797280649,
+   "slut": 1797280649,
+   "kod": 1
   }
  ]
 }
