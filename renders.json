@@ -1,14 +1,6 @@
 {
- "at": 1797270337,
+ "at": 1797270415,
  "jobb": [
-  {
-   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797242226,
-   "start": 1797242226,
-   "slut": 1797242331,
-   "kod": 0
-  },
   {
    "text": "avsnitt/065-varen-i-boken/scener/boken",
    "vad": "kontroll",
@@ -125,7 +117,9 @@
    "text": "avsnitt/065-varen-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797270192,
-   "start": 1797270192
+   "start": 1797270192,
+   "slut": 1797270415,
+   "kod": 0
   },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
