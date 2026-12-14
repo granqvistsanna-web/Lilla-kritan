@@ -1,5 +1,5 @@
 {
- "at": 1797234400,
+ "at": 1797234402,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -126,6 +126,12 @@
    "start": 1797232832,
    "slut": 1797232884,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/083-taget-gar/scener/spar",
+   "vad": "render",
+   "koad": 1797234400,
+   "start": 1797234400
   }
  ]
 }
