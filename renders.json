@@ -1,5 +1,5 @@
 {
- "at": 1797271378,
+ "at": 1797271396,
  "jobb": [
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/scener/boken",
@@ -126,6 +126,11 @@
    "start": 1797271368,
    "slut": 1797271377,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/084-ett-tva-tre/scener/angen",
+   "vad": "förhandsvisning",
+   "koad": 1797271395
   }
  ]
 }
