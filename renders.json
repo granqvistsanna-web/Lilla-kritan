@@ -1,5 +1,5 @@
 {
- "at": 1797270016,
+ "at": 1797270018,
  "jobb": [
   {
    "text": "avsnitt/065-varen-i-boken/scener/boken",
@@ -126,6 +126,12 @@
    "start": 1797269979,
    "slut": 1797270015,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/064-vintern-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797270015,
+   "start": 1797270016
   }
  ]
 }
