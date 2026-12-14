@@ -1,5 +1,5 @@
 {
- "at": 1797226065,
+ "at": 1797226162,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa --de",
@@ -39,14 +39,6 @@
    "koad": 1797202634,
    "start": 1797202890,
    "slut": 1797203006,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/mat/spagetti",
-   "vad": "render",
-   "koad": 1797202825,
-   "start": 1797202825,
-   "slut": 1797202883,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "kort bit",
    "koad": 1797226062,
-   "start": 1797226062
+   "start": 1797226062,
+   "slut": 1797226162,
+   "kod": 0
   }
  ]
 }
