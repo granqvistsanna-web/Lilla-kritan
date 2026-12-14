@@ -1,14 +1,6 @@
 {
- "at": 1797271544,
+ "at": 1797271679,
  "jobb": [
-  {
-   "text": "avsnitt/083-taget-gar/scener/spar",
-   "vad": "förhandsvisning",
-   "koad": 1797269829,
-   "start": 1797269829,
-   "slut": 1797270051,
-   "kod": 0
-  },
   {
    "text": "avsnitt/064-vintern-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -61,7 +53,9 @@
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "förhandsvisning",
    "koad": 1797270334,
-   "start": 1797270335
+   "start": 1797270335,
+   "slut": 1797271678,
+   "kod": 0
   },
   {
    "text": "avsnitt/065-varen-i-boken/scener/boken",
