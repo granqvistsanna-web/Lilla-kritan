@@ -1,5 +1,5 @@
 {
- "at": 1797274089,
+ "at": 1797274117,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -7,14 +7,6 @@
    "koad": 1797273141,
    "start": 1797273141,
    "slut": 1797273180,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/084-ett-tva-tre/scener/angen",
-   "vad": "förhandsvisning",
-   "koad": 1797273141,
-   "start": 1797273142,
-   "slut": 1797273151,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "förhandsvisning",
    "koad": 1797274087,
-   "start": 1797274087
+   "start": 1797274087,
+   "slut": 1797274117,
+   "kod": 0
   }
  ]
 }
