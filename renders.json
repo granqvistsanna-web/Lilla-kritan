@@ -1,5 +1,5 @@
 {
- "at": 1797243244,
+ "at": 1797244276,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -15,14 +15,6 @@
    "koad": 1797232556,
    "start": 1797232887,
    "slut": 1797240420,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1797232832,
-   "start": 1797232832,
-   "slut": 1797232884,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1797243242,
-   "start": 1797243242
+   "start": 1797243242,
+   "slut": 1797244276,
+   "kod": 0
   }
  ]
 }
