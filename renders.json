@@ -1,5 +1,5 @@
 {
- "at": 1797272020,
+ "at": 1797272098,
  "jobb": [
   {
    "text": "avsnitt/065-varen-i-boken/film/satt-ihop.sh",
@@ -126,6 +126,11 @@
    "vad": "kontroll",
    "koad": 1797272019,
    "start": 1797272019
+  },
+  {
+   "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
+   "vad": "förhandsvisning",
+   "koad": 1797272098
   }
  ]
 }
