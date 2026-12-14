@@ -22164,9 +22164,10 @@
   "sec": 8,
   "tags": [],
   "note": "zoom in on mouse happy kawaii wave",
-  "fixed": false,
+  "fixed": true,
   "at": 1797273359882,
-  "render": "2026-12-14 19:28 (förhandsvisning 4: starkare färger, luftigare titel, två hjul på loket, klockan står still, gula tågscenen borta)"
+  "render": "2026-12-14 19:28 (förhandsvisning 4: starkare färger, luftigare titel, två hjul på loket, klockan står still, gula tågscenen borta)",
+  "fixedAt": 1797275609068
  },
  "i7ghb6labsmxnm6djv": {
   "ep": "083",
@@ -22174,8 +22175,9 @@
   "sec": 43,
   "tags": [],
   "note": "zoom in",
-  "fixed": false,
+  "fixed": true,
   "at": 1797273398299,
-  "render": "2026-12-14 19:28 (förhandsvisning 4: starkare färger, luftigare titel, två hjul på loket, klockan står still, gula tågscenen borta)"
+  "render": "2026-12-14 19:28 (förhandsvisning 4: starkare färger, luftigare titel, två hjul på loket, klockan står still, gula tågscenen borta)",
+  "fixedAt": 1797275609068
  }
 }
