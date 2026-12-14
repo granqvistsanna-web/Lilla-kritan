@@ -1,5 +1,5 @@
 {
- "at": 1797280975,
+ "at": 1797280977,
  "jobb": [
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/064-vintern-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797280974
+   "koad": 1797280974,
+   "start": 1797280974
   }
  ]
 }
