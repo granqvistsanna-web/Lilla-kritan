@@ -1,0 +1,46 @@
+01-titta-en-bok  [warm] Schau mal! Ein Buch!
+02-kvall-i-boken  [happy] Oh! Im Buch ist es schon Abend.
+03-var-ar-manen  [curious] Ist das dunkel! Wo ist denn der Mond?
+04-kritan-ritar-runt  [warm] Schau mal, der Malstift malt was Rundes.
+05-vad-blir-det  [curious] Was wird das wohl?
+06-manen  [happy] Der Mond! Jetzt leuchtet der Schnee.
+07-vems-oron  [curious] Zwei lange Ohren! Wem gehören die denn?
+08-hej-kaninen  [happy] Ein Hase! Hallo, kleiner Hase!
+09-vaken-sa-sent  [curious] Bist du noch wach, kleiner Hase?
+10-manen-och-stjarnorna  [warm] Am Abend leuchtet der Mond. Und die Sterne.
+11-var-ar-stjarnorna  [curious] Aber da sind ja gar keine Sterne! Wo sind die denn?
+12-nagot  [curious] Der Malstift malt was. Was wird das wohl?
+13-en-stjarna  [happy] Ein Stern! Bitte schön, kleiner Hase.
+14-tack-kritan  [happy] Danke, lieber Malstift!
+15-en-stjarna-1  [warm] Ein Stern.
+15b-om-du-hoppar  [curious] Hüpf mal, kleiner Hase! Vielleicht kommt noch ein Stern?
+16-blink-tva  [playful] Hopp, hopp… pling! Zwei Sterne.
+17-blink-tre  [playful] Hopp, hopp… pling! Drei Sterne!
+17b-vi-raknar  [happy] Wir zählen! Eins… zwei… drei! Drei Sterne!
+18-stjarnfall  [surprised] Oh! Eine Sternschnuppe!
+18c-onska  [warm] Wünsch dir was, kleiner Hase.
+19-vad-fint  [warm] Wie schön!
+20-i-snon  [curious] Schau mal, da im Schnee.
+21-spar  [happy] Spuren! Hier ist jemand gelaufen.
+22-sma-spar  [curious] Ganz kleine Spuren. Von wem sind die denn?
+23-en-fagel  [happy] Ein Vogel! Das sind Vogelspuren!
+24-hopp-spar  [curious] Hopp, hopp, hopp. Und von wem sind die?
+25-en-ekorre  [happy] Ein Eichhörnchen! Hallo, kleines Eichhörnchen!
+26-till-stubben  [curious] Und die hier gehen bis zum Baumstumpf.
+27-kaninens-egna-spar  [laughs] Haha! Das sind ja deine eigenen Spuren, kleiner Hase!
+28-langa-och-sma  [warm] Zwei lange und zwei kleine.
+28b-lagga-dig-och-sova  [curious] Na, kleiner Hase, bist du müde?
+28c-ett-litet-bo  [warm] Der Vogel ist auch müde. Der Malstift malt ihm was!
+28d-ett-fagelbo  [happy] Ein Nest! Gute Nacht, kleiner Vogel.
+28e-hal-i-tradet  [warm] Und das Eichhörnchen schläft im Baum. Gute Nacht, kleines Eichhörnchen!
+29-snon-ar-kall  [surprised] Oh! Der Schnee ist zu kalt zum Schlafen.
+29b-nagot-mjukt  [curious] Der Malstift malt was Weiches. Was wird das wohl?
+29c-ett-tacke  [happy] Eine Decke! Bitte schön, kleiner Hase.
+30-mysig-vinterkvall  [warm] Ist das ein schöner Winterabend!
+31-skont-under-tacket  [curious] Na, ist es schön warm unter der Decke?
+32-vad-skont  [cheerful] Ja, schön kuschelig!
+33-da-sager-vi-hej-da  [warm] Jetzt sagen wir Tschüss.
+34-hej-da-manen  [warm] Tschüss, lieber Mond!
+35-hej-da-stjarnorna  [warm] Tschüss, ihr Sterne!
+36-hej-da-fageln-ekorren  [warm] Tschüss, kleiner Vogel! Tschüss, kleines Eichhörnchen!
+37-hej-da-kaninen  [happy] Tschüss, kleiner Hase! Bis bald!

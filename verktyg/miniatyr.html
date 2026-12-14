@@ -240,9 +240,9 @@ const MINIATYRER = [
     sv:{ tid:'2:39', titel:['Blinka','lilla stjärna'], yt:'Blinka lilla stjärna ⭐🌙 | Barnvisa om stjärnan på natthimlen | Lilla Kritan' } },   // bara svenska
   { id:'015', bild:'avsnitt/015-ba-ba-vita-lamm/thumbnail/miniatyr-utan-text.png', farg:'#E05E60',
     sv:{ tid:'1:29', titel:['Bä, bä,','vita lamm'], yt:'Bä, bä, vita lamm 🐑🧦 | Barnvisa om lammet som får strumpor | Lilla Kritan' } },   // bara svenska
-  { id:'083', bild:'avsnitt/083-taget-gar/thumbnail/miniatyr-utan-text.png', farg:'#F7C53F',   // hjälten: thumbnail/hjalte.mjs (musen i loket och lammet i vagnen vinkar); stationstakets gula, så att den inte liknar 012 (blått tåg, blå strimma). Tid ur förhandsvisningen (byt mot slutfilmens)
+  { id:'083', sang:1, bild:'avsnitt/083-taget-gar/thumbnail/miniatyr-utan-text.png', farg:'#F7C53F',   // hjälten: thumbnail/hjalte.mjs (musen i loket och lammet i vagnen vinkar); stationstakets gula, så att den inte liknar 012 (blått tåg, blå strimma). Tid ur förhandsvisningen (byt mot slutfilmens)
     sv:{ tid:'1:51', titel:['Tåget','går'], yt:'Tåget går 🚂💨 | Barnsång om tåg – musen kör och hämtar lammet | Lilla Kritan' } },
-  { id:'082', bild:'avsnitt/082-traktorn-kor-i-boken/thumbnail/miniatyr-utan-text.png', farg:'#DE3F2E',   // hjälten: thumbnail/hjalte.mjs (kaninen jublar och vinkar i gröna traktorn); släpets röda, så att den inte liknar 014. Tid uppskattad (byt mot slutfilmens)
+  { id:'082', sang:1, bild:'avsnitt/082-traktorn-kor-i-boken/thumbnail/miniatyr-utan-text.png', farg:'#DE3F2E',   // hjälten: thumbnail/hjalte.mjs (kaninen jublar och vinkar i gröna traktorn); släpets röda, så att den inte liknar 014. Tid uppskattad (byt mot slutfilmens)
     sv:{ tid:'2:20', titel:['Traktorn','kör!'], yt:'Traktorn kör 🚜🥕 | Barnsång om traktor – kaninen kör morötter till hästen | Lilla Kritan' },
     en:{ tid:'2:20', titel:['Tractor','Song'], yt:'The Tractor Song 🚜🥕 | Tractor Song for Kids – the bunny brings carrots to the horse | Tiny Crayon TV' } },   // en: ingen engelsk sång än, tid och yt är förslag
   { id:'014', bild:'avsnitt/014-grona-traktorn/thumbnail/miniatyr-utan-text.png', farg:'#3E9B35',
@@ -555,7 +555,7 @@ async function rita() {
   }
   for (const svg of document.querySelectorAll('svg[data-id]')) {
     const m = MINIATYRER.find(x => x.id === svg.dataset.id);
-    await miniatyr.strimma(svg.querySelector('.topp'), { farg: m.farg, titel: m[lang].titel, cirkel: m[lang].cirkel || [minuter(m[lang].tid), 'min'], jul: m.jul, abc: m.abc, etikett: m[lang].etikett, del: m.del, cirkelHoger: m.cirkelHoger, kanal: medKanal ? KANAL[lang] : '' });
+    await miniatyr.strimma(svg.querySelector('.topp'), { farg: m.farg, titel: m[lang].titel, cirkel: m[lang].cirkel || [minuter(m[lang].tid), 'min'], jul: m.jul, abc: m.abc, etikett: m[lang].etikett, del: m.del, sang: m.sang, cirkelHoger: m.cirkelHoger, kanal: medKanal ? KANAL[lang] : '' });
   }
   document.body.dataset.klar = '1';
 }

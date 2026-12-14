@@ -1,0 +1,43 @@
+01-titta-en-bok  [warm] Schau mal! Ein Buch!
+02-vinter-i-boken  [happy] Oh! Im Buch ist Winter!
+03-en-damm  [warm] Da ist ein Teich. Der glänzt ja richtig!
+04-hej-kaninen  [happy] Hallo, kleiner Hase!
+04b-tva-vantar  [happy] Du hast ja Handschuhe an! Ein Handschuh… zwei Handschuhe!
+05-leka-pa-dammen  [curious] Willst du auf dem Teich spielen, kleiner Hase?
+06-kaninen-halkade  [surprised] Ups! Ausgerutscht!
+07-dammen-har-frusit  [warm] Der Teich ist zugefroren. Das ist Eis!
+08-isen-ar-hard  [playful] Klopf, klopf! Das Eis ist hart.
+09-kall-och-hal  [warm] Und kalt… und rutschig!
+10-hur-ska-kaninen-leka  [curious] Hm… wie kann der Hase denn auf dem Eis spielen?
+11-kritan-ritar-langt  [warm] Schau mal, der Malstift malt was Langes.
+12-tva-vad-blir-det  [curious] Zwei Stück! Hm… was wird das wohl?
+13-skridskor  [happy] Schlittschuhe! Bitte schön, kleiner Hase.
+14-tack-kritan  [happy] Danke, lieber Malstift!
+15-tar-pa-skridskorna  [warm] Und jetzt anziehen!
+15b-tva-skridskor  [playful] Ein Schlittschuh… zwei Schlittschuhe!
+16-aker-skridskor  [happy] Juhu! Der Hase läuft Schlittschuh!
+17-det-gar-fort  [surprised] Hui, ist das schnell!
+18-rakt-in-i-snon  [surprised] Huch! Mitten im Schnee gelandet!
+19-sno-pa-oronen  [laughs] Haha! Du hast ja Schnee auf den Ohren!
+24b-for-fort  [warm] Das war zu schnell. Langsam, langsam, kleiner Hase.
+25-glid-stopp-1  [playful] Gleiten, gleiten… stopp!
+26-vem-piper  [curious] Piep, piep! Wer ist das denn?
+27-en-fagel-halkar  [surprised] Ein Vogel! Ups, der rutscht ja auch!
+28-hej-fageln  [happy] Hallo, kleiner roter Vogel!
+29-fageln-vill-aka  [curious] Willst du auch Schlittschuh laufen, kleiner Vogel?
+29b-nagot-litet  [curious] Der Malstift malt was ganz Kleines. Was wird das wohl?
+29c-sma-skridskor-fageln  [happy] Winzige Schlittschuhe! Bitte schön, kleiner Vogel.
+29e-tva-sma-skridskor  [playful] Eins… zwei! Zwei kleine Schlittschuhe!
+30-glid-stopp-2  [playful] Gleiten, gleiten… stopp!
+31-fageln-aker  [happy] Der Vogel läuft auch Schlittschuh!
+31b-tva-som-aker  [happy] Der Hase… und der Vogel! Zwei Freunde auf dem Eis!
+32-glid-stopp-3  [playful] Gleiten, gleiten… stopp!
+33-en-stor-ring  [happy] Schau mal! Da ist ein großer Kreis im Eis!
+34b-halkade-igen  [surprised] Ups! Wieder ausgerutscht!
+35-harlig-vinterdag  [happy] War das ein schöner Wintertag!
+36-varma-tassarna  [curious] Na, kleiner Hase? Willst du nach Hause, die Pfoten wärmen?
+37-ja-gor-det  [warm] Ja, mach das!
+38-da-sager-vi-hej-da  [warm] Jetzt sagen wir Tschüss.
+39-hej-da-fageln  [happy] Tschüss, kleiner Vogel!
+41-hej-da-dammen  [playful] Tschüss, Teich!
+42-hej-da-kaninen  [warm] Tschüss, kleiner Hase! Bis bald!

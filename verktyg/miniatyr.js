@@ -136,7 +136,18 @@ function delMarke(g, siffra) {
     'stroke-width': 20, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', filter: 'url(#mi-vax-latt)' }, m);
 }
 
-async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = null, abc = null, etikett = '', del = '', cirkelHoger = false }) {
+// Sång (Kritans musik, Sanna 2026-12-14: det ska synas att det är en sång): en not som klistermärke under titeln.
+// Röd på ljus strimma, gul på mörk, så att den syns i 168 px. Behöver ingen översättning.
+function notMarke(g, ljus) {
+  const f = ljus ? '#E8463A' : GUL, m = el('g', { transform: 'translate(326 612) rotate(8) scale(1.4) translate(-58 -52)', filter: 'url(#mi-skugga)' }, g);
+  for (const a of [{ fill: '#fff', stroke: '#fff', 'stroke-width': 30, 'stroke-linejoin': 'round' }, { fill: f }]) {   // vita kanten först, sedan noten
+    const n = el('g', a, m);
+    for (const [x, y] of [[22, 90], [84, 78]]) el('ellipse', { cx: x, cy: y, rx: 21, ry: 16, transform: `rotate(-20 ${x} ${y})` }, n);
+    el('path', { d: 'M31 20 L104 4 L104 78 L92 78 L92 32 L43 43 L43 90 L31 90 Z' }, n);
+  }
+}
+
+async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = null, abc = null, etikett = '', del = '', sang = false, cirkelHoger = false }) {
   if (jul) cirkel = [];
   const svg = parent.ownerSVGElement; defs(svg);
   await document.fonts.load('600 100px Fredoka', titel.join(' ') + kanal + etikett + '0123456789 min');
@@ -181,6 +192,7 @@ async function strimma(parent, { farg, titel, kanal = '', cirkel = [], jul = nul
   if (kanal) text(kanal, 196, 664, 40, 300, fg, g, { opacity: 0.95, transform: 'rotate(-7 196 664)' });
   if (jul) julpynt(g, jul.lucka);
   if (del) delMarke(cirkelHoger ? el('g', { transform: 'translate(0 -40)' }, g) : g, del);
+  if (sang) notMarke(g, ljus);
   return g;
 }
 
