@@ -1,5 +1,5 @@
 {
- "at": 1797226063,
+ "at": 1797226065,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa --de",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "kort bit",
-   "koad": 1797226062
+   "koad": 1797226062,
+   "start": 1797226062
   }
  ]
 }
