@@ -10840,7 +10840,9 @@
   "file": "produktion/youtube/alfabet/abc-k-recept-3/abc-k-recept-3.mp4",
   "status": "schemalagd",
   "name": "Kritans ABC K – Kaninen har kalas",
-  "approved": 1796829246541
+  "approved": 1796829246541,
+  "publish": "2026-12-24 12:00",
+  "youtube": "https://youtu.be/B7QhZFNVMv4"
  },
  "ABC-m3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-m3-1206-2017.mp4",
