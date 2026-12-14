@@ -25,6 +25,15 @@ Gäller alla `avsnitt/*/pl/rost.txt`. Skriven 13 dec 2026 av Claude. **Ingen pol
 | löv / träd / ekollon / svamp / flugsvamp | listek, listki / drzewo / żołądź, żołędzie / grzybek / muchomor |
 | halsduk / stövlar / pöl / regn | szalik / kaloszki / kałuża / deszczyk |
 | hink / spade / sandslott | wiaderko / łopatka / zamek z piasku |
+| blåbär / buske / korg / stubbe | jagoda, jagody / krzaczek / koszyk / pieniek |
+| äpple / pall, trappsteg | jabłko, jabłka / schodki |
+| klossar / cirkel, fyrkant, trekant / hål | klocki / kółko, kwadrat, trójkąt / dziurka |
+| lampa / tänd, släck (klick) / nalle / god natt | lampka / pstryk / miś / dobranoc, słodkich snów |
+| potta / kissa, kiss / toapapper / klistermärke | nocniczek / siusiu / papier toaletowy / naklejka |
+| frukost / smörgås / glas mjölk | śniadanko / kanapka / szklanka mleka |
+| badboll / propp / vass / smultron / grässtrå | piłka plażowa / zatyczka / trzciny / poziomka, poziomki / trawka |
+| morot / frön / odlingslåda / moln | marchewka / nasionka / grządka / chmurka |
+| tittut | A kuku! |
 | räkna i takt med en rörelse | Raz, dwa, trzy! |
 | räkna saker | jeden, dwa, trzy (femininum: jedna, dwie, trzy; neutrum: jedno, dwa, trzy) |
 
@@ -43,6 +52,7 @@ Gäller alla `avsnitt/*/pl/rost.txt`. Skriven 13 dec 2026 av Claude. **Ingen pol
 | leoparden | lamparcik | m | lamparciku (osäker) |
 | tvättbjörnen | szop, szop pracz | m | szopiku (osäker) |
 | kon | krówka | f | krówko |
+| ankungen / mullvaden | kaczuszka / krecik | f / m | kaczuszko / kreciku |
 | fåglarna / ekorren | ptaszki / wiewiórka | ptaszek m, wiewiórka f | ptaszki / wiewiórko |
 
 Verb i dåtid och adjektiv följer genus: *lisek zmókł*, *zebra zmokła*. Aldrig egna namn.

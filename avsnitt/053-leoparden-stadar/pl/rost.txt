@@ -1,0 +1,45 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-en-trekant  [happy] Och! Trójkąt!
+04-hej-leoparden  [happy] Cześć, lamparciku!
+05-lekt-med-klossarna  [curious] Bawiłeś się klockami?
+06-ja-vad-kul  [happy] Ale fajnie!
+07-oj-klossar-overallt  [laughs] Ojej! Wszędzie klocki!
+08-en-cirkel  [warm] Kółko.
+09-en-fyrkant  [warm] Kwadrat.
+10-och-en-trekant  [happy] I trójkąt!
+11-ska-vi-stada  [cheerful] Posprzątamy klocki?
+12-ja-bra-ide  [happy] Dobry pomysł!
+13-oj-da  [surprised] Oj! Kółko spadło!
+14-korgen-ar-full  [curious] Koszyk jest już pełny!
+15-far-inte-plats  [warm] Klocki się nie mieszczą.
+16-inte-sa-latt  [warm] Och. Kwadrat też spadł.
+17-vad-gor-vi-nu  [curious] Hmm… gdzie schowamy klocki?
+18-kritan-ritar-nagot  [happy] Patrz! Kredka rysuje coś na klocki!
+19-en-lada  [happy] Pudełko! Ma trzy dziurki!
+20-varsagod  [warm] Proszę, lamparciku! Pudełko na klocki!
+21-tycker-du-om-ladan  [curious] Podoba ci się pudełko?
+22-den-ar-sa-fin  [happy] Tak, jest śliczne!
+24-tack-kritan  [happy] Dziękujemy, kredko!
+25-vad-ska-du-gora  [curious] A co zrobisz z trójkątem?
+26-oj-en-hatt  [laughs] Ojej! Czapka z trójkąta!
+27-en-spetsig-hatt  [happy] Spiczasta czapka!
+28-hoppsan  [chuckles] Ups! Czapka spadła!
+29-forst-cirkeln  [cheerful] Sprzątamy! Najpierw kółko.
+30-inte-dar  [curious] Hmm… to nie ta dziurka!
+31-ner-i-halet-1  [playful] Kółko do okrągłej dziurki… pyk!
+32-dar-passade-den  [happy] Hura! Pasuje!
+33-och-fyrkanten  [cheerful] Teraz kwadrat!
+34-ner-i-halet-2  [playful] Do kwadratowej dziurki… pyk!
+35-var-ar-trekanten  [surprised] A teraz trójkąt… Och! Gdzie jest trójkąt?
+36-vet-inte-var  [curious] Wiesz, gdzie jest, lamparciku?
+37-kan-du-hjalpa  [warm] Pomożesz lamparcikowi? Widzisz trójkąt?
+38-ja-dar  [happy] Jest! Za kaktusem!
+39-ner-i-halet-3  [playful] Trójkąt do trójkątnej dziurki… pyk!
+40-nu-ar-det-statat  [happy] Posprzątane!
+41-alla-i-ladan  [happy sigh] Kółko, kwadrat i trójkąt. Wszystko w pudełku!
+42-det-skramlar  [laughs] Słyszysz? Stuk, stuk!
+43-kul-att-stada  [warm] Podobało ci się sprzątanie?
+44-tyckte-jag-ocksa  [happy] Tak! Mnie też!
+45-hej-da-leoparden  [happy] Pa, pa, lamparciku! Pa, pa, klocki!
+46-vi-ses-snart  [warm] Do zobaczenia!

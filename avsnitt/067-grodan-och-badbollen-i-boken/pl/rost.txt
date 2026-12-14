@@ -1,0 +1,53 @@
+01-titta-en-bok  [warm] Zobacz! Książeczka!
+02-sommar-i-boken  [happy] Och! W książeczce jest lato!
+03-solen-skiner  [warm] Słoneczko świeci nad stawkiem.
+04-hej-grodan  [happy] Cześć, żabko!
+05-vad-vill-du-gora  [curious] Co chcesz dziś robić, żabko?
+06-leka-vid-dammen  [happy] O, chcesz się bawić nad stawkiem!
+07-inget-att-leka-med  [warm] Ojej! Ale nie ma się czym bawić.
+08-kritan-ritar-nagot  [warm] Patrz, kredka coś rysuje!
+09-vad-blir-det-nu  [curious] Hmm… co to będzie?
+10-en-badboll  [happy] Piłka plażowa! Proszę, żabko.
+11-tack-kritan  [happy] Dziękujemy, kredko!
+12-alldeles-platt  [warm] Ojej! Piłka jest całkiem płaska!
+13-blasa-upp-bollen  [curious] Nadmuchamy ją?
+14-blas-puh  [playful] Dmuch, dmuch… puf!
+15-bollen-ar-liten  [warm] Mała piłka.
+16-lite-storre  [warm] Trochę większa.
+17-bollen-ar-stor  [happy] A teraz jest duża!
+18-dar-flog-bollen  [surprised] Hop! Piłka odleciała!
+19-platt-som-pannkaka  [laughs] Ha, ha! Płaska jak naleśnik… na główce!
+20-bollen-behover-propp  [warm] Potrzebna jest zatyczka!
+21-en-gang-till-puh  [playful] Jeszcze raz. Dmuch, dmuch… puf!
+22-i-med-proppen  [warm] I wkładamy zatyczkę. Już!
+23-vem-kommer-dar  [curious] A kto tam jest w trzcinach?
+24-en-gul-ankunge  [happy] Mała żółta kaczuszka! Cześć, kaczuszko!
+25-vill-du-ocksa-leka  [curious] Też chcesz się pobawić piłką, kaczuszko?
+26-leka-tillsammans  [happy] Hura! Bawimy się razem!
+27-ett-tva-tre-kasta  [playful] Raz, dwa, trzy… rzucamy!
+28-plask  [happy] Chlup!
+29-puttar-med-nabben  [warm] Hop, dzióbkiem… i piłka wraca!
+30-den-flog-langt  [surprised] Och! Ale daleko poleciała!
+31-var-ar-badbollen  [curious] Gdzie jest piłka?
+32-dar-bland-bladen  [happy] O, tu jest! W zielonych listkach.
+33-hittat-nagot-rott  [curious] Co znalazłaś? Coś czerwonego!
+34-sma-roda-smultron  [happy] Poziomki! Małe, czerwone poziomki.
+35-ska-du-plocka  [curious] Zbieramy poziomki, żabko?
+36-rullade-ur-handen  [surprised] Ojej! Wszystkie się poturlały!
+37-bara-ett-streck  [curious] Tylko jedna kreska? Co to będzie?
+38-ett-stra  [happy] Długa trawka! Proszę, żabko.
+39-tack-for-straet  [happy] Dziękujemy, kredko!
+40-ett-smultron  [playful] Jedna poziomka… pyk!
+41-tva-smultron  [playful] Dwie poziomki… pyk!
+42-tre-smultron  [happy] Trzy poziomki… pyk!
+43-till-ankungen  [warm] Jedna dla kaczuszki.
+44-till-grodan-mums  [happy] I jedna dla żabki. Mniam!
+45-det-sista-till-dig  [warm] A ostatnia… jest dla ciebie!
+46-fin-sommardag  [happy] Ale to był piękny letni dzień!
+47-sova-middag  [curious] Co mówisz, żabko? Czas na drzemkę?
+48-bra-ide  [warm] Świetny pomysł!
+49-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+50-hej-da-ankungen  [happy] Pa, pa, kaczuszko!
+51-hej-da-badbollen  [playful] Pa, pa, piłko!
+52-hej-da-smultronen  [warm] Pa, pa, poziomki!
+53-hej-da-grodan-vi-ses  [warm] Pa, pa, żabko! Do zobaczenia!

@@ -8,7 +8,7 @@ En bilderbok utan sång, berättad i den uppfällbara boken (Kritans bok, leopar
 
 Kapitlen är räknade ur radtiderna (`storyboard/rader.mjs`, 2026-12-13) och avrundat nedåt, minst 10 s per kapitel. Boken är introt, så filmen och raderna börjar båda på 0:00. Ändras filmen: räkna om kapitlen och undertexterna.
 
-Inga ljud kräver kredit: fåglarnas pip är tagning 1–3 och 6 (CC0, inte den femte som är CC BY), mattan är `skog-lugn` (ElevenLabs), resten CC0, ElevenLabs eller äldre egna effekter utan kreditkrav i `assets/ljud/effekter/README.md`.
+Ett ljud kräver kredit: `klonk-1` (CC BY 4.0), som står i beskrivningen. Resten gör det inte: fåglarnas pip är tagning 1–3 och 6 (CC0, inte den femte som är CC BY), mattan är `skog-lugn` (ElevenLabs), resten CC0, ElevenLabs eller äldre egna effekter utan kreditkrav i `assets/ljud/effekter/README.md`.
 
 Titeln följer samma mönster som 075–077 (bytt 2026-12-13, Sanna: *"Ja, byt titel"*).
 
@@ -45,6 +45,8 @@ En bilderbok i vaxkrita för de minsta, ungefär 1–3 år. Berättaren pratar m
 4:04 Hej då, leoparden!
 
 Lilla Kritan är tecknade sånger och berättelser i vaxkrita för små barn: en sak i taget och mycket upprepning.
+
+Ljud: Soft hit wooden block by jorickhoofd (freesound.org), CC BY 4.0.
 
 Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berättelser för de minsta.
 

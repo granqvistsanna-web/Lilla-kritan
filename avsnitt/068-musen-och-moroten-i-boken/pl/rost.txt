@@ -1,0 +1,53 @@
+01-titta-en-bok  [warm] Zobacz! Książeczka!
+02-var-i-boken  [happy] Och! W książeczce jest wiosna!
+03-odlingsladan-ar-tom  [curious] Grządka jest pusta. Co tu urośnie?
+04-vad-blir-det  [curious] Hmm… co to będzie?
+05-en-morot  [happy] Marchewka! A w środku są nasionka.
+06-hej-musen  [happy] Cześć, myszko!
+07-ska-du-odla  [curious] Posiejemy marchewkę?
+08-varsagod-frona  [warm] Proszę, myszko. Nasionka dla ciebie!
+09-tack-kritan  [happy] Dziękujemy, kredko!
+10-ett-fro-1  [playful] Jedno nasionko… pyk!
+11-ett-fro-2  [playful] Jedno nasionko… pyk!
+12-ett-fro-3  [playful] Jedno nasionko… pyk!
+13-klapp-klapp  [warm] Klep, klep. Nasionka są już w ziemi.
+14-frona-ar-torstiga  [curious] Jeszcze nic nie rośnie. Nasionkom chce się pić!
+15-kritan-ritar-igen  [curious] Patrz, kredka znowu rysuje!
+16-ett-moln  [happy] Chmurka!
+17-regn-pa-frona  [warm] Kap, kap. Deszczyk podlewa nasionka.
+18-blot-nos  [chuckles] Oj! Mokry nosek!
+19-titta-under-jorden  [curious] Zajrzymy pod ziemię?
+20-frona-sover  [warm] O, nasionka! Śpią sobie smacznie.
+21-en-liten-rot  [warm] Jedno się budzi. I rośnie mały korzonek.
+22-god-natt  [warm] Słoneczko idzie spać. Dobranoc, myszko!
+23-god-morgon  [happy] Słoneczko wstaje. Dzień dobry, myszko!
+24-gron-blast  [happy] Zobacz, już rośnie! Zielone listki.
+25-vilken-ar-storst  [curious] Która marchewka jest największa?
+26-liten-mellan-stor  [warm] Tak, to ta! Mała, średnia, duża.
+27-dra-upp-en-morot  [cheerful] Wyciągniemy marchewkę?
+28-dra-upp-1  [playful] Ciągniemy, ciągniemy… hop!
+29-en-liten-morot  [chuckles] Ale malutka marchewka!
+30-dra-upp-2  [playful] Ciągniemy, ciągniemy… hop!
+31-en-storre-morot  [happy] A ta jest większa!
+32-dra-dra  [playful] Ciągniemy, ciągniemy, ciągniemy.
+33-sitter-fast  [chuckles] Oj! Marchewka nie chce wyjść!
+34-vem-graver  [curious] A kto tam kopie?
+35-en-mullvad  [happy] Krecik! Cześć, kreciku!
+36-drar-och-knuffar  [warm] Myszka ciągnie. Krecik pcha.
+37-dra-upp-3  [playful] Ciągniemy, ciągniemy… hop!
+38-en-stor-morot  [surprised] Och! Jaka wielka marchewka!
+39-en-bit-till-dig  [warm] Dziękujemy, kreciku! Kawałek dla ciebie.
+40-knapra  [playful] Chrup, chrup… mniam!
+41-dags-att-saga-hej-da  [warm] No to robimy pa, pa!
+42-hej-da-molnet  [warm] Pa, pa, chmurko! Pa, pa, słoneczko!
+43-hej-da-mullvaden  [warm] Pa, pa, marchewko! Pa, pa, kreciku!
+44-hej-da-kritan  [warm] Pa, pa, kredko! Dziękujemy za pomoc!
+45-hej-da-musen  [warm] Pa, pa, myszko!
+46-vi-ses-snart  [warm] Pa, pa! Do zobaczenia!
+47-en-spade  [happy] Patrz, łopatka! Kopiemy?
+48-grav-1  [playful] Kopiemy, kopiemy… jedna dziurka!
+49-grav-2  [playful] Kopiemy, kopiemy… dwie dziurki!
+50-grav-3  [happy] Kopiemy, kopiemy… trzy dziurki!
+51-knack  [surprised] Trach! Dwa kawałki.
+52-en-odlingslada  [warm] To jest grządka. Tu sadzimy roślinki.
+53-vad-kul-det-var  [happy] Ale fajnie było!

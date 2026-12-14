@@ -1,0 +1,43 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-en-blabarsbuske  [happy] Och! Krzaczek z jagodami!
+04-hej-raven  [happy] Cześć, lisku!
+05-vad-ska-du-gora  [curious] Co dziś robisz w lesie?
+06-plocka-blabar  [happy] Zbierasz jagody? Ale fajnie!
+07-sa-manga-blabar  [happy] Zobacz, ile jagód na krzaczku!
+08-plockar-med-tassarna  [cheerful] Pyk, pyk, pyk… prosto do łapek!
+09-tassarna-ar-fulla  [surprised] Oj! Pełne łapki! Ojej… jagódka ucieka!
+10-ett-till-rullar  [chuckles] O, i jeszcze jedna!
+11-far-inte-plats  [warm] Nie mieszczą się w łapkach, co?
+12-for-manga  [warm] Oj, nie. Za dużo jagód!
+13-var-ska-raven-lagga  [curious] Hmm… to gdzie je włożymy?
+14-kritan-ritar-nagot  [happy] Patrz, kredka coś rysuje!
+15-en-korg  [happy] Koszyk! Proszę, lisku.
+17-tack  [happy] Dziękujemy, kredko!
+18-lagger-i-korgen  [cheerful] Jagódki do koszyka. Pyk, pyk!
+19-ska-du-smaka  [curious] Spróbujesz jagódki?
+20-mums  [playful] Mniam!
+21-vad-gott  [happy sigh] Mmm… jaka słodziutka!
+22-bla-tunga  [laughs] Ha, ha! Niebieski języczek!
+23-plocka-fler  [cheerful] Nazbieramy więcej jagód do koszyka?
+24-ja-bra-ide  [happy] Tak! Dobry pomysł!
+25-lilla-busken  [cheerful] Najpierw mały krzaczek. Pyk, pyk… do koszyka!
+26-sitter-hogt  [surprised] Ojej! Jak wysoko rosną te jagody!
+27-nar-du-inte  [curious] Nie dosięgasz, lisku?
+28-for-hogt  [warm] Oj, nie. Za wysoko!
+29-kritan-ritar-igen  [happy] Zobacz, kredka znowu rysuje!
+30-en-pall  [happy] Schodki! Proszę, lisku.
+31-tack-kritan  [happy] Dziękujemy, kredko!
+32-upp-pa-pallen  [cheerful] Wchodzimy na górę! Raz… dwa!
+33-stora-busken  [cheerful] A teraz duży krzaczek. Pyk, pyk… do koszyka!
+34-sa-manga-i-korgen  [happy] O rety! Ile jagód w koszyku!
+35-finns-det-fler  [curious] Są jeszcze jakieś jagody, lisku? Hmm… tylko gdzie?
+36-ser-du-fler-blabar  [warm] Pomożesz liskowi? Widzisz jeszcze jakieś jagody?
+37-ja-dar  [happy] Są! Za pieńkiem!
+38-sista-busken  [cheerful] I jeszcze jeden krzaczek! Pyk, pyk… do koszyka!
+39-korgen-ar-full  [happy] Ta-dam! Cały koszyk jagód!
+40-smakar-pa-blabaren  [playful] Troszeczkę? Mniam, mniam!
+41-bla-nos  [laughs] Ha, ha! Niebieski nosek… i języczek!
+42-borsta-tanderna  [chuckles] I niebieskie ząbki! Potem je umyjemy, lisku.
+43-hej-da-raven  [happy] Pa, pa, lisku! Pa, pa, koszyku!
+44-vi-ses-snart  [warm] Do zobaczenia!

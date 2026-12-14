@@ -2,7 +2,14 @@
 
 Skriven 13 dec 2026. Sanna: vi går vidare utan polsktalande lyssnare, och fler manus skrivs i egna sessioner. Ord och regler: [`ordlista.md`](ordlista.md).
 
-**Läge 13 dec:** manusen till 077 och 065 är skrivna och granskade av en fristående subagent (`pl/rost.txt`). Manusen till de andra åtta skrevs i fyra sessioner, granskades var för sig och är jämförda med varandra. Alla tio är alltså klara att spela in. Inget utöver 064 är inspelat. Receptet är det tyska (`../kanal-de/plan.md`), rösten är Julia (`kanal.md`).
+**Läge 13 dec:** manusen till 077 och 065 är skrivna och granskade av en fristående subagent (`pl/rost.txt`). Manusen till de andra åtta skrevs i fyra sessioner, granskades var för sig och är jämförda med varandra. Alla tio är alltså klara att spela in. Receptet är det tyska (`../kanal-de/plan.md`), rösten är Julia (`kanal.md`).
+
+**Läge 14 dec:** 077 och 065 är inspelade med Julia (Sanna: *"Yes, record both"*), 3 752 tecken med omtagningar. Fem rader putsades först. Tagningarna ligger i `produktion/ljud-original/roster/<namn>-pl/`, replikerna i `assets/ljud/roster/<namn>-pl/` (−3 dBFS), lyssningsfilen är `pl/provlyssning.mp3`.
+
+- **Omtagna:** 077 rad 19 och 45, 065 rad 53 och 62.
+- **Klippta för hand i 065:** 17–20, 22–25, 36, 37, 63 och 64. `dela-tagning.py` klippte dem fel: kör inte om den utan att rätta dem.
+- **Kvar i kollen:** *lamparciku* får låg betoning i alla tagningar, troligen mätningen. Ingen polsktalande har lyssnat.
+- **Nästa:** polsk växel i koden (steg 5–7 under *Per avsnitt*).
 
 ## Urval
 
@@ -37,6 +44,26 @@ Arbetstitlarna är förslag, ingen polsktalande har läst dem.
 5. **Ordlista:** klar, `ordlista.md`. En egen skill skrivs först om samma fel kommer tillbaka.
 6. **Kanalen:** telefonverifiering (Sanna, krävs för egna miniatyrer), spellistor och fliken Hem.
 7. **064 klar:** rättningar, slutrendering i molnet, miniatyr, `pl/youtube.md`.
+
+## Omgång 4–5: åtta manus till (14 dec 2026)
+
+Sanna: *"do a bunch in subsessions"*, *"use kimi for the polish youtube texts too"*. Kimis månadskvot och Geminis krediter var slut den 14 dec, så Claude skrev allt. Manusen är granskade av fristående subagenter. Ingen polsktalande har läst dem. Inget är inspelat.
+
+| Avsnitt | Arbetstitel | Repliker | Tecken (med taggar) |
+|---|---|---|---|
+| 059 Räven plockar blåbär | Lisek zbiera jagody | 43 | 1 561 |
+| 056 Räven går och lägger sig | Dobranoc, lisku! | 44 | 1 389 |
+| 060 Kaninen går på pottan | Króliczek siada na nocniczek | 45 | 1 621 |
+| 022 Kaninen äter frukost | Króliczek je śniadanko | 29 | 908 |
+| 053 Leoparden städar | Lamparcik sprząta klocki | 45 | 1 396 |
+| 029 Leoparden plockar äpplen | Lamparcik zbiera jabłka | 35 | 1 107 |
+| 067 Grodan och badbollen | Piłka plażowa w książeczce | 53 | 1 746 |
+| 068 Musen och moroten | Marchewka w książeczce | 53 | 1 894 |
+| **Summa** | | 347 | **11 622** |
+
+**Skiljer sig från de första elva:** de här har ingen tysk version. Radnamnen följer `en/rost.txt`, och koden har bara den engelska växeln, så `?pl`/`--pl` och ordtiderna är mer jobb per film. 2D-böckerna behöver polskt intro, 067 och 068 inget. 068: den svenska filmen tog bort hejdå till kritan (rad 44), stryk den troligen på polska också.
+
+**YouTube-texter:** utkast finns för alla 19 (`avsnitt/*/pl/youtube.md`). Kapitlen har `[rad NN]` i stället för tid tills filmen finns, utom 064.
 
 ## Osäkert (avgörs bara av en polsktalande)
 
@@ -90,5 +117,5 @@ Sanna säger ja före varje omgångs inspelning.
 
 ## Beslut för Sanna
 
-1. Inspelning av omgång 1 (077 och 065), ca 3 100–4 000 tecken?
+1. ~~Inspelning av omgång 1 (077 och 065)~~ Ja, inspelat 14 dec.
 2. Ska 062 och 063 vänta på sin årstid eller ut direkt som på tyska?

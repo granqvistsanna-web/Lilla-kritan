@@ -1,0 +1,35 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-leopard  [happy] Och! Lamparcik!
+04-hej-leoparden-hej  [happy] Cześć, lamparciku!
+05-sa-manga-applen  [surprised] Zobacz, ile jabłek!
+06-applet-rullar  [surprised] Oj! Jabłko nam ucieka!
+07-applena-rullar-visst  [chuckles] Ojej! Drugie też ucieka!
+08-vad-gor  [curious] Hmm… i co teraz?
+09-titta-kritan-ritar  [happy] Patrz! Kredka coś rysuje!
+10-korg-varsagod-leoparden  [happy] Koszyk! Proszę, lamparciku.
+11-saga-tack  [happy] Dziękujemy, kredko!
+12-tack  [cheerful] Hura!
+13-apple-pa-huvudet  [surprised] Ups! Jabłko na główce!
+14-och-i-korgen  [laughs] I do koszyka! Ha, ha!
+15-plocka-applen-nu  [curious] To co, zbieramy jabłka?
+16-forst-ett-apple  [happy] Najpierw jedno jabłko. Do koszyka… pyk!
+17-och-ett-till  [happy] I jeszcze jedno. Do koszyka… pyk!
+18-apple-kvar-vet  [curious] Oj! A gdzie jest ostatnie jabłko?
+19-hjalpa-leoparden-se  [warm] Pomożesz lamparcikowi? Widzisz jabłko?
+20-dar-bakom-tradet  [happy] Jest! Za drzewem!
+21-vips-i-korgen  [happy] Do koszyka… pyk!
+22-korgen-full  [happy] Hura! Koszyk jest pełny!
+23-klattrar-upp  [surprised] Och! I hop na drzewo!
+24-var-ar-leoparden  [playful] Gdzie jest lamparcik?
+25-tittut  [laughs] A kuku!
+26-var-ar-leoparden  [playful] Gdzie jest lamparcik?
+27-tittut  [happy] A kuku! Tu jesteś!
+28-hej-da-leoparden-korgen  [happy] Pa, pa, lamparciku! Pa, pa, koszyku!
+29-hej-ses-snart  [warm] Smacznego! Do zobaczenia!
+30-applena-hogt-upp  [curious] Och! Ale wysoko te jabłka!
+31-nar-inte  [warm] Oj. Nie dosięgasz?
+32-kritan-ritar-igen  [happy] Zobacz! Kredka znowu rysuje!
+33-pall-varsagod  [happy] Schodki! Proszę, lamparciku.
+34-tack-kritan  [happy] Dziękujemy, kredko!
+35-upp-pa-pallen-hopp  [cheerful] Wchodzimy po schodkach! Hop, hop!

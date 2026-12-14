@@ -1,0 +1,44 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-en-nalle  [happy] Och! Pluszowy miś!
+04-hej-raven  [happy] Cześć, lisku!
+05-borstat-tanderna  [curious] Ząbki już umyte?
+06-ja-vad-bra  [happy] Super! Jak błyszczą!
+07-det-ar-kvall  [warm] O, gwiazdki! To już noc.
+08-dar-ar-nallen  [happy] A tam siedzi miś!
+09-ska-nallen-sova  [curious] Miś też chce spać?
+10-ja-sa-klart  [warm] No pewnie!
+11-upp-i-sangen  [cheerful] Hop! Do łóżka!
+12-kramar-nallen  [happy sigh] Mmm… tulimy misia! Jak miło.
+13-vad-mjuk  [warm] Och, jaki mięciutki miś!
+14-slacker-lampan  [warm] Pora spać… gasimy światło!
+15-sa-morkt  [surprised] Ojej! Ale ciemno! Widzisz coś?
+16-tycker-inte-om  [warm] Nie lubisz, jak jest ciemno, lisku?
+17-det-forstar-jag  [warm] Oj, rozumiem.
+18-vad-gor-vi-nu  [curious] Hmm… a może światełko?
+19-kritan-ritar-nagot  [happy] Patrz, kredka coś rysuje!
+20-en-lampa  [happy] Lampka!
+21-for-liten  [chuckles] Pstryk… oj! Ta lampka jest za mała!
+22-ritar-igen  [cheerful] Rysujemy nową lampkę!
+23-for-stor  [laughs] Pstryk… o rety, za duża! Ale jasno!
+24-bort-med-den  [playful] Zmazujemy… pa, pa, duża lampo!
+25-en-gang-till  [curious] I jeszcze jedna!
+26-lagom  [happy] Pstryk… w sam raz!
+27-varsagod  [warm] Proszę, lisku.
+28-sa-fint  [happy] Och, jak ładnie świeci!
+29-ska-vi-saga-tack  [happy] Dziękujemy, kredko!
+30-tack  [happy] Od razu lepiej!
+31-titta-pa-vaggen  [surprised] O! Zobacz, cień na ścianie!
+32-stor-rav  [happy] Wielki lis na ścianie!
+33-liten-rav  [laughs] I malutki lisek na ścianie!
+34-tycker-du  [chuckles] Podoba ci się ten cień? Mnie też!
+35-var-ar-nallen  [surprised] Ojej, a gdzie jest miś? Gdzie się schował?
+36-ser-du-nallen  [warm] Pomożesz liskowi? Widzisz misia?
+37-ja-dar-under-sangen  [happy] Jest! Pod łóżkiem!
+38-dar-ar-nallen-igen  [happy] A kuku, misiu!
+39-lilla-lampan  [warm] A mała lampka… będzie dla misia!
+40-lysa-hela-natten  [warm] Lampki mogą świecić całą noc.
+41-ar-du-somnig  [curious] Chce ci się spać?
+42-det-horde-jag  [chuckles] O, ktoś tu ziewa! Słyszałam!
+43-hej-da-raven  [warm] Dobranoc, lisku! Dobranoc, misiu!
+44-vi-ses-snart  [warm] Słodkich snów! Do zobaczenia!

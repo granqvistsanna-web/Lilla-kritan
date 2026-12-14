@@ -1,0 +1,45 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-oj-en-toarulle  [happy] Och! Papier toaletowy!
+04-hej-kaninen  [happy] Cześć, króliczku!
+05-vad-gor-du  [warm] Co robisz?
+06-leker-med-bollen  [happy] Bawisz się piłką! Jak fajnie!
+07-behover-du-kissa  [curious] Ojej! Ale się wiercisz! Chce ci się siusiu?
+08-leka-mer  [chuckles] Nie? No to gramy dalej!
+09-vickar-annu-mer  [warm] Oj, oj! I znowu się wiercisz!
+10-du-behover-kissa  [warm] Aha! Jednak siusiu! Chodź, króliczku, idziemy na nocniczek.
+11-bollen-kan-vanta  [cheerful] Piłka obok nocniczka. O! Tu poczeka na ciebie.
+12-satta-dig-pa-pottan  [warm] Usiądziesz na nocniczku?
+13-ja-vad-bra  [happy] O, super!
+14-nu-sitter-du  [warm] No i już! Siedzisz na nocniczku.
+16-svart-att-sitta-still  [warm] Hmm. Trudno tak siedzieć, co?
+17-kritan-ritar-nagot  [happy] Patrz, kredka coś rysuje!
+18-en-bok  [happy] Książeczka! Z obrazkami! Proszę, króliczku.
+19-tack-kritan-1  [happy] Dziękujemy, kredko!
+20-oj-en-morot  [happy] O! Marchewka!
+21-tycker-du-om-morotter  [curious] Lubisz marchewkę?
+22-morotter-ar-goda  [chuckles] Tak! Marchewka jest pyszna!
+24-titta-kanin-pa-potta  [happy] Zobacz! Króliczek na nocniczku!
+25-precis-som-du  [laughs] Zupełnie jak ty!
+26-vanta-3  [playful] Czekamy… i czekamy.
+27-kissade-i-pottan  [happy] Hura! Siusiu w nocniczku!
+28-sa-bra  [warm] Brawo, króliczku!
+29-var-ar-toarullen  [curious] Teraz papier toaletowy. Hmm… a gdzie się schował?
+30-kan-du-hjalpa  [warm] Pomożesz króliczkowi? Gdzie jest papier toaletowy?
+31-ja-dar-bakom-toaletten  [happy] Jest! Tam, za toaletą!
+32-hamtar-toarullen  [cheerful] Idziemy po papier. Hop, hop!
+33-torka-klart  [warm] Wycieramy się, wycieramy… gotowe!
+34-tommer-pottan  [cheerful] Bierzemy nocniczek… i wylewamy do toalety!
+35-spolar  [playful] Naciskamy guzik… szuuu!
+36-hej-da-kisset  [chuckles] Pa, pa, siusiu!
+37-tvattar-tassarna  [happy] Łapki pod kran! Mydełko… myju, myju!
+38-torkar-tassarna  [happy sigh] Teraz ręcznik! Szur, szur… łapki suche!
+39-kritan-ritar-igen  [happy] Patrz! Kredka znowu rysuje!
+40-en-stjarna  [happy] Gwiazdka! Naklejka dla ciebie!
+41-var-vill-du-satta  [curious] Gdzie przykleisz gwiazdkę?
+42-pa-pottan  [happy] Na nocniczku! Świetny pomysł!
+43-tack-kritan-2  [warm] Dziękujemy, kredko!
+44-leka-igen  [cheerful] Pobawisz się jeszcze piłką?
+45-bollen-har-vantat  [happy] Tak! Piłka czekała na ciebie!
+46-hej-da-kaninen  [happy] Pa, pa, króliczku! Pa, pa, nocniczku!
+47-vi-ses-snart  [warm] Do zobaczenia!
