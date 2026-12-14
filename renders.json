@@ -1,5 +1,5 @@
 {
- "at": 1797269800,
+ "at": 1797269829,
  "jobb": [
   {
    "text": "avsnitt/065-varen-i-boken/scener/boken",
@@ -120,6 +120,11 @@
    "start": 1797269798,
    "slut": 1797269798,
    "kod": 1
+  },
+  {
+   "text": "avsnitt/083-taget-gar/scener/spar",
+   "vad": "förhandsvisning",
+   "koad": 1797269829
   }
  ]
 }
