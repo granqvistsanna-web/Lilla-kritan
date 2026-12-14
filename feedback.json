@@ -22274,9 +22274,10 @@
   "sec": 10,
   "tags": [],
   "note": "bigger pig",
-  "fixed": false,
+  "fixed": true,
   "at": 1797282483555,
-  "render": "2026-12-14 22:00 (förhandsvisning 1)"
+  "render": "2026-12-14 22:00 (förhandsvisning 1)",
+  "fixedAt": 1797286976957
  },
  "jhcvs3jh81mxnrm57i": {
   "ep": "085",
@@ -22284,9 +22285,10 @@
   "sec": 41,
   "tags": [],
   "note": "raise pig arms",
-  "fixed": false,
+  "fixed": true,
   "at": 1797282532062,
-  "render": "2026-12-14 22:00 (förhandsvisning 1)"
+  "render": "2026-12-14 22:00 (förhandsvisning 1)",
+  "fixedAt": 1797286976957
  },
  "sxe273927qmxnrn0wx": {
   "ep": "085",
@@ -22294,9 +22296,10 @@
   "sec": 75,
   "tags": [],
   "note": "less assets and flowers",
-  "fixed": false,
+  "fixed": true,
   "at": 1797282573153,
-  "render": "2026-12-14 22:00 (förhandsvisning 1)"
+  "render": "2026-12-14 22:00 (förhandsvisning 1)",
+  "fixedAt": 1797286976957
  },
  "xuhb9yghunmxnrnmd6": {
   "ep": "085",
@@ -22304,9 +22307,10 @@
   "sec": 96,
   "tags": [],
   "note": "match size of animals",
-  "fixed": false,
+  "fixed": true,
   "at": 1797282600953,
-  "render": "2026-12-14 22:00 (förhandsvisning 1)"
+  "render": "2026-12-14 22:00 (förhandsvisning 1)",
+  "fixedAt": 1797286976957
  },
  "j1fiw6bttgmxnrnx1j": {
   "ep": "085",
@@ -22314,9 +22318,10 @@
   "sec": 96,
   "tags": [],
   "note": "have a shaped on one colored bg scene too",
-  "fixed": false,
+  "fixed": true,
   "at": 1797282614791,
-  "render": "2026-12-14 22:00 (förhandsvisning 1)"
+  "render": "2026-12-14 22:00 (förhandsvisning 1)",
+  "fixedAt": 1797286976957
  },
  "n9etm9m3r4mxnrokey": {
   "ep": "085",
@@ -22324,9 +22329,10 @@
   "sec": 118,
   "tags": [],
   "note": "lets try a more simple scene like playroom",
-  "fixed": false,
+  "fixed": true,
   "at": 1797282645082,
-  "render": "2026-12-14 22:00 (förhandsvisning 1)"
+  "render": "2026-12-14 22:00 (förhandsvisning 1)",
+  "fixedAt": 1797286976957
  },
  "54honogvegmxnpsc4m": {
   "ep": "083",
