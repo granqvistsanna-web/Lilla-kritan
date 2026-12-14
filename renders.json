@@ -1,5 +1,5 @@
 {
- "at": 1797279925,
+ "at": 1797280649,
  "jobb": [
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
@@ -126,6 +126,11 @@
    "start": 1797279752,
    "slut": 1797279925,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/083-taget-gar/scener/spar",
+   "vad": "förhandsvisning",
+   "koad": 1797280649
   }
  ]
 }
