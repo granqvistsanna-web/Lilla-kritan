@@ -1,5 +1,5 @@
 {
- "at": 1797269798,
+ "at": 1797269800,
  "jobb": [
   {
    "text": "avsnitt/065-varen-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797232556,
    "start": 1797232887,
    "slut": 1797240420,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1797234442,
-   "start": 1797235014,
-   "slut": 1797235068,
    "kod": 0
   },
   {
@@ -124,7 +116,10 @@
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "förhandsvisning",
-   "koad": 1797269798
+   "koad": 1797269798,
+   "start": 1797269798,
+   "slut": 1797269798,
+   "kod": 1
   }
  ]
 }
