@@ -1,5 +1,5 @@
 {
- "at": 1797235218,
+ "at": 1797238029,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -7,14 +7,6 @@
    "koad": 1797231860,
    "start": 1797231860,
    "slut": 1797232376,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1797231902,
-   "start": 1797231978,
-   "slut": 1797232147,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "förhandsvisning",
    "koad": 1797235216,
-   "start": 1797235216
+   "start": 1797235216,
+   "slut": 1797238028,
+   "kod": 0
   }
  ]
 }
