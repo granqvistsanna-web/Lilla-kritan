@@ -1,0 +1,45 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-en-badanka  [happy] Och! Gumowa kaczuszka!
+04-hej-lammet  [happy] Cześć, baranku!
+05-vill-du-bada  [cheerful] Chcesz się wykąpać?
+06-ja-vad-kul  [happy] Hura! Idziemy się kąpać!
+07-ankan-i-badet  [happy] Zobacz! Kaczuszka już jest w wannie!
+08-ett-skutt-plask  [cheerful] Hop… hop… i… chlup!
+09-ar-det-varmt  [curious] Ciepła woda?
+10-varmt-och-skont  [happy sigh] Mmm… cieplutka.
+12-vad-sager-ankan  [curious] A co mówi kaczuszka?
+13-jasa-det-tycker-ankan  [chuckles] Naprawdę? Ale śmieszna kaczuszka!
+14-skumhatt  [laughs] Ojej! Czapka z piany!
+15-nu-ar-du-ren  [cheerful] I już czyściutki!
+16-ett-skutt-ner  [cheerful] Hop… hop… i na dół!
+17-ullen-blot  [surprised] Ojej! Wełenka jest cała mokra!
+18-och-platt  [warm] I całkiem oklapła!
+19-fryser-du  [shivers] Brrr… [warm] zimno ci?
+20-lilla-van  [warm] Oj, biedactwo!
+21-vad-gor-vi-nu  [curious] Hmm… jak wysuszymy wełenkę?
+22-kritan-ritar-nagot  [happy] Patrz, kredka coś rysuje!
+23-en-handduk  [happy] Duży ręcznik! Proszę, baranku.
+25-tack  [happy] Dziękujemy, kredko!
+26-vad-mjuk  [happy sigh] Och, jaki mięciutki!
+27-forst-oronen  [warm] Najpierw uszka. Szur, szur, szur… suche!
+28-och-magen  [warm] Teraz brzuszek. Szur, szur, szur… suchy!
+29-hela-lammet  [playful] A teraz… cały baranek! Szur, szur, szur… suchy!
+30-ett-ullmoln  [surprised] Och! Jaki puszysty! Jak chmurka!
+31-ar-det-skont-nu  [warm] I co, już ci cieplej?
+32-mjukt-och-varmt  [happy sigh] Mmm, cieplutko i milutko!
+35-bakom-pallen  [happy] Tu jest! Za schodkami!
+38-sa-fint  [happy] Ale jesteś śliczny!
+39-roligt-bad  [warm] Fajnie było w wannie?
+40-ja-vad-bra  [happy] To się cieszę!
+41-hej-da-lammet  [happy] Pa, pa, baranku! Pa, pa, kaczuszko!
+42-vi-ses-snart  [warm] Do zobaczenia!
+43-en-bat  [happy] O, stateczek!
+44-tut-tut  [cheerful] Tut, tut! Stateczek płynie do kaczuszki.
+45-vad-fluffigt  [laughs] Ojej! Wełenka sterczy na wszystkie strony! Przyda się szczotka!
+46-var-ar-borsten  [curious] Hmm… a gdzie jest szczotka?
+47-ser-du-borsten  [warm] Pomożesz barankowi? Widzisz szczotkę?
+49-borsta-fint  [warm] Najpierw uszka. Czeszemy, czeszemy… gładziutkie!
+50-borsta-mjukt  [warm] Teraz brzuszek. Czeszemy, czeszemy… mięciutki!
+51-och-sist-borsta  [warm] A teraz… cały baranek! Czeszemy, czeszemy… gotowe!
+52-nu-kliver-vi-upp  [cheerful] A teraz wychodzimy z wanny!

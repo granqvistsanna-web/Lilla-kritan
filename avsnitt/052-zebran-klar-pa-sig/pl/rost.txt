@@ -1,0 +1,49 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-rod-halsduk  [happy] Och! Czerwony szalik!
+04-hej-zebran-hej  [happy] O, zebra! Cześć!
+05-sovit-gott  [warm] Wyspałaś się?
+06-vad-bra  [happy] To świetnie!
+07-titta-snoar  [happy] Zobacz! Pada śnieg!
+08-vad-fint  [happy] Ooo, ile śniegu!
+09-ga-ut-snon-leka  [cheerful] Chcesz się pobawić na śniegu? Hura!
+10-kla-pa-kroken-strumporna  [cheerful] No to się ubieramy! Tu wiszą ubranka. Hmm… od czego zaczniemy? Od skarpetek? No pewnie! Najpierw skarpetki.
+11-bla-strumpan-pa  [happy] Niebieska skarpetka… na nóżkę!
+12-var-andra-strumpan  [surprised] Ojej! A gdzie jest druga?
+13-under-pallen  [curious] Pod ławeczką?
+14-nej  [playful] Nie!
+15-i-korgen  [curious] W koszyku?
+16-nej  [playful] Też nie!
+17-lite-ledsen  [warm] Oj, smutno ci?
+18-jag-forstar-letar  [warm] Chodź, poszukamy razem!
+19-vad-gor  [curious] Hmm… a co na główkę?
+20-titta-kritan-ritar  [curious] Patrz, kredka coś rysuje!
+21-en-mossa  [happy] Czapka!
+22-for-liten  [chuckles] Oj! Za mała!
+23-en-gang-till  [playful] Jeszcze raz!
+24-for-stor  [laughs] Ojej! Za duża!
+25-ar-du-dar-inne  [playful] Halo? Jest tam kto?
+26-en-gang-till  [playful] I jeszcze raz!
+27-lagom-varsagod  [happy] W sam raz! Proszę!
+28-tack-kritan  [happy] Dziękujemy, kredko!
+30-gula-mossan-pa  [happy] Żółta czapka… na główkę!
+31-tycker-du-om  [happy] Widzę, że ci się podoba!
+32-dar-ar-halsduken  [happy] A tu jest szalik!
+33-roda-halsduken-pa  [happy] Czerwony szalik… na szyjkę!
+34-varm-och-mjuk  [happy sigh] Mmm… ciepły i mięciutki.
+37-hjalpa-zebran-se  [warm] Pomożesz nam? Gdzie jest druga skarpetka?
+38-i-stoveln  [happy] Jest! W kaloszu!
+39-bla-strumpan-pa  [happy] Niebieska skarpetka… na drugą nóżkę!
+40-vad-skont  [happy sigh] Ach, od razu lepiej!
+42-sa-fin  [happy] Ślicznie wyglądasz!
+43-ar-du-fardig  [cheerful] To co, gotowa?
+44-ga-ut-i-snon  [happy] No to na śnieg!
+45-hej-da-zebran  [warm] Pa, pa, zeberko! Pa, pa, żółta czapko!
+46-roligt-i-snon  [warm] Baw się dobrze na śniegu!
+47-hej-da-ses-snart  [warm] Do zobaczenia!
+48-dar-ar-jackan  [happy] A tu wisi kurtka!
+49-grona-jackan-pa  [happy] Zielona kurtka… i już!
+50-pa-fotterna  [curious] A co założymy na nóżki?
+51-ja-stovlarna  [happy] No jasne, kalosze!
+52-gula-stovlarna-pa  [happy] Żółte kalosze… na nóżki!
+53-alla-kladerna  [happy] Skarpetki, czapka, szalik, kurtka… i kalosze!
