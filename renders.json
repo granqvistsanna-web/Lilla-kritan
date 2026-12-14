@@ -1,14 +1,6 @@
 {
- "at": 1797244294,
+ "at": 1797245171,
  "jobb": [
-  {
-   "text": "avsnitt/083-taget-gar/scener/spar",
-   "vad": "kontroll",
-   "koad": 1797232401,
-   "start": 1797232551,
-   "slut": 1797234400,
-   "kod": 0
-  },
   {
    "text": "avsnitt/065-varen-i-boken/scener/boken",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "avsnitt/065-varen-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1797244292,
-   "start": 1797244292
+   "start": 1797244292,
+   "slut": 1797245170,
+   "kod": 0
   }
  ]
 }
