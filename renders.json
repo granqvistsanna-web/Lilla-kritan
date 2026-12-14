@@ -1,14 +1,6 @@
 {
- "at": 1797234958,
+ "at": 1797235009,
  "jobb": [
-  {
-   "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
-   "vad": "förhandsvisning",
-   "koad": 1797226805,
-   "start": 1797226805,
-   "slut": 1797227639,
-   "kod": 0
-  },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "render",
@@ -136,7 +128,9 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797234442,
-   "start": 1797234954
+   "start": 1797234954,
+   "slut": 1797235009,
+   "kod": 0
   },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
