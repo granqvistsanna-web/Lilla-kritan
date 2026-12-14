@@ -1,5 +1,5 @@
 {
- "at": 1797245171,
+ "at": 1797245172,
  "jobb": [
   {
    "text": "avsnitt/065-varen-i-boken/scener/boken",
@@ -120,6 +120,12 @@
    "start": 1797244292,
    "slut": 1797245170,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/scener/boken",
+   "vad": "kontroll",
+   "koad": 1797245170,
+   "start": 1797245170
   }
  ]
 }
