@@ -1,14 +1,6 @@
 {
- "at": 1797235078,
+ "at": 1797235206,
  "jobb": [
-  {
-   "text": "avsnitt/083-taget-gar/scener/spar",
-   "vad": "render",
-   "koad": 1797231824,
-   "start": 1797231824,
-   "slut": 1797231846,
-   "kod": 0
-  },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "kontroll",
@@ -131,7 +123,9 @@
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "kontroll",
    "koad": 1797234957,
-   "start": 1797235078
+   "start": 1797235078,
+   "slut": 1797235206,
+   "kod": 0
   }
  ]
 }
