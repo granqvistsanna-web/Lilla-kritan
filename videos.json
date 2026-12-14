@@ -16151,8 +16151,8 @@
   "approved": 1797248747260
  },
  "065-pl": {
-  "duration": 291.1,
-  "rendered": "2026-12-14 22:49",
+  "duration": 291.2,
+  "rendered": "2026-12-14 22:49 (slutrendering i full kvalitet)",
   "file": "avsnitt/065-varen-i-boken/film/avsnitt-065-pl.mp4",
   "status": "granska",
   "name": "065 Wiosna w książeczce (polska)",
@@ -16161,7 +16161,8 @@
     "label": "Miniatyr",
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/065-pl-1214-2249-1.png"
    }
-  ]
+  ],
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/065-pl-1214-2249.mp4"
  },
  "077-pl": {
   "duration": 277.2,
