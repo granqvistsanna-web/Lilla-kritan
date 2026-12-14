@@ -1,5 +1,5 @@
 {
- "at": 1797226164,
+ "at": 1797226254,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa --de",
@@ -31,14 +31,6 @@
    "koad": 1797202627,
    "start": 1797203018,
    "slut": 1797203024,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/064-vintern-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797202634,
-   "start": 1797202890,
-   "slut": 1797203006,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "kort bit",
    "koad": 1797226162,
-   "start": 1797226162
+   "start": 1797226162,
+   "slut": 1797226253,
+   "kod": 0
   }
  ]
 }
