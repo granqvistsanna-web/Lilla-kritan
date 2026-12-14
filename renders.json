@@ -1,5 +1,5 @@
 {
- "at": 1797232193,
+ "at": 1797232376,
  "jobb": [
   {
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797203043,
    "start": 1797203509,
    "slut": 1797203803,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/pussel/pussel-prov.py",
-   "vad": "render",
-   "koad": 1797203375,
-   "start": 1797203375,
-   "slut": 1797203791,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "kontroll",
    "koad": 1797231860,
-   "start": 1797231860
+   "start": 1797231860,
+   "slut": 1797232376,
+   "kod": 0
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
