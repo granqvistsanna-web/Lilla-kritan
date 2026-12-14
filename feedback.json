@@ -22058,5 +22058,95 @@
   "at": 1797231822372,
   "render": "2026-12-13 23:52 (förhandsvisning 7: sol och måne, platta morötter blir 3D och regnar, mjukare dans, 30 fps)",
   "fixedAt": 1797235236314
+ },
+ "ilz9zy4p2ymxmesraf": {
+  "ep": "083",
+  "tags": [],
+  "fixed": false,
+  "time": "0:08",
+  "sec": 8,
+  "note": "i need intro music",
+  "at": 1797200539431,
+  "render": "2026-12-13 23:19 (första hela filmen)"
+ },
+ "xhqdazzxm5mxmeusku": {
+  "ep": "083",
+  "tags": [],
+  "fixed": false,
+  "time": "",
+  "sec": -1,
+  "note": "looks a bit too bright",
+  "at": 1797200634414,
+  "render": "2026-12-13 23:19 (första hela filmen)"
+ },
+ "rlbr8ua7t5mxmev5jy": {
+  "ep": "083",
+  "tags": [],
+  "fixed": false,
+  "time": "0:43",
+  "sec": 43,
+  "note": "a bit moe minimal train stop house",
+  "at": 1797200651230,
+  "render": "2026-12-13 23:19 (första hela filmen)"
+ },
+ "pf4x36zsacmxmxdma0": {
+  "ep": "083",
+  "tags": [],
+  "fixed": false,
+  "time": "",
+  "sec": -1,
+  "note": "sky blue is looking a bit pale",
+  "at": 1797231745800,
+  "render": "2026-12-14 00:37 (ny sång, intro med musik, mörkare ljus, enklare station, riktiga små tåg)"
+ },
+ "bao4rzxxf8mxnjyjjb": {
+  "ep": "083",
+  "tags": [],
+  "fixed": false,
+  "time": "0:01",
+  "sec": 1,
+  "note": "polish kerning of letters so they dont touch as much",
+  "at": 1797269673574,
+  "render": "2026-12-14 12:19 (förhandsvisning 3: stationshus i trä med klocka, klarblå himmel, blommor och gräs, mjukare skuggor)"
+ },
+ "p6ahi9ivy3mxnjyzlb": {
+  "ep": "083",
+  "tags": [],
+  "fixed": false,
+  "time": "0:17",
+  "sec": 17,
+  "note": "video looks a bit pale",
+  "at": 1797269694383,
+  "render": "2026-12-14 12:19 (förhandsvisning 3: stationshus i trä med klocka, klarblå himmel, blommor och gräs, mjukare skuggor)"
+ },
+ "leg0uf9v1nmxnk5o22": {
+  "ep": "083",
+  "tags": [],
+  "fixed": false,
+  "time": "0:45",
+  "sec": 45,
+  "note": "dont animate clock",
+  "at": 1797270006026,
+  "render": "2026-12-14 12:19 (förhandsvisning 3: stationshus i trä med klocka, klarblå himmel, blommor och gräs, mjukare skuggor)"
+ },
+ "6nev9szhlxmxnk6561": {
+  "ep": "083",
+  "tags": [],
+  "fixed": false,
+  "time": "0:13",
+  "sec": 13,
+  "note": "song sings två och två so maybe hjul should be 2 not 3",
+  "at": 1797270028201,
+  "render": "2026-12-14 12:19 (förhandsvisning 3: stationshus i trä med klocka, klarblå himmel, blommor och gräs, mjukare skuggor)"
+ },
+ "e5g9b44l72mxnk7kyr": {
+  "ep": "083",
+  "tags": [],
+  "fixed": false,
+  "time": "1:41",
+  "sec": 101,
+  "note": "skip this scene",
+  "at": 1797270095331,
+  "render": "2026-12-14 12:19 (förhandsvisning 3: stationshus i trä med klocka, klarblå himmel, blommor och gräs, mjukare skuggor)"
  }
 }
