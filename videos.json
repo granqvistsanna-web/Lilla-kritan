@@ -10864,7 +10864,9 @@
   "file": "produktion/youtube/alfabet/abc-n-recept-3/abc-n-recept-3.mp4",
   "status": "schemalagd",
   "name": "Kritans ABC – N, recept 3",
-  "approved": 1796829246541
+  "approved": 1796829246541,
+  "publish": "2026-12-27 12:00",
+  "youtube": "https://youtu.be/HnimctAtivE"
  },
  "ABC-o3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-o3-1206-2018.mp4",
