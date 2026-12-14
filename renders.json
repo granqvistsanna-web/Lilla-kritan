@@ -1,5 +1,5 @@
 {
- "at": 1797276935,
+ "at": 1797276973,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -126,6 +126,11 @@
    "start": 1797276755,
    "slut": 1797276934,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
+   "vad": "kort bit",
+   "koad": 1797276972
   }
  ]
 }
