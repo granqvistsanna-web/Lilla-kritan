@@ -12,9 +12,12 @@ Tredje filmen i **Kritans musik**, efter receptet [`format/kritans-musik.md`](..
 | 1 · Körprov | ✅ Sanna 2026-12-13 (*"Ja, bygg vidare"*). Ljuset en aning varmare än `DAGSLJUS` (*"light looks a tiny bit cold"*). Musen lyfter en arm på slag 1 och den andra på slag 2 i *tuff, tuff, tuff*, orden ligger för tätt för en arm per *tuff* |
 | 2 · Förhandsvisning 1 | Sannas feedback 2026-12-13: *"looks a bit too bright"* (ljuset sänkt ca 8 %, samma värme), *"i need intro music"* (filmen börjar med sångens eget intro från första rutan, `FORE` 0), *"a bit more minimal train stop house"* (bara vägg, tak, dörr och klocka), *"make train 1.40 look more like trains"* (två hela tåg på räls, lok och två vagnar, i stället för fem lösa lok) |
 | 2 · Förhandsvisning 2 | Sannas feedback 2026-12-14: *"sky blue is looking a bit pale"* (klarblå himmel, `#4DB2EE`). Stationshuset är nu Flow-bilden i trä (*"build house 3"*, [`stationshus`](../../rekvisita/stationshus.md)) med en klocka som går i takt, och det står nya blommor och grästuvor längs spåret ([`blomgrupper`](../../rekvisita/blomgrupper.md), [`grastuvor`](../../rekvisita/grastuvor.md)). Mjukare kontaktskuggor, som 082 |
-| 2 · Förhandsvisning 3 | ⏳ **väntar på Sanna** (`film/forhandsvisning-083.mp4`, 1:51) |
+| 2 · Förhandsvisning 3 | Sannas feedback 2026-12-14: *"video looks a bit pale"* (mättad himmel `#2FA3EC`, grönare kullar, och `saturate(1.14) contrast(1.06)` på hela bilden i `spar/index.html`), *"polish kerning of letters so they dont touch as much"* (å stod för nära g, parkerningen Tå hamnade på fel bokstav i `titeln()`. Rättat, och bokstäverna har lite mer luft), *"song sings två och två so maybe hjul should be 2 not 3"* (loket har två hjul, `LOKFRAM`; 012:s tågbild är orörd), *"dont animate clock"* (klockan står på tio över tio), *"skip this scene"* om de små tågen på gul botten (borttagna, de dansar på perrongen hela utklangen) |
+| 2 · Förhandsvisning 4 | Sannas feedback 2026-12-14: 0:08 *"zoom in on mouse happy kawaii wave"* (närbild `musHej`, musen blundar glatt, vinkar högt och vaggar på slagen, armen som inte vinkar hänger vid sidan, även i slutet), 0:43 *"zoom in"* (kameran går närmare dansen, `dansN`) |
+| 2 · Förhandsvisning 5 | Sannas feedback 2026-12-14: 0:38 *"make house larger"* (trästationen 0,62 → 0,84 hög, lammet kikar fram längre ut), 1:09 *"closer view on tupp"* (klipp till närbild `tuppN` på *upp*, sedan glider kameran ut till musen som vinkar), 1:34 *"another house with different look here"* (gult hus med rött tak och klocktorn vid hemstationen, [`stationshus`](../../rekvisita/stationshus.md)) |
+| 2 · Förhandsvisning 6 | ✅ Sanna 2026-12-14 (*"083 looks good"*) |
 | Miniatyr | ⏳ **väntar på Sanna**: `thumbnail/miniatyr-strimma.png` (hjälten: `thumbnail/hjalte.mjs`, musen i loket och lammet i vagnen; stationstakets gula, eftersom 012 har blå strimma och samma tåg). Omgjord 2026-12-14 med trästationen bakom tåget och den klarblå himlen (Sanna: *"redo the 083 thumbnail with the new station"*). Sanna vill att det ska synas bättre att det är en sång: noten som klistermärke vald (*"A, note sticker"*, skisserna i `thumbnail/skiss/sang-markering.png`), `sang: 1` i `verktyg/miniatyr.html`. Byt `tid` när slutfilmens längd är klar |
-| 3 · Slutrendering | – |
+| 3 · Slutrendering | 2026-12-14 i molnet (`scener/spar/spar.mp4`) |
 
 ## Kort
 
@@ -28,7 +31,7 @@ Tredje filmen i **Kritans musik**, efter receptet [`format/kritans-musik.md`](..
 | **Platser** | ängen med rälsen → stationen → backen → hem |
 | **Refrängens krok** | *Tuff, tuff, tuff, tåget går* |
 | **Det som förändras** | refräng 1 musen ensam, refräng 2 lammet är med, refräng 3 efter backen, hem förbi solrosorna (inget kvällsljus: sången handlar inte om kväll) |
-| **Mellanspelet** | musen och lammet dansar på perrongen (9,4 s). De små blåa tågen på gul botten ligger i utklangen |
+| **Mellanspelet** | musen och lammet dansar på perrongen (9,4 s). Ingen scen med bara tåg (Sanna 2026-12-14: *"skip this scene"*) |
 | **Stora ögonblicket** | backen: sakta, sakta upp, stilla ett slag på toppen där tuppen står, och ner med armarna i luften på *"Ner, ner, ner"* |
 | **Intro** | titeln **Tåget går** bokstav för bokstav i himlen. En rökpuff stiger upp bredvid den, kameran följer röken ner till loket |
 | **Nytt att göra** | **stationen** (en låg perrong och ett enkelt hus med klocka, utan text). Rälsen och röken ritas i kod |
@@ -80,7 +83,7 @@ Tiderna är uppmätta i `storyboard/takt.mjs`.
 | | tut, tut, tut, vi hoppar ut! | De skuttar av på *ut* |
 | | Hej, hej, hej, hej då till dig | Lammet vinkar till barnet, nära |
 | | hej, hej, hej, vinka till mig! | Musen vinkar, sedan båda |
-| Utklang | (10 s) | Två små tåg på räls och gul botten, vagnarna skuttar i tur och ordning, sedan dans, båda vinkar på *vinka till mig*, mjuk kritring runt musens ansikte till svart |
+| Utklang | (10 s) | Dans på perrongen, kameran glider ut så att hela tåget syns och in igen, båda vinkar på *vinka till mig*, mjuk kritring runt musens ansikte till svart |
 
 Backen ska kännas rolig, aldrig läskig: rund, mjuk och kort, och båda är glada hela vägen.
 

@@ -7,7 +7,7 @@
 <!-- 083: musikvideo i bokens papperskort, men utan bok, se spar.js. Musen är sin v2-rigg i #kort. -->
 <style>
   html, body { margin: 0; background: #111; overflow: hidden; }
-  canvas#bild { display: block; width: 100vw; height: 100vh; }
+  canvas#bild { display: block; width: 100vw; height: 100vh; filter: saturate(1.14) contrast(1.06); }   /* Sanna 2026-12-14: "video looks a bit pale" */
   #kort { position: absolute; left: -99999px; top: 0; visibility: hidden; }
   #ov { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; }
   #vinjett { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(60, 35, 20, 0.12) 100%); }
