@@ -1,14 +1,6 @@
 {
- "at": 1797272100,
+ "at": 1797272112,
  "jobb": [
-  {
-   "text": "avsnitt/065-varen-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797270192,
-   "start": 1797270192,
-   "slut": 1797270415,
-   "kod": 0
-  },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "förhandsvisning",
@@ -131,7 +123,9 @@
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
    "vad": "förhandsvisning",
    "koad": 1797272098,
-   "start": 1797272098
+   "start": 1797272098,
+   "slut": 1797272111,
+   "kod": 0
   }
  ]
 }
