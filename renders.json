@@ -1,14 +1,6 @@
 {
- "at": 1797278028,
+ "at": 1797278031,
  "jobb": [
-  {
-   "text": "avsnitt/084-ett-tva-tre/scener/angen",
-   "vad": "förhandsvisning",
-   "koad": 1797273406,
-   "start": 1797273842,
-   "slut": 1797273859,
-   "kod": 0
-  },
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
    "vad": "kontroll",
@@ -131,7 +123,9 @@
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
    "vad": "förhandsvisning",
    "koad": 1797278026,
-   "start": 1797278026
+   "start": 1797278026,
+   "slut": 1797278030,
+   "kod": 0
   }
  ]
 }
