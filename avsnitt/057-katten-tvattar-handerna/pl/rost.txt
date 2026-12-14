@@ -1,0 +1,45 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-oj-en-pensel  [happy] Och! Pędzelek!
+04-hej-katten  [happy] Cześć, kotku!
+05-hur-ar-det  [warm] Co słychać?
+06-glad-i-dag  [happy] Oho! Ale masz dobry humor!
+07-rod-tass-gul-tass  [laughs] Ojej! Czerwona łapka… i żółta łapka!
+08-har-du-malat  [curious] Malowałeś łapkami?
+09-ja-vad-kul  [happy] Ale fajna zabawa!
+10-tassar-pa-golvet  [chuckles] Patrz! Wszędzie ślady łapek!
+11-ska-vi-tvatta  [cheerful] Umyjemy łapki?
+12-ja-bra-ide  [happy] Tak? No to chodź!
+13-bara-vatten  [warm] Łapki pod kran. Chlup, chlup!
+14-fargen-sitter-kvar  [curious] Hmm… łapki dalej kolorowe!
+15-sitter-fast  [chuckles] Oj, oj. Farba nie chce zejść!
+16-inte-roligt  [warm] Biedny kotek.
+17-vad-gor-vi-nu  [curious] Hmm… i co teraz?
+18-kritan-ritar-nagot  [happy] Patrz, kredka coś rysuje!
+19-en-tval  [happy] Mydełko! Proszę, kotku.
+20-luktar-gott  [happy sigh] Mmm, jak ładnie pachnie!
+21-saga-tack  [happy] Dziękujemy, kredko!
+22-tack  [cheerful] No to myjemy!
+23-mycket-skum  [happy] Mydlimy łapki. Ojej, ile piany!
+24-skumskagg  [laughs] Ha, ha! Broda z piany!
+25-jasa-roligt  [chuckles] Fajna broda, co?
+26-roda-tassen  [happy] Najpierw czerwona łapka. Myju, myju… czysta!
+27-gula-tassen  [happy] Teraz żółta łapka. Myju, myju… czysta!
+28-rena-tassar  [warm] Czyściutkie łapki!
+29-sa-fina  [happy] Och, jakie ładne!
+30-lite-blatt-kvar  [curious] Hmm… została niebieska plamka. Tylko gdzie?
+31-kan-du-hjalpa  [warm] Pomożesz kotkowi? Widzisz niebieską plamkę?
+32-ja-dar-pa-orat  [happy] Jest! Na uszku!
+33-tvatta-borta  [happy] Teraz uszko. Myju, myju… czyste!
+34-bubblor  [surprised] O! Bańki mydlane!
+35-rod-gul-bla-plopp  [playful] Czerwona… żółta… i niebieska. Pyk!
+36-torka-torka  [happy sigh] Wycieramy łapki, wycieramy… i suche!
+37-vad-har-du-malat  [curious] A co namalowałeś, kotku?
+38-far-vi-se  [curious] Tak? Pokażesz nam obrazek?
+39-kritan-ritar-igen  [happy] Patrz, kredka rysuje twój obrazek!
+40-tassar-rod-gul-bla  [happy] Ślady łapek! Czerwony, żółty… i niebieski!
+41-fin-malning  [warm] Jaki piękny obrazek! Dziękujemy, kredko!
+42-roligt-att-tvatta  [warm] Podobało ci się mycie łapek?
+43-jag-ocksa  [happy] Mnie też!
+44-hej-da-katten  [happy] Pa, pa, kotku! Pa, pa, mydełko!
+45-vi-ses-snart  [warm] Do zobaczenia!

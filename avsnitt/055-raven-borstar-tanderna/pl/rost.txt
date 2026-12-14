@@ -1,0 +1,42 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-en-tandborste  [happy] Och! Szczoteczka do zębów!
+04-hej-raven  [happy] Cześć, lisku!
+05-hur-mar-du  [cheerful] Jak się masz?
+06-vad-roligt  [happy] Dobrze? To się cieszę!
+07-bla-bar  [surprised] Ojej! Masz niebieskie ząbki!
+08-atit-blabar  [curious] Jadłeś jagody?
+09-vad-gott  [happy] Mniam, pycha!
+10-ska-vi-borsta  [cheerful] Umyjemy ząbki?
+11-bra-ide  [happy] Tak? No to super!
+12-for-liten  [surprised] Oj! Jaka malutka szczoteczka!
+13-sa-manga-tander  [warm] Taka malutka… a tyle ząbków!
+14-gar-inte-bra  [curious] Umyjesz nią wszystkie ząbki?
+15-nej-det-gor  [warm] Oj, nie. Za mała!
+16-vad-gor-vi  [curious] Hmm… i co teraz?
+17-kritan-ritar-nagot  [happy] Patrz, kredka coś rysuje!
+22-ja-lagom  [happy] Tak! Jest w sam raz!
+24-kittlar  [laughs] Ha, ha! Łaskocze cię w nosek?
+25-behovs-tandkram  [cheerful] Teraz pasta do zębów!
+26-var-ar-tandkramen  [surprised] Ojej! A gdzie jest pasta?
+27-vet-inte-var  [curious] Hmm… tu nie ma. I tu też nie ma.
+28-kan-du-hjalpa  [warm] Pomożesz liskowi? Widzisz pastę?
+29-ja-dar  [happy] Jest! Za kubkiem!
+30-plutt  [playful] Troszeczkę pasty… pyk!
+31-forst-uppe  [cheerful] Najpierw górne ząbki. Szoru, szoru… Raz… dwa… trzy!
+32-och-nere  [cheerful] Teraz dolne ząbki. Szoru, szoru… Raz… dwa… trzy!
+33-langst-fram  [playful] I ząbki z przodu. Szoru, szoru… Raz… dwa… trzy!
+34-blanka-tander  [happy] Zobacz, jak ząbki błyszczą!
+35-hur-kanns  [curious] No i jak, lisku?
+36-rena-tander  [happy sigh] Aach, jakie czyściutkie ząbki!
+39-ga-och-leka  [curious] To co, idziesz się bawić?
+40-vad-kul  [happy] Super! Miłej zabawy!
+42-vi-ses-snart  [warm] Do zobaczenia!
+43-jattestor  [surprised] O rety! Jaka wielka szczoteczka!
+44-for-stor  [laughs] Za duża! Nie mieści się w buzi!
+45-en-till  [curious] Kredka rysuje jeszcze jedną!
+46-lagom-tandborste  [happy] Nowa szczoteczka! Proszę, lisku.
+47-tack-kritan  [happy] Dziękujemy, kredko!
+48-lagom-nu  [curious] A ta będzie dobra?
+49-tre-tandborstar  [playful] Za mała… za duża… i w sam raz!
+50-hej-da-tandborstarna  [happy] Pa, pa, lisku! Pa, pa, szczoteczki!

@@ -3,11 +3,12 @@
 # requires-python = ">=3.10,<3.13"
 # dependencies = ["torch", "torchaudio", "transformers", "phonemizer", "espeakng-loader", "numpy", "scipy", "huggingface_hub", "praat-parselmouth"]
 # ///
-"""Granskar tyskt tal: fel uttal, fel betoning och klippta ord. Det som whisper missar, för den gissar hela ord.
+"""Granskar tyskt tal (och polskt, --sprak pl): fel uttal, fel betoning och klippta ord. Det som whisper missar, för den gissar hela ord.
 
   uv run verktyg/qa-uttal.py avsnitt/064-vintern-i-boken                 alla repliker i de/rost.txt
   uv run verktyg/qa-uttal.py avsnitt/064-vintern-i-boken film/NNN-de.mp4  samma, och att varje replik hörs hel i filmen
   uv run verktyg/qa-uttal.py lista.tsv                                    "ljudfil<tab>text" per rad (prov, enstaka filer)
+  --sprak pl: polska, pl/rost.txt och <mapp>-pl/. Uttal och betoning ur espeak, ingen ordbok (betoningen ligger nästan alltid på näst sista stavelsen)
   --ut FIL.html (annars <avsnitt>/de/granskning.html)   --json FIL (råvärden)
 
  uttal    wav2vec2 som skriver ljud (fonem), inte ord. Varje väntat ljud får ett värde: hur mycket sämre det passar än det ljud som hördes.
@@ -32,6 +33,7 @@ START, SLUT = -35, -45                  # dB under talet: rena filer börjar und
 HACK = 14                               # hack i vågen: gånger över det vanliga
 HAL = 0.10                              # s tystnad inne i ett ord (en vanlig p/t/k-paus är kortare)
 SR = 16000
+SPRAK = sys.argv[sys.argv.index('--sprak') + 1] if '--sprak' in sys.argv else 'de'
 
 def ljud(f, sr=SR):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(f), '-ac', '1', '-ar', str(sr), '-f', 'f32le', '-'], capture_output=True)
@@ -48,6 +50,10 @@ LJUD = {
     'ç': 'ç ʃ', 'x': 'x χ', 'χ': 'x', 'ʃ': 'ʃ', 'ʒ': 'ʒ ʃ', 'z': 'z s', 's': 's z', 'ŋ': 'ŋ n', 'ɡ': 'ɡ k', 'g': 'ɡ k', 'k': 'k ɡ', 'b': 'b p', 'p': 'p b', 'd': 'd t', 't': 't d',
     'v': 'v', 'f': 'f', 'h': 'h', 'j': 'j', 'l': 'l', 'm': 'm n', 'n': 'n m ŋ'}
 FULL = set('a ɑ ɑː aː aɪ aʊ ɔø ɔ oː o ɛ ɛː eː e ɪ iː i ʊ uː u yː y øː œ ø'.split())
+# polska: espeaks ljud -> det som också är rätt (det modellen brukar skriva). Övriga ljud ur LJUD
+PL = {k: set(v.split()) for k, v in {'ɨ': 'ɨ ɪ i y ə e', 'ɛ': 'ɛ e æ', 'ɔ': 'ɔ o', 'a': 'a ɑ ɐ ʌ', 'i': 'i iː ɪ j', 'u': 'u uː ʊ', 'r': 'r ɾ', 'v': 'v f', 'ʂ': 'ʂ ʃ s', 'ʐ': 'ʐ ʒ z ʃ ʂ',
+    'ɕ': 'ɕ ʃ s', 'ʑ': 'ʑ ʒ z', 'tɕ': 'tɕ tʃ ts ɕ', 'ts.': 'ts. tʃ ts', 'x': 'x h χ', 'ɲ': 'ɲ n j', 'w': 'w ʊ u', 'l': 'l', 'dʑ': 'dʑ dʒ dz ʑ', 'tʃ': 'tʃ ts tɕ ʃ', 'ɔ̃': 'ɔ̃ ɔ o oʊ', 'ɛ̃': 'ɛ̃ ɛ e', 'c': 'c k', 'ɟ': 'ɟ ɡ'}.items()}
+if SPRAK == 'pl': FULL |= set('ɨ i u'.split())
 DEL = re.compile('|'.join(sorted(map(re.escape, LJUD), key=len, reverse=True)))
 
 def ipa_ljud(ipa):
@@ -88,7 +94,7 @@ def ordbok(ord_):
     ORDBOK.write_text(json.dumps(dict(sorted(bok.items())), ensure_ascii=False, indent=0) + '\n')
     return bok
 
-ORD = re.compile(r"[A-Za-zÄÖÜäöüß]+")
+ORD = re.compile(r'[^\W\d_]+')
 LATE = re.compile(r'^(h+m+|m+h?|b+r+|o+h+|p?sch+t?|grr+|uaa+h|a+h+|mjam)$', re.I)   # läten, inga ord
 
 class Lyssnare:
@@ -102,12 +108,17 @@ class Lyssnare:
         s.t, s.ta = torch, torchaudio
         s.voc = json.load(open(hf_hub_download(MODELL, 'vocab.json'))); s.inv = {v: k for k, v in s.voc.items()}; s.tom = s.voc['<pad>']
         s.fe = Wav2Vec2FeatureExtractor.from_pretrained(MODELL); s.m = Wav2Vec2ForCTC.from_pretrained(MODELL).eval()
-        s.esp = EspeakBackend('de', with_stress=False)
+        s.esp = EspeakBackend(SPRAK, with_stress=SPRAK == 'pl')
 
     def espeak(s, w):
         from phonemizer.separator import Separator
         ut = []
         for p in s.esp.phonemize([w], separator=Separator(phone=' ', word='|'))[0].replace('|', ' ').split():
+            if SPRAK == 'pl':
+                bet = 'ˈ' in p; p = p.strip('ˈˌ')
+                if p in s.voc: ut.append((p, PL.get(p) or PL.get(p.strip('ʲ')) or {z for v in LJUD.values() if v.split()[0] == p.strip('ʲ') for z in v.split()} | {p}, bet))
+                else: print(f'okänt ljud {p} i {w}', file=sys.stderr)
+                continue
             if p in s.voc: ut.append((p, {p} | {z for v in LJUD.values() if p in v.split()[:3] for z in v.split()}, False))
         return ut
 
@@ -148,7 +159,7 @@ def facit(L, text, W, val, i):
     """Samma mått för ord i när Macens tyska röster läser samma replik. Tonen faller i slutet av en mening, så ord med sen betoning
     (Leopard, Marienkäfer) mäter lågt även när de är rätt (2026-12-13: nio av nio rätta röster låg på -7 till +1 för Marienkäfer)."""
     ut = []
-    for v in re.findall(r'^(.+?) +de_DE', subprocess.run(['say', '-v', '?'], capture_output=True, text=True).stdout, re.M):
+    for v in re.findall(rf'^(.+?) +{SPRAK}_', subprocess.run(['say', '-v', '?'], capture_output=True, text=True).stdout, re.M):
         with tempfile.NamedTemporaryFile(suffix='.wav') as w:
             subprocess.run(['say', '-v', v, '-o', w.name, '--data-format=LEI16@24000', text], check=True); x = ljud(w.name)
         b = betoning(x, L.linje(x, [(o, q[0]) for o, q in zip(W, val)]), i, len(x) / SR)
@@ -195,13 +206,13 @@ def i_filmen(film, filer):
 def whisper(f):
     with tempfile.NamedTemporaryFile(suffix='.wav') as w:
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(f), '-ac', '1', '-ar', str(SR), w.name], check=True)
-        r = subprocess.run(['whisper-cli', '-m', os.path.expanduser('~/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin'), '-l', 'de', '-nt', '-np', '-t', '2', '-f', w.name], capture_output=True, text=True)
+        r = subprocess.run(['whisper-cli', '-m', os.path.expanduser('~/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin'), '-l', SPRAK, '-nt', '-np', '-t', '2', '-f', w.name], capture_output=True, text=True)
     if r.returncode: sys.exit('whisper-cli: ' + r.stderr[-200:])
     return ' '.join(r.stdout.split())
 
 def granska(rader, film=None):
     """rader: [(namn, fil, text)]. Ger en lista med dict(namn, fil, text, fynd=[(grad, art, ord, beskrivning)])."""
-    bok = ordbok(sorted({w for *_, t in rader for w in ORD.findall(t) if not LATE.match(w)})); L = Lyssnare(); ut = []
+    bok = ordbok(sorted({w for *_, t in rader for w in ORD.findall(t) if not LATE.match(w)})) if SPRAK == 'de' else {}; L = Lyssnare(); ut = []
     with ThreadPoolExecutor(4) as ex: hort = list(ex.map(whisper, [f for _, f, _ in rader]))
     ljuden = [ljud(f) for _, f, _ in rader]; plats = i_filmen(film, [(r[0], x) for r, x in zip(rader, ljuden)]) if film else {}
     for (namn, fil, text), x, h in zip(rader, ljuden, hort):
@@ -225,7 +236,7 @@ def granska(rader, film=None):
             if b is not None:
                 ra.append((w, round(b, 1)))
                 if b < BET_KOLLA and (ref := facit(L, text, W, val, i)) and b < min(ref) - BET_MARG:
-                    fynd.append(('fel' if b < min(ref) - BET_FEL else 'kolla', 'betoning', w, f'{b:.1f}, tyska röster {min(ref):.1f} till {max(ref):.1f}'))
+                    fynd.append(('fel' if b < min(ref) - BET_FEL and len(ref) > 1 else 'kolla', 'betoning', w, f'{b:.1f}, {"tyska röster" if SPRAK == "de" else "Macens röst"} {min(ref):.1f} till {max(ref):.1f}'))
             for a, c in tysta(x):
                 if mina and a > mina[0]['a'] + .03 and c < mina[-1]['a'] and c - a > HAL: fynd.append(('fel', 'klipp', w, f'{c - a:.2f} s tystnad mitt i ordet'))
         db = 10 * np.log10((x[:len(x) // 80 * 80].reshape(-1, 80) ** 2).mean(1) + 1e-12); db -= np.percentile(db, 90)
@@ -233,7 +244,7 @@ def granska(rader, film=None):
         if db[-4:].max() > SLUT: fynd.append(('fel' if db[-4:].max() > -30 else 'kolla', 'klipp', W[-1] if W else '', f'slutet är avklippt ({db[-4:].max():.0f} dB)'))
         hk = hack(ljud(fil, 44100))
         for t, k in hk:
-            if k > HACK: w = next((W[u['ord']] for u in U if u['a'] - .04 <= t <= u['b'] + .06), ''); fynd.append(('fel', 'klipp', w, f'hack vid {t:.2f} s ({k:.0f})'))
+            if k > HACK and (SPRAK == 'de' or t > .06): w = next((W[u['ord']] for u in U if u['a'] - .04 <= t <= u['b'] + .06), ''); fynd.append(('fel', 'klipp', w, f'hack vid {t:.2f} s ({k:.0f})'))
         n = lambda t: [w.lower() for w in ORD.findall(t) if not LATE.match(w)]
         if difflib.SequenceMatcher(None, ''.join(n(text)), ''.join(n(h))).ratio() < .85: fynd.append(('kolla', 'ord', '', f'whisper hör: {h}'))
         if film:
@@ -241,7 +252,7 @@ def granska(rader, film=None):
             if p is None: fynd.append(('kolla', 'film', '', 'hittas inte i filmen (struken eller ny tagning?)'))
             elif p[1]: fynd.append(('fel', 'film', next((W[u['ord']] for u in U if u['a'] <= p[1][0] + .05 <= u['b'] + .1), ''), f'hörs inte hel i filmen: {len(p[1]) * 50} ms fattas från {p[0] + p[1][0]:.1f} s'))
         ut.append(dict(namn=namn, fil=str(fil), text=text, fynd=fynd, tid=(plats.get(namn) or [None])[0], bet=ra, hack=max([k for _, k in hk] or [0]), varsta=min([u['v'] for u in U] or [0]),
-                       okanda=[w for w in W if not bok.get(w, {}).get('ipa')]))
+                       okanda=[w for w in W if SPRAK == 'de' and not bok.get(w, {}).get('ipa')]))
     return ut, bok
 
 # ---------- rapport ----------
@@ -278,17 +289,17 @@ def main(a):
     if not fria: return print(__doc__)
     kalla = Path(fria[0]); film = fria[1] if len(fria) > 1 else None
     if kalla.is_dir():
-        namn = re.sub(r'^\d+-', '', kalla.resolve().name); mapp = REPO / f'assets/ljud/roster/{namn}-de'; rader = []
-        for l in (kalla / 'de/rost.txt').read_text().splitlines():
+        namn = re.sub(r'^\d+-', '', kalla.resolve().name); mapp = REPO / f'assets/ljud/roster/{namn}-{SPRAK}'; rader = []
+        for l in (kalla / SPRAK / 'rost.txt').read_text().splitlines():
             if l.strip(): n, t = re.match(r'\s*(\S+)\s+(.+)', l).groups(); rader.append((n, mapp / f'{n}.m4a', re.sub(r'\[[^\]]*\]\s*', '', t)))
         saknas = [n for n, f, _ in rader if not f.exists()]
         if saknas: print('SAKNAR LJUDFIL:', ', '.join(saknas))
-        rader = [r for r in rader if r[1].exists()]; ut = Path(opt('--ut') or kalla / 'de/granskning.html')
+        rader = [r for r in rader if r[1].exists()]; ut = Path(opt('--ut') or kalla / SPRAK / 'granskning.html')
         if film and not Path(film).exists(): film = str(kalla / film)
     else:
         rader = [(Path(f).stem, Path(f), t) for f, t in (l.split('\t') for l in kalla.read_text().splitlines() if l.strip())]; ut = Path(opt('--ut') or kalla.with_suffix('.html'))
     if not rader: sys.exit('Inga repliker att granska.')
-    res, bok = granska(rader, film); rapport(res, bok, ut.resolve(), f'Tysk ljudkoll: {kalla.resolve().stem}')
+    res, bok = granska(rader, film); rapport(res, bok, ut.resolve(), f'{dict(de="Tysk", pl="Polsk")[SPRAK]} ljudkoll: {kalla.resolve().stem}')
     for r in res:
         for g, art, w, b in r['fynd']: print(f"{g.upper():5} {art:8} {r['namn']:32} {w:16} {b}   | {r['text']}")
     print(f"{len(res)} repliker, {sum(any(f[0] == 'fel' for f in r['fynd']) for r in res)} med troliga fel. Rapport: {ut}")

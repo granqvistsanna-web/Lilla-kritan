@@ -1,0 +1,19 @@
+roster/intro-1  [happy] Zgadnij, co rysuje kredka!
+roster/intro-5  [happy] Cześć! Pobawimy się w zgadywanki?
+roster/hmm-1  [curious] Hmm…
+roster/hmm-3  [surprised] Oho! Ciekawe, ciekawe!
+roster/hmm-4  [curious] Hmm, niech pomyślę…
+roster/vad-blir-det-1  [curious] Co to będzie?
+roster/hej-da-1  [warm] Pa, pa!
+roster/hej-da-2  [warm] Pa, pa! Do zobaczenia!
+roster/hej-da-3  [warm] Ale fajna zabawa! Pa, pa!
+mat/pizza/svar  [happy] Pizza!
+mat/pizza/saga  [playful] Z serkiem i pomidorkami!
+mat/pannkakor/svar  [happy] Placuszki!
+mat/pannkakor/saga  [warm] Z pysznym dżemem!
+mat/korv/svar  [happy] Hot dog!
+mat/korv/saga  [warm] Ciepła parówka w bułeczce!
+mat/spagetti/svar  [happy] Spaghetti!
+mat/spagetti/saga  [playful] Jaki długi makaron!
+mat/hamburgare/svar  [happy] Hamburger!
+mat/hamburgare/saga  [surprised] Ojej, jaki wysoki!

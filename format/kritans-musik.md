@@ -59,10 +59,11 @@ Välj sort först. Den avgör kameran och vad som byggs.
 - **Ingen bok, inget bord, ingen pärm, inget uppfällande** (Sanna: *"the style of kritans bok but no book"*, *"no need for normal book intro"*).
 - Börja i himlen och åk ner (Sanna om 082: *"zooming down from sky, maybe follow fia butterfly"*). Det som leder blicken är sångens sak (081) eller Fia fjäril (082, alltid ur `cut-slat/`).
 - Har sången ett eget instrumentalt intro ligger bilden över det (`FORE` 0,5 s i 081). Börjar sången direkt läggs ca 6 s före (`FORE` 6 i 082): titeln är klar efter ca 1,5 s, står till ca 2,8 s och åker sedan ut uppåt när kameran går ner.
+- **Introt är aldrig tyst** (Sanna om 082, 2026-12-14: *"we need some music"*, *"some sound effect and music fade in"*). Börjar sången direkt tonar takterna ur sångens eget mellanspel in före den, lagda så att slagen går rakt in i sångens första slag (`intro-musik.m4a` i 082). Sången själv är orörd. Under ligger svaga effekter: fåglar, popp på bokstäverna, ett svisch när kameran åker ner.
 - **Titeln** kommer bokstav för bokstav i himlen (081, Fredoka, `titeln()` i `flykt.js`). **Alla Kritans musik har titeln i himlen** (Sanna 2026-12-13: *"Ja, i alla"*). Det som flyger i introt går ovanför och bredvid titeln, aldrig framför bokstäverna, och molnen ligger inte bakom dem (082).
 - **Titeln har en enda färg och står alltid mitt i bild** (Sanna 2026-12-13: *"one color song title not multiple"*, *"cleaner look, always center text"*). Alla bokstäver har samma kritfärg, med den vita kanten kvar. Mitten räknas i bildrutan, i sidled, på hela titelns bredd, och den hålls medan titeln står still. Det som flyger får plats runt titeln, titeln flyttas inte åt sidan för det. Det här gäller i stället för de olika bokstavsfärgerna i [intro-outro.md](intro-outro.md).
-- *(förslag)* Färgen tas från sångens sak (moroten orange, traktorn röd). Är saken blå som himlen väljs en annan stark färg som syns mot den.
-- **Koden är inte ändrad än:** `titeln()` i `flykt.js` ger fortfarande sex färger i tur och ordning (`FARG`), så 081 och 082 har flerfärgad titel tills den får en färg att utgå från. 083 har ingen titel i koden än.
+- *(förslag)* Färgen tas från sångens sak: moroten orange `#F58A2C` (081), traktorn röd `#EE4B3B` (082). Är saken blå som himlen väljs en annan stark färg som syns mot den.
+- I koden: `titeln(scen, text, hojd, farg)` i `flykt.js`. Bokstävernas mitt ligger i x = 0, så sätt `TITEL.G.position.x` till samma x som himmelsvyn tittar på (0,1 i 081, −0,22 i 082). Inga moln bakom bokstäverna.
 
 ### Refrängens koreografi
 
@@ -81,6 +82,8 @@ Två till fyra rörelser, en per sångrad, i samma ordning varje gång. De ska g
 
 - Dansen följer `lk-figur` 3c: tyngden landar **på** slaget, resten av kroppen följer efter. Fyra slag med armarna i tur och ordning, fyra slag med båda uppe och små skutt (`dansen()` i `landet.js`).
 - **En scen med bara saken**, dansande på ren botten i en stark färg (Sanna: *"consider a scene with just dancing carrots on clean bg"*). 081: fem morötter på gult, rosa och blått. Saken gör **samma koreografi som figuren**. 082 har ingen sådan scen.
+- **Platt blir 3D i bild** (Sanna om 081, 2026-12-13: *"connect the 3d version with the 2d version"*): saken växer, snurrar som ett kort och byts mot 3D-modellen strax innan kortet står på kant (`till3d()` i `boken.js`). Ett regn av samma sak i 3D, hängt framför kameran, täcker bilden på ett slag och är övergången till figuren (`regnet()`). *(väntar på Sannas ja)*
+- **Flyt i dansen** (Sanna om 081: *"better fluid flow in dance"*): skutt och viktbyte i samma takt, ett per slag, aldrig skutt på vartannat slag när tyngden byter sida på varje. Vandringen i sidled är en lång våg på åtta slag, inte steg. Armarna ligger 0,34 slag efter kroppen. Bedöm dansen i 30 fps (`LK_FPS=30` med `--snabb`). *(väntar på Sannas ja)*
 - Kritringen går in i och ut ur dansen. I 081 ligger den halvöppen på ett slag.
 - Händer något mer i mellanspelet (hästen äter) får det egna slag och minst 2 s per moment, så att det hinner synas.
 
@@ -141,7 +144,7 @@ Lugnt ändå: gungan är liten, skutt bara på utvalda ord, inga studsar däreme
 **Gemensamt:** papperskorten, de vita kanterna, himlen, kullarna, solen med ansikte och djupet ur `produktion/three-rum/popupbok/`. Landskapet är helt uppfällt från första bilden.
 
 - **Neutralt dagsljus, inte bokens varma ljus** (Sanna om 082, 2026-12-13: *"looks a bit too yellow"*, *"update recept so not all get this yellow glow"*): `ljuset(scen, DAGSLJUS)`, båda ur `uppslag.js`. Bara `ljuset(scen)` ger bokens persikofärgade sol, som gör vitt beige och himlen turkos. Koll: moln, vita kanter och kaninens mage ska se vita ut, inte gräddgula, och himlen blå. Varmt ljus bara när sången handlar om kväll, och då bara i den delen.
-- **En skugga per sak** (Sanna om 082, 2026-12-13: *"shadows are a bit double, both under object and cast to the side"*): behåll den mjuka kontaktskuggan under saken (`KSKUGGA`) och låt inte mark, väg, kullar, himmel eller pölar ta emot solens skugga (ingen `receiveShadow` på dem). Saker som görs utan `kort()` (korg, fordon, djur) behöver en egen kontaktskugga, annars svävar de.
+- **En skugga per sak** (Sanna om 082, 2026-12-13: *"shadows are a bit double, both under object and cast to the side"*): behåll den mjuka, ljusa kontaktskuggan under saken (`KSKUGGA`, täckning 0,34 utan svart kärna, Sanna 2026-12-14: *"soften shadows"*) och låt inte mark, väg, kullar, himmel eller pölar ta emot solens skugga (ingen `receiveShadow` på dem). Saker som görs utan `kort()` (korg, fordon, djur) behöver en egen kontaktskugga, annars svävar de.
 
 - **Inga gnistor** (Sanna: *"no sparkles"*).
 - Solen lyser svagt (*"more subtle shine of sun"*).
@@ -173,7 +176,7 @@ Sanna: *"can we have just ground and look inside ground instead?"* och *"only sh
 - **Armarna:** i vila hänger de och följer efter takten. Lyfta pekar de snett utåt (80–115°) och skjuts in lite, så att roten sitter bakom kroppen utan glipa (Sanna: *"polish rig and arms of bunny"*).
 - **Det figuren håller sitter i tassen** och följer den i varje bildruta. Det hänger aldrig framför ansiktet.
 - **Att äta** byggs i steg: sträcker sig fram, en tugga på varje *mums* eller slag, saken blir kortare, tuggar, smulor, det sista bladet sist.
-- **Ett djur på fyra ben som travar behöver knän** (Sanna: *"use knee rig"*): benen i diagonala par, stegen räknade ur djurets egen fart över marken så att hovarna inte glider (`benet()` och `travet()` i `landet.js`).
+- **Ett djur på fyra ben som springer galopperar** (Sanna 2026-12-14, två förlagor): bakben, bakben, framben, framben, och sedan svävar det med benen samlade under sig. Kroppen gungar. Benen ritas i kod som mjukt böjda ben med knän (Sanna: *"use knee rig"*, *"polish horse legs"*), och hoven har en plats på vägen så att den inte glider (`benen()` och `travet()` i `landet.js`). Korta kliv går i diagonala par.
 - **En glad rad får en stor reaktion** (Sanna: *"hurra reaction bunny"*): båda armarna upp, och ett par skutt på slaget.
 - **Ta bort vännen ur bild när raden handlar om något annat** (Sanna om *"Sakta ner"*: *"no horse here"*). Låt den gå ut själv i god tid.
 

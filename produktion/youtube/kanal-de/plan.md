@@ -49,7 +49,7 @@ Filmerna har en danssång. Den byts mot instrumentalen som i engelska B och D, s
 | 3a | 023, 061 | Der Bär wäscht sich die Pfoten, Der Waschbär buddelt im Sand | flest visningar totalt och bäst takt av de nya; färdiga i full kvalitet 13 dec, på feedbacksidan (`023-de`, `061-de`); publicering väntar på Sannas ja |
 | 3b | 062, 063 | Sommer im Buch, Herbst im Buch | går bra, gör årstiderna klara på tyska; slutversionerna klara 13 dec 2026, ut direkt, se *Omgång 3b* |
 | 4 | ABC E, ABC B | | egen växel, görs sist |
-| 5 | Mix av de färdiga böckerna | | den svenska sagomixen har 355 visningar, mixar drar mest |
+| 5 | Mix av de sex 2D-böckerna (052, 054, 055, 057, 061, 023) med fem *Rate mal!* | Kleine Tiergeschichten | den svenska sagomixen har 355 visningar, mixar drar mest. Byggd 14 dec 2026 (26:10, `../mix/tiergeschichten-mix-de/`), väntar på Sannas granskning. Ut efter 023:s premiär 27 dec. Årstidsböckerna sparas till *Die vier Jahreszeiten* |
 
 Vintern bör ut före slutet av januari. Publicera 2–3 i veckan i stället för allt på en gång.
 

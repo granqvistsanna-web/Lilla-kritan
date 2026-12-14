@@ -1,0 +1,35 @@
+# Polska pusselrepliker (Julia, eleven_v4), 2026-12-13 – pussel-mix-9 (fåret, hönan, kycklingen) och 9b (fågelskrämman, ladan, traktorn).
+# Samma id som de svenska, men skrivna på naturlig polska efter bilden, inte översatta ord för ord. Ingen polsktalande har läst dem.
+ska-vi-lagga          [happy] Układamy puzzle?
+nytt-pussel-1         [warm] O, nowe puzzle!
+nytt-pussel-2         [happy] I jeszcze jedne!
+vad-blir-det-1        [curious] Hmm… co to będzie?
+vad-blir-det-2        [curious] Hmm… co to będzie?
+vad-blir-det-3        [curious] Jak myślisz, co to?
+faret-mjukt           [curious] Coś białego i puszystego.
+faret-ben             [curious] Czarne nóżki.
+faret-huvud           [happy] I czarna główka!
+ett-far               [happy] Owieczka!
+honan-brunt           [curious] Coś brązowego.
+honan-bruna-fjadrar   [curious] A tu są piórka.
+honan-kam             [happy] Czerwony grzebień!
+en-hona               [happy] To kura!
+kycklingen-gult       [curious] Coś żółtego.
+kycklingen-fotter     [curious] Dwie nóżki.
+kycklingen-nabb       [happy] I mały dziobek!
+en-kyckling           [happy] Kurczaczek!
+fagelskramman-pinne   [curious] Jakiś patyk.
+fagelskramman-halm    [curious] Trochę słomy.
+fagelskramman-lapp    [curious] Żółta łatka.
+fagelskramman-hatt    [happy] Duży kapelusz!
+en-fagelskramma       [happy] Strach na wróble!
+ladugarden-rott       [curious] Coś czerwonego.
+ladugarden-tak        [curious] O, dach!
+ladugarden-fonster    [curious] Okrągłe okienko.
+ladugarden-dorrar     [happy] I duże drzwi!
+en-rod-lada           [happy] Czerwona stodoła!
+traktorn-rott         [curious] Oj, znowu coś czerwonego.
+traktorn-ror          [curious] Jakaś rura.
+traktorn-ratt         [happy] Patrz, kierownica!
+traktorn-stort-hjul   [happy] I wielkie koło!
+en-traktor            [happy] Traktor!

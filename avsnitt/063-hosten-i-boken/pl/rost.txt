@@ -1,0 +1,63 @@
+01-titta-en-bok  [warm] Zobacz! Książeczka!
+02-host-i-boken  [happy] Och! W książeczce jest jesień!
+03-titta-tradet  [curious] Jakie duże drzewo!
+04-kritan-ritar  [warm] O, jest kredka!
+05-vad-blir-det  [curious] Hmm… co to będzie?
+06-oj-ett-lov  [happy] Och! Listek!
+07-sa-manga-lov  [warm] Ale dużo listków!
+08-roda-och-gula  [warm] Jesienią listki robią się czerwone i żółte.
+09-faller-ner  [warm] A potem spadają… powoli, powolutku.
+10-hej-raven  [happy] Cześć, lisku!
+11-nu-ar-det-host  [warm] Lubisz jesień?
+12-nu-blaser-det  [surprised] Oj! Ale wieje!
+13-brr-fryser  [shivers] Brrr! Jak zimno!
+14-vad-gor-vi-nu  [curious] Hmm… i co teraz?
+15-kritan-ritar-varmt  [warm] Patrz, kredka rysuje coś ciepłego!
+16-vad-blir-det-2  [curious] Wiesz już, co to będzie?
+17-en-halsduk-varsagod  [happy] Szalik! Proszę, lisku.
+18-tack-kritan  [happy] Dziękujemy, kredko!
+19-tar-pa-halsduken  [warm] Zakładamy szalik… i już!
+20-mjuk-och-varm  [curious] Miękki i ciepły?
+21-kall-och-varm  [happy sigh] Mmm… jak milutko!
+22-en-lovhog  [warm] O, jaka wielka góra listków!
+23-hoppa-i-loven  [cheerful] Wskakujemy w listki?
+24-bra-ide  [happy] Tak! Świetny pomysł!
+25-hopp  [playful] Hop!
+26-en-gang-till  [warm] I jeszcze raz… hop!
+27-lov-pa-huvudet  [chuckles] Ha, ha! Listki na głowie!
+28-vad-mer-finns  [curious] A co jeszcze mamy jesienią?
+29-ser-du-lov  [curious] Widzisz listki na ziemi?
+30-ett-rott-lov  [warm] Czerwony listek.
+31-ett-gult-lov  [warm] Żółty listek.
+32-ett-brunt-lov  [warm] I brązowy listek.
+33-ser-du-ekollonen  [curious] A gdzie są żołędzie?
+34-vi-raknar  [warm] O, tu są! Jeden… dwa… trzy!
+36-luktar-skog  [happy sigh] Mmm… pachną lasem.
+37-ekorren-samlar  [warm] Kto lubi żołędzie?
+38-hej-ekorren  [happy] Patrz, wiewiórka! Cześć, wiewiórko!
+39-vad-vaxer-dar  [curious] A co tam rośnie?
+40-en-svamp  [happy] Grzybek! Czerwony w białe kropki.
+41-giftig  [warm] To muchomor. Jest trujący, nie jemy go.
+42-titta-pa-den  [warm] Tylko sobie patrzymy!
+50-droppe-pa-nosen  [surprised] Och! Kropelka na nosku!
+51-nu-regnar-det  [warm] Pada deszczyk! Kap, kap, kap.
+52-tycker-du-om-regn  [curious] Lubisz deszczyk?
+53-tassarna-blota  [warm] Ojej! Mokre łapki!
+54-kritan-ritar-gult  [curious] Patrz, kredka rysuje coś żółtego!
+55-gula-stovlar  [happy] Żółte kaloszki! Proszę, lisku.
+56-en-stovel-pa  [warm] Jeden kaloszek… i drugi. Pasują!
+57-en-vattenpol  [happy] O, kałuża!
+58-hoppa-i-vattenpolen  [cheerful] Wskakujemy do kałuży?
+59-hopp-plask  [playful] I jeszcze raz… hop… chlup!
+60-vad-det-skvatter  [chuckles] Ha, ha! Ale chlapie!
+61-nu-slutar-regnet  [warm] Przestaje padać. Patrz, słoneczko!
+63-hopp-plask-1  [playful] Hop… chlup!
+64-rolig-hostdag  [happy] Ale to był fajny jesienny dzień!
+65-sova-i-lovhogen  [curious] Co mówisz, lisku? Chce ci się spać?
+66-later-mysigt  [warm] To hop w listki!
+67-da-sager-vi-hejda  [warm] No to robimy pa, pa!
+68-hejda-ekorren  [happy] Pa, pa, wiewiórko!
+69-hejda-loven  [warm] Pa, pa, listki!
+70-hejda-svampen  [playful] Pa, pa, grzybku!
+71-hejda-vattenpolen  [happy] Pa, pa, kałużo!
+72-och-hejda-raven  [warm] Pa, pa, lisku! Do zobaczenia!

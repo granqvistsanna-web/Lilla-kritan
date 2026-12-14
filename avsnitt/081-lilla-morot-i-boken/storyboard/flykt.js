@@ -41,14 +41,15 @@ export function stralar(himlen, cam) {
     A.material.opacity = 0.62 * styrka; B.material.opacity = 0.42 * styrka; SKEN.material.opacity = 0.85 * styrka; } };
 }
 
-// titeln, en bokstav per kort: Fredoka i olika kritfärger med vit kant (format/intro-outro.md)
-export async function titeln(scen, text, hojd) {
+// titeln, en bokstav per kort: Fredoka i EN kritfärg med vit kant, bokstävernas mitt i x = 0 (Sanna 2026-12-13: "one color song title not multiple", "always center text")
+export async function titeln(scen, text, hojd, farg) {
   await document.fonts.load('700 200px Fredoka', text); const G = new THREE.Group(); G.name = 'titel'; scen.add(G);
-  const FARG = ['#EE4B3B', '#F58A2C', '#FFC933', '#58B845', '#F2719E', '#9A63C8'], m = duk(8, 8).getContext('2d'); m.font = '700 200px Fredoka';
-  const k = hojd / 145, W = m.measureText(text).width, lista = []; let n = 0;
+  const m = duk(8, 8).getContext('2d'); m.font = '700 200px Fredoka';
+  const k = hojd / 145, M = m.measureText(text), MITT = (M.actualBoundingBoxRight - M.actualBoundingBoxLeft) / 2, lista = []; let n = 0;
   for (let i = 0; i < text.length; i++) { if (text[i] === ' ') continue; const w = Math.ceil(m.measureText(text[i]).width) + 60, x0 = m.measureText(text.slice(0, i)).width, c = duk(2 * w, 600), x = c.getContext('2d'); x.scale(2, 2); x.font = m.font; x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
     x.strokeStyle = x.fillStyle = KRAM; x.lineWidth = 24; x.strokeText(text[i], 30, 215); x.fillText(text[i], 30, 215);
-    const f = new THREE.Color(FARG[n % 6]), y = duk(2 * w, 600), q = y.getContext('2d'), l = d => '#' + f.clone().offsetHSL(0, 0, d).getHexString(); q.drawImage(krit(2 * w, 600, [FARG[n % 6], l(0.08), l(-0.08)], 0.6), 0, 0); q.globalCompositeOperation = 'destination-in'; q.scale(2, 2); q.font = m.font; q.fillText(text[i], 30, 215); x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(y, 0, 0);
-    const g = new THREE.PlaneGeometry(w * k, 300 * k); g.translate(0, (215 - 150) * k, 0); const t = tex(c), o = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, alphaTest: 0.5, alphaToCoverage: true })); const sx = (x0 + (w - 60) / 2 - W / 2) * k; o.position.x = sx; G.add(o); lista.push({ o, x: sx, i: n++ }); }
+    const f = new THREE.Color(farg), y = duk(2 * w, 600), q = y.getContext('2d'), l = d => '#' + f.clone().offsetHSL(0, 0, d).getHexString(); q.drawImage(krit(2 * w, 600, [farg, l(0.08), l(-0.08)], 0.6), 0, 0); q.globalCompositeOperation = 'destination-in'; q.scale(2, 2); q.font = m.font; q.fillText(text[i], 30, 215); 
+    const g = new THREE.PlaneGeometry(w * k, 300 * k); g.translate(0, (215 - 150) * k, 0); const pl = b => new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tex(b), alphaTest: 0.5, alphaToCoverage: true })), o = pl(c), fyll = pl(y); fyll.position.z = 0.004; o.add(fyll);   // färgen ligger framför alla vita kanter, annars flimrar det där bokstäverna möts
+    const sx = (x0 + (w - 60) / 2 - MITT) * k; o.position.x = sx; G.add(o); lista.push({ o, x: sx, i: n++ }); }
   return { G, lista };
 }

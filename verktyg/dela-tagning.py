@@ -12,14 +12,14 @@ import re, subprocess, sys, tempfile, os, difflib
 
 MODELL = os.path.expanduser('~/.flow-mcp/models/ggml-large-v3-turbo-q5_0.bin')
 SPRAK = os.environ.get('SPRAK', 'sv')   # whispers språk
-bokst = lambda s: re.sub(r'[^a-zåäö]', '', s.lower())
+bokst = lambda s: ''.join(c for c in s.lower() if c.isalpha())
 
 def whisper(wav, ord_for_ord):
     ut = subprocess.run(['whisper-cli', '-m', MODELL, '-l', SPRAK, '-f', wav] + (['-ml', '1', '-sow'] if ord_for_ord else ['-nt']),
                         capture_output=True, text=True).stdout
     if not ord_for_ord: return ut.replace('\n', ' ').strip()
     t = lambda s: sum(float(x) * m for x, m in zip(s.split(':'), (3600, 60, 1)))
-    return [(t(a), t(b), w) for a, b, w in re.findall(r'\[(\S+) --> (\S+)\]\s+(.*)', ut) if bokst(w)]
+    return [(t(a), t(b), w) for a, b, w in re.findall(r'\[(\S+) --> (\S+)\][ \t]*(.*)', ut) if bokst(w)]
 
 def main(tagning, lista, utmapp='assets/ljud/roster/tittut'):
     rader = [m.groups() for m in (re.match(r'\s*(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)', r) for r in open(lista)) if m]
@@ -54,6 +54,9 @@ def main(tagning, lista, utmapp='assets/ljud/roster/tittut'):
         # längsta pausen vid gränsen, men bara pauser som slutar efter sista ordets slut: förut kunde pausen FÖRE
         # sista ordet vinna, så att repliken slutade för tidigt och ordet hamnade i början av nästa fil (Sanna 2026-11-25)
         nara = [p for p in tyst if p[1] > a + 0.03 and p[0] < b + 0.05]
+        # två repliker i ett andetag: whispers ordtider kan ligga långt fel ("Dwa oczka! I nos …", 064 på polska 2026-12-13).
+        # Ingen paus vid gränsen: ta den närmaste inom 0,9 s (vintern på tyska låg 0,84 s fel) i stället för att klippa mitt i talet
+        if not nara: nara = sorted((p for p in tyst if p[1] - p[0] > 0.12 and abs(p[0] - a) < 0.9), key=lambda p: abs(p[0] - a))[:1]
         p = max(nara, key=lambda p: p[1] - p[0]) if nara else (a, b)
         snitt.append(tystast(*p))
     snitt.append(slut)

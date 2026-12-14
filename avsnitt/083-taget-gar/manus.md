@@ -1,17 +1,18 @@
 # Avsnitt 083 – Tåget går (Kritans musik)
 
-Tredje filmen i **Kritans musik**, efter receptet [`format/kritans-musik.md`](../../format/kritans-musik.md), sorten **vi åker**. Sanna valde tåget 2026-12-13 bland tre idéer. Sångtexten är godkänd, resten är **förslag** tills hon har godkänt planen.
+Tredje filmen i **Kritans musik**, efter receptet [`format/kritans-musik.md`](../../format/kritans-musik.md), sorten **vi åker**. Sanna valde tåget 2026-12-13 bland tre idéer. Sångtexten och körprovet är godkända.
 
 ## Status
 
 | Grind | Status |
 |---|---|
 | 0 · Sångtext | ✅ Sanna 2026-12-13 (*"Ja, den är klar"*) |
-| 0 · Plan (bilderna, backen, tuppen, stationen) | ⏳ **väntar på Sanna** |
-| Sången | ✅ Sannas tagning 2026-12-13 (*Lilla tåget går*), `sang.mp3`, 1:41, 98 slag per minut, oförändrad. Hela texten är med. Mellanspelet är 9,5 s (0:31–0:40) och utklangen 11 s (1:30–1:41), alltså dansar saken ensam i utklangen i stället för i mellanspelet (förslag) |
-| 1 · Körprov | ⏳ **väntar på Sanna**: `film/korprov-083.mp4`, 12,8 s ("hjulen rullar" och refräng 1), `--kontroll` utan fel. Musen lyfter en arm på slag 1 och den andra på slag 2 i *tuff, tuff, tuff* (orden ligger för tätt för en arm per *tuff*) |
-| 1 · Stillbilder | – |
-| 2 · Förhandsvisning | – |
+| 0 · Plan | ✅ Sanna 2026-12-13 (*"Ja, bygg vidare"* på körprovet). Titeln är **Tåget går** (Sanna 2026-12-13), i rött |
+| Sången | ✅ Sannas tagning 2, 2026-12-13 kväll (*"use this for lilla tåget"*), `sang.m4a`, 1:50, 102 slag per minut, oförändrad. Samma text. 10 s musik före sången, mellanspelet 9,4 s (0:39–0:48), fyra slag utan ord efter *vad vi ser* och utklang från 1:39 med *"hej hej, vinka till mig"* en gång till. Tagning 1 ligger i `sang-forra.mp3` tills den nya filmen är godkänd |
+| 1 · Körprov | ✅ Sanna 2026-12-13 (*"Ja, bygg vidare"*). Ljuset en aning varmare än `DAGSLJUS` (*"light looks a tiny bit cold"*). Musen lyfter en arm på slag 1 och den andra på slag 2 i *tuff, tuff, tuff*, orden ligger för tätt för en arm per *tuff* |
+| 2 · Förhandsvisning 1 | Sannas feedback 2026-12-13: *"looks a bit too bright"* (ljuset sänkt ca 8 %, samma värme), *"i need intro music"* (filmen börjar med sångens eget intro från första rutan, `FORE` 0), *"a bit more minimal train stop house"* (bara vägg, tak, dörr och klocka), *"make train 1.40 look more like trains"* (två hela tåg på räls, lok och två vagnar, i stället för fem lösa lok) |
+| 2 · Förhandsvisning 2 | ⏳ **väntar på Sanna**, på feedbacksidan (`film/forhandsvisning-083.mp4`, 1:51) |
+| Miniatyr | ⏳ **väntar på Sanna**: `thumbnail/miniatyr-strimma.png` (hjälten: `thumbnail/hjalte.mjs`, musen i loket och lammet i vagnen; stationstakets gula, eftersom 012 har blå strimma och samma tåg). Byt `tid` när slutfilmens längd är klar |
 | 3 · Slutrendering | – |
 
 ## Kort
@@ -21,15 +22,15 @@ Tredje filmen i **Kritans musik**, efter receptet [`format/kritans-musik.md`](..
 | **Sort** | vi åker |
 | **Figur** | musen ([`musen-mille`](../../karaktarer/musen-mille.md)), kör loket |
 | **Vän** | lammet ([`lammet-ludde`](../../karaktarer/lammet-ludde.md)), väntar på stationen och åker sedan med i vagnen |
-| **Statist** | tuppen (`assets/rekvisita/tupp/`), bara på toppen av backen. Fyra tagningar finns i `original/`, ingen är vald eller utklippt än |
+| **Statist** | tuppen (`assets/rekvisita/tupp/`), bara på toppen av backen. Sannas val, tagning 2 (2026-12-06), ögat och den vita kanten i kod |
 | **Saken** | blåa tåget (`assets/rekvisita/taget-blatt/`, från 012): öppet lok och öppen vagn, delade i fram och bak, hjulen för sig |
 | **Platser** | ängen med rälsen → stationen → backen → hem |
 | **Refrängens krok** | *Tuff, tuff, tuff, tåget går* |
-| **Det som förändras** | refräng 1 musen ensam, refräng 2 lammet är med, refräng 3 efter backen, på väg hem i kvällsljus |
-| **Mellanspelet** | musen och lammet dansar på perrongen (9,5 s). De små blåa tågen på gul botten ligger i utklangen |
+| **Det som förändras** | refräng 1 musen ensam, refräng 2 lammet är med, refräng 3 efter backen, hem förbi solrosorna (inget kvällsljus: sången handlar inte om kväll) |
+| **Mellanspelet** | musen och lammet dansar på perrongen (9,4 s). De små blåa tågen på gul botten ligger i utklangen |
 | **Stora ögonblicket** | backen: sakta, sakta upp, stilla ett slag på toppen där tuppen står, och ner med armarna i luften på *"Ner, ner, ner"* |
 | **Intro** | titeln **Tåget går** bokstav för bokstav i himlen. En rökpuff stiger upp bredvid den, kameran följer röken ner till loket |
-| **Nytt att göra** | **stationen** (en låg perrong med ett litet tak, utan text). Rälsen och röken ritas i kod |
+| **Nytt att göra** | **stationen** (en låg perrong och ett enkelt hus med klocka, utan text). Rälsen och röken ritas i kod |
 
 ## Skillnaden mot Blå sången (012)
 
@@ -41,7 +42,7 @@ Samma varje gång.
 
 | Rad | Musen | Barnet i soffan |
 |---|---|---|
-| *Tuff, tuff, tuff* | armarna fram i tur och ordning, en per *tuff* | samma |
+| *Tuff, tuff, tuff* | en arm upp på slag 1, den andra på slag 2 | samma |
 | *tåget går* / *på sitt spår* | gungar åt ena sidan, sedan åt andra | samma |
 | *Tut, tut, tut* (sista raden) | drar i visslan, ett drag per *tut* | drar i visslan |
 
@@ -51,9 +52,9 @@ I refräng 2 och 3 gör lammet samma sak i vagnen, ett halvt slag efter.
 
 Tiderna är uppmätta i `storyboard/takt.mjs`.
 
-| Del | Sången | Bilden |
+| Del | Sången | ✅ Sannas tagning 2, 2026-12-13 kväll (*"use this for lilla tåget"*), `sang.m4a`, 1:50, 102 slag per minut, oförändrad. Samma text. 10 s musik före sången, mellanspelet 9,4 s (0:39–0:48), fyra slag utan ord efter *vad vi ser* och utklang från 1:39 med *"hej hej, vinka till mig"* en gång till. Tagning 1 ligger i `sang-forra.mp3` tills den nya filmen är godkänd |
 |---|---|---|
-| Intro | – | Himlen, titeln, rökpuffen. Kameran följer röken ner till loket, musen vinkar |
+| Intro | musik i 10 s | Himlen, titeln, rökpuffen. Kameran följer röken ner till loket, musen vinkar |
 | Vers 1 | Hoppa på, hoppa på | Musen skuttar upp i loket |
 | | nu ska lilla tåget gå! | Helbild på tåget, första rökpuffen |
 | | Vinka så, vinka så | Musen vinkar, en gång per *vinka* |
@@ -63,7 +64,7 @@ Tiderna är uppmätta i `storyboard/takt.mjs`.
 | | till stationen, stor och fin! | Stationen kommer in från höger, tåget stannar på *fin* |
 | | Lilla lamm, lilla lamm | Lammet kikar fram bakom stationen, en gång på varje sida |
 | | kom fram, kom fram, kom fram! | Ett skutt närmare på varje *fram*, stor närbild på det sista |
-| Mellanspel | (9,5 s) | De dansar på perrongen |
+| Mellanspel | (9,4 s) | De dansar på perrongen |
 | Vers 3 | Hoppa på, hoppa på | Musen i loket på första, lammet i vagnen på andra |
 | | nu är vi två, nu är vi två! | Närbild på musen, sedan på lammet |
 | | Vinka så, vinka så | Båda vinkar |
@@ -72,13 +73,13 @@ Tiderna är uppmätta i `storyboard/takt.mjs`.
 | Backen | Upp, upp, upp, backen upp | Tåget lutar uppåt, ett ryck och en stor rökpuff på varje *upp* |
 | | upp, upp, upp, hej på dig, tupp! | Långsammare. På toppen står tuppen, tåget stannar ett slag och alla tittar på varandra |
 | | Ner, ner, ner, backen ner | Ner i fart, armarna i luften, öronen fladdrar, båda skrattar |
-| | ner, ner, ner, vad vi ser! | Helbild över landskapet, stationen syns igen |
-| **Refräng 3** | Tuff, tuff, tuff, tåget går … | Koreografin i varmt kvällsljus |
+| | ner, ner, ner, vad vi ser! | Helbild, solrosorna kommer in. I de fyra slagen utan ord vinkar båda åt dem |
+| **Refräng 3** | Tuff, tuff, tuff, tåget går … | Koreografin, solrosor längs spåret |
 | Slut | Tut, tut, tut, nu är det slut | Tre drag i visslan, tåget stannar på *slut* |
 | | tut, tut, tut, vi hoppar ut! | De skuttar av på *ut* |
 | | Hej, hej, hej, hej då till dig | Lammet vinkar till barnet, nära |
 | | hej, hej, hej, vinka till mig! | Musen vinkar, sedan båda |
-| Utklang | (11 s) | Små blåa tåg på gul botten med kritring, sedan dans, båda vinkar ca 3 s, mjuk kritring runt musens ansikte till svart |
+| Utklang | (10 s) | Två små tåg på räls och gul botten, vagnarna skuttar i tur och ordning, sedan dans, båda vinkar på *vinka till mig*, mjuk kritring runt musens ansikte till svart |
 
 Backen ska kännas rolig, aldrig läskig: rund, mjuk och kort, och båda är glada hela vägen.
 
@@ -154,4 +155,4 @@ Sången starkast. Svaga effekter som finns: `visselpipa-upp` på *tut* bara om s
 
 ## Från 082
 
-`scener/landet/landet.js` är förlagan: rullande remsor, `FART`, hjulen som följer vägen, `backe()` och titeln i introt. Nytt i koden: rälsen, loket och vagnen i stället för traktorn och släpet, två figurer i karen samtidigt och en högre backe.
+`scener/landet/landet.js` är förlagan: rullande remsor, `FART`, hjulen som följer vägen, `backe()` och titeln i introt. Nytt i koden (`scener/spar/spar.js`): stationen, rälsen, loket och vagnen i stället för traktorn och släpet, två figurer i karen samtidigt (`ny()`, `plats()`, `spela()`), en högre backe och scenen med bara tåg (`smatag()`).

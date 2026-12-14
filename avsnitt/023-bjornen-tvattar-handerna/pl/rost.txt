@@ -1,0 +1,33 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-bjorn  [happy] O! To miś!
+04-hej-bjornen-hej  [happy] Cześć, misiu!
+05-vad-kladdig-ar  [laughs] O rety! Cały się lepisz!
+06-titta-honung-golvet  [chuckles] Zobacz! Miód na podłodze!
+07-val-tvatta-handerna  [cheerful] Umyjemy łapki?
+08-bjornen-gommer-visst  [playful] Oj! A gdzie się podziały łapki?
+09-vad-gor  [curious] Hmm… i co teraz?
+10-titta-kritan-ritar  [happy] Patrz, kredka coś rysuje!
+11-tval-varsagod-bjornen  [happy] Mydełko! Proszę, misiu.
+12-saga-tack  [happy] Dziękujemy, kredko!
+13-tack  [cheerful] No to myjemy!
+14-tvalen-ar-hal  [surprised] Ojej! Jakie śliskie mydełko!
+15-gang-till  [laughs] Ha, ha! Znowu uciekło!
+16-tvatta-bort-all  [cheerful] Teraz zmywamy miód!
+17-forst-ena-tassen  [happy] Najpierw jedna łapka. Myju, myju… czysta!
+18-andra-tassen-gnugga  [happy] I druga łapka. Myju, myju… czysta!
+19-lite-honung-ar  [curious] Hmm… gdzieś jeszcze został miód. Ale gdzie?
+20-hjalpa-bjornen-se  [warm] Pomożesz misiowi? Widzisz miód?
+21-dar-nosen  [happy] Tu jest! Na nosku!
+22-gnugga-gnugga-ren  [happy] A teraz nosek. Myju, myju… czysty!
+23-bubblor  [surprised] O! Bańki mydlane!
+24-ar-alldeles-ren  [happy] Ale czyste łapki! Zadowolony, misiu?
+25-klapp-klapp-klapp  [cheerful] Klap, klap, klap!
+26-mmm-mjuk-handduk  [happy sigh] Mmm… mięciutki ręcznik.
+27-hej-bjornen-hej  [happy] Pa, pa, misiu! Pa, pa, mydełko!
+28-hej-ses-snart  [warm] Do zobaczenia!
+26b-blota-tassar  [surprised] Ojej! Mokre łapki! Kap, kap.
+26c-var-ar-handduken  [curious] Hmm… a gdzie jest ręcznik?
+26d-kritan-ritar-igen  [happy] Patrz, kredka znowu rysuje!
+26e-en-handduk-varsagod  [happy] Ręcznik! Proszę, misiu.
+26f-tack-kritan  [happy] Dziękujemy, kredko!

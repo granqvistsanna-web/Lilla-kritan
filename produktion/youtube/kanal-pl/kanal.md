@@ -40,6 +40,8 @@ Samma ordning som på tyska, där tajmningsväxel och recept redan finns (`../ka
 
 **Läge 13 dec 2026:** 064 är inspelad med Julia i en tagning (1 705 tecken): `produktion/ljud-original/roster/vintern-i-boken-pl/julia-tagning-1.mp3`, 55 repliker i `assets/ljud/roster/vintern-i-boken-pl/` (−3 dBFS). Manuset är `avsnitt/064-vintern-i-boken/pl/rost.txt`. Snitten i 16, 37c, 37d, 37e och 37f är gjorda för hand, 03 är en omtagning (`julia-03-omtag-3.mp3`) och 44/45 är omklippta (slutet av *kamyki* låg i 45); `dela-tagning.py` klippte *oczka* och *rączki* före sista stavelsen: kör inte om den utan att rätta dem. Kollat med whisper och fonemmodell, ingen polsktalande har lyssnat. Förhandsvisningen `film/avsnitt-064-pl.mp4` (5:28, `--snabb`, uppdaterad 14 dec) ligger på feedbacksidan som `064-pl`. Polska växeln är `?pl`/`--pl` (rader.mjs, boken.js, uppslag.js, render.mjs, satt-ihop.sh), prenumerera-kortet är `prenumerera-pl.mp4` (*Subskrybuj*). Kaninens "Hej!" är kvar (polsk hälsning), "Hej då!" på slutet är bytt mot "Pa, pa!" (`kanin-gullig-pl/`). Nästa steg: en polsktalande lyssnar, sedan slutrendering, miniatyr och YouTube-text.
 
+**Korta filmer, 13 dec 2026:** Gissa teckningen Maten (5 filmer, `shorts/gissa/pl/rost.txt`, `--pl`) och bondgårdspusslen `pussel-mix-9-pl` och `pussel-mix-9b-pl` (`pussel/pl/rost.txt`, `pussel-prov.py <film> --hd --pl`) är inspelade med Julia. Ingen polsktalande har lyssnat, inga YouTube-texter än.
+
 ## Ord i manusen (förslag ur 064, inte granskade av någon polsktalande)
 
 | Svenska | Polska |

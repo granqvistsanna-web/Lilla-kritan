@@ -1,0 +1,48 @@
+01-en-bok  [warm] Książeczka!
+02-rod-lada  [happy] Patrz, czerwona stodoła!
+03-hej-leoparden  [happy] A to lamparcik! Cześć, lamparciku!
+04-hej-katten  [happy] I kotek! Cześć, kotku!
+05-skalen-ar-tom  [surprised] Ojej! Miseczka jest pusta.
+06-vill-du-ha-mjolk  [curious] Jesteś głodny, kotku? Chcesz mleczka?
+47-mjolk-av-kon  [curious] A kto daje mleko? Krówka!
+48-ga-och-mjolka  [happy] Chodźmy wydoić krówkę!
+49-vad-ha-mjolken-i  [curious] Hmm… a do czego nalejemy mleko?
+08-kritan-ritar  [warm] Patrz, kredka coś rysuje!
+09-vad-blir-det  [curious] Co to będzie?
+10-en-hink  [happy] Wiaderko! Proszę, lamparciku.
+11-tack-kritan  [happy] Dziękujemy, kredko!
+12-ga-till-kon  [happy] Chodź, idziemy do krówki!
+13-stor-hage  [happy] Ale duża łąka!
+14-hej-kon  [happy] O, jest krówka! Cześć, krówko!
+15-fa-mjolk  [curious] Krówko, dasz nam trochę mleka?
+16-kon-gick  [surprised] Oj! Krówko, a dokąd to?
+53-jaha-ata-forst  [playful] Aha! Krówka chce najpierw coś zjeść!
+18-har-far-du-ho  [warm] Proszę, krówko! Sianko dla ciebie!
+19-kon-ater-ho  [warm] Mniam, mniam. Pyszne sianko!
+20-star-still  [warm] Świetnie! Krówka stoi spokojnie.
+51-nu-kan-leoparden  [warm] No to doimy krówkę, lamparciku!
+21-sch-sch-mjolk  [playful] Ciurk, ciurk… leci mleczko!
+22-katten-fick  [surprised] Ups! Kotek też dostał mleczka!
+23-hinken-full  [happy] Zobacz, wiaderko już pełne!
+24-tack-kon  [warm] Dziękujemy, krówko!
+25-vad-tungt  [playful] Uff! Jakie ciężkie!
+26-tillbaka-ladan  [happy] A teraz wracamy do stodoły!
+27-hor-du  [curious] Słyszysz?
+28-vem-piper  [curious] Kto tam tak cichutko woła?
+29-kattungarna  [happy] Małe kotki!
+30-hej-kattungarna  [happy] Cześć, maluszki!
+31-ocksa-mjolk  [curious] Wy też chcecie mleczka?
+32-for-liten  [surprised] O nie! Miseczka jest za mała.
+33-nagot-runt  [curious] Kredka rysuje coś okrągłego. Co to będzie?
+34-stor-skal  [happy] Duża miska! Proszę!
+35-haller-mjolk  [warm] Chlup, chlup… nalewamy mleczko!
+52-rakna-katterna  [happy] Chodź, policzymy kotki!
+36-fyra-katter  [happy] Jeden, dwa, trzy, cztery. Cztery kotki!
+38-mjolk-pa-nosen  [surprised] Och! Masz mleko na nosku!
+39-kon-kom-ocksa  [happy] Zobacz, kto przyszedł! Krówka!
+46-kul-att-mjolka  [happy] Ale fajnie było doić krówkę!
+41-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+42-hej-da-hinken  [warm] Pa, pa, wiaderko!
+43-hej-da-kon  [warm] Pa, pa, krówko!
+44-hej-da-katterna  [warm] Pa, pa, kotku! Pa, pa, maluszki!
+45-hej-da-leoparden  [happy] Pa, pa, lamparciku! Do zobaczenia!

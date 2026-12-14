@@ -1,0 +1,61 @@
+01-titta-en-bok  [warm] Zobacz! Książeczka!
+02-sommar-i-boken  [happy] Och! W książeczce jest lato!
+03-var-ar-solen  [curious] Jakie niebieskie niebo! A gdzie słoneczko?
+04-kritan-ritar  [warm] O, jest kredka!
+05-vad-blir-det  [curious] Hmm… co to będzie?
+06-oj-en-sol  [happy] Hura! Słoneczko!
+07-hej-grodan  [happy] Cześć, żabko!
+08-hur-ar-det  [curious] Lubisz lato?
+09-tycker-om-sommaren  [happy] Ja też lubię lato!
+65-grodan-solar-sig  [happy] Ale świeci słoneczko!
+66-sa-skont  [happy sigh] Jak cieplutko!
+67-oj-da-svettas  [surprised] Uff! Ale się spociłaś!
+68-lite-for-varmt  [curious] Za gorąco na słoneczku?
+69-hmm-svalkande  [curious] Hmm… przydałoby się coś zimnego.
+14-kritan-ritar-nagot  [warm] Patrz, kredka coś rysuje!
+15-en-glass-varsagod  [happy] Lody! Proszę, żabko.
+16-tack-kritan  [happy] Dziękujemy, kredko!
+17-smakar-mums  [playful] No to próbujemy! Mniam!
+18-kall-och-god  [curious] I co, zimne?
+19-kall-glass  [happy sigh] Mmm… zimne i pyszne!
+20-glass-pa-nasan  [surprised] Ojej! Lody na nosku!
+21-hoppsan  [laughs] Ha, ha! Ale śmiesznie!
+22-glassen-slut  [warm] Lody zjedzone! Uff, nadal gorąco.
+23-svalka-dig  [cheerful] A może do wody, żabko?
+24-bra-ide  [happy] Tak! Świetny pomysł!
+25-hopp-plask  [playful] Hop… chlup!
+26-vad-skont  [happy sigh] Ach, jak przyjemnie!
+47-grodan-badar  [happy] Pływamy sobie w stawku!
+48-ar-vattnet-svalt  [curious] Chłodna ta woda?
+49-plask-plask  [playful] Chlup, chlup, chlup!
+27-sval-och-glad  [happy] I już nie jest gorąco!
+28-vad-mer-finns  [curious] A co jeszcze mamy latem?
+40-ser-du-blommor  [curious] Widzisz kwiatki?
+32-ja-dar-blommorna  [happy] Tak, tu są!
+41-en-rod-blomma  [happy] Czerwony kwiatek!
+42-en-gul-blomma  [happy] Żółty kwiatek!
+43-lila-och-rosa  [warm] I fioletowy… i różowy!
+33-vad-fina  [happy] Jakie ładne!
+34-luktar-gott  [happy sigh] Mmm… jak ślicznie pachną!
+70-vilken-favorit  [curious] Który ci się najbardziej podoba?
+71-den-gula  [warm] Żółty? Tak, jest śliczny.
+72-lika-fina  [chuckles] A mnie się podobają wszystkie!
+35-och-sand  [happy] O, piasek!
+50-hink-och-spade  [happy] Wiaderko i łopatka!
+51-bygga-sandslott  [curious] Budujemy zamek z piasku?
+52-ja-vad-kul  [happy] Tak! Zaczynamy!
+53-fyller-hinken  [playful] Kopiemy, kopiemy… i do wiaderka!
+54-vand-pa-hinken  [playful] Odwracamy… i w górę!
+55-ett-torn  [happy] Wieża!
+56-en-gang-till  [playful] Jeszcze raz… i w górę!
+57-ett-tva-torn  [happy] Jedna… dwie! Dwie wieże!
+36-sandslott  [happy] Tadam! Zamek z piasku!
+76-harlig-sommardag  [happy] Ale to był piękny letni dzień!
+77-dopp-i-dammen  [curious] Co mówisz, żabko? Jeszcze raz do wody?
+78-ja-vad-skont  [warm] Tak, będzie pluskanie!
+79-da-sager-vi-hejda  [warm] No to robimy pa, pa!
+80-hejda-solen  [happy] Pa, pa, słoneczko!
+81-hejda-blommorna  [warm] Pa, pa, kwiatki!
+82-hejda-sandslottet  [playful] Pa, pa, zamku!
+83-hejda-dammen  [cheerful] Pa, pa, stawku!
+84-hejda-grodan-vi-ses  [warm] Pa, pa, żabko! Do zobaczenia!

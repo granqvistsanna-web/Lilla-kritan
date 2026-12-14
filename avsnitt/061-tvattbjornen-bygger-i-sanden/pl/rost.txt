@@ -1,0 +1,45 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-oj-en-spade  [happy] O! Łopatka!
+04-hej-tvattbjornen  [happy] Cześć, szopiku!
+05-hur-ar-det  [cheerful] Podoba ci się na plaży?
+06-tycker-om-stranden  [happy] O tak, tu jest super!
+07-spade-i-sanden  [happy] Patrz! Łopatka w piasku!
+08-grava-med-spaden  [curious] Pokopiemy łopatką?
+09-ja-vad-kul  [cheerful] Hura! Do dzieła!
+46-grav-pa  [cheerful] Kopiemy, kopiemy, kopiemy! O rety, jaki głęboki dołek!
+11-vatten-i-gropen  [surprised] O! W dołku jest woda!
+12-en-liten-pol  [happy] Mała kałuża!
+47-vill-tvatta  [playful] Myjemy łapki! Myju, myju!
+14-riktig-tvattbjorn  [chuckles] No tak, prawdziwy z ciebie szop pracz!
+15-mer-vatten  [curious] Dolejemy wody?
+16-dar-borta  [warm] Zobacz, tam jest dużo wody.
+48-forsoker-ta  [cheerful] Nabieramy wody w łapki… i szybko do kałuży!
+49-rann-ju-ut  [surprised] Ojej! Woda uciekła!
+19-rinner-ut-igen  [chuckles] Jeszcze raz! Ups! Znowu uciekła!
+20-vill-inte-stanna  [warm] Oj, woda nie chce zostać w łapkach.
+21-inte-latt  [warm] To nie takie łatwe, co?
+22-hur-ska-vattnet  [curious] Hmm… jak zanieść wodę do dołka?
+23-kritan-ritar-nagot  [happy] Patrz, kredka coś rysuje na piasku!
+24-en-hink-varsagod  [happy] Wiaderko! Proszę, szopiku.
+25-fin-hink  [happy] Ooo, jakie ładne żółte wiaderko!
+26-tack-kritan  [happy] Dziękujemy, kredko!
+27-bara-vatten  [curious] Nabierzemy wody do wiaderka?
+28-ja-det-gor-vi  [cheerful] No pewnie!
+50-blir-full  [warm] Idzie fala… i wiaderko pełne!
+30-vatten-plask-1  [happy] Wlewamy wodę do dołka… chlup!
+31-mer-vatten-i-gropen  [happy] O, ile wody!
+32-vatten-plask-2  [cheerful] I jeszcze raz! Wlewamy wodę do dołka… chlup!
+51-sandig  [playful] Ojej, łopatka cała w piasku! Myju, myju!
+34-var-ar-hinken  [curious] Hmm… a gdzie jest wiaderko?
+35-kan-du-hjalpa  [warm] Pomożesz szopikowi? Widzisz wiaderko?
+36-ja-dar-i-vagorna  [happy] Tam jest! Na falach!
+37-fick-tillbaka  [happy] Fala oddaje nam wiaderko. Hura!
+38-vatten-plask-3  [happy] Wlewamy wodę do dołka… chlup!
+39-en-liten-sjo  [happy sigh] Dołek pełen wody! I mamy jeziorko!
+40-vad-bra-det-blev  [happy] Pięknie wyszło!
+52-skvatter  [playful] Chlup, chlup! Oj, chlapie aż tutaj!
+42-roligt-gora-sjo  [curious] Fajna zabawa, szopiku?
+53-plaskande  [laughs] Ha, ha! Ale chlapanie!
+44-hej-da-tvattbjornen  [happy] Pa, pa, szopiku! Pa, pa, wiaderko!
+45-vi-ses-snart  [warm] Do zobaczenia!

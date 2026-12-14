@@ -6,12 +6,12 @@ import { duk, tex, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, k01, lerp, mjuk, bump, reser, v3, scenen, bild, lad, dataUrl, mat, djup, urklipp, skugga, vik, stall, PARM, fallning, figurKort, vink,
   renaOgon, ljuset, DAGSLJUS, djupskarpa, SLUTET, kamera, starta, VB } from '/produktion/three-rum/popupbok/uppslag.js';
 import { RQ, P, H, ZM, HAL, KROPP, MH, MARK, byggUppslaget, marken, saken, morotbilder, morotscen, MORY, HIMMELSY } from '../../storyboard/uppslaget.js';
-import { FORE, TAKT, ORD, VYER, DANS, VINK, SITT as SITTER, SKYMNING, KLIPP1, IRIS, SLUT, SISTA, KAST, UPPE, NER, FANGA, B, slag, narmast } from '../../storyboard/takt.mjs';
+import { FORE, TAKT, ORD, VYER, DANS, VINK, SITT as SITTER, DYGN, BLI3D, REGNA, KLIPP1, IRIS, SLUT, SISTA, KAST, UPPE, NER, FANGA, B, slag, narmast } from '../../storyboard/takt.mjs';
 import { morot3d, stralar, titeln } from '../../storyboard/flykt.js';
 
-const SC = scenen(), { scen, cam, R } = SC, U = await byggUppslaget(scen), J = marken(scen), { insida, satt, BAK, SOLEN, SKOG, KSKUGGA, VY } = U;
+const SC = scenen(), { scen, cam, R } = SC, U = await byggUppslaget(scen), J = marken(scen), { insida, satt, BAK, SOLEN, MANEN, HIMLEN, SKOG, KSKUGGA, VY } = U;
 const MOR = await morotscen(scen), ORD_TITEL = 'Lilla morot';
-const ny3d = await morot3d(), FLYG = ny3d(KROPP[0]), STRALAR = stralar(U.HIMLEN, cam), TITEL = await titeln(scen, ORD_TITEL, 0.15); scen.add(FLYG.G); TITEL.G.position.set(0.1, HIMMELSY - 0.27, 0);
+const ny3d = await morot3d(), FLYG = ny3d(KROPP[0]), STRALAR = stralar(U.HIMLEN, cam), TITEL = await titeln(scen, ORD_TITEL, 0.15, '#F58A2C'); scen.add(FLYG.G); TITEL.G.position.set(0.1, HIMMELSY - 0.27, 0);
 for (const o of MOR.lista) { o.d3 = ny3d(0.61 * o.h); MOR.G.add(o.d3.G); o.d3.G.position.set(o.x, 0, o.m.position.z); }   // de rosa morötterna är i 3D och snurrar ett varv i taget
 const slagpuls = s => Math.abs(Math.cos(Math.PI * slag(s))) ** 6;   // 1 på slaget
 const YTA = MARK + H, [X, HR] = HAL[0], K = KROPP[0], KRONA = 0.008;   // KRONA: så mycket av den färdiga moroten som sticker upp ur jorden
@@ -55,7 +55,7 @@ L.rita(G, L.NEUTRAL, L.POSE0);
 const FLIK = new THREE.Mesh(new THREE.PlaneGeometry(0.21, 0.06), KSKUGGA); FLIK.rotation.x = -Math.PI / 2; FLIK.renderOrder = 1; scen.add(FLIK);
 
 // ---- ljuset. Ingen bok: allt står uppfällt hela filmen (OPPNA före start, STANGT aldrig) ----
-const { ljus } = ljuset(scen, DAGSLJUS), LJUS = ljus.intensity, DOF = djupskarpa(SC); scen.children.at(-1).visible = false;   // ljusets drivande molnskugga ligger på sidan, under backen
+const { ljus, hemi } = ljuset(scen, DAGSLJUS), LJUS = ljus.intensity, HEMI = hemi.intensity, DOF = djupskarpa(SC); scen.children.at(-1).visible = false;   // ljusets drivande molnskugga ligger på sidan, under backen
 const OPPNA = -10, STANGT = 1e6, DURATION = SLUT + FORE, FALL = fallning(satt, OPPNA, STANGT, { ner: SLUTET.ner, parm: SLUTET.parm, slag: true });
 const ORDNING = FALL.upp([...BAK, ...SKOG]); FALL.ner([...ORDNING, FIG]); FIG.upp = -10; FIG.ner = STANGT + SLUTET.ner[0] - 0.1; for (const k of SKOG) if (k.h < 0.2) k.hog = 0.0012;
 const ladE = t => reser((t - OPPNA - 0.95) / 0.5) * (1 - mjuk((t - STANGT - SLUTET.ner[0] - 0.1) / 0.4));
@@ -69,11 +69,13 @@ const puls = s => Math.max(0, ...[...V.flat(), ...ORD.dar, ORD.under[1], ORD.bor
 
 const SITT = { armar: [-14, -14], sank: 84, bred: 0.05, ben: [22, 22], benY: [-44, -44] }, SITT_NER = -0.012;   // rumpan i gräset, fötterna framför
 // ---- dansen (lk-figur 3c, som 082; Sanna 2026-12-13: "polish dancing"): tyngden landar på slaget, åt sidan och ner, öron och huvud lite efter. Fyra slag med armarna i tur och ordning, fyra slag med båda uppe och små skutt ----
+// Omgång 8 (Sanna 2026-12-13: "better fluid flow in dance"): en enda lång rörelse i stället för steg och stopp. Förut var hon i luften på vartannat slag medan tyngden bytte sida på varje. Nu går kroppen i en båge från fot till fot och landar på varje slag, vandrar mjukt åt sidan och tillbaka på åtta slag, och kropp, huvud, armar och svans följer efter varandra
 const vikt = x => Math.sin(Math.PI / 2 * Math.cos(Math.PI * x)), REFR = [[V[0][0] - 0.4, 43.5], [V[3][0] - 0.4, 73.4]];   // i refrängen gungar kroppen likadant, armarna följer koreografin
+const gung = x => 0.6 * Math.cos(Math.PI * x) + 0.4 * vikt(x);   // tyngden på slaget, men utan att stanna där
 function dansen(s) {
-  const k = Math.max(...DANS.map(([a, b]) => bump(a, b, s, 0.45))), r = 0.75 * Math.max(...REFR.map(([a, b]) => bump(a, b, s, 0.5))), D = DANS.find(d => s < d[1] + 0.1) ?? DANS[1];
-  const x = slag(s), n = x - Math.ceil(slag(D[0]) - 1e-3), S = vikt(x), E = vikt(x - 0.22), ner = (1 + Math.cos(2 * Math.PI * x)) / 2, upp = mjuk(0.5 - 2.5 * Math.sin(Math.PI * n / 4)), skutt = k * upp * Math.abs(Math.sin(Math.PI * n / 2)) ** 1.3;
-  return { k, r, S, E, ner: ner * (1 - skutt), upp, skutt, dx: (0.016 * k + 0.009 * r) * S, dy: 0.008 * (k + 0.5 * r) * (1 - ner) + 0.032 * skutt };
+  const k = Math.max(...DANS.map(([a, b]) => mjuk((s - a) / 0.45) * mjuk((b - s) / 0.9))), r = 0.75 * Math.max(...REFR.map(([a, b]) => bump(a, b, s, 0.5))), D = DANS.find(d => s < d[1] + 0.1) ?? DANS[1];
+  const x = slag(s), n = x - Math.ceil(slag(D[0]) - 1e-3), S = gung(x), M = gung(x - 0.12), E = gung(x - 0.24), A = gung(x - 0.34), ner = (1 + Math.cos(2 * Math.PI * x)) / 2, upp = mjuk(0.5 - 0.9 * Math.sin(Math.PI * (n - 0.3) / 4)), skutt = k * (0.45 + 0.55 * upp) * (1 - ner);
+  return { k, r, S, M, E, A, ner, upp, skutt, dx: (0.02 * k + 0.009 * r) * S - 0.045 * k * (1 - Math.cos(Math.PI * n / 4)), dy: 0.004 * r * (1 - ner) + 0.02 * skutt };
 }
 // ---- var kaninen står: [tid, längd, x, z, skutt] (längd 0 = klipp) ----
 const BAKOM = ZM - 0.05, DRAUPP = ORD.upp - 0.05, UTE = 0.22;   // UTE: så länge tar moroten på sig ur jorden, först då vrids den upp i famnen
@@ -106,20 +108,21 @@ function kaninen(s) {
   const i = Math.max(0, MIN.findLastIndex(m => s >= m[0])); let f = L.blanda(ansikte(MIN[Math.max(0, i - 1)]), ansikte(MIN[i]), mjuk((s - MIN[i][0]) / 0.16));
   let p = { ...L.POSE0, armar: [0, 0], fram: [0, 0] }; const lag = (q, k) => { if (k > 0) p = { ...p, ...L.blandaPose(p, { ...L.POSE0, ...q }, k) }; };
   [f, p] = L.vila(f, p, s + FORE); p = { ...p, armar: [0, 0], fram: [0, 0] };
+  if (s > DYGN[0] && s < DYGN[1]) { const d = dygn(s), [x, y] = d.natt > 0.5 ? d.mane : d.sol, k = bump(DYGN[0] + 0.3, DYGN[1] - 0.2, s, 0.5) * (1 - 0.8 * bump(0.42, 0.58, d.natt, 0.08)); f = { ...f, titt: [lerp(f.titt?.[0] || 0, 13 * Math.max(-1, Math.min(1, (x - 0.05) / 0.7)), k), lerp(f.titt?.[1] || 0, -15 * k01((y - 0.4) / 0.6), k)] }; }   // blicken följer solen och månen
   // takten i kroppen hela tiden: tyngden på slaget, öronen följer efter
   const D3 = dansen(s), dans = D3.k, refr = D3.r, lugn = 1 - Math.max(dans, refr), still = greppet(s) && s < D.upp ? 0 : 1, st = 0.45 * lugn * still * mjuk(s / 0.8), g = gunga(s), ned = Math.abs(Math.cos(Math.PI * slag(s)));
   p.luta = (p.luta || 0) + 2.2 * st * g; p.boj = 2.6 * st * gunga(s, 2, -0.08); p.strack = -0.022 * st * ned * ned; const o = 5 * st * gunga(s, 2, -0.25); p.oron = [-o, o]; p.svans = 8 * st * gunga(s, 1);
-  if (dans || refr) { const q = Math.max(dans, refr), { S, E } = D3, steg = dans * (1 - D3.upp) + 0.6 * refr;
-    p.luta += 3.5 * S * q; p.boj += 3 * S * q; p.strack += (-0.034 * D3.ner) * q + 0.03 * D3.skutt; p.bred = (p.bred || 0) + 0.02 * D3.ner * q; p.rikt = 0.14 * E * q; p.oron = [p.oron[0] - 7 * E * q, p.oron[1] + 7 * E * q]; p.svans += 9 * E * q;
-    p.ben = [6 * Math.max(0, S) * steg, 6 * Math.max(0, -S) * steg]; p.benY = [-26 * Math.max(0, S) * steg, -26 * Math.max(0, -S) * steg];   // foten utan tyngd lyfts
-    if (dans) { const v = Math.max(bump(91.7, 95.6, s, 0.35), mjuk((s - 156.4) / 0.35)), a = (1 + S) / 2; p.armar = [a, 1 - a].map((u, i) => dans * (1 - v) * lerp(lerp(14, 92, u), 96 + (i ? -9 : 9) * E, D3.upp)); } }
+  if (dans || refr) { const q = Math.max(dans, refr), { S, M, E, A } = D3, steg = dans + 0.6 * refr, fot = v => mjuk(Math.max(0, v));
+    p.luta += 3.2 * S * q; p.boj += 4 * M * q; p.strack += (-0.036 * D3.ner) * q + 0.026 * D3.skutt; p.bred = (p.bred || 0) + 0.02 * D3.ner * q; p.rikt = 0.14 * E * q; p.oron = [p.oron[0] - 7 * E * q, p.oron[1] + 7 * E * q]; p.svans += 10 * A * q;
+    p.ben = [7 * fot(S) * steg, 7 * fot(-S) * steg]; p.benY = [-30 * fot(S) * steg, -30 * fot(-S) * steg];   // foten utan tyngd lyfts
+    if (dans) { const v = Math.max(bump(91.7, 95.6, s, 0.5), mjuk((s - 156.5) / 0.9)); p.armar = [1, -1].map(i => dans * (1 - v) * lerp(52 + 24 * i * A, 98 + 22 * i * A, D3.upp)); } }
   // gräver, sår, vattnar: höger tass
   const hand = ([a, b], arm, o = {}) => lag({ ...L.POSER.haller, rikt: 1, armar: [0, arm], upp: -0.4, ...o }, bump(a - 0.35, b + 0.2, s, 0.3));
   if (s < 9.8) { hand(HALLER.spade, 6 + 30 * spad(s)); p.strack -= 0.07 * Math.max(0, ...D.grop.map(a => bump(a - 0.12, a + 0.3, s, 0.14))); }
   if (s >= 11.2 && s < 16.4) { const k = mjuk((s - 11.4) / 0.3) * (1 - mjuk((s - SL - 0.4) / 0.25)); lag({ ...L.POSER.haller, rikt: 1, armar: [0, 12], upp: -0.8, boj: 5 * mjuk((s - SL + 0.6) / 0.4), luta: 3 * mjuk((s - SL + 0.6) / 0.4) }, k); }
   if (s >= KLIPP1 && s < 28.1) { const k = mjuk((s - KLIPP1 + 0.1) / 0.35) * (1 - mjuk((s - 26.8) / 0.3)); lag({ ...L.POSER.haller, rikt: 1, armar: [0, 14 + 20 * k], upp: -0.4 }, 1 - mjuk((s - 27.65) / 0.35)); }
-  // klappar jorden: tassarna framför magen ner på "jord"
-  if (s >= 19.4 && s < KLIPP1) { const n = Math.max(0, ...[...D.klapp, B(35)].map(a => bump(a - 0.2, a + 0.2, s, 0.17))); lag({ ...L.POSER.huka, fram: [1, 1], armar: [-100, -100], klapp: 165, ben: [24, 24], armY: 95 + 75 * n, strack: -0.1 - 0.06 * n, upp: -0.6 }, mjuk((s - 19.45) / 0.3)); }
+  // trampar till jorden: en fot i taget, platt ner på varje slag, armarna ut för balansen
+  if (s >= 19.4 && s < KLIPP1) { const T = [...D.klapp, B(35)], lyft = i => Math.max(0, ...T.map((a, j) => j % 2 === i ? mjuk((s - a + 0.5) / 0.3) * (1 - k01((s - a + 0.12) / 0.12) ** 2) : 0)), n = Math.max(0, ...T.map(a => bump(a - 0.03, a + 0.28, s, 0.1))), [l, r] = [lyft(0), lyft(1)]; lag({ ...L.POSE0, armar: [34 + 26 * r, 34 + 26 * l], ben: [10 * l, 10 * r], benY: [-62 * l, -62 * r], luta: 5 * (l - r), boj: 3 * (l - r), strack: 0.02 * (l + r) - 0.07 * n, bred: 0.03 * n, upp: -0.6 }, mjuk((s - 19.3) / 0.3) * (1 - mjuk((s - 22.2) / 0.3))); }
   const h = HOJ(s); if (h) { const upp = Math.max(0, h), ner = Math.max(0, -h); p.strack += 0.075 * upp - 0.17 * ner; p.bred += 0.09 * ner - 0.02 * upp; p.sank += 6 * ner; if (ner > 0.02) p.ben = p.ben.map(b => b + 8 * ner); p.oron = [p.oron[0] - 8 * upp + 16 * ner, p.oron[1] - 8 * upp + 16 * ner]; p.upp += 0.35 * upp - 0.6 * ner; const b = mjuk(upp / 0.5), c = mjuk((upp - 0.5) / 0.5), w = 9 * D3.E * refr; p.armar = [100 * b - 14 * ner + w * b, 100 * c - 14 * ner - w * c]; }   // en arm upp på det andra "väx", båda på sista ordet, och de vajar i takten
   for (const a of D.under) { const k = bump(a - 0.2, a + 3.8, s, 0.35); lag({ ...L.POSER.ner, boj: 3 * g }, k); }
   { const q = bump(48.5, 51.6, s, 0.45), k = bump(D.lyser - 0.1, 51.7, s, 0.4); p.upp = lerp(p.upp, 1, q); if (k) p.armar = [0, 104 * k]; p.oron = [p.oron[0] - 4 * q, p.oron[1] - 4 * q]; }
@@ -128,6 +131,7 @@ function kaninen(s) {
   // greppet: båda tassarna om blasten, ryck på varje "dra", upp i famnen
   if (greppet(s)) { const u = mjuk((s - DRAUPP - UTE) / 0.35), k = mjuk((s - DRAR.a) / 0.3), y = ryck(s);
     lag({ ...L.POSE0, fram: [1, 1], armar: [-112, -112], klapp: lerp(150, 96, u), strack: lerp(-0.12 + 0.13 * y, 0, u), bred: lerp(0.05 - 0.05 * y, 0, u), sank: lerp(14, 0, u), upp: lerp(-0.8, 0, u), luta: lerp(2.5 * y * (D.dra.findLastIndex(a => s > a - 0.05) % 2 ? 1 : -1), 0, u) }, k);
+    { const v = bump(D.titta - 0.2, KAST - 0.35, s, 0.3); if (v) { p.armY = (p.armY || 0) - 62 * v; p.strack += 0.05 * v; p.luta += 4 * vikt(slag(s)) * v; p.boj += 2 * vikt(slag(s)) * v; } }   // "titta nu": upp på tå, moroten högt i famnen, visar den åt båda håll
     if (u > 0.5) { p.luta += 2 * g; p.strack -= 0.02 * ned; p.oron = [-o, o]; }
     if (s >= ATER) { const tu = Math.max(0, ...TUGG.map(a => bump(a - 0.2, a + 0.1, s, 0.14))), sedan = TUGG.findLast(a => s > a + 0.1), tug = sedan ? (0.5 + 0.5 * Math.sin((s - sedan) * 17)) * bump(sedan + 0.1, sedan + 0.75, s, 0.08) : 0;
       const m = Math.max(bump(D.gott - 0.1, 131.3, s, 0.15), bump(D.mums[0], 140.7, s, 0.15)); if (m > 0) { p.strack -= 0.035 * Math.max(0, ...D.mums.map(a => bump(a - 0.08, a + 0.25, s, 0.12))); f = L.blanda(f, { ...L.param('mums'), armar: [8, 8] }, m); }
@@ -190,35 +194,55 @@ function himlen(s, t) {
     FLYG.G.position.set(0.1, HIMMELSY + 0.1 + 0.014 * Math.sin(Math.PI * slag(s)), 0.05); FLYG.G.scale.setScalar(KROPP[0] * 1.5 * reser(t / 0.5 + 0.25)); FLYG.G.rotation.set(0, 0, -0.42 + 0.06 * gunga(s)); FLYG.snurr.rotation.y = TAU * 0.17 * t; FLYG.blad.rotation.z = 0.06 * gunga(s, 2, -0.2);
     STRALAR.satt(v3(0.1, HIMMELSY + 0.1, 0.05), 4.2, 0.38, t, 0.5 * pu); return; }
   if (flyg) { const a = k01((s - KAST) / (UPPE - KAST)), c = k01((s - NER) / (FANGA - NER)), upp = Math.sin(Math.PI / 2 * a) ** 1.3, ner = mjuk(c), h = upp * (1 - ner), k = (s - KAST) / (FANGA - KAST);
-    { const P = FLYG.G.position.copy(GREPP0).lerp(TOPP3, h); const d = cam.getWorldDirection(v3(0, 0, 0)), tak = cam.position.y + d.y * (P.z - cam.position.z) / d.z + 0.05, o = P.y - tak; P.y = tak + (o - Math.sqrt(o * o + 0.004)) / 2 + 0.03 * mjuk(h); P.x += 0.26 * Math.sin(Math.PI * k01((P.y - GREPP0.y) / (TOPP3.y - GREPP0.y) / 0.55)); }   // aldrig före kameran: den stannar i bild hela vägen, och går i en båge bredvid ansiktet FLYG.G.position.y += 0.016 * Math.sin(Math.PI * slag(s)) * (c ? 1 - c : a); FLYG.G.scale.setScalar(KROPP[0] * (0.56 + 0.86 * mjuk(h) + 0.05 * pu * h));
-    FLYG.G.rotation.set(0.16 * h * Math.sin(2.1 * s), 0, -74 * (1 - mjuk(a / 0.35) + mjuk((c - 0.7) / 0.3)) * Math.PI / 180 + 0.14 * h * gunga(s, 2)); FLYG.snurr.rotation.y = TAU * 1.5 * mjuk(k); FLYG.blad.scale.set(1.3, 1.3 * (1 + 0.18 * (1 - a) - 0.12 * c), 1.3); }   // ett och ett halvt lugnt varv runt sig själv (Sanna 2026-12-13: "spin slower")
+    { const P = FLYG.G.position.copy(GREPP0).lerp(TOPP3, h); const d = cam.getWorldDirection(v3(0, 0, 0)), tak = cam.position.y + d.y * (P.z - cam.position.z) / d.z + 0.05, o = P.y - tak; P.y = tak + (o - Math.sqrt(o * o + 0.004)) / 2 + 0.03 * mjuk(h); P.x -= 0.26 * Math.sin(Math.PI * k01((P.y - GREPP0.y) / (TOPP3.y - GREPP0.y) / 0.55)); }   // aldrig före kameran: den stannar i bild hela vägen, och går i en båge bredvid ansiktet FLYG.G.position.y += 0.016 * Math.sin(Math.PI * slag(s)) * (c ? 1 - c : a); FLYG.G.scale.setScalar(KROPP[0] * (0.56 + 1.45 * mjuk(h) + 0.05 * pu * h));
+    FLYG.G.rotation.set(0.5 * h, -0.35 * h, -74 * Math.PI / 180 - TAU * mjuk(k)); FLYG.snurr.rotation.y = TAU * mjuk(k); FLYG.blad.scale.set(1.3, 1.3 * (1 + 0.18 * (1 - a) - 0.12 * c), 1.3); }   // en lugn kullerbytta, topp över spets, med axeln lutad mot oss: runt sin egen axel syntes inte snurren. Ett varv på hela kastet (Sanna 2026-12-13: "spin slower")
   const st = mjuk((s - KAST - 0.35) / 0.6) * (1 - mjuk((s - NER - 0.1) / 0.6)), so = Math.max(bump(48.8, 51.8, s, 0.6), 0.7 * mjuk((s - 157.6) / 1.2));
   if (st > 0) STRALAR.satt(s < FANGA ? FLYG.G.position : TOPP3, 3.4, 0.8 * st, t, pu); else { SOLEN.getWorldPosition(solP); STRALAR.satt(solP, 1.7, 0.42 * so, t, pu); }
 }
 const GREPP0 = v3(X + 0.01, YTA + 0.1, -0.06);
 
+// dygnet: solen och månen sitter mitt emot varandra på ett hjul med mitten bakom kullen. Solen går ner till höger medan månen kommer upp till vänster
+const SOLX = SOLEN.position.x, SOLY = SOLEN.position.z, HJUL = [0.33, 0.44, 1.02, 0.7], HEMMA = Math.asin((SOLX - HJUL[0]) / HJUL[2]), HIMF = HIMLEN.material.color.clone(), NATTF = HIMF.clone().multiply(new THREE.Color('#5F78C8'));
+const varv = s => { const [a, b, n] = DYGN, d = b - a, r = 0.6, x = k01((s - a) / d) * d, v = d - r; return 2 * Math.PI * n * (x < r ? x * x / (2 * r) : x > d - r ? v - (d - x) ** 2 / (2 * r) : x - r / 2) / v; };   // jämn fart, mjuk start och landning
+const dygn = s => { const v = HEMMA + varv(s), w = bump(DYGN[0], DYGN[1], s, 0.8), p = a => [HJUL[0] + HJUL[2] * Math.sin(a), HJUL[1] + HJUL[3] * Math.cos(a)], [x, y] = p(v); return { w, sol: [lerp(SOLX, x, w), lerp(SOLY, y, w)], mane: p(v + Math.PI), natt: w * mjuk((0.3 - Math.cos(v)) / 0.9) }; };
+const natt = s => dygn(s).natt;
 const solC = { n: '' }; function ritaSol(s) { const r = v => Math.round(v * 12) / 12, g = r(0.8 * Math.max(bump(49.1, 51.7, s, 0.4), mjuk((s - 158) / 0.5))), b = r(0.6 * bump(0, 0.26, (s + 9) % 4.3, 0.11)), v = r(bump(51.0, 51.5, s, 0.15)), n = [g, b, v].join(); if (n === solC.n) return; solC.n = n; SOLEN.material.map.image = U.solMin({ glad: g, blink: [b, Math.max(b, v)] }); SOLEN.material.map.needsUpdate = true; }
 const puffar = (lista, kulor, t0s, pos, s, b, h) => { const a = t0s.findLast(q => s > q && s < q + 0.6); kulor.forEach((d, i) => { d.visible = a != null; if (a == null) return; const w = (s - a) / 0.6, v = i / kulor.length * 2 * Math.PI, o = pos(); d.position.set(o.x + b * Math.cos(v) * (0.5 + slump(i)) * w, o.y + h * (0.6 + 0.6 * slump(i + 5)) * Math.sin(Math.PI * w * 0.85) - (h > 0.05 ? 0 : 0.06 * w * w), o.z + 0.02 * Math.sin(v)); d.scale.setScalar(1 - 0.6 * w); }); };
 
 // backen öppnar sig först när kameran är nära, så att den dyker genom jorden, och sluter sig tidigt på vägen upp
 const under = v => /^rot/.test(v), ROTVYER = VYER.flatMap(([a, vy, hur, d], i) => { if (!under(vy) || under(VYER[i - 1][1])) return []; let j = i + 1; while (under(VYER[j][1])) j++; return [[hur === 'glid' ? a : a - 0.5, hur === 'glid' ? d : 0, VYER[j][0], VYER[j][3]]]; });   // rotN → rot är samma besök
-const underjord = s => { const v = ROTVYER.find(([a, , b, u]) => s >= a && s < b + u); return !v ? 0 : s < v[2] ? v[1] ? mjuk((s - v[0] - 0.5 * v[1]) / (0.45 * v[1])) : 1 : 1 - mjuk((s - v[2] - 0.05 * v[3]) / (0.55 * v[3])); };
+const underjord = s => { const v = ROTVYER.find(([a, , b, u]) => s >= a && s < b + u); return !v ? 0 : s < v[2] ? v[1] ? mjuk((s - v[0] - 0.66 * v[1]) / (0.3 * v[1])) : 1 : 1 - mjuk((s - v[2] + 0.35) / (0.35 + 0.26 * v[3])); };   // öppnas när kameran nästan är framme, sluts innan den hunnit därifrån
 // ---- de dansande morötterna: samma koreografi som kaninen i refrängen (liten, växer, sträcker sig), sedan skutt på varannat slag ----
 // växer (Sanna 2026-12-13: "growing more dramatic"): från små skott till att fylla bilden, ett stort steg på varje ord, mitten störst. Först trycker de ihop sig, sedan skjuter de upp
 const VAXER = [...V[4], ...V[5]], STORL = [[0.2, 0.36, 0.54, 0.7, 0.8, 0.92, 1.04], [0.2, 0.38, 0.57, 0.76, 0.89, 1.03, 1.2], [0.22, 0.42, 0.64, 0.86, 1.0, 1.17, 1.42]], skjut = k => { k = k01(k) - 1; return 1 + 2.7 * k ** 3 + 1.7 * k ** 2; };
+// rosa bilden (Sanna 2026-12-13: "the 2d version growing and becoming a 3d version spinning around and then a transition with falling 3d carrots"): de platta morötterna växer, snurrar som kort,
+// och när kortet står på kant tar 3D-moroten vid och fylls ut medan den snurrar klart två varv. Den i mitten först, sedan utåt. till3d(b, i) → [vinkeln, hur rund den är 0–1 (0 = platt), storleken]
+const kant = x => Math.PI / 2 + Math.atan2(cam.position.x - x, cam.position.z) - 0.16;   // bytet sker strax innan kortet står på kant sett från kameran, annars försvinner det en bildruta
+const till3d = (b, i, KANT) => { const a = Math.abs(i - 2), f = b - BLI3D - 0.6 * a, v = 4 * Math.PI * mjuk(f / 5), g = 0.78 + 0.14 * skjut((b - BLI3D + 1.3 - 0.12 * a) / 0.9); return [v, v < KANT ? 0 : 0.13 + 0.87 * mjuk((v - KANT) / 1.7), g + ([1.18, 1.06, 0.94][a] - 0.92) * mjuk(f / 3)]; };
+// regnet av 3D-morötter: hänger framför kameran. Några glesa först, sedan ett tätt band som täcker hela bilden på slaget REGNA (där klipper vi till kaninen), sedan glest igen
+const REGNET = new THREE.Group(), DROPPAR = []; REGNET.name = 'morotsregnet'; REGNET.scale.setScalar(0.45);   // nära kameran, så att inget går ner i backen
+ scen.add(REGNET); {
+  const ny = (x, y, z, h, i) => { const o = ny3d(h); REGNET.add(o.G); DROPPAR.push({ o, x, y, z, v: (slump(i + 5) - 0.5) * 1.6, sn: 1.5 + 2 * slump(i + 9), v0: (i % 2 ? Math.PI : 0) + (slump(i + 1) - 0.5) * 0.7, s0: 6 * slump(i + 3) }); };
+  let i = 0; for (const [z, dx] of [[-0.86, 0], [-0.76, 0.05]]) for (let r = -2; r <= 2; r++) for (let c = -5; c <= 5; c++) ny((c + (r & 1) / 2) * 0.1 + dx, r * 0.155 + 0.03 * (slump(i) - 0.5), z, 0.235, i++);
+  for (const [fram, xx] of [[-1, [0.3, -0.27, 0.1, -0.12, 0.36, -0.36, 0.2, -0.3]], [1, [0.3, 0.12, -0.33, 0.24, 0.35, -0.36]]]) xx.forEach((x, j) => ny(x, fram * (0.46 + 0.075 * j), -0.7 - 0.2 * slump(j + 40), 0.15 + 0.05 * slump(j + 60), i++));   // före (under) och efter (över) det täta bandet; de sista vid sidan av kaninen
+}
+function regnet(s) { const d = s - B(REGNA); REGNET.visible = Math.abs(d) < 2.6; if (!REGNET.visible) return; REGNET.position.copy(cam.position); REGNET.quaternion.copy(cam.quaternion);
+  for (const { o, x, y, z, v, sn, v0, s0 } of DROPPAR) { const Y = y - 0.72 * d; o.G.visible = Math.abs(Y) < 0.5; o.G.position.set(x, Y, z); o.G.rotation.set(0.25 * Math.sin(s0 + d), 0, v0 + v * d); o.snurr.rotation.y = s0 + sn * d; } }
 const ryttla = v => Math.max(0, Math.sin(Math.PI * v));
 function morotterna(s) {
-  const b = slag(s), n = Math.floor(b + 1e-6), q = b - n, show = s > 87; MOR.farg(s > 130 ? 2 : +show); MOR.STR.visible = !show; MOR.STR.rotation.z = 0.12 * s; MOR.STR.material.opacity = 0.15 * mjuk((s - V[4][1]) / 0.6) + 0.2 * mjuk((s - V[5][0]) / 0.6) + 0.3 * mjuk((s - V[5][2]) / 0.5); MOR.STR.scale.setScalar(0.8 + 0.3 * mjuk((s - V[4][0]) / 8)); const h = show ? 0 : HOJ(s);
-  for (const { m, blad, s: sk, x, i, d3 } of MOR.lista) {
-    const av = Math.abs(i - 2) * 0.07;
-    const ST = STORL[2 - Math.abs(i - 2)], g = show ? 1 : VAXER.reduce((m, a, j) => m + (ST[j + 1] - ST[j]) * skjut((s - a - av) / 0.55), ST[0]), sats = show ? 0 : Math.max(...VAXER.map(a => bump(a + av - 0.3, a + av + 0.06, s, 0.16))), drag = show ? 0 : Math.max(...VAXER.map(a => bump(a + av, a + av + 0.42, s, 0.16)));
-    const bredd = show ? 0 : k01((g - ST[0]) / (ST[6] - ST[0])), xx = show ? x : Math.sign(i - 2) * (Math.abs(i - 2) === 1 ? lerp(0.15, 0.29, bredd) : lerp(0.29, 0.515, bredd));
-    const min = (n + i) % 2 === 0, hopp = show ? (min ? ryttla(q) : 0) : 0;
-    const y = 0.05 * hopp, land = show ? 0.07 * bump(-0.05, 0.4, min ? q + 1 : q, 0.2) * (min ? 0 : 1) : 0.03 * Math.abs(Math.cos(Math.PI * b)) ** 3, hj = 0.04 * h - land - 0.16 * sats + 0.1 * drag;
-    m.position.x = xx; m.position.y = y; m.scale.set(g * (1 - 0.55 * hj), g * (1 + hj), 1); const sv = (show ? 8 : 6) * gunga(s, 2, -0.03 * i); m.rotation.z = -sv * Math.PI / 180;
-    blad.rotation.z = -((show ? 9 : 7) * gunga(s, 2, -0.03 * i - 0.22) - 0.35 * sv) * Math.PI / 180; blad.scale.set(1 + 0.4 * land, 1 - 0.8 * land + 0.06 * hopp - 0.14 * sats + 0.16 * drag, 1);
-    m.visible = !show; d3.G.visible = show; if (show) { const v = (b - 99 - 0.22 * i) / 8, varv = Math.floor(v) + mjuk((v - Math.floor(v)) / 0.5);   // ett lugnt varv på fyra slag, i en våg från vänster
-      d3.G.position.y = d3.fot + y; d3.G.rotation.z = m.rotation.z; d3.snurr.rotation.y = 2 * Math.PI * varv; d3.snurr.scale.set(1 + 0.5 * land, 1 - land, 1 + 0.5 * land); d3.blad.rotation.z = blad.rotation.z; d3.blad.rotation.x = 0.12 * gunga(s, 2, -0.3); }
+  const b0 = slag(s), show = s > 87, bla = s > 130; MOR.farg(s > 130 ? 2 : +show); MOR.STR.visible = !show; MOR.STR.rotation.z = 0.12 * s; MOR.STR.material.opacity = 0.15 * mjuk((s - V[4][1]) / 0.6) + 0.2 * mjuk((s - V[5][0]) / 0.6) + 0.3 * mjuk((s - V[5][2]) / 0.5); MOR.STR.scale.setScalar(0.8 + 0.3 * mjuk((s - V[4][0]) / 8)); const h = show ? 0 : HOJ(s);
+  for (const { m, blad, s: sk, x, i, d3, h: h0 } of MOR.lista) {
+    const av = Math.abs(i - 2) * 0.07, bort = Math.abs(i - 2) * 0.25, b = show ? b0 - bort : b0, n = Math.floor(b + 1e-6), q = b - n, rosa = show && !bla, [varvR, rund, gR] = rosa ? till3d(b0, i, kant(x)) : [0, 1, 1], dansar = rosa ? mjuk((b0 - BLI3D - 2.5) / 1.5) : 1;   // mitten på slaget, de yttersta ett halvt slag efter
+    const HOPPAR = [240 + 0.5 * i, 243 + 0.5 * (4 - i), 246], vag = HOPPAR.map(a => b0 - a);   // blå bilden: en våg från vänster, en tillbaka, och alla tillsammans på sista slaget
+    const ST = STORL[2 - Math.abs(i - 2)], g = show ? gR : VAXER.reduce((m, a, j) => m + (ST[j + 1] - ST[j]) * skjut((s - a - av) / 0.55), ST[0]), sats = show ? 0 : Math.max(...VAXER.map(a => bump(a + av - 0.3, a + av + 0.06, s, 0.16))), drag = show ? 0 : Math.max(...VAXER.map(a => bump(a + av, a + av + 0.42, s, 0.16)));
+    const bredd = show ? 0 : k01((g - ST[0]) / (ST[6] - ST[0])), xx = show ? x * (1 + 0.9 * (gR - 0.9) * +rosa) : Math.sign(i - 2) * (Math.abs(i - 2) === 1 ? lerp(0.15, 0.29, bredd) : lerp(0.29, 0.515, bredd));
+    const min = (n + i) % 2 === 0, hopp = !show ? 0 : bla ? Math.max(...vag.map((v, j) => (v > 0 && v < 1 ? ryttla(v) * (j === 2 ? 1.3 : 1) : 0))) : min ? ryttla(q) * dansar : 0;
+    const y = 0.05 * hopp, land = show ? bla ? 0.07 * Math.max(...vag.map(v => bump(0.95, 1.4, v, 0.2))) : 0.07 * bump(-0.05, 0.4, min ? q + 1 : q, 0.2) * (min ? 0 : dansar) : 0.03 * Math.abs(Math.cos(Math.PI * b)) ** 3, hj = 0.04 * h - land - 0.08 * sats + 0.05 * drag;
+    m.position.x = xx; m.position.y = y; m.scale.set(g * (1 - 0.55 * hj), g * (1 + hj), 1); const sv = (show ? 8 : 6) * gunga(s, 2, show ? -bort / 2 : -0.03 * i); m.rotation.z = -sv * Math.PI / 180;
+    blad.rotation.z = -((show ? 9 : 7) * gunga(s, 2, (show ? -bort / 2 : -0.03 * i) - 0.22) - 0.35 * sv) * Math.PI / 180; blad.scale.set(1 + 0.4 * land, 1 - 0.8 * land + 0.06 * hopp - 0.08 * sats + 0.12 * drag, 1);
+    m.rotation.y = rund ? 0 : varvR; { const l = rosa && !rund ? mjuk(varvR / kant(x)) : 0; m.children[0].material.color.setRGB(1 + 0.18 * l, 1 + 0.28 * l, 1); }   // orange blir ljusare på vägen, som 3D-moroten
+     m.visible = !show || !rund; d3.G.visible = show && rund > 0; if (show) { const v = (b - 99 - 0.22 * i) / 8, varv = Math.floor(v) + mjuk((v - Math.floor(v)) / 0.5);   // ett lugnt varv på fyra slag, i en våg från vänster
+      d3.G.position.set(xx, d3.fot * g + y, m.position.z); d3.G.scale.set(0.61 * h0 * g * rund, 0.61 * h0 * g, 0.61 * h0 * g); d3.G.rotation.z = m.rotation.z; d3.snurr.rotation.y = rosa ? varvR : 2 * Math.PI * varv; d3.snurr.scale.set(1 + 0.5 * land, 1 - land, 1 + 0.5 * land); d3.blad.rotation.z = blad.rotation.z; d3.blad.rotation.x = 0.12 * gunga(s, 2, -0.3); }
     sk.position.x = xx; sk.scale.setScalar(g * (1 - 5 * y)); }
 }
 async function bildruta(t) {
@@ -226,11 +250,12 @@ async function bildruta(t) {
   const uppe = mjuk((t - OPPNA - 1.9) / 0.5) * (t < STANGT ? 1 : 0);
   ORDNING.forEach((k, i) => { stall(k, FALL.e(k, t)); if (k.lyft) k.m.position.y += k.lyft * Math.min(1, e); if (SKOG.includes(k) && !k.still) k.m.scale.y = 1 + (k.h > 0.3 ? 0.018 : 0.06) * slagpuls(s), k.m.rotation.z = uppe * (k.h > 0.3 ? 0.013 : 0.05) * gunga(s, 2, i * 0.13); });   // träden och blommorna gungar i takt
   for (const k of SAKER) k.visible = false;
-  J.fall(e); const ner = underjord(s); MOR.G.visible = cam.position.y > MORY / 2; if (MOR.G.visible) morotterna(s); for (const k of SKOG) { if (k.slutt) k.m.visible = ner < 0.5; k.m.position.y += (k.mh ?? H) * Math.min(1, e) + Math.abs(Math.sin(k.m.rotation.z)) * k.w / 2; if (k.flik) k.flik.position.y = MARK + H * Math.min(1, e) + 0.001; }   // träden och blommorna står på markens ovansida; lyfts lite när de gungar, så att hörnet inte går ner i gräset
+  J.fall(e); const ner = underjord(s); MOR.G.visible = cam.position.y > MORY / 2; if (MOR.G.visible) morotterna(s); regnet(s); for (const k of SKOG) { if (k.slutt) k.m.visible = ner < 0.5; k.m.position.y += (k.mh ?? H) * Math.min(1, e) + Math.abs(Math.sin(k.m.rotation.z)) * k.w / 2; if (k.flik) k.flik.position.y = MARK + H * Math.min(1, e) + 0.001; }   // träden och blommorna står på markens ovansida; lyfts lite när de gungar, så att hörnet inte går ner i gräset
   const [ro, bl, kr] = vaxt(s), borta = s >= DRAR.a;
   { const gr = 0.5 * mjuk((s - D.grop[0]) / 0.18) + 0.5 * mjuk((s - D.grop[1]) / 0.18), tackt = 0.5 * mjuk((s - D.jord[0] + 0.05) / 0.2) + 0.5 * mjuk((s - D.jord[1] + 0.05) / 0.2), o = gr * (1 - tackt), upp = mjuk((s - DRAUPP) / 0.2), kl = Math.max(o, mjuk((kr - 0.5) / 0.4));
     J.klumpar.visible = kl > 0.02; J.klumpar.scale.y = Math.max(0.01, kl); J.grop(Math.max(o, upp), lerp(0.125, K + 0.005, upp), lerp(HR, 0.056, upp)); J.oppna(ner, cam, SC.W * SC.PR, SC.H * SC.PR); }
-  himlen(s, t); ritaSol(s); SOLEN.scale.setScalar(1 + 0.05 * bump(49.0, 51.8, s, 0.3) * Math.abs(Math.cos(Math.PI * slag(s) / 1))); SOLEN.rotation.z = 0.05 * gunga(s); ljus.intensity = LJUS * (1 + 0.12 * bump(49.1, 51.6, s, 0.6) - 0.1 * bump(52.1, 54.2, s, 0.2) - 0.65 * Math.max(...SKYMNING.map(([a, b]) => bump(a, b, s, 0.6))));
+  himlen(s, t); ritaSol(s); SOLEN.scale.setScalar(1 + 0.05 * bump(49.0, 51.8, s, 0.3) * Math.abs(Math.cos(Math.PI * slag(s) / 1))); SOLEN.rotation.z = 0.05 * gunga(s); { const d = dygn(s); [SOLEN.position.x, SOLEN.position.z] = d.sol; MANEN.visible = d.w > 0; [MANEN.position.x, MANEN.position.z] = d.mane; MANEN.rotation.z = 0.05 * gunga(s); HIMLEN.material.color.copy(HIMF).lerp(NATTF, d.natt); hemi.intensity = HEMI * (1 - 0.28 * d.natt); }
+  ljus.intensity = LJUS * (1 + 0.12 * bump(49.1, 51.6, s, 0.6) - 0.1 * bump(52.1, 54.2, s, 0.2) - 0.6 * natt(s));
   U.MOLNEN.forEach(o => o.m.position.x = o.x + 0.03 * Math.sin(t * 0.1 + o.i * 2));
   // fröet i jorden, roten, moroten
   if (oppet && s >= D.jorden && !borta) {
@@ -266,6 +291,6 @@ KAM.irisVid(IRIS + FORE, v3(0.08, YTA + 0.19, -0.06));   // kritringen runt den 
 const E = (f, s, vol) => ({ t: s + FORE, fil: `assets/ljud/effekter/${f}.m4a`, vol });
 starta({ RAD: [{ id: 'sang', s: 0, d: DURATION }], ROST: [], DURATION }, KAM.plan(DURATION), bildruta, { rost: '', vol: () => 1, matta: ['fagelkvitter/fagelkvitter-1-stark', 0.05], RIT: [], extra: [
   { t: FORE, fil: 'avsnitt/081-lilla-morot-i-boken/sang.m4a', vol: 2.5 },
-  { t: 0.05, fil: 'assets/ljud/effekter/swoosh/swoosh-1.m4a', vol: 0.5 }, E('swoosh/swoosh-2', KAST - 0.1, 0.8), E('swoosh/swoosh-1', 28.5, 0.35), E('landa-mjuk/landa-mjuk-1', FANGA - 0.05, 0.5), ...[...V[4], ...V[5]].map((a, i) => E('pop/pop-1', a, 0.25 + 0.04 * i)), E('landa-mjuk/landa-mjuk-1', D.sadar, 0.4), { ...E('fagelkvitter/fagelkvitter-1-stark', SISTA - 0.6, 2.5), langd: SLUT - SISTA + 0.6, fade: 0.9 },   // fåglarna tar över när sången klingat ut
+  { t: 0.05, fil: 'assets/ljud/effekter/swoosh/swoosh-1.m4a', vol: 0.5 }, E('swoosh/swoosh-2', KAST - 0.1, 0.8), E('swoosh/swoosh-1', 28.5, 0.35), E('landa-mjuk/landa-mjuk-1', FANGA - 0.05, 0.5), ...[...V[4], ...V[5]].map((a, i) => E('pop/pop-1', a, 0.25 + 0.04 * i)), E('landa-mjuk/landa-mjuk-1', D.sadar, 0.4), E('pop/pop-1', B(BLI3D - 1), 0.3), ...[0, 1, 2].map(i => E('pop/pop-1', B(BLI3D + 1.35 + 0.6 * i), 0.4 - 0.06 * i)), E('swoosh/swoosh-2', B(REGNA - 1.5), 0.6), { ...E('fagelkvitter/fagelkvitter-1-stark', SISTA - 0.6, 2.5), langd: SLUT - SISTA + 0.6, fade: 0.9 },   // fåglarna tar över när sången klingat ut
   ...D.grop.map((a, i) => E(`sand/sand-${i + 1}`, a - 0.05, 2)), E('plopp/plopp-1', D.jorden, 0.8), ...D.jord.map((a, i) => E(`tass-klapp/tass-klapp-${i + 1}`, a, 0.4)), { ...E('regn-droppar/regn-droppar-1-stark', HALL[0], 0.6), langd: 3.6, fade: 0.3 }, { ...E('regn-droppar/regn-droppar-1-stark', 52.2, 0.7), langd: 2, fade: 0.4 },
   E('plupp/plupp-1', D.upp, 1), ...TUGG.map(a => E('knaper-morot/knaper-morot-1', a, 1.2)).map(c => ({ ...c, langd: 0.5, fade: 0.15 }))] });

@@ -1,4 +1,4 @@
-// Skriver SRT för alla Gissa-Shorts (sv + en + de) ur sidornas egna ljudlistor (window.LJUD) och manusens texter.
+// Skriver SRT för alla Gissa-Shorts (sv + en + de + pl) ur sidornas egna ljudlistor (window.LJUD) och manusens texter.
 //   node produktion/youtube/shorts/gissa/srt.mjs   -> produktion/youtube/shorts/undertexter/gissa-<ord>(-en).srt
 //   --mix: sidorna i mixläget (?liggande&mix, utan intro och hej då; -sist med hej då, ?sist) -> undertexter/mix/gissa-<ord>{-sist}(-en).srt
 //          för Gissa-mixarna (produktion/youtube/mix/gissa-bygg.sh); Shortsens egna srt rörs inte
@@ -20,9 +20,10 @@ for (const m of md.matchAll(/^\| ([1-5]) \| `([^`]+)`[^|]* \| `([^`]+)`[^|]* \| 
   ['intro', 'hmm', 'vad-kan-det-vara', 'hej-da'].forEach((k, i) => EN[`${k}-${m[1]}`] = ren(m[i + 2]));
 const hello = (md.split('### Hello')[1] ?? '').split('\n## ')[0];   // bara Hello-listan
 for (const m of hello.matchAll(/^([1-5])\. `([^`]+)`/gm)) EN[`hello-${m[1]}`] = ren(m[2]);
-const DE = Object.fromEntries((await readFile(join(ROT, G, 'de/rost.txt'), 'utf8')).split('\n').filter(Boolean).map(l => l.match(/^(\S+)\s+(.+)$/)).map(([, k, t]) => [k.split('/').pop(), ren(t)]));   // svar och saga tas ur c.tal
-const TXT = { sv: SV, en: EN, de: DE };
-const SAML = { de: DE,  sv: { 'var-ar-kon': 'Var är kon?', 'dar-ar-kon': 'Där är kon!' }, en: { 'var-ar-kon': 'Where is the cow?', 'dar-ar-kon': "There's the cow!" } };
+const manus = async sprak => Object.fromEntries((await readFile(join(ROT, G, sprak, 'rost.txt'), 'utf8')).split('\n').filter(Boolean).map(l => l.match(/^(\S+)\s+(.+)$/)).map(([, k, t]) => [k.split('/').pop(), ren(t)]));   // svar och saga tas ur c.tal
+const DE = await manus('de'), PL = await manus('pl');
+const TXT = { sv: SV, en: EN, de: DE, pl: PL };
+const SAML = { de: DE, pl: PL, sv: { 'var-ar-kon': 'Var är kon?', 'dar-ar-kon': 'Där är kon!' }, en: { 'var-ar-kon': 'Where is the cow?', 'dar-ar-kon': "There's the cow!" } };
 
 const server = createServer(async (req, res) => {
   try {
@@ -43,7 +44,7 @@ for (const tema of process.env.TEMA?.split(',') ?? ['bondgarden', 'fordon', 'lek
   for (const ord of (await readdir(join(ROT, G, tema))).sort()) if (await finns(`${G}/${tema}/${ord}/index.html`)) sidor.push([tema, ord]);
 const fel = [];
 if (MIX) await mkdir(UT, { recursive: true });
-for (const [tema, ord] of sidor) for (const sprak of ['sv', 'en', 'de']) for (const sist of MIX ? ['', '-sist'] : ['']) {
+for (const [tema, ord] of sidor) for (const sprak of ['sv', 'en', 'de', 'pl']) for (const sist of MIX ? ['', '-sist'] : ['']) {
   if (sprak !== 'sv' && !await finns(`${G}/${tema}/${ord}/${sprak}`)) continue;   // ingen inläsning på språket än
   const q = MIX ? `liggande&mix${sist ? '&sist' : ''}` : 'staende';
   await p.goto(`http://localhost:${port}/${G}/${tema}/${ord}/index.html?${q}${sprak === 'sv' ? '' : '&' + sprak}`, { waitUntil: 'networkidle' });

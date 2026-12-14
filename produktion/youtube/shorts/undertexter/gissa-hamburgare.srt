@@ -1,0 +1,23 @@
+1
+00:00:00,300 --> 00:00:02,306
+Hej hej! Gissa teckningen!
+
+2
+00:00:07,366 --> 00:00:08,825
+Oj! Titta…
+
+3
+00:00:13,080 --> 00:00:14,031
+Vad blir det?
+
+4
+00:00:21,270 --> 00:00:22,469
+En hamburgare!
+
+5
+00:00:22,969 --> 00:00:24,914
+Hamburgaren har många lager.
+
+6
+00:00:28,314 --> 00:00:30,545
+Tack för att du gissade! Hej då!

@@ -283,6 +283,12 @@ Alla tyska repliker står i [`de/rost.txt`](de/rost.txt), en rad per fil: 9 dela
 - Nivåerna i alla tre språken står i [`ljudniva.json`](ljudniva.json), en rad per ljudfil: `x` = gånger volymen, `fil`/`ss`/`langd` byter eller kortar ljudet, `liv` = samma fil när den loopas. Nya ord behöver en rad för `svar` och `saga`.
 - Efter inspelningen: skillen `tysk-ljudkoll`. Lyssna extra på `intro-1` (mal/malt), `agg/svar` (mycket kort), `hmm-1` och `hink/svar` (Eimer).
 
+## Polska (2026-12-13, Mała Kredka)
+
+Samma upplägg som tyskan: replikerna står i [`pl/rost.txt`](pl/rost.txt), ljuden i `assets/ljud/roster/pl/` och `<tema>/<ord>/pl/`, rendera med `render.mjs <short> --liggande --pl`. Inspelat: de 9 delade och temat Maten (5 filmer). Rösten är Julia (`3U1eLgixPqHuRDH10Wyb`, eleven_v4), tagningarna i `produktion/ljud-original/roster/gissa-teckningen/pl/`. Filerna är jämnade till −17 dB i talet, så de behöver ingen rad i `ljudniva.json`. Ny film: lägg till `<tema>/<ord>/svar` och `saga` i `pl/rost.txt`.
+
+Raderna är skrivna efter bilden, inte översatta: den tjocka stapeln är *placuszki* (*naleśniki* är tunna), korv med bröd är *hot dog*. Ingen polsktalande har läst dem.
+
 ## Julkalendern (2026-11-11, piloterna lucka 1 och 2)
 
 Luckorna ligger i `produktion/youtube/shorts/jul/`. Kalendern (`jul/lucka.js`) har egna repliker i stället för "Gissa teckningen!" och "Hej då!". Eleven v3, samma inställningar som ovan. Saknas en fil är den tyst i renderingen.

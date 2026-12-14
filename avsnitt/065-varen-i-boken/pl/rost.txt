@@ -1,0 +1,51 @@
+01-titta-en-bok  [warm] Zobacz! Książeczka!
+02-var-i-boken  [happy] Och! W książeczce jest wiosna!
+03-var-ar-blommorna  [curious] A gdzie są kwiatki?
+04-kritan-ritar  [warm] O, jest kredka!
+05-vad-blir-det  [curious] Hmm… co to będzie?
+06-en-gul-tulpan  [happy] Żółty tulipan!
+07-knopparna-blir-blommor  [warm] I jeszcze więcej kwiatków!
+08-hej-musen  [happy] Cześć, myszko!
+09-tycker-du-om-blommorna  [curious] Podobają ci się kwiatki?
+12-blommorna-hanger-ner  [curious] Ojej! Kwiatki zwiesiły główki.
+13-behover-vatten  [warm] Chce im się pić!
+14-vad-gor-vi-nu  [curious] Hmm… i co teraz?
+15-kritan-ritar-nagot  [warm] Patrz, kredka coś rysuje!
+16-vattenkanna-varsagod  [happy] Konewka! Proszę, myszko.
+17-tack-kritan  [happy] Dziękujemy, kredko!
+18-vatten-pa-fotterna  [surprised] Oj! Ale mokro!
+19-blota-fotter  [laughs] Mokre łapki!
+20-ska-du-vattna  [cheerful] Podlejemy kwiatki?
+22-vattna-upp-1  [playful] Kap, kap… i hop!
+23-den-roda-en  [happy] Czerwony! Jeden!
+24-vattna-upp-2  [playful] Kap, kap… i hop!
+25-den-gula-tva  [happy] Żółty! Dwa!
+26-hanger-fortfarande  [curious] O! Jeden jeszcze nie wstał.
+27-vilken-ar-torstig  [curious] A który?
+28-ja-den-lila  [happy] Tak, fioletowy!
+29-vattna-upp-3  [playful] Kap, kap… i hop!
+30-den-lila-tre  [happy] Fioletowy! Trzy!
+31-en-tva-tre  [warm] Jeden, dwa, trzy! Wszystkie wstały!
+33-sma-djur  [curious] A kto to siedzi na kwiatkach?
+34-en-fjaril  [happy] Motylek!
+35-en-nyckelpiga  [warm] I biedronka!
+36-fjarilen-pa-huvudet  [chuckles] Motylek usiadł ci na główce!
+37-det-kittlas  [laughs] Ale łaskocze!
+38-vad-finns-i-tradet  [curious] A co tam jest na drzewie?
+39-ett-fagelbo  [happy] Ptasie gniazdko!
+40-tre-sma-agg  [warm] Jedno, dwa, trzy małe jajeczka!
+49-aggen-ror-sig  [curious] O, jajeczka się ruszają!
+50-ett-litet-hal  [curious] Stuk, stuk… mała dziurka!
+51-tre-sma-fagelungar  [happy] Trzy małe ptaszki!
+52-de-ar-hungriga  [warm] Są głodne!
+53-mamman-har-mat  [happy] Leci mama z jedzonkiem!
+54-en-tva-tre-faglar  [warm] Jeden… dwa… trzy!
+55-lilla-fageln-ocksa  [warm] I najmniejszy też. Mniam!
+57-vilken-fin-vardag  [happy] Ale piękny wiosenny dzień!
+58-ska-du-vila  [curious] Myszko, jesteś zmęczona?
+59-bra-ide  [warm] To odpocznij sobie!
+60-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+61-hej-da-blommorna-2  [warm] Pa, pa, kwiatki!
+62-hej-da-fjarilen-2  [happy] Pa, pa, motylku! Pa, pa, biedronko!
+63-hej-da-fagelboet-2  [cheerful] Pa, pa, gniazdko!
+64-hej-da-musen-vi-ses  [warm] Pa, pa, myszko! Do zobaczenia!

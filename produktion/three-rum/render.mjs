@@ -3,7 +3,7 @@
 //   node render.mjs <scenmapp> 0 5 9.5                  -> <scenmapp>/stills/<t>.jpg + stills/sheet.jpg
 //   node render.mjs <scenmapp> --kontroll [--steg 0.2] [--fran 2 --till 4]  -> inget går genom något, räknat i 3D (verktyg/qa-3d.js), var 0,2 s; listar tider med fel
 //   node render.mjs <scenmapp> --krita                  -> <scenmapp>/stills/krita/<teckning>.jpg: 9 bilder per teckning kritan ritar (in, 20–100 %, gisspausen, fyllningen)
-//   node render.mjs <scenmapp> --snabb                  -> förhandsvisning 960×540, 15 fps
+//   node render.mjs <scenmapp> --snabb                  -> förhandsvisning 960×540, 15 fps (LK_FPS=30 före kommandot ger 30 fps, när en dans ska bedömas)
 //   node render.mjs <scenmapp> --en                     -> engelska: sidan får ?en, filerna -en (<scen>-en.mp4, -en-effekter.wav, stills-en/)
 //   node render.mjs <scenmapp> --fran 2 --till 4 [--ut fil.mp4] [--langd] [--bara-ljud] [--tider] [--fraga 'lucka=5&del=slut']   (för verktyg/render-delat.mjs)
 // Sidan sätter window.ready (promise), window.seek(t) (promise, ritar bildrutan för tiden t) och window.DURATION.
@@ -26,7 +26,7 @@ const KRITA = ta('--krita'), baraLjud = ta('--bara-ljud'), snabb = ta('--snabb')
 const UT = args.includes('--ut') ? resolve(args.splice(args.indexOf('--ut'), 2)[1]) : undefined;
 const FRAGA = args.includes('--fraga') ? args.splice(args.indexOf('--fraga'), 2)[1] : '';   // extra sidfråga, t.ex. armar=b
 const fran = flagga('--fran') ?? 0, tillArg = flagga('--till'), ts = args;
-const FPS = snabb ? 15 : 30, VY = /\bshort\b/.test(FRAGA) ? { width: 1080, height: 1920 } : snabb ? { width: 960, height: 540 } : { width: 1920, height: 1080 };   // ?short: stående (julkalender-intro)
+const FPS = +process.env.LK_FPS || (snabb ? 15 : 30), VY = /\bshort\b/.test(FRAGA) ? { width: 1080, height: 1920 } : snabb ? { width: 960, height: 540 } : { width: 1920, height: 1080 };   // ?short: stående (julkalender-intro)
 const KOD = snabb ? ['-preset', 'veryfast', '-crf', '23'] : ['-preset', 'medium', '-crf', '18'];
 const VIDEO = process.platform === 'darwin' ? ['-c:v', 'h264_videotoolbox', '-b:v', snabb ? '4M' : '14M'] : ['-c:v', 'libx264', ...KOD];   // Macens hårdvarukodare, ca 2× fortare (prov på 006, 2026-12-05); molnet (Linux) kör x264
 
