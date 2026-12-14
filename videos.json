@@ -10853,7 +10853,9 @@
   "file": "produktion/youtube/alfabet/abc-m-recept-3/abc-m-recept-3.mp4",
   "status": "schemalagd",
   "name": "Kritans ABC: M (recept 3)",
-  "approved": 1796829246541
+  "approved": 1796829246541,
+  "publish": "2026-12-26 12:00",
+  "youtube": "https://youtu.be/2khEr0WG3XY"
  },
  "ABC-n3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-n3-1206-2017.mp4",
