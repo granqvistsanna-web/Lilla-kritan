@@ -22186,9 +22186,10 @@
   "sec": 11,
   "tags": [],
   "note": "polish fia, black eyes, a bit smaller less thick white rim",
-  "fixed": false,
+  "fixed": true,
   "at": 1797279189571,
-  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)"
+  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)",
+  "fixedAt": 1797283496732
  },
  "76duv6trrbmxnpmtgp": {
   "ep": "084",
@@ -22196,9 +22197,10 @@
   "sec": 16,
   "tags": [],
   "note": "make frog bigger",
-  "fixed": false,
+  "fixed": true,
   "at": 1797279204265,
-  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)"
+  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)",
+  "fixedAt": 1797283496732
  },
  "i98t5aj97jmxnpn0h7": {
   "ep": "084",
@@ -22206,9 +22208,10 @@
   "sec": 16,
   "tags": [],
   "note": "generate some hay iamges assets and add",
-  "fixed": false,
+  "fixed": true,
   "at": 1797279213355,
-  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)"
+  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)",
+  "fixedAt": 1797283496732
  },
  "f29jf968r3mxnpnk95": {
   "ep": "084",
@@ -22216,9 +22219,10 @@
   "sec": 20,
   "tags": [],
   "note": "polish hen motion animation rig, flying a bit flap wings",
-  "fixed": false,
+  "fixed": true,
   "at": 1797279238985,
-  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)"
+  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)",
+  "fixedAt": 1797283496732
  },
  "u65ykjlispmxnpof5i": {
   "ep": "084",
@@ -22226,9 +22230,10 @@
   "sec": 46,
   "tags": [],
   "note": "need a bit more visual intrest",
-  "fixed": false,
+  "fixed": true,
   "at": 1797279279030,
-  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)"
+  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)",
+  "fixedAt": 1797283496732
  },
  "q2nhy0uwlemxnpoxj7": {
   "ep": "084",
@@ -22236,9 +22241,10 @@
   "sec": 62,
   "tags": [],
   "note": "more motion to the hen",
-  "fixed": false,
+  "fixed": true,
   "at": 1797279302851,
-  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)"
+  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)",
+  "fixedAt": 1797283496732
  },
  "dfip2ts42emxnpqbhc": {
   "ep": "084",
@@ -22246,9 +22252,10 @@
   "sec": 111,
   "tags": [],
   "note": "maybe we should count other things in hen house too?",
-  "fixed": false,
+  "fixed": true,
   "at": 1797279367584,
-  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)"
+  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)",
+  "fixedAt": 1797283496732
  },
  "3ejak9178jmxnpr1lu": {
   "ep": "084",
@@ -22256,9 +22263,10 @@
   "sec": 129,
   "tags": [],
   "note": "maybe three hens sit sleeping like in hen house",
-  "fixed": false,
+  "fixed": true,
   "at": 1797279401442,
-  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)"
+  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)",
+  "fixedAt": 1797283496732
  },
  "4rewrvhh1vmxnrl3s4": {
   "ep": "085",
