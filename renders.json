@@ -1,5 +1,5 @@
 {
- "at": 1797231861,
+ "at": 1797231862,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/thumbnail/hjalte.mjs",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "kontroll",
-   "koad": 1797231860
+   "koad": 1797231860,
+   "start": 1797231860
   }
  ]
 }
