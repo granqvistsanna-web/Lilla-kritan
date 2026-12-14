@@ -1,14 +1,6 @@
 {
- "at": 1797231978,
+ "at": 1797232148,
  "jobb": [
-  {
-   "text": "avsnitt/083-taget-gar/thumbnail/hjalte.mjs",
-   "vad": "render",
-   "koad": 1797203041,
-   "start": 1797203492,
-   "slut": 1797203498,
-   "kod": 0
-  },
   {
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
    "vad": "kort bit",
@@ -131,7 +123,9 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797231902,
-   "start": 1797231978
+   "start": 1797231978,
+   "slut": 1797232147,
+   "kod": 0
   },
   {
    "text": "avsnitt/065-varen-i-boken/scener/boken --de",
