@@ -1,14 +1,6 @@
 {
- "at": 1797271990,
+ "at": 1797272019,
  "jobb": [
-  {
-   "text": "avsnitt/065-varen-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1797270176,
-   "start": 1797270176,
-   "slut": 1797270192,
-   "kod": 0
-  },
   {
    "text": "avsnitt/065-varen-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
    "vad": "förhandsvisning",
    "koad": 1797271987,
-   "start": 1797271987
+   "start": 1797271987,
+   "slut": 1797272018,
+   "kod": 0
   }
  ]
 }
