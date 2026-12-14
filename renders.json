@@ -1,5 +1,5 @@
 {
- "at": 1797241851,
+ "at": 1797241853,
  "jobb": [
   {
    "text": "avsnitt/065-varen-i-boken/scener/boken --de",
@@ -126,6 +126,12 @@
    "vad": "förhandsvisning",
    "koad": 1797240434,
    "start": 1797240434
+  },
+  {
+   "text": "avsnitt/065-varen-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797241850,
+   "start": 1797241850
   }
  ]
 }
