@@ -1,5 +1,5 @@
 {
- "at": 1797226807,
+ "at": 1797227639,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -15,14 +15,6 @@
    "koad": 1797202259,
    "start": 1797203026,
    "slut": 1797203375,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/083-taget-gar/thumbnail/hjalte.mjs",
-   "vad": "render",
-   "koad": 1797202627,
-   "start": 1797203018,
-   "slut": 1797203024,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet",
    "vad": "förhandsvisning",
    "koad": 1797226805,
-   "start": 1797226805
+   "start": 1797226805,
+   "slut": 1797227639,
+   "kod": 0
   }
  ]
 }
