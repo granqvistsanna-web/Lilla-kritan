@@ -286,8 +286,8 @@ const SLAG = { '06': 0.5, '11': 0.4, '13': 0.6, '15c': 0.4, '19': 0.4, '20': 0.5
 // DE: Mamas tagning är tätare (98 s tal), så reaktionsslagen är bara pausen i rader(). 02: kritan kommer efter intromusiken (9,05 s).
 // 06c: stegen hinner klart efter det korta "Knirsch, knirsch!". 14: svaret 25 är struket, så nicken räcker.
 const SLAG_DE = { '02': 0.35, '06c': 0.9, '14': -0.5 };
-// PL: Julia är ungefär lika tät som Mama. 25 finns kvar ("Tak, dużego!"), så 14 behåller sin längd.
-const SLAG_PL = { '02': 0.35, '06c': 1.2 };
+// PL: Julia är ungefär lika tät som Mama. 25 finns kvar ("Tak, dużego!"), så 14 behåller sin längd. 06c: klipp ca 1 s efter sista steget (2,6 s).
+const SLAG_PL = { '02': 0.35, '06c': -0.8 };
 if (EN) {
   const R = id => RADER.find(r => r.id === id);
   Object.assign(R('01a'), { d: 0.2 + L(1) + 0.3, malin: [[1, 0.2]], enPaus: 0 });

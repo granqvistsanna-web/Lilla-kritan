@@ -438,8 +438,8 @@ const DE_FIL = { 'kanin-hej-4': 'kanin-gullig-de', 'kanin-hejda-3': 'kanin-gulli
   'groda-fortjust-1': 'groda-fortjust', 'groda-fortjust-2': 'groda-fortjust', 'groda-fortjust-3': 'groda-fortjust', 'groda-nyfiken-1': 'groda-nyfiken', 'groda-nyfiken-3': 'groda-nyfiken',   // svenska "kvack" = tyska "quak" (engelska säger "ribbit")
   'rav-gullig-1': 'rav-gullig-de', 'rav-gullig-1b': 'rav-gullig-de', 'rav-gullig-8': 'rav-gullig-de', 'rav-gullig-8b': 'rav-gullig-de', 'rav-gullig-8c': 'rav-gullig-de' };
 const ljudDe = f => { const n = f.split('/').pop(); return DE_FIL[n] ? `${DE_FIL[n]}/${n}` : ljudEn(f); };
-// Polska: "hej" är en polsk hälsning, så de svenska tagningarna gäller; bara "hej då" byts, mot ett fniss (2026-12-13).
-const PL_FIL = { 'kanin-hejda-3': 'kanin-ny/kanin-ny-fniss-2' };
+// Polska: "hej" är en polsk hälsning, så de svenska tagningarna gäller; bara "hej då" byts, mot "Pa, pa!" (2026-12-13).
+const PL_FIL = { 'kanin-hejda-3': 'kanin-gullig-pl/kanin-hejda-3' };
 const ljudPl = f => PL_FIL[f.split('/').pop()] ?? f;
 const ljudEn = f => { const n = f.split('/').pop(); return EN_FIL[n] ? `${EN_FIL[n]}/${n}` : f; };
 export function starta({ RAD, ROST, DURATION }, plan, bildruta, { rost, vol, matta, RIT, extra = [] }) {
