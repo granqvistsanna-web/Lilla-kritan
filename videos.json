@@ -5457,7 +5457,9 @@
   "duration": 278.1,
   "rendered": "2026-12-05 00:37 (slutrendering, nytt intro)",
   "file": "avsnitt/020-grisen-badar/film/avsnitt-020-en.mp4",
-  "approved": 1796829246541
+  "approved": 1796829246541,
+  "publish": "2026-12-31 09:00",
+  "youtube": "https://youtu.be/34XitvohAas"
  },
  "065-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/065-en-1205-0030.mp4",
