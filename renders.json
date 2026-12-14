@@ -1,14 +1,6 @@
 {
- "at": 1797270178,
+ "at": 1797270192,
  "jobb": [
-  {
-   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797240434,
-   "start": 1797240434,
-   "slut": 1797242226,
-   "kod": 0
-  },
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/065-varen-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797270176,
-   "start": 1797270176
+   "start": 1797270176,
+   "slut": 1797270192,
+   "kod": 0
   }
  ]
 }
