@@ -22010,9 +22010,10 @@
   "sec": 4,
   "tags": [],
   "note": "polish intro we need some music",
-  "fixed": false,
+  "fixed": true,
   "at": 1797194013738,
-  "render": "2026-12-13 21:25 (neutralt dagsljus, en skugga per sak)"
+  "render": "2026-12-13 21:25 (neutralt dagsljus, en skugga per sak)",
+  "fixedAt": 1797227769541
  },
  "olo3dy2tdzmxmaxyjz": {
   "ep": "082",
@@ -22020,9 +22021,10 @@
   "sec": 48,
   "tags": [],
   "note": "soften shadows",
-  "fixed": false,
+  "fixed": true,
   "at": 1797194063663,
-  "render": "2026-12-13 21:25 (neutralt dagsljus, en skugga per sak)"
+  "render": "2026-12-13 21:25 (neutralt dagsljus, en skugga per sak)",
+  "fixedAt": 1797227769541
  },
  "t90s2sp00lmxmaz8qq": {
   "ep": "082",
@@ -22030,8 +22032,9 @@
   "sec": 102,
   "tags": [],
   "note": "polish horse legs",
-  "fixed": false,
+  "fixed": true,
   "at": 1797194123522,
-  "render": "2026-12-13 21:25 (neutralt dagsljus, en skugga per sak)"
+  "render": "2026-12-13 21:25 (neutralt dagsljus, en skugga per sak)",
+  "fixedAt": 1797227769541
  }
 }
