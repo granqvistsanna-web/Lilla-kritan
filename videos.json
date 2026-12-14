@@ -10886,7 +10886,9 @@
   "file": "produktion/youtube/alfabet/abc-p-recept-3/abc-p-recept-3.mp4",
   "status": "schemalagd",
   "name": "Kritans ABC P (recept 3): Pandan i regnet",
-  "approved": 1796829246541
+  "approved": 1796829246541,
+  "publish": "2026-12-28 12:00",
+  "youtube": "https://youtu.be/qCNgpefyM28"
  },
  "041-en": {
   "name": "041 EN: Bunny's Warm Bath",
