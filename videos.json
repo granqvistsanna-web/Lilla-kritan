@@ -15497,9 +15497,11 @@
   "duration": 248.2,
   "rendered": "2026-12-13 20:05 (slutfilm, mjuk snarkning i stället för bää, nya ljuset)",
   "file": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "069 Räven och äpplena i boken",
-  "approved": 1797248747260
+  "approved": 1797248747260,
+  "publish": "2026-12-27 12:00",
+  "youtube": "https://youtu.be/LnHRNfcQ1qI"
  },
  "052-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/052-de-1213-1907.mp4",
