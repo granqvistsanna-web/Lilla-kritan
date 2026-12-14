@@ -22000,5 +22000,35 @@
   "at": 1797200483531,
   "render": "2026-12-13 22:58 (förhandsvisning 6: dansen, morötterna som växer och 16 putsningar)",
   "fixedAt": 1797202364895
+ },
+ "ckdqrgisogmxmaww16": {
+  "ep": "082",
+  "time": "0:04",
+  "sec": 4,
+  "tags": [],
+  "note": "polish intro we need some music",
+  "fixed": false,
+  "at": 1797194013738,
+  "render": "2026-12-13 21:25 (neutralt dagsljus, en skugga per sak)"
+ },
+ "olo3dy2tdzmxmaxyjz": {
+  "ep": "082",
+  "time": "0:48",
+  "sec": 48,
+  "tags": [],
+  "note": "soften shadows",
+  "fixed": false,
+  "at": 1797194063663,
+  "render": "2026-12-13 21:25 (neutralt dagsljus, en skugga per sak)"
+ },
+ "t90s2sp00lmxmaz8qq": {
+  "ep": "082",
+  "time": "1:42",
+  "sec": 102,
+  "tags": [],
+  "note": "polish horse legs",
+  "fixed": false,
+  "at": 1797194123522,
+  "render": "2026-12-13 21:25 (neutralt dagsljus, en skugga per sak)"
  }
 }
