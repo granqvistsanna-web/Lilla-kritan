@@ -212,7 +212,7 @@ export const RADER = [
     bild: 'Mamman lutar sig lugnt och lyfter vingen lite mot ungarna innan hon flyger efter mat. Alla tre ungarna blir glada på "Tre små fågelungar!". Mittens skalhatt tippar av, de gapar och piper efter mat. Malin: De är hungriga. Mamman flyger iväg', ljudtext: 'ungarnas pip, vingflax', s: { vy: 'bo-ungar' } },
   { id: '24f3', d: 1.5, plats: 'Musen, närbild', ljud: [M('mus-nyfiken-2', 0.5)],
     bild: 'Musen tittar nyfiket efter mamman', ljudtext: 'mus-nyfiken', s: { vy: 'nara' } },
-  { id: '24g', d: 9.4, plats: 'Boet, nära', malin: [[53, 1.75], [55, 7.2]], ljud: [['vingflax/vingflax-1', 0.3], ['slurp/slurp-6', 3.75], ['slurp/slurp-5', 5.4], ['slurp/slurp-6', 7.75]],   // QA 29/11: "Nu får den lilla …" när den lilla får masken
+  { id: '24g', d: 9.4, plats: 'Boet, nära', malin: [[53, PL ? 1.2 : 1.75], [55, 7.2]], ljud: [['vingflax/vingflax-1', 0.3], ['slurp/slurp-6', 3.75], ['slurp/slurp-5', 5.4], ['slurp/slurp-6', 7.75]],   // QA 29/11: "Nu får den lilla …" när den lilla får masken. PL: "Leci" (hon flyger) medan hon är i luften, språkkollen 14/12
     bild: 'Mamman kommer tillbaka med tre små maskar i näbben och landar på boets kant. Malin: Mamman har mat. Hon matar ungarna, en i taget (hon skuttar fram längs kanten). Ungarna gapar, sväljer och blir glada', ljudtext: 'vingflax, slurp lågt, ungarnas pip', s: { vy: 'bo-ungar' } },
 
   // --- Hej då (Sanna 2026-12-02, samma i alla böcker: format/kritans-bok.md) ---

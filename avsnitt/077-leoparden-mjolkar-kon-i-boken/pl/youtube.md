@@ -1,10 +1,10 @@
 # YouTube (polska) – Avsnitt 077 Doimy krówkę
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-077-pl.mp4` (förhandsvisning, slutrenderas efter Sannas ja). Miniatyr: inte gjord än. Inte uppladdad.
 
 Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel.
+Kapitlen är räknade ur scenens radtider (`render.mjs --pl --tider`) på förhandsvisningen 14 dec 2026, avrundat nedåt, minst 10 s per kapitel. Räkna om ifall filmen ändras.
 
 **Krediterna (CC BY 4.0) måste stå i beskrivningen**, samma som på tyska.
 
@@ -22,15 +22,15 @@ Patrz, czerwona stodoła! A to lamparcik. Cześć, lamparciku! Jest też głodny
 Rysowana książeczka pop-up dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: kto daje mleko? Co rysuje kredka? Liczymy kotki: jeden, dwa, trzy, cztery!
 
 0:00 Książeczka! Czerwona stodoła
-[rad 47] Kto daje mleko? Krówka!
-[rad 08] Kredka rysuje wiaderko
-[rad 13] Krówka na dużej łące
-[rad 53] Krówka chce najpierw coś zjeść
-[rad 51] Lamparcik doi krówkę
-[rad 27] Kto tam tak cichutko woła?
-[rad 33] Kredka rysuje dużą miskę
-[rad 52] Liczymy kotki
-[rad 41] Pa, pa! Do zobaczenia!
+0:35 Kto daje mleko? Krówka!
+0:47 Kredka rysuje wiaderko
+1:11 Krówka na dużej łące
+1:39 Krówka chce najpierw coś zjeść
+2:01 Lamparcik doi krówkę
+2:47 Kto tam tak cichutko woła?
+3:17 Kredka rysuje dużą miskę
+3:37 Liczymy kotki
+4:08 Pa, pa! Do zobaczenia!
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 

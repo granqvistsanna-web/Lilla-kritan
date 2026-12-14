@@ -4,6 +4,8 @@ Gjord 14 dec 2026 av Claude på `pl/rost.txt`, Julias 55 röstfiler och `film/av
 
 **Claude kan inte höra ljudet.** Rösten är mätt med `qa-uttal.py --sprak pl`, whisper och vågformen. Det ersätter inte en polsktalande.
 
+**Rättat 14 dec 2026:** rad 17, de första 0,30 s är tystade i röstfilen. Ljudet är ommixat och förhandsvisningen uppdaterad, inget annat i ljudet ändrades.
+
 ## Resultat
 
 - **Manuset: 0 rader behöver ändras.** Kasus, genus, tilltal (*króliczku, kredko, śnieżynko, bałwanku*), verbformer och räkneord stämmer. Inga djurnamn och inget *Co to może być?*. En fristående granskare, som inte såg de här slutsatserna, hittade inte heller något fel.

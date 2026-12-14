@@ -4,6 +4,8 @@
 
 **Claude kan inte höra ljudet.** Rösten är bedömd med mätningar och taligenkänning. Det här ersätter inte en polsktalande som lyssnar.
 
+**Rättat 14 dec 2026:** rad 53 börjar 0,55 s tidigare (3:57,1, när mamman flyger in). Ljudet är ommixat och förhandsvisningen uppdaterad. Rad 57 är omtagen: tagning 3 av 3 (`julia-57-omtag-3.mp3`, 2,735–4,80 s), utan larm i kollen. Gamla 58 är kvar, de nya mätte inte bättre.
+
 ## Resultat
 
 - **Texten:** inga språkfel och inget som låter översatt. Två läsningar, oberoende av varandra, kom fram till samma sak.

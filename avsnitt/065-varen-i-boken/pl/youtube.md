@@ -1,10 +1,10 @@
 # YouTube (polska) – Avsnitt 065 Wiosna w książeczce
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-065-pl.mp4` (förhandsvisning, slutrenderas efter Sannas ja). Miniatyr: inte gjord än. Inte uppladdad.
 
 Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel.
+Kapitlen är räknade ur scenens radtider (`render.mjs --pl --tider`) på förhandsvisningen 14 dec 2026, avrundat nedåt, minst 10 s per kapitel. Räkna om ifall filmen ändras.
 
 Inga ljud kräver kredit (samma ljud som på tyska). Kontrollera om nya polska djurljud läggs till.
 
@@ -22,21 +22,21 @@ Zobacz, książeczka! W środku jest wiosna. A gdzie są kwiatki? Kredka rysuje 
 Rysowana książeczka pop-up dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: który kwiatek jeszcze nie wstał? Kto siedzi na kwiatkach? Liczymy do trzech: kwiatki, jajeczka i ptaszki.
 
 0:00 Książeczka! W środku jest wiosna
-[rad 04] Kredka rysuje żółtego tulipana
-[rad 08] Cześć, myszko!
-[rad 12] Ojej, kwiatkom chce się pić!
-[rad 15] Kredka rysuje konewkę
-[rad 18] Oj, mokre łapki!
-[rad 20] Podlewamy kwiatki: kap, kap i hop!
-[rad 26] Jeden jeszcze nie wstał. A który?
-[rad 28] Fioletowy! Wszystkie kwiatki wstały
-[rad 33] Motylek i biedronka
-[rad 36] Motylek usiadł myszce na główce
-[rad 38] Gniazdko i trzy małe jajeczka
-[rad 49] Stuk, stuk! Jajeczka się ruszają
-[rad 51] Trzy małe, głodne ptaszki
-[rad 57] Ale piękny wiosenny dzień!
-[rad 60] Pa, pa, myszko!
+0:12 Kredka rysuje żółtego tulipana
+0:35 Cześć, myszko!
+0:49 Ojej, kwiatkom chce się pić!
+1:05 Kredka rysuje konewkę
+1:24 Oj, mokre łapki!
+1:36 Podlewamy kwiatki: kap, kap i hop!
+2:01 Jeden jeszcze nie wstał. A który?
+2:13 Fioletowy! Wszystkie kwiatki wstały
+2:40 Motylek i biedronka
+2:57 Motylek usiadł myszce na główce
+3:08 Gniazdko i trzy małe jajeczka
+3:26 Stuk, stuk! Jajeczka się ruszają
+3:45 Trzy małe, głodne ptaszki
+4:07 Ale piękny wiosenny dzień!
+4:20 Pa, pa, myszko!
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 
