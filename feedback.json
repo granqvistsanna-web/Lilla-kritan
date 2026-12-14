@@ -22157,5 +22157,25 @@
   "at": 1797270095331,
   "render": "2026-12-14 12:19 (förhandsvisning 3: stationshus i trä med klocka, klarblå himmel, blommor och gräs, mjukare skuggor)",
   "fixedAt": 1797272909677
+ },
+ "9cyehg6205mxnm5jwq": {
+  "ep": "083",
+  "time": "0:08",
+  "sec": 8,
+  "tags": [],
+  "note": "zoom in on mouse happy kawaii wave",
+  "fixed": false,
+  "at": 1797273359882,
+  "render": "2026-12-14 19:28 (förhandsvisning 4: starkare färger, luftigare titel, två hjul på loket, klockan står still, gula tågscenen borta)"
+ },
+ "i7ghb6labsmxnm6djv": {
+  "ep": "083",
+  "time": "0:43",
+  "sec": 43,
+  "tags": [],
+  "note": "zoom in",
+  "fixed": false,
+  "at": 1797273398299,
+  "render": "2026-12-14 19:28 (förhandsvisning 4: starkare färger, luftigare titel, två hjul på loket, klockan står still, gula tågscenen borta)"
  }
 }
