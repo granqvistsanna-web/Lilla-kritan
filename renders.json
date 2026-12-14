@@ -1,5 +1,5 @@
 {
- "at": 1797243242,
+ "at": 1797243244,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -120,6 +120,12 @@
    "start": 1797242359,
    "slut": 1797243242,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/scener/boken",
+   "vad": "kontroll",
+   "koad": 1797243242,
+   "start": 1797243242
   }
  ]
 }
