@@ -1,5 +1,5 @@
 {
- "at": 1797234424,
+ "at": 1797234443,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -132,6 +132,16 @@
    "vad": "kontroll",
    "koad": 1797234421,
    "start": 1797234421
+  },
+  {
+   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
+   "vad": "kort bit",
+   "koad": 1797234442
+  },
+  {
+   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
+   "vad": "kort bit",
+   "koad": 1797234442
   }
  ]
 }
