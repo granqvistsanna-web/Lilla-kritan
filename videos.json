@@ -10831,7 +10831,9 @@
   "file": "produktion/youtube/alfabet/abc-l-recept-3/abc-l-recept-3.mp4",
   "status": "schemalagd",
   "name": "Kritans ABC L – Lammet leker tittut",
-  "approved": 1796829246541
+  "approved": 1796829246541,
+  "publish": "2026-12-25 12:00",
+  "youtube": "https://youtu.be/8rD_o0dZIk8"
  },
  "ABC-k3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/ABC-k3-1206-2016.mp4",
