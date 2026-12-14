@@ -5274,7 +5274,9 @@
   "duration": 226.3,
   "rendered": "2026-12-05 09:40 (lägre toppar)",
   "file": "film/avsnitt-023-en.mp4",
-  "approved": 1796829246541
+  "approved": 1796829246541,
+  "publish": "2027-01-01 09:00",
+  "youtube": "https://youtu.be/jmrclOC7q_A"
  },
  "020-en": {
   "name": "Grisen badar (engelska)",
