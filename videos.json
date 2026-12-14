@@ -15497,8 +15497,9 @@
   "duration": 248.2,
   "rendered": "2026-12-13 20:05 (slutfilm, mjuk snarkning i stället för bää, nya ljuset)",
   "file": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069.mp4",
-  "status": "granska",
-  "name": "069 Räven och äpplena i boken"
+  "status": "klar",
+  "name": "069 Räven och äpplena i boken",
+  "approved": 1797248747260
  },
  "052-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/052-de-1213-1907.mp4",
@@ -16009,7 +16010,7 @@
   "duration": 347.4,
   "rendered": "2026-12-13 23:02 (Slutversionen. Publiceras direkt efter kontrollerna. Ingen tysktalande har lyssnat än.)",
   "file": "avsnitt/063-hosten-i-boken/film/avsnitt-063-de.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "063 Herbst im Buch (tyska)",
   "stills": [
    {
@@ -16017,7 +16018,8 @@
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/063-de-1213-1922-1.png"
    }
   ],
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/063-de-1213-2302.mp4"
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/063-de-1213-2302.mp4",
+  "approved": 1797248747260
  },
  "064-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/064-pl-1214-0027.mp4",
@@ -16096,8 +16098,9 @@
   "duration": 1569.9,
   "rendered": "2026-12-14 00:26 (full kvalitet, 6 sagor + 5 Rate mal)",
   "file": "produktion/youtube/mix/tiergeschichten-mix-de/tiergeschichten-mix-de.mp4",
-  "status": "granska",
-  "name": "Kleine Tiergeschichten (tysk mix)"
+  "status": "klar",
+  "name": "Kleine Tiergeschichten (tysk mix)",
+  "approved": 1797248747260
  },
  "065-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/065-pl-1214-1132.mp4",
