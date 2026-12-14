@@ -16106,5 +16106,13 @@
   "file": "avsnitt/065-varen-i-boken/film/avsnitt-065-pl.mp4",
   "status": "granska",
   "name": "065 Wiosna w książeczce (polska)"
+ },
+ "077-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/077-pl-1214-1132.mp4",
+  "duration": 277.2,
+  "rendered": "2026-12-14 11:32 (förhandsvisning, Julias röst)",
+  "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/avsnitt-077-pl.mp4",
+  "status": "granska",
+  "name": "077 Doimy krówkę (polska)"
  }
 }
