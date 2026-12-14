@@ -1,14 +1,6 @@
 {
- "at": 1797272979,
+ "at": 1797272981,
  "jobb": [
-  {
-   "text": "avsnitt/084-ett-tva-tre/scener/angen",
-   "vad": "förhandsvisning",
-   "koad": 1797271959,
-   "start": 1797271959,
-   "slut": 1797271967,
-   "kod": 0
-  },
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
    "vad": "förhandsvisning",
@@ -117,7 +109,9 @@
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
    "vad": "förhandsvisning",
    "koad": 1797272968,
-   "start": 1797272968
+   "start": 1797272968,
+   "slut": 1797272981,
+   "kod": 0
   },
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
