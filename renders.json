@@ -1,5 +1,5 @@
 {
- "at": 1797269982,
+ "at": 1797270016,
  "jobb": [
   {
    "text": "avsnitt/065-varen-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797232556,
    "start": 1797232887,
    "slut": 1797240420,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/083-taget-gar/scener/spar",
-   "vad": "kontroll",
-   "koad": 1797234957,
-   "start": 1797235078,
-   "slut": 1797235206,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797269979,
-   "start": 1797269979
+   "start": 1797269979,
+   "slut": 1797270015,
+   "kod": 0
   }
  ]
 }
