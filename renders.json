@@ -1,5 +1,5 @@
 {
- "at": 1797244292,
+ "at": 1797244294,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/065-varen-i-boken/scener/boken",
    "vad": "kontroll",
-   "koad": 1797244292
+   "koad": 1797244292,
+   "start": 1797244292
   }
  ]
 }
