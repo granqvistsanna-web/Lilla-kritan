@@ -22179,5 +22179,85 @@
   "at": 1797273398299,
   "render": "2026-12-14 19:28 (förhandsvisning 4: starkare färger, luftigare titel, två hjul på loket, klockan står still, gula tågscenen borta)",
   "fixedAt": 1797275609068
+ },
+ "m670c35jxumxnpmi4j": {
+  "ep": "084",
+  "time": "0:11",
+  "sec": 11,
+  "tags": [],
+  "note": "polish fia, black eyes, a bit smaller less thick white rim",
+  "fixed": false,
+  "at": 1797279189571,
+  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)"
+ },
+ "76duv6trrbmxnpmtgp": {
+  "ep": "084",
+  "time": "0:16",
+  "sec": 16,
+  "tags": [],
+  "note": "make frog bigger",
+  "fixed": false,
+  "at": 1797279204265,
+  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)"
+ },
+ "i98t5aj97jmxnpn0h7": {
+  "ep": "084",
+  "time": "0:16",
+  "sec": 16,
+  "tags": [],
+  "note": "generate some hay iamges assets and add",
+  "fixed": false,
+  "at": 1797279213355,
+  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)"
+ },
+ "f29jf968r3mxnpnk95": {
+  "ep": "084",
+  "time": "0:20",
+  "sec": 20,
+  "tags": [],
+  "note": "polish hen motion animation rig, flying a bit flap wings",
+  "fixed": false,
+  "at": 1797279238985,
+  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)"
+ },
+ "u65ykjlispmxnpof5i": {
+  "ep": "084",
+  "time": "0:46",
+  "sec": 46,
+  "tags": [],
+  "note": "need a bit more visual intrest",
+  "fixed": false,
+  "at": 1797279279030,
+  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)"
+ },
+ "q2nhy0uwlemxnpoxj7": {
+  "ep": "084",
+  "time": "1:02",
+  "sec": 62,
+  "tags": [],
+  "note": "more motion to the hen",
+  "fixed": false,
+  "at": 1797279302851,
+  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)"
+ },
+ "dfip2ts42emxnpqbhc": {
+  "ep": "084",
+  "time": "1:51",
+  "sec": 111,
+  "tags": [],
+  "note": "maybe we should count other things in hen house too?",
+  "fixed": false,
+  "at": 1797279367584,
+  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)"
+ },
+ "3ejak9178jmxnpr1lu": {
+  "ep": "084",
+  "time": "2:09",
+  "sec": 129,
+  "tags": [],
+  "note": "maybe three hens sit sleeping like in hen house",
+  "fixed": false,
+  "at": 1797279401442,
+  "render": "2026-12-14 20:55 (förhandsvisning 1: hönshuset med ett stort fönster och mer hö)"
  }
 }
