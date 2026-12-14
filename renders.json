@@ -1,5 +1,5 @@
 {
- "at": 1797279752,
+ "at": 1797279754,
  "jobb": [
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797279752
+   "koad": 1797279752,
+   "start": 1797279752
   }
  ]
 }
