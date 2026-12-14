@@ -1,5 +1,5 @@
 {
- "at": 1797235216,
+ "at": 1797235218,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -126,6 +126,12 @@
    "start": 1797235206,
    "slut": 1797235216,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/083-taget-gar/scener/spar",
+   "vad": "förhandsvisning",
+   "koad": 1797235216,
+   "start": 1797235216
   }
  ]
 }
