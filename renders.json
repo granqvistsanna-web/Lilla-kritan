@@ -1,5 +1,5 @@
 {
- "at": 1797270155,
+ "at": 1797270176,
  "jobb": [
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797240434,
    "start": 1797240434,
    "slut": 1797242226,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/065-varen-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797241850,
-   "start": 1797241850,
-   "slut": 1797241985,
    "kod": 0
   },
   {
@@ -101,7 +93,9 @@
    "text": "avsnitt/064-vintern-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797270015,
-   "start": 1797270016
+   "start": 1797270016,
+   "slut": 1797270176,
+   "kod": 0
   },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
