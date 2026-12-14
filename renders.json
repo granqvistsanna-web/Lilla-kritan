@@ -1,5 +1,5 @@
 {
- "at": 1797232548,
+ "at": 1797232550,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -7,14 +7,6 @@
    "koad": 1797203510,
    "start": 1797203796,
    "slut": 1797204988,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/064-vintern-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797203873,
-   "start": 1797203873,
-   "slut": 1797203990,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "avsnitt/065-varen-i-boken/scener/boken --de",
    "vad": "kontroll",
    "koad": 1797231942,
-   "start": 1797232152
+   "start": 1797232152,
+   "slut": 1797232550,
+   "kod": 0
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
