@@ -16178,5 +16178,13 @@
   "file": "avsnitt/084-ett-tva-tre/film/forhandsvisning-084.mp4",
   "status": "granska",
   "name": "Ett, två, tre"
+ },
+ "085": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/085-1214-2159.mp4",
+  "duration": 122.6,
+  "rendered": "2026-12-14 22:00 (förhandsvisning 1)",
+  "file": "avsnitt/085-fyrkant-trekant-cirkel/film/forhandsvisning-085.mp4",
+  "status": "granska",
+  "name": "Fyrkant, trekant, cirkel"
  }
 }
