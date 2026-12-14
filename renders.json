@@ -1,5 +1,5 @@
 {
- "at": 1797271959,
+ "at": 1797271961,
  "jobb": [
   {
    "text": "avsnitt/064-vintern-i-boken/film/satt-ihop.sh",
@@ -120,6 +120,12 @@
    "start": 1797271943,
    "slut": 1797271959,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/084-ett-tva-tre/scener/angen",
+   "vad": "förhandsvisning",
+   "koad": 1797271959,
+   "start": 1797271959
   }
  ]
 }
