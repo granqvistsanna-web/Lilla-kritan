@@ -1,5 +1,5 @@
 {
- "at": 1797225771,
+ "at": 1797225785,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa --de",
@@ -126,6 +126,11 @@
    "start": 1797225761,
    "slut": 1797225770,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/scenmix.sh",
+   "vad": "render",
+   "koad": 1797225785
   }
  ]
 }
