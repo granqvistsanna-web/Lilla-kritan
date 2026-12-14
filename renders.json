@@ -1,14 +1,6 @@
 {
- "at": 1797271370,
+ "at": 1797271378,
  "jobb": [
-  {
-   "text": "avsnitt/065-varen-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1797244292,
-   "start": 1797244292,
-   "slut": 1797245170,
-   "kod": 0
-  },
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/scener/boken",
    "vad": "kontroll",
@@ -131,7 +123,9 @@
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
    "vad": "förhandsvisning",
    "koad": 1797271368,
-   "start": 1797271368
+   "start": 1797271368,
+   "slut": 1797271377,
+   "kod": 0
   }
  ]
 }
