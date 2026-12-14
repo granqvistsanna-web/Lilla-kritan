@@ -317,6 +317,9 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Hönan (trekvart) | [hona-fyra.md](hona-fyra.md) | 075 |
 | Kycklingen (trekvart) | [kyckling-tre.md](kyckling-tre.md) | 075 |
 | Stallet | [stall.md](stall.md) | 076 |
+| Stationshuset | [stationshus.md](stationshus.md) | 083 |
+| Blomgrupperna | [blomgrupper.md](blomgrupper.md) | 083 |
+| Grästuvorna | [grastuvor.md](grastuvor.md) | 083 |
 | Hundkojan | [hundkoja.md](hundkoja.md) | 076 |
 | Kattluckan | [kattlucka.md](kattlucka.md) | 076 |
 | Ladugården med plats för kattluckan | [ladugard-lucka.md](ladugard-lucka.md) | 076 |

@@ -1,0 +1,13 @@
+# Stationshuset
+
+Ett litet stationshus i omålat trä rakt framifrån: breda ljusbruna brädor (`#D3A066`), mörkare stolpar och bjälke (`#A9743F`), två gula takbrädor (`#F7C53F`), en röd rundad dörr (`#E8765C`) med gul knopp och en rund klocka i gaveln. Platt krita, vit klistermärkeskant. Inget ansikte, ingen text, inga fönster.
+
+**Urklippet:** `cut/stationshus.png` (1742 × 1514), kant 22 px (1,5 % av höjden). **Klockan är tom i bilden:** mitten ligger i 870, 485 och den ljusa skivan har radien 150 px. Prickarna och visarna ritas i kod (`URET` i `avsnitt/083-taget-gar/scener/spar/spar.js`): minutvisaren tar ett steg vartannat slag och timvisaren följer långsamt.
+
+Används i: 083 Tåget går.
+
+**Bild (2026-12-14, Google Flow, 0 krediter, bild 1 = `original/stationshus-v1.jpeg`, bild 2 = `assets/rekvisita/stall/cut/stall.png`):** fyra hus i trä i `original/jamforelse-tra.jpg`. **Valt: hus 3**, `original/stationshus-tra-ljus-1.jpeg` (Sanna 2026-12-14, *"build house 3"*).
+
+```prompt
+Image 1 is the SHAPE reference: keep this little train station house, its proportions, its simple yellow gable roof, round clock and round-topped door, seen straight from the front. Image 2 is the WOOD and STYLE reference: copy how its wooden planks are drawn, and its flat premium wax crayon technique (clean bold colour fill, subtle fine crayon grain, soft crayon strokes, no dark outline). Redraw the house of image 1 as a clearly WOODEN little train station house in natural unpainted wood: the wall and the gable are made of wide warm light honey-brown wooden planks (#D3A066) with soft slightly darker plank lines and a few gentle wood grain strokes, vertical on the wall and horizontal in the gable, with sturdy slightly darker brown wooden corner posts and a wooden beam under the gable (#A9743F). The two sloping roof boards are painted sunny yellow (#F7C53F), and the round-topped door is painted coral red (#E8765C), made of three vertical planks, with a small yellow round knob. In the middle of the gable sits a big, perfectly round, EMPTY clock face: plain even cream white disc with a thick dark brown rim and absolutely nothing inside it, NO clock hands, no centre dot, no numbers, no tick marks (the hands are added later). Few, wide planks, very simple and minimal, cute like a wooden toy, slightly uneven hand-drawn edges. No windows, no sign, no bench, no lamp, no chimney, no horseshoe, no platform, no rails, no train, no animals, no ground, no grass, no sky, no text, no letters, no face, no shading, no 3D, no shine. Centered with space around, the house fills about 70 percent of the frame width, plain pure solid white background, no shadow.
+```

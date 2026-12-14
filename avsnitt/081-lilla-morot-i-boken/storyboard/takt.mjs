@@ -25,7 +25,7 @@ const KAMERA = [
   [27.9, 'rotN', 'glid', 1.9], [30.3, 'rot', 'glid', 1.9], [32.9, 'refr', 'glid', 1.3], [38.1, 'refrN', 'glid', 1.25], [42.95, 'rot', 'glid', 1.3],
   [47.8, 'sol', 'glid', 1.5], [51.4, 'regn', 'glid', 1.1], [54.0, 'blad', 'glid', 1.2], [57.0, 'dag', 'glid', 1.5], [62.4, 'rot', 'glid', 1.6], [67.4, 'refrV', 'glid', 1.2],
   [72.8, 'mor', 'iris'], [76.6, 'morN', 'glid', 4.4], [82.3, 'rotS', 'iris'], [83.2, 'rot', 'glid', 2.7],
-  [86.7, 'dans', 'glid', 1.6], [B(148), 'morV', 'iris'], [B(152.5), 'morH', 'glid', 3.3], [B(160), 'morM', 'glid', 2.4], [B(168), 'dansV', 'klipp'],
+  [86.7, 'dans', 'glid', 1.6], [B(148), 'morV', 'iris'], [B(151.5), 'morH', 'glid', 3.9], [B(160), 'morM', 'glid', 2.4], [B(168), 'dansV', 'klipp'],
   [105.9, 'dra', 'glid', 1.3], [111.9, 'draN', 'glid', 1.4], [116.95, 'visa', 'glid', 1.15], [119.8, 'nara', 'glid', 1.2], [121.9, 'luft', 'glid', 1.35], [124.54, 'mums', 'glid', 1.25],
   [130.6, 'visa', 'glid', 1.4], [135.4, 'tugg', 'glid', 1.2], [137.4, 'mun', 'glid', 1.2], [140.5, 'nara', 'glid', 1.4], [145.74, 'morB', 'iris'], [146.6, 'morB2', 'glid', 3.4], [151.17, 'dansV', 'iris'], [153.6, 'vink', 'glid', 1.6], [157.2, 'ut', 'glid', 2.4], [160.4, 'slut', 'glid', 2.6],
 ];

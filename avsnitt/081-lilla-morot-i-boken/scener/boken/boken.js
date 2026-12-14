@@ -219,7 +219,7 @@ const VAXER = [...V[4], ...V[5]], STORL = [[0.2, 0.36, 0.54, 0.7, 0.8, 0.92, 1.0
 // och när kortet står på kant tar 3D-moroten vid och fylls ut medan den snurrar klart två varv. Den i mitten först, sedan utåt. till3d(b, i) → [vinkeln, hur rund den är 0–1 (0 = platt), storleken]
 const kant = x => Math.PI / 2 + Math.atan2(cam.position.x - x, cam.position.z) - 0.16;   // bytet sker strax innan kortet står på kant sett från kameran, annars försvinner det en bildruta
 const VAXROSA = [150, 152];   // slag: de platta morötterna växer ett steg, sedan ett till
-const till3d = (b, i, KANT) => { const a = Math.abs(i - 2), f = b - BLI3D - 0.6 * a, v = 4 * Math.PI * mjuk(f / 5) + 2 * Math.PI * mjuk((b - BLI3D - 7 - 0.4 * i) / 3), g = 0.5 + 0.14 * VAXROSA.reduce((m, q) => m + skjut((b - q - 0.12 * a) / 0.9), 0) + 0.14 * skjut((b - BLI3D + 1.3 - 0.12 * a) / 0.9); return [v, v < KANT ? 0 : 0.13 + 0.87 * mjuk((v - KANT) / 1.7), g + ([1.18, 1.06, 0.94][a] - 0.92) * mjuk(f / 3)]; };
+const till3d = (b, i, KANT) => { const a = Math.abs(i - 2), f = b - BLI3D - 0.6 * a, v = 4 * Math.PI * mjuk(f / 5) + 2 * Math.PI * mjuk((b - BLI3D - 7 - 0.4 * i) / 3), g = 0.58 + 0.1 * VAXROSA.reduce((m, q) => m + skjut((b - q - 0.12 * a) / 0.9), 0) + 0.14 * skjut((b - BLI3D + 1.3 - 0.12 * a) / 0.9); return [v, v < KANT ? 0 : 0.13 + 0.87 * mjuk((v - KANT) / 1.7), g + ([1.18, 1.06, 0.94][a] - 0.92) * mjuk(f / 3)]; };
 // regnet av 3D-morötter: hänger framför kameran. Några glesa först, sedan ett tätt band som täcker hela bilden på slaget REGNA (där klipper vi till kaninen), sedan glest igen
 const REGNET = new THREE.Group(), DROPPAR = []; REGNET.name = 'morotsregnet'; REGNET.scale.setScalar(0.45);   // nära kameran, så att inget går ner i backen
  scen.add(REGNET); {
