@@ -1,5 +1,5 @@
 {
- "at": 1797240462,
+ "at": 1797241851,
  "jobb": [
   {
    "text": "avsnitt/065-varen-i-boken/scener/boken --de",
@@ -7,14 +7,6 @@
    "koad": 1797231942,
    "start": 1797232152,
    "slut": 1797232550,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1797232193,
-   "start": 1797232388,
-   "slut": 1797232519,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/065-varen-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797240434,
-   "start": 1797240434
+   "start": 1797240434,
+   "slut": 1797241850,
+   "kod": 0
   },
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/scener/boken",
