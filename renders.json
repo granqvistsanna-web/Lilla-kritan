@@ -1,5 +1,5 @@
 {
- "at": 1797373473,
+ "at": 1797373498,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -177,6 +177,11 @@
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797373388
+  },
+  {
+   "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/satt-ihop.sh --en",
+   "vad": "sätter ihop",
+   "koad": 1797373497
   }
  ]
 }
