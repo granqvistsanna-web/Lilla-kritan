@@ -1,5 +1,5 @@
 {
- "at": 1797373471,
+ "at": 1797373473,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -89,7 +89,8 @@
   {
    "text": "avsnitt/066-kaninen-och-vanten-i-boken/scener/boken",
    "vad": "förhandsvisning",
-   "koad": 1797368911
+   "koad": 1797368911,
+   "start": 1797373471
   },
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/scener/boken",
