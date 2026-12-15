@@ -1,5 +1,5 @@
 {
- "at": 1797341446,
+ "at": 1797341453,
  "jobb": [
   {
    "text": "render.mjs",
@@ -84,7 +84,8 @@
   {
    "text": "produktion/youtube/mix/jahreszeiten-mix-de/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797340819
+   "koad": 1797340819,
+   "start": 1797341452
   },
   {
    "text": "render.mjs",
