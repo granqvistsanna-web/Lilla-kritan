@@ -22527,9 +22527,10 @@
   "sec": 9,
   "tags": [],
   "note": "more zoom in at dog",
-  "fixed": false,
+  "fixed": true,
   "at": 1797365792498,
-  "render": "2026-12-15 20:59 (Hela sången, snabb rendering. Bakgrund som 082 Traktorn kör, ett hjul, större hund, molnen högre, ny gul fågel med blinkande öga.)"
+  "render": "2026-12-15 20:59 (Hela sången, snabb rendering. Bakgrund som 082 Traktorn kör, ett hjul, större hund, molnen högre, ny gul fågel med blinkande öga.)",
+  "fixedAt": 1797370873994
  },
  "flvusqpcwdmxp570r2": {
   "ep": "087",
@@ -22537,9 +22538,10 @@
   "sec": 3,
   "tags": [],
   "note": "rmeove sun and clouds",
-  "fixed": false,
+  "fixed": true,
   "at": 1797365807246,
-  "render": "2026-12-15 20:59 (Hela sången, snabb rendering. Bakgrund som 082 Traktorn kör, ett hjul, större hund, molnen högre, ny gul fågel med blinkande öga.)"
+  "render": "2026-12-15 20:59 (Hela sången, snabb rendering. Bakgrund som 082 Traktorn kör, ett hjul, större hund, molnen högre, ny gul fågel med blinkande öga.)",
+  "fixedAt": 1797370873994
  },
  "n9xlcgqdyvmxp58pge": {
   "ep": "087",
@@ -22547,8 +22549,9 @@
   "sec": -1,
   "tags": [],
   "note": "something odd happen to audio, song sounds odd",
-  "fixed": false,
+  "fixed": true,
   "at": 1797365885918,
-  "render": "2026-12-15 20:59 (Hela sången, snabb rendering. Bakgrund som 082 Traktorn kör, ett hjul, större hund, molnen högre, ny gul fågel med blinkande öga.)"
+  "render": "2026-12-15 20:59 (Hela sången, snabb rendering. Bakgrund som 082 Traktorn kör, ett hjul, större hund, molnen högre, ny gul fågel med blinkande öga.)",
+  "fixedAt": 1797370873994
  }
 }
