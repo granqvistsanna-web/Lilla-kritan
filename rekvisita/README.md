@@ -305,6 +305,8 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Zucchinin (ABC) | [zucchini.md](zucchini.md) | Kritans ABC: Z (recept 3) |
 | Ladugården | [ladugard.md](ladugard.md) | 075 |
 | Hötussen | [hotuss.md](hotuss.md) | 075 |
+| Höet i hönshuset | [ho-honshus.md](ho-honshus.md) | 084 |
+| Redskapen i hönshuset | [redskap-honshus.md](redskap-honshus.md) | 084 |
 | Äppelskrutten | [appelskrutt.md](appelskrutt.md) | 075 |
 | Kon (fyra ben, rund) | [ko-fyra.md](ko-fyra.md) | 075 |
 | Grisen (fyra ben, rund) | [gris-fyra.md](gris-fyra.md) | 075 |
