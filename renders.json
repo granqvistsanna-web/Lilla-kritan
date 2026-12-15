@@ -1,5 +1,5 @@
 {
- "at": 1797345478,
+ "at": 1797345481,
  "jobb": [
   {
    "text": "produktion/youtube/mix/jahreszeiten-mix-de/satt-ihop.sh",
@@ -150,7 +150,8 @@
   {
    "text": "miniatyr-render.mjs",
    "vad": "render",
-   "koad": 1797344875
+   "koad": 1797344875,
+   "start": 1797345479
   },
   {
    "text": "avsnitt/077-",
