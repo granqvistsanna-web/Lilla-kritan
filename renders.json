@@ -1,5 +1,5 @@
 {
- "at": 1797375875,
+ "at": 1797375881,
  "jobb": [
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken",
@@ -152,6 +152,11 @@
    "start": 1797375358,
    "slut": 1797375524,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797375881
   }
  ]
 }
