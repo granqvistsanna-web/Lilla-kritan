@@ -1,5 +1,5 @@
 {
- "at": 1797321047,
+ "at": 1797329547,
  "jobb": [
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
@@ -120,6 +120,11 @@
    "start": 1797318910,
    "slut": 1797321045,
    "kod": 1
+  },
+  {
+   "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
+   "vad": "förhandsvisning",
+   "koad": 1797329546
   }
  ]
 }
