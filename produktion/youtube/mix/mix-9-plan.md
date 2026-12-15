@@ -18,12 +18,15 @@ Leoparden är med i fyra böcker, så det ligger alltid något annat emellan. De
 | 5 | Gissa: blomman | klar |
 | 6 | Leoparden hälsar på djuren i boken (076) | slutrendering |
 | 7 | Pussel 1: fåret, hönan, kycklingen | klart, kycklingens ögon rättade |
+| 7b | Gissa: katten (Sanna 15/12: *"add more gissa teckning to make it 50 min"*) | klar |
 | 8 | Traktorn kör (082) | **förhandsvisning 14/12 06:56** (i mixen 15/12), väntar på Sanna |
 | 9 | Gissa: ankan | klar. Inte ankungen: den är gjord för ABC och säger *"Ankungen börjar på A!"* |
 | 10 | Leoparden mjölkar kon i boken (077) | slutrendering |
+| 10b | Gissa: hunden | klar |
 | 11 | Lilla morot (081) | **förhandsvisning 8** (i mixen 15/12), väntar på Sanna |
 | 12 | Gissa: hästen | klar |
 | 13 | Räven och äpplena i boken (069) | slutrendering, **väntar på Sanna** |
+| 13b | Gissa: fåret, långt efter fåret i pussel 1 | klar |
 | 14 | Pussel 2, svårare: fågelskrämman, röda ladan, traktorn | klart |
 | 15 | Tåget går (083) | **slutrendering 14/12 23:16** (i mixen 15/12) |
 | 16 | Gissa: fågeln | klar, utan flagga |
@@ -45,7 +48,7 @@ Utan: 079 (pausad), Gissa från Skogen (bi, groda, mus; Sanna valde bort dem i M
 
 ## Namn (förslag)
 
-- Miniatyren och YouTube: **"Mix på bondgården"** (Sanna 13/12), grön strimma, leoparden i halmhatten som hjälte (`mix-9/thumbnail/`). **Godkänd av Sanna 13/12.** 49 min ur utkast 6 (49:03, med 084), mät om i slutbygget.
+- Miniatyren och YouTube: **"Mix på bondgården"** (Sanna 13/12), grön strimma, leoparden i halmhatten som hjälte (`mix-9/thumbnail/`). **Godkänd av Sanna 13/12.** 50 min ur utkast 7 (50:08, med 084 och tre Gissa till), mät om i slutbygget.
 - Introt: "Bondgården" (mix-9/intro/).
 - YouTube: `Mix på bondgården 🐮 Barnprogram på svenska med djuren, pussel och sång | Lilla Kritan`
 

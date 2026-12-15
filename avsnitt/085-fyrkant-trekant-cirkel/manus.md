@@ -10,7 +10,7 @@ Femte filmen i **Kritans musik**, efter receptet [`format/kritans-musik.md`](../
 | Sången | ✅ **Ny tagning** (Sanna 2026-12-15, *Fyrkant*), `sang.m4a`, 2:33, oförändrad. Ny text: varje form har sin vers och sin egen refräng. 92 slag per minut. Uppmätt i `storyboard/takt.mjs` (förra tagningen: `sang-forra.m4a`, `storyboard/takt-forra.mjs`) |
 | Titeln | ✅ **Fyrkant, trekant, cirkel** (Sanna 2026-12-14). Sångfilen hette *Rita och bygg* |
 | 1 · Stillbilder | Nya tagningen (2026-12-15): 46 bilder, en per sångrad: [`scener/stillbilder.jpg`](scener/stillbilder.jpg). Väntar på Sanna |
-| 2 · Förhandsvisning | – (förhandsvisning 1 och 2 var på förra tagningen) |
+| 2 · Förhandsvisning | Förhandsvisning 3 (2026-12-15, nya låten, 960×540, 30 bilder/s, 2:33): `film/forhandsvisning-085.mp4`, på feedbacksidan. Väntar på Sanna. Förra (förhandsvisning 2): `film/forhandsvisning-085-forra.mp4` |
 | 3 · Slutrendering | – |
 
 ## Omgång 3 (2026-12-15): ny låt och nytt lekrum
@@ -22,6 +22,7 @@ Femte filmen i **Kritans musik**, efter receptet [`format/kritans-musik.md`](../
 | *maybe a smaller house and the smaller mouse on all fours* | Huset är 40 % mindre. Musen är `mus-fyra` (från 078), på fyra ben |
 | *bigger pig smaller house* | Grisen är 0,52 hög (var 0,42). Grisen och huset står närmare varandra |
 | *when door open its darker blue inside* | Insidan bakom dörren är mörkblå |
+| *change pink and purple bg to brown and green* | Mellanspelets botten är ljusbrun, slutrefrängens grön |
 
 Alternativen finns kvar i scenen: `?lek` (turkos vägg), `?lek2` (orange vägg), `?gammal` (förra lekrummet), `?ang` (ängen), `?kulle` (ute med en kulle). Jämförelser i `storyboard/val-*.jpg`.
 
@@ -174,8 +175,8 @@ Sångtid i sekunder, ur `storyboard/takt.mjs` (nya tagningen). Grisen står till
 | 87,9 | | vem kan bo i huset då? | Grisen lutar sig mot dörren. Musen kikar ut i glipan på *huset* (89,2) |
 | 90,3 | | Här bor en gris, här bor en mus | Grisen ler på *gris*. Dörren öppnas på *mus* (92,4) och musen kliver ut |
 | 93,1 | | i vårt lilla fina hus | Helbild på huset med grisen och musen |
-| 96,6 | Mellanspel | 14 slag | Formerna dansar på rosa botten i 8 slag (kritring in och ut), sedan dansar grisen och musen framför huset |
-| 105,8 | **Slutrefrängen** | Fyrkant, trekant, cirkel rund | Formerna kommer en i taget på sitt ord, på lila botten |
+| 96,6 | Mellanspel | 14 slag | Formerna dansar på brun botten i 8 slag (kritring in och ut), sedan dansar grisen och musen framför huset |
+| 105,8 | **Slutrefrängen** | Fyrkant, trekant, cirkel rund | Formerna kommer en i taget på sitt ord, på grön botten |
 | 108,7 | | kom och rita en liten stund … | Huset igen. Väggen, taket och solen skuttar på *fyra*, *tre* och *rund* (111,4–114,6) och på formorden i rad 3 |
 | 121,5 | | Titta, allt som vi har gjort, ett litet hus och en sol så stor | Helbild. Huset skuttar på *hus* (125,1), solen på *sol* (126,5), båda hoppar på *stor* |
 | 129,7 | Hej då | Hej då sol, hej då hus | Solen blinkar, huset skuttar |
