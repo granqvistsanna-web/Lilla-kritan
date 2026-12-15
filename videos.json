@@ -17878,5 +17878,13 @@
   "file": "produktion/youtube/mix/abc-i-p-en/abc-i-p-en.mp4",
   "status": "live",
   "name": "Crayon's ABC I–P"
+ },
+ "082-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/082-en-1215-2203.mp4",
+  "duration": 95.6,
+  "rendered": "2026-12-15 22:03 (English take, picture retimed beat by beat; break goes straight to the dance)",
+  "file": "avsnitt/082-traktorn-kor-i-boken/scener/landet/landet-en.mp4",
+  "status": "granska",
+  "name": "082 Tractor Song (English)"
  }
 }
