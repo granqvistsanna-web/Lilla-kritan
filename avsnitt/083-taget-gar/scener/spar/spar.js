@@ -53,8 +53,9 @@ for (const [a, n] of [[2.3, 6], [5.0, 5], [8.7, 6], [17.2, 5]]) for (let i = 0; 
 // blommorna och tuvorna (Flow 2026-12-14): grupper bakom spåret, låga blomfläckar och gräs längst fram. Inget längst fram där kameran går ner till hjulen
 const BLOM = await Promise.all(['hog-rod', 'lag-gul', 'hog-bla', 'lag-lila', 'hog-rosa', 'lag-blandad', 'flack-vit', 'flack-rosa', 'flack-bla', 'flack-blandad'].map(n => lad(`${RQ}blomgrupper/cut/${n}.png`))), TUVA = await Promise.all(['bred', 'klover', 'hog'].map(n => lad(`${RQ}grastuvor/cut/tuva-${n}.png`)));
 const NARA = [[17.2, 20.3], [22, 24.8], [80.4, 83.2]].map(a => a.map(vag)), VAXER = new Set([VIT, ...BLOM, ...TUVA]);
-for (let i = 0; i < 46; i++) { const m = i % 2 ? BLOM[(i >> 1) % 6] : i % 4 ? TUVA[(i >> 2) % 2] : VIT; LANDET.push([m, m === VIT ? 0.09 : TUVA.includes(m) ? 0.06 : 0.115 + 0.012 * (i % 3), -1.6 + i * 0.47 + 0.12 * Math.sin(i * 5), -0.3 - 0.04 * (i % 2)]); }
-for (let i = 0; i < 33; i++) { const x = -1.3 + i * 0.65 + 0.14 * Math.sin(i * 3.7), m = i % 2 ? TUVA[(i >> 1) % 3] : BLOM[6 + (i >> 1) % 4]; if (!NARA.some(([a, b]) => x > a - 0.5 && x < b + 1.1)) LANDET.push([m, i % 2 ? [0.06, 0.07, 0.085][(i >> 1) % 3] : 0.095, x, 0.44 + 0.03 * (i % 3)]); }
+// färre blommor och bara två sorter, gula bakom spåret och rosa fläckar framför (Sanna 2026-12-15: "too many varied flower assets — reduce, and more the same ones, and less overall")
+for (let i = 1; i < 46; i += 2) { const m = i % 4 === 1 ? BLOM[1] : TUVA[(i >> 2) % 2]; LANDET.push([m, TUVA.includes(m) ? 0.06 : 0.115 + 0.012 * (i % 3), -1.6 + i * 0.47 + 0.12 * Math.sin(i * 5), -0.3 - 0.04 * ((i >> 1) % 2)]); }
+for (let i = 0; i < 33; i++) { const x = -1.3 + i * 0.65 + 0.14 * Math.sin(i * 3.7), m = i % 2 ? TUVA[(i >> 1) % 3] : i % 4 ? null : BLOM[7]; if (m && !NARA.some(([a, b]) => x > a - 0.5 && x < b + 1.1)) LANDET.push([m, i % 2 ? [0.06, 0.07, 0.085][(i >> 1) % 3] : 0.095, x, 0.44 + 0.03 * (i % 3)]); }
 // solrosorna: det nya i sista refrängen ("vad vi ser")
 for (let i = 0; i < 16; i++) LANDET.push([SOLROS, 0.3 + 0.03 * (i % 2), TX + vag(74.65) + 0.75 + i * 0.42, -0.36 - 0.05 * (i % 3)]);
 // stationen ligger på två ställen: där lammet väntar och hemma. Inget annat står på perrongen, träden flyttas bakom den
