@@ -1,5 +1,5 @@
 {
- "at": 1797376284,
+ "at": 1797376286,
  "jobb": [
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken",
@@ -20,7 +20,8 @@
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
    "vad": "förhandsvisning",
-   "koad": 1797369328
+   "koad": 1797369328,
+   "start": 1797376286
   },
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
