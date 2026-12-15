@@ -1,5 +1,5 @@
 {
- "at": 1797345979,
+ "at": 1797345980,
  "jobb": [
   {
    "text": "satt-ihop.sh",
@@ -140,7 +140,8 @@
   {
    "text": "produktion/youtube/mix/seasons-in-the-book-en/seasons-in-the-book-en.mp4",
    "vad": "förhandsvideo",
-   "koad": 1797345503
+   "koad": 1797345503,
+   "start": 1797345979
   },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
