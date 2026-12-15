@@ -1,5 +1,5 @@
 {
- "at": 1797346611,
+ "at": 1797346651,
  "jobb": [
   {
    "text": "produktion/youtube/mix/color-songs-en/intro --en",
@@ -21,14 +21,6 @@
    "text": "produktion/youtube/mix/little-animal-stories-2-en/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797341707
-  },
-  {
-   "text": "satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797342111,
-   "start": 1797342485,
-   "slut": 1797342770,
-   "kod": 1
   },
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
@@ -136,7 +128,9 @@
    "text": "render.mjs",
    "vad": "render",
    "koad": 1797346564,
-   "start": 1797346610
+   "start": 1797346610,
+   "slut": 1797346650,
+   "kod": 0
   }
  ]
 }
