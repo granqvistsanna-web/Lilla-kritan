@@ -70,13 +70,21 @@ const VAXER = new Set([...BLOM, ...TUVA]), SAKER = LANDET.map(([m, h, x, z], i) 
 const MOLNEN = (KULLE ? [] : [[MOLN1, 0.24, -1.2, RUM ? 1.75 : 1.12], [MOLN2, 0.17, 0.0, RUM ? 1.62 : 1.5], [MOLN1, 0.22, 2.75, 1.0], [MOLN1, 0.3, -1.45, 2.8], [MOLN2, 0.2, 1.5, 1.95]]).map(([m, h, x, y], i) => ({ o: del(m, h * m.image.width / m.image.height, h, x, y, -2.28 - 0.004 * i), x }));
 
 // ---- formerna: rena papperskort i kod. Fyrkanten är en kvadrat, trekanten liksidig, cirkeln rund. Samma kort blir vägg, tak och sol ----
-const KRAM = '#FFFDF6', FARG = { fyrkant: ['#2F7FD6', '#4A94E2', '#226BBC'], trekant: ['#EE4B3B', '#F76A58', '#D93A2C'], cirkel: ['#FFC928', '#FFD84F', '#F7B80F'] };
+const STARK = /[?&]stark\b/.test(location.search);   // ?stark: förra omgångens starka färger
+const KRAM = '#FFFDF6', FARG = STARK ? { fyrkant: ['#2F7FD6', '#4A94E2', '#226BBC'], trekant: ['#EE4B3B', '#F76A58', '#D93A2C'], cirkel: ['#FFC928', '#FFD84F', '#F7B80F'] }
+  : { fyrkant: ['#86BCEA', '#9CC9F0', '#74AEE0'], trekant: ['#F39486', '#F7A99C', '#EA8273'], cirkel: ['#FFD666', '#FFE08A', '#F7C94C'] };   // träklossar i ljusa pastelltoner (Sanna 2026-12-15: "more wooden blocks in light pastel shades")
 const HORN = 34, VITT = 1;   // hörnens radie och den vita kanten, px. Ingen vit kant: färgen går ut till kanten som på en målad träkloss (Sanna 2026-12-15: "can the shapes be a bit more like klossar")
 function bana(x, sort, W, H, e) {   // e: hur långt innanför bildens kant
   x.beginPath(); if (sort === 'cirkel') { x.arc(W / 2, H / 2, W / 2 - e, 0, 7); return; }
   if (sort === 'fyrkant') x.rect(e, e, W - 2 * e, H - 2 * e); else { const r = H / 3, k = (r - e) / r, cy = H - r; for (const [a, b] of [[0, H], [W / 2, 0], [W, H]]) x.lineTo(W / 2 + (a - W / 2) * k, cy + (b - cy) * k); } x.closePath(); }
+// träets ådring: långa vågiga ränder och några kvistar, svagt (Sanna 2026-12-15: "a bit more texture to the blocks")
+function adra(q, W, H, a = 0.15) { q.save(); q.globalCompositeOperation = 'source-atop'; let r = 7 + W % 11; const R = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  for (let y = -20; y < H + 20; y += 9 + 14 * R()) { q.beginPath(); const f = 0.004 + 0.004 * R(), A = 3 + 7 * R(), p = 6 * R(); for (let u = 0; u <= W; u += 12) q.lineTo(u, y + A * Math.sin(f * u + p) + 2 * Math.sin(0.03 * u + p));
+    q.lineWidth = 1.5 + 3 * R(); q.strokeStyle = R() < 0.5 ? `rgba(110,70,30,${a * (0.5 + R())})` : `rgba(255,250,235,${a * (0.6 + R())})`; q.stroke(); }
+  for (let k = 0; k < 2; k++) { const cx = W * (0.2 + 0.6 * R()), cy = H * (0.25 + 0.5 * R()); for (let j = 1; j < 4; j++) { q.beginPath(); q.ellipse(cx, cy, 10 * j, 4 * j, 0, 0, 7); q.lineWidth = 2; q.strokeStyle = `rgba(110,70,30,${a * 0.8})`; q.stroke(); } }
+  q.restore(); }
 function formBild(sort, W, H = W) { const c = duk(W, H), x = c.getContext('2d'), rita = (q, r, f) => { bana(q, sort, W, H, HORN); q.lineJoin = 'round'; q.lineWidth = 2 * r; q.strokeStyle = q.fillStyle = f; q.fill(); q.stroke(); };
-  rita(x, HORN - 1, KRAM); const m = duk(W, H), q = m.getContext('2d'); rita(q, HORN - VITT, '#000'); q.globalCompositeOperation = 'source-in'; q.drawImage(krit(W, H, FARG[sort], 0.75), 0, 0); x.drawImage(m, 0, 0); return c; }
+  rita(x, HORN - 1, KRAM); const m = duk(W, H), q = m.getContext('2d'); rita(q, HORN - VITT, '#000'); q.globalCompositeOperation = 'source-in'; q.drawImage(krit(W, H, FARG[sort], 0.75), 0, 0); adra(q, W, H); x.drawImage(m, 0, 0); return c; }
 const MATT = { fyrkant: [800, 800], trekant: [900, 779], cirkel: [700, 700] }, BILD = Object.fromEntries(Object.entries(MATT).map(([n, [W, H]]) => [n, formBild(n, W, H)])), KARTA = Object.fromEntries(Object.entries(BILD).map(([n, c]) => [n, tex(c)]));
 const formen = (sort, b, G = scen) => { const [W, H] = MATT[sort], m = del(KARTA[sort], b, b * H / W, 0, 0, 0, G); m.name = sort; m.b = b; m.h = b * H / W; return m; };   // platt kort: ytan kritan ritar på
 // Klossarna (Sanna 2026-12-15: "more 3d overall"): samma bild på framsidan, men formen har tjocklek, sidor i en mörkare ton och en riktig skugga.
@@ -92,7 +100,7 @@ function kontur(sort, b) { const [W, H] = MATT[sort], q = b / W, h = b * H / W, 
   const ri = H / 3, k = (ri - 1) / ri, cy = H - ri; return rundad([[0, H], [W, H], [W / 2, 0]].map(([u, v]) => V2((W / 2 + (u - W / 2) * k - W / 2) * q, (H / 2 - (cy + (v - cy) * k)) * q)), r); }
 function klossgeo(S, b, h, tj = TJ, fas = FAS) { const g = new THREE.ExtrudeGeometry(S, { depth: tj - 2 * fas, bevelEnabled: true, bevelThickness: fas, bevelSize: fas, bevelOffset: -fas, bevelSegments: 4, curveSegments: 28 }); g.translate(0, 0, fas - tj);
   const p = g.attributes.position, uv = g.attributes.uv, { start, count } = g.groups[0]; for (let i = start; i < start + count; i++) uv.setXY(i, p.getX(i) / b + 0.5, p.getY(i) / h + 0.5); return g; }   // fram- och baksidan får bilden, sidorna sin krita
-const sidan = n => { const t = tex(krit(256, 256, SIDOR[n], 0.8)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 4); return new THREE.MeshLambertMaterial({ map: t }); };
+const sidan = n => { const c = krit(256, 256, SIDOR[n], 0.8); adra(c.getContext('2d'), 256, 256, 0.14); const t = tex(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 4); return new THREE.MeshLambertMaterial({ map: t }); };
 function klossen(geo, map, sort, G = scen) { const m = new THREE.Mesh(geo, [new THREE.MeshLambertMaterial({ map, emissive: new THREE.Color('#fff'), emissiveMap: map, emissiveIntensity: 0.1 }), sidan(sort)]); m.castShadow = true; G.add(m); return m; }
 const kloss = (sort, b, G = scen) => { const [W, H] = MATT[sort], h = b * H / W, m = klossen(klossgeo(kontur(sort, b), b, h), KARTA[sort], sort, G); m.name = sort; m.b = b; m.h = h; return m; };
 const tjock = (s, t0) => 0.05 + 0.95 * studs((s - t0) / 0.5);   // kortet blir en kloss när det är fyllt: tjockleken växer fram
@@ -176,11 +184,14 @@ function ritaTitel(s) { TITLAR.forEach((T, j) => { T.G.visible = s < 7.5; if (T.
 // ---- mellanspelet: formerna dansar på turkos botten i 8 slag, fyra slag efter *mus* så att musens hej hinner synas ----
 const PAUS = SLAG.indexOf(96.57), BYTE = SLAG[PAUS] + 1, DGY = 5, DANSG = new THREE.Group(); DANSG.position.y = DGY; scen.add(DANSG);
 // Botten är en ateljé i en färg: golv som rundar av upp i en vägg, så att klossarna står på något och kastar skugga (Sanna 2026-12-15: "more 3d overall")
-const BOTTEN = [['#B98A5E', '#C79A6E', '#A97A50'], ['#62BA68', '#78C97C', '#51A758'], ['#F5962F', '#FAAB52', '#E98318'], ['#17B7A6', '#31C7B7', '#0CA291']]   // orange under fyrkantens refräng, turkos under trekantens (Sanna 2026-12-15: "colored bg and just shape")
-   // brun i mellanspelet, grön i slutrefrängen (Sanna 2026-12-15: "change pink and purple bg to brown and green")
+const BOTTEN = [['#FFFFFF', '#F6F6F6', '#ECECEC']]   // en botten i vit krita; färgen sätts i materialet och går i formens egen ton (Sanna 2026-12-15: "always have tonal backgrounds for the klossar")
  .map(f => { const g = new THREE.PlaneGeometry(8, 7.2, 1, 96), p = g.attributes.position, R = 0.5, Z0 = -0.45, L0 = 2.9, B = R * PI / 2;   // längs kortet: golvet (L0), bågen (B), väggen
     for (let i = 0; i < p.count; i++) { const l = 3.6 + p.getY(i), a = (l - L0) / R; if (l < L0) p.setXYZ(i, p.getX(i), 0, Z0 + L0 - l); else if (l < L0 + B) p.setXYZ(i, p.getX(i), R - R * Math.cos(a), Z0 - R * Math.sin(a)); else p.setXYZ(i, p.getX(i), R + l - L0 - B, Z0 - R); }
     g.computeVertexNormals(); const b = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tex(krit(2400, 2160, f, 0.6)) })); b.receiveShadow = true; DANSG.add(b); return b; });
+const TON = (STARK ? ['#BCD8F4', '#F8C7BE', '#FBE39A'] : ['#AFD3F3', '#F8C3B8', '#FCE29A']).map(c => new THREE.Color(c)), TONB = BOTTEN[0].material;
+// vems ton: den som senast skuttade på sitt ord; i fri dans byts tonen varannan takt. Mjuk övergång 0,35 s
+const TONER = [[0, 0], ...[0, 2, 4, 6].map((k, j) => [SLAG[PAUS + k], j % 3]), [105.3, 0], [106.44, 1], [107.58, 2], [116.3, 0], [117.24, 1], [117.94, 2], ...[3, 5].map((k, j) => [SLAG[SLAG.findIndex(a => a > 118.1) + k - 1], j])];
+function ton(s, o) { if (o) return TONB.color.copy(TON[o.i]); const i = TONER.findLastIndex(([t]) => t <= s), [t, a] = TONER[Math.max(0, i)], b = i > 0 ? TONER[i - 1][1] : a; TONB.color.copy(TON[b]).lerp(TON[a], mjuk((s - t) / 0.35)); }
 const DF = [['fyrkant', 0.36, -0.46], ['trekant', 0.43, 0], ['cirkel', 0.38, 0.46]].map(([n, b, x], i) => { const m = kloss(n, b, DANSG); m.geometry.translate(0, m.h / 2, 0); return { m, n, x, i }; });
 const min = (m, n, s, glad) => byt(m, MIN[n][+(glad || (s + 1.3 * n.length) % 3.9 < 0.13)]);   // blinkar ibland, blundar glatt i skutten
 // I slutrefrängens två första rader kommer formerna en i taget på sitt ord och dansar sedan, på grön botten (Sanna 2026-12-14: "have a shaped on one colored bg scene too")
@@ -189,16 +200,16 @@ const min = (m, n, s, glad) => byt(m, MIN[n][+(glad || (s + 1.3 * n.length) % 3.
 const SOLO = [{ i: 0, fran: 19.9, till: 29.3, bg: 2, hopp: SKUTT.fyrkant.slice(0, 4), tal: [23.94, 24.59, 25.26, 25.91], slut: 28.4 }, { i: 1, fran: 45.9, till: 55.2, bg: 3, hopp: SKUTT.trekant.slice(0, 4), tal: [ORD.ettTvaTre[0], ORD.ettTvaTre[1], ORD.ettTvaTre[2] + 0.06], slut: 54.3 }], SOLOS = 1.25, MARKE_D = 128;
 const soloNu = s => SOLO.find(o => inom(s, o.fran, o.till));
 const HORNEN = { fyrkant: [[-0.5, 1], [0.5, 1], [0.5, 0], [-0.5, 0]], trekant: [[-0.5, 0], [0, 1], [0.5, 0]] }, MITTEN = { fyrkant: 0.5, trekant: 1 / 3 };   // hörnen i ritordning, andel av bredd/höjd
-function soloForm(s, o) { BOTTEN.forEach((b, i) => { b.visible = i === o.bg; }); for (const { m, n, i } of DF) { m.visible = i === o.i; if (!m.visible) continue;
+function soloForm(s, o) { ton(s, o); for (const { m, n, i } of DF) { m.visible = i === o.i; if (!m.visible) continue;
   const hopp = Math.max(...o.hopp.map(a => skutt1(s, a, 0.5))), land = Math.max(...o.hopp.map(a => Math.max(0, damp(s - a - 0.5, 2, 7)))), S = vikt(slag(s));
   m.position.set(0.015 * S, 0.06 * hopp, 0); m.rotation.set(0, 0.13 * Math.sin(PI * (slag(s) - slag(o.fran)) / 8), -0.035 * S * (1 - hopp)); m.scale.set(SOLOS * (1 + 0.05 * land), SOLOS * (1 - 0.06 * land + 0.03 * hopp), SOLOS); min(m, n, s, hopp > 0.35); } }
 // siffrorna sitter utanför hörnen, så att hela formen syns (Sanna 2026-12-15: "number stickers should be outside corners")
 function soloSiffror(s) { const o = soloNu(s); if (!o || !DANSG.visible) return ''; const { m, n } = DF[o.i], [mx, my] = KR.skarm(m.localToWorld(new THREE.Vector3(0, MITTEN[n] * m.h, 0))); let h = '';
   o.tal.forEach((t0, i) => { if (s < t0 - 0.3 || s > o.slut) return; const [u, v] = HORNEN[n][i], [hx, hy] = KR.skarm(m.localToWorld(new THREE.Vector3(u * m.b, v * m.h, 0))), l = Math.hypot(hx - mx, hy - my), k = 1 + (MARKE_D / 2 + 4) / l;
     h += klistermarke(s, { x: mx + (hx - mx) * k, y: my + (hy - my) * k, d: MARKE_D, t0, t1: o.slut, siffra: String(i + 1), tilt: [-5, 4, -3, 5][i], ritFran: -0.1, gnistor: false }); }); return h; }
-function dansForm(s) { const o = soloNu(s); if (o) return soloForm(s, o); const x = slag(s), R3 = s > 105, W = ORD.slut1, n = x - PAUS, dk = R3 ? mjuk((s - W[3] - 0.45) / 0.7) : 1; BOTTEN.forEach((b, i) => { b.visible = i === +R3; });
-  for (const { m, n: namn, x: x0, i } of DF) { m.visible = true; const tur = !R3 && n < 4, fas = tur ? i / 3 : 0, u = (n - fas + 30) % 1, h = Math.sin(PI * u) ** 1.2 * (tur ? 0.07 : 0.1) * dk, land = Math.max(0, Math.cos(2 * PI * u)) ** 4 * dk, S = vikt(x - fas) * dk;
-    const e = R3 ? Math.max(0.01, studs((s - W[i] + 0.06) / 0.38)) : 1, hopp = R3 ? Math.max(skutt1(s, W[i], 0.5), i === 2 ? skutt1(s, W[3], 0.5) : 0) : 0;   // slutrefrängen: en i taget på sitt ord
+function dansForm(s) { const o = soloNu(s); if (o) return soloForm(s, o); const x = slag(s), R3 = s > 105, W = ORD.slut1, n = x - PAUS, dk = R3 ? mjuk((s - W[3] - 0.45) / 0.7) : 1; ton(s);
+  for (const { m, n: namn, x: x0, i } of DF) { m.visible = true; const tur = !R3 && n < 4 || inom(s, 118.9, 121.3), fas = tur ? i / 3 : 0, u = (n - fas + 30) % 1, h = Math.sin(PI * u) ** 1.2 * (tur ? 0.07 : 0.1) * dk, land = Math.max(0, Math.cos(2 * PI * u)) ** 4 * dk, S = vikt(x - fas) * dk;
+    const e = R3 ? Math.max(0.01, studs((s - W[i] + 0.06) / 0.38)) : 1, W2 = [116.64, 117.3, 118.0, 118.5], hopp = R3 ? Math.max(skutt1(s, W[i], 0.5), i === 2 ? skutt1(s, W[3], 0.5) : 0, skutt1(s, W2[i], 0.5), i === 2 ? skutt1(s, W2[3], 0.5) : 0) : 0;   // slutrefrängen: en i taget på sitt ord
     m.position.set(x0 + 0.02 * S, h + 0.08 * hopp, 0); m.rotation.set(0, 0.1 * Math.sin(PI * (x / 4 - i / 3)), -0.1 * S); m.scale.set(e * (1 + 0.02 * land), e * (1 - 0.03 * land), e); min(m, namn, s, hopp > 0.35 || !tur && h > 0.06); } }
 
 // ---- grisen och musen: två v2-riggar, var sitt kort. Grisen sist, så att skärpan följer grisen ----
@@ -269,8 +280,8 @@ const KAM = kamera(cam, VY, { fovGlid: true, blur: n => /glipa|grisN|knack/.test
 const KAMERA = [[0, 'himmel'], [4.4, 'start', 3.3, { v: 5, in: 0.95 }], [9.7, 'rita1', 1.3, { v: 10, in: 0.9 }], [20.6, 'solo', 'iris', { v: 12, in: 0.9 }], [28.55, 'hel', 'iris', { till: 'dorren' }],
   [35.4, 'rita2', 1.3, { v: -9, in: 0.985 }], [43.9, 'topp', 1.9, { v: 4, in: 0.96 }], [46.45, 'solo2', 'iris', { v: -12, in: 0.9 }], [54.55, 'refr2', 'iris', { v: 6, in: 0.95 }],
   [57.6, 'rita3', 1.8, { v: -10, in: 0.97 }], [71.4, 'rulla', 1.6, { v: 8, x: 0.45, in: 1 }], [82.3, 'sol', 1.6], [84.6, 'knack', 1.1, { till: 'glipa' }], [92.9, 'hus', 1.5, { v: 5 }],
-  [SLAG[PAUS], 'former', 'iris', { v: 12, in: 0.92 }], [SLAG[PAUS + 8], 'par', 'iris', { till: 'hel' }], [105.5, 'former2', 'iris', { v: -12, in: 0.92 }], [110.6, 'hel', 'iris', { v: 9, in: 0.93 }],
-  [121.2, 'allt', 2.2, { v: -9, in: 0.95 }], [131.85, 'tva', 1.1, { v: 8, in: 0.95 }], [140.4, 'hel', 1.8, { v: 9, in: 0.95 }], [147.9, 'grisN', 2.2]];
+  [SLAG[PAUS], 'former', 'iris', { v: 12, in: 0.92 }], [SLAG[PAUS + 8], 'par', 'iris', { till: 'hel' }], [105.5, 'former2', 'iris', { v: -12, in: 0.92 }], [110.6, 'hel', 'iris', { v: 9, in: 0.93 }], [116.3, 'former2', 'iris', { v: 12, in: 0.9 }],
+  [121.2, 'allt', 'iris', { v: -9, in: 0.95 }], [131.85, 'tva', 1.1, { v: 8, in: 0.95 }], [140.4, 'hel', 1.8, { v: 9, in: 0.95 }], [147.9, 'grisN', 2.2]];
 for (const [t, n, d, r] of KAMERA) { if (typeof d === 'number') KAM.glid(narmast(t + d) - d + FORE, d, n); else { KAM.vy(t + FORE, n); if (d === 'iris') Object.assign(KAM.VYER.at(-1), { in: 'iris', len: true }); }
   if (r) { const h = KAM.VYER.at(-1), [v, a, hj, tx, ty] = h.fran, k = r.in ?? 0.965; h.till = r.till ? lage(...VY[r.till]().slice(0, 2), KAM.platser[h.mot]) : [v + (r.v ?? 1.2), a * k, ty + (r.y ?? 0) + (hj - ty) * k, tx + (r.x ?? 0), ty + (r.y ?? 0)]; } }
 KAM.irisVid(150.8 + FORE, v3(GX, SIDA + 0.22, GZ), 440, { iris: [0, 1.0, 1.5, 2.5], len: true });
