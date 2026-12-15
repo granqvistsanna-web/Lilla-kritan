@@ -1,5 +1,5 @@
 {
- "at": 1797348041,
+ "at": 1797348991,
  "jobb": [
   {
    "text": "produktion/youtube/mix/little-animal-stories-2-en/satt-ihop.sh",
@@ -31,14 +31,6 @@
    "koad": 1797344035,
    "start": 1797345661,
    "slut": 1797345978,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/077-",
-   "vad": "render",
-   "koad": 1797345324,
-   "start": 1797345580,
-   "slut": 1797345659,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/066-kaninen-och-vanten-i-boken/scener/boken --de",
    "vad": "förhandsvisning",
    "koad": 1797347373,
-   "start": 1797347735
+   "start": 1797347735,
+   "slut": 1797348991,
+   "kod": 137
   },
   {
    "text": "render.mjs",
@@ -136,7 +130,8 @@
   {
    "text": "render.mjs",
    "vad": "förhandsvisning",
-   "koad": 1797348040
+   "koad": 1797348040,
+   "start": 1797348991
   }
  ]
 }
