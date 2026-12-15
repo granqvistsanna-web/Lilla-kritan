@@ -1,5 +1,5 @@
 {
- "at": 1797363161,
+ "at": 1797363177,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -120,6 +120,11 @@
    "start": 1797363151,
    "slut": 1797363160,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
+   "vad": "förhandsvisning",
+   "koad": 1797363176
   }
  ]
 }
