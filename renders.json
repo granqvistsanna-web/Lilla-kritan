@@ -1,5 +1,5 @@
 {
- "at": 1797376090,
+ "at": 1797376096,
  "jobb": [
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken",
@@ -15,14 +15,6 @@
    "koad": 1797368911,
    "start": 1797373471,
    "slut": 1797375352,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/069-raven-och-applena-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797368960,
-   "start": 1797370062,
-   "slut": 1797371039,
    "kod": 0
   },
   {
@@ -87,7 +79,9 @@
    "text": "avsnitt/087-flygplanet/scener",
    "vad": "kort bit",
    "koad": 1797370145,
-   "start": 1797375678
+   "start": 1797375678,
+   "slut": 1797376095,
+   "kod": 0
   },
   {
    "text": "avsnitt/020-grisen-badar/scener/badet",
