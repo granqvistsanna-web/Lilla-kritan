@@ -17572,5 +17572,252 @@
    ]
   ],
   "manusAt": "2026-12-15 15:17"
+ },
+ "069-de": {
+  "name": "069 Räven och äpplena i boken (tyska)",
+  "status": "plan",
+  "manus": [
+   [
+    "01-titta-en-bok",
+    "Titta! En bok.",
+    "[warm] Schau mal! Ein Buch!"
+   ],
+   [
+    "02-host-i-boken",
+    "Oj! Det är höst i boken!",
+    "[happy] Oh! Im Buch ist Herbst!"
+   ],
+   [
+    "03-appeltrad",
+    "Titta, äppelträd! Så många äpplen!",
+    "[warm] Da sind Apfelbäume! So viele Äpfel!"
+   ],
+   [
+    "04-hej-raven",
+    "Hej, räven! Hej, hej!",
+    "[happy] Hallo, kleiner Fuchs!"
+   ],
+   [
+    "05-plocka-applen",
+    "Vill du plocka äpplen, räven?",
+    "[curious] Willst du Äpfel pflücken, kleiner Fuchs?"
+   ],
+   [
+    "06-applena-ar-mogna",
+    "Ja, nu är äpplena mogna.",
+    "[warm] Ja! Die Äpfel sind reif."
+   ],
+   [
+    "07-var-ska-applena-ligga",
+    "Men var ska äpplena ligga?",
+    "[curious] Hm… aber wo kommen die Äpfel hin?"
+   ],
+   [
+    "08-kritan-ritar-runt",
+    "Titta, kritan ritar något runt.",
+    "[warm] Schau mal, der Malstift malt was Rundes!"
+   ],
+   [
+    "09-ett-hjul",
+    "Ett hjul … Vad blir det nu?",
+    "[curious] Ein Rad. Hm… was wird das wohl?"
+   ],
+   [
+    "10-en-skottkarra",
+    "En skottkärra! Varsågod, räven.",
+    "[happy] Eine Schubkarre! Bitte schön, kleiner Fuchs."
+   ],
+   [
+    "11-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Danke, lieber Malstift!"
+   ],
+   [
+    "12-raven-skakar",
+    "Räven skakar på trädet.",
+    "[cheerful] Und jetzt den Baum schütteln!"
+   ],
+   [
+    "13-ett-apple",
+    "Ett äpple.",
+    "[warm] Ein Apfel."
+   ],
+   [
+    "14-tva-applen",
+    "Två äpplen.",
+    "[warm] Zwei Äpfel."
+   ],
+   [
+    "15-tre-applen",
+    "Tre äpplen!",
+    "[happy] Drei Äpfel!"
+   ],
+   [
+    "16-apple-pa-huvudet",
+    "Oj! Ett äpple på huvudet!",
+    "[surprised] Huch! Ein Apfel auf dem Kopf!"
+   ],
+   [
+    "17-applet-rullar-ivag",
+    "Ha ha! Och nu rullar äpplet iväg.",
+    "[chuckles] Haha! Und jetzt rollt er weg!"
+   ],
+   [
+    "18-ska-du-hamta",
+    "Räven, ska du hämta äpplet?",
+    "[curious] Na, kleiner Fuchs, holst du den Apfel?"
+   ],
+   [
+    "19-ta-med-skottkarran",
+    "Bra idé! Ta med dig skottkärran.",
+    "[cheerful] Gute Idee! Nimm die Schubkarre mit!"
+   ],
+   [
+    "20-hjulet-snurrar",
+    "Hjulet snurrar, runt, runt, runt.",
+    "[playful] Das Rad dreht sich und dreht sich!"
+   ],
+   [
+    "21-ser-du-applet",
+    "Var är äpplet nu? Ser du det?",
+    "[curious] Wo ist der Apfel jetzt? Siehst du ihn?"
+   ],
+   [
+    "22-vid-lovhogen",
+    "Där! Äpplet ligger vid lövhögen.",
+    "[happy] Da ist er! Beim Blätterhaufen."
+   ],
+   [
+    "23-lovhogen-snarkar",
+    "Men … lövhögen snarkar!",
+    "[surprised] Hör mal… der Blätterhaufen schnarcht!"
+   ],
+   [
+    "24-vem-snarkar",
+    "Vem är det som snarkar?",
+    "[curious] Wer schnarcht denn da?"
+   ],
+   [
+    "25-en-igelkott",
+    "En igelkott! Hej, igelkotten!",
+    "[happy] Ein Igel! Hallo, kleiner Igel!"
+   ],
+   [
+    "26-smakar-pa-applet",
+    "Igelkotten smakar på äpplet. Mums!",
+    "[chuckles] Der Igel knabbert am Apfel. Mjam!"
+   ],
+   [
+    "27-sova-hela-vintern",
+    "Nu gäspar den. Igelkotten ska sova hela vintern.",
+    "[warm] Oh, er gähnt! Igel schlafen den ganzen Winter."
+   ],
+   [
+    "28-loven-blaser-bort",
+    "Oj då! Alla löven blåste bort.",
+    "[surprised] Oje! Alle Blätter sind weggeflogen!"
+   ],
+   [
+    "29-inga-lov-att-sova-i",
+    "Hm … nu har igelkotten inga löv att sova i.",
+    "[curious] Hm… jetzt hat der Igel kein Blätterbett mehr."
+   ],
+   [
+    "30-kritan-ritar-langt",
+    "Kritan ritar något långt. Vad blir det?",
+    "[curious] Der Malstift malt was Langes. Was wird das wohl?"
+   ],
+   [
+    "31-en-kratta",
+    "En kratta! Varsågod, räven.",
+    "[happy] Ein Rechen! Bitte schön, kleiner Fuchs."
+   ],
+   [
+    "32-tack-for-krattan",
+    "Tack för krattan, kritan!",
+    "[happy] Danke, lieber Malstift!"
+   ],
+   [
+    "33-kratta-lov-1",
+    "Kratta, kratta … löv!",
+    "[playful] Raschel, raschel… Blätter!"
+   ],
+   [
+    "34-en-liten-lovhog",
+    "En liten lövhög.",
+    "[warm] Ein kleiner Haufen."
+   ],
+   [
+    "35-kratta-lov-2",
+    "Kratta, kratta … löv!",
+    "[playful] Raschel, raschel… Blätter!"
+   ],
+   [
+    "36-en-mellanstor-lovhog",
+    "En mellanstor lövhög.",
+    "[warm] Ein größerer Haufen."
+   ],
+   [
+    "37-kratta-lov-3",
+    "Kratta, kratta … löv!",
+    "[playful] Raschel, raschel… Blätter!"
+   ],
+   [
+    "38-en-stor-lovhog",
+    "En stor lövhög!",
+    "[happy] Ein ganz großer Haufen!"
+   ],
+   [
+    "39-kryper-in",
+    "Nu kryper igelkotten in i löven.",
+    "[warm] Schön reinkuscheln, kleiner Igel."
+   ],
+   [
+    "40-raven-baddar-om",
+    "Räven bäddar om den. Ett löv … två löv … tre löv.",
+    "[warm] Ein Blatt… zwei Blätter… drei Blätter. So!"
+   ],
+   [
+    "41-god-natt",
+    "God natt, igelkotten.",
+    "[warm] Gute Nacht, kleiner Igel."
+   ],
+   [
+    "42-ater-tyst",
+    "Räven äter ett äpple. Tyst, tyst.",
+    "[warm] Mampf, mampf. Psst, ganz leise."
+   ],
+   [
+    "43-hej-da-appeltraden",
+    "Hej då, äppelträden!",
+    "[warm] Tschüss, ihr Apfelbäume!"
+   ],
+   [
+    "44-hej-da-skottkarran",
+    "Hej då, skottkärran! Hej då, krattan!",
+    "[playful] Tschüss, Schubkarre! Tschüss, Rechen!"
+   ],
+   [
+    "45-sov-gott",
+    "Hej då, igelkotten. Sov gott.",
+    "[warm] Tschüss, kleiner Igel. Schlaf schön."
+   ],
+   [
+    "46-hej-da-raven",
+    "Hej då, räven!",
+    "[warm] Tschüss, kleiner Fuchs!"
+   ],
+   [
+    "47-vi-ses-snart",
+    "Hej då! Vi ses snart! [giggles]",
+    "[warm] Tschüss! Bis bald!"
+   ],
+   [
+    "48-fin-dag",
+    "Vilken fin dag! Men nu är det dags att säga hej då.",
+    "[warm] War das ein schöner Herbsttag! Jetzt sagen wir Tschüss."
+   ]
+  ],
+  "manusAt": "2026-12-15 15:18"
  }
 }
