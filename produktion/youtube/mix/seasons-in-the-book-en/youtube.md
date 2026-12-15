@@ -1,5 +1,5 @@
 # Learn the Seasons in the Book (engelska mixen) – text till YouTube
-Byggd 15 dec 2026. Uppladdning: se `produktion/youtube/kanal-en/publicera-en.md`.
+Byggd 15 dec 2026. Uppladdad och publicerad offentligt 15 dec 2026: https://youtu.be/nVvQ1SD1Bck
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `seasons-in-the-book-en.mp4` (49:54, 1920×1080, byggd med `satt-ihop.sh` ur de tio färdiga engelska bokfilmerna 065, 068, 062, 067, 063, 069, 064, 066, 072, 073). Miniatyr: `thumbnail/miniatyr-bok-en.png` (Kritans bok, "Learn the Seasons", "50 min").
 
@@ -7,11 +7,11 @@ Ett bok-intro (065:s), de andras intron och outron är bortklippta, ett prenumer
 
 **CC BY-krediterna** kommer ur delarnas egna `en/youtube.md`: *Cotton Thud* (062 och 069, 067) och *Happy chirp* (064, 066, 072). 065, 068 och 073 har inga.
 
-**Inställningar:** Yes, it's made for kids. English (US). Offentlig direkt. Spellistor: All episodes, Little Animal Stories (inte Kids songs).
+**Inställningar:** Yes, it's made for kids. English (US). Offentlig direkt. Spellistor: All episodes, Little Animal Stories, Seasons in the Book (inte Kids songs). Videolänk: https://youtu.be/nVvQ1SD1Bck
 
 ## Titel
 ```
-Learn the Seasons in the Book 📖🌷☀️🍂❄️ Spring, Summer, Fall & Winter Stories for Toddlers | Tiny Crayon TV
+Learn the Seasons in the Book 📖 Spring, Summer, Fall & Winter for Toddlers | Tiny Crayon TV
 ```
 
 ## Beskrivning
