@@ -1,0 +1,198 @@
+# Avsnitt 085 – Fyrkant, trekant, cirkel (Kritans musik)
+
+Femte filmen i **Kritans musik**, efter receptet [`format/kritans-musik.md`](../../format/kritans-musik.md), sorten **saken växer**. Sannas idé 2026-12-14: *"one song about learning shapes"*. Kritan ritar en fyrkant, en trekant och en cirkel. De blir ett hus och en sol, och i huset bor en mus.
+
+## Status
+
+| Grind | Status |
+|---|---|
+| 0 · Sångtext och plan | ✅ Sanna 2026-12-14 (*"Ja, bygg"*). Förslag 2, med äkta rim på varje radpar och inget *så* sist på raden |
+| Sången | ✅ **Ny tagning** (Sanna 2026-12-15, *Fyrkant*), `sang.m4a`, 2:33, oförändrad. Ny text: varje form har sin vers och sin egen refräng. 92 slag per minut. Uppmätt i `storyboard/takt.mjs` (förra tagningen: `sang-forra.m4a`, `storyboard/takt-forra.mjs`) |
+| Titeln | ✅ **Fyrkant, trekant, cirkel** (Sanna 2026-12-14). Sångfilen hette *Rita och bygg* |
+| 1 · Stillbilder | Nya tagningen (2026-12-15): 46 bilder, en per sångrad: [`scener/stillbilder.jpg`](scener/stillbilder.jpg). Väntar på Sanna |
+| 2 · Förhandsvisning | – (förhandsvisning 1 och 2 var på förra tagningen) |
+| 3 · Slutrendering | – |
+
+## Omgång 3 (2026-12-15): ny låt och nytt lekrum
+
+| Sannas önskan | Ändrat |
+|---|---|
+| *ny låt för 085* | Den nya tagningen *Fyrkant* (2:33). Hela scenen är omtajmad efter den |
+| *try white floor and light yellow wall*, *a bit more muted* | Lekrummet: dämpad ljusgul randig vägg (`#F3E2AE`), vitt golv, ingen matta (*"no purple more simple"*) |
+| *maybe a smaller house and the smaller mouse on all fours* | Huset är 40 % mindre. Musen är `mus-fyra` (från 078), på fyra ben |
+| *bigger pig smaller house* | Grisen är 0,52 hög (var 0,42). Grisen och huset står närmare varandra |
+| *when door open its darker blue inside* | Insidan bakom dörren är mörkblå |
+
+Alternativen finns kvar i scenen: `?lek` (turkos vägg), `?lek2` (orange vägg), `?gammal` (förra lekrummet), `?ang` (ängen), `?kulle` (ute med en kulle). Jämförelser i `storyboard/val-*.jpg`.
+
+## Omgång 2 (2026-12-14)
+
+| Sannas feedback på förhandsvisning 1 | Ändrat |
+|---|---|
+| 0:10 *bigger pig* | Grisen är 0,42 hög i stället för 0,34, och kameran går närmare i introt |
+| 0:41 *raise pig arms* | Armarna sitter högre upp och pekar uppåt, och händerna når trekantens underkant. Armarna är också högre på *trekant* och i hoppet |
+| 1:15 *less assets and flowers* | I lekrummet finns inga blommor, träd eller kullar. På ängen (`?ang`) är två blomgrupper kvar |
+| 1:36 *match size of animals* | Musen är nästan lika hög som grisen (0,40, för öronen gör den bredare). Dörren är större, så att musen går igenom |
+| 1:36 *have a shaped on one colored bg scene too* | Refräng 3, rad 1: formerna kommer en i taget på sitt ord, på lila botten. Dansen i mellanspelet är på rosa |
+| 1:58 *lets try a more simple scene like playroom* | Hela filmen är i ett enkelt lekrum: randig mintgrön vägg, trägolv, lila matta. Det är byggt som ett dockskåp med himlen ovanför, så titeln är kvar i himlen. *(väntar på Sannas ja)* |
+
+Egna förbättringar: grisen ser glad ut i stället för sömnig vid 0:19, cirkeln rullar bakom grisen i stället för igenom, och slutringen får plats med hela ansiktet. Ängen finns kvar: `--fraga ang`, stillbilder i `scener/stillbilder-angen.jpg`.
+
+## Kort
+
+| | |
+|---|---|
+| **Sort** | saken växer (kopiera 081) |
+| **Figur** | grisen ([`grisen-greta`](../../karaktarer/grisen-greta.md), v2-rigg finns) |
+| **Vän** | musen ([`musen-mille`](../../karaktarer/musen-mille.md)), bor i huset och syns först i bryggan |
+| **Saken** | tre former: **blå fyrkant** `#2F7FD6`, **röd trekant** `#EE4B3B`, **gul cirkel** `#FFC928`. Samma färg hela filmen |
+| **Plats** | lekrummet, en enda plats (omgång 2; ängen med `?ang`) |
+| **Refrängens krok** | *Fyrkant, trekant, cirkel rund* |
+| **Det som förändras** | refräng 1 bara väggen, refräng 2 väggen och taket, refräng 3 hela huset med solen över |
+| **Mellanspelet** | 20 slag (13 s): de tre formerna dansar på ren botten i 8 slag efter musens fyra slags hej, sedan grisen och musen utanför huset i 8 |
+| **Stora ögonblicket** | dörren öppnas på *mus* |
+| **Intro** | titeln **Fyrkant, trekant, cirkel** i himlen. Kritan flyger förbi och leder kameran ner till grisen |
+| **Titelns färg** | röd `#EE4B3B`, som trekanten |
+| **Nytt att göra** | 1. de tre formerna som papperskort. 2. huset av dem, med en dörr som öppnas. Båda kan ritas i kod, utan Flow-bilder |
+
+## Former som går att känna igen
+
+- **Rena former.** Fyrkanten är en kvadrat, trekanten har tre lika långa sidor, cirkeln är fylld och rund. De snedställs aldrig när de visas första gången.
+- **Formen är kvar i saken.** Väggen är exakt fyrkanten, taket exakt trekanten, solen exakt cirkeln. Solen får strålar och ansikte först när den sitter på himlen.
+- **En form per vers.** Kritan ritar konturen på versens första rad, formen fylls, och sedan flyttar den till sin plats.
+- **Kritan** går genom `verktyg/kritan-ritar.js` (skillen `kritan-ritar`), så att den ser ut som i alla filmer.
+- **Orden:** *fyrkant* och *trekant* i stället för *kvadrat* och *triangel*, eftersom de är korta och låter som varandra. *(förslag)*
+
+## Tagningen
+
+Se *Bild för bild*. Förra tagningens tabell finns i git-historiken.
+
+## Refrängens koreografi
+
+På formorden: *fyrkant* = armarna rakt ut, *trekant* = armarna upp som ett tak, *cirkel* = en ring med kroppen. Samma för grisen och musen (musen skuttar, den har inga armar). Det som är byggt skuttar på sitt ord.
+
+## Sångtexten
+
+Den nya tagningen (2026-12-15), som den sjungs (efter whisper; rader med (?) är inte avlyssnade).
+
+```
+[Intro]
+
+[Verse]
+Rita ett streck, rita två,
+tre och fyra lika så.
+Titta här, titta här,
+en blå fyrkant så fin den är.
+
+[Chorus]
+Fyrkant, fyrkant, fin och blå,
+fyra hörn att räkna på.
+Fyrkant, fyrkant, titta här,
+nu står husets väggar där.
+
+[Verse]
+Rita snett, rita snett,
+tre små streck, det går så lätt.
+Lyft den upp, titta på,
+nu har huset tak också.
+
+[Chorus]
+Trekant, trekant, ett, två, tre,
+tre små hörn kan du se.
+Trekant, trekant, titta här,
+så spetsig är vår trekant där (?)
+
+[Verse]
+Rita runt, rita runt,
+hela vägen mjukt och lugnt (?),
+måla gult, titta här,
+som en liten sol den är.
+
+[Chorus]
+Cirkel, cirkel, rund och kul,
+rulla runt, vad det är kul (?).
+Cirkel, cirkel, titta här,
+inte några hörn finns där.
+
+[Bridge]
+Knack, knack, knack, knacka på,
+vem kan bo i huset då?
+Här bor en gris, här bor en mus,
+i vårt lilla fina hus.
+
+[Instrumental Break]
+
+[Final Chorus]
+Fyrkant, trekant, cirkel rund,
+kom och rita en liten stund.
+Fyra hörn och sedan tre,
+och en rund, så kan vi se (?).
+Fyrkant, trekant, cirkel rund,
+kom och rita en liten stund.
+Titta, allt som vi har gjort,
+ett litet hus och en sol så stor.
+
+[Outro]
+Hej då sol, hej då hus,
+hej då gris och hej då mus.
+Vinka nu, vinka nu,
+snart så ses vi, jag och du.
+```
+
+## Stilen
+
+R&B-känsla och en enda sångerska, ingen kör (Sanna 2026-12-14: *"rnb flavor children song with one female vocalist"*).
+
+```
+Swedish children's song with a playful R&B flavor, 92 BPM, 4/4, head-nodding groove with a soft bounce, funky clean guitar, warm synth bass, mellow electric piano chords, snappy light drums, claps on two and four. One female vocalist only, solo lead from start to finish, bright, friendly and soulful, very clear Swedish diction, simple melody without long runs, no choir, no backing singers, no children's voices. Same catchy melody in every chorus and the same melody in every verse, easy for toddlers to sing along. The three shape words in the chorus are sung clearly and rhythmically with a little space between them. Short instrumental intro. The bridge strips down to bass and finger snaps, light and curious, then opens up brightly on the last line. The instrumental break is about 20 seconds, a danceable guitar and bass groove without singing. Same tempo all the way. Warm ending where the last chord rings out. Happy, cosy and playful, no sound effects.
+```
+
+## Bild för bild
+
+Sångtid i sekunder, ur `storyboard/takt.mjs` (nya tagningen). Grisen står till vänster och huset till höger, nära varandra. Kritan går genom `verktyg/kritan-ritar.js`.
+
+| Tid | Del | Sången | Bilden |
+|---|---|---|---|
+| 0–10,3 | Intro | musik, 16 slag | Titeln i himlen, kritan flyger förbi och leder kameran ner, grisen vinkar |
+| 10,3 | Vers 1 | Rita ett streck, rita två, tre och fyra lika så | Kritan ritar fyrkantens fyra sidor där huset ska stå, en sida på varje räkneord |
+| 15,8 | | Titta här, titta här | Den fylls med blått på första *titta här* och landar på golvet på det andra (17,3) |
+| 18,2 | | en blå fyrkant så fin den är | Grisen står stilla och stolt |
+| 21,1 | **Fyrkantens refräng** | Fyrkant, fyrkant, fin och blå … | Armarna rakt ut och fyrkanten skuttar på varje *fyrkant*. Grisen är glad på *fyra hörn att räkna på* |
+| 28,7 | | nu står husets väggar där | Vid bild med väggen. Grisen skuttar på *där* (31,5) |
+| 31,9 | Musik | 7 slag | Kritan ritar dörren på väggen |
+| 36,6 | Vers 2 | Rita snett, rita snett, tre små streck, det går så lätt | Kritan ritar trekanten i luften ovanför grisen, en sida per rad. Den fylls med rött på *lätt* (41,4) |
+| 41,8 | | Lyft den upp, titta på | Grisen lyfter trekanten till bröstet och sedan över huvudet |
+| 44,3 | | nu har huset tak också | Trekanten flyger till väggen och landar på *tak* (46,0) med en duns. Grisen jublar |
+| 46,9 | **Trekantens refräng** | Trekant, trekant, ett, två, tre … | Armarna upp som ett tak och taket skuttar på varje *trekant*. Grisen skuttar på *där* (57,6) |
+| 60,1 | Vers 3 | Rita runt, rita runt, hela vägen mjukt och lugnt | Kritan ritar cirkeln på golvet till vänster om grisen, ett halvt varv per *rita runt* |
+| 65,8 | | måla gult, titta här | Den fylls med gult och skuttar på *titta* |
+| 69,5 | | som en liten sol den är | Cirkeln får ansikte och strålar på *sol* |
+| 72,1 | **Cirkelns refräng** | Cirkel, cirkel, rund och kul … | Grisen gör en ring med kroppen på varje *cirkel*. På *rulla runt* (75,0) rullar solen bakom grisen och förbi huset |
+| 80,2 | | inte några hörn finns där | Grisen klappar den runda kanten |
+| 82,6 | Musik | 3 slag | Solen åker upp på väggen ovanför huset. Grisen går fram till dörren |
+| 85,0 | **Bryggan** | Knack, knack, knack, knacka på | Grisen knackar en gång per *knack* |
+| 87,9 | | vem kan bo i huset då? | Grisen lutar sig mot dörren. Musen kikar ut i glipan på *huset* (89,2) |
+| 90,3 | | Här bor en gris, här bor en mus | Grisen ler på *gris*. Dörren öppnas på *mus* (92,4) och musen kliver ut |
+| 93,1 | | i vårt lilla fina hus | Helbild på huset med grisen och musen |
+| 96,6 | Mellanspel | 14 slag | Formerna dansar på rosa botten i 8 slag (kritring in och ut), sedan dansar grisen och musen framför huset |
+| 105,8 | **Slutrefrängen** | Fyrkant, trekant, cirkel rund | Formerna kommer en i taget på sitt ord, på lila botten |
+| 108,7 | | kom och rita en liten stund … | Huset igen. Väggen, taket och solen skuttar på *fyra*, *tre* och *rund* (111,4–114,6) och på formorden i rad 3 |
+| 121,5 | | Titta, allt som vi har gjort, ett litet hus och en sol så stor | Helbild. Huset skuttar på *hus* (125,1), solen på *sol* (126,5), båda hoppar på *stor* |
+| 129,7 | Hej då | Hej då sol, hej då hus | Solen blinkar, huset skuttar |
+| 132,4 | | hej då gris och hej då mus | Grisen vinkar, musen skuttar på *mus* |
+| 134,9 | | Vinka nu, vinka nu, snart så ses vi, jag och du | Båda vinkar till barnet, nära |
+| 140,5 | Utklang | musik med *ju-u* | Dans framför huset, sista skuttet 150,2, kritringen stänger runt grisen när musiken slutar (153) |
+
+## Att se upp med
+
+- **Grisens armar är korta.** Armarna ut och upp räcker, händerna möts inte över huvudet.
+- **Taket landar ovanpå väggen**, det går aldrig ner i den. Samma sak med dörren: musen kliver ut genom öppningen.
+- **Dörren är också en fyrkant**, men mindre och i en annan färg. Den får inte ta över när vi säger *fyrkant*.
+- **Den riktiga solen** syns inte i vers 1 och 2, annars blir det två. Himlen är klarblå ändå.
+
+- **Ordet *cirkel*** sjungs så att det kan höras som *cykel* i refrängerna (whisper skriver *cykel* varje gång, men *cirkeln* rätt i vers 3). Därför ska den gula cirkeln vara stor och tydlig i bild på just det ordet, och snurra aldrig som ett hjul där.
+- **Korta rader:** det är 2,6 s per rad och inga pauser mellan raderna, så en rad får bara en handling. Det som behöver mer tid (kritan ut och in, kameran till nästa form) läggs i de fyra slagen efter refräng 1 och 2.
+
+## Ljud
+
+Sången starkast. Svaga effekter på samma tider som rörelserna: kritljudet när kritan ritar, en duns när väggen landar (17,3) och när taket landar (*tak*, 46,0), pop på formorden i refrängerna, mjuka hopp, rull när solen rullar, tindra på *sol*, knackningar på *knack*, musens nyfikna läte i glipan och ett fniss när den kliver ut.

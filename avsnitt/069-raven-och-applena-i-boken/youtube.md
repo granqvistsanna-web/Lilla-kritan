@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 069 Räven och äpplena i boken
 
-**Uppladdad 2026-12-14, schemalagd 27 dec 2026 12:00:** https://youtu.be/LnHRNfcQ1qI (spellistor, taggar, miniatyr, språk och svenska undertexter inställda). Filmen är godkänd av Sanna 2026-12-14.
+**Uppladdad 2026-12-14, schemalagd 2 jan 2027 12:00:** https://youtu.be/LnHRNfcQ1qI (spellistor, taggar, miniatyr, språk och svenska undertexter inställda). Filmen är godkänd av Sanna 2026-12-14.
 
 Kanal: **lilla kritan**. Fil: `film/avsnitt-069.mp4` (4:08). Undertexter: `film/avsnitt-069.sv.srt`. Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans bok, "Lär dig om hösten", "Äpplena"). Ställ in **Ja, det är gjort för barn**.
 

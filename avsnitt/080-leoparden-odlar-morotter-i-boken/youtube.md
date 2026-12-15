@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 080 Leoparden odlar morötter i boken
 
-**Uppladdad 2026-12-13 som privat, inget publiceringsdatum än:** https://youtu.be/sWOtTbrcf_4
+**Uppladdad 2026-12-13, schemalagd 1 jan 2027 12:00:** https://youtu.be/sWOtTbrcf_4
 
 Kanal: **lilla kritan**. Fil: `film/avsnitt-080.mp4` (4:32). Undertexter: `film/avsnitt-080.sv.srt`. Miniatyr: `thumbnail/miniatyr-bok.png` (godkänd 2026-12-13). Ställ in **Ja, det är gjort för barn**.
 
