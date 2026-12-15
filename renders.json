@@ -1,14 +1,6 @@
 {
- "at": 1797370324,
+ "at": 1797371039,
  "jobb": [
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken --en",
-   "vad": "render",
-   "koad": 1797366813,
-   "start": 1797367235,
-   "slut": 1797367256,
-   "kod": 0
-  },
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
    "vad": "förhandsvisning",
@@ -135,7 +127,9 @@
    "text": "avsnitt/069-raven-och-applena-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797368960,
-   "start": 1797370062
+   "start": 1797370062,
+   "slut": 1797371039,
+   "kod": 0
   },
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
