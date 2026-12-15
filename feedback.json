@@ -22373,9 +22373,10 @@
   "sec": 14,
   "tags": [],
   "note": "more expressions and happy jump",
-  "fixed": false,
+  "fixed": true,
   "at": 1797311800998,
-  "render": "2026-12-14 22:24 (förhandsvisning 2: hö ur Flow, hönan flaxar, tre sovande hönor, räknar mer)"
+  "render": "2026-12-14 22:24 (förhandsvisning 2: hö ur Flow, hönan flaxar, tre sovande hönor, räknar mer)",
+  "fixedAt": 1797315245001
  },
  "m6hfwbf6upmxo93lc9": {
   "ep": "084",
@@ -22383,8 +22384,9 @@
   "sec": 62,
   "tags": [],
   "note": "shite outlines of hay so they are more visable, maybe have 3 tools like 1 kratta, 1 spade and 1 hösticka?",
-  "fixed": false,
+  "fixed": true,
   "at": 1797311899593,
-  "render": "2026-12-14 22:24 (förhandsvisning 2: hö ur Flow, hönan flaxar, tre sovande hönor, räknar mer)"
+  "render": "2026-12-14 22:24 (förhandsvisning 2: hö ur Flow, hönan flaxar, tre sovande hönor, räknar mer)",
+  "fixedAt": 1797315245001
  }
 }
