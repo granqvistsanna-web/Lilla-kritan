@@ -1,5 +1,5 @@
 {
- "at": 1797376541,
+ "at": 1797376623,
  "jobb": [
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken",
@@ -22,14 +22,6 @@
    "vad": "förhandsvisning",
    "koad": 1797369328,
    "start": 1797376286
-  },
-  {
-   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797369370,
-   "start": 1797372533,
-   "slut": 1797373739,
-   "kod": 0
   },
   {
    "text": "avsnitt/021-hunden-leker/scener/lekplatsen",
@@ -146,7 +138,9 @@
    "text": "avsnitt/021-hunden-leker/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797376360,
-   "start": 1797376541
+   "start": 1797376541,
+   "slut": 1797376622,
+   "kod": 0
   }
  ]
 }
