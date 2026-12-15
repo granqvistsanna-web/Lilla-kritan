@@ -1,5 +1,5 @@
 {
- "at": 1797376266,
+ "at": 1797376270,
  "jobb": [
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken",
@@ -49,7 +49,8 @@
   {
    "text": "avsnitt/021-hunden-leker/scener/lekplatsen",
    "vad": "förhandsvisning",
-   "koad": 1797369798
+   "koad": 1797369798,
+   "start": 1797376270
   },
   {
    "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/satt-ihop.sh",
