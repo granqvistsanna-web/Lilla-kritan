@@ -1,5 +1,5 @@
 {
- "at": 1797349010,
+ "at": 1797349050,
  "jobb": [
   {
    "text": "produktion/youtube/mix/little-animal-stories-2-en/satt-ihop.sh",
@@ -126,6 +126,11 @@
    "start": 1797348991,
    "slut": 1797349009,
    "kod": 0
+  },
+  {
+   "text": "render.mjs",
+   "vad": "kontroll",
+   "koad": 1797349049
   }
  ]
 }
