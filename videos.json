@@ -17938,5 +17938,12 @@
   "rendered": "2026-12-16 00:18 (Polska, Julia, förhandsvisning --snabb)",
   "file": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069-pl.mp4",
   "status": "granska"
+ },
+ "049-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/049-pl-1216-0022.mp4",
+  "duration": 304.9,
+  "rendered": "2026-12-16 00:22 (polsk forhandsvisning, Julia, utan intro)",
+  "file": "avsnitt/049-kaninen-gar-till-tandlakaren/film/avsnitt-049-pl-snabb.mp4",
+  "status": "granska"
  }
 }
