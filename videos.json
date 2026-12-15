@@ -16194,5 +16194,372 @@
   "file": "avsnitt/085-fyrkant-trekant-cirkel/film/forhandsvisning-085.mp4",
   "status": "granska",
   "name": "Fyrkant, trekant, cirkel"
+ },
+ "066-de": {
+  "name": "066 Kaninen och vanten i boken (tyska)",
+  "status": "plan",
+  "manus": [
+   [
+    "01-titta-en-bok",
+    "Titta, en bok.",
+    "[warm] Schau mal! Ein Buch!"
+   ],
+   [
+    "02-ska-vi-se",
+    "Ska vi se vad som finns i den?",
+    "[curious] Was ist da wohl drin?"
+   ],
+   [
+    "03-boken-oppnar",
+    "Boken öppnar sig.",
+    "[warm] Das Buch geht auf!"
+   ],
+   [
+    "04-vinter-i-boken",
+    "Det är vinter i boken. Snön ligger vit på marken.",
+    "[warm] Im Buch ist Winter! Alles ist weiß."
+   ],
+   [
+    "05-hej-kaninen",
+    "Där kommer kaninen. Hej, kaninen! Hej, hej!",
+    "[happy] Da kommt der Hase! Hallo, kleiner Hase!"
+   ],
+   [
+    "06-vad-vill-du",
+    "Vad vill du göra i snön i dag?",
+    "[curious] Was möchtest du heute im Schnee machen?"
+   ],
+   [
+    "07-vill-aka-pulka",
+    "Jaså, du vill åka pulka.",
+    "[warm] Ach so, du willst Schlitten fahren!"
+   ],
+   [
+    "08-ingen-pulka",
+    "Men du har ju ingen pulka.",
+    "[curious] Aber du hast ja gar keinen Schlitten."
+   ],
+   [
+    "09-dar-kommer-kritan",
+    "Titta, där kommer kritan.",
+    "[warm] Da kommt der Malstift!"
+   ],
+   [
+    "10-hm",
+    "Hm …",
+    "[curious] Hm… was wird das wohl?"
+   ],
+   [
+    "11-en-pulka",
+    "En pulka! En röd pulka.",
+    "[happy] Ein Schlitten! Ein roter Schlitten!"
+   ],
+   [
+    "12-varsagod-pulkan",
+    "Varsågod, kaninen.",
+    "[warm] Bitte schön, kleiner Hase."
+   ],
+   [
+    "13-tack-pulkan",
+    "Tack, kritan!",
+    "[happy] Danke, lieber Malstift!"
+   ],
+   [
+    "14-sitter-du-bra",
+    "Sitter du bra?",
+    "[curious] Na, sitzt du gut?"
+   ],
+   [
+    "15-nerfor-backen",
+    "Då är det dags att åka nedför backen.",
+    "[warm] Und jetzt geht's den Berg runter!"
+   ],
+   [
+    "16-klara-fardiga-ak",
+    "Klara, färdiga … åk! Wiii!",
+    "[playful] Auf die Plätze, fertig… los! Hui!"
+   ],
+   [
+    "17-heja-kaninen",
+    "Heja kaninen!",
+    "[cheerful] Juhu, kleiner Hase!"
+   ],
+   [
+    "18-vanten-flyger",
+    "Hoppsan! Där flög en vante av tassen!",
+    "[surprised] Huch! Da fliegt ein Fäustling weg!"
+   ],
+   [
+    "19-var-tog-vanten-vagen",
+    "Var tog vanten vägen, kaninen?",
+    "[curious] Wo ist der Fäustling denn hin?"
+   ],
+   [
+    "20-den-ar-borta",
+    "Den är borta.",
+    "[warm] Oje. Er ist weg."
+   ],
+   [
+    "21-kanns-det-kallt",
+    "Känns det kallt?",
+    "[curious] Hast du eine kalte Pfote?"
+   ],
+   [
+    "22-hjalps-at",
+    "Vi hjälps åt att hitta vanten.",
+    "[warm] Komm, wir suchen den Fäustling zusammen."
+   ],
+   [
+    "23-vem-piper",
+    "Vem är det som piper?",
+    "[curious] Wer piept denn da?"
+   ],
+   [
+    "24-en-gul-fagel",
+    "En gul fågel. Den sitter i trädet.",
+    "[warm] Ein gelber Vogel! Er sitzt im Baum."
+   ],
+   [
+    "25-hej-fageln",
+    "Hej, lilla fågeln!",
+    "[happy] Hallo, kleiner Vogel!"
+   ],
+   [
+    "26-ser-du-vanten",
+    "Ser du den rosa vanten?",
+    "[curious] Siehst du den rosa Fäustling?"
+   ],
+   [
+    "27-uppe-pa-grenen",
+    "Där! Uppe på grenen.",
+    "[warm] Da! Oben auf dem Ast!"
+   ],
+   [
+    "28-en-liten-kvist",
+    "Vanten fastnade på en liten kvist.",
+    "[warm] Er hängt an einem kleinen Zweig fest."
+   ],
+   [
+    "29-tassen-stracks",
+    "Tassen sträcks upp mot vanten.",
+    "[playful] Ganz hoch strecken!"
+   ],
+   [
+    "30-nar-du",
+    "Når du?",
+    "[curious] Kommst du ran?"
+   ],
+   [
+    "31-nastan",
+    "Nästan. Men inte riktigt.",
+    "[warm] Fast! Aber nicht ganz."
+   ],
+   [
+    "32-vad-gor-vi",
+    "Hm … vad gör vi nu?",
+    "[curious] Hm… was machen wir denn jetzt?"
+   ],
+   [
+    "33-kritan-har-en-ide",
+    "Kritan har en idé.",
+    "[warm] Der Malstift hat eine Idee!"
+   ],
+   [
+    "34-kritan-ritar-pallen",
+    "Titta, kritan ritar något.",
+    "[curious] Schau mal, der Malstift malt was!"
+   ],
+   [
+    "35-en-pall",
+    "En pall!",
+    "[happy] Ein Hocker!"
+   ],
+   [
+    "36-varsagod-pallen",
+    "Varsågod, kaninen.",
+    "[warm] Bitte schön, kleiner Hase."
+   ],
+   [
+    "37-tack-for-pallen",
+    "Tack för pallen, kritan!",
+    "[happy] Danke, lieber Malstift!"
+   ],
+   [
+    "38-ett-steg",
+    "Ett steg.",
+    "[warm] Eine Stufe."
+   ],
+   [
+    "39-tva-steg",
+    "Två steg.",
+    "[warm] Zwei Stufen."
+   ],
+   [
+    "40-nu-nar-du",
+    "Nu når du!",
+    "[happy] Jetzt kommst du ran!"
+   ],
+   [
+    "41-forsiktigt",
+    "Försiktigt nu, kaninen.",
+    "[warm] Schön vorsichtig, kleiner Hase."
+   ],
+   [
+    "42-lite-sno",
+    "Men oj … där kommer lite snö.",
+    "[surprised] Huch! Da kommt ja Schnee runter!"
+   ],
+   [
+    "43-rakt-pa-nosen",
+    "Rakt på nosen!",
+    "[chuckles] Genau auf die Nase!"
+   ],
+   [
+    "44-skakar-av-snon",
+    "Kaninen skakar av sig snön.",
+    "[playful] Schüttel, schüttel! Schnee weg!"
+   ],
+   [
+    "45-nu-har-du-vanten",
+    "Nu har du vanten.",
+    "[happy] Geschafft! Da ist dein Fäustling!"
+   ],
+   [
+    "46-vanten-pa-igen",
+    "Så där. Vanten är på igen. Bra jobbat, kaninen!",
+    "[warm] Und wieder anziehen. Toll gemacht, kleiner Hase!"
+   ],
+   [
+    "47-en-vante-tva-vantar",
+    "En vante. Två vantar.",
+    "[warm] Ein Fäustling… zwei Fäustlinge!"
+   ],
+   [
+    "49-dags-for-paus",
+    "Vad säger du, kaninen? Dags för en liten paus?",
+    "[curious] Na, kleiner Hase? Brauchst du eine Pause?"
+   ],
+   [
+    "50-en-fikapaus",
+    "Ja, en fikapaus i snön.",
+    "[happy] Au ja! Zeit für ein Picknick!"
+   ],
+   [
+    "52-kritan-ritar-igen",
+    "Men titta. Kritan ritar igen.",
+    "[curious] Oh, der Malstift malt wieder was!"
+   ],
+   [
+    "53-vad-blir-det",
+    "Hm … vad blir det den här gången?",
+    "[curious] Hm… was wird das wohl?"
+   ],
+   [
+    "54-en-mugg",
+    "En mugg!",
+    "[happy] Ein Becher!"
+   ],
+   [
+    "55-lite-anga",
+    "Det stiger lite ånga ur den.",
+    "[warm] Schau mal, wie der dampft!"
+   ],
+   [
+    "56-varm-choklad",
+    "Muggen är full med varm choklad.",
+    "[happy] Da ist warmer Kakao drin!"
+   ],
+   [
+    "57-varsagod-chokladen",
+    "Varsågod, kaninen.",
+    "[warm] Bitte schön, kleiner Hase."
+   ],
+   [
+    "58-tack-chokladen",
+    "Tack, kritan!",
+    "[happy] Danke, lieber Malstift!"
+   ],
+   [
+    "59-muggen-mellan-tassarna",
+    "Kaninen håller muggen mellan tassarna.",
+    "[warm] Mit beiden Pfoten festhalten."
+   ],
+   [
+    "60-blaser-lite",
+    "Först blåser kaninen lite.",
+    "[playful] Erst mal pusten."
+   ],
+   [
+    "61-en-liten-klunk",
+    "Sedan en liten klunk.",
+    "[warm] Und jetzt ein kleiner Schluck."
+   ],
+   [
+    "62-gott-med-choklad",
+    "Mmm. Gott med varm choklad.",
+    "[happy] Mmm, lecker! Warmer Kakao!"
+   ],
+   [
+    "64-fageln-piper-igen",
+    "Hör du? Fågeln piper igen.",
+    "[curious] Hör mal! Der Vogel piept wieder."
+   ],
+   [
+    "66-fagelmat",
+    "Titta! Kritan ritar lite fågelmat.",
+    "[curious] Oh! Der Malstift malt Vogelfutter!"
+   ],
+   [
+    "67-fikapaus-med-sallskap-igen",
+    "En fikapaus med sällskap.",
+    "[warm] Zu zweit schmeckt es am besten."
+   ],
+   [
+    "68-mysig-vinterdag",
+    "Åh, vilken mysig vinterdag!",
+    "[happy] War das ein schöner Wintertag!"
+   ],
+   [
+    "69-aka-hem-med-pulkan",
+    "Vad sa du, kaninen? Ska du åka hem med pulkan nu?",
+    "[curious] Na, fährst du jetzt mit dem Schlitten nach Hause?"
+   ],
+   [
+    "70-ja-gor-det",
+    "Ja, gör det!",
+    "[warm] Ja, mach das!"
+   ],
+   [
+    "71-da-sager-vi-hej-da",
+    "Då säger vi hej då.",
+    "[warm] Jetzt sagen wir Tschüss."
+   ],
+   [
+    "72-hej-da-fageln",
+    "Hej då, lilla fågeln!",
+    "[happy] Tschüss, kleiner Vogel!"
+   ],
+   [
+    "73-hej-da-tradet",
+    "Hej då, trädet!",
+    "[warm] Tschüss, Baum!"
+   ],
+   [
+    "74-hej-da-kritan",
+    "Hej då, kritan. Tack för hjälpen!",
+    "[warm] Tschüss, lieber Malstift! Danke für deine Hilfe!"
+   ],
+   [
+    "75-hej-da-pulkan",
+    "Hej då, pulkan!",
+    "[playful] Tschüss, Schlitten!"
+   ],
+   [
+    "76-hej-da-kaninen",
+    "Och hej då, kaninen! Vi ses!",
+    "[warm] Tschüss, kleiner Hase! Bis bald!"
+   ]
+  ],
+  "manusAt": "2026-12-15 14:48"
  }
 }
