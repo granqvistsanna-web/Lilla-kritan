@@ -1,14 +1,6 @@
 {
- "at": 1797345591,
+ "at": 1797345660,
  "jobb": [
-  {
-   "text": "render.mjs",
-   "vad": "förhandsvisning",
-   "koad": 1797340988,
-   "start": 1797341892,
-   "slut": 1797341903,
-   "kod": 0
-  },
   {
    "text": "satt-ihop.sh",
    "vad": "sätter ihop",
@@ -146,7 +138,9 @@
    "text": "avsnitt/077-",
    "vad": "render",
    "koad": 1797345324,
-   "start": 1797345580
+   "start": 1797345580,
+   "slut": 1797345659,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/seasons-in-the-book-en/seasons-in-the-book-en.mp4",
