@@ -1,5 +1,5 @@
 {
- "at": 1797346689,
+ "at": 1797347230,
  "jobb": [
   {
    "text": "produktion/youtube/mix/color-songs-en/intro --en",
@@ -7,14 +7,6 @@
    "koad": 1797341408,
    "start": 1797345518,
    "slut": 1797345579,
-   "kod": 0
-  },
-  {
-   "text": "render.mjs",
-   "vad": "kontroll",
-   "koad": 1797341571,
-   "start": 1797342776,
-   "slut": 1797343003,
    "kod": 0
   },
   {
@@ -115,7 +107,9 @@
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
    "koad": 1797345590,
-   "start": 1797346441
+   "start": 1797346441,
+   "slut": 1797347230,
+   "kod": 0
   },
   {
    "text": "miniatyr-render.mjs",
