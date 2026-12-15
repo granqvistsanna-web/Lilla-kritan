@@ -1,14 +1,6 @@
 {
- "at": 1797375709,
+ "at": 1797375868,
  "jobb": [
-  {
-   "text": "avsnitt/087-flygplanet/scener/himlen",
-   "vad": "förhandsvisning",
-   "koad": 1797367862,
-   "start": 1797368620,
-   "slut": 1797370061,
-   "kod": 0
-  },
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken",
    "vad": "förhandsvisning",
@@ -106,7 +98,9 @@
    "text": "avsnitt/020-grisen-badar/scener/badet",
    "vad": "förhandsvisning",
    "koad": 1797370324,
-   "start": 1797375708
+   "start": 1797375708,
+   "slut": 1797375868,
+   "kod": 0
   },
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/film/satt-ihop.sh",
