@@ -9,7 +9,7 @@
 import * as THREE from 'three';
 import { SIDA, duk, tex } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, bild, ruta, kontur, vik, PARM, SLUTET, fallning, figurKort, renaOgon, kritan,
-  ljuset, djupskarpa, kamera, starta, mark, mat, lage, fran3, paZ, skjut } from '/produktion/three-rum/popupbok/uppslag.js';
+  ljuset, BONDGARD, djupskarpa, kamera, starta, mark, mat, lage, fran3, paZ, skjut } from '/produktion/three-rum/popupbok/uppslag.js';
 import { skal3d } from './skal3d.js';
 import { RQ, MW, MD, DJUR, LAD, SKAL_L, SKAL_S, HINK1, HINKH, SKALH, SKAL_LH, PALLH, VAND_Z, LAYOUT, LUCKAX, LUCKHAL, LUCKGANG, byggUppslaget } from '../../storyboard/uppslaget.js';
 
@@ -111,7 +111,8 @@ function sta(k, x, y, z, e = 1, gl) {
   if (k.d3) { k.m.position.set(x, y, z); k.m.scale.y = Math.max(0.02, e); return; }   // skålen trycks platt i stället för att fällas
   let yy = y + (k.hog || 0.002) * (1 - k01(e * 4)); if (gl != null) yy = lerp(yy, Math.max(yy, gl), k01(1 - e));
   k.m.rotation.x = PI / 2 * (1 - e); k.m.position.set(x, yy, z);
-  if (k.flik) { k.flik.visible = e > 0.6 && (k.luft || 0) < 0.03; k.flik.position.set(x + (k.fdx || 0), SIDA + 0.0009, z + (k.fdz || 0)); }
+  // kontaktskuggan krymper när kortet fälls i stället för att slockna på en bildruta: ett dussin kort i rad blinkade i varje sidvändning (Sanna 2026-12-15, "a bit flickery")
+  if (k.flik) { const fs = k01((e - 0.35) / 0.55) * (1 - k01((k.luft || 0) / 0.03)); k.flik.visible = fs > 0.01; k.flik.scale.set(fs, fs, 1); k.flik.position.set(x + (k.fdx || 0), SIDA + 0.0009, z + (k.fdz || 0)); }
 }
 function kolH(x, s, u) { const K = kolumn(x, u), j = Math.max(0, Math.min(NS - 1e-6, s / (MD / NS))), a = Math.floor(j), f = j - a; return K[a].map((v, i) => lerp(v, K[a + 1][i], f)); }
 const matt = k => { const g = k.m.geometry; if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox; return [(b.max.x - b.min.x) * Math.abs(k.m.scale.x || 1), k.h || (b.max.y - b.min.y)]; };
@@ -350,7 +351,7 @@ async function djurRigg(n) {
 }
 
 // ---- ljuset, skärpan, kritan ---- (ljuset, skärpan på figuren, kontaktskuggan, diset och molnskuggan: uppslag.js)
-ljuset(scen);
+ljuset(scen, BONDGARD);
 const DOF = djupskarpa(SC), KR = kritan(cam), { glimt, skarm } = KR;
 
 // ---- tiderna och platserna ----

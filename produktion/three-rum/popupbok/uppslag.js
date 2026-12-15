@@ -23,7 +23,7 @@ export const SHORT = typeof location !== 'undefined' && /[?&]short\b/.test(locat
 // Ljuset och djupet från 076, i alla böcker (Sanna 2026-12-11 "move the light into uppslag.js for all books"), se format/kritans-bok.md.
 // ?gammaltljus ger det gamla ljuset, för att jämföra.
 const NYLJUS = typeof location !== 'undefined' && !location.search.includes('gammaltljus');
-let TID = 0, FIGUR = null, FOTSKUGGA = null;   // tiden i window.seek, figurens kort { m, hojd }, kortens kontaktskuggmaterial
+let TID = 0, FIGUR = null, FOTSKUGGA = null, FOTK = 1;   // tiden i window.seek, figurens kort { m, hojd }, kortens kontaktskuggmaterial
 const BAKRE = [], FORE = [];   // korten längst bak { m, k: dis }, och det som räknas om före varje bild
 
 // ---- raderna: rader.mjs → tider. Scenens t = 0 är första raden efter loggan (rad 00 läggs på i sammansättningen) ----
@@ -108,7 +108,7 @@ export function kortmotor(scen, insida, { kskugga: [rgb, a0, a1], paSkuggsida = 
     const c = duk(256, 64), x = c.getContext('2d'), g = x.createRadialGradient(128, 32, 0, 128, 32, 128);
     g.addColorStop(0, `rgba(${rgb},${a0})`); g.addColorStop(0.55, `rgba(${rgb},${a1})`); g.addColorStop(1, `rgba(${rgb},0)`);
     x.fillStyle = g; x.fillRect(0, 0, 256, 64); return new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }); })();
-  FOTSKUGGA = KSKUGGA; if (NYLJUS) KSKUGGA.opacity = 1.7;
+  FOTSKUGGA = KSKUGGA; if (NYLJUS) KSKUGGA.opacity = 1.7 * FOTK;
   // kort: står på sidan med foten i (x, z). o: y, flik: false (ingen kontaktskugga), vaj (vajar, fas), dx (flyttar bilden i sidled)
   function kort(map, h, x, z, o = {}) {
     const w = h * map.image.width / map.image.height, g = new THREE.PlaneGeometry(w, h); g.translate(o.dx ?? 0, h / 2, 0);
@@ -184,7 +184,7 @@ export async function figurKort(scen, cam, L, G, { fot, topp, hojd, blink = 62, 
     const s = hojd / 0.335, f = new THREE.Mesh(new THREE.PlaneGeometry(0.21 * s, 0.075 * s), FOTSKUGGA.clone()); f.rotation.x = -Math.PI / 2; f.renderOrder = 1; scen.add(f);
     FORE.push(() => { const y = m.position.y, golv = y < SIDA / 2 ? 0.002 : SIDA, h = y - golv, k = h < -0.01 ? 0 : 1 - k01((h - 0.002) / 0.08);   // golv 0,002: skrivbordet utanför boken
       f.visible = m.visible && m.rotation.x < 0.3 && k > 0.02; f.position.set(m.position.x, golv + 0.0009, m.position.z + 0.004);
-      f.scale.setScalar(0.6 + 0.4 * k); f.material.opacity = 1.5 * k; f.updateMatrixWorld(); });
+      f.scale.setScalar(0.6 + 0.4 * k); f.material.opacity = 1.5 * k * FOTK; f.updateMatrixWorld(); });
   }
   return { m, y: SIDA + 0.004, hog, ENHET, BL,
     fig2varld: ([x, y], pos = m.position) => v3(pos.x + (x - 512) * ENHET, pos.y + (fot - y) * ENHET, pos.z + 0.01),   // riggens px → världen
@@ -266,7 +266,11 @@ export function kritan(cam) {
 // ---- ljuset ----
 // DAGSLJUS: neutralt ljus för Kritans musik, ljuset(scen, DAGSLJUS). Bokens varma ljus gjorde vitt beige och landet gult (Sanna 2026-12-13 om 082: "looks a bit too yellow")
 export const DAGSLJUS = { himmel: ['#FFFFFF', '#C3C8CC', 1.9], sol: ['#FFF8F0', 2.45] };
-export function ljuset(scen, { himmel = NYLJUS ? ['#FFF6E7', '#C8A37A', 1.9] : ['#FFFAF0', '#D8B892', 2.3], sol = NYLJUS ? ['#FFE3BE', 2.65] : ['#FFF0DC', 2.2], hojd = NYLJUS ? 3.4 : 4 } = {}) {
+// BONDGARD: bondgårdsböckerna (075, 076, 077, 080). Varmt ljus gjorde vitt gult och skuggorna för hårda (Sanna 2026-12-15: "shadows might be too harsh
+// and also a bit yellow tint"): nästan neutralt ljus, mer himmel och mindre sol (mjukare skuggor), svagare kontaktskugga och molnskugga
+export const BONDGARD = { himmel: ['#FFFFFF', '#C6CBC4', 2.25], sol: ['#FFF6EA', 2.2], fotskugga: 0.65, moln: 0.25 };
+export function ljuset(scen, { himmel = NYLJUS ? ['#FFF6E7', '#C8A37A', 1.9] : ['#FFFAF0', '#D8B892', 2.3], sol = NYLJUS ? ['#FFE3BE', 2.65] : ['#FFF0DC', 2.2], hojd = NYLJUS ? 3.4 : 4, fotskugga = 1, moln: molnA = 0.5 } = {}) {
+  FOTK = fotskugga; if (FOTSKUGGA && NYLJUS) FOTSKUGGA.opacity = 1.7 * FOTK;
   const hemi = new THREE.HemisphereLight(...himmel); scen.add(hemi);
   const ljus = new THREE.DirectionalLight(...sol); ljus.position.set(-2.2, hojd, 3); ljus.castShadow = true;
   Object.assign(ljus.shadow.camera, { left: -2.6, right: 2.6, top: 2.6, bottom: -2.6, near: 0.5, far: 12 });
@@ -276,7 +280,7 @@ export function ljuset(scen, { himmel = NYLJUS ? ['#FFF6E7', '#C8A37A', 1.9] : [
     const c = duk(512, 256), q = c.getContext('2d');
     for (const [x, y, r] of [[170, 130, 80], [260, 110, 95], [350, 135, 75], [230, 150, 70]]) { const g = q.createRadialGradient(x, y, 0, x, y, r);
       g.addColorStop(0, 'rgba(20,40,70,0.55)'); g.addColorStop(1, 'rgba(20,40,70,0)'); q.fillStyle = g; q.fillRect(0, 0, 512, 256); }
-    const moln = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.7), new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, opacity: 0.5, depthWrite: false }));
+    const moln = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.7), new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, opacity: molnA, depthWrite: false }));
     moln.rotation.x = -Math.PI / 2; moln.renderOrder = 1; scen.add(moln);
     FORE.push(() => { moln.position.set(0.5 * Math.sin(2 * Math.PI * TID / 70 + 0.6), SIDA + 0.0006, 0.05 + 0.25 * Math.sin(2 * Math.PI * TID / 110)); moln.updateMatrixWorld(); });
   }
@@ -433,7 +437,7 @@ const LJUD_EN = { 'groda-fortjust-en': ['1', '2', '3'], 'groda-hej-en': ['1', '2
   'mus-hejda-en': ['1', '3'], 'rav-gullig-en': ['1', '1b', '8', '8b', '8c'] };
 const EN_FIL = Object.fromEntries(Object.entries(LJUD_EN).flatMap(([d, fs]) => fs.map(f => [/-/.test(f) ? f : d.replace(/-en$/, '') + '-' + f, d])));
 // Tyska tagningar (Hallo! / Tschüss!, 2026-12-13), samma sak i <mapp>-de/. Djur utan tysk tagning får den engelska (077).
-const DE_FIL = { 'kanin-hej-4': 'kanin-gullig-de', 'kanin-hejda-3': 'kanin-gullig-de', 'kanin-ny-hej-2': 'kanin-ny-de', 'mus-hej-1': 'mus-hej-de', 'mus-hejda-3': 'mus-hejda-de',
+const DE_FIL = { 'kanin-hej-4': 'kanin-gullig-de', 'kanin-hejda-2': 'kanin-gullig-de', 'kanin-hejda-3': 'kanin-gullig-de', 'kanin-ny-hej-2': 'kanin-ny-de', 'mus-hej-1': 'mus-hej-de', 'mus-hejda-3': 'mus-hejda-de',
   'groda-hej-1': 'groda-hej-de', 'groda-hej-2': 'groda-hej-de', 'groda-hejda-1': 'groda-hejda-de', 'groda-hejda-2': 'groda-hejda-de',
   'groda-fortjust-1': 'groda-fortjust', 'groda-fortjust-2': 'groda-fortjust', 'groda-fortjust-3': 'groda-fortjust', 'groda-nyfiken-1': 'groda-nyfiken', 'groda-nyfiken-3': 'groda-nyfiken',   // svenska "kvack" = tyska "quak" (engelska säger "ribbit")
   'rav-gullig-1': 'rav-gullig-de', 'rav-gullig-1b': 'rav-gullig-de', 'rav-gullig-8': 'rav-gullig-de', 'rav-gullig-8b': 'rav-gullig-de', 'rav-gullig-8c': 'rav-gullig-de' };

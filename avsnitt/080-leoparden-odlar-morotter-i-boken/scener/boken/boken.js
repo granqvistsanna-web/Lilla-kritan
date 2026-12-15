@@ -4,7 +4,7 @@
 //   node avsnitt/080-leoparden-odlar-morotter-i-boken/scener/render.mjs avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken 3 12 40
 import * as THREE from 'three';
 import { SIDA, duk, tex } from '/produktion/three-rum/popupbok/bok-parm.js';
-import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, bild, ruta, kontur, dataUrl, vik, PARM, SLUTET, fallning, figurKort, renaOgon, kritan, ljuset, djupskarpa,
+import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, bild, ruta, kontur, dataUrl, vik, PARM, SLUTET, fallning, figurKort, renaOgon, kritan, ljuset, BONDGARD, djupskarpa,
   kamera, starta, mat, urklipp, djup, skugga, lage, fran3, paZ, skjut } from '/produktion/three-rum/popupbok/uppslag.js';
 import { RQ } from '/avsnitt/075-leoparden-matar-djuren-i-boken/storyboard/uppslaget.js';
 import { X0, SX, MX, MZ, SZ, TX, TZ, KX, KZ, LASSX, LASSH, GREN, GREN2, PASPOS, PASH, byggOdlingen } from '../../storyboard/uppslaget.js';
@@ -14,7 +14,7 @@ const RD = rader(RM), { RAD, RR, S, MAL, DURATION, rad, MATTA, ROSTMAPP } = RD, 
 const M = (id, rid = id) => MAL(id, N(rid)), slut = id => S(id) + RR[id].d;
 const lj = (id, re, i = 0) => S(id) + RR[id].ljud.filter(([f]) => re.test(f))[i][1];   // när ljud nr i som matchar re spelas på raden
 const PI = Math.PI, GR = PI / 180, SC = scenen(), { scen, cam } = SC, O = await byggOdlingen(SC);
-const { hemi, ljus } = ljuset(scen), DOF = djupskarpa(SC), KR = kritan(cam), { glimt, skarm } = KR;
+const { hemi, ljus } = ljuset(scen, BONDGARD), DOF = djupskarpa(SC), KR = kritan(cam), { glimt, skarm } = KR;
 
 // ---- boken: korten upp när pärmen slås upp, ner när den stängs ----
 const OPPNA = S('02'), STANG = S('42'), FALL = fallning(O.satt, OPPNA, STANG, { ner: SLUTET.ner, parm: SLUTET.parm, slag: true });

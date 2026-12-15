@@ -10,7 +10,7 @@
 import * as THREE from 'three';
 import { SIDA, duk, tex } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { lad, $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, bild, ruta, kontur, vik, PARM, SLUTET, fallning, figurKort, renaOgon, vink, kritan,
-  ljuset, djupskarpa, kamera, starta, mark, mat, lage, fran3, paZ, skjut } from '/produktion/three-rum/popupbok/uppslag.js';
+  ljuset, BONDGARD, djupskarpa, kamera, starta, mark, mat, lage, fran3, paZ, skjut } from '/produktion/three-rum/popupbok/uppslag.js';
 import { RQ, MW, MD, DJUR, DJURPOS, DPOS, BAKUTAN, LEOPOS, KARRPOS, GOMD, LEO1, KARR1, LAD, ALLA, LEO6, KARR6, KYCK, VAND6, VAND_Z, vagen, byggUppslaget } from '../../storyboard/uppslaget.js';
 
 const RM = await import('../../storyboard/rader.mjs');
@@ -135,7 +135,8 @@ function sta(k, x, y, z, e = 1, gl) {
   if (k.platt) { k.m.position.set(x, y, z); k.m.rotation.x = -PI / 2; return; }
   let yy = y + (k.hog || 0.002) * (1 - k01(e * 4)); if (gl != null) yy = lerp(yy, Math.max(yy, gl), k01(1 - e));
   k.m.rotation.x = PI / 2 * (1 - e); k.m.position.set(x, yy, z);
-  if (k.flik) { k.flik.visible = e > 0.6 && (k.luft || 0) < 0.03; k.flik.position.set(x + (k.fdx || 0), SIDA + 0.0009, z + (k.fdz || 0)); }
+  // kontaktskuggan krymper när kortet fälls i stället för att slockna på en bildruta: ett dussin kort i rad blinkade i varje sidvändning (Sanna 2026-12-15, "a bit flickery")
+  if (k.flik) { const fs = k01((e - 0.35) / 0.55) * (1 - k01((k.luft || 0) / 0.03)); k.flik.visible = fs > 0.01; k.flik.scale.set(fs, fs, 1); k.flik.position.set(x + (k.fdx || 0), SIDA + 0.0009, z + (k.fdz || 0)); }
 }
 // fix 8 ("faster page transitions, more like book turning pages"): som i en riktig popupbok. Ett gammalt kort viks ner precis innan
 // bladet under det börjar lyftas (lyftT, vid kortets högra kant: bladet lyfts från höger), och ett nytt kort reser sig så fort bladet
@@ -242,7 +243,7 @@ G.querySelector('.mage').insertAdjacentHTML('afterend', '<g class="klader"><imag
 const FIG = await figurKort(scen, cam, L, G, { fot: FOT, topp: TOPP, hojd: 0.335 }), { m: leo, BL, nick } = FIG;
 
 // ---- ljuset, skärpan, kritan ----
-ljuset(scen);
+ljuset(scen, BONDGARD);
 const DOF = djupskarpa(SC), KR = kritan(cam), { glimt, skarm } = KR;
 
 // ---- boken: korten upp när pärmen slås upp (bara uppslag 1), ner när den stängs ----
@@ -1018,7 +1019,7 @@ async function bildruta(t) {
   const W = [kx + HO[0], U.KARRA.y + HO[1] + 0.003 * hjul], fot = [W[0] - (HO[0] * Math.cos(vz) - HO[1] * Math.sin(vz)), W[1] - (HO[0] * Math.sin(vz) + HO[1] * Math.cos(vz))];
   U.KARRA.m.rotation.z = vz; U.KARRA.m.position.set(fot[0], fot[1], kz);   // kritan ritar på kärrans plats även innan den syns
   if (karrSyns) { sta(U.KARRA, fot[0], fot[1], kz, FALL.e(U.KARRA, t, 1)); U.KARRA.m.rotation.z = vz;
-    HJUL.m.visible = U.KARRA.m.visible && U.KARRA.m.rotation.x < 0.05; HJUL.m.position.set(W[0], W[1], kz + 0.003); HJUL.m.rotation.z = -kx / HJULR; }
+    HJUL.m.visible = U.KARRA.m.visible && U.KARRA.m.rotation.x < 0.05; HJUL.m.position.set(W[0], W[1], kz + 0.003); HJUL.m.rotation.z = -0.35 * kx / HJULR; }   // 35 % av rullningen: i full fart vred hjulet ca 28° per bildruta och ekrarna strobade (Sanna 2026-12-15: "flickering of leo pushing wheelbarrow")
   else { gom(U.KARRA); HJUL.m.visible = false; }
   const iKarran = (dx, dy, dz = -0.012) => { const rx = spegel * dx, ry = SIDA + dy - U.KARRA.y; return [fot[0] + rx * Math.cos(vz) - ry * Math.sin(vz), fot[1] + rx * Math.sin(vz) + ry * Math.cos(vz), kz + dz]; };
   KARRV = { syns: karrSyns, vz, iKarran };
