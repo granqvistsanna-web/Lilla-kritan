@@ -17902,5 +17902,12 @@
   "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/avsnitt-073-pl.mp4",
   "status": "granska",
   "name": "073 Gwiazdki w książeczce (polska)"
+ },
+ "080-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/080-pl-1216-0007.mp4",
+  "duration": 296.2,
+  "rendered": "2026-12-16 00:07 (polska, förhandsvisning --snabb)",
+  "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/avsnitt-080-pl.mp4",
+  "status": "granska"
  }
 }
