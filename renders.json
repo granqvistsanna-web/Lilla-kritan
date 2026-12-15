@@ -1,5 +1,5 @@
 {
- "at": 1797361386,
+ "at": 1797361583,
  "jobb": [
   {
    "text": "produktion/youtube/mix/color-songs-en/color-songs-en.mp4",
@@ -8,14 +8,6 @@
    "start": 1797348003,
    "slut": 1797350750,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
-   "vad": "förhandsvisning",
-   "koad": 1797349501,
-   "start": 1797349501,
-   "slut": 1797350750,
-   "kod": 137
   },
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
@@ -125,7 +117,9 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797361384,
-   "start": 1797361384
+   "start": 1797361384,
+   "slut": 1797361583,
+   "kod": 0
   }
  ]
 }
