@@ -1,14 +1,6 @@
 {
- "at": 1797360912,
+ "at": 1797360916,
  "jobb": [
-  {
-   "text": "avsnitt/066-kaninen-och-vanten-i-boken/scener/boken --de",
-   "vad": "förhandsvisning",
-   "koad": 1797347373,
-   "start": 1797347735,
-   "slut": 1797348991,
-   "kod": 137
-  },
   {
    "text": "produktion/youtube/mix/color-songs-en/color-songs-en.mp4",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797360332,
-   "start": 1797360903
+   "start": 1797360903,
+   "slut": 1797360916,
+   "kod": 0
   },
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
