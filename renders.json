@@ -1,5 +1,5 @@
 {
- "at": 1797349222,
+ "at": 1797349371,
  "jobb": [
   {
    "text": "produktion/youtube/mix/little-animal-stories-2-en/satt-ihop.sh",
@@ -132,11 +132,6 @@
    "vad": "kontroll",
    "koad": 1797349049,
    "start": 1797349049
-  },
-  {
-   "text": "avsnitt/069-raven-och-applena-i-boken/scener/boken --de",
-   "vad": "förhandsvisning",
-   "koad": 1797349221
   }
  ]
 }
