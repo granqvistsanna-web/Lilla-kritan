@@ -1,5 +1,5 @@
 {
- "at": 1797378410,
+ "at": 1797378516,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
@@ -74,14 +74,6 @@
    "kod": 0
   },
   {
-   "text": "avsnitt/066-kaninen-och-vanten-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797375358,
-   "start": 1797375358,
-   "slut": 1797375524,
-   "kod": 0
-  },
-  {
    "text": "avsnitt/020-grisen-badar/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797375881,
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/prenumerera. --en",
    "vad": "sätter ihop",
    "koad": 1797378408,
-   "start": 1797378408
+   "start": 1797378408,
+   "slut": 1797378515,
+   "kod": 0
   }
  ]
 }
