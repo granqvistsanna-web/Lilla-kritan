@@ -1,5 +1,5 @@
 {
- "at": 1797347735,
+ "at": 1797347967,
  "jobb": [
   {
    "text": "produktion/youtube/mix/color-songs-en/intro --en",
@@ -39,14 +39,6 @@
    "koad": 1797344035,
    "start": 1797345661,
    "slut": 1797345978,
-   "kod": 0
-  },
-  {
-   "text": "miniatyr-render.mjs",
-   "vad": "render",
-   "koad": 1797344875,
-   "start": 1797345479,
-   "slut": 1797345515,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
    "koad": 1797347345,
-   "start": 1797347345
+   "start": 1797347345,
+   "slut": 1797347965,
+   "kod": 0
   },
   {
    "text": "avsnitt/066-kaninen-och-vanten-i-boken/scener/boken --de",
