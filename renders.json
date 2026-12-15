@@ -1,5 +1,5 @@
 {
- "at": 1797373739,
+ "at": 1797373741,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -60,7 +60,8 @@
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken",
    "vad": "förhandsvisning",
-   "koad": 1797368090
+   "koad": 1797368090,
+   "start": 1797373740
   },
   {
    "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/scener/boken",
