@@ -1,5 +1,5 @@
 {
- "at": 1797341247,
+ "at": 1797341338,
  "jobb": [
   {
    "text": "render.mjs",
@@ -162,6 +162,11 @@
    "text": "render.mjs",
    "vad": "render",
    "koad": 1797341247
+  },
+  {
+   "text": "produktion/youtube/mix/mix-abc-a-j/thumbnail/hjalte/klossar.mjs",
+   "vad": "render",
+   "koad": 1797341337
   }
  ]
 }
