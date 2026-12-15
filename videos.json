@@ -17827,5 +17827,13 @@
   "file": "produktion/youtube/mix/christmas-stories-en/christmas-stories-en.mp4",
   "status": "granska",
   "name": "Christmas Stories! (EN mix, 61 min)"
+ },
+ "087": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/087-1215-1547.mp4",
+  "duration": 13.0,
+  "rendered": "2026-12-15 15:47 (Körprov: refräng 1 (0:17–0:30), hunden flyger lågt över gården)",
+  "file": "avsnitt/087-flygplanet/film/korprov-087.mp4",
+  "status": "granska",
+  "name": "Flygplanet"
  }
 }
