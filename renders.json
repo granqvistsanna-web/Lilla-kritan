@@ -1,5 +1,5 @@
 {
- "at": 1797376352,
+ "at": 1797376354,
  "jobb": [
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken",
@@ -140,7 +140,8 @@
   {
    "text": "produktion/youtube/prenumerera. --en",
    "vad": "sätter ihop",
-   "koad": 1797376172
+   "koad": 1797376172,
+   "start": 1797376352
   },
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
