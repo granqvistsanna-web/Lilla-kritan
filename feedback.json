@@ -22520,5 +22520,35 @@
   "at": 1797366216501,
   "render": "2026-12-15 20:36 (Omgång 11: mönster i rosa (1:37) och blå (2:26))",
   "fixedAt": 1797368516627
+ },
+ "ff328ysvcfmxp56pde": {
+  "ep": "087",
+  "time": "0:09",
+  "sec": 9,
+  "tags": [],
+  "note": "more zoom in at dog",
+  "fixed": false,
+  "at": 1797365792498,
+  "render": "2026-12-15 20:59 (Hela sången, snabb rendering. Bakgrund som 082 Traktorn kör, ett hjul, större hund, molnen högre, ny gul fågel med blinkande öga.)"
+ },
+ "flvusqpcwdmxp570r2": {
+  "ep": "087",
+  "time": "0:03",
+  "sec": 3,
+  "tags": [],
+  "note": "rmeove sun and clouds",
+  "fixed": false,
+  "at": 1797365807246,
+  "render": "2026-12-15 20:59 (Hela sången, snabb rendering. Bakgrund som 082 Traktorn kör, ett hjul, större hund, molnen högre, ny gul fågel med blinkande öga.)"
+ },
+ "n9xlcgqdyvmxp58pge": {
+  "ep": "087",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "something odd happen to audio, song sounds odd",
+  "fixed": false,
+  "at": 1797365885918,
+  "render": "2026-12-15 20:59 (Hela sången, snabb rendering. Bakgrund som 082 Traktorn kör, ett hjul, större hund, molnen högre, ny gul fågel med blinkande öga.)"
  }
 }
