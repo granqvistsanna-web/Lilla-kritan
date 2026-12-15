@@ -1,5 +1,5 @@
 {
- "at": 1797347242,
+ "at": 1797347263,
  "jobb": [
   {
    "text": "produktion/youtube/mix/color-songs-en/intro --en",
@@ -14,14 +14,6 @@
    "vad": "sätter ihop",
    "koad": 1797341707,
    "start": 1797346654
-  },
-  {
-   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1797342115,
-   "start": 1797343003,
-   "slut": 1797343170,
-   "kod": 0
   },
   {
    "text": "satt-ihop.sh",
@@ -131,7 +123,9 @@
    "text": "render.mjs",
    "vad": "förhandsvisning",
    "koad": 1797346688,
-   "start": 1797347239
+   "start": 1797347239,
+   "slut": 1797347262,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/color-songs-en/color-songs-en.mp4",
