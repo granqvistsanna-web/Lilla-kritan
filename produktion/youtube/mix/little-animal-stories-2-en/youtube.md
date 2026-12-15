@@ -1,5 +1,5 @@
 # Little Animal Stories 2! (engelska mixen 2) – text till YouTube
-Uppladdning: se länken nedan (publik, 15 dec 2026). Länk: (läggs in efter uppladdningen)
+Uploaded 15 Dec 2026, public: https://youtu.be/AMEFxoBRA8A
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `little-animal-stories-2-en.mp4` (41:54, 1920×1080, byggd med `satt-ihop.sh`). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (lila strimma, "Animal Stories 2", "42 min", pandan). Inga pusselstunder: det finns bara två engelska pusselfilmer och båda är med i första mixen (Sanna: inga nya röster).
 
@@ -7,11 +7,11 @@ Kapitlen är skarvarna i `skarvar.txt`, avrundat nedåt.
 
 **CC BY-krediterna** kommer ur delarnas egna `en/youtube.md` (049, 027, 061, 054, 026); 028, 024, 058 och 029 har inga. `apple-studs` i 029 saknar källa i effekt-READMEt (Sanna kollar).
 
-**Inställningar:** Yes, it's made for kids. English (US). Publik. Spellistor: All episodes, Little Animal Stories.
+**Inställningar:** Yes, it's made for kids. English (US). Publik (Offentlig). Titeln kortad till 97 tecken (104 var för långt). Spellistor: All episodes, Little Animal Stories. AI-frågan (realistiskt innehåll): Nej.
 
 ## Titel
 ```
-Little Animal Stories 2! 📖 9 Stories for Toddlers – Sandcastles, Apple Picking, Bedtime | Tiny Crayon TV
+Little Animal Stories 2! 📖 9 Stories for Toddlers – Sandcastles, Apples, Bedtime | Tiny Crayon TV
 ```
 
 ## Beskrivning
