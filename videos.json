@@ -17916,5 +17916,13 @@
   "rendered": "2026-12-16 00:08 (Polska, Julia, förhandsvisning --snabb)",
   "file": "avsnitt/066-kaninen-och-vanten-i-boken/film/avsnitt-066-pl.mp4",
   "status": "granska"
+ },
+ "072-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/072-pl-1216-0011.mp4",
+  "duration": 225.3,
+  "rendered": "2026-12-16 00:12 (Polsk förhandsvisning (--snabb), Julia. Ingen polsktalande har lyssnat.)",
+  "file": "avsnitt/072-kaninen-och-isen-i-boken/film/avsnitt-072-pl.mp4",
+  "status": "granska",
+  "name": "072 Lód w książeczce (polska)"
  }
 }
