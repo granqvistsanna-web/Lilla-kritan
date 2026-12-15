@@ -1,5 +1,5 @@
 {
- "at": 1797375881,
+ "at": 1797376084,
  "jobb": [
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797368090,
    "start": 1797373740,
    "slut": 1797375156,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797368907,
-   "start": 1797368907,
-   "slut": 1797370115,
    "kod": 0
   },
   {
@@ -87,7 +79,9 @@
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen",
    "vad": "förhandsvisning",
    "koad": 1797370128,
-   "start": 1797375875
+   "start": 1797375875,
+   "slut": 1797376084,
+   "kod": 0
   },
   {
    "text": "avsnitt/087-flygplanet/scener",
