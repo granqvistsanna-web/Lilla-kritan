@@ -1,14 +1,6 @@
 {
- "at": 1797339565,
+ "at": 1797339584,
  "jobb": [
-  {
-   "text": "avsnitt/084-ett-tva-tre/scener/angen",
-   "vad": "förhandsvisning",
-   "koad": 1797313394,
-   "start": 1797313394,
-   "slut": 1797315123,
-   "kod": 0
-  },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "render.mjs",
    "vad": "förhandsvisning",
    "koad": 1797339563,
-   "start": 1797339563
+   "start": 1797339563,
+   "slut": 1797339584,
+   "kod": 0
   }
  ]
 }
