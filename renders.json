@@ -1,5 +1,5 @@
 {
- "at": 1797340420,
+ "at": 1797340422,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -120,6 +120,12 @@
    "start": 1797340414,
    "slut": 1797340419,
    "kod": 0
+  },
+  {
+   "text": "render.mjs",
+   "vad": "förhandsvisning",
+   "koad": 1797340419,
+   "start": 1797340419
   }
  ]
 }
