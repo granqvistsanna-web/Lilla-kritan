@@ -1,5 +1,5 @@
 {
- "at": 1797342776,
+ "at": 1797343004,
  "jobb": [
   {
    "text": "satt-ihop.sh",
@@ -7,14 +7,6 @@
    "koad": 1797340617,
    "start": 1797340618,
    "slut": 1797341433,
-   "kod": 0
-  },
-  {
-   "text": "render.mjs",
-   "vad": "förhandsvisning",
-   "koad": 1797340772,
-   "start": 1797340772,
-   "slut": 1797340823,
    "kod": 0
   },
   {
@@ -114,7 +106,9 @@
    "text": "render.mjs",
    "vad": "kontroll",
    "koad": 1797341571,
-   "start": 1797342776
+   "start": 1797342776,
+   "slut": 1797343003,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/little-animal-stories-2-en/satt-ihop.sh",
