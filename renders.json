@@ -1,5 +1,5 @@
 {
- "at": 1797376354,
+ "at": 1797376361,
  "jobb": [
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken",
@@ -147,6 +147,11 @@
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "kontroll",
    "koad": 1797376347
+  },
+  {
+   "text": "avsnitt/021-hunden-leker/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797376360
   }
  ]
 }
