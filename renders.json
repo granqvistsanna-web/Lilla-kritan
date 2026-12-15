@@ -1,5 +1,5 @@
 {
- "at": 1797345503,
+ "at": 1797345515,
  "jobb": [
   {
    "text": "produktion/youtube/mix/jahreszeiten-mix-de/satt-ihop.sh",
@@ -16,14 +16,6 @@
    "start": 1797341892,
    "slut": 1797341903,
    "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/little-animal-stories-2-en/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797341013,
-   "start": 1797341437,
-   "slut": 1797341445,
-   "kod": 254
   },
   {
    "text": "satt-ihop.sh",
@@ -151,7 +143,9 @@
    "text": "miniatyr-render.mjs",
    "vad": "render",
    "koad": 1797344875,
-   "start": 1797345479
+   "start": 1797345479,
+   "slut": 1797345515,
+   "kod": 0
   },
   {
    "text": "avsnitt/077-",
