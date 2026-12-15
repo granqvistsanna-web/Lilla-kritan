@@ -1,5 +1,5 @@
 {
- "at": 1797376172,
+ "at": 1797376266,
  "jobb": [
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken",
@@ -15,14 +15,6 @@
    "koad": 1797368911,
    "start": 1797373471,
    "slut": 1797375352,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797369174,
-   "start": 1797370116,
-   "slut": 1797372469,
    "kod": 0
   },
   {
@@ -95,7 +87,9 @@
    "text": "avsnitt/069-raven-och-applena-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797371126,
-   "start": 1797376088
+   "start": 1797376088,
+   "slut": 1797376265,
+   "kod": 0
   },
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/film/satt-ihop.sh",
