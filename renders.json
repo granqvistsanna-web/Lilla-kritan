@@ -1,5 +1,5 @@
 {
- "at": 1797370123,
+ "at": 1797370128,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken --en",
@@ -177,6 +177,11 @@
    "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797370123
+  },
+  {
+   "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen",
+   "vad": "förhandsvisning",
+   "koad": 1797370128
   }
  ]
 }
