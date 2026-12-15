@@ -1,5 +1,5 @@
 {
- "at": 1797313389,
+ "at": 1797313395,
  "jobb": [
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
@@ -120,6 +120,11 @@
    "start": 1797313382,
    "slut": 1797313389,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/084-ett-tva-tre/scener/angen",
+   "vad": "förhandsvisning",
+   "koad": 1797313394
   }
  ]
 }
