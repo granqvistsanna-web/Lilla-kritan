@@ -1,5 +1,5 @@
 {
- "at": 1797367857,
+ "at": 1797367863,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -132,6 +132,11 @@
    "start": 1797367761,
    "slut": 1797367834,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/087-flygplanet/scener/himlen",
+   "vad": "förhandsvisning",
+   "koad": 1797367862
   }
  ]
 }
