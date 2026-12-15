@@ -1,14 +1,6 @@
 {
- "at": 1797341905,
+ "at": 1797341922,
  "jobb": [
-  {
-   "text": "render.mjs",
-   "vad": "förhandsvisning",
-   "koad": 1797340419,
-   "start": 1797340419,
-   "slut": 1797340425,
-   "kod": 0
-  },
   {
    "text": "render.mjs",
    "vad": "förhandsvisning",
@@ -136,7 +128,9 @@
    "text": "produktion/youtube/mix/mix-abc-a-j/thumbnail/hjalte/klossar.mjs",
    "vad": "render",
    "koad": 1797341337,
-   "start": 1797341904
+   "start": 1797341904,
+   "slut": 1797341921,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/color-songs-en/intro --en",
