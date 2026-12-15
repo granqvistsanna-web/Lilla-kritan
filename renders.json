@@ -1,14 +1,6 @@
 {
- "at": 1797360748,
+ "at": 1797360894,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/scenmix.sh",
-   "vad": "render",
-   "koad": 1797347345,
-   "start": 1797347345,
-   "slut": 1797347965,
-   "kod": 0
-  },
   {
    "text": "avsnitt/066-kaninen-och-vanten-i-boken/scener/boken --de",
    "vad": "förhandsvisning",
@@ -136,7 +128,9 @@
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "förhandsvisning",
    "koad": 1797360732,
-   "start": 1797360747
+   "start": 1797360747,
+   "slut": 1797360893,
+   "kod": 0
   }
  ]
 }
