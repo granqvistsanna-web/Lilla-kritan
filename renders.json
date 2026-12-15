@@ -1,5 +1,5 @@
 {
- "at": 1797331735,
+ "at": 1797333131,
  "jobb": [
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
@@ -7,14 +7,6 @@
    "koad": 1797313394,
    "start": 1797313394,
    "slut": 1797315123,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
-   "vad": "render",
-   "koad": 1797313599,
-   "start": 1797314247,
-   "slut": 1797314283,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797331732,
-   "start": 1797331732
+   "start": 1797331732,
+   "slut": 1797333131,
+   "kod": 0
   }
  ]
 }
