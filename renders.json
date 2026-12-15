@@ -1,5 +1,5 @@
 {
- "at": 1797340441,
+ "at": 1797340448,
  "jobb": [
   {
    "text": "render.mjs",
@@ -120,6 +120,11 @@
    "start": 1797340434,
    "slut": 1797340440,
    "kod": 0
+  },
+  {
+   "text": "render.mjs",
+   "vad": "förhandsvisning",
+   "koad": 1797340448
   }
  ]
 }
