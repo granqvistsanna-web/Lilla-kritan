@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=block">
+<style>
+body{margin:0;width:1280px;height:720px;overflow:hidden;position:relative;font-family:Fredoka,sans-serif;background:#fff}
+.p{position:absolute;top:0;height:720px;width:320px;overflow:hidden}
+.mark{position:absolute;left:0;right:0;bottom:0;height:150px}
+.p img.h{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);height:350px;filter:drop-shadow(0 8px 0 rgba(0,0,0,.12))}
+.p img.m{position:absolute;top:196px;left:34px;height:70px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.14))}
+.p b{position:absolute;top:236px;left:0;right:0;text-align:center;color:#fff;font-weight:700;font-size:68px;text-shadow:0 5px 0 var(--sk)}
+.et{position:absolute;left:44px;top:34px;background:#FFD43B;border:8px solid #fff;border-radius:60px;padding:6px 40px 10px;font-weight:700;font-size:92px;color:#3A2414;z-index:5;line-height:1.05}
+.cir{position:absolute;right:-60px;bottom:-60px;width:250px;height:250px;border-radius:50%;background:#FFD43B;border:8px solid #fff;z-index:6;color:#3A2414;font-weight:700;text-align:left}
+.cir span{position:absolute;left:44px;top:36px;font-size:96px;line-height:1}.cir i{position:absolute;left:50px;top:126px;font-size:50px;font-style:normal}
+</style>
+<div class="p" style="left:0;--sk:rgba(20,80,110,.55);background:linear-gradient(#8FD3F5,#2F8FD6)"><div class="mark" style="background:#7CCB5A;border-top:7px solid #fff"></div><img class="h" src="/avsnitt/065-varen-i-boken/thumbnail/hjalte-klipp.png"><b>Spring</b></div>
+<div class="p" style="left:320px;--sk:rgba(20,70,120,.55);background:linear-gradient(#74C8F7,#2A8FD8)"><div class="mark" style="background:#5DBB4A;border-top:7px solid #fff"></div><img class="h" style="height:325px" src="/avsnitt/062-sommaren-i-boken/thumbnail/hjalte-klipp.png"><b>Summer</b></div>
+<div class="p" style="left:640px;--sk:rgba(20,70,80,.55);background:linear-gradient(#9ED5DE,#3E8FA6)"><div class="mark" style="background:#C9712E;border-top:7px solid #fff"></div><img class="h" src="/avsnitt/063-hosten-i-boken/thumbnail/hjalte-klipp.png"><b>Fall</b></div>
+<div class="p" style="left:960px;--sk:rgba(30,60,120,.55);background:linear-gradient(#A9D6F5,#3D7FCB)"><div class="mark" style="background:#F4F8FF;border-top:7px solid #fff"></div><img class="h" style="height:390px;left:42%" src="/avsnitt/064-vintern-i-boken/thumbnail/hjalte-klipp.png"><b>Winter</b></div>
+<div style="position:absolute;left:319px;top:0;width:6px;height:720px;background:#fff"></div><div style="position:absolute;left:639px;top:0;width:6px;height:720px;background:#fff"></div><div style="position:absolute;left:959px;top:0;width:6px;height:720px;background:#fff"></div>
+<div class="et">Learn the Seasons</div>
+<div class="cir"><span>50</span><i>min</i></div>
+<script>document.fonts.load('700 100px Fredoka','Learn the Seasons Spring Summer Fall Winter 50 min').then(()=>Promise.all([...document.images].map(i=>i.decode()))).then(()=>document.body.dataset.klar=1)</script>
