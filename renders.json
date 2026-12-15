@@ -1,5 +1,5 @@
 {
- "at": 1797313407,
+ "at": 1797313572,
  "jobb": [
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
@@ -132,6 +132,11 @@
    "vad": "render",
    "koad": 1797313405,
    "start": 1797313405
+  },
+  {
+   "text": "produktion/youtube/mix/scenmix.sh",
+   "vad": "render",
+   "koad": 1797313571
   }
  ]
 }
