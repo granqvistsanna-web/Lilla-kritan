@@ -1,5 +1,5 @@
 {
- "at": 1797372469,
+ "at": 1797372472,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -150,7 +150,8 @@
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen",
    "vad": "förhandsvisning",
-   "koad": 1797369764
+   "koad": 1797369764,
+   "start": 1797372472
   },
   {
    "text": "avsnitt/021-hunden-leker/scener/lekplatsen",
