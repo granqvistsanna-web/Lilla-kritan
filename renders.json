@@ -1,14 +1,6 @@
 {
- "at": 1797341709,
+ "at": 1797341891,
  "jobb": [
-  {
-   "text": "render.mjs",
-   "vad": "förhandsvisning",
-   "koad": 1797340408,
-   "start": 1797340408,
-   "slut": 1797340414,
-   "kod": 0
-  },
   {
    "text": "render.mjs",
    "vad": "förhandsvisning",
@@ -85,7 +77,9 @@
    "text": "produktion/youtube/mix/jahreszeiten-mix-de/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797340819,
-   "start": 1797341452
+   "start": 1797341452,
+   "slut": 1797341890,
+   "kod": 0
   },
   {
    "text": "render.mjs",
