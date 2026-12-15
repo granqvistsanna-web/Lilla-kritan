@@ -1,0 +1,46 @@
+01-en-bok  [warm] Ein Buch!
+02-ett-stort-falt  [happy] Schau mal, ein ganz großes Feld!
+03-hej-leoparden  [happy] Da ist ja der Leopard! Hallo, kleiner Leopard!
+04-full-skottkarra  [curious] Oh, was ist denn in der Schubkarre?
+04b-en-spade  [happy] Eine Schaufel!
+04c-en-kratta  [happy] Ein Rechen!
+04d-en-vattenkanna  [happy] Und eine Gießkanne!
+05-vad-vaxer-har  [curious] Schau mal, das Schild! Was wächst denn hier?
+06-morotter  [happy] Möhren! Hier wachsen Möhren!
+07-ska-du-vattna  [curious] Willst du die Möhren gießen, kleiner Leopard?
+08-vattna-med  [curious] Hm… womit gießen wir sie denn?
+09-vattenkannan  [happy] Ja! Mit der Gießkanne!
+10-vattna-vattna  [playful] Plitsch, platsch!
+11-nu-vaxer-de  [warm] Oh! Die Möhren werden größer!
+12-en-fagel  [happy] Da kommt ja ein blauer Vogel! Hallo, kleiner Vogel!
+13-fageln-ater  [surprised] Huch! Der Vogel knabbert an den Möhren!
+14-nej-bort  [playful] Nein, nein, kleiner Vogel! Husch, husch!
+15-fageln-ar-borta  [warm] So! Der Vogel ist weggeflogen.
+16-tva-faglar  [surprised] Oh nein! Jetzt sind es zwei Vögel!
+16a-bla-och-rod  [curious] Ein blauer Vogel… und ein roter Vogel!
+16b-nej-bort-faglarna  [playful] Nein, nein, ihr Vögel! Husch, husch!
+17-varje-gang  [playful] Immer wenn der Leopard sich umdreht, kommen die Vögel wieder!
+18-hinner-inte-vaxa  [warm] Knabber, knabber! So können die Möhren nicht groß werden.
+19-vad-gor-vi-nu  [curious] Hm… was machen wir jetzt?
+20-nagot-med-hatt  [curious] Schau mal, der Malstift malt was mit einem großen Hut. Was wird das wohl?
+21-en-fagelskramma  [happy] Eine Vogelscheuche! Bitte schön, kleiner Leopard.
+22-tack-kritan  [happy] Danke, lieber Malstift!
+23-haller-sig-borta  [happy] Jetzt bleiben die Vögel weg!
+24-faglarna-ar-hungriga  [warm] Oje, aber die Vögel haben Hunger.
+25-ritar-i-tradet  [curious] Der Malstift malt was in den Baum. Was wird das wohl?
+26-en-talgboll  [happy] Ein Meisenknödel! Bitte schön, ihr Vögel!
+27-ater-fron-i-stallet  [happy] Jetzt haben die Vögel ihr eigenes Futter. Leckere Körner!
+28-god-natt  [warm] Die Sonne geht unter. Gute Nacht, kleiner Leopard!
+29-nasta-dag  [happy] Ein neuer Tag! Guten Morgen, kleiner Leopard!
+30-vad-de-har-vaxt  [surprised] Huch! Wie groß die Möhren geworden sind!
+31-dags-att-skorda  [happy] Jetzt wird geerntet!
+32-upp-och-ner  [playful] Raus mit der Möhre… und rein in die Schubkarre!
+33-karran-ar-full  [happy] Die Schubkarre ist voll!
+34-fem-morotter  [happy] Wir zählen! Eins… zwei… drei… vier… fünf! Fünf Möhren!
+35-rolig-dag  [warm] Das war ein toller Tag auf dem Feld!
+36-kora-hem  [curious] Was sagst du, kleiner Leopard? Du bringst die Möhren nach Hause?
+37-bra-ide  [happy] Ja, gute Idee!
+38-da-sager-vi-hej-da  [warm] Jetzt sagen wir Tschüss.
+39-hej-da-fagelskramman  [warm] Tschüss, Vogelscheuche!
+40-hej-da-faglarna  [warm] Tschüss, ihr Vögel!
+41-hej-da-leoparden  [happy] Tschüss, kleiner Leopard! Bis bald!

@@ -1,0 +1,67 @@
+01-en-bok  [warm] Schau mal, ein Buch!
+02-titta-en-bondgard  [happy] Oh, ein Bauernhof!
+66-kritan-ritar-nagot  [curious] Der Malstift malt was.
+05-vad-blir-det  [curious] Was wird das wohl?
+06-ett-stall  [happy] Ein Stall!
+07-hej-leoparden  [happy] Da ist ja der Leopard! Hallo, kleiner Leopard!
+08-halsa-pa-djuren  [curious] Willst du die Tiere besuchen, kleiner Leopard?
+67-ja-vad-kul  [happy] Au ja, toll!
+11-hor-du  [curious] Hörst du das?
+31-vem-bor-i-stallet  [curious] Wer wohnt denn im Stall?
+32-hej-hasten  [happy] Ein Pferd! Hallo, liebes Pferd!
+50-korg-morotter  [happy] Oh, ein Korb mit Möhren!
+51a-varsagod-hasten  [warm] Bitte schön, liebes Pferd!
+52-mums  [happy] Mmm, lecker!
+68-vad-sager-hasten  [curious] Wie macht das Pferd?
+69-den-gnaggar  [playful] Ihihi! So macht das Pferd!
+59-halsa-pa-fler  [curious] Willst du noch mehr Tiere besuchen, kleiner Leopard?
+73-ja-kom-fler-djur  [happy] Ja! Komm, wir gehen weiter!
+10-stor-lada  [happy] Schau mal, eine große Scheune!
+12-vem-bor-i-ladan  [curious] Und wer wohnt in der Scheune?
+13-hej-katten  [happy] Eine Katze! Hallo, liebe Katze!
+14-en-kattunge  [surprised] Oh! Ein Katzenbaby!
+15-tre-kattungar  [happy] Eins, zwei, drei! Drei Katzenbabys!
+16-vad-sota  [warm] Ach, wie süß!
+61-kattungarna-mjau  [happy] Die Katzenbabys machen miau!
+62-brun-gra-svart  [warm] Ein braunes, ein graues und ein schwarzes.
+70-vart-tog-svarta  [surprised] Oh! Wo ist das schwarze Katzenbaby hin?
+71-gomt-sig  [curious] Weg ist es! Ganz weg!
+64-kan-du-hitta  [curious] Kannst du es finden?
+65-tittut  [happy] Kuckuck! Da ist es ja!
+18-nasta-djur  [happy] Komm, wir suchen das nächste Tier!
+19-en-hundkoja  [happy] Schau mal, eine Hundehütte!
+20-hej-hunden  [happy] Ein Hund! Hallo, kleiner Hund!
+21-vill-du-leka  [curious] Willst du spielen, kleiner Hund?
+83-vad-ska-vi-leka-med  [curious] Hm… womit können wir denn spielen?
+23-langt-och-smalt  [curious] Der Malstift malt was Langes und Dünnes. Was wird das wohl?
+24-en-pinne  [happy] Ein Stock! Bitte schön, kleiner Leopard.
+25-tack-kritan  [happy] Danke, lieber Malstift!
+74-kasta  [playful] Und weg!
+75-hamta  [playful] Hol den Stock!
+27-en-gang-till  [playful] Noch mal!
+28-leoparden-blot  [surprised] Huch! Jetzt ist der Leopard ganz nass!
+29-till-stallet  [happy] Komm, kleiner Hund! Wir gehen zum Stall.
+30-stor-hage  [happy] Oh, eine große Wiese!
+72-vem-mer-bor-i-stallet  [curious] Wer wohnt denn noch im Stall?
+49-vem-ar-det  [curious] Wer ist das denn?
+33-dar-ar-asnan  [surprised] Oh! Ein Esel!
+34-asnan-komma-ut  [curious] Willst du nicht rauskommen, kleiner Esel?
+56-hunden-kan-hjalpa  [happy] Der Hund kann helfen!
+57-dar-kommer-asnan  [happy] Da kommt der Esel! Hallo, kleiner Esel!
+51b-varsagod-asnan  [warm] Bitte schön, kleiner Esel!
+84-vad-sager-asnan  [curious] Wie macht der Esel?
+85-den-sager-tack  [happy] I-aah! Das heißt danke!
+37-klippeti-klopp  [playful] Klipp, klapp, klipp, klapp!
+60-hasten-kom-ocksa  [happy] Oh, das Pferd ist auch da!
+38-katterna-kom  [happy] Und da kommen die Katze und die Katzenbabys!
+39-alla-djuren  [happy] Schau mal, alle Tiere!
+53-ska-vi-rakna  [cheerful] Komm, wir zählen die Tiere!
+54-en-till-sju  [happy] Eins. Zwei. Drei. Vier. Fünf. Sechs. Sieben!
+55-sju-djur  [happy] Sieben Tiere!
+76-vad-kul-halsa  [happy] Juhu! Das war ein schöner Besuch!
+77-dags-att-saga-hej-da  [warm] Bald besuchen wir sie wieder. Aber jetzt sagen wir Tschüss.
+78-hej-da-stallet  [warm] Tschüss, Stall!
+79-hej-da-hasten-asnan  [warm] Tschüss, liebes Pferd! Tschüss, kleiner Esel!
+80-hej-da-hunden  [warm] Tschüss, kleiner Hund!
+81-hej-da-katterna  [warm] Tschüss, liebe Katze! Tschüss, ihr Katzenbabys!
+82-hej-da-leoparden  [happy] Tschüss, kleiner Leopard! Bis bald!

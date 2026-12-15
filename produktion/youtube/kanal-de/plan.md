@@ -275,3 +275,36 @@ De engelska manusen är 2 500–3 800 tecken per bok i filerna (med taggar och a
 1. Är de sex rätt, eller ska 059 Blåbär med (med ett annat ord, t.ex. *Beeren*)?
 2. Ska varje film publiceras för sig först (2–3 i veckan, vintern i januari) och mixen ut när den sista är klar, eller allt direkt som med de engelska mixarna?
 3. Fortfarande har ingen tysktalande lyssnat på en enda film. Det är värt att göra före sex filmer till.
+
+## Omgång 7: Auf dem Bauernhof, en tredje tysk mix (plan 15 dec 2026)
+
+Sanna 15 dec 2026: *"more german translations"*, *"my goal is to have more mixes live"*. Bondgårdsböckerna med leoparden är de som var kvar efter omgång 6 (se *Väljs bort* ovan). Med 077, som redan är ute på tyska, blir de en mix utan något nytt intro.
+
+| Avsnitt | Arbetstitel | Svensk film | Läge |
+|---|---|---|---|
+| 077 Leoparden mjölkar kon | Wir melken die Kuh | | **finns på tyska** (4:45) |
+| 075 Leoparden matar djuren | Der Leopard füttert die Tiere | 6:32 (EN 6:59) | manus klart 15 dec |
+| 076 Leoparden hälsar på djuren | Der Leopard besucht die Tiere | 5:43 (EN 6:35) | manus klart 15 dec |
+| 080 Leoparden odlar morötter | Der Leopard pflanzt Möhren | 4:32 (ingen EN-film) | manus klart 15 dec |
+
+**Mixen:** 077 → 075 → 076 → 080, ca 23–24 min. Bygget efter `../mix/jahreszeiten-mix-de/` (bokintrot en gång, Storybook Lullaby, prenumerera-kortet före outrot, kritövergång i skarvarna). Titel (förslag, putsas): *Auf dem Bauernhof 🐄 4 Bilderbuchgeschichten für Kleinkinder: Kuh, Schwein, Pferd und Möhren | Kleine Kreide*.
+
+### Manusen (`de/rost.txt`, samma radnamn som `en/rost.txt`)
+
+- **Fasta ord:** *Scheune*, *liebe Kuh*, *kleiner Leopard* som i 077; *Schubkarre*, *Rechen*, *Möhre*, *Schaufel* som i 068/069; djuren *fressen* och får *Futter*.
+- **Djurlätena** som lek: *Wer macht denn da muh / grunz / mäh / gack, gack, gack / piep?* (075), *Wie macht das Pferd? Ihihi!* och *Wie macht der Esel? I-aah!* (076). Tittut är *Kuckuck!*, hovarna *Klipp, klapp*.
+- **080:** vattenkannan *Plitsch, platsch!*, fåglarna *Husch, husch!*, talgbollen *Meisenknödel*, skörden *Raus mit der Möhre… und rein in die Schubkarre!* (spelas fem gånger).
+- **Två slut som inte låter lika** i mixen: 075 *War das ein schöner Tag auf dem Bauernhof!*, 080 *Das war ein toller Tag auf dem Feld!*
+- **Lyssna extra på:** *Meisenknödel*, *Vogelscheuche*, *Gießkanne*, *Matschpfütze*, *kugelrund*, *Katzenbabys*, *I-aah*, *Ihihi*.
+- **Ordtider att mäta på tyska:** 075 `ORD` (a90, a91, r91, r83, r92, hej07, hej41: *liebe Kuh* är längre än *cow*, så kons mu flyttas); 076 `ORD` (talen i 54); 080 `ORD32` (*Raus*, *rein*) och `TAL` (talen i 34).
+- **Kostnad:** ca 5 600 talade tecken (075 2 100, 076 1 900, 080 1 650), med taggar och omtagningar **ca 11 000 tecken** i ElevenLabs. Inga nya djurljud för leoparden; kolla att hälsningarna i avsnitten finns i `DE_FIL`.
+
+### Kod
+
+- 075 och 076 har `EN`-växel i `rader.mjs` som 077: lägg till `DE` på samma sätt.
+- **080 har ingen språkväxel alls** (ingen engelsk film). Den byggs först, och sedan blir den engelska filmen också nästan gratis.
+
+### Beslut för Sanna
+
+1. Ja till inspelning av 075, 076 och 080 (ca 11 000 tecken)?
+2. Omgång 6 (*Geschichten im Buch*) är redan inspelad (rösterna i `assets/ljud/roster/*-de/`) och blir mix nummer två. *Auf dem Bauernhof* blir nummer tre.

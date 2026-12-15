@@ -1,0 +1,76 @@
+62-en-bok  [warm] Ein Buch!
+63-en-bondgard  [happy] Oh, ein Bauernhof!
+03-var-ar-ladan  [curious] Aber wo ist die Scheune?
+04-kritan-ritar-stort  [warm] Schau mal, der Malstift malt was Großes!
+05-vad-blir-det  [curious] Was wird das wohl?
+06-rod-lada  [happy] Eine rote Scheune!
+07-hej-leoparden  [happy] Da ist ja der Leopard! Hallo, kleiner Leopard!
+44-ska-du-mata-djuren  [curious] Willst du die Tiere füttern, kleiner Leopard?
+89-var-ar-maten  [curious] Hm… aber wo ist das Futter?
+14-ritar-med-hjul  [curious] Der Malstift malt was mit einem Rad. Was wird das wohl?
+15-skottkarra  [happy] Eine Schubkarre voller Futter! Bitte schön, kleiner Leopard.
+16-tack-kritan  [happy] Danke, lieber Malstift!
+45-nu-ska-leoparden-mata  [cheerful] Los, wir füttern die Tiere!
+46-en-hostack  [happy] Oh, ein großer Heuhaufen!
+09-hor-du  [curious] Hörst du das?
+10-vem-sager-mu  [curious] Wer macht denn da muh?
+11-en-ko  [happy] Eine Kuh! Hallo, liebe Kuh!
+12-kon-ar-hungrig  [warm] Oh, die Kuh hat Hunger.
+51-har-kommer-maten  [cheerful] Da kommt der Leopard mit dem Futter!
+17-mumsa-mumsa  [playful] Mampf, mampf, mampf.
+18-kon-ater-ho  [warm] Leckeres Heu für die Kuh!
+54-du-var-hungrig  [chuckles] Oh, du hattest aber Hunger!
+57-nasta-djur  [cheerful] Komm, wir gehen zum nächsten Tier!
+47-en-lerpol  [surprised] Oh! Eine Matschpfütze!
+20-vem-sager-noff  [curious] Wer macht denn da grunz, grunz?
+21-en-gris  [happy] Ein Schwein! Hallo, kleines Schwein!
+52-hungrig-grisen  [curious] Hast du auch Hunger, kleines Schwein?
+23-grisen-ater-apple  [happy] Happs! Das Schwein frisst einen Apfel.
+64-ett-apple-till  [curious] Willst du noch einen Apfel, kleines Schwein?
+65-applen-i-tradet  [happy] Oh, da hängen Äpfel im Baum!
+90-ett-apple  [happy] Ein Apfel!
+66-vill-du-ha-fler  [curious] Willst du noch mehr?
+91-tva-applen  [happy] Eins, zwei! Zwei Äpfel!
+67-annu-fler  [playful] Noch mehr?
+68-vad-manga-applen  [surprised] Huch! So viele Äpfel!
+69-proppmatt  [chuckles] Haha! Dein Bauch ist ja kugelrund!
+58-vem-far-mat-nu  [curious] Wer bekommt jetzt Futter?
+48-en-stor-hage  [happy] Schau mal, eine große grüne Wiese!
+25-vem-sager-ba  [curious] Wer macht denn da mäh?
+26-ett-lamm  [happy] Ein Lamm! Hallo, kleines Lamm!
+53-hungrig-lammet  [curious] Hast du auch Hunger, kleines Lamm?
+85-har-far-du-ho  [warm] Hier, kleines Lamm! Heu für dich!
+86-vad-vill-du-ha  [surprised] Oh! Kein Heu? Was magst du denn lieber?
+87-har-du-morot  [curious] Hast du eine Möhre, kleiner Leopard?
+28-lammet-ater-morot  [warm] Mmm, das Lamm mag Möhren!
+56-lammet-ar-matt  [warm] Fertig! Das Lamm ist satt.
+59-vidare  [cheerful] Und weiter zum nächsten Tier!
+49-ett-litet-hus  [happy] Schau mal, ein kleines Haus!
+79-vem-sager-bababa  [curious] Wer macht denn da gack, gack, gack?
+31-en-hona  [happy] Ein Huhn! Hallo, liebes Huhn!
+61-hungrig-honan  [curious] Hast du Hunger, liebes Huhn?
+32-oj-korn  [surprised] Oh! Körner!
+33-honan-ater-korn  [playful] Pick, pick! Leckere Körner!
+81-oj-vad-hander  [curious] Oh! Was passiert denn da?
+82-titta  [warm] Schau mal!
+34-oj-ett-agg  [surprised] Ein Ei!
+70-tva-agg  [happy] Zwei Eier!
+71-tre-agg  [happy] Drei Eier!
+83-ett-tva-tre-agg  [happy] Eins, zwei, drei! Drei Eier! Juhu!
+72-agget-ror-sig  [surprised] Huch! Das Ei wackelt!
+73-vem-sager-pip  [curious] Wer macht denn da piep?
+74-en-kyckling  [happy] Ein Küken! Hallo, kleines Küken!
+75-en-till  [surprised] Noch eins!
+76-och-en-till  [happy] Und noch eins!
+84-ah-vad-sota  [warm] Ach, wie süß!
+92-tre-kycklingar  [happy] Eins, zwei, drei! Drei kleine Küken!
+60-alla-fatt-mat  [happy] Geschafft! Alle Tiere haben ihr Futter!
+93-bra-jobbat  [warm] Toll gemacht, kleiner Leopard!
+50-tillbaka-pa-garden  [happy] Jetzt sind wir wieder bei der Scheune!
+78-alla-djuren  [happy] Schau mal, alle Tiere!
+36-fin-dag  [warm] War das ein schöner Tag auf dem Bauernhof!
+39-da-sager-vi-hej-da  [warm] Jetzt sagen wir Tschüss.
+40-hej-da-ladan  [warm] Tschüss, Scheune!
+41-hej-da-kon-grisen  [warm] Tschüss, liebe Kuh! Tschüss, kleines Schwein!
+42-hej-da-lammet-honan  [warm] Tschüss, kleines Lamm! Tschüss, liebes Huhn!
+43-hej-da-leoparden  [happy] Tschüss, kleiner Leopard! Bis bald!
