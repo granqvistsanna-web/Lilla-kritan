@@ -1,5 +1,5 @@
 {
- "at": 1797347271,
+ "at": 1797347334,
  "jobb": [
   {
    "text": "produktion/youtube/mix/color-songs-en/intro --en",
@@ -14,14 +14,6 @@
    "vad": "sätter ihop",
    "koad": 1797341707,
    "start": 1797346654
-  },
-  {
-   "text": "satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797342544,
-   "start": 1797342544,
-   "slut": 1797344634,
-   "kod": 0
   },
   {
    "text": "satt-ihop.sh",
@@ -123,7 +115,9 @@
    "text": "produktion/youtube/mix/color-songs-en/color-songs-en.mp4",
    "vad": "render",
    "koad": 1797347240,
-   "start": 1797347271
+   "start": 1797347271,
+   "slut": 1797347333,
+   "kod": 0
   },
   {
    "text": "render.mjs",
