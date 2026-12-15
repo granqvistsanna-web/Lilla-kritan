@@ -1,14 +1,6 @@
 {
- "at": 1797367504,
+ "at": 1797367637,
  "jobb": [
-  {
-   "text": "avsnitt/087-flygplanet/scener/himlen",
-   "vad": "förhandsvisning",
-   "koad": 1797363976,
-   "start": 1797363976,
-   "slut": 1797363976,
-   "kod": 1
-  },
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "förhandsvisning",
@@ -146,7 +138,14 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797367501,
-   "start": 1797367502
+   "start": 1797367502,
+   "slut": 1797367636,
+   "kod": 0
+  },
+  {
+   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
+   "vad": "kort bit",
+   "koad": 1797367636
   }
  ]
 }
