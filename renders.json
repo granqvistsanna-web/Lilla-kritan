@@ -1,14 +1,6 @@
 {
- "at": 1797367414,
+ "at": 1797367502,
  "jobb": [
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1797363193,
-   "start": 1797363193,
-   "slut": 1797363323,
-   "kod": 0
-  },
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "förhandsvisning",
@@ -146,7 +138,9 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797367412,
-   "start": 1797367412
+   "start": 1797367412,
+   "slut": 1797367501,
+   "kod": 0
   }
  ]
 }
