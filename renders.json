@@ -1,5 +1,5 @@
 {
- "at": 1797343170,
+ "at": 1797343172,
  "jobb": [
   {
    "text": "satt-ihop.sh",
@@ -145,7 +145,8 @@
   {
    "text": "satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797342599
+   "koad": 1797342599,
+   "start": 1797343171
   },
   {
    "text": "render.mjs",
