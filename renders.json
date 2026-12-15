@@ -1,5 +1,5 @@
 {
- "at": 1797341707,
+ "at": 1797341709,
  "jobb": [
   {
    "text": "render.mjs",
@@ -162,6 +162,11 @@
    "text": "render.mjs",
    "vad": "kontroll",
    "koad": 1797341571
+  },
+  {
+   "text": "produktion/youtube/mix/little-animal-stories-2-en/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797341707
   }
  ]
 }
