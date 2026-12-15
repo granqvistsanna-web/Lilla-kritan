@@ -1,5 +1,5 @@
 {
- "at": 1797370061,
+ "at": 1797370063,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -140,7 +140,8 @@
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/scener/boken",
    "vad": "förhandsvisning",
-   "koad": 1797368960
+   "koad": 1797368960,
+   "start": 1797370062
   },
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
