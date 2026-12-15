@@ -1,14 +1,6 @@
 {
- "at": 1797375527,
+ "at": 1797375671,
  "jobb": [
-  {
-   "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet --en",
-   "vad": "förhandsvisning",
-   "koad": 1797367284,
-   "start": 1797367841,
-   "slut": 1797368612,
-   "kod": 0
-  },
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "förhandsvisning",
@@ -158,7 +150,9 @@
    "text": "avsnitt/072-kaninen-och-isen-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797375179,
-   "start": 1797375510
+   "start": 1797375510,
+   "slut": 1797375671,
+   "kod": 0
   },
   {
    "text": "avsnitt/066-kaninen-och-vanten-i-boken/film/satt-ihop.sh",
