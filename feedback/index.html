@@ -96,6 +96,9 @@ h2.sec:first-of-type { margin-top: 0; }
 .cmeta .name { color: var(--ink); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cmeta .when { grid-column: 2; font-size: 12.5px; color: var(--ink-4); font-variant-numeric: tabular-nums; }
 .cmeta .when.new { color: var(--ember); }
+.cmeta .state { grid-column: 2; display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+.cmeta .state .file { grid-column: 2; font-weight: 400; color: var(--ink-4); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dot.prov { background: var(--warn); } .dot.okand { background: var(--ink-5); }
 
 /* Att göra + Alla: lists on a surface */
 .panel { background: var(--surface); border-radius: var(--r-card); padding: var(--s-4) var(--s-8); }
@@ -497,7 +500,7 @@ function updated() {
   $("#updated").textContent = t ? "Uppdaterad " + when(new Date(t)) : "";
 }
 
-function card(e) {
+function card(e, extra = "") {
   const v = V(e.id), n = openItems().filter(i => i.ep === e.id).length, nu = isNew(e.id), d = rDate(v.rendered);
   const pic = (v.stills || [])[0];
   const media = v.video ? `<video muted playsinline preload="metadata" data-src="${esc(v.video)}#t=4"></video>` : pic ? `<img src="${esc(pic.src)}" alt="" loading="lazy">` : "";
@@ -506,7 +509,7 @@ function card(e) {
     <div class="tl">${nu ? `<span class="pill ink">Ny</span>` : ""}${tag ? `<span class="pill">${esc(tag)}</span>` : ""}</div>
     ${n ? `<div class="tr"><span class="pill ink">${n} öppna</span></div>` : ""}</div>
     <div class="cmeta"><span class="num">${/^B-|-bg$/.test(e.id) ? "" : esc(e.id)}</span><span class="name">${esc(shortName(e.id))}</span>
-    <span class="when${nu ? " new" : ""}">${statusOf(e.id) === "klar" && v.approved ? "godkänd " + esc(when(new Date(v.approved))) : d ? "renderad " + esc(when(d)) : ""}</span></div></button>`;
+    <span class="when${nu ? " new" : ""}">${statusOf(e.id) === "klar" && v.approved ? "godkänd " + esc(when(new Date(v.approved))) : d ? "renderad " + esc(when(d)) : ""}</span>${extra}</div></button>`;
 }
 // Allt som väntar på Sanna ligger här, även shorts (Sanna 2026-12-13: hon hittade dem inte under Engelska, Tyska och Alla videor)
 const shortsToReview = () => ALL.filter(e => isShort(e.id) && statusOf(e.id) === "granska" && hasMedia(e.id)).sort(byNewest);
@@ -544,11 +547,24 @@ function renderTodo() {
 // Att publicera: approved videos (status klar), oldest approval first = the publishing queue
 const approvedAt = id => V(id).approved || +(rDate(V(id).rendered) || 0);
 const ready = () => ALL.filter(e => !isBg(e.id) && !isShort(e.id) && statusOf(e.id) === "klar").sort((a, b) => approvedAt(a.id) - approvedAt(b.id));
+// Slutrenderad eller bara förhandsvisning: final: true/false i videos.json, annars anteckningen i rendered
+const renderKind = id => {
+  const v = V(id), n = rNote(v.rendered);
+  if (v.final != null) return v.final ? "klar" : "prov";
+  if (/inte slutrender|slutrender\w* [^.]*efter ja/i.test(n)) return "prov";
+  if (/slutrender|full kvalitet|final render|slutfilm|slutversion|1080|i molnet/i.test(n)) return "klar";
+  return /förhandsvisning|--snabb|\bsnabb|preview|960/i.test(n) ? "prov" : "okand";
+};
+const PUB_GROUPS = [["klar", "Klara att ladda upp", "Slutrenderad, klar att ladda upp"], ["prov", "Slutrendera först", "Bara förhandsvisning, slutrendera först"], ["okand", "Oklart om de är slutrenderade", "Oklart om den är slutrenderad"]];
+function pubCard(e) {
+  const k = renderKind(e.id), file = (V(e.id).file || "").split("/").pop();
+  return card(e, `<span class="state"><span class="dot ${k}"></span>${PUB_GROUPS.find(g => g[0] === k)[2]}</span>${k === "klar" && file ? `<span class="state"><span class="file">${esc(file)}</span></span>` : ""}`);
+}
 function renderPub() {
-  const r = ready();
-  $("#pubLead").textContent = !loaded ? "Laddar…" : r.length ? `${r.length} godkända, i den ordning de godkändes. Sätt status Schemalagd eller Live när de är uppe.` : "";
-  const groups = ORDER.map(t => [t, r.filter(e => typeOf(e.id) === t)]).filter(g => g[1].length);
-  put($("#pubBody"), groups.length ? groups.map(([t, eps]) => `<h2 class="sec">${TYPES.find(x => x[0] === t)[1]} <span class="cnt">${eps.length}</span></h2><div class="cards">${eps.map(card).join("")}</div>`).join("")
+  const r = ready(), n = k => r.filter(e => renderKind(e.id) === k).length;
+  $("#pubLead").textContent = !loaded ? "Laddar…" : r.length ? `${r.length} godkända: ${n("klar")} klara att ladda upp${n("prov") ? `, ${n("prov")} behöver slutrenderas` : ""}${n("okand") ? `, ${n("okand")} oklara` : ""}. Sätt status Schemalagd eller Live när de är uppe.` : "";
+  const groups = PUB_GROUPS.map(([k, h]) => [h, r.filter(e => renderKind(e.id) === k)]).filter(g => g[1].length);
+  put($("#pubBody"), groups.length ? groups.map(([h, eps]) => `<h2 class="sec">${h} <span class="cnt">${eps.length}</span></h2><div class="cards">${eps.map(pubCard).join("")}</div>`).join("")
     : `<div class="empty">${loaded ? "Inget godkänt än. Tryck Godkänn på en video när den är klar." : "Laddar…"}</div>`);
 }
 // Renderas: molnet läses direkt ur GitHub Actions, datorns kö ur renders.json (verktyg/renderlage.py).
