@@ -1,5 +1,5 @@
 {
- "at": 1797339641,
+ "at": 1797339653,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -7,14 +7,6 @@
    "koad": 1797313701,
    "start": 1797314288,
    "slut": 1797315551,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
-   "vad": "render",
-   "koad": 1797314327,
-   "start": 1797315125,
-   "slut": 1797315133,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "render.mjs",
    "vad": "förhandsvisning",
    "koad": 1797339639,
-   "start": 1797339639
+   "start": 1797339639,
+   "slut": 1797339653,
+   "kod": 0
   }
  ]
 }
