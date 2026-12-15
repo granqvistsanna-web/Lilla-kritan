@@ -1,5 +1,5 @@
 {
- "at": 1797369798,
+ "at": 1797370061,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -23,14 +23,6 @@
    "koad": 1797366827,
    "start": 1797367008,
    "slut": 1797367808,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1797366954,
-   "start": 1797366954,
-   "slut": 1797366999,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "förhandsvisning",
    "koad": 1797367862,
-   "start": 1797368620
+   "start": 1797368620,
+   "slut": 1797370061,
+   "kod": 0
   },
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken",
