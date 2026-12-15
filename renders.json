@@ -1,5 +1,5 @@
 {
- "at": 1797344036,
+ "at": 1797344262,
  "jobb": [
   {
    "text": "satt-ihop.sh",
@@ -24,14 +24,6 @@
    "start": 1797340940,
    "slut": 1797340955,
    "kod": 1
-  },
-  {
-   "text": "render.mjs",
-   "vad": "förhandsvisning",
-   "koad": 1797340873,
-   "start": 1797340874,
-   "slut": 1797340931,
-   "kod": 0
   },
   {
    "text": "render.mjs",
@@ -146,7 +138,9 @@
    "text": "satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797342599,
-   "start": 1797343171
+   "start": 1797343171,
+   "slut": 1797344262,
+   "kod": 0
   },
   {
    "text": "render.mjs",
