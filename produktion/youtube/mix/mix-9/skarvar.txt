@@ -1,19 +1,20 @@
 9.000 Leoparden matar djuren i boken
 380.833 Gissa teckningen: grisen
-403.566 Musen och moroten i boken
-689.600 Gissa teckningen: blomman
-709.833 Leoparden hälsar på djuren i boken
-1034.100 Pussel: fåret, hönan, kycklingen
-1139.866 Traktorn kör
-1270.766 Gissa teckningen: ankan
-1292.100 Leoparden mjölkar kon i boken
-1539.566 Lilla morot
-1706.466 Gissa teckningen: hästen
-1726.900 Räven och äpplena i boken
-1960.633 Pussel: fågelskrämman, ladan, traktorn
-2098.033 Tåget går
-2208.233 Gissa teckningen: fågeln
-2228.833 Leoparden odlar morötter i boken
-2486.433 Gissa teckningen: kon
-2510.866 Våren i boken
-2798.300 Prenumerera
+403.566 Våren i boken
+687.933 Gissa teckningen: blomman
+708.166 Leoparden hälsar på djuren i boken
+1032.433 Pussel: fåret, hönan, kycklingen
+1138.200 Traktorn kör
+1269.100 Gissa teckningen: ankan
+1290.433 Leoparden mjölkar kon i boken
+1537.900 Lilla morot
+1704.800 Gissa teckningen: hästen
+1725.233 Räven och äpplena i boken
+1958.966 Pussel: fågelskrämman, ladan, traktorn
+2096.366 Tåget går
+2206.566 Gissa teckningen: fågeln
+2227.166 Leoparden odlar morötter i boken
+2484.766 Ett, två, tre
+2618.366 Gissa teckningen: kon
+2642.800 Musen och moroten i boken
+2935.900 Prenumerera
