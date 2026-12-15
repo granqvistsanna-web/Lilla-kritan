@@ -1,5 +1,5 @@
 {
- "at": 1797376361,
+ "at": 1797376534,
  "jobb": [
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken",
@@ -37,14 +37,6 @@
    "koad": 1797369798,
    "start": 1797376270,
    "slut": 1797376352,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797370123,
-   "start": 1797373385,
-   "slut": 1797373470,
    "kod": 0
   },
   {
@@ -141,7 +133,9 @@
    "text": "produktion/youtube/prenumerera. --en",
    "vad": "sätter ihop",
    "koad": 1797376172,
-   "start": 1797376352
+   "start": 1797376352,
+   "slut": 1797376534,
+   "kod": 0
   },
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
