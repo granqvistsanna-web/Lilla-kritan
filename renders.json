@@ -1,14 +1,6 @@
 {
- "at": 1797340621,
+ "at": 1797340640,
  "jobb": [
-  {
-   "text": "render.mjs",
-   "vad": "förhandsvisning",
-   "koad": 1797339563,
-   "start": 1797339563,
-   "slut": 1797339584,
-   "kod": 0
-  },
   {
    "text": "render.mjs",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "render.mjs",
    "vad": "förhandsvisning",
    "koad": 1797340448,
-   "start": 1797340448
+   "start": 1797340448,
+   "slut": 1797340639,
+   "kod": 0
   },
   {
    "text": "satt-ihop.sh",
