@@ -10,8 +10,19 @@ Femte filmen i **Kritans musik**, efter receptet [`format/kritans-musik.md`](../
 | Sången | ✅ **Ny tagning** (Sanna 2026-12-15, *Fyrkant*), `sang.m4a`, 2:33, oförändrad. Ny text: varje form har sin vers och sin egen refräng. 92 slag per minut. Uppmätt i `storyboard/takt.mjs` (förra tagningen: `sang-forra.m4a`, `storyboard/takt-forra.mjs`) |
 | Titeln | ✅ **Fyrkant, trekant, cirkel** (Sanna 2026-12-14). Sångfilen hette *Rita och bygg* |
 | 1 · Stillbilder | Nya tagningen (2026-12-15): 46 bilder, en per sångrad: [`scener/stillbilder.jpg`](scener/stillbilder.jpg). Väntar på Sanna |
-| 2 · Förhandsvisning | Förhandsvisning 6 (2026-12-15, omgång 6: pastellklossar i trä, tonbottnar, formerna igen vid 1:56): `film/forhandsvisning-085.mp4`. Väntar på Sanna. Förra (förhandsvisning 5): `film/forhandsvisning-085-forra.mp4` |
+| 2 · Förhandsvisning | Förhandsvisning 7 (2026-12-15, omgång 7: sandlåda med leksaker, raka klipp, stilla moln, mjukare ringdans): `film/forhandsvisning-085.mp4`. Väntar på Sanna. Förra (förhandsvisning 6): `film/forhandsvisning-085-forra.mp4` |
 | 3 · Slutrendering | – |
+
+## Omgång 7 (2026-12-15): sandlådan, raka klipp och stilla moln
+
+| Sannas feedback på förhandsvisning 6 | Ändrat |
+|---|---|
+| 0:15 *can we make it look like pig is in a big sandbox sandlåda? maybe some toys like spade in there. a little truck.* | Sanden ligger i en stor sandlåda: en träkant av två plankor bakom och på sidorna, gräs och gröna kullar utanför. I sanden finns den röda spaden (mellan grisen och huset), lastbilen (`lastbil-brun`, grön i kod) och den gula hinken. Där cirkeln ritas är det tomt. Grusvägen är ljusare och har lastbilens hjulspår |
+| 0:09 *have clouds move less in the sky* | Molnen driver inte längre, och de följer kamerans båge till 85 %, så att de nästan står still i bild. Solen på himlen gör likadant |
+| 2:01 *dont use circle transitions, just more simple cuts* | Alla åtta kritringar mellan sandlådan och tonbottnarna är raka klipp. Bara den sista ringen, som stänger filmen, är kvar |
+| 1:12 *polish pig dance, more fluid* (från förhandsvisning 3) | Putsad en gång till: två *cirkel* efter varandra är en enda rörelse i två varv utan stopp. Huvudet och armarna följer efter kroppen, öronen sist, och armarna syns hela tiden i svängen |
+
+0:24, 0:26, 0:44, 0:51 och 1:35 är från förhandsvisning 3 och 5 och åtgärdades i omgång 4 och 6. Trekantens utsnitt när den ritas är lite vidare än förut, och hela grisen är i bild när dörren ritas (0:33). Musen kikar ut mitt i dörröppningen (1:29), förut stack örat ut genom husväggen.
 
 ## Omgång 6 (2026-12-15): pastellklossar i trä, tonbottnar, mer liv vid 1:55
 
@@ -87,7 +98,7 @@ Egna förbättringar: grisen ser glad ut i stället för sömnig vid 0:19, cirke
 | **Figur** | grisen ([`grisen-greta`](../../karaktarer/grisen-greta.md), v2-rigg finns) |
 | **Vän** | musen ([`musen-mille`](../../karaktarer/musen-mille.md)), bor i huset och syns först i bryggan |
 | **Saken** | tre former: **ljusblå fyrkant** `#86BCEA`, **korall trekant** `#F39486`, **ljusgul cirkel** `#FFD666`, pastellklossar i trä (omgång 6; förut `#2F7FD6`, `#EE4B3B`, `#FFC928`, `?stark`). Samma färg hela filmen |
-| **Plats** | ute i sanden under blå himmel, med en grusväg (omgång 5; lekrummet med `?rum`, ängen med `?ang`) |
+| **Plats** | en stor sandlåda under blå himmel, med träkant, spade, hink och lastbil (omgång 7; lekrummet med `?rum`, ängen med `?ang`) |
 | **Refrängens krok** | *Fyrkant, trekant, cirkel rund* |
 | **Det som förändras** | refräng 1 bara väggen, refräng 2 väggen och taket, refräng 3 hela huset med solen över |
 | **Mellanspelet** | 20 slag (13 s): de tre formerna dansar på ren botten i 8 slag efter musens fyra slags hej, sedan grisen och musen utanför huset i 8 |
@@ -199,13 +210,13 @@ Sångtid i sekunder, ur `storyboard/takt.mjs` (nya tagningen). Grisen står till
 | 10,3 | Vers 1 | Rita ett streck, rita två, tre och fyra lika så | Kritan ritar fyrkantens fyra sidor där huset ska stå, en sida på varje räkneord |
 | 15,8 | | Titta här, titta här | Den fylls med blått på första *titta här* och landar på golvet på det andra (17,3) |
 | 18,2 | | en blå fyrkant så fin den är | Grisen står stilla och stolt |
-| 21,1 | **Fyrkantens refräng** | Fyrkant, fyrkant, fin och blå … | Kritiris till fyrkanten ensam på ljusblå botten, med ansikte. Den skuttar på varje *fyrkant*, siffermärken 1–4 utanför hörnen på *fyra hörn att räkna på* |
-| 28,7 | | nu står husets väggar där | Kritiris tillbaka till helbild med väggen. Grisen skuttar på *där* (31,5) |
+| 21,1 | **Fyrkantens refräng** | Fyrkant, fyrkant, fin och blå … | Klipp till fyrkanten ensam på ljusblå botten, med ansikte. Den skuttar på varje *fyrkant*, siffermärken 1–4 utanför hörnen på *fyra hörn att räkna på* |
+| 28,7 | | nu står husets väggar där | Klipp tillbaka till helbild med väggen. Grisen skuttar på *där* (31,5) |
 | 31,9 | Musik | 7 slag | Kritan ritar dörren på väggen |
 | 36,6 | Vers 2 | Rita snett, rita snett, tre små streck, det går så lätt | Kritan ritar trekanten i luften ovanför grisen, en sida per rad. Den fylls med rött på *lätt* (41,4) |
 | 41,8 | | Lyft den upp, titta på | Grisen lyfter trekanten till bröstet och sedan över huvudet |
 | 44,3 | | nu har huset tak också | Trekanten flyger till väggen och landar på *tak* (46,0) med en duns. Grisen jublar |
-| 46,9 | **Trekantens refräng** | Trekant, trekant, ett, två, tre … | Kritiris till trekanten ensam på ljuskorall botten, skutt på varje *trekant*, siffermärken 1–3 på *ett, två, tre*. Tillbaka till grisen och huset på *så spetsig är vår trekant där* (54,6), grisen skuttar på *där* (57,6) |
+| 46,9 | **Trekantens refräng** | Trekant, trekant, ett, två, tre … | Klipp till trekanten ensam på ljuskorall botten, skutt på varje *trekant*, siffermärken 1–3 på *ett, två, tre*. Tillbaka till grisen och huset på *så spetsig är vår trekant där* (54,6), grisen skuttar på *där* (57,6) |
 | 60,1 | Vers 3 | Rita runt, rita runt, hela vägen mjukt och lugnt | Kritan ritar cirkeln på golvet till vänster om grisen, ett halvt varv per *rita runt* |
 | 65,8 | | måla gult, titta här | Den fylls med gult och skuttar på *titta* |
 | 69,5 | | som en liten sol den är | Cirkeln får ansikte och strålar på *sol* och lyfter från marken |
@@ -216,11 +227,11 @@ Sångtid i sekunder, ur `storyboard/takt.mjs` (nya tagningen). Grisen står till
 | 87,9 | | vem kan bo i huset då? | Grisen lutar sig mot dörren. Musen kikar ut i glipan på *huset* (89,2) |
 | 90,3 | | Här bor en gris, här bor en mus | Grisen ler på *gris*. Dörren öppnas på *mus* (92,4) och musen kliver ut |
 | 93,1 | | i vårt lilla fina hus | Helbild på huset med grisen och musen |
-| 96,6 | Mellanspel | 14 slag | Formerna dansar på tonbotten i 8 slag (kritring in och ut), sedan dansar grisen och musen framför huset |
+| 96,6 | Mellanspel | 14 slag | Formerna dansar på tonbotten i 8 slag (klipp in och ut), sedan dansar grisen och musen framför huset |
 | 105,8 | **Slutrefrängen** | Fyrkant, trekant, cirkel rund, kom och rita en liten stund | Formerna kommer en i taget på sitt ord, tonbotten i den formens färg, och dansar sedan |
 | 110,6 | | Fyra hörn och sedan tre, och en rund … | Huset igen. Väggen, taket och solen skuttar på *fyra*, *tre* och *rund* (111,4–114,6) |
-| 116,3 | | Fyrkant, trekant, cirkel rund, kom och rita en liten stund | Kritiris till formerna: skutt på sitt ord med tonen bakom, sedan en våg på *kom och rita* |
-| 121,5 | | Titta, allt som vi har gjort, ett litet hus och en sol så stor | Kritiris till helbild. Huset skuttar på *hus* (125,1), solen på *sol* (126,5), båda hoppar på *stor* |
+| 116,3 | | Fyrkant, trekant, cirkel rund, kom och rita en liten stund | Klipp till formerna: skutt på sitt ord med tonen bakom, sedan en våg på *kom och rita* |
+| 121,5 | | Titta, allt som vi har gjort, ett litet hus och en sol så stor | Klipp till helbild. Huset skuttar på *hus* (125,1), solen på *sol* (126,5), båda hoppar på *stor* |
 | 129,7 | Hej då | Hej då sol, hej då hus | Solen blinkar, huset skuttar |
 | 132,4 | | hej då gris och hej då mus | Grisen vinkar, musen skuttar på *mus* |
 | 134,9 | | Vinka nu, vinka nu, snart så ses vi, jag och du | Båda vinkar till barnet, nära |

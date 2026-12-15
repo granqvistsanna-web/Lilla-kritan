@@ -84,6 +84,7 @@ Två till fyra rörelser, en per sångrad, i samma ordning varje gång. De ska g
 - **En scen med bara saken**, dansande på ren botten i en stark färg (Sanna: *"consider a scene with just dancing carrots on clean bg"*). 081: fem morötter på gult, rosa och blått. Saken gör **samma koreografi som figuren**. 082 har ingen sådan scen.
 - **Platt blir 3D i bild** (Sanna om 081, 2026-12-13: *"connect the 3d version with the 2d version"*): saken växer, snurrar som ett kort och byts mot 3D-modellen strax innan kortet står på kant (`till3d()` i `boken.js`). Ett regn av samma sak i 3D, hängt framför kameran, täcker bilden på ett slag och är övergången till figuren (`regnet()`). *(väntar på Sannas ja)*
 - **Flyt i dansen** (Sanna om 081: *"better fluid flow in dance"*): skutt och viktbyte i samma takt, ett per slag, aldrig skutt på vartannat slag när tyngden byter sida på varje. Vandringen i sidled är en lång våg på åtta slag, inte steg. Armarna ligger 0,34 slag efter kroppen. Bedöm dansen i 30 fps (`LK_FPS=30` med `--snabb`). *(väntar på Sannas ja)*
+- **Rörelse till musiken före mönster** (Sanna om 081, 2026-12-15: *"skip pattern carrots here and focus more on motion to music"*): när flera likadana saker dansar gör de samma rörelse på samma slag, högst 0,05 slag mellan grannarna. Mät basens slag i mellanspelet och lägg de tunga landningarna och det stora hoppet där (`rosaDans()` och `BAS` i 081). Det stora hoppet ligger före nästa övergång, så att det syns.
 - Kritringen går in i och ut ur dansen. I 081 ligger den halvöppen på ett slag.
 - Händer något mer i mellanspelet (hästen äter) får det egna slag och minst 2 s per moment, så att det hinner synas.
 
@@ -135,6 +136,8 @@ Lugnt ändå: gungan är liten, skutt bara på utvalda ord, inga studsar däreme
 - **Glid är normalläget** (Sanna: *"more smooth transitions and variations … nice flow and pacing"*). Vidare ner i jorden, upp till solen, tillbaka till figuren.
 - **Klipp går bra i körningen**, på radens början, när traktorn är kvar på samma ställe i bilden och bara utsnittet ändras: helbild → hjulet → föraren → helbild.
 - **Aldrig ett klipp där figurerna har bytt plats.** Det var de två skarvar Sanna bad om bättre övergång på i 082 (1:16 och 1:33). Låt dem gå dit i bild med kameran efter, eller ta kritringen.
+- **Till och från ren botten: raka klipp på slaget, ingen kritring** (Sanna om 085, 2026-12-15: *"dont use circle transitions, just more simple cuts"*). Kritringen är kvar i filmens sista bild.
+- **Molnen står nästan still i bild** även när kameran går i en båge (Sanna om 085, 2026-12-15: *"have clouds move less in the sky"*): `HDX` i 085:s `angen.js`.
 - **Byter figuren sak i tassen:** zooma in tills figuren är utanför bild, byt där, zooma ut (081 vattenkannan, Sanna: *"maybe zoom in and out"*).
 - Blanda hel, halvnära och nära, och gå hellre närmare än längre bort (Sanna: *"closer crop"*).
 - `kamera(cam, VY, { fovGlid: true })`, `KAM.glid()`, `KAM.vy()` och `KAM.irisVid()` ur `uppslag.js`.
