@@ -1,14 +1,6 @@
 {
- "at": 1797317239,
+ "at": 1797317413,
  "jobb": [
-  {
-   "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
-   "vad": "render",
-   "koad": 1797313323,
-   "start": 1797313324,
-   "slut": 1797313361,
-   "kod": 0
-  },
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
    "vad": "förhandsvisning",
    "koad": 1797315903,
-   "start": 1797315903
+   "start": 1797315903,
+   "slut": 1797317413,
+   "kod": 0
   },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken",
