@@ -1,9 +1,10 @@
 # Röda flygplanet, öppet
 
-Ett litet rött leksaksplan från sidan, vänt åt höger, med en öppen förarplats där en figur sitter: en låg grop i ovansidan med gräddvit insida och röd kant, precis ovanför vingen. Lite längre kropp, hög rundad stjärtfena, stor rundad vinge, en gräddvit rand längs sidan som på tåget, gräddvit nos, grå tvåbladig propeller och två små svarta hjul med grå nav på smala ben tätt under kroppen. Platt kritstil utan glans och utan kontur, tjock vit klistermärkskant.
+Ett litet rött leksaksplan från sidan, vänt åt höger, utan hjul, med en djup öppen förarplats i ovansidan där en figur sitter. Lång kropp med en gräddvit rand längs sidan, hög stjärtfena med en ruta, liten stjärtvinge, stor vinge snett under mitten, gräddvit nos och grå tvåbladig propeller. Kritfärg med tunn mörkröd linje, tjock vit klistermärkskant.
 
-Gjord i Flow (Nano Banana, bild, 0 krediter) 2026-12-15 i tre omgångar: v1 (blankt, `cut/v1/`), v2 i tågets och bilens stil men med stora bilhjul (`cut/v2-tagning2/`, Sanna: *"plane wheels look odd"*), och v3 med små hjul, som används: tagning 2 av fyra (`original/flygplan-oppet-v3-2.jpeg`), med v2 som referens för formen och veteranbilen för stilen. Sanna 2026-12-15: *"with opening for dog to sit"* och *"make the flygplan better match our other fordon such as car and train"*. 
-Urklippt med `verktyg/klistra.py`. Propellern är ett eget lager (`cut/flygplan-oppet-propeller.png`, egen vit kant) som snurrar kring navet i (2100, 972) i bildens 2272 × 1817 px; navet sitter kvar på kroppen (`cut/flygplan-oppet.png`). Förarplatsens botten ligger i (1250, 686): figurens midja där, figuren bakom kroppen.
+**Sannas egen bild** (`original/flygplan-oppet-sanna.jpg`, Sanna 2026-12-15: *"use"*), den som används. Före den gjordes tre omgångar i Flow som inte används: v1 (blankt, `cut/v1/`), v2 i tågets och bilens stil men med stora bilhjul (`cut/v2-tagning2/`, *"plane wheels look odd"*) och v3 med små hjul (`cut/v3/`). Prompten nedan är v3:s.
+
+Urklippt med `verktyg/klistra.py`; bildens egen propeller är borttagen ur `cut/flygplan-oppet.png`. **Propellern, navet och hjulen ritas i kod** i 087:s `himlen.js` (Sanna 2026-12-15: *"make the propel in code"*, *"make plane wheels in code"*), i bildens 2272 × 1817 px med samma vita kant (30 px): två grå blad kring navet i (2045, 925) som trycks ihop och sträcks ut när de snurrar, navet framför dem, ett huvudhjul framför vingen (x 1530) och ett litet sporrhjul bak (x 560) på svarta ben som går in bakom kroppen. Förarplatsens botten ligger i (1250, 798): figurens midja där, figuren bakom kroppen.
 
 Används i: 087 Flygplanet (hunden flyger).
 

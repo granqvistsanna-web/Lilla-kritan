@@ -21,7 +21,7 @@ Snögubben, som var förslaget före, ligger parkerad som [088 Rulla snögubbe](
 | **Sort** | vi åker. Kopiera från 083 (eller 082) |
 | **Figur** | hunden ([`hunden-hugo`](../../karaktarer/hunden-hugo.md)) *(förslag: kaninen körde i 082, musen i 083)* |
 | **Vän** | den orange fågeln ([`fagel-orange-v2`](../../rekvisita/fagel-orange-v2.md)), flyger bredvid planet från vers 2 |
-| **Saken** | röda flygplanet med öppen förarplats ([`flygplan-oppet`](../../rekvisita/flygplan-oppet.md)), vänt åt höger, i bilens och tågets platta kritstil med små hjul (v3), större bredvid hunden (Sanna 2026-12-15). Hunden har flygglasögon (lagret `klader/hugo-glasogon-lager.png`, se [`hunden-hugo`](../../karaktarer/hunden-hugo.md)) |
+| **Saken** | röda flygplanet med öppen förarplats ([`flygplan-oppet`](../../rekvisita/flygplan-oppet.md)), vänt åt höger, Sannas egen bild utan hjul (2026-12-15), större bredvid hunden. Hunden har flygglasögon (lagret `klader/hugo-glasogon-lager.png`, se [`hunden-hugo`](../../karaktarer/hunden-hugo.md)) |
 | **Marken** | 075:s gårdssaker ur boken, så att landet ser ut som bondgårdsböckerna: ladan, hönshuset, höstackar, halmbalar, hagar med grind och staket, fem kor ur `ko-fyra` (den nya runda kon, Sanna 2026-12-15: *"use more new cow"*), hönan, blomtuvor och träd (även eken), och efter gården en liten by: byhus i fyra färger och en vit kyrka ([`byhus`](../../rekvisita/byhus.md), Sanna 2026-12-15: *"more assets below on ground such as by"*) |
 | **Platser** | ängen med en gräsbana → över gården → över havet → ovanför molnen → hem till ängen |
 | **Refrängens krok** | *Flygplan, flygplan* |

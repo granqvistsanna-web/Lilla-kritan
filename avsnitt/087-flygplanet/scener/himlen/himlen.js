@@ -64,19 +64,40 @@ const MOLNEN = [[MOLNS, 0.5, -3, PY + 0.9, -4, 0.4], [MOLNM, 0.4, 1.5, PY + 0.6,
   [MOLNM, 0.22, 4, PY - 0.22, 0.55, 1.4]].map(a => molnet(...a));
 const SOLEN = molnet(SOL, 0.5, 1.6, PY + 1.45, -6, 0).o;
 
-// ---- planet med öppen förarplats (flygplan-oppet, Flow 2026-12-15, v3-tagning 2 med små hjul (Sanna: "plane wheels look odd", "create new plane"), i bilens och tågets platta kritstil, Sanna 2026-12-15): kroppen och propellern för sig (navet i 2100, 972), vänt åt höger. Bildens mitt i origo ----
+// ---- planet med öppen förarplats: Sannas egen bild (flygplan-oppet, original/flygplan-oppet-sanna.jpg, 2026-12-15: "use"), utan hjul, djup förarplats; kroppen och propellern för sig (navet i 2045, 925), vänt åt höger. Bildens mitt i origo ----
 const PLAN = new THREE.Group(); PLAN.name = 'planet'; scen.add(PLAN);
 const PW = 2272, PH = 1817, PS = 1.25 / 2088,   // planet större bredvid hunden (Sanna 2026-12-15: "make plane bigger")
       pxX = x => (x - PW / 2) * PS, pxY = y => (PH / 2 - y) * PS;
 const del = (map, x0, y0, z) => { const g = new THREE.PlaneGeometry(PW * PS, PH * PS); g.translate(-pxX(x0), -pxY(y0), 0); const m = new THREE.Mesh(g, urklipp(map)); Object.assign(m.material, { emissive: new THREE.Color('#fff'), emissiveMap: map, emissiveIntensity: 0.13 }); m.customDepthMaterial = djup(map); m.position.set(pxX(x0), pxY(y0), z); PLAN.add(m); return m; };
-const PO = RQ + 'flygplan-oppet/cut/flygplan-oppet', KROPP = del(tex(await bild(PO + '.png')), PW / 2, PH / 2, 0), PROP = del(tex(await bild(PO + "-propeller.png")), 2100, 972, 0.004);
+// propellern och hjulen ritas i kod i bildens egna px (Sanna 2026-12-15: "make the propel in code", "make plane wheels in code"), med samma vita
+// klistermärkskant (30 px) och mörka linje som planet; navet sitter kvar på kroppen. Hjulen ligger bakom kroppen så att benen går in under den.
+const KANT = 30, LIN = '#8D9298';
+const ritaDel = rita => { const c = duk(PW, PH), q = c.getContext('2d'); q.lineCap = q.lineJoin = 'round';
+  for (const steg of ['kant', 'fyll']) rita(q, steg); return tex(c); };
+const blad = (q, y0, y1, w) => { q.beginPath(); q.ellipse(2045, (y0 + y1) / 2, w, Math.abs(y1 - y0) / 2, 0, 0, 7); };
+const PROPK = ritaDel((q, steg) => { for (const [y0, y1] of [[560, 935], [915, 1290]]) {
+  blad(q, y0, y1, 42); if (steg === 'kant') { q.strokeStyle = '#FFFDF6'; q.lineWidth = 2 * KANT + 10; q.stroke(); q.fillStyle = '#FFFDF6'; q.fill(); }
+  else { q.fillStyle = '#BEC2C7'; q.fill(); q.strokeStyle = LIN; q.lineWidth = 9; q.stroke();
+    q.fillStyle = 'rgba(255,255,255,0.35)'; blad(q, y0 + 40, y1 - 40, 12); q.fill(); } } });
+const HJUL = [[1530, 1190, 1345, 84], [560, 1060, 1135, 42]];   // [x, benets topp (inne i kroppen), hjulets mitt, radie]: huvudhjulet framför vingen och ett litet sporrhjul bak
+const HJULK = ritaDel((q, steg) => { for (const [x, y0, y1, r] of HJUL) {
+  if (steg === 'kant') { q.strokeStyle = q.fillStyle = '#FFFDF6'; q.lineWidth = 22 + 2 * KANT; q.beginPath(); q.moveTo(x, y0); q.lineTo(x, y1); q.stroke();
+    q.beginPath(); q.arc(x, y1, r + KANT, 0, 7); q.fill(); continue; }
+  q.strokeStyle = '#2B2523'; q.lineWidth = 22; q.beginPath(); q.moveTo(x, y0); q.lineTo(x, y1); q.stroke();
+  q.fillStyle = '#2B2523'; q.beginPath(); q.arc(x, y1, r, 0, 7); q.fill();
+  q.fillStyle = '#B9BEC4'; q.beginPath(); q.arc(x, y1, r * 0.42, 0, 7); q.fill(); } });
+const NAVK = ritaDel((q, steg) => { q.beginPath(); q.ellipse(2050, 925, 62, 68, 0, 0, 7);   // navet framför bladen, trycks inte ihop när de snurrar
+  if (steg === 'kant') { q.fillStyle = '#FFFDF6'; q.lineWidth = 2 * KANT; q.strokeStyle = '#FFFDF6'; q.stroke(); return; }
+  q.fillStyle = '#A9AEB4'; q.fill(); q.strokeStyle = LIN; q.lineWidth = 9; q.stroke();
+  q.fillStyle = 'rgba(255,255,255,0.5)'; q.beginPath(); q.ellipse(2040, 900, 24, 13, -0.3, 0, 7); q.fill(); });
+const PO = RQ + 'flygplan-oppet/cut/flygplan-oppet', HJULM = del(HJULK, PW / 2, PH / 2, -0.004), KROPP = del(tex(await bild(PO + '.png')), PW / 2, PH / 2, 0), PROP = del(PROPK, 2045, 925, 0.004), NAV = del(NAVK, 2045, 925, 0.006);
 
 // ---- hunden i planet: kortet bakom kroppen, så att planets ovankant döljer benen. Förarplatsen ovanför vingen (x 585) ----
 VB.h = 1500;
 // flygglasögonen (Sanna 2026-12-15: "generate a layer on to the dog"): klader/hugo-glasogon-lager.png ur Flow-tagning 2 på riggens egen bild, i kroppsgruppen över öronen och under ansiktet
 const HUND = await (async () => { const L = await v2rigg('hunden-hugo'), G = L.figur(512, L.FOTTER, 1, $('figurer')), _g = G.querySelector('.drag').insertAdjacentHTML('beforebegin', '<image class="glasogon" href="/assets/karaktarer/hunden-hugo/klader/hugo-glasogon-lager.png" width="1024" height="1024"/>'), FIG = await figurKort(scen, cam, L, G, { fot: L.FOTTER, topp: 150, hojd: 0.36, blink: 23, kontakt: false });
   L.rita(G, L.NEUTRAL, L.POSE0); G.remove(); FIG.m.name = 'hunden'; return { L, G, FIG, m: FIG.m, BL: FIG.BL }; })();
-const SITS = v3(pxX(1250), pxY(686) - 0.1, -0.02);   // fötterna: förarplatsens botten (x 1250, y 686) går vid hundens midja
+const SITS = v3(pxX(1250), pxY(798) - 0.1, -0.02);   // fötterna: förarplatsens botten (x 1250, y 798) går vid hundens midja
 
 // ---- refrängens koreografi (manus.md): vingar ut, peka upp på skyn, titta ner på stan och byn, luta med planet, vinka på hej, hopp ----
 const R = ORD, rad = (i, k) => REFR[i][k];
