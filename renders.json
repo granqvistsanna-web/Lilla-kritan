@@ -1,14 +1,6 @@
 {
- "at": 1797367358,
+ "at": 1797367412,
  "jobb": [
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797363176,
-   "start": 1797363176,
-   "slut": 1797363184,
-   "kod": 0
-  },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "kort bit",
@@ -146,7 +138,9 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797367356,
-   "start": 1797367356
+   "start": 1797367356,
+   "slut": 1797367411,
+   "kod": 0
   }
  ]
 }
