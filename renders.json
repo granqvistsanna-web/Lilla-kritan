@@ -1,5 +1,5 @@
 {
- "at": 1797345581,
+ "at": 1797345591,
  "jobb": [
   {
    "text": "render.mjs",
@@ -152,6 +152,11 @@
    "text": "produktion/youtube/mix/seasons-in-the-book-en/seasons-in-the-book-en.mp4",
    "vad": "förhandsvideo",
    "koad": 1797345503
+  },
+  {
+   "text": "produktion/youtube/mix/scenmix.sh",
+   "vad": "render",
+   "koad": 1797345590
   }
  ]
 }
