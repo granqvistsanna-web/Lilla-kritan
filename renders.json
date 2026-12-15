@@ -1,5 +1,5 @@
 {
- "at": 1797371041,
+ "at": 1797371127,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -182,6 +182,11 @@
    "text": "avsnitt/020-grisen-badar/scener/badet",
    "vad": "förhandsvisning",
    "koad": 1797370324
+  },
+  {
+   "text": "avsnitt/069-raven-och-applena-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797371126
   }
  ]
 }
