@@ -82,7 +82,11 @@ const BAKOM = ZM - 0.05, DRAUPP = ORD.upp - 0.05, UTE = 0.22;   // UTE: så län
 const PLATS = [[B(8), 2 * TAKT, 0.13, BAKOM, 2], [B(30), TAKT, X, BAKOM, 1], [KLIPP1, 0, 0.09, BAKOM, 0], [B(49), TAKT, X, BAKOM - 0.03, 1], [B(84), 2 * TAKT, -0.03, BAKOM, 2],
   [B(105), TAKT, X, BAKOM - 0.03, 1], [B(142), 2 * TAKT, 0.02, BAKOM - 0.02, 2], [98.5, 0, 0.0, BAKOM - 0.02, 0], [B(174), TAKT, X, BAKOM + 0.004, 1], [B(196), TAKT, X, -0.1, 1], [148.5, 0, 0.08, -0.06, 0]];
 const SKUTT = [[narmast(V[1][2]), TAKT, 0.035], [narmast(V[2][2]), TAKT, 0.035], [DRAUPP + 0.02, 0.5, 0.05], [KAST - 0.02, 0.5, 0.03], [FANGA + 0.02, 0.4, 0.02], [SISTA - 0.5, 0.5, 0.05]];
-function plats(s) { let p = [-0.3, BAKOM], y = 0; for (const [a, d, x, z, n] of PLATS) { if (s < a) break; const w = d ? k01((s - a) / d) : 1, k = !n || w >= 1 ? 1 : (Math.floor(w * n) + mjuk(w * n % 1)) / n; if (n && w < 1) y = (n > 1 ? 0.04 : 0.05) * Math.sin(Math.PI * (w * n % 1)); p = [lerp(p[0], x, k), lerp(p[1], z, k)]; }
+// varje skutt (Sanna 2026-12-15: "polish bunny hop, more natural"): huk på slaget, avstamp efter LUFT0, en båge i luften med jämn fart framåt, landar på nästa slag
+const LUFT0 = 0.35, SKUTTEN = PLATS.filter(q => q[4]).flatMap(([a, d, , , n]) => Array.from({ length: n }, (_, j) => [a + (j + LUFT0) * d / n, a + (j + 1) * d / n]));
+function plats(s) { let p = [-0.3, BAKOM], y = 0; for (const [a, d, x, z, n] of PLATS) { if (s < a) break; const w = d ? k01((s - a) / d) : 1; let k = 1;
+    if (n && w < 1) { const l = k01((w * n % 1 - LUFT0) / (1 - LUFT0)); k = (Math.floor(w * n) + lerp(l, mjuk(l), 0.3)) / n; y = (n > 1 ? 0.05 : 0.06) * 4 * l * (1 - l); }
+    p = [lerp(p[0], x, k), lerp(p[1], z, k)]; }
   for (const [a, d, h] of SKUTT) y += h * Math.sin(Math.PI * k01((s - a) / d)); const D = dansen(s); return { x: p[0] + D.dx, z: p[1], y: y + D.dy }; }
 
 // ---- ansiktet: [tid, uttryck, blick] ----
@@ -138,7 +142,11 @@ function kaninen(s) {
       f = { ...f, mun: [lerp(f.mun[0] + 5 * tug, 24, tu), lerp(f.mun[1] + 5 * tug, 26, tu), 0, 462], streck: m ? 0 : 1 - Math.max(tu, tug) }; p.luta -= 2 * tu; p.strack += 0.015 * tu; } }
   { const k = bump(SISTA - 0.55, SISTA + 0.35, s, 0.2); if (k) { p.armar = p.armar.map(a => lerp(a, 108, k)); p.upp = lerp(p.upp, 0.4, k); } } for (const [a, d] of VINK) [f, p] = vink(f, p, s - a, d, true);
   { const k = mjuk((s - KAST + 0.04) / 0.14) * (1 - mjuk((s - FANGA + 0.05) / 0.14)); p.strack -= 0.07 * bump(KAST - 0.4, KAST - 0.02, s, 0.16) + 0.07 * bump(FANGA - 0.02, FANGA + 0.3, s, 0.13); if (k) { p.fram = p.fram.map(v => lerp(v, 0, k)); p.klapp = lerp(p.klapp || 0, 0, k); p.armar = p.armar.map(v => lerp(v, 104, k)); p.upp = lerp(p.upp, 1, k); } }   // kastar moroten, tittar upp, fångar
-  for (const [a, d, x, z, n] of PLATS) if (n) { if (greppet(s)) p.strack -= 0.04 * bump(a - 0.18, a + 0.03, s, 0.1); else lag(L.POSER.huka, 0.45 * bump(a - 0.18, a + 0.03, s, 0.1)); p.strack -= 0.045 * bump(a + d - 0.03, a + d + 0.24, s, 0.11); }
+  // skutten (rigg-motorns hoppa): huk före varje avstamp, sträckt vid avstamp och landning men inte i toppen, fötterna upp och armarna lite ut i luften, öronen släpar efter och fjädrar efter landningen
+  for (const [T0, T1] of SKUTTEN) { if (s < T0 - 0.3 || s > T1 + 0.45) continue;
+    const l = k01((s - T0) / (T1 - T0)), kant = mjuk(l / 0.15) * mjuk((1 - l) / 0.15), fart = Math.abs(1 - 2 * l) * kant, huk = bump(T0 - 0.2, T0 + 0.02, s, 0.1), land = bump(T1 - 0.02, T1 + 0.24, s, 0.11), ora = 16 * (2 * l - 1) * kant + 12 * bump(T1, T1 + 0.4, s, 0.15);
+    if (greppet(s)) p.strack -= 0.04 * huk; else { lag(L.POSER.huka, 0.45 * huk); p.armar = p.armar.map(v => v + 12 * kant); }
+    p.strack += 0.08 * fart - 0.045 * land; p.bred = (p.bred || 0) - 0.05 * fart + 0.03 * land; p.benY = p.benY.map(v => v - 30 * kant); p.oron = [p.oron[0] + ora, p.oron[1] + ora]; }
   for (const [a, d] of SKUTT) p.strack -= 0.05 * bump(a + d - 0.03, a + d + 0.2, s, 0.1);
   // armarna (Sanna 2026-12-13: "polish rig and arms"): i vila hänger de och följer efter takten; lyfta pekar de snett utåt (80–115°) och skjuts in lite, så att roten sitter bakom kroppen utan glipa
   p.gom = p.armar.map((v, i) => p.fram[i] > 0.01 || p.bada ? p.gom?.[i] || 0 : Math.max(p.gom?.[i] || 0, 0.1 * mjuk((v - 20) / 60)));
