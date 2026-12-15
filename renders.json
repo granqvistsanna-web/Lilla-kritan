@@ -1,5 +1,5 @@
 {
- "at": 1797312115,
+ "at": 1797312125,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -7,14 +7,6 @@
    "koad": 1797277693,
    "start": 1797277693,
    "slut": 1797281811,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797279752,
-   "start": 1797279752,
-   "slut": 1797279925,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
    "vad": "render",
    "koad": 1797312113,
-   "start": 1797312113
+   "start": 1797312113,
+   "slut": 1797312124,
+   "kod": 0
   }
  ]
 }
