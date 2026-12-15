@@ -1,5 +1,5 @@
 {
- "at": 1797360969,
+ "at": 1797361361,
  "jobb": [
   {
    "text": "produktion/youtube/mix/color-songs-en/color-songs-en.mp4",
@@ -7,14 +7,6 @@
    "koad": 1797347988,
    "start": 1797348003,
    "slut": 1797350750,
-   "kod": 0
-  },
-  {
-   "text": "render.mjs",
-   "vad": "kontroll",
-   "koad": 1797349049,
-   "start": 1797349049,
-   "slut": 1797349501,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797360967,
-   "start": 1797360967
+   "start": 1797360967,
+   "slut": 1797361361,
+   "kod": 0
   }
  ]
 }
