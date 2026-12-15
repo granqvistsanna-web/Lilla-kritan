@@ -17931,5 +17931,12 @@
   "rendered": "2026-12-16 00:12 (polska, förhandsvisning --snabb)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/avsnitt-075-pl.mp4",
   "status": "granska"
+ },
+ "069-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/069-pl-1216-0018.mp4",
+  "duration": 260.9,
+  "rendered": "2026-12-16 00:18 (Polska, Julia, förhandsvisning --snabb)",
+  "file": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069-pl.mp4",
+  "status": "granska"
  }
 }
