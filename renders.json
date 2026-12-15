@@ -1,5 +1,5 @@
 {
- "at": 1797316022,
+ "at": 1797316415,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -126,6 +126,12 @@
    "vad": "förhandsvisning",
    "koad": 1797315903,
    "start": 1797315903
+  },
+  {
+   "text": "avsnitt/082-traktorn-kor-i-boken",
+   "vad": "sätter ihop",
+   "koad": 1797316414,
+   "start": 1797316414
   }
  ]
 }
