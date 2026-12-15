@@ -1,5 +1,5 @@
 {
- "at": 1797342534,
+ "at": 1797342535,
  "jobb": [
   {
    "text": "satt-ihop.sh",
@@ -150,7 +150,8 @@
   {
    "text": "satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797342533
+   "koad": 1797342533,
+   "start": 1797342533
   },
   {
    "text": "satt-ihop.sh",
