@@ -1,5 +1,5 @@
 {
- "at": 1797375678,
+ "at": 1797375706,
  "jobb": [
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
@@ -16,14 +16,6 @@
    "start": 1797373740,
    "slut": 1797375156,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797368450,
-   "start": 1797368601,
-   "slut": 1797368900,
-   "kod": 130
   },
   {
    "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/scener/boken",
@@ -137,7 +129,9 @@
    "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/satt-ihop.sh --en",
    "vad": "sätter ihop",
    "koad": 1797373497,
-   "start": 1797375526
+   "start": 1797375526,
+   "slut": 1797375706,
+   "kod": 0
   },
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/satt-ihop.sh",
