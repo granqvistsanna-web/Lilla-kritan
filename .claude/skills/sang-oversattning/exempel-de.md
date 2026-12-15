@@ -33,7 +33,7 @@ unten, wo wir dich nicht sehn!
 Die Sonne scheint, der Regen fällt,
 grüne Blätter, schau her!
 Tag für Tag, Tag für Tag,
-wächst die Karotte mehr!
+wächst sie mehr und mehr!
 
 [Chorus]
 Wachs, wachs, kleine Karotte,
@@ -44,7 +44,7 @@ unten, wo wir dich nicht sehn!
 [Instrumental Break]
 
 [Verse]
-Jetzt heißt es ziehen, ziehen, ziehn,
+Jetzt wird gezogen, zieh, zieh, zieh,
 eins, zwei, drei, und da!
 Aus der Erde, schau mal her,
 hoch in die Luft, hurra!
@@ -73,7 +73,7 @@ German children's song, groovy and happy, 96 BPM, 4/4, acoustic guitar and groov
 Lad sie auf, lad sie auf,
 Karotten, groß und klein!
 Spring hinauf, setz dich rein,
-na, wohin wird's wohl sein?
+wo fahrn wir hin? Querfeldein!
 
 [Chorus]
 Fahr, fahr, Traktor, fahr,
@@ -84,8 +84,8 @@ brumm, brumm, wunderbar!
 [Verse]
 Auf und ab, auf und ab,
 schau, was wir da sehn!
-Eine Pfütze, plitsch und platsch,
-und der Traktor, hui, wie rasch!
+Eine Pfütze, so ein Matsch,
+mittendurch, und plitsch, und platsch!
 
 [Chorus]
 Fahr, fahr, Traktor, fahr,
@@ -94,8 +94,8 @@ Fahr, fahr, Traktor, fahr,
 brumm, brumm, wunderbar!
 
 [Verse]
-Hallo, liebes Pferd, schau her,
-hier, die Karotte, bitte sehr!
+Hallo, liebes Pferd, wie schön,
+hier, die Karotte, bitte schön!
 Mampf, mampf, das schmeckt fein,
 so viel, das ist alles dein!
 
@@ -160,8 +160,8 @@ tut, tut, tut, nie genug!
 [Bridge]
 Rauf, rauf, rauf, bergauf,
 rauf, rauf, rauf, hallo, Hahn, schau rauf!
-Ab, ab, ab, bergab, geschwind,
-ab, ab, ab, wie schön der Wind!
+Ab, ab, ab, wie der Wind,
+ab, ab, ab, wie schnell wir sind!
 
 [Final Chorus]
 Tschu, tschu, tschu, wir fahren Zug,
@@ -228,7 +228,7 @@ Eins, zwei, drei, komm herbei,
 eins, zwei, drei, alle drei!
 
 [Outro]
-Eins, zwei, drei, tapp, tapp, fein,
+Eins, zwei, drei, die Beinchen klein,
 heim ins Nest, und alle rein!
 Eins, zwei, drei, jetzt winken wir,
 tschüss von dir und tschüss von mir!
@@ -250,7 +250,7 @@ German children's song with a playful R&B flavor, 92 BPM, 4/4, head-nodding groo
 [Intro]
 
 [Verse]
-Mal einen Strich, mal Nummer zwei,
+Ein Strich, noch einer, das sind zwei,
 drei und vier sind auch dabei!
 Schau mal hier, schau mal hier,
 ein blaues Viereck malen wir!
@@ -282,13 +282,13 @@ eine Sonne, bitte sehr!
 [Chorus]
 Kreis, Kreis, Kreis, so rund und toll,
 rollen, rollen, wundervoll!
-Kreis, Kreis, Kreis, schau mal hier,
-keine Ecken, nicht mal vier!
+Kreis, Kreis, Kreis, schau mal an,
+da ist keine Ecke dran!
 
 [Bridge]
 Klopf, klopf, klopf, klopf mal an,
-wer wohnt in dem Haus, sag an?
-Hier wohnt ein Schwein, hier wohnt die Maus,
+wer wohnt da drin? Na, sieh mal an!
+Hier wohnt das Schwein, hier wohnt die Maus,
 in unserm kleinen Haus!
 
 [Instrumental Break]
@@ -305,7 +305,7 @@ ein kleines Haus, die Sonne lacht!
 
 [Outro]
 Tschüss, du Sonne, tschüss, du Haus,
-tschüss, du Schwein und tschüss, du Maus!
+tschüss, kleines Schwein, tschüss, kleine Maus!
 Winke, winke, eins, zwei, drei,
 bis bald, wir sind wieder dabei!
 
@@ -326,26 +326,26 @@ German children's song with a playful R&B flavor, 92 BPM, 4/4, bouncy head-noddi
 [Verse]
 Riesenschritt, Riesenschritt,
 über Stock und über Stein!
-Kleine Zehen, tipp, tipp, tipp,
+Kleine Zehen, Trippelschritt,
 wer geht denn da, so klein?
 
 [Chorus]
-Groß, groß, groß, streck die Hand,
+Groß, groß, groß, hoch die Hand,
 klein, klein, klein, patsch auf den Sand!
 Groß, groß, groß, streck dich hoch,
-klein, klein, klein, hüpf doch!
+klein, klein, klein, dann hüpf ganz hoch!
 
 [Verse]
 Kleiner Freund, schau, wer da ist,
 hinterm Ohr, ach, du bist's!
-Zur Wippe, kletter rauf,
+Hin zur Wippe, kletter rauf,
 Platz für zwei, wir passen drauf!
 
 [Chorus]
-Groß, groß, groß, streck die Hand,
+Groß, groß, groß, hoch die Hand,
 klein, klein, klein, patsch auf den Sand!
 Groß, groß, groß, streck dich hoch,
-klein, klein, klein, hüpf doch!
+klein, klein, klein, dann hüpf ganz hoch!
 
 [Bridge]
 Einer leicht und einer schwer,
@@ -356,10 +356,10 @@ auf dem Kopf, schau nur zu!
 [Instrumental Break]
 
 [Final Chorus]
-Groß, groß, groß, streck die Hand,
+Groß, groß, groß, hoch die Hand,
 klein, klein, klein, patsch auf den Sand!
 Groß, groß, groß, streck dich hoch,
-klein, klein, klein, hüpf doch!
+klein, klein, klein, dann hüpf ganz hoch!
 
 [Outro]
 Tschüss, du Hand, und tschüss, du Zeh,
@@ -396,8 +396,8 @@ Flugzeug fliegt, hopp, hopp, hinauf!
 [Verse]
 Wer fliegt denn da neben mir?
 Ein kleiner Vogel, hallo, hier!
-Flatter, flatter, flieg mit mir,
-die Wolke wartet schon auf dir!
+Flatter, flatter, du und ich,
+die Wolke wartet schon auf dich!
 
 [Chorus]
 Flugzeug, Flugzeug, hoch hinaus,
@@ -408,8 +408,8 @@ Flugzeug fliegt, hopp, hopp, hinauf!
 [Bridge]
 In die Wolke, ruck, zuck,
 wo ist das Flugzeug? Kuckuck!
-Wieder raus, die Sonne lacht,
-Wolken liegen unten sacht!
+Wieder raus, und Sonnenschein,
+alle Wolken unten, klein!
 
 [Instrumental Break]
 
@@ -420,8 +420,8 @@ Flügel runter, Flügel rauf,
 Flugzeug fliegt, hopp, hopp, hinauf!
 
 [Outro]
-Langsam, langsam, runter jetzt,
-und wir landen, ganz zuletzt!
+Langsam, langsam, gleich sind wir da,
+wir landen jetzt, hurra, hurra!
 Winke, winke, du und ich,
 bald fliegen wir wieder, freust du dich?
 
@@ -446,20 +446,20 @@ Handschuhe an und Mütze auf,
 raus jetzt, eins, zwei, drei, und lauf!
 
 [Chorus]
-Rolle, rolle, Kugel rund,
-immer größer, Rund um Rund!
+Rolle, rolle, Kugel, roll,
+immer größer, das ist toll!
 Rolle, rolle, hin und her,
 groß und kalt und weiß und schwer!
 
 [Verse]
-Eine große, eine mehr,
+Erst die große, dann noch mehr,
 heb sie hoch, oh, die ist schwer!
 Die kleinste Kugel oben drauf,
-jetzt hat er einen Kopf, schau rauf!
+der Schneemann hat 'nen Kopf, schau rauf!
 
 [Chorus]
-Rolle, rolle, Kugel rund,
-immer größer, Rund um Rund!
+Rolle, rolle, Kugel, roll,
+immer größer, das ist toll!
 Rolle, rolle, hin und her,
 groß und kalt und weiß und schwer!
 
@@ -472,16 +472,16 @@ spring hoch, hallo, du Schneegesicht!
 [Instrumental Break]
 
 [Final Chorus]
-Rolle, rolle, Kugel rund,
-immer größer, Rund um Rund!
+Rolle, rolle, Kugel, roll,
+immer größer, das ist toll!
 Rolle, rolle, hin und her,
 groß und kalt und weiß und schwer!
 
 [Outro]
 Tschüss, du Schneemann, weiß und fein,
 wink mit deinem Stock, so klein!
-Handschuh warm, ich wink dir zu,
-gib die Hand, ich und du!
+Mit dem Handschuh wink ich dir zu,
+gib schön die Hand, ich und du!
 
 [End]
 ```
@@ -490,21 +490,22 @@ Bildord: *vantar/mössa* → *Handschuhe/Mütze*, *en, två, tre* kvar, *rulla* 
 
 ## Modersmålsgranskning
 
-Läst som av en tysk förälder som aldrig sett den svenska texten, efter att raderna ovan rättats. Kvar att ta ställning till:
+Först min egen läsning, sedan en oberoende Claude-granskare (skillen `tysk-putsning`) som inte såg mina anteckningar. Dess fynd är inarbetade i texterna ovan, bland annat tre rena fel (*auf dir* → *auf dich*, *eine mehr*, *er* utan syftning) och ett skällsord i 085 (*du Schwein* = ditt svin). *bitte schön* följer nu ordlistan (082).
 
-| Sång | Rad | Svensk betydelse | Anmärkning |
+Medvetet inte ändrat:
+
+| Sång | Rad | Svensk betydelse | Varför kvar |
 |---|---|---|---|
-| 081 | *mampf, mampf, mampf … Mund* | mums, mums, mums … mun | bara nära rim, som i originalet (*mums/mun*). Godtagbart |
-| 081 | *unten, wo wir dich nicht sehn* | där nere, där vi inte ser dig | ersätter "där du bor" för rimmets skull, samma bild (under jorden) |
-| 082 | *bitte sehr* | varsågod | ordlistan har *bitte schön* som låst. *sehr* behövs för rimmet på *her*. **Sanna avgör** |
-| 082 | *hui, wie rasch* | oj, vad snabbt | *rasch* är lite skriftspråk men känt. Alternativet *flitzt* bryter rimmet |
-| 083 | *hallo, Hahn, schau rauf* | hej tuppen, titta upp | liten ny bild: tuppen tittar upp på tåget. Kolla mot filmen |
-| 084 | *wackel* ×4 | vicka ×4 | den svenska tagningen sjunger *vicka* fem gånger. Takten ska mätas om |
-| 085 | *sag an* | säg | lite gammaldags, men känt ur barnvisor. **Osäker** |
-| 085 | *di-del-dum* | (nonsensord) | lekfullt fyllnadsord, ersätter en rad som inte är avlyssnad |
-| 086 | *tschüss an Groß und Klein, ade* | hej då till stora och små | *Groß und Klein* = alla, idiomatiskt. *ade* är gammalt men vanligt i sånger |
-| 087 | *Wolken liegen unten sacht* | molnen ligger mjukt där nere | *sacht* är lite poetiskt. **Osäker** |
-| 088 | *du Schneegesicht* | du snöansikte | påhittat ord, kärleksfullt. Kan låta konstigt. **Osäker** |
-| alla | *Karotte* | morot | betonas *ka-ROT-te*. Lyssna efter fel betoning i tagningen |
+| 081 | *Knusper, knusper, mampf, mampf, mampf, / Karotte in den kleinen Mund* | knapra, mums … i den lilla munnen | *mampf* är bildordet (mums). Nära rim, som originalets *mums/mun* |
+| 086 | *die Wippe kippt* | brädan tippar | granskaren föreslog *wippt* som smak; båda går |
+| 088 | titeln *Roll den Schneemann* | rulla snögubben | granskaren föreslår *Wir bauen einen Schneemann*. **Sanna avgör** |
 
-Låter som original på tyska: nästan (raderna markerade **Osäker** ovan).
+Lyssna med örat (en tysktalande):
+
+- *schön/sehn* (081, 085), *ruck, zuck / Kuckuck* (087): vanliga visrim men inte rena i standardtal.
+- 083 *nie genug*, 084 *lach dabei*, *tschüss von dir und tschüss von mir*, 085 *bis bald, wir sind wieder dabei*, 086 *tschüss an Groß und Klein, ade*, 088 *du Schneegesicht*: **osäkra**.
+- 086 *streck dich hoch / hüpf ganz hoch*: rimmar på samma ord.
+- 082 *Querfeldein* och 088 *'nen*: lyssna efter att Suno betonar och säger dem rätt.
+- *Karotte* betonas *ka-ROT-te*.
+
+Låter som original på tyska: nästan (raderna under *Lyssna med örat*).
