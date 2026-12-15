@@ -108,7 +108,7 @@ Med dem finns alla fyra årstiderna på tyska, i samma bok och med samma röst. 
 | Frühling im Buch (065) | 28 feb 2027 | redan schemalagd |
 | **Sommer im Buch (062)** | direkt, när slutversionen klarat kontrollerna | Sanna 13 dec 2026 (förslaget var 30 maj 2027) |
 | **Herbst im Buch (063)** | direkt, när slutversionen klarat kontrollerna | Sanna 13 dec 2026 (förslaget var 29 aug 2027) |
-| Mix med alla fyra | september 2027 | när den sista är ute |
+| **Mix med alla fyra (Die vier Jahreszeiten)** | **direkt, 15 dec 2026** | Sanna 15 dec 2026 (förslaget var september 2027): mixen går ut nu, trots att Frühling (065) har egen premiär först 28 feb 2027. Byggd ur de färdiga tyska filmerna, `../mix/jahreszeiten-mix-de/` |
 
 Brådskar inte. **Förslag:** manus och granskning nu (kostar inga krediter), inspelning i februari–mars när de första tyska filmerna har visat hur tonen tas emot och helst en tysktalande har lyssnat. Senast 1 maj ska sommaren vara inspelad.
 
