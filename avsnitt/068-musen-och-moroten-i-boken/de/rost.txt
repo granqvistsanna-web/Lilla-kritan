@@ -1,0 +1,53 @@
+01-titta-en-bok  [warm] Schau mal! Ein Buch!
+02-var-i-boken  [happy] Im Buch ist Frühling!
+03-odlingsladan-ar-tom  [curious] Das Beet ist leer. Was soll denn hier wachsen?
+04-vad-blir-det  [curious] Hm… was wird das wohl?
+05-en-morot  [happy] Eine Möhre! Und eine Tüte mit Samen.
+06-hej-musen  [happy] Hallo, kleine Maus!
+07-ska-du-odla  [curious] Willst du Möhren pflanzen?
+08-varsagod-frona  [warm] Bitte schön, kleine Maus. Die Samen sind für dich!
+09-tack-kritan  [happy] Danke, lieber Malstift!
+10-ett-fro-1  [playful] Ein Samen… plopp!
+11-ett-fro-2  [playful] Ein Samen… plopp!
+12-ett-fro-3  [playful] Ein Samen… plopp!
+13-klapp-klapp  [warm] Klopf, klopf. Jetzt liegen die Samen in der Erde.
+14-frona-ar-torstiga  [curious] Noch wächst nichts. Die Samen haben Durst!
+15-kritan-ritar-igen  [curious] Oh, der Malstift malt wieder was!
+16-ett-moln  [happy] Eine Wolke!
+17-regn-pa-frona  [warm] Tropf, tropf. Regen für die Samen.
+18-blot-nos  [chuckles] Ups! Eine nasse Nase!
+19-titta-under-jorden  [curious] Wollen wir mal unter die Erde schauen?
+20-frona-sover  [warm] Da liegen die Samen und schlafen.
+21-en-liten-rot  [warm] Ein Samen wacht auf. Eine kleine Wurzel wächst.
+22-god-natt  [warm] Die Sonne geht unter. Gute Nacht, kleine Maus.
+23-god-morgon  [happy] Die Sonne geht auf. Guten Morgen, kleine Maus!
+24-gron-blast  [happy] Schau mal, es wächst! Grüne Blätter!
+25-vilken-ar-storst  [curious] Welche ist denn am größten?
+26-liten-mellan-stor  [warm] Ja, die! Klein, mittel, groß!
+27-dra-upp-en-morot  [cheerful] Kannst du eine Möhre rausziehen?
+28-dra-upp-1  [playful] Ziehen, ziehen… und raus!
+29-en-liten-morot  [chuckles] Eine winzig kleine Möhre!
+30-dra-upp-2  [playful] Ziehen, ziehen… und raus!
+31-en-storre-morot  [happy] Eine größere Möhre!
+32-dra-dra  [playful] Ziehen, ziehen, ziehen!
+33-sitter-fast  [chuckles] Hoppla! Die Möhre steckt fest.
+34-vem-graver  [curious] Wer gräbt denn da?
+35-en-mullvad  [happy] Ein Maulwurf! Hallo, kleiner Maulwurf!
+36-drar-och-knuffar  [warm] Die Maus zieht. Der Maulwurf schiebt.
+37-dra-upp-3  [playful] Ziehen, ziehen… und raus!
+38-en-stor-morot  [surprised] Huch! Eine riesengroße Möhre!
+39-en-bit-till-dig  [warm] Danke, kleiner Maulwurf! Ein Stück für dich.
+40-knapra  [playful] Knabber, knabber… mjam!
+41-dags-att-saga-hej-da  [warm] Jetzt sagen wir Tschüss.
+42-hej-da-molnet  [warm] Tschüss, Wolke! Tschüss, Sonne!
+43-hej-da-mullvaden  [warm] Tschüss, Möhre! Tschüss, kleiner Maulwurf!
+44-hej-da-kritan  [warm] Tschüss, lieber Malstift! Danke für deine Hilfe!
+45-hej-da-musen  [warm] Tschüss, kleine Maus!
+46-vi-ses-snart  [happy] Tschüss! Bis bald!
+47-en-spade  [happy] Oh, eine Schaufel! Willst du graben?
+48-grav-1  [playful] Grab, grab… ein Loch!
+49-grav-2  [playful] Grab, grab… zwei Löcher!
+50-grav-3  [happy] Grab, grab… drei Löcher!
+51-knack  [surprised] Knack! Zwei Stücke.
+52-en-odlingslada  [warm] Das ist ein Beet. In der Erde kann man was pflanzen.
+53-vad-kul-det-var  [happy] Das hat Spaß gemacht!

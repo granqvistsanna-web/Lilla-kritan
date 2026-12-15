@@ -1,0 +1,48 @@
+01-titta-en-bok  [warm] Schau mal! Ein Buch!
+02-host-i-boken  [happy] Oh! Im Buch ist Herbst!
+03-appeltrad  [warm] Da sind Apfelbäume! So viele Äpfel!
+04-hej-raven  [happy] Hallo, kleiner Fuchs!
+05-plocka-applen  [curious] Willst du Äpfel pflücken, kleiner Fuchs?
+06-applena-ar-mogna  [warm] Ja! Die Äpfel sind reif.
+07-var-ska-applena-ligga  [curious] Hm… aber wo kommen die Äpfel hin?
+08-kritan-ritar-runt  [warm] Schau mal, der Malstift malt was Rundes!
+09-ett-hjul  [curious] Ein Rad. Hm… was wird das wohl?
+10-en-skottkarra  [happy] Eine Schubkarre! Bitte schön, kleiner Fuchs.
+11-tack-kritan  [happy] Danke, lieber Malstift!
+12-raven-skakar  [cheerful] Und jetzt den Baum schütteln!
+13-ett-apple  [warm] Ein Apfel.
+14-tva-applen  [warm] Zwei Äpfel.
+15-tre-applen  [happy] Drei Äpfel!
+16-apple-pa-huvudet  [surprised] Huch! Ein Apfel auf dem Kopf!
+17-applet-rullar-ivag  [chuckles] Haha! Und jetzt rollt er weg!
+18-ska-du-hamta  [curious] Na, kleiner Fuchs, holst du den Apfel?
+19-ta-med-skottkarran  [cheerful] Gute Idee! Nimm die Schubkarre mit!
+20-hjulet-snurrar  [playful] Das Rad dreht sich und dreht sich!
+21-ser-du-applet  [curious] Wo ist der Apfel jetzt? Siehst du ihn?
+22-vid-lovhogen  [happy] Da ist er! Beim Blätterhaufen.
+23-lovhogen-snarkar  [surprised] Hör mal… der Blätterhaufen schnarcht!
+24-vem-snarkar  [curious] Wer schnarcht denn da?
+25-en-igelkott  [happy] Ein Igel! Hallo, kleiner Igel!
+26-smakar-pa-applet  [chuckles] Der Igel knabbert am Apfel. Mjam!
+27-sova-hela-vintern  [warm] Oh, er gähnt! Igel schlafen den ganzen Winter.
+28-loven-blaser-bort  [surprised] Oje! Alle Blätter sind weggeflogen!
+29-inga-lov-att-sova-i  [curious] Hm… jetzt hat der Igel kein Blätterbett mehr.
+30-kritan-ritar-langt  [curious] Der Malstift malt was Langes. Was wird das wohl?
+31-en-kratta  [happy] Ein Rechen! Bitte schön, kleiner Fuchs.
+32-tack-for-krattan  [happy] Danke, lieber Malstift!
+33-kratta-lov-1  [playful] Raschel, raschel… Blätter!
+34-en-liten-lovhog  [warm] Ein kleiner Haufen.
+35-kratta-lov-2  [playful] Raschel, raschel… Blätter!
+36-en-mellanstor-lovhog  [warm] Ein größerer Haufen.
+37-kratta-lov-3  [playful] Raschel, raschel… Blätter!
+38-en-stor-lovhog  [happy] Ein ganz großer Haufen!
+39-kryper-in  [warm] Schön reinkuscheln, kleiner Igel.
+40-raven-baddar-om  [warm] Ein Blatt… zwei Blätter… drei Blätter. So!
+41-god-natt  [warm] Gute Nacht, kleiner Igel.
+42-ater-tyst  [warm] Mampf, mampf. Psst, ganz leise.
+43-hej-da-appeltraden  [warm] Tschüss, ihr Apfelbäume!
+44-hej-da-skottkarran  [playful] Tschüss, Schubkarre! Tschüss, Rechen!
+45-sov-gott  [warm] Tschüss, kleiner Igel. Schlaf schön.
+46-hej-da-raven  [warm] Tschüss, kleiner Fuchs!
+47-vi-ses-snart  [warm] Tschüss! Bis bald!
+48-fin-dag  [warm] War das ein schöner Herbsttag! Jetzt sagen wir Tschüss.

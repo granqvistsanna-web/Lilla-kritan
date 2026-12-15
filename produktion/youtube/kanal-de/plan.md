@@ -231,6 +231,15 @@ Sanna 15 dec 2026: *"plan more german translations for a second german mix"*. Kl
 - **Kostnad:** ca 5 200 talade tecken (066 2 000, 072 1 500, 073 1 650). Med taggar och omtagningar: räkna med **ca 10 000 tecken** i ElevenLabs.
 - **Hälsningarna (`DE_FIL`):** 072 och 073 använder `kanin-ny-hej-2`, som redan finns. 066 kontrolleras vid koden.
 
+### Läge 15 dec: 067, 068, 069
+
+- **Manus klara, väntar på Sannas ja.** Skrivna nya (inga utkast fanns) ur engelskan och svenskan med `tysk-putsning`, granskade av en fristående Claude-subagent (inga fel; nio rader ändrade efter den). På feedbacksidan som `067-de`, `068-de`, `069-de`.
+- **Ordval:** *Wasserball*, *Stöpsel*, *Pust, pust… pff!*, ankungen är *die kleine Ente*, smultronen *Erdbeeren*, strået *Grashalm* (067). *Möhre* (inte *Karotte*, trots ordlistans förslag), *Beet*, *Samen*, *Maulwurf*, *Ziehen, ziehen… und raus!*, storlekarna *Klein, mittel, groß!* (068). *Äpfel pflücken*, *Schubkarre*, *Rechen*, *Igel*, *Raschel, raschel… Blätter!* (069). *War das ein schöner …tag!* som 062–066. 069:20 inte *rundherum* (raden i en känd barnsång). 069:40 utan *Zudecken* (betoningsrisk som *verstecken*).
+- **Lyssna extra på:** *Erdbeeren* (samma form som *Blaubeeren*, fel i 4 av 4), *pff* (14, 21), *Stöpsel*, *Mjam*, *riesengroße*, *Maulwurf*, *Schubkarre*, *reinkuscheln*, *Mittagsschlaf*, *Pfannkuchen*.
+- **Ordtider att mäta på tyska:** 067 alla i `ORD` (puh, propp, kasta, bar, stra, plopp, mums, dig, dag, hejda); 068 alla i `ORD_DE` som i `ORD_EN`; 069 `lovn`.
+- **Kostnad:** ca 4 700 talade tecken (067 1 600, 068 1 650, 069 1 500), med omtagningar **ca 9 500 tecken**.
+- **Hälsningarna (`DE_FIL`):** 067 använder `groda-hej-1`/`groda-hejda-1`, 069 `rav-gullig-1`, `-1b`, `-8`, `-8b` och `rav-fniss-1`/`-3` (`-3` byts mot `-4`); 068 kontrolleras vid koden.
+
 ### Mixen: *Geschichten im Buch*
 
 - Ordning efter årstid som i *Die vier Jahreszeiten*: 068 → 067 → 069 → 066 → 072 → 073 (stjärnorna och natten sist).

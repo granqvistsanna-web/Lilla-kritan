@@ -1,0 +1,53 @@
+01-titta-en-bok  [warm] Schau mal! Ein Buch!
+02-sommar-i-boken  [happy] Im Buch ist Sommer!
+03-solen-skiner  [warm] Die Sonne scheint auf den Teich.
+04-hej-grodan  [happy] Hallo, kleiner Frosch!
+05-vad-vill-du-gora  [curious] Was möchtest du heute machen, kleiner Frosch?
+06-leka-vid-dammen  [happy] Ach so, du willst am Teich spielen!
+07-inget-att-leka-med  [warm] Aber du hast ja gar nichts zum Spielen.
+08-kritan-ritar-nagot  [warm] Schau mal, der Malstift malt was!
+09-vad-blir-det-nu  [curious] Hm… was wird das wohl?
+10-en-badboll  [happy] Ein Wasserball! Bitte schön, kleiner Frosch.
+11-tack-kritan  [happy] Danke, lieber Malstift!
+12-alldeles-platt  [warm] Oje! Der Ball ist ja ganz platt!
+13-blasa-upp-bollen  [curious] Willst du ihn aufblasen?
+14-blas-puh  [playful] Pust, pust… pff!
+15-bollen-ar-liten  [warm] Ein kleiner Ball.
+16-lite-storre  [warm] Ein bisschen größer.
+17-bollen-ar-stor  [happy] Und jetzt ist er groß!
+18-dar-flog-bollen  [surprised] Huch! Da fliegt der Ball weg!
+19-platt-som-pannkaka  [laughs] Haha! Platt wie ein Pfannkuchen… auf deinem Kopf!
+20-bollen-behover-propp  [warm] Der Ball braucht seinen Stöpsel.
+21-en-gang-till-puh  [playful] Noch mal. Pust, pust… pff!
+22-i-med-proppen  [warm] Und jetzt den Stöpsel rein. So!
+23-vem-kommer-dar  [curious] Wer ist denn da im Schilf?
+24-en-gul-ankunge  [happy] Eine kleine gelbe Ente! Hallo, kleine Ente!
+25-vill-du-ocksa-leka  [curious] Willst du auch Ball spielen, kleine Ente?
+26-leka-tillsammans  [happy] Juhu! Dann spielt ihr zusammen!
+27-ett-tva-tre-kasta  [playful] Eins… zwei… drei… und weg!
+28-plask  [happy] Platsch!
+29-puttar-med-nabben  [warm] Ein kleiner Schubs mit dem Schnabel… und zurück!
+30-den-flog-langt  [surprised] Huch! Der ist aber weit geflogen!
+31-var-ar-badbollen  [curious] Wo ist denn der Wasserball?
+32-dar-bland-bladen  [happy] Da ist er! Zwischen den grünen Blättern.
+33-hittat-nagot-rott  [curious] Was hast du denn da gefunden? Was Rotes!
+34-sma-roda-smultron  [happy] Erdbeeren! Kleine, rote Erdbeeren!
+35-ska-du-plocka  [curious] Willst du welche pflücken, kleiner Frosch?
+36-rullade-ur-handen  [surprised] Ups! Die sind alle weggerollt!
+37-bara-ett-streck  [curious] Nur ein Strich? Was wird das wohl?
+38-ett-stra  [happy] Ein Grashalm! Bitte schön, kleiner Frosch.
+39-tack-for-straet  [happy] Danke, lieber Malstift!
+40-ett-smultron  [playful] Eine Erdbeere… plopp!
+41-tva-smultron  [playful] Zwei Erdbeeren… plopp!
+42-tre-smultron  [happy] Drei Erdbeeren… plopp!
+43-till-ankungen  [warm] Eine für die Ente.
+44-till-grodan-mums  [happy] Und eine für den Frosch. Mjam!
+45-det-sista-till-dig  [warm] Und die letzte… ist für dich!
+46-fin-sommardag  [happy] War das ein schöner Sommertag!
+47-sova-middag  [curious] Was sagst du, kleiner Frosch? Ein Mittagsschlaf?
+48-bra-ide  [warm] Gute Idee!
+49-da-sager-vi-hej-da  [warm] Jetzt sagen wir Tschüss.
+50-hej-da-ankungen  [happy] Tschüss, kleine Ente!
+51-hej-da-badbollen  [playful] Tschüss, Wasserball!
+52-hej-da-smultronen  [warm] Tschüss, ihr Erdbeeren!
+53-hej-da-grodan-vi-ses  [warm] Tschüss, kleiner Frosch! Bis bald!
