@@ -1,5 +1,5 @@
 {
- "at": 1797377312,
+ "at": 1797377395,
  "jobb": [
   {
    "text": "avsnitt/066-kaninen-och-vanten-i-boken/scener/boken",
@@ -61,14 +61,6 @@
    "koad": 1797372553
   },
   {
-   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797373388,
-   "start": 1797375161,
-   "slut": 1797375333,
-   "kod": 0
-  },
-  {
    "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/satt-ihop.sh --en",
    "vad": "sätter ihop",
    "koad": 1797373497,
@@ -104,7 +96,9 @@
    "text": "avsnitt/020-grisen-badar/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797375881,
-   "start": 1797377311
+   "start": 1797377311,
+   "slut": 1797377395,
+   "kod": 0
   },
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/film/satt-ihop.sh",
