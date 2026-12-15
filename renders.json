@@ -1,5 +1,5 @@
 {
- "at": 1797315552,
+ "at": 1797315561,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -120,6 +120,11 @@
    "start": 1797315154,
    "slut": 1797315161,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/scenmix.sh",
+   "vad": "render",
+   "koad": 1797315561
   }
  ]
 }
