@@ -1,5 +1,5 @@
 {
- "at": 1797346574,
+ "at": 1797346609,
  "jobb": [
   {
    "text": "produktion/youtube/mix/color-songs-en/intro --en",
@@ -36,14 +36,6 @@
    "koad": 1797342115,
    "start": 1797343003,
    "slut": 1797343170,
-   "kod": 0
-  },
-  {
-   "text": "satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797342533,
-   "start": 1797342533,
-   "slut": 1797342541,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "miniatyr-render.mjs",
    "vad": "render",
    "koad": 1797346512,
-   "start": 1797346573
+   "start": 1797346573,
+   "slut": 1797346608,
+   "kod": 0
   },
   {
    "text": "render.mjs",
