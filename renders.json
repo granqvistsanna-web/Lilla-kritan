@@ -1,14 +1,6 @@
 {
- "at": 1797346565,
+ "at": 1797346569,
  "jobb": [
-  {
-   "text": "render.mjs",
-   "vad": "render",
-   "koad": 1797341247,
-   "start": 1797341397,
-   "slut": 1797342531,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/color-songs-en/intro --en",
    "vad": "render",
@@ -82,7 +74,9 @@
    "text": "render.mjs",
    "vad": "förhandsvisning",
    "koad": 1797343015,
-   "start": 1797346508
+   "start": 1797346508,
+   "slut": 1797346568,
+   "kod": 0
   },
   {
    "text": "fore.sh",
