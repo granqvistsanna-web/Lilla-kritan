@@ -17300,5 +17300,277 @@
    ]
   ],
   "manusAt": "2026-12-15 15:17"
+ },
+ "068-de": {
+  "name": "Musen och moroten i boken (tyska)",
+  "status": "plan",
+  "manus": [
+   [
+    "01-titta-en-bok",
+    "Titta! En bok.",
+    "[warm] Schau mal! Ein Buch!"
+   ],
+   [
+    "02-var-i-boken",
+    "Det är vår i boken.",
+    "[happy] Im Buch ist Frühling!"
+   ],
+   [
+    "03-odlingsladan-ar-tom",
+    "Odlingslådan är tom. Vad ska växa här?",
+    "[curious] Das Beet ist leer. Was soll denn hier wachsen?"
+   ],
+   [
+    "04-vad-blir-det",
+    "Hm … vad blir det nu?",
+    "[curious] Hm… was wird das wohl?"
+   ],
+   [
+    "05-en-morot",
+    "En morot! En påse med morotsfrön.",
+    "[happy] Eine Möhre! Und eine Tüte mit Samen."
+   ],
+   [
+    "06-hej-musen",
+    "Hej, musen! Hej, hej!",
+    "[happy] Hallo, kleine Maus!"
+   ],
+   [
+    "07-ska-du-odla",
+    "Ska du odla morötter?",
+    "[curious] Willst du Möhren pflanzen?"
+   ],
+   [
+    "08-varsagod-frona",
+    "Varsågod, musen. Här är fröna.",
+    "[warm] Bitte schön, kleine Maus. Die Samen sind für dich!"
+   ],
+   [
+    "09-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Danke, lieber Malstift!"
+   ],
+   [
+    "10-ett-fro-1",
+    "Ett frö … plopp!",
+    "[playful] Ein Samen… plopp!"
+   ],
+   [
+    "11-ett-fro-2",
+    "Ett frö … plopp!",
+    "[playful] Ein Samen… plopp!"
+   ],
+   [
+    "12-ett-fro-3",
+    "Ett frö … plopp!",
+    "[playful] Ein Samen… plopp!"
+   ],
+   [
+    "13-klapp-klapp",
+    "Klapp, klapp. Nu ligger fröna i jorden.",
+    "[warm] Klopf, klopf. Jetzt liegen die Samen in der Erde."
+   ],
+   [
+    "14-frona-ar-torstiga",
+    "Inget växer än. Fröna är törstiga.",
+    "[curious] Noch wächst nichts. Die Samen haben Durst!"
+   ],
+   [
+    "15-kritan-ritar-igen",
+    "Titta. Kritan ritar igen.",
+    "[curious] Oh, der Malstift malt wieder was!"
+   ],
+   [
+    "16-ett-moln",
+    "Ett moln!",
+    "[happy] Eine Wolke!"
+   ],
+   [
+    "17-regn-pa-frona",
+    "Regnet vattnar fröna.",
+    "[warm] Tropf, tropf. Regen für die Samen."
+   ],
+   [
+    "18-blot-nos",
+    "Nu blev nosen blöt!",
+    "[chuckles] Ups! Eine nasse Nase!"
+   ],
+   [
+    "19-titta-under-jorden",
+    "Ska vi titta under jorden?",
+    "[curious] Wollen wir mal unter die Erde schauen?"
+   ],
+   [
+    "20-frona-sover",
+    "Där ligger fröna och sover.",
+    "[warm] Da liegen die Samen und schlafen."
+   ],
+   [
+    "21-en-liten-rot",
+    "Ett frö vaknar. En liten rot växer.",
+    "[warm] Ein Samen wacht auf. Eine kleine Wurzel wächst."
+   ],
+   [
+    "22-god-natt",
+    "Solen går ner. God natt, musen.",
+    "[warm] Die Sonne geht unter. Gute Nacht, kleine Maus."
+   ],
+   [
+    "23-god-morgon",
+    "Solen går upp. God morgon, musen!",
+    "[happy] Die Sonne geht auf. Guten Morgen, kleine Maus!"
+   ],
+   [
+    "24-gron-blast",
+    "Titta, det växer! Grön blast.",
+    "[happy] Schau mal, es wächst! Grüne Blätter!"
+   ],
+   [
+    "25-vilken-ar-storst",
+    "Vilken är störst?",
+    "[curious] Welche ist denn am größten?"
+   ],
+   [
+    "26-liten-mellan-stor",
+    "Ja, den! Liten, mellan, stor.",
+    "[warm] Ja, die! Klein, mittel, groß!"
+   ],
+   [
+    "27-dra-upp-en-morot",
+    "Ska du dra upp en morot?",
+    "[cheerful] Kannst du eine Möhre rausziehen?"
+   ],
+   [
+    "28-dra-upp-1",
+    "Dra, dra … upp!",
+    "[playful] Ziehen, ziehen… und raus!"
+   ],
+   [
+    "29-en-liten-morot",
+    "En liten, liten morot.",
+    "[chuckles] Eine winzig kleine Möhre!"
+   ],
+   [
+    "30-dra-upp-2",
+    "Dra, dra … upp!",
+    "[playful] Ziehen, ziehen… und raus!"
+   ],
+   [
+    "31-en-storre-morot",
+    "En större morot!",
+    "[happy] Eine größere Möhre!"
+   ],
+   [
+    "32-dra-dra",
+    "Dra, dra …",
+    "[playful] Ziehen, ziehen, ziehen!"
+   ],
+   [
+    "33-sitter-fast",
+    "Hoppsan! Moroten sitter fast.",
+    "[chuckles] Hoppla! Die Möhre steckt fest."
+   ],
+   [
+    "34-vem-graver",
+    "Vem är det som gräver?",
+    "[curious] Wer gräbt denn da?"
+   ],
+   [
+    "35-en-mullvad",
+    "En mullvad! Hej, mullvaden!",
+    "[happy] Ein Maulwurf! Hallo, kleiner Maulwurf!"
+   ],
+   [
+    "36-drar-och-knuffar",
+    "Musen drar. Mullvaden knuffar.",
+    "[warm] Die Maus zieht. Der Maulwurf schiebt."
+   ],
+   [
+    "37-dra-upp-3",
+    "Dra, dra … upp!",
+    "[playful] Ziehen, ziehen… und raus!"
+   ],
+   [
+    "38-en-stor-morot",
+    "Oj! En stor, stor morot!",
+    "[surprised] Huch! Eine riesengroße Möhre!"
+   ],
+   [
+    "39-en-bit-till-dig",
+    "Tack, mullvaden! En bit till dig.",
+    "[warm] Danke, kleiner Maulwurf! Ein Stück für dich."
+   ],
+   [
+    "40-knapra",
+    "Knapra, knapra … mums!",
+    "[playful] Knabber, knabber… mjam!"
+   ],
+   [
+    "41-dags-att-saga-hej-da",
+    "Det är dags att säga hej då.",
+    "[warm] Jetzt sagen wir Tschüss."
+   ],
+   [
+    "42-hej-da-molnet",
+    "Hej då, molnet! Hej då, solen!",
+    "[warm] Tschüss, Wolke! Tschüss, Sonne!"
+   ],
+   [
+    "43-hej-da-mullvaden",
+    "Hej då, moroten! Hej då, mullvaden!",
+    "[warm] Tschüss, Möhre! Tschüss, kleiner Maulwurf!"
+   ],
+   [
+    "44-hej-da-kritan",
+    "Hej då, kritan. Tack för hjälpen.",
+    "[warm] Tschüss, lieber Malstift! Danke für deine Hilfe!"
+   ],
+   [
+    "45-hej-da-musen",
+    "Hej då, musen!",
+    "[warm] Tschüss, kleine Maus!"
+   ],
+   [
+    "46-vi-ses-snart",
+    "Hej då! Vi ses snart!",
+    "[happy] Tschüss! Bis bald!"
+   ],
+   [
+    "47-en-spade",
+    "Titta, en spade! Ska du gräva?",
+    "[happy] Oh, eine Schaufel! Willst du graben?"
+   ],
+   [
+    "48-grav-1",
+    "Gräv, gräv … ett hål!",
+    "[playful] Grab, grab… ein Loch!"
+   ],
+   [
+    "49-grav-2",
+    "Gräv, gräv … två hål!",
+    "[playful] Grab, grab… zwei Löcher!"
+   ],
+   [
+    "50-grav-3",
+    "Gräv, gräv … tre hål!",
+    "[happy] Grab, grab… drei Löcher!"
+   ],
+   [
+    "51-knack",
+    "Knäck! Två bitar.",
+    "[surprised] Knack! Zwei Stücke."
+   ],
+   [
+    "52-en-odlingslada",
+    "Det här är en odlingslåda. I jorden kan man odla.",
+    "[warm] Das ist ein Beet. In der Erde kann man was pflanzen."
+   ],
+   [
+    "53-vad-kul-det-var",
+    "Vad kul det var!",
+    "[happy] Das hat Spaß gemacht!"
+   ]
+  ],
+  "manusAt": "2026-12-15 15:17"
  }
 }
