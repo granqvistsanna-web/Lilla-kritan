@@ -1,14 +1,6 @@
 {
- "at": 1797376634,
+ "at": 1797377299,
  "jobb": [
-  {
-   "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797368090,
-   "start": 1797373740,
-   "slut": 1797375156,
-   "kod": 0
-  },
   {
    "text": "avsnitt/066-kaninen-och-vanten-i-boken/scener/boken",
    "vad": "förhandsvisning",
@@ -133,7 +125,9 @@
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "kontroll",
    "koad": 1797376347,
-   "start": 1797376633
+   "start": 1797376633,
+   "slut": 1797377299,
+   "kod": 0
   },
   {
    "text": "avsnitt/021-hunden-leker/film/satt-ihop.sh",
