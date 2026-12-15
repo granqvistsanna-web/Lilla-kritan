@@ -1,5 +1,5 @@
 {
- "at": 1797315903,
+ "at": 1797315905,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
    "vad": "förhandsvisning",
-   "koad": 1797315903
+   "koad": 1797315903,
+   "start": 1797315903
   }
  ]
 }
