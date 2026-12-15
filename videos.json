@@ -17894,5 +17894,13 @@
   "file": "avsnitt/081-lilla-morot-i-boken/film/forhandsvisning-081-en.mp4",
   "status": "granska",
   "name": "081 Little Carrot (EN)"
+ },
+ "073-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/073-pl-1215-2342.mp4",
+  "duration": 272.7,
+  "rendered": "2026-12-15 23:43 (Polsk förhandsvisning (--snabb), Julia. Ingen polsktalande har lyssnat.)",
+  "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/avsnitt-073-pl.mp4",
+  "status": "granska",
+  "name": "073 Gwiazdki w książeczce (polska)"
  }
 }
