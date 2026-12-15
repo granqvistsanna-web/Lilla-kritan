@@ -1,5 +1,5 @@
 {
- "at": 1797347404,
+ "at": 1797347733,
  "jobb": [
   {
    "text": "produktion/youtube/mix/color-songs-en/intro --en",
@@ -13,7 +13,9 @@
    "text": "produktion/youtube/mix/little-animal-stories-2-en/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797341707,
-   "start": 1797346654
+   "start": 1797346654,
+   "slut": 1797347731,
+   "kod": 0
   },
   {
    "text": "satt-ihop.sh",
@@ -29,14 +31,6 @@
    "koad": 1797343015,
    "start": 1797346508,
    "slut": 1797346568,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/christmas-stories-en/christmas-stories-en.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1797343915,
-   "start": 1797344761,
-   "slut": 1797345476,
    "kod": 0
   },
   {
