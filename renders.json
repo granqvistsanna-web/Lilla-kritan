@@ -1,5 +1,5 @@
 {
- "at": 1797366814,
+ "at": 1797366828,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
@@ -137,6 +137,11 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken --en",
    "vad": "render",
    "koad": 1797366813
+  },
+  {
+   "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
+   "vad": "förhandsvisning",
+   "koad": 1797366827
   }
  ]
 }
