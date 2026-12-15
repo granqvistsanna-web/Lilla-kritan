@@ -1,14 +1,6 @@
 {
- "at": 1797347989,
+ "at": 1797348004,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/color-songs-en/intro --en",
-   "vad": "render",
-   "koad": 1797341408,
-   "start": 1797345518,
-   "slut": 1797345579,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/little-animal-stories-2-en/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "render.mjs",
    "vad": "förhandsvisning",
    "koad": 1797347403,
-   "start": 1797347976
+   "start": 1797347976,
+   "slut": 1797348003,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/color-songs-en/color-songs-en.mp4",
