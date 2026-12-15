@@ -103,6 +103,7 @@ Egna uppladdningar på **Tiny Crayon TV**. YouTubes flerspråkiga ljudspår (eng
 | ABC N (uppladdad 13 dec) | klar (4:27) | `miniatyr-strimma-en.png` (sjuksköterskan) | `en/youtube.md` | 📅 8 jan 2027 17:00, https://youtu.be/3Oe8Vf9Cvwk |
 
 Bilderböckernas engelska miniatyrer har titeln och YouTube-titeln i `verktyg/miniatyr.html` (*… with the Lamb | Little Animal Stories – … | Tiny Crayon TV*) och längden ur slutfilmen (4 dec kväll); ändras filmen till en annan hel minut, ändra `tid` och rendera om. Kapitlen börjar med kritan vid 0:00 (introt ingår, YouTube kräver minst 10 s per kapitel).
+| Color Songs (mix, 24 min) | klar (24:16), QA ren | `miniatyr-strimma-en.png` (`mix/color-songs-en/thumbnail/`) | `mix/color-songs-en/youtube.md` | ✅ uppladdad 15 dec, offentlig direkt, https://youtu.be/Q-CUuaC9X6s |
 
 Bilderböckernas kapitel mäts med whisper på den slutrenderade filmen (introt *Little Animal Stories!* flyttar alla tider), så `en/youtube.md` skrivs klart först efter slutrenderingen. Titel, beskrivning och taggar kan skrivas före.
 
