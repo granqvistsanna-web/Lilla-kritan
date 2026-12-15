@@ -1,5 +1,5 @@
 {
- "at": 1797373388,
+ "at": 1797373471,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -31,14 +31,6 @@
    "koad": 1797367284,
    "start": 1797367841,
    "slut": 1797368612,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1797367412,
-   "start": 1797367412,
-   "slut": 1797367501,
    "kod": 0
   },
   {
@@ -151,7 +143,9 @@
    "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797370123,
-   "start": 1797373385
+   "start": 1797373385,
+   "slut": 1797373470,
+   "kod": 0
   },
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen",
