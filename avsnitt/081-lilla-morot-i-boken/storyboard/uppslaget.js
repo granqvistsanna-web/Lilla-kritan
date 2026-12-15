@@ -156,10 +156,12 @@ export async function byggUppslaget(scen) {
     morN: () => [v3(0.12, M + 0.12, 1.42), v3(0, M + 0.325, 0), 30],          // nerifrån, så att de tornar upp sig (Sanna 2026-12-13: "growing more dramatic")
     morV: () => [v3(-0.2, M + 0.22, 1.02), v3(0, M + 0.185, 0), 30],
     morH: () => [v3(0.3, M + 0.3, 1.5), v3(0, M + 0.235, 0), 30],
-    morM: () => [v3(-0.08, M + 0.18, 1.42), v3(0, M + 0.285, 0), 30],           // nära och nerifrån, när de dansar i 3D
+    morM: () => [v3(-0.08, M + 0.28, 2.2), v3(0, M + 0.38, -0.1), 30],           // de dansar i 3D och bågen av små morötter poppar upp runt dem
     rotS: () => [v3(X, 0.36, 0.52), v3(X, 0.272, 0), 25],                         // morotens spets, nära: moroten växer ner i bilden
     morB: () => [v3(0.34, M + 0.12, 1.5), v3(0.01, M + 0.25, 0), 30],         // den blå bilden: från andra hållet och nerifrån
     morB2: () => [v3(-0.16, M + 0.4, 1.52), v3(0, M + 0.225, 0), 30],
+    morG: () => [v3(0.24, M + 0.44, 2.55), v3(0, M + 0.58, -0.2), 30],          // rutnätet av morötter (3 rader), lite nerifrån
+    morG2: () => [v3(-0.16, M + 0.62, 2.35), v3(0, M + 0.58, -0.2), 30],
     dag: () => [v3(0.14, 0.7, 1.3), v3(0.28, 0.73, -0.3), 34],                // kaninen och solen i samma bild ("dag för dag")
     mun: () => [v3(X + 0.05, 0.63, 0.5), v3(X + 0.01, 0.605, -0.08), 27],     // ansiktet, stor närbild på "mums, mums, mums"
     slut: () => [v3(0.1, 0.68, 1.22), v3(0.09, 0.56, -0.08), 30],            // närmare igen till sista vinkningen

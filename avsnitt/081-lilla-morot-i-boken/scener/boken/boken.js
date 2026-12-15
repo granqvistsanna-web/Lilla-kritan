@@ -6,7 +6,7 @@ import { duk, tex, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, k01, lerp, mjuk, bump, reser, v3, scenen, bild, lad, dataUrl, mat, djup, urklipp, skugga, vik, stall, PARM, fallning, figurKort, vink,
   renaOgon, ljuset, DAGSLJUS, djupskarpa, SLUTET, kamera, starta, VB } from '/produktion/three-rum/popupbok/uppslag.js';
 import { RQ, P, H, ZM, HAL, KROPP, MH, MARK, byggUppslaget, marken, saken, morotbilder, morotscen, MORY, HIMMELSY } from '../../storyboard/uppslaget.js';
-import { FORE, TAKT, ORD, VYER, DANS, VINK, SITT as SITTER, DYGN, BLI3D, REGNA, KLIPP1, IRIS, SLUT, SISTA, KAST, UPPE, NER, FANGA, B, slag, narmast } from '../../storyboard/takt.mjs';
+import { FORE, TAKT, ORD, VYER, DANS, VINK, SITT as SITTER, DYGN, BLI3D, REGNA, MONSTER, KLIPP1, IRIS, SLUT, SISTA, KAST, UPPE, NER, FANGA, B, slag, narmast } from '../../storyboard/takt.mjs';
 import { morot3d, stralar, titeln } from '../../storyboard/flykt.js';
 
 const SC = scenen(), { scen, cam, R } = SC, U = await byggUppslaget(scen), J = marken(scen), { insida, satt, BAK, SOLEN, MANEN, HIMLEN, SKOG, KSKUGGA, VY } = U;
@@ -238,21 +238,42 @@ const REGNET = new THREE.Group(), DROPPAR = []; REGNET.name = 'morotsregnet'; RE
 function regnet(s) { const d = s - B(REGNA); REGNET.visible = Math.abs(d) < 2.6; if (!REGNET.visible) return; REGNET.position.copy(cam.position); REGNET.quaternion.copy(cam.quaternion);
   for (const { o, x, y, z, v, sn, v0, s0 } of DROPPAR) { const Y = y - 0.72 * d; o.G.visible = Math.abs(Y) < 0.5; o.G.position.set(x, Y, z); o.G.rotation.set(0.25 * Math.sin(s0 + d), 0, v0 + v * d); o.snurr.rotation.y = s0 + sn * d; } }
 const ryttla = v => Math.max(0, Math.sin(Math.PI * v));
+// blå bilden i mönster (Sanna 2026-12-15: "carrots in patterns"): raden får två rader till bakom sig, ett rutnät 3 × 5. Varje morot hoppar ett slag i taget:
+// mittraden ligger som tegel mellan de andra (4 morötter). Vågen fram och tillbaka (bara främre raden), alla på 246, schackmönster 250–251, en diagonal våg från nedre vänstra hörnet 252–254, alla med ett varv på 255
+const RAD = [[0, 0], [0.42, -0.22], [0.84, -0.44]], STORA = [246, 255];   // [höjd, djup] per rad; de stora hoppen
+const HOPPA = (r, c) => [...(r ? [] : [240 + 0.5 * c, 243 + 0.5 * (4 - c), 246]), ...[250, 251].filter(n => (r + c + n) % 2 === 0), 252 + 0.3 * (c + r), STORA[1]];
+const hoppen = (b0, lista, stora) => { let hopp = 0, land = 0; for (const a of lista) { const v = b0 - a; if (v > 0 && v < 1) hopp = Math.max(hopp, ryttla(v) * (stora.includes(a) ? 1.3 : 1)); land = Math.max(land, bump(0.95, 1.4, v, 0.2)); } return [hopp, 0.07 * land]; };
+const blaHopp = (b0, r, c) => hoppen(b0, HOPPA(r, c), STORA);
+// rosa bilden i mönster (Sanna 2026-12-15, "Ja, rosa också"): när de blivit 3D poppar sju små morötter upp i en båge runt raden (slag BAGE0). Raden hoppar i spegel,
+// utifrån och in och inifrån och ut två gånger, bågen hoppar runt som en ljusslinga, fram och tillbaka, och alla tillsammans på ROSA_ALLA. Sedan regnet
+const BAGE0 = 159.8, ROSA0 = 159.9, ROSA_ALLA = 166;
+const SPEGEL = i => { const a = Math.abs(i - 2); return [160 + 0.5 * (2 - a), 162 + 0.5 * a, 164 + 0.5 * (2 - a), ROSA_ALLA]; }, rosaHopp = (b0, i) => hoppen(b0, SPEGEL(i), [ROSA_ALLA]);
+const BAGEN = [...Array(7)].map((_, j) => { const a = Math.PI * (1.04 - 1.08 * j / 6), d3 = ny3d(0.61 * 0.28); MOR.G.add(d3.G); d3.G.visible = false; return { j, x: 0.84 * Math.cos(a), y: 0.2 + 0.56 * Math.sin(a), z: -0.28, d3 }; });
+const bageHopp = (b0, j) => hoppen(b0, [161.6 + 0.35 * j, 163.9 + 0.35 * (6 - j), ROSA_ALLA], [ROSA_ALLA]);
+const popp = (b0, r, k) => skjut((b0 - MONSTER - 0.18 * Math.abs(k) - 0.45 * (r - 1)) / 0.8);   // k: kolumnen räknat från mitten; mitten först, rad 2 före rad 3
+const RUTOR = [1, 2].flatMap(r => MOR.lista.slice(r === 1 ? 1 : 0).map(({ i, h, m }) => { const k = r === 1 ? i - 2.5 : i - 2, d3 = ny3d(0.61 * (r === 1 ? 0.39 : h)); MOR.G.add(d3.G); d3.G.visible = false; return { r, i: r === 1 ? i - 1 : i, k, x: 0.235 * k, z: m.position.z + RAD[r][1], h: r === 1 ? 0.39 : h, d3 }; }));
 function morotterna(s) {
   const b0 = slag(s), show = s > 87, bla = s > 130; MOR.farg(s > 130 ? 2 : +show); MOR.STR.visible = !show; MOR.STR.rotation.z = 0.12 * s; MOR.STR.material.opacity = 0.15 * mjuk((s - V[4][1]) / 0.6) + 0.2 * mjuk((s - V[5][0]) / 0.6) + 0.3 * mjuk((s - V[5][2]) / 0.5); MOR.STR.scale.setScalar(0.8 + 0.3 * mjuk((s - V[4][0]) / 8)); const h = show ? 0 : HOJ(s);
   for (const { m, blad, s: sk, x, i, d3, h: h0 } of MOR.lista) {
     const av = Math.abs(i - 2) * 0.07, bort = Math.abs(i - 2) * 0.25, b = show ? b0 - bort : b0, n = Math.floor(b + 1e-6), q = b - n, rosa = show && !bla, [varvR, rund, gR] = rosa ? till3d(b0, i, kant(x)) : [0, 1, 1], dansar = rosa ? Math.max(0.6 * bump(148, BLI3D - 0.2, b0, 0.8), mjuk((b0 - BLI3D - 2.5) / 1.5)) : 1;   // mitten på slaget, de yttersta ett halvt slag efter
-    const HOPPAR = [240 + 0.5 * i, 243 + 0.5 * (4 - i), 246], vag = HOPPAR.map(a => b0 - a);   // blå bilden: en våg från vänster, en tillbaka, och alla tillsammans på sista slaget
     const ST = STORL[2 - Math.abs(i - 2)], g = show ? gR : VAXER.reduce((m, a, j) => m + (ST[j + 1] - ST[j]) * skjut((s - a - av) / 0.55), ST[0]), sats = show ? 0 : Math.max(...VAXER.map(a => bump(a + av - 0.3, a + av + 0.06, s, 0.16))), drag = show ? 0 : Math.max(...VAXER.map(a => bump(a + av, a + av + 0.42, s, 0.16)));
     const bredd = show ? 0 : k01((g - ST[0]) / (ST[6] - ST[0])), xx = show ? x * (1 + 0.9 * (gR - 0.9) * +rosa) : Math.sign(i - 2) * (Math.abs(i - 2) === 1 ? lerp(0.15, 0.29, bredd) : lerp(0.29, 0.515, bredd));
-    const min = (n + i) % 2 === 0, hopp = !show ? 0 : bla ? Math.max(...vag.map((v, j) => (v > 0 && v < 1 ? ryttla(v) * (j === 2 ? 1.3 : 1) : 0))) : min ? ryttla(q) * dansar : 0;
-    const y = 0.05 * hopp, land = show ? bla ? 0.07 * Math.max(...vag.map(v => bump(0.95, 1.4, v, 0.2))) : 0.07 * bump(-0.05, 0.4, min ? q + 1 : q, 0.2) * (min ? 0 : dansar) : 0.03 * Math.abs(Math.cos(Math.PI * b)) ** 3, hj = 0.04 * h - land - 0.08 * sats + 0.05 * drag;
+    const monst = bla || (rosa && b0 > ROSA0), min = (n + i) % 2 === 0, [hB, lB] = bla ? blaHopp(b0, 0, i) : monst ? rosaHopp(b0, i) : [0, 0], hopp = !show ? 0 : monst ? hB : min ? ryttla(q) * dansar : 0;
+    const y = 0.05 * hopp, land = show ? monst ? lB : 0.07 * bump(-0.05, 0.4, min ? q + 1 : q, 0.2) * (min ? 0 : dansar) : 0.03 * Math.abs(Math.cos(Math.PI * b)) ** 3, hj = 0.04 * h - land - 0.08 * sats + 0.05 * drag;
     m.position.x = xx; m.position.y = y; m.scale.set(g * (1 - 0.55 * hj), g * (1 + hj), 1); const sv = (show ? 8 : 6) * gunga(s, 2, show ? -bort / 2 : -0.03 * i); m.rotation.z = -sv * Math.PI / 180;
     blad.rotation.z = -((show ? 9 : 7) * gunga(s, 2, (show ? -bort / 2 : -0.03 * i) - 0.22) - 0.35 * sv) * Math.PI / 180; blad.scale.set(1 + 0.4 * land, 1 - 0.8 * land + 0.06 * hopp - 0.08 * sats + 0.12 * drag, 1);
     m.rotation.y = rund ? 0 : varvR; { const l = rosa && !rund ? mjuk(varvR / kant(x)) : 0; m.children[0].material.color.setRGB(1 + 0.18 * l, 1 + 0.28 * l, 1); }   // orange blir ljusare på vägen, som 3D-moroten
      m.visible = !show || !rund; d3.G.visible = show && rund > 0; if (show) { const v = (b - 99 - 0.22 * i) / 8, varv = Math.floor(v) + mjuk((v - Math.floor(v)) / 0.5);   // ett lugnt varv på fyra slag, i en våg från vänster
-      d3.G.position.set(xx, d3.fot * g + y, m.position.z); d3.G.scale.set(0.61 * h0 * g * rund, 0.61 * h0 * g, 0.61 * h0 * g); d3.G.rotation.z = m.rotation.z; d3.snurr.rotation.y = rosa ? varvR : 2 * Math.PI * varv; d3.snurr.scale.set(1 + 0.5 * land, 1 - land, 1 + 0.5 * land); d3.blad.rotation.z = blad.rotation.z; d3.blad.rotation.x = 0.12 * gunga(s, 2, -0.3); }
+      d3.G.position.set(xx, d3.fot * g + y, m.position.z); d3.G.scale.set(0.61 * h0 * g * rund, 0.61 * h0 * g, 0.61 * h0 * g); d3.G.rotation.z = m.rotation.z; d3.snurr.rotation.y = rosa ? varvR : 2 * Math.PI * (varv + (bla ? mjuk(b0 - STORA[1]) : 0)); d3.snurr.scale.set(1 + 0.5 * land, 1 - land, 1 + 0.5 * land); d3.blad.rotation.z = blad.rotation.z; d3.blad.rotation.x = 0.12 * gunga(s, 2, -0.3); }
     sk.position.x = xx; sk.scale.setScalar(g * (1 - 5 * y)); }
+  for (const { r, i, k, x, z, h, d3 } of RUTOR) { const u = bla ? popp(b0, r, k) : 0; d3.G.visible = u > 0.01; if (!d3.G.visible) continue;
+    const bort = Math.abs(k) * 0.25, b = b0 - bort, v = (b - 99 - 0.22 * (k + 2) - 0.5 * r) / 8, varv = Math.floor(v) + mjuk((v - Math.floor(v)) / 0.5), [hopp, land] = blaHopp(b0, r, i), sv = 8 * gunga(s, 2, -bort / 2 - 0.12 * r);
+    d3.G.position.set(x, RAD[r][0] + d3.fot * u + 0.05 * hopp, z); d3.G.scale.setScalar(0.61 * h * u); d3.G.rotation.z = -sv * Math.PI / 180;
+    d3.snurr.rotation.y = 2 * Math.PI * (varv + mjuk(b0 - STORA[1])); d3.snurr.scale.set(1 + 0.5 * land, 1 - land, 1 + 0.5 * land); d3.blad.rotation.z = -(9 * gunga(s, 2, -bort / 2 - 0.12 * r - 0.22) - 0.35 * sv) * Math.PI / 180; d3.blad.rotation.x = 0.12 * gunga(s, 2, -0.3); }
+  for (const { j, x, y, z, d3 } of BAGEN) { const u = show && !bla ? skjut((b0 - BAGE0 - 0.22 * j) / 0.8) : 0; d3.G.visible = u > 0.01; if (!d3.G.visible) continue;
+    const [hopp, land] = bageHopp(b0, j), sv = 8 * gunga(s, 2, -0.15 * j), v = (b0 - 99 - 0.3 * j) / 8, varv = Math.floor(v) + mjuk((v - Math.floor(v)) / 0.5);
+    d3.G.position.set(x, y + d3.fot * u + 0.05 * hopp, z); d3.G.scale.setScalar(0.61 * 0.28 * u); d3.G.rotation.z = -sv * Math.PI / 180;
+    d3.snurr.rotation.y = 2 * Math.PI * (varv + mjuk(b0 - ROSA_ALLA)); d3.snurr.scale.set(1 + 0.5 * land, 1 - land, 1 + 0.5 * land); d3.blad.rotation.z = -(9 * gunga(s, 2, -0.15 * j - 0.22) - 0.35 * sv) * Math.PI / 180; d3.blad.rotation.x = 0.12 * gunga(s, 2, -0.3); }
 }
 async function bildruta(t) {
   const s = t - FORE, e = ladE(t), oppet = e > 0.9; FALL.parm(t);
@@ -300,6 +321,6 @@ KAM.irisVid(IRIS + FORE, v3(0.08, YTA + 0.19, -0.06));   // kritringen runt den 
 const E = (f, s, vol) => ({ t: s + FORE, fil: `assets/ljud/effekter/${f}.m4a`, vol });
 starta({ RAD: [{ id: 'sang', s: 0, d: DURATION }], ROST: [], DURATION }, KAM.plan(DURATION), bildruta, { rost: '', vol: () => 1, matta: ['fagelkvitter/fagelkvitter-1-stark', 0.05], RIT: [], extra: [
   { t: FORE, fil: 'avsnitt/081-lilla-morot-i-boken/sang.m4a', vol: 2.5 },
-  { t: 0.05, fil: 'assets/ljud/effekter/swoosh/swoosh-1.m4a', vol: 0.5 }, E('swoosh/swoosh-2', KAST - 0.1, 0.8), E('swoosh/swoosh-1', 28.5, 0.35), E('landa-mjuk/landa-mjuk-1', FANGA - 0.05, 0.5), ...[...V[4], ...V[5]].map((a, i) => E('pop/pop-1', a, 0.25 + 0.04 * i)), E('landa-mjuk/landa-mjuk-1', D.sadar, 0.4), ...[...VAXROSA, BLI3D - 1].map(b => E('pop/pop-1', B(b), 0.3)), ...[0, 1, 2].map(i => E('pop/pop-1', B(BLI3D + 1.35 + 0.6 * i), 0.4 - 0.06 * i)), E('swoosh/swoosh-2', B(REGNA - 1.5), 0.6), { ...E('fagelkvitter/fagelkvitter-1-stark', SISTA - 0.6, 2.5), langd: SLUT - SISTA + 0.6, fade: 0.9 },   // fåglarna tar över när sången klingat ut
+  { t: 0.05, fil: 'assets/ljud/effekter/swoosh/swoosh-1.m4a', vol: 0.5 }, E('swoosh/swoosh-2', KAST - 0.1, 0.8), E('swoosh/swoosh-1', 28.5, 0.35), E('landa-mjuk/landa-mjuk-1', FANGA - 0.05, 0.5), ...[...V[4], ...V[5]].map((a, i) => E('pop/pop-1', a, 0.25 + 0.04 * i)), E('landa-mjuk/landa-mjuk-1', D.sadar, 0.4), ...[...VAXROSA, BLI3D - 1].map(b => E('pop/pop-1', B(b), 0.3)), ...[0, 1, 2].map(i => E('pop/pop-1', B(BLI3D + 1.35 + 0.6 * i), 0.4 - 0.06 * i)), E('swoosh/swoosh-2', B(REGNA - 1.5), 0.6), ...[0, 1].map(r => E('pop/pop-1', B(MONSTER + 0.45 * r), 0.35)), E('swoosh/swoosh-1', B(254.8), 0.4), ...[0, 3, 6].map(j => E('pop/pop-1', B(BAGE0 + 0.22 * j + 0.3), 0.25)), { ...E('fagelkvitter/fagelkvitter-1-stark', SISTA - 0.6, 2.5), langd: SLUT - SISTA + 0.6, fade: 0.9 },   // fåglarna tar över när sången klingat ut
   ...D.grop.map((a, i) => E(`sand/sand-${i + 1}`, a - 0.05, 2)), E('plopp/plopp-1', D.jorden, 0.8), ...D.jord.map((a, i) => E(`tass-klapp/tass-klapp-${i + 1}`, a, 0.4)), { ...E('regn-droppar/regn-droppar-1-stark', HALL[0], 0.6), langd: 3.6, fade: 0.3 }, { ...E('regn-droppar/regn-droppar-1-stark', 52.2, 0.7), langd: 2, fade: 0.4 },
   E('plupp/plupp-1', D.upp, 1), ...TUGG.map(a => E('knaper-morot/knaper-morot-1', a, 1.2)).map(c => ({ ...c, langd: 0.5, fade: 0.15 }))] });
