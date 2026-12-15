@@ -1,5 +1,5 @@
 {
- "at": 1797364002,
+ "at": 1797364005,
  "jobb": [
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
@@ -7,14 +7,6 @@
    "koad": 1797359684,
    "start": 1797359684,
    "slut": 1797360912,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
-   "vad": "förhandsvisning",
-   "koad": 1797360027,
-   "start": 1797360027,
-   "slut": 1797360745,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "förhandsvisning",
    "koad": 1797364000,
-   "start": 1797364000
+   "start": 1797364000,
+   "slut": 1797364004,
+   "kod": 0
   }
  ]
 }
