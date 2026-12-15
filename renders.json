@@ -1,5 +1,5 @@
 {
- "at": 1797375509,
+ "at": 1797375510,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken --en",
@@ -164,7 +164,8 @@
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797375179
+   "koad": 1797375179,
+   "start": 1797375510
   },
   {
    "text": "avsnitt/066-kaninen-och-vanten-i-boken/film/satt-ihop.sh",
