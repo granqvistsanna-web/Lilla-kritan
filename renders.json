@@ -1,5 +1,5 @@
 {
- "at": 1797342600,
+ "at": 1797342771,
  "jobb": [
   {
    "text": "satt-ihop.sh",
@@ -7,14 +7,6 @@
    "koad": 1797340617,
    "start": 1797340618,
    "slut": 1797341433,
-   "kod": 0
-  },
-  {
-   "text": "render.mjs",
-   "vad": "förhandsvisning",
-   "koad": 1797340707,
-   "start": 1797340707,
-   "slut": 1797340771,
    "kod": 0
   },
   {
@@ -132,7 +124,9 @@
    "text": "satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797342111,
-   "start": 1797342485
+   "start": 1797342485,
+   "slut": 1797342770,
+   "kod": 1
   },
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
