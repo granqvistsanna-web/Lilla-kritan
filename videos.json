@@ -17945,5 +17945,12 @@
   "rendered": "2026-12-16 00:22 (polsk forhandsvisning, Julia, utan intro)",
   "file": "avsnitt/049-kaninen-gar-till-tandlakaren/film/avsnitt-049-pl-snabb.mp4",
   "status": "granska"
+ },
+ "021-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/021-pl-1216-0023.mp4",
+  "duration": 219.9,
+  "rendered": "2026-12-16 00:23 (polska förhandsvisning (--snabb), inget intro)",
+  "file": "avsnitt/021-hunden-leker/film/avsnitt-021-pl-snabb.mp4",
+  "status": "granska"
  }
 }
