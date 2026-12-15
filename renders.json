@@ -1,5 +1,5 @@
 {
- "at": 1797356572,
+ "at": 1797356677,
  "jobb": [
   {
    "text": "produktion/youtube/mix/little-animal-stories-2-en/satt-ihop.sh",
@@ -7,14 +7,6 @@
    "koad": 1797341707,
    "start": 1797346654,
    "slut": 1797347731,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/scenmix.sh",
-   "vad": "render",
-   "koad": 1797345590,
-   "start": 1797346441,
-   "slut": 1797347230,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "kort bit",
    "koad": 1797356570,
-   "start": 1797356570
+   "start": 1797356570,
+   "slut": 1797356677,
+   "kod": 0
   }
  ]
 }
