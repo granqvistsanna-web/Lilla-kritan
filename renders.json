@@ -1,5 +1,5 @@
 {
- "at": 1797347347,
+ "at": 1797347373,
  "jobb": [
   {
    "text": "produktion/youtube/mix/color-songs-en/intro --en",
@@ -132,6 +132,11 @@
    "vad": "render",
    "koad": 1797347345,
    "start": 1797347345
+  },
+  {
+   "text": "avsnitt/066-kaninen-och-vanten-i-boken/scener/boken --de",
+   "vad": "förhandsvisning",
+   "koad": 1797347373
   }
  ]
 }
