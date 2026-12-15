@@ -1,5 +1,5 @@
 {
- "at": 1797364000,
+ "at": 1797364002,
  "jobb": [
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "förhandsvisning",
-   "koad": 1797364000
+   "koad": 1797364000,
+   "start": 1797364000
   }
  ]
 }
