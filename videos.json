@@ -17835,5 +17835,13 @@
   "file": "avsnitt/087-flygplanet/film/korprov-087.mp4",
   "status": "granska",
   "name": "Flygplanet"
+ },
+ "seasons-in-the-book-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/seasons-in-the-book-en-1215-1546.mp4",
+  "duration": 2994.3,
+  "rendered": "2026-12-15 15:53",
+  "file": "produktion/youtube/mix/seasons-in-the-book-en/seasons-in-the-book-en.mp4",
+  "status": "granska",
+  "name": "Learn the Seasons in the Book (EN mix)"
  }
 }
