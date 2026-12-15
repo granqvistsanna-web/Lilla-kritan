@@ -22388,5 +22388,95 @@
   "at": 1797311899593,
   "render": "2026-12-14 22:24 (förhandsvisning 2: hö ur Flow, hönan flaxar, tre sovande hönor, räknar mer)",
   "fixedAt": 1797315245001
+ },
+ "uzshdtexg1mxocu6cf": {
+  "ep": "085",
+  "time": "0:44",
+  "sec": 44,
+  "tags": [],
+  "note": "zoom our a bit so full shape visabke on draw",
+  "fixed": false,
+  "at": 1797318178719,
+  "render": "2026-12-15 07:52 (ny låt, ljusgult lekrum, mus på fyra ben, brun och grön botten)"
+ },
+ "hf6ghxv0g9mxocuwzq": {
+  "ep": "085",
+  "time": "0:26",
+  "sec": 26,
+  "tags": [],
+  "note": "maybe here a colored bg and just shape to be more clear",
+  "fixed": false,
+  "at": 1797318213254,
+  "render": "2026-12-15 07:52 (ny låt, ljusgult lekrum, mus på fyra ben, brun och grön botten)"
+ },
+ "mebgwtnkgcmxocvcaf": {
+  "ep": "085",
+  "time": "0:51",
+  "sec": 51,
+  "tags": [],
+  "note": "maybe here colored bg and just shape on chorus to be more clear",
+  "fixed": false,
+  "at": 1797318233079,
+  "render": "2026-12-15 07:52 (ny låt, ljusgult lekrum, mus på fyra ben, brun och grön botten)"
+ },
+ "q55qdv9v9tmxocvwxd": {
+  "ep": "085",
+  "time": "1:12",
+  "sec": 72,
+  "tags": [],
+  "note": "polish pig dance, more fluid",
+  "fixed": false,
+  "at": 1797318259825,
+  "render": "2026-12-15 07:52 (ny låt, ljusgult lekrum, mus på fyra ben, brun och grön botten)"
+ },
+ "25fyt5kvvmmxp1bq0a": {
+  "ep": "085",
+  "time": "1:35",
+  "sec": 95,
+  "tags": [],
+  "note": "can we add a bit mre texture to the blocks",
+  "fixed": false,
+  "at": 1797359308138,
+  "render": "2026-12-15 19:15 (förhandsvisning 5: ute i sanden, klossar, lugnare kamera)"
+ },
+ "pv4v3i3wkwmxp1nes6": {
+  "ep": "085",
+  "time": "0:24",
+  "sec": 24,
+  "tags": [],
+  "note": "can we try more wooden blocks in light pastel shades?",
+  "fixed": false,
+  "at": 1797359853462,
+  "render": "2026-12-15 19:15 (förhandsvisning 5: ute i sanden, klossar, lugnare kamera)"
+ },
+ "jokz6bq0mcmxp5iefb": {
+  "ep": "085",
+  "time": "2:01",
+  "sec": 121,
+  "tags": [],
+  "note": "dont use circle transitions, just more simple cuts",
+  "fixed": false,
+  "at": 1797366338182,
+  "render": "2026-12-15 19:53 (förhandsvisning 6: pastellklossar i trä, tonbottnar, formerna igen vid 1:56)"
+ },
+ "hsr2bxtw0omxp5jio4": {
+  "ep": "085",
+  "time": "0:15",
+  "sec": 15,
+  "tags": [],
+  "note": "can we make it look like pig is in a big sandbox sandlåda? maybe some toys like spade in there. a little truck.",
+  "fixed": false,
+  "at": 1797366390340,
+  "render": "2026-12-15 19:53 (förhandsvisning 6: pastellklossar i trä, tonbottnar, formerna igen vid 1:56)"
+ },
+ "ula6sv53efmxp5jwuz": {
+  "ep": "085",
+  "time": "0:09",
+  "sec": 9,
+  "tags": [],
+  "note": "have clouds move less in the sky",
+  "fixed": false,
+  "at": 1797366408731,
+  "render": "2026-12-15 19:53 (förhandsvisning 6: pastellklossar i trä, tonbottnar, formerna igen vid 1:56)"
  }
 }
