@@ -1,5 +1,5 @@
 {
- "at": 1797377395,
+ "at": 1797377404,
  "jobb": [
   {
    "text": "avsnitt/066-kaninen-och-vanten-i-boken/scener/boken",
@@ -58,7 +58,8 @@
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797372553
+   "koad": 1797372553,
+   "start": 1797377403
   },
   {
    "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/satt-ihop.sh --en",
