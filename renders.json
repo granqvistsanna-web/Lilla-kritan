@@ -1,14 +1,6 @@
 {
- "at": 1797341338,
+ "at": 1797341398,
  "jobb": [
-  {
-   "text": "render.mjs",
-   "vad": "förhandsvisning",
-   "koad": 1797340348,
-   "start": 1797340348,
-   "slut": 1797340376,
-   "kod": 0
-  },
   {
    "text": "render.mjs",
    "vad": "förhandsvisning",
@@ -136,7 +128,9 @@
    "text": "render.mjs",
    "vad": "kontroll",
    "koad": 1797340961,
-   "start": 1797340961
+   "start": 1797340961,
+   "slut": 1797341397,
+   "kod": 0
   },
   {
    "text": "render.mjs",
@@ -161,7 +155,8 @@
   {
    "text": "render.mjs",
    "vad": "render",
-   "koad": 1797341247
+   "koad": 1797341247,
+   "start": 1797341397
   },
   {
    "text": "produktion/youtube/mix/mix-abc-a-j/thumbnail/hjalte/klossar.mjs",
