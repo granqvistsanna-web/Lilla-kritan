@@ -1,5 +1,5 @@
 {
- "at": 1797341409,
+ "at": 1797341414,
  "jobb": [
   {
    "text": "render.mjs",
@@ -167,6 +167,11 @@
    "text": "produktion/youtube/mix/color-songs-en/intro --en",
    "vad": "render",
    "koad": 1797341408
+  },
+  {
+   "text": "stills.sh",
+   "vad": "render",
+   "koad": 1797341413
   }
  ]
 }
