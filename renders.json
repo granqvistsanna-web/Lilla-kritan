@@ -1,5 +1,5 @@
 {
- "at": 1797313302,
+ "at": 1797313305,
  "jobb": [
   {
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
@@ -8,14 +8,6 @@
    "start": 1797312142,
    "slut": 1797312983,
    "kod": 137
-  },
-  {
-   "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
-   "vad": "render",
-   "koad": 1797312345,
-   "start": 1797312346,
-   "slut": 1797312354,
-   "kod": 0
   },
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -125,7 +117,9 @@
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
    "vad": "render",
    "koad": 1797313300,
-   "start": 1797313300
+   "start": 1797313300,
+   "slut": 1797313305,
+   "kod": 0
   }
  ]
 }
