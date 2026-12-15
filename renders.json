@@ -1,14 +1,6 @@
 {
- "at": 1797342485,
+ "at": 1797342532,
  "jobb": [
-  {
-   "text": "render.mjs",
-   "vad": "förhandsvisning",
-   "koad": 1797340448,
-   "start": 1797340448,
-   "slut": 1797340639,
-   "kod": 0
-  },
   {
    "text": "satt-ihop.sh",
    "vad": "sätter ihop",
@@ -109,7 +101,9 @@
    "text": "render.mjs",
    "vad": "render",
    "koad": 1797341247,
-   "start": 1797341397
+   "start": 1797341397,
+   "slut": 1797342531,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/mix-abc-a-j/thumbnail/hjalte/klossar.mjs",
