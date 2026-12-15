@@ -17028,5 +17028,277 @@
   "file": "produktion/youtube/mix/jahreszeiten-mix-de/jahreszeiten-mix-de.mp4",
   "status": "live",
   "name": "Die vier Jahreszeiten (Mix, DE, Kleine Kreide)"
+ },
+ "067-de": {
+  "name": "067 Grodan och badbollen i boken (tyska)",
+  "status": "plan",
+  "manus": [
+   [
+    "01-titta-en-bok",
+    "Titta! En bok.",
+    "[warm] Schau mal! Ein Buch!"
+   ],
+   [
+    "02-sommar-i-boken",
+    "Det är sommar i boken.",
+    "[happy] Im Buch ist Sommer!"
+   ],
+   [
+    "03-solen-skiner",
+    "Solen skiner på dammen.",
+    "[warm] Die Sonne scheint auf den Teich."
+   ],
+   [
+    "04-hej-grodan",
+    "Hej, grodan! Hej, hej!",
+    "[happy] Hallo, kleiner Frosch!"
+   ],
+   [
+    "05-vad-vill-du-gora",
+    "Vad vill du göra i dag, grodan?",
+    "[curious] Was möchtest du heute machen, kleiner Frosch?"
+   ],
+   [
+    "06-leka-vid-dammen",
+    "Jaså, du vill leka vid dammen.",
+    "[happy] Ach so, du willst am Teich spielen!"
+   ],
+   [
+    "07-inget-att-leka-med",
+    "Men du har inget att leka med.",
+    "[warm] Aber du hast ja gar nichts zum Spielen."
+   ],
+   [
+    "08-kritan-ritar-nagot",
+    "Titta, kritan ritar något.",
+    "[warm] Schau mal, der Malstift malt was!"
+   ],
+   [
+    "09-vad-blir-det-nu",
+    "Hm … vad blir det nu?",
+    "[curious] Hm… was wird das wohl?"
+   ],
+   [
+    "10-en-badboll",
+    "En badboll! Varsågod, grodan.",
+    "[happy] Ein Wasserball! Bitte schön, kleiner Frosch."
+   ],
+   [
+    "11-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Danke, lieber Malstift!"
+   ],
+   [
+    "12-alldeles-platt",
+    "Titta, bollen blev alldeles platt.",
+    "[warm] Oje! Der Ball ist ja ganz platt!"
+   ],
+   [
+    "13-blasa-upp-bollen",
+    "Ska du blåsa upp badbollen?",
+    "[curious] Willst du ihn aufblasen?"
+   ],
+   [
+    "14-blas-puh",
+    "Blås, blås … puh!",
+    "[playful] Pust, pust… pff!"
+   ],
+   [
+    "15-bollen-ar-liten",
+    "Bollen är liten.",
+    "[warm] Ein kleiner Ball."
+   ],
+   [
+    "16-lite-storre",
+    "Nu är den lite större.",
+    "[warm] Ein bisschen größer."
+   ],
+   [
+    "17-bollen-ar-stor",
+    "Nu är bollen stor!",
+    "[happy] Und jetzt ist er groß!"
+   ],
+   [
+    "18-dar-flog-bollen",
+    "Hoppsan! Där flög bollen!",
+    "[surprised] Huch! Da fliegt der Ball weg!"
+   ],
+   [
+    "19-platt-som-pannkaka",
+    "Platt som en pannkaka … på huvudet!",
+    "[laughs] Haha! Platt wie ein Pfannkuchen… auf deinem Kopf!"
+   ],
+   [
+    "20-bollen-behover-propp",
+    "Bollen behöver sin propp.",
+    "[warm] Der Ball braucht seinen Stöpsel."
+   ],
+   [
+    "21-en-gang-till-puh",
+    "En gång till. Blås, blås … puh!",
+    "[playful] Noch mal. Pust, pust… pff!"
+   ],
+   [
+    "22-i-med-proppen",
+    "Och i med proppen. Så där.",
+    "[warm] Und jetzt den Stöpsel rein. So!"
+   ],
+   [
+    "23-vem-kommer-dar",
+    "Vem kommer där, i vassen?",
+    "[curious] Wer ist denn da im Schilf?"
+   ],
+   [
+    "24-en-gul-ankunge",
+    "En liten gul ankunge! Hej, ankungen!",
+    "[happy] Eine kleine gelbe Ente! Hallo, kleine Ente!"
+   ],
+   [
+    "25-vill-du-ocksa-leka",
+    "Vill du också leka med bollen, ankungen?",
+    "[curious] Willst du auch Ball spielen, kleine Ente?"
+   ],
+   [
+    "26-leka-tillsammans",
+    "Då kan ni leka tillsammans.",
+    "[happy] Juhu! Dann spielt ihr zusammen!"
+   ],
+   [
+    "27-ett-tva-tre-kasta",
+    "Ett, två, tre … kasta!",
+    "[playful] Eins… zwei… drei… und weg!"
+   ],
+   [
+    "28-plask",
+    "Plask!",
+    "[happy] Platsch!"
+   ],
+   [
+    "29-puttar-med-nabben",
+    "Ankungen puttar tillbaka bollen med näbben.",
+    "[warm] Ein kleiner Schubs mit dem Schnabel… und zurück!"
+   ],
+   [
+    "30-den-flog-langt",
+    "Oj! Den flög långt!",
+    "[surprised] Huch! Der ist aber weit geflogen!"
+   ],
+   [
+    "31-var-ar-badbollen",
+    "Var är badbollen?",
+    "[curious] Wo ist denn der Wasserball?"
+   ],
+   [
+    "32-dar-bland-bladen",
+    "Ja, där! Bland de gröna bladen.",
+    "[happy] Da ist er! Zwischen den grünen Blättern."
+   ],
+   [
+    "33-hittat-nagot-rott",
+    "Grodan har hittat något rött.",
+    "[curious] Was hast du denn da gefunden? Was Rotes!"
+   ],
+   [
+    "34-sma-roda-smultron",
+    "Smultron! Små, röda smultron.",
+    "[happy] Erdbeeren! Kleine, rote Erdbeeren!"
+   ],
+   [
+    "35-ska-du-plocka",
+    "Ska du plocka smultron, grodan?",
+    "[curious] Willst du welche pflücken, kleiner Frosch?"
+   ],
+   [
+    "36-rullade-ur-handen",
+    "Hoppsan! Smultronen rullade ur handen.",
+    "[surprised] Ups! Die sind alle weggerollt!"
+   ],
+   [
+    "37-bara-ett-streck",
+    "Bara ett streck? Vad blir det?",
+    "[curious] Nur ein Strich? Was wird das wohl?"
+   ],
+   [
+    "38-ett-stra",
+    "Ett strå! Varsågod, grodan.",
+    "[happy] Ein Grashalm! Bitte schön, kleiner Frosch."
+   ],
+   [
+    "39-tack-for-straet",
+    "Tack för strået, kritan!",
+    "[happy] Danke, lieber Malstift!"
+   ],
+   [
+    "40-ett-smultron",
+    "Ett smultron … plopp!",
+    "[playful] Eine Erdbeere… plopp!"
+   ],
+   [
+    "41-tva-smultron",
+    "Två smultron … plopp!",
+    "[playful] Zwei Erdbeeren… plopp!"
+   ],
+   [
+    "42-tre-smultron",
+    "Tre smultron … plopp!",
+    "[happy] Drei Erdbeeren… plopp!"
+   ],
+   [
+    "43-till-ankungen",
+    "Ett smultron till ankungen.",
+    "[warm] Eine für die Ente."
+   ],
+   [
+    "44-till-grodan-mums",
+    "Och ett till grodan. Mums!",
+    "[happy] Und eine für den Frosch. Mjam!"
+   ],
+   [
+    "45-det-sista-till-dig",
+    "Och det sista smultronet … det är till dig!",
+    "[warm] Und die letzte… ist für dich!"
+   ],
+   [
+    "46-fin-sommardag",
+    "Åh, vilken fin sommardag!",
+    "[happy] War das ein schöner Sommertag!"
+   ],
+   [
+    "47-sova-middag",
+    "Vad sa du, grodan? Ska du sova middag nu?",
+    "[curious] Was sagst du, kleiner Frosch? Ein Mittagsschlaf?"
+   ],
+   [
+    "48-bra-ide",
+    "Ja, bra idé!",
+    "[warm] Gute Idee!"
+   ],
+   [
+    "49-da-sager-vi-hej-da",
+    "Då säger vi hej då.",
+    "[warm] Jetzt sagen wir Tschüss."
+   ],
+   [
+    "50-hej-da-ankungen",
+    "Hej då, ankungen!",
+    "[happy] Tschüss, kleine Ente!"
+   ],
+   [
+    "51-hej-da-badbollen",
+    "Hej då, badbollen!",
+    "[playful] Tschüss, Wasserball!"
+   ],
+   [
+    "52-hej-da-smultronen",
+    "Hej då, smultronen!",
+    "[warm] Tschüss, ihr Erdbeeren!"
+   ],
+   [
+    "53-hej-da-grodan-vi-ses",
+    "Och hej då, grodan! Vi ses!",
+    "[warm] Tschüss, kleiner Frosch! Bis bald!"
+   ]
+  ],
+  "manusAt": "2026-12-15 15:17"
  }
 }
