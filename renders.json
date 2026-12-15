@@ -1,14 +1,6 @@
 {
- "at": 1797340038,
+ "at": 1797340041,
  "jobb": [
-  {
-   "text": "avsnitt/083-taget-gar/scener/spar",
-   "vad": "förhandsvisning",
-   "koad": 1797313701,
-   "start": 1797314288,
-   "slut": 1797315551,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "render.mjs",
    "vad": "förhandsvisning",
    "koad": 1797340036,
-   "start": 1797340036
+   "start": 1797340036,
+   "slut": 1797340041,
+   "kod": 0
   }
  ]
 }
