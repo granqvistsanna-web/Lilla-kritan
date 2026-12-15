@@ -46,5 +46,7 @@ Alle Geschichten sind selbst gemacht. Neue Folgen kommen regelmäßig.
 | 055 Der Fuchs putzt sich die Zähne | offentlig 13 dec 2026 | https://youtu.be/vR6Ue7U6I9U | `avsnitt/055-raven-borstar-tanderna/thumbnail/miniatyr-strimma-de.png`, uppladdad 13 dec 2026 |
 | 057 Die Katze wäscht sich die Pfoten | offentlig 13 dec 2026 | https://youtu.be/cqwvdlZNutY | `avsnitt/057-katten-tvattar-handerna/thumbnail/miniatyr-strimma-de.png`, uppladdad 13 dec 2026 |
 | 023 Der Bär wäscht sich die Pfoten | schemalagd 27 dec 2026 09:00 | https://youtu.be/Q2dAxoLrlLg | `avsnitt/023-bjornen-tvattar-handerna/thumbnail/miniatyr-strimma-de.png`, uppladdad 13 dec 2026 |
+| 063 Herbst im Buch | offentlig 15 dec 2026 | https://youtu.be/agAOYNkG5ZI | `avsnitt/063-hosten-i-boken/thumbnail/miniatyr-bok-de.png`, uppladdad 15 dec 2026 |
+| Kleine Tiergeschichten (mix) | schemalagd 28 dec 2026 09:00 | https://youtu.be/nS76BH_buDU | `produktion/youtube/mix/tiergeschichten-mix-de/thumbnail/miniatyr-strimma-de.png`, uppladdad 15 dec 2026 |
 | 061 Der Waschbär buddelt im Sand | offentlig 13 dec 2026 | https://youtu.be/7cVnawWVTeI | `avsnitt/061-tvattbjornen-bygger-i-sanden/thumbnail/miniatyr-strimma-de.png`, uppladdad 13 dec 2026 |
 | 062 Sommer im Buch | offentlig 13 dec 2026 | https://youtu.be/ZGqbWM-b_e0 | `avsnitt/062-sommaren-i-boken/thumbnail/miniatyr-bok-de.png`, uppladdad 13 dec 2026 |
