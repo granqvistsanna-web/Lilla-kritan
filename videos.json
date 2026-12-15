@@ -17909,5 +17909,12 @@
   "rendered": "2026-12-16 00:07 (polska, förhandsvisning --snabb)",
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/avsnitt-080-pl.mp4",
   "status": "granska"
+ },
+ "066-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/066-pl-1216-0007.mp4",
+  "duration": 314.0,
+  "rendered": "2026-12-16 00:08 (Polska, Julia, förhandsvisning --snabb)",
+  "file": "avsnitt/066-kaninen-och-vanten-i-boken/film/avsnitt-066-pl.mp4",
+  "status": "granska"
  }
 }
