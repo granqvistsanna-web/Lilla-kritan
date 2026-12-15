@@ -17924,5 +17924,12 @@
   "file": "avsnitt/072-kaninen-och-isen-i-boken/film/avsnitt-072-pl.mp4",
   "status": "granska",
   "name": "072 Lód w książeczce (polska)"
+ },
+ "075-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/075-pl-1216-0011.mp4",
+  "duration": 412.3,
+  "rendered": "2026-12-16 00:12 (polska, förhandsvisning --snabb)",
+  "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/avsnitt-075-pl.mp4",
+  "status": "granska"
  }
 }
