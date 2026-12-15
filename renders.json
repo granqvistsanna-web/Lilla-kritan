@@ -1,5 +1,5 @@
 {
- "at": 1797348991,
+ "at": 1797349010,
  "jobb": [
   {
    "text": "produktion/youtube/mix/little-animal-stories-2-en/satt-ihop.sh",
@@ -23,14 +23,6 @@
    "koad": 1797343015,
    "start": 1797346508,
    "slut": 1797346568,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/087-flygplanet/scener/himlen",
-   "vad": "kort bit",
-   "koad": 1797344035,
-   "start": 1797345661,
-   "slut": 1797345978,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "render.mjs",
    "vad": "förhandsvisning",
    "koad": 1797348040,
-   "start": 1797348991
+   "start": 1797348991,
+   "slut": 1797349009,
+   "kod": 0
   }
  ]
 }
