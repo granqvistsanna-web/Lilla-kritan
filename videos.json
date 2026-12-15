@@ -17952,5 +17952,13 @@
   "rendered": "2026-12-16 00:23 (polska förhandsvisning (--snabb), inget intro)",
   "file": "avsnitt/021-hunden-leker/film/avsnitt-021-pl-snabb.mp4",
   "status": "granska"
+ },
+ "024-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/024-pl-1216-0036.mp4",
+  "duration": 177.7,
+  "rendered": "2026-12-16 00:36 (polsk förhandsvisning --snabb, inget intro, inte lyssnad av polsktalande)",
+  "file": "avsnitt/024-lammet-klar-pa-sig/film/avsnitt-024-pl-snabb.mp4",
+  "status": "granska",
+  "name": "024 Baranek się ubiera (PL)"
  }
 }
