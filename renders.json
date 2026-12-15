@@ -1,5 +1,5 @@
 {
- "at": 1797376270,
+ "at": 1797376284,
  "jobb": [
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken",
@@ -36,14 +36,6 @@
    "koad": 1797369717,
    "start": 1797371041,
    "slut": 1797373384,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen",
-   "vad": "förhandsvisning",
-   "koad": 1797369764,
-   "start": 1797372472,
-   "slut": 1797372532,
    "kod": 0
   },
   {
@@ -146,7 +138,9 @@
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797376088,
-   "start": 1797376104
+   "start": 1797376104,
+   "slut": 1797376283,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/prenumerera. --en",
