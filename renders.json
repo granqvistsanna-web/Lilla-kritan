@@ -1,5 +1,5 @@
 {
- "at": 1797360002,
+ "at": 1797360009,
  "jobb": [
   {
    "text": "produktion/youtube/mix/little-animal-stories-2-en/satt-ihop.sh",
@@ -7,14 +7,6 @@
    "koad": 1797341707,
    "start": 1797346654,
    "slut": 1797347731,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/scenmix.sh",
-   "vad": "render",
-   "koad": 1797347334,
-   "start": 1797347334,
-   "slut": 1797347340,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
    "vad": "render",
    "koad": 1797360000,
-   "start": 1797360000
+   "start": 1797360000,
+   "slut": 1797360008,
+   "kod": 0
   }
  ]
 }
