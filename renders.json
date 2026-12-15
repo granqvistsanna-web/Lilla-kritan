@@ -1,5 +1,5 @@
 {
- "at": 1797368900,
+ "at": 1797368908,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -131,6 +131,11 @@
    "start": 1797368601,
    "slut": 1797368900,
    "kod": 130
+  },
+  {
+   "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/scener/boken",
+   "vad": "förhandsvisning",
+   "koad": 1797368907
   }
  ]
 }
