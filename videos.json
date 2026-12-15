@@ -17968,5 +17968,12 @@
   "file": "avsnitt/020-grisen-badar/film/avsnitt-020-pl-snabb.mp4",
   "status": "granska",
   "name": "020 Grisen badar (PL)"
+ },
+ "076-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/076-pl-1216-0055.mp4",
+  "duration": 370.1,
+  "rendered": "2026-12-16 00:55 (polska, förhandsvisning --snabb)",
+  "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/avsnitt-076-pl.mp4",
+  "status": "granska"
  }
 }
