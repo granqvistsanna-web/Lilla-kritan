@@ -2194,7 +2194,7 @@
   "duration": 20.6,
   "rendered": "2026-12-13 17:54 (utan flaggan på slutet, godkänd)",
   "file": "produktion/youtube/shorts/gissa/arstider/fagel/fagel-liggande-mix.mp4",
-  "status": "klar",
+  "status": "arkiv",
   "name": "Gissa fågeln 16:9 (Mix 9)",
   "approved": 1797179509103
  },
@@ -2723,7 +2723,7 @@
   "duration": 21.7,
   "rendered": "2026-12-02 15:29",
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/tomat/tomat-liggande.mp4",
-  "status": "klar",
+  "status": "arkiv",
   "name": "Gissa Tomat 16:9",
   "approved": 1797170739318
  },
@@ -2740,7 +2740,7 @@
   "duration": 22.4,
   "rendered": "2026-12-02 15:29",
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/jordgubbe/jordgubbe-liggande.mp4",
-  "status": "klar",
+  "status": "arkiv",
   "name": "Gissa Jordgubbe 16:9",
   "approved": 1797170775164
  },
@@ -2757,7 +2757,7 @@
   "duration": 23.9,
   "rendered": "2026-12-02 15:29",
   "file": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/svamp/svamp-liggande.mp4",
-  "status": "klar",
+  "status": "arkiv",
   "name": "Gissa Svamp 16:9",
   "approved": 1797170716685
  },
@@ -2790,7 +2790,7 @@
   "duration": 24.0,
   "rendered": "2026-12-05 14:10 (bättre skiss, Mums, vad gott! i stället för snurrig)",
   "file": "produktion/youtube/shorts/gissa/frukost/kanelbulle/kanelbulle-liggande.mp4",
-  "status": "klar",
+  "status": "arkiv",
   "name": "Gissa Kanelbulle 16:9",
   "approved": 1797170782756
  },
@@ -15462,7 +15462,7 @@
   "duration": 105.8,
   "rendered": "2026-12-13 15:47 (hönan från 075)",
   "file": "produktion/youtube/pussel/pussel-mix-9.mp4",
-  "status": "klar",
+  "status": "arkiv",
   "name": "Pussel 1 till Mix 9: fåret, hönan, kycklingen",
   "approved": 1797174429043
  },
@@ -15471,7 +15471,7 @@
   "duration": 137.4,
   "rendered": "2026-12-13 15:48 (Malin: En röd lada!)",
   "file": "produktion/youtube/pussel/pussel-mix-9b.mp4",
-  "status": "klar",
+  "status": "arkiv",
   "name": "Pussel 2 till Mix 9, svårare: fågelskrämman, röda ladan, traktorn",
   "approved": 1797174413618
  },
