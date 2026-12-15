@@ -1,5 +1,5 @@
 {
- "at": 1797371039,
+ "at": 1797371041,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -150,7 +150,8 @@
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
    "vad": "förhandsvisning",
-   "koad": 1797369717
+   "koad": 1797369717,
+   "start": 1797371041
   },
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen",
