@@ -1,5 +1,5 @@
 {
- "at": 1797360745,
+ "at": 1797360748,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -135,7 +135,8 @@
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "förhandsvisning",
-   "koad": 1797360732
+   "koad": 1797360732,
+   "start": 1797360747
   }
  ]
 }
