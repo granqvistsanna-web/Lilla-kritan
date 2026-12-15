@@ -1,14 +1,6 @@
 {
- "at": 1797340427,
+ "at": 1797340431,
  "jobb": [
-  {
-   "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
-   "vad": "förhandsvisning",
-   "koad": 1797329546,
-   "start": 1797329547,
-   "slut": 1797330906,
-   "kod": 0
-  },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "render.mjs",
    "vad": "förhandsvisning",
    "koad": 1797340425,
-   "start": 1797340425
+   "start": 1797340425,
+   "slut": 1797340431,
+   "kod": 0
   }
  ]
 }
