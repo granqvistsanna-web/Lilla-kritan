@@ -1,14 +1,6 @@
 {
- "at": 1797360733,
+ "at": 1797360745,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/little-animal-stories-2-en/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797341707,
-   "start": 1797346654,
-   "slut": 1797347731,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
    "vad": "förhandsvisning",
    "koad": 1797360027,
-   "start": 1797360027
+   "start": 1797360027,
+   "slut": 1797360745,
+   "kod": 0
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
