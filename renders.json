@@ -1,5 +1,5 @@
 {
- "at": 1797347976,
+ "at": 1797347989,
  "jobb": [
   {
    "text": "produktion/youtube/mix/color-songs-en/intro --en",
@@ -132,6 +132,11 @@
    "vad": "förhandsvisning",
    "koad": 1797347403,
    "start": 1797347976
+  },
+  {
+   "text": "produktion/youtube/mix/color-songs-en/color-songs-en.mp4",
+   "vad": "render",
+   "koad": 1797347988
   }
  ]
 }
