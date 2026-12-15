@@ -1,5 +1,5 @@
 {
- "at": 1797344638,
+ "at": 1797344762,
  "jobb": [
   {
    "text": "satt-ihop.sh",
@@ -15,14 +15,6 @@
    "koad": 1797340819,
    "start": 1797341452,
    "slut": 1797341890,
-   "kod": 0
-  },
-  {
-   "text": "render.mjs",
-   "vad": "kontroll",
-   "koad": 1797340961,
-   "start": 1797340961,
-   "slut": 1797341397,
    "kod": 0
   },
   {
@@ -146,7 +138,9 @@
    "text": "fore.sh",
    "vad": "render",
    "koad": 1797343458,
-   "start": 1797344634
+   "start": 1797344634,
+   "slut": 1797344761,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/christmas-stories-en/christmas-stories-en.mp4",
