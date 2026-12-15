@@ -1,5 +1,5 @@
 {
- "at": 1797372554,
+ "at": 1797373384,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -31,14 +31,6 @@
    "koad": 1797367284,
    "start": 1797367841,
    "slut": 1797368612,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1797367356,
-   "start": 1797367356,
-   "slut": 1797367411,
    "kod": 0
   },
   {
@@ -138,7 +130,9 @@
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797369717,
-   "start": 1797371041
+   "start": 1797371041,
+   "slut": 1797373384,
+   "kod": 0
   },
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen",
