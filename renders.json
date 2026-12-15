@@ -1,14 +1,6 @@
 {
- "at": 1797367064,
+ "at": 1797367234,
  "jobb": [
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1797361753,
-   "start": 1797361753,
-   "slut": 1797362133,
-   "kod": 0
-  },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken",
    "vad": "kort bit",
@@ -109,7 +101,9 @@
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
    "vad": "kontroll",
    "koad": 1797366786,
-   "start": 1797366786
+   "start": 1797366786,
+   "slut": 1797367233,
+   "kod": 0
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken --en",
