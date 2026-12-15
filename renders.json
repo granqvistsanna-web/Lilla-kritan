@@ -1,5 +1,5 @@
 {
- "at": 1797312947,
+ "at": 1797312984,
  "jobb": [
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -7,14 +7,6 @@
    "koad": 1797283325,
    "start": 1797283490,
    "slut": 1797286864,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/065-varen-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797284618,
-   "start": 1797284618,
-   "slut": 1797284728,
    "kod": 0
   },
   {
@@ -45,7 +37,9 @@
    "text": "avsnitt/084-ett-tva-tre/scener/angen",
    "vad": "förhandsvisning",
    "koad": 1797312142,
-   "start": 1797312142
+   "start": 1797312142,
+   "slut": 1797312983,
+   "kod": 137
   },
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
@@ -137,6 +131,11 @@
    "text": "avsnitt/085-fyrkant-trekant-cirkel/scener/angen",
    "vad": "render",
    "koad": 1797312946
+  },
+  {
+   "text": "avsnitt/084-ett-tva-tre/scener/angen",
+   "vad": "render",
+   "koad": 1797312983
   }
  ]
 }
