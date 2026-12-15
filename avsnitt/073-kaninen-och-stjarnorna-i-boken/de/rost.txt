@@ -16,7 +16,7 @@
 15b-om-du-hoppar  [curious] Hüpf mal, kleiner Hase! Vielleicht kommt noch ein Stern?
 16-blink-tva  [playful] Hopp, hopp… pling! Zwei Sterne.
 17-blink-tre  [playful] Hopp, hopp… pling! Drei Sterne!
-17b-vi-raknar  [happy] Wir zählen! Eins… zwei… drei! Drei Sterne!
+17b-vi-raknar  [happy] Zählen wir mal! Eins… zwei… drei! Drei Sterne!
 18-stjarnfall  [surprised] Oh! Eine Sternschnuppe!
 18c-onska  [warm] Wünsch dir was, kleiner Hase.
 19-vad-fint  [warm] Wie schön!
@@ -37,10 +37,10 @@
 29b-nagot-mjukt  [curious] Der Malstift malt was Weiches. Was wird das wohl?
 29c-ett-tacke  [happy] Eine Decke! Bitte schön, kleiner Hase.
 30-mysig-vinterkvall  [warm] Ist das ein schöner Winterabend!
-31-skont-under-tacket  [curious] Na, ist es schön warm unter der Decke?
+31-skont-under-tacket  [curious] Na, ist es warm unter der Decke?
 32-vad-skont  [cheerful] Ja, schön kuschelig!
 33-da-sager-vi-hej-da  [warm] Jetzt sagen wir Tschüss.
 34-hej-da-manen  [warm] Tschüss, lieber Mond!
 35-hej-da-stjarnorna  [warm] Tschüss, ihr Sterne!
-36-hej-da-fageln-ekorren  [warm] Tschüss, kleiner Vogel! Tschüss, kleines Eichhörnchen!
-37-hej-da-kaninen  [happy] Tschüss, kleiner Hase! Bis bald!
+36-hej-da-fageln-ekorren  [warm] Schlaf schön, kleiner Vogel! Schlaf schön, kleines Eichhörnchen!
+37-hej-da-kaninen  [warm] Gute Nacht, kleiner Hase! Bis bald!

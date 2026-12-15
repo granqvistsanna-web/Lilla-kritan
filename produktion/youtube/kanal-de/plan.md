@@ -197,3 +197,72 @@ De tio bilderböckerna är ca 13 400 tecken på engelska. Tyska är längre: rä
 1. ~~Är Mama och tonen i 077-de rätt?~~ Ja (Sanna 12 dec).
 2. Är *Kleine Tiergeschichten!* bra som serietitel?
 3. Ska ABC E och B med, när danssången byts mot instrumental?
+
+## Omgång 6: sechs Geschichten im Buch, för en andra tysk mix (plan 15 dec 2026)
+
+Sanna 15 dec 2026: *"plan more german translations for a second german mix"*. Kleine Kreides 11 filmer sitter redan i *Kleine Tiergeschichten* (offentlig 15 dec) och *Die vier Jahreszeiten* (byggs 15 dec). En andra mix behöver nya översättningar.
+
+### Urval: de sex Kritans bok-berättelserna med en sak
+
+| Avsnitt | Arbetstitel | Djur | EN-film | Årstid |
+|---|---|---|---|---|
+| 066 Kaninen och vanten | Das Kaninchen und der Fäustling | kaninen | 5:34 | vinter |
+| 072 Kaninen och isen | Das Kaninchen und das Eis | kaninen | 4:06 | vinter |
+| 073 Kaninen och stjärnorna | Das Kaninchen und die Sterne | kaninen | 5:00 | vinter |
+| 068 Musen och moroten | Die Maus und die Möhre | musen | 5:28 | vår |
+| 067 Grodan och badbollen | Der Frosch und der Wasserball | grodan | 4:50 | sommar |
+| 069 Räven och äpplena | Der Fuchs und die Äpfel | räven | 4:32 | höst |
+
+**Varför de:**
+- **Billigast att göra.** Alla går i pop-up-boken, som redan har tysk växel (`DE` i `rader.mjs`/`boken.js`, `rost-de.mjs`, `?de` i `uppslag.js`), och **djurljuden finns redan**: kaninens, musens, grodans och rävens *Hallo!*/*Tschüss!* ligger i `DE_FIL` sedan 062–065. Kolla bara att avsnittens egna filnamn för hälsningarna finns i `DE_FIL`, annars lägg till dem.
+- Samma bok, berättarröst och musik som *Die vier Jahreszeiten*, så tittare kan gå från den ena till den andra.
+- **Vinter först:** tre av sex är vinterböcker, och de kan ut i januari medan det är säsong.
+- Mixen blir ca 29 min på engelska och ca 25–27 min på tyska (vintern och våren blev 8–19 % kortare). Det är samma längd som *Kleine Tiergeschichten*.
+
+**Väljs bort:** 059 Blåbär (Mama sa *Blaubeeren* fel i fyra av fyra tagningar, och ordet bär hela berättelsen). 075/076 bondgården (6:59 och 6:35; de blir en tredje mix, *Auf dem Bauernhof*, med 077 som redan finns). 2D-böckerna 020, 024, 026, 058 behöver nya tyska intron och djurljud och är dyrare per minut.
+
+### Läge 15 dec: vinterböckerna (066, 072, 073)
+
+- **Manus klara, väntar på Sannas ja.** Utkasten från 14 dec putsades med `tysk-putsning` och granskades av en fristående Claude-subagent (inga fel, fyra rader ändrade efter den). Ligger på feedbacksidan som `066-de`, `072-de`, `073-de` (fliken Tyska; `feedback.py manus NNN-de` läser nu `de/rost.txt`).
+- **Kaninen heter *der Hase*** som i 064 och ordlistan, inte *Kaninchen* som i arbetstitlarna ovan: samma kanin i samma bok. Titlarna blir *Der Hase und …*.
+- **Ordval:** *Fäustling* i 066 och 072 (ersatte *Handschuh*). Isen: *Rutsch, rutsch… stopp!*. 073 slutar som en godnattsaga: *Schlaf schön, kleiner Vogel!* och *Gute Nacht, kleiner Hase! Bis bald!*. 072 slutar på *Oh, hat das Spaß gemacht auf dem Eis!* så att mixen inte säger *War das ein schöner Wintertag!* två gånger i rad. 066:50 *Zeit für ein Picknick!* i stället för *… im Schnee!* (Mama säger "Schnie").
+- **Lyssna extra på:** *Fäustling* (betoning på FÄUST), *Kakao* (ka-KAU), *Eichhörnchen*, *Hui!*, *Schüttel*, och *Schnee* sist i 073:06 och 073:20.
+- **Ordtider att mäta på tyska:** 066 los, zwei, Vogel, Baum, Schlitten; 072 stopp ×3, Kreis, ein/zwei i 04b, 15b, 29e, Hase/Vogel i 31b, Langsam, Ups; 073 hopp och pling, eins/zwei/drei i 17b, lange/kleine, Vogel/Eichhörnchen, Gute Nacht i 28d/28e, frågan sist i 12 och 29b.
+- **Kostnad:** ca 5 200 talade tecken (066 2 000, 072 1 500, 073 1 650). Med taggar och omtagningar: räkna med **ca 10 000 tecken** i ElevenLabs.
+- **Hälsningarna (`DE_FIL`):** 072 och 073 använder `kanin-ny-hej-2`, som redan finns. 066 kontrolleras vid koden.
+
+### Mixen: *Geschichten im Buch*
+
+- Ordning efter årstid som i *Die vier Jahreszeiten*: 068 → 067 → 069 → 066 → 072 → 073 (stjärnorna och natten sist).
+- Bygget efter `../mix/jahreszeiten-mix-de/` (bokintrot en gång, Storybook Lullaby, prenumerera-kortet före outrot, kritövergång i skarvarna).
+- Titel (förslag): *Geschichten im Buch 📖 6 Bilderbuchgeschichten für Kleinkinder: Schnee, Sterne, Äpfel | Kleine Kreide*. Putsas med `tysk-putsning`.
+
+### Vad varje manus behöver (att lösa i *tysk-putsning*)
+
+- **066:** *Fäustling* (inte *Handschuh*: vanten har ingen tumme var för sig). Räkningen och färgerna enligt lärdomarna. Den längsta: stryk det bilden redan säger.
+- **072:** *Eis* kan betyda både is och glass. Säg *das Eis auf dem See* första gången och *rutschen* när kaninen glider.
+- **073:** *Sterne zählen*: *Eins… zwei… drei!*. Godnatt-slutet varmt, *Gute Nacht, kleines Kaninchen!*.
+- **068:** *Möhre* (inte *Karotte*), *ziehen… ziehen… und raus!*.
+- **067:** *Wasserball*, *Platsch!*, *Hoppla!*.
+- **069:** *Äpfel pflücken*, *Mmm, lecker!*. Rävens ljud: `rav-fniss-2`/`-3` hörs som "bye-bye"/"hej hej", så använd `4` och `1` som i 063.
+- Gemensamt: läs *Ord som Mama säger fel* i `ordlista.md` först, och byt ordet i stället för att ta om.
+
+### Kostnad
+
+De engelska manusen är 2 500–3 800 tecken per bok i filerna (med taggar och anteckningar), alltså ungefär 1 300–1 800 talade tecken. Med omgång 2:s erfarenhet (inspelningen blir ungefär dubbelt så lång som manuset) blir det **ca 18 000–20 000 tecken i ElevenLabs** för alla sex. Inga djurljud och inget intro.
+
+### Så görs de (som omgång 3b)
+
+1. Manus till alla sex med `tysk-putsning`, och sedan en fristående granskning av en Claude-subagent. Sedan hela manusen till Sanna. **Inga krediter före hennes ja.**
+2. Inspelning med Mama, en tagning per bok, delad i pauserna, sedan `tysk-ljudkoll`.
+3. Kod: `DE` och `rost-de.mjs` per avsnitt som i 065, egna ordtider och röstnivåer, `de:` i `miniatyr-bok.html`.
+4. Förhandsvisning på feedbacksidan (`066-de` …), sedan slutrendering i molnet, miniatyr och YouTube-text.
+5. Mixen byggs när alla sex är klara.
+
+**Sessioner:** två i taget, vinterböckerna (066, 072, 073) först och sedan 067, 068 och 069. Varje session gör manus, inspelning och film för sina tre.
+
+### Beslut för Sanna
+
+1. Är de sex rätt, eller ska 059 Blåbär med (med ett annat ord, t.ex. *Beeren*)?
+2. Ska varje film publiceras för sig först (2–3 i veckan, vintern i januari) och mixen ut när den sista är klar, eller allt direkt som med de engelska mixarna?
+3. Fortfarande har ingen tysktalande lyssnat på en enda film. Det är värt att göra före sex filmer till.

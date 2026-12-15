@@ -10,7 +10,7 @@ media: releasen `forhandsvisningar-2` (den första, `forhandsvisningar`, blev fu
   python3 verktyg/feedback.py status STATUS EP [EP ...]   sätt status (plan/pagar/granska/klar/schemalagd/live/arkiv) på videodokument
   python3 verktyg/feedback.py bilder EP FIL [FIL ...] [--etikett "0:29" ...] [--namn N] [--rader]
                                                      stillbilder i stället för film (bakgrunder, luckor)
-  python3 verktyg/feedback.py manus EP [--torr]      engelskt manus (avsnitt/NNN-*/en/rost.txt) bredvid det svenska till Engelska-fliken; EP t.ex. 055-en, eller ABC-b3-en (abc-en-fast + abc-b-recept-3/en/rost.txt)
+  python3 verktyg/feedback.py manus EP [--torr]      engelskt (055-en) eller tyskt (066-de, de/rost.txt) manus bredvid det svenska, eller ABC-b3-en (abc-en-fast + abc-b-recept-3/en/rost.txt)
 """
 import time, glob
 import argparse, base64, datetime, json, os, re, subprocess, sys, tempfile
@@ -158,16 +158,17 @@ def manus_abc(nr):
 
 
 def cmd_manus(a):
-    nr = a.ep.removesuffix("-en")
+    sprak = "de" if a.ep.endswith("-de") else "en"   # 066-de: de/rost.txt bredvid svenskan
+    nr = a.ep.removesuffix("-" + sprak)
     if nr.startswith("ABC-"):
         manus = manus_abc(nr)
         return spara_manus(a, nr, manus)
     dirs = [d for d in glob.glob(os.path.join(REPO_DIR, "avsnitt", nr + "-*")) if os.path.isdir(d)]
     if not dirs:
         raise SystemExit(f"hittar ingen avsnitt/{nr}-*/")
-    en = rost(os.path.join(dirs[0], "en", "rost.txt"), True)
+    en = rost(os.path.join(dirs[0], sprak, "rost.txt"), True)
     if not en:
-        raise SystemExit("en/rost.txt saknas eller är tom")
+        raise SystemExit(f"{sprak}/rost.txt saknas eller är tom")
     sv = rost(os.path.join(dirs[0], "rost.txt"), False)
     manus = [[n, sv.get(n, ""), t] for n, t in en.items()]
     spara_manus(a, nr, manus)
@@ -177,12 +178,13 @@ def spara_manus(a, nr, manus):
     def fn(d):
         v = d.get(a.ep)
         if v is None:
-            v = d[a.ep] = {"name": (d[nr]["name"] + " (engelska)") if nr in d and d[nr].get("name") else a.ep, "status": "plan"}
+            sprak = " (tyska)" if a.ep.endswith("-de") else " (engelska)"
+            v = d[a.ep] = {"name": (d[nr]["name"] + sprak) if nr in d and d[nr].get("name") else a.ep, "status": "plan"}
         v.update(manus=manus, manusAt=now(None))
         v.pop("manusOk", None)   # nytt manus behöver nytt godkännande
     if a.torr:
         d = read("videos")[1]; fn(d); print(json.dumps(d[a.ep], ensure_ascii=False, indent=1)); return
-    mutate("videos", fn, f"videos {a.ep}: engelskt manus")
+    mutate("videos", fn, f"videos {a.ep}: manus")
     print(f"{a.ep}: manus, {len(manus)} rader")
 
 

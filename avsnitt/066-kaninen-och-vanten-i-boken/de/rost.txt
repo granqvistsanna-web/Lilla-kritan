@@ -12,21 +12,21 @@
 12-varsagod-pulkan  [warm] Bitte schön, kleiner Hase.
 13-tack-pulkan  [happy] Danke, lieber Malstift!
 14-sitter-du-bra  [curious] Na, sitzt du gut?
-15-nerfor-backen  [warm] Und jetzt geht’s den Berg runter!
+15-nerfor-backen  [warm] Und jetzt geht's den Berg runter!
 16-klara-fardiga-ak  [playful] Auf die Plätze, fertig… los! Hui!
 17-heja-kaninen  [cheerful] Juhu, kleiner Hase!
-18-vanten-flyger  [surprised] Huch! Da fliegt ein Handschuh!
-19-var-tog-vanten-vagen  [curious] Wo ist der Handschuh denn hin?
+18-vanten-flyger  [surprised] Huch! Da fliegt ein Fäustling weg!
+19-var-tog-vanten-vagen  [curious] Wo ist der Fäustling denn hin?
 20-den-ar-borta  [warm] Oje. Er ist weg.
 21-kanns-det-kallt  [curious] Hast du eine kalte Pfote?
-22-hjalps-at  [warm] Komm, wir suchen den Handschuh zusammen.
+22-hjalps-at  [warm] Komm, wir suchen den Fäustling zusammen.
 23-vem-piper  [curious] Wer piept denn da?
 24-en-gul-fagel  [warm] Ein gelber Vogel! Er sitzt im Baum.
 25-hej-fageln  [happy] Hallo, kleiner Vogel!
-26-ser-du-vanten  [curious] Siehst du den rosa Handschuh?
+26-ser-du-vanten  [curious] Siehst du den rosa Fäustling?
 27-uppe-pa-grenen  [warm] Da! Oben auf dem Ast!
-28-en-liten-kvist  [warm] Der Handschuh hängt an einem kleinen Zweig fest.
-29-tassen-stracks  [playful] Und strecken!
+28-en-liten-kvist  [warm] Er hängt an einem kleinen Zweig fest.
+29-tassen-stracks  [playful] Ganz hoch strecken!
 30-nar-du  [curious] Kommst du ran?
 31-nastan  [warm] Fast! Aber nicht ganz.
 32-vad-gor-vi  [curious] Hm… was machen wir denn jetzt?
@@ -42,11 +42,11 @@
 42-lite-sno  [surprised] Huch! Da kommt ja Schnee runter!
 43-rakt-pa-nosen  [chuckles] Genau auf die Nase!
 44-skakar-av-snon  [playful] Schüttel, schüttel! Schnee weg!
-45-nu-har-du-vanten  [happy] Geschafft! Da ist dein Handschuh!
-46-vanten-pa-igen  [warm] Handschuh an. Toll gemacht, kleiner Hase!
-47-en-vante-tva-vantar  [warm] Ein Handschuh. Zwei Handschuhe.
+45-nu-har-du-vanten  [happy] Geschafft! Da ist dein Fäustling!
+46-vanten-pa-igen  [warm] Und wieder anziehen. Toll gemacht, kleiner Hase!
+47-en-vante-tva-vantar  [warm] Ein Fäustling… zwei Fäustlinge!
 49-dags-for-paus  [curious] Na, kleiner Hase? Brauchst du eine Pause?
-50-en-fikapaus  [happy] Ja! Eine Pause im Schnee!
+50-en-fikapaus  [happy] Au ja! Zeit für ein Picknick!
 52-kritan-ritar-igen  [curious] Oh, der Malstift malt wieder was!
 53-vad-blir-det  [curious] Hm… was wird das wohl?
 54-en-mugg  [happy] Ein Becher!
@@ -57,7 +57,7 @@
 59-muggen-mellan-tassarna  [warm] Mit beiden Pfoten festhalten.
 60-blaser-lite  [playful] Erst mal pusten.
 61-en-liten-klunk  [warm] Und jetzt ein kleiner Schluck.
-62-gott-med-choklad  [happy] Mmm, lecker, warmer Kakao!
+62-gott-med-choklad  [happy] Mmm, lecker! Warmer Kakao!
 64-fageln-piper-igen  [curious] Hör mal! Der Vogel piept wieder.
 66-fagelmat  [curious] Oh! Der Malstift malt Vogelfutter!
 67-fikapaus-med-sallskap-igen  [warm] Zu zweit schmeckt es am besten.
