@@ -10,8 +10,19 @@ Femte filmen i **Kritans musik**, efter receptet [`format/kritans-musik.md`](../
 | Sången | ✅ **Ny tagning** (Sanna 2026-12-15, *Fyrkant*), `sang.m4a`, 2:33, oförändrad. Ny text: varje form har sin vers och sin egen refräng. 92 slag per minut. Uppmätt i `storyboard/takt.mjs` (förra tagningen: `sang-forra.m4a`, `storyboard/takt-forra.mjs`) |
 | Titeln | ✅ **Fyrkant, trekant, cirkel** (Sanna 2026-12-14). Sångfilen hette *Rita och bygg* |
 | 1 · Stillbilder | Nya tagningen (2026-12-15): 46 bilder, en per sångrad: [`scener/stillbilder.jpg`](scener/stillbilder.jpg). Väntar på Sanna |
-| 2 · Förhandsvisning | Förhandsvisning 3 (2026-12-15, nya låten, 960×540, 30 bilder/s, 2:33): `film/forhandsvisning-085.mp4`, på feedbacksidan. Väntar på Sanna. Förra (förhandsvisning 2): `film/forhandsvisning-085-forra.mp4` |
+| 2 · Förhandsvisning | Förhandsvisning 4 (2026-12-15, omgång 4: formerna ensamma på färgad botten, trekanten i helbild, mjukare ring, 960×540, 30 bilder/s, 2:33): `film/forhandsvisning-085.mp4`, på feedbacksidan. Väntar på Sanna. Förra (förhandsvisning 3): `film/forhandsvisning-085-forra.mp4` |
 | 3 · Slutrendering | – |
+
+## Omgång 4 (2026-12-15): formerna för sig, mjukare ring
+
+| Sannas feedback på förhandsvisning 3 | Ändrat |
+|---|---|
+| 0:26 *maybe here a colored bg and just shape to be more clear* | Fyrkantens refräng, rad 1–3 (20,6–28,6): bara fyrkanten, stor mitt i bild på orange botten, med kritiris in och ut. Den skuttar på varje *fyrkant*, och hörnen räknas med siffermärken 1–4 på *fyra hörn att räkna på* (klistermarke.js, som 084). På *nu står husets väggar där* är vi tillbaka vid grisen och huset |
+| 0:51 *maybe here colored bg and just shape on chorus* | Samma sak i trekantens refräng (46,5–54,6) på turkos botten, med 1–3 på *ett, två, tre* |
+| 0:44 *zoom out a bit so full shape visible on draw* | Kameran står längre bort och högre när kritan ritar trekanten, när grisen lyfter den och när den flyger till taket. Hela trekanten syns hela tiden |
+| 1:12 *polish pig dance, more fluid* | Ringen med kroppen är mjukare: längre (0,95 s), mjuk in och ut, kroppen går i en rund bana, och lutningen, armarna (lite ut) och öronen följer efter. Grisen skrattar i ringdansen |
+
+Egna förbättringar: solen sitter lägre på väggen, så att strålarna inte klipps i helbilderna. Slutrefrängens rad 3 (*Fyrkant, trekant, cirkel rund* igen) är också på grön botten med formerna, som rad 1.
 
 ## Omgång 3 (2026-12-15): ny låt och nytt lekrum
 
@@ -158,13 +169,13 @@ Sångtid i sekunder, ur `storyboard/takt.mjs` (nya tagningen). Grisen står till
 | 10,3 | Vers 1 | Rita ett streck, rita två, tre och fyra lika så | Kritan ritar fyrkantens fyra sidor där huset ska stå, en sida på varje räkneord |
 | 15,8 | | Titta här, titta här | Den fylls med blått på första *titta här* och landar på golvet på det andra (17,3) |
 | 18,2 | | en blå fyrkant så fin den är | Grisen står stilla och stolt |
-| 21,1 | **Fyrkantens refräng** | Fyrkant, fyrkant, fin och blå … | Armarna rakt ut och fyrkanten skuttar på varje *fyrkant*. Grisen är glad på *fyra hörn att räkna på* |
-| 28,7 | | nu står husets väggar där | Vid bild med väggen. Grisen skuttar på *där* (31,5) |
+| 21,1 | **Fyrkantens refräng** | Fyrkant, fyrkant, fin och blå … | Kritiris till fyrkanten ensam på orange botten. Den skuttar på varje *fyrkant*, siffermärken 1–4 på hörnen på *fyra hörn att räkna på* |
+| 28,7 | | nu står husets väggar där | Kritiris tillbaka till helbild med väggen. Grisen skuttar på *där* (31,5) |
 | 31,9 | Musik | 7 slag | Kritan ritar dörren på väggen |
 | 36,6 | Vers 2 | Rita snett, rita snett, tre små streck, det går så lätt | Kritan ritar trekanten i luften ovanför grisen, en sida per rad. Den fylls med rött på *lätt* (41,4) |
 | 41,8 | | Lyft den upp, titta på | Grisen lyfter trekanten till bröstet och sedan över huvudet |
 | 44,3 | | nu har huset tak också | Trekanten flyger till väggen och landar på *tak* (46,0) med en duns. Grisen jublar |
-| 46,9 | **Trekantens refräng** | Trekant, trekant, ett, två, tre … | Armarna upp som ett tak och taket skuttar på varje *trekant*. Grisen skuttar på *där* (57,6) |
+| 46,9 | **Trekantens refräng** | Trekant, trekant, ett, två, tre … | Kritiris till trekanten ensam på turkos botten, skutt på varje *trekant*, siffermärken 1–3 på *ett, två, tre*. Tillbaka till grisen och huset på *så spetsig är vår trekant där* (54,6), grisen skuttar på *där* (57,6) |
 | 60,1 | Vers 3 | Rita runt, rita runt, hela vägen mjukt och lugnt | Kritan ritar cirkeln på golvet till vänster om grisen, ett halvt varv per *rita runt* |
 | 65,8 | | måla gult, titta här | Den fylls med gult och skuttar på *titta* |
 | 69,5 | | som en liten sol den är | Cirkeln får ansikte och strålar på *sol* |

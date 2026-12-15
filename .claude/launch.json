@@ -72,6 +72,15 @@
         "cd /private/tmp/claude-501/s/735840075085/scratchpad/sketch-sidvandning && exec python3 -m http.server 8823 --bind 127.0.0.1"
       ],
       "port": 8823
+    },
+    {
+      "name": "feedback-prov",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd /private/tmp/claude-501/s/546343626192/scratchpad/fb && exec python3 -m http.server 8812 --bind 127.0.0.1"
+      ],
+      "port": 8812
     }
   ]
 }
