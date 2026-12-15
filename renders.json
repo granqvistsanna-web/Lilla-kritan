@@ -1,5 +1,5 @@
 {
- "at": 1797375524,
+ "at": 1797375527,
  "jobb": [
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet --en",
@@ -143,7 +143,8 @@
   {
    "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/satt-ihop.sh --en",
    "vad": "sätter ihop",
-   "koad": 1797373497
+   "koad": 1797373497,
+   "start": 1797375526
   },
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/satt-ihop.sh",
