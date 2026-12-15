@@ -1,0 +1,35 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 36786.81it/s]
+FEL   klipp    07-var-ska-applena-ligga                          hack vid 0.05 s (18)   | Hm… aber wo kommen die Äpfel hin?
+FEL   klipp    07-var-ska-applena-ligga                          hack vid 2.53 s (35)   | Hm… aber wo kommen die Äpfel hin?
+KOLLA uttal    08-kritan-ritar-runt             Rundes           [d] låter som [b] (-4.0)   | Schau mal, der Malstift malt was Rundes!
+FEL   klipp    09-ett-hjul                      wohl             hack vid 2.67 s (20)   | Ein Rad. Hm… was wird das wohl?
+FEL   klipp    14-tva-applen                                     hack vid 0.94 s (32)   | Zwei Äpfel.
+KOLLA klipp    16-apple-pa-huvudet              Kopf             slutet är avklippt (-43 dB)   | Huch! Ein Apfel auf dem Kopf!
+FEL   klipp    16-apple-pa-huvudet              Huch             hack vid 0.05 s (32)   | Huch! Ein Apfel auf dem Kopf!
+KOLLA uttal    17-applet-rullar-ivag            er               [eː] låter som [ɛ] (-2.9)   | Haha! Und jetzt rollt er weg!
+FEL   klipp    18-ska-du-hamta                                   hack vid 0.04 s (47)   | Na, kleiner Fuchs, holst du den Apfel?
+KOLLA uttal    20-hjulet-snurrar                sich             [z] låter som [ts] (-3.1)   | Das Rad dreht sich und dreht sich!
+KOLLA uttal    21-ser-du-applet                 Apfel            [l] låter som [y] (-2.8)   | Wo ist der Apfel jetzt? Siehst du ihn?
+FEL   klipp    21-ser-du-applet                 ihn              hack vid 2.03 s (26)   | Wo ist der Apfel jetzt? Siehst du ihn?
+FEL   klipp    22-vid-lovhogen                                   hack vid 1.97 s (40)   | Da ist er! Beim Blätterhaufen.
+FEL   betoning 23-lovhogen-snarkar              Blätterhaufen    -7.8, tyska röster -2.2 till 2.6   | Hör mal… der Blätterhaufen schnarcht!
+FEL   klipp    24-vem-snarkar                                    hack vid 1.21 s (24)   | Wer schnarcht denn da?
+FEL   klipp    26-smakar-pa-applet                               hack vid 0.02 s (32)   | Der Igel knabbert am Apfel. Mjam!
+FEL   klipp    26-smakar-pa-applet              Apfel            hack vid 2.14 s (15)   | Der Igel knabbert am Apfel. Mjam!
+FEL   klipp    33-kratta-lov-1                                   hack vid 1.85 s (22)   | Raschel, raschel… Blätter!
+FEL   klipp    35-kratta-lov-2                                   hack vid 1.84 s (46)   | Raschel, raschel… Blätter!
+KOLLA uttal    38-en-stor-lovhog                ganz             [ts] låter som [s] (-3.4)   | Ein ganz großer Haufen!
+KOLLA uttal    40-raven-baddar-om               drei             [d] låter som [b] (-3.6)   | Ein Blatt… zwei Blätter… drei Blätter. So!
+FEL   klipp    41-god-natt                      Igel             hack vid 1.33 s (18)   | Gute Nacht, kleiner Igel.
+FEL   uttal    42-ater-tyst                     Mampf            [p] låter som [m] (-6.4)   | Mampf, mampf. Psst, ganz leise.
+FEL   uttal    42-ater-tyst                     mampf            [p] låter som [m] (-5.2)   | Mampf, mampf. Psst, ganz leise.
+KOLLA uttal    42-ater-tyst                     Psst             [eː] låter som [t] (-2.9)   | Mampf, mampf. Psst, ganz leise.
+FEL   uttal    42-ater-tyst                     Psst             [ɛ] låter som [s] (-5.9)   | Mampf, mampf. Psst, ganz leise.
+FEL   uttal    42-ater-tyst                     Psst             [eː] låter som [ɡ] (-6.7)   | Mampf, mampf. Psst, ganz leise.
+FEL   klipp    42-ater-tyst                     Psst             0.19 s tystnad mitt i ordet   | Mampf, mampf. Psst, ganz leise.
+FEL   klipp    42-ater-tyst                                      hack vid 0.05 s (19)   | Mampf, mampf. Psst, ganz leise.
+FEL   klipp    43-hej-da-appeltraden                             hack vid 1.18 s (26)   | Tschüss, ihr Apfelbäume!
+FEL   klipp    45-sov-gott                      schön            hack vid 1.98 s (47)   | Tschüss, kleiner Igel. Schlaf schön.
+KOLLA uttal    47-vi-ses-snart                  bald             [a] låter som [aɪ] (-3.1)   | Tschüss! Bis bald!
+48 repliker, 16 med troliga fel. Rapport: avsnitt/069-raven-och-applena-i-boken/de/granskning.html

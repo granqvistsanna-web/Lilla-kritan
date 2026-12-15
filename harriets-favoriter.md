@@ -9,19 +9,19 @@ Fyll i avsnittsnumret när en sak har varit med (B = bara i bakgrunden, S = stat
 | 🦋 Fjäril | Fjärilen Fia | 001 (B), 003 (B), 004 (B), 005 (B), 006 (S, plan), 007 (B, plan), 008 (S, plan), 011 (B, plan), 014 (S) |
 | 🐝 Humla | Humlan Humle | 001 (B), 005 (S), 008 (S, plan), 009 (S, plan), 010 (S, plan), 011 (S, plan) |
 | 🚌 Buss | Bussen Bettan | 001, 002, 003, 004, 013 (S, plan) |
-| ✈️ Flygplan | Flygplanet Pella | 003 (B), 004 (B), 009 (B, plan), 010 (B, plan), 011 (B, plan), 012 (S, plan), 013 (B, plan), 014 (B) |
+| ✈️ Flygplan | Flygplanet Pella | 003 (B), 004 (B), 009 (B, plan), 010 (B, plan), 011 (B, plan), 012 (S, plan), 013 (B, plan), 014 (B), 087 (plan) |
 | 🚜 Traktor | Traktorn Tuff, Gröna traktorn (sak) | 002 (S), 003 (S), 004 (S), 008 (B, plan), 012 (S, plan), 014 (Gröna traktorn) |
 | 🐭 Mus | Musen Mille | 001, 002, 005, 006 (S, plan), 007 (S, plan), 009 (S, plan), 019 (plan), 083 (plan) |
 | 🐥 Kyckling | Kycklingen Pip | 001, 002, 010 (S, plan), 012 (plan), 014 |
 | 🍎 Äpple | rekvisita, Äppelträdet | 013 (plan) |
 | 🚗 Bil | Bilen Brum, Rosa bilen (sak) | 005 (Rosa bilen), 019 (Rosa bilen, plan), 027 (röda bilen, plan), 037 (röda bilen) |
 | 🍦 Glass | rekvisita | 001, 005, 019 (glassberget, plan) |
-| 🐰 Kanin | Kaninen Kanel | 003, 005 (S), 008 (S, plan), 012 (plan), 013 (S, plan), 018 (plan), 019 (plan), 022 (plan), 030 (plan), 037, 038 (plan), 039 (plan), 041, 066 (manusplan), 072 (plan), 073 (plan) |
+| 🐰 Kanin | Kaninen Kanel | 003, 005 (S), 008 (S, plan), 012 (plan), 013 (S, plan), 018 (plan), 019 (plan), 022 (plan), 030 (plan), 037, 038 (plan), 039 (plan), 041, 066 (manusplan), 072 (plan), 073 (plan), 088 (parkerad) |
 | 🦕 Dinosaurie | Dinon Disa | 005 (S), 006 (plan), 012 (S, plan), 033 (plan) |
 | 🐸 Groda | Grodan Gurra | 004, 005, 006 (S, plan), 007 (S, plan), 009 (S, plan), 011 (plan), 012 (S, plan), 014 |
 | 🐯 Tiger | (ingen figur än) | |
 | 🦝 Tvättbjörn | (ingen figur än) | |
-| 🐶 Hund | Hunden Hugo | 008 (plan), 013 (S, plan), 021 (plan) |
+| 🐶 Hund | Hunden Hugo | 008 (plan), 013 (S, plan), 021 (plan), 087 (plan) |
 | 🐱 Katt | Katten Kaj | 009 (S, plan), 012 (plan), 025 (plan), 030 (plan), 038 (plan) |
 | 🦓 Zebra | Zebran Zebbe | 026 (plan), 027 (plan) |
 | 🧸 Gosedjur | Gosekaninen, nallen (rekvisita) | 007, 008 (plan), 010 (plan), 013 (plan), 016 (B, plan), 026 (plan), 027 (plan), 037 |
@@ -130,3 +130,5 @@ Bygger på de mest sedda svenska barnvideorna på YouTube (vidIQ, 6–7 nov 2026
 | **58. Ett, två, tre** → 084 (plan, förslag 2026-12-14), se `avsnitt/084-ett-tva-tre/manus.md`. Kritans musik om att räkna till tre: grodan smyger fram till hönans bo, tre ägg blir tre kycklingar. | Gurra, hönan | Ängen | fjäril |
 | **59. Fyrkant, trekant, cirkel** → 085 (plan, förslag 2026-12-14), se `avsnitt/085-fyrkant-trekant-cirkel/manus.md`. Kritans musik om former: kritan ritar en fyrkant, en trekant och en cirkel som blir vägg, tak och sol, och i huset bor musen. | Greta, Mille | Ängen | – |
 | **60. Stor och liten** → 086 (plan, förslag 2026-12-14), se `avsnitt/086-stor-och-liten/manus.md`. Kritans musik om motsatser: elefanten är stor och kycklingen är liten, gungbrädan tippar och kycklingen landar på elefantens huvud. | Elsa, Pip | Lekplatsen | fjäril |
+| **61. Flygplanet** → 087 (plan, förslag 2026-12-15), se `avsnitt/087-flygplanet/manus.md`. Kritans musik i luften: hunden lyfter med röda planet, flyger över gården och havet med en liten fågel, in i ett moln och ut ovanför molnen, och landar hemma. | Hugo | Ängen, himlen | fågel, flygplan |
+| **62. Rulla snögubbe** → 088 (parkerad, förslag 2026-12-15), se `avsnitt/088-rulla-snogubbe/manus.md`. Kritans musik i snön: kaninen rullar en snöboll som blir större och större, staplar tre bollar och hoppar upp för att sätta morotsnäsan på snögubben. | Kanel | Snöängen | – |

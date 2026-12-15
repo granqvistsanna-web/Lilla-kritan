@@ -475,6 +475,6 @@ for (const r of RAD) {
 
 // ---- ljudet ----
 // EN: grodans engelska tagningar (groda-*-en, gjorda för 062) är starkare än de svenska; skalas till samma LUFS (mätt 4/12: hej +5,0 dB, hejda +3,7, förtjust +4,1, nyfiken +1,5)
-const VOL_EN = { 'groda-hej-en': 0.56, 'groda-hejda-en': 0.65, 'groda-fortjust-en': 0.62, 'groda-nyfiken-en': 0.84 };
+const VOL_EN = { 'groda-hej-en': 0.56, 'groda-hejda-en': 0.65, 'groda-fortjust-en': 0.62, 'groda-nyfiken-en': 0.84 , 'groda-hej-de': 0.22, 'groda-hejda-de': 0.3 };   // de: tyska Hallo!/Tschüss! (DE_FIL), samma LUFS som de svenska (2026-12-15: +13,1 och +10,4 dB)
 const VOL = f => /groda-/.test(f) ? 2.6 * (VOL_EN[f.split('/')[0]] ?? 1) : /kvack|fniss/.test(f) ? 1.4 : /(glitter|tindra|glimt)/.test(f) ? 0.85 : /prassel/.test(f) ? 0.9 : /(pop|swoosh|landa-mjuk|plupp|plopp)/.test(f) ? 0.7 : /plask/.test(f) ? 0.55 : 1.0;
 starta({ ...RD, RAD: RAD.map(r => ({ ...r, ljud: (r.ljud || []).filter(l => l[0]) })) }, KAM.plan(DURATION), bildruta, { rost: ROSTMAPP, vol: VOL, matta: MATTA, RIT: KR.RIT });

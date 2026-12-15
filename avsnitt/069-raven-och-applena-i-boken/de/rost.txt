@@ -20,7 +20,7 @@
 20-hjulet-snurrar  [playful] Das Rad dreht sich und dreht sich!
 21-ser-du-applet  [curious] Wo ist der Apfel jetzt? Siehst du ihn?
 22-vid-lovhogen  [happy] Da ist er! Beim Blätterhaufen.
-23-lovhogen-snarkar  [surprised] Hör mal… der Blätterhaufen schnarcht!
+23-lovhogen-snarkar  [surprised] Hör mal… die Blätter schnarchen!
 24-vem-snarkar  [curious] Wer schnarcht denn da?
 25-en-igelkott  [happy] Ein Igel! Hallo, kleiner Igel!
 26-smakar-pa-applet  [chuckles] Der Igel knabbert am Apfel. Mjam!

@@ -6,7 +6,7 @@ import { $, v3, rader, scenen, kontur, vik, stall, PARM, SLUTET, fallning, figur
 import { FH, PLATS, KVIST, SRC, PALLX, PALLZ, PALLSTEG, MUGGH, backeY, byggUppslaget } from '../../storyboard/uppslaget.js';
 import { pulkaLage, BUMP_X } from '../../kod/pulkabacke.js';
 
-const RD=rader(await import('../../storyboard/rader.mjs')), {RAD,S,LN,MAL,SVAR,DURATION,rad,ROSTMAPP,MATTA,ORDTID}=RD;
+const RD=rader(await import('../../storyboard/rader.mjs')), {RAD,S,LN,MAL,SVAR,DURATION,rad,ROSTMAPP,MATTA,ORDTID,DE}=RD;
 const SC=scenen(), {scen,cam}=SC, U=await byggUppslaget(scen);
 const {satt,insida,BAK,MOLN,TRAD,RAMP,PULKA,PALL,MUGG,VANTE,MAT,DRAW,VY}=U;
 const key=n=>String(n).padStart(2,'0'), s=n=>S(key(n)), tyst=n=>!RAD.find(r=>r.id===key(n)).malin.length;
@@ -492,7 +492,9 @@ for(const [t,d,name] of [
   [s(67)+2.1,1.5,'matfagel'],[s(68)-0.2,1.4,'uppslag'],[s(69)-0.1,1.3,'hejdanara'],[s(71)-0.1,1.3,'hejda'],
   [s(72)-0.1,1.2,'matfagel'],[s(73)-0.1,1.2,'tradnara'],[s(74)-0.1,1.2,'kritahej'],[s(75)-0.1,1.2,'hejda'],[s(76)-0.1,1.2,'hejdanara']])glid(t,d,name);
 KAM.slutet(S('slut'),insida);
-const VOL=f=>/kanin/.test(f)?1.2:/fagel-pip/.test(f)?0.65:/glitter/.test(f)?0.55:0.7;
+// DE: Mamas bok har tyska hälsningar (DE_FIL i uppslag.js), starkare än de engelska: samma största ljudstyrka som dem (ebur128 M, 2026-12-15)
+const DEV = { 'kanin-hej-4': 0.91, 'kanin-hejda-2': 0.75, 'kanin-ny-hej-2': 0.86 }, deVol = f => DE ? DEV[f.split('/').pop()] ?? 1 : 1;
+const VOL=f=>/kanin/.test(f)?1.2*deVol(f):/fagel-pip/.test(f)?0.65:/glitter/.test(f)?0.55:0.7;
 kanin.position.copy(bodyPos(lose-0.001));kanin.rotation.z=pulkaV(lose-0.001);L.rita(G,...pose(lose-0.001));const FLY_START=hand('r').clone();
 matVantar();
 window.PROV={ride:[rideA,rideB],vante:[lose,land],vt:VT,kt:KT,pall:[s(38),s(42)],fika:[s(60),s(63)],fagelmat:[s(66),s(68)],hopp:lose+HOPP,anslag:[rideA-2.0,rideA],sno:SNO,uttryck:FACE_CUES.map(([t,namn])=>({t,namn})),status:'Runda 5 – pulkan vilar på snön, vantarna framför kroppen vid muggen, samma muggfärg'};

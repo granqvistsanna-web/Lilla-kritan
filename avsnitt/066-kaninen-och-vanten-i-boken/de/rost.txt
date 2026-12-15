@@ -12,7 +12,7 @@
 12-varsagod-pulkan  [warm] Bitte schön, kleiner Hase.
 13-tack-pulkan  [happy] Danke, lieber Malstift!
 14-sitter-du-bra  [curious] Na, sitzt du gut?
-15-nerfor-backen  [warm] Und jetzt geht's den Berg runter!
+15-nerfor-backen  [warm] Und jetzt den Berg runter!
 16-klara-fardiga-ak  [playful] Auf die Plätze, fertig… los! Hui!
 17-heja-kaninen  [cheerful] Juhu, kleiner Hase!
 18-vanten-flyger  [surprised] Huch! Da fliegt ein Fäustling weg!

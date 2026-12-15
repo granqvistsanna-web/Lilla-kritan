@@ -101,6 +101,8 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Orange fisken (v2) | [fisk-orange-v2.md](fisk-orange-v2.md) | 006 v2 |
 | Orange fågeln (v2) | [fagel-orange-v2.md](fagel-orange-v2.md) | 006 v2 |
 | Röda flygplanet | [flygplan-rod.md](flygplan-rod.md) | Shorts: gissa teckningen |
+| Röda flygplanet, öppet | [flygplan-oppet.md](flygplan-oppet.md) | 087 |
+| Byhusen och kyrkan | [byhus.md](byhus.md) | 087 |
 | Röda tåget | [tag-rod.md](tag-rod.md) | Shorts: gissa teckningen |
 | Blå gungan | [gunga-bla.md](gunga-bla.md) | Shorts: gissa teckningen |
 | Gungbrädan | [gungbrada.md](gungbrada.md) | Shorts: gissa teckningen |

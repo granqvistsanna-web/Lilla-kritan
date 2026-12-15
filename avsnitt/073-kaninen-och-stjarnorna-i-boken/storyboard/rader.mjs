@@ -10,7 +10,9 @@ export const MATTA = ['skog-lugn/skog-lugn-1-sus', 0.2];   // grind 4 (Sanna 202
 // Malins repliker: [fil, längd i s, text], uppmätta ur röstfilerna (grind 3, 2026-12-04)
 export const UPPSKATTAD = false;
 // EN: engelska versionen (?en i sidan, EN=1 i node). Shannys längder i rostdata-en.mjs (node verktyg/rostdata.mjs avsnitt/073-…), 2026-12-12
-export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+// DE: tyska (?de, DE=1): Mamas längder i rostdata-de.mjs (node verktyg/rostdata.mjs … --sprak de), 2026-12-15. EN är sann även för tyska: samma pauser och reaktionsslag.
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const EN = DE || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
 const ROST_SV = [
   ['01-titta-en-bok', 1.76, 'Titta! En bok.'],
   ['02-kvall-i-boken', 2.60, 'Oj! Det är kväll i boken.'],
@@ -60,7 +62,7 @@ const ROST_SV = [
   ['36-hej-da-fageln-ekorren', 2.36, 'Hej då, fågeln! Hej då, ekorren!'],
   ['37-hej-da-kaninen', 2.17, 'Och hej då, kaninen! Vi ses!'],
 ];
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
+export const ROST = DE ? (await import('./rostdata-de.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
 export const N = id => ROST.findIndex(r => r[0].startsWith(id + '-')) + 1;   // replikens nr ur filens prefix ('29b' → 30)
 export const L = id => ROST[N(id) - 1][1];
 export const GLES = 1.1;    // luft i varje rads slut (reaktionsslaget), lugnast av vinterböckerna
@@ -74,7 +76,11 @@ export const M29 = BRR29 + 1.33 + 0.8;
 // orden i replikerna, s in i röstfilen (whisper-cli ord för ord + tystnaderna, 2026-12-04): stjärnan tänds på "blink", spåren glimtar på "långa"/"små"
 // fraga12/fraga29b: kritan ritar klart strax före frågan; natt28d/natt28e: fågeln och ekorren blundar på "God natt"
 // EN (2026-12-12): Shannys filer, whisper-cli -ml 1 + silencedetect + ljudstyrka per 50 ms
-export const ORD = EN
+// DE (2026-12-15): Mamas filer, whisper -ml 1 -dtw + silencedetect −32 dB ("pling" och talen efter pauserna)
+export const ORD = DE
+  ? { blink16: 1.61, blink17: 1.66, hopp16: [0.05, 0.90], hopp17: [0.05, 0.89], langa: 0.33, sma: 1.40, fageln: 1.12, ekorren: 2.53, rakna: [1.25, 2.16, 3.10],
+      fraga12: 1.48, fraga29b: 1.88, natt28d: 0.68, natt28e: 2.32 }
+  : EN
   ? { blink16: 1.10, blink17: 1.07, hopp16: [0.05, 0.35], hopp17: [0.05, 0.36], langa: 0.30, sma: 1.68, fageln: 0.95, ekorren: 2.45, rakna: [1.37, 2.10, 2.62],
       fraga12: 2.34, fraga29b: 2.78, natt28d: 1.45, natt28e: 3.45 }
   : { blink16: 0.99, blink17: 0.90, hopp16: [0.13, 0.44], hopp17: [0.06, 0.43], langa: 0.24, sma: 1.15, fageln: 0.39, ekorren: 1.38, rakna: [1.24, 1.88, 2.66],   // rakna: "En", "två", "tre" i 17b (silencedetect)

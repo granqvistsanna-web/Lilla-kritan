@@ -1,0 +1,24 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 24209.22it/s]
+FEL   klipp    03-odlingsladan-ar-tom                            hack vid 2.85 s (32)   | Das Beet ist leer. Was soll denn hier wachsen?
+FEL   klipp    04-vad-blir-det                  wohl             hack vid 1.93 s (28)   | Hm… was wird das wohl?
+FEL   klipp    07-ska-du-odla                   pflanzen         hack vid 1.32 s (33)   | Willst du Möhren pflanzen?
+FEL   uttal    11-ett-fro-2                     plopp            [ɔ] låter som [a] (-5.8)   | Ein Samen… plopp!
+KOLLA uttal    12-ett-fro-3                     plopp            [ɔ] låter som [a] (-4.1)   | Ein Samen… plopp!
+KOLLA uttal    15-kritan-ritar-igen             malt             [ɑː] låter som [aɪ] (-3.3)   | Oh, der Malstift malt wieder was!
+KOLLA uttal    16-ett-moln                      Eine             [aɪ] låter som [a] (-3.5)   | Eine Wolke!
+FEL   klipp    19-titta-under-jorden            schauen          hack vid 1.65 s (40)   | Wollen wir mal unter die Erde schauen?
+FEL   klipp    20-frona-sover                   schlafen         hack vid 1.83 s (18)   | Da liegen die Samen und schlafen.
+FEL   klipp    25-vilken-ar-storst              größten          hack vid 1.37 s (33)   | Welche ist denn am größten?
+KOLLA uttal    29-en-liten-morot                Eine             [aɪ] låter som [iː] (-3.1)   | Eine winzig kleine Möhre!
+FEL   klipp    31-en-storre-morot                                hack vid 1.44 s (45)   | Eine größere Möhre!
+FEL   klipp    32-dra-dra                                        hack vid 2.12 s (45)   | Ziehen, ziehen, ziehen!
+KOLLA uttal    34-vem-graver                    Wer              [v] låter som [f] (-3.2)   | Wer gräbt denn da?
+KOLLA uttal    35-en-mullvad                    Ein              [aɪ] låter som [a] (-2.6)   | Ein Maulwurf! Hallo, kleiner Maulwurf!
+KOLLA uttal    36-drar-och-knuffar              Der              [d] låter som [b] (-3.8)   | Die Maus zieht. Der Maulwurf schiebt.
+FEL   klipp    38-en-stor-morot                                  hack vid 0.05 s (28)   | Huch! Eine riesengroße Möhre!
+KOLLA uttal    44-hej-da-kritan                 Malstift         [ɑː] låter som [aɪ] (-4.0)   | Tschüss, lieber Malstift! Danke für deine Hilfe!
+KOLLA uttal    46-vi-ses-snart                  Tschüss          [y] låter som [uː] (-2.5)   | Tschüss! Bis bald!
+FEL   klipp    49-grav-2                                         hack vid 2.13 s (42)   | Grab, grab… zwei Löcher!
+FEL   klipp    52-en-odlingslada                pflanzen         hack vid 3.08 s (33)   | Das ist ein Beet. In der Erde kann man was pflanzen.
+53 repliker, 12 med troliga fel. Rapport: avsnitt/068-musen-och-moroten-i-boken/de/granskning.html

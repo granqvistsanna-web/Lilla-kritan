@@ -9,7 +9,7 @@ import { $, v3, rader, scenen, kontur, ruta, bild, lad, vik, stall, PARM, SLUTET
 import { FH, SKRIDSKOR, SKRPOS, SKRH, ANKSKRPOS, ANKSKRH, DRIVA, byggUppslaget } from '../../storyboard/uppslaget.js';
 import { sittplats } from '/avsnitt/064-vintern-i-boken/prov/trad/trad.js';
 
-const RD = rader(await import('../../storyboard/rader.mjs')), { RAD, S, LN, DURATION, rad, ROSTMAPP, MATTA, ORD } = RD;
+const RD = rader(await import('../../storyboard/rader.mjs')), { RAD, S, LN, DURATION, rad, ROSTMAPP, MATTA, ORD, DE } = RD;
 const SC = scenen(), { scen, cam } = SC, U = await byggUppslaget(scen);
 const { satt, insida, kort, BAK, MOLNEN, TRAD, EK, STEN, GRANAR, SAKER, DRIVA_BAK, DRIVA_FRAM, DRIVA_LITEN, SKRKORT, ANKSKRKORT, ISEN, KSKUGGA } = U;
 const VY = { ...U.VY };
@@ -582,6 +582,8 @@ for (const [t, namn, g, d] of [
   [s('42'), 'tva3']]) d ? glid(t, d, namn, g) : vy(t, namn, g);
 KAM.slutet(S('slut'), insida);
 
-const VOL = f => /kanin/.test(f) ? 1.2 : /fagel-pip/.test(f) ? 0.8 : /vingflax/.test(f) ? 0.6 : /glitter/.test(f) ? 0.55 : /is-glid|knack-is|sno-dyk/.test(f) ? 0.8 : 0.7;
+// DE: Mamas bok har tyska hälsningar (DE_FIL i uppslag.js), starkare än de engelska: samma största ljudstyrka som dem (ebur128 M, 2026-12-15)
+const DEV = { 'kanin-hej-4': 0.91, 'kanin-hejda-2': 0.75, 'kanin-ny-hej-2': 0.86 }, deVol = f => DE ? DEV[f.split('/').pop()] ?? 1 : 1;
+const VOL = f => /kanin/.test(f) ? 1.2 * deVol(f) : /fagel-pip/.test(f) ? 0.8 : /vingflax/.test(f) ? 0.6 : /glitter/.test(f) ? 0.55 : /is-glid|knack-is|sno-dyk/.test(f) ? 0.8 : 0.7;
 window.PROV = { glid: GL.map(g => [g.a, g.b]), ankglid: AGL.map(g => [g.a, g.b]), skridskor: PA, ankskr: APA, puff: PUFF, ring: RINGIN, stopp: STOPP };
 starta(RD, KAM.plan(DURATION), bildruta, { rost: ROSTMAPP, vol: VOL, matta: MATTA, RIT: KR.RIT });

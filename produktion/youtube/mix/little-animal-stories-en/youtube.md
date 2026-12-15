@@ -1,5 +1,5 @@
 # Little Animal Stories! (engelska mixen) – text till YouTube
-Uploaded 7 Dec 2026, scheduled 27 Dec 2026 09:00: https://youtu.be/-XspU0_5JYg
+Uploaded 7 Dec 2026, public 15 Dec 2026 (schedule dropped, Sanna): https://youtu.be/-XspU0_5JYg
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `little-animal-stories-en.mp4` (54:51, 1920×1080, byggd med `satt-ihop.sh`, godkänd av Sanna 6–7 dec 2026). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (orange strimma, "Animal Stories!", "55 min", grisen i badet).
 

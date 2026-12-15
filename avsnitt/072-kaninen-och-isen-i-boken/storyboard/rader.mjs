@@ -10,7 +10,9 @@ export const UPPSKATTAD = false;
 // 20–24 och 40 (kälken) används inte: Sanna 2026-12-04 "remove the släde and bunny will åka skidskor on ice". De står kvar så att numren stämmer.
 // EN: engelska versionen (?en i sidan, EN=1 i node). Shannys repliker ur en/rost.txt, mätta med verktyg/rostdata.mjs → rostdata-en.mjs (2026-12-12).
 // Uppslag.js ger varje rad med replik 0,6 s extra (PAUS_EN). Rösten saktas aldrig ner. Svenska oförändrad.
-export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+// DE: tyska (?de, DE=1): Mamas längder i rostdata-de.mjs (node verktyg/rostdata.mjs … --sprak de), 2026-12-15. EN är sann även för tyska: samma pauser och reaktionsslag.
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const EN = DE || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
 const ROST_SV = [
   ['01-titta-en-bok', 1.80, 'Titta! En bok.'],
   ['02-vinter-i-boken', 2.23, 'Oj! Det är vinter i boken!'],
@@ -62,7 +64,7 @@ const ROST_SV = [
   ['41-hej-da-dammen', 1.10, 'Hej då, dammen!'],
   ['42-hej-da-kaninen', 2.24, 'Och hej då, kaninen! Vi ses!'],
 ];
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
+export const ROST = DE ? (await import('./rostdata-de.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
 const NR = Object.fromEntries(ROST.map((r, i) => [r[0].split('-')[0], i + 1]));   // '29b' → plats i ROST
 export const N = k => NR[k], L = k => ROST[NR[k] - 1][1];
 // Ord inne i replikerna (s in i röstfilen, whisper-cli -ml 1, 2026-12-04): kälken stannar på "stopp", ringen glittrar på "ring".
@@ -74,7 +76,10 @@ const ORD_SV = { stopp25: 1.42, stopp30: 1.00, stopp32: 1.38, ring: 2.47,
 // EN: samma ord i Shannys filer (whisper-cli -ml 1, 2026-12-12): "stop", "circle", "One"/"two", "bunny"/"bird", "Slowly", "Whoops"
 const ORD_EN = { stopp25: 2.13, stopp30: 1.71, stopp32: 1.74, ring: 2.34, en04b: 1.88, tva04b: 2.58, en15b: 0.05, tva15b: 1.35, en29e: 0.09, tva29e: 0.77,
   kan31b: 0.36, fag31b: 1.58, sakta24b: 1.92, oj34b: 0.05 };
-export const ORD = EN ? ORD_EN : ORD_SV;
+// DE: Mamas filer (whisper -ml 1 -dtw + silencedetect −32 dB, 2026-12-15): "stopp", "Kreis", "Ein"/"zwei", "Hase"/"Vogel", "Langsam", "Ups"
+const ORD_DE = { stopp25: 1.46, stopp30: 1.36, stopp32: 1.50, ring: 1.92, en04b: 1.89, tva04b: 2.96, en15b: 0.03, tva15b: 1.06, en29e: 0.07, tva29e: 0.90,
+  kan31b: 0.26, fag31b: 1.12, sakta24b: 1.15, oj34b: 0.05 };
+export const ORD = DE ? ORD_DE : EN ? ORD_EN : ORD_SV;
 export const GLES = 1.0, GISS = 3.0, PAUS = 1.4;   // reaktionsslaget, gisspausen, svarspausen efter en fråga till kaninen
 
 // R(id, plats, [nyckel, fore], efter, bild, s, ljud): d = fore + replik + efter. ljud-tider kan använda E (0,2 s efter repliken).

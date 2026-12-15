@@ -11,7 +11,7 @@ import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, lad, bild, ruta, ko
 import { NY, MAN, STJ as STJ_P, MANE, STJARNA, TACKE, KANTACKE, KANLIGG, TACKEH, TACKPOS, TACKH, FALLBANA, FH, PLATS, FAGEL, EKORRE, SPAR, MW, MD, BO, BOPOS, BOUPP, BOTRAD, HAL, TRAD, STUBBE, byggUppslaget } from '../../storyboard/uppslaget.js';
 
 const RM = await import('../../storyboard/rader.mjs');
-const RD = rader(RM), { RAD, RR, S, MAL, LN, DURATION, rad, GLES, MATTA, ROSTMAPP, ANSATS, ORD } = RD, N = RM.N, FALLTID = RM.FALL;
+const RD = rader(RM), { RAD, RR, S, MAL, LN, DURATION, rad, GLES, MATTA, ROSTMAPP, ANSATS, ORD, DE } = RD, N = RM.N, FALLTID = RM.FALL;
 const M = (id, rid = id) => MAL(id, N(rid)), SV = (id, rid = id) => M(id, rid) + LN(N(rid)) + 0.2, slut = id => S(id) + RR[id].d;   // Malins replik i raden; djurets svar 0,2 s efter
 const SC = scenen(), { scen, cam } = SC, U = await byggUppslaget(scen);
 const { MANEN, MANE_R, STJARNOR, STJ_R, FALLSTJ, MARK, MARKEN, SPAREN, SPARLJUS, TRADET, STENEN, STUBBEN, FAGELN, EKORREN, TACKET, TACKE_R, BOET, BOFRAM, BO_R, HALET, HALT, HALO } = U;
@@ -544,6 +544,7 @@ for (const r of RAD) {
 
 // ---- ljudet: kaninens ljud 3 dB under Malin (064:s mätningar), resten som i bokavsnitten ----
 const KANIN_M = { 'gullig-2': -11.6, 'gullig-3': -12.6, 'gullig-5': -14.7, 'gullig-7': -11.0, 'hej-4': -9.0, 'hejda-2': -10.0, 'hejda-3': -9.7, 'ny-brr-1': -15.6, 'ny-fniss-1': -14.7, 'ny-fniss-2': -13.4, 'ny-fortjust-1': -12.0, 'ny-fortjust-2': -11.0, 'ny-fragande-1': -9.5, 'ny-fragande-2': -10.2, 'ny-hej-2': -11.6, 'ny-ja-1': -8.6, 'ny-jippi-1': -9.8, 'ny-jippi-2': -10.6, 'ny-mmm-1': -7.4, 'tack-1': -14.6 };
+if (DE) Object.assign(KANIN_M, { 'ny-hej-2': -7.1, 'hej-4': -8.0, 'hejda-2': -8.8 });   // tyska tagningarna (kanin-ny-de/, kanin-gullig-de/, DE_FIL), ebur128 M 2026-12-15
 const kaninVol = f => { const m = KANIN_M[f.match(/kanin-([\w-]+?)(\.m4a)?$/)[1]]; return m == null ? 1.2 : Math.min(3, 10 ** ((-6.4 - 3 - m) / 20)); };
 const VOL = f => /kanin-/.test(f) ? kaninVol(f) : /(glitter|tindra|glimt|maansken)/.test(f) ? 0.85 : /prassel/.test(f) ? 0.9 : /stjarnfall/.test(f) ? 0.8 : /(pop|swoosh|landa-mjuk)/.test(f) ? 0.7 : 1.0;
 starta(RD, KAM.plan(DURATION), bildruta, { rost: ROSTMAPP, vol: VOL, matta: MATTA, RIT: KR.RIT });
