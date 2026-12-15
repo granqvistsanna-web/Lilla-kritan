@@ -16561,5 +16561,227 @@
    ]
   ],
   "manusAt": "2026-12-15 14:48"
+ },
+ "072-de": {
+  "name": "072 Kaninen och isen i boken (tyska)",
+  "status": "plan",
+  "manus": [
+   [
+    "01-titta-en-bok",
+    "Titta! En bok.",
+    "[warm] Schau mal! Ein Buch!"
+   ],
+   [
+    "02-vinter-i-boken",
+    "Oj! Det är vinter i boken!",
+    "[happy] Oh! Im Buch ist Winter!"
+   ],
+   [
+    "03-en-damm",
+    "Titta, en damm. Den är alldeles blank.",
+    "[warm] Da ist ein Teich. Der glänzt ja richtig!"
+   ],
+   [
+    "04-hej-kaninen",
+    "Hej, kaninen! Hej, hej!",
+    "[happy] Hallo, kleiner Hase!"
+   ],
+   [
+    "04b-tva-vantar",
+    "Titta, kaninen har vantar! En vante … två vantar!",
+    "[happy] Du hast ja Fäustlinge an! Ein Fäustling… zwei Fäustlinge!"
+   ],
+   [
+    "05-leka-pa-dammen",
+    "Vill du leka på dammen, kaninen?",
+    "[curious] Willst du auf dem Teich spielen, kleiner Hase?"
+   ],
+   [
+    "06-kaninen-halkade",
+    "Oj! Kaninen halkade!",
+    "[surprised] Ups! Ausgerutscht!"
+   ],
+   [
+    "07-dammen-har-frusit",
+    "Dammen har frusit. Det är is.",
+    "[warm] Der Teich ist zugefroren. Das ist Eis!"
+   ],
+   [
+    "08-isen-ar-hard",
+    "Knack, knack. Isen är hård.",
+    "[playful] Klopf, klopf! Das Eis ist hart."
+   ],
+   [
+    "09-kall-och-hal",
+    "Och den är kall och hal.",
+    "[warm] Und kalt… und rutschig!"
+   ],
+   [
+    "10-hur-ska-kaninen-leka",
+    "Hm … hur ska kaninen leka på isen?",
+    "[curious] Hm… wie kann der Hase denn auf dem Eis spielen?"
+   ],
+   [
+    "11-kritan-ritar-langt",
+    "Titta, kritan ritar något långt och rakt.",
+    "[warm] Schau mal, der Malstift malt was Langes."
+   ],
+   [
+    "12-tva-vad-blir-det",
+    "Två … Vad blir det nu?",
+    "[curious] Gleich zwei! Hm… was wird das wohl?"
+   ],
+   [
+    "13-skridskor",
+    "Skridskor! Varsågod, kaninen.",
+    "[happy] Schlittschuhe! Bitte schön, kleiner Hase."
+   ],
+   [
+    "14-tack-kritan",
+    "Tack, kritan!",
+    "[happy] Danke, lieber Malstift!"
+   ],
+   [
+    "15-tar-pa-skridskorna",
+    "Kaninen tar på sig skridskorna.",
+    "[warm] Und jetzt anziehen!"
+   ],
+   [
+    "15b-tva-skridskor",
+    "En skridsko … två skridskor!",
+    "[playful] Ein Schlittschuh… zwei Schlittschuhe!"
+   ],
+   [
+    "16-aker-skridskor",
+    "Titta! Kaninen åker skridskor!",
+    "[happy] Juhu! Der Hase läuft Schlittschuh!"
+   ],
+   [
+    "17-det-gar-fort",
+    "Oj, oj, det går fort!",
+    "[surprised] Hui, ist das schnell!"
+   ],
+   [
+    "18-rakt-in-i-snon",
+    "Oj! Rakt in i snön!",
+    "[surprised] Huch! Mitten im Schnee gelandet!"
+   ],
+   [
+    "19-sno-pa-oronen",
+    "Ha ha! Kaninen har snö på öronen.",
+    "[laughs] Haha! Du hast ja Schnee auf den Ohren!"
+   ],
+   [
+    "24b-for-fort",
+    "Det gick för fort. Sakta, sakta, kaninen.",
+    "[warm] Das war zu schnell. Langsam, langsam, kleiner Hase."
+   ],
+   [
+    "25-glid-stopp-1",
+    "Glid, glid … stopp!",
+    "[playful] Rutsch, rutsch… stopp!"
+   ],
+   [
+    "26-vem-piper",
+    "Pip, pip. Vem är det som piper?",
+    "[curious] Piep, piep! Wer ist das denn?"
+   ],
+   [
+    "27-en-fagel-halkar",
+    "",
+    "[surprised] Ein Vogel! Ups, der rutscht ja auch!"
+   ],
+   [
+    "28-hej-fageln",
+    "",
+    "[happy] Hallo, kleiner roter Vogel!"
+   ],
+   [
+    "29-fageln-vill-aka",
+    "",
+    "[curious] Willst du auch Schlittschuh laufen, kleiner Vogel?"
+   ],
+   [
+    "29b-nagot-litet",
+    "Kritan ritar något litet, litet. Vad blir det?",
+    "[curious] Der Malstift malt was ganz Kleines. Was wird das wohl?"
+   ],
+   [
+    "29c-sma-skridskor-fageln",
+    "",
+    "[happy] Winzige Schlittschuhe! Bitte schön, kleiner Vogel."
+   ],
+   [
+    "29e-tva-sma-skridskor",
+    "En, två! Två små skridskor.",
+    "[playful] Eins… zwei! Zwei kleine Schlittschuhe!"
+   ],
+   [
+    "30-glid-stopp-2",
+    "Glid, glid … stopp!",
+    "[playful] Rutsch, rutsch… stopp!"
+   ],
+   [
+    "31-fageln-aker",
+    "",
+    "[happy] Der Vogel läuft auch Schlittschuh!"
+   ],
+   [
+    "31b-tva-som-aker",
+    "Kaninen … och fågeln! Två som åker skridskor!",
+    "[happy] Der Hase… und der Vogel! Zwei Freunde auf dem Eis!"
+   ],
+   [
+    "32-glid-stopp-3",
+    "Glid, glid … stopp!",
+    "[playful] Rutsch, rutsch… stopp!"
+   ],
+   [
+    "33-en-stor-ring",
+    "Titta! Kaninen har ritat en stor ring i isen.",
+    "[happy] Schau mal! Da ist ein großer Kreis im Eis!"
+   ],
+   [
+    "34b-halkade-igen",
+    "Oj! Kaninen halkade igen!",
+    "[surprised] Ups! Wieder ausgerutscht!"
+   ],
+   [
+    "35-harlig-vinterdag",
+    "Åh, vilken härlig vinterdag!",
+    "[happy] Oh, hat das Spaß gemacht auf dem Eis!"
+   ],
+   [
+    "36-varma-tassarna",
+    "Vad sa du, kaninen? Ska du gå hem och värma tassarna?",
+    "[curious] Na, kleiner Hase? Willst du nach Hause und die Pfoten wärmen?"
+   ],
+   [
+    "37-ja-gor-det",
+    "Ja, gör det!",
+    "[warm] Ja, mach das!"
+   ],
+   [
+    "38-da-sager-vi-hej-da",
+    "Då säger vi hej då.",
+    "[warm] Jetzt sagen wir Tschüss."
+   ],
+   [
+    "39-hej-da-fageln",
+    "",
+    "[happy] Tschüss, kleiner Vogel!"
+   ],
+   [
+    "41-hej-da-dammen",
+    "Hej då, dammen!",
+    "[playful] Tschüss, Teich!"
+   ],
+   [
+    "42-hej-da-kaninen",
+    "Och hej då, kaninen! Vi ses!",
+    "[warm] Tschüss, kleiner Hase! Bis bald!"
+   ]
+  ],
+  "manusAt": "2026-12-15 14:48"
  }
 }
