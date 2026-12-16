@@ -1,14 +1,6 @@
 {
- "at": 1797446606,
+ "at": 1797446619,
  "jobb": [
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken --en",
-   "vad": "förhandsvisning",
-   "koad": 1797433094,
-   "start": 1797433094,
-   "slut": 1797434204,
-   "kod": 0
-  },
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
    "vad": "render",
    "koad": 1797446604,
-   "start": 1797446604
+   "start": 1797446604,
+   "slut": 1797446618,
+   "kod": 0
   }
  ]
 }
