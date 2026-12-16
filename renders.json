@@ -1,14 +1,6 @@
 {
- "at": 1797395042,
+ "at": 1797395561,
  "jobb": [
-  {
-   "text": "avsnitt/084-ett-tva-tre",
-   "vad": "sätter ihop",
-   "koad": 1797390187,
-   "start": 1797390187,
-   "slut": 1797390258,
-   "kod": 0
-  },
   {
    "text": "satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
    "koad": 1797394526,
-   "start": 1797394526
+   "start": 1797394526,
+   "slut": 1797395560,
+   "kod": 0
   }
  ]
 }
