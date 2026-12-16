@@ -1,5 +1,5 @@
 {
- "at": 1797457595,
+ "at": 1797457603,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/katt --de",
@@ -126,6 +126,11 @@
    "start": 1797457467,
    "slut": 1797457594,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/087-flygplanet/scener/himlen",
+   "vad": "förhandsvisning",
+   "koad": 1797457603
   }
  ]
 }
