@@ -22713,8 +22713,9 @@
   "sec": -1,
   "tags": [],
   "note": "polish motion and match better to song, review pacing",
-  "fixed": false,
+  "fixed": true,
   "at": 1797429261159,
-  "render": "2026-12-15 22:03 (English take, picture retimed beat by beat; break goes straight to the dance)"
+  "render": "2026-12-15 22:03 (English take, picture retimed beat by beat; break goes straight to the dance)",
+  "fixedAt": 1797431920835
  }
 }
