@@ -1,5 +1,5 @@
 {
- "at": 1797459252,
+ "at": 1797459324,
  "jobb": [
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
@@ -120,6 +120,16 @@
    "start": 1797459184,
    "slut": 1797459252,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/arstider/pulka",
+   "vad": "render",
+   "koad": 1797459324
+  },
+  {
+   "text": "produktion/youtube/pussel/pussel-prov.py",
+   "vad": "render",
+   "koad": 1797459324
   }
  ]
 }
