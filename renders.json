@@ -1,5 +1,5 @@
 {
- "at": 1797450442,
+ "at": 1797450446,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
@@ -114,7 +114,8 @@
   {
    "text": "avsnitt/087-flygplanet",
    "vad": "sätter ihop",
-   "koad": 1797449707
+   "koad": 1797449707,
+   "start": 1797450445
   },
   {
    "text": "avsnitt/058-pandan-leker-ute",
