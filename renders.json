@@ -1,14 +1,6 @@
 {
- "at": 1797456703,
+ "at": 1797456749,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/bondgarden/ko --de",
-   "vad": "render",
-   "koad": 1797454748,
-   "start": 1797454748,
-   "slut": 1797454792,
-   "kod": 0
-  },
   {
    "text": "render.mjs --en",
    "vad": "förhandsvisning",
@@ -109,7 +101,9 @@
    "text": "produktion/youtube/mix/bauernhof-mix-de/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797456486,
-   "start": 1797456486
+   "start": 1797456486,
+   "slut": 1797456747,
+   "kod": 0
   },
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
