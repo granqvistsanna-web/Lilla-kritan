@@ -1,5 +1,5 @@
 {
- "at": 1797393798,
+ "at": 1797393800,
  "jobb": [
   {
    "text": "avsnitt/082-traktorn-kor-i-boken",
@@ -126,6 +126,12 @@
    "vad": "sätter ihop",
    "koad": 1797393734,
    "start": 1797393734
+  },
+  {
+   "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/satt-ihop.sh --en",
+   "vad": "sätter ihop",
+   "koad": 1797393797,
+   "start": 1797393797
   }
  ]
 }
