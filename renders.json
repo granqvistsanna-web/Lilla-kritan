@@ -1,5 +1,5 @@
 {
- "at": 1797447088,
+ "at": 1797447089,
  "jobb": [
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
@@ -145,7 +145,8 @@
   {
    "text": "radio.mjs",
    "vad": "render",
-   "koad": 1797446997
+   "koad": 1797446997,
+   "start": 1797447087
   },
   {
    "text": "produktion/youtube/bilderbok-intro --de",
