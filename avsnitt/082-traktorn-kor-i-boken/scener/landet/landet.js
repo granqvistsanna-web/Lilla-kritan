@@ -5,6 +5,11 @@ import { duk, kritYta, tex, SIDA } from '/produktion/three-rum/popupbok/bok-parm
 import { $, k01, lerp, mjuk, bump, v3, scenen, lad, bild, urklipp, djup, skugga, kortmotor, figurKort, renaOgon, ljuset, DAGSLJUS, djupskarpa, kamera, starta, VB } from '/produktion/three-rum/popupbok/uppslag.js';
 import { titeln } from '/avsnitt/081-lilla-morot-i-boken/storyboard/flykt.js';
 import { FORE, SANG, ORD, SLAG } from '../../storyboard/takt.mjs';
+import { svTid, enTid, EN_SV } from '../../storyboard/takt-en.mjs';
+const EN = /[?&]en\b/.test(location.search);   // ?en (render.mjs --en): engelska sången, bilden räknas om med takt-en.mjs, den svenska filmen är orörd
+// med ?en flyttas det som sjungs till de engelska orden (EN_SV, i svensk tid): kör-lutningar, puffar, morötter, backar, stopp, hurra, skutt och dansen
+const E = EN ? EN_SV : null; if (EN) Object.assign(ORD, { kor: E.kor, brum: E.brum, titta: E.titta, stopp: E.stopp });
+const SK0 = EN ? E.SK0 : 84, SK1 = EN ? E.SK1 : 91.6;   // kritringen in i dansen och ut ur den
 
 const SC = scenen(), { scen, cam } = SC; SC.R.localClippingEnabled = true; const P = '/produktion/three-rum/popupbok/bilder/', RQ = '/assets/rekvisita/', DURATION = SANG + FORE + 0.9;   // 0,9 s efter sången, så att slutringen hinner sluta sig lugnt
 // ---- takten: slag(s) = vilket slag vi är på (ur de uppmätta slagen), ner(s) = 1 på slaget ----
@@ -12,14 +17,14 @@ const slag = s => { const i = Math.max(0, Math.min(SLAG.length - 2, SLAG.findLas
 const gunga = (s, n = 2, f = 0) => Math.sin(Math.PI * (slag(s) / n + f)), ner = s => Math.abs(Math.cos(Math.PI * slag(s)));
 
 // ---- vägen: FART [tid, enheter/s], vag(s) = hur långt traktorn kört ----
-const FART = [[17.5, 0], [19.6, 0.46], [37.6, 0.46], [39, 0.28], [47.4, 0.28], [49, 0.62], [51.4, 0.62], [53.2, 0.46], [60.4, 0.46], [63, 0], [92.2, 0], [94, 0.46], [103.4, 0.46], [ORD.stopp + 0.1, 0], [SANG, 0]];   // pölen långsamt, "ganska raskt" fortare, stopp vid stallet och hemma
+const FART = [[17.5, 0], [19.6, 0.46], [37.6, 0.46], [39, 0.28], [47.4, 0.28], [49, 0.62], [51.4, 0.62], [53.2, 0.46], [60.4, 0.46], [63, 0], [EN ? SK1 : 92.2, 0], [EN ? E.KOR3 : 94, 0.46], [EN ? E.SAKTA : 103.4, 0.46], [ORD.stopp + 0.1, 0], [SANG, 0]];   // pölen långsamt, "ganska raskt" fortare, stopp vid stallet och hemma
 const STEG = 1 / 60, SUMMA = [0]; const fart = s => { const i = FART.findLastIndex(a => a[0] <= s); if (i < 0) return 0; const [a, f] = FART[i], [b, g] = FART[i + 1] ?? [a + 1, f]; return lerp(f, g, mjuk((s - a) / (b - a))); };
 for (let i = 1; i <= (SANG + 2) / STEG; i++) SUMMA.push(SUMMA[i - 1] + fart((i - 0.5) * STEG) * STEG);
 const vag = s => { const i = Math.max(0, Math.min(SUMMA.length - 2, s / STEG)), j = Math.floor(i); return lerp(SUMMA[j], SUMMA[j + 1], i - j); };
 
 const TX = 0.2, PX = 0.5 / 735;   // traktorns plats och skala
 // två backar (Upp och ner, upp och ner): krönen under traktorn mitt emellan "upp" och "ner"
-const BL_ = (vag(36.75) - vag(34.35)), B0 = TX + vag(34.35) - BL_ / 2, backe = x => x < B0 || x > B0 + 2 * BL_ ? 0 : 0.045 * (1 - Math.cos(2 * Math.PI * (x - B0) / BL_)), djupet = z => mjuk((z + 1) / 0.6);
+const [KR1, KR2] = EN ? E.KRON : [34.35, 36.75], BH = EN ? 0.036 : 0.045, BL_ = (vag(KR2) - vag(KR1)), B0 = TX + vag(KR1) - BL_ / 2, backe = x => x < B0 || x > B0 + 2 * BL_ ? 0 : BH * (1 - Math.cos(2 * Math.PI * (x - B0) / BL_)), djupet = z => mjuk((z + 1) / 0.6);
 // Mark, kullar och himmel tar inte emot solens skugga: kontaktskuggan under varje sak räcker (Sanna 2026-12-13: "shadows are a bit double, both under object and cast to the side")
 // ---- landet: remsor som rullar. Bilden speglas i varje skarv (MirroredRepeat), så att ingen skarv syns ----
 const BRED = 14, remsor = [], MARK = [];
@@ -79,7 +84,8 @@ del(SLAP, tex(await bild(RQ + 'slap-rott/cut/slap.png')), SW * SP, SH * SP, 0, s
 for (const [cx, cy, r] of SRIGG.hjul) { const c = hjulC(await bild(RQ + 'slap-rott/cut/slap-hjul.png'), r); HJUL.push({ m: del(SLAP, tex(c), c.width * SP, c.height * SP, sx(cx), sy(cy), 0.02), r: r * SP }); }
 const MOROT = await lad(RQ + 'morot/cut/morot-staende-2.png'), KANTEN = sy(60);
 // LAST: när moroten landar i släpet (en på varje "lasta på", den stora på "stora", den minsta på "små"); TAR: när hästen äter den
-const LAST = [1.5, 5.2, 3.75, 7.4, 9.6, 8.4], TAG = [76.29, 78.14, 80.03, 81.92], GRUPP = [[5, 4], [3], [2, 1], [0]];
+const LAST = EN ? E.LAST : [1.5, 5.2, 3.75, 7.4, 9.6, 8.4], TAG = EN ? [76.29, 1e3, 1e3, 1e3] : [76.29, 78.14, 80.03, 81.92], GRUPP = [[5, 4], [3], [2, 1], [0]];
+// (engelska: bara första tuggan, sedan kritringen in i dansen; de andra morötterna äts upp medan de dansar)
 // TAG: hästen tar i på slaget, från höger till vänster i släpet: två små, den stora, två till, den sista (GRUPP, index i MOROTTER). Sedan tre tuggor (TUGG, s efter TAG) och blasten sist
 const TUGG = [0.62, 0.93, 1.24], GRUPPAV = i => GRUPP.findIndex(g => g.includes(i)), steget = (e, a) => mjuk((e - a) / 0.1);
 const MOROTTER = [[255, 12, 0], [295, -9, -1], [235, 7, 1], [350, -5, -1], [265, 10, 0], [180, -11, 1]].map(([h, v, l], i) => { const H = h * PX, m = del(scen, MOROT, H * MOROT.image.width / MOROT.image.height, H, 0, 0, 0); const pl = new THREE.Plane(v3(0, -1, 0), 9); m.material.clippingPlanes = [pl]; return { m, pl, v: v * Math.PI / 180, x: sx(250 + i * 208), y: KANTEN + 0.06 * H, H, z: 0.004 - 0.003 * (1 - l) - 0.0004 * i, i }; });
@@ -125,11 +131,12 @@ const sving = s => { let r = 0; ORD.kor.forEach(([a, b]) => { r += -bump(a - 0.1
 const brum = s => Math.max(0, ...ORD.brum.flat().map(a => bump(a - 0.05, a + 0.45, s, 0.14)));
 // var kaninen är: [från s, plats]. 'sate' = i sätet, annars [x, z] på marken. Hoppen (HOPP) går mellan sätet och marken framför traktorn
 const LASTAR = [-0.74, TZ + 0.03], FRAMFOR = [TX - 0.02, TZ + 0.17], HOSHAST = [0.74, TZ + 0.06], BREDVID = [0.24, TZ + 0.17];
-const PLATS = [[-9, LASTAR], [10.85, FRAMFOR], [12.0, 'sate'], [65.45, HOSHAST], [75.04, BREDVID], [84, HOSHAST], [91.6, 'sate'], [112.1, FRAMFOR], [114.5, HOSHAST]];
-const HOPP = [[12.0, 12.85, FRAMFOR, 1], [65.45, 66.35, HOSHAST, 0], [112.1, 112.95, FRAMFOR, 0]];   // [start, slut, marken, 1 = upp i sätet]
+const HOPP3 = EN ? E.HOPP3 : [112.1, 112.95];   // hoppet ur traktorn hemma (engelska: landar på första "hop")
+const PLATS = [[-9, LASTAR], [10.85, FRAMFOR], [12.0, 'sate'], [65.45, HOSHAST], [75.04, BREDVID], [SK0, HOSHAST], [SK1, 'sate'], [HOPP3[0], FRAMFOR], [114.5, HOSHAST]];
+const HOPP = [[12.0, 12.85, FRAMFOR, 1], [65.45, 66.35, HOSHAST, 0], [...HOPP3, FRAMFOR, 0]];   // [start, slut, marken, 1 = upp i sätet]
 const iSatet = s => PLATS.findLast(a => s >= a[0])[1] === 'sate', SITS = () => TRAK.localToWorld(v3(tx(488), ty(740), 0.006));
 const SKUTT = [73.76, 75.04], skutt2 = s => s > SKUTT[0] && s < SKUTT[1] ? Math.abs(Math.sin(Math.PI * (slag(s) - slag(SKUTT[0])))) : 0;   // två skutt i takt från hästen till släpet
-const HURRA = [109.6, 111.8], JUBEL = [113.28, 114.53], jubel = s => s > JUBEL[0] && s < JUBEL[1] ? Math.abs(Math.sin(Math.PI * (slag(s) - slag(JUBEL[0])))) : 0;   // hurra i sätet på "nu är vi hemma", sedan två glada skutt på marken
+const HURRA = EN ? E.HURRA : [109.6, 111.8], JUBEL = EN ? E.JUBEL : [113.28, 114.53], jubel = s => s > JUBEL[0] && s < JUBEL[1] ? Math.abs(Math.sin(Math.PI * (slag(s) - slag(JUBEL[0])))) : 0;   // hurra i sätet på "nu är vi hemma", sedan två glada skutt på marken
 function kaninPlats(s) {   // [plats, i luften 0–1, u = 0 i sätet … 1 på marken]
   const h = HOPP.find(([a, b]) => s >= a && s < b), sits = SITS(), mk = SIDA + 0.004;
   if (s > SKUTT[0] && s < SKUTT[1]) { const u = (s - SKUTT[0]) / (SKUTT[1] - SKUTT[0]); return [v3(lerp(HOSHAST[0], BREDVID[0], u), mk + 0.055 * skutt2(s), lerp(HOSHAST[1], BREDVID[1], mjuk(u))), 0, 1]; }
@@ -140,7 +147,7 @@ function kaninPlats(s) {   // [plats, i luften 0–1, u = 0 i sätet … 1 på m
 }
 const VINKAR = [[63.3, 65.25], [120.4, 128]], sats = s => Math.max(0, ...HOPP.map(([a, b]) => Math.max(bump(a - 0.4, a + 0.06, s, 0.2), bump(b - 0.05, b + 0.35, s, 0.14))));
 // dansen (lk-figur 3c): tyngden landar på slaget, åt sidan och ner, öronen lite efter. Fyra slag med armarna i tur och ordning, fyra slag med båda uppe och små skutt.
-const DANSER = [[84.1, 91.6, 0], [114.5, 120.6, 1]], dans = s => Math.max(...DANSER.map(([a, b]) => bump(a, b, s, 0.45))), vikt = x => Math.sin(Math.PI / 2 * Math.cos(Math.PI * x));
+const DANSER = [[EN ? E.DANS0 : 84.1, SK1, 0], [114.5, 120.6, 1]], dans = s => Math.max(...DANSER.map(([a, b]) => bump(a, b, s, 0.45))), vikt = x => Math.sin(Math.PI / 2 * Math.cos(Math.PI * x));
 function dansen(s) {
   const k = dans(s), D = DANSER.find(d => s < d[1] + 0.1) ?? DANSER[1], x = slag(s), n = x - Math.ceil(slag(D[0])), S = vikt(x), E = vikt(x - 0.22), ner = (1 + Math.cos(2 * Math.PI * x)) / 2;
   const upp = mjuk(0.5 - 2.5 * Math.sin(Math.PI * n / 4));   // 0 = turas om, 1 = båda uppe, byts var fjärde slag
@@ -153,7 +160,7 @@ function kaninen(s) {
   let f = { ...L.blanda('glad', stor > 0.5 ? 'forvanad' : 'ivrig', (b > 0.5 || stor > 0.5 || hopp > 0.2 || dn > 0.5 || hur > 0.4) ? 1 : 0), armar: [0, 0] }, p = { ...L.POSE0, armar: [0, 0], fram: [0, 0] };
   f.titt = [13 * lerp(0.3, 1, Math.max(kor, stor)) + 4 * r, 0];
   if (s < 10.85) f.titt = [12, 4]; if (s < 1.1) { const d = fiaPlats(s), k = mjuk((s - 0.5) / 0.5); f.titt = [lerp(60 * Math.max(-0.2, Math.min(0.2, d.x - LASTAR[0])), 12, k), lerp(-11, 4, k)]; }   // följer fjärilen med blicken
-  if (s > 63 && s < 73.6) f.titt = [13, -3]; if (s >= 73.6 && s < 84) f.titt = [-13, 0]; if (s > 84 && s < 91.6 || s > 114.5) f.titt = [6 + 4 * g, 0];
+  if (s > 63 && s < 73.6) f.titt = [13, -3]; if (s >= 73.6 && s < SK0) f.titt = [-13, 0]; if (s > SK0 && s < SK1 || s > 114.5) f.titt = [6 + 4 * g, 0];
   [f, p] = L.vila(f, p, s + FORE);
   if (sits) Object.assign(p, { fram: [1, 1], armar: [-100 + 8 * r, -100 - 8 * r], klapp: 70, armY: 45 });
   Object.assign(p, { luta: 1.6 * g * kor * (1 - dn) + 3.5 * D.S * dn + 8 * r, boj: 2.2 * gunga(s, 2, -0.08) * kor * (1 - dn) + 3 * D.S * dn, strack: -0.02 * ner(s) ** 2 * kor * (1 - dn) - 0.034 * D.ner * dn + 0.03 * D.skutt * dn + 0.03 * b - 0.06 * sats(s) + 0.05 * hopp, rikt: 0.25 * kor + 0.35 * r });
@@ -167,7 +174,7 @@ function kaninen(s) {
     f.titt = [13, lerp(3, -4, fram)]; }
   { const u = bump(ORD.mycket - 0.3, 73.9, s, 0.4); if (u > 0) { p.armar = [u * (82 + 10 * gunga(s)), 8 + 14 * u]; p.luta -= u * (4 + 2 * gunga(s)); p.rikt = -0.4 * u; f.titt = [lerp(13, -13, u), -1]; } }   // visar hästen alla morötterna i släpet
   { const k = skutt2(s); if (k > 0) { p.armar = [20 + 50 * k, 20 + 50 * k]; p.strack = 0.035 * k - 0.012; p.luta = -4; p.oron = [-8 * k, 8 * k]; p.rikt = -0.35; f.titt = [-13, 0]; } }
-  if (s >= 75.04 && s < 84) {   // hejar på hästen: gungar i takt, en arm upp för varje morot, båda för den sista
+  if (s >= 75.04 && s < SK0) {   // hejar på hästen: gungar i takt, en arm upp för varje morot, båda för den sista
     const S = vikt(slag(s)), n = (1 + Math.cos(2 * Math.PI * slag(s))) / 2, hej = TAG.map(a => bump(a + 0.2, a + 1.15, s, 0.25)), v = Math.max(hej[0], hej[2], hej[3]), h = Math.max(hej[1], hej[3]);
     p.armar = [lerp(14, 96, v), lerp(14, 96, h)]; p.luta = 2.2 * S; p.boj = 1.8 * S; p.strack = -0.022 * n + 0.03 * Math.max(v, h); p.rikt = -0.3; p.oron = [0, 0];
     f = { ...f, ...L.blanda('glad', 'ivrig', Math.max(v, h) > 0.5 ? 1 : 0), armar: [0, 0], titt: f.titt }; }
@@ -177,7 +184,7 @@ function kaninen(s) {
     p.strack += 0.03 * hur * (1 - ner(s)); p.luta += 2.5 * hur * gunga(s, 1); }
   for (const [a, c] of VINKAR) if (s >= a && s < c) { const u = bump(a, c, s, 0.4), v = 100 + 18 * Math.sin(2 * Math.PI * 1.3 * (s - a));   // i sätet med höger arm (vänster göms av hjulhuset), på marken med vänster
     if (sits) { p.fram = [1, 1 - u]; p.klapp = 70 * (1 - u); p.armY = lerp(45, -55, u); p.armar = [-100, lerp(-100, v, u)]; } else { p.fram = [0, 0]; p.armar = [v * u, p.armar[1]]; } p.luta += (sits ? -5 : 2) * u; }
-  const o = 5 * gunga(s, 2, -0.25) * Math.max(kor, s > 75.1 && s < 84 ? 0.8 : 0) + 6 * r + 5 * hur * gunga(s, 1, 0.2); p.oron = [-o + 4 * kor, o + 4 * kor]; if (dn > 0) p.oron = [-7 * D.E * dn, 7 * D.E * dn];
+  const o = 5 * gunga(s, 2, -0.25) * Math.max(kor, s > 75.1 && s < SK0 ? 0.8 : 0) + 6 * r + 5 * hur * gunga(s, 1, 0.2); p.oron = [-o + 4 * kor, o + 4 * kor]; if (dn > 0) p.oron = [-7 * D.E * dn, 7 * D.E * dn];
   p.gom = p.armar.map((v, i) => p.fram[i] > 0.01 ? 0 : 0.16 * mjuk((v - 20) / 60));   // lyfta armar skjuts in lite, så att roten sitter bakom kroppen utan glipa (som 081)
   return [renaOgon(BL, f, s + FORE), p];
 }
@@ -249,15 +256,15 @@ const SLX = g => TRAK.position.x + SLAPX + GRUPP[g].reduce((m, i) => m + MOROTTE
 const atKliv = s => Math.max(...TAG.slice(1).map(g => bump(g - 0.6, g - 0.1, s, 0.15)));
 function hastPlats(s) {   // [x, z, flip, går]
   if (s > BET1 - 0.5 && s < 71.05) { const x = HAND.x + nyckel(s, MULD) - MX0; return [lerp(VID[0], x, mjuk((s - BET1 + 0.5) / 0.3)), VID[1], 1, 0.5 * (bump(BET1 - 0.45, BET1, s, 0.15) + bump(BET2 - 0.1, BET2 + 0.1, s, 0.08))]; }
-  if (s > GAR[0] && s < 84) { const u = (s - GAR[0]) / (GAR[1] - GAR[0]); return [lerp(VID[0], ataX(s), mjuk(u)), lerp(lerp(VID[1], TZ - 0.1, mjuk(u / 0.25)), TZ - 0.012, mjuk((u - 0.8) / 0.2)), 1, u < 1 ? bump(...GAR, s, 0.3) : 0.6 * atKliv(s)]; }   // travar bakom traktorn bort till släpet
+  if (s > GAR[0] && s < SK0) { const u = (s - GAR[0]) / (GAR[1] - GAR[0]); return [lerp(VID[0], ataX(s), mjuk(u)), lerp(lerp(VID[1], TZ - 0.1, mjuk(u / 0.25)), TZ - 0.012, mjuk((u - 0.8) / 0.2)), 1, u < 1 ? bump(...GAR, s, 0.3) : 0.6 * atKliv(s)]; }   // travar bakom traktorn bort till släpet
   if (s < 74.9) { const dx = vag(63) - vag(s); if (s < 61.4) return [1.62 + dx, -0.66, 1, 0]; const i = HVAG.findLastIndex(a => a[0] <= s), [a, p] = HVAG[i], [b, q] = HVAG[i + 1] ?? [a + 1, p], u = mjuk((s - a) / (b - a)); return [lerp(p[0], q[0], u) + dx, lerp(p[1], q[1], u), 1, p !== q && i > 1 ? 1 : 0]; }
-  if (s < 91.6) return [VID[0] + 0.012 * dansen(s).S, VID[1], 1, 0];
+  if (s < SK1) return [VID[0] + 0.012 * dansen(s).S, VID[1], 1, 0];
   if (s < 114.5) return [0.94 + 0.02 * gunga(s, 4) + 1.7 * k01((s - 101.5) / 2.2) ** 2, TZ - 0.12, -1, k01(hfart(s) / 0.3)]; return [lerp(VID[0] + 0.75, VID[0], 1 - (1 - k01((s - 114.3) / 1.9)) ** 2) + 0.012 * dansen(s).S * dans(s), VID[1], 1, k01(hfart(s) / 0.25)];
 }
 const nere = s => Math.max(...TAG.map(g => bump(g - 0.36, g + 0.34, s, 0.3))), tugg = s => [...ORD.mums, SLURP[0] + 0.1, ...TAG.map(a => a + 0.6)].reduce((m, a) => Math.max(m, bump(a, a + 0.85, s, 0.08)), 0), bett = s => Math.max(...TAG.flatMap(g => TUGG.map(b => bump(g + b - 0.1, g + b + 0.16, s, 0.1))));
 const MUL = { x: 0, y: 0 };   // munnen i världen den här bildrutan
 function hasten(s) {
-  const [x, z, flip, gar] = hastPlats(s), D = dansen(s), dn = D.k, tr = travet(s, gar), ata = s >= GAR[1] && s < 84, mum = s > 74.9 ? 0 : bump(BET1 - 0.5, 71.9, s, 0.35), bl = 1 - bump((Math.floor(s / 3.7) * 3.7) + 1.1, (Math.floor(s / 3.7) * 3.7) + 1.27, s, 0.07);
+  const [x, z, flip, gar] = hastPlats(s), D = dansen(s), dn = D.k, tr = travet(s, gar), ata = s >= GAR[1] && s < SK0, mum = s > 74.9 ? 0 : bump(BET1 - 0.5, 71.9, s, 0.35), bl = 1 - bump((Math.floor(s / 3.7) * 3.7) + 1.1, (Math.floor(s / 3.7) * 3.7) + 1.27, s, 0.07);
   const tu = tugg(s), tv = Math.abs(Math.sin(s * 9)), hy = SIDA + dn * (0.008 * (1 - D.ner) + 0.012 * D.skutt);
   let ned = 0, hg = 2.5 * gunga(s, 2, 0.2) * 0.5 * (1 - dn) * (1 - gar) + 3 * gar * Math.sin((tr.G ? 1 : 2) * tr.v - 0.9) + 4 * D.E * dn; ned += 7 * gar * Math.cos((tr.G ? 1 : 2) * tr.v - 0.7);
   if (mum) { ned = s > 71.05 ? 0 : mum * (Math.min(88, (MY0 + SIDA - HAND.y + Math.cos(HV) * nyckel(s, MULD)) / HPX) - 14 * mjuk((s - SLURP[1]) / 0.3) + 5 * tu * tv); hg = lerp(hg, 0, mum); }
@@ -282,13 +289,14 @@ const fia = del(scen, FT, FIAH * 1.6, FIAH * 1.6, 0, 0, 0.3); fia.name = 'fjäri
 // flykten: en mjuk kurva (Catmull-Rom) som kameran följer ner från himlen, förbi kaninen och ut till vänster
 const FLYKT = [[-6.6, -1.35, 2.2], [-6, -0.86, 2.24], [-5.4, -0.6, 2.19], [-4.8, -0.34, 2.24], [-4.2, -0.08, 2.2], [-3.6, 0.13, 2.22], [-3, 0.21, 2.08], [-2.4, 0.22, 1.76], [-1.8, 0.06, 1.38], [-1.2, -0.4, 0.98], [-0.6, -0.56, 0.69], [0, -0.68, 0.56], [0.6, -0.95, 0.6], [1.2, -1.25, 0.76], [1.8, -1.7, 0.95], [2.4, -2.2, 1.1]];   // var 0,6 s; över titeln och ner till höger om den, aldrig framför bokstäverna
 // titeln i himlen, bokstav för bokstav (081:s titeln(), Sanna 2026-12-13: "Ja, i alla")
-const TITEL = await titeln(scen, 'Traktorn kör', 0.115, '#EE4B3B'), studs = k => k <= 0 ? 0 : k >= 1 ? 1 : 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2; TITEL.G.position.set(-0.22, 1.91, 0);   // kamerans mitt (VY himmel)
+const TITEL = await titeln(scen, EN ? 'Tractor Song' : 'Traktorn kör', 0.115, '#EE4B3B'), studs = k => k <= 0 ? 0 : k >= 1 ? 1 : 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2; TITEL.G.position.set(-0.22, 1.91, 0);   // kamerans mitt (VY himmel)
 // introts takt: musiken (intro-musik.m4a) är mellanspelets fyra takter före refräng 3, lagda så att slagen går rakt in i sångens första. "Traktorn" kommer på slaget −5,67, "kör" på −4,42
-const TITT = i => i < 8 ? -5.82 + 0.07 * i : -4.6 + 0.1 * (i - 8), KORNER = -3.14;   // KORNER: kameran börjar åka ner på slaget
+const ORD1 = EN ? 7 : 8, TITT = i => i < ORD1 ? -5.82 + 0.07 * i : -4.6 + 0.1 * (i - ORD1), KORNER = -3.14;   // KORNER: kameran börjar åka ner på slaget
 function ritaTitel(s) { TITEL.G.visible = s < -0.6; if (TITEL.G.visible) for (const { o, x, i } of TITEL.lista) { const e = studs((s - TITT(i)) / 0.4); o.visible = e > 0.01; o.position.y = 0.008 * Math.sin(Math.PI * (slag(s) - 0.18 * i)); o.rotation.z = 0.035 * Math.sin(Math.PI * (slag(s) / 2 - 0.2 * i)); o.scale.setScalar(Math.max(0.01, e)); } }
-function fiaPlats(s) { const q = Math.max(0, Math.min(FLYKT.length - 3.001, (s - FLYKT[1][0]) / 0.6)), i = Math.floor(q) + 1, u = q - i + 1, P = n => FLYKT[Math.min(FLYKT.length - 1, i + n)], c = k => { const [a, b, d, e] = [-1, 0, 1, 2].map(n => P(n)[k]); return 0.5 * (2 * b + (d - a) * u + (2 * a - 5 * b + 4 * d - e) * u * u + (3 * b - a - 3 * d + e) * u ** 3); }; return { x: c(1), y: c(2) }; }
+function fiaPlats(s) { if (s < FLYKT[1][0]) { const u = (s - FLYKT[0][0]) / (FLYKT[1][0] - FLYKT[0][0]); return { x: lerp(FLYKT[0][1], FLYKT[1][1], u), y: lerp(FLYKT[0][2], FLYKT[1][2], u) }; }   // engelska introt är längre: Fia flyger in från vänster
+  const q = Math.max(0, Math.min(FLYKT.length - 3.001, (s - FLYKT[1][0]) / 0.6)), i = Math.floor(q) + 1, u = q - i + 1, P = n => FLYKT[Math.min(FLYKT.length - 1, i + n)], c = k => { const [a, b, d, e] = [-1, 0, 1, 2].map(n => P(n)[k]); return 0.5 * (2 * b + (d - a) * u + (2 * a - 5 * b + 4 * d - e) * u * u + (3 * b - a - 3 * d + e) * u ** 3); }; return { x: c(1), y: c(2) }; }
 function ritaFia(s) {
-  fia.visible = s < FIAKLAR; INTROMOLN.forEach(({ o, x }, i) => { o.visible = s < 1.5; o.position.x = x + (i % 2 ? -0.018 : 0.022) * (s + 3); }); if (!fia.visible) return;
+  fia.visible = s < FIAKLAR && s > FLYKT[0][0]; INTROMOLN.forEach(({ o, x }, i) => { o.visible = s < 1.5; o.position.x = x + (i % 2 ? -0.018 : 0.022) * (s + 3); }); if (!fia.visible) return;
   const p = fiaPlats(s), q = fiaPlats(s + 0.08), slagv = Math.sin(2 * Math.PI * 3.1 * s), w = 0.66 + 0.34 * slagv;   // vingslag: tre i sekunden, mjukt
   fq.setTransform(1, 0, 0, 1, 0, 0); fq.clearRect(0, 0, 1024, 1024);
   for (const [b, vx] of [['v', 440], ['h', 584]]) { fq.save(); fq.translate(vx, 0); fq.scale(w, 1); fq.translate(-vx, 0); fq.drawImage(FDEL[b], 0, 0); fq.restore(); } fq.drawImage(FDEL.k, 0, 0); FT.needsUpdate = true;
@@ -297,7 +305,7 @@ function ritaFia(s) {
 // ---- bildrutan ----
 const { ljus } = ljuset(scen, DAGSLJUS), DOF = djupskarpa(SC); scen.children.at(-1).visible = false; ljus.shadow.camera.far = 14; ljus.shadow.camera.updateProjectionMatrix();
 let VARV = 0;   // kritirisen ritar två vyer för samma tid: den gamla vyn stannar före skarven och den nya börjar efter den
-const SKARV = [84, 91.6];
+const SKARV = [SK0, SK1];
 async function bildruta(t) {
   let s = t - FORE; const sk = SKARV.find(a => Math.abs(s - a) < 0.45); if (sk) s = VARV === 1 ? Math.min(s, sk - 0.001) : Math.max(s, sk + 0.001);
   const o = vag(s), kor = k01(fart(s) / 0.4), gupp = (d = 0) => 0.0055 * (1 - ner(s - d)) ** 2 * kor;
@@ -318,7 +326,7 @@ async function bildruta(t) {
   { const e = G.querySelector('.arm-r'), w = G.getScreenCTM().inverse().multiply(e.getScreenCTM()), q = new DOMPoint(880, 640).matrixTransform(w); HAND.copy(FIG.fig2varld([q.x, q.y])); }   // tassen
   hasten(s); ritaFia(s); ritaTitel(s);
   for (const M of MOROTTER) { const { m, v, x, y, z, i } = M, a = LAST[i] - 0.6, u = k01((s - a) / 0.6), gr = GRUPPAV(i), e = s - TAG[gr], mal = SLAP.localToWorld(v3(x, y + 0.006 * Math.max(0, gunga(s - 0.12, 1, i * 0.3)) * kor, z));
-    m.visible = s >= a && e < 1.62; if (!m.visible) continue;
+    m.visible = s >= a && e < 1.62 && s < SKARV[0] + 0.45; if (!m.visible) continue;   // efter kritringen in i dansen är släpet tomt
     const h = v3(LASTAR[0] + 0.24, SIDA + 0.17, LASTAR[1] + 0.02), k = mjuk(u / 0.8), yb = u < 0.5 ? lerp(h.y, SIDA + 0.42, Math.sin(u * Math.PI)) : lerp(SIDA + 0.42, mal.y, ((u - 0.5) / 0.5) ** 1.8);   // upp i en båge och rakt ner i flaket, aldrig genom kanten
     m.position.set(lerp(h.x, mal.x, k), u < 1 ? yb : mal.y, lerp(h.z, mal.z, mjuk(u / 0.5))); m.rotation.z = SLAP.rotation.z + v + (1 - u) * 1.2 + 0.05 * gunga(s - 0.12, 1, i * 0.4) * kor; m.scale.setScalar(1);
     m.castShadow = e < 0; M.pl.constant = 9;
@@ -326,12 +334,12 @@ async function bildruta(t) {
       const tva = GRUPP[gr].length > 1, lut = -(tva ? (GRUPP[gr][0] === i ? 1.32 : 0.78) : 1.05) + 0.05 * Math.sin(e * 5) - 0.07 * bett(s), hang = lerp(v, lut, mjuk(e / 0.42)), nx = -Math.sin(hang), ny = Math.cos(hang);
       const atit = 0.1 + TUGG.reduce((m, b) => m + 0.17 * steget(e, b - 0.02), 0) + 0.55 * mjuk((e - 1.34) / 0.24), d = (0.5 - atit) * M.H, k = mjuk(e / 0.3);
       m.rotation.z = hang; m.position.set(lerp(mal.x, MUL.x + nx * d, k), lerp(mal.y, MUL.y + ny * d, k), lerp(mal.z, TZ + 0.026, mjuk((e - 0.42) / 0.06))); M.pl.normal.set(nx, ny, 0); M.pl.constant = -(nx * MUL.x + ny * MUL.y) + 0.25 * (1 - mjuk((e - 0.12) / 0.3)); } }
-  { const g = TAG.findLast(a => s >= a); for (const { m, b, j } of SMULOR) { const u = g == null ? -1 : s - g - TUGG[b]; m.visible = u > 0 && u < 0.55; if (m.visible) m.position.set(MUL.x + 0.012 + (j - 0.6) * 0.07 * u + 0.01 * j, MUL.y - 0.01 + (0.12 + 0.06 * j) * u - 1.1 * u * u, TZ + 0.0075); if (m.visible && m.position.y < SIDA + KANTEN - 0.03) m.visible = false; m.rotation.z = 5 * u * (j - 1); m.scale.setScalar(0.75 + 0.25 * j); } }
+  { const g = TAG.findLast(a => s >= a); for (const { m, b, j } of SMULOR) { const u = g == null ? -1 : s - g - TUGG[b]; m.visible = u > 0 && u < 0.55 && s < SKARV[0] + 0.45; if (m.visible) m.position.set(MUL.x + 0.012 + (j - 0.6) * 0.07 * u + 0.01 * j, MUL.y - 0.01 + (0.12 + 0.06 * j) * u - 1.1 * u * u, TZ + 0.0075); if (m.visible && m.position.y < SIDA + KANTEN - 0.03) m.visible = false; m.rotation.z = 5 * u * (j - 1); m.scale.setScalar(0.75 + 0.25 * j); } }
   { const [X, Y] = [POLX - o, SIDA + 0.0022]; POL.visible = Math.abs(X) < 4.5; POL.position.set(X, Y, TZ + 0.02); }
   for (const { m, t0, d, vx, vy, z, k } of DROPPAR) { const u = s - t0, y = vy * u - 1.9 * u * u; m.visible = u > 0 && y > -0.01; if (m.visible) { m.position.set(d + vx * u - 0.1 * u, SIDA + 0.02 + y, TZ + z); m.rotation.z = Math.atan2(-(vx), Math.max(0.15, Math.abs(vy - 3.8 * u))) * 0.8; m.scale.setScalar(k); } }
   { const n = s < BET1 + 0.06 ? 0 : s < BET2 + 0.08 ? 1 : 2, syns = s > 66.4 && s < SLURP[1], fram = mjuk((s - ORD.morot + 0.4) / 0.55), v = lerp(2.75, HV, fram) + 0.05 * gunga(s) * (1 - mjuk((s - BET1 + 0.5) / 0.3)), in_ = mjuk((s - SLURP[0] - 0.12) / 0.4) * 0.1;   // moroten följer tassen: intill kroppen, sedan fram mot hästen
     HALLEN.forEach((m, i) => { m.visible = syns && i === n; m.scale.x = 1 - 5 * in_; m.rotation.z = v; m.position.set(HAND.x + Math.sin(v) * GREPP + in_, HAND.y - Math.cos(v) * GREPP, sits.z - 0.006); }); HKLIPP.constant = s > SLURP[0] ? MUL.x + 0.004 : 99; }
-  { const X = -0.99 - o, n = s < LAST[5] - 0.6 ? 2 : s < LAST[4] - 0.6 ? 1 : 0; KORG.forEach((m, i) => { m.visible = X > -4.5 && i === n; m.position.set(X, KORGY, TZ + 0.02); }); KORGSK.visible = X > -4.5; KORGSK.position.set(X, SIDA + 0.0026, TZ + 0.03); }
+  { const X = -0.99 - o, n = Math.min(2, LAST.filter(a => s < a - 0.6).length); KORG.forEach((m, i) => { m.visible = X > -4.5 && i === n; m.position.set(X, KORGY, TZ + 0.02); }); KORGSK.visible = X > -4.5; KORGSK.position.set(X, SIDA + 0.0026, TZ + 0.03); }
   for (const [f, x, z] of [[HSK, hast.position.x, hast.position.z], [KSK, kanin.position.x, sits.z]]) f.position.set(x, SIDA + 0.0026, z + 0.01); HSK.visible = hast.visible; KSK.visible = kaninPlats(s)[2] > 0.5;
   for (const { f, G: g, dx } of skuggor) { f.position.set(g.position.x + dx, SIDA + 0.0024 + ihojd(g.position.x, TZ), TZ + 0.02); f.rotation.set(-Math.PI / 2, 0, g.rotation.z, 'ZYX'); }
   { const alla = ORD.brum.flat(), topp = TRAK.localToWorld(v3(tx(752), ty(318), 0)); PUFF.forEach((m, j) => { const a = alla.filter((_, i) => i % 2 === j).findLast(q => s >= q - 0.05 && s < q + 1.35); m.visible = a != null; if (a == null) return; const u = (s - a + 0.05) / 1.4; // rakt upp förbi taket som en liten puff, växer och driver bakåt först ovanför det; bakom hela traktorn, så att den aldrig hamnar mellan dess lager
@@ -349,13 +357,19 @@ const SLUT = SANG - 1.5, RINGEN = v3(0, 0, HOSHAST[1]);   // slutringens mitt: m
 const KAM = kamera(cam, VY, { fovGlid: true, blur: n => /forare|hjul|mums|pol|vinken/.test(n) ? 0.004 : 0.002 });
 const [k, b] = [ORD.kor, ORD.brum], refr = (i, vid) => [[k[i][0] - 0.2, vid || 'kor'], [b[i][0] - 0.15, 'hjul'], [k[i + 1][0] - 0.1, 'forare'], [b[i + 1][0] - 0.15, vid || 'hel']];
 for (const [t, n, d] of [[-FORE, 'himmel'], [-5.9, 'himmelN', 2.6], [KORNER, 'hel', 2.5], [-0.3, 'flak', 1.5], [10.85, 'hoppa'], [16.1, 'kor'], ...refr(0), [32.9, 'backe'], [37.5, 'forare'], [40.1, 'ser'], [44.6, 'pol'], [48.3, 'hel'], ...refr(2), [62.3, 'hej'], [63.45, 'vinken'], [65.1, 'hej'],   // hästen kikar fram, närbild på vinken (Sanna 2026-12-13), hästen igen
-   [66.5, 'ge'], [68.4, 'mums'], [71.05, 'mycket'], [73.4, 'ata', 2.3], [77.5, 'ataN', 1.6], [81.0, 'ata', 1.6], [84, 'dans'], [87.3, 'dansN', 1.8], [91.6, 'hel3'], ...refr(4, 'hel3'), [109.4, 'hoppa'], [114.5, 'dans'], [119.4, 'slut', 2.2]]) if (d) KAM.glid(t + FORE, d, n); else KAM.vy(t + FORE, n);   // d: kameran glider dit i stället för att klippa
+   [66.5, 'ge'], [68.4, 'mums'], [71.05, 'mycket'], [73.4, 'ata', 2.3], ...(EN ? [[SK0, 'dans'], [E.DANSN, 'dansN']] : [[77.5, 'ataN', 1.6], [81.0, 'ata', 1.6], [84, 'dans'], [87.3, 'dansN', 1.8]]), [SK1, 'hel3'],   // engelska: kortare mellanspel, klipp på slaget till närbilden i dansen
+   ...refr(4, 'hel3'), [109.4, 'hoppa'], [114.5, 'dans'], [119.4, 'slut', 2.2]]) if (d) KAM.glid(t + FORE, d, n); else KAM.vy(t + FORE, n);   // d: kameran glider dit i stället för att klippa
 KAM.irisVid(SLUT + FORE, RINGEN, 400, { iris: [0, 1.1, 1.45, 2.2], len: true });   // kritringen sluter sig runt den vinkande kaninen och hästen när sången tonat ut (som 081)
 for (const v of KAM.VYER) { const i = SKARV.findIndex(a => Math.abs(v.t - a - FORE) < 1e-6); if (i >= 0) Object.assign(v, { in: 'iris', len: true, mitt: [[700, 600], [820, 520]][i] }); }   // kritringen in i dansen och ut ur den, i stället för hårda klipp där alla byter plats
 const PLANEN = KAM.plan(DURATION), PLAN = { ...PLANEN, rita: (t, b) => { VARV = 0; return PLANEN.rita(t, () => { VARV++; return b(); }); } };
-starta({ RAD: [{ id: 'sang', s: 0, d: DURATION }], ROST: [], DURATION }, PLAN, bildruta, { rost: '', vol: () => 1, matta: ['fagelkvitter/fagelkvitter-1-stark', 0.05], RIT: [], extra: [{ t: FORE, fil: 'avsnitt/082-traktorn-kor-i-boken/sang.m4a', vol: 2.5 },
+const LJUD = [{ t: FORE, fil: 'avsnitt/082-traktorn-kor-i-boken/sang.m4a', vol: 2.5 },
   // introt (Sanna 2026-12-14: "we need some music", "some sound effect and music fade in"): mellanspelet ur samma sång tonar in under fåglarna och går över i sången, som är orörd
   { t: 0.3, fil: 'avsnitt/082-traktorn-kor-i-boken/intro-musik.m4a', vol: 2.5 }, { t: 0, fil: 'assets/ljud/effekter/fagelkvitter/fagelkvitter-1-stark.m4a', vol: 0.6, langd: 6.5, fadeIn: 0.3, fade: 3 },
-  ...[['fladder/fladder-1', -5.9, 0.5], ['swoosh/swoosh-1', KORNER - 0.1, 0.45], ['tindra/tindra-1', -4.42, 0.25], ...TITEL.lista.map(({ i }) => ['pop/pop-1', TITT(i) + 0.12, i < 8 ? 0.22 : 0.34])].map(([f, t, vol]) => ({ t: t + FORE, fil: `assets/ljud/effekter/${f}.m4a`, vol })),
+  ...[['fladder/fladder-1', -5.9, 0.5], ['swoosh/swoosh-1', KORNER - 0.1, 0.45], ['tindra/tindra-1', -4.42, 0.25], ...TITEL.lista.map(({ i }) => ['pop/pop-1', TITT(i) + 0.12, i < ORD1 ? 0.22 : 0.34])].map(([f, t, vol]) => ({ t: t + FORE, fil: `assets/ljud/effekter/${f}.m4a`, vol })),
   // svaga effekter under sången, inget motorljud (kören sjunger "brum")
-  ...[['hopp-mjuk/hopp-mjuk-1', 12.0, 0.3], ['plask/plask-1', ORD.plask, 0.5], ['plask/plask-3', ORD.plask + 0.9, 0.35], ['gnagg-gullig/gnagg-gullig-1c', 64.9, 0.35], ['hopp-mjuk/hopp-mjuk-2', 65.45, 0.3], ['knaper-morot/knaper-morot-1', ORD.mums[0] + 0.1, 0.4], ['knaper-morot/knaper-morot-2', ORD.mums[1] + 0.1, 0.4], ...TAG.map((a, i) => [`knaper-morot/knaper-morot-${i % 3 + 1}`, a + 0.6, 0.35]), ['hopp-mjuk/hopp-mjuk-1', 73.8, 0.2], ['hopp-mjuk/hopp-mjuk-3', 112.1, 0.3], ['jippi/jippi-4', 113.2, 0.35], ['gnagg-gullig/gnagg-gullig-1c', 115.4, 0.3]].map(([f, t, vol]) => ({ t: t + FORE, fil: `assets/ljud/effekter/${f}.m4a`, vol }))] });
+  ...[['hopp-mjuk/hopp-mjuk-1', 12.0, 0.3], ['plask/plask-1', ORD.plask, 0.5], ['plask/plask-3', ORD.plask + 0.9, 0.35], ['gnagg-gullig/gnagg-gullig-1c', 64.9, 0.35], ['hopp-mjuk/hopp-mjuk-2', 65.45, 0.3], ['knaper-morot/knaper-morot-1', ORD.mums[0] + 0.1, 0.4], ['knaper-morot/knaper-morot-2', ORD.mums[1] + 0.1, 0.4], ...TAG.map((a, i) => [`knaper-morot/knaper-morot-${i % 3 + 1}`, a + 0.6, 0.35]), ['hopp-mjuk/hopp-mjuk-1', 73.8, 0.2], ['hopp-mjuk/hopp-mjuk-3', HOPP3[0], 0.3], ['jippi/jippi-4', JUBEL[0] - 0.08, 0.35], ['gnagg-gullig/gnagg-gullig-1c', 115.4, 0.3]].map(([f, t, vol]) => ({ t: t + FORE, fil: `assets/ljud/effekter/${f}.m4a`, vol }))];
+// engelska: samma bild och ljud, flyttade till den engelska sångens tid; det som hoppas över får inget ljud
+const tillEn = c => { const t = c.t <= 0 ? c.t : enTid(c.t); return t == null ? null : { ...c, t }; }, DUR_EN = enTid(DURATION);
+const PLAN_EN = { ...PLAN, ljud: PLAN.ljud.map(tillEn).filter(Boolean), rita: (t, b) => PLAN.rita(svTid(t), b) };
+const LJUD_EN = [{ t: 0, fil: 'avsnitt/082-traktorn-kor-i-boken/en/sang.m4a', vol: 2.5 }, ...LJUD.filter(c => !/sang\.m4a|intro-musik/.test(c.fil)).map(tillEn).filter(Boolean)];
+starta({ RAD: [{ id: 'sang', s: 0, d: EN ? DUR_EN : DURATION }], ROST: [], DURATION: EN ? DUR_EN : DURATION }, EN ? PLAN_EN : PLAN, EN ? t => bildruta(svTid(t)) : bildruta, { rost: '', vol: () => 1, matta: ['fagelkvitter/fagelkvitter-1-stark', 0.05], RIT: [], extra: EN ? LJUD_EN : LJUD });

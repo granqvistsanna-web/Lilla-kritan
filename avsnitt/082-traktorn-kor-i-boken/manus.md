@@ -16,7 +16,9 @@ Andra musikvideon i **Kritans bok**, efter receptet [`format/kritans-musik.md`](
 | Feedbackrunda 3 | Sanna 2026-12-14: *"polish intro we need some music"*, *"some sound effect and music fade in"* → introt har musik ur sångens eget mellanspel (`intro-musik.m4a`, de fyra takterna före refräng 3, tonar in och går på slaget över i sången, som är orörd), fåglar, vingfladder, popp på bokstäverna och ett svisch när kameran åker ner. Titeln kommer på slagen. *"soften shadows"* → ljusare och större kontaktskuggor, träd och staket tar inte emot traktorns skugga. *"polish horse legs"* och två galoppförlagor → benen ritas i kod med böjda knän, kontur och hovar som står still på vägen, och hästen galopperar (`benen()` och `travet()` i `landet.js`). **Väntar på Sanna** |
 | Miniatyr | ✅ Sanna 2026-12-13: `thumbnail/miniatyr-strimma.png` (hjälten: `thumbnail/hjalte.mjs`; byt `tid` när slutfilmens längd är klar). Engelsk: `thumbnail/miniatyr-strimma-en.png` ("Tractor Song"), ✅ Sanna 2026-12-13. Not som klistermärke tillagd på båda 2026-12-14 (*"A, note sticker"*) |
 | YouTube-text | ✅ Sanna 2026-12-13: [`youtube.md`](youtube.md) (kapitlen stäms av mot slutfilmen) |
-| 3 · Slutrendering | inte gjord |
+| ✅ Godkänd | Sanna 2026-12-15 (*"swedish is approved"*) |
+| Engelska (Tractor Song) | Sannas engelska tagning `en/sang.m4a` (1:33). Bilden räknas om med `storyboard/takt-en.mjs`, `--en`, se [`en/sang.md`](en/sang.md). Förhandsvisning 2026-12-15, **väntar på Sanna** |
+| 3 · Slutrendering | ✅ 2026-12-16 i molnet, `film/avsnitt-082.mp4` (satt-ihop-musik.sh), privat på YouTube |
 
 ## Kort
 
