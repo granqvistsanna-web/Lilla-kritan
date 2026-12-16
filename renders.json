@@ -1,5 +1,5 @@
 {
- "at": 1797438660,
+ "at": 1797438662,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken --de",
@@ -126,6 +126,12 @@
    "vad": "sätter ihop",
    "koad": 1797438564,
    "start": 1797438564
+  },
+  {
+   "text": "avsnitt/049-kaninen-gar-till-tandlakaren/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797438660,
+   "start": 1797438660
   }
  ]
 }
