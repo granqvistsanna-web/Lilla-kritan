@@ -1,5 +1,5 @@
 {
- "at": 1797447089,
+ "at": 1797447091,
  "jobb": [
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797438786,
    "start": 1797438786,
    "slut": 1797439986,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797439098,
-   "start": 1797439098,
-   "slut": 1797439272,
    "kod": 0
   },
   {
@@ -146,7 +138,9 @@
    "text": "radio.mjs",
    "vad": "render",
    "koad": 1797446997,
-   "start": 1797447087
+   "start": 1797447087,
+   "slut": 1797447090,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-intro --de",
@@ -157,6 +151,17 @@
    "text": "produktion/youtube/bilderbok-intro --de",
    "vad": "sätter ihop",
    "koad": 1797447053
+  },
+  {
+   "text": "produktion/youtube/bilderbok-intro --en",
+   "vad": "sätter ihop",
+   "koad": 1797447090
+  },
+  {
+   "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
+   "vad": "förhandsvisning",
+   "koad": 1797447090,
+   "start": 1797447090
   }
  ]
 }
