@@ -1,5 +1,5 @@
 {
- "at": 1797459613,
+ "at": 1797459646,
  "jobb": [
   {
    "text": "produktion/youtube/mix/bauernhof-mix-de/satt-ihop.sh",
@@ -7,14 +7,6 @@
    "koad": 1797456486,
    "start": 1797456486,
    "slut": 1797456747,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/089-baten-guppar/scener/havet",
-   "vad": "render",
-   "koad": 1797456527,
-   "start": 1797456527,
-   "slut": 1797456541,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/bilderbok-intro --de",
    "vad": "sätter ihop",
    "koad": 1797459521,
-   "start": 1797459521
+   "start": 1797459521,
+   "slut": 1797459646,
+   "kod": 0
   }
  ]
 }
