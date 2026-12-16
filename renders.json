@@ -1,5 +1,5 @@
 {
- "at": 1797459186,
+ "at": 1797459252,
  "jobb": [
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
@@ -7,14 +7,6 @@
    "koad": 1797455364,
    "start": 1797455364,
    "slut": 1797456094,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/pussel/pussel-prov.py --de",
-   "vad": "render",
-   "koad": 1797455688,
-   "start": 1797455688,
-   "slut": 1797455923,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/bilderbok-intro --de",
    "vad": "sätter ihop",
    "koad": 1797459184,
-   "start": 1797459184
+   "start": 1797459184,
+   "slut": 1797459252,
+   "kod": 0
   }
  ]
 }
