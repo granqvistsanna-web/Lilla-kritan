@@ -17,7 +17,7 @@ Tredje filmen i **Kritans musik**, efter receptet [`format/kritans-musik.md`](..
 | 2 · Förhandsvisning 5 | Sannas feedback 2026-12-14: 0:38 *"make house larger"* (trästationen 0,62 → 0,84 hög, lammet kikar fram längre ut), 1:09 *"closer view on tupp"* (klipp till närbild `tuppN` på *upp*, sedan glider kameran ut till musen som vinkar), 1:34 *"another house with different look here"* (gult hus med rött tak och klocktorn vid hemstationen, [`stationshus`](../../rekvisita/stationshus.md)) |
 | 2 · Förhandsvisning 6 | ✅ Sanna 2026-12-14 (*"083 looks good"*) |
 | Miniatyr | ⏳ **väntar på Sanna**: `thumbnail/miniatyr-strimma.png` (hjälten: `thumbnail/hjalte.mjs`, musen i loket och lammet i vagnen; stationstakets gula, eftersom 012 har blå strimma och samma tåg). Omgjord 2026-12-14 med trästationen bakom tåget och den klarblå himlen (Sanna: *"redo the 083 thumbnail with the new station"*). Sanna vill att det ska synas bättre att det är en sång: noten som klistermärke vald (*"A, note sticker"*, skisserna i `thumbnail/skiss/sang-markering.png`), `sang: 1` i `verktyg/miniatyr.html`. Byt `tid` när slutfilmens längd är klar |
-| 3 · Slutrendering | 2026-12-14 i molnet (`scener/spar/spar.mp4`) |
+| 3 · Slutrendering | ✅ 2026-12-16 i molnet (efter blomändringen 15/12), `film/avsnitt-083.mp4` (satt-ihop-musik.sh), privat på YouTube. `film/slutrender-083.mp4` (14/12) är gammal |
 
 ## Kort
 

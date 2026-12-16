@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 082 Traktorn kör
 
-Kanal: **lilla kritan**. Fil: slutfilmen finns inte än (förhandsvisningen står i renderingskön 2026-12-13). Miniatyr: `thumbnail/miniatyr-strimma.png` (godkänd 2026-12-13). Inte uppladdad än. Ställ in **Ja, det är gjort för barn**.
+Kanal: **lilla kritan**. Fil: `film/avsnitt-082.mp4` (slutrenderad 16 dec 2026, `satt-ihop-musik.sh`). Miniatyr: `thumbnail/miniatyr-strimma.png` (godkänd 2026-12-13). Uppladdad som privat 16 dec 2026: https://youtu.be/yOiRTo81umQ (titel, beskrivning, taggar, spellistor, gjord för barn, miniatyr). Inget datum än.
 
 **Godkänd av Sanna 2026-12-13.** En musikvideo med Sannas egen sång, utan berättare.
 

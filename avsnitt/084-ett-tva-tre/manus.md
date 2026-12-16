@@ -12,7 +12,7 @@ Fjärde filmen i **Kritans musik**, efter receptet [`format/kritans-musik.md`](.
 | 2 · Förhandsvisning | ✅ kommenterad av Sanna 2026-12-14: `film/forhandsvisning-084.mp4`, 2:13, 960 × 540 i 30 bilder/s, på feedbacksidan som 084. Efter *"more hen house vibe"*, *"just one window bigger"*, *"more hay"*: ett enda stort fönster med hönsnät, vall av hö längs väggen, två höhögar, balar, hö som hänger ur värpredena och mer lös halm på golvet |
 | 2b · Förhandsvisning 2 | ⏳ **väntar på Sanna** (2026-12-14), efter åtta kommentarer: Fia mindre med svarta ögon och tunn kant, grodan större (0,42 i stället för 0,34), hö ur Flow ([`ho-honshus`](../../rekvisita/ho-honshus.md)), hönan flaxar med båda vingarna och rör sig i refrängen, Fia sätter sig på grodans huvud i vers 2, tre hönor sover i värpredena, och rad 3 i varje refräng räknar något annat i hönshuset |
 | 2c · Förhandsvisning 3 | ⏳ **väntar på Sanna** (2026-12-15), efter två kommentarer: 0:14 *"more expressions and happy jump"*: grodan gör ett jätteglatt skutt med armarna upp på slaget före *Tyst på tå*, fnissar mot oss på första *tyst på tå*, nyfiken mot boet på andra och förväntansfull på *fram till boet*. 1:02 *"white outlines of hay so they are more visible"*: tjock vit kant (3 % av höjden) runt balarna, höhögarna och vallen. Sedan *"make the 3 tools in Flow"*: tre redskap ur Flow ([`redskap-honshus`](../../rekvisita/redskap-honshus.md)), kratta, spade och högaffel, lutar mot väggen och räknas i stället för balarna (balstapeln är borta) |
-| 3 · Slutrendering | – |
+| 3 · Slutrendering | ✅ 2026-12-16 i molnet, `film/avsnitt-084.mp4` (satt-ihop-musik.sh), privat på YouTube |
 
 ## Kort
 
