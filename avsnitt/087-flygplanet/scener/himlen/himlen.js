@@ -52,7 +52,7 @@ const TR = [T1, T2, T3, EK], skog = (L, h = 0.62) => L.map(([X, Z, q = 1], i) =>
 // få saker och mycket tomt gräs (Sanna 2026-12-15: "i worry the images are too cluttered … a bit more one color or simple")
 const LISTA = [
   // ängen hemma
-  [LADA, 0.95, 2.5, -2.3], [KO, 0.4, -0.1, -1.5, { gunga: 0.02 }], ...skog([[-2.6, -2.0, 1.25], [-4.4, -2.6, 1.25], [4.5, -2.6, 1.2]]), [B4, 0.13, -1.6, 0.85], [B4, 0.13, 1.5, 0.9], [B4, 0.13, 3.9, 0.85], [B4, 0.13, -4.0, 0.9],
+  [LADA, 0.95, 2.5, -2.3], [KO, 0.4, -0.1, -1.5, { gunga: 0.02, till: 101.2 }], ...skog([[-2.6, -2.0, 1.25], [-4.4, -2.6, 1.25], [4.5, -2.6, 1.2]]), [B4, 0.13, -1.6, 0.85], [B4, 0.13, 1.5, 0.9], [B4, 0.13, 3.9, 0.85], [B4, 0.13, -4.0, 0.9],
   // byn: kyrkan och fyra hus
   [KYRKA, 0.98, 9.0, -2.2], [H1, 0.52, 6.6, -1.7], [H2, 0.52, 7.7, -2.2], [H5, 0.52, 10.4, -1.8], [H1, 0.5, 11.9, -2.1], ...skog([[5.6, -2.5], [9.8, -2.9, 1.1], [13.0, -2.4]]),
   // åkrarna
@@ -72,8 +72,14 @@ const RANDIG = (() => { const i = BALLONG.image, W = i.width, H = i.height, c = 
     for (let x = a; x <= b; x++) { const j = (y * W + x) * 4; if (!gul(j)) continue; const th = Math.asin(Math.max(-1, Math.min(1, (x - cx) / hw))); if (Math.floor((th + Math.PI / 2) / (Math.PI / 7)) % 2) { D[j] *= 0.98; D[j + 1] *= 0.64; D[j + 2] *= 0.72; } } }
   q.putImageData(d, 0, 0); return tex(c); })();
 const BALL = [[31.2, 0.75, -2.9, 1.0], [55.4, 0.8, -2.8, 1.0], [84.4, 0.7, -3.2, 1.05]].map(([s, y, z, h]) => { const m = svavkort(RANDIG, h); m.name = 'ballongen'; return { m, s, y: PY + y, z }; });
-// solen ovanför molnen: samma sol som i bondgårdsböckerna (sol-bok.png, utan ansikte som 075; Sanna 1:01), går upp bakom molnhavet på "ut igen" och växer lite på "ler"
-const SOL = new THREE.Group(); scen.add(SOL); SOL.name = 'solen'; { const m = svavkort(SOLB, 2.55); SOL.add(m); }
+// solen ovanför molnen: samma sol som i bondgårdsböckerna (sol-bok.png, Sanna 1:01), går upp bakom molnhavet på "ut igen" och växer lite på "ler".
+// Ansiktet som 062 (Sanna 2026-12-16 1:02: "face on sun"): ritat i den gamla solens mått och skalat 1,37 till skivan i (512, 512)
+const SOLF = (() => { const i = SOLB.image, c = duk(i.width, i.height), x = c.getContext('2d'), cx = 433, cy = 434; x.drawImage(i, 0, 0); x.translate(i.width / 2, i.height / 2); x.scale(1.37, 1.37); x.translate(-cx, -cy);
+  x.fillStyle = 'rgba(244,120,110,0.45)'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * 128, cy + 50, 42, 28, 0, 0, 7); x.fill(); }
+  x.fillStyle = '#3A2414'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * 78, cy - 30, 24, 32, 0, 0, 7); x.fill(); }
+  x.fillStyle = '#FFF'; for (const s of [-1, 1]) { x.beginPath(); x.arc(cx + s * 78 + 8, cy - 42, 9, 0, 7); x.fill(); }
+  x.strokeStyle = '#3A2414'; x.lineWidth = 16; x.lineCap = 'round'; x.beginPath(); x.arc(cx, cy + 22, 62, 0.22 * Math.PI, 0.78 * Math.PI); x.stroke(); return tex(c); })();
+const SOL = new THREE.Group(); scen.add(SOL); SOL.name = 'solen'; { const m = svavkort(SOLF, 2.55); SOL.add(m); }
 const BAGE = [ORD.refr3.hopp].map(s => ({ G: regnbage(scen), s }));   // planet flyger genom den på "hopp"
 const BANK = molnbank(scen);
 
@@ -176,6 +182,7 @@ const FAGEL = await (async () => { const D = RQ + 'fagel-gul/delar/', [kb, vb] =
   return { G, B, VINGE, BAK, OGA: yta(tex(e), 717, 370, 0.004) }; })();
 const blinka = s => { const t = (s + 0.7) % 2.7; return t < 0.14 ? Math.max(0.08, Math.abs(1 - t / 0.07)) : 1; };
 const runt = (s, t0, T, rx = 0.95, rz = 0.75) => { const a = 2 * Math.PI * (s - t0) / T; return v3(rx * Math.cos(a) - 0.05, PY + 0.2 - 0.46 * Math.sin(a) + 0.05 * Math.sin(2.3 * s), rz * Math.sin(a)); };   // fram under planet, bak över hunden
+const lugnt = s => v3(-0.62 + 0.07 * Math.sin(0.45 * s), PY + 0.4 + 0.035 * Math.sin(0.8 * s), 0.14 + 0.05 * Math.sin(0.35 * s));   // refräng 2 och 3: glider lugnt bredvid (Sanna 2026-12-16 0:45, 1:21: "less flying around with bird, more calm")
 const bredvid = s => v3(-0.52 + 0.1 * Math.sin(0.9 * s), PY + 0.54 + 0.07 * Math.sin(1.7 * s), 0.12 + 0.12 * Math.sin(0.7 * s));
 const STJARTF = v3(pxX(300), pxY(440) + 0.105, -TJOCK / 2 + 0.02), FSITS = v3(pxX(1270), pxY(798) + 0.11, -TJOCK / 2), skuttar = s => 0.02 * Math.abs(Math.sin(Math.PI * slag(s)));   // lugnare (Sanna 2026-12-16: "a bit calmer motion")
 const paStjarten = s => iPlan(s, STJARTF).add(v3(-0.2 * bump(9.25, 10.8, s, 0.55), skuttar(s) + 0.3 * bump(9.25, 10.8, s, 0.55), 0));   // flyger upp när hunden skuttar förbi
@@ -185,20 +192,20 @@ const FVAG = [[0, 0, s => { const u = k01((s - 0.7) / 3.4); return v3(lerp(-1.5,
   [31.3, 0, s => { const u = mjuk(k01((s - 31.3) / 1.75)); return v3(lerp(3.3, 0.1, u), HJM.y + 0.15 + 0.75 * (1 - u) ** 2 + 0.03 * Math.sin(3 * s), lerp(-3.6, -5.2, u)); }],   // flyger in från höger genom hjärtat (Sanna 0:33: "better appear transition for bird")
   [33.05, 0, s => { const u = k01((s - 33.05) / 1.5); return v3(lerp(0.1, -0.02, u) + 0.14 * Math.sin(5 * u) * (1 - u), lerp(HJM.y + 0.15, PY + 0.95, mjuk(u)) + 0.03 * Math.sin(3 * s), lerp(-5.2, 1.3, u ** 0.8)); }],
   [35.1, 1.45, bredvid], [38.1, 0.4, s => v3(-0.42 + 0.14 * Math.sin(2.6 * s), PY + 0.62 + 0.15 * Math.sin(2 * Math.PI * (s - 38.1) / 0.86), 0.25)], [40.0, 0.9, s => v3(0.62 + 0.12 * Math.sin(1.3 * s), PY + 0.5 + 0.07 * Math.sin(2.1 * s), 0.18)],
-  [42.9, 1.2, s => runt(s, 42.9, 4.8)], [54.7, 1.3, s => v3(0.34 * Math.sin(2.1 * (s - 56.6)), PY + 0.2 + 0.1 * Math.sin(3.1 * s), 1.32)], [58.6, 0.6, s => bredvid(s).add(v3(-0.1, 0.1, 0))],
+  [42.9, 1.6, lugnt], [54.7, 1.3, s => v3(0.34 * Math.sin(2.1 * (s - 56.6)), PY + 0.2 + 0.1 * Math.sin(3.1 * s), 1.32)], [58.6, 0.6, s => bredvid(s).add(v3(-0.1, 0.1, 0))],
   [61.2, 1.4, s => runt(s, 59.7, 4.4)], [65.3, 0.8, s => v3(-1.8, PY + 1.0 + 0.12 * Math.sin(2 * s), 0.3)], [68.5, 0.8, s => iPlan(s, FSITS).add(v3(0, 0.4 * skuttar(s), 0)), 1], [FANGST - 0.75, 0.7, s => v3(-0.5, PY + 0.85 + 0.06 * Math.sin(3 * s), 0.25)],
-  [76.5, 1.2, s => runt(s, 74.7, 4.8)], [88.2, 1.4, bredvid], [93.0, 0.5, s => v3(0.5 + 0.05 * Math.sin(3 * s), PY + 0.5 + 0.05 * Math.sin(5 * s), 0.16)], [95.5, 0.9, s => runt(s, 95.5, 3.1, 0.95, 0.6)], [100.6, 1.0, paStjarten, 1]];
+  [76.5, 1.6, lugnt], [88.2, 1.4, bredvid], [93.0, 0.5, s => v3(0.5 + 0.05 * Math.sin(3 * s), PY + 0.5 + 0.05 * Math.sin(5 * s), 0.16)], [95.5, 0.9, s => runt(s, 95.5, 3.1, 0.95, 0.6)], [100.6, 1.0, paStjarten, 1]];
 const fplats = s => { const i = Math.max(0, FVAG.findLastIndex(a => a[0] <= s)), [t, d, f] = FVAG[i], k = d ? mjuk((s - t) / d) : 1; return k < 1 ? FVAG[i - 1][2](s).lerp(f(s), k) : f(s); };
 // fågeln vänder sig åt det håll den flyger: speglas lugnt på 0,45 s, aldrig vriden i 3D (Sanna 1:42: "bird can turn sometimes?").
 // Vändningarna räknas en gång ur banan (med marginal så att den inte vänder fram och tillbaka), sitter den på planet tittar den framåt,
-// står den nästan still tittar den åt planets håll igen, och i dansen på stjärten vänder den sig på slaget och tittar på hunden
-let VAND; const VDANS = [102.4, 104.8, 107.2, 109.0].map(narmast);
+// står den nästan still tittar den åt planets håll igen. I dansen på stjärten vänder den sig inte (Sanna 2026-12-16 1:46: "less turning")
+let VAND;
 const vander = s => { VAND ??= (() => { const L = []; let d = 1; for (let t = 0; t < SANG; t += 0.1) { const i = Math.max(0, FVAG.findLastIndex(a => a[0] <= t)), sitter = FVAG[i][3], vx = (fplats(t + 0.6).x - fplats(t - 0.6).x) / 1.2;
-    const n = sitter ? (t > 101.4 ? VDANS.filter(a => a <= t).length % 2 ? -1 : 1 : 1) : t - (L.at(-1)?.[0] ?? -9) < 1.8 ? d : vx < -0.45 ? -1 : vx > -0.15 ? 1 : d; if (n !== d) { L.push([t - 0.22, n]); d = n; } } return L; })();
+    const n = sitter ? 1 : t - (L.at(-1)?.[0] ?? -9) < 1.8 ? d : vx < -0.45 ? -1 : vx > -0.15 ? 1 : d; if (n !== d) { L.push([t - 0.22, n]); d = n; } } return L; })();
   let f = 1; for (const [t, d] of VAND) f = lerp(f, d, mjuk((s - t) / 0.45)); return Math.abs(f) < 0.04 ? 0.04 * Math.sign(f || 1) : f; };
 function fageln(s) {
   const p = fplats(s), q = fplats(s + 0.06), i = Math.max(0, FVAG.findLastIndex(a => a[0] <= s)), [t, d, , sitter] = FVAG[i], sitt = sitter ? mjuk((s - t - d * 0.75) / (0.3 + d * 0.25)) : 0, vy = (q.y - p.y) / 0.06, vx = (q.x - p.x) / 0.06;
-  const fl = Math.sin(2 * Math.PI * 2.6 * s), v = lerp(0.62 + 0.42 * fl, 0.42 + 0.3 * Math.abs(Math.sin(Math.PI * slag(s))) * (DANS.some(([a, b]) => s > a && s < b) ? 1 : 0.2), sitt), syns = s < 16.4 && s > 0.7 || s > 31.3;
+  const LUGN = [[42.6, 52.6], [76.2, 88.4]], fl = Math.sin(2 * Math.PI * 2.6 * s) * (1 - 0.45 * iN(LUGN, s, 0.6)), v = lerp(0.62 + 0.42 * fl, 0.42 + 0.3 * Math.abs(Math.sin(Math.PI * slag(s))) * (DANS.some(([a, b]) => s > a && s < b) ? 1 : 0.2), sitt), syns = s < 16.4 && s > 0.7 || s > 31.3;
   FAGEL.G.visible = syns; if (!syns) return; FAGEL.G.position.copy(p).add(v3(0, -0.018 * fl * (1 - sitt), 0));
   const mot = Math.atan2(cam.position.x - p.x, cam.position.z - p.z); const paPlan = s > 68.9 && s < FANGST - 0.7; FAGEL.G.rotation.set(0, 0.75 * Math.max(-1, Math.min(1, mot)) * (paPlan ? 0 : 1), Math.max(-0.42, Math.min(0.42, 0.45 * vy)) * (1 - sitt) + 0.07 * gunga(s, 2) * sitt + 0.16 * Math.sin(2.2 * s) * bump(34.3, 35.3, s, 0.3));
   if (paPlan) FAGEL.G.quaternion.premultiply(LAGE(s).q);   // planet är redan vänt mot kameran
@@ -238,7 +245,7 @@ function spela(s) {
 // ---- kameran: SK = [tid, glidning dit (0 = klipp), s → [mål, varv°, höjd°, avstånd], oskärpa]. Kameran rör sig alltid lite, och följer den som bilden handlar om ----
 const mal = (x, y, z = 0) => v3(x, PY + y, z), HM = s => { const h = hunden(s); return h.p.clone().add(v3(0, MITT, 0).applyQuaternion(h.q)); }, PM = s => LAGE(s).p, FM = s => fplats(s);
 const u = (s, a, b) => k01((s - a) / (b - a)), g01 = (s, a, b) => mjuk(u(s, a, b)), FOR = s => iPlan(s, v3(SITS.x, 0.17, -TJOCK / 2));
-const refr = (i, A, B, C, D, E) => [[rad(i, 0) - 0.25, 0, A], [rad(i, 1) - 0.25, 0, B], [rad(i, 2) - 0.25, 0, C, 0.004], [rad(i, 3) - 0.25, 0, D], [ORD['refr' + (i + 1)].hopp - 0.25, 0.9, E]];
+const refr = (i, A, B, C, D, E, g0 = 0) => [[rad(i, 0) - 0.25, g0, A], [rad(i, 1) - 0.25, 0, B], [rad(i, 2) - 0.25, 0, C, 0.004], [rad(i, 3) - 0.25, 0, D], [ORD['refr' + (i + 1)].hopp - 0.25, 0.9, E]];
 const SK = [
   [0, 0, s => [v3(0, TY + 0.05, 0), 0, -1.5, lerp(1.62, 1.45, u(s, 0, 4))]],
   [3.65, 1.0, s => [FM(s).add(v3(0.12, -0.04, 0)), lerp(-6, -14, u(s, 4, 6)), 3, 1.35]],   // kameran följer fågeln ner till planet
@@ -254,7 +261,7 @@ const SK = [
     s => [mal(0, -0.3), lerp(14, -8, u(s, 21, 23.4)), 30, lerp(3.3, 3.0, u(s, 21, 23.4))],
     s => [FOR(s), lerp(-20, 14, u(s, 23.4, 25.8)), 7, 1.3],
     s => [mal(0.05, 0.02), lerp(28, 20, u(s, 25.8, 28)), 6, lerp(2.0, 1.75, u(s, 25.8, 28))],
-    s => [mal(0.0, 0.05), 8, 12, 2.6]),
+    s => [mal(0.0, 0.05), 8, 12, 2.6], 1.4),   // glider ut i stället för klipp (Sanna 2026-12-16 0:18: "a bit odd cut, make smoother")
   [HJ[0], 0, s => [v3(0, HJM.y - 0.22 + 0.06 * Math.sin(s), HJM.z), lerp(-5, 5, u(s, 29, 33)), -2, lerp(5.7, 5.3, u(s, 29, 33))]],
   [33.05, 0, s => [v3(0, PY + 0.98, 0), lerp(4, -3, u(s, 33, 35)), -6, lerp(2.75, 2.5, u(s, 33, 35))]],
   [35.0, 1.2, s => [mal(-0.12, 0.3), lerp(-12, 6, u(s, 35, 38)), 7, lerp(1.95, 1.7, u(s, 35, 38))]],
@@ -288,7 +295,7 @@ const SK = [
   [95.4, 1.0, s => [mal(0, 0.12), lerp(-24, 12, u(s, 95.4, 101)), 8, lerp(2.5, 2.2, u(s, 95.4, 101))]],
   [101.2, 0, s => [FOR(s), lerp(-16, 12, u(s, 101.2, 103.8)), 6, lerp(1.25, 1.12, u(s, 101.2, 103.8))], 0.004],
   [103.6, 1.0, s => [iPlan(s, STJARTF).lerp(mal(-0.1, 0.2), 0.35), lerp(-26, -12, u(s, 103.6, 106)), 5, 1.2], 0.004],   // fågeln dansar på stjärten
-  [106.0, 1.2, s => [mal(0, 0.1), lerp(18, 4, u(s, 106, 111)), 8, lerp(2.6, 2.2, u(s, 106, 111))]],
+  [106.0, 1.6, s => [mal(0, 0.1), lerp(-10, -2, u(s, 106, 111)), 8, lerp(2.6, 2.2, u(s, 106, 111))]],
 ];
 const vyn = (i, s) => { const [m, a, e, d] = SK[i][2](s); return [m.x, m.y, m.z, a, e, Math.log(d), SK[i][3] ?? 0.0018]; };
 function kamLage(s) {
@@ -317,7 +324,7 @@ async function bildruta(t) {
   const FOK = kameran(s); HIMMEL.visible = !ovan; HIMMEL2.visible = ovan; HIMMEL.position.copy(cam.position); HIMMEL2.position.copy(cam.position);
   JORD.visible = !ovan; HAV.visible = ovan; JORD.position.y = PY - alt - R; JORD.rotation.z = o / R; HAV.position.y = hav(s) - R; HAV.rotation.z = o / R; JORD.updateMatrixWorld(true);
   RITA_SAKER(cam, s, slag(s), !ovan);
-  SVAV.forEach(m => { m.o.visible = !ovan && s > 20 && s < 57 && !(s > 29 && s < 40) && !(m.z > 0 && (s < 34 || cam.position.distanceTo(PLAN.position) < 2.4)); const x = m.x - o * m.k; m.o.position.set(((x % 13) + 19.5) % 13 - 6.5, m.y + 0.03 * Math.sin(0.6 * s + m.x), m.z); });
+  SVAV.forEach(m => { m.o.visible = !ovan && s > 20 && s < 57 && !(s > 29 && s < 43) && !(m.z > 0 && (s < 34 || cam.position.distanceTo(PLAN.position) < 2.4)); const x = m.x - o * m.k; m.o.position.set(((x % 13) + 19.5) % 13 - 6.5, m.y + 0.03 * Math.sin(0.6 * s + m.x), m.z); });
   BALL.forEach(b => { const x = (b.s - s) * 0.62; b.m.visible = (OVAN(b.s) === ovan) && Math.abs(x) < 4.6 && !(s > 29 && (s < 35.2 || b.s < 35)); b.m.position.set(x, b.y + 0.07 * Math.sin(0.8 * s + b.s), b.z); b.m.rotation.z = 0.05 * gunga(s, 4, b.s); });
   SOL.visible = ovan && s > 59 && s < 66.2; if (SOL.visible) { SOL.position.set(2.3, PY + lerp(-1.6, 0.98, mjuk((s - 59.9) / 1.9) * (1 - mjuk((s - 64.0) / 1.6))) + 0.04 * gunga(s, 4), -5.6); SOL.rotation.z = 0.05 * gunga(s, 4); SOL.scale.setScalar(1 + 0.1 * bump(ORD.ler - 0.15, ORD.ler + 0.9, s, 0.25) + 0.015 * gunga(s)); }
   BAGE.forEach(b => { const x = (b.s - s) * 1.15; b.G.visible = ovan && s > 75.9 && x < 6 && x > -5; b.G.position.set(x, PY - 0.5, -0.1); b.G.rotation.y = 64 * G2; });
