@@ -18082,5 +18082,12 @@
   "rendered": "2026-12-16 20:54 (tysk förhandsvisning)",
   "file": "avsnitt/024-lammet-klar-pa-sig/film/avsnitt-024-de-snabb.mp4",
   "status": "granska"
+ },
+ "049-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/049-de-1216-2054.mp4",
+  "duration": 321.6,
+  "rendered": "2026-12-16 20:54 (tysk förhandsvisning)",
+  "file": "avsnitt/049-kaninen-gar-till-tandlakaren/film/avsnitt-049-de-snabb.mp4",
+  "status": "granska"
  }
 }
