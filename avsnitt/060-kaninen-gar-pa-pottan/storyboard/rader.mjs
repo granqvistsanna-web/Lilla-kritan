@@ -8,8 +8,11 @@
 // längderna ur ../rost-langder.txt. Mät om om tagningen byts. Pauserna är manusets.
 export const UPPSKATTAD = false;
 // EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
-export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : [
+// DE=1 / ?de: tyska versionen (Mama, 2026-12-16), samma rytm som den engelska (PAUS_EN, SLAG_EN, SVAR 2,2) med egna ordtider (ORD) och rostdata-de.mjs.
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const EN = DE || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const X = DE ? '-de' : EN ? '-en' : '';
+export const ROST = EN ? (await import(`./rostdata${X}.mjs`)).ROST : [
   ['01-kritan-ritar', 1.53, 'Kritan ritar …'],
   ['02-vad-blir-det', 1.75, 'Hm … vad blir det nu?'],
   ['03-oj-en-toarulle', 1.87, 'Oj! En toarulle!'],
@@ -69,7 +72,10 @@ export const L = n => ROST[n - 1][1];
 //   skift24b  rad 24b har fast längd (7,4 s) gjord för "Hej då, kisset!" (1,28 s): så mycket längre repliken är, vinkningen
 //             blir lika mycket längre och resten av raden flyttas lika mycket
 const GAR10_SV = 1.98;
-export const ORD = EN
+// Tyska (Mama, silencedetect −35 dB 2026-12-16): gar10 = "aufs Töpfchen" (som "to the potty"), var29 = "wo", klart33 = "fertig", tvatta37 = "schrubb, schrubb".
+export const ORD = DE
+  ? { gar10: 4.49, var29: 2.60, klart33: 3.10, tvatta37: 2.22, skift4b: 4.49 - GAR10_SV, skift24b: Math.max(0, L(36) - 1.28) }
+  : EN
   ? { gar10: 3.60, var29: 3.0, klart33: 3.5, tvatta37: 2.4, skift4b: 3.60 - GAR10_SV, skift24b: Math.max(0, L(36) - 1.28) }
   : { gar10: GAR10_SV, var29: 2.8, klart33: 4.44, tvatta37: L(37) - 1.3, skift4b: 0, skift24b: 0 };
 // nicken på "klart", spolningen på "Schhh" (SCHHH används inte i scenen; spolljudet ligger fast 0,3 s in i rad 24)

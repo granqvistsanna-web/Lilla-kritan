@@ -8,9 +8,12 @@ export const UPPSKATTAD = false;
 // EN=1 (node) eller ?en (webbläsaren): engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04.
 // Shanny är snabbare än Malin (Sanna 4/12): rösten saktas inte ner; PAUS efter varje replik (räknas in i längden, så att bild, ljud och
 // scenens LN() följer med) och SLAG, ett reaktionsslag i slutet av raden efter frågor och händelser (som 055, minnet malin-taltempo).
-export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+// DE=1 / ?de: tyska versionen (Mama, 2026-12-16), samma rytm som den engelska (PAUS, SLAG) med egna ordtider (ORD) och rostdata-de.mjs.
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const EN = DE || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const X = DE ? '-de' : EN ? '-en' : '';
 const PAUS = 0.6;
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST.map(([n, l, t]) => [n, l ? +(l + PAUS).toFixed(2) : 0, t]) : [
+export const ROST = EN ? (await import(`./rostdata${X}.mjs`)).ROST.map(([n, l, t]) => [n, l ? +(l + PAUS).toFixed(2) : 0, t]) : [
   ['01-kritan-ritar', 1.92, 'Kritan ritar …'],
   ['02-vad-blir-det', 1.97, 'Hm … vad blir det nu?'],
   ['03-en-nalle', 1.83, 'Oj! En nalle!'],
@@ -59,12 +62,13 @@ export const L = n => ROST[n - 1][1];
 // Alla ordtider inne i replikerna (receptändring 3): klick = var lampan klickar i replik 14 ("lampan"/"out"), 21, 23 och 26 ("Klick"/"Click",
 // ordet står först). Engelska 2026-12-04: whisper -ml 1 och energi per 25 ms, klicket på K-et (som Malins: ca 0,08 s före vokalen).
 // Svenska 14 skrivs som förut i rad '6' (L(14) − 0,4), så att flyttalen och rader.json blir byte-lika.
-export const ORD = EN ? { klick: { 14: 1.50, 21: 0.08, 23: 0.13, 26: 0.08 } } : { klick: { 14: L(14) - 0.4, 21: 0.1, 23: 0.05, 26: 0.05 } };
+export const ORD = DE ? { klick: { 14: 1.58, 21: 0.05, 23: 0.05, 26: 0.05 } }   // Mama, silencedetect -35 dB + energi per 25 ms 2026-12-16: "aus" i "Licht aus!", K-et i "Klick"
+  : EN ? { klick: { 14: 1.50, 21: 0.08, 23: 0.13, 26: 0.08 } } : { klick: { 14: L(14) - 0.4, 21: 0.1, 23: 0.05, 26: 0.05 } };
 
 // Rävens röst (grind 4, Sanna 2026-11-25 "Pick the first takes"): rav-gullig-N, N = 1 hej, 2 förtjust, 3 kort fniss, 4 mysig suck,
 // 5 nyfiken, 6 trumpen, 7 pratar, 8 hej då. Långt fniss: rav-fniss-1 och -3. Aldrig samma rävljud två bilder i rad.
-const RAV = (n, o) => [(EN && (n === 1 || n === 8) ? 'rav-gullig-en/rav-gullig-' : 'rav-gullig/rav-gullig-') + n, o];   // engelska: "Hi!"/"Bye-bye!" ur rav-gullig-en
-const FNISS = (n, o) => ['rav-fniss/rav-fniss-' + n, o];
+const RAV = (n, o) => [(EN && (n === 1 || n === 8) ? `rav-gullig${X}/rav-gullig-` : 'rav-gullig/rav-gullig-') + n, o];   // engelska: "Hi!"/"Bye-bye!" ur rav-gullig-en
+const FNISS = (n, o) => ['rav-fniss/rav-fniss-' + (DE && n === 3 ? 4 : n), o];   // tyska: rav-fniss-3 hörs som "hej hej" → -4
 const KLICK = o => ['lampa-klick/lampa-klick-1', o];
 const SVAR = 1.6;       // rävens svar i pausen mellan Malins fråga och reaktion (snabbare: 2,0 → 1,6)
 const R = 0.8;          // reaktionsslaget i närbild (0,6–1 s)

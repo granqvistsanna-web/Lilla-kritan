@@ -8,9 +8,9 @@
 set -e
 cd "$(dirname "$0")/.."
 # --en: engelska versionen (intro-en, badrummet-en, prenumerera-en) → film/avsnitt-060-en.mp4 (som 054, 2026-12-04)
-X=""; [ "$1" = --en ] && X=-en
+X=""; [ "$1" = --en ] && X=-en; [ "$1" = --de ] && X=-de   # --de: tyska (2026-12-16): intro-de-kaninen-kanel, badrummet-de, prenumerera-de
 # engelska introt med kaninen (Little Animal Stories!, 4/12); svenska behåller intro.mp4
-I=intro; [ -n "$X" ] && I=intro-en-kaninen-kanel
+I=intro; [ "$X" = -en ] && I=intro-en-kaninen-kanel; [ "$X" = -de ] && I=intro-de-kaninen-kanel
 UT=film/avsnitt-060$X.mp4
 INTRO=../../produktion/youtube/bilderbok-intro
 PREN=../../produktion/youtube/prenumerera
