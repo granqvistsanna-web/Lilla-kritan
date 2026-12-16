@@ -1,5 +1,5 @@
 {
- "at": 1797449157,
+ "at": 1797449183,
  "jobb": [
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen --de",
@@ -152,6 +152,11 @@
    "text": "produktion/youtube/bilderbok-intro --en",
    "vad": "sätter ihop",
    "koad": 1797449018
+  },
+  {
+   "text": "qa-film.sh",
+   "vad": "sätter ihop",
+   "koad": 1797449183
   }
  ]
 }
