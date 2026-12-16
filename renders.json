@@ -1,14 +1,6 @@
 {
- "at": 1797432772,
+ "at": 1797432780,
  "jobb": [
-  {
-   "text": "avsnitt/087-flygplanet/scener/himlen",
-   "vad": "render",
-   "koad": 1797406520,
-   "start": 1797406520,
-   "slut": 1797406531,
-   "kod": 0
-  },
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken --en",
    "vad": "förhandsvisning",
    "koad": 1797432118,
-   "start": 1797432599
+   "start": 1797432599,
+   "slut": 1797432780,
+   "kod": 1
   },
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/satt-ihop.sh --de",
