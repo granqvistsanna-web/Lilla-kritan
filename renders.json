@@ -1,5 +1,5 @@
 {
- "at": 1797457605,
+ "at": 1797457611,
  "jobb": [
   {
    "text": "avsnitt/082-traktorn-kor-i-boken --en",
@@ -126,6 +126,11 @@
    "start": 1797457603,
    "slut": 1797457603,
    "kod": 1
+  },
+  {
+   "text": "avsnitt/087-flygplanet/scener/himlen",
+   "vad": "förhandsvisning",
+   "koad": 1797457610
   }
  ]
 }
