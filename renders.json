@@ -1,5 +1,5 @@
 {
- "at": 1797447566,
+ "at": 1797447571,
  "jobb": [
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/film/satt-ihop.sh",
@@ -111,7 +111,8 @@
   {
    "text": "produktion/youtube/bilderbok-intro --de",
    "vad": "sätter ihop",
-   "koad": 1797447052
+   "koad": 1797447052,
+   "start": 1797447571
   },
   {
    "text": "produktion/youtube/bilderbok-intro --de",
