@@ -1,5 +1,5 @@
 {
- "at": 1797433230,
+ "at": 1797433236,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken --de",
@@ -126,6 +126,11 @@
    "start": 1797433224,
    "slut": 1797433229,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/087-flygplanet/scener/himlen",
+   "vad": "förhandsvisning",
+   "koad": 1797433235
   }
  ]
 }
