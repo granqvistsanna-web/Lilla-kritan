@@ -17913,8 +17913,9 @@
   "duration": 93.7,
   "rendered": "2026-12-16 22:08 (Round 3: no dance, the horse eats all the carrots through the whole break (four bites on the beat), close-up on the munching, the bunny watches and cheers, then hops into the seat; straight cuts, no crayon rings)",
   "file": "avsnitt/082-traktorn-kor-i-boken/film/forhandsvisning-082-en.mp4",
-  "status": "granska",
-  "name": "082 Tractor Song (English)"
+  "status": "klar",
+  "name": "082 Tractor Song (English)",
+  "approved": 1797457066584
  },
  "081-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/081-en-1216-1618.mp4",
@@ -18114,8 +18115,9 @@
   "duration": 416.0,
   "rendered": "2026-12-16 21:29 (slutrenderad, tysk-ljudkoll gjord)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/avsnitt-075-de.mp4",
-  "status": "granska",
-  "name": "075 Der Leopard füttert die Tiere (tyska)"
+  "status": "klar",
+  "name": "075 Der Leopard füttert die Tiere (tyska)",
+  "approved": 1797457081951
  },
  "076-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/076-de-1216-2129.mp4",
@@ -18130,15 +18132,17 @@
   "duration": 308.9,
   "rendered": "2026-12-16 21:29 (slutrenderad, tysk-ljudkoll gjord)",
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/avsnitt-080-de.mp4",
-  "status": "granska",
-  "name": "080 Der Leopard pflanzt Möhren (tyska)"
+  "status": "klar",
+  "name": "080 Der Leopard pflanzt Möhren (tyska)",
+  "approved": 1797457092968
  },
  "MIX-bauernhof-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-bauernhof-de-1216-2234.mp4",
   "duration": 1665.8,
   "rendered": "2026-12-16 22:36 (27:46: Rate mal och två pussel i varje skarv (ko, fåret och hönan; kycklingen och traktorn, hästen; katten, fågelskrämman och ladan), nya tyska pusselrepliker)",
   "file": "produktion/youtube/mix/bauernhof-mix-de/bauernhof-mix-de.mp4",
-  "status": "granska",
-  "name": "Auf dem Bauernhof (Mix, DE, Kleine Kreide)"
+  "status": "klar",
+  "name": "Auf dem Bauernhof (Mix, DE, Kleine Kreide)",
+  "approved": 1797457039014
  }
 }
