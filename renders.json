@@ -1,14 +1,6 @@
 {
- "at": 1797448184,
+ "at": 1797448186,
  "jobb": [
-  {
-   "text": "avsnitt/056-raven-gar-och-lagger-sig/scener/sovrummet --de",
-   "vad": "förhandsvisning",
-   "koad": 1797446715,
-   "start": 1797446715,
-   "slut": 1797446977,
-   "kod": 0
-  },
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
    "vad": "förhandsvisning",
@@ -151,7 +143,9 @@
    "text": "produktion/youtube/bilderbok-intro --de",
    "vad": "sätter ihop",
    "koad": 1797448076,
-   "start": 1797448076
+   "start": 1797448076,
+   "slut": 1797448185,
+   "kod": 0
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken",
