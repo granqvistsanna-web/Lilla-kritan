@@ -1,5 +1,5 @@
 {
- "at": 1797447423,
+ "at": 1797447425,
  "jobb": [
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen",
@@ -84,7 +84,8 @@
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen --de",
    "vad": "förhandsvisning",
-   "koad": 1797446941
+   "koad": 1797446941,
+   "start": 1797447424
   },
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
