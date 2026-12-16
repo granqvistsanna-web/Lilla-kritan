@@ -1,5 +1,5 @@
 {
- "at": 1797450138,
+ "at": 1797450236,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
@@ -39,14 +39,6 @@
    "koad": 1797447845,
    "start": 1797448827,
    "slut": 1797449027,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/bilderbok-intro --de",
-   "vad": "sätter ihop",
-   "koad": 1797448076,
-   "start": 1797448076,
-   "slut": 1797448185,
    "kod": 0
   },
   {
@@ -135,7 +127,9 @@
    "text": "avsnitt/058-pandan-leker-ute",
    "vad": "render",
    "koad": 1797449734,
-   "start": 1797449734
+   "start": 1797449734,
+   "slut": 1797450235,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/bauernhof-mix-de/satt-ihop.sh",
