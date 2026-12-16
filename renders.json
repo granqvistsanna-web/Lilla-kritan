@@ -1,14 +1,6 @@
 {
- "at": 1797431293,
+ "at": 1797431892,
  "jobb": [
-  {
-   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797393804,
-   "start": 1797394211,
-   "slut": 1797394495,
-   "kod": 0
-  },
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/satt-ihop.sh --en",
    "vad": "sätter ihop",
@@ -136,7 +128,9 @@
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet --en",
    "vad": "förhandsvisning",
    "koad": 1797431276,
-   "start": 1797431291
+   "start": 1797431291,
+   "slut": 1797431892,
+   "kod": 0
   },
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
