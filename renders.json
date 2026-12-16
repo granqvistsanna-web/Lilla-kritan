@@ -1,5 +1,5 @@
 {
- "at": 1797457426,
+ "at": 1797457457,
  "jobb": [
   {
    "text": "render.mjs --en",
@@ -7,14 +7,6 @@
    "koad": 1797454786,
    "start": 1797454787,
    "slut": 1797454841,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/bondgarden/hast --de",
-   "vad": "render",
-   "koad": 1797454792,
-   "start": 1797454792,
-   "slut": 1797454829,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "kort bit",
    "koad": 1797457421,
-   "start": 1797457421
+   "start": 1797457421,
+   "slut": 1797457457,
+   "kod": 0
   },
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
