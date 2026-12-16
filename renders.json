@@ -1,5 +1,5 @@
 {
- "at": 1797447054,
+ "at": 1797447088,
  "jobb": [
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797438786,
    "start": 1797438786,
    "slut": 1797439986,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797438967,
-   "start": 1797438967,
-   "slut": 1797439067,
    "kod": 0
   },
   {
@@ -146,7 +138,9 @@
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
    "vad": "förhandsvisning",
    "koad": 1797446978,
-   "start": 1797446978
+   "start": 1797446978,
+   "slut": 1797447087,
+   "kod": 0
   },
   {
    "text": "radio.mjs",
