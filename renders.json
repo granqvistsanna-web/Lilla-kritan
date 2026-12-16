@@ -1,5 +1,5 @@
 {
- "at": 1797440200,
+ "at": 1797440287,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken --en",
@@ -7,14 +7,6 @@
    "koad": 1797433094,
    "start": 1797433094,
    "slut": 1797434204,
-   "kod": 0
-  },
-  {
-   "text": "las.mjs",
-   "vad": "render",
-   "koad": 1797433224,
-   "start": 1797433224,
-   "slut": 1797433229,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797440198,
-   "start": 1797440198
+   "start": 1797440198,
+   "slut": 1797440287,
+   "kod": 0
   }
  ]
 }
