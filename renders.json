@@ -1,5 +1,5 @@
 {
- "at": 1797447233,
+ "at": 1797447260,
  "jobb": [
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797438786,
    "start": 1797438786,
    "slut": 1797439986,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797439454,
-   "start": 1797439454,
-   "slut": 1797439567,
    "kod": 0
   },
   {
@@ -101,7 +93,9 @@
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet --de",
    "vad": "förhandsvisning",
    "koad": 1797446769,
-   "start": 1797447010
+   "start": 1797447010,
+   "slut": 1797447259,
+   "kod": 0
   },
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen --de",
