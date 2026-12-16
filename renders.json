@@ -1,5 +1,5 @@
 {
- "at": 1797393369,
+ "at": 1797393559,
  "jobb": [
   {
    "text": "produktion/youtube/prenumerera. --en",
@@ -120,6 +120,16 @@
    "start": 1797393368,
    "slut": 1797393368,
    "kod": 127
+  },
+  {
+   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797393558
+  },
+  {
+   "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797393558
   }
  ]
 }
