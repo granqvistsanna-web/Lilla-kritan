@@ -1,5 +1,5 @@
 {
- "at": 1797448829,
+ "at": 1797449012,
  "jobb": [
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen --de",
@@ -36,14 +36,6 @@
    "koad": 1797447053,
    "start": 1797447836,
    "slut": 1797448076,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/bilderbok-intro --en",
-   "vad": "sätter ihop",
-   "koad": 1797447090,
-   "start": 1797447210,
-   "slut": 1797447346,
    "kod": 0
   },
   {
@@ -161,7 +153,9 @@
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
    "vad": "förhandsvisning",
    "koad": 1797448791,
-   "start": 1797448792
+   "start": 1797448792,
+   "slut": 1797449011,
+   "kod": 0
   }
  ]
 }
