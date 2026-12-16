@@ -1,5 +1,5 @@
 {
- "at": 1797448786,
+ "at": 1797448792,
  "jobb": [
   {
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet --de",
@@ -52,14 +52,6 @@
    "koad": 1797447090,
    "start": 1797447210,
    "slut": 1797447346,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
-   "vad": "förhandsvisning",
-   "koad": 1797447090,
-   "start": 1797447090,
-   "slut": 1797447210,
    "kod": 0
   },
   {
@@ -141,7 +133,9 @@
    "text": "radio.mjs",
    "vad": "render",
    "koad": 1797448183,
-   "start": 1797448786
+   "start": 1797448786,
+   "slut": 1797448791,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-intro --de",
