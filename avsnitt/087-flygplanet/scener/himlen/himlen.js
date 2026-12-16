@@ -74,12 +74,16 @@ const RANDIG = (() => { const i = BALLONG.image, W = i.width, H = i.height, c = 
 const BALL = [[31.2, 0.75, -2.9, 1.0], [55.4, 0.8, -2.8, 1.0], [84.4, 0.7, -3.2, 1.05]].map(([s, y, z, h]) => { const m = svavkort(RANDIG, h); m.name = 'ballongen'; return { m, s, y: PY + y, z }; });
 // solen ovanför molnen: samma sol som i bondgårdsböckerna (sol-bok.png, Sanna 1:01), går upp bakom molnhavet på "ut igen" och växer lite på "ler".
 // Ansiktet som 062 (Sanna 2026-12-16 1:02: "face on sun"): ritat i den gamla solens mått och skalat 1,37 till skivan i (512, 512)
-const SOLF = (() => { const i = SOLB.image, c = duk(i.width, i.height), x = c.getContext('2d'), cx = 433, cy = 434; x.drawImage(i, 0, 0); x.translate(i.width / 2, i.height / 2); x.scale(1.37, 1.37); x.translate(-cx, -cy);
+// Blinkar och ler stort på "ler" (Sanna 2026-12-16 1:01: "sun blinks and smiles, dance a bit"): tre ansikten, ett kort syns åt gången
+const SOLF = ogon => { const i = SOLB.image, c = duk(i.width, i.height), x = c.getContext('2d'), cx = 433, cy = 434; x.drawImage(i, 0, 0); x.translate(i.width / 2, i.height / 2); x.scale(1.37, 1.37); x.translate(-cx, -cy);
   x.fillStyle = 'rgba(244,120,110,0.45)'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * 128, cy + 50, 42, 28, 0, 0, 7); x.fill(); }
-  x.fillStyle = '#3A2414'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * 78, cy - 30, 24, 32, 0, 0, 7); x.fill(); }
-  x.fillStyle = '#FFF'; for (const s of [-1, 1]) { x.beginPath(); x.arc(cx + s * 78 + 8, cy - 42, 9, 0, 7); x.fill(); }
-  x.strokeStyle = '#3A2414'; x.lineWidth = 16; x.lineCap = 'round'; x.beginPath(); x.arc(cx, cy + 22, 62, 0.22 * Math.PI, 0.78 * Math.PI); x.stroke(); return tex(c); })();
-const SOL = new THREE.Group(); scen.add(SOL); SOL.name = 'solen'; { const m = svavkort(SOLF, 2.55); SOL.add(m); }
+  x.fillStyle = x.strokeStyle = '#3A2414'; x.lineWidth = 16; x.lineCap = 'round';
+  if (ogon === 'oppna') { for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * 78, cy - 30, 24, 32, 0, 0, 7); x.fill(); } x.fillStyle = '#FFF'; for (const s of [-1, 1]) { x.beginPath(); x.arc(cx + s * 78 + 8, cy - 42, 9, 0, 7); x.fill(); } }
+  else for (const s of [-1, 1]) { x.beginPath(); ogon === 'blink' ? x.arc(cx + s * 78, cy - 40, 26, 0.15 * Math.PI, 0.85 * Math.PI) : x.arc(cx + s * 78, cy - 22, 26, 1.15 * Math.PI, 1.85 * Math.PI); x.stroke(); }   // blink: stängda nedåt, glad: bågar uppåt
+  x.beginPath(); if (ogon === 'glad') { x.arc(cx, cy + 14, 72, 0.1 * Math.PI, 0.9 * Math.PI); x.closePath(); x.fill(); x.fillStyle = '#E8656A'; x.beginPath(); x.ellipse(cx, cy + 70, 30, 14, 0, 0, 7); x.fill(); }   // stort leende, öppen mun
+  else { x.arc(cx, cy + 22, 62, 0.22 * Math.PI, 0.78 * Math.PI); x.stroke(); } return tex(c); };
+const SOL = new THREE.Group(); scen.add(SOL); SOL.name = 'solen'; const SOLA = ['oppna', 'blink', 'glad'].map(o => { const m = svavkort(SOLF(o), 2.55); SOL.add(m); return m; });
+const SOLBLINK = [61.25, 63.75], solAnsikte = s => SOLBLINK.some(t => s > t && s < t + 0.16) ? 1 : s > ORD.ler - 0.05 && s < ORD.ler + 1.2 ? 2 : 0;
 const BAGE = [ORD.refr3.hopp].map(s => ({ G: regnbage(scen), s }));   // planet flyger genom den på "hopp"
 const BANK = molnbank(scen);
 
@@ -325,8 +329,11 @@ async function bildruta(t) {
   JORD.visible = !ovan; HAV.visible = ovan; JORD.position.y = PY - alt - R; JORD.rotation.z = o / R; HAV.position.y = hav(s) - R; HAV.rotation.z = o / R; JORD.updateMatrixWorld(true);
   RITA_SAKER(cam, s, slag(s), !ovan);
   SVAV.forEach(m => { m.o.visible = !ovan && s > 20 && s < 57 && !(s > 29 && s < 43) && !(m.z > 0 && (s < 34 || cam.position.distanceTo(PLAN.position) < 2.4)); const x = m.x - o * m.k; m.o.position.set(((x % 13) + 19.5) % 13 - 6.5, m.y + 0.03 * Math.sin(0.6 * s + m.x), m.z); });
-  BALL.forEach(b => { const x = (b.s - s) * 0.62; b.m.visible = (OVAN(b.s) === ovan) && Math.abs(x) < 4.6 && !(s > 29 && (s < 35.2 || b.s < 35)); b.m.position.set(x, b.y + 0.07 * Math.sin(0.8 * s + b.s), b.z); b.m.rotation.z = 0.05 * gunga(s, 4, b.s); });
-  SOL.visible = ovan && s > 59 && s < 66.2; if (SOL.visible) { SOL.position.set(2.3, PY + lerp(-1.6, 0.98, mjuk((s - 59.9) / 1.9) * (1 - mjuk((s - 64.0) / 1.6))) + 0.04 * gunga(s, 4), -5.6); SOL.rotation.z = 0.05 * gunga(s, 4); SOL.scale.setScalar(1 + 0.1 * bump(ORD.ler - 0.15, ORD.ler + 0.9, s, 0.25) + 0.015 * gunga(s)); }
+  BALL.forEach(b => { const x = (b.s - s) * 0.62; b.m.visible = (OVAN(b.s) === ovan) && Math.abs(x) < 4.6 && !(s > 28 && (s < 35.2 || b.s < 35));   // gömd från 28 s till efter hjärtat: tittade in i högra kanten före klippet till hjärtat (Sanna 2026-12-16 0:28)
+    b.m.position.set(x, b.y + 0.07 * Math.sin(0.8 * s + b.s), b.z); b.m.rotation.z = 0.05 * gunga(s, 4, b.s); });
+  SOL.visible = ovan && s > 59 && s < 66.2; if (SOL.visible) { SOL.position.set(2.3, PY + lerp(-1.6, 0.98, mjuk((s - 59.9) / 1.9) * (1 - mjuk((s - 64.0) / 1.6))) + 0.04 * gunga(s, 4), -5.6); const dans = mjuk((s - 60.9) / 0.6) * (1 - mjuk((s - 63.9) / 0.6)), v = Math.abs(Math.sin(Math.PI * slag(s)));   // dansar lugnt: tyngden ner på slaget, lutar åt var sin sida vartannat slag
+    SOL.position.y += 0.06 * v * dans; SOL.rotation.z = 0.05 * gunga(s, 4) * (1 - dans) + 0.1 * gunga(s, 2) * dans; SOL.scale.set(1, 1 - 0.025 * (1 - v) * dans, 1).multiplyScalar(1 + 0.1 * bump(ORD.ler - 0.15, ORD.ler + 0.9, s, 0.25) + 0.015 * gunga(s));
+    const f = solAnsikte(s); SOLA.forEach((m, i) => m.visible = i === f); }
   BAGE.forEach(b => { const x = (b.s - s) * 1.15; b.G.visible = ovan && s > 75.9 && x < 6 && x > -5; b.G.position.set(x, PY - 0.5, -0.1); b.G.rotation.y = 64 * G2; });
   const B = banken(s); BANK.visible = !!B; if (B) BANK.position.set(...B).add(v3(0, PY + 0.1, 0));
   { const ned = 0.9 * Math.max(0, -v3(0, 0, 1).applyQuaternion(q).y); LJUSA.forEach(([m, e]) => { m.emissiveIntensity = e + ned; }); HUND.m.material.emissive.setScalar(0.3 + (h.sits ? ned : 0)); }   // lika ljust när planet lutar sig undan ljuset

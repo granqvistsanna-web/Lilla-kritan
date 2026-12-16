@@ -69,7 +69,7 @@ export function saker(G, KSKUGGA, lista) {
   const M = new THREE.Matrix4(), f = v3(), b = v3(), c = v3();
   return (cam, s, vag, ar) => { c.copy(cam.position); G.worldToLocal(c);
     for (const e of L) { if (e.o.fart) { e.n = punkt(e.X + e.o.fart * s, e.Z).normalize(); e.p.copy(e.n).multiplyScalar(R); }
-      const upp = b.copy(e.n).applyQuaternion(G.quaternion).y; e.k.visible = ar && upp > 0.55 && !(s > e.o.till);   // till: borta efter den tiden (kon i 087:s slut) if (!e.k.visible) continue;
+      const upp = b.copy(e.n).applyQuaternion(G.quaternion).y; e.k.visible = ar && upp > 0.55 && !(s > e.o.till);   if (!e.k.visible) continue;   // till: borta efter den tiden (kon i 087:s slut)
       f.copy(c).sub(e.p); f.addScaledVector(e.n, -f.dot(e.n)).normalize(); b.crossVectors(e.n, f); M.makeBasis(b.clone(), e.n, f); e.k.quaternion.setFromRotationMatrix(M); e.k.position.copy(e.p);
       if (e.o.gunga) { e.kort.rotation.z = e.o.gunga * Math.sin(1.9 * s + e.X * 3); e.kort.position.y = 0.012 * Math.sin(2.3 * s + e.X); }
       if (e.o.skutt) e.kort.position.y = e.o.skutt * Math.abs(Math.sin(Math.PI * (vag + e.X))); } };
