@@ -1,0 +1,43 @@
+01-titta-en-bok  [warm] Zobacz! Książeczka!
+02-vinter-i-boken  [happy] Och! W książeczce jest zima!
+03-en-damm  [warm] Patrz, stawek. Ale się błyszczy!
+04-hej-kaninen  [happy] Cześć, króliczku!
+04b-tva-vantar  [happy] Masz rękawiczki! Jedna rękawiczka… dwie rękawiczki!
+05-leka-pa-dammen  [curious] Chcesz się pobawić na stawku, króliczku?
+06-kaninen-halkade  [surprised] Ups! Króliczek się poślizgnął!
+07-dammen-har-frusit  [warm] Stawek zamarzł. To lód!
+08-isen-ar-hard  [playful] Puk, puk. Lód jest twardy.
+09-kall-och-hal  [warm] I zimny… i śliski!
+10-hur-ska-kaninen-leka  [curious] Hmm… jak króliczek może się bawić na lodzie?
+11-kritan-ritar-langt  [warm] Patrz, kredka rysuje coś długiego.
+12-tva-vad-blir-det  [curious] Dwa takie same! Hmm… co to będzie?
+13-skridskor  [happy] Łyżwy! Proszę, króliczku.
+14-tack-kritan  [happy] Dziękujemy, kredko!
+15-tar-pa-skridskorna  [warm] Zakładamy łyżwy!
+15b-tva-skridskor  [playful] Jedna łyżwa… dwie łyżwy!
+16-aker-skridskor  [happy] Hura! Króliczek jeździ na łyżwach!
+17-det-gar-fort  [surprised] Oj, oj, ale szybko!
+18-rakt-in-i-snon  [surprised] Ojej! Prosto w śnieg!
+19-sno-pa-oronen  [laughs] Ha, ha! Masz śnieg na uszkach!
+24b-for-fort  [warm] To było za szybko. Powolutku, króliczku.
+25-glid-stopp-1  [playful] Ślizgu, ślizgu… stop!
+26-vem-piper  [curious] Ćwir, ćwir! A kto to?
+27-en-fagel-halkar  [surprised] Ptaszek! Ojej, też się poślizgnął!
+28-hej-fageln  [happy] Cześć, ptaszku! Jaki malutki i czerwony!
+29-fageln-vill-aka  [curious] Też chcesz pojeździć na łyżwach, ptaszku?
+29b-nagot-litet  [curious] Kredka rysuje coś malutkiego. Co to będzie?
+29c-sma-skridskor-fageln  [happy] Malutkie łyżewki! Proszę, ptaszku.
+29e-tva-sma-skridskor  [playful] Jedna, dwie! Dwie małe łyżewki!
+30-glid-stopp-2  [playful] Ślizgu, ślizgu… stop!
+31-fageln-aker  [happy] Ptaszek też jeździ na łyżwach!
+31b-tva-som-aker  [happy] Króliczek… i ptaszek! Dwóch przyjaciół na lodzie!
+32-glid-stopp-3  [playful] Ślizgu, ślizgu… stop!
+33-en-stor-ring  [happy] Zobacz! Króliczek narysował na lodzie wielkie kółko!
+34b-halkade-igen  [surprised] Oj! Znowu się poślizgnął!
+35-harlig-vinterdag  [happy] Och, jaki piękny zimowy dzień!
+36-varma-tassarna  [curious] Co mówisz, króliczku? Idziesz do domku rozgrzać łapki?
+37-ja-gor-det  [warm] Dobrze, biegnij!
+38-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+39-hej-da-fageln  [happy] Pa, pa, ptaszku!
+41-hej-da-dammen  [playful] Pa, pa, stawku!
+42-hej-da-kaninen  [warm] Pa, pa, króliczku! Do zobaczenia!

@@ -62,8 +62,8 @@
 <script src="/verktyg/kant.js"></script>
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module">
-import { RADER, ROST, KLIV, ORD, L as LANGD } from '/avsnitt/021-hunden-leker/storyboard/rader.mjs';   // ?en: rader.mjs läser sidans ?en själv (Shannys ROST, ORD, pauserna)
-const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';   // ?en: engelska versionen, 2026-12-04
+import { RADER, ROST, KLIV, ORD, PL, L as LANGD } from '/avsnitt/021-hunden-leker/storyboard/rader.mjs';   // ?en: rader.mjs läser sidans ?en själv (Shannys ROST, ORD, pauserna)
+const EN = new URLSearchParams(location.search).has('en'), X = PL ? '-pl' : EN ? '-en' : '';   // ?pl: polska versionen (PL ur rader.mjs, 15/12); ?en: engelska versionen, 2026-12-04
 const $ = id => document.getElementById(id);
 const A = '/assets/', SAK = A + 'bakgrunder/lekplatsen-saker/';
 const PLATTA = A + 'bakgrunder/lekplatsen/lekplatsen.png', FORGRUND = A + 'bakgrunder/lekplatsen/lekplatsen-forgrund.png';
@@ -535,6 +535,10 @@ const SAKNAS = { '3 null': ['vov-ja/vov-ja-2', 0.4] };
 const VOVJA = {};
 // ?en: hundens hej och hej då på engelska ("Hi!", "Bye-bye!", effekter/vov-hej-en/, vov-hejda-en/)
 const EN_LJUD = { 'vov-hej/vov-hej-3': 'vov-hej-en/vov-hej-3', 'vov-hejda/vov-hejda-1': 'vov-hejda-en/vov-hejda-1', 'vov-hejda/vov-hejda-2': 'vov-hejda-en/vov-hejda-2' };
+// ?pl: hundens "hej då" (vov-hejda) och "ja!" (vov-ja) säger ord (whisper 15/12), byts mot ordlösa vov-ljud: [fil, gain på volymen]. vov-hej-3 ("Hejee!") är kvar.
+const PL_LJUD = { 'vov-hejda/vov-hejda-1': ['vov-gullig/vov-gullig-6', 0.65], 'vov-hejda/vov-hejda-2': ['vov-gullig/vov-gullig-5', 0.55],
+  'vov-ja/vov-ja-1': ['vov-babbel/vov-babbel-3', 4.3], 'vov-ja/vov-ja-2': ['vov-gullig/vov-gullig-6', 1.2],
+  'vov-ja/vov-ja-3': ['vov-babbel/vov-babbel-3', 4.3], 'vov-ja/vov-ja-4': ['vov-gullig/vov-gullig-6', 1.2] };
 const ROSTMAPP = 'assets/ljud/roster/hunden-leker';   // + X; skriven så att qa-scen.py hittar mappen
 // De nya vov-ja ("ja!") och vov-hejda är mastrade mycket hetare (−6 / −9 LUFS) än resten av hundens röst (vov-babbel, vov-fniss ca −19 vid 1,6):
 // vov-ja sänks till ca −15 LUFS, vov-hejda ytterligare ner (ca −16, Sanna 2026-11-11 "turn down dog hejdå"). Malin ligger på ca −7.
@@ -548,6 +552,7 @@ function ljud() {
     for (let [f, o, lg] of r.ljud || []) { const byt = SAKNAS[r.id + ' ' + f]; let v;
       if (byt) [f, v] = byt;
       if (VOVJA[f]) f = VOVJA[f];
+      if (PL && PL_LJUD[f]) { const [nf, g] = PL_LJUD[f]; v = (v ?? VOL(f)) * g; f = nf; }
       if (f && !f.startsWith('krita-ritar')) ut.push({ t: r.s + o, fil: E + (EN && EN_LJUD[f] || f) + '.m4a', vol: v ?? VOL(EN && EN_LJUD[f] || f), ...(lg ? { langd: lg, fade: 0.3 } : {}) }); }
   }
   ut.push({ t: INN, fil: E + 'krita-ritar/krita-ritar-1.m4a', vol: 1.1, langd: 7, loop: true, fade: 0.4 });   // kritan ritar konturen

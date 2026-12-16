@@ -1,0 +1,46 @@
+01-titta-en-bok  [warm] Zobacz! Książeczka!
+02-kvall-i-boken  [happy] Och! W książeczce jest już wieczór.
+03-var-ar-manen  [curious] Ale ciemno! A gdzie jest księżyc?
+04-kritan-ritar-runt  [warm] Patrz, kredka rysuje coś okrągłego.
+05-vad-blir-det  [curious] Co to będzie?
+06-manen  [happy] Księżyc! Teraz śnieg błyszczy.
+07-vems-oron  [curious] Dwa długie uszka! Czyje to uszka?
+08-hej-kaninen  [happy] Króliczek! Cześć, króliczku!
+09-vaken-sa-sent  [curious] Jeszcze nie śpisz, króliczku?
+10-manen-och-stjarnorna  [warm] Wieczorem świeci księżyc. I gwiazdki.
+11-var-ar-stjarnorna  [curious] Ale niebo jest puste. Gdzie są gwiazdki?
+12-nagot  [curious] Kredka coś rysuje. Co to będzie?
+13-en-stjarna  [happy] Gwiazdka! Proszę, króliczku.
+14-tack-kritan  [happy] Dziękujemy, kredko!
+15-en-stjarna-1  [warm] Jedna gwiazdka.
+15b-om-du-hoppar  [curious] Podskocz, króliczku! Może pojawi się jeszcze jedna gwiazdka?
+16-blink-tva  [playful] Hop, hop… błysk! Dwie gwiazdki.
+17-blink-tre  [playful] Hop, hop… błysk! Trzy gwiazdki!
+17b-vi-raknar  [happy] Liczymy! Jedna, dwie, trzy. Trzy gwiazdki!
+18-stjarnfall  [surprised] Och! Spadająca gwiazdka!
+18c-onska  [warm] Pomyśl życzenie, króliczku.
+19-vad-fint  [warm] Jak pięknie!
+20-i-snon  [curious] Zobacz, tu na śniegu.
+21-spar  [happy] Ślady! Ktoś tu chodził.
+22-sma-spar  [curious] Malutkie, malutkie ślady. Czyje to ślady?
+23-en-fagel  [happy] Ptaszek! To ślady ptaszka.
+24-hopp-spar  [curious] Hop, hop, hop. A czyje są te ślady?
+25-en-ekorre  [happy] Wiewiórka! Cześć, wiewiórko!
+26-till-stubben  [curious] A te ślady prowadzą aż do pieńka.
+27-kaninens-egna-spar  [laughs] Ha, ha! To twoje ślady, króliczku!
+28-langa-och-sma  [warm] Dwa długie i dwa małe.
+28b-lagga-dig-och-sova  [curious] Króliczku, chce ci się już spać?
+28c-ett-litet-bo  [warm] Ptaszek też jest śpiący. Kredka rysuje małe gniazdko z gałązek.
+28d-ett-fagelbo  [happy] Gniazdko! Dobranoc, ptaszku.
+28e-hal-i-tradet  [warm] A wiewiórka śpi w dziupli. Dobranoc, wiewiórko.
+29-snon-ar-kall  [shivers] Brrr! Na śniegu jest za zimno, żeby spać.
+29b-nagot-mjukt  [curious] Kredka rysuje coś mięciutkiego. Co to będzie?
+29c-ett-tacke  [happy] Kołderka! Proszę, króliczku.
+30-mysig-vinterkvall  [warm] Och, jaki miły zimowy wieczór!
+31-skont-under-tacket  [curious] Ciepło pod kołderką, króliczku?
+32-vad-skont  [cheerful] Tak? To dobrze!
+33-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+34-hej-da-manen  [warm] Pa, pa, księżycu!
+35-hej-da-stjarnorna  [warm] Pa, pa, gwiazdki!
+36-hej-da-fageln-ekorren  [warm] Śpij słodko, ptaszku! Śpij słodko, wiewiórko!
+37-hej-da-kaninen  [warm] Dobranoc, króliczku! Do zobaczenia!

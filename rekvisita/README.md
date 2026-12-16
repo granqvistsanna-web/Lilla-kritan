@@ -104,6 +104,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Röda flygplanet | [flygplan-rod.md](flygplan-rod.md) | Shorts: gissa teckningen |
 | Röda flygplanet, öppet | [flygplan-oppet.md](flygplan-oppet.md) | 087 |
 | Byhusen och kyrkan | [byhus.md](byhus.md) | 087 |
+| Sakerna i himlen och på sjön (segelbåt, luftballong, ankor, sol) | [himlen-saker.md](himlen-saker.md) | 087 |
 | Röda tåget | [tag-rod.md](tag-rod.md) | Shorts: gissa teckningen |
 | Blå gungan | [gunga-bla.md](gunga-bla.md) | Shorts: gissa teckningen |
 | Gungbrädan | [gungbrada.md](gungbrada.md) | Shorts: gissa teckningen |

@@ -1,0 +1,38 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-zebra  [happy] Och! Zebra!
+04-hej-zebran  [happy] Cześć, zebro!
+05-kvall-manen  [warm] Już wieczór. Zobacz, księżyc!
+06-val-lagga-dig  [warm] Pora do łóżka?
+07-zebran-vill-visst  [chuckles] Oj, oj. Nie chce ci się jeszcze spać?
+08-vad-gor  [curious] Hmm… i co teraz?
+09-titta-kritan-ritar  [happy] Patrz, kredka coś rysuje!
+10-kudde-varsagod-zebran  [happy] Poduszka! Proszę, to dla ciebie.
+11-saga-tack  [happy] Dziękujemy, kredko!
+12-tack  [cheerful] Hura!
+13-mjuk-kudde  [warm] Och… jaka mięciutka poduszka!
+14-var-ar-zebran  [playful] Ojej! Gdzie jest zebra?
+15-tittut  [laughs] A kuku!
+16-var-ar-zebran  [playful] Gdzie jest zebra?
+17-tittut  [happy] A kuku! Jesteś!
+18-gaspning-trott  [surprised] Oho, ale ziewasz! Chce ci się spać?
+19-forst-lampan  [warm] Najpierw lampka. Ziew… dobranoc, lampko!
+20-och-manen  [warm] A teraz księżyc. Ziew… dobranoc!
+21-nallen-zebran-vet  [curious] Hmm… a gdzie jest miś?
+22-hjalpa-zebran-se  [warm] Pomożesz zebrze? Widzisz misia?
+23-dar-bakom-kudden  [happy] Jest! Za poduszką!
+24-gasp-god-natt  [happy sigh] Ziew… dobranoc, misiu!
+25-ocksa-gaspa  [playful] Ziewniesz z nami?
+26-gaasp  [warm] Ziiiew… Ale się chce spać!
+27-hej-da-zebran-kudden  [warm] Pa, pa, zebro! Pa, pa, poduszko!
+28-hej-ses-snart  [warm] Słodkich snów! Do zobaczenia!
+29-inget-tacke  [warm] Oj. Nie ma kołderki?
+30-kritan-ritar-igen  [happy] Zobacz! Kredka znowu rysuje!
+31-tacke-varsagod  [happy] Kołderka! Proszę bardzo.
+32-vatten-vill-du  [curious] Może najpierw trochę wody?
+33-gott-vatten  [happy] Ach! Jaka dobra, chłodna woda!
+34-vad-letar-du  [curious] Czego szukasz?
+35-jaha-nallen  [happy] Aha! Misia!
+36-hittar-inte-hjalpa  [warm] Ojej, zgubił się! Pomożesz?
+37-dar-ar-nallen  [happy] Jest! Tam jest miś!
+38-var-ar-nallen-kan-du-se  [curious] Gdzie jest miś? Widzisz go?

@@ -40,7 +40,7 @@
 52-de-ar-hungriga  [warm] Są głodne!
 53-mamman-har-mat  [happy] Leci mama z jedzonkiem!
 54-en-tva-tre-faglar  [warm] Jeden… dwa… trzy!
-55-lilla-fageln-ocksa  [warm] I najmniejszy też. Mniam!
+55-lilla-fageln-ocksa  [warm] I najmniejszy też dostał. Mniam!
 57-vilken-fin-vardag  [happy] Ale piękny wiosenny dzień!
 58-ska-du-vila  [curious] Myszko, jesteś zmęczona?
 59-bra-ide  [warm] To odpocznij sobie!

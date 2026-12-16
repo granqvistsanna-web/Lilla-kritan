@@ -1,0 +1,37 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-zebra  [surprised] Och! To zebra!
+04-hej-zebran  [happy] Cześć, zebro!
+05-mycket-leksaker  [surprised] Ojej! Ile zabawek!
+06-val-plocka-undan  [cheerful] Czas na sprzątanie?
+07-zebran-vill-visst  [chuckles] Oj, oj. Nie chce ci się sprzątać?
+08-vad-gor  [curious] Hmm… i co teraz?
+09-titta-kritan-ritar  [curious] Patrz! Co kredka rysuje?
+10-korg-varsagod-zebran  [happy] Koszyk! Proszę, to dla ciebie.
+11-saga-tack  [happy] Dziękujemy, kredko!
+12-tack  [cheerful] Hura!
+13-nallen-hoppade  [surprised] Hop! Miś wskoczył do koszyka!
+14-nallen-hjalpa  [laughs] Ha, ha! Miś też chce pomagać!
+15-plocka-undan-nu  [cheerful] To co, sprzątamy?
+16-forst-bilen-ankan  [happy] Najpierw autko i kaczuszka. Raz, dwa… do koszyka!
+17-och-baten-hinken  [happy] A teraz łódeczka i wiaderko. Raz, dwa… do koszyka!
+18-bollen-zebran-vet  [curious] Hmm… a gdzie jest piłka?
+19-hjalpa-zebran-se  [warm] Pomożesz zebrze znaleźć piłkę?
+20-dar-under-sangen  [happy] Jest! Pod łóżkiem!
+21-rulla-till-dig  [playful] Pobawimy się? Turlu, turlu… do ciebie!
+22-rulla-tillbaka  [curious] Poturlasz ją z powrotem?
+23-rulla-till-zebran  [playful] Turlu, turlu… do zebry!
+24-till-dig-tillbaka  [cheerful] Do ciebie… i z powrotem!
+25-nu-bollen  [happy] Teraz piłka. Raz, dwa… do koszyka!
+26-stadat  [happy] Brawo! Wszystko posprzątane!
+27-hej-da-zebran-korgen  [warm] Pa, pa, zebro! Pa, pa, koszyku!
+28-hej-ses-snart  [warm] Dziękujemy za pomoc! Do zobaczenia!
+29-kritan-ritar-igen  [surprised] O! Kredka wróciła!
+30-radio-lyssna  [happy] Radio! Posłuchajmy muzyki!
+31-hittar-du-inte  [surprised] Ojej! A gdzie jest piłka? Nie możesz jej znaleźć?
+32-forst-bilen-ankan  [happy] Najpierw autko i kaczuszka.
+33-ett  [cheerful] Raz,
+34-tva-i-korgen  [happy] dwa… do koszyka!
+35-och-baten-hinken  [happy] A teraz łódeczka i wiaderko.
+36-ett  [cheerful] Raz,
+37-tva-i-korgen  [happy] dwa… do koszyka!

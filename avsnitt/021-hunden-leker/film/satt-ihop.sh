@@ -7,23 +7,30 @@ set -e
 cd "$(dirname "$0")/.."
 # --en: engelska versionen (2026-12-04): introt Little Animal Stories! med hunden (intro-en-hunden-hugo), scener/lekplatsen/lekplatsen-en
 # och prenumerera-kortet på engelska före slutet (plan-alla-avsnitt.md, ändring 6) → film/avsnitt-021-en.mp4. Utan --en är allt som förut.
-X=""; [ "$1" = --en ] && X=-en
-UT=film/avsnitt-021$X.mp4
+# --pl [--snabb]: polska versionen (Mała Kredka, 2026-12-15): INGET intro (det finns inget polskt än), scenen lekplatsen-pl och
+# prenumerera-pl.mp4 sist, mixad och mastrad som --en → film/avsnitt-021-pl.mp4 (med --snabb: avsnitt-021-pl-snabb.mp4).
+X=""; PL=""; [ "$1" = --en ] && X=-en; [ "$1" = --pl ] && { X=-pl; PL=1; }
+SN=""; { [ "$2" = --snabb ] || [ "$1" = --snabb ]; } && SN=-snabb
+UT=film/avsnitt-021$X$SN.mp4
 I=../../produktion/youtube/bilderbok-intro
 IN_FIL=intro; [ -n "$X" ] && IN_FIL=intro-en-hunden-hugo
 PREN=../../produktion/youtube/prenumerera
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
-test -f $I/$IN_FIL.mp4 && test -f $I/$IN_FIL-effekter.wav || { echo "bilderboksintrot saknas i $I" >&2; exit 1; }
+[ -n "$PL" ] || { test -f $I/$IN_FIL.mp4 && test -f $I/$IN_FIL-effekter.wav; } || { echo "bilderboksintrot saknas i $I" >&2; exit 1; }
 T=film/.tmp; mkdir -p $T
 V="-c:v libx264 -pix_fmt yuv420p -r 30 -an"
-ffmpeg -loglevel error -y -i $I/$IN_FIL.mp4 -vf scale=1920:1080:out_range=tv $V $T/00.mp4
+[ -n "$PL" ] || ffmpeg -loglevel error -y -i $I/$IN_FIL.mp4 -vf scale=1920:1080:out_range=tv $V $T/00.mp4
 ffmpeg -loglevel error -y -i scener/lekplatsen/lekplatsen$X.mp4 -vf scale=1920:1080:out_range=tv $V $T/01.mp4
-printf "file '00.mp4'\nfile '01.mp4'\n" > $T/bild.txt
-[ -n "$X" ] && { ffmpeg -loglevel error -y -i $PREN/prenumerera-en.mp4 -vf scale=1920:1080:out_range=tv $V $T/02.mp4; echo "file '02.mp4'" >> $T/bild.txt; }
+if [ -n "$PL" ]; then printf "file '01.mp4'\n" > $T/bild.txt; else printf "file '00.mp4'\nfile '01.mp4'\n" > $T/bild.txt; fi
+[ -n "$X" ] && { ffmpeg -loglevel error -y -i $PREN/prenumerera$X.mp4 -vf scale=1920:1080:out_range=tv $V $T/02.mp4; echo "file '02.mp4'" >> $T/bild.txt; }
 ffmpeg -loglevel error -y -f concat -safe 0 -i $T/bild.txt -c copy $T/bild.mp4
-IN=$(langd $T/00.mp4); SC=$(langd $T/01.mp4); TOT=$(langd $T/bild.mp4)
+if [ -n "$PL" ]; then IN=0; else IN=$(langd $T/00.mp4); fi; SC=$(langd $T/01.mp4); TOT=$(langd $T/bild.mp4)
 MS=$(awk "BEGIN{printf \"%d\", $IN*1000}"); PS=$(awk "BEGIN{printf \"%d\", ($IN+$SC)*1000}")
-if [ -z "$X" ]; then
+if [ -n "$PL" ]; then
+ffmpeg -loglevel error -y -i scener/lekplatsen/lekplatsen-pl-effekter.wav -i $PREN/prenumerera-pl-effekter.wav -filter_complex \
+  "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,apad[e];[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,adelay=$PS|$PS[p];[e][p]amix=inputs=2:duration=longest:normalize=0,apad[m];[m]atrim=0:$TOT,alimiter=limit=0.7:attack=5:release=50:level=false[a]" \
+  -map "[a]" -c:a pcm_s24le $T/mix.wav
+elif [ -z "$X" ]; then
 ffmpeg -loglevel error -y -i $I/intro-effekter.wav -i scener/lekplatsen/lekplatsen-effekter.wav -filter_complex \
   "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,apad[i];[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,adelay=$MS|$MS[e];[i][e]amix=inputs=2:duration=longest:normalize=0,apad[m];[m]atrim=0:$TOT,alimiter=limit=0.7:attack=5:release=50:level=false[a]" \
   -map "[a]" -c:a pcm_s24le $T/mix.wav

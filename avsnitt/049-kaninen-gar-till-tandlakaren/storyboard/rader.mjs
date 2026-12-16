@@ -12,7 +12,9 @@ const matt = Object.fromEntries(las('../rost-langder.txt'));
 // EN=1 (node) eller ?en: engelska versionen, Shannys repliker ur rostdata-en.mjs (verktyg/rostdata.mjs, mätta med ffprobe), 2026-12-05.
 // Svenska längderna står kvar i ../rost-langder.txt.
 export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : rader.map(([namn, text]) => [namn, text, matt[namn]]);   // [namn, text, längd]
+// PL=1 (node) eller ?pl: polska versionen (Julia), samma tidsmaskineri som EN (paus och reaktionsslag), rostdata-pl.mjs, 2026-12-15.
+export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
+export const ROST = PL ? (await import('./rostdata-pl.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : rader.map(([namn, text]) => [namn, text, matt[namn]]);   // [namn, text, längd]
 export const L = n => ROST[n - 1][2];
 // Ordtider inne i replikerna, s från replikens början (sv och en; scenen läser ORD ur rader-en.json, svenska rader.json saknar ORD och
 // scenen faller då tillbaka på de gamla värdena). Svenska: de gamla bråkdelarna, oförändrade. Engelska: whisper -ml 1 på Shannys filer (5/12).
@@ -23,7 +25,12 @@ export const L = n => ROST[n - 1][2];
 //   ett24, tva24  "En, två" / "One, two" (24): tänderna lyser upp (rad 20, scenen)
 //   borsta32, borsta33, tindra33  "Borsta" / "Brush" och "blankt" / "shiny" (32, 33, rad 24–25)
 //   hopp40     "Hopp!" / "and hop" (40): skuttet ner (rad 26)
-export const ORD = EN
+// Polska (whisper -l pl -ml 1 på Julias filer, 15/12; ordens start): hopp14a "Hop…" (0,80), hopp14b "i hop!" (1,89), klick17–19 "Pstryk" (1,18, 1,46, 0,90),
+// oj21 "Och" (3,55), gapa22 "Szeroko" (0,10; båda omtagna 16/12), ett24/tva24 "Jeden"/"dwa" (3,48, 3,86), borsta32/33 "szoru" (1,37, 1,20), tindra33 "błyszczą" (2,60), hopp40 "hop!" (1,34).
+export const ORD = PL
+  ? { hopp14a: 0.80, hopp14b: 1.89, klick17: 1.18, klick18: 1.46, klick19: 0.90, oj21: 3.55, gapa22: 0.10, ett24: 3.48, tva24: 3.86,
+      borsta32: 1.37, borsta33: 1.20, tindra33: 2.60, hopp40: 1.34 }
+  : EN
   ? { hopp14a: 1.73, hopp14b: 2.23, klick17: 2.12, klick18: 1.95, klick19: 1.40, oj21: 3.64, gapa22: 2.0, ett24: 3.86, tva24: 4.62,
       borsta32: 1.69, borsta33: 1.61, tindra33: 3.51, hopp40: 1.53 }
   : { hopp14a: L(14) * 0.55, hopp14b: L(14) * 0.95, klick17: L(17) * 0.6, klick18: L(18) * 0.55, klick19: L(19) * 0.35, oj21: 1.6, gapa22: 0.6,
@@ -164,4 +171,4 @@ export const PAUS_EN = 0.6;
 export const SLAG_EN = { '1': 0.4, '2': 0.4, '3': 0.6, '4': 0.6, '5': 0.6, '6b': 0.6, '7': 0.4, '9': 0.4, '10': 0.6, '11': 0.4, '12': 0.4,
   '13': 0.4, '15': 0.6, '18': 0.6, '21': 0.4, '23': 0.6, '23b': 0.4, '23d': 0.6, '25': 0.6, '25b': 0.6, '25c': 0.4, '25d': 0.6, '25e': 0.4,
   '26': 0.6, '32': 0.4, '33': 0.4, '34': 0.4, '35': 0.6, '37': 0.6 };
-if (EN) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);
+if (EN || PL) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);

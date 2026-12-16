@@ -9,7 +9,7 @@
 06-morotter  [happy] Marchewki! Tu rosną marchewki!
 07-ska-du-vattna  [curious] Podlejesz marchewki, lamparciku?
 08-vattna-med  [curious] Hmm… czym je podlejemy?
-09-vattenkannan  [happy] Tak! Konewką!
+09-vattenkannan  [happy] Już wiem! Konewką!
 10-vattna-vattna  [playful] Podlewamy, podlewamy!
 11-nu-vaxer-de  [warm] Zobacz! Marchewki rosną!
 12-en-fagel  [happy] Och! Leci niebieski ptaszek! Cześć, ptaszku!
@@ -40,7 +40,7 @@
 35-rolig-dag  [warm] Ale fajny dzień na farmie!
 36-kora-hem  [curious] Co mówisz, lamparciku? Zawieziemy marchewki do domu?
 37-bra-ide  [happy] Tak, dobry pomysł!
-38-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+38-da-sager-vi-hej-da  [warm] Pomachajmy: pa, pa!
 39-hej-da-fagelskramman  [warm] Pa, pa, strachu na wróble!
 40-hej-da-faglarna  [warm] Pa, pa, ptaszki!
 41-hej-da-leoparden  [happy] Pa, pa, lamparciku! Do zobaczenia!

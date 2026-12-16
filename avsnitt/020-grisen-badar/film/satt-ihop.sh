@@ -30,6 +30,32 @@ if [ "$1" = --en ]; then
   rm -rf $T
   langd $UT; exit
 fi
+# --pl [--snabb] [utfil]: polska versionen (2026-12-15): scenen badet-pl, sedan prenumerera-pl sist, utan intro (inget polskt intro än)
+# → film/avsnitt-020-pl-snabb.mp4 (med --snabb) eller film/avsnitt-020-pl.mp4. Mixad och mastrad som --en.
+if [ "$1" = --pl ]; then
+  shift; SN=""; if [ "$1" = --snabb ]; then SN=-snabb; shift; fi
+  UT=${1:-film/avsnitt-020-pl$SN.mp4}
+  PREN=../../produktion/youtube/prenumerera
+  langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
+  T=film/.tmp-pl; mkdir -p $T
+  V="-c:v libx264 -crf 18 -pix_fmt yuv420p -r 30 -an"
+  ffmpeg -loglevel error -y -i scener/badet/badet-pl.mp4 -vf scale=1920:1080:out_range=tv $V $T/01.mp4
+  ffmpeg -loglevel error -y -i $PREN/prenumerera-pl.mp4 -vf scale=1920:1080:out_range=tv $V $T/02.mp4
+  printf "file '01.mp4'\nfile '02.mp4'\n" > $T/bild.txt
+  ffmpeg -loglevel error -y -f concat -safe 0 -i $T/bild.txt -c copy $T/bild.mp4
+  SC=$(langd $T/01.mp4); TOT=$(langd $T/bild.mp4)
+  PS=$(awk "BEGIN{printf \"%d\", $SC*1000}")
+  ffmpeg -loglevel error -y -i scener/badet/badet-pl-effekter.wav -i $PREN/prenumerera-pl-effekter.wav -filter_complex \
+    "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,apad[e];[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,adelay=$PS|$PS[p];[e][p]amix=inputs=2:duration=longest:normalize=0,apad,atrim=0:$TOT[a]" \
+    -map "[a]" -c:a pcm_s24le $T/mix.wav
+  M=$(ffmpeg -hide_banner -i $T/mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | awk '/^\{/,/^\}/')
+  v() { echo "$M" | sed -n "s/.*\"$1\" : \"\(.*\)\".*/\1/p"; }
+  ffmpeg -loglevel error -y -i $T/bild.mp4 -i $T/mix.wav -filter_complex \
+    "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(v input_i):measured_TP=$(v input_tp):measured_LRA=$(v input_lra):measured_thresh=$(v input_thresh):offset=$(v target_offset):linear=true,aresample=48000,alimiter=limit=0.76:level=false[a]" \
+    -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k $UT
+  rm -rf $T
+  langd $UT; exit
+fi
 UT=film/avsnitt-020.mp4
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
 ffmpeg -loglevel error -y -i intro/intro.mp4 -i intro/jingel.m4a -i intro/intro-effekter.wav -filter_complex \

@@ -1,0 +1,34 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-leopard  [happy] Och! Lamparcik!
+04-hej-leoparden-hej  [happy] Cześć, lamparciku!
+05-bygga-i-sanden  [curious] Zbudujemy coś z piasku?
+06-sanden-rasar  [surprised] Ojej! Piasek się sypie!
+07-sanden-vill-visst  [warm] Oj. Piasek nie chce się trzymać.
+08-vad-gor  [curious] Hmm… i co teraz?
+09-titta-kritan-ritar  [happy] Patrz, kredka coś rysuje!
+10-hink-varsagod-leoparden  [happy] Wiaderko! Proszę, lamparciku.
+11-saga-tack  [happy] Dziękujemy, kredko!
+12-tack  [cheerful] Hura!
+13-hinken-pa-huvudet  [surprised] Ups! Wiaderko na główce!
+14-en-hinkhatt  [laughs] Ha, ha! Czapka z wiaderka!
+15-bygga-nu  [curious] To co, budujemy?
+16-forst-en-sandkaka  [happy] Najpierw babka z piasku. Klep, klep… babka!
+17-och-en-till  [happy] I jeszcze jedna. Klep, klep… babka!
+18-spaden-leoparden-vet  [curious] Ojej! A gdzie łopatka? Gdzie się podziała?
+19-hjalpa-leoparden-se  [warm] Pomożesz lamparcikowi? Widzisz łopatkę?
+20-dar-bakom-hinken  [happy] Jest! Za wiaderkiem!
+21-klapp-sandkaka  [happy] Klep, klep… babka!
+22-tre-sandkakor  [surprised] O rety! Trzy babki!
+23-sma-vagor-hopp  [happy] Zobacz, małe fale! Hop!
+24-kan-du-hoppa  [playful] O, idzie następna fala… gotowy?
+25-hopp  [cheerful] Hop!
+26-hej-da-leoparden-hinken  [happy] Pa, pa, lamparciku! Pa, pa, wiaderko!
+27-hej-ses-snart  [warm] Baw się dobrze na plaży! Do zobaczenia!
+28-plask-plask-badar  [laughs] Chlup, chlup! Kąpiemy się!
+29-vattnet-sa-stort  [surprised] Och! Ile wody!
+30-vill-bada-vagar-inte  [warm] Oj. Wolisz jeszcze poczekać?
+31-kritan-ritar-igen  [happy] Zobacz! Kredka znowu rysuje!
+32-badring-varsagod  [happy] Kółko do pływania! Proszę, lamparciku.
+33-tack-kritan  [happy] Dziękujemy, kredko!
+34-nu-flyter  [happy] Ale ładnie pływasz!

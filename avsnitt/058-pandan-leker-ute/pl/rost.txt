@@ -1,0 +1,68 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-oj-en-gungand  [happy] Och! Kaczka na sprężynie!
+03b-vilken-farg-gunganden  [curious] Jakiego koloru jest kaczka?
+03c-gul-gungand  [happy] Żółta! Żółta kaczka na sprężynie.
+04-hej-pandan  [happy] Cześć, pando!
+04b-roligt-att-du-kom-ut  [warm] Jak dobrze, że jesteś!
+05-vill-du-leka-ute  [cheerful] Pobawimy się na dworze?
+06-vad-kul-nu-leker-vi  [happy] Ale fajnie! Bawimy się!
+07-vad-sager-du  [curious] Co mówisz, pando?
+08-inget-att-leka-med  [warm] Nie masz się czym bawić?
+09-massor-av-saker  [curious] Hmm… na placu zabaw jest tyle rzeczy.
+09b-vill-du-gunga  [curious] Pobujasz się na kaczce?
+09c-inte-nu-okej  [warm] Nie teraz? Dobrze.
+09d-vill-du-leka-i-sandladan  [curious] A w piaskownicy? Pobawisz się?
+09e-inte-det-heller  [warm] To też nie?
+10-naha-oj-da  [warm] Oj. Szkoda.
+11-vad-ska-pandan-leka-med  [curious] Hmm… czym pobawi się panda?
+12-kritan-ritar-nagot  [happy] Patrz! Kredka coś rysuje na ziemi.
+13-en-boll  [happy] Piłka! Proszę, pando.
+14-tack-kritan  [happy] Dziękujemy, kredko!
+14b-vilken-farg-bollen  [curious] Jakiego koloru jest piłka?
+14c-rod-boll  [happy] Czerwona! Czerwona piłka.
+15-puffar-pa-bollen  [surprised] Och! Łapką w piłkę!
+16-bollen-gungar  [laughs] Ha, ha! Piłka buja się na kaczce!
+16b-gung-gung-bollen  [playful] Buju, buju, piłko!
+16c-vill-du-ocksa-gunga  [curious] Też chcesz się pobujać, pando?
+16d-sen-forst-bollen  [warm] Za chwilkę! Najpierw bawimy się piłką.
+17-ska-bollen-rulla  [cheerful] Turlamy piłkę?
+18-ja-bra-ide  [happy] Tak! Dobry pomysł!
+19-i-sandladan  [happy] Leci! Turlu, turlu… o! W piaskownicy.
+19b-full-av-sand  [laughs] Ha, ha! Piłka cała w piasku!
+20-bakom-gunganden  [happy] Turlu, turlu… o! Za kaczką.
+20b-ser-du-bollen  [curious] Widzisz piłkę, pando? Tak! Tam jest!
+21-bollen-ar-borta  [surprised] Ojej! Nie ma piłki! Gdzie się podziała?
+22-kan-du-hjalpa  [warm] Pomożesz pandzie? Widzisz piłkę?
+23-bakom-tradet  [happy] Jest! Za drzewem!
+24-bollen-rullar-fram  [happy] Wraca! Turlu, turlu… o!
+25-bollen-ar-tillbaka  [happy] Piłka wróciła! Panda się cieszy!
+26-puffade-hogt  [surprised] Hopsa! Ale wysoko!
+27-fastnade-i-tradet  [surprised] Ojej! Piłka utknęła na drzewie!
+28-kan-du-na-bollen  [curious] Dosięgniesz, pando?
+29-tradet-ar-for-hogt  [warm] Nie. Za wysoko.
+30-puffar-pa-tradet  [playful] Puk! Łapką w drzewo.
+31-ett-apple  [surprised] Och! Spadło jabłko!
+32-applet-rullade-ivag  [chuckles] Ups! Jabłko się odturlało.
+33-vilken-farg  [curious] Jakiego koloru jest jabłko?
+34-ar-det-gront  [playful] Zielone? Nie!
+35-ar-det-gult  [playful] Żółte? Nie!
+36-det-ar-rott  [happy] Czerwone! Tak jak piłka.
+37-rott-apple-rod-boll  [warm] Czerwone jabłko i czerwona piłka.
+38-rullar-ocksa-ivag  [curious] Hmm… jak piłka spadnie, też się odturla.
+39-kritan-ritar-under-tradet  [happy] Zobacz! Kredka rysuje coś pod drzewem.
+40-en-hink  [happy] Wiaderko! Piłka wpadnie do wiaderka.
+41-tack-for-hinken  [happy] Dziękujemy, kredko!
+42-puffa-en-gang-till  [playful] Jeszcze raz… hop!
+43-rakt-ner-i-hinken  [happy] Leci piłka… prosto do wiaderka!
+44-ska-du-smaka  [cheerful] Spróbujesz jabłka, pando?
+45-mums-vad-gott  [happy] Mniam! Pyszne!
+45b-nu-far-pandan-gunga  [happy] A teraz pobuja się panda!
+46-nu-gungar-pandan  [warm] Jedziemy! Buju… buju.
+46b-kul-att-gunga  [curious] Lubisz się bujać, pando?
+46c-vad-mysigt  [happy sigh] Mmm… jak miło!
+47-var-det-roligt  [warm] Fajnie się bawiłaś na dworze?
+48-ja-det-tyckte-jag  [happy] Ja też!
+49-hej-da-pandan  [happy] Pa, pa, pando! Pa, pa, piłko!
+49b-hej-da-gunganden  [happy] I pa, pa, kaczko!
+50-vi-ses-snart  [warm] Do zobaczenia!

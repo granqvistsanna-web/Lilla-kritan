@@ -11,8 +11,10 @@ export const MATTA = ['skog-lugn/skog-lugn-1-sus', 0.2];   // grind 4 (Sanna 202
 export const UPPSKATTAD = false;
 // EN: engelska versionen (?en i sidan, EN=1 i node). Shannys längder i rostdata-en.mjs (node verktyg/rostdata.mjs avsnitt/073-…), 2026-12-12
 // DE: tyska (?de, DE=1): Mamas längder i rostdata-de.mjs (node verktyg/rostdata.mjs … --sprak de), 2026-12-15. EN är sann även för tyska: samma pauser och reaktionsslag.
+// PL: polska (?pl, PL=1), Julias repliker ur ../pl/rost.txt i rostdata-pl.mjs, samma upplägg som DE, 2026-12-15. Kaninens "hej då" blir "Pa, pa!" (kanin-hejda-3 → kanin-gullig-pl/, PL_FIL i uppslag.js).
 export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
-export const EN = DE || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
+export const EN = DE || PL || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
 const ROST_SV = [
   ['01-titta-en-bok', 1.76, 'Titta! En bok.'],
   ['02-kvall-i-boken', 2.60, 'Oj! Det är kväll i boken.'],
@@ -62,7 +64,7 @@ const ROST_SV = [
   ['36-hej-da-fageln-ekorren', 2.36, 'Hej då, fågeln! Hej då, ekorren!'],
   ['37-hej-da-kaninen', 2.17, 'Och hej då, kaninen! Vi ses!'],
 ];
-export const ROST = DE ? (await import('./rostdata-de.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
+export const ROST = PL ? (await import('./rostdata-pl.mjs')).ROST : DE ? (await import('./rostdata-de.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
 export const N = id => ROST.findIndex(r => r[0].startsWith(id + '-')) + 1;   // replikens nr ur filens prefix ('29b' → 30)
 export const L = id => ROST[N(id) - 1][1];
 export const GLES = 1.1;    // luft i varje rads slut (reaktionsslaget), lugnast av vinterböckerna
@@ -77,7 +79,12 @@ export const M29 = BRR29 + 1.33 + 0.8;
 // fraga12/fraga29b: kritan ritar klart strax före frågan; natt28d/natt28e: fågeln och ekorren blundar på "God natt"
 // EN (2026-12-12): Shannys filer, whisper-cli -ml 1 + silencedetect + ljudstyrka per 50 ms
 // DE (2026-12-15): Mamas filer, whisper -ml 1 -dtw + silencedetect −32 dB ("pling" och talen efter pauserna)
-export const ORD = DE
+// PL (2026-12-15): Julias filer, whisper -ml 1 -dtw + silencedetect −32 dB + ljudstyrka per 30 ms ("błysk", "Hop", "Jedna, dwie, trzy", "długie"/"małe", "ptaszku"/"wiewiórko", "Co to będzie?", "Dobranoc")
+const ORD_PL = { blink16: 0.94, blink17: 0.87, hopp16: [0.10, 0.30], hopp17: [0.10, 0.30], langa: 0.22, sma: 1.29, fageln: 0.88, ekorren: 2.12, rakna: [0.93, 1.67, 2.36],
+  fraga12: 1.56, fraga29b: 2.18, natt28d: 1.12, natt28e: 1.87 };
+export const ORD = PL
+  ? ORD_PL
+  : DE
   ? { blink16: 1.61, blink17: 1.66, hopp16: [0.05, 0.90], hopp17: [0.05, 0.89], langa: 0.33, sma: 1.40, fageln: 1.12, ekorren: 2.53, rakna: [1.25, 2.16, 3.10],
       fraga12: 1.48, fraga29b: 1.88, natt28d: 0.68, natt28e: 2.32 }
   : EN
@@ -187,7 +194,7 @@ export const RADER = [
     bild: 'Stjärnorna, var sin glimt', ljudtext: 'glimt × 2', s: { vy: 'himmel' } },
   { id: '36', d: 0.3 + L('36') + 0.8, plats: 'Trädet: fågeln och ekorren sover', malin: [M('36', 0.3)], ljud: [['fagel-pip/fagel-pip-2', 0.3 + ORD.fageln]],
     bild: 'Fågeln sover i boet och vickar lite på *"fågeln"*, ekorren sover i hålet och vickar på *"ekorren"*. Ingen pärmkant, inget bord (Fix 6)', ljudtext: 'fagel-pip-2', s: { vy: 'statister' } },
-  { id: '37', d: 0.3 + L('37') + 1.6, plats: 'Kaninen under täcket', malin: [M('37', 0.3)], ljud: [['kanin-gullig/kanin-hejda-2', 0.3 + L('37') + 0.1]],
+  { id: '37', d: 0.3 + L('37') + 1.6, plats: 'Kaninen under täcket', malin: [M('37', 0.3)], ljud: [[PL ? 'kanin-gullig/kanin-hejda-3' : 'kanin-gullig/kanin-hejda-2', 0.3 + L('37') + 0.1]],   // PL: "Pa, pa!"
     bild: 'Kaninen vinkar liggande under täcket, sedan blundar den', ljudtext: 'kanin-hejda-2', s: { vy: 'hejda' } },
   { id: '38', d: 3.05, plats: 'Skrivbordet', ljud: [['prassel-tyg/prassel-tyg-1', 0.8], ['landa-mjuk/landa-mjuk-1', 1.3]],
     bild: 'Kameran glider ut, korten fälls ner (kaninen först), pärmen slås igen, kritirisen (`SLUTET`)', ljudtext: 'prassel-tyg, landa-mjuk, musik E', s: { vy: 'bord', parm: 0, kort: 0 } },

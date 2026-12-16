@@ -1,0 +1,28 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-lamm  [happy] Och! Baranek!
+04-hej-lammet-hej  [happy] Cześć, baranku!
+05-ga-ut-leka  [curious] Chcesz pobawić się na dworze?
+06-val-kla-dig  [cheerful] To najpierw się ubierzemy!
+07-lammet-vill-visst  [chuckles] Oj, oj. Nie chcesz, baranku?
+08-vad-gor  [curious] Hmm… i co teraz?
+09-titta-kritan-ritar  [happy] Patrz, kredka coś rysuje!
+10-mossa-varsagod-lammet  [happy] Czapka! Proszę, baranku.
+11-saga-tack  [happy] Dziękujemy, kredko!
+12-tack  [curious] Podoba ci się?
+13-mossan  [happy] Czapka na główkę!
+14-var-ar-lammet  [playful] Och! Gdzie jest baranek?
+15-tittut  [playful] A kuku!
+16-var-ar-lammet  [playful] Gdzie jest baranek?
+17-tittut  [laughs] A kuku!
+18-kla-dig  [cheerful] To co, teraz się ubieramy?
+19-forst-ena-strumpan  [happy] Najpierw jedna skarpetka. Wciągamy, wciągamy… i już!
+20-andra-strumpan-dra  [happy] Teraz druga skarpetka. Wciągamy, wciągamy… i już!
+21-stovlarna-lammet-vet  [curious] Ojej! A kaloszki? Gdzie się podziały?
+22-hjalpa-lammet-se  [warm] Pomożesz barankowi? Widzisz kaloszki?
+23-dar-bakom-pallen  [happy] Są! Za stołeczkiem!
+24-dra-dra  [happy] Wciągamy, wciągamy… i już!
+25-ar-fardig-stampa  [cheerful] Już ubrany! Potupiesz w kaloszkach, baranku?
+26-stamp-stamp-stamp  [playful] Tup, tup, tup!
+27-hej-lammet-hej  [happy] Pa, pa, baranku! Pa, pa, czapko!
+28-hej-ses-snart  [warm] Miłej zabawy! Do zobaczenia!

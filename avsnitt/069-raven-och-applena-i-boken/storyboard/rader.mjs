@@ -8,7 +8,9 @@ export const UPPSKATTAD = false;
 // EN: engelska versionen (?en i sidan, EN=1 i node). Shannys längder i rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-04
 // DE: tyska (?de, DE=1): Mamas längder i rostdata-de.mjs (node verktyg/rostdata.mjs … --sprak de), 2026-12-15. EN är sann även för tyska: samma pauser och reaktionsslag.
 export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
-export const EN = DE || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+// PL: polska (?pl, PL=1), Julias längder i rostdata-pl.mjs (node verktyg/rostdata.mjs … --sprak pl), 2026-12-15. Som DE: EN är sann, samma pauser och reaktionsslag.
+export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
+export const EN = DE || PL || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
 const ROST_SV = [
   ['01-titta-en-bok', 1.73, 'Titta! En bok.'],
   ['02-host-i-boken', 2.04, 'Oj! Det är höst i boken!'],
@@ -59,12 +61,13 @@ const ROST_SV = [
   ['47-vi-ses-snart', 2.22, 'Hej då! Vi ses snart!'],
   ['48-fin-dag', 4.10, 'Vilken fin dag! Men nu är det dags att säga hej då.'],
 ];
-export const ROST = DE ? (await import('./rostdata-de.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
+export const ROST = PL ? (await import('./rostdata-pl.mjs')).ROST : DE ? (await import('./rostdata-de.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
 export const L = n => ROST[n - 1][1];
 const LSV = n => ROST_SV[n - 1][1];
 // tider inne i repliker (s från replikens start): lovn = "Ett löv … två löv … tre löv" / "One leaf… two leaves… three leaves" (whisper + silencedetect)
 // de: "Ein Blatt… zwei Blätter… drei Blätter" (whisper -ml 1 + silencedetect på Mamas fil, 2026-12-15)
-export const ORD = { lovn: DE ? [0.12, 1.04, 2.17] : EN ? [1.35, 2.60, 3.96] : [1.74, 2.83, 3.95] };
+// pl: "Jeden listek… dwa listki… trzy listki" (whisper -ml 1 -dtw + silencedetect −32 dB på Julias fil, 2026-12-15)
+export const ORD = { lovn: PL ? [0.05, 1.22, 2.38] : DE ? [0.12, 1.04, 2.17] : EN ? [1.35, 2.60, 3.96] : [1.74, 2.83, 3.95] };
 export const GLES = 1.0, PAUS = 0.6, GISS = 3.0;   // reaktionsslaget i radens slut, luften mellan repliker, gisspausen
 
 const Y = 0.075, F = (p, e = 'glad', po = {}) => ({ p, e, po }), PUSH = { rikt: -0.8, bada: 1 };
@@ -79,7 +82,8 @@ const START = { vy: 'bord', parm: 0, kort: 0, fig: null, plockat: [], fjarde: 0,
 const ENG = { siffra: null, glimt: null, zz: null, skaka: null };   // gäller bara sin rad
 // en rad: rep = [replik, luft före]; d räknas ur replikerna + svans
 // rävens engelska tagningar (rav-gullig-en) är 7–11 dB starkare än de svenska (ebur128): ner till samma nivå
-const EN_VOL = DE   // DE: de tyska Hallo!/Tschüss! (rav-gullig-de/) lika starka som de engelska (ebur128, 2026-12-15)
+// PL: rävens hej är den svenska tagningen (polskt "hej"), hej då "Pa, pa!" (rav-gullig-pl/) har samma topp som den svenska: ingen ändring
+const EN_VOL = PL ? {} : DE   // DE: de tyska Hallo!/Tschüss! (rav-gullig-de/) lika starka som de engelska (ebur128, 2026-12-15)
   ? { 'rav-gullig/rav-gullig-1': 0.4, 'rav-gullig/rav-gullig-1b': 0.12, 'rav-gullig/rav-gullig-8': 0.36, 'rav-gullig/rav-gullig-8b': 0.48 }
   : { 'rav-gullig/rav-gullig-1': 0.47, 'rav-gullig/rav-gullig-1b': 0.35, 'rav-gullig/rav-gullig-8': 0.27, 'rav-gullig/rav-gullig-8b': 0.38 };
 // EN: ljudens tider flyttas med Shannys längd (före repliken orörda, inne i den i proportion, efter den med skillnaden); fast = tiderna redan rätt.
@@ -137,7 +141,7 @@ export const RADER = [
   R('35', 'Krattar', [[35, 0.4]], 0.4, 'Två tag till', { vy: 'krattar', fig: F(G2, 'glad', PUSH), kratta: krGrepp(G2), marklov: 8, drag: [G2[0] - TASS - 0.1, 0.46] }, [['kratta/kratta-3', 0.3, 0.45], ['kratta/kratta-1', 1.2, 0.45]]),
   R('36', 'Den mellanstora högen', [[36, 0.4]], GLES, 'Lika hög som igelkotten', { vy: 'ny', drag: null, hog2: 0.68 }, [['glimt/glimt-2', 0.2, 0.35]]),
   R('37', 'Krattar', [[37, 0.4]], 0.4, 'Två tag till', { vy: 'krattar', fig: F(G3, 'glad', PUSH), kratta: krGrepp(G3), marklov: 0, drag: [G3[0] - TASS - 0.1, 0.46] }, [['kratta/kratta-2', 0.3, 0.45], ['kratta/kratta-3', 1.2, 0.45]]),
-  R('38', 'Den stora högen', [[38, 0.5]], 2.2, 'Stor hög, räven jätteglad, två små skutt', { vy: 'ny-bred', drag: null, hog2: 1.1, fig: F([-0.26, 0.42], 'jatteglad', { strack: 0.02 }), kratta: [KF.p[0] + 0.3, KF.p[1] + 0.05, 0.32], ig: { p: IG, o: 'oppen' } }, [['glimt/glimt-1', 0.2, 0.35], [DE ? 'rav-fniss/rav-fniss-4' : 'rav-fniss/rav-fniss-3', 2.4, 0.6]]),
+  R('38', 'Den stora högen', [[38, 0.5]], 2.2, 'Stor hög, räven jätteglad, två små skutt', { vy: 'ny-bred', drag: null, hog2: 1.1, fig: F([-0.26, 0.42], 'jatteglad', { strack: 0.02 }), kratta: [KF.p[0] + 0.3, KF.p[1] + 0.05, 0.32], ig: { p: IG, o: 'oppen' } }, [['glimt/glimt-1', 0.2, 0.35], [DE || PL ? 'rav-fniss/rav-fniss-4' : 'rav-fniss/rav-fniss-3', 2.4, 0.6]]),
   R('39', 'Högen, närbild', [[39, 1.0]], 1.6, 'Igelkotten går in mellan halvorna', { vy: 'ny', ig: { p: [HOG2[0] - 0.12, HOG2[1] + 0.035], o: 'smal' }, fig: F([-0.26, 0.42], 'glad') }, [['smasteg/smasteg-1', 0.2, 0.3], ['prassel-lov/prassel-lov-1', 0.9, 0.4]]),
   R('40', 'Högen, räven', [[40, 0.8]], GLES, 'Rött, gult, brunt, ett på varje tal', { vy: 'ny-bred', fig: F(GS, 'glad', PUSH), ig: { p: [HOG2[0] + 0.12, HOG2[1] + 0.035], o: 'blund' }, tacke: 3, siffra: [[1, [HOG2[0] - 0.12, Y + 0.27, HOG2[1] + 0.09]], [2, [HOG2[0], Y + 0.3, HOG2[1] + 0.09]], [3, [HOG2[0] + 0.12, Y + 0.27, HOG2[1] + 0.09]]] }, (EN ? ORD.lovn.map(o => +(0.8 + o - 0.24).toFixed(2)) : [2.3, 3.4, 4.6]).map(x => ['prassel-lov/prassel-lov-1', x, 0.3]), true),
   R('41', 'Närbild', [[41, 1.0]], 2.0, 'Igelkotten blundar, högen andas', { vy: 'ny', fig: F([-0.26, 0.42]), zz: [HOG2[0] + 0.2, Y + 0.2, HOG2[1] + 0.05] }, []),

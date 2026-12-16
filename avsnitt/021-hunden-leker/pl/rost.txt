@@ -1,0 +1,31 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-hund  [happy] Och! Piesek!
+04-hej-hunden-hej  [happy] Cześć, piesku!
+05-hunden-har-visst  [warm] Oj, oj. Nie masz się czym bawić?
+06-vad-gor  [curious] Hmm… i co teraz?
+07-titta-kritan-ritar  [happy] Patrz, kredka coś rysuje!
+08-boll-varsagod-hunden  [happy] Piłka! Proszę, piesku.
+10-tack  [happy] Dziękujemy, kredko!
+11-puffar-hunden-bollen  [surprised] Och! Noskiem w piłkę!
+12-ni-pratar-visst  [laughs] Hau… hop! Hau… hop!
+13-bollen-hoppade-ner  [surprised] Ojej! Prosto do wiaderka!
+14-bollen-rulla  [curious] Turlamy piłkę?
+15-rulla-rulla-dar  [cheerful] Turlu, turlu… o! Za kaloszkiem.
+16-rulla-rulla-dar  [cheerful] Turlu, turlu… o! Za domkiem.
+17-ar-bollen-borta  [surprised] Oj! Nie ma piłki! Gdzie się podziała?
+18-hjalpa-hunden-se  [warm] Pomożesz pieskowi? Widzisz piłkę?
+19-dar-bakom-rutschkanan  [happy] Jest! Za zjeżdżalnią!
+20-rulla-rulla-dar  [cheerful] Turlu, turlu… jest!
+21-ar-hunden-glad  [happy] Hura! Masz swoją piłkę!
+24-leker-hunden-hopp  [cheerful] Zabawa! Hop, hop!
+25-hej-hunden-hej  [happy] Pa, pa, piesku! Pa, pa, piłko!
+26-hej-ses-snart  [warm] Do zobaczenia!
+stege-1-pa-taket  [surprised] Ups! Piłka na dachu!
+stege-2-hur-na  [curious] Za wysoko? Hmm… jak ją zdjąć?
+stege-3-ritar-igen  [happy] Zobacz! Kredka znowu rysuje!
+stege-4-en-stege  [happy] Drabinka! Proszę, piesku.
+stege-5-tack-kritan  [happy] Dziękujemy, kredko!
+stege-6-kliv  [cheerful] Krok… krok… krok!
+stege-7-ner-med-den  [happy] Jest piłka! Leci w dół!
+stege-8-ner-igen  [cheerful] I schodzimy na dół… hop!

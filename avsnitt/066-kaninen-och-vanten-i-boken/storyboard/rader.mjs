@@ -4,13 +4,16 @@ import { ROST as ROST_SV, UPPSKATTAD } from './rostdata.mjs';
 // Uppslag.js ger varje rad med replik 0,6 s extra (PAUS_EN), SLAG_EN nedan lägger reaktionsslag ovanpå. Rösten saktas aldrig ner.
 // DE: tyska (?de, DE=1): Mamas längder i rostdata-de.mjs (node verktyg/rostdata.mjs … --sprak de), 2026-12-15. EN är sann även för tyska: samma pauser och reaktionsslag.
 export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
-export const EN = DE || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
-export const ROST = DE ? (await import('./rostdata-de.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
+// PL: polska (?pl, PL=1), Julias längder i rostdata-pl.mjs (node verktyg/rostdata.mjs … --sprak pl), 2026-12-15. Som DE: EN är sann, samma pauser och reaktionsslag.
+export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
+export const EN = DE || PL || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+export const ROST = PL ? (await import('./rostdata-pl.mjs')).ROST : DE ? (await import('./rostdata-de.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
 export { UPPSKATTAD };
 // Ord inne i replikerna (s in i röstfilen) som bilden väntar på: 16 "åk"/"go", 47 andra vanten ("Två"/"Two"), 72 fågeln, 73 trädet, 75 pulkan.
 // sv: README/ljud/16-ord.json och boken.js (Sanna 2/12); en: whisper -ml 1 på Shannys filer.
 // de: whisper -ml 1 -dtw + silencedetect −32 dB på Mamas filer ("los", "zwei", "Vogel", "Baum", "Schlitten"), 2026-12-15
-export const ORDTID = DE ? { 16: 1.84, 47: 1.16, 72: 0.74, 73: 0.42, 75: 0.37 } : EN ? { 16: 1.69, 47: 1.35, 72: 0.62, 73: 0.6, 75: 0.72 } : { 16: 1.98, 47: 1.1, 72: 1.25, 73: 0.95, 75: 1.05 };
+// pl: "jedziemy", "dwie", "ptaszku", "drzewo", "sanki" (whisper -ml 1 -dtw + silencedetect −32 dB på Julias filer, 2026-12-15)
+export const ORDTID = PL ? { 16: 2.29, 47: 1.58, 72: 0.40, 73: 0.62, 75: 0.33 } : DE ? { 16: 1.84, 47: 1.16, 72: 0.74, 73: 0.42, 75: 0.37 } : EN ? { 16: 1.69, 47: 1.35, 72: 0.62, 73: 0.6, 75: 0.72 } : { 16: 1.98, 47: 1.1, 72: 1.25, 73: 0.95, 75: 1.05 };
 export const TITEL='Kaninen och vanten i boken', ROSTMAPP='kaninen-och-vanten-i-boken';
 export const MATTA=['vinterljud/vinterljud-2',0.24], GLES=0.55;
 export const L=n=>ROST[n-1][1];

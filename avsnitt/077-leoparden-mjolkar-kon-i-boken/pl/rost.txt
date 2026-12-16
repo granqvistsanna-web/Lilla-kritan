@@ -29,8 +29,8 @@
 26-tillbaka-ladan  [happy] A teraz wracamy do stodoły!
 27-hor-du  [curious] Słyszysz?
 28-vem-piper  [curious] Kto tam tak cichutko woła?
-29-kattungarna  [happy] Małe kotki!
-30-hej-kattungarna  [happy] Cześć, maluszki!
+29-kattungarna  [happy] Kociątka!
+30-hej-kattungarna  [happy] Cześć, kociątka!
 31-ocksa-mjolk  [curious] Wy też chcecie mleczka?
 32-for-liten  [surprised] O nie! Miseczka jest za mała.
 33-nagot-runt  [curious] Kredka rysuje coś okrągłego. Co to będzie?
@@ -41,8 +41,8 @@
 38-mjolk-pa-nosen  [surprised] Och! Masz mleko na nosku!
 39-kon-kom-ocksa  [happy] Zobacz, kto przyszedł! Krówka!
 46-kul-att-mjolka  [happy] Ale fajnie było doić krówkę!
-41-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+41-da-sager-vi-hej-da  [warm] Pora powiedzieć pa, pa!
 42-hej-da-hinken  [warm] Pa, pa, wiaderko!
 43-hej-da-kon  [warm] Pa, pa, krówko!
-44-hej-da-katterna  [warm] Pa, pa, kotku! Pa, pa, maluszki!
+44-hej-da-katterna  [warm] Pa, pa, kotku! Pa, pa, kociątka!
 45-hej-da-leoparden  [happy] Pa, pa, lamparciku! Do zobaczenia!

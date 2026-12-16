@@ -6,6 +6,8 @@ Ett litet rött leksaksplan från sidan, vänt åt höger, utan hjul, med en dju
 
 Urklippt med `verktyg/klistra.py`, kanten tunnad till 16 px med `verktyg/tunn_kant.py` (Sanna 2026-12-15: *"less thick white rim for plane"*, den tjocka i `cut/tjock-kant/`); bildens egen propeller är borttagen ur `cut/flygplan-oppet.png`. **Propellern, navet och hjulen ritas i kod** i 087:s `himlen.js` (Sanna 2026-12-15: *"make the propel in code"*, *"make plane wheels in code"*), i bildens 2272 × 1817 px med samma vita kant (30 px): två grå blad kring navet i (2045, 925) som trycks ihop och sträcks ut när de snurrar, navet framför dem, ett huvudhjul framför vingen (x 1530) och ett litet sporrhjul bak (x 560) på svarta ben som går in bakom kroppen. Förarplatsens botten ligger i (1250, 798): figurens midja där, figuren bakom kroppen.
 
+**I 3D (2026-12-15):** `verktyg/dela_flygplan.py` delar samma bild i `cut/flygplan-oppet-kropp.png` och `cut/flygplan-oppet-vinge.png` (designen orörd). I `himlen.js` ligger kroppen i 21 tunna lager, så att planet blir en tjock leksak med hunden i mitten, och vingen sticker ut mot oss. Då kan kameran åka runt planet och planet kan luta på riktigt.
+
 Används i: 087 Flygplanet (hunden flyger).
 
 ```prompt

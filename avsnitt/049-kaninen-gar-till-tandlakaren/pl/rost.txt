@@ -1,0 +1,49 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-hm-vad-blir-det  [curious] Hmm… co to będzie?
+03-en-tandborste  [happy] Och! Szczoteczka do zębów!
+04-hej-kaninen-hej-hej  [happy] Cześć, króliczku!
+05-titta-dar-ar-tandlakaren  [cheerful] Zobacz, to pani dentystka! Dzień dobry, pani doktor!
+06-idag-ar-kaninen-hos  [warm] Dziś wizyta u pani dentystki?
+07-oj-det-ar-en  [surprised] Ojej. Jaki duży fotel!
+08-kaninen-ar-visst-lite  [warm] Oj, oj. Nie chcesz usiąść?
+09-hm-vad-gor-vi  [curious] Hmm… i co teraz?
+10-titta-kritan-ritar-nagot  [happy] Patrz, kredka coś rysuje!
+11-en-elefant-varsagod-kaninen  [happy] Pluszowy słonik! Proszę, króliczku.
+12-tack-kritan  [happy] Dziękujemy, kredko!
+13-elefanten-ar-med-da  [happy sigh] Słonik jest z tobą. Od razu lepiej!
+14-upp-i-stolen-hopp  [cheerful] Hop na fotel! Hop… i hop!
+15-stolen-aker-upp-upp  [playful] Jedziemy w górę… w górę… w górę! Stop!
+16-oj-vad-hogt  [happy] Och, jak wysoko!
+17-titta-en-lampa-klick  [curious] Zobacz, lampka! Pstryk… świeci!
+18-forst-elefanten-klick-ljus  [happy] Najpierw słonik. Pstryk… świeci!
+19-nu-kaninen-klick-ljus  [happy] Teraz króliczek. Pstryk… świeci! [laughs] Ha, ha! Mrug, mrug!
+20-en-liten-spegel-med  [happy] Małe lusterko! Do oglądania ząbków!
+21-forst-elefanten-gapa-oj  [chuckles] Najpierw słonik. Buzia szeroko… och! Jaka długa trąba!
+22-kan-du-ocksa-gapa  [playful] Szeroko, szeroko…
+23-aaa  [playful] Aaa!
+24-nu-kaninen-gapa-aaa  [happy] Teraz króliczek. Buzia szeroko… aaa! Jeden, dwa, trzy!
+25-vilka-stora-tander-fina  [happy] Ale duże ząbki! Piękne!
+28-nu-ska-tandlakaren-borsta  [surprised] Czas na mycie ząbków. Hmm… gdzie jest szczoteczka?
+29-tandlakaren-hittar-inte-tandborsten  [curious] Ojej. Pani dentystka nie może jej znaleźć!
+30-kan-du-hjalpa-tandlakaren  [warm] Pomożesz pani dentystce? Widzisz szczoteczkę?
+31-ja-dar-i-fickan  [happy] Jest! W kieszonce!
+32-forst-elefanten-borsta-borsta  [happy] Najpierw słonik. Szoru, szoru, szoru.
+33-nu-kaninen-borsta-borsta  [happy] Teraz króliczek. Szoru, szoru… jak błyszczą!
+34-tandlakaren-undrar-ater-kaninen  [curious] Hmm… jesz cukierki, króliczku?
+35-bara-ibland-det-ar  [warm] Tylko czasami? To dobrze!
+36-och-borstar-kaninen-tanderna  [curious] A myjesz ząbki?
+37-ja-varje-morgon-och  [happy] Tak! Rano i wieczorem!
+38-borstar-du-ocksa-tanderna  [warm] A ty też myjesz ząbki?
+39-bra  [happy] Super!
+40-stolen-aker-ner-hopp  [playful] Jedziemy w dół… i hop!
+41-titta-kritan-ritar-igen  [happy] Patrz! Kredka znowu rysuje.
+42-en-glad-tand-ett  [happy] Wesoły ząbek! Naklejka!
+43-till-kaninen  [happy] Jedna dla króliczka.
+44-elefanten-far-ocksa-en  [laughs] I jedna dla słonika!
+45-bra-kaninen-nu-ar  [warm] Brawo, króliczku! Już po wszystkim!
+46-ska-vi-saga-tack  [warm] Dziękujemy, pani doktor!
+47-tack-tandlakaren  [chuckles] Pani doktor też kiwa głową!
+48-hej-da-tandlakaren  [happy] Do widzenia, pani doktor!
+49-hej-da-kaninen-hej  [happy] Pa, pa, króliczku! Pa, pa, słoniku!
+50-hej-da-vi-ses  [warm] Do zobaczenia! [chuckles]
+51-du-ska-fa-sitta  [warm] Ten fotel jest dla ciebie, króliczku! Pani dentystka obejrzy ci ząbki.

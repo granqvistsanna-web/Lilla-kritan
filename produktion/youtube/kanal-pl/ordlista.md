@@ -27,12 +27,18 @@ Gäller alla `avsnitt/*/pl/rost.txt`. Skriven 13 dec 2026 av Claude. **Ingen pol
 | hink / spade / sandslott | wiaderko / łopatka / zamek z piasku |
 | blåbär / buske / korg / stubbe | jagoda, jagody / krzaczek / koszyk / pieniek |
 | äpple / pall, trappsteg | jabłko, jabłka / schodki |
+| skottkärra / kratta / vattenkanna / fågelskrämma | taczka (singular, alla avsnitt) / grabki / konewka / strach na wróble |
+| tandläkaren | pani dentystka; i tilltal *pani doktor* |
 | klossar / cirkel, fyrkant, trekant / hål | klocki / kółko, kwadrat, trójkąt / dziurka |
 | lampa / tänd, släck (klick) / nalle / god natt | lampka / pstryk / miś / dobranoc, słodkich snów |
 | potta / kissa, kiss / toapapper / klistermärke | nocniczek / siusiu / papier toaletowy / naklejka |
 | frukost / smörgås / glas mjölk | śniadanko / kanapka / szklanka mleka |
 | badboll / propp / vass / smultron / grässtrå | piłka plażowa / zatyczka / trzciny / poziomka, poziomki / trawka |
 | morot / frön / odlingslåda / moln | marchewka / nasionka / grządka / chmurka |
+| säng / kudde / täcke / måne / gäsp, gäspa | łóżko / poduszka / kołderka / księżyc / ziew, ziewać |
+| leksaker / bil / radio / boll | zabawki / autko / radio / piłka |
+| sandkaka / klapp, klapp / sandlåda / lekplats / ute | babka z piasku / klep, klep / piaskownica / plac zabaw / na dworze |
+| badring / våg / gungand / gunga | kółko do pływania / fala, fale / kaczka na sprężynie, sedan *kaczka* / buju, buju, bujać się |
 | tittut | A kuku! |
 | räkna i takt med en rörelse | Raz, dwa, trzy! |
 | räkna saker | jeden, dwa, trzy (femininum: jedna, dwie, trzy; neutrum: jedno, dwa, trzy) |
@@ -46,7 +52,7 @@ Gäller alla `avsnitt/*/pl/rost.txt`. Skriven 13 dec 2026 av Claude. **Ingen pol
 | katten / kattungarna | kotek / kotki | m | kotku / kotki |
 | björnen | miś | m | misiu |
 | lammet | baranek | m | baranku |
-| zebran | zebra | f | zeberko (låter nästan som *żeberko*, revben: använd sällan, hellre *Cześć!*) |
+| zebran | zebra | f | zebro (026, 027); undvik *zeberko*, som låter nästan som *żeberko*, revben |
 | musen | myszka | f | myszko |
 | grodan | żabka | f | żabko |
 | leoparden | lamparcik | m | lamparciku (osäker) |
@@ -54,6 +60,13 @@ Gäller alla `avsnitt/*/pl/rost.txt`. Skriven 13 dec 2026 av Claude. **Ingen pol
 | kon | krówka | f | krówko |
 | ankungen / mullvaden | kaczuszka / krecik | f / m | kaczuszko / kreciku |
 | fåglarna / ekorren | ptaszki / wiewiórka | ptaszek m, wiewiórka f | ptaszki / wiewiórko |
+| grisen | świnka | f | świnko |
+| hunden | piesek | m | piesku |
+| hästen / åsnan | konik / osiołek | m | koniku / osiołku |
+| hönan / kycklingen | kurka / kurczaczek | f / m | kurko / kurczaczku |
+| kattungarna (076) | kociątka | n | kociątka |
+| igelkotten | jeżyk | m | jeżyku |
+| pandan | panda | f | pando |
 
 Verb i dåtid och adjektiv följer genus: *lisek zmókł*, *zebra zmokła*. Aldrig egna namn.
 

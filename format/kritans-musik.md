@@ -173,6 +173,10 @@ Sanna: *"can we have just ground and look inside ground instead?"* och *"only sh
 - Det som dras upp går rakt upp tills det är helt ute och vrids först sedan i famnen.
 - Det som gungar på marken lyfts lite, så att hörnen inte går ner i gräset.
 
+### När vi flyger (087) *(förslag, väntar på Sanna)*
+
+En liten rund jord i 3D rullar under planet och kameran åker runt det, se `avsnitt/087-flygplanet/storyboard/varlden.js` (`jorden`, `saker`, `molnhav`, `molnbank`, `rok`, `fallskarm`, `regnbage`). Få saker, en färg per sak, kritstreck i mark och vatten men en ren, slät himmel utan krita (Sanna 2026-12-15: *"odd texture to blue sky"*, *"too cluttered"*).
+
 ## Figurerna
 
 - **En huvudfigur**, och högst en vän som kommer in halvvägs.
@@ -184,6 +188,8 @@ Sanna: *"can we have just ground and look inside ground instead?"* och *"only sh
 - **Ta bort vännen ur bild när raden handlar om något annat** (Sanna om *"Sakta ner"*: *"no horse here"*). Låt den gå ut själv i god tid.
 
 ## Ljudet
+
+**Sången läggs på en enda gång.** Om scenen har sången i `extra` ligger den redan i scenfilmens ljud. Lägger man på `sang.m4a` en gång till låter sången konstigt och burkig (087, Sanna 2026-12-15: *"song sounds odd"*).
 
 Sången, oförändrad och hel, är alltid starkast. Effekterna är få och svaga (0,2–0,5 i 082) och ligger på handlingen: plask, knaper, hopp, ett *jippi-4*. Olika sånger är olika starkt inspelade, så ställ volymen per sång och mät slutfilmen (−14 LUFS, topp högst −1,5 dBFS).
 

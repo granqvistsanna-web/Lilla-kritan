@@ -7,8 +7,10 @@
 // Shanny är snabbare än Malin: rösten saktas inte ner, i stället PAUS efter varje replik (räknas in i längden, så att L() och scenen följer med),
 // VANTA (grisens svar väntar tills en längre engelsk replik är slut) och SLAG, ett reaktionsslag i slutet av raden (minnet malin-taltempo).
 export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+// PL=1 eller ?pl: polska versionen (Julia, rostdata-pl.mjs), samma tajming som EN (2026-12-15).
+export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
 const PAUS = 0.6;
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST.map(([n, l]) => [n, l ? +(l + PAUS).toFixed(2) : 0]) : [
+export const ROST = (EN || PL) ? (await import(PL ? './rostdata-pl.mjs' : './rostdata-en.mjs')).ROST.map(([n, l]) => [n, l ? +(l + PAUS).toFixed(2) : 0]) : [
   ['01-kritan-ritar', 1.78], ['02-vad-blir-det', 2.07], ['03-en-gris', 2.91], ['04-hej-grisen', 1.10], ['05-smutsig', 2.76],
   ['06-bada', 1.44], ['07-vill-inte-bada', 3.15], ['08-vad-gor-vi', 2.09], ['09-kritan-ritar-nagot', 2.59], ['10-badanka', 3.40],
   ['11-vad-sager-man', 0.91], ['12-tack', 0.64], ['13-hoppar-i', 3.08], ['14-inte-dumt', 2.50], ['15-pratar', 1.98],
@@ -22,7 +24,10 @@ export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST.map(([n, l]) =
 export const L = n => ROST[n - 1][1];
 // var "borta!" börjar i replikerna (silencedetect −35 dB, tagning 4); leran försvinner exakt där. Mät om om tagningen byts.
 // Alla ordtider inne i replikerna (receptändring 3). Engelska 2026-12-04: "gone" efter pausen (silencedetect −35 dB), "pop" i 24 likaså.
-export const ORD = EN
+// Polska 2026-12-15 (Julia): "i nie ma!" börjar efter pausen (silencedetect −35 dB), "pyk" i 24 efter Fff och 35 mätta om efter omtagning (−35 dB).
+export const ORD = PL
+  ? { borta: { 19: 2.70, 20: 2.51, 35: 1.48 }, plopp: 0.71 }
+  : EN
   ? { borta: { 19: 3.06, 20: 3.05, 35: 1.56 }, plopp: 0.72 }
   : { borta: { 19: 3.41, 20: 3.23, 35: 1.88 } };   // replikens längd: raderna i tagning 3 räknar sina tider från den
 export const BORTA = ORD.borta;
@@ -112,13 +117,13 @@ for (const r of RADER) if (['5b', '12a', '16b', '18c'].includes(r.id)) r.d += 1;
 // VANTA: { rad: [t0, dt, längre] } – raden står still dt s vid t0 (grisen står ändå still där), så att svaret kommer efter Shannys längre replik.
 // Repliker och ljud efter t0 flyttar med; scenen gör samma sak med sina egna tider (vtid i badet/index.html). längre = false: radens
 // längd räknas redan ur L() och har vuxit med repliken.
-export const VANTA = EN ? { '6': [1.3, 1.75, false], '7': [0.9, 0.85, true], '12b': [4.0, 0.3, true] } : {};
+export const VANTA = (EN || PL) ? { '6': [1.3, 1.75, false], '7': [0.9, 0.85, true], '12b': [4.0, 0.3, true] } : {};
 export const vtid = (id, o) => { const v = VANTA[id]; return v && o >= v[0] ? o + v[1] : o; };
 const SEN = 0.35;   // scenens fördröjning av repliken (badet/index.html)
 // Reaktionsslag (s) efter frågor och händelser: grisens svar, öronen, hoppet eller leendet hinner synas före nästa replik.
 const SLAG = { '1': 0.6, '2': 0.5, '2b': 0.4, '3': 0.6, '4': 0.8, '5c': 0.6, '5e': 0.6, '5f': 0.4, '6': 0.6, '7': 0.5, '7b': 0.4, '8': 0.8,
   '9': 0.6, '10': 0.5, '11': 0.6, '12b': 0.6, '13': 0.6, '14': 0.6, '15': 0.6, '17': 0.6, '18c': 0.6, '18d': 0.4 };
-if (EN) for (const r of RADER) {
+if (EN || PL) for (const r of RADER) {
   const v = VANTA[r.id];
   if (v) { r.malin = r.malin?.map(([n, o]) => [n, vtid(r.id, o)]); r.ljud = r.ljud?.map(([f, o, ...x]) => [f, vtid(r.id, o), ...x]); if (v[2]) r.d += v[1]; }
   if (r.id === '18b') r.malin = [[24, 1.7 - ORD.plopp - SEN]];   // "Fff … pop!": "pop" där bubblan spricker (18c 0,1 s), Fff medan den växer

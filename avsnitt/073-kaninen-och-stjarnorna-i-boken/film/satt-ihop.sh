@@ -5,9 +5,9 @@
 # Prenumerera-kortet: produktion/youtube/prenumerera. Mixen som 058: effekterna +6 dB; mastras i två pass till −14 LUFS / −1,5 dBTP, AAC 192k → film/avsnitt-073.mp4.
 # --en: engelska versionen (boken-en, prenumerera-en) → film/avsnitt-073-en.mp4 (2026-12-04)
 set -e
-X=""; [ "$1" = --en ] && X=-en; [ "$1" = --de ] && X=-de   # --de: tyska (2026-12-15)
+X=""; [ "$1" = --en ] && X=-en; [ "$1" = --de ] && X=-de; [ "$1" = --pl ] && X=-pl   # --de: tyska, --pl: polska (2026-12-15)
 cd "$(dirname "$0")/.."
-if [ -n "$X" ]; then UT=film/avsnitt-073-en.mp4; else UT=${1:-film/avsnitt-073.mp4}; fi
+if [ -n "$X" ]; then UT=film/avsnitt-073$X.mp4; else UT=${1:-film/avsnitt-073.mp4}; fi   # förut gick alla språk till -en.mp4 (rättat 2026-12-15)
 PREN=../../produktion/youtube/prenumerera
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
 T=film/.tmp; mkdir -p $T

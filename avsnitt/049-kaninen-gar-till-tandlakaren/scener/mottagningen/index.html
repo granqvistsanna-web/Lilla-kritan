@@ -87,7 +87,7 @@ const bump = (a, b, t) => (t <= a || t >= b) ? 0 : Math.sin(Math.PI * (t - a) / 
 const lerp2 = (A, B, k) => [lerp(A[0], B[0], k), lerp(A[1], B[1], k)];
 let TT = 0, RAD_L = [], RR = {}, ROSTER = [], DURATION = 0, CUR = null, ORD = {};
 // ?en: engelska versionen (rader-en.json med ORD, Shannys röst i roster/kaninen-gar-till-tandlakaren-en/, hej, hej då och bra ur effekter/*-en/), 2026-12-05 som 046
-const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';
+const EN = new URLSearchParams(location.search).has('en'), PL = new URLSearchParams(location.search).has('pl'), X = PL ? '-pl' : EN ? '-en' : '';   // ?pl: polska (Julia, roster/…-pl/, rader-pl.json)
 const SVART = 0.6;
 const ML = n => ROSTER[n - 1][1];
 const MT = (i = 0) => (CUR.malin || [])[i]?.[1] ?? 0;
@@ -555,17 +555,20 @@ const VOL = f => /^doktor-/.test(f) ? 0.8 : /^kanin-/.test(f) ? 0.85 : /^(glitte
 const EN_LJUD = { 'kanin-gullig/kanin-hej-1': 'kanin-gullig-en/kanin-hej-1', 'kanin-gullig/kanin-hejda-1': 'kanin-gullig-en/kanin-hejda-3',
   'doktor-hej/doktor-hej-2': 'doktor-hej-en/doktor-hej-2', 'doktor-hejda/doktor-hejda-1': 'doktor-hejda-en/doktor-hejda-1',
   'doktor-bra/doktor-bra-1': 'doktor-bra-en/doktor-bra-1', 'doktor-bra/doktor-bra-2': 'doktor-bra-en/doktor-bra-1', 'doktor-bra/doktor-bra-3': 'doktor-bra-en/doktor-bra-1' };
+// ?pl: kaninens "Hej då!" → "Pa, pa!" (kanin-gullig-pl/, som 064); tandläkarens "Hej då!" och "Bra!" → ordlösa doktor-mhm (whisper -l pl/sv/en, 15/12). "Hej!" kvar (polsk hälsning).
+const PL_LJUD = { 'kanin-gullig/kanin-hejda-1': 'kanin-gullig-pl/kanin-hejda-2', 'doktor-hejda/doktor-hejda-1': 'doktor-mhm/doktor-mhm-2',
+  'doktor-bra/doktor-bra-1': 'doktor-mhm/doktor-mhm-1', 'doktor-bra/doktor-bra-2': 'doktor-mhm/doktor-mhm-2', 'doktor-bra/doktor-bra-3': 'doktor-mhm/doktor-mhm-3' };
 const ROSTMAPP = 'assets/ljud/roster/kaninen-gar-till-tandlakaren';   // + X; skriven så att qa-scen.py hittar mappen
 const RITLANGD = { '01a': 2.8, '6a': 4.6, '16a': 3.0, '31a': 2.0 };
 function ljud() {
   const ut = [];
   for (const r of RAD_L) {
     for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: ROSTMAPP + X + `/${ROSTER[n - 1][0]}.m4a`, vol: 1.0 });
-    for (const [f, o] of r.ljud || []) if (f) ut.push({ t: r.s + o, fil: E + (EN && EN_LJUD[f] || f) + '.m4a', vol: VOL(f),
+    for (const [f, o] of r.ljud || []) if (f) ut.push({ t: r.s + o, fil: E + ((PL ? PL_LJUD[f] : EN && EN_LJUD[f]) || f) + '.m4a', vol: VOL(f),
       ...(/^krita-ritar/.test(f) ? { loop: true, langd: RITLANGD[r.id] ?? 3, fade: 0.4 } : /^smasteg/.test(f) ? { loop: true, langd: 2.8, fade: 0.4 } : {}) });
   }
   // ?en: ingen slinga, som de andra engelska bilderböckerna (Sanna 5/12, 046: "remove music")
-  if (!EN) ut.push({ t: 0.2, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: 0.05, langd: DURATION - 0.2, loop: true, fadeIn: 1.5, fade: 3.0 });
+  if (!EN && !PL) ut.push({ t: 0.2, fil: 'assets/ljud/musik/abc-bad-lang.m4a', vol: 0.05, langd: DURATION - 0.2, loop: true, fadeIn: 1.5, fade: 3.0 });
   return ut.filter(c => c.t < DURATION);
 }
 

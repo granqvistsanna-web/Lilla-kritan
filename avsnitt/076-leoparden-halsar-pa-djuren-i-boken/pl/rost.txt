@@ -58,7 +58,7 @@
 53-ska-vi-rakna  [cheerful] Policzmy zwierzątka!
 54-en-till-sju  [happy] Jeden. Dwa. Trzy. Cztery. Pięć. Sześć. Siedem!
 55-sju-djur  [happy] Siedem zwierzątek!
-76-vad-kul-halsa  [happy] Ale fajnie było odwiedzić zwierzątka!
+76-vad-kul-halsa  [happy] Jak miło było odwiedzić zwierzątka!
 77-dags-att-saga-hej-da  [warm] Przyjdziemy tu jeszcze. A teraz robimy pa, pa!
 78-hej-da-stallet  [warm] Pa, pa, stajnio!
 79-hej-da-hasten-asnan  [warm] Pa, pa, koniku! Pa, pa, osiołku!

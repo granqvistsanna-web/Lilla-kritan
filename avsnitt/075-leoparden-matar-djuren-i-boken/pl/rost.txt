@@ -66,7 +66,7 @@
 92-tre-kycklingar  [happy] Jeden, dwa, trzy! Trzy małe kurczaczki!
 60-alla-fatt-mat  [happy] Hura! Wszystkie zwierzątka najedzone!
 93-bra-jobbat  [warm] Brawo, lamparciku!
-50-tillbaka-pa-garden  [happy] Wróciliśmy na farmę!
+50-tillbaka-pa-garden  [happy] Wracamy do zwierzątek!
 78-alla-djuren  [happy] Patrz, wszystkie zwierzątka!
 36-fin-dag  [warm] Och, jaki piękny dzień na farmie!
 39-da-sager-vi-hej-da  [warm] No to robimy pa, pa!

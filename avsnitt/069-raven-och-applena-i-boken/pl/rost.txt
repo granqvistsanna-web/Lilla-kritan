@@ -1,0 +1,48 @@
+01-titta-en-bok  [warm] Zobacz! Książeczka!
+02-host-i-boken  [happy] Och! W książeczce jest jesień!
+03-appeltrad  [warm] Patrz, jabłonki! Ile jabłek!
+04-hej-raven  [happy] Cześć, lisku!
+05-plocka-applen  [curious] Chcesz zbierać jabłka, lisku?
+06-applena-ar-mogna  [warm] Tak! Jabłka są już dojrzałe.
+07-var-ska-applena-ligga  [curious] Hmm… a gdzie włożymy jabłka?
+08-kritan-ritar-runt  [warm] Zobacz, kredka rysuje coś okrągłego!
+09-ett-hjul  [curious] Kółko! Hmm… co to będzie?
+10-en-skottkarra  [happy] Taczka! Proszę, lisku.
+11-tack-kritan  [happy] Dziękujemy, kredko!
+12-raven-skakar  [cheerful] A teraz trzęsiemy jabłonką!
+13-ett-apple  [warm] Jedno jabłko.
+14-tva-applen  [warm] Dwa jabłka.
+15-tre-applen  [happy] Trzy jabłka!
+16-apple-pa-huvudet  [surprised] Ups! Jabłko na główce!
+17-applet-rullar-ivag  [chuckles] Ha, ha! I turla się, turla!
+18-ska-du-hamta  [curious] Lisku, przyniesiesz to jabłko?
+19-ta-med-skottkarran  [cheerful] Dobry pomysł! Weź taczkę!
+20-hjulet-snurrar  [playful] Kółko się kręci, kręci, kręci!
+21-ser-du-applet  [curious] Gdzie teraz jest jabłko? Widzisz je?
+22-vid-lovhogen  [happy] Tam jest! Przy górce liści.
+23-lovhogen-snarkar  [surprised] Posłuchaj… liście chrapią!
+24-vem-snarkar  [curious] Kto tam tak chrapie?
+25-en-igelkott  [happy] Jeżyk! Cześć, jeżyku!
+26-smakar-pa-applet  [chuckles] Jeżyk próbuje jabłka. Mniam!
+27-sova-hela-vintern  [warm] Och, jak ziewa! Jeże śpią całą zimę.
+28-loven-blaser-bort  [surprised] Ojej! Wszystkie liście odleciały!
+29-inga-lov-att-sova-i  [curious] Hmm… gdzie teraz będzie spał jeżyk?
+30-kritan-ritar-langt  [curious] Kredka rysuje coś długiego. Co to będzie?
+31-en-kratta  [happy] Grabki! Proszę, lisku.
+32-tack-for-krattan  [happy] Dziękujemy, kredko!
+33-kratta-lov-1  [playful] Grabimy, grabimy… liście!
+34-en-liten-lovhog  [warm] Mała górka.
+35-kratta-lov-2  [playful] Grabimy, grabimy… liście!
+36-en-mellanstor-lovhog  [warm] Większa górka.
+37-kratta-lov-3  [playful] Grabimy, grabimy… liście!
+38-en-stor-lovhog  [happy] Wielka górka liści!
+39-kryper-in  [warm] Wtul się w liście, jeżyku.
+40-raven-baddar-om  [warm] Jeden listek… dwa listki… trzy listki. Gotowe!
+41-god-natt  [warm] Dobranoc, jeżyku.
+42-ater-tyst  [warm] Chrup, chrup. Ciii, cichutko.
+43-hej-da-appeltraden  [warm] Pa, pa, jabłonki!
+44-hej-da-skottkarran  [playful] Pa, pa, taczko! Pa, pa, grabki!
+45-sov-gott  [warm] Pa, pa, jeżyku. Słodkich snów.
+46-hej-da-raven  [warm] Pa, pa, lisku!
+47-vi-ses-snart  [warm] Pa, pa! Do zobaczenia!
+48-fin-dag  [happy] Ale to był piękny jesienny dzień!

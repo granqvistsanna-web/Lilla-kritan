@@ -1,0 +1,56 @@
+# YouTube (polska) – Avsnitt 024 Baranek się ubiera
+
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
+
+Utkast 15 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
+
+**Intro:** 2D-bok, filmen börjar med det polska serieintrot som planerades i omgång 2 (förslag *Historyjki o zwierzątkach!*, inte byggt än). Inget eget intro i `pl/rost.txt`: den filen får ingen kommentarsrad, eftersom `eleven-tagning.py` läser varje rad som en replik.
+
+**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel. Första kapitlet tar med serieintrot.
+
+Inga CC BY-krediter behövs (rösten och effekterna är ElevenLabs eller CC0; se `en/youtube.md`).
+
+## Titel
+
+```
+Baranek się ubiera 🐑🧦 | Bajka dla dzieci: Gdzie są kaloszki? | Mała Kredka
+```
+
+## Beskrivning
+
+```
+Cześć, baranku! Chcesz pobawić się na dworze? To najpierw się ubierzemy! Oj, oj, nie chcesz? Patrz, kredka rysuje czapkę! Dziękujemy, kredko! Czapka na główkę. A gdzie jest baranek? A kuku! Teraz skarpetki: wciągamy, wciągamy… i już! A kaloszki? Gdzie się podziały? Pomożesz barankowi je znaleźć? Są, za stołeczkiem! Już ubrany. Tup, tup, tup!
+
+Rysowana książeczka dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: gdzie jest baranek? A kuku! Gdzie są kaloszki? Tupiemy razem: tup, tup, tup!
+
+0:00 Kredka rysuje. Co to będzie?
+[rad 03] Och, baranek! Cześć, baranku!
+[rad 06] Najpierw się ubierzemy. Nie chcesz?
+[rad 09] Kredka rysuje czapkę
+[rad 11] Dziękujemy, kredko! Czapka na główkę
+[rad 14] Gdzie jest baranek? A kuku!
+[rad 18] Ubieramy się: skarpetki
+[rad 21] Gdzie są kaloszki?
+[rad 23] Są! Za stołeczkiem
+[rad 25] Tup, tup, tup!
+[rad 27] Pa, pa, baranku!
+
+Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
+
+Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłodszych.
+
+#bajkidladzieci #małakredka #ubieranie
+```
+
+## Taggar
+
+```
+bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, bajki o zwierzątkach, ubieranie, ubieranie się, nauka ubierania, baranek, owieczka, czapka, skarpetki, kalosze, kaloszki, a kuku, zabawa w a kuku, codzienne czynności, pierwsze słowa, nauka mówienia, mała kredka
+```
+
+## Inställningar
+
+- Målgrupp: Ja, det är gjort för barn
+- Språk: Polska
+- Synlighet: Sanna bestämmer datum
+- Spellistor: finns inte än på kanalen
