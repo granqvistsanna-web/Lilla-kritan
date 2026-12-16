@@ -1,5 +1,5 @@
 {
- "at": 1797448653,
+ "at": 1797448730,
  "jobb": [
   {
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet --de",
@@ -167,6 +167,11 @@
    "text": "produktion/youtube/prenumerera. --de",
    "vad": "sätter ihop",
    "koad": 1797448653
+  },
+  {
+   "text": "avsnitt/082-traktorn-kor-i-boken",
+   "vad": "sätter ihop",
+   "koad": 1797448730
   }
  ]
 }
