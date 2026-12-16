@@ -1,5 +1,5 @@
 {
- "at": 1797438550,
+ "at": 1797438552,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken --de",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen",
    "vad": "förhandsvisning",
-   "koad": 1797438550
+   "koad": 1797438550,
+   "start": 1797438550
   }
  ]
 }
