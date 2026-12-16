@@ -1,5 +1,5 @@
 {
- "at": 1797452171,
+ "at": 1797452192,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
@@ -120,6 +120,11 @@
    "start": 1797452162,
    "slut": 1797452171,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/089-baten-guppar/scener/havet",
+   "vad": "render",
+   "koad": 1797452191
   }
  ]
 }
