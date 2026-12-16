@@ -1,5 +1,5 @@
 {
- "at": 1797455365,
+ "at": 1797455366,
  "jobb": [
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "kort bit",
-   "koad": 1797455364
+   "koad": 1797455364,
+   "start": 1797455364
   }
  ]
 }
