@@ -22818,5 +22818,125 @@
   "at": 1797451031501,
   "render": "2026-12-16 16:13 (Fix 16/12 em: fågeln med ben, mindre, vänder sig lugnt (speglas), flyger in genom hjärtat; lugnare rörelser; hjulet fälls in; hunden sitter kvar i planet; gula blinket borta; bondgårdssolen; randig ballong)",
   "fixedAt": 1797452026151
+ },
+ "eh3q0sy4cmmxq8mlqk": {
+  "ep": "082-en",
+  "time": "1:07",
+  "sec": 67,
+  "tags": [],
+  "note": "skip dancing and just have horse eat",
+  "fixed": false,
+  "at": 1797432039308,
+  "render": "2026-12-16 15:38 (Round 2: real-speed motion on the English beats, actions on the English words (Go/vroom leans and puffs, carrots on big/small, hills on up and down, splash, stop, three hops), break = one bite then an 8-beat dance)"
+ },
+ "8p8z8vwlq5mxqllbni": {
+  "ep": "MIX-bauernhof-de",
+  "time": "5:22",
+  "sec": 322,
+  "tags": [],
+  "note": "we need to mix in some gissa teckning and puzzles in between",
+  "fixed": false,
+  "at": 1797453814590,
+  "render": "2026-12-16 21:31 (077, 075, 076, 080)"
+ },
+ "z6mapifc8pmxqllzl8": {
+  "ep": "089",
+  "time": "0:10",
+  "sec": 10,
+  "tags": [],
+  "note": "make brygga se ut som den är connected to something and not an island",
+  "fixed": false,
+  "at": 1797453845612,
+  "render": "2026-12-16 21:30 (Förhandsvisning: hela sången med valen, bryggan, fiskarna och titeln. Körprovets fyra ändringar: tydligare öar, blåser på blåsa, flytande rörelse i takt, pandan lite åt höger)"
+ },
+ "wrnufamhzqmxqlmd7j": {
+  "ep": "089",
+  "time": "0:12",
+  "sec": 12,
+  "tags": [],
+  "note": "add more green hills to bg to create better horisont",
+  "fixed": false,
+  "at": 1797453863263,
+  "render": "2026-12-16 21:30 (Förhandsvisning: hela sången med valen, bryggan, fiskarna och titeln. Körprovets fyra ändringar: tydligare öar, blåser på blåsa, flytande rörelse i takt, pandan lite åt höger)"
+ },
+ "rvko7b9jpdmxqln0l6": {
+  "ep": "089",
+  "time": "0:19",
+  "sec": 19,
+  "tags": [],
+  "note": "plish rope animation and fade out, or go in inside boat",
+  "fixed": false,
+  "at": 1797453893562,
+  "render": "2026-12-16 21:30 (Förhandsvisning: hela sången med valen, bryggan, fiskarna och titeln. Körprovets fyra ändringar: tydligare öar, blåser på blåsa, flytande rörelse i takt, pandan lite åt höger)"
+ },
+ "yul1518axqmxqlnfoa": {
+  "ep": "089",
+  "time": "0:23",
+  "sec": 23,
+  "tags": [],
+  "note": "no arms dissapear on dance please",
+  "fixed": false,
+  "at": 1797453913114,
+  "render": "2026-12-16 21:30 (Förhandsvisning: hela sången med valen, bryggan, fiskarna och titeln. Körprovets fyra ändringar: tydligare öar, blåser på blåsa, flytande rörelse i takt, pandan lite åt höger)"
+ },
+ "xxsqq9id40mxqlnsr2": {
+  "ep": "089",
+  "time": "0:33",
+  "sec": 33,
+  "tags": [],
+  "note": "better panda danicing",
+  "fixed": false,
+  "at": 1797453930062,
+  "render": "2026-12-16 21:30 (Förhandsvisning: hela sången med valen, bryggan, fiskarna och titeln. Körprovets fyra ändringar: tydligare öar, blåser på blåsa, flytande rörelse i takt, pandan lite åt höger)"
+ },
+ "gl5d8dqhapmxqlopt3": {
+  "ep": "089",
+  "time": "0:53",
+  "sec": 53,
+  "tags": [],
+  "note": "we need to consider how to add visual instrest more. look at flygplan song and camera movements",
+  "fixed": false,
+  "at": 1797453972903,
+  "render": "2026-12-16 21:30 (Förhandsvisning: hela sången med valen, bryggan, fiskarna och titeln. Körprovets fyra ändringar: tydligare öar, blåser på blåsa, flytande rörelse i takt, pandan lite åt höger)"
+ },
+ "jhflv02rv8mxqlp6ll": {
+  "ep": "089",
+  "time": "0:47",
+  "sec": 47,
+  "tags": [],
+  "note": "looks like shadow of whale is backwards",
+  "fixed": false,
+  "at": 1797453994665,
+  "render": "2026-12-16 21:30 (Förhandsvisning: hela sången med valen, bryggan, fiskarna och titeln. Körprovets fyra ändringar: tydligare öar, blåser på blåsa, flytande rörelse i takt, pandan lite åt höger)"
+ },
+ "a3hubwqr9kmxqlpqui": {
+  "ep": "089",
+  "time": "1:07",
+  "sec": 67,
+  "tags": [],
+  "note": "whale should be huge",
+  "fixed": false,
+  "at": 1797454020906,
+  "render": "2026-12-16 21:30 (Förhandsvisning: hela sången med valen, bryggan, fiskarna och titeln. Körprovets fyra ändringar: tydligare öar, blåser på blåsa, flytande rörelse i takt, pandan lite åt höger)"
+ },
+ "inwfhbnphkmxqlq9te": {
+  "ep": "089",
+  "time": "1:17",
+  "sec": 77,
+  "tags": [],
+  "note": "i think we need new whale a version from the side",
+  "fixed": false,
+  "at": 1797454045490,
+  "render": "2026-12-16 21:30 (Förhandsvisning: hela sången med valen, bryggan, fiskarna och titeln. Körprovets fyra ändringar: tydligare öar, blåser på blåsa, flytande rörelse i takt, pandan lite åt höger)"
+ },
+ "8yld99ntb2mxqlqsgw": {
+  "ep": "089",
+  "time": "1:35",
+  "sec": 95,
+  "tags": [],
+  "note": "again no island brygga",
+  "fixed": false,
+  "at": 1797454069664,
+  "render": "2026-12-16 21:30 (Förhandsvisning: hela sången med valen, bryggan, fiskarna och titeln. Körprovets fyra ändringar: tydligare öar, blåser på blåsa, flytande rörelse i takt, pandan lite åt höger)"
  }
 }
