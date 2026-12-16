@@ -1,5 +1,5 @@
 {
- "at": 1797451217,
+ "at": 1797451991,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
@@ -23,14 +23,6 @@
    "koad": 1797448653,
    "start": 1797449752,
    "slut": 1797450015,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/prenumerera. --de",
-   "vad": "sätter ihop",
-   "koad": 1797448653,
-   "start": 1797449032,
-   "slut": 1797449486,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "förhandsvisning",
    "koad": 1797451215,
-   "start": 1797451215
+   "start": 1797451215,
+   "slut": 1797451991,
+   "kod": 0
   }
  ]
 }
