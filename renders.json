@@ -1,14 +1,6 @@
 {
- "at": 1797446633,
+ "at": 1797446645,
  "jobb": [
-  {
-   "text": "avsnitt/065-varen-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797438564,
-   "start": 1797438564,
-   "slut": 1797438688,
-   "kod": 0
-  },
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
    "vad": "render",
    "koad": 1797446631,
-   "start": 1797446631
+   "start": 1797446631,
+   "slut": 1797446644,
+   "kod": 0
   }
  ]
 }
