@@ -1,5 +1,5 @@
 {
- "at": 1797446717,
+ "at": 1797446737,
  "jobb": [
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/film/satt-ihop.sh",
@@ -126,6 +126,16 @@
    "vad": "förhandsvisning",
    "koad": 1797446715,
    "start": 1797446715
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/badet --de",
+   "vad": "förhandsvisning",
+   "koad": 1797446736
+  },
+  {
+   "text": "avsnitt/021-hunden-leker/scener/lekplatsen --de",
+   "vad": "förhandsvisning",
+   "koad": 1797446736
   }
  ]
 }
