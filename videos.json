@@ -18097,5 +18097,13 @@
   "file": "avsnitt/089-baten-guppar/film/korprov-089.mp4",
   "status": "granska",
   "name": "089 Båten guppar"
+ },
+ "075-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/075-de-1216-2128.mp4",
+  "duration": 416.0,
+  "rendered": "2026-12-16 21:29 (slutrenderad, tysk-ljudkoll gjord)",
+  "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/avsnitt-075-de.mp4",
+  "status": "granska",
+  "name": "075 Der Leopard füttert die Tiere (tyska)"
  }
 }
