@@ -22593,9 +22593,10 @@
   "sec": 9,
   "tags": [],
   "note": "add legs to bird",
-  "fixed": false,
+  "fixed": true,
   "at": 1797428731317,
-  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)"
+  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)",
+  "fixedAt": 1797433995621
  },
  "wx7ua1b6n7mxq6nvog": {
   "ep": "087",
@@ -22603,9 +22604,10 @@
   "sec": 10,
   "tags": [],
   "note": "a bit calmer motion overall",
-  "fixed": false,
+  "fixed": true,
   "at": 1797428739616,
-  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)"
+  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)",
+  "fixedAt": 1797433995621
  },
  "qx26hun67fmxq6ojue": {
   "ep": "087",
@@ -22613,9 +22615,10 @@
   "sec": 9,
   "tags": [],
   "note": "a bit calmer motion",
-  "fixed": false,
+  "fixed": true,
   "at": 1797428770934,
-  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)"
+  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)",
+  "fixedAt": 1797433995621
  },
  "w1s60u9jf3mxq6p7mn": {
   "ep": "087",
@@ -22623,9 +22626,10 @@
   "sec": 21,
   "tags": [],
   "note": "when plane lift the little wheel should lift and tuck in (not show)",
-  "fixed": false,
+  "fixed": true,
   "at": 1797428801759,
-  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)"
+  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)",
+  "fixedAt": 1797433995621
  },
  "6l0fg15emamxq6pwzc": {
   "ep": "087",
@@ -22633,9 +22637,10 @@
   "sec": 29,
   "tags": [],
   "note": "avoid dog jumping and showing gap between plane and dog",
-  "fixed": false,
+  "fixed": true,
   "at": 1797428834616,
-  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)"
+  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)",
+  "fixedAt": 1797433995621
  },
  "w0q9mkxezqmxq6qgkw": {
   "ep": "087",
@@ -22643,9 +22648,10 @@
   "sec": 33,
   "tags": [],
   "note": "better appear transition for bird",
-  "fixed": false,
+  "fixed": true,
   "at": 1797428860016,
-  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)"
+  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)",
+  "fixedAt": 1797433995621
  },
  "olu8rm5rbhmxq6qu38": {
   "ep": "087",
@@ -22653,9 +22659,10 @@
   "sec": 35,
   "tags": [],
   "note": "some flashing yellow element to the left fix",
-  "fixed": false,
+  "fixed": true,
   "at": 1797428877524,
-  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)"
+  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)",
+  "fixedAt": 1797433995621
  },
  "1dfly05n23mxq6rot9": {
   "ep": "087",
@@ -22663,9 +22670,10 @@
   "sec": 61,
   "tags": [],
   "note": "same sun as used in the bondgård videos",
-  "fixed": false,
+  "fixed": true,
   "at": 1797428917341,
-  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)"
+  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)",
+  "fixedAt": 1797433995621
  },
  "wfpsisn79emxq6sird": {
   "ep": "087",
@@ -22673,9 +22681,10 @@
   "sec": 82,
   "tags": [],
   "note": "luft baloon amke it have orange strips pattern",
-  "fixed": false,
+  "fixed": true,
   "at": 1797428956153,
-  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)"
+  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)",
+  "fixedAt": 1797433995621
  },
  "b9h5a7ie7hmxq6syg3": {
   "ep": "087",
@@ -22683,9 +22692,10 @@
   "sec": 97,
   "tags": [],
   "note": "bird can be a bit smaller",
-  "fixed": false,
+  "fixed": true,
   "at": 1797428976483,
-  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)"
+  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)",
+  "fixedAt": 1797433995621
  },
  "udec1235qtmxq6t94k": {
   "ep": "087",
@@ -22693,9 +22703,10 @@
   "sec": 102,
   "tags": [],
   "note": "bird can turn sometimes?",
-  "fixed": false,
+  "fixed": true,
   "at": 1797428990324,
-  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)"
+  "render": "2026-12-16 13:57 (planet platt utan 3D, vit kant på fågeln)",
+  "fixedAt": 1797433995621
  },
  "pvvgwy04vamxq6waq5": {
   "ep": "081-en",
