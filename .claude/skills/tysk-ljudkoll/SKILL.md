@@ -66,7 +66,7 @@ Omtagningar av enstaka repliker som du tror är fel görs utan att fråga (Sanna
 | rauskommen, umdreht | betoningen larmar i alla fyra tagningar (−12 till −14 dB, −4 till −8 dB), troligen mätningen | 076 replik 34, 080 replik 17 (2026-12-16) |
 | Tschüss | *ü* blir *i* ibland, sist i ett par hej då | 075 replik 42, 43, omtagna 2026-12-16 |
 
-**Hack 0,05 s in och 0,1 s före slutet** i många filer är ett nollställt sampel från `silenceremove` i `dela-tagning.py`, inte ett klipp i rösten (2026-12-16). Kolla tagningen; är den ren, laga samplet med interpolation.
+**Hack 0,05 s in och 0,1 s före slutet** i filer delade före 2026-12-16 (bl.a. 067–069) är ett nollställt sampel från ffmpeg:s `silenceremove`, inte ett klipp i rösten. `dela-tagning.py` trimmar sedan dess själv och gör inte felet (080: 18 filer med hack blev 1, och det satt i tagningen). Ett hack som finns kvar: kolla om det finns i tagningen.
 
 ## Provat och bortvalt (2026-12-13)
 

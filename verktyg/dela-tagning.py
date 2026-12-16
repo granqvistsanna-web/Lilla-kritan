@@ -72,10 +72,15 @@ def main(tagning, lista, utmapp='assets/ljud/roster/tittut'):
     for (namn, text), a, b in zip(rader, snitt, snitt[1:]):
         fil = f'{utmapp}/{namn}.m4a'
         if os.path.exists(fil): print(f'{namn:18} FINNS REDAN, hoppar över'); continue
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(a), '-to', str(b), '-i', tagning, '-af',
-                        'silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.05,areverse,'
-                        'silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.1,areverse,afade=t=in:d=0.02',
-                        '-c:a', 'aac', '-b:a', '128k', fil], check=True)
+        # tystnaden trimmas här (−60 dB, 0,05 s kvar före och 0,1 s efter), inte med ffmpeg:s silenceremove: den nollställde
+        # ett sampel där trimningen slutade, ett hack 0,05 s in och 0,1 s före slutet i varje fil (qa-uttal, 2026-12-16)
+        y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(a), '-to', str(b), '-i', tagning, '-ac', '1', '-ar', '44100',
+                                          '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
+        hors = np.flatnonzero(np.abs(y) > 0.001)
+        if len(hors): y = y[max(0, hors[0] - 2205):hors[-1] + 4410].copy()
+        n = min(len(y), 882); y[:n] *= np.linspace(0, 1, n)   # tona in 0,02 s
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '44100', '-ac', '1', '-i', '-', '-c:a', 'aac', '-b:a', '128k', fil],
+                       input=y.tobytes(), check=True)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', fil, '-ar', '16000', '-ac', '1', wav], check=True)
         print(f'{namn:18} {b - a:4.1f} s  manus: {text:32} hörs: {whisper(wav, False)}')
     # samma koll som QA (qa-scen.py, "röst filer"): filer som börjar eller slutar mitt i ett ord
