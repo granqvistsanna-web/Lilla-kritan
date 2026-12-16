@@ -1,5 +1,5 @@
 {
- "at": 1797446978,
+ "at": 1797446979,
  "jobb": [
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
@@ -146,6 +146,12 @@
    "text": "avsnitt/058-pandan-leker-ute/scener/lekplatsen",
    "vad": "förhandsvisning",
    "koad": 1797446970
+  },
+  {
+   "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
+   "vad": "förhandsvisning",
+   "koad": 1797446978,
+   "start": 1797446978
   }
  ]
 }
