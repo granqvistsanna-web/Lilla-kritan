@@ -1,5 +1,5 @@
 {
- "at": 1797449033,
+ "at": 1797449156,
  "jobb": [
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen --de",
@@ -13,14 +13,6 @@
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
    "vad": "förhandsvisning",
    "koad": 1797446941
-  },
-  {
-   "text": "avsnitt/058-pandan-leker-ute/scener/lekplatsen",
-   "vad": "förhandsvisning",
-   "koad": 1797446970,
-   "start": 1797447347,
-   "slut": 1797447565,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-intro --de",
@@ -143,7 +135,9 @@
    "text": "avsnitt/082-traktorn-kor-i-boken",
    "vad": "sätter ihop",
    "koad": 1797448730,
-   "start": 1797449016
+   "start": 1797449016,
+   "slut": 1797449155,
+   "kod": 0
   },
   {
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
