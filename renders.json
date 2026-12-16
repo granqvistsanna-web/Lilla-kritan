@@ -1,5 +1,5 @@
 {
- "at": 1797449339,
+ "at": 1797449342,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
@@ -113,7 +113,8 @@
   {
    "text": "produktion/youtube/prenumerera. --de",
    "vad": "sätter ihop",
-   "koad": 1797448653
+   "koad": 1797448653,
+   "start": 1797449340
   },
   {
    "text": "produktion/youtube/prenumerera. --de",
