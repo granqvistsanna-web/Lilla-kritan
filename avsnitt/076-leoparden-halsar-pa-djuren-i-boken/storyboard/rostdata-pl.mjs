@@ -76,7 +76,7 @@ export const ROST = [
   ["73-ja-kom-fler-djur",2.76,"Tak! Chodź, idziemy do innych zwierzątek!"],
   ["74-kasta",0.79,"Rzucamy!"],
   ["75-hamta",0.65,"Aport!"],
-  ["76-vad-kul-halsa",2.36,"Ale fajnie było odwiedzić zwierzątka!"],
+  ["76-vad-kul-halsa",2.6,"Jak miło było odwiedzić zwierzątka!"],
   ["77-dags-att-saga-hej-da",2.94,"Przyjdziemy tu jeszcze. A teraz robimy pa, pa!"],
   ["78-hej-da-stallet",1.11,"Pa, pa, stajnio!"],
   ["79-hej-da-hasten-asnan",2.35,"Pa, pa, koniku! Pa, pa, osiołku!"],

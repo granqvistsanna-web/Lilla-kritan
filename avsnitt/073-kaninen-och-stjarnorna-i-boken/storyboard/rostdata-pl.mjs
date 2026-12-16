@@ -35,7 +35,7 @@ export const ROST = [
   ["28c-ett-litet-bo",4.29,"Ptaszek też jest śpiący. Kredka rysuje małe gniazdko z gałązek."],
   ["28d-ett-fagelbo",2.33,"Gniazdko! Dobranoc, ptaszku."],
   ["28e-hal-i-tradet",3.14,"A wiewiórka śpi w dziupli. Dobranoc, wiewiórko."],
-  ["29-snon-ar-kall",2.95,"Brrr! Śnieg jest za zimny do spania."],
+  ["29-snon-ar-kall",3.67,"Brrr! Na śniegu jest za zimno, żeby spać."],
   ["29b-nagot-mjukt",3.02,"Kredka rysuje coś mięciutkiego. Co to będzie?"],
   ["29c-ett-tacke",2.13,"Kołderka! Proszę, króliczku."],
   ["30-mysig-vinterkvall",2.53,"Och, jaki miły zimowy wieczór!"],

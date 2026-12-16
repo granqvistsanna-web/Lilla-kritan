@@ -16,7 +16,7 @@ export const ROST = [
   ["14-sitter-du-bra",0.91,"Wygodnie ci?"],
   ["15-nerfor-backen",2.01,"To teraz zjeżdżamy z górki!"],
   ["16-klara-fardiga-ak",4.06,"Raz, dwa, trzy… jedziemy! Juhu!"],
-  ["17-heja-kaninen",1.43,"Hura, króliczku!"],
+  ["17-heja-kaninen",1.62,"Brawo, króliczku!"],
   ["18-vanten-flyger",2.1,"Ups! Rękawiczka poleciała!"],
   ["19-var-tog-vanten-vagen",1.81,"Gdzie jest rękawiczka, króliczku?"],
   ["20-den-ar-borta",1.77,"Ojej. Zniknęła."],

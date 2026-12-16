@@ -47,5 +47,5 @@ export const ROST = [
   ["45-sov-gott",2.18,"Pa, pa, jeżyku. Słodkich snów."],
   ["46-hej-da-raven",1,"Pa, pa, lisku!"],
   ["47-vi-ses-snart",1.61,"Pa, pa! Do zobaczenia!"],
-  ["48-fin-dag",3.64,"Ale to był piękny jesienny dzień! No to robimy pa, pa!"],
+  ["48-fin-dag",2.62,"Ale to był piękny jesienny dzień!"],
 ];

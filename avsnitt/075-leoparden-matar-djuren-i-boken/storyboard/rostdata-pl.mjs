@@ -44,7 +44,7 @@ export const ROST = [
   ["47-en-lerpol",1.42,"Och! Błotko!"],
   ["48-en-stor-hage",2.24,"Zobacz, duża zielona łąka!"],
   ["49-ett-litet-hus",1.69,"Zobacz, mały domek!"],
-  ["50-tillbaka-pa-garden",1.38,"Wróciliśmy na farmę!"],
+  ["50-tillbaka-pa-garden",1.76,"Wracamy do zwierzątek!"],
   ["51-har-kommer-maten",1.65,"Lamparcik wiezie jedzonko!"],
   ["52-hungrig-grisen",1.64,"Ty też jesteś głodna, świnko?"],
   ["53-hungrig-lammet",1.67,"Ty też jesteś głodny, baranku?"],
