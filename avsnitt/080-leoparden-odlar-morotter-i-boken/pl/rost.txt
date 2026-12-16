@@ -1,0 +1,46 @@
+01-en-bok  [warm] Książeczka!
+02-ett-stort-falt  [happy] Zobacz, jakie duże pole!
+03-hej-leoparden  [happy] O, jest lamparcik! Cześć, lamparciku!
+04-full-skottkarra  [curious] Och, a co jest w taczce?
+04b-en-spade  [happy] Łopatka!
+04c-en-kratta  [happy] Grabki!
+04d-en-vattenkanna  [happy] I konewka!
+05-vad-vaxer-har  [curious] Patrz, tabliczka! Co tu rośnie?
+06-morotter  [happy] Marchewki! Tu rosną marchewki!
+07-ska-du-vattna  [curious] Podlejesz marchewki, lamparciku?
+08-vattna-med  [curious] Hmm… czym je podlejemy?
+09-vattenkannan  [happy] Tak! Konewką!
+10-vattna-vattna  [playful] Podlewamy, podlewamy!
+11-nu-vaxer-de  [warm] Zobacz! Marchewki rosną!
+12-en-fagel  [happy] Och! Leci niebieski ptaszek! Cześć, ptaszku!
+13-fageln-ater  [surprised] Ojej! Ptaszek je marchewki!
+14-nej-bort  [playful] Nie, nie, ptaszku! A sio, a sio!
+15-fageln-ar-borta  [warm] Uff. Ptaszek odleciał.
+16-tva-faglar  [surprised] O nie! Teraz są dwa ptaszki!
+16a-bla-och-rod  [curious] Niebieski ptaszek… i czerwony!
+16b-nej-bort-faglarna  [playful] Nie, nie, ptaszki! A sio, a sio!
+17-varje-gang  [playful] Lamparcik się odwraca… a ptaszki wracają!
+18-hinner-inte-vaxa  [warm] Chrup, chrup! Teraz marchewki nie urosną.
+19-vad-gor-vi-nu  [curious] Hmm… co teraz zrobimy?
+20-nagot-med-hatt  [curious] Patrz, kredka rysuje coś z dużym kapeluszem. Co to będzie?
+21-en-fagelskramma  [happy] Strach na wróble! Proszę, lamparciku.
+22-tack-kritan  [happy] Dziękujemy, kredko!
+23-haller-sig-borta  [happy] Ptaszki już nie przylatują!
+24-faglarna-ar-hungriga  [warm] Och, ale ptaszki są głodne.
+25-ritar-i-tradet  [curious] Kredka rysuje coś na drzewie. Co to będzie?
+26-en-talgboll  [happy] Kulka z ziarenkami! Proszę, ptaszki.
+27-ater-fron-i-stallet  [happy] Teraz ptaszki mają swoje jedzonko. Pyszne ziarenka!
+28-god-natt  [warm] Słoneczko idzie spać. Dobranoc, lamparciku!
+29-nasta-dag  [happy] Nowy dzień! Dzień dobry, lamparciku!
+30-vad-de-har-vaxt  [surprised] Ojej! Jakie duże marchewki!
+31-dags-att-skorda  [happy] Zbieramy marchewki!
+32-upp-och-ner  [playful] Wyciągamy marchewkę… i do taczki!
+33-karran-ar-full  [happy] Taczka jest pełna!
+34-fem-morotter  [happy] Policzmy! Jedna, dwie, trzy, cztery, pięć. Pięć marchewek!
+35-rolig-dag  [warm] Ale fajny dzień na farmie!
+36-kora-hem  [curious] Co mówisz, lamparciku? Zawieziemy marchewki do domu?
+37-bra-ide  [happy] Tak, dobry pomysł!
+38-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+39-hej-da-fagelskramman  [warm] Pa, pa, strachu na wróble!
+40-hej-da-faglarna  [warm] Pa, pa, ptaszki!
+41-hej-da-leoparden  [happy] Pa, pa, lamparciku! Do zobaczenia!

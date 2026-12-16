@@ -1,0 +1,56 @@
+# YouTube (polska) – Avsnitt 080 Lamparcik i marchewki
+
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
+
+Utkast 15 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
+
+**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel.
+
+**Krediten för `klonk-1` (CC BY 4.0) måste stå i beskrivningen.** Den är tagen från den svenska versionen (`youtube.md`); avsnittet har ingen engelsk eller tysk YouTube-text. Kontrollera att ljudet är med i den polska filmen.
+
+## Titel
+
+```
+Lamparcik i marchewki 🐆🥕 | Bajka dla dzieci: Strach na wróble | Mała Kredka
+```
+
+## Beskrivning
+
+```
+Zobacz, jakie duże pole! Cześć, lamparciku! Co jest w taczce? Łopatka, grabki i konewka. Tu rosną marchewki! Podlewamy, podlewamy! Och, leci niebieski ptaszek… i je marchewki! A sio! Teraz są dwa ptaszki: niebieski i czerwony. Kredka rysuje coś z dużym kapeluszem: strach na wróble! Ale ptaszki są głodne, więc kredka rysuje kulkę z ziarenkami. Dobranoc, lamparciku! Dzień dobry! Jakie duże marchewki! Policzmy: jedna, dwie, trzy, cztery, pięć!
+
+Rysowana książeczka pop-up dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: co jest w taczce? Co rysuje kredka? Liczymy marchewki do pięciu.
+
+0:00 Książeczka! Duże pole
+[rad 03] Cześć, lamparciku! Co jest w taczce?
+[rad 05] Tu rosną marchewki! Podlewamy
+[rad 12] Niebieski ptaszek je marchewki! A sio!
+[rad 16] Teraz są dwa ptaszki!
+[rad 19] Kredka rysuje strach na wróble
+[rad 24] Ptaszki są głodne. Kulka z ziarenkami
+[rad 28] Dobranoc! Dzień dobry, lamparciku!
+[rad 30] Jakie duże marchewki! Zbieramy
+[rad 34] Policzmy marchewki: pięć!
+[rad 38] Pa, pa, lamparciku!
+
+Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
+
+Dźwięk: Soft hit wooden block – jorickhoofd (freesound.org), CC BY 4.0.
+
+Zasubskrybuj kanał Mała Kredka, żeby nie przegapić nowych bajek dla najmłodszych.
+
+#bajkidladzieci #małakredka #marchewka
+```
+
+## Taggar
+
+```
+bajki dla dzieci, bajki dla najmłodszych, bajki dla maluchów, bajki po polsku, bajki dla 2 latka, książeczka pop-up, marchewka, marchewki, ogródek, podlewanie, konewka, taczka, strach na wróble, ptaszki, farma, warzywa dla dzieci, nauka liczenia, lamparcik, lampart, pierwsze słowa, nauka mówienia, mała kredka
+```
+
+## Inställningar
+
+- Målgrupp: Ja, det är gjort för barn
+- Språk: Polska
+- Synlighet: Sanna bestämmer datum
+- Spellistor: finns inte än på kanalen

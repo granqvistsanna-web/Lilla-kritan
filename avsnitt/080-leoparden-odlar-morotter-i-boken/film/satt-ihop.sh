@@ -5,12 +5,12 @@
 # Prenumerera-kortet: produktion/youtube/prenumerera. Mixen som 058: effekterna +6 dB; mastras i två pass till −14 LUFS / −1,5 dBTP, AAC 192k → film/avsnitt-080.mp4.
 # --en: engelska versionen (boken-en, prenumerera-en) → film/avsnitt-080-en.mp4 (2026-12-04)
 set -e
-X=""; [ "$1" = --en ] && X=-en; [ "$1" = --de ] && X=-de   # --de: tyska (2026-12-12)
+X=""; [ "$1" = --en ] && X=-en; [ "$1" = --de ] && X=-de; [ "$1" = --pl ] && X=-pl   # --de: tyska (2026-12-12)
 cd "$(dirname "$0")/.."
 if [ -n "$X" ]; then UT=film/avsnitt-080$X.mp4; else UT=${1:-film/avsnitt-080.mp4}; fi
 PREN=../../produktion/youtube/prenumerera
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
-T=film/.tmp; mkdir -p $T
+T=film/.tmp$X; mkdir -p $T
 V="-c:v libx264 -pix_fmt yuv420p -r 30 -an"
 ffmpeg -loglevel error -y -i scener/boken/boken$X.mp4 -vf scale=1920:1080:out_range=tv -color_range tv $V $T/01.mp4
 ffmpeg -loglevel error -y -i $PREN/prenumerera$X.mp4 -vf scale=1920:1080:out_range=tv -color_range tv $V $T/02.mp4

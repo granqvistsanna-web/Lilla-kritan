@@ -1,0 +1,67 @@
+01-en-bok  [warm] Zobacz, książeczka!
+02-titta-en-bondgard  [happy] Och, to farma!
+66-kritan-ritar-nagot  [curious] Patrz, kredka coś rysuje!
+05-vad-blir-det  [curious] Co to będzie?
+06-ett-stall  [happy] Stajnia!
+07-hej-leoparden  [happy] O, jest lamparcik! Cześć, lamparciku!
+08-halsa-pa-djuren  [curious] Chcesz odwiedzić zwierzątka, lamparciku?
+67-ja-vad-kul  [happy] Ale fajnie!
+11-hor-du  [curious] Słyszysz?
+31-vem-bor-i-stallet  [curious] Kto mieszka w stajni?
+32-hej-hasten  [happy] Konik! Cześć, koniku!
+50-korg-morotter  [happy] Och, koszyk z marchewkami!
+51a-varsagod-hasten  [warm] Proszę, koniku!
+52-mums  [happy] Mniam! Pyszna marchewka!
+68-vad-sager-hasten  [curious] Jak robi konik?
+69-den-gnaggar  [playful] Ihaha! Konik robi ihaha!
+59-halsa-pa-fler  [curious] Odwiedzimy więcej zwierzątek, lamparciku?
+73-ja-kom-fler-djur  [happy] Tak! Chodź, idziemy do innych zwierzątek!
+10-stor-lada  [happy] Zobacz, duża stodoła!
+12-vem-bor-i-ladan  [curious] Kto mieszka w stodole?
+13-hej-katten  [happy] Kotek! Cześć, kotku!
+14-en-kattunge  [surprised] Och! Kociątko!
+15-tre-kattungar  [happy] Jedno, dwa, trzy kociątka!
+16-vad-sota  [warm] Ach, jakie słodkie!
+61-kattungarna-mjau  [happy] Kociątka robią miau!
+62-brun-gra-svart  [warm] Jedno brązowe, jedno szare i jedno czarne.
+70-vart-tog-svarta  [surprised] Oj! Gdzie jest czarne kociątko?
+71-gomt-sig  [curious] Schowało się. Nie ma go!
+64-kan-du-hitta  [curious] Znajdziesz je?
+65-tittut  [happy] A kuku! Tu jest!
+18-nasta-djur  [happy] Chodź, szukamy następnego zwierzątka!
+19-en-hundkoja  [happy] Zobacz, buda dla pieska!
+20-hej-hunden  [happy] Piesek! Cześć, piesku!
+21-vill-du-leka  [curious] Chcesz się pobawić, piesku?
+83-vad-ska-vi-leka-med  [curious] Hmm… czym się pobawimy?
+23-langt-och-smalt  [curious] Kredka rysuje coś długiego i cienkiego. Co to będzie?
+24-en-pinne  [happy] Patyk! Proszę, lamparciku.
+25-tack-kritan  [happy] Dziękujemy, kredko!
+74-kasta  [playful] Rzucamy!
+75-hamta  [playful] Aport!
+27-en-gang-till  [playful] Jeszcze raz!
+28-leoparden-blot  [surprised] Ojej! Lamparcik cały mokry!
+29-till-stallet  [happy] Chodź, piesku! Idziemy do stajni.
+30-stor-hage  [happy] Patrz, duża łąka!
+72-vem-mer-bor-i-stallet  [curious] Kto jeszcze mieszka w stajni?
+49-vem-ar-det  [curious] A kto to?
+33-dar-ar-asnan  [surprised] Och! Osiołek!
+34-asnan-komma-ut  [curious] Nie chcesz wyjść, osiołku?
+56-hunden-kan-hjalpa  [happy] Piesek pomoże!
+57-dar-kommer-asnan  [happy] Idzie osiołek! Cześć, osiołku!
+51b-varsagod-asnan  [warm] Proszę, osiołku!
+84-vad-sager-asnan  [curious] Jak robi osiołek?
+85-den-sager-tack  [happy] Io, io! To znaczy: dziękuję!
+37-klippeti-klopp  [playful] Patataj, patataj!
+60-hasten-kom-ocksa  [happy] O, konik też przyszedł!
+38-katterna-kom  [happy] I idzie kotek z kociątkami!
+39-alla-djuren  [happy] Zobacz, wszystkie zwierzątka!
+53-ska-vi-rakna  [cheerful] Policzmy zwierzątka!
+54-en-till-sju  [happy] Jeden. Dwa. Trzy. Cztery. Pięć. Sześć. Siedem!
+55-sju-djur  [happy] Siedem zwierzątek!
+76-vad-kul-halsa  [happy] Ale fajnie było odwiedzić zwierzątka!
+77-dags-att-saga-hej-da  [warm] Przyjdziemy tu jeszcze. A teraz robimy pa, pa!
+78-hej-da-stallet  [warm] Pa, pa, stajnio!
+79-hej-da-hasten-asnan  [warm] Pa, pa, koniku! Pa, pa, osiołku!
+80-hej-da-hunden  [warm] Pa, pa, piesku!
+81-hej-da-katterna  [warm] Pa, pa, kotku! Pa, pa, kociątka!
+82-hej-da-leoparden  [happy] Pa, pa, lamparciku! Do zobaczenia!

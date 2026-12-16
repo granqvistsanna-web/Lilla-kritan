@@ -9,7 +9,11 @@ export const ROSTMAPP = 'leoparden-halsar-pa-djuren-i-boken';
 export const MATTA = ['skog-lugn/skog-lugn-3', 0.2];   // som 075 (grind 4 valde ingen ny matta)
 export const UPPSKATTAD = false;
 // EN: engelska versionen (?en i sidan, EN=1 i node). Shannys längder i rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-12
-export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+// PL: polska (?pl, PL=1): Julias längder i rostdata-pl.mjs (verktyg/rostdata.mjs --sprak pl). EN är sann även för polska: samma pauser som engelskan, 2026-12-15
+// DE: tyska (?de, DE=1): Mamas längder i rostdata-de.mjs (verktyg/rostdata.mjs --sprak de), samma upplägg som 077, 2026-12-16
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
+export const EN = DE || PL || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
 // Malins repliker: [fil, längd i s, text], uppmätta med ffprobe ur röstfilerna (tagning 2, 2026-12-08). "Hör du?" (11) används vid
 // ladugården och stallet, "Kasta … hämta!" (26) vid alla tre kasten
 const ROST_SV = [
@@ -110,7 +114,7 @@ const ROST_SV = [
   ['84-vad-sager-asnan', 1.57, 'Vad säger åsnan?'],
   ['85-den-sager-tack', 1.97, 'Ja, den säger tack!'],
 ];
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
+export const ROST = PL ? (await import('./rostdata-pl.mjs')).ROST : DE ? (await import('./rostdata-de.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
 export const N = nr => ROST.findIndex(r => r[0].startsWith(nr + '-')) + 1;
 export const L = nr => ROST[N(nr) - 1][1];
 const M = (nr, s) => [N(nr), s];
@@ -196,9 +200,11 @@ export const SPRING = { ut: [0.6, 2.0], vand: 2.2, in: [2.5, 4.1] };
 export const ANKOMST = { in: [0.3, 2.8] };
 // fix 9 (Sanna 9/12 1:20): kattungarna mjauar en i taget (rad 15a, s in i raden), färgorden i 62-brun-gra-svart (whisper),
 // den svarta smyger bakom höbalen (rad 15c) och tittar fram (rad 15d)
-export const KUMJAU = [0, 1, 2].map(i => 0.3 + L('61') + 0.4 + 0.8 * i), FARG = EN ? [0.15, 1.25, 2.7] : [0.2, 0.9, 1.6];   // EN: "A brown one, a gray one, and a black one" (whisper)
+export const KUMJAU = [0, 1, 2].map(i => 0.3 + L('61') + 0.4 + 0.8 * i), FARG = DE ? [0.07, 1.11, 2.3] : PL ? [0.05, 1.17, 2.13] : EN ? [0.15, 1.25, 2.7] : [0.2, 0.9, 1.6];   // EN: "A brown one, a gray one, and a black one" (whisper)
 // rad 14: "En, två, tre kattungar!" / "One, two, three kittens!": talens början i 15-tre-kattungar
-export const TRE = EN ? [0.05, 0.71, 1.35] : [0.05, 0.75, 1.6];
+// PL: "Jedno, dwa, trzy kociątka!" (whisper + energikurva, 2026-12-15; "Jedno brązowe, jedno szare i jedno czarne" för FARG, frasernas början)
+// DE: "Eins, zwei, drei! Drei Katzenbabys!" och "Ein braunes, ein graues und ein schwarzes" (silencedetect, 2026-12-16)
+export const TRE = DE ? [0.06, 0.77, 1.53] : PL ? [0.05, 0.70, 0.93] : EN ? [0.05, 0.71, 1.35] : [0.05, 0.75, 1.6];
 // fix 10 (Sanna 9/12 2:05 "cut to leo face clapping hands and then oj vad tog den svarta vägen, den har gömt sig. den är borta. zoom ut and
 // then peek face"): rad 15c är en närbild på leoparden som klappar (klapp) medan den svarta smyger till höbalen utanför bild (ga),
 // sedan 70 och 71; rad 15e zoomar ut till höbalen, "Kan du hitta den?" (hitta) och gisspausen med svansspetsen (giss), s in i raden
@@ -209,7 +215,9 @@ GOMMA.hitta = 1.3; GOMMA.giss = [GOMMA.hitta + L('64'), GOMMA.hitta + L('64') + 
 export const TITTUT = { ut: [0.3, 0.62, 1.0], pip: 0.65, malin: 1.05 }; TITTUT.glid = TITTUT.malin + L('65') - 0.2; TITTUT.reak = TITTUT.glid + 1.0;
 // fix 7: räkna djuren (Sanna 9/12 "lets count animals more"): ett djur i taget hoppar på sitt tal, med en siffra som klistermärke.
 // ORD: talens början i 54-en-till-sju (silencedetect)
-const ORD = EN ? [0.05, 1.11, 2.04, 3.08, 4.04, 5.03, 5.92] : [0.05, 0.96, 1.96, 2.84, 3.81, 4.66, 5.58];   // EN: whisper + silencedetect
+// PL: "Jeden. Dwa. Trzy. Cztery. Pięć. Sześć. Siedem!" (whisper + silencedetect + energikurva, 2026-12-15)
+// DE: "Eins. Zwei. … Sieben!" (silencedetect + whisper, 2026-12-16)
+const ORD = DE ? [0.05, 0.93, 1.84, 2.66, 3.51, 4.27, 5.0] : PL ? [0.06, 0.85, 1.60, 2.30, 3.10, 3.82, 4.58] : EN ? [0.05, 1.11, 2.04, 3.08, 4.04, 5.03, 5.92] : [0.05, 0.96, 1.96, 2.84, 3.81, 4.66, 5.58];   // EN: whisper + silencedetect
 // fix 12 (QA 9/12): kameran glider in till halvnära före "En" och åker längs raden medan djuren räknas, sedan ut till helbilden före
 // "Sju djur!" (boken.js raknaKamera), därför lite mer tid före och efter
 export const RAKNA = { fraga: 0.4 + L('39') + 0.3 }; RAKNA.start = RAKNA.fraga + L('53') + 1.2; RAKNA.sju = RAKNA.start + L('54') + 1.1;
@@ -365,6 +373,8 @@ export const RADER = [
 ];
 export const UT_T = { ner: 1.35, landa: 2.6, hopp: [1.8, 2.25, 2.7], vink: 3.5, vinkD: 3.0, iris: 6.7 };
 // EN (Sanna 2026-12-12 "Yes, make hee-haws"): åsnans svenska i-a byts mot engelska bray i effekter/i-a-en/ (samma filnamn)
-if (EN) for (const r of RADER) r.ljud = r.ljud?.map(([f, ...v]) => [/^i-a\/i-a-(skri-[12]|sur-1|hejda-1)$/.test(f) ? f.replace('i-a/', 'i-a-en/') : f, ...v]);
+// PL: polska "Io, io!" ligger närmare svenska i-a än engelska hee-haw, så PL behåller i-a/ (2026-12-15)
+// DE: tyska åsnan säger "I-aah", som svenska i-a, så DE behåller också i-a/ (2026-12-16)
+if (EN && !PL && !DE) for (const r of RADER) r.ljud = r.ljud?.map(([f, ...v]) => [/^i-a\/i-a-(skri-[12]|sur-1|hejda-1)$/.test(f) ? f.replace('i-a/', 'i-a-en/') : f, ...v]);
 // arv: varje rad tar det förra lägets värden och ändrar bara sina egna
 for (let i = 0, f = {}; i < RADER.length; i++) { RADER[i].s = f = { ...f, ...RADER[i].s }; }

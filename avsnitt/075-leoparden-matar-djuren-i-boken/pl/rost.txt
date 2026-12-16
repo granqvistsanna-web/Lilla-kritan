@@ -1,0 +1,76 @@
+62-en-bok  [warm] Książeczka!
+63-en-bondgard  [happy] Zobacz, farma!
+03-var-ar-ladan  [curious] A gdzie jest stodoła?
+04-kritan-ritar-stort  [warm] Patrz, kredka rysuje coś dużego.
+05-vad-blir-det  [curious] Co to będzie?
+06-rod-lada  [happy] Czerwona stodoła!
+07-hej-leoparden  [happy] O, jest lamparcik! Cześć, lamparciku!
+44-ska-du-mata-djuren  [curious] Nakarmisz zwierzątka, lamparciku?
+89-var-ar-maten  [curious] Hmm… a gdzie jest jedzenie?
+14-ritar-med-hjul  [curious] Kredka rysuje coś z kółkiem. Co to będzie?
+15-skottkarra  [happy] Taczka pełna jedzenia! Proszę, lamparciku.
+16-tack-kritan  [happy] Dziękujemy, kredko!
+45-nu-ska-leoparden-mata  [cheerful] Karmimy zwierzątka. Chodź!
+46-en-hostack  [happy] Zobacz, duży stóg siana!
+09-hor-du  [curious] Słyszysz?
+10-vem-sager-mu  [curious] Kto robi muu?
+11-en-ko  [happy] Krówka! Cześć, krówko!
+12-kon-ar-hungrig  [warm] Oj, krówka jest głodna.
+51-har-kommer-maten  [cheerful] Lamparcik wiezie jedzonko!
+17-mumsa-mumsa  [playful] Mniam, mniam, mniam.
+18-kon-ater-ho  [warm] Pyszne sianko dla krówki!
+54-du-var-hungrig  [chuckles] Ojej, ale byłaś głodna!
+57-nasta-djur  [cheerful] Chodź, idziemy dalej!
+47-en-lerpol  [surprised] Och! Błotko!
+20-vem-sager-noff  [curious] Kto robi chrum, chrum?
+21-en-gris  [happy] Świnka! Cześć, świnko!
+52-hungrig-grisen  [curious] Ty też jesteś głodna, świnko?
+23-grisen-ater-apple  [happy] Chrup! Świnka je jabłko.
+64-ett-apple-till  [curious] Chcesz jeszcze jedno jabłko, świnko?
+65-applen-i-tradet  [happy] Zobacz, jabłka na drzewie!
+90-ett-apple  [happy] Jedno jabłko!
+66-vill-du-ha-fler  [curious] Chcesz więcej?
+91-tva-applen  [happy] Jedno, dwa! Dwa jabłka!
+67-annu-fler  [playful] Jeszcze więcej?
+68-vad-manga-applen  [surprised] Ojej! Ile jabłek!
+69-proppmatt  [chuckles] Ha, ha! Ale pełny brzuszek!
+58-vem-far-mat-nu  [curious] A kto teraz dostanie jedzonko?
+48-en-stor-hage  [happy] Zobacz, duża zielona łąka!
+25-vem-sager-ba  [curious] Kto robi beee?
+26-ett-lamm  [happy] Baranek! Cześć, baranku!
+53-hungrig-lammet  [curious] Ty też jesteś głodny, baranku?
+85-har-far-du-ho  [warm] Proszę, baranku. Sianko dla ciebie.
+86-vad-vill-du-ha  [surprised] Och! Nie chcesz sianka? A co chcesz?
+87-har-du-morot  [curious] Masz marchewkę, lamparciku?
+28-lammet-ater-morot  [warm] Mmm, baranek uwielbia marchewki!
+56-lammet-ar-matt  [warm] No i już! Baranek najedzony.
+59-vidare  [cheerful] Idziemy do następnego zwierzątka!
+49-ett-litet-hus  [happy] Zobacz, mały domek!
+79-vem-sager-bababa  [curious] Kto robi ko, ko, ko?
+31-en-hona  [happy] Kurka! Cześć, kurko!
+61-hungrig-honan  [curious] Jesteś głodna, kurko?
+32-oj-korn  [surprised] Och! Ziarenka!
+33-honan-ater-korn  [playful] Dziob, dziob! Pyszne ziarenka!
+81-oj-vad-hander  [curious] Oj! Co się dzieje?
+82-titta  [warm] Patrz!
+34-oj-ett-agg  [surprised] Jajko!
+70-tva-agg  [happy] Dwa jajka!
+71-tre-agg  [happy] Trzy jajka!
+83-ett-tva-tre-agg  [happy] Jedno, dwa, trzy jajka! Hura!
+72-agget-ror-sig  [surprised] Och! Jajko się rusza!
+73-vem-sager-pip  [curious] Kto robi pi, pi?
+74-en-kyckling  [happy] Kurczaczek! Cześć, kurczaczku!
+75-en-till  [surprised] Jeszcze jeden!
+76-och-en-till  [happy] I jeszcze jeden!
+84-ah-vad-sota  [warm] Ach, jakie słodkie!
+92-tre-kycklingar  [happy] Jeden, dwa, trzy! Trzy małe kurczaczki!
+60-alla-fatt-mat  [happy] Hura! Wszystkie zwierzątka najedzone!
+93-bra-jobbat  [warm] Brawo, lamparciku!
+50-tillbaka-pa-garden  [happy] Wróciliśmy na farmę!
+78-alla-djuren  [happy] Patrz, wszystkie zwierzątka!
+36-fin-dag  [warm] Och, jaki piękny dzień na farmie!
+39-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+40-hej-da-ladan  [warm] Pa, pa, stodoło!
+41-hej-da-kon-grisen  [warm] Pa, pa, krówko! Pa, pa, świnko!
+42-hej-da-lammet-honan  [warm] Pa, pa, baranku! Pa, pa, kurko!
+43-hej-da-leoparden  [happy] Pa, pa, lamparciku! Do zobaczenia!

@@ -10,7 +10,7 @@ import { RQ } from '/avsnitt/075-leoparden-matar-djuren-i-boken/storyboard/uppsl
 import { X0, SX, MX, MZ, SZ, TX, TZ, KX, KZ, LASSX, LASSH, GREN, GREN2, PASPOS, PASH, byggOdlingen } from '../../storyboard/uppslaget.js';
 
 const RM = await import('../../storyboard/rader.mjs'), NIV = await (await fetch(new URL('./nivaer.json', import.meta.url))).json();
-const RD = rader(RM), { RAD, RR, S, MAL, DURATION, rad, MATTA, ROSTMAPP } = RD, N = RM.N, L_ = RM.L, { ORD32, TAL, UT_T } = RM;
+const RD = rader(RM), { RAD, RR, S, MAL, DURATION, rad, MATTA, ROSTMAPP } = RD, N = RM.N, L_ = RM.L, { ORD32, TAL, UT_T, NAMN16, ORD18 } = RM;
 const M = (id, rid = id) => MAL(id, N(rid)), slut = id => S(id) + RR[id].d;
 const lj = (id, re, i = 0) => S(id) + RR[id].ljud.filter(([f]) => re.test(f))[i][1];   // när ljud nr i som matchar re spelas på raden
 const PI = Math.PI, GR = PI / 180, SC = scenen(), { scen, cam } = SC, O = await byggOdlingen(SC);
@@ -116,7 +116,7 @@ function fagelNu(h, t) {
   if (t > S('24') && t < S('26')) { const k = bump(KURR, KURR + 1.2, t, 0.12); P = [P[0] + 0.0022 * k * Math.sin(t * 46), P[1], P[2]]; rot -= flip * 9 * bump(KURR + 0.9, S('25') + 0.4, t, 0.3); sq += 0.4 * k * Math.sin(t * 13) ** 2; }   // magen kurrar: kroppen darrar, sedan tittar den ner på den
   if (t > S('25') && t < S('26') + 0.4) rot -= flip * 12 * mjuk((t - S('25') - 0.6) / 0.5);   // tittar på kritans teckning
   const sov = mjuk((t - S('28b') - 0.1) / 0.4) * (1 - mjuk((t - S('29') - 1.2) / 0.3)); rot -= flip * 5 * sov;
-  const NAMN = h.farg === 'bla' ? M('16a') + 0.25 : M('16a') + 1.6;   // skuttar till på sin färg
+  const NAMN = h.farg === 'bla' ? M('16a') + NAMN16[0] : M('16a') + NAMN16[1];   // skuttar till på sin färg
   const hopp = [...h.PIP.filter(a => a > S('23') + 3), S('26') + 1.0, NAMN, NAMN + 0.36].reduce((m, a) => Math.max(m, Math.sin(PI * k01((t - a - 0.02) / 0.3))), 0); if (!flax && !bollen) P = [P[0], P[1], P[2] + 0.014 * hopp];
   const blink = Math.max(tf % 3.7 > 3.58 ? 1 : 0, sov > 0.5 ? 1 : 0);
   const vink = bump(h.VINK, h.VINK + 0.75, t, 0.12);   // hej då med vingarna, benen står kvar
@@ -257,7 +257,7 @@ function morotter(t) {
   const e = FALL.e(O.SMA[0], t), natt = S('28b') + 0.5;
   O.SMA.forEach((k, i) => { const ant = t >= natt ? 0 : 1; k.m.visible = !!ant && e > 0; vik(k, FALL.e(k, t));
     const rest = 0.12 * reser((t - S('11') - 0.3 - 0.3 * i) / 0.4) * (t > S('11') + 0.3 + 0.3 * i), n = BETT[i];
-    k.m.scale.y = (1 + rest) * (1 - (t >= n && t < S('20') ? 0.3 * mjuk((t - M('18') - 2.3) / 1.3) : 0)); O.nafsad(i, t >= n); const knyck = FAGLAR.reduce((m, h, j) => h.PICK.reduce((q, a) => Math.max(q, a < S('18b') && i === (j ? 3 : a < S('16b') ? 2 : 1) ? bump(a - 0.02, a + 0.35, t, 0.06) : 0), m), 0), vat = HALLER.some(([a, b]) => t > a && t < b) && Math.abs(vatX(t) - MX[i]) < 0.07 ? 1 : 0;
+    k.m.scale.y = (1 + rest) * (1 - (t >= n && t < S('20') ? 0.3 * mjuk((t - M('18') - ORD18) / 1.3) : 0)); O.nafsad(i, t >= n); const knyck = FAGLAR.reduce((m, h, j) => h.PICK.reduce((q, a) => Math.max(q, a < S('18b') && i === (j ? 3 : a < S('16b') ? 2 : 1) ? bump(a - 0.02, a + 0.35, t, 0.06) : 0), m), 0), vat = HALLER.some(([a, b]) => t > a && t < b) && Math.abs(vatX(t) - MX[i]) < 0.07 ? 1 : 0;
     k.m.rotation.z = GR * (2 * Math.sin(t * 1.5 + i * 1.3) + 5 * bump(S('06') + 0.15 + 0.12 * i, S('06') + 1.3 + 0.12 * i, t, 0.3) * Math.sin((t - S('06')) * 8 + i) + 7 * knyck * Math.sin(t * 30) + 2.5 * vat * Math.sin(t * 14)); });
   O.STORA.forEach((k, i) => { const q = skordT(i), v = vaxt(i, t); k.m.visible = t >= natt && t < q.lagd; if (!k.m.visible) return;
     const h0 = 0.52, s = lerp(h0, 1, v), KF = [0.63, 0.607, 0.607, 0.607, 0.63][i]; let rot = GR * 1.6 * Math.sin(t * 1.3 + i * 1.3);

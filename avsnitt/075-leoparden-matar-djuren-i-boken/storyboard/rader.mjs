@@ -9,7 +9,11 @@ export const MATTA = ['skog-lugn/skog-lugn-3', 0.3];   // grind 4; fix 16: 0,3 (
 export const UPPSKATTAD = false;
 // Malins repliker: [fil, längd i s, text], uppmätta ur röstfilerna (grind 3, 2026-12-06). "Hör du?" (09) och "Mumsa, mumsa …" (17) används för alla fyra djuren
 // EN: engelska versionen (?en i sidan, EN=1 i node). Shannys längder i rostdata-en.mjs (verktyg/rostdata.mjs), 2026-12-12
-export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
+// PL: polska (?pl, PL=1): Julias längder i rostdata-pl.mjs, samma upplägg som 077; EN är sann även för polska (samma pauser och nickar), 2026-12-15
+// DE: tyska (?de, DE=1): Mamas längder i rostdata-de.mjs (verktyg/rostdata.mjs --sprak de), samma upplägg som 077, 2026-12-16
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
+export const EN = DE || PL || globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
 const ROST_SV = [
   ['01-titta-en-bok', 1.76, 'Titta! En bok.'],
   ['02-bondgard-i-boken', 2.45, 'Oj! Det är bondgård i boken.'],
@@ -109,10 +113,17 @@ const ROST_SV = [
   ['92-tre-kycklingar', 2.95, 'Ett, två, tre! Tre små kycklingar!'],
   ['93-bra-jobbat', 2.17, 'Bra jobbat, leoparden!'],
 ];
-export const ROST = EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
+export const ROST = PL ? (await import('./rostdata-pl.mjs')).ROST : DE ? (await import('./rostdata-de.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : ROST_SV;
 // ordtider inne i repliker (s från replikens start, whisper): a90/a91 äpplena, r83 äggen, r92 kycklingarna, hej07 "Hej, leoparden"/"Hi there",
 // hej41 "Hej då, grisen"/"Bye, pig" (kons mu och nick före), r91 när repliken 91 börjar i rad 23d (EN tidigare: "Two apples" är längre)
-export const ORD = EN ? { a90: [0.08], a91: [0.15, 0.85], r91: 4.05, r83: [0.07, 0.5, 0.98], r92: [0.1, 0.7, 1.25], hej07: 2.1, hej41: 0.65 }
+// PL (whisper -l pl -ml 1 + silencedetect −35 dB, 2026-12-15, Julias filer): "Jedno jabłko!", "Jedno, dwa! Dwa jabłka!", "Jedno, dwa, trzy jajka!",
+// "Jeden, dwa, trzy! Trzy małe kurczaczki!"; talens starter efter tystnaden före ordet; hej07 = "Cześć" 1,64, hej41 = "krówko" (0,42–0,84);
+// r91 4,17 så att andra räkneordet ("dwa", 0,73 in) hamnar på 4,9 s som i EN och SV
+// DE (whisper -ml 1 + silencedetect −35 dB på Mamas filer, 2026-12-16): talen efter tystnaden före ordet; hej07 = "Hallo" 1,59;
+// hej41 = slutet på "Tschüss, liebe Kuh!" 1,05; r91 4,11 så att "zwei" (0,79 in) hamnar på 4,9 s
+export const ORD = DE ? { a90: [0.05], a91: [0.05, 0.79], r91: 4.11, r83: [0.05, 0.66, 1.27], r92: [0.06, 0.65, 1.23], hej07: 1.59, hej41: 1.05 }
+  : PL ? { a90: [0.05], a91: [0.05, 0.73], r91: 4.17, r83: [0.05, 0.72, 1.26], r92: [0.05, 0.66, 1.25], hej07: 1.64, hej41: 0.65 }
+  : EN ? { a90: [0.08], a91: [0.15, 0.85], r91: 4.05, r83: [0.07, 0.5, 0.98], r92: [0.1, 0.7, 1.25], hej07: 2.1, hej41: 0.65 }
   : { a90: [0.08], a91: [0.1, 0.57], r91: 4.35, r83: [0.05, 0.55, 1.07], r92: [0.08, 0.47, 0.76], hej07: 1.4, hej41: 1.0 };
 export const N = id => ROST.findIndex(r => r[0].startsWith(id + '-')) + 1;
 export const L = id => ROST[N(id) - 1][1];
