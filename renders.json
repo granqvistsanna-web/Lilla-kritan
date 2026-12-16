@@ -1,14 +1,6 @@
 {
- "at": 1797439988,
+ "at": 1797440082,
  "jobb": [
-  {
-   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/satt-ihop.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1797432643,
-   "start": 1797432960,
-   "slut": 1797433113,
-   "kod": 0
-  },
   {
    "text": "las.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797439986,
-   "start": 1797439986
+   "start": 1797439986,
+   "slut": 1797440082,
+   "kod": 0
   }
  ]
 }
