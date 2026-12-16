@@ -1,5 +1,5 @@
 {
- "at": 1797459988,
+ "at": 1797459989,
  "jobb": [
   {
    "text": "produktion/youtube/mix/bauernhof-mix-de/satt-ihop.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/bilderbok-intro --de",
    "vad": "sätter ihop",
-   "koad": 1797459987
+   "koad": 1797459987,
+   "start": 1797459987
   }
  ]
 }
