@@ -1,5 +1,5 @@
 {
- "at": 1797425117,
+ "at": 1797425123,
  "jobb": [
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh",
@@ -120,6 +120,11 @@
    "start": 1797424479,
    "slut": 1797425116,
    "kod": 1
+  },
+  {
+   "text": "avsnitt/087-flygplanet/scener/himlen",
+   "vad": "förhandsvisning",
+   "koad": 1797425123
   }
  ]
 }
