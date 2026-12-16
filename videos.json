@@ -18023,5 +18023,13 @@
   "file": "avsnitt/028-leoparden-bygger-i-sanden/film/avsnitt-028-pl-snabb.mp4",
   "status": "granska",
   "name": "028 Lamparcik buduje w piasku (polska)"
+ },
+ "026-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/026-pl-1216-2029.mp4",
+  "duration": 261.5,
+  "rendered": "2026-12-16 20:30 (förhandsvisning (--snabb), polska, utan intro; zebrans hej då och trumpen-läten bytta mot ordlösa)",
+  "file": "avsnitt/026-zebran-gar-och-lagger-sig/film/avsnitt-026-pl-snabb.mp4",
+  "status": "granska",
+  "name": "Zebran går och lägger sig (polska)"
  }
 }
