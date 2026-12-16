@@ -22714,9 +22714,10 @@
   "sec": 40,
   "tags": [],
   "note": "needs to polish to better fit new song, some motion is too fast and some too slow",
-  "fixed": false,
+  "fixed": true,
   "at": 1797429132365,
-  "render": "2026-12-15 22:04 (Engelsk tagning, bilden omtajmad; rosa dansen och det mesta av den blå hoppas över)"
+  "render": "2026-12-15 22:04 (Engelsk tagning, bilden omtajmad; rosa dansen och det mesta av den blå hoppas över)",
+  "fixedAt": 1797434342218
  },
  "sooadze7hmmxq6z23r": {
   "ep": "082-en",
