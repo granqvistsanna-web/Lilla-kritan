@@ -1,5 +1,5 @@
 {
- "at": 1797438566,
+ "at": 1797438660,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken --de",
@@ -16,14 +16,6 @@
    "start": 1797431894,
    "slut": 1797432075,
    "kod": 1
-  },
-  {
-   "text": "las.mjs",
-   "vad": "render",
-   "koad": 1797431129,
-   "start": 1797431264,
-   "slut": 1797431280,
-   "kod": 0
   },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet --en",
@@ -125,7 +117,9 @@
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen",
    "vad": "förhandsvisning",
    "koad": 1797438550,
-   "start": 1797438550
+   "start": 1797438550,
+   "slut": 1797438660,
+   "kod": 0
   },
   {
    "text": "avsnitt/065-varen-i-boken/film/satt-ihop.sh",
