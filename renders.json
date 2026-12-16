@@ -1,14 +1,6 @@
 {
- "at": 1797446770,
+ "at": 1797446849,
  "jobb": [
-  {
-   "text": "avsnitt/049-kaninen-gar-till-tandlakaren/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797438660,
-   "start": 1797438660,
-   "slut": 1797438786,
-   "kod": 0
-  },
   {
    "text": "avsnitt/066-kaninen-och-vanten-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -136,7 +128,9 @@
    "text": "avsnitt/021-hunden-leker/scener/lekplatsen --de",
    "vad": "förhandsvisning",
    "koad": 1797446736,
-   "start": 1797446736
+   "start": 1797446736,
+   "slut": 1797446849,
+   "kod": 0
   },
   {
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet --de",
