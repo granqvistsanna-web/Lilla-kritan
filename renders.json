@@ -1,54 +1,6 @@
 {
- "at": 1797393368,
+ "at": 1797393369,
  "jobb": [
-  {
-   "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797369328,
-   "start": 1797376286,
-   "slut": 1797378392,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/024-lammet-klar-pa-sig/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797372553,
-   "start": 1797377403,
-   "slut": 1797377462,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/020-grisen-badar/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797375881,
-   "start": 1797377311,
-   "slut": 1797377395,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/prenumerera. --en",
-   "vad": "sätter ihop",
-   "koad": 1797376172,
-   "start": 1797376352,
-   "slut": 1797376534,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/087-flygplanet/scener/himlen",
-   "vad": "kontroll",
-   "koad": 1797376347,
-   "start": 1797376633,
-   "slut": 1797377299,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/021-hunden-leker/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797376360,
-   "start": 1797376541,
-   "slut": 1797376622,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/prenumerera. --en",
    "vad": "sätter ihop",
@@ -124,12 +76,50 @@
   {
    "text": "satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797393367
+   "koad": 1797393367,
+   "start": 1797393367,
+   "slut": 1797393367,
+   "kod": 127
   },
   {
    "text": "satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797393367
+   "koad": 1797393367,
+   "start": 1797393367,
+   "slut": 1797393367,
+   "kod": 127
+  },
+  {
+   "text": "satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797393367,
+   "start": 1797393368,
+   "slut": 1797393368,
+   "kod": 127
+  },
+  {
+   "text": "satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797393367,
+   "start": 1797393368,
+   "slut": 1797393368,
+   "kod": 127
+  },
+  {
+   "text": "satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797393368,
+   "start": 1797393368,
+   "slut": 1797393368,
+   "kod": 127
+  },
+  {
+   "text": "satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797393368,
+   "start": 1797393368,
+   "slut": 1797393368,
+   "kod": 127
   }
  ]
 }
