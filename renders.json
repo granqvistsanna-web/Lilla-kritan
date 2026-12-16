@@ -1,14 +1,6 @@
 {
- "at": 1797458580,
+ "at": 1797458881,
  "jobb": [
-  {
-   "text": "render.mjs --en",
-   "vad": "kontroll",
-   "koad": 1797455178,
-   "start": 1797455178,
-   "slut": 1797455259,
-   "kod": 0
-  },
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "kort bit",
@@ -109,7 +101,9 @@
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "förhandsvisning",
    "koad": 1797457610,
-   "start": 1797457610
+   "start": 1797457610,
+   "slut": 1797458880,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
