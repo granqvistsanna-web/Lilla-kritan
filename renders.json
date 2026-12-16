@@ -1,5 +1,5 @@
 {
- "at": 1797452239,
+ "at": 1797453030,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
@@ -7,14 +7,6 @@
    "koad": 1797446941,
    "start": 1797450019,
    "slut": 1797450132,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/prenumerera. --de",
-   "vad": "sätter ihop",
-   "koad": 1797448653,
-   "start": 1797449752,
-   "slut": 1797450015,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "förhandsvisning",
    "koad": 1797452236,
-   "start": 1797452237
+   "start": 1797452237,
+   "slut": 1797453029,
+   "kod": 0
   }
  ]
 }
