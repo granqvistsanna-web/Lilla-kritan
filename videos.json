@@ -17921,8 +17921,9 @@
   "duration": 121.6,
   "rendered": "2026-12-16 16:18 (Omgång 2: bilden följer den engelska takten slag för slag. Verserna går i normal fart, refrängerna och dra/äta-versen jämnt snabbare (de sjungs dubbelt så tätt), inga ryck mellan fort och långsamt. Gungning, dans, refrängens rörelser (huk på Grow, armar upp på strong), morotens växtsteg, skutten och kameran ligger på de engelska slagen och orden.)",
   "file": "avsnitt/081-lilla-morot-i-boken/film/forhandsvisning-081-en.mp4",
-  "status": "granska",
-  "name": "081 Little Carrot (EN)"
+  "status": "klar",
+  "name": "081 Little Carrot (EN)",
+  "approved": 1797450740989
  },
  "073-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/073-pl-1216-1812.mp4",
@@ -18021,74 +18022,84 @@
   "duration": 246.5,
   "rendered": "2026-12-16 20:09 (polska förhandsvisning (--snabb), utan intro, Julias röst, prenumerera-pl sist; ingen polsktalande har lyssnat)",
   "file": "avsnitt/028-leoparden-bygger-i-sanden/film/avsnitt-028-pl-snabb.mp4",
-  "status": "granska",
-  "name": "028 Lamparcik buduje w piasku (polska)"
+  "status": "klar",
+  "name": "028 Lamparcik buduje w piasku (polska)",
+  "approved": 1797450695414
  },
  "026-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/026-pl-1216-2029.mp4",
   "duration": 261.5,
   "rendered": "2026-12-16 20:30 (förhandsvisning (--snabb), polska, utan intro; zebrans hej då och trumpen-läten bytta mot ordlösa)",
   "file": "avsnitt/026-zebran-gar-och-lagger-sig/film/avsnitt-026-pl-snabb.mp4",
-  "status": "granska",
-  "name": "Zebran går och lägger sig (polska)"
+  "status": "klar",
+  "name": "Zebran går och lägger sig (polska)",
+  "approved": 1797450691506
  },
  "056-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/056-de-1216-2030.mp4",
   "duration": 230.5,
   "rendered": "2026-12-16 20:31 (tysk förhandsvisning)",
   "file": "avsnitt/056-raven-gar-och-lagger-sig/film/avsnitt-056-de.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1797450688989
  },
  "060-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/060-de-1216-2031.mp4",
   "duration": 281.5,
   "rendered": "2026-12-16 20:32 (tysk förhandsvisning)",
   "file": "avsnitt/060-kaninen-gar-pa-pottan/film/avsnitt-060-de.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1797450687714
  },
  "020-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/020-de-1216-2041.mp4",
   "duration": 270.3,
   "rendered": "2026-12-16 20:42 (tysk förhandsvisning)",
   "file": "avsnitt/020-grisen-badar/film/avsnitt-020-de-snabb.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1797450685612
  },
  "021-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/021-de-1216-2042.mp4",
   "duration": 232.2,
   "rendered": "2026-12-16 20:42 (tysk förhandsvisning)",
   "file": "avsnitt/021-hunden-leker/film/avsnitt-021-de-snabb.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1797450686757
  },
  "027-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/027-pl-1216-2048.mp4",
   "duration": 263.9,
   "rendered": "2026-12-16 20:49 (polsk förhandsvisning (--snabb), utan intro, Julia; zebrans hej då bytt mot ordlöst läte)",
   "file": "avsnitt/027-zebran-plockar-undan/film/avsnitt-027-pl-snabb.mp4",
-  "status": "granska",
-  "name": "027 Zebran plockar undan (PL)"
+  "status": "klar",
+  "name": "027 Zebran plockar undan (PL)",
+  "approved": 1797450682875
  },
  "058-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/058-pl-1216-2051.mp4",
   "duration": 338.3,
   "rendered": "2026-12-16 20:52 (polsk förhandsvisning (snabb), utan intro och outro, Julias röst)",
   "file": "avsnitt/058-pandan-leker-ute/film/avsnitt-058-pl-snabb.mp4",
-  "status": "granska",
-  "name": "058 Pandan leker ute (polska)"
+  "status": "klar",
+  "name": "058 Pandan leker ute (polska)",
+  "approved": 1797451048403
  },
  "024-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/024-de-1216-2053.mp4",
   "duration": 188.3,
   "rendered": "2026-12-16 20:54 (tysk förhandsvisning)",
   "file": "avsnitt/024-lammet-klar-pa-sig/film/avsnitt-024-de-snabb.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1797451044287
  },
  "049-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/049-de-1216-2054.mp4",
   "duration": 321.6,
   "rendered": "2026-12-16 20:54 (tysk förhandsvisning)",
   "file": "avsnitt/049-kaninen-gar-till-tandlakaren/film/avsnitt-049-de-snabb.mp4",
-  "status": "granska"
+  "status": "klar",
+  "approved": 1797451046828
  },
  "089": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/089-1216-2130.mp4",
