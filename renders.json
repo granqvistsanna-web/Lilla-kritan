@@ -1,5 +1,5 @@
 {
- "at": 1797455688,
+ "at": 1797455690,
  "jobb": [
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/pussel/pussel-prov.py --de",
    "vad": "render",
-   "koad": 1797455688
+   "koad": 1797455688,
+   "start": 1797455688
   }
  ]
 }
