@@ -1,5 +1,5 @@
 {
- "at": 1797433956,
+ "at": 1797434205,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken --de",
@@ -16,14 +16,6 @@
    "start": 1797431894,
    "slut": 1797432075,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet --en",
-   "vad": "render",
-   "koad": 1797430740,
-   "start": 1797431237,
-   "slut": 1797431263,
-   "kod": 0
   },
   {
    "text": "las.mjs",
@@ -109,7 +101,9 @@
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken --en",
    "vad": "förhandsvisning",
    "koad": 1797433094,
-   "start": 1797433094
+   "start": 1797433094,
+   "slut": 1797434204,
+   "kod": 0
   },
   {
    "text": "las.mjs",
