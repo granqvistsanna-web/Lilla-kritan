@@ -1,5 +1,5 @@
 {
- "at": 1797449708,
+ "at": 1797449728,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
@@ -28,14 +28,6 @@
    "koad": 1797447272,
    "start": 1797447842,
    "slut": 1797448139,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/058-pandan-leker-ute/scener/lekplatsen",
-   "vad": "förhandsvisning",
-   "koad": 1797447334,
-   "start": 1797447590,
-   "slut": 1797447833,
    "kod": 0
   },
   {
@@ -141,7 +133,9 @@
    "text": "produktion/youtube/bilderbok-intro --en",
    "vad": "sätter ihop",
    "koad": 1797449018,
-   "start": 1797449494
+   "start": 1797449494,
+   "slut": 1797449728,
+   "kod": 0
   },
   {
    "text": "qa-film.sh",
