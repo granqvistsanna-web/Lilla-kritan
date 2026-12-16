@@ -18015,5 +18015,13 @@
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/avsnitt-076-pl.mp4",
   "status": "klar",
   "approved": 1797429042049
+ },
+ "028-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/028-pl-1216-2008.mp4",
+  "duration": 246.5,
+  "rendered": "2026-12-16 20:09 (polska förhandsvisning (--snabb), utan intro, Julias röst, prenumerera-pl sist; ingen polsktalande har lyssnat)",
+  "file": "avsnitt/028-leoparden-bygger-i-sanden/film/avsnitt-028-pl-snabb.mp4",
+  "status": "granska",
+  "name": "028 Lamparcik buduje w piasku (polska)"
  }
 }
