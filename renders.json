@@ -1,5 +1,5 @@
 {
- "at": 1797444058,
+ "at": 1797444098,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken --en",
@@ -7,14 +7,6 @@
    "koad": 1797433094,
    "start": 1797433094,
    "slut": 1797434204,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/087-flygplanet/scener/himlen",
-   "vad": "förhandsvisning",
-   "koad": 1797433235,
-   "start": 1797433236,
-   "slut": 1797433955,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/087-flygplanet",
    "vad": "sätter ihop",
    "koad": 1797444054,
-   "start": 1797444054
+   "start": 1797444054,
+   "slut": 1797444098,
+   "kod": 0
   }
  ]
 }
