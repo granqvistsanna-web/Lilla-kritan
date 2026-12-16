@@ -1,5 +1,5 @@
 {
- "at": 1797451216,
+ "at": 1797451217,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "förhandsvisning",
-   "koad": 1797451215
+   "koad": 1797451215,
+   "start": 1797451215
   }
  ]
 }
