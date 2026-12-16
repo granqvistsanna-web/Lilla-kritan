@@ -1,14 +1,6 @@
 {
- "at": 1797458529,
+ "at": 1797458580,
  "jobb": [
-  {
-   "text": "render.mjs --en",
-   "vad": "kort bit",
-   "koad": 1797455049,
-   "start": 1797455049,
-   "slut": 1797455167,
-   "kod": 0
-  },
   {
    "text": "render.mjs --en",
    "vad": "kontroll",
@@ -131,7 +123,9 @@
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "kort bit",
    "koad": 1797457957,
-   "start": 1797458528
+   "start": 1797458528,
+   "slut": 1797458579,
+   "kod": 0
   }
  ]
 }
