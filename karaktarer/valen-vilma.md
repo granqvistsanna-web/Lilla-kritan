@@ -12,6 +12,8 @@
 >
 > **Uttryck, poser, rörelser och testfilm (v2):** [`premium/uttryck.html`](../assets/karaktarer/valen-vilma/premium/uttryck.html) är Zebbes sida med valens mått: samma API och namn (`ansikte`, `pose`, `riktning`, `blanda`, `blandaPose`, `rorelse`; `?bara=`, `?pose=`, `?ark=poser`, `?ark=kawaii`, `?rorelse=`, `?film=1`), blinkningen `skapaBlinka(41)`. Klappen är kantklappen (fenorna mot kroppens kanter; `?klapp=ny` ger den riktiga, där fenorna möts på magen). `?film=1` är en 54 s testfilm; i stället för en sovbild lägger hon sig på sidan och sover (`ROR.lagga`). Renderad: `premium/vilma-testfilm.mp4` (git-ignorerad), stillbilder `premium/vilma-stills.jpg`, uttrycken `premium/vilma-uttryck.png`. Inga ryck (`ryck.mjs`).
 >
+> **Från sidan (2026-12-16, 089 Båten guppar):** en lång, jättestor val i samma färger och med samma ansikte, form B av tre (Sanna 2026-12-16). Bilderna ligger i [`sida/`](../assets/karaktarer/valen-vilma/sida/), prompterna i `sida/prompter.md`. Hela valen är en enda bild som böjs längs ryggraden i three.js: `avsnitt/089-baten-guppar/storyboard/valen-sida.js`. Den upprätta valen ovan är oförändrad.
+>
 > **Inte gjort än:** ingen ritad sovbild, ingen ljudfamilj (V-manuset föreslår ett lågt, glatt *ooo*, Openverse först).
 
 ## Utseende
