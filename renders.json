@@ -1,14 +1,6 @@
 {
- "at": 1797394421,
+ "at": 1797394495,
  "jobb": [
-  {
-   "text": "avsnitt/082-traktorn-kor-i-boken",
-   "vad": "sätter ihop",
-   "koad": 1797390072,
-   "start": 1797390072,
-   "slut": 1797390130,
-   "kod": 0
-  },
   {
    "text": "avsnitt/083-taget-gar",
    "vad": "sätter ihop",
@@ -109,7 +101,9 @@
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797393804,
-   "start": 1797394211
+   "start": 1797394211,
+   "slut": 1797394495,
+   "kod": 0
   },
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh",
