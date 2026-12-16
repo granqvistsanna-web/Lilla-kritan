@@ -1,5 +1,5 @@
 {
- "at": 1797424453,
+ "at": 1797424454,
  "jobb": [
   {
    "text": "satt-ihop.sh",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "render",
-   "koad": 1797424452
+   "koad": 1797424452,
+   "start": 1797424452
   }
  ]
 }
