@@ -1,14 +1,6 @@
 {
- "at": 1797447726,
+ "at": 1797447834,
  "jobb": [
-  {
-   "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
-   "vad": "render",
-   "koad": 1797446604,
-   "start": 1797446604,
-   "slut": 1797446618,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
    "vad": "render",
@@ -146,7 +138,9 @@
    "text": "avsnitt/058-pandan-leker-ute/scener/lekplatsen",
    "vad": "förhandsvisning",
    "koad": 1797447334,
-   "start": 1797447590
+   "start": 1797447590,
+   "slut": 1797447833,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-intro --de",
