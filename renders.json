@@ -1,14 +1,6 @@
 {
- "at": 1797456487,
+ "at": 1797456519,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1797454740,
-   "start": 1797454741,
-   "slut": 1797454741,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/ko --de",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "kontroll",
    "koad": 1797456097,
-   "start": 1797456097
+   "start": 1797456097,
+   "slut": 1797456519,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/pussel/pussel-prov.py --de",
