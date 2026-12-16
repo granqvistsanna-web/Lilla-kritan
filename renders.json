@@ -1,14 +1,6 @@
 {
- "at": 1797446620,
+ "at": 1797446632,
  "jobb": [
-  {
-   "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen",
-   "vad": "förhandsvisning",
-   "koad": 1797438550,
-   "start": 1797438550,
-   "slut": 1797438660,
-   "kod": 0
-  },
   {
    "text": "avsnitt/065-varen-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
    "vad": "render",
    "koad": 1797446618,
-   "start": 1797446618
+   "start": 1797446618,
+   "slut": 1797446631,
+   "kod": 0
   }
  ]
 }
