@@ -18052,5 +18052,12 @@
   "rendered": "2026-12-16 20:42 (tysk förhandsvisning)",
   "file": "avsnitt/020-grisen-badar/film/avsnitt-020-de-snabb.mp4",
   "status": "granska"
+ },
+ "021-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/021-de-1216-2042.mp4",
+  "duration": 232.2,
+  "rendered": "2026-12-16 20:42 (tysk förhandsvisning)",
+  "file": "avsnitt/021-hunden-leker/film/avsnitt-021-de-snabb.mp4",
+  "status": "granska"
  }
 }
