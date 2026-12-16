@@ -1,5 +1,5 @@
 {
- "at": 1797390007,
+ "at": 1797390073,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
@@ -15,14 +15,6 @@
    "koad": 1797369798,
    "start": 1797376270,
    "slut": 1797376352,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/087-flygplanet/scener",
-   "vad": "kort bit",
-   "koad": 1797370145,
-   "start": 1797375678,
-   "slut": 1797376095,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/081-lilla-morot-i-boken",
    "vad": "sätter ihop",
    "koad": 1797390005,
-   "start": 1797390006
+   "start": 1797390006,
+   "slut": 1797390072,
+   "kod": 0
   }
  ]
 }
