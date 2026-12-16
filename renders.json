@@ -1,5 +1,5 @@
 {
- "at": 1797451168,
+ "at": 1797451184,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
@@ -39,14 +39,6 @@
    "koad": 1797448653,
    "start": 1797449032,
    "slut": 1797449486,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/082-traktorn-kor-i-boken",
-   "vad": "sätter ihop",
-   "koad": 1797448730,
-   "start": 1797449016,
-   "slut": 1797449155,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "render",
    "koad": 1797451166,
-   "start": 1797451166
+   "start": 1797451166,
+   "slut": 1797451183,
+   "kod": 0
   }
  ]
 }
