@@ -1,14 +1,6 @@
 {
- "at": 1797447396,
+ "at": 1797447423,
  "jobb": [
-  {
-   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797439986,
-   "start": 1797439986,
-   "slut": 1797440082,
-   "kod": 0
-  },
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen",
    "vad": "förhandsvisning",
@@ -156,7 +148,9 @@
    "text": "produktion/youtube/bilderbok-intro --en",
    "vad": "sätter ihop",
    "koad": 1797447232,
-   "start": 1797447262
+   "start": 1797447262,
+   "slut": 1797447422,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-intro --de",
