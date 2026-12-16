@@ -1,5 +1,5 @@
 {
- "at": 1797438836,
+ "at": 1797438838,
  "jobb": [
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797438835
+   "koad": 1797438835,
+   "start": 1797438836
   }
  ]
 }
