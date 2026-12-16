@@ -1,5 +1,5 @@
 {
- "at": 1797450268,
+ "at": 1797450442,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
@@ -8,14 +8,6 @@
    "start": 1797450019,
    "slut": 1797450132,
    "kod": 0
-  },
-  {
-   "text": "produktion/youtube/bilderbok-intro --de",
-   "vad": "sätter ihop",
-   "koad": 1797447395,
-   "start": 1797448144,
-   "slut": 1797448275,
-   "kod": 1
   },
   {
    "text": "produktion/youtube/bilderbok-intro --de",
@@ -136,7 +128,9 @@
    "text": "produktion/youtube/mix/bauernhof-mix-de/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797450026,
-   "start": 1797450137
+   "start": 1797450137,
+   "slut": 1797450442,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-intro --de",
