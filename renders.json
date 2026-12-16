@@ -1,5 +1,5 @@
 {
- "at": 1797446645,
+ "at": 1797446716,
  "jobb": [
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/film/satt-ihop.sh",
@@ -120,6 +120,11 @@
    "start": 1797446631,
    "slut": 1797446644,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/056-raven-gar-och-lagger-sig/scener/sovrummet --de",
+   "vad": "förhandsvisning",
+   "koad": 1797446715
   }
  ]
 }
