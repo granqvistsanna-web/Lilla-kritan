@@ -1,5 +1,5 @@
 {
- "at": 1797459356,
+ "at": 1797459357,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-prov.py --de",
@@ -126,6 +126,12 @@
    "vad": "render",
    "koad": 1797459324,
    "start": 1797459324
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/arstider/snogubbe",
+   "vad": "render",
+   "koad": 1797459355,
+   "start": 1797459355
   }
  ]
 }
