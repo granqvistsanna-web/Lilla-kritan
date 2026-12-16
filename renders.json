@@ -1,5 +1,5 @@
 {
- "at": 1797447590,
+ "at": 1797447592,
  "jobb": [
   {
    "text": "avsnitt/087-flygplanet",
@@ -150,7 +150,8 @@
   {
    "text": "avsnitt/058-pandan-leker-ute/scener/lekplatsen",
    "vad": "förhandsvisning",
-   "koad": 1797447334
+   "koad": 1797447334,
+   "start": 1797447590
   },
   {
    "text": "produktion/youtube/bilderbok-intro --de",
