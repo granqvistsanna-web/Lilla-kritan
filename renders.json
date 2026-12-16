@@ -1,5 +1,5 @@
 {
- "at": 1797447346,
+ "at": 1797447348,
  "jobb": [
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/satt-ihop.sh",
@@ -102,7 +102,8 @@
   {
    "text": "avsnitt/058-pandan-leker-ute/scener/lekplatsen",
    "vad": "förhandsvisning",
-   "koad": 1797446970
+   "koad": 1797446970,
+   "start": 1797447347
   },
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
