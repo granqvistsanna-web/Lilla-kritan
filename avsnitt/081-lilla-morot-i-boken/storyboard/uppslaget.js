@@ -155,8 +155,8 @@ export async function byggUppslaget(scen) {
     mor: () => [v3(-0.1, M + 0.3, 1.3), v3(0, M + 0.2, 0), 30],                // morötterna växer: små skott i en stor lila bild
     morN: () => [v3(0.12, M + 0.12, 1.42), v3(0, M + 0.325, 0), 30],          // nerifrån, så att de tornar upp sig (Sanna 2026-12-13: "growing more dramatic")
     morV: () => [v3(-0.2, M + 0.22, 1.02), v3(0, M + 0.185, 0), 30],
-    morH: () => [v3(0.3, M + 0.3, 1.5), v3(0, M + 0.235, 0), 30],
-    morM: () => [v3(-0.08, M + 0.28, 2.2), v3(0, M + 0.38, -0.1), 30],           // de dansar i 3D och bågen av små morötter poppar upp runt dem
+    morH: () => [v3(0.3, M + 0.3, 1.62), v3(0, M + 0.26, 0), 30],
+    morM: () => [v3(-0.14, M + 0.22, 1.7), v3(0, M + 0.315, 0), 30],          // de dansar i 3D, lite nerifrån och med plats för det stora hoppet
     rotS: () => [v3(X, 0.36, 0.52), v3(X, 0.272, 0), 25],                         // morotens spets, nära: moroten växer ner i bilden
     morB: () => [v3(0.34, M + 0.12, 1.5), v3(0.01, M + 0.25, 0), 30],         // den blå bilden: från andra hållet och nerifrån
     morB2: () => [v3(-0.16, M + 0.4, 1.52), v3(0, M + 0.225, 0), 30],
