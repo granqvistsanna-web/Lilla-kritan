@@ -1,5 +1,5 @@
 {
- "at": 1797456098,
+ "at": 1797456099,
  "jobb": [
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "kontroll",
-   "koad": 1797456097
+   "koad": 1797456097,
+   "start": 1797456097
   }
  ]
 }
