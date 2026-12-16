@@ -1,5 +1,5 @@
 {
- "at": 1797439568,
+ "at": 1797439986,
  "jobb": [
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/satt-ihop.sh --de",
@@ -7,14 +7,6 @@
    "koad": 1797432643,
    "start": 1797432960,
    "slut": 1797433113,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken --en",
-   "vad": "förhandsvisning",
-   "koad": 1797432985,
-   "start": 1797433061,
-   "slut": 1797433083,
    "kod": 0
   },
   {
@@ -85,7 +77,9 @@
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797438786,
-   "start": 1797438786
+   "start": 1797438786,
+   "slut": 1797439986,
+   "kod": 0
   },
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/film/satt-ihop.sh",
