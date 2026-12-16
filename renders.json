@@ -1,5 +1,5 @@
 {
- "at": 1797459808,
+ "at": 1797459934,
  "jobb": [
   {
    "text": "produktion/youtube/mix/bauernhof-mix-de/satt-ihop.sh",
@@ -7,14 +7,6 @@
    "koad": 1797456486,
    "start": 1797456486,
    "slut": 1797456747,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/089-baten-guppar/scener/havet",
-   "vad": "render",
-   "koad": 1797456654,
-   "start": 1797456654,
-   "slut": 1797456688,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
    "koad": 1797459806,
-   "start": 1797459806
+   "start": 1797459806,
+   "slut": 1797459933,
+   "kod": 0
   }
  ]
 }
