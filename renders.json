@@ -1,5 +1,5 @@
 {
- "at": 1797438711,
+ "at": 1797438786,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken --de",
@@ -8,14 +8,6 @@
    "start": 1797430321,
    "slut": 1797432593,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken --en",
-   "vad": "förhandsvisning",
-   "koad": 1797430736,
-   "start": 1797431894,
-   "slut": 1797432075,
-   "kod": 1
   },
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
@@ -125,7 +117,9 @@
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797438660,
-   "start": 1797438660
+   "start": 1797438660,
+   "slut": 1797438786,
+   "kod": 0
   },
   {
    "text": "avsnitt/066-kaninen-och-vanten-i-boken/film/satt-ihop.sh",
