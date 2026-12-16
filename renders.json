@@ -1,14 +1,6 @@
 {
- "at": 1797396925,
+ "at": 1797397140,
  "jobb": [
-  {
-   "text": "satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797393367,
-   "start": 1797393367,
-   "slut": 1797393367,
-   "kod": 127
-  },
   {
    "text": "satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
    "koad": 1797396922,
-   "start": 1797396922
+   "start": 1797396922,
+   "slut": 1797397139,
+   "kod": 0
   }
  ]
 }
