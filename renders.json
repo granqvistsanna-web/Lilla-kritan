@@ -1,5 +1,5 @@
 {
- "at": 1797455167,
+ "at": 1797455179,
  "jobb": [
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
@@ -120,6 +120,11 @@
    "start": 1797455049,
    "slut": 1797455167,
    "kod": 0
+  },
+  {
+   "text": "render.mjs --en",
+   "vad": "kontroll",
+   "koad": 1797455178
   }
  ]
 }
