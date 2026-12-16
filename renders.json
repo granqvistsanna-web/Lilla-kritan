@@ -1,5 +1,5 @@
 {
- "at": 1797449486,
+ "at": 1797449495,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
@@ -140,7 +140,8 @@
   {
    "text": "produktion/youtube/bilderbok-intro --en",
    "vad": "sätter ihop",
-   "koad": 1797449018
+   "koad": 1797449018,
+   "start": 1797449494
   },
   {
    "text": "qa-film.sh",
