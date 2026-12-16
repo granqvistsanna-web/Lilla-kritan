@@ -1,5 +1,5 @@
 {
- "at": 1797448792,
+ "at": 1797448794,
  "jobb": [
   {
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet --de",
@@ -161,6 +161,12 @@
    "text": "avsnitt/082-traktorn-kor-i-boken",
    "vad": "sätter ihop",
    "koad": 1797448730
+  },
+  {
+   "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
+   "vad": "förhandsvisning",
+   "koad": 1797448791,
+   "start": 1797448792
   }
  ]
 }
