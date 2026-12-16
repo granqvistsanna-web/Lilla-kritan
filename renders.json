@@ -1,14 +1,6 @@
 {
- "at": 1797430140,
+ "at": 1797430321,
  "jobb": [
-  {
-   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh --en",
-   "vad": "sätter ihop",
-   "koad": 1797393734,
-   "start": 1797393734,
-   "slut": 1797393980,
-   "kod": 0
-  },
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/satt-ihop.sh --en",
    "vad": "sätter ihop",
@@ -136,7 +128,9 @@
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "render",
    "koad": 1797430004,
-   "start": 1797430139
+   "start": 1797430139,
+   "slut": 1797430320,
+   "kod": 1
   }
  ]
 }
