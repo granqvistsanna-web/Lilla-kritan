@@ -1,5 +1,5 @@
 {
- "at": 1797447676,
+ "at": 1797447693,
  "jobb": [
   {
    "text": "avsnitt/087-flygplanet",
@@ -162,6 +162,11 @@
    "text": "produktion/youtube/bilderbok-intro --de",
    "vad": "sätter ihop",
    "koad": 1797447675
+  },
+  {
+   "text": "produktion/youtube/bilderbok-intro --en",
+   "vad": "sätter ihop",
+   "koad": 1797447692
   }
  ]
 }
