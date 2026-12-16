@@ -1,5 +1,5 @@
 {
- "at": 1797425812,
+ "at": 1797428878,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/satt-ihop.sh",
@@ -120,6 +120,21 @@
    "start": 1797425123,
    "slut": 1797425811,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken --de",
+   "vad": "förhandsvisning",
+   "koad": 1797428878
+  },
+  {
+   "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken --de",
+   "vad": "förhandsvisning",
+   "koad": 1797428878
+  },
+  {
+   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken --de",
+   "vad": "förhandsvisning",
+   "koad": 1797428878
   }
  ]
 }
