@@ -1,5 +1,5 @@
 {
- "at": 1797449736,
+ "at": 1797449751,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
@@ -12,14 +12,6 @@
    "koad": 1797447053,
    "start": 1797447836,
    "slut": 1797448076,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
-   "vad": "förhandsvisning",
-   "koad": 1797447168,
-   "start": 1797447726,
-   "slut": 1797447834,
    "kod": 0
   },
   {
@@ -98,7 +90,9 @@
    "text": "produktion/youtube/prenumerera. --de",
    "vad": "sätter ihop",
    "koad": 1797448653,
-   "start": 1797449340
+   "start": 1797449340,
+   "slut": 1797449751,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/prenumerera. --de",
