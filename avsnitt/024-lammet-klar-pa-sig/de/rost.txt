@@ -1,0 +1,28 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-lamm  [happy] Oh! Ein Lamm!
+04-hej-lammet-hej  [happy] Hallo, kleines Lamm!
+05-ga-ut-leka  [curious] Na, willst du raus zum Spielen?
+06-val-kla-dig  [cheerful] Aber erst mal anziehen!
+07-lammet-vill-visst  [chuckles] Nanu? Du willst dich nicht anziehen?
+08-vad-gor  [curious] Hm… was machen wir da nur?
+09-titta-kritan-ritar  [happy] Schau mal, der Malstift malt was!
+10-mossa-varsagod-lammet  [happy] Eine Mütze! Bitte schön, kleines Lamm.
+11-saga-tack  [happy] Danke, lieber Malstift!
+12-tack  [curious] Gefällt sie dir?
+13-mossan  [happy] Und jetzt… Mütze auf!
+14-var-ar-lammet  [playful] Huch! Wo ist denn das Lamm?
+15-tittut  [playful] Kuckuck!
+16-var-ar-lammet  [playful] Wo ist das Lamm?
+17-tittut  [laughs] Kuckuck!
+18-kla-dig  [cheerful] Na, ziehen wir uns jetzt an?
+19-forst-ena-strumpan  [happy] Erst die eine Socke. Ziehen, ziehen… und an!
+20-andra-strumpan-dra  [happy] Jetzt die andere Socke. Ziehen, ziehen… und an!
+21-stovlarna-lammet-vet  [curious] Oh! Und die Stiefel? Wo sind sie denn?
+22-hjalpa-lammet-se  [warm] Hilfst du dem Lamm? Siehst du die Stiefel?
+23-dar-bakom-pallen  [happy] Da sind sie! Hinter dem Hocker!
+24-dra-dra  [happy] Ziehen, ziehen… und an!
+25-ar-fardig-stampa  [cheerful] Fertig angezogen, kleines Lamm! Stampfst du mal mit den Stiefeln?
+26-stamp-stamp-stamp  [playful] Stampf, stampf, stampf!
+27-hej-lammet-hej  [happy] Tschüss, kleines Lamm! Tschüss, rote Mütze!
+28-hej-ses-snart  [warm] Viel Spaß draußen! Bis bald!

@@ -1,0 +1,45 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-oj-en-toarulle  [happy] Oh! Eine Rolle Klopapier!
+04-hej-kaninen  [happy] Hallo, kleiner Hase!
+05-vad-gor-du  [warm] Na, was machst du denn?
+06-leker-med-bollen  [happy] Oh, du spielst Ball! Toll!
+07-behover-du-kissa  [curious] Huch! Zappel, zappel! Musst du mal Pipi?
+08-leka-mer  [chuckles] Nein? Na gut, erst mal weiterspielen!
+09-vickar-annu-mer  [warm] Oh! Jetzt zappelst du ja noch mehr!
+10-du-behover-kissa  [warm] Aha! Jetzt musst du doch Pipi! Komm, kleiner Hase, wir gehen aufs Töpfchen.
+11-bollen-kan-vanta  [cheerful] Der Ball kommt neben das Töpfchen. So! Er wartet auf dich.
+12-satta-dig-pa-pottan  [warm] Willst du dich jetzt aufs Töpfchen setzen?
+13-ja-vad-bra  [happy] Oh, prima!
+14-nu-sitter-du  [warm] So! Jetzt sitzt du auf dem Töpfchen.
+16-svart-att-sitta-still  [warm] Hm. Stillsitzen ist ganz schön schwer, was?
+17-kritan-ritar-nagot  [happy] Schau mal, der Malstift malt was!
+18-en-bok  [happy] Ein Buch! Ein Bilderbuch! Bitte schön, kleiner Hase.
+19-tack-kritan-1  [happy] Danke, lieber Malstift!
+20-oj-en-morot  [happy] Oh! Eine Möhre!
+21-tycker-du-om-morotter  [curious] Magst du Möhren?
+22-morotter-ar-goda  [chuckles] Ja! Möhren sind lecker!
+24-titta-kanin-pa-potta  [happy] Oh! Ein kleiner Hase auf dem Töpfchen!
+25-precis-som-du  [laughs] Genau wie du!
+26-vanta-3  [playful] Warten… und warten.
+27-kissade-i-pottan  [happy] Juhu! Pipi im Töpfchen!
+28-sa-bra  [warm] Toll gemacht, kleiner Hase!
+29-var-ar-toarullen  [curious] Jetzt brauchen wir Klopapier. Hm… wo ist denn die Rolle?
+30-kan-du-hjalpa  [warm] Hilfst du dem Hasen? Wo ist das Klopapier?
+31-ja-dar-bakom-toaletten  [happy] Da ist die Rolle! Hinter der Toilette!
+32-hamtar-toarullen  [cheerful] Wir holen das Klopapier. Hopp, hopp!
+33-torka-klart  [warm] Jetzt abwischen. Wisch, wisch, wisch… fertig!
+34-tommer-pottan  [cheerful] Das Töpfchen hoch… und rein in die Toilette!
+35-spolar  [playful] Auf den Knopf drücken… wusch!
+36-hej-da-kisset  [chuckles] Tschüss, Pipi!
+37-tvattar-tassarna  [happy] Pfoten ins Wasser! Seife… schrubb, schrubb!
+38-torkar-tassarna  [happy sigh] Jetzt das Handtuch! Rubbel, rubbel… so!
+39-kritan-ritar-igen  [happy] Schau mal! Der Malstift malt noch was.
+40-en-stjarna  [happy] Ein Stern! Ein Aufkleber für dich!
+41-var-vill-du-satta  [curious] Wo soll der Stern denn hin?
+42-pa-pottan  [happy] Aufs Töpfchen! Gute Idee!
+43-tack-kritan-2  [warm] Danke, lieber Malstift!
+44-leka-igen  [cheerful] Willst du wieder mit dem Ball spielen?
+45-bollen-har-vantat  [happy] Ja! Der Ball hat auf dich gewartet!
+46-hej-da-kaninen  [happy] Tschüss, kleiner Hase! Tschüss, Töpfchen!
+47-vi-ses-snart  [warm] Bis bald! [chuckles]

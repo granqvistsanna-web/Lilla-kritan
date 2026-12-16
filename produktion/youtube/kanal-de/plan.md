@@ -316,3 +316,33 @@ Sanna 15 dec 2026: *"more german translations"*, *"my goal is to have more mixes
 
 1. Ja till inspelning av 075, 076 och 080 (ca 11 000 tecken)?
 2. Omgång 6 (*Geschichten im Buch*) är redan inspelad (rösterna i `assets/ljud/roster/*-de/`) och blir mix nummer två. *Auf dem Bauernhof* blir nummer tre.
+
+## Omgång 8: sechs Tiergeschichten till, en fjärde tysk mix (16 dec 2026)
+
+Sanna 16 dec 2026: *"write more translations in german"*. 2D-bilderböckerna som har polska manus (omgång 4–6 D på Mała Kredka) men inga tyska. Alla har engelsk film, och 020, 021, 024 och 049 har redan en `PL`-växel i koden med samma tajming som `EN`, så `DE` blir nästan gratis där. 056 och 060 har bara `EN`.
+
+| Avsnitt | Arbetstitel | Repliker | Tecken (med taggar) |
+|---|---|---|---|
+| 020 Grisen badar | Das Schwein badet | 34 | 1 858 |
+| 021 Hunden leker | Der Hund spielt | 31 | 1 810 |
+| 024 Lammet klär på sig | Das Lamm zieht sich an | 28 | 1 581 |
+| 049 Kaninen hos tandläkaren | Der Hase geht zur Zahnärztin | 49 | 3 355 |
+| 056 Räven lägger sig | Gute Nacht, kleiner Fuchs | 44 | 2 504 |
+| 060 Kaninen går på pottan | Der Hase geht aufs Töpfchen | 45 | 2 771 |
+| **Summa** | | **231** | **13 879** |
+
+**Läge 16 dec:** manusen (`de/rost.txt`, samma radnamn som `en/rost.txt`) är skrivna med `tysk-putsning` och granskade av en fristående Claude-subagent (inga grammatikfel; 024:25 *Fertig angezogen, kleines Lamm!* och 049:25 *Oh, so schöne große Zähne!* ändrade). Inget inspelat. Med omtagningar: räkna med **ca 15 000 tecken** i ElevenLabs.
+
+- **Ordval:** leran *Matsch*, skrubbet *Rubbel, rubbel… weg!* (020); *Rollen, rollen… da!*, *Rauf… rauf… rauf!* (021); tittut *Kuckuck!*, *Ziehen, ziehen… und an!*, *Stampf, stampf, stampf!* (024); *die Zahnärztin*, tilltal *Frau Zahnärztin*, *Kuschelelefant*, *Aufkleber*, *Putz, putz… alles glänzt!*, inget borr eller ont, inte *Was für große Zähne* (Rödluvan) (049); *Teddy*, *Licht aus!*, *Radier, radier*, *Unter der Decke!* som bilden (engelskan säger fel *Under the bed*) (056); *Töpfchen*, *Pipi*, *Klopapier*, *Möhre*, *Wisch, wisch… fertig!* (060).
+- **Lyssna extra på:** *Rüssel*, *Seifenblase*, *Eimer*, *Nasenstups*, *Stampfst*, *Zahnärztin*, *Kuschelelefant*, *riesengroßer*, *klitzekleiner*, *Schlafenszeit*, *Stillsitzen*, *Klopapier*.
+- **Ordtider att mäta på tyska:** 020 *weg!* (19, 20, 35), *plopp* (24); 021 *da!* (15, 16, 20), *Hopp* (24), *rauf* ×3; 024 *ziehen/an!* (19, 20, 24), *Mütze auf*, *Stampf* ×3 (26); 049 *hopp* (14, 40), *Klick* (17–19), *Oh* (21), *eins/zwei* (24), *Putz* och *glänzt* (32, 33); 056 *Klick* (14 på *aus*, 21, 23, 26); 060 *fertig* (33), *schrubb* (37), *wo* (29).
+- **Djurljud som säger ord (byts bara på tyska, som på polska):** 021 hundens `vov-hejda` (och helst `vov-ja`, ordlösa byten från `PL_LJUD`); 024 `ba-gullig-2/2b` låter *Nee* → `ba-gullig-1`; 049 och 060 kaninens hej/hej då → `kanin-gullig-de/`, tandläkarens `doktor-hej/-hejda/-bra` → `doktor-mhm`; 056 rävens hej/hej då → `rav-gullig-de/`, `rav-fniss-3` → `-4`. Whisper-kolla `kanin-tack-*`.
+- **Intro:** samma tyska bilderboksintro som omgång 2, nytt djur i fönstret per film.
+- **Osäkert, för en tysktalande:** *Rüssel* eller *Schweinenase* (020), *Frau Zahnärztin* som tilltal (049), *Isst du Bonbons?* eller *Naschst du gern?* (049).
+
+**Mixen (förslag):** *Kleine Tiergeschichten 2*, ca 25 min, t.ex. 024 → 021 → 020 → 049 → 060 → 056 (godnatt sist). 049 och 060 slutar båda på *Bis bald! [chuckles]* (som 057): lägg dem inte efter 057 i någon mix.
+
+### Beslut för Sanna
+
+1. Ja till inspelning med Mama (ca 15 000 tecken)?
+2. Rätt sex, eller ska 022, 053 eller 059 med (finns på polska)?

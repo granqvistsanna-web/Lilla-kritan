@@ -1,0 +1,31 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-hund  [happy] Oh! Ein Hund!
+04-hej-hunden-hej  [happy] Hallo, kleiner Hund!
+05-hunden-har-visst  [warm] Och. Hast du nichts zum Spielen?
+06-vad-gor  [curious] Hm… was machen wir denn da?
+07-titta-kritan-ritar  [happy] Schau mal, der Malstift malt was!
+08-boll-varsagod-hunden  [happy] Ein Ball! Bitte schön, kleiner Hund.
+10-tack  [happy] Danke, lieber Malstift!
+11-puffar-hunden-bollen  [surprised] Hui! Ein Nasenstups!
+12-ni-pratar-visst  [laughs] Wau… boing! Wau… boing!
+13-bollen-hoppade-ner  [surprised] Oh! Mitten in den Eimer!
+14-bollen-rulla  [curious] Na, soll der Ball rollen?
+15-rulla-rulla-dar  [cheerful] Rollen, rollen… da! Hinter dem Stiefel.
+16-rulla-rulla-dar  [cheerful] Rollen, rollen… da! Hinter dem Häuschen.
+17-ar-bollen-borta  [surprised] Oje! Der Ball ist weg! Wo ist er denn hin?
+18-hjalpa-hunden-se  [warm] Hilfst du dem Hund? Siehst du den Ball?
+19-dar-bakom-rutschkanan  [happy] Da ist er! Hinter der Rutsche!
+20-rulla-rulla-dar  [cheerful] Rollen, rollen… da!
+21-ar-hunden-glad  [happy] Juhu! Dein Ball ist wieder da!
+24-leker-hunden-hopp  [cheerful] Und jetzt spielen! Hopp, hopp!
+25-hej-hunden-hej  [happy] Tschüss, kleiner Hund! Tschüss, Ball!
+26-hej-ses-snart  [warm] Bis bald!
+stege-1-pa-taket  [surprised] Ups! Der Ball ist auf dem Dach!
+stege-2-hur-na  [curious] Zu hoch? Hm… wie kommen wir da rauf?
+stege-3-ritar-igen  [happy] Schau mal, der Malstift malt noch was!
+stege-4-en-stege  [happy] Eine Leiter! Bitte schön, kleiner Hund.
+stege-5-tack-kritan  [happy] Danke, lieber Malstift!
+stege-6-kliv  [cheerful] Rauf… rauf… rauf!
+stege-7-ner-med-den  [happy] Da ist der Ball! Runter vom Dach!
+stege-8-ner-igen  [cheerful] Und runter mit dir… hopp!

@@ -1,0 +1,34 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-en-gris  [happy] Oh! Ein Schwein!
+04-hej-grisen  [happy] Hallo, kleines Schwein!
+05-smutsig  [surprised] Huch! Du bist ja voller Matsch!
+06-bada  [curious] Na, wollen wir baden?
+07-vill-inte-bada  [chuckles] Och. Keine Lust zu baden?
+08-vad-gor-vi  [curious] Hm… wie kriegen wir den Matsch ab?
+09-kritan-ritar-nagot  [happy] Schau mal, der Malstift malt was!
+10-badanka  [happy] Eine Badeente! Bitte schön, kleines Schwein.
+11-vad-sager-man  [curious] Ooh… gefällt sie dir?
+12-tack  [happy] Danke, lieber Malstift!
+13-hoppar-i  [surprised] Hui! Rein in die Wanne… platsch!
+14-inte-dumt  [laughs] Haha! Baden ist ja doch schön!
+15-pratar  [chuckles] Grunz… quietsch! Grunz… quietsch!
+16-skont  [happy sigh] Mmm… schön warm.
+17-ankan-sitter  [laughs] Huch! Die Ente sitzt ja auf deinem Kopf!
+18-tvatta  [cheerful] Na, waschen wir jetzt den Matsch ab?
+19-trynet  [happy] Erst der Rüssel. Rubbel, rubbel… weg!
+20-oronen  [happy] Und jetzt die Ohren. Rubbel, rubbel… weg!
+23-ren-bubbla  [warm] Alles sauber! Pustest du eine Seifenblase?
+24-plopp  [playful] Fff… plopp!
+25-hej-da  [happy] Tschüss, kleines Schwein! Tschüss, kleine Ente!
+26-lerfotter  [surprised] Oh! Und die Füße sind auch voller Matsch!
+27-ritar-mer  [curious] Ooh… und noch was!
+28-en-bat  [happy] Ein Boot!
+29-bubblor  [playful] Und Seifenblasen!
+30-pallen  [cheerful] Rauf auf den Hocker… eins… zwei!
+31-hej-da-baten  [warm] Tschüss, kleines Boot!
+32-vet-inte-var  [curious] Hm… irgendwo ist noch Matsch. Aber wo?
+33-kan-du-hjalpa  [warm] Hilfst du dem Schwein? Siehst du den Matsch?
+34-ja-pa-kinden  [happy] Da ist er! Auf der Backe!
+35-skrubba-kinden  [happy] Rubbel, rubbel… weg!
+36-leker  [happy] Jetzt wird in der Wanne gespielt! Plitsch, platsch!

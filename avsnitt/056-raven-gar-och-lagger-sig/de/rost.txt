@@ -1,0 +1,44 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-en-nalle  [happy] Oh! Ein Teddy!
+04-hej-raven  [happy] Hallo, kleiner Fuchs!
+05-borstat-tanderna  [curious] Hast du dir die Zähne geputzt?
+06-ja-vad-bra  [happy] Oh, prima! Die glänzen ja!
+07-det-ar-kvall  [warm] Oh, Sterne! Es ist schon Abend.
+08-dar-ar-nallen  [happy] Und da ist der Teddy!
+09-ska-nallen-sova  [curious] Ist der Teddy auch müde?
+10-ja-sa-klart  [warm] Na klar!
+11-upp-i-sangen  [cheerful] Hopp! Ab ins Bett!
+12-kramar-nallen  [happy sigh] Mmm… den Teddy ganz fest drücken! Schön kuschelig.
+13-vad-mjuk  [warm] Oh, ist der Teddy weich!
+14-slacker-lampan  [warm] Schlafenszeit… Licht aus!
+15-sa-morkt  [surprised] Huch! Ist das dunkel! Siehst du was?
+16-tycker-inte-om  [warm] Oje. Ist dir das zu dunkel, kleiner Fuchs?
+17-det-forstar-jag  [warm] Och… das kann ich verstehen.
+18-vad-gor-vi-nu  [curious] Hm… wie wär's mit ein bisschen Licht?
+19-kritan-ritar-nagot  [happy] Schau mal, der Malstift malt was!
+20-en-lampa  [happy] Eine Lampe!
+21-for-liten  [chuckles] Klick… oh! Die Lampe ist zu klein!
+22-ritar-igen  [cheerful] Der Malstift malt eine neue Lampe!
+23-for-stor  [laughs] Klick… huch, zu groß! So hell!
+24-bort-med-den  [playful] Radier, radier… tschüss, große Lampe!
+25-en-gang-till  [curious] Und noch eine Lampe.
+26-lagom  [happy] Klick… genau richtig!
+27-varsagod  [warm] Bitte schön, kleiner Fuchs.
+28-sa-fint  [happy] Oh, wie schön die Lampe leuchtet!
+29-ska-vi-saga-tack  [happy] Danke, lieber Malstift!
+30-tack  [happy] So ist es viel besser!
+31-titta-pa-vaggen  [surprised] Oh! Schau mal, ein Schatten an der Wand!
+32-stor-rav  [happy] Ein riesengroßer Fuchs an der Wand!
+33-liten-rav  [laughs] Und ein klitzekleiner Fuchs an der Wand!
+34-tycker-du  [chuckles] Oh, gefallen dir die Schatten? Mir auch!
+35-var-ar-nallen  [surprised] Huch, wo ist denn der Teddy? Wo ist er hin?
+36-ser-du-nallen  [warm] Hilfst du dem Fuchs? Siehst du den Teddy?
+37-ja-dar-under-sangen  [happy] Ja, da! Unter der Decke!
+38-dar-ar-nallen-igen  [happy] Kuckuck, Teddy!
+39-lilla-lampan  [warm] Und die kleine Lampe… die ist für den Teddy!
+40-lysa-hela-natten  [warm] Die Lampen dürfen die ganze Nacht leuchten.
+41-ar-du-somnig  [curious] Bist du jetzt müde?
+42-det-horde-jag  [chuckles] Oh, so ein großes Gähnen! Das hab ich gehört!
+43-hej-da-raven  [warm] Gute Nacht, kleiner Fuchs! Gute Nacht, Teddy!
+44-vi-ses-snart  [warm] Schlaf schön! Bis bald!
