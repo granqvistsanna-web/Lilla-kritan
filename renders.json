@@ -1,5 +1,5 @@
 {
- "at": 1797446997,
+ "at": 1797447008,
  "jobb": [
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797438786,
    "start": 1797438786,
    "slut": 1797439986,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/069-raven-och-applena-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797438835,
-   "start": 1797438836,
-   "slut": 1797438945,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
    "vad": "förhandsvisning",
    "koad": 1797446736,
-   "start": 1797446857
+   "start": 1797446857,
+   "slut": 1797447007,
+   "kod": 0
   },
   {
    "text": "avsnitt/021-hunden-leker/scener/lekplatsen --de",
