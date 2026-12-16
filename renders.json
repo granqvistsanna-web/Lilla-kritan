@@ -1,14 +1,6 @@
 {
- "at": 1797448794,
+ "at": 1797448827,
  "jobb": [
-  {
-   "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet --de",
-   "vad": "förhandsvisning",
-   "koad": 1797446769,
-   "start": 1797447010,
-   "slut": 1797447259,
-   "kod": 0
-  },
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen --de",
    "vad": "förhandsvisning",
@@ -106,7 +98,9 @@
    "text": "produktion/youtube/bilderbok-intro --en",
    "vad": "sätter ihop",
    "koad": 1797447692,
-   "start": 1797448280
+   "start": 1797448280,
+   "slut": 1797448826,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-intro --en",
