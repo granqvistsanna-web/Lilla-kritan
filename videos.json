@@ -18089,5 +18089,13 @@
   "rendered": "2026-12-16 20:54 (tysk förhandsvisning)",
   "file": "avsnitt/049-kaninen-gar-till-tandlakaren/film/avsnitt-049-de-snabb.mp4",
   "status": "granska"
+ },
+ "089": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/089-1216-2058.mp4",
+  "duration": 14.1,
+  "rendered": "2026-12-16 20:58 (Körprov 1: refräng 1 (0:19,5–0:33,6). Pandan i gula segelbåten, havet rullar, båten guppar)",
+  "file": "avsnitt/089-baten-guppar/film/korprov-089.mp4",
+  "status": "granska",
+  "name": "089 Båten guppar"
  }
 }
