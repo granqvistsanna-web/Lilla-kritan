@@ -1,5 +1,5 @@
 {
- "at": 1797449016,
+ "at": 1797449019,
  "jobb": [
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen --de",
@@ -157,6 +157,11 @@
    "start": 1797448792,
    "slut": 1797449011,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/bilderbok-intro --en",
+   "vad": "sätter ihop",
+   "koad": 1797449018
   }
  ]
 }
