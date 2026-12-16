@@ -1,5 +1,5 @@
 {
- "at": 1797432780,
+ "at": 1797432784,
  "jobb": [
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
-   "koad": 1797432603
+   "koad": 1797432603,
+   "start": 1797432784
   },
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/satt-ihop.sh --de",
