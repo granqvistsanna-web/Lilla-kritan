@@ -10,7 +10,9 @@
 export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
 // PL=1 (node) eller ?pl: polska versionen (Mała Kredka), Julias repliker ur rostdata-pl.mjs. Samma tajming som EN (pauser, reaktionsslag), egna ordtider (ORD).
 export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
-export const ROST = PL ? (await import('./rostdata-pl.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : [
+// DE=1 (node) eller ?de: tyska versionen (Kleine Kreide), Mamas repliker ur rostdata-de.mjs. Samma tajming som EN och PL (2026-12-16).
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const ROST = DE ? (await import('./rostdata-de.mjs')).ROST : PL ? (await import('./rostdata-pl.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : [
   ['01-kritan-ritar', 1.70], ['02-vad-blir-det', 1.56], ['03-hund', 1.93], ['04-hej-hunden-hej', 2.03], ['05-hunden-har-visst', 3.15],
   ['06-vad-gor', 2.03], ['07-titta-kritan-ritar', 2.34], ['08-boll-varsagod-hunden', 2.88], ['09-saga-tack', 0.86], ['10-tack', 1.71],
   ['11-puffar-hunden-bollen', 2.88], ['12-ni-pratar-visst', 2.17], ['13-bollen-hoppade-ner', 2.94], ['14-bollen-rulla', 1.48], ['15-rulla-rulla-dar', 4.63],
@@ -40,7 +42,10 @@ export const L = n => ROST[n - 1][1];
 //   hopp  "Hopp," och "hopp!" / "Jump, jump!" i replik 24: skutten landar på orden
 //   kliv  var orden börjar i "Kliv … kliv … kliv!" / "Up… up… up!" (stege-6, uppmätt på ljudstyrkan, bildsessionen 2026-11-11)
 //         pl: Julias filer, silencedetect −35 dB + whisper -ml 1 (15/12): "o!" i 15/16 (turlu, turlu… o!), "jest!" i 20, "hop, hop!", "krok, krok, krok!"
-export const ORD = PL
+//         de: Mamas filer, silencedetect −35 dB (16/12): "da!" i 15/16/20 (Rollen, rollen… da!), "Hopp, hopp!" i 24, "rauf" tre gånger i stege-6
+export const ORD = DE
+  ? { dar: { 15: 1.64, 16: 1.58, 20: 1.62 }, hopp: [0.80, 1.33], kliv: [0.08, 0.81, 1.54] }
+  : PL
   ? { dar: { 15: 1.20, 16: 1.18, 20: 1.20 }, hopp: [0.85, 1.09], kliv: [0.03, 0.70, 1.08] }
   : EN
   ? { dar: { 15: 1.64, 16: 1.38, 20: 1.65 }, hopp: [1.27, 1.88], kliv: [0.04, 0.63, 1.30] }
@@ -75,7 +80,7 @@ export const RADER = [
     bild: 'Den riktiga bollen fylls i inifrån och guppar en gång på marken. Kritan flyger ut uppe till höger', ljudtext: 'glitter', ansikte: 'förvånad' },
 
   // Engelska: ingen tack-fråga (Malin säger direkt "Thank you, crayon!" i rad 6), så tackpausen blir kort: hunden ser bollen, öronen upp, vov-ja
-  EN || PL ? { id: '5', d: 1.6, plats: 'Lekplatsen, halvbild hunden och bollen', ljud: [['vov-ja/vov-ja-1', 0.8]],
+  EN || PL || DE ? { id: '5', d: 1.6, plats: 'Lekplatsen, halvbild hunden och bollen', ljud: [['vov-ja/vov-ja-1', 0.8]],
     bild: 'Hunden tittar på bollen (riktning höger), öronen reser sig. Kort paus, ingen tack-fråga på engelska', ljudtext: 'nyfiket `vov-ja`', ansikte: 'nyfiken' } :
   { id: '5', d: 0.3 + L(9) + 1.8, plats: 'Lekplatsen, halvbild hunden och bollen', malin: [[9, 0.3]], ljud: [['vov-ja/vov-ja-1', 0.3 + L(9) + 1.3]],
     bild: 'Hunden tittar på bollen (riktning höger), öronen reser sig. Paus 2,5 s (1,8 + GLES 0,7): barnet säger tack (Sanna 2026-11-11 "make tack scene a bit faster")', ljudtext: 'nyfiket `vov-ja` sent i pausen', ansikte: 'nyfiken' },
@@ -156,4 +161,4 @@ for (const r of RADER) if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLE
 export const PAUS_EN = 0.6;
 export const SLAG_EN = { '1': 0.4, '3': 0.8, '4c': 0.6, '6': 0.4, '7': 0.6, '8': 0.4, '9': 0.6, '10': 0.6, '13': 0.8, '15': 0.4, '16': 0.4,
   '17': 0.6, 'st1': 0.6, 'st2': 0.8, 'st4': 0.6, 'st5': 0.4, 'st6': 0.4, 'st7': 0.6, 'st8': 0.4, '19b': 0.6, '20': 0.4 };
-if (EN || PL) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);
+if (EN || PL || DE) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);

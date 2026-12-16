@@ -14,7 +14,9 @@ const matt = Object.fromEntries(las('../rost-langder.txt'));
 export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
 // PL=1 (node) eller ?pl: polska versionen (Julia), samma tidsmaskineri som EN (paus och reaktionsslag), rostdata-pl.mjs, 2026-12-15.
 export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
-export const ROST = PL ? (await import('./rostdata-pl.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : rader.map(([namn, text]) => [namn, text, matt[namn]]);   // [namn, text, längd]
+// DE=1 (node) eller ?de: tyska versionen (Kleine Kreide), Mamas repliker ur rostdata-de.mjs; samma taktmaskineri som EN och PL (PAUS_EN, SLAG_EN), 2026-12-16.
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const ROST = DE ? (await import('./rostdata-de.mjs')).ROST : PL ? (await import('./rostdata-pl.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : rader.map(([namn, text]) => [namn, text, matt[namn]]);   // [namn, text, längd]
 export const L = n => ROST[n - 1][2];
 // Ordtider inne i replikerna, s från replikens början (sv och en; scenen läser ORD ur rader-en.json, svenska rader.json saknar ORD och
 // scenen faller då tillbaka på de gamla värdena). Svenska: de gamla bråkdelarna, oförändrade. Engelska: whisper -ml 1 på Shannys filer (5/12).
@@ -27,7 +29,13 @@ export const L = n => ROST[n - 1][2];
 //   hopp40     "Hopp!" / "and hop" (40): skuttet ner (rad 26)
 // Polska (whisper -l pl -ml 1 på Julias filer, 15/12; ordens start): hopp14a "Hop…" (0,80), hopp14b "i hop!" (1,89), klick17–19 "Pstryk" (1,18, 1,46, 0,90),
 // oj21 "Och" (3,55), gapa22 "Szeroko" (0,10; båda omtagna 16/12), ett24/tva24 "Jeden"/"dwa" (3,48, 3,86), borsta32/33 "szoru" (1,37, 1,20), tindra33 "błyszczą" (2,60), hopp40 "hop!" (1,34).
-export const ORD = PL
+// Tyska (Mama, 16/12; ordens start, ljudnivå i 10 ms-steg + silencedetect −35 dB + whisper -ml 1 som kontroll): hopp14a "Hopp…" (1,34), hopp14b "und hopp!" (hoppet efter "und", 2,28),
+// klick17–19 "Klick" (2,11, 1,53, 1,22: k-smällen efter luckan), oj21 "oh" (2,58), gapa22 "auf" i "aufmacht" (1,97), ett24/tva24 "Eins"/"zwei" (3,15, 4,01),
+// borsta32/33 första "Putz" (1,44, 1,22), tindra33 "glänzt" (2,88), hopp40 "hopp!" (1,70; efter "und").
+export const ORD = DE
+  ? { hopp14a: 1.34, hopp14b: 2.28, klick17: 2.11, klick18: 1.53, klick19: 1.22, oj21: 2.58, gapa22: 1.97, ett24: 3.15, tva24: 4.01,
+      borsta32: 1.44, borsta33: 1.22, tindra33: 2.88, hopp40: 1.70 }
+  : PL
   ? { hopp14a: 0.80, hopp14b: 1.89, klick17: 1.18, klick18: 1.46, klick19: 0.90, oj21: 3.55, gapa22: 0.10, ett24: 3.48, tva24: 3.86,
       borsta32: 1.37, borsta33: 1.20, tindra33: 2.60, hopp40: 1.34 }
   : EN
@@ -171,4 +179,4 @@ export const PAUS_EN = 0.6;
 export const SLAG_EN = { '1': 0.4, '2': 0.4, '3': 0.6, '4': 0.6, '5': 0.6, '6b': 0.6, '7': 0.4, '9': 0.4, '10': 0.6, '11': 0.4, '12': 0.4,
   '13': 0.4, '15': 0.6, '18': 0.6, '21': 0.4, '23': 0.6, '23b': 0.4, '23d': 0.6, '25': 0.6, '25b': 0.6, '25c': 0.4, '25d': 0.6, '25e': 0.4,
   '26': 0.6, '32': 0.4, '33': 0.4, '34': 0.4, '35': 0.6, '37': 0.6 };
-if (EN || PL) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);
+if (EN || PL || DE) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);

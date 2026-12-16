@@ -211,6 +211,12 @@
 ],
 "ljud": "De-beim.ogg"
 },
+"Beine": {
+"ipa": [
+"ˈbaɪ̯nə"
+],
+"ljud": "De-Beine.ogg"
+},
 "Berg": {
 "ipa": [
 "bɛʁk"
@@ -355,6 +361,12 @@
 "bʁaʊ̯xst"
 ],
 "ljud": "De-brauchst.ogg"
+},
+"Braunes": {
+"ipa": [
+"ˈbʁaʊ̯nəs"
+],
+"ljud": "De-braunes.ogg"
 },
 "Brumm": {
 "ipa": [
@@ -665,11 +677,23 @@
 ],
 "ljud": "De-fast.ogg"
 },
+"Federn": {
+"ipa": [
+"ˈfeːdɐn"
+],
+"ljud": "De-federn.ogg"
+},
 "Feld": {
 "ipa": [
 "fɛlt"
 ],
 "ljud": "De-Feld.ogg"
+},
+"Fenster": {
+"ipa": [
+"ˈfɛnstɐ"
+],
+"ljud": "De-fenster.ogg"
 },
 "Fertig": {
 "ipa": [
@@ -687,6 +711,13 @@
 "Fff": {
 "ipa": [],
 "ljud": ""
+},
+"Flicken": {
+"ipa": [
+"ˈflɪkn̩",
+"ˈflɪkŋ̍"
+],
+"ljud": "De-flicken.ogg"
 },
 "Flugzeug": {
 "ipa": [
@@ -1249,6 +1280,12 @@
 ],
 "ljud": "De-Kakao.ogg"
 },
+"Kamm": {
+"ipa": [
+"kam"
+],
+"ljud": "De-Kamm.ogg"
+},
 "Kannst": {
 "ipa": [
 "kanst"
@@ -1528,6 +1565,12 @@
 "ˈlaɪ̯tɐ"
 ],
 "ljud": "De-Leiter.ogg"
+},
+"Lenkrad": {
+"ipa": [
+"ˈlɛŋkˌʁaːt"
+],
+"ljud": "De-Lenkrad.ogg"
 },
 "Leopard": {
 "ipa": [
@@ -1989,6 +2032,20 @@
 ],
 "ljud": "De-putzt.ogg"
 },
+"Puzzle": {
+"ipa": [
+"ˈpʊzl̩",
+"ˈpʊsl̩",
+"ˈpʊt͡sl̩",
+"ˈpazl̩",
+"ˈpasl̩",
+"ˈpʊzlə",
+"ˈpʊslə",
+"ˈpazlə",
+"ˈpaslə"
+],
+"ljud": "De-Puzzle.ogg"
+},
 "Rad": {
 "ipa": [
 "ʁaːt"
@@ -2047,6 +2104,12 @@
 "Riesenzahnbürste": {
 "ipa": [],
 "ljud": ""
+},
+"Rohr": {
+"ipa": [
+"ʁoːɐ̯"
+],
+"ljud": "De-rohr.ogg"
 },
 "Roll": {
 "ipa": [
@@ -2316,6 +2379,12 @@
 ],
 "ljud": "De-schubs.ogg"
 },
+"Schwarze": {
+"ipa": [
+"ˈʃvaʁt͡sə"
+],
+"ljud": "De-schwarze.ogg"
+},
 "Schwein": {
 "ipa": [
 "ʃvaɪ̯n"
@@ -2554,6 +2623,12 @@
 ],
 "ljud": "De-strich.ogg"
 },
+"Stroh": {
+"ipa": [
+"ʃtʁoː"
+],
+"ljud": "De-Stroh.ogg"
+},
 "Stufe": {
 "ipa": [
 "ˈʃtuːfə"
@@ -2720,6 +2795,12 @@
 "tyːɐ̯"
 ],
 "ljud": "De-Tür.OGG‎‎‎‎"
+},
+"Türen": {
+"ipa": [
+"ˈtyːʁən"
+],
+"ljud": "De-Türen.OGG‎‎‎‎‎‎"
 },
 "Türme": {
 "ipa": [
@@ -2944,6 +3025,12 @@
 "vaɪ̯s"
 ],
 "ljud": "De-weiß.ogg"
+},
+"Weißes": {
+"ipa": [
+"ˈvaɪ̯səs"
+],
+"ljud": "De-weißes.ogg"
 },
 "Welche": {
 "ipa": [
@@ -3770,6 +3857,12 @@
 "eːɐ̯"
 ],
 "ljud": "De-er.ogg"
+},
+"erkennst": {
+"ipa": [
+"ɛɐ̯ˈkɛnst"
+],
+"ljud": "De-erkennst.ogg"
 },
 "erst": {
 "ipa": [
@@ -5170,6 +5263,15 @@
 ],
 "ljud": "De-putzt.ogg"
 },
+"puzzeln": {
+"ipa": [
+"ˈpʊzl̩n",
+"ˈpʊsl̩n",
+"ˈpazl̩n",
+"ˈpasl̩n"
+],
+"ljud": "De-puzzeln.ogg"
+},
 "quak": {
 "ipa": [
 "kvaːk"
@@ -5361,6 +5463,12 @@
 ],
 "ljud": "De-ruh.ogg"
 },
+"rundes": {
+"ipa": [
+"ˈʁʊndəs"
+],
+"ljud": "De-rundes.ogg"
+},
 "runter": {
 "ipa": [
 "ˈʁʊntɐ"
@@ -5527,6 +5635,12 @@
 "ˈʃvaʁt͡sə"
 ],
 "ljud": "De-schwarze.ogg"
+},
+"schwarzer": {
+"ipa": [
+"ˈʃvaʁt͡sɐ"
+],
+"ljud": "De-schwarzer.ogg"
 },
 "schwarzes": {
 "ipa": [

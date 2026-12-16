@@ -10,7 +10,9 @@
 export const EN = globalThis.process?.env.EN === '1' || new URLSearchParams(globalThis.location?.search).has('en');
 // PL=1 (node) eller ?pl (webbläsaren): polska versionen (Mała Kredka), Julias repliker ur rostdata-pl.mjs; samma taktmaskineri som EN.
 export const PL = globalThis.process?.env.PL === '1' || new URLSearchParams(globalThis.location?.search).has('pl');
-export const ROST = PL ? (await import('./rostdata-pl.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : [
+// DE=1 (node) eller ?de: tyska versionen (Kleine Kreide), Mamas repliker ur rostdata-de.mjs; samma taktmaskineri som EN och PL (16/12).
+export const DE = globalThis.process?.env.DE === '1' || new URLSearchParams(globalThis.location?.search).has('de');
+export const ROST = DE ? (await import('./rostdata-de.mjs')).ROST : PL ? (await import('./rostdata-pl.mjs')).ROST : EN ? (await import('./rostdata-en.mjs')).ROST : [
   ['01-kritan-ritar', 'Kritan ritar …', 1.83],
   ['02-vad-blir-det', 'Hm … vad blir det nu?', 1.69],
   ['03-lamm', 'Oj! Ett lamm!', 1.96],
@@ -55,7 +57,12 @@ export const L = n => ROST[n - 1][2] ?? r2(Math.max(0.9, 0.075 * ROST[n - 1][1].
 // ("and on" hänger ihop, "on" efter d-dippen); stampen på varje "stomp":s t-smäll (vokalen direkt efter), där foten landar.
 // Polska (Julia, 15/12): silencedetect −35 dB + ljudnivå i 10 ms-steg på filerna: "wciągamy" där w-n börjar efter luckan, "już" strax efter
 // "i" (efter luckan), "tup" där vokalen börjar efter t-smällen. tack/nick som på engelska (berättaren säger "Dziękujemy, kredko!" själv).
-export const ORD = PL
+// Tyska (Mama, 16/12): silencedetect −35 dB (50 ms) och whisper -ml 1 på filerna: "Ziehen" där z-smällen börjar efter luckan, "an" efter dippen efter
+// "und" (de hänger ihop), "Stampf" där vokalen börjar efter t-smällen (ljudnivå i 10 ms-steg). "Mütze auf" (13) har ingen ORD-tid. tack/nick som på engelska.
+export const ORD = DE
+  ? { pa: { 19: 3.57, 20: 3.42, 24: 1.99 }, dra: { 19: [1.59, 2.37], 20: [1.54, 2.28], 24: [0.05, 0.79] }, stamp: [0.27, 0.75, 1.23],
+      tack: 0.9, nick: L(12) + 0.2 }
+  : PL
   ? { pa: { 19: 3.95, 20: 3.49, 24: 2.03 }, dra: { 19: [1.93, 2.86], 20: [1.58, 2.44], 24: [0.07, 0.91] }, stamp: [0.06, 0.32, 0.55],
       tack: 0.9, nick: L(12) + 0.2 }
   : EN
@@ -70,7 +77,7 @@ export const DRA = n => ORD.dra[n];
 // 4 mysig suck, 5 nyfiken, 6 trumpen, 7 frågande, 8 hej då. Varje känsla har två tagningar (N och Nb); scenen växlar mellan dem.
 const BAG = n => `ba-gullig/ba-gullig-${n}`;
 // hej: på engelska lammets "Hi!" (ba-gullig-en/ba-gullig-1, 4/12) i stället för det svenska "meh-eh" (whisper hör "Yay!")
-const BA = { hej: EN && !PL ? 'ba-gullig-en/ba-gullig-1' : BAG(1), glad: BAG(1), fortjust: PL ? BAG(1) : BAG(2),   // PL: ba-gullig-2/2b hörs som "Nie!" (pl) / "Nej!" (sv) i whisper → det glada ba-gullig-1
+const BA = { hej: DE ? 'ba-gullig-de/ba-gullig-1' : EN && !PL ? 'ba-gullig-en/ba-gullig-1' : BAG(1), glad: BAG(1), fortjust: PL || DE ? BAG(1) : BAG(2),   // DE: ba-gullig-2/2b hörs som "Nee" → ba-gullig-1;   // PL: ba-gullig-2/2b hörs som "Nie!" (pl) / "Nej!" (sv) i whisper → det glada ba-gullig-1
    trumpen: BAG(6), nyfiken: BAG(5), fragande: BAG(7), liten: BAG(4), hejda: BAG(8),
   fniss: BAG(3), fnissLang: BAG(3), fnissKort: BAG(3) };
 
@@ -148,7 +155,7 @@ for (const r of RADER) if (r.malin && !['01a', '01b'].includes(r.id)) r.d += GLE
 export const PAUS_EN = 0.6;
 export const SLAG_EN = { '1': 0.5, '2': 0.6, '3': 0.6, '4': 0.8, '5c': 0.4, '6b': 0.6, '7': 0.4, '9': 0.4, '10': 0.4, '11': 0.6,
   '12': 0.4, '13': 0.4, '14': 0.6, '16': 0.4, '17': 0.6, '18': 0.6, '19': 0.4 };
-if (EN || PL) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);
+if (EN || PL || DE) for (const r of RADER) if (r.malin && !['01a', '01b', '01c'].includes(r.id)) r.d += PAUS_EN + (SLAG_EN[r.id] || 0);
 for (const r of RADER) r.d = r2(r.d);
 
 // Extra provbilder (inte i filmen): bygg.mjs tar dem till frames/ men de räknas inte i tiden.

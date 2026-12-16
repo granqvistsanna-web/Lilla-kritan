@@ -76,7 +76,7 @@
 <script src="/verktyg/kant.js"></script>
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module">
-import { RADER, ROST, L as LANGD, PA, DRA, ORD, EN, PL } from '/avsnitt/024-lammet-klar-pa-sig/storyboard/rader.mjs';
+import { RADER, ROST, L as LANGD, PA, DRA, ORD, EN, PL, DE } from '/avsnitt/024-lammet-klar-pa-sig/storyboard/rader.mjs';
 const $ = id => document.getElementById(id);
 const A = '/assets/';
 const HALL_PLATTA = A + 'bakgrunder/hallen/hallen-v1.jpeg';
@@ -589,10 +589,10 @@ const ROSTMAPP = 'assets/ljud/roster/lammet-klar-pa-sig';   // + -en med ?en, -p
 function ljud() {
   const ut = []; BA_N = {};
   for (const r of RAD) {
-    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: ROSTMAPP + (PL ? '-pl' : EN ? '-en' : '') + `/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
+    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o, fil: ROSTMAPP + (DE ? '-de' : PL ? '-pl' : EN ? '-en' : '') + `/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
     for (const [f0, o] of r.ljud || []) if (!/^(krita-ritar|skrrrrt)/.test(f0)) { const f = baVariant(f0);
       const bv = (f.match(/^ba-gullig\/ba-gullig-(\w+)$/) || [])[1];
-      ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: bv ? BA_VOL[bv] : /^ba-gullig-en\//.test(f) ? 0.58 : /^ba/.test(f) ? 1.4 : /strumpa|prassel/.test(f) ? 1.2 : /^glimt/.test(f) ? 2.0 : 1.0 }); }   // glimt (för tindra-blippen, 022:s QA) är 5–10 dB svagare
+      ut.push({ t: r.s + o, fil: E + f + '.m4a', vol: bv ? BA_VOL[bv] : /^ba-gullig-(en|de)\//.test(f) ? 0.58 : /^ba/.test(f) ? 1.4 : /strumpa|prassel/.test(f) ? 1.2 : /^glimt/.test(f) ? 2.0 : 1.0 }); }   // glimt (för tindra-blippen, 022:s QA) är 5–10 dB svagare
   }
   ut.push({ t: M0('01a') + 2.5, fil: E + 'krita-ritar/krita-ritar-1.m4a', vol: 1.1, langd: 7, loop: true, fade: 0.4 });     // kritan ritar lammet
   ut.push({ t: M0('5b'), fil: E + 'krita-ritar/krita-ritar-2.m4a', vol: 1.0, langd: 4, loop: true, fade: 0.3 });           // och mössan

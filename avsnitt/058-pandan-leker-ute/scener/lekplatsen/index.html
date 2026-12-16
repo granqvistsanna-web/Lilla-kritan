@@ -127,7 +127,7 @@ R.gung = R.sand - 140 + rv(1440, B_GUNG[0]); R.trad = R.gung + rv(B_GUNG[0], B_T
 R.krona = R.tradf - 260; R.hink = R.krona + 30; R.famn = R.hink - 120;
 
 let L, G, BLINKA, LF, KONT = {}, TT = 0, ZOOM = 1, RAD = [], RR = {}, ROSTER = [], DURATION = 0, J = {};
-const EN = new URLSearchParams(location.search).has('en'), X = EN ? '-en' : '';   // ?en: engelska (rader-en.json, Shannys röst), 2026-12-04
+const EN = new URLSearchParams(location.search).has('en'), PL = new URLSearchParams(location.search).has('pl'), X = PL ? '-pl' : EN ? '-en' : '';   // ?en: engelska (rader-en.json, Shannys röst), 2026-12-04
 let T_RIT, T_B, T_H, T_SITT;
 const LN = n => ROSTER[n - 1][1];
 const MO = (id, i = 0) => RR[id].malin[i][1];          // replik nr i (i raden) in i raden
@@ -543,7 +543,7 @@ const RS = {
   // "Vilken färg har äpplet?": detalj, paus 3 s
   // "Vilken färg har äpplet?": detalj, paus 3 s; klipp till pandan: på varje "Är det …?" skakar den på huvudet före Malins "Nej." (Sanna 8/12)
   '22': (tl, d) => { const ap = { pos: APPLE_STOPP, lager: 'fram', mark: APPLE_STOPP[1], rot: 1.5 * Math.sin(tl * 1.7) }, boll = { pos: B_KRONA, krona: true, rot: R.krona };
-    if (EN || RR['22'].malin.length < 5) return LK({ kam: K_APP, pos: TRAD_P, f: F('nyfiken'), p: P(), boll, apple: ap });   // engelska: som förut
+    if (EN || PL || RR['22'].malin.length < 5) return LK({ kam: K_APP, pos: TRAD_P, f: F('nyfiken'), p: P(), boll, apple: ap });   // engelska: som förut
     const klipp = MO('22', 1) - 0.2;
     if (tl < klipp) return LK({ kam: K_APP, pos: TRAD_P, f: F('nyfiken'), p: P(), boll, apple: ap });
     const sk = [1, 3].map(i => MO('22', i) + ML('22', i) - 0.6 + 0.2), [s1, s2] = sk;

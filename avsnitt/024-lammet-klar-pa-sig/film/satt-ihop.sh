@@ -8,6 +8,7 @@ cd "$(dirname "$0")/.."
 # --en: engelska versionen (som 023): introt "Little Animal Stories!" med lammet (intro-en-lammet-ludde), hallen-en och sist
 # prenumerera-kortet på engelska (prenumerera-en; den svenska filmen har inget kort och är orörd) → film/avsnitt-024-en.mp4 (2026-12-05)
 X=""; IN0=intro; [ "$1" = --en ] && X=-en && IN0=intro-en-lammet-ludde && shift
+[ "$1" = --de ] && X=-de && IN0=intro-de-lammet-ludde && shift   # --de: tyska versionen (Kleine Kreide): introt Kleine Tiergeschichten! (intro-de-lammet-ludde), hallen-de, sist prenumerera-de (16/12)
 PLN=""; [ "$1" = --pl ] && PLN=1 && X=-pl && shift   # --pl: polska versionen (Mała Kredka), inget serieintro än: scenen och sist prenumerera-pl (15/12)
 LIM=""; [ -n "$X" ] && LIM=",alimiter=limit=0.76:attack=5:release=50:level=false"   # EN: toppen −1,0 → under −1,5 dBTP (som 023, 5/12); svenska orörd
 SN=""; [ "$1" = --snabb ] && SN=-snabb && shift

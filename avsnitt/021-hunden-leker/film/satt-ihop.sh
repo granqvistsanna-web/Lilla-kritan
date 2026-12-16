@@ -9,11 +9,12 @@ cd "$(dirname "$0")/.."
 # och prenumerera-kortet på engelska före slutet (plan-alla-avsnitt.md, ändring 6) → film/avsnitt-021-en.mp4. Utan --en är allt som förut.
 # --pl [--snabb]: polska versionen (Mała Kredka, 2026-12-15): INGET intro (det finns inget polskt än), scenen lekplatsen-pl och
 # prenumerera-pl.mp4 sist, mixad och mastrad som --en → film/avsnitt-021-pl.mp4 (med --snabb: avsnitt-021-pl-snabb.mp4).
-X=""; PL=""; [ "$1" = --en ] && X=-en; [ "$1" = --pl ] && { X=-pl; PL=1; }
+# --de [--snabb]: tyska versionen (Kleine Kreide, 2026-12-16): tyskt intro (intro-de-hunden-hugo), scenen lekplatsen-de och prenumerera-de sist, som --en.
+X=""; PL=""; [ "$1" = --en ] && X=-en; [ "$1" = --pl ] && { X=-pl; PL=1; }; [ "$1" = --de ] && X=-de
 SN=""; { [ "$2" = --snabb ] || [ "$1" = --snabb ]; } && SN=-snabb
 UT=film/avsnitt-021$X$SN.mp4
 I=../../produktion/youtube/bilderbok-intro
-IN_FIL=intro; [ -n "$X" ] && IN_FIL=intro-en-hunden-hugo
+IN_FIL=intro; [ -n "$X" ] && IN_FIL=intro-en-hunden-hugo; [ "$X" = -de ] && IN_FIL=intro-de-hunden-hugo
 PREN=../../produktion/youtube/prenumerera
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
 [ -n "$PL" ] || { test -f $I/$IN_FIL.mp4 && test -f $I/$IN_FIL-effekter.wav; } || { echo "bilderboksintrot saknas i $I" >&2; exit 1; }
@@ -35,7 +36,7 @@ ffmpeg -loglevel error -y -i $I/intro-effekter.wav -i scener/lekplatsen/lekplats
   "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,apad[i];[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,adelay=$MS|$MS[e];[i][e]amix=inputs=2:duration=longest:normalize=0,apad[m];[m]atrim=0:$TOT,alimiter=limit=0.7:attack=5:release=50:level=false[a]" \
   -map "[a]" -c:a pcm_s24le $T/mix.wav
 else
-ffmpeg -loglevel error -y -i $I/$IN_FIL-effekter.wav -i scener/lekplatsen/lekplatsen-en-effekter.wav -i $PREN/prenumerera-en-effekter.wav -filter_complex \
+ffmpeg -loglevel error -y -i $I/$IN_FIL-effekter.wav -i scener/lekplatsen/lekplatsen$X-effekter.wav -i $PREN/prenumerera$X-effekter.wav -filter_complex \
   "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,apad[i];[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,adelay=$MS|$MS[e];[2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=6dB,adelay=$PS|$PS[p];[i][e][p]amix=inputs=3:duration=longest:normalize=0,apad[m];[m]atrim=0:$TOT,alimiter=limit=0.7:attack=5:release=50:level=false[a]" \
   -map "[a]" -c:a pcm_s24le $T/mix.wav
 fi

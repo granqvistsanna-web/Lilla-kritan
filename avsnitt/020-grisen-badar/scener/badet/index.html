@@ -55,7 +55,7 @@
 <script src="/verktyg/kant.js"></script>
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module">
-import { RADER, ROST, L as LANGD, BORTA, EN, PL, VANTA, vtid } from '/avsnitt/020-grisen-badar/storyboard/rader.mjs';
+import { RADER, ROST, L as LANGD, BORTA, EN, PL, DE, VANTA, vtid } from '/avsnitt/020-grisen-badar/storyboard/rader.mjs';
 // ?en: Shannys repliker ur roster/grisen-badar-en/; VANTA (rader.mjs) håller radens tid still medan en längre engelsk replik tar slut
 const stilla = (id, tl) => { const v = VANTA[id]; return !v || tl < v[0] ? tl : Math.max(v[0], tl - v[1]); };
 const $ = id => document.getElementById(id);
@@ -671,7 +671,7 @@ const SEN = 0.35;   // runda 7 ("she is often a bit too early on actions"): Mali
 function ljud() {
   const ut = [];
   for (const r of RAD) {
-    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o + SEN, fil: `assets/ljud/roster/grisen-badar${PL ? '-pl' : EN ? '-en' : ''}/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
+    for (const [n, o] of r.malin || []) ut.push({ t: r.s + o + SEN, fil: `assets/ljud/roster/grisen-badar${DE ? '-de' : PL ? '-pl' : EN ? '-en' : ''}/${ROST[n - 1][0]}.m4a`, vol: 2.5 });
     for (let [f, o, v, l] of [...(r.ljud || []), ...(GLADARE[r.id] || []).map(([f, o, ...x]) => [f, vtid(r.id, o), ...x])]) { f = (r.id + ' ' + f) in BYT ? BYT[r.id + ' ' + f] : SOT[f] || f;
       if (Array.isArray(f)) [f, l] = f;
       const svar = /noff|fnys|gullig|fniss/.test(f || '') && (r.malin || []).some(([, mo]) => mo < o) ? SEN : 0;   // grisens svar på en replik flyttar med Malin
@@ -686,7 +686,7 @@ function ljud() {
   const k0 = R['3'].s + 1.6;   // kranen rinner medan badet fylls, tyst under Malin, slutar när grisen hoppar i
   ut.push({ t: k0, fil: E + 'kran/kran-1.m4a', vol: 0.6, langd: R['8'].s + 2.2 - k0, loop: true, fadeIn: 0.8, fade: 0.6 });
   const b0 = R['1'].s, b1 = R['20'].s + R['20'].d;
-  if (!EN && !PL) ut.push({ t: b0, fil: E + 'badrumsljud/badrumsljud-2.m4a', vol: 1.0, langd: b1 - b0, fade: 1.5, fadeIn: 1.0 });   // "bathroom sounds background"
+  if (!EN && !PL && !DE) ut.push({ t: b0, fil: E + 'badrumsljud/badrumsljud-2.m4a', vol: 1.0, langd: b1 - b0, fade: 1.5, fadeIn: 1.0 });   // "bathroom sounds background"
   const t9 = R['9'].s - 2, slut = R['20'].s - R['9'].s;
   const upptaget = ut.filter(c => !c.loop).map(c => c.t);   // runda 8 ("a bit overlapping sounds"): bubblornas plopp bara där inget annat börjar
   BUBBLOR.forEach((b, i) => { const t = t9 + b.fodd + b.liv; if (i % 3 === 0 && b.fodd <= slut && upptaget.every(u => Math.abs(u - t) > 0.8)) ut.push({ t, fil: E + 'plopp/plopp-1.m4a', vol: 0.3 }); });
