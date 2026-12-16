@@ -1,14 +1,6 @@
 {
- "at": 1797456099,
+ "at": 1797456188,
  "jobb": [
-  {
-   "text": "avsnitt/089-baten-guppar/scener/havet",
-   "vad": "render",
-   "koad": 1797452191,
-   "start": 1797452191,
-   "slut": 1797452218,
-   "kod": 0
-  },
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "förhandsvisning",
@@ -125,13 +117,20 @@
    "text": "produktion/youtube/pussel/pussel-prov.py --de",
    "vad": "render",
    "koad": 1797455923,
-   "start": 1797455923
+   "start": 1797455923,
+   "slut": 1797456188,
+   "kod": 0
   },
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "kontroll",
    "koad": 1797456097,
    "start": 1797456097
+  },
+  {
+   "text": "produktion/youtube/pussel/pussel-prov.py --de",
+   "vad": "render",
+   "koad": 1797456188
   }
  ]
 }
