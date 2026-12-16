@@ -1,5 +1,5 @@
 {
- "at": 1797432744,
+ "at": 1797432772,
  "jobb": [
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
@@ -142,6 +142,11 @@
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
    "koad": 1797432643
+  },
+  {
+   "text": "las.mjs",
+   "vad": "render",
+   "koad": 1797432772
   }
  ]
 }
