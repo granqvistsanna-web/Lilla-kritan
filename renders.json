@@ -1,5 +1,5 @@
 {
- "at": 1797432961,
+ "at": 1797432986,
  "jobb": [
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
@@ -137,6 +137,11 @@
    "text": "las.mjs",
    "vad": "render",
    "koad": 1797432772
+  },
+  {
+   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken --en",
+   "vad": "förhandsvisning",
+   "koad": 1797432985
   }
  ]
 }
