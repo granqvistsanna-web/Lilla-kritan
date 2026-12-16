@@ -1,5 +1,5 @@
 {
- "at": 1797459646,
+ "at": 1797459807,
  "jobb": [
   {
    "text": "produktion/youtube/mix/bauernhof-mix-de/satt-ihop.sh",
@@ -120,6 +120,11 @@
    "start": 1797459521,
    "slut": 1797459646,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/pussel/pussel-prov.py",
+   "vad": "render",
+   "koad": 1797459806
   }
  ]
 }
