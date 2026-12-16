@@ -15,10 +15,10 @@
 15-stolen-aker-upp-upp  [playful] Der Stuhl fährt hoch… hoch… hoch! Stopp!
 16-oj-vad-hogt  [happy] Oh, ist das hoch!
 17-titta-en-lampa-klick  [curious] Schau mal, eine kleine Lampe! Klick… an!
-18-forst-elefanten-klick-ljus  [happy] Erst der Elefant. Klick… an!
+18-forst-elefanten-klick-ljus  [happy] Erst mal der Elefant. Klick… an!
 19-nu-kaninen-klick-ljus  [happy] Jetzt der Hase. Klick… an! [laughs] Haha! Blinzel, blinzel!
 20-en-liten-spegel-med  [happy] Ein kleiner Spiegel! Für die Zähne!
-21-forst-elefanten-gapa-oj  [chuckles] Erst der Elefant. Mund auf… oh! Das ist ja ein Rüssel!
+21-forst-elefanten-gapa-oj  [chuckles] Erst mal der Elefant. Mund auf… oh! Das ist ja ein Rüssel!
 22-kan-du-ocksa-gapa  [playful] Schau mal, wie weit der Hase den Mund aufmacht!
 23-aaa  [playful] Aaah!
 24-nu-kaninen-gapa-aaa  [happy] Jetzt der Hase. Mund auf… aaah! Eins… zwei… drei!
@@ -27,7 +27,7 @@
 29-tandlakaren-hittar-inte-tandborsten  [curious] Oje. Die Zahnärztin findet sie nicht!
 30-kan-du-hjalpa-tandlakaren  [warm] Hilfst du der Zahnärztin? Siehst du die Zahnbürste?
 31-ja-dar-i-fickan  [happy] Da ist sie ja! In der Tasche!
-32-forst-elefanten-borsta-borsta  [happy] Erst der Elefant. Putz, putz, putz.
+32-forst-elefanten-borsta-borsta  [happy] Erst mal der Elefant. Putz, putz, putz.
 33-nu-kaninen-borsta-borsta  [happy] Jetzt der Hase. Putz, putz… alles glänzt!
 34-tandlakaren-undrar-ater-kaninen  [curious] Hm… isst du Bonbons, kleiner Hase?
 35-bara-ibland-det-ar  [warm] Nur manchmal? Prima!

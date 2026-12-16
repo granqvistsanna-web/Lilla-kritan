@@ -22,7 +22,7 @@
 22-hjalpa-lammet-se  [warm] Hilfst du dem Lamm? Siehst du die Stiefel?
 23-dar-bakom-pallen  [happy] Da sind sie! Hinter dem Hocker!
 24-dra-dra  [happy] Ziehen, ziehen… und an!
-25-ar-fardig-stampa  [cheerful] Fertig angezogen, kleines Lamm! Stampfst du mal mit den Stiefeln?
+25-ar-fardig-stampa  [cheerful] Fertig angezogen, kleines Lamm! Kannst du mit den Stiefeln stampfen?
 26-stamp-stamp-stamp  [playful] Stampf, stampf, stampf!
 27-hej-lammet-hej  [happy] Tschüss, kleines Lamm! Tschüss, rote Mütze!
 28-hej-ses-snart  [warm] Viel Spaß draußen! Bis bald!

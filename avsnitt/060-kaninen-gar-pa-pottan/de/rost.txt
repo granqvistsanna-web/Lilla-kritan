@@ -12,7 +12,7 @@
 12-satta-dig-pa-pottan  [warm] Willst du dich jetzt aufs Töpfchen setzen?
 13-ja-vad-bra  [happy] Oh, prima!
 14-nu-sitter-du  [warm] So! Jetzt sitzt du auf dem Töpfchen.
-16-svart-att-sitta-still  [warm] Hm. Stillsitzen ist ganz schön schwer, was?
+16-svart-att-sitta-still  [warm] Hm. Ganz still sitzen ist schwer, was?
 17-kritan-ritar-nagot  [happy] Schau mal, der Malstift malt was!
 18-en-bok  [happy] Ein Buch! Ein Bilderbuch! Bitte schön, kleiner Hase.
 19-tack-kritan-1  [happy] Danke, lieber Malstift!
