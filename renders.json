@@ -1,5 +1,5 @@
 {
- "at": 1797433238,
+ "at": 1797433956,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken --de",
@@ -7,14 +7,6 @@
    "koad": 1797428878,
    "start": 1797430321,
    "slut": 1797432593,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken --de",
-   "vad": "förhandsvisning",
-   "koad": 1797428878,
-   "start": 1797428878,
-   "slut": 1797431235,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "förhandsvisning",
    "koad": 1797433235,
-   "start": 1797433236
+   "start": 1797433236,
+   "slut": 1797433955,
+   "kod": 0
   }
  ]
 }
