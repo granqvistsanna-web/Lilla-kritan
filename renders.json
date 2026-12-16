@@ -1,14 +1,6 @@
 {
- "at": 1797393736,
+ "at": 1797393798,
  "jobb": [
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken",
-   "vad": "sätter ihop",
-   "koad": 1797389996,
-   "start": 1797389996,
-   "slut": 1797389996,
-   "kod": 1
-  },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797393558,
-   "start": 1797393559
+   "start": 1797393559,
+   "slut": 1797393797,
+   "kod": 0
   },
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh --en",
