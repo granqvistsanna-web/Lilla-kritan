@@ -1,5 +1,5 @@
 {
- "at": 1797439067,
+ "at": 1797439099,
  "jobb": [
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/satt-ihop.sh --de",
@@ -126,6 +126,11 @@
    "start": 1797438967,
    "slut": 1797439067,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797439098
   }
  ]
 }
