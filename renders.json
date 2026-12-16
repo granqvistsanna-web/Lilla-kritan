@@ -1,14 +1,6 @@
 {
- "at": 1797424454,
+ "at": 1797424471,
  "jobb": [
-  {
-   "text": "satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797393367,
-   "start": 1797393368,
-   "slut": 1797393368,
-   "kod": 127
-  },
   {
    "text": "satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "render",
    "koad": 1797424452,
-   "start": 1797424452
+   "start": 1797424452,
+   "slut": 1797424470,
+   "kod": 0
   }
  ]
 }
