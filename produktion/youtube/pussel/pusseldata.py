@@ -265,6 +265,9 @@ FILMER = {
     'pussel-abc-e-h': ['enhorningen', 'faret', 'honan'],   # ABC Mix 2, E–H (2026-12-09)   # ABC-mixen A–J, efter J (2026-12-08); druvorna bort, man säger vindruvor (Sanna 8/12)
     'pussel-mix-9': ['faret', 'honan-bok', 'kycklingen'],   # Mix 9, bondgården (2026-12-13), utan bokstavsmärken
     'pussel-mix-9b': ['fagelskramman', 'ladugarden', 'traktorn-svar'],   # Mix 9, svåra bondgårdspussel, 7–9 bitar (2026-12-13)
+    'pussel-bauernhof-1': ['faret', 'honan-bok'],   # tyska mixen Auf dem Bauernhof (2026-12-16): mix 9:s sex pussel, två per skarv
+    'pussel-bauernhof-2': ['kycklingen', 'traktorn-svar'],
+    'pussel-bauernhof-3': ['fagelskramman', 'ladugarden'],
     'pussel-lucka-10': ['julgranen', 'snogubben', 'julklappen'],   # julkalenderns lucka 10 (Sanna 2026-11-19: ett till julpussel)   # julkalenderns lucka 13 (Sanna 2026-11-17: tre pussel i stället för Lucia)
 }
 

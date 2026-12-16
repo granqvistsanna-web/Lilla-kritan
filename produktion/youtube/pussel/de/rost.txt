@@ -1,0 +1,41 @@
+# Tyska pusselrepliker (Mama, eleven_v4), 2026-12-16 – pussel-bauernhof-1 (fåret, hönan), -2 (kycklingen, traktorn) och -3 (fågelskrämman, ladan) i mixen Auf dem Bauernhof.
+# Samma id som de svenska, men skrivna på naturlig tyska efter bilden, inte översatta ord för ord. Ingen tysktalande har läst dem.
+ska-vi-lagga          [happy] Na, Lust auf ein Puzzle?
+nytt-pussel-1         [warm] Und noch ein Puzzle!
+nytt-pussel-2         [happy] Zeit für ein Puzzle!
+nytt-pussel-3         [warm] Oh, noch ein Puzzle!
+nytt-pussel-4         [happy] Komm, wir puzzeln wieder!
+nytt-pussel-5         [warm] Und jetzt das letzte Puzzle!
+vad-blir-det-1        [curious] Hm… was wird das wohl?
+vad-blir-det-2        [curious] Na, weißt du es schon?
+vad-blir-det-3        [curious] Hm… was wird das wohl?
+vad-blir-det-4        [curious] Na, hast du eine Idee?
+vad-blir-det-5        [curious] Hm… was wird das wohl?
+vad-blir-det-6        [curious] Na, erkennst du es?
+faret-mjukt           [curious] Was Weißes. Und ganz weich!
+faret-ben             [curious] Schwarze Beine.
+faret-huvud           [happy] Und ein schwarzer Kopf!
+ett-far               [happy] Ein Schaf!
+honan-brunt           [curious] Hm, was Braunes.
+honan-bruna-fjadrar   [curious] Schau mal, Federn!
+honan-kam             [happy] Ein roter Kamm!
+en-hona               [happy] Ein Huhn!
+kycklingen-gult       [curious] Oh, was Gelbes!
+kycklingen-fotter     [curious] Zwei kleine Füße.
+kycklingen-nabb       [happy] Und ein kleiner Schnabel!
+en-kyckling           [happy] Ein Küken!
+traktorn-rott         [curious] Hm, was Rotes.
+traktorn-ror          [curious] Und ein Rohr.
+traktorn-ratt         [happy] Schau mal, ein Lenkrad!
+traktorn-stort-hjul   [happy] Und ein großes Rad!
+en-traktor            [happy] Ein Traktor!
+fagelskramman-pinne   [curious] Ein Stock.
+fagelskramman-halm    [curious] Ein bisschen Stroh.
+fagelskramman-lapp    [curious] Ein gelber Flicken.
+fagelskramman-hatt    [happy] Und ein großer Hut!
+en-fagelskramma       [happy] Eine Vogelscheuche!
+ladugarden-rott       [curious] Oh, ganz viel Rot.
+ladugarden-tak        [curious] Ein Dach.
+ladugarden-fonster    [curious] Ein rundes Fenster.
+ladugarden-dorrar     [happy] Und zwei große Türen!
+en-rod-lada           [happy] Eine rote Scheune!
