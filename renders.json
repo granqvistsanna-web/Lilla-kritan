@@ -1,5 +1,5 @@
 {
- "at": 1797440103,
+ "at": 1797440105,
  "jobb": [
   {
    "text": "las.mjs",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen",
    "vad": "förhandsvisning",
-   "koad": 1797440103
+   "koad": 1797440103,
+   "start": 1797440103
   }
  ]
 }
