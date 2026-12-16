@@ -1,14 +1,6 @@
 {
- "at": 1797447425,
+ "at": 1797447566,
  "jobb": [
-  {
-   "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen",
-   "vad": "förhandsvisning",
-   "koad": 1797440103,
-   "start": 1797440103,
-   "slut": 1797440198,
-   "kod": 0
-  },
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -96,7 +88,9 @@
    "text": "avsnitt/058-pandan-leker-ute/scener/lekplatsen",
    "vad": "förhandsvisning",
    "koad": 1797446970,
-   "start": 1797447347
+   "start": 1797447347,
+   "slut": 1797447565,
+   "kod": 0
   },
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
