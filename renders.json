@@ -1,5 +1,5 @@
 {
- "at": 1797447091,
+ "at": 1797447169,
  "jobb": [
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
@@ -162,6 +162,11 @@
    "vad": "förhandsvisning",
    "koad": 1797447090,
    "start": 1797447090
+  },
+  {
+   "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
+   "vad": "förhandsvisning",
+   "koad": 1797447168
   }
  ]
 }
