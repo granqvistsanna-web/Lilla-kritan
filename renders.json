@@ -1,5 +1,5 @@
 {
- "at": 1797444098,
+ "at": 1797446604,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken --en",
@@ -120,6 +120,11 @@
    "start": 1797444054,
    "slut": 1797444098,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
+   "vad": "render",
+   "koad": 1797446604
   }
  ]
 }
