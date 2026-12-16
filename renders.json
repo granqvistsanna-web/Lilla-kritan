@@ -1,5 +1,5 @@
 {
- "at": 1797448186,
+ "at": 1797448187,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -127,7 +127,8 @@
   {
    "text": "produktion/youtube/bilderbok-intro --de",
    "vad": "sätter ihop",
-   "koad": 1797447675
+   "koad": 1797447675,
+   "start": 1797448186
   },
   {
    "text": "produktion/youtube/bilderbok-intro --en",
