@@ -22967,9 +22967,10 @@
   "sec": 28,
   "tags": [],
   "note": "slight yellow flash to the right",
-  "fixed": false,
+  "fixed": true,
   "at": 1797457183801,
-  "render": "2026-12-16 21:13 (Fix 16/12 kväll: mjukare övergång 0:18, inga moln 0:40, fågeln glider lugnt bredvid i refräng 2 och 3, solen ler, kon borta och ingen vändning i slutet)"
+  "render": "2026-12-16 21:13 (Fix 16/12 kväll: mjukare övergång 0:18, inga moln 0:40, fågeln glider lugnt bredvid i refräng 2 och 3, solen ler, kon borta och ingen vändning i slutet)",
+  "fixedAt": 1797458903357
  },
  "dk78ph6i98mxqnms7a": {
   "ep": "MIX-9",
