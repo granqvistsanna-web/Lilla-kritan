@@ -16166,9 +16166,9 @@
  },
  "077-pl": {
   "duration": 277.2,
-  "rendered": "2026-12-14 21:31 (slutrendering i full kvalitet)",
+  "rendered": "2026-12-16 06:15 (Nytt bondgårdsljus (BONDGARD): neutralt, mjukare skuggor)",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/avsnitt-077-pl.mp4",
-  "status": "klar",
+  "status": "granska",
   "name": "077 Doimy krówkę (polska)",
   "stills": [
    {
@@ -16176,7 +16176,7 @@
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/077-pl-1214-2131-1.png"
    }
   ],
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/077-pl-1214-2131.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/077-pl-1216-0614.mp4",
   "approved": 1797282714275
  },
  "084": {
