@@ -1,14 +1,6 @@
 {
- "at": 1797394528,
+ "at": 1797395042,
  "jobb": [
-  {
-   "text": "avsnitt/083-taget-gar",
-   "vad": "sätter ihop",
-   "koad": 1797390130,
-   "start": 1797390130,
-   "slut": 1797390186,
-   "kod": 0
-  },
   {
    "text": "avsnitt/084-ett-tva-tre",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/satt-ihop.sh --en",
    "vad": "sätter ihop",
    "koad": 1797394495,
-   "start": 1797394495
+   "start": 1797394495,
+   "slut": 1797395041,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
