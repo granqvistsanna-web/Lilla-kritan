@@ -1,5 +1,5 @@
 {
- "at": 1797390132,
+ "at": 1797390187,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
@@ -31,14 +31,6 @@
    "koad": 1797375881,
    "start": 1797377311,
    "slut": 1797377395,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/049-kaninen-gar-till-tandlakaren/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797376088,
-   "start": 1797376104,
-   "slut": 1797376283,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/083-taget-gar",
    "vad": "sätter ihop",
    "koad": 1797390130,
-   "start": 1797390130
+   "start": 1797390130,
+   "slut": 1797390186,
+   "kod": 0
   }
  ]
 }
