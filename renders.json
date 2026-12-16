@@ -1,5 +1,5 @@
 {
- "at": 1797450134,
+ "at": 1797450138,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
@@ -140,7 +140,8 @@
   {
    "text": "produktion/youtube/mix/bauernhof-mix-de/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797450026
+   "koad": 1797450026,
+   "start": 1797450137
   }
  ]
 }
