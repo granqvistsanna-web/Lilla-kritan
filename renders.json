@@ -1,14 +1,6 @@
 {
- "at": 1797454741,
+ "at": 1797454743,
  "jobb": [
-  {
-   "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
-   "vad": "förhandsvisning",
-   "koad": 1797446941,
-   "start": 1797450019,
-   "slut": 1797450132,
-   "kod": 0
-  },
   {
    "text": "qa-film.sh",
    "vad": "sätter ihop",
@@ -124,7 +116,10 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1797454740
+   "koad": 1797454740,
+   "start": 1797454741,
+   "slut": 1797454741,
+   "kod": 0
   }
  ]
 }
