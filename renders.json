@@ -1,14 +1,6 @@
 {
- "at": 1797432118,
+ "at": 1797432594,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/scenmix.sh",
-   "vad": "render",
-   "koad": 1797394526,
-   "start": 1797394526,
-   "slut": 1797395560,
-   "kod": 0
-  },
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
@@ -77,7 +69,9 @@
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken --de",
    "vad": "förhandsvisning",
    "koad": 1797428878,
-   "start": 1797430321
+   "start": 1797430321,
+   "slut": 1797432593,
+   "kod": 0
   },
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken --de",
