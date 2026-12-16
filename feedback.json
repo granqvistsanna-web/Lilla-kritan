@@ -22737,9 +22737,10 @@
   "sec": 106,
   "tags": [],
   "note": "less turning",
-  "fixed": false,
+  "fixed": true,
   "at": 1797450863921,
-  "render": "2026-12-16 16:13 (Fix 16/12 em: fågeln med ben, mindre, vänder sig lugnt (speglas), flyger in genom hjärtat; lugnare rörelser; hjulet fälls in; hunden sitter kvar i planet; gula blinket borta; bondgårdssolen; randig ballong)"
+  "render": "2026-12-16 16:13 (Fix 16/12 em: fågeln med ben, mindre, vänder sig lugnt (speglas), flyger in genom hjärtat; lugnare rörelser; hjulet fälls in; hunden sitter kvar i planet; gula blinket borta; bondgårdssolen; randig ballong)",
+  "fixedAt": 1797452026151
  },
  "nxcuh77p76mxqjum5h": {
   "ep": "087",
@@ -22747,9 +22748,10 @@
   "sec": 18,
   "tags": [],
   "note": "a bit odd cut, make smoother",
-  "fixed": false,
+  "fixed": true,
   "at": 1797450888869,
-  "render": "2026-12-16 16:13 (Fix 16/12 em: fågeln med ben, mindre, vänder sig lugnt (speglas), flyger in genom hjärtat; lugnare rörelser; hjulet fälls in; hunden sitter kvar i planet; gula blinket borta; bondgårdssolen; randig ballong)"
+  "render": "2026-12-16 16:13 (Fix 16/12 em: fågeln med ben, mindre, vänder sig lugnt (speglas), flyger in genom hjärtat; lugnare rörelser; hjulet fälls in; hunden sitter kvar i planet; gula blinket borta; bondgårdssolen; randig ballong)",
+  "fixedAt": 1797452026151
  },
  "dj867tacoimxqjvcud": {
   "ep": "087",
@@ -22757,9 +22759,10 @@
   "sec": 40,
   "tags": [],
   "note": "remove clouds here",
-  "fixed": false,
+  "fixed": true,
   "at": 1797450923461,
-  "render": "2026-12-16 16:13 (Fix 16/12 em: fågeln med ben, mindre, vänder sig lugnt (speglas), flyger in genom hjärtat; lugnare rörelser; hjulet fälls in; hunden sitter kvar i planet; gula blinket borta; bondgårdssolen; randig ballong)"
+  "render": "2026-12-16 16:13 (Fix 16/12 em: fågeln med ben, mindre, vänder sig lugnt (speglas), flyger in genom hjärtat; lugnare rörelser; hjulet fälls in; hunden sitter kvar i planet; gula blinket borta; bondgårdssolen; randig ballong)",
+  "fixedAt": 1797452026151
  },
  "f8c7jar2unmxqjvmf5": {
   "ep": "087",
@@ -22767,9 +22770,10 @@
   "sec": 45,
   "tags": [],
   "note": "less motion to bird",
-  "fixed": false,
+  "fixed": true,
   "at": 1797450935873,
-  "render": "2026-12-16 16:13 (Fix 16/12 em: fågeln med ben, mindre, vänder sig lugnt (speglas), flyger in genom hjärtat; lugnare rörelser; hjulet fälls in; hunden sitter kvar i planet; gula blinket borta; bondgårdssolen; randig ballong)"
+  "render": "2026-12-16 16:13 (Fix 16/12 em: fågeln med ben, mindre, vänder sig lugnt (speglas), flyger in genom hjärtat; lugnare rörelser; hjulet fälls in; hunden sitter kvar i planet; gula blinket borta; bondgårdssolen; randig ballong)",
+  "fixedAt": 1797452026151
  },
  "ogdcy579jlmxqjvrxb": {
   "ep": "087",
@@ -22777,9 +22781,10 @@
   "sec": 45,
   "tags": [],
   "note": "a bit more calm flying",
-  "fixed": false,
+  "fixed": true,
   "at": 1797450943007,
-  "render": "2026-12-16 16:13 (Fix 16/12 em: fågeln med ben, mindre, vänder sig lugnt (speglas), flyger in genom hjärtat; lugnare rörelser; hjulet fälls in; hunden sitter kvar i planet; gula blinket borta; bondgårdssolen; randig ballong)"
+  "render": "2026-12-16 16:13 (Fix 16/12 em: fågeln med ben, mindre, vänder sig lugnt (speglas), flyger in genom hjärtat; lugnare rörelser; hjulet fälls in; hunden sitter kvar i planet; gula blinket borta; bondgårdssolen; randig ballong)",
+  "fixedAt": 1797452026151
  },
  "9ovjdp1tccmxqjw9ej": {
   "ep": "087",
@@ -22787,9 +22792,10 @@
   "sec": 62,
   "tags": [],
   "note": "face on sun",
-  "fixed": false,
+  "fixed": true,
   "at": 1797450965659,
-  "render": "2026-12-16 16:13 (Fix 16/12 em: fågeln med ben, mindre, vänder sig lugnt (speglas), flyger in genom hjärtat; lugnare rörelser; hjulet fälls in; hunden sitter kvar i planet; gula blinket borta; bondgårdssolen; randig ballong)"
+  "render": "2026-12-16 16:13 (Fix 16/12 em: fågeln med ben, mindre, vänder sig lugnt (speglas), flyger in genom hjärtat; lugnare rörelser; hjulet fälls in; hunden sitter kvar i planet; gula blinket borta; bondgårdssolen; randig ballong)",
+  "fixedAt": 1797452026151
  },
  "s68zvab8lbmxqjwz6y": {
   "ep": "087",
@@ -22797,9 +22803,10 @@
   "sec": 81,
   "tags": [],
   "note": "less flying around with bird, more calm",
-  "fixed": false,
+  "fixed": true,
   "at": 1797450999082,
-  "render": "2026-12-16 16:13 (Fix 16/12 em: fågeln med ben, mindre, vänder sig lugnt (speglas), flyger in genom hjärtat; lugnare rörelser; hjulet fälls in; hunden sitter kvar i planet; gula blinket borta; bondgårdssolen; randig ballong)"
+  "render": "2026-12-16 16:13 (Fix 16/12 em: fågeln med ben, mindre, vänder sig lugnt (speglas), flyger in genom hjärtat; lugnare rörelser; hjulet fälls in; hunden sitter kvar i planet; gula blinket borta; bondgårdssolen; randig ballong)",
+  "fixedAt": 1797452026151
  },
  "csga4yaxvmxqjxo7h": {
   "ep": "087",
@@ -22807,8 +22814,9 @@
   "sec": 105,
   "tags": [],
   "note": "remove cow here",
-  "fixed": false,
+  "fixed": true,
   "at": 1797451031501,
-  "render": "2026-12-16 16:13 (Fix 16/12 em: fågeln med ben, mindre, vänder sig lugnt (speglas), flyger in genom hjärtat; lugnare rörelser; hjulet fälls in; hunden sitter kvar i planet; gula blinket borta; bondgårdssolen; randig ballong)"
+  "render": "2026-12-16 16:13 (Fix 16/12 em: fågeln med ben, mindre, vänder sig lugnt (speglas), flyger in genom hjärtat; lugnare rörelser; hjulet fälls in; hunden sitter kvar i planet; gula blinket borta; bondgårdssolen; randig ballong)",
+  "fixedAt": 1797452026151
  }
 }
