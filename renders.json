@@ -1,5 +1,5 @@
 {
- "at": 1797456529,
+ "at": 1797456541,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/ko --de",
@@ -8,14 +8,6 @@
    "start": 1797454748,
    "slut": 1797454792,
    "kod": 0
-  },
-  {
-   "text": "render.mjs --en",
-   "vad": "förhandsvisning",
-   "koad": 1797454769,
-   "start": 1797454769,
-   "slut": 1797454774,
-   "kod": 1
   },
   {
    "text": "render.mjs --en",
@@ -131,7 +123,9 @@
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "render",
    "koad": 1797456527,
-   "start": 1797456527
+   "start": 1797456527,
+   "slut": 1797456541,
+   "kod": 0
   }
  ]
 }
