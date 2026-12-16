@@ -1,5 +1,5 @@
 {
- "at": 1797450494,
+ "at": 1797450569,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
@@ -23,14 +23,6 @@
    "koad": 1797447845,
    "start": 1797448827,
    "slut": 1797449027,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken",
-   "vad": "sätter ihop",
-   "koad": 1797448122,
-   "start": 1797448620,
-   "slut": 1797448782,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/bilderbok-intro --de",
    "vad": "sätter ihop",
    "koad": 1797450267,
-   "start": 1797450493
+   "start": 1797450493,
+   "slut": 1797450568,
+   "kod": 0
   }
  ]
 }
