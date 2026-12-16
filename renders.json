@@ -1,5 +1,5 @@
 {
- "at": 1797449019,
+ "at": 1797449027,
  "jobb": [
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen --de",
@@ -47,14 +47,6 @@
    "kod": 0
   },
   {
-   "text": "produktion/youtube/bilderbok-intro --en",
-   "vad": "sätter ihop",
-   "koad": 1797447232,
-   "start": 1797447262,
-   "slut": 1797447422,
-   "kod": 0
-  },
-  {
    "text": "produktion/youtube/bilderbok-intro --de",
    "vad": "sätter ihop",
    "koad": 1797447272,
@@ -98,7 +90,9 @@
    "text": "produktion/youtube/bilderbok-intro --en",
    "vad": "sätter ihop",
    "koad": 1797447845,
-   "start": 1797448827
+   "start": 1797448827,
+   "slut": 1797449027,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-intro --de",
