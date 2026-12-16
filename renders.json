@@ -1,14 +1,6 @@
 {
- "at": 1797447693,
+ "at": 1797447724,
  "jobb": [
-  {
-   "text": "avsnitt/087-flygplanet",
-   "vad": "sätter ihop",
-   "koad": 1797444054,
-   "start": 1797444054,
-   "slut": 1797444098,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
    "vad": "render",
@@ -106,7 +98,9 @@
    "text": "produktion/youtube/bilderbok-intro --de",
    "vad": "sätter ihop",
    "koad": 1797447052,
-   "start": 1797447571
+   "start": 1797447571,
+   "slut": 1797447723,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-intro --de",
