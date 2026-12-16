@@ -1,14 +1,6 @@
 {
- "at": 1797455690,
+ "at": 1797455924,
  "jobb": [
-  {
-   "text": "avsnitt/087-flygplanet/scener/himlen",
-   "vad": "förhandsvisning",
-   "koad": 1797451215,
-   "start": 1797451215,
-   "slut": 1797451991,
-   "kod": 0
-  },
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/pussel/pussel-prov.py --de",
    "vad": "render",
    "koad": 1797455688,
-   "start": 1797455688
+   "start": 1797455688,
+   "slut": 1797455923,
+   "kod": 0
   }
  ]
 }
