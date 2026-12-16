@@ -1,14 +1,6 @@
 {
- "at": 1797433096,
+ "at": 1797433114,
  "jobb": [
-  {
-   "text": "avsnitt/087-flygplanet/scener/himlen",
-   "vad": "förhandsvisning",
-   "koad": 1797425123,
-   "start": 1797425123,
-   "slut": 1797425811,
-   "kod": 0
-  },
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken --de",
    "vad": "förhandsvisning",
@@ -109,7 +101,9 @@
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
    "koad": 1797432643,
-   "start": 1797432960
+   "start": 1797432960,
+   "slut": 1797433113,
+   "kod": 0
   },
   {
    "text": "las.mjs",
