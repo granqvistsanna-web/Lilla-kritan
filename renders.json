@@ -1,5 +1,5 @@
 {
- "at": 1797447841,
+ "at": 1797447846,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
@@ -127,7 +127,8 @@
   {
    "text": "produktion/youtube/bilderbok-intro --de",
    "vad": "sätter ihop",
-   "koad": 1797447272
+   "koad": 1797447272,
+   "start": 1797447842
   },
   {
    "text": "avsnitt/058-pandan-leker-ute/scener/lekplatsen",
