@@ -18075,5 +18075,12 @@
   "file": "avsnitt/058-pandan-leker-ute/film/avsnitt-058-pl-snabb.mp4",
   "status": "granska",
   "name": "058 Pandan leker ute (polska)"
+ },
+ "024-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/024-de-1216-2053.mp4",
+  "duration": 188.3,
+  "rendered": "2026-12-16 20:54 (tysk förhandsvisning)",
+  "file": "avsnitt/024-lammet-klar-pa-sig/film/avsnitt-024-de-snabb.mp4",
+  "status": "granska"
  }
 }
