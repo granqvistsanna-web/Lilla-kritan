@@ -1,18 +1,10 @@
 {
- "at": 1797449753,
+ "at": 1797450016,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
    "vad": "förhandsvisning",
    "koad": 1797446941
-  },
-  {
-   "text": "produktion/youtube/bilderbok-intro --de",
-   "vad": "sätter ihop",
-   "koad": 1797447053,
-   "start": 1797447836,
-   "slut": 1797448076,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-intro --de",
@@ -98,7 +90,9 @@
    "text": "produktion/youtube/prenumerera. --de",
    "vad": "sätter ihop",
    "koad": 1797448653,
-   "start": 1797449752
+   "start": 1797449752,
+   "slut": 1797450015,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/prenumerera. --de",
