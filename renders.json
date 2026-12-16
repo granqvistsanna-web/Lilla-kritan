@@ -1,5 +1,5 @@
 {
- "at": 1797449495,
+ "at": 1797449708,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
@@ -147,6 +147,11 @@
    "text": "qa-film.sh",
    "vad": "sätter ihop",
    "koad": 1797449183
+  },
+  {
+   "text": "avsnitt/087-flygplanet",
+   "vad": "sätter ihop",
+   "koad": 1797449707
   }
  ]
 }
