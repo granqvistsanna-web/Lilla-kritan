@@ -1,5 +1,5 @@
 {
- "at": 1797438786,
+ "at": 1797438788,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken --de",
@@ -126,6 +126,12 @@
    "vad": "sätter ihop",
    "koad": 1797438709,
    "start": 1797438709
+  },
+  {
+   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
+   "vad": "förhandsvisning",
+   "koad": 1797438786,
+   "start": 1797438786
   }
  ]
 }
