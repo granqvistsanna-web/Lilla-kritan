@@ -18113,5 +18113,13 @@
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/avsnitt-076-de.mp4",
   "status": "granska",
   "name": "076 Der Leopard besucht die Tiere (tyska)"
+ },
+ "080-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/080-de-1216-2129.mp4",
+  "duration": 308.9,
+  "rendered": "2026-12-16 21:29 (slutrenderad, tysk-ljudkoll gjord)",
+  "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/avsnitt-080-de.mp4",
+  "status": "granska",
+  "name": "080 Der Leopard pflanzt Möhren (tyska)"
  }
 }
