@@ -1,5 +1,5 @@
 {
- "at": 1797396923,
+ "at": 1797396925,
  "jobb": [
   {
    "text": "satt-ihop.sh",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
-   "koad": 1797396922
+   "koad": 1797396922,
+   "start": 1797396922
   }
  ]
 }
