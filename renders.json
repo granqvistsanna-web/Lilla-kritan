@@ -1,14 +1,6 @@
 {
- "at": 1797446971,
+ "at": 1797446978,
  "jobb": [
-  {
-   "text": "avsnitt/066-kaninen-och-vanten-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797438709,
-   "start": 1797438709,
-   "slut": 1797438826,
-   "kod": 0
-  },
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
    "vad": "förhandsvisning",
@@ -117,7 +109,9 @@
    "text": "avsnitt/056-raven-gar-och-lagger-sig/scener/sovrummet --de",
    "vad": "förhandsvisning",
    "koad": 1797446715,
-   "start": 1797446715
+   "start": 1797446715,
+   "slut": 1797446977,
+   "kod": 0
   },
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
