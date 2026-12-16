@@ -22825,9 +22825,10 @@
   "sec": 67,
   "tags": [],
   "note": "skip dancing and just have horse eat",
-  "fixed": false,
+  "fixed": true,
   "at": 1797432039308,
-  "render": "2026-12-16 15:38 (Round 2: real-speed motion on the English beats, actions on the English words (Go/vroom leans and puffs, carrots on big/small, hills on up and down, splash, stop, three hops), break = one bite then an 8-beat dance)"
+  "render": "2026-12-16 15:38 (Round 2: real-speed motion on the English beats, actions on the English words (Go/vroom leans and puffs, carrots on big/small, hills on up and down, splash, stop, three hops), break = one bite then an 8-beat dance)",
+  "fixedAt": 1797455336399
  },
  "8p8z8vwlq5mxqllbni": {
   "ep": "MIX-bauernhof-de",
