@@ -1,5 +1,5 @@
 {
- "at": 1797449734,
+ "at": 1797449736,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
@@ -150,7 +150,8 @@
   {
    "text": "avsnitt/058-pandan-leker-ute",
    "vad": "render",
-   "koad": 1797449734
+   "koad": 1797449734,
+   "start": 1797449734
   }
  ]
 }
