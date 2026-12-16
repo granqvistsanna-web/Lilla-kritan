@@ -1,14 +1,6 @@
 {
- "at": 1797438969,
+ "at": 1797439067,
  "jobb": [
-  {
-   "text": "avsnitt/081-lilla-morot-i-boken/scener/boken --en",
-   "vad": "förhandsvisning",
-   "koad": 1797432118,
-   "start": 1797432599,
-   "slut": 1797432780,
-   "kod": 1
-  },
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797438967,
-   "start": 1797438967
+   "start": 1797438967,
+   "slut": 1797439067,
+   "kod": 0
   }
  ]
 }
