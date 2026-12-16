@@ -22560,9 +22560,10 @@
   "sec": -1,
   "tags": [],
   "note": "can we do no 3d effect for plane",
-  "fixed": false,
+  "fixed": true,
   "at": 1797406349217,
-  "render": "2026-12-16 00:12 (Omgjord: ren himmel, enkel värld med kritdrag, ny båt, ballong, ankor och sol. Närbild på hunden 0:09. Planet ritar ett rökhjärta, gör en loop, hunden faller ut med fallskärm och fångas av planet. Sången ligger bara en gång. Nu också: planet blir inte mörkt när det lutar (1:21), hjärtat börjar direkt (0:29), fågeln syns hela tiden i molnen (0:57).)"
+  "render": "2026-12-16 00:12 (Omgjord: ren himmel, enkel värld med kritdrag, ny båt, ballong, ankor och sol. Närbild på hunden 0:09. Planet ritar ett rökhjärta, gör en loop, hunden faller ut med fallskärm och fångas av planet. Sången ligger bara en gång. Nu också: planet blir inte mörkt när det lutar (1:21), hjärtat börjar direkt (0:29), fågeln syns hela tiden i molnen (0:57).)",
+  "fixedAt": 1797425842432
  },
  "mzr24lnq6dmxptcdvl": {
   "ep": "087",
@@ -22570,8 +22571,9 @@
   "sec": -1,
   "tags": [],
   "note": "white rim bird",
-  "fixed": false,
+  "fixed": true,
   "at": 1797406368321,
-  "render": "2026-12-16 00:12 (Omgjord: ren himmel, enkel värld med kritdrag, ny båt, ballong, ankor och sol. Närbild på hunden 0:09. Planet ritar ett rökhjärta, gör en loop, hunden faller ut med fallskärm och fångas av planet. Sången ligger bara en gång. Nu också: planet blir inte mörkt när det lutar (1:21), hjärtat börjar direkt (0:29), fågeln syns hela tiden i molnen (0:57).)"
+  "render": "2026-12-16 00:12 (Omgjord: ren himmel, enkel värld med kritdrag, ny båt, ballong, ankor och sol. Närbild på hunden 0:09. Planet ritar ett rökhjärta, gör en loop, hunden faller ut med fallskärm och fångas av planet. Sången ligger bara en gång. Nu också: planet blir inte mörkt när det lutar (1:21), hjärtat börjar direkt (0:29), fågeln syns hela tiden i molnen (0:57).)",
+  "fixedAt": 1797425842432
  }
 }
