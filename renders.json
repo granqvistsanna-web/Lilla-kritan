@@ -1,14 +1,6 @@
 {
- "at": 1797457603,
+ "at": 1797457605,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/bondgarden/katt --de",
-   "vad": "render",
-   "koad": 1797454829,
-   "start": 1797454829,
-   "slut": 1797454879,
-   "kod": 0
-  },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken --en",
    "vad": "förhandsvisning",
@@ -130,7 +122,10 @@
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "förhandsvisning",
-   "koad": 1797457603
+   "koad": 1797457603,
+   "start": 1797457603,
+   "slut": 1797457603,
+   "kod": 1
   }
  ]
 }
