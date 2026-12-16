@@ -1,14 +1,6 @@
 {
- "at": 1797447848,
+ "at": 1797448077,
  "jobb": [
-  {
-   "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
-   "vad": "render",
-   "koad": 1797446631,
-   "start": 1797446631,
-   "slut": 1797446644,
-   "kod": 0
-  },
   {
    "text": "avsnitt/056-raven-gar-och-lagger-sig/scener/sovrummet --de",
    "vad": "förhandsvisning",
@@ -90,7 +82,9 @@
    "text": "produktion/youtube/bilderbok-intro --de",
    "vad": "sätter ihop",
    "koad": 1797447053,
-   "start": 1797447836
+   "start": 1797447836,
+   "slut": 1797448076,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-intro --en",
