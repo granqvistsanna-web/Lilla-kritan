@@ -1,5 +1,5 @@
 {
- "at": 1797447169,
+ "at": 1797447210,
  "jobb": [
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797438786,
    "start": 1797438786,
    "slut": 1797439986,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797439291,
-   "start": 1797439291,
-   "slut": 1797439443,
    "kod": 0
   },
   {
@@ -161,7 +153,9 @@
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
    "vad": "förhandsvisning",
    "koad": 1797447090,
-   "start": 1797447090
+   "start": 1797447090,
+   "slut": 1797447210,
+   "kod": 0
   },
   {
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
