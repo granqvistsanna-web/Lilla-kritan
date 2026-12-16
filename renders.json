@@ -1,5 +1,5 @@
 {
- "at": 1797440082,
+ "at": 1797440103,
  "jobb": [
   {
    "text": "las.mjs",
@@ -120,6 +120,11 @@
    "start": 1797439986,
    "slut": 1797440082,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen",
+   "vad": "förhandsvisning",
+   "koad": 1797440103
   }
  ]
 }
