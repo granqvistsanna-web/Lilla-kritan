@@ -38,6 +38,10 @@ Leoparden är med i fyra böcker, så det ligger alltid något annat emellan. De
 
 Utan: 079 (pausad), Gissa från Skogen (bi, groda, mus; Sanna valde bort dem i Mix 3, 5 och 6) och Borsta, borsta bondgården (031; kan läggas till, 2:30).
 
+## Utkast 8 (16/12): mindre gult
+
+Sanna: *"update with less yellow videos"*, godkänt byte samma dag. Ut: räven (069) och leopardens morotsbok (080). In: Borsta bondgården (031, efter Gissa blomman), Grodan och badbollen (067, på rävens plats) och Bä, bä, vita lamm (015, efter 077). Leoparden tre gånger: 075 först, 076 efter ankan, 077 efter fågeln, och 077 behåller nu "Och hej då, leoparden!". Gäller före tabellen ovan, som är utkast 7. 50:19.
+
 ## Skarvarna
 
 - Böckerna tas från scenerna: boken öppnas i alla, men stängningen och "Vi ses snart!" klipps bort i alla utom den sista (065). I 075, 076 och 077 klipps också "Och hej då, leoparden" bort, eftersom leoparden kommer tillbaka. Musen (068), räven (069) och leoparden i sin sista bok (080) får sitt hej då, som i mix 6 och 7. Klipptiderna står i `mix-9/delar.sh`. I 068 är också "Hej då, kritan. Tack för hjälpen." borta (Sanna 13/12: *"remove hejdå kritan tack för hjälpen"*): `mix-9/klipp-068.sh` klipper bort den, bara i mixen. Kör det även på slutbyggets scen.
