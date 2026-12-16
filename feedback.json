@@ -13210,9 +13210,10 @@
   "sec": -1,
   "tags": [],
   "note": "KOLLA (Sanna): alla stående A–E: de har flaggan på slutet kvar, som du tog bort i de liggande. Ska den bort här också?",
-  "fixed": false,
+  "fixed": true,
   "at": 1,
-  "render": ""
+  "render": "",
+  "fixedAt": 1797434834781
  },
  "attgora-G-ankunge-1": {
   "ep": "G-ankunge",
