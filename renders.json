@@ -1,5 +1,5 @@
 {
- "at": 1797448619,
+ "at": 1797448620,
  "jobb": [
   {
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet --de",
@@ -140,7 +140,8 @@
   {
    "text": "avsnitt/081-lilla-morot-i-boken",
    "vad": "sätter ihop",
-   "koad": 1797448122
+   "koad": 1797448122,
+   "start": 1797448620
   },
   {
    "text": "radio.mjs",
