@@ -1,5 +1,5 @@
 {
- "at": 1797448122,
+ "at": 1797448140,
  "jobb": [
   {
    "text": "avsnitt/056-raven-gar-och-lagger-sig/scener/sovrummet --de",
@@ -15,14 +15,6 @@
    "koad": 1797446736,
    "start": 1797446857,
    "slut": 1797447007,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/021-hunden-leker/scener/lekplatsen --de",
-   "vad": "förhandsvisning",
-   "koad": 1797446736,
-   "start": 1797446736,
-   "slut": 1797446849,
    "kod": 0
   },
   {
@@ -122,7 +114,9 @@
    "text": "produktion/youtube/bilderbok-intro --de",
    "vad": "sätter ihop",
    "koad": 1797447272,
-   "start": 1797447842
+   "start": 1797447842,
+   "slut": 1797448139,
+   "kod": 0
   },
   {
    "text": "avsnitt/058-pandan-leker-ute/scener/lekplatsen",
