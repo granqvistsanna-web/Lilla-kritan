@@ -1,5 +1,5 @@
 {
- "at": 1797393734,
+ "at": 1797393736,
  "jobb": [
   {
    "text": "avsnitt/081-lilla-morot-i-boken",
@@ -126,6 +126,12 @@
    "vad": "sätter ihop",
    "koad": 1797393558,
    "start": 1797393559
+  },
+  {
+   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh --en",
+   "vad": "sätter ihop",
+   "koad": 1797393734,
+   "start": 1797393734
   }
  ]
 }
