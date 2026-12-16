@@ -1,5 +1,5 @@
 {
- "at": 1797450569,
+ "at": 1797450741,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
@@ -23,14 +23,6 @@
    "koad": 1797447845,
    "start": 1797448827,
    "slut": 1797449027,
-   "kod": 0
-  },
-  {
-   "text": "radio.mjs",
-   "vad": "render",
-   "koad": 1797448183,
-   "start": 1797448786,
-   "slut": 1797448791,
    "kod": 0
   },
   {
@@ -93,7 +85,9 @@
    "text": "qa-film.sh",
    "vad": "sätter ihop",
    "koad": 1797449183,
-   "start": 1797450237
+   "start": 1797450237,
+   "slut": 1797450740,
+   "kod": 0
   },
   {
    "text": "avsnitt/087-flygplanet",
