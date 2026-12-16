@@ -1,14 +1,6 @@
 {
- "at": 1797457613,
+ "at": 1797457904,
  "jobb": [
-  {
-   "text": "avsnitt/082-traktorn-kor-i-boken --en",
-   "vad": "förhandsvisning",
-   "koad": 1797454868,
-   "start": 1797454868,
-   "slut": 1797454942,
-   "kod": 0
-  },
   {
    "text": "render.mjs --en",
    "vad": "kontroll",
@@ -101,7 +93,9 @@
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "förhandsvisning",
    "koad": 1797456701,
-   "start": 1797456701
+   "start": 1797456701,
+   "slut": 1797457904,
+   "kod": 0
   },
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
