@@ -1,14 +1,6 @@
 {
- "at": 1797433125,
+ "at": 1797433217,
  "jobb": [
-  {
-   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken --de",
-   "vad": "förhandsvisning",
-   "koad": 1797428878,
-   "start": 1797428878,
-   "slut": 1797430130,
-   "kod": 0
-  },
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken --de",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "las.mjs",
    "vad": "render",
    "koad": 1797433065,
-   "start": 1797433125
+   "start": 1797433125,
+   "slut": 1797433216,
+   "kod": 0
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken --en",
