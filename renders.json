@@ -1,14 +1,6 @@
 {
- "at": 1797438838,
+ "at": 1797438946,
  "jobb": [
-  {
-   "text": "avsnitt/087-flygplanet/scener/himlen",
-   "vad": "förhandsvisning",
-   "koad": 1797431293,
-   "start": 1797432089,
-   "slut": 1797432739,
-   "kod": 0
-  },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken --en",
    "vad": "förhandsvisning",
@@ -131,7 +123,9 @@
    "text": "avsnitt/069-raven-och-applena-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797438835,
-   "start": 1797438836
+   "start": 1797438836,
+   "slut": 1797438945,
+   "kod": 0
   }
  ]
 }
