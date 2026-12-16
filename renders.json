@@ -1,5 +1,5 @@
 {
- "at": 1797446857,
+ "at": 1797446941,
  "jobb": [
   {
    "text": "avsnitt/066-kaninen-och-vanten-i-boken/film/satt-ihop.sh",
@@ -137,6 +137,16 @@
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet --de",
    "vad": "förhandsvisning",
    "koad": 1797446769
+  },
+  {
+   "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen --de",
+   "vad": "förhandsvisning",
+   "koad": 1797446941
+  },
+  {
+   "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
+   "vad": "förhandsvisning",
+   "koad": 1797446941
   }
  ]
 }
