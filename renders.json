@@ -1,5 +1,5 @@
 {
- "at": 1797394497,
+ "at": 1797394527,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar",
@@ -126,6 +126,11 @@
    "vad": "sätter ihop",
    "koad": 1797394495,
    "start": 1797394495
+  },
+  {
+   "text": "produktion/youtube/mix/scenmix.sh",
+   "vad": "render",
+   "koad": 1797394526
   }
  ]
 }
