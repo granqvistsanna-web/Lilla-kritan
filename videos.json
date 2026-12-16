@@ -18031,5 +18031,12 @@
   "file": "avsnitt/026-zebran-gar-och-lagger-sig/film/avsnitt-026-pl-snabb.mp4",
   "status": "granska",
   "name": "Zebran går och lägger sig (polska)"
+ },
+ "056-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/056-de-1216-2030.mp4",
+  "duration": 230.5,
+  "rendered": "2026-12-16 20:31 (tysk förhandsvisning)",
+  "file": "avsnitt/056-raven-gar-och-lagger-sig/film/avsnitt-056-de.mp4",
+  "status": "granska"
  }
 }
