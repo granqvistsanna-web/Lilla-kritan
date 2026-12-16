@@ -283,9 +283,9 @@ Sanna 15 dec 2026: *"more german translations"*, *"my goal is to have more mixes
 | Avsnitt | Arbetstitel | Svensk film | Läge |
 |---|---|---|---|
 | 077 Leoparden mjölkar kon | Wir melken die Kuh | | **finns på tyska** (4:45) |
-| 075 Leoparden matar djuren | Der Leopard füttert die Tiere | 6:32 (EN 6:59) | manus klart 15 dec |
-| 076 Leoparden hälsar på djuren | Der Leopard besucht die Tiere | 5:43 (EN 6:35) | manus klart 15 dec |
-| 080 Leoparden odlar morötter | Der Leopard pflanzt Möhren | 4:32 (ingen EN-film) | manus klart 15 dec |
+| 075 Leoparden matar djuren | Der Leopard füttert die Tiere | 6:32 (EN 6:59) | **inspelad 16 dec** |
+| 076 Leoparden hälsar på djuren | Der Leopard besucht die Tiere | 5:43 (EN 6:35) | **inspelad 16 dec** |
+| 080 Leoparden odlar morötter | Der Leopard pflanzt Möhren | 4:32 (ingen EN-film) | **inspelad 16 dec** |
 
 **Mixen:** 077 → 075 → 076 → 080, ca 23–24 min. Bygget efter `../mix/jahreszeiten-mix-de/` (bokintrot en gång, Storybook Lullaby, prenumerera-kortet före outrot, kritövergång i skarvarna). Titel (förslag, putsas): *Auf dem Bauernhof 🐄 4 Bilderbuchgeschichten für Kleinkinder: Kuh, Schwein, Pferd und Möhren | Kleine Kreide*.
 
@@ -298,6 +298,14 @@ Sanna 15 dec 2026: *"more german translations"*, *"my goal is to have more mixes
 - **Lyssna extra på:** *Meisenknödel*, *Vogelscheuche*, *Gießkanne*, *Matschpfütze*, *kugelrund*, *Katzenbabys*, *I-aah*, *Ihihi*.
 - **Ordtider att mäta på tyska:** 075 `ORD` (a90, a91, r91, r83, r92, hej07, hej41: *liebe Kuh* är längre än *cow*, så kons mu flyttas); 076 `ORD` (talen i 54); 080 `ORD32` (*Raus*, *rein*) och `TAL` (talen i 34).
 - **Kostnad:** ca 5 600 talade tecken (075 2 100, 076 1 900, 080 1 650), med taggar och omtagningar **ca 11 000 tecken** i ElevenLabs. Inga nya djurljud för leoparden; kolla att hälsningarna i avsnitten finns i `DE_FIL`.
+
+### Inspelningen (16 dec 2026)
+
+- En tagning per bok, delad i `assets/ljud/roster/<namn>-de/` (tagningen ligger där som `tagning-1.mp3`). ca 9 950 tecken med omtagningar.
+- Fyra snitt flyttade för hand (075: 64/65 och 61/32, där *Oh!* hamnade i fel fil; 080: 33/34 *Wir zählen*, 37/38 *gute Idee*).
+- 59 filer hade ett nollställt sampel där `silenceremove` slutar trimma (0,05 s in, 0,1 s före slutet). Tagningarna är rena. Lagade genom att interpolera samplen; samma fel syns i 067–069:s rapporter.
+- Omtagna (tre tagningar, bästa vald): 075 17 *Mampf*, 32 *Körner*, 74 *Küken*, 42 och 43 *Tschüss*; 076 78 *Tschüss, Stall!* (lät som *steil*).
+- `tysk-ljudkoll` kvar: 075 17 *Mampf* (ljudord), 076 34 *RAUS-kommen*, 080 17 *UM-dreht* och 25 *MAL-stift* larmar lika i alla tagningar, alltså troligen mätningen. Originalen ligger kvar.
 
 ### Kod
 

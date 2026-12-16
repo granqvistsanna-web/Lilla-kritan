@@ -63,6 +63,10 @@ Omtagningar av enstaka repliker som du tror är fel görs utan att fråga (Sanna
 | Eimer | whisper hör *einmal*, uttalet mäter rätt | 077, replik 42 |
 | Knirsch | *sch* blir *s* i alla Mamas tagningar, inte hos de tyska rösterna | bytt till *Stapf, stapf!* i 064, replik 12 |
 | Stöcke | *ö* blir *ä* i alla Mamas tagningar, inte hos de tyska rösterna | bytt till *Äste* i 064, replik 45 |
+| rauskommen, umdreht | betoningen larmar i alla fyra tagningar (−12 till −14 dB, −4 till −8 dB), troligen mätningen | 076 replik 34, 080 replik 17 (2026-12-16) |
+| Tschüss | *ü* blir *i* ibland, sist i ett par hej då | 075 replik 42, 43, omtagna 2026-12-16 |
+
+**Hack 0,05 s in och 0,1 s före slutet** i många filer är ett nollställt sampel från `silenceremove` i `dela-tagning.py`, inte ett klipp i rösten (2026-12-16). Kolla tagningen; är den ren, laga samplet med interpolation.
 
 ## Provat och bortvalt (2026-12-13)
 
