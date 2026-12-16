@@ -6,7 +6,8 @@
 // - Den svenska filmen hoppas framåt bara vid ett klipp (en ny kameravy på båda sidor om hoppet), aldrig mitt i en bild.
 // - Det som sjungs flyttas till de engelska orden (EN_SV nedan, i svensk tid): kör-lutningarna och avgaspuffarna på
 //   Go, go / vroom, vroom, morötterna på Load it up … big … small, backarna på Up and down, stora ögon på look, stopp på stop,
-//   hurra på home och tre skutt på hop, hop, hop. Mellanspelet: hästen äter en tugga, sedan dansen (8 slag), sedan refräng 3.
+//   hurra på home och tre skutt på hop, hop, hop.
+// Omgång 3 (Sanna 2026-12-16: "skip dancing and just have horse eat"): mellanspelet är bara ätandet, alla fyra tagen som på svenska, inga kritringar.
 // Båda tagningarna går i 95,7–95,8 slag per minut.
 import { FORE, SLAG, SANG } from './takt.mjs';
 export const SANG_EN = 92.8;
@@ -35,13 +36,9 @@ const DELAR = [
   [60.45, 16],                                          // klipp till 'hel' på "the tractor dash": fort
   [en(ORD_EN.kor[2][0] - 0.2) + 0.05, 20],              // refräng 2, klipp till 'kor' på "Go"
   [sv(62.3) - 20 - 0.01, 21],                           // klipp till 'hej' (hästen kikar fram), Hello horsey på vinken
-  [sv(71.05) - 21 - 0.01, 22],                          // klipp till 'mycket' på "Look at all you've got"; skutten, hästen äter en tugga, kritringen in i dansen
+  [sv(71.05) - 21 - 0.01, 22],                          // klipp till 'mycket' på "Look at all you've got"; skutten och hästens fyra tag, slag för slag som på svenska
+  [111, 38],                                            // rakt klipp på slaget före "Go": refräng 3 och slutet, slag för slag
 ];
-// dansen i mellanspelet: kritringen in när första tuggan är klar, fyra slag armarna i tur och ordning, klipp på slaget till närbilden
-// (+16 slag i den svenska dansen, så att mönstret fortsätter), fyra slag båda armarna uppe, kritringen ut strax före "Go"
-export const SK0 = 77.75;                               // kritringen in (svensk tid), efter första tuggan (TAG 76,29 + tre tuggor)
-const D0 = Math.ceil(sv(SK0 + 0.1)), DN = D0 - 22 + 4;  // dansens första slag; klippet till närbilden (engelskt slag)
-DELAR.push([DN, 38]);                                    // refräng 3 och slutet, slag för slag
 const SLUT_EN = en(ORD_EN.hopp[2]) + 0.55;               // efter tredje skuttet: klipp till vinken och slutringen
 DELAR.push([SLUT_EN, sv(SANG + 0.9) - en(SANG_EN + 0.9)]);   // filmens slut = den svenska filmens slut (sången + 0,9 s), så att slutringen hinner sluta sig som på svenska
 export const KNUTAR = [];
@@ -64,7 +61,7 @@ export const EN_SV = {
   // morötterna landar (index som LAST i landet.js: 3 = den stora på "big", 5 = den minsta på "small")
   LAST: [15.2, 18.0, 16.6, 20.8, 19.4, 22.4].map(Sb),
   KRON: ORD_EN.krön.map(S),                                                  // backarnas krön under traktorn
-  SK0, SK1: Sb(109.6), DANSN: Sb(DN) - 0.02, DANS0: SK0 + 0.1,              // kritringen ut på slag 109,6, strax före "Go"
+  SK: tid(SLAG, 147.6), REFR3: Sb(111), UPP: tid(SLAG, 132) - 0.85,          // traktorn börjar rulla (strax före klippet), klippet till refräng 3, kaninens hopp upp i sätet (landar på slaget)
   KOR3: S(ORD_EN.kor[4][0]) + 0.9,                                           // traktorn har full fart en bit in i refräng 3
   SAKTA: S(ORD_EN.slowing - 0.15),
   HURRA: [S(ORD_EN.now - 0.1), S(ORD_EN.hopp[0] - 0.85)], HOPP3: [S(ORD_EN.hopp[0] - 0.78), S(ORD_EN.hopp[0])], JUBEL: [S(ORD_EN.hopp[0]), S(ORD_EN.hopp[2])],
