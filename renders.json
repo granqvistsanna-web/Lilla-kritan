@@ -1,14 +1,6 @@
 {
- "at": 1797432644,
+ "at": 1797432740,
  "jobb": [
-  {
-   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1797396922,
-   "start": 1797396922,
-   "slut": 1797397139,
-   "kod": 0
-  },
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "förhandsvisning",
    "koad": 1797431293,
-   "start": 1797432089
+   "start": 1797432089,
+   "slut": 1797432739,
+   "kod": 0
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken --en",
