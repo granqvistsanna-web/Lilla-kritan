@@ -1,5 +1,5 @@
 {
- "at": 1797431128,
+ "at": 1797431129,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/satt-ihop.sh --en",
@@ -142,6 +142,11 @@
    "text": "avsnitt/082-traktorn-kor-i-boken/scener/landet --en",
    "vad": "render",
    "koad": 1797430740
+  },
+  {
+   "text": "las.mjs",
+   "vad": "render",
+   "koad": 1797431129
   }
  ]
 }
