@@ -1,18 +1,10 @@
 {
- "at": 1797449342,
+ "at": 1797449486,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
    "vad": "förhandsvisning",
    "koad": 1797446941
-  },
-  {
-   "text": "produktion/youtube/bilderbok-intro --de",
-   "vad": "sätter ihop",
-   "koad": 1797447052,
-   "start": 1797447571,
-   "slut": 1797447723,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-intro --de",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/prenumerera. --de",
    "vad": "sätter ihop",
    "koad": 1797448653,
-   "start": 1797449032
+   "start": 1797449032,
+   "slut": 1797449486,
+   "kod": 0
   },
   {
    "text": "avsnitt/082-traktorn-kor-i-boken",
