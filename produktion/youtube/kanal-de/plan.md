@@ -283,11 +283,11 @@ Sanna 15 dec 2026: *"more german translations"*, *"my goal is to have more mixes
 | Avsnitt | Arbetstitel | Svensk film | Läge |
 |---|---|---|---|
 | 077 Leoparden mjölkar kon | Wir melken die Kuh | | **finns på tyska** (4:45) |
-| 075 Leoparden matar djuren | Der Leopard füttert die Tiere | 6:32 (EN 6:59) | **inspelad 16 dec** |
-| 076 Leoparden hälsar på djuren | Der Leopard besucht die Tiere | 5:43 (EN 6:35) | **inspelad 16 dec** |
-| 080 Leoparden odlar morötter | Der Leopard pflanzt Möhren | 4:32 (ingen EN-film) | **inspelad 16 dec** |
+| 075 Leoparden matar djuren | Der Leopard füttert die Tiere | 6:56 (EN 6:59) | **slutrenderad 16 dec**, att granska |
+| 076 Leoparden hälsar på djuren | Der Leopard besucht die Tiere | 6:22 (EN 6:35) | **slutrenderad 16 dec**, att granska |
+| 080 Leoparden odlar morötter | Der Leopard pflanzt Möhren | 5:08 (ingen EN-film) | **slutrenderad 16 dec**, att granska |
 
-**Mixen:** 077 → 075 → 076 → 080, ca 23–24 min. Bygget efter `../mix/jahreszeiten-mix-de/` (bokintrot en gång, Storybook Lullaby, prenumerera-kortet före outrot, kritövergång i skarvarna). Titel (förslag, putsas): *Auf dem Bauernhof 🐄 4 Bilderbuchgeschichten für Kleinkinder: Kuh, Schwein, Pferd und Möhren | Kleine Kreide*.
+**Mixen:** 077 → 075 → 076 → 080, **byggd 16 dec, 22:27** (`../mix/bauernhof-mix-de/`, med youtube.md och miniatyr; att granska). Bygget efter `../mix/jahreszeiten-mix-de/` (bokintrot en gång, Storybook Lullaby, prenumerera-kortet före outrot, kritövergång i skarvarna). Titel (förslag, putsas): *Auf dem Bauernhof 🐄 4 Bilderbuchgeschichten für Kleinkinder: Kuh, Pferd und Möhren | Kleine Kreide*.
 
 ### Manusen (`de/rost.txt`, samma radnamn som `en/rost.txt`)
 

@@ -59,7 +59,7 @@ Omtagningar av enstaka repliker som du tror är fel görs utan att fråga (Sanna
 |---|---|---|
 | Leopard | ska vara le-o-PARD, blir ofta LE-o-pard sist i en replik | 077, replik 03 och 45, omtagna 2026-12-13 |
 | zur Kuh | lät som *so cool* | 077, replik 12, omtagen 2026-12-13 |
-| Malstift | ska vara MAL-stift | 077, replik 33, omtagen 2026-12-13 |
+| Malstift | ska vara MAL-stift. Larmar svagt (−3,7 mot tyska rösternas −2,6) i 076 replik 66 och i alla tagningar av 080 replik 25, troligen mätningen | 077, replik 33, omtagen 2026-12-13; 076/080 kvar 2026-12-16 |
 | Eimer | whisper hör *einmal*, uttalet mäter rätt | 077, replik 42 |
 | Knirsch | *sch* blir *s* i alla Mamas tagningar, inte hos de tyska rösterna | bytt till *Stapf, stapf!* i 064, replik 12 |
 | Stöcke | *ö* blir *ä* i alla Mamas tagningar, inte hos de tyska rösterna | bytt till *Äste* i 064, replik 45 |
