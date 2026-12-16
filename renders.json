@@ -1,10 +1,11 @@
 {
- "at": 1797450016,
+ "at": 1797450020,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
    "vad": "förhandsvisning",
-   "koad": 1797446941
+   "koad": 1797446941,
+   "start": 1797450019
   },
   {
    "text": "produktion/youtube/bilderbok-intro --de",
