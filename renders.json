@@ -1,14 +1,6 @@
 {
- "at": 1797447834,
+ "at": 1797447836,
  "jobb": [
-  {
-   "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
-   "vad": "render",
-   "koad": 1797446618,
-   "start": 1797446618,
-   "slut": 1797446631,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/bilderbok-intro/djur/vink --de",
    "vad": "render",
@@ -119,7 +111,9 @@
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
    "vad": "förhandsvisning",
    "koad": 1797447168,
-   "start": 1797447726
+   "start": 1797447726,
+   "slut": 1797447834,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-intro --en",
