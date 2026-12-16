@@ -1,5 +1,5 @@
 {
- "at": 1797450801,
+ "at": 1797450806,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen --de",
@@ -55,14 +55,6 @@
    "koad": 1797448730,
    "start": 1797449016,
    "slut": 1797449155,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
-   "vad": "förhandsvisning",
-   "koad": 1797448791,
-   "start": 1797448792,
-   "slut": 1797449011,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "render",
    "koad": 1797450799,
-   "start": 1797450799
+   "start": 1797450799,
+   "slut": 1797450806,
+   "kod": 0
   }
  ]
 }
