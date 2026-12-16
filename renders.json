@@ -1,14 +1,6 @@
 {
- "at": 1797433043,
+ "at": 1797433050,
  "jobb": [
-  {
-   "text": "avsnitt/087-flygplanet/scener/himlen",
-   "vad": "render",
-   "koad": 1797424452,
-   "start": 1797424452,
-   "slut": 1797424470,
-   "kod": 0
-  },
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
    "vad": "förhandsvisning",
@@ -131,7 +123,9 @@
    "text": "las.mjs",
    "vad": "render",
    "koad": 1797432772,
-   "start": 1797433043
+   "start": 1797433043,
+   "slut": 1797433050,
+   "kod": 0
   },
   {
    "text": "avsnitt/081-lilla-morot-i-boken/scener/boken --en",
