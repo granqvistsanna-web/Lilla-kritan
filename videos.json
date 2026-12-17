@@ -18476,8 +18476,12 @@
   "file": "avsnitt/092-kritan-overraskar-med-farger/film/avsnitt-092-forhandsvisning.mp4"
  },
  "094": {
-  "name": "Frukten dansar",
-  "status": "pagar"
+  "name": "094 Frukten dansar",
+  "status": "granska",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/094-1218-0037.mp4",
+  "duration": 241.0,
+  "rendered": "2026-12-18 00:37 (förhandsvisning: fruktskål i 3D i stället för korgen)",
+  "file": "avsnitt/094-frukten-dansar/scener/frukten/frukten.mp4"
  },
  "095": {
   "name": "Fruktsallad",
