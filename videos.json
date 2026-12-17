@@ -89,7 +89,7 @@
   "name": "Mors lilla Olle"
  },
  "018": {
-  "status": "pagar",
+  "status": "arkiv",
   "name": "Bada bada"
  },
  "019": {
@@ -141,7 +141,7 @@
   "name": "Lammet klär på sig"
  },
  "025": {
-  "status": "pagar",
+  "status": "arkiv",
   "name": "Katten borstar tänderna"
  },
  "026": {
@@ -201,7 +201,7 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/031.mp4"
  },
  "032": {
-  "status": "pagar",
+  "status": "arkiv",
   "name": "Borsta, borsta (busiga apan)"
  },
  "033": {
