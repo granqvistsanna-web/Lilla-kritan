@@ -1,5 +1,5 @@
 {
- "at": 1797536249,
+ "at": 1797536251,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/gurka",
@@ -131,6 +131,12 @@
    "start": 1797536242,
    "slut": 1797536249,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/100-kulan-rullar-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797536249,
+   "start": 1797536249
   }
  ]
 }
