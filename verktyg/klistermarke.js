@@ -37,6 +37,9 @@ const MARKE_SIFFROR = {   // samma banor som 063 och 065, i en 100 × 140-ruta; 
   5: { drag: ['M80 16 L34 16 L27 64 C46 50 88 56 86 94 C84 134 34 138 16 112'], mitt: 51 },   // räkna-shorten Snögubbens knappar, 2026-12-05 (inte godkänd än)
   6: { drag: ['M74 16 C40 20 18 60 20 96 C22 126 44 134 58 132 C80 130 88 110 86 94 C84 74 66 64 50 66 C34 68 22 82 20 96'], mitt: 53 },   // 076 räkna djuren, 2026-12-09 (inte godkänd än)
   7: { drag: ['M18 18 L84 16 C66 48 52 88 42 128'], mitt: 51 },   // format/rakna.md, prov 2026-12-05 (inte godkänd än)
+  8: { drag: ['M52 68 C24 64 24 16 52 14 C80 16 80 64 52 68 C18 72 18 130 52 130 C86 130 86 72 52 68'], mitt: 52 },   // 095 Fruktsallad, 2026-12-17 (inte godkänd än)
+  9: { drag: ['M80 50 C78 22 62 14 48 14 C26 16 18 34 20 50 C22 70 40 80 56 76 C70 72 80 62 80 50 C80 90 66 120 30 128'], mitt: 50 },   // 095 (inte godkänd än)
+  10: { drag: ['M10 42 L30 24 L30 120', 'M76 24 C54 24 50 56 50 72 C50 92 54 120 76 120 C98 120 102 92 102 72 C102 52 98 24 76 24'], mitt: 56 },   // 095 (inte godkänd än): två siffror, lite bredare
 };
 
 const MARKE_BOKSTAVER = {   // versaler i samma 100 × 140-ruta, raka kritdrag (Gissa teckningen A–E, 2026-11-28)
