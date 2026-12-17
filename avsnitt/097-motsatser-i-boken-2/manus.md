@@ -11,8 +11,8 @@ Idé: researchen 2026-12-17, idé 8. Sanna 2026-12-17 valde variant A, *"två bo
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-17 (*"Ja, godkänt"*), förslagen under Öppet gäller tills annat sägs | den här filen, [`rost.txt`](rost.txt) |
 | 2 · Rekvisita | ✅ godkänt av Sanna 2026-12-17 (inga nya bilder), allt finns (solen, glassen med kontur, lekplatsen, riggarna) | [bildlista.md](bildlista.md) |
 | 3 · Röst | ✅ godkänt av Sanna 2026-12-17: hela manuset i en tagning (Eleven v4, 74 s), delad i 35 filer, whisper hör alla rätt | [`ljud/provlyssna-097-rost.m4a`](ljud/provlyssna-097-rost.m4a), `assets/ljud/roster/motsatser-i-boken-2/`, tagningen i `produktion/ljud-original/roster/motsatser-i-boken-2/` |
-| 4 · Ljud | ⏳ 2026-12-17: inga nya ljud, allt ur ljudbanken; fyra byten (slurp-3, mums-5, smasteg-2, tass-1) eftersom slurp-1 och smasteg-1 är nästan tysta och mums-1 är 8 s, väntar på Sanna | [`ljud/provlyssna-097-ljud.m4a`](ljud/provlyssna-097-ljud.m4a) + `.txt` |
-| 5 · Animatik | inte börjad | – |
+| 4 · Ljud | ✅ godkänd av Sanna 2026-12-17 (*"Approve 097's sound test and continue with the animatic"*): allt ur ljudbanken, fyra byten (`slurp-3`, `mums-5`, `smasteg-2`, och `tass-1` när kycklingen går långsamt), `flakt-1` de första 3 s | [`ljud/provlyssna-097-ljud.m4a`](ljud/provlyssna-097-ljud.m4a) + `.txt` |
+| 5 · Animatik | ⏳ 2026-12-17: 37 stillbilder i three.js-boken (091:s lekplats som den står, rosa pärm), 2:40.5 utan intro och outro, med Malins röst, ljuden och lekplatsljudet. Elefanten 0,36, kycklingen 0,12 (3 gånger, förslag; 096 har 2 gånger). Solen saknas tills kritan ritar den. De sitter i rutschkanans skugga bredvid den, inte under. Väntar på Sanna | [`storyboard/storyboard.md`](storyboard/storyboard.md), [kontaktark](storyboard/kontaktark.jpg), `storyboard/animatik.mp4`, feedbacksidan #097 |
 | 6 · Scenen | inte börjad | – |
 
 ## Kort
