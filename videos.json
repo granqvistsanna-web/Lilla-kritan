@@ -13614,9 +13614,11 @@
   "duration": 32.9,
   "rendered": "2026-12-09 23:18 (ny short ur avsnittet (vinterböckerna))",
   "file": "avsnitt/064-vintern-i-boken/shorts/02-rulla-rulla-snoboll.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Vintern i boken: Rulla, rulla … snöboll!",
-  "approved": 1797315315718
+  "approved": 1797315315718,
+  "publish": "2026-12-26 17:00",
+  "youtube": "https://youtube.com/shorts/yPwVyRWNYGQ"
  },
  "JP-short-064-4": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-064-4-1209-2318.mp4",
