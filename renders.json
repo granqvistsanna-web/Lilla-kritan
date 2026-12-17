@@ -1,5 +1,5 @@
 {
- "at": 1797530184,
+ "at": 1797530192,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/boken",
@@ -131,6 +131,11 @@
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
    "vad": "render",
    "koad": 1797530153
+  },
+  {
+   "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797530192
   }
  ]
 }
