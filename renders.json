@@ -1,5 +1,5 @@
 {
- "at": 1797524747,
+ "at": 1797524779,
  "jobb": [
   {
    "text": "produktion/three-rum/popupbok/kedja-prov",
@@ -31,14 +31,6 @@
    "koad": 1797524187,
    "start": 1797524187,
    "slut": 1797524274,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-liggande/outro",
-   "vad": "render",
-   "koad": 1797524213,
-   "start": 1797524213,
-   "slut": 1797524228,
    "kod": 0
   },
   {
@@ -97,7 +89,8 @@
   {
    "text": "avsnitt/094-frukten-dansar/scener/stills.sh",
    "vad": "render",
-   "koad": 1797524493
+   "koad": 1797524493,
+   "start": 1797524779
   },
   {
    "text": "produktion/youtube/shorts/gissa/fordon/tag",
@@ -140,7 +133,9 @@
    "text": "produktion/youtube/shorts/gissa/fordon/flygplan",
    "vad": "render",
    "koad": 1797524715,
-   "start": 1797524715
+   "start": 1797524715,
+   "slut": 1797524779,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/fordon/flygplan --en",
