@@ -1,5 +1,5 @@
 {
- "at": 1797550594,
+ "at": 1797550856,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -39,14 +39,6 @@
    "koad": 1797547463,
    "start": 1797547568,
    "slut": 1797547628,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
-   "vad": "render",
-   "koad": 1797547483,
-   "start": 1797547514,
-   "slut": 1797547566,
    "kod": 0
   },
   {
@@ -171,7 +163,9 @@
    "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet",
    "vad": "förhandsvisning",
    "koad": 1797550548,
-   "start": 1797550593
+   "start": 1797550593,
+   "slut": 1797550856,
+   "kod": 0
   }
  ]
 }
