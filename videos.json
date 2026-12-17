@@ -18546,5 +18546,13 @@
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/02-kon-vill-ata-forst.mp4",
   "status": "granska",
   "name": "Leoparden mjölkar kon i boken: Kon vill äta först"
+ },
+ "JP-short-078-2": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-078-2-1217-2350.mp4",
+  "duration": 33.8,
+  "rendered": "2026-12-17 23:50",
+  "file": "avsnitt/078-raven-och-paraplyet-i-boken/shorts/02-ett-lov-som-gar.mp4",
+  "status": "granska",
+  "name": "Räven och paraplyet i boken: Ett löv som går!"
  }
 }
