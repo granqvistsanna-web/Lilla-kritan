@@ -1,14 +1,6 @@
 {
- "at": 1797525180,
+ "at": 1797525209,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/fordon/flygplan --en",
-   "vad": "render",
-   "koad": 1797524745,
-   "start": 1797524745,
-   "slut": 1797524814,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/fordon/cykel",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/skogen/uggla --en",
    "vad": "render",
    "koad": 1797525146,
-   "start": 1797525147
+   "start": 1797525147,
+   "slut": 1797525209,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/traktor",
