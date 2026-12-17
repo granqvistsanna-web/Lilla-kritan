@@ -1,5 +1,5 @@
 {
- "at": 1797525179,
+ "at": 1797525180,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/fordon/flygplan --en",
@@ -126,6 +126,12 @@
    "vad": "render",
    "koad": 1797525146,
    "start": 1797525147
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/bondgarden/traktor",
+   "vad": "render",
+   "koad": 1797525178,
+   "start": 1797525178
   }
  ]
 }
