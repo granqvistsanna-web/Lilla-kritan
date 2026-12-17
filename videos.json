@@ -18514,5 +18514,13 @@
  "010": {
   "name": "Vita ballongen",
   "status": "plan"
+ },
+ "JP-short-075-1": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/JP-short-075-1-1217-2348.mp4",
+  "duration": 23.5,
+  "rendered": "2026-12-17 23:49",
+  "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/01-en-rod-lada.mp4",
+  "status": "granska",
+  "name": "Leoparden matar djuren i boken: Men var är ladan?"
  }
 }
