@@ -1,0 +1,8 @@
+# Hinken till 100 Kulan rullar (Sanna 2026-12-17: "generate new bucket in 3d too"). Z upp, m, framsidan mot -Y.
+# Låg hink (0,1 m) så att bollen (r 0,046 med kant) syns ovanför kanten. Handtaget ligger bakåt, så att bollen kan falla rakt ner i hinken.
+hink = revolve([(0, 0), (0.058, 0), (0.062, 0.004), (0.075, 0.1)], segs=48) | shell(0.006, open_top=true)
+  | mat("hink", color=(0.94, 0.55, 0.69), roughness=0.8)
+kant = torus(0.0745, 0.0065) | move(0, 0, 0.1)
+  | mat("kant", color=(0.98, 0.72, 0.80), roughness=0.8)
+handtag = arc_tube(center=(0, 0, 0), rx=0.078, rz=0.07, start=0, end=180, r=0.0042) | rot(-72, 0, 0) | move(0, 0, 0.095)
+  | mat("handtag", color=(0.86, 0.43, 0.58), roughness=0.8)

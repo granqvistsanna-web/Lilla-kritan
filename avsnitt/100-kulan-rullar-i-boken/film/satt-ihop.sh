@@ -1,7 +1,7 @@
 #!/bin/bash
 # Sätter ihop avsnitt 100 (efter renderingen, render-delat.mjs eller molnrender.sh): scenen i boken med dess effekter (Malins repliker,
 # rörelsens ljud och mattan i scener/boken/boken-effekter.wav), kritövergången på rad 24 (skillen kritovergang, a klotter i pärmens röda
-# färg: bilden helt täckt när scenen nollställs i NOLL = rad 24 + 0,4 s, som boken.js) och sist prenumerera-kortet. Ingen logotyp före (boken är introt).
+# färg: bilden helt täckt när scenen nollställs i NOLL = rad 24 + 0,4 s, som boken.js) och sist prenumerera-kortet. Ingen logotyp före (titeln i himlen är introt, ingen bok sedan 2026-12-17).
 # Bokens musik E i introt och slutet (musik.sh). Mixen som 093: effekterna +6 dB, −14 LUFS / −1,5 dBTP, AAC 192k → film/avsnitt-100.mp4.
 set -e
 cd "$(dirname "$0")/.."
@@ -10,7 +10,7 @@ R=../..; PREN=$R/produktion/youtube/prenumerera; KV=$R/verktyg/kritovergang; E=$
 [ -f $KV/bilder/$OV.mov ] || node $KV/render.mjs $OV
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
 T=film/.tmp; mkdir -p $T
-NOLL=$(node -e "import('./storyboard/rader.mjs').then(m=>{let t=0;for(const r of m.RADER){if(r.id==='24'){console.log((t+0.4).toFixed(3));break}t+=r.d}})")
+NOLL=$(node -e "import('./scener/boken/rader.mjs').then(m=>{let t=0;for(const r of m.RADER){if(r.id==='24'){console.log((t+0.4).toFixed(3));break}t+=r.d}})")
 O0=$(awk "BEGIN{printf \"%.3f\", $NOLL-0.9}"); OMS=$(awk "BEGIN{printf \"%d\", $O0*1000}")
 V="-c:v libx264 -pix_fmt yuv420p -r 30 -an"
 ffmpeg -loglevel error -y -i scener/boken/boken.mp4 -i $KV/bilder/$OV.mov -filter_complex \

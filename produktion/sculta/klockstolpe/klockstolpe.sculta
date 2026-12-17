@@ -1,0 +1,22 @@
+# Klockstolpen till 100 Kulan rullar (avslutet, 2026-12-17): hinken står på den röda knappen, bollen landar i hinken,
+# hinken trycker ner knappen och den stora klockan i armen svänger och ringer. Z upp, m, origo = knappens mitt på marken.
+# Rörliga delar: knapp (ner 0,012), klocka och kolv (svänger runt (0.28, 0, 0.48), se rigg.json).
+platta = box(0.31, 0.15, 0.024) | move(0.055, 0, 0.012) | bevel(all, 0.006, 2)
+  | mat("trablatt", color=(0.25, 0.56, 0.82), roughness=0.85)
+hus = cyl(0.08, 0.028, segs=48) | move(0, 0, 0.036) | bevel(top_rim, 0.006, 2)
+  | mat("hus", color=(0.97, 0.94, 0.88), roughness=0.85)
+knapp = cyl(0.068, 0.024, segs=48) | move(0, 0, 0.056) | bevel(top_rim, 0.01, 3)
+  | mat("knapp", color=(0.91, 0.24, 0.20), roughness=0.7)
+stolpe = cyl(0.015, 0.5, segs=24) | move(0.11, 0, 0.27)
+  | mat("trablatt", color=(0.25, 0.56, 0.82), roughness=0.85)
+arm = box(0.2, 0.026, 0.026) | move(0.195, 0, 0.5) | bevel(all, 0.005, 2)
+  | mat("trablatt", color=(0.25, 0.56, 0.82), roughness=0.85)
+krok = cyl(0.006, 0.03, segs=12) | move(0.28, 0, 0.465)
+  | mat("krok", color=(0.55, 0.42, 0.30), roughness=0.8)
+klocka = revolve([(0.016, 0.0), (0.042, 0.012), (0.056, 0.04), (0.061, 0.08), (0.072, 0.14), (0.094, 0.182), (0.104, 0.194), (0.101, 0.2)], segs=56)
+  | shell(0.008, open_top=true) | rot(180, 0, 0) | move(0.28, 0, 0.48)
+  | mat("klocka", color=(0.98, 0.76, 0.22), roughness=0.55, metallic=0.2)
+ogla = torus(0.016, 0.005) | rot(90, 0, 0) | move(0.28, 0, 0.482)
+  | mat("klocka", color=(0.98, 0.76, 0.22), roughness=0.55, metallic=0.2)
+kolv = sphere(0.022) | move(0.28, 0, 0.27) | add(cyl(0.005, 0.2, segs=12), at=(0.28, 0, 0.37))
+  | mat("kolv", color=(0.55, 0.42, 0.30), roughness=0.8)

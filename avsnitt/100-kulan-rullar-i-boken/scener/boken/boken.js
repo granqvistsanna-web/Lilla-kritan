@@ -1,4 +1,7 @@
-// 100 Kulan rullar i boken, grind 6: hela scenen. Motorn i produktion/three-rum/popupbok/uppslag.js, uppslaget och sakerna som
+// 100 Kulan rullar i boken, grind 6: hela scenen, sedan 2026-12-17 kväll utan bok (Sanna: "not have a book here, just like a scene like kritans musik"):
+// världen i landet.js, titeln i himlen och kameran ner (rad 01), kritringen runt kulan sist (rad 34). Avslutet: hinken (Sculta) står på
+// klockstolpens röda knapp (Sculta), bollen landar i hinken, knappen trycks ner och den stora klockan svänger och ringer (Sanna: "maybe ball
+// press a button which trigger clock"). Raderna i rader.mjs (storyboardens med de ändringarna). Motorn i produktion/three-rum/popupbok/uppslag.js, uppslaget och sakerna som
 // storyboardens scen.js (grind 5) och rörelsen som det godkända provet kedja-prov/kedja.js: allt handtajmat, ingen fysikmotor, seek(t) ger
 // samma bild var filmen än börjar, och kontakten räknas varje bildruta (brickornas hörn mot nästa bricka och plankan, kulans mitt RK
 // ovanför banan i bana.mjs), så att inget går genom något. Scenens t = 0 är rad 01. Raderna i ../../storyboard/rader.mjs.
@@ -6,21 +9,21 @@
 // som läggs på i film/satt-ihop.sh: bilden är helt täckt i NOLL (= rad 24 + 0,4 s), och där står allt på sin plats igen.
 //   node avsnitt/100-kulan-rullar-i-boken/scener/render.mjs avsnitt/100-kulan-rullar-i-boken/scener/boken 30 56 70
 import * as THREE from 'three';
-import { duk, tex, ton, trim, skrivbord, skapaBok, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
-import { $, k01, lerp, mjuk, bump, v3, rader, scenen, bild, lad, ruta, bredare, mark, kortmotor, PARM, vik, SLUTET, fallning, kritan,
-  skugga, ljuset, djupskarpa, kamera, starta, mat, kontur, fotbredd } from '/produktion/three-rum/popupbok/uppslag.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { duk, tex, ton, trim, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
+import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, bild, ruta, kortmotor, kritan,
+  skugga, ljuset, DAGSLJUS, djupskarpa, kamera, starta, mat, kontur } from '/produktion/three-rum/popupbok/uppslag.js';
+import { titeln } from '/avsnitt/081-lilla-morot-i-boken/storyboard/flykt.js';
+import { landet } from './landet.js';
 import { RK, RX0, RX1, RXE, RH, RY1, rutschY, XB, BROB, dack, rullning } from './bana.mjs';
 
-const RM = await import('../../storyboard/rader.mjs'), NIV = await (await fetch(new URL('./nivaer.json', import.meta.url))).json();
+const RM = await import('./rader.mjs'), NIV = await (await fetch(new URL('./nivaer.json', import.meta.url))).json();
 const RD = rader(RM), { RAD, S, DURATION, ROSTMAPP } = RD, L_ = RM.L, { MATTA, TAL, FARG } = RM;
 const PI = Math.PI, SC = scenen(), { scen, cam } = SC;
-const P = '/produktion/three-rum/popupbok/bilder/', R_ = '/assets/rekvisita/';
-const BOK = 1.3, BR = 2.26 * BOK, DJ = 1.5 * BOK, Y0 = SIDA, ZC = 0.15;
+const R_ = '/assets/rekvisita/';
+const Y0 = SIDA, ZC = 0.15;
 const NOLL = S('24') + 0.4;   // kritövergångens mitt (helt täckt): allt nollställs här. Samma 0,4 i film/satt-ihop.sh
 
-const [HIMMEL, KB, KF, MOLN1, MOLN2, SOL, TRAD1, TRAD2, HINK, KLOCKA] = await Promise.all([
-  ...['himmel', 'kulle-bak', 'kulle-fram', 'moln-stor', 'moln-mellan', 'sol-bok', 'trad-var-1', 'trad-var-2'].map(n => P + n + '.png'),
-  ...['hink-gul/cut/hink-gul', 'ringklocka/cut/ringklocka'].map(n => R_ + n + '.png')].map(lad));
 const BROIMG = await bild(R_ + 'bro-tra/cut/bro-tra.png'), BRO = tex(trim(BROIMG));
 function kritTex(farg) { const c = duk(256, 256), x = c.getContext('2d'); x.fillStyle = farg; x.fillRect(0, 0, 256, 256); x.lineCap = 'round';
   for (let i = 0; i < 900; i++) { const u = (i * 97.3) % 256, v = (i * 61.7 + (i % 7) * 13) % 256, l = 6 + (i % 5) * 4;
@@ -28,35 +31,28 @@ function kritTex(farg) { const c = duk(256, 256), x = c.getContext('2d'); x.fill
   const t = tex(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3); return t; }
 const kritMat = farg => new THREE.MeshLambertMaterial({ map: kritTex(farg) });
 
-// ---- boken (röd pärm, kulan i siluett) och uppslaget ----
-const SILUETT = (() => { const c = duk(512, 512), x = c.getContext('2d'); x.fillStyle = '#000'; x.beginPath(); x.arc(256, 256, 200, 0, 7); x.fill();
-  x.globalCompositeOperation = 'destination-out'; x.lineWidth = 46; x.beginPath(); x.arc(256, 256, 120, -1.2, 1.2); x.stroke(); return c; })();
-skrivbord(scen, [['#E2563F', 2.15, 0.75, 0.5], ['#F2C23A', 2.35, 0.98, 0.35], ['#3F8FD2', -2.25, 1.15, -0.25]]);
-const { insida, satt } = await skapaBok(scen, { farg: '#E8483B', figur: SILUETT, oppna: PARM, storlek: BOK });
-const { kort, platt, pa } = kortmotor(scen, insida, { kskugga: ['28,52,18', 0.42, 0.16], paSkuggsida: true, mjuk: true });
-pa(bredare(HIMMEL, 1.5), 2.03, 0, 0.07 + 2.03 / 2, 0.004, 2.3 * BOK);
-pa(SOL, 0.5, 0.6, 1.05);
-pa(MOLN1, 0.22, -0.7, 0.92, 0.016); pa(MOLN2, 0.16, 0.05, 1.12, 0.022);
-platt(tex(mark('#6CC04A', '#8ED46A', '#56A83A')), BR, 0, 0, DJ);
-const KORT = [kort(bredare(KB, 5.2 * BOK), 2.15 / 5.2, 0, -0.6), kort(bredare(KF, 6.2 * BOK), 1.95 / 6.2, 0.05, -0.47), kort(TRAD1, 0.62, -1.1, -0.32), kort(TRAD2, 0.56, 1.08, -0.3)];
+// ---- världen utan bok (landet.js, samma som kedjeprovet) och titeln i himlen ----
+const { kort } = kortmotor(scen, null, { kskugga: ['28,52,18', 0.42, 0.16], mjuk: true });
+await landet(scen, kort);
+const TX = -0.12, TY = Y0 + 2.25, TZ = -3.0;
+const TITEL = await titeln(scen, 'Kulan rullar', 0.44, '#E5302A', 3); TITEL.G.position.set(TX, TY, TZ);
 
 // ---- bäcken i dammens stil (062), vattnet flyter sakta ----
-const BB = 0.2;
+const BB = 0.2, DJB = 5.95, ZB = 0.525;   // bäcken från bakom de främre kullarna till framför kameran
 const VATTEN = (() => { const c = duk(256, 1024), x = c.getContext('2d'); x.fillStyle = '#66A9DC'; x.fillRect(0, 0, 256, 1024);
   for (let i = 0; i < 9000; i++) { const u = (i * 37.17) % 256, v = (i * 91.31) % 1024; x.fillStyle = i % 3 ? 'rgba(90,160,215,0.5)' : 'rgba(120,185,232,0.55)'; x.fillRect(u, v, 2, 2); }
   x.strokeStyle = 'rgba(255,255,255,0.55)'; x.lineCap = 'round';
   for (const [u, v, l, b] of [[70, 90, 220, 0.25], [170, 330, 180, -0.2], [90, 560, 240, 0.3], [180, 800, 170, -0.25]]) {
     for (let j = 0; j < 40; j++) { x.lineWidth = 2 + (j % 3); x.globalAlpha = 0.25; const o = (j % 8) - 4, w = (j * 7) % 14 - 7;
       x.beginPath(); x.moveTo(u + o, v + w); x.quadraticCurveTo(u + o + b * l, v + l / 2 + w, u + o, v + l + w); x.stroke(); } }
-  x.globalAlpha = 1; const t = tex(c); t.wrapT = THREE.RepeatWrapping;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(BB, DJ * 0.96), mat(t)); m.rotation.x = -PI / 2; m.position.set(XB, Y0 + 0.0012, 0); m.receiveShadow = true; scen.add(m);
+  x.globalAlpha = 1; const t = tex(c); t.wrapT = THREE.RepeatWrapping; t.repeat.y = DJB / 1.87;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(BB, DJB), mat(t)); m.rotation.x = -PI / 2; m.position.set(XB, Y0 + 0.0012, ZB); m.receiveShadow = true; scen.add(m);
   const KANT = 0.022, KH = 0.007, topp = new THREE.MeshLambertMaterial({ color: '#FBF7EE' }), sida = new THREE.MeshLambertMaterial({ color: '#CFC4AA' });
-  for (const sx of [-1, 1]) { const k = skugga(new THREE.Mesh(new THREE.BoxGeometry(KANT, KH, DJ * 0.96), [sida, sida, topp, sida, sida, sida]));
-    k.position.set(XB + sx * (BB / 2 + KANT / 2 - 0.004), Y0 + KH / 2, 0); scen.add(k); }
+  for (const sx of [-1, 1]) { const k = skugga(new THREE.Mesh(new THREE.BoxGeometry(KANT, KH, DJB), [sida, sida, topp, sida, sida, sida]));
+    k.position.set(XB + sx * (BB / 2 + KANT / 2 - 0.004), Y0 + KH / 2, ZB); scen.add(k); }
   return t; })();
 
-// ---- 3D-sakerna fälls upp som korten: en grupp med origo i foten, vik() vrider den runt fotlinjen ----
-const fallbar = (m, x, z) => ({ m, x, y: m.position.y, z, hog: 0, d3: true });
+// ---- 3D-sakerna ----
 // rutschkanan (gul, en färg, ingen vit kant): stege, plattform, en ränna som böjer ner till en kort fot. Kulan rullar i rännan (z = KZ)
 const RBR = 0.1, RZ = ZC + 0.02, KZ = RZ;
 const RUTSCH = (() => { const GUL = kritMat('#F6C531'), MORK = kritMat(ton('#F6C531', -0.12)), g = new THREE.Group(); g.name = 'rutschkanan';
@@ -72,20 +68,26 @@ const RUTSCH = (() => { const GUL = kritMat('#F6C531'), MORK = kritMat(ton('#F6C
   for (const sz of [-1, 1]) { sken([SB[0], 0, sz * 0.055], [ST[0], RH + 0.07, sz * 0.055], 0.007, MORK); sken([RXE - 0.25, 0, sz * 0.055], [RXE - 0.25, rutschY(RXE - 0.25), sz * 0.055], 0.006, MORK); }
   for (let i = 1; i <= 5; i++) { const f = i / 6, x = SB[0] + (ST[0] - SB[0]) * f, y = RH * f; sken([x, y, -0.055], [x, y, 0.055], 0.0055, MORK); }
   const plat = skugga(new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.012, RBR + 0.012), GUL)); plat.position.set(-1.34, RH - 0.006, 0); g.add(plat);
-  g.position.set(0, Y0, RZ); scen.add(g); return fallbar(g, -1.2, RZ); })();
-// bron: kortet 0,045 bakom kulans väg (kulan går aldrig in i kortet); däcket i bana.mjs. Fälls inte upp: kritan ritar den
+  g.position.set(0, Y0, RZ); scen.add(g); return g; })();
+// bron: kortet 0,045 bakom kulans väg (kulan går aldrig in i kortet); däcket i bana.mjs. Kritan ritar den
 const BH = BROB * 751 / 1672, BROZ = KZ - RK - 0.007;
 const BROK = kort(BRO, BH, XB, BROZ); BROK.m.name = 'bron';
-// hinken (kanten på rad 590 av 1814) och klockan, till höger om gungbrädan. De vickar runt fotens hörn (aldrig ner i sidan)
-const HH = 0.16, HX = 0.88, HZ = ZC + 0.24, KH = 0.15, KX = 1.01;
-const HINKK = kort(HINK, HH, HX, HZ + 0.04), KLOCKK = kort(KLOCKA, KH, KX, HZ); HINKK.m.name = 'hinken'; KLOCKK.m.name = 'klockan';
-for (const k of [HINKK, KLOCKK]) { const [f0, f1] = fotbredd(k.m.material.map.image); k.fot = [k.x + (f0 - 0.5) * k.w, k.x + (f1 - 0.5) * k.w]; }
-KORT.push(HINKK, KLOCKK);
-function vrid(k, a) {   // a < 0 lutar åt höger runt högra fotens hörn, a > 0 åt vänster runt vänstra
-  if (!a) { k.m.rotation.z = 0; k.m.position.x = k.x; return; }
-  const px = a < 0 ? k.fot[1] : k.fot[0], dx = k.x - px; k.m.rotation.z = a; k.m.position.x = px + dx * Math.cos(a); k.m.position.y += dx * Math.sin(a);
-}
-const iHink = (k, a, [x, y]) => { if (!a) return [x, y]; const px = a < 0 ? k.fot[1] : k.fot[0], dx = x - px, dy = y; return [px + dx * Math.cos(a) - dy * Math.sin(a), dx * Math.sin(a) + dy * Math.cos(a)]; };
+// hinken och klockstolpen (Sculta, produktion/sculta/hink och klockstolpe): origo i knappens mitt på marken, knappen till höger om gungbrädan.
+// Delarna bakas (GLB-dedup, skillen sculta) och får kritfärg. Klockan och kolven svänger runt kroken (rigg.json: (0.28, 0.48, 0) i three.js).
+const HX = 0.88, ZK = ZC + 0.1, KNTOPP = 0.068, HBOTTEN = 0.006, TRYCK = 0.012, HANG = v3(0.28, 0.48, 0);
+const FARGE = { platta: '#3F8FD2', stolpe: '#3F8FD2', arm: '#3F8FD2', hus: '#F7EFE0', knapp: '#E8483B', krok: '#8C6B4C', kolv: '#7A5A3E', klocka: '#F5B82E', ogla: '#F5B82E',
+  hink: '#F08BB0', kant: '#F7B5CA', handtag: '#D96A93' };
+async function glb(url) { const rot = (await new GLTFLoader().loadAsync(url)).scene, ut = {}; rot.updateMatrixWorld(true);
+  rot.traverse(o => { if (o.isMesh) ut[o.name] = o.geometry.clone().applyMatrix4(o.matrixWorld); }); return ut; }
+const delMesh = (g, n) => { g.computeVertexNormals(); return skugga(new THREE.Mesh(g, g.attributes.uv ? kritMat(FARGE[n]) : new THREE.MeshLambertMaterial({ color: FARGE[n] }))); };
+const [HG, KG] = await Promise.all(['hink/hink', 'klockstolpe/klockstolpe'].map(n => glb(`/produktion/sculta/${n}.glb`)));
+const STOLPE = new THREE.Group(); STOLPE.name = 'klockstolpen'; STOLPE.position.set(HX, Y0, ZK); scen.add(STOLPE);
+const KNAPP = delMesh(KG.knapp, 'knapp'); KNAPP.name = 'knappen';
+const KLOCKA = new THREE.Group(), KOLV = new THREE.Group(); KLOCKA.name = 'klockan'; KOLV.name = 'kolven'; KLOCKA.position.copy(HANG); KOLV.position.copy(HANG);
+for (const [n, g] of Object.entries(KG)) { if (n === 'knapp') continue; const m = delMesh(g, n);
+  if (n === 'klocka' || n === 'ogla' || n === 'kolv') { m.geometry.translate(-HANG.x, -HANG.y, -HANG.z); (n === 'kolv' ? KOLV : KLOCKA).add(m); } else STOLPE.add(m); }
+STOLPE.add(KNAPP, KLOCKA, KOLV);
+const HINK = new THREE.Group(); HINK.name = 'hinken'; for (const [n, g] of Object.entries(HG)) HINK.add(delMesh(g, n)); scen.add(HINK);
 
 // ---- kulan och bollen (provet) ----
 function kulTex(farg, rand) { const c = duk(256, 128), x = c.getContext('2d'); x.fillStyle = farg; x.fillRect(0, 0, 256, 128);
@@ -102,7 +104,7 @@ function bricktex(farg) { const c = duk(160, 320), x = c.getContext('2d'); x.fil
 const BRICKOR = FARGER.map((f, i) => { const g = new THREE.BoxGeometry(TH, H, W); g.translate(-TH / 2, H / 2, 0);
   const yta = new THREE.MeshLambertMaterial({ map: bricktex(f) }), kant = new THREE.MeshLambertMaterial({ color: ton(f, -0.05) });
   const m = skugga(new THREE.Mesh(g, [yta, yta, kant, kant, kant, kant])); m.name = `bricka ${i + 1}`; const e = -0.55 + SH + i * AVST + TH / 2; m.position.set(e, Y0, ZC); scen.add(m);
-  return { m, e, k: fallbar(m, e, ZC) }; });
+  return { m, e }; });
 const L = 0.2, k = 2 * L / 938, HT = (681 - 505) * k, A = Math.asin(HT / L), PX = 0.3316 + SH;
 const PLG = new THREE.Group(), PL = new THREE.Group(); PLG.name = 'gungbrädan'; {
   const ROD = kritMat('#E0503F'), MORK = kritMat(ton('#E0503F', -0.12)), D = 0.065;
@@ -115,7 +117,6 @@ const PLG = new THREE.Group(), PL = new THREE.Group(); PLG.name = 'gungbrädan';
   fot.position.set(PX, HT, -0.02); PLG.add(fot);
   const nav = skugga(new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.05, 16), MORK)); nav.rotation.x = PI / 2; nav.position.set(PX, HT + 0.01, 0); PLG.add(nav);
   PLG.position.set(0, Y0, ZC); scen.add(PLG); }
-const GUNG = fallbar(PLG, PX, ZC);
 const iPlanka = (t, [u, v]) => [PX + u * k * Math.cos(t) + v * k * Math.sin(t), HT - u * k * Math.sin(t) + v * k * Math.cos(t)];
 const VTOPP = 505 - 433;
 // geometrin ur provet: punkten q i brickans eget läge (vridpunkt e, vinkel th)
@@ -178,24 +179,32 @@ function brickvinklar(t) {
   return th;
 }
 
-// bollen: ligger mot högra handtaget, flyger när plankan slagit ner, landar i hinken bakom dess framkant (z bakom hinkens kort)
-const HZB = HZ + 0.04 - RKB - 0.006, BVILA = [HX - 0.005, (1814 - 590) * HH / 1812 - 0.014];   // i hinken: mitten strax under kanten
-const TF = [1.25, 1.8], TOPPH = [0.4, 0.36];
-const FLYG = [0, 1].map(i => { const B0 = bollPaPlanka(-A), a = TF[i] ** 2 / 2, b = Math.sqrt(2 * (TOPPH[i] - B0[1])) * TF[i], c = B0[1] - BVILA[1];
+// bollen: ligger mot högra handtaget, flyger när plankan slagit ner och landar på hinkens botten. Den går i sidled och djupled med en mjuk
+// inbromsning (kubisk), så att den faller rakt ner genom öppningen och aldrig genom kanten (kontrolleras nedan)
+const BVILA = KNTOPP + HBOTTEN + RKB, HKANT = KNTOPP + 0.1, HINRE = 0.069;   // bollens mitt på botten, hinkens kant, innerradien vid kanten
+const TF = [1.7, 2.1], TOPPH = [0.42, 0.38], ut3 = u => 1 - (1 - u) ** 3;
+const FLYG = [0, 1].map(i => { const B0 = bollPaPlanka(-A), a = TF[i] ** 2 / 2, b = Math.sqrt(2 * (TOPPH[i] - B0[1])) * TF[i], c = B0[1] - BVILA;
   const s = (b + Math.sqrt(b * b + 4 * a * c)) / (2 * a), g = s * s; return { B0, g, vy: Math.sqrt(2 * g * (TOPPH[i] - B0[1])), T0: NERE[i], T1: NERE[i] + TF[i] }; });
 const LAND = FLYG.map(f => f.T1);
+for (const [i, f] of FLYG.entries()) for (let u = 0; u <= 1; u += 0.002) {   // genom öppningen: under kanten + radien ska bollen vara inom innerradien − radien
+  const tau = u * TF[i], y = f.B0[1] + f.vy * tau - f.g * tau * tau / 2, dx = Math.hypot((1 - ut3(u)) * (HX - f.B0[0]), (1 - ut3(u)) * (ZK - ZC));
+  if (y < HKANT + RKB && dx > HINRE - RKB && dx < 0.082 + RKB) throw new Error(`bollen ${i} går genom hinkens kant vid u=${u.toFixed(3)}`); }
+// knappen: trycks ner när bollen landar, uppe igen i kritövergången
+const tryck = t => TRYCK * (t < NOLL ? mjuk((t - LAND[0] - 0.03) / 0.12) : mjuk((t - LAND[1] - 0.03) / 0.12));
 // [x, y över sidan, z, ihoptryck, i hinken]
 function bollen(t) {
   const i = t < NOLL ? 0 : 1, f = FLYG[i];
   if (t < f.T0) return [...bollPaPlanka(tilt(t)), ZC, 0, false];
-  if (t < f.T1) { const u = t - f.T0; return [lerp(f.B0[0], BVILA[0], u / TF[i]), f.B0[1] + f.vy * u - f.g * u * u / 2, lerp(ZC, HZB, mjuk(u / TF[i] / 0.6)), 0, false]; }
-  return [...BVILA, HZB, bump(f.T1 - 0.02, f.T1 + 0.1, t, 0.05), true];
+  if (t < f.T1) { const u = (t - f.T0) / TF[i], tau = t - f.T0; return [lerp(f.B0[0], HX, ut3(u)), f.B0[1] + f.vy * tau - f.g * tau * tau / 2, lerp(ZC, ZK, ut3(u)), 0, false]; }
+  return [HX, BVILA - tryck(t), ZK, bump(f.T1 - 0.02, f.T1 + 0.1, t, 0.05), true];
 }
-// hinken vickar till och stöter i klockan; klockan skakar och ringer
-const HINKSTOT = [S('22'), S('29') - 0.2], RING = [[S('22') + 0.2, 1.5], [S('23'), 1.5], [S('29'), 0.8]];
-const hinkVinkel = t => -0.105 * HINKSTOT.reduce((a, s) => a + mjuk((t - s) / 0.22) * (1 - mjuk((t - s - 0.32) / 0.6)), 0)
-  - LAND.reduce((a, l) => a + 0.025 * Math.sin(PI * k01((t - l) / 0.35)), 0);
-const klockVinkel = t => RING.reduce((a, [r, d]) => a + 0.07 * Math.sin(2 * PI * 8 * (t - r)) * mjuk((t - r) / 0.1) * mjuk((r + d - t) / 0.3) * (t > r && t < r + d), 0);
+// klockan: varje ringning är en knuff som klingar av; den svänger 1,1 gånger/s och högst ±0,17 (klar av stolpen). Kolven följer 0,1 s efter
+// och slår i klockans kant i varje vändläge, där ett ding läggs (ljudet)
+const RING = [[LAND[0] + 0.1, 1, 3.6], [S('22') + 0.15, 0.8, 2.6], [LAND[1] + 0.1, 0.75, 3.2]], HZS = 1.1, AMP = 0.17;
+const klockVinkel = t => Math.max(-AMP, Math.min(AMP, RING.reduce((a, [r, k, d]) => t < r ? a : a + AMP * k * Math.sin(2 * PI * HZS * (t - r)) * mjuk((t - r) / 0.15) * Math.exp(-(t - r) / (d * 0.45)) * (1 - mjuk((t - r - d) / 0.6)), 0)));
+const DING = RING.flatMap(([r, k, d]) => Array.from({ length: Math.floor(d * HZS * 2) }, (_, n) => { const t = r + (0.25 + n / 2) / HZS + 0.1; return [t, k * Math.exp(-(t - r) / (d * 0.45))]; })).filter(([, v]) => v > 0.12);
+// hinken gungar till när bollen landar (runt botten)
+const hinkVinkel = t => LAND.reduce((a, l) => a + 0.03 * Math.sin(PI * k01((t - l) / 0.35)), 0);
 
 // ---- kritan ritar kulan och bron (kritan-ritar.js), och puttar kulan två gånger ----
 const KR = kritan(cam), { skarm } = KR, KS = KRITAN.SKALA_SCEN * 1.25;
@@ -238,31 +247,27 @@ const GLIMT = [['kula', S('04') + 0.1, false], ['bro', S('11') + 0.1, false], ..
 const SKEN = Object.fromEntries([...new Set(GLIMT.map(g => g[0]))].map(n => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOD, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
   const r = n === 'bro' || n === 'rutsch' ? 0.42 : n[0] === 'b' && n !== 'boll' ? 0.2 : 0.16; s.scale.set(r, r, 1); scen.add(s); return [n, s]; }));
 
-// ---- boken: korten fälls upp när pärmen slås upp och ner när den stängs ----
-const OPPNA = S('02'), STANG = S('34'), FALL = fallning(satt, OPPNA, STANG, { ner: SLUTET.ner, parm: SLUTET.parm, slag: true });
-const UPP = [...KORT, RUTSCH, ...BRICKOR.map(b => b.k), GUNG];
-FALL.upp(UPP); FALL.ner([...UPP, BROK]);
-ljuset(scen);
+ljuset(scen, DAGSLJUS);
 const DOF = djupskarpa(SC);
 
 async function bildruta(t) {
-  FALL.parm(t);
-  for (const k of UPP) { const e = FALL.e(k, t); vik(k, e); k.m.visible = e > 0.02; if (k.flik) k.flik.visible = e > 0.6; }
-  { const e = FALL.e(BROK, t, t >= BROFYLL[1] ? 1 : 0); vik(BROK, e); BROK.m.visible = e > 0.02; BROK.flik.visible = e > 0.6; }
+  TITEL.G.visible = t < S('02') + 2.6;
+  if (TITEL.G.visible) for (const { o, i } of TITEL.lista) { const e = reser((t - 0.3 - i * 0.07) / 0.4); o.visible = e > 0.01; o.scale.setScalar(Math.max(0.01, e)); }
+  BROK.m.visible = BROK.flik.visible = t >= BROFYLL[1];
   VATTEN.offset.y = t * 0.012;
   // brickorna och gungbrädan
   const th = brickvinklar(t), tl = tilt(t);
   BRICKOR.forEach((b, i) => b.m.rotation.z = -th[i]); PL.rotation.z = -tl;
   // kulan
-  const [kx, ky, ks] = kulan(t), ke = t > STANG ? FALL.e(BRICKOR[0].k, t) : 1;
-  KULA.g.visible = t >= KULFYLL[1] && ke > 0.02; KULA.g.position.set(kx, Y0 + ky * ke, KZ); KULA.g.scale.setScalar(Math.max(0.01, ke)); KULA.m.rotation.z = -ks / RK;
-  // bollen: på plankan fälls den med gungbrädan, i hinken med hinken
-  const [bx, by, bz, tr, iHinken] = bollen(t), ha = hinkVinkel(t);
-  vik(HINKK, FALL.e(HINKK, t)); vrid(HINKK, ha); vrid(KLOCKK, klockVinkel(t));
-  if (iHinken) { const [x, y] = iHink(HINKK, ha, [bx, by]), e = FALL.e(HINKK, t); BOLL.g.position.set(x, Y0 + y, bz); BOLL.g.scale.setScalar(Math.max(0.01, e)); BOLL.g.visible = e > 0.05; }
-  else { const r = PLG.rotation.x, e = FALL.e(GUNG, t); BOLL.g.position.set(bx, Y0 + by * Math.cos(r), bz + by * Math.sin(r)); BOLL.g.visible = e > 0.02;
-    BOLL.g.scale.set(1 + 0.1 * tr, 1 - 0.15 * tr, 1 + 0.1 * tr); }
-  if (iHinken) BOLL.g.scale.multiply(v3(1 + 0.1 * tr, 1 - 0.15 * tr, 1 + 0.1 * tr));
+  const [kx, ky, ks] = kulan(t);
+  KULA.g.visible = t >= KULFYLL[1]; KULA.g.position.set(kx, Y0 + ky, KZ); KULA.m.rotation.z = -ks / RK;
+  // knappen, hinken på den och klockan
+  const p = tryck(t), [bx, by, bz, tr, iHinken] = bollen(t);
+  KNAPP.position.y = -p; HINK.position.set(HX, Y0 + KNTOPP - p, ZK); HINK.rotation.z = -hinkVinkel(t);
+  const kv = klockVinkel(t); KLOCKA.rotation.z = kv; KOLV.rotation.z = klockVinkel(t - 0.1) * 1.15;
+  HINK.updateMatrixWorld();
+  if (iHinken) BOLL.g.position.copy(HINK.localToWorld(v3(0, BVILA - KNTOPP, 0))); else BOLL.g.position.set(bx, Y0 + by, bz);
+  BOLL.g.scale.set(1 + 0.1 * tr, 1 - 0.15 * tr, 1 + 0.1 * tr);
   BOLL.m.rotation.z = -(bx - FLYG[0].B0[0]) / RB;
   // glimtarna
   const plats = { kula: () => KULA.g.position, boll: () => BOLL.g.position, bro: () => v3(XB, Y0 + 0.08, BROZ + 0.03), rutsch: () => v3((RX0 + RX1) / 2, Y0 + rutschY((RX0 + RX1) / 2) + 0.03, RZ),
@@ -281,20 +286,23 @@ async function bildruta(t) {
 
 // ---- kameran: storyboardens vyer, lugna glidningar mellan stoppen; klipp bara i kritövergången (NOLL) ----
 const vy = (x, y, avst, mx = x, my = y - 0.2, z = ZC) => () => [v3(x, Y0 + y, z + avst), v3(mx, Y0 + my, z), 30];
-const VY = { hel: () => [v3(-0.12, Y0 + 1.05, ZC + 2.85), v3(-0.12, Y0 + 0.24, ZC - 0.1), 30], hel2: () => [v3(0.0, Y0 + 0.8, ZC + 2.95), v3(-0.1, Y0 + 0.22, ZC - 0.1), 30],   // målet högre: molnen och solen hela i bild
+const KX = TRAFF - STUDS;   // där kulan vilar sist
+const VY = { titel: () => [v3(TX, Y0 + 1.75, 2.4), v3(TX, TY + 0.05, TZ), 32],   // titeln i himlen; kameran åker ner till hel på rad 02
+  hel: () => [v3(0.0, Y0 + 1.12, ZC + 3.3), v3(0.0, Y0 + 0.28, ZC - 0.1), 30], hel2: () => [v3(0.05, Y0 + 0.9, ZC + 3.35), v3(0.0, Y0 + 0.28, ZC - 0.1), 30],
+  kulan: vy(KX - 0.02, 0.24, 0.7, KX - 0.02, 0.06, KZ),
   topp: vy(-1.18, 0.5, 0.9, -1.27, 0.26), rutsch: vy(-1.05, 0.45, 1.3, -1.15, 0.15), backen: vy(-0.8, 0.42, 1.15, -0.84, 0.08),
   nara: vy(-0.88, 0.2, 0.55, -0.9, 0.04), bron: vy(-0.68, 0.4, 1.1, -0.72, 0.08), brickor: vy(-0.1, 0.5, 1.35, -0.1, 0.12),
-  rakna: vy(-0.3, 0.42, 1.2, -0.1, 0.16), farg: vy(-0.5, 0.22, 0.95, -0.05, 0.1), flyg: vy(0.68, 0.5, 1.35, 0.7, 0.18, ZC + 0.1),
-  hink: vy(0.9, 0.3, 0.8, 0.9, 0.08, HZ), klocka: vy(0.94, 0.3, 0.85, 0.94, 0.09, HZ), klocka2: vy(1.01, 0.22, 0.5, 1.01, 0.08, HZ) };
-const BLUR = { hel: 0.003, hel2: 0.003, brickor: 0.004, flyg: 0.004, rakna: 0.005, rutsch: 0.005, backen: 0.005, bron: 0.005, farg: 0.006, topp: 0.006, hink: 0.006, klocka: 0.006, nara: 0.007, klocka2: 0.007 };
-satt(PARM[1]); scen.updateMatrixWorld(true);
+  rakna: vy(-0.3, 0.42, 1.2, -0.1, 0.16), farg: vy(-0.5, 0.22, 0.95, -0.05, 0.1), flyg: vy(0.8, 0.55, 1.5, 0.82, 0.22, ZC + 0.1),
+  hink: vy(HX, 0.42, 0.8, HX, 0.12, ZK), klocka: vy(HX + 0.15, 0.42, 1.0, HX + 0.15, 0.24, ZK), klocka2: vy(HX + 0.22, 0.48, 0.85, HX + 0.22, 0.33, ZK) };
+const BLUR = { titel: 0.002, kulan: 0.006, hel: 0.003, hel2: 0.003, brickor: 0.004, flyg: 0.004, rakna: 0.005, rutsch: 0.005, backen: 0.005, bron: 0.005, farg: 0.006, topp: 0.006, hink: 0.006, klocka: 0.006, nara: 0.007, klocka2: 0.007 };
+scen.updateMatrixWorld(true);
 const KAM = kamera(cam, VY, { fovGlid: true, blur: n => BLUR[n] ?? 0.003 }), { glid } = KAM;
-const GLIDER = { '03': [-1.0, 1.4], '07': [0.2, 2.2], '08': [0, 1.6], '09': [0, 1.3], '10': [-0.8, 1.1], '14': [0.3, 2.2], '15': [0.3, 2.2], '17': [0, 1.5],
-  '20': [-0.9, 1.0], '21': [0.2, 1.4], '22': [-0.2, 1.0], '23': [0, 1.2], '25': [0, 2.4], '27a': [-1.6, 2.0], '28': [-0.6, 1.2], '29': [0.4, 1.8], '30': [0, 2.2] };
-let forra = 'hel';
+const GLIDER = { '02': [0.1, 2.6], '33': [-0.2, 1.6], '03': [-1.0, 1.4], '07': [0.2, 2.2], '08': [0, 1.6], '09': [0, 1.3], '10': [-0.8, 1.1], '14': [0.3, 2.2], '15': [0.3, 2.2], '17': [0, 1.5],
+  '20': [-0.9, 1.0], '21': [0.3, 1.4], '22': [-0.3, 1.2], '25': [0, 2.4], '27a': [-1.6, 2.0], '28': [-0.6, 1.2], '29': [0.4, 1.8], '30': [0, 2.2] };
+let forra = 'titel';
 for (const r of RAD) {
-  if (r.id === '01') { KAM.oppning(r.s, S('02') + 0.6, 'hel'); continue; }
-  if (r.id === '34') { KAM.slutet(r.s, insida); continue; }
+  if (r.id === '01') { KAM.vy(0, 'titel'); continue; }
+  if (r.id === '34') { const [x, y] = kulan(r.s); KAM.irisVid(r.s, v3(x, Y0 + y, KZ), 230, { iris: [0, 1.1, 1.45, 2.2], len: true }); continue; }
   if (r.id === '24') { KAM.vy(NOLL, 'hel'); forra = 'hel'; continue; }
   const namn = r.st.vy; if (!namn || namn === forra || namn === 'bord') continue; forra = namn;
   const [o, d] = GLIDER[r.id] || [0, 1.5]; glid(r.s + o, d, namn);
@@ -302,7 +310,7 @@ for (const r of RAD) {
 
 // ---- ljudet: rörelsens ljud räknas ur rörelsen (som provet), radernas övriga ljud ligger kvar. Filerna jämnade (nivaer.json) ----
 const VOL = f => 0.7 * (NIV[f] ?? 1) / 0.4, EF = 'assets/ljud/effekter/';
-const RORELSE = /^(rull|glid|knack|klonk|boing|plopp|tra-knarr|ringklocka|skrrrrt-kort)\//;
+const RORELSE = /^(rull|glid|knack|klonk|boing|plopp|tra-knarr|ringklocka|ding|lampa-klick|skrrrrt-kort)\//;
 const e_ = (t, f, v, o = {}) => ({ t, fil: EF + f + '.m4a', vol: VOL(f) * v / 0.7, ...o });
 const EXTRA = [
   ...PUTT.map(n => e_(n, 'knack/knack-1', 0.3)),
@@ -313,12 +321,13 @@ const EXTRA = [
   ...KED2.START.map((s, i) => e_(s, `knack/knack-${i % 3 + 1}`, 0.3)),
   e_(SLAG[0], 'klonk/klonk-1', 0.6), e_(NERE[0], 'boing/boing-1', 0.4), e_(LAND[0], 'plopp/plopp-1', 0.6),
   e_(SLAG[1], 'klonk/klonk-1', 0.4), e_(NERE[1], 'boing/boing-1', 0.35), e_(LAND[1], 'plopp/plopp-1', 0.5),
-  ...RING.map(([r, d], i) => e_(r, 'ringklocka/ringklocka-1', [0.5, 0.4, 0.35][i], { langd: d, fade: Math.min(0.5, d / 2) })),
+  ...LAND.map((l, i) => e_(l + 0.06, 'lampa-klick/lampa-klick-1', [0.6, 0.45][i])),   // knappen
+  ...DING.map(([t, v], i) => e_(t, `ding/ding-${i % 2 + 1}`, 0.55 * v)),   // kolven slår i klockan
   // radljud med { langd, fade } (bäckens porl)
   ...RAD.flatMap(r => (r.ljud || []).filter(l => l[3] && !RORELSE.test(l[0])).map(([f, o, v, x]) => e_(r.s + o, f, v, x))),
   // mattan från rad 02, tonad in och ut
   e_(S('02'), MATTA[0], MATTA[1], { langd: DURATION - S('02'), loop: true, fadeIn: 2, fade: 2.5 }),
 ];
-window.KEDJA = { NOLL, PUTT, R1: [R1.T0, R1.T1], R2: [R2.T0, R2.T1], R3: [R3.T0, R3.T1], START1: K1.START, VILAR1: K1.VILAR, START2: KED2.START, K2, SLAG, NERE, LAND, HINKSTOT, RING };
+window.KEDJA = { NOLL, PUTT, R1: [R1.T0, R1.T1], R2: [R2.T0, R2.T1], R3: [R3.T0, R3.T1], START1: K1.START, VILAR1: K1.VILAR, START2: KED2.START, K2, SLAG, NERE, LAND, RING, DING: DING.map(d => +d[0].toFixed(2)) };
 starta({ ...RD, RAD: RAD.map(r => ({ ...r, ljud: (r.ljud || []).filter(l => !l[3] && !RORELSE.test(l[0])) })) }, KAM.plan(DURATION), bildruta,
   { rost: ROSTMAPP, vol: VOL, matta: [MATTA[0], 0], RIT: KR.RIT, extra: EXTRA });

@@ -1,0 +1,5 @@
+{
+  "forald": { "knapp": "platta", "hus": "platta", "stolpe": "platta", "arm": "stolpe", "krok": "arm", "klocka": "arm", "ogla": "klocka", "kolv": "klocka" },
+  "vridpunkter": { "klocka": [0.28, 0, 0.48], "ogla": [0.28, 0, 0.48], "kolv": [0.28, 0, 0.47], "knapp": [0, 0, 0.068] },
+  "notering": "Sculta-koordinater (Z upp). knapp: flyttas rakt ner 0,012 när hinken trycker. klocka, ogla och kolv svänger runt X-axeln i bild (Scultas Y-axel), kolven efter klockan."
+}

@@ -1,4 +1,4 @@
-// Prov (Sanna 2026-12-17, variant A "Kulan rullar i boken"): kulan rullar ner för en ramp, välter fem brickor, den sista slår ner
+// Prov (Sanna 2026-12-17, utan bok sedan samma kväll: landet.js i avsnitt 100, variant A "Kulan rullar i boken"): kulan rullar ner för en ramp, välter fem brickor, den sista slår ner
 // gungbrädan och den blå bollen flyger. Allt handtajmat, ingen fysikmotor: seek(t) ger samma bild var filmen än börjar.
 // Brickorna faller som tyngden (vinkeln växer med t²) och stannar där de når nästa sak. Kontakten räknas varje bildruta
 // (största vinkel där brickans hörn inte är inne i nästa bricka, plankan eller handtaget), så inget går genom något.
@@ -6,30 +6,21 @@
 //   node produktion/three-rum/render.mjs produktion/three-rum/popupbok/kedja-prov --kontroll
 //   node produktion/three-rum/render.mjs produktion/three-rum/popupbok/kedja-prov --snabb
 import * as THREE from 'three';
-import { duk, tex, ton, skrivbord, skapaBok, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
-import { $, k01, lerp, mjuk, bump, v3, scenen, lad, bredare, mark, kortmotor, PARM, urklipp, baksida, djup, skugga,
-  ljuset, djupskarpa, kamera } from '/produktion/three-rum/popupbok/uppslag.js';
+import { duk, tex, ton, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
+import { $, k01, lerp, mjuk, bump, v3, scenen, lad, kortmotor, urklipp, baksida, djup, skugga,
+  ljuset, DAGSLJUS, djupskarpa, kamera } from '/produktion/three-rum/popupbok/uppslag.js';
+import { landet } from '/avsnitt/100-kulan-rullar-i-boken/scener/boken/landet.js';
 
 const SC = scenen(), { scen, cam } = SC;
-const P = '/produktion/three-rum/popupbok/bilder/', R_ = '/assets/rekvisita/';
-const BOK = 1.3, BR = 2.26 * BOK, DJ = 1.5 * BOK, Y0 = SIDA, ZC = 0.15, DURATION = 15;
+const R_ = '/assets/rekvisita/';
+const Y0 = SIDA, ZC = 0.15, DURATION = 15;
 
-const [HIMMEL, KB, KF, MOLN1, MOLN2, SOL, TRAD1, TRAD2, PLANKA, TRIANGEL] = await Promise.all([
-  ...['himmel', 'kulle-bak', 'kulle-fram', 'moln-stor', 'moln-mellan', 'sol-bok', 'trad-var-1', 'trad-var-2'].map(n => P + n + '.png'),
-  R_ + 'gungbrada/cut/gungbrada-sving.png', R_ + 'gungbrada/cut/gungbrada.png'].map(lad));
+const [PLANKA, TRIANGEL] = await Promise.all([R_ + 'gungbrada/cut/gungbrada-sving.png', R_ + 'gungbrada/cut/gungbrada.png'].map(lad));
 
-// ---- boken, öppen ----
-skrivbord(scen, [['#E2563F', 2.15, 0.75, 0.5], ['#F2C23A', 2.35, 0.98, 0.35], ['#3F8FD2', -2.25, 1.15, -0.25]]);
-const { insida, satt } = await skapaBok(scen, { farg: '#E8483B', oppna: PARM, storlek: BOK });
-satt(PARM[1]);
-const { kort, platt, pa } = kortmotor(scen, insida, { kskugga: ['28,52,18', 0.42, 0.16], paSkuggsida: true, mjuk: true });
-pa(bredare(HIMMEL, 1.5), 2.03, 0, 0.07 + 2.03 / 2, 0.004, 2.3 * BOK);
-pa(SOL, 0.5, 0.6, 1.05);
-pa(MOLN1, 0.22, -0.7, 0.92, 0.016); pa(MOLN2, 0.16, 0.05, 1.12, 0.022);
-platt(tex(mark('#6CC04A', '#8ED46A', '#56A83A')), BR, 0, 0, DJ);
-kort(bredare(KB, 5.2 * BOK), 2.15 / 5.2, 0, -0.6); kort(bredare(KF, 6.2 * BOK), 1.95 / 6.2, 0.05, -0.47);
-kort(TRAD1, 0.62, -1.1, -0.32); kort(TRAD2, 0.56, 1.08, -0.3);
-ljuset(scen);
+// ---- världen utan bok (Sanna 2026-12-17: "remove edges of book and just have full seamless scene"), samma som avsnitt 100 ----
+const { kort } = kortmotor(scen, null, { kskugga: ['28,52,18', 0.42, 0.16], mjuk: true });
+await landet(scen, kort);
+ljuset(scen, DAGSLJUS);
 const DOF = djupskarpa(SC);
 
 // ---- sakerna ----

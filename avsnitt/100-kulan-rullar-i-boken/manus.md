@@ -15,7 +15,16 @@ Idé: research 2026-12-17. Sanna valde variant A (*"Vi kör variant A, Kulan rul
 | 3 · Röst | ⏳ inspelad 2026-12-17 (Eleven v4, Malin, hela manuset i en tagning, 61 s), delad i 32 filer. 06–08 omklippta samma dag: *"Wiii!"* låg i början av 08 och slutet av *"Putt!"* i början av 07. Whisper-koll: alla rader stämmer. Väntar på Sanna | `produktion/ljud-original/roster/kulan-rullar-i-boken/tagning-1.mp3`, [`ljud/provlyssna-100-rost.m4a`](ljud/provlyssna-100-rost.m4a) |
 | 4 · Ljud | inte börjad (alla finns utom brickornas toner, se nedan) | – |
 | 5 · Animatik | ⏳ 2026-12-17: 43 stillbilder i three.js-boken, 1:57 utan intro och outro, med rösten och manusets ljud. **Väntar på Sannas granskning:** Sanna bad att scenen (grind 6) påbörjas innan animatiken är formellt godkänd. Ett avsteg: den blå brickan vilar mot gungbrädan medan vi räknar och trycker ner den på rad 20 | [`storyboard/storyboard.md`](storyboard/storyboard.md), [kontaktark](storyboard/kontaktark.jpg), `storyboard/animatik.mp4`, feedbacksidan #100 |
-| 6 · Scenen | ⏳ 2026-12-17: hela scenen i three.js-boken, `--snabb`-förhandsvisning med bokens musik E, kritövergången (a, röd) på rad 24 och prenumerera-kortet. Rörelsen handtajmad som provet: kulans väg räknas ur rutschkanans bädd och brons däck (`bana.mjs`), brickorna och gungbrädan ur provets kontakt, bollen landar bakom hinkens framkant. Den blå brickan vilar mot gungbrädan rad 17–19 och trycker ner den på rad 20 (animatikens avsteg). Rörelseljuden (rull, glid, knack, klonk, boing, plopp, ringklocka) läggs där rörelsen händer, inte på radens start. `--kontroll`: inga fel. Väntar på Sanna | `scener/boken/` (`boken.js`, `bana.mjs`), `film/satt-ihop.sh`, feedbacksidan #100 |
+| 6 · Scenen | ⏳ omgång 2, 2026-12-17 kväll, efter Sannas feedback (se *Feedback 2026-12-17* nedan): **ingen bok**, en hel scen som i Kritans musik (`scener/boken/landet.js`, samma värld som kedjeprovet), titeln i himlen, ny 3D-hink och ett nytt avslut med knapp och stor klocka (Sculta), kritringen runt kulan sist. Raderna i `scener/boken/rader.mjs`. `--kontroll`: inga fel. `--snabb` på feedbacksidan #100. Väntar på Sanna | `scener/boken/` (`boken.js`, `landet.js`, `rader.mjs`, `bana.mjs`), `produktion/sculta/hink/`, `produktion/sculta/klockstolpe/`, `film/satt-ihop.sh` |
+
+## Feedback 2026-12-17 (scenen, grind 6)
+
+| Tid | Sanna | Gjort |
+|---|---|---|
+| 0:31 | *"lets not have a book here, just like a scene like kritans musik"* | Ingen bok, pärm eller bord. En sömlös värld som 093 och Kritans musik (`landet.js`): ren blå himmel, solen, få moln, två rader långa kullar, gräset ut ur bild, bäcken genom hela landskapet. Introt: titeln *Kulan rullar* bokstav för bokstav i himlen och kameran åker ner; *"En bok!"* (01) utgår. Slutet: kritringen runt kulan i stället för att boken stängs |
+| 1:12 | *"set clock elsewhere, maybe another style of clock"* | Väckarklockan (045) borta. En **klockstolpe**: blå stolpe med arm, en stor gul klocka med kolv, och en röd knapp vid foten |
+| 1:27 | *"generate new bucket in 3d too"* | Ny hink i 3D (Sculta, `produktion/sculta/hink/`), rosa så att den skiljer sig från den gula klockan och den blå bollen. Låg (0,1 m) så att bollen syns i den, handtaget fällt bakåt så att bollen faller rakt ner |
+| 1:44 | *"maybe the clock should be big and center or change to a bell thats ringing trigger somehow on ball going in bucket, maybe ball press a button which trigger clock - idk"* | **Förslag:** hinken står på knappen. Bollen landar i hinken, hinken trycker ner knappen (klick) och den stora klockan svänger och ringer direkt, ett ding varje gång kolven slår. Klockan ringer *innan* Malin säger *"Hör du?"*, och i närbild på *"Klockan ringer! Ding, ding!"*. *"Plopp! Rakt i hinken."* (20) utgår, eftersom klockan ringer i samma ögonblick som bollen landar. *"Oj! Bollen flög!"* sägs medan bollen flyger |
 
 ## Kort
 
@@ -54,8 +63,8 @@ Idé: research 2026-12-17. Sanna valde variant A (*"Vi kör variant A, Kulan rul
 | **Fem brickor** | tjocka papperskort i fem färger med vit kant (provet) | kod |
 | **Gungbrädan** | `gungbrada` (plankan och triangeln, provet) | finns |
 | **Bollen** | blå med vit rand, vit kant (provet) | kod |
-| **Hinken**, till höger om gungbrädan | `hink-gul`, framkant och bakkant som två kort så att bollen hamnar i den | finns |
-| **Ringklockan**, bredvid hinken | `ringklocka` (045), visarna i kod | finns |
+| **Hinken**, på knappen till höger om gungbrädan | rosa 3D-hink (Sculta, `produktion/sculta/hink/`) | ny 2026-12-17 |
+| **Klockstolpen** med knappen och den stora klockan | 3D (Sculta, `produktion/sculta/klockstolpe/`, `rigg.json`) | ny 2026-12-17, väntar på Sanna |
 
 ## Så rör det sig
 
