@@ -1,5 +1,5 @@
 {
- "at": 1797535734,
+ "at": 1797535736,
  "jobb": [
   {
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
@@ -24,14 +24,6 @@
    "start": 1797535355,
    "slut": 1797535537,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797535227,
-   "start": 1797535227,
-   "slut": 1797535312,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/tomat",
@@ -109,7 +101,9 @@
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/gurka",
    "vad": "render",
    "koad": 1797535654,
-   "start": 1797535699
+   "start": 1797535699,
+   "slut": 1797535735,
+   "kod": 0
   },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
@@ -152,6 +146,11 @@
    "vad": "render",
    "koad": 1797535732,
    "start": 1797535732
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/frukost/kanelbulle",
+   "vad": "render",
+   "koad": 1797535735
   }
  ]
 }
