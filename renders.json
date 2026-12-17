@@ -1,5 +1,5 @@
 {
- "at": 1797545510,
+ "at": 1797545516,
  "jobb": [
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
@@ -152,6 +152,11 @@
    "text": "avsnitt/092-kritan-overraskar-med-farger/intro",
    "vad": "render",
    "koad": 1797545510
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/badet --de",
+   "vad": "kort bit",
+   "koad": 1797545515
   }
  ]
 }
