@@ -9,8 +9,8 @@ Idé: researchen 2026-12-17, idé 8. Sanna 2026-12-17 valde variant A, *"två bo
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-17 (*"Ja, godkänt"*), förslagen under Öppet gäller tills annat sägs | den här filen, [`rost.txt`](rost.txt) |
-| 2 · Rekvisita | ⏳ föreslaget 2026-12-17: inga nya bilder, allt finns (solen, glassen med kontur, lekplatsen, riggarna), väntar på Sanna | [bildlista.md](bildlista.md) |
-| 3 · Röst | inte börjad | – |
+| 2 · Rekvisita | ✅ godkänt av Sanna 2026-12-17 (inga nya bilder), allt finns (solen, glassen med kontur, lekplatsen, riggarna) | [bildlista.md](bildlista.md) |
+| 3 · Röst | ⏳ 2026-12-17: hela manuset i en tagning (Eleven v4, 74 s), delad i 35 filer, whisper hör alla rätt, väntar på Sanna | [`ljud/provlyssna-097-rost.m4a`](ljud/provlyssna-097-rost.m4a), `assets/ljud/roster/motsatser-i-boken-2/`, tagningen i `produktion/ljud-original/roster/motsatser-i-boken-2/` |
 | 4 · Ljud | inte börjad | – |
 | 5 · Animatik | inte börjad | – |
 | 6 · Scenen | inte börjad | – |
