@@ -11,8 +11,8 @@ Idé: research 2026-12-17. Sanna valde variant A (*"Vi kör variant A, Kulan rul
 | 0 · Variant | ✅ Sanna 2026-12-17: variant A | sessionens förslag (A, B, C) |
 | Prov · rörelsen | ✅ Sanna 2026-12-17 (*"Ja, bygg vidare"*): kulan, fem brickor, gungbrädan, handtajmat | `produktion/three-rum/popupbok/kedja-prov/` |
 | 1 · Manus | ✅ Sanna 2026-12-17 (*"Ja, godkänt"*), med bron kvar | den här filen, [`rost.txt`](rost.txt) |
-| 2 · Rekvisita | ⏳ föreslaget: bara bron är ny ([`bildlista.md`](bildlista.md)) | – |
-| 3 · Röst | inte börjad | – |
+| 2 · Rekvisita | ⏳ bara bron är ny; träbron från 099 (`bro-tra`, tagning 2) finns urklippt, men den har räcke och båge, inte bildlistans raka planka. Väntar på Sanna: samma bro eller en ny ([`bildlista.md`](bildlista.md)) | – |
+| 3 · Röst | ⏳ inspelad 2026-12-17 (Eleven v4, Malin, hela manuset i en tagning, 61 s), delad i 32 filer. 06–08 omklippta samma dag: *"Wiii!"* låg i början av 08 och slutet av *"Putt!"* i början av 07. Whisper-koll: alla rader stämmer. Väntar på Sanna | `produktion/ljud-original/roster/kulan-rullar-i-boken/tagning-1.mp3`, [`ljud/provlyssna-100-rost.m4a`](ljud/provlyssna-100-rost.m4a) |
 | 4 · Ljud | inte börjad (alla finns utom brickornas toner, se nedan) | – |
 | 5 · Animatik | inte börjad. Hela banan byggs vidare ur provscenen (`kedja-prov/kedja.js`) när manuset är godkänt | – |
 | 6 · Scenen | inte börjad | – |
