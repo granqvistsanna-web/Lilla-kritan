@@ -1,11 +1,13 @@
 {
- "at": 1797524058,
+ "at": 1797524061,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/grind2/p.mjs",
    "vad": "render",
    "koad": 1797523296,
-   "start": 1797524034
+   "start": 1797524034,
+   "slut": 1797524059,
+   "kod": 0
   },
   {
    "text": "produktion/three-rum/popupbok/kedja-prov",
@@ -16,14 +18,6 @@
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/intro",
    "vad": "render",
    "koad": 1797523358
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/bondgarden/hast",
-   "vad": "render",
-   "koad": 1797523492,
-   "start": 1797523493,
-   "slut": 1797523561,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/hast --en",
