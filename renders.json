@@ -1,18 +1,10 @@
 {
- "at": 1797547626,
+ "at": 1797547628,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
    "vad": "kort bit",
    "koad": 1797545515
-  },
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1797545606,
-   "start": 1797545922,
-   "slut": 1797546369,
-   "kod": 0
   },
   {
    "text": "avsnitt/094-frukten-dansar/scener/stills.sh",
@@ -138,7 +130,9 @@
    "text": "avsnitt/095-fruktsallad/scener/stills.sh",
    "vad": "render",
    "koad": 1797547463,
-   "start": 1797547568
+   "start": 1797547568,
+   "slut": 1797547628,
+   "kod": 0
   },
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
