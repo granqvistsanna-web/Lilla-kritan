@@ -1,5 +1,5 @@
 {
- "at": 1797525012,
+ "at": 1797525016,
  "jobb": [
   {
    "text": "produktion/three-rum/popupbok/kedja-prov",
@@ -15,14 +15,6 @@
    "koad": 1797524493,
    "start": 1797524779,
    "slut": 1797524783,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/fordon/bat",
-   "vad": "render",
-   "koad": 1797524614,
-   "start": 1797524614,
-   "slut": 1797524715,
    "kod": 0
   },
   {
@@ -93,7 +85,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797524902,
-   "start": 1797524902
+   "start": 1797524902,
+   "slut": 1797525015,
+   "kod": 0
   },
   {
    "text": "avsnitt/094-frukten-dansar/scener/stills.sh",
