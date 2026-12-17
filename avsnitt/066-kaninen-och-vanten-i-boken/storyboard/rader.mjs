@@ -11,9 +11,9 @@ export const ROST = PL ? (await import('./rostdata-pl.mjs')).ROST : DE ? (await 
 export { UPPSKATTAD };
 // Ord inne i replikerna (s in i röstfilen) som bilden väntar på: 16 "åk"/"go", 47 andra vanten ("Två"/"Two"), 72 fågeln, 73 trädet, 75 pulkan.
 // sv: README/ljud/16-ord.json och boken.js (Sanna 2/12); en: whisper -ml 1 på Shannys filer.
-// de: whisper -ml 1 -dtw + silencedetect −32 dB på Mamas filer ("los", "zwei", "Vogel", "Baum", "Schlitten"), 2026-12-15
+// de: whisper -ml 1 -dtw + silencedetect −32 dB på Mamas filer ("los", "zwei", "Vogel", "Baum", "Schlitten"), 2026-12-15; 16 omtagen 2026-12-18 (fertig betonades fel), los mätt igen
 // pl: "jedziemy", "dwie", "ptaszku", "drzewo", "sanki" (whisper -ml 1 -dtw + silencedetect −32 dB på Julias filer, 2026-12-15)
-export const ORDTID = PL ? { 16: 2.29, 47: 1.58, 72: 0.40, 73: 0.62, 75: 0.33 } : DE ? { 16: 1.84, 47: 1.16, 72: 0.74, 73: 0.42, 75: 0.37 } : EN ? { 16: 1.69, 47: 1.35, 72: 0.62, 73: 0.6, 75: 0.72 } : { 16: 1.98, 47: 1.1, 72: 1.25, 73: 0.95, 75: 1.05 };
+export const ORDTID = PL ? { 16: 2.29, 47: 1.58, 72: 0.40, 73: 0.62, 75: 0.33 } : DE ? { 16: 2.07, 47: 1.16, 72: 0.74, 73: 0.42, 75: 0.37 } : EN ? { 16: 1.69, 47: 1.35, 72: 0.62, 73: 0.6, 75: 0.72 } : { 16: 1.98, 47: 1.1, 72: 1.25, 73: 0.95, 75: 1.05 };
 export const TITEL='Kaninen och vanten i boken', ROSTMAPP='kaninen-och-vanten-i-boken';
 export const MATTA=['vinterljud/vinterljud-2',0.24], GLES=0.55;
 export const L=n=>ROST[n-1][1];

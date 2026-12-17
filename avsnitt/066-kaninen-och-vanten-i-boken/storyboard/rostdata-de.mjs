@@ -15,7 +15,7 @@ export const ROST = [
   ["13-tack-pulkan",1.43,"Danke, lieber Malstift!"],
   ["14-sitter-du-bra",1.4,"Na, sitzt du gut?"],
   ["15-nerfor-backen",1.71,"Und jetzt den Berg runter!"],
-  ["16-klara-fardiga-ak",3.28,"Auf die Plätze, fertig… los! Hui!"],
+  ["16-klara-fardiga-ak",3.7,"Auf die Plätze, fertig… los! Hui!"],
   ["17-heja-kaninen",1.68,"Juhu, kleiner Hase!"],
   ["18-vanten-flyger",2.18,"Huch! Da fliegt ein Fäustling weg!"],
   ["19-var-tog-vanten-vagen",1.55,"Wo ist der Fäustling denn hin?"],
