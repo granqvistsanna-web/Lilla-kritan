@@ -1,14 +1,6 @@
 {
- "at": 1797523515,
+ "at": 1797523562,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/fordon/raket",
-   "vad": "render",
-   "koad": 1797521575,
-   "start": 1797521575,
-   "slut": 1797521613,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/mix-10/intro",
    "vad": "render",
@@ -140,7 +132,9 @@
    "text": "produktion/youtube/shorts/gissa/bondgarden/hast",
    "vad": "render",
    "koad": 1797523492,
-   "start": 1797523493
+   "start": 1797523493,
+   "slut": 1797523561,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/hast --en",
