@@ -1,5 +1,5 @@
 {
- "at": 1797545159,
+ "at": 1797545165,
  "jobb": [
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet",
    "vad": "render",
-   "koad": 1797545075
+   "koad": 1797545075,
+   "start": 1797545165
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken/stillbilder.mjs",
