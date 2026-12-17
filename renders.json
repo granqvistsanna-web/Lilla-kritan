@@ -1,5 +1,5 @@
 {
- "at": 1797531466,
+ "at": 1797531593,
  "jobb": [
   {
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
@@ -126,6 +126,11 @@
    "start": 1797531399,
    "slut": 1797531466,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/100-kulan-rullar-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797531592
   }
  ]
 }
