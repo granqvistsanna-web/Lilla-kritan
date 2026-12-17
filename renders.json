@@ -1,5 +1,5 @@
 {
- "at": 1797546277,
+ "at": 1797546370,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken/stillbilder.mjs",
@@ -8,14 +8,6 @@
    "start": 1797544706,
    "slut": 1797544888,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1797544792,
-   "start": 1797544838,
-   "slut": 1797544872,
-   "kod": 137
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken/stillbilder.mjs",
@@ -127,12 +119,15 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1797545606,
-   "start": 1797545922
+   "start": 1797545922,
+   "slut": 1797546369,
+   "kod": 0
   },
   {
    "text": "avsnitt/094-frukten-dansar/scener/stills.sh",
    "vad": "render",
-   "koad": 1797545617
+   "koad": 1797545617,
+   "start": 1797546369
   },
   {
    "text": "avsnitt/095-fruktsallad/scener/stills.sh",
