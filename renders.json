@@ -1,14 +1,6 @@
 {
- "at": 1797530461,
+ "at": 1797530519,
  "jobb": [
-  {
-   "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
-   "vad": "render",
-   "koad": 1797528614,
-   "start": 1797528614,
-   "slut": 1797528633,
-   "kod": 0
-  },
   {
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/096-motsatser-i-boken/storyboard/bygg.mjs",
    "vad": "render",
    "koad": 1797530459,
-   "start": 1797530459
+   "start": 1797530459,
+   "slut": 1797530518,
+   "kod": 0
   }
  ]
 }
