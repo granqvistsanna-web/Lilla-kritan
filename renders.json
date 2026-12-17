@@ -1,5 +1,5 @@
 {
- "at": 1797472517,
+ "at": 1797472662,
  "jobb": [
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
@@ -8,14 +8,6 @@
    "start": 1797456701,
    "slut": 1797457904,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/087-flygplanet/scener/himlen",
-   "vad": "förhandsvisning",
-   "koad": 1797457603,
-   "start": 1797457603,
-   "slut": 1797457603,
-   "kod": 1
   },
   {
    "text": "avsnitt/087-flygplanet/scener/himlen",
@@ -125,7 +117,9 @@
    "text": "avsnitt/069-raven-och-applena-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797472461,
-   "start": 1797472461
+   "start": 1797472461,
+   "slut": 1797472662,
+   "kod": 0
   },
   {
    "text": "avsnitt/065-varen-i-boken/film/satt-ihop.sh",
