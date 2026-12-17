@@ -1,5 +1,5 @@
 {
- "at": 1797540868,
+ "at": 1797540877,
  "jobb": [
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/film/satt-ihop.sh",
@@ -126,6 +126,11 @@
    "start": 1797540845,
    "slut": 1797540868,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/097-motsatser-i-boken-2/scener/boken/stillbilder.mjs",
+   "vad": "render",
+   "koad": 1797540876
   }
  ]
 }
