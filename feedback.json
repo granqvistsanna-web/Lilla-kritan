@@ -23324,9 +23324,10 @@
   "sec": -1,
   "tags": [],
   "note": "remove this from feedback",
-  "fixed": false,
+  "fixed": true,
   "at": 1797534244045,
-  "render": "2026-12-17 19:44 (lekplatsen: rutschkana, sandlåda, gunga)"
+  "render": "2026-12-17 19:44 (lekplatsen: rutschkana, sandlåda, gunga)",
+  "fixedAt": 1797534638521
  },
  "gafb4g4cl5mxrxhsa7": {
   "ep": "097",
