@@ -1,14 +1,6 @@
 {
- "at": 1797536302,
+ "at": 1797536457,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/gurka",
-   "vad": "render",
-   "koad": 1797535654,
-   "start": 1797535699,
-   "slut": 1797535735,
-   "kod": 0
-  },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797536198,
-   "start": 1797536273
+   "start": 1797536273,
+   "slut": 1797536456,
+   "kod": 1
   },
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
