@@ -1,10 +1,11 @@
 {
- "at": 1797547671,
+ "at": 1797547672,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
    "vad": "kort bit",
-   "koad": 1797545515
+   "koad": 1797545515,
+   "start": 1797547671
   },
   {
    "text": "avsnitt/095-fruktsallad/scener/stills.sh",
@@ -154,7 +155,8 @@
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken --de",
    "vad": "förhandsvisning",
-   "koad": 1797547640
+   "koad": 1797547640,
+   "start": 1797547671
   },
   {
    "text": "avsnitt/095-fruktsallad/scener/stills.sh",
