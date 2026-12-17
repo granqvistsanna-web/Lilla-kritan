@@ -1,5 +1,5 @@
 {
- "at": 1797524717,
+ "at": 1797524745,
  "jobb": [
   {
    "text": "produktion/three-rum/popupbok/kedja-prov",
@@ -31,14 +31,6 @@
    "koad": 1797524187,
    "start": 1797524187,
    "slut": 1797524274,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-liggande/intro --en",
-   "vad": "render",
-   "koad": 1797524187,
-   "start": 1797524187,
-   "slut": 1797524213,
    "kod": 0
   },
   {
@@ -135,7 +127,9 @@
    "text": "produktion/youtube/shorts/gissa/fordon/bat --en",
    "vad": "render",
    "koad": 1797524648,
-   "start": 1797524648
+   "start": 1797524648,
+   "slut": 1797524745,
+   "kod": 0
   },
   {
    "text": "avsnitt/079-leoparden-sager-god-natt-i-boken/grind2/p.mjs",
