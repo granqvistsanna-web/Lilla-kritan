@@ -1,14 +1,6 @@
 {
- "at": 1797546471,
+ "at": 1797546484,
  "jobb": [
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken/stillbilder.mjs",
-   "vad": "render",
-   "koad": 1797544872,
-   "start": 1797544872,
-   "slut": 1797545054,
-   "kod": 1
-  },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "förhandsvisning",
@@ -137,7 +129,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1797545930,
-   "start": 1797546276
+   "start": 1797546276,
+   "slut": 1797546483,
+   "kod": 0
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/satt-ihop.sh",
