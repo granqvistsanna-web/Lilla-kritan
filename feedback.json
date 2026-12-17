@@ -23335,9 +23335,10 @@
   "sec": 12,
   "tags": [],
   "note": "make the staket white and less detailed",
-  "fixed": false,
+  "fixed": true,
   "at": 1797534271087,
-  "render": "2026-12-17 19:43 (Röd rutschkana, ny gungställning och staket (förslag), sandlådan en bit från rutschkanan, nya leksaker)"
+  "render": "2026-12-17 19:43 (Röd rutschkana, ny gungställning och staket (förslag), sandlådan en bit från rutschkanan, nya leksaker)",
+  "fixedAt": 1797535007905
  },
  "o7pqahqtxomxrxhyek": {
   "ep": "097",
@@ -23345,9 +23346,10 @@
   "sec": 12,
   "tags": [],
   "note": "set gunga flat on the ground",
-  "fixed": false,
+  "fixed": true,
   "at": 1797534279020,
-  "render": "2026-12-17 19:43 (Röd rutschkana, ny gungställning och staket (förslag), sandlådan en bit från rutschkanan, nya leksaker)"
+  "render": "2026-12-17 19:43 (Röd rutschkana, ny gungställning och staket (förslag), sandlådan en bit från rutschkanan, nya leksaker)",
+  "fixedAt": 1797535007905
  },
  "ut47lrz9knmxrxi7c3": {
   "ep": "097",
@@ -23355,9 +23357,10 @@
   "sec": 31,
   "tags": [],
   "note": "looks like a bit too yellow tint",
-  "fixed": false,
+  "fixed": true,
   "at": 1797534290595,
-  "render": "2026-12-17 19:43 (Röd rutschkana, ny gungställning och staket (förslag), sandlådan en bit från rutschkanan, nya leksaker)"
+  "render": "2026-12-17 19:43 (Röd rutschkana, ny gungställning och staket (förslag), sandlådan en bit från rutschkanan, nya leksaker)",
+  "fixedAt": 1797535007905
  },
  "l88ryrnv1cmxrxij2w": {
   "ep": "097",
@@ -23365,9 +23368,10 @@
   "sec": 37,
   "tags": [],
   "note": "add happy face to sun",
-  "fixed": false,
+  "fixed": true,
   "at": 1797534305816,
-  "render": "2026-12-17 19:43 (Röd rutschkana, ny gungställning och staket (förslag), sandlådan en bit från rutschkanan, nya leksaker)"
+  "render": "2026-12-17 19:43 (Röd rutschkana, ny gungställning och staket (förslag), sandlådan en bit från rutschkanan, nya leksaker)",
+  "fixedAt": 1797535007905
  },
  "ni1rq80pcymxrxj0u9": {
   "ep": "097",
@@ -23375,9 +23379,10 @@
   "sec": 56,
   "tags": [],
   "note": "improve holding the icecream",
-  "fixed": false,
+  "fixed": true,
   "at": 1797534328833,
-  "render": "2026-12-17 19:43 (Röd rutschkana, ny gungställning och staket (förslag), sandlådan en bit från rutschkanan, nya leksaker)"
+  "render": "2026-12-17 19:43 (Röd rutschkana, ny gungställning och staket (förslag), sandlådan en bit från rutschkanan, nya leksaker)",
+  "fixedAt": 1797535007905
  },
  "b2tcdm8ftnmxrxkpcz": {
   "ep": "097",
