@@ -1,14 +1,6 @@
 {
- "at": 1797546977,
+ "at": 1797547093,
  "jobb": [
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1797545058,
-   "start": 1797545058,
-   "slut": 1797545239,
-   "kod": 1
-  },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken/stillbilder.mjs",
    "vad": "render",
@@ -156,7 +148,9 @@
    "text": "avsnitt/092-kritan-overraskar-med-farger/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797546804,
-   "start": 1797546835
+   "start": 1797546835,
+   "slut": 1797547093,
+   "kod": 0
   },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/stillbilder.mjs",
