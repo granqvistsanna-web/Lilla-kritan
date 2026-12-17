@@ -1,5 +1,5 @@
 {
- "at": 1797534998,
+ "at": 1797535000,
  "jobb": [
   {
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
@@ -23,14 +23,6 @@
    "koad": 1797532287,
    "start": 1797532874,
    "slut": 1797532947,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797532742,
-   "start": 1797532743,
-   "slut": 1797532872,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/three-rum/popupbok/kedja-prov",
    "vad": "render",
    "koad": 1797534996,
-   "start": 1797534996
+   "start": 1797534996,
+   "slut": 1797534999,
+   "kod": 0
   }
  ]
 }
