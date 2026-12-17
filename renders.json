@@ -1,5 +1,5 @@
 {
- "at": 1797535795,
+ "at": 1797535797,
  "jobb": [
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
@@ -113,7 +113,8 @@
   {
    "text": "produktion/three-rum/popupbok/kedja-prov",
    "vad": "kontroll",
-   "koad": 1797535706
+   "koad": 1797535706,
+   "start": 1797535796
   },
   {
    "text": "avsnitt/097-motsatser-i-boken-2/storyboard/bygg.mjs",
