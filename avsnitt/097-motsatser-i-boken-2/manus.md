@@ -9,7 +9,7 @@ Idé: researchen 2026-12-17, idé 8. Sanna 2026-12-17 valde variant A, *"två bo
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-17 (*"Ja, godkänt"*), förslagen under Öppet gäller tills annat sägs | den här filen, [`rost.txt`](rost.txt) |
-| 2 · Rekvisita | inte börjad | – |
+| 2 · Rekvisita | ⏳ föreslaget 2026-12-17: inga nya bilder, allt finns (solen, glassen med kontur, lekplatsen, riggarna), väntar på Sanna | [bildlista.md](bildlista.md) |
 | 3 · Röst | inte börjad | – |
 | 4 · Ljud | inte börjad | – |
 | 5 · Animatik | inte börjad | – |
@@ -34,7 +34,7 @@ Idé: researchen 2026-12-17, idé 8. Sanna 2026-12-17 valde variant A, *"två bo
 |---|---|---|
 | Lekplatsen som i 096 (himlen, kullarna, staketet, gräsplätten, sandlådan, rutschkanan) | 091:s uppslag | finns när 091 är klart |
 | **Solen**, kritans första teckning | `popupbok/bilder/sol-bok.png` med `sol-bok-kontur.json` (062) | finns |
-| **Glassen**, kritans andra teckning | `popupbok/bilder/glass.png`, kontur ur `verktyg/kontur.py` | finns, kontur ny |
+| **Glassen**, kritans andra teckning | `glass-rosa/cut/glass-rosa.png` (tunn kant) med `glass-rosa-kontur.json` (062) | finns, kontur finns |
 | Värmen (svagt flimmer över sanden), frostånga från glassen | kod | kod |
 | Skuggan under rutschkanan | kod | kod |
 
@@ -114,7 +114,7 @@ Idé: researchen 2026-12-17, idé 8. Sanna 2026-12-17 valde variant A, *"två bo
 
 ## Nya saker (grind 2)
 
-Inga nya saker. En kontur: glassen (`glass.png`). Solens kontur finns.
+Inga nya saker och inga nya konturer: glassens (`glass-rosa-kontur.json`) och solens finns. Se [bildlista.md](bildlista.md).
 
 **Nya poser:** elefanten fläktar med öronen (öronen finns som egna delar), kycklingen ryser (tofsen och kroppen, i kod).
 
