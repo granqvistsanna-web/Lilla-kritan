@@ -1,5 +1,5 @@
 {
- "at": 1797535902,
+ "at": 1797536010,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
@@ -23,14 +23,6 @@
    "koad": 1797535544,
    "start": 1797535664,
    "slut": 1797535689,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1797535638,
-   "start": 1797535654,
-   "slut": 1797535656,
    "kod": 0
   },
   {
@@ -141,7 +133,9 @@
    "text": "avsnitt/100-kulan-rullar-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797535900,
-   "start": 1797535900
+   "start": 1797535900,
+   "slut": 1797536010,
+   "kod": 0
   }
  ]
 }
