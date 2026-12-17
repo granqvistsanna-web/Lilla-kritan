@@ -1,5 +1,5 @@
 {
- "at": 1797544165,
+ "at": 1797544353,
  "jobb": [
   {
    "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
@@ -15,14 +15,6 @@
    "koad": 1797541215,
    "start": 1797541712,
    "slut": 1797541717,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797541594,
-   "start": 1797541594,
-   "slut": 1797541709,
    "kod": 0
   },
   {
@@ -115,7 +107,9 @@
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/scener/mottagningen --de",
    "vad": "kort bit",
    "koad": 1797544116,
-   "start": 1797544161
+   "start": 1797544161,
+   "slut": 1797544353,
+   "kod": 0
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
