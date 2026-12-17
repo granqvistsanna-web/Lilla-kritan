@@ -1,14 +1,6 @@
 {
- "at": 1797512374,
+ "at": 1797512380,
  "jobb": [
-  {
-   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797502301,
-   "start": 1797502301,
-   "slut": 1797502489,
-   "kod": 0
-  },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken/stillbilder.mjs",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797512372,
-   "start": 1797512372
+   "start": 1797512372,
+   "slut": 1797512380,
+   "kod": 0
   }
  ]
 }
