@@ -1,5 +1,5 @@
 {
- "at": 1797526977,
+ "at": 1797526979,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
@@ -120,6 +120,12 @@
    "start": 1797526974,
    "slut": 1797526974,
    "kod": 1
+  },
+  {
+   "text": "avsnitt/093-god-natt-bondgarden-i-boken/storyboard/bygg.mjs",
+   "vad": "render",
+   "koad": 1797526977,
+   "start": 1797526977
   }
  ]
 }
