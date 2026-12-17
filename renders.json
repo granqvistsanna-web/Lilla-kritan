@@ -1,5 +1,5 @@
 {
- "at": 1797515762,
+ "at": 1797515772,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
@@ -122,7 +122,8 @@
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
-   "koad": 1797515516
+   "koad": 1797515516,
+   "start": 1797515771
   },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
