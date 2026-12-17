@@ -1,14 +1,6 @@
 {
- "at": 1797536013,
+ "at": 1797536196,
  "jobb": [
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1797535474,
-   "start": 1797535474,
-   "slut": 1797535656,
-   "kod": 1
-  },
   {
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/tomat",
    "vad": "render",
@@ -37,7 +29,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797535666,
-   "start": 1797536012
+   "start": 1797536012,
+   "slut": 1797536195,
+   "kod": 1
   },
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
