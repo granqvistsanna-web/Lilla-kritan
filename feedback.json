@@ -23034,9 +23034,10 @@
   "sec": 85,
   "tags": [],
   "note": "polish dnkey eating animayion",
-  "fixed": false,
+  "fixed": true,
   "at": 1797525684867,
-  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)",
+  "fixedAt": 1797539279354
  },
  "fyyhc4tp7rmxrse9n6": {
   "ep": "090",
@@ -23044,9 +23045,10 @@
   "sec": 59,
   "tags": [],
   "note": "dont clip bottom of gaffel",
-  "fixed": false,
+  "fixed": true,
   "at": 1797525708882,
-  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)",
+  "fixedAt": 1797539279354
  },
  "5n6qeyfv0rmxrseoyx": {
   "ep": "090",
@@ -23054,9 +23056,10 @@
   "sec": 66,
   "tags": [],
   "note": "avoid leo going through obects such as cart",
-  "fixed": false,
+  "fixed": true,
   "at": 1797525728745,
-  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)",
+  "fixedAt": 1797539279354
  },
  "91ldnj10q0mxrsf520": {
   "ep": "090",
@@ -23064,9 +23067,10 @@
   "sec": 31,
   "tags": [],
   "note": "add old smell to and small flies to hay",
-  "fixed": false,
+  "fixed": true,
   "at": 1797525749592,
-  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)",
+  "fixedAt": 1797539279354
  },
  "1dc5o5orbrmxrsflo0": {
   "ep": "090",
@@ -23074,9 +23078,10 @@
   "sec": 7,
   "tags": [],
   "note": "remove black edhe off top of stable doors",
-  "fixed": false,
+  "fixed": true,
   "at": 1797525771120,
-  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)",
+  "fixedAt": 1797539279353
  },
  "5mk3c9zlzrmxrsg1ou": {
   "ep": "090",
@@ -23084,9 +23089,10 @@
   "sec": 25,
   "tags": [],
   "note": "add puffs to tractor, mae tractor larger",
-  "fixed": false,
+  "fixed": true,
   "at": 1797525791886,
-  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)",
+  "fixedAt": 1797539279354
  },
  "crfxlcdd0wmxrsg8c3": {
   "ep": "090",
@@ -23094,9 +23100,10 @@
   "sec": 26,
   "tags": [],
   "note": "add spin animation to wheels",
-  "fixed": false,
+  "fixed": true,
   "at": 1797525800499,
-  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)",
+  "fixedAt": 1797539279354
  },
  "girz7k2chzmxrsgpp4": {
   "ep": "090",
@@ -23104,9 +23111,10 @@
   "sec": 39,
   "tags": [],
   "note": "polish animation jittery and flashy here",
-  "fixed": false,
+  "fixed": true,
   "at": 1797525823000,
-  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)",
+  "fixedAt": 1797539279354
  },
  "1ho2sdzqzsmxrsgw29": {
   "ep": "090",
@@ -23114,9 +23122,10 @@
   "sec": 43,
   "tags": [],
   "note": "add nodding",
-  "fixed": false,
+  "fixed": true,
   "at": 1797525831249,
-  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)",
+  "fixedAt": 1797539279354
  },
  "d9k8wphai2mxrshgj6": {
   "ep": "090",
@@ -23124,9 +23133,10 @@
   "sec": 89,
   "tags": [],
   "note": "remove blur from donkey",
-  "fixed": false,
+  "fixed": true,
   "at": 1797525857778,
-  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)",
+  "fixedAt": 1797539279354
  },
  "48rfiwh1o5mxrsi0pg": {
   "ep": "090",
@@ -23134,9 +23144,10 @@
   "sec": 97,
   "tags": [],
   "note": "the lass are not clear on counting here, remove this section vi räknar",
-  "fixed": false,
+  "fixed": true,
   "at": 1797525883924,
-  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)",
+  "fixedAt": 1797539279354
  },
  "is9y7ah7g8mxrsifkh": {
   "ep": "090",
@@ -23144,9 +23155,10 @@
   "sec": 105,
   "tags": [],
   "note": "improve animation of horse taking a poo, more time",
-  "fixed": false,
+  "fixed": true,
   "at": 1797525903185,
-  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)",
+  "fixedAt": 1797539279354
  },
  "ayjqit6ewnmxrsily0": {
   "ep": "090",
@@ -23154,9 +23166,10 @@
   "sec": 105,
   "tags": [],
   "note": "also remove the food tray",
-  "fixed": false,
+  "fixed": true,
   "at": 1797525911448,
-  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)",
+  "fixedAt": 1797539279354
  },
  "ex1czum4u2mxrsiudh": {
   "ep": "090",
@@ -23164,9 +23177,10 @@
   "sec": 116,
   "tags": [],
   "note": "imporve animation of poo on släp",
-  "fixed": false,
+  "fixed": true,
   "at": 1797525922373,
-  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)",
+  "fixedAt": 1797539279354
  },
  "3xjbfrx4s1mxrsj6e8": {
   "ep": "090",
@@ -23174,9 +23188,10 @@
   "sec": 116,
   "tags": [],
   "note": "place horse elsewhere and avoid too much overlapping things",
-  "fixed": false,
+  "fixed": true,
   "at": 1797525937952,
-  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)",
+  "fixedAt": 1797539279354
  },
  "4zgpjhafjhmxrsjn6n": {
   "ep": "090",
@@ -23184,9 +23199,10 @@
   "sec": 121,
   "tags": [],
   "note": "remove the tipp animtions and remove line",
-  "fixed": false,
+  "fixed": true,
   "at": 1797525959711,
-  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)",
+  "fixedAt": 1797539279354
  },
  "a1155somvpmxrsjxas": {
   "ep": "090",
@@ -23194,9 +23210,10 @@
   "sec": 125,
   "tags": [],
   "note": "flashing animation here of leo polish",
-  "fixed": false,
+  "fixed": true,
   "at": 1797525972820,
-  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)",
+  "fixedAt": 1797539279354
  },
  "idxhdayympmxrskgs8": {
   "ep": "090",
@@ -23204,9 +23221,10 @@
   "sec": 130,
   "tags": [],
   "note": "add more expression to horse and donkey and avoid horse blocking donkey",
-  "fixed": false,
+  "fixed": true,
   "at": 1797525998072,
-  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)",
+  "fixedAt": 1797539279354
  },
  "2hnzpcghf0mxrsl0g8": {
   "ep": "090",
@@ -23214,9 +23232,10 @@
   "sec": 152,
   "tags": [],
   "note": "leo can out hay on ground maybe or kritan kan rita the tray",
-  "fixed": false,
+  "fixed": true,
   "at": 1797526023560,
-  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)",
+  "fixedAt": 1797539279354
  },
  "j8m3y874ysmxrslkwc": {
   "ep": "kedja-prov",
