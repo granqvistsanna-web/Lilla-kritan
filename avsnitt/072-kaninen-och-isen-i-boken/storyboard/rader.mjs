@@ -78,8 +78,8 @@ const ORD_SV = { stopp25: 1.42, stopp30: 1.00, stopp32: 1.38, ring: 2.47,
 // EN: samma ord i Shannys filer (whisper-cli -ml 1, 2026-12-12): "stop", "circle", "One"/"two", "bunny"/"bird", "Slowly", "Whoops"
 const ORD_EN = { stopp25: 2.13, stopp30: 1.71, stopp32: 1.74, ring: 2.34, en04b: 1.88, tva04b: 2.58, en15b: 0.05, tva15b: 1.35, en29e: 0.09, tva29e: 0.77,
   kan31b: 0.36, fag31b: 1.58, sakta24b: 1.92, oj34b: 0.05 };
-// DE: Mamas filer (whisper -ml 1 -dtw + silencedetect −32 dB, 2026-12-15): "stopp", "Kreis", "Ein"/"zwei", "Hase"/"Vogel", "Langsam", "Ups"
-const ORD_DE = { stopp25: 1.46, stopp30: 1.36, stopp32: 1.50, ring: 1.92, en04b: 1.89, tva04b: 2.96, en15b: 0.03, tva15b: 1.06, en29e: 0.07, tva29e: 0.90,
+// DE: Mamas filer (whisper -ml 1 -dtw + silencedetect −32 dB, 2026-12-15): "stopp", "Kreis", "Ein"/"zwei", "Hase"/"Vogel", "Langsam", "Ups"; 04b och 25 omtagna 2026-12-18 (ljudkoll: Fäustlinge-betoningen, "stopp"), mätta på samma sätt
+const ORD_DE = { stopp25: 1.84, stopp30: 1.36, stopp32: 1.50, ring: 1.92, en04b: 2.11, tva04b: 3.23, en15b: 0.03, tva15b: 1.06, en29e: 0.07, tva29e: 0.90,
   kan31b: 0.26, fag31b: 1.12, sakta24b: 1.15, oj34b: 0.05 };
 // PL: Julias filer (whisper -ml 1 -dtw + silencedetect −32/−38 dB, 2026-12-15): "stop", "kółko", "Jedna"/"dwie", "Króliczek"/"ptaszek", "Powolutku", "Oj"
 const ORD_PL = { stopp25: 1.40, stopp30: 1.38, stopp32: 1.40, ring: 2.70, en04b: 1.42, tva04b: 2.86, en15b: 0.04, tva15b: 1.25, en29e: 0.06, tva29e: 0.77,
