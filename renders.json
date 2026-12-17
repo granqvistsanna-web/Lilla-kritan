@@ -1,5 +1,5 @@
 {
- "at": 1797472461,
+ "at": 1797472463,
  "jobb": [
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1797472461
+   "koad": 1797472461,
+   "start": 1797472461
   }
  ]
 }
