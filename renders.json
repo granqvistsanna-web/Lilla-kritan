@@ -1,14 +1,6 @@
 {
- "at": 1797535680,
+ "at": 1797535689,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/banan",
-   "vad": "render",
-   "koad": 1797534962,
-   "start": 1797534977,
-   "slut": 1797534983,
-   "kod": 0
-  },
   {
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
    "vad": "kort bit",
@@ -107,7 +99,9 @@
    "text": "avsnitt/097-motsatser-i-boken-2/storyboard/bygg.mjs",
    "vad": "render",
    "koad": 1797535544,
-   "start": 1797535664
+   "start": 1797535664,
+   "slut": 1797535689,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/aubergine",
