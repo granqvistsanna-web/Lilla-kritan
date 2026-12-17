@@ -1,14 +1,6 @@
 {
- "at": 1797527873,
+ "at": 1797527893,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/gissa/skogen/uggla",
-   "vad": "render",
-   "koad": 1797525121,
-   "start": 1797525121,
-   "slut": 1797525178,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/skogen/uggla --en",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/100-kulan-rullar-i-boken/storyboard/bygg.mjs",
    "vad": "render",
    "koad": 1797527871,
-   "start": 1797527871
+   "start": 1797527871,
+   "slut": 1797527893,
+   "kod": 0
   }
  ]
 }
