@@ -18409,5 +18409,13 @@
   "rendered": "2026-12-17 18:37",
   "status": "granska",
   "name": "086 Stor och liten – stillbilder (grind 1)"
+ },
+ "096": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/096-1217-1902.mp4",
+  "duration": 196.5,
+  "rendered": "2026-12-17 19:02 (Grind 5: 48 stillbilder i three.js-boken, 3:16, med Malins röst och ljuden)",
+  "file": "avsnitt/096-motsatser-i-boken/storyboard/animatik.mp4",
+  "status": "granska",
+  "name": "Motsatser i boken – animatik"
  }
 }
