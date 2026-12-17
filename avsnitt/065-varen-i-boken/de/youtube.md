@@ -48,7 +48,7 @@ Abonniere Kleine Kreide und entdecke neue kleine Geschichten für die Kleinsten.
 ## Taggar
 
 ```
-bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschichten, vorlesegeschichten, pop-up buch, frühling, frühling für kinder, jahreszeiten, jahreszeiten für kinder, blumen, tulpe, blumen gießen, gießkanne, schmetterling, marienkäfer, vogelnest, eier, vogelbabys, maus, zählen bis drei, zählen lernen, erste wörter, sprechen lernen, kleinkinder, kindergarten, kita, ab 1 jahr, ab 2 jahren, ab 3 jahren, deutsch für kinder, kleine kreide
+bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschichten, vorlesegeschichten, pop-up buch, frühling, frühling für kinder, jahreszeiten, jahreszeiten für kinder, blumen, tulpe, blumen gießen, gießkanne, schmetterling, marienkäfer, vogelnest, eier, vogelbabys, maus, zählen bis drei, zählen lernen, erste wörter, sprechen lernen, kleinkinder, kindergarten, kita, ab 2 jahren, ab 3 jahren, deutsch für kinder, kleine kreide
 ```
 
 ## Inställningar

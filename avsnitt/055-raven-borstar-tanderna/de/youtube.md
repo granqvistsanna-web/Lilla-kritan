@@ -48,7 +48,7 @@ Abonniere Kleine Kreide und entdecke neue kleine Geschichten für die Kleinsten.
 ## Taggar
 
 ```
-bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschichten, vorlesegeschichten, tiergeschichten, kleine tiergeschichten, zähne putzen, zähneputzen, zähne putzen für kinder, zähne putzen lernen, zahnbürste, zahnpasta, zähne, fuchs, zu klein zu groß, zählen bis drei, zählen lernen, alltag für kinder, erste wörter, sprechen lernen, kleinkinder, kindergarten, kita, ab 1 jahr, ab 2 jahren, ab 3 jahren, deutsch für kinder, kleine kreide
+bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschichten, vorlesegeschichten, tiergeschichten, kleine tiergeschichten, zähne putzen, zähneputzen, zähne putzen für kinder, zähne putzen lernen, zahnbürste, zahnpasta, zähne, fuchs, zu klein zu groß, zählen bis drei, zählen lernen, alltag für kinder, erste wörter, sprechen lernen, kleinkinder, kindergarten, kita, ab 2 jahren, ab 3 jahren, deutsch für kinder, kleine kreide
 ```
 
 ## Inställningar

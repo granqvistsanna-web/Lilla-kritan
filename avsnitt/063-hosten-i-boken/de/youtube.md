@@ -50,7 +50,7 @@ Abonniere Kleine Kreide und entdecke neue kleine Geschichten für die Kleinsten.
 ## Taggar
 
 ```
-bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschichten, vorlesegeschichten, pop-up buch, herbst, herbst für kinder, jahreszeiten, jahreszeiten für kinder, fuchs, herbstblätter, blätterhaufen, eicheln, eichhörnchen, pilz, regen, pfütze, gummistiefel, schal, farben lernen, zählen bis drei, zählen lernen, erste wörter, sprechen lernen, kleinkinder, kindergarten, kita, ab 1 jahr, ab 2 jahren, ab 3 jahren, deutsch für kinder, kleine kreide
+bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschichten, vorlesegeschichten, pop-up buch, herbst, herbst für kinder, jahreszeiten, jahreszeiten für kinder, fuchs, herbstblätter, blätterhaufen, eicheln, eichhörnchen, pilz, regen, pfütze, gummistiefel, schal, farben lernen, zählen bis drei, zählen lernen, erste wörter, sprechen lernen, kleinkinder, kindergarten, kita, ab 2 jahren, ab 3 jahren, deutsch für kinder, kleine kreide
 ```
 
 ## Inställningar

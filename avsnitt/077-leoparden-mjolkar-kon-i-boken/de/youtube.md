@@ -44,7 +44,7 @@ Abonniere Kleine Kreide und entdecke neue kleine Geschichten für die Kleinsten.
 ## Taggar
 
 ```
-bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschichten, vorlesen, pop-up buch, bauernhof, bauernhof für kinder, tiere auf dem bauernhof, kuh, kuh melken, milch, woher kommt die milch, katze, katzenbabys, leopard, scheune, heu, zählen bis vier, zählen lernen, erste wörter, sprechen lernen, kleinkinder, kindergarten, kita, ab 1 jahr, ab 2 jahren, deutsch für kinder, kleine kreide
+bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschichten, vorlesen, pop-up buch, bauernhof, bauernhof für kinder, tiere auf dem bauernhof, kuh, kuh melken, milch, woher kommt die milch, katze, katzenbabys, leopard, scheune, heu, zählen bis vier, zählen lernen, erste wörter, sprechen lernen, kleinkinder, kindergarten, kita, ab 2 jahren, deutsch für kinder, kleine kreide
 ```
 
 ## Inställningar

@@ -50,7 +50,7 @@ Abonniere Kleine Kreide und entdecke neue kleine Geschichten für die Kleinsten.
 ## Taggar
 
 ```
-bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschichten, vorlesegeschichten, tiergeschichten, kleine tiergeschichten, hände waschen, händewaschen, hände waschen für kinder, hände waschen lernen, pfoten waschen, katze, seife, schaum, seifenblasen, malen, farben lernen, rot gelb blau, alltag für kinder, erste wörter, sprechen lernen, kleinkinder, kindergarten, kita, ab 1 jahr, ab 2 jahren, ab 3 jahren, deutsch für kinder, kleine kreide
+bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschichten, vorlesegeschichten, tiergeschichten, kleine tiergeschichten, hände waschen, händewaschen, hände waschen für kinder, hände waschen lernen, pfoten waschen, katze, seife, schaum, seifenblasen, malen, farben lernen, rot gelb blau, alltag für kinder, erste wörter, sprechen lernen, kleinkinder, kindergarten, kita, ab 2 jahren, ab 3 jahren, deutsch für kinder, kleine kreide
 ```
 
 ## Inställningar

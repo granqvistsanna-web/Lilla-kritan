@@ -49,7 +49,7 @@ Abonniere Kleine Kreide und entdecke neue kleine Geschichten für die Kleinsten.
 ## Taggar
 
 ```
-bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschichten, vorlesegeschichten, pop-up buch, sommer, sommer für kinder, jahreszeiten, jahreszeiten für kinder, frosch, teich, eis, baden, planschen, sandburg, sandburg bauen, eimer und schaufel, blumen, farben lernen, sonne, zählen lernen, erste wörter, sprechen lernen, kleinkinder, kindergarten, kita, ab 1 jahr, ab 2 jahren, ab 3 jahren, deutsch für kinder, kleine kreide
+bilderbuch, bilderbuch für kleinkinder, geschichten für kinder, kindergeschichten, vorlesegeschichten, pop-up buch, sommer, sommer für kinder, jahreszeiten, jahreszeiten für kinder, frosch, teich, eis, baden, planschen, sandburg, sandburg bauen, eimer und schaufel, blumen, farben lernen, sonne, zählen lernen, erste wörter, sprechen lernen, kleinkinder, kindergarten, kita, ab 2 jahren, ab 3 jahren, deutsch für kinder, kleine kreide
 ```
 
 ## Inställningar
