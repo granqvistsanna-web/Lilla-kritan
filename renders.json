@@ -1,5 +1,5 @@
 {
- "at": 1797525209,
+ "at": 1797525246,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/fordon/cykel",
@@ -7,14 +7,6 @@
    "koad": 1797524779,
    "start": 1797524824,
    "slut": 1797524882,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/fordon/cykel --en",
-   "vad": "render",
-   "koad": 1797524814,
-   "start": 1797524814,
-   "slut": 1797524877,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/bondgarden/traktor",
    "vad": "render",
    "koad": 1797525178,
-   "start": 1797525178
+   "start": 1797525178,
+   "slut": 1797525246,
+   "kod": 0
   }
  ]
 }
