@@ -1,5 +1,5 @@
 {
- "at": 1797542735,
+ "at": 1797543433,
  "jobb": [
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
@@ -7,14 +7,6 @@
    "koad": 1797539202,
    "start": 1797539248,
    "slut": 1797540628,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1797540571,
-   "start": 1797540571,
-   "slut": 1797540580,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797542395,
-   "start": 1797542395
+   "start": 1797542395,
+   "slut": 1797543433,
+   "kod": 1
   },
   {
    "text": "avsnitt/089-baten-guppar",
