@@ -1,5 +1,5 @@
 {
- "at": 1797524889,
+ "at": 1797524892,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/fordon/bil",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/094-frukten-dansar/scener/stills.sh",
    "vad": "render",
-   "koad": 1797524831
+   "koad": 1797524831,
+   "start": 1797524891
   },
   {
    "text": "avsnitt/079-leoparden-sager-god-natt-i-boken/grind2/p.mjs",
