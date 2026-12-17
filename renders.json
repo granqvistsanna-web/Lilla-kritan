@@ -1,5 +1,5 @@
 {
- "at": 1797541854,
+ "at": 1797541913,
  "jobb": [
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
@@ -7,14 +7,6 @@
    "koad": 1797539202,
    "start": 1797539248,
    "slut": 1797540628,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/078-raven-och-paraplyet-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797539914,
-   "start": 1797540124,
-   "slut": 1797540263,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "avsnitt/087-flygplanet",
    "vad": "sätter ihop",
    "koad": 1797541832,
-   "start": 1797541832
+   "start": 1797541832,
+   "slut": 1797541912,
+   "kod": 0
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
