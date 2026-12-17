@@ -106,6 +106,7 @@ h2.sec:first-of-type { margin-top: 0; }
 .todo-ep h3 { margin: 0; padding: var(--s-6) 0 var(--s-3); border-bottom: 1px solid var(--hairline); display: flex; gap: var(--s-4); align-items: center; font: 500 16px var(--font-ui); }
 .todo-ep h3 button { border: 0; background: none; padding: 0; cursor: pointer; color: var(--ink); text-align: left; font: inherit; }
 .todo-ep h3 button:hover { color: var(--ink-3); }
+.todo-ep h3 .st { display: flex; gap: var(--s-3); align-items: center; font: 400 13px var(--font-ui); color: var(--ink-3); }
 .item { display: grid; grid-template-columns: auto 58px minmax(0, 1fr) auto; gap: var(--s-6); align-items: start; padding: var(--s-6) 0; border-top: 1px solid var(--hairline); }
 .todo-ep .item:first-of-type, .comments .item:first-child { border-top: 0; }
 .item .t { font: 500 13px/26px var(--font-code); border-radius: var(--r-pill); border: 0; background: var(--wash); color: var(--ink); cursor: pointer; text-align: center; transition: background var(--t-color), transform var(--t-press) var(--spring); }
@@ -537,17 +538,23 @@ function itemRow(i, withDel) {
     ${withDel ? `<button class="del" type="button" data-del="${esc(i.id)}" aria-label="Ta bort">×</button>` : ""}</div>`;
 }
 const bySec = (a, b) => (a.sec - b.sec) || ((a.at || 0) - (b.at || 0));
+let todoF = "alla";
+$("#todoBody").addEventListener("click", e => { const b = e.target.closest("[data-tf]"); if (b) { todoF = b.dataset.tf; renderTodo(); } });
 function renderTodo() {
   const open = openItems().filter(i => !isShort(i.ep)), eps = [...new Set(open.map(i => i.ep))].map(id => ({ id })).sort(byType);
   const nPagar = ALL.filter(e => !isBg(e.id) && statusOf(e.id) === "pagar").length, nPlan = ALL.filter(e => !isBg(e.id) && statusOf(e.id) === "plan").length;
   $("#todoLead").textContent = !loaded ? "Laddar…" : `${open.length} öppna i ${eps.length} ${eps.length === 1 ? "video" : "videor"}, ${nPagar} pågår, ${nPlan} planerade.`;
-  const fb = eps.length ? eps.map(e => `<div class="todo-ep"><h3><button type="button" data-go="${esc(e.id)}">${esc(titleOf(e.id))}</button><span class="dot ${statusOf(e.id)}"></span><span class="cnt">${open.filter(i => i.ep === e.id).length}</span></h3>
+  const fb = eps.length ? eps.map(e => `<div class="todo-ep"><h3><button type="button" data-go="${esc(e.id)}">${esc(titleOf(e.id))}</button><span class="st"><span class="dot ${statusOf(e.id)}"></span>${esc(statusText(e.id))}</span><span class="cnt">${open.filter(i => i.ep === e.id).length}</span></h3>
     ${open.filter(i => i.ep === e.id).sort(bySec).map(i => itemRow(i, false)).join("")}</div>`).join("")
     : `<div class="empty">${loaded ? "Ingen öppen feedback. Allt är fixat." : "Laddar…"}</div>`;
   // Pågående och planerade videor (även shorts), under feedbacken
   const wip = [["pagar", "Pågår"], ["plan", "Planerade"]].map(([st, n]) => [n, ALL.filter(e => !isBg(e.id) && statusOf(e.id) === st).sort(byType)]).filter(g => g[1].length);
-  put($("#todoBody"), `<h2 class="sec">Öppen feedback <span class="cnt">${open.length || ""}</span></h2><div class="panel">${fb}</div>`
-    + wip.map(([n, list]) => `<h2 class="sec">${n} <span class="cnt">${list.length}</span></h2><div class="panel"><div class="rows">${list.map(e => { const d = rDate(V(e.id).rendered), c = openItems().filter(i => i.ep === e.id).length;
+  const secs = [["fb", "Öppen feedback", open.length]].concat(wip.map(([n, list]) => [n === "Pågår" ? "pagar" : "plan", n, list.length]));
+  if (!secs.some(x => x[0] === todoF)) todoF = "alla";
+  const chips = `<div class="filters">${[["alla", "Alla"], ...secs].map(([k, n, c]) => `<button class="chip" type="button" data-tf="${k}" aria-pressed="${k === todoF}">${n}${c != null ? ` <span class="cnt">${c}</span>` : ""}</button>`).join("")}</div>`;
+  const show = k => todoF === "alla" || todoF === k;
+  put($("#todoBody"), chips + (show("fb") ? `<h2 class="sec">Öppen feedback <span class="cnt">${open.length || ""}</span></h2><div class="panel">${fb}</div>` : "")
+    + wip.filter(([n]) => show(n === "Pågår" ? "pagar" : "plan")).map(([n, list]) => `<h2 class="sec">${n} <span class="cnt">${list.length}</span></h2><div class="panel"><div class="rows">${list.map(e => { const d = rDate(V(e.id).rendered), c = openItems().filter(i => i.ep === e.id).length;
       return `<button class="vrow" type="button" data-go="${esc(e.id)}"><span class="num">${esc(e.id)}</span><span class="name">${esc(shortName(e.id))}</span>
       <span class="st"><span class="dot ${statusOf(e.id)}"></span>${esc(statusText(e.id))}</span><span class="when">${d ? esc(when(d, true)) : "–"}</span>
       <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join("")}</div></div>`).join(""));
