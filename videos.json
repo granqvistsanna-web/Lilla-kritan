@@ -17969,11 +17969,11 @@
   "approved": 1797406611995
  },
  "069-pl": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/069-pl-1216-1812.mp4",
-  "duration": 260.9,
-  "rendered": "2026-12-16 18:12 (polska rader rättade efter QA 16/12: rad 48)",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/069-pl-1217-1551.mp4",
+  "duration": 259.8,
+  "rendered": "2026-12-17 15:51 (slutrendering)",
   "file": "avsnitt/069-raven-och-applena-i-boken/film/avsnitt-069-pl.mp4",
-  "status": "klar",
+  "status": "granska",
   "approved": 1797429068873
  },
  "049-pl": {
