@@ -1,5 +1,5 @@
 {
- "at": 1797524785,
+ "at": 1797524798,
  "jobb": [
   {
    "text": "produktion/three-rum/popupbok/kedja-prov",
@@ -15,14 +15,6 @@
    "koad": 1797524147,
    "start": 1797524268,
    "slut": 1797524342,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/grind2/p.mjs",
-   "vad": "render",
-   "koad": 1797524175,
-   "start": 1797524250,
-   "slut": 1797524257,
    "kod": 0
   },
   {
@@ -61,7 +53,9 @@
    "text": "produktion/three-rum/popupbok/kedja-prov",
    "vad": "förhandsvisning",
    "koad": 1797524392,
-   "start": 1797524783
+   "start": 1797524783,
+   "slut": 1797524797,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/fordon/buss",
