@@ -13667,9 +13667,11 @@
   "duration": 40.9,
   "rendered": "2026-12-13 13:19 (ny version 13/12)",
   "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/shorts/03-vems-spar-ar-det.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Kaninen och stjärnorna i boken: Vems spår är det?",
-  "approved": 1797316478869
+  "approved": 1797316478869,
+  "publish": "2026-12-30 17:00",
+  "youtube": "https://youtube.com/shorts/j9S31sGULhg"
  },
  "JP-short-064-3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/JP-short-064-3-1209-2319.mp4",
