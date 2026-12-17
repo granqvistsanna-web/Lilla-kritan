@@ -1,4 +1,4 @@
-# Avsnitt 099 – Dinon och ägget i boken (plan)
+# Avsnitt 099 – Dinon och ägget i boken
 
 En bok i **Kritans bok** ([`format/kritans-bok.md`](../../format/kritans-bok.md)). Ett uppslag, lila dinon och tio små dinosaurier som kläcks. Ingen sång.
 
@@ -8,9 +8,9 @@ Idé: punkt 9 i researchen om amerikansk barn-YouTube ([`produktion/youtube/kana
 
 | Grind | Status | Underlag |
 |---|---|---|
-| 1 · Manus | ⏳ föreslaget 2026-12-17 | den här filen, [`rost.txt`](rost.txt) |
+| 1 · Manus | ✅ Sanna 2026-12-17 (*"Approve, record voice"*), med förslagen under Öppet | den här filen, [`rost.txt`](rost.txt) |
 | 2 · Rekvisita | ✅ valda 2026-12-17 (dino 3, bo 1, bro 2), urklippta och delade; rigg-provet godkänt 2026-12-17 | [`bildlista.md`](bildlista.md), [`grind2/tagningar.jpg`](grind2/tagningar.jpg) |
-| 3 · Röst | inte börjad | – |
+| 3 · Röst | ⏳ inspelad 2026-12-17 (Eleven v4, Malin, hela manuset i en tagning, 81 s), delad i 32 filer, toppen −3 dBFS, 77 s röst. Whisper-koll: alla rader stämmer, utom att 03 hörs som *"Kvitan"* (lyssna). Väntar på Sanna | `produktion/ljud-original/roster/dinon-och-agget-i-boken/tagning-1.mp3`, `assets/ljud/roster/dinon-och-agget-i-boken/`, [`ljud/provlyssna-099-rost.m4a`](ljud/provlyssna-099-rost.m4a) |
 | 4 · Ljud | inte börjad | – |
 | 5 · Animatik | inte börjad | – |
 | 6 · Scenen | inte börjad | – |
@@ -182,7 +182,7 @@ Ur ljudbanken: `knack` (075 knäckte äggen med den), `rull`, `tra-knarr`, `gasp
 - [x] Inget läskigt: inga vrål, inga tänder, ingen vulkan, ägget rullar sakta
 - [x] Inget går genom något: ägget i boet och inte genom kanten, tassarna på ägget, de små ur skalet och inte genom det, inget kort genom bron
 
-## Öppet (förslag i parentes)
+## Öppet – beslutat 2026-12-17 (Sanna godkände förslagen i parentes med manuset)
 
 1. **Tio exemplar av samma statist:** regeln är högst två nya statister. Det här är en, i tio färger. (Går bra, som 033:s tandborstar.)
 2. **Äggens färger:** ska alla tio ägg vara gräddvita med prickar, eller ha samma ton som dinon inuti? (Svag ton, så att barnet ser vilken färg som kommer.)
