@@ -1,5 +1,5 @@
 {
- "at": 1797538000,
+ "at": 1797538337,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -126,6 +126,11 @@
    "vad": "förhandsvisning",
    "koad": 1797537998,
    "start": 1797537998
+  },
+  {
+   "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
+   "vad": "förhandsvisning",
+   "koad": 1797538336
   }
  ]
 }
