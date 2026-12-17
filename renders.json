@@ -1,5 +1,5 @@
 {
- "at": 1797538351,
+ "at": 1797538392,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -7,14 +7,6 @@
    "koad": 1797535830,
    "start": 1797535830,
    "slut": 1797536263,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/097-motsatser-i-boken-2/storyboard/bygg.mjs",
-   "vad": "render",
-   "koad": 1797535834,
-   "start": 1797536195,
-   "slut": 1797536238,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
    "vad": "förhandsvisning",
    "koad": 1797538336,
-   "start": 1797538336
+   "start": 1797538336,
+   "slut": 1797538392,
+   "kod": 0
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
