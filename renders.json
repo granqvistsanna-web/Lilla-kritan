@@ -1,14 +1,6 @@
 {
- "at": 1797487621,
+ "at": 1797487734,
  "jobb": [
-  {
-   "text": "produktion/youtube/pussel/pussel-prov.py",
-   "vad": "render",
-   "koad": 1797459933,
-   "start": 1797459933,
-   "slut": 1797460062,
-   "kod": 0
-  },
   {
    "text": "avsnitt/085-fyrkant-trekant-cirkel",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/bilderbok-intro --en",
    "vad": "sätter ihop",
    "koad": 1797487619,
-   "start": 1797487619
+   "start": 1797487619,
+   "slut": 1797487733,
+   "kod": 0
   }
  ]
 }
