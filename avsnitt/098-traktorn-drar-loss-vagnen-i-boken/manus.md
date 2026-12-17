@@ -10,8 +10,8 @@ Idé: USA-researchen 2026-12-17 (idé 6, [`produktion/youtube/kanal-en/usa-resea
 |---|---|---|
 | 1 · Manus | ✅ Sanna 2026-12-17 (*"Godkänt, spela in"*), med rättelserna (fråga 12, verbet på jobbet, hej då-ordningen) och de tre öppna frågorna enligt förslagen | den här filen, [`rost.txt`](rost.txt) |
 | 2 · Rekvisita | inget nytt behövs (se *Uppslaget*) | – |
-| 3 · Röst | ⏳ 2026-12-17: hela manuset i en tagning (Eleven v4, Malin, 55 s), delad i 29 filer, toppen −3 dBFS, 53 s röst. Whisper-koll: alla rader stämmer, utom att 20 hörs som *"ett ättle"* (samma som i en tidigare godkänd tagning, troligen whisper) och 21 som *"Mooms"*. Väntar på Sanna | `produktion/ljud-original/roster/traktorn-drar-loss-vagnen-i-boken/tagning-1.mp3`, `assets/ljud/roster/traktorn-drar-loss-vagnen-i-boken/`, [`ljud/provlyssna-098-rost.m4a`](ljud/provlyssna-098-rost.m4a) |
-| 4 · Ljud | inte börjad | – |
+| 3 · Röst | ✅ Sanna 2026-12-17 (*"Rösten OK"*). Inspelad 2026-12-17: hela manuset i en tagning (Eleven v4, Malin, 55 s), delad i 29 filer, toppen −3 dBFS, 53 s röst. Whisper-koll: alla rader stämmer, utom att 20 hörs som *"ett ättle"* (samma som i en tidigare godkänd tagning, troligen whisper) och 21 som *"Mooms"* (Sanna lyssnade, godkänd) | `produktion/ljud-original/roster/traktorn-drar-loss-vagnen-i-boken/tagning-1.mp3`, `assets/ljud/roster/traktorn-drar-loss-vagnen-i-boken/`, [`ljud/provlyssna-098-rost.m4a`](ljud/provlyssna-098-rost.m4a) |
+| 4 · Ljud | ⏳ 2026-12-17: allt finns i ljudbanken utom lerljuden och ett nära traktorbrum. 42 bitar ur sex lerljud (CC0) och fyra traktorljud (tre CC0, ett CC BY) från Openverse, plus bankens `tuff-tuff`, `brum`, `puff`, `plopp`, `plupp` och `plask`, i en provlyssning. Väntar på Sanna | [`ljud/provlyssna-098-ljud.m4a`](ljud/provlyssna-098-ljud.m4a), [`ljud/provlyssna-098-ljud.md`](ljud/provlyssna-098-ljud.md), original i `produktion/ljud-original/effekter/098-openverse/` |
 | 5 · Animatik | inte börjad | – |
 | 6 · Scenen | inte börjad | – |
 
