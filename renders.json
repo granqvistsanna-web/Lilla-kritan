@@ -1,14 +1,6 @@
 {
- "at": 1797521367,
+ "at": 1797521402,
  "jobb": [
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
-   "vad": "förhandsvisning",
-   "koad": 1797516273,
-   "start": 1797516739,
-   "slut": 1797517720,
-   "kod": 0
-  },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "kontroll",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/aubergine",
    "vad": "render",
    "koad": 1797521365,
-   "start": 1797521365
+   "start": 1797521365,
+   "slut": 1797521402,
+   "kod": 0
   }
  ]
 }
