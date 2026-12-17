@@ -345,6 +345,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Ekorren med svansen som paraply | [ekorre-regn.md](ekorre-regn.md) | – (struken ur 078, sparad) |
 | Musen i boken | [mus-bok.md](mus-bok.md) | – (ersatt av den runda i 078, sparad) |
 | Musen (fyra ben, rund) | [mus-fyra.md](mus-fyra.md) | 078 |
+| Den lilla dinon (fyra ben, rund) | [dino-fyra.md](dino-fyra.md) | 099 |
 | Igelkotten (fyra ben, rund) | [igelkott-fyra.md](igelkott-fyra.md) | 078 |
 | Fågelskrämman | [fagelskramma.md](fagelskramma.md) | 080 |
 | Lyktan | [lyktan.md](lyktan.md) | 079 |

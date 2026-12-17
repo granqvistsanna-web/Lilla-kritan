@@ -1,6 +1,6 @@
 # Avsnitt 099 – Dinon och ägget
 
-En bok i **Kritans bok** ([`format/kritans-bok.md`](../../format/kritans-bok.md)). Ett uppslag, lila dinon och tio små dinosaurier som kläcks. Ingen sång.
+En bok i **Kritans bok** ([`format/kritans-bok.md`](../../format/kritans-bok.md)). Ett uppslag, lila dinon och fem små dinosaurier som kläcks. Ingen sång.
 
 Idé: punkt 9 i researchen om amerikansk barn-YouTube ([`produktion/youtube/kanal-en/usa-research-2026-12-17.md`](../../produktion/youtube/kanal-en/usa-research-2026-12-17.md), del 2). Förebilden är formatet hos Pok Pok och ChupiChapa, där dinosaurievideorna ofta är kanalernas bästa bland de senaste. Bara formatet lånas: ett ägg kläcks och sedan räknas dinosaurierna. Sanna valde variant A, *Ägget som rullade bort*, den 17/12 (varianterna B, *Vem kommer och hälsar?*, och C, Kritans musik med 084:s sång, valdes bort). Replikerna är Claudes förslag.
 
@@ -9,11 +9,11 @@ Idé: punkt 9 i researchen om amerikansk barn-YouTube ([`produktion/youtube/kana
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ Sanna 2026-12-17 (*"Approve, record voice"*), med förslagen under Öppet | den här filen, [`rost.txt`](rost.txt) |
-| 2 · Rekvisita | ✅ valda 2026-12-17 (dino 3, bo 1, bro 2), urklippta och delade; rigg-provet godkänt 2026-12-17 | [`bildlista.md`](bildlista.md), [`grind2/tagningar.jpg`](grind2/tagningar.jpg) |
-| 3 · Röst | ✅ Sanna 2026-12-17 (*"Voice OK"*). Inspelad 2026-12-17 (Eleven v4, Malin, hela manuset i en tagning, 81 s), delad i 32 filer, toppen −3 dBFS, 77 s röst. Whisper-koll: alla rader stämmer, utom att 03 hörs som *"Kvitan"* (Sanna lyssnade, godkänd) | `produktion/ljud-original/roster/dinon-och-agget-i-boken/tagning-1.mp3`, `assets/ljud/roster/dinon-och-agget-i-boken/`, [`ljud/provlyssna-099-rost.m4a`](ljud/provlyssna-099-rost.m4a) |
+| 2 · Rekvisita | ✅ valda 2026-12-17 (dino 3, bo 1, bro 2), urklippta och delade; rigg-provet godkänt 2026-12-17. **Ny liten dino på fyra ben**, fem i stället för tio: ✅ Sanna 2026-12-17 (*"Yes, use them"*), sovposen också | [`bildlista.md`](bildlista.md), [`grind2/tagningar.jpg`](grind2/tagningar.jpg) |
+| 3 · Röst | ✅ Sanna 2026-12-17 (*"Voice OK"*). Inspelad 2026-12-17 (Eleven v4, Malin, hela manuset i en tagning, 81 s), delad i 32 filer, toppen −3 dBFS, 77 s röst. Whisper-koll: alla rader stämmer, utom att 03 hörs som *"Kvitan"* (Sanna lyssnade, godkänd). ⏳ **Rad 24 ska spelas in om** (till fem), väntar på Sannas ja | `produktion/ljud-original/roster/dinon-och-agget-i-boken/tagning-1.mp3`, `assets/ljud/roster/dinon-och-agget-i-boken/`, [`ljud/provlyssna-099-rost.m4a`](ljud/provlyssna-099-rost.m4a) |
 | 4 · Ljud | ✅ Sanna 2026-12-17 (*"use"*: Claudes förslag). Lila dinon runda 2 (djupare och lugnare, *"Deeper, rounder, Softer, calmer"*), pipen ur runda 1. I ljudbanken: `rar-hej`, `rar-svar`, `rar-oj`, `rar-undrar`, `rar-glad` (2 var), `pip-dino` (3), `pip-dino-trott` (2). Allt annat fanns | [`ljud/provlyssna-099-sfx.md`](ljud/provlyssna-099-sfx.md), [`ljud/provlyssna-099-sfx-2.md`](ljud/provlyssna-099-sfx-2.md), `assets/ljud/effekter/README.md` |
-| 5 · Animatik | ✅ berättelsen och takten Sanna 2026-12-17 (*"Approve, start gate 6"*). Samma kväll ny värld **utan bok**: *"make more dino scene and not book"*, *"style scene so its more visally stunning"*, *"more dino themed"*. Nya stillbilder och animatik i dinodalen, ⏳ väntar på Sanna | `storyboard/animatik.mp4` (2:37), `storyboard/kontaktark.jpg`, `scener/boken/dalen.js` |
-| 6 · Scenen | påbörjad: världen (`dalen.js`) klar att granska, rörelsen inte börjad | – |
+| 5 · Animatik | ✅ berättelsen och takten Sanna 2026-12-17 (*"Approve, start gate 6"*). Samma kväll ny värld **utan bok**: *"make more dino scene and not book"*, *"style scene so its more visally stunning"*, *"more dino themed"*. Dinodalen ✅ (*"yes build in subsession opus"*). Stillbilderna uppdaterade till fem små på fyra ben; `animatik.mp4` är ännu den med tio | `storyboard/animatik.mp4` (2:37), `storyboard/kontaktark.jpg`, `scener/boken/dalen.js` |
+| 6 · Scenen | ⏳ rörelsen byggs i en egen session (Opus); långhalsen i bakgrunden rör sig (`dalen.js`). Förhandsvisningen väntar på de små och rad 24 | `scener/boken/` |
 
 ## Kort
 
@@ -22,11 +22,11 @@ Idé: punkt 9 i researchen om amerikansk barn-YouTube ([`produktion/youtube/kana
 | **Titel** | Dinon och ägget (avsnitt 99) |
 | **Pärm och siluett** | **grön** pärm (förslag `#5FA05A`, bladgrön), siluetten är **det prickiga ägget** |
 | **Figur (1)** | **lila dinon** ([`dinon-disa`](../../karaktarer/dinon-disa.md), v2-rigg och uttryckssida från 033). Heter *lila dinon* i det som sägs, som i 033 |
-| **Statist (1 ny)** | **den lilla dinon** (**ny**), en bild i tio färger som byts i kod, som 033:s tandborstar. Statisterna säger inget och pratar inte med Malin. Ett litet pip och små hopp |
+| **Statist (1 ny)** | **den lilla dinon** (**ny**), på fyra ben ([`dino-fyra`](../../rekvisita/dino-fyra.md)), en rigg i fem färger som byts i kod. Statisterna säger inget och pratar inte med Malin. Ett litet pip och små hopp |
 | **Plats (1)** | **dalen med stora blad**: ett uppslag med kullar, stora palmblad, en blå sjö tvärs över uppslaget, och boet på andra sidan sjön. Dag hela tiden. Inga vulkaner, inget mörkt |
 | **Kritans teckningar (2)** | 1. **ägget**: ett stort prickigt ägg på gräset. 2. **bron**: en liten bro av trä över vattnet |
-| **Kärna** | Kritan ritar ett ägg. Lila dinon hittar det, men ägget rullar och hör hemma i boet på andra sidan vattnet. Kritan ritar en bro, och lila dinon rullar ägget hem. I boet ligger nio ägg till. Ägget vi bar dit kläcks först, sedan ett till, sedan alla de andra. Vi räknar: tio små dinosaurier. De följer lila dinon och lägger sig sedan att sova i boet. |
-| **Känslan** | Barnet letar efter boet, gissar vad kritan ritar och vem som är i ägget, och räknar en gång till tio |
+| **Kärna** | Kritan ritar ett ägg. Lila dinon hittar det, men ägget rullar och hör hemma i boet på andra sidan vattnet. Kritan ritar en bro, och lila dinon rullar ägget hem. I boet ligger fyra ägg till. Ägget vi bar dit kläcks först, sedan ett till, sedan alla de andra. Vi räknar: fem små dinosaurier. De följer lila dinon och lägger sig sedan att sova i boet. |
+| **Känslan** | Barnet letar efter boet, gissar vad kritan ritar och vem som är i ägget, och räknar en gång till fem |
 | **Musik** | ingen ny. Bokens E (Storybook Lullaby) i intro och slut, som i alla böcker |
 
 ## Så skiljer den sig
@@ -34,7 +34,7 @@ Idé: punkt 9 i researchen om amerikansk barn-YouTube ([`produktion/youtube/kana
 | Avsnitt | Det som fanns där | Här |
 |---|---|---|
 | 033 | lila dinon borstar tänderna i badrummet, i en sång | samma figur, nu i boken och med Malin |
-| 075 | hönan värper tre ägg, tre kycklingar kläcks, räknas till tre efteråt | tio ägg, och ägget vi bar dit kläcks först. Räknas till tio efteråt, med en siffra per ord |
+| 075 | hönan värper tre ägg, tre kycklingar kläcks, räknas till tre efteråt | fem ägg, och ägget vi bar dit kläcks först. Räknas till fem efteråt, med en siffra per ord |
 | 084 | grodan smyger fram till tre ägg, sången räknar till tre | inget smygande, och barnet letar efter boet |
 | 073 | kritan ritar ett fågelbo | boet finns från början. Kritans andra teckning är bron |
 
@@ -47,12 +47,12 @@ Idé: punkt 9 i researchen om amerikansk barn-YouTube ([`produktion/youtube/kana
 | **Sjön** tvärs över uppslaget, mellan dinon (fram) och boet (bak) | kod, som 062:s damm (ringar, glitter) | kod |
 | **Stenar** vid sjökanten | kod | kod |
 | **Ägget** (kritans teckning 1) | `agg-abc` med prickar och svag grön ton i kod | finns (prickarna i kod) |
-| **Boet** med nio ägg, på andra sidan sjön | Flow | **ny** |
+| **Boet** med fyra ägg, på andra sidan sjön | Flow | **ny** |
 | **Bron** (kritans teckning 2) | Flow | **ny** |
-| **Den lilla dinon** i tio färger | Flow | **ny** |
+| **Den lilla dinon** på fyra ben, i fem färger | Flow | **ny** |
 | **Äggskalen**: ägget delas i en sicksack i kod, överdelen blir en liten hatt | kod | kod |
 
-Tio små dinor och lila dinon på ett uppslag är trångt. **Förslag:** boet står bakom sjön till höger. De små skuttar ur boet i en båge framför det, i två rader om fem, så att alla tio syns i halvbild när de räknas. Lila dinon står till vänster om dem.
+**Fem i stället för tio** (Sanna 2026-12-17: *"they are a bit too tiny, maybe we should do 5 max"*). Boet står bakom sjön till höger. De små skuttar ur boet och ställer sig i en rad framför det, så att alla fem syns i halvbild när de räknas. Lila dinon står till vänster om dem.
 
 ## Så rör det sig
 
@@ -69,7 +69,7 @@ Tio små dinor och lila dinon på ett uppslag är trångt. **Förslag:** boet st
 | Hopp, hopp, hopp | lila dinon går längs sjön, de små skuttar efter i en rad, små lugna hopp |
 | Sova | de små gäspar och kryper ner i boet, blundar och lägger sig på sidan. Lila dinon står kvar och vinkar |
 
-**Prov i grind 2 (stillbilder):** P1 uppslaget med sjön, boet och bladen, och lila dinon i helbild · P2 de tio små framför boet i två rader, så att det inte blir för trångt · P3 ägget med prickar bredvid lila dinon, i rätt storlek mot henne.
+**Prov i grind 2 (stillbilder):** P1 uppslaget med sjön, boet och bladen, och lila dinon i helbild · P2 de små framför boet, så att det inte blir för trångt · P3 ägget med prickar bredvid lila dinon, i rätt storlek mot henne.
 
 ## Rader
 
@@ -92,30 +92,30 @@ Tio små dinor och lila dinon på ett uppslag är trångt. **Förslag:** boet st
 | 13 | Lila dinon skuttar till av glädje | Tack, kritan! | `rar-glad` |
 | 14 | Lila dinon puttar ägget framför sig ut på bron, små steg, bron gungar lite | Rulla, rulla … försiktigt … | `rull`, `tra-knarr` |
 | 15 | Hon kommer över, lyfter ägget och lägger det i boet | Framme! Nu är ägget hemma i boet. | `duns-1` |
-| 16 | Kameran glider in över boet: nio ägg till, i olika färger | Oj! Så många ägg! | `glimt-1` |
+| 16 | Kameran glider in över boet: fyra ägg till, i olika färger | Oj! Så många ägg! | `glimt-1` |
 | 17 | Ägget vi bar dit vickar **först**, en paus, vickar igen | Titta! Ägget rör sig! | – |
 | 18 | Stilla. Ett knack inifrån **först**. Lila dinon lutar sig närmare. **Gisspaus 3 s** | Hör du? Vem är det där inne? | `knack` |
 | 19 | Sprickan, skalet öppnas, en liten turkos dino sträcker på sig med skalet som hatt. Paus 0,8 s | En liten dino! Hej, lilla dino! | `knack-3`, `pop-1`, `pip-dino-1` |
 | 20 | Ett ägg till kläcks, en liten gul dino | Oj! En till! | `knack-3`, `pop-1`, `pip-dino-2` |
 | 21 | Alla de andra äggen vickar samtidigt, kameran glider ut lite. Lila dinon tittar med stora ögon | Titta! Alla äggen rör sig! | `knack` |
 | 21b | **Utan ord:** äggen kläcks ett i taget i en våg, pip, pip, pip. Paus 1 s | – | `knack-3`, `pop-1`, `pip-dino-1`–`3` |
-| 22 | Alla tio tittar upp på lila dinon, som tittar tillbaka | Åh, så många små dinosaurier! | `rar-glad` |
-| 23 | Kameran glider till de små i två rader | Hur många är de? | – |
-| 24 | De små skuttar fram en i taget på sitt tal, en siffra poppar upp ovanför varje | Ett, två, tre, fyra, fem, sex, sju, åtta, nio, tio! Tio små dinosaurier! | `pop-1` per tal, `jippi-4` |
+| 22 | Alla fem tittar upp på lila dinon, som tittar tillbaka | Åh, så många små dinosaurier! | `rar-glad` |
+| 23 | Kameran glider till de små i en rad | Hur många är de? | – |
+| 24 | De små skuttar fram en i taget på sitt tal, en siffra poppar upp ovanför varje | Ett, två, tre, fyra, fem! Fem små dinosaurier! | `pop-1` per tal, `jippi-4` |
 | 25 | Lila dinon går längs sjön, de små skuttar efter i en rad | Alla följer lila dinon. Hopp, hopp, hopp! | `hopp-mjuk-1`–`3` |
 | 26 | Hela uppslaget i solen | Åh, vilken mysig dinodag! | – |
 | 27 | ✱ De små gäspar **först**. *Pausen:* lila dinon nickar och säger ett litet rar | Vad sa du, lila dinon? Ska ni sova nu? | `gaspning`, `rar-svar` |
 | 28 | De små kryper ner i boet, blundar och lägger sig på sidan | Ja, bra idé! | – |
 | 29 | Hela uppslaget | Då säger vi hej då. | – |
 | 30 | Bron gungar lite, boet glimtar | Hej då, bron! Hej då, boet! | `glimt-1` |
-| 31 | De små sover i boet, en vinkar i sömnen | Hej då, små dinosaurier! | – |
+| 31 | De små sover hoprullade i boet | Hej då, små dinosaurier! | – |
 | 32 | Lila dinon vinkar (armen bakom kroppen men högt, se `VINKA` i 033) | Och hej då, lila dinon! Vi ses! | `rar-glad` |
 | 33 | Som 080: korten ner, pärmen stängs, lila dinon skuttar in framför boken och vinkar, kritirisen | – | `prassel-tyg-1`, `landa-mjuk-1`, `hopp-mjuk-1`, `rar-glad` |
 
 ## Gissa, lära, lugnt
 
 - **Gissa (fyra gånger, 3 s var):** ägget, boet (barnet letar efter det; det syns hela tiden), bron, och vem som är i ägget.
-- **Lära:** räkna till tio **en** gång, ord för ord, med en siffra per ord. De låga talen först: *en* liten dino, *en till*, sedan alla. Antalet sist: *Tio små dinosaurier!*
+- **Lära:** räkna till fem **en** gång, ord för ord, med en siffra per ord. De låga talen först: *en* liten dino, *en till*, sedan alla. Antalet sist: *Fem små dinosaurier!*
 - **Visa, vänta, säg:** dinon nosar före frågan, ägget rullar före *"Oj!"*, tån i vattnet före frågan om vattnet, knacket före *"Hör du?"*, kläckningen i en våg utan ord, gäspningen före *"Ska ni sova nu?"*.
 - **Lugnt:** `GLES` 1,1 s. Ägget rullar sakta och stannar mjukt. De små hoppar lågt. Inga dinovrål, bara ett mjukt litet rar och små pip.
 - **Kompisar hjälper:** kritan ritar bron, och lila dinon bär hem ägget.
@@ -128,7 +128,9 @@ Tio små dinor och lila dinon på ett uppslag är trångt. **Förslag:** boet st
 
 Rekvisita görs tillsammans med Sanna. Gjorda och valda 2026-12-17, se [`bildlista.md`](bildlista.md). Prompter för Flow (Nano Banana 3, 1:1, 0 krediter):
 
-### 1. Den lilla dinon (ny statist, tio färger i kod)
+### 1. Den lilla dinon (ny statist)
+
+> Ersatt 2026-12-17 av den på fyra ben, se [`rekvisita/dino-fyra.md`](../../rekvisita/dino-fyra.md). Prompten nedan är den första, på två ben.
 
 Bild 1 = `assets/karaktarer/dinon-disa/premium/original/disa-djup.jpg` (stil och familj). Görs i en neutral turkos; de andra nio färgerna byts i kod.
 
@@ -140,7 +142,7 @@ Image 1 is a STYLE and family reference: a little lilac dinosaur. Copy its drawi
 round body with head, tail, left arm, right arm, left leg, right leg
 ```
 
-### 2. Boet med nio ägg
+### 2. Boet
 
 Bild 1 = `assets/rekvisita/fagelbo/cut/fagelbo.png`, bild 2 = `assets/rekvisita/agg-abc/cut/agg-abc.png` (stil). Äggen i boet läggs som egna kort i kod (samma ägg i olika ton), så boet görs tomt.
 
@@ -158,7 +160,7 @@ Image 1 is a STYLE reference only: copy its drawing technique exactly (flat, eve
 
 ### I kod (ingen ny bild)
 
-Ägget (`agg-abc` med prickar och en svag ton), äggskalen och sprickan, sjön, stenarna, siffrorna (klistermärken), de tio färgerna på de små.
+Ägget (`agg-abc` med prickar och en svag ton), äggskalen och sprickan, sjön, stenarna, siffrorna (klistermärken), de fem färgerna på de små.
 
 ## Ljud (grind 4)
 
@@ -172,7 +174,7 @@ Ur ljudbanken: `knack` (075 knäckte äggen med den), `rull`, `tra-knarr`, `gasp
 
 ## Regelkoll
 
-- [x] En riggad figur, en ny statist (tio exemplar i olika färger), en plats
+- [x] En riggad figur, en ny statist (fem exemplar i olika färger), en plats
 - [x] Inga djurnamn i repliker eller filnamn (*lila dinon*, *den lilla dinon*)
 - [x] Alla repliker har tagg, ingen `[excited]`, `[softly]` eller `[gently]`
 - [x] Aldrig *"Vad kan det vara?"*, inga tomma medhåll, inga utdragna ord
@@ -184,8 +186,8 @@ Ur ljudbanken: `knack` (075 knäckte äggen med den), `rull`, `tra-knarr`, `gasp
 
 ## Öppet – beslutat 2026-12-17 (Sanna godkände förslagen i parentes med manuset)
 
-1. **Tio exemplar av samma statist:** regeln är högst två nya statister. Det här är en, i tio färger. (Går bra, som 033:s tandborstar.)
-2. **Äggens färger:** ska alla tio ägg vara gräddvita med prickar, eller ha samma ton som dinon inuti? (Svag ton, så att barnet ser vilken färg som kommer.)
+1. **Fem exemplar av samma statist:** regeln är högst två nya statister. Det här är en, i fem färger. (Går bra, som 033:s tandborstar.)
+2. **Äggens färger:** ska alla ägg vara gräddvita med prickar, eller ha samma ton som dinon inuti? (Svag ton, så att barnet ser vilken färg som kommer.)
 3. **Lila dinon eller en annan dino:** 033 har också blå och röd dinon. (Lila, hon är minst och mjukast.)
 4. **Pärmens färg:** grön, eftersom 091 är gul och 090 röd. (Grön.)
-5. **Engelsk titel:** `Little Dinosaurs Hatch in the Book 🦕🥚 | Count to 10 | Little Animal Stories for Toddlers | Tiny Crayon TV`, när den svenska är godkänd.
+5. **Engelsk titel:** `Little Dinosaurs Hatch in the Book 🦕🥚 | Count to 5 | Little Animal Stories for Toddlers | Tiny Crayon TV`, när den svenska är godkänd.

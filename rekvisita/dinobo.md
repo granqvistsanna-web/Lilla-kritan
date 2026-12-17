@@ -1,8 +1,8 @@
 # Dinoboet
 
-Ett stort, brett och grunt bo på marken, lite framifrån och uppifrån: en låg rund skål av halm i ljusbrunt med en krans av mjuka gröna blad och några bruna kvistar (`#8A5A3A`, `#B07A4E`) runt kanten. Mycket bredare än högt, plats för tio ägg. Tomt: inga ägg, inga djur. Vit klistermärkeskant.
+Ett stort, brett och grunt bo på marken, lite framifrån och uppifrån: en låg rund skål av halm i ljusbrunt med en krans av mjuka gröna blad och några bruna kvistar (`#8A5A3A`, `#B07A4E`) runt kanten. Mycket bredare än högt, plats för ägg. Tomt: inga ägg, inga djur. Vit klistermärkeskant.
 
-**I 099 Dinon och ägget:** boet står på andra sidan sjön från början. Barnet letar efter det (rad 08–09), lila dinon lägger ägget i det (rad 15), tio ägg kläcks i det, och de små dinona somnar i det. Äggen läggs som egna kort i kod (`agg-abc`), var och en på sitt eget djup.
+**I 099 Dinon och ägget:** boet står på andra sidan sjön från början. Barnet letar efter det (rad 08–09), lila dinon lägger ägget i det (rad 15), fem ägg kläcks i det, och de små dinona somnar i det. Äggen läggs som egna kort i kod (`agg-abc`), var och en på sitt eget djup.
 
 **Urklippet:** `cut/dinobo.png` (1649 × 1086), kant 11 px (ca 1 % av höjden). **Kontur:** `cut/dinobo-kontur.json` (`kontur.py --krymp 11`), om kritan ska rita det någon gång.
 

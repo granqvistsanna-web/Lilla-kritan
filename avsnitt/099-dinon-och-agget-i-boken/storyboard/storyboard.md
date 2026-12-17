@@ -2,7 +2,7 @@
 
 En stillbild per rad i [`manus.md`](../manus.md) (21b är kläckningsvågen utan ord, 24 är två bilder). **Sedan 2026-12-17 kväll utan bok** (Sanna: *"make more dino scene and not book"*, *"style scene so its more visally stunning"*, *"more dino themed"*): en hel dinodal i [`../scener/boken/dalen.js`](../scener/boken/dalen.js), samma värld som filmen får. Figurerna är platta kort ur `kort.html`. Rörelserna kommer i grind 6.
 
-**Längd:** 2:37.2 utan outro (ingen logga) (räknat av bygg.mjs ur raderna).
+**Längd:** 2:34.1 utan outro (ingen logga) (räknat av bygg.mjs ur raderna).
 
 **Dalen, bakifrån och fram:** himlen (turkos till persika) med solen och några moln, en rund vulkan i dis med en molnpuff, en snäll långhals långt borta, två rader djungel, klippan med vattenfallet, sjön som smalnar till en å under bron, gräset med fotspår, palmer, ormbunkar, stora blad och stenar med fossil. Allt i kod utom palmbladet (`palmblad-abc`), solen och molnen. Vattenfallet, växterna, puffen och långhalsen rör sig i `lev(t)`.
 
@@ -30,24 +30,24 @@ En stillbild per rad i [`manus.md`](../manus.md) (21b är kläckningsvågen utan
 | [13](frames/13.jpg) | 1:01.8 | 2.5 s | Lila dinon vid bron | *"Tack, kritan!"* (1:02.1) | Lila dinon skuttar till av glädje | rar-glad-1 |
 | [14](frames/14.jpg) | 1:04.3 | 5.2 s | Bron | *"Rulla, rulla … försiktigt …"* (1:04.9) | Lila dinon puttar ägget framför sig ut på bron, små steg, bron gungar lite | rull-2, tra-knarr-1 |
 | [15](frames/15.jpg) | 1:09.5 | 4.8 s | Boet | *"Framme! Nu är ägget hemma i boet."* (1:10.5) | Hon kommer över, lyfter ägget och lägger det i boet | duns-1 |
-| [16](frames/16.jpg) | 1:14.3 | 3.7 s | Boet, nära | *"Oj! Så många ägg!"* (1:14.9) | Kameran glider in över boet: nio ägg till, i olika färger | glimt-2 |
+| [16](frames/16.jpg) | 1:14.3 | 3.7 s | Boet, nära | *"Oj! Så många ägg!"* (1:14.9) | Kameran glider in över boet: fyra ägg till, i olika färger | glimt-2 |
 | [17](frames/17.jpg) | 1:18.0 | 4.1 s | Boet, nära | *"Titta! Ägget rör sig!"* (1:19.0) | Ägget vi bar dit vickar **först**, en paus, vickar igen | – |
 | [18](frames/18.jpg) | 1:22.1 | 5.9 s | Boet, nära | *"Hör du? Vem är det där inne?"* (1:23.1) | Stilla. Ett knack inifrån **först**. Lila dinon lutar sig närmare. **Gisspaus 3 s** | knack-1 |
 | [19](frames/19.jpg) | 1:28.1 | 4.8 s | Boet, nära | *"En liten dino! Hej, lilla dino!"* (1:29.3) | Sprickan, skalet öppnas, en liten turkos dino sträcker på sig med skalet som hatt. Paus 0,8 s | knack-3, pop-1, pip-dino-1 |
 | [20](frames/20.jpg) | 1:32.9 | 3.3 s | Boet, nära | *"Oj! En till!"* (1:33.7) | Ett ägg till kläcks, en liten gul dino | knack-3, pop-2, pip-dino-2 |
 | [21](frames/21.jpg) | 1:36.2 | 4.1 s | Boet | *"Titta! Alla äggen rör sig!"* (1:36.8) | Alla de andra äggen vickar samtidigt, kameran glider ut lite. Lila dinon tittar med stora ögon | knack-1, knack-2 |
 | [21b](frames/21b.jpg) | 1:40.3 | 3.6 s | Boet | – | **Utan ord:** äggen kläcks ett i taget i en våg, pip, pip, pip. Paus 1 s | knack-3, pip-dino-1–3 |
-| [22](frames/22.jpg) | 1:43.9 | 4.1 s | De tio och lila dinon | *"Åh, så många små dinosaurier!"* (1:44.5) | Alla tio skuttar ur boet och tittar upp på lila dinon, som tittar tillbaka | rar-glad-2 |
-| [23](frames/23.jpg) | 1:47.9 | 2.7 s | De tio i två rader | *"Hur många är de?"* (1:48.4) | Kameran glider till de små i två rader | – |
-| [24a](frames/24a.jpg) | 1:50.6 | 4.5 s | De tio, en i taget | *"Ett, två, tre, fyra, fem, sex, sju, åtta, nio, tio! Tio små dinosaurier!"* (1:51.0) | De små skuttar fram en i taget på sitt tal, en siffra poppar upp ovanför varje: ett till fem | pop per tal |
-| [24b](frames/24b.jpg) | 1:55.1 | 5.6 s | De tio, en i taget | – | Sex till tio, och alla tio med sina siffror: *"Tio små dinosaurier!"* | pop per tal, jippi-4 |
-| [25](frames/25.jpg) | 2:00.7 | 4.5 s | Längs sjön | *"Alla följer lila dinon. Hopp, hopp, hopp!"* (2:01.3) | Lila dinon går längs sjön, de små skuttar efter i en rad | hopp-mjuk-1–3 |
-| [26](frames/26.jpg) | 2:05.2 | 4.0 s | Helbild | *"Åh, vilken mysig dinodag!"* (2:05.8) | Hela dalen i solen, alla är tillbaka vid boet | – |
-| [27](frames/27.jpg) | 2:09.3 | 5.5 s | Boet, de små gäspar | *"Vad sa du, lila dinon? Ska ni sova nu?"* (2:10.7) | ✱ De små gäspar **först**. *Pausen:* lila dinon nickar och säger ett litet rar | gaspning-1, pip-dino-trott-1, rar-svar-2 i pausen |
-| [28](frames/28.jpg) | 2:14.8 | 3.2 s | Boet | *"Ja, bra idé!"* (2:15.4) | De små kryper ner i boet, blundar och lägger sig på sidan | pip-dino-trott-2 |
-| [29](frames/29.jpg) | 2:18.0 | 2.4 s | Kameran glider ut | *"Då säger vi hej då."* (2:18.5) | Hela dalen, kameran glider ut | – |
-| [30](frames/30.jpg) | 2:20.4 | 3.7 s | Bron och boet | *"Hej då, bron! Hej då, boet!"* (2:20.7) | Bron gungar lite, boet glimtar | tra-knarr-2, glimt-1 |
-| [31](frames/31.jpg) | 2:24.1 | 3.1 s | Boet, nära | *"Hej då, små dinosaurier!"* (2:24.4) | De små sover i boet, en vinkar i sömnen | – |
-| [32](frames/32.jpg) | 2:27.2 | 5.5 s | Lila dinon | *"Och hej då, lila dinon! Vi ses!"* (2:27.8) | Lila dinon vinkar (armen bakom kroppen men högt) | rar-glad-1 |
-| [33](frames/33.jpg) | 2:32.7 | 4.5 s | Lila dinon, halvbild | – | Lila dinon vinkar, kritringen sluter sig runt henne (som 100 och Kritans musik, i stället för boken som stängs) | hopp-mjuk-1, rar-glad-2, musik E |
+| [22](frames/22.jpg) | 1:43.9 | 4.1 s | De fem och lila dinon | *"Åh, så många små dinosaurier!"* (1:44.5) | Alla fem skuttar ur boet och tittar upp på lila dinon, som tittar tillbaka | rar-glad-2 |
+| [23](frames/23.jpg) | 1:47.9 | 2.7 s | De fem i en rad | *"Hur många är de?"* (1:48.4) | Kameran glider till de små i en rad | – |
+| [24a](frames/24a.jpg) | 1:50.6 | 3.7 s | De fem, en i taget | *"Ett, två, tre, fyra, fem! Fem små dinosaurier!"* (1:51.0) | De små skuttar fram en i taget på sitt tal, en siffra poppar upp ovanför varje: ett till fem | pop per tal |
+| [24b](frames/24b.jpg) | 1:54.3 | 3.4 s | De fem | – | Alla fem med sina siffror: *"Fem små dinosaurier!"* | jippi-4 |
+| [25](frames/25.jpg) | 1:57.7 | 4.5 s | Längs sjön | *"Alla följer lila dinon. Hopp, hopp, hopp!"* (1:58.3) | Lila dinon går längs sjön, de små skuttar efter i en rad | hopp-mjuk-1–3 |
+| [26](frames/26.jpg) | 2:02.2 | 4.0 s | Helbild | *"Åh, vilken mysig dinodag!"* (2:02.8) | Hela dalen i solen, alla är tillbaka vid boet | – |
+| [27](frames/27.jpg) | 2:06.2 | 5.5 s | Boet, de små gäspar | *"Vad sa du, lila dinon? Ska ni sova nu?"* (2:07.6) | ✱ De små gäspar **först**. *Pausen:* lila dinon nickar och säger ett litet rar | gaspning-1, pip-dino-trott-1, rar-svar-2 i pausen |
+| [28](frames/28.jpg) | 2:11.8 | 3.2 s | Boet | *"Ja, bra idé!"* (2:12.4) | De små kryper ner i boet, blundar och lägger sig på sidan | pip-dino-trott-2 |
+| [29](frames/29.jpg) | 2:14.9 | 2.4 s | Kameran glider ut | *"Då säger vi hej då."* (2:15.4) | Hela dalen, kameran glider ut | – |
+| [30](frames/30.jpg) | 2:17.4 | 3.7 s | Bron och boet | *"Hej då, bron! Hej då, boet!"* (2:17.7) | Bron gungar lite, boet glimtar | tra-knarr-2, glimt-1 |
+| [31](frames/31.jpg) | 2:21.0 | 3.1 s | Boet, nära | *"Hej då, små dinosaurier!"* (2:21.3) | De små sover hoprullade i boet | – |
+| [32](frames/32.jpg) | 2:24.1 | 5.5 s | Lila dinon | *"Och hej då, lila dinon! Vi ses!"* (2:24.7) | Lila dinon vinkar (armen bakom kroppen men högt) | rar-glad-1 |
+| [33](frames/33.jpg) | 2:29.6 | 4.5 s | Lila dinon, halvbild | – | Lila dinon vinkar, kritringen sluter sig runt henne (som 100 och Kritans musik, i stället för boken som stängs) | hopp-mjuk-1, rar-glad-2, musik E |
 <!-- /tabell -->

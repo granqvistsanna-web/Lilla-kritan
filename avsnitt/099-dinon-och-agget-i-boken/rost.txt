@@ -21,7 +21,7 @@
 21-alla-ror-sig  [surprised] Titta! Alla äggen rör sig!
 22-sa-manga-sma  [warm] Åh, så många små dinosaurier!
 23-hur-manga  [curious] Hur många är de?
-24-tio-sma  [happy] Ett, två, tre, fyra, fem, sex, sju, åtta, nio, tio! Tio små dinosaurier!
+24-tio-sma  [happy] Ett, två, tre, fyra, fem! Fem små dinosaurier!
 25-foljer-lila-dinon  [playful] Alla följer lila dinon. Hopp, hopp, hopp!
 26-mysig-dinodag  [warm] Åh, vilken mysig dinodag!
 27-ska-ni-sova  [curious] Vad sa du, lila dinon? Ska ni sova nu?

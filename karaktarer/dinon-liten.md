@@ -1,5 +1,7 @@
 # Den lilla dinon
 
+> **Ersatt i 099** (Sanna 2026-12-17) av den på fyra ben: [`rekvisita/dino-fyra.md`](../rekvisita/dino-fyra.md). Den här, på två ben, används inte i något avsnitt. Sparad.
+
 **Art:** dinosaurie (statist) · **Favoritsak:** dinosaurie 🦕 · **Status:** ✅ Delar och rigg godkända av Sanna 2026-12-17 ("Ja, ser bra ut")
 
 > Gjord för **099 Dinon och ägget**: tio små dinosaurier kläcks i boet, en bild i tio färger som byts i kod (som 033:s tandborstar). En **statist**: säger inget, pratar inte med Malin, bara ett litet pip, små hopp och små steg. Heter *den lilla dinon* / *de små dinosaurierna* i det som sägs. Från samma familj som lila dinon ([`dinon-disa`](dinon-disa.md)): ögon, kinder och mun sitter på nästan exakt samma ställen.

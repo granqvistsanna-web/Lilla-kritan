@@ -1,0 +1,103 @@
+{
+ "storlek": 1024,
+ "kropp": "cut/dino-body.png",
+ "lager": [
+  "svans",
+  "ben-1",
+  "ben-3",
+  "ben-2",
+  "ben-4",
+  "body",
+  "ora-1",
+  "ora-2",
+  "huvud"
+ ],
+ "delar": {
+  "huvud": {
+   "fil": "cut/dino-huvud.png",
+   "vridpunkt": [
+    511,
+    664
+   ]
+  },
+  "ora-1": {
+   "fil": "cut/dino-ora-1.png",
+   "vridpunkt": [
+    376,
+    305
+   ]
+  },
+  "ora-2": {
+   "fil": "cut/dino-ora-2.png",
+   "vridpunkt": [
+    517,
+    332
+   ]
+  },
+  "ben-3": {
+   "fil": "cut/dino-ben-3.png",
+   "vridpunkt": [
+    425,
+    946
+   ]
+  },
+  "ben-4": {
+   "fil": "cut/dino-ben-4.png",
+   "vridpunkt": [
+    491,
+    960
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/dino-ben-1.png",
+   "vridpunkt": [
+    647,
+    946
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/dino-ben-2.png",
+   "vridpunkt": [
+    713,
+    960
+   ]
+  },
+  "svans": {
+   "fil": "cut/dino-svans.png",
+   "vridpunkt": [
+    835,
+    692
+   ]
+  }
+ },
+ "oga": [
+  [
+   267,
+   531,
+   51
+  ],
+  [
+   524,
+   531,
+   51
+  ]
+ ],
+ "mun": [
+  395,
+  603,
+  96
+ ],
+ "kinder": [
+  [
+   202,
+   625,
+   55
+  ],
+  [
+   588,
+   625,
+   55
+  ]
+ ],
+ "kind_farg": "#F296A0"
+}
