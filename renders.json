@@ -1,14 +1,6 @@
 {
- "at": 1797495957,
+ "at": 1797496051,
  "jobb": [
-  {
-   "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1797484939,
-   "start": 1797484939,
-   "slut": 1797485134,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/bilderbok-intro --en",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797495955,
-   "start": 1797495955
+   "start": 1797495955,
+   "slut": 1797496050,
+   "kod": 0
   }
  ]
 }
