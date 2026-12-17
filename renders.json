@@ -1,5 +1,5 @@
 {
- "at": 1797529868,
+ "at": 1797529876,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/boken/stillbilder.mjs",
@@ -120,6 +120,11 @@
    "start": 1797529842,
    "slut": 1797529867,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
+   "vad": "kontroll",
+   "koad": 1797529876
   }
  ]
 }
