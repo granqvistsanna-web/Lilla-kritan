@@ -1997,9 +1997,11 @@
   "duration": 20.5,
   "rendered": "2026-12-13 20:18 (utan flaggan)",
   "file": "produktion/youtube/shorts/gissa/arstider/pulka/pulka-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Gissa årstider: pulka",
-  "approved": 1797194468963
+  "approved": 1797194468963,
+  "publish": "2026-12-29 17:00",
+  "youtube": "https://youtube.com/shorts/NYX6RQ9rjSE"
  },
  "GA-blomma": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/GA-blomma-1213-2033.mp4",
