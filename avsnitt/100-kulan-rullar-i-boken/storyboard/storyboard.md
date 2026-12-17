@@ -1,6 +1,6 @@
 # Storyboard – Avsnitt 100 Kulan rullar i boken (grind 5)
 
-En stillbild per rad i [`manus.md`](../manus.md), räkningen (rad 18) och färgerna (rad 27) en bild per ord. Ett uppslag, inga sidvändningar. Ritade i three.js-boken av `bygg.mjs` (`scen.js`), byggd på det godkända provet (`produktion/three-rum/popupbok/kedja-prov/kedja.js`) och förlängd med rutschkanan, bäcken, träbron från 099, hinken och ringklockan. Rörelserna kommer i grind 6.
+En stillbild per rad i [`manus.md`](../manus.md), räkningen (rad 18) och färgerna (rad 27) en bild per ord. Ett uppslag, inga sidvändningar. Ritade i three.js-boken av `bygg.mjs` (`scen.js`), byggd på det godkända provet (`produktion/three-rum/popupbok/kedja-prov/kedja.js`) och förlängd med rutschkanan, bäcken, träbron från 099, hinken och ringklockan. **2026-12-17 (Sanna):** den vanliga röda kritan (`kritaBild` ur `verktyg/kritan-ritar.js`), rutschkanan och gungbrädan i 3D utan vita kanter (en färg per sak, som Kritans musik), bäcken i 062-dammens stil med låg krämvit kant, hinken och klockan framflyttade från hörnet vid trädet. Rörelserna kommer i grind 6.
 
 **Längd:** 1:57.4 utan outro (ingen logga) (räknat av bygg.mjs ur raderna).
 

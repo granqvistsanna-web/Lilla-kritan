@@ -28,10 +28,11 @@ const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
 p.on('pageerror', e => console.error('sidfel:', e.message));
 await p.goto(`http://localhost:${srv.address().port}/${HÄR.slice(ROT.length)}scen.html`);
 await p.waitForFunction(() => window.klar, null, { timeout: 120000 });
+await p.evaluate(() => new Promise(r => { const i = new Image(); i.onload = r; i.src = KRITAN.BILD; }));
 await mkdir(HÄR + 'frames', { recursive: true });
 for (const r of RADER) {
   await p.evaluate(s => window.rad(s), r.s); await p.waitForTimeout(80);
-  await (await p.$('canvas')).screenshot({ path: `${HÄR}frames/${r.id}.jpg`, type: 'jpeg', quality: 86 });
+  await (await p.$('#ram')).screenshot({ path: `${HÄR}frames/${r.id}.jpg`, type: 'jpeg', quality: 86 });
 }
 await b.close(); srv.close();
 
