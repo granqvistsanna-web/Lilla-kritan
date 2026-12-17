@@ -23224,9 +23224,10 @@
   "sec": 2,
   "tags": [],
   "note": "a bit of flashy overlapping",
-  "fixed": false,
+  "fixed": true,
   "at": 1797526050060,
-  "render": "2026-12-17 17:27 (15 s prov: kulan, fem brickor, gungbrädan, handtajmat)"
+  "render": "2026-12-17 17:27 (15 s prov: kulan, fem brickor, gungbrädan, handtajmat)",
+  "fixedAt": 1797536061811
  },
  "6hqlba6mrkmxrsmbso": {
   "ep": "kedja-prov",
@@ -23234,9 +23235,10 @@
   "sec": -1,
   "tags": [],
   "note": "remove edges of book and just have full seamless scene",
-  "fixed": false,
+  "fixed": true,
   "at": 1797526084920,
-  "render": "2026-12-17 17:27 (15 s prov: kulan, fem brickor, gungbrädan, handtajmat)"
+  "render": "2026-12-17 17:27 (15 s prov: kulan, fem brickor, gungbrädan, handtajmat)",
+  "fixedAt": 1797536061811
  },
  "bxqu706vwsmxrsnj7b": {
   "ep": "MIX-10",
@@ -23407,9 +23409,10 @@
   "sec": 31,
   "tags": [],
   "note": "lots not have a book here, just like a scene like kritans musik",
-  "fixed": false,
+  "fixed": true,
   "at": 1797534437427,
-  "render": "2026-12-17 19:24 (Grind 6: scenen (--snabb). Kedjan handtajmad som provet, kritövergång på rad 24, blå brickan vilar mot gungbrädan rad 17–19. Grind 5 (animatiken) väntar också på dig.)"
+  "render": "2026-12-17 19:24 (Grind 6: scenen (--snabb). Kedjan handtajmad som provet, kritövergång på rad 24, blå brickan vilar mot gungbrädan rad 17–19. Grind 5 (animatiken) väntar också på dig.)",
+  "fixedAt": 1797536061811
  },
  "pg5dw4ja8rmxrxm1v3": {
   "ep": "100",
@@ -23417,9 +23420,10 @@
   "sec": 72,
   "tags": [],
   "note": "set clock elsewhere, maybe another style of clock",
-  "fixed": false,
+  "fixed": true,
   "at": 1797534470127,
-  "render": "2026-12-17 19:24 (Grind 6: scenen (--snabb). Kedjan handtajmad som provet, kritövergång på rad 24, blå brickan vilar mot gungbrädan rad 17–19. Grind 5 (animatiken) väntar också på dig.)"
+  "render": "2026-12-17 19:24 (Grind 6: scenen (--snabb). Kedjan handtajmad som provet, kritövergång på rad 24, blå brickan vilar mot gungbrädan rad 17–19. Grind 5 (animatiken) väntar också på dig.)",
+  "fixedAt": 1797536061811
  },
  "ssw001cremmxrxmkvu": {
   "ep": "100",
@@ -23427,9 +23431,10 @@
   "sec": 87,
   "tags": [],
   "note": "generate new bucket in 3d too",
-  "fixed": false,
+  "fixed": true,
   "at": 1797534494778,
-  "render": "2026-12-17 19:24 (Grind 6: scenen (--snabb). Kedjan handtajmad som provet, kritövergång på rad 24, blå brickan vilar mot gungbrädan rad 17–19. Grind 5 (animatiken) väntar också på dig.)"
+  "render": "2026-12-17 19:24 (Grind 6: scenen (--snabb). Kedjan handtajmad som provet, kritövergång på rad 24, blå brickan vilar mot gungbrädan rad 17–19. Grind 5 (animatiken) väntar också på dig.)",
+  "fixedAt": 1797536061811
  },
  "b3njj9hj4fmxrxo5sr": {
   "ep": "100",
@@ -23437,8 +23442,9 @@
   "sec": 104,
   "tags": [],
   "note": "maybe the clock should be big and center or change to a bell thats ringing trigger somehow on ball going in bucket, maybe ball press a button which trigger clock - idk",
-  "fixed": false,
+  "fixed": true,
   "at": 1797534568539,
-  "render": "2026-12-17 19:24 (Grind 6: scenen (--snabb). Kedjan handtajmad som provet, kritövergång på rad 24, blå brickan vilar mot gungbrädan rad 17–19. Grind 5 (animatiken) väntar också på dig.)"
+  "render": "2026-12-17 19:24 (Grind 6: scenen (--snabb). Kedjan handtajmad som provet, kritövergång på rad 24, blå brickan vilar mot gungbrädan rad 17–19. Grind 5 (animatiken) väntar också på dig.)",
+  "fixedAt": 1797536061811
  }
 }
