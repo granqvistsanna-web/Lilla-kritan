@@ -1,5 +1,5 @@
 {
- "at": 1797506696,
+ "at": 1797506714,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/prov/gaffel",
@@ -120,6 +120,11 @@
    "start": 1797506186,
    "slut": 1797506696,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
+   "vad": "kontroll",
+   "koad": 1797506714
   }
  ]
 }
