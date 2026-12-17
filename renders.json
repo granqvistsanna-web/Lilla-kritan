@@ -1,5 +1,5 @@
 {
- "at": 1797543555,
+ "at": 1797543618,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1797540588,
    "start": 1797540588,
    "slut": 1797541593,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
-   "vad": "render",
-   "koad": 1797540680,
-   "start": 1797540680,
-   "slut": 1797540688,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken/stillbilder.mjs",
    "vad": "render",
    "koad": 1797543478,
-   "start": 1797543554
+   "start": 1797543554,
+   "slut": 1797543617,
+   "kod": 0
   }
  ]
 }
