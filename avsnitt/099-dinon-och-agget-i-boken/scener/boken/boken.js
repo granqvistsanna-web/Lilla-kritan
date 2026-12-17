@@ -31,6 +31,7 @@ function plan(map, h, dy, namn) { const g = new THREE.PlaneGeometry(h * map.imag
 const byt = (m, map) => { if (m.material.map !== map) { m.material.map = map; m.customDepthMaterial.map = map; } };
 function fotskugga(w) { const f = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.35, Math.min(0.09, 0.035 + w * 0.22)), KSKUGGA); f.rotation.x = -PI / 2; f.renderOrder = 1; f.visible = false; scen.add(f); return f; }
 const skuggaVid = (f, syns, x, z, h = 0) => { f.visible = syns && h < 0.05; if (f.visible) { f.position.set(x, Y0 + 0.0009, z + 0.004); f.scale.setScalar(1 - h * 8); } };
+const mork = (h, k) => `rgb(${[1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - k))).join(',')})`;   // siffran i den lillas färg, lite mörkare
 const ljus = (h, k) => `rgb(${[1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).map(v => Math.round(v + (255 - v) * k)).join(',')})`;
 
 // ---- bron (kritans teckning 2): kortet som storyboarden, däcket (bågens ovansida) som 100:s bana.mjs ----
@@ -42,31 +43,54 @@ const dackPx = x => 753 - 415 * Math.sin(PI * (x - 1) / 1672) ** 0.7;
 const yta = x => { const px = (x - BRO0) / BROK.w * 1673; return px <= 1 || px >= 1673 ? 0 : Math.max(0, (753 - dackPx(px)) * BH / 751) * (1 - 0.032 / DACK); };
 
 // ---- boet: bakre kortet och den främre kanten (storyboardens bo(): boet framför det som ligger i det) ----
-const BOIMG = await bild(R_ + 'dinobo/cut/dinobo.png'), BOT = tex(trim(BOIMG)), BOH = 0.54 * BOT.image.height / BOT.image.width;
+// dinobo-4, jordboet (Sanna 2026-12-17: "i like this dinobo-4-scene-01-v1", "Yes, swap it in"; förut dinobo-2): hela bilden 0,62 bred i dalen (sovarna 0,175),
+// gropens öppning ellipsen (BEX, BEY) rx BERX ry BERY i bilden. trim() flyttar bilden BM px (bilden går ut till kanten, så −1).
+// BC, BYC, BRY: skålens mitt (från BO.x), höjd över marken och halva höjd i världen.
+const BEX = 1160, BEY = 345, BERX = 690, BERY = 190;
+// den vita kanten bort längs botten (Sanna 2026-12-17: "set nest flat to ground"): jorden möter marken, och jordfläcken (JORD) tar emot den
+const utanVitBotten = c => { const x = c.getContext('2d'), y0 = Math.round(c.height * 0.9), d = x.getImageData(0, y0, c.width, c.height - y0), a = d.data;
+  for (let i = 0; i < a.length; i += 4) { const mx = Math.max(a[i], a[i + 1], a[i + 2]), mn = Math.min(a[i], a[i + 1], a[i + 2]); if (mn > 200 && mx - mn < 40) a[i + 3] = 0; }
+  x.putImageData(d, 0, y0); return c; };
+const BOIMG = await bild(R_ + 'dinobo/cut/dinobo-4.png'), BOTC = utanVitBotten(trim(BOIMG)), BOT = tex(BOTC), BOPX = 0.62 / BOIMG.width, BOH = BOTC.height * BOPX, BM = -1;
+const BC = (BEX - BM - BOTC.width / 2) * BOPX, BYC = (BOTC.height - (BEY - BM)) * BOPX, BRY = BERY * BOPX;
 const BOK = kort(BOT, BOH, BO.x, BO.z); BOK.m.name = 'boet';
-const BOFRAM = (() => { const i = BOT.image, c = duk(i.width, i.height), x = c.getContext('2d'), W = i.width;
-  x.beginPath(); x.moveTo(-28, 0.45 * 1086 - 28); x.quadraticCurveTo(W / 2, 0.8 * 1086 - 28, W + 28, 0.45 * 1086 - 28); x.lineTo(W, i.height); x.lineTo(0, i.height); x.closePath(); x.clip(); x.drawImage(i, 0, 0); return tex(c); })();
-const BOF = kort(BOFRAM, BOH, BO.x, BO.z + 0.05, { flik: false }); BOF.m.name = 'boets kant';
+// jordfläcken runt boet (Sanna 2026-12-17: "add some brown ground around the nest"): brun krita i mjuka fläckar med ojämn kant, platt på marken,
+// under kontaktskuggorna (renderOrder 0, y 0,0005), lite längre fram än bak så att den syns framför boet
+const JORD = (() => { const W = 1024, H = 420, c = duk(W, H), x = c.getContext('2d'); let r = 7; const slump = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 140; i++) { const v = slump() * 2 * PI, k = Math.sqrt(slump()), u = W / 2 + Math.cos(v) * k * W * 0.4, w = H / 2 + Math.sin(v) * k * H * 0.36, s = 30 + 60 * slump() * (1.2 - k);
+    x.fillStyle = ['rgba(150,104,66,0.30)', 'rgba(176,128,84,0.28)', 'rgba(128,88,56,0.26)', 'rgba(190,146,98,0.24)'][i % 4]; x.beginPath(); x.ellipse(u, w, s * 1.6, s * 0.9, slump() * 0.6 - 0.3, 0, 7); x.fill(); }
+  const g = x.getImageData(0, 0, W, H), a = g.data; for (let i = 0; i < a.length; i += 4) { const n = slump(); a[i + 3] *= 0.8 + 0.25 * n; if (n > 0.93) a[i + 3] *= 0.4; } x.putImageData(g, 0, 0);
+  x.globalCompositeOperation = 'destination-in'; const e = x.createRadialGradient(0, 0, 0, 0, 0, W / 2); e.addColorStop(0, 'rgba(0,0,0,1)'); e.addColorStop(0.7, 'rgba(0,0,0,0.9)'); e.addColorStop(1, 'rgba(0,0,0,0)');
+  x.save(); x.translate(W / 2, H / 2); x.scale(1, H / W); x.fillStyle = e; x.fillRect(-W / 2, -W / 2, W, W); x.restore();
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.39), new THREE.MeshLambertMaterial({ map: tex(c), transparent: true, depthWrite: false }));
+  m.rotation.x = -PI / 2; m.position.set(BO.x, Y0 + 0.0005, BO.z + 0.06); m.receiveShadow = true; m.renderOrder = 0; m.name = 'jorden runt boet'; scen.add(m); return m; })();
+const BOFRAM = (() => { const c = duk(BOTC.width, BOTC.height), x = c.getContext('2d'); x.drawImage(BOTC, 0, 0); x.globalCompositeOperation = 'destination-out';   // kanten: boet utanför skålen, under dess mittlinje
+  x.fillRect(0, 0, c.width, BEY - BM); x.beginPath(); x.ellipse(BEX - BM, BEY - BM, BERX, BERY, 0, 0, 7); x.fill(); return tex(c); })();
+const BOF = kort(BOFRAM, BOH, BO.x, BO.z + 0.05, { flik: false }); BOF.m.name = 'boets kant'; BOF.m.castShadow = false;
+// framkanten ligger 0,05 framför boet (det som ligger i skålen hamnar emellan). Den skalas runt kameran varje bildruta, så att den täcker exakt
+// boets egna bildpunkter: annars förskjuts den när kameran tittar ner, och kvistarna syns dubbelt i ett hack vid skålens mittlinje.
+const kantPaBoet = () => { const C = cam.position, s = (C.z - BOF.z) / (C.z - BO.z); BOF.m.position.copy(BOK.m.position).sub(C).multiplyScalar(s).add(C); BOF.m.scale.setScalar(s); };
 // ---- hur många små: ANTAL styr äggen i boet, raderna, ledet, sovplatserna och räkningen (Sanna 2026-12-17: "maybe we should do 5 max").
 // SH: de smås höjd (huvudsessionen 2026-12-17: ca 0,11, förut 0,085). Avstånden räknas ur SH.
-const ANTAL = 5, SH = 0.11, SMHOJD = SH;
+const ANTAL = 5, SH = 0.135, SMHOJD = SH;
 // platserna i boet [dx, äggets botten]. 10: kort.html IBO (bakre raden 0–4, främre 5–9); 5: tre bak, två fram. z: varje plats sitt eget djup
 const IBO = ANTAL === 10 ? [[-0.173, 0.173], [-0.087, 0.18], [0.0, 0.183], [0.087, 0.18], [0.173, 0.173], [-0.135, 0.128], [-0.045, 0.132], [0.045, 0.132], [0.135, 0.128], [0.0, 0.105]]
-  : [[-0.15, 0.172], [0.0, 0.182], [0.15, 0.172], [-0.075, 0.122], [0.075, 0.122]];
-const BAK = ANTAL === 10 ? 5 : 3;   // platserna 0 … BAK − 1 är bakre raden
+  : [[BC - 0.123, BYC - 0.5 * BRY], [BC - 0.041, BYC - 0.38 * BRY], [BC + 0.041, BYC - 0.38 * BRY], [BC + 0.123, BYC - 0.5 * BRY], [BC, BYC - 1.27 * BRY]];   // fem i dinobo-2: rosa, gul, orange, blå bak; turkos (det burna) fram, nedre delen bakom kanten
+const BAK = ANTAL === 10 ? 5 : 4;   // platserna 0 … BAK − 1 är bakre raden
 const zs = s => BO.z + 0.004 + 0.0022 * s;
-const CS = ANTAL === 10 ? 5 : 3, TVA = ANTAL === 10 ? 2 : 1;   // det burna ägget (främre raden, närmast lila dinon) och det som kläcks som nummer två
+const CS = ANTAL === 10 ? 5 : 4, TVA = ANTAL === 10 ? 2 : 1;   // det burna ägget (främre raden, närmast lila dinon) och det som kläcks som nummer två
 // färgerna (kort.html): det burna ägget är turkost (0), nummer två gult (1), de andra i tur och ordning
 const FARG = (ANTAL === 10 ? ['#2FB5A8', '#F2CB4E', '#F28DB2', '#F29A4A', '#A98BE0', '#6CC04A', '#4F8FE0', '#E8584B', '#C49A6C', '#8ED9C0'] : ['#2FB5A8', '#F2CB4E', '#F28DB2', '#F29A4A', '#4F8FE0']);
-const FARGI = (() => { const f = Array(ANTAL), r = [...Array(ANTAL).keys()].slice(2); f[CS] = 0; f[TVA] = 1; for (let s = 0; s < ANTAL; s++) if (f[s] == null) f[s] = r.shift(); return f; })();
+const FARGI = ANTAL === 5 ? [2, 1, 3, 4, 0] : (() => { const f = Array(ANTAL), r = [...Array(ANTAL).keys()].slice(2); f[CS] = 0; f[TVA] = 1; for (let s = 0; s < ANTAL; s++) if (f[s] == null) f[s] = r.shift(); return f; })();
 
 // ---- äggen: agg-abc med en svag ton av dinon inuti och prickar i dess färg (kort.html), spricka och skalhalvor i kod ----
-const AGGI = await bild(R_ + 'agg-abc/cut/agg-abc.png'), AH = 0.1, BAH = ANTAL === 10 ? 0.084 : AH, AK = BAH / AH;   // med fem får äggen i boet sin hela storlek (de små är 0,11)
+const AGGI = await bild(R_ + 'agg-abc/cut/agg-abc.png'), AH = 0.12, BAH = ANTAL === 10 ? 0.084 : 0.108, AK = BAH / AH;   // fem: det burna 0,12, de i boet 0,108, så att en liten får plats i ett (storyboarden 17/12)
 const PRICKAR = [[230, 260, 34], [400, 210, 26], [330, 420, 40], [180, 520, 28], [450, 540, 32], [300, 650, 26], [470, 360, 22]];
 const ZZ = [[0, 470], [40, 470], [120, 420], [190, 480], [270, 410], [350, 480], [430, 415], [510, 475], [585, 430], [620, 430]];
 function aggDuk(c, spricka) { const d = duk(620, 834), x = d.getContext('2d'); x.drawImage(AGGI, 0, 0);
-  x.save(); x.beginPath(); x.ellipse(310, 440, 292, 392, 0, 0, 7); x.clip(); x.globalCompositeOperation = 'multiply'; x.globalAlpha = 0.85; x.fillStyle = ljus(FARG[c], 0.4); x.fillRect(0, 0, 620, 834); x.restore();
-  x.fillStyle = FARG[c]; x.globalAlpha = 0.95; for (const [u, v, r] of PRICKAR) { x.beginPath(); x.arc(u, v, r, 0, 7); x.fill(); } x.globalAlpha = 1;
+  x.save(); x.beginPath(); x.ellipse(310, 440, 292, 392, 0, 0, 7); x.clip(); x.globalCompositeOperation = 'multiply'; x.globalAlpha = 0.95; x.fillStyle = ljus(FARG[c], 0.18);   // Sanna 2026-12-17: "better contrast with egg and dinos" (förut 0,85 / 0,4)
+  x.fillRect(0, 0, 620, 834); x.restore();
+  x.fillStyle = mork(FARG[c], 0.28); x.globalAlpha = 0.95; for (const [u, v, r] of PRICKAR) { x.beginPath(); x.arc(u, v, r, 0, 7); x.fill(); } x.globalAlpha = 1;
   if (spricka) { x.strokeStyle = '#3a2a20'; x.lineWidth = 16; x.lineJoin = 'round'; x.beginPath(); ZZ.slice(1, -1).forEach(([u, v]) => x.lineTo(u, v)); x.stroke(); }
   x.globalCompositeOperation = 'destination-in'; x.drawImage(AGGI, 0, 0); return d; }
 function halva(src, upp) { const d = duk(620, 834), x = d.getContext('2d'); x.drawImage(src, 0, 0); x.globalCompositeOperation = 'destination-in';
@@ -81,14 +105,14 @@ const AGGSKUGGA = fotskugga(2 * EA);
 // ---- de små: på fyra ben (smadjur.js, mus-fyra-riggen ur verktyg/djur_rund.py), en bild i ANTAL färger. Riggen: dino-fyra när huvudsessionens
 // konst finns (assets/rekvisita/dino-fyra/dino-rigg.json), annars mus-fyra som platshållare. Vända åt vänster, mot lila dinon; speglas aldrig
 const SMN = (await fetch('/assets/rekvisita/dino-fyra/dino-rigg.json', { method: 'HEAD' })).ok ? 'dino' : 'mus';
-const SMA = await Promise.all(FARG.map(farg => smadjur(scen, SMN, SH, KSKUGGA, { farg })));
+const SMA = await Promise.all(FARG.map(farg => smadjur(scen, SMN, SH, KSKUGGA, { farg, kind: farg === '#F28DB2' ? '#E0607A' : undefined })));
 SMA.forEach((D, i) => { D.m.name = 'lilla dinon ' + (i + 1); });
 const SB = Math.max(...SMA.map(D => D.bredd));   // de smås bredd: raden och ledet räknas ur den (de är bredare än höga)
 const slotAv = i => FARGI.indexOf(i);   // den lilla dinon i (färg i) kläcks på platsen slotAv(i)
 
 // ---- lila dinon: v2-riggen på sitt kort (090) ----
 const L = await v2rigg('dinon-disa'), FOT = L.FOTTER, G = L.figur(512, FOT, 1, $('figurer'));
-const FIG = await figurKort(scen, cam, L, G, { fot: FOT, topp: 161, hojd: 0.26 }), { m: DISA, BL: BLINK, nick } = FIG; DISA.name = 'lila dinon';
+const FIG = await figurKort(scen, cam, L, G, { fot: FOT, topp: 161, hojd: 0.26, kant: 1.5 }), { m: DISA, BL: BLINK, nick } = FIG; DISA.name = 'lila dinon';
 // vinkar som storyboardens d-hej (armar [80, 8]) och 033:s lila: armen bakom kroppen men högt, 80° ± 10° plus uttryckets 16–20° ≈ 95–100° i bild,
 // 1 sväng/s. Högre gömmer den korta armen bakom taggarna (033: "flying"), engine-vink() (100 ± 14) gav bara en stump
 const vinka = (f, p, tl, d, stor = false) => { if (tl < 0 || tl > d) return [f, p];
@@ -106,58 +130,62 @@ const XST = -0.14;                                     // stranden (storyboarden
 const PUTT = [S('14') + 0.5, S('15') + 1.0], XP0 = XN - 0.17, XP1 = 0.74, GRIPP = 0.17;
 const LYFT = [S('15') + 1.25, S('15') + 2.15];          // hon lyfter ägget över boets kant och lägger det på plats CS
 const DV = [BO.x - 0.42, BO.z + 0.32];   // lila dinon vid de små (rad 22–33, storyboardens DV)
+// matscenen (rad 26a–26d): hon plockar ett palmblad vid boets ormbunke (FERN, framför boet, bakom den turkosa), visar det (HALL), går fram framför
+// raden (FRAM) och lägger det platt på marken framför de små (BLADP), som äter det i fyra tuggor (BITAR, samma tider som mums-ljuden i rad 26c)
+const FERN = [0.8, 0.07], HALL = [0.74, 0.3], FRAM = [0.9, 0.47], BLADP = [1.21, 0.36];
+const MB = () => S('26b'), MC = () => S('26c'), PLOCK = S('26b') + 1.35, LAGG = [S('26c') + 0.95, S('26c') + 1.6], BITAR = [2.0, 2.8, 3.6, 4.4].map(o => S('26c') + o), ATIT = [S('26c') + 1.8, S('26c') + 5.1];
 const zPutt = x => x < XP0 ? ZE - 0.01 : x < -0.2 ? lerp(DINO.z, 0.18, mjuk((x - XP0) / (-0.2 - XP0))) : x < 0.7 ? 0.18 : lerp(0.18, 0, mjuk((x - 0.7) / (XP1 - 0.7)));
 const xPutt = t => lerp(XP0, XP1, ease((t - PUTT[0]) / (PUTT[1] - PUTT[0])));
 // kläckningen: [sprickan, skalet av] per plats. 19: det burna, 20: nummer två, 21b: de andra i en våg från vänster, 0,3 s mellan
 const KLACK = Array(ANTAL), VAG = [...Array(ANTAL).keys()].filter(s => s !== CS && s !== TVA).sort((a, b) => IBO[a][0] - IBO[b][0]);
 KLACK[CS] = [S('19'), S('19') + 0.6]; KLACK[TVA] = [S('20'), S('20') + 0.4];
-VAG.forEach((s, j) => { const h = S('21b') + 0.3 + j * (ANTAL === 10 ? 0.3 : 0.55); KLACK[s] = [h, h + 0.2]; });
+VAG.forEach((s, j) => { const h = S('21b') + 0.5 + j * (ANTAL === 10 ? 0.3 : 0.75); KLACK[s] = [h, h + 0.2]; });   // 0,75 s mellan äggen i en våg (förut 0,55): lila dinon hinner reagera på varje
 const PIP = [S('19') + 0.9, S('20') + 0.6, ...VAG.map(s => KLACK[s][1] + 0.25)];
-// räkningen: de tio orden i 24-tio-sma.m4a (whisper och ljudets energi, 2026-12-17), s in i repliken
+// räkningen: orden i 24-fem-sma.m4a (ordens början mätt i ljudets energi, 2026-12-17; pausen 2,90–3,37, sedan "Fem små dinosaurier" 3,37–4,59), s in i repliken
 // med fem: de fem första orden (tills Malin har en ny tagning som slutar på fem)
-const TAL = [0.03, 0.62, 1.31, 1.98, 2.63, 3.18, 3.88, 4.52, 5.06, 5.72].slice(0, ANTAL).map(o => MS('24a') + o);
+const TAL = [0.06, 0.57, 1.17, 1.88, 2.54].slice(0, ANTAL).map(o => MS('24a') + o);
 // de små framför boet: tio i två rader (kort.html RADER2, 1–5 bak, 6–10 fram), fem i en rad. Avståndet ur SH
-// fem: en rad framför boet i samma ordning som platserna i boet (skutten ut går framåt, nästan inte bakåt), avståndet ur deras bredd
-const RANG = i => [...Array(ANTAL).keys()].sort((a, b) => IBO[slotAv(a)][0] - IBO[slotAv(b)][0]).indexOf(i);
-const RAD2 = i => ANTAL === 10 ? [BO.x + 0.02 + (i % 5 - 2) * SB * 1.1 + (i < 5 ? -0.03 : 0.03), i < 5 ? BO.z + 0.2 : BO.z + 0.46] : [BO.x + 0.2 + (RANG(i) - (ANTAL - 1) / 2) * SB * 1.15, BO.z + 0.46];
+// fem: en rad framför boet bredvid lila dinon (storyboarden 17/12: x = BO.x + 0,02 + (i − 2) · 0,142 + 0,06, z = BO.z + 0,26)
+const RANG = i => i;   // raden och räkningen i färgordning från vänster: turkos, gul, rosa, orange, blå (Sanna 17/12)
+const RAD2 = i => ANTAL === 10 ? [BO.x + 0.02 + (i % 5 - 2) * SB * 1.1 + (i < 5 ? -0.03 : 0.03), i < 5 ? BO.z + 0.2 : BO.z + 0.46] : [BO.x + 0.08 + (RANG(i) - 2) * RADAV, BO.z + 0.26];
 const UT = i => S('22') + 0.05 + i * (ANTAL === 10 ? 0.13 : 0.22);   // hoppar ur boet (rad 22)
-// promenaden (rad 25–26): lila dinon först längs en båge mellan raderna och runt, de små hoppar in i ledet när hon går förbi (andungar)
-// Lila dinon går bakom raden åt höger, runt och tillbaka åt vänster framför den. De små kliver in i ledet när hon går förbi (den längst till höger
-// först) och rör sig sedan bara åt vänster och inåt, dit de tittar (de speglas aldrig). Hon stannar vid SLUT och går sedan till DV
-const SLUT = [0.84, 0.58];   // på gräset, ån är strax till vänster
-const BANA = new THREE.CatmullRomCurve3([DV, [1.0, 0.24], [1.75, 0.26], [1.95, 0.44], [1.72, 0.62], [1.2, 0.62], [1.0, 0.6], SLUT].map(([x, z]) => v3(x, 0, z)));
-const BL_ = BANA.getLength(), BANT = [S('25') + 0.2, S('26') + 3.0], LUCKA = SB * 1.15;   // samma avstånd som i raden: de som redan gått in står still medan nästa kliver in
-const bana = s => BANA.getPointAt(k01(s / BL_));
-const sL = t => BL_ * ease((t - BANT[0]) / (BANT[1] - BANT[0]));
-// ledets ordning: den längst till vänster närmast henne. Hon går åt vänster framför raden; var och en kliver in framför dem hon redan gått förbi
-const LED = [...Array(ANTAL).keys()].sort((a, b) => RAD2(a)[0] - RAD2(b)[0]);
-// var och när den kliver in: där banan går närmast dess plats i raden (på vägen tillbaka framför raden), när hon är en lucka förbi
-const IN = LED.map((i, j) => { const [x, z] = RAD2(i); let best = 0, bd = 9; for (let s = BL_ * 0.45; s < BL_; s += 0.002) { const p = bana(s), d = p.z > 0.56 ? Math.abs(p.x - x) : 9; if (d < bd) { bd = d; best = s; } }   // bara på raka biten framför raden
-  let t = BANT[0]; while (sL(t) < best + LUCKA + 0.1 && t < BANT[1]) t += 0.005; return { s: best, t }; });
-// platsen i ledet: en lucka bakom henne för var och en som redan klivit in framför (de till vänster, LED-ordningen), mjukt när någon kliver in
-const sJ = (j, t) => sL(t) - (1 + LED.slice(0, j).reduce((n, _, k) => n + mjuk((t - IN[k].t + 0.25) / 0.9), 0)) * LUCKA - 0.1;
+// promenaden (rad 25–26): banan börjar längs raden, så att alla fem står i ledet bakom lila dinon från första steget (den turkosa närmast henne).
+// Hon går fram mot kameran, åt höger framför raden, runt och tillbaka bakom den till DV, där de små kliver av på sina platser.
+// Slingan håller sig innanför den breda bilden i rad 26 (x ≤ 1,7).
+const LED = [...Array(ANTAL).keys()];   // ledets ordning = raden från vänster
+const RADAV = 0.142, LUCKA = RADAV;   // avståndet i raden och i ledet
+const BANA = new THREE.CatmullRomCurve3([[RAD2(ANTAL - 1)[0] + 0.14, RAD2(0)[1]], ...LED.slice().reverse().map(RAD2), DV, [0.92, 0.44], [1.35, 0.5], [1.62, 0.43], [1.7, 0.3], [1.55, 0.21], [1.2, 0.205], [DV[0] + 0.03, DV[1] - 0.03], DV].map(([x, z]) => v3(x, 0, z)));
+const BL_ = BANA.getLength(), BANT = [S('25') + 0.2, S('26') + 3.0];
+const bana = s => BANA.getPointAt(k01(s / BL_)), tang = s => BANA.getTangentAt(k01(s / BL_));
+const narmast = ([x, z], s0, s1) => { let best = s0, bd = 9; for (let s = s0; s < s1; s += 0.002) { const p = bana(s), d = Math.hypot(p.x - x, p.z - z); if (d < bd) { bd = d; best = s; } } return best; };
+const S0 = narmast(DV, 0, BL_ * 0.5);   // där lila dinon börjar (DV första gången)
+const sL = t => S0 + (BL_ - S0) * ease((t - BANT[0]) / (BANT[1] - BANT[0]));
+const BAK_ = LED.map(i => S0 - narmast(RAD2(i), 0, S0));   // hur långt efter henne var och en går: där den står i raden
+const sJ = (j, t) => sL(t) - BAK_[j];
 // in i boet och sova (rad 28): de som står längst bak hoppar först, så att ingen hoppar genom någon
-// sovplatserna i boet [x, golvets höjd, z, bakre raden]: bakre raden högre upp, främre lägre, z bakom boets kant (BO.z + 0,05).
-// Den i ledet j får platsen j i x-ordning (ingen korsar någon), bakre radens platser hoppar först
-const SOVP = (ANTAL === 10 ? [...Array(10).keys()].map(k => [((k % 5) - 2) * (k < 5 ? 0.083 : 0.068), k < 5 ? 0.176 : 0.128, k < 5])
-  : [[-0.15, 0.176, 1], [-0.08, 0.128, 0], [0, 0.182, 1], [0.08, 0.128, 0], [0.15, 0.176, 1]]).sort((a, b) => a[0] - b[0]);
-const SOVPL = i => { const j = LED.indexOf(i), [dx, y, bak] = SOVP[j]; return [BO.x + dx, y, BO.z + (bak ? 0.026 : 0.036) + 0.0008 * j, bak]; };
-const SOVORD = [...Array(ANTAL).keys()].sort((a, b) => (SOVPL(b)[3] - SOVPL(a)[3]) || (LED.indexOf(a) - LED.indexOf(b)));
-const SOV = i => S('28') + 0.05 + SOVORD.indexOf(i) * (ANTAL === 10 ? 0.16 : 0.3);
-const VINKSOV = LED[Math.floor(ANTAL / 2)];   // den som viftar i sömnen (rad 31)
+// sovplatserna i boet (storyboarden 17/12) [x, sovbildens lägsta punkt, z]: turkos, gul, rosa bak, orange och blå fram. Högre än boets främre kant,
+// så att den aldrig skär ett ansikte. Bakre raden hoppar först (i färgordning), sedan den främre
+const SOVP = [[BC - 0.095, BYC - 0.42 * BRY], [BC + 0.004, BYC - 0.34 * BRY], [BC + 0.102, BYC - 0.42 * BRY], [BC - 0.052, BYC - 1.08 * BRY], [BC + 0.059, BYC - 1.08 * BRY]];   // stillbilden dinobo-2-prov.jpg (Sanna 17/12)
+const SOVPL = i => [BO.x + SOVP[i][0], SOVP[i][1], BO.z + (i < 3 ? 0.026 : 0.038) + 0.0008 * i];
+const SOV = i => S('28') + 0.05 + i * 0.3;
 
 // ================= lila dinon =================
 // segmenten: [start, slut, från [x, z], till [x, z], typ]. ga = går (riktningsposen), hopp = skutt (antal), putt = puttar ägget
 const SEG = [
   [S('05') - 0.3, S('05') + 0.12, [-0.86, DINO.z], [-0.64, DINO.z], 'hopp'], [S('05') + 0.2, S('05') + 0.62, [-0.64, DINO.z], [DINO.x, DINO.z], 'hopp'],
   [RULL[0] + 0.3, RULL[1], [DINO.x, DINO.z], [XL - 0.21, DINO.z], 'ga'],
-  [S('08') + 0.15, TA[0] - 0.05, [XL - 0.21, DINO.z], [XT, DINO.z], 'ga'],
+  [RULL[1] + 1.1, RULL[1] + 1.6, [XL - 0.21, DINO.z], [XL - 0.18, DINO.z], 'ga'],   // ett litet steg fram mot ägget
+  [S('08') + 0.15, TA[0] - 0.05, [XL - 0.18, DINO.z], [XT, DINO.z], 'ga'],
   [S('09') + 1.4, NED[0] - 0.05, [XT, DINO.z], [XN, DINO.z], 'ga'], [NED[1] + 0.2, NED[1] + 1.2, [XN, DINO.z], [XST, DINO.z], 'ga'],
   [S('13'), S('13') + 0.4, [XST, DINO.z], [XST, DINO.z], 'hopp'], [S('13') + 0.45, S('13') + 0.85, [XST, DINO.z], [XST, DINO.z], 'hopp'],
   [S('13') + 1.15, S('13') + 2.2, [XST, DINO.z], [XN, 0.14], 'ga'], [S('13') + 2.2, PUTT[0] - 0.1, [XN, 0.14], [XP0, DINO.z], 'ga'],   // bakom ägget, aldrig genom det
   [PUTT[0], PUTT[1], [XP0, DINO.z], [XP1, 0], 'putt'],
-  [S('21b') + 2.3, S('22') + 0.4, [XP1, 0], DV, 'ga'],
-  [BANT[0], BANT[1], DV, SLUT, 'bana'], [S('28') + 0.05 + ANTAL * 0.3 + 0.4, S('28') + 0.05 + ANTAL * 0.3 + 1.6, SLUT, DV, 'ga'],   // när alla ligger i boet
+  [S('21b') + 3.0, S('21b') + 3.4, [XP1, 0], [XP1, 0], 'hopp'],   // ett hopp av glädje när alla har kläckts (Sanna 17/12: "more anticipation and reactions")
+  [S('21b') + 3.6, S('22') + 0.4, [XP1, 0], DV, 'ga'],
+  [BANT[0], BANT[1], DV, DV, 'bana'],
+  [MB() + 0.1, MB() + 1.0, DV, FERN, 'ga'], [MB() + 1.75, MB() + 2.6, FERN, HALL, 'ga'],   // till ormbunken och tillbaka med bladet
+  [MC(), MC() + 0.9, HALL, FRAM, 'ga'], [MC() + 1.75, MC() + 2.7, FRAM, DV, 'ga'],     // fram framför raden, lägger bladet, tillbaka
+  [S('26d') + 0.9, S('26d') + 1.3, DV, DV, 'hopp'],
   [S('33') + 0.35, S('33') + 0.8, DV, DV, 'hopp'],
 ];
 const HOPPLAND = SEG.filter(s => s[4] === 'hopp').map(s => s[1]);
@@ -203,11 +231,22 @@ function disaFP(t, r, gang) {
   else if (id === '17') { min('nyfiken', 1); titt(14, 2, 1); }
   else if (id === '18') { min('nyfiken', 1); titt(14, 4, 1); posen('lyssnar', mjuk((tl - 0.4) / 0.6), { luta: 2.5 }); }
   else if (id === '19' || id === '20') { min('jatteglad', mjuk((t - KLACK[id === '19' ? CS : TVA][1] - 0.2) / 0.3)); titt(14, 2, 1); if (id === '19') posen('lyssnar', 1 - mjuk(tl / 0.6), { luta: 2.5 }); }
-  else if (id === '21') { min('forvanad', mjuk((tl - 0.1) / 0.2)); titt(14, 0, 1); }
-  else if (id === '21b') { min('jatteglad', mjuk((tl - 0.6) / 0.3)); titt(14, 0, 1); }
+  // 21–21b (Sanna 17/12: "more anticipation and reactions from lila dino"): hon lutar sig fram och lyssnar, hukar och väntar före vågen,
+  // studsar till vid varje ägg som kläcks (blicken följer vågen), och sist hurra och ett hopp
+  else if (id === '21') { min('forvanad', mjuk((tl - 0.1) / 0.2)); titt(14, 0, 1); posen('lyssnar', mjuk((tl - 0.3) / 0.5), { luta: 2 }); posen('huka', 0.6 * mjuk((tl - r.d + 0.7) / 0.5)); }
+  else if (id === '21b') { const v = VAG.map(s => KLACK[s][1]); let glad = 0;
+    min('forvanad', 1 - mjuk((t - v[0]) / 0.25)); posen('huka', 0.6 * (1 - mjuk((t - v[0] + 0.15) / 0.3)));
+    v.forEach((h, j) => { glad = Math.max(glad, mjuk((t - h) / 0.25) * (0.55 + 0.25 * j)); posen('strack', 0.6 * bump(h, h + 0.45, t, 0.15)); });
+    min('jatteglad', Math.min(1, glad)); titt(9 + 7 * mjuk((t - v[0]) / (v.at(-1) - v[0] + 0.01)), 2, 1); posen('hurra', i(r.s + 2.9, r.s + 3.75, 0.15)); }
   else if (id === '22') { min('jatteglad', mjuk((tl - 0.4) / 0.3)); titt(10, 10, mjuk((tl - 0.5) / 0.4)); }
   else if (id === '23' || id === '24a' || id === '24b') { min('glad', 1); min('jatteglad', i(TAL.at(-1) + 0.2, S('25'))); titt(12, 10, 1); }
   else if (id === '25' || id === '26') { min('jatteglad', 0.8); }
+  else if (id === '26a') { min('glad', 1); titt(12, 6, 1); const svar = ME('26a') + 0.2; min('jatteglad', i(svar, svar + 1.4, 0.2)); [f, p] = nick(f, p, t - svar); }
+  else if (id === '26b' || (id === '26c' && t < LAGG[1])) { min('glad', 1); posen('nar', i(MB() + 0.95, MB() + 1.7, 0.2), { armar: [0, 70] }); titt(14, -6, i(MB() + 0.95, MB() + 1.7));
+    posen('stolt', 0.6 * mjuk((t - PLOCK - 0.15) / 0.3) * (1 - mjuk((t - LAGG[0]) / 0.3)), { armar: [30, 30] }); min('jatteglad', i(MB() + 2.6, LAGG[0], 0.3));
+    posen('ner', i(LAGG[0] - 0.05, LAGG[1] + 0.1, 0.2)); posen('huka', 0.5 * i(LAGG[0] - 0.05, LAGG[1] + 0.1, 0.2)); }
+  else if (id === '26c') { min('glad', 1); min('jatteglad', mjuk((t - ATIT[0] - 0.2) / 0.4)); titt(12, 10, 1); }
+  else if (id === '26d') { min('jatteglad', 1); titt(12, 6, 1); posen('magen', i(S('26d') + 0.2, r.s + r.d + 0.3, 0.25)); }
   else if (id === '27') { min('glad', 1); titt(12, 6, 1); const svar = ME('27') + 0.2; min('jatteglad', i(svar, svar + 1.4, 0.2)); [f, p] = nick(f, p, t - svar); }
   else if (id === '28' || id === '29' || id === '30' || id === '31') { min('glad', 1); titt(12, 4, 1); }
   else if (id === '32') { min('jatteglad', i(S('32') + 0.2, S('32') + 5.0)); [f, p] = vinka(f, p, t - S('32') - 0.3, 4.3, true); }
@@ -223,18 +262,18 @@ function disaFP(t, r, gang) {
 function burna(t) {
   const w = (a, b, amp) => amp * Math.sin(2 * PI * 2.2 * (t - a)) * bump(a, b, t, 0.15);
   if (t < RULL[0]) { const th = w(S('07'), S('07') + 0.6, 0.17); return [XE0 - EB * Math.sin(th), EB * Math.cos(th), ZE, th, 1]; }   // gungar runt botten
-  if (t < RULL[1]) { const s = RULLS * mjuk((t - RULL[0]) / (RULL[1] - RULL[0])), th = -s / RULLR; return [XE0 + s, stod(th), ZE, th, 1]; }
+  if (t < RULL[1]) { const s = RULLS * mjuk((t - RULL[0]) / (RULL[1] - RULL[0])), th = -s / RULLR; return [XE0 + s, stod(th) + 0.005, ZE, th, 1]; }   // + 5 mm: äggbilden är inte en exakt ellips
   if (t < TA[0]) return [XL, stod(-1.5 * PI), ZE, -1.5 * PI, 1];
   const [hx, , hz] = disaPlats(t), hy = disaPlats(t)[1];
   if (t < TA[1]) { const u = mjuk((t - TA[0]) / (TA[1] - TA[0])); return [lerp(XL, hx, u), lerp(stod(-1.5 * PI), hy + 0.1, u), lerp(ZE, hz + 0.012, u), lerp(-1.5 * PI, -2 * PI, u), 1]; }
   if (t < NED[0]) return [hx, hy + 0.1, hz + 0.012, -2 * PI, 1];
   if (t < NED[1]) { const u = mjuk((t - NED[0]) / (NED[1] - NED[0])); return [XN, lerp(0.1, EB, u), lerp(hz + 0.012, ZE, u), 0, 1]; }
   if (t < PUTT[0]) return [XN, EB, ZE, 0, 1];
-  if (t < PUTT[1] + 0.2) { const xd = xPutt(Math.min(t, PUTT[1])), x = xd + GRIPP, z = zPutt(xd) + 0.01, th = -(x - XN) / ((EA + EB) / 2); return [x, (z < 0.2 ? yta(x) : 0) + stod(th), z, th, 1]; }
+  if (t < PUTT[1] + 0.2) { const xd = xPutt(Math.min(t, PUTT[1])), x = xd + GRIPP, z = zPutt(xd) + 0.01, th = -(x - XN) / ((EA + EB) / 2); return [x, (z < 0.2 ? yta(x) : 0) + stod(th) + 0.005, z, th, 1]; }
   const x1 = XP1 + GRIPP, th1 = -(x1 - XN) / ((EA + EB) / 2), th2 = Math.round(th1 / (2 * PI)) * 2 * PI, [sx, sy] = IBO[CS], mal = [BO.x + sx, sy + BAH / 2, zs(CS)];
   if (t < LYFT[0]) return [x1, stod(th1), 0.01, th1, 1];
   if (t < LYFT[1]) { const u = (t - LYFT[0]) / (LYFT[1] - LYFT[0]), e = mjuk(u);
-    return [lerp(x1, mal[0], e), lerp(stod(th1), mal[1], e) + 0.17 * Math.sin(PI * Math.min(1, u * 1.15)), lerp(0.01, mal[2], mjuk((u - 0.3) / 0.35)), lerp(th1, th2, mjuk(u * 1.6)), lerp(1, AK, e)]; }
+    return [lerp(x1, mal[0], e), lerp(stod(th1), mal[1], e) + 0.1 * Math.sin(PI * Math.min(1, u * 1.15)), lerp(0.01, mal[2], mjuk((u - 0.3) / 0.35)), lerp(th1, th2, mjuk(u * 1.6)), lerp(1, AK, e)]; }
   return null;   // i boet: som de andra äggen
 }
 
@@ -250,16 +289,16 @@ function boAgg(s, t) {   // sätter äggkortet, skalen. Ger den lilla dinons pla
     A.egg.position.set(x - AK * EB * Math.sin(th), Y0 + dy + AK * EB * Math.cos(th), z); A.egg.rotation.z = th; }
   if (t < k1) return null;
   // skalen sjunker ner i halmen när den lilla har hoppat ur (storyboarden: boet är tomt i rad 22–27), bakom boets främre kant
-  const sjunk = 0.13 * mjuk((t - UT(FARGI[s]) - 0.4) / 0.8);
+  const sjunk = Math.min(0.13, dy - 0.012) * mjuk((t - UT(FARGI[s]) - 0.4) / 0.8);   // aldrig under marken
   A.botten.scale.setScalar(AK); A.botten.position.set(x, Y0 + dy + AK * EB - sjunk, z + 0.0008); A.topp.scale.setScalar(AK);
   const u = (t - k1) / 0.3, rest = mjuk((t - k1) / 0.3);
-  // skalets överdel: upp och snett, sedan ner bakom (de andra) eller på huvudet som en hatt (det burna, rad 19)
-  if (s !== CS || t < k1 + 0.3) { const ut = k01(u), ner = mjuk((t - k1 - 0.3) / 0.35);
-    A.topp.position.set(x + (s % 2 ? 0.02 : -0.02) * ut, Y0 + dy + AK * EB + 0.045 * Math.sin(PI / 2 * ut) - (s === CS ? 0 : 0.06 * ner + sjunk), z - 0.0014); A.topp.rotation.z = (s % 2 ? -1 : 1) * (0.5 * ut + 0.7 * ner); }
+  // skalets överdel: upp och snett, sedan ner bakom
+  { const ut = k01(u), ner = mjuk((t - k1 - 0.3) / 0.35);
+    A.topp.position.set(x + (s % 2 ? 0.02 : -0.02) * ut, Y0 + dy + AK * EB + 0.045 * Math.sin(PI / 2 * ut) - 0.06 * ner - sjunk, z - 0.0014); A.topp.rotation.z = (s % 2 ? -1 : 1) * (0.5 * ut + 0.7 * ner); }
   return { x, y: dy + 0.028 - 0.05 * (1 - rest), z: z - 0.0007, stracka: bump(k1 + 0.1, k1 + 0.7, t, 0.2) };
 }
 const blinkar = (i, t) => ((t * 0.37 + i * 0.61) % 3.1) < 0.13;
-// den lilla dinon i vid t: { x, y (fötterna), z, oga, mun, str (sträcker på sig ur ägget), gar (i ledet), ligg (0–1), viftar, hopp, inne } eller null
+// den lilla dinon i vid t: { x, y (fötterna), z, oga, mun, str (sträcker på sig ur ägget), gar (i ledet), hoger, ligg (0–1), hopp, inne, sover } eller null
 function lilla(i, t, inne) {
   const s = slotAv(i), [rx, rz] = RAD2(i), oga = blinkar(i, t) ? 'blund' : 'oppen', ut = UT(i), P = o => ({ oga: 'oppen', mun: 'le', str: 0, gar: false, ligg: 0, hopp: false, ...o });
   if (t < ut) return inne ? P({ x: inne.x, y: inne.y, z: inne.z, oga, str: inne.stracka, inne: true }) : null;
@@ -267,19 +306,24 @@ function lilla(i, t, inne) {
   if (t < ut + 0.6) { const u = (t - ut) / 0.6, y0 = IBO[s][1] + 0.028; return P({ x: lerp(BO.x + IBO[s][0], rx, mjuk(u)), y: lerp(y0, 0, u) + 0.6 * u * (1 - u), z: lerp(zs(s), rz, mjuk((u - 0.2) / 0.8)), hopp: true }); }
   // räkningen: ett litet skutt på sitt ord
   const ord = TAL[RANG(i)], hopp = 0.035 * Math.max(0, Math.sin(PI * (t - ord + 0.12) / 0.42)) * (t > ord - 0.12 && t < ord + 0.3 ? 1 : 0);
-  const j = LED.indexOf(i), inT = IN[j].t;
-  if (t < inT - 0.25) return P({ x: rx, y: hopp, z: rz, oga: hopp > 0.005 ? 'glad' : oga, hopp: hopp > 0.004 });
-  // in i ledet (ett skutt framåt) och promenaden åt vänster: små lugna hopp, ett per LUCKA
-  const sj = s_ => Math.max(IN[j].s, sJ(j, s_)), led = s_ => bana(sj(s_));
-  if (t < inT + 0.2) { const u = (t - inT + 0.25) / 0.45, p = led(inT + 0.2); return P({ x: lerp(rx, p.x, mjuk(u)), y: 0.06 * Math.sin(PI * u), z: lerp(rz, p.z, mjuk(u)), hopp: true }); }
-  const sv = SOV(i);
-  if (t < sv) { const sn = sj(Math.min(t, BANT[1])), p = bana(sn), gap = t > S('27') + 0.1 + 0.2 * j && t < S('27') + 1.0 + 0.2 * j;
-    return P({ x: p.x, y: t < BANT[1] ? 0.02 * Math.abs(Math.sin(PI * (sn - IN[j].s) / LUCKA)) : 0, z: p.z, oga: gap ? 'blund' : oga, mun: gap ? 'gap' : 'le', gar: t < BANT[1] }); }
-  // in i boet: en hög båge över kanten (z går nästan hela vägen före landningen), sedan lägger den sig: benen in, huvudet ner, ögonen stängda
-  const [cx, cy, cz] = SOVPL(i), p0 = bana(sj(BANT[1]));
-  if (t < sv + 0.6) { const u = (t - sv) / 0.6; return P({ x: lerp(p0.x, cx, mjuk(u)), y: lerp(0, cy, u) + 0.32 * u * (1 - u), z: lerp(p0.z, cz, mjuk(u / 0.8)), hopp: true }); }
-  const viftar = i === VINKSOV ? bump(S('31') + 0.2, S('32') + 0.2, t, 0.4) : 0;
-  return P({ x: cx, y: cy, z: cz, oga: t < sv + 1.1 ? 'oppen' : 'blund', ligg: mjuk((t - sv - 0.6) / 0.5) * (1 - 0.6 * viftar), viftar });
+  const j = LED.indexOf(i), hoger = s_ => tang(s_).x > 0;
+  if (t < BANT[0]) return P({ x: rx, y: hopp, z: rz, oga: hopp > 0.005 ? 'glad' : oga, hopp: hopp > 0.004 });
+  // i ledet från första steget: små lugna hopp, ett per LUCKA; vänder sig i svängarna
+  if (t < BANT[1]) { const sn = sJ(j, t), p = bana(sn); return P({ x: p.x, y: 0.02 * Math.abs(Math.sin(PI * (sn - S0 + BAK_[j]) / LUCKA)), z: p.z, oga, gar: true, hoger: hoger(sn) }); }
+  // tillbaka på sin plats i raden (ett litet skutt), gäspar i rad 27
+  const sv = SOV(i), p1 = bana(sJ(j, BANT[1]));
+  if (t < BANT[1] + 0.4) { const u = (t - BANT[1]) / 0.4; return P({ x: lerp(p1.x, rx, mjuk(u)), y: 0.03 * Math.sin(PI * u), z: lerp(p1.z, rz, mjuk(u)), hopp: true }); }
+  if (t < sv) { const gap = t > S('27') + 0.1 + 0.2 * j && t < S('27') + 1.0 + 0.2 * j, A = S('26a') + 0.15 + 0.25 * i, D = S('26d') + 0.1 + 0.12 * i;
+    let o = { x: rx, y: 0, z: rz, oga, mun: 'le' };
+    if (t > A && t < A + 0.6) o = { ...o, mun: 'o', oga: 'stor' };   // piper och gapar: hungriga (rad 26a)
+    if (t > ATIT[0] && t < ATIT[1]) o = { ...o, ned: 28 * mjuk((t - ATIT[0]) / 0.3) * (1 - mjuk((t - ATIT[1] + 0.3) / 0.3)), mun: Math.sin(2 * PI * 3 * t + i * 1.3) > 0 ? 'o' : 'le', oga: 'glad' };   // äter bladet
+    if (t > D && t < D + 0.4) { const y = 0.035 * Math.sin(PI * (t - D) / 0.4); o = { ...o, y, oga: 'glad', hopp: y > 0.004 }; }   // mätta: ett skutt
+    return P({ ...o, oga: gap ? 'blund' : o.oga, mun: gap ? 'gap' : o.mun }); }
+  // in i boet: en hög båge över kanten (z går nästan hela vägen före landningen), sedan sovbilden (cut/dino-sover.png)
+  const [cx, cy, cz] = SOVPL(i);
+  if (t < sv + 0.6) { const u = (t - sv) / 0.6; return P({ x: lerp(rx, cx, mjuk(u)), y: lerp(0, cy, u) + 0.45 * u * (1 - u), z: lerp(rz, cz, mjuk(u / 0.8)), hopp: true }); }
+  if (t < sv + 0.8) return P({ x: cx, y: cy, z: cz, oga: 'blund', ligg: mjuk((t - sv - 0.6) / 0.2) });
+  return P({ x: cx, y: cy, z: cz, sover: true });
 }
 
 // ================= kritan ritar ägget (03) och bron (11) =================
@@ -291,9 +335,10 @@ KR.teckning('agg', AGGT[0].duk.toDataURL(), ADRAG, ruta(AGGT[0].duk), BURNA,
   { in: [S('03') + 0.1, S('03') + 0.5], rit: [S('03') + 0.55, S('03') + 3.5], vanta: [S('03') + 3.65, AGGFYLL[0] - 0.05], ut: [S('04') + 0.3, S('04') + 1.1] }, AGGFYLL, [190, -150], { gnista: 30 });
 const BROFYLL = [S('12') - 0.65, S('12') - 0.05];
 const dPx = x => 753 - 415 * Math.sin(PI * (x - 1) / 1672) ** 0.7;
-const BRODRAG = [...await kontur(R_ + 'bro-tra/cut/bro-tra-kontur.json'),
-  'M' + Array.from({ length: 23 }, (_, i) => { const x = 560 + i * 25; return `${x} ${dPx(x).toFixed(0)}`; }).join(' L'),
-  ...[700, 980].map(x => `M${x} ${(dPx(x) + 8).toFixed(0)} L${x - (x - 837) * 0.08} ${(dPx(x) + 140).toFixed(0)}`)];
+// Sanna 2026-12-17: "improve drawing of bridge, more look like bridge". Bron ritas som en bro: bågen under, däckets framkant och bakkant, de två
+// främre stolparna, de två bakre och räcket över (mätt i bro-tra.png, 1675 × 754). b(): en båge genom ändarna och mitten
+const bage = (x0, y0, ym, x1 = 1676 - x0) => `M${x0} ${y0} Q${(x0 + x1) / 2} ${2 * ym - y0} ${x1} ${y0}`;
+const BRODRAG = [bage(40, 690, 536), bage(230, 606, 488), bage(330, 498, 352), 'M182 690 L180 182', 'M1492 690 L1490 188', 'M596 352 L594 40', 'M1082 352 L1080 40', bage(56, 330, 96)];
 KR.teckning('bro', R_ + 'bro-tra/cut/bro-tra.png', BRODRAG, ruta(BROIMG), BROK.m,
   { in: [S('11') + 0.1, S('11') + 0.5], rit: [S('11') + 0.55, S('11') + 3.6], vanta: [S('11') + 3.75, BROFYLL[0] - 0.05], ut: [S('12') + 0.3, S('12') + 1.1] }, BROFYLL, [230, -200]);
 
@@ -304,11 +349,24 @@ const SIFFROR = { 8: { drag: ['M52 68 C24 64 22 16 52 14 C82 16 80 64 52 68 C18 
 
 // ---- glimtar: ett mjukt sken och krit-gnistor på ordet ----
 const GLOD = (() => { const c = duk(256, 256), q = c.getContext('2d'), g = q.createRadialGradient(128, 128, 0, 128, 128, 128);
-  g.addColorStop(0, 'rgba(255,246,200,0.95)'); g.addColorStop(0.35, 'rgba(255,232,150,0.45)'); g.addColorStop(1, 'rgba(255,230,150,0)'); q.fillStyle = g; q.fillRect(0, 0, 256, 256); return tex(c); })();
+  g.addColorStop(0, 'rgba(255,246,210,0.8)'); g.addColorStop(0.4, 'rgba(255,236,170,0.28)'); g.addColorStop(0.85, 'rgba(255,230,150,0)'); g.addColorStop(1, 'rgba(255,230,150,0)'); q.fillStyle = g; q.fillRect(0, 0, 256, 256); return tex(c); })();
 const GLIMT = [['agg', AGGFYLL[1] + 0.05], ['bo', S('09') + 0.1], ['bro', BROFYLL[1] + 0.05], ['bo', S('16') + 0.1], ['bro', S('30') + 0.3], ['bo', S('30') + 1.3]];
-const SKEN = Object.fromEntries(['agg', 'bo', 'bro'].map(n => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOD, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
-  const r = n === 'agg' ? 0.3 : 0.42; s.scale.set(r, r, 1); scen.add(s); return [n, s]; }));
+const SKEN = Object.fromEntries(['agg', 'bo', 'bro'].map(n => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOD, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true }));   // depthTest av: marken klipper inte skenet (Sanna 17/12: "gets clipped at bottom")
+  const r = n === 'agg' ? 0.26 : 0.36; s.scale.set(r, r, 1); s.renderOrder = 20; scen.add(s); return [n, s]; }));
+const GSTYRKA = { agg: 0.6, bo: 0.38, bro: 0.5 };   // Sanna 17/12: "a bit more subtle glow" (förut 0,8 på alla)
 const GPLATS = { agg: () => v3(XE0, Y0 + EB, ZE + 0.02), bo: () => v3(BO.x, Y0 + 0.17, BO.z + 0.06), bro: () => v3(BL.x, Y0 + DACK * 0.6, BL.z + 0.02) };
+
+// ---- bladet (matscenen): palmblad-abc i lila dinons tassar, sedan platt på marken, äts i fyra tuggor ----
+const BLADT = tex(await bild(R_ + 'palmblad-abc/cut/palmblad-abc.png')), BLADH = 0.16, BLADM = 0.38 / BLADH;   // 0,16 högt i tassarna, 0,38 långt på marken
+const BLAD = plan(BLADT, BLADH, 0, 'bladet');
+function bladet(t, dx, dy, dz) {
+  BLAD.visible = t >= PLOCK && t < ATIT[1] + 0.1; if (!BLAD.visible) return;
+  const hand = [dx + 0.035, Y0 + dy + 0.1, dz + 0.03], mark = [BLADP[0], Y0 + 0.003, BLADP[1]], u = mjuk((t - LAGG[0]) / (LAGG[1] - LAGG[0]));
+  const tugg = BITAR.reduce((k, b) => k - 0.2 * mjuk((t - b) / 0.15), 1) * (1 - mjuk((t - ATIT[1] + 0.35) / 0.3));   // 1 → 0,2 i fyra tuggor, sedan borta
+  BLAD.position.set(...hand.map((h, k) => lerp(h, mark[k], u))); BLAD.position.y += 0.06 * Math.sin(PI * u);
+  BLAD.rotation.set(-PI / 2 * u, 0, PI / 2 * u + 0.06 * Math.sin(2 * PI * 0.8 * t) * (1 - u));
+  BLAD.scale.setScalar(lerp(mjuk((t - PLOCK) / 0.2), BLADM, u) * (t > LAGG[1] ? Math.max(0.001, tugg) : 1)); BLAD.renderOrder = u > 0.99 ? 2 : 0;
+}
 
 // ---- ringar på vattnet där tån doppas (rad 10) ----
 const RINGAR = [0, 0.35].map(d => { const m = new THREE.Mesh(new THREE.RingGeometry(0.95, 1, 48), new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, depthWrite: false }));
@@ -339,35 +397,43 @@ async function bildruta(t) {
   const inne = IBO.map((_, s) => s === CS && b ? (AGG[CS].botten.visible = AGG[CS].topp.visible = false, null) : boAgg(s, t));
   if (!b) { /* det burna ägget sköts av boAgg när det ligger i boet */ }
   const SMPL = [];
-  SMA.forEach((D, i) => { const st = lilla(i, t, inne[slotAv(i)]); if (!st) { D.satt(null); return; }
+  SMA.forEach((D, i) => { const st = lilla(i, t, inne[slotAv(i)]); if (!st || st.sover) D.satt(null); D.sov(st?.sover && D.harSov ? [st.x, st.z, st.y, 1 + 0.025 * Math.sin(2 * PI * (t / 3 + i * 0.37))] : null); if (!st || st.sover) return;
     const fi = i * 1.7, steg = st.gar ? Math.sin(2 * PI * 2.2 * t + fi) : 0;
-    // benen i diagonala par (gång), in i hoppen, huvudet nickar högst 5°, svansen viftar (lugnt när de sover, mycket när en viftar i sömnen)
-    D.satt([st.x, st.z, st.y], { oga: st.oga, mun: st.mun, ben: st.hopp ? [0.5, 0.5] : [0.7 * Math.max(0, steg), 0.7 * Math.max(0, -steg)],
+    // benen i diagonala par (gång), in i hoppen, huvudet nickar högst 5°, svansen viftar (lugnt när den lägger sig)
+    D.satt([st.x, st.z, st.y], { hoger: st.hoger, oga: st.oga, mun: st.mun, ned: st.ned || 0, ben: st.hopp ? [0.5, 0.5] : [0.7 * Math.max(0, steg), 0.7 * Math.max(0, -steg)],
       hg: st.gar ? 4 * Math.sin(2 * PI * 2.2 * t + fi) : st.ligg ? 3 : 2 * Math.sin(2 * PI * 0.4 * t + fi) - 5 * st.str,
-      svans: st.viftar ? 14 * Math.sin(2 * PI * 2.2 * t) : st.ligg ? 2 * Math.sin(2 * PI * 0.3 * t + fi) : 8 * Math.sin(2 * PI * 1.6 * t + fi), ligg: st.ligg });
-    const andas = 1 + (st.ligg ? 0.025 : 0.012) * Math.sin(2 * PI * (t / (st.ligg ? 3 : 2.2) + i * 0.37)), vaxt = lerp(0.6, 1, mjuk((t - KLACK[slotAv(i)][1]) / 0.7));   // växer ur ägget
+      svans: st.ligg ? 2 * Math.sin(2 * PI * 0.3 * t + fi) : 8 * Math.sin(2 * PI * 1.6 * t + fi), ligg: st.ligg });
+    const andas = 1 + (st.ligg ? 0.025 : 0.012) * Math.sin(2 * PI * (t / (st.ligg ? 3 : 2.2) + i * 0.37)), vaxt = lerp(0.8, 1, mjuk((t - UT(i)) / 0.6));   // 0,8 i skalet (storyboarden), hel storlek när den hoppat ur
     D.m.scale.set((D.m.scale.x < 0 ? -1 : 1) * vaxt * (1 - 0.05 * st.str), vaxt * (andas + 0.1 * st.str), 1);
     D.sk.visible = !st.inne && st.z > 0.1 && st.y < 0.03; D.sk.position.y = 0.0012 - st.y; SMPL[i] = st; });
-  // hatten: det burna äggets överdel landar på den turkosa dinons huvud och sitter kvar
-  { const k1 = KLACK[CS][1], T = AGG[CS].topp, st = SMPL[0], D = SMA[0];
-    if (st && t >= k1 + 0.3) { const u = mjuk((t - k1 - 0.3) / 0.3), vx = D.m.scale.x, vy = D.m.scale.y, px = st.x + D.hatt[0] * Math.abs(vx), py = D.m.position.y - Y0 + (D.hatt[1] - 0.012) * vy;
-      T.visible = true; T.scale.setScalar(lerp(AK, AK * 0.7, u));
-      T.position.set(lerp(T.position.x, px, u), Y0 + lerp(T.position.y - Y0, py, u), st.z + 0.0015); T.rotation.z = lerp(T.rotation.z, 0.12, u); } }
   // lila dinon
   const syns = t >= SEG[0][0];
   DISA.visible = syns;
+  bladet(t, dx, dy, dz);
   if (syns) { DISA.position.set(dx, Y0 + 0.004 + (paBron ? yta(dx) : 0) + dy, dz); const [f, p] = disaFP(t, r, gang); L.rita(G, f, p); await FIG.textur(t); }
   // glimtarna
-  for (const [n, s] of Object.entries(SKEN)) { const op = Math.max(0, ...GLIMT.filter(g => g[0] === n).map(([, t0]) => bump(t0, t0 + 0.9, t, 0.25))); s.visible = op > 0.01; if (s.visible) { s.position.copy(GPLATS[n]()); s.material.opacity = op * 0.8; } }
+  for (const [n, s] of Object.entries(SKEN)) { const op = Math.max(0, ...GLIMT.filter(g => g[0] === n).map(([, t0]) => bump(t0, t0 + 0.9, t, 0.25))); s.visible = op > 0.01; if (s.visible) { s.position.copy(GPLATS[n]()); s.material.opacity = op * GSTYRKA[n]; } }
   scen.updateMatrixWorld(true);
   // överlägget: kritan, gnistorna och siffrorna (klistermärken på räkningens ord, rad 24)
   let ov = KR.rita(t);
   for (const [n, t0] of GLIMT) ov += KR.glimt(t, t0, GPLATS[n](), 70, 4, 30);
   for (const s of IBO.keys()) if (KLACK[s]) ov += KR.glimt(t, KLACK[s][1], v3(BO.x + IBO[s][0], Y0 + IBO[s][1] + 0.06, zs(s) + 0.05), 40, 3, 20);
-  if (t > TAL[0] - 0.3 && t < S('25') + 0.2) SMA.forEach((_, i) => { const st = SMPL[i]; if (!st) return; const [sx, sy] = skarm(v3(st.x, Y0 + st.y + SMHOJD + 0.035, st.z));
-    ov += klistermarke(t, { x: sx, y: sy, d: 78, t0: TAL[RANG(i)], t1: S('25') + 0.1, ...(SIFFROR[RANG(i) + 1] || { siffra: String(RANG(i) + 1) }), tilt: [-5, 4, -3, 5, -4][RANG(i) % 5] }); });
+  // siffrorna som i den godkända bilden (dino-fyra/prov-dalen.jpg): stora siffror i den lillas färg med vit kant, ingen platta, strax ovanför huvudet
+  if (t > TAL[0] - 0.3 && t < S('25') + 0.2) SMA.forEach((_, i) => { const st = SMPL[i]; if (!st) return;
+    const [sx, sy] = skarm(v3(st.x, Y0 + st.y + SMHOJD, st.z)), [, fy] = skarm(v3(st.x, Y0 + st.y, st.z)), hp = fy - sy;
+    ov += siffra(t, sx, sy - 0.08 * hp, String(RANG(i) + 1), FARG[i], 0.95 * hp, TAL[RANG(i)], S('25') + 0.1, [-5, 4, -3, 5, -4][RANG(i) % 5]); });
   $('ov').innerHTML = ov;
-  DOF.fokus(KAM.aktiv(t)); DOF.komp.render();
+  kantPaBoet(); DOF.fokus(KAM.aktiv(t)); DOF.komp.render();
+}
+
+// en siffra som poppar upp på sitt ord (0,35 s, studsar lite) och tonas bort vid t1; y = siffrans fot
+function siffra(t, x, y, n, farg, fs, t0, t1, tilt) {
+  const u = (t - t0 + 0.05) / 0.35; if (u <= 0 || t > t1 + 0.3) return '';
+  const k = u >= 1 ? 1 : mjuk(u) * (1 + 0.2 * Math.sin(PI * u)), op = 1 - k01((t - t1) / 0.3);
+  const txt = (extra, fyll) => `<text x="0" y="0" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${fs.toFixed(1)}" ${extra} fill="${fyll}">${n}</text>`;
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tilt}) scale(${Math.max(0, k).toFixed(3)})" opacity="${op.toFixed(3)}">`
+    + `<g transform="translate(${(fs * 0.03).toFixed(1)} ${(fs * 0.04).toFixed(1)})">${txt(`stroke="rgba(40,60,30,0.18)" stroke-width="${(fs * 0.2).toFixed(1)}" stroke-linejoin="round"`, 'rgba(40,60,30,0.18)')}</g>`
+    + txt(`stroke="#FFFDF6" stroke-width="${(fs * 0.2).toFixed(1)}" stroke-linejoin="round" paint-order="stroke"`, farg) + '</g>';
 }
 
 // ================= kameran: storyboardens vyer, lugna glidningar =================
@@ -375,30 +441,30 @@ const vy = (x, y, avst, mx = x, my = y - 0.2, z = 0.2) => () => [v3(x, Y0 + y, z
 const VY = {
   himmel: () => [v3(0, Y0 + 2.2, 3.4), v3(0, Y0 + 3.0, -3), 30],
   hel: () => [v3(0.1, Y0 + 0.62, 3.0), v3(0.1, Y0 + 0.5, -0.6), 34],
+  hel26: () => [v3(0.45, Y0 + 0.62, 3.0), v3(0.45, Y0 + 0.5, -0.6), 34],   // rad 26: hela dalen, lite åt höger så att hela ledet syns
   ut: () => [v3(0.1, Y0 + 0.75, 3.35), v3(0.1, Y0 + 0.55, -0.6), 34],
   agg: vy(DINO.x + 0.16, 0.17, 0.66, DINO.x + 0.16, 0.085, DINO.z),
   dino: vy(DINO.x + 0.1, 0.24, 1.0, DINO.x + 0.1, 0.16, DINO.z),
   glid: vy(0.35, 0.42, 2.0, 0.35, 0.28, 0.1),
-  bo: vy(BO.x - 0.14, 0.32, 1.3, BO.x - 0.14, 0.17, BO.z + 0.2),
+  bo: vy(BO.x - 0.1, 0.32, 1.3, BO.x - 0.1, 0.17, BO.z + 0.2),   // 0,04 åt höger: luft till höger om den blå i raden (rad 22, 27)
   bonara: vy(BO.x - 0.1, 0.36, 0.95, BO.x - 0.1, 0.155, BO.z),
-  sovnara: vy(BO.x + 0.06, 0.36, 0.95, BO.x + 0.06, 0.155, BO.z),   // rad 31: de som sover, lila dinon (vid DV) helt utanför bild i stället för halvt i kanten
+  sovnara: vy(BO.x + BC + 0.05, 0.34, 0.85, BO.x + BC + 0.05, 0.155, BO.z),   // rad 31: de som sover, så nära att lila dinon (vid DV) är helt utanför bild; 0,05 till höger, jordboet är smalare än dinobo-2
   vatten: vy(0.05, 0.3, 1.05, 0.05, 0.14, DINO.z),
   bron: vy(BL.x, 0.36, 1.45, BL.x, 0.18, BL.z),
-  rader: vy(BO.x + 0.08, 0.66, 1.45, BO.x + 0.08, 0.1, BO.z + 0.4),   // fem i en rad framför boet och lila dinon till vänster
+  rader: vy(BO.x - 0.14, 0.62, 1.15, BO.x - 0.14, 0.1, BO.z + 0.27),
   tag: vy(1.32, 0.38, 1.7, 1.32, 0.2, 0.45),
-  ledet: vy(1.22, 0.6, 1.5, 1.22, 0.1, 0.34),   // 27–28: ledet framför boet och boet
   saker: vy(0.72, 0.4, 1.75, 0.72, 0.2, 0.05),
   slut: vy(DV[0], 0.24, 1.05, DV[0], 0.15, DV[1]),
 };
-const BLUR = { himmel: 0.001, hel: 0.002, ut: 0.002, glid: 0.003, bo: 0.003, rader: 0.0015, agg: 0.006, dino: 0.006, bonara: 0.006, sovnara: 0.006, vatten: 0.006, bron: 0.005, tag: 0.004, saker: 0.004, slut: 0.006 };
+const BLUR = { himmel: 0.001, hel: 0.002, hel26: 0.002, ut: 0.002, glid: 0.003, bo: 0.003, rader: 0.0015, agg: 0.006, dino: 0.006, bonara: 0.006, sovnara: 0.006, vatten: 0.006, bron: 0.005, tag: 0.004, saker: 0.004, slut: 0.006 };
 const KAM = kamera(cam, VY, { fovGlid: true, blur: n => BLUR[n] ?? 0.004 }), { glid } = KAM;
 const GLIDER = { '02': [0.1, 3.2], '03': [-0.7, 1.4], '05': [-0.4, 1.4], '08': [0.9, 2.6], '09': [0, 1.4], '10': [-0.5, 1.4], '11': [-0.1, 1.4], '15': [-0.3, 1.7],
   '16': [0, 1.5], '21': [0.2, 1.6], '23': [0, 1.4], '25': [-0.1, 1.8], '26': [0.2, 1.8], '27': [-0.3, 1.8], '29': [0, 1.6], '30': [0, 1.5], '31': [0, 1.4], '32': [0, 1.5], '33': [0, 1.4] };
 let forra = 'himmel';
 for (const r of RAD) {
   if (r.id === '01') { KAM.vy(0, 'himmel'); continue; }
-  // 22: raden får plats i bild, 27–28: ledet framför boet, 31: sovnara
-  const namn = r.id === '31' ? 'sovnara' : r.id === '27' || r.id === '28' ? 'ledet' : r.id === '22' ? 'rader' : r.st?.vy; if (!namn || namn === forra) continue; forra = namn;
+  // 31: sovnara (lila dinon skärs inte av)
+  const namn = r.id === '31' ? 'sovnara' : r.id === '26' ? 'hel26' : r.st?.vy; if (!namn || namn === forra) continue; forra = namn;
   const [o, d] = GLIDER[r.id] || [0, 1.5]; glid(r.s + o, d, namn);
 }
 KAM.irisVid(S('33') + 1.0, v3(DV[0], Y0 + 0.13, DV[1]), 250, { iris: [0, 1.1, 2.1, 3.0], len: true });
@@ -419,8 +485,7 @@ const EXTRA = [
   ...TAL.map((t, i) => e_(t, `pop/pop-${i % 4 + 1}`, 0.3)),
   e_(S('02'), MATTA[0].replace(/\.m4a$/, ''), MATTA[1], { langd: DURATION - S('02'), loop: true, fadeIn: 2, fade: 2.5 }),
 ];
-window.DINO099 = { ANTAL, SH, KLACK, TAL, PUTT, LYFT, RULL, BANT, IN: IN.map(x => +x.t.toFixed(2)), SOV: [...Array(ANTAL).keys()].map(i => +SOV(i).toFixed(2)) };
+window.DINO099 = { ANTAL, SH, KLACK, TAL, PUTT, LYFT, RULL, BANT, SOV: [...Array(ANTAL).keys()].map(i => +SOV(i).toFixed(2)) };
 starta({ ...RD, RAD: RAD.map(r => ({ ...r, ljud: (r.ljud || []).filter(l => !(BORT[r.id] && BORT[r.id].test(l[0]))) })) }, KAM.plan(DURATION), bildruta,
   { rost: ROSTMAPP, vol: VOL, matta: [MATTA[0].replace(/\.m4a$/, ''), 0], RIT: KR.RIT, extra: EXTRA });
-window.TIDER = { ...window.DINO099, LED, LUCKA: +LUCKA.toFixed(3), SB: +SB.toFixed(3), BL: +BL_.toFixed(3), INs: IN.map(x => +x.s.toFixed(3)), RAD: [...Array(ANTAL).keys()].map(i => RAD2(i).map(v => +v.toFixed(3))),
-  P27: [...Array(ANTAL).keys()].map(i => { const st = lilla(i, S('27') + 1, []); return st && [+st.x.toFixed(3), +st.z.toFixed(3)]; }), S27: S('27'), BANT };   // DEBUG
+// den gamla tagningen räknar till tio: bara de fem första orden spelas, tills 24 spelas in igen (fem)

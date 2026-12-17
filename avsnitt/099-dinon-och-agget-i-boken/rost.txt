@@ -19,11 +19,15 @@
 19-en-liten-dino  [happy] En liten dino! Hej, lilla dino!
 20-en-till  [surprised] Oj! En till!
 21-alla-ror-sig  [surprised] Titta! Alla äggen rör sig!
-22-sa-manga-sma  [warm] Åh, så många små dinosaurier!
+22-dinosaurieungar  [warm] Åh, så många dinosaurieungar! Vad söta!
 23-hur-manga  [curious] Hur många är de?
-24-tio-sma  [happy] Ett, två, tre, fyra, fem! Fem små dinosaurier!
+24-fem-sma  [happy] Ett, två, tre, fyra, fem! Fem små dinosaurier!
 25-foljer-lila-dinon  [playful] Alla följer lila dinon. Hopp, hopp, hopp!
 26-mysig-dinodag  [warm] Åh, vilken mysig dinodag!
+26a-hungriga  [curious] Är de små hungriga, lila dinon?
+26b-hamtar-blad  [happy] Lila dinon hämtar ett stort, grönt blad.
+26c-mums  [playful] Mums, mums! De små äter bladet.
+26d-matta  [warm] Nu är alla mätta och glada!
 27-ska-ni-sova  [curious] Vad sa du, lila dinon? Ska ni sova nu?
 28-bra-ide  [warm] Ja, bra idé!
 29-da-sager-vi-hej-da  [warm] Då säger vi hej då.

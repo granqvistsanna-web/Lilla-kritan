@@ -18,7 +18,7 @@ const el = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (c
 const $ = id => document.getElementById(id);
 const X = dx => MX + dx * U, Y = dy => MY - dy * U;
 // storlekar i världen: lila dinon 0,24, de små 0,06 (en fjärdedel), äggen 0,07, boet 0,36 brett
-const DH = 0.26, SH = 0.135, AH = 0.12, BW = 0.54, BAH = 0.108;   // BAH: äggen i boet
+const DH = 0.26, SH = 0.135, AH = 0.12, BW = 0.62, BAH = 0.108;   // BAH: äggen i boet
 let D, GD, DS;
 const DTOPP = 161;   // riggens px: kroppens topp (cut/disa-body.png), fötterna i FOTTER
 
@@ -90,19 +90,21 @@ function underskal(dx, dy, i) {   // underdelen av ett kläckt ägg
 }
 
 // ---------- boet ----------
-let BO;   // dinobo 1649 × 1086, boet 28–1622 × 28–1058
-const BOW = 1649, BOH = 1086;
-const bs = () => BW * U / (1622 - 28);
+let BO;   // dinobo-4, jordboet (Sanna 2026-12-17, som scenen) 2380 × 797, fyller hela bilden; gropens öppning ellipsen (1160, 345) rx 690 ry 190
+const BOW = 2380, BOH = 797, BEX = 1160, BEY = 345, BERX = 690, BERY = 190;
+const bs = () => BW * U / BOW;   // BW: hela bilden
+const BC = (BEX - BOW / 2) * BW / BOW, BYC = (BOH - BEY) * BW / BOW, BRY = BERY * BW / BOW;   // skålens mitt (från boets mitt), höjd och halva höjd i världen
 // äggens platser i boet [dx, dy] (världen, från boets mitt vid foten): två rader, den bakre högre upp
-const IBO = [[-0.168, 0.168], [-0.058, 0.18], [0.058, 0.18], [0.168, 0.168], [0.0, 0.108]];
+const IBO = [[BC - 0.123, BYC - 0.5 * BRY], [BC - 0.041, BYC - 0.38 * BRY], [BC + 0.041, BYC - 0.38 * BRY], [BC + 0.123, BYC - 0.5 * BRY], [BC, BYC - 1.27 * BRY]];
 const BURET = 4;   // det burna ägget ligger fram i mitten (IBO[4]) och är det turkosa (färg 0); de andra har färg 1–4
 const AGGFARG = i => i === BURET ? 0 : [2, 1, 3, 4][i];
 function bo(dx, inne) {   // inne(i, x, y): ritar det som ligger på plats i (ägg, skal, dino) mellan boets bakkant och framkant
-  const s = bs(), x0 = X(dx) - BOW / 2 * s, y0 = Y(0) - 1058 * s;
+  const s = bs(), x0 = X(dx) - BOW / 2 * s, y0 = Y(0) - BOH * s;
   el('image', { href: BO, x: x0, y: y0, width: BOW * s, height: BOH * s }, $('mitt'));
   if (inne) IBO.forEach(([x, y], i) => inne(i, dx + x, y));
   const id = 'bk' + Math.random().toString(36).slice(2), cp = el('clipPath', { id }, $('ov'));
-  el('path', { d: `M${x0} ${y0 + 0.45 * BOH * s} Q${x0 + BOW * s / 2} ${y0 + 0.8 * BOH * s} ${x0 + BOW * s} ${y0 + 0.45 * BOH * s} L${x0 + BOW * s} ${y0 + BOH * s} L${x0} ${y0 + BOH * s} Z` }, cp);
+  const yc = y0 + BEY * s;   // framkanten: boet under skålens mittlinje, utom den nedre halvan av skålen
+  el('path', { 'clip-rule': 'evenodd', d: `M${x0} ${yc} L${x0 + BOW * s} ${yc} L${x0 + BOW * s} ${y0 + BOH * s} L${x0} ${y0 + BOH * s} Z M${x0 + (BEX - BERX) * s} ${yc} A${BERX * s} ${BERY * s} 0 0 0 ${x0 + (BEX + BERX) * s} ${yc} Z` }, cp);
   el('image', { href: BO, x: x0, y: y0, width: BOW * s, height: BOH * s, 'clip-path': `url(#${id})` }, $('ov'));
 }
 const sifr = (dx, dy, n, i) => { const t = el('text', { x: X(dx), y: Y(dy), 'font-family': 'Fredoka, "Comic Sans MS", sans-serif', 'font-weight': 700, 'font-size': 92, 'text-anchor': 'middle',
@@ -118,7 +120,7 @@ async function bygg() {
   const so = await bild('/assets/rekvisita/dino-fyra/cut/dino-sover.png'); SOV = { w: so.width, h: so.height, farg: await Promise.all(FARG.map(f => farga(so, f))) };
   HUD = await Promise.all(SMA.map(async u => { const im = await bild(u), c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const q = c.getContext('2d'); q.drawImage(im, 0, 0);
     const [r, g, b] = q.getImageData(Math.round(332 / SW * im.width), Math.round(380 / SHH * im.height), 1, 1).data; return `rgb(${r},${g},${b})`; }));
-  AGG = R + 'agg-abc/cut/agg-abc.png'; BO = R + 'dinobo/cut/dinobo.png';
+  AGG = R + 'agg-abc/cut/agg-abc.png'; BO = R + 'dinobo/cut/dinobo-4.png';
   AKONTUR = (await (await fetch(R + 'agg-abc/cut/agg-abc-kontur.json')).json()).d;
 }
 
@@ -126,8 +128,8 @@ const HEJ = { armar: [80, 8] };
 const AX = 0.2;   // ägget till höger om lila dinon
 const SMA2 = { 'sma-tittar': () => ({}), 'sma-rader': () => ({}), 'sma-rakna3': i => ({ nr: i < 3, upp: i === 2 }), 'sma-rakna5': () => ({ nr: 1 }), 'sma-gaspar': i => ({ blund: i % 2 === 0 }) };
 // de sover hoprullade på sidan (dino-sover.png), tre bak och två fram
-const SOVER = [[-0.142, 0.178], [0.012, 0.188], [0.155, 0.178], [-0.075, 0.122], [0.085, 0.122]];
-const sover = () => SOVER.forEach(([x, y], i) => { const w = 0.175 * U, h = w * SOV.h / SOV.w; el('image', { href: SOV.farg[i], x: X(x) - w / 2, y: Y(y) - h, width: w, height: h }, $('fram')); });
+const SOVER = [[BC - 0.095, BYC - 0.42 * BRY], [BC + 0.004, BYC - 0.34 * BRY], [BC + 0.102, BYC - 0.42 * BRY], [BC - 0.052, BYC - 1.08 * BRY], [BC + 0.059, BYC - 1.08 * BRY]];   // y: lägsta punkten (959 i bilden), som scenen
+const sover = () => SOVER.forEach(([x, y], i) => { const w = 0.175 * U, h = w * SOV.h / SOV.w; el('image', { href: SOV.farg[i], x: X(x) - w / 2, y: Y(y) - h * 959 / SOV.h, width: w, height: h }, $('fram')); });
 window.visa = n => {
   for (const id of ['bak', 'mitt', 'fram', 'ov']) for (const c of [...$(id).children]) if (c !== GD) c.remove();
   GD.style.display = 'none';

@@ -74,19 +74,62 @@ export async function dalen(scen, kort) {
   // ---- klippan och vattenfallet ----
   const FX = 0.3, FB = 0.44, FH = 0.62;
   { const W = 2400, H = 560, pw = W / 5.2, mitt = W / 2 + (FX - 0.3) * pw, f = FB / 2 * pw;
-    const c = form(W, H, ['#3F9A6B', '#52AE7D', '#33875B'], x => { x.beginPath(); x.moveTo(12, H); x.bezierCurveTo(300, 500, 420, 420, 600, 380); x.bezierCurveTo(780, 330, 800, 172, 960, 162); x.quadraticCurveTo(1200, 132, 1440, 162); x.bezierCurveTo(1600, 172, 1640, 340, 1820, 385); x.bezierCurveTo(1990, 425, 2110, 500, W - 12, H); x.closePath(); x.fill(); },
+    // ån uppe på kullen (Sanna 2026-12-17: "doesnt make sense that water fall from grass hill, should be water on top too"): smal vid krönet, bred vid fallets kant
+    // mittlinjen slingrar sig från svackan i krönet (smal, långt bort) ner till fallets kant (bred, nära)
+    const al = [...Array(41).keys()].map(i => { const k = i / 40; return [mitt + 22 * Math.sin(k * PI * 1.7) * (1 - k), 112 + k * 106, 8 + (f - 14) * k ** 1.5]; });
+    const an = x => { x.beginPath(); al.forEach(([u, v, b]) => x.lineTo(u - b, v)); [...al].reverse().forEach(([u, v, b]) => x.lineTo(u + b, v)); x.closePath(); };
+    const c = form(W, H, ['#3F9A6B', '#52AE7D', '#33875B'], x => { x.beginPath(); x.moveTo(12, H); x.bezierCurveTo(300, 500, 420, 420, 600, 380); x.bezierCurveTo(780, 330, 800, 172, 960, 158); x.bezierCurveTo(1060, 140, 1120, 92, 1172, 96); x.quadraticCurveTo(mitt, 108, 1228, 96); x.bezierCurveTo(1280, 92, 1340, 140, 1440, 158); x.bezierCurveTo(1600, 172, 1640, 340, 1820, 385); x.bezierCurveTo(1990, 425, 2110, 500, W - 12, H); x.closePath(); x.fill(); },
       x => { x.fillStyle = '#B58E74'; x.beginPath(); x.moveTo(mitt - f - 95, 250); x.quadraticCurveTo(mitt - f - 130, 400, mitt - f - 210, H); x.lineTo(mitt + f + 210, H); x.quadraticCurveTo(mitt + f + 130, 400, mitt + f + 95, 250); x.quadraticCurveTo(mitt, 205, mitt - f - 95, 250); x.fill();
-        x.strokeStyle = 'rgba(134,94,72,0.6)'; x.lineWidth = 9; x.lineCap = 'round'; for (const s of [-1, 1]) for (const [u, v, l] of [[26, 310, 60], [45, 385, 70], [30, 455, 70], [110, 490, 70]]) { x.beginPath(); x.moveTo(mitt + s * (f + u), v); x.quadraticCurveTo(mitt + s * (f + u + l / 2), v + 18, mitt + s * (f + u + l), v - 4); x.stroke(); } }, 10);
-    const t = tex(c), h = 5.2 * H / W; platta(t, h, FX, -0.06, -2.66, urklipp(t)); }
-  const FALL = (() => { const c = duk(512, 1024), x = c.getContext('2d'); x.fillStyle = '#8FDDEB'; x.fillRect(0, 0, 512, 1024);
-    for (let i = 0; i < 46; i++) { const u = (i * 0.618 % 1) * 512, l = 260 + 320 * (i * 0.37 % 1), v = (i * 0.754 % 1) * 1024; x.strokeStyle = ['rgba(255,255,255,0.85)', 'rgba(94,194,222,0.7)', 'rgba(214,245,250,0.8)'][i % 3]; x.lineWidth = 9 + 13 * (i * 0.29 % 1); x.lineCap = 'round';
-      for (const d of [-1024, 0, 1024]) { x.beginPath(); x.moveTo(u, v + d); x.lineTo(u, v + d + l); x.stroke(); } }
-    const t = tex(c); t.wrapT = THREE.RepeatWrapping; const m = new THREE.Mesh(new THREE.PlaneGeometry(FB, FH), new THREE.MeshBasicMaterial({ map: t })); m.position.set(FX, SIDA + FH / 2 + 0.06, -2.6); scen.add(m);
-    const k = new THREE.Mesh(new THREE.PlaneGeometry(FB + 0.05, FH), new THREE.MeshBasicMaterial({ color: KRAM })); k.position.set(FX, SIDA + FH / 2 + 0.06, -2.605); scen.add(k); return t; })();
+        x.strokeStyle = 'rgba(134,94,72,0.6)'; x.lineWidth = 9; x.lineCap = 'round'; for (const s of [-1, 1]) for (const [u, v, l] of [[26, 310, 60], [45, 385, 70], [30, 455, 70], [110, 490, 70]]) { x.beginPath(); x.moveTo(mitt + s * (f + u), v); x.quadraticCurveTo(mitt + s * (f + u + l / 2), v + 18, mitt + s * (f + u + l), v - 4); x.stroke(); }
+        x.lineJoin = 'round'; an(x); x.fillStyle = x.strokeStyle = '#F6DDA8'; x.lineWidth = 34; x.fill(); x.stroke(); x.fillStyle = x.strokeStyle = KRAM; x.lineWidth = 12; x.fill(); x.stroke(); }, 10);
+    const t = tex(c), h = 5.2 * H / W; platta(t, h, FX, -0.06, -2.66, urklipp(t));
+    // vattnet i ån: egen platta framför klippan, formen i alfa, vågorna glider fram mot fallet
+    const ut = duk(W, H), ux = ut.getContext('2d'); ux.fillStyle = '#FFFFFF'; an(ux); ux.fill();
+    const vc = krit(512, 512, ['#4CC0D6', '#66CEDF', '#3BB2CB'], 0.5), vx = vc.getContext('2d'); vx.lineCap = 'round'; vx.strokeStyle = 'rgba(255,255,255,0.7)'; vx.lineWidth = 7;
+    for (let i = 0; i < 10; i++) { const u = (i * 0.618 % 1) * 440 + 36, v = (i * 0.41 % 1) * 470 + 20, l = 50 + 40 * (i * 0.29 % 1); vx.beginPath(); vx.moveTo(u - l / 2, v); vx.quadraticCurveTo(u, v - 12, u + l / 2, v); vx.stroke(); }
+    const vt = tex(vc); vt.wrapS = vt.wrapT = THREE.RepeatWrapping; vt.repeat.set(5.2 / 0.16, h / 0.16);
+    const am = new THREE.Mesh(new THREE.PlaneGeometry(5.2, h), new THREE.MeshBasicMaterial({ map: vt, alphaMap: new THREE.CanvasTexture(ut), alphaTest: 0.5 }));
+    am.position.set(FX, SIDA - 0.06 + h / 2, -2.655); scen.add(am); var AN = vt; }
+  // vattenfallet (Sanna 2026-12-17: "polish the waterfall"): en papperform med rundad kant där vattnet rullar över, sidorna svänger ut lite nedåt.
+  // Grunden står still (krita, mörkare mot kanterna och foten), två lager strimmor faller i olika fart inuti formen, ljus kant överst.
+  const FALL = (() => { const CW = 768, CH = 1024, fh = FH + 0.08, fw = fh * CW / CH, y0 = 0.03;
+    const vag = x => { x.beginPath(); x.moveTo(70, 72); x.bezierCurveTo(230, 18, 538, 18, 698, 72); x.bezierCurveTo(714, 112, 708, 160, 700, 205);
+      x.bezierCurveTo(712, 500, 732, 800, 750, CH); x.lineTo(18, CH); x.bezierCurveTo(36, 800, 56, 500, 68, 205); x.bezierCurveTo(60, 160, 54, 112, 70, 72); x.closePath(); };
+    const grund = form(CW, CH, ['#A6E6F1', '#BEF0F7', '#8DD9E8'], x => { vag(x); x.fill(); }, x => {
+      let g = x.createLinearGradient(0, 300, 0, CH); g.addColorStop(0, 'rgba(64,176,212,0)'); g.addColorStop(1, 'rgba(64,176,212,0.5)'); x.fillStyle = g; x.fillRect(0, 0, CW, CH);
+      g = x.createLinearGradient(0, 0, CW, 0); for (const [k, a] of [[0, 0.42], [0.2, 0], [0.8, 0], [1, 0.42]]) g.addColorStop(k, `rgba(58,160,200,${a})`); x.fillStyle = g; x.fillRect(0, 0, CW, CH); }, 10);
+    const ut = duk(CW, CH); { const x = ut.getContext('2d'); x.fillStyle = '#FFFFFF'; vag(x); x.fill(); }
+    const ALFA = new THREE.CanvasTexture(ut);
+    const strimmor = (n, farger, b0, b1, l0, l1, fro) => { const c = duk(CW, CH), x = c.getContext('2d'); let s = fro; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; x.lineCap = 'round';
+      for (let i = 0; i < n; i++) { const u = 40 + r() * (CW - 80), v = r() * CH, l = l0 + r() * (l1 - l0), w = b0 + r() * (b1 - b0), bo = (r() - 0.5) * 14; x.strokeStyle = farger[i % farger.length];
+        for (const d of [-CH, 0, CH]) { x.lineWidth = w; x.beginPath(); x.moveTo(u, v + d); x.quadraticCurveTo(u + bo, v + d + l / 2, u, v + d + l); x.stroke();
+          x.lineWidth = w * 0.45; x.beginPath(); x.moveTo(u, v + d + l); x.lineTo(u + bo * 0.3, v + d + l * 1.45); x.stroke(); } }
+      const t = tex(c); t.wrapT = THREE.RepeatWrapping; return t; };
+    const kant = duk(CW, CH); { const x = kant.getContext('2d'); x.save(); vag(x); x.clip(); x.lineCap = 'round';
+      x.fillStyle = 'rgba(255,255,255,0.92)'; x.beginPath(); x.moveTo(40, 80); x.bezierCurveTo(230, 22, 538, 22, 728, 80); x.lineTo(728, 118); x.bezierCurveTo(538, 72, 230, 72, 40, 118); x.fill();
+      x.strokeStyle = 'rgba(255,255,255,0.55)'; x.lineWidth = 12; x.beginPath(); x.moveTo(90, 168); x.bezierCurveTo(260, 128, 508, 128, 678, 168); x.stroke();
+      x.strokeStyle = 'rgba(70,170,206,0.35)'; x.lineWidth = 9; x.beginPath(); x.moveTo(110, 205); x.bezierCurveTo(270, 172, 498, 172, 658, 205); x.stroke(); x.restore(); }
+    const plan = (map, z, M) => { const g = new THREE.PlaneGeometry(fw, fh); const m = new THREE.Mesh(g, M ?? new THREE.MeshBasicMaterial({ map, alphaMap: ALFA, transparent: true, depthWrite: false }));
+      m.position.set(FX, SIDA + y0 + fh / 2, z); scen.add(m); return m; };
+    plan(null, -2.606, basic(tex(grund)));
+    const L = strimmor(34, ['rgba(70,172,210,0.55)', 'rgba(120,206,230,0.6)'], 14, 30, 180, 420, 11), S = strimmor(40, ['rgba(255,255,255,0.9)', 'rgba(232,250,253,0.85)', 'rgba(255,255,255,0.7)'], 10, 22, 120, 300, 29);
+    plan(L, -2.602).renderOrder = 1; plan(S, -2.599).renderOrder = 2;
+    plan(null, -2.596, new THREE.MeshBasicMaterial({ map: tex(kant), transparent: true, depthWrite: false })).renderOrder = 3;
+    return { L, S }; })();
   // skum och vattendimma vid foten
   const PRICK = (() => { const c = duk(256, 256), x = c.getContext('2d'), g = x.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, 'rgba(255,255,255,0.9)'); g.addColorStop(0.5, 'rgba(255,255,255,0.35)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); return tex(c); })();
-  const SKUM = [-0.3, -0.19, -0.07, 0.06, 0.18, 0.3].map((dx, i) => { const r = 0.065 + 0.025 * (i % 2), m = new THREE.Mesh(new THREE.CircleGeometry(r, 32), new THREE.MeshBasicMaterial({ color: i % 2 ? '#FFFFFF' : '#E4F7FA' })); m.position.set(FX + dx, SIDA + 0.02, -2.58 + 0.002 * i); scen.add(m); return m; });
-  const DIMMA = [[-0.25, 0.14, 0.75], [0.25, 0.16, 0.85], [0, 0.2, 1.0]].map(([dx, y, s]) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: PRICK, transparent: true, depthWrite: false, opacity: 0.5 })); m.position.set(FX + dx, SIDA + y, -2.45); m.scale.set(s, s * 0.55, 1); scen.add(m); return m; });
+  // skum vid foten: ett moln av vita bubblor i två rader som gungar var för sig
+  const SKUM = [[-0.27, 0.03, 0.06], [-0.17, 0.05, 0.08], [-0.06, 0.035, 0.09], [0.05, 0.06, 0.095], [0.15, 0.035, 0.085], [0.26, 0.045, 0.065],
+    [-0.22, 0.0, 0.07], [-0.08, 0.0, 0.075], [0.07, 0.0, 0.08], [0.21, 0.0, 0.07], [-0.12, 0.1, 0.055], [0.1, 0.11, 0.06]].map(([dx, y, r], i) => {
+    const m = new THREE.Mesh(new THREE.CircleGeometry(r, 32), new THREE.MeshBasicMaterial({ color: ['#FFFFFF', '#E4F7FA', '#F3FCFD'][i % 3] }));
+    m.position.set(FX + dx, SIDA + y, -2.585 + 0.0012 * (i < 6 ? 0 : 1) + 0.0004 * i); m.userData.y = m.position.y; scen.add(m); return m; });
+  // stänk: små droppar som hoppar upp ur skummet och faller tillbaka
+  const STANK = [...Array(10).keys()].map(i => { const m = new THREE.Mesh(new THREE.CircleGeometry(0.011 + 0.006 * (i % 3), 16), new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, depthWrite: false }));
+    m.position.z = -2.578; m.renderOrder = 4; m.userData = { dx: (i / 9 - 0.5) * 0.5, vx: (i % 2 ? 1 : -1) * (0.05 + 0.03 * (i % 4)), vy: 0.32 + 0.08 * (i % 3), p: 1.1 + 0.13 * (i % 5), f: i * 0.37 }; scen.add(m); return m; });
+  // ringar som glider ut över sjön från foten
+  const RING = [0, 1, 2].map(i => { const m = new THREE.Mesh(new THREE.RingGeometry(0.1, 0.112, 64), new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, depthWrite: false }));
+    m.rotation.x = -PI / 2; m.position.set(FX, SIDA + 0.0026, -2.5); m.renderOrder = 2; scen.add(m); return m; });
+  const DIMMA = [[-0.24, 0.12, 0.6], [0.24, 0.13, 0.65], [0, 0.18, 0.85]].map(([dx, y, s]) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: PRICK, transparent: true, depthWrite: false, opacity: 0.4 })); m.position.set(FX + dx, SIDA + y, -2.45); m.scale.set(s, s * 0.5, 1); scen.add(m); return m; });
 
   // ---- marken, stranden och vattnet (former i lager, skarpa i närbild) ----
   const upprep = (c, r) => { const t = tex(c); t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; t.repeat.set(r, r); return t; };
@@ -150,9 +193,11 @@ export async function dalen(scen, kort) {
 
   // allt som lever av sig självt: vattenfallet, sjön, molnen, puffen, långhalsen och växterna
   const x0 = new Map([...MOLN, ...PUFF].map(m => [m, m.position.x]));
-  function lev(t) { FALL.offset.y = t * 0.35; VATTEN.offset.y = t * 0.02;
+  function lev(t) { AN.offset.y = t * 0.25; FALL.L.offset.y = t * 0.22; FALL.S.offset.y = t * 0.5; VATTEN.offset.y = t * 0.02;
     MOLN.forEach((m, i) => m.position.x = x0.get(m) + 0.05 * Math.sin(t * 0.06 * (1 + 0.3 * i) + 2 * i)); PUFF.forEach((m, i) => { m.position.x = x0.get(m) + 0.03 * Math.sin(t * 0.5 + i); m.scale.setScalar(1 + 0.05 * Math.sin(t * 0.7 + 2 * i)); });
-    SKUM.forEach((m, i) => m.scale.setScalar(1 + 0.12 * Math.sin(t * 3.1 + i * 1.7))); DIMMA.forEach((m, i) => m.material.opacity = 0.42 + 0.1 * Math.sin(t * 0.8 + 2 * i));
+    SKUM.forEach((m, i) => { m.scale.setScalar(1 + 0.1 * Math.sin(t * 2.6 + i * 1.7)); m.position.y = m.userData.y + 0.006 * Math.sin(t * 2.1 + i * 2.3); }); DIMMA.forEach((m, i) => m.material.opacity = 0.34 + 0.08 * Math.sin(t * 0.8 + 2 * i));
+    STANK.forEach(m => { const d = m.userData, k = ((t + d.f) / d.p) % 1, u = k * d.p, y = 0.07 + d.vy * u - 0.45 * u * u; m.position.x = FX + d.dx + d.vx * k; m.position.y = SIDA + y; m.material.opacity = y > 0.06 ? 0.9 * Math.min(1, 4 * (1 - k)) : 0; });
+    RING.forEach((m, i) => { const k = (t / 3.2 + i / 3) % 1; m.scale.setScalar(1 + 2.6 * k); m.material.opacity = 0.55 * Math.sin(PI * Math.min(1, k * 1.2)) * (1 - k); });
     LANG.ror(t); STRIMMA.forEach((m, i) => m.material.opacity = 0.17 + 0.06 * Math.sin(t * 0.35 + 2 * i));
     for (const k of VAXT) if (k.gung) k.m.rotation.z = 0.014 * Math.sin(t * 0.9 + k.i * 1.3); }
   return { HIMMEL, SOL, MOLN, LANG, VAXT, lev };
