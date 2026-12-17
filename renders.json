@@ -1,5 +1,5 @@
 {
- "at": 1797540580,
+ "at": 1797540588,
  "jobb": [
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
@@ -126,6 +126,11 @@
    "start": 1797540571,
    "slut": 1797540580,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
+   "vad": "förhandsvisning",
+   "koad": 1797540588
   }
  ]
 }
