@@ -1,5 +1,5 @@
 {
- "at": 1797545924,
+ "at": 1797545931,
  "jobb": [
   {
    "text": "avsnitt/049-kaninen-gar-till-tandlakaren/film/satt-ihop.sh --de",
@@ -162,6 +162,11 @@
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797545908
+  },
+  {
+   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
+   "vad": "kort bit",
+   "koad": 1797545930
   }
  ]
 }
