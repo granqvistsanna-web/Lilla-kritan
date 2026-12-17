@@ -51,6 +51,7 @@ Lägger du till ett ljud: ny mapp med filerna numrerade från 1, en rad i tabell
 | `pschhh` | 5 | 3 s | bussdörren öppnas eller stängs |
 | `hjul-gnissel` | 4 | 2 s | bussen stannar |
 | `tuff-tuff` | 4 | 10 s | traktorn långt bort |
+| `traktor-nara` | 1 | 10 s | traktorn nära på tomgång, ett lågt dieseltuffande som kan loopas under Malin medan traktorn står still eller drar (098, Kritans fordon). Ur [Diesel tractor 2](https://freesound.org/people/nuncaconoci/sounds/506059), nuncaconoci, CC0, 10 s från 20 % in, topp ca −9 dBFS (Openverse 2026-12-17, vald av Claude utan att lyssna, Sanna: *"Välj du"*). Originalet och de andra kandidaterna i `produktion/ljud-original/effekter/098-openverse/` |
 | `propeller` | 4 | 5 s | flygplanet |
 | `mistlur` | 5 | 1–3 s (filen 4 s) | båtens tut i 006: `tuta-tut` en kvart lägre och mjukare (lowpass 3 kHz) |
 | `buss/` (047) | 3 + 3 + 3 + 3 + 3 + 3 + 3 + 2 | 0,4–41 s | bussens brum (loopbart), broms, dörr-pschhh, kortläsarpip, blinkers-tick, snöplogens skrap, brodunk och stoppknappens pling i `buss/<ljud>-1..3.m4a`, rekommenderad utan siffra. Provlyssna, källor och licenser i [`buss/README.md`](buss/README.md). Openverse 2026-11-20, CC0 utom blinkers-tick-3 (CC BY). Ännu ej lyssnade och valda |
@@ -86,6 +87,7 @@ Lägger du till ett ljud: ny mapp med filerna numrerade från 1, en rad i tabell
 | Ljud | Tagningar | Längd | Används när |
 |---|---|---|---|
 | `plask` | 4 | 0,3–1 s | ett litet plask |
+| `lera` | 3 | 0,9 s | lera, mjuka och mörka (lågpass 5 kHz): 1 ett hjul sjunker ner i lerpölen (långt, mjukt), 2 något lossnar ur leran med ett sugande plopp, 3 en liten lerklick landar (på kaninens nos). 1 och 3 ur [Mud squelches from child walking along woodland path](https://freesound.org/people/chris_dagorne/sounds/563155), chris_dagorne, 2 ur [squelching](https://freesound.org/people/tiddles451/sounds/547446), tiddles451, alla CC0 (098, Openverse 2026-12-17). Topp −6 dBFS |
 | `plask-stor` | 4 | 2 s | ett stort plask, någon hoppar i sjön |
 | `stank` | 4 | 1,5–2,8 s | vatten stänker (kompisarna plaskar på bussen) |
 | `simma` | 4 | 3–4 s | simtag |
@@ -182,6 +184,13 @@ Djurrösterna kommer från piloten Lilla Kvack (`produktion/sfx/new/`). Inga ord
 | `landa-mjuk` | 8 | 0,26 s | en liten mjuk duns när någon liten landar i gräset (v2-Kanel, Tittut), vol ca 0,35; kortare och mjukare än `duns`. 1–7 ur [Cushion Impacts](https://freesound.org/people/mincedbeats/sounds/593948), mincedbeats, CC0, 8 ur [Medium Pillow Hit](https://freesound.org/people/saturdaysoundguy/sounds/388031), saturdaysoundguy, CC0 (Openverse 2026-11-07) |
 | `nom` | 2 | 1 s | tuggande, någon äter (Bulle tuggar chokladen och karamellen i 007), ur `nom-2` och `nom-3` (första sekunden). **`nom-1` är nästan tyst** (topp −25 dB, medel −53 dB): använd `nom-2` (075, 2026-12-06) |
 | `snyft` | 3 | 0,8–1,1 s | en snyftning (Disa i 006), de tre första snyftningarna ur pilotens `sad-1.mp3` (`produktion/sfx/new/`) |
+| `rar-hej` | 2 | 1,15–1,17 s | lila dinon (Disa) hälsar: ett mjukt, lågt, runt litet brum-drill som går upp på slutet (099). Runda 2 (*"Deeper, rounder, Softer, calmer"*), tagning 4 och 2. ElevenLabs Sound Effects 2026-12-17, influence 0,55, topp −9 dBFS, tystnaden bortklippt. Prompterna i `produktion/ljud-original/effekter/rar/prompter-sfx-099.py`, alla tagningar och provlyssningen i `avsnitt/099-dinon-och-agget-i-boken/ljud/provlyssna-099-sfx*.md` |
+| `rar-svar` | 2 | 0,66–0,79 s | lila dinon svarar kort, som en nick (099). Runda 2, tagning 2 och 1. ElevenLabs Sound Effects 2026-12-17, influence 0,55, topp −9 dBFS, tystnaden bortklippt. Prompterna i `produktion/ljud-original/effekter/rar/prompter-sfx-099.py`, alla tagningar och provlyssningen i `avsnitt/099-dinon-och-agget-i-boken/ljud/provlyssna-099-sfx*.md` |
+| `rar-oj` | 2 | 0,78–0,80 s | lila dinon blir lite förvånad, mjukt, inte skrämd (099). Runda 2, tagning 1 och 3. ElevenLabs Sound Effects 2026-12-17, influence 0,55, topp −9 dBFS, tystnaden bortklippt. Prompterna i `produktion/ljud-original/effekter/rar/prompter-sfx-099.py`, alla tagningar och provlyssningen i `avsnitt/099-dinon-och-agget-i-boken/ljud/provlyssna-099-sfx*.md` |
+| `rar-undrar` | 2 | 1,12–1,14 s | lila dinon undrar: ett långsamt frågande brum-drill uppåt (099). Runda 2, tagning 1 och 2. ElevenLabs Sound Effects 2026-12-17, influence 0,55, topp −9 dBFS, tystnaden bortklippt. Prompterna i `produktion/ljud-original/effekter/rar/prompter-sfx-099.py`, alla tagningar och provlyssningen i `avsnitt/099-dinon-och-agget-i-boken/ljud/provlyssna-099-sfx*.md` |
+| `rar-glad` | 2 | 1,06–1,36 s | lila dinon är glad: två mjuka varma brum-drillar (099). Runda 2, tagning 4 och 1. ElevenLabs Sound Effects 2026-12-17, influence 0,55, topp −9 dBFS, tystnaden bortklippt. Prompterna i `produktion/ljud-original/effekter/rar/prompter-sfx-099.py`, alla tagningar och provlyssningen i `avsnitt/099-dinon-och-agget-i-boken/ljud/provlyssna-099-sfx*.md` |
+| `pip-dino` | 3 | 0,6 s | en nykläckt liten dino piper, ett högt mjukt pip (099). Runda 1, tagning 1, 4 och 2. ElevenLabs Sound Effects 2026-12-17, influence 0,55, topp −9 dBFS, tystnaden bortklippt. Prompterna i `produktion/ljud-original/effekter/rar/prompter-sfx-099.py`, alla tagningar och provlyssningen i `avsnitt/099-dinon-och-agget-i-boken/ljud/provlyssna-099-sfx*.md` |
+| `pip-dino-trott` | 2 | 1,2 s | en liten dino är trött: ett litet gäspande pip som sjunker (099). Runda 1, tagning 1 och 2. ElevenLabs Sound Effects 2026-12-17, influence 0,55, topp −9 dBFS, tystnaden bortklippt. Prompterna i `produktion/ljud-original/effekter/rar/prompter-sfx-099.py`, alla tagningar och provlyssningen i `avsnitt/099-dinon-och-agget-i-boken/ljud/provlyssna-099-sfx*.md` |
 
 ## Kiosken
 
