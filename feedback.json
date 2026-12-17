@@ -23399,9 +23399,10 @@
   "sec": 109,
   "tags": [],
   "note": "manus is a bit too wordy just repeting motsatser, need a bit more story to keep nice flow. rework the script",
-  "fixed": false,
+  "fixed": true,
   "at": 1797534407267,
-  "render": "2026-12-17 19:43 (Röd rutschkana, ny gungställning och staket (förslag), sandlådan en bit från rutschkanan, nya leksaker)"
+  "render": "2026-12-17 19:43 (Röd rutschkana, ny gungställning och staket (förslag), sandlådan en bit från rutschkanan, nya leksaker)",
+  "fixedAt": 1797536260623
  },
  "uvihpxqidhmxrxlcmr": {
   "ep": "100",
