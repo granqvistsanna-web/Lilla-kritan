@@ -18442,11 +18442,11 @@
  },
  "078": {
   "name": "Räven och paraplyet i boken",
-  "status": "granska",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/078-1217-1922.mp4",
-  "duration": 297.9,
-  "rendered": "2026-12-17 19:22 (grind 6b, förhandsvisning av scenen i boken (13/12), QA ren)",
-  "file": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken/boken.mp4"
+  "status": "klar",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/078-1217-2205.mp4",
+  "duration": 304.6,
+  "rendered": "2026-12-17 22:05 (slutrenderad i molnet, 1080p, prenumerera-kortet)",
+  "file": "avsnitt/078-raven-och-paraplyet-i-boken/film/avsnitt-078.mp4"
  },
  "079": {
   "name": "Leoparden säger god natt i boken",
