@@ -1,5 +1,5 @@
 {
- "at": 1797535229,
+ "at": 1797535313,
  "jobb": [
   {
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
@@ -7,14 +7,6 @@
    "koad": 1797532059,
    "start": 1797532059,
    "slut": 1797534901,
-   "kod": 0
-  },
-  {
-   "text": "render.mjs",
-   "vad": "render",
-   "koad": 1797532252,
-   "start": 1797533021,
-   "slut": 1797533025,
    "kod": 0
   },
   {
@@ -141,7 +133,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797535227,
-   "start": 1797535227
+   "start": 1797535227,
+   "slut": 1797535312,
+   "kod": 0
   }
  ]
 }
