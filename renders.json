@@ -1,14 +1,6 @@
 {
- "at": 1797535544,
+ "at": 1797535579,
  "jobb": [
-  {
-   "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
-   "vad": "förhandsvisning",
-   "koad": 1797532059,
-   "start": 1797532059,
-   "slut": 1797534901,
-   "kod": 0
-  },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
    "vad": "förhandsvisning",
@@ -136,7 +128,9 @@
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/banan",
    "vad": "render",
    "koad": 1797535478,
-   "start": 1797535538
+   "start": 1797535538,
+   "slut": 1797535578,
+   "kod": 0
   },
   {
    "text": "avsnitt/097-motsatser-i-boken-2/storyboard/bygg.mjs",
