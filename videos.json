@@ -15375,9 +15375,11 @@
   "duration": 23.8,
   "rendered": "2026-12-13 16:33 (Nytt ljud 13/12: jämnare röst och tydligare ljud. Inte uppladdad.)",
   "file": "produktion/youtube/shorts/gissa/fordon/cykel/cykel-staende-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Rate mal: Ein Fahrrad (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "publish": "2026-12-27 17:00",
+  "youtube": "https://youtube.com/shorts/GvGcf9RVGS4"
  },
  "gissa-flygplan-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-flygplan-de-1213-1521.mp4",
