@@ -1,5 +1,5 @@
 {
- "at": 1797472327,
+ "at": 1797472382,
  "jobb": [
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
@@ -7,14 +7,6 @@
    "koad": 1797456701,
    "start": 1797456701,
    "slut": 1797457904,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/087-flygplanet/scener/himlen",
-   "vad": "kort bit",
-   "koad": 1797457421,
-   "start": 1797457467,
-   "slut": 1797457594,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/085-fyrkant-trekant-cirkel",
    "vad": "sätter ihop",
    "koad": 1797472327,
-   "start": 1797472327
+   "start": 1797472327,
+   "slut": 1797472381,
+   "kod": 0
   }
  ]
 }
