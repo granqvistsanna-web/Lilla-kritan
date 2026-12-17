@@ -1,14 +1,6 @@
 {
- "at": 1797530101,
+ "at": 1797530106,
  "jobb": [
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/boken/stillbilder.mjs",
-   "vad": "render",
-   "koad": 1797528032,
-   "start": 1797528032,
-   "slut": 1797528047,
-   "kod": 0
-  },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/boken/stillbilder.mjs",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/boken/stillbilder.mjs",
    "vad": "render",
    "koad": 1797529994,
-   "start": 1797530100
+   "start": 1797530100,
+   "slut": 1797530106,
+   "kod": 0
   },
   {
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
