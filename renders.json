@@ -1,5 +1,5 @@
 {
- "at": 1797527893,
+ "at": 1797528007,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/skogen/uggla --en",
@@ -120,6 +120,11 @@
    "start": 1797527871,
    "slut": 1797527893,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/boken/stillbilder.mjs",
+   "vad": "render",
+   "koad": 1797528006
   }
  ]
 }
