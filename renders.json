@@ -1,14 +1,6 @@
 {
- "at": 1797496941,
+ "at": 1797497027,
  "jobb": [
-  {
-   "text": "produktion/youtube/bilderbok-intro --en",
-   "vad": "sätter ihop",
-   "koad": 1797487619,
-   "start": 1797487619,
-   "slut": 1797487733,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/bilderbok-intro --en",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "kort bit",
    "koad": 1797496939,
-   "start": 1797496939
+   "start": 1797496939,
+   "slut": 1797497027,
+   "kod": 0
   }
  ]
 }
