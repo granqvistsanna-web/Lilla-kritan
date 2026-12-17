@@ -23683,9 +23683,10 @@
   "sec": 16,
   "tags": [],
   "note": "no moon here",
-  "fixed": false,
+  "fixed": true,
   "at": 1797535883319,
-  "render": "2026-12-17 20:25 (förhandsvisning: ny 02 (solen går ner), ladan släckt i solnedgången, utan höbal, klick-repliken bara vid traktorn, ny sömlös syrsloop lägre, stjärnorna utspridda, inga moln på natten, småstjärnor)"
+  "render": "2026-12-17 20:25 (förhandsvisning: ny 02 (solen går ner), ladan släckt i solnedgången, utan höbal, klick-repliken bara vid traktorn, ny sömlös syrsloop lägre, stjärnorna utspridda, inga moln på natten, småstjärnor)",
+  "fixedAt": 1797550371605
  },
  "71iozahdp8mxryhtxi": {
   "ep": "093",
