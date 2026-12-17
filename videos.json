@@ -18174,8 +18174,10 @@
   "duration": 125.2,
   "rendered": "2026-12-17 22:41 (slutrenderad i molnet, 1080p, ljudet ur den godkända förhandsvisningen, prenumerera-kortet)",
   "file": "avsnitt/089-baten-guppar/film/avsnitt-089.mp4",
-  "status": "klar",
-  "name": "089 Båten guppar"
+  "status": "schemalagd",
+  "name": "089 Båten guppar",
+  "publish": "2027-01-04 12:00",
+  "youtube": "https://youtu.be/tEkfYBsp1s4"
  },
  "075-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/075-de-1216-2128.mp4",
