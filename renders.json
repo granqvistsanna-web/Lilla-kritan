@@ -1,5 +1,5 @@
 {
- "at": 1797550157,
+ "at": 1797550198,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -16,14 +16,6 @@
    "start": 1797547327,
    "slut": 1797547509,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
-   "vad": "render",
-   "koad": 1797546976,
-   "start": 1797547413,
-   "slut": 1797547450,
-   "kod": 0
   },
   {
    "text": "avsnitt/094-frukten-dansar/scener/frukten",
@@ -165,7 +157,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "förhandsvisning",
    "koad": 1797549763,
-   "start": 1797550155
+   "start": 1797550155,
+   "slut": 1797550197,
+   "kod": 0
   },
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken --de",
