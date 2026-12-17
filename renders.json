@@ -1,14 +1,6 @@
 {
- "at": 1797540167,
+ "at": 1797540264,
  "jobb": [
-  {
-   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
-   "vad": "render",
-   "koad": 1797538972,
-   "start": 1797538972,
-   "slut": 1797538975,
-   "kod": 1
-  },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797539914,
-   "start": 1797540124
+   "start": 1797540124,
+   "slut": 1797540263,
+   "kod": 0
   },
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
