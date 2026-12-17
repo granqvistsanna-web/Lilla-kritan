@@ -1,5 +1,5 @@
 {
- "at": 1797528110,
+ "at": 1797528113,
  "jobb": [
   {
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/satt-ihop.sh",
@@ -7,14 +7,6 @@
    "koad": 1797525374,
    "start": 1797525375,
    "slut": 1797526053,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/094-frukten-dansar/scener/frukten",
-   "vad": "kontroll",
-   "koad": 1797525604,
-   "start": 1797525604,
-   "slut": 1797525639,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/boken/stillbilder.mjs",
    "vad": "render",
    "koad": 1797528108,
-   "start": 1797528108
+   "start": 1797528108,
+   "slut": 1797528113,
+   "kod": 0
   }
  ]
 }
