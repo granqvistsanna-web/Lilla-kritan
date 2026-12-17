@@ -2,6 +2,8 @@
 
 **Uppladdad 2026-12-09, schemalagd 13 dec 2026 12:00:** https://youtu.be/5RWMx_d4Ow0
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/5RWMx_d4Ow0: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; kontrollerad mot den offentliga bilden.
+
 Utkast 2026-12-09, filmen godkänd av Sanna på feedbacksidan (status klar). Kanal: **lilla kritan**. Fil: `abc-f-recept-3.mp4` (4:26, 1920×1080). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman, "4 min"). Ställ in **Ja, det är gjort för barn**.
 
 Kapitlen är mätta med whisper (large-v3-turbo) mot `abc-f-recept-3.mp4` 2026-12-09, alla minst 10 s.

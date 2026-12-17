@@ -4,6 +4,8 @@
 
 **Offentlig sedan 2026-12-08:** https://youtu.be/9jhJowykD1U. v1 är satt till Privat. Shortsen Vem kan hjälpa? och Danspaus! länkar nu hit ("Hela avsnittet").
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/9jhJowykD1U: `v2/thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; kontrollerad mot den offentliga bilden.
+
 Fil: `v2/film/avsnitt-006-v2.mp4` (3:48, 1920×1080). Miniatyr: `v2/thumbnail/miniatyr-strimma.png` (färgstrimman, "4 min", samma hjälte som engelska v2, raden `006-v2-en` i `verktyg/miniatyr.html`). Ersätter v1 (https://youtu.be/EMhD7juFARg), som sätts som Privat. Titel, spellistor, språk, kategori och gjort för barn återanvänds från v1.
 
 Kapitlen är sångtiden i `rader.txt` + 9,0 s (v2:s intro), avrundat nedåt, minst 10 s per kapitel. Kritan ritar står på 0:10 i stället för 0:09 så att första kapitlet blir 10 s; fiskens kapitel börjar på "Vad är orange?" (1:14) så att fågeln får 14 s.

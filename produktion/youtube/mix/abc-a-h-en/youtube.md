@@ -1,6 +1,8 @@
 # Crayon's ABC A–H (engelska mixen) – text till YouTube
 Uploaded 15 Dec 2026, public: https://youtu.be/nWhbEMQwc_g
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/nWhbEMQwc_g: `thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; kontrollerad mot den offentliga bilden.
+
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `abc-a-h-en.mp4` (1920×1080, byggd med `satt-ihop.py a-h`, bara de godkända engelska bokstavsfilmerna). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (blå strimma, bokstavsklossar, "36 min").
 
 Kapitlen är skarvarna i `kapitel.txt` (där varje film börjar i den färdiga mixen). CC BY-krediter ur delarnas `en/youtube.md`: se kreditraden.

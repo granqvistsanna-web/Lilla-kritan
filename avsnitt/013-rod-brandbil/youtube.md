@@ -3,6 +3,8 @@
 
 **Inte uppladdad än.**
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/EFhrcqzz7-Q: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; kontrollerad mot den offentliga bilden.
+
 Kanal: **lilla kritan**. Fil: `film/avsnitt-013-final.mp4` (2:43, 9 nov). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman, röd, "3 min"; utan text `thumbnail/miniatyr-utan-text.png`, hjälten i `thumbnail/hjalte/`). Ställ in **Ja, det är gjort för barn**.
 
 Kapitlen är sångtiden i `rader.txt` + 20,7 s (sången börjar vid 20,7 s, `adelay=20700` i `film/satt-ihop.sh`), avrundat nedåt, minst 10 s per kapitel. Kritan ritar från 0:09, men kapitlet står på 0:10 så att det första blir 10 s. Kollade mot bilder ur filmen 2026-11-09.

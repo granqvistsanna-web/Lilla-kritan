@@ -2,6 +2,8 @@
 
 **Publicerad 2026-11-13: https://youtu.be/_BtYbWuHRlQ** (offentlig, gjord för barn, spellistorna lilla kritan – alla avsnitt och Färgsånger, miniatyren miniatyr-strimma.png).
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/_BtYbWuHRlQ: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; kontrollerad mot den offentliga bilden.
+
 Kanal: **lilla kritan**. Fil: `film/avsnitt-011.mp4` (3:56, kopia av grovklippet från QA-rundan 12 nov 23:20, −13,8 LUFS; den äldre finalen ligger i `film/gamla-v5y/`). Inga CC BY-ljud i filmen, ingen kreditering behövs. Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman, gul, "4 min"; hjälten är `thumbnail/hjalte/`, utan text `thumbnail/miniatyr-utan-text.png`). Ställ in **Ja, det är gjort för barn**. Spellistor: lilla kritan – alla avsnitt, Färgsånger.
 
 Kapitlen är sångtiden i `rader-v5.txt` + 23,4 s (introt och kritans ritande före sången, `film/satt-ihop.sh`), avrundat nedåt. Kolla mot filmen innan uppladdning.

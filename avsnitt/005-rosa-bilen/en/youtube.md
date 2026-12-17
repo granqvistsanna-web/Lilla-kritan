@@ -4,6 +4,8 @@ Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-005-en.mp4` (3:3
 
 **Publicerad 7 nov 2026:** https://youtu.be/WMbwcv4m798
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/WMbwcv4m798: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; kontrollerad mot den offentliga bilden.
+
 Kapitlen är engelska sångtiden i `en/rader.txt` + 11,3 s (det engelska introt med jingeln), avrundat nedåt, minst 10 s per kapitel (YouTubes krav).
 
 ## Titel

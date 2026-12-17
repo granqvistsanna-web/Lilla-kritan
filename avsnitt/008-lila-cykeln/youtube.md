@@ -2,6 +2,8 @@
 
 **Uppladdad om 5 dec 2026 (ny slutfil ersatte den gamla), offentlig:** https://youtu.be/PlUAWZUFsPg. Den gamla versionen (https://youtu.be/lHBu9WxLZvM) är satt till Privat.
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/PlUAWZUFsPg: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; kontrollerad mot den offentliga bilden.
+
 Kanal: **lilla kritan**. Fil: `film/avsnitt-008-final.mp4` (4:00, 1080p-slutfilmen ur `film/satt-ihop.sh`). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman, lila, "4 min"; utan text `thumbnail/miniatyr-utan-text.png`, hjälten i `thumbnail/hjalte/`). Ställ in **Ja, det är gjort för barn**.
 
 Kapitlen är sångtiden i `rader.txt` + 11,9 s (introt 8,7 + kritan-ritar 9,7 − 6,5, räknas ut i `film/satt-ihop.sh`), avrundat nedåt, minst 10 s per kapitel. Undantag: kritan ritar från 0:08, men kapitlet står på 0:10 så att det första blir 10 s, och sångens första kapitel står på 0:20 i stället för 0:18 av samma skäl.

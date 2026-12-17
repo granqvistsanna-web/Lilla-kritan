@@ -1,6 +1,8 @@
 # YouTube (engelska) – Crayon's ABC: The Letter D
 Uppladdad 7 dec 2026, schemalagd 16 dec 2026 17:00: https://youtu.be/7ZwqjMQoI3A
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/7ZwqjMQoI3A: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; kontrollerad mot den offentliga bilden.
+
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `abc-d-recept-3-en.mp4` (4:34, 1920×1080, renderad i molnet 6 dec, godkänd av Sanna 7 dec). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, bokstavsklossen, "Crayon's ABC", "5 min"; samma hjälte som den svenska).
 
 Shanny berättar, Clara säger bokstaven, discot går på instrumentalen (ingen engelsk sång, `kanal-en/abc-en.md`). Kapitlen är mätta med whisper (large-v3-turbo) på filmen 7 dec 2026, alla minst 10 s.

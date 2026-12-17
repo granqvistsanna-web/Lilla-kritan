@@ -1,6 +1,8 @@
 # YouTube (engelska) – Crayon's ABC: The Letter A
 Uploaded 7 Dec 2026, scheduled 26 Dec 2026 09:00: https://youtu.be/CiVY-BbpgZA (första uppladdningen Yu_LRGg9QeE privat: den hade fyra stilla bilder, se nedan)
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/CiVY-BbpgZA: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; sparad i Studio, inte kontrollerad utifrån (privat/schemalagd).
+
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `abc-a-recept-3-en.mp4` (4:33, 1920×1080, renderad 6 dec, godkänd av Sanna 7 dec). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, bokstavsklossen, "Crayon's ABC", "5 min"; hjälten är alligatorn som jublar, 162 s, `EN=1 node produktion/youtube/alfabet/miniatyr-hjalte.mjs produktion/youtube/alfabet/abc-a-recept-3 162`, eftersom den svenska hjälten är apan).
 
 På engelska är orden **alligator, apple, avocado** (apa, apelsin, ananas på svenska), och kritan ritar fel med en bil. Shanny berättar, Clara säger bokstaven, discot går på instrumentalen. Kapitlen är mätta med whisper (large-v3-turbo) på filmen 7 dec 2026 (mitten i två fönster, eftersom hela filen gav glidande tider), alla minst 10 s.

@@ -1,6 +1,8 @@
 # YouTube (engelska) – Avsnitt 012 The Blue Song
 Uploaded 7 Dec 2026, scheduled 27 Dec 2026 17:00: https://youtu.be/hTargYWOQLs
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/hTargYWOQLs: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; sparad i Studio, inte kontrollerad utifrån (privat/schemalagd).
+
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-012-en-final.mp4` (3:21, slutrenderad 5 dec 2026, med prenumerera-kortet sist). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, "3 min").
 
 Kapitlen är engelska sångtiden i `en/rader.txt` + 18,3 s (mätt med whisper på slutfilmen 7 dec 2026: "Chug" 0:18, "Blue, blue, blue!" 0:29, "Where is the train?" 0:37), avrundat nedåt, minst 10 s per kapitel. Blåbären som hoppar ur vagnen ligger i mellanspelet (fågeln plockar upp dem vid 1:46), kollat på bilder ur filmen.

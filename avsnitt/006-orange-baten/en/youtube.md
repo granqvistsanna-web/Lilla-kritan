@@ -1,6 +1,8 @@
 # YouTube (engelska) – Avsnitt 006 The Orange Song
 Uppladdad 13 dec 2026, schemalagd 28 dec 2026 17:00: https://youtu.be/fIZkTqJ_X5s
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/fIZkTqJ_X5s: `../v2/thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; sparad i Studio, inte kontrollerad utifrån (privat/schemalagd).
+
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `v2/film/avsnitt-006-v2-en.mp4` (v2-animationen med funktagningen `en/sang.m4a`, 4:32, 1920×1080, egna scener i `v2/scener-en/`, renderade i molnet 13 dec). Miniatyr: `v2/thumbnail/miniatyr-strimma-en.png` (färgstrimman, "5 min", hjälten ur v2-filmen vid 72 s, raden `006-v2-en`).
 
 **Ersätter** den förra engelska versionen (v1, reggaetagningen, publicerad 4 dec 2026: https://youtu.be/AUjWBcFvvvA), som sattes som privat när v2 laddats upp.

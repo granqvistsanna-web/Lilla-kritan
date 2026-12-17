@@ -2,6 +2,8 @@
 
 **Uppladdad 2026-12-04, schemalagd 12 dec 2026 12:00:** https://youtu.be/gIzLMLZhw3k (godkänd på feedbacksidan 4/12; spellistor, taggar, miniatyr och barninställning satta och kontrollerade i Studio)
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/gIzLMLZhw3k: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; kontrollerad mot den offentliga bilden.
+
 Kanal: **lilla kritan**. Fil: `film/avsnitt-071.mp4` (3:03, 1080p-slutfilmen ur `film/satt-ihop.sh`, 4 dec 13:57: sångintrot 8,7 s + sången "Supersnabba Silver Raket" 2:54,0). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman i silver, "3 min"). Ställ in **Ja, det är gjort för barn**.
 
 Kapitlen är sångtiden i `rader.txt` + 8,7 s (README, "Tider"), avrundat nedåt, minst 10 s per kapitel (ny sång 2026-12-03). Kritan ritar från 0:08, men kapitlet står på 0:10 så att det första blir 10 s. "Titta, en raket!" (0:22) och "Tre, två, ett" (0:29) är ett kapitel från 0:20, mellanspelet (1:29) får inget eget. Beskrivningen följer sångtexten, och bilden visar samma sak sedan 2026-12-03 (halsbandet, två rymdvarelser, raketen, silverplaneten). Kapitlen kontrollerade mot slutfilmen 2026-12-04.

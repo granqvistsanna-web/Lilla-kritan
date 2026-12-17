@@ -129,3 +129,7 @@ Bilderböckernas kapitel mäts med whisper på den slutrenderade filmen (introt 
 ## Shorts
 
 11 engelska Shorts (4 dec) ur 046, 055, 057, 059 och 060, samma ögonblick som de svenska: `produktion/youtube/shorts/<namn>/en/` (film, `.srt`, `texter.md`). Görs med `python3 verktyg/shorts-en.py produktion/youtube/shorts/<namn>` (skriver `en/klipp.sh`), `bash …/en/klipp.sh`, sedan samma verktyg med `--srt`. Ladda upp dem efter sitt avsnitt, så att "Full episode" kan länka dit.
+
+## Miniatyrer bytta 2026-12-17
+
+Alla engelska färgsånger och Crayon's ABC på Tiny Crayon TV har fått den nya miniatyren med etiketten "Learn Colors" / "Learn the ABCs" (`miniatyr-strimma-en.png` i respektive mapp), bytt i YouTube Studio, bara miniatyren: 005 (WMbwcv4m798), 006 v2 (fIZkTqJ_X5s), 007 (Is6FrzpEACw), 011 (73jhTv_wBY4), 012 (hTargYWOQLs), 014 (WUNGVpNaPK8), 019 (mO153eXMyN0), ABC A–P (en/youtube.md i varje bokstav) och mixarna ABC A–H (nWhbEMQwc_g) och I–P (LmNomeKVxDE). De offentliga är kontrollerade mot YouTubes bild; de schemalagda är sparade i Studio men inte kontrollerade utifrån. 081-en och 082-en är inte uppladdade än och ska ha etiketten när de laddas upp. En andra "The Brown Song" (3xM0aHm81gs, björnen) ligger kvar med den gamla miniatyren.

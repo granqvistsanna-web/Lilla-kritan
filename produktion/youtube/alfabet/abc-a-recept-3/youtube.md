@@ -2,6 +2,8 @@
 
 **Offentlig sedan 2026-11-27:** https://youtu.be/VrvVvaZdgXY. Godkänd 2026-11-27. Kanal: **lilla kritan**. Fil: `abc-a-recept-3.mp4` (4:19, 1920×1080). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman, "4 min"). Ställ in **Ja, det är gjort för barn**.
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/VrvVvaZdgXY: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; kontrollerad mot den offentliga bilden.
+
 Kapitlen är mätta med whisper (large-v3-turbo) mot `abc-a-recept-3.mp4` 2026-11-27, alla minst 10 s.
 
 ## Titel

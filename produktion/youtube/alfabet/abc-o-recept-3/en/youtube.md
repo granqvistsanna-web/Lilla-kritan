@@ -1,6 +1,8 @@
 # YouTube (engelska) – Crayon's ABC: The Letter O
 Uppladdad 13 dec 2026, schemalagd 6 jan 2027 09:00: https://youtu.be/iqDshZwK5-k
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/iqDshZwK5-k: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; sparad i Studio, inte kontrollerad utifrån (privat/schemalagd).
+
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `abc-o-recept-3-en.mp4` (4:28, 1920×1080, slutrenderad 13 dec 2026). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, bokstavsklossen, "Crayon's ABC", "4 min").
 
 På engelska är orden **owl, orange, ox** (uggla, apelsin, oxe), och kritan ritar fel med en katt. Shanny berättar, Clara säger bokstaven. Kapitlen är mätta med whisper (large-v3-turbo) på slutfilmen 13 dec 2026, i korta fönster, alla minst 10 s.

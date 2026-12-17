@@ -1,6 +1,8 @@
 # YouTube (engelska) – Avsnitt 014 The Green Song
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-014-en.mp4` (3:32). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman; B-varianten `thumbnail/miniatyr-strimma-b-en.png`).
+
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/WUNGVpNaPK8: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; kontrollerad mot den offentliga bilden.
 Kapitlen är engelska sångtiden i `en/rader.txt` + 11,0 s (sången börjar vid 11 s, `adelay=11000` i `film/satt-ihop.sh`), avrundat nedåt, minst 10 s per kapitel (YouTubes krav).
 
 ## Titel

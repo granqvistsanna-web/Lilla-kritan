@@ -2,6 +2,8 @@
 
 **Live:** https://youtu.be/8cbpPkPwwLY (uppladdad och publicerad 2026-12-10).
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/8cbpPkPwwLY: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; kontrollerad mot den offentliga bilden.
+
 Kanal: **lilla kritan**. Fil: `mix-abc-a-d.mp4` (22:40, 1920×1080), byggd 2026-12-09 med `python3 ../mix-abc-a-j/satt-ihop.py a-d`. Miniatyr: `thumbnail/miniatyr-strimma.png` (blå strimma, "23 min", klossen "A–D", klossarna A, B och C; raden `mix-abc-a-d` i `verktyg/miniatyr.html`).
 Kapitlen kommer ur `kapitel.txt`. Prenumerera-kortet ingår i sista kapitlet. **Byggs mixen om: gör om kapitlen.**
 Ljudkredit: ingen. A–D, gissa-filmerna, pusslen och A till Ö har inga CC BY-ljud (A–D kollade 2026-11-27).

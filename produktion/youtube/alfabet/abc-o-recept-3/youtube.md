@@ -2,6 +2,8 @@
 
 **Uppladdad 2026-12-07, schemalagd 15 dec 2026 12:00:** https://youtu.be/t_jZx2JOFJQ
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/t_jZx2JOFJQ: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; kontrollerad mot den offentliga bilden.
+
 Godkänd 2026-12-06/07 (feedbacksidan, ABC-o3). Kanal: **lilla kritan**. Fil: `abc-o-recept-3.mp4` (4:15, 1920×1080). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman, olivgrön, "4 min", ormen hälsar; `node verktyg/miniatyr-render.mjs abc-o-r3`). Ställ in **Ja, det är gjort för barn**.
 
 Kapitlen är mätta med whisper (large-v3-turbo) mot `abc-o-recept-3.mp4` 2026-12-07, alla minst 10 s.

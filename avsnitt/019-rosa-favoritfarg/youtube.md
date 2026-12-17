@@ -3,6 +3,8 @@
 
 **Live 10 nov 2026: https://youtu.be/bNlrS2eT5WI** (spellistor: lilla kritan – alla avsnitt, Färgsånger).
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/bNlrS2eT5WI: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; kontrollerad mot den offentliga bilden.
+
 Kanal: **lilla kritan**. Fil: `film/avsnitt-019.mp4` (3:37, finalen efter runda 7, 9 nov). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman, rosa, "4 min"; hjälten är filmens bild 0:55, spegelvänd, utan text `thumbnail/miniatyr-utan-text.png`). Ställ in **Ja, det är gjort för barn**.
 
 Kapitlen är sångtiden i `rader.txt` + 23,3 s (introt 11,3 s och kritans ritande 12 s före sången, `film/satt-ihop.sh`), avrundat nedåt, minst 10 s per kapitel. Kollade mot bilder ur filmen 2026-11-09; efter runda 7 (längre trollande) kommer glassarna in vid 2:26, inte 2:25.

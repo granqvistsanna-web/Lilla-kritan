@@ -2,6 +2,8 @@
 
 **Uppladdad om 5 dec 2026 (ny slutfil ersatte den gamla), offentlig:** https://youtu.be/jjcVXJgd1Hk. Den gamla versionen (https://youtu.be/x8_YyBI5Pps) är satt till Privat.
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/jjcVXJgd1Hk: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; kontrollerad mot den offentliga bilden.
+
 Kanal: **lilla kritan**. Fil: `film/avsnitt-012-final.mp4` (3:06, 1080p-slutfilmen ur `film/satt-ihop.sh`). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman, blå, "3 min"; utan text `thumbnail/miniatyr-utan-text.png`, hjälten i `thumbnail/hjalte/`). Ställ in **Ja, det är gjort för barn**.
 
 Kapitlen är sångtiden i `rader.txt` + 19,3 s (sången börjar vid 19,3 s, `adelay=19300` i `film/satt-ihop.sh`), avrundat nedåt, minst 10 s per kapitel. Undantag: kritan ritar från 0:08, men kapitlet står på 0:10 så att det första blir 10 s, och sångens första kapitel står på 0:20 i stället för 0:19 av samma skäl. Danspausen står på 1:48 (molnen öppnar sig, sångtid 88,9).

@@ -4,6 +4,8 @@ Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-007-en.mp4` (3:2
 
 **Publicerad 7 nov 2026:** https://youtu.be/Is6FrzpEACw (tagning 3, "Slide Down in Caramel"). Första uppladdningen med tagning 2, https://youtu.be/3xM0aHm81gs, är privat.
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/Is6FrzpEACw: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; kontrollerad mot den offentliga bilden.
+
 Kapitlen är engelska sångtiden i `en/rader.txt` + 11,3 s (det engelska introt med jingeln), avrundat nedåt, minst 10 s per kapitel (YouTubes krav).
 
 ## Titel

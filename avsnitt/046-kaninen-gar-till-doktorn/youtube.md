@@ -2,6 +2,8 @@
 
 **Offentlig sedan 2026-11-22:** https://youtu.be/kihH0sYVS30 (titel, beskrivning, taggar, miniatyr, spellistorna alla avsnitt och Vardagsberättelser, svenska, gjort för barn). Kanal: **lilla kritan**. Fil: `film/avsnitt-046.mp4` (4:38, 1080p, molnrenderad 2026-11-22 och mastrad med `film/satt-ihop.sh` till −13,7 LUFS, topp −1,5 dBFS). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman i britsens röda, "Doktorn och kaninen", "5 min"). Hjältebilden är en egen bild ur kodscenen: doktorn lyssnar på magen och kaninen fnissar. Utan text: `thumbnail/miniatyr-utan-text.png`. Ställ in **Ja, det är gjort för barn**.
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/kihH0sYVS30: `thumbnail/miniatyr-strimma.png`, den omgjorda färgstrimman; kontrollerad mot den offentliga bilden.
+
 Piloten för receptet Besöket (`format/besoket.md`): ett förberedande avsnitt inför läkarbesöket. Det är en bilderbok utan sång, så titel och beskrivning kallar det aldrig en sång. Doktorn säger inga ord, bara små ljud.
 
 Kapitlen är Malins repliker, tagna ur radernas tider i `scener/mottagningen/rader.json`. Filmen har inget logotypkort före scenen, så scenens tid är filmens tid. Tiderna är avrundade nedåt och varje kapitel är minst 10 s. Ändras filmen: räkna om.

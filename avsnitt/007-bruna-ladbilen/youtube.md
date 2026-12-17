@@ -2,6 +2,8 @@
 
 ## v2 (uppladdas 9 nov)
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/UT2OcX_eo7s: `thumbnail/v2/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; kontrollerad mot den offentliga bilden.
+
 Fil: `film/avsnitt-007-v2-final.mp4` (3:50, ny sång `v2/sang.m4a`). Miniatyr: `thumbnail/v2/miniatyr-strimma.png`, utan text: `thumbnail/v2/miniatyr-utan-text.png`. Ställ in **Ja, det är gjort för barn**. Ersätter v1 (nedan), som görs privat när v2 är live.
 
 **Ny titel:** i v2 är det grodan som kör lastbilen och drömmer om chokladlandet, inte björnen, så v1:s "björnen letar brunt" stämmer inte längre.

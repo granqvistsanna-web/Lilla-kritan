@@ -1,6 +1,8 @@
 # YouTube (engelska) – Crayon's ABC: The Letter N
 Uppladdad 13 dec 2026, schemalagd 8 jan 2027 17:00: https://youtu.be/3Oe8Vf9Cvwk
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/3Oe8Vf9Cvwk: `../thumbnail/miniatyr-strimma-en.png`, den nya med etiketten "Learn …"; sparad i Studio, inte kontrollerad utifrån (privat/schemalagd).
+
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `abc-n-recept-3-en.mp4` (4:27, 1920×1080, slutrenderad 13 dec 2026). Miniatyr: `thumbnail/miniatyr-strimma-en.png` (färgstrimman, bokstavsklossen, "Crayon's ABC", "4 min", sjuksköterskan; gjord om 13 dec 2026, den gamla hade nyckelpigan).
 
 På engelska är orden **nurse, necklace, nut** (sjuksköterska, halsband, nöt), och kritan ritar fel med en bil. Nyckeln öppnar lådan men räknas inte som ett N-ord. Shanny berättar, Clara säger bokstaven. Kapitlen är mätta med whisper (large-v3-turbo) på slutfilmen 13 dec 2026, alla minst 10 s.

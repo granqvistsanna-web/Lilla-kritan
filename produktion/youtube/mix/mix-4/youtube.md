@@ -4,6 +4,8 @@ Filen: `mix-4.mp4` (byggs med `satt-ihop.sh`). Introt: `intro/` (Mix 3:s intro i
 
 **Publicerad 14 nov 2026 (offentlig):** https://studio.youtube.com/video/rvq6PHpKOK0/edit · https://youtu.be/rvq6PHpKOK0 (26:17, 10 kapitel, egen miniatyr `miniatyr-strimma.png`). Titeln ändrad 2026-12-04 till "Färgsånger 1! …", eftersom Mix 8 är del 2 (https://youtu.be/-ic74SNzVmw). Titeln ändrad 14 nov så att färgsångerna syns (förut "Alla sångerna! 🎨🪥 Nio barnsånger i 26 minuter"). Spellistor satta: lilla kritan – alla avsnitt, Färgsånger – lär dig färgerna, Barnsånger för de minsta – sjung med. Gjort för barn: ja, språk svenska.
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/rvq6PHpKOK0: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; kontrollerad mot den offentliga bilden.
+
 **Inställningar:** Gjort för barn: **Ja**. Språk: svenska. Spellistor: lilla kritan – alla avsnitt, Färgsånger – lär dig färgerna, Barnsånger för de minsta – sjung med. Inga slutskärmar eller kort (går inte på innehåll för barn).
 
 ## Titel

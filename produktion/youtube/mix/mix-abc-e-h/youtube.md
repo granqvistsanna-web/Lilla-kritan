@@ -2,6 +2,8 @@
 
 **Schemalagd:** https://youtu.be/UTlRpKsys6c, offentlig 2026-12-21 kl. 17:00 (uppladdad 2026-12-10, flyttad från 18/12). F är ute sedan 13/12 och H går ut för sig 21/12 kl. 12:00 (G är inte uppladdad för sig): mixen kommer efter dem.
 
+**Miniatyr bytt 2026-12-17** i YouTube Studio på https://youtu.be/UTlRpKsys6c: `thumbnail/miniatyr-strimma.png`, den nya med etiketten "Lär dig …"; sparad i Studio, inte kontrollerad utifrån (privat/schemalagd).
+
 Kanal: **lilla kritan**. Fil: `mix-abc-e-h.mp4` (23:26, 1920×1080), byggd 2026-12-10 med `python3 ../mix-abc-a-j/satt-ihop.py e-h`. Miniatyr: `thumbnail/miniatyr-strimma.png` (blå strimma, "23 min", klossen "E–H", klossarna E, F och G ur `BOKSTAVER=efg` i `../mix-abc-a-j/thumbnail/hjalte/`; raden `mix-abc-e-h` i `verktyg/miniatyr.html`).
 Kapitlen kommer ur `kapitel.txt`. Prenumerera-kortet ingår i sista kapitlet. **Byggs mixen om: gör om kapitlen.**
 Ljudkredit: G använder `puff` (Cotton Thud, CC BY 4.0), raden står i beskrivningen. E, F och H har inga CC BY-ljud.
