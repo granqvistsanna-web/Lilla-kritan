@@ -1,5 +1,5 @@
 {
- "at": 1797549987,
+ "at": 1797549996,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet --de",
@@ -23,14 +23,6 @@
    "koad": 1797546574,
    "start": 1797547327,
    "slut": 1797547509,
-   "kod": 1
-  },
-  {
-   "text": "avsnitt/097-motsatser-i-boken-2/scener/boken",
-   "vad": "render",
-   "koad": 1797546686,
-   "start": 1797547364,
-   "slut": 1797547370,
    "kod": 1
   },
   {
@@ -171,7 +163,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797549762,
-   "start": 1797549763
+   "start": 1797549763,
+   "slut": 1797549996,
+   "kod": 0
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
