@@ -1,5 +1,5 @@
 {
- "at": 1797547370,
+ "at": 1797547372,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -57,7 +57,8 @@
   {
    "text": "avsnitt/095-fruktsallad/scener/stills.sh",
    "vad": "render",
-   "koad": 1797545624
+   "koad": 1797545624,
+   "start": 1797547371
   },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken",
