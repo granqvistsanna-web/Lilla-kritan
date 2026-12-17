@@ -86,7 +86,7 @@ const R = [
   { id: '17', d: L('16') + 0.9, plats: 'Kameran åker tillbaka till den röda brickan', malin: [M('16', 0)], ljudtext: '–',
     bild: 'Den röda brickan i halvbild, de andra bakom', s: { vy: 'rakna' } },
   ...[0, 1, 2, 3, 4].map(i => ({ id: '18' + 'abcde'[i], d: i < 4 ? TAL[i + 1] - TAL[i] : L('17') - TAL[4] + 0.6, plats: 'Brickorna, en i taget',
-    malin: i ? [] : [M('17', TAL[0])], ljud: [['pop/pop-1', i ? 0 : TAL[0], 0.35]], ljudtext: 'ton per tal (xylofon C–G, inte nedladdad: pop så länge)',
+    malin: i ? [] : [M('17', TAL[0])], ljud: [['xylofon/xylofon-' + 'cdefg'[i], i ? 0 : TAL[0], 0.45]], ljudtext: `xylofon ${'CDEFG'[i]}`,
     bild: `Bricka ${i + 1} glimtar på *"${['ett', 'två', 'tre', 'fyra', 'fem'][i]}"*, siffran ${i + 1} i krita ovanför`, s: { glimt: ['b' + i], siffror: i + 1 } })),
   { id: '19', d: L('18') + GLES, plats: 'Brickorna, halvbild', malin: [M('18', 0)], ljud: [['glitter/glitter-1', 0, 0.4]], ljudtext: 'glitter',
     bild: 'Alla fem glimtar, siffrorna tonar bort', s: { glimt: ['b0', 'b1', 'b2', 'b3', 'b4'], siffror: 5 } },

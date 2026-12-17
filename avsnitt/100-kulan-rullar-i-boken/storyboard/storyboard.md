@@ -4,7 +4,7 @@ En stillbild per rad i [`manus.md`](../manus.md), räkningen (rad 18) och färge
 
 **Längd:** 1:57.4 utan outro (ingen logga) (räknat av bygg.mjs ur raderna).
 
-**Tider:** `GLES` 1,1 s, gisspauserna 3 s (rad 03, 10, 15), rörelsen eller ljudet alltid före repliken. Rösten är tagning 1 (2026-12-17, 06–08 omklippta). Ljuden är manusets förslag ur ljudbanken (grind 4 är inte godkänd); räkningens xylofontoner är inte nedladdade, så där ligger `pop` tills vidare. Mattan `skog-lugn-1` lågt.
+**Tider:** `GLES` 1,1 s, gisspauserna 3 s (rad 03, 10, 15), rörelsen eller ljudet alltid före repliken. Rösten är tagning 1 (2026-12-17, 06–08 omklippta). Ljuden är manusets förslag ur ljudbanken (grind 4 är inte godkänd); räkningens toner är `xylofon-c` … `xylofon-g` (CC0, Openverse/Freesound). Mattan `skog-lugn-1` lågt.
 
 **Ändrat från manus:** den blå brickan lägger sig mot gungbrädans uppfällda ände när alla har ramlat (rad 16) och trycker ner den först på rad 20, så att räkningen (rad 17–19) sker medan bollen ligger kvar. I scenen blir det en kort paus i kedjan.
 
@@ -29,11 +29,11 @@ En stillbild per rad i [`manus.md`](../manus.md), räkningen (rad 18) och färge
 | [16a](frames/16a.jpg) | 0:55.6 | 1.0 s | Brickorna, halvbild | – | Kulan slår till den röda brickan och studsar tillbaka en aning. Brickorna välter en i taget, ca 0,3 s isär, ingen röst | knack (en per bricka) |
 | [16b](frames/16b.jpg) | 0:56.6 | 4.0 s | Brickorna, halvbild | *"Oj! Alla ramlade!"* (0:57.6) | Den blå brickan lägger sig mot gungbrädan, alla fem lutar mot varandra. **Paus 1 s**, sedan repliken | knack |
 | [17](frames/17.jpg) | 1:00.6 | 1.8 s | Kameran åker tillbaka till den röda brickan | *"Ska vi räkna?"* (1:00.6) | Den röda brickan i halvbild, de andra bakom | – |
-| [18a](frames/18a.jpg) | 1:02.4 | 0.6 s | Brickorna, en i taget | *"Ett, två, tre, fyra, fem!"* (1:02.5) | Bricka 1 glimtar på *"ett"*, siffran 1 i krita ovanför | ton per tal (xylofon C–G, inte nedladdad: pop så länge) |
-| [18b](frames/18b.jpg) | 1:03.0 | 0.7 s | Brickorna, en i taget | – | Bricka 2 glimtar på *"två"*, siffran 2 i krita ovanför | ton per tal (xylofon C–G, inte nedladdad: pop så länge) |
-| [18c](frames/18c.jpg) | 1:03.6 | 0.6 s | Brickorna, en i taget | – | Bricka 3 glimtar på *"tre"*, siffran 3 i krita ovanför | ton per tal (xylofon C–G, inte nedladdad: pop så länge) |
-| [18d](frames/18d.jpg) | 1:04.2 | 0.6 s | Brickorna, en i taget | – | Bricka 4 glimtar på *"fyra"*, siffran 4 i krita ovanför | ton per tal (xylofon C–G, inte nedladdad: pop så länge) |
-| [18e](frames/18e.jpg) | 1:04.8 | 1.3 s | Brickorna, en i taget | – | Bricka 5 glimtar på *"fem"*, siffran 5 i krita ovanför | ton per tal (xylofon C–G, inte nedladdad: pop så länge) |
+| [18a](frames/18a.jpg) | 1:02.4 | 0.6 s | Brickorna, en i taget | *"Ett, två, tre, fyra, fem!"* (1:02.5) | Bricka 1 glimtar på *"ett"*, siffran 1 i krita ovanför | xylofon C |
+| [18b](frames/18b.jpg) | 1:03.0 | 0.7 s | Brickorna, en i taget | – | Bricka 2 glimtar på *"två"*, siffran 2 i krita ovanför | xylofon D |
+| [18c](frames/18c.jpg) | 1:03.6 | 0.6 s | Brickorna, en i taget | – | Bricka 3 glimtar på *"tre"*, siffran 3 i krita ovanför | xylofon E |
+| [18d](frames/18d.jpg) | 1:04.2 | 0.6 s | Brickorna, en i taget | – | Bricka 4 glimtar på *"fyra"*, siffran 4 i krita ovanför | xylofon F |
+| [18e](frames/18e.jpg) | 1:04.8 | 1.3 s | Brickorna, en i taget | – | Bricka 5 glimtar på *"fem"*, siffran 5 i krita ovanför | xylofon G |
 | [19](frames/19.jpg) | 1:06.1 | 2.3 s | Brickorna, halvbild | *"Fem brickor!"* (1:06.1) | Alla fem glimtar, siffrorna tonar bort | glitter |
 | [20](frames/20.jpg) | 1:08.4 | 4.8 s | Gungbrädan och hinken, halvbild | *"Oj! Bollen flög!"* (1:10.4) | Gungbrädan har slagit ner, bollen flyger i en båge mot hinken. Bollen har landat **före** repliken. **Paus 1 s** | klonk, boing |
 | [21](frames/21.jpg) | 1:13.2 | 3.2 s | Hinken, halvbild | *"Plopp! Rakt i hinken."* (1:13.6) | Bollen ner i hinken, bakom hinkens framkant | plopp |

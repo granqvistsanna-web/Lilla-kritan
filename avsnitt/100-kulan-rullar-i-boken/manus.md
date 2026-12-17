@@ -131,7 +131,7 @@ Allt är handtajmat som i provet (`kedja-prov/kedja.js`): inget går genom någo
 
 ## Ljud (grind 4)
 
-Ur ljudbanken: `rull-1` (kulan), `glid-1` (rutschkanan), `porl` (bäcken), `knack-1`–`3` (brickorna), `klonk-1` (gungbrädan), `boing-1`, `studs`, `plopp-1`, `ringklocka`, `glitter-1`, `glimt-1`, `pop-1`, `krita-ritar`, `skrrrrt-kort-1`, mattan `skog-lugn-1`. **Nytt:** fem xylofontoner C–G till räkningen, CC0 från Openverse (sökt först, ingen ElevenLabs).
+Ur ljudbanken: `rull-1` (kulan), `glid-1` (rutschkanan), `porl` (bäcken), `knack-1`–`3` (brickorna), `klonk-1` (gungbrädan), `boing-1`, `studs`, `plopp-1`, `ringklocka`, `glitter-1`, `glimt-1`, `pop-1`, `krita-ritar`, `skrrrrt-kort-1`, mattan `skog-lugn-1`. **Nytt:** fem xylofontoner C–G till räkningen, `xylofon/xylofon-c` … `-g` (CC0, sgossner på Freesound via Openverse, 2026-12-17; d–f är c stämd upp).
 
 ## Längd, uppskattad
 
