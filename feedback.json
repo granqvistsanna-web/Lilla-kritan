@@ -22983,5 +22983,45 @@
   "at": 1797457241926,
   "render": "2026-12-15 07:03 (Utkast 5: Musen och moroten sist med hej då och stängningen, Våren fyra (slutar före stängningen). 46:49)",
   "fixedAt": 1797458843064
+ },
+ "1o06okj2bwmxrvqjzk": {
+  "ep": "097",
+  "time": "0:07",
+  "sec": 7,
+  "tags": [],
+  "note": "create new rutschkana asset or find the one recently made",
+  "fixed": false,
+  "at": 1797531321008,
+  "render": "2026-12-17 19:10 (Grind 5. Elefanten 3 gånger kycklingen (förslag, 096 har 2). Skuggan bredvid rutschkanan.)"
+ },
+ "uo7qbu9d15mxrvrka1": {
+  "ep": "097",
+  "time": "1:58",
+  "sec": 118,
+  "tags": [],
+  "note": "polish scene and space out things a bit better so the composition looks more nice. remove the field bg",
+  "fixed": false,
+  "at": 1797531368041,
+  "render": "2026-12-17 19:10 (Grind 5. Elefanten 3 gånger kycklingen (förslag, 096 har 2). Skuggan bredvid rutschkanan.)"
+ },
+ "pqkjr4683mmxrvrz09": {
+  "ep": "097",
+  "time": "2:21",
+  "sec": 141,
+  "tags": [],
+  "note": "add more trees. maybe some toys and more asstes",
+  "fixed": false,
+  "at": 1797531387129,
+  "render": "2026-12-17 19:10 (Grind 5. Elefanten 3 gånger kycklingen (förslag, 096 har 2). Skuggan bredvid rutschkanan.)"
+ },
+ "nt9uuvu1gimxrvs8oa": {
+  "ep": "097",
+  "time": "2:22",
+  "sec": 142,
+  "tags": [],
+  "note": "make tree sit more flat o ground",
+  "fixed": false,
+  "at": 1797531399658,
+  "render": "2026-12-17 19:10 (Grind 5. Elefanten 3 gånger kycklingen (förslag, 096 har 2). Skuggan bredvid rutschkanan.)"
  }
 }
