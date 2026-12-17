@@ -1,5 +1,5 @@
 {
- "at": 1797536465,
+ "at": 1797536488,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
@@ -31,14 +31,6 @@
    "koad": 1797535724,
    "start": 1797535799,
    "slut": 1797535824,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/fordon/raket",
-   "vad": "render",
-   "koad": 1797535732,
-   "start": 1797535732,
-   "slut": 1797535771,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
    "koad": 1797536463,
-   "start": 1797536463
+   "start": 1797536463,
+   "slut": 1797536487,
+   "kod": 0
   }
  ]
 }
