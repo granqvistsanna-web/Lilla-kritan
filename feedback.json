@@ -23027,5 +23027,405 @@
   "at": 1797531399658,
   "render": "2026-12-17 19:10 (Grind 5. Elefanten 3 gånger kycklingen (förslag, 096 har 2). Skuggan bredvid rutschkanan.)",
   "fixedAt": 1797531925667
+ },
+ "p5i4hr0ky3mxrsdr43": {
+  "ep": "090",
+  "time": "1:25",
+  "sec": 85,
+  "tags": [],
+  "note": "polish dnkey eating animayion",
+  "fixed": false,
+  "at": 1797525684867,
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+ },
+ "fyyhc4tp7rmxrse9n6": {
+  "ep": "090",
+  "time": "0:59",
+  "sec": 59,
+  "tags": [],
+  "note": "dont clip bottom of gaffel",
+  "fixed": false,
+  "at": 1797525708882,
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+ },
+ "5n6qeyfv0rmxrseoyx": {
+  "ep": "090",
+  "time": "1:06",
+  "sec": 66,
+  "tags": [],
+  "note": "avoid leo going through obects such as cart",
+  "fixed": false,
+  "at": 1797525728745,
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+ },
+ "91ldnj10q0mxrsf520": {
+  "ep": "090",
+  "time": "0:31",
+  "sec": 31,
+  "tags": [],
+  "note": "add old smell to and small flies to hay",
+  "fixed": false,
+  "at": 1797525749592,
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+ },
+ "1dc5o5orbrmxrsflo0": {
+  "ep": "090",
+  "time": "0:07",
+  "sec": 7,
+  "tags": [],
+  "note": "remove black edhe off top of stable doors",
+  "fixed": false,
+  "at": 1797525771120,
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+ },
+ "5mk3c9zlzrmxrsg1ou": {
+  "ep": "090",
+  "time": "0:25",
+  "sec": 25,
+  "tags": [],
+  "note": "add puffs to tractor, mae tractor larger",
+  "fixed": false,
+  "at": 1797525791886,
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+ },
+ "crfxlcdd0wmxrsg8c3": {
+  "ep": "090",
+  "time": "0:26",
+  "sec": 26,
+  "tags": [],
+  "note": "add spin animation to wheels",
+  "fixed": false,
+  "at": 1797525800499,
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+ },
+ "girz7k2chzmxrsgpp4": {
+  "ep": "090",
+  "time": "0:39",
+  "sec": 39,
+  "tags": [],
+  "note": "polish animation jittery and flashy here",
+  "fixed": false,
+  "at": 1797525823000,
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+ },
+ "1ho2sdzqzsmxrsgw29": {
+  "ep": "090",
+  "time": "0:43",
+  "sec": 43,
+  "tags": [],
+  "note": "add nodding",
+  "fixed": false,
+  "at": 1797525831249,
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+ },
+ "d9k8wphai2mxrshgj6": {
+  "ep": "090",
+  "time": "1:29",
+  "sec": 89,
+  "tags": [],
+  "note": "remove blur from donkey",
+  "fixed": false,
+  "at": 1797525857778,
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+ },
+ "48rfiwh1o5mxrsi0pg": {
+  "ep": "090",
+  "time": "1:37",
+  "sec": 97,
+  "tags": [],
+  "note": "the lass are not clear on counting here, remove this section vi räknar",
+  "fixed": false,
+  "at": 1797525883924,
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+ },
+ "is9y7ah7g8mxrsifkh": {
+  "ep": "090",
+  "time": "1:45",
+  "sec": 105,
+  "tags": [],
+  "note": "improve animation of horse taking a poo, more time",
+  "fixed": false,
+  "at": 1797525903185,
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+ },
+ "ayjqit6ewnmxrsily0": {
+  "ep": "090",
+  "time": "1:45",
+  "sec": 105,
+  "tags": [],
+  "note": "also remove the food tray",
+  "fixed": false,
+  "at": 1797525911448,
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+ },
+ "ex1czum4u2mxrsiudh": {
+  "ep": "090",
+  "time": "1:56",
+  "sec": 116,
+  "tags": [],
+  "note": "imporve animation of poo on släp",
+  "fixed": false,
+  "at": 1797525922373,
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+ },
+ "3xjbfrx4s1mxrsj6e8": {
+  "ep": "090",
+  "time": "1:56",
+  "sec": 116,
+  "tags": [],
+  "note": "place horse elsewhere and avoid too much overlapping things",
+  "fixed": false,
+  "at": 1797525937952,
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+ },
+ "4zgpjhafjhmxrsjn6n": {
+  "ep": "090",
+  "time": "2:01",
+  "sec": 121,
+  "tags": [],
+  "note": "remove the tipp animtions and remove line",
+  "fixed": false,
+  "at": 1797525959711,
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+ },
+ "a1155somvpmxrsjxas": {
+  "ep": "090",
+  "time": "2:05",
+  "sec": 125,
+  "tags": [],
+  "note": "flashing animation here of leo polish",
+  "fixed": false,
+  "at": 1797525972820,
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+ },
+ "idxhdayympmxrskgs8": {
+  "ep": "090",
+  "time": "2:10",
+  "sec": 130,
+  "tags": [],
+  "note": "add more expression to horse and donkey and avoid horse blocking donkey",
+  "fixed": false,
+  "at": 1797525998072,
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+ },
+ "2hnzpcghf0mxrsl0g8": {
+  "ep": "090",
+  "time": "2:32",
+  "sec": 152,
+  "tags": [],
+  "note": "leo can out hay on ground maybe or kritan kan rita the tray",
+  "fixed": false,
+  "at": 1797526023560,
+  "render": "2026-12-17 17:35 (slutrenderad i molnet 17/12: luckor, riggad häst, släpkoppling)"
+ },
+ "j8m3y874ysmxrslkwc": {
+  "ep": "kedja-prov",
+  "time": "0:02",
+  "sec": 2,
+  "tags": [],
+  "note": "a bit of flashy overlapping",
+  "fixed": false,
+  "at": 1797526050060,
+  "render": "2026-12-17 17:27 (15 s prov: kulan, fem brickor, gungbrädan, handtajmat)"
+ },
+ "6hqlba6mrkmxrsmbso": {
+  "ep": "kedja-prov",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "remove edges of book and just have full seamless scene",
+  "fixed": false,
+  "at": 1797526084920,
+  "render": "2026-12-17 17:27 (15 s prov: kulan, fem brickor, gungbrädan, handtajmat)"
+ },
+ "bxqu706vwsmxrsnj7b": {
+  "ep": "MIX-10",
+  "time": "3:15",
+  "sec": 195,
+  "tags": [],
+  "note": "highlight colors of all gissa teckningen and show color somehow",
+  "fixed": false,
+  "at": 1797526141175,
+  "render": "2026-12-17 17:45 (Utkast 1: tio färgsånger, före varje en Gissa teckningen i sångens färg; 36:16)"
+ },
+ "7ggmgyb4bbmxrxbty9": {
+  "ep": "093",
+  "time": "0:09",
+  "sec": 9,
+  "tags": [],
+  "note": "maybe line more like solen går ner på bondgården. turn off light in barn",
+  "fixed": false,
+  "at": 1797533993312,
+  "render": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)"
+ },
+ "bqx7ud9afmmxrxcg4w": {
+  "ep": "093",
+  "time": "0:32",
+  "sec": 32,
+  "tags": [],
+  "note": "remove the hay here",
+  "fixed": false,
+  "at": 1797534022064,
+  "render": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)"
+ },
+ "vnk67zugbnmxrxct6c": {
+  "ep": "093",
+  "time": "0:42",
+  "sec": 42,
+  "tags": [],
+  "note": "lower the sound bg",
+  "fixed": false,
+  "at": 1797534038964,
+  "render": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)"
+ },
+ "brx0vvrr72mxrxdeuk": {
+  "ep": "093",
+  "time": "1:02",
+  "sec": 62,
+  "tags": [],
+  "note": "remove klick malin line",
+  "fixed": false,
+  "at": 1797534067052,
+  "render": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)"
+ },
+ "z1htzjb976mxrxdy7r": {
+  "ep": "093",
+  "time": "1:09",
+  "sec": 69,
+  "tags": [],
+  "note": "the bg soundtrack is not seamless. create new more long seamless loop to use",
+  "fixed": false,
+  "at": 1797534092151,
+  "render": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)"
+ },
+ "tldoqbc3ypmxrxfs42": {
+  "ep": "093",
+  "time": "2:23",
+  "sec": 143,
+  "tags": [],
+  "note": "spead out stars a bit more and hide clouds",
+  "fixed": false,
+  "at": 1797534177554,
+  "render": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)"
+ },
+ "7r4c7ht627mxrxgjuo": {
+  "ep": "093",
+  "time": "2:48",
+  "sec": 168,
+  "tags": [],
+  "note": "add more faint small stars to night sky",
+  "fixed": false,
+  "at": 1797534213504,
+  "render": "2026-12-17 19:45 (Hel gård utan bok, ljus solnedgång, levande djur, 2:55 i stället för 5:09, ladan, fyra stjärnor)"
+ },
+ "px5feekklomxrxh7f2": {
+  "ep": "086",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "remove this from feedback",
+  "fixed": false,
+  "at": 1797534244045,
+  "render": "2026-12-17 19:44 (lekplatsen: rutschkana, sandlåda, gunga)"
+ },
+ "gafb4g4cl5mxrxhsa7": {
+  "ep": "097",
+  "time": "0:12",
+  "sec": 12,
+  "tags": [],
+  "note": "make the staket white and less detailed",
+  "fixed": false,
+  "at": 1797534271087,
+  "render": "2026-12-17 19:43 (Röd rutschkana, ny gungställning och staket (förslag), sandlådan en bit från rutschkanan, nya leksaker)"
+ },
+ "o7pqahqtxomxrxhyek": {
+  "ep": "097",
+  "time": "0:12",
+  "sec": 12,
+  "tags": [],
+  "note": "set gunga flat on the ground",
+  "fixed": false,
+  "at": 1797534279020,
+  "render": "2026-12-17 19:43 (Röd rutschkana, ny gungställning och staket (förslag), sandlådan en bit från rutschkanan, nya leksaker)"
+ },
+ "ut47lrz9knmxrxi7c3": {
+  "ep": "097",
+  "time": "0:31",
+  "sec": 31,
+  "tags": [],
+  "note": "looks like a bit too yellow tint",
+  "fixed": false,
+  "at": 1797534290595,
+  "render": "2026-12-17 19:43 (Röd rutschkana, ny gungställning och staket (förslag), sandlådan en bit från rutschkanan, nya leksaker)"
+ },
+ "l88ryrnv1cmxrxij2w": {
+  "ep": "097",
+  "time": "0:37",
+  "sec": 37,
+  "tags": [],
+  "note": "add happy face to sun",
+  "fixed": false,
+  "at": 1797534305816,
+  "render": "2026-12-17 19:43 (Röd rutschkana, ny gungställning och staket (förslag), sandlådan en bit från rutschkanan, nya leksaker)"
+ },
+ "ni1rq80pcymxrxj0u9": {
+  "ep": "097",
+  "time": "0:56",
+  "sec": 56,
+  "tags": [],
+  "note": "improve holding the icecream",
+  "fixed": false,
+  "at": 1797534328833,
+  "render": "2026-12-17 19:43 (Röd rutschkana, ny gungställning och staket (förslag), sandlådan en bit från rutschkanan, nya leksaker)"
+ },
+ "b2tcdm8ftnmxrxkpcz": {
+  "ep": "097",
+  "time": "1:49",
+  "sec": 109,
+  "tags": [],
+  "note": "manus is a bit too wordy just repeting motsatser, need a bit more story to keep nice flow. rework the script",
+  "fixed": false,
+  "at": 1797534407267,
+  "render": "2026-12-17 19:43 (Röd rutschkana, ny gungställning och staket (förslag), sandlådan en bit från rutschkanan, nya leksaker)"
+ },
+ "uvihpxqidhmxrxlcmr": {
+  "ep": "100",
+  "time": "0:31",
+  "sec": 31,
+  "tags": [],
+  "note": "lots not have a book here, just like a scene like kritans musik",
+  "fixed": false,
+  "at": 1797534437427,
+  "render": "2026-12-17 19:24 (Grind 6: scenen (--snabb). Kedjan handtajmad som provet, kritövergång på rad 24, blå brickan vilar mot gungbrädan rad 17–19. Grind 5 (animatiken) väntar också på dig.)"
+ },
+ "pg5dw4ja8rmxrxm1v3": {
+  "ep": "100",
+  "time": "1:12",
+  "sec": 72,
+  "tags": [],
+  "note": "set clock elsewhere, maybe another style of clock",
+  "fixed": false,
+  "at": 1797534470127,
+  "render": "2026-12-17 19:24 (Grind 6: scenen (--snabb). Kedjan handtajmad som provet, kritövergång på rad 24, blå brickan vilar mot gungbrädan rad 17–19. Grind 5 (animatiken) väntar också på dig.)"
+ },
+ "ssw001cremmxrxmkvu": {
+  "ep": "100",
+  "time": "1:27",
+  "sec": 87,
+  "tags": [],
+  "note": "generate new bucket in 3d too",
+  "fixed": false,
+  "at": 1797534494778,
+  "render": "2026-12-17 19:24 (Grind 6: scenen (--snabb). Kedjan handtajmad som provet, kritövergång på rad 24, blå brickan vilar mot gungbrädan rad 17–19. Grind 5 (animatiken) väntar också på dig.)"
+ },
+ "b3njj9hj4fmxrxo5sr": {
+  "ep": "100",
+  "time": "1:44",
+  "sec": 104,
+  "tags": [],
+  "note": "maybe the clock should be big and center or change to a bell thats ringing trigger somehow on ball going in bucket, maybe ball press a button which trigger clock - idk",
+  "fixed": false,
+  "at": 1797534568539,
+  "render": "2026-12-17 19:24 (Grind 6: scenen (--snabb). Kedjan handtajmad som provet, kritövergång på rad 24, blå brickan vilar mot gungbrädan rad 17–19. Grind 5 (animatiken) väntar också på dig.)"
  }
 }
