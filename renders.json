@@ -1,5 +1,5 @@
 {
- "at": 1797484575,
+ "at": 1797484747,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
@@ -7,14 +7,6 @@
    "koad": 1797459324,
    "start": 1797459324,
    "slut": 1797459463,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/arstider/snogubbe",
-   "vad": "render",
-   "koad": 1797459355,
-   "start": 1797459355,
-   "slut": 1797459395,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/bilderbok-intro --de",
    "vad": "sätter ihop",
    "koad": 1797484573,
-   "start": 1797484573
+   "start": 1797484573,
+   "slut": 1797484747,
+   "kod": 0
   }
  ]
 }
