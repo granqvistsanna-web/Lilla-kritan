@@ -18078,11 +18078,11 @@
   "approved": 1797450682875
  },
  "058-pl": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/058-pl-1216-2051.mp4",
-  "duration": 338.3,
-  "rendered": "2026-12-16 20:52 (polsk förhandsvisning (snabb), utan intro och outro, Julias röst)",
-  "file": "avsnitt/058-pandan-leker-ute/film/avsnitt-058-pl-snabb.mp4",
-  "status": "klar",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/058-pl-1217-1614.mp4",
+  "duration": 338.4,
+  "rendered": "2026-12-17 16:15 (slutrendering)",
+  "file": "avsnitt/058-pandan-leker-ute/film/avsnitt-058-pl.mp4",
+  "status": "granska",
   "name": "058 Pandan leker ute (polska)",
   "approved": 1797451048403
  },
