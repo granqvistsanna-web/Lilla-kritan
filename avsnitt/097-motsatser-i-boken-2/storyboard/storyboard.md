@@ -4,6 +4,10 @@ En stillbild per rad i [`manus.md`](../manus.md) (20b är åket i rutschkanan), 
 
 Kycklingen Pip: v2-riggen godkänd som referensark 2026-12-17.
 
+**Feedback 2026-12-17 (animatiken 19:10), fixad i uppslaget.js:** ny rutschkana i v2 (`rutschkana-gul-v2`, Flow tagning 3, vald av Sanna 2026-12-17, se `rekvisita/rutschkana-gul-v2.md`) i stället för den tunna kritteckningen (0:07). Fältbandet (`faltlang`) är borta, sandlådan och rutschkanan flyttade åt vänster så att figurerna får luft (1:58). Fyra träd i stället för ett, rötterna sänkta i gräset så att de står plant, och leksaker: röd boll, gul hink och röd spade på gräset till vänster om sandlådan, den blå gungan till höger (2:21, 2:22).
+
+**Feedback 2 (2026-12-17 kväll):** sandlådan en bit från rutschkanan (sandlådan i x −0,62). Rutschkanan **röd** (rännan färgad om; en blå finns också). Ny **gungställning** (Flow tagning 2) och nytt långt **staket v2** (Flow tagning 2), alla tre godkända av Sanna 2026-12-17, i stället för bitarna som låg omlott. Leksakerna: **badbollen** framför sandlådan, **blå hinken** och **spaden** med träskaft bredvid (rekvisita som fanns; nya leksaker i Flow gick inte, Flows dagsgräns). Obs: kycklingen landar nu på gräset vid rännans slut, inte i sandlådan (rad 21–22 säger sanden).
+
 **Längd:** 2:40.5 utan outro (ingen logga) (räknat av bygg.mjs ur raderna).
 
 **Uppslaget är 091:s lekplats som den står nu.** 091 är inte godkänd (grind 5 ⏳). Ändras lekplatsen där, ändras den här också (via 096:s/097:s `uppslaget.js`). Pärmen är rosa med glassen i siluett (öppet 4).

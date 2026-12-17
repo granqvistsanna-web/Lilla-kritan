@@ -12,7 +12,7 @@ Idé: researchen 2026-12-17, idé 8. Sanna 2026-12-17 valde variant A, *"två bo
 | 2 · Rekvisita | ✅ godkänt av Sanna 2026-12-17 (inga nya bilder), allt finns (solen, glassen med kontur, lekplatsen, riggarna) | [bildlista.md](bildlista.md) |
 | 3 · Röst | ✅ godkänt av Sanna 2026-12-17: hela manuset i en tagning (Eleven v4, 74 s), delad i 35 filer, whisper hör alla rätt | [`ljud/provlyssna-097-rost.m4a`](ljud/provlyssna-097-rost.m4a), `assets/ljud/roster/motsatser-i-boken-2/`, tagningen i `produktion/ljud-original/roster/motsatser-i-boken-2/` |
 | 4 · Ljud | ✅ godkänd av Sanna 2026-12-17 (*"Approve 097's sound test and continue with the animatic"*): allt ur ljudbanken, fyra byten (`slurp-3`, `mums-5`, `smasteg-2`, och `tass-1` när kycklingen går långsamt), `flakt-1` de första 3 s | [`ljud/provlyssna-097-ljud.m4a`](ljud/provlyssna-097-ljud.m4a) + `.txt` |
-| 5 · Animatik | ⏳ 2026-12-17: 37 stillbilder i three.js-boken (091:s lekplats som den står, rosa pärm), 2:40.5 utan intro och outro, med Malins röst, ljuden och lekplatsljudet. Elefanten 0,36, kycklingen 0,12 (3 gånger, förslag; 096 har 2 gånger). Solen saknas tills kritan ritar den. De sitter i rutschkanans skugga bredvid den, inte under. Väntar på Sanna | [`storyboard/storyboard.md`](storyboard/storyboard.md), [kontaktark](storyboard/kontaktark.jpg), `storyboard/animatik.mp4`, feedbacksidan #097 |
+| 5 · Animatik | ⏳ 2026-12-17, omgjord efter feedbacken samma kväll (ny rutschkana v2, tagning 3 vald av Sanna, fältet borta, mer luft, fler träd, boll, hink, spade och gunga): 37 stillbilder i three.js-boken (091:s lekplats som den står, rosa pärm), 2:40.5 utan intro och outro, med Malins röst, ljuden och lekplatsljudet. Elefanten 0,36, kycklingen 0,12 (3 gånger, förslag; 096 har 2 gånger). Solen saknas tills kritan ritar den. De sitter i rutschkanans skugga bredvid den, inte under. Väntar på Sanna | [`storyboard/storyboard.md`](storyboard/storyboard.md), [kontaktark](storyboard/kontaktark.jpg), `storyboard/animatik.mp4`, feedbacksidan #097 |
 | 6 · Scenen | inte börjad | – |
 
 ## Kort
@@ -99,6 +99,53 @@ Idé: researchen 2026-12-17, idé 8. Sanna 2026-12-17 valde variant A, *"två bo
 | 34 | Kycklingen vinkar | Hej då, kycklingen! | `fagelunge-pip-3` |
 | 35 | Elefanten vinkar | Och hej då, elefanten! Vi ses! | `elefant-trut-2` |
 | 36 | Korten ner, pärmen stängs, kritirisen | – | `prassel-tyg-1`, `landa-mjuk-1` |
+
+## Manus v2 – förslag (Sanna 2026-12-17, 1:49: *"manus is a bit too wordy just repeting motsatser, need a bit more story"*), väntar på ja
+
+En berättelse där varje motsats behövs för nästa steg: **solen saknas → det blir varmt → kritan ritar en glass → kallt → nu orkar de leka → kycklingen springer snabbt till rutschkanan, elefanten kommer långsamt efter → rutschkanan är för liten för elefanten → elefantens snabel blir en rutschkana för den lilla kycklingen → vila i skuggan.** Bytet (elefanten springer, kycklingen går) och sammanfattningen med tre par är borta, de var bara upprepning. Varje motsats sägs 2–3 gånger i stället för 4–5.
+
+Ny tablå: kycklingen åker ner för elefantens snabel (snabeln sänkt som en ränna, kycklingen **på** snabeln, inte i den). Inga nya bilder.
+
+```
+01-en-bok  [warm] En bok!
+02-lekplatsen-igen  [happy] Titta, lekplatsen igen!
+03-hej-elefanten  [happy] Hej, elefanten!
+04-hej-kycklingen  [happy] Hej, kycklingen!
+05-var-ar-solen  [curious] Oj, himlen är tom. Var är solen?
+06-solen  [happy] Solen! Nu blir det varmt.
+07-flaktar  [playful] Elefanten fläktar med öronen. Fläkt, fläkt!
+08-ar-du-varm  [curious] Vad sa du, kycklingen? Är du varm?
+09-ritar-till-kycklingen  [curious] Kritan ritar något till kycklingen. Vad blir det?
+10-en-glass  [happy] En glass! Varsågod, kycklingen.
+11-tack-kritan  [happy] Tack, kritan!
+12-glassen-ar-kall  [surprised] Oj! Glassen är kall!
+13-brr  [playful] Brr!
+14-varm-eller-kall  [curious] Är glassen varm eller kall?
+15-kall  [happy] Kall!
+16-delar  [warm] Kycklingen delar med elefanten.
+17-mums  [happy] Mums! Kall och god.
+18-solen-varm  [warm] Solen är varm. Glassen är kall.
+19-aka-rutschkana  [happy] Nu vill kycklingen åka rutschkana!
+20-springer-snabbt  [playful] Kycklingen springer snabbt. Tipp, tipp, tipp!
+21-snabbt-eller-langsamt  [curious] Åkte kycklingen snabbt eller långsamt?
+22-snabbt  [happy] Snabbt! Vad kul!
+23-har-kommer-elefanten  [playful] Och här kommer elefanten. Långsamt … långsamt.
+24-vill-du-aka  [curious] Vad sa du, elefanten? Vill du också åka?
+25-for-liten  [surprised] Oj! Elefanten är stor. Rutschkanan är liten.
+26-en-ide  [happy] Elefanten har en idé!
+27-upp-pa-huvudet  [warm] Kycklingen är liten. Upp på huvudet!
+28-ner-for-snabeln  [happy] Och ner för snabeln. Vad kul!
+29-tva-kompisar  [warm] Stor och liten. Två kompisar!
+30-varm-dag  [warm] Åh, vilken varm dag!
+31-skuggan  [curious] Vad sa du, kycklingen? Ska ni vila i skuggan nu?
+32-bra-ide  [happy] Ja, bra idé!
+33-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+34-hej-da-sakerna  [warm] Hej då, solen! Hej då, glassen! Hej då, rutschkanan!
+35-hej-da-kycklingen  [happy] Hej då, kycklingen!
+36-hej-da-elefanten  [happy] Och hej då, elefanten! Vi ses!
+```
+
+Bilder i den nya ordningen: 12 kycklingen smakar, stora ögon, paus 1 s **före** repliken · 16–17 kycklingen räcker fram glassen, elefanten smakar med snabeln (rör den inte) · 20 kycklingen springer till stegen · åket utan replik före 21 · 23 elefanten kliver långsamt fram, ett kliv per *långsamt* · 24 ✱ trut och nick · 25 elefanten bredvid den lilla rutschkanan · 26 elefanten sänker snabeln som en ränna · 27 kycklingen hoppar upp på huvudet (086) · 28 kycklingen glider ner för snabeln och landar i gräset · 31 ✱ pip och nick.
 
 ## Gissa, lära, lugnt
 

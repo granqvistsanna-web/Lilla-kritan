@@ -30,9 +30,9 @@ export const L = nr => ROST[N(nr) - 1][1];
 const M = (nr, s) => [N(nr), s];
 const GLES = 1.1, GISS = 3.0;
 // platserna: elefanten och kycklingen till höger om rutschkanan (kycklingen i EX − 0,15), glassen ritas mellan rutschkanan och dem
-const EX = 0.38, EZ = 0.24, KX = EX - 0.15, GX = 0.11, SX = 0.24, SZ = 0.16;
+const EX = 0.38, EZ = 0.24, KX = EX - 0.15, GX = 0.11, SX = 0.22, SZ = 0.16;
 const par = (n, x = EX) => [n, x, EZ];
-const TOPP = ['k-aker', 0.0, 0.11, 0.1], SANDEN = ['k-sand', -0.2, 0.13, 0.015];
+const TOPP = ['k-aker', 0.0, 0.11, 0.1], SANDEN = ['k-sand', -0.36, 0.13, 0.015];
 const FX = (n, i = 1) => `${n}/${n}-${i}`;
 export const KORTEN = ['e-hej', 'ek-hej', 'ek-glad', 'ek-titt', 'ek-flakt', 'ek-flamt', 'ek-varm', 'glass-kontur', 'glass', 'ek-glass', 'ek-smakar', 'ek-brr',
   'ek-glass-stilla', 'ek-mums', 'k-spring', 'e-titta', 'k-titta', 'e-ga', 'e-spring', 'k-ga', 'k-aker', 'k-sand', 'k-sand-skaka', 'ek-fart', 'ek-stor',

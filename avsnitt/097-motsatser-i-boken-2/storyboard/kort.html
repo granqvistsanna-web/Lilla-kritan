@@ -38,8 +38,11 @@ const GW = 252, GHH = 427, GY1 = 413, GH = 0.07;   // glass-rosa.png (px), foten
 function glass(dx, dy = 0, o = {}) {
   const s = (o.h || GH) * U / GY1, g = el('g', { transform: `translate(${X(dx)} ${Y(dy)}) rotate(${o.rot || 0}) scale(${s}) translate(${-GW / 2} ${-GY1})` }, $(o.lager || 'ov'));
   if (o.kontur) { for (const d of GKONTUR) el('path', { d, fill: 'none', stroke: '#3a2a20', 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g); return g; }
+  return glassBild(g, o.frost);
+}
+function glassBild(g, frost) {
   el('image', { href: GLASS, width: GW, height: GHH }, g);
-  if (o.frost) for (const [x, y, k] of [[80, 30, 1], [140, 0, 1.3], [195, 35, 0.9]])   // frostångan: tre mjuka vita slingor över kulan
+  if (frost) for (const [x, y, k] of [[80, 30, 1], [140, 0, 1.3], [195, 35, 0.9]])   // frostångan: tre mjuka vita slingor över kulan
     el('path', { d: `M${x} ${y} q${-14 * k} ${-22 * k} 0 ${-44 * k} q${14 * k} ${-22 * k} 0 ${-44 * k}`, fill: 'none', stroke: '#F4FBFF', 'stroke-width': 10, 'stroke-linecap': 'round', opacity: 0.85 }, g);
   return g;
 }
@@ -70,9 +73,20 @@ async function bygg() {
 
 const HEJ = { armar: [104, 8] }, HEJV = { armar: [8, 104] };
 const ED = 0.1, KD = -0.15;   // elefanten och kycklingen bredvid varandra
-const iVingen = (dx, dy = 0, o = {}) => glass(dx + 0.035, dy + CH * 0.2, { h: 0.06, rot: -8, ...o });   // glassen ligger på vingen, framför kroppen
+// glassen i vingen (Sanna 2026-12-17, 0:56 "improve holding the icecream"): struten ligger i kycklingens figur, bakom högra vingens
+// framkopia (arm-r-fram), så att vingspetsen sluter sig om struten under kulan. Greppet = strutens punkt (126, 250) i glass-rosa.png.
+// o.at [x, y] greppet i figurens 1024-ruta, o.rot, o.s skala, o.frost
+const GREPP = { rikt: 0.3, bada: 0, armar: [10, -85], fram: [0, 1], klapp: 40 };
+function iVingen(o = {}) {
+  const arm = [...GK.querySelectorAll('.arm-r')].find(e => e.getAttribute('href').includes('arm-r-fram'));
+  const [x, y] = o.at || GAT, g = el('g', { class: 'glass-i', transform: `translate(${x} ${y}) rotate(${o.rot ?? -10}) scale(${o.s || GS}) translate(-126 -300)` });
+  arm.parentNode.insertBefore(g, arm); glassBild(g, o.frost);
+}
+let GAT = [760, 560], GS = 0.8;
+const haller = (k, mer = {}) => pose(k, 'haller', { ...GREPP, ...mer });
 window.visa = n => {
   for (const id of ['bak', 'mitt', 'fram', 'ov']) for (const c of [...$(id).children]) if (c !== GE && c !== GK) c.remove();
+  document.querySelectorAll('.glass-i').forEach(e => e.remove());
   GE.style.display = GK.style.display = 'none';
   const e = E, k = K;
   switch (n) {
@@ -88,12 +102,12 @@ window.visa = n => {
     // ---- kallt ----
     case 'glass-kontur': glass(0, 0, { kontur: true, lager: 'fram', h: 0.09 }); break;
     case 'glass': glass(0, 0, { lager: 'fram', h: 0.09 }); break;
-    case 'ek-glass': ele(ED, ans(e, 'glad', 0.6, [-10, 4]), pose(e)); kyc(KD, ans(k, 'jatteglad', 1), pose(k, 'haller')); iVingen(KD); break;
-    case 'ek-smakar': ele(ED, ans(e, 'nyfiken', 0.8, [-12, 4]), pose(e)); kyc(KD, ans(k, 'forvanad', 1, [0, 6]), pose(k, 'haller')); iVingen(KD - 0.01, 0.025, { rot: -20, frost: true }); break;
-    case 'ek-brr': ele(ED, ans(e, 'forvanad', 0.6, [-12, 4]), pose(e)); kyc(KD, ans(k, 'forvanad', 1), pose(k, 'haller', { oron: [45, 45] })); iVingen(KD, 0, { frost: true });
+    case 'ek-glass': ele(ED, ans(e, 'glad', 0.6, [-10, 4]), pose(e)); kyc(KD, ans(k, 'jatteglad', 1), haller(k)); iVingen(); break;
+    case 'ek-smakar': ele(ED, ans(e, 'nyfiken', 0.8, [-12, 4]), pose(e)); kyc(KD, ans(k, 'forvanad', 1, [0, 6]), haller(k)); iVingen({ rot: -24, frost: true }); break;
+    case 'ek-brr': ele(ED, ans(e, 'forvanad', 0.6, [-12, 4]), pose(e)); kyc(KD, ans(k, 'forvanad', 1), haller(k, { oron: [45, 45] })); iVingen({ frost: true });
       rys(X(KD), Y(CH * 0.55), CH * U * 0.62); break;
-    case 'ek-glass-stilla': ele(ED, ans(e, 'glad', 0.6, [-10, 4]), pose(e)); kyc(KD, ans(k, 'glad', 0.6, [6, 8]), pose(k, 'haller')); iVingen(KD, 0, { frost: true }); break;
-    case 'ek-mums': ele(KD + 0.19, ans(e, 'mums', 1, [-14, 6]), pose(e, 'nar', { rikt: -0.5, luta: -4 })); kyc(KD, ans(k, 'mums', 1), pose(k, 'haller')); iVingen(KD, 0.01, { frost: true }); break;
+    case 'ek-glass-stilla': ele(ED, ans(e, 'glad', 0.6, [-10, 4]), pose(e)); kyc(KD, ans(k, 'glad', 0.6, [6, 8]), haller(k)); iVingen({ frost: true }); break;
+    case 'ek-mums': ele(KD + 0.19, ans(e, 'mums', 1, [-14, 6]), pose(e, 'nar', { rikt: -0.5, luta: -4 })); kyc(KD, ans(k, 'mums', 1), haller(k)); iVingen({ frost: true }); break;
     // ---- snabbt och långsamt ----
     case 'k-spring': kyc(0, ans(k, 'skrattar', 1, [12, 0]), pose(k, 'hoger', { luta: 10, ben: [30, -30] })); fart(X(-0.05), Y(CH * 0.5), CH * U * 0.6); break;
     case 'e-titta': ele(0, ans(e, 'glad', 0.6, [-12, 2]), pose(e)); break;

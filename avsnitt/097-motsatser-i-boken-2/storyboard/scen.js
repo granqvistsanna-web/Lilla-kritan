@@ -26,7 +26,7 @@ window.rad = s => {
   for (const k of O.BAK) stall(k, e);
   for (const k of [...O.GARD, O.SAND, O.RUTSCH]) { syns(k, oppen); stall(k, e); }
   O.SOL.visible = s.sol === 1; O.SOLK.visible = s.sol === 'k';
-  ljus.forEach((l, i) => l.color.copy(bas[i]).lerp(VARM, s.sol === 1 && u ? 0.35 : 0));
+  ljus.forEach((l, i) => l.color.copy(bas[i]).lerp(VARM, s.sol === 1 && u ? 0.12 : 0));   // Sanna 17/12 (0:31 "a bit too yellow tint"): 0,35 → 0,12
   for (const m of Object.values(KORT)) m.visible = false;
   if (u) for (const [n, x, z, y = 0] of s.k || []) { const m = KORT[n]; m.visible = true; m.position.set(x, SIDA + y, z); }
   kritan.visible = u && !!s.kritan;
