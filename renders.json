@@ -1,5 +1,5 @@
 {
- "at": 1797540886,
+ "at": 1797541216,
  "jobb": [
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
@@ -132,6 +132,11 @@
    "vad": "kontroll",
    "koad": 1797540885,
    "start": 1797540885
+  },
+  {
+   "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
+   "vad": "kort bit",
+   "koad": 1797541215
   }
  ]
 }
