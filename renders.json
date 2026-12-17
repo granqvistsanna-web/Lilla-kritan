@@ -1,5 +1,5 @@
 {
- "at": 1797547329,
+ "at": 1797547358,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -15,14 +15,6 @@
    "koad": 1797545337,
    "start": 1797545518,
    "slut": 1797545557,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1797545347,
-   "start": 1797545467,
-   "slut": 1797545518,
    "kod": 0
   },
   {
@@ -146,7 +138,9 @@
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/scener/boken/stillbilder.mjs",
    "vad": "render",
    "koad": 1797546944,
-   "start": 1797547276
+   "start": 1797547276,
+   "slut": 1797547357,
+   "kod": 0
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
