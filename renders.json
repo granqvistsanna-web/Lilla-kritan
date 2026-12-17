@@ -1,5 +1,5 @@
 {
- "at": 1797523758,
+ "at": 1797523760,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/ko",
@@ -141,6 +141,12 @@
    "vad": "render",
    "koad": 1797523728,
    "start": 1797523728
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/bondgarden/hund",
+   "vad": "render",
+   "koad": 1797523758,
+   "start": 1797523758
   }
  ]
 }
