@@ -1,14 +1,6 @@
 {
- "at": 1797530194,
+ "at": 1797530342,
  "jobb": [
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1797528129,
-   "start": 1797528129,
-   "slut": 1797528172,
-   "kod": 0
-  },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/boken",
    "vad": "kontroll",
@@ -136,7 +128,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1797530192,
-   "start": 1797530192
+   "start": 1797530192,
+   "slut": 1797530341,
+   "kod": 0
   }
  ]
 }
