@@ -1,5 +1,5 @@
 {
- "at": 1797532064,
+ "at": 1797532199,
  "jobb": [
   {
    "text": "avsnitt/086-stor-och-liten/scener/lekplatsen",
@@ -137,6 +137,11 @@
    "text": "render.mjs",
    "vad": "render",
    "koad": 1797532064
+  },
+  {
+   "text": "avsnitt/097-motsatser-i-boken-2/storyboard/bygg.mjs",
+   "vad": "render",
+   "koad": 1797532198
   }
  ]
 }
