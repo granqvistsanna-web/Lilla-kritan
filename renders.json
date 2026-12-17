@@ -1,5 +1,5 @@
 {
- "at": 1797488246,
+ "at": 1797494805,
  "jobb": [
   {
    "text": "avsnitt/066-kaninen-och-vanten-i-boken/film/satt-ihop.sh",
@@ -120,6 +120,11 @@
    "start": 1797488003,
    "slut": 1797488246,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1797494805
   }
  ]
 }
