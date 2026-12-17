@@ -1,5 +1,5 @@
 {
- "at": 1797536251,
+ "at": 1797536263,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/gissa/frukt-och-gronsaker/gurka",
@@ -16,14 +16,6 @@
    "start": 1797536012,
    "slut": 1797536195,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/100-kulan-rullar-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1797535679,
-   "start": 1797535694,
-   "slut": 1797535697,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/bondgarden/gris",
@@ -93,7 +85,9 @@
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
    "koad": 1797535830,
-   "start": 1797535830
+   "start": 1797535830,
+   "slut": 1797536263,
+   "kod": 0
   },
   {
    "text": "avsnitt/097-motsatser-i-boken-2/storyboard/bygg.mjs",
