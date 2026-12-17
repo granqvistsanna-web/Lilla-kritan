@@ -1,5 +1,5 @@
 {
- "at": 1797544623,
+ "at": 1797544624,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken/stillbilder.mjs",
    "vad": "render",
-   "koad": 1797544622
+   "koad": 1797544622,
+   "start": 1797544622
   }
  ]
 }
