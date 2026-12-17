@@ -15322,9 +15322,11 @@
   "duration": 27.1,
   "rendered": "2026-12-13 15:21 (nya ljudnivåer)",
   "file": "produktion/youtube/shorts/gissa/bondgarden/traktor/traktor-staende-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Rate mal: Ein Traktor (tyska)",
-  "approved": 1797529966221
+  "approved": 1797529966221,
+  "publish": "2026-12-19 17:00",
+  "youtube": "https://youtube.com/shorts/kMM4I3bRhwE"
  },
  "gissa-bat-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar/gissa-bat-de-1213-1521.mp4",
